@@ -316,6 +316,16 @@ export class Session {
           if (kind === 'serve') this.hud?.setMeter(null);
           break;
         }
+        case 'dive': {
+          const pl = m.players[e.side];
+          if (pl.human && !this.opts.demo) this.hud?.toast('MERGULHO!', 'gold');
+          Audio.play('crowd_ooh', { vol: 0.55 });
+          this.later(() => {
+            Audio.play('bounce_clay0', { vol: 0.5 * this.distGain(pl.pos), rate: 0.55 }); // body hits the court
+            this.fx.dust(new THREE.Vector3(pl.pos.x, 0.03, pl.pos.z), this.opts.venue.surface.tex, 1.4);
+          }, 330);
+          break;
+        }
         case 'bounce': {
           const p = new THREE.Vector3(e.pos.x, 0.02, e.pos.z);
           m.ball.squash = Math.min(1, e.speed / 10);

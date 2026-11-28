@@ -142,7 +142,7 @@ export class Hud {
     this.match.players.slice(0, 2).forEach((p, i) => {
       const el = pms[i];
       if (!el) return;
-      const on = p.human && p.charging && this.match.phase === 'rally';
+      const on = p.human && p.charging && !p.diving && this.match.phase === 'rally';
       el.style.opacity = on ? '1' : '0';
       if (!on) return;
       const s = proj(p.pos.clone().add(new THREE.Vector3(0, 2.55, 0)));

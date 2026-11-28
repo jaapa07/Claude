@@ -159,7 +159,7 @@ export function makeOutfitMaterial(src: THREE.MeshStandardMaterial, o: OutfitCol
 
 // ------------------------------------------------------------------ animated athlete
 export type AnimName =
-  | 'idle' | 'ready' | 'run' | 'sprint' | 'walk' | 'forehand' | 'backhand' | 'smash' | 'volley' | 'serve' | 'dive' | 'dive_up'
+  | 'idle' | 'ready' | 'run' | 'sprint' | 'walk' | 'forehand' | 'backhand' | 'smash' | 'volley' | 'serve' | 'dive' | 'dive_up' | 'dive_l' | 'dive_up_l'
   | 'cheer' | 'dance' | 'upset' | 'frustrated' | 'arms_folded' | 'fist_pump' | 'jump' | 'land' | 'sit' | 'sit_talk' | 'talk'
   | 'pickup' | 'point' | 'call' | 'interact' | 'roll' | 'pitch' | 'bb_hit' | 'bb_idle';
 
@@ -168,9 +168,10 @@ const LOCO_CYCLE: AnimName[] = ['walk', 'run', 'sprint'];
 const CLIP_END: Partial<Record<AnimName, number>> = { bb_hit: 1.9, pitch: 2.7 };
 const NATURAL_SPEED: Record<string, number> = { walk: 1.4, run: 4.0, sprint: 6.4 };
 
-const ONE_SHOT = new Set<AnimName>(['pitch', 'bb_hit', 'forehand', 'backhand', 'smash', 'volley', 'serve', 'dive', 'dive_up', 'cheer', 'frustrated', 'fist_pump', 'jump', 'land', 'pickup', 'point', 'interact', 'roll']);
+const ONE_SHOT = new Set<AnimName>(['pitch', 'bb_hit', 'forehand', 'backhand', 'smash', 'volley', 'serve', 'dive', 'dive_up', 'dive_l', 'dive_up_l', 'cheer', 'frustrated', 'fist_pump', 'jump', 'land', 'pickup', 'point', 'interact', 'roll']);
 
 export class Athlete {
+  static diveL: THREE.AnimationClip[] | null = null;
   root = new THREE.Group();
   model: THREE.Object3D;
   mixer: THREE.AnimationMixer;
@@ -268,6 +269,15 @@ export class Athlete {
       r.add(this.racketHead);
       this.bones.get('hand_r')?.add(r);
       this.racket = r;
+    }
+    // dives to the backhand side: mirrored copies of the forehand-side dive (built once, shared)
+    if (this.actions.has('dive') && this.actions.has('dive_up')) {
+      if (!Athlete.diveL) Athlete.diveL = [mirrorClip(this.actions.get('dive')!.getClip(), this.model, 'dive_l'), mirrorClip(this.actions.get('dive_up')!.getClip(), this.model, 'dive_up_l')];
+      for (const clip of Athlete.diveL) {
+        const a = this.mixer.clipAction(clip);
+        a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; a.enabled = true; a.setEffectiveWeight(0); a.play();
+        this.actions.set(clip.name as AnimName, a);
+      }
     }
     // two-handed backhand: mirrored forehand + right hand on the grip (built once, shared)
     if (this.racket) {
