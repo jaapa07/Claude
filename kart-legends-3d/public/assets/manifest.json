@@ -24,7 +24,7 @@
    "origin": "scripts/build-arenas.ts (arena autorada + cenário das bibliotecas)",
    "author": "Equipe Kart Legends 3D",
    "license": "Original do projeto (todos os direitos da equipe; sem conteúdo de terceiros)",
-   "bytes": 383716,
+   "bytes": 399300,
    "status": "validado",
    "usedIn": "Arenas do modo Batalha"
   },
@@ -63,7 +63,7 @@
    "origin": "scripts/build-arenas.ts (arena autorada + cenário das bibliotecas)",
    "author": "Equipe Kart Legends 3D",
    "license": "Original do projeto (todos os direitos da equipe; sem conteúdo de terceiros)",
-   "bytes": 3839064,
+   "bytes": 3902016,
    "status": "validado",
    "usedIn": "Arenas do modo Batalha"
   },

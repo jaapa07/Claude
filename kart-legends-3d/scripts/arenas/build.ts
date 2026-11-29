@@ -94,18 +94,28 @@ export async function buildArena(def: ArenaDef, lib: PropLibrary): Promise<Arena
     }
   }
   // pinturas no chão
-  for (const d of def.decals) {
+  for (const [di, d] of def.decals.entries()) {
+    // cada pintura um pouco acima da anterior: coplanares, elas cintilariam (z-fighting) onde se sobrepõem
+    const lift = 0.035 + di * 0.015;
     const t = new Tris();
     const c = col(d.color ?? '#ffffff');
     const up = new THREE.Vector3(0, 1, 0);
-    const seg = 40;
     const r0 = d.kind === 'disc' ? 0 : d.r0, r1 = d.kind === 'disc' ? d.r : d.r1;
-    const P = (a: number, r: number): THREE.Vector3 => { const x = d.x + Math.cos(a) * r, z = d.z + Math.sin(a) * r; return new THREE.Vector3(x, supportY(x, z) + 0.035, z); };
+    // arestas de ~2,5 m (no máximo a metade da célula do chão) para a pintura seguir o relevo sem o chão atravessar
+    const step = Math.min(2.5, G.cell / 2);
+    const seg = Math.max(40, Math.ceil((Math.PI * 2 * r1) / step));
+    // Altura do chão (não das plataformas: elas têm o próprio piso). A pintura é subdividida também no raio, para
+    // acompanhar o relevo; antes um disco era um leque de triângulos do centro à borda e, com a borda dentro de um
+    // canteiro elevado, virava uma "rampa" falsa que encobria os karts.
+    const P = (a: number, r: number): THREE.Vector3 => { const x = d.x + Math.cos(a) * r, z = d.z + Math.sin(a) * r; return new THREE.Vector3(x, hAt(x, z) + lift, z); };
+    const bands = Math.max(1, Math.ceil((r1 - r0) / step));
     for (let s = 0; s < seg; s++) {
       const a0 = (s / seg) * Math.PI * 2, a1 = ((s + 1) / seg) * Math.PI * 2;
-      if (r0 === 0) { for (const p of [P(0, 0), P(a1, r1), P(a0, r1)]) t.push(p, up, d.tile, c); } else {
-        const p = [P(a0, r0), P(a1, r0), P(a1, r1), P(a0, r1)];
-        for (const k of [0, 2, 1, 0, 3, 2]) t.push(p[k]!, up, d.tile, c);
+      for (let k = 0; k < bands; k++) {
+        const ra = r0 + ((r1 - r0) * k) / bands, rb = r0 + ((r1 - r0) * (k + 1)) / bands;
+        if (ra === 0) { for (const p of [P(0, 0), P(a1, rb), P(a0, rb)]) t.push(p, up, d.tile, c); continue; }
+        const p = [P(a0, ra), P(a1, ra), P(a1, rb), P(a0, rb)];
+        for (const q of [0, 1, 2, 0, 2, 3]) t.push(p[q]!, up, d.tile, c); // mesmo sentido do leque central (face para cima)
       }
     }
     floor.parts.push({ geo: t.geometry(), mat: d.mat });

@@ -4,14 +4,14 @@ Gerado por `scripts/build-manifest.ts` a partir de `public/assets`. O registro c
 (id, nome, tipo, caminho, formato, origem, autor, licença, tamanho, status de validação e local de uso), está em
 `public/assets/manifest.json`. A validação automática é `npm run validate:assets`.
 
-- **Total:** 476 arquivos, 151.3 MB
+- **Total:** 476 arquivos, 151.4 MB
 - **Autor dos recursos próprios:** Equipe Kart Legends 3D
 - **Licença dos recursos próprios:** Original do projeto (todos os direitos da equipe; sem conteúdo de terceiros)
 - **Recursos de terceiros:** 67 arquivos (CC0-1.0, OFL-1.1), listados abaixo com autor e origem
 
 | Pasta | Arquivos | Tamanho | Origem | Onde é usado |
 |---|---:|---:|---|---|
-| `arenas/` | 6 | 4169 kB | scripts/build-arenas.ts (arena autorada + cenário das bibliotecas) | Arenas do modo Batalha |
+| `arenas/` | 6 | 4246 kB | scripts/build-arenas.ts (arena autorada + cenário das bibliotecas) | Arenas do modo Batalha |
 | `audio/` | 147 | 14301 kB | Kenney — Interface Sounds 1.0 (https://kenney.nl/assets, CC0 1.0): back_002.ogg; nível ajustado em 0.0 dB (RMS casado com o efeito "ui_back" do jogo), 44,1 kHz estéreo, cópia AAC para o Safari — scripts/build-kits.ts | Música, efeitos e ambiência |
 | `characters/` | 15 | 5233 kB | scripts/build-characters.ts (modelagem, rig e animação por script) | Pilotos na corrida, vitrine e pódio |
 | `detail/` | 22 | 1290 kB | Poly Haven — textura "Asphalt 02" (https://polyhaven.com/a/asphalt_02), mapa de normal (OpenGL) 1k reduzido por scripts/build-env.ts | Relevo dos pisos, rochas, madeira e metal (qualidade Média/Alta) |
@@ -32,10 +32,10 @@ Gerado por `scripts/build-manifest.ts` a partir de `public/assets`. O registro c
 | Arquivo | Tipo | Tamanho |
 |---|---|---:|
 | `arenas/cratera-lunar.dress.json` | data | 1 kB |
-| `arenas/cratera-lunar.glb` | model | 375 kB |
+| `arenas/cratera-lunar.glb` | model | 390 kB |
 | `arenas/cratera-lunar.json` | data | 28 kB |
 | `arenas/praca-coreto.dress.json` | data | 2 kB |
-| `arenas/praca-coreto.glb` | model | 3749 kB |
+| `arenas/praca-coreto.glb` | model | 3811 kB |
 | `arenas/praca-coreto.json` | data | 15 kB |
 
 ## characters/
