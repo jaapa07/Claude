@@ -1,36 +1,37 @@
 import { A } from './Assets';
 import { audio } from './Audio';
+import { tr } from './Lang';
 
 /** Conquistas, estatísticas de carreira, recordes dos minijogos e bolas desbloqueáveis (salvos no navegador). */
 export type AchId = keyof typeof ACH;
 export const ACH = {
-  primeiro_gol: { name: 'Primeiro Gol', desc: 'Marque um gol em qualquer partida.', goal: 1 },
-  bicicleta: { name: 'Bicicleta Voadora', desc: 'Marque um gol de bicicleta.', goal: 1 },
-  tesoura: { name: 'Tesourada', desc: 'Marque um gol de tesoura.', goal: 1 },
-  peixinho: { name: 'Mergulho na Areia', desc: 'Marque um gol de peixinho.', goal: 1 },
-  chapeu: { name: 'Chapéu Elegante', desc: 'Dê 5 chapéus (somando todas as partidas).', goal: 5 },
-  hat_trick: { name: 'Hat-trick', desc: 'Um mesmo jogador marca 3 gols numa partida.', goal: 1 },
-  goleada: { name: 'Goleada', desc: 'Vença por 5 gols de diferença ou mais.', goal: 1 },
-  fogo: { name: 'Pegando Fogo', desc: 'Ative o Modo Fogo 5 vezes.', goal: 5 },
-  combo: { name: 'Show de Bola', desc: 'Chegue ao multiplicador x5.', goal: 1 },
-  muralha: { name: 'Muralha', desc: 'Vença sem sofrer gols.', goal: 1 },
-  veterano: { name: 'Veterano', desc: 'Vença 5 partidas.', goal: 5 },
-  sangue_frio: { name: 'Sangue Frio', desc: 'Vença uma disputa de pênaltis.', goal: 1 },
-  turne: { name: 'Turnê da Areia', desc: 'Jogue nas 3 arenas.', goal: 3 },
-  campeao: { name: 'Campeão da Copa', desc: 'Vença a Copa Rei da Praia.', goal: 1 },
-  aluno: { name: 'Aluno Aplicado', desc: 'Complete todos os desafios do treino.', goal: 1 },
-  pk_ouro: { name: 'Pênaltis de Ouro', desc: 'Converta 5 de 5 no minijogo de pênaltis.', goal: 1 },
-  embaixadinha: { name: 'Rei da Embaixadinha', desc: 'Faça 25 embaixadinhas seguidas.', goal: 1 },
-  mira: { name: 'Mira Laser', desc: 'Faça 500 pontos no Tiro ao Alvo.', goal: 1 },
-  dono_liga: { name: 'Dono da Liga', desc: 'Vença a liga no Modo Carreira.', goal: 1 },
-  lenda: { name: 'Lenda da Areia', desc: 'Complete 3 temporadas no Modo Carreira.', goal: 3 },
+  primeiro_gol: { name: tr('Primeiro Gol', 'First Goal'), desc: tr('Marque um gol em qualquer partida.', 'Score a goal in any match.'), goal: 1 },
+  bicicleta: { name: tr('Bicicleta Voadora', 'Flying Bicycle Kick'), desc: tr('Marque um gol de bicicleta.', 'Score a bicycle kick goal.'), goal: 1 },
+  tesoura: { name: tr('Tesourada', 'Scissor Strike'), desc: tr('Marque um gol de tesoura.', 'Score a scissor kick goal.'), goal: 1 },
+  peixinho: { name: tr('Mergulho na Areia', 'Sand Dive'), desc: tr('Marque um gol de peixinho.', 'Score a diving header goal.'), goal: 1 },
+  chapeu: { name: tr('Chapéu Elegante', 'Stylish Sombrero'), desc: tr('Dê 5 chapéus (somando todas as partidas).', 'Pull off 5 sombreros (across all matches).'), goal: 5 },
+  hat_trick: { name: tr('Hat-trick', 'Hat-trick'), desc: tr('Um mesmo jogador marca 3 gols numa partida.', 'One player scores 3 goals in a match.'), goal: 1 },
+  goleada: { name: tr('Goleada', 'Thrashing'), desc: tr('Vença por 5 gols de diferença ou mais.', 'Win by 5 goals or more.'), goal: 1 },
+  fogo: { name: tr('Pegando Fogo', 'On Fire'), desc: tr('Ative o Modo Fogo 5 vezes.', 'Activate Fire Mode 5 times.'), goal: 5 },
+  combo: { name: tr('Show de Bola', 'Ball Show'), desc: tr('Chegue ao multiplicador x5.', 'Reach the x5 multiplier.'), goal: 1 },
+  muralha: { name: tr('Muralha', 'The Wall'), desc: tr('Vença sem sofrer gols.', 'Win without conceding a goal.'), goal: 1 },
+  veterano: { name: tr('Veterano', 'Veteran'), desc: tr('Vença 5 partidas.', 'Win 5 matches.'), goal: 5 },
+  sangue_frio: { name: tr('Sangue Frio', 'Ice Cold'), desc: tr('Vença uma disputa de pênaltis.', 'Win a penalty shootout.'), goal: 1 },
+  turne: { name: tr('Turnê da Areia', 'Sand Tour'), desc: tr('Jogue nas 3 arenas.', 'Play in all 3 arenas.'), goal: 3 },
+  campeao: { name: tr('Campeão da Copa', 'Cup Champion'), desc: tr('Vença a Copa Rei da Praia.', 'Win the King of the Beach Cup.'), goal: 1 },
+  aluno: { name: tr('Aluno Aplicado', 'Star Pupil'), desc: tr('Complete todos os desafios do treino.', 'Complete all training challenges.'), goal: 1 },
+  pk_ouro: { name: tr('Pênaltis de Ouro', 'Golden Penalties'), desc: tr('Converta 5 de 5 no minijogo de pênaltis.', 'Score 5 out of 5 in the penalty minigame.'), goal: 1 },
+  embaixadinha: { name: tr('Rei da Embaixadinha', 'Keepy-Uppy King'), desc: tr('Faça 25 embaixadinhas seguidas.', 'Do 25 keepy-uppies in a row.'), goal: 1 },
+  mira: { name: tr('Mira Laser', 'Laser Aim'), desc: tr('Faça 500 pontos no Tiro ao Alvo.', 'Score 500 points in Target Practice.'), goal: 1 },
+  dono_liga: { name: tr('Dono da Liga', 'League Boss'), desc: tr('Vença a liga no Modo Carreira.', 'Win the league in Career Mode.'), goal: 1 },
+  lenda: { name: tr('Lenda da Areia', 'Sand Legend'), desc: tr('Complete 3 temporadas no Modo Carreira.', 'Complete 3 seasons in Career Mode.'), goal: 3 },
 } as const;
 
 export const BALLS = [
-  { id: 'classica', name: 'Clássica', tex: 'textures/props/ball.png', need: 'Liberada', unlocked: () => progress.ballUnlocked('classica') },
-  { id: 'dourada', name: 'Dourada', tex: 'textures/props/ball_gold.png', need: '5 conquistas', unlocked: () => progress.ballUnlocked('dourada') },
-  { id: 'neon', name: 'Neon', tex: 'textures/props/ball_neon.png', need: '10 conquistas', unlocked: () => progress.ballUnlocked('neon') },
-  { id: 'retro', name: 'Retrô', tex: 'textures/props/ball_retro.png', need: 'Campeão da Copa', unlocked: () => progress.ballUnlocked('retro') },
+  { id: 'classica', name: tr('Clássica', 'Classic'), tex: 'textures/props/ball.png', need: tr('Liberada', 'Unlocked'), unlocked: () => progress.ballUnlocked('classica') },
+  { id: 'dourada', name: tr('Dourada', 'Golden'), tex: 'textures/props/ball_gold.png', need: tr('5 conquistas', '5 achievements'), unlocked: () => progress.ballUnlocked('dourada') },
+  { id: 'neon', name: 'Neon', tex: 'textures/props/ball_neon.png', need: tr('10 conquistas', '10 achievements'), unlocked: () => progress.ballUnlocked('neon') },
+  { id: 'retro', name: tr('Retrô', 'Retro'), tex: 'textures/props/ball_retro.png', need: tr('Campeão da Copa', 'Cup Champion'), unlocked: () => progress.ballUnlocked('retro') },
 ] as const;
 
 type Data = {
@@ -78,7 +79,7 @@ class ProgressStore {
   }
   private ballsSeen = new Set<string>();
   private checkBalls() {
-    for (const b of BALLS) if (b.unlocked() && !this.ballsSeen.has(b.id)) { this.ballsSeen.add(b.id); setTimeout(() => toast(`Bola ${b.name} liberada!`, 'Escolha em Conquistas → Bola da partida.'), 1800); }
+    for (const b of BALLS) if (b.unlocked() && !this.ballsSeen.has(b.id)) { this.ballsSeen.add(b.id); setTimeout(() => toast(tr(`Bola ${b.name} liberada!`, `${b.name} ball unlocked!`), tr('Escolha em Conquistas → Bola da partida.', 'Choose it in Achievements → Match ball.')), 1800); }
   }
   reset() { this.data = structuredClone(DEF); this.save(); }
 }

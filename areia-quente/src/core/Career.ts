@@ -1,4 +1,5 @@
 import TEAMS from '../data/teams.json';
+import { tr } from './Lang';
 
 /** Modo Carreira: temporadas com liga (pontos corridos, sem empate), playoffs, evolução do elenco,
  *  metas da diretoria, reputação e convites de outras seleções. Lógica pura + persistência no navegador. */
@@ -26,7 +27,7 @@ export type CareerState = {
   offers: string[];
 };
 
-const OBJ_LABEL: Record<Season['objective'], string> = { top6: 'Terminar a liga entre os 6', top4: 'Chegar aos playoffs (top 4)', final: 'Chegar à final', champion: 'Ser campeão' };
+const OBJ_LABEL: Record<Season['objective'], string> = { top6: tr('Terminar a liga entre os 6', 'Finish the league in the top 6'), top4: tr('Chegar aos playoffs (top 4)', 'Reach the playoffs (top 4)'), final: tr('Chegar à final', 'Reach the final'), champion: tr('Ser campeão', 'Be champion') };
 export const objectiveLabel = (o: Season['objective']) => OBJ_LABEL[o];
 export const teamById = (id: string) => ALL_TEAMS.find((t) => t.id === id)!;
 
@@ -103,7 +104,7 @@ export function newSeason(n: number, myTeam: string, reputation: number, seed = 
   return { n, teams, rounds: roundRobin(teams), round: 0, phase: 'league', semis: [], final: null, objective, scorers: {}, strength };
 }
 
-export function newCareer(team: string, kit: 'home' | 'away', coach = 'Técnico'): CareerState {
+export function newCareer(team: string, kit: 'home' | 'away', coach = tr('Técnico', 'Coach')): CareerState {
   return { team, kit, coach, season: newSeason(1, team, 30), bonus: {}, points: 3, reputation: 30, history: [], titles: { league: 0, playoff: 0 }, offers: [] };
 }
 

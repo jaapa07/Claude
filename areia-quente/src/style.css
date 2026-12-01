@@ -533,3 +533,21 @@ html.touch .btn.sel, html.touch .btn:hover { transform: skewX(-6deg) scale(1.02)
   .overlay h1.title { font-size: 20px !important; margin: 0 0 2px !important; }
   .menu .btn { font-size: 15px; padding: 5px 14px; }
 }
+
+/* ---------- idioma ---------- */
+#langpick { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: #08101f url('/assets/ui/sand_wipe.jpg') center/cover; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#langpick .logo { width: min(320px, 50vw); filter: drop-shadow(0 8px 0 rgba(0,0,0,0.3)); }
+#langpick .q { font-family: var(--title); font-size: 20px; text-shadow: 0 3px 0 rgba(0,0,0,0.5); text-align: center; }
+#langpick .opts { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+#langpick .btn { min-width: 220px; display: flex; align-items: center; gap: 12px; font-size: 24px; }
+#langpick .btn img { width: 42px; height: 28px; border: 2px solid var(--ink); border-radius: 4px; transform: skewX(6deg); }
+@media (max-height: 500px) { #langpick { gap: 10px; } #langpick .logo { width: 180px; } #langpick .btn { min-width: 170px; font-size: 18px; } }
+#langtoggle { position: fixed; z-index: 40; top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 12px); display: none; gap: 0;
+  border: 3px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 0 var(--ink); }
+#langtoggle button { font-family: var(--title); font-size: 16px; padding: 6px 12px; border: 0; background: #ddd; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+#langtoggle button.on { background: var(--gold); }
+/* selo do modo dos botões de toque em inglês */
+html[lang="en"] #touch.atk .t-btns::before { content: 'ATTACK'; }
+html[lang="en"] #touch.sup .t-btns::before { content: 'SUPPORT'; }
+html[lang="en"] #touch.def .t-btns::before { content: 'DEFENSE'; }

@@ -1,0 +1,76 @@
+{
+ "sections": [
+  {
+   "title": "Game",
+   "items": [
+    "KING OF THE BEACH — 3D arcade beach soccer",
+    "Design, code, animations and asset pipeline generated with Claude Code"
+   ]
+  },
+  {
+   "title": "Characters, scenery and interface",
+   "items": [
+    "Kenney (kenney.nl) — Animated Characters, Mini Characters, City Kit, Nature Kit, Watercraft Kit, Furniture Kit, Particle Pack, Smoke Particles, Input Prompts, Impact & Interface Sounds — CC0"
+   ]
+  },
+  {
+   "title": "Animations",
+   "items": [
+    "Mixamo (Adobe) — goalkeeper (dives, catch, high claim, distribution, long kick), header, bicycle kick, slide tackle, fall, penalty, throw-in, sideways and backwards running, freestyle",
+    "Quaternius — Universal Animation Library (CC0): run, jog, sprint, walk, idle, dance, talk, fall",
+    "CMU Graphics Lab Motion Capture Database — mocap.cs.cmu.edu (funded by NSF EIA-0196217): soccer kicks, cartwheel, jumping jacks, wave, stretch, throw",
+    "Retargeting and original clips (bicycle kick, scissor kick, diving header, goalkeeper, referee) made in Blender via script"
+   ]
+  },
+  {
+   "title": "Textures and skies",
+   "items": [
+    "ambientCG — Ground080, Ground093C — CC0",
+    "Poly Haven — Kloofendal 48d Partly Cloudy, Qwantani Sunset, Qwantani Night (Greg Zaal, Jarod Guest) — CC0"
+   ]
+  },
+  {
+   "title": "Music",
+   "items": [
+    "\"Mad Bossa\" — spring-spring",
+    "\"Funky House\" — Of Far Different Nature",
+    "\"Crystal Beach\" — iamoneabe",
+    "\"Fever Stadium\" — mintodog",
+    "(all CC0 via OpenGameArt)"
+   ]
+  },
+  {
+   "title": "Sounds",
+   "items": [
+    "Crowd — starninjas, nocturnalvanguard, expl0it3r",
+    "Waves — qubodup / jasinski",
+    "Seagulls — rango-mango",
+    "Sand — peludo",
+    "(all CC0 via OpenGameArt)",
+    "Whistles synthesized for the game"
+   ]
+  },
+  {
+   "title": "Fonts",
+   "items": [
+    "Bungee — David Jonathan Ross (OFL)",
+    "Rubik — Hubert & Fischer (OFL)"
+   ]
+  },
+  {
+   "title": "Technology",
+   "items": [
+    "three.js",
+    "Howler.js",
+    "Vite + TypeScript",
+    "Blender (bpy) for the asset pipeline"
+   ]
+  },
+  {
+   "title": "National teams",
+   "items": [
+    "All players, nicknames, crests and sponsors are fictional."
+   ]
+  }
+ ]
+}

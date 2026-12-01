@@ -5,6 +5,7 @@ import { input, type DeviceId } from '../core/Input';
 import { audio } from '../core/Audio';
 import { settings } from '../core/Save';
 import { t } from '../core/Strings';
+import { tr } from '../core/Lang';
 import { FX } from '../vfx/Effects';
 import { Hud } from '../ui/Hud';
 import { Ball, BALL_R, FIELD, ballistic } from './Ball';
@@ -184,12 +185,12 @@ export class Match {
         p.pos.set(-4, 0, 3); p.yaw = 0.4; p.ath.play('juggle', 0); p.sync();
         this.ball.place(-3.6, 3.5, 1.0);
         this.cam.playPath([{ p: new THREE.Vector3(-1.5, 1.6, 7.5), l: new THREE.Vector3(-4, 1.2, 3), t: 0 }, { p: new THREE.Vector3(-6.5, 1.4, 7.0), l: new THREE.Vector3(-4, 1.3, 3), t: 4.2 }]);
-        this.hud.lower(p, 'Aquecimento');
+        this.hud.lower(p, tr('Aquecimento', 'Warm-up'));
       } else if (step === 2) {
         const p = this.star(this.teams[1]);
         p.pos.set(5, 0, 2); p.yaw = -0.5; p.ath.play('stretch', 0); p.sync();
         this.cam.playPath([{ p: new THREE.Vector3(8.5, 2.2, 7.5), l: new THREE.Vector3(5, 1.0, 2), t: 0 }, { p: new THREE.Vector3(3, 1.8, 7.8), l: new THREE.Vector3(5, 1.1, 2), t: 4.2 }]);
-        this.hud.lower(p, 'Aquecimento');
+        this.hud.lower(p, tr('Aquecimento', 'Warm-up'));
       } else if (step === 3) {
         // perfilados
         this.teams.forEach((tm, s) => tm.players.forEach((p, i) => {
@@ -359,7 +360,7 @@ export class Match {
         if (Math.abs(nx - gx) > FIELD.PEN - 0.5 || Math.sign(nx - gx) === Math.sign(gx) && Math.abs(nx) > FIELD.HL) p.vel.x = 0;
         if (Math.abs(nz) > FIELD.HW - 1) p.vel.z = 0;
       } else p.vel.multiplyScalar(Math.exp(-10 * dt));
-      this.hud.msg(input.touch ? 'Goleiro com a bola: toque PASSE ou LANÇAR' : 'Goleiro com a bola: J passa · segure K para lançar');
+      this.hud.msg(input.touch ? tr('Goleiro com a bola: toque PASSE ou LANÇAR', 'Keeper has the ball: tap PASS or THROW') : tr('Goleiro com a bola: J passa · segure K para lançar', 'Keeper has the ball: J passes · hold K to throw'));
       if (input.pressed(dev, 'pass')) { this.doPass(p, this.aimOf(dev, mv), false); this.hud.msg(null); }
       else if (input.held(dev, 'shoot')) p.shootHold = Math.min(1, p.shootHold + dt * 1.0);
       else if (input.released(dev, 'shoot')) { this.longThrow(p, Math.max(0.5, p.shootHold)); p.shootHold = 0; this.hud.msg(null); }
@@ -403,7 +404,7 @@ export class Match {
     if (!o || o === p || o.team !== p.team || o.device || o.isGK && this.ball.held || (o.kick && !o.kick.done) || this.requestT > 0) return false;
     this.requestT = 0.8;
     this.doPass(o, null, lob, p);
-    this.hud.worldPop(lob ? 'NO ALTO!' : 'TOCA!', p.pos.clone().setY(2.3), this.world.camera, '#ffffff');
+    this.hud.worldPop(lob ? tr('NO ALTO!', 'UP HIGH!') : tr('TOCA!', 'PASS IT!'), p.pos.clone().setY(2.3), this.world.camera, '#ffffff');
     return true;
   }
   /** Marcação assistida (botão MARCAR): direção até quem está com a bola, ou até onde a bola vai estar. */
@@ -1457,7 +1458,7 @@ export class Match {
     // bola aérea ao alcance do jogador humano: aviso "CHUTE!" (bicicleta / voleio / cabeçada)
     const aerialMe = live && this.state === 'play' ? humans.find((p) => !this.ball.owner && this.aerialChance(p) && this.ball.vel.y < 1.5 && this.ball.speed > 3) ?? null : null;
     this.aerialCue = !!aerialMe;
-    if (aerialMe && this.ball.lastTouch !== this.cueFor) { this.cueFor = this.ball.lastTouch; h.worldPop('CHUTE!', aerialMe.pos.clone().setY(2.6), cam, '#ffd21f'); }
+    if (aerialMe && this.ball.lastTouch !== this.cueFor) { this.cueFor = this.ball.lastTouch; h.worldPop(tr('CHUTE!', 'SHOOT!'), aerialMe.pos.clone().setY(2.6), cam, '#ffd21f'); }
     if (!this.ball.airborne) this.cueFor = null;
     // indicador do passe: quem recebe se o jogador apertar PASSE agora
     const carrier = humans.find((p) => (this.ball.owner === p && !this.ball.held) || (this.sp?.taker === p && this.state !== 'play')) ?? null;

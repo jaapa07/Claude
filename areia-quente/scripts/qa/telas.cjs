@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const DIST = path.join(__dirname, '..', '..', 'dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2', '.woff': 'font/woff', '.mp3': 'audio/mpeg' };
+const LANG_QA = process.env.LANG_QA || 'pt';
 const SIZES = (process.env.SIZES || '667x375,780x360,844x390,932x430,844x330,667x320').split(',').map((s) => s.split('x').map(Number));
 const OUT = path.join(__dirname, '..', '..', 'docs', 'qa', 'telas') + '/';
 fs.mkdirSync(OUT, { recursive: true });
@@ -14,6 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (const [w, h] of SIZES) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
     const page = await ctx.newPage();
+    await page.addInitScript((l) => { try { localStorage.setItem('aq.lang', l); } catch {} }, LANG_QA);
     await page.route('http://game.local/**', (r) => { const f = path.join(DIST, decodeURIComponent(new URL(r.request().url()).pathname)); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); });
     await page.goto('http://game.local/celular.html');
     await page.waitForFunction(() => window.__game?.flow.scene === 'title', null, { timeout: 180000 });

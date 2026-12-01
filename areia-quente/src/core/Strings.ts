@@ -1,6 +1,8 @@
-import S from '../data/strings.pt-BR.json';
+import PT from '../data/strings.pt-BR.json';
+import EN from '../data/strings.en.json';
+import { lang } from './Lang';
 
-const strings = S as Record<string, any>;
-/** Texto em pt-BR; nenhum texto de interface fica fixo no código. */
+const strings = (lang.en ? EN : PT) as Record<string, any>;
+/** Texto da interface no idioma escolhido (pt-BR ou inglês). */
 export const t = (k: string): string => (typeof strings[k] === 'string' ? strings[k] : k);
 export const tips = (): string[] => strings.tips as string[];
