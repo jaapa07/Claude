@@ -1,5 +1,6 @@
 import { input } from '../core/Input';
 import { settings } from '../core/Save';
+import { tr } from '../core/Lang';
 import type { Flow } from './Flow';
 
 /**
@@ -11,19 +12,19 @@ type Mode = 'atk' | 'sup' | 'def';
 
 const ACTIONS: [string, string, string][] = [
   // ação, rótulo, classe de posição
-  ['shoot', 'CHUTE', 'b-shoot'],
-  ['pass', 'PASSE', 'b-pass'],
-  ['lob', 'LENÇOL', 'b-lob'],
-  ['tackle', 'CARRINHO', 'b-tackle'],
-  ['press', 'MARCAR', 'b-press'],
-  ['trick', 'FIRULA', 'b-trick'],
-  ['sprint', 'CORRER', 'b-sprint'],
-  ['fire', 'FOGO', 'b-fire'],
+  ['shoot', tr('CHUTE', 'SHOOT'), 'b-shoot'],
+  ['pass', tr('PASSE', 'PASS'), 'b-pass'],
+  ['lob', tr('LENÇOL', 'LOB'), 'b-lob'],
+  ['tackle', tr('CARRINHO', 'TACKLE'), 'b-tackle'],
+  ['press', tr('MARCAR', 'PRESS'), 'b-press'],
+  ['trick', tr('FIRULA', 'TRICK'), 'b-trick'],
+  ['sprint', tr('CORRER', 'SPRINT'), 'b-sprint'],
+  ['fire', tr('FOGO', 'FIRE'), 'b-fire'],
 ];
 /** dica mostrada quando o jogador toca num botão que não pode agir agora */
 const HINTS: Record<string, string> = {
-  shoot: 'Chegue na bola para chutar', pass: 'Sem a bola: toque perto dela', lob: 'Só com a bola', trick: 'Só com a bola nos pés',
-  fire: 'Faça jogadas de estilo para encher a barra do FOGO', tackle: 'Chegue perto do adversário', press: '', sprint: '',
+  shoot: tr('Chegue na bola para chutar', 'Get to the ball to shoot'), pass: tr('Sem a bola: toque perto dela', 'No ball: tap when near it'), lob: tr('Só com a bola', 'Only with the ball'), trick: tr('Só com a bola nos pés', 'Only with the ball at your feet'),
+  fire: tr('Faça jogadas de estilo para encher a barra do FOGO', 'Pull off style moves to fill the FIRE bar'), tackle: tr('Chegue perto do adversário', 'Get close to an opponent'), press: '', sprint: '',
 };
 
 export class TouchControls {
@@ -54,8 +55,8 @@ export class TouchControls {
     r.innerHTML = `<div class="t-zone"></div><div class="t-stick"><div class="t-knob"></div></div>
       <div class="t-btns">${ACTIONS.map(([a, l, c]) => `<div class="t-btn ${c}" data-a="${a}"><span>${l}</span></div>`).join('')}</div>
       <div class="t-hint"></div>
-      <div class="t-top"><div class="t-fire">🔥 FOGO</div><div class="t-skip">PULAR ▶▶</div><div class="t-pause">❚❚</div></div>
-      <div class="t-combo">segure CHUTE + toque PASSE = chapéu</div>`;
+      <div class="t-top"><div class="t-fire">${tr('🔥 FOGO', '🔥 FIRE')}</div><div class="t-skip">${tr('PULAR ▶▶', 'SKIP ▶▶')}</div><div class="t-pause">❚❚</div></div>
+      <div class="t-combo">${tr('segure CHUTE + toque PASSE = chapéu', 'hold SHOOT + tap PASS = sombrero')}</div>`;
     document.getElementById('app')!.appendChild(r);
     this.stickBase = r.querySelector('.t-stick')!;
     this.stickKnob = r.querySelector('.t-knob')!;
@@ -237,20 +238,20 @@ export class TouchControls {
     this.root.style.setProperty('--heat', heat.toFixed(2));
     const av = this.avail;
     if (this.mode === 'atk') {
-      this.label('shoot', gkHold ? 'LANÇAR' : 'CHUTE');
-      this.label('pass', 'PASSE');
-      this.label('lob', 'LENÇOL');
-      this.label('trick', 'FIRULA');
+      this.label('shoot', gkHold ? tr('LANÇAR', 'THROW') : tr('CHUTE', 'SHOOT'));
+      this.label('pass', tr('PASSE', 'PASS'));
+      this.label('lob', tr('LENÇOL', 'LOB'));
+      this.label('trick', tr('FIRULA', 'TRICK'));
       av.shoot = hasBall || taker || near; av.pass = hasBall || taker || near; av.lob = av.pass && !gkHold; av.trick = hasBall && !gkHold;
     } else if (this.mode === 'sup') {
-      this.label('shoot', 'CHUTE');
-      this.label('pass', 'PEDIR');
-      this.label('lob', 'PEDIR ALTO');
+      this.label('shoot', tr('CHUTE', 'SHOOT'));
+      this.label('pass', tr('PEDIR', 'CALL'));
+      this.label('lob', tr('PEDIR ALTO', 'CALL HIGH'));
       av.shoot = near; av.pass = mateCpu && !set; av.lob = mateCpu && !set; av.trick = false;
     } else {
-      this.label('shoot', 'CHUTE');
-      this.label('pass', 'TROCAR');
-      this.label('lob', 'CRUZAR');
+      this.label('shoot', tr('CHUTE', 'SHOOT'));
+      this.label('pass', tr('TROCAR', 'SWITCH'));
+      this.label('lob', tr('CRUZAR', 'CROSS'));
       av.shoot = near; av.pass = true; av.trick = false; av.lob = training;
     }
     av.tackle = !hasBall && !set;
@@ -281,7 +282,7 @@ export function setupMobileBrowser() {
   }, { passive: false });
   const rot = document.createElement('div');
   rot.id = 'rotate';
-  rot.innerHTML = '<div class="phone"></div><b>Gire o aparelho</b><span>Rei da Praia é jogado na horizontal</span>';
+  rot.innerHTML = `<div class="phone"></div><b>${tr('Gire o aparelho', 'Rotate your device')}</b><span>${tr('Rei da Praia é jogado na horizontal', 'Rei da Praia is played in landscape')}</span>`;
   document.getElementById('app')!.appendChild(rot);
   // depois de girar, o iOS às vezes informa o tamanho antigo: força novo cálculo
   addEventListener('orientationchange', () => setTimeout(() => dispatchEvent(new Event('resize')), 350));

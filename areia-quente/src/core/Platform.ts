@@ -2,6 +2,8 @@
  * Plataforma do jogo: versão PC (teclado/controle, gráficos altos) ou versão Celular (iPhone/Android: toque, gráficos leves).
  * Ordem de decisão: página (pc.html / celular.html) → ?plataforma=pc|celular → escolha salva → detecção automática.
  */
+import { tr } from './Lang';
+
 export type PlatformId = 'pc' | 'mobile';
 
 function detect(): PlatformId {
@@ -19,7 +21,7 @@ function detect(): PlatformId {
 export const platform = {
   id: detect(),
   get mobile() { return this.id === 'mobile'; },
-  get label() { return this.id === 'mobile' ? 'VERSÃO CELULAR' : 'VERSÃO PC'; },
+  get label() { return this.id === 'mobile' ? tr('VERSÃO CELULAR', 'MOBILE VERSION') : tr('VERSÃO PC', 'PC VERSION'); },
   /** troca de versão: guarda a escolha e recarrega na página certa */
   switchTo(id: PlatformId) {
     try { localStorage.setItem('aq.platform', id); } catch { /* sem armazenamento */ }

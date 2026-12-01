@@ -1,3 +1,4 @@
+import { posL } from '../core/I18nData';
 import * as THREE from 'three';
 import { A } from '../core/Assets';
 import { t } from '../core/Strings';
@@ -167,7 +168,7 @@ export class Hud {
   lower(p: Player | null, sub = '') {
     if (!p) { this.lowerEl.style.display = 'none'; return; }
     this.lowerEl.style.display = 'flex';
-    this.lowerEl.innerHTML = `<img src="${A(`ui/emblems/${p.team.id}.png`)}"><div><div class="n">${p.data.number} · ${p.data.name}</div><div class="s">${sub || p.data.pos + ' · ' + p.team.data.name}</div></div>`;
+    this.lowerEl.innerHTML = `<img src="${A(`ui/emblems/${p.team.id}.png`)}"><div><div class="n">${p.data.number} · ${p.data.name}</div><div class="s">${sub || posL(p.data.pos) + ' · ' + p.team.data.name}</div></div>`;
   }
   challenge(lines: { text: string; ok: boolean }[] | null) {
     this.chEl.style.display = lines ? 'block' : 'none';

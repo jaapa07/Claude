@@ -6,6 +6,7 @@ import { assets } from '../core/Assets';
 import { audio } from '../core/Audio';
 import { progress } from '../core/Progress';
 import { input } from '../core/Input';
+import { tr } from '../core/Lang';
 
 export type MiniKind = 'pk' | 'juggle' | 'target';
 export type MiniResult = { kind: MiniKind; score: number; best: boolean; record: number; stars: number; label: string };
@@ -71,20 +72,20 @@ export class PenaltyGame extends MiniGame {
   }
   private show() {
     const dots = [0, 1, 2, 3, 4].map((i) => (i < this.kicks.length ? (this.kicks[i] ? '●' : '✕') : '○')).join(' ');
-    this.panel([`PÊNALTIS DE OURO · cobrança ${Math.min(5, this.kicks.length + 1)}/5`, dots, `Recorde: ${progress.data.records.pk}/5`, input.touch ? 'Mire com o joystick · segure CHUTE para a força' : 'Mire com o direcional · segure [K] para a força']);
+    this.panel([tr(`PÊNALTIS DE OURO · cobrança ${Math.min(5, this.kicks.length + 1)}/5`, `GOLDEN PENALTIES · kick ${Math.min(5, this.kicks.length + 1)}/5`), dots, tr(`Recorde: ${progress.data.records.pk}/5`, `Record: ${progress.data.records.pk}/5`), input.touch ? tr('Mire com o joystick · segure CHUTE para a força', 'Aim with the joystick · hold SHOOT for power') : tr('Mire com o direcional · segure [K] para a força', 'Aim with the D-pad · hold [K] for power')]);
   }
   private result(ok: boolean) {
     if (!this.waiting) return;
     this.waiting = false;
     this.kicks.push(ok);
-    this.m.hud.big(ok ? 'GOL!' : 'DEFENDEU!', ok);
+    this.m.hud.big(ok ? tr('GOL!', 'GOAL!') : tr('DEFENDEU!', 'SAVED!'), ok);
     audio.crowdReact(ok ? 'goal' : 'ooh', 0.9);
     this.show();
     this.nextT = 1.8;
     if (this.kicks.length >= 5) {
       const n = this.kicks.filter(Boolean).length;
       if (n === 5) progress.add('pk_ouro');
-      this.finish(n, `${n}/5 gols`, n >= 5 ? 3 : n >= 4 ? 2 : n >= 3 ? 1 : 0, 'pk');
+      this.finish(n, tr(`${n}/5 gols`, `${n}/5 goals`), n >= 5 ? 3 : n >= 4 ? 2 : n >= 3 ? 1 : 0, 'pk');
     }
   }
   update(dt: number) {
@@ -120,12 +121,12 @@ export class JuggleGame extends MiniGame {
     this.show();
   }
   private show() {
-    this.panel([`EMBAIXADINHAS: ${this.count}`, `Perfeitas: ${this.perfect} · Recorde: ${progress.data.records.juggle}`, `Tempo: ${Math.ceil(this.time)}s`, input.touch ? 'Toque FIRULA quando a bola descer · não deixe cair' : 'Aperte [I] quando a bola descer · não deixe cair']);
+    this.panel([tr(`EMBAIXADINHAS: ${this.count}`, `KEEPY-UPPIES: ${this.count}`), tr(`Perfeitas: ${this.perfect} · Recorde: ${progress.data.records.juggle}`, `Perfect: ${this.perfect} · Record: ${progress.data.records.juggle}`), tr(`Tempo: ${Math.ceil(this.time)}s`, `Time: ${Math.ceil(this.time)}s`), input.touch ? tr('Toque FIRULA quando a bola descer · não deixe cair', 'Tap TRICK as the ball drops · don\'t let it fall') : tr('Aperte [I] quando a bola descer · não deixe cair', 'Press [I] as the ball drops · don\'t let it fall')]);
   }
   update(dt: number) {
     if (this.done) return;
     const m = this.m;
-    if (this.started) { this.time -= dt; if (this.time <= 0) this.end('TEMPO!'); }
+    if (this.started) { this.time -= dt; if (this.time <= 0) this.end(tr('TEMPO!', 'TIME!')); }
     // câmera acompanha o jogador
     m.cam.look.lerp(this.me.pos.clone().setY(1.0), 0.05);
     m.cam.pos.lerp(this.me.pos.clone().add(new THREE.Vector3(2.5, 2.2, 6.5)), 0.05);
@@ -136,20 +137,20 @@ export class JuggleGame extends MiniGame {
     const y = this.m.ball.pos.y;
     this.started = true;
     this.count++;
-    if (this.count > 1 && y > 0.4 && y < 0.85) { this.perfect++; this.m.hud.worldPop('PERFEITO!', p.pos.clone().setY(2.4), this.m.world.camera, '#7fd2ff'); }
+    if (this.count > 1 && y > 0.4 && y < 0.85) { this.perfect++; this.m.hud.worldPop(tr('PERFEITO!', 'PERFECT!'), p.pos.clone().setY(2.4), this.m.world.camera, '#7fd2ff'); }
     if (this.count % 10 === 0) { this.m.hud.big(`${this.count}!`, true); audio.crowdReact('applause', 0.7); }
     if (this.count >= 25) progress.add('embaixadinha');
     this.show();
   }
-  bounce(speed: number) { if (this.started && speed > 0.5) this.end('CAIU!'); }
+  bounce(speed: number) { if (this.started && speed > 0.5) this.end(tr('CAIU!', 'DROPPED!')); }
   private end(msg: string) {
     if (this.done) return;
-    this.m.hud.big(msg, msg === 'TEMPO!');
+    this.m.hud.big(msg, msg === tr('TEMPO!', 'TIME!'));
     const score = this.count + this.perfect;
-    this.finish(score, `${this.count} embaixadinhas (+${this.perfect} perfeitas)`, score >= 40 ? 3 : score >= 20 ? 2 : score >= 8 ? 1 : 0, 'juggle');
+    this.finish(score, tr(`${this.count} embaixadinhas (+${this.perfect} perfeitas)`, `${this.count} keepy-uppies (+${this.perfect} perfect)`), score >= 40 ? 3 : score >= 20 ? 2 : score >= 8 ? 1 : 0, 'juggle');
   }
   goal() { return true; }
-  out() { this.end('SAIU!'); return true; }
+  out() { this.end(tr('SAIU!', 'OUT!')); return true; }
 }
 
 type Target = { sprite: THREE.Sprite; z: number; y: number; r: number; pts: number; moving: boolean; hit: number };
@@ -184,7 +185,7 @@ export class TargetGame extends MiniGame {
     const m = this.m;
     if (this.shots >= 10) {
       if (this.score >= 500) progress.add('mira');
-      this.finish(this.score, `${this.score} pontos`, this.score >= 600 ? 3 : this.score >= 350 ? 2 : this.score >= 150 ? 1 : 0, 'target');
+      this.finish(this.score, tr(`${this.score} pontos`, `${this.score} points`), this.score >= 600 ? 3 : this.score >= 350 ? 2 : this.score >= 150 ? 1 : 0, 'target');
       return;
     }
     const x = 6 + Math.random() * 4, z = (Math.random() - 0.5) * 10;
@@ -198,8 +199,8 @@ export class TargetGame extends MiniGame {
     this.show();
   }
   private show() {
-    this.panel([`TIRO AO ALVO · bola ${Math.min(10, this.shots + 1)}/10`, `Pontos: ${this.score} · Recorde: ${progress.data.records.target}`,
-      'Amarelo 100 · azul 50 · rosa (móvel, a partir da 6ª) 150 · rede 10']);
+    this.panel([tr(`TIRO AO ALVO · bola ${Math.min(10, this.shots + 1)}/10`, `TARGET PRACTICE · ball ${Math.min(10, this.shots + 1)}/10`), tr(`Pontos: ${this.score} · Recorde: ${progress.data.records.target}`, `Points: ${this.score} · Record: ${progress.data.records.target}`),
+      tr('Amarelo 100 · azul 50 · rosa (móvel, a partir da 6ª) 150 · rede 10', 'Yellow 100 · blue 50 · pink (moving, from the 6th) 150 · net 10')]);
   }
   private result(pts: number, label: string) {
     if (!this.waiting) return;
@@ -224,7 +225,7 @@ export class TargetGame extends MiniGame {
     if (!this.waiting) { this.nextT -= dt; if (this.nextT <= 0) this.next(); return; }
     if (!b.owner && b.lastTouch === this.me) {
       this.waitT += dt;
-      if ((this.waitT > 1.2 && b.speed < 0.8) || this.waitT > 5) this.result(0, 'FRACO!');
+      if ((this.waitT > 1.2 && b.speed < 0.8) || this.waitT > 5) this.result(0, tr('FRACO!', 'TOO WEAK!'));
     }
   }
   goal(p: THREE.Vector3) {
@@ -234,11 +235,11 @@ export class TargetGame extends MiniGame {
       const d = Math.hypot(p.z - tg.z, p.y - tg.y);
       if (d < tg.r && (!best || tg.pts > best.pts)) best = tg;
     }
-    if (best) { best.hit = 0.4; this.m.fx.kickBurst(new THREE.Vector3(FIELD.HL, best.y, best.z), new THREE.Vector3(1, 0, 0), 1, best.pts >= 150); this.result(best.pts, `NO ALVO! +${best.pts}`); }
-    else this.result(10, 'NA REDE');
+    if (best) { best.hit = 0.4; this.m.fx.kickBurst(new THREE.Vector3(FIELD.HL, best.y, best.z), new THREE.Vector3(1, 0, 0), 1, best.pts >= 150); this.result(best.pts, tr(`NO ALVO! +${best.pts}`, `ON TARGET! +${best.pts}`)); }
+    else this.result(10, tr('NA REDE', 'IN THE NET'));
     return true;
   }
-  out() { this.result(0, 'FORA!'); return true; }
+  out() { this.result(0, tr('FORA!', 'WIDE!')); return true; }
 }
 
 export function makeMini(kind: MiniKind): MiniGame {
