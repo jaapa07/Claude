@@ -1048,6 +1048,33 @@ const SUITES = {
     await g.waitScene('menu', 60000);
     check(await g.ev(() => window.__game.flow.cup?.done && window.__game.flow.cup.champion === window.__game.flow.cup.team), 'copa concluída e campeão registrado', n);
   },
+
+  /** Idioma: tela de escolha na primeira abertura, inglês de ponta a ponta e troca PT | EN no título. */
+  async idioma(g, n) {
+    check(await g.ev(() => !!document.querySelector('#langpick') && !window.__game.flow.match && window.__game.flow.scene !== 'title'), 'primeira abertura mostra "Escolha o idioma · Choose your language" antes do jogo', n);
+    await g.shot('idioma_escolha');
+    const en = await g.center('#langpick [data-l="en"]');
+    await g.page.touchscreen.tap(en.x, en.y);
+    await g.page.waitForFunction(() => window.__game?.flow.scene === 'title', null, { timeout: 180000 });
+    const t1 = await g.ev(() => ({ press: document.querySelector('.press')?.textContent, logo: document.querySelector('.title-screen .logo')?.getAttribute('src'), lang: document.documentElement.lang, saved: localStorage.getItem('aq.lang'), toggle: getComputedStyle(document.getElementById('langtoggle')).display }));
+    check(t1.press === 'TAP TO START' && /logo_en/.test(t1.logo) && t1.lang === 'en' && t1.saved === 'en', `inglês escolhido: título em inglês (${JSON.stringify(t1)})`, n);
+    check(t1.toggle !== 'none', 'seletor PT | EN aparece no título', n);
+    await g.shot('idioma_titulo_en');
+    // menu e partida em inglês
+    await g.page.touchscreen.tap(400, 200); await g.waitScene('menu');
+    const menu = await g.ev(() => [...document.querySelectorAll('.mainmenu .mtile b')].map((b) => b.textContent));
+    check(menu.includes('Friendly') && menu.some((x) => /Cup/.test(x)), `menu em inglês (${menu.join(', ')})`, n);
+    check(await g.ev(() => getComputedStyle(document.getElementById('langtoggle')).display === 'none'), 'seletor de idioma some fora do título', n);
+    // volta para PT pelo seletor do título
+    await g.ev(() => window.__game.flow.title()); await g.waitScene('title');
+    await sleep(500);
+    const pt = await g.center('#langtoggle [data-l="pt"]');
+    await g.page.touchscreen.tap(pt.x, pt.y);
+    await g.page.waitForFunction(() => window.__game?.flow.scene === 'title' && document.querySelector('.press'), null, { timeout: 180000 });
+    const t2 = await g.ev(() => ({ press: document.querySelector('.press')?.textContent, saved: localStorage.getItem('aq.lang') }));
+    check(t2.press === 'TOQUE PARA COMEÇAR' && t2.saved === 'pt', `PT no título volta para português (${JSON.stringify(t2)})`, n);
+    check(await g.ev(() => !document.querySelector('#langpick')), 'depois de escolhido, a tela de idioma não aparece de novo', n);
+  },
 };
 
 (async () => {
@@ -1058,7 +1085,7 @@ const SUITES = {
     let g;
     console.log('▶', name);
     try {
-      g = await open({ gamepads: name === 'twoplayers' ? 2 : 0, iphone: name === 'iphone' || name === 'toques' || name === 'goleiro' || name === 'copacelular' });
+      g = await open({ gamepads: name === 'twoplayers' ? 2 : 0, iphone: ['iphone', 'toques', 'goleiro', 'copacelular', 'idioma'].includes(name), lang: name === 'idioma' ? 'none' : 'pt' });
       await SUITES[name](g, notes);
     } catch (e) {
       notes.push('✘ exceção: ' + String(e.message || e).split('\n')[0]); notes.failed = true;

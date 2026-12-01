@@ -2,7 +2,7 @@ import { posL } from '../core/I18nData';
 import * as THREE from 'three';
 import { A } from '../core/Assets';
 import { t } from '../core/Strings';
-import { tr } from '../core/Lang';
+import { tr, ord } from '../core/Lang';
 import type { Team } from '../match/Team';
 import type { Player } from '../match/Player';
 
@@ -72,7 +72,7 @@ export class Hud {
 
   setScore(a: number, b: number) { this.goals[0].textContent = String(a).padStart(2, '0'); this.goals[1].textContent = String(b).padStart(2, '0'); }
   setClock(period: number, sec: number, extra = false) {
-    this.per.textContent = extra ? tr('PRORR.', 'EXTRA') : `${period}${t('period')}`;
+    this.per.textContent = extra ? tr('PRORR.', 'EXTRA') : `${ord(period)}${t('period')}`;
     const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
     this.time.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }

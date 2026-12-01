@@ -7,7 +7,8 @@ import { platform } from '../core/Platform';
 import { input, type DeviceId } from '../core/Input';
 import { settings, cupStore, DEFAULT_KEYS, type CupState } from '../core/Save';
 import { t, tips } from '../core/Strings';
-import { tr } from '../core/Lang';
+import { tr, lang } from '../core/Lang';
+import { posL } from '../core/I18nData';
 import { Match, type MatchOpts, type MatchResult } from '../match/Match';
 import type { Team, Formation } from '../match/Team';
 import TEAMS from '../data/teams.json';
@@ -175,7 +176,7 @@ export class Flow {
 
   // ------------------------------------------------------------------ boot
   async boot() {
-    const el = html(`<div class="screen boot"><img class="logo" src="${A('ui/logo.png')}"><div class="bar"><i></i></div><div class="pct title">0%</div></div>`);
+    const el = html(`<div class="screen boot"><img class="logo" src="${A(lang.en ? 'ui/logo_en.png' : 'ui/logo.png')}"><div class="bar"><i></i></div><div class="pct title">0%</div></div>`);
     this.mount(el);
     const bar = el.querySelector('.bar i') as HTMLElement, pct = el.querySelector('.pct') as HTMLElement;
     await assets.loadAll([...CORE_ITEMS, ...World.arenaItems('copacabana')], (f) => { bar.style.width = `${f * 100}%`; pct.textContent = `${Math.round(f * 100)}%`; });
@@ -188,7 +189,7 @@ export class Flow {
   title() {
     this.scene = 'title';
     this.clearShow();
-    this.mount(html(`<div class="screen title-screen"><img class="logo" src="${A('ui/logo.png')}"><div class="press">${input.touch ? tr('TOQUE PARA COMEÇAR', 'TAP TO START') : t('press_start')}</div><div class="plat">${platform.label}</div>
+    this.mount(html(`<div class="screen title-screen"><img class="logo" src="${A(lang.en ? 'ui/logo_en.png' : 'ui/logo.png')}"><div class="press">${input.touch ? tr('TOQUE PARA COMEÇAR', 'TAP TO START') : t('press_start')}</div><div class="plat">${platform.label}</div>
       <div class="copy">${tr('Rei da Praia · jogo original · assets CC0 (Kenney, Poly Haven, ambientCG, OpenGameArt)', 'King of the Beach · original game · CC0 assets (Kenney, Poly Haven, ambientCG, OpenGameArt)')}</div></div>`));
     this.nav = undefined;
     let ang = 0;
@@ -229,7 +230,7 @@ export class Flow {
       `<span>⚽ ${tr(`Pênaltis ${progress.data.records.pk}/5 · Embaixadinhas ${progress.data.records.juggle}`, `Penalties ${progress.data.records.pk}/5 · Keepy-uppies ${progress.data.records.juggle}`)}</span>`,
       `<span class="plat">${platform.label}</span>`,
     ].filter(Boolean).join('');
-    const el = html(`<div class="screen menu mainmenu"><div class="mm-top"><img class="logo" src="${A('ui/logo.png')}"><div class="mm-chips">${chips}</div></div>
+    const el = html(`<div class="screen menu mainmenu"><div class="mm-top"><img class="logo" src="${A(lang.en ? 'ui/logo_en.png' : 'ui/logo.png')}"><div class="mm-chips">${chips}</div></div>
       <div class="mm-grid">${opts.map(([n], i) => `<button class="btn mtile ${i === 0 ? 'hero' : ''} ${i === 7 ? 'mini' : ''}"><i class="ic">${menuIcon(ICONS[i])}</i><b>${n}</b><small>${SUBS[i]}</small></button>`).join('')}</div>
       <div class="desc"></div></div>`);
     this.mount(el);
@@ -523,8 +524,8 @@ export class Flow {
     let pickOn = -1;
     const render = () => {
       const el = html(`<div class="screen overlay subs"><div class="box panel"><h1 class="title">${t('subs')}</h1><div class="row">
-        <div class="list">${tm.players.map((p, i) => `<div class="it ${pickOn === i ? 'pick' : ''}" data-on="${i}"><span>${p.data.number} ${p.data.short}</span><span>${p.data.pos} · ${Math.round(p.stamina * 100)}%</span></div>`).join('')}</div>
-        <div class="list">${tm.bench.map((p, i) => `<div class="it" data-b="${i}"><span>${p.data.number} ${p.data.short}</span><span>${p.data.pos} · ${Math.round(p.stamina * 100)}%</span></div>`).join('')}</div></div>
+        <div class="list">${tm.players.map((p, i) => `<div class="it ${pickOn === i ? 'pick' : ''}" data-on="${i}"><span>${p.data.number} ${p.data.short}</span><span>${posL(p.data.pos)} · ${Math.round(p.stamina * 100)}%</span></div>`).join('')}</div>
+        <div class="list">${tm.bench.map((p, i) => `<div class="it" data-b="${i}"><span>${p.data.number} ${p.data.short}</span><span>${posL(p.data.pos)} · ${Math.round(p.stamina * 100)}%</span></div>`).join('')}</div></div>
         <button class="btn small"><span>${t('back')}</span></button></div></div>`);
       this.mount(el);
       const items = [...el.querySelectorAll('.it'), el.querySelector('.btn')!] as HTMLElement[];
@@ -608,7 +609,7 @@ export class Flow {
     const cols = [0, 1, 2].map((r) => `<div class="round"><h3>${names[r]}</h3>${[...Array(4 >> r)].map((_, i) => match(c.rounds[r][i])).join('')}</div>`);
     const champ = `<div class="round"><h3>${t('champion')}</h3>${c.champion ? `<div class="m me"><div><span><img src="${A(`ui/flags/${c.champion}.png`)}"> ${T(c.champion).name}</span></div></div>` : '<div class="m"><div><span>?</span></div></div>'}</div>`;
     const eliminated = c.done && c.champion !== c.team;
-    const el = html(`<div class="screen cup"><h1 class="title">${t('menu_cup')}</h1><div class="bracket">${cols.join('')}${champ}<div class="trophy"><img src="${A('ui/logo.png')}" style="width:180px"></div></div>
+    const el = html(`<div class="screen cup"><h1 class="title">${t('menu_cup')}</h1><div class="bracket">${cols.join('')}${champ}<div class="trophy"><img src="${A(lang.en ? 'ui/logo_en.png' : 'ui/logo.png')}" style="width:180px"></div></div>
       ${c.done ? `<div class="verdict title" style="font-size:34px;color:#ffb81f">${eliminated ? t('eliminated') : t('champion')}</div>` : ''}
       <div style="display:flex;gap:16px">${c.done ? '' : `<button class="btn"><span>${t('play')}</span></button>`}<button class="btn"><span>${t('back_menu')}</span></button></div></div>`);
     this.mount(el);
@@ -853,7 +854,7 @@ export class Flow {
       const el = html(`<div class="screen careersquad"><div class="box panel"><h1 class="title">${tr('Elenco', 'Squad')} · ${team.name} <small>${st.points} pts</small></h1>
         <div style="opacity:.85;margin-bottom:8px">${tr(`Gaste pontos de evolução (ganhos nas partidas) para melhorar os atributos. Máximo ${MAX_ATTR}. Setas + ENTER ou clique.`, `Spend upgrade points (earned in matches) to improve attributes. Max ${MAX_ATTR}. Arrows + ENTER or click.`)}</div>
         <table class="squad"><tr><th>${tr('Jogador', 'Player')}</th><th>${tr('Pos.', 'Pos.')}</th>${ATTRS.map((a) => `<th>${labels[a]}</th>`).join('')}</tr>
-        ${team.players.map((p, i) => `<tr class="${i === row ? 'sel' : ''}"><td style="text-align:left">${p.number} ${p.name}</td><td>${p.pos}</td>${ATTRS.map((a, k) => {
+        ${team.players.map((p, i) => `<tr class="${i === row ? 'sel' : ''}"><td style="text-align:left">${p.number} ${p.name}</td><td>${posL(p.pos)}</td>${ATTRS.map((a, k) => {
           const b = st.bonus[p.id]?.[a] ?? 0, v = (p.stats as any)[a] + b;
           return `<td class="at ${i === row && k === col ? 'cur' : ''}" data-p="${i}" data-a="${k}">${v}${b ? `<sup>+${b}</sup>` : ''}${v < MAX_ATTR ? ' <span>＋</span>' : ''}</td>`;
         }).join('')}</tr>`).join('')}</table>
@@ -1010,6 +1011,8 @@ export class Flow {
       { k: 'period_len', get: () => `${S.periodMinutes} min`, step: (d) => { const a = [2, 3, 5]; S.periodMinutes = a[(a.indexOf(S.periodMinutes) + d + 3) % 3]; } },
       { k: 'difficulty', get: () => t(['diff_easy', 'diff_normal', 'diff_hard'][S.difficulty]), step: (d) => { S.difficulty = ((S.difficulty + d + 3) % 3) as 0 | 1 | 2; } },
       { k: 'quality', get: () => t(['q_low', 'q_mid', 'q_high'][S.quality]) + tr(' (reinicia)', ' (restarts)'), step: (d) => { S.quality = ((S.quality + d + 3) % 3) as 0 | 1 | 2; } }];
+    // idioma: troca recarrega o jogo (não aparece no meio da partida)
+    if (!fromPause) optsL.push({ k: 'Idioma / Language', get: () => (lang.en ? 'English' : 'Português') + (platform.mobile ? tr(' (toque para trocar)', ' (tap to switch)') : tr(' (clique para trocar)', ' (click to switch)')), step: () => { settings.save(); lang.set(lang.en ? 'pt' : 'en'); } });
     optsL.push({ k: tr('Troca automática', 'Auto switch'), get: () => (S.autoSwitch === false ? tr('Desligada', 'Off') : tr('Ligada', 'On')), step: () => { S.autoSwitch = S.autoSwitch === false; } });
     if (platform.mobile) optsL.push(
       { k: tr('Botões na tela', 'On-screen buttons'), get: () => [tr('Pequenos', 'Small'), tr('Médios', 'Medium'), tr('Grandes', 'Large')][S.touchSize ?? 1], step: (d) => { S.touchSize = (((S.touchSize ?? 1) + d + 3) % 3) as 0 | 1 | 2; } },
@@ -1050,7 +1053,7 @@ export class Flow {
   credits() {
     this.scene = 'credits';
     const sections = CREDITS.sections.map((s) => `<h2>${s.title}</h2>${s.items.map((i) => `<p>${i}</p>`).join('')}`).join('');
-    const el = html(`<div class="screen credits"><div class="roll"><img src="${A('ui/logo.png')}" style="width:420px"><h2>${t('credits_title')}</h2>${sections}<h2>${tr('Obrigado por jogar!', 'Thanks for playing!')}</h2></div></div>`);
+    const el = html(`<div class="screen credits"><div class="roll"><img src="${A(lang.en ? 'ui/logo_en.png' : 'ui/logo.png')}" style="width:420px"><h2>${t('credits_title')}</h2>${sections}<h2>${tr('Obrigado por jogar!', 'Thanks for playing!')}</h2></div></div>`);
     this.mount(el);
     this.nav = undefined;
     audio.playMusic('halftime');

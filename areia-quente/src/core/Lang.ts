@@ -30,3 +30,6 @@ if (typeof document !== 'undefined') document.documentElement.lang = lang.en ? '
 
 /** texto inline nos dois idiomas: tr('Voltar', 'Back') */
 export const tr = (pt: string, en: string) => (lang.en ? en : pt);
+
+/** "1º PERÍODO" / "1st PERIOD" */
+export const ord = (n: number) => (lang.en ? `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}` : `${n}`);

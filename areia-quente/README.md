@@ -27,6 +27,16 @@ O link principal escolhe sozinho (tela de toque → Celular). Dá para trocar em
 ou com `?plataforma=pc` / `?plataforma=celular`.
 Para ativar (uma única vez): no repositório, *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
 
+## Idiomas / Languages
+
+O jogo tem **português e inglês**. Na primeira abertura aparece *Escolha o idioma · Choose your language*; depois dá para
+trocar no seletor **PT | EN** da tela de título ou em *Opções → Idioma / Language* (o jogo recarrega no idioma escolhido).
+`?lang=en` ou `?lang=pt` na URL força o idioma. Em inglês o jogo se chama **King of the Beach** (logo próprio), e seleções,
+arenas, posições, conquistas, carreira, minijogos e créditos são traduzidos; os nomes dos jogadores não mudam.
+
+The game ships in **Portuguese and English**. The first launch asks *Choose your language*; later use the **PT | EN** switch
+on the title screen or *Options → Idioma / Language*. In English it is called **King of the Beach**.
+
 ## Como rodar
 
 ```bash

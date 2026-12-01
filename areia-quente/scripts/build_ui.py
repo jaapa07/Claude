@@ -208,10 +208,8 @@ def crest(path, c_main, c_dark, c_light):
     im.save(path)
 
 
-def ui():
-    crest(os.path.join(A, 'ui', 'crest_blue.png'), '#2F8CE6', '#0B2E66', '#9AD3FF')
-    crest(os.path.join(A, 'ui', 'crest_gold.png'), '#FFB81F', '#7A3B00', '#FFF07A')
-    # logo
+def logo(l1, l2, sub, out):
+    """Logo do jogo (coroa sobre o sol, duas linhas de título e faixa azul)."""
     W, H = 1400, 520
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -232,18 +230,24 @@ def ui():
     d.polygon(crown, fill='#FFD21F', outline='#7A1E00', width=10)
     for jx, jy, jc in ((k0x - 170, k0y + 20, '#E3182D'), (k0x, k0y - 5, '#2F8CE6'), (k0x + 170, k0y + 20, '#E3182D')):
         d.ellipse((jx - 20, jy - 20, jx + 20, jy + 20), fill=jc, outline='#7A1E00', width=6)
-    fo = F(190)
-    for txt, y, col in (('REI DA', 70, '#FFFFFF'), ('PRAIA', 262, '#FFD21F')):
+    fo = F(190 if max(len(l1), len(l2)) <= 6 else int(190 * 6.4 / max(len(l1), len(l2))))
+    for txt, y, col in ((l1, 70, '#FFFFFF'), (l2, 262, '#FFD21F')):
         bb = d.textbbox((0, 0), txt, font=fo, stroke_width=16)
         x = W / 2 - (bb[2] - bb[0]) / 2 - bb[0]
         d.text((x + 10, y + 14), txt, font=fo, fill=(0, 0, 0, 120), stroke_width=16, stroke_fill=(0, 0, 0, 120))
         d.text((x, y), txt, font=fo, fill=col, stroke_width=16, stroke_fill='#7A1E00')
     fo2 = F(46)
-    sub = 'FUTEBOL DE PRAIA'
     bb = d.textbbox((0, 0), sub, font=fo2, stroke_width=6)
     d.rounded_rectangle((W / 2 - (bb[2] - bb[0]) / 2 - 30, 460, W / 2 + (bb[2] - bb[0]) / 2 + 30, 520), 30, fill='#1D74C9')
     d.text((W / 2 - (bb[2] - bb[0]) / 2 - bb[0], 462 - bb[1] + 4), sub, font=fo2, fill='#FFFFFF', stroke_width=0)
-    im.save(os.path.join(A, 'ui', 'logo.png'))
+    im.save(os.path.join(A, 'ui', out))
+
+
+def ui():
+    crest(os.path.join(A, 'ui', 'crest_blue.png'), '#2F8CE6', '#0B2E66', '#9AD3FF')
+    crest(os.path.join(A, 'ui', 'crest_gold.png'), '#FFB81F', '#7A3B00', '#FFF07A')
+    logo('REI DA', 'PRAIA', 'FUTEBOL DE PRAIA', 'logo.png')
+    logo('KING OF', 'THE BEACH', 'BEACH SOCCER', 'logo_en.png')
     # marcador do jogador controlado (seta vermelha) e de P2 (azul)
     for name, col, dark in (('marker_p1', '#FF2A2A', '#7A0000'), ('marker_p2', '#2AA8FF', '#003F7A'), ('marker_cpu', '#FFD21F', '#7A5A00')):
         m = Image.new('RGBA', (128, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(m)

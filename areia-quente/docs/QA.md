@@ -1,8 +1,8 @@
 # QA ponta a ponta
 
-Executado em 2026-11-27 13:39 UTC com `node scripts/qa/run.cjs` (Chromium headless, build de produção).
+Executado em 2026-12-01 21:50 UTC com `node scripts/qa/run.cjs` (Chromium headless, build de produção).
 
-**22/22 suítes OK.** O monitor de invariantes roda a cada quadro em todas as suítes (bola/jogadores com posição válida e dentro do mundo,
+**23/23 suítes OK.** O monitor de invariantes roda a cada quadro em todas as suítes (bola/jogadores com posição válida e dentro do mundo,
 bola perto do dono, controle duplicado, time humano sem jogador, estados presos, bola morta sem ninguém ir buscar).
 
 | Suíte | Resultado | Tempo |
@@ -29,6 +29,7 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 | goleiro | ✔ OK | 110s |
 | formatos | ✔ OK | 145s |
 | copacelular | ✔ OK | 209s |
+| idioma | ✔ OK | 43s |
 
 ## menus
 
@@ -275,5 +276,15 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 - ✔ campeão: cena do troféu
 - ✔ troféu → menu: botão "Voltar ao menu" visível na tela
 - ✔ copa concluída e campeão registrado
+
+## idioma
+
+- ✔ primeira abertura mostra "Escolha o idioma · Choose your language" antes do jogo
+- ✔ inglês escolhido: título em inglês ({"press":"TAP TO START","logo":"./assets/ui/logo_en.png","lang":"en","saved":"en","toggle":"flex"})
+- ✔ seletor PT | EN aparece no título
+- ✔ menu em inglês (Friendly, King of the Beach Cup, Career Mode, Training, Beach Challenges, Achievements (0/20), Options, Credits)
+- ✔ seletor de idioma some fora do título
+- ✔ PT no título volta para português ({"press":"TOQUE PARA COMEÇAR","saved":"pt"})
+- ✔ depois de escolhido, a tela de idioma não aparece de novo
 
 Capturas de tela das suítes em `docs/qa/`.

@@ -353,5 +353,20 @@
   ],
   "secs": 209,
   "at": "2026-11-26T22:55:53.464Z"
+ },
+ "idioma": {
+  "name": "idioma",
+  "ok": true,
+  "notes": [
+   "✔ primeira abertura mostra \"Escolha o idioma · Choose your language\" antes do jogo",
+   "✔ inglês escolhido: título em inglês ({\"press\":\"TAP TO START\",\"logo\":\"./assets/ui/logo_en.png\",\"lang\":\"en\",\"saved\":\"en\",\"toggle\":\"flex\"})",
+   "✔ seletor PT | EN aparece no título",
+   "✔ menu em inglês (Friendly, King of the Beach Cup, Career Mode, Training, Beach Challenges, Achievements (0/20), Options, Credits)",
+   "✔ seletor de idioma some fora do título",
+   "✔ PT no título volta para português ({\"press\":\"TOQUE PARA COMEÇAR\",\"saved\":\"pt\"})",
+   "✔ depois de escolhido, a tela de idioma não aparece de novo"
+  ],
+  "secs": 43,
+  "at": "2026-12-01T21:50:23.473Z"
  }
 }

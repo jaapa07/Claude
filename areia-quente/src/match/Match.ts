@@ -5,7 +5,7 @@ import { input, type DeviceId } from '../core/Input';
 import { audio } from '../core/Audio';
 import { settings } from '../core/Save';
 import { t } from '../core/Strings';
-import { tr } from '../core/Lang';
+import { tr, ord } from '../core/Lang';
 import { FX } from '../vfx/Effects';
 import { Hud } from '../ui/Hud';
 import { Ball, BALL_R, FIELD, ballistic } from './Ball';
@@ -1316,7 +1316,7 @@ export class Match {
     for (const tm of this.teams) { tm.dir = (tm.dir * -1) as 1 | -1; for (const p of [...tm.players, ...tm.bench]) p.stamina = Math.min(1, p.stamina + 0.45); }
     // IA troca jogadores cansados
     for (const tm of this.teams) if (!tm.human) tm.players.forEach((p, i) => { if (i > 0 && p.stamina < 0.6 && Math.random() < 0.6) this.substitute(tm, i, i); });
-    this.hud.big(`${this.period}${t('period')}`);
+    this.hud.big(`${ord(this.period)}${t('period')}`);
     this.beginKickoff(this.period % 2 === 0 ? this.teams[1] : this.teams[0]);
   }
 
