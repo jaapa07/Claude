@@ -330,7 +330,7 @@ export function optionsScreen(onBack: () => void, apply: () => void) {
   const el = mount(h(`<div class="overlay"><div class="panel"><h2>OPÇÕES</h2><div class="opts" style="margin:0">
     ${['music', 'sfx', 'voice', 'crowd'].map((k) => `<div class="opt" data-k="${k}"><span>${{ music: 'MÚSICA', sfx: 'EFEITOS', voice: 'VOZ', crowd: 'PÚBLICO' }[k]}</span><span class="slider"><span class="b"><i></i></span><span class="v"></span></span></div>`).join('')}
     <div class="opt" data-k="camera"><span>CÂMERA</span><span class="v"></span></div>
-    <div class="opt" data-k="quality"><span>GRÁFICOS</span><span class="v"></span></div>
+    <div class="opt" data-k="quality"><span>GRÁFICOS<small class="note">aplica ao sair</small></span><span class="v"></span></div>
     <div class="opt" data-k="hud"><span>TAMANHO DO HUD</span><span class="v"></span></div>
     <div class="opt" data-k="shake"><span>TREMOR DE TELA</span><span class="v"></span></div>
     <div class="opt" data-k="touch"><span>BOTÕES DE TOQUE</span><span class="v"></span></div>
@@ -358,7 +358,7 @@ export function optionsScreen(onBack: () => void, apply: () => void) {
     onLeftRight: (i, d) => {
       const k = keys[i];
       if (!k) return;
-      if (k === 'quality') { const q = ['low', 'medium', 'high'] as const; o.quality = q[(q.indexOf(o.quality) + d + 3) % 3]; }
+      if (k === 'quality') { const q = ['low', 'medium', 'high'] as const; o.quality = q[(q.indexOf(o.quality) + d + 3) % 3]; paint(); Save.flush(); return; } // applied when leaving (see close)
       else if (k === 'hud') o.hudScale = Math.max(0.7, Math.min(1.4, o.hudScale + d * 0.1));
       else if (k === 'shake') o.shake = !o.shake;
       else if (k === 'assist') o.assist = !o.assist;
@@ -368,9 +368,19 @@ export function optionsScreen(onBack: () => void, apply: () => void) {
       else { o.volume[k] = Math.max(0, Math.min(1, Math.round((o.volume[k] + d * 0.1) * 10) / 10)); }
       paint(); apply(); Save.flush();
     },
-    onConfirm: (i) => { if (i === rows.length - 1) { nav.off(); leave(el); onBack(); } },
-    onBack: () => { nav.off(); leave(el); onBack(); },
+    onConfirm: (i) => { if (i === rows.length - 1) close(); },
+    onBack: () => close(),
   });
+  // graphics are applied once, when leaving the screen: switching levels re-builds every shader (slow on phones)
+  const startQuality = o.quality;
+  const close = () => {
+    nav.off();
+    if (o.quality === startQuality) { leave(el); onBack(); return; }
+    const panel = el.querySelector('.panel') as HTMLElement;
+    panel.innerHTML = '<h2>GRÁFICOS</h2><p style="font-size:20px;margin:6px 0 2px">Aplicando a nova qualidade…</p>';
+    // let the message paint before the heavy work
+    requestAnimationFrame(() => requestAnimationFrame(() => { apply(); setTimeout(() => { leave(el); onBack(); }, 60); }));
+  };
 }
 
 // ------------------------------------------------------------------ credits

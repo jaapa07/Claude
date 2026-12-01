@@ -502,3 +502,4 @@ body:has(.overlay) .touch, body:has(.screen) .touch { display: none !important; 
   .mm-big { margin: 0 0 4px; } .mm-big b { font-size: 34px; }
   .mm-row { font-size: 13px; padding: 3px 0; }
 }
+.opt .note { display: block; font-size: 12px; letter-spacing: 0; color: var(--muted); margin-top: -2px; }

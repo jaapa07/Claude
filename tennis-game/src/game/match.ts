@@ -14,6 +14,7 @@ export type MatchEvent =
   | { type: 'bounce'; pos: Vec3; speed: number; inCourt: boolean }
   | { type: 'net'; pos: Vec3; cord: boolean }
   | { type: 'dive'; side: Side }
+  | { type: 'diveLand'; side: Side; pos: Vec3 }
   | { type: 'call'; text: 'OUT' | 'FAULT' | 'DOUBLE FAULT' | 'LET' | 'NET' | 'ACE' | 'WINNER' }
   | { type: 'point'; winner: Side; reason: string; rally: number; highlight: boolean }
   | { type: 'score'; call: string; gameWon: Side | null; setWon: Side | null; matchWon: Side | null; tag: string | null }
@@ -30,6 +31,8 @@ export interface MatchStats { aces: number; doubleFaults: number; winners: numbe
 // where the racket head is at that instant relative to the feet (metres; right = player's right, fwd = toward net).
 /** Seconds into the dive clip when the racket meets the ball. */
 const DIVE_IMPACT = 0.3;
+/** Dives are decided this long before contact (the take-off is time-scaled to fit). */
+const DIVE_WINDOW = 0.4;
 const SWING: Record<string, { impact: number; right: number; fwd: number; h: number; start?: number }> = {
   forehand: { impact: 0.245, right: 0.27, fwd: 1.08, h: 0.65 },
   backhand: { impact: 0.245, right: -0.29, fwd: 0.62, h: 0.78 }, // mirrored forehand, two hands
@@ -62,6 +65,11 @@ export class PlayerCtl {
   diveUp = false;
   diveLeft = false;
   diveVel = new THREE.Vector3();
+  diveFrom = new THREE.Vector3();
+  diveTo = new THREE.Vector3();
+  diveDur = 0.3;
+  diveFacing = 0;
+  diveLanded = false;
   get power() { return Math.min(1, this.holdT / 0.7); }
   chargeKind: ShotKind = 'drive';
   swingT = -1; // >=0 while a swing is scheduled/playing; counts time to impact
@@ -782,7 +790,7 @@ export class Match {
         const anim = this.swingAnimFor(p, ic);
         const lead = this.swingLead(anim);
         // out of reach for a normal swing: dive for it
-        if (ic.t <= Math.max(lead, DIVE_IMPACT) && this.tryDive(p, ic, spot)) return;
+        if (ic.t <= Math.max(lead, DIVE_WINDOW) && this.tryDive(p, ic, spot)) return;
         // late press: start the swing part-way through so the contact still lines up with the ball
         if (ic.t <= lead) this.startSwing(p, anim, Math.max(0.03, ic.t), (SWING[anim]?.start ?? 0) + Math.max(0, lead - ic.t));
       }
@@ -796,39 +804,68 @@ export class Match {
     if (p.swingT >= 0 || p.diving || ic.kind === 'smash' || ic.p.y > 1.6 || !p.athlete.actions.has('dive')) return false;
     const dx = spot.x - p.pos.x, dz = spot.z - p.pos.z;
     const dist = Math.hypot(dx, dz);
-    if (dist < 1.6 || dist > 3.8) return false; // closer: a normal swing still reaches; farther: hopeless
-    const t = Math.max(0.08, ic.t);
-    if (dist / t > 11) return false; // even a full lunge cannot get there in time
+    const t = Math.max(0.12, ic.t);
+    // still reachable on foot (a normal swing reaches ~1 m): no dive
+    // running only helps until the swing starts (~0.25 s before contact); after that the feet barely move
+    const reach = 1.05 + p.maxSpeed * 0.85 * Math.max(0, t - 0.25) + p.maxSpeed * 0.35 * Math.min(t, 0.25) * 0.5;
+    if (dist < 1.4 || dist <= reach) return false;
+    // too far even for a full-stretch dive
+    if (dist > 3.6 || dist / t > 10) return false;
     const fore = (ic.p.x - p.pos.x) * p.end >= 0;
     p.diving = true;
     p.diveT = 0;
+    p.diveDur = t;
     p.diveUp = false;
+    p.diveLanded = false;
     p.diveLeft = !fore;
-    p.diveVel.set(dx / t, 0, dz / t).clampLength(0, 11);
+    const dir = new THREE.Vector3(dx, 0, dz).normalize();
+    p.diveFrom.copy(p.pos);
+    p.diveTo.copy(spot).addScaledVector(dir, 0.15);
+    p.diveVel.copy(dir); // direction of the slide after landing
+    // the clip dives to the character's right (forehand) or, mirrored, to the left: turn the body so that side leads,
+    // within reason of facing the net
+    const net = p.end === 1 ? Math.PI : 0;
+    const want = fore ? Math.atan2(dz, -dx) : Math.atan2(-dz, dx);
+    p.diveFacing = net + THREE.MathUtils.clamp(angleDiff(want, net), -0.9, 0.9);
     p.vel.set(0, 0, 0);
     p.charging = true; // keeps the shot alive for updateSwing
     p.swingT = t;
     p.swingAnim = fore ? 'dive' : 'dive_l';
-    // contact lines up with the clip: skip ahead when late, slow the lunge down a little when early
-    p.athlete.play(p.swingAnim, { fade: 0.06, from: Math.max(0, DIVE_IMPACT - t), speed: Math.max(0.6, Math.min(1, DIVE_IMPACT / t)) });
+    // play the whole take-off, time-scaled so the racket reaches the ball exactly at contact
+    p.athlete.play(p.swingAnim, { fade: 0.08, speed: THREE.MathUtils.clamp(DIVE_IMPACT / t, 0.7, 1.45) });
     this.emit({ type: 'swing', side: p.side, anim: p.swingAnim });
     this.emit({ type: 'dive', side: p.side });
     return true;
   }
 
-  /** Lunge, slide after the contact, stay down a moment, then get up. */
+  /** Push off, fly to the ball, land and slide with friction, stay down a moment, then get up. */
   private updateDive(p: PlayerCtl, dt: number) {
     p.diveT += dt;
-    const sliding = p.swingT >= 0 ? 1 : Math.max(0, 1 - (p.diveT - DIVE_IMPACT) * 4);
-    p.pos.addScaledVector(p.diveVel, dt * sliding);
+    const T = p.diveDur;
+    if (p.diveT <= T) {
+      // fast push-off, then the body carries to the contact point
+      const u = p.diveT / T;
+      const e = 1 - Math.pow(1 - u, 1.8);
+      p.pos.lerpVectors(p.diveFrom, p.diveTo, e);
+    } else {
+      // after contact: the body hits the court and slides a little, decelerating
+      const k = Math.exp(-(p.diveT - T) / 0.13);
+      const prev = Math.exp(-(p.diveT - dt - T) / 0.13);
+      p.pos.addScaledVector(p.diveVel, 0.5 * (Math.min(1, prev) - k));
+      if (!p.diveLanded && p.diveT > T + 0.04) { p.diveLanded = true; this.emit({ type: 'diveLand', side: p.side, pos: { x: p.pos.x, y: 0, z: p.pos.z } }); }
+    }
     const minZ = 0.9;
     if (p.end === 1) p.pos.z = THREE.MathUtils.clamp(p.pos.z, minZ, COURT.halfLength + 5.5);
     else p.pos.z = THREE.MathUtils.clamp(p.pos.z, -COURT.halfLength - 5.5, -minZ);
     p.pos.x = THREE.MathUtils.clamp(p.pos.x, -8.2, 8.2);
     p.athlete.setLoco(0, false);
-    this.faceNet(p, dt);
-    if (!p.diveUp && p.diveT > 0.95) { p.diveUp = true; p.athlete.play(p.diveLeft ? 'dive_up_l' : 'dive_up', { fade: 0.12 }); }
-    if (p.diveT > 1.5) { p.diving = false; p.athlete.releaseOneShot(0.2); p.athlete.play('ready', { fade: 0.2 }); }
+    // turn the leading side toward the ball during the take-off, back toward the net while getting up
+    const target = p.diveUp ? (p.end === 1 ? Math.PI : 0) : p.diveFacing;
+    p.facing += angleDiff(target, p.facing) * Math.min(1, dt * (p.diveUp ? 4 : 14));
+    p.athlete.root.rotation.y = p.facing;
+    // lie still for a beat, then get up
+    if (!p.diveUp && p.diveT > T + 0.55) { p.diveUp = true; p.athlete.play(p.diveLeft ? 'dive_up_l' : 'dive_up', { fade: 0.18 }); }
+    if (p.diveUp && p.diveT > T + 1.05) { p.diving = false; p.athlete.releaseOneShot(0.25); p.athlete.play('ready', { fade: 0.25 }); }
   }
 
   private serveClip(p: PlayerCtl): ServeClip { return p.athlete.actions.has('pitch') ? 'pitch' : 'smash'; }
@@ -976,7 +1013,7 @@ export class Match {
         if (!p.aiDecision) p.aiDecision = this.aiChooseShot(p, ic);
         const anim = this.swingAnimFor(p, ic);
         const lead = this.swingLead(anim);
-        if (ic.t <= Math.max(lead, DIVE_IMPACT) && p.swingT < 0 && d.error < 0.9 && this.tryDive(p, ic, spot)) return;
+        if (ic.t <= Math.max(lead, DIVE_WINDOW) && p.swingT < 0 && d.error < 0.9 && this.tryDive(p, ic, spot)) return;
         if (ic.t <= lead && p.swingT < 0) { p.chargeT = 0.6; this.startSwing(p, anim, lead, SWING[anim]?.start ?? 0); }
       }
     } else {

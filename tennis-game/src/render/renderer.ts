@@ -65,14 +65,21 @@ export class Renderer {
   /** low = direct render (no post-processing), for phones. */
   private direct = false;
 
+  private applied: Quality | null = null;
   setQuality(q: Quality) {
+    // every change recompiles all shaders and reallocates the post-processing buffers: only do it when it really changes
+    if (q === this.applied) return;
+    this.applied = q;
     this.quality = q;
-    this.basePR = Math.min(window.devicePixelRatio, q === 'high' ? 2 : q === 'medium' ? 1.5 : 1, isMobile ? 1.5 : 2);
+    // phones: lower resolution caps, no ambient occlusion and the same shadow filter on every level (fewer recompiles)
+    this.basePR = isMobile
+      ? Math.min(window.devicePixelRatio, q === 'high' ? 1.5 : q === 'medium' ? 1.25 : 1)
+      : Math.min(window.devicePixelRatio, q === 'high' ? 2 : q === 'medium' ? 1.5 : 1);
     this.direct = q === 'low';
     this.renderer.toneMapping = this.direct ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
-    this.renderer.shadowMap.type = q === 'high' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    this.renderer.shadowMap.type = q === 'high' && !isMobile ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.bloom.intensity = q === 'low' ? 0 : 0.35;
-    this.ao.enabled = q === 'high';
+    this.ao.enabled = q === 'high' && !isMobile;
     this.applyPR();
   }
 

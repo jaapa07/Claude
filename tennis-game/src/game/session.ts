@@ -320,10 +320,16 @@ export class Session {
           const pl = m.players[e.side];
           if (pl.human && !this.opts.demo) this.hud?.toast('MERGULHO!', 'gold');
           Audio.play('crowd_ooh', { vol: 0.55 });
-          this.later(() => {
-            Audio.play('bounce_clay0', { vol: 0.5 * this.distGain(pl.pos), rate: 0.55 }); // body hits the court
-            this.fx.dust(new THREE.Vector3(pl.pos.x, 0.03, pl.pos.z), this.opts.venue.surface.tex, 1.4);
-          }, 330);
+          break;
+        }
+        case 'diveLand': {
+          // the body hits the court: thud, dust and a little camera jolt
+          const at = new THREE.Vector3(e.pos.x, 0.03, e.pos.z);
+          Audio.play('bounce_clay0', { vol: 0.55 * this.distGain(at), rate: 0.5 });
+          Audio.play('bounce_grass1', { vol: 0.4 * this.distGain(at), rate: 0.7 });
+          this.fx.dust(at, this.opts.venue.surface.tex, 1.6);
+          this.later(() => this.fx.dust(at, this.opts.venue.surface.tex, 1.0), 90);
+          this.cam.addShake(0.06);
           break;
         }
         case 'bounce': {
