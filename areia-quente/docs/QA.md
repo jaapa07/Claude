@@ -1,34 +1,34 @@
 # QA ponta a ponta
 
-Executado em 2026-12-01 21:50 UTC com `node scripts/qa/run.cjs` (Chromium headless, build de produção).
+Executado em 2026-12-01 22:29 UTC com `node scripts/qa/run.cjs` (Chromium headless, build de produção).
 
 **23/23 suítes OK.** O monitor de invariantes roda a cada quadro em todas as suítes (bola/jogadores com posição válida e dentro do mundo,
 bola perto do dono, controle duplicado, time humano sem jogador, estados presos, bola morta sem ninguém ir buscar).
 
 | Suíte | Resultado | Tempo |
 |---|---|---|
-| menus | ✔ OK | 222s |
-| options | ✔ OK | 45s |
-| fullmatch | ✔ OK | 108s |
+| menus | ✔ OK | 242s |
+| options | ✔ OK | 41s |
+| fullmatch | ✔ OK | 112s |
 | arenas | ✔ OK | 132s |
-| human | ✔ OK | 159s |
+| human | ✔ OK | 161s |
 | twoplayers | ✔ OK | 50s |
 | setpieces | ✔ OK | 58s |
 | fouls | ✔ OK | 57s |
-| pausemenu | ✔ OK | 41s |
+| pausemenu | ✔ OK | 50s |
 | cup | ✔ OK | 164s |
 | pens | ✔ OK | 74s |
-| training | ✔ OK | 32s |
-| minigames | ✔ OK | 561s |
-| achievements | ✔ OK | 64s |
+| training | ✔ OK | 26s |
+| minigames | ✔ OK | 483s |
+| achievements | ✔ OK | 40s |
 | memory | ✔ OK | 108s |
-| career | ✔ OK | 161s |
+| career | ✔ OK | 127s |
 | mobile | ✔ OK | 34s |
-| iphone | ✔ OK | 142s |
-| toques | ✔ OK | 532s |
-| goleiro | ✔ OK | 110s |
-| formatos | ✔ OK | 145s |
-| copacelular | ✔ OK | 209s |
+| iphone | ✔ OK | 186s |
+| toques | ✔ OK | 428s |
+| goleiro | ✔ OK | 119s |
+| formatos | ✔ OK | 146s |
+| copacelular | ✔ OK | 174s |
 | idioma | ✔ OK | 43s |
 
 ## menus
@@ -63,8 +63,8 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 ## fullmatch
 
 - ✔ partida de 3 períodos termina na tela de resultado
-- ✔ ciclo de estados completo (play, replay, goal, halftime, kickoff, fulltime)
-- ✔ houve chutes (7,5)
+- ✔ ciclo de estados completo (play, replay, halftime, kickoff, setpiece, fulltime)
+- ✔ houve chutes (1,7)
 
 ## arenas
 
@@ -73,8 +73,8 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 
 ## human
 
-- ✔ jogador humano executou ações pelo teclado (53)
-- ✔ time humano chutou a gol (5)
+- ✔ jogador humano executou ações pelo teclado (50)
+- ✔ time humano chutou a gol (4)
 - ✔ jogador controlado se movimentou
 
 ## twoplayers
@@ -135,8 +135,8 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 - ✔ Pênaltis de Ouro: 5 cobranças pelo teclado e tela de resultado ([false,false,true,false,true])
 - ✔ embaixadinhas encadeadas pelo bot (11)
 - ✔ Embaixadinhas termina (bola caiu ou tempo)
-- ✔ Tiro ao Alvo termina após 10 bolas (10,460)
-- ✔ recordes salvos ({"pk":2,"juggle":11,"target":460})
+- ✔ Tiro ao Alvo termina após 10 bolas (10,360)
+- ✔ recordes salvos ({"pk":2,"juggle":11,"target":360})
 
 ## achievements
 
@@ -156,7 +156,7 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 - ✔ tabela da liga com 8 seleções
 - ✔ partida da carreira usa a seleção do jogador
 - ✔ rodada 1 registrada e pontos de evolução ganhos (3 → 9)
-- ✔ vitória vale 3 pontos na tabela (3 Portugal11004133)
+- ✔ vitória vale 3 pontos na tabela (1 Portugal11004133)
 - ✔ evolução gasta 1 ponto e melhora o atributo ({"POR0":{"chute":1}})
 - ✔ temporada concluída e registrada no histórico (1º)
 - ✔ segunda temporada começa
@@ -203,12 +203,12 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 
 - ✔ ATAQUE: layout aparece com a bola
 - ✔ PASSE (toque rápido) passa a bola
-- ✔ CHUTE (toque rápido) chuta para o gol (19.9 m/s)
-- ✔ CHUTE segurado carrega a força (40%) e chuta
+- ✔ CHUTE (toque rápido) chuta para o gol (20.1 m/s)
+- ✔ CHUTE segurado carrega a força (45%) e chuta
 - ✔ LENÇOL levanta a bola
 - ✔ CHUTE segurado + PASSE = chapéu/firula (sem chutar)
 - ✔ combinação registrada como chapéu
-- ✔ joystick na borda corre (2.1 → 5.0 m/s)
+- ✔ joystick na borda corre (2.7 → 6.0 m/s)
 - ✔ só 3 botões de ação na tela
 - ✔ FOGO escondido com a barra vazia
 - ✔ FOGO aparece no topo com a barra cheia
@@ -219,26 +219,26 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 - ✔ DEFESA: layout aparece com o adversário na bola
 - ✔ TROCAR, MARCAR e CARRINHO grande ({"pass":"TROCAR","press":true,"tackle":101.078125})
 - ✔ CARRINHO dá o carrinho
-- ✔ MARCAR corre sozinho até o adversário (9.3 → 7.0 m)
+- ✔ MARCAR corre sozinho até o adversário (9.3 → 5.8 m)
 - ✔ TROCAR troca o jogador controlado
 - ✔ toque entre dois botões aciona o mais próximo
 - ✔ seis toques rápidos seguidos chegam todos (6/6)
 - ✔ três dedos: joystick + LENÇOL + CHUTE ({"mx":1,"run":true,"shoot":true})
 - ✔ soltar todos os dedos solta tudo
 - ✔ PASSE rasteiro: chega no pé do companheiro (ele andou 0.00 m depois do passe)
-- ✔ passe com marcador no caminho sai picado e chega no companheiro (bola com CAJU)
+- ✔ passe com marcador no caminho sai picado e chega no companheiro (bola com ROCHA)
 - ✔ chute com força máxima vai no gol (4/4 na direção do gol)
 - ✔ LENÇOL: chega no pé do companheiro (ele andou 0.00 m depois do passe)
 - ✔ mira assistida: 20–25° fora do alvo ainda escolhe o companheiro certo (✔✔✔✔✔✔)
--   diagnóstico do passe apontado: {"mx":0.82,"my":0.57,"ctrl":"MAROLINHA","tgt":"ZÉ COQUEIRO"}
-- ✔ passe pelo toque apontando torto vai para o companheiro da direção (ZÉ COQUEIRO)
+-   diagnóstico do passe apontado: {"mx":0.82,"my":0.57,"ctrl":"DIDI","tgt":"ALEKÃO"}
+- ✔ passe pelo toque apontando torto vai para o companheiro da direção (ALEKÃO)
 - ✔ proteção ao dominar a bola
 - ✔ tabela: quem passou dispara para receber de volta
 - ✔ tabela: o passador corre para o espaço
 - ✔ bola aérea ao alcance: aviso CHUTE! e botão piscando
 - ✔ MARCAR colado no adversário dá o bote
 - ✔ troca automática passa o controle para quem está perto da bola
--   registro de toques: pass:on shoot:on shoot:on lob:on shoot:on trick:combo fire:on pass:on tackle:on press:on pass:on shoot:on lob:on lob:on lob:off hint lob:on lob:off hint lob:off hint lob:on shoot:on pass:on pass:on shoot:on shoot:on shoot:on shoot:on lob:on pass:on pass:on press:on
+-   registro de toques: pass:on shoot:on shoot:on lob:on shoot:on trick:combo fire:on pass:on tackle:on press:on pass:on shoot:on lob:on lob:off hint lob:on lob:on lob:off hint lob:off hint lob:on shoot:on pass:on pass:on shoot:on shoot:on shoot:on shoot:on lob:on pass:on pass:on press:on
 
 ## goleiro
 
@@ -255,11 +255,11 @@ bola perto do dono, controle duplicado, time humano sem jogador, estados presos,
 - ✔ seletor de formato na escolha de times (3x3 4x4 5x5)
 - ✔ clicar em 3x3 seleciona o formato
 - ✔ 3x3: 3 em campo (com goleiro) e 7 no banco [{"field":3,"bench":7,"gk":true,"slots":"014"},{"field":3,"bench":7,"gk":true,"slots":"014"}]
-- ✔ 3x3: a partida anda (relógio 27s, estado replay, placar 0x1, chutes 0x1)
+- ✔ 3x3: a partida anda (relógio 31s, estado goal, placar 0x1, chutes 0x2)
 - ✔ 4x4: 4 em campo (com goleiro) e 6 no banco [{"field":4,"bench":6,"gk":true,"slots":"0123"},{"field":4,"bench":6,"gk":true,"slots":"0123"}]
-- ✔ 4x4: a partida anda (relógio 37s, estado play, placar 0x0, chutes 1x0)
+- ✔ 4x4: a partida anda (relógio 28s, estado play, placar 0x0, chutes 0x0)
 - ✔ 5x5: 5 em campo (com goleiro) e 5 no banco [{"field":5,"bench":5,"gk":true,"slots":"01234"},{"field":5,"bench":5,"gk":true,"slots":"01234"}]
-- ✔ 5x5: a partida anda (relógio 42s, estado play, placar 0x0, chutes 0x0)
+- ✔ 5x5: a partida anda (relógio 16s, estado replay, placar 1x0, chutes 1x0)
 
 ## copacelular
 
