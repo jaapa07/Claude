@@ -23,16 +23,10 @@ export interface KartDef {
   unlock: UnlockRule;
 }
 
-export const KART_STAT_LABELS: Record<keyof KartStats, string> = {
-  topSpeed: 'Velocidade máxima',
-  acceleration: 'Aceleração',
-  braking: 'Frenagem',
-  handling: 'Dirigibilidade',
-  grip: 'Aderência',
-  mass: 'Massa',
-  driftEfficiency: 'Eficiência de drift',
-  recovery: 'Recuperação',
-};
+/** Ordem dos atributos na interface (os rótulos ficam em `src/i18n`, chaves `stat.<atributo>`). */
+export const KART_STAT_KEYS: readonly (keyof KartStats)[] = [
+  'topSpeed', 'acceleration', 'braking', 'handling', 'grip', 'mass', 'driftEfficiency', 'recovery',
+];
 
 export const KARTS: readonly KartDef[] = [
   { id: 'flecha', name: 'Flecha Rubra', description: 'Equilibrado e previsível: o kart de expedição do Nilo.', primary: '#e2542b', secondary: '#f6e2b8', unlock: { type: 'initial' },

@@ -24,11 +24,12 @@ import { uiSfx } from '@/components/ui/uiAudio';
 import { useUiStore } from '@/components/ui/uiStore';
 import { audio } from '@/game/audio/audioManager';
 import { inputManager } from '@/game/input/inputManager';
+import { HTML_LANG, translate } from '@/i18n';
 import { GameCanvas } from '@/scenes/GameCanvas';
 import { prevOf } from './flow';
 import { useGameStore } from './gameStore';
 import type { Screen } from './gameTypes';
-import { useSettingsStore } from './settingsStore';
+import { useSettingsStore, type Language } from './settingsStore';
 
 const ARROWS: Record<string, NavDirection> = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 const FLOW_SCREENS: ReadonlySet<Screen> = new Set<Screen>(['players', 'mode', 'cup', 'track', 'difficulty', 'character', 'kart', 'character2', 'kart2', 'battleGame', 'arena']);
@@ -89,6 +90,20 @@ export function App(): JSX.Element {
     safeAudio('setVolumes', () => audio.setVolumes(useSettingsStore.getState().volumes));
     return useSettingsStore.subscribe((s, prev) => {
       if (s.volumes !== prev.volumes) safeAudio('setVolumes', () => audio.setVolumes(s.volumes));
+    });
+  }, []);
+
+  // Idioma: atributo `lang`, título da aba e o aviso estático de girar o celular (fora do React, em index.html).
+  useEffect(() => {
+    const apply = (lang: Language): void => {
+      document.documentElement.lang = HTML_LANG[lang];
+      document.title = translate(lang, 'app.title');
+      const hint = document.querySelector('.rotate-hint__text');
+      if (hint) hint.textContent = translate(lang, 'app.rotateHint');
+    };
+    apply(useSettingsStore.getState().language);
+    return useSettingsStore.subscribe((s, prev) => {
+      if (s.language !== prev.language) apply(s.language);
     });
   }, []);
 

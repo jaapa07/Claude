@@ -192,4 +192,5 @@ html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; overscr
 @media (pointer: coarse) and (orientation: portrait) {
   .rotate-hint { display: grid; place-items: center; position: fixed; inset: 0; z-index: 1000; background: var(--bg-0); color: var(--ink); text-align: center; padding: 2rem; font-size: 18px; font-weight: 800; }
   .rotate-hint span { display: block; font-size: 56px; margin-bottom: 12px; }
+  .rotate-hint__text { margin: 0; }
 }

@@ -3,6 +3,7 @@ import { useBattleHudStore } from '@/game/battle/battleHudStore';
 import type { BattleHudSnapshot } from '@/game/battle/battleSim';
 import { useHudStore } from '@/game/core/hudStore';
 import type { HudSnapshot } from '@/game/core/types';
+import { t } from '@/i18n';
 
 /** De qual jogador é o HUD que está sendo desenhado (0 = Jogador 1 / único, 1 = Jogador 2 na tela dividida). */
 export const HudSlotContext = createContext(0);
@@ -24,4 +25,4 @@ export function useBattleHud(): BattleHudSnapshot | null {
 }
 
 /** Rótulo curto de um jogador humano na tela dividida. */
-export const slotTag = (slot: number | undefined): string => `J${(slot ?? 0) + 1}`;
+export const slotTag = (slot: number | undefined): string => t('common.playerShort', { n: (slot ?? 0) + 1 });

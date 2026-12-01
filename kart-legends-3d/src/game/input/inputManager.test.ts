@@ -77,7 +77,9 @@ describe('bindings padrão', () => {
   });
 
   it('nomes legíveis das teclas', () => {
-    expect(['KeyW', 'ArrowLeft', 'Space', 'ShiftLeft', 'Escape', 'Digit7', 'F5'].map(keyLabel)).toEqual(['W', '←', 'Espaço', 'Shift esq.', 'Esc', '7', 'F5']);
+    const codes = ['KeyW', 'ArrowLeft', 'Space', 'ShiftLeft', 'Escape', 'Digit7', 'F5'];
+    expect(codes.map((c) => keyLabel(c))).toEqual(['W', '←', 'Espaço', 'Shift esq.', 'Esc', '7', 'F5']);
+    expect(codes.map((c) => keyLabel(c, 'en'))).toEqual(['W', '←', 'Space', 'Left Shift', 'Esc', '7', 'F5']);
   });
 });
 

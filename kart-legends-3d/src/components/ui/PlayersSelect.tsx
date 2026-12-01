@@ -1,7 +1,8 @@
 import { nextOf, prevOf, supportsTwoPlayers } from '@/app/flow';
 import { useGameStore } from '@/app/gameStore';
 import { Fragment } from 'react';
-import { ACTION_IDS, ACTION_LABELS, useSettingsStore } from '@/app/settingsStore';
+import { ACTION_IDS, useSettingsStore } from '@/app/settingsStore';
+import { useT } from '@/i18n';
 import { keyLabel } from '@/game/input/keyLabels';
 import { Btn, ScreenShell, useCardPick } from './common';
 
@@ -9,6 +10,7 @@ type Count = '1' | '2';
 
 /** Menu → Jogar → "1 jogador / 2 jogadores" (computador/TV; no celular esta tela não aparece). */
 export function PlayersSelect(): JSX.Element {
+  const t = useT();
   const players = useGameStore((s) => s.selection.players);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -24,25 +26,25 @@ export function PlayersSelect(): JSX.Element {
   });
   return (
     <ScreenShell
-      id="players" title="Quantos jogadores?" kicker="Jogar" onBack={() => goTo(prevOf('players', useGameStore.getState().selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" onClick={pick.confirm}>Confirmar</Btn>}
+      id="players" title={t('players.title')} kicker={t('players.kicker')} onBack={() => goTo(prevOf('players', useGameStore.getState().selection))}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" onClick={pick.confirm}>{t('common.confirm')}</Btn>}
     >
       <div className="card-list">
         <button type="button" className="card card--row" data-testid="card-players-1" {...pick.cardProps('1')}>
           <span className="card__index">1P</span>
           <span className="card__text">
-            <span className="card__title">1 jogador</span>
-            <span className="card__desc">Você contra sete adversários. Todos os modos.</span>
+            <span className="card__title">{t('players.one')}</span>
+            <span className="card__desc">{t('players.oneDesc')}</span>
           </span>
-          <span className="card__meta">Tela cheia</span>
+          <span className="card__meta">{t('players.oneMeta')}</span>
         </button>
         <button type="button" className="card card--row" data-testid="card-players-2" {...pick.cardProps('2')}>
           <span className="card__index">2P</span>
           <span className="card__text">
-            <span className="card__title">2 jogadores</span>
-            <span className="card__desc">Tela dividida: Jogador 1 em cima, Jogador 2 embaixo, contra seis adversários. Corrida Rápida, Campeonato e Batalha.</span>
+            <span className="card__title">{t('players.two')}</span>
+            <span className="card__desc">{t('players.twoDesc')}</span>
           </span>
-          <span className="card__meta">Tela dividida</span>
+          <span className="card__meta">{t('players.twoMeta')}</span>
         </button>
       </div>
       {players === 2 ? <TwoPlayerKeys /> : <OnePlayerKeys />}
@@ -52,24 +54,25 @@ export function PlayersSelect(): JSX.Element {
 
 /** 1 jogador: as teclas que o jogador configurou (Configurações → Controles), não as do padrão. */
 function OnePlayerKeys(): JSX.Element {
+  const t = useT();
   const bindings = useSettingsStore((s) => s.bindings);
   return (
     <div className="panel players-keys" data-testid="players-keys" data-players="1">
-      <h2 className="group-title">Seus controles (1 jogador)</h2>
+      <h2 className="group-title">{t('players.keysOne')}</h2>
       <dl className="players-keys__grid players-keys__grid--table">
         {ACTION_IDS.map((a) => (
           <div key={a} data-testid={`players-key-${a}`}>
-            <dt>{ACTION_LABELS[a]}</dt>
+            <dt>{t(`action.${a}`)}</dt>
             <dd>
-              {bindings[a].length === 0 ? <span className="players-keys__none">sem tecla</span> : bindings[a].map((c, i) => (
-                <Fragment key={c}>{i > 0 && ' ou '}<kbd>{keyLabel(c)}</kbd></Fragment>
+              {bindings[a].length === 0 ? <span className="players-keys__none">{t('players.noKey')}</span> : bindings[a].map((c, i) => (
+                <Fragment key={c}>{i > 0 && t('common.or')}<kbd>{keyLabel(c)}</kbd></Fragment>
               ))}
             </dd>
           </div>
         ))}
         <div className="players-keys__wide">
-          <dt>Controle</dt>
-          <dd>Analógico vira · A ou RT acelera · B ou LT freia · X ou RB drift · Y ou LB item · Back recupera · Start pausa. Troque as teclas em Configurações.</dd>
+          <dt>{t('players.pad')}</dt>
+          <dd>{t('players.padText')}</dd>
         </div>
       </dl>
     </div>
@@ -78,13 +81,14 @@ function OnePlayerKeys(): JSX.Element {
 
 /** 2 jogadores: teclas fixas da tela dividida (o remapeamento de 1 jogador não vale aqui). */
 function TwoPlayerKeys(): JSX.Element {
+  const t = useT();
   return (
     <div className="panel players-keys" data-testid="players-keys" data-players="2">
-      <h2 className="group-title">Controles com 2 jogadores (padrão)</h2>
+      <h2 className="group-title">{t('players.keysTwo')}</h2>
       <dl className="players-keys__grid">
-        <div><dt>Jogador 1</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> dirigir · <kbd>Q</kbd> item · <kbd>E</kbd> drift · <kbd>R</kbd> recuperar</dd></div>
-        <div><dt>Jogador 2</dt><dd><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> dirigir · <kbd>Enter</kbd> item · <kbd>Shift dir.</kbd> drift · <kbd>Backspace</kbd> recuperar</dd></div>
-        <div><dt>Controles</dt><dd>1º controle → Jogador 1, 2º → Jogador 2 (com um só, ele fica com o Jogador 2). <kbd>Esc</kbd> ou Start pausa para os dois.</dd></div>
+        <div><dt>{t('common.player', { n: 1 })}</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> {t('players.drive')} · <kbd>Q</kbd> {t('players.item')} · <kbd>E</kbd> {t('players.drift')} · <kbd>R</kbd> {t('players.reset')}</dd></div>
+        <div><dt>{t('common.player', { n: 2 })}</dt><dd><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> {t('players.drive')} · <kbd>Enter</kbd> {t('players.item')} · <kbd>{keyLabel('ShiftRight')}</kbd> {t('players.drift')} · <kbd>Backspace</kbd> {t('players.reset')}</dd></div>
+        <div><dt>{t('players.pads')}</dt><dd>{t('players.padsText')} <kbd>Esc</kbd> {t('players.pausesBoth')}</dd></div>
       </dl>
     </div>
   );

@@ -2,13 +2,15 @@ import type { CSSProperties } from 'react';
 import { useGameStore } from '@/app/gameStore';
 import { CHARACTER_BY_ID } from '@/data/characters';
 import type { CharacterId } from '@/data/ids';
-import { CUP_BY_ID, TRACK_BY_ID } from '@/data/tracks';
+import { useT } from '@/i18n';
+import { cupName, trackName, trophyLabel } from '@/i18n/content';
 import { Btn, PlayerTag } from './common';
-import { TROPHY_LABEL, ordinal } from './format';
+import { ordinal } from './format';
 
 interface PodiumEntry { characterId: CharacterId; isPlayer: boolean; slot?: number; detail: string }
 
 export function PodiumScreen(): JSX.Element {
+  const t = useT();
   const result = useGameStore((s) => s.lastResult);
   const rewards = useGameStore((s) => s.lastRewards);
   const championship = useGameStore((s) => s.championship);
@@ -16,14 +18,14 @@ export function PodiumScreen(): JSX.Element {
 
   // Fim de copa: pódio pela classificação geral. Corrida Rápida: pela ordem de chegada.
   let top: PodiumEntry[] = [];
-  let title = 'Pódio';
+  let title = t('podium.title');
   if (championship?.finished) {
-    top = championship.standings.slice(0, 3).map((e) => ({ characterId: e.characterId, isPlayer: e.isPlayer, slot: e.slot, detail: `${e.points} pts` }));
-    title = CUP_BY_ID[championship.cupId].name;
+    top = championship.standings.slice(0, 3).map((e) => ({ characterId: e.characterId, isPlayer: e.isPlayer, slot: e.slot, detail: t('common.pts', { points: e.points }) }));
+    title = cupName(championship.cupId);
   } else if (result) {
     top = [...result.results].sort((a, b) => a.position - b.position).slice(0, 3)
       .map((r) => ({ characterId: r.characterId, isPlayer: r.isPlayer, slot: r.slot, detail: '' }));
-    title = TRACK_BY_ID[result.trackId].name;
+    title = trackName(result.trackId);
   }
   // tela dividida: vale a melhor colocação dos dois jogadores
   const two = !!(result?.players && result.players.length > 1);
@@ -31,19 +33,19 @@ export function PodiumScreen(): JSX.Element {
   const playerPosition = championship?.finished ? rewards?.championshipPosition ?? null : bestRace;
 
   return (
-    <section className="screen podium" data-testid="screen-podium" data-nav-scope aria-label="Pódio">
+    <section className="screen podium" data-testid="screen-podium" data-nav-scope aria-label={t('podium.title')}>
       <header className="podium__header">
-        <p className="screen__kicker">Pódio</p>
+        <p className="screen__kicker">{t('podium.title')}</p>
         <h1 className="display-title">{title}</h1>
         {championship?.finished && (
           <p className="podium__trophy" data-testid="podium-trophy" data-tier={rewards?.trophy ?? 'none'}>
             {rewards?.trophy
-              ? <>Troféu de <strong>{TROPHY_LABEL[rewards.trophy]}</strong> conquistado!</>
-              : <>{two ? 'O melhor de vocês terminou' : 'Você terminou'} em {playerPosition ? ordinal(playerPosition) : '—'}. O troféu fica para a próxima.</>}
+              ? <>{t('podium.trophyBefore')}<strong>{trophyLabel(rewards.trophy)}</strong>{t('podium.trophyAfter')}</>
+              : t(two ? 'podium.bestFinished' : 'podium.youFinished', { place: playerPosition ? ordinal(playerPosition) : '—' })}
           </p>
         )}
         {!championship && playerPosition !== null && playerPosition > 3 && (
-          <p className="podium__trophy" data-tier="none">{two ? 'O melhor de vocês chegou' : 'Você chegou'} em {ordinal(playerPosition)}.</p>
+          <p className="podium__trophy" data-tier="none">{t(two ? 'podium.bestArrived' : 'podium.youArrived', { place: ordinal(playerPosition) })}</p>
         )}
       </header>
       <footer className="podium__footer">
@@ -59,7 +61,7 @@ export function PodiumScreen(): JSX.Element {
             );
           })}
         </ol>
-        <Btn testId="btn-continue" variant="primary" autoFocusNav onClick={continueAfterResults}>Continuar</Btn>
+        <Btn testId="btn-continue" variant="primary" autoFocusNav onClick={continueAfterResults}>{t('podium.continue')}</Btn>
       </footer>
     </section>
   );

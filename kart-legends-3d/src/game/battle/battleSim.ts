@@ -16,6 +16,8 @@ import { createKartState, type KartState } from '@/game/vehicles/kartState';
 import { PHYS, tuningFor, type KartTuning } from '@/game/vehicles/kartTuning';
 import { createArenaColliders } from './arenaColliders';
 import { type ArenaData, type V3 } from './arenaTypes';
+import { t } from '@/i18n';
+import { battleGameName } from '@/i18n/content';
 
 const COUNTDOWN = 3;
 /** Batida forte: velocidade de aproximação mínima (m/s) e vantagem de quem bate sobre quem apanha. */
@@ -338,7 +340,7 @@ export class BattleSim implements BattleWorld {
         this.phase = 'racing';
         this.events.push({ type: 'go' });
         if (this.game === 'rei-da-coroa') this.placeCrown(null);
-        this.alert(BATTLE_GAME_BY_ID[this.game].name.toUpperCase(), 'info', 2.6);
+        this.alert(battleGameName(this.game).toUpperCase(), 'info', 2.6);
       }
     }
     const playing = this.phase === 'racing';
@@ -519,26 +521,26 @@ export class BattleSim implements BattleWorld {
         a.pops++;
         if (a.balloons < BATTLE_RULES.balloons.max) { a.balloons++; this.events.push({ type: 'balloon_steal', kart: att, from: victim }); }
       }
-      if (attSlot >= 0) this.alert(`Você estourou o balão de ${vName}!`, 'good', 2.4, attSlot);
-      if (vicSlot >= 0) this.alert(att >= 0 ? `${aName} estourou seu balão!` : 'Você perdeu um balão!', 'warn', 2.4, vicSlot);
+      if (attSlot >= 0) this.alert(t('alert.battle.popped', { name: vName }), 'good', 2.4, attSlot);
+      if (vicSlot >= 0) this.alert(att >= 0 ? t('alert.battle.poppedYou', { name: aName }) : t('alert.battle.lostBalloon'), 'warn', 2.4, vicSlot);
       if (b.balloons <= 0) this.eliminate(victim, att);
     } else if (this.game === 'caca-cristais') {
       const lose = b.crystals > 0 ? Math.ceil(b.crystals * BATTLE_RULES.crystals.dropFraction) : 0;
       if (lose > 0) {
         b.crystals -= lose;
         this.scatterCrystals(victim, lose, v.x, v.y, v.z);
-        if (vicSlot >= 0) this.alert(`Você perdeu ${lose} cristal${lose > 1 ? 'is' : ''}!`, 'warn', 2.4, vicSlot);
-        if (attSlot >= 0) this.alert(`${vName} derrubou ${lose} cristal${lose > 1 ? 'is' : ''}!`, 'good', 2.4, attSlot);
+        if (vicSlot >= 0) this.alert(t('alert.battle.lostCrystals', { count: lose }), 'warn', 2.4, vicSlot);
+        if (attSlot >= 0) this.alert(t('alert.battle.knockedCrystals', { name: vName, count: lose }), 'good', 2.4, attSlot);
       }
     } else if (this.game === 'rei-da-coroa' && this.crown.holder === victim) {
       if (att >= 0) {
         this.setHolder(att, victim);
-        if (attSlot >= 0) this.alert(`Você roubou a coroa de ${vName}!`, 'good', 2.4, attSlot);
-        if (vicSlot >= 0) this.alert(`${aName} roubou sua coroa!`, 'warn', 2.4, vicSlot);
-        this.alertOthers([attSlot, vicSlot], `${aName} roubou a coroa!`, 'info', 1.8);
+        if (attSlot >= 0) this.alert(t('alert.battle.stoleCrown', { name: vName }), 'good', 2.4, attSlot);
+        if (vicSlot >= 0) this.alert(t('alert.battle.crownStolen', { name: aName }), 'warn', 2.4, vicSlot);
+        this.alertOthers([attSlot, vicSlot], t('alert.battle.crownStolenOther', { name: aName }), 'info', 1.8);
       } else {
         this.dropCrown(v.x, v.y, v.z, victim);
-        if (vicSlot >= 0) this.alert('Você perdeu a coroa!', 'warn', 2.4, vicSlot);
+        if (vicSlot >= 0) this.alert(t('alert.battle.lostCrown'), 'warn', 2.4, vicSlot);
       }
     }
   }
@@ -551,8 +553,8 @@ export class BattleSim implements BattleWorld {
     k.finished = true;
     k.item = null; k.itemRoll = 0;
     this.events.push({ type: 'eliminated', kart: i, by, x: k.x, y: k.y, z: k.z });
-    if (k.isPlayer) this.alert('Você está fora!', 'warn', 3.5, k.slot);
-    this.alertOthers([k.isPlayer ? k.slot : -1], `${this.nameOf(i)} está fora!`, 'info', 2);
+    if (k.isPlayer) this.alert(t('alert.battle.youOut'), 'warn', 3.5, k.slot);
+    this.alertOthers([k.isPlayer ? k.slot : -1], t('alert.battle.out', { name: this.nameOf(i) }), 'info', 2);
     // tira o kart do mundo físico (continua no placar)
     k.body.setTranslation({ x: k.x, y: -500, z: k.z }, true);
     k.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
@@ -600,7 +602,7 @@ export class BattleSim implements BattleWorld {
   private stepCrystals(dt: number): void {
     const R = BATTLE_RULES.crystals;
     const frenzy = this.timeLeft <= R.frenzy;
-    if (frenzy && !this.frenzy) { this.frenzy = true; this.events.push({ type: 'frenzy' }); this.alert('FRENESI DE CRISTAIS!', 'good', 3); }
+    if (frenzy && !this.frenzy) { this.frenzy = true; this.events.push({ type: 'frenzy' }); this.alert(t('alert.battle.frenzy'), 'good', 3); }
     this.spawnTimer -= dt;
     const free = this.crystals.filter((c) => c.owner < 0).length;
     if (this.spawnTimer <= 0) {
@@ -680,8 +682,8 @@ export class BattleSim implements BattleWorld {
     if (best >= 0) {
       this.setHolder(best, -1);
       const slot = this.slotOf(best);
-      if (slot >= 0) this.alert('Você pegou a coroa!', 'good', 2.4, slot);
-      this.alertOthers([slot], `${this.nameOf(best)} pegou a coroa!`, 'info', 1.8);
+      if (slot >= 0) this.alert(t('alert.battle.gotCrown'), 'good', 2.4, slot);
+      this.alertOthers([slot], t('alert.battle.otherGotCrown', { name: this.nameOf(best) }), 'info', 1.8);
     }
   }
 
@@ -772,7 +774,7 @@ export class BattleSim implements BattleWorld {
   private checkEnd(): void {
     if (this.ended) return;
     let end = this.matchTime >= this.duration;
-    if (!this.warned30 && this.duration - this.matchTime <= 30 && this.game !== 'caca-cristais') { this.warned30 = true; this.alert('30 SEGUNDOS!', 'warn', 2.4); }
+    if (!this.warned30 && this.duration - this.matchTime <= 30 && this.game !== 'caca-cristais') { this.warned30 = true; this.alert(t('alert.battle.thirty'), 'warn', 2.4); }
     if (this.game === 'estoura-balao' && this.karts.length > 1 && this.battlers.filter((b) => !b.out).length <= 1) end = true;
     if (this.game === 'rei-da-coroa' && this.battlers.some((b) => b.crownTime >= BATTLE_RULES.crown.target)) end = true;
     if (!end) return;
@@ -781,8 +783,8 @@ export class BattleSim implements BattleWorld {
     this.events.push({ type: 'match_end' });
     const winner = this.order()[0]!;
     const ws = this.slotOf(winner);
-    if (ws >= 0) this.alert('VOCÊ VENCEU!', 'good', 5, ws);
-    this.alertOthers([ws], `${this.nameOf(winner).toUpperCase()} VENCEU!`, 'info', 5);
+    if (ws >= 0) this.alert(t('alert.battle.youWon'), 'good', 5, ws);
+    this.alertOthers([ws], t('alert.battle.won', { name: this.nameOf(winner).toUpperCase() }), 'info', 5);
     for (const k of this.karts) { k.item = null; k.itemRoll = 0; }
   }
 

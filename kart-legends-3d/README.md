@@ -1,6 +1,7 @@
 # KART LEGENDS 3D
 
-Jogo original de corrida de kart arcade 3D para navegador (desktop), em português do Brasil.
+Jogo original de corrida de kart arcade 3D para navegador (desktop), em português do Brasil e em inglês
+(o idioma é escolhido na tela inicial; veja [Idioma](#idioma)).
 React + TypeScript + Vite + Zustand, Three.js / React Three Fiber / Drei, física Rapier (`@react-three/rapier`),
 Web Audio API. Catorze pilotos, oito karts, doze pistas em três copas, sete adversários com IA, oito itens,
 drift com três níveis de miniturbo, quatro modos de jogo e progressão salva no navegador.
@@ -47,8 +48,22 @@ servidor de arquivos estáticos.
 | Recuperar o kart | R | Back |
 | Pausar | Esc | Start |
 
-Tudo é remapeável em **Configurações**, onde também ficam a sensibilidade da direção, os volumes
+Tudo é remapeável em **Configurações**, onde também ficam o idioma, a sensibilidade da direção, os volumes
 (música, efeitos, ambiente) e a qualidade gráfica (Baixa, Média, Alta).
+
+## Idioma
+
+O jogo tem duas línguas completas: **português do Brasil** e **inglês**. Na primeira tela (a de carregamento, com
+o botão **Iniciar**) há dois botões, **Português** e **English**: a escolha troca todos os textos na hora (menus,
+HUD, avisos da corrida e da batalha, dicas, controles de toque, nomes e descrições de itens, karts, pneus, pistas,
+copas, arenas e minijogos). Os nomes próprios dos pilotos não mudam. Dá para iniciar sem mexer no seletor.
+
+- Sem escolha salva o jogo abre em **português**; o idioma do navegador só aparece destacado como sugestão.
+- Para trocar depois: **Configurações → Idioma** (também pelo menu de pausa → Configurações).
+- A escolha fica salva no navegador junto com as outras configurações (`kl3d.settings.v1`); "Restaurar padrões" não
+  muda o idioma.
+- Os textos ficam em `src/i18n/` (`pt.ts` é a referência; `en.ts` é tipado contra ele, então uma chave sem tradução
+  é erro de compilação) e os dos dados em `src/data/en.ts`, pela id.
 
 ## 2 jogadores (tela dividida)
 
@@ -176,6 +191,16 @@ quem lidera recebe mais defesa.
 | `npm run test:e2e` | testes de ponta a ponta na build de produção (Playwright) |
 | `npm run validate:assets` | valida manifesto, modelos, texturas, áudio, referências e licenças |
 | `npm run assets` | reconstrói todos os assets a partir dos scripts de autoria |
+
+## English
+
+KART LEGENDS 3D is fully playable in **English**. On the first screen (the loading screen with the **Start**
+button) pick **English** — or **Português** — and every text switches at once: menus, HUD, race and battle
+messages, hints, touch controls, and the names and descriptions of items, karts, tires, tracks, cups, arenas and
+minigames (drivers keep their own names). You can also start without touching the picker. Change it later in
+**Settings → Language** (also reachable from the pause menu). The choice is saved in the browser with the other
+settings; with nothing saved the game opens in Portuguese, and your browser's language is only highlighted as a
+suggestion. Translations live in `src/i18n/` (UI) and `src/data/en.ts` (game data).
 
 ## Documentação
 

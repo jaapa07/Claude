@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ButtonHTMLAttributes, CSSProperties, MouseEvent, ReactNode } from 'react';
+import { useT } from '@/i18n';
 import { uiSfx } from './uiAudio';
 
 interface ScreenProps {
@@ -16,14 +17,15 @@ interface ScreenProps {
 }
 
 export function ScreenShell({ id, title, kicker, layout = 'side', onBack, children, footer, className }: ScreenProps): JSX.Element {
+  const t = useT();
   return (
     <section className={`screen screen--${layout} ${className ?? ''}`} data-testid={`screen-${id}`} data-nav-scope aria-label={title ?? id}>
       <div className="screen__inner">
         {(title || onBack) && (
           <header className="screen__header">
             {onBack && (
-              <Btn variant="ghost" testId="btn-back" sound="ui_back" onClick={onBack} aria-label="Voltar">
-                ‹ Voltar
+              <Btn variant="ghost" testId="btn-back" sound="ui_back" onClick={onBack} aria-label={t('common.backAria')}>
+                {t('common.back')}
               </Btn>
             )}
             <div>
@@ -151,8 +153,9 @@ export function useCardPick<T extends string>(opts: {
 }
 
 export function LockBadge(): JSX.Element {
+  const t = useT();
   return (
-    <span className="lock-badge" aria-label="Bloqueado">
+    <span className="lock-badge" aria-label={t('common.locked')}>
       <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">
         <path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z" />
       </svg>
@@ -162,7 +165,8 @@ export function LockBadge(): JSX.Element {
 
 /** Etiqueta do jogador humano: "Você" (1 jogador) ou "Jogador 1/2" (tela dividida). */
 export function PlayerTag({ slot, two }: { slot?: number; two: boolean }): JSX.Element {
-  if (!two) return <span className="tag">Você</span>;
+  const t = useT();
+  if (!two) return <span className="tag">{t('common.you')}</span>;
   const s = (slot ?? 0) + 1;
-  return <span className={`tag tag--p${s}`} data-testid={`tag-p${s}`}>Jogador {s}</span>;
+  return <span className={`tag tag--p${s}`} data-testid={`tag-p${s}`}>{t('common.player', { n: s })}</span>;
 }

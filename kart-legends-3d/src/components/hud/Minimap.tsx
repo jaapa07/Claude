@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CHARACTER_BY_ID } from '@/data/characters';
 import type { TrackId } from '@/data/ids';
+import { useT } from '@/i18n';
 import { useHud } from './hudSlot';
 import { getMinimap } from '@/game/tracks/minimap';
 import type { MinimapData } from '@/game/tracks/minimap';
@@ -9,6 +10,7 @@ interface Loaded { trackId: TrackId; data: MinimapData; path: string }
 
 /** Minimapa em SVG: X do mundo → direita, Z do mundo → baixo (vista de cima, sem espelhar). */
 export function Minimap({ trackId }: { trackId: TrackId }): JSX.Element {
+  const t = useT();
   const dots = useHud((h) => h.minimap);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +38,7 @@ export function Minimap({ trackId }: { trackId: TrackId }): JSX.Element {
   if (!map) {
     return (
       <div className="hud-minimap hud-panel" data-testid="hud-minimap" data-state={error ? 'error' : 'loading'}>
-        {error && <span className="hud-minimap__error">Minimapa indisponível: {error}</span>}
+        {error && <span className="hud-minimap__error">{t('hud.minimapError', { error })}</span>}
       </div>
     );
   }
@@ -46,7 +48,7 @@ export function Minimap({ trackId }: { trackId: TrackId }): JSX.Element {
   const r = size * 0.028;
   return (
     <div className="hud-minimap hud-panel" data-testid="hud-minimap" data-state="ready">
-      <svg viewBox={`${minX - pad} ${minZ - pad} ${maxX - minX + pad * 2} ${maxZ - minZ + pad * 2}`} role="img" aria-label="Minimapa da pista">
+      <svg viewBox={`${minX - pad} ${minZ - pad} ${maxX - minX + pad * 2} ${maxZ - minZ + pad * 2}`} role="img" aria-label={t('hud.minimapAria')}>
         <polygon className="hud-minimap__track-edge" points={map.path} strokeWidth={size * 0.06} />
         <polygon className="hud-minimap__track" points={map.path} strokeWidth={size * 0.034} />
         {dots.filter((d) => !d.isPlayer).map((d) => (

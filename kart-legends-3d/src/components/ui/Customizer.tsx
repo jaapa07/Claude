@@ -2,7 +2,8 @@ import { useState, type CSSProperties } from 'react';
 import { KART_PARTS, OUTFITS, outfitById, type KartOption } from '@/data/customization';
 import type { CharacterId, KartId } from '@/data/ids';
 import { COSMETIC_PRICES, TIRE_PRICES, cosmeticKey } from '@/data/shop';
-import { describeUnlock } from '@/data/unlocks';
+import { coinsText, customGroupLabel, customOptionName, describeUnlock, type CustomGroup } from '@/i18n/content';
+import { t as tNow, useT } from '@/i18n';
 import { assetUrl } from '@/game/core/assets';
 import { kartLookOf, useCustomStore } from '@/game/custom/customStore';
 import { isRuleMet, useSaveStore } from '@/game/save/saveStore';
@@ -35,13 +36,16 @@ function resolveSwatch(swatch: string): string {
 function lockText(group: string, o: KartOption): string {
   if (o.unlock.type !== 'shop') return describeUnlock(o.unlock);
   const price = group === 'tire' ? TIRE_PRICES[o.id] : COSMETIC_PRICES[cosmeticKey(group, o.id)];
-  return price ? `compre na Loja por ${price.toLocaleString('pt-BR')} moedas` : describeUnlock(o.unlock);
+  return price ? tNow('custom.buyInShop', { coins: coinsText(price) }) : describeUnlock(o.unlock);
 }
 
 /** Fileira de amostras de cor; as bloqueadas mostram o cadeado e a condição ao passar/tocar. */
-function Swatches({ group, label, options, value, onPick, testId }: {
-  group: string; label: string; options: readonly KartOption[]; value: string; onPick: (id: string) => void; testId: string;
+function Swatches({ group, options, value, onPick, testId }: {
+  group: CustomGroup; options: readonly KartOption[]; value: string; onPick: (id: string) => void; testId: string;
 }): JSX.Element {
+  const t = useT();
+  const label = customGroupLabel(group);
+  const nameOf = (o: KartOption): string => customOptionName(group, o.id);
   const unlocked = useUnlocked(group);
   const current = options.find((o) => o.id === value) ?? options[0]!;
   // Última opção bloqueada tocada: mostra o que falta para liberá-la.
@@ -50,7 +54,7 @@ function Swatches({ group, label, options, value, onPick, testId }: {
     <div className="swatches" data-testid={testId}>
       <div className="swatches__head">
         <span className="swatches__label">{label}</span>
-        <span className="swatches__value">{current.name}</span>
+        <span className="swatches__value">{nameOf(current)}</span>
       </div>
       <div className="swatches__row" role="radiogroup" aria-label={label}>
         {options.map((o) => {
@@ -59,7 +63,8 @@ function Swatches({ group, label, options, value, onPick, testId }: {
             <button
               key={o.id} type="button" role="radio" aria-checked={o.id === value} className="swatch"
               data-testid={`${testId}-${o.id}`} data-selected={o.id === value} data-locked={!open}
-              title={open ? o.name : `${o.name} — ${lockText(group, o)}`} aria-label={open ? o.name : `${o.name} (bloqueado: ${lockText(group, o)})`}
+              title={open ? nameOf(o) : t('custom.lockedTitle', { name: nameOf(o), reason: lockText(group, o) })}
+              aria-label={open ? nameOf(o) : t('custom.lockedAria', { name: nameOf(o), reason: lockText(group, o) })}
               style={{ '--swatch': resolveSwatch(o.swatch) } as CSSProperties}
               onClick={() => {
                 if (!open) { uiSfx('ui_error'); setLockedTap(o); return; }
@@ -73,7 +78,7 @@ function Swatches({ group, label, options, value, onPick, testId }: {
           );
         })}
       </div>
-      {lockedTap && <p className="swatches__lock" data-testid={`${testId}-lock`}><LockBadge /> {lockedTap.name}: {lockText(group, lockedTap)}</p>}
+      {lockedTap && <p className="swatches__lock" data-testid={`${testId}-lock`}><LockBadge /> {nameOf(lockedTap)}: {lockText(group, lockedTap)}</p>}
     </div>
   );
 }
@@ -82,7 +87,7 @@ function Swatches({ group, label, options, value, onPick, testId }: {
 export function OutfitPicker({ characterId }: { characterId: CharacterId }): JSX.Element {
   const outfit = useCustomStore((s) => s.outfits[characterId]);
   const setOutfit = useCustomStore((s) => s.setOutfit);
-  return <Swatches group="outfit" label="Roupa" options={OUTFITS} value={outfitById(outfit).id} onPick={(id) => setOutfit(characterId, id)} testId="outfit" />;
+  return <Swatches group="outfit" options={OUTFITS} value={outfitById(outfit).id} onPick={(id) => setOutfit(characterId, id)} testId="outfit" />;
 }
 
 /** Oficina do kart: pintura, metais, chama do turbo e neon. */
@@ -92,7 +97,7 @@ export function KartWorkshop({ kartId }: { kartId: KartId }): JSX.Element {
   return (
     <div className="workshop" data-testid="kart-workshop">
       {KART_PARTS.map((p) => (
-        <Swatches key={p.key} group={p.key} label={p.label} options={p.options} value={look[p.key]} onPick={(id) => setPart(kartId, p.key, id)} testId={`mod-${p.key}`} />
+        <Swatches key={p.key} group={p.key} options={p.options} value={look[p.key]} onPick={(id) => setPart(kartId, p.key, id)} testId={`mod-${p.key}`} />
       ))}
     </div>
   );

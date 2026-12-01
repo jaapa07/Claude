@@ -1,15 +1,17 @@
 import type { CSSProperties } from 'react';
-import { MODE_INFO, nextOf, prevOf } from '@/app/flow';
+import { nextOf, prevOf } from '@/app/flow';
 import { useGameStore } from '@/app/gameStore';
 import type { TrackId } from '@/data/ids';
-import { CUP_BY_ID, CUP_UNLOCK, TRACKS, TRACK_BY_ID } from '@/data/tracks';
-import { describeUnlock } from '@/data/unlocks';
+import { CUP_UNLOCK, TRACKS, TRACK_BY_ID } from '@/data/tracks';
+import { useT } from '@/i18n';
+import { cupName, describeUnlock, trackDescription, trackName, trackTagline } from '@/i18n/content';
 import { assetUrl } from '@/game/core/assets';
 import { useSaveStore } from '@/game/save/saveStore';
 import { AssetImg, Btn, LockBadge, ScreenShell, useCardPick } from './common';
 import { formatTime } from './format';
 
 export function TrackSelect(): JSX.Element {
+  const t = useT();
   const selection = useGameStore((s) => s.selection);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -26,24 +28,24 @@ export function TrackSelect(): JSX.Element {
   const focusLocked = isLocked(focus.id);
   const record = records[focus.id];
   const timeTrial = selection.mode === 'timetrial';
-  const modeName = MODE_INFO.find((m) => m.id === selection.mode)?.name ?? '';
+  const modeName = t(`mode.${selection.mode}.name`);
   return (
     <ScreenShell
-      id="track" title="Escolha a pista" kicker={modeName} onBack={() => goTo(prevOf('track', selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selection.trackId)} onClick={pick.confirm}>Confirmar</Btn>}
+      id="track" title={t('track.title')} kicker={modeName} onBack={() => goTo(prevOf('track', selection))}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selection.trackId)} onClick={pick.confirm}>{t('common.confirm')}</Btn>}
     >
       <div className="card-grid card-grid--tracks">
-        {TRACKS.map((t) => {
-          const locked = isLocked(t.id);
+        {TRACKS.map((tr) => {
+          const locked = isLocked(tr.id);
           return (
             <button
-              key={t.id} type="button" className="card card--track" data-testid={`card-track-${t.id}`}
-              style={{ '--card-color': t.colorA, '--card-color-b': t.colorB } as CSSProperties} {...pick.cardProps(t.id)}
+              key={tr.id} type="button" className="card card--track" data-testid={`card-track-${tr.id}`}
+              style={{ '--card-color': tr.colorA, '--card-color-b': tr.colorB } as CSSProperties} {...pick.cardProps(tr.id)}
             >
-              <AssetImg className="card__image" src={assetUrl(`ui/tracks/${t.id}.webp`)} alt="" label={t.name} color={t.colorB} />
+              <AssetImg className="card__image" src={assetUrl(`ui/tracks/${tr.id}.webp`)} alt="" label={trackName(tr.id)} color={tr.colorB} />
               <span className="card__caption">
-                <span className="card__title">{t.name}</span>
-                <span className="card__desc">{CUP_BY_ID[t.cup].name}</span>
+                <span className="card__title">{trackName(tr.id)}</span>
+                <span className="card__desc">{cupName(tr.cup)}</span>
               </span>
               {locked && <LockBadge />}
             </button>
@@ -51,15 +53,15 @@ export function TrackSelect(): JSX.Element {
         })}
       </div>
       <div className="panel detail" data-testid="track-detail">
-        <h2 className="detail__title">{focus.name}</h2>
-        <p className="detail__subtitle">{focus.tagline} · {CUP_BY_ID[focus.cup].name}</p>
-        <p className="detail__text">{focus.description}</p>
+        <h2 className="detail__title">{trackName(focus.id)}</h2>
+        <p className="detail__subtitle">{trackTagline(focus.id)} · {cupName(focus.cup)}</p>
+        <p className="detail__text">{trackDescription(focus.id)}</p>
         {focusLocked
           ? <p className="detail__lock" data-testid="lock-condition"><LockBadge /> {describeUnlock(CUP_UNLOCK[focus.cup])}</p>
           : (
             <dl className="detail__records">
-              <div><dt>{timeTrial ? 'Recorde no contrarrelógio' : 'Melhor corrida'}</dt><dd>{formatTime(timeTrial ? record.timeTrialMs : record.bestRaceMs)}</dd></div>
-              <div><dt>Melhor volta</dt><dd>{formatTime(timeTrial ? record.timeTrialLapMs : record.bestLapMs)}</dd></div>
+              <div><dt>{timeTrial ? t('track.recordTimeTrial') : t('track.bestRace')}</dt><dd>{formatTime(timeTrial ? record.timeTrialMs : record.bestRaceMs)}</dd></div>
+              <div><dt>{t('track.bestLap')}</dt><dd>{formatTime(timeTrial ? record.timeTrialLapMs : record.bestLapMs)}</dd></div>
             </dl>
           )}
       </div>

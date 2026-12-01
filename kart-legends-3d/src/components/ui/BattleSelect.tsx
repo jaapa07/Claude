@@ -3,6 +3,8 @@ import { nextOf, prevOf } from '@/app/flow';
 import { useGameStore } from '@/app/gameStore';
 import { ARENAS, ARENA_BY_ID, BATTLE_GAMES, BATTLE_GAME_BY_ID, type ArenaId, type BattleGameId } from '@/data/battle';
 import { assetUrl } from '@/game/core/assets';
+import { useT } from '@/i18n';
+import { arenaDescription, arenaName, arenaTagline, battleGameName, battleGameRules, battleGameTagline } from '@/i18n/content';
 import { AssetImg, Btn, ScreenShell, useCardPick } from './common';
 import { formatTime } from './format';
 
@@ -35,6 +37,7 @@ export function BattleIcon({ game, className }: { game: BattleGameId; className?
 }
 
 export function BattleGameSelect(): JSX.Element {
+  const t = useT();
   const selection = useGameStore((s) => s.selection);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -46,8 +49,8 @@ export function BattleGameSelect(): JSX.Element {
   const focus = BATTLE_GAME_BY_ID[pick.focusId];
   return (
     <ScreenShell
-      id="battleGame" title="Minijogo" kicker="Batalha" onBack={() => goTo(prevOf('battleGame', useGameStore.getState().selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" onClick={pick.confirm}>Confirmar</Btn>}
+      id="battleGame" title={t('battleGame.title')} kicker={t('mode.battle.name')} onBack={() => goTo(prevOf('battleGame', useGameStore.getState().selection))}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" onClick={pick.confirm}>{t('common.confirm')}</Btn>}
     >
       <div className="card-list">
         {BATTLE_GAMES.map((g) => (
@@ -57,25 +60,26 @@ export function BattleGameSelect(): JSX.Element {
           >
             <span className="card__emblem card__emblem--battle"><BattleIcon game={g.id} /></span>
             <span className="card__text">
-              <span className="card__title">{g.name}</span>
-              <span className="card__desc">{g.tagline}</span>
+              <span className="card__title">{battleGameName(g.id)}</span>
+              <span className="card__desc">{battleGameTagline(g.id)}</span>
             </span>
             <span className="card__meta">{formatTime(g.duration * 1000).replace(/\.\d+$/, '')}</span>
           </button>
         ))}
       </div>
       <div className="panel detail battle-rules" data-testid="battle-rules" style={{ '--card-color': focus.color } as CSSProperties}>
-        <h2 className="detail__title"><BattleIcon game={focus.id} className="battle-rules__icon" /> {focus.name}</h2>
+        <h2 className="detail__title"><BattleIcon game={focus.id} className="battle-rules__icon" /> {battleGameName(focus.id)}</h2>
         <ul className="battle-rules__list">
-          {focus.rules.map((r) => <li key={r}>{r}</li>)}
+          {battleGameRules(focus.id).map((r) => <li key={r}>{r}</li>)}
         </ul>
-        <p className="detail__subtitle">Até 8 pilotos · itens ligados · cair da arena também custa</p>
+        <p className="detail__subtitle">{t('battleGame.footer')}</p>
       </div>
     </ScreenShell>
   );
 }
 
 export function ArenaSelect(): JSX.Element {
+  const t = useT();
   const selection = useGameStore((s) => s.selection);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -85,11 +89,10 @@ export function ArenaSelect(): JSX.Element {
     onConfirm: () => goTo(nextOf('arena', useGameStore.getState().selection) ?? 'difficulty'),
   });
   const focus = ARENA_BY_ID[pick.focusId];
-  const game = BATTLE_GAME_BY_ID[selection.battleGame];
   return (
     <ScreenShell
-      id="arena" title="Escolha a arena" kicker={`Batalha · ${game.name}`} onBack={() => goTo(prevOf('arena', useGameStore.getState().selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" onClick={pick.confirm}>Confirmar</Btn>}
+      id="arena" title={t('arena.title')} kicker={`${t('mode.battle.name')} · ${battleGameName(selection.battleGame)}`} onBack={() => goTo(prevOf('arena', useGameStore.getState().selection))}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" onClick={pick.confirm}>{t('common.confirm')}</Btn>}
     >
       <div className="card-grid card-grid--tracks card-grid--arenas">
         {ARENAS.map((a) => (
@@ -97,18 +100,18 @@ export function ArenaSelect(): JSX.Element {
             key={a.id} type="button" className="card card--track" data-testid={`card-arena-${a.id}`}
             style={{ '--card-color': a.colorA, '--card-color-b': a.colorB } as CSSProperties} {...pick.cardProps(a.id)}
           >
-            <AssetImg className="card__image" src={assetUrl(`ui/arenas/${a.id}.webp`)} alt="" label={a.name} color={a.colorB} />
+            <AssetImg className="card__image" src={assetUrl(`ui/arenas/${a.id}.webp`)} alt="" label={arenaName(a.id)} color={a.colorB} />
             <span className="card__caption">
-              <span className="card__title">{a.name}</span>
-              <span className="card__desc">{a.tagline}</span>
+              <span className="card__title">{arenaName(a.id)}</span>
+              <span className="card__desc">{arenaTagline(a.id)}</span>
             </span>
           </button>
         ))}
       </div>
       <div className="panel detail" data-testid="arena-detail">
-        <h2 className="detail__title">{focus.name}</h2>
-        <p className="detail__subtitle">{focus.tagline}</p>
-        <p className="detail__text">{focus.description}</p>
+        <h2 className="detail__title">{arenaName(focus.id)}</h2>
+        <p className="detail__subtitle">{arenaTagline(focus.id)}</p>
+        <p className="detail__text">{arenaDescription(focus.id)}</p>
       </div>
     </ScreenShell>
   );

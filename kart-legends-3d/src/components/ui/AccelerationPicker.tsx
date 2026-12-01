@@ -1,4 +1,5 @@
 import { useSettingsStore } from '@/app/settingsStore';
+import { useT } from '@/i18n';
 import { uiSfx } from './uiAudio';
 
 /**
@@ -6,16 +7,17 @@ import { uiSfx } from './uiAudio';
  * Aparece nas Configurações e no menu de pausa.
  */
 export function AccelerationPicker(): JSX.Element {
+  const t = useT();
   const auto = useSettingsStore((s) => s.autoAccelerate);
   const setAuto = useSettingsStore((s) => s.setAutoAccelerate);
   const options = [
-    { id: 'auto', label: 'Automática', on: true },
-    { id: 'manual', label: 'Manual', on: false },
+    { id: 'auto', label: t('accel.auto'), on: true },
+    { id: 'manual', label: t('accel.manual'), on: false },
   ] as const;
   return (
     <div className="accel-picker" data-testid="accel-picker">
-      <span className="accel-picker__label">Aceleração no toque</span>
-      <div className="segmented" role="radiogroup" aria-label="Aceleração no toque">
+      <span className="accel-picker__label">{t('accel.label')}</span>
+      <div className="segmented" role="radiogroup" aria-label={t('accel.label')}>
         {options.map((o) => (
           <button
             key={o.id} type="button" role="radio" aria-checked={auto === o.on} className="segmented__item"
@@ -27,7 +29,7 @@ export function AccelerationPicker(): JSX.Element {
         ))}
       </div>
       <span className="accel-picker__hint">
-        {auto ? 'O kart acelera sozinho: use Freio para frear e dar ré.' : 'Segure Acelerar com o polegar direito; com o esquerdo, vire pelo analógico e puxe o Drift para o lado da curva.'}
+        {auto ? t('accel.autoHint') : t('accel.manualHint')}
       </span>
     </div>
   );

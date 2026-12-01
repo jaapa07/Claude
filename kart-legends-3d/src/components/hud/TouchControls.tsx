@@ -2,15 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { isTouchDevice, useSettingsStore } from '@/app/settingsStore';
 import { inputManager } from '@/game/input/inputManager';
+import { useT, type MessageKey } from '@/i18n';
 
 /** Distância (px) do dedo até o ponto inicial para esterço total. */
 const STEER_RANGE = 70;
 
 type ButtonKey = 'gas' | 'brake' | 'drift' | 'item' | 'reset';
 
-const BUTTONS: ReadonlyArray<{ k: ButtonKey; label: string }> = [
-  { k: 'gas', label: 'Acelerar' }, { k: 'drift', label: 'Drift' }, { k: 'item', label: 'Item' },
-  { k: 'brake', label: 'Freio' }, { k: 'reset', label: '↺' },
+/** Rótulo visível (o de ↺ é o símbolo) e o nome lido por leitores de tela. */
+const BUTTONS: ReadonlyArray<{ k: ButtonKey; label: MessageKey | null; aria: MessageKey }> = [
+  { k: 'gas', label: 'touch.gas', aria: 'touch.gas' }, { k: 'drift', label: 'touch.drift', aria: 'touch.drift' },
+  { k: 'item', label: 'touch.item', aria: 'touch.item' }, { k: 'brake', label: 'touch.brake', aria: 'touch.brake' },
+  { k: 'reset', label: null, aria: 'touch.resetAria' },
 ];
 
 /**
@@ -19,6 +22,7 @@ const BUTTONS: ReadonlyArray<{ k: ButtonKey; label: string }> = [
  * segurar Drift também acelera.
  */
 function ButtonCluster({ manual }: { manual: boolean }): JSX.Element {
+  const t = useT();
   const fingers = useRef(new Map<number, ButtonKey | null>());
   const [held, setHeld] = useState<ReadonlySet<ButtonKey>>(new Set());
   const apply = (): void => {
@@ -68,10 +72,10 @@ function ButtonCluster({ manual }: { manual: boolean }): JSX.Element {
       {/* Modo manual: o Drift vai para o polegar esquerdo (botão que se arrasta para o lado da curva). */}
       {BUTTONS.filter((b) => (manual ? b.k !== 'drift' : b.k !== 'gas')).map((b) => (
         <div
-          key={b.k} role="button" aria-label={b.label} className={`touch-btn touch-btn--${b.k}`}
+          key={b.k} role="button" aria-label={t(b.aria)} className={`touch-btn touch-btn--${b.k}`}
           data-touch-key={b.k} data-testid={`touch-${b.k}`} data-down={held.has(b.k)}
         >
-          {b.label}
+          {b.label ? t(b.label) : '↺'}
         </div>
       ))}
     </div>
@@ -83,6 +87,7 @@ function ButtonCluster({ manual }: { manual: boolean }): JSX.Element {
  * Modo manual: começar o toque no botão Drift (canto esquerdo) segura o drift enquanto o arraste vira.
  */
 function SteerZone({ manual }: { manual: boolean }): JSX.Element {
+  const t = useT();
   const origin = useRef<{ id: number; x: number } | null>(null);
   const pad = useRef<HTMLDivElement>(null);
   const [knob, setKnob] = useState<{ x: number; y: number; dx: number; drift: boolean } | null>(null);
@@ -122,8 +127,8 @@ function SteerZone({ manual }: { manual: boolean }): JSX.Element {
       onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
     >
       {manual && (
-        <div ref={pad} className="touch-btn touch-btn--driftpad" data-testid="touch-drift" data-down={!!knob?.drift} aria-label="Drift: segure e arraste para o lado da curva">
-          <span>Drift</span><span className="touch-btn--driftpad__arrows">◀ ▶</span>
+        <div ref={pad} className="touch-btn touch-btn--driftpad" data-testid="touch-drift" data-down={!!knob?.drift} aria-label={t('touch.driftPadAria')}>
+          <span>{t('touch.drift')}</span><span className="touch-btn--driftpad__arrows">◀ ▶</span>
         </div>
       )}
       {knob ? (
@@ -132,7 +137,7 @@ function SteerZone({ manual }: { manual: boolean }): JSX.Element {
         </div>
       ) : (
         // No modo manual os botões (Drift e analógico) já se explicam; a dica ficaria por cima do analógico.
-        !manual && <span className="touch-steer__hint">◀ arraste para virar ▶</span>
+        !manual && <span className="touch-steer__hint">{t('touch.steerHint')}</span>
       )}
     </div>
   );
@@ -148,6 +153,7 @@ const STICK_DEAD = 0.08;
  * esterço proporcional, como o direcional analógico de um controle.
  */
 function AnalogStick(): JSX.Element {
+  const t = useT();
   const finger = useRef<number | null>(null);
   const base = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
@@ -173,7 +179,7 @@ function AnalogStick(): JSX.Element {
   return (
     <div
       ref={base} className="touch-stick" data-testid="touch-stick" data-down={pos !== null}
-      role="slider" aria-label="Analógico: arraste para os lados para virar" aria-valuemin={-1} aria-valuemax={1}
+      role="slider" aria-label={t('touch.stickAria')} aria-valuemin={-1} aria-valuemax={1}
       aria-valuenow={pos ? Math.round((pos.x / STICK_RANGE) * 100) / 100 : 0}
       onPointerDown={(e) => {
         if (finger.current !== null) return;
@@ -197,6 +203,7 @@ function AnalogStick(): JSX.Element {
  * recuperar à direita. Manual: Acelerar à direita e o Drift vai para a esquerda, junto do volante. Pausa no topo.
  */
 export function TouchControls(): JSX.Element | null {
+  const t = useT();
   const [enabled] = useState(isTouchDevice);
   const manual = !useSettingsStore((s) => s.autoAccelerate);
   useEffect(() => {
@@ -211,7 +218,7 @@ export function TouchControls(): JSX.Element | null {
       {manual && <AnalogStick />}
       <ButtonCluster manual={manual} />
       <button
-        type="button" className="touch-btn touch-btn--pause" data-testid="touch-pause" aria-label="Pausar"
+        type="button" className="touch-btn touch-btn--pause" data-testid="touch-pause" aria-label={t('action.pause')}
         onPointerDown={(e) => { e.preventDefault(); inputManager.requestPause(); }}
       >
         ❚❚

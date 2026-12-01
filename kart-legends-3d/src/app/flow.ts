@@ -67,16 +67,10 @@ export function flowOptionsOf(sel: Pick<Selection, 'players' | 'mode'>): FlowOpt
 export const nextOf = (current: Screen, sel: Pick<Selection, 'players' | 'mode'>): Screen | null => nextScreen(current, sel.mode, flowOptionsOf(sel));
 export const prevOf = (current: Screen, sel: Pick<Selection, 'players' | 'mode'>): Screen => prevScreen(current, sel.mode, flowOptionsOf(sel));
 
-export const MODE_INFO: ReadonlyArray<{ id: GameMode; name: string; description: string; detail: string }> = [
-  { id: 'quick', name: 'Corrida Rápida', description: 'Escolha uma pista e dispute contra sete adversários.', detail: '8 pilotos · 3 voltas' },
-  { id: 'championship', name: 'Campeonato', description: 'Quatro corridas de uma copa valendo pontos e troféu.', detail: '4 corridas · troféu' },
-  { id: 'timetrial', name: 'Contrarrelógio', description: 'Só você e o cronômetro: busque o melhor tempo.', detail: 'Sem adversários · 3 voltas' },
-  { id: 'battle', name: 'Batalha', description: 'Minijogos numa arena aberta: balões, cristais e a coroa.', detail: '8 pilotos · 3 minijogos' },
-  { id: 'training', name: 'Treino', description: 'Explore a pista livremente, sem adversários nem limite de voltas.', detail: 'Livre · saia pelo menu de pausa' },
+/** Modos na ordem da tela de escolha. Nomes e descrições: `src/i18n`, chaves `mode.<id>.*`. */
+export const MODE_INFO: ReadonlyArray<{ id: GameMode }> = [
+  { id: 'quick' }, { id: 'championship' }, { id: 'timetrial' }, { id: 'battle' }, { id: 'training' },
 ];
 
-export const DIFFICULTY_INFO = [
-  { id: 'easy', name: 'Fácil', description: 'Adversários mais lentos e que erram mais. Bom para aprender as pistas.' },
-  { id: 'normal', name: 'Normal', description: 'Disputa equilibrada: os rivais usam drift e itens com critério.' },
-  { id: 'hard', name: 'Difícil', description: 'Rivais rápidos, agressivos e que quase não erram.' },
-] as const;
+/** Dificuldades na ordem da tela. Textos: `src/i18n`, chaves `difficulty.<id>.*`. */
+export const DIFFICULTY_INFO = [{ id: 'easy' }, { id: 'normal' }, { id: 'hard' }] as const;

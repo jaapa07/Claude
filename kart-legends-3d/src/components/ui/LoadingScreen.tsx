@@ -6,20 +6,27 @@ import { audio } from '@/game/audio/audioManager';
 import { preloadCoreAssets } from '@/scenes/preload';
 import { useSceneStore } from '@/scenes/sceneStore';
 import { assetUrl } from '@/game/core/assets';
+import { useT } from '@/i18n';
 import { AssetImg, Btn, ScreenShell } from './common';
+import { LanguagePicker } from './LanguagePicker';
 
 type Status = 'loading' | 'ready' | 'error';
 
-function errorText(label: string, err: unknown): string {
-  return `${label}: ${err instanceof Error ? err.message : String(err)}`;
+type ErrorLabel = 'loading.audioError' | 'loading.assetsError';
+interface LoadError { label: ErrorLabel; detail: string }
+
+/** O rótulo segue o idioma; o detalhe é a mensagem técnica do navegador/arquivo (fica como veio). */
+function loadError(label: ErrorLabel, err: unknown): LoadError {
+  return { label, detail: err instanceof Error ? err.message : String(err) };
 }
 
 export function LoadingScreen(): JSX.Element {
+  const t = useT();
   const goTo = useGameStore((s) => s.goTo);
   const [status, setStatus] = useState<Status>('loading');
   const [assetProgress, setAssetProgress] = useState(0);
   const [audioDone, setAudioDone] = useState(false);
-  const [errors, setErrors] = useState<string[]>([]);
+  const [errors, setErrors] = useState<LoadError[]>([]);
   const [starting, setStarting] = useState(false);
   const runId = useRef(0);
 
@@ -29,12 +36,12 @@ export function LoadingScreen(): JSX.Element {
     setErrors([]);
     setAssetProgress(0);
     setAudioDone(false);
-    const found: string[] = [];
+    const found: LoadError[] = [];
     const audioTask = (async () => {
       try {
         await audio.preload();
       } catch (err) {
-        found.push(errorText('Falha ao carregar o áudio', err));
+        found.push(loadError('loading.audioError', err));
       }
       if (runId.current === id) setAudioDone(true);
     })();
@@ -47,7 +54,7 @@ export function LoadingScreen(): JSX.Element {
         });
         if (runId.current === id) setAssetProgress(1);
       } catch (err) {
-        found.push(errorText('Falha ao carregar modelos e texturas', err));
+        found.push(loadError('loading.assetsError', err));
       }
     })();
     void Promise.all([audioTask, assetTask]).then(() => {
@@ -77,6 +84,24 @@ export function LoadingScreen(): JSX.Element {
     goTo('menu');
   };
 
+  // Durante o carregamento o Iniciar está desligado e o foco inicial cai no seletor de idioma (dá para escolher
+  // enquanto carrega). Pronto: o foco vai para o Iniciar, salvo se o jogador já mexeu (teclado, toque, mouse).
+  const interacted = useRef(false);
+  useEffect(() => {
+    const mark = (): void => { interacted.current = true; };
+    window.addEventListener('keydown', mark, true);
+    window.addEventListener('pointerdown', mark, true);
+    return () => {
+      window.removeEventListener('keydown', mark, true);
+      window.removeEventListener('pointerdown', mark, true);
+    };
+  }, []);
+  useEffect(() => {
+    if (status === 'loading' || interacted.current) return;
+    const id = window.requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-testid="btn-start"]:not([disabled])')?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(id);
+  }, [status]);
+
   const progress = status === 'loading' ? assetProgress * 0.85 + (audioDone ? 0.15 : 0) : 1;
   const percent = Math.round(progress * 100);
 
@@ -95,7 +120,7 @@ export function LoadingScreen(): JSX.Element {
     <ScreenShell id="loading" layout="center" className={`loading intro${attractReady ? ' intro--attract' : ''}`}>
       <IntroBackdrop />
       <div className="loading__brand intro__brand">
-        <p className="screen__kicker intro__kicker">Corrida arcade em 3D</p>
+        <p className="screen__kicker intro__kicker">{t('app.tagline')}</p>
         <h1 className="logo intro__logo" aria-label="Kart Legends 3D">
           <span className="intro__word">{'Kart'.split('').map((ch, i) => <span key={i} className="intro__letter" style={{ '--i': i } as CSSProperties}>{ch}</span>)}</span>{' '}
           <span className="intro__word logo__accent intro__shine">{'Legends'.split('').map((ch, i) => <span key={i} className="intro__letter" style={{ '--i': i + 5 } as CSSProperties}>{ch}</span>)}</span>{' '}
@@ -111,22 +136,24 @@ export function LoadingScreen(): JSX.Element {
           <span className="intro__track-flag" aria-hidden="true" />
         </div>
         <p className="loading__status" data-testid="loading-status" aria-live="polite">
-          {status === 'loading' && `Carregando pilotos, karts e sons… ${percent}%`}
-          {status === 'ready' && 'Tudo pronto. Toque em Iniciar para ligar os motores!'}
-          {status === 'error' && 'O carregamento terminou com erros:'}
+          {status === 'loading' && t('loading.progress', { percent })}
+          {status === 'ready' && t('loading.ready')}
+          {status === 'error' && t('loading.errors')}
         </p>
         {errors.length > 0 && (
           <ul className="loading__errors" data-testid="loading-error" role="alert">
-            {errors.map((e) => <li key={e}>{e}</li>)}
+            {errors.map((e) => <li key={`${e.label}:${e.detail}`}>{t(e.label)}: {e.detail}</li>)}
           </ul>
         )}
         <div className="loading__actions">
-          {status === 'error' && <Btn testId="btn-retry-load" sound="none" onClick={run}>Tentar novamente</Btn>}
+          <LanguagePicker variant="intro" />
+          <span className="loading__spacer" />
+          {status === 'error' && <Btn testId="btn-retry-load" sound="none" onClick={run}>{t('loading.retry')}</Btn>}
           <Btn
             testId="btn-start" variant="primary" sound="none" autoFocusNav className={ready ? 'intro__start intro__start--ready' : 'intro__start'}
             disabled={status === 'loading' || starting} onClick={() => void start()}
           >
-            {status === 'error' ? 'Iniciar mesmo assim' : 'Iniciar'}
+            {status === 'error' ? t('loading.startAnyway') : t('loading.start')}
           </Btn>
         </div>
       </div>

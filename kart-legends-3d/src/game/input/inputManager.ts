@@ -31,15 +31,8 @@ export const PAD = {
   UP: 12, DOWN: 13, LEFT: 14, RIGHT: 15, AXIS_X: 0, AXIS_Y: 1,
 } as const;
 
-export const PAD_HELP: ReadonlyArray<{ action: string; buttons: string }> = [
-  { action: 'Acelerar', buttons: 'A ou RT' },
-  { action: 'Frear / ré', buttons: 'B ou LT' },
-  { action: 'Direção', buttons: 'Alavanca esquerda ou direcional' },
-  { action: 'Drift', buttons: 'X ou RB' },
-  { action: 'Usar item', buttons: 'Y ou LB' },
-  { action: 'Pausar', buttons: 'Start' },
-  { action: 'Recuperar veículo', buttons: 'Back / Select' },
-];
+/** Ajuda dos botões do gamepad (textos em `src/i18n`: `action.<id>` e `pad.<id>`). */
+export const PAD_HELP = ['accelerate', 'brake', 'steer', 'drift', 'item', 'pause', 'reset'] as const;
 
 /** Ações de pilotagem de um jogador (a pausa é comum aos dois). */
 export type DriveAction = Exclude<ActionId, 'pause'>;

@@ -6,13 +6,11 @@ export const SETTINGS_KEY = 'kl3d.settings.v1';
 export const ACTION_IDS = ['accelerate', 'brake', 'left', 'right', 'drift', 'item', 'pause', 'reset'] as const;
 export type ActionId = (typeof ACTION_IDS)[number];
 export type Quality = 'low' | 'medium' | 'high';
+/** Idioma da interface: português do Brasil (padrão) ou inglês. */
+export type Language = 'pt' | 'en';
+export const LANGUAGES: readonly Language[] = ['pt', 'en'];
 export interface Volumes { music: number; sfx: number; ambient: number }
 export type Bindings = Record<ActionId, string[]>;
-
-export const ACTION_LABELS: Record<ActionId, string> = {
-  accelerate: 'Acelerar', brake: 'Frear / ré', left: 'Virar à esquerda', right: 'Virar à direita',
-  drift: 'Drift', item: 'Usar item', pause: 'Pausar', reset: 'Recuperar veículo',
-};
 
 /** Cada ação aceita até duas teclas (KeyboardEvent.code). */
 export const BINDING_SLOTS = 2;
@@ -33,6 +31,13 @@ export interface SettingsData {
   gamepadEnabled: boolean;
   /** Controles de toque: o kart acelera sozinho (desligado = botão Acelerar). */
   autoAccelerate: boolean;
+  /** Idioma da interface (padrão 'pt', mesmo que o navegador esteja em outro idioma). */
+  language: Language;
+  /**
+   * O jogador já escolheu o idioma (ou havia um salvo). Enquanto for `false`, a tela inicial sugere o idioma do
+   * navegador e o idioma não é gravado.
+   */
+  languageChosen: boolean;
 }
 
 export interface SettingsState extends SettingsData {
@@ -41,6 +46,8 @@ export interface SettingsState extends SettingsData {
   setSensitivity: (value: number) => void;
   setGamepadEnabled: (enabled: boolean) => void;
   setAutoAccelerate: (enabled: boolean) => void;
+  /** Troca o idioma (vale na hora para todos os textos) e o grava. */
+  setLanguage: (language: Language) => void;
   /**
    * Define a tecla do `slot` (0 ou 1) da ação. A mesma tecla nunca fica em duas ações:
    * ela é removida de onde estava antes.
@@ -72,7 +79,18 @@ export function createDefaultSettings(): SettingsData {
     bindings: cloneBindings(DEFAULT_BINDINGS),
     gamepadEnabled: true,
     autoAccelerate: true,
+    language: 'pt',
+    languageChosen: false,
   };
+}
+
+export function isLanguage(v: unknown): v is Language {
+  return v === 'pt' || v === 'en';
+}
+
+/** Idioma sugerido pelo navegador (só para destacar a opção na primeira abertura; nunca troca o idioma sozinho). */
+export function suggestedLanguage(nav: string | undefined = typeof navigator === 'undefined' ? undefined : navigator.language): Language {
+  return typeof nav === 'string' && nav.toLowerCase().startsWith('pt') ? 'pt' : nav ? 'en' : 'pt';
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -102,6 +120,10 @@ export function parseSettings(text: string | null): SettingsData {
   d.sensitivity = num(r.sensitivity, 1, SENSITIVITY_MIN, SENSITIVITY_MAX);
   if (typeof r.gamepadEnabled === 'boolean') d.gamepadEnabled = r.gamepadEnabled;
   if (typeof r.autoAccelerate === 'boolean') d.autoAccelerate = r.autoAccelerate;
+  if (isLanguage(r.language)) {
+    d.language = r.language;
+    d.languageChosen = true;
+  }
   if (typeof r.bindings === 'object' && r.bindings !== null) {
     const b = r.bindings as Record<string, unknown>;
     const used = new Set<string>();
@@ -124,8 +146,9 @@ export function parseSettings(text: string | null): SettingsData {
 }
 
 function persist(s: SettingsData): void {
-  const { quality, volumes, sensitivity, bindings, gamepadEnabled, autoAccelerate } = s;
-  writeKey(SETTINGS_KEY, JSON.stringify({ quality, volumes, sensitivity, bindings, gamepadEnabled, autoAccelerate }));
+  const { quality, volumes, sensitivity, bindings, gamepadEnabled, autoAccelerate, language, languageChosen } = s;
+  // O idioma só é gravado depois de escolhido: até lá a tela inicial continua sugerindo o do navegador.
+  writeKey(SETTINGS_KEY, JSON.stringify({ quality, volumes, sensitivity, bindings, gamepadEnabled, autoAccelerate, ...(languageChosen ? { language } : {}) }));
 }
 
 export const useSettingsStore = create<SettingsState>()((set, get) => {
@@ -140,6 +163,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => {
     setSensitivity: (value) => update({ sensitivity: clamp(value, SENSITIVITY_MIN, SENSITIVITY_MAX) }),
     setGamepadEnabled: (gamepadEnabled) => update({ gamepadEnabled }),
     setAutoAccelerate: (autoAccelerate) => update({ autoAccelerate }),
+    setLanguage: (language) => {
+      if (isLanguage(language)) update({ language, languageChosen: true });
+    },
     setBinding: (action, slot, code) => {
       if (!code || slot < 0 || slot >= BINDING_SLOTS) return;
       const bindings = cloneBindings(get().bindings);
@@ -160,7 +186,11 @@ export const useSettingsStore = create<SettingsState>()((set, get) => {
       update({ bindings });
     },
     resetBindings: () => update({ bindings: cloneBindings(DEFAULT_BINDINGS) }),
-    resetDefaults: () => update(createDefaultSettings()),
+    // O idioma escolhido continua: "Restaurar padrões" não deve trocar a língua da interface de repente.
+    resetDefaults: () => {
+      const { language, languageChosen } = get();
+      update({ ...createDefaultSettings(), language, languageChosen });
+    },
     reload: () => set(parseSettings(readKey(SETTINGS_KEY))),
   };
 });

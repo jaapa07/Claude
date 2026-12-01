@@ -3,13 +3,14 @@ import { nextOf, prevOf } from '@/app/flow';
 import { useGameStore } from '@/app/gameStore';
 import type { CupId } from '@/data/ids';
 import { CUPS, CUP_BY_ID, CUP_UNLOCK, TRACK_BY_ID } from '@/data/tracks';
-import { describeUnlock } from '@/data/unlocks';
+import { useT } from '@/i18n';
+import { cupDescription, cupName, describeUnlock, trackName, trophyLabel } from '@/i18n/content';
 import { assetUrl } from '@/game/core/assets';
 import { useSaveStore } from '@/game/save/saveStore';
 import { AssetImg, Btn, LockBadge, ScreenShell, useCardPick } from './common';
-import { TROPHY_LABEL } from './format';
 
 export function CupSelect(): JSX.Element {
+  const t = useT();
   const selection = useGameStore((s) => s.selection);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -25,8 +26,8 @@ export function CupSelect(): JSX.Element {
   const focus = CUP_BY_ID[pick.focusId];
   return (
     <ScreenShell
-      id="cup" title="Escolha a copa" kicker="Campeonato" onBack={() => goTo(prevOf('cup', selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selection.cupId)} onClick={pick.confirm}>Confirmar</Btn>}
+      id="cup" title={t('cup.title')} kicker={t('mode.championship.name')} onBack={() => goTo(prevOf('cup', selection))}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selection.cupId)} onClick={pick.confirm}>{t('common.confirm')}</Btn>}
     >
       <div className="card-list">
         {CUPS.map((cup) => {
@@ -36,23 +37,23 @@ export function CupSelect(): JSX.Element {
             <button key={cup.id} type="button" className="card card--row card--cup" style={{ '--card-color': cup.color } as CSSProperties} data-testid={`card-cup-${cup.id}`} {...pick.cardProps(cup.id)}>
               <span className="card__emblem" aria-hidden="true">{locked ? <LockBadge /> : '★'}</span>
               <span className="card__text">
-                <span className="card__title">{cup.name}</span>
-                <span className="card__desc">{locked ? describeUnlock(CUP_UNLOCK[cup.id]) : cup.description}</span>
+                <span className="card__title">{cupName(cup.id)}</span>
+                <span className="card__desc">{locked ? describeUnlock(CUP_UNLOCK[cup.id]) : cupDescription(cup.id)}</span>
               </span>
-              <span className="card__meta">{trophy ? `Troféu: ${TROPHY_LABEL[trophy]}` : 'Sem troféu'}</span>
+              <span className="card__meta">{trophy ? t('cup.trophy', { tier: trophyLabel(trophy) }) : t('cup.noTrophy')}</span>
             </button>
           );
         })}
       </div>
       <div className="panel detail">
-        <h2 className="detail__title">{focus.name}</h2>
+        <h2 className="detail__title">{cupName(focus.id)}</h2>
         <ol className="cup-tracks">
           {focus.tracks.map((id, i) => {
-            const t = TRACK_BY_ID[id];
+            const tr = TRACK_BY_ID[id];
             return (
               <li key={id} className="cup-tracks__item">
-                <AssetImg className="cup-tracks__thumb" src={assetUrl(`ui/tracks/${id}.webp`)} alt="" label={t.name} color={t.colorB} />
-                <span className="cup-tracks__name">{i + 1}. {t.name}</span>
+                <AssetImg className="cup-tracks__thumb" src={assetUrl(`ui/tracks/${id}.webp`)} alt="" label={trackName(id)} color={tr.colorB} />
+                <span className="cup-tracks__name">{i + 1}. {trackName(id)}</span>
               </li>
             );
           })}

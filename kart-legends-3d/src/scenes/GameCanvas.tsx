@@ -17,6 +17,7 @@ import { RaceScene } from './race/RaceScene';
 import { useSceneStore } from './sceneStore';
 import { splitQuality } from './split';
 import { ShowcaseScene, TrackPreviewScene } from './ShowcaseScene';
+import { useT } from '@/i18n';
 
 function LoadingSignal(): null {
   useEffect(() => {
@@ -77,6 +78,12 @@ function studioRequest(): { kind: 'character' | 'kart' | 'track'; id: string } |
 }
 
 /** Fundo 3D em tela cheia: vitrine dos menus, corrida e pódio. Lê o store de fluxo e nunca o conduz. */
+/** Aviso "Carregando pista/arena…" (componente próprio: trocar o idioma não redesenha a cena 3D). */
+function SceneLoadingLabel({ battle }: { battle: boolean }): JSX.Element {
+  const t = useT();
+  return <div className="scene-loading" role="status">{battle ? t('loading.arena') : t('loading.track')}</div>;
+}
+
 export function GameCanvas(): JSX.Element {
   const screen = useGameStore((s) => s.screen);
   const race = useGameStore((s) => s.race);
@@ -167,7 +174,7 @@ export function GameCanvas(): JSX.Element {
           </EffectComposer>
         )}
       </Canvas>
-      {loading && mode === 'race' && <div className="scene-loading" role="status">{battle ? 'Carregando arena…' : 'Carregando pista…'}</div>}
+      {loading && mode === 'race' && <SceneLoadingLabel battle={!!battle} />}
     </div>
   );
 }

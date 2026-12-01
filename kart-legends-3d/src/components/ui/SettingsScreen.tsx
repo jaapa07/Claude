@@ -2,27 +2,23 @@ import { useEffect, useState } from 'react';
 import { useGameStore } from '@/app/gameStore';
 import { DEFAULT_SELECTION } from '@/app/gameStore';
 import {
-  ACTION_IDS, ACTION_LABELS, BINDING_SLOTS, SENSITIVITY_MAX, SENSITIVITY_MIN, isTouchDevice, useSettingsStore,
+  ACTION_IDS, BINDING_SLOTS, SENSITIVITY_MAX, SENSITIVITY_MIN, isTouchDevice, useSettingsStore,
 } from '@/app/settingsStore';
 import type { ActionId, Quality, Volumes } from '@/app/settingsStore';
 import { CaptureCancelledError, PAD_HELP, TWO_PLAYER_KEYS, inputManager, type DriveAction } from '@/game/input/inputManager';
 import { keyLabel } from '@/game/input/keyLabels';
 import { useSaveStore } from '@/game/save/saveStore';
+import { t as tNow, useT } from '@/i18n';
 import { AccelerationPicker } from './AccelerationPicker';
 import { Btn, ScreenShell } from './common';
+import { LanguagePicker } from './LanguagePicker';
 import { uiSfx } from './uiAudio';
 
-const VOLUME_ROWS: ReadonlyArray<{ id: keyof Volumes; label: string }> = [
-  { id: 'music', label: 'Música' },
-  { id: 'sfx', label: 'Efeitos' },
-  { id: 'ambient', label: 'Ambiente' },
-];
+const VOLUME_ROWS: readonly (keyof Volumes)[] = ['music', 'sfx', 'ambient'];
+const QUALITY_ROWS: readonly Quality[] = ['low', 'medium', 'high'];
 
-const QUALITY_ROWS: ReadonlyArray<{ id: Quality; label: string; hint: string }> = [
-  { id: 'low', label: 'Baixa', hint: 'Sem sombras nem pós-processamento: para máquinas modestas.' },
-  { id: 'medium', label: 'Média', hint: 'Sombras simples e efeitos reduzidos.' },
-  { id: 'high', label: 'Alta', hint: 'Sombras, brilho e todos os efeitos.' },
-];
+/** Nome da ação no idioma atual. */
+const actionLabel = (a: ActionId): string => tNow(`action.${a}`);
 
 interface Capture { action: ActionId; slot: number }
 
@@ -36,6 +32,7 @@ interface SettingsScreenProps {
 const TWO_PLAYER_ROWS: readonly DriveAction[] = ['accelerate', 'brake', 'left', 'right', 'drift', 'item', 'reset'];
 
 export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps): JSX.Element {
+  const t = useT();
   const settings = useSettingsStore();
   const resetProgress = useSaveStore((s) => s.resetProgress);
   const [capture, setCapture] = useState<Capture | null>(null);
@@ -62,13 +59,13 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
         const after = useSettingsStore.getState().bindings;
         if (before === after) {
           uiSfx('ui_error');
-          setMessage(`${keyLabel(code)} é a única tecla de pausa e não pode ser reaproveitada.`);
+          setMessage(tNow('settings.onlyPause', { key: keyLabel(code) }));
         } else {
           uiSfx('ui_select');
           const stolen = ACTION_IDS.find((a) => a !== action && before[a].includes(code));
           setMessage(stolen
-            ? `${keyLabel(code)} agora é "${ACTION_LABELS[action]}" (saiu de "${ACTION_LABELS[stolen]}").`
-            : `${keyLabel(code)} agora é "${ACTION_LABELS[action]}".`);
+            ? tNow('settings.remapStolen', { key: keyLabel(code), action: actionLabel(action), from: actionLabel(stolen) })
+            : tNow('settings.remapped', { key: keyLabel(code), action: actionLabel(action) }));
         }
         setCapture(null);
       },
@@ -83,26 +80,31 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
     resetProgress();
     useGameStore.getState().setSelection({ ...DEFAULT_SELECTION });
     setConfirmErase(false);
-    setMessage('Progresso apagado: troféus, tempos, estatísticas e desbloqueios voltaram ao início.');
+    setMessage(t('settings.erased'));
   };
 
   return (
-    <ScreenShell id="settings" title="Configurações" layout="full" onBack={onBack}>
+    <ScreenShell id="settings" title={t('settings.title')} layout="full" onBack={onBack}>
       <div className="settings">
         <div className="settings__col">
+          <section className="panel settings__group" aria-labelledby="set-language">
+            <h2 id="set-language" className="group-title">{t('lang.settingsLabel')}</h2>
+            <LanguagePicker variant="settings" />
+          </section>
+
           <section className="panel settings__group" aria-labelledby="set-audio">
-            <h2 id="set-audio" className="group-title">Áudio</h2>
+            <h2 id="set-audio" className="group-title">{t('settings.audio')}</h2>
             {VOLUME_ROWS.map((row, i) => {
-              const value = Math.round(settings.volumes[row.id] * 100);
+              const value = Math.round(settings.volumes[row] * 100);
               return (
-                <label className="slider" key={row.id}>
-                  <span className="slider__label">{row.label}</span>
+                <label className="slider" key={row}>
+                  <span className="slider__label">{t(`settings.volume.${row}`)}</span>
                   <input
-                    type="range" min={0} max={100} step={5} value={value} data-testid={`slider-volume-${row.id}`}
+                    type="range" min={0} max={100} step={5} value={value} data-testid={`slider-volume-${row}`}
                     data-autofocus={i === 0 ? 'true' : undefined}
-                    onChange={(e) => settings.setVolume(row.id, Number(e.target.value) / 100)}
-                    onPointerUp={() => row.id === 'sfx' && uiSfx('ui_move')}
-                    onKeyUp={() => row.id === 'sfx' && uiSfx('ui_move')}
+                    onChange={(e) => settings.setVolume(row, Number(e.target.value) / 100)}
+                    onPointerUp={() => row === 'sfx' && uiSfx('ui_move')}
+                    onKeyUp={() => row === 'sfx' && uiSfx('ui_move')}
                   />
                   <output className="slider__value">{value}%</output>
                 </label>
@@ -111,54 +113,54 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
           </section>
 
           <section className="panel settings__group" aria-labelledby="set-video">
-            <h2 id="set-video" className="group-title">Qualidade gráfica</h2>
-            <div className="segmented" role="radiogroup" aria-label="Qualidade gráfica">
+            <h2 id="set-video" className="group-title">{t('settings.quality')}</h2>
+            <div className="segmented" role="radiogroup" aria-label={t('settings.quality')}>
               {QUALITY_ROWS.map((q) => (
                 <button
-                  key={q.id} type="button" role="radio" aria-checked={settings.quality === q.id} className="segmented__item"
-                  data-testid={`btn-quality-${q.id}`} data-selected={settings.quality === q.id}
+                  key={q} type="button" role="radio" aria-checked={settings.quality === q} className="segmented__item"
+                  data-testid={`btn-quality-${q}`} data-selected={settings.quality === q}
                   onClick={() => {
                     uiSfx('ui_select');
-                    settings.setQuality(q.id);
+                    settings.setQuality(q);
                   }}
                 >
-                  {q.label}
+                  {t(`quality.${q}`)}
                 </button>
               ))}
             </div>
-            <p className="settings__hint">{QUALITY_ROWS.find((q) => q.id === settings.quality)?.hint}</p>
+            <p className="settings__hint">{t(`quality.${settings.quality}.hint`)}</p>
           </section>
 
           <section className="panel settings__group" aria-labelledby="set-data">
-            <h2 id="set-data" className="group-title">Dados</h2>
+            <h2 id="set-data" className="group-title">{t('settings.data')}</h2>
             <div className="settings__actions">
               <Btn
                 testId="btn-restore-defaults"
                 onClick={() => {
                   settings.resetDefaults();
-                  setMessage('Configurações restauradas para o padrão.');
+                  setMessage(t('settings.restored'));
                 }}
               >
-                Restaurar padrões
+                {t('settings.restoreDefaults')}
               </Btn>
               {!inRace && !confirmErase && (
-                <Btn testId="btn-erase-progress" variant="danger" onClick={() => setConfirmErase(true)}>Apagar progresso</Btn>
+                <Btn testId="btn-erase-progress" variant="danger" onClick={() => setConfirmErase(true)}>{t('settings.erase')}</Btn>
               )}
             </div>
             {!inRace && confirmErase && (
-              <div className="confirm" role="alertdialog" aria-label="Confirmar exclusão do progresso" data-testid="confirm-erase">
-                <p>Apagar todos os troféus, tempos, estatísticas e desbloqueios? Isso não pode ser desfeito.</p>
+              <div className="confirm" role="alertdialog" aria-label={t('settings.eraseAria')} data-testid="confirm-erase">
+                <p>{t('settings.eraseQuestion')}</p>
                 <div className="settings__actions">
-                  <Btn testId="btn-erase-cancel" sound="ui_back" onClick={() => setConfirmErase(false)}>Cancelar</Btn>
-                  <Btn testId="btn-erase-confirm" variant="danger" onClick={erase}>Sim, apagar tudo</Btn>
+                  <Btn testId="btn-erase-cancel" sound="ui_back" onClick={() => setConfirmErase(false)}>{t('settings.cancel')}</Btn>
+                  <Btn testId="btn-erase-confirm" variant="danger" onClick={erase}>{t('settings.eraseYes')}</Btn>
                 </div>
               </div>
             )}
-            {inRace && <p className="settings__hint">Para apagar o progresso, abra as Configurações pelo menu principal.</p>}
+            {inRace && <p className="settings__hint">{t('settings.eraseInRace')}</p>}
           </section>
           {!touch && (
             <p className="settings__hint" data-testid="settings-esc-hint">
-              <kbd>Esc</kbd> {inRace ? 'volta para a pausa' : 'volta para a tela anterior'}
+              <kbd>Esc</kbd> {inRace ? t('settings.escToPause') : t('settings.escBack')}
             </p>
           )}
           <p className="settings__message" data-testid="settings-message" aria-live="polite">{message}</p>
@@ -166,9 +168,9 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
 
         <div className="settings__col">
           <section className="panel settings__group" aria-labelledby="set-controls">
-            <h2 id="set-controls" className="group-title">Controles</h2>
+            <h2 id="set-controls" className="group-title">{t('settings.controls')}</h2>
             <label className="slider">
-              <span className="slider__label">Sensibilidade da direção</span>
+              <span className="slider__label">{t('settings.sensitivity')}</span>
               <input
                 type="range" min={SENSITIVITY_MIN * 100} max={SENSITIVITY_MAX * 100} step={5} value={Math.round(settings.sensitivity * 100)}
                 data-testid="slider-sensitivity" onChange={(e) => settings.setSensitivity(Number(e.target.value) / 100)}
@@ -185,17 +187,17 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
                 }}
               >
                 <span className="toggle__knob" />
-                <span className="toggle__label">Gamepad {settings.gamepadEnabled ? 'ligado' : 'desligado'}</span>
+                <span className="toggle__label">{settings.gamepadEnabled ? t('settings.gamepadOn') : t('settings.gamepadOff')}</span>
               </button>
               <span className="settings__hint" data-testid="gamepad-status">
-                {padConnected ? 'Controle detectado.' : 'Nenhum controle detectado (aperte um botão nele).'}
+                {padConnected ? t('settings.padDetected') : t('settings.padNone')}
               </span>
             </div>
             <AccelerationPicker />
             <details className="pad-help">
-              <summary tabIndex={0}>Botões do gamepad</summary>
+              <summary tabIndex={0}>{t('settings.padButtons')}</summary>
               <ul>
-                {PAD_HELP.map((p) => <li key={p.action}><span>{p.action}</span><span>{p.buttons}</span></li>)}
+                {PAD_HELP.map((p) => <li key={p}><span>{t(`action.${p}`)}</span><span>{t(`pad.${p}`)}</span></li>)}
               </ul>
             </details>
 
@@ -203,12 +205,12 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
               <>
             <table className="bindings" data-testid="bindings">
               <thead>
-                <tr><th scope="col">Ação</th><th scope="col">Tecla 1</th><th scope="col">Tecla 2</th></tr>
+                <tr><th scope="col">{t('settings.colAction')}</th><th scope="col">{t('settings.colKey', { n: 1 })}</th><th scope="col">{t('settings.colKey', { n: 2 })}</th></tr>
               </thead>
               <tbody>
                 {ACTION_IDS.map((action) => (
                   <tr key={action}>
-                    <th scope="row">{ACTION_LABELS[action]}</th>
+                    <th scope="row">{t(`action.${action}`)}</th>
                     {Array.from({ length: BINDING_SLOTS }, (_, slot) => {
                       const code = settings.bindings[action][slot];
                       const capturing = capture?.action === action && capture.slot === slot;
@@ -218,10 +220,10 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
                           <button
                             type="button" className="keycap" data-testid={`btn-remap-${action}-${slot}`} data-capturing={capturing}
                             disabled={!available || (capture !== null && !capturing)}
-                            aria-label={`${ACTION_LABELS[action]}, tecla ${slot + 1}: ${code ? keyLabel(code) : 'vazia'}. Remapear`}
+                            aria-label={t('settings.remapAria', { action: t(`action.${action}`), n: slot + 1, key: code ? keyLabel(code) : t('settings.keyEmpty') })}
                             onClick={() => (capturing ? inputManager.cancelCapture() : startCapture(action, slot))}
                           >
-                            {capturing ? 'Pressione…' : code ? keyLabel(code) : '—'}
+                            {capturing ? t('settings.pressKey') : code ? keyLabel(code) : '—'}
                           </button>
                         </td>
                       );
@@ -235,36 +237,33 @@ export function SettingsScreen({ inRace = false, onBack }: SettingsScreenProps):
                 testId="btn-reset-bindings"
                 onClick={() => {
                   settings.resetBindings();
-                  setMessage('Teclas restauradas para o padrão.');
+                  setMessage(t('settings.keysReset'));
                 }}
               >
-                Restaurar teclas
+                {t('settings.resetKeys')}
               </Btn>
-              <span className="settings__hint">Clique numa tecla e pressione a nova. Esc cancela.</span>
+              <span className="settings__hint">{t('settings.remapHint')}</span>
             </div>
             <details className="pad-help" data-testid="controls-2p">
-              <summary tabIndex={0}>2 jogadores (tela dividida)</summary>
+              <summary tabIndex={0}>{t('settings.twoPlayers')}</summary>
               <table className="controls-2p">
-                <thead><tr><th scope="col">Ação</th><th scope="col">Jogador 1</th><th scope="col">Jogador 2</th></tr></thead>
+                <thead><tr><th scope="col">{t('settings.colAction')}</th><th scope="col">{t('common.player', { n: 1 })}</th><th scope="col">{t('common.player', { n: 2 })}</th></tr></thead>
                 <tbody>
                   {TWO_PLAYER_ROWS.map((a) => (
                     <tr key={a}>
-                      <th scope="row">{ACTION_LABELS[a]}</th>
-                      <td>{TWO_PLAYER_KEYS[0][a].map(keyLabel).join(' / ')}</td>
-                      <td>{TWO_PLAYER_KEYS[1][a].map(keyLabel).join(' / ')}</td>
+                      <th scope="row">{t(`action.${a}`)}</th>
+                      <td>{TWO_PLAYER_KEYS[0][a].map((c) => keyLabel(c)).join(' / ')}</td>
+                      <td>{TWO_PLAYER_KEYS[1][a].map((c) => keyLabel(c)).join(' / ')}</td>
                     </tr>
                   ))}
-                  <tr><th scope="row">{ACTION_LABELS.pause}</th><td colSpan={2}>{settings.bindings.pause.map(keyLabel).join(' / ') || 'Esc'} ou Start (pausa os dois)</td></tr>
+                  <tr><th scope="row">{t('action.pause')}</th><td colSpan={2}>{t('settings.pauseBoth', { keys: settings.bindings.pause.map((c) => keyLabel(c)).join(' / ') || 'Esc' })}</td></tr>
                 </tbody>
               </table>
-              <p className="settings__hint">
-                Teclas fixas (o remapeamento acima vale só com 1 jogador). Gamepads: o 1º controle é do Jogador 1 e o 2º do
-                Jogador 2; com um controle só, ele fica com o Jogador 2 e o Jogador 1 usa o teclado.
-              </p>
+              <p className="settings__hint">{t('settings.twoHint')}</p>
             </details>
               </>
             )}
-            {touch && <p className="settings__hint">Celular: arraste o polegar na metade esquerda para virar; a sensibilidade acima também vale para o toque.</p>}
+            {touch && <p className="settings__hint">{t('settings.touchHint')}</p>}
           </section>
         </div>
       </div>

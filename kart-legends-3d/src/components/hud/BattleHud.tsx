@@ -2,12 +2,14 @@ import type { CSSProperties } from 'react';
 import { useGameStore } from '@/app/gameStore';
 import { BattleIcon } from '@/components/ui/BattleSelect';
 import { AssetImg } from '@/components/ui/common';
-import { BATTLE_GAME_BY_ID, BATTLE_RULES } from '@/data/battle';
+import { BATTLE_RULES } from '@/data/battle';
 import { CHARACTER_BY_ID } from '@/data/characters';
 import { useBattleHudStore } from '@/game/battle/battleHudStore';
 import type { BattleHudSnapshot } from '@/game/battle/battleSim';
 import { assetUrl } from '@/game/core/assets';
 import { useSceneStore } from '@/scenes/sceneStore';
+import { useT } from '@/i18n';
+import { battleGameName } from '@/i18n/content';
 import { Countdown, ItemBox, PlayerBadge } from './Hud';
 import { HudSlotContext, slotTag, useBattleHud } from './hudSlot';
 import { TouchControls } from './TouchControls';
@@ -18,22 +20,23 @@ const mmss = (ms: number): string => {
 };
 
 function Timer({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
-  const meta = BATTLE_GAME_BY_ID[hud.game];
+  const t = useT();
   const hurry = hud.phase === 'racing' && hud.timeLeftMs <= 30000;
   return (
     <div className="battle-timer hud-panel" data-testid="hud-battle-timer" data-hurry={hurry} data-frenzy={hud.frenzy}>
-      <span className="battle-timer__game"><BattleIcon game={hud.game} className="battle-timer__icon" />{meta.name}</span>
+      <span className="battle-timer__game"><BattleIcon game={hud.game} className="battle-timer__icon" />{battleGameName(hud.game)}</span>
       <span className="battle-timer__clock">{mmss(hud.timeLeftMs)}</span>
-      {hud.frenzy && <span className="battle-timer__frenzy">Frenesi!</span>}
+      {hud.frenzy && <span className="battle-timer__frenzy">{t('battleHud.frenzy')}</span>}
     </div>
   );
 }
 
 function Status({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
+  const t = useT();
   const color = CHARACTER_BY_ID[(hud.board.find((r) => r.me) ?? hud.board.find((r) => r.isPlayer))?.characterId ?? 'nilo'].color;
   if (hud.game === 'estoura-balao') {
     return (
-      <div className="battle-status battle-status--balloons" data-testid="hud-battle-score" data-score={hud.balloons} aria-label={`${hud.balloons} balões`} style={{ '--me': color } as CSSProperties}>
+      <div className="battle-status battle-status--balloons" data-testid="hud-battle-score" data-score={hud.balloons} aria-label={t('battleHud.balloonsAria', { count: hud.balloons })} style={{ '--me': color } as CSSProperties}>
         {Array.from({ length: BATTLE_RULES.balloons.max }, (_, i) => (
           <span key={i} className="battle-balloon" data-on={i < hud.balloons} data-extra={i >= BATTLE_RULES.balloons.start}><BattleIcon game="estoura-balao" /></span>
         ))}
@@ -42,7 +45,7 @@ function Status({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
   }
   if (hud.game === 'caca-cristais') {
     return (
-      <div className="battle-status battle-status--crystals" data-testid="hud-battle-score" data-score={hud.crystals} aria-label={`${hud.crystals} cristais`}>
+      <div className="battle-status battle-status--crystals" data-testid="hud-battle-score" data-score={hud.crystals} aria-label={t('battleHud.crystalsAria', { count: hud.crystals })}>
         <BattleIcon game="caca-cristais" className="battle-status__icon" />
         <span className="battle-status__value">{hud.crystals}</span>
       </div>
@@ -50,24 +53,25 @@ function Status({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
   }
   const fill = Math.min(1, hud.crownPoints / BATTLE_RULES.crown.target);
   return (
-    <div className="battle-status battle-status--crown" data-testid="hud-battle-score" data-score={hud.crownPoints} data-holding={hud.holdingCrown} aria-label={`${hud.crownPoints} pontos`}>
+    <div className="battle-status battle-status--crown" data-testid="hud-battle-score" data-score={hud.crownPoints} data-holding={hud.holdingCrown} aria-label={t('battleHud.pointsAria', { count: hud.crownPoints })}>
       <BattleIcon game="rei-da-coroa" className="battle-status__icon" />
       <span className="battle-status__value">{hud.crownPoints}<small>/{BATTLE_RULES.crown.target}</small></span>
       <span className="battle-status__bar"><span style={{ transform: `scaleX(${fill.toFixed(3)})` }} /></span>
-      {hud.holdingCrown && <span className="battle-status__tag">Coroado!</span>}
+      {hud.holdingCrown && <span className="battle-status__tag">{t('battleHud.crowned')}</span>}
     </div>
   );
 }
 
 function Board({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
+  const t = useT();
   const two = (hud.humans ?? 1) >= 2;
   return (
-    <ol className="battle-board hud-panel" data-testid="hud-battle-board" aria-label="Placar">
+    <ol className="battle-board hud-panel" data-testid="hud-battle-board" aria-label={t('battleHud.board')}>
       {hud.board.map((r) => {
         const c = CHARACTER_BY_ID[r.characterId];
         const me = r.me ?? r.isPlayer;
         // tela dividida: "Você" na própria linha e "J1/J2" na do outro jogador
-        const name = me ? 'Você' : r.isPlayer && two ? `${c.name} · ${slotTag(r.slot)}` : c.name;
+        const name = me ? t('common.you') : r.isPlayer && two ? `${c.name} · ${slotTag(r.slot)}` : c.name;
         return (
           <li key={r.index} className="battle-board__row" data-player={r.isPlayer} data-me={me} data-out={r.out} data-crown={r.crown} style={{ '--row-color': c.color } as CSSProperties}>
             <span className="battle-board__pos">{r.position}</span>
@@ -82,6 +86,7 @@ function Board({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
 }
 
 function BattleMinimap({ hud }: { hud: BattleHudSnapshot }): JSX.Element | null {
+  const t = useT();
   const arena = useBattleHudStore((s) => s.arena);
   if (!arena) return <div className="hud-minimap hud-panel" data-testid="hud-minimap" data-state="loading" />;
   const m = arena.minimap;
@@ -93,7 +98,7 @@ function BattleMinimap({ hud }: { hud: BattleHudSnapshot }): JSX.Element | null 
   const holder = hud.dots.find((d) => d.crown && !d.out);
   return (
     <div className="hud-minimap hud-panel battle-minimap" data-testid="hud-minimap" data-state="ready">
-      <svg viewBox={`${m.minX - pad} ${m.minZ - pad} ${m.maxX - m.minX + pad * 2} ${m.maxZ - m.minZ + pad * 2}`} role="img" aria-label="Mapa da arena">
+      <svg viewBox={`${m.minX - pad} ${m.minZ - pad} ${m.maxX - m.minX + pad * 2} ${m.maxZ - m.minZ + pad * 2}`} role="img" aria-label={t('battleHud.arenaMap')}>
         <polygon className="battle-minimap__floor" points={outline.join(' ')} strokeWidth={size * 0.012} />
         {m.rects.map((q, i) => (
           <rect key={i} className="battle-minimap__block" x={-q.hx} y={-q.hz} width={q.hx * 2} height={q.hz * 2} transform={`translate(${q.x} ${q.z}) rotate(${(-q.rotY * 180) / Math.PI})`} />
@@ -125,6 +130,7 @@ function Alerts({ hud }: { hud: BattleHudSnapshot }): JSX.Element {
 }
 
 function Spectate({ hud }: { hud: BattleHudSnapshot }): JSX.Element | null {
+  const t = useT();
   const fast = useBattleHudStore((s) => s.fast);
   const setFast = useBattleHudStore((s) => s.setFast);
   if (!hud.out || hud.phase === 'finished') return null;
@@ -132,24 +138,25 @@ function Spectate({ hud }: { hud: BattleHudSnapshot }): JSX.Element | null {
   const canFast = (hud.humans ?? 1) < 2 || !!hud.allHumansOut;
   return (
     <div className="battle-spectate" data-testid="battle-spectate">
-      <p className="battle-spectate__title">Você está fora!</p>
-      {hud.spectating && <p className="battle-spectate__who">Assistindo {CHARACTER_BY_ID[hud.spectating].name}</p>}
+      <p className="battle-spectate__title">{t('battleHud.youOut')}</p>
+      {hud.spectating && <p className="battle-spectate__who">{t('battleHud.watching', { name: CHARACTER_BY_ID[hud.spectating].name })}</p>}
       {canFast && <button type="button" className="btn btn--secondary battle-spectate__btn" data-testid="btn-battle-fast" aria-pressed={fast} onClick={() => setFast(!fast)}>
-        <span className="btn__label">{fast ? 'Velocidade normal' : 'Acelerar até o fim ▸▸'}</span>
+        <span className="btn__label">{fast ? t('battleHud.normalSpeed') : t('battleHud.fast')}</span>
       </button>}
     </div>
   );
 }
 
 function Final({ hud }: { hud: BattleHudSnapshot }): JSX.Element | null {
+  const t = useT();
   if (hud.phase !== 'finished') return null;
   const winner = hud.board[0];
   if (!winner) return null;
   const mine = winner.me ?? winner.isPlayer;
   return (
     <div className="battle-final" data-testid="hud-battle-final" data-win={mine}>
-      <span className="battle-final__kicker">Fim de jogo!</span>
-      <span className="battle-final__text">{mine ? 'Você venceu!' : `${CHARACTER_BY_ID[winner.characterId].name} venceu!`}</span>
+      <span className="battle-final__kicker">{t('battleHud.gameOver')}</span>
+      <span className="battle-final__text">{mine ? t('battleHud.youWon') : t('battleHud.won', { name: CHARACTER_BY_ID[winner.characterId].name })}</span>
     </div>
   );
 }

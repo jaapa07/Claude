@@ -14,6 +14,7 @@ import { PHYS, tuningFor } from '@/game/vehicles/kartTuning';
 import type { SimEvent } from './events';
 import { createObstacles, stepObstacles, type ObstacleState } from './obstacles';
 import { rankKarts, updateProgress } from './progress';
+import { t } from '@/i18n';
 
 /** Conversão de m/s para o velocímetro do HUD. */
 export const KMH = 4.2;
@@ -85,8 +86,8 @@ export class RaceSim {
       if (!('kart' in e)) return;
       const k = this.karts[e.kart];
       if (!k || !k.isPlayer) return;
-      if (e.type === 'item_use' && e.item === 'cometa-guia') this.alert('COMETA GUIA!', 'good', 1.6, k.slot);
-      else if (e.type === 'zapped') this.alert('RAIO! MOTOR ENGASGADO', 'warn', 1.4, k.slot);
+      if (e.type === 'item_use' && e.item === 'cometa-guia') this.alert(t('alert.cometa'), 'good', 1.6, k.slot);
+      else if (e.type === 'zapped') this.alert(t('alert.zapped'), 'warn', 1.4, k.slot);
     };
     this.ctx = { R, world, ray: new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 }), emit, controlsEnabled: false };
     this.items = new ItemSystem(this.track, this.rng, emit, config.mode !== 'timetrial');
@@ -211,14 +212,14 @@ export class RaceSim {
       this.finishedCount++;
       this.events.push({ type: 'finish', kart: k.index, position: this.finishedCount });
       if (k.isPlayer) {
-        this.alert('CHEGADA!', 'good', 4, k.slot);
+        this.alert(t('alert.finish'), 'good', 4, k.slot);
         if (this.firstHumanFinish < 0) this.firstHumanFinish = this.raceTime;
         // a corrida acaba quando todos os humanos cruzam a chegada
         if (this.players.every((p) => p.finished)) this.phase = 'finished';
       }
     } else if (k.isPlayer) {
-      if (final) this.alert('ÚLTIMA VOLTA!', 'warn', 3, k.slot);
-      else this.alert(`VOLTA ${k.lap + 1}`, 'info', 2, k.slot);
+      if (final) this.alert(t('alert.finalLap'), 'warn', 3, k.slot);
+      else this.alert(t('alert.lap', { n: k.lap + 1 }), 'info', 2, k.slot);
     }
   }
 

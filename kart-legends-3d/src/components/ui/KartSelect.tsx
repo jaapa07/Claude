@@ -5,17 +5,16 @@ import { humanCount, nextOf, prevOf } from '@/app/flow';
 import { playerLabel } from './CharacterSelect';
 import { useGameStore } from '@/app/gameStore';
 import type { KartId } from '@/data/ids';
-import { KARTS, KART_BY_ID, KART_STAT_LABELS } from '@/data/karts';
-import type { KartStats } from '@/data/karts';
-import { describeUnlock } from '@/data/unlocks';
+import { KARTS, KART_BY_ID, KART_STAT_KEYS } from '@/data/karts';
+import { useT } from '@/i18n';
+import { describeUnlock, kartDescription, kartName } from '@/i18n/content';
 import { assetUrl } from '@/game/core/assets';
 import { useSaveStore } from '@/game/save/saveStore';
 import { AssetImg, Btn, LockBadge, ScreenShell, useCardPick } from './common';
 
-const STAT_KEYS = Object.keys(KART_STAT_LABELS) as Array<keyof KartStats>;
-
 /** Escolha do kart. `slot` 1 = a vez do Jogador 2 (tela dividida). */
 export function KartSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
+  const t = useT();
   const selection = useGameStore((s) => s.selection);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -42,11 +41,11 @@ export function KartSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
   const focusLocked = isLocked(focus.id);
   return (
     <ScreenShell
-      id={screen} title="Escolha o kart"
-      kicker={two ? `Tela dividida · ${slot === 0 ? 'metade de cima' : 'metade de baixo'}` : `${unlockedKarts.length} de ${KARTS.length} liberados`}
+      id={screen} title={t('kart.title')}
+      kicker={two ? t(slot === 0 ? 'common.splitTop' : 'common.splitBottom') : t('common.unlockedCount', { n: unlockedKarts.length, total: KARTS.length })}
       className={two ? `screen--player screen--p${slot + 1}` : undefined}
       onBack={() => goTo(prevOf(screen, useGameStore.getState().selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selected)} onClick={pick.confirm}>{next ? 'Vez do Jogador 2' : 'Correr!'}</Btn>}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selected)} onClick={pick.confirm}>{next ? t('kart.p2Turn') : t('kart.race')}</Btn>}
     >
       {two && <p className="player-turn" data-testid="player-turn" data-slot={slot}>{playerLabel(slot)}</p>}
       <div className="card-grid card-grid--roster">
@@ -57,29 +56,29 @@ export function KartSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
               key={k.id} type="button" className="card card--portrait card--kart" data-testid={`card-kart-${k.id}`}
               style={{ '--card-color': k.primary, '--card-color-b': k.secondary } as CSSProperties} {...pick.cardProps(k.id)}
             >
-              <AssetImg className="card__image" src={assetUrl(`ui/karts/${k.id}.webp`)} alt="" label={k.name} color={k.primary} />
-              <span className="card__caption"><span className="card__title">{k.name}</span></span>
+              <AssetImg className="card__image" src={assetUrl(`ui/karts/${k.id}.webp`)} alt="" label={kartName(k.id)} color={k.primary} />
+              <span className="card__caption"><span className="card__title">{kartName(k.id)}</span></span>
               {locked && <LockBadge />}
             </button>
           );
         })}
       </div>
       <div className="panel detail" data-testid="kart-detail" style={{ '--card-color': focus.primary } as CSSProperties}>
-        <h2 className="detail__title">{focus.name}</h2>
-        <p className="detail__text">{focus.description}</p>
+        <h2 className="detail__title">{kartName(focus.id)}</h2>
+        <p className="detail__text">{kartDescription(focus.id)}</p>
         {focusLocked && <p className="detail__lock" data-testid="lock-condition"><LockBadge /> {describeUnlock(focus.unlock)}</p>}
         {!focusLocked && (
           <div className="tabs" role="tablist">
-            <button type="button" role="tab" className="tab" aria-selected={tab === 'stats'} data-testid="tab-stats" onClick={() => setTab('stats')}>Atributos</button>
-            <button type="button" role="tab" className="tab" aria-selected={tab === 'shop'} data-testid="tab-workshop" onClick={() => setTab('shop')}>Oficina</button>
+            <button type="button" role="tab" className="tab" aria-selected={tab === 'stats'} data-testid="tab-stats" onClick={() => setTab('stats')}>{t('kart.tabStats')}</button>
+            <button type="button" role="tab" className="tab" aria-selected={tab === 'shop'} data-testid="tab-workshop" onClick={() => setTab('shop')}>{t('kart.tabWorkshop')}</button>
           </div>
         )}
         {!focusLocked && tab === 'shop' ? <KartWorkshop kartId={focus.id} /> : (
         <dl className="stats" data-testid="kart-stats">
-          {STAT_KEYS.map((key) => (
+          {KART_STAT_KEYS.map((key) => (
             <div className="stats__row" key={key} data-testid={`stat-${key}`}>
-              <dt>{KART_STAT_LABELS[key]}</dt>
-              <dd aria-label={`${focus.stats[key]} de 5`}>
+              <dt>{t(`stat.${key}`)}</dt>
+              <dd aria-label={t('kart.statAria', { value: focus.stats[key] })}>
                 <span className="stats__bar">
                   {[1, 2, 3, 4, 5].map((n) => <span key={n} className="stats__pip" data-on={n <= focus.stats[key]} />)}
                 </span>

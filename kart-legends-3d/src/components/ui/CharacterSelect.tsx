@@ -3,9 +3,9 @@ import { humanCount, nextOf, prevOf } from '@/app/flow';
 import { useGameStore } from '@/app/gameStore';
 import { CHARACTERS, CHARACTER_BY_ID } from '@/data/characters';
 import type { CharacterId } from '@/data/ids';
-import { KART_BY_ID } from '@/data/karts';
 import { CHARACTER_PRICES } from '@/data/shop';
-import { describeUnlock } from '@/data/unlocks';
+import { t as tNow, useT } from '@/i18n';
+import { characterBio, characterTitle, coinsText, describeUnlock, kartName } from '@/i18n/content';
 import { assetUrl } from '@/game/core/assets';
 import { useSaveStore } from '@/game/save/saveStore';
 import { OutfitPicker } from './Customizer';
@@ -13,9 +13,9 @@ import { AssetImg, Btn, LockBadge, ScreenShell, useCardPick } from './common';
 import { uiSfx } from './uiAudio';
 
 type PageId = 'main' | 'ninjas';
-const PAGES: ReadonlyArray<{ id: PageId; label: string }> = [
-  { id: 'main', label: 'Pilotos' },
-  { id: 'ninjas', label: 'Ninjas ✦ Loja' },
+const PAGES: ReadonlyArray<{ id: PageId; label: 'character.pageMain' | 'character.pageNinjas' }> = [
+  { id: 'main', label: 'character.pageMain' },
+  { id: 'ninjas', label: 'character.pageNinjas' },
 ];
 /** Vagas "?" na página dos ninjas: personagens que entram na próxima atualização. */
 const COMING_SOON = 4;
@@ -26,19 +26,19 @@ function lockText(id: CharacterId): string {
   const c = CHARACTER_BY_ID[id];
   const price = CHARACTER_PRICES[id];
   if (price === undefined) return describeUnlock(c.unlock);
-  const coins = `${price.toLocaleString('pt-BR')} moedas`;
-  return c.unlock.type === 'shop' ? `Exclusivo da Loja: ${coins}` : describeUnlock(c.unlock);
+  return c.unlock.type === 'shop' ? tNow('character.shopExclusive', { coins: coinsText(price) }) : describeUnlock(c.unlock);
 }
 
 /** Rótulo de quem está escolhendo (só com dois jogadores). */
 export function playerLabel(slot: number): string {
-  return `Jogador ${slot + 1}`;
+  return tNow('common.player', { n: slot + 1 });
 }
 
 /**
  * Escolha do piloto. `slot` 1 = a vez do Jogador 2 (tela dividida): o piloto do Jogador 1 fica indisponível.
  */
 export function CharacterSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
+  const t = useT();
   const selection = useGameStore((s) => s.selection);
   const setSelection = useGameStore((s) => s.setSelection);
   const goTo = useGameStore((s) => s.goTo);
@@ -75,11 +75,11 @@ export function CharacterSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
   const focusLocked = !unlocked.characters.includes(focus.id);
   return (
     <ScreenShell
-      id={screen} title="Escolha o piloto"
-      kicker={two ? `Tela dividida · ${slot === 0 ? 'metade de cima' : 'metade de baixo'}` : `${unlocked.characters.length} de ${CHARACTERS.length} liberados`}
+      id={screen} title={t('character.title')}
+      kicker={two ? t(slot === 0 ? 'common.splitTop' : 'common.splitBottom') : t('common.unlockedCount', { n: unlocked.characters.length, total: CHARACTERS.length })}
       className={two ? `screen--player screen--p${slot + 1}` : undefined}
       onBack={() => goTo(prevOf(screen, useGameStore.getState().selection))}
-      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selected)} onClick={pick.confirm}>Confirmar</Btn>}
+      footer={<Btn testId="btn-confirm" variant="primary" sound="none" disabled={isLocked(selected)} onClick={pick.confirm}>{t('common.confirm')}</Btn>}
     >
       {two && <p className="player-turn" data-testid="player-turn" data-slot={slot}>{playerLabel(slot)}</p>}
       <div className="tabs roster-pages" role="tablist">
@@ -88,7 +88,7 @@ export function CharacterSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
             key={pg.id} type="button" role="tab" aria-selected={page === pg.id} className="tabs__item" data-selected={page === pg.id}
             data-testid={`roster-page-${pg.id}`} onClick={() => { uiSfx('ui_select'); setPage(pg.id); }}
           >
-            {pg.label}
+            {t(pg.label)}
           </button>
         ))}
       </div>
@@ -103,26 +103,26 @@ export function CharacterSelect({ slot = 0 }: { slot?: 0 | 1 }): JSX.Element {
               <AssetImg className="card__image" src={assetUrl(`ui/portraits/${c.id}.webp`)} alt="" label={c.name} color={c.color} />
               <span className="card__caption"><span className="card__title">{c.name}</span></span>
               {locked && <LockBadge />}
-              {takenBy1(c.id) && <span className="card__taken" data-testid="card-taken">Jogador 1</span>}
+              {takenBy1(c.id) && <span className="card__taken" data-testid="card-taken">{t('common.player', { n: 1 })}</span>}
             </button>
           );
         })}
         {page === 'ninjas' && Array.from({ length: COMING_SOON }, (_, i) => (
-          <div key={`soon-${i}`} className="card card--portrait card--soon" data-testid="card-coming-soon" aria-label="Novo piloto na próxima atualização">
+          <div key={`soon-${i}`} className="card card--portrait card--soon" data-testid="card-coming-soon" aria-label={t('character.soonAria')}>
             <span className="card--soon__mark" aria-hidden="true">?</span>
-            <span className="card__caption"><span className="card__title">Em breve</span></span>
+            <span className="card__caption"><span className="card__title">{t('character.soon')}</span></span>
           </div>
         ))}
       </div>
       <div className="panel detail" data-testid="character-detail" style={{ '--card-color': focus.color } as CSSProperties}>
         <h2 className="detail__title">{focus.name}</h2>
-        <p className="detail__subtitle">{focus.title}</p>
-        <p className="detail__text">{focus.bio}</p>
+        <p className="detail__subtitle">{characterTitle(focus.id)}</p>
+        <p className="detail__text">{characterBio(focus.id)}</p>
         {focusLocked
           ? <p className="detail__lock" data-testid="lock-condition"><LockBadge /> {lockText(focus.id)}</p>
           : takenBy1(focus.id)
-            ? <p className="detail__lock" data-testid="taken-by-p1">Já escolhido pelo Jogador 1.</p>
-            : <p className="detail__meta">Kart preferido: {KART_BY_ID[focus.kartId].name}</p>}
+            ? <p className="detail__lock" data-testid="taken-by-p1">{t('character.takenByP1')}</p>
+            : <p className="detail__meta">{t('character.favoriteKart', { kart: kartName(focus.kartId) })}</p>}
         {!focusLocked && <OutfitPicker characterId={focus.id} />}
       </div>
     </ScreenShell>
