@@ -46,6 +46,12 @@ No celular aparecem botões de toque automaticamente.
 
 **Dica:** aperte o golpe *antes* da bola chegar. Quanto mais cedo, mais forte e preciso. Enquanto carrega, o tenista se posiciona sozinho em parte.
 
+## Idioma / Language
+
+Na primeira vez que o jogo abre, escolha **Português** ou **English**. Dá para trocar depois em **Opções → IDIOMA / LANGUAGE** (o jogo recarrega no novo idioma).
+
+On first launch, pick **Português** or **English**. Change it later in **Options → LANGUAGE / IDIOMA** (the game reloads in the new language).
+
 ## Modos
 
 - **Circuito (carreira):** crie seu tenista (nome, país, corpo, cabelo, pele e cores) e suba do nº 300 ao nº 1. A temporada tem Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas, com ranking mínimo para entrar, chave por rodadas, pontos, prêmios e títulos. Entre os torneios há amistosos (jogo único), treino e evolução de atributos. O progresso fica salvo.

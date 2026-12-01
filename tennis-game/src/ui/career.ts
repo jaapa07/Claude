@@ -1,4 +1,5 @@
 import { Input } from '../core/input';
+import { t } from '../core/i18n';
 import { Audio } from '../core/audio';
 import { PLAYERS, type PlayerDef } from '../data/content';
 import { Portraits } from '../render/portraits';
@@ -23,13 +24,13 @@ const HAIRC = ['#111111', '#2b1a10', '#6b4a2a', '#c9a15a', '#e2c27a', '#a33a12']
 const COLORS = ['#ffffff', '#111111', '#c1121f', '#ff5a1f', '#ffd400', '#2a9d8f', '#0a7d32', '#1aa7ec', '#0b3a8c', '#8338ec', '#ff4d8d', '#f5c542'];
 
 export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void) {
-  const st = { name: 'Novo Talento', country: 0, body: 'm' as 'm' | 'f', hair: 0, skin: 1, hairC: 1, shirt: 4, shorts: 8, shoes: 0, racket: 2 };
+  const st = { name: t('Novo Talento'), country: 0, body: 'm' as 'm' | 'f', hair: 0, skin: 1, hairC: 1, shirt: 4, shorts: 8, shoes: 0, racket: 2 };
   let ver = 0;
   const build = (): PlayerDef => {
     const c = COUNTRIES[st.country];
     const last = st.name.trim().split(/\s+/).pop() || 'TALENTO';
     return {
-      id: `me_${ver}`, name: st.name.trim() || 'Novo Talento', short: last.toUpperCase().slice(0, 12), country: c.name, flag: c.code, flagColors: c.colors,
+      id: `me_${ver}`, name: st.name.trim() || t('Novo Talento'), short: last.toUpperCase().slice(0, 12), country: c.name, flag: c.code, flagColors: c.colors,
       style: 'Revelação do circuito', body: st.body, hair: HAIRS[st.body][st.hair % HAIRS[st.body].length], skin: st.skin > 3 ? 'dark' : 'light', skinTint: SKINS[st.skin],
       hairColor: HAIRC[st.hairC], shirt: COLORS[st.shirt], shirtAccent: st.shirt === 0 ? '#111111' : '#ffffff', shorts: COLORS[st.shorts], shoes: COLORS[st.shoes], socks: '#ffffff',
       racket: COLORS[st.racket], sponsor: st.country % 6, stats: { power: 44, speed: 46, serve: 42, volley: 40, technique: 44 }, catchphrase: 'Um dia eu chego no topo.',

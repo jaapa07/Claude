@@ -324,6 +324,16 @@ export function resultsScreen(r: { a: PlayerDef; b: PlayerDef; winner: 0 | 1; se
   const nav = navigable(items, { onConfirm: (i) => { nav.off(); leave(el); buttons[i][1](); } });
 }
 
+// ------------------------------------------------------------------ language picker (first launch)
+export function languagePicker(onPick: (l: 'pt' | 'en') => void) {
+  const guess = /^pt/i.test(navigator.language) ? 0 : 1;
+  const el = mount(h(`<div class="overlay lang-pick" data-no-i18n><div class="panel"><h2>IDIOMA · LANGUAGE</h2>
+    <p class="lang-sub">Escolha o idioma do jogo · Choose the game language</p>
+    <button class="item">PORTUGUÊS<small>Português do Brasil</small></button><button class="item">ENGLISH<small>English</small></button></div></div>`));
+  const items = [...el.querySelectorAll('.item')] as HTMLElement[];
+  const nav = navigable(items, { start: guess, onConfirm: (i) => { nav.off(); leave(el); onPick(i === 0 ? 'pt' : 'en'); } });
+}
+
 // ------------------------------------------------------------------ options
 export function optionsScreen(onBack: () => void, apply: () => void) {
   const o = Save.data.options;
@@ -336,9 +346,10 @@ export function optionsScreen(onBack: () => void, apply: () => void) {
     <div class="opt" data-k="touch"><span>BOTÕES DE TOQUE</span><span class="v"></span></div>
     <div class="opt" data-k="assist"><span>ASSISTÊNCIA</span><span class="v"></span></div>
     <div class="opt" data-k="hints"><span>MARCA DA BOLA</span><span class="v"></span></div>
+    <div class="opt" data-k="lang"><span>IDIOMA / LANGUAGE</span><span class="v" data-no-i18n></span></div>
     <button class="item">VOLTAR</button></div></div></div>`));
   const rows = [...el.querySelectorAll('.opt'), el.querySelector('.item')] as HTMLElement[];
-  const keys = ['music', 'sfx', 'voice', 'crowd', 'camera', 'quality', 'hud', 'shake', 'touch', 'assist', 'hints'] as const;
+  const keys = ['music', 'sfx', 'voice', 'crowd', 'camera', 'quality', 'hud', 'shake', 'touch', 'assist', 'hints', 'lang'] as const;
   const paint = () => {
     for (const k of ['music', 'sfx', 'voice', 'crowd'] as const) {
       const r = el.querySelector(`[data-k="${k}"]`)!;
@@ -352,12 +363,14 @@ export function optionsScreen(onBack: () => void, apply: () => void) {
     (el.querySelector('[data-k="assist"] .v') as HTMLElement).textContent = o.assist ? 'LIGADA' : 'DESLIGADA';
     (el.querySelector('[data-k="hints"] .v') as HTMLElement).textContent = o.hints ? 'LIGADA' : 'DESLIGADA';
     (el.querySelector('[data-k="touch"] .v') as HTMLElement).textContent = o.touch === 'auto' ? 'AUTOMÁTICO' : o.touch === 'on' ? 'SEMPRE' : 'NUNCA';
+    (el.querySelector('[data-k="lang"] .v') as HTMLElement).textContent = o.lang === 'en' ? 'ENGLISH' : 'PORTUGUÊS';
   };
   paint();
   const nav = navigable(rows, {
     onLeftRight: (i, d) => {
       const k = keys[i];
       if (!k) return;
+      if (k === 'lang') { o.lang = o.lang === 'en' ? 'pt' : 'en'; paint(); Save.flush(); return; } // applied on exit (reload)
       if (k === 'quality') { const q = ['low', 'medium', 'high'] as const; o.quality = q[(q.indexOf(o.quality) + d + 3) % 3]; paint(); Save.flush(); return; } // applied when leaving (see close)
       else if (k === 'hud') o.hudScale = Math.max(0.7, Math.min(1.4, o.hudScale + d * 0.1));
       else if (k === 'shake') o.shake = !o.shake;
@@ -373,8 +386,10 @@ export function optionsScreen(onBack: () => void, apply: () => void) {
   });
   // graphics are applied once, when leaving the screen: switching levels re-builds every shader (slow on phones)
   const startQuality = o.quality;
+  const startLang = o.lang;
   const close = () => {
     nav.off();
+    if (o.lang !== startLang) { location.reload(); return; } // a new language rebuilds the whole UI
     if (o.quality === startQuality) { leave(el); onBack(); return; }
     const panel = el.querySelector('.panel') as HTMLElement;
     panel.innerHTML = '<h2>GRÁFICOS</h2><p style="font-size:20px;margin:6px 0 2px">Aplicando a nova qualidade…</p>';

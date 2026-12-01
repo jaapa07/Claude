@@ -503,3 +503,6 @@ body:has(.overlay) .touch, body:has(.screen) .touch { display: none !important; 
   .mm-row { font-size: 13px; padding: 3px 0; }
 }
 .opt .note { display: block; font-size: 12px; letter-spacing: 0; color: var(--muted); margin-top: -2px; }
+.lang-pick .panel { text-align: center; min-width: min(460px, 92vw); }
+.lang-pick .lang-sub { margin: 0 0 12px; color: var(--muted); font-size: 18px; }
+.lang-pick .item { margin: 4px auto; }

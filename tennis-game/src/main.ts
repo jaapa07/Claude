@@ -15,6 +15,7 @@ import * as S from './ui/screens';
 import * as C from './ui/career';
 import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, loadCareer, newCareer, rankOf, rival, saveCareer, venueOf, type CareerData, type EventDef } from './game/career';
 import { Portraits } from './render/portraits';
+import { initLang } from './core/i18n';
 import { isTouch, isMobile, enterFullscreen, registerServiceWorker, FpsGovernor } from './core/platform';
 
 const stage = document.getElementById('stage')!;
@@ -495,6 +496,12 @@ Input.onAction((a) => {
 async function boot() {
   Save.load();
   Input.init();
+  // language: chosen once on the first launch (Options can change it later)
+  if (!Save.data.options.lang) {
+    Save.data.options.lang = await new Promise<'pt' | 'en'>((res) => S.languagePicker(res));
+    Save.flush();
+  }
+  initLang(Save.data.options.lang);
   const load = S.loadingScreen();
   await Assets.loadAll({ ...CORE_ASSETS, hdr: VENUES.map((v) => `sky/${v.hdri}.jpg`) }, (f) => load.set(f * 0.85));
   await Assets.loadExtraClips('models/mixamo_clips.json'); // optional motion-capture moves
