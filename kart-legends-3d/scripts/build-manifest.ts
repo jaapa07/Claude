@@ -21,6 +21,9 @@ export const AUTHOR = 'Equipe Kart Legends 3D';
 export const LICENSE = 'Original do projeto (todos os direitos da equipe; sem conteúdo de terceiros)';
 
 const RULES: { dir: string; origin: string; usedIn: string; perFile?: boolean }[] = [
+  // subpastas antes das pastas-mãe (vale a primeira regra cujo prefixo casa)
+  { dir: 'characters/lod', origin: 'scripts/build-lods.ts (versão leve gerada de characters/<id>.glb)', usedIn: 'Rivais distantes na qualidade Baixa e na tela dividida' },
+  { dir: 'karts/lod', origin: 'scripts/build-lods.ts (versão leve gerada de karts/<id>.glb)', usedIn: 'Rivais distantes na qualidade Baixa e na tela dividida' },
   { dir: 'characters', origin: 'scripts/build-characters.ts (modelagem, rig e animação por script)', usedIn: 'Pilotos na corrida, vitrine e pódio' },
   { dir: 'karts', origin: 'scripts/build-karts.ts (modelagem por script)', usedIn: 'Veículos na corrida, vitrine e pódio' },
   { dir: 'tracks', origin: 'scripts/build-tracks.ts (traçado autorado + cenário)', usedIn: 'Pistas e dados de corrida' },

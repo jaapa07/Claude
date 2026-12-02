@@ -6,6 +6,7 @@ import type { BattleSim } from '@/game/battle/battleSim';
 import { WIND_RADIUS } from '@/game/items/itemSystem';
 import type { KartModel } from '@/game/vehicles/kartModel';
 import { PHYS } from '@/game/vehicles/kartTuning';
+import { ItemBoxes } from '../common/itemBoxes';
 import { cloneScene, setShadows, useModels } from '../assets';
 
 export interface BattleView {
@@ -55,7 +56,7 @@ function makeCrown(): THREE.Group {
  * Objetos da arena e da batalha: rampas, placas de turbo, caixas de item, itens em ação (névoas, faíscas, ondas),
  * balões presos nos karts, cristais (instanciados) e a coroa com o facho de luz.
  */
-export function BattleObjects({ view, models }: { view: React.MutableRefObject<BattleView>; models: KartModel[] }): JSX.Element {
+export function BattleObjects({ view, models, cameras }: { view: React.MutableRefObject<BattleView>; models: KartModel[]; cameras: readonly THREE.Camera[] }): JSX.Element {
   const sim = view.current.sim;
   const arena = sim.arena;
   const [box, pad, ramp, mist, spark, wave] = useModels([
@@ -78,13 +79,8 @@ export function BattleObjects({ view, models }: { view: React.MutableRefObject<B
       setShadows(o, true, true);
       root.add(o);
     }
-    const boxes = sim.items.boxes.map((b) => {
-      const o = cloneScene(box!);
-      o.position.set(b.x, b.y, b.z);
-      root.add(o);
-      return o;
-    });
-    const boxPop = new Float32Array(boxes.length).fill(9);
+    const boxes = new ItemBoxes(box!, sim.items.boxes);
+    root.add(boxes.root);
     const pool = (src: THREE.Object3D, n: number): THREE.Object3D[] => Array.from({ length: n }, () => {
       const o = src.clone(true);
       o.visible = false;
@@ -149,9 +145,10 @@ export function BattleObjects({ view, models }: { view: React.MutableRefObject<B
     root.add(beam);
     disposables.push(beamMat, beam.geometry);
     crown.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { disposables.push(m.geometry); disposables.push(m.material as THREE.Material); } });
-    return { root, boxes, boxPop, mists, sparks, waves, balloons, crystals, crown, beam, disposables };
+    return { root, boxes, mists, sparks, waves, balloons, crystals, crown, beam, disposables };
   }, [sim, arena, box, pad, ramp, mist, spark, wave, models]);
   useEffect(() => () => {
+    built.boxes.dispose();
     built.root.removeFromParent();
     for (const b of built.balloons) b.holder.removeFromParent();
     for (const d of built.disposables) d.dispose();
@@ -162,17 +159,7 @@ export function BattleObjects({ view, models }: { view: React.MutableRefObject<B
   useFrame((_, delta) => {
     const { alpha, time } = view.current;
     const dt = Math.min(delta, 0.1);
-    sim.items.boxes.forEach((b, i) => {
-      const o = built.boxes[i]!;
-      if (b.active && !o.visible) built.boxPop[i] = 0;
-      o.visible = b.active;
-      if (b.active) {
-        o.rotation.y = time * 1.6 + i;
-        o.position.y = b.y + Math.sin(time * 2.4 + i) * 0.18;
-        const t = (built.boxPop[i]! += dt);
-        o.scale.setScalar(t > 1.2 ? 1 : 1 - Math.exp(-7 * t) * Math.cos(9 * t));
-      }
-    });
+    built.boxes.update(dt, time, cameras);
     built.mists.forEach((o, i) => {
       const h = sim.items.hazards[i];
       o.visible = !!h;

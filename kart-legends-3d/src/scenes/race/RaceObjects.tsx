@@ -6,6 +6,7 @@ import { ARC_LIFE, WIND_RADIUS } from '@/game/items/itemSystem';
 import { ITEM_BY_ID } from '@/data/items';
 import { PHYS } from '@/game/vehicles/kartTuning';
 import type { AnimatedPropData } from '@/game/tracks/trackTypes';
+import { ItemBoxes } from '../common/itemBoxes';
 import { cloneScene, setShadows, useModels } from '../assets';
 
 export interface RaceView {
@@ -32,7 +33,7 @@ function fitToBox(obj: THREE.Object3D, w: number, h: number, l: number): THREE.G
 }
 
 /** Placas de turbo, rampas, pórtico de chegada, caixas de item, itens em ação e obstáculos móveis. */
-export function RaceObjects({ view }: { view: React.MutableRefObject<RaceView> }): JSX.Element {
+export function RaceObjects({ view, cameras }: { view: React.MutableRefObject<RaceView>; cameras: readonly THREE.Camera[] }): JSX.Element {
   const sim = view.current.sim;
   const data = sim.track.data;
   const [box, pad, ramp, arch, mist, spark, wave, bolt, comet] = useModels([
@@ -68,14 +69,8 @@ export function RaceObjects({ view }: { view: React.MutableRefObject<RaceView> }
       setShadows(o, true, false);
       root.add(o);
     }
-    const boxes = sim.items.boxes.map((b) => {
-      const o = cloneScene(box!);
-      o.position.set(b.x, b.y, b.z);
-      root.add(o);
-      return o;
-    });
-    /** Tempo desde que cada caixa reapareceu (para o "pop" de entrada). */
-    const boxPop = new Float32Array(boxes.length).fill(9);
+    const boxes = new ItemBoxes(box!, sim.items.boxes);
+    root.add(boxes.root);
     const pool = (src: THREE.Object3D, n: number): THREE.Object3D[] => Array.from({ length: n }, () => {
       const o = src.clone(true);
       o.visible = false;
@@ -124,25 +119,14 @@ export function RaceObjects({ view }: { view: React.MutableRefObject<RaceView> }
       const style: SliderStyle = /drone|balao|nave/.test(m) ? 'hover' : /robo|caranguejo/.test(m) ? 'walk' : /carrinho|vagonete/.test(m) ? 'roll' : 'rigid';
       return { g, spin, style, lean: 0 };
     });
-    return { root, boxes, boxPop, mists, sparks, waves, bolts, comets, cages, mixers, obstacles };
+    return { root, boxes, mists, sparks, waves, bolts, comets, cages, mixers, obstacles };
   }, [sim, data, box, pad, ramp, arch, mist, spark, wave, bolt, comet, obstacleModels, obstacleIds]);
-  useEffect(() => () => { built.root.removeFromParent(); }, [built]);
+  useEffect(() => () => { built.boxes.dispose(); built.root.removeFromParent(); }, [built]);
 
   useFrame((_, delta) => {
     const { alpha, time } = view.current;
     const dt = Math.min(delta, 0.1);
-    sim.items.boxes.forEach((b, i) => {
-      const o = built.boxes[i]!;
-      if (b.active && !o.visible) built.boxPop[i] = 0;
-      o.visible = b.active;
-      if (b.active) {
-        o.rotation.y = time * 1.6 + i;
-        o.position.y = b.y + Math.sin(time * 2.4 + i) * 0.18;
-        // reaparece crescendo com um leve passo do ponto (mola criticamente sub-amortecida, analítica)
-        const t = (built.boxPop[i]! += dt);
-        o.scale.setScalar(t > 1.2 ? 1 : 1 - Math.exp(-7 * t) * Math.cos(9 * t));
-      }
-    });
+    built.boxes.update(dt, time, cameras);
     built.mists.forEach((o, i) => {
       const h = sim.items.hazards[i];
       o.visible = !!h;

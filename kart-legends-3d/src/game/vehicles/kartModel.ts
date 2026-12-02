@@ -4,6 +4,7 @@ import { SkeletonUtils } from 'three-stdlib';
 import { CharacterAnimator, type DriverMood, type Expression } from '@/game/characters/characterAnimator';
 import { applyTires } from './tires';
 import { applyRimLight } from './rimLight';
+import { attachLod, fitSkinnedBounds, mergeSiblings, type LodParts } from './racerLod';
 import { flameById, metalById, neonById, paintById, type ColorRecipe, type Finish, type KartLook, type OutfitDef } from '@/data/customization';
 
 /** Materiais recoloridos pela personalização. */
@@ -240,7 +241,15 @@ export class KartModel {
     this.recolor(this.kartScene, PAINT_MATERIALS, { mode: 'set', hue: tmpHsl.h, sat: Math.max(0.55, tmpHsl.s) });
   }
 
-  constructor(kart: GLTF, character: GLTF | null, shield: GLTF | null) {
+  /** Versão leve (rivais distantes): peças do LOD e do modelo completo que ele substitui. */
+  private lodParts: LodParts | null = null;
+  private lodOn = false;
+
+  /**
+   * @param lod versões leves do kart e do piloto (`karts/lod`, `characters/lod`) para `setFar`; só para rivais
+   * com o visual padrão (o LOD não acompanha pintura/acabamentos da oficina nem os pneus da loja).
+   */
+  constructor(kart: GLTF, character: GLTF | null, shield: GLTF | null, lod?: { kart: GLTF; character: GLTF | null } | null) {
     const kartScene = SkeletonUtils.clone(kart.scene);
     this.kartScene = kartScene;
     this.group.add(this.yaw);
@@ -310,12 +319,54 @@ export class KartModel {
       this.shieldMesh.visible = false;
       this.group.add(this.shieldMesh);
     }
+    if (lod) this.lodParts = attachLod(kartScene, this.wheels.map((w) => w.mesh), lod.kart, this.charScene, lod.character);
+    // malhas com esqueleto: esfera de recorte própria (pose atual + folga) para não serem desenhadas fora da tela
+    this.group.updateMatrixWorld(true);
     this.group.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh && m !== this.blob && !this.flames.includes(m)) { m.castShadow = true; m.frustumCulled = !(m as THREE.SkinnedMesh).isSkinnedMesh; }
+      if (!m.isMesh || m === this.blob || this.flames.includes(m)) return;
+      m.castShadow = true;
+      if ((m as THREE.SkinnedMesh).isSkinnedMesh) fitSkinnedBounds(m as THREE.SkinnedMesh);
     });
     applyRimLight(this.group);
   }
+
+  /**
+   * Menos chamadas de desenho sem mudar a aparência: junta as primitivas de materiais simples de cada malha
+   * (carroceria, volante, cada roda, corpo do piloto). Chamar DEPOIS do visual final (repintura); depois disso
+   * o visual não pode mais mudar (pintura, roupa, pneus). Para os rivais na qualidade Baixa/tela dividida.
+   */
+  compact(): void {
+    const roots: THREE.Object3D[] = [this.kartScene, ...this.wheels.map((w) => w.mesh)];
+    for (const root of roots) {
+      const { added } = mergeSiblings(root);
+      for (const m of added) this.ownedGeometry.push(m.geometry);
+    }
+    if (this.charScene) {
+      const { added, removed } = mergeSiblings(this.charScene);
+      this.group.updateMatrixWorld(true);
+      for (const m of added) {
+        this.ownedGeometry.push(m.geometry);
+        if ((m as THREE.SkinnedMesh).isSkinnedMesh) fitSkinnedBounds(m as THREE.SkinnedMesh);
+        // o LOD esconde o corpo completo: troca as peças substituídas pelas novas
+        if (this.lodParts) m.visible = !this.lodOn;
+      }
+      if (this.lodParts) {
+        this.lodParts.full = this.lodParts.full.filter((o) => !removed.includes(o as THREE.Mesh));
+        this.lodParts.full.push(...added);
+      }
+    }
+  }
+
+  /** Troca para a versão leve (longe da câmera) ou de volta para a completa. Sem LOD, não faz nada. */
+  setFar(far: boolean): void {
+    if (!this.lodParts || far === this.lodOn) return;
+    this.lodOn = far;
+    for (const o of this.lodParts.full) o.visible = !far;
+    for (const o of this.lodParts.lod) o.visible = far;
+  }
+
+  get far(): boolean { return this.lodOn; }
 
   triggerHit(): void { this.animator?.trigger('hit'); }
 

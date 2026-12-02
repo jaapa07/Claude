@@ -9,6 +9,7 @@ const steps: [string, string][] = [
   ['Atlas de partículas', 'scripts/build-vfx.ts'],
   ['Personagens', 'scripts/build-characters.ts'],
   ['Karts', 'scripts/build-karts.ts'],
+  ['Versões leves (LOD) de karts e pilotos', 'scripts/build-lods.ts'],
   ['Rodas da loja', 'scripts/build-tires.ts'],
   ['Itens e objetos de corrida', 'scripts/build-items.ts'],
   ['Pistas e cenário', 'scripts/build-tracks.ts'],

@@ -19,6 +19,8 @@ export function splitQuality(q: QualityProfile): QualityProfile {
     weather: Math.min(q.weather, 0.7) * 0.5,
     drawDistance: Math.min(q.drawDistance, 480),
     animDetail: Math.min(q.animDetail, 30),
+    // rivais distantes na versão leve (cada metade da tela tem metade da resolução)
+    racerLod: q.racerLod > 0 ? Math.min(q.racerLod, 30) : 30,
     shake: q.shake * 0.8,
     envResolution: Math.min(q.envResolution, 128),
     surfaceDetail: false,

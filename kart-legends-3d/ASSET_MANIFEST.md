@@ -4,7 +4,7 @@ Gerado por `scripts/build-manifest.ts` a partir de `public/assets`. O registro c
 (id, nome, tipo, caminho, formato, origem, autor, licença, tamanho, status de validação e local de uso), está em
 `public/assets/manifest.json`. A validação automática é `npm run validate:assets`.
 
-- **Total:** 476 arquivos, 151.4 MB
+- **Total:** 498 arquivos, 152.3 MB
 - **Autor dos recursos próprios:** Equipe Kart Legends 3D
 - **Licença dos recursos próprios:** Original do projeto (todos os direitos da equipe; sem conteúdo de terceiros)
 - **Recursos de terceiros:** 67 arquivos (CC0-1.0, OFL-1.1), listados abaixo com autor e origem
@@ -13,12 +13,12 @@ Gerado por `scripts/build-manifest.ts` a partir de `public/assets`. O registro c
 |---|---:|---:|---|---|
 | `arenas/` | 6 | 4246 kB | scripts/build-arenas.ts (arena autorada + cenário das bibliotecas) | Arenas do modo Batalha |
 | `audio/` | 147 | 14301 kB | Kenney — Interface Sounds 1.0 (https://kenney.nl/assets, CC0 1.0): back_002.ogg; nível ajustado em 0.0 dB (RMS casado com o efeito "ui_back" do jogo), 44,1 kHz estéreo, cópia AAC para o Safari — scripts/build-kits.ts | Música, efeitos e ambiência |
-| `characters/` | 15 | 5233 kB | scripts/build-characters.ts (modelagem, rig e animação por script) | Pilotos na corrida, vitrine e pódio |
+| `characters/` | 29 | 5817 kB | scripts/build-characters.ts (modelagem, rig e animação por script) | Pilotos na corrida, vitrine e pódio |
 | `detail/` | 22 | 1290 kB | Poly Haven — textura "Asphalt 02" (https://polyhaven.com/a/asphalt_02), mapa de normal (OpenGL) 1k reduzido por scripts/build-env.ts | Relevo dos pisos, rochas, madeira e metal (qualidade Média/Alta) |
 | `env/` | 15 | 291 kB | Poly Haven — HDRI "Approaching Storm" (https://polyhaven.com/a/approaching_storm), 1k .hdr reduzido a 512×256 por scripts/build-env.ts | Mapas de ambiente (reflexos e luz ambiente) das pistas, arenas e menus |
 | `fonts/` | 3 | 15 kB | Texto da licença SIL Open Font License 1.1 da fonte Lilita One (@fontsource/lilita-one@5.3.0), distribuído junto com a fonte como a licença exige | Logotipo e títulos da interface |
 | `items/` | 17 | 714 kB | scripts/build-items.ts (modelagem por script) | Itens, placas de turbo, rampas, pórtico, troféus e pódio |
-| `karts/` | 9 | 1692 kB | scripts/build-karts.ts (modelagem por script) | Veículos na corrida, vitrine e pódio |
+| `karts/` | 17 | 2091 kB | scripts/build-karts.ts (modelagem por script) | Veículos na corrida, vitrine e pódio |
 | `kits/` | 4 | 1062 kB | Kenney — Particle Pack 1.1 (https://kenney.nl/assets, CC0 1.0): smoke_04.png, smoke_07.png, dirt_02.png, fire_01.png, flame_05.png, muzzle_02.png, star_06.png, star_08.png, star_09.png, circle_02.png, light_01.png, spark_02.png, scorch_02.png, trace_04.png, twirl_01.png, magic_03.png; reduzidos a 128 px e montados num atlas 4×4 — scripts/build-kits.ts | Cenário extra das pistas e arenas (arquibancadas, barreiras, carros, árvores, pedras) e sprites de partículas |
 | `props/` | 27 | 651 kB | scripts/build-tracks.ts (partes móveis de cenário e obstáculos) | Cenário animado e obstáculos dinâmicos |
 | `textures/` | 101 | 1415 kB | scripts (texturas procedurais e arte vetorial próprias) | Materiais dos modelos (também embutidas nos GLB) |
@@ -47,6 +47,20 @@ Gerado por `scripts/build-manifest.ts` a partir de `public/assets`. O registro c
 | `characters/characters-manifest.json` | data | 23 kB |
 | `characters/kaito.glb` | model | 373 kB |
 | `characters/kora.glb` | model | 360 kB |
+| `characters/lod/boro.glb` | model | 45 kB |
+| `characters/lod/capi.glb` | model | 39 kB |
+| `characters/lod/kaito.glb` | model | 39 kB |
+| `characters/lod/kora.glb` | model | 54 kB |
+| `characters/lod/lumi.glb` | model | 53 kB |
+| `characters/lod/mavi.glb` | model | 42 kB |
+| `characters/lod/nilo.glb` | model | 38 kB |
+| `characters/lod/ren.glb` | model | 42 kB |
+| `characters/lod/runi.glb` | model | 40 kB |
+| `characters/lod/sora.glb` | model | 42 kB |
+| `characters/lod/tiko.glb` | model | 34 kB |
+| `characters/lod/tuca.glb` | model | 34 kB |
+| `characters/lod/yuki.glb` | model | 43 kB |
+| `characters/lod/zera.glb` | model | 40 kB |
 | `characters/lumi.glb` | model | 353 kB |
 | `characters/mavi.glb` | model | 370 kB |
 | `characters/nilo.glb` | model | 379 kB |
@@ -147,6 +161,14 @@ Gerado por `scripts/build-manifest.ts` a partir de `public/assets`. O registro c
 | `karts/flecha.glb` | model | 229 kB |
 | `karts/geada.glb` | model | 214 kB |
 | `karts/karts-manifest.json` | data | 8 kB |
+| `karts/lod/broto.glb` | model | 50 kB |
+| `karts/lod/cometa.glb` | model | 49 kB |
+| `karts/lod/duna.glb` | model | 44 kB |
+| `karts/lod/engrenagem.glb` | model | 44 kB |
+| `karts/lod/faisca.glb` | model | 45 kB |
+| `karts/lod/flecha.glb` | model | 61 kB |
+| `karts/lod/geada.glb` | model | 54 kB |
+| `karts/lod/mare.glb` | model | 53 kB |
 | `karts/mare.glb` | model | 212 kB |
 
 ## kits/

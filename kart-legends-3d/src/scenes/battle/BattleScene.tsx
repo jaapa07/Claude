@@ -122,6 +122,11 @@ function BattleWorld({ data, config }: { data: ArenaData; config: BattleConfig }
   const kartGltfs = useModels(config.racers.map((r) => `karts/${r.kartId}.glb`));
   const charGltfs = useModels(config.racers.map((r) => `characters/${r.characterId}.glb`));
   const shieldGltf = useModel('items/bolha-guardia.glb');
+  // versões leves dos rivais (qualidade Baixa e tela dividida), na ordem dos rivais em `config.racers`
+  const rivals = config.racers.filter((r) => !r.isPlayer);
+  const lodOn = quality.racerLod > 0;
+  const lodKarts = useModels(lodOn ? rivals.map((r) => `karts/lod/${r.kartId}.glb`) : []);
+  const lodChars = useModels(lodOn ? rivals.map((r) => `characters/lod/${r.characterId}.glb`) : []);
 
   const simRef = useRef<BattleSim | null>(null);
   if (!simRef.current) {
@@ -132,14 +137,18 @@ function BattleWorld({ data, config }: { data: ArenaData; config: BattleConfig }
   const view = useRef<BattleView>({ sim, alpha: 0, time: 0 });
 
   const models = useMemo(() => sim.karts.map((_, i) => {
-    const model = new KartModel(kartGltfs[i]!, charGltfs[i]!, shieldGltf);
+    const rival = config.racers.slice(0, i + 1).filter((r) => !r.isPlayer).length - 1;
+    const lod = !config.racers[i]!.isPlayer && lodKarts[rival] ? { kart: lodKarts[rival]!, character: lodChars[rival] ?? null } : null;
+    const model = new KartModel(kartGltfs[i]!, charGltfs[i]!, shieldGltf, lod);
     const r = config.racers[i]!;
     const customPaint = r.isPlayer && dressPlayer(model, r.characterId, r.kartId);
     const same = config.racers.filter((o) => o.kartId === r.kartId);
     const keeper = same.find((o) => CHARACTER_BY_ID[o.characterId].kartId === r.kartId) ?? same[0]!;
     if (same.length > 1 && keeper !== r && !customPaint) model.repaint(CHARACTER_BY_ID[r.characterId].color);
+    // rivais na qualidade Baixa/tela dividida: menos chamadas de desenho de perto (mesma aparência)
+    if (lod) model.compact();
     return model;
-  }), [sim, kartGltfs, charGltfs, shieldGltf, config.racers]);
+  }), [sim, kartGltfs, charGltfs, shieldGltf, lodKarts, lodChars, config.racers]);
   const vfx = useMemo(() => new RaceVfx(atlas, env, quality.particles), [atlas, env, quality.particles]);
   // Uma câmera por jogador (tela dividida: a do Jogador 2 é criada aqui).
   const cameras = useMemo(() => (split ? [camera, new THREE.PerspectiveCamera(60, 2, 0.3, 1600)] : [camera]), [split, camera]);
@@ -352,6 +361,8 @@ function BattleWorld({ data, config }: { data: ArenaData; config: BattleConfig }
       m.group.quaternion.setFromRotationMatrix(st.basis);
       if (!sim.battlers[i]!.out) m.group.position.set(x, y, z);
       const d2 = nearestCamDist2(x, z, cameras);
+      // versão leve longe da câmera (com folga para não alternar na fronteira)
+      if (quality.racerLod > 0) m.setFar(d2 > (m.far ? (quality.racerLod - 3) ** 2 : quality.racerLod ** 2));
       const far = d2 > 170 * 170;
       m.group.visible = !far;
       if (far || paused) return;
@@ -423,7 +434,7 @@ function BattleWorld({ data, config }: { data: ArenaData; config: BattleConfig }
       <SkyAndLights env={env} follow={focus} shadows={quality.shadows} shadowSize={quality.shadowSize} handle={sky} drawDistance={quality.drawDistance} envResolution={quality.envResolution} />
       <ArenaModel id={config.arenaId} shadows={quality.shadows} detail={quality.surfaceDetail} />
       <KitDressing file={`arenas/${config.arenaId}.dress.json`} maxTier={quality.dressing} shadows={quality.shadows} />
-      <BattleObjects view={view} models={models} />
+      <BattleObjects view={view} models={models} cameras={cameras} />
       {data.animatedProps.length > 0 && <AnimatedProps list={data.animatedProps} view={view as unknown as React.MutableRefObject<RaceView>} />}
       {models.map((m, i) => <primitive key={i} object={m.group} />)}
       {config.racers.map((r, i) => r.isPlayer && (

@@ -24,6 +24,7 @@ const file = (rel: string): string => path.join(ASSETS_DIR, rel);
 
 const BONES = ['root', 'hips', 'spine', 'chest', 'neck', 'head', 'armL', 'forearmL', 'handL', 'armR', 'forearmR', 'handR', 'legL', 'shinL', 'legR', 'shinR'];
 const CLIPS = ['idle', 'drive', 'turn_left', 'turn_right', 'drift_left', 'drift_right', 'hit', 'victory', 'defeat', 'podium'];
+const KART_LOD_NODES = ['lod_body', 'wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'];
 const KART_NODES = ['body', 'wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr', 'steering', 'seat', 'exhaust_l', 'exhaust_r'];
 const ITEM_MODELS = [
   'item-box', 'pulso-solar', 'bolha-guardia', 'nevoa-prisma', 'faisca-rastreadora', 'onda-vento', 'cristal-salto', 'raio-corrente', 'cometa-guia',
@@ -55,8 +56,8 @@ for (const a of manifest.assets) {
 
 // 2. conjunto obrigatório
 const need = (rel: string): boolean => { if (!listed.has(rel)) { fail(`recurso obrigatório ausente: ${rel}`); return false; } return true; };
-for (const id of CHARACTER_IDS) { need(`characters/${id}.glb`); need(`ui/portraits/${id}.webp`); need(`ui/icons/${id}.webp`); }
-for (const id of KART_IDS) { need(`karts/${id}.glb`); need(`ui/karts/${id}.webp`); }
+for (const id of CHARACTER_IDS) { need(`characters/${id}.glb`); need(`characters/lod/${id}.glb`); need(`ui/portraits/${id}.webp`); need(`ui/icons/${id}.webp`); }
+for (const id of KART_IDS) { need(`karts/${id}.glb`); need(`karts/lod/${id}.glb`); need(`ui/karts/${id}.webp`); }
 for (const id of TRACK_IDS) { need(`tracks/${id}.glb`); need(`tracks/${id}.json`); need(`ui/tracks/${id}.webp`); }
 for (const id of ITEM_IDS) need(`ui/items/${id}.webp`);
 for (const id of ITEM_MODELS) need(`items/${id}.glb`);
@@ -105,7 +106,12 @@ for (const a of manifest.assets.filter((x) => x.type === 'model')) {
     if (tris === 0) fail(`modelo sem geometria: ${a.path}`);
     triangles += tris;
     for (const tex of root.listTextures()) if (!tex.getImage()?.byteLength) fail(`textura embutida vazia em ${a.path}`);
-    if (a.path.startsWith('characters/')) {
+    if (a.path.startsWith('characters/lod/')) {
+      // versão leve: só o corpo com o skin (mesmos ossos); o rosto e as animações vêm do modelo completo
+      for (const b of BONES) if (!names.has(b)) fail(`${a.path}: osso obrigatório ausente "${b}"`);
+      if (root.listSkins().length === 0) fail(`${a.path}: sem skin`);
+      if (!names.has('lod_body')) fail(`${a.path}: nó obrigatório ausente "lod_body"`);
+    } else if (a.path.startsWith('characters/')) {
       for (const b of BONES) if (!names.has(b)) fail(`${a.path}: osso obrigatório ausente "${b}"`);
       const clips = new Map(root.listAnimations().map((c) => [c.getName(), c]));
       for (const c of CLIPS) {
@@ -120,7 +126,9 @@ for (const a of manifest.assets.filter((x) => x.type === 'model')) {
       if (!names.has('face') && !root.listMeshes().some((m) => m.getName() === 'face') && !root.listMaterials().some((m) => m.getName().startsWith('face_'))) fail(`${a.path}: malha "face" ausente`);
     }
     if (a.path.startsWith('tires/') && !names.has('tire')) fail(`${a.path}: nó obrigatório ausente "tire"`);
-    if (a.path.startsWith('karts/')) for (const nme of KART_NODES) if (!names.has(nme)) fail(`${a.path}: nó obrigatório ausente "${nme}"`);
+    if (a.path.startsWith('karts/lod/')) {
+      for (const nme of KART_LOD_NODES) if (!names.has(nme)) fail(`${a.path}: nó obrigatório ausente "${nme}"`);
+    } else if (a.path.startsWith('karts/')) for (const nme of KART_NODES) if (!names.has(nme)) fail(`${a.path}: nó obrigatório ausente "${nme}"`);
   } catch (e) { fail(`modelo inválido: ${a.path} (${(e as Error).message})`); }
 }
 
