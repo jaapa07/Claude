@@ -146,13 +146,15 @@ async def speak(i, line):
         if line.get("pitch"):                                         # a different voice from the same model: pitch moved, length kept
             p_ = float(line["pitch"]); subprocess.run([FF, "-y", "-loglevel", "error", "-i", path + ".wav", "-af", f"asetrate={sr}*{p_},aresample={sr},atempo={1 / p_:.4f}", path + "_p.wav"], check=True); os.replace(path + "_p.wav", path + ".wav")
         raw = decode(path + ".wav"); return raw, align(text, raw)
+    if engine == "omnivoice":                                         # wavs made beforehand by omnivoice_gen.py
+        raw = decode(path + ".wav"); return raw, align(text, raw)
     if engine == "edge":
         bounds = await edge(text, line.get("voice", VOICE), path + ".mp3"); return decode(path + ".mp3"), bounds
     offline(text, path + ".wav"); raw = decode(path + ".wav"); return raw, align(text, raw)
 
 async def main():
     global engine
-    order = {"kokoro": ["kokoro", "edge", "offline"], "edge": ["edge", "offline"], "offline": ["offline"]}[engine]
+    order = {"omnivoice": ["omnivoice"], "kokoro": ["kokoro", "edge", "offline"], "edge": ["edge", "offline"], "offline": ["offline"]}[engine]
     for engine in order:
         try:
             lead = spec.get("lead", 0.15)
