@@ -1,0 +1,194 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.5
+  },
+  {
+   "at": "bolha@2",
+   "level": 0.7
+  },
+  {
+   "at": "Silêncio@17",
+   "level": 0.15
+  },
+  {
+   "at": "Respira@19",
+   "level": 0.5
+  },
+  {
+   "at": "maior@21",
+   "level": 0.9
+  },
+  {
+   "at": "silêncio@23",
+   "level": 0.05
+  },
+  {
+   "at": "brinde@25",
+   "level": 0.8
+  }
+ ],
+ "music": {
+  "level": -16
+ },
+ "sfx": [
+  {
+   "at": "Cerveja@1",
+   "type": "glass",
+   "vol": 0.5
+  },
+  {
+   "at": "bolha@2",
+   "type": "gurgle",
+   "vol": 0.8
+  },
+  {
+   "at": "relaxa@4",
+   "type": "file:../meia/vo_extra/laugh_dudu2.wav",
+   "vol": 0.5
+  },
+  {
+   "at": "arrasta@9",
+   "type": "creak",
+   "vol": 0.5
+  },
+  {
+   "at": "copos@12",
+   "type": "glass",
+   "vol": 0.5
+  },
+  {
+   "at": "ventilador@22",
+   "type": "servo",
+   "vol": 0.35
+  },
+  {
+   "at": "copo@24",
+   "type": "glass",
+   "vol": 0.6
+  },
+  {
+   "at": "campeão@25",
+   "type": "victory",
+   "vol": 0.5
+  },
+  {
+   "at": "aplaude@26",
+   "type": "applause",
+   "vol": 0.8
+  },
+  {
+   "at": "aplaude@26+0.3",
+   "type": "file:../meia/vo_extra/laugh_dudu.wav",
+   "vol": 0.5
+  },
+  {
+   "at": "aplaude@26+0.6",
+   "type": "file:../meia/vo_extra/laugh_leo.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 10.791,
+   "type": "fart_s",
+   "vol": 0.66
+  },
+  {
+   "at": 15.225,
+   "type": "fart_m",
+   "vol": 0.7
+  },
+  {
+   "at": 16.035,
+   "type": "fart_m",
+   "vol": 0.76
+  },
+  {
+   "at": 23.108,
+   "type": "fart_s",
+   "vol": 0.69
+  },
+  {
+   "at": 26.104,
+   "type": "fart_m",
+   "vol": 0.79
+  },
+  {
+   "at": 27.864,
+   "type": "fart_s",
+   "vol": 0.67
+  },
+  {
+   "at": 28.136,
+   "type": "fart_s",
+   "vol": 0.67
+  },
+  {
+   "at": 28.336,
+   "type": "fart_s",
+   "vol": 0.67
+  },
+  {
+   "at": 28.536,
+   "type": "fart_s",
+   "vol": 0.69
+  },
+  {
+   "at": 28.756,
+   "type": "fart_m",
+   "vol": 0.7
+  },
+  {
+   "at": 34.763,
+   "type": "fart_s",
+   "vol": 0.66
+  },
+  {
+   "at": 36.93,
+   "type": "fart_s",
+   "vol": 0.67
+  },
+  {
+   "at": 37.462,
+   "type": "fart_m",
+   "vol": 0.73
+  },
+  {
+   "at": 38.217,
+   "type": "fart_s",
+   "vol": 0.69
+  },
+  {
+   "at": 38.379,
+   "type": "fart_s",
+   "vol": 0.69
+  },
+  {
+   "at": 38.541,
+   "type": "fart_m",
+   "vol": 0.7
+  },
+  {
+   "at": 39.651,
+   "type": "fart_s",
+   "vol": 0.66
+  },
+  {
+   "at": 40.805,
+   "type": "fart_s",
+   "vol": 0.67
+  },
+  {
+   "at": 57.075,
+   "type": "fart_big",
+   "vol": 1.0
+  },
+  {
+   "at": 68.553,
+   "type": "fart_m",
+   "vol": 0.82
+  }
+ ]
+}

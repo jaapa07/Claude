@@ -26,9 +26,11 @@ export function setup(stage) {
     if (X.you.mesh.visible) {
       const j = X.joltOf(t); X.you.mesh.position.y += j.y; X.you.mesh.rotation.z = -j.lean * 0.4;
       const p = X.you.mesh.position, k = age < life ? Math.min(1, age / 0.12) * (1 - age / life) : 0;
-      X.cloud.forEach(sp => { const [a, b, c] = sp.userData.q; sp.visible = k > 0 && X.you.mesh.parent === bar; if (!sp.visible) return; const r = (0.12 + 0.45 * b * Math.min(1, age)) * (0.6 + 0.4 * f.k);
-        sp.position.set(p.x + Math.cos(c * 7 + age) * r, p.y + 0.55 + (0.5 * a + 0.35 * age) * (0.7 + 0.3 * f.k), p.z - 0.15 + Math.sin(c * 7 + age) * r); sp.scale.setScalar((0.22 + 0.25 * a) * (0.5 + 0.5 * f.k) * (0.6 + 0.6 * Math.min(1, age)));
-        sp.material.opacity = 0.6 * k; });
+      // behind the body as the camera sees it, at the hips, spreading sideways more than up (never over the face)
+      const cp = stage.camera.position, dx = p.x - cp.x, dz = p.z - cp.z, dl = Math.hypot(dx, dz) || 1, bx = p.x + 0.3 * dx / dl, bz = p.z + 0.3 * dz / dl;
+      X.cloud.forEach(sp => { const [a, b, c] = sp.userData.q; sp.visible = k > 0 && X.you.mesh.parent === bar; if (!sp.visible) return; const r = (0.1 + 0.5 * b * Math.min(1, age)) * (0.6 + 0.4 * f.k);
+        sp.position.set(bx + Math.cos(c * 7 + age) * r, p.y + 0.42 + (0.18 * a + 0.12 * age) * (0.7 + 0.3 * f.k), bz + Math.sin(c * 7 + age) * r * 0.5); sp.scale.setScalar((0.14 + 0.16 * a) * (0.5 + 0.5 * f.k) * (0.6 + 0.6 * Math.min(1, age)));
+        sp.material.opacity = 0.55 * k; });
     } else { X.you.mesh.rotation.z = 0; X.cloud.forEach(sp => { sp.visible = false; }); }
     return draw0(t, o);
   };
