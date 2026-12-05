@@ -142,6 +142,17 @@ def synth(kind):
         n = L(1.6); t = np.arange(n) / SR; f = np.interp(t, [0, 0.3, 1.2, 1.6], [120, 95, 70, 55]) * (1 + 0.12 * np.sin(2 * np.pi * 7 * t))
         ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1; flap = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 23 * t))
         return band(saw * flap + 0.25 * noise(n), 50, 1400) * np.minimum(1, t / 0.03) * np.minimum(1, (n - np.arange(n)) / L(0.25))
+    if kind in ("fart_s", "fart_m", "fart_big"):                  # short "pum", medium, and a long rumbling one
+        d, f0, f1, wob = {"fart_s": (0.32, 150, 105, 11), "fart_m": (0.8, 125, 80, 8), "fart_big": (3.0, 95, 42, 5)}[kind]
+        n = L(d); t = np.arange(n) / SR; f = np.interp(t, [0, d * 0.2, d], [f0, f0 * 0.9, f1]) * (1 + 0.1 * np.sin(2 * np.pi * wob * t))
+        ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1; flap = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * (19 + 6 * np.sin(2 * np.pi * 1.3 * t)) * t))
+        x = band(saw * flap + 0.3 * noise(n), 40, 1500) * np.minimum(1, t / 0.015) * np.minimum(1, (n - np.arange(n)) / L(min(0.25, d / 3)))
+        if kind == "fart_big": x = x + 0.5 * band(noise(n), 25, 120) * np.sin(np.linspace(0, np.pi, n))
+        return x
+    if kind == "applause":                                        # a room clapping: many random short claps, swelling then fading
+        n = L(3.5); x = np.zeros(n); rg = np.random.default_rng(5); clap = band(noise(L(0.03)), 800, 5000) * env(L(0.03), 0.0005, 0.008)
+        for s in rg.integers(0, n - L(0.03), 420): x[s:s + len(clap)] += clap * rg.uniform(0.3, 1.0)
+        return x * np.sin(np.linspace(0, np.pi, n)) ** 0.5
     if kind == "choir":                                           # a heavenly "aaah": a bright major chord, slow attack
         n = L(3.0); t = np.arange(n) / SR; x = np.zeros(n)
         for f in (261.6, 329.6, 392.0, 523.3, 659.3):

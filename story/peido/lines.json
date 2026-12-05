@@ -1,0 +1,208 @@
+{
+ "engine": "omnivoice",
+ "voice": "pm_alex",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_voices": {
+  "dudu": "male, young adult, high pitch",
+  "garcom": "male, elderly, low pitch"
+ },
+ "lines": [
+  {
+   "text": "Imagine que é sexta à noite e você almoçou uma feijoada completa.",
+   "key": {
+    "feijoada": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Agora você tá no bar com o Dudu e o Léo. Cerveja. Ovo cozido.",
+   "key": {
+    "Ovo": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Aí você sente. Uma bolha. Lá no fundo.",
+   "key": {
+    "bolha": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "Sai um. Pequeno. Discreto.",
+   "key": {
+    "Discreto": "green"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "Ninguém percebeu. Você relaxa.",
+   "key": {
+    "relaxa": "green"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Aí vem outro. E mais outro.",
+   "key": {
+    "outro": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "O Dudu para de rir.",
+   "key": {
+    "rir": "yellow"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Que barulho foi esse?",
+   "key": {
+    "barulho": "yellow"
+   },
+   "pause": 0.3,
+   "voice": "dudu"
+  },
+  {
+   "text": "Foi a cadeira! Essa cadeira de plástico range!",
+   "key": {
+    "cadeira": "yellow"
+   },
+   "pause": 0.3,
+   "voice": "pm_alex"
+  },
+  {
+   "text": "Você arrasta a cadeira pra provar. E sai mais um.",
+   "key": {
+    "provar": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "Agora é de três em três. Tipo metralhadora.",
+   "key": {
+    "metralhadora": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "O Léo tira os óculos e limpa. Como se ajudasse.",
+   "key": {
+    "óculos": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "A mesa do lado pega os copos e muda de lugar.",
+   "key": {
+    "lugar": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Você levanta pro banheiro. Cada passo, um peido.",
+   "key": {
+    "peido": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Pum. Pum. Pum. Parece um desfile.",
+   "key": {
+    "desfile": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "O garçom desvia com a bandeja na frente do nariz.",
+   "key": {
+    "nariz": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Banheiro dos fundos. Você entra e senta.",
+   "key": {
+    "senta": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "E ali, sozinho... nada. Silêncio total.",
+   "key": {
+    "Silêncio": "green"
+   },
+   "pause": 0.35,
+   "say": "E ali, sozinho. Nada. Silêncio total."
+  },
+  {
+   "text": "Eles só gostam de plateia.",
+   "key": {
+    "plateia": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Você volta pra mesa. Senta devagar. Respira.",
+   "key": {
+    "Respira": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Acabou. Tá tudo bem.",
+   "key": {
+    "bem": "green"
+   },
+   "pause": 0.4
+  },
+  {
+   "text": "Aí sai o maior de todos.",
+   "key": {
+    "maior": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "text": "O ventilador do teto para.",
+   "key": {
+    "para": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "O bar inteiro fica em silêncio.",
+   "key": {
+    "silêncio": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Até que o Dudu levanta o copo.",
+   "key": {
+    "copo": "yellow"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Um brinde ao campeão da noite!",
+   "key": {
+    "campeão": "green"
+   },
+   "pause": 0.3,
+   "voice": "dudu"
+  },
+  {
+   "text": "O bar inteiro aplaude. E você... não para.",
+   "key": {
+    "para": "red"
+   },
+   "pause": 0.3,
+   "say": "O bar inteiro aplaude. E você. Não para."
+  }
+ ],
+ "ov_speed": 1.08
+}
