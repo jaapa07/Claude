@@ -81,11 +81,11 @@ open("legenda.srt", "w", encoding="utf-8").write("\n".join(srts))
 act = np.load(sys.argv[2]) if len(sys.argv) > 2 else None
 tf = np.arange(len(act)) / FPS
 def seg_env(k):
-    a, b = SEG[k], SEG[k + 1]; m = (tf >= a + 0.1) & (tf < b - 0.1); x = np.where(m, act, 0)
+    a, b = SEG[k], SEG[k + 1]; m = (tf >= a + 0.4) & (tf < b - 0.1); x = np.where(m, act, 0)
     x = np.convolve(x, np.ones(5) / 5, "same"); x = x / (np.percentile(x[m], 95) + 1e-9)
     return np.interp(np.arange(N) / SR, tf, np.clip(x, 0, 1.3))
 def peaks(k, thr):
-    a, b = SEG[k], SEG[k + 1]; m = (tf >= a + 0.1) & (tf < b - 0.1); x = np.where(m, act, 0); thr = thr * x.max(); out = []
+    a, b = SEG[k], SEG[k + 1]; m = (tf >= a + 0.4) & (tf < b - 0.1); x = np.where(m, act, 0); thr = thr * np.percentile(x[m], 99); out = []
     for i in range(1, len(x) - 1):
         if x[i] > thr and x[i] >= x[i - 1] and x[i] > x[i + 1] and (not out or tf[i] - out[-1] > 0.12): out.append(tf[i])
     return out

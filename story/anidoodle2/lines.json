@@ -1,6 +1,6 @@
 {
  "engine": "omnivoice", "voice": "pm_alex", "lang": "pt-br", "ov_speed": 1.1,
- "starts": [0.15, 2.25, 13.85, 25.45, 37.05, 48.65],
+ "starts": [0.0, 2.4, 13.85, 25.45, 37.05, 48.65],
  "lines": [
   {"text": "Parte dois: arte que se desenha sozinha."},
   {"text": "Estilo um: cianotipia. Desenho técnico a nanquim, numa planta azul. Primeiro as engrenagens, depois os cortes, as medidas e cada detalhe da peça."},
