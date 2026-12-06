@@ -7,7 +7,8 @@ on the frames where they appear. Writes anidoodle2.mp4, captions.ass, legenda.sr
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
 
-HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+HERE = os.environ.get("PART") or os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
+OUT = os.environ.get("OUT", "anidoodle2.mp4")
 VIDEO = sys.argv[1]
 spec = json.load(open("lines.json", encoding="utf-8"))
 SR, DUR, FPS = 48000, 60.02, 30
@@ -143,7 +144,7 @@ fade = np.minimum(1, (DUR - t) / 1.2); mix = (voice + fx * (0.6 + 0.4 * ~talk) +
 mix /= max(1.0, np.abs(mix).max() / 0.95); sf.write("mix.wav", mix.astype(np.float32), SR)
 
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-i", "mix.wav",
-                "-filter_complex", "[0:v]ass=captions.ass:fontsdir=fonts[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=9[a]",
+                "-filter_complex", "[0:v]ass=captions.ass:fontsdir=" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts") + "[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=9[a]",
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", "anidoodle2.mp4"], check=True)
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", OUT], check=True)
 print(f"{len(words)} words, {len(chunks)} caption chunks, clicks {len(peaks(1, 0.18))}, slides {len(peaks(3, 0.35))} -> anidoodle2.mp4")
