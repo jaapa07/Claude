@@ -30,5 +30,6 @@
   }
  ],
  "cb_exaggeration": 0.5,
- "cb_cfg": 0.5
+ "cb_cfg": 0.5,
+ "cb_seed": 11
 }
