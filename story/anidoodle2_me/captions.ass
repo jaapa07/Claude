@@ -1,0 +1,118 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,3,2,60,60,330,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.42,0:00:02.97,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTILO{\c&HFFFFFF&} UM:
+Dialogue: 0,0:00:02.97,0:00:03.23,Cap,,0,0,0,,ESTILO {\c&H4DD8FF&}UM:{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.23,0:00:04.11,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CIANOTIPIA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.11,0:00:04.75,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DESENHO{\c&HFFFFFF&} TÉCNICO A
+Dialogue: 0,0:00:04.75,0:00:05.38,Cap,,0,0,0,,DESENHO {\c&H4DD8FF&}TÉCNICO{\c&HFFFFFF&} A
+Dialogue: 0,0:00:05.38,0:00:05.57,Cap,,0,0,0,,DESENHO TÉCNICO {\c&H4DD8FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.57,0:00:06.21,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}NANQUIM,{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.21,0:00:06.62,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}NUMA{\c&HFFFFFF&} PLANTA AZUL.
+Dialogue: 0,0:00:06.62,0:00:07.17,Cap,,0,0,0,,NUMA {\c&H4DD8FF&}PLANTA{\c&HFFFFFF&} AZUL.
+Dialogue: 0,0:00:07.17,0:00:07.58,Cap,,0,0,0,,NUMA PLANTA {\c&H4DD8FF&}AZUL.{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.58,0:00:08.55,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ENGRENAGENS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.55,0:00:09.09,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CORTES{\c&HFFFFFF&} E CADA
+Dialogue: 0,0:00:09.09,0:00:09.28,Cap,,0,0,0,,CORTES {\c&H4DD8FF&}E{\c&HFFFFFF&} CADA
+Dialogue: 0,0:00:09.28,0:00:09.68,Cap,,0,0,0,,CORTES E {\c&H4DD8FF&}CADA{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.68,0:00:10.30,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DETALHE{\c&HFFFFFF&} DA PEÇA.
+Dialogue: 0,0:00:10.30,0:00:10.56,Cap,,0,0,0,,DETALHE {\c&H4DD8FF&}DA{\c&HFFFFFF&} PEÇA.
+Dialogue: 0,0:00:10.56,0:00:11.31,Cap,,0,0,0,,DETALHE DA {\c&H4DD8FF&}PEÇA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.87,0:00:14.40,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTILO{\c&HFFFFFF&} DOIS:
+Dialogue: 0,0:00:14.40,0:00:14.79,Cap,,0,0,0,,ESTILO {\c&H4DD8FF&}DOIS:{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.79,0:00:15.32,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}BLOCOS{\c&HFFFFFF&} DE MONTAR.
+Dialogue: 0,0:00:15.32,0:00:15.57,Cap,,0,0,0,,BLOCOS {\c&H4DD8FF&}DE{\c&HFFFFFF&} MONTAR.
+Dialogue: 0,0:00:15.57,0:00:16.10,Cap,,0,0,0,,BLOCOS DE {\c&H4DD8FF&}MONTAR.{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.10,0:00:16.48,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PEÇA{\c&HFFFFFF&} POR PEÇA,
+Dialogue: 0,0:00:16.48,0:00:16.79,Cap,,0,0,0,,PEÇA {\c&H4DD8FF&}POR{\c&HFFFFFF&} PEÇA,
+Dialogue: 0,0:00:16.79,0:00:17.18,Cap,,0,0,0,,PEÇA POR {\c&H4DD8FF&}PEÇA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.18,0:00:17.71,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CAMADA{\c&HFFFFFF&} POR CAMADA,
+Dialogue: 0,0:00:17.71,0:00:18.03,Cap,,0,0,0,,CAMADA {\c&H4DD8FF&}POR{\c&HFFFFFF&} CAMADA,
+Dialogue: 0,0:00:18.03,0:00:18.56,Cap,,0,0,0,,CAMADA POR {\c&H4DD8FF&}CAMADA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.56,0:00:18.73,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}O{\c&HFFFFFF&} NAVIO VAI
+Dialogue: 0,0:00:18.73,0:00:19.19,Cap,,0,0,0,,O {\c&H4DD8FF&}NAVIO{\c&HFFFFFF&} VAI
+Dialogue: 0,0:00:19.19,0:00:19.50,Cap,,0,0,0,,O NAVIO {\c&H4DD8FF&}VAI{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.50,0:00:20.10,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SUBINDO.{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.10,0:00:20.41,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ATÉ{\c&HFFFFFF&} O GUINDASTE
+Dialogue: 0,0:00:20.41,0:00:20.59,Cap,,0,0,0,,ATÉ {\c&H4DD8FF&}O{\c&HFFFFFF&} GUINDASTE
+Dialogue: 0,0:00:20.59,0:00:21.33,Cap,,0,0,0,,ATÉ O {\c&H4DD8FF&}GUINDASTE{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.33,0:00:21.85,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CHEGAR{\c&HFFFFFF&} COM A
+Dialogue: 0,0:00:21.85,0:00:22.17,Cap,,0,0,0,,CHEGAR {\c&H4DD8FF&}COM{\c&HFFFFFF&} A
+Dialogue: 0,0:00:22.17,0:00:22.34,Cap,,0,0,0,,CHEGAR COM {\c&H4DD8FF&}A{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.34,0:00:22.87,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ÚLTIMA{\c&HFFFFFF&} CARGA.
+Dialogue: 0,0:00:22.87,0:00:23.68,Cap,,0,0,0,,ÚLTIMA {\c&H4DD8FF&}CARGA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.47,0:00:26.00,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTILO{\c&HFFFFFF&} TRÊS:
+Dialogue: 0,0:00:26.00,0:00:26.40,Cap,,0,0,0,,ESTILO {\c&H4DD8FF&}TRÊS:{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.40,0:00:27.40,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SCRATCHBOARD.{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.40,0:00:27.94,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}LINHAS{\c&HFFFFFF&} BRANCAS RASPADAS
+Dialogue: 0,0:00:27.94,0:00:28.54,Cap,,0,0,0,,LINHAS {\c&H4DD8FF&}BRANCAS{\c&HFFFFFF&} RASPADAS
+Dialogue: 0,0:00:28.54,0:00:29.23,Cap,,0,0,0,,LINHAS BRANCAS {\c&H4DD8FF&}RASPADAS{\c&HFFFFFF&}
+Dialogue: 0,0:00:29.23,0:00:29.48,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}NA{\c&HFFFFFF&} ARGILA PRETA,
+Dialogue: 0,0:00:29.48,0:00:30.01,Cap,,0,0,0,,NA {\c&H4DD8FF&}ARGILA{\c&HFFFFFF&} PRETA,
+Dialogue: 0,0:00:30.01,0:00:30.48,Cap,,0,0,0,,NA ARGILA {\c&H4DD8FF&}PRETA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.48,0:00:30.80,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ATÉ{\c&HFFFFFF&} O LINCE
+Dialogue: 0,0:00:30.80,0:00:30.98,Cap,,0,0,0,,ATÉ {\c&H4DD8FF&}O{\c&HFFFFFF&} LINCE
+Dialogue: 0,0:00:30.98,0:00:31.43,Cap,,0,0,0,,ATÉ O {\c&H4DD8FF&}LINCE{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.43,0:00:32.10,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}APARECER{\c&HFFFFFF&} OLHANDO PRA
+Dialogue: 0,0:00:32.10,0:00:32.70,Cap,,0,0,0,,APARECER {\c&H4DD8FF&}OLHANDO{\c&HFFFFFF&} PRA
+Dialogue: 0,0:00:32.70,0:00:33.02,Cap,,0,0,0,,APARECER OLHANDO {\c&H4DD8FF&}PRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.02,0:00:33.76,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VOCÊ.{\c&HFFFFFF&}
+Dialogue: 0,0:00:37.07,0:00:37.55,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTILO{\c&HFFFFFF&} QUATRO:
+Dialogue: 0,0:00:37.55,0:00:38.04,Cap,,0,0,0,,ESTILO {\c&H4DD8FF&}QUATRO:{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.04,0:00:38.66,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}RETÍCULA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.66,0:00:39.13,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PONTOS{\c&HFFFFFF&} DE JORNAL,
+Dialogue: 0,0:00:39.13,0:00:39.35,Cap,,0,0,0,,PONTOS {\c&H4DD8FF&}DE{\c&HFFFFFF&} JORNAL,
+Dialogue: 0,0:00:39.35,0:00:39.83,Cap,,0,0,0,,PONTOS DE {\c&H4DD8FF&}JORNAL,{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.83,0:00:40.11,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COM{\c&HFFFFFF&} UMA COR
+Dialogue: 0,0:00:40.11,0:00:40.40,Cap,,0,0,0,,COM {\c&H4DD8FF&}UMA{\c&HFFFFFF&} COR
+Dialogue: 0,0:00:40.40,0:00:40.68,Cap,,0,0,0,,COM UMA {\c&H4DD8FF&}COR{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.68,0:00:41.28,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESPECIAL.{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.28,0:00:41.50,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}AS{\c&HFFFFFF&} CAMADAS SE
+Dialogue: 0,0:00:41.50,0:00:42.04,Cap,,0,0,0,,AS {\c&H4DD8FF&}CAMADAS{\c&HFFFFFF&} SE
+Dialogue: 0,0:00:42.04,0:00:42.26,Cap,,0,0,0,,AS CAMADAS {\c&H4DD8FF&}SE{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.26,0:00:42.87,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ENCAIXAM,{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.87,0:00:43.02,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} O TREM
+Dialogue: 0,0:00:43.02,0:00:43.17,Cap,,0,0,0,,E {\c&H4DD8FF&}O{\c&HFFFFFF&} TREM
+Dialogue: 0,0:00:43.17,0:00:43.51,Cap,,0,0,0,,E O {\c&H4DD8FF&}TREM{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.51,0:00:43.91,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CRUZA{\c&HFFFFFF&} O VIADUTO
+Dialogue: 0,0:00:43.91,0:00:44.07,Cap,,0,0,0,,CRUZA {\c&H4DD8FF&}O{\c&HFFFFFF&} VIADUTO
+Dialogue: 0,0:00:44.07,0:00:44.59,Cap,,0,0,0,,CRUZA O {\c&H4DD8FF&}VIADUTO{\c&HFFFFFF&}
+Dialogue: 0,0:00:44.59,0:00:44.81,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}NO{\c&HFFFFFF&} MEIO DO
+Dialogue: 0,0:00:44.81,0:00:45.15,Cap,,0,0,0,,NO {\c&H4DD8FF&}MEIO{\c&HFFFFFF&} DO
+Dialogue: 0,0:00:45.15,0:00:45.36,Cap,,0,0,0,,NO MEIO {\c&H4DD8FF&}DO{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.36,0:00:46.11,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VAPOR.{\c&HFFFFFF&}
+Dialogue: 0,0:00:48.67,0:00:49.14,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTILO{\c&HFFFFFF&} CINCO:
+Dialogue: 0,0:00:49.14,0:00:49.55,Cap,,0,0,0,,ESTILO {\c&H4DD8FF&}CINCO:{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.55,0:00:50.37,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PONTILHISMO.{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.37,0:00:50.52,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}A{\c&HFFFFFF&} SOMBRA FEITA
+Dialogue: 0,0:00:50.52,0:00:50.98,Cap,,0,0,0,,A {\c&H4DD8FF&}SOMBRA{\c&HFFFFFF&} FEITA
+Dialogue: 0,0:00:50.98,0:00:51.38,Cap,,0,0,0,,A SOMBRA {\c&H4DD8FF&}FEITA{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.38,0:00:51.59,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SÓ{\c&HFFFFFF&} DE PONTOS
+Dialogue: 0,0:00:51.59,0:00:51.81,Cap,,0,0,0,,SÓ {\c&H4DD8FF&}DE{\c&HFFFFFF&} PONTOS
+Dialogue: 0,0:00:51.81,0:00:52.27,Cap,,0,0,0,,SÓ DE {\c&H4DD8FF&}PONTOS{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.27,0:00:52.48,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} CANETA.
+Dialogue: 0,0:00:52.48,0:00:52.94,Cap,,0,0,0,,DE {\c&H4DD8FF&}CANETA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:52.94,0:00:53.55,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}MILHARES{\c&HFFFFFF&} DELES,
+Dialogue: 0,0:00:53.55,0:00:53.96,Cap,,0,0,0,,MILHARES {\c&H4DD8FF&}DELES,{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.96,0:00:54.24,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ATÉ{\c&HFFFFFF&} A CONCHA
+Dialogue: 0,0:00:54.24,0:00:54.39,Cap,,0,0,0,,ATÉ {\c&H4DD8FF&}A{\c&HFFFFFF&} CONCHA
+Dialogue: 0,0:00:54.39,0:00:54.86,Cap,,0,0,0,,ATÉ A {\c&H4DD8FF&}CONCHA{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.86,0:00:55.26,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}FICAR{\c&HFFFFFF&} INTEIRA.
+Dialogue: 0,0:00:55.26,0:00:55.79,Cap,,0,0,0,,FICAR {\c&H4DD8FF&}INTEIRA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.79,0:00:55.94,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} TUDO ISSO
+Dialogue: 0,0:00:55.94,0:00:56.28,Cap,,0,0,0,,E {\c&H4DD8FF&}TUDO{\c&HFFFFFF&} ISSO
+Dialogue: 0,0:00:56.28,0:00:56.61,Cap,,0,0,0,,E TUDO {\c&H4DD8FF&}ISSO{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.61,0:00:56.76,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}É{\c&HFFFFFF&} CEM POR
+Dialogue: 0,0:00:56.76,0:00:57.04,Cap,,0,0,0,,É {\c&H4DD8FF&}CEM{\c&HFFFFFF&} POR
+Dialogue: 0,0:00:57.04,0:00:57.31,Cap,,0,0,0,,É CEM {\c&H4DD8FF&}POR{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.31,0:00:57.71,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CENTO{\c&HFFFFFF&} CÓDIGO.
+Dialogue: 0,0:00:57.71,0:00:58.51,Cap,,0,0,0,,CENTO {\c&H4DD8FF&}CÓDIGO.{\c&HFFFFFF&}

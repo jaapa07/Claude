@@ -2,7 +2,7 @@
 MIT licence, commercial use allowed) into PART_DIR/vo/lineNN.wav, the same layout omnivoice_gen.py writes.
 lines.json may set "cb_ref" (a wav of a voice you have the right to use, cloned for every line; default: the model's
 built-in voice), "cb_exaggeration" (0.25 calm .. 0.8 dramatic, default 0.5) and "cb_cfg" (pacing, default 0.5;
-lower is slower and steadier). Lines whose wav already exists are skipped."""
+lower is slower and steadier). A line that runs on far past its text is generated again (up to 4 tries). Lines whose wav already exists are skipped."""
 import json, os, sys, time
 import torch, torchaudio
 
@@ -23,6 +23,10 @@ for i, line in enumerate(spec["lines"]):
     kw = dict(language_id=spec.get("cb_lang", "pt"), exaggeration=float(line.get("cb_exaggeration", spec.get("cb_exaggeration", 0.5))),
               cfg_weight=float(line.get("cb_cfg", spec.get("cb_cfg", 0.5))))
     if ref: kw["audio_prompt_path"] = ref
-    wav = m.generate(line.get("say", line["text"]).strip(), **kw)
+    text = line.get("say", line["text"]).strip(); limit = 2.0 + 1.8 * len(text.split()) / 2.5   # s; longer = ran on
+    for attempt in range(4):
+        wav = m.generate(text, **kw)
+        if wav.shape[-1] / m.sr <= limit: break
+        print(f"line {i:2d}  ran on ({wav.shape[-1] / m.sr:.1f} s > {limit:.1f} s), again", flush=True)
     torchaudio.save(path, wav.cpu(), m.sr)
     print(f"line {i:2d}  {wav.shape[-1] / m.sr:5.2f} s  ({time.time() - t:.0f} s)  {line['text'][:60]}", flush=True)

@@ -1,0 +1,36 @@
+{
+ "engine": "chatterbox",
+ "lang": "pt-br",
+ "starts": [
+  0.3,
+  2.4,
+  13.85,
+  25.45,
+  37.05,
+  48.65
+ ],
+ "lines": [
+  {
+   "text": "Parte dois."
+  },
+  {
+   "text": "Estilo um: cianotipia. Desenho técnico a nanquim, numa planta azul. Engrenagens, cortes e cada detalhe da peça."
+  },
+  {
+   "text": "Estilo dois: blocos de montar. Peça por peça, camada por camada, o navio vai subindo. Até o guindaste chegar com a última carga."
+  },
+  {
+   "text": "Estilo três: scratchboard. Linhas brancas raspadas na argila preta, até o lince aparecer olhando pra você."
+  },
+  {
+   "text": "Estilo quatro: retícula. Pontos de jornal, com uma cor especial. As camadas se encaixam, e o trem cruza o viaduto no meio do vapor."
+  },
+  {
+   "text": "Estilo cinco: pontilhismo. A sombra feita só de pontos de caneta. Milhares deles, até a concha ficar inteira. E tudo isso é cem por cento código."
+  }
+ ],
+ "cb_exaggeration": 0.5,
+ "cb_cfg": 0.5,
+ "cb_seed": 7,
+ "cb_ref": "ref/voz.wav"
+}
