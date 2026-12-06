@@ -1,0 +1,27 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "bed": [
+  {"at": 0, "level": 0.5},
+  {"at": "bolha@2", "level": 0.7},
+  {"at": "Silêncio@17", "level": 0.15},
+  {"at": "Respira@19", "level": 0.5},
+  {"at": "maior@21", "level": 0.9},
+  {"at": "silêncio@23", "level": 0.05},
+  {"at": "brinde@25", "level": 0.8}
+ ],
+ "music": {"level": -16},
+ "sfx": [
+  {"at": "Cerveja@1", "type": "glass", "vol": 0.5},
+  {"at": "bolha@2", "type": "gurgle", "vol": 0.8},
+  {"at": "relaxa@4", "type": "file:../meia/vo_extra/laugh_dudu2.wav", "vol": 0.5},
+  {"at": "arrasta@9", "type": "creak", "vol": 0.5},
+  {"at": "copos@12", "type": "glass", "vol": 0.5},
+  {"at": "ventilador@22", "type": "servo", "vol": 0.35},
+  {"at": "copo@24", "type": "glass", "vol": 0.6},
+  {"at": "campeão@25", "type": "victory", "vol": 0.5},
+  {"at": "aplaude@26", "type": "applause", "vol": 0.8},
+  {"at": "aplaude@26+0.3", "type": "file:../meia/vo_extra/laugh_dudu.wav", "vol": 0.5},
+  {"at": "aplaude@26+0.6", "type": "file:../meia/vo_extra/laugh_leo.wav", "vol": 0.5}
+ ]
+}
