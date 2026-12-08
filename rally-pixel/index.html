@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rally Pixel</title>
+<meta name="claude:search" content="Jogo de tênis em duplas no estilo arcade 8 bits, feito em three.js com quadra 3D e personagens em pixel art (2.5D). O jogador controla Tuca, faz saque, topspin, slice, balão e golpes carregados contra uma dupla controlada pelo computador. Quadra dura ciano vista de cima em ângulo, placar retrô e controles por teclado ou toque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: bright 8-bit arcade doubles match, playful and quick
+   IDEA a portable game cartridge: a cyan hard court seen from the umpire's high angle
+   PICTURE the live three.js court filling the stage, pixel sprites as 2.5D billboards
+   COLOUR deep sea teal housing #0a2630, court cyan #4cc6e2, coral A button #ff5d4f, sun yellow #ffd23f
+   TYPE Press Start 2P for scoreboard and labels + system sans for help text
+   LAYOUT one screen: slim title row with controls legend, game stage below; touch pad overlays corners on phones */
+:root{color-scheme:dark;--bg:#0a2630;--ink:#e9f7fb;--muted:#9cc6d4;--coral:#ff5d4f;--sun:#ffd23f;--lcd:rgba(6,26,33,.86)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px 18px;padding:10px max(16px,2vw);flex-wrap:wrap}
+h1{font:16px/1.2 "Press Start 2P",monospace;margin:0;color:var(--sun);letter-spacing:-.02em}
+.keys{color:var(--muted);font-size:13px;flex:1}
+.keys b{color:var(--ink);font-weight:600}
+select{font:13px system-ui,sans-serif;background:#123c49;color:var(--ink);border:1px solid #2a6b7e;border-radius:8px;padding:6px 8px;min-height:36px}
+select:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.stage{position:relative;flex:1;margin:0 max(8px,1.5vw) max(8px,1.5vw);border-radius:14px;overflow:hidden;background:#155f75;box-shadow:inset 0 0 0 3px #1d6a80}
+#gl{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;font:12px "Press Start 2P",monospace;color:var(--muted);text-align:center;padding:20px}
+.score{position:absolute;left:10px;top:10px;background:var(--lcd);border:2px solid #2a6b7e;border-radius:6px;padding:9px 11px;font:10px/1 "Press Start 2P",monospace;display:grid;grid-template-columns:8px auto auto auto;gap:9px 10px;align-items:center}
+.sv{width:8px;height:8px;border-radius:50%}
+.sv.on{background:var(--sun)}
+.g{color:var(--muted);text-align:right}
+.p{color:var(--sun);min-width:6ch;text-align:right}
+#msg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;font-family:"Press Start 2P",monospace;text-shadow:3px 3px 0 #06202a;opacity:0;transition:opacity .15s;width:90%}
+#msg.on{opacity:1}
+#msg .big{font-size:clamp(18px,4vw,30px);color:#fff}
+#msg .small{font-size:clamp(10px,1.8vw,13px);color:var(--sun);margin-top:14px;line-height:1.6}
+#tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:10px/1.5 "Press Start 2P",monospace;background:var(--lcd);padding:8px 12px;border-radius:6px;white-space:nowrap;pointer-events:none}
+#tip:empty{display:none}
+.pad{display:none}
+@media (pointer:coarse){.pad{display:block}.keys{display:none}#tip{bottom:auto;top:10px;left:auto;right:10px;transform:none}}
+.dpad{position:absolute;left:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}
+.dpad [data-k=u]{grid-area:1/2}.dpad [data-k=l]{grid-area:2/1}.dpad [data-k=r]{grid-area:2/3}.dpad [data-k=d]{grid-area:3/2}
+.btns{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(2,62px);gap:12px}
+.pad button{border:0;border-radius:12px;background:rgba(6,26,33,.55);color:var(--ink);font:11px "Press Start 2P",monospace;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.pad button.dn{filter:brightness(1.35)}
+.btns button{height:62px;border-radius:50%;background:var(--coral);box-shadow:0 4px 0 #a8322a}
+.btns .b{background:#3a9cf0;box-shadow:0 4px 0 #1f5fa8}
+.btns .l{grid-column:span 2;height:42px;border-radius:21px;background:#f2f6f7;color:#0a2630;box-shadow:0 4px 0 #8fb0b8}
+@media (max-width:700px){.keys{flex-basis:100%;order:3;font-size:12px;line-height:1.4}}
+@media (max-width:600px){h1{font-size:13px}.score{font-size:9px;padding:7px 8px}}
+@media (prefers-reduced-motion:reduce){#msg{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rally Pixel</h1>
+  <div class="keys"><b>Setas/WASD</b> mover · <b>J</b> topspin · <b>K</b> slice · <b>L</b> balão · segure para carregar · <b>↓</b> + golpe = curtinha</div>
+  <select id="lvl" aria-label="Dificuldade"><option value="0">Fácil (golpe automático)</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select>
+</header>
+<main class="stage" id="stage">
+  <div id="load">Montando a quadra…</div>
+  <canvas id="gl"></canvas>
+  <div class="score" aria-live="polite">
+    <span class="sv" id="s0"></span><span>Tuca e Lia</span><span class="g" id="g0">0</span><span class="p" id="p0">0</span>
+    <span class="sv" id="s1"></span><span>Bruno e Mei</span><span class="g" id="g1">0</span><span class="p" id="p1">0</span>
+  </div>
+  <div id="msg"><div class="big"></div><div class="small"></div></div>
+  <div id="tip"></div>
+  <div class="pad">
+    <div class="dpad"><button data-k="u" aria-label="Cima">▲</button><button data-k="l" aria-label="Esquerda">◀</button><button data-k="r" aria-label="Direita">▶</button><button data-k="d" aria-label="Baixo">▼</button></div>
+    <div class="btns"><button class="b" data-k="b" aria-label="Slice">B</button><button class="a" data-k="a" aria-label="Topspin">A</button><button class="l" data-k="lob">Balão</button></div>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, rnd=(a,b)=>a+Math.random()*(b-a), side=t=>t===0?1:-1;
+const G=9.8,CW=5.485,CL=11.885,SW=4.115,SB=6.4,NETH=0.914,DT=1/60;
+// Shot types: bounce restitution, speed kept after bounce, trail colour, flight speed
+const KIND={top:{e:.68,f:.92,c:0xff8a3d,v:18},sl:{e:.4,f:.72,c:0x5ab8ff,v:15},lob:{e:.6,f:.85,c:0xffffff,v:10},srv:{e:.62,f:.88,c:0xffd23f,v:21},sm:{e:.72,f:.95,c:0xff3df0,v:27}};
+const LVL=[{err:.16,spd:.85,auto:true},{err:.1,spd:1,auto:false},{err:.05,spd:1.12,auto:false}];
+let lvl=1;try{lvl=+(localStorage.getItem('rally-lvl')??1)}catch(e){}
+$('#lvl').value=String(lvl);
+$('#lvl').addEventListener('change',e=>{lvl=+e.target.value;try{localStorage.setItem('rally-lvl',lvl)}catch(_){}e.target.blur()});
+
+if(!window.THREE){$('#load').textContent='Não consegui carregar o three.js. Confira a conexão e recarregue.';}
+else{
+const T3=THREE, cv=$('#gl'), stage=$('#stage');
+const R=new T3.WebGLRenderer({canvas:cv,antialias:false});R.setPixelRatio(1);
+const scene=new T3.Scene();scene.background=new T3.Color('#155f75');
+const cam=new T3.PerspectiveCamera(42,1,.5,200);
+scene.add(new T3.HemisphereLight(0xffffff,0x3a7f90,.9));
+const sun=new T3.DirectionalLight(0xffffff,.7);sun.position.set(-6,14,8);scene.add(sun);
+const pos=(m,x,y,z=0)=>m.position.set(x,z,y); // game (x, depth y, height z) -> three
+const flat=(w,d,color,h,x=0,y=0,mat)=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,d),mat||new T3.MeshBasicMaterial({color}));m.rotation.x=-Math.PI/2;pos(m,x,y,h);scene.add(m);return m};
+const tex=(w,h,fn)=>{const d=new Uint8Array(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const c=fn(x,y);if(!c)continue;const i=((h-1-y)*w+x)*4;d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=c[3]??255}const t=new T3.DataTexture(d,w,h,T3.RGBAFormat);t.magFilter=t.minFilter=T3.NearestFilter;t.needsUpdate=true;return t};
+const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255]};
+
+// ---------- Court ----------
+flat(80,90,'#1a86a6',-.04);
+flat(19,34,'#35aed0',-.02);
+flat(CW*2,CL*2,'#4cc6e2',0);
+const lineM=new T3.MeshBasicMaterial({color:'#f4fbff'});
+const L=(x0,y0,x1,y1)=>x0===x1?flat(.1,Math.abs(y1-y0)+.1,0,.012,x0,(y0+y1)/2,lineM):flat(Math.abs(x1-x0)+.1,.1,0,.012,(x0+x1)/2,y0,lineM);
+[-CL,CL].forEach(y=>{L(-CW,y,CW,y);L(0,y,0,y-Math.sign(y)*.35)});
+[-CW,CW,-SW,SW].forEach(x=>L(x,-CL,x,CL));
+[-SB,SB].forEach(y=>L(-SW,y,SW,y));L(0,-SB,0,SB);
+const FONT={R:['110','101','110','101','101'],A:['010','101','111','101','101'],L:['100','100','100','100','111'],Y:['101','101','010','010','010']};
+const word='RALLY',logo=tex(19,5,(x,y)=>{const ch=word[Math.floor(x/4)],c=x%4;return c<3&&FONT[ch][y][c]==='1'?[255,255,255]:null});
+const logoM=new T3.MeshBasicMaterial({map:logo,transparent:true,opacity:.38,depthWrite:false});
+flat(5.7,1.5,0,.015,0,9.1,logoM);flat(5.7,1.5,0,.015,0,-9.1,logoM).rotateZ(Math.PI);
+// walls and boards around the court
+const wallM=new T3.MeshLambertMaterial({color:'#0f4f63'}),boardM=new T3.MeshLambertMaterial({color:'#ff5d4f'});
+[[0,-16.5,22,1.2],[0,16.5,22,.6]].forEach(([x,y,w,h])=>{const m=new T3.Mesh(new T3.BoxGeometry(w,h,.4),wallM);pos(m,x,y,h/2);scene.add(m);const b=new T3.Mesh(new T3.BoxGeometry(w*.7,h*.35,.42),boardM);pos(b,x,y,h*.6);scene.add(b)});
+[-9.5,9.5].forEach(x=>{const m=new T3.Mesh(new T3.BoxGeometry(.4,.8,33),wallM);pos(m,x,0,.4);scene.add(m)});
+// umpire chair
+const chair=new T3.Mesh(new T3.BoxGeometry(.7,2.2,.7),new T3.MeshLambertMaterial({color:'#f2f6f7'}));pos(chair,7.4,0,1.1);scene.add(chair);
+// net
+const netT=tex(2,2,(x,y)=>x===y?[18,32,42]:null);netT.wrapS=netT.wrapT=T3.RepeatWrapping;netT.repeat.set(110,9);
+const net=new T3.Mesh(new T3.PlaneGeometry(12,NETH),new T3.MeshBasicMaterial({map:netT,alphaTest:.5,side:T3.DoubleSide}));pos(net,0,0,NETH/2);scene.add(net);
+const tape=new T3.Mesh(new T3.BoxGeometry(12,.08,.05),new T3.MeshBasicMaterial({color:'#ffffff'}));pos(tape,0,0,NETH);scene.add(tape);
+[-6.05,6.05].forEach(x=>{const p=new T3.Mesh(new T3.CylinderGeometry(.06,.06,1.07,8),new T3.MeshLambertMaterial({color:'#13202a'}));pos(p,x,0,.535);scene.add(p)});
+
+// ---------- Pixel-art characters (16x16, generated as textures) ----------
+const PAL={O:'#13202a',W:'#f4f4f4',R:'#ff5d4f',r:'#ffe2da',h:'#6b3f22',w:'#ffffff'};
+const HEADF=['...OOOO...','..OHHHHO..','.OHHHHHHO.','.OHSSSSHO.','.OSOSSOSO.','.OSSSSSSO.','..OSSSSO..'];
+const HEADB=['...OOOO...','..OHHHHO..','.OHHHHHHO.','.OHHHHHHO.','.OHHHHHHO.','.OSHHHHSO.','..OSSSSO..'];
+const BODY=['.OTTTTTTO.','OSTTTTTTSO','OSTTTTTTSO','.OPPPPPPO.','.OPPOOPPO.'];
+const LEGS=[['..SO..OS..','.OWW..WWO.'],['...SOOS...','..OWWWWO..']];
+function sprite(c,front,frame){
+  const g=Array.from({length:16},()=>Array(16).fill('.'));
+  [...(front?HEADF:HEADB),...BODY,...LEGS[frame===1?1:0]].forEach((r,i)=>{for(let j=0;j<10;j++)if(r[j]!=='.')g[i+2][j+3]=r[j]});
+  const put=(x,y,s)=>{for(let k=0;k<s.length;k++)if(s[k]!=='.')g[y][x+k]=s[k]};
+  if(frame===2){put(1,7,'.www');put(0,8,'w');put(0,9,'.RR.');put(0,10,'RrrRh');put(0,11,'.RR.')}
+  else{put(13,3,'.R.');put(13,4,'RrR');put(13,5,'RrR');put(13,6,'.R.');put(14,7,'h');put(14,8,'h');put(13,9,'h')}
+  return tex(16,16,(x,y)=>g[y][x]==='.'?null:rgb(c[g[y][x]]||PAL[g[y][x]]));
+}
+const P=[
+  {n:'Tuca',team:0,back:true,human:true,spd:5.4,c:{H:'#ffcf3a',S:'#e8b48a',T:'#8a5cf0',P:'#2b3270'}},
+  {n:'Lia',team:0,back:false,spd:4.7,c:{H:'#36c46e',S:'#b9784f',T:'#ffffff',P:'#1f8a4c'}},
+  {n:'Bruno',team:1,back:true,spd:4.6,c:{H:'#3a2216',S:'#8d5a3b',T:'#ff8a1e',P:'#5a3218'}},
+  {n:'Mei',team:1,back:false,spd:4.7,c:{H:'#ff7bb0',S:'#f7d6b5',T:'#1f4fb8',P:'#f4f4f4'}}
+].map(p=>({...p,x:0,y:0,gx:0,gy:0,chase:false,sw:0,walk:0,mv:false,prep:null,pt:0,rel:-1}));
+const shadowM=new T3.MeshBasicMaterial({color:'#063443',transparent:true,opacity:.4,depthWrite:false});
+P.forEach(p=>{
+  p.tx=[0,1,2].map(f=>sprite(p.c,p.team===1,f));
+  p.spr=new T3.Sprite(new T3.SpriteMaterial({map:p.tx[0],alphaTest:.5}));
+  p.spr.center.set(.5,.06);p.spr.scale.set(2.1,2.1,1);scene.add(p.spr);
+  p.sh=flat(1.1,.55,0,.02,0,0,shadowM);
+  p.sh.geometry=new T3.CircleGeometry(.5,16);p.sh.scale.set(1,.55,1);
+});
+const arrow=new T3.Sprite(new T3.SpriteMaterial({map:tex(5,3,(x,y)=>Math.abs(x-2)<=2-y?rgb("#ffffff"):null),alphaTest:.5}));arrow.scale.set(.75,.45,1);scene.add(arrow);
+
+// ---------- Ball, trail, markers ----------
+const ballM=new T3.Mesh(new T3.SphereGeometry(.2,10,8),new T3.MeshLambertMaterial({color:'#e9ff4a',emissive:'#3a4a00'}));scene.add(ballM);
+const ballSh=new T3.Mesh(new T3.CircleGeometry(.2,12),shadowM);ballSh.rotation.x=-Math.PI/2;scene.add(ballSh);
+const trail=Array.from({length:7},(_,i)=>{const m=new T3.Mesh(new T3.SphereGeometry(.17-i*.018,6,5),new T3.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55-i*.07,depthWrite:false}));m.visible=false;scene.add(m);return m});
+const hist=[];
+const ring=(r0,r1,color)=>{const m=new T3.Mesh(new T3.RingGeometry(r0,r1,20),new T3.MeshBasicMaterial({color,transparent:true,opacity:.8,depthWrite:false}));m.rotation.x=-Math.PI/2;m.visible=false;scene.add(m);return m};
+const landMk=ring(.22,.32,'#ffffff'),smashMk=ring(.55,.75,'#ffd23f');
+
+// ---------- Game state ----------
+const ball={x:0,y:0,z:1,vx:0,vy:0,vz:0,bn:0,last:0,kind:'top',serving:false,box:-1,netted:false,land:null};
+const S={pts:[0,0],games:[0,0],srv:0,faults:0,st:'wait',t:1,srvP:null,idle:0,win:-1,msgT:0,rally:0,best:0};
+const held={u:0,d:0,l:0,r:0};
+const inp=()=>{let x=held.r-held.l,y=held.d-held.u;const m=Math.hypot(x,y)||1;return{x:x/m,y:y/m}};
+
+let ac=null;
+const audioInit=()=>{if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}};
+function blip(f,d=.06,v=.05){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+const msgEl=$('#msg');
+function say(big,small='',dur=1.4){msgEl.querySelector('.big').textContent=big;msgEl.querySelector('.small').textContent=small;msgEl.classList.add('on');S.msgT=dur}
+const tip=t=>{$('#tip').textContent=t};
+function lab(t){const a=S.pts[t],b=S.pts[1-t];if(a>=3&&b>=3)return a===b?'Iguais':a>b?'Vant.':'';return['0','15','30','40'][Math.min(a,3)]}
+function renderScore(){for(const t of[0,1]){$('#g'+t).textContent=S.games[t];$('#p'+t).textContent=lab(t);$('#s'+t).classList.toggle('on',S.srv===t)}}
+
+function stepBall(b,dt,real){
+  const py=b.y;b.vz-=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;let ev=0;
+  if(real&&(py>0)!==(b.y>0)&&b.z<NETH&&Math.abs(b.x)<6){b.y=py>0?.05:-.05;b.vy*=-.12;b.vx*=.3;b.netted=true;ev=2;blip(110,.12)}
+  if(b.z<0&&b.vz<0){const k=KIND[b.kind];b.z=0;b.vz=-b.vz*k.e;if(b.vz<.6)b.vz=0;b.vx*=k.f;b.vy*=k.f;b.bn++;ev=1}
+  return ev;
+}
+function sim(b){const c={...b},out=[];for(let i=1;i<240;i++){stepBall(c,DT,false);out.push({x:c.x,y:c.y,z:c.z,t:i*DT,bn:c.bn});if(c.bn>=2)break}return out}
+function plan(){
+  const b=ball,r=1-b.last,sm=sim(b);
+  b.land=null;for(const s of sm)if(s.bn===1){b.land={x:s.x,y:s.y};break}
+  const ok=s=>Math.sign(s.y)===side(r)&&s.bn<2&&(!b.serving||s.bn>=1)&&s.z<2.1;
+  const est=p=>{let last=null;for(const s of sm){if(!ok(s))continue;if(Math.hypot(s.x-p.x,s.y-p.y)/(p.spd*(p.human?1:LVL[lvl].spd))<=s.t)return{s,t:s.t};last=s}return last?{s:last,t:99}:null};
+  P.forEach(p=>p.chase=false);
+  let pick=null,bt=1e9;
+  for(const p of P)if(p.team===r&&!p.human){const e=est(p);if(e&&e.t<bt){bt=e.t;pick={p,s:e.s}}}
+  const hu=P.find(p=>p.team===r&&p.human);
+  if(hu){const e=est(hu);if(e&&e.t<=bt+.15)pick=null}
+  if(pick){pick.p.chase=true;pick.p.gx=pick.s.x;pick.p.gy=pick.s.y+side(r)*.25}
+}
+function shoot(team,tx,ty,kind,power=0){
+  const b=ball,d=Math.hypot(tx-b.x,ty-b.y),minN=kind==='sl'?1:1.15;
+  let T=Math.max(kind==='lob'?1.6:.42,d/(KIND[kind].v*(1+.3*power)));
+  for(let k=0;k<16;k++){const vx=(tx-b.x)/T,vy=(ty-b.y)/T,vz=(-b.z+.5*G*T*T)/T,tn=-b.y/vy;let ok=true;
+    if(tn>0&&tn<T)ok=b.z+vz*tn-.5*G*tn*tn>minN;
+    if(ok||k===15){b.vx=vx;b.vy=vy;b.vz=vz;break}T+=.06}
+  b.last=team;b.bn=0;b.netted=false;b.kind=kind;b.pow=power;if(kind!=='srv')b.serving=false;
+  S.idle=0;S.rally++;blip(kind==='sm'?880:kind==='sl'?520:660,.05+power*.06);plan();
+}
+function canHit(p){
+  const b=ball;if(S.st!=='play'||b.last===p.team||b.bn>=2||(b.serving&&b.bn<1))return false;
+  if(Math.sign(b.y)!==side(p.team))return false;
+  return Math.hypot(b.x-p.x,b.y-p.y)<(p.human?1.55:1.25)&&b.z<(p.human?2.7:2.4);
+}
+function humanShot(p,key,power){
+  const b=ball,o=-1,v=inp();
+  let kind=key==='a'?'top':key==='b'?'sl':'lob';
+  if(b.z>1.75&&kind!=='lob')kind='sm';
+  let tx=v.x<-.3?-3.9:v.x>.3?3.9:clamp(-b.x*.5+rnd(-1.2,1.2),-3.2,3.2);
+  let ty=kind==='lob'?o*rnd(9.8,10.8):v.y<-.3?o*rnd(9.6,10.5):v.y>.3?o*(kind==='sl'?rnd(2.6,3.6):rnd(4.6,5.8)):o*rnd(7.8,9.6);
+  shoot(0,tx+rnd(-.35,.35),ty,kind,power);p.sw=.25;
+}
+function aiShot(p){
+  const b=ball,o=-side(p.team),opp=P.filter(q=>q.team!==p.team),front=Math.abs(p.y)<5.5;
+  let tx=0,bs=-1;for(let k=0;k<4;k++){const x=rnd(-4.2,4.2),sc=Math.min(...opp.map(q=>Math.abs(q.x-x)));if(sc>bs){bs=sc;tx=x}}
+  const r=Math.random();let kind=b.z>1.9?'sm':r<.55?'top':r<.85||front?'sl':'lob';
+  let ty=kind==='lob'?o*rnd(9.5,10.8):front?o*rnd(5,9.5):o*rnd(7.5,10.6);
+  if(kind==='sl'&&Math.random()<.2)ty=o*rnd(2.6,3.8);
+  const err=p.team===0?.05:LVL[lvl].err;
+  if(Math.random()<err){if(Math.random()<.5)tx=Math.sign(tx||1)*rnd(5.8,6.8);else ty=o*rnd(12.3,13.4)}
+  shoot(p.team,tx,ty,kind,Math.random()<.2?rnd(.3,1):0);p.sw=.25;
+}
+function put(p,x,y){p.x=x;p.y=y;p.gx=x;p.gy=y}
+function setupServe(){
+  const t=S.srv,ss=side(t),even=(S.pts[0]+S.pts[1])%2===0;
+  const sp=P.find(p=>p.team===t&&p.back),sx=(even?ss:-ss)*1.5;S.box=-Math.sign(sx);
+  put(sp,sx,ss*12.4);put(P.find(p=>p.team!==t&&p.back),S.box*3.1,-ss*11.4);
+  put(P.find(p=>p.team===t&&!p.back),S.box*2.6,ss*3.4);put(P.find(p=>p.team!==t&&!p.back),-S.box*2.6,-ss*3.6);
+  S.srvP=sp;Object.assign(ball,{vx:0,vy:0,vz:0,bn:0,last:t,land:null,serving:false,kind:'srv',pow:0});
+  S.st='wait';S.t=1;S.rally=0;P.forEach(p=>{p.chase=false;p.sw=0;p.prep=null});hist.length=0;
+  tip(t===0?(S.faults?'2º saque · A ou B':'Sua vez: A ou B para sacar'):'');renderScore();
+}
+function serve(kind){
+  const s=S.srvP,ss=side(s.team),v=inp();
+  Object.assign(ball,{x:s.x+.3*ss,y:s.y,z:2.5,serving:true,box:S.box});
+  let tx=s.human?S.box*clamp(2.1+v.x*S.box*1.5,.5,3.7):S.box*rnd(.8,3.6),ty=-ss*rnd(4.4,5.9);
+  if(!s.human&&Math.random()<(S.faults?.03:.12))ty=-ss*rnd(6.8,7.6);
+  s.sw=.3;S.st='play';tip('');shoot(s.team,tx,ty,kind);
+}
+function endPoint(w,why){
+  S.st='dead';S.t=1.6;S.faults=0;S.best=Math.max(S.best,S.rally);const l=1-w;S.pts[w]++;
+  let small=w===0?'Ponto de Tuca e Lia':'Ponto de Bruno e Mei';
+  if(S.pts[w]>=4&&S.pts[w]-S.pts[l]>=2){S.games[w]++;S.pts=[0,0];S.srv=1-S.srv;small=w===0?'Game de Tuca e Lia!':'Game de Bruno e Mei';
+    if(S.games[w]>=4){S.st='over';S.win=w;renderScore();say(w===0?'Vitória!':'Derrota',`${S.games[0]} a ${S.games[1]} · maior rally: ${S.best} golpes`,1e9);tip('A ou Enter para jogar de novo');return}}
+  blip(w===0?990:220,.18,.06);say(why,small);renderScore();
+}
+function fault(){S.faults++;if(S.faults>=2){endPoint(1-S.srv,'Dupla falta');return}S.st='dead';S.t=1.1;S.next='fault';say('Falta!','Segundo saque')}
+function reset(){Object.assign(S,{pts:[0,0],games:[0,0],srv:0,faults:0,win:-1,best:0});msgEl.classList.remove('on');setupServe()}
+
+function moveAll(dt){
+  const b=ball,v=inp();
+  for(const p of P){
+    let tx,ty,sp=p.spd*dt;
+    if(p.human){if(S.st==='wait')continue;const slow=p.prep&&p.pt>.35&&p.rel<0?.55:1;tx=p.x+v.x*sp*slow;ty=p.y+v.y*sp*slow;p.mv=v.x||v.y}
+    else{
+      if(S.st==='wait')continue;sp*=LVL[lvl].spd*(p.team===0?1:1);
+      if(p.chase&&S.st==='play'){tx=p.gx;ty=p.gy}
+      else{const s=side(p.team);sp*=.7;if(p.back){tx=clamp(b.x*.5,-3,3);ty=s*10.4}else{tx=clamp(b.x*.55+(p.team?-.6:.6),-3.4,3.4);ty=s*3.6}}
+    }
+    const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
+    if(d>.04){const k=Math.min(1,sp/d);p.x+=dx*k;p.y+=dy*k;p.walk+=Math.min(d,sp);p.mv=true}else if(!p.human)p.mv=false;
+    p.x=clamp(p.x,-7,7);p.y=p.team===0?clamp(p.y,.7,13.4):clamp(p.y,-13.4,-.7);
+  }
+}
+function update(dt){
+  const b=ball,h=P[0];
+  P.forEach(p=>p.sw=Math.max(0,p.sw-dt));
+  if(h.prep){h.pt+=dt;if(h.rel>=0){h.rel+=dt;if(h.rel>.3)h.prep=null}}
+  if(S.msgT>0&&S.msgT<1e8){S.msgT-=dt;if(S.msgT<=0)msgEl.classList.remove('on')}
+  if(S.st==='over')return;
+  if(S.st==='wait'){S.t-=dt;Object.assign(b,{x:S.srvP.x+.3*side(S.srv),y:S.srvP.y,z:.95+.12*Math.sin(performance.now()/180)});if(S.srv===1&&S.t<=0)serve(Math.random()<.6?'srv':'sl');return}
+  moveAll(dt);
+  if(S.st==='dead'){S.t-=dt;stepBall(b,dt,false);if(S.t<=0){S.next=null;setupServe()}return}
+  const ev=stepBall(b,dt,true);
+  if(ev===1){
+    const onOpp=Math.sign(b.y)===-side(b.last);
+    if(b.bn===1){
+      if(b.serving){if(!(onOpp&&Math.abs(b.y)<=SB&&Math.abs(b.x)<=SW&&Math.sign(b.x)===b.box))return fault()}
+      else if(!onOpp)return endPoint(1-b.last,'Rede!');
+      else if(Math.abs(b.x)>CW||Math.abs(b.y)>CL)return endPoint(1-b.last,'Fora!');
+      blip(300,.03,.03);
+    }else if(b.bn===2)return endPoint(b.last,S.rally>6?'Que rally!':'Ponto!');
+  }
+  if((S.idle+=dt)>9)return endPoint(1-b.last,'Ponto!');
+  for(const p of P){
+    if(!canHit(p))continue;
+    if(p.human){if(h.prep){humanShot(p,h.prep,clamp((h.pt-.35)/.6,0,1));h.prep=null}else if(LVL[lvl].auto){humanShot(p,'a',0)}else continue}
+    else aiShot(p);
+    break;
+  }
+}
+
+// ---------- Rendering ----------
+function draw(){
+  const b=ball,now=performance.now();
+  for(const p of P){
+    const f=p.sw>0?2:p.mv?(Math.floor(p.walk*2.4)%2):0;p.spr.material.map=p.tx[f];
+    const charging=p.human&&p.prep&&p.pt>.35&&p.rel<0;
+    p.spr.material.color.set(charging&&Math.floor(now/70)%2?'#fff27a':'#ffffff');
+    pos(p.spr,p.x,p.y,0);pos(p.sh,p.x,p.y,.02);
+  }
+  pos(arrow,P[0].x,P[0].y,2.75+.08*Math.sin(now/200));
+  pos(ballM,b.x,b.y,b.z+.2);pos(ballSh,b.x,b.y,.025);
+  const live=S.st==='play'||S.st==='dead';
+  hist.unshift([b.x,b.y,b.z+.2]);hist.length=Math.min(hist.length,14);
+  const fast=live&&(b.kind==='sm'||b.pow>.2||b.kind==='top'||b.kind==='sl')&&b.bn===0;
+  trail.forEach((m,i)=>{const hpt=hist[i*2+2];m.visible=!!(fast&&hpt);if(m.visible){pos(m,hpt[0],hpt[1],hpt[2]);m.material.color.setHex(KIND[b.kind].c)}});
+  const showLand=S.st==='play'&&b.land&&b.last===1&&b.bn===0;
+  landMk.visible=!!showLand;if(showLand)pos(landMk,b.land.x,b.land.y,.03);
+  const sm=showLand&&b.kind==='lob';smashMk.visible=!!sm;if(sm){pos(smashMk,b.land.x,b.land.y,.035);smashMk.scale.setScalar(1+.12*Math.sin(now/90))}
+  R.render(scene,cam);
+}
+function fit(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  const ih=Math.round(clamp(h/2.6,200,320));R.setSize(Math.round(ih*w/h),ih,false);
+  cam.aspect=w/h;const k=Math.max(1,.8/cam.aspect);cam.position.set(0,24*k,23.5*k);cam.lookAt(0,0,2);cam.updateProjectionMatrix();
+}
+const fitObs=new ResizeObserver(fit);fitObs.observe(stage);
+
+// ---------- Input ----------
+const KEYS={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
+const HIT={KeyJ:'a',Space:'a',KeyZ:'a',Enter:'a',KeyK:'b',KeyX:'b',KeyL:'lob',KeyC:'lob'};
+function press(k){
+  audioInit();
+  if(S.st==='over'){reset();return}
+  if(S.st==='wait'&&S.srv===0){if(S.t<=.6)serve(k==='b'?'sl':'srv');return}
+  const h=P[0];h.prep=k;h.pt=0;h.rel=-1;
+}
+function release(k){const h=P[0];if(h.prep===k&&h.rel<0)h.rel=0}
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const m=KEYS[e.code],a=HIT[e.code];if(m||a)e.preventDefault();if(e.repeat)return;if(m)held[m]=1;if(a)press(a)});
+addEventListener('keyup',e=>{const m=KEYS[e.code],a=HIT[e.code];if(m)held[m]=0;if(a)release(a)});
+addEventListener('blur',()=>{for(const k in held)held[k]=0});
+document.querySelectorAll('.pad button').forEach(bt=>{
+  const k=bt.dataset.k,mv='udlr'.includes(k)&&k.length===1;
+  const dn=e=>{e.preventDefault();bt.setPointerCapture?.(e.pointerId);bt.classList.add('dn');if(mv)held[k]=1;else press(k)};
+  const up=()=>{bt.classList.remove('dn');if(mv)held[k]=0;else release(k)};
+  bt.addEventListener('pointerdown',dn);['pointerup','pointercancel','lostpointercapture'].forEach(t=>bt.addEventListener(t,up));
+  bt.addEventListener('contextmenu',e=>e.preventDefault());
+});
+
+// ---------- Loop ----------
+let last=performance.now(),acc=0;
+function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;while(acc>=DT){update(DT);acc-=DT}draw();requestAnimationFrame(frame)}
+function start(data){
+  if(data&&Array.isArray(data.pts)){S.pts=data.pts;S.games=data.games;S.srv=data.srv|0;S.best=data.best|0}
+  $('#load').remove();fit();setupServe();requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(()=>({pts:S.pts,games:S.games,srv:S.srv,best:S.best}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+}
+</script>
+</body>
+</html>
