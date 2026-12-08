@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ping Pong 3D</title>
+<meta name="claude:search" content="Jogo de ping pong (tênis de mesa) em 3D feito com Three.js. O jogador controla a raquete vermelha com o mouse, o toque ou as setas do teclado e disputa partidas até 11 pontos contra um adversário controlado pelo computador. Mesa azul iluminada num ginásio escuro, placar no topo e três níveis de dificuldade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: arena esportiva à noite, energia contida, foco total na mesa.
+   IDEA: um ginásio de tênis de mesa com placar eletrônico pendurado sobre a quadra.
+   PICTURE: a própria partida em 3D, mesa azul sob um holofote, ocupando a tela.
+   COLOUR and TYPE: carvão-violeta, vermelho da raquete, azul da mesa; Barlow Condensed nos números do placar.
+   LAYOUT: título discreto, placar, arena grande, controles numa faixa abaixo; empilha no celular. */
+:root{color-scheme:dark;--bg:#15121c;--panel:#1f1a29;--ink:#f3f0f7;--mute:#a79fb6;--red:#e2383f;--blue:#2f6fd6;--line:#2f2840}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px max(4vw,16px) 12px}
+h1{margin:0;font:800 clamp(26px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;text-wrap:balance}
+.board{display:flex;align-items:center;gap:14px;background:#0b0910;border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.side{display:flex;flex-direction:column;align-items:center;line-height:1}
+.side small{font-size:13px;color:var(--mute);margin-bottom:2px}
+.num{font:800 clamp(34px,5vw,48px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:1.4em;text-align:center}
+#ps{color:var(--red)}#as{color:#8fb4ff}
+.dash{font:600 28px "Barlow Condensed",sans-serif;color:var(--mute)}
+.fig{position:relative;height:min(72vh,680px);min-height:360px;margin:0 max(4vw,16px);border-radius:16px;overflow:hidden;background:#09070d;touch-action:none;cursor:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.msg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.msg div{background:rgba(11,9,16,.82);border:1px solid var(--line);border-radius:14px;padding:18px 26px;text-align:center;max-width:min(92%,440px)}
+.msg b{display:block;font:800 32px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.msg span{color:var(--mute)}
+.msg.hide{display:none}
+.hud{position:absolute;left:14px;bottom:10px;font-size:14px;color:var(--mute);pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px max(4vw,16px) 28px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+button{font:600 16px Barlow,sans-serif;color:var(--ink);background:none;border:0;border-radius:9px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--red)}
+#restart{background:var(--panel);border:1px solid var(--line)}
+.help{color:var(--mute);font-size:14px;flex:1 1 260px}
+@media(max-width:600px){header{flex-direction:column;align-items:flex-start}.fig{height:62vh;margin:0 10px}.bar{padding-inline:10px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ping Pong 3D</h1>
+  <div class="board" aria-live="polite">
+    <div class="side"><small>Você</small><span class="num" id="ps">0</span></div>
+    <span class="dash">–</span>
+    <div class="side"><small>CPU</small><span class="num" id="as">0</span></div>
+  </div>
+</header>
+<div class="fig" id="fig">
+  <div class="msg" id="msg"><div><b id="mt">Ping Pong 3D</b><span id="ms">Clique ou toque para começar. Mova o mouse (ou o dedo) para controlar a raquete vermelha.</span></div></div>
+  <div class="hud" id="hud">Rali 0 · Recorde 0</div>
+</div>
+<div class="bar">
+  <div class="seg" role="group" aria-label="Dificuldade">
+    <button data-d="0" aria-pressed="false">Fácil</button>
+    <button data-d="1" aria-pressed="true">Normal</button>
+    <button data-d="2" aria-pressed="false">Difícil</button>
+  </div>
+  <button id="restart">Nova partida</button>
+  <p class="help">Mouse, toque ou ←/→ (A/D) movem a raquete · clique ou Espaço para sacar · P pausa. Acertar com a borda da raquete manda a bola mais aberta — e pode mandá-la para fora.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const fig = $('fig');
+if (!window.THREE) { $('mt').textContent = 'Não foi possível carregar o Three.js'; $('ms').textContent = 'Verifique a conexão e recarregue a página.'; }
+else {
+// ---------- constantes (metros, aprox. medidas oficiais) ----------
+const TOP = 0.76, HW = 0.7625, HL = 1.37, NET = 0.1525, R = 0.03, G = -6.2;
+const PZ = 1.5, AZ = -1.5, PADW = 0.15;
+const LEVELS = [
+  { speed: 1.1, err: 0.13, out: 0.14, pace: 3.0 },
+  { speed: 1.8, err: 0.07, out: 0.07, pace: 3.5 },
+  { speed: 2.7, err: 0.03, out: 0.03, pace: 4.1 }
+];
+let level = 1;
+try { const v = localStorage.getItem('pp3d-level'); if (v !== null && +v >= 0 && +v <= 2) level = +v; } catch (e) {}
+
+// ---------- cena ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+fig.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d0a12);
+scene.fog = new THREE.Fog(0x0d0a12, 5, 11);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 40);
+
+scene.add(new THREE.HemisphereLight(0x9c8cc8, 0x1a1020, 0.55));
+const spot = new THREE.SpotLight(0xffffff, 1.3, 12, 0.75, 0.45);
+spot.position.set(0.6, 4.2, 0.8); spot.target.position.set(0, TOP, 0);
+spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0005;
+scene.add(spot, spot.target);
+
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.6 }, o));
+const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; scene.add(b); return b; };
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), mat(0x241a2e, { roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+// área da quadra
+const court = new THREE.Mesh(new THREE.PlaneGeometry(5, 8), mat(0x3a1d2c, { roughness: 0.95 }));
+court.rotation.x = -Math.PI / 2; court.position.y = 0.002; court.receiveShadow = true; scene.add(court);
+
+const white = mat(0xffffff, { roughness: 0.4 });
+box(HW * 2, 0.03, HL * 2, mat(0x1f4fa8, { roughness: 0.45 }), 0, TOP - 0.015, 0);
+box(HW * 2, 0.002, 0.02, white, 0, TOP + 0.001, HL - 0.01);
+box(HW * 2, 0.002, 0.02, white, 0, TOP + 0.001, -HL + 0.01);
+box(0.02, 0.002, HL * 2, white, HW - 0.01, TOP + 0.001, 0);
+box(0.02, 0.002, HL * 2, white, -HW + 0.01, TOP + 0.001, 0);
+box(0.003, 0.002, HL * 2, white, 0, TOP + 0.001, 0);
+const legM = mat(0x2b2b33, { metalness: 0.4 });
+[[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => box(0.05, TOP - 0.03, 0.05, legM, sx * (HW - 0.12), (TOP - 0.03) / 2, sz * (HL - 0.2)));
+// rede
+const net = new THREE.Mesh(new THREE.PlaneGeometry(HW * 2 + 0.3, NET), new THREE.MeshStandardMaterial({ color: 0x111111, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+net.position.set(0, TOP + NET / 2, 0); scene.add(net);
+box(HW * 2 + 0.3, 0.015, 0.006, white, 0, TOP + NET, 0);
+box(0.02, NET + 0.02, 0.04, legM, HW + 0.15, TOP + NET / 2, 0);
+box(0.02, NET + 0.02, 0.04, legM, -HW - 0.15, TOP + NET / 2, 0);
+
+// raquetes
+function paddle(face, see) {
+  const g = new THREE.Group();
+  const blade = new THREE.Mesh(new THREE.CylinderGeometry(PADW / 2 + 0.01, PADW / 2 + 0.01, 0.018, 40), mat(face, see ? { roughness: 0.75, transparent: true, opacity: 0.6 } : { roughness: 0.75 }));
+  blade.rotation.x = Math.PI / 2; blade.scale.set(1, 1, 1.1); blade.castShadow = true;
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.1, 0.025), mat(0xc79a5e));
+  handle.position.y = -0.12; handle.castShadow = true;
+  g.add(blade, handle); scene.add(g); return g;
+}
+const pPad = paddle(0xe2383f, true), aPad = paddle(0x1b1b1f);
+pPad.position.set(0, TOP + 0.2, PZ); aPad.position.set(0, TOP + 0.2, AZ);
+
+const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(R, 24, 16), mat(0xfff7ea, { roughness: 0.35, emissive: 0x332a20 }));
+ballMesh.castShadow = true; scene.add(ballMesh);
+const trail = [];
+for (let i = 0; i < 7; i++) { const t = new THREE.Mesh(new THREE.SphereGeometry(R * (1 - i * 0.11), 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff1d6, transparent: true, opacity: 0.22 - i * 0.03 })); scene.add(t); trail.push(t); }
+const hist = [];
+
+// ---------- som ----------
+let ac = null;
+function tick(f, vol = 0.25) {
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.value = f; o.type = 'triangle';
+  g.gain.setValueAtTime(vol, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+  o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.09);
+}
+
+// ---------- estado ----------
+const ball = { x: 0, y: 1, z: 0, vx: 0, vy: 0, vz: 0 };
+let score = { p: 0, a: 0 }, state = 'intro', server = 'p', lastHit = null, bounces = { p: 0, a: 0 };
+let rally = 0, best = 0, aiAim = 0, aiOut = false, timer = 0, paused = false;
+let targetX = 0, keys = { l: false, r: false }, padVx = 0;
+try { best = +localStorage.getItem('pp3d-best') || 0; } catch (e) {}
+
+function show(title, sub) { $('mt').textContent = title; $('ms').textContent = sub; $('msg').classList.remove('hide'); }
+function hide() { $('msg').classList.add('hide'); }
+function hud() { $('hud').textContent = `Rali ${rally} · Recorde ${best}`; $('ps').textContent = score.p; $('as').textContent = score.a; }
+
+function pickServer() {
+  const t = score.p + score.a;
+  if (score.p >= 10 && score.a >= 10) return t % 2 === 0 ? 'p' : 'a';
+  return Math.floor(t / 2) % 2 === 0 ? 'p' : 'a';
+}
+function prepServe() {
+  server = pickServer(); state = 'serve'; lastHit = null; bounces = { p: 0, a: 0 }; rally = 0; hist.length = 0;
+  timer = server === 'a' ? 0.9 : 0; hud();
+  if (server === 'p') show('Seu saque', 'Clique, toque ou aperte Espaço para sacar.'); else hide();
+}
+function newMatch() { score = { p: 0, a: 0 }; prepServe(); }
+
+// trajetória que cai em (tx, tz) e passa por cima da rede
+function shoot(tx, tz, pace) {
+  let dist = Math.hypot(tx - ball.x, tz - ball.z), t = dist / pace;
+  for (let i = 0; i < 12; i++) {
+    const vy = (TOP + R - ball.y - 0.5 * G * t * t) / t, tn = (0 - ball.z) / ((tz - ball.z) / t);
+    const yn = ball.y + vy * tn + 0.5 * G * tn * tn;
+    if (yn > TOP + NET + R + 0.04) break;
+    t *= 1.08;
+  }
+  ball.vx = (tx - ball.x) / t; ball.vz = (tz - ball.z) / t;
+  ball.vy = (TOP + R - ball.y - 0.5 * G * t * t) / t;
+}
+function playerHit() {
+  const off = (ball.x - pPad.position.x) / (PADW / 2 + 0.03);
+  const tx = Math.max(-0.95, Math.min(0.95, ball.x * 0.25 + off * 0.62 + padVx * 0.12));
+  const tz = -(0.55 + Math.random() * 0.6);
+  shoot(tx, tz, Math.min(5.2, LEVELS[level].pace * 0.95 + rally * 0.06));
+  lastHit = 'p'; bounces = { p: 0, a: 0 }; tick(880, 0.3);
+}
+function aiHit() {
+  const L = LEVELS[level];
+  let tx = (Math.random() * 2 - 1) * 0.62;
+  if (Math.random() < L.out) tx = Math.sign(tx || 1) * (0.8 + Math.random() * 0.2);
+  shoot(tx, 0.5 + Math.random() * 0.65, Math.min(5.4, L.pace + rally * 0.05));
+  lastHit = 'a'; bounces = { p: 0, a: 0 }; tick(660, 0.3);
+}
+function point(winner, why) {
+  score[winner]++;
+  if (rally > best) { best = rally; try { localStorage.setItem('pp3d-best', best); } catch (e) {} }
+  hud(); state = 'point'; timer = 1.3;
+  const p = score.p, a = score.a;
+  if ((p >= 11 || a >= 11) && Math.abs(p - a) >= 2) {
+    state = 'over';
+    show(p > a ? 'Você venceu!' : 'A CPU venceu', `${p} a ${a}. Clique para jogar de novo.`);
+  } else show(winner === 'p' ? 'Ponto seu' : 'Ponto da CPU', why);
+}
+function serveNow() {
+  if (state !== 'serve') return;
+  hide(); state = 'play';
+  if (server === 'p') { ball.x = pPad.position.x; playerHit(); } else aiHit();
+}
+
+// ---------- entrada ----------
+function pointer(e) {
+  const r = fig.getBoundingClientRect();
+  const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+  targetX = Math.max(-1.1, Math.min(1.1, nx * (camera.aspect < 1 ? 1.0 : 1.35)));
+}
+fig.addEventListener('pointermove', pointer);
+fig.addEventListener('pointerdown', e => {
+  pointer(e);
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) {} }
+  if (state === 'intro' || state === 'over') newMatch();
+  else if (state === 'serve' && server === 'p') serveNow();
+});
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = true;
+  if (e.key === 'ArrowRight' || e.key === 'd') keys.r = true;
+  if (e.key === ' ') {
+    e.preventDefault();
+    if (state === 'intro' || state === 'over') newMatch(); else if (server === 'p') serveNow();
+  }
+  if (e.key === 'p' && (state === 'play' || state === 'serve')) { paused = !paused; paused ? show('Pausa', 'Aperte P para continuar.') : (state === 'play' ? hide() : prepServe()); }
+});
+addEventListener('keyup', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') keys.l = false;
+  if (e.key === 'ArrowRight' || e.key === 'd') keys.r = false;
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  level = +b.dataset.d;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  try { localStorage.setItem('pp3d-level', level); } catch (e) {}
+}));
+document.querySelector(`.seg button[data-d="${level}"]`).click();
+$('restart').addEventListener('click', () => { paused = false; newMatch(); });
+
+// ---------- física ----------
+function step(dt) {
+  // jogador
+  if (keys.l) targetX -= 2.4 * dt;
+  if (keys.r) targetX += 2.4 * dt;
+  targetX = Math.max(-1.1, Math.min(1.1, targetX));
+  const before = pPad.position.x;
+  pPad.position.x += (targetX - pPad.position.x) * Math.min(1, dt * 18);
+  padVx = (pPad.position.x - before) / dt;
+
+  // altura das raquetes acompanha a bola
+  const yAim = Math.max(TOP + 0.08, Math.min(TOP + 0.55, ball.y));
+  pPad.position.y += (yAim - pPad.position.y) * Math.min(1, dt * 10);
+  aPad.position.y += (yAim - aPad.position.y) * Math.min(1, dt * 8);
+  pPad.rotation.z = -padVx * 0.05;
+
+  // CPU
+  const L = LEVELS[level];
+  let goal = 0;
+  if (state === 'play' && ball.vz < 0) goal = ball.x + ball.vx * ((AZ - ball.z) / ball.vz) + aiAim;
+  else if (state === 'serve' && server === 'a') goal = 0.1;
+  goal = Math.max(-1.1, Math.min(1.1, goal));
+  const d = goal - aPad.position.x;
+  aPad.position.x += Math.sign(d) * Math.min(Math.abs(d), L.speed * dt);
+
+  if (state === 'serve') {
+    const pad = server === 'p' ? pPad : aPad;
+    ball.x = pad.position.x; ball.y = TOP + 0.28 + Math.sin(performance.now() / 260) * 0.04; ball.z = server === 'p' ? HL - 0.05 : -HL + 0.05;
+    if (server === 'a' && (timer -= dt) <= 0) serveNow();
+    return;
+  }
+  if (state === 'point' || state === 'over') {
+    if (state === 'point' && (timer -= dt) <= 0) prepServe();
+    if (ball.y > R) { ball.vy += G * dt; ball.x += ball.vx * dt; ball.y = Math.max(R, ball.y + ball.vy * dt); ball.z += ball.vz * dt; }
+    return;
+  }
+
+  const pz = ball.z;
+  ball.vy += G * dt;
+  ball.x += ball.vx * dt; ball.y += ball.vy * dt; ball.z += ball.vz * dt;
+
+  // rede
+  if (Math.sign(pz) !== Math.sign(ball.z) && ball.y - R < TOP + NET && Math.abs(ball.x) < HW + 0.15) {
+    ball.z = Math.sign(pz) * 0.02; ball.vz *= -0.2; ball.vx *= 0.5; tick(200, 0.2);
+  }
+  // quique na mesa
+  if (ball.vy < 0 && ball.y - R <= TOP && ball.y > TOP - 0.05 && Math.abs(ball.x) <= HW && Math.abs(ball.z) <= HL) {
+    ball.y = TOP + R; ball.vy = -ball.vy * 0.86; tick(520);
+    const side = ball.z > 0 ? 'p' : 'a';
+    if (side === lastHit) return point(side === 'p' ? 'a' : 'p', side === 'p' ? 'Sua bola não passou para o outro lado.' : 'A CPU errou: a bola ficou do lado dela.');
+    if (++bounces[side] === 2) return point(lastHit, side === 'p' ? 'A bola quicou duas vezes do seu lado.' : 'A CPU não alcançou a bola.');
+  }
+  // rebatidas
+  if (ball.vz > 0 && pz < PZ && ball.z >= PZ && bounces.p === 1 && Math.abs(ball.x - pPad.position.x) < PADW / 2 + 0.05) { ball.z = PZ; rally++; hud(); playerHit(); }
+  if (ball.vz < 0 && pz > AZ && ball.z <= AZ && bounces.a === 1 && Math.abs(ball.x - aPad.position.x) < PADW / 2 + 0.05) {
+    ball.z = AZ; rally++; hud(); aiHit();
+    aiAim = (Math.random() * 2 - 1) * L.err * 3;
+  }
+  // bola fora de jogo
+  if (ball.y < 0.4 || Math.abs(ball.z) > 2.6 || Math.abs(ball.x) > 2.2) {
+    const recv = lastHit === 'p' ? 'a' : 'p';
+    if (bounces[recv] >= 1) point(lastHit, recv === 'p' ? 'Você não alcançou a bola.' : 'A CPU não alcançou a bola.');
+    else point(recv, lastHit === 'p' ? 'Sua bola saiu da mesa.' : 'A bola da CPU saiu da mesa.');
+  }
+}
+
+// ---------- render ----------
+function resize() {
+  const w = fig.clientWidth, h = fig.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  if (camera.aspect < 1) { camera.position.set(0, 2.1, 2.9); camera.fov = 66; }
+  else { camera.position.set(0, 1.75, 2.75); camera.fov = 50; }
+  camera.lookAt(0, TOP - 0.05, -0.35); camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(fig); resize();
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.033, (now - last) / 1000); last = now;
+  if (!paused) { const n = 3; for (let i = 0; i < n; i++) step(dt / n); }
+  ballMesh.position.set(ball.x, ball.y, ball.z);
+  hist.unshift([ball.x, ball.y, ball.z]); hist.length = Math.min(hist.length, trail.length * 2);
+  trail.forEach((t, i) => { const h = hist[(i + 1) * 2]; t.visible = state === 'play' && !!h; if (h) t.position.set(h[0], h[1], h[2]); });
+  aPad.rotation.y = Math.PI;
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+hud();
+ball.y = TOP + 0.3;
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
