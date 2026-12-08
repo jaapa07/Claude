@@ -1,0 +1,25 @@
+// Gera tabelas Markdown a partir dos dados do jogo (node tools/gen-tables.js)
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const ctx = { console, Math, JSON, Object, Array, Date };
+vm.createContext(ctx);
+for (const f of ['01-util.js', '02-data.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8').replace(/^const /gm, 'var ').replace(/^function /gm, 'function '), ctx);
+const { MONSTERS, MAPS, MAP_ORDER, ITEMS, CLASSES, SKILLS, ELEM, RACES, SIZES, WEAPON_NAMES, SHOP_ITEMS, expNeed, jobNeed } = ctx;
+const out = [];
+const T = (head, rows) => { out.push('| ' + head.join(' | ') + ' |', '|' + head.map(() => '---').join('|') + '|', ...rows.map((r) => '| ' + r.join(' | ') + ' |'), ''); };
+out.push('### Mapas', '');
+T(['#', 'Mapa', 'Nível', 'Monstros', 'Chefe', 'Clima/partículas'], MAP_ORDER.map((id, i) => { const m = MAPS[id]; return [i, m.n, m.lv, m.spawns.map(([s, n]) => `${MONSTERS[s].n} ×${n}`).join(', ') || '—', m.boss ? `${MONSTERS[m.boss].n} (Nv. ${MONSTERS[m.boss].lv})` : '—', m.particles || '—']; }));
+out.push('### Bestiário', '');
+T(['Monstro', 'Nv.', 'HP', 'ATQ', 'DEF', 'Elemento', 'Raça', 'Tam.', 'Agressivo', 'EXP / Classe', 'Essência'], Object.values(MONSTERS).map((m) => [m.boss ? `**${m.n}** (chefe)` : m.n, m.lv, m.hp, `${m.atk[0]}–${m.atk[1]}`, m.def, ELEM[m.elem].n, RACES[m.race], SIZES[m.size], m.aggro ? 'sim' : 'não', `${m.exp} / ${m.jexp}`, m.ess.d]));
+out.push('### Classes', '');
+T(['Classe', 'HP/nível', 'SP/nível', 'Armas', 'Habilidades'], Object.entries(CLASSES).map(([id, c]) => [c.n, c.hp, c.sp, c.weapons.map((w) => WEAPON_NAMES[w]).join(', '), c.skills.map((s) => SKILLS[s].n).join(', ')]));
+out.push('### Habilidades', '');
+T(['Habilidade', 'Classe', 'Tipo', 'Nív. máx.', 'Elemento', 'Efeito (nível máx.)'], Object.entries(SKILLS).map(([id, s]) => [s.n, Object.values(CLASSES).find((c) => c.skills.includes(id)).n, s.type, s.max, s.elem ? ELEM[s.elem].n : '—', s.desc(s.max).replace(/\|/g, '/')]));
+out.push('### Equipamentos', '');
+const eq = Object.values(ITEMS).filter((i) => ['weapon', 'armor', 'head', 'acc'].includes(i.type));
+const fx = (b) => b ? Object.entries(b).map(([k, v]) => typeof v === 'object' ? Object.entries(v).map(([a, x]) => `${k} ${a} ${x}`).join(' ') : `${k}+${v}`).join(', ') : '';
+T(['Item', 'Tipo', 'Nv.', 'ATQ/DEF', 'Bônus', 'Espaços', 'Como obter'], eq.map((i) => [i.n, i.type === 'weapon' ? WEAPON_NAMES[i.wtype] : { armor: 'Armadura', head: 'Chapéu', acc: 'Acessório' }[i.type], i.lv, i.type === 'weapon' ? `${i.atk}${i.matk ? ' / MATQ ' + i.matk : ''}` : i.def, [fx(i.bonus), i.elem ? 'elem. ' + ELEM[i.elem].n : ''].filter(Boolean).join(', ') || '—', i.slots, SHOP_ITEMS.includes(i.id) ? `Loja (${i.price} z)` : 'Drop: ' + Object.values(MONSTERS).filter((m) => m.drops.some(([d]) => d === i.id)).map((m) => m.n).join(', ')]));
+out.push('### Consumíveis', '');
+T(['Item', 'Efeito', 'Preço'], Object.values(ITEMS).filter((i) => i.type === 'use' || i.id === 'pergaminhoProtecao').map((i) => [i.n, i.d, i.price + ' z']));
+out.push('### Curva de experiência (amostra)', '');
+T(['Nível', 'EXP p/ próximo', 'EXP classe p/ próximo (classe)'], [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90].map((l) => [l, expNeed(l), jobNeed(l, 'guardiao')]));
+process.stdout.write(out.join('\n'));
