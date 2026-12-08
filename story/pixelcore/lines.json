@@ -1,0 +1,13 @@
+{
+ "engine": "chatterbox", "lang": "pt-br", "cb_ref": "ref/voz.wav", "cb_tempo": 1.25, "cb_exaggeration": 0.55, "cb_cfg": 0.5,
+ "starts": [0.35, 4.25, 9.25, 14.05, 19.2, 26.25],
+ "ends":   [3.9, 8.9, 13.7, 18.9, 25.8, 29.9],
+ "lines": [
+  {"text": "Pixelcore. Pixel art com luz de verdade."},
+  {"text": "Você pede em palavras simples: uma estação de bondinho ao entardecer."},
+  {"text": "Sem sprite sheets. Cada quadro nasce de planos e materiais."},
+  {"text": "A luz é calculada, não pintada: sombra, névoa e brilho."},
+  {"text": "Do jeito que você pedir: jogos, loops, filmes, pôsteres, telas e personagens."},
+  {"text": "Pixelcore. Código aberto, licença MIT.", "say": "Pixelcore. Código aberto, licença ême í tê."}
+ ]
+}
