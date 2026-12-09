@@ -1,0 +1,41 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,60,60,1555,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.17,0:00:00.60,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}TRABALHO{\c&HFFFFFF&} HÁ ANOS
+Dialogue: 0,0:00:00.60,0:00:00.75,Cap,,0,0,0,,TRABALHO {\c&H4DD8FF&}HÁ{\c&HFFFFFF&} ANOS
+Dialogue: 0,0:00:00.75,0:00:01.00,Cap,,0,0,0,,TRABALHO HÁ {\c&H4DD8FF&}ANOS{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.00,0:00:01.20,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COM{\c&HFFFFFF&} INTEGRAÇÃO DE
+Dialogue: 0,0:00:01.20,0:00:01.72,Cap,,0,0,0,,COM {\c&H4DD8FF&}INTEGRAÇÃO{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:01.72,0:00:01.87,Cap,,0,0,0,,COM INTEGRAÇÃO {\c&H4DD8FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.87,0:00:02.17,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DADOS{\c&HFFFFFF&} E SEMPRE
+Dialogue: 0,0:00:02.17,0:00:02.28,Cap,,0,0,0,,DADOS {\c&H4DD8FF&}E{\c&HFFFFFF&} SEMPRE
+Dialogue: 0,0:00:02.28,0:00:02.61,Cap,,0,0,0,,DADOS E {\c&H4DD8FF&}SEMPRE{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.61,0:00:02.91,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}GOSTO{\c&HFFFFFF&} DE CONHECER
+Dialogue: 0,0:00:02.91,0:00:03.06,Cap,,0,0,0,,GOSTO {\c&H4DD8FF&}DE{\c&HFFFFFF&} CONHECER
+Dialogue: 0,0:00:03.06,0:00:03.49,Cap,,0,0,0,,GOSTO DE {\c&H4DD8FF&}CONHECER{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.49,0:00:03.78,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}NOVAS{\c&HFFFFFF&} FERRAMENTAS.
+Dialogue: 0,0:00:03.78,0:00:04.78,Cap,,0,0,0,,NOVAS {\c&H4DD8FF&}FERRAMENTAS.{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.32,0:00:05.43,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}O{\c&HFFFFFF&} KESTRA PERMITE
+Dialogue: 0,0:00:05.43,0:00:05.75,Cap,,0,0,0,,O {\c&H4DD8FF&}KESTRA{\c&HFFFFFF&} PERMITE
+Dialogue: 0,0:00:05.75,0:00:06.12,Cap,,0,0,0,,O KESTRA {\c&H4DD8FF&}PERMITE{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.12,0:00:06.62,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ORQUESTRAR{\c&HFFFFFF&} PIPELINES E
+Dialogue: 0,0:00:06.62,0:00:07.08,Cap,,0,0,0,,ORQUESTRAR {\c&H4DD8FF&}PIPELINES{\c&HFFFFFF&} E
+Dialogue: 0,0:00:07.08,0:00:07.19,Cap,,0,0,0,,ORQUESTRAR PIPELINES {\c&H4DD8FF&}E{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.19,0:00:07.69,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}AUTOMAÇÕES{\c&HFFFFFF&} UTILIZANDO YAML.
+Dialogue: 0,0:00:07.69,0:00:08.19,Cap,,0,0,0,,AUTOMAÇÕES {\c&H4DD8FF&}UTILIZANDO{\c&HFFFFFF&} YAML.
+Dialogue: 0,0:00:08.19,0:00:08.86,Cap,,0,0,0,,AUTOMAÇÕES UTILIZANDO {\c&H4DD8FF&}YAML.{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.42,0:00:13.81,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}QUEM{\c&HFFFFFF&} TRABALHA COM
+Dialogue: 0,0:00:13.81,0:00:14.48,Cap,,0,0,0,,QUEM {\c&H4DD8FF&}TRABALHA{\c&HFFFFFF&} COM
+Dialogue: 0,0:00:14.48,0:00:14.80,Cap,,0,0,0,,QUEM TRABALHA {\c&H4DD8FF&}COM{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.80,0:00:15.12,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ETL{\c&HFFFFFF&} DEVERIA CONHECER.
+Dialogue: 0,0:00:15.12,0:00:15.72,Cap,,0,0,0,,ETL {\c&H4DD8FF&}DEVERIA{\c&HFFFFFF&} CONHECER.
+Dialogue: 0,0:00:15.72,0:00:16.91,Cap,,0,0,0,,ETL DEVERIA {\c&H4DD8FF&}CONHECER.{\c&HFFFFFF&}

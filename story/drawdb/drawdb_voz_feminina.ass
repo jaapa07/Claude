@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,60,60,1555,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.17,0:00:00.29,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SE{\c&HFFFFFF&} VOCÊ TRABALHA
+Dialogue: 0,0:00:00.29,0:00:00.49,Cap,,0,0,0,,SE {\c&H4DD8FF&}VOCÊ{\c&HFFFFFF&} TRABALHA
+Dialogue: 0,0:00:00.49,0:00:00.82,Cap,,0,0,0,,SE VOCÊ {\c&H4DD8FF&}TRABALHA{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.82,0:00:00.98,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COM{\c&HFFFFFF&} BANCO DE
+Dialogue: 0,0:00:00.98,0:00:01.21,Cap,,0,0,0,,COM {\c&H4DD8FF&}BANCO{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:01.21,0:00:01.33,Cap,,0,0,0,,COM BANCO {\c&H4DD8FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.33,0:00:01.67,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DADOS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.67,0:00:01.97,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PRECISA{\c&HFFFFFF&} CONHECER ESSE
+Dialogue: 0,0:00:01.97,0:00:02.30,Cap,,0,0,0,,PRECISA {\c&H4DD8FF&}CONHECER{\c&HFFFFFF&} ESSE
+Dialogue: 0,0:00:02.30,0:00:02.50,Cap,,0,0,0,,PRECISA CONHECER {\c&H4DD8FF&}ESSE{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.50,0:00:03.17,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}GITHUB.{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.62,0:00:04.88,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}UMA{\c&HFFFFFF&} FERRAMENTA OPEN
+Dialogue: 0,0:00:04.88,0:00:05.54,Cap,,0,0,0,,UMA {\c&H4DD8FF&}FERRAMENTA{\c&HFFFFFF&} OPEN
+Dialogue: 0,0:00:05.54,0:00:05.86,Cap,,0,0,0,,UMA FERRAMENTA {\c&H4DD8FF&}OPEN{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.86,0:00:06.29,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SOURCE{\c&HFFFFFF&} PARA DESENHAR
+Dialogue: 0,0:00:06.29,0:00:06.61,Cap,,0,0,0,,SOURCE {\c&H4DD8FF&}PARA{\c&HFFFFFF&} DESENHAR
+Dialogue: 0,0:00:06.61,0:00:07.15,Cap,,0,0,0,,SOURCE PARA {\c&H4DD8FF&}DESENHAR{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.15,0:00:07.82,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}TABELAS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.82,0:00:08.19,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CRIAR{\c&HFFFFFF&} RELACIONAMENTOS E
+Dialogue: 0,0:00:08.19,0:00:09.14,Cap,,0,0,0,,CRIAR {\c&H4DD8FF&}RELACIONAMENTOS{\c&HFFFFFF&} E
+Dialogue: 0,0:00:09.14,0:00:09.28,Cap,,0,0,0,,CRIAR RELACIONAMENTOS {\c&H4DD8FF&}E{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.28,0:00:09.66,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}GERAR{\c&HFFFFFF&} SQL DIRETAMENTE
+Dialogue: 0,0:00:09.66,0:00:09.92,Cap,,0,0,0,,GERAR {\c&H4DD8FF&}SQL{\c&HFFFFFF&} DIRETAMENTE
+Dialogue: 0,0:00:09.92,0:00:10.64,Cap,,0,0,0,,GERAR SQL {\c&H4DD8FF&}DIRETAMENTE{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.64,0:00:10.95,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PELO{\c&HFFFFFF&} NAVEGADOR.
+Dialogue: 0,0:00:10.95,0:00:12.03,Cap,,0,0,0,,PELO {\c&H4DD8FF&}NAVEGADOR.{\c&HFFFFFF&}

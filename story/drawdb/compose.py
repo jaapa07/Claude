@@ -27,7 +27,8 @@ def trim(a):
 def load(path):
     out = path + ".48k.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-ar", str(SR), "-ac", "1", out], check=True)
     a, _ = sf.read(out); os.remove(out); return trim(a)
-VO = [load(f"vo/line{i:02d}.wav") for i in range(len(spec["lines"]))]
+VOD = os.environ.get("VOD", "vo"); OUTMP4 = os.environ.get("OUT", "drawdb.mp4")
+VO = [load(f"{VOD}/line{i:02d}.wav") for i in range(len(spec["lines"]))]
 
 # ---- timeline: scene k lasts its line + a breath; the recording segment is retimed to fit
 seg = {k: (M[k], M[SCENES[i + 1]] if i + 1 < len(SCENES) else M["stop"]) for i, k in enumerate(SCENES)}
@@ -35,7 +36,7 @@ plan, t0 = [], 0.0                                    # scene lengths come from 
 for k in SCENES:
     D = float(spec["scenes"][k]); a, b = seg[k]; s = max(0.5, (b - a) / D)          # >1 plays faster
     plan.append({"k": k, "t0": t0, "D": D, "a": a, "b": b, "s": s}); t0 += D
-AT = [float(l["at"]) for l in spec["lines"]]           # where each narration line starts
+AT = [float(l.get(os.environ.get("ATKEY", "at"), l["at"])) for l in spec["lines"]]           # where each narration line starts
 TOTAL = t0; N = int(TOTAL * FPS)
 for q in plan: print(f"{q['k']:7s} {q['t0']:5.2f}-{q['t0'] + q['D']:5.2f}s  recording {q['b'] - q['a']:5.2f}s at x{q['s']:.2f}")
 def src_time(t):                                      # output time -> recording time and scene
@@ -112,7 +113,7 @@ for ci, ch in enumerate(chunks):
         txt = " ".join(("{\\c&H4DD8FF&}" + x["w"].upper() + "{\\c&HFFFFFF&}") if j == k else x["w"].upper() for j, x in enumerate(ch))
         ass.append(f"Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{'{\\fscx108\\fscy108\\t(0,90,\\fscx100\\fscy100)}' if k == 0 else ''}{txt}")
     srts.append(f"{len(srts) + 1}\n{srt(ch[0]['s'])} --> {srt(end)}\n{' '.join(x['w'] for x in ch)}\n")
-open("captions.ass", "w", encoding="utf-8").write("\n".join(ass) + "\n"); open("legenda.srt", "w", encoding="utf-8").write("\n".join(srts))
+open(OUTMP4[:-4] + ".ass", "w", encoding="utf-8").write("\n".join(ass) + "\n"); open(("legenda.srt" if VOD == "vo" else "legenda_f.srt"), "w", encoding="utf-8").write("\n".join(srts))
 
 # ---- sound
 NS = int(TOTAL * SR) + SR; rng = np.random.default_rng(3)
@@ -160,9 +161,9 @@ vr = np.sqrt(np.mean(voice[talk] ** 2)); music *= vr * 10 ** (-15 / 20) / (np.sq
 fr_ = np.sqrt(np.mean(fx[np.abs(fx) > 1e-4] ** 2)) + 1e-9; fx *= vr * 10 ** (-10 / 20) / fr_
 fade = np.clip((TOTAL + 0.0 - tt) / 1.2, 0, 1)
 mix = (1.1 * voice + fx + music * duck) * fade; mix /= max(1.0, np.abs(mix).max() / 0.95)
-sf.write("mix.wav", mix[: int(TOTAL * SR)].astype(np.float32), SR)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(fr, "%05d.jpg"), "-i", "mix.wav",
-                "-vf", "ass=captions.ass:fontsdir=../anidoodle2/fonts", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
+sf.write(OUTMP4 + ".wav", mix[: int(TOTAL * SR)].astype(np.float32), SR)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(fr, "%05d.jpg"), "-i", OUTMP4 + ".wav",
+                "-vf", "ass=" + OUTMP4[:-4] + ".ass:fontsdir=../anidoodle2/fonts", "-af", "loudnorm=I=-14:TP=-1.5:LRA=9",
                 "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
-                "-movflags", "+faststart", "-shortest", "drawdb.mp4"], check=True)
-print(f"drawdb.mp4: {TOTAL:.1f} s")
+                "-movflags", "+faststart", "-shortest", OUTMP4], check=True)
+print(f"{OUTMP4}: {TOTAL:.1f} s")
