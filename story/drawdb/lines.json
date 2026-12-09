@@ -1,0 +1,11 @@
+{
+ "engine": "chatterbox", "lang": "pt-br", "cb_ref": "ref/voz.wav", "cb_tempo": 1.25, "cb_exaggeration": 0.55, "cb_cfg": 0.5,
+ "lines": [
+  {"scene": "hook",   "text": "Se você trabalha com banco de dados, precisa conhecer esse GitHub."},
+  {"scene": "start",  "text": "É o drawDB: uma ferramenta open source que roda direto no navegador."},
+  {"scene": "tables", "text": "Você cria as tabelas, dá nome às colunas e escolhe os tipos, tudo com poucos cliques."},
+  {"scene": "link",   "text": "Pra criar um relacionamento, é só arrastar uma coluna até a outra."},
+  {"scene": "sql",    "text": "No final, ele gera o SQL pronto, com as chaves estrangeiras. Funciona com MySQL, Postgres, SQLite e outros."},
+  {"scene": "end",    "text": "É gratuito e não precisa de cadastro. Salva esse vídeo pra não esquecer."}
+ ]
+}
