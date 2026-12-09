@@ -1,6 +1,6 @@
 """compose.py REC_DIR : the drawDB explainer, vertical 1080x1920, from a record.cjs run and the narration in vo/.
-Each scene of the recording (marks.json) is retimed to its narration line: the screen recording plays faster or
-slower so the scene lasts as long as its line plus a breath. The 900x800 window that is shown pans between scenes
+Each scene of the recording (marks.json) is retimed to the length lines.json "scenes" gives it, and each narration
+line starts at its "at" time. The 900x800 window that is shown pans between scenes
 (panel and tables, the dialogs in the middle). Layout: a headline per step on top, the app in the middle, captions
 (spoken word in yellow) below. Sound: the narration, a light music bed ducked under it, and a click, key tick or
 drag whoosh on the frame where the recording did it (events.json). Writes drawdb.mp4, legenda.srt."""
@@ -31,11 +31,11 @@ VO = [load(f"vo/line{i:02d}.wav") for i in range(len(spec["lines"]))]
 
 # ---- timeline: scene k lasts its line + a breath; the recording segment is retimed to fit
 seg = {k: (M[k], M[SCENES[i + 1]] if i + 1 < len(SCENES) else M["stop"]) for i, k in enumerate(SCENES)}
-LEAD = 0.25; plan, t0 = [], 0.0
-for i, k in enumerate(SCENES):
-    d = len(VO[i]) / SR; D = d + LEAD + (0.45 if k != "end" else 2.2)
-    a, b = seg[k]; s = max(0.5, (b - a) / D)          # >1 plays faster
-    plan.append({"k": k, "t0": t0, "D": D, "a": a, "b": b, "s": s, "vo": t0 + LEAD}); t0 += D
+plan, t0 = [], 0.0                                    # scene lengths come from lines.json "scenes" (seconds)
+for k in SCENES:
+    D = float(spec["scenes"][k]); a, b = seg[k]; s = max(0.5, (b - a) / D)          # >1 plays faster
+    plan.append({"k": k, "t0": t0, "D": D, "a": a, "b": b, "s": s}); t0 += D
+AT = [float(l["at"]) for l in spec["lines"]]           # where each narration line starts
 TOTAL = t0; N = int(TOTAL * FPS)
 for q in plan: print(f"{q['k']:7s} {q['t0']:5.2f}-{q['t0'] + q['D']:5.2f}s  recording {q['b'] - q['a']:5.2f}s at x{q['s']:.2f}")
 def src_time(t):                                      # output time -> recording time and scene
@@ -88,9 +88,9 @@ for n in range(N):
 
 # ---- captions: word times spread over each line by length, 3-word chunks, spoken word in yellow
 words = []
-for i, q in enumerate(plan):
+for i in range(len(spec["lines"])):
     text = spec["lines"][i]["text"]; ws = text.split(); wt = [len(re.sub(r"\W", "", w)) + 1.5 + (3 if re.search(r"[,.:!?]$", w) else 0) for w in ws]
-    dur = len(VO[i]) / SR - 0.1; c = q["vo"] + 0.02
+    dur = len(VO[i]) / SR - 0.1; c = AT[i] + 0.02
     for w, x in zip(ws, wt): d = dur * x / sum(wt); words.append({"w": w, "s": c, "e": c + d, "l": i}); c += d
 chunks, cur = [], []
 for w in words:
@@ -121,7 +121,7 @@ def band(x, lo, hi): return onepole(x, hi) - onepole(onepole(x, hi), lo)
 def put(buf, t, s, g=1.0):
     i = int(t * SR); e = min(len(buf), i + len(s)); buf[i:e] += g * s[:e - i]
 voice = np.zeros(NS)
-for i, q in enumerate(plan): put(voice, q["vo"], VO[i])
+for i in range(len(VO)): put(voice, AT[i], VO[i])
 fx = np.zeros(NS); dec = lambda n, d: np.exp(-np.arange(n) / (d * SR))
 clk = lambda: band(rng.standard_normal(int(0.05 * SR)), 1500, 6000) * dec(int(0.05 * SR), 0.006) + 0.6 * np.sin(2 * np.pi * 1800 * np.arange(int(0.05 * SR)) / SR) * dec(int(0.05 * SR), 0.004)
 tick = lambda: band(rng.standard_normal(int(0.03 * SR)), 2500, 8000) * dec(int(0.03 * SR), 0.003)
