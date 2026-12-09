@@ -1,0 +1,30 @@
+{
+ "engine": "chatterbox",
+ "lang": "pt-br",
+ "cb_ref": "ref/voz.wav",
+ "cb_tempo": 1.25,
+ "cb_exaggeration": 0.55,
+ "cb_cfg": 0.5,
+ "lines": [
+  {
+   "at": 0.15,
+   "text": "Trabalho há anos com integração de dados e sempre gosto de conhecer novas ferramentas."
+  },
+  {
+   "at": 6.6,
+   "text": "O Kestra permite orquestrar pipelines e automações utilizando YAML."
+  },
+  {
+   "at": 13.4,
+   "text": "Quem trabalha com ETL deveria conhecer.",
+   "say": "Quem trabalha com ê tê éle deveria conhecer."
+  }
+ ],
+ "scenes": {
+  "hook": 2.8,
+  "yaml": 4.6,
+  "topo": 3.8,
+  "run": 6.0,
+  "end": 2.8
+ }
+}
