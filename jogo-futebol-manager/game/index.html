@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prancheta Futebol Manager</title>
+<meta name="claude:search" content="Jogo de manager de futebol em pixel art: escolha um clube fictício da América do Sul ou da Europa, escale o time, treine, construa o CT e o estádio, negocie transferências, empréstimos e trocas e converse com os jogadores. Partidas em texto ou 2D com bonequinhos. Estilo dos managers de celular antigos, como Elifoot e Brasfoot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vestiário de jogo de celular antigo — direto, boleiro, com placar de LCD.
+   IDEA: a prancheta do técnico: um quadro de campo verde com fichas presas, placa de placar amarela.
+   PICTURE: o CT em pixel art com bonequinhos andando e o campo 2D da partida são as figuras.
+   COLOUR and TYPE: verde-gramado profundo dominante, giz branco, amarelo-cartão de destaque; Pixelify Sans nos números e títulos, Rubik no texto.
+   LAYOUT: barra de placar no topo, menu de abas rolável, painéis em grade que empilham no celular. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e6efe2,#08180f);--panel:light-dark(#ffffff,#0f2a1b);--panel2:light-dark(#f2f7ef,#143522);--ink:light-dark(#0f2418,#e7f2ea);--mute:light-dark(#4d6656,#9db8a6);
+--line:light-dark(#cbdcc9,#24503a);--acc:light-dark(#0f6b3c,#46c776);--acc-ink:light-dark(#fff,#06150c);--hi:#ffd23f;--bad:light-dark(#b3261e,#ff6b5e);--good:light-dark(#137a3e,#4fdc84);--club1:#0f6b3c;--club2:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.px{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:22px;margin-bottom:10px}h3{font-size:17px;margin-bottom:8px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;min-height:40px}
+button:hover{border-color:var(--acc)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+button.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+button.warn{border-color:var(--bad);color:var(--bad)}
+button.sm{min-height:32px;padding:4px 9px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:40px;font-size:15px}
+input[type=range]{accent-color:var(--acc)}
+.top{position:sticky;top:0;z-index:20;background:var(--club1);color:var(--club2);border-bottom:4px solid var(--hi)}
+.topin{display:flex;align-items:center;gap:12px;padding:8px max(2vw,10px);flex-wrap:wrap}
+.top .cl{display:flex;align-items:center;gap:10px;font-family:"Pixelify Sans";font-size:20px;font-weight:700}
+.top .meta{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;opacity:.95;flex:1 1 260px}
+.top .meta b{font-family:"Pixelify Sans";font-size:16px}
+.top .sp{flex:1}
+.top button{background:rgba(0,0,0,.28);color:#fff;border-color:rgba(255,255,255,.35)}
+.top button.go{background:var(--hi);color:#111;border-color:#111;font-family:"Pixelify Sans";font-size:17px;padding:8px 18px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px max(2vw,10px);background:light-dark(#d5e4d1,#0b2416);scrollbar-width:thin}
+nav.tabs button{flex:none;border:0;background:transparent;border-radius:6px;padding:6px 11px;min-height:36px;font-weight:500}
+nav.tabs button.on{background:var(--panel);box-shadow:inset 0 -3px 0 var(--acc);font-weight:700}
+nav.tabs .badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;line-height:18px}
+main{padding:16px max(2vw,10px) 60px;max-width:1280px;margin:0 auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.g2{display:grid;gap:14px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:860px){.g2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mute{color:var(--mute)}.small{font-size:13px}.good{color:var(--good)}.bad{color:var(--bad)}
+.num{font-family:"Pixelify Sans";font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mute);text-align:left;font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
+th[data-sort]{cursor:pointer}th[data-sort]:hover{color:var(--ink)}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.me td{background:light-dark(#fff6cf,#3a3410)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--panel2)}
+.pos{display:inline-block;min-width:34px;text-align:center;font-family:"Pixelify Sans";font-size:12px;border-radius:4px;padding:1px 4px;color:#fff}
+.pos.GOL{background:#c58a00}.pos.ZAG,.pos.LAT{background:#1d5fb3}.pos.VOL,.pos.MEI{background:#13824a}.pos.PON,.pos.ATA{background:#b3261e}
+.ovr{font-family:"Pixelify Sans";font-weight:700;font-size:16px}
+.bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;min-width:50px}.bar i{display:block;height:100%;background:var(--acc)}
+.bar.y i{background:var(--hi)}.bar.r i{background:var(--bad)}
+.crest{vertical-align:middle;flex:none}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-left:4px;background:var(--panel2);border:1px solid var(--line)}
+.tag.red{background:var(--bad);color:#fff;border:0}.tag.y{background:var(--hi);color:#111;border:0}
+canvas.pix{image-rendering:pixelated;width:100%;height:auto;border-radius:10px;border:3px solid #10261a;background:#3f8f3a;display:block}
+.portrait{image-rendering:pixelated;width:72px;height:72px;border-radius:8px;border:2px solid var(--line);flex:none}
+.attr{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;font-size:13px}
+.list>div{padding:8px 0;border-bottom:1px solid var(--line)}
+.mail{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:9px 6px!important;border-radius:6px}
+.mail:hover{background:var(--panel2)}.mail.unread b{color:var(--acc)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--hi);margin-top:6px;flex:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:4vh 10px;overflow:auto}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border-radius:14px;max-width:760px;width:100%;padding:18px;border:3px solid var(--acc);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10261a;color:#fff;border:2px solid var(--hi);padding:10px 16px;border-radius:10px;z-index:60;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.score{display:flex;align-items:center;justify-content:center;gap:14px;background:#10261a;color:#ffd23f;border-radius:12px;padding:10px;font-family:"Pixelify Sans";font-size:30px;flex-wrap:wrap}
+.score .min{font-size:16px;color:#9fe0b4;min-width:52px;text-align:center}
+.log{max-height:300px;overflow:auto;font-size:14px;background:var(--panel2);border-radius:10px;padding:8px 10px}
+.log div{padding:3px 0;border-bottom:1px dashed var(--line)}.log .goal{font-weight:700;color:var(--acc)}.log .red{color:var(--bad)}
+.pitch{position:relative;background:repeating-linear-gradient(90deg,#2f7d32 0 8%,#38893a 8% 16%);border:3px solid #10261a;border-radius:10px;aspect-ratio:1.55;min-height:250px}
+.pitch .slot{position:absolute;transform:translate(-50%,-50%);width:min(112px,18%);text-align:center}
+.pitch .slot select{width:100%;font-size:12px;min-height:30px;padding:2px 4px;background:rgba(255,255,255,.95);color:#111}
+.pitch .slot .r{font-size:10px;color:#fff;font-family:"Pixelify Sans";text-shadow:0 1px 0 #000}
+.title{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#1f6b3c,#06150c);color:#fff;padding:20px}
+.title .logo{font-family:"Pixelify Sans";font-size:clamp(44px,9vw,92px);color:#ffd23f;text-shadow:4px 4px 0 #10261a;text-align:center;line-height:1}
+.title .box{background:rgba(6,21,12,.75);border:3px solid #ffd23f;border-radius:16px;padding:20px;max-width:720px;width:100%}
+.title button{background:#ffd23f;color:#111;border-color:#111;font-family:"Pixelify Sans";font-size:18px}
+.title button.alt{background:transparent;color:#fff;border-color:#ffd23f}
+.title select,.title input{background:#0f2a1b;color:#fff;border-color:#2c6a45}
+.clubpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:46vh;overflow:auto;margin-top:10px}
+.clubpick button{display:flex;align-items:center;gap:8px;text-align:left;background:#0f2a1b;color:#fff;border-color:#2c6a45;font-family:Rubik;font-size:14px}
+.clubpick button.on{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f}
+.stars{color:var(--hi);letter-spacing:1px;font-size:13px}
+.fac{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.fac .lv{font-family:"Pixelify Sans";font-size:22px;min-width:36px;text-align:center;background:var(--panel2);border-radius:8px;padding:2px 0}
+.fac.hl{background:light-dark(#fff6cf,#3a3410);border-radius:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:13px;background:var(--panel2)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.kv dt{color:var(--mute)}.kv dd{margin:0}
+@media(max-width:600px){table{font-size:13px}.hide-s{display:none}.top .cl{font-size:16px}.score{font-size:24px}.attr{grid-template-columns:96px 1fr 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="title"><div class="logo">PRANCHETA</div><p>Carregando o vestiário…</p></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/util.js"></script>
+<script src="js/names.js"></script>
+<script src="js/world.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/market.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
