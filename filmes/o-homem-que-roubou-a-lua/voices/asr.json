@@ -18,5 +18,55 @@
   "texto": "Prova número um: a lua dele não andava. Ficava sempre ali, baixinha, em cima do telhado.",
   "whisper": "Prova número 1. A lua dele não andava. Ficava sempre ali, baixinha, em cima do telhado.",
   "concordancia": 0.938
+ },
+ "L5": {
+  "texto": "Prova número dois: ela balançava quando ventava.",
+  "whisper": "Prova número 2. Ela balançava quando ventava.",
+  "concordancia": 0.857
+ },
+ "L6": {
+  "texto": "Então, numa noite de lua nova, eu subi no muro pra ver.",
+  "whisper": "Então numa noite de lua nova eu subi no muro pra ver",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "E vi. Meu avô, puxando uma corda. Devagarinho.",
+  "whisper": "E vi meu avô puxando uma corda, devagarinho.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "A lua era de papel. Uma lanterna enorme, presa num bambu.",
+  "whisper": "A lua era de papel, uma lanterna enorme, presa num bambu.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Ele me viu. Não brigou. Só apontou pra janela.",
+  "whisper": "Ele me viu, não brigou, só apontou pra janela.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Lá estava a vó Lurdes, esperando. Ela já não lembra de muita coisa.",
+  "whisper": "Lá estava a vó Lourdes esperando, ela já não lembra de muita coisa.",
+  "concordancia": 0.923
+ },
+ "L11": {
+  "texto": "Quando ele era caminhoneiro, prometeu: enquanto tiver lua no céu, eu volto pra casa.",
+  "whisper": "Quando ele era caminhoneiro, prometeu, enquanto tiver lua no céu, eu volto pra casa.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Ela nunca esqueceu a promessa. E noite sem lua, ela chora.",
+  "whisper": "Ela nunca esqueceu a promessa, e noite sem lua ela chora.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Então meu avô dá um jeito de nunca faltar lua.",
+  "whisper": "Então meu avô dá um jeito de nunca faltar a lua.",
+  "concordancia": 0.952
+ },
+ "L15": {
+  "texto": "Na vila, ainda dizem que meu avô roubou a lua. Eu não desminto.",
+  "whisper": "Na vila ainda dizem que meu avô roubou a lua, eu não desminto.",
+  "concordancia": 1.0
  }
 }

@@ -1,0 +1,17 @@
+{
+ "REF": {
+  "texto": "Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "whisper": "Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "concordancia": 1.0
+ },
+ "L1": {
+  "texto": "Quando a represa encheu, a cidade afundou inteira.",
+  "whisper": "Quando a represa encheu, a cidade afundou inteira.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Mas o sino continua tocando.",
+  "whisper": "mas o sino continua tocando.",
+  "concordancia": 1.0
+ }
+}

@@ -3,92 +3,92 @@
  "L": {
   "L1": {
    "at": 0.3,
-   "dur": 2.58,
-   "end": 2.88,
+   "dur": 2.43,
+   "end": 2.73,
    "text": "Meu avô roubou a lua. E eu tenho provas."
   },
   "L2": {
    "at": 3.4,
-   "dur": 5.68,
-   "end": 9.08,
+   "dur": 5.264,
+   "end": 8.664,
    "text": "Na nossa vila, nas noites sem lua, ainda tinha lua. Bem em cima do quintal do Seu Bento."
   },
   "L3": {
    "at": 9.4,
-   "dur": 4.52,
-   "end": 13.92,
+   "dur": 4.225,
+   "end": 13.625,
    "text": "A vila inteira jurava: foi ele. Roubou a lua do céu e guardou em casa."
   },
   "L4": {
    "at": 15.8,
-   "dur": 5.68,
-   "end": 21.48,
+   "dur": 5.575,
+   "end": 21.375,
    "text": "Prova nº 1: a lua dele não andava. Ficava sempre ali, baixinha, em cima do telhado."
   },
   "L5": {
    "at": 22.6,
-   "dur": 3.1,
-   "end": 25.7,
+   "dur": 3.207,
+   "end": 25.807,
    "text": "Prova nº 2: ela balançava quando ventava."
   },
   "L6": {
    "at": 30.6,
-   "dur": 3.55,
-   "end": 34.15,
+   "dur": 3.42,
+   "end": 34.02,
    "text": "Então, numa noite de lua nova, eu subi no muro pra ver."
   },
   "L7": {
    "at": 35.6,
-   "dur": 2.97,
-   "end": 38.57,
+   "dur": 2.928,
+   "end": 38.528,
    "text": "E vi. Meu avô, puxando uma corda. Devagarinho."
   },
   "L8": {
    "at": 44.6,
-   "dur": 3.68,
-   "end": 48.28,
+   "dur": 3.583,
+   "end": 48.183,
    "text": "A lua era de papel. Uma lanterna enorme, presa num bambu."
   },
   "L9": {
    "at": 49.6,
-   "dur": 2.97,
-   "end": 52.57,
+   "dur": 2.641,
+   "end": 52.241,
    "text": "Ele me viu. Não brigou. Só apontou pra janela."
   },
   "L10": {
    "at": 53.6,
-   "dur": 4.32,
-   "end": 57.92,
+   "dur": 4.027,
+   "end": 57.627,
    "text": "Lá estava a vó Lurdes, esperando. Ela já não lembra de muita coisa."
   },
   "L11": {
    "at": 59.0,
-   "dur": 5.42,
-   "end": 64.42,
+   "dur": 5.413,
+   "end": 64.413,
    "text": "Quando ele era caminhoneiro, prometeu: enquanto tiver lua no céu, eu volto pra casa."
   },
   "L12": {
    "at": 66.0,
-   "dur": 3.74,
-   "end": 69.74,
+   "dur": 3.416,
+   "end": 69.416,
    "text": "Ela nunca esqueceu a promessa. E noite sem lua, ela chora."
   },
   "L13": {
    "at": 73.8,
-   "dur": 2.97,
-   "end": 76.77,
+   "dur": 2.919,
+   "end": 76.719,
    "text": "Então meu avô dá um jeito de nunca faltar lua."
   },
   "L14": {
    "at": 78.4,
-   "dur": 1.94,
-   "end": 80.34,
+   "dur": 2.097,
+   "end": 80.497,
    "text": "Hoje eu ajudo a puxar a corda."
   },
   "L15": {
    "at": 83.0,
-   "dur": 4.06,
-   "end": 87.06,
+   "dur": 3.713,
+   "end": 86.713,
    "text": "Na vila, ainda dizem que meu avô roubou a lua. Eu não desminto."
   }
  },
@@ -108,79 +108,79 @@
   {
    "id": "L3",
    "t0": 9.25,
-   "t1": 14.52,
+   "t1": 14.225,
    "text": "A vila inteira jurava: foi ele. Roubou a lua do céu e guardou em casa."
   },
   {
    "id": "L4",
    "t0": 15.65,
-   "t1": 22.08,
+   "t1": 21.975,
    "text": "Prova nº 1: a lua dele não andava. Ficava sempre ali, baixinha, em cima do telhado."
   },
   {
    "id": "L5",
    "t0": 22.45,
-   "t1": 26.3,
+   "t1": 26.407,
    "text": "Prova nº 2: ela balançava quando ventava."
   },
   {
    "id": "L6",
    "t0": 30.45,
-   "t1": 34.75,
+   "t1": 34.62,
    "text": "Então, numa noite de lua nova, eu subi no muro pra ver."
   },
   {
    "id": "L7",
    "t0": 35.45,
-   "t1": 39.17,
+   "t1": 39.128,
    "text": "E vi. Meu avô, puxando uma corda. Devagarinho."
   },
   {
    "id": "L8",
    "t0": 44.45,
-   "t1": 48.88,
+   "t1": 48.783,
    "text": "A lua era de papel. Uma lanterna enorme, presa num bambu."
   },
   {
    "id": "L9",
    "t0": 49.45,
-   "t1": 53.17,
+   "t1": 52.841,
    "text": "Ele me viu. Não brigou. Só apontou pra janela."
   },
   {
    "id": "L10",
    "t0": 53.45,
-   "t1": 58.52,
+   "t1": 58.227,
    "text": "Lá estava a vó Lurdes, esperando. Ela já não lembra de muita coisa."
   },
   {
    "id": "L11",
    "t0": 58.85,
-   "t1": 65.02,
+   "t1": 65.013,
    "text": "Quando ele era caminhoneiro, prometeu: enquanto tiver lua no céu, eu volto pra casa."
   },
   {
    "id": "L12",
    "t0": 65.85,
-   "t1": 70.34,
+   "t1": 70.016,
    "text": "Ela nunca esqueceu a promessa. E noite sem lua, ela chora."
   },
   {
    "id": "L13",
    "t0": 73.65,
-   "t1": 77.37,
+   "t1": 77.319,
    "text": "Então meu avô dá um jeito de nunca faltar lua."
   },
   {
    "id": "L14",
    "t0": 78.25,
-   "t1": 80.94,
+   "t1": 81.097,
    "text": "Hoje eu ajudo a puxar a corda."
   },
   {
    "id": "L15",
    "t0": 82.85,
-   "t1": 87.66,
+   "t1": 87.313,
    "text": "Na vila, ainda dizem que meu avô roubou a lua. Eu não desminto."
   }
  ],

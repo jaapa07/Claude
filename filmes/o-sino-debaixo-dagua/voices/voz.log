@@ -1,0 +1,6 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1019.33it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 28140.04it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  41%|████      | 217/527 [00:00<00:00, 2151.75it/s]Loading weights:  86%|████████▌ | 453/527 [00:00<00:00, 2273.52it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2592.67it/s]
+REF: 6.58s  1.00  «Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.»
+L1: 2.94s  1.00  «Quando a represa encheu, a cidade afundou inteira.»
+L2: 2.01s  1.00  «mas o sino continua tocando.»

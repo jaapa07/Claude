@@ -92,10 +92,11 @@
  },
  {
   "id": "L14",
-  "text": "Hoje eu ajudo a puxar a corda.",
-  "sub": "Hoje eu ajudo a puxar a corda.",
+  "text": "Hoje, sou eu que ajudo a puxar a corda.",
+  "sub": "Hoje, sou eu que ajudo a puxar a corda.",
   "voz": "design:male, young adult, moderate pitch",
-  "speed": 0.95
+  "speed": 0.95,
+  "seed": 29
  },
  {
   "id": "L15",
