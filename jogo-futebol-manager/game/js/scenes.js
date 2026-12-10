@@ -101,6 +101,8 @@ class CTScene {
     // caminhos
     for (let r = 0; r < 4; r++) rect(g, 0, 10 + r * 64, 320, 4, '#cdb38a');
     for (let k = 0; k < 5; k++) rect(g, 6 + k * 77, 10, 4, 196, '#cdb38a');
+    // cerca
+    for (let x = 0; x < 320; x += 4) { rect(g, x, 0, 1, 4, '#e9e2cf'); rect(g, x, 206, 1, 4, '#e9e2cf'); } rect(g, 0, 1, 320, 1, '#e9e2cf'); rect(g, 0, 207, 320, 1, '#e9e2cf');
     for (const [k, col, row, span] of CT_LAYOUT) this.drawLot(k, this.lotRect(col, row, span || 1), c.fac[k] || 0, c.builds.find(b => b.k === k));
     // pessoas
     const lots = CT_LAYOUT.map(([k, col, row, span]) => ({ k, ...this.lotRect(col, row, span || 1) }));
@@ -158,17 +160,34 @@ class CTScene {
       g.fillStyle = '#5b3a1e'; g.font = '6px monospace'; g.textAlign = 'center'; g.fillText('LOTE', L.x + L.w / 2, L.y + 15);
     } else {
       const lv = Math.max(lvl, 1);
-      const w = Math.min(L.w - 6, 26 + lv * 8), h = Math.min(L.h - 12, 16 + lv * 5);
-      const x = L.x + (L.w - w) / 2, y = L.y + L.h - h - 6;
-      rect(g, x + 2, y + 2, w, h, 'rgba(0,0,0,.25)');
-      rect(g, x, y, w, h, '#e9dcc0');
-      rect(g, x, y, w, Math.max(5, h * 0.3), ROOF[k]); rect(g, x, y + Math.max(5, h * 0.3), w, 1, shade(ROOF[k], -0.35));
-      const rows = Math.max(1, Math.floor((h * 0.7 - 6) / 6));
-      for (let r = 0; r < rows; r++) for (let cx = x + 3; cx < x + w - 4; cx += 6) rect(g, cx, y + h * 0.3 + 3 + r * 6, 3, 3, (Math.floor(this.t / 40) + cx + r) % 7 ? '#8fc6e8' : '#ffe27a');
-      rect(g, x + w / 2 - 2, y + h - 5, 4, 5, '#6b4423');
-      if (k === 'fisio' && lvl >= 2) { rect(g, L.x + 3, L.y + 3, 18, 10, '#d8f1f7'); rect(g, L.x + 4, L.y + 4, 16, 8, '#38b6e0'); rect(g, L.x + 5 + (this.t / 6 % 12), L.y + 6, 3, 1, '#fff'); }
-      if (k === 'medico') { rect(g, x + w - 8, y + 1, 6, 2, '#d1121b'); rect(g, x + w - 6, y - 1, 2, 6, '#d1121b'); }
-      if (k === 'hotel' && lvl >= 3) rect(g, x - 3, y + h - 8, 3, 8, '#2e6b2a');
+      const w = Math.min(L.w - 14, 26 + lv * 7), h = Math.min(L.h - 14, 16 + lv * 5);
+      const x = Math.round(L.x + (L.w - w) / 2 - 2), y = Math.round(L.y + L.h - h - 6);
+      // árvores e canteiros (decoração)
+      const tree = (tx, ty) => { rect(g, tx - 1, ty, 2, 3, '#6b4423'); rect(g, tx - 3, ty - 5, 7, 5, '#2e7d32'); rect(g, tx - 2, ty - 7, 5, 2, '#2e7d32'); rect(g, tx - 2, ty - 6, 2, 2, '#4caf50'); };
+      if (lvl >= 2) tree(L.x + L.w - 5, L.y + 18);
+      if (lvl >= 3) tree(L.x + 5, L.y + L.h - 10);
+      rect(g, x + 3, y + 3, w + 3, h, 'rgba(0,0,0,.28)');
+      const wall = lv >= 5 ? '#dfe8ee' : '#efe3c6';
+      rect(g, x, y, w, h, wall); rect(g, x + w, y + 2, 3, h - 2, shade(wall, -0.18));
+      const rh = Math.max(6, Math.round(h * 0.32));
+      rect(g, x - 2, y - 1, w + 4, rh, ROOF[k]); rect(g, x + w + 2, y + 1, 3, rh - 2, shade(ROOF[k], -0.3));
+      for (let ry = y + 1; ry < y + rh - 1; ry += 2) rect(g, x - 2, ry, w + 4, 1, shade(ROOF[k], -0.12));
+      rect(g, x - 2, y + rh - 1, w + 4, 1, shade(ROOF[k], -0.45));
+      if (lv >= 3) { rect(g, x + 3, y - 4, 4, 3, '#9aa3ad'); rect(g, x + 4, y - 5, 2, 1, '#c8ced4'); }
+      if (lv >= 4) { const c = UC(); rect(g, x + w - 5, y - 9, 1, 9, '#ddd'); rect(g, x + w - 4, y - 9 + (this.t >> 4) % 2, 6, 2, c.c1); rect(g, x + w - 4, y - 7 + (this.t >> 4) % 2, 6, 2, c.c2); }
+      const rows = Math.max(1, Math.floor((h - rh - 8) / 6));
+      for (let r = 0; r < rows; r++) for (let cx = x + 3; cx < x + w - 5; cx += 6) {
+        const lit = (Math.floor(this.t / 50) + cx + r * 3) % 9 === 0;
+        rect(g, cx - 1, y + rh + 2 + r * 6, 5, 5, shade(wall, -0.3)); rect(g, cx, y + rh + 3 + r * 6, 3, 3, lit ? '#ffe27a' : lv >= 5 ? '#6fb7e6' : '#8fc6e8'); rect(g, cx, y + rh + 3 + r * 6, 1, 1, '#fff');
+      }
+      rect(g, x + w / 2 - 3, y + h - 6, 6, 6, '#5b3a1e'); rect(g, x + w / 2 - 3, y + h - 6, 6, 1, '#3a2412'); rect(g, x + w / 2, y + h - 5, 1, 5, '#3a2412');
+      rect(g, x + w / 2 - 4, y + h, 8, 1, '#bfb6a0');
+      rect(g, x + w / 2 - 8, y + h - 3, 3, 3, '#3f9142'); rect(g, x + w / 2 + 5, y + h - 3, 3, 3, '#3f9142'); rect(g, x + w / 2 - 7, y + h - 3, 1, 1, '#e8436a'); rect(g, x + w / 2 + 6, y + h - 3, 1, 1, '#ffd23f');
+      if (k === 'fisio' && lvl >= 2) { rect(g, L.x + 3, L.y + 13, 18, 10, '#d8f1f7'); rect(g, L.x + 4, L.y + 14, 16, 8, '#38b6e0'); rect(g, L.x + 5 + (this.t / 6 % 12), L.y + 16, 3, 1, '#fff'); }
+      if (k === 'medico') { rect(g, x + w - 9, y + rh + 1, 7, 3, '#d1121b'); rect(g, x + w - 7, y + rh - 1, 3, 7, '#d1121b'); }
+      if (k === 'hotel' && lvl >= 3) { rect(g, L.x + 4, L.y + 16, 14, 8, '#7fd3ff'); rect(g, L.x + 4, L.y + 16, 14, 1, '#fff'); }
+      if (k === 'loja') { rect(g, x + 2, y + rh, w - 4, 2, '#ffd23f'); for (let i = x + 2; i < x + w - 2; i += 4) rect(g, i, y + rh, 2, 2, '#c0392b'); }
+      if (k === 'academia') { rect(g, L.x + 4, L.y + L.h - 8, 6, 1, '#555'); rect(g, L.x + 3, L.y + L.h - 9, 1, 3, '#333'); rect(g, L.x + 10, L.y + L.h - 9, 1, 3, '#333'); }
       // placa com nível
       rect(g, L.x + 2, L.y + 2, 26, 9, 'rgba(10,25,15,.85)');
       g.fillStyle = '#ffd23f'; g.font = 'bold 6px monospace'; g.textAlign = 'left'; g.fillText(`${SIGN[k]} ${lvl}`, L.x + 4, L.y + 9);
@@ -222,47 +241,110 @@ class StadiumScene {
   }
 }
 
-// ---------- Partida 2D ----------
+// ---------- Partida 2D: estádio em pixel art + jogadores pequenos ----------
+function drawMini(g, X, Y, o) {
+  const L = looksOf(o.id || 1), st = o.step || 0;
+  rect(g, X - 3, Y, 7, 2, 'rgba(0,0,0,.28)');
+  const sock = o.c2 === '#ffffff' || lum(o.c2) > 0.8 ? '#f4f4f4' : o.c2;
+  rect(g, X - 2, Y - 3 + (st ? 1 : 0), 1, 3 - (st ? 1 : 0), sock); rect(g, X + 1, Y - 3 + (st ? 0 : 1), 1, 3 - (st ? 0 : 1), sock);
+  rect(g, X - 2, Y - 4, 4, 1, o.gk ? '#222' : shade(o.c1, -0.5));
+  rect(g, X - 2, Y - 7, 4, 3, o.c1);
+  if (o.pat === 'listras') { rect(g, X - 1, Y - 7, 1, 3, o.c2); rect(g, X + 1, Y - 7, 1, 3, o.c2); }
+  else if (o.pat === 'horiz' || o.pat === 'faixa') rect(g, X - 2, Y - 6, 4, 1, o.c2);
+  else if (o.pat === 'metade') rect(g, X, Y - 7, 2, 3, o.c2);
+  else { rect(g, X - 2, Y - 7, 1, 1, o.c2); rect(g, X + 1, Y - 7, 1, 1, o.c2); }
+  rect(g, X - 2, Y - 10, 4, 3, L.skin);
+  rect(g, X - 2, Y - 11, 4, 1, L.hair); rect(g, o.dir > 0 ? X - 2 : X + 1, Y - 10, 1, 1, L.hair);
+  if (L.style === 3) { rect(g, X - 3, Y - 11, 6, 2, L.hair); }
+  rect(g, o.dir > 0 ? X + 1 : X - 2, Y - 9, 1, 1, '#1a1a1a');
+}
 class MatchView {
-  constructor(cv, m) { this.cv = cv; this.g = pxCanvas(cv, 360, 232); this.m = m; this.ball = [0.5, 0.5]; this.side = 'h'; this.t = 0;
+  constructor(cv, m) {
+    this.cv = cv; this.W = 400; this.H = 288; this.g = pxCanvas(cv, this.W, this.H); this.m = m; this.t = 0; this.pos = {};
     const hc = m.h, ac = m.a;
-    this.col = { h: [hc.c1, hc.c2], a: colorDist(hc.c1, ac.c1) < 110 ? [ac.c2, ac.c1] : [ac.c1, ac.c2] };
-    if (colorDist(this.col.h[0], this.col.a[0]) < 110) this.col.a = ['#f4f4f4', '#222'];
-    this.pos = {}; }
+    this.col = { h: [hc.c1, hc.c2, hc.pattern], a: colorDist(hc.c1, ac.c1) < 110 ? [ac.c2, ac.c1, 'liso'] : [ac.c1, ac.c2, ac.pattern] };
+    if (colorDist(this.col.h[0], this.col.a[0]) < 110) this.col.a = ['#f4f4f4', '#222', 'liso'];
+    this.F = { x: 26, y: 52, w: 348, h: 186 };
+    const sp = S.sponsor ? S.sponsor.n : 'Bancoverde';
+    this.ads = [sp, 'Prancheta FM', 'Café Aurora', 'TurboNet', sp, 'Seguros Farol', 'Orbit Mobile', 'Pneus Rota'];
+    this.bg = document.createElement('canvas'); this.drawStatic(pxCanvas(this.bg, this.W, this.H));
+  }
+  drawStatic(g) {
+    const { W, H, F } = this, hc = this.m.h, ac = this.m.a;
+    rect(g, 0, 0, W, H, '#2a2f38');
+    // arquibancadas com torcida
+    const crowd = (x0, y0, w, h) => {
+      rect(g, x0, y0, w, h, '#4a525e');
+      for (let y = y0 + 1; y < y0 + h - 3; y += 5) { rect(g, x0, y + 4, w, 1, '#3a414b');
+        for (let x = x0 + 1; x < x0 + w - 2; x += 3) { const k = hashN(x * 131 + y * 17); if (k % 10 < 1) continue; const home = (k >> 4) % 100 < 68; const cc = home ? ((k >> 9) % 3 ? hc.c1 : hc.c2) : ((k >> 9) % 3 ? ac.c1 : ac.c2); rect(g, x, y, 2, 1, SKINS[k % SKINS.length]); rect(g, x, y + 1, 2, 2, cc); } }
+    };
+    crowd(0, 0, W, 40); crowd(0, 248, W, 40); crowd(0, 40, 20, 208); crowd(380, 40, 20, 208);
+    // cobertura e refletores
+    rect(g, 0, 0, W, 4, '#1c2026'); for (const fx of [40, 140, 260, 360]) { rect(g, fx, 0, 14, 4, '#d9dde2'); for (let i = 0; i < 4; i++) rect(g, fx + 1 + i * 3, 1, 2, 2, '#fff7b0'); }
+    // banco de reservas
+    rect(g, 160, 36, 30, 6, '#bfc6cf'); rect(g, 210, 36, 30, 6, '#bfc6cf'); rect(g, 160, 36, 30, 2, '#8fd0ff'); rect(g, 210, 36, 30, 2, '#8fd0ff');
+    // placas de publicidade
+    const board = (y) => { let x = 22; let i = 0; while (x < W - 22) { const w = 58; const bgc = ['#1d3f8c', '#c0392b', '#111', '#0f7a3d', '#d4a017', '#5b2a86'][i % 6]; rect(g, x, y, w - 2, 8, bgc); g.fillStyle = bgc === '#d4a017' ? '#111' : '#fff'; g.font = 'bold 6px monospace'; g.textAlign = 'center'; g.fillText(this.ads[i % this.ads.length].slice(0, 12).toUpperCase(), x + w / 2 - 1, y + 6); x += w; i++; } };
+    board(42); board(240);
+    // gramado listrado
+    rect(g, F.x - 4, F.y - 2, F.w + 8, F.h + 4, '#2f8a35');
+    for (let i = 0; i < 14; i++) rect(g, F.x + i * F.w / 14, F.y, F.w / 14 + 1, F.h, i % 2 ? '#3b9a3f' : '#45a647');
+    for (let i = 0; i < 60; i++) { const k = hashN(i * 7 + 3); rect(g, F.x + k % F.w, F.y + (k >> 8) % F.h, 1, 1, '#53b354'); }
+    g.strokeStyle = '#f2fbef'; g.lineWidth = 1;
+    g.strokeRect(F.x + .5, F.y + .5, F.w - 1, F.h - 1);
+    rect(g, F.x + F.w / 2, F.y, 1, F.h, '#f2fbef');
+    g.beginPath(); g.arc(F.x + F.w / 2 + .5, F.y + F.h / 2, 24, 0, Math.PI * 2); g.stroke(); rect(g, F.x + F.w / 2 - 1, F.y + F.h / 2 - 1, 3, 3, '#fff');
+    for (const sd of [0, 1]) {
+      const bx = sd ? F.x + F.w - 52 : F.x, sx = sd ? F.x + F.w - 18 : F.x;
+      g.strokeRect(bx + .5, F.y + F.h / 2 - 46 + .5, 52, 92); g.strokeRect(sx + .5, F.y + F.h / 2 - 20 + .5, 18, 40);
+      rect(g, sd ? F.x + F.w - 38 : F.x + 37, F.y + F.h / 2, 2, 2, '#fff');
+      g.beginPath(); g.arc(sd ? F.x + F.w - 52 : F.x + 52, F.y + F.h / 2, 14, sd ? Math.PI / 2 : -Math.PI / 2, sd ? Math.PI * 1.5 : Math.PI / 2); g.stroke();
+      // gol com rede
+      const gx = sd ? F.x + F.w : F.x - 7;
+      rect(g, gx, F.y + F.h / 2 - 14, 7, 28, 'rgba(255,255,255,.18)');
+      for (let y = 0; y < 28; y += 3) rect(g, gx, F.y + F.h / 2 - 14 + y, 7, 1, 'rgba(255,255,255,.45)');
+      for (let x = 0; x < 7; x += 3) rect(g, gx + x, F.y + F.h / 2 - 14, 1, 28, 'rgba(255,255,255,.45)');
+      rect(g, sd ? gx : gx + 6, F.y + F.h / 2 - 15, 1, 30, '#fff'); rect(g, gx, F.y + F.h / 2 - 15, 7, 1, '#fff'); rect(g, gx, F.y + F.h / 2 + 14, 7, 1, '#fff');
+    }
+    for (const [cx, cy] of [[F.x, F.y], [F.x + F.w, F.y], [F.x, F.y + F.h], [F.x + F.w, F.y + F.h]]) { rect(g, cx, cy - 6, 1, 6, '#ddd'); rect(g, cx + 1, cy - 6, 3, 2, '#ffd23f'); }
+  }
   draw(ballPt, side, flash) {
-    const g = this.g, W = 360, H = 232, px = 14, py = 12, fw = W - px * 2, fh = H - py * 2;
-    this.t++;
-    rect(g, 0, 0, W, H, '#2f7d32');
-    for (let i = 0; i < 12; i++) rect(g, px + i * fw / 12, py, fw / 24, fh, '#38893a');
-    g.strokeStyle = '#eaf5e6'; g.lineWidth = 1;
-    g.strokeRect(px + .5, py + .5, fw, fh); g.beginPath(); g.moveTo(W / 2 + .5, py); g.lineTo(W / 2 + .5, py + fh); g.stroke();
-    g.beginPath(); g.arc(W / 2, H / 2, 24, 0, Math.PI * 2); g.stroke();
-    for (const s of [0, 1]) { const x = s ? px + fw - 50 : px; g.strokeRect(x + .5, H / 2 - 50 + .5, 50, 100); g.strokeRect((s ? px + fw - 18 : px) + .5, H / 2 - 22 + .5, 18, 44); rect(g, s ? px + fw : px - 4, H / 2 - 14, 4, 28, '#fff'); }
-    const bx = ballPt[0], by = ballPt[1]; const draws = [];
+    const g = this.g, { W, H, F } = this; this.t++;
+    g.drawImage(this.bg, 0, 0);
+    // torcida pulando
+    for (let i = 0; i < 40; i++) { const k = hashN(i * 977 + (this.t >> 3)); const x = k % W, y = (k >> 10) % 2 ? 2 + (k >> 3) % 34 : 250 + (k >> 3) % 34; rect(g, x, y, 2, 1, '#f1c9a5'); }
+    const bx = ballPt[0], by = ballPt[1]; const draws = []; let carrier = null, cd = 9;
     for (const sd of ['h', 'a']) {
       const L = this.m.L[sd]; const att = side === sd;
       for (const s of L.slots) {
         if (!s.pid || s.off) continue;
         let x = s.x, y = s.y;
         if (sd === 'a') x = 1 - x;
-        if (s.role !== 'GOL') {
-          const shift = (bx - 0.5) * 0.55 + (att ? (sd === 'h' ? 0.06 : -0.06) : 0);
-          x = clamp(x + shift, 0.04, 0.96); y = y * 0.75 + by * 0.25;
-        } else y = 0.5 + (by - 0.5) * 0.25;
+        if (s.role !== 'GOL') { const shift = (bx - 0.5) * 0.55 + (att ? (sd === 'h' ? 0.06 : -0.06) : 0); x = clamp(x + shift, 0.04, 0.96); y = y * 0.75 + by * 0.25; }
+        else y = 0.5 + (by - 0.5) * 0.25;
         const k = sd + s.pid; const cur = this.pos[k] || [x, y];
-        const nx = cur[0] + (x - cur[0]) * 0.08, ny = cur[1] + (y - cur[1]) * 0.08;
-        this.pos[k] = [nx, ny];
-        const X = px + nx * fw, Y = py + ny * fh;
-        const [c1, c2] = s.role === 'GOL' ? (sd === 'h' ? ['#f4c300', '#111'] : ['#2a9d8f', '#111']) : this.col[sd];
-        const st = Math.floor((this.t + s.pid) / 6) % 2;
+        const nx = cur[0] + (x - cur[0]) * 0.08, ny = cur[1] + (y - cur[1]) * 0.08; this.pos[k] = [nx, ny];
+        const X = Math.round(F.x + nx * F.w), Y = Math.round(F.y + ny * F.h);
         const mv = Math.hypot(x - cur[0], y - cur[1]) > 0.002;
-        draws.push([Y, { id: s.pid, c1, c2, step: mv ? st : 0, dir: bx * fw + px > X ? 1 : -1, gk: s.role === 'GOL', t: this.t, pose: flash && flash === sd ? 'cheer' : null, emo: flash && flash === sd && s.pid % 3 === 0 ? 'heart' : null }, X]);
+        const [c1, c2, pat] = s.role === 'GOL' ? (sd === 'h' ? ['#f4c300', '#111', 'liso'] : ['#2a9d8f', '#111', 'liso']) : this.col[sd];
+        if (att) { const d = Math.hypot(nx - bx, (ny - by) * 0.6); if (d < cd) { cd = d; carrier = { X, Y, pid: s.pid, sd }; } }
+        draws.push([Y, X, { id: s.pid, c1, c2, pat, gk: s.role === 'GOL', step: mv ? Math.floor((this.t + s.pid) / 6) % 2 : 0, dir: (F.x + bx * F.w) > X ? 1 : -1 }]);
       }
     }
-    draws.sort((a, b) => a[0] - b[0]).forEach(([Y, o, X]) => drawChibi(g, X, Y + 6, o));
-    const BX = px + bx * fw, BY = py + by * fh;
-    rect(g, BX - 2, BY + 2, 4, 2, 'rgba(0,0,0,.35)'); rect(g, BX - 2, BY - 2, 4, 4, '#fff'); rect(g, BX - 1, BY - 1, 2, 2, '#222');
-    if (flash) { g.fillStyle = 'rgba(255,210,63,' + (0.10 + 0.08 * Math.sin(this.t / 3)) + ')'; g.fillRect(0, 0, W, H); rect(g, 0, H / 2 - 16, W, 30, 'rgba(17,17,17,.75)'); g.font = 'bold 22px monospace'; g.textAlign = 'center'; g.fillStyle = this.col[flash][0]; g.fillText('GOOOL!', W / 2 + 2, H / 2 + 8); g.fillStyle = '#ffd23f'; g.fillText('GOOOL!', W / 2, H / 2 + 6); }
+    draws.sort((a, b) => a[0] - b[0]).forEach(([Y, X, o]) => drawMini(g, X, Y, o));
+    const BX = Math.round(F.x + bx * F.w), BY = Math.round(F.y + by * F.h);
+    rect(g, BX - 1, BY + 1, 3, 1, 'rgba(0,0,0,.35)'); rect(g, BX - 1, BY - 2, 3, 3, '#fff'); rect(g, BX, BY - 1, 1, 1, '#333');
+    if (carrier && cd < 0.12 && !flash) {
+      const bob = (this.t >> 3) % 2; rect(g, carrier.X - 2, carrier.Y - 16 - bob, 5, 1, '#ffd23f'); rect(g, carrier.X - 1, carrier.Y - 15 - bob, 3, 1, '#ffd23f'); rect(g, carrier.X, carrier.Y - 14 - bob, 1, 1, '#ffd23f');
+      const p = S.players[carrier.pid]; if (p) { const nm = p.n.split(' ').slice(-1)[0]; g.font = 'bold 7px monospace'; g.textAlign = 'left'; const w = g.measureText(nm).width + 8; rect(g, F.x + 3, F.y + F.h - 13, w + 6, 10, 'rgba(10,20,14,.78)'); rect(g, F.x + 5, F.y + F.h - 10, 4, 4, this.col[carrier.sd][0]); g.fillStyle = '#fff'; g.fillText(nm, F.x + 11, F.y + F.h - 5); }
+    }
+    if (flash) {
+      const ev = this.m.events.filter(e => e.type === 'goal').slice(-1)[0]; const p = ev && S.players[ev.pid];
+      rect(g, 0, H / 2 - 20, W, 40, 'rgba(17,17,17,.82)'); rect(g, 0, H / 2 - 20, W, 2, this.col[flash][0]); rect(g, 0, H / 2 + 18, W, 2, this.col[flash][0]);
+      g.font = 'bold 22px monospace'; g.textAlign = 'center'; g.fillStyle = this.col[flash][0]; g.fillText('GOOOL!', W / 2 + 2, H / 2 + 4); g.fillStyle = '#ffd23f'; g.fillText('GOOOL!', W / 2, H / 2 + 2);
+      if (p) { g.font = 'bold 8px monospace'; g.fillStyle = '#fff'; g.fillText(p.n.toUpperCase(), W / 2, H / 2 + 14); }
+      for (let i = 0; i < 30; i++) { const k = hashN(i * 31 + this.t); rect(g, k % W, (k >> 9) % H, 2, 2, ['#ffd23f', '#fff', this.col[flash][0], '#e8436a'][i % 4]); }
+    }
   }
 }
 
@@ -299,4 +381,36 @@ function drawTrophyRoom(cv, list, t = 0) {
   for (let r = 0; r < rows; r++) { const y = 12 + (r + 1) * 44 - 6; rect(g, 4, y, W - 8, 5, '#8e5a2b'); rect(g, 4, y, W - 8, 1, '#b07a43'); rect(g, 4, y + 5, W - 8, 2, 'rgba(0,0,0,.35)'); }
   if (!list.length) { g.fillStyle = '#e9dcc0'; g.font = '8px monospace'; g.textAlign = 'center'; g.fillText('Prateleira vazia… por enquanto!', W / 2, 34); return; }
   list.forEach((x, i) => { const r = Math.floor(i / per), c = i % per; drawTrophy(g, 22 + c * 35, 12 + (r + 1) * 44 - 6, trophyKind(x), t + i * 7); });
+}
+
+// Retrato de agente: terno, óculos escuros, cabelo arrumado
+function drawAgent(cv, a) {
+  if (!a) return; const g = pxCanvas(cv, 24, 24); const h = a.look;
+  const skin = SKINS[h % SKINS.length], hair = HAIRS[(h >>> 5) % HAIRS.length], suit = ['#1f2a44', '#2b2b2b', '#5a3a22', '#3d4b5c', '#6b1f2b'][(h >>> 9) % 5];
+  rect(g, 0, 0, 24, 24, '#d9cfb8'); rect(g, 0, 16, 24, 8, '#b9ae95');
+  rect(g, 3, 18, 18, 6, suit); rect(g, 10, 18, 4, 6, '#f4f4f4'); rect(g, 11, 19, 2, 5, ['#c0392b', '#2a6fdb', '#d4a017'][(h >>> 3) % 3]);
+  rect(g, 6, 5, 12, 12, skin); rect(g, 5, 9, 1, 4, skin); rect(g, 18, 9, 1, 4, skin);
+  rect(g, 6, 3, 12, 4, hair); rect(g, 5, 5, 2, 4, hair); rect(g, 17, 5, 2, 3, hair); if ((h >>> 12) % 2) rect(g, 8, 2, 8, 1, hair);
+  rect(g, 7, 9, 4, 2, '#111'); rect(g, 13, 9, 4, 2, '#111'); rect(g, 11, 9, 2, 1, '#111'); rect(g, 8, 9, 1, 1, '#6c7a89');
+  rect(g, 10, 14, 4, 1, shade(skin, -0.35)); if ((h >>> 14) % 3 === 0) rect(g, 8, 13, 8, 1, shade(hair, 0.1));
+  rect(g, 8, 18, 2, 3, '#fff'); rect(g, 14, 18, 2, 3, '#fff');
+}
+
+// ---------- Cena da tela inicial ----------
+class TitleScene {
+  constructor(cv) { this.g = pxCanvas(cv, 320, 120); this.t = 0; this.team = Array.from({ length: 7 }, (_, i) => ({ id: 31 + i * 17, x: 70 + i * 30 })); }
+  frame() {
+    const g = this.g; this.t++;
+    for (let i = 0; i < 12; i++) rect(g, 0, i * 5, 320, 5, shade('#0b1f3a', i * 0.05));
+    for (let i = 0; i < 26; i++) { const k = hashN(i * 53); if ((this.t >> 4) % 5 !== i % 5) rect(g, k % 320, (k >> 9) % 40, 1, 1, '#fff'); }
+    rect(g, 0, 40, 320, 34, '#3a414b');
+    for (let y = 42; y < 72; y += 4) for (let x = 0; x < 320; x += 3) { const k = hashN(x * 7 + y * 131); if (k % 9 === 0) continue; const jump = ((this.t >> 3) + k) % 7 === 0 ? 1 : 0; rect(g, x, y - jump, 2, 1, SKINS[k % 6]); rect(g, x, y + 1 - jump, 2, 2, ['#d1121b', '#ffd23f', '#1d4fa3', '#0f9b48', '#fff'][k % 5]); }
+    for (const fx of [20, 290]) { rect(g, fx, 6, 3, 40, '#6d7680'); rect(g, fx - 7, 2, 17, 7, '#222'); for (let i = 0; i < 5; i++) rect(g, fx - 6 + i * 3, 3, 2, 2, '#fff7b0'); g.fillStyle = 'rgba(255,247,176,.07)'; g.beginPath(); g.moveTo(fx - 7, 9); g.lineTo(fx + 10, 9); g.lineTo(fx + 60 * (fx < 160 ? 1 : -1) + 20, 120); g.lineTo(fx - 40 * (fx < 160 ? 1 : -1), 120); g.fill(); }
+    rect(g, 0, 74, 320, 46, '#3b9a3f'); for (let i = 0; i < 16; i++) rect(g, i * 20, 74, 10, 46, '#45a647'); rect(g, 0, 74, 320, 1, '#f2fbef');
+    for (const [i, m] of this.team.entries()) {
+      const cheer = ((this.t >> 4) + i) % 6 === 0;
+      drawChibi(g, m.x, 112 - (cheer ? 2 : 0), { id: m.id, c1: '#d1121b', c2: '#ffffff', step: 0, sc: 1, pose: cheer ? 'cheer' : null, emo: cheer && i % 2 ? 'heart' : null, t: this.t, gk: i === 0 });
+    }
+    drawTrophy(g, 160, 103, 'big', this.t);
+  }
 }

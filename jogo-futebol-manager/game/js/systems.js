@@ -54,7 +54,7 @@ function newGame(seed, clubId, managerName) {
   refreshStaffMarket();
   S.train = { plan: ['tec', 'fis', 'tat', 'tec', 'rec'], int: 1 };
   S.fin = { season: {}, hist: [c.money] };
-  S.loan = null; S.payables = []; S.neg = {}; S.scouting = [];
+  S.loan = null; S.payables = []; S.neg = {}; S.scouting = []; S.credit = 60; S.prospects = []; S.trips = []; S.agents = null; initAgents();
   // salários dos jogadores do usuário ajustados ao país
   for (const id of c.squad) { const p = S.players[id]; p.clause = Math.round(valueOf(p) * 3); }
   setupSeason(null);
@@ -70,11 +70,12 @@ function seasonStartUser() {
   else goal = pct < 0.3 ? { t: 'Conseguir o acesso', pos: countryOf(c).move } : { t: 'Fazer campanha segura', pos: n - countryOf(c).move };
   S.board = { goal, conf: S.board ? clamp(S.board.conf, 35, 80) : 60, budget: Math.round(Math.max(0, c.money) * 0.6) };
   // patrocínio
-  const base = (0.15 + (c.rep / 100) ** 2 * 2.2) * 1e6 * wealthOf(c) / 4.33 * (lg.tier === 1 ? 1 : 0.5);
-  const brands = ['Bancoverde', 'TurboNet', 'Cervejaria Serra', 'Construtora Prisma', 'Aero Sul', 'Mercadão Popular', 'Seguros Farol', 'Fibra Telecom', 'Açaí Brasa', 'Pneus Rota', 'BetaMóveis', 'Café Aurora'];
-  S.sponsorOffers = shuffle(brands.slice()).slice(0, 3).map((b, i) => ({ n: b, wk: Math.round(base * [1.15, 0.9, 0.7][i] / 1000) * 1000, bonus: Math.round(base * [0, 12, 26][i] / 1000) * 1000 }));
-  S.sponsor = null;
-  mail('Propostas de patrocínio', 'Três empresas querem estampar a camisa nesta temporada. Escolha uma na aba Finanças.', 'sponsor');
+  if (S.sponsor && S.sponsor.until >= S.season && S.sponsor.club === c.id) { mail('Patrocínio mantido', `O contrato com ${S.sponsor.n} segue até ${S.sponsor.until}.`, 'info'); }
+  else {
+    S.sponsorOffers = makeSponsorOffers();
+    S.sponsor = null;
+    mail('Propostas de patrocínio', `Empresas querem estampar a camisa. O porte do patrocinador depende do tamanho do clube (${SPONSOR_TIERS[sponsorTier(c)].n.toLowerCase()} para o ${c.name}). Escolha na aba Finanças.`, 'sponsor');
+  }
   youthIntake();
 }
 function youthIntake() {
@@ -116,7 +117,7 @@ function trainingTick() {
       const posW = (POS_W[p.pos][k] || 0) > 0 ? 1.3 : 0.6;
       const focus = p.focus === k ? 2.5 : 1;
       let d = g0 * typeF * posW * focus * rf(0.5, 1.5);
-      if (age > 30 && PHYS.includes(k)) d -= 0.012 * (age - 30) * (1 - 0.05 * fac('academia'));
+      if (age >= 32 && PHYS.includes(k)) d -= 0.014 * (age - 31) * (1 - 0.05 * fac('academia'));
       p.ax = p.ax || {}; p.ax[k] = (p.ax[k] || 0) + d;
       if (p.ax[k] >= 1) { if (p.a[k] < 20 && (ovr(p) < p.pot + 1 || !POS_W[p.pos][k])) { p.a[k]++; if (S.gains.length < 40) S.gains.push([p.id, k]); } p.ax[k] -= 1; }
       else if (p.ax[k] <= -1) { p.a[k] = Math.max(1, p.a[k] - 1); p.ax[k] += 1; }
@@ -156,7 +157,7 @@ function afterUserMatch(f, side, my, op, win) {
   c.fans = Math.max(500, Math.round(c.fans * (1 + d * 0.002)));
   const strengthDiff = (clubStrength(opp) - clubStrength(c)) / 10;
   boardConf(d * 2.2 + strengthDiff * (d !== 0 ? 0.8 : 0.5));
-  S.user.rep = clamp(S.user.rep + d * 0.25 + (win && strengthDiff > 0.5 ? 0.4 : 0), 0, 100);
+  S.user.rep = clamp(S.user.rep + d * 0.25 * (S.user.rep < 40 ? 1.6 : 1) + (win && strengthDiff > 0.5 ? 0.4 : 0), 0, 100);
   for (const id of c.squad) {
     const p = S.players[id]; if (p.youth) continue;
     const played = S.lastMatch && S.lastMatch.stats[id];
@@ -185,7 +186,7 @@ function financeTick() {
   if (S.sponsor) addMoney(S.sponsor.wk, 'Patrocínio');
   if (fac('loja')) addMoney(Math.round(c.fans * fac('loja') * 0.06 * (0.6 + 0.4 * wealthOf(c))), 'Loja');
   addMoney(Math.round(c.fans * 0.04 * (0.5 + c.rep / 100)), 'Sócio-torcedor');
-  if (S.loan) { addMoney(-S.loan.wk, 'Empréstimo bancário'); S.loan.left--; if (S.loan.left <= 0) { S.loan = null; mail('Empréstimo quitado', 'O empréstimo bancário foi quitado.', 'info'); } }
+  loanTick();
   for (const pay of S.payables) if (pay.w === S.week) addMoney(-pay.v, 'Parcelas de compras');
   S.payables = S.payables.filter(p => p.w > S.week);
   if (c.money < 0) { boardConf(-1.5); if (S.week % 4 === 0) mail('Caixa negativo', `O clube está com ${money(c.money)} em caixa. A diretoria está preocupada: venda jogadores ou corte gastos.`, 'info'); }
@@ -240,6 +241,7 @@ function weeklyTick() {
   promisesTick();
   marketTick();
   eventsTick();
+  tripsTick(); agentsTick(); prospectsExpire(); midSeasonOffers();
   if (S.scouting.length) { for (const id of S.scouting) S.known[id] = 1; mail('Relatório dos olheiros', `Seus olheiros observaram ${S.scouting.length} jogador(es). Os atributos agora aparecem exatos.`, 'info'); S.scouting = []; }
   if (S.week % 4 === 0) refreshStaffMarket();
   if (S.board.conf < 12 && S.week > 6) fireUser();

@@ -5,7 +5,7 @@ function isStarter(p) { const c = S.clubs[p.clubId]; if (!c) return false; retur
 function askPrice(p) {
   const c = S.clubs[p.clubId]; const v = valueOf(p);
   let m = 1.2 + (isStarter(p) ? 0.35 : 0) + (c.rep > UC().rep + 10 ? 0.15 : 0) - (yearsLeft(p) <= 0 ? 0.4 : 0) - (p.listed ? 0.2 : 0);
-  return Math.round(v * m / 1e4) * 1e4;
+  return Math.round(v * m * agentDiscount(p) / 1e4) * 1e4;
 }
 function swapValue(sp, club) {
   const same = club.squad.map(id => S.players[id]).filter(x => x.pos === sp.pos);
@@ -184,10 +184,11 @@ function endSeason() {
   const prize = Math.round([0, 25e6, 6e6, 1.5e6, 0.4e6][lg.tier] * wealthOf(me) * (lg.clubs.length - myPos + 1) / lg.clubs.length / 1e4) * 1e4;
   addMoney(prize, 'Premiações');
   if (myPos === 1) { S.user.titles = (S.user.titles || 0) + 1; S.user.rep = clamp(S.user.rep + 8, 0, 100); }
-  if (S.sponsor && S.sponsor.bonus && myPos <= S.board.goal.pos) addMoney(S.sponsor.bonus, 'Patrocínio');
+  if (S.sponsor && S.sponsor.bonus && myPos <= (S.sponsor.goal || S.board.goal.pos)) addMoney(S.sponsor.bonus, 'Patrocínio');
+  else if (S.sponsor && S.sponsor.goal) { mail('Patrocinador insatisfeito', `${S.sponsor.n} exigia terminar até o ${S.sponsor.goal}º lugar e não renovará.`, 'info'); S.sponsor.until = 0; }
   const met = myPos <= S.board.goal.pos;
   boardConf(met ? 22 : -28);
-  S.user.rep = clamp(S.user.rep + (met ? 4 : -4), 0, 100);
+  S.user.rep = clamp(S.user.rep + (met ? 4 + (S.user.rep < 40 ? 3 : 0) + (myPos <= 3 ? 2 : 0) : -Math.max(1.5, 4 * S.user.rep / 60)), 0, 100);
   S.user.hist.unshift({ s: S.season, club: me.name, comp: lg.name, pos: myPos, goal: S.board.goal.t, met });
   S.user.seasons++;
   mail(`Fim da temporada ${S.season}`, `${me.name} terminou a ${lg.name} em ${myPos}º lugar. Meta: ${S.board.goal.t} — ${met ? 'CUMPRIDA ✔' : 'NÃO cumprida ✘'}. Premiação: ${money(prize)}.`, 'info');
@@ -210,11 +211,13 @@ function endSeason() {
   const prevQ = qualifyFromRep();
   // jogadores: idade, evolução da IA, contratos, aposentadoria, empréstimos
   for (const p of Object.values(S.players)) {
+    if (p.age <= 23 && p.clubId) devYear(p, p.clubId === me.id || !!(p.loan && p.loan.from === me.id), 38);
     p.hist.push({ s: S.season, c: p.clubId, apps: p.apps, g: p.gls }); if (p.hist.length > 8) p.hist.shift();
     p.apps = 0; p.gls = 0; p.ast = 0; p.yel = 0; p.sus = 0;
     p.age++;
     const mine = p.clubId === me.id;
     if (!mine) annualGrowth(p);
+    agingDecline(p);
     if (p.loan) {
       if (p.loan.from === me.id) { moveTo(p, me.id); p.loan = null; mail('Volta de empréstimo', `${p.n} voltou do empréstimo.`, 'info'); }
       else if (mine) { moveTo(p, p.loan.from); p.loan = null; mail('Fim de empréstimo', `${p.n} voltou ao clube de origem.`, 'info'); }
@@ -273,9 +276,9 @@ function annualGrowth(p) {
   const o = ovr(p); let d;
   if (p.age <= 21) d = (p.pot - o) * rf(0.2, 0.45);
   else if (p.age <= 25) d = (p.pot - o) * rf(0.15, 0.4);
-  else if (p.age <= 29) d = rf(-1, 1.5);
-  else if (p.age <= 32) d = rf(-3, 0);
-  else d = rf(-5, -1);
+  else if (p.age <= 28) d = rf(-1, 1.5);
+  else if (p.age <= 31) d = rf(-0.8, 0.8);
+  else return; // a queda a partir dos 32 vem de agingDecline
   if (d > 0) d *= o >= 88 ? 0.35 : o >= 84 ? 0.6 : o >= 80 ? 0.8 : 1;
   let steps = Math.round(Math.abs(d) * 0.6);
   const keys = Object.keys(POS_W[p.pos]);
@@ -298,5 +301,5 @@ async function loadGame(slot = 1) {
   if (!txt) return false;
   restoreState(JSON.parse(txt)); return true;
 }
-function restoreState(obj) { S = obj; RNG_STATE = S.rng || 1; NEXT_PID = S.nextPid || (Math.max(...Object.keys(S.players).map(Number)) + 1); NEXT_CID = S.nextCid || 9999; }
+function restoreState(obj) { S = obj; if (S.credit == null) S.credit = 60; RNG_STATE = S.rng || 1; NEXT_PID = S.nextPid || (Math.max(...Object.keys(S.players).map(Number)) + 1); NEXT_CID = S.nextCid || 9999; }
 function saveMeta(slot) { try { return JSON.parse(localStorage.getItem('prancheta-meta-' + slot)); } catch (e) { return null; } }

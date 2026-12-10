@@ -1,51 +1,67 @@
-# Prancheta — Futebol Manager (jogo)
+# Prancheta Futebol Manager
 
-Jogo de manager de futebol no navegador, em pixel art, inspirado nos managers de celular antigos.
-Todos os clubes, competições e jogadores são **fictícios** (gerados por procedimento).
+Jogo de futebol manager em pixel art 2D, no estilo dos clássicos de PC e de celular, feito em HTML e JavaScript puro, sem build e sem dependências. Roda no PC e no celular.
 
-## Como jogar localmente
-Abra um servidor estático nesta pasta e acesse `index.html`:
+> Todos os clubes, competições, jogadores, agentes e patrocinadores são **fictícios**. As cores e as cidades só lembram o mundo real.
 
-```bash
+## Como jogar
+
+Abra `index.html` num navegador. Para evitar bloqueios do navegador ao abrir o arquivo direto, sirva a pasta:
+
+```
 python3 -m http.server 8000
-# http://localhost:8000
+# abra http://localhost:8000
 ```
 
-## O que tem
-- 17 países (América do Sul + Europa), ~360 clubes fictícios, ~9.000 jogadores gerados
-- Série A–D com acesso/rebaixamento, copas nacionais, Copa Continental Sul, Taça Sul-Americana, Copa dos Gigantes e Mundial
-- Partida minuto a minuto: só resultado, narração em texto ou campo 2D com bonequinhos; substituições, mentalidade, preleção e conversa no intervalo
-- CT em pixel art com 11 instalações (níveis 0–5), obras com andaime e guindaste, bonequinhos andando
-- Estádio que cresce (arquibancadas, refletores, telão, cobertura, camarotes) e preço de ingresso
-- Treino semanal (5 dias, intensidade) e treino individual por atributo
-- Mercado: compra, parcelas, cláusula de revenda, troca 2×1 / 3×1, empréstimo com opção de compra, multa rescisória, livres e pré-contrato; olheiros revelam atributos
-- Conversas com jogadores (elogiar, cobrar, prometer titularidade, aumento, problema pessoal, saída), promessas com prazo, coletivas de imprensa
-- Finanças, patrocínio, empréstimo bancário, diretoria com metas, demissão e propostas de emprego (inclusive Europa)
-- Categorias de base com nova geração a cada temporada; comissão técnica contratável
-- Save no navegador (IndexedDB), autosave e backup por texto
+O jogo salva no próprio navegador (IndexedDB) e tem backup por texto na aba **Jogo**.
 
-## Arquivos
-`js/util.js` utilidades · `js/names.js` nomes e clubes fictícios · `js/world.js` geração do mundo ·
-`js/engine.js` motor de partida · `js/game.js` calendário e competições · `js/systems.js` CT, treino, finanças, conversas ·
-`js/market.js` mercado, fim de temporada, save · `js/scenes.js` cenas em pixel art · `js/ui.js` interface
+## Destaques
 
-## Novidades da versão 2
+- **Mundo**: 44 países das Américas e da Europa, 49 ligas, cerca de 830 clubes.
+  - Acesso e rebaixamento.
+  - Estaduais no Brasil e copas nacionais.
+  - Continentais: Copa Continental Sul, Taça Sul-Americana, Copa dos Gigantes, Taça Continental Europeia e Copa Norte e Caribe.
+  - Mundial de clubes.
+- **Carreira do zero**: comece como técnico desconhecido (★), com propostas só de clubes pequenos.
+  - A reputação sobe com metas cumpridas, vitórias sobre times fortes, títulos e relações com agentes.
+  - Clubes maiores começam a ligar no início da temporada e nas semanas 22 e 40, até chegar a Europa.
+- **Jovens promessas**: mande olheiros a 6 regiões e contrate garotos de 15 a 18 anos.
+  - O potencial mostrado é uma estimativa, e o erro diminui com olheiros melhores.
+  - Depois de contratado, o garoto pode **estourar** ou **se perder no caminho**. Isso depende de minutos em campo, moral, estrutura da base, treinador técnico e personalidade.
+- **Envelhecimento**: a partir dos **32 anos** o nível cai todo ano, mais nos atributos físicos. Profissionais caem mais devagar.
+- **Agentes**: conversas com escolhas, jantares e pedidos de divulgação.
+  - Agentes amigos indicam promessas, dão desconto nos jogadores que representam e aumentam sua reputação.
+- **Banco**:
+  - O limite de crédito e os juros dependem do seu histórico.
+  - A parcela não pode passar de 35% da receita semanal.
+  - Atrasar gera multa e rebaixa o crédito; 3 atrasos e o banco executa a dívida.
+  - Quitar antes do prazo dá desconto.
+- **Patrocínios por porte**: local, regional, nacional, continental e global, de acordo com o tamanho do clube. Os grandes pagam mais e exigem posição na tabela.
+- **Gestão**:
+  - CT com prédios que crescem e bonecos chibi andando.
+  - Estádio, comissão técnica, treino, táticas.
+  - Mercado com propostas, troca de 2 por 1, empréstimos e multa.
+  - Conversas com jogadores, coletivas.
+- **Partida 2D**: estádio em pixel art com torcida, placas e jogadores pequenos para acompanhar o lance.
+  - Também há narração em texto ou só o resultado.
+  - Dá para **pular partidas** e **avançar várias semanas**.
+- **Prêmios**: artilheiro, craque, revelação e Bola de Ouro, além de sala de troféus e recordes.
+- **Testado em 30 temporadas seguidas**, sem erros e com desempenho estável.
 
-- **Américas e Europa completas**: 44 países, 49 ligas e cerca de 830 clubes, todos fictícios. Inclui:
-  - México, EUA, Canadá, América Central e Caribe;
-  - 25 países europeus, com segunda divisão nas seis maiores ligas.
-- **Novas copas**:
-  - copas nacionais em 14 países;
-  - estaduais/regionais do Brasil nas semanas 1 a 4;
-  - Taça Continental Europeia;
-  - Copa Norte e Caribe;
-  - Mundial com 4 campeões continentais.
-- **Bonecos chibi** de cabeça grande no CT, na partida 2D e nos retratos. Eles têm balões de emoção (coração, suor, zZ para lesionados, estrela). Quem evolui no treino ganha um texto flutuante, por exemplo "+1 FIN". Clicar num boneco no CT abre a ficha do jogador.
-- **Pular partida** direto no pré-jogo.
-- **Avançar várias semanas (▶▶)**: 1, 4 ou 10 semanas, ou até o fim da temporada, com resumo dos resultados. Também dá para simular os jogos sempre, sem abrir a tela de partida.
-- **Prêmios da temporada**: artilheiro, craque, revelação e Bola de Ouro.
-- **Sala de troféus** em pixel art e **recordes** da carreira.
-- **Procurar emprego e pedir demissão**: clubes da América do Norte se interessam a partir de reputação 35; os da Europa, a partir de 48.
-- **Editor de clubes**: nome, sigla, cores e uniforme.
-- **Celular**: barra fixa inferior com Salvar, Semanas e Avançar, e cabeçalho compacto.
-- **Testado em 30 temporadas seguidas**: sem erros, cerca de 1,8 s por temporada simulada, save de cerca de 13 MB e força dos jogadores estável.
+## Estrutura
+
+```
+index.html        interface e estilos
+js/util.js        RNG determinístico e utilidades
+js/names*.js      bancos de nomes, países, ligas e clubes fictícios
+js/world.js       geração do mundo, jogadores e atributos
+js/engine.js      motor de partida (rápido e minuto a minuto)
+js/game.js        calendário, competições e avanço de semana
+js/systems.js     instalações, comissão, treino, finanças e diretoria
+js/market.js      transferências, fim de temporada, save/load
+js/career.js      envelhecimento, promessas, agentes, banco e patrocínios
+js/scenes.js      pixel art: retratos, CT, estádio, partida e troféus
+js/ui.js          telas e ações
+docs/GDD.md       documento de design
+prints/           capturas de tela
+```

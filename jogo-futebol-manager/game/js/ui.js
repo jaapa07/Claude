@@ -2,7 +2,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const UI = { view: 'office', anim: 0, scene: null, sort: { k: 'pos', d: 1 }, mkt: { pos: '', age: 40, min: 0, max: 0, cont: '', only: '', q: '' }, comp: null, round: null, match: null, offer: null, contract: null, setup: null, sqf: 'all' };
-const VIEWS = [['office', 'Escritório'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['training', 'Treino'], ['ct', 'CT'], ['stadium', 'Estádio'], ['market', 'Mercado'], ['youth', 'Base'], ['staff', 'Comissão'], ['finance', 'Finanças'], ['comps', 'Competições'], ['board', 'Diretoria'], ['news', 'Notícias'], ['system', 'Jogo']];
+const VIEWS = [['office', 'Escritório'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['training', 'Treino'], ['ct', 'CT'], ['stadium', 'Estádio'], ['market', 'Mercado'], ['youth', 'Base'], ['agents', 'Agentes'], ['staff', 'Comissão'], ['finance', 'Finanças'], ['comps', 'Competições'], ['board', 'Diretoria'], ['news', 'Notícias'], ['system', 'Jogo']];
 const POS_ORDER = { GOL: 0, ZAG: 1, LAT: 2, VOL: 3, MEI: 4, PON: 5, ATA: 6 };
 const MENTS = [[-2, 'Retranca'], [-1, 'Defensiva'], [0, 'Equilibrada'], [1, 'Ofensiva'], [2, 'Tudo ao ataque']];
 const PRESS = [[0.8, 'Baixa (poupa físico)'], [1, 'Normal'], [1.2, 'Alta (cansa mais)']];
@@ -16,7 +16,7 @@ document.addEventListener('keydown', e => {
   if (!S || !S.user || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#modal').classList.contains('on') || UI.match) return;
   const n = parseInt(e.key, 10); if (n >= 1 && n <= 9) go(VIEWS[n - 1][0]);
 });
-function postRender(root) { root.querySelectorAll('canvas[data-portrait]').forEach(cv => { const p = S.players[cv.dataset.portrait]; if (p) drawPortrait(cv, p, S.clubs[p.clubId]); }); }
+function postRender(root) { root.querySelectorAll('canvas[data-portrait]').forEach(cv => { const p = S.players[cv.dataset.portrait]; if (p) drawPortrait(cv, p, S.clubs[p.clubId]); }); root.querySelectorAll('canvas[data-agent]').forEach(cv => drawAgent(cv, S.agents[+cv.dataset.agent])); root.querySelectorAll('canvas[data-pros]').forEach(cv => { const x = (S.prospects || []).find(q => q.p.id === +cv.dataset.pros); if (x) drawPortrait(cv, x.p, null); }); }
 const stars = rep => '★'.repeat(clamp(Math.ceil(rep / 20), 1, 5)) + '☆'.repeat(5 - clamp(Math.ceil(rep / 20), 1, 5));
 const posTag = p => `<span class="pos ${p.pos}">${p.pos}</span>`;
 const clubLink = (c, size = 20) => `${crestSVG(c, size)} <span>${esc(c.name)}</span>`;
@@ -32,6 +32,7 @@ function pTags(p) {
   if (p.listed === 2) t += `<span class="tag">p/ empréstimo</span>`;
   if (p.loan) t += `<span class="tag">${p.loan.from === S.user.clubId && p.clubId !== S.user.clubId ? 'emprestado' : 'por empréstimo'}</span>`;
   if (p.prom) t += `<span class="tag y">promessa</span>`;
+  const dl = devLabel(p); if (dl && (p.clubId === S.user.clubId || known(p))) t += `<span class="tag ${dl[1] === 'r' ? 'red' : dl[1] === 'g' ? 'g' : dl[1] === 'y' ? 'y' : ''}">${dl[0]}</span>`;
   if (p.pre) t += `<span class="tag">pré-contrato</span>`;
   return t;
 }
@@ -44,14 +45,17 @@ function renderTitle() {
   const slots = [1, 2, 3].map(i => { const m = saveMeta(i); return `<button class="alt" data-act="load" data-slot="${i}" ${m ? '' : 'disabled'}>Slot ${i}: ${m ? esc(m.club) + ' · ' + m.season + ' sem. ' + m.week : 'vazio'}</button>`; }).join('');
   $('#app').innerHTML = `<div class="title"><div class="box">
     <div class="logo">PRANCHETA</div>
-    <p style="text-align:center;margin:6px 0 18px;color:#cfe9d6">Futebol Manager · clubes e ligas fictícios da América do Sul e da Europa</p>
+    <canvas id="titlecv" class="pix" style="margin:10px 0;border-color:#ffd23f"></canvas>
+    <p style="text-align:center;margin:6px 0 18px;color:#cfe9d6">Futebol Manager · clubes e ligas fictícios das Américas e da Europa</p>
     <div class="row" style="justify-content:center"><button data-act="newgame">Novo jogo</button></div>
     <h3 style="margin-top:20px;color:#ffd23f">Carregar</h3><div class="row">${slots}</div>
     <details style="margin-top:14px"><summary>Importar save (texto)</summary><textarea id="imp" rows="4" style="width:100%;margin-top:8px;background:#0f2a1b;color:#fff;border-radius:8px"></textarea><button class="alt" data-act="import">Importar</button></details>
     <p class="small" style="color:#9fc7ab;margin-top:16px">Atalhos: teclas 1–9 trocam de aba. O jogo salva no seu navegador.</p>
   </div></div>`;
+  UI.scene = new TitleScene($('#titlecv')); loopScene();
 }
 function renderSetup() {
+  cancelAnimationFrame(UI.anim); UI.scene = null;
   const st = UI.setup; const co = S.countries[st.country];
   const lid = co.leagues[st.tier] || co.leagues[0];
   const clubs = S.comps[lid].clubs.map(id => S.clubs[id]).sort((a, b) => b.rep - a.rep);
@@ -62,7 +66,9 @@ function renderSetup() {
       <label>País <select data-chg="setCountry">${Object.values(S.countries).map(c => `<option value="${c.id}" ${c.id === st.country ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
       <label>Divisão <select data-chg="setTier">${co.leagues.map((l, i) => `<option value="${i}" ${i === st.tier ? 'selected' : ''}>${esc(S.comps[l].name)}</option>`).join('')}</select></label>
     </div>
-    <div class="clubpick">${clubs.map(c => `<button data-act="pickClub" data-id="${c.id}" class="${st.club === c.id ? 'on' : ''}">${crestSVG(c, 30)}<span><b>${esc(c.name)}</b><br><span class="stars">${stars(c.rep)}</span> <span class="small" style="color:#9fc7ab">${esc(c.city)}</span></span></button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="${st.zero ? 'alt' : ''}" data-act="careerPick">Escolher qualquer clube</button><button class="${st.zero ? '' : 'alt'}" data-act="career0">Carreira do zero (técnico desconhecido)</button></div>
+    ${st.zero ? `<p style="color:#cfe9d6">Você é um técnico desconhecido (★). Só clubes pequenos responderam. Escolha uma proposta e construa seu nome até os gigantes da Europa ligarem.</p>` : ''}
+    <div class="clubpick">${(st.zero ? st.zero.map(id => S.clubs[id]) : clubs).map(c => `<button data-act="pickClub" data-id="${c.id}" class="${st.club === c.id ? 'on' : ''}">${crestSVG(c, 30)}<span><b>${esc(c.name)}</b><br><span class="stars">${stars(c.rep)}</span> <span class="small" style="color:#9fc7ab">${esc(c.city)}${st.zero ? ' · ' + esc(S.countries[c.country].name) + ' · ' + esc(S.comps[c.leagueId].name) : ''}</span></span></button>`).join('')}</div>
     <div class="row" style="margin-top:14px;justify-content:space-between"><button class="alt" data-act="title">Voltar</button>
     <span class="small" style="color:#cfe9d6">${st.club ? `Escolhido: <b>${esc(S.clubs[st.club].name)}</b> · caixa ${money(S.clubs[st.club].money * 0.8)}` : 'Escolha um clube. Clubes menores são mais desafiadores.'}</span>
     <button data-act="start" ${st.club ? '' : 'disabled'}>Começar carreira</button></div>
@@ -84,7 +90,7 @@ function renderTop() {
   const c = UC(); const nx = nextUserMatches(1)[0];
   const half = S.slot === 0 ? 'meio de semana' : 'fim de semana';
   $('#topbar').innerHTML = `<div class="cl">${crestSVG(c, 34)}<span>${esc(c.name)}</span></div>
-   <div class="meta"><span>Temporada <b>${S.season}</b> · semana <b>${S.week}</b>/${SEASON_WEEKS} · ${half}</span><span>Caixa <b>${money(c.money)}</b></span>${inWindow() ? '<span><b>Janela aberta</b></span>' : ''}
+   <div class="meta"><span title="Sua reputação como técnico">Técnico <b class="stars" style="color:var(--hi)">${'★'.repeat(mgrStars(S.user.rep))}</b></span><span>Temporada <b>${S.season}</b> · semana <b>${S.week}</b>/${SEASON_WEEKS} · ${half}</span><span>Caixa <b>${money(c.money)}</b></span>${inWindow() ? '<span><b>Janela aberta</b></span>' : ''}
    ${nx ? `<span>Próximo: <b>${esc(S.clubs[isUserClub(nx.h) ? nx.a : nx.h].short)}</b> ${isUserClub(nx.h) ? '(casa)' : '(fora)'} · sem. ${nx.w}</span>` : ''}</div>
    <span class="row acts" style="flex-wrap:nowrap"><button data-act="save" class="sm">Salvar</button><button class="sm ff" data-act="ffmenu" title="Avançar várias semanas">▶▶</button><button class="go" data-act="advance">Avançar ▶</button></span>`;
   const bb = $('#bottombar'); if (bb) bb.innerHTML = `<button data-act="save">Salvar</button><button data-act="ffmenu">▶▶ Semanas</button><button class="go" data-act="advance">Avançar ▶</button>`;
@@ -225,7 +231,11 @@ V.youth = () => {
    ${ys.length ? `<div class="scroll"><table><thead><tr><th>Pos</th><th>Nome</th><th class="r">Id</th><th class="r">Força</th><th>Potencial</th><th></th></tr></thead><tbody>${ys.map(p => `<tr><td>${posTag(p)}</td><td class="click" data-act="player" data-id="${p.id}"><b>${esc(p.n)}</b></td><td class="r">${p.age}</td><td class="r ovr">${ovr(p)}</td><td class="stars">${potTxt(p)}</td><td class="r"><button class="sm pri" data-act="promote" data-id="${p.id}">Promover</button> <button class="sm warn" data-act="release" data-id="${p.id}">Dispensar</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">A base está vazia. Uma nova geração chega no início de cada temporada.</p>'}</section>
    <section class="card"><h2>Estrutura</h2><dl class="kv"><dt>Categorias de base</dt><dd>nível ${fac('base')}: jovens melhores e com mais potencial</dd><dt>Alojamento</dt><dd>nível ${fac('aloj')}: ${2 + Math.floor(fac('aloj') / 2) + (fac('base') >= 4 ? 1 : 0)} jovens por ano</dd><dt>Treinador técnico</dt><dd>${staffQ('tec')}/20</dd></dl>
    <p class="small mute">Os jovens treinam com o elenco e evoluem rápido. Promova quem estiver pronto: aí ele pode ser escalado. Joias raras (potencial 5★) aparecem com base forte.</p>
-   <button data-act="go" data-v="ct">Melhorar instalações</button></section></div>`;
+   <button data-act="go" data-v="ct">Melhorar instalações</button></section></div>
+  <section class="card" style="margin-top:14px"><h2>Caça a promessas</h2><p class="small mute">Mande olheiros para descobrir garotos de 15 a 18 anos. As estrelas são uma estimativa: quanto melhores seus olheiros, menor o erro (±${prospectStars({ id: 1, pot: 70 }).err} pontos). Depois de contratado, o futuro dele depende de você: minutos em campo, moral, treino e estrutura fazem uma joia estourar ou se perder no caminho.</p>
+   <div class="row">${SCOUT_REGIONS.map(r => `<button class="sm" data-act="trip" data-r="${r[0]}">${esc(r[1])} · ${money(scoutCost(r))}</button>`).join('')}</div>
+   ${(S.trips || []).length ? `<p class="small">Viagens em andamento: ${S.trips.map(t => esc(SCOUT_REGIONS.find(x => x[0] === t.r)[1]) + ' (' + t.left + ' sem.)').join(', ')}</p>` : ''}
+   ${(S.prospects || []).length ? `<div class="scroll"><table><thead><tr><th>Pos</th><th>Nome</th><th class="r">Id</th><th>Origem</th><th class="r">Força</th><th>Potencial (estim.)</th><th class="r">Custo</th><th></th></tr></thead><tbody>${S.prospects.map(({ p }) => `<tr><td>${posTag(p)}</td><td><canvas class="portrait" data-pros="${p.id}" style="width:28px;height:28px;vertical-align:middle;border-width:1px"></canvas> <b>${esc(p.n)}</b><div class="small mute">${esc(PERSONAS[p.pers][0])}</div></td><td class="r">${p.age}</td><td class="small">${esc(p.prospect.from)}</td><td class="r ovr">${ovr(p)}</td><td class="stars">${prospectStars(p).txt}</td><td class="r">${money(p.prospect.fee)}</td><td><button class="sm pri" data-act="signPros" data-id="${p.id}">Contratar</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="mute small">Nenhuma promessa na lista. Mande uma viagem de olheiros.</p>'}</section>`;
 };
 V.staff = () => {
   const roles = Object.keys(STAFF_ROLES);
@@ -248,8 +258,28 @@ V.finance = () => {
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><h3>Receitas da temporada</h3><table><tbody>${ins.map(([k, v]) => `<tr><td>${esc(k.slice(1))}</td><td class="r good">${money(v)}</td></tr>`).join('') || '<tr><td class="mute">—</td></tr>'}</tbody></table></div>
    <div><h3>Despesas da temporada</h3><table><tbody>${outs.map(([k, v]) => `<tr><td>${esc(k.slice(1))}</td><td class="r bad">${money(v)}</td></tr>`).join('') || '<tr><td class="mute">—</td></tr>'}</tbody></table></div></div></section>
    <section class="card"><h2>Custos fixos por semana</h2><dl class="kv"><dt>Salários</dt><dd>${money(wageBill() / wk)}</dd><dt>Comissão</dt><dd>${money(staffBill() / wk)}</dd><dt>Manutenção</dt><dd>${money(maintenance() / wk)}</dd>${S.loan ? `<dt>Empréstimo</dt><dd>${money(S.loan.wk)} (${S.loan.left} sem.)</dd>` : ''}${S.payables.length ? `<dt>Parcelas</dt><dd>${S.payables.map(p => money(p.v) + ' (sem. ' + p.w + ')').join(', ')}</dd>` : ''}</dl>
-   <h3 style="margin-top:14px">Patrocínio máster</h3>${S.sponsor ? `<p><b>${esc(S.sponsor.n)}</b>: ${money(S.sponsor.wk)}/semana${S.sponsor.bonus ? ` + bônus de ${money(S.sponsor.bonus)} se cumprir a meta` : ''}.</p>` : `<p class="small">Escolha uma proposta (vale a temporada inteira):</p>${S.sponsorOffers.map((o, i) => `<div class="fac"><div style="flex:1"><b>${esc(o.n)}</b><div class="small">${money(o.wk)}/semana${o.bonus ? ` + ${money(o.bonus)} se cumprir a meta` : ' · sem bônus'}</div></div><button class="sm pri" data-act="sponsor" data-i="${i}">Assinar</button></div>`).join('')}`}
-   <h3 style="margin-top:14px">Empréstimo bancário</h3>${S.loan ? '<p class="small">Já existe um empréstimo ativo.</p>' : `<p class="small mute">Juros de 1,2% ao mês, pagos em 52 semanas.</p><div class="row">${[1, 3, 8].map(m => { const v = Math.round(m * 1e6 * (0.5 + 0.5 * wealthOf(c)) * (0.5 + c.rep / 100)); return `<button class="sm" data-act="bank" data-v="${v}">Pegar ${money(v)}</button>`; }).join('')}</div>`}</section></div>`;
+   <h3 style="margin-top:14px">Patrocínio máster</h3><p class="small mute">Porte do clube: <b>${SPONSOR_TIERS[S.sponsorPorte ?? sponsorTier(c)].n}</b>. Times maiores atraem marcas maiores, que pagam mais e cobram mais.</p>${S.sponsor ? `<p><span class="tag">${esc(S.sponsor.tier || '')}</span> <b>${esc(S.sponsor.n)}</b>: ${money(S.sponsor.wk)}/semana até ${S.sponsor.until}${S.sponsor.bonus ? ` · bônus de ${money(S.sponsor.bonus)} se terminar até o ${S.sponsor.goal || S.board.goal.pos}º lugar` : ''}.</p>` : `${S.sponsorOffers.map((o, i) => `<div class="fac"><div style="flex:1"><span class="tag ${o.ti >= 3 ? 'g' : ''}">${esc(o.tier)}</span> <b>${esc(o.n)}</b><div class="small">${money(o.wk)}/semana · ${o.years} temporada(s)${o.bonus ? ` · bônus ${money(o.bonus)}` : ''}${o.goal ? ` · <b>exige terminar até o ${o.goal}º</b>` : ''}</div></div><button class="sm pri" data-act="sponsor" data-i="${i}">Assinar</button></div>`).join('')}`}
+   <h3 style="margin-top:14px">Banco</h3>${bankHTML()}</section></div>`;
+};
+function bankHTML() {
+  const L = S.loan, cr = Math.round(S.credit ?? 60);
+  const head = `<dl class="kv"><dt>Crédito</dt><dd>${cr}/100 ${bar(cr, cr < 30 ? 'r' : cr < 55 ? 'y' : '')}</dd><dt>Juros atuais</dt><dd>${loanRate().toFixed(2).replace('.', ',')}% ao mês</dd><dt>Limite</dt><dd>${money(creditLimit())}</dd></dl>`;
+  if (L) return head + `<p class="small">Empréstimo de ${money(L.v)}: parcela de <b>${money(L.wk)}</b>/semana, faltam ${L.left} de ${L.total}.${L.missed ? ` <span class="bad">${L.missed} atraso(s)!</span>` : ''}</p><p class="small mute">A parcela é descontada toda semana. Sem caixa, você paga multa e perde crédito; 3 atrasos e o banco executa a dívida.</p><button class="sm" data-act="payoff">Quitar agora (8% de desconto)</button>`;
+  const e = loanAllowed();
+  if (e) return head + `<p class="small bad">${esc(e)}</p>`;
+  const lim = creditLimit();
+  if (lim < 1e5) return head + '<p class="small mute">Receita ainda pequena para ter crédito.</p>';
+  const opts = [0.25, 0.5, 1].map(f => Math.round(lim * f / 1e5) * 1e5).filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+  return head + `<p class="small mute">Pague as parcelas em dia para melhorar o crédito e os juros. A parcela não pode passar de 35% da receita semanal.</p>
+   <div class="row"><select id="loanV">${opts.map(v => `<option value="${v}">${money(v)}</option>`).join('')}</select><select id="loanW">${[26, 52, 104].map(w => `<option value="${w}" ${w === 52 ? 'selected' : ''}>${w} semanas</option>`).join('')}</select><button class="sm" data-act="loanQ">Simular</button><button class="sm pri" data-act="loanTake">Contratar</button></div><p class="small" id="loanQ"></p>`;
+}
+V.agents = () => {
+  initAgents();
+  return `<div class="g2"><section class="card"><h2>Agentes e empresários</h2><p class="small mute">Converse e mantenha boas relações. Agentes amigos indicam promessas, dão desconto nos clientes deles e espalham seu nome pelo mercado: isso aumenta sua reputação e traz propostas de clubes maiores.</p>
+   ${S.agents.map(a => `<div class="fac"><canvas class="portrait" data-agent="${a.id}" style="width:56px;height:56px"></canvas><div style="flex:1"><b>${esc(a.n)}</b> <span class="stars">${'★'.repeat(a.inf)}</span><div class="small mute">Atua mais na ${a.cont === 'EUR' ? 'Europa' : a.cont === 'NCA' ? 'América do Norte' : 'América do Sul'} · relação ${Math.round(a.rel)}</div>${bar(a.rel, a.rel < 30 ? 'r' : a.rel < 60 ? 'y' : '')}
+    <div class="row" style="margin-top:6px"><button class="sm" data-act="agTalk" data-a="${a.id}">Conversar</button><button class="sm" data-act="agLunch" data-a="${a.id}">Jantar (${money(Math.round(a.inf * 25000 * (0.5 + 0.5 * wealthOf(UC())) / 1000) * 1000)})</button><button class="sm pri" data-act="agPromo" data-a="${a.id}" ${a.rel >= 60 && a.promo !== S.season ? '' : 'disabled'}>Pedir divulgação</button></div></div></div>`).join('')}</section>
+   <section class="card"><h2>Sua imagem</h2><dl class="kv"><dt>Reputação</dt><dd>${Math.round(S.user.rep)}/100 · <span class="stars">${'★'.repeat(mgrStars(S.user.rep))}${'☆'.repeat(5 - mgrStars(S.user.rep))}</span> ${mgrTitle(S.user.rep)}</dd><dt>Clube atual</dt><dd>${esc(UC().name)} · <span class="stars">${stars(UC().rep)}</span></dd></dl>
+   <p class="small">Como virar um técnico estrela: cumpra as metas, ganhe de times mais fortes, conquiste títulos e use os agentes. A cada estrela a mais, clubes maiores ligam para você — inclusive no meio da temporada (semanas 22 e 40).</p></section></div>`;
 };
 V.comps = () => {
   const c = UC();
@@ -341,6 +371,7 @@ function playerModal(id) {
    <button class="sm" data-act="close" aria-label="Fechar">✕</button></div>
    <div class="g2" style="margin-top:12px"><div>${attrs}</div><div><dl class="kv">
    <dt>Personalidade</dt><dd>${esc(PERSONAS[p.pers][1])}</dd>
+   <dt>Agente</dt><dd>${esc(agentOf(p).n)} <span class="small mute">(relação ${Math.round(agentOf(p).rel)})</span></dd>
    ${mine || kn ? `<dt>Moral</dt><dd>${bar(p.mor)}</dd><dt>Satisfação</dt><dd>${bar(p.happy, 'y')}</dd>` : ''}
    <dt>Físico</dt><dd>${bar(p.fit)}</dd>
    <dt>Salário</dt><dd>${money(p.wage)}/mês</dd><dt>Contrato até</dt><dd>${p.until}</dd>
@@ -594,7 +625,7 @@ const ACT = {
   go: d => go(d.v), close: () => closeModal(), title: () => renderTitle(),
   newgame: () => { const seed = (Date.now() % 1e9) | 0; buildWorld(seed); UI.setup = { seed, country: 'BRA', tier: 0, club: null, name: 'Professor' }; renderSetup(); },
   pickClub: d => { UI.setup.name = $('#mgr').value; UI.setup.club = +d.id; renderSetup(); },
-  start: () => { const nm = ($('#mgr').value || 'Professor').trim().slice(0, 24); newGame(UI.setup.seed, UI.setup.club, nm); UI.view = 'office'; renderGame(); toast('Boa sorte, ' + nm + '!'); },
+  start: () => { const nm = ($('#mgr').value || 'Professor').trim().slice(0, 24); newGame(UI.setup.seed, UI.setup.club, nm); if (UI.setup.zero) { S.user.rep = 8; S.user.zero = true; mail('Primeira chance', `Ninguém conhecia ${nm}, mas o ${UC().name} apostou em você. Faça um bom trabalho: os clubes maiores vão começar a ligar.`, 'info'); } UI.view = 'office'; renderGame(); toast('Boa sorte, ' + nm + '!'); },
   load: async d => { try { const ok = await loadGame(+d.slot); if (!ok) return toast('Save vazio.'); UI.view = 'office'; UI.match = null; renderGame(); toast('Jogo carregado.'); } catch (e) { toast('Não foi possível carregar: ' + e.message); } },
   save: async d => { try { await saveGame(+(d.slot || 1)); toast('Jogo salvo no slot ' + (d.slot || 1) + '.'); if (UI.view === 'system') renderView(); } catch (e) { toast('Não foi possível salvar neste navegador.'); } },
   export: async () => { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Save copiado.'); } catch (e) { toast('O navegador bloqueou a cópia.'); } },
@@ -604,7 +635,18 @@ const ACT = {
   resign: () => openModal(`<h2>Pedir demissão?</h2><p>Você deixa o ${esc(UC().name)} agora e fica sem clube até aceitar uma proposta. Sua reputação cai um pouco.</p><div class="row"><button class="warn" data-act="resignOk">Sim, pedir demissão</button><button data-act="close">Cancelar</button></div>`),
   resignOk: () => { closeModal(); S.user.rep = clamp(S.user.rep + 5, 0, 100); fireUser(true); go('office'); },
   edSave: () => { const c = S.clubs[UI.ed.id]; const nm = $('#edName').value.trim(); if (nm.length < 2) return toast('Nome muito curto.'); c.name = nm.slice(0, 40); c.short = ($('#edShort').value.trim().toUpperCase() || c.short).slice(0, 3); c.c1 = $('#edC1').value; c.c2 = $('#edC2').value; c.pattern = $('#edPat').value; renderGame(); toast('Clube atualizado.'); },
-  ffmenu: () => ffMenu(), ff: d => fastForward(+d.n),
+  ffmenu: () => ffMenu(),
+  trip: d => { const r = startScoutTrip(d.r); if (r === true) { toast('Olheiros a caminho!'); renderTop(); renderView(); } else toast(r); },
+  signPros: d => { const r = signProspect(+d.id); if (r === true) { toast('Promessa contratada para a base!'); renderTop(); renderView(); } else toast(r); },
+  agTalk: d => { const r = agentTalkOpen(+d.a); if (r.err) return toast(r.err); openModal(`<div class="row" style="gap:12px"><canvas class="portrait" data-agent="${r.a.id}"></canvas><div><h2 style="margin:0">${esc(r.a.n)}</h2><span class="stars">${'★'.repeat(r.a.inf)}</span></div></div><p style="font-size:17px;margin-top:12px">${esc(r.t.q)}</p><div class="grid" style="grid-template-columns:minmax(0,1fr);gap:8px">${r.t.a.map(([l, k]) => `<button data-act="agPick" data-a="${r.a.id}" data-k="${k}">${esc(l)}</button>`).join('')}</div>`); },
+  agPick: d => { const msg = agentTalkPick(+d.a, d.k); closeModal(); toast(msg); renderTop(); renderView(); },
+  agLunch: d => { toast(agentLunch(+d.a)); renderTop(); renderView(); },
+  agPromo: d => { toast(agentPromote(+d.a)); renderTop(); renderView(); },
+  loanQ: () => { const q = loanQuote(+$('#loanV').value, +$('#loanW').value); $('#loanQ').innerHTML = `Parcela de <b>${money(q.wk)}</b>/semana · total ${money(q.total)} · juros ${q.rate.toFixed(2).replace('.', ',')}% ao mês.`; },
+  loanTake: () => { const r = takeLoan(+$('#loanV').value, +$('#loanW').value); if (r === true) { toast('Empréstimo aprovado. Pague as parcelas em dia!'); renderTop(); renderView(); } else toast(r); },
+  payoff: () => { const r = payoffLoan(); if (r === true) { toast('Dívida quitada!'); renderTop(); renderView(); } else toast(r); },
+  career0: () => { UI.setup.name = $('#mgr').value; const co = S.countries[UI.setup.country]; UI.setup.zero = careerStartOffers(co.cont); UI.setup.club = null; renderSetup(); },
+  careerPick: () => { UI.setup.zero = null; UI.setup.club = null; renderSetup(); }, ff: d => fastForward(+d.n),
   skipmatch: () => { const keep = UI.pre.mode; UI.pre.mode = 'quick'; kickoff(); UI.pre.mode = keep; },
   sort: d => { UI.sort = { k: d.sort, d: UI.sort.k === d.sort ? -UI.sort.d : 1 }; renderView(); },
   player: d => playerModal(+d.id),
@@ -658,8 +700,7 @@ const ACT = {
     closeModal(); toast(r.msg); renderGame();
   },
   hire: d => { const s = S.staffMarket[+d.i]; const old = S.staff[s.role]; if (old) addMoney(-old.wage * 2, 'Comissão técnica'); S.staff[s.role] = s; S.staffMarket.splice(+d.i, 1); toast(`${s.n} contratado como ${STAFF_ROLES[s.role]}.`); renderView(); renderTop(); },
-  sponsor: d => { S.sponsor = S.sponsorOffers[+d.i]; toast('Patrocínio assinado!'); S.inbox.forEach(m => { if (m.kind === 'sponsor') m.done = m.read = true; }); renderView(); },
-  bank: d => { const v = +d.v; S.loan = { v, wk: Math.round(v * (1 + 0.012 * 12) / 52), left: 52 }; addMoney(v, 'Empréstimo bancário'); toast(`${money(v)} na conta.`); renderTop(); renderView(); },
+  sponsor: d => { S.sponsor = { ...S.sponsorOffers[+d.i], club: UC().id }; S.sponsor.until = S.season + S.sponsor.years - 1; toast('Patrocínio assinado!'); S.inbox.forEach(m => { if (m.kind === 'sponsor') m.done = m.read = true; }); renderView(); },
   buyopt: d => { const p = S.players[d.id]; if (UC().money < p.loan.buyOpt) return toast('Caixa insuficiente.'); addMoney(-p.loan.buyOpt, 'Compras'); p.loan = null; p.until = Math.max(p.until, S.season + 2); closeModal(); toast(`${p.n} agora é seu em definitivo!`); renderView(); },
   kickoff: () => kickoff(),
   mpause: () => { const M = UI.match; M.running = !M.running; $('#mpb').textContent = M.running ? 'Pausar' : 'Continuar'; },
