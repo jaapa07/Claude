@@ -105,15 +105,15 @@ function renderGame() {
   renderTop(); renderView();
 }
 function renderTop() {
-  const c = UC(); const nx = nextUserMatches(1)[0];
+  const away = !!(UI.match && UI.matchAway); const c = UC(); const nx = nextUserMatches(1)[0];
   const half = S.slot === 0 ? 'meio de semana' : 'fim de semana';
   $('#topbar').innerHTML = `<div class="cl">${crestSVG(c, 34)}<span>${esc(c.name)}</span></div>
    <div class="meta"><span title="Sua reputação como técnico">Técnico <b class="stars" style="color:var(--hi)">${'★'.repeat(mgrStars(S.user.rep))}</b></span><span>Temporada <b>${S.season}</b> · semana <b>${S.week}</b>/${SEASON_WEEKS} · ${half}</span><span>Caixa <b>${money(c.money)}</b></span>${inWindow() ? '<span><b>Janela aberta</b></span>' : ''}
    ${nx ? `<span>Próximo: <b>${esc(S.clubs[isUserClub(nx.h) ? nx.a : nx.h].short)}</b> ${isUserClub(nx.h) ? '(casa)' : '(fora)'} · sem. ${nx.w}</span>` : ''}</div>
-   <span class="row acts" style="flex-wrap:nowrap"><button data-act="save" class="sm">Salvar</button><button class="sm ff" data-act="ffmenu" title="Avançar várias semanas">▶▶</button><button class="go" data-act="advance">Avançar ▶</button></span>`;
-  const bb = $('#bottombar'); if (bb) bb.innerHTML = `<button data-act="save">Salvar</button><button data-act="ffmenu">▶▶ Semanas</button><button class="go" data-act="advance">Avançar ▶</button>`;
+   <span class="row acts" style="flex-wrap:nowrap"><button data-act="save" class="sm">Salvar</button>${away ? '' : '<button class="sm ff" data-act="ffmenu" title="Avançar várias semanas">▶▶</button>'}${away ? '<button class="go live" data-act="backMatch">⚽ Voltar à partida</button>' : '<button class="go" data-act="advance">Avançar ▶</button>'}</span>`;
+  const bb = $('#bottombar'); if (bb) bb.innerHTML = away ? `<button data-act="save">Salvar</button><button class="go live" data-act="backMatch" style="grid-column:span 2">⚽ Voltar à partida</button>` : `<button data-act="save">Salvar</button><button data-act="ffmenu">▶▶ Semanas</button><button class="go" data-act="advance">Avançar ▶</button>`;
 }
-function go(v) { UI.view = v; cancelAnimationFrame(UI.anim); UI.scene = null; renderGame(); window.scrollTo(0, 0); }
+function go(v) { if (UI.match) UI.matchAway = true; UI.view = v; cancelAnimationFrame(UI.anim); UI.scene = null; renderGame(); window.scrollTo(0, 0); }
 function renderView() {
   cancelAnimationFrame(UI.anim);
   const el = $('#view'); el.innerHTML = (V[UI.view] || V.office)(); postRender(el);
@@ -513,7 +513,7 @@ function quickUserMatch(f) {
 }
 const resLine = x => `<tr><td><span class="tag ${x.r === 'V' ? 'g' : x.r === 'D' ? 'red' : 'y'}">${x.r}</span></td><td class="num small">S${x.w}</td><td>${esc(S.clubs[x.h].short)} <b>${x.sh} × ${x.sa}</b> ${esc(S.clubs[x.a].short)}${x.pens ? ` <span class="small mute">(pên. ${x.pens[0]}–${x.pens[1]})</span>` : ''}</td><td class="small mute hide-s">${esc(x.label)}</td></tr>`;
 function fastForward(nw) {
-  if (UI.match) return; closeModal();
+  if (UI.match) { resumeMatch(); return; } closeModal();
   if (S.user.fired) { go('office'); toast('Você está sem clube. Aceite uma proposta de emprego na caixa de entrada.'); return; }
   const s0 = S.season, tgt = nw >= 99 ? 999 : S.week + nw, nid0 = S.nid, res = []; let stop = '';
   for (let g = 0; g < 400; g++) {
@@ -541,7 +541,7 @@ function ffMenu() {
     <label class="row" style="margin-top:12px"><input type="checkbox" data-chg="autosim" ${S.opts && S.opts.autoSim ? 'checked' : ''}> Sempre simular meus jogos ao clicar em Avançar (sem tela de partida)</label>`);
 }
 function doAdvance() {
-  if (UI.match) return;
+  if (UI.match) { resumeMatch(); return; }
   closeModal();
   if (S.user.fired) { go('office'); toast('Você está sem clube. Aceite uma proposta de emprego na caixa de entrada.'); return; }
   const startWeek = S.week, startSeason = S.season;
@@ -596,7 +596,7 @@ function kickoff() {
   UI.anim = requestAnimationFrame(matchLoop);
 }
 function renderMatch() {
-  const M = UI.match, m = M.m; const side = M.side;
+  const M = UI.match, m = M.m; UI.matchAway = false; const side = M.side;
   const onp = m.onPitch(side), bench = m.L[side].subs;
   $('#view').innerHTML = `<section class="card"><div class="score" id="sc"></div>
    <div class="g2" style="margin-top:12px"><div>${M.mode === '2d' ? '<canvas id="mcv" class="pix"></canvas>' : ''}<div class="log" id="mlog" style="${M.mode === '2d' ? 'margin-top:10px;max-height:180px' : 'max-height:460px'}" aria-live="polite"></div></div>
@@ -620,12 +620,22 @@ function updateMatchUI() {
   const tp = m.st.h.pos + m.st.a.pos || 1;
   const st = $('#mstats'); if (st) st.innerHTML = `<table><tbody>${[['Posse', Math.round(m.st.h.pos / tp * 100) + '%', Math.round(m.st.a.pos / tp * 100) + '%'], ['Finalizações', m.st.h.sh, m.st.a.sh], ['No alvo', m.st.h.ot, m.st.a.ot], ['Escanteios', m.st.h.co, m.st.a.co], ['Faltas', m.st.h.fo, m.st.a.fo], ['Cartões', m.st.h.ye + '/' + m.st.h.re, m.st.a.ye + '/' + m.st.a.re]].map(r => `<tr><td class="r num">${r[1]}</td><td style="text-align:center" class="mute">${r[0]}</td><td class="num">${r[2]}</td></tr>`).join('')}</tbody></table>`;
 }
+// Volta para a partida em andamento (o técnico saiu para outra aba no meio do jogo)
+function resumeMatch() {
+  const M = UI.match; if (!M) return false;
+  closeModal(); cancelAnimationFrame(UI.anim); UI.scene = null; UI.matchAway = false;
+  renderTop(); document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('on'));
+  if (M.m.done) { endMatch(); return true; }
+  renderMatch(); M.cur = null;
+  if (M.htPending) halftime(); else UI.anim = requestAnimationFrame(matchLoop);
+  return true;
+}
 function matchLoop(ts) {
   const M = UI.match; if (!M) return; const m = M.m;
   if (M.running) {
     const dur = (M.mode === '2d' ? 1000 : 330) / M.speed;
     if (!M.cur || ts - M.t0 >= dur) {
-      if (m.paused === 'ht') { m.paused = null; M.running = false; halftime(); return; }
+      if (m.paused === 'ht') { m.paused = null; M.running = false; M.htPending = true; halftime(); return; }
       if (m.done) return endMatch();
       const subsBefore = m.subsLeft[M.side];
       M.cur = m.step(); M.t0 = ts;
@@ -712,7 +722,7 @@ const ACT = {
   dlFile: async () => { try { const code = await exportCode(); const nm = downloadSaveFile(code); toast('Arquivo baixado: ' + nm); } catch (e) { toast('Não foi possível gerar o arquivo: ' + e.message); } },
   import: async () => { try { await importCode($('#imp').value); afterImport('Save importado!'); } catch (e) { toast(e.message || 'Código de save inválido.'); } },
   loadBackup: async () => { try { await importCode(localStorage.getItem('prancheta-backup-code')); afterImport('Backup de emergência carregado.'); } catch (e) { toast('Backup inválido: ' + e.message); } },
-  advance: () => doAdvance(),
+  advance: () => doAdvance(), backMatch: () => resumeMatch(),
   setEasy: d => { UI.setup.name = $('#mgr').value; UI.setup.easy = d.on === '1'; renderSetup(); },
   applyTips: () => { const c = UC(); const P = trainPlanFor(c); S.train.plan = P.plan; S.train.int = P.int; let n = 0; for (const id of c.squad) { const p = S.players[id]; if (!p || p.clubId !== c.id) continue; const sg = trainSuggest(p); if (sg && p.focus !== sg.k) { p.focus = sg.k; n++; } } renderView(); toast(`Agenda ajustada e ${n} treino(s) individual(is) definidos.`); },
   readAll: () => { for (const m of S.inbox) if (m.kind === 'info' || m.done) { m.read = true; if (m.kind === 'info') m.done = true; } renderGame(); },
@@ -799,7 +809,7 @@ const ACT = {
   mpause: () => { const M = UI.match; M.running = !M.running; $('#mpb').textContent = M.running ? 'Pausar' : 'Continuar'; },
   mskip: () => { const M = UI.match, m = M.m; while (!m.done) { m.step(); m.paused = null; } endMatch(); },
   msub: () => { const M = UI.match; if (M.m.sub(M.side, +$('#sout').value, +$('#sin').value)) renderMatch(); },
-  htTalk: d => { const M = UI.match, m = M.m; const diff = m.score[M.side] - m.score[M.side === 'h' ? 'a' : 'h']; const opp = M.side === 'h' ? m.a : m.h; const eff = teamTalkEffect(d.k, clubStrength(UC()), clubStrength(opp), diff); m.boost[M.side] += eff.b * 0.7; m.recalc(); m.log('talk', M.side, 'Intervalo: ' + eff.msg); closeModal(); M.running = true; M.cur = null; renderMatch(); UI.anim = requestAnimationFrame(matchLoop); }
+  htTalk: d => { const M = UI.match, m = M.m; M.htPending = false; const diff = m.score[M.side] - m.score[M.side === 'h' ? 'a' : 'h']; const opp = M.side === 'h' ? m.a : m.h; const eff = teamTalkEffect(d.k, clubStrength(UC()), clubStrength(opp), diff); m.boost[M.side] += eff.b * 0.7; m.recalc(); m.log('talk', M.side, 'Intervalo: ' + eff.msg); closeModal(); M.running = true; M.cur = null; renderMatch(); UI.anim = requestAnimationFrame(matchLoop); }
 };
 function afterImport(msg) { UI.view = 'office'; UI.match = null; renderGame(); toast(msg); }
 const CHG = {
