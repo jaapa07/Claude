@@ -1,0 +1,4 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2305.83it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 20333.26it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 471/527 [00:00<00:00, 4707.42it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5092.50it/s]
+L1: 4.32s  1.00  «Às nove da noite a cidade inteira apagou as luzes, de propósito.»
