@@ -1,0 +1,6 @@
+Dez Minutos de Escuro — série Contos de Papel e Luz
+Narração: OmniVoice (k2-fsa/OmniVoice), motor padrão do VoiceStudio (github.com/debpalash/VoiceStudio); voz desenhada por atributos ("female, middle-aged, low pitch") e clonada para manter a mesma narradora em todas as falas. Pesos do OmniVoice: licença CC-BY-NC (uso não comercial).
+Checagem de fala: faster-whisper (Whisper medium).
+Motor de imagem e áudio: biblioteca Lemo-Opuscar (three.js, papel recortado com luz por trás).
+Samples: VS Chamber Orchestra Community Edition e Versilian Community Sample Library (Versilian Studios, CC0); Salamander Grand Piano (Alexander Holm, CC-BY 3.0).
+Fonte: Cormorant Garamond (SIL Open Font License).

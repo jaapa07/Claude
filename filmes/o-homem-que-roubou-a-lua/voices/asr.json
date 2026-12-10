@@ -1,0 +1,12 @@
+{
+ "L1": {
+  "texto": "Meu avô roubou a lua. E eu tenho provas.",
+  "whisper": "Meu avô roubou a lua, e eu tenho provas.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Na nossa vila, nas noites sem lua, ainda tinha lua. Bem em cima do quintal do Seu Bento.",
+  "whisper": "Na nossa vila, nas noites sem lua, ainda tinha lua, bem em cima do quintal do seu Bento.",
+  "concordancia": 1.0
+ }
+}
