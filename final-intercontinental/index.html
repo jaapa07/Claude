@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final da Copa Intercontinental</title>
+<meta name="claude:search" content="Página de fã sobre a final da Copa Intercontinental de 16 de dezembro de 2026 em Doha, no Catar. Mostra contagem regressiva, o confronto do PSG contra o vencedor da Copa Challenger, o caminho até a final, local e horário, e perguntas frequentes. Visual esportivo preto e branco, com letras enormes em caixa alta, botões em pílula e uma ilustração do estádio à noite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, athletic and absolute: a campaign page for one night of football
+   IDEA a sportswear campaign drop (DESIGN.md "nike" from VoltAgent/awesome-design-md): towering uppercase lockup over imagery, monochrome retail chrome
+   PICTURE the floodlit stadium at night drawn in SVG, with the date burned into it in giant type
+   COLOUR pure black #111, pure white, soft cloud #f5f5f5, hairline #cacacb; one sale-red #d30005 for live signal only
+   TYPE Anton (stand-in for condensed Futura display) + Inter Tight (stand-in for Helvetica Now)
+   LAYOUT laptop: utility bar, 56px nav, full-bleed campaign tile, then 8px-grid white sections; phone: stacked, countdown inside first screen */
+:root{--ink:#111111;--on:#ffffff;--cloud:#f5f5f5;--char:#39393b;--mute:#707072;--hair:#cacacb;--hs:#e5e5e5;--red:#d30005;--bg:#ffffff;--tx:#111111;--card:#f5f5f5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0b;--tx:#f5f5f5;--card:#1a1a1b;--mute:#9e9ea0;--hair:#39393b;--hs:#262628;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0b0b;--tx:#f5f5f5;--card:#1a1a1b;--mute:#9e9ea0;--hair:#39393b;--hs:#262628;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Anton,"Futura Condensed ExtraBold",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:0;margin:0}
+h3{font-size:24px;font-weight:500;line-height:1.2;margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.util{background:var(--card);font-size:12px;font-weight:500;height:36px;display:flex;align-items:center}
+.util .in{width:100%;display:flex;justify-content:space-between;gap:12px;white-space:nowrap;overflow:hidden}
+.nav{height:56px;display:flex;align-items:center;background:var(--bg);border-bottom:1px solid var(--hs);position:sticky;top:0;z-index:5}
+.nav .in{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;white-space:nowrap}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{text-decoration:none}.nav ul a:hover{text-decoration:underline}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;border-radius:9999px;font:500 16px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.pill.dark{background:var(--tx);color:var(--bg)}
+.pill.light{background:#fff;color:#111}
+.pill.soft{background:var(--card);color:var(--tx)}
+.pill:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.camp{position:relative;background:#111;color:#fff;overflow:hidden;min-height:min(88svh,820px);display:grid}
+.camp svg{position:absolute;inset:0;width:100%;height:100%}
+.camp .in{position:relative;width:100%;display:grid;align-content:end;padding-block:56px 48px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin-bottom:18px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.camp h1{font-size:clamp(56px,11vw,160px);line-height:1.06}
+.camp p{font-size:clamp(18px,2vw,22px);max-width:34em;margin:20px 0 28px;color:#e5e5e5}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:640px;margin-top:36px;background:#39393b;border:2px solid #39393b}
+.clock div{background:#111;padding:14px 16px}
+.clock b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.clock span{font-size:14px;color:#9e9ea0}
+section{padding-block:clamp(48px,7vw,96px)}
+section h2{font-size:clamp(44px,7vw,96px);margin-bottom:28px}
+.lead{font-size:18px;color:var(--mute);max-width:40em;margin:-12px 0 32px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch}
+.team{background:var(--card);padding:28px;display:flex;flex-direction:column;gap:14px;min-height:320px}
+.crest{display:flex;gap:6px}.crest i{width:28px;height:72px}
+.team .disp{font-size:clamp(40px,6vw,72px)}
+.team p{margin:auto 0 0;color:var(--mute);font-weight:500}
+.tag{align-self:flex-start;font-size:12px;font-weight:500;border:1px solid var(--hair);border-radius:9999px;padding:4px 12px}
+.mid{display:grid;place-items:center;padding:0 12px}
+.mid .disp{font-size:clamp(40px,5vw,64px)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opts span{border-radius:9999px;padding:6px 14px;font-size:14px;font-weight:500;background:var(--bg);border:1px solid var(--hair)}
+.road{border-top:1px solid var(--hair)}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr);gap:20px;padding:24px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.step .d{font-family:Anton,Impact,sans-serif;font-size:32px;line-height:1;white-space:nowrap}
+.step h3{font-size:20px}
+.step p{margin:0;color:#cacacb}
+.step.final .d{color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fact{background:var(--card);padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.fact span{font-size:14px;font-weight:500;color:var(--mute)}
+.fact b{font-size:24px;font-weight:500;line-height:1.2}
+.small{font-size:14px;color:var(--mute);margin-top:14px}
+.dark{background:#111;color:#fff}
+.dark .lead{color:#cacacb}
+details{border-bottom:1px solid var(--hair);padding:24px 0}
+details:first-of-type{border-top:1px solid var(--hair)}
+summary{font-size:20px;font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:28px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:14px 0 0;max-width:46em;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px}
+footer{padding:40px 0;font-size:14px;font-weight:500;color:var(--mute);border-top:1px solid var(--hs)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:720px){.nav ul{display:none}.vs{grid-template-columns:minmax(0,1fr)}.mid{padding:8px}.team{min-height:0}.step{grid-template-columns:minmax(0,1fr);gap:6px}.util .hide{display:none}.camp{min-height:auto}}
+@media(max-width:420px){.clock div{padding:10px}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+</style>
+</head>
+<body>
+<div class="util"><div class="in"><span>Doha, Catar · Estádio Ahmad bin Ali</span><span class="hide">Página de fã, não oficial</span></div></div>
+<nav class="nav"><div class="in"><b>Final 16.12</b><ul><li><a href="#confronto">Confronto</a></li><li><a href="#caminho">Caminho</a></li><li><a href="#local">Local e horário</a></li><li><a href="#duvidas">Dúvidas</a></li></ul><a class="pill dark" href="#local" style="min-height:40px;padding:0 20px">Quando é</a></div></nav>
+
+<header class="camp">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="scene"></svg>
+  <div class="in">
+    <span class="live"><i></i>Quarta-feira, 16 de dezembro de 2026</span>
+    <h1>A final.<br>Uma noite.<br>Um campeão.</h1>
+    <p>A Copa Intercontinental da FIFA decide o melhor clube do mundo em Doha. O PSG, campeão da Europa, espera o vencedor da Copa Challenger.</p>
+    <div class="acts"><a class="pill light" href="#confronto">Ver o confronto</a><a class="pill" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#caminho">Como chegaram</a></div>
+    <div class="clock" id="clock" aria-live="polite">
+      <div><b id="cd">--</b><span>dias</span></div>
+      <div><b id="ch">--</b><span>horas</span></div>
+      <div><b id="cm">--</b><span>minutos</span></div>
+      <div><b id="cs">--</b><span>segundos</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="confronto"><div class="in">
+  <h2>Quem joga</h2>
+  <p class="lead">De um lado, o campeão europeu. Do outro, quem vencer a Copa Challenger no sábado, 12 de dezembro.</p>
+  <div class="vs">
+    <article class="team">
+      <span class="tag">Campeão da Liga dos Campeões</span>
+      <div class="crest" aria-hidden="true"><i style="background:#0a2a5e"></i><i style="background:#d30005"></i><i style="background:#0a2a5e"></i></div>
+      <div class="disp">Paris<br>Saint-Germain</div>
+      <p>Classificado direto para a final. Defende o título conquistado em 2025 contra o Flamengo, nos pênaltis.</p>
+    </article>
+    <div class="mid"><span class="disp">x</span></div>
+    <article class="team">
+      <span class="tag">Vencedor da Copa Challenger</span>
+      <div class="crest" aria-hidden="true"><i style="background:#006437"></i><i style="background:#fff;box-shadow:inset 0 0 0 1px #cacacb"></i><i style="background:#f6c400"></i><i style="background:#0b5a2a"></i></div>
+      <div class="disp">A definir<br>em 12.12</div>
+      <div class="opts"><span>Palmeiras</span><span>Mamelodi Sundowns</span></div>
+      <p>Os dois se enfrentam no Estádio Jassim Bin Hamad. Quem vencer ganha a vaga na final.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="caminho" class="dark"><div class="in">
+  <h2>O caminho até Doha</h2>
+  <p class="lead">Os campeões continentais se enfrentam em jogos eliminatórios. O campeão europeu entra só na decisão.</p>
+  <div class="road">
+    <div class="step"><span class="d">Fase 1</span><h3>Copa Africano-Asiático-Pacífica</h3><p>Mamelodi Sundowns, campeão da África, passa pelo Al Ahli e segue vivo.</p></div>
+    <div class="step"><span class="d">Fase 2</span><h3>Dérbi das Américas</h3><p>Palmeiras, campeão da Libertadores, encara o Toluca. A imprensa noticia vitória palmeirense por 2 a 1.</p></div>
+    <div class="step"><span class="d">12.12</span><h3>Copa Challenger</h3><p>Palmeiras x Mamelodi Sundowns, no Estádio Jassim Bin Hamad, em Doha.</p></div>
+    <div class="step final"><span class="d">16.12</span><h3>Final</h3><p>PSG x vencedor da Copa Challenger, no Estádio Ahmad bin Ali.</p></div>
+  </div>
+</div></section>
+
+<section id="local"><div class="in">
+  <h2>Anote na agenda</h2>
+  <div class="facts">
+    <div class="fact"><span>Data</span><b>Quarta, 16 de dezembro de 2026</b></div>
+    <div class="fact"><span>Horário em Doha</span><b>19h<br>(UTC+3)</b></div>
+    <div class="fact"><span>Horário de Brasília</span><b>13h</b></div>
+    <div class="fact"><span>Estádio</span><b>Ahmad bin Ali, Al Rayyan, Catar</b></div>
+  </div>
+  <p class="small">Há fontes que indicam início às 20h no horário local (14h de Brasília). Confira a programação oficial da FIFA perto do jogo.</p>
+  <div class="acts" style="margin-top:24px"><button class="pill dark" id="cal" type="button">Copiar lembrete</button><a class="pill soft" href="https://www.fifa.com/en/tournaments/mens/intercontinentalcup/2026">Site oficial da FIFA</a></div>
+</div></section>
+
+<section id="duvidas" style="background:var(--card)"><div class="in two">
+  <h2>Dúvidas</h2>
+  <div>
+    <details open><summary>O que é a Copa Intercontinental?</summary><p>É o torneio anual de clubes da FIFA que reúne os campeões das seis confederações. Voltou em 2024 e é disputado entre setembro e dezembro, com as fases finais no Catar.</p></details>
+    <details><summary>Por que o PSG já está na final?</summary><p>Pelo regulamento, o campeão da Liga dos Campeões da UEFA entra direto na decisão. Os outros campeões continentais disputam as fases anteriores.</p></details>
+    <details><summary>Quem foi o campeão de 2025?</summary><p>O PSG, que venceu o Flamengo nos pênaltis na final de 17 de dezembro de 2025, também no Catar.</p></details>
+    <details><summary>Onde fica o estádio?</summary><p>O Estádio Ahmad bin Ali fica em Al Rayyan, na região metropolitana de Doha. Foi uma das sedes da Copa do Mundo de 2022.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="in"><span>Página de fã, sem vínculo com a FIFA ou com os clubes.</span><span>Informações conferidas em 10 de dezembro de 2026.</span></div></footer>
+
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 22px;border-radius:9999px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none"></div>
+<script>
+{
+const KO=Date.UTC(2026,11,16,16,0,0);
+const $=id=>document.getElementById(id);
+const p2=n=>String(n).padStart(2,"0");
+function tick(){
+  let ms=KO-Date.now();
+  if(ms<=0){$("clock").innerHTML='<div style="grid-column:1/-1"><b>É hoje</b><span>A bola rola em Doha</span></div>';return}
+  const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const s=Math.floor((ms-m*6e4)/1e3);
+  $("cd").textContent=d;$("ch").textContent=p2(h);$("cm").textContent=p2(m);$("cs").textContent=p2(s);
+  setTimeout(tick,1000);
+}
+tick();
+
+let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+let crowd="";for(let i=0;i<520;i++){const x=(r()*1600).toFixed(0),y=(560+r()*150).toFixed(0);crowd+=`<circle cx="${x}" cy="${y}" r="${(1+r()*2.2).toFixed(1)}" fill="#fff" opacity="${(.08+r()*.35).toFixed(2)}"/>`}
+const tower=(x,flip)=>`<g transform="translate(${x} 0)${flip?" scale(-1 1)":""}"><path d="M-6 900 L-3 300 L3 300 L6 900Z" fill="#232325"/><rect x="-46" y="250" width="92" height="56" rx="4" fill="#2b2b2d"/>${[0,1,2,3].map(c=>[0,1].map(rw=>`<circle cx="${-33+c*22}" cy="${265+rw*26}" r="8" fill="#fff"/>`).join("")).join("")}</g>`;
+$("scene").innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050505"/><stop offset="1" stop-color="#1a1a1b"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="turf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b22"/><stop offset="1" stop-color="#0c120e"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="70" cy="280" r="320" fill="url(#glow)"/><circle cx="1530" cy="280" r="320" fill="url(#glow)"/>
+<polygon points="230,280 -200,900 700,900" fill="#fff" opacity=".05"/><polygon points="1370,280 900,900 1800,900" fill="#fff" opacity=".05"/>
+<path d="M0 520 Q800 470 1600 520 V740 H0Z" fill="#161617"/>${crowd}
+<path d="M0 740 Q800 700 1600 740 V900 H0Z" fill="url(#turf)"/>
+${[0,1,2,3,4,5].map(i=>`<path d="M${i*300-100} 900 L${i*290+30} 722 L${i*290+175} 722 L${i*300+200} 900Z" fill="#fff" opacity=".025"/>`).join("")}
+<path d="M200 900 Q800 690 1400 900" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<text x="1560" y="640" text-anchor="end" font-family="Anton,Impact,sans-serif" font-size="400" fill="#fff" opacity=".07">16.12</text>
+${tower(70)}${tower(1530,true)}`;
+
+function toast(t){const el=$("toast");el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,2000)}
+$("cal").addEventListener("click",async()=>{
+  const txt="Final da Copa Intercontinental FIFA 2026 – PSG x vencedor da Copa Challenger. Quarta, 16/12/2026, 19h em Doha (13h de Brasília). Estádio Ahmad bin Ali, Al Rayyan, Catar.";
+  try{await navigator.clipboard.writeText(txt);toast("Lembrete copiado")}catch(e){toast("Não foi possível copiar")}
+});
+}
+</script>
+</body>
+</html>
