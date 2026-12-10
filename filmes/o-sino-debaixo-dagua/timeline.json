@@ -3,92 +3,92 @@
  "L": {
   "L1": {
    "at": 0.3,
-   "dur": 3.33,
-   "end": 3.63,
+   "dur": 2.943,
+   "end": 3.243,
    "text": "Quando a represa encheu, a cidade afundou inteira."
   },
   "L2": {
-   "at": 3.5,
-   "dur": 1.87,
-   "end": 5.37,
+   "at": 3.55,
+   "dur": 2.013,
+   "end": 5.563,
    "text": "Mas o sino continua tocando."
   },
   "L3": {
    "at": 6.0,
-   "dur": 5.6,
-   "end": 11.6,
+   "dur": 5.527,
+   "end": 11.527,
    "text": "Santa Rita ficou lá embaixo em 1979. Casa, praça, igreja."
   },
   "L4": {
    "at": 12.4,
-   "dur": 4.67,
-   "end": 17.07,
+   "dur": 4.544,
+   "end": 16.944,
    "text": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água."
   },
   "L5": {
    "at": 20.0,
-   "dur": 3.47,
-   "end": 23.47,
+   "dur": 3.111,
+   "end": 23.111,
    "text": "Eu tinha 10 anos. A Nina tinha 9, e nenhum medo."
   },
   "L6": {
    "at": 24.4,
-   "dur": 4.07,
-   "end": 28.47,
+   "dur": 3.857,
+   "end": 28.257,
    "text": "Naquele ano não choveu. A represa baixou, e a torre apareceu."
   },
   "L7": {
    "at": 34.4,
-   "dur": 5.07,
-   "end": 39.47,
+   "dur": 4.644,
+   "end": 39.044,
    "text": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna."
   },
   "L8": {
    "at": 42.6,
-   "dur": 2.27,
-   "end": 44.87,
+   "dur": 2.13,
+   "end": 44.73,
    "text": "O sino tocou. Bem na nossa frente."
   },
   "L9": {
    "at": 50.4,
-   "dur": 3.87,
-   "end": 54.27,
+   "dur": 3.374,
+   "end": 53.774,
    "text": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão."
   },
   "L10": {
    "at": 55.2,
-   "dur": 4.0,
-   "end": 59.2,
+   "dur": 3.705,
+   "end": 58.905,
    "text": "Toda noite de festa, ele remava até a torre e tocava o sino."
   },
   "L11": {
-   "at": 60.6,
-   "dur": 3.8,
-   "end": 64.4,
+   "at": 61.0,
+   "dur": 3.171,
+   "end": 64.171,
    "text": "\"Pra cidade não esquecer o próprio aniversário\", ele disse."
   },
   "L12": {
    "at": 66.4,
-   "dur": 2.73,
-   "end": 69.13,
+   "dur": 2.198,
+   "end": 68.598,
    "text": "No ano seguinte, a gente não foi sozinho."
   },
   "L13": {
    "at": 70.0,
-   "dur": 4.53,
-   "end": 74.53,
+   "dur": 4.325,
+   "end": 74.325,
    "text": "A cidade nova inteira remou até a torre, cada um com a sua lanterna."
   },
   "L14": {
    "at": 77.4,
-   "dur": 4.27,
-   "end": 81.67,
+   "dur": 3.911,
+   "end": 81.311,
    "text": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo."
   },
   "L15": {
    "at": 83.6,
-   "dur": 4.13,
-   "end": 87.73,
+   "dur": 4.036,
+   "end": 87.636,
    "text": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino."
   }
  },
@@ -96,100 +96,100 @@
   {
    "id": "L1",
    "t0": 0.15,
-   "t1": 3.34,
+   "t1": 3.39,
    "text": "Quando a represa encheu, a cidade afundou inteira."
   },
   {
    "id": "L2",
-   "t0": 3.35,
+   "t0": 3.4,
    "t1": 5.84,
    "text": "Mas o sino continua tocando."
   },
   {
    "id": "L3",
    "t0": 5.85,
-   "t1": 12.1,
+   "t1": 12.027,
    "text": "Santa Rita ficou lá embaixo em 1979. Casa, praça, igreja."
   },
   {
    "id": "L4",
    "t0": 12.25,
-   "t1": 17.57,
+   "t1": 17.444,
    "text": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água."
   },
   {
    "id": "L5",
    "t0": 19.85,
-   "t1": 23.97,
+   "t1": 23.611,
    "text": "Eu tinha 10 anos. A Nina tinha 9, e nenhum medo."
   },
   {
    "id": "L6",
    "t0": 24.25,
-   "t1": 28.97,
+   "t1": 28.757,
    "text": "Naquele ano não choveu. A represa baixou, e a torre apareceu."
   },
   {
    "id": "L7",
    "t0": 34.25,
-   "t1": 39.97,
+   "t1": 39.544,
    "text": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna."
   },
   {
    "id": "L8",
    "t0": 42.45,
-   "t1": 45.37,
+   "t1": 45.23,
    "text": "O sino tocou. Bem na nossa frente."
   },
   {
    "id": "L9",
    "t0": 50.25,
-   "t1": 54.77,
+   "t1": 54.274,
    "text": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão."
   },
   {
    "id": "L10",
    "t0": 55.05,
-   "t1": 59.7,
+   "t1": 59.405,
    "text": "Toda noite de festa, ele remava até a torre e tocava o sino."
   },
   {
    "id": "L11",
-   "t0": 60.45,
-   "t1": 64.9,
+   "t0": 60.85,
+   "t1": 64.671,
    "text": "\"Pra cidade não esquecer o próprio aniversário\", ele disse."
   },
   {
    "id": "L12",
    "t0": 66.25,
-   "t1": 69.63,
+   "t1": 69.098,
    "text": "No ano seguinte, a gente não foi sozinho."
   },
   {
    "id": "L13",
    "t0": 69.85,
-   "t1": 75.03,
+   "t1": 74.825,
    "text": "A cidade nova inteira remou até a torre, cada um com a sua lanterna."
   },
   {
    "id": "L14",
    "t0": 77.25,
-   "t1": 82.17,
+   "t1": 81.811,
    "text": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo."
   },
   {
    "id": "L15",
    "t0": 83.45,
-   "t1": 88.23,
+   "t1": 88.136,
    "text": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino."
   }
  ],
  "HIT": {
   "dong": [
-   2.95,
+   3.25,
    10.9
   ],
-  "dong1": 16.6,
+  "dong1": 17.2,
   "drop": [
    25.2,
    31.0
@@ -201,8 +201,8 @@
   "dong2": 41.6,
   "wave": 51.8,
   "dong3": [
-   58.4,
-   60.0
+   59.0,
+   60.5
   ],
   "arrive": [
    66.2,

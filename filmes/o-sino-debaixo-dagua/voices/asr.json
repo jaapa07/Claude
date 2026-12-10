@@ -13,5 +13,70 @@
   "texto": "Mas o sino continua tocando.",
   "whisper": "mas o sino continua tocando.",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Santa Rita ficou lá embaixo em mil novecentos e setenta e nove. Casa, praça, igreja.",
+  "whisper": "Santa Rita ficou lá embaixo em 1979, casa, praça, igreja.",
+  "concordancia": 0.72
+ },
+ "L4": {
+  "texto": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água.",
+  "whisper": "Os pescadores juravam. Em certas noites, o sino tocava debaixo d'água.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Eu tinha dez anos. A Nina tinha nove, e nenhum medo.",
+  "whisper": "Eu tinha 10 anos, a Nina tinha 9 e nenhum medo.",
+  "concordancia": 0.818
+ },
+ "L6": {
+  "texto": "Naquele ano não choveu. A represa baixou, e a torre apareceu.",
+  "whisper": "Naquele ano não choveu, a represa baixou e a torre apareceu.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna.",
+  "whisper": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "O sino tocou. Bem na nossa frente.",
+  "whisper": "O sino tocou, bem na nossa frente.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão.",
+  "whisper": "Lá em cima tinha um velho, seu abílio, o antigo sacristão.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Toda noite de festa, ele remava até a torre e tocava o sino.",
+  "whisper": "Toda noite de festa, ele remava até a torre e tocava o sino.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Pra cidade não esquecer o próprio aniversário, ele disse.",
+  "whisper": "para a cidade não esquecer o próprio aniversário, ele disse.",
+  "concordancia": 0.842
+ },
+ "L12": {
+  "texto": "No ano seguinte, a gente não foi sozinho.",
+  "whisper": "No ano seguinte, a gente não foi sozinho.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "A cidade nova inteira remou até a torre, cada um com a sua lanterna.",
+  "whisper": "A cidade nova inteira remou até a torre, cada um com a sua lanterna.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo.",
+  "whisper": "e quando o sino tocou, Santa Rita acendeu as janelas lá embaixo.",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino.",
+  "whisper": "cidade nenhuma afunda de vez, não enquanto alguém toca o sino.",
+  "concordancia": 1.0
  }
 }

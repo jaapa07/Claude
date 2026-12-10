@@ -1,60 +1,60 @@
 1
-00:00:00,150 --> 00:00:03,340
+00:00:00,150 --> 00:00:03,390
 Quando a represa encheu, a cidade afundou inteira.
 
 2
-00:00:03,350 --> 00:00:05,840
+00:00:03,400 --> 00:00:05,840
 Mas o sino continua tocando.
 
 3
-00:00:05,850 --> 00:00:12,100
+00:00:05,850 --> 00:00:12,027
 Santa Rita ficou lá embaixo em 1979. Casa, praça, igreja.
 
 4
-00:00:12,250 --> 00:00:17,570
+00:00:12,250 --> 00:00:17,444
 Os pescadores juravam: em certas noites, o sino tocava debaixo d'água.
 
 5
-00:00:19,850 --> 00:00:23,970
+00:00:19,850 --> 00:00:23,611
 Eu tinha 10 anos. A Nina tinha 9, e nenhum medo.
 
 6
-00:00:24,250 --> 00:00:28,970
+00:00:24,250 --> 00:00:28,757
 Naquele ano não choveu. A represa baixou, e a torre apareceu.
 
 7
-00:00:34,250 --> 00:00:39,970
+00:00:34,250 --> 00:00:39,544
 Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna.
 
 8
-00:00:42,450 --> 00:00:45,370
+00:00:42,450 --> 00:00:45,230
 O sino tocou. Bem na nossa frente.
 
 9
-00:00:50,250 --> 00:00:54,770
+00:00:50,250 --> 00:00:54,274
 Lá em cima tinha um velho. Seu Abílio, o antigo sacristão.
 
 10
-00:00:55,050 --> 00:00:59,700
+00:00:55,050 --> 00:00:59,405
 Toda noite de festa, ele remava até a torre e tocava o sino.
 
 11
-00:01:00,450 --> 00:01:04,900
+00:01:00,850 --> 00:01:04,671
 "Pra cidade não esquecer o próprio aniversário", ele disse.
 
 12
-00:01:06,250 --> 00:01:09,630
+00:01:06,250 --> 00:01:09,098
 No ano seguinte, a gente não foi sozinho.
 
 13
-00:01:09,850 --> 00:01:15,030
+00:01:09,850 --> 00:01:14,825
 A cidade nova inteira remou até a torre, cada um com a sua lanterna.
 
 14
-00:01:17,250 --> 00:01:22,170
+00:01:17,250 --> 00:01:21,811
 E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo.
 
 15
-00:01:23,450 --> 00:01:28,230
+00:01:23,450 --> 00:01:28,136
 Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino.
 

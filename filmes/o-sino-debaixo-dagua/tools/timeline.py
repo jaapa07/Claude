@@ -5,8 +5,8 @@ V = os.path.join(HERE, 'voices')
 lines = {l['id']: l for l in json.load(open(os.path.join(V, 'lines.json'), encoding='utf-8'))}
 dur = json.load(open(os.path.join(V, 'dur.json'))) if os.path.exists(os.path.join(V, 'dur.json')) else {k: round(len(l['text']) / 15, 2) for k, l in lines.items()}
 DUR = 90.0
-AT = {'L1': .3, 'L2': 3.5, 'L3': 6.0, 'L4': 12.4, 'L5': 20.0, 'L6': 24.4, 'L7': 34.4, 'L8': 42.6,
-      'L9': 50.4, 'L10': 55.2, 'L11': 60.6, 'L12': 66.4, 'L13': 70.0, 'L14': 77.4, 'L15': 83.6}
+AT = {'L1': .3, 'L2': 3.55, 'L3': 6.0, 'L4': 12.4, 'L5': 20.0, 'L6': 24.4, 'L7': 34.4, 'L8': 42.6,
+      'L9': 50.4, 'L10': 55.2, 'L11': 61.0, 'L12': 66.4, 'L13': 70.0, 'L14': 77.4, 'L15': 83.6}
 L = {}
 for k, t in AT.items():
     d = dur[k]; L[k] = {'at': t, 'dur': d, 'end': round(t + d, 3), 'text': lines[k]['sub']}
@@ -20,10 +20,10 @@ for i, k in enumerate(ids):
     if i + 1 < len(ids): t1 = min(t1, L[ids[i + 1]]['at'] - .16)
     cues.append({'id': k, 't0': round(t0, 3), 't1': round(t1, 3), 'text': L[k]['text']})
 HIT = {
-  'dong': [2.95, 10.9], 'dong1': 16.6,
+  'dong': [3.25, 10.9], 'dong1': 17.2,
   'drop': [25.2, 31.0],
   'row': [34.0, 50.0], 'dong2': 41.6,
-  'wave': 51.8, 'dong3': [58.4, 60.0],
+  'wave': 51.8, 'dong3': [59.0, 60.5],
   'arrive': [66.2, 72], 'dong4': [74.6, 76.2], 'down': [76.6, 81.8], 'windows': [78.6, 84.5], 'end': 89.2,
 }
 SHOTS = [['S0', 0.0, None], ['S1', 12.0, 'dissolve'], ['S2', 19.5, 'dissolve'], ['S3', 34.0, 'dissolve'], ['S4', 50.0, 'dissolve'], ['S5', 66.0, 'dissolve']]

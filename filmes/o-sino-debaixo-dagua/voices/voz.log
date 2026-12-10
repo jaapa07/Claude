@@ -4,3 +4,17 @@
 REF: 6.58s  1.00  «Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.»
 L1: 2.94s  1.00  «Quando a represa encheu, a cidade afundou inteira.»
 L2: 2.01s  1.00  «mas o sino continua tocando.»
+L3: 5.53s  0.72  «Santa Rita ficou lá embaixo em 1979, casa, praça, igreja.»
+L4: 4.54s  1.00  «Os pescadores juravam. Em certas noites, o sino tocava debaixo d'água.»
+L5: 3.11s  0.82  «Eu tinha 10 anos, a Nina tinha 9 e nenhum medo.»
+L6: 3.86s  1.00  «Naquele ano não choveu, a represa baixou e a torre apareceu.»
+L7: 4.64s  1.00  «Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna.»
+L8: 2.13s  1.00  «O sino tocou, bem na nossa frente.»
+L9: 3.37s  1.00  «Lá em cima tinha um velho, seu abílio, o antigo sacristão.»
+L10: 3.71s  1.00  «Toda noite de festa, ele remava até a torre e tocava o sino.»
+L11: 3.17s  0.84  «para a cidade não esquecer o próprio aniversário, ele disse.»
+L12: 2.20s  1.00  «No ano seguinte, a gente não foi sozinho.»
+L13: 4.33s  1.00  «A cidade nova inteira remou até a torre, cada um com a sua lanterna.»
+L14: 3.91s  1.00  «e quando o sino tocou, Santa Rita acendeu as janelas lá embaixo.»
+L15: 4.04s  1.00  «cidade nenhuma afunda de vez, não enquanto alguém toca o sino.»
+dur total 60.1 s · abaixo de 0.85: ['L3', 'L5', 'L11']

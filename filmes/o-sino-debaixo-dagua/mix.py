@@ -128,7 +128,7 @@ add(fx, whoosh(1.4), H['down'][0] + .4, db(-30), 0); add(fx, plunge(), H['down']
 add(fx, splash(.5), 14.8, db(-32), .3)
 for t in np.arange(H['row'][0] + .55, H['dong2'] - .3, 2.1): add(fx, splash(.8), t, db(-27), -.1); add(fx, creak(), t - .5, db(-40), -.1)
 for i in range(22): add(fx, splash(rng.uniform(.4, .9)), H['arrive'][0] + rng.uniform(0, 7.5), db(-31), rng.uniform(-.7, .7))
-for t in [58.2, 59.8]: add(fx, creak(), t - .2, db(-36), .05)                                    # the bell rope
+for t in H['dong3']: add(fx, creak(), t - .2, db(-36), .05)                                    # the bell rope
 fx *= env_lin([(0, 1), (DUR - .6, 1), (DUR, 0), (DUR + 1, 0)])[:, None]
 
 # ———————————————— voice ————————————————
