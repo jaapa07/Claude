@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de site</title>
+<meta name="claude:search" content="Um gerador de sites em português: preencha nome, slogan, cores, estilo, serviços, perguntas frequentes e contato, e veja o site de uma página montado ao vivo numa prévia de navegador. Alterna entre visão de computador e de celular e copia o HTML pronto. Funciona como um construtor de landing page ou criador de site institucional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, confident and quick
+   IDEA a print shop proof bench: the order form on the left, the press proof on the right
+   PICTURE the generated site itself, live inside a browser frame, filling most of the screen
+   COLOUR white, black, cobalt #1240e0 title strip, pale #eef2ff panels; night #0a0d18
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: slim cobalt strip, form column 380px, proof fills the rest; phone: title, proof, form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf6);--mut:light-dark(#4a5163,#a3abc2);--pan:light-dark(#eef2ff,#131a30);--ln:light-dark(#cfd7f3,#26304f);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--fld:light-dark(#fff,#0d1324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.strip{background:var(--co);color:#fff;padding:14px max(2vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.strip h1{font-size:clamp(24px,3vw,32px);font-weight:700}
+.strip p{margin:0;font-size:14px;opacity:.9}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:#fff;color:var(--co);border-color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.seg button:focus-visible{outline:3px solid #ffb020;outline-offset:2px}
+.btn:hover{filter:brightness(1.08)}
+.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);height:calc(100% - 72px)}
+.form{overflow-y:auto;padding:18px max(1.4vw,16px) 40px;border-right:1px solid var(--ln);background:var(--bg)}
+.proof{background:var(--pan);padding:18px max(2vw,16px);display:flex;flex-direction:column;gap:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1.5px solid var(--ln);border-radius:9px;overflow:hidden;background:var(--fld)}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--co);color:#fff}
+.browser{flex:1;display:flex;flex-direction:column;background:var(--fld);border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-inline:auto;width:100%;transition:max-width .35s ease;min-height:520px}
+.browser.mob{max-width:400px}
+.chrome{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--ln);background:var(--pan)}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:var(--ln)}
+.url{flex:1;font-size:13px;color:var(--mut);background:var(--fld);border:1px solid var(--ln);border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+iframe{flex:1;width:100%;border:0;background:#fff}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:600 18px "Space Grotesk",sans-serif;margin-bottom:10px;padding:0}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+input[type=text],input[type=email],textarea,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1.5px solid var(--ln);border-radius:8px;background:var(--fld);color:var(--ink)}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.presets button{font:500 14px Inter,sans-serif;min-height:44px;border:1.5px solid var(--ln);border-radius:8px;background:var(--pan);color:var(--ink);cursor:pointer;text-align:start;padding:6px 12px}
+.presets button:hover{border-color:var(--co2)}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.styles label{margin:0;border:1.5px solid var(--ln);border-radius:8px;padding:10px;cursor:pointer;text-align:center;background:var(--fld)}
+.styles input{position:absolute;opacity:0}
+.styles label:has(input:checked){border-color:var(--co2);box-shadow:inset 0 0 0 1.5px var(--co2)}
+.styles b{display:block;font-size:20px;line-height:1.1}
+.styles span{font-size:13px;color:var(--mut)}
+.col{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ln);border-radius:8px;padding:6px 10px;background:var(--fld)}
+.col input{width:36px;height:32px;border:0;padding:0;background:none;cursor:pointer}
+.col span{font-size:14px;font-variant-numeric:tabular-nums}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;align-items:center;gap:8px;margin:0;border:1.5px solid var(--ln);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;background:var(--fld)}
+.chk input{width:18px;height:18px;accent-color:var(--co)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.note{font-size:13px;color:var(--mut);margin:0}
+@media(max-width:900px){html,body{height:auto}.wrap{grid-template-columns:minmax(0,1fr);height:auto}.proof{order:-1}.browser{min-height:70svh}.form{border-right:0;overflow:visible}}
+@media(prefers-reduced-motion:reduce){.browser,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip">
+  <div><h1>Gerador de site</h1><p>Preencha à esquerda, veja o site pronto à direita e copie o HTML.</p></div>
+  <div class="acts">
+    <button class="btn" id="reset" type="button">Recomeçar</button>
+    <button class="btn" id="open" type="button">Abrir em nova aba</button>
+    <button class="btn solid" id="copy" type="button">Copiar HTML</button>
+  </div>
+</header>
+<main class="wrap">
+  <form class="form" id="f" autocomplete="off">
+    <fieldset>
+      <legend>Começar de um modelo</legend>
+      <div class="presets" id="presets"></div>
+      <p class="hint">Os modelos trazem textos de exemplo para você trocar.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Identidade</legend>
+      <label for="name">Nome</label><input type="text" id="name">
+      <label for="tagline">Frase principal</label><input type="text" id="tagline">
+      <label for="about">Sobre (um ou dois parágrafos)</label><textarea id="about"></textarea>
+      <label for="cta">Texto do botão principal</label><input type="text" id="cta">
+    </fieldset>
+    <fieldset>
+      <legend>Aparência</legend>
+      <div class="styles" id="styles"></div>
+      <div class="row2" style="margin-top:10px">
+        <div><label for="c1">Cor principal</label><div class="col"><input type="color" id="c1"><span id="c1v"></span></div></div>
+        <div><label for="c2">Cor de destaque</label><div class="col"><input type="color" id="c2"><span id="c2v"></span></div></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Seções</legend>
+      <div class="chk" id="secs"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Serviços</legend>
+      <label for="services">Um por linha: título | descrição</label><textarea id="services" style="min-height:130px"></textarea>
+    </fieldset>
+    <fieldset>
+      <legend>Números</legend>
+      <label for="stats">Um por linha: número | legenda</label><textarea id="stats"></textarea>
+      <p class="hint">Use só números reais do seu negócio.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Perguntas frequentes</legend>
+      <label for="faq">Uma por linha: pergunta | resposta</label><textarea id="faq"></textarea>
+    </fieldset>
+    <fieldset>
+      <legend>Contato</legend>
+      <div class="row2">
+        <div><label for="phone">Telefone / WhatsApp</label><input type="text" id="phone"></div>
+        <div><label for="email">E-mail</label><input type="email" id="email"></div>
+      </div>
+      <label for="addr">Endereço</label><input type="text" id="addr">
+      <label for="hours">Horário</label><input type="text" id="hours">
+      <label for="insta">Instagram (sem @)</label><input type="text" id="insta">
+    </fieldset>
+    <p class="note">Seu rascunho fica salvo neste navegador.</p>
+  </form>
+  <section class="proof" aria-label="Prévia">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Tamanho da prévia">
+        <button type="button" id="vDesk" aria-pressed="true">Computador</button>
+        <button type="button" id="vMob" aria-pressed="false">Celular</button>
+      </div>
+      <span class="note" id="size"></span>
+    </div>
+    <div class="browser" id="browser">
+      <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="url">meusite.com.br</div></div>
+      <iframe id="pv" title="Prévia do site gerado"></iframe>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const PRESETS={
+  cafe:{label:"Café e padaria",name:"Café Grão Dourado",tagline:"Pão quentinho às 7h e o melhor espresso do bairro.",about:"Somos uma padaria de bairro com fornada própria todos os dias. Trabalhamos com café especial de pequenos produtores do sul de Minas e fermentação natural.\nVenha tomar café da manhã, levar um pão de fermentação longa ou encomendar bolos para o fim de semana.",cta:"Ver cardápio",style:"classico",c1:"#5b2e1a",c2:"#e8a33d",services:"Café da manhã | Pães, frios, ovos mexidos e café coado até as 11h.\nEspresso e filtrados | Grãos especiais torrados toda semana.\nEncomendas | Bolos, tortas e salgados para festas com 48h de antecedência.",stats:"7h | abrimos todos os dias\n48h | de fermentação no pão de casa",faq:"Vocês fazem entrega? | Sim, pelos aplicativos e por WhatsApp num raio de 4 km.\nTem opção sem glúten? | Temos bolos e pães sem glúten às sextas e sábados.",phone:"(11) 95555-0142",email:"ola@graodourado.com.br",addr:"Rua das Laranjeiras, 120 – São Paulo, SP",hours:"Seg a sáb 7h–19h · Dom 7h–13h",insta:"graodourado",secs:{sobre:1,servicos:1,numeros:1,faq:1,contato:1}},
+  consult:{label:"Consultoria",name:"Rumo Consultoria",tagline:"Processos mais simples, equipes mais leves e números que fecham.",about:"Ajudamos empresas de médio porte a organizar operações, finanças e indicadores. Começamos com um diagnóstico de duas semanas e entregamos um plano com prioridades claras.\nTrabalhamos junto com o seu time até as mudanças virarem rotina.",cta:"Agendar conversa",style:"minimal",c1:"#0f3d3e",c2:"#f25c3b",services:"Diagnóstico operacional | Mapeamos processos, gargalos e custos em duas semanas.\nGestão por indicadores | Montamos painéis e rituais de acompanhamento.\nReestruturação financeira | Fluxo de caixa, precificação e renegociação.",stats:"2 semanas | de diagnóstico inicial\n3 frentes | operação, finanças e pessoas",faq:"Atendem empresas fora de São Paulo? | Sim, presencialmente ou de forma remota.\nQuanto tempo dura um projeto? | Em geral de 3 a 6 meses.",phone:"(11) 95555-0188",email:"contato@rumoconsultoria.com.br",addr:"Av. Paulista, 1000 – São Paulo, SP",hours:"Seg a sex 9h–18h",insta:"rumoconsultoria",secs:{sobre:1,servicos:1,numeros:1,faq:1,contato:1}},
+  foto:{label:"Fotógrafo",name:"Lia Moreno Fotografia",tagline:"Retratos e casamentos com luz natural e sem poses forçadas.",about:"Fotografo pessoas há anos, sempre buscando momentos reais. Cada ensaio começa com uma conversa para entender a sua história.\nAtendo em todo o estado e viajo para casamentos em outras cidades.",cta:"Pedir orçamento",style:"bold",c1:"#1d1b2f",c2:"#ff7a59",services:"Casamentos | Cobertura completa do making of à festa.\nEnsaios | Gestante, família, casal e retrato individual.\nCorporativo | Fotos de equipe e retratos para LinkedIn.",stats:"",faq:"Em quanto tempo recebo as fotos? | Ensaios em até 15 dias, casamentos em até 45 dias.\nPosso escolher o local? | Sim, sugiro locais com boa luz se você não tiver um em mente.",phone:"(21) 95555-0173",email:"lia@liamoreno.com.br",addr:"Rio de Janeiro, RJ",hours:"Atendimento com hora marcada",insta:"liamorenofoto",secs:{sobre:1,servicos:1,numeros:0,faq:1,contato:1}},
+  log:{label:"Transportadora",name:"Via Norte Logística",tagline:"Carga fracionada e lotação com rastreio do pedido até a entrega.",about:"Operamos rotas regulares entre o Sudeste e o Sul com frota própria e parceiros homologados.\nCada embarque tem rastreio em tempo real e um atendente responsável do início ao fim.",cta:"Cotar frete",style:"bold",c1:"#0b3a8c",c2:"#ffc53d",services:"Carga fracionada | Coletas diárias e consolidação em centro de distribuição.\nLotação | Caminhões dedicados para cargas completas.\nArmazenagem | Estoque, separação e expedição de pedidos.",stats:"24h | para responder cotações\n7 estados | atendidos com rotas regulares",faq:"Vocês atendem e-commerce? | Sim, com coleta diária e integração por planilha ou API.\nComo acompanho minha carga? | Pelo link de rastreio enviado no embarque.",phone:"(47) 95555-0110",email:"comercial@vianorte.com.br",addr:"Rod. BR-101, km 40 – Joinville, SC",hours:"Seg a sex 7h–19h",insta:"vianortelog",secs:{sobre:1,servicos:1,numeros:1,faq:1,contato:1}}
+};
+const STYLES={classico:{n:"Clássico",h:"Playfair Display",b:"Source Sans 3",hw:700,r:4},bold:{n:"Marcante",h:"Archivo Black",b:"Archivo",hw:400,r:16},minimal:{n:"Minimal",h:"DM Sans",b:"DM Sans",hw:700,r:10}};
+const SECS={sobre:"Sobre",servicos:"Serviços",numeros:"Números",faq:"Perguntas",contato:"Contato"};
+const FIELDS=["name","tagline","about","cta","services","stats","faq","phone","email","addr","hours","insta"];
+const KEY="gerador-site-v1";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lines=t=>String(t||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf("|");return i<0?[l,""]:[l.slice(0,i).trim(),l.slice(i+1).trim()]});
+const slug=t=>String(t||"meusite").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"")||"meusite";
+let st;
+
+$("presets").innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button type="button" data-p="${k}">${p.label}</button>`).join("");
+$("styles").innerHTML=Object.entries(STYLES).map(([k,s])=>`<label><input type="radio" name="style" value="${k}" id="st-${k}"><b style="font-family:'${s.h}',serif;font-weight:${s.hw}">Aa</b><span>${s.n}</span></label>`).join("");
+$("secs").innerHTML=Object.entries(SECS).map(([k,n])=>`<label><input type="checkbox" id="sec-${k}" data-s="${k}">${n}</label>`).join("");
+document.head.insertAdjacentHTML("beforeend",`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Archivo+Black&family=DM+Sans:wght@700&display=swap">`);
+
+function fill(s){
+  st=JSON.parse(JSON.stringify(s));
+  FIELDS.forEach(k=>$(k).value=st[k]||"");
+  $("c1").value=st.c1;$("c2").value=st.c2;
+  const r=$("st-"+st.style);if(r)r.checked=true;
+  Object.keys(SECS).forEach(k=>$("sec-"+k).checked=!!st.secs[k]);
+  render();
+}
+function read(){
+  FIELDS.forEach(k=>st[k]=$(k).value);
+  st.c1=$("c1").value;st.c2=$("c2").value;
+  st.style=(document.querySelector("input[name=style]:checked")||{}).value||"minimal";
+  Object.keys(SECS).forEach(k=>st.secs[k]=$("sec-"+k).checked?1:0);
+}
+function hexMix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function lum(h){const [r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
+function onC(h){return lum(h)>.45?"#111111":"#ffffff"}
+
+function hero(c1,c2){
+  let s=7,out="";const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<14;i++){const x=(rnd()*600).toFixed(0),y=(rnd()*260).toFixed(0),r=(4+rnd()*10).toFixed(0);out+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c2}" opacity="${(.25+rnd()*.5).toFixed(2)}"/>`}
+  return `<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hexMix(c1,"#ffffff",.25)}"/><stop offset="1" stop-color="${c1}"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${hexMix(c2,c1,.35)}"/></linearGradient></defs><rect width="600" height="420" fill="url(#g1)"/>${out}<circle cx="410" cy="170" r="110" fill="url(#g2)"/><circle cx="380" cy="140" r="38" fill="#ffffff" opacity=".22"/><path d="M0 300 C120 250 220 330 340 290 S520 230 600 270 V420 H0Z" fill="${hexMix(c1,"#000000",.25)}"/><path d="M0 350 C140 320 260 380 400 345 S560 320 600 335 V420 H0Z" fill="${hexMix(c1,"#000000",.45)}"/><rect x="0" y="395" width="600" height="25" fill="${hexMix(c1,"#000000",.6)}"/></svg>`;
+}
+
+function gen(s){
+  const S=STYLES[s.style]||STYLES.minimal,c1=s.c1,c2=s.c2,on1=onC(c1),on2=onC(c2);
+  const fam=[S.h,S.b].filter((v,i,a)=>a.indexOf(v)===i).map(f=>"family="+f.replace(/ /g,"+")+":wght@400;600;700").join("&").replace("Archivo+Black:wght@400;600;700","Archivo+Black");
+  const sv=lines(s.services),stt=lines(s.stats),fq=lines(s.faq),sec=s.secs;
+  const nav=[sec.sobre&&["sobre","Sobre"],sec.servicos&&sv.length&&["servicos","Serviços"],sec.faq&&fq.length&&["faq","Dúvidas"],sec.contato&&["contato","Contato"]].filter(Boolean);
+  const wa=String(s.phone||"").replace(/\D/g,"");
+  const ctaHref=sec.contato?"#contato":"#";
+  const paras=String(s.about||"").split("\n").filter(l=>l.trim()).map(p=>`<p>${esc(p)}</p>`).join("");
+  const yr=new Date().getFullYear();
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(s.name||"Meu site")}</title>
+<meta name="description" content="${esc(s.tagline)}">
+<link href="https://fonts.googleapis.com/css2?${fam}&display=swap" rel="stylesheet">
+<style>
+:root{--c1:${c1};--c2:${c2};--on1:${on1};--on2:${on2};--soft:${hexMix(c1,"#ffffff",.92)};--r:${S.r}px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.6 "${S.b}",system-ui,sans-serif;color:#16181d;background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:"${S.h}",Georgia,sans-serif;font-weight:${S.hw};line-height:1.08;letter-spacing:-.015em;margin:0 0 .4em}
+a{color:inherit}
+.in{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{background:var(--c1);color:var(--on1)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:64px}
+nav b{font-family:"${S.h}",sans-serif;font-weight:${S.hw};font-size:20px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;opacity:.9}
+.hero{background:var(--c1);color:var(--on1)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(32px,6vw,80px)}
+.hero h1{font-size:clamp(34px,5vw,58px)}
+.hero p{font-size:19px;opacity:.92;max-width:32em;margin:0 0 24px}
+.art{aspect-ratio:10/7;border-radius:var(--r);overflow:hidden}.art svg{width:100%;height:100%;display:block}
+.cta{display:inline-block;background:var(--c2);color:var(--on2);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:var(--r)}
+section{padding-block:clamp(44px,7vw,88px)}
+section h2{font-size:clamp(28px,3.6vw,40px)}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
+.card{background:#fff;border:1px solid ${hexMix(c1,"#ffffff",.8)};border-radius:var(--r);padding:24px}
+.card h3{font-size:21px}.card p{margin:0;color:#444a55}
+.card i{display:block;width:40px;height:40px;border-radius:calc(var(--r)/1.5 + 4px);background:var(--c2);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.stats div{border-top:3px solid var(--c2);padding-top:12px}
+.stats b{display:block;font-family:"${S.h}",sans-serif;font-weight:${S.hw};font-size:clamp(34px,4vw,48px);color:var(--c1);line-height:1.1;white-space:nowrap}
+details{border-bottom:1px solid #dde1e8;padding:16px 0}
+summary{font-weight:700;cursor:pointer;font-size:18px}
+details p{margin:10px 0 0;color:#444a55}
+.ct{background:var(--c1);color:var(--on1)}
+.ct dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:20px 0 28px}
+.ct dt{font-size:14px;opacity:.75}.ct dd{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+footer{background:${hexMix(c1,"#000000",.4)};color:#fff;font-size:14px;padding:22px 0}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:720px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}nav ul{gap:4px 14px}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>${esc(s.name)}</b><ul>${nav.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join("")}</ul></div></nav>
+<header class="hero"><div class="in"><div><h1>${esc(s.name)}</h1><p>${esc(s.tagline)}</p>${s.cta?`<a class="cta" href="${ctaHref}">${esc(s.cta)}</a>`:""}</div><div class="art">${hero(c1,c2)}</div></div></header>
+${sec.sobre&&paras?`<section id="sobre"><div class="in two"><h2>Sobre nós</h2><div>${paras}</div></div></section>`:""}
+${sec.servicos&&sv.length?`<section id="servicos" class="alt"><div class="in"><h2>O que fazemos</h2><div class="cards">${sv.map(([t,d])=>`<div class="card"><i></i><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div></div></section>`:""}
+${sec.numeros&&stt.length?`<section><div class="in stats">${stt.map(([n,l])=>`<div><b>${esc(n)}</b>${esc(l)}</div>`).join("")}</div></section>`:""}
+${sec.faq&&fq.length?`<section id="faq"${sec.numeros&&stt.length?' class="alt"':""}><div class="in two"><h2>Perguntas frequentes</h2><div>${fq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></div></section>`:""}
+${sec.contato?`<section id="contato" class="ct"><div class="in"><h2>Fale com a gente</h2><dl>${[["Telefone",s.phone],["E-mail",s.email],["Endereço",s.addr],["Horário",s.hours],["Instagram",s.insta&&"@"+s.insta]].filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${wa?`<a class="cta" href="https://wa.me/55${esc(wa)}">Chamar no WhatsApp</a>`:s.email?`<a class="cta" href="mailto:${esc(s.email)}">Enviar e-mail</a>`:""}</div></section>`:""}
+<footer><div class="in"><span>© ${yr} ${esc(s.name)}</span>${s.insta?`<a href="https://instagram.com/${esc(s.insta)}">@${esc(s.insta)}</a>`:""}</div></footer>
+</body>
+</html>`;
+}
+
+let html="";
+function render(){
+  html=gen(st);
+  $("pv").srcdoc=html;
+  $("url").textContent=slug(st.name)+".com.br";
+  $("c1v").textContent=st.c1.toUpperCase();$("c2v").textContent=st.c2.toUpperCase();
+  $("size").textContent=(new Blob([html]).size/1024).toFixed(1).replace(".",",")+" KB de HTML";
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+}
+let tm;
+$("f").addEventListener("input",()=>{read();clearTimeout(tm);tm=setTimeout(render,180)});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){fill(PRESETS[b.dataset.p]);toast("Modelo "+PRESETS[b.dataset.p].label+" aplicado")}});
+$("reset").addEventListener("click",()=>{fill(PRESETS.cafe);toast("Rascunho recomeçado")});
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800)}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(html);toast("HTML copiado. Cole num arquivo index.html")}catch(e){toast("Não foi possível copiar neste navegador")}});
+$("open").addEventListener("click",()=>{try{const u=URL.createObjectURL(new Blob([html],{type:"text/html"}));const w=window.open(u,"_blank");if(!w)toast("O navegador bloqueou a nova aba; use Copiar HTML")}catch(e){toast("Use Copiar HTML")}});
+const setV=m=>{$("browser").classList.toggle("mob",m);$("vMob").setAttribute("aria-pressed",m);$("vDesk").setAttribute("aria-pressed",!m)};
+$("vDesk").addEventListener("click",()=>setV(false));$("vMob").addEventListener("click",()=>setV(true));
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+fill(saved&&saved.secs?Object.assign({},PRESETS.cafe,saved):PRESETS.cafe);
+}
+</script>
+</body>
+</html>
