@@ -67,7 +67,8 @@ function genPlayer(pos, target, age, nat, clubId) {
   if (pos !== 'GOL' && chance(0.4)) { const opts = Object.keys(NEAR).map(k => k.split('-')).filter(x => x.includes(pos)).map(x => x[0] === pos ? x[1] : x[0]); if (opts.length) p.alt = [pick(opts)]; }
   const o = ovr(p);
   const young = age <= 23 ? (24 - age) : 0;
-  p.pot = clamp(o + Math.round(young * rf(0.5, 2.6) + rf(0, 4)), o, 95);
+  let pot = o + young * rf(0.5, 2.6) + rf(0, 4); if (pot > 84) pot = 84 + (pot - 84) * 0.45;
+  p.pot = clamp(Math.round(pot), o, 95);
   return p;
 }
 function valueOf(p) {
@@ -90,6 +91,9 @@ function genClubName(country, city) {
   if (L === 'es') return `${pre} ${root} de ${city}`;
   if (L === 'sp') return `${pre} ${root} ${city}`;
   if (L === 'fr') return `${pre} ${root} de ${city}`;
+  if (L === 'tr') return `${city} ${root}spor`;
+  if (L === 'sc') return `${city} ${root} ${pre}`;
+  if (L === 'gr' || L === 'ru') return `${pre} ${root} ${city}`;
   return `${pre} ${root} ${city}`;
 }
 function makeClub(country, seed, rep) {
@@ -108,7 +112,9 @@ function makeClub(country, seed, rep) {
 }
 function squadFor(club, country) {
   const lvl = 28 + club.rep * 0.52 + Math.log2(1 + country.wealth) * 2.5;
-  const plan = [['GOL', 3], ['ZAG', 4], ['LAT', 4], ['VOL', 3], ['MEI', 3], ['PON', 3], ['ATA', 4]];
+  const small = club.rep < 55 && country.wealth < 1;
+  club.sq = small ? 20 : 24;
+  const plan = small ? [['GOL', 2], ['ZAG', 3], ['LAT', 3], ['VOL', 3], ['MEI', 3], ['PON', 3], ['ATA', 3]] : [['GOL', 3], ['ZAG', 4], ['LAT', 4], ['VOL', 3], ['MEI', 3], ['PON', 3], ['ATA', 4]];
   const ids = [];
   for (const [pos, n] of plan) {
     for (let i = 0; i < n; i++) {
@@ -118,6 +124,7 @@ function squadFor(club, country) {
       let nat = country.nat;
       if (country.cont === 'EUR' && chance(club.rep > 80 ? 0.4 : 0.22)) nat = pick(['br', 'es', 'es', 'fr', 'pt', 'en', 'it', 'de', 'nl']);
       else if (country.cont === 'SUL' && chance(0.1)) nat = pick(['br', 'es']);
+      else if (country.cont === 'NCA' && chance(club.rep > 65 ? 0.3 : 0.12)) nat = pick(['br', 'es', 'es', 'en', 'fr']);
       const p = genPlayer(pos, target, age, nat, club.id);
       p.wage = fairWage(p, country.wealth);
       p.until = 2027 + ri(0, 3);
@@ -150,7 +157,7 @@ let S = null; // estado global do jogo
 function buildWorld(seed) {
   seedRng(seed);
   NEXT_PID = 1; NEXT_CID = 1;
-  S = { v: 1, seed, season: 2027, week: 1, slot: 0, clubs: {}, players: {}, comps: {}, leagues: [], countries: {}, inbox: [], news: [], known: {}, user: null, history: [], champions: [], nid: 1, pending: [], market: [], log: [] };
+  S = { v: 2, seed, season: 2027, week: 1, slot: 0, clubs: {}, players: {}, comps: {}, leagues: [], countries: {}, inbox: [], news: [], known: {}, user: null, history: [], champions: [], nid: 1, pending: [], market: [], log: [] };
   for (const co of COUNTRIES) {
     const total = sum(co.tiers.map(t => t[1]));
     const clubs = [];
@@ -160,8 +167,8 @@ function buildWorld(seed) {
     while (clubs.length < total) {
       const city = cities[ci++ % cities.length];
       const tierIdx = Math.floor(clubs.length / (total / co.tiers.length));
-      const maxRep = co.seeds.length ? Math.min(...co.seeds.map(s => s[5])) - 2 : 70;
-      const rep = clamp(Math.round(maxRep - tierIdx * 11 - rf(0, 12)), 12, 75);
+      const maxRep = co.seeds.length ? Math.min(...co.seeds.map(s => s[5])) - 2 : Math.round(40 + co.wealth * 30);
+      const rep = clamp(Math.round(maxRep - tierIdx * (co.cont === 'EUR' && co.wealth >= 1.4 ? 7 : 11) - rf(0, 12)), 12, 75);
       let name = genClubName(co, city), guard = 0;
       while (clubs.some(c => c.name === name) && guard++ < 20) name = genClubName(co, city);
       let c1 = pick(PALETTE), c2 = pick(PALETTE); while (colorDist(c1, c2) < 150) c2 = pick(PALETTE);

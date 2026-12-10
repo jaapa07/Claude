@@ -143,7 +143,7 @@ const COUNTRIES = [
     cities: ['Maracaibo','Valencia','Barquisimeto','Mérida','Maturín','Puerto La Cruz','Barinas','Cumaná','Maracay','Ciudad Guayana','Coro','Acarigua'],
     seeds: [['Club Rojo Caraqueño', 'Caracas', '#d1121b', '#ffffff', 'liso', 60], ['Club Táchira Aurinegro', 'San Cristóbal', '#f4c300', '#111111', 'listras', 58]] },
   // ---------------- Europa ----------------
-  { id: 'ING', name: 'Inglaterra', cont: 'EUR', lang: 'en', nat: 'en', wealth: 4, tiers: [['Premier League Insular', 20]], move: 0,
+  { id: 'ING', name: 'Inglaterra', cont: 'EUR', lang: 'en', nat: 'en', wealth: 4, tiers: [['Liga Insular', 20]], move: 0,
     cities: ['Leeds','Sheffield','Bristol','Nottingham','Leicester','Coventry','Norwich','Ipswich','Brighton','Southampton','Portsmouth','Derby','Hull','Stoke','Wolverhampton','Bournemouth','Plymouth','Reading','Sunderland','Middlesbrough','Blackburn','Burnley'],
     seeds: [['Mersey Redbirds', 'Liverpool', '#c8102e', '#ffffff', 'liso', 91], ['Manchester Skyblues', 'Manchester', '#7cc0ea', '#ffffff', 'liso', 92], ['Stretford Athletic', 'Manchester', '#d1121b', '#ffffff', 'liso', 86], ['Islington Reds', 'London', '#d1121b', '#ffffff', 'metade', 90], ['Thames Blues', 'London', '#034694', '#ffffff', 'liso', 87], ['Seven Sisters FC', 'London', '#ffffff', '#14213d', 'liso', 84], ['Tyneside United', 'Newcastle', '#111111', '#ffffff', 'listras', 83], ['Midlands Claret', 'Birmingham', '#7a1f2b', '#7cc0ea', 'metade', 81]] },
   { id: 'ESP', name: 'Espanha', cont: 'EUR', lang: 'sp', nat: 'es', wealth: 3, tiers: [['Liga Ibérica', 20]], move: 0,
@@ -152,7 +152,7 @@ const COUNTRIES = [
   { id: 'ITA', name: 'Itália', cont: 'EUR', lang: 'it', nat: 'it', wealth: 2.6, tiers: [['Serie Peninsulare', 20]], move: 0,
     cities: ['Bologna','Genova','Verona','Udine','Cagliari','Lecce','Parma','Empoli','Sassuolo','Monza','Salerno','Bari','Palermo','Cremona','Como','Venezia','Pisa','Frosinone'],
     seeds: [['Augusta Taurinorum FC', 'Torino', '#ffffff', '#111111', 'listras', 90], ['Milano Rossonera', 'Milano', '#d1121b', '#111111', 'listras', 88], ['Milano Nerazzurra', 'Milano', '#1d4fa3', '#111111', 'listras', 90], ['Roma Giallorossa', 'Roma', '#8e1f2f', '#f0bc42', 'liso', 84], ['Roma Aquile Celesti', 'Roma', '#87d8f7', '#ffffff', 'liso', 83], ['Partenope Azzurri', 'Napoli', '#12a0d7', '#ffffff', 'liso', 87], ['Orobica Bergamo', 'Bergamo', '#1d4fa3', '#111111', 'listras', 85], ['Firenze Gigliata', 'Firenze', '#5b2a86', '#ffffff', 'liso', 80]] },
-  { id: 'ALE', name: 'Alemanha', cont: 'EUR', lang: 'de', nat: 'de', wealth: 2.6, tiers: [['Bundesliga Germânica', 18]], move: 0,
+  { id: 'ALE', name: 'Alemanha', cont: 'EUR', lang: 'de', nat: 'de', wealth: 2.6, tiers: [['Liga Germânica', 18]], move: 0,
     cities: ['Hamburg','Bremen','Köln','Hannover','Mainz','Freiburg','Augsburg','Wolfsburg','Bochum','Gelsenkirchen','Mönchengladbach','Hoffenheim','Berlin','Heidenheim','Kiel','Darmstadt'],
     seeds: [['FC Isar München', 'München', '#dc052d', '#ffffff', 'liso', 94], ['Ruhr Schwarzgelb', 'Dortmund', '#fde100', '#111111', 'liso', 87], ['TSV Rheinufer', 'Leverkusen', '#e32221', '#111111', 'liso', 86], ['SC Messestadt', 'Leipzig', '#ffffff', '#dd0741', 'liso', 84], ['Mainadler Frankfurt', 'Frankfurt', '#111111', '#e1000f', 'liso', 81], ['Schwaben Rot-Weiß', 'Stuttgart', '#ffffff', '#e32219', 'faixa', 80]] },
   { id: 'FRA', name: 'França', cont: 'EUR', lang: 'fr', nat: 'fr', wealth: 2, tiers: [['Ligue Hexagonale', 18]], move: 0,
@@ -161,7 +161,7 @@ const COUNTRIES = [
   { id: 'POR', name: 'Portugal', cont: 'EUR', lang: 'pt', nat: 'pt', wealth: 1.4, tiers: [['Liga Lusitana', 18]], move: 0,
     cities: ['Coimbra','Funchal','Guimarães','Faro','Aveiro','Viseu','Leiria','Setúbal','Barcelos','Famalicão','Chaves','Arouca','Estoril','Vizela','Portimão','Tondela'],
     seeds: [['Lisboa Encarnada', 'Lisboa', '#e20e0e', '#ffffff', 'liso', 86], ['C.F. Verde Lisboeta', 'Lisboa', '#008057', '#ffffff', 'horiz', 85], ['Invicta F.C.', 'Porto', '#1d4fa3', '#ffffff', 'listras', 86], ['Augusta Bracara', 'Braga', '#d1121b', '#ffffff', 'liso', 78]] },
-  { id: 'HOL', name: 'Holanda', cont: 'EUR', lang: 'nl', nat: 'nl', wealth: 1.4, tiers: [['Eredivisie Neerlandesa', 18]], move: 0,
+  { id: 'HOL', name: 'Holanda', cont: 'EUR', lang: 'nl', nat: 'nl', wealth: 1.4, tiers: [['Liga Neerlandesa', 18]], move: 0,
     cities: ['Utrecht','Groningen','Heerenveen','Twente','Nijmegen','Arnhem','Zwolle','Breda','Tilburg','Sittard','Den Haag','Almelo','Waalwijk','Emmen'],
     seeds: [['AFC Amstel', 'Amsterdam', '#ffffff', '#d2122e', 'faixa', 85], ['Lichtstad Eindhoven', 'Eindhoven', '#ed1c24', '#ffffff', 'listras', 84], ['Maasstad Rotterdam', 'Rotterdam', '#d1121b', '#ffffff', 'metade', 84], ['FC Alkmaarders', 'Alkmaar', '#d1121b', '#ffffff', 'liso', 78]] }
 ];

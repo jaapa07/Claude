@@ -180,7 +180,7 @@ class LiveMatch {
       const onT = chance(clamp(0.42 + (q - 10) * 0.015, 0.2, 0.7));
       if (onT) {
         this.st[side].ot++;
-        if (chance(clamp(0.3 * Math.pow(q / kq, 0.9), 0.08, 0.6))) {
+        if (chance(clamp(0.22 * Math.pow(q / kq, 0.9), 0.06, 0.5))) {
           this.score[side]++;
           this.stat(shooter.id).g++; this.stat(shooter.id).rat += 1.0;
           if (assister) { this.stat(assister.id).as++; this.stat(assister.id).rat += 0.5; }
@@ -209,8 +209,8 @@ class LiveMatch {
           if (st.ye >= 2 || chance(0.03)) { fs.off = true; st.min1 = this.min; this.st[opp].re++; st.red = true; st.rat -= 1; frame.ev = this.log('red', opp, tx('red', { p: fp.n }), { pid: fp.id }); this.recalc(); }
           else frame.ev = this.log('yellow', opp, tx('yellow', { p: fp.n }), { pid: fp.id });
         }
-        if (chance(0.025)) { // pênalti
-          const tk = this.onPitch(side).map(s => S.players[s.pid]).filter(p => p.pos !== 'GOL').sort((a, b) => b.a.fin - a.a.fin)[0];
+        if (chance(0.025) && this.onPitch(side).length) { // pênalti
+          const tk = this.onPitch(side).map(s => S.players[s.pid]).filter(p => p.pos !== 'GOL').sort((a, b) => b.a.fin - a.a.fin)[0] || S.players[this.onPitch(side)[0]?.pid];
           const k = this.keeper(opp);
           this.log('pen', side, tx('pen', { t: this.club(side).name }));
           frame.path.push([X(0.89), 0.5]);

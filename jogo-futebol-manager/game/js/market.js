@@ -175,7 +175,7 @@ function endSeason() {
   const finalPos = {};
   for (const co of Object.values(S.countries)) for (const lid of co.leagues) {
     const tbl = sortTable(S.comps[lid].table); tbl.forEach((r, i) => finalPos[r.id] = i + 1);
-    S.champions.unshift({ s: S.season, comp: S.comps[lid].name, club: tbl[0].id });
+    S.champions.unshift({ s: S.season, comp: S.comps[lid].name, id: lid, club: tbl[0].id, user: isUserClub(tbl[0].id), league: true });
     if (S.comps[lid].tier === 1) news(`🏆 ${S.clubs[tbl[0].id].name} é campeão da ${S.comps[lid].name} ${S.season}!`, true);
     tbl.forEach((r, i) => { const c = S.clubs[r.id]; const n = tbl.length; c.rep = clamp(Math.round(c.rep + (i < 3 ? 2 : i < n / 2 ? 0.5 : i >= n - 3 ? -2 : -0.5) + rf(-1, 1)), 8, 97); });
   }
@@ -191,6 +191,7 @@ function endSeason() {
   S.user.hist.unshift({ s: S.season, club: me.name, comp: lg.name, pos: myPos, goal: S.board.goal.t, met });
   S.user.seasons++;
   mail(`Fim da temporada ${S.season}`, `${me.name} terminou a ${lg.name} em ${myPos}º lugar. Meta: ${S.board.goal.t} — ${met ? 'CUMPRIDA ✔' : 'NÃO cumprida ✘'}. Premiação: ${money(prize)}.`, 'info');
+  seasonAwards(me);
   // acesso e rebaixamento
   for (const co of Object.values(S.countries)) {
     const m = co.move; if (!m || co.leagues.length < 2) continue;
@@ -233,7 +234,7 @@ function endSeason() {
   const pros = me.squad.filter(id => !S.players[id].youth && S.players[id].clubId === me.id).length;
   if (!S.user.fired && pros < 18) { const n = 18 - pros; for (let i = 0; i < n; i++) { const p = regenFor(me); p.wage = Math.round(p.wage * 0.7 / 1000) * 1000; } mail('Reforços de emergência', `O elenco estava curto. A diretoria contratou ${n} jogador(es) baratos para completar o grupo. Vá ao mercado para buscar reforços melhores.`, 'info'); }
   // completa elencos da IA
-  for (const c of Object.values(S.clubs)) { if (!c.ai) continue; while (c.squad.length < 22) regenFor(c); c.money = Math.round(wealthOf(c) * c.rep ** 3 * rf(100, 180) / 1e4) * 1e4; }
+  for (const c of Object.values(S.clubs)) { if (!c.ai) continue; while (c.squad.length < (c.sq || 22) - 2) regenFor(c); c.money = Math.round(wealthOf(c) * c.rep ** 3 * rf(100, 180) / 1e4) * 1e4; }
   // remove livres antigos
   for (const p of Object.values(S.players)) if (p.clubId === 0 && p.age > 33) delete S.players[p.id];
   S.season++; S.week = 1; S.slot = 0;
@@ -245,6 +246,29 @@ function endSeason() {
   for (const id of me.squad) { const p = S.players[id]; if (yearsLeft(p) <= 0) mail(`Contrato de ${p.n} termina`, `O contrato de ${p.n} acaba no fim desta temporada. Renove pela conversa com o jogador.`, 'info'); }
   S.nextPid = NEXT_PID; S.nextCid = NEXT_CID;
 }
+// Prêmios: artilheiro, craque e revelação da liga do usuário + Bola de Ouro Prancheta
+function seasonAwards(me) {
+  const lg = S.comps[me.leagueId];
+  const inL = lg.clubs.flatMap(id => S.clubs[id].squad).map(id => S.players[id]).filter(p => p && p.apps > 0);
+  const tag = p => ({ pid: p.id, n: p.n, club: p.clubId, pos: p.pos, gls: p.gls, rat: +avg(p.rat).toFixed(2), age: p.age });
+  const top = inL.slice().sort((a, b) => b.gls - a.gls || b.apps - a.apps)[0];
+  const score = p => avg(p.rat) * 10 + p.gls * 0.35 + p.ast * 0.2 + Math.min(p.apps, 30) * 0.15;
+  const best = inL.filter(p => p.apps >= 12).sort((a, b) => score(b) - score(a))[0];
+  const young = inL.filter(p => p.age <= 21 && p.apps >= 8).sort((a, b) => score(b) - score(a))[0];
+  const tier1 = Object.values(S.comps).filter(c => c.type === 'league' && c.tier === 1);
+  let ball = null, bs = -1;
+  for (const c of tier1) { const lr = avg(c.clubs.map(id => S.clubs[id].rep)); for (const id of c.clubs) for (const pid of S.clubs[id].squad) { const p = S.players[pid]; if (!p || p.apps < 15) continue; const sc = ovr(p) * 1.2 + score(p) * 0.6 + lr * 0.5; if (sc > bs) { bs = sc; ball = p; } } }
+  const a = { s: S.season, league: lg.name, top: top && tag(top), best: best && tag(best), young: young && tag(young), ball: ball && tag(ball) };
+  S.awards = S.awards || []; S.awards.unshift(a); if (S.awards.length > 40) S.awards.length = 40;
+  const mine = ['top', 'best', 'young', 'ball'].filter(k => a[k] && a[k].club === me.id);
+  const label = { top: 'Artilheiro', best: 'Craque da liga', young: 'Revelação', ball: 'Bola de Ouro Prancheta' };
+  if (ball) news(`Bola de Ouro Prancheta ${S.season}: ${ball.n} (${S.clubs[ball.clubId]?.name || 'sem clube'}).`, true);
+  mail(`Prêmios da temporada ${S.season}`, ['top', 'best', 'young', 'ball'].filter(k => a[k]).map(k => `${label[k]}: ${a[k].n} (${S.clubs[a[k].club]?.short || '—'})${k === 'top' ? ' · ' + a[k].gls + ' gols' : ''}`).join('\n') + (mine.length ? `\n\nSeu clube levou: ${mine.map(k => label[k]).join(', ')}!` : ''), 'info');
+  for (const k of mine) { const p = S.players[a[k].pid]; if (p) { p.mor = clamp(p.mor + 10, 0, 100); p.happy = clamp(p.happy + 8, 0, 100); p.awards = (p.awards || 0) + 1; } }
+  // recordes de artilharia
+  S.rec = S.rec || {};
+  if (top && (!S.rec.gls || top.gls > S.rec.gls.gls)) S.rec.gls = { gls: top.gls, n: top.n, s: S.season, club: S.clubs[top.clubId]?.name || '' };
+}
 function annualGrowth(p) {
   const o = ovr(p); let d;
   if (p.age <= 21) d = (p.pot - o) * rf(0.2, 0.45);
@@ -252,6 +276,7 @@ function annualGrowth(p) {
   else if (p.age <= 29) d = rf(-1, 1.5);
   else if (p.age <= 32) d = rf(-3, 0);
   else d = rf(-5, -1);
+  if (d > 0) d *= o >= 88 ? 0.35 : o >= 84 ? 0.6 : o >= 80 ? 0.8 : 1;
   let steps = Math.round(Math.abs(d) * 0.6);
   const keys = Object.keys(POS_W[p.pos]);
   while (steps-- > 0) { if (d > 0 && ovr(p) >= p.pot) break; const k = chance(0.75) ? pick(keys) : pick(ATTRS); p.a[k] = clamp(p.a[k] + Math.sign(d), 1, 20); }

@@ -77,7 +77,7 @@ function renderGame() {
   const unread = S.inbox.filter(m => !m.read).length;
   $('#app').innerHTML = `<header class="top"><div class="topin" id="topbar"></div></header>
   <nav class="tabs" aria-label="Seções">${VIEWS.map(([k, n], i) => `<button data-act="go" data-v="${k}" class="${UI.view === k ? 'on' : ''}" title="${i < 9 ? 'Tecla ' + (i + 1) : ''}">${n}${k === 'office' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('')}</nav>
-  <main id="view"></main>`;
+  <main id="view"></main><div class="bottombar" id="bottombar"></div>`;
   renderTop(); renderView();
 }
 function renderTop() {
@@ -86,14 +86,16 @@ function renderTop() {
   $('#topbar').innerHTML = `<div class="cl">${crestSVG(c, 34)}<span>${esc(c.name)}</span></div>
    <div class="meta"><span>Temporada <b>${S.season}</b> · semana <b>${S.week}</b>/${SEASON_WEEKS} · ${half}</span><span>Caixa <b>${money(c.money)}</b></span>${inWindow() ? '<span><b>Janela aberta</b></span>' : ''}
    ${nx ? `<span>Próximo: <b>${esc(S.clubs[isUserClub(nx.h) ? nx.a : nx.h].short)}</b> ${isUserClub(nx.h) ? '(casa)' : '(fora)'} · sem. ${nx.w}</span>` : ''}</div>
-   <span class="row" style="flex-wrap:nowrap"><button data-act="save" class="sm">Salvar</button><button class="go" data-act="advance">Avançar ▶</button></span>`;
+   <span class="row acts" style="flex-wrap:nowrap"><button data-act="save" class="sm">Salvar</button><button class="sm ff" data-act="ffmenu" title="Avançar várias semanas">▶▶</button><button class="go" data-act="advance">Avançar ▶</button></span>`;
+  const bb = $('#bottombar'); if (bb) bb.innerHTML = `<button data-act="save">Salvar</button><button data-act="ffmenu">▶▶ Semanas</button><button class="go" data-act="advance">Avançar ▶</button>`;
 }
 function go(v) { UI.view = v; cancelAnimationFrame(UI.anim); UI.scene = null; renderGame(); window.scrollTo(0, 0); }
 function renderView() {
   cancelAnimationFrame(UI.anim);
   const el = $('#view'); el.innerHTML = (V[UI.view] || V.office)(); postRender(el);
-  if (UI.view === 'ct') { UI.scene = new CTScene($('#ctcv'), k => { document.querySelectorAll('.fac').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); const t = document.querySelector(`.fac[data-k="${k}"]`); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); loopScene(); }
+  if (UI.view === 'ct') { UI.scene = new CTScene($('#ctcv'), k => { document.querySelectorAll('.fac').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); const t = document.querySelector(`.fac[data-k="${k}"]`); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); UI.scene.onPerson = pid => playerModal(pid); loopScene(); }
   if (UI.view === 'stadium') { UI.scene = new StadiumScene($('#stcv')); loopScene(); }
+  if (UI.view === 'board') { const list = S.champions.filter(x => x.user).slice().reverse(); const cv = $('#trophycv'); let t = 0; UI.scene = { frame: () => { if (++t % 4 === 0) drawTrophyRoom(cv, list, t); } }; drawTrophyRoom(cv, list, 0); loopScene(); }
 }
 function loopScene() { let last = 0; const f = ts => { if (!UI.scene) return; if (ts - last > 33) { UI.scene.frame(); last = ts; } UI.anim = requestAnimationFrame(f); }; UI.anim = requestAnimationFrame(f); }
 
@@ -209,7 +211,7 @@ V.market = () => {
     <label class="small">Idade até <input type="number" min="16" max="40" value="${f.age}" data-chg="mage" style="width:70px"></label>
     <label class="small">Força mín. <input type="number" min="0" max="99" value="${f.min}" data-chg="mmin" style="width:70px"></label>
     <select data-chg="mmax"><option value="0">Qualquer valor</option>${[5e5, 2e6, 5e6, 15e6, 40e6].map(v => `<option value="${v}" ${f.max == v ? 'selected' : ''}>até ${money(v)}</option>`).join('')}</select>
-    <select data-chg="mcont"><option value="">Mundo</option><option value="SUL" ${f.cont === 'SUL' ? 'selected' : ''}>América do Sul</option><option value="EUR" ${f.cont === 'EUR' ? 'selected' : ''}>Europa</option>${Object.values(S.countries).map(c => `<option value="${c.id}" ${f.cont === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}<option value="free" ${f.cont === 'free' ? 'selected' : ''}>Sem clube (livres)</option></select>
+    <select data-chg="mcont"><option value="">Mundo</option><option value="SUL" ${f.cont === 'SUL' ? 'selected' : ''}>América do Sul</option><option value="EUR" ${f.cont === 'EUR' ? 'selected' : ''}>Europa</option><option value="NCA" ${f.cont === 'NCA' ? 'selected' : ''}>Am. Norte/Central</option>${Object.values(S.countries).map(c => `<option value="${c.id}" ${f.cont === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}<option value="free" ${f.cont === 'free' ? 'selected' : ''}>Sem clube (livres)</option></select>
     <select data-chg="monly"><option value="">Todos</option><option value="listed" ${f.only === 'listed' ? 'selected' : ''}>Só à venda</option><option value="ending" ${f.only === 'ending' ? 'selected' : ''}>Contrato acabando</option><option value="watch" ${f.only === 'watch' ? 'selected' : ''}>Minha lista de observação</option></select>
    </div>
    <p class="small mute">${total} jogadores encontrados${total > 80 ? ' (mostrando 80)' : ''}. Força em faixa = ainda não observado pelos olheiros (rede de olheiros nv ${fac('olheiros')}).</p>
@@ -253,7 +255,7 @@ V.comps = () => {
   const c = UC();
   const mine = Object.values(S.comps).filter(x => (x.clubs || []).includes(c.id));
   const id = UI.comp && S.comps[UI.comp] ? UI.comp : c.leagueId; const comp = S.comps[id];
-  const opts = `<select data-chg="comp"><optgroup label="Minhas competições">${mine.map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>${Object.values(S.countries).map(co => `<optgroup label="${esc(co.name)}">${co.leagues.map(l => `<option value="${l}" ${l === id ? 'selected' : ''}>${esc(S.comps[l].name)}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Copas">${['CBR', 'CARG', 'CSUL', 'TSUL', 'CGIG', 'MUN'].map(k => `<option value="${k}" ${k === id ? 'selected' : ''}>${esc(S.comps[k].name)}</option>`).join('')}</optgroup></select>`;
+  const opts = `<select data-chg="comp"><optgroup label="Minhas competições">${mine.map(x => `<option value="${x.id}" ${x.id === id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>${Object.values(S.countries).map(co => `<optgroup label="${esc(co.name)}">${co.leagues.map(l => `<option value="${l}" ${l === id ? 'selected' : ''}>${esc(S.comps[l].name)}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Copas">${cupList().map(k => `<option value="${k.id}" ${k.id === id ? 'selected' : ''}>${esc(k.name)}${k.state ? ' (estadual)' : k.country ? ' (' + esc(S.countries[k.country].name) + ')' : ''}</option>`).join('')}</optgroup></select>`;
   let body = '';
   const tableHTML = (tbl, mark) => `<div class="scroll"><table><thead><tr><th>#</th><th>Clube</th><th class="r">J</th><th class="r">V</th><th class="r">E</th><th class="r">D</th><th class="r hide-s">GP</th><th class="r hide-s">GC</th><th class="r">SG</th><th class="r">Pts</th><th class="hide-s">Últimos</th></tr></thead><tbody>${sortTable(tbl).map((r, i) => `<tr class="${r.id === c.id ? 'me' : ''}"><td class="num" style="${mark ? mark(i) : ''}">${i + 1}</td><td>${clubLink(S.clubs[r.id], 18)}</td><td class="r">${r.p}</td><td class="r">${r.w}</td><td class="r">${r.d}</td><td class="r">${r.l}</td><td class="r hide-s">${r.gf}</td><td class="r hide-s">${r.ga}</td><td class="r">${r.gf - r.ga}</td><td class="r num"><b>${r.pts}</b></td><td class="hide-s small">${r.form.map(x => `<span class="${x === 'V' ? 'good' : x === 'D' ? 'bad' : 'mute'}">${x}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>`;
   if (comp.type === 'league') {
@@ -268,16 +270,25 @@ V.comps = () => {
      <h3 style="margin-top:12px">Artilharia</h3><table><tbody>${scorers.map(p => `<tr><td>${esc(p.n)}</td><td class="small mute">${esc(S.clubs[p.clubId]?.short || '')}</td><td class="r num">${p.gls}</td></tr>`).join('') || '<tr><td class="mute">—</td></tr>'}</tbody></table></div></div>`;
   } else {
     if (comp.type === 'groups') body += `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))">${comp.groups.map((g, gi) => `<div><h3>Grupo ${'ABCDEFGH'[gi]}</h3>${tableHTML(g.table, i => i < 2 ? 'box-shadow:inset 4px 0 var(--good)' : '')}</div>`).join('')}</div>`;
-    body += comp.stages.length ? comp.stages.map((st, i) => `<h3 style="margin-top:12px">${koStageNames(st.length * 2)} · semana ${comp.weeks[i]}</h3><table><tbody>${st.map(t => `<tr class="${t.h === c.id || t.a === c.id ? 'me' : ''}"><td class="r" style="${t.w === t.h ? 'font-weight:700' : ''}">${esc(S.clubs[t.h].name)} ${crestSVG(S.clubs[t.h], 16)}</td><td class="num" style="text-align:center;white-space:nowrap">${t.res ? t.res[0] + ' × ' + t.res[1] + (t.res[2] ? ` (${t.res[2][0]}–${t.res[2][1]} pên.)` : '') : '–'}</td><td style="${t.w === t.a ? 'font-weight:700' : ''}">${crestSVG(S.clubs[t.a], 16)} ${esc(S.clubs[t.a].name)}</td></tr>`).join('')}</tbody></table>`).join('') : `<p class="mute">${comp.type === 'groups' ? 'O mata-mata começa na semana ' + comp.weeks[0] + '.' : comp.id === 'MUN' ? 'Disputado na semana 44 entre os campeões da Copa Continental Sul e da Copa dos Gigantes.' : 'Sorteio em breve.'}</p>`;
+    body += comp.stages.length ? comp.stages.map((st, i) => `<h3 style="margin-top:12px">${koStageNames(st.length * 2)} · semana ${comp.weeks[i]}</h3><table><tbody>${st.map(t => `<tr class="${t.h === c.id || t.a === c.id ? 'me' : ''}"><td class="r" style="${t.w === t.h ? 'font-weight:700' : ''}">${esc(S.clubs[t.h].name)} ${crestSVG(S.clubs[t.h], 16)}</td><td class="num" style="text-align:center;white-space:nowrap">${t.res ? t.res[0] + ' × ' + t.res[1] + (t.res[2] ? ` (${t.res[2][0]}–${t.res[2][1]} pên.)` : '') : '–'}</td><td style="${t.w === t.a ? 'font-weight:700' : ''}">${crestSVG(S.clubs[t.a], 16)} ${esc(S.clubs[t.a].name)}</td></tr>`).join('')}</tbody></table>`).join('') : `<p class="mute">${comp.type === 'groups' ? 'O mata-mata começa na semana ' + comp.weeks[0] + '.' : comp.id === 'MUN' ? 'Semanas 43 e 44: os campeões da Copa Continental Sul, Copa dos Gigantes, Copa Norte e Caribe e Taça Continental Europeia.' : 'Sorteio em breve.'}</p>`;
   }
   return `<section class="card"><div class="row" style="justify-content:space-between"><h2>${esc(comp.name)}</h2>${opts}</div>${body}</section>`;
 };
 V.board = () => {
-  const b = S.board, u = S.user;
-  return `<div class="g2"><section class="card"><h2>Diretoria</h2><dl class="kv"><dt>Meta da temporada</dt><dd><b>${esc(b.goal.t)}</b> (até ${b.goal.pos}º lugar)</dd><dt>Confiança</dt><dd>${Math.round(b.conf)}% ${bar(b.conf, b.conf < 30 ? 'r' : '')}</dd><dt>Sua reputação</dt><dd>${Math.round(u.rep)}/100 <span class="stars">${stars(u.rep)}</span></dd><dt>Reputação do clube</dt><dd>${UC().rep}/100</dd><dt>Títulos</dt><dd>${u.titles || 0}</dd></dl>
-   <p class="small mute">Com confiança abaixo de 12% você é demitido. Vitórias contra times mais fortes valem mais. Bons trabalhos atraem propostas de clubes maiores, inclusive da Europa, a partir de reputação 55.</p>
-   <h3>Sua carreira</h3><table><tbody>${u.hist.map(h => `<tr><td>${h.s}</td><td>${esc(h.club)}</td><td>${h.pos}º · ${esc(h.comp)}</td><td class="${h.met ? 'good' : 'bad'}">${h.met ? 'meta ✔' : 'meta ✘'}</td></tr>`).join('') || '<tr><td class="mute">Primeira temporada em andamento.</td></tr>'}</tbody></table></section>
-   <section class="card"><h2>Galeria de campeões</h2><table><tbody>${S.champions.slice(0, 40).map(x => `<tr><td>${x.s}</td><td class="small">${esc(x.comp)}</td><td>${clubLink(S.clubs[x.club], 16)}</td></tr>`).join('') || '<tr><td class="mute">Ainda sem campeões nesta carreira.</td></tr>'}</tbody></table></section></div>`;
+  const b = S.board, u = S.user, R = u.rec || {};
+  const mine = S.champions.filter(x => x.user).slice().reverse();
+  const grp = {}; for (const x of mine) grp[x.comp] = (grp[x.comp] || 0) + 1;
+  const canSearch = (u.searchS || 0) !== S.season || (u.searchW || 0) + 8 <= S.week;
+  const aw = (S.awards || []).slice(0, 6);
+  return `<div class="g2"><section class="card"><h2>Diretoria</h2><dl class="kv"><dt>Meta da temporada</dt><dd><b>${esc(b.goal.t)}</b> (até ${b.goal.pos}º lugar)</dd><dt>Confiança</dt><dd>${Math.round(b.conf)}% ${bar(b.conf, b.conf < 30 ? 'r' : '')}</dd><dt>Sua reputação</dt><dd>${Math.round(u.rep)}/100 <span class="stars">${stars(u.rep)}</span></dd><dt>Reputação do clube</dt><dd>${UC().rep}/100</dd><dt>Títulos</dt><dd>${mine.length}</dd></dl>
+   <p class="small mute">Com confiança abaixo de 12% você é demitido. Vitórias contra times mais fortes valem mais. Clubes da América do Norte se interessam a partir de reputação 35; os da Europa, a partir de 48.</p>
+   <div class="row" style="margin:8px 0"><button data-act="jobsearch" ${canSearch ? '' : 'disabled'}>Procurar emprego</button><button class="warn" data-act="resign">Pedir demissão</button></div>
+   <h3>Sua carreira</h3><table><tbody>${u.hist.map(h => `<tr><td>${h.s}</td><td>${esc(h.club)}</td><td>${h.pos}º · ${esc(h.comp)}</td><td class="${h.met ? 'good' : 'bad'}">${h.met ? 'meta ✔' : 'meta ✘'}</td></tr>`).join('') || '<tr><td class="mute">Primeira temporada em andamento.</td></tr>'}</tbody></table>
+   <h3 style="margin-top:12px">Recordes</h3><dl class="kv"><dt>Jogos</dt><dd>${R.g || 0} · ${R.w || 0}V ${R.d || 0}E ${R.l || 0}D · gols ${R.gf || 0}–${R.ga || 0}</dd><dt>Aproveitamento</dt><dd>${R.g ? Math.round((R.w * 3 + R.d) / (R.g * 3) * 100) : 0}%</dd><dt>Maior invencibilidade</dt><dd>${R.bestRun || 0} jogos</dd><dt>Maior goleada</dt><dd>${R.bigWin ? esc(R.bigWin.txt) + ' (' + R.bigWin.s + ')' : '—'}</dd><dt>Pior derrota</dt><dd>${R.bigLoss ? esc(R.bigLoss.txt) + ' (' + R.bigLoss.s + ')' : '—'}</dd><dt>Artilheiro recorde</dt><dd>${S.rec && S.rec.gls ? esc(S.rec.gls.n) + ' · ' + S.rec.gls.gls + ' gols (' + S.rec.gls.s + ')' : '—'}</dd></dl></section>
+   <div><section class="card"><h2>Sala de troféus</h2><canvas id="trophycv" style="width:100%;image-rendering:pixelated;border-radius:8px"></canvas>
+    <div class="chips" style="margin-top:8px">${Object.entries(grp).map(([k, n]) => `<span class="chip">${esc(k)} ×${n}</span>`).join('') || '<span class="mute small">Ganhe um título para estrear a prateleira.</span>'}</div></section>
+   <section class="card" style="margin-top:14px"><h2>Prêmios da temporada</h2>${aw.length ? `<table><tbody>${aw.map(a => `<tr><td class="num">${a.s}</td><td class="small">${a.ball ? `<b>Bola de Ouro:</b> ${esc(a.ball.n)}<br>` : ''}${a.top ? `Artilheiro: ${esc(a.top.n)} (${a.top.gls})` : ''}${a.best ? ` · Craque: ${esc(a.best.n)}` : ''}${a.young ? ` · Revelação: ${esc(a.young.n)}` : ''}<div class="mute">${esc(a.league)}</div></td></tr>`).join('')}</tbody></table>` : '<p class="mute">Os prêmios saem no fim da temporada.</p>'}</section>
+   <section class="card" style="margin-top:14px"><h2>Galeria de campeões</h2><div class="scroll" style="max-height:360px"><table><tbody>${S.champions.slice(0, 80).map(x => `<tr><td>${x.s}</td><td class="small">${esc(x.comp)}</td><td>${clubLink(S.clubs[x.club], 16)}</td></tr>`).join('') || '<tr><td class="mute">Ainda sem campeões nesta carreira.</td></tr>'}</tbody></table></div></section></div></div>`;
 };
 V.news = () => `<section class="card"><h2>Notícias</h2><div class="list">${S.news.map(n => `<div><span class="small mute">S${n.w}/${n.s}</span> ${n.imp ? '<b>' : ''}${esc(n.t)}${n.imp ? '</b>' : ''}</div>`).join('') || '<p class="mute">Sem notícias.</p>'}</div></section>`;
 V.system = () => `<div class="grid"><section class="card"><h2>Salvar</h2><div class="row">${[1, 2, 3].map(i => { const m = saveMeta(i); return `<button data-act="save" data-slot="${i}">Slot ${i}${m ? ' · ' + esc(m.club) + ' ' + m.season : ''}</button>`; }).join('')}</div>
@@ -285,7 +296,24 @@ V.system = () => `<div class="grid"><section class="card"><h2>Salvar</h2><div cl
   <p class="small mute">O jogo salva sozinho no slot "Auto" a cada 4 semanas. Os saves ficam só neste navegador.</p></section>
   <section class="card"><h2>Backup</h2><p class="small">Copie o texto do save para guardar ou levar para outro aparelho.</p><button data-act="export">Copiar save</button>
   <details style="margin-top:10px"><summary>Importar</summary><textarea id="imp" rows="4" style="width:100%;margin-top:8px"></textarea><button data-act="import">Importar save</button></details></section>
+  ${editorCard()}
   <section class="card"><h2>Sobre</h2><p class="small">Prancheta é um jogo original. Todos os clubes, competições e jogadores são fictícios, gerados por procedimento; nomes, escudos e uniformes só lembram cores e cidades reais.</p><button class="warn" data-act="title">Voltar ao menu inicial</button></section></div>`;
+
+// ---------- Editor de clubes ----------
+function editorCard() {
+  const E = UI.ed = UI.ed || { co: UC().country, id: UC().id };
+  const c = S.clubs[E.id] || UC();
+  const clubs = Object.values(S.clubs).filter(x => x.country === E.co).sort((a, b) => a.name.localeCompare(b.name));
+  return `<section class="card"><h2>Editor de clubes</h2><p class="small mute">Renomeie qualquer clube e troque cores e uniforme do seu jeito.</p>
+   <div class="row"><select data-chg="edCo">${Object.values(S.countries).map(co => `<option value="${co.id}" ${co.id === E.co ? 'selected' : ''}>${esc(co.name)}</option>`).join('')}</select>
+   <select data-chg="edClub">${clubs.map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
+   <div class="row" style="margin-top:10px;align-items:center">${crestSVG(c, 48)}<div style="flex:1;display:grid;gap:6px">
+    <label class="small">Nome <input id="edName" value="${esc(c.name)}" maxlength="40" style="width:100%"></label>
+    <div class="row"><label class="small">Sigla <input id="edShort" value="${esc(c.short)}" maxlength="3" size="4"></label>
+    <label class="small">Cor 1 <input type="color" id="edC1" value="${c.c1}"></label><label class="small">Cor 2 <input type="color" id="edC2" value="${c.c2}"></label>
+    <label class="small">Uniforme <select id="edPat">${PATTERNS.map(p => `<option ${p === c.pattern ? 'selected' : ''}>${p}</option>`).join('')}</select></label></div></div></div>
+   <button class="pri" data-act="edSave" style="margin-top:8px">Salvar clube</button></section>`;
+}
 
 // ---------- Ficha do jogador ----------
 function playerModal(id) {
@@ -385,15 +413,62 @@ function openMail(id) {
 }
 
 // ---------- Avanço e partida ----------
+// Simula a partida do usuário sem mostrar (pular / avanço rápido)
+function quickUserMatch(f) {
+  const c = UC(); const side = isUserClub(f.h) ? 'h' : 'a'; const opp = S.clubs[side === 'h' ? f.a : f.h];
+  const eff = teamTalkEffect('calm', clubStrength(c), clubStrength(opp));
+  const boost = eff.b + fac('video') * 0.005 + (side === 'h' ? fac('hotel') * 0.004 : 0);
+  const m = new LiveMatch(S.clubs[f.h], S.clubs[f.a], { userSide: side, ko: !!f.ko, neutral: !!f.neutral, boostH: side === 'h' ? boost : 0, boostA: side === 'a' ? boost : 0 });
+  while (!m.done) { m.step(); m.paused = null; }
+  for (const cl of [m.h, m.a]) for (const id of cl.squad) { const p = S.players[id]; if (p.sus > 0 && !m.stats[id]) p.sus--; }
+  m.applyStats(); S.lastMatch = { stats: m.stats };
+  const label = fixLabel(f);
+  recordResult(f, m.score.h, m.score.a, m.pens || null);
+  const my = m.score[side], op = m.score[side === 'h' ? 'a' : 'h'];
+  const win = my > op || (m.pens && ((side === 'h') === (m.pens[0] > m.pens[1])));
+  return { r: win ? 'V' : my === op ? 'E' : 'D', h: f.h, a: f.a, sh: m.score.h, sa: m.score.a, pens: m.pens, label, w: S.week };
+}
+const resLine = x => `<tr><td><span class="tag ${x.r === 'V' ? 'g' : x.r === 'D' ? 'red' : 'y'}">${x.r}</span></td><td class="num small">S${x.w}</td><td>${esc(S.clubs[x.h].short)} <b>${x.sh} × ${x.sa}</b> ${esc(S.clubs[x.a].short)}${x.pens ? ` <span class="small mute">(pên. ${x.pens[0]}–${x.pens[1]})</span>` : ''}</td><td class="small mute hide-s">${esc(x.label)}</td></tr>`;
+function fastForward(nw) {
+  if (UI.match) return; closeModal();
+  if (S.user.fired) { go('office'); toast('Você está sem clube. Aceite uma proposta de emprego na caixa de entrada.'); return; }
+  const s0 = S.season, tgt = nw >= 99 ? 999 : S.week + nw, nid0 = S.nid, res = []; let stop = '';
+  for (let g = 0; g < 400; g++) {
+    const r = advance();
+    if (r.fired) { stop = 'Você foi demitido.'; break; }
+    if (r.match) { res.push(quickUserMatch(r.match)); continue; }
+    if (S.season !== s0) { stop = `Começa a temporada ${S.season}!`; break; }
+    if (S.slot === 0 && S.week >= tgt) break;
+    if (S.inbox.some(m => m.id >= nid0 && !m.done && m.kind === 'job')) { stop = 'Chegou uma proposta que precisa da sua resposta.'; break; }
+  }
+  saveGame(9).catch(() => { });
+  UI.view = S.season !== s0 || S.user.fired ? 'office' : UI.view;
+  renderGame();
+  const v = res.filter(x => x.r === 'V').length, e = res.filter(x => x.r === 'E').length, d = res.filter(x => x.r === 'D').length;
+  openModal(`<div class="row" style="justify-content:space-between"><h2>Avanço rápido</h2><button class="sm" data-act="close">✕</button></div>
+    <p>${res.length ? `<b>${v}</b> vitória(s), <b>${e}</b> empate(s), <b>${d}</b> derrota(s).` : 'Sem jogos seus neste período.'} ${stop ? '<br><b>' + esc(stop) + '</b>' : ''}</p>
+    ${res.length ? `<div class="scroll" style="max-height:50vh"><table><tbody>${res.map(resLine).join('')}</tbody></table></div>` : ''}
+    <div class="row" style="margin-top:10px"><button class="pri" data-act="close">OK</button></div>`);
+}
+function ffMenu() {
+  openModal(`<div class="row" style="justify-content:space-between"><h2>Avançar várias semanas</h2><button class="sm" data-act="close">✕</button></div>
+    <p class="small mute">Seus jogos são simulados com a escalação e a tática atuais. O avanço para se chegar uma proposta de emprego.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+     <button data-act="ff" data-n="1">1 semana</button><button data-act="ff" data-n="4">4 semanas</button><button data-act="ff" data-n="10">10 semanas</button><button class="pri" data-act="ff" data-n="99">Até o fim da temporada</button></div>
+    <label class="row" style="margin-top:12px"><input type="checkbox" data-chg="autosim" ${S.opts && S.opts.autoSim ? 'checked' : ''}> Sempre simular meus jogos ao clicar em Avançar (sem tela de partida)</label>`);
+}
 function doAdvance() {
   if (UI.match) return;
   closeModal();
   if (S.user.fired) { go('office'); toast('Você está sem clube. Aceite uma proposta de emprego na caixa de entrada.'); return; }
   const startWeek = S.week, startSeason = S.season;
-  for (let guard = 0; guard < 4; guard++) {
+  for (let guard = 0; guard < 6; guard++) {
     const r = advance();
     if (r.fired) break;
-    if (r.match) { preMatch(r.match); return; }
+    if (r.match) {
+      if (S.opts && S.opts.autoSim) { const x = quickUserMatch(r.match); toast(`${x.r === 'V' ? 'Vitória' : x.r === 'E' ? 'Empate' : 'Derrota'}: ${S.clubs[x.h].short} ${x.sh} × ${x.sa} ${S.clubs[x.a].short}`); continue; }
+      preMatch(r.match); return;
+    }
     if (S.slot === 0) break;
   }
   if (S.week % 4 === 0) saveGame(9).catch(() => { });
@@ -421,7 +496,8 @@ function preMatch(f) {
      <h3 style="margin-top:10px">Como assistir</h3>
      <div class="row"><select data-chg="pmode">${[['2d', 'Campo 2D com bonequinhos'], ['text', 'Narração em texto'], ['quick', 'Só o resultado']].map(([v, n]) => `<option value="${v}" ${UI.pre.mode === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
      <select data-chg="pspeed">${[1, 2, 4].map(v => `<option value="${v}" ${UI.pre.speed === v ? 'selected' : ''}>${v}x</option>`).join('')}</select></div>
-     <button class="pri" data-act="kickoff" style="margin-top:14px;width:100%;font-family:'Pixelify Sans';font-size:20px">Começar partida ▶</button></div></div></section>`;
+     <button class="pri" data-act="kickoff" style="margin-top:14px;width:100%;font-family:'Pixelify Sans';font-size:20px">Começar partida ▶</button>
+     <button data-act="skipmatch" style="margin-top:8px;width:100%">Pular partida ⏭ (só o resultado)</button></div></div></section>`;
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('on'));
 }
 function kickoff() {
@@ -470,7 +546,7 @@ function matchLoop(ts) {
       if (m.done) return endMatch();
       const subsBefore = m.subsLeft[M.side];
       M.cur = m.step(); M.t0 = ts;
-      if (M.cur && M.cur.ev && M.cur.ev.type === 'goal') M.flash = ts + 1400 / M.speed;
+      if (M.cur && M.cur.ev && M.cur.ev.type === 'goal') { M.flash = ts + 1400 / M.speed; M.flashSide = M.cur.ev.side || M.cur.side; }
       if (m.subsLeft[M.side] !== subsBefore || m.pendingInj) { m.pendingInj = false; renderMatch(); }
       else updateMatchUI();
     }
@@ -479,7 +555,7 @@ function matchLoop(ts) {
     const t = clamp((ts - M.t0) / ((M.mode === '2d' ? 1000 : 330) / M.speed), 0, 1);
     const P = M.cur.path; const seg = Math.min(P.length - 2, Math.floor(t * (P.length - 1))); const lt = t * (P.length - 1) - seg;
     const a = P[seg], b = P[seg + 1] || a; const e = lt * lt * (3 - 2 * lt);
-    M.view.draw([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e], M.cur.side, ts < (M.flash || 0));
+    M.view.draw([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e], M.cur.side, ts < (M.flash || 0) ? (M.flashSide || M.cur.side) : null);
   }
   UI.anim = requestAnimationFrame(matchLoop);
 }
@@ -524,6 +600,12 @@ const ACT = {
   export: async () => { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Save copiado.'); } catch (e) { toast('O navegador bloqueou a cópia.'); } },
   import: () => { try { restoreState(JSON.parse($('#imp').value)); UI.view = 'office'; renderGame(); toast('Save importado.'); } catch (e) { toast('Texto de save inválido.'); } },
   advance: () => doAdvance(),
+  jobsearch: () => { S.user.searchS = S.season; S.user.searchW = S.week; const n0 = S.inbox.filter(m => m.kind === 'job' && !m.done).length; jobOffers(false, true); const n = S.inbox.filter(m => m.kind === 'job' && !m.done).length - n0; toast(n ? `Seu empresário conseguiu ${n} proposta(s). Veja a caixa de entrada.` : 'Nenhum clube respondeu agora. Tente daqui a algumas semanas.'); renderGame(); },
+  resign: () => openModal(`<h2>Pedir demissão?</h2><p>Você deixa o ${esc(UC().name)} agora e fica sem clube até aceitar uma proposta. Sua reputação cai um pouco.</p><div class="row"><button class="warn" data-act="resignOk">Sim, pedir demissão</button><button data-act="close">Cancelar</button></div>`),
+  resignOk: () => { closeModal(); S.user.rep = clamp(S.user.rep + 5, 0, 100); fireUser(true); go('office'); },
+  edSave: () => { const c = S.clubs[UI.ed.id]; const nm = $('#edName').value.trim(); if (nm.length < 2) return toast('Nome muito curto.'); c.name = nm.slice(0, 40); c.short = ($('#edShort').value.trim().toUpperCase() || c.short).slice(0, 3); c.c1 = $('#edC1').value; c.c2 = $('#edC2').value; c.pattern = $('#edPat').value; renderGame(); toast('Clube atualizado.'); },
+  ffmenu: () => ffMenu(), ff: d => fastForward(+d.n),
+  skipmatch: () => { const keep = UI.pre.mode; UI.pre.mode = 'quick'; kickoff(); UI.pre.mode = keep; },
   sort: d => { UI.sort = { k: d.sort, d: UI.sort.k === d.sort ? -UI.sort.d : 1 }; renderView(); },
   player: d => playerModal(+d.id),
   openMail: d => openMail(d.id),
@@ -596,6 +678,9 @@ const CHG = {
   plan: el => { S.train.plan[+el.dataset.i] = el.value; }, int: el => { S.train.int = +el.value; },
   focus: el => { S.players[el.dataset.id].focus = el.value || null; },
   price: el => { const c = UC(); c.price = +el.value; $('#pval').textContent = 'R$ ' + c.price; const nx = nextUserMatches(4).find(f => isUserClub(f.h)); if (nx && $('#pexp')) { const e = attendanceFor(c, S.clubs[nx.a], S.comps[nx.cid].type !== 'league'); $('#pexp').textContent = fmtInt(e); $('#pinc').textContent = money(e * c.price); } },
+  edCo: el => { UI.ed.co = el.value; UI.ed.id = Object.values(S.clubs).find(x => x.country === el.value).id; renderView(); },
+  edClub: el => { UI.ed.id = +el.value; renderView(); },
+  autosim: el => { S.opts = S.opts || {}; S.opts.autoSim = el.checked; toast(el.checked ? 'Jogos serão simulados automaticamente.' : 'Você verá a tela de cada partida.'); },
   mq: el => { UI.mkt.q = el.value; renderView(); }, mpos: el => { UI.mkt.pos = el.value; renderView(); }, mage: el => { UI.mkt.age = +el.value || 40; renderView(); }, mmin: el => { UI.mkt.min = +el.value || 0; renderView(); }, mmax: el => { UI.mkt.max = +el.value; renderView(); }, mcont: el => { UI.mkt.cont = el.value; renderView(); }, monly: el => { UI.mkt.only = el.value; renderView(); },
   comp: el => { UI.comp = el.value; UI.round = null; renderView(); }, round: el => { UI.round = +el.value; renderView(); },
   o_money: el => { UI.offer.money = Math.max(0, +el.value || 0); }, o_inst: el => { UI.offer.inst = +el.value; }, o_sell: el => { UI.offer.sellOn = +el.value; }, o_share: el => { UI.offer.share = +el.value; }, o_opt: el => { UI.offer.buyOpt = Math.max(0, +el.value || 0); },

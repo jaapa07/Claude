@@ -31,7 +31,7 @@ function addMoney(v, cat) {
   seas[key] = (seas[key] || 0) + v;
 }
 function genStaff(role, q) {
-  const nat = UC() ? countryOf(UC()).cont === 'EUR' ? pick(['en', 'it', 'de', 'fr', 'pt', 'es']) : pick(['br', 'br', 'es']) : 'br';
+  const nat = UC() ? (chance(0.7) ? COUNTRIES.find(x => x.id === UC().country).nat : pick(['br', 'es', 'en', 'it', 'de', 'fr', 'pt'])) : 'br';
   const b = NAMES[nat]; q = q || clamp(Math.round(6 + rnd() * 12), 3, 20);
   return { role, n: pick(b.f) + ' ' + pick(b.s), q, wage: Math.round(q * q * 600 * (0.4 + 0.6 * (UC() ? wealthOf(UC()) : 1)) * (UC() ? 0.4 + UC().rep / 80 : 1) / 1000) * 1000 + 2000 };
 }
@@ -83,7 +83,7 @@ function youthIntake() {
   for (let i = 0; i < n; i++) {
     const pos = pick(['GOL', 'ZAG', 'ZAG', 'LAT', 'VOL', 'MEI', 'MEI', 'PON', 'ATA', 'ATA']);
     const target = clamp(28 + fac('base') * 4 + ri(-4, 8) + c.rep * 0.08, 25, 62);
-    const p = genPlayer(pos, target, ri(15, 17), countryOf(c).cont === 'EUR' ? (COUNTRIES.find(x => x.id === c.country).nat) : (c.country === 'BRA' ? 'br' : 'es'), c.id);
+    const p = genPlayer(pos, target, ri(15, 17), COUNTRIES.find(x => x.id === c.country).nat, c.id);
     p.pot = clamp(p.pot + fac('base') * 3 + ri(0, 8) + (chance(0.08) ? 15 : 0), ovr(p) + 5, 96);
     p.youth = true; p.wage = 1500 + fac('base') * 500; p.until = S.season + 3; p.clause = 1e6 * (1 + fac('base'));
     S.players[p.id] = p; c.squad.push(p.id); got.push(p);
@@ -95,6 +95,7 @@ function youthIntake() {
 function trainingTick() {
   const c = UC(); const plan = S.train.plan; const share = t => plan.filter(x => x === t).length / 5;
   const intF = [0.7, 1, 1.35][S.train.int];
+  S.gains = [];
   const injRisk = [0.002, 0.006, 0.016][S.train.int] * (1 - 0.08 * fac('campo')) * (1 - 0.06 * fac('refeit')) * (1 - share('rec') * 0.6);
   for (const id of c.squad) {
     const p = S.players[id]; if (p.loan && p.clubId !== c.id) continue;
@@ -117,7 +118,7 @@ function trainingTick() {
       let d = g0 * typeF * posW * focus * rf(0.5, 1.5);
       if (age > 30 && PHYS.includes(k)) d -= 0.012 * (age - 30) * (1 - 0.05 * fac('academia'));
       p.ax = p.ax || {}; p.ax[k] = (p.ax[k] || 0) + d;
-      if (p.ax[k] >= 1) { if (p.a[k] < 20 && (ovr(p) < p.pot + 1 || !POS_W[p.pos][k])) p.a[k]++; p.ax[k] -= 1; }
+      if (p.ax[k] >= 1) { if (p.a[k] < 20 && (ovr(p) < p.pot + 1 || !POS_W[p.pos][k])) { p.a[k]++; if (S.gains.length < 40) S.gains.push([p.id, k]); } p.ax[k] -= 1; }
       else if (p.ax[k] <= -1) { p.a[k] = Math.max(1, p.a[k] - 1); p.ax[k] += 1; }
     }
     if (!p.youth && chance(injRisk)) { p.inj = ri(1, 4); mail('Lesão no treino', `${p.n} se machucou no treino e fica fora por ${p.inj} semana(s).`, 'info'); }
@@ -364,15 +365,22 @@ function teamTalkEffect(key, myStr, oppStr, halftimeDiff) {
 }
 
 // ---------- diretoria / demissão / propostas de emprego ----------
-function fireUser() {
+function fireUser(resigned) {
   if (S.user.fired) return;
   S.user.fired = true; S.user.rep = clamp(S.user.rep - 8, 0, 100);
-  mail('Você foi demitido', `A diretoria do ${UC().name} decidiu encerrar o seu trabalho. Escolha uma das propostas de emprego que chegarem.`, 'info');
+  if (resigned) mail('Você pediu demissão', `Você deixou o ${UC().name}. Escolha uma das propostas de emprego que chegarem.`, 'info');
+  else mail('Você foi demitido', `A diretoria do ${UC().name} decidiu encerrar o seu trabalho. Escolha uma das propostas de emprego que chegarem.`, 'info');
   jobOffers(true);
 }
-function jobOffers(forced) {
-  const all = Object.values(S.clubs).filter(c => c.id !== S.user.clubId && c.rep <= S.user.rep + 12 && c.rep >= S.user.rep - 30 && (c.cont === 'SUL' || S.user.rep >= 55));
-  const offers = shuffle(all).slice(0, forced ? 4 : 2);
+function jobOffers(forced, search) {
+  const taken = new Set(S.inbox.filter(m => m.kind === 'job' && !m.done).map(m => m.data.club));
+  const all = Object.values(S.clubs).filter(c => c.id !== S.user.clubId && !taken.has(c.id) && c.rep <= S.user.rep + 12 && c.rep >= S.user.rep - 30 && (c.cont === 'SUL' || (c.cont === 'NCA' && S.user.rep >= 35) || (c.cont === 'EUR' && S.user.rep >= 48)));
+  // prioriza clubes de outros continentes quando a reputação permite
+  const far = all.filter(c => c.cont !== UC().cont);
+  let offers = shuffle(all).slice(0, forced ? 4 : search ? ri(0, 3) : 2);
+  if (far.length && (search || forced) && !offers.some(c => c.cont !== UC().cont) && chance(0.7)) offers[0] = pick(far);
+  offers = offers.filter(Boolean);
+  if (search && !forced && !offers.length) return;
   if (!offers.length) offers.push(...shuffle(Object.values(S.clubs).filter(c => c.rep < 40)).slice(0, 3));
   for (const c of offers) mail(`Proposta de emprego: ${c.name}`, `O ${c.name} (${S.countries[c.country].name}, ${S.comps[c.leagueId].name}) quer você como técnico.`, 'job', { club: c.id });
 }
