@@ -154,7 +154,7 @@ talk = np.convolve(np.abs(voice), np.ones(SR // 20) / (SR // 20), "same") > 0.01
 duck = onepole(np.where(talk, 0.4, 1.0), 4)
 vr = np.sqrt(np.mean(voice[talk] ** 2)); music *= vr * 10 ** (-15 / 20) / (np.sqrt(np.mean(music[talk] ** 2)) + 1e-9) / 0.4
 fr_ = np.sqrt(np.mean(fx[np.abs(fx) > 1e-4] ** 2)) + 1e-9; fx *= vr * 10 ** (-10 / 20) / fr_
-fade = np.clip((TOTAL + 0.0 - tt) / 1.2, 0, 1)
+fade = np.clip((TOTAL + 0.0 - tt) / 0.5, 0, 1)
 mix = (1.1 * voice + fx + music * duck) * fade; mix /= max(1.0, np.abs(mix).max() / 0.95)
 sf.write(OUTMP4 + ".wav", mix[: int(TOTAL * SR)].astype(np.float32), SR)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(fr, "%05d.jpg"), "-i", OUTMP4 + ".wav",

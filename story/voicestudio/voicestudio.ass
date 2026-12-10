@@ -1,0 +1,88 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,60,60,1555,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.22,0:00:00.65,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}IMAGINA{\c&HFFFFFF&} TER UM
+Dialogue: 0,0:00:00.65,0:00:00.87,Cap,,0,0,0,,IMAGINA {\c&H4DD8FF&}TER{\c&HFFFFFF&} UM
+Dialogue: 0,0:00:00.87,0:00:01.05,Cap,,0,0,0,,IMAGINA TER {\c&H4DD8FF&}UM{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.05,0:00:01.48,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTÚDIO{\c&HFFFFFF&} DE VOZ
+Dialogue: 0,0:00:01.48,0:00:01.65,Cap,,0,0,0,,ESTÚDIO {\c&H4DD8FF&}DE{\c&HFFFFFF&} VOZ
+Dialogue: 0,0:00:01.65,0:00:01.88,Cap,,0,0,0,,ESTÚDIO DE {\c&H4DD8FF&}VOZ{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.88,0:00:02.11,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COM{\c&HFFFFFF&} INTELIGÊNCIA ARTIFICIAL
+Dialogue: 0,0:00:02.11,0:00:02.78,Cap,,0,0,0,,COM {\c&H4DD8FF&}INTELIGÊNCIA{\c&HFFFFFF&} ARTIFICIAL
+Dialogue: 0,0:00:02.78,0:00:03.36,Cap,,0,0,0,,COM INTELIGÊNCIA {\c&H4DD8FF&}ARTIFICIAL{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.36,0:00:03.79,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}RODANDO{\c&HFFFFFF&} NO SEU
+Dialogue: 0,0:00:03.79,0:00:03.97,Cap,,0,0,0,,RODANDO {\c&H4DD8FF&}NO{\c&HFFFFFF&} SEU
+Dialogue: 0,0:00:03.97,0:00:04.19,Cap,,0,0,0,,RODANDO NO {\c&H4DD8FF&}SEU{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.19,0:00:04.62,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PRÓPRIO{\c&HFFFFFF&} COMPUTADOR.
+Dialogue: 0,0:00:04.62,0:00:05.65,Cap,,0,0,0,,PRÓPRIO {\c&H4DD8FF&}COMPUTADOR.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.02,0:00:06.14,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}O{\c&HFFFFFF&} VOICESTUDIO É
+Dialogue: 0,0:00:06.14,0:00:06.72,Cap,,0,0,0,,O {\c&H4DD8FF&}VOICESTUDIO{\c&HFFFFFF&} É
+Dialogue: 0,0:00:06.72,0:00:06.84,Cap,,0,0,0,,O VOICESTUDIO {\c&H4DD8FF&}É{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.84,0:00:07.09,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}OPEN{\c&HFFFFFF&} SOURCE E
+Dialogue: 0,0:00:07.09,0:00:07.44,Cap,,0,0,0,,OPEN {\c&H4DD8FF&}SOURCE{\c&HFFFFFF&} E
+Dialogue: 0,0:00:07.44,0:00:07.56,Cap,,0,0,0,,OPEN SOURCE {\c&H4DD8FF&}E{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.56,0:00:07.86,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CLONA{\c&HFFFFFF&} UMA VOZ
+Dialogue: 0,0:00:07.86,0:00:08.07,Cap,,0,0,0,,CLONA {\c&H4DD8FF&}UMA{\c&HFFFFFF&} VOZ
+Dialogue: 0,0:00:08.07,0:00:08.28,Cap,,0,0,0,,CLONA UMA {\c&H4DD8FF&}VOZ{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.28,0:00:08.40,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}A{\c&HFFFFFF&} PARTIR DE
+Dialogue: 0,0:00:08.40,0:00:08.75,Cap,,0,0,0,,A {\c&H4DD8FF&}PARTIR{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:08.75,0:00:08.92,Cap,,0,0,0,,A PARTIR {\c&H4DD8FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.92,0:00:09.13,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}UMA{\c&HFFFFFF&} GRAVAÇÃO CURTA.
+Dialogue: 0,0:00:09.13,0:00:09.57,Cap,,0,0,0,,UMA {\c&H4DD8FF&}GRAVAÇÃO{\c&HFFFFFF&} CURTA.
+Dialogue: 0,0:00:09.57,0:00:10.31,Cap,,0,0,0,,UMA GRAVAÇÃO {\c&H4DD8FF&}CURTA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.62,0:00:10.88,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VOCÊ{\c&HFFFFFF&} TAMBÉM CRIA
+Dialogue: 0,0:00:10.88,0:00:11.24,Cap,,0,0,0,,VOCÊ {\c&H4DD8FF&}TAMBÉM{\c&HFFFFFF&} CRIA
+Dialogue: 0,0:00:11.24,0:00:11.50,Cap,,0,0,0,,VOCÊ TAMBÉM {\c&H4DD8FF&}CRIA{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.50,0:00:11.81,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VOZES{\c&HFFFFFF&} SÓ DESCREVENDO
+Dialogue: 0,0:00:11.81,0:00:11.98,Cap,,0,0,0,,VOZES {\c&H4DD8FF&}SÓ{\c&HFFFFFF&} DESCREVENDO
+Dialogue: 0,0:00:11.98,0:00:12.57,Cap,,0,0,0,,VOZES SÓ {\c&H4DD8FF&}DESCREVENDO{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.57,0:00:12.74,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}EM{\c&HFFFFFF&} PALAVRAS,
+Dialogue: 0,0:00:12.74,0:00:13.33,Cap,,0,0,0,,EM {\c&H4DD8FF&}PALAVRAS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.33,0:00:13.45,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} DUBLA VÍDEOS
+Dialogue: 0,0:00:13.45,0:00:13.76,Cap,,0,0,0,,E {\c&H4DD8FF&}DUBLA{\c&HFFFFFF&} VÍDEOS
+Dialogue: 0,0:00:13.76,0:00:14.11,Cap,,0,0,0,,E DUBLA {\c&H4DD8FF&}VÍDEOS{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.11,0:00:14.33,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COM{\c&HFFFFFF&} A FALA
+Dialogue: 0,0:00:14.33,0:00:14.45,Cap,,0,0,0,,COM {\c&H4DD8FF&}A{\c&HFFFFFF&} FALA
+Dialogue: 0,0:00:14.45,0:00:14.71,Cap,,0,0,0,,COM A {\c&H4DD8FF&}FALA{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.71,0:00:15.79,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SINCRONIZADA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.62,0:00:16.83,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SÃO{\c&HFFFFFF&} SEISCENTAS E
+Dialogue: 0,0:00:16.83,0:00:17.38,Cap,,0,0,0,,SÃO {\c&H4DD8FF&}SEISCENTAS{\c&HFFFFFF&} E
+Dialogue: 0,0:00:17.38,0:00:17.49,Cap,,0,0,0,,SÃO SEISCENTAS {\c&H4DD8FF&}E{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.49,0:00:17.94,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}QUARENTA{\c&HFFFFFF&} E SEIS
+Dialogue: 0,0:00:17.94,0:00:18.06,Cap,,0,0,0,,QUARENTA {\c&H4DD8FF&}E{\c&HFFFFFF&} SEIS
+Dialogue: 0,0:00:18.06,0:00:18.32,Cap,,0,0,0,,QUARENTA E {\c&H4DD8FF&}SEIS{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.32,0:00:18.86,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}LÍNGUAS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.86,0:00:19.60,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}TRANSCRIÇÃO,{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.60,0:00:20.19,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}AUDIOLIVROS{\c&HFFFFFF&} E API
+Dialogue: 0,0:00:20.19,0:00:20.30,Cap,,0,0,0,,AUDIOLIVROS {\c&H4DD8FF&}E{\c&HFFFFFF&} API
+Dialogue: 0,0:00:20.30,0:00:20.52,Cap,,0,0,0,,AUDIOLIVROS E {\c&H4DD8FF&}API{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.52,0:00:21.27,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}LOCAL.{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.22,0:00:22.45,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}TUDO{\c&HFFFFFF&} GRÁTIS,
+Dialogue: 0,0:00:22.45,0:00:22.89,Cap,,0,0,0,,TUDO {\c&H4DD8FF&}GRÁTIS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.89,0:00:23.08,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SEM{\c&HFFFFFF&} CRIAR CONTA,
+Dialogue: 0,0:00:23.08,0:00:23.36,Cap,,0,0,0,,SEM {\c&H4DD8FF&}CRIAR{\c&HFFFFFF&} CONTA,
+Dialogue: 0,0:00:23.36,0:00:23.76,Cap,,0,0,0,,SEM CRIAR {\c&H4DD8FF&}CONTA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.76,0:00:24.12,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}RODANDO{\c&HFFFFFF&} NA SUA
+Dialogue: 0,0:00:24.12,0:00:24.26,Cap,,0,0,0,,RODANDO {\c&H4DD8FF&}NA{\c&HFFFFFF&} SUA
+Dialogue: 0,0:00:24.26,0:00:24.45,Cap,,0,0,0,,RODANDO NA {\c&H4DD8FF&}SUA{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.45,0:00:25.24,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}MÁQUINA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.92,0:00:26.04,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} ESSA NARRAÇÃO
+Dialogue: 0,0:00:26.04,0:00:26.30,Cap,,0,0,0,,E {\c&H4DD8FF&}ESSA{\c&HFFFFFF&} NARRAÇÃO
+Dialogue: 0,0:00:26.30,0:00:26.75,Cap,,0,0,0,,E ESSA {\c&H4DD8FF&}NARRAÇÃO{\c&HFFFFFF&}
+Dialogue: 0,0:00:26.75,0:00:26.96,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}QUE{\c&HFFFFFF&} VOCÊ ESTÁ
+Dialogue: 0,0:00:26.96,0:00:27.22,Cap,,0,0,0,,QUE {\c&H4DD8FF&}VOCÊ{\c&HFFFFFF&} ESTÁ
+Dialogue: 0,0:00:27.22,0:00:27.48,Cap,,0,0,0,,QUE VOCÊ {\c&H4DD8FF&}ESTÁ{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.48,0:00:27.88,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}OUVINDO{\c&HFFFFFF&} FOI FEITA
+Dialogue: 0,0:00:27.88,0:00:28.09,Cap,,0,0,0,,OUVINDO {\c&H4DD8FF&}FOI{\c&HFFFFFF&} FEITA
+Dialogue: 0,0:00:28.09,0:00:28.40,Cap,,0,0,0,,OUVINDO FOI {\c&H4DD8FF&}FEITA{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.40,0:00:28.61,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COM{\c&HFFFFFF&} ELE.
+Dialogue: 0,0:00:28.61,0:00:29.26,Cap,,0,0,0,,COM {\c&H4DD8FF&}ELE.{\c&HFFFFFF&}
