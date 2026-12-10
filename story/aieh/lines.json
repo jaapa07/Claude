@@ -1,0 +1,10 @@
+{"engine": "omnivoice", "voice": "pm_alex", "lang": "pt-br", "ov_speed": 1.1,
+ "lines": [
+  {"at": 0.2, "text": "Quer aprender IA de verdade, mas não sabe por onde começar?"},
+  {"at": 4.4, "text": "Esse GitHub reúne projetos práticos de agentes, RAG, LLMs e engenharia de IA, separados por nível de dificuldade.",
+   "say": "Esse GitHub reúne projetos práticos de agentes, réguis, éle éle émis e engenharia de IA, separados por nível de dificuldade."},
+  {"at": 12.4, "text": "São mais de noventa projetos: vinte e dois para iniciantes, quarenta e oito intermediários e vinte e três avançados."},
+  {"at": 19.6, "text": "Chat com documentos, OCR, agentes com MCP, voz e fine-tuning, tudo com código.",
+   "say": "Chat com documentos, ó cê érre, agentes com ême cê pê, voz e fáin túnin, tudo com código."},
+  {"at": 25.6, "text": "Menos teoria infinita, mais mão na massa."}
+ ]}
