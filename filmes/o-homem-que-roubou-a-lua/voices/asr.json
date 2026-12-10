@@ -8,5 +8,15 @@
   "texto": "Na nossa vila, nas noites sem lua, ainda tinha lua. Bem em cima do quintal do Seu Bento.",
   "whisper": "Na nossa vila, nas noites sem lua, ainda tinha lua, bem em cima do quintal do seu Bento.",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "A vila inteira jurava: foi ele. Roubou a lua do céu e guardou em casa.",
+  "whisper": "A vila inteira jurava, foi ele. Robou a lua do céu e guardou em casa.",
+  "concordancia": 0.933
+ },
+ "L4": {
+  "texto": "Prova número um: a lua dele não andava. Ficava sempre ali, baixinha, em cima do telhado.",
+  "whisper": "Prova número 1. A lua dele não andava. Ficava sempre ali, baixinha, em cima do telhado.",
+  "concordancia": 0.938
  }
 }
