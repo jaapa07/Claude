@@ -63,5 +63,10 @@
   "texto": "Ela responde. Três vezes.",
   "whisper": "Ela responde três vezes.",
   "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "É a minha filha, ele disse. Ela mora lá. Me dá boa noite com uma lanterna.",
+  "whisper": "É a minha filha, ele disse. Ela mora lá. Me dá boa noite com uma lanterna.",
+  "concordancia": 1.0
  }
 }
