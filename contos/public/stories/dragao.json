@@ -1,0 +1,105 @@
+{
+  "id": "dragao",
+  "title": "O Milésimo Dragão",
+  "final": [
+    "O QUE É FEITO COM AMOR",
+    "NUNCA SE DESFAZ."
+  ],
+  "voices": {
+    "narrador": {
+      "label": "Narrador",
+      "instruct": "male, middle-aged, low pitch",
+      "seed": 7,
+      "speed": 0.95
+    },
+    "hana": {
+      "label": "Hana",
+      "instruct": "female, child, high pitch",
+      "seed": 21,
+      "speed": 1.0
+    },
+    "vovo": {
+      "label": "Vovô Kenji",
+      "instruct": "male, elderly, low pitch",
+      "seed": 33,
+      "speed": 0.9
+    },
+    "espirito": {
+      "label": "Espírito do templo",
+      "instruct": "female, elderly, low pitch",
+      "seed": 43,
+      "speed": 0.88,
+      "fx": "echo"
+    }
+  },
+  "lines": [
+    {
+      "id": "n1",
+      "who": "narrador",
+      "at": 0.15,
+      "text": "Ela dobrou novecentos e noventa e nove dragões de papel.",
+      "hook": true
+    },
+    {
+      "id": "n2",
+      "who": "narrador",
+      "at": 3.55,
+      "text": "O milésimo… acordou.",
+      "hook": true
+    },
+    {
+      "id": "n3",
+      "who": "narrador",
+      "at": 6.6,
+      "text": "Na vila, diziam que mil dobraduras realizam um desejo."
+    },
+    {
+      "id": "n4",
+      "who": "narrador",
+      "at": 11.2,
+      "text": "E Hana só tinha um: que o avô acordasse de novo."
+    },
+    {
+      "id": "h1",
+      "who": "hana",
+      "at": 22.4,
+      "text": "Você… está vivo?"
+    },
+    {
+      "id": "n5",
+      "who": "narrador",
+      "at": 31.0,
+      "text": "O dragão conhecia o caminho até o Templo dos Desejos, acima das nuvens."
+    },
+    {
+      "id": "h2",
+      "who": "hana",
+      "at": 50.6,
+      "text": "Eu desejo que o meu avô acorde."
+    },
+    {
+      "id": "e1",
+      "who": "espirito",
+      "at": 54.0,
+      "text": "Todo desejo cobra um preço."
+    },
+    {
+      "id": "h3",
+      "who": "hana",
+      "at": 58.6,
+      "text": "Não! Você não!"
+    },
+    {
+      "id": "v1",
+      "who": "vovo",
+      "at": 78.6,
+      "text": "Sonhei com um dragão que me trouxe de volta."
+    },
+    {
+      "id": "n6",
+      "who": "narrador",
+      "at": 84.0,
+      "text": "O que é feito com amor nunca se desfaz de verdade."
+    }
+  ]
+}

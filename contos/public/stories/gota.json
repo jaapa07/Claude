@@ -1,0 +1,100 @@
+{
+ "id": "gota",
+ "title": "O Reino Dentro da Gota",
+ "final": [
+  "TODO FIM PODE SER",
+  "UM COMEÇO."
+ ],
+ "voices": {
+  "narrador": {
+   "label": "Narrador",
+   "instruct": "male, middle-aged, low pitch",
+   "seed": 7,
+   "speed": 0.95
+  },
+  "mei": {
+   "label": "Princesa Mei",
+   "instruct": "female, teenager, high pitch",
+   "seed": 77,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "narrador",
+   "at": 0.15,
+   "text": "Dentro desta gota de chuva existe um reino inteiro.",
+   "hook": true
+  },
+  {
+   "id": "n2",
+   "who": "narrador",
+   "at": 3.2,
+   "text": "E ele está caindo.",
+   "hook": true
+  },
+  {
+   "id": "n3",
+   "who": "narrador",
+   "at": 6.4,
+   "text": "Por mil anos, o reino de Shizuku flutuou em paz dentro de uma nuvem."
+  },
+  {
+   "id": "n4",
+   "who": "narrador",
+   "at": 11.6,
+   "text": "Até o dia em que a nuvem o deixou cair."
+  },
+  {
+   "id": "m1",
+   "who": "mei",
+   "at": 15.8,
+   "text": "O céu está desabando!"
+  },
+  {
+   "id": "m2",
+   "who": "mei",
+   "at": 25.8,
+   "text": "Se tocarmos o chão, o nosso mundo acaba."
+  },
+  {
+   "id": "n5",
+   "who": "narrador",
+   "at": 31.6,
+   "text": "Os sábios diziam que nada sobrevive ao fim de uma gota."
+  },
+  {
+   "id": "m3",
+   "who": "mei",
+   "at": 47.4,
+   "text": "Lá fora… alguém está esperando por nós.",
+   "say": "Lá fora, alguém está esperando por nós.",
+   "seed": 78
+  },
+  {
+   "id": "m4",
+   "who": "mei",
+   "at": 53.6,
+   "text": "Não tenham medo!"
+  },
+  {
+   "id": "n6",
+   "who": "narrador",
+   "at": 63.6,
+   "text": "O fim do reino foi o começo da primavera."
+  },
+  {
+   "id": "m5",
+   "who": "mei",
+   "at": 78.8,
+   "text": "Nenhum fim é só um fim."
+  },
+  {
+   "id": "n7",
+   "who": "narrador",
+   "at": 83.2,
+   "text": "Às vezes, cair é a única forma de fazer algo florescer."
+  }
+ ]
+}

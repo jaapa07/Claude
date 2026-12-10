@@ -1,0 +1,22 @@
+{
+  "id": "farol", "title": "O Farol no Fim do Mundo", "final": ["QUEM ESPERA COM AMOR", "NUNCA ESPERA EM VÃO."],
+  "voices": {
+    "narrador": { "label": "Narrador", "instruct": "male, middle-aged, low pitch", "seed": 7, "speed": 0.95 },
+    "takeshi": { "label": "Takeshi", "instruct": "male, elderly, very low pitch", "seed": 52, "speed": 0.9 },
+    "ren": { "label": "Ren", "instruct": "male, young adult, moderate pitch", "seed": 64, "speed": 0.95 }
+  },
+  "lines": [
+    { "id": "n1", "who": "narrador", "at": 0.15, "text": "Há quarenta anos, ele acende o mesmo farol.", "hook": true },
+    { "id": "n2", "who": "narrador", "at": 3.0, "text": "Esta noite… alguma coisa respondeu.", "hook": true },
+    { "id": "n3", "who": "narrador", "at": 7.0, "text": "Desde que o filho partiu num barco e nunca voltou, Takeshi nunca deixou a luz se apagar." },
+    { "id": "t1", "who": "takeshi", "at": 14.6, "text": "Volta pra casa, Ren." },
+    { "id": "n4", "who": "narrador", "at": 20.5, "text": "Mas naquela noite, a maior tempestade do fim do mundo veio apagar a última luz." },
+    { "id": "t2", "who": "takeshi", "at": 41.0, "text": "Enquanto eu viver, esta luz não se apaga!" },
+    { "id": "n5", "who": "narrador", "at": 50.5, "text": "Só que a tempestade não tinha vindo apagar a luz." },
+    { "id": "n6", "who": "narrador", "at": 54.6, "text": "Tinha vindo trazer alguém." },
+    { "id": "r1", "who": "ren", "at": 65.0, "text": "Pai… você não precisa mais esperar." },
+    { "id": "r2", "who": "ren", "at": 70.0, "text": "Agora é a minha vez de te guiar pra casa." },
+    { "id": "n7", "who": "narrador", "at": 81.2, "text": "Algumas luzes não servem pra mostrar o caminho." },
+    { "id": "n8", "who": "narrador", "at": 84.7, "text": "Servem pra que alguém nos encontre." }
+  ]
+}
