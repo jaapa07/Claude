@@ -21,7 +21,8 @@ function drawStage(comp, i) {
   let teams;
   if (i === 0) teams = shuffle(comp.clubs.slice());
   else teams = comp.stages[i - 1].map(t => t.w);
-  if (comp.type === 'groups' && i === 0) {
+  if (comp.type === 'groups' && i === 0 && comp.groups.length === 1) { const t = sortTable(comp.groups[0].table).map(r => r.id); teams = [t[0], t[3], t[1], t[2]]; }
+  else if (comp.type === 'groups' && i === 0) {
     // cruza 1º de um grupo com 2º de outro
     const g = comp.groups.map(gr => sortTable(gr.table).map(r => r.id));
     teams = [];
@@ -74,15 +75,7 @@ function setupSeason(prev) {
     const w = co.wealth;
     S.comps['C' + cid] = makeKO('C' + cid, name, all.slice(0, n), weeks, { country: cid, prize: (n === 32 ? [0.3, 0.6, 1.2, 2.5, 5, 10] : [0.6, 1.2, 2.5, 5, 10]).map(x => Math.round(x * 1e6 * w)) });
   }
-  // estaduais (Brasil, semanas 1–4, fim de semana)
-  const reg = {};
-  for (const lid of S.countries.BRA.leagues) for (const id of S.comps[lid].clubs) (reg[regionOf(S.clubs[id].city)] = reg[regionOf(S.clubs[id].city)] || []).push(id);
-  for (const [r, ids] of Object.entries(reg)) {
-    if (ids.length < 4) continue;
-    const n = powerCut(ids.length, 8), rounds = Math.log2(n);
-    const weeks = [1, 2, 3, 4].slice(4 - rounds);
-    S.comps['EST_' + r] = makeKO('EST_' + r, ESTADUAIS[r], topBy(ids).slice(0, n), weeks, { country: 'BRA', slot: 1, state: true, prize: [0.1e6, 0.25e6, 0.5e6, 1e6, 3e6].slice(4 - rounds) });
-  }
+  setupEstaduais();
   // continentais
   const q = prev || qualifyFromRep();
   S.comps.CSUL = makeGroups('CSUL', 'Copa Continental Sul', q.cont, [6, 7, 10, 11, 13, 15], [22, 25, 29, 36], { cont: 'SUL', prizeWin: 1.2e6, prize: [0, 3e6, 6e6, 10e6, 25e6, 60e6] });
@@ -93,6 +86,27 @@ function setupSeason(prev) {
   S.comps.MUN = makeKO('MUN', 'Mundial Interclubes', [], [43, 44], { prize: [10e6, 25e6, 50e6], neutral: true });
   S.curFix = null;
 }
+// Estaduais do Brasil: primeira fase em pontos corridos (turno único) + semifinal (1º×4º, 2º×3º) + final.
+// Datas livres antes do Brasileiro e das copas: semanas 1–4 (meio e fim de semana) e o meio de semana 5.
+const EST_DATES = [[1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [4, 0], [4, 1], [5, 0]];
+function setupEstaduais() {
+  const byUf = {};
+  for (const lid of S.countries.BRA.leagues) for (const id of S.comps[lid].clubs) { const u = ufOf(S.clubs[id].city); (byUf[u] = byUf[u] || []).push(id); }
+  const groups = {};
+  for (const [u, ids] of Object.entries(byUf)) { const key = ids.length >= 4 ? u : (UF_REG[u] || 'NCO'); (groups[key] = groups[key] || []).push(...ids); }
+  for (const [k, ids] of Object.entries(groups)) if (ids.length < 4 && k !== 'NCO') { delete groups[k]; (groups.NCO = groups.NCO || []).push(...ids); }
+  for (const [k, ids0] of Object.entries(groups)) {
+    if (ids0.length < 4) continue;
+    let ids = topBy(ids0).slice(0, 8);
+    const u = S.user && S.user.clubId; if (u && ids0.includes(u) && !ids.includes(u)) ids[ids.length - 1] = u; // o clube do técnico sempre joga o seu estadual
+    const g = { clubs: ids.slice(), table: newTable(ids), rounds: null }; { const rr = roundRobin(shuffle(ids.slice())); g.rounds = rr.slice(0, rr.length / 2); } // turno único
+    const R = g.rounds.length; const gs = EST_DATES.slice(0, R), ks = EST_DATES.slice(R, R + 2);
+    const w = EST_W[k] || 0.4;
+    S.comps['EST_' + k] = { id: 'EST_' + k, type: 'groups', name: ESTADUAIS[k] || 'Estadual', clubs: ids.slice(), groups: [g], gWeeks: gs.map(x => x[0]), weeks: ks.map(x => x[0]), sched: { g: gs, k: ks }, stages: [], country: 'BRA', state: true, uf: k,
+      prizeWin: Math.round(250000 * w / 1e4) * 1e4, prize: [1.5e6, 2e6, 6e6].map(x => Math.round(x * w / 1e4) * 1e4) };
+  }
+}
+function estPrizeTotal(c) { return c.prize ? c.prize[1] + c.prize[2] + c.prize[0] : 0; }
 function qualifyFromRep() {
   const L = cid => standingsOf(S.countries[cid].leagues[0]);
   const take = { BRA: [6, 6], ARG: [5, 6], URU: [3, 2], PAR: [3, 2], CHI: [3, 3], COL: [3, 3], PER: [3, 3], EQU: [3, 3], BOL: [2, 2], VEN: [1, 2] };
@@ -112,6 +126,11 @@ function cupList() { return Object.values(S.comps).filter(c => c.type !== 'leagu
 function fixturesAt(week, slot) {
   const out = [];
   for (const c of Object.values(S.comps)) {
+    if (c.sched) {
+      const md = c.sched.g.findIndex(([w, s]) => w === week && s === slot); if (md >= 0) c.groups.forEach((g, gi) => g.rounds[md].forEach(([h, a], i) => out.push({ cid: c.id, g: gi, md, i, h, a })));
+      const st = c.sched.k.findIndex(([w, s]) => w === week && s === slot); if (st >= 0) { if (!c.stages[st]) drawStage(c, st); c.stages[st].forEach((t, i) => { if (!t.res) out.push({ cid: c.id, st, i, h: t.h, a: t.a, ko: true }); }); }
+      continue;
+    }
     if (c.type === 'league' && slot === 1) {
       c.weekOf.forEach((w, r) => { if (w === week) c.rounds[r].forEach(([h, a], i) => out.push({ cid: c.id, r, i, h, a })); });
     } else if ((c.slot || 0) === slot && (c.type === 'ko' || c.type === 'groups')) {
@@ -140,6 +159,11 @@ function nextUserMatches(n = 5) {
 function fixturesPreview(week, slot) { // sem sortear fases futuras
   const out = [];
   for (const c of Object.values(S.comps)) {
+    if (c.sched) {
+      const md = c.sched.g.findIndex(([w, s]) => w === week && s === slot); if (md >= 0) c.groups.forEach(g => g.rounds[md].forEach(([h, a]) => out.push({ cid: c.id, h, a })));
+      const st = c.sched.k.findIndex(([w, s]) => w === week && s === slot); if (st >= 0 && c.stages[st]) c.stages[st].forEach(t => { if (!t.res) out.push({ cid: c.id, h: t.h, a: t.a, ko: true }); });
+      continue;
+    }
     if (c.type === 'league' && slot === 1) c.weekOf.forEach((w, r) => { if (w === week) c.rounds[r].forEach(([h, a]) => out.push({ cid: c.id, h, a })); });
     else if (slot === 0 && c.type === 'groups') { const md = c.gWeeks.indexOf(week); if (md >= 0) c.groups.forEach(g => g.rounds[md].forEach(([h, a]) => out.push({ cid: c.id, h, a }))); }
     if ((c.slot || 0) === slot && (c.type === 'ko' || c.type === 'groups')) { const st = c.weeks.indexOf(week); if (st >= 0 && c.stages[st]) c.stages[st].forEach(t => { if (!t.res) out.push({ cid: c.id, h: t.h, a: t.a, ko: true }); }); }
@@ -150,7 +174,7 @@ function compName(cid) { return S.comps[cid]?.name || cid; }
 function fixLabel(f) {
   const c = S.comps[f.cid];
   if (c.type === 'league') return `${c.name} · rodada ${f.r + 1}`;
-  if (f.g != null) return `${c.name} · grupo ${'ABCDEFGH'[f.g]} · ${f.md + 1}ª rodada`;
+  if (f.g != null) return c.groups.length === 1 ? `${c.name} · ${f.md + 1}ª rodada` : `${c.name} · grupo ${'ABCDEFGH'[f.g]} · ${f.md + 1}ª rodada`;
   const n = c.stages[f.st] ? c.stages[f.st].length * 2 : 0;
   return `${c.name} · ${koStageNames(n)}`;
 }
@@ -188,11 +212,23 @@ function recordResult(f, hg, ag, pens) {
     afterUserMatch(f, side, my, op, win);
   }
 }
+// Embalo do título: moral lá em cima e cada jogador ganha +1 no ponto mais fraco da sua posição
+function titleBoost(c) {
+  const club = UC(); const got = [];
+  for (const id of club.squad) {
+    const p = S.players[id]; if (!p || p.clubId !== club.id) continue;
+    p.mor = clamp(p.mor + 15, 0, 100); p.happy = clamp(p.happy + 8, 0, 100);
+    if (p.youth || ovr(p) >= p.pot + 2) continue;
+    const k = keyAttrs(p).sort((a, b) => p.a[a] - p.a[b])[0]; if (k && p.a[k] < 20) { const o0 = ovr(p); p.a[k]++; if (ovr(p) > o0) got.push(p.n); }
+  }
+  mail('Embalo do título', `A conquista da ${c.name} levantou o vestiário: moral lá em cima, e cada jogador ganhou +1 no ponto mais fraco da sua posição.${got.length ? ` Subiram de força: ${got.slice(0, 8).join(', ')}${got.length > 8 ? '…' : ''}.` : ''}`, 'info');
+}
 function championOf(c, cid) {
   S.champions.unshift({ s: S.season, comp: c.name, id: c.id, club: cid, user: isUserClub(cid) }); if (S.champions.length > 2500) { const i = S.champions.map(x => !!x.user).lastIndexOf(false); if (i >= 0) S.champions.splice(i, 1); } // títulos do técnico nunca somem
   news(`🏆 ${S.clubs[cid].name} é campeão da ${c.name} ${S.season}!`, true);
-  if (isUserClub(cid)) { S.user.titles = (S.user.titles || 0) + 1; S.user.rep = clamp(S.user.rep + 8, 0, 100); UC().rep = clamp(UC().rep + 3, 1, 99); UC().fans = Math.round(UC().fans * 1.12); mail('Campeões!', `Você conquistou a ${c.name}! A torcida está em festa e a diretoria agradece.`, 'info'); boardConf(15); }
+  if (isUserClub(cid)) { S.user.titles = (S.user.titles || 0) + 1; S.user.rep = clamp(S.user.rep + (c.state ? 3 : 8), 0, 100); UC().rep = clamp(UC().rep + (c.state ? 1 : 3), 1, 99); UC().fans = Math.round(UC().fans * 1.12); mail('Campeões!', `Você conquistou a ${c.name}! A torcida está em festa e a diretoria agradece.`, 'info'); boardConf(15); }
   if (c.prize) { const p = c.prize[c.prize.length - 1]; if (isUserClub(cid)) addMoney(p, 'Premiações'); }
+  if (isUserClub(cid)) titleBoost(c);
   if (['CSUL', 'CGIG', 'CNOR', 'TEUR'].includes(c.id)) { const m = S.comps.MUN; if (!m.clubs.includes(cid)) m.clubs.push(cid); }
 
 }

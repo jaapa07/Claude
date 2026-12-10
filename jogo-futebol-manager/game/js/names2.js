@@ -66,10 +66,25 @@ const UF = { 'São Paulo': 'SP', 'Santos': 'SP', 'Campinas': 'SP', 'Bragança Pa
   'Rio de Janeiro': 'RJ', 'Niterói': 'RJ', 'Volta Redonda': 'RJ', 'Campos dos Goytacazes': 'RJ', 'Nova Iguaçu': 'RJ',
   'Belo Horizonte': 'MG', 'Uberlândia': 'MG', 'Juiz de Fora': 'MG', 'Montes Claros': 'MG', 'Ipatinga': 'MG',
   'Porto Alegre': 'RS', 'Caxias do Sul': 'RS', 'Pelotas': 'RS', 'Santa Maria': 'RS', 'Passo Fundo': 'RS', 'Novo Hamburgo': 'RS',
-  'Curitiba': 'SUL', 'Londrina': 'SUL', 'Maringá': 'SUL', 'Cascavel': 'SUL', 'Ponta Grossa': 'SUL', 'Foz do Iguaçu': 'SUL', 'Florianópolis': 'SUL', 'Chapecó': 'SUL', 'Joinville': 'SUL', 'Blumenau': 'SUL', 'Criciúma': 'SUL' };
-const ESTADUAIS = { SP: 'Torneio Bandeirante', RJ: 'Taça Pão de Açúcar', MG: 'Copa das Gerais', RS: 'Taça Farroupilha', SUL: 'Copa Sul', NE: 'Taça Nordestina', NCO: 'Copa Cerrado-Norte' };
+  'Curitiba': 'PR', 'Londrina': 'PR', 'Maringá': 'PR', 'Cascavel': 'PR', 'Ponta Grossa': 'PR', 'Foz do Iguaçu': 'PR',
+  'Florianópolis': 'SC', 'Chapecó': 'SC', 'Joinville': 'SC', 'Blumenau': 'SC', 'Criciúma': 'SC',
+  'Vitória': 'ES', 'Cariacica': 'ES',
+  'Salvador': 'BA', 'Feira de Santana': 'BA', 'Vitória da Conquista': 'BA', 'Itabuna': 'BA',
+  'Recife': 'PE', 'Caruaru': 'PE', 'Petrolina': 'PE', 'Fortaleza': 'CE', 'Juazeiro do Norte': 'CE', 'Sobral': 'CE',
+  'Aracaju': 'SE', 'Maceió': 'AL', 'João Pessoa': 'PB', 'Campina Grande': 'PB', 'Natal': 'RN', 'Mossoró': 'RN', 'Teresina': 'PI', 'Parnaíba': 'PI', 'São Luís': 'MA', 'Imperatriz': 'MA',
+  'Manaus': 'AM', 'Belém': 'PA', 'Santarém': 'PA', 'Porto Velho': 'RO', 'Rio Branco': 'AC', 'Macapá': 'AP', 'Boa Vista': 'RR', 'Palmas': 'TO',
+  'Goiânia': 'GO', 'Anápolis': 'GO', 'Brasília': 'DF', 'Cuiabá': 'MT', 'Rondonópolis': 'MT', 'Campo Grande': 'MS', 'Dourados': 'MS' };
+// Estado -> região, usada quando o estado tem poucos clubes no jogo
+const UF_REG = { SP: 'REG_SE', RJ: 'REG_SE', MG: 'REG_SE', ES: 'REG_SE', RS: 'REG_S', PR: 'REG_S', SC: 'REG_S', BA: 'REG_NE', PE: 'REG_NE', CE: 'REG_NE', SE: 'REG_NE', AL: 'REG_NE', PB: 'REG_NE', RN: 'REG_NE', PI: 'REG_NE', MA: 'REG_NE', AM: 'REG_N', PA: 'REG_N', RO: 'REG_N', AC: 'REG_N', AP: 'REG_N', RR: 'REG_N', TO: 'REG_N', GO: 'REG_CO', DF: 'REG_CO', MT: 'REG_CO', MS: 'REG_CO' };
+const ESTADUAIS = { SP: 'Estadual Paulista', RJ: 'Estadual Carioca', MG: 'Estadual Mineiro', RS: 'Estadual Gaúcho', PR: 'Estadual Paranaense', SC: 'Estadual Catarinense', ES: 'Estadual Capixaba',
+  BA: 'Estadual Baiano', PE: 'Estadual Pernambucano', CE: 'Estadual Cearense', SE: 'Estadual Sergipano', AL: 'Estadual Alagoano', PB: 'Estadual Paraibano', RN: 'Estadual Potiguar', PI: 'Estadual Piauiense', MA: 'Estadual Maranhense',
+  AM: 'Estadual Amazonense', PA: 'Estadual Paraense', GO: 'Estadual Goiano', DF: 'Estadual Brasiliense', MT: 'Estadual Mato-Grossense', MS: 'Estadual Sul-Mato-Grossense',
+  REG_NE: 'Regional Nordestino', REG_N: 'Regional Norte', REG_CO: 'Regional Centro-Oeste', REG_S: 'Regional Sul', REG_SE: 'Regional Sudeste', NE: 'Regional Nordestino', NCO: 'Regional Norte e Centro-Oeste' };
+// Peso do estadual na premiação (mercados maiores pagam mais)
+const EST_W = { SP: 1, RJ: 0.85, MG: 0.8, RS: 0.8, PR: 0.65, SC: 0.6, BA: 0.6, PE: 0.55, CE: 0.5, GO: 0.5 };
 const NE_CITIES = ['Salvador', 'Recife', 'Fortaleza', 'Maceió', 'Aracaju', 'João Pessoa', 'Campina Grande', 'Natal', 'Mossoró', 'Teresina', 'São Luís', 'Imperatriz', 'Feira de Santana', 'Vitória da Conquista', 'Itabuna', 'Caruaru', 'Petrolina', 'Juazeiro do Norte', 'Sobral', 'Parnaíba'];
-function regionOf(city) { return UF[city] || (NE_CITIES.includes(city) ? 'NE' : 'NCO'); }
+function ufOf(city) { return UF[city] || (NE_CITIES.includes(city) ? 'NE' : 'NCO'); }
+function regionOf(city) { return ufOf(city); }
 
 // Nomes simples das ligas: "Liga Brasileira", "Liga Portuguesa", "Liga Americana"...
 const LEAGUE_ADJ = { BRA: 'Brasileira', ARG: 'Argentina', URU: 'Uruguaia', PAR: 'Paraguaia', CHI: 'Chilena', COL: 'Colombiana', PER: 'Peruana', EQU: 'Equatoriana', BOL: 'Boliviana', VEN: 'Venezuelana',

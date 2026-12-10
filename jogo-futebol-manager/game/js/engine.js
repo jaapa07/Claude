@@ -166,7 +166,8 @@ class LiveMatch {
     for (const sd of ['h', 'a']) for (const s of this.onPitch(sd)) { const p = S.players[s.pid]; p.fit = clamp(p.fit - 0.26 * (1.25 - p.a.res / 20 * 0.6) * (this.press[sd] > 1 ? 1.25 : this.press[sd] < 1 ? 0.85 : 1), 0, 100); }
     if (this.min % 5 === 0) this.recalc();
     const tName = this.club(side).short;
-    const pChance = 0.2 * Math.pow(T.att / D.def, 1.35) * (1 + 0.06 * this.ment[side]) * (this.press[side] > 1 ? 1.05 : 1);
+    const lead = this.score[side] - this.score[opp]; // com o jogo resolvido, quem vence tira o pé
+    const pChance = 0.2 * Math.pow(T.att / D.def, 1.35) * (1 + 0.06 * this.ment[side]) * (this.press[side] > 1 ? 1.05 : 1) * (lead >= 3 ? Math.pow(0.55, lead - 2) : 1);
     if (chance(pChance)) {
       const shS = this.pickW(side, { ATA: 5, PON: 3, MEI: 2.2, VOL: 1, LAT: 0.6, ZAG: 0.5 }) || this.onPitch(side)[0];
       const shooter = S.players[shS.pid];

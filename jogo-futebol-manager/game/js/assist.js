@@ -10,7 +10,10 @@ const ASSIST = {
     does: ['Promove os garotos que ficam prontos', 'Dispensa quem não vai vingar (19+ anos e pouco potencial)', 'Manda olheiros e contrata promessas que cabem no orçamento'],
     opt: [['promessas', 'Contratar promessas (gasta até 5% do caixa por garoto)']] },
   tec: { n: 'Auxiliar Técnico', who: 'Professor Bento', look: 0x9e215, cor: '#2b7bd0',
-    does: ['Escala o melhor time disponível antes de cada jogo', 'Monta o plano de treino da semana conforme o cansaço do elenco', 'Responde às coletivas de imprensa com cautela'],
+    does: ['Escala o melhor time disponível antes de cada jogo', 'Poupa quem está machucado ou suspenso', 'Responde às coletivas de imprensa com cautela'],
+    opt: [] },
+  dev: { n: 'Preparador de Treinos', who: 'Mestre Joca', look: 0x7b3e1, cor: '#c0392b',
+    does: ['Monta a agenda da semana pelo que o time mais precisa (técnico, físico ou tático)', 'Escolhe o treino individual de cada jogador: finalização, passe, desarme…', 'Alivia a carga quando o elenco está cansado ou com jogos seguidos'],
     opt: [] },
   ger: { n: 'Gerente de Futebol', who: 'Rui Andrade', look: 0x14a8d, cor: '#8e44ad',
     does: ['Conversa com jogadores que pedem aumento, minutos ou têm problemas', 'Renova os contratos de quem é importante (dentro do teto de salários)', 'Responde a propostas por reservas e troca a comissão técnica por gente melhor'],
@@ -19,8 +22,9 @@ const ASSIST = {
 const ASSIST_KEYS = Object.keys(ASSIST);
 
 function assistInit() {
-  if (!S.assist) S.assist = { fin: false, base: false, tec: false, ger: false, opts: { obras: false, promessas: true, vender: true } };
+  if (!S.assist) S.assist = { fin: false, base: false, tec: false, dev: false, ger: false, opts: { obras: false, promessas: true, vender: true } };
   if (!S.assist.opts) S.assist.opts = { obras: false, promessas: true, vender: true };
+  if (S.assist.dev === undefined) S.assist.dev = !!S.assist.tec; // saves antigos: o treino era do Auxiliar
   if (!S.alog) S.alog = [];
   return S.assist;
 }
@@ -87,14 +91,7 @@ function baseTick() {
 // ---------- Auxiliar Técnico ----------
 function tecLineup(c) { const L = autoLineup(c); c.lineup = { form: c.form, slots: L.slots.map(s => ({ pid: s.pid })), subs: L.subs }; }
 function tecTick() {
-  const c = UC(); const sq = pros(c);
-  const fit = avg(sq.map(p => p.fit)); const inj = sq.filter(p => p.inj > 0).length;
-  const busy = nextUserMatches(3).filter(f => f.w <= S.week + 1).length >= 2;
-  let plan, int;
-  if (fit < 72 || inj >= 4 || busy) { plan = ['tec', 'tat', 'rec', 'rec', 'fis']; int = 0; }
-  else if (fit > 88) { plan = ['tec', 'fis', 'tat', 'tec', 'bol']; int = 2; }
-  else { plan = ['tec', 'fis', 'tat', 'tec', 'rec']; int = 1; }
-  if (S.train.int !== int || S.train.plan.join() !== plan.join()) { S.train.plan = plan; S.train.int = int; alog('tec', `Treino da semana: ${['leve', 'normal', 'puxado'][int]} (${plan.map(k => TRAIN_TYPES[k]).join(', ')}). Condição média ${Math.round(fit)}%.`); }
+  const c = UC();
   tecLineup(c);
   for (const m of S.inbox.filter(m => !m.done && m.kind === 'press')) {
     const q = PRESS_Q[m.data.q]; let bi = 0, bv = -99;
@@ -160,11 +157,76 @@ function gerTick() {
   }
 }
 
+
+// ---------- Preparador de Treinos ----------
+const POS_LOW = { GOL: 'goleiro', ZAG: 'zagueiro', LAT: 'lateral', VOL: 'volante', MEI: 'meia', PON: 'ponta', ATA: 'atacante' };
+const CAT_OF = k => PHYS.includes(k) ? 'fis' : MENT.includes(k) ? 'tat' : 'tec';
+function keyAttrs(p) { return Object.entries(POS_W[p.pos] || {}).filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]).map(([k]) => k); }
+// o atributo que mais faz falta para a posição: peso na posição × distância para o nível dos outros pontos fortes
+function trainSuggest(p) {
+  const ks = keyAttrs(p); if (!ks.length) return null;
+  const W = POS_W[p.pos]; const ref = Math.max(...ks.map(k => p.a[k]));
+  let best = null, bv = -1;
+  for (const k of ks) { if (p.a[k] >= 20) continue; const v = W[k] * (ref + 2 - p.a[k]) * (p.age >= 32 && PHYS.includes(k) ? 0.4 : 1); if (v > bv) { bv = v; best = k; } }
+  if (!best) return null;
+  const weak = p.a[best] <= ref - 4;
+  const why = weak ? `${ATTR_NAME[best]} ${p.a[best]} é o ponto fraco de um ${POS_LOW[p.pos]}` : `${ATTR_NAME[best]} é o que mais rende força para um ${POS_LOW[p.pos]}`;
+  return { k: best, why, short: `Treinar ${ATTR_NAME[best].toLowerCase()} · ${weak ? 'ponto fraco (' + p.a[best] + ')' : 'mais força na posição'}` };
+}
+function teamNeeds(c) {
+  const L = lineupFor(c); const d = { tec: 0, fis: 0, tat: 0 };
+  for (const s of L.slots) { const p = S.players[s.pid]; if (!p) continue; const W = POS_W[p.pos]; for (const [k, w] of Object.entries(W)) if (w > 0) d[CAT_OF(k)] += w * Math.max(0, 15 - p.a[k]); }
+  return d;
+}
+function trainPlanFor(c) {
+  const sq = pros(c); const fit = avg(sq.map(p => p.fit)); const inj = sq.filter(p => p.inj > 0).length;
+  const busy = nextUserMatches(3).filter(f => f.w <= S.week + 1).length >= 2;
+  const rec = fit < 75 || inj >= 4 ? 2 : (fit < 88 || busy) ? 1 : 0;
+  const d = teamNeeds(c); const tot = d.tec + d.fis + d.tat || 1; const free = 5 - rec;
+  const order = Object.keys(d).sort((a, b) => d[b] - d[a]);
+  const n = {}; let left = free; for (const k of order) { n[k] = Math.floor(free * d[k] / tot); left -= n[k]; }
+  for (const k of order) { if (left <= 0) break; n[k]++; left--; }
+  if (!n.tec && free >= 2) { n.tec = 1; n[order.find(k => k !== 'tec' && n[k] > 1) || order[0]]--; }
+  const plan = []; for (const k of order) for (let i = 0; i < n[k]; i++) plan.push(k); while (plan.length < 5) plan.push('rec');
+  const int = fit < 72 || inj >= 4 ? 0 : fit > 88 && !busy ? 2 : 1;
+  return { plan: plan.slice(0, 5), int, fit, need: order[0] };
+}
+function devTick() {
+  const c = UC(); const P = trainPlanFor(c);
+  if (S.train.int !== P.int || S.train.plan.join() !== P.plan.join()) { S.train.plan = P.plan; S.train.int = P.int; const key = P.need + P.int; if (S.assist.planKey !== key) { S.assist.planKey = key; } else return focusPass(c); alog('dev', `Agenda: ${['leve', 'normal', 'pesada'][P.int]} · ${P.plan.map(k => TRAIN_TYPES[k]).join(', ')}. Prioridade: treino ${TRAIN_TYPES[P.need].toLowerCase()}. Condição média ${Math.round(P.fit)}%.`); }
+  focusPass(c);
+}
+function focusPass(c) {
+  let n = 0; const ex = [];
+  for (const id of c.squad) { const p = S.players[id]; if (!p || p.clubId !== c.id) continue; if (p.focus && S.week % 4 !== 1 && keyAttrs(p).includes(p.focus)) continue; const sg = trainSuggest(p); if (sg && p.focus !== sg.k) { p.focus = sg.k; n++; if (ex.length < 3) ex.push(`${p.n} → ${ATTR_NAME[sg.k]}`); } }
+  if (n) alog('dev', `Treino individual de ${n} jogador(es): ${ex.join(', ')}${n > 3 ? '…' : ''}.`);
+}
+
+// ---------- Dicas da comissão (gerais) ----------
+function dicas() {
+  const c = UC(); if (S.user.fired) return [];
+  const out = []; const add = (t, act, v, extra = {}) => out.push({ t, act, v, ...extra });
+  const L = lineupFor(c); const st = L.slots.map(s => S.players[s.pid]).filter(Boolean);
+  if (!assistOn('dev')) {
+    const P = trainPlanFor(c); const cnt = k => S.train.plan.filter(x => x === k).length;
+    if (cnt(P.need) < P.plan.filter(x => x === P.need).length) add(`O time precisa de mais treino ${TRAIN_TYPES[P.need].toLowerCase()}: a agenda ideal agora é ${P.plan.map(k => TRAIN_TYPES[k]).join(', ')}.`, 'go', 'training');
+    const nofocus = st.filter(p => !p.focus); if (nofocus.length >= 3) { const p = nofocus[0], sg = trainSuggest(p); if (sg) add(`${nofocus.length} titulares sem treino individual. Ex.: ${p.n} deveria treinar ${ATTR_NAME[sg.k].toLowerCase()} (${sg.why.toLowerCase()}).`, 'go', 'training'); }
+  }
+  if (st.length >= 11) { const lv = avg(st.map(ovr)); const w = st.slice().sort((a, b) => ovr(a) - ovr(b))[0]; if (ovr(w) <= lv - 6) add(`Posição mais fraca do time: ${POS_LOW[w.pos]} (${w.n}, força ${ovr(w)} contra média ${Math.round(lv)}). Vale procurar reforço no mercado.`, 'mkt', w.pos); }
+  const est = Object.values(S.comps).find(x => x.state && x.clubs.includes(c.id));
+  if (est && S.week <= 5 && !S.champions.some(x => x.s === S.season && x.id === est.id)) add(`O ${est.name} rende até ${money(estPrizeTotal(est) + est.prizeWin * 7)} ao campeão, e o título dá +1 de evolução para o elenco todo.`, 'go', 'comps');
+  if (c.money > wageBill() * 12 && fac('campo') < 5 && !c.builds.length) add(`Caixa folgado: subir os Campos de treino (nível ${fac('campo')}) faz todo o elenco evoluir mais rápido.`, 'go', 'ct');
+  if (!assistOn('fin') && S.week > 4) { const pr = bestTicketPrice(); if (pr && Math.abs(pr - c.price) >= 8) add(`Ingresso a R$ ${c.price}: com R$ ${pr} a renda do próximo jogo em casa seria maior.`, 'go', 'stadium'); }
+  const yg = st.filter(p => p.age <= 21 && p.pot >= ovr(p) + 8); if (yg.length && S.week % 3 === 0) add(`${yg[0].n} (${yg[0].age} anos) tem muito a crescer: minutos em campo e treino individual aceleram.`, 'player', yg[0].id);
+  return out;
+}
+
 function assistTick() {
   if (!S.assist || S.user.fired) return;
   if (S.assist.fin) finTick();
   if (S.assist.base) baseTick();
   if (S.assist.tec) tecTick();
+  if (S.assist.dev) devTick();
   if (S.assist.ger) gerTick();
 }
 
@@ -188,7 +250,7 @@ function pendencias() {
   const yh = c.squad.map(id => S.players[id]).filter(p => p && youthHopeless(p));
   if (yh.length && !assistOn('base')) add(1, `${yh.length} jovem(ns) com 19+ anos que não devem vingar ocupando vaga na base.`, 'go', { v: 'youth', lbl: 'Base', who: 'base' });
   if (!assistOn('tec') && c.lineup) { const bad = c.lineup.slots.map(s => S.players[s.pid]).filter(p => p && !available(p)); if (bad.length) add(2, `Escalação com desfalque: ${bad.map(p => p.n + (p.inj > 0 ? ' (lesionado)' : ' (suspenso)')).join(', ')}. O auxiliar vai repor, mas talvez não como você quer.`, 'go', { v: 'tactics', lbl: 'Escalar', who: 'tec' }); }
-  const fit = avg(sq.map(p => p.fit)); if (!assistOn('tec') && fit < 70) add(2, `Elenco cansado (condição média ${Math.round(fit)}%). Um treino mais leve ajuda.`, 'go', { v: 'training', lbl: 'Treino', who: 'tec' });
+  const fit = avg(sq.map(p => p.fit)); if (!assistOn('dev') && fit < 70) add(2, `Elenco cansado (condição média ${Math.round(fit)}%). Um treino mais leve ajuda.`, 'go', { v: 'training', lbl: 'Treino', who: 'dev' });
   const sad = sq.filter(p => p.happy < 30); if (sad.length && !assistOn('ger')) add(1, `${sad.length} jogador(es) insatisfeito(s): ${sad.slice(0, 3).map(p => p.n).join(', ')}.`, 'go', { v: 'squad', lbl: 'Elenco', who: 'ger' });
   if (S.board.conf < 30) add(3, `Diretoria com só ${Math.round(S.board.conf)}% de confiança. Meta: ${S.board.goal.t}.`, 'go', { v: 'board', lbl: 'Ver' });
   if (!assistOn('base') && (S.prospects || []).length) add(1, `${S.prospects.length} promessa(s) dos olheiros esperando decisão.`, 'go', { v: 'youth', lbl: 'Ver' });
