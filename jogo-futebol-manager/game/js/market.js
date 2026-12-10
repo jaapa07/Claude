@@ -301,5 +301,5 @@ async function loadGame(slot = 1) {
   if (!txt) return false;
   restoreState(JSON.parse(txt)); return true;
 }
-function restoreState(obj) { S = obj; if (S.credit == null) S.credit = 60; RNG_STATE = S.rng || 1; NEXT_PID = S.nextPid || (Math.max(...Object.keys(S.players).map(Number)) + 1); NEXT_CID = S.nextCid || 9999; }
+function restoreState(obj) { S = obj; if (S.credit == null) S.credit = 60; for (const c of Object.values(S.comps)) if (c.type === "league") c.name = leagueName(c.country, c.tier); RNG_STATE = S.rng || 1; NEXT_PID = S.nextPid || (Math.max(...Object.keys(S.players).map(Number)) + 1); NEXT_CID = S.nextCid || 9999; }
 function saveMeta(slot) { try { return JSON.parse(localStorage.getItem('prancheta-meta-' + slot)); } catch (e) { return null; } }

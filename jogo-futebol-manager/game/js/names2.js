@@ -70,3 +70,15 @@ const UF = { 'São Paulo': 'SP', 'Santos': 'SP', 'Campinas': 'SP', 'Bragança Pa
 const ESTADUAIS = { SP: 'Torneio Bandeirante', RJ: 'Taça Pão de Açúcar', MG: 'Copa das Gerais', RS: 'Taça Farroupilha', SUL: 'Copa Sul', NE: 'Taça Nordestina', NCO: 'Copa Cerrado-Norte' };
 const NE_CITIES = ['Salvador', 'Recife', 'Fortaleza', 'Maceió', 'Aracaju', 'João Pessoa', 'Campina Grande', 'Natal', 'Mossoró', 'Teresina', 'São Luís', 'Imperatriz', 'Feira de Santana', 'Vitória da Conquista', 'Itabuna', 'Caruaru', 'Petrolina', 'Juazeiro do Norte', 'Sobral', 'Parnaíba'];
 function regionOf(city) { return UF[city] || (NE_CITIES.includes(city) ? 'NE' : 'NCO'); }
+
+// Nomes simples das ligas: "Liga Brasileira", "Liga Portuguesa", "Liga Americana"...
+const LEAGUE_ADJ = { BRA: 'Brasileira', ARG: 'Argentina', URU: 'Uruguaia', PAR: 'Paraguaia', CHI: 'Chilena', COL: 'Colombiana', PER: 'Peruana', EQU: 'Equatoriana', BOL: 'Boliviana', VEN: 'Venezuelana',
+  ING: 'Inglesa', ESP: 'Espanhola', ITA: 'Italiana', ALE: 'Alemã', FRA: 'Francesa', POR: 'Portuguesa', HOL: 'Holandesa',
+  MEX: 'Mexicana', EUA: 'Americana', CAN: 'Canadense', CRC: 'Costarriquenha', HON: 'Hondurenha', GUA: 'Guatemalteca', PAN: 'Panamenha', SLV: 'Salvadorenha', JAM: 'Jamaicana',
+  ESC: 'Escocesa', BEL: 'Belga', TUR: 'Turca', GRE: 'Grega', SUI: 'Suíça', AUT: 'Austríaca', DIN: 'Dinamarquesa', SUE: 'Sueca', NOR: 'Norueguesa', POL: 'Polonesa', TCH: 'Tcheca', CRO: 'Croata', SER: 'Sérvia', ROM: 'Romena', UCR: 'Ucraniana', RUS: 'Russa', HUN: 'Húngara', IRL: 'Irlandesa' };
+function leagueName(coId, tier) {
+  const base = 'Liga ' + (LEAGUE_ADJ[coId] || coId);
+  if (coId === 'BRA') return base + ' Série ' + 'ABCD'[tier - 1];
+  return tier === 1 ? base : `${base} – ${tier}ª Divisão`;
+}
+for (const co of COUNTRIES) co.tiers.forEach((t, i) => { t[0] = leagueName(co.id, i + 1); });
