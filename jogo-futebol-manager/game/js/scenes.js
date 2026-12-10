@@ -414,3 +414,215 @@ class TitleScene {
     drawTrophy(g, 160, 103, 'big', this.t);
   }
 }
+
+
+// ---------- fonte bitmap 3x5 (texto nítido dentro das cenas) ----------
+const PXF = {A:'010101111101101',B:'110101110101110',C:'011100100100011',D:'110101101101110',E:'111100110100111',F:'111100110100100',G:'011100101101011',H:'101101111101101',I:'111010010010111',J:'001001001101010',K:'101101110101101',L:'100100100100111',M:'10011111111110011001',N:'10011101101110011001',O:'010101101101010',P:'110101110100100',Q:'010101101110011',R:'110101110101101',S:'011100010001110',T:'111010010010010',U:'101101101101111',V:'101101101101010',W:'10011001111111111001',X:'101101010101101',Y:'101101010010010',Z:'111001010100111',
+'0':'111101101101111','1':'010110010010111','2':'110001010100111','3':'110001010001110','4':'101101111001001','5':'111100110001110','6':'011100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001110',
+'!':'010010010000010','+':'000010111010000','-':'000000111000000','.':'000000000000010',':':'000010000010000','º':'010101010000000','/':'001001010100100','?':'110001010000010','(':'010100100100010',')':'010001001001010',' ':'000000000000000'};
+const pxGW = ch => ((PXF[ch] || PXF['?']).length / 5);
+function pxNorm(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); }
+function pxTextW(txt, sc = 1) { txt = pxNorm(txt); let w = 0; for (const ch of txt) w += (pxGW(ch) + 1) * sc; return w - sc; }
+function pxText(g, txt, x, y, col = '#fff', sc = 1, align = 'left', shadow = 'rgba(0,0,0,.55)') {
+  txt = pxNorm(txt);
+  const w = pxTextW(txt, sc); let x0 = Math.round(align === 'center' ? x - w / 2 : align === 'right' ? x - w : x); y = Math.round(y);
+  const draw = (ox, oy, c) => { g.fillStyle = c; let cx = 0; for (const ch of txt) { const gl = PXF[ch] || PXF['?'], gw = gl.length / 5; for (let k = 0; k < gl.length; k++) if (gl[k] === '1') g.fillRect(x0 + ox + (cx + k % gw) * sc, y + oy + Math.floor(k / gw) * sc, sc, sc); cx += gw + 1; } };
+  if (shadow) draw(sc, sc, shadow); draw(0, 0, col); return w;
+}
+
+// ---------- utilidades de cena ----------
+function grassBG(g, W, H, a = '#3f9a43', b = '#47a64b') {
+  rect(g, 0, 0, W, H, a); for (let i = 0; i < W; i += 24) rect(g, i, 0, 12, H, b);
+  for (let i = 0; i < 90; i++) { const k = hashN(i * 13 + W); rect(g, k % W, (k >> 9) % H, 1, 1, '#5cb85c'); }
+}
+function chibiRot(g, x, y, o, ang) { g.save(); g.translate(Math.round(x), Math.round(y)); g.rotate(ang); drawChibi(g, 0, 0, o); g.restore(); }
+function ballPx(g, x, y) { rect(g, x - 1, y + 1, 3, 1, 'rgba(0,0,0,.3)'); rect(g, x - 1, y - 2, 3, 3, '#fff'); rect(g, x, y - 1, 1, 1, '#333'); }
+function floatText(g, x, y, txt, life) { pxText(g, txt, x, y - 5, life > 20 || life % 4 < 2 ? '#ffe14d' : '#fff', 1, 'center', 'rgba(0,0,0,.75)'); }
+function coachLook(o) { return { id: 4242, c1: '#1f2a44', c2: '#e9e9e9', ...o }; }
+
+// ---------- Treino no campo ----------
+class TrainingScene {
+  constructor(cv) {
+    this.W = 360; this.H = 180; this.g = pxCanvas(cv, this.W, this.H); this.t = 0; this.floats = [];
+    const c = UC(); this.c = c;
+    const plan = S.train.plan; const sh = k => plan.filter(x => x === k).length / 5;
+    const all = c.squad.map(id => S.players[id]).filter(p => p.clubId === c.id);
+    this.inj = all.filter(p => p.inj > 0).slice(0, 4);
+    const fit = all.filter(p => !(p.inj > 0));
+    this.gk = fit.find(p => p.pos === 'GOL');
+    const pool = fit.filter(p => p !== this.gk).slice(0, 20);
+    const w = { tat: sh('tat'), fis: sh('fis'), rondo: sh('tec') + 0.15, shoot: sh('bol') + sh('tec') * 0.4 + 0.2, rec: sh('rec') };
+    const tot = Object.values(w).reduce((a, b) => a + b, 0);
+    const keys = Object.keys(w); const cnt = {}; let used = 0;
+    for (const k of keys) { cnt[k] = Math.floor(pool.length * w[k] / tot); used += cnt[k]; }
+    for (const k of keys.slice().sort((a, b) => w[b] - w[a])) { if (used >= pool.length) break; if (w[k] > 0) { cnt[k]++; used++; } }
+    let i = 0; this.st = {}; for (const k of keys) { this.st[k] = pool.slice(i, i + cnt[k]); i += cnt[k]; }
+    this.st.rondo = this.st.rondo.slice(0, 7); this.st.tat = this.st.tat.slice(0, 7); this.st.rec = this.st.rec.slice(0, 5); this.st.fis = this.st.fis.slice(0, 6);
+    this.shot = { k: 0, phase: 0, res: null };
+    this.rb = { from: 0, to: 1, t: 0 };
+  }
+  frame() {
+    const g = this.g, { W, H } = this, c = this.c; this.t++; const T = this.t;
+    grassBG(g, W, H);
+    g.strokeStyle = '#eef8ec'; g.lineWidth = 1; g.strokeRect(4.5, 4.5, W - 9, H - 9); rect(g, 200, 5, 1, H - 10, 'rgba(255,255,255,.5)');
+    // cerca e torcida de dirigentes
+    for (let x = 0; x < W; x += 5) rect(g, x, 0, 1, 3, '#e9e2cf');
+    // ---- quadro tático
+    rect(g, 14, 14, 44, 28, '#f4f4f4'); rect(g, 14, 14, 44, 2, '#999'); rect(g, 16, 42, 2, 12, '#777'); rect(g, 54, 42, 2, 12, '#777');
+    g.strokeStyle = '#1d4fa3'; g.beginPath(); g.moveTo(20, 34); g.lineTo(34, 24); g.lineTo(48, 30); g.stroke(); rect(g, 47, 29, 3, 3, '#d1121b'); rect(g, 19, 33, 3, 3, '#1d4fa3'); rect(g, 33, 23, 3, 3, '#1d4fa3');
+    const tat = this.st.tat;
+    drawChibi(g, 66, 50, coachLook({ step: 0, dir: -1, emo: tat.length && (T >> 5) % 3 === 0 ? 'bang' : null, t: T, pose: (T >> 4) % 4 === 0 ? 'cheer' : null }));
+    tat.forEach((p, i) => drawChibi(g, 18 + i * 11, 74, { id: p.id, c1: c.c1, c2: c.c2, pose: 'sit', dir: -1, t: T, emo: (T + i * 40) % 220 < 30 ? 'note' : null }));
+    if (!tat.length) pxText(g, 'SEM TREINO', 14, 66, 'rgba(255,255,255,.8)');
+    // ---- recuperação (colchonetes + banheira de gelo)
+    rect(g, 100, 16, 60, 38, 'rgba(255,255,255,.12)');
+    rect(g, 140, 18, 18, 12, '#cfe9f5'); rect(g, 141, 19, 16, 10, '#7cc7f2'); for (let i = 0; i < 4; i++) rect(g, 142 + ((T / 4 + i * 5) % 14), 20 + i * 2, 2, 1, '#fff');
+    this.st.rec.forEach((p, i) => { const mx = 106 + (i % 3) * 12, my = 34 + Math.floor(i / 3) * 16; rect(g, mx - 5, my - 3, 11, 5, ['#2a9d8f', '#e8731b', '#5b2a86'][i % 3]); drawChibi(g, mx, my + ((T + i * 16) >> 4) % 2, { id: p.id, c1: c.c1, c2: c.c2, pose: ((T + i * 20) >> 5) % 2 ? 'sit' : 'cheer', t: T, emo: (T + i * 50) % 260 < 30 ? 'zz' : null }); });
+    // lesionados no banco
+    rect(g, 100, 60, 60, 6, '#8e5a2b'); rect(g, 100, 58, 60, 2, '#b07a43');
+    this.inj.forEach((p, i) => drawChibi(g, 108 + i * 14, 66, { id: p.id, c1: c.c1, c2: c.c2, pose: 'sit', inj: true, emo: 'zz', t: T + i * 9 }));
+    // ---- slalom (físico)
+    for (let x = 30; x <= 170; x += 20) { rect(g, x - 2, 140, 5, 2, '#e8731b'); rect(g, x - 1, 136, 3, 4, '#f39c12'); rect(g, x, 134, 1, 2, '#fff'); }
+    this.st.fis.forEach((p, i) => {
+      const L = 300; const u = ((T * 0.9 + i * (L / Math.max(1, this.st.fis.length))) % L) / L;
+      const x = 20 + u * 160, y = 150 + Math.sin(u * Math.PI * 8) * 9;
+      drawChibi(g, x, y, { id: p.id, c1: c.c1, c2: c.c2, step: Math.floor((T + i * 3) / 4) % 2, dir: 1, t: T, emo: (T + i * 60) % 300 < 40 ? 'sweat' : null });
+    });
+    // ---- rondo (técnico)
+    const rc = [250, 70], R = 26, rp = this.st.rondo;
+    if (rp.length >= 3) {
+      const ring = rp.slice(0, -1), mid = rp[rp.length - 1];
+      const pos = ring.map((p, i) => [rc[0] + Math.cos(i / ring.length * Math.PI * 2) * R, rc[1] + Math.sin(i / ring.length * Math.PI * 2) * R * 0.7]);
+      const B = this.rb; B.t += 0.05; if (B.t >= 1) { B.from = B.to; B.to = (B.to + 1 + Math.floor(rnd() * (ring.length - 1))) % ring.length; B.t = 0; }
+      const a = pos[B.from], b = pos[B.to], bx = a[0] + (b[0] - a[0]) * B.t, by = a[1] + (b[1] - a[1]) * B.t;
+      const items = ring.map((p, i) => [pos[i][1], () => drawChibi(g, pos[i][0], pos[i][1], { id: p.id, c1: c.c1, c2: c.c2, dir: rc[0] > pos[i][0] ? 1 : -1, t: T })]);
+      const mx = rc[0] + (bx - rc[0]) * 0.55, my = rc[1] + (by - rc[1]) * 0.55;
+      items.push([my, () => drawChibi(g, mx, my, { id: mid.id, c1: '#ff7a1a', c2: '#ff7a1a', step: (T >> 2) % 2, dir: bx > mx ? 1 : -1, t: T, emo: 'sweat' })]);
+      items.sort((x, y) => x[0] - y[0]).forEach(x => x[1]());
+      ballPx(g, bx, by - 1);
+    }
+    // ---- finalização + goleiro
+    const gx = 344, gy = 128;
+    rect(g, gx, gy - 18, 8, 36, 'rgba(255,255,255,.2)'); for (let y = 0; y < 36; y += 3) rect(g, gx, gy - 18 + y, 8, 1, 'rgba(255,255,255,.45)');
+    rect(g, gx, gy - 19, 8, 1, '#fff'); rect(g, gx, gy + 18, 8, 1, '#fff'); rect(g, gx, gy - 19, 1, 38, '#fff');
+    const sh = this.st.shoot; const Sx = this.shot;
+    const cyc = 110, ph = T % cyc; if (ph === 0) { Sx.k = (Sx.k + 1) % Math.max(1, sh.length); Sx.side = rnd() < 0.5 ? -1 : 1; Sx.goal = rnd() < 0.55; }
+    const shooter = sh.length ? sh[Sx.k % sh.length] : null;
+    sh.forEach((p, i) => { if (p === shooter) return; const q = (i - Sx.k + sh.length) % sh.length; drawChibi(g, 236 + q * 10, 168, { id: p.id, c1: c.c1, c2: c.c2, dir: 1, t: T }); });
+    for (let i = 0; i < 4; i++) ballPx(g, 228 + i * 4, 170);
+    let bx = 300, by = gy, gkY = gy, gkDive = 0;
+    if (shooter) {
+      let sx = 280, sy = gy + 8;
+      if (ph < 30) { sx = 262 + ph * 0.8; }
+      else if (ph < 50) { sx = 286; const u = (ph - 30) / 20; bx = 300 + u * 44; by = gy + Sx.side * 12 * u; }
+      else { sx = 286; bx = Sx.goal ? 348 : 336; by = gy + Sx.side * (Sx.goal ? 12 : 8); }
+      if (ph >= 36) gkDive = Sx.goal ? -Sx.side : Sx.side;
+      drawChibi(g, sx, sy, { id: shooter.id, c1: c.c1, c2: c.c2, step: ph < 30 ? (T >> 2) % 2 : 0, dir: 1, t: T, pose: ph > 55 && Sx.goal ? 'cheer' : null, emo: ph > 55 ? (Sx.goal ? 'heart' : 'sweat') : null });
+    }
+    if (this.gk) {
+      if (gkDive) drawChibi(g, 338, gkY + 8 + gkDive * 10, { id: this.gk.id, c1: '#f4c300', c2: '#111', gk: true, pose: 'cheer', dir: -1, t: T });
+      else drawChibi(g, 340, gkY + 8, { id: this.gk.id, c1: '#f4c300', c2: '#111', gk: true, dir: -1, t: T, step: (T >> 3) % 2 });
+    }
+    ballPx(g, bx, by);
+    if (shooter && ph > 52 && ph < 90) pxText(g, Sx.goal ? 'GOL!' : 'DEFESA!', 306, 94, Sx.goal ? '#ffd23f' : '#fff', 2, 'center', '#111');
+    // +1 evolução
+    if (S.gains && S.gains.length && T % 50 === 0) {
+      const [pid, k] = S.gains[(T / 50) % S.gains.length]; const all = [...this.st.tat, ...this.st.fis, ...this.st.rondo, ...this.st.shoot, ...this.st.rec];
+      const idx = all.findIndex(p => p.id === pid); if (idx >= 0) this.floats.push({ x: 40 + (idx * 47) % 280, y: 30 + (idx * 31) % 120, txt: `${S.players[pid].n.split(' ').slice(-1)[0]} +1 ${ATTR_SHORT[k]}`, life: 70 });
+    }
+    for (const f of this.floats) { f.life--; floatText(g, f.x, f.y - (70 - f.life) * 0.25, f.txt, f.life); }
+    this.floats = this.floats.filter(f => f.life > 0);
+    // legendas
+    const lab = (t, x, y) => { const w = pxTextW(t); rect(g, x - 2, y - 2, w + 4, 9, 'rgba(10,30,15,.65)'); pxText(g, t, x, y, '#fff', 1, 'left', null); };
+    lab('TATICO', 12, 6); lab('RECUPERACAO', 100, 6); lab('FISICO', 12, 122); lab('TECNICO', 226, 30); lab('FINALIZACAO', 284, 84);
+  }
+}
+
+// ---------- Garotos da base ----------
+class YouthScene {
+  constructor(cv) {
+    this.W = 360; this.H = 150; this.g = pxCanvas(cv, this.W, this.H); this.t = 0; const c = UC(); this.c = c;
+    const ys = c.squad.map(id => S.players[id]).filter(p => p.youth);
+    const ids = ys.map(p => p.id); let k = 0; while (ids.length < 8) ids.push(70000 + (k++) * 37 + c.id);
+    this.kids = ids.slice(0, 8).map((id, i) => ({ id, team: i % 2, x: 60 + (i * 37) % 240, y: 50 + (i * 23) % 70, v: 0.5 + (hashN(id) % 30) / 100 }));
+    this.ball = { x: 180, y: 85, vx: 0.8, vy: 0.3 }; this.cheer = 0; this.score = [0, 0];
+  }
+  frame() {
+    const g = this.g, { W, H } = this, c = this.c, T = ++this.t, B = this.ball;
+    // fundo: arquibancadinha com pais
+    rect(g, 0, 0, W, 26, '#8e9aa6'); for (let y = 4; y < 24; y += 7) rect(g, 0, y + 5, W, 1, '#6d7680');
+    for (let i = 0; i < 16; i++) { const x = 12 + i * 22, bob = ((T >> 3) + i) % 7 === 0 && this.cheer ? -2 : 0; drawChibi(g, x, 22 + bob, { id: 500 + i * 7, c1: ['#e8731b', '#2a9d8f', '#d4a017', '#5b2a86', '#c0392b'][i % 5], c2: '#fff', t: T, pose: this.cheer && i % 2 ? 'cheer' : null }); }
+    grassBG(g, W, H - 26, '#46a14a', '#4fae53'); g.drawImage(g.canvas, 0, 0, W, H - 26, 0, 26, W, H - 26);
+    rect(g, 0, 0, W, 26, '#8e9aa6'); for (let i = 0; i < 16; i++) { const x = 12 + i * 22, bob = ((T >> 3) + i) % 7 === 0 && this.cheer ? -2 : 0; drawChibi(g, x, 22 + bob, { id: 500 + i * 7, c1: ['#e8731b', '#2a9d8f', '#d4a017', '#5b2a86', '#c0392b'][i % 5], c2: '#fff', t: T, pose: this.cheer && i % 2 ? 'cheer' : null }); }
+    rect(g, 0, 26, W, 2, '#e9e2cf');
+    g.strokeStyle = '#f2fbef'; g.strokeRect(20.5, 34.5, W - 41, H - 42); rect(g, W / 2, 35, 1, H - 42, '#f2fbef');
+    for (const gx of [14, W - 20]) { rect(g, gx, 72, 6, 26, 'rgba(255,255,255,.3)'); rect(g, gx, 72, 6, 1, '#fff'); rect(g, gx, 97, 6, 1, '#fff'); }
+    // bola
+    B.x += B.vx; B.y += B.vy; B.vx *= 0.985; B.vy *= 0.985;
+    if (B.y < 40 || B.y > H - 12) B.vy *= -1; B.y = clamp(B.y, 40, H - 12);
+    if (B.x < 22 || B.x > W - 22) {
+      if (B.y > 72 && B.y < 98) { this.score[B.x < 22 ? 1 : 0]++; this.cheer = 80; this.scorer = B.x < 22 ? 1 : 0; B.x = W / 2; B.y = 85; B.vx = (rnd() - 0.5) * 2; B.vy = (rnd() - 0.5); }
+      else { B.vx *= -1; B.x = clamp(B.x, 22, W - 22); }
+    }
+    if (this.cheer > 0) this.cheer--;
+    const cols = [[c.c1, c.c2], ['#ff7a1a', '#ff7a1a']];
+    for (const kd of this.kids) {
+      const near = this.kids.filter(k => k.team === kd.team).sort((a, b) => Math.hypot(a.x - B.x, a.y - B.y) - Math.hypot(b.x - B.x, b.y - B.y))[0] === kd;
+      const home = kd.team ? W - 90 + (kd.id % 3) * 20 : 90 - (kd.id % 3) * 20;
+      const tx = near ? B.x : (home + B.x) / 2, ty = near ? B.y : 50 + (kd.id % 4) * 22;
+      const d = Math.hypot(tx - kd.x, ty - kd.y);
+      if (d > 1) { kd.x += (tx - kd.x) / d * kd.v; kd.y += (ty - kd.y) / d * kd.v; kd.dir = Math.sign(tx - kd.x) || kd.dir; }
+      if (near && Math.hypot(B.x - kd.x, B.y - kd.y) < 4) { const goalX = kd.team ? 14 : W - 14; const a = Math.atan2(85 + (rnd() - 0.5) * 30 - B.y, goalX - B.x) + (rnd() - 0.5) * 1.2; const sp = 1.6 + rnd() * 1.6; B.vx = Math.cos(a) * sp; B.vy = Math.sin(a) * sp; }
+    }
+    for (const kd of this.kids.slice().sort((a, b) => a.y - b.y)) drawChibi(g, kd.x, kd.y, { id: kd.id, c1: cols[kd.team][0], c2: cols[kd.team][1], step: (T + kd.id) >> 2 & 1, dir: kd.dir, t: T, pose: this.cheer && this.scorer === kd.team ? 'cheer' : null, emo: this.cheer > 40 && this.scorer === kd.team && kd.id % 2 ? 'heart' : null });
+    ballPx(g, B.x, B.y);
+    // treinador da base com apito
+    drawChibi(g, W / 2, H - 1, coachLook({ c1: '#2a9d8f', c2: '#fff', dir: B.x > W / 2 ? 1 : -1, t: T, emo: (T % 160) < 20 ? 'note' : null }));
+    rect(g, W / 2 - 24, 29, 48, 14, 'rgba(10,25,15,.85)'); pxText(g, `${this.score[0]} X ${this.score[1]}`, W / 2, 31, '#ffd23f', 2, 'center', null);
+    if (this.cheer > 40) pxText(g, 'GOL!', W / 2, 54, '#ffd23f', 3, 'center', '#111');
+  }
+}
+
+// ---------- Sala do técnico ----------
+class OfficeScene {
+  constructor(cv) { this.W = 360; this.H = 110; this.g = pxCanvas(cv, this.W, this.H); this.t = 0; this.walker = -40; }
+  frame() {
+    const g = this.g, { W, H } = this, c = UC(), T = ++this.t;
+    rect(g, 0, 0, W, H, '#e9dcc0'); for (let x = 0; x < W; x += 16) rect(g, x, 0, 1, 74, '#e0d1b2');
+    rect(g, 0, 74, W, 36, '#a0703f'); for (let x = 0; x < W; x += 20) rect(g, x, 74, 1, 36, '#8a5f33'); for (let y = 82; y < H; y += 8) rect(g, 0, y, W, 1, '#94673a');
+    rect(g, 0, 72, W, 3, '#6b4423');
+    // janela com o estádio
+    rect(g, 230, 10, 110, 50, '#6d4c2f'); rect(g, 233, 13, 104, 44, '#8fd0ff');
+    for (let i = 0; i < 3; i++) { const cx = 233 + ((T * 0.15 + i * 45) % 120) - 10; rect(g, cx, 18 + i * 6, 14, 4, '#fff'); rect(g, cx + 3, 16 + i * 6, 8, 2, '#fff'); }
+    rect(g, 245, 38, 80, 19, '#9aa3ad'); rect(g, 250, 34, 70, 4, '#c8ced4'); rect(g, 247, 46, 76, 2, c.c1); rect(g, 247, 50, 76, 2, c.c2);
+    rect(g, 284, 13, 1, 44, '#6d4c2f'); rect(g, 233, 34, 104, 1, '#6d4c2f');
+    // pôster do clube
+    rect(g, 14, 12, 34, 44, c.c1); rect(g, 14, 12, 34, 6, c.c2); rect(g, 20, 24, 22, 22, c.c2); rect(g, 23, 27, 16, 16, c.c1);
+    pxText(g, c.short, 31, 49, c.c2, 1, 'center', null);
+    // prateleira de troféus
+    rect(g, 60, 40, 80, 3, '#6b4423');
+    const tro = S.champions.filter(x => x.user).slice(0, 5);
+    tro.forEach((x, i) => drawTrophy(g, 72 + i * 15, 40, trophyKind(x), T + i * 5));
+    if (!tro.length) pxText(g, 'SEM TACAS', 100, 32, '#a8987a', 1, 'center', null);
+    // quadro de avisos
+    rect(g, 150, 14, 60, 40, '#b07a43'); rect(g, 152, 16, 56, 36, '#d9b98a');
+    const lg = S.comps[c.leagueId]; const pos = sortTable(lg.table).findIndex(r => r.id === c.id) + 1;
+    pxText(g, 'META: ' + S.board.goal.pos + 'º', 180, 21, '#3a2412', 1, 'center', null); rect(g, 158, 28, 44, 1, '#b08a5a'); pxText(g, 'HOJE', 180, 31, '#3a2412', 1, 'center', null); pxText(g, pos + 'º', 180, 38, pos <= S.board.goal.pos ? '#1e7a34' : '#b3261e', 2, 'center', null);
+    rect(g, 158, 17, 3, 3, '#d1121b'); rect(g, 199, 17, 3, 3, '#1d4fa3');
+    // mesa, computador, técnico
+    const unread = S.inbox.filter(m => !m.read).length, jobs = S.inbox.some(m => m.kind === 'job' && !m.done);
+    rect(g, 109, 58, 22, 16, '#3b2a1a'); rect(g, 111, 60, 18, 12, '#5a3f26'); drawChibi(g, 120, 84, coachLook({ id: 777, c1: '#22304f', c2: '#f4f4f4', pose: (T >> 6) % 5 === 0 ? 'cheer' : null, dir: (T >> 7) % 2 ? 1 : -1, t: T, emo: jobs ? 'bang' : null }));
+    rect(g, 70, 84, 110, 8, '#7a4a24'); rect(g, 70, 84, 110, 2, '#94673a'); rect(g, 74, 92, 4, 16, '#5b3a1e'); rect(g, 172, 92, 4, 16, '#5b3a1e');
+    rect(g, 136, 66, 26, 16, '#222'); rect(g, 138, 68, 22, 12, (T >> 5) % 2 ? '#1d4fa3' : '#2a6fdb'); for (let i = 0; i < 3; i++) rect(g, 140, 70 + i * 3, 10 + (i * 5 + (T >> 4)) % 8, 1, '#bfe8ff'); rect(g, 147, 82, 4, 2, '#222');
+    // telefone e cartas
+    const ring = jobs && (T >> 2) % 6 < 3 ? ((T >> 1) % 2 ? 1 : -1) : 0;
+    rect(g, 84 + ring, 78, 12, 6, '#c0392b'); rect(g, 82 + ring, 76, 16, 3, '#a02a1f');
+    if (jobs && (T >> 3) % 2) pxText(g, 'TRIM!', 90, 68, '#c0392b', 1, 'center', '#fff');
+    for (let i = 0; i < Math.min(unread, 6); i++) { rect(g, 165 + (i % 2), 81 - i * 2, 12, 3, '#fff'); rect(g, 165 + (i % 2), 81 - i * 2, 12, 1, '#ccc'); }
+    if (unread) { const t = String(Math.min(unread, 99)); rect(g, 172, 64, pxTextW(t) + 5, 9, '#d1121b'); pxText(g, t, 175, 66, '#fff', 1, 'left', null); }
+    // assistente passando com pranchetas
+    this.walker += 0.5; if (this.walker > W + 40) this.walker = -120;
+    if (this.walker > -20) drawChibi(g, this.walker, 104, { id: 888, c1: c.c1, c2: c.c2, step: (T >> 3) % 2, dir: 1, t: T });
+    if (this.walker > -20) rect(g, this.walker + 4, 92, 5, 6, '#c8a878');
+  }
+}

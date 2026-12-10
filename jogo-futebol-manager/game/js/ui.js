@@ -101,6 +101,9 @@ function renderView() {
   const el = $('#view'); el.innerHTML = (V[UI.view] || V.office)(); postRender(el);
   if (UI.view === 'ct') { UI.scene = new CTScene($('#ctcv'), k => { document.querySelectorAll('.fac').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); const t = document.querySelector(`.fac[data-k="${k}"]`); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); UI.scene.onPerson = pid => playerModal(pid); loopScene(); }
   if (UI.view === 'stadium') { UI.scene = new StadiumScene($('#stcv')); loopScene(); }
+  if (UI.view === 'training') { UI.scene = new TrainingScene($('#trcv')); loopScene(); }
+  if (UI.view === 'youth') { UI.scene = new YouthScene($('#youthcv')); loopScene(); }
+  if (UI.view === 'office') { UI.scene = new OfficeScene($('#offcv')); loopScene(); }
   if (UI.view === 'board') { const list = S.champions.filter(x => x.user).slice().reverse(); const cv = $('#trophycv'); let t = 0; UI.scene = { frame: () => { if (++t % 4 === 0) drawTrophyRoom(cv, list, t); } }; drawTrophyRoom(cv, list, 0); loopScene(); }
 }
 function loopScene() { let last = 0; const f = ts => { if (!UI.scene) return; if (ts - last > 33) { UI.scene.frame(); last = ts; } UI.anim = requestAnimationFrame(f); }; UI.anim = requestAnimationFrame(f); }
@@ -112,7 +115,8 @@ V.office = () => {
   const show = tbl.map((r, i) => ({ ...r, i })).filter(r => r.i < 3 || Math.abs(r.i - me) <= 2);
   const nx = nextUserMatches(5);
   const sq = c.squad.map(id => S.players[id]).filter(p => !p.youth && p.clubId === c.id);
-  return `<div class="g2"><div class="grid" style="grid-template-columns:minmax(0,1fr)">
+  return `<section class="card" style="margin-bottom:14px;padding:0;overflow:hidden"><canvas id="offcv" class="pix" style="border:0;border-radius:0" aria-label="Sala do técnico"></canvas></section>
+  <div class="g2"><div class="grid" style="grid-template-columns:minmax(0,1fr)">
     <section class="card"><h2>Caixa de entrada</h2><div class="list">${S.inbox.filter(m => !m.done || !m.read).slice(0, 12).map(m => `<div class="mail ${m.read ? '' : 'unread'}" data-act="openMail" data-id="${m.id}">${m.read ? '<span style="width:9px"></span>' : '<span class="dot"></span>'}<div><b>${esc(m.title)}</b><div class="small mute">Sem. ${m.w}/${m.s} · ${esc(m.body).slice(0, 110)}${m.body.length > 110 ? '…' : ''}</div></div></div>`).join('') || '<p class="mute">Nada novo. Clique em Avançar.</p>'}</div>
     ${S.inbox.length > 12 ? `<button class="sm" data-act="allMail" style="margin-top:8px">Ver todas (${S.inbox.length})</button>` : ''}</section>
     <section class="card"><h2>Próximos jogos</h2><table><tbody>${nx.map(f => { const o = S.clubs[isUserClub(f.h) ? f.a : f.h]; return `<tr><td class="num">S${f.w}</td><td>${isUserClub(f.h) ? 'Casa' : 'Fora'}</td><td>${clubLink(o, 18)}</td><td class="small mute hide-s">${esc(S.comps[f.cid].name)}</td></tr>`; }).join('') || '<tr><td class="mute">Sem jogos marcados.</td></tr>'}</tbody></table></section>
@@ -162,7 +166,8 @@ V.tactics = () => {
 };
 V.training = () => {
   const c = UC(); const pool = c.squad.map(id => S.players[id]).filter(p => p.clubId === c.id);
-  return `<div class="g2"><section class="card"><h2>Agenda da semana</h2>
+  return `<section class="card" style="margin-bottom:14px"><h2>Treino no campo</h2><canvas id="trcv" class="pix" aria-label="Jogadores treinando"></canvas><p class="small mute" style="margin-top:6px">Os exercícios no campo seguem a agenda da semana. Quem evoluiu ganha um "+1" em cima da cabeça.</p></section>
+  <div class="g2"><section class="card"><h2>Agenda da semana</h2>
    <div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">${DAYS.map((d, i) => `<label class="small">${d}<br><select data-chg="plan" data-i="${i}" style="width:100%">${Object.entries(TRAIN_TYPES).map(([k, n]) => `<option value="${k}" ${S.train.plan[i] === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('')}</div>
    <label style="display:block;margin-top:12px">Intensidade <select data-chg="int">${['Leve', 'Normal', 'Pesada'].map((n, i) => `<option value="${i}" ${S.train.int === i ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
    <p class="small mute">Técnico melhora passe, drible, finalização, desarme e cabeceio. Físico melhora velocidade, resistência e força. Tático melhora visão, posicionamento e garra. Recuperação reduz lesões. Bola parada ajuda cabeceio e finalização. Treino pesado evolui mais, mas machuca mais.</p>
@@ -227,10 +232,18 @@ V.market = () => {
 };
 V.youth = () => {
   const c = UC(); const ys = c.squad.map(id => S.players[id]).filter(p => p.youth);
-  return `<div class="g2"><section class="card"><h2>Categorias de base (${ys.length})</h2>
-   ${ys.length ? `<div class="scroll"><table><thead><tr><th>Pos</th><th>Nome</th><th class="r">Id</th><th class="r">Força</th><th>Potencial</th><th></th></tr></thead><tbody>${ys.map(p => `<tr><td>${posTag(p)}</td><td class="click" data-act="player" data-id="${p.id}"><b>${esc(p.n)}</b></td><td class="r">${p.age}</td><td class="r ovr">${ovr(p)}</td><td class="stars">${potTxt(p)}</td><td class="r"><button class="sm pri" data-act="promote" data-id="${p.id}">Promover</button> <button class="sm warn" data-act="release" data-id="${p.id}">Dispensar</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">A base está vazia. Uma nova geração chega no início de cada temporada.</p>'}</section>
-   <section class="card"><h2>Estrutura</h2><dl class="kv"><dt>Categorias de base</dt><dd>nível ${fac('base')}: jovens melhores e com mais potencial</dd><dt>Alojamento</dt><dd>nível ${fac('aloj')}: ${2 + Math.floor(fac('aloj') / 2) + (fac('base') >= 4 ? 1 : 0)} jovens por ano</dd><dt>Treinador técnico</dt><dd>${staffQ('tec')}/20</dd></dl>
-   <p class="small mute">Os jovens treinam com o elenco e evoluem rápido. Promova quem estiver pronto: aí ele pode ser escalado. Joias raras (potencial 5★) aparecem com base forte.</p>
+  const perYear = 2 + Math.floor(fac('aloj') / 2) + (fac('base') >= 4 ? 1 : 0);
+  const lv = (n, max = 5) => `<span class="lvbar" aria-label="nível ${n} de ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
+  return `<section class="card" style="margin-bottom:14px"><h2>Garotos da base</h2><canvas id="youthcv" class="pix" aria-label="Garotos da base treinando"></canvas></section>
+  <div class="g2"><section class="card"><h2>Categorias de base</h2><p class="small mute" style="margin:4px 0 8px">${ys.length ? `${ys.length} jovem(ns) no grupo` : 'Nenhum jovem no grupo agora'}</p>
+   ${ys.length ? `<div class="ylist">${ys.map(p => `<div class="yrow"><div class="yhead">${posTag(p)} <b class="click" data-act="player" data-id="${p.id}">${esc(p.n)}</b>${pTags(p)}</div>
+     <div class="ystats"><span><small>Idade</small><b class="num">${p.age}</b></span><span><small>Força</small><b class="ovr">${ovr(p)}</b></span><span><small>Potencial</small><b class="stars">${potTxt(p)}</b></span></div>
+     <div class="ybtn"><button class="sm pri" data-act="promote" data-id="${p.id}">Promover</button><button class="sm warn" data-act="release" data-id="${p.id}">Dispensar</button></div></div>`).join('')}</div>` : '<p class="mute">Uma nova turma de garotos chega todo início de temporada. Você também pode buscar promessas com os olheiros, logo abaixo.</p>'}</section>
+   <section class="card"><h2>Estrutura da base</h2>
+    <div class="facrow"><b>Categorias de base</b><span>${lv(fac('base'))} <span class="num">${fac('base')}/5</span></span><span class="what">Quanto maior o nível, melhores e mais talentosos os garotos que chegam.</span></div>
+    <div class="facrow"><b>Alojamento</b><span>${lv(fac('aloj'))} <span class="num">${fac('aloj')}/5</span></span><span class="what">Chegam <b>${perYear} garotos novos</b> por temporada.</span></div>
+    <div class="facrow"><b>Treinador técnico</b><span>${lv(Math.round(staffQ('tec') / 4))} <span class="num">${staffQ('tec')}/20</span></span><span class="what">Faz os jovens evoluírem mais rápido.</span></div>
+   <p class="small mute" style="margin-top:8px">Os jovens treinam com o elenco. Quando um estiver pronto, toque em <b>Promover</b> para poder escalá-lo. Craques raros (5 estrelas de potencial) aparecem quando a base é forte.</p>
    <button data-act="go" data-v="ct">Melhorar instalações</button></section></div>
   <section class="card" style="margin-top:14px"><h2>Caça a promessas</h2><p class="small mute">Mande olheiros para descobrir garotos de 15 a 18 anos. As estrelas são uma estimativa: quanto melhores seus olheiros, menor o erro (±${prospectStars({ id: 1, pot: 70 }).err} pontos). Depois de contratado, o futuro dele depende de você: minutos em campo, moral, treino e estrutura fazem uma joia estourar ou se perder no caminho.</p>
    <div class="row">${SCOUT_REGIONS.map(r => `<button class="sm" data-act="trip" data-r="${r[0]}">${esc(r[1])} · ${money(scoutCost(r))}</button>`).join('')}</div>

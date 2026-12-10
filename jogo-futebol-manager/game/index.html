@@ -6,12 +6,17 @@
 <title>Prancheta Futebol Manager</title>
 <meta name="claude:search" content="Jogo de manager de futebol em pixel art: escolha um clube fictício da América do Sul ou da Europa, escale o time, treine, construa o CT e o estádio, negocie transferências, empréstimos e trocas e converse com os jogadores. Partidas em texto ou 2D com bonequinhos. Estilo dos managers de celular antigos, como Elifoot e Brasfoot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Pixelify só com letras: os números caem na Rubik, que é legível -->
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%C3%80%C3%81%C3%82%C3%83%C3%87%C3%89%C3%8A%C3%8D%C3%93%C3%94%C3%95%C3%9A%C3%9C%C3%A0%C3%A1%C3%A2%C3%A3%C3%A7%C3%A9%C3%AA%C3%AD%C3%B3%C3%B4%C3%B5%C3%BA%C3%BC%C3%B1%C3%91%C3%B6%C3%BC%C3%9F%C3%B8%C3%A5%C3%A6%21%3F.%2C%3A%3B%27%22-%E2%80%93%E2%80%94%C2%B7/%26%2A_%20" rel="stylesheet">
 <style>
+.lvbar{display:inline-flex;gap:3px;vertical-align:middle}.lvbar i{width:14px;height:10px;border-radius:2px;background:var(--panel2);border:1px solid var(--line)}.lvbar i.on{background:var(--acc);border-color:var(--acc)}
+.ylist{display:flex;flex-direction:column}.yrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.yhead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ystats{display:flex;gap:18px}.ystats span{display:flex;flex-direction:column;line-height:1.15}.ystats small{font-size:11px;color:var(--mute)}.ystats b{font-size:17px}.ybtn{display:flex;gap:6px}@media(max-width:520px){.yrow{grid-template-columns:1fr}.ybtn button{flex:1}}
+.facrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.facrow .what{font-size:13px;color:var(--mute);grid-column:1/-1}
 /* VOICE: vestiário de jogo de celular antigo — direto, boleiro, com placar de LCD.
    IDEA: a prancheta do técnico: um quadro de campo verde com fichas presas, placa de placar amarela.
    PICTURE: o CT em pixel art com bonequinhos andando e o campo 2D da partida são as figuras.
-   COLOUR and TYPE: verde-gramado profundo dominante, giz branco, amarelo-cartão de destaque; Pixelify Sans nos números e títulos, Rubik no texto.
+   COLOUR and TYPE: verde-gramado profundo dominante, giz branco, amarelo-cartão de destaque; Pixelify Sans nas letras de títulos; números e texto em Rubik (legível).
    LAYOUT: barra de placar no topo, menu de abas rolável, painéis em grade que empilham no celular. */
 :root{color-scheme:light dark;
 --bg:light-dark(#e6efe2,#08180f);--panel:light-dark(#ffffff,#0f2a1b);--panel2:light-dark(#f2f7ef,#143522);--ink:light-dark(#0f2418,#e7f2ea);--mute:light-dark(#4d6656,#9db8a6);
@@ -20,7 +25,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3,.px{font-family:"Pixelify Sans",monospace;font-weight:700;line-height:1.1;margin:0}
+h1,h2,h3,.px{font-family:"Pixelify Sans","Rubik",sans-serif;font-weight:700;line-height:1.1;margin:0}
 h2{font-size:22px;margin-bottom:10px}h3{font-size:17px;margin-bottom:8px}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;min-height:40px}
@@ -33,12 +38,12 @@ select,input[type=text],input[type=number]{background:var(--panel);border:1px so
 input[type=range]{accent-color:var(--acc)}
 .top{position:sticky;top:0;z-index:20;background:var(--club1);color:var(--club2);border-bottom:4px solid var(--hi)}
 .topin{display:flex;align-items:center;gap:12px;padding:8px max(2vw,10px);flex-wrap:wrap}
-.top .cl{display:flex;align-items:center;gap:10px;font-family:"Pixelify Sans";font-size:20px;font-weight:700}
+.top .cl{display:flex;align-items:center;gap:10px;font-family:"Pixelify Sans","Rubik",sans-serif;font-size:20px;font-weight:700}
 .top .meta{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:13px;opacity:.95;flex:1 1 260px}
-.top .meta b{font-family:"Pixelify Sans";font-size:16px}
+.top .meta b{font-family:"Pixelify Sans","Rubik",sans-serif;font-size:16px}
 .top .sp{flex:1}
 .top button{background:rgba(0,0,0,.28);color:#fff;border-color:rgba(255,255,255,.35)}
-.top button.go{background:var(--hi);color:#111;border-color:#111;font-family:"Pixelify Sans";font-size:17px;padding:8px 18px}
+.top button.go{background:var(--hi);color:#111;border-color:#111;font-family:"Pixelify Sans","Rubik",sans-serif;font-size:17px;padding:8px 18px}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px max(2vw,10px);background:light-dark(#d5e4d1,#0b2416);scrollbar-width:thin}
 nav.tabs button{flex:none;border:0;background:transparent;border-radius:6px;padding:6px 11px;min-height:36px;font-weight:500}
 nav.tabs button.on{background:var(--panel);box-shadow:inset 0 -3px 0 var(--acc);font-weight:700}
@@ -50,7 +55,7 @@ main{padding:16px max(2vw,10px) 60px;max-width:1280px;margin:0 auto}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mute{color:var(--mute)}.small{font-size:13px}.good{color:var(--good)}.bad{color:var(--bad)}
-.num{font-family:"Pixelify Sans";font-variant-numeric:tabular-nums}
+.num{font-family:"Rubik",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-weight:500;color:var(--mute);text-align:left;font-size:12px;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
@@ -59,9 +64,9 @@ td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
 td.r,th.r{text-align:right;white-space:nowrap}
 tr.me td{background:light-dark(#fff6cf,#3a3410)}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--panel2)}
-.pos{display:inline-block;min-width:34px;text-align:center;font-family:"Pixelify Sans";font-size:12px;border-radius:4px;padding:1px 4px;color:#fff}
+.pos{display:inline-block;min-width:34px;text-align:center;font-family:"Pixelify Sans","Rubik",sans-serif;font-size:12px;border-radius:4px;padding:1px 4px;color:#fff}
 .pos.GOL{background:#c58a00}.pos.ZAG,.pos.LAT{background:#1d5fb3}.pos.VOL,.pos.MEI{background:#13824a}.pos.PON,.pos.ATA{background:#b3261e}
-.ovr{font-family:"Pixelify Sans";font-weight:700;font-size:16px}
+.ovr{font-family:"Rubik",sans-serif;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;min-width:50px}.bar i{display:block;height:100%;background:var(--acc)}
 .bar.y i{background:var(--hi)}.bar.r i{background:var(--bad)}
 .crest{vertical-align:middle;flex:none}
@@ -79,18 +84,18 @@ canvas.pix{image-rendering:pixelated;width:100%;height:auto;border-radius:10px;b
 .modal .box{background:var(--panel);border-radius:14px;max-width:760px;width:100%;padding:18px;border:3px solid var(--acc);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10261a;color:#fff;border:2px solid var(--hi);padding:10px 16px;border-radius:10px;z-index:60;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
-.score{display:flex;align-items:center;justify-content:center;gap:14px;background:#10261a;color:#ffd23f;border-radius:12px;padding:10px;font-family:"Pixelify Sans";font-size:30px;flex-wrap:wrap}
+.score{display:flex;align-items:center;justify-content:center;gap:14px;background:#10261a;color:#ffd23f;border-radius:12px;padding:10px;font-family:"Pixelify Sans","Rubik",sans-serif;font-size:30px;flex-wrap:wrap}
 .score .min{font-size:16px;color:#9fe0b4;min-width:52px;text-align:center}
 .log{max-height:300px;overflow:auto;font-size:14px;background:var(--panel2);border-radius:10px;padding:8px 10px}
 .log div{padding:3px 0;border-bottom:1px dashed var(--line)}.log .goal{font-weight:700;color:var(--acc)}.log .red{color:var(--bad)}
 .pitch{position:relative;background:repeating-linear-gradient(90deg,#2f7d32 0 8%,#38893a 8% 16%);border:3px solid #10261a;border-radius:10px;aspect-ratio:1.55;min-height:250px}
 .pitch .slot{position:absolute;transform:translate(-50%,-50%);width:min(112px,18%);text-align:center}
 .pitch .slot select{width:100%;font-size:12px;min-height:30px;padding:2px 4px;background:rgba(255,255,255,.95);color:#111}
-.pitch .slot .r{font-size:10px;color:#fff;font-family:"Pixelify Sans";text-shadow:0 1px 0 #000}
+.pitch .slot .r{font-size:10px;color:#fff;font-family:"Pixelify Sans","Rubik",sans-serif;text-shadow:0 1px 0 #000}
 .title{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#1f6b3c,#06150c);color:#fff;padding:20px}
-.title .logo{font-family:"Pixelify Sans";font-size:clamp(44px,9vw,92px);color:#ffd23f;text-shadow:4px 4px 0 #10261a;text-align:center;line-height:1}
+.title .logo{font-family:"Pixelify Sans","Rubik",sans-serif;font-size:clamp(44px,9vw,92px);color:#ffd23f;text-shadow:4px 4px 0 #10261a;text-align:center;line-height:1}
 .title .box{background:rgba(6,21,12,.75);border:3px solid #ffd23f;border-radius:16px;padding:20px;max-width:720px;width:100%}
-.title button{background:#ffd23f;color:#111;border-color:#111;font-family:"Pixelify Sans";font-size:18px}
+.title button{background:#ffd23f;color:#111;border-color:#111;font-family:"Pixelify Sans","Rubik",sans-serif;font-size:18px}
 .title button.alt{background:transparent;color:#fff;border-color:#ffd23f}
 .title select,.title input{background:#0f2a1b;color:#fff;border-color:#2c6a45}
 .clubpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:46vh;overflow:auto;margin-top:10px}
@@ -98,7 +103,7 @@ canvas.pix{image-rendering:pixelated;width:100%;height:auto;border-radius:10px;b
 .clubpick button.on{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f}
 .stars{color:var(--hi);letter-spacing:1px;font-size:13px}
 .fac{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-.fac .lv{font-family:"Pixelify Sans";font-size:22px;min-width:36px;text-align:center;background:var(--panel2);border-radius:8px;padding:2px 0}
+.fac .lv{font-family:"Pixelify Sans","Rubik",sans-serif;font-size:22px;min-width:36px;text-align:center;background:var(--panel2);border-radius:8px;padding:2px 0}
 .fac.hl{background:light-dark(#fff6cf,#3a3410);border-radius:8px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:13px;background:var(--panel2)}
@@ -111,7 +116,7 @@ canvas.pix{image-rendering:pixelated;width:100%;height:auto;border-radius:10px;b
  .topin{padding-top:6px!important;padding-bottom:6px!important}
  .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--club1);border-top:3px solid var(--hi);box-shadow:0 -4px 14px rgba(0,0,0,.25)}
  .bottombar button{flex:1;min-height:46px;background:rgba(0,0,0,.28);color:#fff;border-color:rgba(255,255,255,.35);font-weight:600}
- .bottombar button.go{flex:1.6;background:var(--hi);color:#111;border-color:#111;font-family:"Pixelify Sans";font-size:19px}
+ .bottombar button.go{flex:1.6;background:var(--hi);color:#111;border-color:#111;font-family:"Pixelify Sans","Rubik",sans-serif;font-size:19px}
  main{padding-bottom:96px}
  .toast{bottom:84px!important}
 }
