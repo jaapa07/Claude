@@ -247,6 +247,7 @@ function weeklyTick() {
   eventsTick();
   tripsTick(); agentsTick(); prospectsExpire(); midSeasonOffers();
   assistTick();
+  aporteTick();
   if (S.scouting.length) { for (const id of S.scouting) S.known[id] = 1; mail('Relatório dos olheiros', `Seus olheiros observaram ${S.scouting.length} jogador(es). Os atributos agora aparecem exatos.`, 'info'); S.scouting = []; }
   if (S.week % 4 === 0) refreshStaffMarket();
   if (S.board.conf < 12 && S.week > 6) fireUser();
@@ -409,4 +410,44 @@ function takeJob(clubId) {
   S.curFix = null;
   seasonStartUser();
   news(`${S.user.name} é o novo técnico do ${c.name}.`, true);
+}
+
+// ---------- Aportes raros: dinheiro grande que cai do céu (no máximo um por temporada) ----------
+const APORTES = [
+  { t: 'Torcedor bilionário', b: n => `Um torcedor ilustre, dono de uma rede de supermercados, decidiu retribuir as alegrias da infância e doou ${n} ao clube. "Usem para montar um time à altura da nossa história."` },
+  { t: 'Herança de sócio benemérito', b: n => `Seu Antenor, sócio do clube há 71 anos, deixou em testamento ${n} para o clube do coração. A torcida fez um minuto de aplausos em homenagem a ele.` },
+  { t: 'Naming rights do estádio', b: n => `Uma empresa de tecnologia comprou o direito de dar nome ao estádio por 10 anos e pagou tudo adiantado: ${n} entram no caixa agora.` },
+  { t: 'Acordo de TV retroativo', b: n => `A justiça deu ganho de causa ao clube numa disputa antiga sobre direitos de transmissão. A emissora vai pagar ${n} de uma vez.` },
+  { t: 'Jogadora da base vira estrela', b: n => `Uma ex-atleta formada na base do clube, hoje estrela do esporte, fechou uma parceria e repassou ${n} para as categorias de base e o futebol profissional.` },
+  { t: 'Bilhete premiado do clube', b: n => `A rifa beneficente do clube sorteou um prêmio acumulado da loteria esportiva, e a parte do clube rendeu ${n}.` }
+];
+function aporteValue(mult) {
+  const c = UC(); const base = Math.max(4e6 * wealthOf(c), wageBill() * rf(6, 12) + c.rep * c.rep * 1500 * wealthOf(c));
+  return Math.round(base * mult / 1e5) * 1e5;
+}
+function aporteTick() {
+  const c = UC(); if (S.user.fired) return;
+  // ofertas de investidor vencem depois de 4 semanas
+  for (const m of S.inbox) if (!m.done && m.kind === 'aporte' && m.data.until < S.season * 100 + S.week) { m.done = true; news(`O grupo ${m.data.grupo} desistiu de investir no ${c.name}.`); }
+  if (S.aporteS === S.season || S.week < 3 || S.week > 44) return;
+  const r = rnd();
+  if (r < 0.0008) { // raríssimo: mecenas compra o clube
+    S.aporteS = S.season; const v = aporteValue(3.5); addMoney(v, 'Aportes'); c.fans = Math.round(c.fans * 1.1); boardConf(10);
+    mail('💰💰 Um mecenas assumiu o clube!', `Um empresário apaixonado comprou o controle do ${c.name} e colocou ${money(v)} no caixa logo no primeiro dia. "Quero ver esse clube no topo do mundo." Agora não tem desculpa: monte o time dos sonhos!`, 'info');
+    news(`💰 Mecenas injeta ${money(v)} no ${c.name}!`, true); return;
+  }
+  if (r < 0.0048) { // aporte direto
+    S.aporteS = S.season; const a = pick(APORTES); const v = aporteValue(rf(0.8, 1.6)); addMoney(v, 'Aportes'); boardConf(4);
+    mail(`💰 ${a.t}!`, a.b(money(v)), 'info'); news(`💰 ${c.name} recebe ${money(v)}: ${a.t.toLowerCase()}.`, true); return;
+  }
+  if (r < 0.0068) { // proposta de investidor, com condição: a diretoria passa a cobrar mais
+    S.aporteS = S.season; const v = aporteValue(rf(2, 3)); const grupo = pick(['Horizonte Capital', 'Atlas Sports Group', 'Fundo Âncora', 'Aurora Investimentos', 'Grupo Meridiano', 'Oceano Holding']);
+    mail(`💼 Proposta de investimento: ${money(v)}`, `O fundo ${grupo} quer colocar ${money(v)} no ${c.name} agora mesmo. Em troca, os investidores entram no conselho e vão cobrar resultado: a meta da temporada fica mais difícil e a confiança da diretoria começa mais baixa. A proposta vale por 4 semanas.`, 'aporte', { v, grupo, until: S.season * 100 + S.week + 4 });
+  }
+}
+function acceptAporte(m) {
+  const c = UC(); const D = m.data; m.done = true;
+  addMoney(D.v, 'Aportes'); boardConf(-12);
+  const g = S.board.goal; if (g.pos > 1) { g.pos = Math.max(1, Math.round(g.pos * 0.6)); g.t = g.pos === 1 ? 'Ser campeão da liga (exigência dos investidores)' : `Terminar entre os ${g.pos} primeiros (exigência dos investidores)`; }
+  news(`💼 ${D.grupo} investe ${money(D.v)} no ${c.name}.`, true);
 }

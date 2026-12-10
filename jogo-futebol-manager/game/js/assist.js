@@ -237,8 +237,8 @@ function pendencias() {
   const add = (sev, t, act, extra = {}) => out.push({ sev, t, act, ...extra });
   const press = S.inbox.filter(m => !m.done && m.kind === 'press');
   if (press.length) add(2, press.length > 1 ? `${press.length} coletivas de imprensa esperando você` : 'Coletiva de imprensa esperando você', 'openMail', { id: press[0].id, lbl: 'Responder', who: 'tec' });
-  const open = S.inbox.filter(m => !m.done && ['offer_in', 'talk', 'job'].includes(m.kind));
-  for (const m of open.slice(0, 4)) add(m.kind === 'job' ? 3 : 2, m.title, 'openMail', { id: m.id, lbl: 'Abrir', who: m.kind === 'talk' ? 'ger' : m.kind === 'press' ? 'tec' : m.kind === 'offer_in' ? 'ger' : null });
+  const open = S.inbox.filter(m => !m.done && ['offer_in', 'talk', 'job', 'aporte'].includes(m.kind));
+  for (const m of open.slice(0, 4)) add(m.kind === 'job' || m.kind === 'aporte' ? 3 : 2, m.title, 'openMail', { id: m.id, lbl: 'Abrir', who: m.kind === 'talk' ? 'ger' : m.kind === 'press' ? 'tec' : m.kind === 'offer_in' ? 'ger' : null });
   if (open.length > 4) add(1, `Mais ${open.length - 4} mensagem(ns) esperando resposta.`, 'allMail', { lbl: 'Ver' });
   if (!S.sponsor || S.sponsor.until < S.season || S.sponsor.club !== c.id) add(2, 'O clube está sem patrocínio máster: dinheiro parado na mesa.', 'go', { v: 'finance', lbl: 'Escolher', who: 'fin' });
   if (c.money < 0) add(3, `Caixa negativo (${money(c.money)}). A diretoria perde confiança toda semana.`, 'go', { v: 'finance', lbl: 'Finanças', who: 'fin' });
