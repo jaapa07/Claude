@@ -54,7 +54,7 @@ export function s6(E) {
 // S7: the turn — seats fill one by one behind her; on screen the girl waves; in the hall she waves back
 export function s7(E) {
   const { M, S, H } = hall(E, 'last');
-  const P = track([[E.T0 - .5, [.0, -.008, .14]], [H.fill[1], [.0, .004, .27]], [H.wave[0] + 1, [.0, .0, .23]], [H.wave[1] + 2, [.0, -.01, .12]], [E.T1, [.0, -.002, .2]]]);
+  const P = track([[E.T0 - .5, [.0, -.008, .14]], [H.fill[1], [.0, .004, .27]], [H.wave[0] + 1, [.0, .0, .23]], [H.wave[1] + 2, [.0, -.024, .14]], [E.T1, [.0, -.012, .2]]]);
   const gx = SCR.x + .035, gy = SCR.y - .012, N = M.crowd.length, C = M.cel.m.position;
   return { S, update(t) { lookScr(S, P(t), t); const f = film(t);
       M.beam.material.uniforms.k.value = 1.1 * f * (1 + .25 * ss(seg(t, H.wave[1], H.wave[1] + 1.5))); M.beam.material.uniforms.time.value = t; M.setScreen(1, 1, f);
@@ -66,7 +66,7 @@ export function s7(E) {
       M.arm.position.set(gx + .0055, gy + .0118, SCR.z - .001); M.arm.rotation.z = lerp(3.35, 5.75, up) + wv;
       // and Dona Celeste, in the beam, raises her hand
       const cu = ss(seg(t, H.wave[1], H.wave[1] + .7)), cw = cu * .3 * Math.sin((t - H.wave[1]) * 5.5);
-      M.halo.userData.set(.6 * cu * film(t)); M.hand.visible = cu > .02; M.hand.position.set(C.x + .0095, C.y - .002, C.z + .0006); M.hand.rotation.z = lerp(-2.6, -.3, cu) + cw;
+      M.halo.userData.set(.5 * cu * film(t)); M.hand.visible = cu > .02; M.hand.position.set(C.x + .0085, C.y + .002, C.z + .0006); M.hand.rotation.z = lerp(-2.6, -.35, cu) + cw;
       M.sconces.forEach(g => g.userData.set(.06 + .1 * ss(seg(t, H.fill[1], H.fill[1] + 3)))); },
     post(t) { return POST(F(S, -.075), lerp(6, 2.5, ss(seg(t, H.wave[0] - 3, H.wave[0]))), .45); },
     grade(t) { return { vig: .5, lift: COOL, fade: 1 - ss(seg(t, H.end, 90)) }; } };
@@ -101,14 +101,14 @@ export function s4(E) {
 export function s3(E) {
   const A = fachada('placa'), { S } = A, H = E.H, T = A.tiao, K = T.k;
   const P = track([[E.T0 - .5, [-.02, .0, .36, -.02, .0, -.1]], [H.letters[0], [.02, -.008, .3, .02, -.01, -.1]], [E.T1 + .5, [.01, .0, .33, .01, -.002, -.1]]]);
-  A.ladder.position.set(.122, G0 + .045, -.075);
+  A.ladder.position.set(.112, G0 + .045, -.075);
   return { S, update(t) { aim(S.cam, P(t), t); chase(A.bulbs, t, .8);
       const sp = eo(seg(t, H.sold, H.sold + .35)); A.sold.visible = sp > 0; A.sold.scale.setScalar(lerp(1.6, 1, sp)); A.sold.material.opacity = 1;
       // he climbs, then reaches left to the board, letter by letter
       const climb = ss(seg(t, H.letters[0] - 2.6, H.letters[0] - .4)), fy = lerp(G0 - .012, G0 + .03, climb);
       const n1 = seg(t, H.letters[0], H.letters[1]), n2 = seg(t, H.letters[1], H.letters[2]);
       const working = t > H.letters[0] - .2 && t < H.letters[2] + .3, tap = working ? Math.abs(Math.sin((t - H.letters[0]) * Math.PI / ((H.letters[1] - H.letters[0]) / 6))) : 0;
-      T.pose(lerp(.16, .118, ss(seg(t, H.letters[0] - 3.4, H.letters[0] - 2.4))), fy, { dir: -1, amp: t < H.letters[0] - 2.4 && t > H.letters[0] - 3.4 ? 1 : 0, ph: t * 9, armF: working ? 1.55 + .25 * tap : .2, armB: climb * .9, legF: climb ? .25 * Math.sin(t * 6) * (1 - ss(seg(t, H.letters[0] - .6, H.letters[0]))) : undefined });
+      T.pose(lerp(.16, .108, ss(seg(t, H.letters[0] - 3.4, H.letters[0] - 2.4))), fy, { dir: -1, amp: t < H.letters[0] - 2.4 && t > H.letters[0] - 3.4 ? 1 : 0, ph: t * 9, armF: working ? 1.55 + .25 * tap : .2, armB: climb * .9, legF: climb ? .25 * Math.sin(t * 6) * (1 - ss(seg(t, H.letters[0] - .6, H.letters[0]))) : undefined });
       grow(A.strips[0], Math.floor(n1 * 6 + .001) / 6); grow(A.strips[1], Math.floor(n2 * 6 + .001) / 6); },
     post() { return POST(F(S, -.085), 5, .45); }, grade() { return { vig: .42 }; } };
 }

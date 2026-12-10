@@ -124,7 +124,7 @@ add(fx, paper(1.2), H['label'], db(-34), 0)
 # the last session: the projector starts, the reel threaded
 add(fx, clack(), 51.6, db(-30), .2); add(fx, clack(), 51.8, db(-31), .2); add(fx, lampon(), H['oldFilm'] - .2, db(-30), .2)
 # the town arriving: seats folding down, one per head
-for k in range(60): add(fx, creak() * .5 + clack(.3) * .5, H['fill'][0] + (H['fill'][1] - H['fill'][0]) * (k / 60) ** .85 + rng.uniform(0, .15), db(-41), rng.uniform(-.6, .6))
+for k in range(60): ft = H['fill'][0] + (H['fill'][1] - H['fill'][0]) * (k / 60) ** .85 + rng.uniform(0, .15); add(fx, creak(), ft, db(-47), rng.uniform(-.6, .6)); add(fx, clack(.3), H['fill'][0] + (H['fill'][1] - H['fill'][0]) * (k / 60) ** .85 + rng.uniform(0, .15), db(-41), rng.uniform(-.6, .6))
 fx *= env_lin([(0, 1), (DUR - .6, 1), (DUR, 0), (DUR + 1, 0)])[:, None]
 
 # ———————————————— voice ————————————————

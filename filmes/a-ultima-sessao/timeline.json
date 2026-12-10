@@ -3,184 +3,184 @@
  "L": {
   "L1": {
    "at": 0.3,
-   "dur": 4.8,
-   "end": 5.1,
+   "dur": 4.735,
+   "end": 5.035,
    "text": "O cinema da praça tinha uma espectadora só. Toda quinta. Por 20 anos."
   },
   "L2": {
    "at": 5.6,
-   "dur": 4.467,
-   "end": 10.067,
+   "dur": 4.291,
+   "end": 9.891,
    "text": "Dona Celeste. Chegava às 7, sentava na 5ª fila, bem no meio."
   },
   "L3": {
    "at": 10.9,
-   "dur": 3.733,
-   "end": 14.633,
+   "dur": 3.361,
+   "end": 14.261,
    "text": "Lá em cima, na cabine, o Tião rodava o filme só pra ela."
   },
   "L4": {
-   "at": 14.6,
-   "dur": 5.667,
-   "end": 20.267,
+   "at": 14.8,
+   "dur": 4.967,
+   "end": 19.767,
    "text": "Ele aprendeu o ofício com o Osvaldo, o marido dela, projecionista ali a vida inteira."
   },
   "L5": {
-   "at": 19.6,
-   "dur": 4.8,
-   "end": 24.4,
+   "at": 20.3,
+   "dur": 4.652,
+   "end": 24.952,
    "text": "O Osvaldo morreu faz 20 anos. Desde então, ela não faltou uma quinta."
   },
   "L6": {
-   "at": 24.4,
-   "dur": 3.6,
-   "end": 28.0,
+   "at": 25.6,
+   "dur": 3.503,
+   "end": 29.103,
    "text": "Até que o cinema foi vendido. Ia virar estacionamento."
   },
   "L7": {
-   "at": 29.0,
-   "dur": 3.867,
-   "end": 32.867,
+   "at": 29.8,
+   "dur": 3.656,
+   "end": 33.456,
    "text": "O Tião subiu na escada e montou o letreiro: Última Sessão."
   },
   "L8": {
    "at": 37.8,
-   "dur": 4.667,
-   "end": 42.467,
+   "dur": 4.171,
+   "end": 41.971,
    "text": "Na véspera, arrumando a cabine, ele achou uma lata de filme esquecida."
   },
   "L9": {
    "at": 44.8,
-   "dur": 3.4,
-   "end": 48.2,
+   "dur": 3.364,
+   "end": 48.164,
    "text": "Na tampa, na letra do Osvaldo, um nome só: Celeste."
   },
   "L10": {
    "at": 52.0,
-   "dur": 3.067,
-   "end": 55.067,
+   "dur": 3.11,
+   "end": 55.11,
    "text": "Quinta-feira. Ela chegou às 7, como sempre."
   },
   "L11": {
-   "at": 56.6,
-   "dur": 3.8,
-   "end": 60.4,
+   "at": 56.0,
+   "dur": 3.624,
+   "end": 59.624,
    "text": "Na tela, apareceu uma moça de 20 anos, rindo na praça."
   },
   "L12": {
-   "at": 61.4,
-   "dur": 3.267,
-   "end": 64.667,
+   "at": 60.4,
+   "dur": 3.285,
+   "end": 63.685,
    "text": "Era ela. O Osvaldo tinha filmado, e nunca contou."
   },
   "L13": {
-   "at": 66.4,
-   "dur": 5.6,
-   "end": 72.0,
+   "at": 66.6,
+   "dur": 5.439,
+   "end": 72.039,
    "text": "Atrás dela, as poltronas foram se enchendo, uma a uma. A cidade inteira tinha vindo."
   },
   "L14": {
-   "at": 76.2,
-   "dur": 3.667,
-   "end": 79.867,
+   "at": 77.0,
+   "dur": 3.502,
+   "end": 80.502,
    "text": "Na tela, a moça acenou. E Dona Celeste acenou de volta."
   },
   "L15": {
-   "at": 83.6,
-   "dur": 2.4,
-   "end": 86.0,
+   "at": 83.4,
+   "dur": 2.138,
+   "end": 85.538,
    "text": "O Cine Estrela fechou de casa cheia."
   }
  },
  "cues": [
   {
    "id": "L1",
-   "t0": 0.15,
+   "t0": 0.5,
    "t1": 5.44,
    "text": "O cinema da praça tinha uma espectadora só. Toda quinta. Por 20 anos."
   },
   {
    "id": "L2",
    "t0": 5.45,
-   "t1": 10.667,
+   "t1": 10.491,
    "text": "Dona Celeste. Chegava às 7, sentava na 5ª fila, bem no meio."
   },
   {
    "id": "L3",
    "t0": 10.75,
-   "t1": 14.44,
+   "t1": 14.64,
    "text": "Lá em cima, na cabine, o Tião rodava o filme só pra ela."
   },
   {
    "id": "L4",
-   "t0": 14.45,
-   "t1": 19.44,
+   "t0": 14.65,
+   "t1": 20.14,
    "text": "Ele aprendeu o ofício com o Osvaldo, o marido dela, projecionista ali a vida inteira."
   },
   {
    "id": "L5",
-   "t0": 19.45,
-   "t1": 24.24,
+   "t0": 20.15,
+   "t1": 25.44,
    "text": "O Osvaldo morreu faz 20 anos. Desde então, ela não faltou uma quinta."
   },
   {
    "id": "L6",
-   "t0": 24.25,
-   "t1": 28.6,
+   "t0": 25.45,
+   "t1": 29.64,
    "text": "Até que o cinema foi vendido. Ia virar estacionamento."
   },
   {
    "id": "L7",
-   "t0": 28.85,
-   "t1": 33.467,
+   "t0": 29.65,
+   "t1": 34.056,
    "text": "O Tião subiu na escada e montou o letreiro: Última Sessão."
   },
   {
    "id": "L8",
    "t0": 37.65,
-   "t1": 43.067,
+   "t1": 42.571,
    "text": "Na véspera, arrumando a cabine, ele achou uma lata de filme esquecida."
   },
   {
    "id": "L9",
    "t0": 44.65,
-   "t1": 48.8,
+   "t1": 48.764,
    "text": "Na tampa, na letra do Osvaldo, um nome só: Celeste."
   },
   {
    "id": "L10",
    "t0": 51.85,
-   "t1": 55.667,
+   "t1": 55.71,
    "text": "Quinta-feira. Ela chegou às 7, como sempre."
   },
   {
    "id": "L11",
-   "t0": 56.45,
-   "t1": 61.0,
+   "t0": 55.85,
+   "t1": 60.224,
    "text": "Na tela, apareceu uma moça de 20 anos, rindo na praça."
   },
   {
    "id": "L12",
-   "t0": 61.25,
-   "t1": 65.267,
+   "t0": 60.25,
+   "t1": 64.285,
    "text": "Era ela. O Osvaldo tinha filmado, e nunca contou."
   },
   {
    "id": "L13",
-   "t0": 66.25,
-   "t1": 72.6,
+   "t0": 66.45,
+   "t1": 72.639,
    "text": "Atrás dela, as poltronas foram se enchendo, uma a uma. A cidade inteira tinha vindo."
   },
   {
    "id": "L14",
-   "t0": 76.05,
-   "t1": 80.467,
+   "t0": 76.85,
+   "t1": 81.102,
    "text": "Na tela, a moça acenou. E Dona Celeste acenou de volta."
   },
   {
    "id": "L15",
-   "t0": 83.45,
-   "t1": 86.6,
+   "t0": 83.25,
+   "t1": 86.138,
    "text": "O Cine Estrela fechou de casa cheia."
   }
  ],
@@ -190,23 +190,23 @@
    15.0,
    19.4
   ],
-  "sold": 25.2,
+  "sold": 26.2,
   "letters": [
-   31.0,
-   32.8,
+   31.4,
+   33.0,
    34.6
   ],
   "reach": 41.0,
   "take": 41.8,
-  "label": 45.6,
-  "oldFilm": 56.4,
+  "label": 46.0,
+  "oldFilm": 55.6,
   "fill": [
-   66.6,
+   66.8,
    75.0
   ],
   "wave": [
-   77.4,
-   79.4
+   77.3,
+   78.9
   ],
   "end": 89.0
  },
@@ -228,7 +228,7 @@
   ],
   [
    "S3",
-   24.0,
+   25.2,
    "dissolve"
   ],
   [

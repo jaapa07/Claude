@@ -177,8 +177,8 @@ export function sala() {
   const crowd = heads.filter(h => !h.cel).sort((a, b) => (b.r + b.order * 3) - (a.r + a.order * 3)); crowd.forEach((h, i) => { h.i = i; });
   const cel = heads.find(h => h.cel);
   // Celeste's raised hand (for the wave), pivot at her shoulder
-  const hand = tint(S.add(sheet({ U, w: .006, h: .022, ax: 0, ay: -.009, trans: .05, ppm: 14000, finish: { rim: .5, rimCol: 'rgba(230,230,255,.7)' }, draw: x => { x.fillStyle = PAPER; x.beginPath(); x.roundRect(-.0017, -.009, .0034, .016, .0017); x.fill(); x.beginPath(); x.ellipse(0, .0085, .0024, .003, 0, 0, TAU); x.fill(); } })), '#0c0710');
-  hand.scale.setScalar(1.6); const halo = glow(S, .07, '#fff0d0'); halo.position.set(cel.m.position.x, cel.m.position.y + .021, cel.m.position.z - .002); halo.material.depthTest = false; halo.userData.set(0);
+  const hand = tint(S.add(sheet({ U, w: .008, h: .032, ax: 0, ay: -.014, trans: .05, ppm: 14000, finish: { rim: .5, rimCol: 'rgba(230,230,255,.7)' }, draw: x => { x.fillStyle = PAPER; x.beginPath(); x.roundRect(-.0013, -.014, .0026, .024, .0013); x.fill(); x.beginPath(); x.ellipse(0, .0105, .0019, .0027, 0, 0, TAU); x.fill(); x.fillRect(-.0026, .0105, .0011, .0032); } })), '#0c0710');
+  hand.scale.setScalar(1.25); const halo = glow(S, .045, '#fff0d0'); halo.position.set(cel.m.position.x, cel.m.position.y + .018, cel.m.position.z - .004); halo.userData.set(0);
   hand.position.set(cel.m.position.x + .008, cel.m.position.y - .002, cel.m.position.z + .0005); hand.visible = false;
   const beam = new THREE.Mesh(new THREE.PlaneGeometry(.9, .6), new THREE.ShaderMaterial({ ...beamShader, uniforms: THREE.UniformsUtils.clone(beamShader.uniforms), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   beam.position.set(0, 0, -.145); beam.renderOrder = 11; S.scene.add(beam);

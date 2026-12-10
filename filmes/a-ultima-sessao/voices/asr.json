@@ -3,5 +3,75 @@
   "texto": "O cinema da praça tinha uma espectadora só. Toda quinta. Por vinte anos.",
   "whisper": "O cinema da praça tinha uma espectadora só, toda quinta, por 20 anos.",
   "concordancia": 0.923
+ },
+ "L2": {
+  "texto": "Dona Celeste. Chegava às sete, sentava na quinta fila, bem no meio.",
+  "whisper": "Dona Celeste, chegava às sete e sentava na quinta fila bem no meio.",
+  "concordancia": 0.96
+ },
+ "L3": {
+  "texto": "Lá em cima, na cabine, o Tião rodava o filme só pra ela.",
+  "whisper": "Lá em cima, na cabine, o Tião rodava o filme só pra ela.",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Ele aprendeu o ofício com o Osvaldo, o marido dela, projecionista ali a vida inteira.",
+  "whisper": "Ele aprendeu o ofício com Osvaldo, o marido dela, projecionista ali a vida inteira.",
+  "concordancia": 0.966
+ },
+ "L5": {
+  "texto": "O Osvaldo morreu faz vinte anos. Desde então, ela não faltou uma quinta.",
+  "whisper": "Osvaldo morreu faz 20 anos. Desde então, ela não faltou uma quinta.",
+  "concordancia": 0.88
+ },
+ "L6": {
+  "texto": "Até que o cinema foi vendido. Ia virar estacionamento.",
+  "whisper": "até que o cinema foi vendido e ia virar estacionamento.",
+  "concordancia": 0.947
+ },
+ "L7": {
+  "texto": "O Tião subiu na escada e montou o letreiro: última sessão.",
+  "whisper": "O Tião subiu na escada e montou o letreiro. Última sessão.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Na véspera, arrumando a cabine, ele achou uma lata de filme esquecida.",
+  "whisper": "Na véspera, arrumando a cabine, ele achou uma lata de filme esquecida.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Na tampa, na letra do Osvaldo, um nome só: Celeste.",
+  "whisper": "Na tampa, na letra do Osvaldo, um nome só, Celeste.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Quinta-feira. Ela chegou às sete, como sempre.",
+  "whisper": "Quinta-feira. Ela chegou às sete como sempre.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Na tela, apareceu uma moça de vinte anos, rindo na praça.",
+  "whisper": "Na tela, apareceu uma moça de 20 anos rindo na praça.",
+  "concordancia": 0.909
+ },
+ "L12": {
+  "texto": "Era ela. O Osvaldo tinha filmado, e nunca contou.",
+  "whisper": "Era ela. O Osvaldo tinha filmado e nunca contou.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Atrás dela, as poltronas foram se enchendo, uma a uma. A cidade inteira tinha vindo.",
+  "whisper": "Atrás dela, as poltronas foram se enchendo, uma a uma. A cidade inteira tinha vindo.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Na tela, a moça acenou. E Dona Celeste acenou de volta.",
+  "whisper": "Na tela, a moça acenou, e dona Celeste acenou de volta.",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "O Cine Estrela fechou de casa cheia.",
+  "whisper": "O Cine Estrela fechou de casa cheia.",
+  "concordancia": 1.0
  }
 }
