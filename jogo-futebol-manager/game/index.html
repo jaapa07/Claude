@@ -12,6 +12,7 @@
 <style>
 .lvbar{display:inline-flex;gap:3px;vertical-align:middle}.lvbar i{width:14px;height:10px;border-radius:2px;background:var(--panel2);border:1px solid var(--line)}.lvbar i.on{background:var(--acc);border-color:var(--acc)}
 .ylist{display:flex;flex-direction:column}.yrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.yhead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ystats{display:flex;gap:18px}.ystats span{display:flex;flex-direction:column;line-height:1.15}.ystats small{font-size:11px;color:var(--mute)}.ystats b{font-size:17px}.ybtn{display:flex;gap:6px}@media(max-width:520px){.yrow{grid-template-columns:1fr}.ybtn button{flex:1}}
+.btnlike{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-weight:600}
 .facrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.facrow .what{font-size:13px;color:var(--mute);grid-column:1/-1}
 /* VOICE: vestiário de jogo de celular antigo — direto, boleiro, com placar de LCD.
    IDEA: a prancheta do técnico: um quadro de campo verde com fichas presas, placa de placar amarela.
@@ -136,6 +137,7 @@ canvas.pix{image-rendering:pixelated;width:100%;height:auto;border-radius:10px;b
 <script src="js/systems.js"></script>
 <script src="js/market.js"></script>
 <script src="js/career.js"></script>
+<script src="js/save.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/ui.js"></script>
 </body>

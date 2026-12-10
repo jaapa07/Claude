@@ -28,17 +28,18 @@ function devYear(p, mine, games) {
   const share = clamp(p.apps / Math.max(1, games), 0, 1);
   let sc;
   if (mine) {
-    const baseF = p.youth ? (fac('base') * 0.08 + fac('aloj') * 0.05) : 0;
-    sc = (p.youth ? 0.35 + baseF : share * 1.2 - 0.25) + (p.mor - 55) / 120 + (p.happy - 55) / 160 + staffQ('tec') / 60 + fac('campo') * 0.03
+    const baseF = p.youth ? (fac('base') * 0.06 + fac('aloj') * 0.035) : 0;
+    sc = (p.youth ? 0.18 + baseF : share * 1.2 - 0.25) + (p.mor - 55) / 120 + (p.happy - 55) / 160 + staffQ('tec') / 60 + fac('campo') * 0.03
       + (p.pers === 0 ? 0.25 : p.pers === 5 ? -0.3 : p.pers === 4 ? -0.1 : 0) + rf(-0.35, 0.35);
     if (p.loan && p.loan.from === S.user.clubId) sc = share * 1.1 - 0.15 + rf(-0.2, 0.3) + (p.pers === 0 ? 0.2 : 0);
   } else sc = share * 0.9 - 0.25 + rf(-0.4, 0.4);
   let d = 0, kind = null;
-  if (sc > 0.75 && chance(0.35)) { d = ri(7, 14); kind = 'boom'; }
+  if (sc > 0.8 && chance(0.25)) { d = ri(5, 11); kind = 'boom'; }
   else if (sc > 0.25) { d = ri(1, 4); kind = 'up'; }
   else if (sc < -0.45 && chance(0.4)) { d = -ri(8, 16); kind = 'lost'; }
   else if (sc < -0.05) { d = -ri(1, 5); kind = 'down'; }
-  p.pot = clamp(p.pot + d, ovr(p), 97);
+  let np = p.pot + d; if (d > 0 && np > 84) np = Math.max(p.pot, Math.round(84 + (np - 84) * 0.5)); // craques de verdade são raros
+  p.pot = clamp(np, ovr(p), 97);
   p.dev = kind; p.devS = S.season;
   if (mine && (kind === 'boom' || kind === 'lost')) mail(kind === 'boom' ? `Joia: ${p.n}` : `Preocupação: ${p.n}`, pick(DEV_TXT[kind]).replace('{n}', p.n) + (kind === 'lost' ? '\nDê minutos, converse com ele e mantenha a moral alta para recuperá-lo.' : ''), 'info');
   if (kind === 'lost') { p.mor = clamp(p.mor - 15, 0, 100); }
@@ -75,8 +76,9 @@ function genProspect(rid, bonus = 0) {
   const p = genPlayer(pos, clamp(30 + (age - 15) * 5 + ri(-4, 6), 25, 60), age, co.nat, 0);
   const q = fac('olheiros') + staffQ('scout') / 4 + bonus;
   const roll = rnd();
-  p.pot = clamp(Math.round(55 + rnd() * 25 + q * 1.2 + (roll < 0.06 + q * 0.006 ? ri(10, 18) : 0)), ovr(p) + 6, 95);
-  p.prospect = { from: co.name, fee: Math.round((40000 + p.pot ** 2 * 60 + (p.pot >= 85 ? 2e6 : 0)) * (0.5 + co.wealth * 0.6) / 1e4) * 1e4 };
+  p.pot = clamp(Math.round(50 + rnd() * 22 + q * 1.0 + (roll < 0.04 + q * 0.004 ? ri(8, 16) : 0)), ovr(p) + 6, 94);
+  if (p.pot > 84) p.pot = Math.round(84 + (p.pot - 84) * 0.6);
+  p.prospect = { from: co.name, fee: Math.round((60000 + p.pot ** 2 * 110 + (p.pot >= 82 ? 3e6 : 0)) * (0.5 + co.wealth * 0.6) / 1e4) * 1e4 };
   p.wage = 1500; p.until = S.season + 3;
   return p;
 }
@@ -105,6 +107,7 @@ function signProspect(pid) {
   const i = (S.prospects || []).findIndex(x => x.p.id === pid); if (i < 0) return 'Promessa não encontrada.';
   const p = S.prospects[i].p; const c = UC();
   if (c.money < p.prospect.fee) return 'Dinheiro insuficiente.';
+  if (c.squad.length >= 40) return 'Elenco lotado (40). Libere espaço antes de trazer mais garotos.';
   addMoney(-p.prospect.fee, 'Promessas');
   p.clubId = c.id; p.youth = true; p.clause = Math.round(1e6 * (1 + fac('base')) + p.pot * 40000); delete p.prospect;
   S.players[p.id] = p; c.squad.push(p.id); S.known[p.id] = 1;
@@ -173,6 +176,14 @@ function creditLimit() {
   return Math.max(0, Math.round(inc * 52 * 0.35 * (S.credit / 70) / 1e5) * 1e5);
 }
 function weeklyIncomeEst() { const s = S.fin.season; const v = Object.entries(s).filter(([k]) => k[0] === '+' && k !== '+Empréstimo bancário').reduce((a, [, x]) => a + x, 0); const w = Math.max(4, S.week); const c = UC(); return Math.max(v / w, c.fans * 0.04 * (0.5 + c.rep / 100) * 3 + c.rep * c.rep * 40); }
+// Teto de folha aprovado pela diretoria: ~85% da receita recorrente (TV, bilheteria, patrocínio, loja, sócios)
+function recurringWeekly() {
+  const s = S.fin.season; const rec = Object.entries(s).filter(([k]) => k[0] === '+' && !/Vendas|Empréstimo|Premia|Rescis/.test(k)).reduce((a, [, x]) => a + x, 0);
+  const c = UC(); const est = c.fans * 0.04 * (0.5 + c.rep / 100) * 3 + c.rep * c.rep * 40;
+  return S.week >= 6 ? Math.max(rec / S.week, est * 0.5) : est;
+}
+function wageCap() { return Math.max(300000, Math.round(recurringWeekly() * 52 / 12 * 0.85 / 1e4) * 1e4); }
+function wageRoom(extra) { const cap = wageCap(), bill = wageBill(); return { ok: extra <= 0 || bill + extra <= cap, cap, bill }; }
 function loanRate() { return clamp(2.6 - S.credit * 0.022, 0.6, 2.6); } // % ao mês
 function loanQuote(v, weeks) { const r = loanRate() / 100; const total = v * (1 + r * weeks / 4.33); return { v, weeks, wk: Math.round(total / weeks / 1000) * 1000, total: Math.round(total), rate: loanRate() }; }
 function loanAllowed() {

@@ -147,7 +147,15 @@ function marketTick() {
   }
   // contratação de livres
   const free = Object.values(S.players).filter(p => p.clubId === 0);
-  for (const p of free) if (chance(0.08)) { const c = pick(Object.values(S.clubs).filter(c => c.ai && c.squad.length < 26 && Math.abs(c.rep * 0.52 + 28 - ovr(p)) < 12)); if (c) { moveTo(p, c.id); p.until = S.season + ri(1, 2); } }
+  // craques livres não ficam encostados: clubes do nível dele (ou maiores) disputam o jogador
+  const ais = Object.values(S.clubs).filter(c => c.ai);
+  for (const p of free) {
+    const o = ovr(p); if (!chance(o >= 75 ? 0.5 : 0.08)) continue;
+    const lvl = c => c.rep * 0.52 + 28;
+    let c = pick(ais.filter(c => c.squad.length < (o >= 75 ? 32 : 26) && lvl(c) >= o - 12 && lvl(c) <= o + (o >= 75 ? 40 : 12)));
+    if (!c && o >= 75) c = pick(ais.filter(c => c.squad.length < 32 && lvl(c) >= o - 26)); // clube menor topa um craque
+    if (c) { moveTo(p, c.id); p.until = S.season + ri(1, 2); p.wage = fairWage(p, wealthOf(c)); }
+  }
 }
 function aiTransfer() {
   const clubs = Object.values(S.clubs).filter(c => c.ai);
@@ -169,7 +177,10 @@ function aiTransfer() {
 }
 
 // ---------- fim de temporada ----------
+let LVL_CACHE = {};
+function lvlCached(cid) { return LVL_CACHE[cid] ?? (LVL_CACHE[cid] = teamLevel(S.clubs[cid])); }
 function endSeason() {
+  LVL_CACHE = {};
   const me = UC();
   // campeões de liga e premiação
   const finalPos = {};
@@ -227,17 +238,23 @@ function endSeason() {
     if (p.prom && p.prom.type === 'raise') { if (p.wage <= p.prom.wage) { p.happy = clamp(p.happy - 20, 0, 100); mail(`${p.n} cobra o aumento`, `${p.n} lembra que você prometeu revisar o salário. Ele está irritado.`, 'talk', { pid: p.id, topic: 'raise' }); } p.prom = null; }
     const retireAge = p.pos === 'GOL' ? 39 : 35;
     if (p.age >= retireAge || (p.age >= retireAge - 3 && chance(0.3))) { retire(p); continue; }
+    if (!p.clubId && p.age >= 30 && p.freeS != null && p.freeS < S.season) { retire(p); continue; } // um ano inteiro sem clube aos 30+: pendura as chuteiras
+    if (!p.clubId && p.freeS == null) p.freeS = S.season;
+    if (p.clubId) delete p.freeS;
     if (p.clubId && p.until <= S.season) {
       if (mine) { mail('Fim de contrato', `${p.n} não renovou e deixou o clube como jogador livre.`, 'info'); moveTo(p, 0); }
-      else if (chance(0.75)) p.until = S.season + ri(1, 3);
+      else if (chance(ovr(p) >= lvlCached(p.clubId) - 3 ? 0.95 : 0.72)) p.until = S.season + ri(1, 3); // clubes seguram quem é importante
       else moveTo(p, 0);
     }
   }
   // garante elenco mínimo para o usuário
   const pros = me.squad.filter(id => !S.players[id].youth && S.players[id].clubId === me.id).length;
-  if (!S.user.fired && pros < 18) { const n = 18 - pros; for (let i = 0; i < n; i++) { const p = regenFor(me); p.wage = Math.round(p.wage * 0.7 / 1000) * 1000; } mail('Reforços de emergência', `O elenco estava curto. A diretoria contratou ${n} jogador(es) baratos para completar o grupo. Vá ao mercado para buscar reforços melhores.`, 'info'); }
+  if (pros < 18) { const n = 18 - pros; for (let i = 0; i < n; i++) { const p = regenFor(me); p.wage = Math.round(p.wage * 0.7 / 1000) * 1000; } if (!S.user.fired) mail('Reforços de emergência', `O elenco estava curto. A diretoria contratou ${n} jogador(es) baratos para completar o grupo. Vá ao mercado para buscar reforços melhores.`, 'info'); }
   // completa elencos da IA
-  for (const c of Object.values(S.clubs)) { if (!c.ai) continue; while (c.squad.length < (c.sq || 22) - 2) regenFor(c); c.money = Math.round(wealthOf(c) * c.rep ** 3 * rf(100, 180) / 1e4) * 1e4; }
+  for (const c of Object.values(S.clubs)) {
+    if (!c.ai) continue;
+    if (c.squad.length > 32) { const extra = c.squad.map(id => S.players[id]).filter(p => !p.loan).sort((a, b) => ovr(a) - ovr(b)).slice(0, c.squad.length - 30); for (const p of extra) { moveTo(p, 0); p.youth = false; } }
+    while (c.squad.length < (c.sq || 22) - 2) regenFor(c); c.money = Math.round(wealthOf(c) * c.rep ** 3 * rf(100, 180) / 1e4) * 1e4; }
   // remove livres antigos
   for (const p of Object.values(S.players)) if (p.clubId === 0 && p.age > 33) delete S.players[p.id];
   S.season++; S.week = 1; S.slot = 0;
@@ -286,20 +303,4 @@ function annualGrowth(p) {
 }
 function retire(p) { const c = S.clubs[p.clubId]; if (c) c.squad = c.squad.filter(x => x !== p.id); if (c && !c.ai) mail('Aposentadoria', `${p.n} anunciou a aposentadoria aos ${p.age} anos.`, 'info'); delete S.players[p.id]; }
 
-// ---------- salvar / carregar ----------
-const DB_NAME = 'prancheta-fm', DB_STORE = 'saves';
-function idb() { return new Promise((res, rej) => { try { const r = indexedDB.open(DB_NAME, 1); r.onupgradeneeded = () => r.result.createObjectStore(DB_STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
-async function saveGame(slot = 1) {
-  S.rng = RNG_STATE; S.nextPid = NEXT_PID; S.nextCid = NEXT_CID; S.savedAt = Date.now();
-  const db = await idb();
-  await new Promise((res, rej) => { const t = db.transaction(DB_STORE, 'readwrite'); t.objectStore(DB_STORE).put(JSON.stringify(S), 'slot' + slot); t.oncomplete = res; t.onerror = () => rej(t.error); });
-  try { localStorage.setItem('prancheta-meta-' + slot, JSON.stringify({ club: UC().name, season: S.season, week: S.week, t: S.savedAt, mgr: S.user.name })); } catch (e) { }
-}
-async function loadGame(slot = 1) {
-  const db = await idb();
-  const txt = await new Promise((res, rej) => { const t = db.transaction(DB_STORE, 'readonly'); const r = t.objectStore(DB_STORE).get('slot' + slot); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-  if (!txt) return false;
-  restoreState(JSON.parse(txt)); return true;
-}
-function restoreState(obj) { S = obj; if (S.credit == null) S.credit = 60; for (const c of Object.values(S.comps)) if (c.type === "league") c.name = leagueName(c.country, c.tier); RNG_STATE = S.rng || 1; NEXT_PID = S.nextPid || (Math.max(...Object.keys(S.players).map(Number)) + 1); NEXT_CID = S.nextCid || 9999; }
-function saveMeta(slot) { try { return JSON.parse(localStorage.getItem('prancheta-meta-' + slot)); } catch (e) { return null; } }
+// salvar / carregar: ver js/save.js

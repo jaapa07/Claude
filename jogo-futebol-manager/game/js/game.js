@@ -189,7 +189,7 @@ function recordResult(f, hg, ag, pens) {
   }
 }
 function championOf(c, cid) {
-  S.champions.unshift({ s: S.season, comp: c.name, id: c.id, club: cid, user: isUserClub(cid) }); if (S.champions.length > 2500) S.champions.length = 2500;
+  S.champions.unshift({ s: S.season, comp: c.name, id: c.id, club: cid, user: isUserClub(cid) }); if (S.champions.length > 2500) { const i = S.champions.map(x => !!x.user).lastIndexOf(false); if (i >= 0) S.champions.splice(i, 1); } // títulos do técnico nunca somem
   news(`🏆 ${S.clubs[cid].name} é campeão da ${c.name} ${S.season}!`, true);
   if (isUserClub(cid)) { S.user.titles = (S.user.titles || 0) + 1; S.user.rep = clamp(S.user.rep + 8, 0, 100); UC().rep = clamp(UC().rep + 3, 1, 99); UC().fans = Math.round(UC().fans * 1.12); mail('Campeões!', `Você conquistou a ${c.name}! A torcida está em festa e a diretoria agradece.`, 'info'); boardConf(15); }
   if (c.prize) { const p = c.prize[c.prize.length - 1]; if (isUserClub(cid)) addMoney(p, 'Premiações'); }

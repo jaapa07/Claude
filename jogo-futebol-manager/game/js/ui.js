@@ -39,20 +39,28 @@ function pTags(p) {
 function bar(v, cls = '') { return `<div class="bar ${cls}"><i style="width:${clamp(v, 0, 100)}%"></i></div>`; }
 function moodWord(v) { return v >= 75 ? 'ótima' : v >= 55 ? 'boa' : v >= 35 ? 'regular' : 'ruim'; }
 
+function importBox(dark) {
+  const bk = backupMeta(); const st = dark ? 'background:#0f2a1b;color:#fff;' : '';
+  return `<div class="impbox"><p class="small">Cole aqui um <b>código de save</b> (começa com PFM) ou envie um <b>arquivo .pfm</b>.</p>
+    <textarea id="imp" rows="3" style="width:100%;${st}border-radius:8px;font-family:monospace;font-size:11px" placeholder="PFM3.z...."></textarea>
+    <div class="row" style="margin-top:6px"><button class="${dark ? 'alt' : ''}" data-act="import">Importar código</button>
+    <label class="btnlike">Abrir arquivo .pfm<input type="file" id="impfile" accept=".pfm,.txt,.json,text/plain" data-chg="impfile" hidden></label>
+    ${bk ? `<button class="${dark ? 'alt' : ''}" data-act="loadBackup">Backup de emergência · ${esc(bk.club)} ${bk.season}/s${bk.week}</button>` : ''}</div></div>`;
+}
 // ---------- Tela inicial ----------
 function renderTitle() {
   cancelAnimationFrame(UI.anim); UI.match = null;
-  const slots = [1, 2, 3].map(i => { const m = saveMeta(i); return `<button class="alt" data-act="load" data-slot="${i}" ${m ? '' : 'disabled'}>Slot ${i}: ${m ? esc(m.club) + ' · ' + m.season + ' sem. ' + m.week : 'vazio'}</button>`; }).join('');
+  const slots = [1, 2, 3, 9, 8].map(i => { const m = saveMeta(i); const nm = i === 9 ? 'Auto' : i === 8 ? 'Auto anterior' : 'Slot ' + i; if (i > 3 && !m) return ''; return `<button class="alt" data-act="load" data-slot="${i}" ${m ? '' : 'disabled'}>${nm}: ${m ? esc(m.club) + ' · ' + m.season + ' sem. ' + m.week : 'vazio'}</button>`; }).join('');
   $('#app').innerHTML = `<div class="title"><div class="box">
     <div class="logo">PRANCHETA</div>
     <canvas id="titlecv" class="pix" style="margin:10px 0;border-color:#ffd23f"></canvas>
     <p style="text-align:center;margin:6px 0 18px;color:#cfe9d6">Futebol Manager · clubes e ligas fictícios das Américas e da Europa</p>
     <div class="row" style="justify-content:center"><button data-act="newgame">Novo jogo</button></div>
     <h3 style="margin-top:20px;color:#ffd23f">Carregar</h3><div class="row">${slots}</div>
-    <details style="margin-top:14px"><summary>Importar save (texto)</summary><textarea id="imp" rows="4" style="width:100%;margin-top:8px;background:#0f2a1b;color:#fff;border-radius:8px"></textarea><button class="alt" data-act="import">Importar</button></details>
+    <details style="margin-top:14px"><summary>Importar save (código ou arquivo)</summary>${importBox(true)}</details>
     <p class="small" style="color:#9fc7ab;margin-top:16px">Atalhos: teclas 1–9 trocam de aba. O jogo salva no seu navegador.</p>
   </div></div>`;
-  UI.scene = new TitleScene($('#titlecv')); loopScene();
+  UI.scene = withSceneRng(() => new TitleScene($('#titlecv'))); loopScene();
 }
 function renderSetup() {
   cancelAnimationFrame(UI.anim); UI.scene = null;
@@ -99,14 +107,14 @@ function go(v) { UI.view = v; cancelAnimationFrame(UI.anim); UI.scene = null; re
 function renderView() {
   cancelAnimationFrame(UI.anim);
   const el = $('#view'); el.innerHTML = (V[UI.view] || V.office)(); postRender(el);
-  if (UI.view === 'ct') { UI.scene = new CTScene($('#ctcv'), k => { document.querySelectorAll('.fac').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); const t = document.querySelector(`.fac[data-k="${k}"]`); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); UI.scene.onPerson = pid => playerModal(pid); loopScene(); }
-  if (UI.view === 'stadium') { UI.scene = new StadiumScene($('#stcv')); loopScene(); }
-  if (UI.view === 'training') { UI.scene = new TrainingScene($('#trcv')); loopScene(); }
-  if (UI.view === 'youth') { UI.scene = new YouthScene($('#youthcv')); loopScene(); }
-  if (UI.view === 'office') { UI.scene = new OfficeScene($('#offcv')); loopScene(); }
+  if (UI.view === 'ct') { UI.scene = withSceneRng(() => new CTScene($('#ctcv'), k => { document.querySelectorAll('.fac').forEach(x => x.classList.toggle('hl', x.dataset.k === k)); const t = document.querySelector(`.fac[data-k="${k}"]`); if (t) t.scrollIntoView({ block: 'center', behavior: 'smooth' }); })); UI.scene.onPerson = pid => playerModal(pid); loopScene(); }
+  if (UI.view === 'stadium') { UI.scene = withSceneRng(() => new StadiumScene($('#stcv'))); loopScene(); }
+  if (UI.view === 'training') { UI.scene = withSceneRng(() => new TrainingScene($('#trcv'))); loopScene(); }
+  if (UI.view === 'youth') { UI.scene = withSceneRng(() => new YouthScene($('#youthcv'))); loopScene(); }
+  if (UI.view === 'office') { UI.scene = withSceneRng(() => new OfficeScene($('#offcv'))); loopScene(); }
   if (UI.view === 'board') { const list = S.champions.filter(x => x.user).slice().reverse(); const cv = $('#trophycv'); let t = 0; UI.scene = { frame: () => { if (++t % 4 === 0) drawTrophyRoom(cv, list, t); } }; drawTrophyRoom(cv, list, 0); loopScene(); }
 }
-function loopScene() { let last = 0; const f = ts => { if (!UI.scene) return; if (ts - last > 33) { UI.scene.frame(); last = ts; } UI.anim = requestAnimationFrame(f); }; UI.anim = requestAnimationFrame(f); }
+function loopScene() { let last = 0; const f = ts => { if (!UI.scene) return; if (ts - last > 33) { withSceneRng(() => UI.scene.frame()); last = ts; } UI.anim = requestAnimationFrame(f); }; UI.anim = requestAnimationFrame(f); }
 
 // ---------- Telas ----------
 const V = {};
@@ -334,11 +342,14 @@ V.board = () => {
    <section class="card" style="margin-top:14px"><h2>Galeria de campeões</h2><div class="scroll" style="max-height:360px"><table><tbody>${S.champions.slice(0, 80).map(x => `<tr><td>${x.s}</td><td class="small">${esc(x.comp)}</td><td>${clubLink(S.clubs[x.club], 16)}</td></tr>`).join('') || '<tr><td class="mute">Ainda sem campeões nesta carreira.</td></tr>'}</tbody></table></div></section></div></div>`;
 };
 V.news = () => `<section class="card"><h2>Notícias</h2><div class="list">${S.news.map(n => `<div><span class="small mute">S${n.w}/${n.s}</span> ${n.imp ? '<b>' : ''}${esc(n.t)}${n.imp ? '</b>' : ''}</div>`).join('') || '<p class="mute">Sem notícias.</p>'}</div></section>`;
-V.system = () => `<div class="grid"><section class="card"><h2>Salvar</h2><div class="row">${[1, 2, 3].map(i => { const m = saveMeta(i); return `<button data-act="save" data-slot="${i}">Slot ${i}${m ? ' · ' + esc(m.club) + ' ' + m.season : ''}</button>`; }).join('')}</div>
-  <h3 style="margin-top:14px">Carregar</h3><div class="row">${[1, 2, 3, 9].map(i => { const m = saveMeta(i); return m ? `<button data-act="load" data-slot="${i}">${i === 9 ? 'Auto' : 'Slot ' + i} · ${esc(m.club)} ${m.season}/s${m.week}</button>` : ''; }).join('') || '<span class="mute">Nenhum save.</span>'}</div>
-  <p class="small mute">O jogo salva sozinho no slot "Auto" a cada 4 semanas. Os saves ficam só neste navegador.</p></section>
-  <section class="card"><h2>Backup</h2><p class="small">Copie o texto do save para guardar ou levar para outro aparelho.</p><button data-act="export">Copiar save</button>
-  <details style="margin-top:10px"><summary>Importar</summary><textarea id="imp" rows="4" style="width:100%;margin-top:8px"></textarea><button data-act="import">Importar save</button></details></section>
+V.system = () => `<div class="grid"><section class="card"><h2>1. Salvar no navegador</h2><p class="small mute">Três espaços fixos neste aparelho. Salvar de novo no mesmo slot substitui o anterior.</p><div class="row">${[1, 2, 3].map(i => { const m = saveMeta(i); return `<button data-act="save" data-slot="${i}">Salvar no slot ${i}${m ? ' · ' + esc(m.club) + ' ' + m.season : ''}</button>`; }).join('')}</div>
+  <h3 style="margin-top:14px">Carregar</h3><div class="row">${[1, 2, 3, 9, 8].map(i => { const m = saveMeta(i); return m ? `<button data-act="load" data-slot="${i}">${i === 9 ? 'Auto' : i === 8 ? 'Auto anterior' : 'Slot ' + i} · ${esc(m.club)} ${m.season}/s${m.week}</button>` : ''; }).join('') || '<span class="mute">Nenhum save.</span>'}</div>
+  <p class="small mute">2. <b>Automático:</b> o jogo salva sozinho a cada 4 semanas e no início de cada temporada, em dois slots que se revezam ("Auto" e "Auto anterior"). Se um der problema, o outro está lá.</p></section>
+  <section class="card"><h2>3. Código de save</h2><p class="small">Um texto compactado com o jogo inteiro. Copie e guarde onde quiser (bloco de notas, e-mail, WhatsApp) ou cole em outro aparelho. O código tem verificação: se faltar um pedaço, o jogo avisa em vez de carregar errado.</p>
+   <div class="row"><button class="pri" data-act="copyCode">Gerar e copiar código</button><button data-act="dlFile">4. Baixar arquivo .pfm</button></div>
+   <textarea id="codeout" rows="3" readonly style="width:100%;margin-top:8px;font-family:monospace;font-size:11px;display:none"></textarea><p id="codeinfo" class="small mute"></p>
+   <h3 style="margin-top:12px">Importar</h3>${importBox(false)}
+   <p class="small mute">5. <b>Backup de emergência:</b> o último código gerado também fica guardado neste aparelho e aparece no botão acima.</p></section>
   ${editorCard()}
   <section class="card"><h2>Sobre</h2><p class="small">Prancheta é um jogo original. Todos os clubes, competições e jogadores são fictícios, gerados por procedimento; nomes, escudos e uniformes só lembram cores e cidades reais.</p><button class="warn" data-act="title">Voltar ao menu inicial</button></section></div>`;
 
@@ -422,7 +433,7 @@ function contractModal(msg) {
   const k = UI.contract; const p = S.players[k.pid]; const me = UC(); const d = contractDemand(p, me);
   if (k.wage == null) k.wage = Math.round(d * 0.9 / 1000) * 1000;
   openModal(`<div class="row" style="justify-content:space-between"><h2>Contrato: ${esc(p.n)}</h2><button class="sm" data-act="close">✕</button></div>
-   <div class="row"><canvas class="portrait" data-portrait="${p.id}"></canvas><p class="small">${esc(PERSONAS[p.pers][0])} · ${p.age} anos · salário atual ${money(p.wage)}/mês<br>O empresário diz que ele espera algo perto de <b>${money(Math.round(d / 1e4) * 1e4)}/mês</b>.</p></div>
+   <div class="row"><canvas class="portrait" data-portrait="${p.id}"></canvas><p class="small">${esc(PERSONAS[p.pers][0])} · ${p.age} anos · salário atual ${money(p.wage)}/mês<br>O empresário diz que ele espera algo perto de <b>${money(Math.round(d / 1e4) * 1e4)}/mês</b>.<br><span class="mute">Folha atual ${money(wageBill())}/mês · teto da diretoria ${money(wageCap())}/mês.</span></p></div>
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
    <label>Salário mensal<br><input type="number" step="1000" min="1000" value="${k.wage}" data-chg="k_wage" style="width:100%"></label>
    <label>Duração<br><select data-chg="k_years" style="width:100%">${[1, 2, 3, 4, 5].map(n => `<option value="${n}" ${k.years === n ? 'selected' : ''}>${n} ano${n > 1 ? 's' : ''}</option>`).join('')}</select></label>
@@ -515,7 +526,7 @@ function doAdvance() {
     }
     if (S.slot === 0) break;
   }
-  if (S.week % 4 === 0) saveGame(9).catch(() => { });
+  if (S.week % 4 === 0 || S.season !== startSeason) saveGame(9).catch(() => { });
   if (S.season !== startSeason) { UI.view = 'office'; toast(`Começa a temporada ${S.season}!`); }
   else toast(`Semana ${S.week}${S.user.fired ? ' · você foi demitido' : ''}`);
   if (S.user.fired) UI.view = 'office';
@@ -568,7 +579,7 @@ function renderMatch() {
    <select id="sin">${bench.map(id => { const p = S.players[id]; return `<option value="${id}">${p.pos} ${esc(p.n)} · ${ovr(p)}</option>`; }).join('')}</select>
    <button data-act="msub" ${m.subsLeft[side] && bench.length ? '' : 'disabled'}>Trocar</button></div>
    <h3 style="margin-top:12px">Estatísticas</h3><div id="mstats" class="small"></div></div></div></section>`;
-  if (M.mode === '2d') M.view = new MatchView($('#mcv'), m);
+  if (M.mode === '2d') M.view = withSceneRng(() => new MatchView($('#mcv'), m));
   M.logN = 0; updateMatchUI();
 }
 function updateMatchUI() {
@@ -599,7 +610,7 @@ function matchLoop(ts) {
     const t = clamp((ts - M.t0) / ((M.mode === '2d' ? 1000 : 330) / M.speed), 0, 1);
     const P = M.cur.path; const seg = Math.min(P.length - 2, Math.floor(t * (P.length - 1))); const lt = t * (P.length - 1) - seg;
     const a = P[seg], b = P[seg + 1] || a; const e = lt * lt * (3 - 2 * lt);
-    M.view.draw([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e], M.cur.side, ts < (M.flash || 0) ? (M.flashSide || M.cur.side) : null);
+    withSceneRng(() => M.view.draw([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e], M.cur.side, ts < (M.flash || 0) ? (M.flashSide || M.cur.side) : null));
   }
   UI.anim = requestAnimationFrame(matchLoop);
 }
@@ -641,8 +652,15 @@ const ACT = {
   start: () => { const nm = ($('#mgr').value || 'Professor').trim().slice(0, 24); newGame(UI.setup.seed, UI.setup.club, nm); if (UI.setup.zero) { S.user.rep = 8; S.user.zero = true; mail('Primeira chance', `Ninguém conhecia ${nm}, mas o ${UC().name} apostou em você. Faça um bom trabalho: os clubes maiores vão começar a ligar.`, 'info'); } UI.view = 'office'; renderGame(); toast('Boa sorte, ' + nm + '!'); },
   load: async d => { try { const ok = await loadGame(+d.slot); if (!ok) return toast('Save vazio.'); UI.view = 'office'; UI.match = null; renderGame(); toast('Jogo carregado.'); } catch (e) { toast('Não foi possível carregar: ' + e.message); } },
   save: async d => { try { await saveGame(+(d.slot || 1)); toast('Jogo salvo no slot ' + (d.slot || 1) + '.'); if (UI.view === 'system') renderView(); } catch (e) { toast('Não foi possível salvar neste navegador.'); } },
-  export: async () => { try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Save copiado.'); } catch (e) { toast('O navegador bloqueou a cópia.'); } },
-  import: () => { try { restoreState(JSON.parse($('#imp').value)); UI.view = 'office'; renderGame(); toast('Save importado.'); } catch (e) { toast('Texto de save inválido.'); } },
+  copyCode: async () => {
+    toast('Gerando código...'); let code; try { code = await exportCode(); } catch (e) { return toast('Não foi possível gerar o código: ' + e.message); }
+    const ta = $('#codeout'); if (ta) { ta.style.display = ''; ta.value = code; ta.select(); }
+    const info = $('#codeinfo'); if (info) info.textContent = `Código com ${(code.length / 1024 / 1024).toFixed(2)} MB de texto. Guarde o texto inteiro.`;
+    try { await navigator.clipboard.writeText(code); toast('Código copiado! Cole onde quiser guardar.'); } catch (e) { try { document.execCommand('copy'); toast('Código copiado!'); } catch (e2) { toast('Copie o texto do quadro manualmente.'); } }
+  },
+  dlFile: async () => { try { const code = await exportCode(); const nm = downloadSaveFile(code); toast('Arquivo baixado: ' + nm); } catch (e) { toast('Não foi possível gerar o arquivo: ' + e.message); } },
+  import: async () => { try { await importCode($('#imp').value); afterImport('Save importado!'); } catch (e) { toast(e.message || 'Código de save inválido.'); } },
+  loadBackup: async () => { try { await importCode(localStorage.getItem('prancheta-backup-code')); afterImport('Backup de emergência carregado.'); } catch (e) { toast('Backup inválido: ' + e.message); } },
   advance: () => doAdvance(),
   jobsearch: () => { S.user.searchS = S.season; S.user.searchW = S.week; const n0 = S.inbox.filter(m => m.kind === 'job' && !m.done).length; jobOffers(false, true); const n = S.inbox.filter(m => m.kind === 'job' && !m.done).length - n0; toast(n ? `Seu empresário conseguiu ${n} proposta(s). Veja a caixa de entrada.` : 'Nenhum clube respondeu agora. Tente daqui a algumas semanas.'); renderGame(); },
   resign: () => openModal(`<h2>Pedir demissão?</h2><p>Você deixa o ${esc(UC().name)} agora e fica sem clube até aceitar uma proposta. Sua reputação cai um pouco.</p><div class="row"><button class="warn" data-act="resignOk">Sim, pedir demissão</button><button data-act="close">Cancelar</button></div>`),
@@ -668,7 +686,7 @@ const ACT = {
   autoXI: () => { const c = UC(); const L = autoLineup(c); c.lineup = { form: c.form, slots: L.slots.map(s => ({ pid: s.pid })), subs: L.subs }; renderView(); toast('Time escalado pelo auxiliar.'); },
   build: d => { const err = startBuild(d.k); if (err) return toast(err); toast('Obra iniciada!'); renderTop(); renderView(); },
   promote: d => { const p = S.players[d.id]; p.youth = false; p.wage = Math.max(p.wage, fairWage(p, wealthOf(UC())) * 0.6 | 0); p.mor = 85; closeModal(); toast(`${p.n} subiu para o profissional!`); renderView(); },
-  release: d => { const p = S.players[d.id]; const cost = p.youth ? 0 : Math.round(p.wage * Math.max(1, yearsLeft(p)) * 12 * 0.5); if (UI.confirm !== p.id) { UI.confirm = p.id; const el = $('#pmsg'); if (el) el.innerHTML = `<b class="bad">Clique de novo para confirmar.</b> Custo da rescisão: ${money(cost)}.`; else toast(`Clique de novo para dispensar (custo ${money(cost)}).`); return; } UI.confirm = null; addMoney(-cost, 'Rescisões'); moveTo(p, 0); p.until = S.season; closeModal(); toast(`${p.n} foi dispensado.`); renderView(); renderTop(); },
+  release: d => { const p = S.players[d.id]; if (!p.youth && UC().squad.filter(id => !S.players[id].youth).length <= 16) return toast('Elenco curto: são precisos pelo menos 16 profissionais.'); const cost = p.youth ? 0 : Math.round(p.wage * Math.max(1, yearsLeft(p)) * 12 * 0.5); if (UI.confirm !== p.id) { UI.confirm = p.id; const el = $('#pmsg'); if (el) el.innerHTML = `<b class="bad">Clique de novo para confirmar.</b> Custo da rescisão: ${money(cost)}.`; else toast(`Clique de novo para dispensar (custo ${money(cost)}).`); return; } UI.confirm = null; addMoney(-cost, 'Rescisões'); moveTo(p, 0); p.until = S.season; closeModal(); toast(`${p.n} foi dispensado.`); renderView(); renderTop(); },
   list: d => { const p = S.players[d.id]; p.listed = +d.l; toast(d.l === '1' ? 'Jogador à venda: propostas chegam na janela.' : 'Jogador disponível para empréstimo.'); playerModal(p.id); },
   unlist: d => { S.players[d.id].listed = 0; playerModal(+d.id); },
   watch: d => { S.watch = S.watch || []; const i = S.watch.indexOf(+d.id); if (i >= 0) S.watch.splice(i, 1); else S.watch.push(+d.id); playerModal(+d.id); },
@@ -687,6 +705,7 @@ const ACT = {
   offerIn: d => {
     const m = S.inbox.find(x => x.id === +d.m); const D = m.data; const p = S.players[D.pid];
     if (!p || p.clubId !== S.user.clubId) { m.done = true; closeModal(); return toast('O jogador não está mais no clube.'); }
+    if ((d.r === 'yes' || d.r === 'c15' || d.r === 'c30') && !p.youth && UC().squad.filter(id => !S.players[id].youth).length <= 16) { closeModal(); return toast('Elenco curto: contrate antes de vender (mínimo 16 profissionais).'); }
     if (d.r === 'yes') { if (!D.loan && !inWindow()) { m.done = true; closeModal(); return toast('A janela fechou.'); } completeSale(p.id, D.buyer, D.fee, D.loan); m.done = true; closeModal(); toast(D.loan ? 'Empréstimo fechado.' : `Vendido por ${money(D.fee)}!`); renderGame(); return; }
     if (d.r === 'no') { m.done = true; closeModal(); toast('Proposta recusada.'); renderView(); return; }
     const want = Math.round(D.fee * (d.r === 'c15' ? 1.15 : 1.3) / 1e4) * 1e4;
@@ -705,6 +724,7 @@ const ACT = {
     const k = UI.contract; const p = S.players[k.pid]; const me = UC();
     if ((k.bonus || 0) > me.money) return contractModal('<span class="bad">Caixa insuficiente para as luvas.</span>');
     if (k.deal.kind !== 'renew') { const acc = playerAcceptsMove(p, me); if (!acc.ok && k.deal.kind !== 'clause') return contractModal(`<span class="bad">${esc(acc.why)}</span>`); }
+    { const extra = k.wage - (k.deal.kind === 'renew' ? p.wage : 0); const wr = wageRoom(extra); if (!wr.ok) return contractModal(`<span class="bad">A diretoria vetou: a folha iria para ${money(wr.bill + extra)}/mês e o teto aprovado é ${money(wr.cap)}/mês (85% da receita recorrente). Venda alguém ou ofereça menos.</span>`); }
     const r = evaluateContract(p, me, k);
     if (r.st !== 'accept') return contractModal(`<span class="${r.st === 'counter' ? '' : 'bad'}">${esc(r.msg)}</span>`);
     if (k.deal.kind === 'renew') { p.wage = k.wage; p.until = S.season + k.years; if (k.bonus) addMoney(-k.bonus, 'Luvas'); p.happy = clamp(p.happy + 12, 0, 100); if (p.prom && p.prom.type === 'raise') p.prom = null; delete S.neg['c' + p.id]; }
@@ -721,7 +741,9 @@ const ACT = {
   msub: () => { const M = UI.match; if (M.m.sub(M.side, +$('#sout').value, +$('#sin').value)) renderMatch(); },
   htTalk: d => { const M = UI.match, m = M.m; const diff = m.score[M.side] - m.score[M.side === 'h' ? 'a' : 'h']; const opp = M.side === 'h' ? m.a : m.h; const eff = teamTalkEffect(d.k, clubStrength(UC()), clubStrength(opp), diff); m.boost[M.side] += eff.b * 0.7; m.recalc(); m.log('talk', M.side, 'Intervalo: ' + eff.msg); closeModal(); M.running = true; M.cur = null; renderMatch(); UI.anim = requestAnimationFrame(matchLoop); }
 };
+function afterImport(msg) { UI.view = 'office'; UI.match = null; renderGame(); toast(msg); }
 const CHG = {
+  impfile: async el => { const f = el.files && el.files[0]; if (!f) return; try { await importCode(await f.text()); afterImport('Save carregado do arquivo!'); } catch (e) { toast(e.message || 'Arquivo inválido.'); } el.value = ''; },
   setCountry: el => { UI.setup.name = $('#mgr').value; UI.setup.country = el.value; UI.setup.tier = 0; UI.setup.club = null; renderSetup(); },
   setTier: el => { UI.setup.name = $('#mgr').value; UI.setup.tier = +el.value; UI.setup.club = null; renderSetup(); },
   sqf: el => { UI.sqf = el.value; renderView(); },

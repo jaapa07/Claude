@@ -79,7 +79,9 @@ function seasonStartUser() {
   youthIntake();
 }
 function youthIntake() {
-  const c = UC(); const n = 2 + Math.floor(fac('aloj') / 2) + (fac('base') >= 4 ? 1 : 0);
+  const c = UC(); if (c.intakeS === S.season || S.week > 3) return; c.intakeS = S.season; // uma geração por temporada
+  const n = Math.min(2 + Math.floor(fac('aloj') / 2) + (fac('base') >= 4 ? 1 : 0), Math.max(0, 40 - c.squad.length));
+  if (!n) return;
   const got = [];
   for (let i = 0; i < n; i++) {
     const pos = pick(['GOL', 'ZAG', 'ZAG', 'LAT', 'VOL', 'MEI', 'MEI', 'PON', 'ATA', 'ATA']);
@@ -107,7 +109,7 @@ function trainingTick() {
     const gap = p.pot - o; const gapF = gap > 0 ? clamp(gap / 10, 0.15, 1.6) : 0.04;
     const prof = p.pers === 0 ? 1.15 : p.pers === 5 ? 0.8 : 1;
     const youthF = p.youth ? (1 + 0.06 * fac('aloj') + 0.04 * fac('base')) : 1;
-    const g0 = 0.026 * ageF * gapF * intF * prof * youthF * (1 + 0.1 * fac('campo')) * (0.85 + 0.3 * (p.mor / 100));
+    const g0 = 0.0145 * ageF * gapF * intF * prof * youthF * (1 + 0.1 * fac('campo')) * (0.85 + 0.3 * (p.mor / 100));
     for (const k of ATTRS) {
       if (k === 'ref' && p.pos !== 'GOL') continue;
       let typeF = 1;
@@ -227,6 +229,7 @@ function buildInfo(k) {
 
 // ---------- semana ----------
 function weeklyTick() {
+  if (S.user.rep < repFloor()) S.user.rep = repFloor();
   const c = UC();
   // recuperação e lesões (todos)
   for (const p of Object.values(S.players)) {
@@ -272,7 +275,7 @@ function eventsTick() {
     let kind;
     if (p.happy < 40 && valueOf(p) > 1e6) kind = 'leave';
     else if ((p.benchRun || 0) >= 3 && ovr(p) >= lv - 4) kind = 'minutes';
-    else if (p.wage < fairWage(p, wealthOf(c)) * 0.8 || p.pers === 2) kind = 'raise';
+    else if (p.raiseS !== S.season && (p.wage < fairWage(p, wealthOf(c)) * 0.8 || (p.pers === 2 && p.wage < fairWage(p, wealthOf(c)) * 1.3))) { kind = 'raise'; p.raiseS = S.season; } // no máximo um pedido por temporada
     else if (chance(0.25)) kind = 'personal';
     if (kind) { const T = { leave: 'quer conversar sobre o futuro', minutes: 'pede mais minutos', raise: 'pede aumento', personal: 'tem um problema pessoal' }[kind]; mail(`${p.n} ${T}`, 'O jogador está esperando você na sala do técnico.', 'talk', { pid: p.id, topic: kind }); }
   }
@@ -342,7 +345,7 @@ function talkPick(p, key) {
       p.happy = clamp(p.happy - 5, 0, 100); return done('"Respeito, mas minha decisão está tomada." Ele continua querendo sair.');
     }
     case 'block': p.happy = clamp(p.happy - 22, 0, 100); p.mor = clamp(p.mor - 12, 0, 100); return done('"Então vou cumprir contrato e só." O clima ficou pesado.');
-    case 'r20': { const old = p.wage; p.wage = Math.round(p.wage * 1.2 / 1000) * 1000; p.happy = clamp(p.happy + 18, 0, 100); return done(`Aumento concedido: ${money(old)} → ${money(p.wage)}/mês. Ele saiu sorrindo.`); }
+    case 'r20': { const old = p.wage; p.wage = Math.round(Math.min(p.wage * 1.2, Math.max(p.wage, fairWage(p, wealthOf(UC())) * 1.6)) / 1000) * 1000; p.happy = clamp(p.happy + 18, 0, 100); return done(`Aumento concedido: ${money(old)} → ${money(p.wage)}/mês. Ele saiu sorrindo.`); }
     case 'r10': { const ok = P !== 'Mercenário' || chance(0.4); if (ok) { p.wage = Math.round(p.wage * 1.1 / 1000) * 1000; p.happy = clamp(p.happy + 7, 0, 100); return done(`Ele aceitou os 10%. Novo salário: ${money(p.wage)}/mês.`); } p.happy = clamp(p.happy - 10, 0, 100); return done('"10%? Isso é piada." Ele recusou.'); }
     case 'rlater': p.prom = p.prom || { type: 'raise', until: SEASON_WEEKS, wage: p.wage }; p.happy = clamp(p.happy - 2, 0, 100); return done('"Vou cobrar, professor." Promessa anotada para o fim da temporada.');
     case 'rno': p.happy = clamp(p.happy - 15, 0, 100); if (P === 'Mercenário') { p.listed = 1; return done('"Então quero sair." Ele pediu para ser negociado.'); } return done('Ele ficou chateado com a resposta.');
@@ -367,9 +370,12 @@ function teamTalkEffect(key, myStr, oppStr, halftimeDiff) {
 }
 
 // ---------- diretoria / demissão / propostas de emprego ----------
+// Um técnico com títulos nunca volta à estaca zero
+function repFloor() { const t = S.champions.filter(x => x.user).length; return Math.min(45, Math.round(t * 2.5)); }
 function fireUser(resigned) {
   if (S.user.fired) return;
-  S.user.fired = true; S.user.rep = clamp(S.user.rep - 8, 0, 100);
+  S.user.fired = true; S.user.rep = Math.max(repFloor(), clamp(S.user.rep - 8, 0, 100));
+  { const c = UC(); while (c.squad.filter(id => !S.players[id].youth).length < 18) regenFor(c); }
   if (resigned) mail('Você pediu demissão', `Você deixou o ${UC().name}. Escolha uma das propostas de emprego que chegarem.`, 'info');
   else mail('Você foi demitido', `A diretoria do ${UC().name} decidiu encerrar o seu trabalho. Escolha uma das propostas de emprego que chegarem.`, 'info');
   jobOffers(true);
@@ -390,10 +396,13 @@ function takeJob(clubId) {
   const old = UC(); const c = S.clubs[clubId];
   // transfere a estrutura de gestão para o novo clube
   old.ai = true; delete old.lineup;
+  while (old.squad.filter(id => !S.players[id].youth).length < 18) regenFor(old); // o clube deixado não fica sem time
   c.ai = false; S.user.clubId = clubId; S.user.fired = false;
   const L0 = c.rep < 30 ? 1 : c.rep < 50 ? 2 : c.rep < 70 ? 3 : 4;
   if (!c.fac) { c.fac = {}; for (const k of FAC_KEYS) c.fac[k] = clamp(L0 - ri(0, 2), 0, 5); c.fac.campo = Math.max(1, c.fac.campo); c.stadLvl = 1; c.boxes = 0; c.builds = []; c.price = Math.round((10 + c.rep * 0.4) * (0.6 + 0.4 * wealthOf(c))); c.press = 1; c.mood = 60; }
   for (const id of c.squad) { const p = S.players[id]; p.clause = p.clause || Math.round(valueOf(p) * 3); }
+  // parcelas, empréstimo e histórico bancário ficam com o clube antigo
+  S.payables = []; S.loan = null; S.credit = 60; S.bankBan = null;
   S.board = null; S.inbox.forEach(m => { if (m.kind === 'job') m.done = true; });
   S.curFix = null;
   seasonStartUser();

@@ -1,6 +1,9 @@
 // ===== Utilidades: RNG determinístico, formatação, helpers =====
 'use strict';
 let RNG_STATE = 123456789;
+// Cenas e animações usam uma sequência própria: olhar uma tela nunca muda o resultado do jogo
+let SCENE_RNG = 987654321;
+function withSceneRng(fn) { const g = RNG_STATE; RNG_STATE = SCENE_RNG; try { return fn(); } finally { SCENE_RNG = RNG_STATE; RNG_STATE = g; } }
 function seedRng(s) { RNG_STATE = (s >>> 0) || 1; }
 function rnd() { // mulberry32
   RNG_STATE = (RNG_STATE + 0x6D2B79F5) >>> 0;
