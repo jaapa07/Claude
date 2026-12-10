@@ -1,0 +1,115 @@
+[
+ {
+  "id": "REF",
+  "text": "Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "sub": "",
+  "voz": "design:male, middle-aged, low pitch",
+  "speed": 0.95,
+  "seed": 23
+ },
+ {
+  "id": "L1",
+  "text": "Quando a represa encheu, a cidade afundou inteira.",
+  "sub": "Quando a represa encheu, a cidade afundou inteira.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L2",
+  "text": "Mas o sino continua tocando.",
+  "sub": "Mas o sino continua tocando.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L3",
+  "text": "Santa Rita ficou lá embaixo em mil novecentos e setenta e nove. Casa, praça, igreja.",
+  "sub": "Santa Rita ficou lá embaixo em 1979. Casa, praça, igreja.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L4",
+  "text": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água.",
+  "sub": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L5",
+  "text": "Eu tinha dez anos. A Nina tinha nove, e nenhum medo.",
+  "sub": "Eu tinha 10 anos. A Nina tinha 9, e nenhum medo.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L6",
+  "text": "Naquele ano não choveu. A represa baixou, e a torre apareceu.",
+  "sub": "Naquele ano não choveu. A represa baixou, e a torre apareceu.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L7",
+  "text": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna.",
+  "sub": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L8",
+  "text": "O sino tocou. Bem na nossa frente.",
+  "sub": "O sino tocou. Bem na nossa frente.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L9",
+  "text": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão.",
+  "sub": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L10",
+  "text": "Toda noite de festa, ele remava até a torre e tocava o sino.",
+  "sub": "Toda noite de festa, ele remava até a torre e tocava o sino.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L11",
+  "text": "Pra cidade não esquecer o próprio aniversário, ele disse.",
+  "sub": "\"Pra cidade não esquecer o próprio aniversário\", ele disse.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L12",
+  "text": "No ano seguinte, a gente não foi sozinho.",
+  "sub": "No ano seguinte, a gente não foi sozinho.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L13",
+  "text": "A cidade nova inteira remou até a torre, cada um com a sua lanterna.",
+  "sub": "A cidade nova inteira remou até a torre, cada um com a sua lanterna.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L14",
+  "text": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo.",
+  "sub": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ },
+ {
+  "id": "L15",
+  "text": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino.",
+  "sub": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino.",
+  "voz": "clone:voices/REF.wav|Eu nasci numa cidade que não existe mais. Ela está no fundo da represa, com a igreja, a praça e a minha casa.",
+  "speed": 0.95
+ }
+]

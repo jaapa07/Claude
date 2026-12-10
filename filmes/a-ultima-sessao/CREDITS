@@ -1,0 +1,6 @@
+A Última Sessão — série Contos de Papel e Luz
+Roteiro, direção, animação e trilha: feitos em código com a biblioteca Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar).
+Narração: OmniVoice (k2-fsa/OmniVoice), motor padrão do VoiceStudio (github.com/debpalash/VoiceStudio), clonando a narradora de "A Lanterna de São João" (voz Kokoro pf_dora). Pesos OmniVoice: CC-BY-NC — uso não comercial.
+Checagem da fala: faster-whisper (modelo Whisper medium).
+Instrumentos amostrados: VS Chamber Orchestra Community Edition, Versilian Community Sample Library (CC0), Salamander Grand Piano (CC BY 3.0, Alexander Holm), FreePats (CC0).
+Fonte: Cormorant Garamond (SIL Open Font License, em fonts/).

@@ -1,0 +1,271 @@
+{
+ "DUR": 90.0,
+ "L": {
+  "L1": {
+   "at": 0.3,
+   "dur": 4.3,
+   "end": 4.6,
+   "text": "Às 9 da noite, a cidade inteira apagou as luzes. De propósito."
+  },
+  "L2": {
+   "at": 5.0,
+   "dur": 1.63,
+   "end": 6.63,
+   "text": "Quem pediu fui eu."
+  },
+  "L3": {
+   "at": 7.2,
+   "dur": 4.63,
+   "end": 11.83,
+   "text": "Três dias antes, no hospital da cidade, a Bia me fez uma pergunta."
+  },
+  "L4": {
+   "at": 12.2,
+   "dur": 2.97,
+   "end": 15.17,
+   "text": "— Tia Marta, como é uma estrela de verdade?"
+  },
+  "L5": {
+   "at": 15.6,
+   "dur": 4.97,
+   "end": 20.57,
+   "text": "9 anos, e ela nunca tinha visto uma. As luzes da cidade não deixam."
+  },
+  "L6": {
+   "at": 24.8,
+   "dur": 4.97,
+   "end": 29.77,
+   "text": "Então eu liguei para a rádio. O Seu Dito leu o pedido no ar."
+  },
+  "L7": {
+   "at": 30.0,
+   "dur": 3.3,
+   "end": 33.3,
+   "text": "\"Sábado, às 9, apaguem tudo. 10 minutos. Pela Bia.\""
+  },
+  "L8": {
+   "at": 39.8,
+   "dur": 4.63,
+   "end": 44.43,
+   "text": "A padaria topou. O padre topou. O prefeito pensou muito, e topou também."
+  },
+  "L9": {
+   "at": 47.6,
+   "dur": 2.63,
+   "end": 50.23,
+   "text": "Até o posto prometeu desligar o letreiro."
+  },
+  "L10": {
+   "at": 55.0,
+   "dur": 3.3,
+   "end": 58.3,
+   "text": "No sábado, às 9 em ponto, a cidade apagou."
+  },
+  "L11": {
+   "at": 63.2,
+   "dur": 3.63,
+   "end": 66.83,
+   "text": "E o céu, que estava ali o tempo todo, apareceu."
+  },
+  "L12": {
+   "at": 68.4,
+   "dur": 3.97,
+   "end": 72.37,
+   "text": "A Bia não disse nada. Ficou 10 minutos de boca aberta."
+  },
+  "L13": {
+   "at": 76.2,
+   "dur": 4.3,
+   "end": 80.5,
+   "text": "Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela."
+  },
+  "L14": {
+   "at": 81.8,
+   "dur": 5.97,
+   "end": 87.77,
+   "text": "Desde então, todo ano, a cidade apaga 10 minutos.|Quase ninguém lembra por quê. As estrelas lembram."
+  }
+ },
+ "cues": [
+  {
+   "id": "L1",
+   "t0": 0.18,
+   "t1": 4.84,
+   "text": "Às 9 da noite, a cidade inteira apagou as luzes. De propósito."
+  },
+  {
+   "id": "L2",
+   "t0": 4.88,
+   "t1": 7.04,
+   "text": "Quem pediu fui eu."
+  },
+  {
+   "id": "L3",
+   "t0": 7.08,
+   "t1": 12.04,
+   "text": "Três dias antes, no hospital da cidade, a Bia me fez uma pergunta."
+  },
+  {
+   "id": "L4",
+   "t0": 12.08,
+   "t1": 15.44,
+   "text": "— Tia Marta, como é uma estrela de verdade?"
+  },
+  {
+   "id": "L5",
+   "t0": 15.48,
+   "t1": 21.07,
+   "text": "9 anos, e ela nunca tinha visto uma. As luzes da cidade não deixam."
+  },
+  {
+   "id": "L6",
+   "t0": 24.68,
+   "t1": 29.84,
+   "text": "Então eu liguei para a rádio. O Seu Dito leu o pedido no ar."
+  },
+  {
+   "id": "L7",
+   "t0": 29.88,
+   "t1": 33.8,
+   "text": "\"Sábado, às 9, apaguem tudo. 10 minutos. Pela Bia.\""
+  },
+  {
+   "id": "L8",
+   "t0": 39.68,
+   "t1": 44.93,
+   "text": "A padaria topou. O padre topou. O prefeito pensou muito, e topou também."
+  },
+  {
+   "id": "L9",
+   "t0": 47.48,
+   "t1": 50.73,
+   "text": "Até o posto prometeu desligar o letreiro."
+  },
+  {
+   "id": "L10",
+   "t0": 54.88,
+   "t1": 58.8,
+   "text": "No sábado, às 9 em ponto, a cidade apagou."
+  },
+  {
+   "id": "L11",
+   "t0": 63.08,
+   "t1": 67.33,
+   "text": "E o céu, que estava ali o tempo todo, apareceu."
+  },
+  {
+   "id": "L12",
+   "t0": 68.28,
+   "t1": 72.87,
+   "text": "A Bia não disse nada. Ficou 10 minutos de boca aberta."
+  },
+  {
+   "id": "L13",
+   "t0": 76.08,
+   "t1": 81.0,
+   "text": "Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela."
+  },
+  {
+   "id": "L14a",
+   "t0": 81.68,
+   "t1": 84.705,
+   "text": "Desde então, todo ano, a cidade apaga 10 minutos."
+  },
+  {
+   "id": "L14b",
+   "t0": 84.755,
+   "t1": 88.27,
+   "text": "Quase ninguém lembra por quê. As estrelas lembram."
+  }
+ ],
+ "HIT": {
+  "out": [
+   2.0,
+   2.45,
+   2.9,
+   3.35,
+   3.8,
+   4.25
+  ],
+  "ask": 12.299999999999999,
+  "look": 17.0,
+  "onair": 25.2,
+  "rings": [
+   29.8,
+   31.1,
+   32.4,
+   33.7
+  ],
+  "yes": {
+   "padaria": 40.3,
+   "igreja": 41.699999999999996,
+   "prefeitura": 43.83,
+   "posto": 48.2,
+   "casa1": 51.2,
+   "casa2": 52.2
+  },
+  "postoTest": [
+   50.33,
+   50.779999999999994
+  ],
+  "out4": [
+   57.949999999999996,
+   58.65
+  ],
+  "stars": [
+   60.5,
+   64.8
+  ],
+  "milky": [
+   64.4,
+   70.4
+  ],
+  "on": [
+   75.6,
+   76.0,
+   76.4,
+   76.8,
+   77.2,
+   77.6
+  ],
+  "flash": [
+   78.2,
+   87.0
+  ],
+  "reply": 83.8,
+  "lampOff": 59.15,
+  "stand": 60.9
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0.0,
+   null
+  ],
+  [
+   "S1",
+   6.5,
+   "dissolve"
+  ],
+  [
+   "S2",
+   24.0,
+   "dissolve"
+  ],
+  [
+   "S3",
+   39.0,
+   "dissolve"
+  ],
+  [
+   "S4",
+   54.0,
+   "dissolve"
+  ],
+  [
+   "S5",
+   75.0,
+   "dissolve"
+  ]
+ ]
+}

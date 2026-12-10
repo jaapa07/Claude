@@ -60,7 +60,8 @@
 "text": "É a minha filha, ele disse. Ela mora lá. Me dá boa noite com uma lanterna.",
 "sub": "— É a minha filha, ele disse. Ela mora lá. Me dá boa-noite com uma lanterna.",
 "voz": "design:male, elderly, low pitch",
-"speed": 0.92
+"speed": 0.92,
+"seed": 29
 },
 {
 "id": "L10",

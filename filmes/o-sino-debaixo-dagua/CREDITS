@@ -1,0 +1,6 @@
+O Sino Debaixo d'Água — série Contos de Papel e Luz
+
+Narração: OmniVoice (k2-fsa/OmniVoice), motor padrão do VoiceStudio (github.com/debpalash/VoiceStudio), voz desenhada ("male, middle-aged, low pitch") e clonada dela para todas as falas; checagem por faster-whisper (medium). Pesos do OmniVoice: CC-BY-NC (uso não comercial).
+Imagem: motor Paper-cut Lightbox da biblioteca Lemo-Opuscar (three.js), código próprio do filme em src/.
+Música: samples VS Chamber Orchestra Community Edition e VCSL (Versilian Studios, CC0), FreePats (CC0); harpa, violão e caixinha de música por síntese (core/audio/pluck.py). Sino, água e ambiente sintetizados em mix.py.
+Fonte: Cormorant Garamond (SIL Open Font License, fonts/OFL-CormorantGaramond.txt).

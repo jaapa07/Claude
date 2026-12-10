@@ -1,0 +1,6 @@
+O Homem que Roubou a Lua — série Contos de Papel e Luz
+Roteiro, cenários de papel, animação, trilha e mixagem: gerados por código (motor Paper-cut Lightbox da biblioteca Lemo-Opuscar).
+Narração: OmniVoice (k2-fsa/OmniVoice), via VoiceStudio (github.com/debpalash/VoiceStudio), voz desenhada "male, young adult, moderate pitch". Pesos do OmniVoice: CC-BY-NC (uso não comercial).
+Checagem da fala: faster-whisper (medium).
+Samples: VS Chamber Orchestra Community Edition e VCSL (Versilian Studios, CC0), FreePats (CC0), Salamander Grand Piano.
+Fonte: Cormorant Garamond (SIL Open Font License).

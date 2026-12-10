@@ -54,6 +54,9 @@ export function person(S, kind, z, col = '#101830') {
       if (kind === 'carteiro') { x.beginPath(); x.roundRect(-H * .22, H * .36, H * .16, H * .2, H * .02); x.fill(); x.lineWidth = H * .018; x.strokeStyle = PAPER; x.beginPath(); x.moveTo(-H * .14, H * .56); x.lineTo(H * .08, SH); x.stroke(); }
       x.fillRect(-hr * 1.1, hy + hr * .45, hr * 2.2, hr * .6); x.fillRect(-hr * .2, hy + hr * .35, hr * 1.9, hr * .25);   // flat cap
       x.beginPath(); x.moveTo(-H * .12, SH); x.lineTo(H * .12, SH); x.lineTo(H * .14, HIP); x.lineTo(-H * .13, HIP); x.closePath(); x.fill();
+    } else if (kind === 'neto') {
+      x.beginPath(); x.arc(0, hy + hr * .25, hr * 1.12, Math.PI * .85, TAU * 1.05); x.fill(); x.fillRect(-hr * 1.1, hy + hr * .1, hr * .5, hr * .6);   // tousled hair
+      x.beginPath(); x.moveTo(-H * .1, SH); x.lineTo(H * .1, SH); x.lineTo(H * .12, HIP + H * .02); x.lineTo(-H * .12, HIP + H * .02); x.closePath(); x.fill();   // t-shirt
     } else {
       x.beginPath(); x.arc(0, hy + hr * .3, hr * 1.1, Math.PI * .9, TAU * 1.02); x.fill();       // hair
       x.beginPath(); x.moveTo(-H * .1, SH); x.lineTo(H * .1, SH); x.lineTo(H * .16, H * .28); x.lineTo(-H * .16, H * .28); x.closePath(); x.fill();   // apron dress

@@ -1,0 +1,257 @@
+{
+ "DUR": 90.0,
+ "L": {
+  "L1": {
+   "at": 0.3,
+   "dur": 3.33,
+   "end": 3.63,
+   "text": "Quando a represa encheu, a cidade afundou inteira."
+  },
+  "L2": {
+   "at": 3.5,
+   "dur": 1.87,
+   "end": 5.37,
+   "text": "Mas o sino continua tocando."
+  },
+  "L3": {
+   "at": 6.0,
+   "dur": 5.6,
+   "end": 11.6,
+   "text": "Santa Rita ficou lá embaixo em 1979. Casa, praça, igreja."
+  },
+  "L4": {
+   "at": 12.4,
+   "dur": 4.67,
+   "end": 17.07,
+   "text": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água."
+  },
+  "L5": {
+   "at": 20.0,
+   "dur": 3.47,
+   "end": 23.47,
+   "text": "Eu tinha 10 anos. A Nina tinha 9, e nenhum medo."
+  },
+  "L6": {
+   "at": 24.4,
+   "dur": 4.07,
+   "end": 28.47,
+   "text": "Naquele ano não choveu. A represa baixou, e a torre apareceu."
+  },
+  "L7": {
+   "at": 34.4,
+   "dur": 5.07,
+   "end": 39.47,
+   "text": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna."
+  },
+  "L8": {
+   "at": 42.6,
+   "dur": 2.27,
+   "end": 44.87,
+   "text": "O sino tocou. Bem na nossa frente."
+  },
+  "L9": {
+   "at": 50.4,
+   "dur": 3.87,
+   "end": 54.27,
+   "text": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão."
+  },
+  "L10": {
+   "at": 55.2,
+   "dur": 4.0,
+   "end": 59.2,
+   "text": "Toda noite de festa, ele remava até a torre e tocava o sino."
+  },
+  "L11": {
+   "at": 60.6,
+   "dur": 3.8,
+   "end": 64.4,
+   "text": "\"Pra cidade não esquecer o próprio aniversário\", ele disse."
+  },
+  "L12": {
+   "at": 66.4,
+   "dur": 2.73,
+   "end": 69.13,
+   "text": "No ano seguinte, a gente não foi sozinho."
+  },
+  "L13": {
+   "at": 70.0,
+   "dur": 4.53,
+   "end": 74.53,
+   "text": "A cidade nova inteira remou até a torre, cada um com a sua lanterna."
+  },
+  "L14": {
+   "at": 77.4,
+   "dur": 4.27,
+   "end": 81.67,
+   "text": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo."
+  },
+  "L15": {
+   "at": 83.6,
+   "dur": 4.13,
+   "end": 87.73,
+   "text": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino."
+  }
+ },
+ "cues": [
+  {
+   "id": "L1",
+   "t0": 0.15,
+   "t1": 3.34,
+   "text": "Quando a represa encheu, a cidade afundou inteira."
+  },
+  {
+   "id": "L2",
+   "t0": 3.35,
+   "t1": 5.84,
+   "text": "Mas o sino continua tocando."
+  },
+  {
+   "id": "L3",
+   "t0": 5.85,
+   "t1": 12.1,
+   "text": "Santa Rita ficou lá embaixo em 1979. Casa, praça, igreja."
+  },
+  {
+   "id": "L4",
+   "t0": 12.25,
+   "t1": 17.57,
+   "text": "Os pescadores juravam: em certas noites, o sino tocava debaixo d'água."
+  },
+  {
+   "id": "L5",
+   "t0": 19.85,
+   "t1": 23.97,
+   "text": "Eu tinha 10 anos. A Nina tinha 9, e nenhum medo."
+  },
+  {
+   "id": "L6",
+   "t0": 24.25,
+   "t1": 28.97,
+   "text": "Naquele ano não choveu. A represa baixou, e a torre apareceu."
+  },
+  {
+   "id": "L7",
+   "t0": 34.25,
+   "t1": 39.97,
+   "text": "Na noite da festa da padroeira, a gente remou no nevoeiro, com uma lanterna."
+  },
+  {
+   "id": "L8",
+   "t0": 42.45,
+   "t1": 45.37,
+   "text": "O sino tocou. Bem na nossa frente."
+  },
+  {
+   "id": "L9",
+   "t0": 50.25,
+   "t1": 54.77,
+   "text": "Lá em cima tinha um velho. Seu Abílio, o antigo sacristão."
+  },
+  {
+   "id": "L10",
+   "t0": 55.05,
+   "t1": 59.7,
+   "text": "Toda noite de festa, ele remava até a torre e tocava o sino."
+  },
+  {
+   "id": "L11",
+   "t0": 60.45,
+   "t1": 64.9,
+   "text": "\"Pra cidade não esquecer o próprio aniversário\", ele disse."
+  },
+  {
+   "id": "L12",
+   "t0": 66.25,
+   "t1": 69.63,
+   "text": "No ano seguinte, a gente não foi sozinho."
+  },
+  {
+   "id": "L13",
+   "t0": 69.85,
+   "t1": 75.03,
+   "text": "A cidade nova inteira remou até a torre, cada um com a sua lanterna."
+  },
+  {
+   "id": "L14",
+   "t0": 77.25,
+   "t1": 82.17,
+   "text": "E quando o sino tocou, Santa Rita acendeu as janelas lá embaixo."
+  },
+  {
+   "id": "L15",
+   "t0": 83.45,
+   "t1": 88.23,
+   "text": "Cidade nenhuma afunda de vez. Não enquanto alguém toca o sino."
+  }
+ ],
+ "HIT": {
+  "dong": [
+   2.95,
+   10.9
+  ],
+  "dong1": 16.6,
+  "drop": [
+   25.2,
+   31.0
+  ],
+  "row": [
+   34.0,
+   50.0
+  ],
+  "dong2": 41.6,
+  "wave": 51.8,
+  "dong3": [
+   58.4,
+   60.0
+  ],
+  "arrive": [
+   66.2,
+   72
+  ],
+  "dong4": [
+   74.6,
+   76.2
+  ],
+  "down": [
+   76.6,
+   81.8
+  ],
+  "windows": [
+   78.6,
+   84.5
+  ],
+  "end": 89.2
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0.0,
+   null
+  ],
+  [
+   "S1",
+   12.0,
+   "dissolve"
+  ],
+  [
+   "S2",
+   19.5,
+   "dissolve"
+  ],
+  [
+   "S3",
+   34.0,
+   "dissolve"
+  ],
+  [
+   "S4",
+   50.0,
+   "dissolve"
+  ],
+  [
+   "S5",
+   66.0,
+   "dissolve"
+  ]
+ ]
+}

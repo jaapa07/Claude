@@ -1,0 +1,67 @@
+{
+ "L1": {
+  "texto": "Todo dia, às seis da tarde, o farol da ilha apagava. Um minuto exato. Ninguém sabia por quê.",
+  "whisper": "Todo dia às seis da tarde o farol da ilha apagava, um minuto exato, ninguém sabia por que.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Na vila, cada um tinha uma teoria. Defeito, assombração, preguiça do faroleiro.",
+  "whisper": "Na vila, cada um tinha uma teoria. Defeito, assombração, preguiça do faroleiro...",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "A Lia, minha neta, tinha nove anos e nenhuma paciência para teoria.",
+  "whisper": "A Lia, minha neta, tinha nove anos e nenhuma paciência para teoria.",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Numa tarde, pegou o barquinho do pai e remou até a ilha.",
+  "whisper": "Numa tarde pegou o barquinho do pai e remou até a ilha.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Subiu os cento e doze degraus da escada de caracol, sem fazer barulho.",
+  "whisper": "Subiu os 112 degraus da escada de caracol sem fazer barulho.",
+  "concordancia": 0.833
+ },
+ "L6": {
+  "texto": "Lá em cima estava o Seu Damião, o faroleiro, olhando o relógio.",
+  "whisper": "Lá em cima estava o seu Damião, o faroleiro, olhando o relógio.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Às seis em ponto, ele desligou a lâmpada. E ficou olhando a outra margem da baía.",
+  "whisper": "À seis em ponto, ele desligou a lâmpada e ficou olhando a outra margem da Bahia.",
+  "concordancia": 0.875
+ },
+ "L8": {
+  "texto": "No escuro, lá longe, na cidade, uma luzinha piscou. Uma, duas, três vezes.",
+  "whisper": "No escuro, lá longe, na cidade, uma luzinha piscou uma, duas, três vezes.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Com o farol aceso, eu não enxergo. Então eu apago.",
+  "whisper": "Com o farol aceso eu não enxergo, então eu apago.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Ele religou o farol. E a Lia guardou o segredo.",
+  "whisper": "Ele religou o farol e a Lia guardou o segredo.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "O Seu Damião já se foi faz tempo. Mas às seis, o farol ainda apaga.",
+  "whisper": "O seu Damião já se foi faz tempo, mas às 6 o farol ainda apaga.",
+  "concordancia": 0.933
+ },
+ "L13": {
+  "texto": "Agora quem apaga é a Lia. E do outro lado, a luzinha ainda pisca.",
+  "whisper": "Agora quem apaga é a Lia e do outro lado a luzinha ainda pisca.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Ela responde. Três vezes.",
+  "whisper": "Ela responde três vezes.",
+  "concordancia": 1.0
+ }
+}

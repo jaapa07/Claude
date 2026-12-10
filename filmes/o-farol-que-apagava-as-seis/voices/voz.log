@@ -1,3 +1,18 @@
 Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1852.99it/s]
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3239.23it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 367/527 [00:00<00:00, 3668.96it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5079.86it/s]
+L1: 5.61s  1.00  «Todo dia às seis da tarde o farol da ilha apagava, um minuto exato, ninguém sabia por que.»
+L2: 4.91s  1.00  «Na vila, cada um tinha uma teoria. Defeito, assombração, preguiça do faroleiro...»
+L3: 4.24s  1.00  «A Lia, minha neta, tinha nove anos e nenhuma paciência para teoria.»
+L4: 3.33s  1.00  «Numa tarde pegou o barquinho do pai e remou até a ilha.»
+L5: 4.48s  0.83  «Subiu os 112 degraus da escada de caracol sem fazer barulho.»
+L6: 3.93s  1.00  «Lá em cima estava o seu Damião, o faroleiro, olhando o relógio.»
+L7: 4.92s  0.88  «À seis em ponto, ele desligou a lâmpada e ficou olhando a outra margem da Bahia.»
+L8: 4.43s  1.00  «No escuro, lá longe, na cidade, uma luzinha piscou uma, duas, três vezes.»
+L9: 4.43s  0.93  «É a minha filha, ela mora lá, me dá boa noite com uma lanterna.»
+L10: 2.87s  1.00  «Com o farol aceso eu não enxergo, então eu apago.»
+L11: 2.70s  1.00  «Ele religou o farol e a Lia guardou o segredo.»
+L12: 3.95s  0.93  «O seu Damião já se foi faz tempo, mas às 6 o farol ainda apaga.»
+L13: 3.82s  1.00  «Agora quem apaga é a Lia e do outro lado a luzinha ainda pisca.»
+L14: 1.68s  1.00  «Ela responde três vezes.»
+dur total 55.3 s · abaixo de 0.85: ['L5']

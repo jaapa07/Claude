@@ -1,0 +1,241 @@
+{
+ "DUR": 90.0,
+ "L": {
+  "L1": {
+   "at": 0.3,
+   "dur": 5.61,
+   "end": 5.91,
+   "text": "Todo dia, às seis da tarde, o farol da ilha apagava. Um minuto exato. Ninguém sabia por quê."
+  },
+  "L2": {
+   "at": 8.6,
+   "dur": 4.82,
+   "end": 13.42,
+   "text": "Na vila, cada um tinha uma teoria. Defeito, assombração, preguiça do faroleiro."
+  },
+  "L3": {
+   "at": 14.2,
+   "dur": 4.09,
+   "end": 18.29,
+   "text": "A Lia, minha neta, tinha nove anos e nenhuma paciência para teoria."
+  },
+  "L4": {
+   "at": 20.0,
+   "dur": 3.41,
+   "end": 23.41,
+   "text": "Numa tarde, pegou o barquinho do pai e remou até a ilha."
+  },
+  "L5": {
+   "at": 29.0,
+   "dur": 4.27,
+   "end": 33.27,
+   "text": "Subiu os 112 degraus da escada de caracol, sem fazer barulho."
+  },
+  "L6": {
+   "at": 35.0,
+   "dur": 3.84,
+   "end": 38.84,
+   "text": "Lá em cima estava o Seu Damião, o faroleiro, olhando o relógio."
+  },
+  "L7": {
+   "at": 41.2,
+   "dur": 4.94,
+   "end": 46.14,
+   "text": "Às seis em ponto, ele desligou a lâmpada. E ficou olhando a outra margem da baía."
+  },
+  "L8": {
+   "at": 48.0,
+   "dur": 4.51,
+   "end": 52.51,
+   "text": "No escuro, lá longe, na cidade, uma luzinha piscou. Uma, duas, três vezes."
+  },
+  "L9": {
+   "at": 54.6,
+   "dur": 4.51,
+   "end": 59.11,
+   "text": "— É a minha filha, ele disse. Ela mora lá. Me dá boa-noite com uma lanterna."
+  },
+  "L10": {
+   "at": 60.0,
+   "dur": 3.05,
+   "end": 63.05,
+   "text": "— Com o farol aceso, eu não enxergo. Então eu apago."
+  },
+  "L11": {
+   "at": 65.0,
+   "dur": 2.87,
+   "end": 67.87,
+   "text": "Ele religou o farol. E a Lia guardou o segredo."
+  },
+  "L12": {
+   "at": 69.2,
+   "dur": 4.09,
+   "end": 73.29,
+   "text": "O Seu Damião já se foi faz tempo. Mas às seis, o farol ainda apaga."
+  },
+  "L13": {
+   "at": 75.4,
+   "dur": 3.96,
+   "end": 79.36,
+   "text": "Agora quem apaga é a Lia. E do outro lado, a luzinha ainda pisca."
+  },
+  "L14": {
+   "at": 83.0,
+   "dur": 1.52,
+   "end": 84.52,
+   "text": "Ela responde. Três vezes."
+  }
+ },
+ "cues": [
+  {
+   "id": "L1",
+   "t0": 0.18,
+   "t1": 6.41,
+   "text": "Todo dia, às seis da tarde, o farol da ilha apagava. Um minuto exato. Ninguém sabia por quê."
+  },
+  {
+   "id": "L2",
+   "t0": 8.48,
+   "t1": 13.92,
+   "text": "Na vila, cada um tinha uma teoria. Defeito, assombração, preguiça do faroleiro."
+  },
+  {
+   "id": "L3",
+   "t0": 14.08,
+   "t1": 18.79,
+   "text": "A Lia, minha neta, tinha nove anos e nenhuma paciência para teoria."
+  },
+  {
+   "id": "L4",
+   "t0": 19.88,
+   "t1": 23.91,
+   "text": "Numa tarde, pegou o barquinho do pai e remou até a ilha."
+  },
+  {
+   "id": "L5",
+   "t0": 28.88,
+   "t1": 33.77,
+   "text": "Subiu os 112 degraus da escada de caracol, sem fazer barulho."
+  },
+  {
+   "id": "L6",
+   "t0": 34.88,
+   "t1": 39.34,
+   "text": "Lá em cima estava o Seu Damião, o faroleiro, olhando o relógio."
+  },
+  {
+   "id": "L7",
+   "t0": 41.08,
+   "t1": 46.64,
+   "text": "Às seis em ponto, ele desligou a lâmpada. E ficou olhando a outra margem da baía."
+  },
+  {
+   "id": "L8",
+   "t0": 47.88,
+   "t1": 53.01,
+   "text": "No escuro, lá longe, na cidade, uma luzinha piscou. Uma, duas, três vezes."
+  },
+  {
+   "id": "L9",
+   "t0": 54.48,
+   "t1": 59.61,
+   "text": "— É a minha filha, ele disse. Ela mora lá. Me dá boa-noite com uma lanterna."
+  },
+  {
+   "id": "L10",
+   "t0": 59.88,
+   "t1": 63.55,
+   "text": "— Com o farol aceso, eu não enxergo. Então eu apago."
+  },
+  {
+   "id": "L11",
+   "t0": 64.88,
+   "t1": 68.37,
+   "text": "Ele religou o farol. E a Lia guardou o segredo."
+  },
+  {
+   "id": "L12",
+   "t0": 69.08,
+   "t1": 73.79,
+   "text": "O Seu Damião já se foi faz tempo. Mas às seis, o farol ainda apaga."
+  },
+  {
+   "id": "L13",
+   "t0": 75.28,
+   "t1": 79.86,
+   "text": "Agora quem apaga é a Lia. E do outro lado, a luzinha ainda pisca."
+  },
+  {
+   "id": "L14",
+   "t0": 82.88,
+   "t1": 85.02,
+   "text": "Ela responde. Três vezes."
+  }
+ ],
+ "HIT": {
+  "lift": 1.25,
+  "stop": 2.7,
+  "off": 3.2,
+  "on": 7.3,
+  "top": 35.2,
+  "off2": 43.75,
+  "blink": [
+   51.05,
+   51.75,
+   52.45
+  ],
+  "talk": 54.6,
+  "on2": 63.95,
+  "stop3": 72.75,
+  "off3": 73.2,
+  "blink2": [
+   80.2,
+   80.95,
+   81.7
+  ],
+  "answer": [
+   85.22,
+   86.02,
+   86.82
+  ],
+  "on4": 88.42,
+  "end": 89.2
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0.0,
+   null
+  ],
+  [
+   "S1",
+   8.0,
+   "dissolve"
+  ],
+  [
+   "S2",
+   19.5,
+   "dissolve"
+  ],
+  [
+   "S3",
+   28.5,
+   "dissolve"
+  ],
+  [
+   "S4",
+   40.5,
+   "dissolve"
+  ],
+  [
+   "S5",
+   64.5,
+   "dissolve"
+  ],
+  [
+   "S6",
+   74.6,
+   "dissolve"
+  ]
+ ]
+}
