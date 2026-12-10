@@ -116,8 +116,8 @@ export function torre() {
   // the inner wall: warm stone courses, small windows onto the dusk
   const WN = [[-.04, .0], [.045, .14], [-.042, .29]];
   S.add(tint(sheet({ U, w: .5, h: 1.0, y: .2, z: -.125, trans: .8, ppm: 2600, draw: x => { x.fillStyle = PAPER; x.fillRect(-.25, -.5, .5, 1.0);
-      cut(x, () => { x.lineWidth = .0005; for (let k = 0; k < 120; k++) { const y = -.5 + k * .0085; x.beginPath(); x.moveTo(-.25, y); x.lineTo(.25, y); x.stroke(); for (let u = -.25 + (k % 2) * .009; u < .25; u += .018) { x.beginPath(); x.moveTo(u, y); x.lineTo(u, y + .0085); x.stroke(); } }
-        for (const [wx, wy] of WN) { x.beginPath(); x.roundRect(wx - .007, wy - .2 - .012, .014, .024, [.007, .007, 0, 0]); x.fill(); } });
+      x.save(); x.strokeStyle = 'rgba(40,20,10,.55)'; x.lineWidth = .0005; for (let k = 0; k < 120; k++) { const y = -.5 + k * .0085; x.beginPath(); x.moveTo(-.25, y); x.lineTo(.25, y); x.stroke(); for (let u = -.25 + (k % 2) * .009; u < .25; u += .018) { x.beginPath(); x.moveTo(u, y); x.lineTo(u, y + .0085); x.stroke(); } } x.restore();
+      cut(x, () => { for (const [wx, wy] of WN) { x.beginPath(); x.roundRect(wx - .007, wy - .2 - .012, .014, .024, [.007, .007, 0, 0]); x.fill(); } });
     } }), '#c79a6c'));
   const wins = WN.map(([wx, wy]) => { const m = winLight(S, wx, wy - .0, -.128, .014, .024, '#7a86c8', 1.2, new THREE.Color('#2a3366')); m.userData.set(1); return m; });
   // the central column and the steps (a helix seen in section)

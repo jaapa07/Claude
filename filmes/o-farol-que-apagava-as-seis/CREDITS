@@ -1,0 +1,6 @@
+O Farol que Apagava às Seis — créditos técnicos
+Motor visual: Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar), estilo Paper-cut Lightbox; three.js.
+Narração: OmniVoice (k2-fsa/OmniVoice) pelo VoiceStudio (github.com/debpalash/VoiceStudio), modo voice design "male, elderly, low pitch". Pesos do OmniVoice: CC-BY-NC (uso não comercial).
+Checagem da fala e sincronia de palavras: faster-whisper (modelo medium).
+Samples: VS Chamber Orchestra Community Edition e Versilian Community Sample Library (Versilian Studios, CC0), FreePats (CC0); sintetizador de cordas pinçadas do Lemo-Opuscar.
+Fonte: Cormorant Garamond (SIL OFL 1.1).

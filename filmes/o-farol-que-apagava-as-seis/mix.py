@@ -87,10 +87,10 @@ hum = sum(np.sin(2 * np.pi * f * tt) * a for f, a in [(100, 1), (200, .5), (300,
 near = env_lin([(0, .6), (8, .5), (8.5, .1), (28, .1), (29, .2), (35, .5), (40.5, .9), (64.5, .9), (65, .35), (74.5, .35), (75, .9), (DUR + 1, .9)])
 add(fx, (hum * lampk * near) * db(-46), 0, 1, .1)
 # sea + wind beds
-sea = bp(brown(DUR + 1), 120, 1600)[:N] * (.5 + .5 * np.sin(2 * np.pi * tt / 5.3) ** 2)
-add(fx, sea * env_lin([(0, .9), (28, .9), (29, .2), (40, .2), (41, .45), (64.5, .45), (65, .9), (74.5, .9), (75, .45), (DUR + 1, .45)]) * db(-31), 0, 1, -.15)
-wind = bp(noise(DUR + 1), 400, 1400)[:N] * (.5 + .5 * np.sin(2 * np.pi * tt / 7.1 + 1))
-add(fx, wind * env_lin([(0, .3), (40, .3), (41, .7), (64, .7), (65, .3), (75, .7), (DUR + 1, .7)]) * db(-42), 0, 1, .3)
+sea = norm(bp(brown(DUR + 1), 120, 1600))[:N] * (.5 + .5 * np.sin(2 * np.pi * tt / 5.3) ** 2)
+add(fx, sea * env_lin([(0, .9), (28, .9), (29, .2), (40, .2), (41, .45), (64.5, .45), (65, .9), (74.5, .9), (75, .45), (DUR + 1, .45)]) * db(-23), 0, 1, -.15)
+wind = norm(bp(noise(DUR + 1), 400, 1400))[:N] * (.5 + .5 * np.sin(2 * np.pi * tt / 7.1 + 1))
+add(fx, wind * env_lin([(0, .3), (40, .3), (41, .7), (64, .7), (65, .3), (75, .7), (DUR + 1, .7)]) * db(-36), 0, 1, .3)
 # the hit at frame 0, the label lifting
 add(fx, thump(.8, 55), 0, db(-18), 0); add(fx, whoosh(1.2), H['lift'] - .1, db(-34), -.2)
 for t in (H['off'], H['on'], H['off2'], H['on2'], H['off3'], H['on4']): add(fx, click(), t - .03, db(-22), .1)
@@ -107,6 +107,7 @@ fx *= env_lin([(0, 1), (DUR - .6, 1), (DUR, 0), (DUR + 1, 0)])[:, None]
 # ———————————————— voice ————————————————
 vo = np.zeros(N)
 for i, l in L.items():
+    if not os.path.exists(os.path.join(HERE, 'voices', i + '.wav')): print('falta', i); continue
     w, sr = sf.read(os.path.join(HERE, 'voices', i + '.wav'), dtype='float32')
     if w.ndim > 1: w = w.mean(1)
     w = soxr.resample(w, sr, SR); s = int(l['at'] * SR); vo[s:s + len(w)] += w[:N - s]

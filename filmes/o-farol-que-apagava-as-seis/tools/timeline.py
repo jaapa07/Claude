@@ -26,12 +26,12 @@ for i, k in enumerate(ids):
     cues.append({'id': k, 't0': round(t0, 3), 't1': round(t1, 3), 'text': L[k]['text']})
 off = word('L1', 'apagava', end=True, default=3.2)
 off2 = word('L7', 'desligou', end=True, default=43.6) + .15
-b8 = [word('L8', w, default=d) for w, d in [('uma', 51.0), ('duas', 51.7), ('tres', 52.4)]]
+b8 = [word('L8', w, nth=k, default=d) for w, k, d in [('uma', 1, 51.0), ('duas', 0, 51.7), ('tres', 0, 52.4)]]
 off3 = word('L12', 'apaga', end=True, default=73.2)
 HIT = {
   'lift': 1.25, 'stop': off - .5, 'off': off, 'on': 7.3,
   'top': 35.2,
-  'off2': off2, 'blink': [round(x + .05, 3) for x in b8], 'talk': AT['L9'], 'on2': round(L['L10']['end'] + .9, 3),
+  'off2': off2, 'blink': [round(x + .02, 3) for x in b8], 'talk': AT['L9'], 'on2': round(L['L10']['end'] + .9, 3),
   'stop3': off3 - .45, 'off3': off3,
   'blink2': [80.2, 80.95, 81.7], 'answer': [round(L['L14']['end'] + .7 + i * .8, 3) for i in range(3)],
 }

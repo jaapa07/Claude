@@ -90,7 +90,7 @@ export function s4(E) {
       G.lens.material.emissiveIntensity = 2.6 * k * flick(t); G.lensGlow.userData.set(.85 * k * flick(t)); G.warm.userData.set(.22 * k);
       G.outBeam.material.uniforms.k.value = .55 * k; G.outBeam.rotation.z = -.02; G.outBeam.scale.x = .6 + .4 * Math.abs(Math.cos(t * 1.15));
       G.city.material.emissiveIntensity = 1.4 * lerp(.6, 1, 1 - Math.min(1, k));
-      const b = blinks(t, H.blink); G.farWin.userData.set(b); G.farGlow.userData.set(1.1 * b); G.reflect.userData.set(.35 * b);
+      const b = blinks(t, H.blink, .3); G.farWin.userData.set(b); G.farGlow.userData.set(1.1 * b); G.reflect.userData.set(.35 * b);
       // Damião: hand on the switch, then still at the glass; turns his head a little toward Lia when he speaks
       const reach = ss(seg(t, H.off2 - .7, H.off2 - .1)) * (1 - ss(seg(t, H.off2 + .4, H.off2 + 1.1))) + ss(seg(t, H.on2 - .7, H.on2 - .1)) * (1 - ss(seg(t, H.on2 + .4, H.on2 + 1.2)));
       const facing = t > H.talk && t < H.on2 - .9 ? -1 : 1, dx = lerp(.06, -.13, reach * 0);
