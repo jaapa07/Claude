@@ -182,7 +182,7 @@ function recurringWeekly() {
   const c = UC(); const est = c.fans * 0.04 * (0.5 + c.rep / 100) * 3 + c.rep * c.rep * 40;
   return S.week >= 6 ? Math.max(rec / S.week, est * 0.5) : est;
 }
-function wageCap() { return Math.max(300000, Math.round(recurringWeekly() * 52 / 12 * 0.85 / 1e4) * 1e4); }
+function wageCap() { return Math.max(300000, Math.round(Math.max(recurringWeekly() * 52 / 12 * 0.85 + Math.max(0, UC().money) / 36, ((S.board && S.board.wb0) || 0) * 1.05) / 1e4) * 1e4); } // receita recorrente + reservas diluídas em 3 anos; nunca abaixo da folha do início da temporada + 5%
 function wageRoom(extra) { const cap = wageCap(), bill = wageBill(); return { ok: extra <= 0 || bill + extra <= cap, cap, bill }; }
 function loanRate() { return clamp(2.6 - S.credit * 0.022, 0.6, 2.6); } // % ao mês
 function loanQuote(v, weeks) { const r = loanRate() / 100; const total = v * (1 + r * weeks / 4.33); return { v, weeks, wk: Math.round(total / weeks / 1000) * 1000, total: Math.round(total), rate: loanRate() }; }

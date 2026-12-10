@@ -68,7 +68,7 @@ function seasonStartUser() {
   let goal;
   if (lg.tier === 1) goal = pct < 0.1 ? { t: 'Ser campeão da liga', pos: 1 } : pct < 0.3 ? { t: `Terminar entre os ${Math.max(4, Math.round(n * 0.25))} primeiros`, pos: Math.max(4, Math.round(n * 0.25)) } : pct < 0.6 ? { t: 'Terminar na metade de cima', pos: Math.round(n / 2) } : { t: 'Não ser rebaixado', pos: n - (countryOf(c).move || 0) };
   else goal = pct < 0.3 ? { t: 'Conseguir o acesso', pos: countryOf(c).move } : { t: 'Fazer campanha segura', pos: n - countryOf(c).move };
-  S.board = { goal, conf: S.board ? clamp(S.board.conf, 35, 80) : 60, budget: Math.round(Math.max(0, c.money) * 0.6) };
+  S.board = { goal, conf: S.board ? clamp(S.board.conf, 35, 80) : 60, budget: Math.round(Math.max(0, c.money) * 0.6), wb0: wageBill() };
   // patrocínio
   if (S.sponsor && S.sponsor.until >= S.season && S.sponsor.club === c.id) { mail('Patrocínio mantido', `O contrato com ${S.sponsor.n} segue até ${S.sponsor.until}.`, 'info'); }
   else {
@@ -77,6 +77,7 @@ function seasonStartUser() {
     mail('Propostas de patrocínio', `Empresas querem estampar a camisa. O porte do patrocinador depende do tamanho do clube (${SPONSOR_TIERS[sponsorTier(c)].n.toLowerCase()} para o ${c.name}). Escolha na aba Finanças.`, 'sponsor');
   }
   youthIntake();
+  if (S.assist && S.assist.fin) finTick();
 }
 function youthIntake() {
   const c = UC(); if (c.intakeS === S.season || S.week > 3) return; c.intakeS = S.season; // uma geração por temporada
@@ -245,6 +246,7 @@ function weeklyTick() {
   marketTick();
   eventsTick();
   tripsTick(); agentsTick(); prospectsExpire(); midSeasonOffers();
+  assistTick();
   if (S.scouting.length) { for (const id of S.scouting) S.known[id] = 1; mail('Relatório dos olheiros', `Seus olheiros observaram ${S.scouting.length} jogador(es). Os atributos agora aparecem exatos.`, 'info'); S.scouting = []; }
   if (S.week % 4 === 0) refreshStaffMarket();
   if (S.board.conf < 12 && S.week > 6) fireUser();

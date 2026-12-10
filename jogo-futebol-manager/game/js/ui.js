@@ -2,7 +2,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const UI = { view: 'office', anim: 0, scene: null, sort: { k: 'pos', d: 1 }, mkt: { pos: '', age: 40, min: 0, max: 0, cont: '', only: '', q: '' }, comp: null, round: null, match: null, offer: null, contract: null, setup: null, sqf: 'all' };
-const VIEWS = [['office', 'Escritório'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['training', 'Treino'], ['ct', 'CT'], ['stadium', 'Estádio'], ['market', 'Mercado'], ['youth', 'Base'], ['agents', 'Agentes'], ['staff', 'Comissão'], ['finance', 'Finanças'], ['comps', 'Competições'], ['board', 'Diretoria'], ['news', 'Notícias'], ['system', 'Jogo']];
+const VIEWS = [['office', 'Escritório'], ['assist', 'Assistentes'], ['squad', 'Elenco'], ['tactics', 'Tática'], ['training', 'Treino'], ['ct', 'CT'], ['stadium', 'Estádio'], ['market', 'Mercado'], ['youth', 'Base'], ['agents', 'Agentes'], ['staff', 'Comissão'], ['finance', 'Finanças'], ['comps', 'Competições'], ['board', 'Diretoria'], ['news', 'Notícias'], ['system', 'Jogo']];
 const POS_ORDER = { GOL: 0, ZAG: 1, LAT: 2, VOL: 3, MEI: 4, PON: 5, ATA: 6 };
 const MENTS = [[-2, 'Retranca'], [-1, 'Defensiva'], [0, 'Equilibrada'], [1, 'Ofensiva'], [2, 'Tudo ao ataque']];
 const PRESS = [[0.8, 'Baixa (poupa físico)'], [1, 'Normal'], [1.2, 'Alta (cansa mais)']];
@@ -16,7 +16,7 @@ document.addEventListener('keydown', e => {
   if (!S || !S.user || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || $('#modal').classList.contains('on') || UI.match) return;
   const n = parseInt(e.key, 10); if (n >= 1 && n <= 9) go(VIEWS[n - 1][0]);
 });
-function postRender(root) { root.querySelectorAll('canvas[data-portrait]').forEach(cv => { const p = S.players[cv.dataset.portrait]; if (p) drawPortrait(cv, p, S.clubs[p.clubId]); }); root.querySelectorAll('canvas[data-agent]').forEach(cv => drawAgent(cv, S.agents[+cv.dataset.agent])); root.querySelectorAll('canvas[data-pros]').forEach(cv => { const x = (S.prospects || []).find(q => q.p.id === +cv.dataset.pros); if (x) drawPortrait(cv, x.p, null); }); }
+function postRender(root) { root.querySelectorAll('canvas[data-portrait]').forEach(cv => { const p = S.players[cv.dataset.portrait]; if (p) drawPortrait(cv, p, S.clubs[p.clubId]); }); root.querySelectorAll('canvas[data-asst]').forEach(cv => drawAgent(cv, { look: ASSIST[cv.dataset.asst].look })); root.querySelectorAll('canvas[data-agent]').forEach(cv => drawAgent(cv, S.agents[+cv.dataset.agent])); root.querySelectorAll('canvas[data-pros]').forEach(cv => { const x = (S.prospects || []).find(q => q.p.id === +cv.dataset.pros); if (x) drawPortrait(cv, x.p, null); }); }
 const stars = rep => '★'.repeat(clamp(Math.ceil(rep / 20), 1, 5)) + '☆'.repeat(5 - clamp(Math.ceil(rep / 20), 1, 5));
 const posTag = p => `<span class="pos ${p.pos}">${p.pos}</span>`;
 const clubLink = (c, size = 20) => `${crestSVG(c, size)} <span>${esc(c.name)}</span>`;
@@ -84,6 +84,7 @@ function renderSetup() {
       <label>Divisão <select data-chg="setTier">${co.leagues.map((l, i) => `<option value="${i}" ${i === st.tier ? 'selected' : ''}>${esc(S.comps[l].name)}</option>`).join('')}</select></label>
     </div>
     <div class="row" style="margin-top:10px"><button class="${st.zero ? 'alt' : ''}" data-act="careerPick">Escolher qualquer clube</button><button class="${st.zero ? '' : 'alt'}" data-act="career0">Carreira do zero (técnico desconhecido)</button></div>
+    <div class="row" style="margin-top:10px"><span style="color:#cfe9d6">Estilo:</span><button class="${st.easy ? 'alt' : ''}" data-act="setEasy" data-on="0">Completo (você cuida de tudo)</button><button class="${st.easy ? '' : 'alt'}" data-act="setEasy" data-on="1">Tranquilo (assistentes cuidam do dia a dia)</button></div>
     ${st.zero ? `<p style="color:#cfe9d6">Você é um técnico desconhecido (★). Só clubes pequenos responderam. Escolha uma proposta e construa seu nome até os gigantes da Europa ligarem.</p>` : ''}
     <div class="clubpick">${(st.zero ? st.zero.map(id => S.clubs[id]) : clubs).map(c => `<button data-act="pickClub" data-id="${c.id}" class="${st.club === c.id ? 'on' : ''}">${crestSVG(c, 30)}<span><b>${esc(c.name)}</b><br><span class="stars">${stars(c.rep)}</span> <span class="small" style="color:#9fc7ab">${esc(c.city)}${st.zero ? ' · ' + esc(S.countries[c.country].name) + ' · ' + esc(S.comps[c.leagueId].name) : ''}</span></span></button>`).join('')}</div>
     <div class="row" style="margin-top:14px;justify-content:space-between"><button class="alt" data-act="title">Voltar</button>
@@ -133,9 +134,10 @@ V.office = () => {
   const nx = nextUserMatches(5);
   const sq = c.squad.map(id => S.players[id]).filter(p => !p.youth && p.clubId === c.id);
   return `<section class="card" style="margin-bottom:14px;padding:0;overflow:hidden"><canvas id="offcv" class="pix" style="border:0;border-radius:0" aria-label="Sala do técnico"></canvas></section>
+  ${pranchetaCard()}
   <div class="g2"><div class="grid" style="grid-template-columns:minmax(0,1fr)">
     <section class="card"><h2>Caixa de entrada</h2><div class="list">${S.inbox.filter(m => !m.done || !m.read).slice(0, 12).map(m => `<div class="mail ${m.read ? '' : 'unread'}" data-act="openMail" data-id="${m.id}">${m.read ? '<span style="width:9px"></span>' : '<span class="dot"></span>'}<div><b>${esc(m.title)}</b><div class="small mute">Sem. ${m.w}/${m.s} · ${esc(m.body).slice(0, 110)}${m.body.length > 110 ? '…' : ''}</div></div></div>`).join('') || '<p class="mute">Nada novo. Clique em Avançar.</p>'}</div>
-    ${S.inbox.length > 12 ? `<button class="sm" data-act="allMail" style="margin-top:8px">Ver todas (${S.inbox.length})</button>` : ''}</section>
+    <div class="row" style="margin-top:8px">${S.inbox.length > 12 ? `<button class="sm" data-act="allMail">Ver todas (${S.inbox.length})</button>` : ''}${S.inbox.some(m => !m.read) ? '<button class="sm" data-act="readAll">Marcar avisos como lidos</button>' : ''}</div></section>
     <section class="card"><h2>Próximos jogos</h2><table><tbody>${nx.map(f => { const o = S.clubs[isUserClub(f.h) ? f.a : f.h]; return `<tr><td class="num">S${f.w}</td><td>${isUserClub(f.h) ? 'Casa' : 'Fora'}</td><td>${clubLink(o, 18)}</td><td class="small mute hide-s">${esc(S.comps[f.cid].name)}</td></tr>`; }).join('') || '<tr><td class="mute">Sem jogos marcados.</td></tr>'}</tbody></table></section>
   </div><div class="grid" style="grid-template-columns:minmax(0,1fr)">
     <section class="card"><h2>${esc(lg.name)}</h2><table><thead><tr><th>#</th><th>Clube</th><th class="r">J</th><th class="r">SG</th><th class="r">Pts</th></tr></thead><tbody>${show.map(r => `<tr class="${r.id === c.id ? 'me' : ''}"><td class="num">${r.i + 1}</td><td>${clubLink(S.clubs[r.id], 18)}</td><td class="r">${r.p}</td><td class="r">${r.gf - r.ga}</td><td class="r num"><b>${r.pts}</b></td></tr>`).join('')}</tbody></table>
@@ -167,10 +169,11 @@ V.tactics = () => {
   const c = UC();
   if (!c.lineup || c.lineup.form !== c.form) { const L = lineupFor(c); c.lineup = { form: c.form, slots: L.slots.map(s => ({ pid: s.pid })), subs: L.subs }; }
   const L = lineupFor(c); c.lineup.slots = L.slots.map(s => ({ pid: s.pid })); c.lineup.subs = L.subs;
+  UI.asstNote = assistOn('tec') ? assistNote('tec', 'O Auxiliar Técnico escala o melhor time disponível antes de cada jogo. Você ainda escolhe a formação e o estilo.', 'Escalar eu mesmo') : '';
   const pool = c.squad.map(id => S.players[id]).filter(p => !p.youth && p.clubId === c.id);
   const st = strengthOf(L.slots, c.ment);
   const opt = (role, sel) => pool.slice().sort((a, b) => effRating(b, role) - effRating(a, role)).map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''} ${!available(p) ? 'disabled' : ''}>${esc(p.n)} · ${ovrFor(p, role)}${p.pos !== role ? ' (' + p.pos + ')' : ''}${p.inj > 0 ? ' LES' : p.sus > 0 ? ' SUS' : ''}</option>`).join('');
-  return `<div class="g2"><section class="card"><div class="row" style="justify-content:space-between"><h2>Escalação</h2><button class="sm" data-act="autoXI">Escalar automaticamente</button></div>
+  return `${UI.asstNote}<div class="g2"><section class="card"><div class="row" style="justify-content:space-between"><h2>Escalação</h2><button class="sm" data-act="autoXI">Escalar automaticamente</button></div>
    <div class="pitch">${L.slots.map((s, i) => `<div class="slot" style="left:${(s.role === 'GOL' ? 8 : 25 + (s.x - 0.15) / 0.85 * 70).toFixed(1)}%;top:${(s.y * 80 + 10).toFixed(1)}%"><div class="r">${s.role}</div><select data-chg="slot" data-i="${i}" aria-label="${POS_NAME[s.role]}">${opt(s.role, s.pid)}</select></div>`).join('')}</div>
    <h3 style="margin-top:14px">Banco (7)</h3><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px">${[0, 1, 2, 3, 4, 5, 6].map(i => `<select data-chg="bench" data-i="${i}"><option value="">—</option>${pool.filter(p => !L.slots.some(s => s.pid === p.id)).map(p => `<option value="${p.id}" ${L.subs[i] === p.id ? 'selected' : ''} ${!available(p) ? 'disabled' : ''}>${p.pos} ${esc(p.n)} · ${ovr(p)}</option>`).join('')}</select>`).join('')}</div></section>
    <section class="card"><h2>Estilo de jogo</h2>
@@ -183,7 +186,7 @@ V.tactics = () => {
 };
 V.training = () => {
   const c = UC(); const pool = c.squad.map(id => S.players[id]).filter(p => p.clubId === c.id);
-  return `<section class="card" style="margin-bottom:14px"><h2>Treino no campo</h2><canvas id="trcv" class="pix" aria-label="Jogadores treinando"></canvas><p class="small mute" style="margin-top:6px">Os exercícios no campo seguem a agenda da semana. Quem evoluiu ganha um "+1" em cima da cabeça.</p></section>
+  return `${assistOn('tec') ? assistNote('tec', 'O Auxiliar Técnico monta a agenda toda semana conforme o cansaço do elenco. Mudanças feitas aqui valem só até a próxima semana.', 'Montar eu mesmo') : ''}<section class="card" style="margin-bottom:14px"><h2>Treino no campo</h2><canvas id="trcv" class="pix" aria-label="Jogadores treinando"></canvas><p class="small mute" style="margin-top:6px">Os exercícios no campo seguem a agenda da semana. Quem evoluiu ganha um "+1" em cima da cabeça.</p></section>
   <div class="g2"><section class="card"><h2>Agenda da semana</h2>
    <div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">${DAYS.map((d, i) => `<label class="small">${d}<br><select data-chg="plan" data-i="${i}" style="width:100%">${Object.entries(TRAIN_TYPES).map(([k, n]) => `<option value="${k}" ${S.train.plan[i] === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('')}</div>
    <label style="display:block;margin-top:12px">Intensidade <select data-chg="int">${['Leve', 'Normal', 'Pesada'].map((n, i) => `<option value="${i}" ${S.train.int === i ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -251,7 +254,7 @@ V.youth = () => {
   const c = UC(); const ys = c.squad.map(id => S.players[id]).filter(p => p.youth);
   const perYear = 2 + Math.floor(fac('aloj') / 2) + (fac('base') >= 4 ? 1 : 0);
   const lv = (n, max = 5) => `<span class="lvbar" aria-label="nível ${n} de ${max}">${Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
-  return `<section class="card" style="margin-bottom:14px"><h2>Garotos da base</h2><canvas id="youthcv" class="pix" aria-label="Garotos da base treinando"></canvas></section>
+  return `${assistOn('base') ? assistNote('base', 'A Coordenadora da Base promove quem fica pronto, dispensa quem não vai vingar e busca promessas dentro do orçamento.', 'Cuidar eu mesmo') : ''}<section class="card" style="margin-bottom:14px"><h2>Garotos da base</h2><canvas id="youthcv" class="pix" aria-label="Garotos da base treinando"></canvas></section>
   <div class="g2"><section class="card"><h2>Categorias de base</h2><p class="small mute" style="margin:4px 0 8px">${ys.length ? `${ys.length} jovem(ns) no grupo` : 'Nenhum jovem no grupo agora'}</p>
    ${ys.length ? `<div class="ylist">${ys.map(p => `<div class="yrow"><div class="yhead">${posTag(p)} <b class="click" data-act="player" data-id="${p.id}">${esc(p.n)}</b>${pTags(p)}</div>
      <div class="ystats"><span><small>Idade</small><b class="num">${p.age}</b></span><span><small>Força</small><b class="ovr">${ovrBadge(p)}</b></span><span><small>Potencial</small><b class="stars">${potTxt(p)}</b></span></div>
@@ -654,11 +657,33 @@ function endMatch() {
 }
 
 // ---------- Ações ----------
+// ---------- Equipe de gestão ----------
+function runAssist(k) { const n0 = (S.alog || []).length; const top = S.alog && S.alog[0]; ({ fin: finTick, base: baseTick, tec: tecTick, ger: gerTick })[k](); const i = top ? S.alog.indexOf(top) : S.alog.length; return Math.max(0, i < 0 ? S.alog.length : i); }
+function assistNote(k, txt, off) { const a = ASSIST[k]; return `<div class="anote" style="--ac:${a.cor}"><canvas class="portrait" data-asst="${k}"></canvas><div><b>${a.n} ligado.</b> <span class="small">${txt}</span></div><button class="sm" data-act="assistOff" data-k="${k}">${off}</button></div>`; }
+function pranchetaCard() {
+  assistInit(); const it = pendencias(); const on = ASSIST_KEYS.filter(assistOn).length;
+  const wk = S.alog.filter(x => x.s === S.season && x.w >= S.week - 1).slice(0, 6);
+  return `<section class="card prancheta" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Prancheta do dia</h2><span class="small ${it.length ? '' : 'good'}">${it.length ? it.length + ' pendência(s)' : 'Tudo em dia ✓'}</span></div>
+   ${it.length ? `<div class="plist">${it.slice(0, 7).map(x => `<div class="pitem s${x.sev}"><span class="pdot"></span><div class="ptxt">${esc(x.t)}</div><div class="pbtn"><button class="sm pri" data-act="pend" data-a="${x.act}" data-v="${x.v || ''}" data-id="${x.id || ''}">${x.lbl || 'Ver'}</button>${x.who && !assistOn(x.who) ? `<button class="sm" data-act="pendAssist" data-k="${x.who}" title="Ligar ${ASSIST[x.who].n}">Delegar</button>` : ''}</div></div>`).join('')}</div>` : '<p class="mute" style="margin:8px 0">Nada pendente. É só clicar em Avançar.</p>'}
+   ${wk.length ? `<h3 style="margin:12px 0 4px">Sua equipe resolveu</h3><div class="alog">${wk.map(x => `<div><span class="adot" style="background:${ASSIST[x.k].cor}"></span><b>${ASSIST[x.k].n.split(' ').slice(0, 1)}</b> ${esc(x.t)}</div>`).join('')}</div>` : ''}
+   <div class="row" style="margin-top:10px"><button class="sm" data-act="go" data-v="assist">Equipe de gestão · ${on}/4 ligados</button>${on < 4 ? '<button class="sm" data-act="assistAll" data-on="1">Modo Tranquilo</button>' : ''}</div></section>`;
+}
+V.assist = () => {
+  const A = assistInit(); const n = ASSIST_KEYS.filter(assistOn).length;
+  return `<section class="card" style="margin-bottom:14px"><h2>Equipe de gestão</h2><p class="small mute">Cuidar de tudo cansa. Ligue um assistente e ele cuida daquela área toda semana, sem mensagens e sem cliques. Você pode continuar fazendo tudo na mão quando quiser. As decisões grandes (vender titular, trocar de clube, contratar reforço) são sempre suas.</p>
+   <div class="row"><button class="${n === 4 ? '' : 'pri'}" data-act="assistAll" data-on="1">Modo Tranquilo: ligar todos</button><button data-act="assistAll" data-on="0">Modo Completo: desligar todos</button></div></section>
+  <div class="g2">${ASSIST_KEYS.map(k => { const a = ASSIST[k]; const on = A[k]; const last = S.alog.filter(x => x.k === k).slice(0, 4);
+    return `<section class="card asst ${on ? 'on' : ''}" style="--ac:${a.cor}"><div class="row" style="align-items:center;gap:12px;flex-wrap:nowrap"><canvas class="portrait" data-asst="${k}" style="width:56px;height:56px"></canvas><div style="flex:1"><h2 style="margin:0">${a.n}</h2><div class="small mute">${a.who}</div></div><label class="sw" title="Ligar/desligar"><input type="checkbox" data-chg="assist" data-k="${k}" ${on ? 'checked' : ''}><span></span></label></div>
+     <ul class="small adoes">${a.does.map(t => `<li>${t}</li>`).join('')}</ul>
+     ${a.opt.map(([o, t]) => `<label class="row small" style="gap:6px;flex-wrap:nowrap"><input type="checkbox" data-chg="assistOpt" data-o="${o}" ${A.opts[o] ? 'checked' : ''}> ${t}</label>`).join('')}
+     <div class="row" style="align-items:center;margin-top:8px"><button class="sm" data-act="assistRun" data-k="${k}">Resolver agora</button><span class="small ${on ? 'good' : 'mute'}">${on ? '● Trabalhando toda semana' : '○ Desligado: você decide'}</span></div>
+     ${last.length ? `<div class="alog small" style="margin-top:8px">${last.map(x => `<div><span class="mute">S${x.w}/${x.s}</span> ${esc(x.t)}</div>`).join('')}</div>` : ''}</section>`; }).join('')}</div>`;
+};
 const ACT = {
   go: d => go(d.v), close: () => closeModal(), title: () => renderTitle(),
   newgame: () => { const seed = (Date.now() % 1e9) | 0; buildWorld(seed); UI.setup = { seed, country: 'BRA', tier: 0, club: null, name: 'Professor' }; renderSetup(); },
   pickClub: d => { UI.setup.name = $('#mgr').value; UI.setup.club = +d.id; renderSetup(); },
-  start: () => { const nm = ($('#mgr').value || 'Professor').trim().slice(0, 24); newGame(UI.setup.seed, UI.setup.club, nm); if (UI.setup.zero) { S.user.rep = 8; S.user.zero = true; mail('Primeira chance', `Ninguém conhecia ${nm}, mas o ${UC().name} apostou em você. Faça um bom trabalho: os clubes maiores vão começar a ligar.`, 'info'); } UI.view = 'office'; renderGame(); toast('Boa sorte, ' + nm + '!'); },
+  start: () => { const nm = ($('#mgr').value || 'Professor').trim().slice(0, 24); newGame(UI.setup.seed, UI.setup.club, nm); assistInit(); if (UI.setup.easy) for (const k of ASSIST_KEYS) { S.assist[k] = true; runAssist(k); } if (UI.setup.zero) { S.user.rep = 8; S.user.zero = true; mail('Primeira chance', `Ninguém conhecia ${nm}, mas o ${UC().name} apostou em você. Faça um bom trabalho: os clubes maiores vão começar a ligar.`, 'info'); } UI.view = 'office'; renderGame(); toast('Boa sorte, ' + nm + '!'); },
   load: async d => { try { const ok = await loadGame(+d.slot); if (!ok) return toast('Save vazio.'); UI.view = 'office'; UI.match = null; renderGame(); toast('Jogo carregado.'); } catch (e) { toast('Não foi possível carregar: ' + e.message); } },
   save: async d => { try { await saveGame(+(d.slot || 1)); toast('Jogo salvo no slot ' + (d.slot || 1) + '.'); if (UI.view === 'system') renderView(); } catch (e) { toast('Não foi possível salvar neste navegador.'); } },
   copyCode: async () => {
@@ -671,6 +696,13 @@ const ACT = {
   import: async () => { try { await importCode($('#imp').value); afterImport('Save importado!'); } catch (e) { toast(e.message || 'Código de save inválido.'); } },
   loadBackup: async () => { try { await importCode(localStorage.getItem('prancheta-backup-code')); afterImport('Backup de emergência carregado.'); } catch (e) { toast('Backup inválido: ' + e.message); } },
   advance: () => doAdvance(),
+  setEasy: d => { UI.setup.name = $('#mgr').value; UI.setup.easy = d.on === '1'; renderSetup(); },
+  readAll: () => { for (const m of S.inbox) if (m.kind === 'info' || m.done) { m.read = true; if (m.kind === 'info') m.done = true; } renderGame(); },
+  pend: d => { if (d.a === 'openMail') openMail(d.id); else if (d.a === 'go') go(d.v); else if (d.a === 'renew') ACT.renew({ id: d.id }); else if (d.a === 'allMail') ACT.allMail(); },
+  pendAssist: d => { assistInit(); S.assist[d.k] = true; const n = runAssist(d.k); renderGame(); toast(`${ASSIST[d.k].n} assumiu essa área${n ? ` e já resolveu ${n} coisa(s)` : ''}.`); },
+  assistAll: d => { assistInit(); let n = 0; for (const k of ASSIST_KEYS) { S.assist[k] = d.on === '1'; if (d.on === '1') n += runAssist(k); } renderGame(); toast(d.on === '1' ? `Modo Tranquilo: a equipe toda está trabalhando${n ? ` (${n} ação(ões) agora)` : ''}.` : 'Modo Completo: você decide tudo.'); },
+  assistRun: d => { assistInit(); const n = runAssist(d.k); renderGame(); toast(n ? `${ASSIST[d.k].n}: ${n} ação(ões). Veja o resumo no cartão.` : `${ASSIST[d.k].n}: nada a fazer agora.`); },
+  assistOff: d => { assistInit(); S.assist[d.k] = false; renderGame(); toast(`${ASSIST[d.k].n} desligado: agora é com você.`); },
   jobsearch: () => { S.user.searchS = S.season; S.user.searchW = S.week; const n0 = S.inbox.filter(m => m.kind === 'job' && !m.done).length; jobOffers(false, true); const n = S.inbox.filter(m => m.kind === 'job' && !m.done).length - n0; toast(n ? `Seu empresário conseguiu ${n} proposta(s). Veja a caixa de entrada.` : 'Nenhum clube respondeu agora. Tente daqui a algumas semanas.'); renderGame(); },
   resign: () => openModal(`<h2>Pedir demissão?</h2><p>Você deixa o ${esc(UC().name)} agora e fica sem clube até aceitar uma proposta. Sua reputação cai um pouco.</p><div class="row"><button class="warn" data-act="resignOk">Sim, pedir demissão</button><button data-act="close">Cancelar</button></div>`),
   resignOk: () => { closeModal(); S.user.rep = clamp(S.user.rep + 5, 0, 100); fireUser(true); go('office'); },
@@ -765,6 +797,8 @@ const CHG = {
   price: el => { const c = UC(); c.price = +el.value; $('#pval').textContent = 'R$ ' + c.price; const nx = nextUserMatches(4).find(f => isUserClub(f.h)); if (nx && $('#pexp')) { const e = attendanceFor(c, S.clubs[nx.a], S.comps[nx.cid].type !== 'league'); $('#pexp').textContent = fmtInt(e); $('#pinc').textContent = money(e * c.price); } },
   edCo: el => { UI.ed.co = el.value; UI.ed.id = Object.values(S.clubs).find(x => x.country === el.value).id; renderView(); },
   edClub: el => { UI.ed.id = +el.value; renderView(); },
+  assist: el => { assistInit(); const k = el.dataset.k; S.assist[k] = el.checked; const n = el.checked ? runAssist(k) : 0; renderGame(); toast(el.checked ? `${ASSIST[k].n} ligado${n ? `: ${n} ação(ões) agora` : ''}.` : `${ASSIST[k].n} desligado.`); },
+  assistOpt: el => { assistInit(); S.assist.opts[el.dataset.o] = el.checked; },
   autosim: el => { S.opts = S.opts || {}; S.opts.autoSim = el.checked; toast(el.checked ? 'Jogos serão simulados automaticamente.' : 'Você verá a tela de cada partida.'); },
   mq: el => { UI.mkt.q = el.value; renderView(); }, mpos: el => { UI.mkt.pos = el.value; renderView(); }, mage: el => { UI.mkt.age = +el.value || 40; renderView(); }, mmin: el => { UI.mkt.min = +el.value || 0; renderView(); }, mmax: el => { UI.mkt.max = +el.value; renderView(); }, mcont: el => { UI.mkt.cont = el.value; renderView(); }, monly: el => { UI.mkt.only = el.value; renderView(); },
   comp: el => { UI.comp = el.value; UI.round = null; renderView(); }, round: el => { UI.round = +el.value; renderView(); },

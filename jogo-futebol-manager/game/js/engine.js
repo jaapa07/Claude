@@ -29,7 +29,7 @@ function autoLineup(club, formOverride) {
   return { slots, subs };
 }
 function lineupFor(club) {
-  if (club.ai || !club.lineup) return autoLineup(club);
+  if (club.ai || !club.lineup || (S.assist && S.assist.tec && club.id === S.user.clubId)) return autoLineup(club);
   // valida escalação do usuário; repõe quem não está disponível
   const form = FORMS[club.form];
   const L = { slots: form.map(([role, x, y], i) => ({ role, x, y, pid: club.lineup.slots?.[i]?.pid ?? null })), subs: (club.lineup.subs || []).slice() };
