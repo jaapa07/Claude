@@ -45,7 +45,8 @@
    "who": "kaito",
    "at": 1.9,
    "text": "O primeiro o quê?",
-   "hook": true
+   "hook": true,
+   "seed": 909
   },
   {
    "id": "kg1",
@@ -106,7 +107,8 @@
    "id": "k1",
    "who": "kaito",
    "at": 47.0,
-   "text": "Quem era?"
+   "text": "Quem era?",
+   "seed": 404
   },
   {
    "id": "kg9",
@@ -136,7 +138,8 @@
    "id": "k2",
    "who": "kaito",
    "at": 65.4,
-   "text": "Yume! Como você entrou?"
+   "text": "Yume! Como você entrou?",
+   "seed": 101
   },
   {
    "id": "y2",

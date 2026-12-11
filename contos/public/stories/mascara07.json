@@ -52,7 +52,8 @@
    "at": 2.0,
    "text": "Gōda guardava um exército.",
    "hook": true,
-   "say": "Gôda guardava um exército."
+   "say": "Gôda guardava um exército.",
+   "seed": 101
   },
   {
    "id": "y1",
