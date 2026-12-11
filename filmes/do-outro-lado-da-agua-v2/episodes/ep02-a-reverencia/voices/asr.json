@@ -1,0 +1,27 @@
+{
+ "L1": {
+  "texto": "Lição número um: do meu lado, a gente cumprimenta assim.",
+  "whisper": "Lição número 1, do meu lado, a gente cumprimenta assim.",
+  "concordancia": 0.9
+ },
+ "L2": {
+  "texto": "Meu reflexo resolveu me ensinar a cumprimentar.",
+  "whisper": "Meu reflexo resolveu me ensinar a cumprimentar.",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Coluna reta, olhos baixos, e curva devagar. Devagar!",
+  "whisper": "Coluna reta, olhos baixos e curva devagar, devagar!",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Assim?",
+  "whisper": "Assim!",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Isso foi um espirro, não uma reverência.",
+  "whisper": "Isso foi um espirro, não uma reverência!",
+  "concordancia": 1.0
+ }
+}

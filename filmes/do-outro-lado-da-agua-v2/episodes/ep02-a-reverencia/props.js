@@ -20,15 +20,15 @@ export function bus(S, z, o = {}) {
     x.fillStyle = '#ffd23f'; x.fillRect(-L / 2, -Hb * .2, L, Hb * .05);
     text(x, 'CIRCULAR', -L * .05, Hb * .47, Hb * .1, '"Nunito"', { weight: 900, fill: '#ffffff' }); } });
   tint(body, col);
-  const inside = new THREE.Mesh(new THREE.PlaneGeometry(L * .96, Hb * .36), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff1d6').multiplyScalar(1.1) }));
-  inside.position.set(0, Hb * .23, -.006);
+  const inside = new THREE.Mesh(new THREE.PlaneGeometry(L * .96, Hb * .36), new THREE.MeshBasicMaterial({ color: new THREE.Color('#f6dfb4').multiplyScalar(1.0) }));
+  inside.position.set(0, Hb * .23, -.0095);
   const wheel = () => sheet({ U: S.U, w: R * 2.2, h: R * 2.2, ppm: 9000, draw: x => { x.fillStyle = '#2a2a30'; x.beginPath(); x.arc(0, 0, R, 0, TAU); x.fill(); x.fillStyle = '#9a9aa0';
     x.beginPath(); x.arc(0, 0, R * .45, 0, TAU); x.fill(); x.fillStyle = '#2a2a30'; for (let k = 0; k < 5; k++) { const a = k * TAU / 5; x.beginPath(); x.arc(Math.cos(a) * R * .25, Math.sin(a) * R * .25, R * .07, 0, TAU); x.fill(); } } });
   const wb = wheel(), wf = wheel(); wb.position.set(-L * .3, -Hb * .42, .0008); wf.position.set(L * .3, -Hb * .42, .0008);
   const head = glow(S, .02, '#ffe2a8'); S.scene.remove(head); head.position.set(L * .5, -Hb * .2, .002);
   g.add(inside, body, wb, wf, head); g.position.z = z; S.scene.add(g);
   const Sin = { U: S.U, scene: g };
-  const rider = (kind, opts) => character(Sin, kind, -.003, opts);   // riders stand behind the body sheet
+  const rider = (kind, opts) => { const p = character(Sin, kind, -.006, opts); p.legs.forEach(l => { l.hip.visible = false; }); return p; };   // riders stand behind the body sheet (front arm reaches z +.0054)
   const winY = Hb * .23;   // window band centre (local)
   return { g, L, Hb, R, head, WIN, DRV, rider, winY,
     // feet height (local) that puts a character's head in the window band: head centre ≈ .037 (kid) / .054 (adult) above the feet

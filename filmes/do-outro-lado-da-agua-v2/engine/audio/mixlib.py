@@ -42,7 +42,7 @@ def train_run(d, v=1.):
     x = t_(d); out = lp(brown(d), 400) * .5
     for k in np.arange(0, d, .42): c = norm(lp(noise(.08), 900) * env_exp(.08, .015)); s = int(k * SR); out[s:s + len(c)] += c[:len(out) - s] * .8; s2 = int((k + .12) * SR); out[s2:s2 + len(c)] += c[:len(out) - s2] * .6
     return norm(out) * v
-def coin(v=1.): return norm(chime(3200, .5) + chime(4100, .4) * .6) * v
+def coin(v=1.): return norm(chime(3200, .5) + chime(4100, .5) * .6) * v
 def machine_hum(d, v=1.): x = t_(d); return norm(np.sin(2 * np.pi * 60 * x) * .4 + np.sin(2 * np.pi * 120 * x) * .2 + bp(noise(d), 300, 600) * .1) * v
 def beep(f=880, d=.12, v=1.): x = t_(d); return norm(np.sign(np.sin(2 * np.pi * f * x)) * .3 * np.minimum(1, (d - x) / .01)) * v
 def clank(v=1.): d = .5; x = t_(d); return norm(sum(np.sin(2 * np.pi * f * x) * np.exp(-x / .08) for f in (420, 1130, 2210)) + bp(noise(d), 800, 3000) * np.exp(-x / .02)) * v

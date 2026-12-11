@@ -8,5 +8,15 @@
   "texto": "Atenção, senhores passageiros. O último trem da noite parte da plataforma nove. Não esqueçam o seu reflexo.",
   "whisper": "Atenção senhores passageiros, o último trem da noite parte da plataforma 9, não esqueçam o seu reflexo.",
   "concordancia": 0.941
+ },
+ "maquina": {
+  "texto": "Bem-vindo. Insira uma moeda. Esta máquina vende lembranças. Obrigado pela preferência.",
+  "whisper": "Bem-vindo! Insira uma moeda. Esta máquina vende lembranças. Obrigado pela preferência.",
+  "concordancia": 1.0
+ },
+ "sombra": {
+  "texto": "Vai chover pra cima hoje, menino. Quem anda sem guarda-chuva acaba molhando a alma.",
+  "whisper": "Vai chover pra cima hoje, menino. Quem anda sem guarda-chuva acaba molhando a alma.",
+  "concordancia": 1.0
  }
 }

@@ -14,7 +14,7 @@ V = os.path.join(HERE, 'voices')
 lines = json.load(open(os.path.join(V, 'lines.json'), encoding='utf-8')); order = [l['id'] for l in lines]; LI = {l['id']: l for l in lines}
 dur = json.load(open(os.path.join(V, 'dur.json'))) if os.path.exists(os.path.join(V, 'dur.json')) else {}
 DRAFT = [k for k in order if k not in dur or not os.path.exists(os.path.join(V, k + '.wav'))]
-for k in DRAFT: dur[k] = round(len(LI[k]['text'].split()) * .37 + .35, 3)   # draft timing (voice not generated yet): estimated from the word count
+for k in DRAFT: dur[k] = round(len(LI[k]['text'].split()) * .232 + .3, 3)   # draft timing (voice not generated yet): word count, calibrated on ep01's real voices
 if DRAFT: print('RASCUNHO: sem voz para', DRAFT)
 NAMES = {'tomo': 'Tomo', 'juninho': 'Juninho', 'mae': 'Mãe', 'valdir': 'Seu Valdir', 'vo': 'Vó', 'haru': 'Haru', 'garcom': 'Garçom', 'chefe': 'Chefe da estação', 'maquina': 'Máquina', 'sombra': 'A Sombra', 'tomi': 'Tomi'}
 DUR = EP['DUR']; AT = {}; HIT = {}

@@ -1,0 +1,60 @@
+1
+00:00:01,700 --> 00:00:03,660
+Máquina: Bem-vindo. Esta máquina vende lembranças.
+
+2
+00:00:05,760 --> 00:00:09,344
+A máquina estava ali desde sempre. Só que ninguém olhava para ela.
+
+3
+00:00:11,244 --> 00:00:13,204
+Juninho: Vende lembrança? Tem de chocolate?
+
+4
+00:00:14,104 --> 00:00:17,224
+Máquina: Insira uma moeda. Ou um desejo. De preferência, uma moeda.
+
+5
+00:00:21,224 --> 00:00:23,184
+Coloquei a moeda na abertura.
+
+6
+00:00:25,084 --> 00:00:27,972
+Tomo: Deixa que eu escolho. Eu sou ótimo de escolher.
+
+7
+00:00:28,472 --> 00:00:30,896
+Você escolheu o botão que brilha mais.
+
+8
+00:00:31,196 --> 00:00:33,156
+Tomo: Exatamente. Viu? Ótimo de escolher.
+
+9
+00:00:38,156 --> 00:00:41,044
+A máquina tremeu, apitou e devolveu uma pequena lanterna.
+
+10
+00:00:41,744 --> 00:00:43,936
+Máquina: Lembrança número um: o primeiro verão.
+
+11
+00:00:46,436 --> 00:00:52,340
+Era a lanterna de papel da minha vó. Do festival em que eu me perdi, pequeno.
+
+12
+00:00:55,040 --> 00:00:58,160
+Vó: Segura firme, Tomi. Quem segura a luz nunca se perde.
+
+13
+00:01:00,660 --> 00:01:02,852
+Eu tinha esquecido a voz dela.
+
+14
+00:01:03,752 --> 00:01:06,640
+Tomo: Eu não. Eu guardo tudo o que você esquece.
+
+15
+00:01:11,140 --> 00:01:14,492
+A lanterna escapou da minha mão e voou. Rumo ao festival.
+

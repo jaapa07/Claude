@@ -3,7 +3,98 @@
  "title": "O Guarda-Chuva",
  "next": "A Máquina de Desejos",
  "DUR": 90,
- "AT": {},
- "HIT": {},
- "SHOTS": []
+ "AT": {
+  "L1": 1.2,
+  "L2": "after:L1+3",
+  "L3": "after:L2+3.2",
+  "L4": "after:L3+2.6",
+  "L5": "after:L4+5",
+  "L6": "after:L5+1.6",
+  "L7": "after:L6+1.4",
+  "L8": "after:L7+5.5",
+  "L9": "after:L8+2.6",
+  "L10": "after:L9+2",
+  "L11": "after:L10+4",
+  "L12": "after:L11+3",
+  "L13": "after:L12+2",
+  "L14": "after:L13+4.5"
+ },
+ "HIT": {
+  "jun": "L3-1.8",
+  "openA": "L4+0.5",
+  "openB": "L4.end-0.9",
+  "splash": "L7.end+0.2",
+  "freeze": "L8+0.6",
+  "reach": "L10-0.7",
+  "flinch": "L10+0.1",
+  "spin": "L14+0.4",
+  "go": "L14+2.6",
+  "lit": "L14.end-0.6",
+  "run": "L14.end+2.4"
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0,
+   "cut"
+  ],
+  [
+   "S1",
+   "L2-0.8",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S2",
+   "L3-2.2",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S3",
+   "L4-0.4",
+   "cut"
+  ],
+  [
+   "S4",
+   "L4.end+1.2",
+   "cut"
+  ],
+  [
+   "S5",
+   "L6-0.4",
+   "cut"
+  ],
+  [
+   "S6",
+   "L8-0.6",
+   "dissolve"
+  ],
+  [
+   "S7",
+   "L10-1.0",
+   "cut"
+  ],
+  [
+   "S8",
+   "L12-0.5",
+   "cut"
+  ],
+  [
+   "S9",
+   "L14-0.4",
+   "cut"
+  ],
+  [
+   "S10",
+   "L14.end+1.6",
+   "slow"
+  ]
+ ]
 }

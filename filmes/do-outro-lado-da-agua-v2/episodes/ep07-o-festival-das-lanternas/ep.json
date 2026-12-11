@@ -3,7 +3,102 @@
  "title": "O Festival das Lanternas",
  "next": "O Dia em que Trocaram de Lugar",
  "DUR": 90,
- "AT": {},
- "HIT": {},
- "SHOTS": []
+ "AT": {
+  "L1": 1.6,
+  "L2": "after:L1+2.4",
+  "L3": "after:L2+2.6",
+  "L4": "after:L3+1.6",
+  "L5": "after:L4+4.0",
+  "L6": "after:L5+1.8",
+  "L7": "after:L6+2.0",
+  "L8": "after:L7+1.0",
+  "L9": "after:L8+3.6",
+  "L10": "after:L9+2.4",
+  "L11": "after:L10+1.4",
+  "L12": "after:L11+4.4",
+  "L13": "after:L12+2.2",
+  "L14": "after:L13+4.8",
+  "L15": "after:L14+1.4"
+ },
+ "HIT": {
+  "point": "L2+0.4",
+  "dance": "L4-0.4",
+  "shake": "L6+0.3",
+  "crouch": "L7-1.0",
+  "whisper": "L10",
+  "turn": "L10.end-1.0",
+  "proud": "L11+0.6",
+  "light": "L12+0.4",
+  "whirl": "L14+0.2",
+  "spin": "L15.end+0.5"
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0,
+   "cut"
+  ],
+  [
+   "S1",
+   "L2-0.8",
+   "cut"
+  ],
+  [
+   "S2",
+   "L3-0.6",
+   "dissolve"
+  ],
+  [
+   "S3",
+   "L4-1.0",
+   "cut"
+  ],
+  [
+   "S4",
+   "L5-0.6",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S5",
+   "L6-0.5",
+   "cut"
+  ],
+  [
+   "S6",
+   "L7-1.4",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S7",
+   "L9-0.6",
+   "cut"
+  ],
+  [
+   "S8",
+   "L11-0.4",
+   "cut"
+  ],
+  [
+   "S9",
+   "L12-0.6",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S10",
+   "L14-0.5",
+   "cut"
+  ]
+ ]
 }

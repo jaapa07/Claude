@@ -3,7 +3,101 @@
  "title": "A Máquina de Desejos",
  "next": "O Festival das Lanternas",
  "DUR": 90,
- "AT": {},
- "HIT": {},
- "SHOTS": []
+ "AT": {
+  "L1": 1.8,
+  "L2": "after:L1+2.6",
+  "L3": "after:L2+2.4",
+  "L4": "after:L3+1.4",
+  "L5": "after:L4+4.5",
+  "L6": "after:L5+2.4",
+  "L7": "after:L6+1.0",
+  "L8": "after:L7+0.8",
+  "L9": "after:L8+5.5",
+  "L10": "after:L9+1.2",
+  "L11": "after:L10+3.0",
+  "L12": "after:L11+3.2",
+  "L13": "after:L12+3.0",
+  "L14": "after:L13+1.4",
+  "L15": "after:L14+5.0"
+ },
+ "HIT": {
+  "wake": "L1-1.0",
+  "press": "L3+0.4",
+  "coin": "L5+1.0",
+  "clink": "L5.end+0.4",
+  "pick": "L6.end+0.4",
+  "push": "L8-0.3",
+  "shake": "L9-0.6",
+  "drop": "L9.end-0.6",
+  "grab": "L9.end+0.4",
+  "light": "L11+1.0",
+  "flash": "L11+3.6",
+  "give": "L12+0.4",
+  "fly": "L15+0.6"
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0,
+   "cut"
+  ],
+  [
+   "S1",
+   "L2-0.6",
+   "dissolve"
+  ],
+  [
+   "S2",
+   "L3-1.0",
+   "cut"
+  ],
+  [
+   "S3",
+   "L5-0.4",
+   "cut"
+  ],
+  [
+   "S4",
+   "L6-0.6",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S5",
+   "L7-0.4",
+   "water",
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  [
+   "S6",
+   "L9-1.0",
+   "cut"
+  ],
+  [
+   "S7",
+   "L10-0.5",
+   "cut"
+  ],
+  [
+   "S8",
+   "hit:flash-0.8",
+   "dissolve"
+  ],
+  [
+   "S9",
+   "L13-0.7",
+   "dissolve"
+  ],
+  [
+   "S10",
+   "L15-0.6",
+   "slow"
+  ]
+ ]
 }
