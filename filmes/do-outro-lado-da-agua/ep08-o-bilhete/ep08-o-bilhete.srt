@@ -1,60 +1,76 @@
 1
-00:00:00,180 --> 00:00:05,040
+00:00:00,180 --> 00:00:03,491
 Eu escrevi uma carta de amor. Meu reflexo leu primeiro.
 
 2
-00:00:05,650 --> 00:00:11,200
+00:00:04,480 --> 00:00:08,349
 Era pra Lara, da minha turma. 3 linhas. Reescrevi 20 vezes.
 
 3
-00:00:12,680 --> 00:00:17,410
-No recreio, o bilhete escorregou e caiu no bebedouro.
+00:00:08,950 --> 00:00:12,213
+Tomo · o reflexo: 20 versões. Eu li todas. A 14ª era a melhor.
 
 4
-00:00:19,190 --> 00:00:22,190
-Tomo · o reflexo: Opa! Chegou correspondência!
+00:00:14,380 --> 00:00:17,534
+No recreio, o bilhete escorregou e caiu no bebedouro.
 
 5
-00:00:23,090 --> 00:00:27,540
-Tomo · o reflexo: "Querida Aral. Você é a menina mais adnil da sala."
+00:00:20,090 --> 00:00:22,389
+Tomo · o reflexo: Opa! Chegou correspondência!
 
 6
-00:00:28,740 --> 00:00:33,950
-Ele leu tudo ao contrário. Em voz alta. Pro Japão inteiro.
+00:00:23,770 --> 00:00:26,833
+Tomo · o reflexo: "Querida Aral. Você é a menina mais adnil da sala."
 
 7
-00:00:35,430 --> 00:00:41,260
-Tomo · o reflexo: No Japão, carta de amor se entrega com as duas mãos e uma reverência.
+00:00:28,600 --> 00:00:32,152
+Ele leu tudo ao contrário. Em voz alta. Pro Japão inteiro.
 
 8
-00:00:42,160 --> 00:00:46,950
-Só que a carta estava ensopada. E a Lara estava vindo.
+00:00:32,760 --> 00:00:35,530
+Tomo · o reflexo: Eu achei lindo. Principalmente a parte da Aral.
 
 9
-00:00:47,270 --> 00:00:51,240
-Juninho: Vai, Tomi! Fala logo, que ela tá chegando!
+00:00:37,690 --> 00:00:41,633
+Tomo · o reflexo: No Japão, carta de amor se entrega com as duas mãos e uma reverência.
 
 10
-00:00:52,430 --> 00:00:57,020
-Então eu fiz a coisa mais brasileira da minha vida.
+00:00:43,020 --> 00:00:46,137
+Só que a carta estava ensopada. E a Lara estava vindo.
 
 11
-00:00:57,920 --> 00:01:01,610
-Lara, eu gosto de você. Pronto. Falei.
+00:00:46,730 --> 00:00:49,594
+Juninho: Vai, Tomi! Fala logo, que ela tá chegando!
 
 12
-00:01:03,390 --> 00:01:08,120
-Ela riu. E eu achei que ia derreter no meio do pátio.
+00:00:50,200 --> 00:00:53,573
+Meu coração tava batendo mais alto que o sinal do recreio.
 
 13
-00:01:09,020 --> 00:01:10,570
-Lara: Também.
+00:00:55,340 --> 00:00:58,102
+Então eu fiz a coisa mais brasileira da minha vida.
 
 14
-00:01:12,350 --> 00:01:18,180
-Tomo · o reflexo: Sem papel, sem reverência, e funcionou? Esse Brasil é muito estranho.
+00:00:59,490 --> 00:01:01,954
+Lara, eu gosto de você. Pronto. Falei.
 
 15
-00:01:19,080 --> 00:01:23,250
+00:01:04,510 --> 00:01:07,666
+Ela riu. E eu achei que ia derreter no meio do pátio.
+
+16
+00:01:09,050 --> 00:01:10,390
+Lara: Também.
+
+17
+00:01:10,370 --> 00:01:12,889
+Juninho: Ééé! Eu sabia! Eu sempre soube!
+
+18
+00:01:15,440 --> 00:01:19,239
+Tomo · o reflexo: Sem papel, sem reverência, e funcionou? Esse Brasil é muito estranho.
+
+19
+00:01:20,620 --> 00:01:23,246
 Às vezes, a coisa mais corajosa é falar alto.
 

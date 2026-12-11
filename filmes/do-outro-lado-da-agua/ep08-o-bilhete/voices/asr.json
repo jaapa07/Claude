@@ -83,5 +83,15 @@
   "texto": "Eu achei lindo. Principalmente a parte da Aral.",
   "whisper": "Eu achei lindo, principalmente a parte da aral.",
   "concordancia": 1.0
+ },
+ "B3": {
+  "texto": "Meu coração tava batendo mais alto que o sinal do recreio.",
+  "whisper": "Meu coração tava batendo mais alto que o sinal do recreio.",
+  "concordancia": 1.0
+ },
+ "B4": {
+  "texto": "Ééé! Eu sabia! Eu sempre soube!",
+  "whisper": "É! Eu sabia! Eu sempre soube!",
+  "concordancia": 0.833
  }
 }

@@ -8,125 +8,157 @@
  "L": {
   "L1": {
    "at": 0.3,
-   "dur": 4.29,
-   "end": 4.59,
+   "dur": 2.741,
+   "end": 3.041,
    "who": "tomi"
   },
   "L2": {
-   "at": 5.77,
-   "dur": 4.98,
-   "end": 10.75,
+   "at": 4.6,
+   "dur": 3.299,
+   "end": 7.899,
    "who": "tomi"
   },
+  "B1": {
+   "at": 9.07,
+   "dur": 2.693,
+   "end": 11.763,
+   "who": "tomo"
+  },
   "L3": {
-   "at": 12.8,
-   "dur": 4.16,
-   "end": 16.96,
+   "at": 14.5,
+   "dur": 2.584,
+   "end": 17.084,
    "who": "tomi"
   },
   "L4": {
-   "at": 19.31,
-   "dur": 2.43,
-   "end": 21.74,
+   "at": 20.21,
+   "dur": 1.729,
+   "end": 21.939,
    "who": "tomo"
   },
   "L5": {
-   "at": 23.21,
-   "dur": 3.88,
-   "end": 27.09,
+   "at": 23.89,
+   "dur": 2.493,
+   "end": 26.383,
    "who": "tomo"
   },
   "L6": {
-   "at": 28.86,
-   "dur": 4.64,
-   "end": 33.5,
+   "at": 28.72,
+   "dur": 2.982,
+   "end": 31.702,
    "who": "tomi"
   },
+  "B2": {
+   "at": 32.88,
+   "dur": 2.2,
+   "end": 35.08,
+   "who": "tomo"
+  },
   "L7": {
-   "at": 35.55,
-   "dur": 5.26,
-   "end": 40.81,
+   "at": 37.81,
+   "dur": 3.373,
+   "end": 41.183,
    "who": "tomo"
   },
   "L8": {
-   "at": 42.28,
-   "dur": 4.22,
-   "end": 46.5,
+   "at": 43.14,
+   "dur": 2.547,
+   "end": 45.687,
    "who": "tomi"
   },
   "L9": {
-   "at": 47.39,
-   "dur": 3.4,
-   "end": 50.79,
+   "at": 46.85,
+   "dur": 2.294,
+   "end": 49.144,
    "who": "juninho"
   },
+  "B3": {
+   "at": 50.32,
+   "dur": 2.803,
+   "end": 53.123,
+   "who": "tomi"
+  },
   "L10": {
-   "at": 52.55,
-   "dur": 4.02,
-   "end": 56.57,
+   "at": 55.46,
+   "dur": 2.192,
+   "end": 57.652,
    "who": "tomi"
   },
   "L11": {
-   "at": 58.04,
-   "dur": 3.12,
-   "end": 61.16,
+   "at": 59.61,
+   "dur": 1.894,
+   "end": 61.504,
    "who": "tomi"
   },
   "L12": {
-   "at": 63.51,
-   "dur": 4.16,
-   "end": 67.67,
+   "at": 64.63,
+   "dur": 2.586,
+   "end": 67.216,
    "who": "tomi"
   },
   "L13": {
-   "at": 69.14,
-   "dur": 0.98,
-   "end": 70.12,
+   "at": 69.17,
+   "dur": 0.349,
+   "end": 69.519,
    "who": "lara"
   },
+  "B4": {
+   "at": 70.49,
+   "dur": 1.949,
+   "end": 72.439,
+   "who": "juninho"
+  },
   "L14": {
-   "at": 72.47,
-   "dur": 5.26,
-   "end": 77.73,
+   "at": 75.56,
+   "dur": 3.229,
+   "end": 78.789,
    "who": "tomo"
   },
   "L15": {
-   "at": 79.2,
-   "dur": 3.6,
-   "end": 82.8,
+   "at": 80.74,
+   "dur": 2.056,
+   "end": 82.796,
    "who": "tomi"
   }
  },
  "HIT": {
   "L1": 0.3,
-  "L1_e": 4.59,
-  "L2": 5.77,
-  "L2_e": 10.75,
-  "L3": 12.8,
-  "L3_e": 16.96,
-  "L4": 19.31,
-  "L4_e": 21.74,
-  "L5": 23.21,
-  "L5_e": 27.09,
-  "L6": 28.86,
-  "L6_e": 33.5,
-  "L7": 35.55,
-  "L7_e": 40.81,
-  "L8": 42.28,
-  "L8_e": 46.5,
-  "L9": 47.39,
-  "L9_e": 50.79,
-  "L10": 52.55,
-  "L10_e": 56.57,
-  "L11": 58.04,
-  "L11_e": 61.16,
-  "L12": 63.51,
-  "L12_e": 67.67,
-  "L13": 69.14,
-  "L13_e": 70.12,
-  "L14": 72.47,
-  "L14_e": 77.73,
-  "L15": 79.2,
+  "L1_e": 3.04,
+  "L2": 4.6,
+  "L2_e": 7.9,
+  "B1": 9.07,
+  "B1_e": 11.76,
+  "L3": 14.5,
+  "L3_e": 17.08,
+  "L4": 20.21,
+  "L4_e": 21.94,
+  "L5": 23.89,
+  "L5_e": 26.38,
+  "L6": 28.72,
+  "L6_e": 31.7,
+  "B2": 32.88,
+  "B2_e": 35.08,
+  "L7": 37.81,
+  "L7_e": 41.18,
+  "L8": 43.14,
+  "L8_e": 45.69,
+  "L9": 46.85,
+  "L9_e": 49.14,
+  "B3": 50.32,
+  "B3_e": 53.12,
+  "L10": 55.46,
+  "L10_e": 57.65,
+  "L11": 59.61,
+  "L11_e": 61.5,
+  "L12": 64.63,
+  "L12_e": 67.22,
+  "L13": 69.17,
+  "L13_e": 69.52,
+  "B4": 70.49,
+  "B4_e": 72.44,
+  "L14": 75.56,
+  "L14_e": 78.79,
+  "L15": 80.74,
   "L15_e": 82.8,
   "M": 84.0
  },
@@ -143,27 +175,27 @@
   ],
   [
    "S2",
-   12.3,
+   14.0,
    "cut"
   ],
   [
    "S3",
-   22.71,
+   23.39,
    "cut"
   ],
   [
    "S4",
-   35.05,
+   37.31,
    "cut"
   ],
   [
    "S5",
-   52.05,
+   54.96,
    "cut"
   ],
   [
    "S6",
-   71.97,
+   75.06,
    "dissolve"
   ],
   [
@@ -176,119 +208,151 @@
   {
    "id": "L1",
    "t0": 0.18,
-   "t1": 5.04,
+   "t1": 3.491,
    "who": "tomi",
    "html": "Eu escrevi uma <em>carta de amor</em>. Meu reflexo <em>leu primeiro</em>.",
    "text": "Eu escrevi uma carta de amor. Meu reflexo leu primeiro."
   },
   {
    "id": "L2",
-   "t0": 5.65,
-   "t1": 11.2,
+   "t0": 4.48,
+   "t1": 8.349,
    "who": "tomi",
    "html": "Era pra Lara, da minha turma. <em>3 linhas</em>. Reescrevi <em>20 vezes</em>.",
    "text": "Era pra Lara, da minha turma. 3 linhas. Reescrevi 20 vezes."
   },
   {
+   "id": "B1",
+   "t0": 8.95,
+   "t1": 12.213,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span><em>20 versões</em>. Eu li todas. A 14ª era <em>a melhor</em>.",
+   "text": "20 versões. Eu li todas. A 14ª era a melhor."
+  },
+  {
    "id": "L3",
-   "t0": 12.68,
-   "t1": 17.41,
+   "t0": 14.38,
+   "t1": 17.534,
    "who": "tomi",
    "html": "No recreio, o bilhete escorregou e caiu <em>no bebedouro</em>.",
    "text": "No recreio, o bilhete escorregou e caiu no bebedouro."
   },
   {
    "id": "L4",
-   "t0": 19.19,
-   "t1": 22.19,
+   "t0": 20.09,
+   "t1": 22.389,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Opa! Chegou <em>correspondência</em>!",
    "text": "Opa! Chegou correspondência!"
   },
   {
    "id": "L5",
-   "t0": 23.09,
-   "t1": 27.54,
+   "t0": 23.77,
+   "t1": 26.833,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>&quot;Querida <em>Aral</em>. Você é a menina mais <em>adnil</em> da sala.&quot;",
    "text": "\"Querida Aral. Você é a menina mais adnil da sala.\""
   },
   {
    "id": "L6",
-   "t0": 28.74,
-   "t1": 33.95,
+   "t0": 28.6,
+   "t1": 32.152,
    "who": "tomi",
    "html": "Ele leu tudo <em>ao contrário</em>. Em voz alta. Pro <em>Japão inteiro</em>.",
    "text": "Ele leu tudo ao contrário. Em voz alta. Pro Japão inteiro."
   },
   {
+   "id": "B2",
+   "t0": 32.76,
+   "t1": 35.53,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Eu achei lindo. Principalmente a parte da <em>Aral</em>.",
+   "text": "Eu achei lindo. Principalmente a parte da Aral."
+  },
+  {
    "id": "L7",
-   "t0": 35.43,
-   "t1": 41.26,
+   "t0": 37.69,
+   "t1": 41.633,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>No Japão, carta de amor se entrega com <em>as duas mãos</em> e uma reverência.",
    "text": "No Japão, carta de amor se entrega com as duas mãos e uma reverência."
   },
   {
    "id": "L8",
-   "t0": 42.16,
-   "t1": 46.95,
+   "t0": 43.02,
+   "t1": 46.137,
    "who": "tomi",
    "html": "Só que a carta estava <em>ensopada</em>. E a Lara estava <em>vindo</em>.",
    "text": "Só que a carta estava ensopada. E a Lara estava vindo."
   },
   {
    "id": "L9",
-   "t0": 47.27,
-   "t1": 51.24,
+   "t0": 46.73,
+   "t1": 49.594,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Vai, Tomi! <em>Fala logo</em>, que ela tá chegando!",
    "text": "Vai, Tomi! Fala logo, que ela tá chegando!"
   },
   {
+   "id": "B3",
+   "t0": 50.2,
+   "t1": 53.573,
+   "who": "tomi",
+   "html": "Meu coração tava batendo <em>mais alto</em> que o sinal do recreio.",
+   "text": "Meu coração tava batendo mais alto que o sinal do recreio."
+  },
+  {
    "id": "L10",
-   "t0": 52.43,
-   "t1": 57.02,
+   "t0": 55.34,
+   "t1": 58.102,
    "who": "tomi",
    "html": "Então eu fiz a coisa <em>mais brasileira</em> da minha vida.",
    "text": "Então eu fiz a coisa mais brasileira da minha vida."
   },
   {
    "id": "L11",
-   "t0": 57.92,
-   "t1": 61.61,
+   "t0": 59.49,
+   "t1": 61.954,
    "who": "tomi",
    "html": "Lara, eu <em>gosto de você</em>. Pronto. <em>Falei.</em>",
    "text": "Lara, eu gosto de você. Pronto. Falei."
   },
   {
    "id": "L12",
-   "t0": 63.39,
-   "t1": 68.12,
+   "t0": 64.51,
+   "t1": 67.666,
    "who": "tomi",
    "html": "Ela riu. E eu achei que ia <em>derreter</em> no meio do pátio.",
    "text": "Ela riu. E eu achei que ia derreter no meio do pátio."
   },
   {
    "id": "L13",
-   "t0": 69.02,
-   "t1": 70.57,
+   "t0": 69.05,
+   "t1": 70.39,
    "who": "lara",
    "html": "<span class=\"who\">Lara</span><em>Também.</em>",
    "text": "Também."
   },
   {
+   "id": "B4",
+   "t0": 70.37,
+   "t1": 72.889,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Ééé! Eu sabia! Eu <em>sempre soube</em>!",
+   "text": "Ééé! Eu sabia! Eu sempre soube!"
+  },
+  {
    "id": "L14",
-   "t0": 72.35,
-   "t1": 78.18,
+   "t0": 75.44,
+   "t1": 79.239,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Sem papel, sem reverência, e <em>funcionou</em>? Esse Brasil é <em>muito estranho</em>.",
    "text": "Sem papel, sem reverência, e funcionou? Esse Brasil é muito estranho."
   },
   {
    "id": "L15",
-   "t0": 79.08,
-   "t1": 83.25,
+   "t0": 80.62,
+   "t1": 83.246,
    "who": "tomi",
    "html": "Às vezes, a coisa mais corajosa é <em>falar alto</em>.",
    "text": "Às vezes, a coisa mais corajosa é falar alto."
