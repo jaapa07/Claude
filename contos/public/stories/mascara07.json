@@ -166,7 +166,7 @@
    "who": "yume",
    "at": 69.6,
    "text": "Kaito, sai daí!",
-   "seed": 707
+   "seed": 101
   },
   {
    "id": "g6",
@@ -178,7 +178,8 @@
    "id": "k6",
    "who": "kaito",
    "at": 80.2,
-   "text": "Sora, sou eu! Olha pra mim!"
+   "text": "Sora, sou eu! Olha pra mim!",
+   "seed": 707
   },
   {
    "id": "kg3",
