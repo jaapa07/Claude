@@ -124,8 +124,7 @@
    "who": "kaito",
    "at": 38.0,
    "text": "Não! Ele é meu irmão!",
-   "seed": 555,
-   "say": "Não, ele é meu irmão."
+   "num_step": 48
   },
   {
    "id": "gd2",

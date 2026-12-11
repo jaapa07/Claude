@@ -142,7 +142,7 @@
    "who": "kaito",
    "at": 56.4,
    "text": "Você tinha oito anos, Sora.",
-   "seed": 101
+   "seed": 303
   },
   {
    "id": "k5",
@@ -172,7 +172,8 @@
    "id": "y2",
    "who": "yume",
    "at": 74.6,
-   "text": "Kaito, acorda!"
+   "text": "Kaito, acorda!",
+   "seed": 909
   },
   {
    "id": "g3",

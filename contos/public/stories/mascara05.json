@@ -52,8 +52,8 @@
    "at": 2.8,
    "text": "Gōda!",
    "hook": true,
-   "say": "Ei, Gôda.",
-   "seed": 77
+   "say": "Gôda!",
+   "note": "gerada por clonagem (ref: mascara03/k3), seed 77"
   },
   {
    "id": "n1",
