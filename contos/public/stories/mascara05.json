@@ -95,7 +95,7 @@
    "who": "yume",
    "at": 27.0,
    "text": "Ali. A Sala dos Selos.",
-   "seed": 303
+   "seed": 909
   },
   {
    "id": "k2",
@@ -113,7 +113,8 @@
    "id": "y4",
    "who": "yume",
    "at": 40.2,
-   "text": "Projeto Transferência. Sujeito: Sora."
+   "text": "Projeto Transferência. Sujeito: Sora.",
+   "seed": 505
   },
   {
    "id": "y5",
@@ -137,13 +138,15 @@
    "id": "y6",
    "who": "yume",
    "at": 56.2,
-   "text": "Kaito. Respira. Olha pra mim."
+   "text": "Kaito. Respira. Olha pra mim.",
+   "seed": 101
   },
   {
    "id": "k4",
    "who": "kaito",
    "at": 59.6,
-   "text": "Tá. Tô aqui."
+   "text": "Tá. Tô aqui.",
+   "seed": 303
   },
   {
    "id": "gd2",
@@ -155,7 +158,8 @@
    "id": "g1",
    "who": "goda",
    "at": 72.0,
-   "text": "Ajoelhem."
+   "text": "Ajoelhem.",
+   "seed": 101
   },
   {
    "id": "g2",
@@ -174,7 +178,8 @@
    "who": "kaito",
    "at": 84.6,
    "text": "Eu vou te derrubar, Gōda!",
-   "say": "Eu vou te derrubar, Gôda!"
+   "say": "Eu vou te derrubar, Gôda!",
+   "seed": 909
   }
  ]
 }
