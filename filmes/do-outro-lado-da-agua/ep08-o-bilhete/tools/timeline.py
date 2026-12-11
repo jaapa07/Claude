@@ -6,7 +6,7 @@ HERE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.
 EP = json.load(open(os.path.join(HERE, 'ep.json'), encoding='utf-8'))
 dur = json.load(open(os.path.join(HERE, 'voices', 'dur.json')))
 lines = {l['id']: l for l in json.load(open(os.path.join(HERE, 'voices', 'lines.json'), encoding='utf-8'))}
-NAMES = {'tomo': 'Tomo · o reflexo', 'juninho': 'Juninho', 'mae': 'Mãe', 'valdir': 'Seu Valdir', 'cida': 'Dona Cida', 'haru': 'Haru'}
+NAMES = {'lara': 'Lara', 'tomo': 'Tomo · o reflexo', 'juninho': 'Juninho', 'mae': 'Mãe', 'valdir': 'Seu Valdir', 'cida': 'Dona Cida', 'haru': 'Haru'}
 AT = EP['AT']; ids = sorted(AT, key=lambda k: AT[k]); L = {}
 for k in ids: L[k] = {'at': AT[k], 'dur': dur[k], 'end': round(AT[k] + dur[k], 3), 'who': lines[k].get('who', 'tomi')}
 for a, b in zip(ids, ids[1:]): assert L[a]['end'] + .12 < L[b]['at'], f"{a} termina em {L[a]['end']} e {b} começa em {L[b]['at']}"

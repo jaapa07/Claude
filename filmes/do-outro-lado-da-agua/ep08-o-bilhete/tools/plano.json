@@ -1,0 +1,7 @@
+{"num": 8, "title": "O Bilhete", "next": "A Água Tá Secando", "END": 82.8, "motto": "S7", "motto_t": 84.0,
+ "seq": [["L1", 0.3, null, null], ["L2", 0.8, null, null],
+         ["L3", 1.4, "S2", "cut"], ["L4", 1.6, null, null],
+         ["L5", 1.0, "S3", "cut"], ["L6", 1.2, null, null],
+         ["L7", 1.4, "S4", "cut"], ["L8", 1.0, null, null], ["L9", 0.6, null, null],
+         ["L10", 1.2, "S5", "cut"], ["L11", 1.0, null, null], ["L12", 1.6, null, null], ["L13", 1.0, null, null],
+         ["L14", 1.6, "S6", "dissolve"], ["L15", 1.0, null, null]]}

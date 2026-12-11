@@ -23,12 +23,12 @@ export function icon(S, glyph, z, o = {}) {
 export function lakeLanterns(A, n = 13) {
   const R = mulberry(5), J = A.J, L = [];
   for (let i = 0; i < n; i++) {
-    const px = -.17 + i * (.36 / (n - 1)) + (R() - .5) * .012, py = .007 + R() * .006, z = -.038 + R() * .01;
+    const px = -.13 + i * (.26 / (n - 1)) + (R() - .5) * .01, py = .008 + R() * .016, z = -.045 - R() * .03;
     const m = sheet({ U: J.U, w: .012, h: .014, x: px, y: py, z, trans: .5, ppm: 12000, glow: 0, glowCol: '#ffc070',
       draw: x => { x.fillStyle = PAPER; x.beginPath(); x.roundRect(-.004, -.005, .008, .009, .0025); x.fill(); x.fillRect(-.0045, .004, .009, .0012); x.fillRect(-.0045, -.0058, .009, .0012); },
       glowDraw: x => { x.fillStyle = '#ffd08a'; x.beginPath(); x.roundRect(-.004, -.005, .008, .009, .0025); x.fill(); } });
-    tint(m, '#e9c38a', .6); J.scene.add(m);
-    const g = glow(J, .02, '#ffb860'); g.position.set(px, py, z + .002);
+    tint(m, '#e9c38a', .6); m.scale.set(1.6, 1.6, 1); J.scene.add(m);
+    const g = glow(J, .032, '#ffb860'); g.position.set(px, py, z + .002);
     L.push({ m, g, px, py, set(k, fl = 1) { m.material.emissiveIntensity = 2.6 * k * fl; g.userData.set(1.1 * k * fl); m.material.color.set('#e9c38a').multiplyScalar((.25 + .5 * k) / .604); } });
   }
   return L;
@@ -38,8 +38,8 @@ export function lantern(J, z) {
   const m = sheet({ U: J.U, w: .012, h: .016, z, trans: .5, ppm: 12000, glow: 0, glowCol: '#ffc070',
     draw: x => { x.fillStyle = PAPER; x.beginPath(); x.roundRect(-.004, -.005, .008, .01, .003); x.fill(); x.fillRect(-.0045, .005, .009, .0013); x.fillRect(-.0045, -.0062, .009, .0013); },
     glowDraw: x => { x.fillStyle = '#ffd08a'; x.beginPath(); x.roundRect(-.004, -.005, .008, .01, .003); x.fill(); } });
-  tint(m, '#e9c38a', .8); J.scene.add(m);
-  const g = glow(J, .022, '#ffb860');
+  tint(m, '#e9c38a', .8); m.scale.set(1.5, 1.5, 1); J.scene.add(m);
+  const g = glow(J, .03, '#ffb860');
   return { m, g, set(px, py, k, rot = 0) { m.position.set(px, py, z); m.rotation.z = rot; g.position.set(px, py, z + .002); m.material.emissiveIntensity = 2.4 * k; g.userData.set(k); } };
 }
 

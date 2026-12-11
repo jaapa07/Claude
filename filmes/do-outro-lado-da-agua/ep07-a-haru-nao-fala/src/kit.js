@@ -59,7 +59,7 @@ export function person(S, kind, z, col = '#101830') {
     } else if (kind === 'juninho') {
       for (const [dx, dy, r] of [[-.9, .6, .6], [-.3, 1.05, .62], [.4, 1.0, .58], [.95, .55, .5], [-1.05, .05, .5], [.0, .8, .7]]) { x.beginPath(); x.arc(hr * dx, hy + hr * dy, hr * r, 0, TAU); x.fill(); }   // curls
       x.beginPath(); x.moveTo(-H * .12, SH); x.lineTo(H * .12, SH); x.lineTo(H * .13, HIP - H * .02); x.lineTo(-H * .13, HIP - H * .02); x.closePath(); x.fill();   // loose t-shirt
-      cut(x, () => text(x, '10', 0, H * .58, H * .09, '"Nunito"', { weight: 900 }));
+      cut(x, () => { x.lineWidth = H * .016; x.beginPath(); x.moveTo(-H * .12, H * .62); x.lineTo(H * .12, H * .62); x.stroke(); });   // striped football shirt
     } else if (kind === 'haru') {
       x.beginPath(); x.arc(0, hy + hr * .1, hr * 1.25, Math.PI * .8, TAU * 1.06); x.fill(); x.fillRect(-hr * 1.25, hy - hr * .9, hr * .55, hr * 1.1); x.fillRect(hr * .75, hy - hr * .9, hr * .5, hr * .9);   // bob
       x.beginPath(); x.moveTo(-H * .09, SH); x.lineTo(H * .09, SH); x.lineTo(H * .17, H * .3); x.lineTo(-H * .17, H * .3); x.closePath(); x.fill();   // pinafore dress
