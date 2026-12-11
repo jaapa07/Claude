@@ -1,0 +1,67 @@
+{
+ "L1": {
+  "texto": "No outro mundo, a chuva caía para cima.",
+  "whisper": "No outro mundo a chuva caia pra cima.",
+  "concordancia": 0.875
+ },
+ "L2": {
+  "texto": "Normal. Aqui a chuva volta pra nuvem quando esquece alguma coisa.",
+  "whisper": "Normal! Aqui a chuva volta pra nuvem quando esquece alguma coisa!",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Tomi! Tá chovendo e você de guarda-chuva fechado?",
+  "whisper": "Tomiii, tá chovendo e você de guarda-chuva fechado?",
+  "concordancia": 0.889
+ },
+ "L4": {
+  "texto": "Abri o meu guarda-chuva. E o meu reflexo abriu o dele. Ao contrário.",
+  "whisper": "abri o meu guarda-chuva, e o meu reflexo abriu o dele, ao contrário.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Que foi? Assim pega mais chuva. Eu gosto de chuva.",
+  "whisper": "Que foi? Assim pega mais chuva, eu gosto de chuva!",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Você vai ficar encharcado.",
+  "whisper": "Você vai ficar encharcado.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Tomi. Eu sou feito de água.",
+  "whisper": "Tomy, eu sou feito de água!",
+  "concordancia": 0.833
+ },
+ "L8": {
+  "texto": "Então uma gota parou. Bem no meio. Entre o meu lado e o dele.",
+  "whisper": "Então uma gota parou, bem no meio, entre o meu lado e o dele.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "A gota... travou?",
+  "whisper": "A gota travou?",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Não encosta! Olha dentro.",
+  "whisper": "Não encosta! Olha dentro!",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Dentro dela havia uma moeda. Uma moeda com um furo no meio.",
+  "whisper": "Dentro dela havia uma moeda, uma moeda com um furo no meio.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Cinco ienes. A minha vó dizia que dá sorte.",
+  "whisper": "Cinco ienes. A minha vó dizia que dá sorte.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Dá mais que sorte. Vira ela.",
+  "whisper": "Dá mais que sorte, vira ela!",
+  "concordancia": 1.0
+ }
+}
