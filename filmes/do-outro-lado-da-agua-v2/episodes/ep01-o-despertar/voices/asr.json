@@ -33,5 +33,10 @@
   "texto": "Ô japonês! Tá conversando com poça agora?",
   "whisper": "Ô, japonês, tá conversando com poço agora?",
   "concordancia": 0.857
+ },
+ "L8": {
+  "texto": "Não! Quer dizer... foi ela que começou.",
+  "whisper": "Não! Quer dizer, foi ela que começou!",
+  "concordancia": 1.0
  }
 }
