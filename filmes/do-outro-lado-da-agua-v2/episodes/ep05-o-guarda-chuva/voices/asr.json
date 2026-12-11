@@ -63,5 +63,10 @@
   "texto": "Dá mais que sorte. Vira ela.",
   "whisper": "Dá mais que sorte, vira ela!",
   "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "A moeda girou sozinha e apontou para o fim da rua. Para uma máquina.",
+  "whisper": "A moeda girou sozinha e apontou para o fim da rua, para uma máquina.",
+  "concordancia": 1.0
  }
 }
