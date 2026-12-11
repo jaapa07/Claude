@@ -1,0 +1,12 @@
+{
+ "L1": {
+  "texto": "O mesmo gol aconteceu duas vezes: uma de dia, outra de madrugada.",
+  "whisper": "O mesmo gol aconteceu duas vezes, uma de dia e outra de madrugada.",
+  "concordancia": 0.96
+ },
+ "L2": {
+  "texto": "Japonês! Bora jogar bola? Tu fica no gol, que goleiro não precisa falar.",
+  "whisper": "Japonês, bora jogar bola, tu fica no gol que goleiro não precisa falar",
+  "concordancia": 1.0
+ }
+}
