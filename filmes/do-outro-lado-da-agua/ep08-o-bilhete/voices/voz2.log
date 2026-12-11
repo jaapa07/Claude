@@ -1,0 +1,3 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1017.50it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 224/313 [00:00<00:00, 2239.48it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3051.00it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 158/527 [00:00<00:00, 1492.51it/s]Loading weights:  58%|█████▊    | 308/527 [00:00<00:00, 1495.84it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2091.15it/s]
