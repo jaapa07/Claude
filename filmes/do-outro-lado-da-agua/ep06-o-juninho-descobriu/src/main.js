@@ -8,7 +8,7 @@ import * as SH from './shots.js';
 
 const W = 1080, H = 1920;
 const Q = new URLSearchParams(location.search), SSAA = +(Q.get('ssaa') || 1);
-const TL = await (await fetch('timeline.json')).json();
+const TL = await (await fetch('timeline.json')).json(); globalThis.__TL = TL;
 const FROM = Q.has('from') ? +Q.get('from') : 0, TO = Q.has('to') ? +Q.get('to') : TL.DUR;
 window.DUR = +(TO - FROM).toFixed(3);
 const BUILD = Object.fromEntries(Object.entries(SH).filter(([k]) => /^s\d/.test(k)).map(([k, f]) => [k.toUpperCase(), f]));
@@ -48,6 +48,7 @@ function overlay(s, t, a) {
   });
 }
 function R(t) {
+  globalThis.__T = t;
   let i = plan.findIndex(p => t >= p.start && t < p.end); if (i < 0) i = plan.length - 1;
   const p = plan[i], tl = t - p.start; let g, mixB = 0;
   if (i > 0 && p.in.type === 'dissolve' && tl < p.in.dur) { draw(i - 1, t, pipe.rtA); g = draw(i, t, pipe.rtB); mixB = ss(tl / p.in.dur); gc([i - 1, i]); }

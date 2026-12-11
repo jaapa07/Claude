@@ -29,6 +29,15 @@ const part = (U, o) => sheet({ U, trans: .05, ppm: 14000, finish: { rimPx: 2, un
 const leg = (x, len, w, shoe = true) => { x.beginPath(); x.roundRect(-w / 2, -len, w, len + w * .5, w * .45); x.fill(); if (shoe) { x.beginPath(); x.ellipse(w * .45, -len + w * .25, w * .95, w * .5, 0, 0, TAU); x.fill(); } };
 const arm = (x, len, w) => { x.beginPath(); x.roundRect(-w / 2, -len, w, len + w * .4, w * .5); x.fill(); x.beginPath(); x.arc(0, -len, w * .7, 0, TAU); x.fill(); };
 
+// 0…1 envelope while this kind's own voice line plays (timeline exposed by main.js as globalThis.__TL)
+const VOZ = { tomi: 'tomi', tomo: 'tomo', juninho: 'juninho', haru: 'haru', mae: 'mae', cida: 'cida', lara: 'lara', driver: 'valdir', helper: 'cida' };
+let SEED = 0;
+function talking(kind, T) {
+  const who = VOZ[kind], L = globalThis.__TL?.L; if (!who || !L) return 0;
+  for (const q of Object.values(L)) if (q.who === who && T > q.at - .1 && T < q.end + .15) { const u = Math.min(T - q.at + .1, q.end + .15 - T); return (who === 'tomi' ? .6 : 1) * clamp(u / .25); }
+  return 0;
+}
+
 // person: kind 'nurse' | 'boy' | 'driver' | 'helper'. Local origin at the feet (y = 0); hip at HIP.
 export function person(S, kind, z, col = '#101830') {
   const { U } = S, g = new THREE.Group(), H = .034, HIP = H * .47, SH = H * .79;
@@ -85,7 +94,7 @@ export function person(S, kind, z, col = '#101830') {
   for (const m of [lb, lf, ab, af]) tint(m, col, kind === 'boy' ? 1 : 1); tint(body, col);
   ab.material.color.multiplyScalar(.75); lb.material.color.multiplyScalar(.75);
   g.add(lb, ab, body, lf, af); g.position.z = z; S.scene.add(g);
-  const P = { g, body, lb, lf, ab, af, H, HIP, SH, k: 1,
+  const P = { g, body, lb, lf, ab, af, H, HIP, SH, k: 1, seed: (SEED++ * 2.39) % TAU,
     // phase: walking cycle in radians; amp: 0 standing … 1 walking; dir: +1 facing right, −1 left
     pose(px, py, o = {}) {
       const dir = o.dir ?? 1, ph = o.ph ?? 0, amp = o.amp ?? 0;
@@ -95,6 +104,14 @@ export function person(S, kind, z, col = '#101830') {
       ab.rotation.z = -amp * .35 * Math.sin(ph) + (o.armB ?? 0); af.rotation.z = amp * .35 * Math.sin(ph) + (o.armF ?? 0);
       if (o.legB !== undefined) lb.rotation.z = o.legB; if (o.legF !== undefined) lf.rotation.z = o.legF;
       body.rotation.z = o.lean ?? 0; g.visible = o.vis ?? true;
+      // —— vida: breathing when still, gestures while the character's own line plays, torso sway on the walk ——
+      if (o.still) return;
+      const T = globalThis.__T ?? 0, s = P.seed, idle = 1 - clamp(amp), tk = talking(kind, T);
+      body.rotation.z += idle * .022 * Math.sin(T * 1.9 + s) + amp * .05 * Math.sin(ph * 2) + tk * (.045 * Math.sin(T * 10.5 + s) + .03 * Math.sin(T * 3.7 + s));
+      g.position.y += idle * H * .004 * Math.max(0, Math.sin(T * 1.9 + s + 1)) * k;
+      ab.rotation.z += idle * .05 * Math.sin(T * 1.9 + s + .6);
+      const big = Math.abs(o.armF ?? 0) > 1.2;   // already mid-gesture (wave, point): let it be
+      af.rotation.z += idle * .06 * Math.sin(T * 1.9 + s + .3) + (big ? .12 * tk * Math.sin(T * 7 + s) : tk * (.55 + .35 * Math.sin(T * 5.3 + s) + .2 * Math.sin(T * 8.9 + s)));
     } };
   return P;
 }
