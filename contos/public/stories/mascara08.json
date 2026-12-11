@@ -52,7 +52,7 @@
    "at": 1.7,
    "text": "Não! Eu não vou!",
    "hook": true,
-   "seed": 505
+   "seed": 909
   },
   {
    "id": "kg1",
@@ -64,7 +64,8 @@
    "id": "k1",
    "who": "kaito",
    "at": 10.0,
-   "text": "Ele é meu irmão. Eu não vou bater nele."
+   "text": "Ele é meu irmão. Eu não vou bater nele.",
+   "seed": 303
   },
   {
    "id": "y1",
@@ -88,13 +89,15 @@
    "id": "k2",
    "who": "kaito",
    "at": 25.0,
-   "text": "Sora. Eu vou entrar."
+   "text": "Sora. Eu vou entrar.",
+   "seed": 909
   },
   {
    "id": "n1",
    "who": "kaito",
    "at": 29.2,
-   "text": "A memória da chuva."
+   "text": "A memória da chuva.",
+   "seed": 303
   },
   {
    "id": "n2",
@@ -112,7 +115,8 @@
    "id": "n3",
    "who": "kaito",
    "at": 39.6,
-   "text": "Era o Sora. Ele tinha oito anos."
+   "text": "Era o Sora. Ele tinha oito anos.",
+   "seed": 303
   },
   {
    "id": "k3",
@@ -137,7 +141,8 @@
    "id": "k4",
    "who": "kaito",
    "at": 56.4,
-   "text": "Você tinha oito anos, Sora."
+   "text": "Você tinha oito anos, Sora.",
+   "seed": 101
   },
   {
    "id": "k5",

@@ -52,7 +52,8 @@
    "at": 2.8,
    "text": "Gōda!",
    "hook": true,
-   "say": "Gôda!"
+   "say": "Ei, Gôda.",
+   "seed": 77
   },
   {
    "id": "n1",
