@@ -41,15 +41,15 @@ for sid in sys.argv[2:]:
             w = tts.generate(txt, language_id="pt", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
             tmp = f"/tmp/cb_{sid}_{ln['id']}_{attempt}.wav"; ta.save(tmp, w, tts.sr)
             trim = tmp.replace(".wav", "_t.wav")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", trim], check=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-42dB:stop_silence=0.18", trim], check=True)
             r, t = score(trim, txt)
             if r > best[0]: best = (r, trim, t)
             if r >= 0.8: break
         r, trim, t = best; target = man[ln["id"]]; d = dur(trim)
-        tempo = min(1.45, max(0.7, d / target))
+        tempo = min(1.6, max(0.75, d / target))  # nunca corta o fim: se não couber, a fala passa um pouco do tempo
         out = f"{odir}/{ln['id']}.mp3"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", trim, "-af",
-            f"rubberband=tempo={tempo:.4f},apad=whole_dur={target:.3f},atrim=0:{target:.3f},loudnorm=I=-16:TP=-1.5:LRA=7",
+            f"rubberband=tempo={tempo:.4f},apad=whole_dur={target:.3f},loudnorm=I=-16:TP=-1.5:LRA=7",
             "-ar", "48000", "-ac", "1", "-b:a", "160k", out], check=True)
         flag = "" if r >= 0.75 else "  <<< CONFERIR"
         print(f"{sid}/{ln['id']:4s} {who:8s} {r:.2f} tempo={tempo:.2f} {d:.2f}->{target:.2f}s  '{txt}' -> '{t}'{flag}", flush=True)
