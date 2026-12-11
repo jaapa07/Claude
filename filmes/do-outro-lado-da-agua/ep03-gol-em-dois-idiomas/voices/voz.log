@@ -20,3 +20,7 @@ dur total 47.2 s · abaixo de 0.85: nenhuma
 Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1980.53it/s]
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3129.59it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 251/527 [00:00<00:00, 2505.14it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3079.34it/s]
+L16: 3.04s  1.00  «Lá o gol era entre duas lanternas, aqui entre dois chinelos.»
+L17: 2.95s  0.82  «Vale os dois! Japão 1, Brasil 0 e a madrugada empatou!»
+L18: 2.02s  1.00  «Repete! Repete que eu quero gravar!»
+dur total 55.2 s · abaixo de 0.85: ['L17']

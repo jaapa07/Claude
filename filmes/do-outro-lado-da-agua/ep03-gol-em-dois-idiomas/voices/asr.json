@@ -73,5 +73,20 @@
   "texto": "Foi a coisa mais alta que eu já disse. Lá embaixo, a Haru aplaudiu. Em silêncio, claro.",
   "whisper": "Foi a coisa mais alta que eu já disse. Lá embaixo a Haru aplaudiu. Em silêncio, claro!",
   "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Lá, o gol era entre duas lanternas. Aqui, entre dois chinelos.",
+  "whisper": "Lá o gol era entre duas lanternas, aqui entre dois chinelos.",
+  "concordancia": 1.0
+ },
+ "L17": {
+  "texto": "Vale os dois! Japão um, Brasil zero, e a madrugada empatou!",
+  "whisper": "Vale os dois! Japão 1, Brasil 0 e a madrugada empatou!",
+  "concordancia": 0.818
+ },
+ "L18": {
+  "texto": "Repete! Repete que eu quero gravar!",
+  "whisper": "Repete! Repete que eu quero gravar!",
+  "concordancia": 1.0
  }
 }
