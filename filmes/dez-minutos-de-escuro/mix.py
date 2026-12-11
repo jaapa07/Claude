@@ -67,7 +67,7 @@ theme(m0 + 4.0, .7, inst='celesta', v=.3, pan=.2, upto=8)
 B5 = .6; chords(75.5, B5, 5, .24); theme(76.1, B5, v=.4, upto=16)
 for p, v, pan, inst in [('E3', .18, -.2, 'cellos'), ('B3', .16, 0, 'violas'), ('G#4', .14, .2, 'violins')]: n(75.4, inst, p, 13.6, v, pan, attack=2.5, release=1.5)
 for k, p in enumerate(['E5', 'G#5', 'B5', 'E6']): pl(H['reply'] + k * .12, 'harp', p, .45, .2, .8)
-n(87.2, 'celesta', 'E6', 2.5, .32, 0); n(87.6, 'celesta', 'B6', 2.2, .26, .1)
+n(H['stars2'] + .1, 'celesta', 'E6', 2.2, .32, 0); n(H['stars2'] + 1.5, 'celesta', 'B6', 1.4, .26, .1)
 
 smp = S.render(ev, dur=DUR + 1); smp = np.pad(smp, ((0, max(0, N - len(smp))), (0, 0)))[:N]
 music = mus + smp * db(-2)

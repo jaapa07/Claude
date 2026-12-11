@@ -107,10 +107,10 @@ export function s5(E) {
   const P = track([[74.5, [.07, -.002, .22, .075, -.008, -.1]], [80, [.06, .0, .36, .06, -.006, -.1]], [90, [.1, .012, .7, .1, .0, -.1]]]);
   return { S, update(t) { aim(S.cam, P(t), t);
       const lit = lightsOn(C, t, H.on); C.biaL.userData.set(1); C.title.visible = false; C.dito.g.visible = true; C.dito.pose(STATION.x - .0075, STATION.y - .0025, { dir: 1 });
-      K.haze.userData.set(.3 + .55 * lit); K.stars.userData.set(lerp(1.1, .3, lit) + .25 * ss(seg(t, 86, 89))); K.milky.userData.set(lerp(1.5, .2, lit) + .2 * ss(seg(t, 86, 89)));
+      K.haze.userData.set(.3 + .55 * lit); const late = ss(seg(t, H.stars2, H.stars2 + 1.2)); K.stars.userData.set(lerp(1.1, .3, lit) + .45 * late); K.milky.userData.set(lerp(1.5, .2, lit) + .35 * late);
       S.U.uLit.value = .45 + .55 * lit; C.red.userData.set(.6 * (Math.sin(t * 3) > 0 ? 1 : .2)); C.onAir.userData.set(.6);
       const fl = seg(t, H.flash[0], H.flash[0] + 1.5) * (1 - seg(t, H.flash[1] - 1, H.flash[1]));
       C.flash.forEach(f => f.g.userData.set(fl * (Math.sin(t * f.f * TAU / 2 + f.ph) > .1 ? .9 : .05)));
       const rep = t > H.reply && t < H.reply + 2.4 ? (Math.sin((t - H.reply) * TAU * 1.2) > 0 ? 1.7 : .3) : 1; C.biaGlow.userData.set(.5 * rep); },
-    post() { return POST(F(S, -.1), 4, .45); }, grade(t) { return { vig: .42, fade: 1 - ss(seg(t, 88.6, 90)) }; } };
+    post() { return POST(F(S, -.1), 4, .45); }, grade(t) { return { vig: .42, fade: 1 - ss(seg(t, 89.25, 90)) }; } };
 }
