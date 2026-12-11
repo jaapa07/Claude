@@ -38,5 +38,45 @@
   "texto": "O garçom trouxe uma tigela. Vazia.",
   "whisper": "O garçom trouxe uma tigela, vazia.",
   "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Mas... cadê a comida?",
+  "whisper": "Mas... cadê a comida?",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Escuta.",
+  "whisper": "Escuta.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Dentro da tigela, eu ouvi a chuva. A chuva do dia em que eu cheguei aqui.",
+  "whisper": "Dentro da tigela eu ouvi a chuva, a chuva do dia em que eu cheguei aqui",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "É o prato do dia. Saudade, servida quentinha.",
+  "whisper": "É o prato do dia, saudade e servida quentinha.",
+  "concordancia": 0.941
+ },
+ "L13": {
+  "texto": "Tem gosto de casa nova.",
+  "whisper": "Tem gosto de casa nova!",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Quando saímos, uma sombra de chapéu me esperava na porta.",
+  "whisper": "Quando saímos, uma sombra de chapéu me esperava na porta.",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Vai chover pra cima, menino. Leva isso.",
+  "whisper": "Vai chover pra cima menino, leva isso.",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "E me ofereceu um guarda-chuva.",
+  "whisper": "E me ofereceu um guarda-chuva.",
+  "concordancia": 1.0
  }
 }
