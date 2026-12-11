@@ -1,0 +1,184 @@
+{
+ "id": "mascara07",
+ "title": "Máscara em Branco · Ep. 7",
+ "final": [
+  "CONTINUA...",
+  "EP. 8 · DENTRO DA MÁSCARA DO TIGRE"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "yume": {
+   "label": "Yume",
+   "instruct": "female, teenager, moderate pitch",
+   "seed": 111,
+   "speed": 1.0
+  },
+  "goda": {
+   "label": "Capitão Gōda",
+   "instruct": "male, middle-aged, very low pitch",
+   "seed": 81,
+   "speed": 0.9
+  },
+  "guarda": {
+   "label": "Guarda",
+   "instruct": "male, middle-aged, moderate pitch",
+   "seed": 91,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 0.2,
+   "text": "Dentro da Torre do Silêncio,",
+   "hook": true
+  },
+  {
+   "id": "n2",
+   "who": "kaito",
+   "at": 2.0,
+   "text": "Gōda guardava um exército.",
+   "hook": true,
+   "say": "Gôda guardava um exército."
+  },
+  {
+   "id": "y1",
+   "who": "yume",
+   "at": 6.0,
+   "text": "A Torre do Silêncio. Quem entra, não volta."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 9.6,
+   "text": "Meu irmão está lá dentro. Eu vou."
+  },
+  {
+   "id": "y2",
+   "who": "yume",
+   "at": 12.8,
+   "text": "Então a gente vai junto."
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 17.4,
+   "text": "Estão dormindo. Presos por selos."
+  },
+  {
+   "id": "y3",
+   "who": "yume",
+   "at": 21.4,
+   "text": "Aquele ali é o Jin, da Cidade Baixa."
+  },
+  {
+   "id": "y4",
+   "who": "yume",
+   "at": 24.6,
+   "text": "Ele sumiu faz um mês."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 27.2,
+   "text": "Não são monstros. São pessoas."
+  },
+  {
+   "id": "g1",
+   "who": "goda",
+   "at": 30.6,
+   "text": "No Festival das Máscaras, a cidade inteira vai estar na praça."
+  },
+  {
+   "id": "g2",
+   "who": "goda",
+   "at": 35.4,
+   "text": "Eu solto todos eles."
+  },
+  {
+   "id": "g3",
+   "who": "goda",
+   "at": 38.0,
+   "text": "E quando eu salvar a cidade, ninguém vai me questionar."
+  },
+  {
+   "id": "gd1",
+   "who": "guarda",
+   "at": 42.6,
+   "text": "Sim, capitão."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 46.6,
+   "text": "Sora. Sou eu, o Kaito."
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 50.0,
+   "text": "Eu prometi que ia te trazer de volta."
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 56.0,
+   "text": "A terceira marca. As listras do tigre."
+  },
+  {
+   "id": "k5",
+   "who": "kaito",
+   "at": 59.6,
+   "text": "Ele lembrou de mim."
+  },
+  {
+   "id": "g4",
+   "who": "goda",
+   "at": 62.4,
+   "text": "Comovente."
+  },
+  {
+   "id": "g5",
+   "who": "goda",
+   "at": 64.4,
+   "text": "Vieram até aqui por ele? Então fiquem com ele."
+  },
+  {
+   "id": "y5",
+   "who": "yume",
+   "at": 69.6,
+   "text": "Kaito, sai daí!"
+  },
+  {
+   "id": "g6",
+   "who": "goda",
+   "at": 74.4,
+   "text": "Devorado. Acorda."
+  },
+  {
+   "id": "k6",
+   "who": "kaito",
+   "at": 80.2,
+   "text": "Sora, sou eu! Olha pra mim!"
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 83.8,
+   "text": "Ele não está mais ouvindo, garoto."
+  }
+ ]
+}

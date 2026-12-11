@@ -1,0 +1,177 @@
+{
+ "id": "mascara04",
+ "title": "Máscara em Branco · Ep. 4",
+ "final": [
+  "CONTINUA...",
+  "EP. 5 · O CAPITÃO SEM RACHADURAS"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "yume": {
+   "label": "Yume",
+   "instruct": "female, teenager, moderate pitch",
+   "seed": 111,
+   "speed": 1.0
+  },
+  "menina": {
+   "label": "Menina",
+   "instruct": "female, child, high pitch",
+   "seed": 121,
+   "speed": 1.0
+  },
+  "mae": {
+   "label": "Mãe",
+   "instruct": "female, middle-aged, moderate pitch",
+   "seed": 131,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "id": "kg0",
+   "who": "kagetsu",
+   "at": 0.2,
+   "text": "Garoto, solta a raiva!",
+   "hook": true
+  },
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 2.3,
+   "text": "Eu não consigo!",
+   "hook": true
+  },
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 5.6,
+   "text": "A primeira rachadura doeu mais do que qualquer golpe."
+  },
+  {
+   "id": "y1",
+   "who": "yume",
+   "at": 9.4,
+   "text": "A Torre fica além do mercado. A Guarda vigia tudo."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 13.0,
+   "text": "Então a gente passa por cima."
+  },
+  {
+   "id": "y2",
+   "who": "yume",
+   "at": 16.4,
+   "text": "Um Devorado! No mercado!"
+  },
+  {
+   "id": "m1",
+   "who": "mae",
+   "at": 18.8,
+   "text": "Socorro! Minha filha!"
+  },
+  {
+   "id": "y3",
+   "who": "yume",
+   "at": 21.4,
+   "text": "A Guarda nunca chega a tempo."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 23.8,
+   "text": "Então eu chego."
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 33.2,
+   "text": "Ele é forte demais pra você."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 35.6,
+   "text": "Não! A menina!"
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 37.4,
+   "text": "Então me empresta o seu corpo."
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 41.0,
+   "text": "Mil Rostos. Primeiro corte."
+  },
+  {
+   "id": "kg4",
+   "who": "kagetsu",
+   "at": 48.2,
+   "text": "Acabou meu tempo. É com você, garoto."
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 52.4,
+   "text": "Eu disse que não!"
+  },
+  {
+   "id": "c1",
+   "who": "menina",
+   "at": 64.0,
+   "text": "Mãe, ele também é um monstro?"
+  },
+  {
+   "id": "y4",
+   "who": "yume",
+   "at": 67.6,
+   "text": "Kaito, sua máscara rachou."
+  },
+  {
+   "id": "n2",
+   "who": "kaito",
+   "at": 71.0,
+   "text": "Ninguém agradeceu. Todos fugiram de mim."
+  },
+  {
+   "id": "kg5",
+   "who": "kagetsu",
+   "at": 76.0,
+   "text": "A raiva te deu força. E levou um pedaço seu."
+  },
+  {
+   "id": "k5",
+   "who": "kaito",
+   "at": 80.4,
+   "text": "Eu salvei eles."
+  },
+  {
+   "id": "kg6",
+   "who": "kagetsu",
+   "at": 82.2,
+   "text": "Salvou. Mas lembre, garoto."
+  },
+  {
+   "id": "kg7",
+   "who": "kagetsu",
+   "at": 84.8,
+   "text": "Até você pode virar um deles."
+  }
+ ]
+}

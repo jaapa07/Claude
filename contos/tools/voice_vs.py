@@ -26,7 +26,7 @@ for sid in (sys.argv[1:] or ["dragao", "farol", "gota"]):
     for ln in spec["lines"]:
         v = spec["voices"][ln["who"]]; mp3 = os.path.join(out, ln["id"] + ".mp3")
         if os.path.exists(mp3) and not os.environ.get("FORCE"): man[ln["id"]] = round(dur(mp3), 3); continue
-        wav = post_form({"text": ln.get("say", ln["text"]), "language": "pt", "instruct": v["instruct"], "seed": ln.get("seed", v["seed"]), "speed": v.get("speed", 1.0)})
+        wav = post_form({"text": ln.get("say", ln["text"]), "language": "pt", "instruct": v["instruct"], "seed": ln.get("seed", v["seed"]), "speed": ln.get("speed", v.get("speed", 1.0))})
         tmp = mp3 + ".wav"; open(tmp, "wb").write(wav)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", "48000", "-ac", "1", "-b:a", "160k", mp3], check=True)
         os.remove(tmp); man[ln["id"]] = round(dur(mp3), 3)

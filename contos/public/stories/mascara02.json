@@ -1,0 +1,205 @@
+{
+ "id": "mascara02",
+ "title": "Máscara em Branco · Ep. 2",
+ "final": [
+  "CONTINUA...",
+  "EP. 3 · A GAROTA DA MÁSCARA DE RAPOSA"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "sora": {
+   "label": "Sora",
+   "instruct": "male, young adult, low pitch",
+   "seed": 71,
+   "speed": 0.98
+  },
+  "goda": {
+   "label": "Capitão Gōda",
+   "instruct": "male, middle-aged, very low pitch",
+   "seed": 81,
+   "speed": 0.9
+  },
+  "guarda": {
+   "label": "Guarda",
+   "instruct": "male, middle-aged, moderate pitch",
+   "seed": 91,
+   "speed": 1.0
+  },
+  "devorado": {
+   "label": "Devorado",
+   "instruct": "male, young adult, low pitch",
+   "seed": 71,
+   "speed": 0.85,
+   "fx": "beast"
+  }
+ },
+ "lines": [
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 0.15,
+   "text": "Sora, espera!",
+   "hook": true,
+   "seed": 202
+  },
+  {
+   "id": "kg0",
+   "who": "kagetsu",
+   "at": 1.3,
+   "text": "Garoto, é longe demais.",
+   "hook": true
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 3.3,
+   "text": "Eu consigo!",
+   "hook": true,
+   "seed": 909
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 5.8,
+   "text": "Respira. Pise onde o medo não alcança."
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 9.3,
+   "text": "Passo Fantasma. Agora!",
+   "seed": 404
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 13.3,
+   "text": "Eu andei no ar?!",
+   "seed": 404
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 14.9,
+   "text": "Não se acostume."
+  },
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 16.9,
+   "text": "Todo mundo foge de um Devorado."
+  },
+  {
+   "id": "n2",
+   "who": "kaito",
+   "at": 19.6,
+   "text": "Eu só conseguia correr atrás dele."
+  },
+  {
+   "id": "kg4",
+   "who": "kagetsu",
+   "at": 26.4,
+   "text": "Ele está ferido. Está fugindo de alguém."
+  },
+  {
+   "id": "gd1",
+   "who": "guarda",
+   "at": 32.6,
+   "text": "Devorado classe tigre. Autorização para eliminar."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 38.0,
+   "text": "Não! Ele é meu irmão!"
+  },
+  {
+   "id": "gd2",
+   "who": "guarda",
+   "at": 40.6,
+   "text": "Saia, garoto. Ou cai junto com ele."
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 43.8,
+   "text": "Então venham!",
+   "seed": 404
+  },
+  {
+   "id": "kg5",
+   "who": "kagetsu",
+   "at": 46.4,
+   "text": "Esquerda!",
+   "seed": 101
+  },
+  {
+   "id": "kg6",
+   "who": "kagetsu",
+   "at": 49.2,
+   "text": "Abaixa!"
+  },
+  {
+   "id": "kg7",
+   "who": "kagetsu",
+   "at": 57.4,
+   "text": "Nada mal, pirralho.",
+   "seed": 202
+  },
+  {
+   "id": "k5",
+   "who": "kaito",
+   "at": 63.2,
+   "text": "Sora. Sou eu."
+  },
+  {
+   "id": "dv1",
+   "who": "devorado",
+   "at": 66.2,
+   "text": "Kai, to."
+  },
+  {
+   "id": "k6",
+   "who": "kaito",
+   "at": 71.4,
+   "text": "Sora!",
+   "seed": 303
+  },
+  {
+   "id": "g1",
+   "who": "goda",
+   "at": 74.6,
+   "text": "Cidadãos de Neo-Kagami."
+  },
+  {
+   "id": "g2",
+   "who": "goda",
+   "at": 76.8,
+   "text": "O garoto Kaito protegeu um Devorado."
+  },
+  {
+   "id": "g3",
+   "who": "goda",
+   "at": 79.8,
+   "text": "A partir de hoje, ele é cúmplice."
+  },
+  {
+   "id": "kg8",
+   "who": "kagetsu",
+   "at": 83.4,
+   "text": "Parabéns, garoto. Agora você é procurado."
+  }
+ ]
+}

@@ -12,6 +12,7 @@ const COVERS = {
   dragao: { t: 34, pre: 'O', big: 'MILÉSIMO', post: 'DRAGÃO', tag: 'O que é feito com amor nunca se desfaz.', glow: '#ff5a3c' },
   farol: { t: 34, pre: 'O FAROL', big: 'NO FIM', post: 'DO MUNDO', tag: 'Quem espera com amor nunca espera em vão.', glow: '#ffb347' },
   ninja: { t: 4.6, pre: 'O GAROTO', big: 'DA RAPOSA', post: 'DE FOGO', tag: 'O maior poder é alguém acreditar em você.', glow: '#ff6a20' },
+  mascara01: { t: 62, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 1', post: 'O IRMÃO SEM ROSTO', tag: 'Ódio e um crime: assim nasce um Devorado.', glow: '#ff3a1a' },
   gota: { t: 12, pre: 'O REINO', big: 'DENTRO', post: 'DA GOTA', tag: 'Todo fim pode ser um começo.', glow: '#4fc3ff' },
 };
 const C = COVERS[STORY];
@@ -31,8 +32,8 @@ await page.evaluate(({ raw, C }) => {
   const st = document.createElement('style'); st.textContent = `
     .cv-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #04061288 0%, #04061200 20%, #04061200 50%, #040612cc 76%, #040612f5 100%); }
     .cv-top { position: absolute; top: 100px; left: 0; right: 0; text-align: center; font: 700 30px 'DM Sans'; letter-spacing: .36em; color: #ffd27a; text-shadow: 0 2px 16px #000; }
-    .cv-title { position: absolute; left: 40px; right: 40px; top: 1210px; text-align: center; font-family: 'Cinzel', serif; color: #fff; text-shadow: 0 6px 40px #000, 0 0 90px #3f7cffaa; }
-    .cv-title small { display: block; font-weight: 700; font-size: 84px; line-height: 1.1; letter-spacing: .1em; }
+    .cv-title { position: absolute; left: 30px; right: 30px; top: ${C.top ?? 1210}px; text-align: center; font-family: 'Cinzel', serif; color: #fff; text-shadow: 0 6px 40px #000, 0 0 90px #3f7cffaa; }
+    .cv-title small { display: block; font-weight: 700; font-size: ${C.ps ?? 84}px; line-height: 1.1; letter-spacing: .1em; }
     .cv-title b { display: block; font-weight: 900; font-size: 158px; line-height: 1.06; letter-spacing: .02em; color: #ffe6a8; text-shadow: 0 6px 40px #000, 0 0 80px ${C.glow}; }
     .cv-title svg { width: 780px; margin-top: 20px; } .cv-title path { fill: none; stroke: #ffd27a; stroke-width: 3; stroke-linecap: round; } .cv-title path.st { fill: #ffd27a; stroke: none; }
     .cv-tag { position: absolute; left: 0; right: 0; top: 1760px; padding: 0 60px; text-align: center; font: 500 36px 'DM Sans'; letter-spacing: .1em; color: #e9e6df; }`;

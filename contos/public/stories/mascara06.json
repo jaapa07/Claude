@@ -1,0 +1,166 @@
+{
+ "id": "mascara06",
+ "title": "Máscara em Branco · Ep. 6",
+ "final": [
+  "CONTINUA...",
+  "EP. 7 · A TORRE DO SILÊNCIO"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "yume": {
+   "label": "Yume",
+   "instruct": "female, teenager, moderate pitch",
+   "seed": 111,
+   "speed": 1.0
+  },
+  "guarda": {
+   "label": "Guarda",
+   "instruct": "male, middle-aged, moderate pitch",
+   "seed": 91,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "id": "kg0",
+   "who": "kagetsu",
+   "at": 0.2,
+   "text": "Eu fui o primeiro.",
+   "hook": true
+  },
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 1.9,
+   "text": "O primeiro o quê?",
+   "hook": true
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 3.4,
+   "text": "O primeiro Devorado.",
+   "hook": true
+  },
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 5.8,
+   "text": "Preso no fundo do quartel, Kagetsu finalmente me contou."
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 10.0,
+   "text": "Você merece saber quem vive na sua máscara."
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 14.4,
+   "text": "Há quinhentos anos, eu protegia esta vila."
+  },
+  {
+   "id": "kg4",
+   "who": "kagetsu",
+   "at": 18.4,
+   "text": "Tinha uma esposa. Uma filha. Um nome."
+  },
+  {
+   "id": "kg5",
+   "who": "kagetsu",
+   "at": 23.0,
+   "text": "Numa noite, vieram os saqueadores."
+  },
+  {
+   "id": "kg6",
+   "who": "kagetsu",
+   "at": 26.4,
+   "text": "Levaram tudo. E eu deixei o ódio entrar."
+  },
+  {
+   "id": "kg7",
+   "who": "kagetsu",
+   "at": 32.4,
+   "text": "A máscara virou meu rosto. Mil rostos gritando dentro de mim."
+  },
+  {
+   "id": "kg8",
+   "who": "kagetsu",
+   "at": 39.4,
+   "text": "Até que alguém entrou na minha máscara e me trouxe de volta."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 47.0,
+   "text": "Quem era?"
+  },
+  {
+   "id": "kg9",
+   "who": "kagetsu",
+   "at": 48.8,
+   "text": "Nunca vi o rosto. Só a máscara."
+  },
+  {
+   "id": "kg10",
+   "who": "kagetsu",
+   "at": 52.4,
+   "text": "Branca. Como a sua."
+  },
+  {
+   "id": "gd1",
+   "who": "guarda",
+   "at": 58.6,
+   "text": "Ei! Quem está aí?"
+  },
+  {
+   "id": "y1",
+   "who": "yume",
+   "at": 62.4,
+   "text": "Achou que eu ia te deixar aqui?"
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 65.4,
+   "text": "Yume! Como você entrou?"
+  },
+  {
+   "id": "y2",
+   "who": "yume",
+   "at": 67.6,
+   "text": "Rachados conhecem todas as passagens. Corre!"
+  },
+  {
+   "id": "kg11",
+   "who": "kagetsu",
+   "at": 77.6,
+   "text": "Garoto. Para salvar um Devorado,"
+  },
+  {
+   "id": "kg12",
+   "who": "kagetsu",
+   "at": 81.0,
+   "text": "alguém precisa entrar na máscara dele."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 85.2,
+   "text": "Então eu vou entrar na do Sora."
+  }
+ ]
+}

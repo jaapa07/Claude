@@ -140,9 +140,14 @@ export async function renderAudio(spec, voices, score) {
     const src = ctx.createBufferSource(); src.buffer = b;
     const fx = spec.voices[l.who]?.fx;
     if (fx === 'echo') { const dl = ctx.createDelay(); dl.delayTime.value = 0.14; const dg = ctx.createGain(); dg.gain.value = 0.4; src.connect(S.voice); src.connect(dl); dl.connect(dg); dg.connect(S.voice); S.send(dg, 1.0); S.send(src, 0.5); }
+    else if (fx === 'beast') {                                          // voz do Devorado: grave, saturada, com eco
+      src.playbackRate.value = 0.82; const sh = ctx.createWaveShaper(), cv = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; cv[i] = Math.tanh(x * 3); } sh.curve = cv;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; const dl = ctx.createDelay(); dl.delayTime.value = 0.09; const dg = ctx.createGain(); dg.gain.value = 0.45;
+      src.connect(sh); sh.connect(lp); lp.connect(S.voice); lp.connect(dl); dl.connect(dg); dg.connect(S.voice); S.send(dg, 1.0);
+    }
     else src.connect(S.voice);
-    src.start(l.at);
-    S.music.gain.setTargetAtTime(m0 * 0.42, l.at - 0.12, 0.1); S.music.gain.setTargetAtTime(m0, l.at + b.duration, 0.3);
+    src.start(l.at); const dur = b.duration / src.playbackRate.value;
+    S.music.gain.setTargetAtTime(m0 * 0.42, l.at - 0.12, 0.1); S.music.gain.setTargetAtTime(m0, l.at + dur, 0.3);
   }
   S.master.gain.setValueAtTime(MASTER, 0);                              // sem fade-in: o gancho começa com impacto
   S.master.gain.setValueAtTime(MASTER, DUR - 1.2); S.master.gain.linearRampToValueAtTime(0.0001, DUR - 0.05);

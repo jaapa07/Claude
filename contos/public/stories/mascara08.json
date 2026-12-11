@@ -1,0 +1,184 @@
+{
+ "id": "mascara08",
+ "title": "Máscara em Branco · Ep. 8",
+ "final": [
+  "CONTINUA...",
+  "EP. 9 · O FESTIVAL DAS MÁSCARAS"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "yume": {
+   "label": "Yume",
+   "instruct": "female, teenager, moderate pitch",
+   "seed": 111,
+   "speed": 1.0
+  },
+  "goda": {
+   "label": "Capitão Gōda",
+   "instruct": "male, middle-aged, very low pitch",
+   "seed": 81,
+   "speed": 0.9
+  },
+  "menino": {
+   "label": "Sora criança",
+   "instruct": "male, child, high pitch",
+   "seed": 141,
+   "speed": 0.95
+  }
+ },
+ "lines": [
+  {
+   "id": "kg0",
+   "who": "kagetsu",
+   "at": 0.2,
+   "text": "Revida, garoto!",
+   "hook": true
+  },
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 1.7,
+   "text": "Não! Eu não vou!",
+   "hook": true
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 6.4,
+   "text": "Se você não bater, ele te mata."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 10.0,
+   "text": "Ele é meu irmão. Eu não vou bater nele."
+  },
+  {
+   "id": "y1",
+   "who": "yume",
+   "at": 14.2,
+   "text": "Kaito! Tem guardas vindo!"
+  },
+  {
+   "id": "g1",
+   "who": "goda",
+   "at": 17.4,
+   "text": "Patético."
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 20.0,
+   "text": "Para salvar um Devorado, alguém precisa entrar na máscara dele."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 25.0,
+   "text": "Sora. Eu vou entrar."
+  },
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 29.2,
+   "text": "A memória da chuva."
+  },
+  {
+   "id": "n2",
+   "who": "kaito",
+   "at": 31.4,
+   "text": "A noite em que a nossa mãe morreu."
+  },
+  {
+   "id": "s1",
+   "who": "menino",
+   "at": 35.6,
+   "text": "Mãe, acorda. Por favor."
+  },
+  {
+   "id": "n3",
+   "who": "kaito",
+   "at": 39.6,
+   "text": "Era o Sora. Ele tinha oito anos."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 44.2,
+   "text": "Gōda estava lá em cima.",
+   "say": "Gôda estava lá em cima."
+  },
+  {
+   "id": "s2",
+   "who": "menino",
+   "at": 47.6,
+   "text": "Ele viu tudo. E não fez nada."
+  },
+  {
+   "id": "s3",
+   "who": "menino",
+   "at": 52.4,
+   "text": "A culpa é minha. Eu não protegi ela."
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 56.4,
+   "text": "Você tinha oito anos, Sora."
+  },
+  {
+   "id": "k5",
+   "who": "kaito",
+   "at": 59.2,
+   "text": "A culpa nunca foi sua."
+  },
+  {
+   "id": "k6",
+   "who": "kaito",
+   "at": 62.6,
+   "text": "Volta comigo. Eu não vou te deixar sozinho de novo."
+  },
+  {
+   "id": "s4",
+   "who": "menino",
+   "at": 67.4,
+   "text": "Kaito? É você?"
+  },
+  {
+   "id": "g2",
+   "who": "goda",
+   "at": 71.4,
+   "text": "Os dois irmãos, indefesos."
+  },
+  {
+   "id": "y2",
+   "who": "yume",
+   "at": 74.6,
+   "text": "Kaito, acorda!"
+  },
+  {
+   "id": "g3",
+   "who": "goda",
+   "at": 77.8,
+   "text": "Uma rachadura a menos no meu caminho."
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 82.4,
+   "text": "Garoto! Acorda, agora!"
+  }
+ ]
+}

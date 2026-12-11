@@ -3,10 +3,10 @@ import { Actor, mesh } from './humanoid.js';
 import { rng, TAU } from '../timeline/util.js';
 
 // Elenco das três histórias, todos sobre o mesmo rig. Cada ficha de cores fica aqui e vale para o filme inteiro.
-const S = (r, w = 12, h = 9) => new THREE.SphereGeometry(r, w, h), B = (x, y, z) => new THREE.BoxGeometry(x, y, z), C = (a, b, h, s = 12, o = false) => new THREE.CylinderGeometry(a, b, h, s, 1, o);
-const grp = (p, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
+export const S = (r, w = 12, h = 9) => new THREE.SphereGeometry(r, w, h), B = (x, y, z) => new THREE.BoxGeometry(x, y, z), C = (a, b, h, s = 12, o = false) => new THREE.CylinderGeometry(a, b, h, s, 1, o);
+export const grp = (p, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; };
 
-function patternTex(base, ink, kind, seed = 1) {
+export function patternTex(base, ink, kind, seed = 1) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = rng(seed);
   g.fillStyle = base; g.fillRect(0, 0, 256, 256); g.fillStyle = ink; g.strokeStyle = ink;
   if (kind === 'flowers') for (let i = 0; i < 22; i++) { const x = r() * 256, y = r() * 256, s = 6 + r() * 8; for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; g.beginPath(); g.arc(x + Math.cos(a) * s * 0.7, y + Math.sin(a) * s * 0.7, s * 0.55, 0, TAU); g.fill(); } g.fillStyle = '#fff3c0'; g.beginPath(); g.arc(x, y, s * 0.35, 0, TAU); g.fill(); g.fillStyle = ink; }
@@ -14,18 +14,18 @@ function patternTex(base, ink, kind, seed = 1) {
   if (kind === 'stripes') { for (let x = 0; x < 256; x += 18) g.fillRect(x, 0, 6, 256); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); return t;
 }
-function hairCap(a, color, y = 0.185, coverage = 1.5) {
+export function hairCap(a, color, y = 0.185, coverage = 1.5) {
   const M = a.M('hair', color, { roughness: 0.55 });
   const cap = mesh(new THREE.SphereGeometry(0.2, 18, 12, 0, TAU, 0, coverage), M, 0, y, -0.014); cap.rotation.x = -0.5; a.j.head.add(cap); return M;
 }
-function bangs(a, M, n = 6, y = 0.29, len = 0.12) { for (let i = 0; i < n; i++) { const f = mesh(new THREE.ConeGeometry(0.04, len, 5), M, (i - (n - 1) / 2) * 0.055, y - Math.abs(i - (n - 1) / 2) * 0.012, 0.15); f.rotation.set(2.75, 0, (i - (n - 1) / 2) * -0.2); a.j.head.add(f); } }
+export function bangs(a, M, n = 6, y = 0.29, len = 0.12) { for (let i = 0; i < n; i++) { const f = mesh(new THREE.ConeGeometry(0.04, len, 5), M, (i - (n - 1) / 2) * 0.055, y - Math.abs(i - (n - 1) / 2) * 0.012, 0.15); f.rotation.set(2.75, 0, (i - (n - 1) / 2) * -0.2); a.j.head.add(f); } }
 /** veste longa (quimono/vestido): saia em cone presa ao quadril que acompanha as pernas */
-function robe(a, mat, len = 0.75, r0 = 0.22, r1 = 0.36) {
+export function robe(a, mat, len = 0.75, r0 = 0.22, r1 = 0.36) {
   const skirt = mesh(C(r0, r1, len, 16), mat, 0, -len / 2 + 0.06, 0); skirt.scale.z = 0.82; a.j.hips.add(skirt); a.robe = skirt;
   a.hooks.push(() => { const l = a.j.legL.rotation.x, r = a.j.legR.rotation.x; skirt.rotation.x = (l + r) * 0.35; skirt.scale.x = 1 + Math.abs(l - r) * 0.25; });
   return skirt;
 }
-function sleeves(a, mat, w = 0.12, l = 0.3) { for (const s of ['L', 'R']) { a.j['arm' + s].add(mesh(C(0.075, w, l, 10), mat, 0, -l / 2 + 0.02, 0)); const sl = mesh(C(0.08, w + 0.05, 0.2, 10), mat, 0, -0.1, -0.01); a.j['fore' + s].add(sl); } }
+export function sleeves(a, mat, w = 0.12, l = 0.3) { for (const s of ['L', 'R']) { a.j['arm' + s].add(mesh(C(0.075, w, l, 10), mat, 0, -l / 2 + 0.02, 0)); const sl = mesh(C(0.08, w + 0.05, 0.2, 10), mat, 0, -0.1, -0.01); a.j['fore' + s].add(sl); } }
 /** pose sentado sobre os calcanhares (seiza) */
 export function seiza(a, k = 1) {
   a.set('legL', -1.55, 0, 0.05, k); a.set('legR', -1.55, 0, -0.05, k); a.set('shinL', 2.75, 0, 0, k); a.set('shinR', 2.75, 0, 0, k);

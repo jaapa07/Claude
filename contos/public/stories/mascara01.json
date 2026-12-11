@@ -1,0 +1,165 @@
+{
+ "id": "mascara01",
+ "title": "Máscara em Branco · Ep. 1",
+ "final": [
+  "CONTINUA...",
+  "EP. 2 · A VOZ NA MÁSCARA"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "sora": {
+   "label": "Sora",
+   "instruct": "male, young adult, low pitch",
+   "seed": 71,
+   "speed": 0.98
+  },
+  "goda": {
+   "label": "Capitão Gōda",
+   "instruct": "male, middle-aged, very low pitch",
+   "seed": 81,
+   "speed": 0.9
+  }
+ },
+ "lines": [
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 0.15,
+   "text": "Sora!",
+   "hook": true,
+   "seed": 303
+  },
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 1.0,
+   "text": "No dia em que eu ganhei minha máscara,",
+   "hook": true
+  },
+  {
+   "id": "n2",
+   "who": "kaito",
+   "at": 3.1,
+   "text": "meu irmão perdeu o rosto.",
+   "hook": true,
+   "seed": 202
+  },
+  {
+   "id": "n3",
+   "who": "kaito",
+   "at": 5.7,
+   "text": "Em Neo-Kagami, todo mundo ganha uma máscara aos quinze anos.",
+   "seed": 101
+  },
+  {
+   "id": "n4",
+   "who": "kaito",
+   "at": 10.2,
+   "text": "Ela cresce com quem você se torna."
+  },
+  {
+   "id": "n5",
+   "who": "kaito",
+   "at": 13.6,
+   "text": "A minha nasceu vazia."
+  },
+  {
+   "id": "s1",
+   "who": "sora",
+   "at": 16.6,
+   "text": "Ei. Ela só ainda não sabe quem você é."
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 23.8,
+   "text": "Doze anos esperando um dono,"
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 26.4,
+   "text": "e me dão um pirralho."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 28.8,
+   "text": "Quem é você?!",
+   "seed": 303
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 30.6,
+   "text": "Kagetsu. O guerreiro que vive na sua máscara."
+  },
+  {
+   "id": "s2",
+   "who": "sora",
+   "at": 37.0,
+   "text": "O senhor estava lá na noite em que minha mãe morreu."
+  },
+  {
+   "id": "g1",
+   "who": "goda",
+   "at": 40.9,
+   "text": "Estava. E deixei acontecer."
+  },
+  {
+   "id": "g2",
+   "who": "goda",
+   "at": 43.4,
+   "text": "O medo desta cidade me deu tudo o que eu tenho."
+  },
+  {
+   "id": "s3",
+   "who": "sora",
+   "at": 47.8,
+   "text": "Monstro!"
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 51.0,
+   "text": "Sora, não!",
+   "seed": 303
+  },
+  {
+   "id": "n6",
+   "who": "kaito",
+   "at": 58.2,
+   "text": "Ódio e um crime. É assim que alguém vira um Devorado."
+  },
+  {
+   "id": "kg4",
+   "who": "kagetsu",
+   "at": 70.8,
+   "text": "Levanta, garoto. Seu irmão ainda está aí dentro."
+  },
+  {
+   "id": "kg5",
+   "who": "kagetsu",
+   "at": 74.6,
+   "text": "Eu consigo ouvir."
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 81.0,
+   "text": "Aguenta, Sora. Eu vou te trazer de volta."
+  }
+ ]
+}

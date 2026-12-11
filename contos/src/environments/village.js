@@ -18,7 +18,7 @@ export function roofGeo(w, d, h, lift = 0.35, n = 10) {
   g.computeVertexNormals(); return g;
 }
 
-function houseMats(dissolve) {
+export function houseMats(dissolve) {
   const m = { plaster: std(0xeee3cf), wood: std(0x4a2c1c, { roughness: 0.75 }), roof: std(0x2b3648, { roughness: 0.6, flatShading: true, side: THREE.DoubleSide }),
     paper: std(0xffe2b0, { emissive: 0xffb860, emissiveIntensity: 0.9 }), stone: std(0x8a8a90), red: std(0xb8262c, { roughness: 0.6 }) };
   if (dissolve) for (const k in m) patchDissolve(m[k], dissolve);
@@ -51,7 +51,7 @@ export function makeHouse(w, d, h, M, tiers = 1) {
   g.userData.height = y; return g;
 }
 
-function makeTorii(M) {
+export function makeTorii(M) {
   const g = new THREE.Group();
   for (const sx of [1, -1]) { const p = add(g, new THREE.CylinderGeometry(0.22, 0.26, 5.2, 10), M.red, sx * 2.3, 2.6, 0); p.rotation.z = sx * -0.035; sbox(g, M.stone, 0.75, 0.4, 0.75, sx * 2.35, 0.2, 0); }
   sbox(g, M.red, 5.6, 0.3, 0.32, 0, 4.2, 0);
@@ -59,7 +59,7 @@ function makeTorii(M) {
   sbox(g, M.red, 0.3, 0.7, 0.2, 0, 4.65, 0);
   return g;
 }
-function makeLantern(M) {
+export function makeLantern(M) {
   const g = new THREE.Group();
   sbox(g, M.stone, 0.5, 0.2, 0.5, 0, 0.1, 0); add(g, new THREE.CylinderGeometry(0.1, 0.13, 0.9, 6), M.stone, 0, 0.65, 0);
   sbox(g, M.stone, 0.48, 0.1, 0.48, 0, 1.15, 0); sbox(g, M.paper, 0.32, 0.3, 0.32, 0, 1.35, 0, false);

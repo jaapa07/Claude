@@ -3,7 +3,7 @@ import { Overlay } from '../components/overlay.js';
 import { loadVoices, renderAudio } from '../audio/engine.js';
 import { DURATION } from '../timeline/master.js';
 
-const MODULES = { dragao: () => import('../stories/dragao.js'), farol: () => import('../stories/farol.js'), gota: () => import('../stories/gota.js'), ninja: () => import('../stories/ninja.js') };
+const MODULES = Object.fromEntries(Object.entries(import.meta.glob('../stories/*.js')).map(([p, load]) => [p.slice(11, -3), load]));
 
 /** Monta um conto: mundo 3D, timeline, legendas e áudio. Retorna draw(T) e o acesso ao áudio. */
 export async function createEngine(canvas, hudRoot, scale, storyId) {

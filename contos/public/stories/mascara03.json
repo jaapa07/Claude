@@ -1,0 +1,207 @@
+{
+ "id": "mascara03",
+ "title": "Máscara em Branco · Ep. 3",
+ "final": [
+  "CONTINUA...",
+  "EP. 4 · A PRIMEIRA RACHADURA"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "guarda": {
+   "label": "Guarda",
+   "instruct": "male, middle-aged, moderate pitch",
+   "seed": 91,
+   "speed": 1.0
+  },
+  "yume": {
+   "label": "Yume",
+   "instruct": "female, teenager, moderate pitch",
+   "seed": 111,
+   "speed": 1.0
+  },
+  "menina": {
+   "label": "Menina",
+   "instruct": "female, child, high pitch",
+   "seed": 121,
+   "speed": 1.0
+  }
+ },
+ "lines": [
+  {
+   "id": "y0",
+   "who": "yume",
+   "at": 0.2,
+   "text": "Mais um passo e você perde o rosto.",
+   "hook": true
+  },
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 2.7,
+   "text": "Calma! Eu não sou da Guarda!",
+   "hook": true
+  },
+  {
+   "id": "n1",
+   "who": "kaito",
+   "at": 5.6,
+   "text": "Cidade Baixa."
+  },
+  {
+   "id": "n2",
+   "who": "kaito",
+   "at": 7.0,
+   "text": "Onde se escondem os que têm a máscara rachada."
+  },
+  {
+   "id": "n3",
+   "who": "kaito",
+   "at": 10.4,
+   "text": "A Guarda chama eles de quase-Devorados."
+  },
+  {
+   "id": "y1",
+   "who": "yume",
+   "at": 14.0,
+   "text": "Você é o garoto do cartaz."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 16.4,
+   "text": "E você protege os rachados."
+  },
+  {
+   "id": "y2",
+   "who": "yume",
+   "at": 18.6,
+   "text": "Alguém precisa. A Guarda caça a gente como bicho."
+  },
+  {
+   "id": "y3",
+   "who": "yume",
+   "at": 22.4,
+   "text": "Minha máscara também é rachada."
+  },
+  {
+   "id": "y4",
+   "who": "yume",
+   "at": 24.6,
+   "text": "Isso me torna perigosa?"
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 26.6,
+   "text": "Te torna humana."
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 28.4,
+   "text": "Hm. Gostei dela."
+  },
+  {
+   "id": "c1",
+   "who": "menina",
+   "at": 31.4,
+   "text": "Yume, eles voltaram?"
+  },
+  {
+   "id": "y5",
+   "who": "yume",
+   "at": 33.4,
+   "text": "Ninguém vai te levar. Prometo."
+  },
+  {
+   "id": "gd1",
+   "who": "guarda",
+   "at": 37.0,
+   "text": "Inspeção da Guarda! Rachados no chão!"
+  },
+  {
+   "id": "y6",
+   "who": "yume",
+   "at": 41.0,
+   "text": "Corram!"
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 46.4,
+   "text": "Um vínculo. Sua máscara lembrou dela."
+  },
+  {
+   "id": "gd2",
+   "who": "guarda",
+   "at": 52.8,
+   "text": "Recuar! Chamem reforços!"
+  },
+  {
+   "id": "y7",
+   "who": "yume",
+   "at": 56.6,
+   "text": "Vem! Agora!"
+  },
+  {
+   "id": "y8",
+   "who": "yume",
+   "at": 61.0,
+   "text": "Por que você protegeu ela?"
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 63.4,
+   "text": "Porque ninguém devia lutar sozinho."
+  },
+  {
+   "id": "y9",
+   "who": "yume",
+   "at": 67.0,
+   "text": "Obrigada, Kaito."
+  },
+  {
+   "id": "n4",
+   "who": "kaito",
+   "at": 70.0,
+   "text": "Naquela noite, minha máscara ganhou a segunda marca."
+  },
+  {
+   "id": "y10",
+   "who": "yume",
+   "at": 75.2,
+   "text": "Seu irmão. O tigre."
+  },
+  {
+   "id": "y11",
+   "who": "yume",
+   "at": 77.4,
+   "text": "Eu vi ele ontem, indo para a Torre do Silêncio."
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 81.4,
+   "text": "Torre do Silêncio?"
+  },
+  {
+   "id": "kg4",
+   "who": "kagetsu",
+   "at": 83.2,
+   "text": "Um lugar de onde ninguém volta."
+  }
+ ]
+}
