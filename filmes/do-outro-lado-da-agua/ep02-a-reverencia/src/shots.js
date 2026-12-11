@@ -9,6 +9,11 @@ const F = (S, z) => S.cam.position.z - z;
 const GR = { vig: .3, contrast: .08, lift: [.004, .006, .02] };
 const TX = -.02, STOP = .03;   // Tomi's spot by the puddle; where the bus stops
 
+// bow from the hips: the torso (and arms) turn around the hip, the legs stay planted. th < 0 = forward
+function hipBow(P, th) {
+  const h = P.HIP, a = P.SH - h; P.body.rotation.z = th; P.body.position.set(h * Math.sin(th), h * (1 - Math.cos(th)), 0);
+  for (const m of [P.ab, P.af]) { m.position.x = -a * Math.sin(th); m.position.y = h + a * Math.cos(th); m.rotation.z += th; }
+}
 // ---------- outside: the bus stop on the split street ----------
 function busX(H, t) {
   const visit = (a, d) => t < a ? lerp(-.5, STOP, eo(seg(t, a - 2.6, a))) : STOP + .4 * Math.max(0, t - d) ** 2;
@@ -22,13 +27,13 @@ function outside(A, B, H, t) {
   if (!morning) o.lean = -.3 * ss(seg(t, H.look, H.look + .6)) * (1 - ss(seg(t, H.arrive - 1.2, H.arrive - .6)));
   if (!morning && t > H.board) { const u = seg(t, H.board, H.board + 1); tx = lerp(TX, STOP + .06, u); o = { dir: 1, amp: 1, ph: tx / .012 * Math.PI, vis: u < 1 }; }
   if (morning) { const b = env(t, H.smallBow, H.smallBow + 1.6, .4, .5); o.lean = -.4 * b; if (t > H.horn && t < H.smallBow) o.armF = .6; }
-  A.tomi.pose(tx, .002, o);
+  const tl = o.lean ?? 0; o.lean = 0; A.tomi.pose(tx, .002, o); hipBow(A.tomi, tl);
   // Tomo: shows the bow (deep), boasts, and in the morning bows together with Tomi
   const demo = env(t, H.demo, H.demo + 2.4, .5, .5);
   let to = { dir: -1, lean: -1.05 * demo + .05, armF: demo > .3 ? -.2 : 1.4 + .25 * Math.sin(t * 5), armB: -.1 };
   if (t > H.genio && t < H.genio + 3) to = { dir: -1, lean: .12, armF: 2.9, armB: 2.9 };   // "eu sou um gênio": arms up
   if (morning) to = { dir: -1, lean: -.4 * env(t, H.smallBow, H.smallBow + 1.6, .4, .5), armF: .15 };
-  A.tomo.pose(TX, .002, to);
+  const ml = to.lean; to.lean = 0; A.tomo.pose(TX, .002, to); hipBow(A.tomo, ml);
   A.tomo.g.visible = t > H.look - .3;
   A.jun.g.visible = A.haru.g.visible = false; A.ball.visible = false;
   // bus
@@ -59,7 +64,7 @@ function inside(I, H, t) {
   // Tomi: steps on, bows deep; at the brake he slides forward; stands up, explains
   const bow = t > H.bow ? ss(seg(t, H.bow, H.bow + .7)) * (1 - ss(seg(t, tb + .5, tb + 1.1))) : 0;
   const slide = t > tb ? .016 * ss(seg(t, tb, tb + .3)) : 0;
-  I.tomi.pose(TB + slide, -.04, { dir: 1, k: 1.3, lean: -1.25 * bow - .25 * fwd, armF: bow > .5 ? -.15 : .15 + (t > H.clap ? .2 : 0), armB: 0 });
+  I.tomi.pose(TB + slide, -.04, { dir: 1, k: 1.3, lean: 0, armF: bow > .5 ? -.15 : .15 + (t > H.clap ? .2 : 0), armB: 0 }); hipBow(I.tomi, -1.35 * bow - .25 * fwd);
   // Valdir: drives; panics; brakes; worries; then is moved
   const panic = t > H.panic && t < tb + .8;
   let vo = { dir: 1, k: 1.3, armF: 1.2 + .05 * Math.sin(t * 3), armB: 1.0, lean: -.05 };
@@ -73,6 +78,7 @@ function inside(I, H, t) {
 const inn = (E, cam, o = {}) => { const I = interior(), { S } = I, P = track(cam);
   // seats re-spaced so the whole bus fits a vertical frame
   I.seats.forEach((s, k) => s.position.x = -.11 + k * .048);
+  I.floor.scale.y = 5; I.floor.position.y = -.115;   // floor reaches the bottom of the vertical frame
   return { S, update(t) { const j = inside(I, E.H, t), p = P(t); p[0] += .004 * j; p[1] += .003 * j; aim(S.cam, p, t); }, post() { return POST(F(S, -.05), o.aper ?? 3); }, grade() { return GR; }, ov: o.ov || (() => ({})) }; };
 
 // S0 cover
@@ -86,7 +92,7 @@ export const s3 = E => ext(E, [[E.T0, [.02, -.009, .26, .02, -.009, -.05]], [E.T
 // S4 inside: the bow and the panic (close)
 export const s4 = E => inn(E, [[E.T0, [.175, -.005, .2, .175, -.01, -.06]], [E.T1, [.175, -.005, .18, .175, -.01, -.06]]]);
 // S5 inside, wide: the brake, the talk, the applause
-export const s5 = E => inn(E, [[E.T0, [.06, .0, .38, .06, -.005, -.06]], [E.H.moved, [.12, -.002, .3, .12, -.006, -.06]], [E.H.clap, [.06, .0, .38, .06, -.005, -.06]], [E.T1, [.06, .0, .36, .06, -.005, -.06]]]);
+export const s5 = E => inn(E, [[E.T0, [.06, -.02, .32, .06, -.022, -.06]], [E.H.moved, [.12, -.02, .27, .12, -.022, -.06]], [E.H.clap, [.06, -.02, .32, .06, -.022, -.06]], [E.T1, [.06, -.02, .31, .06, -.022, -.06]]]);
 // S6 back at the puddle: the genius
 export const s6 = E => ext(E, [[E.T0, [-.018, -.009, .15, -.018, -.009, -.04]], [E.T1, [-.018, -.009, .14, -.018, -.009, -.04]]], { aper: 5 });
 // S7 every morning since: two honks, one small bow; motto
