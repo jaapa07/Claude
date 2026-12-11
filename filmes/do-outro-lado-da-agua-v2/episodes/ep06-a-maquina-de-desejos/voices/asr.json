@@ -1,0 +1,17 @@
+{
+ "L1": {
+  "texto": "Bem-vindo. Esta máquina vende lembranças.",
+  "whisper": "Bem-vindo! Esta máquina vem de lembranças.",
+  "concordancia": 0.769
+ },
+ "L2": {
+  "texto": "A máquina estava ali desde sempre. Só que ninguém olhava para ela.",
+  "whisper": "A máquina estava ali desde sempre, só que ninguém olhava pra ela.",
+  "concordancia": 0.917
+ },
+ "L3": {
+  "texto": "Vende lembrança? Tem de chocolate?",
+  "whisper": "Tem de lembrança? Tem de chocolate?",
+  "concordancia": 0.727
+ }
+}
