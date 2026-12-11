@@ -1,0 +1,146 @@
+[
+ {
+  "id": "L1",
+  "who": "narr",
+  "text": "Ninguém falava. Os reflexos, sim.",
+  "sub": "Ninguém falava. *Os reflexos, sim.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 8
+ },
+ {
+  "id": "L2",
+  "who": "tomo",
+  "text": "Aqui as pessoas ficam quietas e os reflexos fofocam. Escuta só.",
+  "sub": "Aqui as pessoas ficam quietas e *os reflexos fofocam*. Escuta só.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 9
+ },
+ {
+  "id": "L3",
+  "who": "garcom",
+  "text": "Psiu. Mesa para um. E meio.",
+  "sub": "Psiu. Mesa para um. *E meio.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/garcom.wav|Boa noite. Mesa para dois? Por aqui, por favor. Hoje o prato da casa é silêncio com um pouco de chuva.",
+  "speed": 1.0,
+  "seed": 10
+ },
+ {
+  "id": "L4",
+  "who": "narr",
+  "text": "Pedi um prato apontando o cardápio. Era a única coisa que eu sabia fazer sem falar.",
+  "sub": "Pedi um prato apontando o cardápio. *A única coisa que eu sabia fazer sem falar.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 11
+ },
+ {
+  "id": "L5",
+  "who": "tomo",
+  "text": "Dois! Ele quer dois! E sobremesa!",
+  "sub": "Dois! Ele quer dois! *E sobremesa!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 12
+ },
+ {
+  "id": "L6",
+  "who": "tomi",
+  "text": "Eu não disse isso!",
+  "sub": "Eu não disse isso!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 13
+ },
+ {
+  "id": "L7",
+  "who": "garcom",
+  "text": "O senhor não disse nada. Por isso eu ouvi.",
+  "sub": "O senhor não disse nada. *Por isso eu ouvi.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/garcom.wav|Boa noite. Mesa para dois? Por aqui, por favor. Hoje o prato da casa é silêncio com um pouco de chuva.",
+  "speed": 1.0,
+  "seed": 14
+ },
+ {
+  "id": "L8",
+  "who": "narr",
+  "text": "O garçom trouxe uma tigela. Vazia.",
+  "sub": "O garçom trouxe uma tigela. *Vazia.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 15
+ },
+ {
+  "id": "L9",
+  "who": "tomi",
+  "text": "Mas... cadê a comida?",
+  "sub": "Mas… cadê a comida?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 16
+ },
+ {
+  "id": "L10",
+  "who": "garcom",
+  "text": "Escuta.",
+  "sub": "*Escuta.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/garcom.wav|Boa noite. Mesa para dois? Por aqui, por favor. Hoje o prato da casa é silêncio com um pouco de chuva.",
+  "speed": 1.0,
+  "seed": 17
+ },
+ {
+  "id": "L11",
+  "who": "narr",
+  "text": "Dentro da tigela, eu ouvi a chuva. A chuva do dia em que eu cheguei aqui.",
+  "sub": "Dentro da tigela, eu ouvi a chuva. *A chuva do dia em que eu cheguei aqui.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 18
+ },
+ {
+  "id": "L12",
+  "who": "tomo",
+  "text": "É o prato do dia. Saudade, servida quentinha.",
+  "sub": "É o prato do dia. *Saudade, servida quentinha.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 19
+ },
+ {
+  "id": "L13",
+  "who": "tomi",
+  "text": "Tem gosto de casa nova.",
+  "sub": "Tem gosto de *casa nova*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 20
+ },
+ {
+  "id": "L14",
+  "who": "narr",
+  "text": "Quando saímos, uma sombra de chapéu me esperava na porta.",
+  "sub": "Quando saímos, *uma sombra de chapéu* me esperava na porta.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 21
+ },
+ {
+  "id": "L15",
+  "who": "sombra",
+  "text": "Vai chover pra cima, menino. Leva isso.",
+  "sub": "Vai chover pra cima, menino. *Leva isso.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/sombra.wav|Vai chover pra cima hoje, menino. Quem anda sem guarda-chuva acaba molhando a alma.",
+  "speed": 0.9,
+  "seed": 22
+ },
+ {
+  "id": "L16",
+  "who": "narr",
+  "text": "E me ofereceu um guarda-chuva.",
+  "sub": "E me ofereceu *um guarda-chuva*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 23
+ }
+]

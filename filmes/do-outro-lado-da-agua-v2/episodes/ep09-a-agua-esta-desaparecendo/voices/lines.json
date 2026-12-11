@@ -1,0 +1,146 @@
+[
+ {
+  "id": "L1",
+  "who": "narr",
+  "text": "Cada poça desaparecia diante de mim.",
+  "sub": "Cada poça *desaparecia diante de mim*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 8
+ },
+ {
+  "id": "L2",
+  "who": "juninho",
+  "text": "Faz uma semana que não chove. O rio tá virando estrada.",
+  "sub": "Faz uma semana que não chove. *O rio tá virando estrada.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 9
+ },
+ {
+  "id": "L3",
+  "who": "tomo",
+  "text": "Tomi... tá ficando apertado aqui.",
+  "sub": "Tomi… *tá ficando apertado aqui*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 10
+ },
+ {
+  "id": "L4",
+  "who": "narr",
+  "text": "Corri até a última superfície da cidade. O chafariz da praça.",
+  "sub": "Corri até a última superfície da cidade. *O chafariz da praça.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 11
+ },
+ {
+  "id": "L5",
+  "who": "narr",
+  "text": "A Haru já estava lá. Ela não fala muito. Mas trouxe um regador.",
+  "sub": "A Haru já estava lá. Ela não fala muito. *Mas trouxe um regador.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 12
+ },
+ {
+  "id": "L6",
+  "who": "tomo",
+  "text": "Oi, Haru. Sabia que ela sempre me viu?",
+  "sub": "Oi, Haru. Sabia que *ela sempre me viu?*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 13
+ },
+ {
+  "id": "L7",
+  "who": "narr",
+  "text": "Meu reflexo estava ficando transparente.",
+  "sub": "Meu reflexo estava *ficando transparente*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 14
+ },
+ {
+  "id": "L8",
+  "who": "tomi",
+  "text": "Tomo, a sua mão... dá pra ver a lua através dela.",
+  "sub": "Tomo, a sua mão… *dá pra ver a lua através dela*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 15
+ },
+ {
+  "id": "L9",
+  "who": "tomo",
+  "text": "Charmoso, né? Tô virando vidro.",
+  "sub": "Charmoso, né? *Tô virando vidro.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 16
+ },
+ {
+  "id": "L10",
+  "who": "narr",
+  "text": "Peguei a lanterna da minha vó e guardei a última gota dentro dela.",
+  "sub": "Peguei a lanterna da minha vó e guardei *a última gota* dentro dela.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 17
+ },
+ {
+  "id": "L11",
+  "who": "tomo",
+  "text": "Boa ideia. Péssima hora. Mas boa ideia.",
+  "sub": "Boa ideia. Péssima hora. *Mas boa ideia.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 18
+ },
+ {
+  "id": "L12",
+  "who": "narr",
+  "text": "A luz da gota abriu uma pequena passagem.",
+  "sub": "A luz da gota abriu *uma pequena passagem*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 19
+ },
+ {
+  "id": "L13",
+  "who": "tomo",
+  "text": "Dá pra passar um. Só um.",
+  "sub": "Dá pra passar um. *Só um.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 20
+ },
+ {
+  "id": "L14",
+  "who": "tomi",
+  "text": "Então vem você.",
+  "sub": "Então vem você.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 21
+ },
+ {
+  "id": "L15",
+  "who": "tomo",
+  "text": "Se eu for, a passagem fecha. E você nunca mais me vê.",
+  "sub": "Se eu for, a passagem fecha. *E você nunca mais me vê.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 22
+ },
+ {
+  "id": "L16",
+  "who": "narr",
+  "text": "Só havia tempo para uma escolha.",
+  "sub": "Só havia tempo *para uma escolha*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 23
+ }
+]

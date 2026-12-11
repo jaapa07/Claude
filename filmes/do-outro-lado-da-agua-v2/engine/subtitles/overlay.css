@@ -1,0 +1,27 @@
+/* Overlays are authored on a 1080×1920 board and scaled to the render profile (720p / 1080p / 4K) */
+@font-face { font-family: Fredoka; src: url(/assets/fonts/fredoka-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(/assets/fonts/nunito-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: Nunito; src: url(/assets/fonts/nunito-latin-900-normal.woff2) format('woff2'); font-weight: 900; }
+@font-face { font-family: Cormorant; src: url(/assets/fonts/CormorantGaramond-latin.woff2) format('woff2'); font-weight: 300 700; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#c { position: absolute; left: 0; top: 0; }
+#board { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; pointer-events: none; }
+.ov { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+#title { top: 170px; }
+#title .k { font-family: Nunito; font-weight: 900; font-size: 30px; letter-spacing: .38em; color: #ffe7b8; text-shadow: 0 2px 0 rgba(30,20,10,.5); }
+#title .l1, #title .l2 { font-family: Fredoka; font-weight: 700; color: #fff7e6; line-height: .93; text-shadow: 0 5px 0 #c9542f, 0 10px 0 rgba(40,20,10,.35), 0 0 46px rgba(255,214,150,.45); }
+#title .l1 { font-size: 120px; margin-top: 18px; } #title .l2 { font-size: 154px; }
+#title .hanko { display: inline-block; width: 88px; height: 88px; border-radius: 14px; background: #c8322a; color: #fff3e8; font: 62px/88px 'IPAGothic', 'IPAPGothic', 'Noto Sans CJK JP', sans-serif; box-shadow: 0 4px 0 #8e1f19, 0 8px 18px rgba(0,0,0,.3); transform: rotate(-6deg); margin-top: 24px; }
+#title .n { display: inline-block; margin-top: 26px; font-family: Nunito; font-weight: 900; font-size: 34px; letter-spacing: .2em; color: #0b1230; background: #ffd23f; padding: 6px 22px 4px; border-radius: 10px; transform: rotate(-2deg); }
+#title .et { display: block; font-family: Fredoka; font-weight: 700; font-size: 76px; color: #fff7e6; margin-top: 14px; padding: 0 70px; line-height: 1.02; text-shadow: 0 4px 0 #24406e, 0 0 24px rgba(10,20,60,.55); }
+#sub { top: 1330px; padding: 0 84px; font-family: Nunito; font-weight: 900; font-size: 64px; line-height: 1.12; color: #fff; text-shadow: 0 0 3px #0b1230, 0 3px 0 #0b1230, 0 0 18px rgba(5,10,40,.9), 0 0 40px rgba(5,10,40,.6); }
+#sub em { font-style: normal; color: #ffd23f; }
+#sub .who { display: block; font-size: 28px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 6px; }
+#sub.tomi { color: #fff; } #sub.tomo { color: #9fe9ff; } #sub.juninho { color: #ffe066; } #sub.haru { color: #ffb0c4; } #sub.valdir { color: #c8f59a; }
+#sub.garcom, #sub.sombra { color: #d8c8ff; } #sub.chefe { color: #ffd2a8; } #sub.mae, #sub.vo { color: #ffc2d6; } #sub.maquina { color: #ffd27a; font-family: 'Courier New', monospace; letter-spacing: .04em; }
+#motto { top: 1060px; font-family: Cormorant; font-weight: 700; font-style: italic; font-size: 96px; line-height: 1.04; color: #fff8ea; text-shadow: 0 0 4px rgba(10,20,50,.9), 0 0 30px rgba(10,20,50,.7); }
+#motto .b { display: block; font-family: Nunito; font-style: normal; font-weight: 800; font-size: 30px; letter-spacing: .22em; color: #ffd23f; margin-top: 26px; }
+#motto .nt { display: block; font-family: Fredoka; font-style: normal; font-weight: 700; font-size: 58px; color: #fff7e6; margin-top: 8px; padding: 0 80px; line-height: 1.05; }
+#note { top: 0; }
+.write { position: absolute; transform: translate(-50%, -50%); font-family: Cormorant; font-style: italic; font-weight: 700; color: #fff2c4; text-shadow: 0 0 18px rgba(255,200,90,.9); opacity: 0; white-space: nowrap; }
+body.nosubs #sub { display: none; }

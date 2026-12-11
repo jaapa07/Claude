@@ -1,0 +1,155 @@
+[
+ {
+  "id": "L1",
+  "who": "narr",
+  "text": "Meu reflexo acenou. Eu não.",
+  "sub": "Meu reflexo acenou. *Eu não.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 8
+ },
+ {
+  "id": "L2",
+  "who": "narr",
+  "text": "Meu nome é Tomi. Faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
+  "sub": "Meu nome é Tomi. Faz um mês que me mudei pra cá… e ainda não tinha conversado com ninguém.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 9
+ },
+ {
+  "id": "L3",
+  "who": "narr",
+  "text": "Até que, numa manhã de chuva, eu parei diante de uma poça.",
+  "sub": "Até que, numa manhã de chuva, eu parei diante de *uma poça*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 10
+ },
+ {
+  "id": "L4",
+  "who": "tomo",
+  "text": "Finalmente! Achei que você nunca ia olhar pra baixo.",
+  "sub": "Finalmente! Achei que você nunca ia *olhar pra baixo*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 11
+ },
+ {
+  "id": "L5",
+  "who": "tomi",
+  "text": "Você... fala?",
+  "sub": "Você… fala?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 12
+ },
+ {
+  "id": "L6",
+  "who": "tomo",
+  "text": "Falo, canto e danço. Você é que é tímido. Prazer, eu sou o Tomo.",
+  "sub": "Falo, canto e danço. Você é que é tímido. Prazer, *eu sou o Tomo*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 13
+ },
+ {
+  "id": "L7",
+  "who": "juninho",
+  "text": "Ô japonês! Tá conversando com poça agora?",
+  "sub": "Ô japonês! Tá conversando *com poça* agora?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 14
+ },
+ {
+  "id": "L8",
+  "who": "tomi",
+  "text": "Não! Quer dizer... foi ela que começou.",
+  "sub": "Não! Quer dizer… *foi ela que começou*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 15
+ },
+ {
+  "id": "L9",
+  "who": "narr",
+  "text": "Do lado de lá era noite. Tinha lanternas, um templo dourado e uma estação de trem.",
+  "sub": "Do lado de lá era noite. Lanternas, um templo dourado… e *uma estação de trem*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 16
+ },
+ {
+  "id": "L10",
+  "who": "tomo",
+  "text": "Tá vendo aquela estação? Um dia eu te levo lá.",
+  "sub": "Tá vendo aquela estação? *Um dia eu te levo lá.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 17
+ },
+ {
+  "id": "L11",
+  "who": "narr",
+  "text": "Ele apontou. Eu tentei repetir o gesto.",
+  "sub": "Ele apontou. Eu tentei repetir o gesto.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 18
+ },
+ {
+  "id": "L12",
+  "who": "tomo",
+  "text": "Não, não. A outra mão. Eu sou o seu reflexo, lembra?",
+  "sub": "Não, não. *A outra mão.* Eu sou o seu reflexo, lembra?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 19
+ },
+ {
+  "id": "L13",
+  "who": "juninho",
+  "text": "Que dança é essa? Me ensina!",
+  "sub": "Que dança é essa? *Me ensina!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 20
+ },
+ {
+  "id": "L14",
+  "who": "narr",
+  "text": "Quando os nossos dedos se encontraram na superfície, a água ficou dourada.",
+  "sub": "Quando nossos dedos se encontraram na superfície, *a água ficou dourada*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 21
+ },
+ {
+  "id": "L15",
+  "who": "tomo",
+  "text": "Opa. Isso nunca tinha acontecido.",
+  "sub": "Opa. *Isso nunca tinha acontecido.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 22
+ },
+ {
+  "id": "L16",
+  "who": "narr",
+  "text": "A luz apagou. E na água ele escreveu uma palavra só.",
+  "sub": "A luz apagou. E na água ele escreveu *uma palavra só*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 23
+ },
+ {
+  "id": "L17",
+  "who": "narr",
+  "text": "Toda água tem dois lados. Eu tinha acabado de descobrir o outro.",
+  "sub": "Toda água tem dois lados. *Eu tinha acabado de descobrir o outro.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 24
+ }
+]

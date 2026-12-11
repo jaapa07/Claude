@@ -1,0 +1,30 @@
+[
+ {
+  "id": "garcom",
+  "text": "Boa noite. Mesa para dois? Por aqui, por favor. Hoje o prato da casa é silêncio com um pouco de chuva.",
+  "sub": "",
+  "voz": "design:male, middle-aged, moderate pitch",
+  "speed": 0.92
+ },
+ {
+  "id": "chefe",
+  "text": "Atenção, senhores passageiros. O último trem da noite parte da plataforma nove. Não esqueçam o seu reflexo.",
+  "sub": "",
+  "voz": "design:male, middle-aged, low pitch",
+  "speed": 0.95
+ },
+ {
+  "id": "maquina",
+  "text": "Bem-vindo. Insira uma moeda. Esta máquina vende lembranças. Obrigado pela preferência.",
+  "sub": "",
+  "voz": "design:female, young adult, low pitch",
+  "speed": 0.95
+ },
+ {
+  "id": "sombra",
+  "text": "Vai chover pra cima hoje, menino. Quem anda sem guarda-chuva acaba molhando a alma.",
+  "sub": "",
+  "voz": "design:male, elderly, very low pitch",
+  "speed": 0.9
+ }
+]

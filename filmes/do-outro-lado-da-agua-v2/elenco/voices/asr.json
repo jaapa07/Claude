@@ -1,0 +1,12 @@
+{
+ "garcom": {
+  "texto": "Boa noite. Mesa para dois? Por aqui, por favor. Hoje o prato da casa é silêncio com um pouco de chuva.",
+  "whisper": "Boa noite. Mesa para dois? Por aqui, por favor. Hoje o prato da casa é silêncio com um pouco de chuva.",
+  "concordancia": 1.0
+ },
+ "chefe": {
+  "texto": "Atenção, senhores passageiros. O último trem da noite parte da plataforma nove. Não esqueçam o seu reflexo.",
+  "whisper": "Atenção senhores passageiros, o último trem da noite parte da plataforma 9, não esqueçam o seu reflexo.",
+  "concordancia": 0.941
+ }
+}

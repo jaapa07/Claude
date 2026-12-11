@@ -1,0 +1,128 @@
+[
+ {
+  "id": "L1",
+  "who": "narr",
+  "text": "No outro mundo, a chuva caía para cima.",
+  "sub": "No outro mundo, *a chuva caía para cima*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 8
+ },
+ {
+  "id": "L2",
+  "who": "tomo",
+  "text": "Normal. Aqui a chuva volta pra nuvem quando esquece alguma coisa.",
+  "sub": "Normal. Aqui a chuva volta pra nuvem *quando esquece alguma coisa*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 9
+ },
+ {
+  "id": "L3",
+  "who": "juninho",
+  "text": "Tomi! Tá chovendo e você de guarda-chuva fechado?",
+  "sub": "Tomi! Tá chovendo e você *de guarda-chuva fechado?*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 10
+ },
+ {
+  "id": "L4",
+  "who": "narr",
+  "text": "Abri o meu guarda-chuva. E o meu reflexo abriu o dele. Ao contrário.",
+  "sub": "Abri o meu guarda-chuva. E o meu reflexo abriu o dele. *Ao contrário.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 11
+ },
+ {
+  "id": "L5",
+  "who": "tomo",
+  "text": "Que foi? Assim pega mais chuva. Eu gosto de chuva.",
+  "sub": "Que foi? Assim pega mais chuva. *Eu gosto de chuva.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 12
+ },
+ {
+  "id": "L6",
+  "who": "tomi",
+  "text": "Você vai ficar encharcado.",
+  "sub": "Você vai ficar encharcado.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 13
+ },
+ {
+  "id": "L7",
+  "who": "tomo",
+  "text": "Tomi. Eu sou feito de água.",
+  "sub": "Tomi. *Eu sou feito de água.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 14
+ },
+ {
+  "id": "L8",
+  "who": "narr",
+  "text": "Então uma gota parou. Bem no meio. Entre o meu lado e o dele.",
+  "sub": "Então uma gota parou. Bem no meio. *Entre o meu lado e o dele.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 15
+ },
+ {
+  "id": "L9",
+  "who": "juninho",
+  "text": "A gota... travou?",
+  "sub": "A gota… *travou?*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 16
+ },
+ {
+  "id": "L10",
+  "who": "tomo",
+  "text": "Não encosta! Olha dentro.",
+  "sub": "Não encosta! *Olha dentro.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 17
+ },
+ {
+  "id": "L11",
+  "who": "narr",
+  "text": "Dentro dela havia uma moeda. Uma moeda com um furo no meio.",
+  "sub": "Dentro dela havia *uma moeda*. Com um furo no meio.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 18
+ },
+ {
+  "id": "L12",
+  "who": "tomi",
+  "text": "Cinco ienes. A minha vó dizia que dá sorte.",
+  "sub": "Cinco ienes. A minha vó dizia que *dá sorte*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 19
+ },
+ {
+  "id": "L13",
+  "who": "tomo",
+  "text": "Dá mais que sorte. Vira ela.",
+  "sub": "Dá mais que sorte. *Vira ela.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 20
+ },
+ {
+  "id": "L14",
+  "who": "narr",
+  "text": "A moeda girou sozinha e apontou para o fim da rua. Para uma máquina.",
+  "sub": "A moeda girou sozinha e apontou para o fim da rua. *Para uma máquina.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 21
+ }
+]

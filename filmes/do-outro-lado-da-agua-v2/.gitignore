@@ -1,0 +1,4 @@
+node_modules/
+episodes/*/out/
+*.part.mp4
+renders/*.tmp*

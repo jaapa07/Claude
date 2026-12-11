@@ -1,0 +1,137 @@
+[
+ {
+  "id": "L1",
+  "who": "maquina",
+  "text": "Bem-vindo. Esta máquina vende lembranças.",
+  "sub": "Bem-vindo. *Esta máquina vende lembranças.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/maquina.wav|Bem-vindo. Insira uma moeda. Esta máquina vende lembranças. Obrigado pela preferência.",
+  "speed": 1.0,
+  "seed": 8
+ },
+ {
+  "id": "L2",
+  "who": "narr",
+  "text": "A máquina estava ali desde sempre. Só que ninguém olhava para ela.",
+  "sub": "A máquina estava ali desde sempre. *Só que ninguém olhava para ela.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 9
+ },
+ {
+  "id": "L3",
+  "who": "juninho",
+  "text": "Vende lembrança? Tem de chocolate?",
+  "sub": "Vende lembrança? *Tem de chocolate?*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 10
+ },
+ {
+  "id": "L4",
+  "who": "maquina",
+  "text": "Insira uma moeda. Ou um desejo. De preferência, uma moeda.",
+  "sub": "Insira uma moeda. Ou um desejo. *De preferência, uma moeda.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/maquina.wav|Bem-vindo. Insira uma moeda. Esta máquina vende lembranças. Obrigado pela preferência.",
+  "speed": 1.0,
+  "seed": 11
+ },
+ {
+  "id": "L5",
+  "who": "narr",
+  "text": "Coloquei a moeda na abertura.",
+  "sub": "Coloquei a moeda na abertura.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 12
+ },
+ {
+  "id": "L6",
+  "who": "tomo",
+  "text": "Deixa que eu escolho. Eu sou ótimo de escolher.",
+  "sub": "Deixa que eu escolho. *Eu sou ótimo de escolher.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 13
+ },
+ {
+  "id": "L7",
+  "who": "tomi",
+  "text": "Você escolheu o botão que brilha mais.",
+  "sub": "Você escolheu o botão *que brilha mais*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 14
+ },
+ {
+  "id": "L8",
+  "who": "tomo",
+  "text": "Exatamente. Viu? Ótimo de escolher.",
+  "sub": "Exatamente. Viu? *Ótimo de escolher.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 15
+ },
+ {
+  "id": "L9",
+  "who": "narr",
+  "text": "A máquina tremeu, apitou e devolveu uma pequena lanterna.",
+  "sub": "A máquina tremeu, apitou e devolveu *uma pequena lanterna*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 16
+ },
+ {
+  "id": "L10",
+  "who": "maquina",
+  "text": "Lembrança número um. O primeiro verão.",
+  "sub": "Lembrança número um: *o primeiro verão*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua-v2/elenco/voices/maquina.wav|Bem-vindo. Insira uma moeda. Esta máquina vende lembranças. Obrigado pela preferência.",
+  "speed": 1.0,
+  "seed": 17
+ },
+ {
+  "id": "L11",
+  "who": "narr",
+  "text": "Quando a lanterna acendeu, eu reconheci. Era a lanterna de papel da minha vó. Do festival em que eu me perdi, pequeno.",
+  "sub": "Era a lanterna de papel da minha vó. *Do festival em que eu me perdi, pequeno.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 18
+ },
+ {
+  "id": "L12",
+  "who": "vo",
+  "text": "Segura firme, Tomi. Quem segura a luz nunca se perde.",
+  "sub": "Segura firme, Tomi. *Quem segura a luz nunca se perde.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/cida.wav|Bom dia, turma. Hoje nós temos um aluno novo. Ele veio lá do outro lado do mundo.",
+  "speed": 0.92,
+  "seed": 19
+ },
+ {
+  "id": "L13",
+  "who": "tomi",
+  "text": "Eu tinha esquecido a voz dela.",
+  "sub": "Eu tinha esquecido *a voz dela*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 20
+ },
+ {
+  "id": "L14",
+  "who": "tomo",
+  "text": "Eu não. Eu guardo tudo o que você esquece.",
+  "sub": "Eu não. *Eu guardo tudo o que você esquece.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 21
+ },
+ {
+  "id": "L15",
+  "who": "narr",
+  "text": "A lanterna escapou da minha mão e voou. Rumo ao festival.",
+  "sub": "A lanterna escapou da minha mão e voou. *Rumo ao festival.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 22
+ }
+]

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "L1",
+  "who": "tomo",
+  "text": "Lição número um: do meu lado, a gente cumprimenta assim.",
+  "sub": "Lição número um: do meu lado, *a gente cumprimenta assim*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 8
+ },
+ {
+  "id": "L2",
+  "who": "narr",
+  "text": "Meu reflexo resolveu me ensinar a cumprimentar.",
+  "sub": "Meu reflexo resolveu me ensinar a cumprimentar.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 9
+ },
+ {
+  "id": "L3",
+  "who": "tomo",
+  "text": "Coluna reta, olhos baixos, e curva devagar. Devagar!",
+  "sub": "Coluna reta, olhos baixos, e curva devagar. *Devagar!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 10
+ },
+ {
+  "id": "L4",
+  "who": "tomi",
+  "text": "Assim?",
+  "sub": "Assim?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 11
+ },
+ {
+  "id": "L5",
+  "who": "tomo",
+  "text": "Isso foi um espirro, não uma reverência.",
+  "sub": "Isso foi *um espirro*, não uma reverência.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 12
+ },
+ {
+  "id": "L6",
+  "who": "narr",
+  "text": "Na parada de ônibus, eu pratiquei. Muito.",
+  "sub": "Na parada de ônibus, eu pratiquei. *Muito.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 13
+ },
+ {
+  "id": "L7",
+  "who": "juninho",
+  "text": "Tá procurando moeda no chão, Tomi?",
+  "sub": "Tá procurando *moeda no chão*, Tomi?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05,
+  "seed": 14
+ },
+ {
+  "id": "L8",
+  "who": "narr",
+  "text": "O ônibus chegou. E eu me curvei. Perfeito.",
+  "sub": "O ônibus chegou. E eu me curvei. *Perfeito.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 15
+ },
+ {
+  "id": "L9",
+  "who": "valdir",
+  "text": "Bom dia pra você também, rapaz! Mas e o cartão? Cadê o cartão?",
+  "sub": "Bom dia pra você também, rapaz! Mas e o cartão? *Cadê o cartão?*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/valdir.wav|Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus.",
+  "speed": 1.0,
+  "seed": 16
+ },
+ {
+  "id": "L10",
+  "who": "tomi",
+  "text": "O cartão... ficou na outra calça.",
+  "sub": "O cartão… *ficou na outra calça*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 17
+ },
+ {
+  "id": "L11",
+  "who": "valdir",
+  "text": "Ninguém nunca se curvou pra mim em trinta anos. Hoje é por minha conta.",
+  "sub": "Ninguém nunca se curvou pra mim em trinta anos. *Hoje é por minha conta.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/valdir.wav|Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus.",
+  "speed": 1.0,
+  "seed": 18
+ },
+ {
+  "id": "L12",
+  "who": "narr",
+  "text": "Lá embaixo, meu reflexo caiu na gargalhada.",
+  "sub": "Lá embaixo, meu reflexo *caiu na gargalhada*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 19
+ },
+ {
+  "id": "L13",
+  "who": "tomo",
+  "text": "Você se curvou pro motorista! Pro motorista!",
+  "sub": "Você se curvou pro motorista! *Pro motorista!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 20
+ },
+ {
+  "id": "L14",
+  "who": "tomi",
+  "text": "Mas ele gostou!",
+  "sub": "Mas ele gostou!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.97,
+  "seed": 21
+ },
+ {
+  "id": "L15",
+  "who": "tomo",
+  "text": "Gostou mesmo. Olha ele se curvando pro próximo passageiro.",
+  "sub": "Gostou mesmo. Olha ele *se curvando pro próximo passageiro*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 22
+ },
+ {
+  "id": "L16",
+  "who": "narr",
+  "text": "Pela janela, na água que corria ao lado do ônibus, eu vi uma coisa impossível.",
+  "sub": "Pela janela, na água que corria ao lado do ônibus… *uma coisa impossível*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95,
+  "seed": 23
+ },
+ {
+  "id": "L17",
+  "who": "tomo",
+  "text": "O último trem. Ele só passa uma vez.",
+  "sub": "O último trem. *Ele só passa uma vez.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.06,
+  "seed": 24
+ }
+]

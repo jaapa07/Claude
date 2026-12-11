@@ -1,0 +1,20 @@
+// Facial expressions: eyes (lid opening, 1 = normal), brows (browY up/down, browA tilt: + = worried/sad inner up),
+// smile (−1 frown … +1 grin), open (mouth held open), tilt (head), blush, pupil size, default look direction.
+export const EXPR = {
+  neutral:   { eyes: 1,    browY: 0,    browA: 0,    smile: .15, open: 0,   tilt: 0,    blush: 0 },
+  happy:     { eyes: .85,  browY: .4,   browA: .05,  smile: .9,  open: 0,   tilt: .05,  blush: .5 },
+  laugh:     { eyes: .25,  browY: .6,   browA: .1,   smile: 1,   open: .7,  tilt: .12,  blush: .8 },
+  surprised: { eyes: 1.25, browY: 1.2,  browA: 0,    smile: 0,   open: .55, tilt: -.04, pupil: .8 },
+  shock:     { eyes: 1.25, browY: 1.4,  browA: .15,  smile: -.3, open: .9, tilt: -.08, pupil: .65 },
+  sad:       { eyes: .7,   browY: -.1,  browA: .35,  smile: -.6, open: 0,   tilt: -.1,  lookY: -.6 },
+  worried:   { eyes: 1,    browY: .4,   browA: .4,   smile: -.35, open: 0,  tilt: -.03 },
+  scared:    { eyes: 1.2,  browY: .9,   browA: .45,  smile: -.5, open: .3,  tilt: -.06, pupil: .7 },
+  angry:     { eyes: .75,  browY: -.5,  browA: -.45, smile: -.5, open: 0,   tilt: .02 },
+  smug:      { eyes: .6,   browY: .2,   browA: -.15, smile: .7,  open: 0,   tilt: .1,   lookX: .6 },
+  shy:       { eyes: .7,   browY: .2,   browA: .25,  smile: .35, open: 0,   tilt: -.12, blush: 1, lookY: -.5, lookX: -.4 },
+  curious:   { eyes: 1.1,  browY: .6,   browA: -.1,  smile: .2,  open: 0,   tilt: .14 },
+  determined:{ eyes: .8,   browY: -.25, browA: -.25, smile: .2,  open: 0,   tilt: -.02 },
+  sleepy:    { eyes: .3,   browY: -.2,  browA: .1,   smile: 0,   open: 0,   tilt: -.08 },
+  awe:       { eyes: 1.2,  browY: .9,   browA: .1,   smile: .4,  open: .35, tilt: -.06, lookY: .6 },
+  tender:    { eyes: .7,   browY: .3,   browA: .2,   smile: .55, open: 0,   tilt: .08,  blush: .4 },
+};

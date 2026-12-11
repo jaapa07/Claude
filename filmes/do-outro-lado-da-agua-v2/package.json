@@ -1,0 +1,18 @@
+{
+  "name": "do-outro-lado-da-agua-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cinematic Papermorph Engine 2.0 — temporada 1 de Do Outro Lado da Água (10 episódios, 9:16)",
+  "scripts": {
+    "ui": "node scripts/server.mjs",
+    "render": "node scripts/render.mjs",
+    "produce": "sh scripts/produce.sh",
+    "season": "sh scripts/season.sh",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "playwright-core": "1.63.0"
+  }
+}
