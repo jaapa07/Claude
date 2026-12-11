@@ -47,7 +47,7 @@ export function s2(E) {
 // S3 30–48 — the kick: Juninho passes, Tomi kicks, the ball falls through the water, Tomo scores, the ball comes back
 export function s3(E) {
   const A = W(), { S } = A, H = E.H;
-  const P = track([[30, [-.01, .02, .27, -.01, .02, -.05]], [H.splash, [.0, .0, .28, .0, .0, -.05]], [H.back + 2, [.0, .005, .27, .0, .005, -.05]], [48, [-.005, .012, .25, -.005, .012, -.05]]]);
+  const P = track([[30, [-.012, .02, .31, -.012, .02, -.05]], [H.splash, [-.005, .0, .31, -.005, .0, -.05]], [H.back + 2, [-.008, .005, .3, -.008, .005, -.05]], [48, [-.01, .012, .29, -.01, .012, -.05]]]);
   return { S, update(t) { aim(S.cam, P(t), t);
       const o = { jx: .04, jbx: .03, jbVis: false };
       if (t < H.pass) { o.bx = .03; o.by = BY; }

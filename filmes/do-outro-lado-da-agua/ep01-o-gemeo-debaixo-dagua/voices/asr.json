@@ -1,0 +1,22 @@
+{
+ "L1": {
+  "texto": "Meu reflexo não me imita. Ele mora no Japão.",
+  "whisper": "Meu reflexo não me imita, ele mora no Japão.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Primeiro dia na rua nova. Regra número um: não chamar atenção.",
+  "whisper": "Primeiro dia na Rua Nova, regra número 1, não chamar atenção.",
+  "concordancia": 0.909
+ },
+ "L3": {
+  "texto": "E aí, japonês! Chuta essa bola pra cá!",
+  "whisper": "E aí, japonês, chuta essa bola pra cá!",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Eu chutei. A bola caiu na poça.",
+  "whisper": "Eu chutei, a bola caiu na poça.",
+  "concordancia": 1.0
+ }
+}

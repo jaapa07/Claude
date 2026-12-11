@@ -1,0 +1,258 @@
+{
+ "DUR": 90,
+ "EP": {
+  "num": 4,
+  "title": "Lámen contra Pastel",
+  "next": "O Sapato na Porta"
+ },
+ "L": {
+  "L1": {
+   "at": 0.3,
+   "dur": 5.36,
+   "end": 5.66,
+   "who": "tomi"
+  },
+  "L2": {
+   "at": 6.55,
+   "dur": 2.71,
+   "end": 9.26,
+   "who": "tomi"
+  },
+  "L3": {
+   "at": 10.75,
+   "dur": 6.07,
+   "end": 16.82,
+   "who": "tomo"
+  },
+  "L4": {
+   "at": 17.56,
+   "dur": 3.71,
+   "end": 21.27,
+   "who": "juninho"
+  },
+  "L5": {
+   "at": 22.16,
+   "dur": 4.36,
+   "end": 26.52,
+   "who": "tomi"
+  },
+  "L6": {
+   "at": 29.49,
+   "dur": 4.14,
+   "end": 33.63,
+   "who": "tomo"
+  },
+  "L7": {
+   "at": 34.22,
+   "dur": 2.64,
+   "end": 36.86,
+   "who": "tomi"
+  },
+  "L8": {
+   "at": 37.75,
+   "dur": 5.0,
+   "end": 42.75,
+   "who": "tomo"
+  },
+  "L9": {
+   "at": 45.72,
+   "dur": 5.43,
+   "end": 51.15,
+   "who": "tomi"
+  },
+  "L10": {
+   "at": 52.93,
+   "dur": 4.5,
+   "end": 57.43,
+   "who": "juninho"
+  },
+  "L11": {
+   "at": 58.32,
+   "dur": 5.93,
+   "end": 64.25,
+   "who": "tomi"
+  },
+  "L12": {
+   "at": 66.63,
+   "dur": 5.0,
+   "end": 71.63,
+   "who": "tomo"
+  },
+  "L13": {
+   "at": 72.82,
+   "dur": 2.57,
+   "end": 75.39,
+   "who": "juninho"
+  },
+  "L14": {
+   "at": 77.17,
+   "dur": 5.43,
+   "end": 82.6,
+   "who": "tomi"
+  }
+ },
+ "HIT": {
+  "show": 17.36,
+  "throw": 23.76,
+  "arrive": 29.49,
+  "send": 42.15,
+  "rise": 45.52,
+  "bowl": 48.32,
+  "eat": 54.43,
+  "chaos": 58.62,
+  "haru": 66.63,
+  "draw": 72.52,
+  "lick": 77.37
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0,
+   null
+  ],
+  [
+   "S1",
+   1.3,
+   "dissolve"
+  ],
+  [
+   "S2",
+   10.15,
+   "dissolve"
+  ],
+  [
+   "S3",
+   28.59,
+   "dissolve"
+  ],
+  [
+   "S4",
+   45.12,
+   "dissolve"
+  ],
+  [
+   "S5",
+   66.03,
+   "dissolve"
+  ],
+  [
+   "S6",
+   84,
+   "dissolve"
+  ]
+ ],
+ "cues": [
+  {
+   "id": "L1",
+   "t0": 0.18,
+   "t1": 6.11,
+   "who": "tomi",
+   "html": "Pela primeira vez na história, <em>um pastel atravessou o planeta</em> por uma poça.",
+   "text": "Pela primeira vez na história, um pastel atravessou o planeta por uma poça."
+  },
+  {
+   "id": "L2",
+   "t0": 6.43,
+   "t1": 9.71,
+   "who": "tomi",
+   "html": "Tudo começou com uma pergunta do Tomo.",
+   "text": "Tudo começou com uma pergunta do Tomo."
+  },
+  {
+   "id": "L3",
+   "t0": 10.63,
+   "t1": 17.27,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e <em>eu tô com fome</em>.",
+   "text": "Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e eu tô com fome."
+  },
+  {
+   "id": "L4",
+   "t0": 17.44,
+   "t1": 21.72,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Pastel de feira! <em>O melhor do mundo!</em> Manda logo dois!",
+   "text": "Pastel de feira! O melhor do mundo! Manda logo dois!"
+  },
+  {
+   "id": "L5",
+   "t0": 22.04,
+   "t1": 26.97,
+   "who": "tomi",
+   "html": "O Juninho fez a gentileza de jogar o pastel na poça. <em>Inteiro.</em>",
+   "text": "O Juninho fez a gentileza de jogar o pastel na poça. Inteiro."
+  },
+  {
+   "id": "L6",
+   "t0": 29.37,
+   "t1": 34.08,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Chegou! Tá molhado. Muito molhado. <em>Por que ele tá molhado?</em>",
+   "text": "Chegou! Tá molhado. Muito molhado. Por que ele tá molhado?"
+  },
+  {
+   "id": "L7",
+   "t0": 34.1,
+   "t1": 37.31,
+   "who": "tomi",
+   "html": "Porque ele <em>atravessou uma poça</em>, Tomo.",
+   "text": "Porque ele atravessou uma poça, Tomo."
+  },
+  {
+   "id": "L8",
+   "t0": 37.63,
+   "t1": 43.2,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Pastel de poça. Interessante. Em troca, toma <em>o melhor lámen da cidade!</em>",
+   "text": "Pastel de poça. Interessante. Em troca, toma o melhor lámen da cidade!"
+  },
+  {
+   "id": "L9",
+   "t0": 45.6,
+   "t1": 51.6,
+   "who": "tomi",
+   "html": "O lámen subiu pela poça. <em>O macarrão chegou primeiro.</em> A tigela chegou depois.",
+   "text": "O lámen subiu pela poça. O macarrão chegou primeiro. A tigela chegou depois."
+  },
+  {
+   "id": "L10",
+   "t0": 52.81,
+   "t1": 57.88,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Como é que come isso? Me dá um garfo! Não, uma colher! <em>Não, os dois!</em>",
+   "text": "Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!"
+  },
+  {
+   "id": "L11",
+   "t0": 58.2,
+   "t1": 64.7,
+   "who": "tomi",
+   "html": "O Juninho comeu de garfo e colher ao mesmo tempo. <em>O caldo foi parar na rua inteira.</em>",
+   "text": "O Juninho comeu de garfo e colher ao mesmo tempo. O caldo foi parar na rua inteira."
+  },
+  {
+   "id": "L12",
+   "t0": 66.51,
+   "t1": 72.08,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Gente! A Haru provou o pastel molhado e <em>pediu mais um!</em> Sem falar nada!",
+   "text": "Gente! A Haru provou o pastel molhado e pediu mais um! Sem falar nada!"
+  },
+  {
+   "id": "L13",
+   "t0": 72.7,
+   "t1": 75.84,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span><em>Empate técnico!</em> Pastel um, lámen um!",
+   "text": "Empate técnico! Pastel um, lámen um!"
+  },
+  {
+   "id": "L14",
+   "t0": 77.05,
+   "t1": 83.05,
+   "who": "tomi",
+   "html": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. <em>Igual a um reflexo.</em>",
+   "text": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo."
+  }
+ ]
+}

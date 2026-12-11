@@ -1,3 +1,7 @@
 Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1385.56it/s]
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3307.48it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 232/527 [00:00<00:00, 2319.10it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3104.64it/s]
+L1: 2.14s  1.00  «Meu reflexo não me imita, ele mora no Japão.»
+L2: 3.14s  0.91  «Primeiro dia na Rua Nova, regra número 1, não chamar atenção.»
+L3: 2.10s  1.00  «E aí, japonês, chuta essa bola pra cá!»
+L4: 1.61s  1.00  «Eu chutei, a bola caiu na poça.»

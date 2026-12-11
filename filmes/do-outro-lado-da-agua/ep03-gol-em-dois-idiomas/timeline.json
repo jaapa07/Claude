@@ -1,0 +1,275 @@
+{
+ "DUR": 90,
+ "EP": {
+  "num": 3,
+  "title": "Gol em Dois Idiomas",
+  "next": "Lámen contra Pastel"
+ },
+ "L": {
+  "L1": {
+   "at": 0.3,
+   "dur": 4.64,
+   "end": 4.94,
+   "who": "tomi"
+  },
+  "L2": {
+   "at": 5.71,
+   "dur": 5.14,
+   "end": 10.85,
+   "who": "juninho"
+  },
+  "L3": {
+   "at": 11.49,
+   "dur": 5.57,
+   "end": 17.06,
+   "who": "tomi"
+  },
+  "L4": {
+   "at": 18.85,
+   "dur": 5.21,
+   "end": 24.06,
+   "who": "tomo"
+  },
+  "L5": {
+   "at": 24.7,
+   "dur": 6.57,
+   "end": 31.27,
+   "who": "tomi"
+  },
+  "L6": {
+   "at": 32.81,
+   "dur": 2.73,
+   "end": 35.54,
+   "who": "juninho"
+  },
+  "L7": {
+   "at": 36.05,
+   "dur": 2.86,
+   "end": 38.91,
+   "who": "tomi"
+  },
+  "L8": {
+   "at": 40.96,
+   "dur": 2.21,
+   "end": 43.17,
+   "who": "tomo"
+  },
+  "L9": {
+   "at": 44.45,
+   "dur": 4.71,
+   "end": 49.16,
+   "who": "tomi"
+  },
+  "L10": {
+   "at": 51.21,
+   "dur": 4.86,
+   "end": 56.07,
+   "who": "juninho"
+  },
+  "L11": {
+   "at": 57.61,
+   "dur": 5.71,
+   "end": 63.32,
+   "who": "tomi"
+  },
+  "L12": {
+   "at": 64.34,
+   "dur": 3.5,
+   "end": 67.84,
+   "who": "tomi"
+  },
+  "L13": {
+   "at": 69.89,
+   "dur": 1.3,
+   "end": 71.19,
+   "who": "tomi"
+  },
+  "L14": {
+   "at": 72.47,
+   "dur": 2.64,
+   "end": 75.11,
+   "who": "juninho"
+  },
+  "L15": {
+   "at": 76.39,
+   "dur": 6.21,
+   "end": 82.6,
+   "who": "tomi"
+  }
+ },
+ "HIT": {
+  "walk": [
+   11.69,
+   13.89
+  ],
+  "invite": 6.01,
+  "pass": 33.21,
+  "kick": 36.35,
+  "splash": 37.25,
+  "goalJ": 41.96,
+  "back": 44.95,
+  "cross": 59.11,
+  "heel": 62.32,
+  "volley": 68.89,
+  "shout": 69.89
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0,
+   null
+  ],
+  [
+   "S1",
+   1.3,
+   "dissolve"
+  ],
+  [
+   "S2",
+   18.15,
+   "dissolve"
+  ],
+  [
+   "S3",
+   32.11,
+   "dissolve"
+  ],
+  [
+   "S4",
+   57.01,
+   "dissolve"
+  ],
+  [
+   "S5",
+   71.97,
+   "dissolve"
+  ],
+  [
+   "S6",
+   84,
+   "dissolve"
+  ]
+ ],
+ "cues": [
+  {
+   "id": "L1",
+   "t0": 0.18,
+   "t1": 5.39,
+   "who": "tomi",
+   "html": "O mesmo gol aconteceu <em>duas vezes</em>: uma de dia, outra de madrugada.",
+   "text": "O mesmo gol aconteceu duas vezes: uma de dia, outra de madrugada."
+  },
+  {
+   "id": "L2",
+   "t0": 5.59,
+   "t1": 11.3,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Japonês! Bora jogar bola? Tu fica no gol, que <em>goleiro não precisa falar</em>.",
+   "text": "Japonês! Bora jogar bola? Tu fica no gol, que goleiro não precisa falar."
+  },
+  {
+   "id": "L3",
+   "t0": 11.37,
+   "t1": 17.51,
+   "who": "tomi",
+   "html": "Eu fiquei no gol. Goleiro tímido é o melhor tipo: <em>ninguém escuta ele reclamar</em>.",
+   "text": "Eu fiquei no gol. Goleiro tímido é o melhor tipo: ninguém escuta ele reclamar."
+  },
+  {
+   "id": "L4",
+   "t0": 18.73,
+   "t1": 24.51,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Ei! Aqui embaixo também tem jogo! Eu e a Haru contra a madrugada inteira!",
+   "text": "Ei! Aqui embaixo também tem jogo! Eu e a Haru contra a madrugada inteira!"
+  },
+  {
+   "id": "L5",
+   "t0": 24.58,
+   "t1": 31.72,
+   "who": "tomi",
+   "html": "Do outro lado da poça, o Tomo e a Haru jogavam na rua de lá. <em>De cabeça pra baixo. De pijama.</em>",
+   "text": "Do outro lado da poça, o Tomo e a Haru jogavam na rua de lá. De cabeça pra baixo. De pijama."
+  },
+  {
+   "id": "L6",
+   "t0": 32.69,
+   "t1": 35.95,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Ó a bola! Ó a bola! Chuta, japonês, chuta!",
+   "text": "Ó a bola! Ó a bola! Chuta, japonês, chuta!"
+  },
+  {
+   "id": "L7",
+   "t0": 35.93,
+   "t1": 39.36,
+   "who": "tomi",
+   "html": "Eu chutei. A bola caiu na poça... <em>e sumiu</em>.",
+   "text": "Eu chutei. A bola caiu na poça... e sumiu."
+  },
+  {
+   "id": "L8",
+   "t0": 40.84,
+   "t1": 43.62,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Valeu pelo passe! <em>Gol do Japão!</em>",
+   "text": "Valeu pelo passe! Gol do Japão!"
+  },
+  {
+   "id": "L9",
+   "t0": 44.33,
+   "t1": 49.61,
+   "who": "tomi",
+   "html": "A bola voltou dez segundos depois. Molhada, e <em>com cheiro de lámen</em>.",
+   "text": "A bola voltou dez segundos depois. Molhada, e com cheiro de lámen."
+  },
+  {
+   "id": "L10",
+   "t0": 51.09,
+   "t1": 56.52,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Peraí. A bola foi pro Japão e voltou? Isso vale gol ou <em>vale milagre</em>?",
+   "text": "Peraí. A bola foi pro Japão e voltou? Isso vale gol ou vale milagre?"
+  },
+  {
+   "id": "L11",
+   "t0": 57.49,
+   "t1": 63.77,
+   "who": "tomi",
+   "html": "No último lance, o Juninho cruzou. E a Haru, lá de baixo, <em>devolveu de calcanhar</em>.",
+   "text": "No último lance, o Juninho cruzou. E a Haru, lá de baixo, devolveu de calcanhar."
+  },
+  {
+   "id": "L12",
+   "t0": 64.22,
+   "t1": 68.29,
+   "who": "tomi",
+   "html": "E eu fiz uma coisa que nunca tinha feito na vida.",
+   "text": "E eu fiz uma coisa que nunca tinha feito na vida."
+  },
+  {
+   "id": "L13",
+   "t0": 69.77,
+   "t1": 71.64,
+   "who": "tomi",
+   "html": "<em>É GOL! É GOL! É GOL!</em>",
+   "text": "É GOL! É GOL! É GOL!"
+  },
+  {
+   "id": "L14",
+   "t0": 72.35,
+   "t1": 75.56,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Caramba! O japonês fala! <em>E fala alto!</em>",
+   "text": "Caramba! O japonês fala! E fala alto!"
+  },
+  {
+   "id": "L15",
+   "t0": 76.27,
+   "t1": 83.05,
+   "who": "tomi",
+   "html": "Foi a coisa mais alta que eu já disse. Lá embaixo, a Haru aplaudiu. <em>Em silêncio, claro.</em>",
+   "text": "Foi a coisa mais alta que eu já disse. Lá embaixo, a Haru aplaudiu. Em silêncio, claro."
+  }
+ ]
+}

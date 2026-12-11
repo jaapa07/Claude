@@ -4,16 +4,18 @@ import { sheet, text } from './paper.js';
 import { PAPER, tint, cut, glow, person } from './kit.js';
 import { TAU, mulberry } from './lib.js';
 
-// paper speech bubble with a word; anchor at the tail tip (x, y)
+// paper speech bubble; its origin is the tail tip. show(x, y, k) puts the tip at (x, y) and pops it in with k (0..1).
+// o.flip: for bubbles inside the mirrored Japan group (keeps the text upright)
 export function bubble(S, s, o = {}) {
-  const w = o.w ?? (.012 + s.length * .0062), h = o.h ?? .016, dir = o.dir ?? 1;
-  const m = sheet({ U: S.U, w: w + .004, h: h + .012, ax: -dir * w * .3, ay: -(h / 2 + .005), ppm: 12000, trans: .3, finish: { rim: .3 }, draw: x => {
+  const w = o.w ?? (.012 + s.length * .0062), h = o.h ?? .016, dir = o.dir ?? 1, tx = -dir * w * .3;
+  const m = sheet({ U: S.U, w: w + .004, h: h + .012, ax: tx, ay: -(h / 2 + .005), ppm: 12000, trans: .3, draw: x => {
     x.fillStyle = o.fill || '#fffaf0'; x.beginPath(); x.roundRect(-w / 2, -h / 2 + .001, w, h, h * .45); x.fill();
-    x.beginPath(); x.moveTo(-dir * w * .3 - .003, -h / 2 + .002); x.lineTo(-dir * w * .3, -h / 2 - .005); x.lineTo(-dir * w * .3 + .003 * dir + .001, -h / 2 + .002); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(tx - .0028, -h / 2 + .003); x.lineTo(tx - dir * .0012, -h / 2 - .005); x.lineTo(tx + .0028, -h / 2 + .003); x.closePath(); x.fill();
     text(x, s, 0, .0012, h * .62, '"Fredoka"', { weight: 700, fill: o.ink || '#24406e' });
   } });
   m.castShadow = false; m.position.z = o.z ?? -.02; (o.parent || S.scene).add(m);
-  m.userData.show = (x, y, k) => { m.visible = k > .01; m.position.x = x - dir * w * .3; m.position.y = y + (h / 2 + .005); const sc = Math.max(.01, k); m.scale.set(sc, sc, 1); };
+  const fy = o.flip ? -1 : 1;
+  m.userData.show = (x, y, k) => { m.visible = k > .01; m.position.x = x; m.position.y = y; const sc = Math.max(.01, k) * (o.k ?? 1); m.scale.set(sc, sc * fy, 1); };
   m.userData.show(0, 0, 0); return m;
 }
 export function shoe(U, col = '#e8e2d6') {   // a sneaker, side view, sole at y = 0
@@ -40,11 +42,12 @@ export function tanque(U) {   // concrete laundry tank on a stand
 export function padaria(U) {
   return sheet({ U, w: .12, h: .085, y: .0425, z: -.085, trans: .2, glow: 1.4, glowCol: '#ffd9a0', finish: { rim: .3 }, draw: x => {
     x.fillStyle = '#f6e2b8'; x.fillRect(-.055, -.0425, .11, .07);
-    x.fillStyle = '#c9542f'; x.fillRect(-.06, .02, .12, .016); for (let k = 0; k < 8; k++) { x.fillStyle = k % 2 ? '#fff4e0' : '#c9542f'; x.beginPath(); x.moveTo(-.06 + k * .015, .02); x.lineTo(-.06 + (k + 1) * .015, .02); x.lineTo(-.06 + (k + .5) * .015, .013); x.closePath(); x.fill(); }   // awning
-    x.fillStyle = '#7a3e22'; x.fillRect(-.042, .035, .084, .011); text(x, 'PADARIA', 0, .0408, .0078, '"Fredoka"', { weight: 700, fill: '#fff4e0' });
-    x.fillStyle = '#5a3a28'; x.fillRect(-.018, -.0425, .036, .05);   // door (dark doorway)
-    x.fillStyle = '#3d2a20'; x.fillRect(.024, -.016, .026, .024); x.fillRect(-.05, -.016, .026, .024);
-    x.fillStyle = '#e7a85a'; for (const bx of [-.045, -.039, -.033, .029, .035, .041]) { x.beginPath(); x.ellipse(bx, -.008, .0028, .0016, .3, 0, TAU); x.fill(); x.beginPath(); x.ellipse(bx + .002, -.001, .0025, .0014, -.3, 0, TAU); x.fill(); }
-  }, glowDraw: x => { x.fillStyle = '#ffc26a'; x.fillRect(-.05, -.016, .026, .024); x.fillRect(.024, -.016, .026, .024); x.fillStyle = '#ffb050'; x.fillRect(-.018, -.0425, .036, .05); } });
+    x.fillStyle = '#7a3e22'; x.fillRect(-.045, .029, .09, .012); text(x, 'PADARIA', 0, .0352, .0085, '"Fredoka"', { weight: 700, fill: '#fff4e0' });
+    x.fillStyle = '#c9542f'; x.fillRect(-.06, .016, .12, .011);
+    for (let k = 0; k < 8; k++) { x.fillStyle = k % 2 ? '#fff4e0' : '#c9542f'; x.beginPath(); x.moveTo(-.06 + k * .015, .0165); x.lineTo(-.06 + (k + 1) * .015, .0165); x.lineTo(-.06 + (k + .5) * .015, .009); x.closePath(); x.fill(); }   // awning
+    x.fillStyle = '#5a3a28'; x.fillRect(-.016, -.0425, .032, .048);   // doorway
+    x.fillStyle = '#3d2a20'; x.fillRect(.022, -.02, .028, .024); x.fillRect(-.05, -.02, .028, .024);
+    x.fillStyle = '#e7a85a'; for (const bx of [-.045, -.038, -.031, .027, .034, .041]) { x.beginPath(); x.ellipse(bx, -.013, .0028, .0016, .3, 0, TAU); x.fill(); x.beginPath(); x.ellipse(bx + .002, -.006, .0025, .0014, -.3, 0, TAU); x.fill(); }
+  }, glowDraw: x => { x.fillStyle = '#ffc26a'; x.fillRect(-.05, -.02, .028, .024); x.fillRect(.022, -.02, .028, .024); x.fillStyle = '#ffb050'; x.fillRect(-.016, -.0425, .032, .048); } });
 }
 export const NEIGH = ['#3b2a4a', '#2a3b2a', '#4a2a2a', '#2a2a4a', '#3a3020'];

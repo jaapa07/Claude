@@ -1,0 +1,265 @@
+{
+ "DUR": 90,
+ "EP": {
+  "num": 5,
+  "title": "O Sapato na Porta",
+  "next": "O Juninho Descobriu"
+ },
+ "L": {
+  "L1": {
+   "at": 1.6,
+   "dur": 4.85,
+   "end": 6.45,
+   "who": "tomi"
+  },
+  "L2": {
+   "at": 6.9,
+   "dur": 6.02,
+   "end": 12.92,
+   "who": "tomi"
+  },
+  "L3": {
+   "at": 13.42,
+   "dur": 4.16,
+   "end": 17.58,
+   "who": "tomo"
+  },
+  "L4": {
+   "at": 18.08,
+   "dur": 4.51,
+   "end": 22.59,
+   "who": "tomi"
+  },
+  "L5": {
+   "at": 23.14,
+   "dur": 1.61,
+   "end": 24.75,
+   "who": "tomi"
+  },
+  "L6": {
+   "at": 25.35,
+   "dur": 5.4,
+   "end": 30.75,
+   "who": "tomi"
+  },
+  "L7": {
+   "at": 31.35,
+   "dur": 5.06,
+   "end": 36.41,
+   "who": "cida"
+  },
+  "L8": {
+   "at": 37.11,
+   "dur": 3.47,
+   "end": 40.58,
+   "who": "tomi"
+  },
+  "L9": {
+   "at": 41.08,
+   "dur": 3.27,
+   "end": 44.35,
+   "who": "juninho"
+  },
+  "L10": {
+   "at": 44.95,
+   "dur": 3.82,
+   "end": 48.77,
+   "who": "tomi"
+  },
+  "L11": {
+   "at": 49.37,
+   "dur": 3.4,
+   "end": 52.77,
+   "who": "cida"
+  },
+  "L12": {
+   "at": 53.37,
+   "dur": 5.4,
+   "end": 58.77,
+   "who": "tomi"
+  },
+  "L13": {
+   "at": 63.0,
+   "dur": 2.64,
+   "end": 65.64,
+   "who": "tomo"
+  },
+  "L14": {
+   "at": 66.54,
+   "dur": 4.51,
+   "end": 71.05,
+   "who": "tomi"
+  }
+ },
+ "HIT": {
+  "scratch": 2.6,
+  "shoe": 2.3,
+  "tomoNod": 7.9,
+  "L1": 1.6,
+  "L2": 6.9,
+  "L3": 13.42,
+  "L4": 18.08,
+  "L5": 23.14,
+  "L6": 25.35,
+  "L7": 31.35,
+  "L8": 37.11,
+  "L9": 41.08,
+  "L10": 44.95,
+  "L11": 49.37,
+  "L12": 53.37,
+  "L13": 63.0,
+  "L14": 66.54,
+  "cidaShoe": 59.27
+ },
+ "SHOTS": [
+  [
+   "S0",
+   0,
+   null
+  ],
+  [
+   "S1",
+   1.3,
+   "cut"
+  ],
+  [
+   "S2",
+   13.22,
+   "dissolve"
+  ],
+  [
+   "S3",
+   25.35,
+   "dissolve"
+  ],
+  [
+   "S4",
+   44.85,
+   "dissolve"
+  ],
+  [
+   "S5",
+   62.0,
+   "dissolve"
+  ],
+  [
+   "S6",
+   84,
+   "dissolve"
+  ]
+ ],
+ "cues": [
+  {
+   "id": "L1",
+   "t0": 1.48,
+   "t1": 6.8,
+   "who": "tomi",
+   "html": "Eu tirei o sapato na <em>padaria</em>. A padaria inteira ficou em <em>silêncio</em>.",
+   "text": "Eu tirei o sapato na padaria. A padaria inteira ficou em silêncio."
+  },
+  {
+   "id": "L2",
+   "t0": 6.78,
+   "t1": 13.32,
+   "who": "tomi",
+   "html": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar.",
+   "text": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar."
+  },
+  {
+   "id": "L3",
+   "t0": 13.3,
+   "t1": 17.98,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>E está <em>certíssimo</em>. Sapato fica na porta. Meia é <em>sagrada</em>.",
+   "text": "E está certíssimo. Sapato fica na porta. Meia é sagrada."
+  },
+  {
+   "id": "L4",
+   "t0": 17.96,
+   "t1": 23.04,
+   "who": "tomi",
+   "html": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos.",
+   "text": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos."
+  },
+  {
+   "id": "L5",
+   "t0": 23.02,
+   "t1": 25.2,
+   "who": "tomi",
+   "html": "<em>Péssimos</em> conselhos.",
+   "text": "Péssimos conselhos."
+  },
+  {
+   "id": "L6",
+   "t0": 25.23,
+   "t1": 31.2,
+   "who": "tomi",
+   "html": "Na escola, deixei o tênis na porta da sala. A Dona Cida quase <em>desmaiou</em>.",
+   "text": "Na escola, deixei o tênis na porta da sala. A Dona Cida quase desmaiou."
+  },
+  {
+   "id": "L7",
+   "t0": 31.23,
+   "t1": 36.86,
+   "who": "cida",
+   "html": "<span class=\"who\">Dona Cida</span>Menino! Cadê o seu sapato? Isso aqui é sala de aula, <em>não é praia</em>!",
+   "text": "Menino! Cadê o seu sapato? Isso aqui é sala de aula, não é praia!"
+  },
+  {
+   "id": "L8",
+   "t0": 36.99,
+   "t1": 40.98,
+   "who": "tomi",
+   "html": "Eu expliquei. Ela ficou pensando. <em>Muito</em> tempo.",
+   "text": "Eu expliquei. Ela ficou pensando. Muito tempo."
+  },
+  {
+   "id": "L9",
+   "t0": 40.96,
+   "t1": 44.8,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Ô, Dona Cida! Se ele pode, <em>eu também posso</em>!",
+   "text": "Ô, Dona Cida! Se ele pode, eu também posso!"
+  },
+  {
+   "id": "L10",
+   "t0": 44.83,
+   "t1": 49.22,
+   "who": "tomi",
+   "html": "E o Juninho tirou o tênis. Depois, a <em>turma inteira</em>.",
+   "text": "E o Juninho tirou o tênis. Depois, a turma inteira."
+  },
+  {
+   "id": "L11",
+   "t0": 49.25,
+   "t1": 53.22,
+   "who": "cida",
+   "html": "<span class=\"who\">Dona Cida</span>Tá bom! Mas só essa semana. E com <em>meia limpa</em>!",
+   "text": "Tá bom! Mas só essa semana. E com meia limpa!"
+  },
+  {
+   "id": "L12",
+   "t0": 53.25,
+   "t1": 59.22,
+   "who": "tomi",
+   "html": "Virou a <em>semana do pé livre</em>. No último dia, até a Dona Cida tirou o sapato.",
+   "text": "Virou a semana do pé livre. No último dia, até a Dona Cida tirou o sapato."
+  },
+  {
+   "id": "L13",
+   "t0": 62.88,
+   "t1": 66.09,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Eu que ensinei. Pode me <em>agradecer</em>.",
+   "text": "Eu que ensinei. Pode me agradecer."
+  },
+  {
+   "id": "L14",
+   "t0": 66.42,
+   "t1": 71.5,
+   "who": "tomi",
+   "html": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão <em>limpo</em>.",
+   "text": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão limpo."
+  }
+ ]
+}

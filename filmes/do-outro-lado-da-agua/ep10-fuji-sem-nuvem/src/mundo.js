@@ -54,13 +54,17 @@ function pavilion(U, px, z) {
   const m = sheet({ U, w: .08, h: .08, x: px, y: .036, z, ay: -.036, ppm: 9000, trans: .2, glow: 2.2, glowCol: '#ffd590', draw: x => { x.translate(0, -.036); draw(x, false); }, glowDraw: x => { x.translate(0, -.036); draw(x, true); } });
   m.material.emissiveIntensity = 2.2; return m;
 }
-function fuji(U) {   // solid blue-violet cone, crisp snow cap with drips, a few ridge lines
-  return sheet({ U, w: .5, h: .17, z: -.17, y: .06, trans: .06, finish: { rim: .3 }, draw: x => {
-    x.fillStyle = '#5458a8'; x.beginPath(); x.moveTo(-.25, -.085); x.quadraticCurveTo(-.1, -.01, -.022, .06); x.lineTo(.022, .06); x.quadraticCurveTo(.1, -.01, .25, -.085); x.closePath(); x.fill();
-    x.strokeStyle = 'rgba(30,28,80,.55)'; x.lineWidth = .0016; for (const k of [-.5, -.2, .15, .45]) { x.beginPath(); x.moveTo(k * .03, .055); x.quadraticCurveTo(k * .09, .0, k * .2, -.08); x.stroke(); }
-    x.fillStyle = '#f6f8ff'; x.beginPath(); x.moveTo(-.022, .06); x.lineTo(.022, .06); x.quadraticCurveTo(.045, .04, .06, .027);
-    const pts = [[.05, .016], [.042, .026], [.033, .008], [.024, .024], [.014, .012], [.004, .028], [-.007, .006], [-.017, .022], [-.027, .011], [-.037, .026], [-.047, .017], [-.06, .027]];
-    for (const [px, py] of pts) x.lineTo(px, py); x.quadraticCurveTo(-.045, .04, -.022, .06); x.closePath(); x.fill();
+function fuji(U) {   // solid blue-violet cone (lit left face, shaded right face), crisp snow cap with drips, a few ridge lines
+  return sheet({ U, w: .6, h: .2, z: -.17, y: .07, trans: .04, finish: { rim: .35 }, draw: x => {
+    const body = () => { x.beginPath(); x.moveTo(-.3, -.1); x.quadraticCurveTo(-.12, -.02, -.026, .072); x.lineTo(.026, .072); x.quadraticCurveTo(.12, -.02, .3, -.1); x.closePath(); };
+    x.fillStyle = '#34307a'; body(); x.fill();
+    x.save(); body(); x.clip(); x.fillStyle = '#4e4aa0'; x.beginPath(); x.moveTo(-.3, -.1); x.lineTo(-.026, .072); x.lineTo(.004, .072); x.quadraticCurveTo(-.02, -.01, .05, -.1); x.closePath(); x.fill(); x.restore();
+    x.strokeStyle = 'rgba(20,18,60,.6)'; x.lineWidth = .0018; for (const k of [-.55, -.25, .1, .4, .7]) { x.beginPath(); x.moveTo(k * .035, .066); x.quadraticCurveTo(k * .11, .0, k * .24, -.095); x.stroke(); }
+    x.strokeStyle = '#8f8ae0'; x.lineWidth = .0022; x.beginPath(); x.moveTo(-.3, -.1); x.quadraticCurveTo(-.12, -.02, -.026, .072); x.stroke();   // moonlit edge
+    x.fillStyle = '#f6f8ff'; x.beginPath(); x.moveTo(-.026, .072); x.lineTo(.026, .072); x.quadraticCurveTo(.05, .05, .07, .033);
+    const pts = [[.06, .02], [.05, .031], [.04, .012], [.029, .029], [.017, .015], [.005, .033], [-.008, .009], [-.02, .027], [-.032, .013], [-.044, .031], [-.056, .02], [-.07, .033]];
+    for (const [px, py] of pts) x.lineTo(px, py); x.quadraticCurveTo(-.05, .05, -.026, .072); x.closePath(); x.fill();
+    x.fillStyle = '#c9cdf0'; x.beginPath(); x.moveTo(.004, .072); x.lineTo(.026, .072); x.quadraticCurveTo(.05, .05, .07, .033); x.lineTo(.06, .02); x.lineTo(.05, .031); x.lineTo(.04, .012); x.lineTo(.029, .029); x.lineTo(.017, .015); x.lineTo(.005, .033); x.quadraticCurveTo(.0, .05, .004, .072); x.closePath(); x.fill();   // shaded snow
   } });
 }
 function clouds(U, z, y, seed) {   // soft cloud bank: overlapping ellipses with feathered undersides
@@ -111,7 +115,7 @@ export function mundo() {
   const nsky = skyPanel({ w: 1.2, h: .5, z: -.21, y: .25, stops: [[0, '#050a24'], [.5, '#14245f'], [.8, '#3d54a6'], [.93, '#8ea4ea'], [1, '#c3cff5']], stars: 260, seed: 9, starMinY: -.18, gain: 1 });
   G.add(nsky);
   A.moon = moon({ r: .012, x: .1, y: .2, z: -.2, gain: 2.2 }); G.add(A.moon);
-  A.fuji = fuji(U2); A.fuji.position.y = .045; G.add(A.fuji);
+  A.fuji = fuji(U2); A.fuji.position.y = .06; G.add(A.fuji);
   A.cloudsA = clouds(U2, -.16, .095, 4); A.cloudsB = clouds(U2, -.155, .082, 8); tint(A.cloudsA, '#aab9e6', .8); tint(A.cloudsB, '#8796c8', .8); G.add(A.cloudsA, A.cloudsB);
   const p1 = pines(U2, -.13, .035, null, 3, 12, 1.2); tint(p1, '#1d2a55'); G.add(p1);
   A.pav = pavilion(U2, .045, -.1); G.add(A.pav);
