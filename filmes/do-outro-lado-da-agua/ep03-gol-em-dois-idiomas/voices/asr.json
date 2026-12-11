@@ -33,5 +33,45 @@
   "texto": "Eu chutei. A bola caiu na poça. E sumiu.",
   "whisper": "Eu chutei, a bola caiu na poça e sumiu!",
   "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Valeu pelo passe! Gol do Japão!",
+  "whisper": "Valeu pelo passe, gol do Japão!",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "A bola voltou dez segundos depois. Molhada, e com cheiro de lámen.",
+  "whisper": "A bola voltou 10 segundos depois, molhada e com cheiro de lamen.",
+  "concordancia": 0.917
+ },
+ "L10": {
+  "texto": "Peraí. A bola foi pro Japão e voltou? Isso vale gol ou vale milagre?",
+  "whisper": "Peraí, a bola foi pro Japão e voltou? Isso vale gol ou vale milagre?",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "No último lance, o Juninho cruzou. E a Haru, lá de baixo, devolveu de calcanhar.",
+  "whisper": "No último lance o Juninho cruzou e a Haru lá debaixo devolveu de calcanhar.",
+  "concordancia": 0.897
+ },
+ "L12": {
+  "texto": "E eu fiz uma coisa que nunca tinha feito na vida.",
+  "whisper": "E eu fiz uma coisa que nunca tinha feito na vida.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "É gol! É gol! É gol!",
+  "whisper": "É gol, é gol, é gol!",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Caramba! O japonês fala! E fala alto!",
+  "whisper": "Caramba, o japonês fala e fala alto!",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Foi a coisa mais alta que eu já disse. Lá embaixo, a Haru aplaudiu. Em silêncio, claro.",
+  "whisper": "Foi a coisa mais alta que eu já disse. Lá embaixo a Haru aplaudiu. Em silêncio, claro!",
+  "concordancia": 1.0
  }
 }

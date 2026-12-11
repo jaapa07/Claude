@@ -97,5 +97,26 @@
   "text": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo.",
   "sub": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. *Igual a um reflexo.*",
   "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L15",
+  "who": "juninho",
+  "text": "Molhado é tempero, Tomo! Come logo, que esfria!",
+  "sub": "*Molhado é tempero*, Tomo! Come logo, que esfria!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!"
+ },
+ {
+  "id": "L16",
+  "who": "tomi",
+  "text": "Do lado de cá, ninguém nunca tinha visto um lámen de verdade. Só o de pacotinho.",
+  "sub": "Do lado de cá, ninguém nunca tinha visto um lámen de verdade. Só o *de pacotinho*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L17",
+  "who": "tomo",
+  "text": "Revanche amanhã! Eu mando sushi, vocês mandam coxinha!",
+  "sub": "*Revanche amanhã!* Eu mando sushi, vocês mandam coxinha!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
  }
 ]

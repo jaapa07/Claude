@@ -118,5 +118,29 @@
   "sub": "Toda água tem dois lados.",
   "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
   "speed": 0.95
+ },
+ {
+  "id": "L16",
+  "who": "tomo",
+  "text": "Essa é a Haru. Ela não fala, mas acena muito bem.",
+  "sub": "Essa é a Haru. Ela não fala, mas *acena muito bem.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95
+ },
+ {
+  "id": "L17",
+  "who": "juninho",
+  "text": "Professora, eu também tô presente! Duas vezes!",
+  "sub": "Professora, eu também tô presente! *Duas vezes!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05
+ },
+ {
+  "id": "L18",
+  "who": "juninho",
+  "text": "Gente... parece um sorvete gigante de cabeça pra baixo!",
+  "sub": "Gente... parece um *sorvete gigante* de cabeça pra baixo!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05
  }
 ]
