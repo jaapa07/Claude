@@ -13,6 +13,15 @@ const COVERS = {
   farol: { t: 34, pre: 'O FAROL', big: 'NO FIM', post: 'DO MUNDO', tag: 'Quem espera com amor nunca espera em vão.', glow: '#ffb347' },
   ninja: { t: 4.6, pre: 'O GAROTO', big: 'DA RAPOSA', post: 'DE FOGO', tag: 'O maior poder é alguém acreditar em você.', glow: '#ff6a20' },
   mascara01: { t: 62, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 1', post: 'O IRMÃO SEM ROSTO', tag: 'Ódio e um crime: assim nasce um Devorado.', glow: '#ff3a1a' },
+  mascara02: { t: 58, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 2', post: 'A VOZ NA MÁSCARA', tag: 'Um espírito na máscara. Um irmão a salvar.', glow: '#4ab0ff' },
+  mascara03: { t: 30, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 3', post: 'A GAROTA DA RAPOSA', tag: 'Nem todo rachado é um monstro.', glow: '#ff6a9a' },
+  mascara04: { t: 40, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 4', post: 'A PRIMEIRA RACHADURA', tag: 'Toda força nova cobra um preço.', glow: '#ff8a20' },
+  mascara05: { t: 72, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 5', post: 'O CAPITÃO', tag: 'Quem protege a cidade de quem a protege?', glow: '#ffb020' },
+  mascara06: { t: 43, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 6', post: 'MIL ROSTOS', tag: 'Quinhentos anos atrás, ele também foi devorado.', glow: '#ff3a1a' },
+  mascara07: { t: 86, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 7', post: 'A TORRE DO SILÊNCIO', tag: 'Cem Devorados acorrentados. Um deles é Sora.', glow: '#ff2a10' },
+  mascara08: { t: 26.5, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 8', post: 'DENTRO DO TIGRE', tag: 'Para salvar o irmão, entre na memória dele.', glow: '#9ad8ff' },
+  mascara09: { t: 40.5, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 9', post: 'O FESTIVAL', tag: 'Mil rostos contra um gigante.', glow: '#6ac8ff' },
+  mascara10: { t: 24, ps: 60, top: 1260, pre: 'MÁSCARA EM BRANCO', big: 'EP. 10', post: 'O ÚLTIMO ROSTO', tag: 'O ódio termina aqui. Ou não.', glow: '#eaf6ff' },
   gota: { t: 12, pre: 'O REINO', big: 'DENTRO', post: 'DA GOTA', tag: 'Todo fim pode ser um começo.', glow: '#4fc3ff' },
 };
 const C = COVERS[STORY];
