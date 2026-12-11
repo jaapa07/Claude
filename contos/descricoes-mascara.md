@@ -4,7 +4,7 @@ Cada episódio tem:
 - **TikTok / Reels:** uma legenda curta com o gancho e as hashtags. Serve para os dois.
 - **YouTube Shorts:** título (até 100 caracteres), descrição e tags.
 
-A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha ela em todas as postagens.
+As vozes agora são de uso comercial (Chatterbox, licença MIT). A linha de crédito é opcional. Ao postar, marque o conteúdo como gerado/alterado por IA (TikTok: "Conteúdo gerado por IA"; YouTube: "conteúdo alterado ou sintético").
 
 ---
 
@@ -22,7 +22,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
   Em Neo-Kagami, todo mundo ganha uma máscara aos quinze anos, e ela cresce com quem você se torna. A do Kaito nasceu em branco. Na mesma noite, o irmão dele, Sora, é tomado pelo ódio e vira um Devorado.
   Anime original em 10 episódios de 90 segundos.
   ▶️ Próximo: Ep. 2 · A Voz na Máscara
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, anime brasileiro, animação, shorts, história
 
 ---
@@ -40,7 +39,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Kagetsu, o guerreiro que vive na máscara do Kaito, ensina o primeiro truque: o Passo Fantasma. Mas quando a Guarda vai eliminar o Sora, Kaito fica entre os dois e a cidade inteira passa a caçá-lo.
   ▶️ Próximo: Ep. 3 · A Garota da Máscara de Raposa
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, anime brasileiro, luta, shorts
 
 ---
@@ -58,7 +56,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Procurado, Kaito se esconde na Cidade Baixa, onde vivem os de máscara rachada. Lá ele conhece a Yume, e a máscara dele ganha a segunda marca. Ela também traz uma pista: o Sora foi visto indo para a Torre do Silêncio.
   ▶️ Próximo: Ep. 4 · A Primeira Rachadura
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, kitsune, anime brasileiro, shorts
 
 ---
@@ -76,7 +73,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Um Devorado ataca o mercado e a Guarda não chega a tempo. Kagetsu empresta o corpo do Kaito para o golpe Mil Rostos, mas a raiva cobra um preço: a primeira rachadura. "Até você pode virar um deles."
   ▶️ Próximo: Ep. 5 · O Capitão Sem Rachaduras
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, anime triste, anime brasileiro, shorts
 
 ---
@@ -94,7 +90,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Kaito e Yume invadem o quartel da Guarda atrás dos registros do Sora e encontram o Projeto Transferência. O Capitão Gōda nunca rachou porque jogou o próprio ódio na máscara do Sora.
   ▶️ Próximo: Ep. 6 · Mil Rostos
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, plot twist, vilão, anime brasileiro, shorts
 
 ---
@@ -112,7 +107,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Preso no fundo do quartel, Kaito finalmente ouve a história do Kagetsu: uma família, uma noite de saqueadores, o ódio que virou rosto. Quem o salvou usava uma máscara branca, igual à do Kaito.
   ▶️ Próximo: Ep. 7 · A Torre do Silêncio
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, lore, flashback, anime brasileiro, shorts
 
 ---
@@ -130,7 +124,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Na Torre do Silêncio, Kaito e Yume descobrem o plano do Gōda: soltar os Devorados no Festival das Máscaras e posar de salvador. Kaito chega até o Sora, mas o capitão acorda o tigre.
   ▶️ Próximo: Ep. 8 · Dentro da Máscara do Tigre
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, torre, anime brasileiro, shorts
 
 ---
@@ -148,7 +141,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   Kaito se recusa a lutar contra o Sora e encosta a máscara na dele. Dentro da memória da chuva, ele descobre a verdade sobre a noite em que a mãe deles morreu… e quem estava lá vendo tudo.
   ▶️ Próximo: Ep. 9 · O Festival das Máscaras
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, irmãos, anime emocionante, anime brasileiro, shorts
 
 ---
@@ -166,7 +158,6 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   O Sora volta para segurar a Guarda e Kaito corre para a praça do Festival, onde o Gōda solta os Devorados. Quando o capitão revela sua verdadeira forma, Kaito e Kagetsu se tornam os Mil Rostos.
   ▶️ Próximo: Ep. 10 · O Último Rosto (final de temporada)
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, batalha épica, anime brasileiro, shorts
 
 ---
@@ -184,5 +175,4 @@ A linha de crédito das vozes é exigida pela licença CC-BY-NC, então mantenha
 - **Descrição:**
   O gigante segura o Sora e o Kaito precisa escolher. Ele não escolhe: sua máscara em branco brilha e devolve o rosto de todos os Devorados. O ódio de quinhentos anos do Kagetsu termina, e os irmãos veem o amanhecer juntos. Mas, num beco escuro, alguém pega uma nova máscara…
   Fim da primeira temporada. Comenta se quer a 2ª!
-  Vozes: OmniVoice (CC BY-NC) · Uso não comercial
 - **Tags:** anime, anime original, máscara em branco, final de temporada, anime brasileiro, shorts

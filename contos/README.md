@@ -29,7 +29,7 @@ Anime original criado em conjunto: em Neo-Kagami todo mundo usa uma máscara que
 
 Cada episódio tem 90 s, vertical, gancho nos primeiros 5 s e gancho final. Capas em `videos/capa-mascaraNN.jpg`; histórias em `src/stories/mascaraNN.js` e `public/stories/mascaraNN.json`.
 
-**Uso não comercial:** as vozes OmniVoice são CC-BY-NC.
+**Uso comercial liberado:** a série foi redublada com o [Chatterbox Multilingual](https://github.com/resemble-ai/chatterbox) (licença MIT). Kaito e a narração usam a voz do criador; as personagens femininas, uma voz feminina com autorização da dona; os demais personagens partem de vozes-base do Kokoro-82M (Apache 2.0). Redublagem: `tools/voice_cb.py` + `tools/redub_apply.sh`.
 
 Capas: `videos/capa-<historia>.jpg` (também embutidas nos MP4).
 
@@ -54,6 +54,9 @@ node tools/cover.mjs --story gota             # videos/capa-gota.jpg
 
 ## Licença das vozes
 
-As vozes foram geradas com o OmniVoice, distribuído sob licença **CC-BY-NC** (não comercial).
-Estes vídeos **não podem ser usados comercialmente** (monetização, anúncios, clientes) sem trocar as vozes
-por um motor com licença comercial.
+- **Máscara em Branco (10 episódios + trailer):** Chatterbox Multilingual (**MIT**), com clonagem a partir de gravações
+  autorizadas (criador e voz feminina) e de vozes-base do Kokoro-82M (**Apache 2.0**). **Uso comercial permitido.**
+  O Chatterbox insere uma marca d'água inaudível (Perth) no áudio.
+- **Contos (dragão, farol, gota, ninja) e minissérie samurai:** continuam com o OmniVoice (**CC-BY-NC**, não comercial)
+  até serem redublados.
+- As gravações de referência das vozes clonadas ficam fora do repositório.
