@@ -28,5 +28,35 @@
   "texto": "Na parada de ônibus, eu pratiquei. Muito.",
   "whisper": "Na parada de ônibus eu pratiquei, muito.",
   "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Tá procurando moeda no chão, Tomi?",
+  "whisper": "Tá procurando moeda no chão, Tommy?",
+  "concordancia": 0.833
+ },
+ "L8": {
+  "texto": "O ônibus chegou. E eu me curvei. Perfeito.",
+  "whisper": "O ônibus chegou e eu me curvei, perfeito!",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Bom dia pra você também, rapaz! Mas e o cartão? Cadê o cartão?",
+  "whisper": "Bom dia pra você também, rapaz. Mas e o cartão? Cadê o cartão?",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "O cartão... ficou na outra calça.",
+  "whisper": "O cartão ficou na outra calça.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Ninguém nunca se curvou pra mim em trinta anos. Hoje é por minha conta.",
+  "whisper": "Ninguém nunca se curvou pra mim em 30 anos. Hoje é por minha conta.",
+  "concordancia": 0.929
+ },
+ "L12": {
+  "texto": "Lá embaixo, meu reflexo caiu na gargalhada.",
+  "whisper": "Lá embaixo o meu reflexo caiu na gargalhada.",
+  "concordancia": 0.933
  }
 }

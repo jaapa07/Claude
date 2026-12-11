@@ -61,7 +61,7 @@ export const s3 = E => mk(E, PRACA, W => {
   const C = cam([[E.T0, { p: [-.11, .02, .17], at: [-.11, .016, -.03] }], [E.T1 - .8, { p: [-.02, .02, .17], at: [-.02, .016, -.03] }], [E.T1, { p: [-.01, .022, .19], at: [-.01, .018, -.03] }]]);
   return { cam: C,
     act(t) { D.userData.set(t); W.water.setDry(hw2k(.075));
-      const w = walk(t, H.run, E.T1 - .6, -.15, -.02, { stride: .02 }), stop = wob(t, E.T1 - .6, .1, 12, 4);
+      const w = walk(t, E.T0 - .3, E.T1 - .6, -.125, -.02, { stride: .02 }), stop = wob(t, E.T1 - .6, .1, 12, 4);
       const o = { amp: w.amp, ph: w.ph, lean: .15 * w.amp + stop, expr: 'determined', shF: .1 + .5 * w.amp * Math.sin(w.ph + Math.PI), elF: 1.2 * w.amp };
       tomi.pose(w.x, FY, o); tomo.pose(w.x, FY, { ...o, mute: true }); tomo.fade(.85); },
     grade: () => HEAT };
@@ -69,10 +69,10 @@ export const s3 = E => mk(E, PRACA, W => {
 // S4 — L5: Haru is already there, pouring her watering can into the fountain's last pool. Tomi stops, catching his breath.
 export const s4 = E => mk(E, PRACA, W => {
   const tomi = W.up('tomi'), tomo = W.down('tomo'), haru = W.up('haru', -.034), H = E.H;
-  const can = wateringCan(W, { noAdd: true }); haru.hold(can, true, [0, 0, .001], -.15);
+  const can = wateringCan(W, { noAdd: true, s: .0052 }); haru.hold(can, true, [0, 0, .001], -.15);
   const stream = particles(W.S, { kind: 'rain', n: 60, box: [-.0008, .0008, -.03, 0, 0, .001], vel: [0, -.25], size: 120, col: '#cfe8ff', gain: .8, seed: 4 });
-  const tip = new THREE.Vector3(), C = cam([[E.T0, { p: [.02, .012, .13], at: [.02, .008, -.03] }], [E.T1, { p: [.008, .01, .12], at: [.008, .006, -.03] }]]);
-  for (let k = 0; k < 6; k++) W.water.drop(.006, H.pour + .3 + k * .8, .5);
+  const tip = new THREE.Vector3(), C = cam([[E.T0, { p: [.003, .014, .14], at: [.003, .01, -.03] }], [E.T1, { p: [0, .012, .125], at: [0, .008, -.03] }]]);
+  for (let k = 0; k < 6; k++) W.water.drop(.0, H.pour + .3 + k * .8, .5);
   return { cam: C,
     act(t) { W.water.setDry(hw2k(.06));
       const pr = ss(seg(t, H.pour - .4, H.pour));
@@ -80,7 +80,7 @@ export const s4 = E => mk(E, PRACA, W => {
       can.rotation.z = lerp(-.1, -.55, pr);
       haru.g.updateMatrixWorld(true); tip.copy(can.userData.tip); can.localToWorld(tip);
       stream.position.set(tip.x, tip.y, tip.z + .002); stream.userData.set(t, pr); stream.userData.U.b0.value.y = -tip.y; stream.userData.U.b1.value.y = 0;
-      const w = walk(t, E.T0 - .3, E.T0 + .6, -.04, -.016, { stride: .02 });
+      const w = walk(t, E.T0 - .3, E.T0 + .6, -.045, -.02, { stride: .02 });
       const pant = Math.max(0, 1 - seg(t, E.T0 + .6, E.T1)) * .5;
       const o = { amp: w.amp, ph: w.ph, expr: t < H.pour + .5 ? 'surprised' : 'curious', lean: .12 * pant + .04 * pant * Math.sin(t * 9), look: [1, 0], shF: .1, elF: .5 * pant };
       tomi.pose(w.x, FY, o); tomo.pose(w.x, FY, { ...o, mute: true }); tomo.fade(.85); },
@@ -89,13 +89,13 @@ export const s4 = E => mk(E, PRACA, W => {
 // S5 — L6: low by the water. Haru kneels and smiles at the surface; the reflection waves at her. "Sabia que ela sempre me viu?"
 export const s5 = E => mk(E, PRACA, W => {
   const tomi = W.up('tomi'), tomo = W.down('tomo'), haru = W.up('haru', -.034), H = E.H;
-  const C = cam([[E.T0, { p: [.0, .004, .12], at: [0, .0, -.03] }], [E.T1, { p: [.004, -.002, .1], at: [.004, -.004, -.03] }]]);
+  const C = cam([[E.T0, { p: [.0, .004, .135], at: [0, .0, -.03] }], [E.T1, { p: [.002, -.002, .115], at: [.002, -.004, -.03] }]]);
   return { cam: C,
     act(t) { W.water.setDry(hw2k(.06));
       const wv = hold(t, H.wave, end(E, 'L6') - .3, .3), turn = ss(seg(t, end(E, 'L6') - .4, end(E, 'L6') + .3));
-      haru.pose(.016, FY, { dir: -1, crouch: .6, expr: turn > .5 ? 'shy' : 'tender', blush: turn, look: [-1, -1], shF: .3, elF: .6 });
-      tomi.pose(-.014, FY, { crouch: .6, expr: turn > .5 ? 'surprised' : 'curious', look: turn > .5 ? [1, 0] : [0, -1], shF: .3, elF: .5, mute: true });
-      tomo.pose(-.014, FY, { crouch: .6, expr: 'happy', shF: lerp(.3, 2.5 + .35 * Math.sin(t * 9), wv), elF: .3, look: [1, -.4] }); tomo.fade(.8); },
+      haru.pose(.012, FY, { dir: -1, crouch: .6, expr: turn > .5 ? 'shy' : 'tender', blush: turn, look: [-1, -1], shF: .3, elF: .6 });
+      tomi.pose(-.011, FY, { crouch: .6, expr: turn > .5 ? 'surprised' : 'curious', look: turn > .5 ? [1, 0] : [0, -1], shF: .3, elF: .5, mute: true });
+      tomo.pose(-.011, FY, { crouch: .6, expr: 'happy', shF: lerp(.3, 2.5 + .35 * Math.sin(t * 9), wv), elF: .3, look: [1, -.4] }); tomo.fade(.8); },
     post: () => ({ aper: 3.5 }), grade: () => HEAT };
 });
 // S6 — L7–L9 (flipped): close on Tomo, fading. He raises his hand — and the moon shows through his palm. "Charmoso, né?"
@@ -140,16 +140,16 @@ export const s8 = E => mk(E, DUSK, W => {
   return { cam: C,
     camExtra: t => ({ shake: kick(t, H.open, .0012, .6) }),
     act(t) { const o = ss(seg(t, H.open, H.open + 1.5)), r = lerp(.002, .013, o);
-      P.userData.set(o * (.9 + .1 * Math.sin(t * 5)), r); W.water.setDry(hw2k(Math.max(.004, r * .95)), .012); W.water.whirl(.6 * o, [.012, -.01]); W.water.gold(.35 * o);
+      P.userData.set(o * (.9 + .1 * Math.sin(t * 5)), r); W.water.setDry(hw2k(Math.max(.004, r * .95)), .012); W.water.whirl(.25 * o, [.012, -.01]); W.water.gold(.3 * o);
       lan.userData.set(.95 + .05 * Math.sin(t * 7)); spark.userData.set(t, o); spark.userData.attract(.012, 0, .3 * o);
       tomi.pose(0, FY, { crouch: .7, ...LH, expr: o > .3 ? 'awe' : 'curious', look: [1, -1] });
       tomo.pose(0, FY, { crouch: .7, expr: o > .3 ? 'awe' : 'curious', look: [1, -1], shF: .3, elF: .5, mute: true }); tomo.fade(.45); },
     grade: t => ({ expo: 1 + .04 * ss(seg(t, H.open, H.open + 1.5)) }), post: t => ({ aper: 3.5, bloom: { strength: .35 + .12 * ss(seg(t, H.open, H.open + 1.5)) } }) };
 });
-const portalShot = (cfg, flip, pose, camk) => E => mk(E, cfg, W => {
+const portalShot = (cfg, flip, pose, camk, hw = .0125) => E => mk(E, cfg, W => {
   const tomi = W.up('tomi'), tomo = W.down('tomo'), lan = holdLantern(W, tomi), P = passage(W.S, .012), C = cam(camk(E));
   return { cam: C, flip,
-    act(t) { P.userData.set(.9 + .1 * Math.sin(t * 5), .013); W.water.setDry(hw2k(.0125), .012); W.water.whirl(.6, [.012, -.01]); W.water.gold(.35);
+    act(t) { P.userData.set(.9 + .1 * Math.sin(t * 5), .013); W.water.setDry(hw2k(hw), .012); W.water.whirl(.15, [.012, -.01]); W.water.gold(.25);
       lan.userData.set(.95 + .05 * Math.sin(t * 7)); pose(E, t, tomi, tomo); tomo.fade(.45); },
     grade: () => flip ? NIGHT : {}, post: () => ({ aper: 3 }) };
 });
@@ -158,7 +158,7 @@ export const s9 = portalShot(DUSK, true, (E, t, tomi, tomo) => {
   const f = hold(t, at(E, 'L13') + .2, E.T1 + 1, .3);
   tomi.pose(0, FY, { crouch: .7, ...LH, expr: 'curious', look: [1, -1], mute: true });
   tomo.pose(0, FY, { crouch: .5, expr: 'determined', shF: lerp(.3, 2.1, f), elF: lerp(.5, -.2, f), look: [0, 1] });
-}, E => [[E.T0, { p: [.004, -.024, .09], at: [.005, -.026, -.03] }], [E.T1, { p: [.004, -.026, .08], at: [.005, -.027, -.03] }]]);
+}, E => [[E.T0, { p: [.004, -.024, .09], at: [.005, -.026, -.03] }], [E.T1, { p: [.004, -.026, .08], at: [.005, -.027, -.03] }]], .035);
 // S10 — L14: Tomi, lit by the lantern, reaches his other hand down: "Então vem você."
 export const s10 = portalShot(DUSK, false, (E, t, tomi, tomo) => {
   const r = hold(t, at(E, 'L14') + .1, E.T1 + 1, .4);
@@ -170,14 +170,14 @@ export const s11 = portalShot(DUSK, true, (E, t, tomi, tomo) => {
   const L15 = at(E, 'L15'), sh = Math.sin((t - L15) * 7) * (t > L15 && t < L15 + 1.4 ? 1 : 0);
   tomi.pose(0, FY, { crouch: .7, ...LH, shB: .6, elB: -.1, expr: 'determined', look: [1, -1], mute: true });
   tomo.pose(0, FY, { crouch: .5, expr: t > end(E, 'L15') - 1.2 ? 'sad' : 'tender', look: [0, 1], nod: .05 * sh, shF: .2, elF: .6 });
-}, E => [[E.T0, { p: [.002, -.028, .08], at: [.003, -.029, -.03] }], [E.T1, { p: [.003, -.029, .07], at: [.004, -.03, -.03] }]]);
+}, E => [[E.T0, { p: [.002, -.028, .08], at: [.003, -.029, -.03] }], [E.T1, { p: [.003, -.029, .07], at: [.004, -.03, -.03] }]], .035);
 // S12 — L16 → end: dusk falls; wide crane up and back — Tomi on one side, the faded Tomo on the other, the small light between
 // them, Haru watching from the fountain. Motto + next episode.
 export const s12 = E => mk(E, DUSK, W => {
   const tomi = W.up('tomi'), tomo = W.down('tomo'), haru = W.up('haru', -.045), lan = holdLantern(W, tomi), P = passage(W.S, .012), DUR = E.TL.DUR;
   const C = cam([[E.T0, { p: [.006, .004, .12], at: [.006, .0, -.03] }], [DUR, { p: [.01, .03, .3], at: [.01, .02, -.05] }]]);
   return { cam: C,
-    act(t) { P.userData.set(.9 + .1 * Math.sin(t * 5), .013); W.water.setDry(hw2k(.0125), .012); W.water.whirl(.6, [.012, -.01]); W.water.gold(.35);
+    act(t) { P.userData.set(.9 + .1 * Math.sin(t * 5), .013); W.water.setDry(hw2k(.0125), .012); W.water.whirl(.25, [.012, -.01]); W.water.gold(.3);
       lan.userData.set(.95 + .05 * Math.sin(t * 7));
       tomi.pose(0, FY, { crouch: .7, ...LH, shB: .6, elB: -.1, expr: 'sad', look: [1, -1] });
       tomo.pose(0, FY, { crouch: .5, expr: 'tender', look: [1, -1], shF: .2, elF: .6, mute: true }); tomo.fade(.45);
