@@ -3,5 +3,10 @@
   "texto": "Cada poça desaparecia diante de mim.",
   "whisper": "Cada poça desaparecia diante de mim.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Faz uma semana que não chove. O rio tá virando estrada.",
+  "whisper": "Faz uma semana que não chove, o rio tá virando estrada",
+  "concordancia": 1.0
  }
 }
