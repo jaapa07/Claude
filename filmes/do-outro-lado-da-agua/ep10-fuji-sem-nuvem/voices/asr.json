@@ -38,5 +38,40 @@
   "texto": "Chamada! Tomi? Presente. Tomo? Presente também, olha só!",
   "whisper": "chamada, tome, presente. Tomo? Presente também, olha só.",
   "concordancia": 0.875
+ },
+ "L9": {
+  "texto": "Aí a Haru apontou pro céu do lado de lá.",
+  "whisper": "Aí a Haru apontou pro céu do lado de lá.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "As nuvens... estão abrindo.",
+  "whisper": "As nuvens estão abrindo",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Pela primeira vez, a gente viu o Fuji. Inteiro.",
+  "whisper": "Pela primeira vez a gente viu o Fuji, inteiro.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "E o meu reflexo fez uma coisa que nunca tinha feito.",
+  "whisper": "E o meu reflexo fez uma coisa que nunca tinha feito.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Ele me imitou. De propósito.",
+  "whisper": "Ele me imitou! De propósito!",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Amigo de verdade é igual o Fuji: some atrás das nuvens, mas não sai do lugar.",
+  "whisper": "Amigo de verdade é igual Fuji, some atrás das nuvens, mas não sai do lugar.",
+  "concordancia": 0.968
+ },
+ "L15": {
+  "texto": "Toda água tem dois lados.",
+  "whisper": "Toda água tem dois lados!",
+  "concordancia": 1.0
  }
 }

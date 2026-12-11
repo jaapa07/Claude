@@ -1,0 +1,72 @@
+{
+ "L1": {
+  "texto": "A Haru nunca disse uma palavra. Mesmo assim, ela ganhou a discussão.",
+  "whisper": "A Haru nunca disse uma palavra, mesmo assim ela ganhou a discussão",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "A Haru é a melhor amiga do Tomo. Ela mora do lado de lá da água.",
+  "whisper": "A Haru é a melhor amiga do Toma, ela mora do lado de lá da água.",
+  "concordancia": 0.938
+ },
+ "L3": {
+  "texto": "Ela não fala? Deixa comigo. Eu faço qualquer pessoa rir em dez segundos!",
+  "whisper": "Ela não fala? Deixa comigo! Eu faço qualquer pessoa rir em 10 segundos!",
+  "concordancia": 0.923
+ },
+ "L4": {
+  "texto": "Boa sorte. Ela não ri nem de mim. E eu sou hilário.",
+  "whisper": "Boa sorte, ela não ri nem de mim, e eu sou o Hilario.",
+  "concordancia": 0.96
+ },
+ "L5": {
+  "texto": "Por que o japonês atravessou a rua? Pra chegar no Japão!",
+  "whisper": "Por que o japonês atravessou a rua pra chegar no Japão?",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Silêncio. Do lado de lá, a Haru levantou uma sobrancelha.",
+  "whisper": "Silêncio! Do lado de lá a Haru levantou uma sobrancelha!",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Tá bom. Careta nível profissional!",
+  "whisper": "Tá bom, careta nível profissional.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Ela respondeu com uma careta melhor. Sem mexer a boca.",
+  "whisper": "Ela respondeu com uma careta melhor, sem mexer a boca.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Embaixadinha! Olha isso! Um, dois, três, quatro!",
+  "whisper": "Embaixadinha, olha isso! Um, dois, três, quatro!",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Ela equilibra uma lanterna na cabeça desde os seis anos.",
+  "whisper": "Ela equilibra uma lanterna na cabeça desde os 6 anos.",
+  "concordancia": 0.9
+ },
+ "L11": {
+  "texto": "Aí a Haru bateu palma. Uma vez só.",
+  "whisper": "Aí a Haru bateu palma, uma vez só.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "E todas as lanternas do lago acenderam ao mesmo tempo.",
+  "whisper": "e todas as lanternas do lago acenderam ao mesmo tempo.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Pela primeira vez na vida, o Juninho ficou sem palavras.",
+  "whisper": "Pela primeira vez na vida o Juninho ficou sem palavras.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Eu avisei. Ela fala tudo. Só que sem som.",
+  "whisper": "Eu avisei, ela fala tudo, só que sem som.",
+  "concordancia": 1.0
+ }
+}
