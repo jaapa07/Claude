@@ -1,0 +1,17 @@
+Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/ep07/.
+Tempo = onde a fala entra no vídeo; tente caber na duração indicada.
+
+00    0.6s  Narrador (até ~4.5s)  A pequena Mimi passou pela barraca do Bao...
+01    6.4s  Bao      (até ~1.9s)  Oi, Mimi! Gostou de algum?
+02    8.3s  Mimi     (até ~2.1s)  Aquele verdinho! Quanto custa?
+03   10.4s  Bao      (até ~1.9s)  Cinco moedas!
+04   12.3s  Mimi     (até ~3.4s)  Aqui está!
+05   15.7s  Narrador (até ~4.5s)  Ué... aquela moeda era de chocolate!
+06   20.6s  Bao      (até ~4.5s)  Hmm... é uma moeda muito especial!
+07   28.3s  Mimi     (até ~2.7s)  É meu? Obrigada, Bao!
+08   31.0s  Mimi     (até ~2.7s)  Mas... a moeda é de chocolate.
+09   33.7s  Bao      (até ~2.0s)  Eu sei! Vamos dividir?
+10   35.7s  Mimi     (até ~4.5s)  Siiim!
+11   44.3s  Narrador (até ~4.5s)  Um docinho dividido fica ainda mais gostoso.
+12   49.9s  Tami     (até ~3.5s)  E um pãozinho pra acompanhar!
+13   53.4s  Narrador (até ~4.5s)  Gentileza vale mais do que qualquer moeda.

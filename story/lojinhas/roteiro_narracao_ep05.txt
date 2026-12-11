@@ -1,0 +1,19 @@
+Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/ep05/.
+Tempo = onde a fala entra no vídeo; tente caber na duração indicada.
+
+00    0.6s  Narrador (até ~2.3s)  O Kiko chegou com um pedido especial...
+01    2.9s  Kiko     (até ~2.3s)  Bao... posso trabalhar com você?
+02    5.2s  Bao      (até ~4.1s)  Claro! Vem!
+03    9.3s  Narrador (até ~4.5s)  Primeira tarefa: arrumar os brinquedos!
+04   16.4s  Kiko     (até ~1.2s)  Ops...
+05   17.6s  Bao      (até ~4.5s)  Tudo bem! Vamos de novo... devagarinho.
+06   24.6s  Narrador (até ~2.0s)  Com paciência, tudo dá certo.
+07   26.6s  Narrador (até ~4.5s)  Mas aí chegou a cliente mais exigente da vila...
+08   31.4s  VovoLin  (até ~4.5s)  Hum... esses brinquedos são bons mesmo?
+09   35.9s  Kiko     (até ~2.1s)  Esse aqui tem um furinho...
+10   38.0s  Kiko     (até ~2.4s)  Leve este! Está perfeito!
+11   40.4s  VovoLin  (até ~1.9s)  Que menino honesto!
+12   42.3s  VovoLin  (até ~3.4s)  Vou levar dois!
+13   45.7s  Bao      (até ~4.5s)  Muito bem, Kiko!
+14   52.3s  Kiko     (até ~2.3s)  Eu consegui!
+15   54.6s  Narrador (até ~4.5s)  A honestidade do Kiko conquistou até a Vovó Lin!
