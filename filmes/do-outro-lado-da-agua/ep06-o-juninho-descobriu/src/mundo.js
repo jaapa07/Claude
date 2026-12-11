@@ -7,12 +7,14 @@ import { PAPER, tint, cut, glow, winLight, person } from './kit.js';
 import { mulberry, TAU } from './lib.js';
 
 const R0 = mulberry(21);
+export { japanU, pavilion, fuji, clouds, pines, toro };
 const japanU = U => ({   // the night side gets its own backlight (the moon), same uniform shape as the stage's
   uLight: { value: new THREE.Vector3(.05, .17, -.2) }, uLightR: { value: .16 }, uLightCol: { value: new THREE.Color('#9fb8ff') }, uLit: { value: 1 },
   uFloor: { value: .3 }, uBeamO: { value: new THREE.Vector3(0, 0, 0) }, uBeamD: { value: new THREE.Vector3(0, .05, .3) }, uBeamCol: { value: new THREE.Color('#ffcf86') },
 });
 
-function houses(U) {   // a row of colourful Brazilian houses
+function houses(U) {   // a row of colourful Brazilian houses (own seed: identical in every shot)
+  const R0 = mulberry(21);
   const cols = ['#e7897f', '#f3c24f', '#4db3a6', '#6f97e0', '#f0a35e', '#b98ad8', '#7cc27a'];
   return sheet({ U, w: .5, h: .1, z: -.11, y: .05, trans: .1, finish: { rim: .25 }, draw: x => {
     let px = -.25; let i = 0;
@@ -92,11 +94,11 @@ export function mundo() {
   const S = stage({ bg: '#000', fov: 38, light: [-.05, .22, -.2], lightR: .3, lightCol: '#fff2d0', floor: .55, key: 2.6, amb: 1.1, ambCol: '#fff0dc', keyPos: [0, .4, .35], keyTarget: [0, .05, -.1] });
   const U = S.U, A = {};
   // —————— ABOVE: Brazil by day ——————
-  S.add(skyPanel({ w: 1.2, h: .5, z: -.21, y: .25, stops: [[0, '#5ec4f0'], [.55, '#9fdcf2'], [.85, '#ffe7b0'], [1, '#ffd08a']], gain: 1.05 }));
+  A.sky = S.add(skyPanel({ w: 1.2, h: .5, z: -.21, y: .25, stops: [[0, '#5ec4f0'], [.55, '#9fdcf2'], [.85, '#ffe7b0'], [1, '#ffd08a']], gain: 1.05 }));
   A.sun = moon({ r: .016, x: -.07, y: .2, z: -.2, core: '#fffbe8', mid: '#fff1b8', edge: '#ffd870', gain: 2.6, halo: 6, haloGain: .5, haloCol: '#ffe6a0' }); S.scene.add(A.sun);
   const hills = sheet({ U, w: .9, h: .08, z: -.15, y: .04, trans: .15, draw: x => { x.fillStyle = PAPER; x.beginPath(); x.moveTo(-.45, -.04); for (let k = 0; k <= 30; k++) x.lineTo(-.45 + k * .03, .005 + .012 * Math.sin(k * .9) + .006 * Math.sin(k * 2.3)); x.lineTo(.45, -.04); x.closePath(); x.fill(); } });
   tint(hills, '#7fb069'); S.add(hills);
-  S.add(houses(U));
+  A.houses = S.add(houses(U));
   for (const [px, z, k] of [[-.13, -.08, 1.2], [.14, -.075, 1], [.33, -.09, 1.1], [-.34, -.085, 1]]) S.add(palm(U, px, z, k));
   const street = sheet({ U, w: 1, h: .02, z: -.05, y: .006, trans: .05, draw: x => { x.fillStyle = '#b9a58c'; x.fillRect(-.5, -.01, 1, .02); x.fillStyle = '#d8c7ad'; for (let k = 0; k < 40; k++) x.fillRect(-.5 + k * .025, .004, .02, .004); } });
   S.add(street);

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "L1",
+  "who": "tomi",
+  "text": "A Haru nunca disse uma palavra. Mesmo assim, ela ganhou a discussão.",
+  "sub": "A Haru nunca disse *uma palavra*. Mesmo assim, ela *ganhou a discussão*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L2",
+  "who": "tomi",
+  "text": "A Haru é a melhor amiga do Tomo. Ela mora do lado de lá da água.",
+  "sub": "A Haru é a melhor amiga do Tomo. Ela mora do *lado de lá* da água.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L3",
+  "who": "juninho",
+  "text": "Ela não fala? Deixa comigo. Eu faço qualquer pessoa rir em dez segundos!",
+  "sub": "Ela não fala? Deixa comigo. Eu faço qualquer pessoa rir em *10 segundos*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "L4",
+  "who": "tomo",
+  "text": "Boa sorte. Ela não ri nem de mim. E eu sou hilário.",
+  "sub": "Boa sorte. Ela não ri nem de mim. E eu sou *hilário*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "L5",
+  "who": "juninho",
+  "text": "Por que o japonês atravessou a rua? Pra chegar no Japão!",
+  "sub": "Por que o japonês atravessou a rua? Pra chegar no *Japão*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "L6",
+  "who": "tomi",
+  "text": "Silêncio. Do lado de lá, a Haru levantou uma sobrancelha.",
+  "sub": "*Silêncio.* Do lado de lá, a Haru levantou *uma sobrancelha*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L7",
+  "who": "juninho",
+  "text": "Tá bom. Careta nível profissional!",
+  "sub": "Tá bom. Careta *nível profissional*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "L8",
+  "who": "tomi",
+  "text": "Ela respondeu com uma careta melhor. Sem mexer a boca.",
+  "sub": "Ela respondeu com uma careta *melhor*. Sem mexer a boca.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L9",
+  "who": "juninho",
+  "text": "Embaixadinha! Olha isso! Um, dois, três, quatro!",
+  "sub": "*Embaixadinha!* Olha isso! 1, 2, 3, 4!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "L10",
+  "who": "tomo",
+  "text": "Ela equilibra uma lanterna na cabeça desde os seis anos.",
+  "sub": "Ela equilibra uma *lanterna na cabeça* desde os 6 anos.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "L11",
+  "who": "tomi",
+  "text": "Aí a Haru bateu palma. Uma vez só.",
+  "sub": "Aí a Haru bateu palma. *Uma vez só.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L12",
+  "who": "tomi",
+  "text": "E todas as lanternas do lago acenderam ao mesmo tempo.",
+  "sub": "E *todas as lanternas* do lago acenderam ao mesmo tempo.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L13",
+  "who": "tomi",
+  "text": "Pela primeira vez na vida, o Juninho ficou sem palavras.",
+  "sub": "Pela primeira vez na vida, o Juninho ficou *sem palavras*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L14",
+  "who": "tomo",
+  "text": "Eu avisei. Ela fala tudo. Só que sem som.",
+  "sub": "Eu avisei. Ela fala *tudo*. Só que *sem som*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ }
+]

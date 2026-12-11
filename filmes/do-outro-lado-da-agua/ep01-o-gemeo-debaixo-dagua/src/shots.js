@@ -1,53 +1,71 @@
-// Style frames for the series (vertical). Each shot: build(E) → { S, update(t), post(t), grade(t), ov(t) }.
+// Ep. 1 — O Gêmeo Debaixo d'Água. build(E) → { S, update(t), post, grade, ov }
 import { aim } from './stage.js';
-import { ss, seg, lerp, track, TAU } from './lib.js';
+import { ss, seg, lerp, clamp, track, eo, TAU } from './lib.js';
 import { mundo, ripple } from './mundo.js';
+import { extras, splash } from './cenas.js';
 
-const POST = (focus, aper = 5, bloom = .4) => ({ focus, aper, maxCoc: 8, bloom: { strength: bloom, radius: .55, threshold: 1.05 } });
+const POST = (focus, aper = 4, bloom = .4) => ({ focus, aper, maxCoc: 7, bloom: { strength: bloom, radius: .55, threshold: 1.05 } });
 const F = (S, z) => S.cam.position.z - z;
 const GR = { vig: .3, contrast: .08, lift: [.004, .006, .02] };
-function cast(A, t, o = {}) {
-  A.tomi.pose(-.02, .002, { dir: 1, lean: o.lean ?? -.22, armF: .15 });
-  A.tomo.pose(-.02, .002, { dir: -1, lean: .05, armF: 2.7 + .35 * Math.sin(t * 7), armB: -.1 });   // the reflection does NOT imitate: it waves
-  A.jun.pose(.06, .002, { dir: -1, armF: .5, legF: -.35 }); A.ball.position.set(.051, .0065, -.032);
-  A.haru.pose(.07, .002, { dir: -1, armF: 1.2 + .15 * Math.sin(t * 3), armB: .1 });
+const TX = -.02, JX = .075, BX = .022;   // Tomi's spot, Juninho's spot, where the ball lands
+
+// the whole episode's choreography, as a function of time: every shot calls it, so cuts always match
+function act(A, H, t) {
+  // Tomi: walks in, kicks, leans over the water, imitates
+  let tx = TX, o = { dir: 1, armF: .15 };
+  if (t < H.walk[1]) { const u = seg(t, H.walk[0], H.walk[1]); tx = lerp(-.12, TX, eo(u)); o = { dir: 1, amp: u < 1 ? 1 : 0, ph: tx / .012 * Math.PI, armF: .1 }; }
+  if (t > H.kick - .4 && t < H.kick + .6) { const k = seg(t, H.kick - .4, H.kick); o.legF = k < 1 ? -.5 * k : -.5 + 1.4 * ss(seg(t, H.kick, H.kick + .15)); }
+  const lean = ss(seg(t, H.reach, H.reach + .8)) * (1 - ss(seg(t, H.junIn + .6, H.junIn + 1.1)));
+  o.lean = -.55 * lean; o.armF = (o.armF ?? .15) + .6 * lean;
+  const im = t > H.imitate[0] && t < H.imitate[1];
+  if (im) { const w = ss(seg(t, H.imitate[0], H.imitate[0] + .3)); o.armF = 2.7 * w + .35 * Math.sin(t * 7) * w; o.lean = 0; }
+  if (t > H.junIn + .3 && !im && t < H.imitate[0]) o.dir = 1;
+  if (t > H.laugh) { o.dir = 1; o.armF = .2; }
+  A.tomi.pose(tx, .002, o);
+  // Tomo (the reflection): stands under Tomi, does NOT imitate — waves, gestures, bows, holds the ball
+  const tomoOn = t > H.reach;
+  const wave = tomoOn ? 2.6 + .35 * Math.sin(t * 7) : .15;
+  const gest = t > H.lie[0] && t < H.lie[1] ? 1.2 + .4 * Math.sin(t * 4) : wave;
+  A.tomo.pose(tx, .002, { dir: -1, lean: t > H.deNada && t < H.deNada + 1.2 ? .35 * Math.sin(seg(t, H.deNada, H.deNada + 1.2) * Math.PI) : .05, armF: im ? 2.7 + .35 * Math.sin(t * 7) : gest, armB: tomoOn ? -.2 : 0 });
+  // Juninho: shouts from the right, then walks up behind Tomi; laughs
+  let jx = JX, jo = { dir: -1, armF: .4 };
+  if (t > H.shout && t < H.shout + 1.2) jo.armF = 2.6;
+  if (t > H.junIn) { const u = seg(t, H.junIn, H.junIn + 1.6); jx = lerp(JX, .045, eo(u)); jo = { dir: -1, amp: u < 1 ? 1 : 0, ph: jx / .012 * Math.PI, armF: .3 }; }
+  if (t > H.laugh && t < H.laugh + 4) { jo.lean = .12 * Math.sin(t * 9); jo.armF = 1.9; jo.armB = 1.9; }
+  A.jun.pose(jx, .002, jo);
+  // Haru: walks by on the Japan side, waves once
+  const hu = seg(t, H.haru[0], H.haru[1]); const hx = lerp(.16, -.14, hu);
+  A.haru.pose(hx, .002, { dir: -1, amp: hu > 0 && hu < 1 ? .9 : 0, ph: hx / .012 * Math.PI, armF: Math.abs(hx - TX) < .03 ? 2.6 : .2, vis: hu > 0 && hu < 1 });
+  // the ball: at Juninho's feet → to Tomi → kicked → lands in the water (half above, half below) → Tomo picks it up → back up at the end
+  const b = A.ball, bj = A.ballJ;
+  if (t < H.shout + .6) { b.position.set(JX - .012, .0065, -.032); }
+  else if (t < H.kick) { const u = seg(t, H.shout + .6, H.kick - .1); b.position.set(lerp(JX - .012, TX + .009, u), .0065 + .012 * Math.sin(u * Math.PI * 3) * (1 - u), -.032); b.rotation.z = -u * 12; }
+  else if (t < H.land) { const u = seg(t, H.kick, H.land); b.position.set(lerp(TX + .009, BX, u), .0065 + .05 * Math.sin(u * Math.PI) - .0065 * u, -.032); b.rotation.z = -u * 8; }
+  else b.position.set(BX, .0, -.019 + 0 * t);
+  b.visible = t < H.pick || t > H.give;
+  if (t > H.give) { const u = seg(t, H.give, H.give + .9); b.position.set(lerp(BX, .045 - .01, u), .0065 + .03 * Math.sin(u * Math.PI), -.032); }
+  // Japan-side ball: the reflection of the floating ball, then Tomo holds it up
+  bj.visible = t > H.land && t < H.give;
+  if (t < H.pick) bj.position.set(BX, 0, -.019);
+  else { const u = ss(seg(t, H.pick, H.pick + .8)); bj.position.set(lerp(BX, tx + .006, u), lerp(0, .03, u), -.028); }
+  // water
+  const lastHit = [H.land, H.reach + .4, H.give, H.deNada].filter(h => t >= h).pop();
+  if (lastHit !== undefined) ripple(A, lastHit === H.land || lastHit === H.give ? BX : tx, t - lastHit, 1);
+  splash(A, BX, t - H.land);
   A.pavGlow.userData.set(.35 + .05 * Math.sin(t * 2));
 }
-// S0 — cover
-export function s0(E) {
-  const A = mundo(), { S } = A;
-  return { S, update(t) { aim(S.cam, [-.005, .02, lerp(.42, .40, seg(t, 0, 2.5)), -.005, .02, -.06], t); cast(A, t); ripple(A, -.02, t + 1.2); },
-    post() { return POST(F(S, -.03), 3); }, grade() { return GR; }, ov() { return { title: 1 }; } };
-}
-// S1 — the hook: Tomi looks down, the reflection waves
-export function s1(E) {
-  const A = mundo(), { S } = A;
-  const P = track([[2.5, [-.02, .006, .3, -.02, .006, -.05]], [6.5, [-.02, .0, .22, -.02, .0, -.05]]]);
-  return { S, update(t) { aim(S.cam, P(t), t); cast(A, t, { lean: -.32 }); ripple(A, -.012, t - 2.8); },
-    post() { return POST(F(S, -.03), 5); }, grade() { return GR; }, ov() { return {}; } };
-}
-// S2 — the four of them, with name tags
-export function s2(E) {
-  const A = mundo(), { S } = A;
-  return { S, update(t) { aim(S.cam, [.02, 0, .3, .02, 0, -.05], t); cast(A, t, { lean: -.1 }); },
-    post() { return POST(F(S, -.03), 3); }, grade() { return GR; },
-    ov(t) { const k = i => ss(seg(t, 6.8 + i * .25, 7.2 + i * .25));
-      return { tags: [
-        { name: 'Tomi', desc: 'o tímido', p: [-.02, .047, -.03], k: k(0) },
-        { name: 'Juninho', desc: 'fala por três', p: [.063, .047, -.035], k: k(1) },
-        { name: 'Tomo', desc: 'o reflexo · conselhos ruins', p: [-.02, -.047, -.03], side: 'down', k: k(2) },
-        { name: 'Haru', desc: 'diz tudo com um aceno', p: [.062, -.047, -.035], side: 'down', k: k(3) } ] }; } };
-}
-// S3 — episode card over the golden pavilion
-export function s3(E) {
-  const A = mundo(), { S } = A;
-  return { S, update(t) { aim(S.cam, [.04, -.03, lerp(.34, .32, seg(t, 9.5, 11.5)), .04, -.03, -.08], t); cast(A, t); ripple(A, .03, t - 9.4); },
-    post() { return POST(F(S, -.1), 4, .5); }, grade() { return GR; }, ov(t) { return { card: ss(seg(t, 9.8, 10.2)) }; } };
-}
-// S4 — the motto; the clouds part and Fuji appears
-export function s4(E) {
-  const A = mundo(), { S } = A;
-  return { S, update(t) { aim(S.cam, [0, -.005, .44, 0, -.005, -.08], t); cast(A, t);
-      const u = ss(seg(t, 11.6, 13.5)); A.cloudsA.position.x = -.16 * u; A.cloudsB.position.x = .17 * u; },
-    post() { return POST(F(S, -.1), 2.5, .45); }, grade() { return GR; }, ov(t) { return { motto: ss(seg(t, 11.8, 12.3)) }; } };
-}
+const mk = (E, cam, o = {}) => { const A = extras(mundo()), { S } = A, P = track(cam);
+  return { S, update(t) { aim(S.cam, P(t), t); act(A, E.H, t); }, post() { return POST(F(S, -.03), o.aper ?? 4); }, grade() { return GR; }, ov: o.ov || (() => ({})) }; };
+
+// S0 cover
+export const s0 = E => mk(E, [[0, [-.01, .015, .34, -.01, .015, -.06]], [1.5, [-.01, .012, .33, -.01, .012, -.06]]], { aper: 3, ov: () => ({ title: 1 }) });
+// S1 Tomi walks into the new street
+export const s1 = E => mk(E, [[1.3, [-.05, .02, .24, -.05, .02, -.05]], [7, [-.03, .018, .2, -.03, .018, -.05]], [E.H.shout - 1, [-.0, .02, .22, .0, .02, -.05]]]);
+// S2 the shout and the kick: two-shot, ball lands in the water
+export const s2 = E => mk(E, [[E.T0, [.03, .018, .24, .03, .012, -.05]], [E.H.land + .5, [.01, .006, .22, .01, .0, -.05]]]);
+// S3 the reflection: close on the waterline
+export const s3 = E => mk(E, [[E.T0, [.0, .0, .17, .0, .0, -.04]], [E.H.lie[0], [-.008, -.004, .15, -.008, -.004, -.04]], [E.T1, [-.01, -.002, .16, -.01, -.002, -.04]]], { aper: 5 });
+// S4 Juninho catches him; the imitation
+export const s4 = E => mk(E, [[E.T0, [.02, .004, .21, .02, .004, -.05]], [E.T1, [.015, .002, .19, .015, .002, -.05]]]);
+// S5 wide: friends; de nada; motto
+export const s5 = E => mk(E, [[E.T0, [.015, .006, .22, .015, .006, -.05]], [86, [.0, .0, .34, .0, .0, -.06]]], { aper: 3, ov: t => ({ motto: ss(seg(t, 84, 84.6)) }) });

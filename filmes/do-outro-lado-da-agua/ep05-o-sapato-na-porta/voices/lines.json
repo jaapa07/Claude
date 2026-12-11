@@ -1,0 +1,114 @@
+[
+ {
+  "id": "L1",
+  "who": "tomi",
+  "text": "Eu tirei o sapato na padaria. A padaria inteira ficou em silêncio.",
+  "sub": "Eu tirei o sapato na *padaria*. A padaria inteira ficou em *silêncio*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L2",
+  "who": "tomi",
+  "text": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar.",
+  "sub": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L3",
+  "who": "tomo",
+  "text": "E está certíssimo. Sapato fica na porta. Meia é sagrada.",
+  "sub": "E está *certíssimo*. Sapato fica na porta. Meia é *sagrada*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L4",
+  "who": "tomi",
+  "text": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos.",
+  "sub": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L5",
+  "who": "tomi",
+  "text": "Péssimos conselhos.",
+  "sub": "*Péssimos* conselhos.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L6",
+  "who": "tomi",
+  "text": "Na escola, eu deixei o tênis na porta da sala. A Dona Cida quase desmaiou.",
+  "sub": "Na escola, deixei o tênis na porta da sala. A Dona Cida quase *desmaiou*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L7",
+  "who": "cida",
+  "text": "Menino! Cadê o seu sapato? Isso aqui é uma sala de aula, não é praia!",
+  "sub": "Menino! Cadê o seu sapato? Isso aqui é sala de aula, *não é praia*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/cida.wav|Bom dia, turma. Hoje nós temos um aluno novo. Ele veio lá do outro lado do mundo.",
+  "speed": 1.0
+ },
+ {
+  "id": "L8",
+  "who": "tomi",
+  "text": "Eu expliquei. Ela ficou pensando. Muito tempo.",
+  "sub": "Eu expliquei. Ela ficou pensando. *Muito* tempo.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L9",
+  "who": "juninho",
+  "text": "Ô, Dona Cida! Se ele pode, eu também posso!",
+  "sub": "Ô, Dona Cida! Se ele pode, *eu também posso*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "L10",
+  "who": "tomi",
+  "text": "E o Juninho tirou o tênis. Depois, a turma inteira.",
+  "sub": "E o Juninho tirou o tênis. Depois, a *turma inteira*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L11",
+  "who": "cida",
+  "text": "Tá bom! Mas só essa semana. E com meia limpa!",
+  "sub": "Tá bom! Mas só essa semana. E com *meia limpa*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/cida.wav|Bom dia, turma. Hoje nós temos um aluno novo. Ele veio lá do outro lado do mundo.",
+  "speed": 1.0
+ },
+ {
+  "id": "L12",
+  "who": "tomi",
+  "text": "Virou a semana do pé livre. No último dia, até a Dona Cida tirou o sapato.",
+  "sub": "Virou a *semana do pé livre*. No último dia, até a Dona Cida tirou o sapato.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ },
+ {
+  "id": "L13",
+  "who": "tomo",
+  "text": "Eu que ensinei. Pode me agradecer.",
+  "sub": "Eu que ensinei. Pode me *agradecer*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "L14",
+  "who": "tomi",
+  "text": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão limpo.",
+  "sub": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão *limpo*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.98
+ }
+]

@@ -88,7 +88,7 @@ function toro(S, px, z) {   // stone lantern with a warm light
   return { m, l, g };
 }
 
-export function mundo() {
+export function mundo(o = {}) {
   const S = stage({ bg: '#000', fov: 38, light: [-.05, .22, -.2], lightR: .3, lightCol: '#fff2d0', floor: .55, key: 2.6, amb: 1.1, ambCol: '#fff0dc', keyPos: [0, .4, .35], keyTarget: [0, .05, -.1] });
   const U = S.U, A = {};
   // —————— ABOVE: Brazil by day ——————
@@ -96,8 +96,7 @@ export function mundo() {
   A.sun = moon({ r: .016, x: -.07, y: .2, z: -.2, core: '#fffbe8', mid: '#fff1b8', edge: '#ffd870', gain: 2.6, halo: 6, haloGain: .5, haloCol: '#ffe6a0' }); S.scene.add(A.sun);
   const hills = sheet({ U, w: .9, h: .08, z: -.15, y: .04, trans: .15, draw: x => { x.fillStyle = PAPER; x.beginPath(); x.moveTo(-.45, -.04); for (let k = 0; k <= 30; k++) x.lineTo(-.45 + k * .03, .005 + .012 * Math.sin(k * .9) + .006 * Math.sin(k * 2.3)); x.lineTo(.45, -.04); x.closePath(); x.fill(); } });
   tint(hills, '#7fb069'); S.add(hills);
-  S.add(houses(U));
-  for (const [px, z, k] of [[-.13, -.08, 1.2], [.14, -.075, 1], [.33, -.09, 1.1], [-.34, -.085, 1]]) S.add(palm(U, px, z, k));
+  if (!o.noHouses) { S.add(houses(U)); for (const [px, z, k] of [[-.13, -.08, 1.2], [.14, -.075, 1], [.33, -.09, 1.1], [-.34, -.085, 1]]) S.add(palm(U, px, z, k)); }
   const street = sheet({ U, w: 1, h: .02, z: -.05, y: .006, trans: .05, draw: x => { x.fillStyle = '#b9a58c'; x.fillRect(-.5, -.01, 1, .02); x.fillStyle = '#d8c7ad'; for (let k = 0; k < 40; k++) x.fillRect(-.5 + k * .025, .004, .02, .004); } });
   S.add(street);
   A.tomi = person(S, 'tomi', -.03, '#1c2540'); A.jun = person(S, 'juninho', -.035, '#3a2416');
@@ -125,7 +124,7 @@ export function mundo() {
   veil.position.set(0, -.25, -.021); S.scene.add(veil);
   A.ripples = [];
   for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.RingGeometry(.98, 1, 64), new THREE.MeshBasicMaterial({ color: '#e8f7ff', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); r.scale.set(.01, .002, 1); r.position.set(-.02, 0, -.019); S.scene.add(r); A.ripples.push(r); }
-  A.U2 = U2; A.S = S; A.G = G;
+  A.U2 = U2; A.S = S; A.G = G; A.J = J;
   return A;
 }
 // ripples spreading from x at time t (s since the drop)

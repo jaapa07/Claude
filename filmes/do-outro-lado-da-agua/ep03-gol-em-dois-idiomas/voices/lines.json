@@ -1,0 +1,109 @@
+[
+ {
+  "id": "L1",
+  "who": "tomi",
+  "text": "O mesmo gol aconteceu duas vezes: uma de dia, outra de madrugada.",
+  "sub": "O mesmo gol aconteceu *duas vezes*: uma de dia, outra de madrugada.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L2",
+  "who": "juninho",
+  "text": "Japonês! Bora jogar bola? Tu fica no gol, que goleiro não precisa falar.",
+  "sub": "Japonês! Bora jogar bola? Tu fica no gol, que *goleiro não precisa falar*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!"
+ },
+ {
+  "id": "L3",
+  "who": "tomi",
+  "text": "Eu fiquei no gol. Goleiro tímido é o melhor tipo: ninguém escuta ele reclamar.",
+  "sub": "Eu fiquei no gol. Goleiro tímido é o melhor tipo: *ninguém escuta ele reclamar*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L4",
+  "who": "tomo",
+  "text": "Ei! Aqui embaixo também tem jogo! Eu e a Haru contra a madrugada inteira!",
+  "sub": "Ei! Aqui embaixo também tem jogo! Eu e a Haru contra a madrugada inteira!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L5",
+  "who": "tomi",
+  "text": "Do outro lado da poça, o Tomo e a Haru jogavam na rua de lá. De cabeça pra baixo. De pijama.",
+  "sub": "Do outro lado da poça, o Tomo e a Haru jogavam na rua de lá. *De cabeça pra baixo. De pijama.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L6",
+  "who": "juninho",
+  "text": "Ó a bola! Ó a bola! Chuta, japonês, chuta!",
+  "sub": "Ó a bola! Ó a bola! Chuta, japonês, chuta!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.1
+ },
+ {
+  "id": "L7",
+  "who": "tomi",
+  "text": "Eu chutei. A bola caiu na poça. E sumiu.",
+  "sub": "Eu chutei. A bola caiu na poça... *e sumiu*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L8",
+  "who": "tomo",
+  "text": "Valeu pelo passe! Gol do Japão!",
+  "sub": "Valeu pelo passe! *Gol do Japão!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L9",
+  "who": "tomi",
+  "text": "A bola voltou dez segundos depois. Molhada, e com cheiro de lámen.",
+  "sub": "A bola voltou dez segundos depois. Molhada, e *com cheiro de lámen*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L10",
+  "who": "juninho",
+  "text": "Peraí. A bola foi pro Japão e voltou? Isso vale gol ou vale milagre?",
+  "sub": "Peraí. A bola foi pro Japão e voltou? Isso vale gol ou *vale milagre*?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!"
+ },
+ {
+  "id": "L11",
+  "who": "tomi",
+  "text": "No último lance, o Juninho cruzou. E a Haru, lá de baixo, devolveu de calcanhar.",
+  "sub": "No último lance, o Juninho cruzou. E a Haru, lá de baixo, *devolveu de calcanhar*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L12",
+  "who": "tomi",
+  "text": "E eu fiz uma coisa que nunca tinha feito na vida.",
+  "sub": "E eu fiz uma coisa que nunca tinha feito na vida.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L13",
+  "who": "tomi",
+  "text": "É gol! É gol! É gol!",
+  "sub": "*É GOL! É GOL! É GOL!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.1
+ },
+ {
+  "id": "L14",
+  "who": "juninho",
+  "text": "Caramba! O japonês fala! E fala alto!",
+  "sub": "Caramba! O japonês fala! *E fala alto!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!"
+ },
+ {
+  "id": "L15",
+  "who": "tomi",
+  "text": "Foi a coisa mais alta que eu já disse. Lá embaixo, a Haru aplaudiu. Em silêncio, claro.",
+  "sub": "Foi a coisa mais alta que eu já disse. Lá embaixo, a Haru aplaudiu. *Em silêncio, claro.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ }
+]

@@ -63,6 +63,13 @@ export function person(S, kind, z, col = '#101830') {
     } else if (kind === 'haru') {
       x.beginPath(); x.arc(0, hy + hr * .1, hr * 1.25, Math.PI * .8, TAU * 1.06); x.fill(); x.fillRect(-hr * 1.25, hy - hr * .9, hr * .55, hr * 1.1); x.fillRect(hr * .75, hy - hr * .9, hr * .5, hr * .9);   // bob
       x.beginPath(); x.moveTo(-H * .09, SH); x.lineTo(H * .09, SH); x.lineTo(H * .17, H * .3); x.lineTo(-H * .17, H * .3); x.closePath(); x.fill();   // pinafore dress
+    } else if (kind === 'mae') {
+      x.beginPath(); x.arc(0, hy + hr * .2, hr * 1.15, Math.PI * .85, TAU * 1.05); x.fill(); x.beginPath(); x.ellipse(-hr * .9, hy - hr * .7, hr * .55, hr * 1.4, .15, 0, TAU); x.fill();   // long hair
+      x.beginPath(); x.moveTo(-H * .1, SH); x.lineTo(H * .1, SH); x.lineTo(H * .17, H * .27); x.lineTo(-H * .17, H * .27); x.closePath(); x.fill();
+    } else if (kind === 'cida') {
+      x.beginPath(); x.arc(0, hy + hr * .25, hr * 1.1, Math.PI * .9, TAU * 1.02); x.fill(); x.beginPath(); x.arc(-hr * .2, hy + hr * 1.25, hr * .6, 0, TAU); x.fill();   // bun on top
+      x.lineWidth = hr * .18; x.strokeStyle = PAPER; x.beginPath(); x.arc(hr * .65, hy + hr * .05, hr * .32, 0, TAU); x.stroke(); x.beginPath(); x.moveTo(hr * .95, hy + hr * .1); x.lineTo(hr * 1.25, hy + hr * .2); x.stroke();   // glasses
+      x.beginPath(); x.moveTo(-H * .12, SH); x.lineTo(H * .12, SH); x.lineTo(H * .16, H * .22); x.lineTo(-H * .16, H * .22); x.closePath(); x.fill();
     } else if (kind === 'driver' || kind === 'carteiro') {
       if (kind === 'carteiro') { x.beginPath(); x.roundRect(-H * .22, H * .36, H * .16, H * .2, H * .02); x.fill(); x.lineWidth = H * .018; x.strokeStyle = PAPER; x.beginPath(); x.moveTo(-H * .14, H * .56); x.lineTo(H * .08, SH); x.stroke(); }
       x.fillRect(-hr * 1.1, hy + hr * .45, hr * 2.2, hr * .6); x.fillRect(-hr * .2, hy + hr * .35, hr * 1.9, hr * .25);   // flat cap

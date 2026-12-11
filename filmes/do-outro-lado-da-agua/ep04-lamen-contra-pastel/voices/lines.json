@@ -1,0 +1,101 @@
+[
+ {
+  "id": "L1",
+  "who": "tomi",
+  "text": "Pela primeira vez na história, um pastel atravessou o planeta por uma poça.",
+  "sub": "Pela primeira vez na história, *um pastel atravessou o planeta* por uma poça.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L2",
+  "who": "tomi",
+  "text": "Tudo começou com uma pergunta do Tomo.",
+  "sub": "Tudo começou com uma pergunta do Tomo.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L3",
+  "who": "tomo",
+  "text": "Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e eu tô com fome.",
+  "sub": "Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e *eu tô com fome*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L4",
+  "who": "juninho",
+  "text": "Pastel de feira! O melhor do mundo! Manda logo dois!",
+  "sub": "Pastel de feira! *O melhor do mundo!* Manda logo dois!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!"
+ },
+ {
+  "id": "L5",
+  "who": "tomi",
+  "text": "O Juninho fez a gentileza de jogar o pastel na poça. Inteiro.",
+  "sub": "O Juninho fez a gentileza de jogar o pastel na poça. *Inteiro.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L6",
+  "who": "tomo",
+  "text": "Chegou! Tá molhado. Muito molhado. Por que ele tá molhado?",
+  "sub": "Chegou! Tá molhado. Muito molhado. *Por que ele tá molhado?*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L7",
+  "who": "tomi",
+  "text": "Porque ele atravessou uma poça, Tomo.",
+  "sub": "Porque ele *atravessou uma poça*, Tomo.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L8",
+  "who": "tomo",
+  "text": "Pastel de poça. Interessante. Em troca, toma o melhor lámen da cidade!",
+  "sub": "Pastel de poça. Interessante. Em troca, toma *o melhor lámen da cidade!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L9",
+  "who": "tomi",
+  "text": "O lámen subiu pela poça. O macarrão chegou primeiro. A tigela chegou depois.",
+  "sub": "O lámen subiu pela poça. *O macarrão chegou primeiro.* A tigela chegou depois.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L10",
+  "who": "juninho",
+  "text": "Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!",
+  "sub": "Como é que come isso? Me dá um garfo! Não, uma colher! *Não, os dois!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.08
+ },
+ {
+  "id": "L11",
+  "who": "tomi",
+  "text": "O Juninho comeu de garfo e colher ao mesmo tempo. O caldo foi parar na rua inteira.",
+  "sub": "O Juninho comeu de garfo e colher ao mesmo tempo. *O caldo foi parar na rua inteira.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L12",
+  "who": "tomo",
+  "text": "Gente! A Haru provou o pastel molhado e pediu mais um! Sem falar nada!",
+  "sub": "Gente! A Haru provou o pastel molhado e *pediu mais um!* Sem falar nada!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L13",
+  "who": "juninho",
+  "text": "Empate técnico! Pastel um, lámen um!",
+  "sub": "*Empate técnico!* Pastel um, lámen um!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!"
+ },
+ {
+  "id": "L14",
+  "who": "tomi",
+  "text": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo.",
+  "sub": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. *Igual a um reflexo.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ }
+]

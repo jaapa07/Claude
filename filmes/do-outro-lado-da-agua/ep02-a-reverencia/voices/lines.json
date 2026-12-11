@@ -1,0 +1,109 @@
+[
+ {
+  "id": "L1",
+  "who": "tomi",
+  "text": "Meu primeiro amigo no Brasil foi um motorista de ônibus. Por engano.",
+  "sub": "Meu primeiro amigo no Brasil foi um *motorista de ônibus*. Por engano.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L2",
+  "who": "tomi",
+  "text": "No ponto de ônibus tinha uma poça. E na poça, claro, tinha ele.",
+  "sub": "No ponto tinha uma poça. E na poça, claro… *tinha ele*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L3",
+  "who": "tomo",
+  "text": "Dica do Japão: agradeça o motorista do jeito certo. Com respeito.",
+  "sub": "Dica do Japão: agradeça o motorista *do jeito certo*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "L4",
+  "who": "tomi",
+  "text": "No Japão, respeito é reverência. Bem devagar. Bem fundo.",
+  "sub": "No Japão, respeito é *reverência*. Bem devagar. Bem fundo.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L5",
+  "who": "tomi",
+  "text": "Então eu subi no ônibus, e me curvei.",
+  "sub": "Então eu subi no ônibus… e *me curvei*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L6",
+  "who": "valdir",
+  "text": "Opa, opa! O menino passou mal! Segura que eu vou parar!",
+  "sub": "Opa, opa! O menino *passou mal*! Segura que eu vou parar!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/valdir.wav|Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus."
+ },
+ {
+  "id": "L7",
+  "who": "tomi",
+  "text": "Ele freou. O ônibus inteiro foi pra frente.",
+  "sub": "Ele freou. O ônibus *inteiro* foi pra frente.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L8",
+  "who": "valdir",
+  "text": "Tá tudo bem, filho? Tá tonto?",
+  "sub": "Tá tudo bem, filho? Tá tonto?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/valdir.wav|Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus."
+ },
+ {
+  "id": "L9",
+  "who": "tomi",
+  "text": "Tô bem. Eu só estava agradecendo.",
+  "sub": "Tô bem. Eu só estava *agradecendo*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L10",
+  "who": "valdir",
+  "text": "Agradecendo? Ô rapaz. Ninguém me agradece faz trinta anos.",
+  "sub": "Agradecendo? Ô rapaz… ninguém me agradece faz *trinta anos*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/valdir.wav|Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus."
+ },
+ {
+  "id": "L11",
+  "who": "tomi",
+  "text": "E aí, o ônibus inteiro aplaudiu.",
+  "sub": "E aí… o ônibus inteiro *aplaudiu*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L12",
+  "who": "tomo",
+  "text": "Viu? Eu sou um gênio.",
+  "sub": "Viu? Eu sou um *gênio*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "L13",
+  "who": "tomi",
+  "text": "Desde então, toda manhã, o Seu Valdir buzina duas vezes.",
+  "sub": "Desde então, toda manhã, o Seu Valdir *buzina duas vezes*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ },
+ {
+  "id": "L14",
+  "who": "valdir",
+  "text": "Bom dia, japonês educado!",
+  "sub": "Bom dia, *japonês educado*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/valdir.wav|Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus."
+ },
+ {
+  "id": "L15",
+  "who": "tomi",
+  "text": "E eu me curvo. Só um pouquinho. Pra ele não frear.",
+  "sub": "E eu me curvo. *Só um pouquinho.* Pra ele não frear.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto."
+ }
+]
