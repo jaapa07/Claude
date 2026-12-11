@@ -51,13 +51,15 @@
    "who": "kaito",
    "at": 2.7,
    "text": "Calma! Eu não sou da Guarda!",
-   "hook": true
+   "hook": true,
+   "seed": 202
   },
   {
    "id": "n1",
    "who": "kaito",
    "at": 5.6,
-   "text": "Cidade Baixa."
+   "text": "Cidade Baixa.",
+   "seed": 202
   },
   {
    "id": "n2",
@@ -69,7 +71,8 @@
    "id": "n3",
    "who": "kaito",
    "at": 10.4,
-   "text": "A Guarda chama eles de quase-Devorados."
+   "text": "A Guarda chama eles de quase-Devorados.",
+   "seed": 101
   },
   {
    "id": "y1",
@@ -87,7 +90,8 @@
    "id": "y2",
    "who": "yume",
    "at": 18.6,
-   "text": "Alguém precisa. A Guarda caça a gente como bicho."
+   "text": "Alguém precisa. A Guarda caça a gente como bicho.",
+   "seed": 808
   },
   {
    "id": "y3",
@@ -105,7 +109,8 @@
    "id": "k2",
    "who": "kaito",
    "at": 26.6,
-   "text": "Te torna humana."
+   "text": "Te torna humana.",
+   "seed": 202
   },
   {
    "id": "kg1",
@@ -117,13 +122,15 @@
    "id": "c1",
    "who": "menina",
    "at": 31.4,
-   "text": "Yume, eles voltaram?"
+   "text": "Yume, eles voltaram?",
+   "seed": 202
   },
   {
    "id": "y5",
    "who": "yume",
    "at": 33.4,
-   "text": "Ninguém vai te levar. Prometo."
+   "text": "Ninguém vai te levar. Prometo.",
+   "seed": 303
   },
   {
    "id": "gd1",
@@ -159,7 +166,8 @@
    "id": "y8",
    "who": "yume",
    "at": 61.0,
-   "text": "Por que você protegeu ela?"
+   "text": "Por que você protegeu ela?",
+   "seed": 303
   },
   {
    "id": "k3",
@@ -171,7 +179,8 @@
    "id": "y9",
    "who": "yume",
    "at": 67.0,
-   "text": "Obrigada, Kaito."
+   "text": "Obrigada, Kaito.",
+   "seed": 707
   },
   {
    "id": "n4",
@@ -183,7 +192,8 @@
    "id": "y10",
    "who": "yume",
    "at": 75.2,
-   "text": "Seu irmão. O tigre."
+   "text": "Seu irmão. O tigre.",
+   "seed": 202
   },
   {
    "id": "y11",
