@@ -63,5 +63,15 @@
   "texto": "Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela.",
   "whisper": "Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela.",
   "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Desde então, todo ano, a cidade apaga dez minutos. Quase ninguém lembra por quê.",
+  "whisper": "Desde então, todo ano, a cidade apaga dez minutos, quase ninguém lembra porque.",
+  "concordancia": 0.889
+ },
+ "L15": {
+  "texto": "As estrelas lembram.",
+  "whisper": "As estrelas lembram.",
+  "concordancia": 1.0
  }
 }

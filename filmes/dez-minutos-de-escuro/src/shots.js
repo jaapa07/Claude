@@ -74,7 +74,8 @@ export function s2(E) {
 // S3 39–54: a rua: padaria, igreja, prefeitura, posto — cada um que topa põe uma estrela de papel na janela
 export function s3(E) {
   const W = rua(), { S, K } = W, H = E.H;
-  return { S, update(t) { const u = eio(seg(t, 38.5, 54.5)), cx = lerp(-.21, .36, u);
+  const X = track([[38.5, [-.23]], [H.yes.padaria, [-.205]], [H.yes.igreja, [-.11]], [H.yes.prefeitura, [.05]], [H.yes.posto, [.2]], [H.postoTest[0], [.255]], [H.yes.casa2, [.36]], [54.5, [.4]]]);
+  return { S, update(t) { const cx = X(t)[0];
       aim(S.cam, [cx, STREET + .058, .27, cx + .01, STREET + .05, -.07], t);
       K.haze.userData.set(1); K.stars.userData.set(0); K.milky.userData.set(0); for (const b of W.back.B) b.L.userData.set(1);
       for (const [id, st] of Object.entries(W.stars)) { const k = clamp(spring(t - H.yes[id], 7, .45)); st.scale.setScalar(Math.max(.001, k)); st.rotation.z = (1 - k) * 1.5; st.material.emissiveIntensity = .9 * clamp(k); }
