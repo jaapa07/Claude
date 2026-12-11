@@ -118,5 +118,37 @@
   "sub": "Às vezes, a coisa mais corajosa é *falar alto*.",
   "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
   "speed": 1.0
+ },
+ {
+  "id": "B1",
+  "who": "tomo",
+  "text": "Vinte versões. Eu li todas. A décima quarta era a melhor.",
+  "sub": "*20 versões*. Eu li todas. A 14ª era *a melhor*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "B2",
+  "who": "tomo",
+  "text": "Eu achei lindo. Principalmente a parte da Aral.",
+  "sub": "Eu achei lindo. Principalmente a parte da *Aral*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "B3",
+  "who": "tomi",
+  "text": "Meu coração tava batendo mais alto que o sinal do recreio.",
+  "sub": "Meu coração tava batendo *mais alto* que o sinal do recreio.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "B4",
+  "who": "juninho",
+  "text": "Ééé! Eu sabia! Eu sempre soube!",
+  "sub": "Ééé! Eu sabia! Eu *sempre soube*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
  }
 ]

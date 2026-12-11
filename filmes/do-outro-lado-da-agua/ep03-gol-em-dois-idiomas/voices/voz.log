@@ -17,3 +17,6 @@ L13: 1.38s  1.00  «É gol, é gol, é gol!»
 L14: 2.03s  1.00  «Caramba, o japonês fala e fala alto!»
 L15: 4.43s  1.00  «Foi a coisa mais alta que eu já disse. Lá embaixo a Haru aplaudiu. Em silêncio, claro!»
 dur total 47.2 s · abaixo de 0.85: nenhuma
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1980.53it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3129.59it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 251/527 [00:00<00:00, 2505.14it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3079.34it/s]

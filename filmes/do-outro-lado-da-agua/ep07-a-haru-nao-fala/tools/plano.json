@@ -1,7 +1,7 @@
 {"num": 7, "title": "A Haru Não Fala", "next": "O Bilhete", "END": 82.5, "motto": "S7", "motto_t": 83.6,
  "seq": [["L1", 0.3, null, null], ["L2", 0.7, null, null],
-         ["L3", 1.4, "S2", "cut"], ["L4", 0.6, null, null], ["L5", 0.9, null, null],
-         ["L6", 2.2, "S3", "cut"], ["L7", 0.9, null, null], ["L8", 1.4, null, null],
-         ["L9", 2.0, "S4", "cut"], ["L10", 2.2, null, null],
-         ["L11", 2.0, "S5", "dissolve"], ["L12", 1.6, null, null], ["L13", 2.4, null, null],
-         ["L14", 2.0, "S6", "cut"]]}
+         ["L3", 1.4, "S2", "cut"], ["L4", 0.5, null, null], ["A1", 0.4, null, null], ["L5", 0.8, null, null], ["A2", 1.6, null, null],
+         ["L6", 2.0, "S3", "cut"], ["L7", 0.9, null, null], ["L8", 1.4, null, null], ["A3", 0.6, null, null],
+         ["L9", 1.8, "S4", "cut"], ["L10", 1.2, null, null], ["A4", 1.0, null, null],
+         ["L11", 1.8, "S5", "dissolve"], ["L12", 1.6, null, null], ["L13", 2.2, null, null], ["A5", 0.6, null, null],
+         ["L14", 1.6, "S6", "cut"]]}

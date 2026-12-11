@@ -110,5 +110,45 @@
   "sub": "Eu avisei. Ela fala *tudo*. Só que *sem som*.",
   "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
   "speed": 1.05
+ },
+ {
+  "id": "A1",
+  "who": "juninho",
+  "text": "Relaxa. Eu sou o cara mais engraçado da rua inteira.",
+  "sub": "Relaxa. Eu sou o cara *mais engraçado* da rua inteira.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "A2",
+  "who": "tomo",
+  "text": "Esse barulhinho aí é o Japão inteiro em silêncio.",
+  "sub": "Esse barulhinho aí é o *Japão inteiro* em silêncio.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.05
+ },
+ {
+  "id": "A3",
+  "who": "juninho",
+  "text": "Como assim? Ela nem abriu a boca!",
+  "sub": "Como assim? Ela *nem abriu a boca*!",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.0
+ },
+ {
+  "id": "A4",
+  "who": "tomi",
+  "text": "No nove, a bola do Juninho caiu. A lanterna da Haru nem balançou.",
+  "sub": "No 9, a bola do Juninho *caiu*. A lanterna da Haru *nem balançou*.",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
+ },
+ {
+  "id": "A5",
+  "who": "tomi",
+  "text": "Ele abriu a boca. Fechou. Abriu de novo. Nada.",
+  "sub": "Ele abriu a boca. Fechou. Abriu de novo. *Nada.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 1.0
  }
 ]

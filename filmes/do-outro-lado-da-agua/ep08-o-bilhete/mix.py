@@ -169,6 +169,8 @@ add(fx, whoosh(.4), H['L9'] - .5, db(-30), -.4); add(fx, pop(), H['L9'], db(-31)
 add(fx, laugh(2.4, 520), laughT, db(-28), .25)
 add(fx, pop(), H['L12'] + .8, db(-31), -.1); add(fx, boing(500, 220, .6), H['L12_e'] - .9, db(-32), -.1)   # melting
 add(fx, pop(), H['L13'] + .1, db(-30), .2); add(fx, shimmer(1.6, 1500), H['L13'] + .2, db(-31), .2)
+add(fx, whoosh(.4), H['B4'] - .5, db(-30), -.4); add(fx, boing(200, 700), H['B4'] - .1, db(-29), -.4); add(fx, crowd(1.4), H['B4'] + .2, db(-37), 0)
+for k in range(5): add(fx, pop(), H['B1'] + .2 + k * .35, db(-35), -.1)
 add(fx, blub(.7), H['L14'] + .5, db(-33), 0); add(fx, ding(), H['L15_e'] - .3, db(-32), 0)
 fx *= env_lin([(0, 1), (DUR - .6, 1), (DUR, 0), (DUR + 1, 0)])[:, None]
 master(music, voices())

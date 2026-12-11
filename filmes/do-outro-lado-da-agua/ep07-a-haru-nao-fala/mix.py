@@ -129,7 +129,7 @@ joke, clp = H['L5_e'], H['L11_e'] - .25; lit = H['L12'] + .5
 run_up(.1, inst='glockenspiel'); pl(.55, 'koto', 'D5', .5, .1, .8)
 japao(SH['S1'], SH['S2'], g=.75)
 brasil(SH['S2'], joke - .1)
-sad_trombone(joke + .7)
+sad_trombone(H['A2_e'] + .25)
 tiptoe(SH['S3'] + .3, H['L7'] - .2, g=.8)
 brasil(H['L7'] + .2, H['L8'] + .2, glock=False, g=.8)
 for i, t in enumerate(np.arange(H['L8'] + .3, SH['S4'] - .2, .5)): pl(t, 'koto', PENT[[5, 6, 7, 6, 5, 4][i % 6]], .45, .2, .7)
@@ -143,23 +143,26 @@ for i, t in enumerate(np.arange(H['L13'] + 1.2, SH['S7'] - .2, .75)): pl(t, 'kot
 run_up(SH['S7'] + .2); pl(SH['S7'] + 1.2, 'koto', 'D5', .5, 0, .8); n(SH['S7'] + 1.2, 'glockenspiel', 'C6', 1.2, .3, .2)
 for p, v in [('F2', .17), ('C3', .15), ('A3', .13)]: n(SH['S7'] + .4, 'cellos' if p != 'A3' else 'violas', p, DUR - SH['S7'] - .4, v, 0, attack=1.5, release=1)
 music = finish_music()
-music *= env_lin([(0, 1), (joke + .1, 1), (joke + .3, 0), (joke + .65, 0), (joke + .7, 1), (clp - .5, 1), (clp - .2, 0), (lit - .1, 0), (lit, 1), (DUR + 1, 1)])[:, None]
+music *= env_lin([(0, 1), (joke + .1, 1), (joke + .3, 0), (H['A2_e'] + .2, 0), (H['A2_e'] + .25, 1), (clp - .5, 1), (clp - .2, 0), (lit - .1, 0), (lit, 1), (DUR + 1, 1)])[:, None]
 
 add(fx, street() * env_lin([(0, .5), (SH['S5'], .5), (SH['S5'] + 2, .15), (DUR + 1, .15)]) * db(-42), 0, 1, -.1)
 add(fx, water() * db(-36), 0, 1, -.2)
-add(fx, crickets(DUR + 1)[:N] * env_lin([(0, .1), (joke, .1), (joke + .2, 1), (joke + 2.6, 1), (joke + 3.2, .1), (clp, .1), (clp + .3, 1), (lit, 1), (lit + .5, .3), (H['L13'] + .2, .3), (H['L13'] + .5, 1), (H['L13_e'] + 1, 1), (H['L13_e'] + 2, .3), (DUR + 1, .3)]) * db(-36), 0, 1, .3)
+add(fx, crickets(DUR + 1)[:N] * env_lin([(0, .1), (joke, .1), (joke + .2, 1), (H['A2_e'] + .3, 1), (H['A2_e'] + .9, .1), (clp, .1), (clp + .3, 1), (lit, 1), (lit + .5, .3), (H['L13'] + .2, .3), (H['L13'] + .5, 1), (H['L13_e'] + 1, 1), (H['L13_e'] + 2, .3), (DUR + 1, .3)]) * db(-36), 0, 1, .3)
 add(fx, pop(), .45, db(-30), -.1); add(fx, ding(), H['L2'] + .2, db(-31), .1)                     # Haru waves
 for k in range(5): add(fx, step(.7), SH['S2'] + .1 + k * .28, db(-34), .4 - k * .1)
 add(fx, pop(), joke + .5, db(-31), .1)                                                       # the "..." pops up
 add(fx, boing(260, 420, .3), H['L6'] + .8, db(-30), .1)                                       # the eyebrow
 add(fx, whoosh(.4), H['L7'] + .3, db(-31), -.2); add(fx, boing(150, 650), H['L7'] + .5, db(-28), -.2)
-add(fx, whoosh(.5), H['L8'] + .2, db(-30), .1); add(fx, boing(120, 900, .6), H['L8'] + .35, db(-27), .1); add(fx, crowd(1.6), H['L8'] + .6, db(-37), 0)
+add(fx, whoosh(.5), H['L8'] + .2, db(-30), .1); add(fx, boing(120, 900, .6), H['L8'] + .35, db(-27), .1); add(fx, crowd(1.6), H['L8'] + .6, db(-37), 0); add(fx, boing(500, 200, .5), H['A3'] - .1, db(-31), -.2)
 add(fx, pop(), H['L8'] + .5, db(-31), .1)
-for k in range(9): add(fx, kick(), H['L9'] + .3 + k * .62 + .02, db(-27), -.15)                # keepy-uppies
+NB = max(4, int((H['A4'] - H['L9'] - .3) // .62))
+for k in range(NB): add(fx, kick(), H['L9'] + .3 + k * .62 + .02, db(-27), -.15)
+add(fx, thump(.5, 90), H['L9'] + .3 + NB * .62 + .35, db(-30), -.15); add(fx, boing(400, 150, .5), H['L9'] + .3 + NB * .62 + .4, db(-31), -.15)                # keepy-uppies
 add(fx, shimmer(1.4, 1500), H['L10'] - .2, db(-32), .1)                                       # lantern on her head
 add(fx, clap(1.), clp, db(-18), .05); add(fx, splash(.3), clp + .25, db(-36), 0)
 add(fx, shimmer(2.4, 1300), lit, db(-27), 0); add(fx, ding(), lit + .05, db(-28), -.2); add(fx, ding(), lit + .25, db(-31), .25)
-add(fx, pop(), H['L13'] + .35, db(-31), -.2)                                                 # Juninho's "..."
+add(fx, pop(), H['L13'] + .35, db(-31), -.2)
+for k in range(3): add(fx, pop(), H['A5'] + .3 + k * .9, db(-33), -.2)                                                 # Juninho's "..."
 add(fx, ding(), H['L14_e'] - .2, db(-32), .1)
 fx *= env_lin([(0, 1), (DUR - .6, 1), (DUR, 0), (DUR + 1, 0)])[:, None]
 master(music, voices())

@@ -33,5 +33,40 @@
   "texto": "Porque ele atravessou uma poça, Tomo.",
   "whisper": "Porque ele atravessou uma poça, Tomo!",
   "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Pastel de poça. Interessante. Em troca, toma o melhor lámen da cidade!",
+  "whisper": "Pastel de poça. Interessante. Em troca, toma o melhor lame da cidade.",
+  "concordancia": 0.917
+ },
+ "L9": {
+  "texto": "O lámen subiu pela poça. O macarrão chegou primeiro. A tigela chegou depois.",
+  "whisper": "O Lámen subiu pela poça, o macarrão chegou primeiro, a tigela chegou depois.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!",
+  "whisper": "Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "O Juninho comeu de garfo e colher ao mesmo tempo. O caldo foi parar na rua inteira.",
+  "whisper": "O Juninho comeu de garfo e colheu ao mesmo tempo. O caldo foi parar na rua inteira.",
+  "concordancia": 0.941
+ },
+ "L12": {
+  "texto": "Gente! A Haru provou o pastel molhado e pediu mais um! Sem falar nada!",
+  "whisper": "Gente, a Haru provou o pastel molhado e pediu mais um, sem falar nada!",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Empate técnico! Pastel um, lámen um!",
+  "whisper": "É empate técnico, passe até um, lama em um!",
+  "concordancia": 0.533
+ },
+ "L14": {
+  "texto": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo.",
+  "whisper": "No fim, os dois lados lamberam os dedos ao mesmo tempo, igual um reflexo.",
+  "concordancia": 0.966
  }
 }

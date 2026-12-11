@@ -49,12 +49,13 @@ export function s1(E) {
   const A = world(E), { S } = A, H = E.H;
   const pile = crumples(S, -.02, -.026, 9); pile.scale.set(1.3, 1.3, 1);
   const fly = crumples(S, 0, -.025, 1);
-  const P = track([[1.3, [0, .004, .28, 0, .004, -.04]], [H.L2_e + .5, [-.006, .016, .2, -.006, .016, -.04]]]);
+  const P = track([[1.3, [0, .004, .28, 0, .004, -.04]], [H.L2_e + .5, [-.006, .016, .2, -.006, .016, -.04]], [H.B1_e + .5, [-.006, -.01, .22, -.006, -.01, -.04]]]);
   return { S, update(t) {
       aim(S.cam, P(t), t);
       const w = Math.sin(t * 14) * .12, u = ((t - H.L2) % .9) / .9, thr = t > H.L2 && t < H.L2_e + 1;
       tomi(A, t, -.018, { lean: -.25, armF: thr && u < .25 ? 2.4 : 1.1 + w, armB: .3 });
-      tomo(A, t, -.018, { armF: 1.1 - w, armB: .3, lean: -.2 });
+      const b1 = env(t, H.B1, H.B1_e, .2, .3);
+      tomo(A, t, -.018, { armF: lerp(1.1 - w, 2.4 + .3 * Math.sin(t * 8), b1), armB: .3, lean: lerp(-.2, .05, b1) });
       put(A.nt, .0, .036, .8, -.2 + w * .1); put(A.nb, .0, -.036, .8, .2 - w * .1);
       if (thr) { fly.visible = true; fly.position.set(-.04 + .06 * u, .045 + .05 * u * (1 - u) * 4 - .045 * u * u, -.025); fly.rotation.z = t * 9; } else fly.visible = false;
       pile.scale.y = 1.3 * (t < H.L2 ? .5 : lerp(.5, 1, seg(t, H.L2, H.L2_e)));
@@ -84,7 +85,7 @@ export function s2(E) {
 export function s3(E) {
   const A = world(E, { gT: '!', gO: '' }), { S } = A, H = E.H;
   const t0 = H.L5 - .5, pb = H.L5_e + .3;
-  const P = track([[t0, [0, 0, .095, 0, 0, -.04]], [pb, [0, -.003, .088, 0, -.003, -.04]], [pb + 1.2, [-.004, -.004, .25, -.004, -.004, -.04]], [H.L6_e + 1, [-.004, -.004, .26, -.004, -.004, -.04]]]);
+  const P = track([[t0, [0, 0, .095, 0, 0, -.04]], [pb, [0, -.003, .088, 0, -.003, -.04]], [pb + 1.2, [-.004, -.004, .25, -.004, -.004, -.04]], [H.B2_e + 1, [-.004, -.01, .24, -.004, -.01, -.04]]]);
   return { S, update(t) {
       aim(S.cam, P(t), t);
       const b = ss(seg(t, pb, pb + 1.2)), wob = Math.sin(t * 3) * .03;
@@ -101,7 +102,7 @@ export function s3(E) {
 export function s4(E) {
   const A = world(E, { gJ: '!', gL: '?', gO: '' }), { S } = A, H = E.H;
   const t0 = H.L7 - .5, lw = H.L8 + 1.2;
-  const P = track([[t0, [-.006, -.024, .2, -.006, -.024, -.04]], [H.L7_e, [-.006, -.022, .21, -.006, -.022, -.04]], [H.L8 + .5, [.004, -.004, .29, .004, -.004, -.04]], [H.L9_e + 1, [.0, -.002, .3, .0, -.002, -.04]]]);
+  const P = track([[t0, [-.006, -.024, .2, -.006, -.024, -.04]], [H.L7_e, [-.006, -.022, .21, -.006, -.022, -.04]], [H.L8 + .5, [.004, -.004, .29, .004, -.004, -.04]], [H.B3, [.0, -.002, .3, .0, -.002, -.04]], [H.B3_e + .8, [-.008, .02, .2, -.008, .02, -.04]]]);
   return { S, update(t) {
       aim(S.cam, P(t), t);
       const bow = env(t, H.L7 + 1.5, H.L8 + .6, .6, .6);
@@ -115,7 +116,7 @@ export function s4(E) {
       const jk = ss(seg(t, H.L9 - .5, H.L9));
       jun(A, t, lerp(-.08, -.045, jk), { armF: 2.4 + .4 * Math.sin(t * 11) * jk, armB: -2.2 - .4 * Math.sin(t * 11) * jk, lean: -.1 * jk });
       tomi(A, t, -.012, { lean: -.05 + .04 * Math.sin(t * 20) * soak, armF: .1, armB: .1 });   // trembling
-      A.iJ.userData.set(-.06, .07, env(t, H.L9, H.L9_e + .5, .2, .3)); A.iT.userData.set(-.03, .07, env(t, lw + .4, H.L9, .2, .3)); off(A.iO, A.iL);
+      A.iJ.userData.set(-.06, .07, env(t, H.L9, H.L9_e + .5, .2, .3)); A.iT.userData.set(-.03, .07, Math.max(env(t, lw + .4, H.L9, .2, .3), env(t, H.B3, H.B3_e + .5, .15, .3) * (.85 + .15 * Math.sin(t * 14)))); off(A.iO, A.iL);
       haruOff(A);
     }, post() { return POST(F(S, -.03), 4); }, grade() { return GR; },
     ov(t) { return { tags: [{ name: 'Lara', desc: 'da turma do Tomi', p: [.03, .062, -.036], k: env(t, lw + 2.4, H.L9 - .2, .3, .3) }] }; } };
@@ -124,7 +125,7 @@ export function s4(E) {
 export function s5(E) {
   const A = world(E, { gT: 'heart', gL: 'heart', gO: '!' }), { S } = A, H = E.H;
   const t0 = H.L10 - .5;
-  const P = track([[t0, [-.01, .026, .2, -.01, .026, -.04]], [H.L11 - .3, [.0, .028, .17, .0, .028, -.04]], [H.L11_e + .6, [.006, .03, .15, .006, .03, -.04]], [H.L12 + .6, [.008, .018, .2, .008, .018, -.04]], [H.L13, [.01, .03, .15, .01, .03, -.04]], [H.L13_e + 1.5, [.006, .02, .2, .006, .02, -.04]]]);
+  const P = track([[t0, [-.01, .026, .2, -.01, .026, -.04]], [H.L11 - .3, [.0, .028, .17, .0, .028, -.04]], [H.L11_e + .6, [.006, .03, .15, .006, .03, -.04]], [H.L12 + .6, [.008, .018, .2, .008, .018, -.04]], [H.L13, [.01, .03, .15, .01, .03, -.04]], [H.L13_e + .3, [.006, .022, .2, .006, .022, -.04]], [H.B4_e + 1, [.0, .02, .23, .0, .02, -.04]]]);
   return { S, update(t) {
       aim(S.cam, P(t), t);
       const st = ss(seg(t, H.L10 + 1.5, H.L10 + 3)), sp = env(t, H.L11, H.L11_e, .3, .5);
@@ -134,7 +135,9 @@ export function s5(E) {
       tomo(A, t, -.006 * st, { armF: 2.6 * sp + .3 * Math.sin(t * 6), armB: -.2 });
       A.iT.userData.set(-.024, .07, ss(seg(t, H.L12 + .8, H.L12 + 1.1))); A.iL.userData.set(.04, .07, ss(seg(t, H.L13 + .1, H.L13 + .4)));
       A.iO.userData.set(.02, -.045, env(t, H.L13 + .4, 1e3, .2)); off(A.iJ);
-      put(A.nt, 0, -1, 0); put(A.nb, 0, -1, 0); jun(A, t, -.3); haruOff(A);
+      const jp = ss(seg(t, H.B4 - .5, H.B4 - .1));
+      jun(A, t, lerp(-.09, -.036, jp), { armF: 2.6 + .3 * Math.sin(t * 10), armB: -2.5 - .3 * Math.sin(t * 10), lean: -.1 });
+      put(A.nt, 0, -1, 0); put(A.nb, 0, -1, 0); haruOff(A);
     }, post() { return POST(F(S, -.03), 4); }, grade() { return GR; }, ov() { return {}; } };
 }
 // S6 — Tomo: "No paper, no bow, and it worked?" — then Tomi, smiling
