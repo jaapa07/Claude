@@ -28,5 +28,10 @@
   "texto": "Falo, canto e danço. Você é que é tímido. Prazer, eu sou o Tomo.",
   "whisper": "FALO CANTO E DANÇO, VOCÊ QUE É TÍMIDO, PRAZER, EU SOU TOMO",
   "concordancia": 0.923
+ },
+ "L7": {
+  "texto": "Ô japonês! Tá conversando com poça agora?",
+  "whisper": "Ô, japonês, tá conversando com poço agora?",
+  "concordancia": 0.857
  }
 }
