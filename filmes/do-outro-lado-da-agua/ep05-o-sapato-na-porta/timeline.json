@@ -8,108 +8,108 @@
  "L": {
   "L1": {
    "at": 1.6,
-   "dur": 4.85,
-   "end": 6.45,
+   "dur": 3.329,
+   "end": 4.929,
    "who": "tomi"
   },
   "L2": {
-   "at": 6.9,
-   "dur": 6.02,
-   "end": 12.92,
+   "at": 6.0,
+   "dur": 3.95,
+   "end": 9.95,
    "who": "tomi"
   },
   "L3": {
-   "at": 13.42,
-   "dur": 4.16,
-   "end": 17.58,
+   "at": 13.0,
+   "dur": 2.959,
+   "end": 15.959,
    "who": "tomo"
   },
   "L4": {
-   "at": 18.08,
-   "dur": 4.51,
-   "end": 22.59,
+   "at": 17.0,
+   "dur": 3.176,
+   "end": 20.176,
    "who": "tomi"
   },
   "L5": {
-   "at": 23.14,
-   "dur": 1.61,
-   "end": 24.75,
+   "at": 21.5,
+   "dur": 1.68,
+   "end": 23.18,
    "who": "tomi"
   },
   "L6": {
-   "at": 25.35,
-   "dur": 5.4,
-   "end": 30.75,
+   "at": 25.4,
+   "dur": 3.661,
+   "end": 29.061,
    "who": "tomi"
   },
   "L7": {
-   "at": 31.35,
-   "dur": 5.06,
-   "end": 36.41,
+   "at": 30.0,
+   "dur": 4.021,
+   "end": 34.021,
    "who": "cida"
   },
   "L8": {
-   "at": 37.11,
-   "dur": 3.47,
-   "end": 40.58,
+   "at": 35.5,
+   "dur": 2.274,
+   "end": 37.774,
    "who": "tomi"
   },
   "L9": {
-   "at": 41.08,
-   "dur": 3.27,
-   "end": 44.35,
+   "at": 41.5,
+   "dur": 2.3,
+   "end": 43.8,
    "who": "juninho"
   },
   "L10": {
-   "at": 44.95,
-   "dur": 3.82,
-   "end": 48.77,
+   "at": 46.0,
+   "dur": 2.42,
+   "end": 48.42,
    "who": "tomi"
   },
   "L11": {
-   "at": 49.37,
-   "dur": 3.4,
-   "end": 52.77,
+   "at": 50.5,
+   "dur": 2.548,
+   "end": 53.048,
    "who": "cida"
   },
   "L12": {
-   "at": 53.37,
-   "dur": 5.4,
-   "end": 58.77,
+   "at": 55.0,
+   "dur": 3.609,
+   "end": 58.609,
    "who": "tomi"
   },
   "L13": {
    "at": 63.0,
-   "dur": 2.64,
-   "end": 65.64,
+   "dur": 1.732,
+   "end": 64.732,
    "who": "tomo"
   },
   "L14": {
-   "at": 66.54,
-   "dur": 4.51,
-   "end": 71.05,
+   "at": 66.5,
+   "dur": 2.992,
+   "end": 69.492,
    "who": "tomi"
   }
  },
  "HIT": {
   "scratch": 2.6,
   "shoe": 2.3,
-  "tomoNod": 7.9,
+  "tomoNod": 7.0,
   "L1": 1.6,
-  "L2": 6.9,
-  "L3": 13.42,
-  "L4": 18.08,
-  "L5": 23.14,
-  "L6": 25.35,
-  "L7": 31.35,
-  "L8": 37.11,
-  "L9": 41.08,
-  "L10": 44.95,
-  "L11": 49.37,
-  "L12": 53.37,
+  "L2": 6.0,
+  "L3": 13.0,
+  "L4": 17.0,
+  "L5": 21.5,
+  "L6": 25.4,
+  "L7": 30.0,
+  "L8": 35.5,
+  "L9": 41.5,
+  "L10": 46.0,
+  "L11": 50.5,
+  "L12": 55.0,
   "L13": 63.0,
-  "L14": 66.54,
-  "cidaShoe": 59.27
+  "L14": 66.5,
+  "cidaShoe": 59.11
  },
  "SHOTS": [
   [
@@ -124,17 +124,17 @@
   ],
   [
    "S2",
-   13.22,
+   12.0,
    "dissolve"
   ],
   [
    "S3",
-   25.35,
+   24.5,
    "dissolve"
   ],
   [
    "S4",
-   44.85,
+   45.0,
    "dissolve"
   ],
   [
@@ -152,95 +152,95 @@
   {
    "id": "L1",
    "t0": 1.48,
-   "t1": 6.8,
+   "t1": 5.379,
    "who": "tomi",
    "html": "Eu tirei o sapato na <em>padaria</em>. A padaria inteira ficou em <em>silêncio</em>.",
    "text": "Eu tirei o sapato na padaria. A padaria inteira ficou em silêncio."
   },
   {
    "id": "L2",
-   "t0": 6.78,
-   "t1": 13.32,
+   "t0": 5.88,
+   "t1": 10.4,
    "who": "tomi",
    "html": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar.",
    "text": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar."
   },
   {
    "id": "L3",
-   "t0": 13.3,
-   "t1": 17.98,
+   "t0": 12.88,
+   "t1": 16.409,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>E está <em>certíssimo</em>. Sapato fica na porta. Meia é <em>sagrada</em>.",
    "text": "E está certíssimo. Sapato fica na porta. Meia é sagrada."
   },
   {
    "id": "L4",
-   "t0": 17.96,
-   "t1": 23.04,
+   "t0": 16.88,
+   "t1": 20.626,
    "who": "tomi",
    "html": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos.",
    "text": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos."
   },
   {
    "id": "L5",
-   "t0": 23.02,
-   "t1": 25.2,
+   "t0": 21.38,
+   "t1": 23.63,
    "who": "tomi",
    "html": "<em>Péssimos</em> conselhos.",
    "text": "Péssimos conselhos."
   },
   {
    "id": "L6",
-   "t0": 25.23,
-   "t1": 31.2,
+   "t0": 25.28,
+   "t1": 29.511,
    "who": "tomi",
    "html": "Na escola, deixei o tênis na porta da sala. A Dona Cida quase <em>desmaiou</em>.",
    "text": "Na escola, deixei o tênis na porta da sala. A Dona Cida quase desmaiou."
   },
   {
    "id": "L7",
-   "t0": 31.23,
-   "t1": 36.86,
+   "t0": 29.88,
+   "t1": 34.471,
    "who": "cida",
    "html": "<span class=\"who\">Dona Cida</span>Menino! Cadê o seu sapato? Isso aqui é sala de aula, <em>não é praia</em>!",
    "text": "Menino! Cadê o seu sapato? Isso aqui é sala de aula, não é praia!"
   },
   {
    "id": "L8",
-   "t0": 36.99,
-   "t1": 40.98,
+   "t0": 35.38,
+   "t1": 38.224,
    "who": "tomi",
    "html": "Eu expliquei. Ela ficou pensando. <em>Muito</em> tempo.",
    "text": "Eu expliquei. Ela ficou pensando. Muito tempo."
   },
   {
    "id": "L9",
-   "t0": 40.96,
-   "t1": 44.8,
+   "t0": 41.38,
+   "t1": 44.25,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Ô, Dona Cida! Se ele pode, <em>eu também posso</em>!",
    "text": "Ô, Dona Cida! Se ele pode, eu também posso!"
   },
   {
    "id": "L10",
-   "t0": 44.83,
-   "t1": 49.22,
+   "t0": 45.88,
+   "t1": 48.87,
    "who": "tomi",
    "html": "E o Juninho tirou o tênis. Depois, a <em>turma inteira</em>.",
    "text": "E o Juninho tirou o tênis. Depois, a turma inteira."
   },
   {
    "id": "L11",
-   "t0": 49.25,
-   "t1": 53.22,
+   "t0": 50.38,
+   "t1": 53.498,
    "who": "cida",
    "html": "<span class=\"who\">Dona Cida</span>Tá bom! Mas só essa semana. E com <em>meia limpa</em>!",
    "text": "Tá bom! Mas só essa semana. E com meia limpa!"
   },
   {
    "id": "L12",
-   "t0": 53.25,
-   "t1": 59.22,
+   "t0": 54.88,
+   "t1": 59.059,
    "who": "tomi",
    "html": "Virou a <em>semana do pé livre</em>. No último dia, até a Dona Cida tirou o sapato.",
    "text": "Virou a semana do pé livre. No último dia, até a Dona Cida tirou o sapato."
@@ -248,15 +248,15 @@
   {
    "id": "L13",
    "t0": 62.88,
-   "t1": 66.09,
+   "t1": 65.182,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Eu que ensinei. Pode me <em>agradecer</em>.",
    "text": "Eu que ensinei. Pode me agradecer."
   },
   {
    "id": "L14",
-   "t0": 66.42,
-   "t1": 71.5,
+   "t0": 66.38,
+   "t1": 69.942,
    "who": "tomi",
    "html": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão <em>limpo</em>.",
    "text": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão limpo."

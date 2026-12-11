@@ -8,5 +8,65 @@
   "texto": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar.",
   "whisper": "No Japão a gente tira o sapato antes de entrar em casa, na escola, em todo lugar.",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "E está certíssimo. Sapato fica na porta. Meia é sagrada.",
+  "whisper": "E tá certíssimo, sapato fica na porta, meia é sagrada.",
+  "concordancia": 0.9
+ },
+ "L4": {
+  "texto": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos.",
+  "whisper": "Esse é o Tomo, meu reflexo. Ele mora no Japão e dá conselhos.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Péssimos conselhos.",
+  "whisper": "Péssimos conselhos!",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Na escola, eu deixei o tênis na porta da sala. A Dona Cida quase desmaiou.",
+  "whisper": "Na escola eu deixei o tênis na porta da sala. A dona Sida quase desmaiou.",
+  "concordancia": 0.933
+ },
+ "L7": {
+  "texto": "Menino! Cadê o seu sapato? Isso aqui é uma sala de aula, não é praia!",
+  "whisper": "Menino! Cadê o seu sapato? Isso aqui é uma sala de aula, não é praia!",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Eu expliquei. Ela ficou pensando. Muito tempo.",
+  "whisper": "Eu expliquei, ela ficou pensando muito tempo.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Ô, Dona Cida! Se ele pode, eu também posso!",
+  "whisper": "Ô dona Cida, se ele pode, eu também posso!",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "E o Juninho tirou o tênis. Depois, a turma inteira.",
+  "whisper": "E o Juninho tirou o tênis, depois a turma inteira.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Tá bom! Mas só essa semana. E com meia limpa!",
+  "whisper": "Tá bom, mas só essa semana. E com meia limpa!",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Virou a semana do pé livre. No último dia, até a Dona Cida tirou o sapato.",
+  "whisper": "Virou a semana do pé livre. No último dia até a dona Cida tirou o sapato.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Eu que ensinei. Pode me agradecer.",
+  "whisper": "Eu que ensinei. Pode me agradecer.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Ninguém agradeceu. Mas o chão da sala nunca esteve tão limpo.",
+  "whisper": "Ninguém agradeceu, mas o chão da sala nunca esteve tão limpo.",
+  "concordancia": 1.0
  }
 }
