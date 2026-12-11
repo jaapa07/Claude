@@ -16,7 +16,7 @@ function act(A, H, t) {
   if (t < H.walk[1]) { const u = seg(t, H.walk[0], H.walk[1]); tx = lerp(-.12, TX, eo(u)); o = { dir: 1, amp: u < 1 ? 1 : 0, ph: tx / .012 * Math.PI, armF: .1 }; }
   if (t > H.kick - .4 && t < H.kick + .6) { const k = seg(t, H.kick - .4, H.kick); o.legF = k < 1 ? -.5 * k : -.5 + 1.4 * ss(seg(t, H.kick, H.kick + .15)); }
   const lean = ss(seg(t, H.reach, H.reach + .8)) * (1 - ss(seg(t, H.junIn + .6, H.junIn + 1.1)));
-  o.lean = -.55 * lean; o.armF = (o.armF ?? .15) + .6 * lean;
+  o.lean = -.16 * lean; o.armF = (o.armF ?? .15) + .6 * lean;
   const im = t > H.imitate[0] && t < H.imitate[1];
   if (im) { const w = ss(seg(t, H.imitate[0], H.imitate[0] + .3)); o.armF = 2.7 * w + .35 * Math.sin(t * 7) * w; o.lean = 0; }
   if (t > H.junIn + .3 && !im && t < H.imitate[0]) o.dir = 1;
@@ -60,12 +60,12 @@ const mk = (E, cam, o = {}) => { const A = extras(mundo()), { S } = A, P = track
 // S0 cover
 export const s0 = E => mk(E, [[0, [-.01, .015, .34, -.01, .015, -.06]], [1.5, [-.01, .012, .33, -.01, .012, -.06]]], { aper: 3, ov: () => ({ title: 1 }) });
 // S1 Tomi walks into the new street
-export const s1 = E => mk(E, [[1.3, [-.05, .02, .24, -.05, .02, -.05]], [7, [-.03, .018, .2, -.03, .018, -.05]], [E.H.shout - 1, [-.0, .02, .22, .0, .02, -.05]]]);
+export const s1 = E => mk(E, [[1.3, [-.05, -.009, .22, -.05, -.009, -.05]], [7, [-.03, -.009, .2, -.03, -.009, -.05]], [E.H.shout - 1, [.0, -.009, .22, .0, -.009, -.05]]]);
 // S2 the shout and the kick: two-shot, ball lands in the water
-export const s2 = E => mk(E, [[E.T0, [.03, .018, .24, .03, .012, -.05]], [E.H.land + .5, [.01, .006, .22, .01, .0, -.05]]]);
+export const s2 = E => mk(E, [[E.T0, [.03, -.009, .25, .03, -.009, -.05]], [E.H.land + .5, [.01, -.009, .21, .01, -.009, -.05]]]);
 // S3 the reflection: close on the waterline
-export const s3 = E => mk(E, [[E.T0, [.0, .0, .17, .0, .0, -.04]], [E.H.lie[0], [-.008, -.004, .15, -.008, -.004, -.04]], [E.T1, [-.01, -.002, .16, -.01, -.002, -.04]]], { aper: 5 });
+export const s3 = E => mk(E, [[E.T0, [.0, -.009, .19, .0, -.009, -.04]], [E.H.lie[0], [-.008, -.009, .18, -.008, -.009, -.04]], [E.T1, [-.01, -.009, .19, -.01, -.009, -.04]]], { aper: 5 });
 // S4 Juninho catches him; the imitation
-export const s4 = E => mk(E, [[E.T0, [.02, .004, .21, .02, .004, -.05]], [E.T1, [.015, .002, .19, .015, .002, -.05]]]);
+export const s4 = E => mk(E, [[E.T0, [.02, -.009, .21, .02, -.009, -.05]], [E.T1, [.015, -.009, .2, .015, -.009, -.05]]]);
 // S5 wide: friends; de nada; motto
-export const s5 = E => mk(E, [[E.T0, [.015, .006, .22, .015, .006, -.05]], [86, [.0, .0, .34, .0, .0, -.06]]], { aper: 3, ov: t => ({ motto: ss(seg(t, 84, 84.6)) }) });
+export const s5 = E => mk(E, [[E.T0, [.015, -.009, .22, .015, -.009, -.05]], [86, [.0, -.009, .34, .0, -.009, -.06]]], { aper: 3, ov: t => ({ motto: ss(seg(t, 84, 84.6)) }) });

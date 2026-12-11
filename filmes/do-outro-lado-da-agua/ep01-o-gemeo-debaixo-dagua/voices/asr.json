@@ -53,5 +53,20 @@
   "texto": "Então eu fiz a única coisa possível: imitei o meu reflexo.",
   "whisper": "Então eu fiz a única coisa possível, imitei o meu reflexo.",
   "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Cara, você é o japonês mais estranho do bairro. Gostei! Amanhã tem pelada.",
+  "whisper": "Cara, você é o japonês mais estranho do bairro! Gostei! Amanhã tem pelada!",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Primeiro dia. Primeiro amigo. Regra número um: quebrada.",
+  "whisper": "Primeiro dia, primeiro amigo, regra número 1 quebrada.",
+  "concordancia": 0.875
+ },
+ "L14": {
+  "texto": "De nada!",
+  "whisper": "DE NADA!",
+  "concordancia": 1.0
  }
 }
