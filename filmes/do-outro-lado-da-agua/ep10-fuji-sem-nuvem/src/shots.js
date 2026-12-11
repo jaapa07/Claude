@@ -83,13 +83,15 @@ export function s3(E) {
     [36.2, [X.valdir, .005, .25, X.valdir, .005, -.05]], [37.2, [(X.cida + X.tomi) / 2, .0, .34, (X.cida + X.tomi) / 2, .0, -.06]], [46.2, [(X.cida + X.tomi) / 2, .0, .36, (X.cida + X.tomi) / 2, .0, -.06]]]);
   return { S, update(t) { aim(S.cam, P(t), t); A.rain.set(t, 0); A.drops.set(t, .3); A.lan.set(t, 1);
       const bow = env(t, 33.6, 35.2, .3, .4), hornTomo = env(t, 34.2, 35.6, .3, .4);
-      const pres = env(t, 39, 41.5, .2, .4), presT = env(t, 40.6, 43.5, .2, .4);
+      const pres = env(t, 38.2, 40.8, .2, .4), presT = env(t, 39.6, 42.2, .2, .4), dup = env(t, 41.6, 44.6, .2, .4);
       crowd(A, t, {
         mae: { armF: t > 26 && t < 30 ? 1.3 + .2 * Math.sin(t * 5) : .2, lean: t > 26 && t < 30 ? -.25 : 0 },
         valdir: { lean: -.9 * bow, armF: t > 31.6 && t < 33.4 ? 2.5 : .2 },
         tomo: { lean: -.9 * hornTomo + .05, armF: lerp(1, 2.9, presT), dir: -1 },
         cida: { armF: t > 37 ? 2 + .3 * Math.sin(t * 2) : .2 },
-        tomi: { armF: lerp(.2, 3, pres), lean: -.15 } }); },
+        tomi: { armF: lerp(.2, 3, pres), lean: -.15 },
+        jun: { armF: lerp(.4, 2.9, dup) + .2 * dup * Math.sin(t * 9), armB: lerp(0, 2.7, dup), lean: -.1 * dup } });
+      A.jun.g.position.y += .004 * dup * Math.abs(Math.sin(t * 7)); },
     post() { return POST(F(S, -.035), 4); }, grade() { return GR; }, ov() { return {}; } };
 }
 // S4 — Haru points at the sky; the clouds part; the camera turns over so Japan is upright: Fuji, whole

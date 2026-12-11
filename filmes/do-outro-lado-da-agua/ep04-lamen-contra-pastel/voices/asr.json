@@ -3,5 +3,35 @@
   "texto": "Pela primeira vez na história, um pastel atravessou o planeta por uma poça.",
   "whisper": "Pela primeira vez na história, um pastel atravessou o planeta por uma poça.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Tudo começou com uma pergunta do Tomo.",
+  "whisper": "Tudo começou com uma pergunta do Tomo.",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e eu tô com fome.",
+  "whisper": "Aí em cima vocês comem o que? Manda um pra cá que aqui é madrugada e eu tô com fome.",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Pastel de feira! O melhor do mundo! Manda logo dois!",
+  "whisper": "Pastel de feira, o melhor do mundo, manda logo dois!",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "O Juninho fez a gentileza de jogar o pastel na poça. Inteiro.",
+  "whisper": "O Juninho fez a gentileza de jogar o pastel na poça, inteiro!",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Chegou! Tá molhado. Muito molhado. Por que ele tá molhado?",
+  "whisper": "Chegou! Tá molhado! Muito molhado! Por que que ele tá molhado?",
+  "concordancia": 0.952
+ },
+ "L7": {
+  "texto": "Porque ele atravessou uma poça, Tomo.",
+  "whisper": "Porque ele atravessou uma poça, Tomo!",
+  "concordancia": 1.0
  }
 }
