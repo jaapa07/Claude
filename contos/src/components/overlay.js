@@ -15,6 +15,7 @@ function chunks(text) {                                         // agrupa em blo
 export class Overlay {
   constructor(root, spec) {
     this.spec = spec;
+    if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('clean')) root.style.display = 'none'; // quadros sem legenda (trailers)
     root.innerHTML = '<div class="cap"><div class="who"></div><div class="txt"></div></div><div class="final"><div class="f1"></div><div class="f2"></div></div><div class="brand"></div>';
     const $ = (s) => root.querySelector(s);
     this.el = { cap: $('.cap'), who: $('.who'), txt: $('.txt'), final: $('.final'), f1: $('.f1'), f2: $('.f2'), brand: $('.brand') };

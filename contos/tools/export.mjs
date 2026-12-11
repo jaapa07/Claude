@@ -2,6 +2,7 @@
 //   node tools/export.mjs --story dragao  → o conto completo (90 s) em out/dragao.mp4  (dragao | farol | gota)
 //   node tools/export.mjs --audio         → refaz só o áudio do MP4 já renderizado
 //   node tools/export.mjs --resume        → continua um render interrompido (aproveita os quadros já feitos)
+//   --clean: sem legendas/letreiros (para trailers)
 //   opções: --workers 4  --scale 1  --crf 20  --from <frame> --to <frame>  --keep (mantém os JPEG)  --gpu
 // Cada quadro é desenhado a partir de T = quadro/60, sem depender do anterior: vários navegadores renderizam
 // quadros diferentes em paralelo e o resultado é idêntico ao de um só.
@@ -19,14 +20,14 @@ if (spawnSync('ffmpeg', ['-version']).status !== 0) { console.error('ffmpeg não
 const FPS = 60, TOTAL = 90 * FPS;
 const from = Number(arg('from', 0)), to = Number(arg('to', TOTAL));
 const workers = arg('audio') ? 1 : Number(arg('workers', 4)), scale = Number(arg('scale', 1)), crf = String(arg('crf', 20));
-const OUT = path.join(ROOT, 'out'), name = from === 0 && to === TOTAL ? STORY : `${STORY}-${from}-${to}`, mp4 = path.join(OUT, name + '.mp4'), dir = path.join(OUT, 'frames', name);
+const OUT = path.join(ROOT, 'out'), name = (from === 0 && to === TOTAL ? STORY : `${STORY}-${from}-${to}`) + (arg('clean') ? '-clean' : ''), mp4 = path.join(OUT, name + '.mp4'), dir = path.join(OUT, 'frames', name);
 fs.mkdirSync(OUT, { recursive: true });
 const server = await startServer(5400 + Math.floor(Math.random() * 300)), browsers = [];
 async function openPage() {
   const browser = await chromium.launch({ args: arg('gpu') ? [] : GL }); browsers.push(browser);
   const page = await browser.newPage({ viewport: { width: Math.round(1080 * scale), height: Math.round(1920 * scale) }, deviceScaleFactor: 1 });
   page.on('pageerror', (e) => { console.error('[erro na página]', e.message); process.exit(1); });
-  await page.goto(`${server.url}?render=1&story=${STORY}&scale=${scale}`); await page.waitForFunction(() => window.__film?.ready, null, { timeout: 300000 });
+  await page.goto(`${server.url}?render=1&story=${STORY}&scale=${scale}${arg('clean') ? '&clean=1' : ''}`); await page.waitForFunction(() => window.__film?.ready, null, { timeout: 300000 });
   return page;
 }
 const pages = await Promise.all([...Array(workers)].map(openPage));
