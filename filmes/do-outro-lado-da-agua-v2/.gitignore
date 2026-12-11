@@ -3,3 +3,6 @@ episodes/*/out/
 *.part.mp4
 renders/*.tmp*
 *.log
+renders/*-fhd.mp4
+renders/*-uhd.mp4
+renders/*-preview.mp4
