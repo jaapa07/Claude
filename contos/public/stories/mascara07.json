@@ -153,7 +153,9 @@
    "id": "g4",
    "who": "goda",
    "at": 62.4,
-   "text": "Comovente."
+   "text": "Comovente.",
+   "num_step": 48,
+   "say": "Comovente!"
   },
   {
    "id": "g5",

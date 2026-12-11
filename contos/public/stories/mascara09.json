@@ -1,155 +1,155 @@
 {
- "id": "mascara09",
- "title": "Máscara em Branco · Ep. 9",
- "final": [
-  "CONTINUA...",
-  "EP. 10 · O ÚLTIMO ROSTO"
- ],
- "voices": {
-  "kaito": {
-   "label": "Kaito",
-   "instruct": "male, teenager, moderate pitch",
-   "seed": 505,
-   "speed": 1.02
+  "id": "mascara09",
+  "title": "Máscara em Branco · Ep. 9",
+  "final": [
+    "CONTINUA...",
+    "EP. 10 · O ÚLTIMO ROSTO"
+  ],
+  "voices": {
+    "kaito": {
+      "label": "Kaito",
+      "instruct": "male, teenager, moderate pitch",
+      "seed": 505,
+      "speed": 1.02
+    },
+    "kagetsu": {
+      "label": "Kagetsu",
+      "instruct": "male, elderly, very low pitch",
+      "seed": 61,
+      "speed": 0.92,
+      "fx": "echo"
+    },
+    "yume": {
+      "label": "Yume",
+      "instruct": "female, teenager, moderate pitch",
+      "seed": 111,
+      "speed": 1.0
+    },
+    "goda": {
+      "label": "Capitão Gōda",
+      "instruct": "male, middle-aged, very low pitch",
+      "seed": 81,
+      "speed": 0.9
+    },
+    "sora": {
+      "label": "Sora",
+      "instruct": "male, young adult, low pitch",
+      "seed": 71,
+      "speed": 0.98
+    }
   },
-  "kagetsu": {
-   "label": "Kagetsu",
-   "instruct": "male, elderly, very low pitch",
-   "seed": 61,
-   "speed": 0.92,
-   "fx": "echo"
-  },
-  "yume": {
-   "label": "Yume",
-   "instruct": "female, teenager, moderate pitch",
-   "seed": 111,
-   "speed": 1.0
-  },
-  "goda": {
-   "label": "Capitão Gōda",
-   "instruct": "male, middle-aged, very low pitch",
-   "seed": 81,
-   "speed": 0.9
-  },
-  "sora": {
-   "label": "Sora",
-   "instruct": "male, young adult, low pitch",
-   "seed": 71,
-   "speed": 0.98
-  }
- },
- "lines": [
-  {
-   "id": "s0",
-   "who": "sora",
-   "at": 0.3,
-   "text": "Tira a mão do meu irmão.",
-   "hook": true
-  },
-  {
-   "id": "k0",
-   "who": "kaito",
-   "at": 2.6,
-   "text": "Sora! Você voltou!",
-   "hook": true,
-   "seed": 101
-  },
-  {
-   "id": "g1",
-   "who": "goda",
-   "at": 6.4,
-   "text": "Tarde demais. O Festival já começou."
-  },
-  {
-   "id": "y1",
-   "who": "yume",
-   "at": 10.6,
-   "text": "Ele vai soltar todos na praça!"
-  },
-  {
-   "id": "s1",
-   "who": "sora",
-   "at": 13.6,
-   "text": "Vai, Kaito. Eu seguro aqui."
-  },
-  {
-   "id": "n1",
-   "who": "kaito",
-   "at": 18.4,
-   "text": "O Festival das Máscaras. A cidade inteira estava lá."
-  },
-  {
-   "id": "n2",
-   "who": "kaito",
-   "at": 23.6,
-   "text": "E então o céu se abriu.",
-   "seed": 404
-  },
-  {
-   "id": "g2",
-   "who": "goda",
-   "at": 30.4,
-   "text": "Povo de Neo-Kagami! Só eu posso proteger vocês!",
-   "seed": 101
-  },
-  {
-   "id": "k1",
-   "who": "kaito",
-   "at": 35.0,
-   "text": "Mentiroso! Foi você quem soltou eles!"
-  },
-  {
-   "id": "g3",
-   "who": "goda",
-   "at": 39.0,
-   "text": "Então vejam o que é força de verdade."
-  },
-  {
-   "id": "kg1",
-   "who": "kagetsu",
-   "at": 47.0,
-   "text": "Garoto. Confia em mim. Por inteiro."
-  },
-  {
-   "id": "k2",
-   "who": "kaito",
-   "at": 51.0,
-   "text": "Eu confio.",
-   "seed": 303
-  },
-  {
-   "id": "kg2",
-   "who": "kagetsu",
-   "at": 53.4,
-   "text": "Então seja os mil rostos comigo."
-  },
-  {
-   "id": "y2",
-   "who": "yume",
-   "at": 64.6,
-   "text": "Tirem as crianças daqui!",
-   "seed": 101
-  },
-  {
-   "id": "k3",
-   "who": "kaito",
-   "at": 70.4,
-   "text": "Gōda! Acabou!",
-   "say": "Gôda! Acabou!",
-   "seed": 909
-  },
-  {
-   "id": "g4",
-   "who": "goda",
-   "at": 79.4,
-   "text": "Mais um passo, e seu irmão vira pó."
-  },
-  {
-   "id": "k4",
-   "who": "kaito",
-   "at": 84.6,
-   "text": "Sora!",
-   "seed": 303
-  }
- ]
+  "lines": [
+    {
+      "id": "s0",
+      "who": "sora",
+      "at": 0.3,
+      "text": "Tira a mão do meu irmão.",
+      "hook": true
+    },
+    {
+      "id": "k0",
+      "who": "kaito",
+      "at": 2.6,
+      "text": "Sora! Você voltou!",
+      "hook": true,
+      "seed": 101
+    },
+    {
+      "id": "g1",
+      "who": "goda",
+      "at": 6.4,
+      "text": "Tarde demais. O Festival já começou."
+    },
+    {
+      "id": "y1",
+      "who": "yume",
+      "at": 10.6,
+      "text": "Ele vai soltar todos na praça!"
+    },
+    {
+      "id": "s1",
+      "who": "sora",
+      "at": 13.6,
+      "text": "Vai, Kaito. Eu seguro aqui."
+    },
+    {
+      "id": "n1",
+      "who": "kaito",
+      "at": 18.4,
+      "text": "O Festival das Máscaras. A cidade inteira estava lá."
+    },
+    {
+      "id": "n2",
+      "who": "kaito",
+      "at": 23.6,
+      "text": "E então o céu se abriu.",
+      "seed": 404
+    },
+    {
+      "id": "g2",
+      "who": "goda",
+      "at": 30.4,
+      "text": "Povo de Neo-Kagami! Só eu posso proteger vocês!",
+      "seed": 101
+    },
+    {
+      "id": "k1",
+      "who": "kaito",
+      "at": 35.0,
+      "text": "Mentiroso! Foi você quem soltou eles!"
+    },
+    {
+      "id": "g3",
+      "who": "goda",
+      "at": 39.0,
+      "text": "Então vejam o que é força de verdade."
+    },
+    {
+      "id": "kg1",
+      "who": "kagetsu",
+      "at": 47.0,
+      "text": "Garoto. Confia em mim. Por inteiro."
+    },
+    {
+      "id": "k2",
+      "who": "kaito",
+      "at": 51.0,
+      "text": "Eu confio.",
+      "seed": 303
+    },
+    {
+      "id": "kg2",
+      "who": "kagetsu",
+      "at": 53.4,
+      "text": "Então seja os mil rostos comigo."
+    },
+    {
+      "id": "y2",
+      "who": "yume",
+      "at": 64.6,
+      "text": "Tirem as crianças daqui!",
+      "seed": 101
+    },
+    {
+      "id": "k3",
+      "who": "kaito",
+      "at": 70.4,
+      "text": "Gōda! Acabou!",
+      "say": "Gôda! Acabou!",
+      "num_step": 48
+    },
+    {
+      "id": "g4",
+      "who": "goda",
+      "at": 79.4,
+      "text": "Mais um passo, e seu irmão vira pó."
+    },
+    {
+      "id": "k4",
+      "who": "kaito",
+      "at": 84.6,
+      "text": "Sora!",
+      "seed": 303
+    }
+  ]
 }
