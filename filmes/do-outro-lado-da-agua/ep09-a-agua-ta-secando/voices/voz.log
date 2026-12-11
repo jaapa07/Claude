@@ -1,0 +1,4 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1861.46it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3394.28it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  41%|████      | 217/527 [00:00<00:00, 2162.26it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3060.77it/s]
+L1: 2.81s  1.00  «Quanto mais amigos eu faço aqui, mais o meu reflexo some.»
