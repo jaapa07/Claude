@@ -18,5 +18,55 @@
   "texto": "E ninguém vai acreditar. Eu sou um profissional.",
   "whisper": "E ninguém vai acreditar, eu sou um profissional.",
   "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "O Tomo resolveu se esconder. De propósito.",
+  "whisper": "O Tomo resolveu se esconder de propósito.",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Ô, reflexo! Aparece! Eu sei que você tá aí!",
+  "whisper": "Ô reflexo, aparece! Eu sei que cê tá aí!",
+  "concordancia": 0.889
+ },
+ "L7": {
+  "texto": "O Juninho passou o dia falando com poça, com balde, com pia, e até com a água do cachorro.",
+  "whisper": "O Juninho passou o dia falando com poça, com balde, com pia e até com a água do cachorro.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Nada? Nem um oi? Que reflexo mal-educado!",
+  "whisper": "Nada! Nem um oi! Que reflexo mal-educado!",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Juninho, meu filho, você tá conversando com o balde de novo?",
+  "whisper": "Juninho, meu filho, você tá conversando com o Baldi de novo?",
+  "concordancia": 0.909
+ },
+ "L10": {
+  "texto": "No fim da tarde, ele sentou do meu lado. Cansado. Quieto. Pela primeira vez.",
+  "whisper": "No fim da tarde ele sentou do meu lado, cansado, quieto, pela primeira vez.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Tá bom, tá bom. Oi, Juninho.",
+  "whisper": "Tá bom, tá bom, oi Juninho!",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Eu sabia! Você fala! Quanto que é dois mais dois no Japão?",
+  "whisper": "Eu sabia! Você fala, quanto que é dois mais dois no Japão?",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Os dois conversaram até escurecer. Eu não consegui falar uma palavra.",
+  "whisper": "Os dois conversaram até escurecer. Eu não consegui falar uma palavra.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Acho que foi o melhor dia da minha vida.",
+  "whisper": "Acho que foi o melhor dia da minha vida.",
+  "concordancia": 1.0
  }
 }

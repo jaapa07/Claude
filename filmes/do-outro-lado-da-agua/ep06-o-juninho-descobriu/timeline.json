@@ -8,104 +8,104 @@
  "L": {
   "L1": {
    "at": 1.6,
-   "dur": 4.44,
-   "end": 6.04,
+   "dur": 3.135,
+   "end": 4.735,
    "who": "tomi"
   },
   "L2": {
-   "at": 6.54,
-   "dur": 4.3,
-   "end": 10.84,
+   "at": 5.8,
+   "dur": 3.141,
+   "end": 8.941,
    "who": "juninho"
   },
   "L3": {
-   "at": 11.34,
-   "dur": 2.02,
-   "end": 13.36,
+   "at": 11.3,
+   "dur": 1.636,
+   "end": 12.936,
    "who": "tomi"
   },
   "L4": {
    "at": 15.0,
-   "dur": 3.61,
-   "end": 18.61,
+   "dur": 2.307,
+   "end": 17.307,
    "who": "tomo"
   },
   "L5": {
    "at": 19.5,
-   "dur": 3.2,
-   "end": 22.7,
+   "dur": 1.973,
+   "end": 21.473,
    "who": "tomi"
   },
   "L6": {
    "at": 26.3,
-   "dur": 3.27,
-   "end": 29.57,
+   "dur": 2.348,
+   "end": 28.648,
    "who": "juninho"
   },
   "L7": {
    "at": 30.5,
-   "dur": 6.51,
-   "end": 37.01,
+   "dur": 4.659,
+   "end": 35.159,
    "who": "tomi"
   },
   "L8": {
-   "at": 37.61,
-   "dur": 3.13,
-   "end": 40.74,
+   "at": 36.6,
+   "dur": 2.256,
+   "end": 38.856,
    "who": "juninho"
   },
   "L9": {
-   "at": 41.94,
-   "dur": 4.44,
-   "end": 46.38,
+   "at": 40.06,
+   "dur": 3.561,
+   "end": 43.621,
    "who": "mae"
   },
   "L10": {
    "at": 49.0,
-   "dur": 5.54,
-   "end": 54.54,
+   "dur": 3.71,
+   "end": 52.71,
    "who": "tomi"
   },
   "L11": {
-   "at": 57.14,
-   "dur": 2.23,
-   "end": 59.37,
+   "at": 55.31,
+   "dur": 1.485,
+   "end": 56.795,
    "who": "tomo"
   },
   "L12": {
-   "at": 60.17,
-   "dur": 4.3,
-   "end": 64.47,
+   "at": 57.59,
+   "dur": 3.142,
+   "end": 60.732,
    "who": "juninho"
   },
   "L13": {
    "at": 66.5,
-   "dur": 5.06,
-   "end": 71.56,
+   "dur": 3.539,
+   "end": 70.039,
    "who": "tomi"
   },
   "L14": {
-   "at": 72.46,
-   "dur": 3.06,
-   "end": 75.52,
+   "at": 72.0,
+   "dur": 2.152,
+   "end": 74.152,
    "who": "tomi"
   }
  },
  "HIT": {
   "L1": 1.6,
-  "L2": 6.54,
-  "L3": 11.34,
+  "L2": 5.8,
+  "L3": 11.3,
   "L4": 15.0,
   "L5": 19.5,
   "L6": 26.3,
   "L7": 30.5,
-  "L8": 37.61,
-  "L9": 41.94,
+  "L8": 36.6,
+  "L9": 40.06,
   "L10": 49.0,
-  "L11": 57.14,
-  "L12": 60.17,
+  "L11": 55.31,
+  "L12": 57.59,
   "L13": 66.5,
-  "L14": 72.46,
+  "L14": 72.0,
   "tank": 31.9,
   "bowl": 35.4
  },
@@ -127,7 +127,7 @@
   ],
   [
    "S3",
-   26.2,
+   25.5,
    "dissolve"
   ],
   [
@@ -137,7 +137,7 @@
   ],
   [
    "S5",
-   66.47,
+   64.0,
    "dissolve"
   ],
   [
@@ -150,23 +150,23 @@
   {
    "id": "L1",
    "t0": 1.48,
-   "t1": 6.44,
+   "t1": 5.185,
    "who": "tomi",
    "html": "O Juninho descobriu meu <em>segredo</em>. E contou pra <em>rua inteira</em>.",
    "text": "O Juninho descobriu meu segredo. E contou pra rua inteira."
   },
   {
    "id": "L2",
-   "t0": 6.42,
-   "t1": 11.24,
+   "t0": 5.68,
+   "t1": 9.391,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Gente! O reflexo do japonês <em>fala</em>! Eu vi! Ele me deu tchau!",
    "text": "Gente! O reflexo do japonês fala! Eu vi! Ele me deu tchau!"
   },
   {
    "id": "L3",
-   "t0": 11.22,
-   "t1": 13.81,
+   "t0": 11.18,
+   "t1": 13.386,
    "who": "tomi",
    "html": "Ninguém acreditou. <em>Claro.</em>",
    "text": "Ninguém acreditou. Claro."
@@ -174,7 +174,7 @@
   {
    "id": "L4",
    "t0": 14.88,
-   "t1": 19.06,
+   "t1": 17.757,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>E ninguém vai acreditar. Eu sou um <em>profissional</em>.",
    "text": "E ninguém vai acreditar. Eu sou um profissional."
@@ -182,7 +182,7 @@
   {
    "id": "L5",
    "t0": 19.38,
-   "t1": 23.15,
+   "t1": 21.923,
    "who": "tomi",
    "html": "O Tomo resolveu se esconder. <em>De propósito.</em>",
    "text": "O Tomo resolveu se esconder. De propósito."
@@ -190,7 +190,7 @@
   {
    "id": "L6",
    "t0": 26.18,
-   "t1": 30.02,
+   "t1": 29.098,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Ô, reflexo! <em>Aparece!</em> Eu sei que você tá aí!",
    "text": "Ô, reflexo! Aparece! Eu sei que você tá aí!"
@@ -198,23 +198,23 @@
   {
    "id": "L7",
    "t0": 30.38,
-   "t1": 37.46,
+   "t1": 35.609,
    "who": "tomi",
    "html": "O Juninho falou com poça, balde, pia… e até com a <em>água do cachorro</em>.",
    "text": "O Juninho falou com poça, balde, pia… e até com a água do cachorro."
   },
   {
    "id": "L8",
-   "t0": 37.49,
-   "t1": 41.19,
+   "t0": 36.48,
+   "t1": 39.306,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Nada?! Nem um oi?! Que reflexo <em>mal-educado</em>!",
    "text": "Nada?! Nem um oi?! Que reflexo mal-educado!"
   },
   {
    "id": "L9",
-   "t0": 41.82,
-   "t1": 46.83,
+   "t0": 39.94,
+   "t1": 44.071,
    "who": "mae",
    "html": "<span class=\"who\">Mãe</span>Juninho, meu filho, você tá conversando com o <em>balde</em> de novo?",
    "text": "Juninho, meu filho, você tá conversando com o balde de novo?"
@@ -222,23 +222,23 @@
   {
    "id": "L10",
    "t0": 48.88,
-   "t1": 54.99,
+   "t1": 53.16,
    "who": "tomi",
    "html": "No fim da tarde, ele sentou do meu lado. Quieto. <em>Pela primeira vez.</em>",
    "text": "No fim da tarde, ele sentou do meu lado. Quieto. Pela primeira vez."
   },
   {
    "id": "L11",
-   "t0": 57.02,
-   "t1": 59.82,
+   "t0": 55.19,
+   "t1": 57.245,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Tá bom, tá bom. <em>Oi, Juninho.</em>",
    "text": "Tá bom, tá bom. Oi, Juninho."
   },
   {
    "id": "L12",
-   "t0": 60.05,
-   "t1": 64.92,
+   "t0": 57.47,
+   "t1": 61.182,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Eu sabia! Você fala! Quanto é <em>dois mais dois</em> no Japão?",
    "text": "Eu sabia! Você fala! Quanto é dois mais dois no Japão?"
@@ -246,15 +246,15 @@
   {
    "id": "L13",
    "t0": 66.38,
-   "t1": 72.01,
+   "t1": 70.489,
    "who": "tomi",
    "html": "Os dois conversaram até escurecer. Eu não consegui falar <em>uma palavra</em>.",
    "text": "Os dois conversaram até escurecer. Eu não consegui falar uma palavra."
   },
   {
    "id": "L14",
-   "t0": 72.34,
-   "t1": 75.97,
+   "t0": 71.88,
+   "t1": 74.602,
    "who": "tomi",
    "html": "Acho que foi o <em>melhor dia</em> da minha vida.",
    "text": "Acho que foi o melhor dia da minha vida."
