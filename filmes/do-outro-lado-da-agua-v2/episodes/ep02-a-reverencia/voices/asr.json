@@ -58,5 +58,30 @@
   "texto": "Lá embaixo, meu reflexo caiu na gargalhada.",
   "whisper": "Lá embaixo o meu reflexo caiu na gargalhada.",
   "concordancia": 0.933
+ },
+ "L13": {
+  "texto": "Você se curvou pro motorista! Pro motorista!",
+  "whisper": "Você se curvou pro motorista, pro motorista!",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Mas ele gostou!",
+  "whisper": "Mas ele gostou!",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Gostou mesmo. Olha ele se curvando pro próximo passageiro.",
+  "whisper": "Gostou mesmo. Olha ele se curvando pro próximo passageiro.",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Pela janela, na água que corria ao lado do ônibus, eu vi uma coisa impossível.",
+  "whisper": "Pela janela, na água que corria ao lado do ônibus, eu vi uma coisa impossível.",
+  "concordancia": 1.0
+ },
+ "L17": {
+  "texto": "O último trem. Ele só passa uma vez.",
+  "whisper": "Último trem, ele só passa uma vez!",
+  "concordancia": 0.933
  }
 }
