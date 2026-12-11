@@ -23,5 +23,55 @@
   "texto": "Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.",
   "whisper": "Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.",
   "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Ela não acende. Eu já tentei de tudo.",
+  "whisper": "Ela não acende! Eu já tentei de tudo!",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Por que a sua não acende?",
+  "whisper": "Por que a sua não acende?",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Porque ela é feita das coisas que você esqueceu.",
+  "whisper": "Porque ela é feita das coisas que você esqueceu.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Então eu contei uma lembrança esquecida. Bem baixinho, pra água.",
+  "whisper": "Então eu contei uma lembrança esquecida, bem baixinho, pra água.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "No meu primeiro dia aqui, eu chorei escondido na escola. E o Juninho bateu na porta e disse: vem jogar.",
+  "whisper": "No meu primeiro dia aqui, eu chorei escondido na escola e o Juninho bateu na porta e disse Vem jogar!",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Eu falei isso? Nossa, eu sou muito legal.",
+  "whisper": "Eu falei isso! Nossa, eu sou muito legal!",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "A lanterna dele finalmente acendeu.",
+  "whisper": "A lanterna dele finalmente acendeu.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Tomi... ela tá quentinha.",
+  "whisper": "Tomi, ela tá quentinha.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Mas aí, a água começou a girar.",
+  "whisper": "Mas aí a água começou a girar.",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Isso não é bom. Isso não é nada bom.",
+  "whisper": "Isso não é bom! Isso não é nada bom!",
+  "concordancia": 1.0
  }
 }
