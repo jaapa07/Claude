@@ -3,3 +3,16 @@
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 471/527 [00:00<00:00, 4707.42it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5092.50it/s]
 L1: 4.32s  1.00  «Às nove da noite a cidade inteira apagou as luzes, de propósito.»
 L2: 1.81s  1.00  «Quem pediu fui eu.»
+L3: 4.53s  1.00  «Três dias antes, no hospital da cidade, a Bia me fez uma pergunta.»
+L4: 2.82s  1.00  «Tia Marta, como é uma estrela de verdade?»
+L5: 4.72s  0.93  «9 anos e ela nunca tinha visto uma, as luzes da cidade não deixam.»
+L6: 4.03s  1.00  «Então eu liguei para a rádio, o seu dito leu o pedido no ar.»
+L7: 3.57s  1.00  «Sábado às nove apaguem tudo. Dez minutos pela Bia.»
+L8: 5.03s  1.00  «A padaria topou, o padre topou, o prefeito pensou muito e topou também.»
+L9: 2.97s  1.00  «Até o posto prometeu desligar o letreiro.»
+L10: 2.93s  1.00  «No sábado às nove em ponto a cidade apagou.»
+L11: 3.05s  1.00  «E o céu, que estava ali o tempo todo, apareceu.»
+L12: 3.83s  0.91  «A Bia não disse nada. Ficou 10 minutos de boca aberta.»
+L13: 5.17s  1.00  «Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela.»
+L14: 6.76s  0.85  «Desde então, todo ano, a cidade apaga 10 minutos, quase ninguém lembra porque as estrelas lembram.»
+dur total 55.5 s · abaixo de 0.85: ['L14']

@@ -92,9 +92,16 @@
  },
  {
   "id": "L14",
-  "text": "Desde então, todo ano, a cidade apaga dez minutos. Quase ninguém lembra por quê. As estrelas lembram.",
-  "sub": "Desde então, todo ano, a cidade apaga 10 minutos.|Quase ninguém lembra por quê. As estrelas lembram.",
+  "text": "Desde então, todo ano, a cidade apaga dez minutos. Quase ninguém lembra por quê.",
+  "sub": "Desde então, todo ano, a cidade apaga 10 minutos. Quase ninguém lembra por quê.",
   "voz": "clone:voices/ref.wav|Eu sou enfermeira há vinte anos. Já vi muita coisa nesta cidade, mas uma noite eu nunca vou esquecer.",
   "speed": 0.92
+ },
+ {
+  "id": "L15",
+  "text": "As estrelas lembram.",
+  "sub": "As estrelas lembram.",
+  "voz": "clone:voices/ref.wav|Eu sou enfermeira há vinte anos. Já vi muita coisa nesta cidade, mas uma noite eu nunca vou esquecer.",
+  "speed": 0.88
  }
 ]

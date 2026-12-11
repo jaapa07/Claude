@@ -8,5 +8,60 @@
   "texto": "Quem pediu fui eu.",
   "whisper": "Quem pediu fui eu.",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Três dias antes, no hospital da cidade, a Bia me fez uma pergunta.",
+  "whisper": "Três dias antes, no hospital da cidade, a Bia me fez uma pergunta.",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Tia Marta, como é uma estrela de verdade?",
+  "whisper": "Tia Marta, como é uma estrela de verdade?",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Nove anos, e ela nunca tinha visto uma. As luzes da cidade não deixam.",
+  "whisper": "9 anos e ela nunca tinha visto uma, as luzes da cidade não deixam.",
+  "concordancia": 0.929
+ },
+ "L6": {
+  "texto": "Então eu liguei para a rádio. O Seu Dito leu o pedido no ar.",
+  "whisper": "Então eu liguei para a rádio, o seu dito leu o pedido no ar.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Sábado, às nove, apaguem tudo. Dez minutos. Pela Bia.",
+  "whisper": "Sábado às nove apaguem tudo. Dez minutos pela Bia.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "A padaria topou. O padre topou. O prefeito pensou muito, e topou também.",
+  "whisper": "A padaria topou, o padre topou, o prefeito pensou muito e topou também.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Até o posto prometeu desligar o letreiro.",
+  "whisper": "Até o posto prometeu desligar o letreiro.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "No sábado, às nove em ponto, a cidade apagou.",
+  "whisper": "No sábado às nove em ponto a cidade apagou.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "E o céu, que estava ali o tempo todo, apareceu.",
+  "whisper": "E o céu, que estava ali o tempo todo, apareceu.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "A Bia não disse nada. Ficou dez minutos de boca aberta.",
+  "whisper": "A Bia não disse nada. Ficou 10 minutos de boca aberta.",
+  "concordancia": 0.909
+ },
+ "L13": {
+  "texto": "Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela.",
+  "whisper": "Quando as luzes voltaram, a cidade inteira piscou as lanternas para ela.",
+  "concordancia": 1.0
  }
 }
