@@ -1,3 +1,5 @@
 Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1730.43it/s]
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3218.30it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 225/527 [00:00<00:00, 2248.96it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2975.41it/s]
+L1: 3.33s  1.00  «Eu tirei o sapato na padaria. A padaria inteira ficou em silêncio.»
+L2: 3.95s  1.00  «No Japão a gente tira o sapato antes de entrar em casa, na escola, em todo lugar.»

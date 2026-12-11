@@ -1,0 +1,12 @@
+{
+ "L1": {
+  "texto": "Eu tirei o sapato na padaria. A padaria inteira ficou em silêncio.",
+  "whisper": "Eu tirei o sapato na padaria. A padaria inteira ficou em silêncio.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "No Japão, a gente tira o sapato antes de entrar. Em casa, na escola, em todo lugar.",
+  "whisper": "No Japão a gente tira o sapato antes de entrar em casa, na escola, em todo lugar.",
+  "concordancia": 1.0
+ }
+}
