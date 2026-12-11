@@ -8,5 +8,75 @@
   "texto": "Faz uma semana que não chove. O rio tá virando estrada.",
   "whisper": "Faz uma semana que não chove, o rio tá virando estrada",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Tomi... tá ficando apertado aqui.",
+  "whisper": "Tomy, tá ficando apertado aqui!",
+  "concordancia": 0.8
+ },
+ "L4": {
+  "texto": "Corri até a última superfície da cidade. O chafariz da praça.",
+  "whisper": "Corri até a última superfície da cidade, o chafariz da praça.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "A Haru já estava lá. Ela não fala muito. Mas trouxe um regador.",
+  "whisper": "A Haru já estava lá, ela não fala muito, mas trouxe um regador.",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Oi, Haru. Sabia que ela sempre me viu?",
+  "whisper": "Oi Haru, sabia que ela sempre me viu?",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Meu reflexo estava ficando transparente.",
+  "whisper": "Meu reflexo estava ficando transparente!",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Tomo, a sua mão... dá pra ver a lua através dela.",
+  "whisper": "Toma a sua mão, dá pra ver a lua através dela!",
+  "concordancia": 0.909
+ },
+ "L9": {
+  "texto": "Charmoso, né? Tô virando vidro.",
+  "whisper": "Charmoso, né? Tô virando vidro.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Peguei a lanterna da minha vó e guardei a última gota dentro dela.",
+  "whisper": "Peguei a lanterna da minha avó e guardei a última gota dentro dela.",
+  "concordancia": 0.923
+ },
+ "L11": {
+  "texto": "Boa ideia. Péssima hora. Mas boa ideia.",
+  "whisper": "Boa ideia! Péssima hora, mas boa ideia!",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "A luz da gota abriu uma pequena passagem.",
+  "whisper": "A luz da gota abriu uma pequena passagem.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Dá pra passar um. Só um.",
+  "whisper": "Dá pra passar um, só um!",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Então vem você.",
+  "whisper": "Então vem você!",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Se eu for, a passagem fecha. E você nunca mais me vê.",
+  "whisper": "Se eu for, a passagem fecha e você nunca mais me vê.",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Só havia tempo para uma escolha.",
+  "whisper": "Só havia tempo para uma escolha.",
+  "concordancia": 1.0
  }
 }
