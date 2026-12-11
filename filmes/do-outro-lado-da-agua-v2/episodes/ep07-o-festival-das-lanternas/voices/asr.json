@@ -3,5 +3,25 @@
   "texto": "Uma lanterna sabia o meu nome.",
   "whisper": "Uma lanterna sabia o meu nome.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Ô Tomi! A lanterna tá te chamando! Ela falou Tomi!",
+  "whisper": "Ô Tomi, a lanterna tá te chamando, ela falou Tomi!",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Segui a luz pela multidão. Do meu lado era festa junina. Do lado dele, festival de verão.",
+  "whisper": "Segui a luz pela multidão. Do meu lado era a Festa Junina. Do lado dele, Festival de Verão.",
+  "concordancia": 0.971
+ },
+ "L4": {
+  "texto": "Pipoca, pamonha e lanterna voadora. Melhor festa do ano!",
+  "whisper": "Lipoca, pamonha e lanterna voadora, melhor festa do ano!",
+  "concordancia": 0.889
+ },
+ "L5": {
+  "texto": "Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.",
+  "whisper": "Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.",
+  "concordancia": 1.0
  }
 }
