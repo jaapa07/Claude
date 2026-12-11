@@ -3,5 +3,70 @@
   "texto": "O trem só existia na água.",
   "whisper": "O trem só existia na água!",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Plataforma nove. Do lado de cá, ninguém se atrasa.",
+  "whisper": "Plataforma 9, do lado de cá ninguém se atrasa.",
+  "concordancia": 0.889
+ },
+ "L3": {
+  "texto": "Na estação, um por um, todos foram embora. Só ficamos nós dois. E o chefe da estação.",
+  "whisper": "Na estação um por um todos forem embora, só ficamos nós dois, e o chefe da estação?",
+  "concordancia": 0.941
+ },
+ "L4": {
+  "texto": "Última chamada! Passageiros com reflexo, por favor, embarquem.",
+  "whisper": "Última chamada, passageiros com reflexo por favor embarquem.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Eu preciso de passagem?",
+  "whisper": "Eu preciso de passagem?",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Relaxa. Eu comprei uma.",
+  "whisper": "Relaxa, eu comprei uma!",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Uma? Uma só?",
+  "whisper": "Uma! Uma só!",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "É do lado de cá. Vale pra nós dois. Mais ou menos.",
+  "whisper": "É do lado de cá, vale pra nós dois, mais ou menos.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "A porta se abriu do lado errado. Do lado da água.",
+  "whisper": "A porta se abriu do lado errado, do lado da água!",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Cuidado com o vão entre a plataforma e o seu reflexo.",
+  "whisper": "Cuidado com o vão entre a plataforma e o seu reflexo.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Tomi, sai daí! Tem um trem vindo... do chão?",
+  "whisper": "Comi, sai daí! Tem um trem vindo do chão!",
+  "concordancia": 0.889
+ },
+ "L12": {
+  "texto": "Peguei o bilhete. Estava molhado e trazia o meu nome.",
+  "whisper": "Peguei o bilhete, estava molhado e trazia o meu nome.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Tomi. Ida e volta. Destino...",
+  "whisper": "Tomy, ida e volta, destino...",
+  "concordancia": 0.8
+ },
+ "L14": {
+  "texto": "Lê logo! Lê!",
+  "whisper": "Lê logo! Lê!",
+  "concordancia": 1.0
  }
 }
