@@ -3,5 +3,40 @@
   "texto": "Ninguém falava. Os reflexos, sim.",
   "whisper": "Ninguém falava! Os reflexos sim!",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Aqui as pessoas ficam quietas e os reflexos fofocam. Escuta só.",
+  "whisper": "Aqui as pessoas ficam quietas e os reflexos fofocam, escuta só.",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Psiu. Mesa para um. E meio.",
+  "whisper": "Mesa para um e meio.",
+  "concordancia": 0.909
+ },
+ "L4": {
+  "texto": "Pedi um prato apontando o cardápio. Era a única coisa que eu sabia fazer sem falar.",
+  "whisper": "pedi um prato apontando o cardápio! Era a única coisa que eu sabia fazer sem falar!",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Dois! Ele quer dois! E sobremesa!",
+  "whisper": "Dois! Ele quer dois e sobremesa!",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Eu não disse isso!",
+  "whisper": "Eu não disse isso.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "O senhor não disse nada. Por isso eu ouvi.",
+  "whisper": "O senhor não disse nada, por isso eu ouvi.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "O garçom trouxe uma tigela. Vazia.",
+  "whisper": "O garçom trouxe uma tigela, vazia.",
+  "concordancia": 1.0
  }
 }
