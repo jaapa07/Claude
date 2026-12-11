@@ -53,5 +53,30 @@
   "texto": "Calma. No três. Eu faço isso todo dia, só que do outro lado.",
   "whisper": "Calma! No 3! Eu faço isso todo dia, só que do outro lado!",
   "concordancia": 0.923
+ },
+ "L12": {
+  "texto": "Um. Dois. Três!",
+  "whisper": "Um, dois, três!",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Nós estendemos as mãos ao mesmo tempo. E o mundo girou de volta.",
+  "whisper": "Nós estendemos as mãos ao mesmo tempo, e o mundo girou de volta.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Nunca mais troca de lugar comigo sem avisar.",
+  "whisper": "Nunca mais troca de lugar comigo sem avisar!",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Eu? Foi você que dormiu em cima da poça.",
+  "whisper": "Eu? Foi você que dormiu em cima da poça?",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Mas a poça estava menor. A água começou a secar.",
+  "whisper": "Mas a poça estava menor, a água começou a secar.",
+  "concordancia": 1.0
  }
 }
