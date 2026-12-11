@@ -3,7 +3,7 @@
 import { aim } from './stage.js';
 import { ss, seg, lerp, track, env, TAU } from './lib.js';
 import { mundo, ripple } from './mundo.js';
-import { overSky, rain, floaters, drops, person } from './cenas.js';
+import { overSky, rain, floaters, drops, fade, person } from './cenas.js';
 
 const POST = (focus, aper = 4, bloom = .4) => ({ focus, aper, maxCoc: 8, bloom: { strength: bloom, radius: .55, threshold: 1.05 } });
 const F = (S, z) => S.cam.position.z - z;
@@ -39,7 +39,7 @@ function crowd(A, t, o = {}) {
   A.tomo.pose(X.tomi, .002, { k: K, dir: -1, lean: .05, armF: 2.6 + .3 * Math.sin(t * 6), armB: -.1, ...o.tomo });
   A.haru.pose(.012, .002, { k: K, dir: -1, armF: 1.2 + .15 * Math.sin(t * 3), armB: .1, ...o.haru });
   A.jp1.pose(.05, .002, { k: K * 1.05, dir: -1, armF: .3, ...o.jp1 }); A.jp2.pose(-.07, .002, { k: K * 1.1, dir: 1, armF: .2, ...o.jp2 });
-  A.pavGlow.userData.set(.4 + .05 * Math.sin(t * 2));
+  A.pavGlow.userData.set(.4 + .05 * Math.sin(t * 2)); fade(A.tomo, .3);
 }
 const clouds = (A, u) => { A.cloudsA.position.x = -.33 * u; A.cloudsB.position.x = .35 * u; A.cloudsC.position.x = .03 - .4 * u; };
 
@@ -109,7 +109,7 @@ export function s5(E) {
   const A = world(), { S } = A;
   const P = track([[62.2, [X.tomi, .0, .2, X.tomi, .0, -.05]], [70, [X.tomi, .0, .17, X.tomi, .0, -.05]], [78.2, [X.tomi + .004, .0, .21, X.tomi + .004, .0, -.05]]]);
   const SYNC = 66.4;
-  return { S, update(t) { aim(S.cam, P(t), t); A.rain.set(t, 0); A.drops.set(t, .15); A.lan.set(t, 1); clouds(A, 1);
+  return { S, update(t) { aim(S.cam, P(t), t); A.rain.set(t, 0); A.drops.set(t, .15); A.lan.set(t, .25); clouds(A, 1);
       crowd(A, t);
       // the move both of them do: wave, then hand on heart, then a little hop
       const mv = u => ({ armF: u < 3 ? 2.7 + .35 * Math.sin(u * 6) : (u < 7 ? 1.9 : .3), armB: u > 3 && u < 7 ? 1.6 : 0, lean: u > 7.5 && u < 8.3 ? -.25 : -.05 });
