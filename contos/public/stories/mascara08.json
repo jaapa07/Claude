@@ -51,7 +51,8 @@
    "who": "kaito",
    "at": 1.7,
    "text": "Não! Eu não vou!",
-   "hook": true
+   "hook": true,
+   "seed": 404
   },
   {
    "id": "kg1",
