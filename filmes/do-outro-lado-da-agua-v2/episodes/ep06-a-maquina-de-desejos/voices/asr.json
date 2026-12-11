@@ -13,5 +13,65 @@
   "texto": "Vende lembrança? Tem de chocolate?",
   "whisper": "Tem de lembrança? Tem de chocolate?",
   "concordancia": 0.727
+ },
+ "L4": {
+  "texto": "Insira uma moeda. Ou um desejo. De preferência, uma moeda.",
+  "whisper": "Insira uma moeda, ou um desejo, de preferência uma moeda.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Coloquei a moeda na abertura.",
+  "whisper": "Coloquei a moeda na abertura.",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Deixa que eu escolho. Eu sou ótimo de escolher.",
+  "whisper": "Deixa que eu escolho! Eu sou ótimo de escolher!",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Você escolheu o botão que brilha mais.",
+  "whisper": "Você escolheu o botão que brilha mais.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Exatamente. Viu? Ótimo de escolher.",
+  "whisper": "Exatamente! Viu? Ótimo de escolher!",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "A máquina tremeu, apitou e devolveu uma pequena lanterna.",
+  "whisper": "A máquina tremeu, apitou e devolveu uma pequena lanterna.",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Lembrança número um. O primeiro verão.",
+  "whisper": "Lembrança número 1, o primeiro verão.",
+  "concordancia": 0.833
+ },
+ "L11": {
+  "texto": "Quando a lanterna acendeu, eu reconheci. Era a lanterna de papel da minha vó. Do festival em que eu me perdi, pequeno.",
+  "whisper": "Quando a lanterna acendeu eu reconheci, era a lanterna de papel da minha avó, do festival em que eu me perdi pequeno",
+  "concordancia": 0.955
+ },
+ "L12": {
+  "texto": "Segura firme, Tomi. Quem segura a luz nunca se perde.",
+  "whisper": "Segura firme, Tome, quem segura a luz nunca se perde.",
+  "concordancia": 0.9
+ },
+ "L13": {
+  "texto": "Eu tinha esquecido a voz dela.",
+  "whisper": "Eu tinha esquecido a voz dela.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Eu não. Eu guardo tudo o que você esquece.",
+  "whisper": "Eu não! Eu guardo tudo o que você esquece!",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "A lanterna escapou da minha mão e voou. Rumo ao festival.",
+  "whisper": "A lanterna escapou da minha mão e voou. Rumo ao festival.",
+  "concordancia": 1.0
  }
 }
