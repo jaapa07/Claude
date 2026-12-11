@@ -18,5 +18,40 @@
   "texto": "Eu chutei. A bola caiu na poça.",
   "whisper": "Eu chutei, a bola caiu na poça.",
   "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "E quando eu fui pegar, o menino da água acenou.",
+  "whisper": "E quando eu fui pegar o menino da água acenou.",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Fala, eu! Gostou do Brasil? Aqui é madrugada, tá?",
+  "whisper": "Fala eu! Gostou do Brasil? Aqui é madrugada, tá?",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Ele tem a minha cara. E nenhuma das minhas vergonhas.",
+  "whisper": "Ele tem a minha cara e nenhuma das minhas vergonhas.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Relaxa. No Japão, todo mundo fala com poça.",
+  "whisper": "Relaxa, no Japão todo mundo fala com poça!",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Mentira. Ninguém fala com poça no Japão.",
+  "whisper": "Mentira! Ninguém fala com poça no Japão!",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Japonês, tá falando com quem?",
+  "whisper": "Japonês? Tá falando com quem?",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Então eu fiz a única coisa possível: imitei o meu reflexo.",
+  "whisper": "Então eu fiz a única coisa possível, imitei o meu reflexo.",
+  "concordancia": 1.0
  }
 }
