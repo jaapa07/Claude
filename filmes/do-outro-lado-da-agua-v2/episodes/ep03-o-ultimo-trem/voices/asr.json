@@ -68,5 +68,20 @@
   "texto": "Lê logo! Lê!",
   "whisper": "Lê logo! Lê!",
   "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Restaurante do Silêncio?",
+  "whisper": "Restaurante do Silêncio",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Ótimo. Eu tô morrendo de fome.",
+  "whisper": "Ótimo! Eu tô morrendo de fome!",
+  "concordancia": 1.0
+ },
+ "L17": {
+  "texto": "O trem apitou. E a poça virou estação.",
+  "whisper": "O trem apitou, e a poça virou estação.",
+  "concordancia": 1.0
  }
 }
