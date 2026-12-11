@@ -1,0 +1,6 @@
+{"num": 2, "title": "A Reverência", "next": "Gol em Dois Idiomas", "DUR": 90,
+ "AT": {"L1": 0.3, "L2": 5.5, "L3": 11.0, "L4": 15.5, "L5": 23.3, "L6": 28.3, "L7": 34.5, "L8": 38.5, "L9": 41.5, "L10": 45.0, "L11": 50.5, "L12": 56.2, "L13": 61.5, "L14": 67.5, "L15": 72.0},
+ "HIT": {"walk": [2.0, 6.5], "look": 7.0, "demo": 14.6, "arrive": 22.0, "board": 23.0, "bow": 26.2, "panic": 28.0, "brake": 33.0, "moved": 44.5, "clap": 50.0,
+         "genio": 56.0, "morning": 60.0, "horn": 65.5, "smallBow": 72.0},
+ "SHOTS": [["S0", 0, null], ["S1", 1.3, "dissolve"], ["S2", 10.0, null], ["S3", 19.5, null], ["S4", 25.8, null], ["S5", 32.5, null], ["S6", 55.0, "dissolve"], ["S7", 60.0, "dissolve"]],
+ "NOSUB": []}

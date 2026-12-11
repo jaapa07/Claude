@@ -12,11 +12,11 @@ const TX = -.02, STOP = .03;   // Tomi's spot by the puddle; where the bus stops
 // ---------- outside: the bus stop on the split street ----------
 function busX(H, t) {
   const visit = (a, d) => t < a ? lerp(-.5, STOP, eo(seg(t, a - 2.6, a))) : STOP + .4 * Math.max(0, t - d) ** 2;
-  return t < H.horn - 3.5 ? visit(H.arrive, H.board + 1.2) : visit(H.horn - .5, H.smallBow + 1.6);
+  return t < H.morning ? visit(H.arrive, H.board + 1.2) : visit(H.horn - .5, H.smallBow + 1.6);
 }
 function outside(A, B, H, t) {
   // Tomi: walks to the stop, looks into the puddle, boards; next morning waits again and bows a little
-  const morning = t > H.horn - 4;
+  const morning = t > H.morning;
   let tx = TX, o = { dir: 1, armF: .15 };
   if (!morning && t < H.walk[1]) { const u = seg(t, H.walk[0], H.walk[1]); tx = lerp(-.13, TX, eo(u)); o = { dir: 1, amp: u < 1 ? 1 : 0, ph: tx / .012 * Math.PI, armF: .1 }; }
   if (!morning) o.lean = -.3 * ss(seg(t, H.look, H.look + .6)) * (1 - ss(seg(t, H.arrive - 1.2, H.arrive - .6)));
@@ -78,16 +78,16 @@ const inn = (E, cam, o = {}) => { const I = interior(), { S } = I, P = track(cam
 // S0 cover
 export const s0 = E => ext(E, [[0, [.0, .015, .36, .0, .015, -.06]], [1.5, [.0, .013, .35, .0, .013, -.06]]], { aper: 3, ov: () => ({ title: 1 }) });
 // S1 Tomi arrives at the stop
-export const s1 = E => ext(E, [[1.3, [-.03, .022, .24, -.03, .02, -.05]], [E.T1, [-.02, .012, .2, -.02, .01, -.05]]]);
+export const s1 = E => ext(E, [[1.3, [-.03, -.009, .24, -.03, -.009, -.05]], [E.T1, [-.02, -.009, .2, -.02, -.009, -.05]]]);
 // S2 the reflection's tip: close at the waterline
-export const s2 = E => ext(E, [[E.T0, [-.018, .0, .16, -.018, .0, -.04]], [E.T1, [-.018, -.006, .14, -.018, -.006, -.04]]], { aper: 5 });
+export const s2 = E => ext(E, [[E.T0, [-.018, -.009, .16, -.018, -.009, -.04]], [E.T1, [-.018, -.009, .14, -.018, -.009, -.04]]], { aper: 5 });
 // S3 the bus arrives, Tomi gets on
-export const s3 = E => ext(E, [[E.T0, [.02, .025, .26, .02, .022, -.05]], [E.T1, [.035, .025, .25, .035, .022, -.05]]]);
+export const s3 = E => ext(E, [[E.T0, [.02, -.009, .26, .02, -.009, -.05]], [E.T1, [.035, -.009, .25, .035, -.009, -.05]]]);
 // S4 inside: the bow and the panic (close)
 export const s4 = E => inn(E, [[E.T0, [.175, -.005, .2, .175, -.01, -.06]], [E.T1, [.175, -.005, .18, .175, -.01, -.06]]]);
 // S5 inside, wide: the brake, the talk, the applause
 export const s5 = E => inn(E, [[E.T0, [.06, .0, .38, .06, -.005, -.06]], [E.H.moved, [.12, -.002, .3, .12, -.006, -.06]], [E.H.clap, [.06, .0, .38, .06, -.005, -.06]], [E.T1, [.06, .0, .36, .06, -.005, -.06]]]);
 // S6 back at the puddle: the genius
-export const s6 = E => ext(E, [[E.T0, [-.018, -.004, .15, -.018, -.004, -.04]], [E.T1, [-.018, -.008, .14, -.018, -.008, -.04]]], { aper: 5 });
+export const s6 = E => ext(E, [[E.T0, [-.018, -.009, .15, -.018, -.009, -.04]], [E.T1, [-.018, -.009, .14, -.018, -.009, -.04]]], { aper: 5 });
 // S7 every morning since: two honks, one small bow; motto
-export const s7 = E => ext(E, [[E.T0, [.01, .012, .26, .01, .01, -.05]], [86, [.01, .002, .34, .01, .0, -.06]]], { aper: 3, ov: t => ({ motto: ss(seg(t, 84, 84.6)) }) });
+export const s7 = E => ext(E, [[E.T0, [.01, -.009, .26, .01, -.009, -.05]], [86, [.01, -.009, .34, .01, -.009, -.06]]], { aper: 3, ov: t => ({ motto: ss(seg(t, 84, 84.6)) }) });
