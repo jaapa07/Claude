@@ -3,5 +3,25 @@
   "texto": "Meu primeiro amigo no Brasil foi um motorista de ônibus. Por engano.",
   "whisper": "Meu primeiro amigo no Brasil foi um motorista de ônibus, por engano.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "No ponto de ônibus tinha uma poça. E na poça, claro, tinha ele.",
+  "whisper": "No ponto de ônibus tinha uma poça, e na poça, claro, tinha ele.",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Dica do Japão: agradeça o motorista do jeito certo. Com respeito.",
+  "whisper": "Dica do Japão! Agradeça o motorista do jeito certo! Com respeito!",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "No Japão, respeito é reverência. Bem devagar. Bem fundo.",
+  "whisper": "No Japão respeito é reverência, bem devagar, bem fundo.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Então eu subi no ônibus, e me curvei.",
+  "whisper": "Então eu subi no ônibus e me curvei.",
+  "concordancia": 1.0
  }
 }
