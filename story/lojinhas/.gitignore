@@ -1,0 +1,5 @@
+# fetched by render/fetch_assets.py
+vendor/
+assets/
+# render outputs (keep only the delivered mp4, if wanted, by adding it explicitly)
+out/

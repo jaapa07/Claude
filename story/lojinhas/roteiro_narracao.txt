@@ -1,0 +1,21 @@
+Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/.
+Tempo = onde a fala entra no vídeo; tente caber na duração indicada.
+
+00   20.8s  Bao      (até ~1.6s)  São cinco moedinhas!
+01   24.3s  Kiko     (até ~1.6s)  Lá-lá-lá... não ouvi nada!
+02   25.9s  Bao      (até ~4.4s)  Ei! Moço!
+03   30.3s  Tami     (até ~1.3s)  Ai, ai, ai!
+04   52.2s  Bao      (até ~1.8s)  Você deixou cair!
+05   54.0s  Kiko     (até ~1.1s)  Me desculpa...
+06   55.1s  Kiko     (até ~1.4s)  Vou levar todos!
+07   56.5s  Bao      (até ~1.4s)  Ebaaa!
+08   57.9s  Tami     (até ~0.6s)  Uau!
+09    0.7s  Narrador (até ~4.5s)  Na Rua da Felicidade, o gatinho Bao abre a sua lojinha de brinquedos fofinhos.
+10   12.4s  Narrador (até ~4.5s)  Até que chega um cliente... muito espertinho.
+11   17.6s  Narrador (até ~3.2s)  O Kiko se apaixonou pelo maior de todos!
+12   22.4s  Narrador (até ~1.9s)  Mas pagar... não estava nos planos.
+13   31.6s  Narrador (até ~4.5s)  Começa a perseguição pela vila!
+14   41.6s  Narrador (até ~3.7s)  Ploft! Lá se foi o Kiko... e as moedinhas.
+15   45.3s  Narrador (até ~3.6s)  O Bao podia ficar com tudo. Mas ele não é assim.
+16   48.9s  Narrador (até ~3.3s)  Moedinha por moedinha, ele juntou tudo de volta.
+17   58.5s  Narrador (até ~1.5s)  Honestidade é o melhor negócio!

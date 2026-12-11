@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Lojinhas da Vila — player</title>
+<link rel="stylesheet" href="/vendor/fonts/zcool-kuaile/400.css"><link rel="stylesheet" href="/vendor/fonts/ma-shan-zheng/400.css">
+<link rel="stylesheet" href="/vendor/fonts/fredoka/600.css"><link rel="stylesheet" href="/vendor/fonts/fredoka/700.css">
+<style>html,body{margin:0;background:#111;color:#eee;font:14px system-ui}#film{display:block;max-height:92vh;max-width:100vw;margin:0 auto}
+#bar{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px}#bar input{width:60vw}</style></head>
+<body><canvas id="film"></canvas><div id="bar"><button id="play">▶</button><input id="scrub" type="range" min="0" max="60" step="0.0333" value="0"><span id="tc">0.00</span></div>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script type="module">
+// Page contract for render/render.mjs: window.READY, window.ENGINE = { duration, fps, render(t), cues, audio() }
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1080, H = +q.get('h') || 1920, quality = q.get('q') || 'preview', ep = q.get('ep') || 'ep01';
+await Promise.all(['40px "ZCOOL KuaiLe"', '40px "Ma Shan Zheng"', '600 40px "Fredoka"', '700 40px "Fredoka"'].map(f => document.fonts.load(f, window.CJK_CHARS || '个书具包子枚果满玩甜福糖花茶药街面鱼麺' + ' Lojinhas da Vila Ep. 01 · O cliente que não queria pagar continua…')));
+const { Engine } = await import('./engine/core.js');
+const canvas = document.getElementById('film');
+const engine = new Engine({ width: W, height: H, quality, canvas });
+const mod = await import(`./episodes/${ep}.js`);
+const episode = await mod.default(engine, q);
+await engine.ready();
+engine.renderFrame(0); engine.renderer.compile(engine.scene, engine.camera);
+window.ENGINE = {
+  duration: episode.duration, fps: 30, cues: episode.cues || [], voices: episode.voices || [],
+  render: (t) => engine.renderFrame(t, 30),
+  jpeg: (t, qq = 0.93) => { engine.renderFrame(t, 30); return canvas.toDataURL('image/jpeg', qq); },
+  audio: async () => { const { renderEpisodeAudio } = await import('./engine/audio.js'); return renderEpisodeAudio(episode, engine); },
+  engine, episode,
+};
+window.READY = true;
+if (!navigator.webdriver) { // interactive preview
+  const sc = document.getElementById('scrub'), tc = document.getElementById('tc'), pb = document.getElementById('play'); sc.max = episode.duration;
+  let playing = false, t0 = 0, s0 = 0;
+  const draw = t => { engine.renderFrame(t); tc.textContent = t.toFixed(2); };
+  sc.oninput = () => { playing = false; draw(+sc.value); };
+  pb.onclick = () => { playing = !playing; t0 = performance.now(); s0 = +sc.value; };
+  const loop = () => { if (playing) { const t = (s0 + (performance.now() - t0) / 1000) % episode.duration; sc.value = t; draw(t); } requestAnimationFrame(loop); }; loop();
+  draw(+(q.get('t') || 0));
+} else document.getElementById('bar').remove();
+</script></body></html>
