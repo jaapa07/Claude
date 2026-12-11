@@ -32,7 +32,7 @@ const arm = (x, len, w) => { x.beginPath(); x.roundRect(-w / 2, -len, w, len + w
 // person: kind 'nurse' | 'boy' | 'driver' | 'helper'. Local origin at the feet (y = 0); hip at HIP.
 export function person(S, kind, z, col = '#101830') {
   const { U } = S, g = new THREE.Group(), H = .034, HIP = H * .47, SH = H * .79;
-  const body = part(U, { w: .03, h: .05, ay: -.022, z: 0, draw: x => {
+  let MIR = false; const bodyO = { w: .03, h: .05, ay: -.022, z: 0, draw: x => {
     x.fillStyle = PAPER; x.translate(0, -.022);
     const hr = H * .085, hy = H * .9;
     x.beginPath(); x.arc(0, hy, hr, 0, TAU); x.fill();                                        // head
@@ -59,7 +59,7 @@ export function person(S, kind, z, col = '#101830') {
     } else if (kind === 'juninho') {
       for (const [dx, dy, r] of [[-.9, .6, .6], [-.3, 1.05, .62], [.4, 1.0, .58], [.95, .55, .5], [-1.05, .05, .5], [.0, .8, .7]]) { x.beginPath(); x.arc(hr * dx, hy + hr * dy, hr * r, 0, TAU); x.fill(); }   // curls
       x.beginPath(); x.moveTo(-H * .12, SH); x.lineTo(H * .12, SH); x.lineTo(H * .13, HIP - H * .02); x.lineTo(-H * .13, HIP - H * .02); x.closePath(); x.fill();   // loose t-shirt
-      cut(x, () => text(x, '10', 0, H * .58, H * .09, '"Nunito"', { weight: 900 }));
+      cut(x, () => { if (MIR) x.scale(-1, 1); text(x, '10', 0, H * .58, H * .09, '"Nunito"', { weight: 900 }); });   // shirt number, always readable
     } else if (kind === 'haru') {
       x.beginPath(); x.arc(0, hy + hr * .1, hr * 1.25, Math.PI * .8, TAU * 1.06); x.fill(); x.fillRect(-hr * 1.25, hy - hr * .9, hr * .55, hr * 1.1); x.fillRect(hr * .75, hy - hr * .9, hr * .5, hr * .9);   // bob
       x.beginPath(); x.moveTo(-H * .09, SH); x.lineTo(H * .09, SH); x.lineTo(H * .17, H * .3); x.lineTo(-H * .17, H * .3); x.closePath(); x.fill();   // pinafore dress
@@ -78,7 +78,10 @@ export function person(S, kind, z, col = '#101830') {
       x.beginPath(); x.arc(0, hy + hr * .3, hr * 1.1, Math.PI * .9, TAU * 1.02); x.fill();       // hair
       x.beginPath(); x.moveTo(-H * .1, SH); x.lineTo(H * .1, SH); x.lineTo(H * .16, H * .28); x.lineTo(-H * .16, H * .28); x.closePath(); x.fill();   // apron dress
     }
-  } });
+  } };
+  const body = part(U, bodyO);
+  const mapN = body.material.map, depN = body.customDepthMaterial; let mapM = null, depM = null;
+  if (kind === 'juninho') { MIR = true; const bm = part(U, bodyO); mapM = bm.material.map; depM = bm.customDepthMaterial; bm.geometry.dispose(); }   // the '10' pre-mirrored, used when he faces left
   const legW = H * .075, legL = HIP;
   const mkLeg = () => part(U, { w: .012, h: .028, ax: 0, ay: .0045, draw: x => { x.fillStyle = PAPER; x.translate(0, .0045); leg(x, legL, legW); } });
   const mkArm = () => part(U, { w: .01, h: .02, ax: 0, ay: .006, draw: x => { x.fillStyle = PAPER; x.translate(0, .006); arm(x, H * .33, H * .06); } });
@@ -94,6 +97,7 @@ export function person(S, kind, z, col = '#101830') {
     pose(px, py, o = {}) {
       const dir = o.dir ?? 1, ph = o.ph ?? 0, amp = o.amp ?? 0;
       const k = o.k ?? P.k; g.position.x = px; g.position.y = py + amp * Math.abs(Math.sin(ph)) * H * .03 * k; g.scale.set(dir * k, k, 1);
+      if (mapM) { const L = dir < 0; body.material.map = L ? mapM : mapN; body.customDepthMaterial = L ? depM : depN; }
       lb.rotation.z = amp * .42 * Math.sin(ph); lf.rotation.z = -amp * .42 * Math.sin(ph);
       ab.rotation.z = -amp * .35 * Math.sin(ph) + (o.armB ?? 0); af.rotation.z = amp * .35 * Math.sin(ph) + (o.armF ?? 0);
       if (o.legB !== undefined) lb.rotation.z = o.legB; if (o.legF !== undefined) lf.rotation.z = o.legF;
