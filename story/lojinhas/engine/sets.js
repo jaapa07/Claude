@@ -207,7 +207,7 @@ export function bunStall(engine) {
 /**
  * Build the whole street. Returns handles for stalls, shops, and helpful world positions.
  */
-export function buildStreet(engine) {
+export function buildStreet(engine, { chase = true } = {}) {   // chase: the crates and loose bamboo of episode 01
   const m = mats(), world = new THREE.Group(); engine.add(world);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 60), m.paving); ground.rotation.x = -Math.PI / 2; ground.position.z = -15; ground.receiveShadow = true; world.add(ground);
   // gutter stones / kerbs
@@ -235,6 +235,7 @@ export function buildStreet(engine) {
   const ob = crate(0.42, 0.34, 0.36, m.plank); ob.position.set(0.15, 0, -8.2); ob.rotation.y = 0.3; world.add(ob);
   const ob2 = crate(0.36, 0.26, 0.3, m.plank); ob2.position.set(0.3, 0.34, -8.15); ob2.rotation.y = -0.2; world.add(ob2);
   const looseBamboo = pole([-0.7, 0.025, -15.5], [0.9, 0.025, -15.8], 0.025); world.add(looseBamboo);
+  ob.visible = ob2.visible = looseBamboo.visible = chase;
   // far end: a little gate to close the view
   const gate = new THREE.Group(); for (const s of [1, -1]) gate.add(box(0.2, 3.2, 0.2, m.redBeam, s * 2.4, 1.6, 0)); gate.add(box(5.6, 0.22, 0.3, m.redBeam, 0, 3.0, 0)); gate.add(box(6.2, 0.12, 0.6, m.roof, 0, 3.25, 0));
   const gs = signBoard(['福满街'], { w: 1.2, h: 0.36, bg: '#1f1a17', fg: '#f2c14e', border: '#8e2a1c', font: 'Ma Shan Zheng' }); gs.position.set(0, 2.62, 0.12); gate.add(gs);

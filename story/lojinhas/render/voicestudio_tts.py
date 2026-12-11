@@ -34,7 +34,7 @@ def main(out):
     if os.environ.get("VS_REDO") != "1":                                       # resume: keep lines already made (VS_REDO=1 redoes all)
         todo = [(i, v) for i, v in todo if not os.path.exists(os.path.join(dst, f"{i:02d}.wav"))]
     if not todo: return print("VoiceStudio: nothing to do")
-    torch.set_num_threads(max(1, os.cpu_count() or 1))
+    torch.set_num_threads(int(os.environ.get("VS_THREADS", 0)) or max(1, os.cpu_count() or 1))
     model = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32, allow_tokenizer_fallback=True)
     for i, v in todo:
         spec = VS_CAST[v["who"]]; kw = dict(text=v["text"], language="pt", num_step=32, guidance_scale=2.0)

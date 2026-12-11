@@ -333,5 +333,5 @@ export default async function (engine) {
     }
   }
   cues.sort((a, b) => a.t - b.t);
-  return { duration: 60, cues, voices, music, timewarp: tw };
+  return { duration: 60, cues, voices, music, timewarp: tw, slowmo: [[38.2, 40.8]] };
 }

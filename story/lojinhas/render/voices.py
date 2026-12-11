@@ -14,11 +14,16 @@ CAST = {
     "Bao":  ("pm_alex",  1.08, 1.32),   # bright, eager kitten
     "Kiko": ("pm_santa", 1.05, 1.18),   # sly, a bit lower
     "Tami": ("pf_dora",  1.05, 1.22),   # bunny next door
+    "Pipo": ("pm_alex", 1.1, 1.48),     # little lost puppy
+    "Mimi": ("pf_dora", 1.08, 1.45),    # tiny hamster
+    "Bela": ("pf_dora", 1.0, 1.08),     # Pipo's mum
+    "VovoLin": ("pf_dora", 0.9, 0.93),  # grandma panda
     "Narrador": ("pf_dora", 0.95, 1.38), # child narrator: the default female voice pitched up (no real child's voice is used)
 }
-# Your own voice: put recordings in story/lojinhas/minha_voz/ named by the line number in roteiro_narracao.txt
+# Your own voice: put recordings in story/lojinhas/minha_voz/<ep>/ named by the line number in roteiro_narracao_<ep>.txt
 # (e.g. 09.wav, 10.m4a). They replace the synthetic line. CHILD_OWN=1 (default) gives them the child pitch too; CHILD_OWN=0 keeps them natural.
-OWN = os.path.join(HERE, "..", "minha_voz")
+OWN_ROOT = os.path.join(HERE, "..", "minha_voz")
+OWN = OWN_ROOT  # per episode: minha_voz/<ep>/ (ep01 also reads minha_voz/ itself), set in main
 CHILD_OWN = os.environ.get("CHILD_OWN", "1") == "1"
 def own_take(i):
     if not os.path.isdir(OWN): return None
@@ -42,6 +47,9 @@ def trim(x, sr, thr=0.01):
     return x[a:b]
 
 def main(out):
+    global OWN, EP
+    EP = os.path.basename(os.path.normpath(out))
+    OWN = os.path.join(OWN_ROOT, EP) if os.path.isdir(os.path.join(OWN_ROOT, EP)) or EP != "ep01" else OWN_ROOT
     spec = json.load(open(os.path.join(out, "cues.json"), encoding="utf-8"))
     vo = os.path.join(out, "vo"); os.makedirs(vo, exist_ok=True)
     k = kokoro(); res = []
@@ -70,8 +78,8 @@ def main(out):
         print(f"{i:02d} {v['t']:6.2f}  {v['who']:8s} {d:4.2f}s  [{src}]  {v['text']}")
     json.dump(res, open(os.path.join(vo, "voices.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # the script to record from: line number = file name to drop in minha_voz/
-    with open(os.path.join(HERE, "..", "roteiro_narracao.txt"), "w", encoding="utf-8") as f:
-        f.write("Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/.\n"
+    with open(os.path.join(HERE, "..", "roteiro_narracao.txt" if EP == "ep01" else f"roteiro_narracao_{EP}.txt"), "w", encoding="utf-8") as f:
+        f.write(f"Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/{EP}/.\n"
                 "Tempo = onde a fala entra no vídeo; tente caber na duração indicada.\n\n")
         for i, r in enumerate(res):
             nxt = min([x["t"] for x in res if x["t"] > r["t"] + 0.01] + [60.0])

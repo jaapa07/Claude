@@ -101,12 +101,13 @@ export class Engine {
     // sky dome
     const sky = new THREE.Mesh(new THREE.SphereGeometry(120, 32, 16), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { top: { value: new THREE.Color('#7fb4ea') }, mid: { value: new THREE.Color('#cfe3f2') }, bot: { value: new THREE.Color('#f6dcb8') } },
+      uniforms: { top: { value: new THREE.Color('#7fb4ea') }, mid: { value: new THREE.Color('#cfe3f2') }, bot: { value: new THREE.Color('#f6dcb8') }, stars: { value: 0 }, clouds: { value: 1 }, cloudCol: { value: new THREE.Color('#ffffff') } },
       vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader: `uniform vec3 top, mid, bot; varying vec3 vP;
+      fragmentShader: `uniform vec3 top, mid, bot, cloudCol; uniform float stars, clouds; varying vec3 vP;
         float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
         void main(){ float y = vP.y; vec3 c = y > 0.15 ? mix(mid, top, smoothstep(0.15, 0.7, y)) : mix(bot, mid, smoothstep(-0.05, 0.15, y));
-          vec2 q = vP.xz / max(0.2, vP.y) * 1.5; float cl = n(q) * 0.6 + n(q * 2.3) * 0.3 + n(q * 5.1) * 0.1; c = mix(c, vec3(1.0), smoothstep(0.55, 0.85, cl) * smoothstep(0.1, 0.4, y) * 0.8);
+          vec2 q = vP.xz / max(0.2, vP.y) * 1.5; float cl = n(q) * 0.6 + n(q * 2.3) * 0.3 + n(q * 5.1) * 0.1; c = mix(c, cloudCol, smoothstep(0.55 - 0.35 * max(clouds - 1.0, 0.0), 0.85, cl) * smoothstep(0.1, 0.4, y) * 0.8 * min(clouds, 1.0));
+          vec2 sq = floor(vP.xz / max(0.15, vP.y) * 90.0); float st = step(0.996, h(sq)) * (0.5 + 0.5 * h(sq + 3.1)); c += vec3(1.0, 0.95, 0.85) * st * stars * smoothstep(0.12, 0.45, y);
           gl_FragColor = vec4(c, 1.0); }` }));
     sky.renderOrder = -10; s.add(sky); this.sky = sky;
   }
@@ -151,7 +152,7 @@ export class Engine {
     this.sun.position.copy(c).addScaledVector(this.sunDir, 18); this.sun.target.position.copy(c); this.sun.target.updateMatrixWorld();
     const d = this.dof.uniforms; d.focus.value = this.view.focus; d.aperture.value = this.view.aperture; d.maxBlur.value = this.view.maxBlur ?? 0.012;
     const g = this.grade.uniforms; g.time.value = (t * 30) % 1000; g.fade.value = this.view.fade; g.flash.value = this.view.flash;
-    this.renderer.toneMappingExposure = this.view.exposure;
+    this.renderer.toneMappingExposure = this.view.exposure * (this.view.moodExposure ?? 1);
   }
 
   /** render the frame at t (with motion blur when the current shot asks for it) */

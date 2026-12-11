@@ -12,7 +12,7 @@ FF = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or __import__("imageio_f
 
 bed, sr = sf.read(os.path.join(out, "mix_sfx_music.wav"), dtype="float32")
 mix = bed.copy()
-PAN = {"Bao": -0.12, "Kiko": 0.12, "Tami": -0.05}
+PAN = {"Bao": -0.12, "Kiko": 0.12, "Tami": -0.05, "Pipo": 0.1, "Mimi": 0.1, "Bela": 0.14, "VovoLin": 0.12}
 for v in json.load(open(os.path.join(out, "vo", "voices.json"), encoding="utf-8")):
     x, vsr = sf.read(os.path.join(out, v["file"]), dtype="float32"); assert vsr == sr
     x = x * (0.6 / max(1e-4, np.sqrt(np.mean(x ** 2))) * (0.29 if v["who"] == "Narrador" else 0.25))        # every line at the same speaking level

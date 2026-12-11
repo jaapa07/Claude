@@ -13,10 +13,10 @@ fs.mkdirSync(out, { recursive: true });
 const srv = await serve();
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-gpu-watchdog', '--js-flags=--max-old-space-size=8192'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-const errors = []; page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); if (m.text().startsWith('[ep]')) console.log(m.text()); });
+const errors = []; page.on('pageerror', e => { errors.push(String(e)); page.evaluate('window.__ERR = 1').catch(() => {}); }); page.on('console', m => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); if (m.text().startsWith('[ep]')) console.log(m.text()); });
 const url = `http://127.0.0.1:${srv.address().port}/player.html?ep=${ep}&w=${W}&h=${H}&q=${Q}${extra ? '&' + extra : ''}`;
 await page.goto(url);
-try { await page.waitForFunction('window.READY === true', null, { timeout: 600000, polling: 500 }); }
+try { await page.waitForFunction(() => window.READY === true || window.__ERR, null, { timeout: 600000, polling: 500 }); if (!(await page.evaluate('window.READY'))) throw 0; }
 catch (e) { console.log('page never became ready:\n' + errors.slice(0, 8).join('\n')); process.exit(1); }
 const dur = await page.evaluate('ENGINE.duration');
 const t0 = Date.now();

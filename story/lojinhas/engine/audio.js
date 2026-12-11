@@ -74,8 +74,9 @@ export async function renderEpisodeAudio(episode, engine) {
   };
 
   // slow motion pitches everything down while it lasts
-  const slow = t => (t > 38.2 && t < 40.8) ? 0.55 : 1;
-  const VOICE_PITCH = { Bao: 1.0, Kiko: 0.85, Tami: 1.2 };
+  const SLOW = episode.slowmo || [];
+  const slow = t => SLOW.some(([a, b]) => t > a && t < b) ? 0.55 : 1;
+  const VOICE_PITCH = { Bao: 1.0, Kiko: 0.85, Tami: 1.2, Pipo: 1.35, Mimi: 1.45, Bela: 1.1, VovoLin: 0.8 };
 
   /* ---------------- foley ---------------- */
   const SFX = {
@@ -138,10 +139,35 @@ export async function renderEpisodeAudio(episode, engine) {
     plop(c, t, R) { const d = out(t, c.pos, 0.5); const o = osc(t, 'sine', 300, d, 0.003, 0.02, 0.1, 0.6); glide(o.frequency, t, 380 + R() * 120, 150, 0.12); nz(t, d, 0.005, 0, 0.1, 0.2, 'lowpass', 1100, 1); },
     bunPlop(c, t, R) { SFX.plop({ pos: c.pos }, t, R); SFX.squish({ pos: c.pos, gain: 0.4, len: 0.15 }, t + 0.03, R); },
     step(c, t, R) {                                                // little padded paws
-      const run = (c.speed || 0) > 1.6, d = out(t, c.pos, (run ? 0.32 : 0.2) * slow(t), 0.08), p = { Bao: 1, Kiko: 0.85, Tami: 1.15 }[c.who] || 1;
+      const run = (c.speed || 0) > 1.6, d = out(t, c.pos, (run ? 0.32 : 0.2) * slow(t), 0.08), p = { Bao: 1, Kiko: 0.85, Tami: 1.15, Pipo: 1.3, Mimi: 1.4, Bela: 1.05, VovoLin: 0.8 }[c.who] || 1;
       nz(t, d, 0.003, 0, run ? 0.07 : 0.05, 0.6, 'lowpass', (900 + R() * 300) * p * slow(t), 1.2, R() * 30);
       const o = osc(t, 'sine', 160 * p, d, 0.002, 0, 0.05, 0.4); glide(o.frequency, t, 190 * p, 90, 0.05);
+      if (c.wet) nz(t + 0.01, d, 0.004, 0.02, 0.12, 0.45, 'bandpass', 1400 + R() * 600, 2, R() * 30);
     },
+    /* ---- episode 02+ ---- */
+    thunder(c, t, R) { const d = out(t, null, c.gain ?? 0.9, 0.8), L = c.len ?? 3; const f = nz(t, d, 0.05, 0.3, L, 0.9, 'lowpass', 300, 0.8, 5); glide(f.frequency, t, 900, 80, L); osc(t, 'sine', 42, d, 0.2, 0.5, L, 0.5);
+      for (let i = 0; i < 4; i++) nz(t + 0.2 + R() * 1.2, d, 0.02, 0.05, 0.6, 0.35, 'lowpass', 220, 1, R() * 9); },
+    umbrella(c, t, R) { const d = out(t, c.pos, 0.6, 0.2); const f = nz(t, d, 0.01, 0.06, 0.12, 0.7, 'bandpass', 500, 1.2, 3); glide(f.frequency, t, 300, 1400, 0.1); SFX.tap({ pos: c.pos, gain: 0.4 }, t + 0.14, R); },
+    pour(c, t, R) { const d = out(t, c.pos, 0.5, 0.2), L = c.len ?? 1.2; const f = nz(t, d, 0.08, L - 0.2, 0.2, 0.45, 'bandpass', 700, 4, 2); glide(f.frequency, t, 600, 1900, L);
+      for (let i = 0; i < L * 14; i++) osc(t + i / 14 + R() * 0.03, 'sine', 900 + i * 40 + R() * 200, d, 0.002, 0, 0.04, 0.08); },
+    sip(c, t, R) { const d = out(t, c.pos, 0.5); const f = nz(t, d, 0.03, 0.15, 0.1, 0.35, 'bandpass', 2200, 3, 4); glide(f.frequency, t, 1500, 3000, 0.25); vox(t + 0.32, d, 300 * (VOICE_PITCH[c.who] || 1), 0.3, 'a', 0.25, 0.9); },
+    sneeze(c, t, R) { const d = out(t, c.pos, 0.75), p = VOICE_PITCH[c.who] || 1; vox(t, d, 340 * p, 0.25, 'a', 0.25, 1.3); vox(t + 0.3, d, 400 * p, 0.12, 'i', 0.3, 1.5); nz(t + 0.55, d, 0.005, 0.06, 0.18, 0.8, 'bandpass', 3000, 0.8, 8); vox(t + 0.56, d, 460 * p, 0.12, 'u', 0.35, 0.7); },
+    splash(c, t, R) { const d = out(t, c.pos, c.gain ?? 0.6, 0.2); nz(t, d, 0.003, 0.03, 0.2, 0.6, 'bandpass', 1600, 0.9, R() * 20); for (let i = 0; i < 6; i++) osc(t + 0.02 + R() * 0.12, 'sine', 1200 + R() * 1600, d, 0.002, 0, 0.04, 0.12); },
+    drip(c, t, R) { const d = out(t, c.pos, c.gain ?? 0.35, 0.4); const o = osc(t, 'sine', 1500, d, 0.001, 0, 0.08, 0.5); glide(o.frequency, t, 900 + R() * 500, 2200, 0.05); },
+    sizzle(c, t, R) { const d = out(t, c.pos, 0.5, 0.15), L = c.len ?? 1.2; nz(t, d, 0.1, L, 0.3, 0.35, 'highpass', 4500, 0.7, 6); for (let i = 0; i < L * 25; i++) nz(t + R() * L, d, 0.001, 0, 0.01, 0.25, 'highpass', 3000, 0.7, R() * 30); },
+    poof(c, t, R) { const d = out(t, c.pos, 0.7, 0.3); const f = nz(t, d, 0.01, 0.08, 0.5, 0.7, 'lowpass', 1800, 0.8, 9); glide(f.frequency, t, 2500, 300, 0.5); osc(t, 'sine', 110, d, 0.01, 0.05, 0.3, 0.4); },
+    crash(c, t, R) { const n = c.n ?? 10; for (let i = 0; i < n; i++) { const ti = t + i * 0.07 + R() * 0.04; SFX.plop({ pos: c.pos }, ti, R); if (R() < 0.5) SFX.squeak({ pos: c.pos, gain: 0.25, pitch: 0.8 + R() * 0.6 }, ti + 0.02, R); } SFX.land({ pos: c.pos, gain: 0.5 }, t + n * 0.07, R); },
+    unwrap(c, t, R) { const d = out(t, c.pos, 0.55), L = c.len ?? 0.8; for (let i = 0; i < L * 40; i++) nz(t + R() * L, d, 0.001, 0.004, 0.02 + R() * 0.03, 0.25 + R() * 0.3, 'bandpass', 2500 + R() * 4000, 2, R() * 30); },
+    munch(c, t, R) { const d = out(t, c.pos, 0.6), k = c.n ?? 3; for (let i = 0; i < k; i++) { const ti = t + i * 0.28; nz(ti, d, 0.003, 0.03, 0.06, 0.6, 'bandpass', 1800 + R() * 800, 1.5, R() * 30); nz(ti + 0.08, d, 0.003, 0.02, 0.05, 0.3, 'lowpass', 900, 1, R() * 30); } },
+    sniff(c, t, R) { const d = out(t, c.pos, 0.45), p = VOICE_PITCH[c.who] || 1; for (let i = 0; i < 2; i++) { const f = nz(t + i * 0.22, d, 0.02, 0.05, 0.06, 0.4, 'bandpass', 2600, 3, 2 + i); glide(f.frequency, t + i * 0.22, 2000, 3200, 0.12); } vox(t + 0.5, d, 330 * p, 0.35, 'u', 0.18, 0.85); },
+    cheer(c, t, R) { const d = out(t, c.pos, c.gain ?? 0.55, 0.5); for (let i = 0; i < 10; i++) vox(t + R() * 0.3, d, 280 + R() * 380, 0.4 + R() * 0.4, ['a', 'e', 'o'][R() * 3 | 0], 0.12, 1.25); for (let i = 0; i < 14; i++) nz(t + 0.2 + i * 0.07 + R() * 0.05, d, 0.001, 0.005, 0.04, 0.25, 'bandpass', 1500, 1.5, R() * 30); },
+    aww(c, t, R) { const d = out(t, c.pos, c.gain ?? 0.45, 0.5); for (let i = 0; i < 8; i++) vox(t + R() * 0.2, d, 250 + R() * 300, 0.8 + R() * 0.3, 'a', 0.1, 0.8); },
+    rise(c, t, R) { const d = out(t, c.pos, 0.35, 0.7); const f = nz(t, d, 0.3, 0.4, 0.8, 0.3, 'bandpass', 600, 2, 4); glide(f.frequency, t, 400, 1600, 1.4); const sc = [72, 76, 79, 84, 88]; sc.forEach((m, i) => osc(t + 0.3 + i * 0.18, 'sine', mtof(m), d, 0.004, 0, 0.9, 0.18)); },
+    gust(c, t, R) { const d = out(t, c.pos, c.gain ?? 0.6, 0.3), L = c.len ?? 1.6; const f = nz(t, d, L * 0.4, 0.1, L * 0.5, 0.6, 'bandpass', 500, 1.5, R() * 9); glide(f.frequency, t, 300, 1300, L * 0.45); f.frequency.exponentialRampToValueAtTime(350, t + L); },
+    flap(c, t, R) { const d = out(t, c.pos, 0.45); for (let i = 0; i < (c.n ?? 4); i++) nz(t + i * 0.09, d, 0.004, 0.02, 0.05, 0.4, 'bandpass', 900 + R() * 400, 1.2, R() * 30); },
+    ding(c, t, R) { const d = out(t, c.pos, c.gain ?? 0.5, 0.5); for (const [m, a] of [[1, 1], [2.76, 0.35], [5.4, 0.15]]) osc(t, 'sine', (c.f ?? 1760) * m, d, 0.002, 0, 1.0, a * 0.35); },
+    tada(c, t, R) { const d = out(t, null, 0.5, 0.4); [[0, 72], [0.12, 76], [0.24, 79], [0.36, 84]].forEach(([k, m]) => { osc(t + k, 'triangle', mtof(m), d, 0.004, 0.08, 0.5, 0.22); osc(t + k, 'sine', mtof(m + 12), d, 0.004, 0.05, 0.4, 0.1); }); },
+    sad(c, t, R) { const d = out(t, null, 0.4, 0.4); [[0, 67], [0.35, 66], [0.7, 65], [1.05, 64]].forEach(([k, m], i) => { const o = osc(t + k, 'triangle', mtof(m), d, 0.01, 0.2, 0.25, 0.2); if (i === 3) glide(o.frequency, t + k, mtof(m), mtof(m) * 0.94, 0.5); }); },
   };
 
   const missing = new Set();
@@ -152,17 +178,34 @@ export async function renderEpisodeAudio(episode, engine) {
   });
   if (missing.size) console.warn('[audio] no sound for cue types: ' + [...missing].join(', '));
 
-  /* ---------------- ambience: a quiet market street ---------------- */
-  {
-    const g = ctx.createGain(); g.gain.value = 0.06; g.connect(master);
+  /* ---------------- ambience ---------------- */
+  const AMB = episode.ambience || [{ t0: 0, t1: dur, type: 'street' }];
+  const envSeg = (g, t0, t1, v, fade = 0.8) => { g.gain.setValueAtTime(0.0001, Math.max(0, t0 - fade)); g.gain.linearRampToValueAtTime(v, t0 + 0.01); g.gain.setValueAtTime(v, t1); g.gain.linearRampToValueAtTime(0.0001, Math.min(dur, t1 + fade)); };
+  for (const A of AMB) {
+    const { t0, t1 } = A, gain = A.gain ?? 1;
+    if (A.type === 'rain') {                                          // steady rain: hiss + roof patter + drips
+      const g = ctx.createGain(); g.connect(master); envSeg(g, t0, t1, 0.16 * gain, 1.2);
+      for (const [ty, f, q] of [['highpass', 3500, 0.6], ['bandpass', 1200, 0.8]]) { const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = ty; fl.frequency.value = f; fl.Q.value = q; s.connect(fl); fl.connect(g); s.start(Math.max(0, t0 - 1.2), (t0 * 0.37) % 2); s.stop(Math.min(dur, t1 + 1.3)); }
+      const R = rng(55); for (let t = t0; t < t1; t += 0.03 + R() * 0.07) { const d = out(t, null, 0.05 * gain * (0.4 + R()), 0.3); const o = osc(t, 'sine', 1800 + R() * 2600, d, 0.001, 0, 0.03, 0.3); glide(o.frequency, t, 1500 + R() * 2000, 3500, 0.03); }
+    } else if (A.type === 'night') {                                  // crickets + a soft breeze
+      const g = ctx.createGain(); g.connect(master); envSeg(g, t0, t1, 0.03 * gain);
+      const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 400; s.connect(fl); fl.connect(g); s.start(Math.max(0, t0 - 0.8)); s.stop(Math.min(dur, t1 + 0.9));
+      const R = rng(66); for (let t = t0; t < t1; t += 0.6 + R() * 0.9) { const d = out(t, null, 0.035 * gain, 0.5), f = 4200 + R() * 900; for (let k = 0; k < 3; k++) osc(t + k * 0.05, 'sine', f, d, 0.004, 0.015, 0.02, 0.5); }
+    } else if (A.type === 'crowd') {                                  // festival murmur
+      const R = rng(88); for (let t = t0; t < t1; t += 0.12 + R() * 0.2) { const d = out(t, null, 0.05 * gain, 0.6); vox(t, d, 160 + R() * 260, 0.15 + R() * 0.25, ['a', 'e', 'o', 'u'][R() * 4 | 0], 0.35, 0.9 + R() * 0.3); }
+    } else {                                                          // a quiet market street (default)
+      {
+    const g = ctx.createGain(); g.gain.value = 0.0001; g.connect(master); envSeg(g, t0, t1, 0.06 * gain);
     const s = ctx.createBufferSource(); s.buffer = noise; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
     s.connect(f); f.connect(g); s.start(0); s.stop(dur);
-    g.gain.setValueAtTime(0.06, 38.0); g.gain.linearRampToValueAtTime(0.015, 38.4); g.gain.setValueAtTime(0.015, 40.8); g.gain.linearRampToValueAtTime(0.06, 41.4);
+    for (const [a, b] of SLOW) { g.gain.setValueAtTime(0.06 * gain, a - 0.2); g.gain.linearRampToValueAtTime(0.015, a + 0.2); g.gain.setValueAtTime(0.015, b); g.gain.linearRampToValueAtTime(0.06 * gain, b + 0.6); }
     const R = rng(77);                                              // distant birds and wind chimes
-    for (let t = 1.5; t < dur - 1; t += 2.5 + R() * 4) {
+    for (let t = Math.max(1.5, t0); t < Math.min(t1, dur - 1); t += 2.5 + R() * 4) {
       const d = out(t, null, 0.12, 0.6);
       if (R() < 0.6) { for (let k = 0; k < 2 + (R() * 3 | 0); k++) { const o = osc(t + k * 0.09, 'sine', 3200, d, 0.005, 0.02, 0.05, 0.3); glide(o.frequency, t + k * 0.09, 3400 + R() * 800, 2600, 0.07); } }
       else for (let k = 0; k < 3; k++) osc(t + k * 0.2 + R() * 0.1, 'sine', mtof([88, 91, 93, 96][R() * 4 | 0]), d, 0.002, 0, 1.2, 0.25);
+    }
+      }
     }
   }
 
@@ -265,6 +308,37 @@ function renderMusic(ctx, episode, bus, verb, noise) {
         bass(t, root, b * 0.6, 0.3); marimba(t + b / 2, root + 24 + (k % 2 ? 4 : 7), 0.12);
         pluck(t, deg(60, mel[k % 16] - 4), 0.26); if (R() < 0.5) pluck(t + b / 2, deg(60, mel[(k + 1) % 16] - 3), 0.16);
       }
+    },
+    rainy(t0, t1) {                                                  // gentle rainy-day lofi, 80 bpm
+      const b = 60 / 80, R = rng(11); pad(t0, t1 - t0 + 0.6, [45, 52, 60], 0.04);
+      for (let k = 0, t = t0; t < t1; k++, t += b) {
+        const root = [45, 41, 48, 43][Math.floor(k / 4) % 4]; if (k % 2 === 0) bass(t, root, b * 1.5, 0.22); if (k % 4 === 2) hit(t, 'block', 0.07);
+        if (R() < 0.6) marimba(t + b * (R() < 0.5 ? 0 : 0.5), deg(69, R() * 6 | 0), 0.08);
+      }
+    },
+    silly(t0, t1) {                                                  // clumsy oom-pah, 120 bpm
+      const b = 60 / 120, R = rng(12), mel = walk(R, 16, 5);
+      for (let k = 0, t = t0; t < t1; k++, t += b) {
+        const root = [48, 43, 48, 43][Math.floor(k / 4) % 4]; if (k % 2 === 0) bass(t, root, 0.15, 0.32); else marimba(t, root + 16, 0.1);
+        if (k % 4 === 3) hit(t, 'block', 0.12); if (R() < 0.7) pluck(t + (R() < 0.3 ? b / 2 : 0), deg(60, mel[k % 16]) + (R() < 0.15 ? 1 : 0), 0.24, 0.98);
+      }
+    },
+    sad(t0, t1) {                                                    // small and blue
+      pad(t0, t1 - t0 + 0.8, [45, 48, 52], 0.05);
+      const line = [76, 74, 72, 71, 69, 71, 72, null]; erhu(t0 + 0.4, line, 0.9, 0.07);
+    },
+    festival(t0, t1) {                                               // lantern festival, 100 bpm, gongs and erhu
+      const b = 60 / 100, R = rng(13), mel = walk(R, 16, 7); gong(t0, 0.18);
+      for (let k = 0, t = t0; t < t1; k++, t += b) {
+        const root = [50, 55, 57, 50][Math.floor(k / 4) % 4]; if (k % 4 === 0) hit(t, 'taiko', 0.22); hit(t + b / 2, 'shaker', 0.05);
+        bass(t, root, b * 0.7, 0.25); pluck(t, deg(62, mel[k % 16]), 0.22); if (k % 8 === 4) marimba(t, root + 24, 0.1);
+      }
+      erhu(t0 + 1, [74, 76, 79, 81, 79, 76, 74, null, 76, 79, 81, 83, 81, 79], b * 2, 0.06);
+    },
+    lullaby(t0, t1) {                                                // night sky, music box
+      pad(t0, t1 - t0 + 1, [48, 55, 64], 0.045);
+      const mel = [84, 79, 76, 79, 84, 86, 84, 79, 81, 79, 76, 72];
+      for (let k = 0, t = t0 + 0.3; t < t1; k++, t += 0.6) { marimba(t, mel[k % mel.length], 0.09); if (k % 4 === 0) bass(t, [48, 45, 41, 43][(k / 4) % 4], 2.2, 0.16); }
     },
   };
 
