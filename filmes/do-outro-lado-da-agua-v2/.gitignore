@@ -6,3 +6,4 @@ renders/*.tmp*
 renders/*-fhd.mp4
 renders/*-uhd.mp4
 renders/*-preview.mp4
+renders/.x264*
