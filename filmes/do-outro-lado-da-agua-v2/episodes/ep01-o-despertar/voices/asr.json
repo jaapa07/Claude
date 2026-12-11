@@ -43,5 +43,10 @@
   "texto": "Do lado de lá era noite. Tinha lanternas, um templo dourado e uma estação de trem.",
   "whisper": "Do lado de lá era noite, tinha lanternas, um templo dourado e uma estação de trem.",
   "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Tá vendo aquela estação? Um dia eu te levo lá.",
+  "whisper": "Tá vendo aquela estação? Um dia eu te levo lá.",
+  "concordancia": 1.0
  }
 }
