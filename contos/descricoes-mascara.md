@@ -8,6 +8,24 @@ As vozes agora são de uso comercial (Chatterbox, licença MIT). A linha de cré
 
 ---
 
+## Trailer (15 s) — fixar no topo do perfil
+
+**TikTok / Reels**
+> Em Neo-Kagami, todo mundo ganha uma máscara. A dele nasceu EM BRANCO. 🎭
+> Anime original em 10 episódios de 90 segundos. Começa pelo Ep. 1 no perfil 👉
+> #anime #animeoriginal #mascaraembranco #animebr #trailer #animes90s #fyp #parati
+
+**YouTube Shorts**
+- **Título:** A máscara dele nasceu EM BRANCO… 🎭 | Máscara em Branco (Trailer)
+- **Descrição:**
+  Em Neo-Kagami, todo mundo ganha uma máscara aos quinze anos, e ela cresce com quem você se torna. Quem se entrega ao ódio vira um Devorado. A máscara do Kaito nasceu em branco, e com ela ele vai trazer o irmão de volta.
+  Anime original em 10 episódios de 90 segundos, só aqui no animes90s.
+  ▶️ Assista do começo: playlist "Máscara em Branco – 1ª temporada"
+  🔔 Se inscreva para não perder os próximos animes.
+- **Tags:** anime, anime original, máscara em branco, trailer anime, anime brasileiro, animes90s, shorts
+
+---
+
 ## Ep. 1 — Máscara em Branco
 
 **TikTok / Reels**
