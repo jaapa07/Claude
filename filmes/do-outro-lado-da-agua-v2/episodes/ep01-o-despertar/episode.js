@@ -125,7 +125,7 @@ export const s8 = E => mk(E, RAIN, W => {
 export const s9 = E => mk(E, RAIN, W => {
   const tomi = W.up('tomi'), tomo = W.down('tomo'), H = E.H, WORD = 'amanhã';
   W.water.gold(1);
-  const C = cam([[E.T0, { p: [.004, .0, .09], at: [.004, -.004, -.03] }], [E.T1, { p: [.004, -.004, .075], at: [.004, -.007, -.03] }]]);
+  const C = cam([[E.T0, { p: [.004, .004, .13], at: [.004, .002, -.03] }], [E.T1, { p: [.006, .0, .11], at: [.006, -.001, -.03] }]]);
   return { cam: C,
     act(t) { const off = ss(seg(t, H.out, H.out + 1.2)); W.water.gold(1 - off);
       const wr = seg(t, H.write, H.write + 2.6), back = ss(seg(t, H.write + 3, H.write + 4));

@@ -58,5 +58,30 @@
   "texto": "Não, não. A outra mão. Eu sou o seu reflexo, lembra?",
   "whisper": "Não, não, a outra mão, eu sou o seu reflexo, lembra?",
   "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Que dança é essa? Me ensina!",
+  "whisper": "Que dança é essa? Me ensina!",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Quando os nossos dedos se encontraram na superfície, a água ficou dourada.",
+  "whisper": "Quando os nossos dedos se encontraram na superfície, a água ficou dourada.",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Opa. Isso nunca tinha acontecido.",
+  "whisper": "Opa! Isso nunca tinha acontecido!",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "A luz apagou. E na água ele escreveu uma palavra só.",
+  "whisper": "A luz apagou e na água ele escreveu uma palavra só",
+  "concordancia": 1.0
+ },
+ "L17": {
+  "texto": "Toda água tem dois lados. Eu tinha acabado de descobrir o outro.",
+  "whisper": "Toda a água tem dois lados, eu tinha acabado de descobrir o outro.",
+  "concordancia": 0.96
  }
 }
