@@ -1,0 +1,160 @@
+{
+ "id": "mascara10",
+ "title": "Máscara em Branco · Ep. 10",
+ "final": [
+  "FIM DA PRIMEIRA TEMPORADA",
+  "MÁSCARA EM BRANCO"
+ ],
+ "voices": {
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 505,
+   "speed": 1.02
+  },
+  "kagetsu": {
+   "label": "Kagetsu",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 61,
+   "speed": 0.92,
+   "fx": "echo"
+  },
+  "yume": {
+   "label": "Yume",
+   "instruct": "female, teenager, moderate pitch",
+   "seed": 111,
+   "speed": 1.0
+  },
+  "goda": {
+   "label": "Capitão Gōda",
+   "instruct": "male, middle-aged, very low pitch",
+   "seed": 81,
+   "speed": 0.9
+  },
+  "sora": {
+   "label": "Sora",
+   "instruct": "male, young adult, low pitch",
+   "seed": 71,
+   "speed": 0.98
+  },
+  "estranho": {
+   "label": "???",
+   "instruct": "female, young adult, whisper",
+   "seed": 131,
+   "speed": 0.9,
+   "fx": "echo"
+  }
+ },
+ "lines": [
+  {
+   "id": "g0",
+   "who": "goda",
+   "at": 0.3,
+   "text": "Escolha, garoto. A cidade ou o seu irmão.",
+   "hook": true
+  },
+  {
+   "id": "k0",
+   "who": "kaito",
+   "at": 3.2,
+   "text": "Eu escolho os dois!",
+   "hook": true
+  },
+  {
+   "id": "s0",
+   "who": "sora",
+   "at": 6.6,
+   "text": "Kaito... não odeia ele."
+  },
+  {
+   "id": "s1",
+   "who": "sora",
+   "at": 9.8,
+   "text": "É assim que eles nascem."
+  },
+  {
+   "id": "kg0",
+   "who": "kagetsu",
+   "at": 13.4,
+   "text": "Há quinhentos anos, o ódio me devorou."
+  },
+  {
+   "id": "kg1",
+   "who": "kagetsu",
+   "at": 17.4,
+   "text": "Não repita o meu erro."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 22.2,
+   "text": "Uma máscara em branco não é vazia."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 26.0,
+   "text": "Nela cabe todo mundo."
+  },
+  {
+   "id": "y0",
+   "who": "yume",
+   "at": 33.2,
+   "text": "Os Devorados... estão voltando a ser gente!"
+  },
+  {
+   "id": "g1",
+   "who": "goda",
+   "at": 39.6,
+   "text": "Não! A minha força!"
+  },
+  {
+   "id": "g2",
+   "who": "goda",
+   "at": 45.8,
+   "text": "Eu só queria que tivessem medo de mim. Não deles."
+  },
+  {
+   "id": "y1",
+   "who": "yume",
+   "at": 50.8,
+   "text": "Acabou, capitão."
+  },
+  {
+   "id": "kg2",
+   "who": "kagetsu",
+   "at": 55.4,
+   "text": "O meu ódio terminou em você, garoto."
+  },
+  {
+   "id": "kg3",
+   "who": "kagetsu",
+   "at": 59.4,
+   "text": "Obrigado."
+  },
+  {
+   "id": "k3",
+   "who": "kaito",
+   "at": 61.8,
+   "text": "Kagetsu!"
+  },
+  {
+   "id": "s2",
+   "who": "sora",
+   "at": 69.0,
+   "text": "E agora, irmão?"
+  },
+  {
+   "id": "k4",
+   "who": "kaito",
+   "at": 71.4,
+   "text": "Agora a gente vive com o rosto que tem."
+  },
+  {
+   "id": "x0",
+   "who": "estranho",
+   "at": 82.4,
+   "text": "Mil rostos... e nenhum é seu."
+  }
+ ]
+}
