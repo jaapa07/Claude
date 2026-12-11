@@ -1,0 +1,27 @@
+{
+ "L1": {
+  "texto": "Eu escrevi uma carta de amor. Meu reflexo leu primeiro.",
+  "whisper": "Eu escrevi uma carta de amor, meu reflexo leu primeiro.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Era pra Lara, da minha turma. Três linhas. Reescrevi vinte vezes.",
+  "whisper": "Era pra Lara, da minha turma. Três linhas, reescrevi vinte vezes.",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "No recreio, o bilhete escorregou e caiu no bebedouro.",
+  "whisper": "No recreio o bilhete escorregou e caiu no bebedouro.",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Opa! Chegou correspondência!",
+  "whisper": "Opa! Chegou a correspondência!",
+  "concordancia": 0.857
+ },
+ "L5": {
+  "texto": "Querida Aral. Você é a menina mais adnil da sala.",
+  "whisper": "Querida Aral, você é a menina mais adnil da sala.",
+  "concordancia": 1.0
+ }
+}

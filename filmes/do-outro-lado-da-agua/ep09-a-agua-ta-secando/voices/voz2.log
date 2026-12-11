@@ -2,3 +2,7 @@
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3425.19it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 227/527 [00:00<00:00, 2265.37it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2975.99it/s]
 L15: 2.78s  1.00  «Plano A, mangueira! Plano B, mangueira mais rápido!»
+L16: 2.43s  0.88  «Hum, água de samambaia, tem gosto de terra!»
+L17: 1.91s  1.00  «Olha a minha cara de pato molhado!»
+L18: 2.11s  1.00  «Se eu sumir, cuida da Haru pra mim, tá?»
+dur total 49.2 s · abaixo de 0.85: ['L2']

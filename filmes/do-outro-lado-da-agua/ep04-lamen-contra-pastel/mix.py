@@ -105,7 +105,7 @@ def master(music, vo):
     music = music * db(-6 * speak)[:, None]
     mix = music + fx + vo[:, None]
     mix *= env_lin([(0, 1), (DUR - .5, 1), (DUR, 0), (DUR + 1, 0)])[:, None]
-    mix = np.stack([limit(mix[:, c], .89) for c in (0, 1)], 1)
+    mix *= db(-.9); mix = np.stack([limit(mix[:, c], .89) for c in (0, 1)], 1)
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     sf.write(os.path.join(HERE, 'out', 'mix.wav'), mix[:int(DUR * SR)].astype(np.float32), SR); print('full', DUR)
     print('instruments', sorted({e['inst'] for e in ev}))

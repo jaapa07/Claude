@@ -73,5 +73,20 @@
   "texto": "Plano A: mangueira. Plano B: mangueira mais rápido!",
   "whisper": "Plano A, mangueira! Plano B, mangueira mais rápido!",
   "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Hmm... água de samambaia. Tem gosto de terra.",
+  "whisper": "Hum, água de samambaia, tem gosto de terra!",
+  "concordancia": 0.875
+ },
+ "L17": {
+  "texto": "Olha a minha cara de pato molhado!",
+  "whisper": "Olha a minha cara de pato molhado!",
+  "concordancia": 1.0
+ },
+ "L18": {
+  "texto": "Se eu sumir, cuida da Haru pra mim, tá?",
+  "whisper": "Se eu sumir, cuida da Haru pra mim, tá?",
+  "concordancia": 1.0
  }
 }
