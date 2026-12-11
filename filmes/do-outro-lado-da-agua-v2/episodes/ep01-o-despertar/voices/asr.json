@@ -8,5 +8,10 @@
   "texto": "Meu nome é Tomi. Faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
   "whisper": "Meu nome é Tommy, faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
   "concordancia": 0.952
+ },
+ "L3": {
+  "texto": "Até que, numa manhã de chuva, eu parei diante de uma poça.",
+  "whisper": "Até que, numa manhã de chuva eu parei diante de uma poça.",
+  "concordancia": 1.0
  }
 }
