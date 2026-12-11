@@ -12,6 +12,7 @@ from faster_whisper import WhisperModel
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFS = sys.argv[1]; ALIAS = {"devorado": "sora"}
+OUTDIR = os.environ.get("OUTDIR")  # grava fora do repositório e copia no fim (opcional)
 ONLY = set(filter(None, os.environ.get("ONLY", "").split(",")))
 tts = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 asr = WhisperModel("small", device="cpu", compute_type="int8")
@@ -30,6 +31,8 @@ for sid in sys.argv[2:]:
     vdir = f"{ROOT}/public/voice/{sid}"; man = json.load(open(f"{vdir}/manifest.json"))
     for ln in spec["lines"]:
         if ONLY and ln["id"] not in ONLY: continue
+        odir = f"{OUTDIR}/{sid}" if OUTDIR else vdir; os.makedirs(odir, exist_ok=True)
+        if OUTDIR and os.path.exists(f"{odir}/{ln['id']}.mp3"): continue
         who = ALIAS.get(ln["who"], ln["who"]); ref = f"{REFS}/{who}_ref.wav"
         txt = ln.get("say", ln["text"]).replace("Gōda", "Gôda"); ex, cfg = style(txt)
         best = (-1, None, "")
@@ -44,7 +47,7 @@ for sid in sys.argv[2:]:
             if r >= 0.8: break
         r, trim, t = best; target = man[ln["id"]]; d = dur(trim)
         tempo = min(1.45, max(0.7, d / target))
-        out = f"{vdir}/{ln['id']}.mp3"
+        out = f"{odir}/{ln['id']}.mp3"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", trim, "-af",
             f"rubberband=tempo={tempo:.4f},apad=whole_dur={target:.3f},atrim=0:{target:.3f},loudnorm=I=-16:TP=-1.5:LRA=7",
             "-ar", "48000", "-ac", "1", "-b:a", "160k", out], check=True)
