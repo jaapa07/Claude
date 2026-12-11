@@ -23,5 +23,25 @@
   "texto": "Então eu subi no ônibus, e me curvei.",
   "whisper": "Então eu subi no ônibus e me curvei.",
   "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Opa, opa! O menino passou mal! Segura que eu vou parar!",
+  "whisper": "Opa, opa, o menino passou mal, segura que eu vou parar.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Ele freou. O ônibus inteiro foi pra frente.",
+  "whisper": "Ele freou, o ônibus inteiro foi pra frente.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Tá tudo bem, filho? Tá tonto?",
+  "whisper": "Tá tudo bem filho, tá tonto?",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Tô bem. Eu só estava agradecendo.",
+  "whisper": "Tô bem, eu só estava agradecendo.",
+  "concordancia": 1.0
  }
 }
