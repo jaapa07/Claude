@@ -35,6 +35,7 @@ for sid in sys.argv[2:]:
         if OUTDIR and os.path.exists(f"{odir}/{ln['id']}.mp3"): continue
         who = ALIAS.get(ln["who"], ln["who"]); ref = f"{REFS}/{who}_ref.wav"
         txt = ln.get("say", ln["text"]).replace("Gōda", "Gôda"); ex, cfg = style(txt)
+        if os.environ.get("SAY"): txt = os.environ["SAY"]
         if os.environ.get("EXAG"): ex, cfg = float(os.environ["EXAG"]), float(os.environ.get("CFG", cfg))
         best = (-1, None, "")
         for attempt in range(4):
