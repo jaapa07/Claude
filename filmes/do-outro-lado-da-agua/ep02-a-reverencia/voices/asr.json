@@ -43,5 +43,35 @@
   "texto": "Tô bem. Eu só estava agradecendo.",
   "whisper": "Tô bem, eu só estava agradecendo.",
   "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Agradecendo? Ô rapaz. Ninguém me agradece faz trinta anos.",
+  "whisper": "Agradecendo? Oh, rapaz, ninguém me agradece faz 30 anos.",
+  "concordancia": 0.778
+ },
+ "L11": {
+  "texto": "E aí, o ônibus inteiro aplaudiu.",
+  "whisper": "E aí o ônibus inteiro aplaudiu.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Viu? Eu sou um gênio.",
+  "whisper": "Viu? Eu sou um gênio!",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "Desde então, toda manhã, o Seu Valdir buzina duas vezes.",
+  "whisper": "Desde então toda manhã o seu Valdir buzina duas vezes.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Bom dia, japonês educado!",
+  "whisper": "Bom dia, japonês educado.",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "E eu me curvo. Só um pouquinho. Pra ele não frear.",
+  "whisper": "E eu me curvo, só um pouquinho, pra ele não frear",
+  "concordancia": 1.0
  }
 }
