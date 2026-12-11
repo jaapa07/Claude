@@ -10,6 +10,27 @@ Quatro curtas animados originais, verticais (1080×1920, 60 fps, 90 s), com voze
 | `videos/o-reino-dentro-da-gota.mp4` | Um reino inteiro vive dentro de uma gota de chuva que está caindo. | "Dentro desta gota de chuva existe um reino inteiro. E ele está caindo." |
 | `videos/o-garoto-da-raposa-de-fogo.mp4` | Kaito, o garoto que a vila despreza porque carrega selada uma raposa de fogo, reprova no exame, é enganado por um traidor e desperta o poder para salvar o mestre Hiro. História original no estilo de anime ninja. | "Toda a vila odeia esse garoto. Nenhum deles sabe o que ele carrega dentro." |
 
+## Série: Máscara em Branco (1ª temporada, 10 episódios)
+
+Anime original criado em conjunto: em Neo-Kagami todo mundo usa uma máscara que molda a sua força com o tempo; quem é tomado pelo ódio e comete um crime racha a máscara e vira um Devorado. Kaito carrega uma máscara em branco ligada ao espírito do guerreiro Kagetsu — e o irmão dele, Sora, é devorado pelo ódio.
+
+| Ep. | Vídeo | Título |
+|---|---|---|
+| 1 | `videos/mascara-ep01.mp4` | Máscara em Branco (piloto) |
+| 2 | `videos/mascara-ep02.mp4` | A Voz na Máscara |
+| 3 | `videos/mascara-ep03.mp4` | A Garota da Máscara de Raposa |
+| 4 | `videos/mascara-ep04.mp4` | A Primeira Rachadura |
+| 5 | `videos/mascara-ep05.mp4` | O Capitão Sem Rachaduras |
+| 6 | `videos/mascara-ep06.mp4` | Mil Rostos |
+| 7 | `videos/mascara-ep07.mp4` | A Torre do Silêncio |
+| 8 | `videos/mascara-ep08.mp4` | Dentro da Máscara do Tigre |
+| 9 | `videos/mascara-ep09.mp4` | O Festival das Máscaras |
+| 10 | `videos/mascara-ep10.mp4` | O Último Rosto |
+
+Cada episódio tem 90 s, vertical, gancho nos primeiros 5 s e gancho final. Capas em `videos/capa-mascaraNN.jpg`; histórias em `src/stories/mascaraNN.js` e `public/stories/mascaraNN.json`.
+
+**Uso não comercial:** as vozes OmniVoice são CC-BY-NC.
+
 Capas: `videos/capa-<historia>.jpg` (também embutidas nos MP4).
 
 ## Como funciona
@@ -23,7 +44,7 @@ Capas: `videos/capa-<historia>.jpg` (também embutidas nos MP4).
 
 ```sh
 npm install
-npm run dev                                   # pré-visualização (?story=dragao|farol|gota|ninja)
+npm run dev                                   # pré-visualização (?story=dragao|farol|gota|ninja|mascara01..10)
 python3 tools/voice_vs.py gota                # gera vozes (VoiceStudio em 127.0.0.1:3900)
 node tools/audio.mjs --story gota             # mixagem de pré-visualização
 node tools/verify.mjs --story gota 30,2500    # determinismo
