@@ -53,7 +53,7 @@
    "text": "Gōda guardava um exército.",
    "hook": true,
    "say": "Gôda guardava um exército.",
-   "seed": 101
+   "seed": 303
   },
   {
    "id": "y1",
@@ -65,13 +65,15 @@
    "id": "k1",
    "who": "kaito",
    "at": 9.6,
-   "text": "Meu irmão está lá dentro. Eu vou."
+   "text": "Meu irmão está lá dentro. Eu vou.",
+   "seed": 909
   },
   {
    "id": "y2",
    "who": "yume",
    "at": 12.8,
-   "text": "Então a gente vai junto."
+   "text": "Então a gente vai junto.",
+   "seed": 202
   },
   {
    "id": "kg1",
@@ -95,7 +97,8 @@
    "id": "k2",
    "who": "kaito",
    "at": 27.2,
-   "text": "Não são monstros. São pessoas."
+   "text": "Não são monstros. São pessoas.",
+   "seed": 202
   },
   {
    "id": "g1",
@@ -125,7 +128,8 @@
    "id": "k3",
    "who": "kaito",
    "at": 46.6,
-   "text": "Sora. Sou eu, o Kaito."
+   "text": "Sora. Sou eu, o Kaito.",
+   "seed": 909
   },
   {
    "id": "k4",
@@ -161,7 +165,8 @@
    "id": "y5",
    "who": "yume",
    "at": 69.6,
-   "text": "Kaito, sai daí!"
+   "text": "Kaito, sai daí!",
+   "seed": 707
   },
   {
    "id": "g6",
