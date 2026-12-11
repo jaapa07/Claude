@@ -68,5 +68,30 @@
   "texto": "Eu avisei. Ela fala tudo. Só que sem som.",
   "whisper": "Eu avisei, ela fala tudo, só que sem som.",
   "concordancia": 1.0
+ },
+ "A1": {
+  "texto": "Relaxa. Eu sou o cara mais engraçado da rua inteira.",
+  "whisper": "Relaxa! Eu sou o cara mais engraçado da rua inteira!",
+  "concordancia": 1.0
+ },
+ "A2": {
+  "texto": "Esse barulhinho aí é o Japão inteiro em silêncio.",
+  "whisper": "Esse barulhinho aí é o Japão inteiro em silêncio.",
+  "concordancia": 1.0
+ },
+ "A3": {
+  "texto": "Como assim? Ela nem abriu a boca!",
+  "whisper": "Como assim? Ela nem abriu a boca!",
+  "concordancia": 1.0
+ },
+ "A4": {
+  "texto": "No nove, a bola do Juninho caiu. A lanterna da Haru nem balançou.",
+  "whisper": "No 9 a bola do Juninho caiu, a lanterna da Haru nem balançou.",
+  "concordancia": 0.923
+ },
+ "A5": {
+  "texto": "Ele abriu a boca. Fechou. Abriu de novo. Nada.",
+  "whisper": "Ele abriu a boca, fechou, abriu de novo, nada?",
+  "concordancia": 1.0
  }
 }

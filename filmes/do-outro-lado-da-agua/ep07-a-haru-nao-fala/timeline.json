@@ -8,117 +8,157 @@
  "L": {
   "L1": {
    "at": 0.3,
-   "dur": 5.19,
-   "end": 5.49,
+   "dur": 3.434,
+   "end": 3.734,
    "who": "tomi"
   },
   "L2": {
-   "at": 6.31,
-   "dur": 4.91,
-   "end": 11.22,
+   "at": 4.75,
+   "dur": 3.167,
+   "end": 7.917,
    "who": "tomi"
   },
   "L3": {
-   "at": 12.87,
-   "dur": 5.47,
-   "end": 18.34,
+   "at": 9.96,
+   "dur": 3.979,
+   "end": 13.939,
    "who": "juninho"
   },
   "L4": {
-   "at": 19.04,
-   "dur": 4.02,
-   "end": 23.06,
+   "at": 14.67,
+   "dur": 2.358,
+   "end": 17.028,
    "who": "tomo"
   },
-  "L5": {
-   "at": 24.12,
-   "dur": 4.36,
-   "end": 28.48,
+  "A1": {
+   "at": 17.61,
+   "dur": 2.942,
+   "end": 20.552,
    "who": "juninho"
   },
+  "L5": {
+   "at": 21.71,
+   "dur": 3.073,
+   "end": 24.783,
+   "who": "juninho"
+  },
+  "A2": {
+   "at": 27.12,
+   "dur": 2.218,
+   "end": 29.338,
+   "who": "tomo"
+  },
   "L6": {
-   "at": 31.06,
-   "dur": 4.43,
-   "end": 35.49,
+   "at": 32.25,
+   "dur": 2.771,
+   "end": 35.021,
    "who": "tomi"
   },
   "L7": {
-   "at": 36.55,
-   "dur": 2.84,
-   "end": 39.39,
+   "at": 36.33,
+   "dur": 2.067,
+   "end": 38.397,
    "who": "juninho"
   },
   "L8": {
-   "at": 41.03,
-   "dur": 4.22,
-   "end": 45.25,
+   "at": 40.44,
+   "dur": 2.533,
+   "end": 42.973,
    "who": "tomi"
   },
+  "A3": {
+   "at": 43.84,
+   "dur": 2.027,
+   "end": 45.867,
+   "who": "juninho"
+  },
   "L9": {
-   "at": 47.6,
-   "dur": 3.81,
-   "end": 51.41,
+   "at": 48.49,
+   "dur": 2.64,
+   "end": 51.13,
    "who": "juninho"
   },
   "L10": {
-   "at": 53.99,
-   "dur": 4.36,
-   "end": 58.35,
+   "at": 52.88,
+   "dur": 2.584,
+   "end": 55.464,
    "who": "tomo"
   },
+  "A4": {
+   "at": 56.92,
+   "dur": 3.068,
+   "end": 59.988,
+   "who": "tomi"
+  },
   "L11": {
-   "at": 60.7,
-   "dur": 2.84,
-   "end": 63.54,
+   "at": 62.61,
+   "dur": 1.956,
+   "end": 64.566,
    "who": "tomi"
   },
   "L12": {
-   "at": 65.42,
-   "dur": 4.22,
-   "end": 69.64,
+   "at": 66.89,
+   "dur": 2.624,
+   "end": 69.514,
    "who": "tomi"
   },
   "L13": {
-   "at": 72.46,
-   "dur": 4.36,
-   "end": 76.82,
+   "at": 72.72,
+   "dur": 2.437,
+   "end": 75.157,
+   "who": "tomi"
+  },
+  "A5": {
+   "at": 76.03,
+   "dur": 2.271,
+   "end": 78.301,
    "who": "tomi"
   },
   "L14": {
-   "at": 79.17,
-   "dur": 3.33,
-   "end": 82.5,
+   "at": 80.63,
+   "dur": 1.867,
+   "end": 82.497,
    "who": "tomo"
   }
  },
  "HIT": {
   "L1": 0.3,
-  "L1_e": 5.49,
-  "L2": 6.31,
-  "L2_e": 11.22,
-  "L3": 12.87,
-  "L3_e": 18.34,
-  "L4": 19.04,
-  "L4_e": 23.06,
-  "L5": 24.12,
-  "L5_e": 28.48,
-  "L6": 31.06,
-  "L6_e": 35.49,
-  "L7": 36.55,
-  "L7_e": 39.39,
-  "L8": 41.03,
-  "L8_e": 45.25,
-  "L9": 47.6,
-  "L9_e": 51.41,
-  "L10": 53.99,
-  "L10_e": 58.35,
-  "L11": 60.7,
-  "L11_e": 63.54,
-  "L12": 65.42,
-  "L12_e": 69.64,
-  "L13": 72.46,
-  "L13_e": 76.82,
-  "L14": 79.17,
+  "L1_e": 3.73,
+  "L2": 4.75,
+  "L2_e": 7.92,
+  "L3": 9.96,
+  "L3_e": 13.94,
+  "L4": 14.67,
+  "L4_e": 17.03,
+  "A1": 17.61,
+  "A1_e": 20.55,
+  "L5": 21.71,
+  "L5_e": 24.78,
+  "A2": 27.12,
+  "A2_e": 29.34,
+  "L6": 32.25,
+  "L6_e": 35.02,
+  "L7": 36.33,
+  "L7_e": 38.4,
+  "L8": 40.44,
+  "L8_e": 42.97,
+  "A3": 43.84,
+  "A3_e": 45.87,
+  "L9": 48.49,
+  "L9_e": 51.13,
+  "L10": 52.88,
+  "L10_e": 55.46,
+  "A4": 56.92,
+  "A4_e": 59.99,
+  "L11": 62.61,
+  "L11_e": 64.57,
+  "L12": 66.89,
+  "L12_e": 69.51,
+  "L13": 72.72,
+  "L13_e": 75.16,
+  "A5": 76.03,
+  "A5_e": 78.3,
+  "L14": 80.63,
   "L14_e": 82.5,
   "M": 83.6
  },
@@ -135,27 +175,27 @@
   ],
   [
    "S2",
-   12.37,
+   9.46,
    "cut"
   ],
   [
    "S3",
-   30.56,
+   31.75,
    "cut"
   ],
   [
    "S4",
-   47.1,
+   47.99,
    "cut"
   ],
   [
    "S5",
-   60.2,
+   62.11,
    "dissolve"
   ],
   [
    "S6",
-   78.67,
+   80.13,
    "cut"
   ],
   [
@@ -168,111 +208,151 @@
   {
    "id": "L1",
    "t0": 0.18,
-   "t1": 5.94,
+   "t1": 4.184,
    "who": "tomi",
    "html": "A Haru nunca disse <em>uma palavra</em>. Mesmo assim, ela <em>ganhou a discussão</em>.",
    "text": "A Haru nunca disse uma palavra. Mesmo assim, ela ganhou a discussão."
   },
   {
    "id": "L2",
-   "t0": 6.19,
-   "t1": 11.67,
+   "t0": 4.63,
+   "t1": 8.367,
    "who": "tomi",
    "html": "A Haru é a melhor amiga do Tomo. Ela mora do <em>lado de lá</em> da água.",
    "text": "A Haru é a melhor amiga do Tomo. Ela mora do lado de lá da água."
   },
   {
    "id": "L3",
-   "t0": 12.75,
-   "t1": 18.79,
+   "t0": 9.84,
+   "t1": 14.389,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Ela não fala? Deixa comigo. Eu faço qualquer pessoa rir em <em>10 segundos</em>!",
    "text": "Ela não fala? Deixa comigo. Eu faço qualquer pessoa rir em 10 segundos!"
   },
   {
    "id": "L4",
-   "t0": 18.92,
-   "t1": 23.51,
+   "t0": 14.55,
+   "t1": 17.478,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Boa sorte. Ela não ri nem de mim. E eu sou <em>hilário</em>.",
    "text": "Boa sorte. Ela não ri nem de mim. E eu sou hilário."
   },
   {
+   "id": "A1",
+   "t0": 17.49,
+   "t1": 21.002,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Relaxa. Eu sou o cara <em>mais engraçado</em> da rua inteira.",
+   "text": "Relaxa. Eu sou o cara mais engraçado da rua inteira."
+  },
+  {
    "id": "L5",
-   "t0": 24.0,
-   "t1": 28.93,
+   "t0": 21.59,
+   "t1": 25.233,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Por que o japonês atravessou a rua? Pra chegar no <em>Japão</em>!",
    "text": "Por que o japonês atravessou a rua? Pra chegar no Japão!"
   },
   {
+   "id": "A2",
+   "t0": 27.0,
+   "t1": 29.788,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span>Esse barulhinho aí é o <em>Japão inteiro</em> em silêncio.",
+   "text": "Esse barulhinho aí é o Japão inteiro em silêncio."
+  },
+  {
    "id": "L6",
-   "t0": 30.94,
-   "t1": 35.94,
+   "t0": 32.13,
+   "t1": 35.471,
    "who": "tomi",
    "html": "<em>Silêncio.</em> Do lado de lá, a Haru levantou <em>uma sobrancelha</em>.",
    "text": "Silêncio. Do lado de lá, a Haru levantou uma sobrancelha."
   },
   {
    "id": "L7",
-   "t0": 36.43,
-   "t1": 39.84,
+   "t0": 36.21,
+   "t1": 38.847,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Tá bom. Careta <em>nível profissional</em>!",
    "text": "Tá bom. Careta nível profissional!"
   },
   {
    "id": "L8",
-   "t0": 40.91,
-   "t1": 45.7,
+   "t0": 40.32,
+   "t1": 43.423,
    "who": "tomi",
    "html": "Ela respondeu com uma careta <em>melhor</em>. Sem mexer a boca.",
    "text": "Ela respondeu com uma careta melhor. Sem mexer a boca."
   },
   {
+   "id": "A3",
+   "t0": 43.72,
+   "t1": 46.317,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span>Como assim? Ela <em>nem abriu a boca</em>!",
+   "text": "Como assim? Ela nem abriu a boca!"
+  },
+  {
    "id": "L9",
-   "t0": 47.48,
-   "t1": 51.86,
+   "t0": 48.37,
+   "t1": 51.58,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span><em>Embaixadinha!</em> Olha isso! 1, 2, 3, 4!",
    "text": "Embaixadinha! Olha isso! 1, 2, 3, 4!"
   },
   {
    "id": "L10",
-   "t0": 53.87,
-   "t1": 58.8,
+   "t0": 52.76,
+   "t1": 55.914,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Ela equilibra uma <em>lanterna na cabeça</em> desde os 6 anos.",
    "text": "Ela equilibra uma lanterna na cabeça desde os 6 anos."
   },
   {
+   "id": "A4",
+   "t0": 56.8,
+   "t1": 60.438,
+   "who": "tomi",
+   "html": "No 9, a bola do Juninho <em>caiu</em>. A lanterna da Haru <em>nem balançou</em>.",
+   "text": "No 9, a bola do Juninho caiu. A lanterna da Haru nem balançou."
+  },
+  {
    "id": "L11",
-   "t0": 60.58,
-   "t1": 63.99,
+   "t0": 62.49,
+   "t1": 65.016,
    "who": "tomi",
    "html": "Aí a Haru bateu palma. <em>Uma vez só.</em>",
    "text": "Aí a Haru bateu palma. Uma vez só."
   },
   {
    "id": "L12",
-   "t0": 65.3,
-   "t1": 70.09,
+   "t0": 66.77,
+   "t1": 69.964,
    "who": "tomi",
    "html": "E <em>todas as lanternas</em> do lago acenderam ao mesmo tempo.",
    "text": "E todas as lanternas do lago acenderam ao mesmo tempo."
   },
   {
    "id": "L13",
-   "t0": 72.34,
-   "t1": 77.27,
+   "t0": 72.6,
+   "t1": 75.607,
    "who": "tomi",
    "html": "Pela primeira vez na vida, o Juninho ficou <em>sem palavras</em>.",
    "text": "Pela primeira vez na vida, o Juninho ficou sem palavras."
   },
   {
+   "id": "A5",
+   "t0": 75.91,
+   "t1": 78.751,
+   "who": "tomi",
+   "html": "Ele abriu a boca. Fechou. Abriu de novo. <em>Nada.</em>",
+   "text": "Ele abriu a boca. Fechou. Abriu de novo. Nada."
+  },
+  {
    "id": "L14",
-   "t0": 79.05,
-   "t1": 82.95,
+   "t0": 80.51,
+   "t1": 82.947,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Eu avisei. Ela fala <em>tudo</em>. Só que <em>sem som</em>.",
    "text": "Eu avisei. Ela fala tudo. Só que sem som."
