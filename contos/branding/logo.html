@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:B;src:url(fonts/bebas.woff2) format('woff2')}
+html,body{margin:0;padding:0;background:transparent}
+svg{display:block}
+</style></head><body>
+<svg id="defs" width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#ff2d55"/><stop offset="1" stop-color="#ff8a00"/>
+  </linearGradient>
+  <linearGradient id="maskG" x1="0" y1="0" x2="0.35" y2="1">
+   <stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#eef0f6"/><stop offset="1" stop-color="#c9ccd8"/>
+  </linearGradient>
+  <radialGradient id="bg" cx="0.5" cy="0.42" r="0.75">
+   <stop offset="0" stop-color="#241a35"/><stop offset="0.55" stop-color="#120e1c"/><stop offset="1" stop-color="#08070d"/>
+  </radialGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+   <feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+   <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+  </filter>
+  <!-- emblem: stopwatch ring + blank mask, drawn in a 1000x1000 box -->
+  <g id="emblem">
+   <!-- crown button of the stopwatch -->
+   <rect x="462" y="26" width="76" height="40" rx="10" fill="url(#hot)"/>
+   <rect x="488" y="62" width="24" height="34" fill="url(#hot)"/>
+   <!-- track -->
+   <circle cx="500" cy="530" r="400" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="34"/>
+   <!-- 90-second arc: three quarters of the dial, starting at 12 o'clock -->
+   <circle cx="500" cy="530" r="400" fill="none" stroke="url(#hot)" stroke-width="34" stroke-linecap="round"
+     stroke-dasharray="1885 2513" transform="rotate(-90 500 530)" filter="url(#glow)"/>
+   <!-- tick marks in the last quarter -->
+   <g stroke="#ffffff" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round">
+    <line x1="500" y1="170" x2="500" y2="196" transform="rotate(-70 500 530)"/>
+    <line x1="500" y1="170" x2="500" y2="196" transform="rotate(-50 500 530)"/>
+    <line x1="500" y1="170" x2="500" y2="196" transform="rotate(-30 500 530)"/>
+   </g>
+   <!-- mask -->
+   <g filter="url(#shadow)">
+    <path d="M500 232 C 672 232 742 352 732 488 C 721 640 616 776 500 826 C 384 776 279 640 268 488 C 258 352 328 232 500 232 Z" fill="url(#maskG)"/>
+   </g>
+   <!-- soft side shading -->
+   <path d="M500 826 C 616 776 721 640 732 488 C 742 380 700 290 610 252 C 680 320 700 420 690 520 C 676 650 600 760 500 826 Z" fill="#9aa0b4" fill-opacity="0.22"/>
+   <!-- eyes -->
+   <path d="M352 486 Q 418 446 478 512 Q 404 532 352 486 Z" fill="#0d0b14"/>
+   <path d="M648 486 Q 582 446 522 512 Q 596 532 648 486 Z" fill="#0d0b14"/>
+   <!-- forehead mark -->
+   <path d="M500 300 L 522 352 L 500 404 L 478 352 Z" fill="url(#hot)"/>
+   <!-- single crack, the series motif -->
+   <path d="M600 600 L 632 640 L 618 668 L 652 716" fill="none" stroke="#5b5f73" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7"/>
+  </g>
+ </defs>
+</svg>
+
+<!-- 1) PROFILE ICON 1080x1080 (circle-safe) -->
+<svg id="icon" width="1080" height="1080" viewBox="0 0 1080 1080" style="display:none">
+ <rect width="1080" height="1080" fill="url(#bg)"/>
+ <use href="#emblem" transform="translate(115 70) scale(0.85)"/>
+ <text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="900" font-size="92" letter-spacing="-2" fill="#fff">animes<tspan fill="url(#hot)">90s</tspan></text>
+</svg>
+
+<!-- 1b) ICON WITHOUT TEXT (for watermark / small sizes) -->
+<svg id="mark" width="1080" height="1080" viewBox="0 0 1080 1080" style="display:none">
+ <rect width="1080" height="1080" fill="url(#bg)"/>
+ <use href="#emblem" transform="translate(40 15) scale(1.0)"/>
+</svg>
+
+<!-- 2) HORIZONTAL WORDMARK, transparent -->
+<svg id="word" width="2400" height="640" viewBox="0 0 2400 640" style="display:none">
+ <use href="#emblem" transform="translate(40 20) scale(0.6)"/>
+ <text x="700" y="388" font-family="M" font-weight="900" font-size="300" letter-spacing="-8" fill="#fff">animes<tspan fill="url(#hot)">90s</tspan></text>
+ <text x="712" y="500" font-family="M" font-weight="800" font-size="62" letter-spacing="20" fill="#fff" fill-opacity="0.72">ANIMES ORIGINAIS EM 90 SEGUNDOS</text>
+</svg>
+
+<!-- 3) YOUTUBE BANNER 2560x1440 (safe area 1546x423 centred) -->
+<svg id="banner" width="2560" height="1440" viewBox="0 0 2560 1440" style="display:none">
+ <rect width="2560" height="1440" fill="url(#bg)"/>
+ <g stroke="url(#hot)" stroke-opacity="0.18" stroke-width="6">
+  <line x1="-200" y1="1300" x2="900" y2="200"/><line x1="-100" y1="1440" x2="1050" y2="290"/>
+  <line x1="1700" y1="1250" x2="2800" y2="150"/><line x1="1820" y1="1400" x2="2900" y2="320"/>
+ </g>
+ <use href="#emblem" transform="translate(540 545) scale(0.37)" />
+ <text x="935" y="735" font-family="M" font-weight="900" font-size="172" letter-spacing="-5" fill="#fff">animes<tspan fill="url(#hot)">90s</tspan></text>
+ <text x="942" y="812" font-family="M" font-weight="800" font-size="35" letter-spacing="8.5" fill="#fff" fill-opacity="0.72">ANIMES ORIGINAIS EM 90 SEGUNDOS</text>
+ <text x="942" y="866" font-family="M" font-weight="800" font-size="28" letter-spacing="8" fill="url(#hot)">NOVOS EPISÓDIOS TODA SEMANA</text>
+</svg>
+
+<!-- 4) VIDEO WATERMARK, transparent, small -->
+<svg id="wm" width="600" height="160" viewBox="0 0 600 160" style="display:none">
+ <use href="#emblem" transform="translate(4 2) scale(0.155)"/>
+ <text x="170" y="104" font-family="M" font-weight="900" font-size="74" letter-spacing="-2" fill="#fff">animes<tspan fill="url(#hot)">90s</tspan></text>
+</svg>
+<script>
+const id=new URLSearchParams(location.search).get('v')||'icon';
+document.getElementById(id).style.display='block';
+</script>
+</body></html>
