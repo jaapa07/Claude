@@ -136,7 +136,8 @@
       "at": 70.4,
       "text": "Gōda! Acabou!",
       "say": "Gôda! Acabou!",
-      "num_step": 48
+      "seed": 77,
+      "note": "gerada por clonagem (ref: mascara03/k3), seed 77"
     },
     {
       "id": "g4",
