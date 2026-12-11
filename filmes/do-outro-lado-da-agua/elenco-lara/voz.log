@@ -1,0 +1,5 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2016.72it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 236/313 [00:00<00:00, 2357.39it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 2995.23it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 250/527 [00:00<00:00, 2495.02it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3516.91it/s]
+lara: 5.29s  1.00  «Oi, eu sou a Lara. Eu sento na terceira fila, perto da janela, e adoro desenhar no caderno.»
+dur total 5.3 s · abaixo de 0.85: nenhuma

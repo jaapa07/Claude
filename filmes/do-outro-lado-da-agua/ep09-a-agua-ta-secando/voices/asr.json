@@ -8,5 +8,65 @@
   "texto": "Começou numa terça. Trinta e oito graus, e um mês sem chover.",
   "whisper": "Começou numa terça, 38 graus e um mês sem chover.",
   "concordancia": 0.818
+ },
+ "L3": {
+  "texto": "Tomi... tá me ouvindo? A poça tá ficando rasa.",
+  "whisper": "Tomy, tá me ouvindo, a poça tá ficando rasa.",
+  "concordancia": 0.889
+ },
+ "L4": {
+  "texto": "A voz dele estava fraquinha. E ele estava ficando transparente.",
+  "whisper": "A voz dele estava fraquinha, e ele estava ficando transparente.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Calma! Água a gente arruma. Eu conheço todas as torneiras do bairro!",
+  "whisper": "Calma! Água a gente arruma! Eu conheço todas as torneiras do bairro!",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Primeiro, a mangueira da Dona Cida.",
+  "whisper": "Primeiro a mangueira da dona Cida",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Meninos! Essa água é das minhas samambaias!",
+  "whisper": "Meninos, essa água é das minhas samambaias.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Depois, o balde da padaria. O Juninho tropeçou no meio do caminho.",
+  "whisper": "Depois o balde da padaria. O Juninho tropeçou no meio do caminho.",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Foi estratégico! Agora a calçada inteira é uma poça!",
+  "whisper": "Foi estratégico, agora a calçada inteira é uma poça!",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Melhorou. Mas com esse sol, até de noite ela seca.",
+  "whisper": "Melhorou, mas com esse sol até de noite ela seca.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "Aí eu percebi. Toda vez que eu ria com o Juninho, o Tomo apagava um pouquinho.",
+  "whisper": "Aí eu percebi, toda vez que eu ria com o Juninho, o tomo apagava um pouquinho.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Não para de rir por minha causa, tá? Isso é uma ordem.",
+  "whisper": "Não para de rir por minha causa, tá? Isso é uma ordem.",
+  "concordancia": 1.0
+ },
+ "L13": {
+  "texto": "No fim da tarde, sobrou uma poça do tamanho de um prato.",
+  "whisper": "No fim da tarde sobrou uma poça do tamanho de um prato.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "E então, pela primeira vez em um mês... o céu fechou.",
+  "whisper": "Então, pela primeira vez em um mês, o céu fechou.",
+  "concordancia": 0.952
  }
 }

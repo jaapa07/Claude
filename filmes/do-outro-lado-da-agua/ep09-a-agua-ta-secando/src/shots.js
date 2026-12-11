@@ -12,7 +12,7 @@ const CX = -.008;                                     // puddle centre
 // puddle half-width over the whole episode (absolute time)
 const PW = monotone([[0, .036], [20, .028], [27, .028], [30, .05], [38, .042], [46.3, .036], [47.2, .085], [54, .07], [62, .05], [72, .03], [80, .016], [90, .013]]);
 // how faded the reflection is (0 solid … 1 gone)
-const LAUGHS = [57.2, 59.6, 61.4];
+const LAUGHS = [57.9, 60.0, 61.6];
 const FD = t => { let f = monotone([[0, .35], [14, .5], [16, .6], [30, .6], [33, .35], [46, .3], [48, .1], [55, .1], [72, .7], [90, .8]])(t);
   if (t > 55 && t < 72) { f = .1; LAUGHS.forEach(a => { f += .17 * ss(seg(t, a, a + .5)); }); f = Math.min(f, lerp(f, .7, seg(t, 64, 72))); }
   return f; };
@@ -111,12 +111,12 @@ export function s6(E) {
   const P = track([[72.1, [CX, .02, .3, CX, .02, -.07]], [80, [CX, .03, .36, CX, .03, -.08]], [90, [CX, .045, .42, CX, .04, -.08]]]);
   return { S, update(t) { aim(S.cam, P(t), t);
       const dk = ss(seg(t, 72, 78)); A.hot.set(.75 * (1 - dk)); A.dusk.set(dk); A.sun.position.set(-.04, lerp(.17, .11, dk), -.2);
-      const st = ss(seg(t, 77.5, 83)); A.storm.set(st); A.dusk.set(dk * (1 - .55 * st)); A.sun.visible = st < .7;
-      A.jun.pose(.03, .002, { dir: -1, k: 1.75, lean: t > 79 ? -.2 : 0, armF: t > 79 ? 2.6 : .3 });
-      tomiTomo(A, t, { x: CX - .006, lean: t > 79 ? -.45 : -.3, armF: t > 79.5 ? 2.4 : .2, tarm: .4 }); puddle(A, t);
+      const st = ss(seg(t, 78.5, 83.5)); A.storm.set(st); A.dusk.set(dk * (1 - .55 * st)); A.sun.visible = st < .7;
+      A.jun.pose(.03, .002, { dir: -1, k: 1.75, lean: t > 80 ? -.2 : 0, armF: t > 80 ? 2.6 : .3 });
+      tomiTomo(A, t, { x: CX - .006, lean: t > 80 ? -.45 : -.3, armF: t > 80.5 ? 2.4 : .2, tarm: t > 76 && t < 79.2 ? 2.7 : .4 }); puddle(A, t);
       const drop = 84.6; ripple(A, CX + .004, t - drop, .9); },
     post() { return POST(F(S, -.03), 3); },
-    grade(t) { const fl = Math.max(env(t, 81.4, 81.75, .03, .25), .7 * env(t, 81.9, 82.15, .03, .2));
+    grade(t) { const fl = Math.max(env(t, 82.4, 82.75, .03, .25), .7 * env(t, 82.9, 83.15, .03, .2));
       return { ...GR, expo: (1 - .12 * ss(seg(t, 78, 84))) * (1 + .9 * fl), sat: 1 - .2 * seg(t, 78, 84) }; },
     ov(t) { return { motto: ss(seg(t, 84, 84.6)) }; } };
 }

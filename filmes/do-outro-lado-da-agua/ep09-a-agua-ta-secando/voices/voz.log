@@ -3,3 +3,16 @@
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  41%|████      | 217/527 [00:00<00:00, 2162.26it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3060.77it/s]
 L1: 2.81s  1.00  «Quanto mais amigos eu faço aqui, mais o meu reflexo some.»
 L2: 2.97s  0.82  «Começou numa terça, 38 graus e um mês sem chover.»
+L3: 2.26s  0.89  «Tomy, tá me ouvindo, a poça tá ficando rasa.»
+L4: 3.17s  1.00  «A voz dele estava fraquinha, e ele estava ficando transparente.»
+L5: 3.63s  1.00  «Calma! Água a gente arruma! Eu conheço todas as torneiras do bairro!»
+L6: 2.02s  1.00  «Primeiro a mangueira da dona Cida»
+L7: 2.62s  1.00  «Meninos, essa água é das minhas samambaias.»
+L8: 3.31s  1.00  «Depois o balde da padaria. O Juninho tropeçou no meio do caminho.»
+L9: 2.86s  1.00  «Foi estratégico, agora a calçada inteira é uma poça!»
+L10: 2.53s  1.00  «Melhorou, mas com esse sol até de noite ela seca.»
+L11: 3.78s  1.00  «Aí eu percebi, toda vez que eu ria com o Juninho, o tomo apagava um pouquinho.»
+L12: 2.86s  1.00  «Não para de rir por minha causa, tá? Isso é uma ordem.»
+L13: 2.64s  1.00  «No fim da tarde sobrou uma poça do tamanho de um prato.»
+L14: 2.53s  0.95  «Então, pela primeira vez em um mês, o céu fechou.»
+dur total 40.0 s · abaixo de 0.85: ['L2']

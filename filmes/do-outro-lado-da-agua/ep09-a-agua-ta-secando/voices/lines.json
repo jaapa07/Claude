@@ -110,5 +110,37 @@
   "sub": "E então, pela primeira vez em um mês... *o céu fechou*.",
   "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
   "speed": 0.95
+ },
+ {
+  "id": "L15",
+  "who": "juninho",
+  "text": "Plano A: mangueira. Plano B: mangueira mais rápido!",
+  "sub": "Plano A: mangueira. Plano B: *mangueira mais rápido!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05
+ },
+ {
+  "id": "L16",
+  "who": "tomo",
+  "text": "Hmm... água de samambaia. Tem gosto de terra.",
+  "sub": "Hmm... água de samambaia. Tem *gosto de terra.*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95
+ },
+ {
+  "id": "L17",
+  "who": "juninho",
+  "text": "Olha a minha cara de pato molhado!",
+  "sub": "Olha a minha cara de *pato molhado!*",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/juninho.wav|E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "speed": 1.05
+ },
+ {
+  "id": "L18",
+  "who": "tomo",
+  "text": "Se eu sumir, cuida da Haru pra mim, tá?",
+  "sub": "Se eu sumir, cuida da *Haru* pra mim, tá?",
+  "voz": "clone:/home/user/Claude/filmes/do-outro-lado-da-agua/elenco/voices/tomi.wav|Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "speed": 0.95
  }
 ]
