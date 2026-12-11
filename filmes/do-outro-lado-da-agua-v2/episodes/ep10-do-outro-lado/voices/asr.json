@@ -58,5 +58,30 @@
   "texto": "Olha a chuva! Trinta anos e eu nunca vi uma chuva dessas!",
   "whisper": "Olha a chuva, 30 anos e eu nunca vi uma chuva dessas.",
   "concordancia": 0.917
+ },
+ "L13": {
+  "texto": "Tomi! Entra, menino, que tá chovendo dos dois lados!",
+  "whisper": "Tomi, entra menino que tá chovendo dos dois lados.",
+  "concordancia": 1.0
+ },
+ "L14": {
+  "texto": "Tchau, Tomo.",
+  "whisper": "Tchau, Tomo!",
+  "concordancia": 1.0
+ },
+ "L15": {
+  "texto": "Valeu, Tomi. A gente se vê. Do outro lado.",
+  "whisper": "Valeu Tommy, a gente se vê do outro lado.",
+  "concordancia": 0.889
+ },
+ "L16": {
+  "texto": "Agora, quando eu aceno, ele acena de volta.",
+  "whisper": "Agora quando eu aceno, ele acena de volta.",
+  "concordancia": 1.0
+ },
+ "L17": {
+  "texto": "Às vezes.",
+  "whisper": "Às vezes.",
+  "concordancia": 1.0
  }
 }
