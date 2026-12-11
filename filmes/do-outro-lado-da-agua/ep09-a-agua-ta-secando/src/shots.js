@@ -96,7 +96,7 @@ export function s4(E) {
 // S5 — they laugh; every laugh dims the reflection
 export function s5(E) {
   const A = world(), { S } = A;
-  const P = track([[54.1, [.006, .012, .27, .006, .012, -.06]], [60, [.0, .005, .26, .0, .005, -.06]], [63, [CX - .004, -.03, .17, CX - .004, -.03, -.05]], [72.1, [CX - .004, -.035, .15, CX - .004, -.035, -.05]]]);
+  const P = track([[54.1, [-.006, .0, .27, -.006, .0, -.06]], [60, [-.01, -.004, .26, -.01, -.004, -.06]], [63, [CX - .004, -.03, .17, CX - .004, -.03, -.05]], [72.1, [CX - .004, -.035, .15, CX - .004, -.035, -.05]]]);
   const laugh = t => Math.max(...LAUGHS.map(a => env(t, a - .2, a + 1.3, .15, .4)));
   return { S, update(t) { aim(S.cam, P(t), t); const L = laugh(t), b = Math.abs(Math.sin(t * 14)) * L;
       A.jun.pose(.024, .002 + .002 * b, { dir: -1, k: 1.75, lean: .25 * L + .05, armF: 2.5 * L + .3, armB: 1.4 * L });
