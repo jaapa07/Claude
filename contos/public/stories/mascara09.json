@@ -51,7 +51,8 @@
    "who": "kaito",
    "at": 2.6,
    "text": "Sora! Você voltou!",
-   "hook": true
+   "hook": true,
+   "seed": 101
   },
   {
    "id": "g1",
@@ -81,13 +82,15 @@
    "id": "n2",
    "who": "kaito",
    "at": 23.6,
-   "text": "E então o céu se abriu."
+   "text": "E então o céu se abriu.",
+   "seed": 404
   },
   {
    "id": "g2",
    "who": "goda",
    "at": 30.4,
-   "text": "Povo de Neo-Kagami! Só eu posso proteger vocês!"
+   "text": "Povo de Neo-Kagami! Só eu posso proteger vocês!",
+   "seed": 101
   },
   {
    "id": "k1",
@@ -111,7 +114,8 @@
    "id": "k2",
    "who": "kaito",
    "at": 51.0,
-   "text": "Eu confio."
+   "text": "Eu confio.",
+   "seed": 303
   },
   {
    "id": "kg2",
@@ -123,14 +127,16 @@
    "id": "y2",
    "who": "yume",
    "at": 64.6,
-   "text": "Tirem as crianças daqui!"
+   "text": "Tirem as crianças daqui!",
+   "seed": 101
   },
   {
    "id": "k3",
    "who": "kaito",
    "at": 70.4,
    "text": "Gōda! Acabou!",
-   "say": "Gôda! Acabou!"
+   "say": "Gôda! Acabou!",
+   "seed": 909
   },
   {
    "id": "g4",
@@ -142,7 +148,8 @@
    "id": "k4",
    "who": "kaito",
    "at": 84.6,
-   "text": "Sora!"
+   "text": "Sora!",
+   "seed": 303
   }
  ]
 }

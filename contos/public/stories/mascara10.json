@@ -64,7 +64,8 @@
    "id": "s0",
    "who": "sora",
    "at": 6.6,
-   "text": "Kaito... não odeia ele."
+   "text": "Kaito... não odeia ele.",
+   "seed": 101
   },
   {
    "id": "s1",
@@ -88,19 +89,22 @@
    "id": "k1",
    "who": "kaito",
    "at": 22.2,
-   "text": "Uma máscara em branco não é vazia."
+   "text": "Uma máscara em branco não é vazia.",
+   "seed": 202
   },
   {
    "id": "k2",
    "who": "kaito",
    "at": 26.0,
-   "text": "Nela cabe todo mundo."
+   "text": "Nela cabe todo mundo.",
+   "seed": 101
   },
   {
    "id": "y0",
    "who": "yume",
    "at": 33.2,
-   "text": "Os Devorados... estão voltando a ser gente!"
+   "text": "Os Devorados... estão voltando a ser gente!",
+   "seed": 404
   },
   {
    "id": "g1",
@@ -130,7 +134,8 @@
    "id": "kg3",
    "who": "kagetsu",
    "at": 59.4,
-   "text": "Obrigado."
+   "text": "Obrigado.",
+   "seed": 909
   },
   {
    "id": "k3",
@@ -154,7 +159,8 @@
    "id": "x0",
    "who": "estranho",
    "at": 82.4,
-   "text": "Mil rostos... e nenhum é seu."
+   "text": "Mil rostos... e nenhum é seu.",
+   "seed": 404
   }
  ]
 }
