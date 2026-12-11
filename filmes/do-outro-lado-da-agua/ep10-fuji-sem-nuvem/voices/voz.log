@@ -2,3 +2,4 @@
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 186/313 [00:00<00:00, 1857.16it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 2815.59it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 231/527 [00:00<00:00, 2300.49it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3164.32it/s]
 L1: 2.90s  1.00  «Hoje as nuvens do Japão vão abrir e todo mundo vai ver.»
+L2: 2.99s  1.00  «Choveu a noite inteira, de manhã a rua tinha virado um lago.»

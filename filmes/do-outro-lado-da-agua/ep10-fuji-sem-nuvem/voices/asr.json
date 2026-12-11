@@ -3,5 +3,10 @@
   "texto": "Hoje as nuvens do Japão vão abrir. E todo mundo vai ver.",
   "whisper": "Hoje as nuvens do Japão vão abrir e todo mundo vai ver.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Choveu a noite inteira. De manhã, a rua tinha virado um lago.",
+  "whisper": "Choveu a noite inteira, de manhã a rua tinha virado um lago.",
+  "concordancia": 1.0
  }
 }
