@@ -23,5 +23,10 @@
   "texto": "Isso foi um espirro, não uma reverência.",
   "whisper": "Isso foi um espirro, não uma reverência!",
   "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Na parada de ônibus, eu pratiquei. Muito.",
+  "whisper": "Na parada de ônibus eu pratiquei, muito.",
+  "concordancia": 1.0
  }
 }

@@ -6,7 +6,7 @@ import { rr, ell, poly, winLight, glow } from '/engine/core/kit.js';
 
 // bowl: origin at the bottom centre. inner(k) brightens the pool of water inside (the rain memory).
 export function bowl(S, o = {}) {
-  const w = o.w ?? .018, h = w * .55, g = new THREE.Group();
+  const w = o.w ?? .015, h = w * .55, g = new THREE.Group();
   const body = sheet({ U: S.U, w: w * 1.1, h: h * 1.2, y: h * .5, ppm: o.ppm ?? 60000, finish: { rim: .3, under: .2 }, draw: x => {
     x.translate(0, -h * .5);
     x.fillStyle = '#2f4f86'; x.beginPath(); x.moveTo(-w / 2, h * .82); x.quadraticCurveTo(-w * .48, h * .05, -w * .2, h * .02); x.lineTo(w * .2, h * .02); x.quadraticCurveTo(w * .48, h * .05, w / 2, h * .82); x.closePath(); x.fill();
@@ -61,4 +61,16 @@ export function front(S, px, z) {
   const door = winLight(S, px, Hh * .3, z - .002, W * .3, Hh * .6, '#ffcf86', 2.2); door.userData.set(1);
   const halo = glow(S, .05, '#ffcf86'); halo.position.set(px, Hh * .3, z + .003); halo.userData.set(.45);
   return { m, door, halo };
+}
+// stool: a round seat on one leg, top at y = top (sits behind the sitter's legs)
+export function stool(S, px, z, top = .021) {
+  const m = sheet({ U: S.U, w: .016, h: top + .002, x: px, y: (top + .002) / 2, z, ppm: 20000, draw: x => {
+    x.translate(0, -(top + .002) / 2); x.fillStyle = '#6b4226'; x.fillRect(-.001, 0, .002, top); x.fillRect(-.005, 0, .01, .0012);
+    x.fillStyle = '#8a5a3a'; rr(x, -.0065, top - .0025, .013, .0035, .0012); } });
+  (S.scene || S).add(m); return m;
+}
+// a café table like the restaurant's (for the reflected world, which has none of its own)
+export function table(S, px, z, col = '#8a5a3a', cloth = '#f3ead8') {
+  const m = sheet({ U: S.U, w: .05, h: .025, x: px, y: .0125, z, draw: x => { x.translate(0, -.0125); x.fillStyle = col; x.fillRect(-.002, 0, .004, .016); x.fillRect(-.012, 0, .024, .002); x.fillStyle = cloth; rr(x, -.022, .015, .044, .004, .001); poly(x, [[-.022, .019], [.022, .019], [.024, .011], [-.024, .011]]); } });
+  (S.scene || S).add(m); return m;
 }
