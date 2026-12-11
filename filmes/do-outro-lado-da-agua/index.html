@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Do Outro Lado da Água</title>
+<style>
+@font-face { font-family: Fredoka; src: url(fonts/fredoka-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Nunito; src: url(fonts/nunito-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: Nunito; src: url(fonts/nunito-latin-900-normal.woff2) format('woff2'); font-weight: 900; }
+@font-face { font-family: Cormorant; src: url(fonts/CormorantGaramond-latin.woff2) format('woff2'); font-weight: 300 700; }
+html, body { margin: 0; background: #000; overflow: hidden; width: 1080px; height: 1920px; }
+#c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.ov { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; pointer-events: none; }
+/* title: paper-cut lettering, cream with a cut-paper shadow */
+#title { top: 150px; }
+#title .l1, #title .l2 { font-family: Fredoka; font-weight: 700; color: #fff7e6; line-height: .95; letter-spacing: .01em;
+  text-shadow: 0 5px 0 #c9542f, 0 10px 0 rgba(40,20,10,.35), 0 0 40px rgba(255,220,160,.35); }
+#title .l1 { font-size: 118px; } #title .l2 { font-size: 150px; margin-top: 6px; }
+#title .s { font-family: Nunito; font-weight: 800; font-size: 34px; color: #24406e; margin-top: 30px; letter-spacing: .16em; text-transform: uppercase; }
+.hanko { display: inline-block; width: 92px; height: 92px; border-radius: 14px; background: #c8322a; color: #fff3e8; font: 64px/92px 'IPAGothic', 'IPAPGothic', sans-serif;
+  box-shadow: 0 4px 0 #8e1f19, 0 8px 18px rgba(0,0,0,.3); transform: rotate(-6deg); margin-top: 26px; }
+/* captions: big, bold, TikTok-legible, key words highlighted */
+#sub { top: 1290px; padding: 0 90px; font-family: Nunito; font-weight: 900; font-size: 66px; line-height: 1.12; color: #fff;
+  text-shadow: 0 0 3px #0b1230, 0 3px 0 #0b1230, 0 0 18px rgba(5,10,40,.9), 0 0 40px rgba(5,10,40,.6); }
+#sub em { font-style: normal; color: #ffd23f; } #sub u { text-decoration: none; color: #7fe3ff; }
+/* episode card */
+#card { top: 880px; }
+#card .ep { display: inline-block; font-family: Nunito; font-weight: 900; font-size: 34px; letter-spacing: .22em; color: #0b1230; background: #ffd23f; padding: 8px 26px 6px; border-radius: 10px; transform: rotate(-2deg); }
+#card .t { font-family: Fredoka; font-weight: 700; font-size: 96px; color: #fff7e6; margin-top: 22px; line-height: 1; text-shadow: 0 5px 0 #c9542f, 0 0 30px rgba(10,20,60,.8); padding: 0 60px; }
+/* motto across the waterline */
+#motto { top: 1060px; font-family: Cormorant; font-weight: 700; font-style: italic; font-size: 98px; line-height: 1.05; color: #fff8ea;
+  text-shadow: 0 0 4px rgba(10,20,50,.9), 0 0 30px rgba(10,20,50,.7); }
+#motto .b { display: block; font-family: Nunito; font-style: normal; font-weight: 800; font-size: 30px; letter-spacing: .2em; color: #ffd23f; margin-top: 26px; }
+/* name tags (paper labels pinned to characters) */
+.tag { position: absolute; transform: translate(-50%, -100%); opacity: 0; white-space: nowrap; text-align: center; }
+.tag.down { transform: translate(-50%, 0); }
+.tag > div { display: inline-block; background: #fff7e6; border-radius: 12px; padding: 10px 22px 12px; box-shadow: 0 5px 0 rgba(0,0,0,.25), 0 10px 22px rgba(0,0,0,.25); transform: rotate(-2deg); }
+.tag.down > div { background: #1d2a63; transform: rotate(2deg); }
+.tag b { display: block; font-family: Fredoka; font-weight: 700; font-size: 54px; color: #c9542f; line-height: 1; }
+.tag.down b { color: #ffd23f; }
+.tag i { display: block; font-family: Nunito; font-weight: 800; font-style: normal; font-size: 26px; color: #24406e; margin-top: 4px; }
+.tag.down i { color: #cfe0ff; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><canvas id="c"></canvas>
+<div id="title" class="ov"><div class="l1">Do Outro Lado</div><div class="l2">da Água</div><div class="s">uma série de papel e luz</div><div class="hanko">水</div></div>
+<div id="card" class="ov"><div class="ep">EPISÓDIO 1</div><div class="t">O Gêmeo Debaixo d'Água</div></div>
+<div id="motto" class="ov">Toda água tem<br>dois lados.<span class="b">DO OUTRO LADO DA ÁGUA · NOVO EPISÓDIO TODA SEMANA</span></div>
+<div id="sub" class="ov"></div>
+<div class="tag"><div><b></b><i></i></div></div><div class="tag"><div><b></b><i></i></div></div><div class="tag"><div><b></b><i></i></div></div><div class="tag"><div><b></b><i></i></div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

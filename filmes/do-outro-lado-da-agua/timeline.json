@@ -1,0 +1,3 @@
+{ "DUR": 14, "HIT": {},
+  "SHOTS": [["S0", 0, null], ["S1", 2.5, "dissolve"], ["S2", 6.5, "dissolve"], ["S3", 9.5, "dissolve"], ["S4", 11.5, "dissolve"]],
+  "cues": [ { "t0": 3.0, "t1": 6.3, "html": "Meu reflexo <em>não me imita</em>.<br>Ele mora no <u>Japão</u>." } ] }
