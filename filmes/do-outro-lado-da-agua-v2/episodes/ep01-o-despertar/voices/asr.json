@@ -53,5 +53,10 @@
   "texto": "Ele apontou. Eu tentei repetir o gesto.",
   "whisper": "Ele apontou. Eu tentei repetir o gesto.",
   "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Não, não. A outra mão. Eu sou o seu reflexo, lembra?",
+  "whisper": "Não, não, a outra mão, eu sou o seu reflexo, lembra?",
+  "concordancia": 1.0
  }
 }
