@@ -51,7 +51,8 @@
    "who": "kaito",
    "at": 2.3,
    "text": "Eu não consigo!",
-   "hook": true
+   "hook": true,
+   "seed": 909
   },
   {
    "id": "n1",
@@ -69,13 +70,15 @@
    "id": "k1",
    "who": "kaito",
    "at": 13.0,
-   "text": "Então a gente passa por cima."
+   "text": "Então a gente passa por cima.",
+   "seed": 909
   },
   {
    "id": "y2",
    "who": "yume",
    "at": 16.4,
-   "text": "Um Devorado! No mercado!"
+   "text": "Um Devorado! No mercado!",
+   "seed": 606
   },
   {
    "id": "m1",
@@ -87,13 +90,15 @@
    "id": "y3",
    "who": "yume",
    "at": 21.4,
-   "text": "A Guarda nunca chega a tempo."
+   "text": "A Guarda nunca chega a tempo.",
+   "seed": 202
   },
   {
    "id": "k2",
    "who": "kaito",
    "at": 23.8,
-   "text": "Então eu chego."
+   "text": "Então eu chego.",
+   "seed": 202
   },
   {
    "id": "kg1",
@@ -129,7 +134,8 @@
    "id": "k4",
    "who": "kaito",
    "at": 52.4,
-   "text": "Eu disse que não!"
+   "text": "Eu disse que não!",
+   "seed": 808
   },
   {
    "id": "c1",
@@ -159,7 +165,8 @@
    "id": "k5",
    "who": "kaito",
    "at": 80.4,
-   "text": "Eu salvei eles."
+   "text": "Eu salvei eles.",
+   "seed": 404
   },
   {
    "id": "kg6",
