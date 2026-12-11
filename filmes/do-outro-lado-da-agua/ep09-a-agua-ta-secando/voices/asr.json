@@ -3,5 +3,10 @@
   "texto": "Quanto mais amigos eu faço aqui, mais o meu reflexo some.",
   "whisper": "Quanto mais amigos eu faço aqui, mais o meu reflexo some.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Começou numa terça. Trinta e oito graus, e um mês sem chover.",
+  "whisper": "Começou numa terça, 38 graus e um mês sem chover.",
+  "concordancia": 0.818
  }
 }
