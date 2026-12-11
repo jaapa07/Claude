@@ -101,10 +101,10 @@ export default {
             if (t >= 17.4) { kaito.guard(1 - sseg(t, 17.6, 18.2)); kaito.set('armL', -0.3, 0, 0.5, sseg(t, 17.6, 18.2)); kaito.set('armR', -0.3, 0, -0.5, sseg(t, 17.6, 18.2)); }
           } else if (t < 28) {
             if (t >= 24.0 && t < 25) { kaito.set('spine', 0.3, 0, 0.2, pulse(t, 24, 25, 0.2)); sora.slash(seg(t, 23.9, 24.4)); }
-            const grab = sseg(t, 25.0, 25.8); kaito.reach(grab, 'L'); kaito.reach(grab, 'R'); kaito.set('head', 0.2 * grab, 0, 0, 1); sora.kneel(grab * 0.7); sora.set('head', 0.3 * grab, 0, 0, 1);
+            const grab = sseg(t, 25.0, 25.8); kaito.reach(grab, 'L'); kaito.reach(grab, 'R'); kaito.set('head', -0.25 * grab, 0, 0, 1); sora.kneel(grab); sora.body.position.y -= 0.22 * grab; sora.set('spine', 0.55 * grab, 0, 0, 1); sora.set('head', 0.45 * grab, 0, 0, 1);
             kaito.mask.glow(0.4 + 2.2 * sseg(t, 26.2, 27.4)); kaito.mask.eyes(1.6 * sseg(t, 26.2, 27.2), 0x9ad8ff);
           } else {
-            kaito.reach(1, 'L'); kaito.reach(1, 'R'); kaito.set('head', 0.2, 0, 0, 1); sora.kneel(0.7); sora.set('head', 0.3, 0, 0, 1);
+            kaito.reach(1, 'L'); kaito.reach(1, 'R'); kaito.set('head', -0.25, 0, 0, 1); sora.kneel(1); sora.body.position.y -= 0.22; sora.set('spine', 0.55, 0, 0, 1); sora.set('head', 0.45, 0, 0, 1);
             kaito.mask.glow(2.2 + 0.3 * Math.sin(T * 4)); kaito.mask.eyes(1.4, 0x9ad8ff); sora.mask.glow(1.6 - 0.8 * sseg(t, 72, 80)); sora.mask.eyes(2 - 1.2 * sseg(t, 72, 80)); kaito.root.position.x += Math.sin(T * 30) * 0.003;
           }
           // anéis do passo fantasma nas esquivas
