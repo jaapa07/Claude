@@ -3,5 +3,60 @@
   "texto": "Eu podia voltar a ser só eu. Mas ele desapareceria.",
   "whisper": "Eu podia voltar a ser só eu, mas ele desapareceria.",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Tudo bem, Tomi. Reflexo foi feito pra sumir quando a luz apaga.",
+  "whisper": "Tudo bem, Tommy. Reflexo foi feito pra sumir quando a luz apaga.",
+  "concordancia": 0.917
+ },
+ "L3": {
+  "texto": "Não. A luz não é de um lado só.",
+  "whisper": "Não! A luz não é de um lado só!",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Coloquei a lanterna entre os mundos. Bem em cima da linha da água.",
+  "whisper": "Coloquei a lanterna entre os mundos, bem em cima da linha da água.",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Tomi, o que você vai fazer?",
+  "whisper": "Hã? Tomi, o que que você vai fazer?",
+  "concordancia": 0.857
+ },
+ "L6": {
+  "texto": "Uma coisa que eu aprendi aqui. Dividir.",
+  "whisper": "Uma coisa que eu aprendi aqui. Dividir.",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Meu reflexo estendeu a mão. Eu estendi a minha.",
+  "whisper": "Meu reflexo estendeu a mão, eu estendi a minha.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Metade pra cá?",
+  "whisper": "Metade pra cá!",
+  "concordancia": 1.0
+ },
+ "L9": {
+  "texto": "Metade pra lá.",
+  "whisper": "Metade pra lá!",
+  "concordancia": 1.0
+ },
+ "L10": {
+  "texto": "Escolhi dividir a luz. Não fechar a passagem.",
+  "whisper": "Escolhi dividir a luz, não fechar a passagem.",
+  "concordancia": 1.0
+ },
+ "L11": {
+  "texto": "E choveu. Pra baixo e pra cima, ao mesmo tempo. A água voltou a brilhar.",
+  "whisper": "E choveu, pra baixo e pra cima ao mesmo tempo, a água voltou a brilhar.",
+  "concordancia": 1.0
+ },
+ "L12": {
+  "texto": "Olha a chuva! Trinta anos e eu nunca vi uma chuva dessas!",
+  "whisper": "Olha a chuva, 30 anos e eu nunca vi uma chuva dessas.",
+  "concordancia": 0.917
  }
 }
