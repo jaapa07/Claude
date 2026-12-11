@@ -23,5 +23,10 @@
   "texto": "Você... fala?",
   "whisper": "Você fala!",
   "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Falo, canto e danço. Você é que é tímido. Prazer, eu sou o Tomo.",
+  "whisper": "FALO CANTO E DANÇO, VOCÊ QUE É TÍMIDO, PRAZER, EU SOU TOMO",
+  "concordancia": 0.923
  }
 }
