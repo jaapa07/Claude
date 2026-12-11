@@ -8,7 +8,7 @@ export NODE_PATH=${NODE_PATH:-$(npm root -g)}
 TOTAL=$(( 60 * 30 ))
 mkdir -p "$OUT/frames" "$OUT/logs"
 for ((i = 0; i < N; i++)); do
-  # interleaved blocks keep every worker busy on scenes of similar cost
+  # contiguous blocks; scenes differ in cost (the chase is ~3x slower), so idle cores can take the tail of a slow block with --resume
   node render/render.mjs "$EP" --frames --from $(( i * TOTAL / N )) --to $(( (i + 1) * TOTAL / N )) --w $W --h $H --q "$Q" --out "$OUT/frames" --resume > "$OUT/logs/worker$i.log" 2>&1 &
 done
 wait
