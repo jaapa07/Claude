@@ -1,56 +1,68 @@
 1
-00:00:00,180 --> 00:00:06,110
+00:00:00,180 --> 00:00:04,202
 Pela primeira vez na história, um pastel atravessou o planeta por uma poça.
 
 2
-00:00:06,430 --> 00:00:09,710
+00:00:04,810 --> 00:00:07,061
 Tudo começou com uma pergunta do Tomo.
 
 3
-00:00:10,630 --> 00:00:17,270
+00:00:08,450 --> 00:00:12,948
 Tomo · o reflexo: Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e eu tô com fome.
 
 4
-00:00:17,440 --> 00:00:21,720
+00:00:13,360 --> 00:00:16,522
 Juninho: Pastel de feira! O melhor do mundo! Manda logo dois!
 
 5
-00:00:22,040 --> 00:00:26,970
+00:00:17,130 --> 00:00:20,837
 O Juninho fez a gentileza de jogar o pastel na poça. Inteiro.
 
 6
-00:00:29,370 --> 00:00:34,080
+00:00:24,180 --> 00:00:27,621
 Tomo · o reflexo: Chegou! Tá molhado. Muito molhado. Por que ele tá molhado?
 
 7
-00:00:34,100 --> 00:00:37,310
+00:00:27,840 --> 00:00:30,220
 Porque ele atravessou uma poça, Tomo.
 
 8
-00:00:37,630 --> 00:00:43,200
-Tomo · o reflexo: Pastel de poça. Interessante. Em troca, toma o melhor lámen da cidade!
+00:00:30,430 --> 00:00:33,663
+Juninho: Molhado é tempero, Tomo! Come logo, que esfria!
 
 9
-00:00:45,600 --> 00:00:51,600
-O lámen subiu pela poça. O macarrão chegou primeiro. A tigela chegou depois.
+00:00:34,270 --> 00:00:38,425
+Tomo · o reflexo: Pastel de poça. Interessante. Em troca, toma o melhor lámen da cidade!
 
 10
-00:00:52,810 --> 00:00:57,880
-Juninho: Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!
+00:00:41,780 --> 00:00:46,360
+O lámen subiu pela poça. O macarrão chegou primeiro. A tigela chegou depois.
 
 11
-00:00:58,200 --> 00:01:04,700
-O Juninho comeu de garfo e colher ao mesmo tempo. O caldo foi parar na rua inteira.
+00:00:46,970 --> 00:00:51,609
+Do lado de cá, ninguém nunca tinha visto um lámen de verdade. Só o de pacotinho.
 
 12
-00:01:06,510 --> 00:01:12,080
-Tomo · o reflexo: Gente! A Haru provou o pastel molhado e pediu mais um! Sem falar nada!
+00:00:53,390 --> 00:00:57,291
+Juninho: Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!
 
 13
-00:01:12,700 --> 00:01:15,840
-Juninho: Empate técnico! Pastel um, lámen um!
+00:00:57,890 --> 00:01:02,726
+O Juninho comeu de garfo e colher ao mesmo tempo. O caldo foi parar na rua inteira.
 
 14
-00:01:17,050 --> 00:01:23,050
+00:01:05,300 --> 00:01:09,433
+Tomo · o reflexo: Gente! A Haru provou o pastel molhado e pediu mais um! Sem falar nada!
+
+15
+00:01:10,430 --> 00:01:13,119
+Juninho: Empate técnico! Pastel um, lámen um!
+
+16
+00:01:13,720 --> 00:01:17,060
+Tomo · o reflexo: Revanche amanhã! Eu mando sushi, vocês mandam coxinha!
+
+17
+00:01:18,850 --> 00:01:23,054
 No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo.
 

@@ -1,3 +1,8 @@
 Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1605.88it/s]
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 279/313 [00:00<00:00, 2787.30it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3088.73it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 222/527 [00:00<00:00, 2214.63it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 3017.67it/s]
+L13: 2.12s  0.77  «Empate técnico pastel, um lame em um...»
+L15: 2.66s  1.00  «Molhado é tempero, Tomo! Come logo que esfria!»
+L16: 4.07s  0.94  «Do lado de cá, ninguém nunca tinha visto um lame de verdade, só o de pacotinho.»
+L17: 2.77s  0.94  «Revanche amanhã, eu mando sushi e vocês mandam coxinha»
+dur total 53.5 s · abaixo de 0.85: ['L13']

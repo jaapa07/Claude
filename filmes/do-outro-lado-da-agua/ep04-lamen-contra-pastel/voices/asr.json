@@ -60,13 +60,28 @@
   "concordancia": 1.0
  },
  "L13": {
-  "texto": "Empate técnico! Pastel um, lámen um!",
-  "whisper": "É empate técnico, passe até um, lama em um!",
-  "concordancia": 0.533
+  "texto": "Empate técnico! Pastel: um. Lámen: um!",
+  "whisper": "Empate técnico pastel, um lame em um...",
+  "concordancia": 0.769
  },
  "L14": {
   "texto": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo.",
   "whisper": "No fim, os dois lados lamberam os dedos ao mesmo tempo, igual um reflexo.",
   "concordancia": 0.966
+ },
+ "L15": {
+  "texto": "Molhado é tempero, Tomo! Come logo, que esfria!",
+  "whisper": "Molhado é tempero, Tomo! Come logo que esfria!",
+  "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Do lado de cá, ninguém nunca tinha visto um lámen de verdade. Só o de pacotinho.",
+  "whisper": "Do lado de cá, ninguém nunca tinha visto um lame de verdade, só o de pacotinho.",
+  "concordancia": 0.938
+ },
+ "L17": {
+  "texto": "Revanche amanhã! Eu mando sushi, vocês mandam coxinha!",
+  "whisper": "Revanche amanhã, eu mando sushi e vocês mandam coxinha",
+  "concordancia": 0.941
  }
 }

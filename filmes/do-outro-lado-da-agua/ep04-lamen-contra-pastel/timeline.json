@@ -8,101 +8,119 @@
  "L": {
   "L1": {
    "at": 0.3,
-   "dur": 5.36,
-   "end": 5.66,
+   "dur": 3.452,
+   "end": 3.752,
    "who": "tomi"
   },
   "L2": {
-   "at": 6.55,
-   "dur": 2.71,
-   "end": 9.26,
+   "at": 4.93,
+   "dur": 1.681,
+   "end": 6.611,
    "who": "tomi"
   },
   "L3": {
-   "at": 10.75,
-   "dur": 6.07,
-   "end": 16.82,
+   "at": 8.57,
+   "dur": 3.928,
+   "end": 12.498,
    "who": "tomo"
   },
   "L4": {
-   "at": 17.56,
-   "dur": 3.71,
-   "end": 21.27,
+   "at": 13.48,
+   "dur": 2.592,
+   "end": 16.072,
    "who": "juninho"
   },
   "L5": {
-   "at": 22.16,
-   "dur": 4.36,
-   "end": 26.52,
+   "at": 17.25,
+   "dur": 3.137,
+   "end": 20.387,
    "who": "tomi"
   },
   "L6": {
-   "at": 29.49,
-   "dur": 4.14,
-   "end": 33.63,
+   "at": 24.3,
+   "dur": 2.871,
+   "end": 27.171,
    "who": "tomo"
   },
   "L7": {
-   "at": 34.22,
-   "dur": 2.64,
-   "end": 36.86,
+   "at": 27.96,
+   "dur": 1.81,
+   "end": 29.77,
    "who": "tomi"
   },
+  "L15": {
+   "at": 30.55,
+   "dur": 2.663,
+   "end": 33.213,
+   "who": "juninho"
+  },
   "L8": {
-   "at": 37.75,
-   "dur": 5.0,
-   "end": 42.75,
+   "at": 34.39,
+   "dur": 3.585,
+   "end": 37.975,
    "who": "tomo"
   },
   "L9": {
-   "at": 45.72,
-   "dur": 5.43,
-   "end": 51.15,
+   "at": 41.9,
+   "dur": 4.01,
+   "end": 45.91,
+   "who": "tomi"
+  },
+  "L16": {
+   "at": 47.09,
+   "dur": 4.069,
+   "end": 51.159,
    "who": "tomi"
   },
   "L10": {
-   "at": 52.93,
-   "dur": 4.5,
-   "end": 57.43,
+   "at": 53.51,
+   "dur": 3.331,
+   "end": 56.841,
    "who": "juninho"
   },
   "L11": {
-   "at": 58.32,
-   "dur": 5.93,
-   "end": 64.25,
+   "at": 58.01,
+   "dur": 4.266,
+   "end": 62.276,
    "who": "tomi"
   },
   "L12": {
-   "at": 66.63,
-   "dur": 5.0,
-   "end": 71.63,
+   "at": 65.42,
+   "dur": 3.563,
+   "end": 68.983,
    "who": "tomo"
   },
   "L13": {
-   "at": 72.82,
-   "dur": 2.57,
-   "end": 75.39,
+   "at": 70.55,
+   "dur": 2.119,
+   "end": 72.669,
    "who": "juninho"
   },
+  "L17": {
+   "at": 73.84,
+   "dur": 2.77,
+   "end": 76.61,
+   "who": "tomo"
+  },
   "L14": {
-   "at": 77.17,
-   "dur": 5.43,
-   "end": 82.6,
+   "at": 78.97,
+   "dur": 3.634,
+   "end": 82.604,
    "who": "tomi"
   }
  },
  "HIT": {
-  "show": 17.36,
-  "throw": 23.76,
-  "arrive": 29.49,
-  "send": 42.15,
-  "rise": 45.52,
-  "bowl": 48.32,
-  "eat": 54.43,
-  "chaos": 58.62,
-  "haru": 66.63,
-  "draw": 72.52,
-  "lick": 77.37
+  "show": 13.28,
+  "throw": 18.85,
+  "arrive": 24.3,
+  "send": 37.38,
+  "rise": 41.7,
+  "bowl": 44.5,
+  "eat": 55.01,
+  "chaos": 58.31,
+  "haru": 65.42,
+  "draw": 70.25,
+  "lick": 79.17
  },
  "SHOTS": [
   [
@@ -117,22 +135,22 @@
   ],
   [
    "S2",
-   10.15,
+   7.97,
    "dissolve"
   ],
   [
    "S3",
-   28.59,
+   23.4,
    "dissolve"
   ],
   [
    "S4",
-   45.12,
+   41.3,
    "dissolve"
   ],
   [
    "S5",
-   66.03,
+   64.82,
    "dissolve"
   ],
   [
@@ -145,111 +163,135 @@
   {
    "id": "L1",
    "t0": 0.18,
-   "t1": 6.11,
+   "t1": 4.202,
    "who": "tomi",
    "html": "Pela primeira vez na história, <em>um pastel atravessou o planeta</em> por uma poça.",
    "text": "Pela primeira vez na história, um pastel atravessou o planeta por uma poça."
   },
   {
    "id": "L2",
-   "t0": 6.43,
-   "t1": 9.71,
+   "t0": 4.81,
+   "t1": 7.061,
    "who": "tomi",
    "html": "Tudo começou com uma pergunta do Tomo.",
    "text": "Tudo começou com uma pergunta do Tomo."
   },
   {
    "id": "L3",
-   "t0": 10.63,
-   "t1": 17.27,
+   "t0": 8.45,
+   "t1": 12.948,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e <em>eu tô com fome</em>.",
    "text": "Aí em cima vocês comem o quê? Manda um pra cá, que aqui é madrugada e eu tô com fome."
   },
   {
    "id": "L4",
-   "t0": 17.44,
-   "t1": 21.72,
+   "t0": 13.36,
+   "t1": 16.522,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Pastel de feira! <em>O melhor do mundo!</em> Manda logo dois!",
    "text": "Pastel de feira! O melhor do mundo! Manda logo dois!"
   },
   {
    "id": "L5",
-   "t0": 22.04,
-   "t1": 26.97,
+   "t0": 17.13,
+   "t1": 20.837,
    "who": "tomi",
    "html": "O Juninho fez a gentileza de jogar o pastel na poça. <em>Inteiro.</em>",
    "text": "O Juninho fez a gentileza de jogar o pastel na poça. Inteiro."
   },
   {
    "id": "L6",
-   "t0": 29.37,
-   "t1": 34.08,
+   "t0": 24.18,
+   "t1": 27.621,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Chegou! Tá molhado. Muito molhado. <em>Por que ele tá molhado?</em>",
    "text": "Chegou! Tá molhado. Muito molhado. Por que ele tá molhado?"
   },
   {
    "id": "L7",
-   "t0": 34.1,
-   "t1": 37.31,
+   "t0": 27.84,
+   "t1": 30.22,
    "who": "tomi",
    "html": "Porque ele <em>atravessou uma poça</em>, Tomo.",
    "text": "Porque ele atravessou uma poça, Tomo."
   },
   {
+   "id": "L15",
+   "t0": 30.43,
+   "t1": 33.663,
+   "who": "juninho",
+   "html": "<span class=\"who\">Juninho</span><em>Molhado é tempero</em>, Tomo! Come logo, que esfria!",
+   "text": "Molhado é tempero, Tomo! Come logo, que esfria!"
+  },
+  {
    "id": "L8",
-   "t0": 37.63,
-   "t1": 43.2,
+   "t0": 34.27,
+   "t1": 38.425,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Pastel de poça. Interessante. Em troca, toma <em>o melhor lámen da cidade!</em>",
    "text": "Pastel de poça. Interessante. Em troca, toma o melhor lámen da cidade!"
   },
   {
    "id": "L9",
-   "t0": 45.6,
-   "t1": 51.6,
+   "t0": 41.78,
+   "t1": 46.36,
    "who": "tomi",
    "html": "O lámen subiu pela poça. <em>O macarrão chegou primeiro.</em> A tigela chegou depois.",
    "text": "O lámen subiu pela poça. O macarrão chegou primeiro. A tigela chegou depois."
   },
   {
+   "id": "L16",
+   "t0": 46.97,
+   "t1": 51.609,
+   "who": "tomi",
+   "html": "Do lado de cá, ninguém nunca tinha visto um lámen de verdade. Só o <em>de pacotinho</em>.",
+   "text": "Do lado de cá, ninguém nunca tinha visto um lámen de verdade. Só o de pacotinho."
+  },
+  {
    "id": "L10",
-   "t0": 52.81,
-   "t1": 57.88,
+   "t0": 53.39,
+   "t1": 57.291,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span>Como é que come isso? Me dá um garfo! Não, uma colher! <em>Não, os dois!</em>",
    "text": "Como é que come isso? Me dá um garfo! Não, uma colher! Não, os dois!"
   },
   {
    "id": "L11",
-   "t0": 58.2,
-   "t1": 64.7,
+   "t0": 57.89,
+   "t1": 62.726,
    "who": "tomi",
    "html": "O Juninho comeu de garfo e colher ao mesmo tempo. <em>O caldo foi parar na rua inteira.</em>",
    "text": "O Juninho comeu de garfo e colher ao mesmo tempo. O caldo foi parar na rua inteira."
   },
   {
    "id": "L12",
-   "t0": 66.51,
-   "t1": 72.08,
+   "t0": 65.3,
+   "t1": 69.433,
    "who": "tomo",
    "html": "<span class=\"who\">Tomo · o reflexo</span>Gente! A Haru provou o pastel molhado e <em>pediu mais um!</em> Sem falar nada!",
    "text": "Gente! A Haru provou o pastel molhado e pediu mais um! Sem falar nada!"
   },
   {
    "id": "L13",
-   "t0": 72.7,
-   "t1": 75.84,
+   "t0": 70.43,
+   "t1": 73.119,
    "who": "juninho",
    "html": "<span class=\"who\">Juninho</span><em>Empate técnico!</em> Pastel um, lámen um!",
    "text": "Empate técnico! Pastel um, lámen um!"
   },
   {
+   "id": "L17",
+   "t0": 73.72,
+   "t1": 77.06,
+   "who": "tomo",
+   "html": "<span class=\"who\">Tomo · o reflexo</span><em>Revanche amanhã!</em> Eu mando sushi, vocês mandam coxinha!",
+   "text": "Revanche amanhã! Eu mando sushi, vocês mandam coxinha!"
+  },
+  {
    "id": "L14",
-   "t0": 77.05,
-   "t1": 83.05,
+   "t0": 78.85,
+   "t1": 83.054,
    "who": "tomi",
    "html": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. <em>Igual a um reflexo.</em>",
    "text": "No fim, os dois lados lamberam os dedos. Ao mesmo tempo. Igual a um reflexo."
