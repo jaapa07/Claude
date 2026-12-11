@@ -1,3 +1,7 @@
 Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 1628.61it/s]
 Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 3158.31it/s]
 Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  41%|████      | 214/527 [00:00<00:00, 2131.08it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 2888.85it/s]
+L1: 3.14s  1.00  «O Juninho descobriu o meu segredo e contou pra rua inteira.»
+L2: 3.14s  1.00  «Gente, o reflexo do japonês fala eu vi! Ele me deu tchau!»
+L3: 1.64s  1.00  «Ninguém acreditou, claro!»
+L4: 2.31s  1.00  «E ninguém vai acreditar, eu sou um profissional.»

@@ -1,0 +1,22 @@
+{
+ "L1": {
+  "texto": "O Juninho descobriu o meu segredo. E contou pra rua inteira.",
+  "whisper": "O Juninho descobriu o meu segredo e contou pra rua inteira.",
+  "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Gente! O reflexo do japonês fala! Eu vi! Ele me deu tchau!",
+  "whisper": "Gente, o reflexo do japonês fala eu vi! Ele me deu tchau!",
+  "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Ninguém acreditou. Claro.",
+  "whisper": "Ninguém acreditou, claro!",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "E ninguém vai acreditar. Eu sou um profissional.",
+  "whisper": "E ninguém vai acreditar, eu sou um profissional.",
+  "concordancia": 1.0
+ }
+}
