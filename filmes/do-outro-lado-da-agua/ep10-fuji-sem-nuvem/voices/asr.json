@@ -8,5 +8,35 @@
   "texto": "Choveu a noite inteira. De manhã, a rua tinha virado um lago.",
   "whisper": "Choveu a noite inteira, de manhã a rua tinha virado um lago.",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Gente, corre! O Tomo voltou, e trouxe a turma toda!",
+  "whisper": "Gente, corre! O Tomo voltou e trouxe a turma toda!",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Cheguei. E dessa vez não vim sozinho.",
+  "whisper": "Cheguei! E dessa vez não vim sozinho!",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Do lado de lá, a Haru acenou. Do lado de cá, apareceu o bairro inteiro.",
+  "whisper": "Do lado de lá a Harua acenou, do lado de cá apareceu o bairro inteiro.",
+  "concordancia": 0.933
+ },
+ "L6": {
+  "texto": "Tomi, meu filho, quem é esse menino na água que é a sua cara?",
+  "whisper": "Tomi, meu filho, quem é esse menino na água que é a sua cara?",
+  "concordancia": 1.0
+ },
+ "L7": {
+  "texto": "Eu buzinei duas vezes e ele fez reverência. É coisa de família!",
+  "whisper": "Eu buzinei duas vezes e ele fez reverência. É coisa de família.",
+  "concordancia": 1.0
+ },
+ "L8": {
+  "texto": "Chamada! Tomi? Presente. Tomo? Presente também, olha só!",
+  "whisper": "chamada, tome, presente. Tomo? Presente também, olha só.",
+  "concordancia": 0.875
  }
 }
