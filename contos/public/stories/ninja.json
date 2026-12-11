@@ -1,0 +1,133 @@
+{
+ "id": "ninja",
+ "title": "O Garoto da Raposa de Fogo",
+ "final": [
+  "O MAIOR PODER",
+  "É ALGUÉM ACREDITAR EM VOCÊ."
+ ],
+ "voices": {
+  "narrador": {
+   "label": "Narrador",
+   "instruct": "male, middle-aged, low pitch",
+   "seed": 7,
+   "speed": 0.95
+  },
+  "kaito": {
+   "label": "Kaito",
+   "instruct": "male, teenager, moderate pitch",
+   "seed": 21,
+   "speed": 1.05
+  },
+  "hiro": {
+   "label": "Mestre Hiro",
+   "instruct": "male, young adult, moderate pitch",
+   "seed": 33,
+   "speed": 0.95
+  },
+  "gensai": {
+   "label": "Gensai",
+   "instruct": "male, elderly, very low pitch",
+   "seed": 51,
+   "speed": 0.92
+  }
+ },
+ "lines": [
+  {
+   "id": "n1",
+   "who": "narrador",
+   "at": 0.15,
+   "text": "Toda a vila odeia esse garoto.",
+   "hook": true,
+   "seed": 101
+  },
+  {
+   "id": "n2",
+   "who": "narrador",
+   "at": 2.5,
+   "text": "Nenhum deles sabe o que ele carrega dentro.",
+   "hook": true
+  },
+  {
+   "id": "n3",
+   "who": "narrador",
+   "at": 6.2,
+   "text": "Doze anos atrás, uma raposa de fogo quase reduziu esta vila a cinzas."
+  },
+  {
+   "id": "n4",
+   "who": "narrador",
+   "at": 11.4,
+   "text": "Para detê-la, o mestre da vila a selou dentro de um recém-nascido."
+  },
+  {
+   "id": "n5",
+   "who": "narrador",
+   "at": 16.6,
+   "text": "Esse bebê era Kaito. E a vila nunca o perdoou."
+  },
+  {
+   "id": "k1",
+   "who": "kaito",
+   "at": 21.6,
+   "text": "Ei! Olhem pra mim! Um dia, todos vão gritar o meu nome!",
+   "seed": 505
+  },
+  {
+   "id": "n6",
+   "who": "narrador",
+   "at": 27.4,
+   "text": "Mas no exame de graduação, ele falhou de novo."
+  },
+  {
+   "id": "h1",
+   "who": "hiro",
+   "at": 31.2,
+   "text": "Kaito... sinto muito. Ainda não.",
+   "seed": 101,
+   "say": "Kaito, sinto muito. Ainda não."
+  },
+  {
+   "id": "g1",
+   "who": "gensai",
+   "at": 35.6,
+   "text": "Existe outro jeito de passar. Roube o Pergaminho Selado."
+  },
+  {
+   "id": "g2",
+   "who": "gensai",
+   "at": 43.4,
+   "text": "Sabe por que todos te odeiam? Você é a raposa!"
+  },
+  {
+   "id": "h2",
+   "who": "hiro",
+   "at": 50.4,
+   "text": "Você não é a raposa. Você é meu aluno."
+  },
+  {
+   "id": "k2",
+   "who": "kaito",
+   "at": 55.2,
+   "text": "Encoste no meu mestre de novo, e eu acabo com você!",
+   "seed": 303
+  },
+  {
+   "id": "h3",
+   "who": "hiro",
+   "at": 70.0,
+   "text": "Abra os olhos, Kaito. Você passou."
+  },
+  {
+   "id": "n7",
+   "who": "narrador",
+   "at": 79.4,
+   "text": "Naquele dia, a vila ganhou um ninja."
+  },
+  {
+   "id": "n8",
+   "who": "narrador",
+   "at": 82.6,
+   "text": "E o garoto ganhou o que nunca teve: alguém que acreditava nele."
+  }
+ ]
+}

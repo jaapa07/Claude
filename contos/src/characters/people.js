@@ -131,3 +131,64 @@ export function makeYui() {
   const hm = hairCap(a, 0x2a1a12, 0.18, 1.75); bangs(a, hm, 7, 0.29, 0.12);              // cabelo chanel
   return a;
 }
+
+// ------------------------------------------------------------ O Garoto da Raposa de Fogo
+function amulet(M) {                                                            // cordão vermelho com conta de jade
+  const g = new THREE.Group(); g.add(mesh(new THREE.TorusGeometry(0.06, 0.012, 6, 16), M('cord', 0xc0202a), 0, 0, 0)); g.children[0].rotation.x = Math.PI / 2;
+  g.add(mesh(S(0.028, 8, 6), M('jade', 0x3ac08a, { roughness: 0.2, emissive: 0x1a8a5a, emissiveIntensity: 0.5 }), 0, 0, 0.065)); return g;
+}
+export function makeKaito() {
+  const a = new Actor({ seed: 11, skin: 0xf2c8a0, hair: 0x8a1a22, under: 0x1e2530, scale: 0.8, iris: 0x6a3a12, shoe: 0x2a2a30, brow: 0x5a1016 });
+  const j = a.j, M = a.M; j.head.scale.setScalar(1.15);
+  const jk = M('jacket', 0x2c4656, { roughness: 0.75 }), trim = M('trim', 0xd8d2c0);
+  const top = mesh(C(0.245, 0.215, 0.44), jk, 0, 0.2, 0); top.scale.z = 0.78; j.chest.add(top);
+  j.chest.add(mesh(B(0.03, 0.4, 0.02), trim, 0.03, 0.2, 0.175));
+  for (const s of ['L', 'R']) { j['arm' + s].add(mesh(C(0.08, 0.075, 0.28, 10), jk, 0, -0.13, 0)); j['shin' + s].add(mesh(C(0.078, 0.062, 0.26, 8), M('wrap', 0xe8e4da), 0, -0.24, 0)); j['fore' + s].add(mesh(C(0.06, 0.055, 0.12, 8), a.mats.wrap ?? M('wrap', 0xe8e4da), 0, -0.22, 0)); }
+  j.hips.add(mesh(C(0.205, 0.205, 0.07, 14), M('belt', 0x6a4a2a), 0, 0.1, 0));
+  // cachecol cinza com pontas longas
+  const scarf = M('scarf', 0x8a929c, { roughness: 0.85 }); j.chest.add(mesh(C(0.11, 0.13, 0.1, 12), scarf, 0, 0.37, 0));
+  for (const sx of [1, -1]) { const tail = grp(j.chest, 0.07 * sx, 0.36, -0.12); tail.add(mesh(B(0.08, 0.42, 0.015), scarf, 0, -0.21, 0)); a.sway(tail, 0.22, 1.5, sx * 2, 0.45); }
+  // cabelo espetado
+  const hm = hairCap(a, 0x8a1a22, 0.19, 1.45); bangs(a, hm, 6, 0.3, 0.15);
+  const r = rng(41); for (let i = 0; i < 14; i++) { const th = (i / 14) * TAU + r() * 0.3, up = 0.55 + r() * 0.5; if (Math.cos(th) > 0.75) continue; const sp = grp(j.head, Math.sin(th) * 0.15, 0.3, Math.cos(th) * 0.14 - 0.03); sp.add(mesh(new THREE.ConeGeometry(0.055, 0.2 + r() * 0.08, 5), hm, 0, 0.08, 0)); sp.rotation.set(-Math.cos(th) * up - 0.3, 0, -Math.sin(th) * up); }
+  a.amulet = amulet(M); a.amulet.position.set(0, -0.12, 0); j.foreL.add(a.amulet); a.amulet.visible = false;
+  a.fireEyes = (k) => { const m = a.mats.iris; m.emissive.setHex(0xffa020); m.emissiveIntensity = k * 2.5; m.color.setHex(k > 0.5 ? 0xffc040 : 0x6a3a12); };
+  a.scroll = null;
+  return a;
+}
+export function makeHiro() {
+  const a = new Actor({ seed: 12, skin: 0xe4b892, hair: 0x18141a, under: 0x2a2a34, scale: 1.0, iris: 0x2a1a10, shoe: 0x1a1410 });
+  const j = a.j, M = a.M, hao = M('haori', 0x3c5c7c, { roughness: 0.75 }), wht = M('white', 0xe8e6e0), hak = M('hakama', 0x2a2c36);
+  const top = mesh(C(0.255, 0.22, 0.44), hao, 0, 0.2, 0); top.scale.z = 0.8; j.chest.add(top);
+  for (const sx of [1, -1]) { const col = mesh(B(0.045, 0.36, 0.02), wht, 0.05 * sx, 0.24, 0.18); col.rotation.z = 0.3 * sx; j.chest.add(col); }
+  sleeves(a, hao, 0.13, 0.3); robe(a, hak, 0.82, 0.22, 0.34);
+  j.hips.add(mesh(C(0.215, 0.215, 0.08, 14), M('obi', 0x1a1a22), 0, 0.1, 0));
+  const hm = hairCap(a, 0x18141a, 0.18, 1.3); j.head.add(mesh(S(0.07, 10, 8), hm, 0, 0.42, -0.06)); j.head.add(mesh(C(0.03, 0.03, 0.06, 8), M('tie', 0xc0202a), 0, 0.37, -0.06));
+  a.amulet = amulet(M); a.amulet.position.set(0, -0.12, 0); j.foreL.add(a.amulet);
+  return a;
+}
+export function makeGensai() {
+  const a = new Actor({ seed: 13, skin: 0xdccab8, hair: 0xe8e8ee, under: 0x16121e, scale: 1.06, iris: 0xc01818, shoe: 0x0e0c12, brow: 0xd0d0d8 });
+  const j = a.j, M = a.M, cloak = M('cloak', 0x1c1628, { roughness: 0.6 }), red = M('red', 0x8a1420);
+  const top = mesh(C(0.27, 0.22, 0.46), cloak, 0, 0.2, 0); top.scale.z = 0.8; j.chest.add(top);
+  sleeves(a, cloak, 0.14, 0.3); robe(a, cloak, 0.9, 0.23, 0.4);
+  j.hips.add(mesh(C(0.215, 0.215, 0.07, 14), red, 0, 0.1, 0));
+  for (const sx of [1, -1]) { const sh = mesh(B(0.16, 0.06, 0.24), M('pad', 0x2a2236, { metalness: 0.4 }), 0.24 * sx, 0.42, 0); sh.rotation.z = -0.3 * sx; j.chest.add(sh); }
+  const hm = hairCap(a, 0xe8e8ee, 0.18, 1.35); bangs(a, hm, 5, 0.3, 0.16);
+  const back = grp(j.head, 0, 0.26, -0.13); back.add(mesh(B(0.3, 0.62, 0.04), hm, 0, -0.3, 0)); a.sway(back, 0.08, 0.9, 1, 0.12);
+  const cape = grp(j.chest, 0, 0.38, -0.17); cape.add(mesh(B(0.5, 1.2, 0.02), M('cape', 0x120e1a, { side: THREE.DoubleSide }), 0, -0.6, 0)); a.sway(cape, 0.1, 1.0, 2, 0.15);
+  return a;
+}
+export function makeVillager(i) {
+  const cols = [0x7a5a3a, 0x4a6a5a, 0x6a4a6a, 0x5a5a7a, 0x8a6a4a, 0x4a5a3a];
+  const old = i % 3 === 2;
+  const a = new Actor({ seed: 60 + i, skin: [0xe8c09a, 0xd8a880, 0xf0cca8][i % 3], hair: old ? 0xb8b8c0 : 0x1a1614, under: 0x2a2620, scale: 0.92 + (i % 4) * 0.03, shoe: 0x3a2a1a });
+  const j = a.j, M = a.M, kim = M('kimono', cols[i % cols.length], { roughness: 0.85 });
+  const top = mesh(C(0.25, 0.22, 0.44), kim, 0, 0.2, 0); top.scale.z = 0.8; j.chest.add(top);
+  sleeves(a, kim, 0.12, 0.3); robe(a, kim, 0.78, 0.22, 0.33);
+  j.hips.add(mesh(C(0.215, 0.215, 0.08, 14), M('obi', 0x2a2420), 0, 0.1, 0));
+  hairCap(a, a.style.hair, 0.18, 1.3); if (i % 2) j.head.add(mesh(S(0.07, 8, 6), a.mats.hair, 0, 0.41, -0.05));
+  if (i % 4 === 3) { const hat = mesh(new THREE.ConeGeometry(0.36, 0.16, 14), M('straw', 0xc8a868), 0, 0.42, 0); j.head.add(hat); }
+  if (old) j.spine.rotation.x = 0.2;
+  return a;
+}

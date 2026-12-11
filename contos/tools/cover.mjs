@@ -11,6 +11,7 @@ const args = process.argv.slice(2), raw = args[0] === '--raw'; if (raw) args.shi
 const COVERS = {
   dragao: { t: 34, pre: 'O', big: 'MILÉSIMO', post: 'DRAGÃO', tag: 'O que é feito com amor nunca se desfaz.', glow: '#ff5a3c' },
   farol: { t: 34, pre: 'O FAROL', big: 'NO FIM', post: 'DO MUNDO', tag: 'Quem espera com amor nunca espera em vão.', glow: '#ffb347' },
+  ninja: { t: 4.6, pre: 'O GAROTO', big: 'DA RAPOSA', post: 'DE FOGO', tag: 'O maior poder é alguém acreditar em você.', glow: '#ff6a20' },
   gota: { t: 12, pre: 'O REINO', big: 'DENTRO', post: 'DA GOTA', tag: 'Todo fim pode ser um começo.', glow: '#4fc3ff' },
 };
 const C = COVERS[STORY];
