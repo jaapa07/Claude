@@ -73,5 +73,10 @@
   "texto": "Toda água tem dois lados.",
   "whisper": "Toda água tem dois lados!",
   "concordancia": 1.0
+ },
+ "L16": {
+  "texto": "Essa é a Haru. Ela não fala, mas acena muito bem.",
+  "whisper": "Essa é a Haru, ela não fala, mas acena muito bem.",
+  "concordancia": 1.0
  }
 }
