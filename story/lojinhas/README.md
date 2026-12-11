@@ -54,12 +54,22 @@ and 3 motion-blur sub-frames. `uhd` is a slightly lighter final. On a CPU-only m
 | voices | `render/voices.py` | Kokoro-82M pt-BR default voices: Bao = `pm_alex`, Kiko = `pm_santa`, Tami = `pf_dora`, pitched up to sound cartoony. It uses VoiceStudio's take or your own recording when one exists. |
 | mix/encode | `render/mix.py` | voices + SFX/music → loudness-normalised (-14 LUFS) → mp4 |
 
+## The series: who is who
+
+**Bao is the main character and appears in every episode.** He is an orange tabby kitten in a green apron with a paw-print pocket, and he runs the toy cart on Rua da Felicidade. He works hard and is kind and honest. His stories end with kindness winning out: in episode 01 he gives back the coins Kiko dropped, and Kiko ends up buying every toy. His voice is Kokoro `pm_alex`, pitched up (`render/voices.py`).
+
+Recurring cast:
+* **Kiko**: a sly red panda in a yellow vest. He tries to get away with things and learns a lesson.
+* **Tami**: a bunny in a red wrap top with a flower. She runs the bun stall next door and reacts to everything.
+
+The narrator is the child voice from VoiceStudio.
+
 ## Making episode 02
 
 Copy `episodes/ep01.js` to `episodes/ep02.js`. An episode is one function, `async (engine, quality) => ({ duration, cues, voices, music })`:
 
 1. `buildStreet(engine)` or your own set made from `shopFront`, `toyStall`, `bunStall`, `lantern`…
-2. `makeCharacter(...CAST.Bao)` (or a new species/outfit) and a `new Performance(...)` for each actor.
+2. `CAST.Bao()` always (he is the main character), plus `CAST.Kiko()`, `CAST.Tami()` or a new species/outfit, and a `new Performance(...)` for each actor.
 3. Act it out with `path`, `keys` and the clips. Move props with `schedule`. Add effects.
 4. `cue(t, 'squish', {pos})` for sounds, `say(t, 'Tami', 'Olá!')` for lines, `music = [{t, mood}]`.
 5. `shots(engine, [...])` for the camera.

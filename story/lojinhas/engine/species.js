@@ -189,6 +189,7 @@ export function makeCharacter(species, { name, outfit = [], colors = {}, ...rest
 }
 
 /* ---------------- the cast of "Lojinhas da Vila" ---------------- */
+// The series cast. Bao is the main character and appears in every episode (see README, "The series").
 export const CAST = {
   Bao: () => makeCharacter(SPECIES.cat, { name: 'Bao', outfit: [OUTFITS.apron({ color: '#3f8f52' })] }),
   Kiko: () => makeCharacter(SPECIES.redpanda, { name: 'Kiko', outfit: [OUTFITS.vest({ color: '#e0b043' })] }),
