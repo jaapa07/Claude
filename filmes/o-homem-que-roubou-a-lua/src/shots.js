@@ -39,7 +39,7 @@ export function s1(E) {
 // S2 15–30: the notebook of proofs: PROVAS, proof nº 1, proof nº 2 draw themselves
 export function s2(E) {
   const C = caderno(), { S } = C, H = E.H;
-  const P = track([[14.5, [-.02, .01, .46, -.02, .01, -.11]], [22, [-.05, .0, .38, -.05, .0, -.11]], [30.5, [.03, -.004, .35, .03, -.004, -.11]]]);
+  const P = track([[14.5, [-.02, .01, .46, -.02, .01, -.11]], [22, [-.05, .0, .38, -.05, .0, -.11]], [30.5, [.0, -.004, .4, .0, -.004, -.11]]]);
   return { S, update(t) { aim(S.cam, P(t), t, { roll: -.03 }); C.draws.forEach((m, i) => grow(m, eo(seg(t, H.draw[i], H.draw[i] + [1.0, 2.2, 2.2][i])))); },
     post() { return POST(F(S, -.108), 4, .3); }, grade() { return { vig: .5, lift: WARM }; } };
 }

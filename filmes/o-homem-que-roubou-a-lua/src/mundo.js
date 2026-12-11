@@ -96,11 +96,11 @@ export function caderno() {
     x.strokeRect(-.03, -.04, .05, .03); x.beginPath(); x.moveTo(-.035, -.01); x.lineTo(-.005, .012); x.lineTo(.025, -.01); x.stroke();
     x.beginPath(); x.arc(-.005, .03, .011, 0, TAU); x.stroke(); for (let k = 0; k < 6; k++) { x.beginPath(); x.moveTo(-.013 + k * .003, .022); x.lineTo(-.009 + k * .003, .038); x.stroke(); }
     x.beginPath(); x.moveTo(.03, .03); x.quadraticCurveTo(.045, .045, .04, .02); x.stroke(); text(x, 'não anda!', .042, .008, .009, '"Cormorant"', { fill: pen, weight: 600 }); });
-  drawing(.13, .1, .045, -.005, (x, w, h) => {   // proof 2: the moon swinging in the wind
+  drawing(.15, .1, .03, -.005, (x, w, h) => {   // proof 2: the moon swinging in the wind
     text(x, 'nº 2', -w / 2 + .012, h / 2 - .012, .014, '"Cormorant"', { fill: pen, weight: 700 });
     for (const [a, al] of [[-.35, .35], [0, 1], [.35, .35]]) { x.globalAlpha = al; x.save(); x.translate(0, .04); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -.035); x.stroke(); x.beginPath(); x.arc(0, -.046, .011, 0, TAU); x.stroke(); x.restore(); }
     x.globalAlpha = 1; for (const yy of [-.025, -.033]) { x.beginPath(); x.moveTo(-.05, yy); x.bezierCurveTo(-.035, yy + .006, -.02, yy - .006, -.005, yy); x.stroke(); }
-    text(x, 'balança!', .035, -.03, .009, '"Cormorant"', { fill: pen, weight: 600 }); });
+    text(x, 'balança!', -.026, -.044, .009, '"Cormorant"', { fill: pen, weight: 600 }); });
   return out;
 }
 

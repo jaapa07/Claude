@@ -81,9 +81,9 @@
   },
   "L14": {
    "at": 78.4,
-   "dur": 2.097,
-   "end": 80.497,
-   "text": "Hoje eu ajudo a puxar a corda."
+   "dur": 2.33,
+   "end": 80.73,
+   "text": "Hoje, sou eu que ajudo a puxar a corda."
   },
   "L15": {
    "at": 83.0,
@@ -174,8 +174,8 @@
   {
    "id": "L14",
    "t0": 78.25,
-   "t1": 81.097,
-   "text": "Hoje eu ajudo a puxar a corda."
+   "t1": 81.33,
+   "text": "Hoje, sou eu que ajudo a puxar a corda."
   },
   {
    "id": "L15",
