@@ -78,5 +78,10 @@
   "texto": "Essa é a Haru. Ela não fala, mas acena muito bem.",
   "whisper": "Essa é a Haru, ela não fala, mas acena muito bem.",
   "concordancia": 1.0
+ },
+ "L17": {
+  "texto": "Professora, eu também tô presente! Duas vezes!",
+  "whisper": "Professora, eu também tô presente duas vezes!",
+  "concordancia": 1.0
  }
 }
