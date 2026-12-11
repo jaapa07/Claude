@@ -8,5 +8,30 @@
   "texto": "Japonês! Bora jogar bola? Tu fica no gol, que goleiro não precisa falar.",
   "whisper": "Japonês, bora jogar bola, tu fica no gol que goleiro não precisa falar",
   "concordancia": 1.0
+ },
+ "L3": {
+  "texto": "Eu fiquei no gol. Goleiro tímido é o melhor tipo: ninguém escuta ele reclamar.",
+  "whisper": "Eu fiquei no gol, goleiro tímido é o melhor tipo, ninguém escuta ele reclamar",
+  "concordancia": 1.0
+ },
+ "L4": {
+  "texto": "Ei! Aqui embaixo também tem jogo! Eu e a Haru contra a madrugada inteira!",
+  "whisper": "Ei, aqui embaixo também tem jogo, eu e a Haru contra a madrugada inteira!",
+  "concordancia": 1.0
+ },
+ "L5": {
+  "texto": "Do outro lado da poça, o Tomo e a Haru jogavam na rua de lá. De cabeça pra baixo. De pijama.",
+  "whisper": "Do outro lado da poça o Tomo e a Haru jogavam na rua de lá, de cabeça pra baixo, de pijama.",
+  "concordancia": 1.0
+ },
+ "L6": {
+  "texto": "Ó a bola! Ó a bola! Chuta, japonês, chuta!",
+  "whisper": "Ô bola, ô bola, chuta japonês, chuta!",
+  "concordancia": 0.875
+ },
+ "L7": {
+  "texto": "Eu chutei. A bola caiu na poça. E sumiu.",
+  "whisper": "Eu chutei, a bola caiu na poça e sumiu!",
+  "concordancia": 1.0
  }
 }
