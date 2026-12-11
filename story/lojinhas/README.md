@@ -8,6 +8,20 @@ always gives the same video, frame for frame.
 red panda tries to walk off with the biggest one. There is a chase through the village, a fall in slow motion and a
 pouch full of coins, and it ends happily. Tami the bunny runs the bun stall next door.
 
+Season 1, all 60 s:
+
+| ep | title | story |
+|---|---|---|
+| 01 | O cliente que não queria pagar | Kiko tries to take the biggest toy; the chase ends with Bao giving back his dropped coins. |
+| 02 | O brinquedo que fugiu | A peach mochi rolls away down the street; Bao chases it to little Pipo, who is crying, and gives it to him. |
+| 03 | Dia de chuva | A storm hits; Bao shares his umbrella with Kiko and they help Tami cover her buns, then have tea together. |
+| 04 | A troca de barracas | Bao and Tami swap stalls: burnt buns and a mochi that flies onto Bao's head, then they teach each other. |
+| 05 | O Kiko quer trabalhar | Kiko helps at the stall and knocks the toys over; Bao is patient, and Kiko's honesty wins over Vovó Lin. |
+| 06 | Festival das lanternas | Bao saves Mimi's lantern from the wind and loses his own; the village lights the sky for him. |
+| 07 | A moeda falsa | Mimi pays with a chocolate coin; Bao accepts it, she tells the truth, and they share it. |
+
+Episodes 02–07 are built on `engine/kit.js` (`episodeKit`), which sets up the street, the cast, lines and footsteps.
+
 ## Run it
 
 ```bash
@@ -29,7 +43,8 @@ python3 render/voicestudio_tts.py out/ep01
 #   VS_MINHA_VOZ=Narrador python3 render/voicestudio_tts.py out/ep01
 
 # the whole thing: 4K frames in parallel (resumable), SFX+music, voices, mix to -14 LUFS, H.264/AAC mp4
-render/render_all.sh ep01 4 final         # -> out/ep01/ep01.mp4
+render/render_all.sh ep01 4 final         # -> out/ep01/ep01.mp4 (4K)
+W=1080 H=1920 render/render_all.sh ep02 3 final   # 1080p, about 4x faster
 ```
 
 `--q` sets the quality: `preview` uses 6 fur shells, no MSAA and no motion blur. `final` uses 16 shells, 4× MSAA, 32-tap DOF
@@ -61,6 +76,7 @@ and 3 motion-blur sub-frames. `uhd` is a slightly lighter final. On a CPU-only m
 Recurring cast:
 * **Kiko**: a sly red panda in a yellow vest. He tries to get away with things and learns a lesson.
 * **Tami**: a bunny in a red wrap top with a flower. She runs the bun stall next door and reacts to everything.
+* **Pipo** (puppy kid) and his mum **Bela**, **Vovó Lin** (a strict grandma panda with a cane) and little **Mimi** (a hamster in a beanie).
 
 The narrator is the child voice from VoiceStudio.
 

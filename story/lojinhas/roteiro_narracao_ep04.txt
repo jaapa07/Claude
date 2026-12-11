@@ -1,0 +1,18 @@
+Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/ep04/.
+Tempo = onde a fala entra no vídeo; tente caber na duração indicada.
+
+00    0.6s  Narrador (até ~2.8s)  Hoje a Tami teve uma ideia diferente...
+01    3.4s  Tami     (até ~2.3s)  Bao! Vamos trocar de barraca hoje?
+02    5.7s  Bao      (até ~4.1s)  Vamos!
+03    9.8s  Narrador (até ~3.0s)  O Bao foi cuidar dos pãezinhos.
+04   12.8s  Bao      (até ~4.5s)  Fogo bem alto... fica pronto mais rápido!
+05   18.7s  Bao      (até ~1.6s)  Cof, cof! Queimou!
+06   20.3s  Narrador (até ~4.5s)  Fazer pãozinho... não é tão fácil assim!
+07   24.8s  Tami     (até ~1.5s)  Ops! Apertei demais!
+08   26.3s  Bao      (até ~1.0s)  Ué?
+09   27.3s  Narrador (até ~4.5s)  E apertar mochi também tem jeitinho!
+10   35.4s  Tami     (até ~4.5s)  Fogo baixinho... e paciência!
+11   40.7s  Bao      (até ~4.5s)  Ficou perfeito!
+12   45.5s  Bao      (até ~4.5s)  Devagarinho... assim!
+13   52.3s  Kiko     (até ~3.4s)  Hum! Que cheirinho de pão!
+14   55.7s  Narrador (até ~4.3s)  Cada um tem seu talento... e juntos, aprendem mais!

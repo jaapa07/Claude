@@ -1,0 +1,18 @@
+Grave cada fala num arquivo com o número da linha (ex.: 09.wav) e coloque na pasta minha_voz/ep03/.
+Tempo = onde a fala entra no vídeo; tente caber na duração indicada.
+
+00    8.4s  Bao      (até ~4.0s)  Ih... vai chover!
+01    0.7s  Narrador (até ~3.7s)  Manhã de sol na Rua da Felicidade...
+02    4.4s  Narrador (até ~4.0s)  ...ou quase.
+03   12.4s  Narrador (até ~3.0s)  E a chuva chegou com tudo!
+04   15.4s  Tami     (até ~4.5s)  Ai, meus pãezinhos!
+05   21.2s  Tami     (até ~1.8s)  Obrigada, Bao!
+06   23.0s  Bao      (até ~2.6s)  Pra isso servem os vizinhos!
+07   25.6s  Narrador (até ~2.8s)  E quem vem correndo, todo molhadinho?
+08   28.4s  Bao      (até ~3.8s)  Kiko?!
+09   32.2s  Bao      (até ~4.5s)  Vem pra cá!
+10   36.9s  Kiko     (até ~4.5s)  Obrigado... vocês são demais!
+11   44.9s  Narrador (até ~3.7s)  Nada como um chá quentinho entre amigos.
+12   48.6s  Bao      (até ~2.0s)  Olha! Parou!
+13   50.6s  Kiko     (até ~4.5s)  Da próxima vez... eu trago o chá!
+14   55.4s  Narrador (até ~4.5s)  Na chuva ou no sol, amigo cuida de amigo.
