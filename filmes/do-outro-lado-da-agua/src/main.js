@@ -24,6 +24,10 @@ renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.Li
 const pipe = new Pipe(renderer, W, H, SSAA); pipe.fin.material.uniforms.aspect.value = W / H;
 await Promise.all(['700 40px Fredoka', '800 40px Nunito', '900 40px Nunito', '600 40px Cormorant'].map(f => document.fonts.load(f, 'Ação')));
 
+const EP = TL.EP || {};
+if (EP.num) { document.querySelector('#title .n').textContent = 'EP. ' + EP.num; document.querySelector('#card .ep').textContent = 'EPISÓDIO ' + EP.num; }
+if (EP.title) { document.querySelector('#title .et').textContent = EP.title; document.querySelector('#card .t').textContent = EP.title; }
+document.querySelector('#motto .nt').textContent = EP.next || ''; document.querySelector('#motto .nx').textContent = EP.next ? 'PRÓXIMO EPISÓDIO' : 'FIM DA TEMPORADA';
 const live = new Map();
 function get(i) { if (!live.has(i)) { const s = BUILD[plan[i].id]({ H: TL.HIT, T0: plan[i].start, T1: plan[i].end }); s.S.cam.aspect = W / H; s.S.cam.updateProjectionMatrix(); live.set(i, s); } return live.get(i); }
 function gc(keep) { for (const [i, s] of live) if (!keep.includes(i)) { dispose(s.S.scene); live.delete(i); } }
@@ -35,7 +39,7 @@ function overlay(s, t, a) {
   const o = s.ov ? s.ov(t) : {};
   for (const k of ['title', 'card', 'motto']) { const el = $(k); el.style.opacity = (o[k] ?? 0) * a; }
   const sub = TL.cues.find(q => t > q.t0 && t < q.t1);
-  $('sub').innerHTML = sub ? sub.html : ''; $('sub').style.opacity = sub ? Math.min(ss(seg(t, sub.t0, sub.t0 + .15)), 1 - ss(seg(t, sub.t1 - .15, sub.t1))) : 0;
+  $('sub').innerHTML = sub ? sub.html : ''; $('sub').className = 'ov ' + (sub?.who || ''); $('sub').style.opacity = sub ? Math.min(ss(seg(t, sub.t0, sub.t0 + .15)), 1 - ss(seg(t, sub.t1 - .15, sub.t1))) : 0;
   const tags = o.tags || [];
   document.querySelectorAll('.tag').forEach((el, i) => {
     const g = tags[i]; if (!g) { el.style.opacity = 0; return; }

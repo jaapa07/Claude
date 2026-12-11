@@ -1,0 +1,27 @@
+{
+ "juninho": {
+  "texto": "E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "whisper": "E aí, japonês? Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "concordancia": 1.0
+ },
+ "mae": {
+  "texto": "Tomi, meu filho, tira esse sapato do pé e vem jantar, que a comida está esfriando.",
+  "whisper": "Tomi, meu filho, tira esse sapato do pé e vem jantar, que a comida está esfriando.",
+  "concordancia": 1.0
+ },
+ "valdir": {
+  "texto": "Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus.",
+  "whisper": "Oh rapaz, ninguém nunca me agradeceu desse jeito em 30 anos dirigindo esse ônibus.",
+  "concordancia": 0.857
+ },
+ "cida": {
+  "texto": "Bom dia, turma. Hoje nós temos um aluno novo. Ele veio lá do outro lado do mundo.",
+  "whisper": "Bom dia, turma! Hoje nós temos um aluno novo, ele veio lá do outro lado do mundo.",
+  "concordancia": 1.0
+ },
+ "tomi": {
+  "texto": "Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "whisper": "Oi, meu nome é Tomy, eu morei no Japão e agora moro aqui, ainda estou aprendendo a falar alto",
+  "concordancia": 0.947
+ }
+}

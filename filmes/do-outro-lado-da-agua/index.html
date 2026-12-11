@@ -28,6 +28,12 @@ html, body { margin: 0; background: #000; overflow: hidden; width: 1080px; heigh
 #motto { top: 1060px; font-family: Cormorant; font-weight: 700; font-style: italic; font-size: 98px; line-height: 1.05; color: #fff8ea;
   text-shadow: 0 0 4px rgba(10,20,50,.9), 0 0 30px rgba(10,20,50,.7); }
 #motto .b { display: block; font-family: Nunito; font-style: normal; font-weight: 800; font-size: 30px; letter-spacing: .2em; color: #ffd23f; margin-top: 26px; }
+#title .epb { margin-top: 30px; } #title .epb .n { display: inline-block; font-family: Nunito; font-weight: 900; font-size: 34px; letter-spacing: .18em; color: #0b1230; background: #ffd23f; padding: 6px 20px 4px; border-radius: 10px; transform: rotate(-2deg); }
+#title .epb .et { display: block; font-family: Fredoka; font-weight: 700; font-size: 70px; color: #fff7e6; margin-top: 14px; padding: 0 70px; line-height: 1.02; text-shadow: 0 4px 0 #24406e, 0 0 24px rgba(10,20,60,.5); }
+#motto .nt { display: block; font-family: Fredoka; font-style: normal; font-weight: 700; font-size: 58px; color: #fff7e6; margin-top: 8px; padding: 0 80px; line-height: 1.05; }
+/* speakers: each voice its own caption colour; the name in small caps above */
+#sub .who { display: block; font-size: 30px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 6px; opacity: .95; }
+#sub.tomi { color: #ffffff; } #sub.tomo { color: #9fe9ff; } #sub.juninho { color: #ffe066; } #sub.mae { color: #ffc2d6; } #sub.valdir { color: #c8f59a; } #sub.cida { color: #ffd2a8; } #sub.haru { color: #ffb0b0; }
 /* name tags (paper labels pinned to characters) */
 .tag { position: absolute; transform: translate(-50%, -100%); opacity: 0; white-space: nowrap; text-align: center; }
 .tag.down { transform: translate(-50%, 0); }
@@ -40,9 +46,9 @@ html, body { margin: 0; background: #000; overflow: hidden; width: 1080px; heigh
 </style>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
 </head><body><canvas id="c"></canvas>
-<div id="title" class="ov"><div class="l1">Do Outro Lado</div><div class="l2">da Água</div><div class="s">uma série de papel e luz</div><div class="hanko">水</div></div>
+<div id="title" class="ov"><div class="l1">Do Outro Lado</div><div class="l2">da Água</div><div class="s">uma série de papel e luz</div><div class="hanko">水</div><div class="epb"><span class="n">EP. 1</span><span class="et">O Gêmeo Debaixo d'Água</span></div></div>
 <div id="card" class="ov"><div class="ep">EPISÓDIO 1</div><div class="t">O Gêmeo Debaixo d'Água</div></div>
-<div id="motto" class="ov">Toda água tem<br>dois lados.<span class="b">DO OUTRO LADO DA ÁGUA · NOVO EPISÓDIO TODA SEMANA</span></div>
+<div id="motto" class="ov">Toda água tem<br>dois lados.<span class="b nx">PRÓXIMO EPISÓDIO</span><span class="nt"></span></div>
 <div id="sub" class="ov"></div>
 <div class="tag"><div><b></b><i></i></div></div><div class="tag"><div><b></b><i></i></div></div><div class="tag"><div><b></b><i></i></div></div><div class="tag"><div><b></b><i></i></div></div>
 <script type="module" src="src/main.js"></script>

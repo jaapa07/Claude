@@ -1,0 +1,37 @@
+[
+ {
+  "id": "tomi",
+  "text": "Oi. Meu nome é Tomi. Eu morei no Japão e agora moro aqui. Ainda estou aprendendo a falar alto.",
+  "sub": "",
+  "voz": "design:male, young adult, high pitch",
+  "speed": 0.95
+ },
+ {
+  "id": "juninho",
+  "text": "E aí, japonês! Bora jogar bola? Eu sou o Juninho, o cara mais famoso da rua inteira!",
+  "sub": "",
+  "voz": "design:male, child, high pitch",
+  "speed": 1.05
+ },
+ {
+  "id": "mae",
+  "text": "Tomi, meu filho, tira esse sapato do pé e vem jantar, que a comida está esfriando.",
+  "sub": "",
+  "voz": "design:female, middle-aged, moderate pitch",
+  "speed": 1.0
+ },
+ {
+  "id": "valdir",
+  "text": "Ô rapaz, ninguém nunca me agradeceu desse jeito em trinta anos dirigindo esse ônibus.",
+  "sub": "",
+  "voz": "design:male, elderly, low pitch",
+  "speed": 0.95
+ },
+ {
+  "id": "cida",
+  "text": "Bom dia, turma. Hoje nós temos um aluno novo. Ele veio lá do outro lado do mundo.",
+  "sub": "",
+  "voz": "design:female, elderly, moderate pitch",
+  "speed": 0.95
+ }
+]

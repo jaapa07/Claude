@@ -56,17 +56,16 @@ function pavilion(U, px, z) {
 }
 function fuji(U) {
   return sheet({ U, w: .42, h: .14, z: -.17, y: .05, trans: .22, draw: x => {
-    x.fillStyle = '#7088d0'; x.beginPath(); x.moveTo(-.21, -.07); x.lineTo(-.02, .05); x.lineTo(.02, .05); x.lineTo(.21, -.07); x.closePath(); x.fill();
+    x.fillStyle = '#4e66b4'; x.beginPath(); x.moveTo(-.21, -.07); x.lineTo(-.02, .05); x.lineTo(.02, .05); x.lineTo(.21, -.07); x.closePath(); x.fill();
     x.fillStyle = '#f4f7ff'; x.beginPath(); x.moveTo(-.02, .05); x.lineTo(.02, .05); x.lineTo(.052, .03);
     for (let k = 0; k < 7; k++) x.lineTo(.052 - k * .015, k % 2 ? .02 : .028); x.lineTo(-.052, .03); x.closePath(); x.fill();
   } });
 }
-function clouds(U, z, y, seed) {
+function clouds(U, z, y, seed) {   // soft cloud bank: overlapping ellipses with feathered undersides
   const R = mulberry(seed);
-  return sheet({ U, w: .5, h: .05, z, y, trans: .5, finish: { rim: .4 }, draw: x => {
-    x.fillStyle = '#c9d4f0';
-    for (let k = 0; k < 26; k++) { const cx = -.25 + k * .02, r = .004 + R() * .006; x.beginPath(); x.arc(cx, R() * .004, r, 0, TAU); x.fill(); }
-    x.fillRect(-.25, -.006, .5, .006);
+  return sheet({ U, w: .5, h: .06, z, y, trans: .55, finish: { rim: .45, under: .15 }, draw: x => {
+    x.fillStyle = PAPER;
+    for (let k = 0; k < 9; k++) { const cx = -.23 + k * .057 + R() * .02, rx = .03 + R() * .02, ry = .009 + R() * .007; x.beginPath(); x.ellipse(cx, R() * .006, rx, ry, 0, 0, TAU); x.fill(); }
   } });
 }
 function pines(U, z, y, col, seed, n = 9, s = 1) {
@@ -111,7 +110,7 @@ export function mundo() {
   G.add(nsky);
   A.moon = moon({ r: .012, x: .1, y: .2, z: -.2, gain: 2.2 }); G.add(A.moon);
   A.fuji = fuji(U2); A.fuji.position.y = .035; G.add(A.fuji);
-  A.cloudsA = clouds(U2, -.16, .1, 4); A.cloudsB = clouds(U2, -.155, .088, 8); tint(A.cloudsA, '#b8c6ee', .9); tint(A.cloudsB, '#9fb0e0', .9); G.add(A.cloudsA, A.cloudsB);
+  A.cloudsA = clouds(U2, -.16, .095, 4); A.cloudsB = clouds(U2, -.155, .082, 8); tint(A.cloudsA, '#aab9e6', .8); tint(A.cloudsB, '#8796c8', .8); G.add(A.cloudsA, A.cloudsB);
   const p1 = pines(U2, -.13, .035, null, 3, 12, 1.2); tint(p1, '#1d2a55'); G.add(p1);
   A.pav = pavilion(U2, .045, -.1); G.add(A.pav);
   A.pavGlow = glow(J, .07, '#ffc76a'); A.pavGlow.position.set(.045, .03, -.098); A.pavGlow.userData.set(.35);
