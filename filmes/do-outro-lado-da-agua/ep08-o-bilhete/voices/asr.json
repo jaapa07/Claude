@@ -78,5 +78,10 @@
   "texto": "Vinte versões. Eu li todas. A décima quarta era a melhor.",
   "whisper": "Vinte versões eu li todas, a décima quarta era a melhor.",
   "concordancia": 1.0
+ },
+ "B2": {
+  "texto": "Eu achei lindo. Principalmente a parte da Aral.",
+  "whisper": "Eu achei lindo, principalmente a parte da aral.",
+  "concordancia": 1.0
  }
 }
