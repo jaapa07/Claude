@@ -68,5 +68,10 @@
   "texto": "E então, pela primeira vez em um mês... o céu fechou.",
   "whisper": "Então, pela primeira vez em um mês, o céu fechou.",
   "concordancia": 0.952
+ },
+ "L15": {
+  "texto": "Plano A: mangueira. Plano B: mangueira mais rápido!",
+  "whisper": "Plano A, mangueira! Plano B, mangueira mais rápido!",
+  "concordancia": 1.0
  }
 }
