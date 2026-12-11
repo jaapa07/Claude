@@ -3,5 +3,10 @@
   "texto": "Meu reflexo acenou. Eu não.",
   "whisper": "Meu reflexo acenou! Eu não!",
   "concordancia": 1.0
+ },
+ "L2": {
+  "texto": "Meu nome é Tomi. Faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
+  "whisper": "Meu nome é Tommy, faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
+  "concordancia": 0.952
  }
 }
