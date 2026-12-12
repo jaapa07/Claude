@@ -44,8 +44,9 @@
  },
  "L9": {
   "texto": "Do lado de lá era noite. Tinha lanternas, um templo dourado e uma estação de trem.",
-  "whisper": "Do lado de lá era noite, tinha lanternas, um templo dourado e uma estação de trem.",
-  "concordancia": 1.0
+  "whisper": "Do lado de lá era a noite, tinha lanternas, um templo dourado e uma estação de trem",
+  "concordancia": 0.97,
+  "voz": "chatterbox-narrador"
  },
  "L10": {
   "texto": "Tá vendo aquela estação? Um dia eu te levo lá.",
@@ -55,7 +56,8 @@
  "L11": {
   "texto": "Ele apontou. Eu tentei repetir o gesto.",
   "whisper": "Ele apontou. Eu tentei repetir o gesto.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L12": {
   "texto": "Não, não. A outra mão. Eu sou o seu reflexo, lembra?",
@@ -70,7 +72,8 @@
  "L14": {
   "texto": "Quando os nossos dedos se encontraram na superfície, a água ficou dourada.",
   "whisper": "Quando os nossos dedos se encontraram na superfície, a água ficou dourada.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L15": {
   "texto": "Opa. Isso nunca tinha acontecido.",
@@ -79,12 +82,14 @@
  },
  "L16": {
   "texto": "A luz apagou. E na água ele escreveu uma palavra só.",
-  "whisper": "A luz apagou e na água ele escreveu uma palavra só",
-  "concordancia": 1.0
+  "whisper": "A luz apagou e na água ele escreveu uma palavra só.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L17": {
   "texto": "Toda água tem dois lados. Eu tinha acabado de descobrir o outro.",
-  "whisper": "Toda a água tem dois lados, eu tinha acabado de descobrir o outro.",
-  "concordancia": 0.96
+  "whisper": "Toda água tem dois lados, eu tinha acabado de descobrir o outro.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
