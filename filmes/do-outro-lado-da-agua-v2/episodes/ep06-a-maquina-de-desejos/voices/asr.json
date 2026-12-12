@@ -6,8 +6,9 @@
  },
  "L2": {
   "texto": "A máquina estava ali desde sempre. Só que ninguém olhava para ela.",
-  "whisper": "A máquina estava ali desde sempre, só que ninguém olhava pra ela.",
-  "concordancia": 0.917
+  "whisper": "A máquina estava ali desde sempre, só que ninguém olhava para ela.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L3": {
   "texto": "Vende lembrança? Tem de chocolate?",
@@ -22,7 +23,8 @@
  "L5": {
   "texto": "Coloquei a moeda na abertura.",
   "whisper": "Coloquei a moeda na abertura.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L6": {
   "texto": "Deixa que eu escolho. Eu sou ótimo de escolher.",
@@ -42,7 +44,8 @@
  "L9": {
   "texto": "A máquina tremeu, apitou e devolveu uma pequena lanterna.",
   "whisper": "A máquina tremeu, apitou e devolveu uma pequena lanterna.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L10": {
   "texto": "Lembrança número um. O primeiro verão.",
@@ -51,8 +54,9 @@
  },
  "L11": {
   "texto": "Quando a lanterna acendeu, eu reconheci. Era a lanterna de papel da minha vó. Do festival em que eu me perdi, pequeno.",
-  "whisper": "Quando a lanterna acendeu eu reconheci, era a lanterna de papel da minha avó, do festival em que eu me perdi pequeno",
-  "concordancia": 0.955
+  "whisper": "Quando a lanterna acendeu, eu reconheci. Era a lanterna de papel da minha avó, do festival em que eu me perdi, pequeno.",
+  "concordancia": 0.955,
+  "voz": "chatterbox-narrador"
  },
  "L12": {
   "texto": "Segura firme, Tomi. Quem segura a luz nunca se perde.",
@@ -71,7 +75,8 @@
  },
  "L15": {
   "texto": "A lanterna escapou da minha mão e voou. Rumo ao festival.",
-  "whisper": "A lanterna escapou da minha mão e voou. Rumo ao festival.",
-  "concordancia": 1.0
+  "whisper": "A lanterna escapou da minha mão e voou, rumo ao festival.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
