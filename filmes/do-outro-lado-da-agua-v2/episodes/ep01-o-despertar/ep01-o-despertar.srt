@@ -1,68 +1,68 @@
 1
-00:00:00,600 --> 00:00:02,764
+00:00:00,600 --> 00:00:03,201
 Meu reflexo acenou. Eu não.
 
 2
-00:00:04,764 --> 00:00:09,969
+00:00:04,741 --> 00:00:10,519
 Meu nome é Tomi. Faz um mês que me mudei pra cá… e ainda não tinha conversado com ninguém.
 
 3
-00:00:10,969 --> 00:00:14,460
+00:00:11,239 --> 00:00:14,800
 Até que, numa manhã de chuva, eu parei diante de uma poça.
 
 4
-00:00:17,460 --> 00:00:20,401
+00:00:17,150 --> 00:00:20,091
 Tomo: Finalmente! Achei que você nunca ia olhar pra baixo.
 
 5
-00:00:20,901 --> 00:00:22,404
+00:00:20,411 --> 00:00:21,914
 Você… fala?
 
 6
-00:00:22,704 --> 00:00:26,120
+00:00:22,064 --> 00:00:25,480
 Tomo: Falo, canto e danço. Você é que é tímido. Prazer, eu sou o Tomo.
 
 7
-00:00:28,120 --> 00:00:30,877
+00:00:27,020 --> 00:00:29,777
 Juninho: Ô japonês! Tá conversando com poça agora?
 
 8
-00:00:30,977 --> 00:00:33,368
+00:00:29,767 --> 00:00:32,158
 Não! Quer dizer… foi ela que começou.
 
 9
-00:00:35,368 --> 00:00:39,980
+00:00:33,698 --> 00:00:39,585
 Do lado de lá era noite. Lanternas, um templo dourado… e uma estação de trem.
 
 10
-00:00:41,980 --> 00:00:44,354
+00:00:41,125 --> 00:00:43,499
 Tomo: Tá vendo aquela estação? Um dia eu te levo lá.
 
 11
-00:00:45,854 --> 00:00:48,315
+00:00:44,629 --> 00:00:47,922
 Ele apontou. Eu tentei repetir o gesto.
 
 12
-00:00:50,615 --> 00:00:53,618
+00:00:49,702 --> 00:00:52,705
 Tomo: Não, não. A outra mão. Eu sou o seu reflexo, lembra?
 
 13
-00:00:54,318 --> 00:00:56,605
+00:00:53,185 --> 00:00:55,472
 Juninho: Que dança é essa? Me ensina!
 
 14
-00:00:58,605 --> 00:01:02,836
+00:00:57,012 --> 00:01:03,009
 Quando nossos dedos se encontraram na superfície, a água ficou dourada.
 
 15
-00:01:05,336 --> 00:01:07,604
+00:01:04,959 --> 00:01:07,227
 Tomo: Opa. Isso nunca tinha acontecido.
 
 16
-00:01:09,604 --> 00:01:12,883
+00:01:08,767 --> 00:01:12,740
 A luz apagou. E na água ele escreveu uma palavra só.
 
 17
-00:01:18,383 --> 00:01:22,411
+00:01:17,130 --> 00:01:21,411
 Toda água tem dois lados. Eu tinha acabado de descobrir o outro.
 

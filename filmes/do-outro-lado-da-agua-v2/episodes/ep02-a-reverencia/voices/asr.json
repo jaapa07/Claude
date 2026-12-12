@@ -7,7 +7,8 @@
  "L2": {
   "texto": "Meu reflexo resolveu me ensinar a cumprimentar.",
   "whisper": "Meu reflexo resolveu me ensinar a cumprimentar.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L3": {
   "texto": "Coluna reta, olhos baixos, e curva devagar. Devagar!",
@@ -27,7 +28,8 @@
  "L6": {
   "texto": "Na parada de ônibus, eu pratiquei. Muito.",
   "whisper": "Na parada de ônibus eu pratiquei, muito.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L7": {
   "texto": "Tá procurando moeda no chão, Tomi?",
@@ -37,7 +39,8 @@
  "L8": {
   "texto": "O ônibus chegou. E eu me curvei. Perfeito.",
   "whisper": "O ônibus chegou e eu me curvei, perfeito!",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L9": {
   "texto": "Bom dia pra você também, rapaz! Mas e o cartão? Cadê o cartão?",
@@ -56,8 +59,9 @@
  },
  "L12": {
   "texto": "Lá embaixo, meu reflexo caiu na gargalhada.",
-  "whisper": "Lá embaixo o meu reflexo caiu na gargalhada.",
-  "concordancia": 0.933
+  "whisper": "Lá em baixo, meu reflexo caiu na gargalhada.",
+  "concordancia": 0.8,
+  "voz": "chatterbox-narrador"
  },
  "L13": {
   "texto": "Você se curvou pro motorista! Pro motorista!",
@@ -77,7 +81,8 @@
  "L16": {
   "texto": "Pela janela, na água que corria ao lado do ônibus, eu vi uma coisa impossível.",
   "whisper": "Pela janela, na água que corria ao lado do ônibus, eu vi uma coisa impossível.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L17": {
   "texto": "O último trem. Ele só passa uma vez.",
