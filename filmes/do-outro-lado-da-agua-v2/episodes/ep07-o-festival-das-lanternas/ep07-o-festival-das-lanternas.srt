@@ -1,60 +1,60 @@
 1
-00:00:01,500 --> 00:00:03,822
+00:00:01,500 --> 00:00:03,640
 Uma lanterna sabia o meu nome.
 
 2
-00:00:06,042 --> 00:00:09,151
+00:00:05,650 --> 00:00:08,759
 Juninho: Ô Tomi! A lanterna tá te chamando! Ela falou Tomi!
 
 3
-00:00:11,601 --> 00:00:16,726
+00:00:10,979 --> 00:00:17,123
 Segui a luz pela multidão. Do meu lado, festa junina. Do lado dele, festival de verão.
 
 4
-00:00:18,036 --> 00:00:21,589
+00:00:18,293 --> 00:00:21,846
 Juninho: Pipoca, pamonha e lanterna voadora. Melhor festa do ano!
 
 5
-00:00:25,629 --> 00:00:29,895
+00:00:25,526 --> 00:00:30,841
 Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.
 
 6
-00:00:31,435 --> 00:00:33,790
+00:00:32,221 --> 00:00:34,576
 Tomo: Ela não acende. Eu já tentei de tudo.
 
 7
-00:00:35,560 --> 00:00:37,331
+00:00:36,166 --> 00:00:37,937
 Por que a sua não acende?
 
 8
-00:00:37,961 --> 00:00:40,815
+00:00:38,477 --> 00:00:41,331
 Tomo: Porque ela é feita das coisas que você esqueceu.
 
 9
-00:00:44,395 --> 00:00:48,352
+00:00:44,591 --> 00:00:48,973
 Então eu contei uma lembrança esquecida. Bem baixinho, pra água.
 
 10
-00:00:50,572 --> 00:00:56,059
+00:00:50,983 --> 00:00:56,470
 No meu primeiro dia aqui, eu chorei escondido. E o Juninho bateu na porta e disse: vem jogar.
 
 11
-00:00:57,149 --> 00:00:59,807
+00:00:57,430 --> 00:01:00,088
 Juninho: Eu falei isso? Nossa, eu sou muito legal.
 
 12
-00:01:04,297 --> 00:01:06,886
+00:01:04,188 --> 00:01:07,406
 A lanterna dele finalmente acendeu.
 
 13
-00:01:08,876 --> 00:01:10,741
+00:01:09,196 --> 00:01:11,061
 Tomo: Tomi… ela tá quentinha.
 
 14
-00:01:15,681 --> 00:01:17,965
+00:01:15,571 --> 00:01:18,101
 Mas aí, a água começou a girar.
 
 15
-00:01:19,055 --> 00:01:21,398
+00:01:19,061 --> 00:01:21,404
 Tomo: Isso não é bom. Isso não é nada bom.
 
