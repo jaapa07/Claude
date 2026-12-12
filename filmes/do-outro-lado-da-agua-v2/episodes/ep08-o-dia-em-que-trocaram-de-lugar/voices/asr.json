@@ -2,7 +2,8 @@
  "L1": {
   "texto": "Acordei do lado errado da água.",
   "whisper": "Acordei do lado errado da água.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L2": {
   "texto": "Por que o céu tá embaixo?",
@@ -11,13 +12,15 @@
  },
  "L3": {
   "texto": "Tudo estava de cabeça pra baixo. Os prédios, a lua, o meu estômago.",
-  "whisper": "Tudo estava de cabeça pra baixo, os prédios, a lua, o meu estômago.",
-  "concordancia": 1.0
+  "whisper": "Tudo estava de cabeça para baixo, os prédios, a lua, o meu estômago.",
+  "concordancia": 0.923,
+  "voz": "chatterbox-narrador"
  },
  "L4": {
   "texto": "E lá em cima, o meu reflexo andava pela minha rua. Com a minha mochila.",
-  "whisper": "E lá em cima o meu reflexo andava pela minha rua, com a minha mochila.",
-  "concordancia": 1.0
+  "whisper": "E lá em cima, o meu reflexo andava pela minha rua, com a minha mochila.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L5": {
   "texto": "Bom dia, Juninho! Bom dia, Seu Valdir! Bom dia, poste!",
@@ -37,7 +40,8 @@
  "L8": {
   "texto": "Tentei tocar a superfície. Era dura como vidro.",
   "whisper": "Tentei tocar a superfície, era dura como vidro.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L9": {
   "texto": "Tomo! Aqui embaixo!",
@@ -46,8 +50,9 @@
  },
  "L10": {
   "texto": "Ele percebeu que eu estava preso. E pela primeira vez, ele não fez piada.",
-  "whisper": "Ele percebeu que eu tava preso, e pela primeira vez ele não fez piada.",
-  "concordancia": 0.929
+  "whisper": "Ele percebeu que eu estava preso, e pela primeira vez ele não fez piada.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L11": {
   "texto": "Calma. No três. Eu faço isso todo dia, só que do outro lado.",
@@ -61,8 +66,9 @@
  },
  "L13": {
   "texto": "Nós estendemos as mãos ao mesmo tempo. E o mundo girou de volta.",
-  "whisper": "Nós estendemos as mãos ao mesmo tempo, e o mundo girou de volta.",
-  "concordancia": 1.0
+  "whisper": "Nós estendemos as mãos ao mesmo tempo e o mundo girou de volta.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L14": {
   "texto": "Nunca mais troca de lugar comigo sem avisar.",
@@ -77,6 +83,7 @@
  "L16": {
   "texto": "Mas a poça estava menor. A água começou a secar.",
   "whisper": "Mas a poça estava menor, a água começou a secar.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
