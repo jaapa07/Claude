@@ -61,6 +61,7 @@ function renderTitle() {
   cancelAnimationFrame(UI.anim); UI.match = null;
   const slots = [1, 2, 3, 9, 8].map(i => { const m = saveMeta(i); const nm = i === 9 ? 'Auto' : i === 8 ? 'Auto anterior' : 'Slot ' + i; if (i > 3 && !m) return ''; return `<button class="alt" data-act="load" data-slot="${i}" ${m ? '' : 'disabled'}>${nm}: ${m ? esc(m.club) + ' · ' + m.season + ' sem. ' + m.week : 'vazio'}</button>`; }).join('');
   $('#app').innerHTML = `<div class="title"><div class="box">
+    <img src="icons/icon-192.png" class="appicon" alt="Logo do Prancheta Futebol Manager" width="96" height="96">
     <div class="logo">PRANCHETA</div>
     <canvas id="titlecv" class="pix" style="margin:10px 0;border-color:#ffd23f"></canvas>
     <p style="text-align:center;margin:6px 0 18px;color:#cfe9d6">Futebol Manager · clubes e ligas fictícios das Américas e da Europa</p>
