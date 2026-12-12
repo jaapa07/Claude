@@ -17,13 +17,15 @@
  },
  "L4": {
   "texto": "Corri até a última superfície da cidade. O chafariz da praça.",
-  "whisper": "Corri até a última superfície da cidade, o chafariz da praça.",
-  "concordancia": 1.0
+  "whisper": "Corria até a última superfície da cidade, o chafariz da praça.",
+  "concordancia": 0.909,
+  "voz": "chatterbox-narrador"
  },
  "L5": {
   "texto": "A Haru já estava lá. Ela não fala muito. Mas trouxe um regador.",
   "whisper": "A Haru já estava lá, ela não fala muito, mas trouxe um regador.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L6": {
   "texto": "Oi, Haru. Sabia que ela sempre me viu?",
