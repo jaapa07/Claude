@@ -1,8 +1,9 @@
 {
  "L1": {
   "texto": "Ninguém falava. Os reflexos, sim.",
-  "whisper": "Ninguém falava! Os reflexos sim!",
-  "concordancia": 1.0
+  "whisper": "Ninguém falava, os reflexos sim.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L2": {
   "texto": "Aqui as pessoas ficam quietas e os reflexos fofocam. Escuta só.",
@@ -16,8 +17,9 @@
  },
  "L4": {
   "texto": "Pedi um prato apontando o cardápio. Era a única coisa que eu sabia fazer sem falar.",
-  "whisper": "pedi um prato apontando o cardápio! Era a única coisa que eu sabia fazer sem falar!",
-  "concordancia": 1.0
+  "whisper": "pedi um prato apontando o cardápio, era a única coisa que eu sabia fazer sem falar.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L5": {
   "texto": "Dois! Ele quer dois! E sobremesa!",
@@ -37,7 +39,8 @@
  "L8": {
   "texto": "O garçom trouxe uma tigela. Vazia.",
   "whisper": "O garçom trouxe uma tigela, vazia.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L9": {
   "texto": "Mas... cadê a comida?",
@@ -51,8 +54,9 @@
  },
  "L11": {
   "texto": "Dentro da tigela, eu ouvi a chuva. A chuva do dia em que eu cheguei aqui.",
-  "whisper": "Dentro da tigela eu ouvi a chuva, a chuva do dia em que eu cheguei aqui",
-  "concordancia": 1.0
+  "whisper": "Dentro da tigela eu ouvi a chuva, a chuva do dia em que eu cheguei aqui.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L12": {
   "texto": "É o prato do dia. Saudade, servida quentinha.",
@@ -67,7 +71,8 @@
  "L14": {
   "texto": "Quando saímos, uma sombra de chapéu me esperava na porta.",
   "whisper": "Quando saímos, uma sombra de chapéu me esperava na porta.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L15": {
   "texto": "Vai chover pra cima, menino. Leva isso.",
