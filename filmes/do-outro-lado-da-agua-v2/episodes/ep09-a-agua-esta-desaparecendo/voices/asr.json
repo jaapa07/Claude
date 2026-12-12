@@ -34,8 +34,9 @@
  },
  "L7": {
   "texto": "Meu reflexo estava ficando transparente.",
-  "whisper": "Meu reflexo estava ficando transparente!",
-  "concordancia": 1.0
+  "whisper": "meu reflexo estava ficando transparente",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L8": {
   "texto": "Tomo, a sua mão... dá pra ver a lua através dela.",
@@ -50,7 +51,8 @@
  "L10": {
   "texto": "Peguei a lanterna da minha vó e guardei a última gota dentro dela.",
   "whisper": "Peguei a lanterna da minha avó e guardei a última gota dentro dela.",
-  "concordancia": 0.923
+  "concordancia": 0.923,
+  "voz": "chatterbox-narrador"
  },
  "L11": {
   "texto": "Boa ideia. Péssima hora. Mas boa ideia.",
@@ -60,7 +62,8 @@
  "L12": {
   "texto": "A luz da gota abriu uma pequena passagem.",
   "whisper": "A luz da gota abriu uma pequena passagem.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L13": {
   "texto": "Dá pra passar um. Só um.",
@@ -80,6 +83,7 @@
  "L16": {
   "texto": "Só havia tempo para uma escolha.",
   "whisper": "Só havia tempo para uma escolha.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
