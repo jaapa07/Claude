@@ -1,56 +1,56 @@
 1
-00:00:01,100 --> 00:00:03,573
+00:00:01,100 --> 00:00:04,067
 No outro mundo, a chuva caía para cima.
 
 2
-00:00:06,573 --> 00:00:10,230
+00:00:06,817 --> 00:00:10,474
 Tomo: Normal. Aqui a chuva volta pra nuvem quando esquece alguma coisa.
 
 3
-00:00:13,460 --> 00:00:16,656
+00:00:13,434 --> 00:00:16,630
 Juninho: Tomi! Tá chovendo e você de guarda-chuva fechado?
 
 4
-00:00:19,186 --> 00:00:23,142
+00:00:18,940 --> 00:00:23,442
 Abri o meu guarda-chuva. E o meu reflexo abriu o dele. Ao contrário.
 
 5
-00:00:28,482 --> 00:00:31,039
+00:00:28,352 --> 00:00:30,909
 Tomo: Que foi? Assim pega mais chuva. Eu gosto de chuva.
 
 6
-00:00:32,409 --> 00:00:34,229
+00:00:32,139 --> 00:00:33,959
 Você vai ficar encharcado.
 
 7
-00:00:35,359 --> 00:00:37,558
+00:00:34,969 --> 00:00:37,168
 Tomo: Tomi. Eu sou feito de água.
 
 8
-00:00:43,478 --> 00:00:46,899
+00:00:42,618 --> 00:00:47,287
 Então uma gota parou. Bem no meio. Entre o meu lado e o dele.
 
 9
-00:00:49,429 --> 00:00:51,441
+00:00:49,597 --> 00:00:51,609
 Juninho: A gota… travou?
 
 10
-00:00:53,271 --> 00:00:55,182
+00:00:53,269 --> 00:00:55,180
 Tomo: Não encosta! Olha dentro.
 
 11
-00:00:59,352 --> 00:01:03,097
+00:00:59,010 --> 00:01:03,390
 Dentro dela havia uma moeda. Com um furo no meio.
 
 12
-00:01:06,097 --> 00:01:08,804
+00:01:06,140 --> 00:01:08,847
 Cinco ienes. A minha vó dizia que dá sorte.
 
 13
-00:01:10,634 --> 00:01:12,752
+00:01:10,507 --> 00:01:12,625
 Tomo: Dá mais que sorte. Vira ela.
 
 14
-00:01:17,502 --> 00:01:21,379
+00:01:16,995 --> 00:01:21,403
 A moeda girou sozinha e apontou para o fim da rua. Para uma máquina.
 
