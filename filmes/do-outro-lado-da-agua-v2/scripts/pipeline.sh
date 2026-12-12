@@ -3,7 +3,7 @@
 # renders/<ep>.mp4.  sh scripts/pipeline.sh ep02 ep03 ...   Log: renders/pipeline.log
 cd "$(dirname "$0")/.."; ROOT=$(pwd); PY=/home/user/lemomo-ai/lemo-opuscar/.venv/bin/python; export PATH=/home/user/bin:$PATH
 for e in "$@"; do P=$(ls -d episodes/$e-*); N=$(basename $P)
-  while [ ! -f $P/voices/dur.json ]; do sleep 60; done
+  while [ ! -f $P/voices/${WAITF:-dur.json} ]; do sleep 60; done
   echo "== $N $(date +%T)"
   $PY scripts/timeline.py $P >/dev/null && $PY scripts/fitgaps.py $P && $PY scripts/timeline.py $P | tail -1 || { echo "ERRO timeline $N"; continue; }
   sh scripts/produce.sh $P fhd 4 || { echo "ERRO produce $N"; tail -5 $P/out/produce.log; continue; }
