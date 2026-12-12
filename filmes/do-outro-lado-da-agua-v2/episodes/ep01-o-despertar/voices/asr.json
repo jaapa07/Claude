@@ -13,8 +13,9 @@
  },
  "L3": {
   "texto": "Até que, numa manhã de chuva, eu parei diante de uma poça.",
-  "whisper": "Até que, numa manhã de chuva eu parei diante de uma poça.",
-  "concordancia": 1.0
+  "whisper": "até que numa manhã de chuva eu parei diante de uma poça.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L4": {
   "texto": "Finalmente! Achei que você nunca ia olhar pra baixo.",
