@@ -45,7 +45,8 @@
  "L9": {
   "texto": "Então eu contei uma lembrança esquecida. Bem baixinho, pra água.",
   "whisper": "Então eu contei uma lembrança esquecida, bem baixinho, pra água.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L10": {
   "texto": "No meu primeiro dia aqui, eu chorei escondido na escola. E o Juninho bateu na porta e disse: vem jogar.",
@@ -60,7 +61,8 @@
  "L12": {
   "texto": "A lanterna dele finalmente acendeu.",
   "whisper": "A lanterna dele finalmente acendeu.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L13": {
   "texto": "Tomi... ela tá quentinha.",
@@ -70,7 +72,8 @@
  "L14": {
   "texto": "Mas aí, a água começou a girar.",
   "whisper": "Mas aí a água começou a girar.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L15": {
   "texto": "Isso não é bom. Isso não é nada bom.",
