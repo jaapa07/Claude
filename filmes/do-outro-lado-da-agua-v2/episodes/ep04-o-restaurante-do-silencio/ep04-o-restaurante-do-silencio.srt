@@ -1,64 +1,64 @@
 1
-00:00:00,800 --> 00:00:03,180
+00:00:00,800 --> 00:00:03,734
 Ninguém falava. Os reflexos, sim.
 
 2
-00:00:05,160 --> 00:00:08,662
+00:00:05,464 --> 00:00:08,966
 Tomo: Aqui as pessoas ficam quietas e os reflexos fofocam. Escuta só.
 
 3
-00:00:10,642 --> 00:00:12,947
+00:00:10,696 --> 00:00:13,001
 Garçom: Psiu. Mesa para um. E meio.
 
 4
-00:00:15,917 --> 00:00:20,570
+00:00:15,621 --> 00:00:20,670
 Pedi um prato apontando o cardápio. A única coisa que eu sabia fazer sem falar.
 
 5
-00:00:22,550 --> 00:00:24,750
+00:00:22,400 --> 00:00:24,600
 Tomo: Dois! Ele quer dois! E sobremesa!
 
 6
-00:00:25,240 --> 00:00:26,921
+00:00:24,990 --> 00:00:26,671
 Eu não disse isso!
 
 7
-00:00:27,911 --> 00:00:30,628
+00:00:27,511 --> 00:00:30,228
 Garçom: O senhor não disse nada. Por isso eu ouvi.
 
 8
-00:00:33,898 --> 00:00:36,418
+00:00:33,118 --> 00:00:36,299
 O garçom trouxe uma tigela. Vazia.
 
 9
-00:00:39,388 --> 00:00:41,623
+00:00:38,919 --> 00:00:41,154
 Mas… cadê a comida?
 
 10
-00:00:42,903 --> 00:00:44,203
+00:00:42,254 --> 00:00:43,554
 Garçom: Escuta.
 
 11
-00:00:46,620 --> 00:00:50,528
+00:00:45,671 --> 00:00:50,447
 Dentro da tigela, eu ouvi a chuva. A chuva do dia em que eu cheguei aqui.
 
 12
-00:00:54,988 --> 00:00:57,666
+00:00:54,407 --> 00:00:57,085
 Tomo: É o prato do dia. Saudade, servida quentinha.
 
 13
-00:01:01,136 --> 00:01:02,925
+00:01:00,155 --> 00:01:01,944
 Tem gosto de casa nova.
 
 14
-00:01:07,875 --> 00:01:11,089
+00:01:06,344 --> 00:01:11,344
 Quando saímos, uma sombra de chapéu me esperava na porta.
 
 15
-00:01:13,559 --> 00:01:16,341
+00:01:13,514 --> 00:01:16,296
 A Sombra: Vai chover pra cima, menino. Leva isso.
 
 16
-00:01:19,311 --> 00:01:21,395
+00:01:18,916 --> 00:01:21,400
 E me ofereceu um guarda-chuva.
 
