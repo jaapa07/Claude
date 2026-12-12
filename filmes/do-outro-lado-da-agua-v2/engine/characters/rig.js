@@ -172,7 +172,9 @@ export function character(S, kind, z = -.03, opts = {}) {
       const lid = clamp((o.eyes ?? E.eyes) * (1 - blink * (o.noBlink ? 0 : 1)), .06, 1.25);
       const lk = o.look || [E.lookX ?? 0, E.lookY ?? 0];
       const sx = lk[0] + (vnoise(T * .7 + s) - .5) * .5, sy = lk[1] + (vnoise(T * .6 + s + 9) - .5) * .4;
-      for (const e of [EN, EF]) { e.g.scale.set(1, lid, 1); e.pu.position.set(clamp(sx) * hr * .07 * e.s + (lk[0] > 0 ? 0 : 0), clamp(sy, -1, 1) * hr * .07 * e.s, .0001); e.pu.scale.setScalar(E.pupil ?? 1); }
+      // profile face: one eye only (the far eye and brow stay hidden), pupil always looking forward
+      EF.g.visible = false; BF.visible = false;
+      EN.g.scale.set(1, lid, 1); EN.pu.position.set(hr * .07, 0, .0001); EN.pu.scale.setScalar(E.pupil ?? 1);
       // brows
       BN.position.y = hy + hr * (.48 + E.browY * .18); BN.rotation.z = E.browA; BF.position.y = hy + hr * (.48 + E.browY * .18); BF.rotation.z = -E.browA * .7;
       // mouth: lip-sync opens the inner shape; the curve line holds the smile / frown when closed

@@ -9,3 +9,4 @@ renders/*-preview.mp4
 renders/.x264*
 testes-voz/
 episodes/*/voices/narr_cb.ok.part
+renders/*.tmp.mp4
