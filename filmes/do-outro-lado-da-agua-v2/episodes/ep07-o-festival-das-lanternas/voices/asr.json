@@ -12,8 +12,9 @@
  },
  "L3": {
   "texto": "Segui a luz pela multidão. Do meu lado era festa junina. Do lado dele, festival de verão.",
-  "whisper": "Segui a luz pela multidão. Do meu lado era a Festa Junina. Do lado dele, Festival de Verão.",
-  "concordancia": 0.971
+  "whisper": "Segui a luz pela multidão, do meu lado era a festa junina, do lado dele, festival de verão.",
+  "concordancia": 0.971,
+  "voz": "chatterbox-narrador"
  },
  "L4": {
   "texto": "Pipoca, pamonha e lanterna voadora. Melhor festa do ano!",
@@ -23,7 +24,8 @@
  "L5": {
   "texto": "Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.",
   "whisper": "Lá embaixo, entre mil lanternas acesas, meu reflexo segurava uma apagada.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L6": {
   "texto": "Ela não acende. Eu já tentei de tudo.",
