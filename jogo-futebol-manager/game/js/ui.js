@@ -293,6 +293,13 @@ V.staff = () => {
    <section class="card"><h2>Profissionais disponíveis</h2><p class="small mute">A lista muda a cada 4 semanas. Contratar substitui o atual (multa de 2 meses do salário dele).</p>
    <table><tbody>${S.staffMarket.map((s, i) => `<tr><td><b>${STAFF_ROLES[s.role]}</b><div class="small">${esc(s.n)}</div></td><td style="min-width:80px">${bar(s.q * 5)}<span class="small num">${s.q}/20</span></td><td class="r">${money(s.wage)}/mês</td><td class="r"><button class="sm pri" data-act="hire" data-i="${i}">Contratar</button></td></tr>`).join('')}</tbody></table></section></div>`;
 };
+function extraCard() {
+  const lv = (S.opts && S.opts.extra) || 0;
+  return `<section class="card extra" style="margin-top:14px"><h2>💸 Patrocínio extra <span class="tag">opção para facilitar</span></h2>
+   <p class="small">Um patrocinador camarada que só paga: entra dinheiro toda semana, sem meta e sem cobrança. Escolha o tamanho da ajuda (dá para mudar quando quiser). Ao ligar ou aumentar, vem também um bônus de 2 meses, uma vez por temporada.</p>
+   <div class="row">${EXTRA_LV.map(([n], i) => `<button class="${i === lv ? 'pri' : ''}" data-act="extra" data-lv="${i}">${n}${i ? ` · ${money(extraMonthly(i))}/mês` : ''}</button>`).join('')}</div>
+   ${lv ? `<p class="small good">Ativo: <b>${money(extraWeekly())}</b> por semana entram no caixa.</p>` : '<p class="small mute">Desligado: o jogo fica no modo normal.</p>'}</section>`;
+}
 V.finance = () => {
   const c = UC(); const seas = S.fin.season;
   const ins = Object.entries(seas).filter(([k]) => k[0] === '+').sort((a, b) => b[1] - a[1]), outs = Object.entries(seas).filter(([k]) => k[0] === '-').sort((a, b) => a[1] - b[1]);
@@ -307,7 +314,8 @@ V.finance = () => {
    <div><h3>Despesas da temporada</h3><table><tbody>${outs.map(([k, v]) => `<tr><td>${esc(k.slice(1))}</td><td class="r bad">${money(v)}</td></tr>`).join('') || '<tr><td class="mute">—</td></tr>'}</tbody></table></div></div></section>
    <section class="card"><h2>Custos fixos por semana</h2><dl class="kv"><dt>Salários</dt><dd>${money(wageBill() / wk)}</dd><dt>Comissão</dt><dd>${money(staffBill() / wk)}</dd><dt>Manutenção</dt><dd>${money(maintenance() / wk)}</dd>${S.loan ? `<dt>Empréstimo</dt><dd>${money(S.loan.wk)} (${S.loan.left} sem.)</dd>` : ''}${S.payables.length ? `<dt>Parcelas</dt><dd>${S.payables.map(p => money(p.v) + ' (sem. ' + p.w + ')').join(', ')}</dd>` : ''}</dl>
    <h3 style="margin-top:14px">Patrocínio máster</h3><p class="small mute">Porte do clube: <b>${SPONSOR_TIERS[S.sponsorPorte ?? sponsorTier(c)].n}</b>. Times maiores atraem marcas maiores, que pagam mais e cobram mais.</p>${S.sponsor ? `<p><span class="tag">${esc(S.sponsor.tier || '')}</span> <b>${esc(S.sponsor.n)}</b>: ${money(S.sponsor.wk)}/semana até ${S.sponsor.until}${S.sponsor.bonus ? ` · bônus de ${money(S.sponsor.bonus)} se terminar até o ${S.sponsor.goal || S.board.goal.pos}º lugar` : ''}.</p>` : `${S.sponsorOffers.map((o, i) => `<div class="fac"><div style="flex:1"><span class="tag ${o.ti >= 3 ? 'g' : ''}">${esc(o.tier)}</span> <b>${esc(o.n)}</b><div class="small">${money(o.wk)}/semana · ${o.years} temporada(s)${o.bonus ? ` · bônus ${money(o.bonus)}` : ''}${o.goal ? ` · <b>exige terminar até o ${o.goal}º</b>` : ''}</div></div><button class="sm pri" data-act="sponsor" data-i="${i}">Assinar</button></div>`).join('')}`}
-   <h3 style="margin-top:14px">Banco</h3>${bankHTML()}</section></div>`;
+   <h3 style="margin-top:14px">Banco</h3>${bankHTML()}</section></div>
+  ${extraCard()}`;
 };
 function bankHTML() {
   const L = S.loan, cr = Math.round(S.credit ?? 60);
@@ -722,7 +730,8 @@ const ACT = {
   dlFile: async () => { try { const code = await exportCode(); const nm = downloadSaveFile(code); toast('Arquivo baixado: ' + nm); } catch (e) { toast('Não foi possível gerar o arquivo: ' + e.message); } },
   import: async () => { try { await importCode($('#imp').value); afterImport('Save importado!'); } catch (e) { toast(e.message || 'Código de save inválido.'); } },
   loadBackup: async () => { try { await importCode(localStorage.getItem('prancheta-backup-code')); afterImport('Backup de emergência carregado.'); } catch (e) { toast('Backup inválido: ' + e.message); } },
-  advance: () => doAdvance(), backMatch: () => resumeMatch(),
+  advance: () => doAdvance(),
+  extra: d => { const b = setExtra(+d.lv); renderGame(); toast(+d.lv ? `Patrocínio extra: ${EXTRA_LV[+d.lv][0]}${b ? ` · bônus de ${money(b)} já no caixa!` : ''}` : 'Patrocínio extra desligado.'); }, backMatch: () => resumeMatch(),
   setEasy: d => { UI.setup.name = $('#mgr').value; UI.setup.easy = d.on === '1'; renderSetup(); },
   applyTips: () => { const c = UC(); const P = trainPlanFor(c); S.train.plan = P.plan; S.train.int = P.int; let n = 0; for (const id of c.squad) { const p = S.players[id]; if (!p || p.clubId !== c.id) continue; const sg = trainSuggest(p); if (sg && p.focus !== sg.k) { p.focus = sg.k; n++; } } renderView(); toast(`Agenda ajustada e ${n} treino(s) individual(is) definidos.`); },
   readAll: () => { for (const m of S.inbox) if (m.kind === 'info' || m.done) { m.read = true; if (m.kind === 'info') m.done = true; } renderGame(); },
