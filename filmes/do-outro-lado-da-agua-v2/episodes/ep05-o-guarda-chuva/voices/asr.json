@@ -17,8 +17,9 @@
  },
  "L4": {
   "texto": "Abri o meu guarda-chuva. E o meu reflexo abriu o dele. Ao contrário.",
-  "whisper": "abri o meu guarda-chuva, e o meu reflexo abriu o dele, ao contrário.",
-  "concordancia": 1.0
+  "whisper": "abri o meu guarda-chuva e o meu reflexo abriu o dele, ao contrário.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L5": {
   "texto": "Que foi? Assim pega mais chuva. Eu gosto de chuva.",
@@ -37,8 +38,9 @@
  },
  "L8": {
   "texto": "Então uma gota parou. Bem no meio. Entre o meu lado e o dele.",
-  "whisper": "Então uma gota parou, bem no meio, entre o meu lado e o dele.",
-  "concordancia": 1.0
+  "whisper": "Então uma volta parou, bem no meio, entre o meu lado e o dele.",
+  "concordancia": 0.929,
+  "voz": "chatterbox-narrador"
  },
  "L9": {
   "texto": "A gota... travou?",
@@ -53,7 +55,8 @@
  "L11": {
   "texto": "Dentro dela havia uma moeda. Uma moeda com um furo no meio.",
   "whisper": "Dentro dela havia uma moeda, uma moeda com um furo no meio.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L12": {
   "texto": "Cinco ienes. A minha vó dizia que dá sorte.",
@@ -68,6 +71,7 @@
  "L14": {
   "texto": "A moeda girou sozinha e apontou para o fim da rua. Para uma máquina.",
   "whisper": "A moeda girou sozinha e apontou para o fim da rua, para uma máquina.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
