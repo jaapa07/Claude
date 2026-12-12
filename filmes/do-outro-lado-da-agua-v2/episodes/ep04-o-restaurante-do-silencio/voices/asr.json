@@ -81,7 +81,8 @@
  },
  "L16": {
   "texto": "E me ofereceu um guarda-chuva.",
-  "whisper": "E me ofereceu um guarda-chuva.",
-  "concordancia": 1.0
+  "whisper": "e me ofereceu um guarda-chuva.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
