@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."; ROOT=$(pwd); PY=/home/user/lemomo-ai/lemo-opuscar/.venv
 for e in "$@"; do P=$(ls -d episodes/$e-*); N=$(basename $P)
   while [ ! -f $P/voices/${WAITF:-dur.json} ]; do sleep 60; done
   echo "== $N $(date +%T)"
-  $PY scripts/timeline.py $P >/dev/null && $PY scripts/fitgaps.py $P && $PY scripts/timeline.py $P | tail -1 || { echo "ERRO timeline $N"; continue; }
+  TL_NOCHECK=1 $PY scripts/timeline.py $P >/dev/null && $PY scripts/fitgaps.py $P && $PY scripts/timeline.py $P | tail -1 || { echo "ERRO timeline $N"; continue; }
   sh scripts/produce.sh $P fhd 4 || { echo "ERRO produce $N"; tail -5 $P/out/produce.log; continue; }
   F=renders/$N-fhd.mp4; T=$ROOT/renders/.x264-$N
   nice ffmpeg -v error -y -i $F -c:v libx264 -preset slow -b:v 6M -pass 1 -passlogfile $T -an -f null /dev/null &&
