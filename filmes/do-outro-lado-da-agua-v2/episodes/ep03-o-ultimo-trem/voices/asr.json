@@ -1,8 +1,9 @@
 {
  "L1": {
   "texto": "O trem só existia na água.",
-  "whisper": "O trem só existia na água!",
-  "concordancia": 1.0
+  "whisper": "O trem só existia na água.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L2": {
   "texto": "Plataforma nove. Do lado de cá, ninguém se atrasa.",
@@ -11,8 +12,9 @@
  },
  "L3": {
   "texto": "Na estação, um por um, todos foram embora. Só ficamos nós dois. E o chefe da estação.",
-  "whisper": "Na estação um por um todos forem embora, só ficamos nós dois, e o chefe da estação?",
-  "concordancia": 0.941
+  "whisper": "Na estação um por um todos foram embora, só ficamos nós dois e o chefe da estação.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L4": {
   "texto": "Última chamada! Passageiros com reflexo, por favor, embarquem.",
