@@ -215,7 +215,7 @@ function dicas() {
   if (st.length >= 11) { const lv = avg(st.map(ovr)); const w = st.slice().sort((a, b) => ovr(a) - ovr(b))[0]; if (ovr(w) <= lv - 6) add(`Posição mais fraca do time: ${POS_LOW[w.pos]} (${w.n}, força ${ovr(w)} contra média ${Math.round(lv)}). Vale procurar reforço no mercado.`, 'mkt', w.pos); }
   const est = Object.values(S.comps).find(x => x.state && x.clubs.includes(c.id));
   if (est && S.week <= 5 && !S.champions.some(x => x.s === S.season && x.id === est.id)) add(`O ${est.name} rende até ${money(estPrizeTotal(est) + est.prizeWin * 7)} ao campeão, e o título dá +1 de evolução para o elenco todo.`, 'go', 'comps');
-  if (!(S.opts && S.opts.extra) && c.money < wageBill() * 2) add('Dinheiro curto? Em Finanças dá para ligar o Patrocínio extra: um patrocinador que só paga, sem cobrança.', 'go', 'finance');
+  if (!(S.opts && S.opts.extra) && c.money < wageBill() * 2) add('Dinheiro curto? Em Finanças dá para chamar o Aportador: um investidor que só coloca dinheiro, sem cobrança.', 'go', 'finance');
   if (c.money > wageBill() * 12 && fac('campo') < 5 && !c.builds.length) add(`Caixa folgado: subir os Campos de treino (nível ${fac('campo')}) faz todo o elenco evoluir mais rápido.`, 'go', 'ct');
   if (!assistOn('fin') && S.week > 4) { const pr = bestTicketPrice(); if (pr && Math.abs(pr - c.price) >= 8) add(`Ingresso a R$ ${c.price}: com R$ ${pr} a renda do próximo jogo em casa seria maior.`, 'go', 'stadium'); }
   const yg = st.filter(p => p.age <= 21 && p.pot >= ovr(p) + 8); if (yg.length && S.week % 3 === 0) add(`${yg[0].n} (${yg[0].age} anos) tem muito a crescer: minutos em campo e treino individual aceleram.`, 'player', yg[0].id);

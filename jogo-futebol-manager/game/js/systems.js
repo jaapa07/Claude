@@ -187,7 +187,7 @@ function financeTick() {
   const tv = [0, 6e6, 1.5e6, 0.4e6, 0.1e6][lg.tier] * wealthOf(c) * (0.7 + c.rep / 200) / wk;
   if (S.week >= 4 && S.week <= 44) addMoney(Math.round(tv), 'Direitos de TV');
   if (S.sponsor) addMoney(S.sponsor.wk, 'Patrocínio');
-  { const x = extraWeekly(); if (x) addMoney(x, 'Patrocínio extra'); }
+  { const x = extraWeekly(); if (x) addMoney(x, 'Aportador'); }
   if (fac('loja')) addMoney(Math.round(c.fans * fac('loja') * 0.06 * (0.6 + 0.4 * wealthOf(c))), 'Loja');
   addMoney(Math.round(c.fans * 0.04 * (0.5 + c.rep / 100)), 'Sócio-torcedor');
   loanTick();
@@ -453,12 +453,12 @@ function acceptAporte(m) {
   news(`💼 ${D.grupo} investe ${money(D.v)} no ${c.name}.`, true);
 }
 
-// ---------- Patrocínio extra (opção para facilitar: só entra dinheiro, sem cobrança) ----------
+// ---------- Aportador (opção para facilitar: só entra dinheiro, sem cobrança) ----------
 const EXTRA_LV = [['Desligado', 0], ['Ajuda', 0.5], ['Ajuda grande', 1], ['Rios de dinheiro', 2.5]];
 function extraMonthly(lv) { const c = UC(); const k = EXTRA_LV[lv] ? EXTRA_LV[lv][1] : 0; if (!k) return 0; return Math.round(Math.max(600000 * wealthOf(c), wageBill() * 0.6) * k / 1e4) * 1e4; }
 function extraWeekly() { const lv = (S.opts && S.opts.extra) || 0; return lv ? Math.round(extraMonthly(lv) / 4.33) : 0; }
 function setExtra(lv) {
   S.opts = S.opts || {}; const was = S.opts.extra || 0; S.opts.extra = lv;
-  if (lv > was && S.opts.extraBonusS !== S.season) { const b = extraMonthly(lv) * 2; addMoney(b, 'Patrocínio extra'); S.opts.extraBonusS = S.season; return b; }
+  if (lv > was && S.opts.extraBonusS !== S.season) { const b = extraMonthly(lv) * 2; addMoney(b, 'Aportador'); S.opts.extraBonusS = S.season; return b; }
   return 0;
 }

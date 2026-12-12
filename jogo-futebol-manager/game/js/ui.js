@@ -295,8 +295,8 @@ V.staff = () => {
 };
 function extraCard() {
   const lv = (S.opts && S.opts.extra) || 0;
-  return `<section class="card extra" style="margin-top:14px"><h2>💸 Patrocínio extra <span class="tag">opção para facilitar</span></h2>
-   <p class="small">Um patrocinador camarada que só paga: entra dinheiro toda semana, sem meta e sem cobrança. Escolha o tamanho da ajuda (dá para mudar quando quiser). Ao ligar ou aumentar, vem também um bônus de 2 meses, uma vez por temporada.</p>
+  return `<section class="card extra" style="margin-top:14px"><h2>💰 Aportador <span class="tag">opção para facilitar</span></h2>
+   <p class="small">Um investidor amigo do clube que só faz aportes: entra dinheiro toda semana, sem meta, sem juros e sem cobrança. Escolha o tamanho da ajuda (dá para mudar quando quiser). Ao ligar ou aumentar, vem também um bônus de 2 meses, uma vez por temporada.</p>
    <div class="row">${EXTRA_LV.map(([n], i) => `<button class="${i === lv ? 'pri' : ''}" data-act="extra" data-lv="${i}">${n}${i ? ` · ${money(extraMonthly(i))}/mês` : ''}</button>`).join('')}</div>
    ${lv ? `<p class="small good">Ativo: <b>${money(extraWeekly())}</b> por semana entram no caixa.</p>` : '<p class="small mute">Desligado: o jogo fica no modo normal.</p>'}</section>`;
 }
@@ -731,7 +731,7 @@ const ACT = {
   import: async () => { try { await importCode($('#imp').value); afterImport('Save importado!'); } catch (e) { toast(e.message || 'Código de save inválido.'); } },
   loadBackup: async () => { try { await importCode(localStorage.getItem('prancheta-backup-code')); afterImport('Backup de emergência carregado.'); } catch (e) { toast('Backup inválido: ' + e.message); } },
   advance: () => doAdvance(),
-  extra: d => { const b = setExtra(+d.lv); renderGame(); toast(+d.lv ? `Patrocínio extra: ${EXTRA_LV[+d.lv][0]}${b ? ` · bônus de ${money(b)} já no caixa!` : ''}` : 'Patrocínio extra desligado.'); }, backMatch: () => resumeMatch(),
+  extra: d => { const b = setExtra(+d.lv); renderGame(); toast(+d.lv ? `Aportador: ${EXTRA_LV[+d.lv][0]}${b ? ` · bônus de ${money(b)} já no caixa!` : ''}` : 'Aportador desligado.'); }, backMatch: () => resumeMatch(),
   setEasy: d => { UI.setup.name = $('#mgr').value; UI.setup.easy = d.on === '1'; renderSetup(); },
   applyTips: () => { const c = UC(); const P = trainPlanFor(c); S.train.plan = P.plan; S.train.int = P.int; let n = 0; for (const id of c.squad) { const p = S.players[id]; if (!p || p.clubId !== c.id) continue; const sg = trainSuggest(p); if (sg && p.focus !== sg.k) { p.focus = sg.k; n++; } } renderView(); toast(`Agenda ajustada e ${n} treino(s) individual(is) definidos.`); },
   readAll: () => { for (const m of S.inbox) if (m.kind === 'info' || m.done) { m.read = true; if (m.kind === 'info') m.done = true; } renderGame(); },
