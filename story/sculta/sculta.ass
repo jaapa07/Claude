@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,60,60,1555,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.22,0:00:00.68,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CRIARAM{\c&HFFFFFF&} UM MOTOR
+Dialogue: 0,0:00:00.68,0:00:00.87,Cap,,0,0,0,,CRIARAM {\c&H4DD8FF&}UM{\c&HFFFFFF&} MOTOR
+Dialogue: 0,0:00:00.87,0:00:01.22,Cap,,0,0,0,,CRIARAM UM {\c&H4DD8FF&}MOTOR{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.22,0:00:01.41,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} MODELAGEM 3D
+Dialogue: 0,0:00:01.41,0:00:01.97,Cap,,0,0,0,,DE {\c&H4DD8FF&}MODELAGEM{\c&HFFFFFF&} 3D
+Dialogue: 0,0:00:01.97,0:00:02.16,Cap,,0,0,0,,DE MODELAGEM {\c&H4DD8FF&}3D{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.16,0:00:02.35,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} MENOS DE
+Dialogue: 0,0:00:02.35,0:00:02.70,Cap,,0,0,0,,DE {\c&H4DD8FF&}MENOS{\c&HFFFFFF&} DE
+Dialogue: 0,0:00:02.70,0:00:02.89,Cap,,0,0,0,,DE MENOS {\c&H4DD8FF&}DE{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.89,0:00:03.02,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}2{\c&HFFFFFF&} MB QUE
+Dialogue: 0,0:00:03.02,0:00:03.21,Cap,,0,0,0,,2 {\c&H4DD8FF&}MB{\c&HFFFFFF&} QUE
+Dialogue: 0,0:00:03.21,0:00:03.46,Cap,,0,0,0,,2 MB {\c&H4DD8FF&}QUE{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.46,0:00:03.91,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PERMITE{\c&HFFFFFF&} QUE AGENTES
+Dialogue: 0,0:00:03.91,0:00:04.16,Cap,,0,0,0,,PERMITE {\c&H4DD8FF&}QUE{\c&HFFFFFF&} AGENTES
+Dialogue: 0,0:00:04.16,0:00:04.61,Cap,,0,0,0,,PERMITE QUE {\c&H4DD8FF&}AGENTES{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.61,0:00:04.80,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} IA CONSTRUAM
+Dialogue: 0,0:00:04.80,0:00:04.99,Cap,,0,0,0,,DE {\c&H4DD8FF&}IA{\c&HFFFFFF&} CONSTRUAM
+Dialogue: 0,0:00:04.99,0:00:05.56,Cap,,0,0,0,,DE IA {\c&H4DD8FF&}CONSTRUAM{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.56,0:00:06.02,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}OBJETOS{\c&HFFFFFF&} TRIDIMENSIONAIS.
+Dialogue: 0,0:00:06.02,0:00:07.37,Cap,,0,0,0,,OBJETOS {\c&H4DD8FF&}TRIDIMENSIONAIS.{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.02,0:00:08.40,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESCRITO{\c&HFFFFFF&} EM RUST
+Dialogue: 0,0:00:08.40,0:00:08.56,Cap,,0,0,0,,ESCRITO {\c&H4DD8FF&}EM{\c&HFFFFFF&} RUST
+Dialogue: 0,0:00:08.56,0:00:08.80,Cap,,0,0,0,,ESCRITO EM {\c&H4DD8FF&}RUST{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.80,0:00:08.92,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} DISPONÍVEL NO
+Dialogue: 0,0:00:08.92,0:00:09.43,Cap,,0,0,0,,E {\c&H4DD8FF&}DISPONÍVEL{\c&HFFFFFF&} NO
+Dialogue: 0,0:00:09.43,0:00:09.59,Cap,,0,0,0,,E DISPONÍVEL {\c&H4DD8FF&}NO{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.59,0:00:10.36,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}GITHUB.{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.92,0:00:11.03,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}O{\c&HFFFFFF&} OPEN SOURCE
+Dialogue: 0,0:00:11.03,0:00:11.27,Cap,,0,0,0,,O {\c&H4DD8FF&}OPEN{\c&HFFFFFF&} SOURCE
+Dialogue: 0,0:00:11.27,0:00:11.60,Cap,,0,0,0,,O OPEN {\c&H4DD8FF&}SOURCE{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.60,0:00:11.84,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTÁ{\c&HFFFFFF&} FICANDO ABSURDO.
+Dialogue: 0,0:00:11.84,0:00:12.21,Cap,,0,0,0,,ESTÁ {\c&H4DD8FF&}FICANDO{\c&HFFFFFF&} ABSURDO.
+Dialogue: 0,0:00:12.21,0:00:13.02,Cap,,0,0,0,,ESTÁ FICANDO {\c&H4DD8FF&}ABSURDO.{\c&HFFFFFF&}

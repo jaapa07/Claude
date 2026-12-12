@@ -1,0 +1,29 @@
+{
+ "engine": "omnivoice",
+ "voice": "pm_alex",
+ "lang": "pt-br",
+ "ov_speed": 1.12,
+ "lines": [
+  {
+   "at": 0.2,
+   "text": "Criaram um motor de modelagem 3D de menos de 2 MB que permite que agentes de IA construam objetos tridimensionais.",
+   "say": "Criaram um motor de modelagem três dê de menos de dois megas que permite que agentes de i á construam objetos tridimensionais."
+  },
+  {
+   "at": 8.0,
+   "text": "Escrito em Rust e disponível no GitHub.",
+   "say": "Escrito em Râst e disponível no GitHub."
+  },
+  {
+   "at": 10.9,
+   "text": "O open source está ficando absurdo.",
+   "say": "O ópen sórce está ficando absurdo."
+  }
+ ],
+ "scenes": {
+  "hook": 4.0,
+  "code": 4.4,
+  "rust": 3.1,
+  "end": 3.5
+ }
+}

@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><title>sculta</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1016;color:#d7dde8;font-family:"DejaVu Sans Mono",monospace;overflow:hidden}
+#term{position:absolute;left:0;right:0;top:0;height:345px;background:#0a0c11;border-bottom:1px solid #222a36;padding:14px 18px;box-sizing:border-box;transition:transform .9s cubic-bezier(.65,0,.35,1)}
+#bar{display:flex;gap:7px;align-items:center;margin-bottom:10px;font-size:13px;color:#7d8799}
+#bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+pre{margin:0;font-size:13.4px;line-height:1.5;white-space:pre;font-family:inherit}
+.k{color:#ff7b72}.f{color:#d2a8ff}.n{color:#79c0ff}.s{color:#a5d6ff}.p{color:#7ee787}.c{color:#8b949e}
+#cur{display:inline-block;width:8px;height:16px;background:#d7dde8;vertical-align:-3px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+#ok{color:#7ee787;margin-top:4px;font-size:14.5px;opacity:0;transition:opacity .3s}
+#view{position:absolute;left:0;right:0;top:345px;bottom:0;transition:top .9s cubic-bezier(.65,0,.35,1)}
+#tag{position:absolute;left:18px;top:14px;font-size:13px;color:#7d8799;z-index:2}
+#badges{position:absolute;right:18px;bottom:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-end;z-index:2}
+.b{font:700 22px "DejaVu Sans",sans-serif;padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);opacity:0;transform:translateX(30px);transition:all .45s}
+.b.on{opacity:1;transform:none}
+canvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="term"><div id="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; agente · terminal</div>
+<pre id="code"></pre><div id="ok"></div></div>
+<div id="view"><div id="tag">foguete.glb · render ao vivo</div><div id="badges"><div class="b" id="b1">📦 ~1,7 MB</div><div class="b" id="b2">🦀 100% Rust</div><div class="b" id="b3">🤖 MCP para agentes</div></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const view = document.getElementById('view');
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace; view.appendChild(R.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#111621');
+scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+const key = new THREE.DirectionalLight('#ffffff', 2.2); key.position.set(3, 6, 4); scene.add(key);
+const rim = new THREE.DirectionalLight('#7aa8ff', 1.4); rim.position.set(-4, 2, -3); scene.add(rim);
+const grid = new THREE.GridHelper(8, 32, '#2c3a52', '#1b2333'); grid.position.y = -0.42; scene.add(grid);
+const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+const pivot = new THREE.Group(); scene.add(pivot);
+const parts = {}; let ready = false;
+new GLTFLoader().load('foguete.glb', g => {
+  g.scene.traverse(o => { if (o.isMesh) { o.material.side = THREE.DoubleSide; } });
+  pivot.add(g.scene);
+  for (const n of ['corpo', 'faixa', 'janela', 'aleta', 'bocal']) { const o = g.scene.getObjectByName(n); parts[n] = { o, t: -1 }; o.scale.setScalar(0.001); }
+  ready = true;
+});
+function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); R.domElement.style.width = w + 'px'; R.domElement.style.height = h + 'px'; cam.aspect = w / h; cam.updateProjectionMatrix(); }
+let zoom = 0, t0 = performance.now();
+function frame(now) {
+  size(); const t = (now - t0) / 1000;
+  pivot.rotation.y = t * 0.75;
+  const d = 8.6 - 0.4 * zoom; cam.position.set(0, 2.2, d); cam.lookAt(0, 1.55, 0);
+  for (const k in parts) { const p = parts[k]; if (p.t < 0) continue; const u = Math.min(1, (now - p.t) / 450); const e = 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2); p.o.scale.setScalar(Math.max(0.001, e)); }
+  R.render(scene, cam); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// --- typing timeline, driven from the recorder: window.run() returns when done
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function hl(s) {                                   // tiny tokenizer: strings, numbers, calls, pipes, the assigned name
+  return s.replace(/("[^"]*")|(-?\d+\.?\d*)|(\b[a-z_0-9]+)(?=\()|(\|)|(^\w+(?= =))|([<&])/g, (m, st, nu, fn, pi, nm, x) =>
+    st ? '<span class="s">' + st + '</span>' : nu ? '<span class="n">' + nu + '</span>' : fn ? '<span class="f">' + fn + '</span>'
+    : pi ? '<span class="c">|</span>' : nm ? '<span class="k">' + nm + '</span>' : (x === '<' ? '&lt;' : '&amp;'));
+}
+const code = document.getElementById('code');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+window.ready = () => ready;
+window.run = async (src, perChar) => {
+  const blocks = []; for (const ln of src.trim().split('\n')) { if (/^\w/.test(ln)) blocks.push([ln]); else blocks[blocks.length - 1].push(ln); }
+  let done = '<span class="p">$</span> sculta eval --scene foguete.sculta\n';
+  code.innerHTML = done + '<span id="cur"></span>'; await sleep(350);
+  for (const b of blocks) {
+    const name = b[0].split(' ')[0];
+    for (const ln of b) {
+      for (let i = 1; i <= ln.length; i += 3) { code.innerHTML = done + hl(ln.slice(0, i)) + '<span id="cur"></span>'; window.__key && window.__key(); await sleep(perChar * 3); }
+      done += hl(ln) + '\n';
+    }
+    code.innerHTML = done + '<span id="cur"></span>'; parts[name].t = performance.now(); window.__pop && window.__pop();
+    const lines = done.split('\n'); if (lines.length > 15) { done = lines.slice(-15).join('\n'); }
+    await sleep(120);
+  }
+};
+window.finish = async (ms) => {
+  const ok = document.getElementById('ok'); ok.textContent = '✓ OK [' + ms + '] parts=5 · malha fechada (watertight)'; ok.style.opacity = 1; await sleep(700);
+  document.getElementById('term').style.transform = 'translateY(-100%)'; view.style.top = '0px';
+  const z0 = performance.now(); await new Promise(r => { const f = n => { zoom = Math.min(1, (n - z0) / 900); zoom < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+};
+window.badge = i => document.getElementById('b' + i).classList.add('on');
+</script></body></html>
