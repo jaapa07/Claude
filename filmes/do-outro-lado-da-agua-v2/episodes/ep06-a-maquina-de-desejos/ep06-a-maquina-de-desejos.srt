@@ -3,58 +3,58 @@
 Máquina: Bem-vindo. Esta máquina vende lembranças.
 
 2
-00:00:07,074 --> 00:00:10,965
+00:00:06,954 --> 00:00:11,089
 A máquina estava ali desde sempre. Só que ninguém olhava para ela.
 
 3
-00:00:12,985 --> 00:00:15,370
+00:00:12,999 --> 00:00:15,384
 Juninho: Vende lembrança? Tem de chocolate?
 
 4
-00:00:16,340 --> 00:00:20,134
+00:00:16,294 --> 00:00:20,088
 Máquina: Insira uma moeda. Ou um desejo. De preferência, uma moeda.
 
 5
-00:00:24,354 --> 00:00:26,397
+00:00:24,108 --> 00:00:26,305
 Coloquei a moeda na abertura.
 
 6
-00:00:28,417 --> 00:00:31,216
+00:00:28,215 --> 00:00:31,014
 Tomo: Deixa que eu escolho. Eu sou ótimo de escolher.
 
 7
-00:00:31,766 --> 00:00:34,087
+00:00:31,514 --> 00:00:33,835
 Você escolheu o botão que brilha mais.
 
 8
-00:00:34,427 --> 00:00:36,806
+00:00:34,135 --> 00:00:36,514
 Tomo: Exatamente. Viu? Ótimo de escolher.
 
 9
-00:00:42,076 --> 00:00:45,748
+00:00:41,534 --> 00:00:45,710
 A máquina tremeu, apitou e devolveu uma pequena lanterna.
 
 10
-00:00:46,508 --> 00:00:49,134
+00:00:46,420 --> 00:00:49,046
 Máquina: Lembrança número um: o primeiro verão.
 
 11
-00:00:51,784 --> 00:00:58,554
+00:00:51,556 --> 00:00:58,613
 Era a lanterna de papel da minha vó. Do festival em que eu me perdi, pequeno.
 
 12
-00:01:01,414 --> 00:01:05,026
+00:01:01,333 --> 00:01:04,945
 Vó: Segura firme, Tomi. Quem segura a luz nunca se perde.
 
 13
-00:01:07,676 --> 00:01:09,716
+00:01:07,455 --> 00:01:09,495
 Eu tinha esquecido a voz dela.
 
 14
-00:01:10,686 --> 00:01:13,243
+00:01:10,405 --> 00:01:12,962
 Tomo: Eu não. Eu guardo tudo o que você esquece.
 
 15
-00:01:17,993 --> 00:01:21,402
+00:01:17,482 --> 00:01:21,390
 A lanterna escapou da minha mão e voou. Rumo ao festival.
 
