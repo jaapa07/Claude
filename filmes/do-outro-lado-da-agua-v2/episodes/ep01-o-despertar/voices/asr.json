@@ -1,8 +1,9 @@
 {
  "L1": {
   "texto": "Meu reflexo acenou. Eu não.",
-  "whisper": "Meu reflexo acenou! Eu não!",
-  "concordancia": 1.0
+  "whisper": "Meu reflexo acenou, eu não.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L2": {
   "texto": "Meu nome é Tomi. Faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
