@@ -7,8 +7,9 @@
  },
  "L2": {
   "texto": "Meu nome é Tomi. Faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
-  "whisper": "Meu nome é Tommy, faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
-  "concordancia": 0.952
+  "whisper": "Meu nome é Tomi, faz um mês que eu me mudei pra cá, e eu ainda não tinha conversado com ninguém.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L3": {
   "texto": "Até que, numa manhã de chuva, eu parei diante de uma poça.",
