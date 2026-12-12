@@ -1,68 +1,68 @@
 1
-00:00:00,800 --> 00:00:02,873
+00:00:00,800 --> 00:00:03,178
 O trem só existia na água.
 
 2
-00:00:05,263 --> 00:00:08,248
+00:00:05,318 --> 00:00:08,303
 Tomo: Plataforma nove. Do lado de cá, ninguém se atrasa.
 
 3
-00:00:11,118 --> 00:00:15,912
+00:00:10,883 --> 00:00:17,423
 Na estação, um por um, todos foram embora. Só ficamos nós dois… e o chefe da estação.
 
 4
-00:00:19,752 --> 00:00:24,291
+00:00:20,883 --> 00:00:25,422
 Chefe da estação: Última chamada! Passageiros com reflexo, por favor, embarquem.
 
 5
-00:00:25,721 --> 00:00:27,611
+00:00:26,682 --> 00:00:28,572
 Eu preciso de passagem?
 
 6
-00:00:28,271 --> 00:00:30,167
+00:00:29,132 --> 00:00:31,028
 Tomo: Relaxa. Eu comprei uma.
 
 7
-00:00:31,397 --> 00:00:33,285
+00:00:32,108 --> 00:00:33,996
 Uma? Uma só?
 
 8
-00:00:33,745 --> 00:00:36,585
+00:00:34,376 --> 00:00:37,216
 Tomo: É do lado de cá. Vale pra nós dois. Mais ou menos.
 
 9
-00:00:39,935 --> 00:00:43,060
+00:00:40,236 --> 00:00:43,775
 A porta se abriu do lado errado. Do lado da água.
 
 10
-00:00:45,260 --> 00:00:49,092
+00:00:45,745 --> 00:00:49,577
 Chefe da estação: Cuidado com o vão entre a plataforma e o seu reflexo.
 
 11
-00:00:51,002 --> 00:00:53,629
+00:00:51,277 --> 00:00:53,904
 Juninho: Tomi, sai daí! Tem um trem vindo… do chão?
 
 12
-00:00:56,979 --> 00:01:00,167
+00:00:56,924 --> 00:01:00,860
 Peguei o bilhete. Estava molhado e trazia o meu nome.
 
 13
-00:01:03,037 --> 00:01:05,141
+00:01:03,440 --> 00:01:05,544
 Tomi. Ida e volta. Destino…
 
 14
-00:01:05,601 --> 00:01:07,384
+00:01:05,924 --> 00:01:07,707
 Tomo: Lê logo! Lê!
 
 15
-00:01:08,614 --> 00:01:10,495
+00:01:08,787 --> 00:01:10,668
 Restaurante do Silêncio?
 
 16
-00:01:12,305 --> 00:01:14,437
+00:01:12,278 --> 00:01:14,410
 Tomo: Ótimo. Eu tô morrendo de fome.
 
 17
-00:01:18,757 --> 00:01:21,376
+00:01:18,310 --> 00:01:21,425
 O trem apitou. E a poça virou estação.
 

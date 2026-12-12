@@ -1,8 +1,9 @@
 {
  "L1": {
   "texto": "Uma lanterna sabia o meu nome.",
-  "whisper": "Uma lanterna sabia o meu nome.",
-  "concordancia": 1.0
+  "whisper": "Uma lanterna sabia o meu nome",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L2": {
   "texto": "Ô Tomi! A lanterna tá te chamando! Ela falou Tomi!",
