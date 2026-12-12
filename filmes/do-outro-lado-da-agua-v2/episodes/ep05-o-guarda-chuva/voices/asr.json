@@ -1,8 +1,9 @@
 {
  "L1": {
   "texto": "No outro mundo, a chuva caía para cima.",
-  "whisper": "No outro mundo a chuva caia pra cima.",
-  "concordancia": 0.875
+  "whisper": "No outro mundo, a chuva caía para cima.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L2": {
   "texto": "Normal. Aqui a chuva volta pra nuvem quando esquece alguma coisa.",
