@@ -43,8 +43,9 @@
  },
  "L9": {
   "texto": "A porta se abriu do lado errado. Do lado da água.",
-  "whisper": "A porta se abriu do lado errado, do lado da água!",
-  "concordancia": 1.0
+  "whisper": "A porta se abriu do lado errado, do lado da água.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L10": {
   "texto": "Cuidado com o vão entre a plataforma e o seu reflexo.",
@@ -59,7 +60,8 @@
  "L12": {
   "texto": "Peguei o bilhete. Estava molhado e trazia o meu nome.",
   "whisper": "Peguei o bilhete, estava molhado e trazia o meu nome.",
-  "concordancia": 1.0
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  },
  "L13": {
   "texto": "Tomi. Ida e volta. Destino...",
@@ -83,7 +85,8 @@
  },
  "L17": {
   "texto": "O trem apitou. E a poça virou estação.",
-  "whisper": "O trem apitou, e a poça virou estação.",
-  "concordancia": 1.0
+  "whisper": "O trem apitou e a poça virou estação.",
+  "concordancia": 1.0,
+  "voz": "chatterbox-narrador"
  }
 }
