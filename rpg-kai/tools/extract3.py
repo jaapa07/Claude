@@ -40,3 +40,7 @@ def holes(im,minsz=25):
         if m.sum()>=minsz: a[nd.binary_dilation(m)&(mn>180),3]=0
     return Image.fromarray(a)
 S['dragon_walk']=[holes(S['dragon_walk'][0])]
+rc=[(365,419),(419,473),(473,527),(526,580),(579,633)]
+S['ren_walk']=[cut(A,(c0,36,c1,99),'keep') for (c0,c1) in rc]
+S['ren_walk2']=[cut(A,(c0,99,c1,157),'keep') for (c0,c1) in rc]
+S['ren_por']=C(A,(2,2,192,216))
