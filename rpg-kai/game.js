@@ -2043,9 +2043,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=24').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=25').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=24'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=25'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2316,11 +2316,11 @@ function withTint(col,fn){if(!col)return fn();const od=CanvasRenderingContext2D.
 Object.assign(MATS,{nevoa:['Essência da névoa','g_fluid3'],gelo:['Cristal gélido','g_cry2'],cinza:['Cinza do eclipse','g_bone2']});
 Object.assign(NODE,{nevoa:['g_fluid3',.5],gelo:['g_cry2',.6]});
 if(typeof INV==='object'&&INV)for(const k of['nevoa','gelo','cinza'])if(INV[k]==null)INV[k]=0;
-Object.assign(SETS,{aurora:['Aurora',11,4],abismo:['Abissal',14,4],eterno:['Eterno',18,4]});
-Object.assign(SETLV,{aurora:40,abismo:58,eterno:78});
-Object.assign(SETBONUS,{aurora:'+10% de ataque e magia',abismo:'+12% de crítico e +8% de ataque',eterno:'+20% de ataque, defesa e HP'});
+Object.assign(SETS,{abismo:['Abissal',14,4],eterno:['Eterno',18,4]});
+Object.assign(SETLV,{abismo:58,eterno:78});
+Object.assign(SETBONUS,{abismo:'+12% de crítico e +8% de ataque',eterno:'+20% de ataque, defesa e HP'});
 {const _st=stats;stats=function(){if(SC)return SC;const r=_st(),B=r.sets||{};let ch=0;
- if(B.aurora){r.atk*=1.1;r.mag*=1.1;ch=1}if(B.abismo){r.crit=Math.min(.6,r.crit+.12);r.atk*=1.08;ch=1}if(B.eterno){r.atk*=1.2;r.def*=1.2;r.mhp*=1.2;ch=1}
+ if(B.abismo){r.crit=Math.min(.6,r.crit+.12);r.atk*=1.08;ch=1}if(B.eterno){r.atk*=1.2;r.def*=1.2;r.mhp*=1.2;ch=1}
  if(ch){for(const k of['mhp','mmp','atk','mag','def'])r[k]=Math.round(r[k]);r.dr=Math.min(.75,r.def/(r.def+60)+(SK.guard||0)*.08)}return r}}
 GSHOP.push({n:'Equipamento de Aurora',d:'Peça aleatória do conjunto Aurora · rank S',ic:'q_aurora_sword',c:25,rk:'S',go:()=>addGear(rollGear('gear:aurora'))},
  {n:'Equipamento Abissal',d:'Peça aleatória do conjunto Abissal · rank S',ic:'q_abismo_sword',c:40,rk:'S',go:()=>addGear(rollGear('gear:abismo'))});
@@ -2595,5 +2595,169 @@ LORE.push({k:'pantano',n:'O Pântano de Névoa',ic:'n7_cattail',u:()=>Q.step>=19
  {k:'eclipse',n:'Ignar do Eclipse',ic:'dragon_walk',u:()=>Q.step>=30,d:'As cinzas de Ignar misturadas à escuridão da Fenda. Mais forte e mais faminto que o dragão original, mas sem corpo próprio: se cair, nunca mais pode voltar.'});
 window.KAI.P19={ia:()=>interact(),dbg:()=>{const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;return props.filter(p=>p.p19).map(p=>p.p19+':'+Math.round(Math.hypot(p.x-fx,p.y-10-fy))).join(' ')+' map='+map.id+' npcs='+npcs.filter(n=>!(n.hide&&n.hide())).map(n=>n.id+':'+Math.round(Math.hypot(n.x-fx,n.y-8-fy))).join(',')},need,sync19,travelMenu,get Q(){return Q},setStep,goMap:(id,x,y)=>goMap(id,x*T,y*T,'up')};
 }
+
+/* ===================== Pack 20: Armaria, Joalheria, mercadores e itens únicos ===================== */
+// [chave, tipo, nome, tier, raridade, nível, origem (s=loja, d=só monstros), bônus, efeito]
+const U20=[
+ ['rferro','ring','Ferro Simples',1,0,1,'s',{hp:10},'+10 HP'],
+ ['rrubi','ring','Rubi',3,1,8,'s',{atk:4},'+4 ATQ'],
+ ['rsafira','ring','Safira',3,1,8,'s',{mp:20},'+20 MP'],
+ ['resmer','ring','Esmeralda',4,1,12,'s',{hp:40},'+40 HP'],
+ ['rameti','ring','Ametista',5,2,18,'s',{mag:10},'+10 MAG'],
+ ['rflor','ring','Primavera',6,2,22,'s',{hp:60,mp:20},'+60 HP e +20 MP'],
+ ['rasas','ring','Asas Douradas',7,3,28,'d',{spd:.06},'+6% de velocidade'],
+ ['rfogo','ring','Brasa Viva',9,3,36,'d',{crit:.06,atk:8},'+6% CRT e +8 ATQ'],
+ ['rgelo','ring','Geada',11,3,45,'d',{mag:22,mp:40},'+22 MAG e +40 MP'],
+ ['rlua','ring','Lua Minguante',13,4,55,'d',{crit:.09},'+9% de crítico'],
+ ['rsol','ring','Brilho Eterno',16,4,75,'d',{atk:24,mag:24},'+24 ATQ e +24 MAG'],
+ ['rarco','ring','Arco-Íris',18,4,85,'d',{atk:30,mag:30,def:20,crit:.05},'todos os atributos'],
+ ['aorbe','amulet','Orbe Azul',2,0,4,'s',{mp:15},'+15 MP'],
+ ['afolha','amulet','Folha',3,1,8,'s',{hp:30},'+30 HP'],
+ ['afogo','amulet','Chama',5,2,18,'s',{atk:8},'+8 ATQ'],
+ ['alua','amulet','Lua Crescente',6,2,22,'s',{mag:12,mp:25},'+12 MAG e +25 MP'],
+ ['atomo','amulet','Tomo Arcano',7,2,26,'s',{mag:20},'+20 MAG'],
+ ['aestrela','amulet','Estrela',8,3,32,'d',{crit:.05,mag:10},'+5% CRT e +10 MAG'],
+ ['aasas','amulet','Asas de Cristal',9,3,36,'d',{spd:.05,hp:60},'+5% VEL e +60 HP'],
+ ['aarvore','amulet','Árvore Anciã',10,3,40,'d',{hp:160},'+160 HP'],
+ ['aneve','amulet','Floco de Neve',11,3,46,'d',{def:16,mag:16},'+16 DEF e +16 MAG'],
+ ['avazio','amulet','Vazio',12,4,50,'d',{atk:22,crit:.04},'+22 ATQ e +4% CRT'],
+ ['adragao','amulet','Dragão Rubro',14,4,60,'d',{atk:28,hp:120},'+28 ATQ e +120 HP'],
+ ['atempo','amulet','Ampulheta',15,4,70,'d',{spd:.1,mp:60},'+10% VEL e +60 MP'],
+ ['smadeira','shield','Madeira',1,0,1,'s',{hp:8},'+8 HP'],
+ ['scarv','shield','Carvalho Ferrado',2,0,4,'s',{def:2},'+2 DEF'],
+ ['scruz','shield','Cruzado',4,1,10,'s',{def:4,hp:20},'+4 DEF e +20 HP'],
+ ['sleao','shield','Leão',5,2,16,'s',{def:6,atk:4},'+6 DEF e +4 ATQ'],
+ ['sbosque','shield','Bosque',6,2,20,'s',{hp:70},'+70 HP'],
+ ['sruna','shield','Runas',8,3,30,'r',{def:10,mag:10},'+10 DEF e +10 MAG'],
+ ['solho','shield','Olho Arcano',9,3,35,'d',{mag:18,mp:30},'+18 MAG e +30 MP'],
+ ['sgrifo','shield','Grifo',11,3,44,'d',{def:14,spd:.04},'+14 DEF e +4% VEL'],
+ ['sgelo','shield','Gelo Eterno',12,3,48,'d',{def:24},'+24 DEF'],
+ ['sdemon','shield','Demônio',13,4,55,'d',{atk:18,def:12},'+18 ATQ e +12 DEF'],
+ ['ssol','shield','Sol',15,4,68,'d',{def:28,hp:150},'+28 DEF e +150 HP'],
+ ['wferro','sword','Ferro Batido',1,0,1,'s',{},''],
+ ['waco','sword','Aço Polido',3,1,8,'s',{crit:.02},'+2% CRT'],
+ ['wazul','sword','Lâmina Azul',5,2,16,'s',{mag:8},'+8 MAG'],
+ ['wouro','sword','Ouro',7,2,26,'s',{atk:8},'+8 ATQ'],
+ ['wnatur','sword','Natureza',8,3,32,'r',{hp:80},'+80 HP'],
+ ['wchama','sword','Chamas',9,3,36,'d',{atk:12,crit:.04},'+12 ATQ e +4% CRT'],
+ ['wceu','sword','Céu',10,3,40,'r',{spd:.05},'+5% VEL'],
+ ['wgelo','sword','Gelo',11,3,45,'d',{mag:24},'+24 MAG'],
+ ['wsangue','sword','Sangue',12,3,50,'d',{crit:.1},'+10% de crítico'],
+ ['wvazio','sword','Vazio',13,4,55,'d',{atk:30},'+30 ATQ'],
+ ['warcano','sword','Arcano',14,4,60,'r',{mag:30,mp:50},'+30 MAG e +50 MP'],
+ ['wrei','sword','Rei Dourado',16,4,75,'d',{atk:40,crit:.05},'+40 ATQ e +5% CRT'],
+ ['bmadeira','bow','Madeira',1,0,1,'s',{},''],
+ ['bcaca','bow','Caçador',3,1,8,'s',{crit:.03},'+3% CRT'],
+ ['bvinha','bow','Vinha',5,2,16,'s',{hp:40},'+40 HP'],
+ ['bflor','bow','Flor',6,2,22,'s',{mag:10},'+10 MAG'],
+ ['bouro','bow','Ouro',7,2,26,'s',{atk:8},'+8 ATQ'],
+ ['bcristal','bow','Cristal',9,3,36,'r',{crit:.05},'+5% CRT'],
+ ['bfogo','bow','Fênix',10,3,40,'d',{atk:14,crit:.04},'+14 ATQ e +4% CRT'],
+ ['bgelo','bow','Geada',11,3,45,'d',{mag:20,spd:.03},'+20 MAG e +3% VEL'],
+ ['bsombra','bow','Sombra',12,4,50,'d',{crit:.08,atk:10},'+8% CRT e +10 ATQ'],
+ ['bdragao','bow','Dragão',14,4,60,'d',{atk:32},'+32 ATQ'],
+ ['bsol','bow','Sol',15,4,70,'d',{atk:26,mag:26},'+26 ATQ e +26 MAG'],
+ ['bvazio','bow','Vazio Púrpura',17,4,80,'d',{atk:38,crit:.07},'+38 ATQ e +7% CRT']];
+const UQ={};
+for(const[k,ty,n,t,r,lv,src,x,fx]of U20){const id='u_'+k;SETS[id]=[n,t,r];SETLV[id]=lv;UQ[id]={type:ty,src,x,fx,k}}
+const isU=it=>!!(it&&UQ[it.set]);
+// onde cada único cai (para o catálogo)
+const UDROP={};
+const POOL20={a:['u_rasas','u_aestrela','u_wchama','u_rfogo','u_aasas','u_solho'],b:['u_aarvore','u_bfogo','u_sgrifo','u_wsangue'],
+ c:['u_rgelo','u_aneve','u_sgelo','u_wgelo','u_bgelo'],d:['u_avazio','u_wvazio','u_bsombra','u_sdemon','u_rlua','u_adragao'],
+ e:['u_rsol','u_atempo','u_ssol','u_wrei','u_bsol','u_bdragao','u_bvazio','u_rarco']};
+const POOLN={a:'monstros das ruínas e chefes antigos',b:'monstros do Pântano de Névoa',c:'monstros dos Picos Gelados',d:'monstros da Cidadela do Eclipse',e:'chefes finais (muito raro)'};
+{const nm={skeleton:'Esqueleto',skelcap:'Capitão Esqueleto',giant:'Gigante',rogue:'Ladino',fspirit:'Espírito de fogo',rgolem:'Golem de rocha',golem:'Golem',gslime:'Slime Dourado',ogre:'Ogro',ent:'Ent',
+  bogslime:'Gosma do brejo',bogling:'Goblin do brejo',mistwolf:'Lobo da névoa',swamplant:'Planta do brejo',bogmush:'Cogumelo do brejo',snowwolf:'Lobo da neve',igolem:'Golem de gelo',ispirit:'Espírito gélido',frostgiant:'Gigante gélido',
+  eskel:'Esqueleto do Eclipse',cultist:'Cultista',shade:'Sombra',ecaster:'Conjurador do Eclipse'};
+ const A=(t,spec,p)=>{const e=ET[t];if(!e)return;e.drops=(e.drops||[]).concat([[spec,p]]);const who=(e.boss?'0':'1')+(e.name||nm[t]||t);
+  for(const u of spec.startsWith('gear:@')?POOL20[spec[6]]:[spec.slice(5)])(UDROP[u]=UDROP[u]||new Set).add(who)};
+ for(const t of['skeleton','skelcap','giant','rogue','fspirit','rgolem'])A(t,'gear:@a',.006);
+ for(const[t,p]of[['ogre',.2],['ent',.25],['spider',.3],['necro',.3],['dk',.35],['golem',.4],['gslime',.1]])A(t,'gear:@a',p);
+ A('cgolem','gear:u_solho',.5);A('dragon','gear:u_wchama',.5);A('dragon','gear:u_rfogo',.5);
+ for(const t of['bogslime','bogling','mistwolf','swamplant','bogmush'])A(t,'gear:@b',.006);
+ A('rainha','gear:u_aarvore',.4);A('entpodre','gear:u_aarvore',.5);A('entpodre','gear:u_bfogo',.3);A('alfa','gear:u_wsangue',.45);A('alfa','gear:u_sgrifo',.4);
+ for(const t of['snowwolf','igolem','ispirit','frostgiant'])A(t,'gear:@c',.007);
+ A('gelgig','gear:u_sgelo',.5);A('gglacial','gear:u_aneve',.5);A('gglacial','gear:u_bgelo',.4);for(const t of['sentA','sentB','sentC'])A(t,'gear:@c',.3);
+ for(const t of['eskel','cultist','shade','ecaster'])A(t,'gear:@d',.006);for(const t of['eskel','cultist','ecaster'])A(t,'gear:@e',.0015);
+ A('arauto','gear:u_sdemon',.5);A('arauto','gear:@e',.15);A('vesper','gear:u_bsombra',.5);A('vesper','gear:u_rlua',.4);A('vesper','gear:@e',.2);
+ A('ecav','gear:u_avazio',.5);A('ecav','gear:u_wvazio',.4);A('ecav','gear:@e',.2);
+ A('eclipse','gear:u_rarco',1);A('eclipse','gear:u_wrei',.5);A('eclipse','gear:u_bvazio',.5);A('eclipse','gear:@e',.5)}
+{const _rg=rollGear;rollGear=function(spec){if(spec.startsWith('gear:@')){const l=POOL20[spec[6]]||POOL20.a,s=pick(l);return{set:s,type:UQ[s].type,plus:0}}
+  if(spec.startsWith('gear:')&&UQ[spec.slice(5)]){const s=spec.slice(5);return{set:s,type:UQ[s].type,plus:0}}return _rg(spec)}}
+{const _gs=gs;gs=function(it){const s=_gs(it),u=UQ[it.set];if(u){const m=1+.12*(it.plus||0);for(const k in u.x)s[k]=(s[k]||0)+u.x[k]*m}return s}}
+{const _gd=gdesc;gdesc=function(it){const u=UQ[it.set];if(!u)return _gd(it);return _gd(it)+(u.fx?` · ✦ Único: ${u.fx}`:' · ✦ Único')+(u.src==='d'?' · só de monstros':'')}}
+{const _ag=addGear;addGear=function(it,quiet){const ok=_ag(it,quiet);if(ok&&UQ[it.set]){const S=AU.uq||(AU.uq={});const nw=!S[it.set];S[it.set]=1;if(nw&&UQ[it.set].src==='d'&&!quiet)setTimeout(()=>toast(`Item único de monstro: ${gname(it)}!`,gic(it)),600)}return ok}}
+
+/* ---------- preços e estoque ---------- */
+const price20=(it,mul=1)=>Math.round(gearValue(it)*3.5*(isU(it)?1.2:1)*mul);
+const rcol=it=>RAR[grar(it)][1];
+const AR20=()=>AU.bought20||0;
+function gearRow(it,mul=1,note=''){const pr=price20(it,mul),lv=lvReq(it);return{n:`<span style="color:${rcol(it)}">${gname(it)}</span>`,
+ d:`${lv>P.lvl?'<b style="color:#c55">Nv. '+lv+'</b> · ':''}${RAR[grar(it)][0]} · ${gdesc(it)}${note}`,ic:gic(it),c:{coins:pr},lbl:'Comprar',ok:()=>BAG.length<bagCap(),
+ go:()=>{addGear({set:it.set,type:it.type,plus:0},true);AU.bought20=AR20()+1;SFX.coin();toast(`Comprado: ${gname(it)} (na mochila)`,gic(it))}}}
+const COMMON20=['bronze','iron','steel','ranger','mage','knight'];
+const setsNear=()=>{const l=COMMON20.filter(s=>SETLV[s]<=P.lvl+6);return l.slice(-3).length?l.slice(-3):['bronze']};
+const uShop=(types,maxT=99,src='s')=>U20.filter(u=>u[6]===src&&types.includes(u[1])&&u[3]<=maxT).map(u=>({set:'u_'+u[0],type:u[1],plus:0}));
+// oferta do dia: muda a cada 20 minutos reais
+function deals20(pool){const seed=Math.floor(Date.now()/1200000);const l=pool.slice();let r=seed*9301+49297;const out=[];
+ while(out.length<3&&l.length){r=(r*9301+49297)%233280;out.push(l.splice(r%l.length,1)[0])}return out}
+function sellRows20(mul=1){const rows=BAG.map((it,i)=>({it,i})).sort((a,b)=>gearValue(b.it)-gearValue(a.it)).map(({it})=>{const v=Math.round(gearValue(it)*mul);
+  return{n:`<span style="color:${rcol(it)}">${gname(it)}</span>`,d:`${RAR[grar(it)][0]} · ${gdesc(it)}`,ic:gic(it),lbl:`Vender · ${v}`,go:()=>{const j=BAG.indexOf(it);if(j<0)return;BAG.splice(j,1);P.coins+=v;SFX.coin()}}});
+ const junk=()=>BAG.filter(it=>grar(it)<=1&&!isU(it));
+ if(junk().length)rows.unshift({n:'Vender todos os Comuns e Incomuns',d:`${junk().length} peças · itens únicos não entram`,ic:'i_coins',lbl:'Vender tudo',
+  go:()=>{let t=0;for(const it of junk()){t+=Math.round(gearValue(it)*mul);BAG.splice(BAG.indexOf(it),1)}P.coins+=t;SFX.coin();toast(`+${t} moedas`,'d_coin')}});
+ return rows.length?rows:[{n:'Mochila vazia',d:'Traga equipamentos que não usa mais.',ic:'i_coins',lbl:'—',ok:()=>false,go:()=>{}}]}
+const WPN=['sword','axe','spear','bow','staff'],ARM=['helmet','armor','gloves','boots','cloak'];
+function catalog20(types){const S=AU.uq||{};return U20.filter(u=>types.includes(u[1])).map(u=>{const id='u_'+u[0],it={set:id,type:u[1],plus:0},has=S[id];
+  const where=u[6]==='s'?'Vendido na vila':u[6]==='r'?'Vendido por mercadores viajantes (Pântano, Picos, Cidadela)':(UDROP[id]?'Cai de: '+[...UDROP[id]].sort().slice(0,4).map(w=>w.slice(1)).join(', ')+(UDROP[id].size>4?'…':''):'Só de monstros');
+  return{n:has?`<span style="color:${rcol(it)}">${gname(it)}</span> ✔`:`<span style="color:#888">${u[6]==='d'?'???':gname(it)}</span>`,d:`${RAR[u[4]][0]} · Nv. ${u[5]} · ${where}${has||u[6]!=='d'?' · '+u[8]:''}`,ic:gic(it),lbl:has?'Obtido':'—',ok:()=>false,go:()=>{}}})}
+function armaria(cur='arm'){const ns=setsNear();
+ listMenu('Armaria do Rurik',[['arm','Armas','q_u_wouro_sword'],['esc','Escudos','q_u_sleao_shield'],['amd','Armaduras','q_iron_armor'],['of','Ofertas','i_coins'],['sell','Vender'],['cat','Catálogo','q_u_wchama_sword']],cur,t=>{
+  if(t==='sell')return sellRows20(1);
+  if(t==='cat')return catalog20(['sword','bow','shield']);
+  if(t==='of'){const pool=[...uShop(['sword','bow','shield'],P.lvl+8),...ns.flatMap(s=>[...WPN,'shield',...ARM].map(ty=>({set:s,type:ty,plus:0})))];
+   return [{n:'Ofertas da semana',d:'Três peças com 25% de desconto. A vitrine muda a cada 20 minutos.',ic:'i_coins',lbl:'—',ok:()=>false,go:()=>{}},...deals20(pool).map(it=>gearRow(it,.75,' · <b style="color:#2f9b3a">-25%</b>'))]}
+  if(t==='esc')return[...uShop(['shield']),...ns.map(s=>({set:s,type:'shield',plus:0}))].map(it=>gearRow(it));
+  if(t==='amd')return ns.flatMap(s=>ARM.map(ty=>({set:s,type:ty,plus:0}))).map(it=>gearRow(it));
+  return[...uShop(['sword','bow'],P.lvl+10),...ns.flatMap(s=>WPN.map(ty=>({set:s,type:ty,plus:0})))].map(it=>gearRow(it))},'shop')}
+function joalheria(cur='an'){listMenu('Joalheria da Joana',[['an','Anéis','q_u_rrubi_ring'],['am','Amuletos','q_u_alua_amulet'],['sell','Vender'],['cat','Catálogo','q_u_rarco_ring']],cur,t=>{
+  if(t==='sell')return sellRows20(1.1).map(r=>Object.assign(r,{d:r.d+' · Joana paga 10% a mais'}));
+  if(t==='cat')return catalog20(['ring','amulet']);
+  const ty=t==='an'?'ring':'amulet';return[...uShop([ty]),...setsNear().map(s=>({set:s,type:ty,plus:0}))].map(it=>gearRow(it))},'shop')}
+const MERC20={
+ ezio:{t:'Ezio, mercador raro',st:()=>[...uShop(['sword','shield'],99,'r').filter(i=>['u_wnatur','u_sruna'].includes(i.set)),...['sword','bow','staff','shield','ring','amulet'].map(ty=>({set:'aurora',type:ty,plus:0}))],mul:1,sell:1,note:'Do pântano, só o que brilha.'},
+ hilda:{t:'Hilda, a viajante',st:()=>[...uShop(['sword','bow'],99,'r').filter(i=>['u_wceu','u_bcristal'].includes(i.set)),...['helmet','armor','gloves','boots','cloak'].map(ty=>({set:'aurora',type:ty,plus:0}))],mul:1,sell:1,note:'Peças quentes para a neve.'},
+ corvo:{t:'Corvo, o mercador sombrio',st:()=>[...uShop(['sword'],99,'r').filter(i=>i.set==='u_warcano'),...['sword','bow','staff','shield','armor','ring','amulet'].map(ty=>({set:'abismo',type:ty,plus:0}))],mul:1.5,sell:1.25,note:'Eu pago bem. E cobro melhor.'}};
+function merc20(id,cur='buy'){const m=MERC20[id];listMenu(m.t,[['buy','Comprar'],['sell','Vender']],cur,t=>t==='sell'?sellRows20(m.sell).map(r=>m.sell>1?Object.assign(r,{d:r.d+` · paga ${Math.round((m.sell-1)*100)}% a mais`}):r):
+  [{n:m.t,d:m.note,ic:'i_coins',lbl:'—',ok:()=>false,go:()=>{}},...m.st().map(it=>gearRow(it,m.mul))],'shop')}
+
+/* ---------- NPCs e bancas ---------- */
+Object.assign(WHO,{rurik:{n:'Rurik, o armeiro',por:'npc2_armeiro'},joana:{n:'Joana, a joalheira',por:'npc2_joalheiro'},ezio:{n:'Ezio, mercador raro',por:'npc2_merc_raro'},hilda:{n:'Hilda, a viajante',por:'npc2_viajante'},corvo:{n:'Corvo',por:'npc2_merc_negro'}});
+const SHOP20={rurik:()=>armaria(),joana:()=>joalheria(),ezio:()=>merc20('ezio'),hilda:()=>merc20('hilda'),corvo:()=>merc20('corvo')};
+const HELLO20={rurik:'Espadas, arcos, escudos e armaduras! As peças mais raras, só os monstros carregam. Mas o que é bom e honesto, eu vendo aqui.',
+ joana:'Anéis e amuletos lapidados à mão. E pago 10% a mais pelas suas peças, se quiser vender.',ezio:'Psiu! Coisas de Aurora, direto do brejo.',hilda:'Subi com a carga inteira até aqui. Vai levar alguma coisa?',corvo:'Ninguém pergunta de onde vêm minhas peças. Ninguém.'};
+const npc20=(id,sp,x,y,t=0)=>({id,sp,x:x*T,y:y*T,hx:x*T,hy:y*T,t,vx:0,vy:0});
+{const _ba=buildAll;buildAll=function(){_ba();const cur=map;
+ useMap(MAPS.over);put('x_stall_r',42.2,51.2,2.1,[41,50,2,1]);put('x_stall_p',44.9,51.0,2.1,[44,50,2,1]);
+ put('w7_sign',40.3,51.9,.7,null,{p19:'sign',txt:'Rua do Comércio: Armaria do Rurik (armas, escudos e armaduras) e Joalheria da Joana (anéis e amuletos). Itens únicos raros só caem de monstros!'});
+ MAPS.over.npcs.push(npc20('rurik','npc2_armeiro',42.2,52.3,1),npc20('joana','npc2_joalheiro',44.9,52.1,2));
+ if(MAPS.pantano){useMap(MAPS.pantano);put('x_stall_y',36.2,57.2,2.1,[35,56,2,1]);MAPS.pantano.npcs.push(npc20('ezio','npc2_merc_raro',36.2,58.2,1))}
+ if(MAPS.picos){useMap(MAPS.picos);put('x_stall_b',36.2,57.2,2.1,[35,56,2,1]);MAPS.picos.npcs.push(npc20('hilda','npc2_viajante',36.2,58.2,2))}
+ if(MAPS.cidadela){MAPS.cidadela.npcs.push(npc20('corvo','npc2_merc_negro',29.5,45.8,3))}
+ if(cur)useMap(cur);else useMap(MAPS.over)}}
+{const _tk=talk;talk=function(n){if(SHOP20[n.id]){SFX.talk();const S=AU.met20||(AU.met20={});if(!S[n.id]){S[n.id]=1;say([[n.id,HELLO20[n.id]]],()=>SHOP20[n.id]())}else SHOP20[n.id]();return}return _tk(n)}}
+// Tomás com sprite próprio (cartógrafo)
+WHO.tomas.por='npc2_cartografo';
+{const _ba=buildAll;buildAll=function(){_ba();for(const id in MAPS)for(const n of MAPS[id].npcs)if(n.id==='tomas'){n.sp='npc2_cartografo';delete n.tint}}}
+
+/* ---------- conquistas ---------- */
+const nU=(d)=>Object.keys(AU.uq||{}).filter(k=>!d||UQ[k].src==='d').length;
+ACH.push(['buy20','Freguês','Compre um equipamento na Armaria, na Joalheria ou de um mercador.',()=>AR20()>=1,{coins:50}],
+ ['buy20b','Cliente fiel','Compre 15 equipamentos em lojas.',()=>AR20()>=15,{crystal:2}],
+ ['uq5','Colecionador','Obtenha 5 itens únicos.',()=>nU()>=5,{crystal:2}],['uq20','Vitrine cheia','Obtenha 20 itens únicos.',()=>nU()>=20,{crystal:4}],
+ ['uqd1','Troféu de caça','Obtenha um item único que só cai de monstros.',()=>nU(1)>=1,{crystal:2}],['uqd10','Caçador de relíquias','Obtenha 10 itens únicos de monstros.',()=>nU(1)>=10,{crystal:5}],
+ ['uqall','Lenda viva','Obtenha todos os 59 itens únicos.',()=>nU()>=U20.length,{crystal:10}]);
+window.KAI.P20={rg:s=>rollGear(s),gs:it=>gs(it),gd:it=>gdesc(it),armaria,joalheria,merc20,UQ,U20,POOL20,UDROP,price20,catalog20};
 
 }
