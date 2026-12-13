@@ -9,16 +9,28 @@ Prioridades:
 
 ---
 
-## Situação (atualizado no Pack 22)
+## Situação (atualizado no Pack 23)
 
-**✅ Já no jogo:**
-- Ninja e Mestre das Sombras: retratos, 24 ícones de equipamento, shuriken (`fx_shuriken`) e fumaça (`fx_nsmoke`).
-- Lutador de Taekwondo e Faixa-Preta: retratos, 24 ícones de equipamento, arco do chute (`fx_kick`) e tornado (`fx_whirl`).
-- Monstros do Mundo Avesso e do Ermo Estelar (10): andar, ataque e morte.
-- Os 6 chefes dos mundos: andar, ataque, especial e morte. O Devorador ficou com 3 quadros no especial.
-- Inimigos e chefes vão num segundo atlas (`atlas2.webp`/`atlas2.json`), porque o principal já está perto do limite de 8192 px de altura dos celulares.
+**✅ Tudo da lista anterior já está no jogo:**
+- Classes Ninja/Mestre das Sombras e Lutador/Faixa-Preta: retratos, 48 ícones e efeitos (Pack 22).
+- Monstros com arte própria (andar, ataque e morte):
+  - Mundo Avesso, Ermo Estelar e Coração do Vazio;
+  - Pântano, Picos e Cidadela.
+- Chefes com arte própria (andar, ataque, especial e morte):
+  - os 6 dos mundos;
+  - Rainha do Brejo, Ent Apodrecido e Lobo Alfa;
+  - Gigante de Gelo, Sentinelas de Gelo, Golem Glacial e Arauto da Cinza;
+  - Vesper, Cavaleiro do Eclipse e Ignar do Eclipse.
+- Ícones dos conjuntos Astral, Abissal e Eterno, mais a Poeira Estelar.
+- Cenário dos três mundos:
+  - chão, água animada e paredes do Vazio;
+  - árvores, cristais, pedras, cogumelos e tocos;
+  - altar estelar animado, pilares, braseiros e tochas animados, e o trono;
+  - buraco negro em sprite, tingido por mundo, e a fenda fechada.
+- Retratos de diálogo: Nima, Rurik, Joana, Ezio, Hilda, Corvo e Tomás.
+- Inimigos, chefes, cenário e ícones novos ficam no segundo atlas (`atlas2.webp`/`atlas2.json`).
 
-**⏳ Ainda provisório (recolorido por código):** monstros do Coração do Vazio (seção 5), ícones do conjunto Astral, cenário dos três mundos, buraco negro em sprite (hoje desenhado por código) e retrato do Oráculo Nima.
+**Ainda são recoloração (se quiser trocar depois):** os monstros e chefes dos capítulos 1 a 3 que nasceram de sprites antigos, e o herói com visual por classe (P3).
 
 ---
 
