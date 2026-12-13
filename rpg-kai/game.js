@@ -2045,9 +2045,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-IMG2.src='atlas2.webp?v=28';Promise.all([fetch('atlas.json?v=28').then(r=>r.json()),fetch('atlas2.json?v=28').then(r=>r.json()).catch(()=>({}))]).then(([j,j2])=>{F=Object.assign(j,j2);IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+IMG2.src='atlas2.webp?v=29';Promise.all([fetch('atlas.json?v=29').then(r=>r.json()),fetch('atlas2.json?v=29').then(r=>r.json()).catch(()=>({}))]).then(([j,j2])=>{F=Object.assign(j,j2);IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=28'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=29'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2968,7 +2968,7 @@ function ownFr(e){const t=e.type;if(!F[t+'_walk'])return null;
  return null}
 // ícones de quadros do atlas2
 {const _ic=icon;icon=function(n,size,i=0){const f=F[n]&&F[n][i];if(!f||!f[6])return _ic(n,size,i);const s=size/Math.max(f[2],f[3]);
- return `<span class="ic" style="width:${(f[2]*s).toFixed(1)}px;height:${(f[3]*s).toFixed(1)}px;background-image:url(atlas2.webp?v=28);background-size:${(IMG2.width*s).toFixed(1)}px ${(IMG2.height*s).toFixed(1)}px;background-position:${(-f[0]*s).toFixed(1)}px ${(-f[1]*s).toFixed(1)}px"></span>`}}
+ return `<span class="ic" style="width:${(f[2]*s).toFixed(1)}px;height:${(f[3]*s).toFixed(1)}px;background-image:url(atlas2.webp?v=29);background-size:${(IMG2.width*s).toFixed(1)}px ${(IMG2.height*s).toFixed(1)}px;background-position:${(-f[0]*s).toFixed(1)}px ${(-f[1]*s).toFixed(1)}px"></span>`}}
 // shuriken desenhada
 {const _ds=drawShur;drawShur=function(b){const a=F.fx_shuriken;if(!a)return _ds(b);const f=a[Math.floor(clock*24)%a.length],k=16/Math.max(f[2],f[3]);
  ctx.save();ctx.translate(b.x,b.y);ctx.rotate(clock*18);ctx.drawImage(IMG,f[0],f[1],f[2],f[3],-f[2]*k/2,-f[3]*k/2,f[2]*k,f[3]*k);ctx.restore()}}
@@ -3023,5 +3023,49 @@ const BHF23={avesso:'hue-rotate(28deg) saturate(1.3)',estelar:'hue-rotate(-62deg
  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,R*.62,R*.42,0,0,7);ctx.fill();ctx.filter=flt;
  ctx.translate(cx,cy);ctx.scale(1,.68);ctx.drawImage(IMG2,f[0],f[1],f[2],f[3],-R/2,-R/2,R,R);ctx.restore()}}
 window.KAI.P23={S23,props23,TL23};
+
+
+
+/* ================= Pack 24: arte corrigida de monstros e chefes, NPCs animados, heróis de frente (ataque frontal) ================= */
+// monstros e chefes com o design certo (mesmo tamanho na tela de antes)
+const S24={"reflexo": 0.811, "reiav": 1.538, "aslime": 1.0, "awolf": 0.791, "agob": 0.789, "askel": 0.928, "aplant": 0.787, "astrologo": 0.97, "colosso": 1.351, "starbat": 0.92, "starwolf": 0.841, "meteoro": 0.802, "astro": 0.731, "voidgiant": 1.018, "guardv": 0.746, "devorador": 1.865, "vshade": 0.834, "vknight": 0.88, "vrogue": 1.102, "vcaster": 0.745, "vgolem": 0.859, "rainha": 0.922, "entpodre": 1.049, "bogslime": 0.874, "bogling": 0.927, "mistwolf": 0.85, "swamplant": 1.017, "bogmush": 0.8, "alfa": 0.994, "gelgig": 1.514, "snowwolf": 0.786, "igolem": 0.824, "ispirit": 0.693, "frostgiant": 1.094, "sentA": 0.823, "gglacial": 1.31, "eskel": 0.762, "cultist": 1.001, "shade": 0.437, "ecaster": 0.602, "arauto": 0.603, "vesper": 0.722, "ecav": 0.791, "eclipse": 1.882, "sentB": 0.823};
+for(const k in S24){const d=ET[k];if(!d)continue;d.own=1;d.rf=1;delete d.tint;delete d.flip;d.s=S24[k]}
+// NPCs da cidade com animação própria: parados e, de tempos em tempos, fazendo o seu ofício
+const N24=['nima','rurik','joana','ezio','hilda','corvo','tomas'];
+function drawN24(n){if(n.hide&&n.hide())return true;const a=F['n24_'+n.id];if(!a)return false;n.tint=null;
+ const per=7,t=(clock+n.t*2.3)%per,act=per-1.6;const i=t<act?[0,1,2,1][Math.floor(clock*3+n.t)%4]:3+Math.min(8,Math.floor((t-act)*6));
+ const f=a[i],s=CHAR_H*1.02/a[0][3],w=f[2]*s,h=f[3]*s,h0=a[0][3]*s;
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(n.x,n.y,12,4.5,0,0,7);ctx.fill();
+ const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.drawImage(IMG2,f[0],f[1],f[2],f[3],n.x-w*f[4],n.y-h+2-f[5]*s,w,h);ctx.imageSmoothingEnabled=sm;
+ const b=Math.sin(clock*5)*2;if(questNPC()===n.id)bubble(n.x,n.y-h0-6+b,'!');else if(Math.hypot(P.x-n.x,P.y-n.y)<130)bubble(n.x,n.y-h0-4,'...');return true}
+{const _d=drawNPC_0;drawNPC_0=function(n){if(N24.includes(n.id)&&F['n24_'+n.id]&&drawN24(n))return;return _d(n)}}
+// heróis: Kai de frente (parado, andando, atacando, habilidade, dano, morte) e o visual das classes Ninja/Taekwondo
+function skin24(){const c=AU.cls;if(c==='ninja')return[AU.cls2?'kage':'ninja',1];if(c==='taekwondo')return[AU.cls2?'faixapreta':'lutador',1];
+ if(!P.hero||P.hero==='kai')return['kai',0];return null}
+function anim24(w,full){const d=P.dir,k='h24_'+w+'_',fl=full&&d==='left',front=full||d==='down';
+ if(P.dead)return[k+'die',Math.min(3,Math.floor(P.dT*5)),fl];
+ if(P.swim&&!full)return null;if(P.roll>0)return full?[k+'walk',Math.floor(clock*14),P.rdx<0]:null;
+ if(P.sk24>clock)return[k+'sk',Math.min(3,Math.floor((1-(P.sk24-clock)/.5)*4)),fl];
+ if(P.atkT>0&&P.wt!=='bow'&&front)return[k+'atk',Math.min(3,Math.floor((1-P.atkT/.22)*4)),fl];
+ if(P.hurtT>0&&front)return[k+'hurt',Math.floor(clock*8)%2,fl];
+ if(!front)return null;
+ if(P.moving)return[k+'walk',Math.floor(P.anim),fl];return[k+'idle',Math.floor(clock*3)%3,fl]}
+function draw24(n,i,flip){const a=F[n],f=a[((i%a.length)+a.length)%a.length],f0=F[n.replace(/_[a-z]+$/,'_idle')][0];
+ const s=F.hero_idle_down[0][3]*.73/f0[3],w=f[2]*s,h=f[3]*s,h0=f0[3]*s,db=f[5]*s;
+ if(P.inv>0&&!P.dead&&Math.floor(clock*20)%2)ctx.globalAlpha=.45;
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y,13,5,0,0,7);ctx.fill();
+ if(P.buff>0){ctx.fillStyle=`rgba(255,140,40,${.18+.08*Math.sin(clock*8)})`;ctx.beginPath();ctx.ellipse(P.x,P.y-h0/2,w*.6,h0*.6,0,0,7);ctx.fill()}
+ const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;
+ if(flip){ctx.save();ctx.translate(P.x,P.y);ctx.scale(-1,1);ctx.drawImage(IMG2,f[0],f[1],f[2],f[3],-w*f[4],-h+2-db,w,h);ctx.restore()}
+ else ctx.drawImage(IMG2,f[0],f[1],f[2],f[3],P.x-w*f[4],P.y-h+2-db,w,h);ctx.imageSmoothingEnabled=sm;
+ if(P.slow>0){ctx.strokeStyle='rgba(240,240,255,.7)';ctx.lineWidth=1;for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(P.x,P.y-20,10+k*4,k,k+2.5);ctx.stroke()}}
+ ctx.globalAlpha=1;if(!P.dead&&mode==='play'&&canAct())bubble(P.x,P.y-h0-2+Math.sin(clock*6)*2,'!')}
+{const _h=drawHero_0;drawHero_0=function(...x){const sk=skin24();if(!sk||(mode==='fish'&&FS)||!F['h24_'+sk[0]+'_idle'])return _h(...x);
+ const r=anim24(sk[0],sk[1]);if(!r)return _h(...x);if(P.swim)drawSwimFx();draw24(...r);drawEmote()}}
+// habilidade de classe: pose de habilidade por meio segundo
+{const _c=castCls;castCls=function(){const m=P.mp,cd=P.ccd;const r=_c();if(P.mp<m||P.ccd>cd)P.sk24=clock+.5;return r}}
+// chute do Taekwondo também anima o corpo
+{const _k=kick22;kick22=function(){const c=P.atkCD;_k();if(P.atkCD>c){P.atkT=.22;P.wt='kick'}}}
+window.KAI.P24={S24,skin24,anim24,drawN24};
 
 }
