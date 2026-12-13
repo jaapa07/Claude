@@ -304,7 +304,7 @@ const SFX={slash:()=>snd(520,.08,'sawtooth',.04,180),hit:()=>snd(160,.1,'square'
 const WHO={aldo:{n:'Mestre Aldo',por:'npc_king'},fisher:{n:'Pescador Davi',por:'npc_fisher'},cook:{n:'Cozinheira Rosa',por:'npc_cook'},captain:{n:'Capitã Brisa',por:'npc_captain'},ren:{n:'Ren',por:'ren_por'},vend:{n:'Feirante Tom',por:'npc_merchant'},lia:{n:'Lia',por:'lia_por'},kai:{n:'Kai',por:'face'},elder:{n:'Ancião Bento',por:'npc_oldman'},smith:{n:'Ferreiro Brando',por:'por_blacksmith'},shop:{n:'Mercadora Lina',por:'por_merchant'},
  heal:{n:'Curandeira Íris',por:'por_healer'},guard:{n:'Guarda Otto',por:'por_guard'},inn:{n:'Estalajadeiro Gus',por:'por_innkeeper'},mage:{n:'Sábio Teo',por:'por_mage'},girl:{n:'Nina',por:'npc_girl'}};
 let dlg=null;
-function porHTML(k){const w=WHO[k]||{por:k};if(w.por==='face')return '<img src="hero_face.webp" alt="" style="width:128%;margin-top:6%">';return icon(w.por,w.por.startsWith('npc_')?80:104)}
+function porHTML(k){const w=WHO[k]||{por:k};if(w.por==='face')return '<img src="hero_face.webp?v=29" onerror="faceFb24(this)" alt="" style="width:128%;margin-top:6%">';return icon(w.por,w.por.startsWith('npc_')?80:104)}
 function say(lines,done){if(typeof lines[0]==='string')lines=[lines];lines=lines.map(l=>[l[0],heroTxt(l[1]),...l.slice(2)]);dlg={lines,i:0,ch:0,done};if(mode==='play')mode='dlg';$('#dlg').classList.remove('hide');showLine()}
 function showLine(){const[k]=dlg.lines[dlg.i];$('#dpor').innerHTML=porHTML(k);$('#dname').textContent=(WHO[k]||{n:k}).n;dlg.ch=0;$('#dtext').textContent=''}
 function advDlg(){if(!dlg)return;const t=dlg.lines[dlg.i][1];if(dlg.ch<t.length){dlg.ch=t.length;$('#dtext').textContent=t;return}
@@ -1499,7 +1499,7 @@ const heroTxt=t=>P.hero&&P.hero!=='kai'&&typeof t==='string'?t.replace(/\bKai\b/
 function p6Fx(r){if(!P.hero||P.hero==='kai')r.xpP+=10}
 function p6Apply(r){if(P.hero==='leo'){r.def*=1.1;r.mhp*=1.1}else if(P.hero==='sora'){r.spd+=.08;r.crit+=.05}}
 function heroPick(){const PS=innerWidth<=640||innerHeight<=520?56:110;let d=$('#hpick');if(!d){d=document.createElement('div');d.id='hpick';document.body.appendChild(d)}
- d.innerHTML=`<div class="cream"><h2>Escolha seu herói</h2><div class="hcards">${Object.entries(HEROES).map(([k,h])=>`<button class="hcard" data-h="${k}"><div class="hp">${k==='kai'?'<img src="hero_face.webp" alt="">':icon(h.por,PS)}</div><div class="hs">${icon(h.ic,k==='sora'?58:h.g?46:52)}</div><b>${h.n}</b><small>${h.d}</small></button>`).join('')}</div><p class="note">A história é a mesma; muda o visual, as animações e o bônus inicial.</p><button class="btn" id="hback">Voltar</button></div>`;
+ d.innerHTML=`<div class="cream"><h2>Escolha seu herói</h2><div class="hcards">${Object.entries(HEROES).map(([k,h])=>`<button class="hcard" data-h="${k}"><div class="hp">${k==='kai'?'<img src="hero_face.webp?v=29" onerror="faceFb24(this)" alt="">':icon(h.por,PS)}</div><div class="hs">${icon(h.ic,k==='sora'?58:h.g?46:52)}</div><b>${h.n}</b><small>${h.d}</small></button>`).join('')}</div><p class="note">A história é a mesma; muda o visual, as animações e o bônus inicial.</p><button class="btn" id="hback">Voltar</button></div>`;
  d.classList.remove('hide');d.onclick=e=>{if(e.target.id==='hback'){d.classList.add('hide');return}const b=e.target.closest('[data-h]');if(!b)return;P.hero=b.dataset.h;d.classList.add('hide');playIntro(()=>start(false))}}
 /* --- desenho dos heróis com sprite próprio --- */
 function heroAnim(){const h=P.hero;let n,i=Math.floor(P.anim),flip=false;const dir=P.dir;
@@ -1984,7 +1984,7 @@ function slotCard(n,mode){const d=slotData(n),cur=n===SLOT;
  if(d.legacy)return `<div class="svs" data-slot="${n}"><div class="sn">${n}</div><div class="si"><b>Save antigo (v1)</b><small>Será convertido ao carregar</small></div><div class="sa"><button class="btn sm" data-sact="load">▶ Carregar</button></div></div>`;
  const h=HEROES[d.P&&d.P.hero||'kai']||HEROES.kai,k=d.P&&d.P.hero||'kai',st=d.Q&&d.Q.step||0,dt=d.ts?new Date(d.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
  const pc=Math.round(Math.min(16,st)/16*100);
- return `<div class="svs ${cur?'cur':''}" data-slot="${n}"><div class="sp">${k==='kai'?'<img src="hero_face.webp" alt="">':icon('hero_por_'+k,64)}</div>
+ return `<div class="svs ${cur?'cur':''}" data-slot="${n}"><div class="sp">${k==='kai'?'<img src="hero_face.webp?v=29" onerror="faceFb24(this)" alt="">':icon('hero_por_'+k,64)}</div>
  <div class="si"><b>${h.n} <em>Nv. ${d.P.lvl||1}</em>${cur?'<i class="tagc">atual</i>':''}</b><small>${capName(st)}</small><small>📍 ${mapNm(d.map)} · ⏱ ${fmtTime(d.playTime||0)} · 💰 ${d.P.coins||0} · ⚔ ${d.kills||0}</small>
  <div class="spg"><i style="width:${pc}%"></i></div><small class="sd">Salvo em ${dt}</small></div>
  <div class="sa">${mode==='load'?`<button class="btn sm" data-sact="load">▶ Carregar</button>`:mode==='new'?`<button class="btn sm warn" data-sact="new">↺ Substituir</button>`:`<button class="btn sm ${cur?'':'warn'}" data-sact="save">💾 ${cur?'Salvar':'Sobrescrever'}</button>`}
@@ -3066,6 +3066,8 @@ function draw24(n,i,flip){const a=F[n],f=a[((i%a.length)+a.length)%a.length],f0=
 {const _c=castCls;castCls=function(){const m=P.mp,cd=P.ccd;const r=_c();if(P.mp<m||P.ccd>cd)P.sk24=clock+.5;return r}}
 // chute do Taekwondo também anima o corpo
 {const _k=kick22;kick22=function(){const c=P.atkCD;_k();if(P.atkCD>c){P.atkT=.22;P.wt='kick'}}}
+window.faceFb24=el=>{el.onerror=null;const u=window.KAI.faceFb();if(u)el.src=u};
+window.KAI.faceFb=()=>{const f=F.h24_kai_idle&&F.h24_kai_idle[0];if(!f||!IMG2.complete)return'';const c=document.createElement('canvas');c.width=f[2];c.height=Math.round(f[3]*.6);c.getContext('2d').drawImage(IMG2,f[0],f[1],f[2],c.height,0,0,f[2],c.height);return c.toDataURL()};
 window.KAI.P24={S24,skin24,anim24,drawN24};
 
 }
