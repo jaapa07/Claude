@@ -64,7 +64,8 @@ for n,r in {'switch':(15,698,200,768),'break':(205,698,362,792),'pile':(365,698,
     for i,f in enumerate(fr): S['o_%s%d'%(n,i)]=[f]
 for n,r in {'c_bomb':(349,834,391,876),'c_tonic':(349,872,391,914),'c_pick':(349,912,391,952)}.items(): S[n]=C(Q,r)
 # pack
-S={**X.S,**S}
+import extract3 as X3
+S={**X.S,**S,**X3.S}
 items=[(n,i,im) for n in S for i,im in enumerate(S[n])]
 items.sort(key=lambda t:-t[2].size[1]); W=2048; x=y=rowh=0; place=[]
 for n,i,im in items:

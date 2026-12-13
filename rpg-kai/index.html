@@ -23,6 +23,7 @@ button{font:inherit;cursor:pointer}
 .btn.sm{padding:4px 10px;min-height:38px;font-size:15px}
 .ic{display:inline-block;background-repeat:no-repeat;flex:none;vertical-align:middle}
 #hud{position:fixed;left:12px;top:12px;display:flex;gap:10px;align-items:center;pointer-events:none}
+#liaw{position:absolute;left:8px;top:86px;display:flex;flex-direction:column;align-items:center;gap:2px}#liaw #liaface{width:46px;height:46px;border-radius:50%;border:3px solid #9fd3ff;background:#3d4f7a url(atlas.webp) no-repeat;box-shadow:0 0 0 2px var(--pan2);overflow:hidden}#liaw b{font-size:11px;color:#fff;text-shadow:0 1px 2px #000;margin-top:-8px;background:var(--pan2);padding:0 6px;border-radius:6px}#liaw .cd{width:46px;height:4px;background:#0008;border-radius:2px}#liaw .cd i{display:block;height:100%;background:#7ff0a0;border-radius:2px}
 #face{width:74px;height:74px;border-radius:50%;border:3px solid var(--gold);background:#6b4f87 url(hero_face.webp) center 30%/120% no-repeat;box-shadow:0 0 0 2px var(--pan2);position:relative}
 #lv{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:var(--pan);border:2px solid var(--gold);border-radius:8px;padding:0 7px;font-size:13px;font-weight:700;white-space:nowrap}
 #pts{position:absolute;top:-6px;right:-8px;background:#3fae49;border:2px solid #fff;border-radius:50%;width:22px;height:22px;font-size:13px;font-weight:700;text-align:center;line-height:18px}
@@ -129,6 +130,7 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 
 <div id="hud" class="hide">
   <div id="face"><div id="lv">Nv 1</div><div id="pts" class="hide">!</div></div>
+  <div id="liaw" class="hide" title="Lia — cura automática"><div id="liaface"></div><b>Lia</b><div class="cd"><i id="liacd"></i></div></div>
   <div>
     <div class="bar" id="hpb"><i></i><b>HP</b><span>100/100</span></div>
     <div class="bar" id="mpb"><i></i><b>MP</b><span>40/40</span></div>
