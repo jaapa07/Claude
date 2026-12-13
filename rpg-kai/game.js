@@ -882,6 +882,7 @@ function render(){const W=cv.width,H=cv.height;ctx.setTransform(1,0,0,1,0,0);ctx
  for(const[,k,o]of L){if(k===0)drawProp(o);else if(k===1)drawNPC(o);else if(k===2)drawFoe(o);else if(k===4)drawLia();else if(k===5)drawRen();else if(k===6)drawChick(o);else if(k===7)drawCrit(o);else drawHero()}
  for(const b of shots){if(b.k==='fire')spr('fx_fire',Math.floor(clock*12)%2,b.x,b.y+10,.5);else if(b.k==='bomb'){sprW('c_bomb',b.x,b.y+8,18)}
   else if(b.k==='lorb'){const g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,10);g.addColorStop(0,'#fff');g.addColorStop(.45,'#8fd8ff');g.addColorStop(1,'rgba(60,140,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y,10,0,7);ctx.fill()}
+  else if(b.k==='arrow'&&b.shur)drawShur(b);
   else if(b.k==='arrow'){ctx.strokeStyle='#e8d8b0';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-b.vx*.04,b.y-b.vy*.04);ctx.stroke();ctx.fillStyle='#cfd6df';ctx.beginPath();ctx.arc(b.x,b.y,2.5,0,7);ctx.fill()}
   else{ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a+Math.PI/4);spr('fx_ice',0,0,0,.55,false,.5,.5);ctx.restore()}}
  for(const b of eshots){if(b.k==='fire')spr('fx_fire',Math.floor(clock*12)%2,b.x,b.y+10,.45);
@@ -1219,7 +1220,7 @@ function castCls(){const c=AU.cls;if(c==='aprendiz'){toast(P.lvl>=10?'Fale com o
   P.inv=Math.max(P.inv,.45);addFx('fx_smoke',P.x,P.y,.5,.4);snd(900,.12,'sawtooth',.05,200)}
  renderHUD()}
 function clsTalk(){const c=AU.cls;
- if(c==='aprendiz'&&P.lvl<10){say([['aldo','Sou Aldo, mestre de classes de Brisaverde. Treinei heróis por quarenta invernos.'],['aldo',`Volte quando chegar ao nível 10 (você está no ${P.lvl}). Então escolherá seu caminho: Guerreiro, Guardião, Arcanista, Patrulheiro, Clérigo ou Ladino.`]]);return}
+ if(c==='aprendiz'&&P.lvl<10){say([['aldo','Sou Aldo, mestre de classes de Brisaverde. Treinei heróis por quarenta invernos.'],['aldo',`Volte quando chegar ao nível 10 (você está no ${P.lvl}). Então escolherá seu caminho: Guerreiro, Guardião, Arcanista, Patrulheiro, Clérigo, Ladino, Ninja ou Lutador de Taekwondo.`]]);return}
  if(c==='aprendiz')return clsMenu();
  if(!AU.cls2&&P.lvl>=30)return say([['aldo',`Você dominou o caminho do ${CLS[c][0]}. Está pronto para se tornar ${CLS2[c]}!`],['aldo','Todos os bônus da classe ficam 60% mais fortes, a habilidade causa +50% de dano e recarrega 25% mais rápido.']],()=>{AU.cls2=1;dirty();clampHP();SFX.lvl();addFx('v_pillar',P.x,P.y+4,1.2,.8);toast(`Classe avançada: ${CLS2[c]}!`,'up5');checkAch();renderHUD()});
  say([['aldo',AU.cls2?`Um ${CLS2[c]} em Brisaverde! Use bem a ${CLS[c][1]} (tecla R).`:`Continue treinando, ${CLS[c][0]}. No nível 30, eu te promovo a ${CLS2[c]}.`]])}
@@ -2043,9 +2044,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=25').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=26').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=25'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=26'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2290,6 +2291,7 @@ function brlChips(p,n,col){for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random(
  window.KAI.F18={start:(a,b)=>startFish(a,b),get FS(){return FS}};
 }
 
+let P19X=null;
 /* Pack 19: Expansão — Capítulos 4 a 6, nível máximo 100, conteúdo dobrado */
 {
 /* ---------- nível máximo 100 ---------- */
@@ -2594,6 +2596,7 @@ LORE.push({k:'pantano',n:'O Pântano de Névoa',ic:'n7_cattail',u:()=>Q.step>=19
  {k:'tomas',n:'Tomás, o cartógrafo',ic:'npc_captain',u:()=>Q.step>=30,d:'Pai do herói. Partiu há dez anos para estudar as Ruínas e descobriu o plano do Culto. Foi preso na Cidadela, mas nunca parou de desenhar mapas nas paredes da cela.'},
  {k:'eclipse',n:'Ignar do Eclipse',ic:'dragon_walk',u:()=>Q.step>=30,d:'As cinzas de Ignar misturadas à escuridão da Fenda. Mais forte e mais faminto que o dragão original, mas sem corpo próprio: se cair, nunca mais pode voltar.'});
 window.KAI.P19={ia:()=>interact(),dbg:()=>{const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;return props.filter(p=>p.p19).map(p=>p.p19+':'+Math.round(Math.hypot(p.x-fx,p.y-10-fy))).join(' ')+' map='+map.id+' npcs='+npcs.filter(n=>!(n.hide&&n.hide())).map(n=>n.id+':'+Math.round(Math.hypot(n.x-fx,n.y-8-fy))).join(',')},need,sync19,travelMenu,get Q(){return Q},setStep,goMap:(id,x,y)=>goMap(id,x*T,y*T,'up')};
+P19X={get p19Act(){return p19Act},set p19Act(f){p19Act=f},CH19,FL19,OUTTEX,trees19,deco19,nodes19,wall19};
 }
 
 /* ===================== Pack 20: Armaria, Joalheria, mercadores e itens únicos ===================== */
@@ -2759,5 +2762,194 @@ ACH.push(['buy20','Freguês','Compre um equipamento na Armaria, na Joalheria ou 
  ['uqd1','Troféu de caça','Obtenha um item único que só cai de monstros.',()=>nU(1)>=1,{crystal:2}],['uqd10','Caçador de relíquias','Obtenha 10 itens únicos de monstros.',()=>nU(1)>=10,{crystal:5}],
  ['uqall','Lenda viva','Obtenha todos os 59 itens únicos.',()=>nU()>=U20.length,{crystal:10}]);
 window.KAI.P20={rg:s=>rollGear(s),gs:it=>gs(it),gd:it=>gdesc(it),armaria,joalheria,merc20,UQ,U20,POOL20,UDROP,price20,catalog20};
+
+/* ===================== Pack 21: classes Ninja e Taekwondo, buracos negros e mundos do Vazio ===================== */
+/* ---------- classes novas ---------- */
+const {OUTTEX,trees19,deco19,nodes19,CH19}=P19X;
+CLS.ninja=['Ninja','Chuva de Shuriken','ce_ninja_03','VEL +12%, CRT +10%, ATQ +8%. Some numa nuvem de fumaça e lança 16 shurikens ao redor.',20,7];
+CLS.taekwondo=['Lutador de Taekwondo','Chute Tornado','ce_lutador_03','ATQ +12%, VEL +5%, HP +8%. Sem arma, luta com chutes: ganha muito ataque extra. Avança chutando e termina com um giro.',22,7];
+Object.assign(CLS2,{ninja:'Mestre das Sombras',taekwondo:'Faixa-Preta'});
+Object.assign(CLINE,{ninja:['ninja','kage'],taekwondo:['lutador','faixapreta']});
+Object.assign(CGN,{ninja:'Ninja',kage:'Mestre das Sombras',lutador:'Lutador',faixapreta:'Faixa-Preta'});
+Object.assign(CGI,{ninja:[['sword','Katana'],['cloak','Traje Shinobi'],['boots','Tabi']],kage:[['sword','Kodachi Sombria'],['cloak','Manto Kage'],['boots','Tabi Sombrio']],
+ lutador:[['gloves','Luvas de Combate'],['armor','Dobok'],['boots','Protetor de Canela']],faixapreta:[['gloves','Luvas do Mestre'],['armor','Dobok Negro'],['boots','Caneleira do Dragão']]});
+const kickAtk=()=>(10+1.5*P.lvl)*(AU.cls2?1.3:1);
+{const _ca=clsApply;clsApply=function(r){_ca(r);const c=AU.cls,k=AU.cls2?1.6:1,w=EQ.weapon&&EQ.weapon.type;
+ if(c==='ninja'){r.spd+=.12*k;r.crit+=.1*k;r.atk*=1+.08*k}
+ else if(c==='taekwondo'){if(!w)r.atk+=kickAtk();r.atk*=1+.12*k;r.spd+=.05*k;r.mhp*=1+.08*k}}}
+function drawShur(b){const a=clock*22;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(a);ctx.fillStyle='#cfd8e6';ctx.strokeStyle='#2b3140';ctx.lineWidth=1;
+ ctx.beginPath();for(let i=0;i<8;i++){const r=i%2?2.2:7,an=i*Math.PI/4;ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r)}ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#2b3140';ctx.beginPath();ctx.arc(0,0,1.4,0,7);ctx.fill();ctx.restore()}
+{const _cc=castCls;castCls=function(){const c=AU.cls;if(c!=='ninja'&&c!=='taekwondo')return _cc();
+ if(P.atkCD>0)return;const[,n,,,mp,cd]=CLS[c];if(P.ccd>0){toast(`${n}: recarga ${Math.ceil(P.ccd)} s`);return}if(P.mp<mp){toast('Mana insuficiente');return}
+ P.mp-=mp;P.ccd=cd*(AU.cls2?.75:1);P.atkCD=.4;const s=stats(),k2=AU.cls2?1.5:1,[dx,dy]=DIRV[P.dir];
+ if(c==='ninja'){addFx('fx_smoke',P.x,P.y,.7,.5);P.inv=Math.max(P.inv,.7);const N=AU.cls2?20:16;
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2;shots.push({k:'arrow',shur:1,x:P.x,y:P.y-18,vx:Math.cos(a)*420,vy:Math.sin(a)*420,life:.55,dmg:s.atk*.8*k2})}
+  snd(1200,.1,'square',.04,500);toast('Chuva de Shuriken!','ce_ninja_03')}
+ else{const hit=new Set();addFx('vx_torn',P.x,P.y+6,1.2,.3);
+  for(let i=0;i<12;i++){const nx=P.x+dx*11,ny=P.y+dy*11;if(blocked(nx,ny,7,6))break;P.x=nx;P.y=ny;
+   for(const e of foes)if(!e.dead&&!hit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<34+e.d.r){hit.add(e);damage(e,s.atk*1.6*k2,dx*1.6,dy*1.6,false);nums.push({x:e.x,y:e.y-e.d.r*2-24,t:0,v:'CHUTE!',c:'#ffb347'})}}
+  for(let i=0;i<2;i++)spins.push({t:.12+i*.2,dmg:s.atk*.9*k2});for(let i=0;i<2;i++)setTimeout(()=>addFx('vx_torn',P.x,P.y+6,1.5,.35),120+i*200);
+  P.inv=Math.max(P.inv,.5);snd(220,.18,'sawtooth',.06,90);shake=Math.max(shake,4);toast('Chute Tornado!','ce_lutador_03')}
+ renderHUD()}}
+
+/* ---------- materiais, conjunto Astral, títulos ---------- */
+Object.assign(MATS,{astral:['Poeira estelar','g_star']});Object.assign(NODE,{astral:['g_star',.55]});Object.assign(SELL,{astral:40});
+SETS.astral=['Astral',20,4];SETLV.astral=90;SETBONUS.astral='+25% de ataque, magia, defesa e HP';
+{const _st=stats;stats=function(){if(SC)return SC;const r=_st();if(r.sets&&r.sets.astral){r.atk*=1.25;r.mag*=1.25;r.def*=1.25;r.mhp*=1.25}return r}}
+GSHOP.push({n:'Equipamento Astral',d:'Peça aleatória do conjunto Astral · rank S',ic:'q_astral_sword',c:40,rk:'S',go:()=>addGear(rollGear('gear:astral'))});
+TITLES.andarilho=['Andarilho do Vazio','+10% de ataque e +10% de dano em chefes',{atkP:10,bossP:10}];
+TITLES.devorador=['Devorador de Estrelas','+15% de ataque e +5% de drop',{atkP:15,dropP:5}];
+
+/* ---------- inimigos dos mundos ---------- */
+const TN={inv:'rgba(230,40,220,.42)',star:'rgba(50,80,230,.5)',void:'rgba(25,0,45,.62)',voidr:'rgba(170,0,50,.46)',meteor:'rgba(255,120,40,.42)',mirror:'rgba(240,240,255,.5)'};
+Object.assign(ET,{
+ aslime:{base:'slime',tint:TN.inv,hp:38,dmg:9,sp:40,xp:22,s:.7,r:13,ag:130,drops:[['goo',.5],['astral',.15],['coin',.8,3,7]]},
+ awolf:{base:'wolf',tint:TN.inv,hp:55,dmg:12,sp:90,xp:32,s:.8,r:14,ag:170,flip:1,drops:[['fang',.5],['astral',.18],['coin',.6,4,8]]},
+ agob:{base:'goblin',tint:TN.inv,hp:62,dmg:13,sp:62,xp:36,s:.84,r:13,ag:160,drops:[['cloth',.3],['astral',.2],['coin',1,5,10],['gear:@a',.006]]},
+ askel:{base:'skeleton',tint:TN.inv,hp:72,dmg:15,sp:52,xp:42,s:.84,r:13,ag:170,drops:[['bone',.5],['astral',.22],['coin',.7,5,10],['gear:@a',.006]]},
+ aplant:{base:'plant',tint:TN.inv,hp:85,dmg:13,sp:0,xp:46,s:.66,r:14,ag:220,flip:1,ai:'spit',drops:[['herb',.6],['astral',.25],['coin',.6,4,8]]},
+ reflexo:{base:'dk',tint:TN.mirror,hp:6000,dmg:48,sp:66,xp:3500,s:1.3,r:20,ag:260,boss:1,ai:'dash',name:'Reflexo Sombrio',drops:[['astral',1,4,6],['gear:@a',.6],['crystal',1,2,3],['coin',1,250,350]]},
+ reiav:{base:'ogre',tint:TN.inv,hp:11000,dmg:58,sp:46,xp:6000,s:1.9,r:28,ag:280,boss:1,ai:'slam',name:'Rei Avesso',drops:[['astral',1,6,9],['gear:@a',1],['gear:@b',.5],['crystal',1,3,4],['coin',1,500,700]]},
+ starbat:{base:'bat',tint:TN.star,hp:30,dmg:9,sp:72,xp:22,s:.66,r:12,fly:1,ag:170,drops:[['astral',.2],['essence',.1],['coin',.6,4,8]]},
+ starwolf:{base:'wolf',tint:TN.star,hp:66,dmg:15,sp:96,xp:40,s:.82,r:14,ag:180,flip:1,drops:[['fang',.5],['astral',.25],['coin',.6,6,12]]},
+ meteoro:{base:'rgolem',tint:TN.meteor,hp:185,dmg:19,sp:40,xp:76,s:.76,r:16,ag:180,drops:[['ore_ag',.4],['astral',.3],['coin',.7,8,14],['gear:@c',.008]]},
+ astro:{base:'fspirit',tint:TN.star,hp:96,dmg:15,sp:72,xp:60,s:.62,r:13,fly:1,ag:230,ai:'spit',spit:'ice',drops:[['astral',.3],['essence',.15],['coin',.6,6,12]]},
+ voidgiant:{base:'giant',tint:TN.void,hp:280,dmg:23,sp:38,xp:120,s:.78,r:20,ag:190,drops:[['astral',.4],['crystal',.2],['gear:@c',.01],['gear:eterno',.004],['coin',1,12,20]]},
+ astrologo:{base:'nec',tint:TN.star,hp:26000,dmg:120,sp:56,xp:13000,s:1.45,r:17,ag:280,boss:1,ai:'caster',name:'Astrólogo Caído',drops:[['astral',1,8,12],['gear:@c',1],['gear:eterno',.5],['crystal',1,4,5],['coin',1,900,1200]]},
+ colosso:{base:'cgolem',tint:TN.star,hp:38000,dmg:135,sp:40,xp:17000,s:1.35,r:30,ag:290,boss:1,ai:'slam',shardRing:1,name:'Colosso Estelar',drops:[['astral',1,10,14],['gear:eterno',1],['gear:@d',.6],['crystal',1,5,6],['coin',1,1400,1800]]},
+ vshade:{base:'bat',tint:TN.void,hp:32,dmg:9,sp:76,xp:24,s:.66,r:12,fly:1,ag:170,drops:[['astral',.3],['essence',.2],['coin',.6,6,10]]},
+ vknight:{base:'skeleton',tint:TN.voidr,hp:90,dmg:18,sp:56,xp:52,s:.86,r:13,ag:180,drops:[['bone',.4],['astral',.35],['coin',.8,10,16],['gear:astral',.004]]},
+ vrogue:{base:'rogue',tint:TN.void,hp:120,dmg:19,sp:76,xp:66,s:.66,r:13,ag:190,flip:1,drops:[['cloth',.3],['astral',.35],['coin',1,12,20],['gear:@e',.003]]},
+ vcaster:{base:'nec',tint:TN.voidr,hp:135,dmg:16,sp:46,xp:80,s:.85,r:14,ag:230,ai:'spit',spit:'ice',drops:[['astral',.45],['essence',.25],['coin',.8,12,18],['gear:astral',.005]]},
+ vgolem:{base:'rgolem',tint:TN.void,hp:200,dmg:21,sp:40,xp:90,s:.78,r:16,ag:180,drops:[['crystal',.25],['astral',.5],['coin',.8,14,22],['gear:astral',.006]]},
+ guardv:{base:'golem',tint:TN.void,hp:70000,dmg:200,sp:44,xp:40000,s:1.45,r:28,ag:300,boss:1,ai:'slam',fireRing:1,name:'Guardião do Vazio',drops:[['astral',1,12,16],['gear:astral',1],['gear:@e',.5],['crystal',1,6,8],['coin',1,2500,3000]]},
+ devorador:{base:'dragon',tint:TN.void,maxY:9.6,hp:160000,dmg:240,sp:62,xp:120000,s:1.05,r:46,ag:340,boss:1,ai:'dragon',flip:1,name:'Devorador de Estrelas',drops:[['gear:astral',1],['gear:astral',1],['gear:astral',1],['gear:@e',1],['astral',1,20,30],['crystal',1,10,12],['coin',1,5000,6000]]}});
+const FL21={reflexo:'reflexoDead',reiav:'reiavDead',astrologo:'astroDead',colosso:'colossoDead',guardv:'guardvDead',devorador:'devoradorDead'};
+Object.assign(FLAG,FL21);
+{const nm={aslime:'Slime Avesso',awolf:'Lobo Avesso',agob:'Goblin Avesso',askel:'Esqueleto Avesso',aplant:'Planta Avessa',vknight:'Cavaleiro do Vazio',vrogue:'Ladino do Vazio',vcaster:'Conjurador do Vazio',vgolem:'Golem do Vazio',meteoro:'Meteoro Vivo',voidgiant:'Gigante do Vazio'};
+ for(const k in nm)for(const s of(ET[k].drops||[]))if(s[0].startsWith('gear:@'))for(const u of POOL20[s[0][6]])(UDROP[u]=UDROP[u]||new Set).add('1'+nm[k]);
+ for(const k of['reflexo','reiav','astrologo','colosso','guardv','devorador'])for(const s of ET[k].drops)if(s[0].startsWith('gear:@'))for(const u of POOL20[s[0][6]])(UDROP[u]=UDROP[u]||new Set).add('0'+ET[k].name)}
+
+/* ---------- buracos negros ---------- */
+const BH=[{id:'avesso',n:'Mundo Avesso',lv:'Nv. 20–32',x:22.5,y:53.6,open:()=>!!Q.relic,when:'depois do Capítulo 2 (Relíquia Antiga)',c1:'rgba(210,40,230,.55)',c2:'#ff6cf0',back:[22.5,55.4]},
+ {id:'estelar',n:'Ermo Estelar',lv:'Nv. 45–62',x:18.5,y:39.6,open:()=>!!Q.alfaDead,when:'depois do Capítulo 4 (Lobo Alfa)',c1:'rgba(60,110,255,.55)',c2:'#8fd8ff',back:[18.5,41.4]},
+ {id:'vazio',n:'Coração do Vazio',lv:'Nv. 85–100',x:35.5,y:41.6,open:()=>!!Q.eclipseDead,when:'depois do Capítulo 6 (Ignar do Eclipse)',c1:'rgba(200,20,60,.55)',c2:'#ffcf6a',back:[35.5,43.4]}];
+const bhOf=id=>BH.find(b=>b.id===id);
+function drawBH(p){const b=p.bh,open=b.to==='over'||b.open();const cx=p.x,cy=p.y-22;
+ if(!open){ctx.save();ctx.globalAlpha=.3+.12*Math.sin(clock*2);ctx.strokeStyle='#2a0a3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-9,cy-6);ctx.lineTo(cx-2,cy+2);ctx.lineTo(cx-6,cy+8);ctx.lineTo(cx+5,cy+16);ctx.stroke();ctx.restore();return}
+ const R=p.r||30,t=clock;ctx.save();
+ let g=ctx.createRadialGradient(cx,cy,R*.15,cx,cy,R*1.9);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.3,'rgba(8,0,16,.95)');g.addColorStop(.5,b.c1);g.addColorStop(1,'rgba(60,0,100,0)');
+ ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,R*1.9,R*1.25,0,0,7);ctx.fill();
+ ctx.lineWidth=2;for(let i=0;i<5;i++){ctx.strokeStyle=i%2?b.c2:'rgba(255,255,255,.55)';ctx.globalAlpha=.55;ctx.beginPath();
+  for(let a=0;a<4.6;a+=.15){const rr=R*1.7*(1-a/5.2),an=a*1.7+t*2.4+i*1.2566,x=cx+Math.cos(an)*rr,y=cy+Math.sin(an)*rr*.62;a?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+ ctx.globalAlpha=1;for(let i=0;i<16;i++){const ph=(t*.5+i/16)%1,an=i*2.4+t*1.5,rr=R*1.9*(1-ph);ctx.fillStyle=i%3?b.c2:'#fff';ctx.globalAlpha=ph*.9;ctx.fillRect(cx+Math.cos(an)*rr-1,cy+Math.sin(an)*rr*.62-1,2.4,2.4)}
+ ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(cx,cy,R*.46,R*.32,0,0,7);ctx.fill();
+ ctx.strokeStyle=b.c2;ctx.lineWidth=2.5;ctx.shadowColor=b.c2;ctx.shadowBlur=12;ctx.beginPath();ctx.ellipse(cx,cy,R*.56+Math.sin(t*4)*1.2,R*.39,0,0,7);ctx.stroke();ctx.restore()}
+{const _dp=drawProp;drawProp=function(p){if(p.bh)return drawBH(p);return _dp(p)}}
+const bhProp=(b,x,y,extra={})=>{const p=Object.assign({n:'d_circ_p',x:x*T,y:y*T,s:1,bh:b,r:30},extra);Object.defineProperty(p,'p19',{get:()=>(b.to==='over'||b.open())?'bh':0,enumerable:false});props.push(p);return p};
+function bhAct(p){const b=p.bh;if(b.to==='over'){listMenu('Fenda de volta',null,null,()=>[{n:'Voltar para Brisaverde',d:'A fenda leva de volta ao ponto onde você entrou.',ic:'d_circ_p',lbl:'Voltar',go:()=>setTimeout(()=>{closeMenu();const o=bhOf(b.from);goMap('over',o.back[0]*T,o.back[1]*T,'down')},0)}],'shop');return}
+ listMenu(b.n,null,null,()=>[{n:`Entrar no ${b.n}`,d:`Um buraco negro rasgou o céu de Brisaverde. Recomendado: ${b.lv}. Uma fenda de volta espera logo na chegada.`,ic:'d_circ_p',lbl:'Entrar',
+  go:()=>setTimeout(()=>{closeMenu();SFX.boom();shake=10;goMap(b.id,null,null,'up',()=>arrive21(b.id))},0)}],'shop')}
+{const _pa=P19X.p19Act;P19X.p19Act=function(p){if(p.p19==='bh')return bhAct(p);if(p.p19==='altar21')return altar21(p);return _pa(p)}}
+function arrive21(id){const S=AU.w21||(AU.w21={});if(S[id])return;S[id]=1;
+ const L={avesso:[['kai','Tudo aqui é... ao contrário. A grama é roxa, a água é vermelha.'],['kai','É Brisaverde, mas virada do avesso. Alguém ou algo governa este reflexo.'],['nima','(Voz da Oráculo, ecoando) O Rei Avesso guarda o coração deste mundo. Derrote seu Reflexo primeiro.']],
+  estelar:[['kai','Não tem céu... só estrelas, por todos os lados.'],['kai','Pedaços de meteoro andam sozinhos. Que lugar é esse?'],['nima','(Voz da Oráculo) O Astrólogo Caído lê o fim do mundo nas estrelas. E o Colosso o protege.']],
+  vazio:[['kai','Silêncio total. Até meus passos somem no escuro.'],['kai','É daqui que os buracos negros vêm. Algo enorme respira no fundo.'],['nima','(Voz da Oráculo) O Devorador de Estrelas. Derrote o Guardião do Vazio e ele vai acordar.']]}[id];
+ if(L)say(L)}
+function altar21(p){const w=p.w;const pool={avesso:'gear:@a',estelar:'gear:@c',vazio:'gear:@e'}[w],cost={avesso:8,estelar:12,vazio:16}[w];
+ listMenu('Altar Estelar',null,null,()=>[{n:'Troca estelar',d:`Ofereça ${cost} Poeiras estelares e receba um item único raro deste mundo.`,ic:'g_star',c:{astral:cost},lbl:'Trocar',ok:()=>BAG.length<bagCap(),
+  go:()=>{const it=rollGear(pool);addGear(it);addFx('v_pillar',p.x,p.y,1,.6);SFX.lvl()}},
+  ...(w==='vazio'?[{n:'Forja Astral',d:'30 Poeiras estelares, 5 cristais e 3000 moedas: uma peça do conjunto Astral (Nv. 90).',ic:'q_astral_armor',c:{astral:30,crystal:5,coins:3000},lbl:'Forjar',ok:()=>BAG.length<bagCap(),go:()=>{addGear(rollGear('gear:astral'));SFX.boom()}}]:[])],'shop')}
+
+/* ---------- mundos ---------- */
+function bhExit(m,id,x,y){const cur=map;useMap(m);bhProp({to:'over',from:id,c1:bhOf(id).c1,c2:bhOf(id).c2},x,y);if(cur)useMap(cur)}
+function buildAvesso(){const m=mkMap('avesso',56,56,{kind:'out',name:'Mundo Avesso',tex:OUTTEX,water:[4],mult:3.2,
+  ov:{0:'rgba(120,30,150,.48)',1:'rgba(120,30,150,.48)',2:'rgba(20,70,110,.38)',3:'rgba(30,80,120,.38)',4:'rgba(190,20,50,.55)',5:'rgba(20,70,110,.38)',6:'rgba(60,40,90,.32)',7:'rgba(190,20,50,.55)'}});useMap(m);
+ for(let i=0;i<MW*MH;i++)G[i]=rnd()<.08?1:0;
+ path([[28,54],[28,30]],1.4);path([[28,30],[10,24]],1.3);path([[28,30],[46,24]],1.3);path([[28,30],[28,9]],1.3);
+ paint(28,49,5,4,null);paint(10,24,5,4,null);paint(46,24,5,4,null);paint(28,8,8,5,null);paint(28,30,4,3,null);
+ for(const[x,y,rx,ry]of[[16,40,4,3],[41,42,5,3],[44,11,3,3],[9,10,3,3]])paint(x,y,rx,ry,4);
+ const TR=['e_tree','e_tree_o','n_tree_m'],tp={tint:'rgba(170,40,220,.5)'};
+ trees19(()=>.2,TR,{p:tp});deco19(['n_mush2','e7_mush','n_rock_m','n_stump','w7_log2'],30,g=>g<2,.62);
+ put('d_circ_p',33,49.6,2,null,{flat:1,p19:'altar21',w:'avesso'});prop('x_brazier',31,49.9,.8,true,{light:1,tint:'rgba(200,40,220,.4)'});
+ put('n_chest_pur',7.5,20.9,1.1,[7,20,1,1],{p19:'chest',cid:'w21_a1'});put('n_chest_rd',48.5,20.9,1.1,[48,20,1,1],{p19:'chest',cid:'w21_a2'});put('n_chest_gold',35.5,4.9,1.2,[35,4,1,1],{p19:'chest',cid:'w21_a3'});
+ put('w7_sign',24.5,49.8,.7,null,{p19:'sign',txt:'Mundo Avesso. Tudo aqui é reflexo. O Reflexo Sombrio vigia o leste; o Rei Avesso reina ao norte.'});
+ nodes19([['astral',14,30],['astral',40,30],['astral',22,14],['herb',34,40],['astral',8,46],['mush_b',46,46],['astral',30,18]]);
+ m.zones.push({t:['aslime','awolf'],x0:18,y0:36,x1:38,y1:46,n:6},{t:['agob','awolf'],x0:3,y0:18,x1:18,y1:34,n:5},{t:['askel','aplant'],x0:38,y0:18,x1:52,y1:34,n:5},{t:['askel','agob','aplant'],x0:18,y0:14,x1:38,y1:26,n:6});
+ m.uniques.push({type:'reflexo',x:46,y:22,flag:'reflexoDead'},{type:'reiav',x:28,y:7.5,flag:'reiavDead',req:'reflexoDead'});
+ m.entry=[28*T,50.5*T];bhExit(m,'avesso',28,53.4)}
+function buildEstelar(){const m=mkMap('estelar',60,60,{kind:'out',name:'Ermo Estelar',tex:OUTTEX,water:[4],mult:8.5,
+  ov:{0:'rgba(12,16,52,.76)',1:'rgba(16,14,60,.74)',2:'rgba(34,22,80,.62)',3:'rgba(30,24,80,.66)',4:'rgba(110,70,255,.6)',5:'rgba(34,22,80,.6)',6:'rgba(30,30,70,.55)',7:'rgba(110,70,255,.6)'}});useMap(m);
+ for(let i=0;i<MW*MH;i++)G[i]=rnd()<.08?1:0;
+ path([[30,58],[30,32]],1.4);path([[30,32],[10,26]],1.3);path([[30,32],[50,26]],1.3);path([[30,32],[30,9]],1.3);
+ paint(30,53,5,4,null);paint(10,26,5,4,null);paint(50,26,5,4,null);paint(30,8,9,5,null);paint(30,32,4,3,null);
+ for(const[x,y,rx,ry]of[[18,44,4,3],[44,44,5,3],[47,12,3,3],[12,12,3,3]])paint(x,y,rx,ry,4);
+ const TR=['n_pine_s','n_tree_s'],tp={tint:'rgba(40,60,200,.55)'};
+ trees19(()=>.13,TR,{p:tp});deco19(['d_ice','n_rock_l','n_rock_m','d_stalag2'],46,g=>g!==4,.7);
+ put('d_circ_b',35,53.6,2,null,{flat:1,p19:'altar21',w:'estelar'});prop('x_brazier',33,53.9,.8,true,{light:1,tint:'rgba(60,110,255,.4)'});
+ put('n_chest_pur',6.5,22.9,1.1,[6,22,1,1],{p19:'chest',cid:'w21_e1'});put('n_chest_rd',53.5,22.9,1.1,[53,22,1,1],{p19:'chest',cid:'w21_e2'});put('n_chest_gold',38.5,4.9,1.2,[38,4,1,1],{p19:'chest',cid:'w21_e3'});
+ put('w7_sign',26.5,53.8,.7,null,{p19:'sign',txt:'Ermo Estelar. O Astrólogo Caído lê as estrelas a oeste. O Colosso Estelar guarda o norte.'});
+ nodes19([['astral',16,34],['astral',44,34],['crystal',22,16],['astral',38,16],['ore_ag',8,48],['astral',52,48],['astral',30,20],['crystal',12,18]]);
+ m.zones.push({t:['starbat','starwolf'],x0:18,y0:40,x1:42,y1:50,n:6},{t:['starwolf','astro'],x0:3,y0:20,x1:18,y1:36,n:5},{t:['meteoro','voidgiant'],x0:42,y0:20,x1:56,y1:36,n:5},{t:['astro','meteoro','voidgiant'],x0:18,y0:14,x1:42,y1:28,n:6});
+ m.uniques.push({type:'astrologo',x:10,y:25,flag:'astroDead'},{type:'colosso',x:30,y:7.5,flag:'colossoDead',req:'astroDead'});
+ m.entry=[30*T,54.5*T];bhExit(m,'estelar',30,57.4)}
+function buildVazio(){const m=mkMap('vazio',44,46,{kind:'dun',name:'Coração do Vazio',tex:['f_dungeon','w_dungeon','f_stone','f_tile','f_rock','f_carpet_r'],wallId:1,dark:1,mult:16,
+  ov:{0:'rgba(30,0,50,.5)',2:'rgba(30,0,50,.45)',3:'rgba(40,0,60,.45)',4:'rgba(60,0,40,.45)',5:'rgba(60,0,90,.4)'}});useMap(m);
+ G.fill(1);const carve=(x0,y0,x1,y1,f=0)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)G[ix(x,y)]=f};
+ carve(15,34,28,43,0);carve(21,26,23,34,0);carve(12,16,32,26,2);carve(3,14,11,28,4);carve(33,14,41,28,4);carve(11,20,12,21,0);carve(32,20,33,21,0);
+ carve(21,11,23,16,0);carve(9,2,35,11,2);carve(21,3,23,10,5);
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(G[ix(x,y)]===1)SOL[ix(x,y)]=1;
+ const torch=(x,y)=>put('n_walltorch',x,y,.7,null,{light:1,tint:'rgba(160,0,200,.35)'});
+ for(const[x,y]of[[16,34],[27,34],[13,16],[31,16],[4,14],[10,14],[34,14],[40,14],[10,2],[34,2],[18,2],[26,2]])torch(x+.5,y-.05);
+ for(const[x,y]of[[17,39],[26,39],[14,24],[29,24],[11,8],[33,8]])put('d_brz',x+.5,y+.9,.75,[x,y,1,1],{light:1,tint:'rgba(120,0,200,.4)'});
+ for(const[x,y]of[[15,18],[28,18],[15,23],[28,23]])put('d_pillar_b',x+.5,y+.95,.9,[x,y,1,1],{tint:'rgba(40,0,70,.4)'});
+ put('d_circ_r',37.5,21.6,2.2,null,{flat:1});put('d_circ_p',26.5,37.6,2,null,{flat:1,p19:'altar21',w:'vazio'});
+ put('n_chest_gold',4.5,15.9,1.2,[4,15,1,1],{p19:'chest',cid:'w21_v1'});put('n_chest_pur',7.5,27.9,1.1,[7,27,1,1],{p19:'chest',cid:'w21_v2'});put('n_chest_gold',33.5,3.9,1.3,[33,3,1,1],{p19:'chest',cid:'w21_v3'});
+ nodes19([['astral',5,20],['astral',9,25],['crystal',39,26],['astral',30,25],['astral',13,25]]);
+ m.zones.push({t:['vshade','vknight'],x0:16,y0:35,x1:27,y1:41,n:4},{t:['vknight','vrogue','vcaster'],x0:13,y0:17,x1:31,y1:25,n:6},{t:['vgolem','vcaster','vshade'],x0:4,y0:15,x1:10,y1:27,n:5},{t:['vrogue','vgolem'],x0:10,y0:3,x1:34,y1:10,n:4});
+ m.uniques.push({type:'guardv',x:37.5,y:21,flag:'guardvDead'},{type:'devorador',x:22,y:6,flag:'devoradorDead',req:'guardvDead'});
+ m.entry=[22*T,41.5*T];bhExit(m,'vazio',22,43.4)}
+{const _su=spawnUniques;spawnUniques=function(){const u0=map.uniques;if(!u0||!u0.some(u=>u.req))return _su();map.uniques=u0.filter(u=>!u.req||Q[u.req]);try{_su()}finally{map.uniques=u0}}}
+Object.assign(CH19,{w21_a1:()=>{const g=rollGear('gear:@a');addGear(g,true);INV.astral=(INV.astral||0)+4;return `${gname(g)} e 4 poeiras estelares`},
+ w21_a2:()=>{INV.crystal+=3;P.coins+=400;INV.astral=(INV.astral||0)+3;return '3 cristais, 400 moedas e 3 poeiras estelares'},
+ w21_a3:()=>{const g=rollGear('gear:knight');addGear(g,true);INV.crystal+=2;P.coins+=600;return `${gname(g)}, 2 cristais e 600 moedas`},
+ w21_e1:()=>{const g=rollGear('gear:@c');addGear(g,true);INV.astral=(INV.astral||0)+6;return `${gname(g)} e 6 poeiras estelares`},
+ w21_e2:()=>{const g=rollGear('gear:abismo');addGear(g,true);INV.crystal+=4;return `${gname(g)} e 4 cristais`},
+ w21_e3:()=>{const g=rollGear('gear:eterno');addGear(g,true);P.coins+=1500;return `${gname(g)} e 1500 moedas`},
+ w21_v1:()=>{const g=rollGear('gear:astral');addGear(g,true);INV.astral=(INV.astral||0)+10;return `${gname(g)} e 10 poeiras estelares`},
+ w21_v2:()=>{const g=rollGear('gear:@e');addGear(g,true);INV.crystal+=6;return `${gname(g)} e 6 cristais`},
+ w21_v3:()=>{const g=rollGear('gear:astral');addGear(g,true);P.coins+=5000;return `${gname(g)} e 5000 moedas`}});
+{const _ba=buildAll;buildAll=function(){_ba();const cur=map;buildAvesso();buildEstelar();buildVazio();
+ useMap(MAPS.over);for(const b of BH)bhProp(b,b.x,b.y);
+ MAPS.over.npcs.push({id:'nima',sp:'npc2_oraculo',x:24.6*T,y:54.4*T,hx:24.6*T,hy:54.4*T,t:2,vx:0,vy:0,hide:()=>!Q.relic});
+ if(cur)useMap(cur);else useMap(MAPS.over)}}
+WHO.nima={n:'Nima, a Oráculo',por:'npc2_oraculo'};
+
+/* ---------- falas, abertura dos buracos e chefes ---------- */
+{const _tk=talk;talk=function(n){if(n.id!=='nima')return _tk(n);SFX.talk();
+ const st=BH.map(b=>`${b.n}: ${b.open()?(Q[{avesso:'reiavDead',estelar:'colossoDead',vazio:'devoradorDead'}[b.id]]?'concluído ✔':'aberto ('+b.lv+')'):'fechado, abre '+b.when}`);
+ say([['nima','Eu vi nas estrelas: cada vez que você vence uma grande batalha, o céu de Brisaverde se rasga.'],['nima','Os buracos negros levam a mundos que não deveriam existir. Entre, se tiver coragem. Sempre há uma fenda de volta.'],...st.map(s=>['nima',s])])}}
+{const _rh=renderHUD;renderHUD=function(){_rh();if(mode!=='play'||!MAPS.over)return;for(const b of BH)if(b.open()&&!Q['bhSeen_'+b.id]){Q['bhSeen_'+b.id]=1;
+  setTimeout(()=>{toast(`Um buraco negro se abriu em Brisaverde: ${b.n}!`,'d_circ_p');SFX.boom();shake=10},400);break}}}
+{const _ok=onKill;onKill=function(type){_ok(type);const fl=FL21[type];if(!fl)return;Q[fl]=1;
+ const later=(f,ms=900)=>setTimeout(()=>{if(mode==='play')f();else setTimeout(()=>later(f,0),700)},ms);
+ if(type==='reflexo'||type==='astrologo'||type==='guardv')later(()=>{spawnUniques();toast({reflexo:'O Rei Avesso despertou ao norte!',astrologo:'O Colosso Estelar se ergueu ao norte!',guardv:'O Devorador de Estrelas acordou no salão do trono!'}[type],'mk_skull');shake=10;SFX.boom()});
+ if(type==='reiav')later(()=>say([['kai','O Rei Avesso se desfez em luz roxa... O mundo ao contrário está se acalmando.'],['nima','(Voz da Oráculo) Muito bem. Mas outros buracos vão se abrir. O Vazio está com fome.']],()=>{toast('Mundo Avesso concluído!','up5');checkAch()}));
+ if(type==='colosso')later(()=>say([['kai','O Colosso caiu e as estrelas voltaram a brilhar no lugar.'],['nima','(Voz da Oráculo) Falta só o coração. Quando o eclipse cair, o último buraco vai se abrir.']],()=>{toast('Ermo Estelar concluído!','up5');checkAch()}));
+ if(type==='devorador')later(()=>say([['kai','O Devorador de Estrelas... se apagou.'],['kai','Os buracos negros estão se fechando. Brisaverde está segura. De verdade, agora.'],['nima','(Voz da Oráculo) Você andou pelo Vazio e voltou. Poucos na história podem dizer isso.']],()=>{toast('Coração do Vazio concluído! Você é uma lenda.','up5');checkAch()}))}}
+{const _r=render;render=function(){_r();if(!map||!['avesso','estelar','vazio'].includes(map.id))return;const W=cv.width,H=cv.height;ctx.save();ctx.setTransform(1,0,0,1,0,0);
+ if(map.id==='estelar'){if(!STAR21.length)for(let i=0;i<140;i++)STAR21.push({x:Math.random(),y:Math.random(),s:.5+Math.random()*1.4,p:Math.random()*9});const u=Math.max(1,W/900);
+  for(const s of STAR21){ctx.globalAlpha=.35+.45*Math.sin(clock*2+s.p);ctx.fillStyle=s.p>7?'#ffe9a8':'#fff';ctx.fillRect(s.x*W,s.y*H,1.6*s.s*u,1.6*s.s*u)}ctx.globalAlpha=1}
+ const c={avesso:'rgba(200,40,220,',estelar:'rgba(20,20,90,',vazio:'rgba(90,0,30,'}[map.id],a=map.id==='vazio'?.45+.1*Math.sin(clock*1.5):.35;
+ const g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.22,W/2,H/2,Math.max(W,H)*.66);g.addColorStop(0,c+'0)');g.addColorStop(1,c+a+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}}
+const STAR21=[];
+
+/* ---------- conquistas ---------- */
+ACH.push(['bh1','Do outro lado','Entre em um buraco negro.',()=>Object.keys(AU.w21||{}).length>=1,{crystal:2}],
+ ['w21a','Rei deposto','Derrote o Rei Avesso.',()=>Q.reiavDead,{crystal:3,coins:1000}],['w21e','Astronomia aplicada','Derrote o Colosso Estelar.',()=>Q.colossoDead,{crystal:5,coins:3000}],
+ ['w21v','Andarilho do Vazio','Derrote o Devorador de Estrelas.',()=>Q.devoradorDead,{title:'andarilho',crystal:10,coins:8000}],
+ ['w21all','Devorador de estrelas','Conclua os três mundos e chegue ao nível 100.',()=>Q.reiavDead&&Q.colossoDead&&Q.devoradorDead&&P.lvl>=100,{title:'devorador',crystal:15}],
+ ['cls21','Caminho do punho','Torne-se Ninja ou Lutador de Taekwondo.',()=>AU.cls==='ninja'||AU.cls==='taekwondo',{crystal:1}]);
+window.KAI.P21={BH,bhAct,altar21,arrive21,castCls:()=>castCls(),stats:()=>stats(),bhOf};
 
 }
