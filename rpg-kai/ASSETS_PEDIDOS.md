@@ -9,6 +9,19 @@ Prioridades:
 
 ---
 
+## Situação (atualizado no Pack 22)
+
+**✅ Já no jogo:**
+- Ninja e Mestre das Sombras: retratos, 24 ícones de equipamento, shuriken (`fx_shuriken`) e fumaça (`fx_nsmoke`).
+- Lutador de Taekwondo e Faixa-Preta: retratos, 24 ícones de equipamento, arco do chute (`fx_kick`) e tornado (`fx_whirl`).
+- Monstros do Mundo Avesso e do Ermo Estelar (10): andar, ataque e morte.
+- Os 6 chefes dos mundos: andar, ataque, especial e morte. O Devorador ficou com 3 quadros no especial.
+- Inimigos e chefes vão num segundo atlas (`atlas2.webp`/`atlas2.json`), porque o principal já está perto do limite de 8192 px de altura dos celulares.
+
+**⏳ Ainda provisório (recolorido por código):** monstros do Coração do Vazio (seção 5), ícones do conjunto Astral, cenário dos três mundos, buraco negro em sprite (hoje desenhado por código) e retrato do Oráculo Nima.
+
+---
+
 ## 0. Regras de formato (valem para tudo)
 
 | Item | Padrão |
@@ -45,8 +58,8 @@ Todas olhando para a **direita**; eu espelho para a esquerda.
 | Patrulheiro | Caçador | Chuva de Flechas | ✅ arte pronta |
 | Clérigo | Monge | Luz Sagrada | ✅ arte pronta |
 | Ladino | Assassino | Passo Sombrio | ✅ arte pronta |
-| **Ninja** (nova) | **Mestre das Sombras** | Chuva de Shuriken | ⚠️ provisório |
-| **Lutador de Taekwondo** (nova) | **Faixa-Preta** | Chute Tornado | ⚠️ provisório |
+| **Ninja** (nova) | **Mestre das Sombras** | Chuva de Shuriken | ✅ arte pronta (Pack 22) |
+| **Lutador de Taekwondo** (nova) | **Faixa-Preta** | Chute Tornado | ✅ arte pronta (Pack 22) |
 
 Heróis jogáveis (só visual e bônus inicial): Kai, Leo, Sora, Ryo, Lyra, Sylvi, Brom e Yuki.
 
