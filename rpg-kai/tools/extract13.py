@@ -22,28 +22,29 @@ def clean(c,tol=26):
     # alfa suave para brilhos claros (efeitos): quanto mais perto do fundo, mais transparente
     al=np.clip((d-tol*.6)/40,0,1);blue=(c[...,2]>c[...,0]+12);a[...,3]=(m*np.where(blue,np.maximum(al,(sat>70)),1)*255).astype(np.uint8)
     return a
-OUT={};META={}
-for path,names in SHEETS:
-    A=np.asarray(Image.open(path).convert('RGB')).astype(int)
-    for r,nm in enumerate(names):
-        cells=[clean(A[r*256+10:r*256+246,c*256+10:c*256+246]) for c in range(8)]
-        # âncora: pés e centro do corpo no 1º quadro (pose neutra)
-        m=cells[0][...,3]>128;ys,xs=np.where(m);fy=ys.max();body=m[fy-40:fy+1];bx=np.where(body.any(0))[0];ax=int((bx.min()+bx.max())/2)
-        top=ys.min();META[nm]=dict(h=int(fy-top),fy=int(fy),ax=ax)
-        OUT[nm]=(cells,ax,fy)
-H=np.median([v['h'] for v in META.values()]);print(META,H)
-K=86/H   # altura do corpo = 86 px no atlas (desenhado a 0.5)
-FR={}
-for nm,(cells,ax,fy) in OUT.items():
-    fl=[]
-    for a in cells:
-        pad=np.zeros((236+40,236+320,4),np.uint8);pad[0:236,160:396]=a
-        cx=ax+160;crop=pad[0:fy+14,cx-150:cx+150]
-        im=Image.fromarray(crop);im=im.resize((round(im.width*K),round(im.height*K)),Image.LANCZOS);fl.append((im.size,im.tobytes()))
-    FR[nm]=fl
-pickle.dump(FR,open(sys.argv[1],'wb'))
-pv=Image.new('RGBA',(8*150,6*130),(60,90,60,255))
-for r,nm in enumerate(FR):
-    for c,((w,h),b) in enumerate(FR[nm]):
-        im=Image.frombytes('RGBA',(w,h),b);pv.alpha_composite(im,(c*150+(150-w)//2,r*130+125-h))
-pv.save(sys.argv[2]);print(K,FR['kai_idle'][0][0])
+if __name__=='__main__':
+    OUT={};META={}
+    for path,names in SHEETS:
+        A=np.asarray(Image.open(path).convert('RGB')).astype(int)
+        for r,nm in enumerate(names):
+            cells=[clean(A[r*256+10:r*256+246,c*256+10:c*256+246]) for c in range(8)]
+            # âncora: pés e centro do corpo no 1º quadro (pose neutra)
+            m=cells[0][...,3]>128;ys,xs=np.where(m);fy=ys.max();body=m[fy-40:fy+1];bx=np.where(body.any(0))[0];ax=int((bx.min()+bx.max())/2)
+            top=ys.min();META[nm]=dict(h=int(fy-top),fy=int(fy),ax=ax)
+            OUT[nm]=(cells,ax,fy)
+    H=np.median([v['h'] for v in META.values()]);print(META,H)
+    K=86/H   # altura do corpo = 86 px no atlas (desenhado a 0.5)
+    FR={}
+    for nm,(cells,ax,fy) in OUT.items():
+        fl=[]
+        for a in cells:
+            pad=np.zeros((236+40,236+320,4),np.uint8);pad[0:236,160:396]=a
+            cx=ax+160;crop=pad[0:fy+14,cx-150:cx+150]
+            im=Image.fromarray(crop);im=im.resize((round(im.width*K),round(im.height*K)),Image.LANCZOS);fl.append((im.size,im.tobytes()))
+        FR[nm]=fl
+    pickle.dump(FR,open(sys.argv[1],'wb'))
+    pv=Image.new('RGBA',(8*150,6*130),(60,90,60,255))
+    for r,nm in enumerate(FR):
+        for c,((w,h),b) in enumerate(FR[nm]):
+            im=Image.frombytes('RGBA',(w,h),b);pv.alpha_composite(im,(c*150+(150-w)//2,r*130+125-h))
+    pv.save(sys.argv[2]);print(K,FR['kai_idle'][0][0])
