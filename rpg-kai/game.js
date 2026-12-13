@@ -36,7 +36,7 @@ function gs(it){const t=SETS[it.set][1],m=1+.12*(it.plus||0),b=4+5*t;const s={at
   case'boots':s.def=t;s.spd=.02*t;break;case'cloak':s.def=1.5*t;s.crit=.005*t;break;case'ring':s.mp=8*t;s.crit=.01*t;break;case'amulet':s.hp=15*t;s.mag=2*t;break}
  for(const k in s)s[k]*=m;return s}
 function gdesc(it){const s=gs(it),o=[];if(s.atk)o.push('ATQ +'+Math.round(s.atk));if(s.mag)o.push('MAG +'+Math.round(s.mag));if(s.def)o.push('DEF +'+Math.round(s.def));if(s.hp)o.push('HP +'+Math.round(s.hp));if(s.mp)o.push('MP +'+Math.round(s.mp));if(s.crit)o.push('CRT +'+Math.round(s.crit*100)+'%');if(s.spd)o.push('VEL +'+Math.round(s.spd*100)+'%');
- const extra={axe:'golpe lento e forte',spear:'alcance longo',bow:'dispara flechas',staff:'+35% de magia'}[it.type];return o.join(' · ')+(extra?' · '+extra:'')}
+ const extra={axe:'golpe lento e forte',spear:'alcance longo',bow:'dispara flechas',staff:'+35% de magia'}[it.type];return o.join(' · ')+(extra?' · '+extra:'')+' · requer Nv. '+SETLV[it.set]}
 const MATS={herb:['Erva','g_herb0'],mush_r:['Cogumelo vermelho','g_mush0'],mush_b:['Cogumelo azul','g_mush2'],water:['Água','g_fluid1'],ore_cu:['Minério de cobre','g_ore1'],ore_fe:['Minério de ferro','g_ore0'],
  ore_ag:['Minério de prata','g_ore2'],sulfur:['Enxofre','g_ore3'],crystal:['Cristal de aprimoramento','g_cry1'],leather:['Couro','m_leather'],cloth:['Tecido','m_cloth'],goo:['Gosma verde','d_goo'],
  fang:['Presa','d_fang'],bone:['Osso','d_bone'],gem:['Gema vermelha','d_redgem'],essence:['Essência sombria','m_essence'],relicshard:['Fragmento de relíquia','m_relicshard'],dscale:['Escama de dragão','g_scale0'],
@@ -224,6 +224,7 @@ function stats(){if(SC)return SC;const a={atk:0,def:0,hp:0,mp:0,mag:0,crit:0,spd
  if(B.ranger)r.spd+=.1;if(B.knight){r.def*=1.15;r.mhp*=1.1}if(B.mage){r.regen*=1.5;r.mag*=1.1}if(B.shadow)r.crit+=.1;if(B.legend){r.atk*=1.15;r.def*=1.15;r.mhp*=1.15}
  if(P.buff>0)r.atk*=1.3;
  {const X=auFx();r.mhp*=1+X.mhpP/100;r.mmp*=1+X.mmpP/100;r.atk*=1+X.atkP/100;r.mag*=1+X.magP/100;r.def+=X.def;r.crit+=X.crit/100;r.spd*=1+X.spdP/100;r.regen*=1+X.regenP/100}
+ clsApply(r);
  r.dr=Math.min(.75,r.def/(r.def+60)+(SK.guard||0)*.08);
  for(const k of['mhp','mmp','atk','mag','def'])r[k]=Math.round(r[k]);r.spd=Math.min(1.6,r.spd);r.crit=Math.min(.6,r.crit);
  return SC=r}
@@ -276,7 +277,7 @@ function onKey(c){audioInit();if(mode==='title'||mode==='fade')return;
  if(mode==='fish'){if(['Space','KeyE','Enter','KeyJ'].includes(c))fishPress();else if(c==='Escape'){FS=null;$('#fishui').classList.add('hide');mode='play'}return}
  if(mode==='menu'){if(c==='Escape'||(c==='KeyM'&&menuKind==='map')||(c==='KeyI'&&menuKind==='bag')||(c==='KeyC'&&menuKind==='char'))closeMenu();return}
  if(mode!=='play')return;
- if(c==='Space'||c==='KeyJ')attack();else if(c==='KeyK')castFire();else if(c==='KeyL')castIce();else if(c==='KeyU')castArcane();else if(c==='KeyO')castBolt();else if(c==='KeyM')openMap();else if(c==='KeyQ')openChar('quests');else if(c==='KeyH')castHeal();
+ if(c==='Space'||c==='KeyJ')attack();else if(c==='KeyK')castFire();else if(c==='KeyL')castIce();else if(c==='KeyU')castArcane();else if(c==='KeyO')castBolt();else if(c==='KeyM')openMap();else if(c==='KeyQ')openChar('quests');else if(c==='KeyH')castHeal();else if(c==='KeyR')castCls();
  else if(c==='KeyE'||c==='Enter')interact();else if(c==='KeyI')openBag();else if(c==='KeyC')openChar();else if(c==='Escape'||c==='KeyP')openPause();
  else if(/^Digit[1-4]$/.test(c))useItem(HOT[+c[5]-1])}
 const isTouch=matchMedia('(pointer:coarse)').matches;
@@ -299,7 +300,7 @@ const SFX={slash:()=>snd(520,.08,'sawtooth',.04,180),hit:()=>snd(160,.1,'square'
  pick:()=>snd(880,.06,'square',.03),fail:()=>snd(200,.3,'square',.05,80),door:()=>snd(180,.12,'triangle',.06,120),bow:()=>snd(900,.06,'triangle',.04,300)};
 
 /* ================= dialogue ================= */
-const WHO={fisher:{n:'Pescador Davi',por:'npc_fisher'},cook:{n:'Cozinheira Rosa',por:'npc_cook'},captain:{n:'Capitã Brisa',por:'npc_captain'},ren:{n:'Ren',por:'ren_por'},vend:{n:'Feirante Tom',por:'npc_merchant'},lia:{n:'Lia',por:'lia_por'},kai:{n:'Kai',por:'face'},elder:{n:'Ancião Bento',por:'npc_oldman'},smith:{n:'Ferreiro Brando',por:'por_blacksmith'},shop:{n:'Mercadora Lina',por:'por_merchant'},
+const WHO={aldo:{n:'Mestre Aldo',por:'npc_king'},fisher:{n:'Pescador Davi',por:'npc_fisher'},cook:{n:'Cozinheira Rosa',por:'npc_cook'},captain:{n:'Capitã Brisa',por:'npc_captain'},ren:{n:'Ren',por:'ren_por'},vend:{n:'Feirante Tom',por:'npc_merchant'},lia:{n:'Lia',por:'lia_por'},kai:{n:'Kai',por:'face'},elder:{n:'Ancião Bento',por:'npc_oldman'},smith:{n:'Ferreiro Brando',por:'por_blacksmith'},shop:{n:'Mercadora Lina',por:'por_merchant'},
  heal:{n:'Curandeira Íris',por:'por_healer'},guard:{n:'Guarda Otto',por:'por_guard'},inn:{n:'Estalajadeiro Gus',por:'por_innkeeper'},mage:{n:'Sábio Teo',por:'por_mage'},girl:{n:'Nina',por:'npc_girl'}};
 let dlg=null;
 function porHTML(k){const w=WHO[k]||{por:k};if(w.por==='face')return '<img src="hero_face.webp" alt="" style="width:128%;margin-top:6%">';return icon(w.por,w.por.startsWith('npc_')?80:104)}
@@ -325,7 +326,7 @@ function addItem(k,n=1,quiet){INV[k]=(INV[k]||0)+n;if(!quiet)toast(`+${n} ${inam
 function addGear(it,quiet){if(BAG.length>=40){toast('Mochila de equipamentos cheia!');return false}BAG.push(it);if(!quiet)toast(`Novo: ${gname(it)}`,gic(it));SFX.open();return true}
 function rollGear(spec){if(spec.startsWith('legend:'))return{set:'legend',type:spec.slice(7),plus:0};return{set:spec.slice(5),type:pick(Object.keys(TY)),plus:0}}
 function clampHP(){dirty();const s=stats();P.hp=Math.min(P.hp,s.mhp);P.mp=Math.min(P.mp,s.mmp)}
-function equipBag(i){const it=BAG[i];const sl=TY[it.type][1];const old=EQ[sl];EQ[sl]=it;BAG.splice(i,1);if(old)BAG.push(old);clampHP();SFX.pick();renderHUD()}
+function equipBag(i){const it=BAG[i];if(P.lvl<SETLV[it.set]){toast(`Requer nível ${SETLV[it.set]} para usar ${gname(it)}.`,gic(it));SFX.fail&&SFX.fail();return}const sl=TY[it.type][1];const old=EQ[sl];EQ[sl]=it;BAG.splice(i,1);if(old)BAG.push(old);clampHP();SFX.pick();renderHUD()}
 function unequip(sl){if(!EQ[sl])return;if(BAG.length>=40){toast('Mochila cheia');return}BAG.push(EQ[sl]);EQ[sl]=null;clampHP();renderHUD()}
 const gearValue=it=>Math.round(12*SETS[it.set][1]**1.4*(1+.5*(it.plus||0)));
 const HOT=['hp','mp','bomb','tonic'];
@@ -389,19 +390,19 @@ const SIDEPOOL=[{id:'s1',n:'Caçar slimes',k:'kill',tg:'slime',need:5,rw:[25,30]
  {id:'s7',n:'Ossos para o Teo',k:'item',tg:'bone',need:4,rw:[40,50]},{id:'s8',n:'Morcegos da masmorra',k:'kill',tg:'bat',need:8,rw:[50,60]},{id:'s9',n:'Esqueletos inquietos',k:'kill',tg:'skeleton',need:8,rw:[90,120]},
  {id:'s10',n:'Couro para o Brando',k:'item',tg:'leather',need:4,rw:[45,40]},{id:'s11',n:'Enxofre para bombas',k:'item',tg:'sulfur',need:3,rw:[60,50]},{id:'s12',n:'Cogumelos azuis',k:'item',tg:'mush_b',need:4,rw:[40,40]}];
 const sq=id=>SIDEPOOL.find(s=>s.id===id);
-const sprog=a=>{const s=sq(a.id);return s.k==='kill'?Math.min(a.prog,s.need):Math.min(INV[s.tg]||0,s.need)};
+const sprog=a=>{const s=sq(a.id);return s.k==='kill'?Math.min(a.prog,s.need):s.k==='stat'?Math.max(0,Math.min(statVal(s.tg)-(a.base||0),s.need)):Math.min(INV[s.tg]||0,s.need)};
 function onKill(type){const base=ET[type].base||type;for(const a of SIDE.active){const s=sq(a.id);if(s.k==='kill'&&s.tg===base&&a.prog<s.need){a.prog++;if(a.prog===s.need)toast(`Missão pronta: ${s.n}. Volte ao quadro!`,'ic_quest')}}renderSide()}
-function openBoard(){if(SIDE.offer.length<4){const pool=SIDEPOOL.filter(s=>!SIDE.active.some(a=>a.id===s.id)&&!SIDE.offer.includes(s.id));while(SIDE.offer.length<4&&pool.length)SIDE.offer.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0].id)}
- const row=(s,act)=>{const ic=s.k==='kill'?'i_sword':iicon(s.tg);const a=SIDE.active.find(a=>a.id===s.id);const p=a?sprog(a):0;
-  return `<div class="row">${icon(ic,34)}<div class="t">${s.n} ${a?`(${p}/${s.need})`:`(0/${s.need})`}<small>${s.k==='kill'?'Derrote':'Entregue'} ${s.need} · recompensa ${icon('d_coin',13)} ${s.rw[0]} e ${s.rw[1]} XP</small></div>${act}</div>`};
+function openBoard(){if(SIDE.offer.length<4){const pool=SIDEPOOL.filter(s=>(s.lv||1)<=P.lvl&&!SIDE.active.some(a=>a.id===s.id)&&!SIDE.offer.includes(s.id));while(SIDE.offer.length<4&&pool.length)SIDE.offer.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0].id)}
+ const row=(s,act)=>{const ic=s.k==='kill'?'i_sword':s.k==='stat'?s.ic:iicon(s.tg);const a=SIDE.active.find(a=>a.id===s.id);const p=a?sprog(a):0;
+  return `<div class="row">${icon(ic,34)}<div class="t">${s.n} ${a?`(${p}/${s.need})`:`(0/${s.need})`}<small>${s.k==='kill'?'Derrote':s.k==='stat'?s.d:'Entregue'} ${s.need} · recompensa ${icon('d_coin',13)} ${s.rw[0]} e ${s.rw[1]} XP${s.rw[2]?` + ${s.rw[3]} ${iname(s.rw[2])}`:''}${s.lv>1?` · Nv. ${s.lv}+`:''}</small></div>${act}</div>`};
  let h=`<h3 style="margin-top:0">Suas missões (${SIDE.active.length}/3)</h3>`+(SIDE.active.length?SIDE.active.map(a=>{const s=sq(a.id);const ok=sprog(a)>=s.need;return row(s,ok?`<button class="btn sm" data-done="${s.id}">Entregar</button>`:`<button class="btn sm" data-drop="${s.id}">Desistir</button>`)}).join(''):'<p class="note">Nenhuma missão aceita.</p>');
  h+=`<h3>Pedidos da vila</h3>`+SIDE.offer.map(id=>row(sq(id),`<button class="btn sm" data-acc="${id}" ${SIDE.active.length>=3?'disabled':''}>Aceitar</button>`)).join('');
  h+=`<p class="note">Missões concluídas: ${SIDE.done}. A cada 3, você ganha um Cristal de aprimoramento extra.</p>`;
  openMenu('Quadro de missões',h);menuRender=openBoard;
  $('#mbody').onclick=e=>{const t=e.target.closest('[data-acc],[data-done],[data-drop]');if(!t)return;const d=t.dataset;
-  if(d.acc&&SIDE.active.length<3){SIDE.active.push({id:d.acc,prog:0});SIDE.offer=SIDE.offer.filter(x=>x!==d.acc);SFX.pick()}
+  if(d.acc&&SIDE.active.length<3){SIDE.active.push({id:d.acc,prog:0,base:sq(d.acc).k==='stat'?statVal(sq(d.acc).tg):0});SIDE.offer=SIDE.offer.filter(x=>x!==d.acc);SFX.pick()}
   if(d.drop)SIDE.active=SIDE.active.filter(a=>a.id!==d.drop);
-  if(d.done){const s=sq(d.done);if(s.k==='item')INV[s.tg]-=s.need;SIDE.active=SIDE.active.filter(a=>a.id!==d.done);SIDE.done++;P.coins+=s.rw[0];gainXP(s.rw[1]);SFX.coin();toast(`Missão concluída: +${s.rw[0]} moedas`,'d_coin');if(SIDE.done%3===0)addItem('crystal',1)}
+  if(d.done){const s=sq(d.done);if(s.k==='item')INV[s.tg]-=s.need;SIDE.active=SIDE.active.filter(a=>a.id!==d.done);SIDE.done++;P.coins+=s.rw[0];gainXP(s.rw[1]);SFX.coin();toast(`Missão concluída: +${s.rw[0]} moedas`,'d_coin');if(s.rw[2])addItem(s.rw[2],s.rw[3]||1);if(SIDE.done%3===0)addItem('crystal',1)}
   renderHUD();openBoard()}}
 function journalHTML(){const f=Q.frags;const li=(ok,t)=>`<div class="row">${icon(ok?'ic_quest':'ic_journal',26)}<div class="t" style="${ok?'text-decoration:line-through;opacity:.6':''}">${t}</div></div>`;
  return `<h3 style="margin-top:0">Capítulo 1: As Ruínas do Norte</h3>${li(Q.step>0,'Falar com o Ancião Bento')}${li(Q.step>=2,'Conseguir uma arma com o Ferreiro')}
@@ -429,7 +430,7 @@ function forgeCost(set,type){const k={sword:3,axe:4,spear:3,bow:2,staff:2,shield
  if(type==='bow'||type==='staff')c.leather=(c.leather||0)+1;return c}
 const UPC=[.95,.85,.75,.65,.55];
 function forgeMenu(cur='bronze'){const all=()=>[...SLOTS.filter(s=>EQ[s]).map(s=>({it:EQ[s],eq:1})),...BAG.map(it=>({it}))].filter(o=>o.it.plus<5);
- listMenu('Forja do Brando',[['bronze','Bronze','q_bronze_sword'],['iron','Ferro','q_iron_sword'],['steel','Aço','q_steel_sword'],['up','Aprimorar','up4']],cur,t=>{
+ listMenu('Forja do Brando',[['bronze','Bronze','q_bronze_sword'],['iron','Ferro','q_iron_sword'],['steel','Aço','q_steel_sword'],['ranger','Patrulheiro','q_ranger_bow'],['mage','Mago','q_mage_staff'],['knight','Cavaleiro','q_knight_sword'],['up','Aprimorar','up4']],cur,t=>{
   if(t==='up'){const l=all();if(!l.length)return[{n:'Nada para aprimorar',d:'Equipamentos chegam até +5.',ic:'up0',lbl:'—',ok:()=>false,go:()=>{}}];
    return l.map(({it,eq})=>{const t2=SETS[it.set][1],c={coins:20*t2*(it.plus+1),crystal:it.plus+1};return{n:`${gname(it)}${eq?' (equipado)':''} → +${it.plus+1}`,d:`Chance de sucesso: ${Math.round(UPC[it.plus]*100)}%. Se falhar, o material é perdido, mas o nível fica.`,ic:gic(it),c,lbl:'Aprimorar',
     go:()=>{if(Math.random()<UPC[it.plus]){it.plus++;dirty();SFX.lvl();toast(`Sucesso! ${gname(it)}`,'up5')}else{SFX.fail();toast('Falhou! O material foi consumido.','up0')}}}})}
@@ -476,7 +477,7 @@ function talk(n){const id=n.id;SFX.talk();const f=Object.values(Q.frags).filter(
  else if(id==='vend')say([['vend',pick(['Frutas frescas e poções! Tudo pela metade do sabor... digo, do preço!','Vai encarar a floresta? Leve uns pães!','Fiquei sabendo que a Lina vende mais coisas lá dentro da loja.'])]],()=>shopMenu());
  else if(id==='fisher'){if(!AU.rod)say([['fisher','Ah, um aventureiro! Já pescou alguma vez? Leve esta vara, tenho outra em casa.'],['fisher','Fique de frente para a água e aperte E. Quando o peixe morder, acerte a zona verde três vezes.'],['fisher','Cada lugar tem seus peixes. E dizem que na Caverna de Cristal há peixes que nadam na lava!']],()=>{AU.rod=1;toast('Você ganhou uma Vara de Pesca!','g_wood0');SFX.lvl();renderHUD()});else say([['fisher',`Álbum: ${nFish()}/${FISH.length-1} espécies. Quer vender alguns peixes?`]],fisherMenu)}
  else if(id==='cook')say([['cook',AU.cooked?'De volta! O que vamos cozinhar hoje?':'Oi, querido! Traga peixes, ervas e carne que eu te ensino pratos que dão força por uns minutos. Use a fogueira aqui do lado também!']],cookMenu);
- else if(id==='captain'){if(!Q.talked.cap){Q.talked.cap=1;say([['captain','Capitã Brisa, da Guilda dos Caçadores. Monstros nomeados andam aterrorizando a região.'],['captain','Aceite um cartaz de procurado, derrote o alvo (marcado em vermelho no minimapa) e volte aqui. Suba de rank e troque insígnias na nossa loja.']],()=>guildMenu())}else guildMenu()}
+ else if(id==='aldo')clsTalk();else if(id==='captain'){if(!Q.talked.cap){Q.talked.cap=1;say([['captain','Capitã Brisa, da Guilda dos Caçadores. Monstros nomeados andam aterrorizando a região.'],['captain','Aceite um cartaz de procurado, derrote o alvo (marcado em vermelho no minimapa) e volte aqui. Suba de rank e troque insígnias na nossa loja.']],()=>guildMenu())}else guildMenu()}
  else if(id==='girl')say([['girl',pick(['Você vai mesmo para a floresta? Me traz uma flor bonita!','Meu avô diz que o portal das ruínas brilha à noite.','Os slimes são molinhos, mas grudam!','O Ferreiro Brando ficou uma semana sem dormir forjando aço!'])]]);
 }
 function openChest(p){const id=p.chest;if(opened[id]){toast('O baú está vazio');return}
@@ -511,8 +512,8 @@ function openGate(id,mid='masmorra'){const m=MAPS[mid];const g=m.gates.find(g=>g
 function interact(){const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;
  let best=null,bd=46;for(const n of npcs){if(n.hide&&n.hide())continue;const d=n.far?(Math.hypot(n.x-P.x,n.y-P.y)<100&&P.dir==='up'?10:99):Math.hypot(n.x-fx,n.y-8-fy);if(d<bd){bd=d;best=n}}
  if(best){if(best.wander)best.vx=best.vy=0;talk(best);return}
- for(const p of props){if(!(p.chest||p.read||p.portal||p.board||p.lever||p.altar||p.bed||p.alchemy||p.forge||p.cave||p.exitcave||p.mirante||p.cook||p.plot!=null||p.rest))continue;const d=Math.hypot(p.x-fx,p.y-10-fy);if(d<48){
-  if(p.plot!=null)farmAct(p);else if(p.rest)restCamp();else if(p.mirante)visitMirante(p);else if(p.cook)cookMenu();else if(p.cave)enterCave();else if(p.exitcave)goMap('over',64.5*T,52*T,'down');else if(p.chest)openChest(p);else if(p.read)say([['kai','A placa diz: "'+p.read+'"']]);else if(p.portal)enterPortal(p);else if(p.board)openBoard();else if(p.lever)pullLever(p);
+ for(const p of props){if(!(p.chest||p.read||p.portal||p.board||p.lever||p.altar||p.bed||p.alchemy||p.forge||p.cave||p.exitcave||p.mirante||p.cook||p.plot!=null||p.rest||p.fenda||p.fendaExit))continue;const d=Math.hypot(p.x-fx,p.y-10-fy);if(d<48){
+  if(p.fenda)fendaMenu();else if(p.fendaExit)fendaMenu(1);else if(p.plot!=null)farmAct(p);else if(p.rest)restCamp();else if(p.mirante)visitMirante(p);else if(p.cook)cookMenu();else if(p.cave)enterCave();else if(p.exitcave)goMap('over',64.5*T,52*T,'down');else if(p.chest)openChest(p);else if(p.read)say([['kai','A placa diz: "'+p.read+'"']]);else if(p.portal)enterPortal(p);else if(p.board)openBoard();else if(p.lever)pullLever(p);
   else if(p.bed){const s=stats();P.hp=s.mhp;P.mp=s.mmp;save();toast('Você tirou um cochilo. Jogo salvo!','ic_inn')}else if(p.alchemy)alchemyMenu();else if(p.forge)Q.step>=2?forgeMenu():toast('A forja é do Brando.');
   else if(p.altar){if(!Q.golemDead)say([['kai','O altar pulsa com calor... O Golem de Fogo guarda a relíquia.']]);else if(!Q.relic){Q.relic=1;INV.relic=1;Q.step=12;SFX.lvl();save();
    showOver('Capítulo 2 concluído!',`Kai recuperou a Relíquia Antiga. Nível ${P.lvl} · ${kills} inimigos · ${fmtTime(playTime)} de jornada. Ainda há o Ent da Floresta e o quadro de missões esperando.`,[['Continuar explorando',hideOver],['Voltar ao título',()=>{hideOver();toTitle()}]])}else toast('O altar está vazio.')}
@@ -570,10 +571,10 @@ function damage(e,amt,dx,dy,canCrit){amt*=dmgMult(e);let crit=false;if(canCrit&&
   if(e.type==='ent')toast('O Ent da Floresta adormeceu. Um Núcleo Mágico ficou no chão.','r_core');
   if(e.zone>=0&&zones[e.zone]&&zones[e.zone].camp&&!Q.campDead&&foes.filter(f=>f.zone===e.zone&&!f.dead).length===0){Q.campDead=1;toast('Acampamento limpo! O baú dos goblins se soltou.')}
   renderHUD()}}
-function hurtPlayer(amt,sx,sy){if(P.inv>0||P.dead)return;amt=Math.max(1,Math.round(amt*(1-stats().dr)*(.9+Math.random()*.2)));P.hp-=amt;P.inv=.8;P.hurtT=.3;shake=5;SFX.hurt();
+function hurtPlayer(amt,sx,sy){if(P.inv>0||P.dead)return;if(P.brado>0)amt*=.6;amt=Math.max(1,Math.round(amt*(1-stats().dr)*(.9+Math.random()*.2)));P.hp-=amt;P.inv=.8;P.hurtT=.3;shake=5;SFX.hurt();
  const d=Math.hypot(P.x-sx,P.y-sy)||1;P.kb=[(P.x-sx)/d*200,(P.y-sy)/d*200];nums.push({x:P.x,y:P.y-50,t:0,v:amt,c:'#ff6b5a'});
  if(P.hp<=0){P.hp=0;P.dead=true;P.dT=0;setTimeout(()=>showOver('Você desmaiou...','Alguém te encontrou e te levou para casa. Você perdeu metade das moedas.',[['Acordar em casa',()=>{hideOver();respawn()}]]),1400)}}
-function respawn(){P.dead=false;P.coins=Math.floor(P.coins/2);P.slow=0;const s=stats();P.hp=s.mhp;P.mp=s.mmp;for(const m of Object.values(MAPS))for(const e of(m===map?foes:m.foes))if(!e.dead)e.hp=e.mhp,e.aggro=0;goMap('casa',5.5*T,5.4*T,'down')}
+function respawn(){P.dead=false;FD=null;if(MAPS.fenda)MAPS.fenda.name='Fenda Infinita';P.coins=Math.floor(P.coins/2);P.slow=0;const s=stats();P.hp=s.mhp;P.mp=s.mmp;for(const m of Object.values(MAPS))for(const e of(m===map?foes:m.foes))if(!e.dead)e.hp=e.mhp,e.aggro=0;goMap('casa',5.5*T,5.4*T,'down')}
 function gainXP(x){x=Math.round(x*(1+auFx().xpP/100));P.xp+=x;let up=false;while(P.xp>=xpNeed()){P.xp-=xpNeed();P.lvl++;P.pts+=3;P.sp+=1;up=true}if(up){dirty();const s=stats();P.hp=s.mhp;P.mp=s.mmp;SFX.lvl();if(pendingTalent())setTimeout(()=>{if(mode==='play')openTalent();else toast('Novo talento disponível! (C → Coleção)','up5')},900);toast(`Nível ${P.lvl}! +3 atributos e +1 habilidade (C)`,'up5');addFx('fx_heal',P.x,P.y-6,.6,.7)}renderHUD()}
 function addFx(n,x,y,s,dur,o){fx.push(Object.assign({n,x,y,s,dur,t:0},o||{}))}
 
@@ -673,7 +674,8 @@ function update(dt){clock+=dt;
    const nx=n.x+n.vx*dt,ny=n.y+n.vy*dt;if(Math.hypot(nx-n.hx,ny-n.hy)<70&&!blocked(nx,ny,6,5))n.x=nx,n.y=ny;else n.vx=n.vy=0}}
  if(mode==='fish')fishTick(dt);
  if(mode!=='play')return;
- playTime+=dt;updEvents(dt);updWx(dt);updFarm(dt);const s=stats();
+ playTime+=dt;updEvents(dt);updWx(dt);updFarm(dt);updCls(dt);updFenda();
+ if(P.lvl>=10&&AU.cls==='aprendiz'&&!AU.clsHint){AU.clsHint=1;toast('Nível 10! Fale com o Mestre Aldo na praça para escolher uma classe.','i_sword')}if(P.lvl>=30&&AU.cls!=='aprendiz'&&!AU.cls2&&!AU.clsHint2){AU.clsHint2=1;toast('Nível 30! O Mestre Aldo pode promover sua classe.','up5')}const s=stats();
  for(const m of Object.values(MAPS))for(const n of m.nodes)if(n.t>0)n.t-=dt;
  P.mp=Math.min(s.mmp,P.mp+dt*(s.regen+(EQ.ring?.6:0)));
  P.inv=Math.max(0,P.inv-dt);P.hurtT=Math.max(0,P.hurtT-dt);P.atkT=Math.max(0,P.atkT-dt);P.atkCD=Math.max(0,P.atkCD-dt);P.slow=Math.max(0,P.slow-dt);
@@ -779,7 +781,7 @@ function drawRuinWall(x,y){const f=F.t_stone[0];const X=x*T,Y=y*T-18;const hw=f[
  ctx.drawImage(IMG,f[0]+(x&1)*hw,f[1]+(y&1)*hh,hw,hh,X,Y,T+.5,T);ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(X,Y,T+.5,3);ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(X,Y+T-3,T+.5,3);
  ctx.fillStyle='rgba(50,35,80,.38)';ctx.fillRect(X,Y,T+.5,T);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(X,Y+T+18,T+.5,5)}
 function canAct(){const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;for(const n of npcs){if(n.hide&&n.hide())continue;if(Math.hypot(n.x-fx,n.y-8-fy)<46)return 1}
- for(const p of props)if((p.chest&&!opened[p.chest])||p.lever&&!Q.levers[p.lever]||p.board||p.altar||p.cave||p.mirante&&!AU.marcos.includes(p.mirante)||p.cook||p.rest||p.plot!=null&&farmCan(p.plot))if(Math.hypot(p.x-fx,p.y-10-fy)<48)return 1;for(const n of nodes)if(n.t<=0&&Math.hypot(n.x-fx,n.y-8-fy)<36)return 1;return 0}
+ for(const p of props)if((p.chest&&!opened[p.chest])||p.lever&&!Q.levers[p.lever]||p.board||p.altar||p.cave||p.mirante&&!AU.marcos.includes(p.mirante)||p.cook||p.rest||p.fenda||p.fendaExit||p.plot!=null&&farmCan(p.plot))if(Math.hypot(p.x-fx,p.y-10-fy)<48)return 1;for(const n of nodes)if(n.t<=0&&Math.hypot(n.x-fx,n.y-8-fy)<36)return 1;return 0}
 function drawHero(){const moving=P.moving;let n,i;
  if(P.dead){n='hero_death';i=Math.min(3,Math.floor(P.dT*5))}else if(P.hurtT>0){n='hero_hurt';i=1}else{n=(moving?'hero_walk_':'hero_idle_')+P.dir;i=Math.floor(P.anim)}
  if(P.inv>0&&!P.dead&&Math.floor(clock*20)%2)ctx.globalAlpha=.45;
@@ -923,14 +925,14 @@ function openMap(){const S0=Math.max(4,Math.floor(Math.min(620,innerWidth-80,inn
 /* ================= HUD ================= */
 let hudCache='';
 function renderSide(){$('#side').innerHTML=SIDE.active.map(a=>{const s=sq(a.id),p=sprog(a),ok=p>=s.need;return `<div class="${ok?'ok':''}">${icon(s.k==='kill'?'i_sword':iicon(s.tg),16)}<span>${s.n} ${p}/${s.need}${ok?' ✓':''}</span></div>`}).join('')}
-function renderHUD(){$('#qt').textContent=QTXT();$('#lv').textContent='Nv. '+P.lvl+(AU.title?' · '+TITLES[AU.title][0]:'');$('#cry').textContent=INV.crystal||0;$('#qbadge').classList.toggle('hide',!SIDE.active.some(a=>sprog(a)>=sq(a.id).need)&&!questNPC());$('#cn').textContent=P.coins;$('#pts').classList.toggle('hide',!(P.pts||P.sp));
+function renderHUD(){$('#qt').textContent=QTXT();$('#lv').textContent='Nv. '+P.lvl+(AU.cls!=='aprendiz'?' · '+clsName():'')+(AU.title?' · '+TITLES[AU.title][0]:'');$('#cry').textContent=INV.crystal||0;$('#qbadge').classList.toggle('hide',!SIDE.active.some(a=>sprog(a)>=sq(a.id).need)&&!questNPC());$('#cn').textContent=P.coins;$('#pts').classList.toggle('hide',!(P.pts||P.sp));
  renderSide();
  const slots='<div class="grp">'+HOT.map((k,i)=>`<button class="slot ${INV[k]?'':'off'}" data-s="${k}" title="${CONS[k][0]}">${icon(CONS[k][1],32)}<span class="c">${INV[k]}</span><span class="k">${i+1}</span></button>`).join('')+'</div><div class="grp">'+
-  [['fire','sk_fire','K'],['ice','sk_ice','L'],['arcane','sk_arcane','U'],['bolt','sk_bolt','O'],['heal','sk_heal','H']].map(([k,ic,key])=>`<button class="slot spell ${SK[k]?'':'off'}" data-sp="${k}" title="${k}">${icon(ic,34)}<span class="k">${key}</span></button>`).join('')+'</div>';
+  [['fire','sk_fire','K'],['ice','sk_ice','L'],['arcane','sk_arcane','U'],['bolt','sk_bolt','O'],['heal','sk_heal','H']].map(([k,ic,key])=>`<button class="slot spell ${SK[k]?'':'off'}" data-sp="${k}" title="${k}">${icon(ic,34)}<span class="k">${key}</span></button>`).join('')+'</div>'+`<div class="grp"><button class="slot spell ${AU.cls==='aprendiz'?'off':''}" data-sp="cls" title="${CLS[AU.cls][1]}">${icon(CLS[AU.cls][2],34)}<span class="k">R</span></button></div>`;
  if(slots!==hudCache){hudCache=slots;$('#bottom').innerHTML=slots}
  hudTick(true);if(menuRender&&mode==='menu'&&menuKind==='char')renderChar()}
 $('#fishui').addEventListener('pointerdown',e=>{e.preventDefault();fishPress()});
-$('#bottom').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||mode!=='play')return;if(b.dataset.s)useItem(b.dataset.s);else({fire:castFire,ice:castIce,arcane:castArcane,bolt:castBolt,heal:castHeal})[b.dataset.sp]()});
+$('#bottom').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||mode!=='play')return;if(b.dataset.s)useItem(b.dataset.s);else({fire:castFire,ice:castIce,arcane:castArcane,bolt:castBolt,heal:castHeal,cls:castCls})[b.dataset.sp]()});
 let lastH='';
 function hudTick(force){const s=stats();const h=`${AU.food?Math.ceil(AU.food.t):'-'}|${lia?Math.ceil(lia.hcd):'-'}|${ren?Math.round(ren.cd*4):'-'}|${INV.crystal}|${Math.ceil(P.hp)}|${Math.floor(P.mp)}|${P.xp}|${P.lvl}|${s.mhp}|${s.mmp}|${Math.ceil(P.buff)}|${P.slow>0}|${P.coins}`;if(h===lastH&&!force)return;lastH=h;
  $('#hpb i').style.width=(P.hp/s.mhp*100)+'%';$('#hpb span').textContent=`${Math.ceil(P.hp)}/${s.mhp}`;
@@ -940,7 +942,7 @@ function hudTick(force){const s=stats();const h=`${AU.food?Math.ceil(AU.food.t):
  $('#buffs').innerHTML=(AU.food&&AU.food.t>0?`<span>${icon(DISH.find(d=>d.id===AU.food.id).ic,16)} ${fmtT(AU.food.t)}</span>`:'')+(P.buff>0?`<span>${icon('c_tonic',14)} ${Math.ceil(P.buff)}s</span>`:'')+(P.slow>0?'<span>🕸 lento</span>':'')}
 
 /* ================= Ecos de Aurora: atividades ================= */
-const freshAU=()=>({rod:0,fish:{},finv:{},frec:{},fcnt:0,kills:{},ach:[],title:'',talents:[],marcos:[],food:null,cooked:0,gold:0,guild:{pts:0,ins:0,done:0,b:null},farm:[null,null,null,null,null,null],harv:0,wxs:[],fauna:[]});
+const freshAU=()=>({rod:0,fish:{},finv:{},frec:{},fcnt:0,kills:{},ach:[],title:'',talents:[],marcos:[],food:null,cooked:0,gold:0,guild:{pts:0,ins:0,done:0,b:null},farm:[null,null,null,null,null,null],harv:0,wxs:[],fauna:[],cls:'aprendiz',cls2:0,fendaBest:0,fendaTot:0});
 let AU=freshAU();
 const FISH=[['bota','Bota Velha','#7a5a3a',0,'doce'],['prata','Peixinho Prateado','#c8d8e8',1,'doce'],['bagre','Bagre Bigodudo','#8a7a5a',1,'doce'],['piaba','Piaba do Brejo','#8ab84a',1,'doce'],
  ['carpa','Carpa Dourada','#ffc84a',2,'doce'],['truta','Truta Arco-Íris','#ff9ac8',2,'doce'],['enguia','Enguia Faísca','#ffe84a',2,'doce'],['koi','Koi Sakura','#ffb0c8',3,'doce'],['lua','Peixe-Lua','#e8e8ff',4,'doce'],
@@ -1097,6 +1099,7 @@ function decoOver(){
  dc('x_mauso',52.6,6.6,2.1,0);solidR(52,5,2,1);
  for(const[x,y,n]of[[50.5,9.5,1],[52,9.5,2],[53.5,9.6,3],[59.5,9.4,2],[61,9.5,1],[50.6,12.8,3],[52.2,12.7,1],[60,12.7,3],[61.6,12.6,2],[54.6,4.8,1],[58.6,4.8,3]])dc('x_grave'+n,x,y,.75,1);
  put('x_candles',55.2,9.5,.65,null,{glow:1});put('x_candles',57.8,9.5,.65,null,{glow:1});for(let x=49.8;x<63;x+=1.7)put('x_ifence',x,3.7,1.7,null);
+ map.npcs.push({id:'aldo',sp:'npc_king',x:29.4,y:60.5});put('d_circ_p',58.6,55,2.4,null,{flat:1,fenda:1});dc('p_cry_p',56.9,54.4,1,1,{light:1});dc('p_cry_p',60.3,54.4,1,1,{light:1});
  // fauna/flora coletável
  const sp=(k,n,x0,y0,x1,y1)=>{let c=0;for(let t=0;t<400&&c<n;t++)if(nodeAt(k,rr(x0,x1),rr(y0,y1)))c++};
  sp('berry',5,3,3,26,25);sp('berry',4,56,38,70,47);sp('honey',3,56,15,70,30);sp('berry',2,40,20,66,26);
@@ -1186,14 +1189,96 @@ function updJets(){for(const t of map.jets||[]){const ph=(clock+t.p)%3.2;t.warn=
 function drawJet(t){const X=(t.x+.5)*T,Y=(t.y+1)*T;if(t.on)sprW(Math.floor(clock*10)%2?'d_fj_on':'d_fj_on2',X,Y,T*.9);else{sprW('d_fj_off',X,Y,T*.72);if(t.warn&&Math.floor(clock*12)%2){ctx.fillStyle='rgba(255,120,40,.55)';ctx.beginPath();ctx.ellipse(X,Y-5,13,5,0,0,7);ctx.fill()}}}
 /* --- marcadores do mapa --- */
 function mapMarks(c,S0){const mk=(n,x,y,s=24)=>{const f=F[n]&&F[n][0];if(!f)return;const k=s/Math.max(f[2],f[3]);c.drawImage(IMG,f[0],f[1],f[2],f[3],x*S0-f[2]*k/2,y*S0-f[3]*k,f[2]*k,f[3]*k)};
- if(map.id==='over'){mk('mk_town',36,48.6,30);mk('mk_tent',17,12.6);mk('mk_camp',48.6,28.4);mk('mk_plant',37.1,63.6,20);mk('x_rod',28,37.4,20);
+ if(map.id==='over'){mk('mk_town',36,48.6,30);mk('mk_tent',17,12.6);mk('mk_camp',48.6,28.4);mk('mk_plant',37.1,63.6,20);mk('d_circ_p',58.6,54.6,26);mk('x_rod',28,37.4,20);
   for(const m of MIRANTES)mk(AU.marcos.includes(m.id)?'mk_flag':'mk_quest',m.x,m.y-.4,20)}
  for(const u of map.uniques)if(!Q[u.flag])mk('mk_skull',u.x,u.y,22);
  const b=AU.guild.b;if(b&&!b.killed&&b.map===map.id)mk('mk_battle',b.x,b.y,24);
  for(const s of map.id==='over'?shoals:[])mk('an_fish',s.x/T,s.y/T,16)}
+/* ================= Progressão (Ecos de Aurora): classes, requisitos, forja avançada, missões, Fenda Infinita ================= */
+const SETLV={bronze:1,iron:4,steel:9,ranger:12,mage:15,knight:18,shadow:24,legend:30};
+const CLS={aprendiz:['Aprendiz','Brado de Iniciante','i_sword','Classe inicial. No nível 10, fale com o Mestre Aldo na praça.'],
+ guardiao:['Guardião','Brado de Ferro','i_shield','HP +25%, DEF +20%. Brado: 6 s recebendo 40% menos dano, empurra e fere quem estiver perto.',15,12],
+ arcanista:['Arcanista','Chuva de Meteoros','v_burst','MAG +25%, MP +20% (+10% com cajado). Meteoros caem à sua frente.',35,9],
+ patrulheiro:['Patrulheiro','Chuva de Flechas','q_ranger_bow','VEL +8%, CRT +8%, ATQ +10% (+15% com arco). Leque de 12 flechas.',22,8],
+ clerigo:['Clérigo','Luz Sagrada','v_pillar','Regeneração +60%, HP e MAG +10%. Cura 35% do HP e queima inimigos (2× em mortos-vivos).',30,14],
+ ladino:['Ladino','Passo Sombrio','q_shadow_cloak','CRT +12%, ATQ +12%, VEL +5%. Avança atravessando inimigos com golpes críticos.',18,6]};
+const CLS2={guardiao:'Cavaleiro Rúnico',arcanista:'Arquimago',patrulheiro:'Atirador de Elite',clerigo:'Sumo Sacerdote',ladino:'Sombra'};
+const clsName=()=>AU.cls2?CLS2[AU.cls]:CLS[AU.cls][0];
+function clsApply(r){const c=AU.cls,k=AU.cls2?1.6:1,w=EQ.weapon&&EQ.weapon.type;
+ if(c==='guardiao'){r.mhp*=1+.25*k;r.def=r.def*(1+.2*k)+5*k;r.atk*=1+.05*k}
+ else if(c==='arcanista'){r.mag*=(1+.25*k)*(w==='staff'?1.1:1);r.mmp*=1+.2*k}
+ else if(c==='patrulheiro'){r.spd+=.08*k;r.crit+=.08*k;r.atk*=(1+.1*k)*(w==='bow'?1.15:1)}
+ else if(c==='clerigo'){r.regen*=1+.6*k;r.mhp*=1+.1*k;r.mag*=1+.12*k}
+ else if(c==='ladino'){r.crit+=.12*k;r.atk*=1+.12*k;r.spd+=.05*k}}
+let pend=[];
+function updCls(dt){P.ccd=Math.max(0,(P.ccd||0)-dt);if(P.brado>0)P.brado-=dt;
+ for(const m of pend){m.t-=dt;if(m.t<=0&&!m.done){m.done=1;addFx('fx_fire',m.x,m.y+14,.85,.45);addFx('v_burst',m.x,m.y+10,.5,.3);SFX.boom();shake=Math.max(shake,4);for(const e of foes)if(!e.dead&&Math.hypot(e.x-m.x,e.y-m.y)<56+e.d.r)damage(e,m.dmg,Math.sign(e.x-m.x)*.5,Math.sign(e.y-m.y)*.5,true)}}pend=pend.filter(m=>!m.done)}
+function castCls(){const c=AU.cls;if(c==='aprendiz'){toast(P.lvl>=10?'Fale com o Mestre Aldo na praça para escolher sua classe!':'No nível 10 você poderá escolher uma classe com o Mestre Aldo.','i_sword');return}
+ if(P.atkCD>0)return;const[,n,,,mp,cd]=CLS[c];if(P.ccd>0){toast(`${n}: recarga ${Math.ceil(P.ccd)} s`);return}if(P.mp<mp){toast('Mana insuficiente');return}
+ P.mp-=mp;P.ccd=cd*(AU.cls2?.75:1);P.atkCD=.4;const s=stats(),k2=AU.cls2?1.5:1,[dx,dy]=DIRV[P.dir];
+ if(c==='guardiao'){P.brado=6;fx.push({ring:1,x:P.x,y:P.y-12,t:0,dur:.4,r:95});snd(150,.35,'sawtooth',.07,60);shake=6;for(const e of foes)if(!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<95+e.d.r)damage(e,s.atk*1.2*k2,Math.sign(e.x-P.x)*1.4,Math.sign(e.y-P.y)*1.4,false);toast('Brado de Ferro! Dano recebido -40% por 6 s','i_shield')}
+ else if(c==='arcanista'){const cx=P.x+dx*120,cy=P.y-8+dy*120;for(let i=0;i<6;i++)pend.push({t:.15+i*.13,x:cx+(Math.random()-.5)*150,y:cy+(Math.random()-.5)*110,dmg:s.mag*1.05*k2});snd(300,.4,'sine',.06,1200)}
+ else if(c==='patrulheiro'){const a0=Math.atan2(dy,dx);for(let i=0;i<12;i++){const a=a0+(i/11-.5)*1.4;shots.push({k:'arrow',x:P.x,y:P.y-18,vx:Math.cos(a)*440,vy:Math.sin(a)*440,life:.6,dmg:s.atk*.85*k2})}SFX.slash()}
+ else if(c==='clerigo'){const h=Math.round(s.mhp*.35);P.hp=Math.min(s.mhp,P.hp+h);nums.push({x:P.x,y:P.y-50,t:0,v:'+'+h,c:'#7dff8a'});addFx('v_pillar',P.x,P.y+4,1.1,.6);addFx('fx_heal',P.x,P.y-6,.6,.5);SFX.lvl();
+  for(const e of foes)if(!e.dead&&Math.hypot(e.x-P.x,e.y-P.y)<130+e.d.r)damage(e,s.mag*1.3*k2*(RACE[e.type]==='morto'?2:1),Math.sign(e.x-P.x),Math.sign(e.y-P.y),true)}
+ else if(c==='ladino'){addFx('fx_smoke',P.x,P.y,.5,.4);const hit=new Set();for(let i=0;i<14;i++){const nx=P.x+dx*10,ny=P.y+dy*10;if(blocked(nx,ny,7,6))break;P.x=nx;P.y=ny;for(const e of foes)if(!e.dead&&!hit.has(e)&&Math.hypot(e.x-P.x,e.y-P.y)<30+e.d.r){hit.add(e);damage(e,s.atk*1.9*k2,dx,dy,false);nums.push({x:e.x,y:e.y-e.d.r*2-24,t:0,v:'CRÍTICO',c:'#ffd23f'})}}
+  P.inv=Math.max(P.inv,.45);addFx('fx_smoke',P.x,P.y,.5,.4);snd(900,.12,'sawtooth',.05,200)}
+ renderHUD()}
+function clsTalk(){const c=AU.cls;
+ if(c==='aprendiz'&&P.lvl<10){say([['aldo','Sou Aldo, mestre de classes de Brisaverde. Treinei heróis por quarenta invernos.'],['aldo',`Volte quando chegar ao nível 10 (você está no ${P.lvl}). Então escolherá seu caminho: Guardião, Arcanista, Patrulheiro, Clérigo ou Ladino.`]]);return}
+ if(c==='aprendiz')return clsMenu();
+ if(!AU.cls2&&P.lvl>=30)return say([['aldo',`Você dominou o caminho do ${CLS[c][0]}. Está pronto para se tornar ${CLS2[c]}!`],['aldo','Todos os bônus da classe ficam 60% mais fortes, a habilidade causa +50% de dano e recarrega 25% mais rápido.']],()=>{AU.cls2=1;dirty();clampHP();SFX.lvl();addFx('v_pillar',P.x,P.y+4,1.2,.8);toast(`Classe avançada: ${CLS2[c]}!`,'up5');checkAch();renderHUD()});
+ say([['aldo',AU.cls2?`Um ${CLS2[c]} em Brisaverde! Use bem a ${CLS[c][1]} (tecla R).`:`Continue treinando, ${CLS[c][0]}. No nível 30, eu te promovo a ${CLS2[c]}.`]])}
+function clsMenu(){openMenu('Mestre Aldo — escolha sua classe',`<p class="note" style="margin:0 0 8px">A escolha é permanente. Cada classe dá bônus passivos e uma habilidade especial na tecla <b>R</b>. No nível 30 ela evolui.</p>`+
+ Object.entries(CLS).filter(([k])=>k!=='aprendiz').map(([k,[n,sk,ic,d,mp,cd]])=>`<div class="row">${icon(ic,40)}<div class="t"><b>${n}</b> <small>→ ${CLS2[k]} no Nv. 30</small><small>${d}</small><small>Habilidade: <b>${sk}</b> · ${mp} MP · recarga ${cd} s</small></div><button class="btn sm" data-cl="${k}">Escolher</button></div>`).join(''),'cls');
+ $('#mbody').onclick=e=>{const b=e.target.closest('[data-cl]');if(!b)return;AU.cls=b.dataset.cl;dirty();clampHP();closeMenu();SFX.lvl();addFx('v_pillar',P.x,P.y+4,1.2,.8);say([['aldo',`Que assim seja, ${CLS[AU.cls][0]}! Sua nova técnica: ${CLS[AU.cls][1]}. Use com a tecla R (ou o último botão da barra).`]]);checkAch();renderHUD()}}
+/* --- forja avançada --- */
+const forgeCost0=forgeCost;
+forgeCost=function(set,type){if(['bronze','iron','steel'].includes(set))return forgeCost0(set,type);const k={sword:3,axe:4,spear:3,bow:2,staff:2,shield:3,helmet:2,armor:4,gloves:1,boots:2,cloak:0,ring:1,amulet:1}[type];
+ const c={coins:{ranger:140,mage:180,knight:230}[set]};if(type==='cloak')c.cloth=4;
+ if(set==='ranger'){if(k)c.ore_ag=k;c.leather=2;c.fang=3;c.crystal=1}
+ if(set==='mage'){c.ore_ag=Math.max(1,Math.ceil(k/2));c.crystal=2;c.essence=2;c.mush_b=2}
+ if(set==='knight'){if(k)c.ore_fe=k+2;c.ore_ag=Math.max(1,k);c.cbone=1;c.gem=1;c.crystal=2}return c};
+/* --- missões novas --- */
+SIDEPOOL.push({id:'s13',n:'Javalis furiosos',k:'kill',tg:'boar',need:6,lv:4,rw:[80,110]},{id:'s14',n:'Abelhas no pomar',k:'kill',tg:'bee',need:8,lv:4,rw:[70,90]},
+ {id:'s15',n:'Cogumelos andantes',k:'kill',tg:'mush',need:6,lv:5,rw:[80,100]},{id:'s16',n:'Plantas carnívoras',k:'kill',tg:'plant',need:4,lv:7,rw:[110,150]},
+ {id:'s17',n:'Golens de pedra',k:'kill',tg:'rgolem',need:5,lv:13,rw:[200,300,'crystal',1]},{id:'s18',n:'Espíritos de fogo',k:'kill',tg:'fspirit',need:6,lv:15,rw:[220,340,'crystal',1]},
+ {id:'s19',n:'Ladinos da caverna',k:'kill',tg:'rogue',need:5,lv:17,rw:[260,380,'crystal',2]},{id:'s20',n:'Gigantes de rocha',k:'kill',tg:'giant',need:3,lv:19,rw:[320,480,'crystal',2]},
+ {id:'s21',n:'Presas para o Brando',k:'item',tg:'fang',need:6,lv:3,rw:[60,60]},{id:'s22',n:'Gosma para o Teo',k:'item',tg:'goo',need:8,rw:[35,30]},
+ {id:'s23',n:'Prata para joias',k:'item',tg:'ore_ag',need:4,lv:8,rw:[110,120]},{id:'s24',n:'Mel para a Rosa',k:'item',tg:'honey',need:3,lv:3,rw:[60,50]},
+ {id:'s25',n:'Frutas silvestres',k:'item',tg:'berry',need:6,rw:[40,35]},{id:'s26',n:'Abóboras da horta',k:'item',tg:'pumpkin',need:2,lv:3,rw:[70,60]},
+ {id:'s27',n:'Pescador de primeira',k:'stat',tg:'fcnt',need:5,ic:'x_rod',d:'Pesque',rw:[60,60]},{id:'s28',n:'Mestre-cuca',k:'stat',tg:'cooked',need:3,lv:3,ic:'g_food2',d:'Cozinhe',rw:[80,80]},
+ {id:'s29',n:'Colheita farta',k:'stat',tg:'harv',need:6,lv:3,ic:'n_carrot',d:'Colha',rw:[90,90]},{id:'s30',n:'Caçador da Guilda',k:'stat',tg:'gdone',need:2,lv:8,ic:'mk_battle',d:'Complete caçadas',rw:[150,200,'crystal',1]},
+ {id:'s31',n:'Essência sombria',k:'item',tg:'essence',need:4,lv:12,rw:[180,220]},{id:'s32',n:'Desafio da Fenda',k:'stat',tg:'fenda',need:5,lv:6,ic:'d_circ_p',d:'Vença andares',rw:[200,300,'crystal',2]});
+const statVal=t=>({fcnt:AU.fcnt,cooked:AU.cooked,harv:AU.harv,gdone:AU.guild.done,fenda:AU.fendaTot})[t]||0;
+/* --- Fenda Infinita --- */
+let FD=null;
+function buildFenda(){const m=mkMap('fenda',24,18,{kind:'dun',name:'Fenda Infinita',tex:['f_stone','w_dungeon','f_cave','f_dungeon'],wallId:1,dark:1,mult:1});useMap(m);G.fill(1);
+ for(let y=2;y<=15;y++)for(let x=2;x<=21;x++)G[ix(x,y)]=(x>=9&&x<=14&&y>=6&&y<=11)?3:0;
+ put('d_circ_p',11.5,10.4,3.2,null,{flat:1});for(const[x,y]of[[4,4],[19,4],[4,13],[19,13]]){put('d_pillar',x+.5,y+1,.9,[x,y,1,1]);put('n_brazier',x+.5+(x<10?1.2:-1.2),y+1,.7,null,{light:1})}
+ put('e_portal',11.8,16,1.9,[11,15,2,1],{fendaExit:1});m.entry=[11.8*T,14.2*T]}
+function fendaTiers(n){const p=['slime','bat','wolf','goblin','boar','bee','mush'];if(n>4)p.push('skeleton','plant','rgolem');if(n>9)p.push('fspirit','rogue','giant');if(n>14)p.splice(0,4);return p}
+function fendaFloor(n){FD={n,clear:0};foes=foes.filter(()=>false);map.foes=foes;map.mult=1+(n-1)*.3;map.name=`Fenda Infinita — Andar ${n}`;updWxLabel();
+ const pool=fendaTiers(n),spot=()=>{for(let i=0;i<40;i++){const x=(3+Math.random()*18)*T,y=(3+Math.random()*9)*T;if(Math.hypot(x-P.x,y-P.y)>160)return[x,y]}return[12*T,5*T]};
+ if(n%5===0){const B=['ogre','spider','necro','dk','ent','golem','cgolem'],b=B[(n/5-1)%B.length],[x,y]=spot(),e=spawn(b,x,y,-1),f=.3+n*.045;e.hp=e.mhp=Math.round(e.d.hp*f);e.dmg=e.d.dmg*(.6+n*.03);e.xp=Math.round(e.d.xp*f);
+  for(let i=0;i<Math.min(4,1+n/10);i++){const[x2,y2]=spot();spawn(pick(pool),x2,y2,-1)}toast(`Andar ${n}: ${e.d.name} guarda a passagem!`,'mk_skull')}
+ else{for(let i=0;i<4+Math.min(9,n);i++){const[x,y]=spot();spawn(pick(pool),x,y,-1)}toast(`Fenda Infinita — Andar ${n}`,'d_circ_p')}}
+function updFenda(){if(map.id!=='fenda'||!FD||FD.clear||foes.some(e=>!e.dead))return;FD.clear=1;const n=FD.n;AU.fendaTot++;const nb=n>AU.fendaBest;if(nb)AU.fendaBest=n;
+ const c=10+n*7;P.coins+=c;gainXP(25+n*14);SFX.lvl();let msg=`Andar ${n} vencido! +${c} moedas`;
+ if(n%5===0){const cr=Math.ceil(n/5);addItem('crystal',cr,true);const st=n>=30?'legend':n>=20?pick(['shadow','knight']):n>=10?pick(['knight','mage','ranger']):pick(['steel','ranger']);addGear(rollGear('gear:'+st),true);msg+=` · ${cr} cristais e um equipamento!`}
+ toast(msg+(nb?' (novo recorde!)':''),'ic_quest');checkAch();renderHUD()}
+function fendaMenu(exit){if(exit){const cl=FD&&FD.clear;openMenu('Portal da Fenda',`<p class="note" style="margin:0 0 8px">${cl?`Andar ${FD.n} vencido! Avançar fica mais difícil, mas as recompensas crescem. A cada 5 andares há um chefe com cristais e equipamento.`:'Os monstros deste andar ainda estão vivos. Sair agora encerra a escalada.'}</p><div class="pm">${cl?`<button class="btn" data-fd="next">⬆ Andar ${FD.n+1}</button>`:''}<button class="btn" data-fd="out">↩ Voltar para Brisaverde</button></div>`,'fenda');}
+ else{if(P.lvl<5){say([['kai','Uma fenda roxa no ar... sinto que ainda não sou forte o bastante (nível 5).']]);return}const ck=Math.max(1,Math.floor(AU.fendaBest/5)*5);
+  openMenu('Fenda Infinita',`<p class="note" style="margin:0 0 8px">Uma rachadura entre mundos. Cada andar traz ondas mais fortes; a cada 5 andares, um chefe. Recorde: <b>andar ${AU.fendaBest}</b>.</p><div class="pm"><button class="btn" data-fd="1">Começar do andar 1</button>${ck>1?`<button class="btn" data-fd="${ck}">Continuar do andar ${ck}</button>`:''}</div>`,'fenda')}
+ $('#mbody').onclick=e=>{const b=e.target.closest('[data-fd]');if(!b)return;const v=b.dataset.fd;closeMenu();
+  if(v==='out'){FD=null;MAPS.fenda.name='Fenda Infinita';goMap('over',59*T,56*T,'down');return}
+  const n=v==='next'?FD.n+1:+v;if(map.id==='fenda'){P.x=MAPS.fenda.entry[0];P.y=MAPS.fenda.entry[1];fendaFloor(n)}else goMap('fenda',MAPS.fenda.entry[0],MAPS.fenda.entry[1],'up',()=>fendaFloor(n))}}
+TITLES.desbravador=['Desbravador da Fenda','+8% de dano em chefes e +5% de ataque',{bossP:8,atkP:5}];
+ACH.push(['cls','Um caminho','Escolha uma classe.',()=>AU.cls!=='aprendiz',{crystal:1}],['cls2','Mestre da classe','Alcance a classe avançada.',()=>AU.cls2,{crystal:3}],
+ ['fd10','Desbravador da Fenda','Vença o andar 10 da Fenda Infinita.',()=>AU.fendaBest>=10,{title:'desbravador',crystal:2}],['fd25','Abismo sem fim','Vença o andar 25 da Fenda Infinita.',()=>AU.fendaBest>=25,{crystal:6}]);
 /* ================= save ================= */
 const SK2='kai-ruinas-save-v2',SK1='kai-ruinas-save-v1';
-function save(){try{localStorage.setItem(SK2,JSON.stringify({v:2,map:map.id,P:{x:P.x,y:P.y,dir:P.dir,lvl:P.lvl,xp:P.xp,hp:P.hp,mp:P.mp,coins:P.coins,pts:P.pts,sp:P.sp,str:P.str,vit:P.vit,int:P.int,dex:P.dex,luk:P.luk},INV,BAG,EQ,Q,SK,SIDE,kills,playTime,opened,AU}))}catch(e){}}
+function save(){try{localStorage.setItem(SK2,JSON.stringify({v:2,map:map.id==='fenda'?'over':map.id,P:{x:map.id==='fenda'?59*T:P.x,y:map.id==='fenda'?56.5*T:P.y,dir:P.dir,lvl:P.lvl,xp:P.xp,hp:P.hp,mp:P.mp,coins:P.coins,pts:P.pts,sp:P.sp,str:P.str,vit:P.vit,int:P.int,dex:P.dex,luk:P.luk},INV,BAG,EQ,Q,SK,SIDE,kills,playTime,opened,AU}))}catch(e){}}
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(SK2))}catch(e){}
  if(d){fresh();Object.assign(P,d.P);Object.assign(INV,d.INV);BAG=d.BAG||[];Object.assign(EQ,d.EQ);Object.assign(Q,d.Q);Q.frags=Object.assign({gob:0,skel:0,den:0},d.Q.frags);Q.levers=d.Q.levers||{};Q.talked=d.Q.talked||{};
   Object.assign(SK,d.SK);SIDE=Object.assign({active:[],done:0,offer:[]},d.SIDE);kills=d.kills||0;playTime=d.playTime||0;opened=d.opened||{};AU=Object.assign(freshAU(),d.AU||{});AU.guild=Object.assign(freshAU().guild,AU.guild);return MAPS[d.map]&&d.map!=='masmorra'||d.map==='masmorra'?d.map:'over'}
@@ -1209,7 +1294,7 @@ function showOver(t,txt,acts){mode='over';$('#otitle').textContent=t;$('#otext')
 function hideOver(){$('#over').classList.add('hide');mode='play'}
 function setUI(on){for(const s of['#hud','#right','#bottom','#cur'])$(s).classList.toggle('hide',!on);$('#touch').classList.toggle('hide',!(on&&isTouch))}
 const fmtTime=s=>`${Math.floor(s/60)}min ${Math.floor(s%60)}s`;
-function buildAll(){for(const k in MAPS)delete MAPS[k];map=null;seed=1337;buildOver();decoOver();buildInteriors();buildDungeon();decoDun();buildCave();decoCave();
+function buildAll(){for(const k in MAPS)delete MAPS[k];map=null;seed=1337;buildOver();decoOver();buildInteriors();buildDungeon();decoDun();buildCave();decoCave();buildFenda();
  for(const m of Object.values(MAPS))for(const n of m.npcs){n.x*=T;n.y*=T;n.hx=n.x;n.hy=n.y;n.t=Math.random()*9;n.vx=n.vy=0}}
 function toTitle(){mode='title';lia=null;ren=null;setUI(false);$('#title').classList.remove('hide');$('#bcont').disabled=!hasSave();$('#boss').classList.add('hide');buildAll();fresh();useMap(MAPS.over);P.x=36*T;P.y=60*T}
 function start(cont){audioInit();buildAll();let where=null;if(cont)where=load();if(!where){fresh();where='casa'}
@@ -1231,7 +1316,7 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  if(dlg&&dlg.ch<dlg.lines[dlg.i][1].length){const t2=dlg.lines[dlg.i][1];const before=Math.floor(dlg.ch);dlg.ch+=dt*55;if(Math.floor(dlg.ch)!==before&&Math.floor(dlg.ch)%3===0)SFX.talk();$('#dtext').textContent=t2.slice(0,Math.floor(dlg.ch))}
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  render();requestAnimationFrame(loop)}
-window.KAI={setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
+window.KAI={castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
 fetch('atlas.json').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
  $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp'});
