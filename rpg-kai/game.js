@@ -1,4 +1,4 @@
-'use strict';
+'use strict';const CHAR_H=46;
 {
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
@@ -642,11 +642,11 @@ function updRen(dt){if(!ren)return;const s=stats();ren.cd=Math.max(0,ren.cd-dt);
  const dx=tx-ren.x,dy=ty-ren.y,d=Math.hypot(dx,dy);if(Math.hypot(P.x-ren.x,P.y-ren.y)>420){ren.x=P.x+20;ren.y=P.y+6}
  ren.mv=d>10;if(ren.mv){const sp=Math.min(d*5,(tg||d>120?175:125)*s.spd);move(ren,dx/d*sp*dt,dy/d*sp*dt,6,5);if(Math.abs(dx)>4)ren.face=dx>0?1:-1}ren.anim+=dt*(ren.mv?8:2.5);
  if(tg&&ren.cd<=0&&Math.hypot(tg.x-ren.x,tg.y-ren.y)<tg.d.r+30){ren.cd=.85;ren.atkT=.22;ren.face=tg.x>ren.x?1:-1;const k=Math.sign(tg.x-ren.x)||1;damage(tg,10+P.lvl*2.6+s.atk*.3,k*.5,0,false);snd(620,.06,'sawtooth',.03,240)}}
-function drawRen_0(){const n=ren.mv?'ren_walk':'ren_walk2',a=F[n],f=a[Math.floor(ren.anim)%a.length];const sc=46/62,w=f[2]*sc,h=f[3]*sc;
+function drawRen_0(){const n=ren.mv?'ren_walk':'ren_walk2',a=F[n],f=a[Math.floor(ren.anim)%a.length];const sc=CHAR_H/a[0][3],w=f[2]*sc,h=f[3]*sc;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(ren.x,ren.y,11,4.5,0,0,7);ctx.fill();
  ctx.save();ctx.translate(ren.x,ren.y);if(ren.face>0)ctx.scale(-1,1);ctx.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,-h+2,w,h);ctx.restore();
  if(ren.atkT>0){const p=1-ren.atkT/.22,a=ren.face>0?0:Math.PI;ctx.strokeStyle=`rgba(255,200,90,${1-p})`;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.arc(ren.x,ren.y-20,24,a-1.2+p*.5,a-1.2+p*2.4);ctx.stroke()}}
-function drawLia_0(){const n=lia.mv?'lia_walk':'lia_walk2',a=F[n],f=a[Math.floor(lia.anim)%a.length];const sc=45/57,w=f[2]*sc,h=f[3]*sc;
+function drawLia_0(){const n=lia.mv?'lia_walk':'lia_walk2',a=F[n],f=a[Math.floor(lia.anim)%a.length];const sc=CHAR_H/a[0][3],w=f[2]*sc,h=f[3]*sc;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(lia.x,lia.y,11,4.5,0,0,7);ctx.fill();
  ctx.save();ctx.translate(lia.x,lia.y);if(lia.face>0)ctx.scale(-1,1);ctx.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,-h+2,w,h);ctx.restore()}
 
@@ -792,7 +792,7 @@ function drawHero_0(){const g7=HEROES[P.hero]&&HEROES[P.hero].g;if(P.swim&&!g7&&
 function drawHero0(){if(mode==='fish'&&FS&&!P.dead&&drawFishing())return;const moving=P.moving;let n,i;
  if(P.dead){n='hero_death';i=Math.min(3,Math.floor(P.dT*5))}else if(P.hurtT>0){n='hero_hurt';i=1}else{n=(moving?'hero_walk_':'hero_idle_')+P.dir;i=Math.floor(P.anim)}
  if(P.inv>0&&!P.dead&&Math.floor(clock*20)%2)ctx.globalAlpha=.45;
- const f=F[n][i%F[n].length];const sc=.72,w=f[2]*sc,h=f[3]*sc,x=P.x-w/2,y=P.y-h+2;
+ const f=F[n][i%F[n].length];const sc=.73,w=f[2]*sc,h=f[3]*sc,x=P.x-w/2,y=P.y-h+2;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y,13,5,0,0,7);ctx.fill();
  if(P.buff>0){ctx.fillStyle=`rgba(255,140,40,${.18+.08*Math.sin(clock*8)})`;ctx.beginPath();ctx.ellipse(P.x,P.y-h/2,w*.6,h*.6,0,0,7);ctx.fill()}
  if(P.roll>0&&!P.dead)drawRollKai(f,x,y,w,h);else ctx.drawImage(IMG,f[0],f[1],f[2],f[3],x,y,w,h);
@@ -824,7 +824,7 @@ function drawFoe(e){if(e.d.gold)return drawGold(e);const d=e.d,base=d.base||e.ty
  ctx.globalAlpha=1;
  if(e.type==='skelcap'&&!e.dead)sprWH('i_helmet',0,e.x-11,by-h-14,22,20);
  if(!e.dead&&e.hp<e.mhp&&!d.boss){ctx.fillStyle='#0009';ctx.fillRect(e.x-14,by-h-6,28,4);ctx.fillStyle='#e8463c';ctx.fillRect(e.x-14,by-h-6,28*e.hp/e.mhp,4)}}
-function drawNPC_0(n){if(n.hide&&n.hide())return;const a=F[n.sp];const moving=n.wander&&(n.vx||n.vy);const f=a[Math.floor(clock*(moving?7:2.5)+n.t)%a.length];const w=f[2],h=f[3];
+function drawNPC_0(n){if(n.hide&&n.hide())return;const a=F[n.sp];const moving=n.wander&&(n.vx||n.vy);const f=a[Math.floor(clock*(moving?7:2.5)+n.t)%a.length];const ns=CHAR_H/a[0][3],w=f[2]*ns,h=f[3]*ns;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(n.x,n.y,12,4.5,0,0,7);ctx.fill();ctx.drawImage(IMG,f[0],f[1],f[2],f[3],n.x-w/2,n.y-h+2,w,h);
  const b=Math.sin(clock*5)*2;if(questNPC()===n.id)bubble(n.x,n.y-h-6+b,'!');
  else if(Math.hypot(P.x-n.x,P.y-n.y)<130)bubble(n.x,n.y-h-4,'...')}
@@ -1935,6 +1935,8 @@ function titleInfo(){const b=$('#bcont');if(!slotData(SLOT)){let best=0,bt=-1;fo
  toTitle=(f=>function(){f();titleInfo()})(toTitle);
  addEventListener('keydown',e=>{if(mode==='title'&&!STORY&&$('#hpick')?.classList.contains('hide')!==false&&$('#opts').classList.contains('hide')&&e.code==='Enter'&&document.activeElement===document.body){(!$('#bcont').disabled?$('#bcont'):$('#bnew')).click()}})}
 
+/* altura padrão de todos os personagens (NPCs, aliados e heróis) */
+{const HS={kai:.73,leo:.96,sora:.63,ryo:.98,lyra:1,sylvi:1.1,brom:1.1,yuki:1.05};for(const k in HS)if(HEROES[k])HEROES[k].sc=HS[k]}
 /* ================= save ================= */
 let SK2='kai-ruinas-save-v2';const SK1='kai-ruinas-save-v1';
 function save(){try{localStorage.setItem(SK2,JSON.stringify({v:2,map:map.id==='fenda'?'over':map.id,P:{x:map.id==='fenda'?59*T:P.x,y:map.id==='fenda'?56.5*T:P.y,dir:P.dir,lvl:P.lvl,xp:P.xp,hp:P.hp,mp:P.mp,coins:P.coins,pts:P.pts,sp:P.sp,str:P.str,vit:P.vit,int:P.int,dex:P.dex,luk:P.luk,hero:P.hero||'kai'},INV,BAG,EQ,Q,SK,SIDE,kills,playTime,opened,AU}))}catch(e){}}
