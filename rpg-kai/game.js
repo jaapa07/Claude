@@ -2043,9 +2043,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=23').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=24').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=23'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=24'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2288,6 +2288,312 @@ function brlChips(p,n,col){for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random(
   U.querySelector('.fp').innerHTML=ph==='reel'?`<b>${FS.hold?'▶ Puxando':'◀ Aliviando'}</b> · ${isT()?'segure o dedo':'segure E/Espaço'} = puxa`:`${rd[0]} · ${FS.bait?'isca: '+BAITS[FS.bait][0]:'sem isca'} · ${FS.place==='lago'?'águas largas':FS.place==='lava'?'lava':'correnteza'}`;
   U.querySelector('small').textContent=isT()?(ph==='reel'?'':'Toque em qualquer lugar da tela'):'E / Espaço / clique · Esc desiste · ? ajuda'};
  window.KAI.F18={start:(a,b)=>startFish(a,b),get FS(){return FS}};
+}
+
+/* Pack 19: Expansão — Capítulos 4 a 6, nível máximo 100, conteúdo dobrado */
+{
+/* ---------- nível máximo 100 ---------- */
+const LVMAX=100,need=l=>l<30?Math.round(25*l**1.5):Math.round(25*30**1.5*(1+(l-30)*.04));
+gainXP=function(x){if(P.lvl>=LVMAX){P.xp=0;renderHUD();return}x=Math.round(x*(1+auFx().xpP/100));P.xp+=x;let up=false;
+ while(P.lvl<LVMAX&&P.xp>=need(P.lvl)){P.xp-=need(P.lvl);P.lvl++;P.pts+=3;P.sp+=1;up=true}if(P.lvl>=LVMAX)P.xp=0;
+ if(up){dirty();const s=stats();P.hp=s.mhp;P.mp=s.mmp;SFX.lvl();P.winT=1.3;emote('crown',2);if(pendingTalent())setTimeout(()=>{if(mode==='play')openTalent();else toast('Novo talento disponível! (C → Coleção)','up5')},900);
+  toast(P.lvl>=LVMAX?'NÍVEL 100! Você alcançou o nível máximo!':`Nível ${P.lvl}! +3 atributos e +1 habilidade (C)`,'up5');addFx('fx_heal',P.x,P.y-6,.6,.7);checkAch()}renderHUD()};
+
+/* ---------- recoloração (tint) de sprites ---------- */
+const TC=new Map();
+function tintImg(sx,sy,sw,sh,col){const k=col+'|'+sx+'|'+sy+'|'+sw+'|'+sh;let c=TC.get(k);if(c)return c;c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(sw));c.height=Math.max(1,Math.ceil(sh));
+ const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(IMG,sx,sy,sw,sh,0,0,sw,sh);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);if(TC.size>3000)TC.clear();TC.set(k,c);return c}
+function withTint(col,fn){if(!col)return fn();const od=CanvasRenderingContext2D.prototype.drawImage;
+ ctx.drawImage=function(im,...a){if(im===IMG&&a.length===8){const c=tintImg(a[0],a[1],a[2],a[3],col);return od.call(this,c,0,0,a[2],a[3],a[4],a[5],a[6],a[7])}return od.call(this,im,...a)};
+ try{return fn()}finally{delete ctx.drawImage}}
+{const _df=drawFoe;drawFoe=function(e){return withTint(e.d&&e.d.tint,()=>_df(e))}}
+{const _dn=drawNPC;drawNPC=function(n){return withTint(n.tint,()=>_dn(n))}}
+{const _dp=drawProp;drawProp=function(p){if(p.hideF&&p.hideF())return;if(p.glowF&&p.glowF()){const r=p.glowR||60,g=ctx.createRadialGradient(p.x,p.y-30,4,p.x,p.y-30,r);g.addColorStop(0,p.glowC||'rgba(255,230,150,.55)');g.addColorStop(1,'rgba(255,230,150,0)');ctx.fillStyle=g;ctx.fillRect(p.x-r,p.y-30-r,r*2,r*2)}
+ return withTint(p.tint,()=>_dp(p))}}
+{const _dt=drawTile;drawTile=function(x,y){_dt(x,y);const o=map.ov;if(o){const c=o[G[ix(x,y)]];if(c){ctx.fillStyle=c;ctx.fillRect(x*T,y*T,T+.6,T+.6)}}}}
+
+/* ---------- materiais, nós de coleta, conjuntos ---------- */
+Object.assign(MATS,{nevoa:['Essência da névoa','g_fluid3'],gelo:['Cristal gélido','g_cry2'],cinza:['Cinza do eclipse','g_bone2']});
+Object.assign(NODE,{nevoa:['g_fluid3',.5],gelo:['g_cry2',.6]});
+if(typeof INV==='object'&&INV)for(const k of['nevoa','gelo','cinza'])if(INV[k]==null)INV[k]=0;
+Object.assign(SETS,{aurora:['Aurora',11,4],abismo:['Abissal',14,4],eterno:['Eterno',18,4]});
+Object.assign(SETLV,{aurora:40,abismo:58,eterno:78});
+Object.assign(SETBONUS,{aurora:'+10% de ataque e magia',abismo:'+12% de crítico e +8% de ataque',eterno:'+20% de ataque, defesa e HP'});
+{const _st=stats;stats=function(){if(SC)return SC;const r=_st(),B=r.sets||{};let ch=0;
+ if(B.aurora){r.atk*=1.1;r.mag*=1.1;ch=1}if(B.abismo){r.crit=Math.min(.6,r.crit+.12);r.atk*=1.08;ch=1}if(B.eterno){r.atk*=1.2;r.def*=1.2;r.mhp*=1.2;ch=1}
+ if(ch){for(const k of['mhp','mmp','atk','mag','def'])r[k]=Math.round(r[k]);r.dr=Math.min(.75,r.def/(r.def+60)+(SK.guard||0)*.08)}return r}}
+GSHOP.push({n:'Equipamento de Aurora',d:'Peça aleatória do conjunto Aurora · rank S',ic:'q_aurora_sword',c:25,rk:'S',go:()=>addGear(rollGear('gear:aurora'))},
+ {n:'Equipamento Abissal',d:'Peça aleatória do conjunto Abissal · rank S',ic:'q_abismo_sword',c:40,rk:'S',go:()=>addGear(rollGear('gear:abismo'))});
+Object.assign(MAPN,{pantano:'Pântano de Névoa',picos:'Picos Gelados',cidadela:'Cidadela do Eclipse'});
+WHO.tomas={n:'Tomás, o cartógrafo',por:'npc_captain'};
+
+/* ---------- inimigos e chefes ---------- */
+const TN={bog:'rgba(70,120,40,.42)',mist:'rgba(170,185,210,.45)',rot:'rgba(90,40,110,.38)',ice:'rgba(140,205,255,.48)',snow:'rgba(235,242,255,.55)',ash:'rgba(120,40,160,.42)',blood:'rgba(200,30,50,.36)',gold:'rgba(255,205,70,.34)',ecl:'rgba(110,40,200,.45)'};
+Object.assign(ET,{
+ bogslime:{base:'slime',tint:TN.bog,hp:30,dmg:8,sp:38,xp:18,s:.72,r:13,ag:120,drops:[['goo',.5],['nevoa',.25],['coin',.8,3,6]]},
+ bogling:{base:'goblin',tint:TN.bog,hp:62,dmg:14,sp:62,xp:34,s:.84,r:13,ag:160,drops:[['coin',1,6,12],['nevoa',.3],['cloth',.25],['gear:aurora',.012]]},
+ mistwolf:{base:'wolf',tint:TN.mist,hp:56,dmg:13,sp:88,xp:32,s:.8,r:14,ag:170,flip:1,drops:[['fang',.5],['leather',.4],['nevoa',.2],['coin',.6,4,8]]},
+ swamplant:{base:'plant',tint:TN.rot,hp:95,dmg:14,sp:0,xp:40,s:.68,r:14,ag:220,flip:1,ai:'spit',drops:[['herb',.8],['nevoa',.35],['coin',.6,4,8]]},
+ bogmush:{base:'mush',tint:TN.rot,hp:52,dmg:11,sp:40,xp:26,s:.66,r:12,ag:130,drops:[['mush_b',.5],['mush_r',.4],['coin',.5,3,6]]},
+ snowwolf:{base:'wolf',tint:TN.snow,hp:62,dmg:14,sp:92,xp:38,s:.82,r:14,ag:180,flip:1,drops:[['fang',.5],['leather',.5],['gelo',.2],['coin',.6,6,12]]},
+ igolem:{base:'rgolem',tint:TN.ice,hp:175,dmg:18,sp:42,xp:72,s:.74,r:16,ag:180,drops:[['gelo',.45],['ore_ag',.3],['coin',.7,8,14],['gear:abismo',.01]]},
+ ispirit:{base:'fspirit',tint:TN.ice,hp:92,dmg:14,sp:72,xp:58,s:.62,r:13,fly:1,ag:230,ai:'spit',spit:'ice',drops:[['gelo',.4],['essence',.12],['coin',.6,6,12]]},
+ frostgiant:{base:'giant',tint:TN.ice,hp:265,dmg:22,sp:38,xp:115,s:.76,r:20,ag:190,drops:[['gelo',.5],['crystal',.2],['gear:aurora',.03],['coin',1,12,20]]},
+ eskel:{base:'skeleton',tint:TN.ash,hp:72,dmg:16,sp:54,xp:44,s:.84,r:13,ag:170,drops:[['bone',.5],['cinza',.3],['coin',.7,8,14],['gear:abismo',.012]]},
+ cultist:{base:'rogue',tint:TN.blood,hp:112,dmg:17,sp:74,xp:62,s:.66,r:13,ag:190,flip:1,drops:[['cloth',.35],['cinza',.35],['coin',1,10,18],['gear:abismo',.015]]},
+ shade:{base:'bat',tint:TN.ecl,hp:26,dmg:7,sp:70,xp:18,s:.64,r:12,fly:1,ag:170,drops:[['essence',.15],['cinza',.15],['coin',.6,3,6]]},
+ ecaster:{base:'nec',tint:TN.ash,hp:125,dmg:15,sp:46,xp:74,s:.85,r:14,ag:230,ai:'spit',spit:'ice',drops:[['cinza',.5],['essence',.2],['coin',.8,10,16],['gear:eterno',.006]]},
+ rainha:{base:'spider',tint:TN.bog,hp:14000,dmg:70,sp:76,xp:6000,s:1.4,r:26,ag:260,boss:1,ai:'web',name:'Rainha do Brejo',drops:[['nevoa',1,3,5],['gear:aurora',1],['crystal',1,2,3],['coin',1,300,400]]},
+ entpodre:{base:'ent',tint:TN.rot,hp:18000,dmg:78,sp:36,xp:7000,s:1.6,r:25,ag:250,boss:1,ai:'roots',name:'Ent Apodrecido',drops:[['core',1],['gear:aurora',1],['crystal',1,2,3],['coin',1,320,420]]},
+ alfa:{base:'wolf',tint:TN.mist,hp:22000,dmg:85,sp:96,xp:9000,s:1.7,r:26,ag:280,boss:1,ai:'dash',flip:1,name:'Lobo Alfa da Névoa',drops:[['gear:aurora',1],['gear:aurora',1],['nevoa',1,4,6],['crystal',1,3,4],['coin',1,500,650]]},
+ gelgig:{base:'giant',tint:TN.ice,hp:28000,dmg:110,sp:40,xp:12000,s:1.55,r:30,ag:280,boss:1,ai:'slam',name:'Gigante de Gelo',drops:[['gelo',1,4,6],['gear:aurora',1],['crystal',1,3,4],['coin',1,600,800]]},
+ sentA:{base:'rgolem',tint:TN.ice,hp:6000,dmg:70,sp:40,xp:3000,s:1.15,r:22,ag:230,boss:1,ai:'slam',name:'Sentinela de Gelo',drops:[['gelo',1,2,3],['crystal',1],['coin',1,150,220]]},
+ gglacial:{base:'cgolem',tint:TN.ice,hp:32000,dmg:120,sp:40,xp:14000,s:1.3,r:30,ag:290,boss:1,ai:'slam',shardRing:1,name:'Golem Glacial',drops:[['gelo',1,5,8],['gear:abismo',1],['crystal',1,4,5],['coin',1,700,900]]},
+ arauto:{base:'dk',tint:TN.ash,hp:36000,dmg:130,sp:66,xp:16000,s:1.5,r:20,ag:280,boss:1,ai:'dash',name:'Arauto da Cinza',drops:[['gear:abismo',1],['gear:abismo',1],['cinza',1,3,5],['crystal',1,4,6],['coin',1,900,1100]]},
+ vesper:{base:'nec',tint:TN.blood,hp:45000,dmg:150,sp:56,xp:22000,s:1.45,r:17,ag:280,boss:1,ai:'caster',name:'Vesper, a Necromante Suprema',drops:[['gear:abismo',1],['gear:eterno',1],['cinza',1,5,8],['crystal',1,5,6],['coin',1,1200,1500]]},
+ ecav:{base:'dk',tint:TN.gold,hp:50000,dmg:165,sp:68,xp:24000,s:1.55,r:21,ag:290,boss:1,ai:'dash',name:'Cavaleiro do Eclipse',drops:[['gear:abismo',1],['gear:eterno',1],['cinza',1,5,8],['crystal',1,5,6],['coin',1,1300,1600]]},
+ eclipse:{base:'dragon',tint:TN.ecl,maxY:9.6,hp:80000,dmg:190,sp:60,xp:50000,s:1,r:46,ag:340,boss:1,ai:'dragon',flip:1,name:'Ignar do Eclipse',drops:[['gear:eterno',1],['gear:eterno',1],['gear:eterno',1],['crystal',1,8,10],['coin',1,2500,3000]]}});
+ET.sentB=Object.assign({},ET.sentA);ET.sentC=Object.assign({},ET.sentA);
+const FL19={rainha:'rainhaDead',entpodre:'entpDead',alfa:'alfaDead',gelgig:'gelgigDead',sentA:'sentADead',sentB:'sentBDead',sentC:'sentCDead',gglacial:'gglacDead',arauto:'arautoDead',vesper:'vesperDead',ecav:'ecavDead',eclipse:'eclipseDead'};
+Object.assign(FLAG,FL19);
+const aliasF=()=>{if(!F||!F.wolf_walk)return;for(const k in ET){const b=ET[k].base;if(b)for(const s of['_walk','_atk','_death'])if(!F[k+s]&&F[b+s])F[k+s]=F[b+s]}};
+
+/* ---------- mapas ---------- */
+const OUTTEX=['t_grass','t_flowers','t_dirt2','t_sand','t_water','t_dirt','t_stone','t_water'];
+function trees19(dens,names,ex={}){for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=ix(x,y);if(CLR[k]||G[k]===4||SOL[k])continue;const edge=x<2||y<2||x>MW-3||y>MH-3;const p=edge?1:dens(x,y);
+ if(rnd()<p&&!TREE[ix(Math.max(0,x-1),y)]&&!(y>0&&(TREE[ix(x,y-1)]||TREE[ix(Math.max(0,x-1),y-1)]||TREE[ix(Math.min(MW-1,x+1),y-1)]))){TREE[k]=1;SOL[k]=1;
+  props.push(Object.assign({n:names[Math.floor(rnd()*names.length)],x:(x+.5)*T+(rnd()-.5)*6,y:(y+1)*T-2,s:(ex.sc||.72)+rnd()*.12,tree:1},ex.p||{}))}}
+ for(let x=0;x<MW;x++)for(const y of[0,MH-1])SOL[ix(x,y)]=1;for(let y=0;y<MH;y++)for(const x of[0,MW-1])SOL[ix(x,y)]=1}
+function wall19(y,x0,x1,gap,names,ex={}){for(let x=x0;x<=x1;x++){if(gap.includes(x))continue;const k=ix(x,y);SOL[k]=1;TREE[k]=1;CLR[k]=0;
+ props.push(Object.assign({n:names[x%names.length],x:(x+.5)*T,y:(y+1)*T-2,s:(ex.sc||.78),tree:1},ex.p||{}))}}
+function deco19(list,cnt,okG,sc){let n=0,g=0;while(n<cnt&&g++<cnt*40){const x=2+Math.floor(rnd()*(MW-4)),y=2+Math.floor(rnd()*(MH-4)),k=ix(x,y);if(SOL[k]||!okG(G[k],k))continue;const nm=list[Math.floor(rnd()*list.length)];prop(nm,x+.5,y+.9,sc||.6,false);n++}}
+const nodes19=l=>{for(const[k,x,y]of l)nodes.push({k,tx:x,ty:y,x:(x+.5)*T,y:(y+.85)*T,t:0})};
+
+function buildPantano(){const m=mkMap('pantano',64,64,{kind:'out',name:'Pântano de Névoa',tex:OUTTEX,water:[4],mult:4.5,
+  ov:{0:'rgba(28,52,22,.40)',1:'rgba(28,52,22,.40)',2:'rgba(40,32,16,.30)',3:'rgba(40,52,24,.32)',4:'rgba(60,92,30,.52)'}});useMap(m);
+ for(let i=0;i<MW*MH;i++)G[i]=rnd()<.07?1:0;
+ path([[32,62],[32,34]],1.4);path([[32,34],[10,31]],1.3);path([[32,34],[54,29]],1.3);path([[32,34],[32,14]],1.3);path([[22,33],[14,20]],1.2);
+ paint(32,57,6,4,null);paint(10,30,5,4,null);paint(54,28,5,4,null);paint(14,19,4.5,3.5,null);paint(32,7,8,5,null);paint(32,34,4,3,null);
+ for(const[x,y,rx,ry]of[[22,46,5,3],[44,44,6,4],[46,17,5,3],[7,47,3.5,5],[56,54,4,3],[24,22,3.5,2.5],[42,36,3,2]])paint(x,y,rx,ry,4);
+ const TR=['e_tree','e_tree_o','n_tree_m'],tp={tint:'rgba(20,45,30,.42)'};
+ wall19(13,0,63,[31,32,33],TR,{p:tp});m.gates.push({id:'nevoa',tiles:[[31,13],[32,13],[33,13]],kind:'bars'});for(const[x,y]of m.gates[0].tiles)SOL[ix(x,y)]=1;
+ trees19((x,y)=>y<13?.3:.2,TR,{p:tp});
+ deco19(['n7_cattail','n7_cattail2','w7_reeds2'],40,(g,k)=>g!==4&&[ix(1,0),ix(-1,0),MW,-MW].some(d=>G[k+d]===4),.7);
+ deco19(['n_mush2','e7_mush','n_stump','w7_log2','w7_drift','n_rock_m'],34,g=>g<2,.62);
+ for(let i=0;i<14;i++){const x=2+Math.floor(rnd()*60),y=2+Math.floor(rnd()*60);if(G[ix(x,y)]===4)prop('n_lily',x+.5,y+.8,.45,false,{flat:1})}
+ put('x_caravan',30,60.6,2.6,[29,59,3,2],{p19:'travel'});put('x_tent3',36.5,56.6,2.2,[35,55,3,2]);prop('x_brazier',34,57.9,.8,true,{light:1});
+ put('g_book1',38.8,57.6,.55,null,{p19:'diary',flat:1});put('w7_sign',27.5,57.8,.7,null,{p19:'sign',txt:'Pântano de Névoa. Acampamento de Tomás, o cartógrafo. Cuidado: a névoa engana até a bússola.'});
+ for(const[id,x,y]of[['w',10,30.4],['e',54,28.4],['n',14,19.4]])put('x_slantern',x,y,1.1,[Math.floor(x)-0,Math.floor(y)-1,1,1],{p19:'beacon',bid:id,glowF:()=>Q['bc_'+id],glowR:110,glowC:'rgba(255,235,160,.6)'});
+ put('n_chest_pur',7.5,34.9,1.1,[7,34,1,1],{p19:'chest',cid:'p19_p1'});put('n_chest_rd',58.5,24.9,1.1,[58,24,1,1],{p19:'chest',cid:'p19_p2'});put('n_chest_gold',32.5,3.9,1.2,[32,3,1,1],{p19:'chest',cid:'p19_p3'});
+ nodes19([['herb',28,50],['herb',40,52],['mush_b',14,40],['mush_r',50,36],['nevoa',20,26],['nevoa',46,24],['nevoa',8,40],['herb',58,40],['mush_b',36,20],['nevoa',26,9]]);
+ m.zones.push({t:['bogslime','bogmush'],x0:22,y0:38,x1:42,y1:52,n:6},{t:['bogling','mistwolf'],x0:4,y0:24,x1:20,y1:40,n:5},{t:['swamplant','bogslime'],x0:44,y0:22,x1:60,y1:40,n:5},
+  {t:['mistwolf','bogling'],x0:10,y0:15,x1:28,y1:26,n:5},{t:['bogling','swamplant','mistwolf'],x0:20,y0:2,x1:44,y1:11,n:5},{t:['bogmush','bogslime'],x0:44,y0:44,x1:60,y1:58,n:4});
+ m.uniques.push({type:'rainha',x:10,y:34,flag:'rainhaDead'},{type:'entpodre',x:54,y:32.5,flag:'entpDead'},{type:'alfa',x:32,y:6.5,flag:'alfaDead'});
+ m.entry=[33*T,58.5*T]}
+
+function buildPicos(){const m=mkMap('picos',64,64,{kind:'out',name:'Picos Gelados',tex:OUTTEX,water:[4],mult:7.5,
+  ov:{0:'rgba(236,244,255,.84)',1:'rgba(236,244,255,.84)',2:'rgba(214,226,242,.62)',3:'rgba(225,236,250,.7)',5:'rgba(210,222,240,.6)',6:'rgba(220,232,248,.5)',4:'rgba(190,230,255,.62)'}});useMap(m);
+ for(let i=0;i<MW*MH;i++)G[i]=0;
+ path([[32,62],[32,14]],1.4);path([[32,32],[12,30]],1.3);path([[32,32],[52,30]],1.3);path([[32,24],[20,18]],1.2);
+ paint(32,57,6,4,null);paint(32,42,4,3,null);paint(12,30,5,4,null);paint(52,30,5,4,null);paint(20,18,4.5,3.5,null);paint(32,8,13,5.5,null);paint(32,32,3.5,2.5,null);
+ for(const[x,y,rx,ry]of[[46,47,6,4],[16,48,5,3],[48,18,4,3],[8,14,3,4]])paint(x,y,rx,ry,4);
+ const TR=['n_pine_s','n_pine_s','n_tree_s'],tp={tint:'rgba(235,245,255,.38)'};
+ wall19(44,0,63,[31,32,33],TR,{p:tp,sc:1.05});wall19(14,0,63,[31,32,33],TR,{p:tp,sc:1.05});
+ m.gates.push({id:'glacial',tiles:[[31,14],[32,14],[33,14]],kind:'crystal'});for(const[x,y]of m.gates[0].tiles)SOL[ix(x,y)]=1;
+ trees19((x,y)=>.22,TR,{p:tp,sc:1});
+ deco19(['d_ice','n_rock_l','n_rock_m','d_stalag2'],40,g=>g<2,.7);
+ put('x_caravan',30,60.6,2.6,[29,59,3,2],{p19:'travel'});put('x_tent3',36.5,56.6,2.2,[35,55,3,2],{tint:'rgba(240,248,255,.25)'});prop('x_brazier',34,57.9,.8,true,{light:1});
+ put('w7_sign',27.5,57.8,.7,null,{p19:'sign',txt:'Picos Gelados. Ao norte, a Cidadela do Eclipse. Só os que vencem o frio passam pelo Portão Glacial.'});
+ put('x_statue_a',26,40.6,1.1,[25,39,2,1],{tint:'rgba(200,230,255,.45)'});put('x_gargoyle',38,40.6,1.1,[37,39,2,1],{tint:'rgba(200,230,255,.45)'});
+ put('mi_por2',32,3.4,2.4,[31,2,3,1],{tint:'rgba(120,40,160,.3)'});put('x_igate',26,4.4,1.4,null,{});put('x_igate',38,4.4,1.4,null,{});
+ put('n_chest_pur',8.5,25.9,1.1,[8,25,1,1],{p19:'chest',cid:'p19_i1'});put('n_chest_rd',56.5,25.9,1.1,[56,25,1,1],{p19:'chest',cid:'p19_i2'});put('n_chest_gold',44.5,9.9,1.2,[44,9,1,1],{p19:'chest',cid:'p19_i3'});
+ nodes19([['gelo',22,50],['gelo',44,36],['gelo',14,22],['crystal',50,24],['ore_ag',10,36],['ore_ag',56,34],['crystal',24,28],['gelo',40,20],['crystal',20,8],['gelo',46,6]]);
+ m.zones.push({t:['snowwolf','igolem'],x0:20,y0:46,x1:44,y1:56,n:6},{t:['snowwolf','ispirit'],x0:4,y0:24,x1:20,y1:40,n:5},{t:['igolem','frostgiant'],x0:44,y0:22,x1:60,y1:40,n:5},
+  {t:['ispirit','frostgiant'],x0:14,y0:16,x1:30,y1:28,n:5},{t:['frostgiant','ispirit','snowwolf'],x0:18,y0:5,x1:46,y1:12,n:5});
+ m.uniques.push({type:'gelgig',x:32,y:41,flag:'gelgigDead'},{type:'sentA',x:12,y:29,flag:'sentADead'},{type:'sentB',x:52,y:29,flag:'sentBDead'},{type:'sentC',x:20,y:17,flag:'sentCDead'},
+  {type:'gglacial',x:23,y:8,flag:'gglacDead'},{type:'arauto',x:41,y:7.5,flag:'arautoDead'});
+ m.entry=[33*T,58.5*T]}
+
+function buildCidadela(){const m=mkMap('cidadela',52,52,{kind:'dun',name:'Cidadela do Eclipse',tex:['f_dungeon','w_dungeon','f_stone','f_tile','f_rock','f_carpet_r'],wallId:1,dark:1,mult:11});useMap(m);
+ G.fill(1);const carve=(x0,y0,x1,y1,f=0)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)G[ix(x,y)]=f};
+ carve(20,40,32,49,0);carve(25,38,27,40,0);carve(18,26,34,38,2);carve(25,26,27,38,5);
+ carve(10,31,17,33,0);carve(3,20,14,40,4);carve(35,31,42,33,0);carve(38,20,49,40,4);
+ carve(25,22,26,25,0);carve(18,14,34,21,2);carve(25,11,26,13,0);carve(14,2,38,10,2);carve(25,3,27,10,5);
+ m.gates.push({id:'prisao',tiles:[[25,23],[26,23]],kind:'door'},{id:'trono',tiles:[[25,12],[26,12]],kind:'door'});for(const g of m.gates)for(const[x,y]of g.tiles)SOL[ix(x,y)]=1;
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(G[ix(x,y)]===1)SOL[ix(x,y)]=1;
+ put('n_st_up',26.5,49.6,1.6,[25,48,3,1],{p19:'travel'});
+ const torch=(x,y)=>put('n_walltorch',x,y,.7,null,{light:1});
+ for(const[x,y]of[[21,40],[31,40],[19,26],[33,26],[4,20],[13,20],[39,20],[48,20],[19,14],[33,14],[15,2],[37,2],[22,2],[30,2]])torch(x+.5,y-.05);
+ for(const[x,y]of[[22,45],[30,45],[20,36],[32,36],[8,37],[44,37],[20,19],[32,19],[17,8],[35,8]])put('d_brz',x+.5,y+.9,.75,[x,y,1,1],{light:1});
+ for(const[x,y]of[[21,28],[31,28],[21,34],[31,34]])put('d_pillar_b',x+.5,y+.95,.9,[x,y,1,1]);
+ for(const[x,y]of[[22,26.9],[30,26.9],[16,2.9],[36,2.9]])put('d_ban_p',x+.5,y,.8,null);
+ put('d_throne',26,3.3,1.6,[25,2,2,1]);for(const[x,y]of[[19,16],[22,16],[30,16],[33,16]])put('d_lcage',x+.5,y+.95,.8,[x,y,1,1]);
+ put('d_circ_r',8.5,27.6,2,null,{flat:1});put('d_circ_b',43.5,27.6,2,null,{flat:1});
+ for(const[x,y]of[[5,38],[12,22],[40,38],[47,22],[19,47],[31,47]])put(pick(['n_pot','n_pot2','n_sack']),x+.5,y+.9,.8,null,{brk:1});
+ put('n_chest_gold',4.5,21.9,1.2,[4,21,1,1],{p19:'chest',cid:'p19_c1'});put('n_chest_pur',48.5,21.9,1.1,[48,21,1,1],{p19:'chest',cid:'p19_c2'});put('n_chest_gold',36.5,3.9,1.3,[36,3,1,1],{p19:'chest',cid:'p19_c3'});
+ nodes19([['crystal',6,30],['crystal',46,30],['ore_ag',33,37],['sulfur',19,37],['crystal',24,15]]);
+ m.zones.push({t:['eskel','shade'],x0:21,y0:41,x1:31,y1:47,n:4},{t:['cultist','eskel','ecaster'],x0:19,y0:27,x1:33,y1:37,n:6},{t:['eskel','ecaster','shade'],x0:4,y0:22,x1:13,y1:39,n:5},
+  {t:['cultist','shade','ecaster'],x0:39,y0:22,x1:48,y1:39,n:5},{t:['eskel','cultist'],x0:19,y0:15,x1:33,y1:20,n:3});
+ m.uniques.push({type:'vesper',x:8.5,y:26.5,flag:'vesperDead'},{type:'ecav',x:43.5,y:26.5,flag:'ecavDead'},{type:'eclipse',x:26,y:6,flag:'eclipseDead'});
+ m.entry=[26.5*T,47*T]}
+
+{const _ba=buildAll;buildAll=function(){_ba();aliasF();const cur=map;buildPantano();buildPicos();buildCidadela();
+ MAPS.cidadela.npcs.push({id:'tomas',sp:'npc_captain',x:26.5*T,y:17*T,hx:26.5*T,hy:17*T,t:1,vx:0,vy:0,tint:'rgba(60,90,170,.22)',hide:()=>!Q.prisaoOpen||Q.eclipseDead});
+ MAPS.over.npcs.push({id:'tomas',sp:'npc_captain',x:31.5*T,y:58.8*T,hx:31.5*T,hy:58.8*T,t:3,vx:0,vy:0,tint:'rgba(60,90,170,.22)',hide:()=>!Q.eclipseDead});
+ useMap(MAPS.over);put('x_caravan',31.6,50.3,2.6,[30,49,3,2],{p19:'travel'});put('w7_sign',29.2,50.5,.7,null,{p19:'sign',txt:'Carroça da Guilda: Pântano de Névoa, Picos Gelados e Cidadela do Eclipse. Fale com a Capitã Brisa.'});
+ if(cur)useMap(cur);else useMap(MAPS.over)}}
+{const _s=start;start=function(c){_s(c);for(const[id,mid]of[['nevoa','pantano'],['glacial','picos'],['prisao','cidadela'],['trono','cidadela']])if(Q[id+'Open'])openGate(id,mid);sync19()}}
+
+/* ---------- história ---------- */
+const st=(cap,t,ic,tone,p)=>({cap,t,ic,tone,p,txt:p.join(' ')});
+const CAP4=[st('Capítulo 4 · I','A agulha que não mente','o_mapic0','#b07aff',['Com Ignar caído, a Aurora voltou a brilhar. Mas a bússola de Tomás não se acalmou.','Toda noite a agulha gira e para no mesmo ponto: oeste, além das colinas, onde a névoa nunca se desfaz.','O Ancião Bento reconheceu o lugar no mapa inacabado: o Pântano de Névoa. A última marca de Tomás.']),
+ st('Capítulo 4 · II','A carroça da Guilda','x_caravan','#7fdc6a',['A Capitã Brisa ofereceu a carroça da Guilda dos Caçadores para levar @ até a borda do pântano.','"Três faróis antigos seguravam a névoa", disse ela. "Se alguém conseguir acendê-los, o caminho se abre."'])];
+const CAP5=[st('Capítulo 5 · I','O frio do norte','d_ice','#9ad8ff',['O diário de Tomás terminava com uma frase escrita às pressas: "O Culto da Cinza me espera nos Picos. Eles querem o que sobrou de Ignar."','Além do pântano, as montanhas brancas guardam a estrada para a Cidadela do Eclipse.','Gigantes de gelo e sentinelas antigas vigiam o Portão Glacial.'])];
+const CAP6=[st('Capítulo 6 · I','A Cidadela do Eclipse','mi_por2','#c060ff',['A Cidadela foi erguida pelos Guardiões para vigiar o céu. Hoje pertence ao Culto da Cinza.','Vesper, a Necromante Suprema, juntou as cinzas de Ignar com a escuridão da Fenda. Ela pretende trazer o dragão de volta, mais forte do que nunca.','Em algum lugar daquelas celas, Tomás ainda espera.'])];
+const EPI2=[st('Epílogo · I','O eclipse se desfaz','dragon_walk','#c060ff',['Ignar do Eclipse caiu pela última vez. Suas cinzas se espalharam pelo vento frio e não voltaram a se juntar.','O céu sobre a Cidadela clareou, e a Aurora brilhou sobre os Picos pela primeira vez em cem anos.']),
+ st('Epílogo · II','Pai e filho','npc_captain','#ffc85a',['Na volta para Brisaverde, Tomás terminou o mapa que deixou pela metade dez anos atrás.','Na última página, desenhou duas figuras olhando o norte e escreveu: "Seguimos a luz. Juntos."']),
+ st('Epílogo · III','A lenda continua','q_eterno_sword','#7fdc6a',['O vale está em paz, mas a Fenda Infinita ainda pulsa no céu.','Dizem que só uma lenda de nível 100 consegue enxergar o fundo dela...'])];
+const QTXT2=()=>{const b=['w','e','n'].filter(k=>Q['bc_'+k]).length,s=['sentADead','sentBDead','sentCDead'].filter(k=>Q[k]).length,c=(Q.vesperDead?1:0)+(Q.ecavDead?1:0);
+ return{16:'Capítulo 4: fale com o Ancião Bento sobre a bússola de Tomás.',17:'Fale com a Capitã Brisa na praça. A carroça da Guilda leva você ao Pântano de Névoa.',
+ 18:'Pegue a carroça da Guilda (perto do portão norte da vila) e investigue o acampamento de Tomás no Pântano.',19:`Acenda os 3 Faróis de Aurora para dissipar a névoa (${b}/3).`,20:'A névoa se foi! Derrote o Lobo Alfa da Névoa no covil ao norte.',
+ 21:'Capítulo 5: viaje de carroça até os Picos Gelados.',22:'Picos Gelados: derrote o Gigante de Gelo que bloqueia o passo.',23:`Destrua as 3 Sentinelas de Gelo para abrir o Portão Glacial (${s}/3).`,
+ 24:'Derrote o Golem Glacial além do portão.',25:'Enfrente o Arauto da Cinza diante da Cidadela.',26:'Capítulo 6: viaje de carroça até a Cidadela do Eclipse.',
+ 27:`Cidadela: derrote Vesper (oeste) e o Cavaleiro do Eclipse (leste) para unir a Chave do Eclipse (${c}/2).`,28:'Abra a prisão ao norte do salão e encontre Tomás.',29:'Fale com Tomás na prisão.',
+ 30:'Derrote Ignar do Eclipse no salão do trono!',31:'Volte a Brisaverde e fale com o Ancião Bento.',32:`História concluída! Chegue ao nível 100 (você está no ${P.lvl}), vença a Fenda e as caçadas rank S.`}[Q.step]||''};
+{const _rh=renderHUD;renderHUD=function(){_rh();try{if(Q.step>=16)$('#qt').textContent=QTXT2();$('#xpb i').style.width=(P.lvl>=LVMAX?100:Math.min(100,P.xp/need(P.lvl)*100))+'%';if(P.lvl>=LVMAX){const l=$('#lv');if(!l.textContent.includes('MÁX'))l.textContent=l.textContent.replace('Nv. 100','Nv. 100 (MÁX)')}}catch(e){}}}
+const setStep=n=>{if(Q.step<n){Q.step=n;renderHUD();save()}};
+function sync19(){if(Q.step<16)return;const b=['w','e','n'].every(k=>Q['bc_'+k]);
+ if(Q.step>=19&&b){if(!Q.nevoaOpen){openGate('nevoa','pantano');Q.fogGone=1}setStep(20)}if(Q.step>=20&&Q.alfaDead)setStep(21);
+ if(Q.step>=22&&Q.gelgigDead)setStep(23);if(Q.step>=23&&Q.sentADead&&Q.sentBDead&&Q.sentCDead){if(!Q.glacialOpen)openGate('glacial','picos');setStep(24)}
+ if(Q.step>=24&&Q.gglacDead)setStep(25);if(Q.step>=25&&Q.arautoDead)setStep(26);
+ if(Q.step>=27&&Q.vesperDead&&Q.ecavDead)setStep(28);if(Q.step>=28&&Q.prisaoOpen)setStep(29);if(Q.step>=30&&Q.eclipseDead)setStep(31)}
+{const _qt=questTarget;questTarget=function(){const s=Q.step;if(s<16||s>=32)return _qt();
+ const loc={17:['over',29.3*T,54.6*T],18:['pantano',38.8*T,57.6*T],19:null,20:['pantano',32*T,6.5*T],21:['picos',33*T,58*T],22:['picos',32*T,41*T],23:null,24:['picos',23*T,8*T],25:['picos',41*T,7.5*T],
+  26:['cidadela',26.5*T,47*T],27:null,28:['cidadela',25.5*T,24*T],29:['cidadela',26.5*T,17*T],30:['cidadela',26*T,6*T],31:['over',33.5*T,58.6*T],16:['over',33.5*T,58.6*T]};
+ let t=loc[s];if(s===18&&map.id==='over')t=['pantano',0,0];
+ if(s===19){const k=['w','e','n'].find(k=>!Q['bc_'+k]);t=['pantano',...({w:[10,30.4],e:[54,28.4],n:[14,19.4]}[k]||[32,14]).map(v=>v*T)]}
+ if(s===23){const u=[['sentADead',12,29],['sentBDead',52,29],['sentCDead',20,17]].find(u=>!Q[u[0]]);t=u?['picos',u[1]*T,u[2]*T]:null}
+ if(s===27)t=!Q.vesperDead?['cidadela',8.5*T,26.5*T]:['cidadela',43.5*T,26.5*T];
+ if(!t)return null;if(t[0]===map.id)return[t[1],t[2]];
+ if(map.kind==='in')return[map.exitX,(MH-.5)*T];
+ if(map.id==='over')return[31.6*T,50.6*T];if(MAPS[map.id]&&['pantano','picos'].includes(map.id))return[30*T,59.5*T];if(map.id==='cidadela')return[26.5*T,48.5*T];
+ if(map.id==='caverna')return[23.5*T,41.5*T];if(map.id==='masmorra')return[27.5*T,43.2*T];return null}}
+{const _qn=questNPC;questNPC=function(){if(Q.step===16||Q.step===31)return'elder';if(Q.step===17)return'captain';if(Q.step===29)return'tomas';return _qn()}}
+{const _jh=journalHTML;journalHTML=function(){const li=(ok,t)=>`<div class="row">${icon(ok?'ic_quest':'ic_journal',26)}<div class="t" style="${ok?'text-decoration:line-through;opacity:.6':''}">${t}</div></div>`;
+ const add=`<h3>Capítulo 4: O Pântano de Névoa</h3>${li(Q.step>=17,'Ouvir o Ancião sobre a bússola de Tomás')}${li(Q.step>=19,'Encontrar o acampamento de Tomás')}${li(Q.bc_w,'Acender o Farol do Oeste (Rainha do Brejo)')}${li(Q.bc_e,'Acender o Farol do Leste (Ent Apodrecido)')}${li(Q.bc_n,'Acender o Farol do Norte')}${li(Q.alfaDead,'Derrotar o Lobo Alfa da Névoa')}
+ <h3>Capítulo 5: Os Picos Gelados</h3>${li(Q.gelgigDead,'Derrotar o Gigante de Gelo')}${li(Q.sentADead&&Q.sentBDead&&Q.sentCDead,'Destruir as 3 Sentinelas de Gelo')}${li(Q.gglacDead,'Derrotar o Golem Glacial')}${li(Q.arautoDead,'Derrotar o Arauto da Cinza')}
+ <h3>Capítulo 6: A Cidadela do Eclipse</h3>${li(Q.vesperDead,'Derrotar Vesper, a Necromante Suprema')}${li(Q.ecavDead,'Derrotar o Cavaleiro do Eclipse')}${li(Q.prisaoOpen,'Abrir a prisão')}${li(Q.step>=30,'Reencontrar Tomás')}${li(Q.eclipseDead,'Derrotar Ignar do Eclipse')}${li(Q.step>=32,'Voltar para casa')}
+ <h3>Lenda de Valdoria</h3>${li(P.lvl>=LVMAX,`Chegar ao nível 100 (${P.lvl}/100)`)}`;
+ const h=_jh(),i=h.indexOf('<h3>Desafios</h3>');return Q.step>=16?(i>=0?h.slice(0,i)+add+h.slice(i):h+add):h}}
+
+/* ---------- conversas ---------- */
+{const _tk=talk;talk=function(n){const id=n.id;
+ if(id==='elder'&&Q.step===16){SFX.talk();say([['elder','Kai... essa bússola. Eu reconheceria esse arranhão em qualquer lugar. Era do seu pai.'],['kai','A agulha não para de apontar para o oeste. Para além das colinas.'],['elder','O Pântano de Névoa. Tomás marcou esse lugar no mapa antes de sumir.'],['elder','Fale com a Capitã Brisa. A Guilda tem uma carroça que vai até a borda do pântano.']],()=>playStory(CAP4,()=>{setStep(17);toast('Capítulo 4: O Pântano de Névoa','o_mapic0')}));return}
+ if(id==='captain'&&Q.step===17){SFX.talk();say([['captain','O Pântano de Névoa? Ninguém volta de lá desde que a névoa engrossou.'],['captain','Mas quem derrubou Ignar merece a nossa melhor carroça. Ela fica perto do portão norte da vila.'],['captain','Lá dentro, procure os três Faróis de Aurora. Os antigos diziam que eles seguram a névoa.']],()=>{setStep(18);toast('A carroça da Guilda está liberada (portão norte da vila)','x_caravan')});return}
+ if(id==='tomas'&&map.id==='cidadela'){SFX.talk();if(Q.step<=29){say([['tomas','...Quem está aí? Essa voz...'],['kai','Pai! Sou eu! Segui a sua bússola até aqui!'],['tomas','Dez anos... Você cresceu tanto. Me perdoe por ter partido sem explicar.'],
+   ['tomas','Vesper usou meus mapas para achar as cinzas de Ignar. Ela já começou o ritual no salão do trono.'],['tomas','Tome a minha chave mestra. Ela abre a porta do trono. Termine isso, e depois a gente volta para casa. Juntos.']],()=>{if(!Q.tronoOpen)openGate('trono','cidadela');setStep(30);addItem('crystal',3);toast('A porta do salão do trono se abriu!','n_door_j')})}
+  else say([['tomas','Estou logo atrás de você. Ignar do Eclipse está no salão do trono!']]);return}
+ if(id==='tomas'&&map.id==='over'){SFX.talk();say(pick([[['tomas','Terminei o mapa de Valdoria. Agora tem duas assinaturas nele: a minha e a sua.']],[['tomas','A Fenda ainda pulsa lá no alto. Se for subir, leve poções. Muitas.']],[['tomas','Seu nível me impressiona. Mas uma lenda de verdade chega ao nível 100!']]]));return}
+ if(id==='elder'&&Q.step===31){SFX.talk();say([['elder','Kai! E... Tomás?! Pelos Guardiões, você o trouxe de volta!'],['tomas','Bento, velho amigo. Meu filho atravessou o pântano, as montanhas e a Cidadela para me buscar.'],['elder','Brisaverde vai celebrar por uma semana inteira!']],()=>{setStep(32);addItem('crystal',5);P.coins+=2000;SFX.lvl();checkAch();save();
+   showOver('História concluída!',`Tomás voltou para casa e o Eclipse se desfez. Nível ${P.lvl} · ${kills} inimigos · ${fmtTime?fmtTime(playTime):''}. Agora chegue ao nível 100, vença a Fenda e as caçadas rank S.`,[['Continuar a aventura',()=>{hideOver();renderHUD()}]])});return}
+ return _tk(n)}}
+
+/* ---------- interações ---------- */
+const DEST=[['over','Brisaverde','Vila e campos',0,[31.6,52]],['pantano','Pântano de Névoa','Capítulo 4 · recomendado Nv. 28+',18,[33,58.5]],['picos','Picos Gelados','Capítulo 5 · recomendado Nv. 42+',21,[33,58.5]],['cidadela','Cidadela do Eclipse','Capítulo 6 · recomendado Nv. 60+',26,[26.5,47]]];
+function travelMenu(){const h=`<p class="note" style="margin:0 0 8px">A carroça da Guilda leva você entre as regiões já descobertas.</p>`+DEST.map(([id,n,d,s])=>{const ok=Q.step>=s,here=map.id===id;
+  return `<div class="row">${icon(id==='over'?'g_map0':id==='pantano'?'n7_cattail':id==='picos'?'d_ice':'mi_por2',34)}<div class="t"><b>${n}</b><small>${ok?d:'Ainda bloqueado: siga a história'}</small></div><button class="btn sm" data-tv="${id}" ${!ok||here?'disabled':''}>${here?'Você está aqui':'Viajar'}</button></div>`}).join('');
+ openMenu('Carroça da Guilda',h);$('#mbody').onclick=e=>{const t=e.target.closest('[data-tv]');if(!t)return;const d=DEST.find(x=>x[0]===t.dataset.tv);closeMenu();SFX.open();
+  goMap(d[0],d[4][0]*T,d[4][1]*T,'up',()=>arrive(d[0]))}}
+function arrive(id){if(id==='pantano'&&!Q.seenP){Q.seenP=1;say([['kai','Que névoa grossa... mal enxergo um palmo à frente.'],['kai','Ali! Uma barraca. Deve ser o acampamento do meu pai.']])}
+ if(id==='picos'){if(!Q.seenI){Q.seenI=1;playStory(CAP5,()=>say([['kai','Que frio! O passo ao norte está bloqueado por um gigante de gelo.']]))}setStep(22)}
+ if(id==='cidadela'){if(!Q.seenC){Q.seenC=1;playStory(CAP6,()=>say([['kai','A Cidadela do Eclipse... Pai, aguenta mais um pouco.']]))}setStep(27)}save()}
+const CH19={p19_p1:()=>{const g=rollGear('gear:aurora');addGear(g,true);INV.crystal+=2;INV.hp+=3;return `${gname(g)}, 2 cristais e 3 poções`},p19_p2:()=>{INV.nevoa+=5;INV.crystal+=2;P.coins+=400;return '5 essências da névoa, 2 cristais e 400 moedas'},
+ p19_p3:()=>{const g=rollGear('gear:aurora');addGear(g,true);INV.crystal+=3;P.coins+=600;return `${gname(g)}, 3 cristais e 600 moedas`},p19_i1:()=>{const g=rollGear('gear:aurora');addGear(g,true);INV.gelo+=4;INV.mp+=3;return `${gname(g)}, 4 cristais gélidos e 3 éteres`},
+ p19_i2:()=>{INV.gelo+=6;INV.crystal+=3;P.coins+=700;return '6 cristais gélidos, 3 cristais e 700 moedas'},p19_i3:()=>{const g=rollGear('gear:abismo');addGear(g,true);INV.crystal+=4;P.coins+=900;return `${gname(g)}, 4 cristais e 900 moedas`},
+ p19_c1:()=>{const g=rollGear('gear:abismo');addGear(g,true);INV.cinza+=5;INV.crystal+=3;return `${gname(g)}, 5 cinzas e 3 cristais`},p19_c2:()=>{const g=rollGear('gear:abismo');addGear(g,true);INV.crystal+=4;P.coins+=1200;return `${gname(g)}, 4 cristais e 1200 moedas`},
+ p19_c3:()=>{if(!Q.eclipseDead)return null;const g=rollGear('gear:eterno');addGear(g,true);INV.crystal+=8;P.coins+=3000;return `${gname(g)}, 8 cristais e 3000 moedas!`}};
+function p19Act(p){const k=p.p19;
+ if(k==='travel')return travelMenu();
+ if(k==='sign')return say([['kai','A placa diz: "'+p.txt+'"']]);
+ if(k==='diary'){SFX.open();if(Q.step<19)say([['kai','O diário do meu pai! A última página...'],['kai','"Os três Faróis de Aurora seguram a névoa: oeste, leste e norte. Os monstros do brejo tomaram dois deles."'],['kai','"Se a névoa cair, sigo para o covil ao norte. Algo grande uiva lá dentro."']],()=>{setStep(19);sync19()});
+  else say([['kai','"...o Culto da Cinza me espera nos Picos. Eles querem o que sobrou de Ignar." A letra dele treme no final.']]);return}
+ if(k==='beacon'){const id=p.bid;if(Q['bc_'+id])return toast('O farol já está aceso.','x_slantern');if(Q.step<19)return say([['kai','Um farol antigo, apagado. Talvez o acampamento ali perto explique para que serve.']]);
+  if(id==='w'&&!Q.rainhaDead)return say([['kai','A Rainha do Brejo fez ninho em volta do farol. Preciso derrotá-la primeiro.']]);if(id==='e'&&!Q.entpDead)return say([['kai','As raízes do Ent Apodrecido prendem o farol. Ele tem que cair antes.']]);
+  Q['bc_'+id]=1;SFX.lvl();addFx('fx_heal',p.x,p.y-40,1,.9);shake=6;const n=['w','e','n'].filter(k=>Q['bc_'+k]).length;toast(`Farol de Aurora aceso! (${n}/3)`,'x_slantern');
+  if(n===3)setTimeout(()=>{sync19();say([['kai','Os três faróis brilham juntos... a névoa está se abrindo!'],['kai','O portão do covil ao norte se destrancou.']])},400);save();renderHUD();return}
+ if(k==='chest'){const id=p.cid;if(opened[id])return toast('O baú está vazio');const r=CH19[id]();if(r==null)return say([['kai','Um baú selado pela magia do Eclipse. Só vai abrir quando Ignar cair.']]);opened[id]=1;SFX.open();addFx('fx_heal',p.x,p.y-6,.4,.5);say([['kai','Encontrei: '+r+'!']]);renderHUD();return}}
+const gNear=(fx,fy)=>map.gates.find(g=>!g.open&&['prisao','trono','nevoa','glacial'].includes(g.id)&&g.tiles.some(([x,y])=>Math.abs((x+.5)*T-fx)<34&&Math.abs((y+.5)*T-fy)<38));
+function gateAct(g){if(g.id==='prisao'){if(Q.vesperDead&&Q.ecavDead){openGate('prisao','cidadela');SFX.boom();shake=8;toast('As duas metades da Chave do Eclipse abriram a prisão!','n_door_j');setStep(29);say([['kai','A prisão está aberta. Pai?!']])}
+  else say([['kai',`A porta da prisão tem duas fechaduras. Preciso das duas metades da Chave do Eclipse (${(Q.vesperDead?1:0)+(Q.ecavDead?1:0)}/2).`]])}
+ else if(g.id==='trono')say([['kai','A porta do trono está selada. Só quem tem a chave mestra da Cidadela pode abrir.']]);
+ else if(g.id==='nevoa')say([['kai','O portão do covil está trancado pela névoa. Os três Faróis de Aurora precisam estar acesos.']]);
+ else if(g.id==='glacial')say([['kai','Uma barreira de gelo puro. As três Sentinelas de Gelo a mantêm de pé.']])}
+{const _ia=interact;interact=function(){if(P.swim||mode!=='play')return _ia();const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;
+ for(const n of npcs){if(n.hide&&n.hide())continue;if(Math.hypot(n.x-fx,n.y-8-fy)<46)return _ia()}
+ for(const p of props)if(p.p19&&Math.hypot(p.x-fx,p.y-10-fy)<52){p19Act(p);return}
+ const g=gNear(fx,fy);if(g){gateAct(g);return}return _ia()}}
+{const _ca=canAct;canAct=function(){if(_ca())return 1;const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;
+ for(const p of props)if(p.p19&&!(p.p19==='chest'&&opened[p.cid])&&!(p.p19==='beacon'&&Q['bc_'+p.bid])&&Math.hypot(p.x-fx,p.y-10-fy)<52)return 1;return gNear(fx,fy)?1:0}}
+
+/* ---------- mortes de chefes e progresso ---------- */
+{const _ok=onKill;onKill=function(type){_ok(type);const d=ET[type];if(d&&d.base&&d.base!==type)for(const a of SIDE.active){const s=sq(a.id);if(s.k==='kill'&&s.tg===type&&a.prog<s.need){a.prog++;if(a.prog===s.need)toast(`Missão pronta: ${s.n}. Volte ao quadro!`,'ic_quest')}}
+ const fl=FL19[type];if(!fl)return;Q[fl]=1;const msg={rainha:'A Rainha do Brejo caiu! O Farol do Oeste está livre.',entpodre:'O Ent Apodrecido desabou! O Farol do Leste está livre.',alfa:'O Lobo Alfa da Névoa foi derrotado!',
+  gelgig:'O Gigante de Gelo caiu! O passo está livre.',gglacial:'O Golem Glacial se despedaçou!',arauto:'O Arauto da Cinza caiu! O caminho para a Cidadela está aberto.',vesper:'Vesper caiu! Metade da Chave do Eclipse.',ecav:'O Cavaleiro do Eclipse caiu! Metade da Chave do Eclipse.',eclipse:'Ignar do Eclipse foi derrotado!'}[type];
+ if(msg)toast(msg,'up5');if(type.startsWith('sent')){const n=['sentADead','sentBDead','sentCDead'].filter(k=>Q[k]).length;toast(`Sentinela de Gelo destruída (${n}/3)`,'d_ice')}
+ const later=(f,ms=900)=>setTimeout(()=>{if(mode==='play')f();else setTimeout(()=>later(f,0),700)},ms);
+ if(type==='alfa')later(()=>{say([['kai','No covil do Alfa... mais uma página do diário do meu pai!'],['kai','"O Culto da Cinza me espera nos Picos. Eles querem o que sobrou de Ignar."'],['kai','Os Picos Gelados... A carroça da Guilda pode me levar até lá.']],()=>{sync19();toast('Capítulo 4 concluído! Capítulo 5: Os Picos Gelados','up5');checkAch()})});
+ else if(type==='arauto')later(()=>{say([['kai','O Arauto deixou cair um selo com o símbolo de um eclipse... e um mapa com a letra do meu pai!'],['kai','Ele está preso na Cidadela do Eclipse. Estou chegando, pai.']],()=>{sync19();toast('Capítulo 5 concluído! Capítulo 6: A Cidadela do Eclipse','up5');checkAch()})});
+ else if(type==='eclipse')later(()=>{sync19();save();SFX.lvl();playStory(EPI2,()=>{say([['tomas','Acabou, filho. Vamos para casa.']],()=>{toast('Capítulo 6 concluído! Volte a Brisaverde.','up5');checkAch()})})},1200);
+ else{sync19();checkAch()}renderHUD()}}
+
+/* ---------- visual: névoa e neve ---------- */
+const SNOW=[];
+{const _r=render;render=function(){_r();if(!map||(map.id!=='pantano'&&map.id!=='picos'))return;const W=cv.width,H=cv.height;ctx.save();ctx.setTransform(1,0,0,1,0,0);
+ if(map.id==='pantano'){const a=Q.fogGone?.22:.66,g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.16,W/2,H/2,Math.max(W,H)*.62);g.addColorStop(0,'rgba(196,214,196,0)');g.addColorStop(1,`rgba(196,214,196,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=`rgba(200,220,200,${Q.fogGone?.04:.12})`;ctx.fillRect(0,0,W,H)}
+ else{if(!SNOW.length)for(let i=0;i<110;i++)SNOW.push({x:Math.random(),y:Math.random(),s:.6+Math.random(),v:.05+Math.random()*.06,p:Math.random()*9});const u=Math.max(1,W/900);ctx.fillStyle='rgba(255,255,255,.85)';
+  for(const p of SNOW){p.y+=p.v/60;p.x+=Math.sin(clock*.8+p.p)*.0008;if(p.y>1){p.y=0;p.x=Math.random()}ctx.fillRect(p.x*W,p.y*H,2*p.s*u,2*p.s*u)}
+  ctx.fillStyle='rgba(210,230,255,.08)';ctx.fillRect(0,0,W,H)}ctx.restore()}}
+
+/* ---------- missões, caçadas, conquistas, títulos, crônicas ---------- */
+const SQ=(id,n,k,tg,need,lv,c,x,it,itn)=>({id,n,k,tg,need,lv,rw:it?[c,x,it,itn]:[c,x]});
+SIDEPOOL.push(SQ('s101','Gosma do brejo','kill','bogslime',10,28,240,1400),SQ('s102','Goblins do lodo','kill','bogling',10,30,280,1700,'crystal',1),SQ('s103','Uivos na névoa','kill','mistwolf',8,30,260,1600),
+ SQ('s104','Plantas carnívoras','kill','swamplant',6,32,300,1900),SQ('s105','Cogumelos sombrios','kill','bogmush',10,30,250,1500),SQ('s106','Matilha cinzenta','kill','mistwolf',15,36,420,2800,'crystal',2),
+ SQ('s107','Lobos da neve','kill','snowwolf',10,40,420,3000),SQ('s108','Golems de gelo','kill','igolem',8,42,480,3400,'crystal',1),SQ('s109','Espíritos do frio','kill','ispirit',8,44,500,3600),
+ SQ('s110','Gigantes congelados','kill','frostgiant',6,46,560,4200,'crystal',2),SQ('s111','Derreter a geleira','kill','igolem',15,50,700,5600,'crystal',2),SQ('s112','Ossos do Eclipse','kill','eskel',12,60,800,7000),
+ SQ('s113','Expulsar o Culto','kill','cultist',10,62,900,7600,'crystal',2),SQ('s114','Sombras aladas','kill','shade',15,60,760,6600),SQ('s115','Feiticeiros da Cinza','kill','ecaster',8,64,950,8200,'crystal',2),
+ SQ('s116','Fim do Culto da Cinza','kill','cultist',20,70,1400,12000,'crystal',3),
+ SQ('s117','Essência da névoa','item','nevoa',6,28,260,1300),SQ('s118','Frascos de névoa para o Teo','item','nevoa',15,34,520,2600,'crystal',1),SQ('s119','Cristais gélidos','item','gelo',6,40,480,3000),
+ SQ('s120','Gelo eterno para a forja','item','gelo',15,48,800,5000,'crystal',2),SQ('s121','Cinzas do Eclipse','item','cinza',6,60,850,6800),SQ('s122','Purificar as cinzas','item','cinza',15,68,1300,10000,'crystal',3),
+ SQ('s123','Cristais para o Brando','item','crystal',6,35,600,2400),SQ('s124','Prata para os faróis','item','ore_ag',10,38,520,2600),SQ('s125','Ervas do brejo','item','herb',20,28,300,1400),
+ SQ('s126','Cogumelos azuis raros','item','mush_b',10,30,320,1500),SQ('s127','Enxofre para a Guilda','item','sulfur',8,45,560,3600),SQ('s128','Couro para casacos de neve','item','leather',12,32,380,1800),
+ SQ('s129','Ossos para o ritual de proteção','item','bone',15,60,820,6400),SQ('s130','Presas para amuletos','item','fang',15,40,480,2800),SQ('s131','Tecido para bandeiras','item','cloth',12,55,700,5200),SQ('s132','Essências para a Lia','item','essence',8,50,760,5000,'crystal',2));
+BOUNTY.push({id:'b12',n:'Lodo Antigo',t:'bogslime',map:'pantano',x:22,y:50,r:'A',rw:[450,7,5]},{id:'b13',n:'Uivo Cinzento',t:'mistwolf',map:'pantano',x:12,y:36,r:'A',rw:[480,7,5]},
+ {id:'b14',n:'Bocarra Verde',t:'swamplant',map:'pantano',x:50,y:36,r:'A',rw:[520,8,5]},{id:'b15',n:'Chefe Lamacento',t:'bogling',map:'pantano',x:24,y:8,r:'S',rw:[800,10,7]},
+ {id:'b16',n:'Presa de Gelo',t:'snowwolf',map:'picos',x:14,y:36,r:'S',rw:[950,11,7]},{id:'b17',n:'Coração Frio',t:'igolem',map:'picos',x:50,y:36,r:'S',rw:[1050,12,8]},
+ {id:'b18',n:'Sopro Azul',t:'ispirit',map:'picos',x:22,y:24,r:'S',rw:[1100,12,8]},{id:'b19',n:'Montanha Viva',t:'frostgiant',map:'picos',x:40,y:9,r:'S',rw:[1300,13,9]},
+ {id:'b20',n:'Sacerdote Rubro',t:'cultist',map:'cidadela',x:8,y:36,r:'S',rw:[1600,14,9]},{id:'b21',n:'Ossada Real',t:'eskel',map:'cidadela',x:44,y:36,r:'S',rw:[1700,15,10]},
+ {id:'b22',n:'Arcano Sombrio',t:'ecaster',map:'cidadela',x:26,y:32,r:'S',rw:[2000,16,10]});
+Object.assign(TITLES,{nevoa:['Caminhante da Névoa','+8% de drop',{dropP:8}],glacial:['Coração Glacial','+10% de HP',{mhpP:10}],eclipse:['Quebra-Eclipse','+10% de ataque',{atkP:10}],lenda:['Lenda de Valdoria','+12% de ataque e +12% de HP',{atkP:12,mhpP:12}]});
+const lvA=(id,n,l,rw)=>[id,n,`Chegue ao nível ${l}.`,()=>P.lvl>=l,rw];
+ACH.push(['c4','O Pântano de Névoa','Conclua o Capítulo 4.',()=>!!Q.alfaDead,{crystal:3,title:'nevoa'}],['c5','Os Picos Gelados','Conclua o Capítulo 5.',()=>!!Q.arautoDead,{crystal:4,title:'glacial'}],
+ ['c6','A Cidadela do Eclipse','Derrote Ignar do Eclipse.',()=>!!Q.eclipseDead,{crystal:6,title:'eclipse'}],['tomas','Juntos de novo','Leve Tomás de volta para casa.',()=>Q.step>=32,{coins:2000,crystal:3}],
+ ['faro','Guardião da Luz','Acenda os 3 Faróis de Aurora.',()=>!!(Q.bc_w&&Q.bc_e&&Q.bc_n),{crystal:2}],['sent','Quebra-gelo','Destrua as 3 Sentinelas de Gelo.',()=>!!(Q.sentADead&&Q.sentBDead&&Q.sentCDead),{crystal:2}],
+ ['boss19','Caçador de lendas','Derrote os 11 chefes da expansão.',()=>Object.values(FL19).every(f=>Q[f]),{crystal:8,coins:3000}],
+ lvA('l40','Experiente',40,{crystal:3}),lvA('l50','Campeão',50,{crystal:4}),lvA('l60','Herói do vale',60,{crystal:5}),lvA('l75','Mestre de armas',75,{crystal:6}),lvA('l90','Quase uma lenda',90,{crystal:8}),
+ ['l100','Lenda de Valdoria','Chegue ao nível 100.',()=>P.lvl>=100,{crystal:15,title:'lenda'}],
+ ['aur','Brilho da Aurora','Equipe uma peça do conjunto Aurora.',()=>Object.values(EQ).some(i=>i&&i.set==='aurora'),{crystal:2}],['abi','Toque do Abismo','Equipe uma peça do conjunto Abissal.',()=>Object.values(EQ).some(i=>i&&i.set==='abismo'),{crystal:3}],
+ ['ete','Para sempre','Equipe uma peça do conjunto Eterno.',()=>Object.values(EQ).some(i=>i&&i.set==='eterno'),{crystal:4}],['bau19','Explorador do norte','Abra os 9 baús das novas regiões.',()=>Object.keys(CH19).every(k=>opened[k]),{crystal:5}],
+ ['sq50','Herói do quadro','Conclua 50 missões do quadro.',()=>SIDE.done>=50,{crystal:4}]);
+LORE.push({k:'pantano',n:'O Pântano de Névoa',ic:'n7_cattail',u:()=>Q.step>=19,d:'Um brejo a oeste de Brisaverde onde a névoa nunca se desfaz. Três Faróis de Aurora foram erguidos pelos Guardiões para segurar a névoa longe das vilas. Quando apagaram, o pântano engoliu as estradas.'},
+ {k:'farois',n:'Os Faróis de Aurora',ic:'x_slantern',u:()=>!!Q.bc_w,d:'Lanternas de pedra com um fragmento de cristal da Aurora dentro. Acesas juntas, formam um pequeno Véu que afasta a névoa e acalma as feras do brejo.'},
+ {k:'picos',n:'Os Picos Gelados',ic:'d_ice',u:()=>Q.step>=22,d:'Montanhas onde a neve nunca derrete. Sentinelas de gelo esculpidas pelos Guardiões ainda vigiam o Portão Glacial, mas a escuridão da Fenda as virou contra qualquer viajante.'},
+ {k:'culto',n:'O Culto da Cinza',ic:'cultist_walk',u:()=>Q.step>=21,d:'Seguidores que acreditam que Ignar é o verdadeiro dono do vale. Recolhem as cinzas do dragão há cem anos, esperando o dia de trazê-lo de volta.'},
+ {k:'vesper',n:'Vesper, a Necromante Suprema',ic:'nec_walk',u:()=>Q.step>=27,d:'Líder do Culto da Cinza. Aprendiz do Necromante da Masmorra, roubou os mapas de Tomás para encontrar a Cidadela e começar o ritual do Eclipse.'},
+ {k:'cidadela',n:'A Cidadela do Eclipse',ic:'mi_por2',u:()=>Q.step>=27,d:'Um observatório dos Guardiões no alto dos Picos, construído para vigiar o céu. Hoje é o templo do Culto, e o salão do trono virou altar.'},
+ {k:'tomas',n:'Tomás, o cartógrafo',ic:'npc_captain',u:()=>Q.step>=30,d:'Pai do herói. Partiu há dez anos para estudar as Ruínas e descobriu o plano do Culto. Foi preso na Cidadela, mas nunca parou de desenhar mapas nas paredes da cela.'},
+ {k:'eclipse',n:'Ignar do Eclipse',ic:'dragon_walk',u:()=>Q.step>=30,d:'As cinzas de Ignar misturadas à escuridão da Fenda. Mais forte e mais faminto que o dragão original, mas sem corpo próprio: se cair, nunca mais pode voltar.'});
+window.KAI.P19={ia:()=>interact(),dbg:()=>{const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;return props.filter(p=>p.p19).map(p=>p.p19+':'+Math.round(Math.hypot(p.x-fx,p.y-10-fy))).join(' ')+' map='+map.id+' npcs='+npcs.filter(n=>!(n.hide&&n.hide())).map(n=>n.id+':'+Math.round(Math.hypot(n.x-fx,n.y-8-fy))).join(',')},need,sync19,travelMenu,get Q(){return Q},setStep,goMap:(id,x,y)=>goMap(id,x*T,y*T,'up')};
 }
 
 }
