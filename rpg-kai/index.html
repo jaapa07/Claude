@@ -176,6 +176,13 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 #fishui .trk{flex:1;position:relative;height:26px;background:linear-gradient(90deg,#d8342c,#f08a2a 22%,#f2d23a 34%,#53c15a 42%,#53c15a 58%,#f2d23a 66%,#f08a2a 78%,#d8342c);border:2px solid #6b4b25;border-radius:13px;overflow:hidden}
 #fishui .zone{position:absolute;top:0;bottom:0;border:2px solid #eaffea;border-radius:10px;box-shadow:inset 0 0 8px #fff8;background:#7ff0a033}#fishui .mk{position:absolute;top:-2px;bottom:-2px;width:8px;margin-left:-4px;background:#2a7bd8;border:2px solid #fff;border-radius:4px;box-shadow:0 0 6px #fff}
 #fishui:not(.reel) .trk{opacity:.45}#fishui .pg{height:8px;margin:8px 0 0 42px;background:#0006;border-radius:4px;overflow:hidden}#fishui .pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd0ff,#3aa0ff)}
+#fishui .fsteps{display:flex;gap:4px;justify-content:center;margin:0 26px 8px;font-size:11px}#fishui .fsteps span{flex:1;padding:3px 2px;border-radius:6px;background:#0005;opacity:.45;white-space:nowrap}#fishui .fsteps span.on{opacity:1;background:#a5793a;color:#fff;font-weight:700}#fishui .fsteps span.ok{opacity:.8;color:#8fe39a}
+#fishui .fq,#fishui .fx{position:absolute;top:8px;width:24px;height:24px;border-radius:50%;border:2px solid #a5793a;background:#0006;color:#ffe08a;font-weight:700;font-size:13px;line-height:18px;padding:0;cursor:pointer}#fishui .fq{left:8px}#fishui .fx{right:8px}
+#fishui .fhint{font-size:15px;line-height:1.35;margin:-2px 0 8px}#fishui.bite .fhint{font-size:22px;font-weight:800;color:#fff;text-shadow:0 0 10px #ff6a4a}#fishui.bite{border-color:#ff6a4a;animation:fglow .3s infinite alternate}@keyframes fglow{to{box-shadow:0 0 26px #ff6a4acc}}
+#fishui .tlab{display:flex;justify-content:space-between;margin:2px 0 0 42px;font-size:10px;opacity:.75}#fishui:not(.reel) .fbar,#fishui:not(.reel) .tlab{display:none}
+#fishui .pg{position:relative;height:14px!important}#fishui .pg b{position:absolute;inset:0;font-size:10px;line-height:14px;color:#fff;text-shadow:0 1px 2px #000}#fishui.bite .pg i{background:linear-gradient(90deg,#ff6a4a,#ffd23f)}#fishui.wt .pg{display:none}
+#fishui .fhelp{display:none;text-align:left;font-size:13px;margin-top:8px;padding:8px 10px;background:#0006;border-radius:10px}#fishui.help .fhelp{display:block}#fishui .fhelp p{margin:5px 0}#fishui .fhelp i{display:inline-block;width:18px;height:18px;border-radius:50%;background:#a5793a;color:#fff;text-align:center;font-style:normal;font-size:11px;line-height:18px;margin-right:4px}#fishui .fhelp em{display:block;text-align:center;opacity:.6;font-size:11px}
+#fishui .mk.hold{background:#ffb020}body.fishing #touch{visibility:hidden}
 #fishui .fp{margin-top:6px;font-size:14px}#fishui small{opacity:.7}
 @media(max-height:520px){#fishui{bottom:6px;padding:6px 12px;width:min(400px,62vw)}#fishui .ft{margin-bottom:4px;font-size:14px}#fishui small{display:none}#fishui .fp{font-size:12px;margin-top:3px}#fishui .trk{height:20px}#fishui .pg{margin-top:5px}}
 .vista{position:relative;text-align:center;margin:0 auto;width:max-content;border:3px solid #a5793a;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px #0006}.vista .ic{display:block;image-rendering:pixelated}
@@ -199,7 +206,7 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
  .slot{width:34px!important;height:34px!important;border-radius:7px}.slot>span:first-child{transform:scale(.78)}.slot .k{font-size:9px}.slot .c{font-size:10px}
  #stick{left:12px;bottom:62px;width:128px;height:128px}#knob{left:31px;top:31px}
  #tbtn{right:8px;bottom:58px;transform:scale(.92);transform-origin:right bottom}
- #fishui{bottom:262px}
+ #fishui{bottom:14px}
  #boss{top:auto;bottom:320px}
 }
 /* ===== celular deitado: barra de atalhos não fica embaixo dos botões ===== */
@@ -441,7 +448,7 @@ body.lefty #tbtn{left:42px!important}
 <div id="dlg" class="cream hide"><div id="dpor"></div><div style="flex:1"><div id="dname"></div><div id="dtext"></div></div><div id="dmore">▼</div></div>
 <div id="menu" class="hide"><div id="mbox" class="cream"><header><span id="mtitle"></span><button class="x" id="mclose" aria-label="Fechar">✕</button></header><div id="mbody"></div></div></div>
 <div id="toast"></div>
-<div id="fishui" class="hide"><div class="ft"></div><div class="fbar"><div class="fic"></div><div class="trk"><div class="zone"></div><div class="mk"></div></div></div><div class="pg"><i></i></div><div class="fp"></div><small>Segure E / Espaço / toque para puxar · solte para aliviar · Esc desiste</small></div>
+<div id="fishui" class="hide"><div class="fsteps"><span>1 Lançar</span><span>2 Esperar</span><span>3 Fisgar</span><span>4 Puxar</span></div><button class="fq" aria-label="Como pescar">?</button><button class="fx" aria-label="Desistir">✕</button><div class="ft"></div><div class="fhint"></div><div class="fbar"><div class="fic"></div><div class="trk"><div class="zone"></div><div class="mk"></div></div></div><div class="tlab"><span>◀ frouxa: segure</span><span>esticada: solte ▶</span></div><div class="pg"><i></i><b></b></div><div class="fp"></div><div class="fhelp"><b>Como pescar</b><p><i>1</i> Lance a linha e <b>espere</b> sem tocar.</p><p><i>2</i> Quando a boia afundar e aparecer <b style="color:#ff6a4a">❗</b>, <b>toque rápido</b>.</p><p><i>3</i> Na barra de tensão: <b>segure</b> para puxar (marca vai →) e <b>solte</b> para aliviar (marca volta ←).</p><p><i>4</i> Mantenha a marca azul <b>dentro da faixa verde</b> até encher a barra do peixe.</p><em>Toque para fechar</em></div><small></small></div>
 <div id="fade"></div>
 <div id="over" class="hide"><div class="cream"><h2 id="otitle"></h2><p id="otext"></p><div id="oacts" class="pm"></div></div></div>
 <div id="touch" class="hide">
@@ -464,6 +471,6 @@ body.lefty #tbtn{left:42px!important}
   </div>
   <div class="tart"><div class="ring"></div><img src="hero_art.webp" alt="Kai, o aventureiro de óculos de aviador e cachecol vermelho"></div>
 </div>
-<script src="game.js?v=22"></script>
+<script src="game.js?v=23"></script>
 </body>
 </html>

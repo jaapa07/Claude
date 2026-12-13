@@ -2043,9 +2043,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=22').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=23').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=22'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=23'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2248,5 +2248,46 @@ function brlChips(p,n,col){for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random(
   else if(b.t==='iron'&&Math.random()<.3)drops.push({k:'crystal',n:1,x:p.x-8,y:p.y,t:0})}}
 // os barris voltam quando você retorna ao mapa depois de um tempo
 {const u0=useMap;useMap=function(m){const r=u0(m);for(const p of props)if(p.bar&&p.broken&&clock-p.bar.brkT>BRLRESP){const b=p.bar;p.broken=0;b.hp=b.max;b.hitT=-9;if(b.tx>=0)SOL[ix(b.tx,b.ty)]=1}return r}}
+
+/* Pack 18: pesca mais fácil de entender — passos, dicas claras, janela de fisgada maior, toque em qualquer lugar */
+{const U=$('#fishui'),isT=()=>!$('#touch').classList.contains('hide'),K=()=>isT()?'toque':'aperte E/Espaço',KS=()=>isT()?'Segure o dedo':'Segure E/Espaço';
+ const BITE=1.8,HINT={'Demorou! O peixe soltou a isca.':'Demorou! Toque assim que aparecer o ❗ — você tem quase 2 segundos.',
+  'Você puxou cedo demais e espantou o peixe.':'Puxou cedo demais! Espere o ❗ aparecer antes de tocar.',
+  'A linha arrebentou! Tensão alta demais.':'A linha arrebentou! Quando a marca for para a direita (vermelho), SOLTE.',
+  'Linha frouxa... o peixe escapou.':'Linha frouxa! Quando a marca for para a esquerda, SEGURE para puxar.',
+  'O peixe se soltou...':'O peixe se soltou... mantenha a marca azul dentro da faixa verde.'};
+ let showHelp=0;
+ const setHelp=v=>{showHelp=v;U.classList.toggle('help',!!v)};
+ U.querySelector('.fq').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();setHelp(!showHelp)});
+ U.querySelector('.fx').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(FS&&FS.phase!=='done'){FS.msg='Você recolheu a linha.';fishEnd(false)}});
+ U.querySelector('.fhelp').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();setHelp(0)});
+ addEventListener('pointerdown',e=>{if(mode!=='fish'||!FS||dlg)return;if(e.target.closest('#fishui,#touch,#stick,#tbtn,#hud,#right,#bottom,.menu,.modal,button'))return;fishPress(1)});
+ const _st=startFish;startFish=function(a,b){_st(a,b);if(mode==='fish'){document.body.classList.add('fishing');if(!AU.ftut){AU.ftut=1;setHelp(1)}else setHelp(0);fishDraw()}};
+ const _fe=fishEnd;fishEnd=function(ok){if(FS&&!ok&&FS.msg&&HINT[FS.msg])FS.msg=HINT[FS.msg];document.body.classList.remove('fishing');setHelp(0);return _fe(ok)};
+ const _fp=fishPress;fishPress=function(ptr){if(!FS)return;if(showHelp&&FS.phase!=='bite'&&FS.phase!=='reel'){setHelp(0);return}
+  if(FS.phase==='wait'||FS.phase==='cast'){FS.early++;FS.warnT=1.4;if(FS.early>=3){FS.msg='Você puxou cedo demais e espantou o peixe.';return fishEnd(false)}snd(220,.08,'square',.04);fishDraw();return}
+  const was=FS.phase;_fp(ptr);if(was==='bite'&&FS&&FS.phase==='reel'){setHelp(0);toast('Fisgou! Agora segure e solte para controlar a linha.')}};
+ const _tk=fishTick;fishTick=function(dt){const p=FS&&FS.phase;if(FS&&FS.warnT>0)FS.warnT-=dt;_tk(dt);
+  if(FS&&p!=='bite'&&FS.phase==='bite'){FS.t=BITE;try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}if(showHelp)setHelp(0);fishDraw()}
+  else if(FS&&(FS.phase==='bite'||FS.phase==='wait'||FS.phase==='cast'))fishDraw();
+  if(!FS||mode!=='fish')document.body.classList.remove('fishing')};
+ fishDraw=function(){if(!FS)return;const ph=FS.phase,rd=RODS[FS.rod-1],si={cast:0,wait:1,bite:2,reel:3,done:3}[ph];
+  U.querySelectorAll('.fsteps span').forEach((e,i)=>{e.className=i===si?'on':i<si?'ok':''});
+  U.classList.toggle('bite',ph==='bite');U.classList.toggle('reel',ph==='reel');U.classList.toggle('wt',ph==='cast'||ph==='wait');
+  const ft=U.querySelector('.ft'),h=U.querySelector('.fhint');
+  if(ph==='cast'){ft.textContent='🎣 Lançando a linha...';h.innerHTML='Espere a boia cair na água.'}
+  else if(ph==='wait'){ft.textContent='⏳ Esperando o peixe...';h.innerHTML=FS.warnT>0?`<b style="color:#ff8a6a">Ainda não! (${FS.early}/3)</b> Só toque quando aparecer o <b style="color:#ff6a4a">❗</b>`:`<b>Não toque ainda.</b> Quando a boia afundar e aparecer <b style="color:#ff6a4a">❗</b>, ${K()} rápido!`}
+  else if(ph==='bite'){ft.textContent='❗ MORDEU! ❗';h.textContent=isT()?'TOQUE AGORA!':'APERTE AGORA!'}
+  else{const pr=Math.round(FS.prog*100),d=FS.ten-.5,inG=Math.abs(d)<=FS.zw/2;ft.textContent='🐟 Puxe o peixe!';
+   h.innerHTML=inG?`<span style="color:#8fe39a">✔ Na faixa verde — continue assim!</span>`:d>0?`<b style="color:#ff6a4a">Muito esticada → SOLTE!</b>`:`<b style="color:#ffd23f">Muito frouxa → SEGURE!</b>`}
+  const z=U.querySelector('.zone');z.style.left=(50-FS.zw*50)+'%';z.style.width=FS.zw*100+'%';const mk=U.querySelector('.mk');mk.style.left=FS.ten*100+'%';mk.classList.toggle('hold',!!FS.hold);
+  const pi=U.querySelector('.pg i'),pb=U.querySelector('.pg b');
+  if(ph==='reel'){pi.style.width=FS.prog*100+'%';pb.textContent=`Peixe puxado: ${Math.round(FS.prog*100)}%`}
+  else if(ph==='bite'){pi.style.width=Math.max(0,FS.t/BITE)*100+'%';pb.textContent='Rápido!'}else{pi.style.width='0%';pb.textContent=''}
+  U.querySelector('.fic').innerHTML=icon(ph==='reel'?'fk_jump':rd[1],30);
+  U.querySelector('.fp').innerHTML=ph==='reel'?`<b>${FS.hold?'▶ Puxando':'◀ Aliviando'}</b> · ${isT()?'segure o dedo':'segure E/Espaço'} = puxa`:`${rd[0]} · ${FS.bait?'isca: '+BAITS[FS.bait][0]:'sem isca'} · ${FS.place==='lago'?'águas largas':FS.place==='lava'?'lava':'correnteza'}`;
+  U.querySelector('small').textContent=isT()?(ph==='reel'?'':'Toque em qualquer lugar da tela'):'E / Espaço / clique · Esc desiste · ? ajuda'};
+ window.KAI.F18={start:(a,b)=>startFish(a,b),get FS(){return FS}};
+}
 
 }
