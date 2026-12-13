@@ -165,6 +165,11 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 #bigmap{display:block;margin:0 auto;max-width:100%;image-rendering:pixelated;border:3px solid #a5793a;border-radius:8px;background:#120c1a}
 @media(max-width:900px),(max-height:520px){#tbar button span:nth-child(2){display:none}.pf .pb{padding:2px 8px 3px 16px}.pf .nv{font-size:11px;line-height:13px}.pf:not(.main) .bar{width:80px;height:9px;margin-bottom:2px}.pf:not(.main) .bar span{display:none}.pf:not(.main) .por{transform:scale(.62);margin:-12px -6px -12px -12px}.pf .bar{height:14px}.pf .bar span{font-size:10px;line-height:11px}#hud{gap:3px}#mmw,#mini{width:96px;height:96px}#quest{margin-top:16px;font-size:12px;width:min(220px,40vw)}#tbar button{width:42px;height:42px}#tbar button{width:46px;height:46px}#tbar .ic{transform:scale(.85)}.pf.main .por{width:60px;height:60px}.pf .por{width:46px;height:46px}.pf .bar{width:min(150px,30vw)}#cur{top:auto;bottom:auto}.slot{width:44px;height:44px}}
 @media(max-width:600px){#tbar{display:none}}
+#fishui{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);width:min(420px,90vw);padding:12px 16px;background:linear-gradient(#2c2219f2,#17110cf2);border:3px solid #a5793a;border-radius:14px;z-index:5;text-align:center;cursor:pointer;box-shadow:0 6px 18px #000a}
+#fishui .ft{font-weight:700;margin-bottom:8px;color:#ffe08a}#fishui .trk{position:relative;height:26px;background:#123a5a;border:2px solid #6b4b25;border-radius:13px;overflow:hidden}
+#fishui .zone{position:absolute;top:0;bottom:0;background:linear-gradient(#7ff0a0,#2fae4f);border-radius:10px}#fishui .mk{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 6px #fff}
+#fishui .fp{margin-top:6px;font-size:14px}#fishui small{opacity:.7}
+.bst{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.kv2{display:flex;align-items:center;gap:6px;padding:4px 6px;background:#0000000d;border-radius:8px;font-size:12px;line-height:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -191,6 +196,7 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 <div id="dlg" class="cream hide"><div id="dpor"></div><div style="flex:1"><div id="dname"></div><div id="dtext"></div></div><div id="dmore">▼</div></div>
 <div id="menu" class="hide"><div id="mbox" class="cream"><header><span id="mtitle"></span><button class="x" id="mclose" aria-label="Fechar">✕</button></header><div id="mbody"></div></div></div>
 <div id="toast"></div>
+<div id="fishui" class="hide"><div class="ft"></div><div class="trk"><div class="zone"></div><div class="mk"></div></div><div class="fp"></div><small>E / Espaço / toque · Esc desiste</small></div>
 <div id="fade"></div>
 <div id="over" class="hide"><div class="cream"><h2 id="otitle"></h2><p id="otext"></p><div id="oacts" class="pm"></div></div></div>
 <div id="touch" class="hide">
