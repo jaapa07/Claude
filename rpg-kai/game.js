@@ -1900,7 +1900,7 @@ function playStory(list,done,opt={}){const o=document.createElement('div');o.id=
  const kd=e=>{if(e.code==='Escape'){end()}else if(['Space','Enter','KeyE','KeyJ','ArrowRight'].includes(e.code))next();e.stopImmediatePropagation();e.preventDefault()};addEventListener('keydown',kd,true);
  o.addEventListener('pointerdown',e=>{audioInit();if(e.target.closest('.sskip')){end();return}next()});
  const ST=[];for(let k=0;k<140;k++)ST.push([Math.random(),Math.random()*.75,Math.random()*1.6+.4,Math.random()*6]);const MO=[];
- const fr=now=>{if(ended&&!o.isConnected)return;const dt=Math.min(.05,(now-last2)/1000);last2=now;S.t+=dt;const W=innerWidth,H=innerHeight,t=now/1000;
+ const fr=now=>{if(!o.isConnected){if(!ended){ended=1;removeEventListener('resize',fit);removeEventListener('keydown',kd,true);if(STORY===S)STORY=null}return}const dt=Math.min(.05,(now-last2)/1000);last2=now;S.t+=dt;const W=innerWidth,H=innerHeight,t=now/1000;
   for(let k=0;k<3;k++)tone[k]+=(toneT[k]-tone[k])*Math.min(1,dt*2);const tc=(a)=>`rgba(${tone[0]|0},${tone[1]|0},${tone[2]|0},${a})`;
   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05040b');g.addColorStop(.6,'#0b0814');g.addColorStop(1,'#130c10');c.fillStyle=g;c.fillRect(0,0,W,H);
   const rg=c.createRadialGradient(W/2,H*.28,0,W/2,H*.28,Math.max(W,H)*.7);rg.addColorStop(0,tc(.22));rg.addColorStop(1,tc(0));c.fillStyle=rg;c.fillRect(0,0,W,H);
