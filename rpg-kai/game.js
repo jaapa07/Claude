@@ -1935,7 +1935,7 @@ function optHTML(){const sl=(k,lbl,ic)=>`<div class="or"><span>${ic} ${lbl}</spa
  const sw=(k,lbl,ic,sub='')=>`<div class="or"><span>${ic} ${lbl}${sub?`<small>${sub}</small>`:''}</span><button class="sw2 ${OPT[k]?'on':''}" data-t="${k}" role="switch" aria-checked="${!!OPT[k]}"><i></i></button></div>`;
  const ch=(k,lbl,ic,vals)=>`<div class="or"><span>${ic} ${lbl}</span><span class="seg">${vals.map(([v,n])=>`<button class="${OPT[k]==v?'on':''}" data-c="${k}" data-v="${v}">${n}</button>`).join('')}</span></div>`;
  const T={som:()=>`${sl('vol','Efeitos sonoros','🔔')}${sw('mus','Música','🎵','Trilha que muda em cada região')}${sl('mvol','Volume da música','🎼')}`,
-  tela:()=>`${ch('ui','Tamanho da interface','🔍',[[0,'Auto'],[.85,'P'],[1,'M'],[1.2,'G'],[1.45,'GG']])}${sw('quest','Missão na tela','📜')}${sw('mini','Minimapa','🧭')}${sw('shake','Tremor de tela','💥','Nos golpes fortes e explosões')}${fsOK()?`<div class="or"><span>⛶ Tela cheia</span><button class="btn sm" data-fs="1">Alternar</button></div>`:''}`,
+  tela:()=>`${ch('ui','Tamanho da interface','🔍',[[0,'Auto'],[.85,'P'],[1,'M'],[1.2,'G'],[1.45,'GG']])}${sw('quest','Aviso de missão nova','📜')}${sw('mini','Minimapa','🧭')}${sw('shake','Tremor de tela','💥','Nos golpes fortes e explosões')}${fsOK()?`<div class="or"><span>⛶ Tela cheia</span><button class="btn sm" data-fs="1">Alternar</button></div>`:''}`,
   toque:()=>`${ch('btn','Tamanho dos botões','👆',[[.85,'P'],[1,'M'],[1.15,'G'],[1.3,'GG']])}${sw('lefty','Modo canhoto','🫲','Analógico à direita, botões à esquerda')}${sw('vib','Vibração','📳','Ao levar dano e em explosões')}`,
   ctrl:()=>`<div class="kgrid">${[['WASD / Setas','Andar'],['Shift','Correr'],['Espaço / J','Atacar'],['F','Esquiva'],['E','Interagir'],['K · L · U · O · H','Magias'],['R','Habilidade da classe'],['1–4','Itens rápidos'],['I · C · M · Q','Mochila · Personagem · Mapa · Missões'],['Esc','Pausa']].map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div>
    <h5>🎮 Controle</h5><div class="kgrid pad">${[['L / Direcional','Andar'],['A','Atacar / confirmar'],['B','Esquiva / voltar'],['X','Interagir'],['Y','Habilidade'],['LB · RB · RT','Fogo · Gelo · Arcano'],['LT','Correr'],['Select · Start','Mochila · Pausa']].map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div>`};
@@ -3068,6 +3068,11 @@ function draw24(n,i,flip){const a=F[n],f=a[((i%a.length)+a.length)%a.length],f0=
 {const _k=kick22;kick22=function(){const c=P.atkCD;_k();if(P.atkCD>c){P.atkT=.22;P.wt='kick'}}}
 window.faceFb24=el=>{el.onerror=null;const u=window.KAI.faceFb();if(u)el.src=u};
 window.KAI.faceFb=()=>{const f=F.h24_kai_idle&&F.h24_kai_idle[0];if(!f||!IMG2.complete)return'';const c=document.createElement('canvas');c.width=f[2];c.height=Math.round(f[3]*.6);c.getContext('2d').drawImage(IMG2,f[0],f[1],f[2],c.height,0,0,f[2],c.height);return c.toDataURL()};
+// quadro da missão principal: some da tela e só aparece por alguns segundos quando a missão muda (o Diário continua no botão Missões)
+{const qt=document.getElementById('qt'),qb=document.getElementById('quest');let tm=0,last='';
+ const peek=()=>{document.body.classList.add('qpeek');clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove('qpeek'),6000)};
+ if(qt){new MutationObserver(()=>{const t=qt.textContent;if(t&&t!==last){last=t;peek()}}).observe(qt,{childList:true,characterData:true,subtree:true})}
+ if(qb)qb.addEventListener('click',()=>{clearTimeout(tm);document.body.classList.remove('qpeek')});window.KAI.questPeek=peek}
 window.KAI.P24={S24,skin24,anim24,drawN24};
 
 }

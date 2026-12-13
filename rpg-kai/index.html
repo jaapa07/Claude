@@ -227,6 +227,8 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 #stick,#tbtn{zoom:var(--tbs,1)}
 body:has(#menu:not(.hide)) #toast{top:auto;bottom:4%}
 body.noquest #quest{display:none!important}
+body:not(.qpeek) #quest{opacity:0;visibility:hidden;pointer-events:none}
+#quest{transition:opacity .4s,visibility .4s}
 body.nomini #mmw{display:none!important}
 body.lefty #stick{left:auto!important;right:14px!important}
 body.lefty #tbtn{right:auto!important;left:14px!important}
