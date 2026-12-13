@@ -2043,9 +2043,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=19').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=20').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=19'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=20'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2156,5 +2156,46 @@ function drawSlash(){const cfg=SWD[SW.wt]||SWD.sword,p=(clock-SW.st)/(cfg.dur||.
 {const _h=drawHero;drawHero=function(...r){const cfg=SWD[SW.wt]||SWD.sword,p=(clock-SW.st)/(cfg.dur||.3),on=p>=0&&p<1&&!P.dead;
  const[dx,dy]=DIRV[SW.dir],lu=on?(p<.16?-1.2*p/.16:p<.55?-1.2+4.7*Math.sin((p-.16)/.39*Math.PI/2):3.5*(1-(p-.55)/.45)):0;
  if(on&&SW.dir==='up')drawSlash();ctx.save();ctx.translate(dx*lu,dy*lu);const out=_h(...r);ctx.restore();if(!(on&&SW.dir==='up'))drawSlash();return out}}
+
+/* Pack 16: animações desenhadas do Kai (parado, espada, magia, arco, pesca, coleta, comemorar) */
+const KA={face:'right',bow:-9,cast:-9,idle:0,lc:0,fph:'',fst:0,on:false},KTIP={0:[62,-85],7:[59,-83]},KSC=.5,KFOOT=6.7;
+function kFr(n,i){const a=F[n];return a&&a[Math.max(0,Math.min(a.length-1,i))]}
+function kDraw(n,i,flip,dy=0){const f=kFr(n,i);if(!f)return null;const w=f[2]*KSC,h=f[3]*KSC;
+ ctx.save();ctx.translate(P.x,P.y+2+KFOOT*KSC+dy);if(flip)ctx.scale(-1,1);ctx.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,-h,w,h);ctx.restore();return h-KFOOT*KSC}
+function kPose(){if(P.dead||P.swim||P.roll>0||P.hurtT>0)return null;const side=P.dir==='left'||P.dir==='right',fl=KA.face==='left';
+ const sp=(clock-SW.st)/((SWD[SW.wt]||SWD.sword).dur||.3);
+ if(sp>=0&&sp<1&&side){if(SW.wt==='staff')return['kai_cast',4+Math.min(2,Math.floor(sp*3)),fl,1];return['kai_sword',1+Math.min(6,Math.floor(sp*7)),fl,1]}
+ const bp=(clock-KA.bow)/.38;if(bp>=0&&bp<1&&side)return['kai_bow',1+Math.min(6,Math.floor(bp*7)),fl];
+ const cp=(clock-KA.cast)/.55;if(cp>=0&&cp<1)return['kai_cast',1+Math.min(6,Math.floor(cp*7)),fl];
+ if(P.winT>0)return['kai_idle',7,fl];
+ if(P.gatherT>0){const g=1-P.gatherT/.6;return['kai_craft',[1,2,2,5][Math.min(3,Math.floor(g*4))],fl]}
+ if(!P.moving&&side){if(KA.idle>8)return['kai_idle',KA.idle<8.25?4:5,fl];return['kai_idle',Math.floor(clock*1.6)%2,fl]}
+ if(!P.moving&&KA.idle>8)return['kai_idle',KA.idle<8.25?4:5,fl];
+ return null}
+{const _h0=drawHero0;drawHero0=function(){const dt=Math.max(0,Math.min(.1,clock-KA.lc));KA.lc=clock;if(P.dir==='left'||P.dir==='right')KA.face=P.dir;
+ KA.idle=(!P.moving&&mode==="play"&&!(P.atkT>0)&&!(P.gatherT>0))?KA.idle+dt:0;KA.on=false;
+ if(mode==='fish'&&FS&&!P.dead&&drawFishingK())return;
+ const ps=kPose();if(!ps)return _h0();KA.on=ps[3]===1;
+ if(P.inv>0&&!P.dead&&Math.floor(clock*20)%2)ctx.globalAlpha=.45;
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y,13,5,0,0,7);ctx.fill();
+ if(P.buff>0){ctx.fillStyle=`rgba(255,140,40,${.18+.08*Math.sin(clock*8)})`;ctx.beginPath();ctx.ellipse(P.x,P.y-22,26,26,0,0,7);ctx.fill()}
+ const h=kDraw(ps[0],ps[1],ps[2])||43;ctx.globalAlpha=1;
+ if(P.slow>0){ctx.strokeStyle='rgba(240,240,255,.7)';ctx.lineWidth=1;for(let k=0;k<4;k++){ctx.beginPath();ctx.arc(P.x,P.y-20,10+k*4,k,k+2.5);ctx.stroke()}}
+ if(!P.dead&&mode==='play'&&canAct())bubble(P.x,P.y-h-2+Math.sin(clock*6)*2,'!')}}
+function drawFishingK(){const ph=FS.phase;if(ph!==KA.fph){KA.fph=ph;KA.fst=clock}const t=clock-KA.fst,flip=FS.bx<P.x-4,sg=flip?-1:1;
+ let i=0,dy=0;if(ph==='cast')i=t<.18?1:t<.4?2:0;else if(ph==='bite'){i=0;dy=Math.sin(clock*40)*.8}else if(ph==='reel')i=7;else if(ph==='done')i=6;
+ if(ph!=='cast'&&ph!=='done'||(ph==='cast'&&i===0)){const tp=KTIP[i]||KTIP[0];const tx=P.x+sg*tp[0]*KSC,ty=P.y+2+tp[1]*KSC+KFOOT*KSC+dy;
+  const k=Math.floor(clock*6)%3,bx=FS.bx+(ph==='reel'?Math.sin(clock*9)*6:0),by=FS.by+(ph==='bite'?3:Math.sin(clock*3)*1.5);
+  ctx.strokeStyle='rgba(240,240,240,.75)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(tx,ty);ctx.quadraticCurveTo((tx+bx)/2,Math.max(ty,by)+(ph==='reel'?-4:18),bx,by-4);ctx.stroke();
+  if(ph!=='cast')sprW(ph==='bite'?'fk_rip1':ph==='reel'?'fk_rip'+k:'fk_rp'+k,bx,by+8,ph==='bite'?44:36)}
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(P.x,P.y,13,5,0,0,7);ctx.fill();
+ const h=kDraw('kai_fish',i,flip,dy)||43;
+ if(ph==='done'&&FS.catchIc){const tt=1.3-FS.t;sprW(FS.catchIc,P.x,P.y-h-4-Math.min(1,tt*3)*10,34)}
+ if(ph==='bite')bubble(P.x,P.y-h-6+Math.sin(clock*20)*2,'!');return true}
+{const _a2=attack;attack=function(){const t0=P.atkT;_a2();if(P.atkT>t0&&P.wt==='bow')KA.bow=clock}}
+{const w=f=>function(...r){const m=P.mp,c=P.atkCD;const o=f(...r);if(P.mp<m||P.atkCD>c)KA.cast=clock;return o};
+ castFire=w(castFire);castIce=w(castIce);castArcane=w(castArcane);castBolt=w(castBolt);castHeal=w(castHeal);castCls=w(castCls)}
+window.KAI.KA=KA;
+{const _ds=drawSlash;drawSlash=function(){if(KA.on&&P.hero==='kai'){const cfg=SWD[SW.wt]||SWD.sword;return}return _ds()}}
 
 }
