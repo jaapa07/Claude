@@ -66,7 +66,8 @@ for n,r in {'c_bomb':(349,834,391,876),'c_tonic':(349,872,391,914),'c_pick':(349
 # pack
 import extract3 as X3
 import extract4 as X4
-S={**X.S,**S,**X3.S,**X4.S}
+import extract5 as X5
+S={**X.S,**S,**X3.S,**X4.S,**X5.S}
 items=[(n,i,im) for n in S for i,im in enumerate(S[n])]
 items.sort(key=lambda t:-t[2].size[1]); W=2048; x=y=rowh=0; place=[]
 for n,i,im in items:
