@@ -257,7 +257,7 @@ const ET={
  fspirit:{hp:80,dmg:13,sp:70,xp:45,s:.6,r:13,fly:1,ag:220,ai:'spit',spit:'fire',drops:[['sulfur',.6],['coin',.6,3,7]]},
  rogue:{hp:100,dmg:15,sp:72,xp:42,s:.62,r:13,ag:180,flip:1,drops:[['coin',1,6,14],['cloth',.3],['gear:shadow',.04]]},
  cgolem:{hp:4200,dmg:46,sp:38,xp:1600,s:1.25,r:30,ag:280,boss:1,ai:'slam',shardRing:1,name:'Golem de Cristal',drops:[['crystal',1,3,5],['gear:legend',1],['coin',1,180,240]]},
- dragon:{maxY:8.3,hp:9000,dmg:52,sp:58,xp:4000,s:.95,r:44,ag:330,boss:1,ai:'dragon',flip:1,name:'Dragão Vermelho',drops:[['dscale',1,2,3],['legend:helmet',1],['legend:cloak',1],['legend:shield',1],['coin',1,400,520]]},
+ dragon:{maxY:8.3,hp:9000,dmg:52,sp:58,xp:4000,s:.95,r:44,ag:330,boss:1,ai:'dragon',flip:1,name:'Ignar, o Dragão Vermelho',drops:[['dscale',1,2,3],['legend:helmet',1],['legend:cloak',1],['legend:shield',1],['coin',1,400,520]]},
  gslime:{base:'slime',gold:1,hp:240,dmg:3,sp:105,xp:180,s:.75,r:13,ag:220,ai:'flee',name:'Slime Dourado',drops:[['coin',1,90,150],['crystal',1,1,2],['gear:steel',.35]]},
  golem:{hp:2600,dmg:40,sp:40,xp:1200,s:1.45,r:28,ag:300,boss:1,ai:'slam',fireRing:1,name:'Golem de Fogo',drops:[['fcrystal',1],['legend:sword',1],['legend:armor',1],['coin',1,200,260]]}};
 function spawn(type,x,y,z){const d=ET[type];const mu=d.boss?1:map.mult;const e={type,d,x,y,hx:x,hy:y,hp:Math.round(d.hp*mu),mhp:Math.round(d.hp*mu),dmg:d.dmg*(d.boss?1:(1+(mu-1)*.7)),xp:Math.round(d.xp*mu),vx:0,vy:0,kb:[0,0],t:Math.random()*5,dirx:0,diry:0,wT:0,cd:1,hurtT:0,dead:0,face:1,slow:0,zone:z,anim:Math.random()*4,slam:0,cdA:3,cdB:6};foes.push(e);return e}
@@ -374,8 +374,8 @@ function renderChar(){const s=stats();const T5=[['equip','Equipamento','i_shield
   else if(d.sk&&P.sp>0){SK[d.sk]++;P.sp--;dirty();SFX.lvl();toast(`${{fire:'Bola de Fogo',ice:'Estilhaço de Gelo',guard:'Guarda',arcane:'Explosão Arcana',bolt:'Raio',heal:'Cura'}[d.sk]} nível ${SK[d.sk]}`);renderHUD()}
   renderChar()}}
 function openPause(){openMenu('Pausa',`<div class="pm"><button class="btn" data-a="go">▶ Continuar</button><button class="btn" data-a="char">Personagem e mochila</button><button class="btn" data-a="quest">Diário de missões</button>
-  <button class="btn" data-a="opt">⚙ Opções</button>${fsOK()?'<button class="btn" data-a="fs">⛶ Tela cheia</button>':''}<button class="btn" data-a="save">Salvar jogo</button><button class="btn" data-a="title">Voltar ao título</button></div>`);
- $('#mbody').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='go')closeMenu();if(a==='opt')openOpts();if(a==='fs')toggleFS();if(a==='char')openChar('equip');if(a==='quest')openChar('quests');
+  <button class="btn" data-a="opt">⚙ Opções</button><button class="btn" data-a="lore">📜 Crônicas</button>${fsOK()?'<button class="btn" data-a="fs">⛶ Tela cheia</button>':''}<button class="btn" data-a="save">Salvar jogo</button><button class="btn" data-a="title">Voltar ao título</button></div>`);
+ $('#mbody').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='go')closeMenu();if(a==='opt')openOpts();if(a==='lore')openLore();if(a==='fs')toggleFS();if(a==='char')openChar('equip');if(a==='quest')openChar('quests');
   if(a==='save'){save();toast('Jogo salvo!');closeMenu()}if(a==='title'){save();closeMenu();toTitle()}}}
 
 /* ================= quests ================= */
@@ -446,9 +446,10 @@ function innMenu(){listMenu('Pousada do Gus',null,null,()=>[{n:'Descansar e salv
 /* ================= talking ================= */
 function talk(n){const id=n.id;SFX.talk();const f=Object.values(Q.frags).filter(Boolean).length;
  if(id==='elder'){
-  if(Q.step===0){say([['elder','Kai! Chegou bem na hora. Sonhei com as Ruínas Antigas, lá no norte da floresta.'],['elder','Dizem que guardam um portal que ninguém abre há cem anos. Só a Chave Antiga o desperta.'],
+  if(Q.step===0){say([['elder','Kai! Chegou bem na hora. Você viu o céu esta noite? A luz da Aurora mal tremia.'],['elder','É o Véu se apagando. Por isso os slimes invadem as hortas, os lobos chegam até o portão e os mortos do cemitério voltaram a andar.'],
+   ['kai','Os monstros estão mais fortes a cada noite... O que a gente pode fazer?'],['elder','Seu pai, Tomás, acreditava que a Chave Antiga podia reabrir as Ruínas do Norte e levar alguém até o coração da Aurora.'],['elder','O portal está fechado há cem anos. Só a Chave o desperta.'],
    ['elder','A chave se partiu em três fragmentos: um está com os goblins a oeste, outro com o Capitão Esqueleto no cemitério a leste...'],['elder','...e o terceiro num baú na Toca dos Lobos, ao norte do rio, a oeste.'],
-   ['kai','Parece um bom caminho novo! Vamos ver aonde ele leva.'],['elder','Não saia desarmado. Entre na forja do Brando, a oeste da praça. E veja o quadro de missões aqui ao lado: a vila sempre precisa de ajuda.']],()=>{Q.step=1;toast('Missão atualizada');renderHUD()})}
+   ['kai','Então eu vou. Por Brisaverde... e para descobrir o que aconteceu com meu pai.'],['elder','Cada fera que você derrotar deixa o vale mais seguro e você mais forte. E o que elas roubaram, minérios, couros e cristais, vira equipamento na forja.'],['elder','Não saia desarmado. Entre na forja do Brando, a oeste da praça. E veja o quadro de missões aqui ao lado: a vila sempre precisa de ajuda.']],()=>{Q.step=1;toast('Missão atualizada');renderHUD()})}
   else if(Q.dragonDead)say([['elder','O dragão caiu e a relíquia brilha na praça. Brisaverde te deve tudo, Kai. E você também, Lia!']]);
   else if(Q.relic&&Q.step<=12)say([['elder','A Relíquia Antiga! Mas veja... ela brilha mais forte quando aponto para o leste.'],['elder','Os mineiros falam de uma Caverna de Cristal além da saída leste da vila. E de um rugido que faz a terra tremer.'],['elder','Leve a relíquia: ela vai romper o selo da caverna. E não vá sozinho!'+(Q.lia?' A Lia cuida de você.':' Procure a moça de cabelo prateado perto da fonte.')]],()=>{Q.step=13;toast('Capítulo 3: A Caverna de Cristal','p_cry_b');renderHUD()});
   else if(Q.step>=13)say([['elder','A Caverna de Cristal fica a leste, depois do moinho. Cuidado com o fogo do dragão!']]);
@@ -563,12 +564,12 @@ function damage(e,amt,dx,dy,canCrit){amt*=dmgMult(e);let crit=false;if(canCrit&&
    else drops.push({k,n:a?rr(a,b):1,x:e.x+(Math.random()-.5)*20,y:e.y+(Math.random()-.5)*10,t:0})}
   if(map.kind==='dun'&&!e.d.boss&&Math.random()<.08)drops.push({k:'crystal',n:1,x:e.x,y:e.y,t:0});
   const fl=FLAG[e.type];if(fl){Q[fl]=1;if(e.d.boss){shake=14;SFX.boom()}}
-  if(e.type==='ogre'){Q.step=Math.max(Q.step,6);toast('O Ogro Guardião caiu! O portal despertou.')}
+  if(e.type==='ogre'){Q.step=Math.max(Q.step,6);toast('O Ogro Guardião caiu! O portal despertou.');setTimeout(()=>{if(mode==='play')say([['kai','O Guardião das Ruínas... corrompido pela escuridão da Fenda. O portal está acordando.'],['kai','Pai, será que você chegou até aqui?']])},1200)}
   if(e.type==='spider'||e.type==='necro')toast(`${e.d.name} derrotado! A alavanca está livre.`,'n_lever');
   if(e.type==='dk')toast('O Cavaleiro Sombrio deixou cair a Chave do Chefe!','r_bosskey');
-  if(e.type==='golem'){Q.step=Math.max(Q.step,11);toast('O Golem de Fogo desabou! A relíquia brilha no altar.','r_relic')}
-  if(e.type==='cgolem'){openGate('crystal','caverna');Q.step=Math.max(Q.step,15);toast('A barreira de cristal se partiu! O covil do dragão está aberto.','p_cry_b')}
-  if(e.type==='dragon'){Q.step=16;setTimeout(()=>{save();SFX.lvl();showOver('Capítulo 3 concluído!',`O Dragão Vermelho caiu e a Caverna de Cristal voltou a brilhar em paz. Nível ${P.lvl} · ${kills} inimigos · ${fmtTime(playTime)} de jornada. O tesouro do dragão espera no fundo do covil!`,[['Continuar explorando',hideOver],['Voltar ao título',()=>{hideOver();toTitle()}]])},1800)}
+  if(e.type==='golem'){Q.step=Math.max(Q.step,11);toast('O Golem de Fogo desabou! A relíquia brilha no altar.','r_relic');setTimeout(()=>{if(mode==='play')say([['kai','Ali está ela: a Relíquia Antiga, um pedaço vivo do coração da Aurora.'],['kai','Está quente... e pulsa mais forte quando aponto para o leste. É lá que Ignar dorme.']])},1200)}
+  if(e.type==='cgolem'){openGate('crystal','caverna');Q.step=Math.max(Q.step,15);toast('A barreira de cristal se partiu! O covil do dragão está aberto.','p_cry_b');setTimeout(()=>{if(mode==='play')say([['kai','Sinto o calor atravessando a pedra. Ignar está logo adiante.'],['kai','Cem anos esperando o Véu se apagar... Hoje isso acaba.']])},1200)}
+  if(e.type==='dragon'){Q.step=16;setTimeout(()=>{save();SFX.lvl();playStory(EPILOGO,()=>showOver('Capítulo 3 concluído!',`Ignar caiu, a Aurora voltou a brilhar e a Caverna de Cristal voltou a brilhar em paz. Nível ${P.lvl} · ${kills} inimigos · ${fmtTime(playTime)} de jornada. O tesouro do dragão espera no fundo do covil!`,[['Continuar explorando',hideOver],['Voltar ao título',()=>{hideOver();toTitle()}]]))},1800)}
   if(e.type==='ent')toast('O Ent da Floresta adormeceu. Um Núcleo Mágico ficou no chão.','r_core');
   if(e.zone>=0&&zones[e.zone]&&zones[e.zone].camp&&!Q.campDead&&foes.filter(f=>f.zone===e.zone&&!f.dead).length===0){Q.campDead=1;toast('Acampamento limpo! O baú dos goblins se soltou.')}
   renderHUD()}}
@@ -1493,7 +1494,7 @@ function p6Fx(r){if(!P.hero||P.hero==='kai')r.xpP+=10}
 function p6Apply(r){if(P.hero==='leo'){r.def*=1.1;r.mhp*=1.1}else if(P.hero==='sora'){r.spd+=.08;r.crit+=.05}}
 function heroPick(){const PS=innerWidth<=640||innerHeight<=520?56:110;let d=$('#hpick');if(!d){d=document.createElement('div');d.id='hpick';document.body.appendChild(d)}
  d.innerHTML=`<div class="cream"><h2>Escolha seu herói</h2><div class="hcards">${Object.entries(HEROES).map(([k,h])=>`<button class="hcard" data-h="${k}"><div class="hp">${k==='kai'?'<img src="hero_face.webp" alt="">':icon(h.por,PS)}</div><div class="hs">${icon(h.ic,k==='sora'?58:h.g?46:52)}</div><b>${h.n}</b><small>${h.d}</small></button>`).join('')}</div><p class="note">A história é a mesma; muda o visual, as animações e o bônus inicial.</p><button class="btn" id="hback">Voltar</button></div>`;
- d.classList.remove('hide');d.onclick=e=>{if(e.target.id==='hback'){d.classList.add('hide');return}const b=e.target.closest('[data-h]');if(!b)return;P.hero=b.dataset.h;d.classList.add('hide');start(false)}}
+ d.classList.remove('hide');d.onclick=e=>{if(e.target.id==='hback'){d.classList.add('hide');return}const b=e.target.closest('[data-h]');if(!b)return;P.hero=b.dataset.h;d.classList.add('hide');playIntro(()=>start(false))}}
 /* --- desenho dos heróis com sprite próprio --- */
 function heroAnim(){const h=P.hero;let n,i=Math.floor(P.anim),flip=false;const dir=P.dir;
  if(P.dead){n=h+'_die';if(!F[n])n=h+'_hurt';i=Math.min(F[n].length-1,Math.floor(P.dT*5));flip=dir==='left'}
@@ -1702,16 +1703,6 @@ function gpPoll(){if(!GP.on||!navigator.getGamepads)return;const g=[...navigator
  for(const k in GPMAP)if(ed(+k)){audioInit();onKey(GPMAP[k])}
  if(ed(10)){runLock=!runLock;$('#brun').classList.toggle('on',runLock)}}
 /* --- menu de opções --- */
-function optHTML(){const sl=(k,lbl,min,max,st)=>`<label class="or"><span>${lbl}</span><input type="range" data-o="${k}" min="${min}" max="${max}" step="${st}" value="${OPT[k]}"><b>${OPT[k]}</b></label>`;
- const sw=(k,lbl)=>`<label class="or"><span>${lbl}</span><button class="tg ${OPT[k]?'on':''}" data-t="${k}">${OPT[k]?'Ligado':'Desligado'}</button></label>`;
- const ch=(k,lbl,vals)=>`<label class="or"><span>${lbl}</span><span class="seg">${vals.map(([v,n])=>`<button class="${OPT[k]==v?'on':''}" data-c="${k}" data-v="${v}">${n}</button>`).join('')}</span></label>`;
- return `<h5>Som</h5>${sl('vol','Efeitos',0,100,5)}${sw('mus','Música')}${sl('mvol','Volume da música',0,100,5)}
- <h5>Tela</h5>${ch('ui','Tamanho da interface',[[0,'Auto'],[.85,'P'],[1,'M'],[1.2,'G'],[1.45,'GG']])}${sw('quest','Mostrar missão na tela')}${sw('mini','Mostrar minimapa')}${sw('shake','Tremor de tela')}
- ${fsOK()?`<label class="or"><span>Tela cheia</span><button class="tg" data-fs="1">⛶ Alternar</button></label>`:''}
- <h5>Toque (celular)</h5>${ch('btn','Tamanho dos botões',[[.85,'P'],[1,'M'],[1.15,'G'],[1.3,'GG']])}${sw('lefty','Modo canhoto')}${sw('vib','Vibração')}
- <h5>Controles no PC</h5><div class="kh"><kbd>WASD</kbd> andar · <kbd>Shift</kbd> correr · <kbd>Espaço/J</kbd> atacar · <kbd>F</kbd> esquiva · <kbd>E</kbd> interagir · <kbd>K L U O H</kbd> magias · <kbd>R</kbd> habilidade · <kbd>1–4</kbd> itens · <kbd>I</kbd> mochila · <kbd>C</kbd> personagem · <kbd>M</kbd> mapa · <kbd>Q</kbd> missões · <kbd>Esc</kbd> pausa</div>
- <div class="kh">🎮 <b>Controle:</b> analógico/direcional andar · A atacar · B esquiva · X interagir · Y habilidade · LB fogo · RB gelo · RT arcano · LT correr · Select mochila · Start pausa · R3 mapa</div>`}
-function openOpts(){audioInit();const o=$('#opts');$('#obody').innerHTML=optHTML();o.classList.remove('hide');setTimeout(()=>o.querySelector('button,input')?.focus(),30)}
 function closeOpts(){$('#opts').classList.add('hide')}
 {const o=document.createElement('div');o.id='opts';o.className='hide';o.innerHTML=`<div class="cream ob"><header><span>⚙ Opções</span><button class="x" aria-label="Fechar">✕</button></header><div id="obody"></div></div>`;document.body.appendChild(o);
  o.addEventListener('click',e=>{const t=e.target;if(t===o||t.closest('.x')){closeOpts();return}
@@ -1719,11 +1710,135 @@ function closeOpts(){$('#opts').classList.add('hide')}
   const c=t.closest('[data-c]');if(c){OPT[c.dataset.c]=+c.dataset.v;optSave();$('#obody').innerHTML=optHTML();return}
   if(t.closest('[data-fs]'))toggleFS()});
  o.addEventListener('input',e=>{const k=e.target.dataset.o;if(!k)return;OPT[k]=+e.target.value;e.target.nextElementSibling.textContent=OPT[k];optSave();if(k==='vol')snd(660,.08,'square',.05)});
- const tb=document.querySelector('#title .acts');if(tb){const b=document.createElement('button');b.className='btn';b.id='bopt';b.textContent='⚙ Opções';b.onclick=openOpts;tb.appendChild(b)}}
+ const tb=null;if(tb){const b=document.createElement('button');b.className='btn';b.id='bopt';b.textContent='⚙ Opções';b.onclick=openOpts;tb.appendChild(b)}}
 /* auto-pausa ao sair da aba / minimizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play'&&!dlg)openPause();if(MUS.g&&AC)try{AC.suspend()}catch(e){}}else if(AC)try{AC.resume()}catch(e){}});
 function updP8(dt){gpPoll();if(!OPT.shake)shake=0;musTick()}
 optApply();
+
+/* ================= pack 9: história (prólogo/epílogo), crônicas, título e opções ================= */
+let STORY=null;
+const PROLOGO=[
+ {cap:'Prólogo · I',t:'O Véu de Aurora',sc:'aurora',txt:'Há cem anos, o vale de Valdoria vivia sob a luz da Aurora: um coração de cristal que pulsava no alto das Ruínas do Norte. Sua luz formava o Véu, uma cúpula invisível que mantinha as feras do mundo adormecidas.'},
+ {cap:'Prólogo · II',t:'A noite de Ignar',sc:'dragon',txt:'Mas Ignar, o Dragão Vermelho, cobiçava aquela luz. Numa noite sem estrelas ele desceu sobre as Ruínas, cuspindo fogo, querendo devorar o coração da Aurora e reinar sobre um vale escuro.'},
+ {cap:'Prólogo · III',t:'A Chave partida',sc:'key',txt:'Os últimos Guardiões selaram o portal e partiram a Chave Antiga em três fragmentos, espalhados pelo vale, para que ninguém, nem o dragão, pudesse abri-lo. No combate, o coração rachou: um pedaço, a Relíquia Antiga, caiu nas profundezas da Masmorra Esquecida.'},
+ {cap:'Prólogo · IV',t:'Cem anos depois',sc:'monsters',txt:'Ferido, Ignar se escondeu no fundo da Caverna de Cristal, esperando o Véu se apagar. E agora ele está se apagando. Slimes invadem as hortas, lobos rondam as estradas, goblins saqueiam carroças e os mortos do cemitério voltaram a andar. No céu se abriu uma Fenda, e dela não para de escorrer escuridão.'},
+ {cap:'Prólogo · V',t:'Brisaverde',sc:'village',txt:'Brisaverde é a última vila do vale que ainda resiste. Ali vive @, aprendiz de aventureiro. Seu pai, o cartógrafo Tomás, partiu rumo ao norte há dez anos para estudar as Ruínas e nunca voltou. Deixou apenas um mapa inacabado e um bilhete: "Quando a luz enfraquecer, siga o norte."'},
+ {cap:'Prólogo · VI',t:'Esta manhã, a luz enfraqueceu',sc:'hero',txt:'O Ancião Bento mandou chamar você. Reúna os três fragmentos. Abra as Ruínas. Recupere a Relíquia. Derrote Ignar e acenda a Aurora outra vez. Cada monstro derrotado deixa o vale um pouco mais seguro, e você mais forte para o que vem.',goals:1}];
+const EPILOGO=[
+ {cap:'Epílogo · I',t:'A queda de Ignar',sc:'fall',txt:'Com um último rugido, Ignar desabou sobre o próprio tesouro. O calor que sufocava a Caverna de Cristal se dissipou, e os cristais voltaram a cantar.'},
+ {cap:'Epílogo · II',t:'A Aurora reacesa',sc:'aurora2',txt:'A Relíquia Antiga voltou a se unir ao coração da Aurora. Naquela noite, todo o vale viu o céu se acender em verde e violeta. O Véu voltou a cobrir Brisaverde, e as feras recuaram para a floresta.'},
+ {cap:'Epílogo · III',t:'A bússola de Tomás',sc:'rift',txt:'Entre as moedas do dragão, @ encontrou uma bússola gasta com o nome TOMÁS gravado. A agulha não aponta para o norte: aponta para a Fenda Infinita. Talvez a jornada ainda não tenha terminado...'}];
+const LORE=[
+ {k:'veu',n:'O Véu de Aurora',ic:'n7_tr_crystal',u:()=>1,d:'A luz do coração de cristal das Ruínas forma uma cúpula que acalma as feras. Quando o Véu enfraquece, os monstros despertam famintos e agressivos. É por isso que caçá-los protege as vilas e devolve os recursos que eles roubaram (minérios, couros, cristais) para a forja.'},
+ {k:'pai',n:'Tomás, o cartógrafo',ic:'g_map0',u:()=>1,d:'Seu pai mapeou cada trilha do vale. Há dez anos partiu para as Ruínas do Norte. O mapa inacabado dele mostra três marcas: o acampamento goblin, o cemitério e a Toca dos Lobos — exatamente onde estão os fragmentos da chave.'},
+ {k:'chave',n:'A Chave Antiga',ic:'d_keyfrag',u:()=>1,d:'Forjada pelos Guardiões para abrir o portal das Ruínas. Partida em três para que Ignar nunca a usasse. Os monstros mais fortes de cada região foram atraídos pelo brilho dos fragmentos e os guardam como tesouro.'},
+ {k:'ogro',n:'O Ogro Guardião',ic:'ogre_walk',u:()=>Q.step>=6,d:'Um antigo protetor das Ruínas, corrompido pela escuridão que escapa da Fenda. Ao cair, o portal reconheceu a Chave e despertou.'},
+ {k:'relic',n:'A Relíquia Antiga',ic:'r_relic',u:()=>Q.step>=11,d:'Um pedaço vivo do coração da Aurora. O Necromante e o Cavaleiro Sombrio a guardavam para Ignar; o Golem de Fogo era o último cadeado. Ela pulsa mais forte quando aponta para o leste, onde o dragão dorme.'},
+ {k:'ignar',n:'Ignar, o Dragão Vermelho',ic:'dragon_walk',u:()=>Q.step>=13,d:'O grande inimigo do vale. Há cem anos tentou devorar a Aurora; desde então espera, no fundo da Caverna de Cristal, o dia em que o Véu se apagará de vez.'},
+ {k:'fenda',n:'A Fenda Infinita',ic:'e_portal',u:()=>1,d:'Uma rachadura no mundo que se abriu quando o coração da Aurora se partiu. Dela saem criaturas sem fim, cada andar mais profundo e mais forte. Dizem que quem desce o bastante encontra o que o vale perdeu.'},
+ {k:'bussola',n:'A bússola de Tomás',ic:'o_mapic0',u:()=>Q.step>=16||Q.dragonDead,d:'Encontrada no tesouro de Ignar. A agulha aponta para a Fenda Infinita. Tomás esteve aqui... e seguiu adiante.'}];
+const heroNm=()=>HEROES[P.hero||'kai'].n;
+const HART=new Image();HART.src='hero_art.webp';
+function sprD(c,n,x,y,h,i=0,fl=0,a=1){const fs=F[n];if(!fs||!IMG.complete)return;const f0=fs[i%fs.length],cr=Math.round(f0[2]*(n.startsWith('n7_')?.09:.04)),f=[f0[0]+cr,f0[1],f0[2]-cr*2,f0[3]],s=h/f[3],w=f[2]*s;c.save();c.globalAlpha=a;c.imageSmoothingEnabled=false;if(fl){c.translate(x,0);c.scale(-1,1);c.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,y-h,w,h)}else c.drawImage(IMG,f[0],f[1],f[2],f[3],x-w/2,y-h,w,h);c.restore()}
+const STARS=Array.from({length:140},()=>[Math.random(),Math.random()*.7,Math.random()*1.6+.4,Math.random()*6]);
+const RIB={};function ribTex(col){if(RIB[col])return RIB[col];const cv=document.createElement('canvas');cv.width=1;cv.height=128;const g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba('+col+',0)');gr.addColorStop(.3,'rgba('+col+',.95)');gr.addColorStop(.55,'rgba('+col+',.5)');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.fillRect(0,0,1,128);return RIB[col]=cv}
+function sky9(c,W,H,top,bot){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,W,H)}
+function stars9(c,W,H,t,a=1){c.fillStyle='#fff';for(const s of STARS){c.globalAlpha=a*(.4+.6*Math.abs(Math.sin(t*1.3+s[3])));c.fillRect(s[0]*W,s[1]*H,s[2],s[2])}c.globalAlpha=1}
+const AUB=document.createElement('canvas');
+function aurora9(c,W,H,t,pow=1){const w=Math.ceil(W/6),h=Math.ceil(H/6);if(AUB.width!==w||AUB.height!==h){AUB.width=w;AUB.height=h}const g=AUB.getContext('2d');g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter';
+ const cols=['110,255,190','170,120,255','90,220,255'];
+ for(let k=0;k<3;k++){const tx=ribTex(cols[k]);for(let x=0;x<w;x++){const X=x*6,y=h*(.06+.07*k)+Math.sin(X*.005+t*.5+k*2)*h*.05+Math.sin(X*.013-t*.3)*h*.02,hh=h*(.22+.06*Math.sin(X*.01+t+k));
+   g.globalAlpha=Math.min(1,pow*.3*(.3+.7*Math.max(0,Math.sin(X*.006+t*.6+k*1.7))));g.drawImage(tx,0,0,1,128,x,y,1,hh)}}
+ c.save();c.globalCompositeOperation='lighter';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(AUB,0,0,W,H);c.restore()}
+function hills9(c,W,H,col,base,amp,f,ph){c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8)c.lineTo(x,H*base+Math.sin(x*f+ph)*H*amp+Math.sin(x*f*2.7+ph*2)*H*amp*.4);c.lineTo(W,H);c.fill()}
+function glow9(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.save();c.globalCompositeOperation='lighter';c.globalAlpha=a;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore()}
+const EMB=[];function embers9(c,W,H,dt,col,rate,up=1){for(let i=0;i<rate;i++)if(Math.random()<.5)EMB.push({x:Math.random()*W,y:up?H+5:-5,v:30+Math.random()*80,s:1+Math.random()*3,l:1,w:Math.random()*6});
+ c.save();c.globalCompositeOperation='lighter';for(let i=EMB.length-1;i>=0;i--){const e=EMB[i];e.y-=(up?1:-1)*e.v*dt;e.x+=Math.sin(e.w+e.y*.02)*.6;e.l-=dt*.35;if(e.l<=0||e.y<-10||e.y>H+10){EMB.splice(i,1);continue}c.globalAlpha=e.l;c.fillStyle=col;c.fillRect(e.x,e.y,e.s,e.s)}c.restore()}
+function heroDraw(c,x,y,h,a=1){const k=P.hero||'kai';c.save();c.globalAlpha=a;if(k==='kai'&&HART.complete&&HART.naturalWidth){const w=h*HART.naturalWidth/HART.naturalHeight;c.drawImage(HART,x-w/2,y-h,w,h)}else{c.restore();sprD(c,'hero_por_'+k,x,y,h*.8,0,0,a);return}c.restore()}
+const SCN={
+ aurora(c,W,H,t,dt){sky9(c,W,H,'#060818','#1b2550');stars9(c,W,H,t);aurora9(c,W,H,t,1);const cx=W/2,gy=H*.72;
+  c.save();c.globalAlpha=.18+.06*Math.sin(t*2);c.strokeStyle='#9ff7ff';c.lineWidth=3;c.beginPath();c.ellipse(cx,gy,W*.42,H*.52,0,Math.PI,0);c.stroke();c.restore();
+  hills9(c,W,H,'#0f1a2e',.78,.03,.006,1);glow9(c,cx,gy-H*.18,H*.42,'rgba(150,255,235,.9)',.55+.15*Math.sin(t*2.2));
+  hills9(c,W,H,'#0a1222',.82,.02,.004,3);sprD(c,'n7_tr_crystal',cx,gy+H*.04,H*.36);sprD(c,'e_portal',cx-W*.24,gy+H*.07,H*.16,0,0,.9);sprD(c,'n7_tr_pine',cx+W*.26,gy+H*.09,H*.22);sprD(c,'n7_tr_pine',cx-W*.36,gy+H*.11,H*.2);embers9(c,W,H,dt,'#aaffee',1)},
+ dragon(c,W,H,t,dt){sky9(c,W,H,'#1a0406','#6b1a0c');glow9(c,W*.5,H*.95,H*.9,'rgba(255,110,30,.8)',.6+.2*Math.sin(t*9));hills9(c,W,H,'#2a0a08',.8,.03,.006,2);
+  const dx=W*(.15+.7*((t*.08)%1)),dy=H*.3+Math.sin(t*2.4)*H*.04;sprD(c,'dragon_walk',dx,dy+H*.2,H*.42,0,1);
+  sprD(c,'n7_tr_crystal',W*.78,H*.86,H*.26,0,0,.55+.45*Math.abs(Math.sin(t*11)));hills9(c,W,H,'#140404',.88,.02,.01,5);embers9(c,W,H,dt,'#ffb040',4)},
+ key(c,W,H,t,dt){sky9(c,W,H,'#0b0716','#2a1440');stars9(c,W,H,t,.6);const cx=W/2,cy=H*.42,p=Math.min(1,t/2.5);
+  glow9(c,cx,cy,H*.35*(1-p*.5),'rgba(255,215,120,.9)',.7);
+  for(let i=0;i<3;i++){const a=-Math.PI/2+i*2*Math.PI/3+t*.15,r=p*H*.28;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;glow9(c,x,y,H*.08,'rgba(255,220,140,.8)',.6);c.save();c.translate(x,y);c.rotate(t*(i+1)*.6);sprD(c,'d_keyfrag',0,H*.05,H*.1);c.restore()}
+  sprD(c,'e_portal',cx,H*.95,H*.3,0,0,.8);sprD(c,'n_chains',cx,H*.92,H*.2);const ry=H*.6+((t*.06)%1)*H*.5;glow9(c,W*.2,ry-H*.05,H*.12,'rgba(255,90,90,.8)',.6);sprD(c,'r_relic',W*.2,ry,H*.12,0,0,Math.max(0,1-(ry-H*.6)/(H*.5)))},
+ monsters(c,W,H,t,dt){sky9(c,W,H,'#1d1030','#7a3a3a');stars9(c,W,H,t,.3);aurora9(c,W,H,t,.25);
+  c.save();c.shadowColor='#c070ff';c.shadowBlur=25;c.strokeStyle='#f0c0ff';c.lineWidth=4+2*Math.sin(t*5);c.beginPath();let x=W*.62,y=H*.06;c.moveTo(x,y);for(let i=0;i<8;i++){x+=(i%2?-1:1)*W*.03;y+=H*.04;c.lineTo(x,y)}c.stroke();c.restore();glow9(c,W*.62,H*.2,H*.25,'rgba(170,80,255,.8)',.45);
+  hills9(c,W,H,'#2a1a2a',.74,.03,.006,4);hills9(c,W,H,'#1a101a',.84,.015,.01,1);const L=[['slime_walk',.07],['wolf_walk',.1],['goblin_walk',.11],['skeleton_walk',.12],['golem_walk',.12],['ogre_walk',.15],['slime_walk',.06],['wolf_walk',.1]];
+  L.forEach(([n,h],i)=>{const x=((t*55+i*W/L.length*1.1)%(W+200))-100;sprD(c,n,x,H*.93+Math.abs(Math.sin(t*8+i))*-4,H*h*1.5,Math.floor(t*7+i),0)});sprD(c,'x_deadtree',W*.12,H*.86,H*.2);embers9(c,W,H,dt,'#c080ff',1,0)},
+ village(c,W,H,t,dt){sky9(c,W,H,'#2b3a6b','#f0a070');glow9(c,W*.5,H*.7,H*.6,'rgba(255,200,120,.8)',.35);stars9(c,W,H,t,.15);hills9(c,W,H,'#3a5a3a',.66,.03,.005,2);hills9(c,W,H,'#2d4a30',.78,.02,.008,5);
+  sprD(c,'e_tree',W*.08,H*.86,H*.24);sprD(c,'b_house_b',W*.26,H*.88,H*.34);sprD(c,'b_fountain',W*.45,H*.9,H*.28);sprD(c,'b_house_o',W*.62,H*.88,H*.34);sprD(c,'n7_tr_pine',W*.92,H*.9,H*.32);
+  c.fillStyle='#1d2b1d';c.fillRect(0,H*.88,W,H*.12);heroDraw(c,W*.8,H*1.0,H*.62,Math.min(1,t/1.2));sprD(c,'g_map0',W*.15,H*.6+Math.sin(t*2)*6,H*.14)},
+ hero(c,W,H,t,dt){sky9(c,W,H,'#0d0a1c','#3a2252');stars9(c,W,H,t);aurora9(c,W,H,t,.45);glow9(c,W/2,H*.55,H*.5,'rgba(255,210,120,.9)',.4+.1*Math.sin(t*2));
+  c.save();c.translate(W/2,H*.55);c.rotate(t*.2);c.strokeStyle='rgba(240,200,100,.5)';c.lineWidth=2;for(let i=0;i<12;i++){c.rotate(Math.PI/6);c.beginPath();c.moveTo(H*.28,0);c.lineTo(H*.36,0);c.stroke()}c.restore();
+  heroDraw(c,W/2,H*.98,H*.78,Math.min(1,t/1));embers9(c,W,H,dt,'#ffe0a0',2)},
+ fall(c,W,H,t,dt){sky9(c,W,H,'#170606','#45101a');const p=Math.min(1,t/3);glow9(c,W/2,H*.6,H*.6,'rgba(255,120,40,.8)',.6*(1-p));
+  c.save();c.translate(W/2,H*.35+p*H*.35);c.rotate(p*.5);sprD(c,'dragon_walk',0,H*.2,H*.45,0,0,1-p*.85);c.restore();hills9(c,W,H,'#1a0a14',.86,.02,.01,3);sprD(c,'m_crystal',W*.2,H*.9,H*.1);sprD(c,'m_crystal',W*.8,H*.92,H*.12);embers9(c,W,H,dt,'#ff9060',3)},
+ aurora2(c,W,H,t,dt){sky9(c,W,H,'#040a1a','#123a4a');stars9(c,W,H,t);aurora9(c,W,H,t,1.6);glow9(c,W/2,H*.55,H*.6,'rgba(160,255,230,.9)',.7);hills9(c,W,H,'#0d2a2a',.78,.03,.006,1);
+  sprD(c,'n7_tr_crystal',W/2,H*.82,H*.3);sprD(c,'b_house_b',W*.18,H*.94,H*.22);sprD(c,'b_house_o',W*.82,H*.94,H*.22);hills9(c,W,H,'#081818',.92,.01,.01,2);embers9(c,W,H,dt,'#b0ffe8',3)},
+ rift(c,W,H,t,dt){sky9(c,W,H,'#0a0614','#2a1040');stars9(c,W,H,t,.7);const cx=W*.6;c.save();c.shadowColor='#c070ff';c.shadowBlur=30;c.strokeStyle='#f6d6ff';c.lineWidth=6;c.beginPath();let x=cx,y=H*.08;c.moveTo(x,y);for(let i=0;i<9;i++){x+=(i%2?-1:1)*W*.04;y+=H*.06;c.lineTo(x,y)}c.stroke();c.restore();glow9(c,cx,H*.35,H*.4,'rgba(180,90,255,.9)',.5+.15*Math.sin(t*3));
+  hills9(c,W,H,'#120a1c',.84,.02,.008,2);const a=Math.sin(t*1.5)*.15-.6;c.save();c.translate(W*.25,H*.6);glow9(c,0,0,H*.16,'rgba(255,220,140,.9)',.6);c.beginPath();c.arc(0,0,H*.11,0,7);c.fillStyle='#c89a3a';c.fill();c.lineWidth=5;c.strokeStyle='#5a3a12';c.stroke();c.beginPath();c.arc(0,0,H*.085,0,7);c.fillStyle='#f6ecd0';c.fill();c.rotate(a);c.fillStyle='#c8332c';c.beginPath();c.moveTo(0,-H*.075);c.lineTo(H*.012,0);c.lineTo(-H*.012,0);c.fill();c.fillStyle='#2b1f33';c.beginPath();c.moveTo(0,H*.075);c.lineTo(H*.012,0);c.lineTo(-H*.012,0);c.fill();c.restore();embers9(c,W,H,dt,'#d0a0ff',2,0)}};
+function playStory(list,done,opt={}){const o=document.createElement('div');o.id='story';o.innerHTML=`<canvas></canvas><div class="sv"></div><div class="stop"><span class="scap"></span><button class="sskip">Pular ⏭</button></div><div class="sbox"><h3></h3><p></p><div class="sgo"></div><div class="snext">Toque / Enter ▶</div></div><div class="sdots">${list.map(()=>'<i></i>').join('')}</div>`;document.body.appendChild(o);
+ const cv2=o.querySelector('canvas'),c=cv2.getContext('2d'),pm=mode;if(mode==='play')mode='fade';
+ const S=STORY={i:-1,t:0,ch:0,list,o,done,pm};let last2=performance.now(),ended=0;
+ const fit=()=>{const d=Math.min(2,devicePixelRatio||1);cv2.width=innerWidth*d;cv2.height=innerHeight*d;c.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+ const show=i=>{S.i=i;S.t=0;S.ch=0;const s=list[i];o.querySelector('.scap').textContent=s.cap;o.querySelector('h3').textContent=s.t;o.querySelector('p').textContent='';
+  o.querySelector('.sgo').innerHTML=s.goals?['Reunir os 3 fragmentos da Chave Antiga','Abrir as Ruínas do Norte','Recuperar a Relíquia na Masmorra','Derrotar Ignar na Caverna de Cristal'].map((g,k)=>`<span style="animation-delay:${.4+k*.35}s">✦ ${g}</span>`).join(''):'';
+  o.querySelectorAll('.sdots i').forEach((d,k)=>d.className=k<i?'d':k===i?'on':'');o.querySelector('.sbox').classList.remove('in');void o.offsetWidth;o.querySelector('.sbox').classList.add('in');EMB.length=0;
+  if(AC)try{[392,523,659].forEach((f,k)=>setTimeout(()=>snd(f,.5,'triangle',.03),k*120))}catch(e){}};
+ const txt=()=>list[S.i].txt.replace(/@/g,heroNm());
+ const next=()=>{if(ended)return;const T2=txt();if(S.ch<T2.length){S.ch=T2.length;o.querySelector('p').textContent=T2;return}if(S.i+1<list.length)show(S.i+1);else end()};
+ const end=()=>{if(ended)return;ended=1;o.classList.add('out');removeEventListener('resize',fit);removeEventListener('keydown',kd,true);setTimeout(()=>{o.remove();STORY=null;if(mode==='fade'&&pm!=='title')mode=pm==='fade'?'play':pm;done&&done()},600)};
+ S.next=next;S.end=end;
+ const kd=e=>{if(e.code==='Escape'){end()}else if(['Space','Enter','KeyE','KeyJ','ArrowRight'].includes(e.code))next();e.stopImmediatePropagation();e.preventDefault()};addEventListener('keydown',kd,true);
+ o.addEventListener('pointerdown',e=>{audioInit();if(e.target.closest('.sskip')){end();return}next()});
+ const fr=now=>{if(ended&&!o.isConnected)return;const dt=Math.min(.05,(now-last2)/1000);last2=now;S.t+=dt;const W=innerWidth,H=innerHeight,s=list[S.i];
+  c.fillStyle='#000';c.fillRect(0,0,W,H);const H8=H>W?H*.62:H*.8;try{SCN[s.sc](c,W,H8,S.t,dt)}catch(e){}
+  const T2=txt();if(S.ch<T2.length){const b=Math.floor(S.ch);S.ch+=dt*42;if(Math.floor(S.ch)!==b){o.querySelector('p').textContent=T2.slice(0,Math.floor(S.ch));if(b%4===0)snd(700,.02,'square',.012)}}
+  requestAnimationFrame(fr)};
+ show(0);requestAnimationFrame(fr)}
+function playIntro(done){playStory(PROLOGO,()=>{try{localStorage.setItem('kai_intro','1')}catch(e){}done&&done()})}
+/* --- gamepad durante a história --- */
+{const g0=gpPoll;gpPoll=function(){if(STORY&&navigator.getGamepads){const g=[...navigator.getGamepads()].find(x=>x&&x.connected);if(g){const b=g.buttons.map(x=>x.pressed),pr=GP.prev;GP.prev=b;if(b[0]&&!pr[0])STORY.next();if((b[1]&&!pr[1])||(b[9]&&!pr[9]))STORY.end()}return}g0()}}
+/* --- crônicas --- */
+function openLore(){const o=$('#opts');$('#obody').innerHTML=`<div class="lore-act"><button class="btn" data-story="pro">▶ Rever o Prólogo</button>${Q.dragonDead||Q.step>=16?'<button class="btn" data-story="epi">▶ Rever o Epílogo</button>':''}</div>
+ <div class="lore">${LORE.map(l=>{const u=l.u();return `<div class="le ${u?'':'lk'}"><div class="li">${u?icon(l.ic,44):'🔒'}</div><div><b>${u?l.n:'???'}</b><p>${u?l.d:'Avance na história para desbloquear.'}</p></div></div>`}).join('')}</div>`;
+ o.querySelector('.ohd span').textContent='📜 Crônicas de Valdoria';o.querySelector('.otabs').innerHTML='';o.classList.remove('hide')}
+/* --- opções (visual novo com abas) --- */
+let OTAB='som';
+function optHTML(){const sl=(k,lbl,ic)=>`<div class="or"><span>${ic} ${lbl}</span><div class="rng"><input type="range" data-o="${k}" min="0" max="100" step="5" value="${OPT[k]}" style="--v:${OPT[k]}%"><b>${OPT[k]}%</b></div></div>`;
+ const sw=(k,lbl,ic,sub='')=>`<div class="or"><span>${ic} ${lbl}${sub?`<small>${sub}</small>`:''}</span><button class="sw2 ${OPT[k]?'on':''}" data-t="${k}" role="switch" aria-checked="${!!OPT[k]}"><i></i></button></div>`;
+ const ch=(k,lbl,ic,vals)=>`<div class="or"><span>${ic} ${lbl}</span><span class="seg">${vals.map(([v,n])=>`<button class="${OPT[k]==v?'on':''}" data-c="${k}" data-v="${v}">${n}</button>`).join('')}</span></div>`;
+ const T={som:()=>`${sl('vol','Efeitos sonoros','🔔')}${sw('mus','Música','🎵','Trilha que muda em cada região')}${sl('mvol','Volume da música','🎼')}`,
+  tela:()=>`${ch('ui','Tamanho da interface','🔍',[[0,'Auto'],[.85,'P'],[1,'M'],[1.2,'G'],[1.45,'GG']])}${sw('quest','Missão na tela','📜')}${sw('mini','Minimapa','🧭')}${sw('shake','Tremor de tela','💥','Nos golpes fortes e explosões')}${fsOK()?`<div class="or"><span>⛶ Tela cheia</span><button class="btn sm" data-fs="1">Alternar</button></div>`:''}`,
+  toque:()=>`${ch('btn','Tamanho dos botões','👆',[[.85,'P'],[1,'M'],[1.15,'G'],[1.3,'GG']])}${sw('lefty','Modo canhoto','🫲','Analógico à direita, botões à esquerda')}${sw('vib','Vibração','📳','Ao levar dano e em explosões')}`,
+  ctrl:()=>`<div class="kgrid">${[['WASD / Setas','Andar'],['Shift','Correr'],['Espaço / J','Atacar'],['F','Esquiva'],['E','Interagir'],['K · L · U · O · H','Magias'],['R','Habilidade da classe'],['1–4','Itens rápidos'],['I · C · M · Q','Mochila · Personagem · Mapa · Missões'],['Esc','Pausa']].map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div>
+   <h5>🎮 Controle</h5><div class="kgrid pad">${[['L / Direcional','Andar'],['A','Atacar / confirmar'],['B','Esquiva / voltar'],['X','Interagir'],['Y','Habilidade'],['LB · RB · RT','Fogo · Gelo · Arcano'],['LT','Correr'],['Select · Start','Mochila · Pausa']].map(([a,b])=>`<kbd>${a}</kbd><span>${b}</span>`).join('')}</div>`};
+ return (T[OTAB]||T.som)()+`<div class="ofoot"><button class="btn sm ghost" data-reset="1">↺ Restaurar padrão</button><button class="btn sm" data-done="1">✔ Pronto</button></div>`}
+function openOpts(){audioInit();const o=$('#opts');o.querySelector('.ohd span').textContent='⚙ Opções';
+ o.querySelector('.otabs').innerHTML=[['som','🔊','Som'],['tela','🖥','Tela'],['toque','📱','Toque'],['ctrl','🎮','Controles']].map(([k,i,n])=>`<button data-tab="${k}" class="${OTAB===k?'on':''}"><em>${i}</em>${n}</button>`).join('');
+ $('#obody').innerHTML=optHTML();o.classList.remove('hide');setTimeout(()=>o.querySelector('.otabs button.on')?.focus(),30)}
+{const o=$('#opts');o.querySelector('.ob').innerHTML=`<div class="ohd"><span>⚙ Opções</span><button class="x" aria-label="Fechar">✕</button></div><div class="otabs"></div><div id="obody"></div>`;
+ o.addEventListener('click',e=>{const t=e.target,tb=t.closest('[data-tab]');if(tb){OTAB=tb.dataset.tab;openOpts();return}
+  if(t.closest('[data-done]')){closeOpts();return}
+  if(t.closest('[data-reset]')){Object.assign(OPT,{vol:70,mus:1,mvol:40,btn:1,lefty:0,shake:1,vib:1,quest:1,ui:0,mini:1});optSave();$('#obody').innerHTML=optHTML();toast('Opções restauradas');return}
+  const st=t.closest('[data-story]');if(st){closeOpts();playStory(st.dataset.story==='epi'?EPILOGO:PROLOGO,null);return}},true);
+ o.addEventListener('input',e=>{if(e.target.dataset.o){e.target.style.setProperty('--v',e.target.value+'%');e.target.nextElementSibling.textContent=e.target.value+'%'}})}
+/* --- tela de título nova --- */
+function titleInfo(){const b=$('#bcont');let d=null;try{d=JSON.parse(localStorage.getItem(SK2)||'null')}catch(e){}
+ if(!d){b.disabled=true;b.innerHTML='<b>Continuar</b><small>Nenhum jogo salvo</small>';return}
+ const st=d.Q&&d.Q.step||0,cap=st<7?'Cap. 1 · O Selo das Ruínas':st<12?'Cap. 2 · A Masmorra Esquecida':st<16?'Cap. 3 · O Covil de Ignar':'Epílogo · Aurora reacesa',h=HEROES[d.P&&d.P.hero||'kai']||HEROES.kai;
+ b.disabled=false;b.innerHTML=`<b>Continuar</b><small>${h.n} · Nv. ${d.P&&d.P.lvl||1} · ${cap} · ${fmtTime(d.playTime||0)}</small>`}
+{const ti=$('#title');const ff=ti.querySelector('.tfx');if(ff)for(let i=0;i<34;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*70}%;animation-delay:${-Math.random()*8}s;animation-duration:${6+Math.random()*6}s;--dx:${(Math.random()-.5)*120}px`;ff.appendChild(s)}
+ $('#bstory').onclick=()=>{audioInit();playStory(PROLOGO,null)};$('#bopt').onclick=openOpts;$('#blore').onclick=()=>{audioInit();openLore()};titleInfo();
+ toTitle=(f=>function(){f();titleInfo()})(toTitle);
+ addEventListener('keydown',e=>{if(mode==='title'&&!STORY&&$('#hpick')?.classList.contains('hide')!==false&&$('#opts').classList.contains('hide')&&e.code==='Enter'&&document.activeElement===document.body){(!$('#bcont').disabled?$('#bcont'):$('#bnew')).click()}})}
 
 /* ================= save ================= */
 const SK2='kai-ruinas-save-v2',SK1='kai-ruinas-save-v1';
@@ -1754,7 +1869,7 @@ function start(cont){audioInit();buildAll();let where=null;if(cont)where=load();
  map=null;useMap(MAPS[where]);
  if(!cont||where==='casa'&&!P.x){P.x=5.5*T;P.y=5.4*T;P.dir='down'}
  $('#title').classList.add('hide');setUI(true);lia=null;ren=null;if(Q.lia)makeLia();if(Q.ren)makeRen();mode='play';P.roll=0;P.rcd=0;P.winT=0;P.emo=null;applyHero();snapCam();updWxLabel();hudCache='';renderHUD();
- if(!cont)setTimeout(()=>say([['kai','Que dia bonito em Brisaverde! O Ancião Bento disse que queria falar comigo na praça.'],['kai','(WASD ou setas para andar, E para interagir. Saia pela porta, embaixo.)']]),400)}
+ if(!cont)setTimeout(()=>say([['kai','Sonhei de novo com a luz do norte... e com o mapa do meu pai.'],['kai','O Ancião Bento mandou me chamar na praça. Deve ser sobre o Véu.'],['kai','(WASD ou setas para andar, E para interagir. Saia pela porta, embaixo.)']]),400)}
 $('#bnew').onclick=()=>{audioInit();heroPick()};$('#bcont').onclick=()=>start(true);
 addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='play'||mode==='dlg'||mode==='menu'))save()});
 function resize(){DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*DPR);cv.height=Math.round(innerHeight*DPR);Z=Math.max(1.25,Math.min(innerWidth/(20*T),innerHeight/(13*T)))*DPR;VW=cv.width/Z;VH=cv.height/Z}
@@ -1765,7 +1880,7 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  if(dlg&&dlg.ch<dlg.lines[dlg.i][1].length){const t2=dlg.lines[dlg.i][1];const before=Math.floor(dlg.ch);dlg.ch+=dt*55;if(Math.floor(dlg.ch)!==before&&Math.floor(dlg.ch)%3===0)SFX.talk();$('#dtext').textContent=t2.slice(0,Math.floor(dlg.ch))}
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
-window.KAI={openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
+window.KAI={get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
 fetch('atlas.json').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
  $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp'});
