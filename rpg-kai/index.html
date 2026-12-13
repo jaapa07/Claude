@@ -357,6 +357,28 @@ body.lefty #tbtn{left:42px!important}
 .le{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff12}.le .li{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:10px;background:#ffffff0c;border:1px solid #c89a3a55;font-size:22px}
 .le b{color:#ffd86a}.le p{margin:2px 0 0;color:#ddd0ea;font-size:14px;line-height:1.45}.le.lk{opacity:.5}
 @media(max-width:600px),(max-height:520px){.otabs{top:52px}.otabs button{font-size:11px;padding:4px 2px}.otabs button em{font-size:16px}#obody{padding:4px 12px}#opts .or{padding:6px 0;min-height:42px}.ohd{padding:8px 12px 6px}.ohd span{font-size:18px}}
+
+/* ===== pack 10: slots ===== */
+.svslist{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.svs{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid #c89a3a66;background:linear-gradient(180deg,#ffffff0d,#ffffff05)}
+.svs.cur{border-color:#ffd86a;box-shadow:0 0 16px #ffd86a33}
+.svs.empty{opacity:.85;border-style:dashed}
+.svs .sn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:2px dashed #c89a3a88;color:#c89a3a;font-weight:800;font-size:20px}
+.svs .sp{width:64px;height:64px;flex:none;border-radius:12px;overflow:hidden;background:radial-gradient(#5a3f7a,#24182f);border:2px solid #c89a3a;display:grid;place-items:center}
+.svs .sp img{width:100%;height:100%;object-fit:cover}
+.svs .si{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.svs .si b{color:#fff3d6;font-size:16px}.svs .si b em{font-style:normal;color:#ffd86a;font-size:13px;margin-left:4px}
+.svs .si small{color:#c9b8dc;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.svs .sd{color:#8f80a5!important}
+.tagc{font-style:normal;font-size:10px;background:#3f7d3a;color:#fff;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.spg{height:5px;border-radius:3px;background:#ffffff18;margin:4px 0 2px;overflow:hidden}.spg i{display:block;height:100%;background:linear-gradient(90deg,#c89a3a,#ffd86a)}
+.svs .sa{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}.svs .sx{display:flex;gap:4px}
+.svs .btn.sm{min-height:32px;padding:3px 10px;font-size:13px}.svs .btn.ghost{background:#ffffff10;min-width:34px;padding:3px 6px}
+.btn.warn{background:linear-gradient(#a8442e,#6a2418)!important}
+.snote{color:#a898bc;font-size:12px;line-height:1.45;margin:8px 0 0}
+#bcont .sl{font-style:normal;font-size:12px;background:#ffd86a;color:#3a1a0c;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+#asv{position:fixed;right:14px;bottom:14px;z-index:6;background:#1c1228e8;border:1px solid #c89a3a;color:#ffd86a;border-radius:10px;padding:4px 10px;font-size:13px;opacity:0;pointer-events:none}
+#asv.on{animation:asv 2s both}@keyframes asv{15%,75%{opacity:1}100%{opacity:0}}
+@media(max-width:600px),(max-height:520px){.svs{gap:8px;padding:8px}.svs .sp{width:48px;height:48px}.svs .si b{font-size:14px}.svs .si small{font-size:11px}#asv{top:60px;bottom:auto;right:50%;transform:translateX(50%)}}
+@media(max-height:520px) and (orientation:landscape){.tmenu .tb small{display:none}.tb{min-height:38px}}
 </style>
 </head>
 <body>
@@ -397,7 +419,8 @@ body.lefty #tbtn{left:42px!important}
     <p class="tag">O Véu de Aurora está se apagando e os monstros despertaram. Reúna a Chave Antiga, abra as Ruínas e enfrente Ignar, o Dragão Vermelho.</p>
     <nav class="tmenu">
       <button class="tb tb-main" id="bcont"><b>Continuar</b><small>Nenhum jogo salvo</small></button>
-      <button class="tb" id="bnew"><b>▶ Novo jogo</b><small>Escolha seu herói e assista ao prólogo</small></button>
+      <button class="tb" id="bnew"><b>▶ Novo jogo</b><small>3 slots de save · escolha seu herói</small></button>
+      <button class="tb" id="bload"><b>📂 Carregar jogo</b><small>Ver, exportar e importar saves</small></button>
       <div class="trow"><button class="tb sm" id="bstory">🎬 Prólogo</button><button class="tb sm" id="blore">📜 Crônicas</button><button class="tb sm" id="bopt">⚙ Opções</button></div>
     </nav>
     <div class="tfoot">Teclado, toque ou controle · <kbd>Enter</kbd> para começar</div>

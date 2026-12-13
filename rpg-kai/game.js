@@ -374,9 +374,9 @@ function renderChar(){const s=stats();const T5=[['equip','Equipamento','i_shield
   else if(d.sk&&P.sp>0){SK[d.sk]++;P.sp--;dirty();SFX.lvl();toast(`${{fire:'Bola de Fogo',ice:'Estilhaço de Gelo',guard:'Guarda',arcane:'Explosão Arcana',bolt:'Raio',heal:'Cura'}[d.sk]} nível ${SK[d.sk]}`);renderHUD()}
   renderChar()}}
 function openPause(){openMenu('Pausa',`<div class="pm"><button class="btn" data-a="go">▶ Continuar</button><button class="btn" data-a="char">Personagem e mochila</button><button class="btn" data-a="quest">Diário de missões</button>
-  <button class="btn" data-a="opt">⚙ Opções</button><button class="btn" data-a="lore">📜 Crônicas</button>${fsOK()?'<button class="btn" data-a="fs">⛶ Tela cheia</button>':''}<button class="btn" data-a="save">Salvar jogo</button><button class="btn" data-a="title">Voltar ao título</button></div>`);
+  <button class="btn" data-a="opt">⚙ Opções</button><button class="btn" data-a="lore">📜 Crônicas</button>${fsOK()?'<button class="btn" data-a="fs">⛶ Tela cheia</button>':''}<button class="btn" data-a="save">💾 Salvar jogo</button><button class="btn" data-a="slots">📂 Slots de save</button><button class="btn" data-a="title">Voltar ao título</button></div>`);
  $('#mbody').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='go')closeMenu();if(a==='opt')openOpts();if(a==='lore')openLore();if(a==='fs')toggleFS();if(a==='char')openChar('equip');if(a==='quest')openChar('quests');
-  if(a==='save'){save();toast('Jogo salvo!');closeMenu()}if(a==='title'){save();closeMenu();toTitle()}}}
+  if(a==='save'){save();toast(`Jogo salvo no slot ${SLOT}!`);closeMenu()}if(a==='slots'){closeMenu();openSlots('save')}if(a==='title'){save();closeMenu();toTitle()}}}
 
 /* ================= quests ================= */
 const QTXT=()=>{const f=INV.keyfrag,l=(Q.levers.L1?1:0)+(Q.levers.L2?1:0);return['Fale com o Ancião Bento na praça da vila.','Pegue uma arma com o Ferreiro Brando (entre na forja, a oeste da praça).','Saia pelo portão norte e atravesse a ponte do rio.',
@@ -1713,7 +1713,7 @@ function closeOpts(){$('#opts').classList.add('hide')}
  const tb=null;if(tb){const b=document.createElement('button');b.className='btn';b.id='bopt';b.textContent='⚙ Opções';b.onclick=openOpts;tb.appendChild(b)}}
 /* auto-pausa ao sair da aba / minimizar */
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play'&&!dlg)openPause();if(MUS.g&&AC)try{AC.suspend()}catch(e){}}else if(AC)try{AC.resume()}catch(e){}});
-function updP8(dt){gpPoll();if(!OPT.shake)shake=0;musTick()}
+function updP8(dt){gpPoll();autoSave(dt);if(!OPT.shake)shake=0;musTick()}
 optApply();
 
 /* ================= pack 9: história (prólogo/epílogo), crônicas, título e opções ================= */
@@ -1831,26 +1831,69 @@ function openOpts(){audioInit();const o=$('#opts');o.querySelector('.ohd span').
   const st=t.closest('[data-story]');if(st){closeOpts();playStory(st.dataset.story==='epi'?EPILOGO:PROLOGO,null);return}},true);
  o.addEventListener('input',e=>{if(e.target.dataset.o){e.target.style.setProperty('--v',e.target.value+'%');e.target.nextElementSibling.textContent=e.target.value+'%'}})}
 /* --- tela de título nova --- */
-function titleInfo(){const b=$('#bcont');let d=null;try{d=JSON.parse(localStorage.getItem(SK2)||'null')}catch(e){}
+function titleInfo(){const b=$('#bcont');if(!slotData(SLOT)){let best=0,bt=-1;for(const n of [1,2,3]){const x=slotData(n);if(x&&(x.ts||0)>bt){bt=x.ts||0;best=n}}if(best)setSlot(best)}let d=null;try{d=JSON.parse(localStorage.getItem(SK2)||'null')}catch(e){}if(!d&&SLOT===1&&localStorage.getItem(SK1)){b.disabled=false;b.innerHTML='<b>Continuar</b><small>Save antigo</small>';return}
  if(!d){b.disabled=true;b.innerHTML='<b>Continuar</b><small>Nenhum jogo salvo</small>';return}
  const st=d.Q&&d.Q.step||0,cap=st<7?'Cap. 1 · O Selo das Ruínas':st<12?'Cap. 2 · A Masmorra Esquecida':st<16?'Cap. 3 · O Covil de Ignar':'Epílogo · Aurora reacesa',h=HEROES[d.P&&d.P.hero||'kai']||HEROES.kai;
- b.disabled=false;b.innerHTML=`<b>Continuar</b><small>${h.n} · Nv. ${d.P&&d.P.lvl||1} · ${cap} · ${fmtTime(d.playTime||0)}</small>`}
+ b.disabled=false;b.innerHTML=`<b>Continuar <em class="sl">Slot ${SLOT}</em></b><small>${h.n} · Nv. ${d.P&&d.P.lvl||1} · ${cap} · ${fmtTime(d.playTime||0)}</small>`}
 {const ti=$('#title');const ff=ti.querySelector('.tfx');if(ff)for(let i=0;i<34;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*70}%;animation-delay:${-Math.random()*8}s;animation-duration:${6+Math.random()*6}s;--dx:${(Math.random()-.5)*120}px`;ff.appendChild(s)}
- $('#bstory').onclick=()=>{audioInit();playStory(PROLOGO,null)};$('#bopt').onclick=openOpts;$('#blore').onclick=()=>{audioInit();openLore()};titleInfo();
+ $('#bload').onclick=()=>openSlots('load');$('#bstory').onclick=()=>{audioInit();playStory(PROLOGO,null)};$('#bopt').onclick=openOpts;$('#blore').onclick=()=>{audioInit();openLore()};setTimeout(titleInfo,0);
  toTitle=(f=>function(){f();titleInfo()})(toTitle);
  addEventListener('keydown',e=>{if(mode==='title'&&!STORY&&$('#hpick')?.classList.contains('hide')!==false&&$('#opts').classList.contains('hide')&&e.code==='Enter'&&document.activeElement===document.body){(!$('#bcont').disabled?$('#bcont'):$('#bnew')).click()}})}
 
 /* ================= save ================= */
-const SK2='kai-ruinas-save-v2',SK1='kai-ruinas-save-v1';
+let SK2='kai-ruinas-save-v2';const SK1='kai-ruinas-save-v1';
 function save(){try{localStorage.setItem(SK2,JSON.stringify({v:2,map:map.id==='fenda'?'over':map.id,P:{x:map.id==='fenda'?59*T:P.x,y:map.id==='fenda'?56.5*T:P.y,dir:P.dir,lvl:P.lvl,xp:P.xp,hp:P.hp,mp:P.mp,coins:P.coins,pts:P.pts,sp:P.sp,str:P.str,vit:P.vit,int:P.int,dex:P.dex,luk:P.luk,hero:P.hero||'kai'},INV,BAG,EQ,Q,SK,SIDE,kills,playTime,opened,AU}))}catch(e){}}
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(SK2))}catch(e){}
  if(d){fresh();Object.assign(P,d.P);P.hero=d.P.hero||'kai';Object.assign(INV,d.INV);BAG=d.BAG||[];Object.assign(EQ,d.EQ);Object.assign(Q,d.Q);Q.frags=Object.assign({gob:0,skel:0,den:0},d.Q.frags);Q.levers=d.Q.levers||{};Q.talked=d.Q.talked||{};
   Object.assign(SK,d.SK);SIDE=Object.assign({active:[],done:0,offer:[]},d.SIDE);kills=d.kills||0;playTime=d.playTime||0;opened=d.opened||{};AU=Object.assign(freshAU(),d.AU||{});AU.guild=Object.assign(freshAU().guild,AU.guild);return MAPS[d.map]&&d.map!=='masmorra'||d.map==='masmorra'?d.map:'over'}
- try{d=JSON.parse(localStorage.getItem(SK1))}catch(e){}
+ if(SLOT===1)try{d=JSON.parse(localStorage.getItem(SK1))}catch(e){}
  if(!d)return null;fresh();Object.assign(P,d.P);P.hero='kai';for(const k in d.INV)if(k in INV)INV[k]=d.INV[k];Object.assign(Q,d.Q);Q.frags=Object.assign({gob:0,skel:0,den:0},d.Q.frags);Q.levers={};Q.talked=d.Q.talked||{};
  const E=d.EQ||{};if(E.sword)EQ.weapon={set:'bronze',type:'sword',plus:0};if(E.shield)EQ.shield={set:'bronze',type:'shield',plus:0};if(E.boots)EQ.boots={set:'bronze',type:'boots',plus:0};if(E.ring)EQ.ring={set:'steel',type:'ring',plus:0};if(E.axe)BAG.push({set:'bronze',type:'axe',plus:0});
  SK.fire=d.Q.fire?1:0;SK.ice=d.Q.ice?1:0;P.pts=(P.lvl-1)*3;P.sp=P.lvl-1;if(Q.step>=7)Q.ch2=0;kills=d.kills||0;playTime=d.playTime||0;opened=d.opened||{};toast('Save antigo convertido para a nova versão');return 'over'}
-const hasSave=()=>{try{return !!(localStorage.getItem(SK2)||localStorage.getItem(SK1))}catch(e){return false}};
+const hasSave=()=>{try{return [1,2,3].some(n=>localStorage.getItem(slotKey(n)))||!!localStorage.getItem(SK1)}catch(e){return false}};
+/* ================= pack 10: 3 slots de save, autosave, exportar/importar ================= */
+function slotKey(n){return n===1?'kai-ruinas-save-v2':'kai-ruinas-save-v2-s'+n}
+let SLOT=(()=>{try{return Math.min(3,Math.max(1,+localStorage.getItem('kai_slot')||1))}catch(e){return 1}})();
+function setSlot(n){SLOT=n;SK2=slotKey(n);try{localStorage.setItem('kai_slot',n)}catch(e){}}
+function slotData(n){try{return JSON.parse(localStorage.getItem(slotKey(n))||'null')||(n===1&&localStorage.getItem(SK1)?{legacy:1}:null)}catch(e){return null}}
+const capName=st=>st<7?'Cap. 1 · O Selo das Ruínas':st<12?'Cap. 2 · A Masmorra Esquecida':st<16?'Cap. 3 · O Covil de Ignar':'Epílogo · Aurora reacesa';
+const mapNm=id=>({over:'Brisaverde',masmorra:'Masmorra Esquecida',caverna:'Caverna de Cristal',fenda:'Fenda Infinita'})[id]||(MAPS[id]&&MAPS[id].name)||'Interior';
+function slotCard(n,mode){const d=slotData(n),cur=n===SLOT;
+ if(!d)return `<div class="svs empty" data-slot="${n}"><div class="sn">${n}</div><div class="si"><b>Slot ${n} · vazio</b><small>${mode==='new'?'Comece uma nova aventura aqui':'Nenhum jogo salvo'}</small></div><div class="sa">${mode==='new'?`<button class="btn sm" data-sact="new">▶ Novo jogo</button>`:mode==='save'?`<button class="btn sm" data-sact="save">💾 Salvar aqui</button>`:''}<button class="btn sm ghost" data-sact="imp" title="Importar arquivo de save">⬆</button></div></div>`;
+ if(d.legacy)return `<div class="svs" data-slot="${n}"><div class="sn">${n}</div><div class="si"><b>Save antigo (v1)</b><small>Será convertido ao carregar</small></div><div class="sa"><button class="btn sm" data-sact="load">▶ Carregar</button></div></div>`;
+ const h=HEROES[d.P&&d.P.hero||'kai']||HEROES.kai,k=d.P&&d.P.hero||'kai',st=d.Q&&d.Q.step||0,dt=d.ts?new Date(d.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+ const pc=Math.round(Math.min(16,st)/16*100);
+ return `<div class="svs ${cur?'cur':''}" data-slot="${n}"><div class="sp">${k==='kai'?'<img src="hero_face.webp" alt="">':icon('hero_por_'+k,64)}</div>
+ <div class="si"><b>${h.n} <em>Nv. ${d.P.lvl||1}</em>${cur?'<i class="tagc">atual</i>':''}</b><small>${capName(st)}</small><small>📍 ${mapNm(d.map)} · ⏱ ${fmtTime(d.playTime||0)} · 💰 ${d.P.coins||0} · ⚔ ${d.kills||0}</small>
+ <div class="spg"><i style="width:${pc}%"></i></div><small class="sd">Salvo em ${dt}</small></div>
+ <div class="sa">${mode==='load'?`<button class="btn sm" data-sact="load">▶ Carregar</button>`:mode==='new'?`<button class="btn sm warn" data-sact="new">↺ Substituir</button>`:`<button class="btn sm ${cur?'':'warn'}" data-sact="save">💾 ${cur?'Salvar':'Sobrescrever'}</button>`}
+ <span class="sx"><button class="btn sm ghost" data-sact="exp" title="Exportar (baixar arquivo)">⬇</button><button class="btn sm ghost" data-sact="imp" title="Importar arquivo">⬆</button><button class="btn sm ghost del" data-sact="del" title="Apagar">🗑</button></span></div></div>`}
+let SMODE='load';
+function openSlots(mode){SMODE=mode;audioInit();const o=$('#opts');o.querySelector('.ohd span').textContent=mode==='new'?'▶ Novo jogo · escolha um slot':mode==='save'?'💾 Salvar jogo':'📂 Carregar jogo';o.querySelector('.otabs').innerHTML='';
+ $('#obody').innerHTML=`<div class="svslist">${[1,2,3].map(n=>slotCard(n,mode)).join('')}</div><p class="snote">O jogo salva sozinho a cada minuto, ao trocar de mapa, ao descansar e ao sair da aba. Use ⬇ para guardar um backup ou levar o save para outro aparelho.</p>`;o.classList.remove('hide');setTimeout(()=>o.querySelector('.svs [data-sact]')?.focus(),30)}
+function slotAct(n,a,btn){const d=slotData(n);
+ if(a==='load'){closeOpts();setSlot(n);start(true);toast(`Slot ${n} carregado`);return}
+ if(a==='new'){if(d&&btn.dataset.ok!=='1'){btn.dataset.ok='1';btn.textContent='Tem certeza?';setTimeout(()=>{if(btn.isConnected){btn.dataset.ok='';btn.textContent='↺ Substituir'}},3000);return}
+  closeOpts();setSlot(n);try{localStorage.removeItem(slotKey(n));if(n===1)localStorage.removeItem(SK1)}catch(e){}heroPick();return}
+ if(a==='save'){if(d&&n!==SLOT&&btn.dataset.ok!=='1'){btn.dataset.ok='1';btn.textContent='Confirmar?';return}setSlot(n);save();toast(`Jogo salvo no slot ${n}`);openSlots('save');return}
+ if(a==='del'){if(btn.dataset.ok!=='1'){btn.dataset.ok='1';btn.textContent='Apagar?';btn.classList.add('warn');return}try{localStorage.removeItem(slotKey(n));if(n===1)localStorage.removeItem(SK1)}catch(e){}toast(`Slot ${n} apagado`);titleInfo();openSlots(SMODE);return}
+ if(a==='exp'){const raw=localStorage.getItem(slotKey(n));if(!raw)return;const bl=new Blob([raw],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=`kai-save-slot${n}.json`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Save exportado');return}
+ if(a==='imp'){const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||!j.P||!j.Q)throw 0;localStorage.setItem(slotKey(n),JSON.stringify(j));toast(`Save importado no slot ${n}`);titleInfo();openSlots(SMODE)}catch(e){toast('Arquivo de save inválido')}};r.readAsText(f.files[0])};f.click()}}
+{const o=$('#opts');o.addEventListener('click',e=>{const b=e.target.closest('[data-sact]');if(!b)return;e.stopPropagation();slotAct(+b.closest('[data-slot]').dataset.slot,b.dataset.sact,b)},true)}
+/* save com data/hora e slot */
+{const s0=save;save=function(){s0();try{const k=slotKey(SLOT),d=JSON.parse(localStorage.getItem(k)||'null');if(d){d.ts=Date.now();d.slot=SLOT;localStorage.setItem(k,JSON.stringify(d))}}catch(e){}}}
+/* autosave */
+let ASV=0;function autoSave(dt){if(mode!=='play'||dlg||STORY||!map)return;ASV+=dt;if(ASV>=60){ASV=0;save();const a=$('#asv');if(a){a.classList.remove('on');void a.offsetWidth;a.classList.add('on')}}}
+{const g=goMap;goMap=function(id,x,y,dir,after){return g(id,x,y,dir,()=>{after&&after();if(mode==='play'||mode==='fade')setTimeout(()=>{if(map&&mode!=='title')save()},50)})}}
+{const a=document.createElement('div');a.id='asv';a.textContent='💾 Salvo';document.body.appendChild(a)}
+
+SK2=slotKey(SLOT);
+
+/* desencalhar: se o herói nascer dentro de algo sólido, move para o espaço livre mais próximo */
+function unstick(){if(!map||!blocked(P.x,P.y,7,6))return false;for(let r=1;r<12;r++)for(let a=0;a<16;a++){const x=P.x+Math.cos(a/16*Math.PI*2)*r*T*.5,y=P.y+Math.sin(a/16*Math.PI*2)*r*T*.5;if(!blocked(x,y,7,6)){P.x=x;P.y=y;snapCam();return true}}return false}
+{const g=goMap;goMap=function(id,x,y,dir,after){return g(id,x,y,dir,()=>{unstick();after&&after()})}}
+{const s0=start;start=function(c){s0(c);unstick()}}
+
 
 /* ================= flow ================= */
 function showOver(t,txt,acts){mode='over';$('#otitle').textContent=t;$('#otext').textContent=txt;$('#oacts').innerHTML=acts.map((a,i)=>`<button class="btn" data-o="${i}">${a[0]}</button>`).join('');$('#over').classList.remove('hide');
@@ -1870,7 +1913,7 @@ function start(cont){audioInit();buildAll();let where=null;if(cont)where=load();
  if(!cont||where==='casa'&&!P.x){P.x=5.5*T;P.y=5.4*T;P.dir='down'}
  $('#title').classList.add('hide');setUI(true);lia=null;ren=null;if(Q.lia)makeLia();if(Q.ren)makeRen();mode='play';P.roll=0;P.rcd=0;P.winT=0;P.emo=null;applyHero();snapCam();updWxLabel();hudCache='';renderHUD();
  if(!cont)setTimeout(()=>say([['kai','Sonhei de novo com a luz do norte... e com o mapa do meu pai.'],['kai','O Ancião Bento mandou me chamar na praça. Deve ser sobre o Véu.'],['kai','(WASD ou setas para andar, E para interagir. Saia pela porta, embaixo.)']]),400)}
-$('#bnew').onclick=()=>{audioInit();heroPick()};$('#bcont').onclick=()=>start(true);
+$('#bnew').onclick=()=>{audioInit();if(!hasSave()){setSlot(1);heroPick()}else openSlots('new')};$('#bcont').onclick=()=>start(true);
 addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='play'||mode==='dlg'||mode==='menu'))save()});
 function resize(){DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(innerWidth*DPR);cv.height=Math.round(innerHeight*DPR);Z=Math.max(1.25,Math.min(innerWidth/(20*T),innerHeight/(13*T)))*DPR;VW=cv.width/Z;VH=cv.height/Z}
 addEventListener('resize',resize);
@@ -1880,7 +1923,7 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  if(dlg&&dlg.ch<dlg.lines[dlg.i][1].length){const t2=dlg.lines[dlg.i][1];const before=Math.floor(dlg.ch);dlg.ch+=dt*55;if(Math.floor(dlg.ch)!==before&&Math.floor(dlg.ch)%3===0)SFX.talk();$('#dtext').textContent=t2.slice(0,Math.floor(dlg.ch))}
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
-window.KAI={get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
+window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
 fetch('atlas.json').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
  $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp'});
