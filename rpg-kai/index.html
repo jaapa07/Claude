@@ -379,6 +379,12 @@ body.lefty #tbtn{left:42px!important}
 #asv.on{animation:asv 2s both}@keyframes asv{15%,75%{opacity:1}100%{opacity:0}}
 @media(max-width:600px),(max-height:520px){.svs{gap:8px;padding:8px}.svs .sp{width:48px;height:48px}.svs .si b{font-size:14px}.svs .si small{font-size:11px}#asv{top:60px;bottom:auto;right:50%;transform:translateX(50%)}}
 @media(max-height:520px) and (orientation:landscape){.tmenu .tb small{display:none}.tb{min-height:38px}}
+
+/* pack 11: analógico flutuante */
+#stick.flt{zoom:1!important;width:calc(132px*var(--tbs,1))!important;height:calc(132px*var(--tbs,1))!important;pointer-events:none;opacity:.5;transition:opacity .15s;background:radial-gradient(circle,#0000 56%,#ffffff22 57%,#0000 60%),radial-gradient(#2a1f17aa,#140e0acc)!important;border:4px solid #a5793acc!important;touch-action:none}
+#stick.flt.act{opacity:.95;transition:none;bottom:auto!important;right:auto!important;margin:0!important}
+#stick.flt #knob{left:50%!important;top:50%!important;width:42%!important;height:42%!important;transform:translate(-50%,-50%);box-shadow:0 3px 8px #0008}
+#cv{touch-action:none}
 </style>
 </head>
 <body>
