@@ -641,11 +641,11 @@ function updRen(dt){if(!ren)return;const s=stats();ren.cd=Math.max(0,ren.cd-dt);
  const dx=tx-ren.x,dy=ty-ren.y,d=Math.hypot(dx,dy);if(Math.hypot(P.x-ren.x,P.y-ren.y)>420){ren.x=P.x+20;ren.y=P.y+6}
  ren.mv=d>10;if(ren.mv){const sp=Math.min(d*5,(tg||d>120?175:125)*s.spd);move(ren,dx/d*sp*dt,dy/d*sp*dt,6,5);if(Math.abs(dx)>4)ren.face=dx>0?1:-1}ren.anim+=dt*(ren.mv?8:2.5);
  if(tg&&ren.cd<=0&&Math.hypot(tg.x-ren.x,tg.y-ren.y)<tg.d.r+30){ren.cd=.85;ren.atkT=.22;ren.face=tg.x>ren.x?1:-1;const k=Math.sign(tg.x-ren.x)||1;damage(tg,10+P.lvl*2.6+s.atk*.3,k*.5,0,false);snd(620,.06,'sawtooth',.03,240)}}
-function drawRen(){const n=ren.mv?'ren_walk':'ren_walk2',a=F[n],f=a[Math.floor(ren.anim)%a.length];const sc=46/62,w=f[2]*sc,h=f[3]*sc;
+function drawRen_0(){const n=ren.mv?'ren_walk':'ren_walk2',a=F[n],f=a[Math.floor(ren.anim)%a.length];const sc=46/62,w=f[2]*sc,h=f[3]*sc;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(ren.x,ren.y,11,4.5,0,0,7);ctx.fill();
  ctx.save();ctx.translate(ren.x,ren.y);if(ren.face>0)ctx.scale(-1,1);ctx.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,-h+2,w,h);ctx.restore();
  if(ren.atkT>0){const p=1-ren.atkT/.22,a=ren.face>0?0:Math.PI;ctx.strokeStyle=`rgba(255,200,90,${1-p})`;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.arc(ren.x,ren.y-20,24,a-1.2+p*.5,a-1.2+p*2.4);ctx.stroke()}}
-function drawLia(){const n=lia.mv?'lia_walk':'lia_walk2',a=F[n],f=a[Math.floor(lia.anim)%a.length];const sc=45/57,w=f[2]*sc,h=f[3]*sc;
+function drawLia_0(){const n=lia.mv?'lia_walk':'lia_walk2',a=F[n],f=a[Math.floor(lia.anim)%a.length];const sc=45/57,w=f[2]*sc,h=f[3]*sc;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(lia.x,lia.y,11,4.5,0,0,7);ctx.fill();
  ctx.save();ctx.translate(lia.x,lia.y);if(lia.face>0)ctx.scale(-1,1);ctx.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,-h+2,w,h);ctx.restore()}
 
@@ -741,14 +741,18 @@ function update(dt){clock+=dt;
  hudTick()}
 
 /* ================= render ================= */
+// ladrilho espelhado: blocos 2x2 alternam espelhamento para não aparecer emenda entre texturas
+function mirTile(f,ins,x,y){const hw=(f[2]-2*ins)/2,hh=(f[3]-2*ins)/2,fx=(x>>1)&1,fy=(y>>1)&1,qx=(x&1)^fx,qy=(y&1)^fy;
+ if(!fx&&!fy){ctx.drawImage(IMG,f[0]+ins+qx*hw,f[1]+ins+qy*hh,hw,hh,x*T,y*T,T+.6,T+.6);return}
+ ctx.save();ctx.translate(x*T+(fx?T:0),y*T+(fy?T:0));ctx.scale(fx?-1:1,fy?-1:1);ctx.drawImage(IMG,f[0]+ins+qx*hw,f[1]+ins+qy*hh,hw,hh,fx?-.6:0,fy?-.6:0,T+.6,T+.6);ctx.restore()}
 function drawTile(x,y){const k=ix(x,y),g=G[k];
- if(map.kind!=='out'){if(g===map.wallId)return drawWallTile(x,y);const f=F[map.tex[g]][0];const hw=(f[2]-8)/2,hh=(f[3]-8)/2;ctx.drawImage(IMG,f[0]+4+(x&1)*hw,f[1]+4+(y&1)*hh,hw,hh,x*T,y*T,T+.6,T+.6);
+ if(map.kind!=='out'){if(g===map.wallId)return drawWallTile(x,y);const f=F[map.tex[g]][0];mirTile(f,4,x,y);
   if(map.id==='caverna'&&g===4){ctx.fillStyle=`rgba(255,${80+30*Math.sin(clock*2+x+y)|0},20,.62)`;ctx.fillRect(x*T,y*T,T+.6,T+.6)}
   if(map.kind==='dun'&&g===3&&(x*7+y*13)%5===0){ctx.fillStyle=`rgba(255,90,20,${.35+.2*Math.sin(clock*3+x)})`;ctx.fillRect(x*T+6,y*T+13,18,3);ctx.fillRect(x*T+16,y*T+9,3,8)}
   if(y>0&&isWallT(ix(x,y-1))){ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(x*T,y*T,T+.6,6)}return}
  const n=map.tex[g],f=F[n][0];const hw=(f[2]-6)/2,hh=(f[3]-6)/2;let sx=f[0]+3+(x&1)*hw,sy=f[1]+3+(y&1)*hh;
  if(g===4||g===7){sx=f[0]+3+(clock*6+y*3)%hw}
- ctx.drawImage(IMG,sx,sy,hw,hh,x*T,y*T,T+.6,T+.6);
+ if(g===4||g===7)ctx.drawImage(IMG,sx,sy,hw,hh,x*T,y*T,T+.6,T+.6);else mirTile(f,3,x,y);
  if(g===7){ctx.fillStyle='#8b5a2b';ctx.fillRect(x*T,y*T,T+.6,T+.6);ctx.fillStyle='#6a4220';for(let i=0;i<4;i++)ctx.fillRect(x*T,y*T+i*8+6,T+.6,2);ctx.fillStyle='#a8743d';for(let i=0;i<4;i++)ctx.fillRect(x*T,y*T+i*8,T+.6,2);
   {const L=!(inb(x-1,y)&&G[ix(x-1,y)]===7),Rr=!(inb(x+1,y)&&G[ix(x+1,y)]===7);ctx.fillStyle='#4a2c14';if(L)ctx.fillRect(x*T,y*T,6,T+.6);if(Rr)ctx.fillRect(x*T+T-6,y*T,6,T+.6);if(!(inb(x,y-1)&&G[ix(x,y-1)]===7)&&G[ix(x,y-1)]===4)ctx.fillRect(x*T,y*T,T+.6,4)}}
  if(g===4){const hsh=(x*73856093^y*19349663)>>>0;if(hsh%17===0){ctx.fillStyle='#3f9a3a';ctx.beginPath();ctx.ellipse(x*T+12+hsh%9,y*T+14,7,4.5,0,.4,6.1);ctx.lineTo(x*T+12+hsh%9,y*T+14);ctx.fill();ctx.fillStyle='#ffb3d1';if(hsh%3===0)ctx.fillRect(x*T+10+hsh%9,y*T+11,3,3)}
@@ -783,7 +787,7 @@ function drawRuinWall(x,y){const f=F.t_stone[0];const X=x*T,Y=y*T-18;const hw=f[
  ctx.fillStyle='rgba(50,35,80,.38)';ctx.fillRect(X,Y,T+.5,T);ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(X,Y+T+18,T+.5,5)}
 function canAct(){const[dx,dy]=DIRV[P.dir];const fx=P.x+dx*18,fy=P.y-8+dy*18;for(const n of npcs){if(n.hide&&n.hide())continue;if(Math.hypot(n.x-fx,n.y-8-fy)<46)return 1}
  for(const p of props)if((p.chest&&!opened[p.chest])||p.lever&&!Q.levers[p.lever]||p.board||p.altar||p.cave||p.mirante&&!AU.marcos.includes(p.mirante)||p.cook||p.rest||p.fenda||p.fendaExit||p.p5&&p5Can(p)||p.p7&&p7Can(p)||p.plot!=null&&farmCan(p.plot))if(Math.hypot(p.x-fx,p.y-10-fy)<48)return 1;for(const n of nodes)if(n.t<=0&&Math.hypot(n.x-fx,n.y-8-fy)<36)return 1;return 0}
-function drawHero(){const g7=HEROES[P.hero]&&HEROES[P.hero].g;if(P.swim&&!g7&&!P.dead){drawSwimFx();drawSwimOld();drawEmote();return}if(P.swim)drawSwimFx();if(g7){if(!(mode==='fish'&&FS&&!P.dead&&drawFishingG()))drawHeroG()}else if(P.hero&&P.hero!=='kai'){if(!(mode==='fish'&&FS&&!P.dead&&drawFishing2()))drawHero2()}else drawHero0();drawEmote()}
+function drawHero_0(){const g7=HEROES[P.hero]&&HEROES[P.hero].g;if(P.swim&&!g7&&!P.dead){drawSwimFx();drawSwimOld();drawEmote();return}if(P.swim)drawSwimFx();if(g7){if(!(mode==='fish'&&FS&&!P.dead&&drawFishingG()))drawHeroG()}else if(P.hero&&P.hero!=='kai'){if(!(mode==='fish'&&FS&&!P.dead&&drawFishing2()))drawHero2()}else drawHero0();drawEmote()}
 function drawHero0(){if(mode==='fish'&&FS&&!P.dead&&drawFishing())return;const moving=P.moving;let n,i;
  if(P.dead){n='hero_death';i=Math.min(3,Math.floor(P.dT*5))}else if(P.hurtT>0){n='hero_hurt';i=1}else{n=(moving?'hero_walk_':'hero_idle_')+P.dir;i=Math.floor(P.anim)}
  if(P.inv>0&&!P.dead&&Math.floor(clock*20)%2)ctx.globalAlpha=.45;
@@ -819,7 +823,7 @@ function drawFoe(e){if(e.d.gold)return drawGold(e);const d=e.d,base=d.base||e.ty
  ctx.globalAlpha=1;
  if(e.type==='skelcap'&&!e.dead)sprWH('i_helmet',0,e.x-11,by-h-14,22,20);
  if(!e.dead&&e.hp<e.mhp&&!d.boss){ctx.fillStyle='#0009';ctx.fillRect(e.x-14,by-h-6,28,4);ctx.fillStyle='#e8463c';ctx.fillRect(e.x-14,by-h-6,28*e.hp/e.mhp,4)}}
-function drawNPC(n){if(n.hide&&n.hide())return;const a=F[n.sp];const moving=n.wander&&(n.vx||n.vy);const f=a[Math.floor(clock*(moving?7:2.5)+n.t)%a.length];const w=f[2],h=f[3];
+function drawNPC_0(n){if(n.hide&&n.hide())return;const a=F[n.sp];const moving=n.wander&&(n.vx||n.vy);const f=a[Math.floor(clock*(moving?7:2.5)+n.t)%a.length];const w=f[2],h=f[3];
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(n.x,n.y,12,4.5,0,0,7);ctx.fill();ctx.drawImage(IMG,f[0],f[1],f[2],f[3],n.x-w/2,n.y-h+2,w,h);
  const b=Math.sin(clock*5)*2;if(questNPC()===n.id)bubble(n.x,n.y-h-6+b,'!');
  else if(Math.hypot(P.x-n.x,P.y-n.y)<130)bubble(n.x,n.y-h-4,'...')}
@@ -1638,6 +1642,11 @@ function updP7(dt){P.dcd=Math.max(0,(P.dcd||0)-dt);if(P.gatherT>0)P.gatherT-=dt;
 ACH.push(['swim','Peixe fora d\'água','Mergulhe 10 vezes no rio.',()=>(AU.dives||0)>=10,{crystal:2}],['aurora4','Luz da Aurora','Equipe 4 peças do conjunto Aurora.',()=>SLOTS.filter(s=>EQ[s]&&EQ[s].set==='aurora').length>=4,{title:'aurora',crystal:5}]);
 Object.assign(SELL,{concha:12,estrela:20,perola:80,flor:3,baga:3,mush_p:6,mush_o:6});
 
+/* nitidez: personagens desenhados sem suavização (pixel art nítida) */
+function drawHero(...a){ctx.imageSmoothingEnabled=false;const r=drawHero_0(...a);ctx.imageSmoothingEnabled=true;return r}
+function drawLia(...a){ctx.imageSmoothingEnabled=false;const r=drawLia_0(...a);ctx.imageSmoothingEnabled=true;return r}
+function drawRen(...a){ctx.imageSmoothingEnabled=false;const r=drawRen_0(...a);ctx.imageSmoothingEnabled=true;return r}
+function drawNPC(...a){ctx.imageSmoothingEnabled=false;const r=drawNPC_0(...a);ctx.imageSmoothingEnabled=true;return r}
 /* ================= save ================= */
 const SK2='kai-ruinas-save-v2',SK1='kai-ruinas-save-v1';
 function save(){try{localStorage.setItem(SK2,JSON.stringify({v:2,map:map.id==='fenda'?'over':map.id,P:{x:map.id==='fenda'?59*T:P.x,y:map.id==='fenda'?56.5*T:P.y,dir:P.dir,lvl:P.lvl,xp:P.xp,hp:P.hp,mp:P.mp,coins:P.coins,pts:P.pts,sp:P.sp,str:P.str,vit:P.vit,int:P.int,dex:P.dex,luk:P.luk,hero:P.hero||'kai'},INV,BAG,EQ,Q,SK,SIDE,kills,playTime,opened,AU}))}catch(e){}}
