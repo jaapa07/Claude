@@ -40,7 +40,7 @@ function gdesc(it){const s=gs(it),o=[];if(s.atk)o.push('ATQ +'+Math.round(s.atk)
 const MATS={herb:['Erva','g_herb0'],mush_r:['Cogumelo vermelho','g_mush0'],mush_b:['Cogumelo azul','g_mush2'],water:['Água','g_fluid1'],ore_cu:['Minério de cobre','g_ore1'],ore_fe:['Minério de ferro','g_ore0'],
  ore_ag:['Minério de prata','g_ore2'],sulfur:['Enxofre','g_ore3'],crystal:['Cristal de aprimoramento','g_cry1'],leather:['Couro','m_leather'],cloth:['Tecido','m_cloth'],goo:['Gosma verde','d_goo'],
  fang:['Presa','d_fang'],bone:['Osso','d_bone'],gem:['Gema vermelha','d_redgem'],essence:['Essência sombria','m_essence'],relicshard:['Fragmento de relíquia','m_relicshard'],dscale:['Escama de dragão','g_scale0'],
- core:['Núcleo mágico','r_core'],cbone:['Osso amaldiçoado','r_cbone'],gfang:['Presa gigante','r_gfang'],fcrystal:['Cristal de fogo','r_fcrystal'],keyfrag:['Fragmento de chave','d_keyfrag'],bosskey:['Chave do chefe','r_bosskey'],relic:['Relíquia antiga','r_relic']};
+ core:['Núcleo mágico','r_core'],cbone:['Osso amaldiçoado','r_cbone'],gfang:['Presa gigante','r_gfang'],fcrystal:['Cristal de fogo','r_fcrystal'],keyfrag:['Fragmento de chave','d_keyfrag'],bosskey:['Chave do chefe','r_bosskey'],relic:['Relíquia antiga','m_relicshard']};
 const SELL={dscale:80,fang:3,bone:4,gem:25,goo:2,essence:12,cbone:45,gfang:45,relicshard:20};
 const CONS={hp:['Poção de Vida','i_hp','Recupera 60 HP'],mp:['Poção de Mana','i_mp','Recupera 40 MP'],bread:['Pão','i_bread','Recupera 25 HP'],meat:['Carne Assada','i_meat','Recupera 50 HP e 15 MP'],
  bomb:['Bomba','c_bomb','Arremessa e explode em área'],tonic:['Tônico de Força','c_tonic','+30% de ataque por 60 s']};
@@ -567,7 +567,7 @@ function damage(e,amt,dx,dy,canCrit){amt*=dmgMult(e);let crit=false;if(canCrit&&
   if(e.type==='ogre'){Q.step=Math.max(Q.step,6);toast('O Ogro Guardião caiu! O portal despertou.');setTimeout(()=>{if(mode==='play')say([['kai','O Guardião das Ruínas... corrompido pela escuridão da Fenda. O portal está acordando.'],['kai','Pai, será que você chegou até aqui?']])},1200)}
   if(e.type==='spider'||e.type==='necro')toast(`${e.d.name} derrotado! A alavanca está livre.`,'n_lever');
   if(e.type==='dk')toast('O Cavaleiro Sombrio deixou cair a Chave do Chefe!','r_bosskey');
-  if(e.type==='golem'){Q.step=Math.max(Q.step,11);toast('O Golem de Fogo desabou! A relíquia brilha no altar.','r_relic');setTimeout(()=>{if(mode==='play')say([['kai','Ali está ela: a Relíquia Antiga, um pedaço vivo do coração da Aurora.'],['kai','Está quente... e pulsa mais forte quando aponto para o leste. É lá que Ignar dorme.']])},1200)}
+  if(e.type==='golem'){Q.step=Math.max(Q.step,11);toast('O Golem de Fogo desabou! A relíquia brilha no altar.','m_relicshard');setTimeout(()=>{if(mode==='play')say([['kai','Ali está ela: a Relíquia Antiga, um pedaço vivo do coração da Aurora.'],['kai','Está quente... e pulsa mais forte quando aponto para o leste. É lá que Ignar dorme.']])},1200)}
   if(e.type==='cgolem'){openGate('crystal','caverna');Q.step=Math.max(Q.step,15);toast('A barreira de cristal se partiu! O covil do dragão está aberto.','p_cry_b');setTimeout(()=>{if(mode==='play')say([['kai','Sinto o calor atravessando a pedra. Ignar está logo adiante.'],['kai','Cem anos esperando o Véu se apagar... Hoje isso acaba.']])},1200)}
   if(e.type==='dragon'){Q.step=16;setTimeout(()=>{save();SFX.lvl();playStory(EPILOGO,()=>showOver('Capítulo 3 concluído!',`Ignar caiu, a Aurora voltou a brilhar e a Caverna de Cristal voltou a brilhar em paz. Nível ${P.lvl} · ${kills} inimigos · ${fmtTime(playTime)} de jornada. O tesouro do dragão espera no fundo do covil!`,[['Continuar explorando',hideOver],['Voltar ao título',()=>{hideOver();toTitle()}]]))},1800)}
   if(e.type==='ent')toast('O Ent da Floresta adormeceu. Um Núcleo Mágico ficou no chão.','r_core');
@@ -840,7 +840,7 @@ function drawProp(p){if(p.ctree)p7Draw(p);if(p.p5d&&p5Draw(p))return;if(p.house)
  const al=p.chest&&opened[p.chest]?.55:1;
  if(p.lever&&Q.levers[p.lever]){ctx.save();ctx.translate(p.x,0);ctx.scale(-1,1);sprW(p.n,0,p.y,p.pw);ctx.restore()}
  else if(p.pw)sprW(p.n,p.x,p.y+(p.bob?Math.sin(clock*2+p.x)*1.6:0),p.pw,0,al);else spr(p.n,0,p.x,p.y,p.s,false,.5,1,al);
- if(p.altar&&Q.golemDead&&!Q.relic){const b=Math.sin(clock*3)*4;sprW('r_relic',p.x,p.y-40+b,30)}
+ if(p.altar&&Q.golemDead&&!Q.relic){const b=Math.sin(clock*3)*4;sprW('m_relicshard',p.x,p.y-40+b,30)}
  if(p.fire&&Math.random()<.04)addFx('fx_smoke',p.x+(Math.random()-.5)*8,p.y-26,.22,1)}
 function drawGates(){if(map.id==='over'){if(gateClosed())for(let x=34;x<=37;x+=2)sprWH('e_fence',0,x*T,46*T-2,2.05*T,T*1.05);
   if(!Q.gateOpen){const X=35*T,Y=11*T,a=.45+.2*Math.sin(clock*3);ctx.fillStyle=`rgba(120,170,255,${a})`;ctx.fillRect(X,Y-14,2*T,T+14);ctx.strokeStyle=`rgba(220,240,255,${a+.2})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(X+T,Y+2,12,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(X+T,Y-10);ctx.lineTo(X+T,Y+14);ctx.moveTo(X+T-12,Y+2);ctx.lineTo(X+T+12,Y+2);ctx.stroke()}}
@@ -1734,13 +1734,24 @@ const LORE=[
  {k:'pai',n:'Tomás, o cartógrafo',ic:'g_map0',u:()=>1,d:'Seu pai mapeou cada trilha do vale. Há dez anos partiu para as Ruínas do Norte. O mapa inacabado dele mostra três marcas: o acampamento goblin, o cemitério e a Toca dos Lobos — exatamente onde estão os fragmentos da chave.'},
  {k:'chave',n:'A Chave Antiga',ic:'d_keyfrag',u:()=>1,d:'Forjada pelos Guardiões para abrir o portal das Ruínas. Partida em três para que Ignar nunca a usasse. Os monstros mais fortes de cada região foram atraídos pelo brilho dos fragmentos e os guardam como tesouro.'},
  {k:'ogro',n:'O Ogro Guardião',ic:'ogre_walk',u:()=>Q.step>=6,d:'Um antigo protetor das Ruínas, corrompido pela escuridão que escapa da Fenda. Ao cair, o portal reconheceu a Chave e despertou.'},
- {k:'relic',n:'A Relíquia Antiga',ic:'r_relic',u:()=>Q.step>=11,d:'Um pedaço vivo do coração da Aurora. O Necromante e o Cavaleiro Sombrio a guardavam para Ignar; o Golem de Fogo era o último cadeado. Ela pulsa mais forte quando aponta para o leste, onde o dragão dorme.'},
+ {k:'relic',n:'A Relíquia Antiga',ic:'m_relicshard',u:()=>Q.step>=11,d:'Um pedaço vivo do coração da Aurora. O Necromante e o Cavaleiro Sombrio a guardavam para Ignar; o Golem de Fogo era o último cadeado. Ela pulsa mais forte quando aponta para o leste, onde o dragão dorme.'},
  {k:'ignar',n:'Ignar, o Dragão Vermelho',ic:'dragon_walk',u:()=>Q.step>=13,d:'O grande inimigo do vale. Há cem anos tentou devorar a Aurora; desde então espera, no fundo da Caverna de Cristal, o dia em que o Véu se apagará de vez.'},
  {k:'fenda',n:'A Fenda Infinita',ic:'e_portal',u:()=>1,d:'Uma rachadura no mundo que se abriu quando o coração da Aurora se partiu. Dela saem criaturas sem fim, cada andar mais profundo e mais forte. Dizem que quem desce o bastante encontra o que o vale perdeu.'},
  {k:'bussola',n:'A bússola de Tomás',ic:'o_mapic0',u:()=>Q.step>=16||Q.dragonDead,d:'Encontrada no tesouro de Ignar. A agulha aponta para a Fenda Infinita. Tomás esteve aqui... e seguiu adiante.'}];
 const heroNm=()=>HEROES[P.hero||'kai'].n;
 const HART=new Image();HART.src='hero_art.webp';
-function sprD(c,n,x,y,h,i=0,fl=0,a=1){const fs=F[n];if(!fs||!IMG.complete)return;const f0=fs[i%fs.length],cr=Math.round(f0[2]*(n.startsWith('n7_')?.09:.04)),f=[f0[0]+cr,f0[1],f0[2]-cr*2,f0[3]],s=h/f[3],w=f[2]*s;c.save();c.globalAlpha=a;c.imageSmoothingEnabled=false;if(fl){c.translate(x,0);c.scale(-1,1);c.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,y-h,w,h)}else c.drawImage(IMG,f[0],f[1],f[2],f[3],x-w/2,y-h,w,h);c.restore()}
+const SPC={};
+function sprClean(n,i){const k=n+':'+i;if(SPC[k]!==undefined)return SPC[k];const fs=F[n];if(!fs||!IMG.complete||!IMG.naturalWidth)return null;const f=fs[i%fs.length];
+ try{const cv=document.createElement('canvas');cv.width=f[2];cv.height=f[3];const g=cv.getContext('2d');g.drawImage(IMG,f[0],f[1],f[2],f[3],0,0,f[2],f[3]);const d=g.getImageData(0,0,f[2],f[3]),A=d.data,W=f[2],H=f[3];
+  const cols=new Array(W).fill(0),rows=new Array(H).fill(0);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A[(y*W+x)*4+3]>40){cols[x]++;rows[y]++}
+  const run=arr=>{let best=[0,arr.length-1],bl=-1,st=-1,gap=0;const G=Math.max(2,Math.round(arr.length*.02));for(let j=0;j<=arr.length;j++){if(j<arr.length&&arr[j]>0){if(st<0)st=j;gap=0;var en=j}else if(st>=0){gap++;if(gap>G||j===arr.length){const w=arr.slice(st,en+1).reduce((a,b)=>a+b,0);if(w>bl){bl=w;best=[st,en]}st=-1;gap=0}}}return best};
+  const [x0,x1]=run(cols),[y0,y1]=run(rows);for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(x<x0||x>x1||y<y0||y>y1)A[(y*W+x)*4+3]=0;if(n==='n7_tr_crystal'){for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x>W*.14&&x<W*.86)continue;const q=(y*W+x)*4,r=A[q],gg=A[q+1],bb=A[q+2];if((r>gg+25&&bb>gg+25)||(r>gg+70&&r>bb+40))A[q+3]=0}}
+  g.putImageData(d,0,0);
+  return SPC[k]={cv,x0,x1,y0,y1}}catch(e){return SPC[k]=null}}
+function sprD(c,n,x,y,h,i=0,fl=0,a=1){const fs=F[n];if(!fs||!IMG.complete)return;const f0=fs[i%fs.length],cl=sprClean(n,i%fs.length);
+ c.save();c.globalAlpha=a;c.imageSmoothingEnabled=false;
+ if(cl){const sw=cl.x1-cl.x0+1,sh=cl.y1-cl.y0+1,s=h/sh,w=sw*s;if(fl){c.translate(x,0);c.scale(-1,1);c.drawImage(cl.cv,cl.x0,cl.y0,sw,sh,-w/2,y-h,w,h)}else c.drawImage(cl.cv,cl.x0,cl.y0,sw,sh,x-w/2,y-h,w,h)}
+ else{const f=f0,s=h/f[3],w=f[2]*s;if(fl){c.translate(x,0);c.scale(-1,1);c.drawImage(IMG,f[0],f[1],f[2],f[3],-w/2,y-h,w,h)}else c.drawImage(IMG,f[0],f[1],f[2],f[3],x-w/2,y-h,w,h)}c.restore()}
 const STARS=Array.from({length:140},()=>[Math.random(),Math.random()*.7,Math.random()*1.6+.4,Math.random()*6]);
 const RIB={};function ribTex(col){if(RIB[col])return RIB[col];const cv=document.createElement('canvas');cv.width=1;cv.height=128;const g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'rgba('+col+',0)');gr.addColorStop(.3,'rgba('+col+',.95)');gr.addColorStop(.55,'rgba('+col+',.5)');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.fillRect(0,0,1,128);return RIB[col]=cv}
 function sky9(c,W,H,top,bot){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,W,H)}
@@ -1756,6 +1767,7 @@ function glow9(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addC
 const EMB=[];function embers9(c,W,H,dt,col,rate,up=1){for(let i=0;i<rate;i++)if(Math.random()<.5)EMB.push({x:Math.random()*W,y:up?H+5:-5,v:30+Math.random()*80,s:1+Math.random()*3,l:1,w:Math.random()*6});
  c.save();c.globalCompositeOperation='lighter';for(let i=EMB.length-1;i>=0;i--){const e=EMB[i];e.y-=(up?1:-1)*e.v*dt;e.x+=Math.sin(e.w+e.y*.02)*.6;e.l-=dt*.35;if(e.l<=0||e.y<-10||e.y>H+10){EMB.splice(i,1);continue}c.globalAlpha=e.l;c.fillStyle=col;c.fillRect(e.x,e.y,e.s,e.s)}c.restore()}
 function heroDraw(c,x,y,h,a=1){const k=P.hero||'kai';c.save();c.globalAlpha=a;if(k==='kai'&&HART.complete&&HART.naturalWidth){const w=h*HART.naturalWidth/HART.naturalHeight;c.drawImage(HART,x-w/2,y-h,w,h)}else{c.restore();sprD(c,'hero_por_'+k,x,y,h*.8,0,0,a);return}c.restore()}
+const SKYTOP={aurora:'#060818',dragon:'#1a0406',key:'#0b0716',monsters:'#1d1030',village:'#2b3a6b',hero:'#0d0a1c',fall:'#170606',aurora2:'#040a1a',rift:'#0a0614'};
 const SCN={
  aurora(c,W,H,t,dt){sky9(c,W,H,'#060818','#1b2550');stars9(c,W,H,t);aurora9(c,W,H,t,1);const cx=W/2,gy=H*.72;
   c.save();c.globalAlpha=.18+.06*Math.sin(t*2);c.strokeStyle='#9ff7ff';c.lineWidth=3;c.beginPath();c.ellipse(cx,gy,W*.42,H*.52,0,Math.PI,0);c.stroke();c.restore();
@@ -1767,7 +1779,7 @@ const SCN={
  key(c,W,H,t,dt){sky9(c,W,H,'#0b0716','#2a1440');stars9(c,W,H,t,.6);const cx=W/2,cy=H*.42,p=Math.min(1,t/2.5);
   glow9(c,cx,cy,H*.35*(1-p*.5),'rgba(255,215,120,.9)',.7);
   for(let i=0;i<3;i++){const a=-Math.PI/2+i*2*Math.PI/3+t*.15,r=p*H*.28;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;glow9(c,x,y,H*.08,'rgba(255,220,140,.8)',.6);c.save();c.translate(x,y);c.rotate(t*(i+1)*.6);sprD(c,'d_keyfrag',0,H*.05,H*.1);c.restore()}
-  sprD(c,'e_portal',cx,H*.95,H*.3,0,0,.8);sprD(c,'n_chains',cx,H*.92,H*.2);const ry=H*.6+((t*.06)%1)*H*.5;glow9(c,W*.2,ry-H*.05,H*.12,'rgba(255,90,90,.8)',.6);sprD(c,'r_relic',W*.2,ry,H*.12,0,0,Math.max(0,1-(ry-H*.6)/(H*.5)))},
+  sprD(c,'e_portal',cx,H*.95,H*.3,0,0,.8);glow9(c,cx,H*.78,H*.12,'rgba(255,210,120,.9)',.35+.2*Math.sin(t*3));const ry=H*.6+((t*.06)%1)*H*.5;glow9(c,W*.2,ry-H*.05,H*.12,'rgba(255,90,90,.8)',.6);sprD(c,'m_relicshard',W*.2,ry,H*.12,0,0,Math.max(0,1-(ry-H*.6)/(H*.5)))},
  monsters(c,W,H,t,dt){sky9(c,W,H,'#1d1030','#7a3a3a');stars9(c,W,H,t,.3);aurora9(c,W,H,t,.25);
   c.save();c.shadowColor='#c070ff';c.shadowBlur=25;c.strokeStyle='#f0c0ff';c.lineWidth=4+2*Math.sin(t*5);c.beginPath();let x=W*.62,y=H*.06;c.moveTo(x,y);for(let i=0;i<8;i++){x+=(i%2?-1:1)*W*.03;y+=H*.04;c.lineTo(x,y)}c.stroke();c.restore();glow9(c,W*.62,H*.2,H*.25,'rgba(170,80,255,.8)',.45);
   hills9(c,W,H,'#2a1a2a',.74,.03,.006,4);hills9(c,W,H,'#1a101a',.84,.015,.01,1);const L=[['slime_walk',.07],['wolf_walk',.1],['goblin_walk',.11],['skeleton_walk',.12],['golem_walk',.12],['ogre_walk',.15],['slime_walk',.06],['wolf_walk',.1]];
@@ -1799,7 +1811,10 @@ function playStory(list,done,opt={}){const o=document.createElement('div');o.id=
  const kd=e=>{if(e.code==='Escape'){end()}else if(['Space','Enter','KeyE','KeyJ','ArrowRight'].includes(e.code))next();e.stopImmediatePropagation();e.preventDefault()};addEventListener('keydown',kd,true);
  o.addEventListener('pointerdown',e=>{audioInit();if(e.target.closest('.sskip')){end();return}next()});
  const fr=now=>{if(ended&&!o.isConnected)return;const dt=Math.min(.05,(now-last2)/1000);last2=now;S.t+=dt;const W=innerWidth,H=innerHeight,s=list[S.i];
-  c.fillStyle='#000';c.fillRect(0,0,W,H);const H8=H>W?H*.62:H*.8;try{SCN[s.sc](c,W,H8,S.t,dt)}catch(e){}
+  const SB=o.querySelector('.sbox').getBoundingClientRect(),bt=Math.min(H,SB.top>0?SB.top+24:H*.8),Hs=Math.min(bt,W*1.25),oy=bt-Hs;
+  c.fillStyle=SKYTOP[s.sc]||'#000';c.fillRect(0,0,W,H);if(oy>0){stars9(c,W,oy+20,S.t,.8)}
+  c.save();c.translate(0,oy);try{SCN[s.sc](c,W,Hs,S.t,dt)}catch(e){}c.restore();
+  const fg=c.createLinearGradient(0,bt-90,0,bt);fg.addColorStop(0,'rgba(7,4,12,0)');fg.addColorStop(1,'rgba(7,4,12,1)');c.fillStyle=fg;c.fillRect(0,bt-90,W,90);c.fillStyle='#07040c';c.fillRect(0,bt,W,H-bt);
   const T2=txt();if(S.ch<T2.length){const b=Math.floor(S.ch);S.ch+=dt*42;if(Math.floor(S.ch)!==b){o.querySelector('p').textContent=T2.slice(0,Math.floor(S.ch));if(b%4===0)snd(700,.02,'square',.012)}}
   requestAnimationFrame(fr)};
  show(0);requestAnimationFrame(fr)}
