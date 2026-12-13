@@ -2043,9 +2043,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=21').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=22').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=21'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=22'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2211,5 +2211,42 @@ function drawFishingK(){const a=hA();if(!a)return false;const ph=FS.phase,fh=a.f
  castFire=w(castFire,1);castIce=w(castIce,1);castArcane=w(castArcane,1);castBolt=w(castBolt,1);castHeal=w(castHeal,0);castCls=w(castCls,0)}
 window.KAI.KA=KA;
 {const _ds=drawSlash;drawSlash=function(){if(KA.on&&hA())return;return _ds()}}
+
+/* Pack 17: barris quebráveis (madeira 1 golpe, reforçado 3, mágico 2) com etapas de quebra, lascas e restos */
+const BRL={wood:{hp:1,deb:0,col:'150,95,50'},iron:{hp:3,deb:1,col:'130,130,145'},magic:{hp:2,deb:2,col:'200,120,255'}},BRLW=30,BRLRESP=90;
+function brlMake(p,t,v){p.bar={t,hp:BRL[t].hp,max:BRL[t].hp,hitT:-9,brkT:-9,v:v==null?-1:v,tx:Math.floor(p.x/T),ty:Math.floor((p.y-1)/T)};p.brk=1;p.broken=0;return p}
+function brlFree(m,x,y){if(x<0||y<0||x>=m.w||y>=m.h)return false;const i=y*m.w+x;return !m.SOL[i]&&!(m.water||[]).includes(m.G[i])}
+function brlInit(){
+ for(const id in MAPS){const m=MAPS[id];if(!m||!m.props)continue;const add=[];
+  for(const p of m.props){
+   if(m.kind!=='in'&&['e_barrel','e_barrel2','w7_barrel'].includes(p.n)){brlMake(p,Math.random()<.2?'iron':'wood',id==='over'?(Math.random()<.5?0:Math.floor(Math.random()*6)):-1);add.push(p)}
+   else if(id==='masmorra'&&p.n==='n_barrels'){brlMake(p,Math.random()<.5?'magic':'iron');add.push(p)}}
+  // alguns barris extras perto dos existentes e nas masmorras
+  const seeds=add.slice();if(id==='caverna')for(const p of m.props)if(p.n==='n_sack')seeds.push(p);
+  for(const s of seeds){const tx=Math.floor(s.x/T),ty=Math.floor((s.y-1)/T);let n=id==='over'?1:2;
+   for(let r=1;r<=3&&n>0;r++)for(let dy=-r;dy<=r&&n>0;dy++)for(let dx=-r;dx<=r&&n>0;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r||Math.random()<.6)continue;const x=tx+dx,y=ty+dy;
+    if(!brlFree(m,x,y))continue;const t=m.kind==='dun'||id==='caverna'||id==='masmorra'?(Math.random()<.45?'magic':Math.random()<.5?'iron':'wood'):(Math.random()<.2?'iron':'wood');
+    const p=brlMake({n:'brl_var',x:(x+.5)*T,y:(y+.95)*T},t,t==='wood'&&id==='over'?Math.floor(Math.random()*6):-1);m.props.push(p);m.SOL[y*m.w+x]=1;n--}}}}
+{const ba=buildAll;buildAll=function(...a){const r=ba(...a);try{brlInit()}catch(e){console.warn(e)}return r}}
+function brlDraw(p){const b=p.bar,c=BRL[b.t],k='brl_'+b.t,now=clock,sc=BRLW/58,fw=88*sc;let i=0,dx=0,al=1;
+ if(p.broken){const t=now-b.brkT;if(t<.09)i=3;else if(t<.24)i=4;else if(t<.55)i=5;else{const d=F.brl_debris&&F.brl_debris[c.deb];if(d){ctx.globalAlpha=.9;sprW('brl_debris',p.x,p.y+2,d[2]*sc*.9,c.deb);ctx.globalAlpha=1}return}}
+ else{const t=now-b.hitT;if(t<.1)i=1;else if(b.hp<b.max)i=b.hp/b.max<=.34?3:2;if(t<.18)dx=Math.sin(t*90)*2*(1-t/.18);
+  if(i===0&&b.v>=0&&F.brl_var){ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(p.x,p.y-1,BRLW*.42,4,0,0,7);ctx.fill();sprW('brl_var',p.x,p.y+1,BRLW,b.v);return}}
+ if(!p.broken||i<5){ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(p.x,p.y-1,BRLW*.42,4,0,0,7);ctx.fill()}
+ ctx.globalAlpha=al;sprW(k,p.x+dx,p.y+2,fw,i);ctx.globalAlpha=1;
+ if(b.t==='magic'&&!p.broken){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(190,110,255,${.10+.06*Math.sin(now*4+p.x)})`;ctx.beginPath();ctx.ellipse(p.x,p.y-BRLW*.45,BRLW*.6,BRLW*.6,0,0,7);ctx.fill();ctx.restore()}}
+{const d0=drawProp;drawProp=function(p){if(p.bar)return brlDraw(p);return d0(p)}}
+function brlChips(p,n,col){for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random()-.5)*2.6,v=70+Math.random()*130;SW.parts.push({x:p.x,y:p.y-14,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:clock,life:.35+Math.random()*.25,c:col})}}
+{const b0=breakProp;breakProp=function(p){if(!p.bar)return b0(p);const b=p.bar,c=BRL[b.t];if(p.broken||clock-b.hitT<.12)return;b.hitT=clock;b.hp--;
+  if(b.hp>0){brlChips(p,5,c.col);if(b.t==='iron')snd(520,.06,'triangle',.05,300);else snd(190,.08,'square',.05,90);shake=Math.max(shake,1.5);SW.flash.push({x:p.x,y:p.y-14,t:clock,s:.8});return}
+  p.broken=1;b.brkT=clock;const m=map;if(b.tx>=0&&b.ty>=0)SOL[ix(b.tx,b.ty)]=0;
+  brlChips(p,b.t==='wood'?10:14,c.col);if(b.t==='magic')brlChips(p,10,'230,170,255');addFx('fx_smoke',p.x,p.y,.45,.45);
+  snd(b.t==='iron'?300:140,.18,'sawtooth',.06,50);shake=Math.max(shake,b.t==='wood'?2.5:4);HSTOP=Math.max(HSTOP,.04);
+  const coins=b.t==='wood'?rr(1,4):b.t==='iron'?rr(3,8):rr(5,12);drops.push({k:'coin',n:coins,x:p.x,y:p.y,t:0});
+  if(Math.random()<(b.t==='wood'?.15:.3))drops.push({k:'hp',n:1,x:p.x+8,y:p.y,t:0});
+  if(b.t==='magic'){drops.push({k:'crystal',n:rr(1,2),x:p.x-8,y:p.y,t:0});if(Math.random()<.4)drops.push({k:'mp',n:1,x:p.x,y:p.y+6,t:0})}
+  else if(b.t==='iron'&&Math.random()<.3)drops.push({k:'crystal',n:1,x:p.x-8,y:p.y,t:0})}}
+// os barris voltam quando você retorna ao mapa depois de um tempo
+{const u0=useMap;useMap=function(m){const r=u0(m);for(const p of props)if(p.bar&&p.broken&&clock-p.bar.brkT>BRLRESP){const b=p.bar;p.broken=0;b.hp=b.max;b.hitT=-9;if(b.tx>=0)SOL[ix(b.tx,b.ty)]=1}return r}}
 
 }
