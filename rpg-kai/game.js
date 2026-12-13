@@ -343,12 +343,12 @@ function openBag(){openChar('items')}
 function renderChar(){const s=stats();const T5=[['equip','Equipamento','i_shield'],['items','Itens','i_hp'],['attr','Atributos'+(P.pts?` (${P.pts})`:''),'sk_guard'],['skills','Habilidades'+(P.sp?` (${P.sp})`:''),'sk_fire'],['quests','Diário','ic_journal'],['col','Coleção'+(pendingTalent()?' (!)':''),'ic_quest']];
  let h=tabs(T5,ctab);
  if(ctab==='equip'){const dset=EQ.armor&&EQ.armor.set!=='cg'?EQ.armor.set:'bronze';
-  const slot=(sl)=>{const it=EQ[sl];return `<button class="eqs ${it?'has':''} ${sel&&sel.eq===sl?'sel':''}" data-eq="${sl}" style="${it?'border-color:'+RAR[grar(it)][1]:''}" title="${it?gname(it):SLOTN[sl]}">${it?icon(gic(it),38)+(it.plus?`<span class="p">+${it.plus}</span>`:''):SLOTN[sl]}</button>`};
+  const slot=(sl)=>{const it=EQ[sl];return `<button class="eqs ${it?'has rar r'+grar(it):''} ${sel&&sel.eq===sl?'sel':''}" data-eq="${sl}" style="${it?'border-color:'+RAR[grar(it)][1]:''}" title="${it?gname(it):SLOTN[sl]}">${it?icon(gic(it),38)+(it.plus?`<span class="p">+${it.plus}</span>`:''):SLOTN[sl]}</button>`};
   h+=`<div class="doll">${slot('helmet')}<div class="mid">${EQ.armor&&EQ.armor.set==='cg'?icon('cp_'+EQ.armor.cl,120):icon('pd_'+dset,120)}</div>${slot('weapon')}${slot('armor')}${slot('shield')}${slot('gloves')}${slot('boots')}${slot('cloak')}${slot('ring')}${slot('amulet')}</div>`;
   const sb=Object.keys(s.sets);h+=`<p class="note">${sb.length?'Bônus de conjunto ativo: '+sb.map(k=>`${SETS[k][0]} (${SETBONUS[k]})`).join(', '):'Use 4 peças do mesmo conjunto (Patrulheiro, Cavaleiro, Mago, Sombra ou Lendário) para ganhar um bônus.'}</p>`;
   const it=sel?(sel.eq?EQ[sel.eq]:BAG[sel.bag]):null;
   if(it){const cur=sel.bag!=null?EQ[TY[it.type][1]]:null;h+=`<div class="det">${icon(gic(it),48)}<div style="flex:1"><b style="color:${RAR[grar(it)][1]}">${gname(it)}</b> <small>${RAR[grar(it)][0]}</small><br><small>${gdesc(it)}</small>${cur?`<br><small style="color:#8a6aa8">Equipado: ${gname(cur)} · ${gdesc(cur)}</small>`:''}</div>${sel.eq?`<button class="btn sm" data-act="uneq">Remover</button>`:`<button class="btn sm" data-act="eq">Equipar</button>`}</div>`}
-  h+=`<h3>Mochila de equipamentos (${BAG.length}/40)</h3>`+(BAG.length?`<div class="grid">${BAG.map((it,i)=>`<button class="cell ${sel&&sel.bag===i?'sel':''}" data-bag="${i}" style="border-color:${RAR[grar(it)][1]}" title="${gname(it)}">${icon(gic(it),36)}${it.plus?`<span class="p">+${it.plus}</span>`:''}</button>`).join('')}</div>`:'<p class="note">Vazia. Forje com o Ferreiro Brando ou derrote inimigos e chefes.</p>');
+  h+=`<h3>Mochila de equipamentos (${BAG.length}/40)</h3>`+(BAG.length?`<div class="grid">${BAG.map((it,i)=>`<button class="cell rar r${grar(it)} ${sel&&sel.bag===i?'sel':''}" data-bag="${i}" style="border-color:${RAR[grar(it)][1]}" title="${gname(it)}">${icon(gic(it),36)}${it.plus?`<span class="p">+${it.plus}</span>`:''}</button>`).join('')}</div>`:'<p class="note">Vazia. Forje com o Ferreiro Brando ou derrote inimigos e chefes.</p>');
   h+=`<h3>Resumo</h3><div class="kv"><span>Ataque <b>${s.atk}</b></span><span>Magia <b>${s.mag}</b></span><span>Defesa <b>${s.def}</b> (${Math.round(s.dr*100)}%)</span><span>HP <b>${s.mhp}</b></span><span>MP <b>${s.mmp}</b></span><span>Crítico <b>${Math.round(s.crit*100)}%</b></span><span>Velocidade <b>${Math.round(s.spd*100)}%</b></span></div>`}
  else if(ctab==='items'){const cons=Object.keys(CONS),mats=Object.keys(MATS).filter(k=>INV[k]);
   h+=`<div class="grid">${cons.map(k=>`<button class="cell" data-use="${k}" title="${CONS[k][0]}: ${CONS[k][2]}" style="${INV[k]?'':'opacity:.4'}">${icon(CONS[k][1],38)}<span class="c">${INV[k]||0}</span></button>`).join('')}</div><p class="note">Toque num consumível para usá-lo.</p>
@@ -2043,9 +2043,9 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
  updP8(dt);render();requestAnimationFrame(loop)}
 window.KAI={alchemyMenu,ingShop,innMenu,openBoard,openBag,openChar,openPause,closeMenu,useItem,toTitle,attack,castFire,castIce,castArcane,castBolt,castHeal,interact,get mode(){return mode},get DATA(){return {ACH,ALCH,BOSSES,CLS,CLS2,CONS,CROPS,DISH,ET,FISH,HEROES,LORE,MAPS,MATS,MIRANTES,NAMES,NODE,PROF,RELICS,RODS,SETS,SIDEPOOL,SLOTS,TALENTS,TITLES,TY,USE,WHO,RANKS,BAITS,TREAS,BOUNTY,SETBONUS,RAR,SETLV,PROLOGO,EPILOGO,BAGC}},openSlots,slotData,get SLOT(){return SLOT},setSlot,save,get playStory(){return playStory},get EPILOGO(){return EPILOGO},get PROLOGO(){return PROLOGO},openLore,openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
-fetch('atlas.json?v=14').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
+fetch('atlas.json?v=15').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
- $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=14'});
+ $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp?v=15'});
 
 // ===== pack 11: grama contínua, analógico flutuante =====
 const GRS=(()=>{const N=128,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
@@ -2089,5 +2089,13 @@ function grassTile(x,y,fl){const tp=16;ctx.drawImage(GRS,(x*tp)%128,(y*tp)%128,t
  addEventListener('pointermove',mv,{passive:false});
  const up=e=>{if(e.pointerId!==id)return;id=null;home()};addEventListener('pointerup',up);addEventListener('pointercancel',up);
  addEventListener('blur',()=>{id=null;home()});
- window.KAI&&(KAI.joy=()=>joy)}
+ window.KAI&&(KAI.joy=()=>joy,KAI.icon=icon,KAI.atlas=()=>F,KAI.addGear=addGear,KAI.rollGear=rollGear,KAI.addItem=addItem)}
+
+// ===== pack 13: ícones novos de itens (folhas Ecos de Aurora) =====
+{const set=(T,m)=>{for(const k in m)if(T[k])T[k][1]=m[k]};
+ set(CONS,{hp:'i9_pot_r',mp:'i9_pot_b',pverde:'i9_pot_g',elixir:'i9_pot_p',bread:'i9_bread',meat:'i9_meat'});
+ set(MATS,{crystal:'i9_m_sapph',ore_cu:'i9_ore2',ore_fe:'i9_ore0',ore_ag:'i9_m_silver',sulfur:'i9_m_gold',leather:'i9_m_leather',cloth:'i9_m_cloth',herb:'i9_herb0',mush_r:'i9_m_mushr',
+  flor:'i9_flw_p',keyfrag:'i9_key0',bosskey:'i9_key2',relic:'i9_m_amet'});
+ const DI={sushi:'i9_f_rice',caldo:'i9_f_veg',banquete:'i9_f_meat2',pao:'i9_f_bread',moqueca:'i9_f_cur2',vital:'i9_f_tom',geleia:'i9_f_cake2',bobo:'i9_f_curry',folego:'i9_f_cake'};
+ for(const d of DISH)if(DI[d.id])d.ic=DI[d.id]}
 }
