@@ -1,2 +1,3 @@
 br.com.lincros.nifi.repair.RepairXmlJson
 br.com.lincros.nifi.xml.JsonToXmlTemplate
+br.com.lincros.nifi.merge.SafeMergeContent

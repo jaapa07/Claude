@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <title>SafeMergeContent</title>
+    <link rel="stylesheet" href="../../../../../css/component-usage.css" type="text/css"/>
+</head>
+<body>
+<h2>SafeMergeContent: junta fragmentos sem travar a fila</h2>
+
+<p>Faz o papel do MergeContent em modo <i>Defragment</i> (junta as saídas de SplitJson, SplitXml, SplitText ou
+de um JsonToXmlTemplate em modo "um XML por item"), mas <b>um grupo quebrado nunca fica preso</b>.</p>
+
+<h3>Por que o MergeContent trava no NiFi 1.23</h3>
+<p>Os fragmentos que o MergeContent segura esperando o grupo completar <b>continuam contando na fila de entrada</b>.
+Se um fragmento se perde (foi para failure num processor do meio), o grupo nunca completa. Com vários grupos assim,
+a fila chega no back pressure, o processor anterior para, e o fragmento que faltava (ou os de outros grupos) não
+chega mais: o fluxo trava.</p>
+
+<h3>Como este processor evita isso</h3>
+<table>
+    <tr><th>Situação</th><th>O que acontece</th></tr>
+    <tr><td>Chegaram todos (<code>fragment.count</code>)</td><td>Junta na ordem de <code>fragment.index</code> e envia para <i>merged</i></td></tr>
+    <tr><td>Chegou o marcador de fim</td><td>Junta na hora, mesmo sem <code>fragment.count</code></td></tr>
+    <tr><td>Um fragmento veio com erro (Condição de erro do grupo)</td><td>O grupo inteiro vai para <i>incomplete</i> na hora</td></tr>
+    <tr><td>Grupo passou do tempo limite</td><td>O que chegou vai para <i>incomplete</i>, com <code>merge.missing</code> dizendo o que faltou</td></tr>
+    <tr><td>Fragmento chega depois que o grupo foi descartado</td><td>Vai direto para <i>incomplete</i> (<code>late-fragment</code>), sem abrir grupo novo</td></tr>
+    <tr><td>Muitos grupos abertos ou muitos FlowFiles retidos</td><td>Os grupos mais antigos vão para <i>incomplete</i> e liberam a fila</td></tr>
+    <tr><td>Fragmento duplicado, sem grupo ou com número inválido</td><td>Só ele vai para <i>failure</i>; o grupo continua</td></tr>
+    <tr><td>Processor parado</td><td>Os fragmentos retidos voltam para a fila; nada se perde</td></tr>
+</table>
+
+<h3>Configuração</h3>
+<table>
+    <tr><th>Propriedade</th><th>Padrão</th><th>Descrição</th></tr>
+    <tr><td>Identificador do grupo</td><td><code>${fragment.identifier}</code></td><td>Fragmentos com o mesmo valor são juntados</td></tr>
+    <tr><td>Total de fragmentos</td><td><code>${fragment.count}</code></td><td>Quando todos chegam, o grupo é juntado. Se o atributo não existir, o grupo fecha por marcador, máximo ou tempo</td></tr>
+    <tr><td>Ordem do fragmento</td><td><code>${fragment.index}</code></td><td>Ordem no resultado; sem valor, vale a ordem de chegada</td></tr>
+    <tr><td>Marcador de fim do grupo</td><td>—</td><td>Ex.: <code>${ultimo:equals('true')}</code></td></tr>
+    <tr><td>Conteúdo do marcador</td><td>Incluir no resultado</td><td>Ou "Não incluir": o marcador só fecha o grupo</td></tr>
+    <tr><td>Condição de erro do grupo</td><td>—</td><td>Ex.: <code>${erro:isEmpty():not()}</code>, <code>${invokehttp.status.code:ge(400)}</code></td></tr>
+    <tr><td>Tempo limite do grupo</td><td>5 min</td><td>Tempo máximo esperando os fragmentos</td></tr>
+    <tr><td>Máximo de fragmentos por grupo</td><td>—</td><td>Junta ao atingir esta quantidade</td></tr>
+    <tr><td>Máximo de grupos abertos</td><td>1000</td><td>Acima disso, o mais antigo vai para <i>incomplete</i></td></tr>
+    <tr><td>Máximo de FlowFiles retidos</td><td>5000</td><td>Deixe <b>abaixo</b> do back pressure da fila de entrada (padrão 10000)</td></tr>
+    <tr><td>Lembrar grupos descartados por</td><td>30 min</td><td>Janela em que fragmentos atrasados vão direto para <i>incomplete</i></td></tr>
+    <tr><td>Formato do resultado</td><td>Concatenar</td><td>Ou "Array JSON": <code>[frag1,frag2,...]</code></td></tr>
+    <tr><td>Cabeçalho / Separador / Rodapé</td><td>—</td><td>Aceitam <code>\n</code> e <code>\t</code>. Ex.: <code>&lt;Lote&gt;</code>, <code>\n</code>, <code>&lt;/Lote&gt;</code></td></tr>
+</table>
+
+<h3>Atributos</h3>
+<table>
+    <tr><th>Atributo</th><th>Descrição</th></tr>
+    <tr><td>merge.group</td><td>Grupo</td></tr>
+    <tr><td>merge.reason</td><td><code>complete</code>, <code>marker</code>, <code>max-entries</code> (em <i>merged</i>);
+        <code>timeout</code>, <code>aborted</code>, <code>late-fragment</code>, <code>evicted-groups</code>, <code>evicted-flowfiles</code> (em <i>incomplete</i>)</td></tr>
+    <tr><td>merge.count / merge.expected</td><td>Fragmentos juntados ou recebidos / esperados</td></tr>
+    <tr><td>merge.missing</td><td>Em <i>incomplete</i>: índices que não chegaram</td></tr>
+    <tr><td>merge.bin.age</td><td>Tempo, em ms, que o grupo ficou aberto</td></tr>
+    <tr><td>merge.error</td><td>Em <i>failure</i>: motivo</td></tr>
+</table>
+<p>O FlowFile juntado mantém os atributos iguais em todos os fragmentos, recebe o <code>filename</code> de
+<code>segment.original.filename</code> (se existir) e perde os <code>fragment.*</code>.</p>
+
+<h3>Em cluster</h3>
+<p>Todos os fragmentos de um grupo precisam estar no mesmo nó. Na conexão de entrada, use
+<i>Load Balance Strategy = Partition by attribute</i> com <code>fragment.identifier</code>, ou não balanceie
+entre o Split e este processor.</p>
+</body>
+</html>

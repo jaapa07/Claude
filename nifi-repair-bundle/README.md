@@ -1,11 +1,12 @@
 # Processors NiFi da Lincros
 
-Pacote `.nar` para **Apache NiFi 1.23** (compatível com NiFi 1.x em Java 8+) com dois processors:
+Pacote `.nar` para **Apache NiFi 1.23** (compatível com NiFi 1.x em Java 8+) com três processors:
 
 | Processor | Para quê |
 |---|---|
 | **RepairXmlJson** | Conserta JSON e XML quebrados na entrada do fluxo |
 | **JsonToXmlTemplate** | Monta um XML completo a partir de um JSON, com template (parte única + listas), sem SplitJson/MergeContent |
+| **SafeMergeContent** | Junta fragmentos como o MergeContent (Defragment), mas grupo quebrado vai para `incomplete` em vez de travar a fila |
 
 ---
 
@@ -82,6 +83,61 @@ Filtros podem ser encadeados: `{{nome | trim | upper}}`.
 
 **Saídas:** `success` (XML), `original` (o JSON de entrada) e `failure` (JSON original + `xml.template.error`).
 Erros de sintaxe no template aparecem na própria tela do NiFi, com o número da linha.
+
+---
+
+# SafeMergeContent: merge que não trava a fila
+
+No NiFi 1.23, os fragmentos que o **MergeContent** segura esperando o grupo completar **continuam contando na
+fila de entrada**. Se um fragmento se perde no meio do fluxo (foi para `failure`), o grupo nunca completa. A fila
+enche, chega no back pressure, o processor anterior para, e o fluxo trava.
+
+O **SafeMergeContent** junta os fragmentos do mesmo jeito (por `fragment.identifier`, na ordem de
+`fragment.index`, quando chegam todos os `fragment.count`), mas **nunca deixa um grupo quebrado preso**:
+
+| Situação | O que acontece |
+|---|---|
+| Chegaram todos | Junta e envia para `merged`; fragmentos vão para `original` |
+| Chegou o **marcador de fim** (ex.: `${ultimo:equals('true')}`) | Junta na hora, mesmo sem `fragment.count` (recurso que só existe no NiFi 2.x) |
+| Um fragmento veio **com erro** (ex.: `${erro:isEmpty():not()}`) | O grupo inteiro vai para `incomplete` na hora |
+| Grupo passou do **tempo limite** (padrão 5 min) | O que chegou vai para `incomplete`, com `merge.missing` dizendo o que faltou |
+| Fragmento **atrasado** de grupo já descartado | Vai direto para `incomplete`, sem abrir grupo novo que ficaria esperando |
+| Muitos grupos abertos / FlowFiles retidos | Os mais antigos vão para `incomplete` e liberam a fila |
+| Fragmento duplicado, sem grupo ou com número inválido | Só ele vai para `failure`; o grupo continua |
+| Processor parado | Os fragmentos retidos voltam para a fila; nada se perde |
+
+### Configuração
+| Propriedade | Padrão | Descrição |
+|---|---|---|
+| Identificador do grupo | `${fragment.identifier}` | Fragmentos com o mesmo valor são juntados |
+| Total de fragmentos | `${fragment.count}` | Sem o atributo, o grupo fecha por marcador, máximo ou tempo |
+| Ordem do fragmento | `${fragment.index}` | Ordem no resultado; sem valor, vale a ordem de chegada |
+| Marcador de fim do grupo | — | Expressão que fecha o grupo quando `true` |
+| Conteúdo do marcador | Incluir no resultado | Ou "Não incluir": o marcador só fecha o grupo |
+| Condição de erro do grupo | — | Expressão que descarta o grupo quando `true` |
+| Tempo limite do grupo | 5 min | Tempo máximo esperando os fragmentos |
+| Máximo de fragmentos por grupo | — | Junta ao atingir esta quantidade |
+| Máximo de grupos abertos | 1000 | Acima disso, o mais antigo vai para `incomplete` |
+| Máximo de FlowFiles retidos | 5000 | Deixe **abaixo** do back pressure da fila de entrada (padrão 10000) |
+| Lembrar grupos descartados por | 30 min | Janela em que fragmentos atrasados vão direto para `incomplete` |
+| Formato do resultado | Concatenar | Ou "Array JSON": `[frag1,frag2,...]` |
+| Cabeçalho / Separador / Rodapé | — | Aceitam `\n` e `\t`. Ex.: `<Lote>`, `\n`, `</Lote>` |
+
+**Saídas:** `merged`, `original`, `incomplete` (com `merge.reason`, `merge.count`, `merge.expected`,
+`merge.missing`) e `failure` (com `merge.error`).
+
+### Fluxo sugerido
+```
+SplitJson → InvokeHTTP ─(Response / Failure / No Retry, com atributo de erro)→ SafeMergeContent
+                                                                         ├─ merged     → próximo passo
+                                                                         ├─ incomplete → alerta / reprocesso
+                                                                         └─ failure    → log
+```
+Mande também os ramos de erro do meio do fluxo para o SafeMergeContent, marcando um atributo (ex.: `erro`) e
+usando-o na **Condição de erro do grupo**. Assim o grupo é descartado na hora, em vez de esperar o tempo limite.
+
+**Em cluster:** todos os fragmentos de um grupo precisam estar no mesmo nó. Use *Partition by attribute* com
+`fragment.identifier` na conexão de entrada, ou não balanceie entre o Split e o SafeMergeContent.
 
 ---
 
