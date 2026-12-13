@@ -294,7 +294,7 @@ $('#tbar').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
 
 /* ================= audio ================= */
 let AC=null;function audioInit(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
-function snd(f,d=.1,type='square',v=.06,f2){if(!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,AC.currentTime+d);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function snd(f,d=.1,type='square',v=.06,f2){if(!AC||!OPT.vol)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,AC.currentTime+d);g.gain.setValueAtTime(v*(OPT.vol/100)+1e-5,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const SFX={slash:()=>snd(520,.08,'sawtooth',.04,180),hit:()=>snd(160,.1,'square',.06,70),coin:()=>{snd(988,.06,'square',.04);setTimeout(()=>snd(1318,.1,'square',.04),60)},
  hurt:()=>snd(220,.18,'sawtooth',.07,90),fire:()=>snd(300,.25,'sawtooth',.05,900),ice:()=>snd(1400,.2,'triangle',.05,600),lvl:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.14,'square',.05),i*90)),
  talk:()=>snd(660,.03,'square',.02),open:()=>{snd(392,.1,'triangle',.06);setTimeout(()=>snd(784,.2,'triangle',.06),100)},boom:()=>snd(90,.4,'sawtooth',.09,40),
@@ -374,8 +374,8 @@ function renderChar(){const s=stats();const T5=[['equip','Equipamento','i_shield
   else if(d.sk&&P.sp>0){SK[d.sk]++;P.sp--;dirty();SFX.lvl();toast(`${{fire:'Bola de Fogo',ice:'Estilhaço de Gelo',guard:'Guarda',arcane:'Explosão Arcana',bolt:'Raio',heal:'Cura'}[d.sk]} nível ${SK[d.sk]}`);renderHUD()}
   renderChar()}}
 function openPause(){openMenu('Pausa',`<div class="pm"><button class="btn" data-a="go">▶ Continuar</button><button class="btn" data-a="char">Personagem e mochila</button><button class="btn" data-a="quest">Diário de missões</button>
-  <button class="btn" data-a="save">Salvar jogo</button><button class="btn" data-a="title">Voltar ao título</button></div>`);
- $('#mbody').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='go')closeMenu();if(a==='char')openChar('equip');if(a==='quest')openChar('quests');
+  <button class="btn" data-a="opt">⚙ Opções</button>${fsOK()?'<button class="btn" data-a="fs">⛶ Tela cheia</button>':''}<button class="btn" data-a="save">Salvar jogo</button><button class="btn" data-a="title">Voltar ao título</button></div>`);
+ $('#mbody').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;if(a==='go')closeMenu();if(a==='opt')openOpts();if(a==='fs')toggleFS();if(a==='char')openChar('equip');if(a==='quest')openChar('quests');
   if(a==='save'){save();toast('Jogo salvo!');closeMenu()}if(a==='title'){save();closeMenu();toTitle()}}}
 
 /* ================= quests ================= */
@@ -1647,6 +1647,84 @@ function drawHero(...a){ctx.imageSmoothingEnabled=false;const r=drawHero_0(...a)
 function drawLia(...a){ctx.imageSmoothingEnabled=false;const r=drawLia_0(...a);ctx.imageSmoothingEnabled=true;return r}
 function drawRen(...a){ctx.imageSmoothingEnabled=false;const r=drawRen_0(...a);ctx.imageSmoothingEnabled=true;return r}
 function drawNPC(...a){ctx.imageSmoothingEnabled=false;const r=drawNPC_0(...a);ctx.imageSmoothingEnabled=true;return r}
+/* ================= pack 8: opções, controle, música, PC/celular ================= */
+const OPT=Object.assign({vol:70,mus:1,mvol:40,btn:1,lefty:0,shake:1,vib:1,quest:1,ui:0,mini:1},(()=>{try{return JSON.parse(localStorage.getItem('kai_opt')||'{}')}catch(e){return{}}})());
+function optSave(){try{localStorage.setItem('kai_opt',JSON.stringify(OPT))}catch(e){}optApply()}
+function uiAuto(){const w=innerWidth,h=innerHeight;if(isTouch&&Math.min(w,h)<560)return 1;return w>=2400&&h>=1300?1.55:w>=1800&&h>=1000?1.3:w>=1500&&h>=860?1.12:1}
+function optApply(){const b=document.body,r=document.documentElement.style;
+ r.setProperty('--uis',OPT.ui||uiAuto());r.setProperty('--tbs',OPT.btn);
+ b.classList.toggle('lefty',!!OPT.lefty);b.classList.toggle('noquest',!OPT.quest);b.classList.toggle('nomini',!OPT.mini);
+ if(MUS.g&&AC)MUS.g.gain.value=OPT.mus?OPT.mvol/100*.5:0}
+addEventListener('resize',()=>optApply());
+function vib(ms){if(OPT.vib&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+{const h=SFX.hurt,bm=SFX.boom;SFX.hurt=()=>{h();vib(45)};SFX.boom=()=>{bm();vib([60,40,60])}}
+function fsOK(){const d=document.documentElement;return !!(d.requestFullscreen||d.webkitRequestFullscreen)}
+function toggleFS(){const d=document.documentElement;try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+ else{const p=(d.requestFullscreen||d.webkitRequestFullscreen).call(d,{navigationUI:'hide'});p&&p.then&&p.then(()=>{try{screen.orientation&&isTouch&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>toast('Tela cheia indisponível neste navegador'))}}catch(e){toast('Tela cheia indisponível neste navegador')}}
+/* --- música procedural leve --- */
+const MUS={g:null,t:0,i:0,on:0};
+const SCALES={vila:[0,2,4,7,9],dg:[0,3,5,7,10],cave:[0,2,3,7,8],noite:[0,3,5,7,10],in:[0,2,4,5,7,9]};
+function musTick(){if(!AC||!OPT.mus||document.hidden)return;
+ if(!MUS.g){MUS.g=AC.createGain();MUS.g.connect(AC.destination);optApply();MUS.t=AC.currentTime+.1}
+ if(MUS.t<AC.currentTime)MUS.t=AC.currentTime+.05;
+ const id=map&&map.id||'over',sc=id==='masmorra'||id==='fenda'?SCALES.dg:id==='caverna'?SCALES.cave:id!=='over'?SCALES.in:SCALES.vila;
+ const root=id==='masmorra'||id==='fenda'?196:id==='caverna'?220:262,step=id==='masmorra'||id==='fenda'?.32:.26,boss=$('#boss')&&!$('#boss').classList.contains('hide');
+ while(MUS.t<AC.currentTime+.6){const i=MUS.i++,bar=Math.floor(i/8)%4,prog=[0,3,4,2][bar];
+  const note=(deg,oct)=>root*Math.pow(2,(sc[(deg%sc.length+sc.length)%sc.length]+12*(oct+Math.floor(deg/sc.length)))/12);
+  const pl=(f,d,type,v,t)=>{try{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+d+.02)}catch(e){}};
+  if(i%8===0)pl(note(prog,-1),step*7,'triangle',.22,MUS.t);
+  if(i%4===2&&boss)pl(note(prog,-1)*2,step*.8,'square',.05,MUS.t);
+  const seed=Math.sin(i*12.9898+bar*78.233)*43758.5453,r=seed-Math.floor(seed);
+  if(r<.72||i%2===0)pl(note(prog+[0,2,4,2,1,3,4,5][i%8]+(r<.2?2:0),0),step*1.6,boss?'square':'triangle',boss?.06:.09,MUS.t);
+  MUS.t+=step*(boss?.8:1)}}
+/* --- controle (gamepad) --- */
+const GP={prev:[],on:0,axis:0,lastNav:0};
+const GPMAP={0:'Space',1:'KeyF',2:'KeyE',3:'KeyR',4:'KeyK',5:'KeyL',7:'KeyU',8:'KeyI',9:'Escape',11:'KeyM'};
+addEventListener('gamepadconnected',e=>{GP.on=1;toast('🎮 Controle conectado: A atacar · B esquivar · X interagir · Y classe');document.body.classList.add('gamepad')});
+addEventListener('gamepaddisconnected',()=>{GP.on=0;joy={x:0,y:0};toast('🎮 Controle desconectado')});
+function gpNav(d){const box=$('#opts:not(.hide)')||$('#hpick:not(.hide)')||(mode==='title'?$('#title'):null)||(!$('#menu').classList.contains('hide')?$('#mbox'):null)||(!$('#over').classList.contains('hide')?$('#over'):null);if(!box)return;
+ const els=[...box.querySelectorAll('button,input,select,[data-a],.row[data-i],.tab')].filter(e=>e.offsetParent&&!e.disabled&&!e.classList.contains('x'));if(!els.length)return;
+ let i=els.indexOf(document.activeElement);i=i<0?0:(i+d+els.length)%els.length;els[i].focus();els[i].scrollIntoView({block:'nearest'})}
+function gpPoll(){if(!GP.on||!navigator.getGamepads)return;const g=[...navigator.getGamepads()].find(x=>x&&x.connected);if(!g)return;
+ const b=g.buttons.map(x=>x.pressed||x.value>.5),pr=GP.prev;GP.prev=b;const ed=i=>b[i]&&!pr[i];
+ let ax=g.axes[0]||0,ay=g.axes[1]||0;if(b[14])ax=-1;if(b[15])ax=1;if(b[12])ay=-1;if(b[13])ay=1;
+ const m=Math.hypot(ax,ay);
+ const ui=mode!=='play'||dlg;
+ if(ui){if(GP.axis){joy={x:0,y:0};GP.axis=0}
+  const now=performance.now(),nav=Math.abs(ay)>.5||Math.abs(ax)>.5?(ay>.5||ax>.5?1:-1):0;
+  if(nav&&now-GP.lastNav>220){GP.lastNav=now;gpNav(nav)}if(!nav)GP.lastNav=0;
+  if(ed(0)){if(dlg){advDlg();return}if(mode==='fish'){fishPress(1);return}const a=document.activeElement;if(a&&a!==document.body&&a.click)a.click();else if(mode==='title')$('#bcont').disabled?$('#bnew').click():$('#bcont').click()}
+  if(mode==='fish'&&pr[0]&&!b[0])fishPress(0);
+  if(ed(1)||ed(9)){if(!$('#opts').classList.contains('hide'))closeOpts();else if(mode==='menu')closeMenu()}
+  return}
+ if(m>.22){joy={x:ax,y:ay};GP.axis=1}else if(GP.axis){joy={x:0,y:0};GP.axis=0}
+ keys.ShiftLeft=b[6]?1:(GP.sh?0:keys.ShiftLeft);GP.sh=b[6];
+ for(const k in GPMAP)if(ed(+k)){audioInit();onKey(GPMAP[k])}
+ if(ed(10)){runLock=!runLock;$('#brun').classList.toggle('on',runLock)}}
+/* --- menu de opções --- */
+function optHTML(){const sl=(k,lbl,min,max,st)=>`<label class="or"><span>${lbl}</span><input type="range" data-o="${k}" min="${min}" max="${max}" step="${st}" value="${OPT[k]}"><b>${OPT[k]}</b></label>`;
+ const sw=(k,lbl)=>`<label class="or"><span>${lbl}</span><button class="tg ${OPT[k]?'on':''}" data-t="${k}">${OPT[k]?'Ligado':'Desligado'}</button></label>`;
+ const ch=(k,lbl,vals)=>`<label class="or"><span>${lbl}</span><span class="seg">${vals.map(([v,n])=>`<button class="${OPT[k]==v?'on':''}" data-c="${k}" data-v="${v}">${n}</button>`).join('')}</span></label>`;
+ return `<h5>Som</h5>${sl('vol','Efeitos',0,100,5)}${sw('mus','Música')}${sl('mvol','Volume da música',0,100,5)}
+ <h5>Tela</h5>${ch('ui','Tamanho da interface',[[0,'Auto'],[.85,'P'],[1,'M'],[1.2,'G'],[1.45,'GG']])}${sw('quest','Mostrar missão na tela')}${sw('mini','Mostrar minimapa')}${sw('shake','Tremor de tela')}
+ ${fsOK()?`<label class="or"><span>Tela cheia</span><button class="tg" data-fs="1">⛶ Alternar</button></label>`:''}
+ <h5>Toque (celular)</h5>${ch('btn','Tamanho dos botões',[[.85,'P'],[1,'M'],[1.15,'G'],[1.3,'GG']])}${sw('lefty','Modo canhoto')}${sw('vib','Vibração')}
+ <h5>Controles no PC</h5><div class="kh"><kbd>WASD</kbd> andar · <kbd>Shift</kbd> correr · <kbd>Espaço/J</kbd> atacar · <kbd>F</kbd> esquiva · <kbd>E</kbd> interagir · <kbd>K L U O H</kbd> magias · <kbd>R</kbd> habilidade · <kbd>1–4</kbd> itens · <kbd>I</kbd> mochila · <kbd>C</kbd> personagem · <kbd>M</kbd> mapa · <kbd>Q</kbd> missões · <kbd>Esc</kbd> pausa</div>
+ <div class="kh">🎮 <b>Controle:</b> analógico/direcional andar · A atacar · B esquiva · X interagir · Y habilidade · LB fogo · RB gelo · RT arcano · LT correr · Select mochila · Start pausa · R3 mapa</div>`}
+function openOpts(){audioInit();const o=$('#opts');$('#obody').innerHTML=optHTML();o.classList.remove('hide');setTimeout(()=>o.querySelector('button,input')?.focus(),30)}
+function closeOpts(){$('#opts').classList.add('hide')}
+{const o=document.createElement('div');o.id='opts';o.className='hide';o.innerHTML=`<div class="cream ob"><header><span>⚙ Opções</span><button class="x" aria-label="Fechar">✕</button></header><div id="obody"></div></div>`;document.body.appendChild(o);
+ o.addEventListener('click',e=>{const t=e.target;if(t===o||t.closest('.x')){closeOpts();return}
+  const tg=t.closest('[data-t]');if(tg){OPT[tg.dataset.t]=OPT[tg.dataset.t]?0:1;optSave();$('#obody').innerHTML=optHTML();if(tg.dataset.t==='vib'&&OPT.vib)vib(60);return}
+  const c=t.closest('[data-c]');if(c){OPT[c.dataset.c]=+c.dataset.v;optSave();$('#obody').innerHTML=optHTML();return}
+  if(t.closest('[data-fs]'))toggleFS()});
+ o.addEventListener('input',e=>{const k=e.target.dataset.o;if(!k)return;OPT[k]=+e.target.value;e.target.nextElementSibling.textContent=OPT[k];optSave();if(k==='vol')snd(660,.08,'square',.05)});
+ const tb=document.querySelector('#title .acts');if(tb){const b=document.createElement('button');b.className='btn';b.id='bopt';b.textContent='⚙ Opções';b.onclick=openOpts;tb.appendChild(b)}}
+/* auto-pausa ao sair da aba / minimizar */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play'&&!dlg)openPause();if(MUS.g&&AC)try{AC.suspend()}catch(e){}}else if(AC)try{AC.resume()}catch(e){}});
+function updP8(dt){gpPoll();if(!OPT.shake)shake=0;musTick()}
+optApply();
+
 /* ================= save ================= */
 const SK2='kai-ruinas-save-v2',SK1='kai-ruinas-save-v1';
 function save(){try{localStorage.setItem(SK2,JSON.stringify({v:2,map:map.id==='fenda'?'over':map.id,P:{x:map.id==='fenda'?59*T:P.x,y:map.id==='fenda'?56.5*T:P.y,dir:P.dir,lvl:P.lvl,xp:P.xp,hp:P.hp,mp:P.mp,coins:P.coins,pts:P.pts,sp:P.sp,str:P.str,vit:P.vit,int:P.int,dex:P.dex,luk:P.luk,hero:P.hero||'kai'},INV,BAG,EQ,Q,SK,SIDE,kills,playTime,opened,AU}))}catch(e){}}
@@ -1686,8 +1764,8 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  if(mode==='title'){P.x=36*T+Math.sin(t/4000)*120;P.y=58*T+Math.cos(t/5000)*60;clock+=dt;P.moving=false}else update(dt);
  if(dlg&&dlg.ch<dlg.lines[dlg.i][1].length){const t2=dlg.lines[dlg.i][1];const before=Math.floor(dlg.ch);dlg.ch+=dt*55;if(Math.floor(dlg.ch)!==before&&Math.floor(dlg.ch)%3===0)SFX.talk();$('#dtext').textContent=t2.slice(0,Math.floor(dlg.ch))}
  const tv=(mode==='play'&&!dlg)?'visible':'hidden';if(tc.style.visibility!==tv)tc.style.visibility=tv;
- render();requestAnimationFrame(loop)}
-window.KAI={dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
+ updP8(dt);render();requestAnimationFrame(loop)}
+window.KAI={openOpts,OPT,optApply,get GP(){return GP},updP8,dive,bagShop,shopMenu,get swim(){return P.swim},get FS(){return FS},dodge,emote,profXP,profLv,heroPick,applyHero,fishPress,p5Act,mirMenu,tpMenu,fisherMenu,cgMake,cgForge,forgeMenu,stats,spawn:(t,x,y)=>spawn(t,x,y,-1),get keys(){return keys},castCls,fendaMenu,clsMenu,get FD(){return FD},setWx,get wx(){return wx},get crit(){return crit},get shoals(){return shoals},farmAct,restCamp,get props(){return props},setZ(z){Z=z*DPR;VW=cv.width/Z;VH=cv.height/Z},get AU(){return AU},startFish,cookMenu,guildMenu,openTalent,get lia(){return lia},get ren(){return ren},makeRen,openMap,makeLia,P,get Q(){return Q},get INV(){return INV},get EQ(){return EQ},get BAG(){return BAG},get SK(){return SK},get foes(){return foes},get map(){return map},goMap,start,dirty,addGear};
 fetch('atlas.json').then(r=>r.json()).then(j=>{F=j;IMG.onload=()=>{const por=(sel,n,k,ox,oy)=>{const f=F[n][0],st=$(sel).style;st.backgroundImage='url(atlas.webp)';st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-(f[0]*k+ox)}px ${-(f[1]*k+oy)}px`};por('#liaface','lia_por',.5,16,4);por('#renface','ren_por',.42,14,2);
  for(const[e,r]of[['.sw.a',-45],['.sw.b',45]]){const f=F.i_sword[0],k=54/f[3],st=$(e).style;st.backgroundSize=`${IMG.width*k}px ${IMG.height*k}px`;st.backgroundPosition=`${-f[0]*k}px ${-f[1]*k}px`;st.width=f[2]*k+'px';st.height=f[3]*k+'px';st.margin=`${-f[3]*k/2}px 0 0 ${-f[2]*k/2}px`;st.transform=`rotate(${r}deg)`}
  $('#cryi').innerHTML=icon(iicon('crystal'),22);fillIcons();resize();toTitle();requestAnimationFrame(loop)};IMG.src='atlas.webp'});

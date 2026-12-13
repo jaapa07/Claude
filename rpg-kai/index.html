@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1d1510"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kai e as Ruínas do Norte</title>
 <meta name="claude:search" content="Um RPG de ação top-down em pixel art no navegador: o jovem aventureiro Kai, de óculos de aviador e cachecol vermelho, sai da vila, entra nas casas, reúne fragmentos de chave, abre ruínas antigas e desce a uma masmorra com armadilhas e chefes como aranha gigante, necromante, cavaleiro sombrio e golem de fogo. Tem coleta de recursos, criação, conjuntos de equipamento com raridade e aprimoramento, atributos, árvore de habilidades, quadro de missões, minimapa e salvamento. Lembra os RPGs de ação de 16 bits.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,6 +220,63 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
  #tbtn{right:12px;bottom:10px;transform:scale(.9);transform-origin:right bottom}
  #stick{left:16px;bottom:14px;width:136px;height:136px}#knob{left:35px;top:35px}
 }
+
+/* ===== pack 8: escala de UI, opções, canhoto, safe-area ===== */
+#hud,#cur,#right,#bottom,#dlg,#boss,#fishui,#toast{zoom:var(--uis,1)}
+#mbox,#opts .ob{zoom:var(--uis,1)}
+#mbox{max-height:calc(90vh / var(--uis,1))}#opts .ob{max-height:calc(92vh / var(--uis,1))}
+#stick,#tbtn{zoom:var(--tbs,1)}
+body:has(#menu:not(.hide)) #toast{top:auto;bottom:4%}
+body.noquest #quest{display:none!important}
+body.nomini #mmw{display:none!important}
+body.lefty #stick{left:auto!important;right:14px!important}
+body.lefty #tbtn{right:auto!important;left:14px!important}
+body.lefty #tbtn{transform-origin:left bottom!important}
+#opts{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#000a}
+#opts .ob{width:min(560px,96vw);max-height:92vh;overflow:auto;padding:0 0 12px}
+#opts header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:var(--pan);color:var(--cream);padding:8px 12px;border-radius:6px 6px 0 0;font-weight:700;font-size:19px}
+#opts .x{background:#c8332c;border:2px solid var(--gold);color:#fff;border-radius:6px;width:40px;height:40px;font-weight:700}
+#obody{padding:6px 14px}
+#obody h5{margin:12px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.or{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 10px;padding:6px 0;border-bottom:1px dashed #c9b48f;min-height:40px}
+.or>span:first-child{flex:1 1 140px;font-weight:600}
+.or input[type=range]{width:min(180px,38vw);accent-color:#7a2e2e}
+.or b{width:30px;text-align:right;font-size:13px}
+.tg{min-width:96px;min-height:36px;border-radius:18px;border:2px solid #c9a86a;background:#e6d6bb;color:var(--ink);font-weight:700}
+.tg.on{background:#3f7d3a;color:#fff;border-color:var(--gold)}
+.seg{display:inline-flex;border:2px solid #c9a86a;border-radius:10px;overflow:hidden}
+.seg button{min-width:40px;min-height:34px;border:0;border-left:1px solid #c9a86a;background:#e6d6bb;color:var(--ink);font-weight:700;padding:0 8px}
+.seg button:first-child{border-left:0}.seg button.on{background:var(--pan);color:var(--cream)}
+.kh{font-size:13px;line-height:1.9;color:var(--ink);padding:6px 0}
+.kh kbd{background:#3b2a4d;color:#fff;border-radius:4px;padding:1px 6px;font-size:12px}
+button:focus-visible,.tab:focus-visible,.row:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@supports(padding:env(safe-area-inset-left)){
+ #hud{margin-left:env(safe-area-inset-left);margin-top:env(safe-area-inset-top)}
+ #right,#cur{margin-right:env(safe-area-inset-right);margin-top:env(safe-area-inset-top)}
+ #stick{margin-left:env(safe-area-inset-left);margin-bottom:env(safe-area-inset-bottom)}
+ #tbtn{margin-right:env(safe-area-inset-right);margin-bottom:env(safe-area-inset-bottom)}
+ #bottom{margin-bottom:env(safe-area-inset-bottom)}
+ body.lefty #stick{margin-left:0;margin-right:env(safe-area-inset-right)}
+ body.lefty #tbtn{margin-right:0;margin-left:env(safe-area-inset-left)}}
+/* menus compactos no celular */
+@media(max-width:600px),(max-height:520px){
+ #mbox{width:min(720px,97vw);max-height:94vh;max-height:94dvh}
+ #mbox header,#opts header{padding:5px 10px;font-size:16px}
+ #mbox .x,#opts .x{width:34px;height:34px}
+ #mbody{padding:8px 10px}
+ .tabs{gap:4px;margin-bottom:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:3px 9px;min-height:32px;font-size:13px;flex:none;white-space:nowrap}
+ .row{gap:7px;padding:5px 0;font-size:14px}
+ .row .t small{font-size:12px}
+ .row .btn{padding:4px 10px;min-height:34px;font-size:14px}
+ .cost{font-size:12px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:6px}
+ .or{min-height:36px;padding:4px 0}
+ .pm .btn{min-height:42px}}
+body.lefty #tbtn{left:42px!important}
+@media(max-height:520px) and (orientation:landscape) and (pointer:coarse){body.lefty #bottom{left:214px!important;right:160px!important}#toast{top:31%}}
+@media(max-height:520px) and (orientation:landscape){#mbox{max-height:97vh;max-height:97dvh}#mbox header{padding:3px 10px}}
 </style>
 </head>
 <body>
