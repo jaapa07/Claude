@@ -125,6 +125,18 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 .pf .por{width:62px;height:62px;border-radius:50%;border:3px solid #c99a4a;background:#3b3248 no-repeat;box-shadow:0 0 0 2px #241a12,0 3px 8px #0009;position:relative;z-index:2;flex:none}
 .pf.main .por{width:78px;height:78px}
 #face{background:#5b4a73 url(hero_face.webp) center 30%/120% no-repeat}
+#hpick{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000c;overflow:auto;padding:12px}
+#hpick .cream{padding:18px 20px;text-align:center;width:min(820px,96vw)}
+#hpick h2{margin:0 0 10px;color:#5b3f8a;font-size:28px}
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border:3px solid #a5793a;border-radius:14px;background:linear-gradient(#fff6e2,#ecd9b4);color:#3b2a4d;font:inherit;cursor:pointer;transition:transform .12s}
+.hcard:hover,.hcard:focus-visible{transform:translateY(-3px);border-color:#5b3f8a;outline:none;box-shadow:0 6px 16px #0006}
+.hcard .hp{width:150px;height:150px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#3b3248}.hcard .hp img{width:150px;height:150px;object-fit:cover;object-position:center 30%}
+.hcard .hs{height:66px;display:grid;place-items:end center;margin-top:-30px;filter:drop-shadow(0 3px 2px #0007)}
+.hcard b{font-size:22px}.hcard small{font-size:13px;line-height:1.3;color:#5a4a66}
+@media(max-width:640px),(max-height:520px){.hcards{gap:6px}.hcard .hp,.hcard .hp img{width:84px;height:84px}.hcard .hs{display:none}.hcard small{font-size:11px}#hpick h2{font-size:21px}}
+#tbtn [data-k=dodge]{right:166px;bottom:70px;width:54px;height:54px;font-size:20px}
+
 .pf .pb{margin-left:-14px;padding:4px 10px 6px 20px;background:linear-gradient(#2c2219ee,#17110cee);border:2px solid #a5793a;border-radius:0 12px 12px 0;box-shadow:0 3px 8px #0008}
 .pf .nv{font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 0 #000;line-height:16px;margin-bottom:2px}
 .pf .bar{width:min(200px,34vw);height:18px;margin-bottom:3px;border:2px solid #6b4b25;border-radius:9px;background:#140d0a}
@@ -207,7 +219,7 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
 <div id="over" class="hide"><div class="cream"><h2 id="otitle"></h2><p id="otext"></p><div id="oacts" class="pm"></div></div></div>
 <div id="touch" class="hide">
   <div id="stick"><div id="knob"></div></div>
-  <div id="tbtn"><button data-k="run" id="brun" aria-label="Correr">🏃</button><button data-k="talk" aria-label="Interagir">E</button><button data-k="attack" class="big" aria-label="Atacar"><span class="sw a"></span><span class="sw b"></span></button></div>
+  <div id="tbtn"><button data-k="run" id="brun" aria-label="Correr">🏃</button><button data-k="talk" aria-label="Interagir">E</button><button data-k="dodge" aria-label="Esquivar">💨</button><button data-k="attack" class="big" aria-label="Atacar"><span class="sw a"></span><span class="sw b"></span></button></div>
 </div>
 
 <div id="title">
@@ -216,7 +228,7 @@ h3{margin:14px 0 6px;font-size:16px;color:#5b3f8a}
     <h1>Kai<em>e as Ruínas do Norte</em></h1>
     <p>Saia da vila, reúna os fragmentos da Chave Antiga e abra as ruínas. Depois desça à Masmorra Esquecida: colete recursos, forje equipamentos, aprimore até +5 e enfrente os chefes.</p>
     <div class="acts"><button class="btn" id="bnew">▶ Novo jogo</button><button class="btn" id="bcont">Continuar</button></div>
-    <div id="keys"><kbd>WASD / Setas</kbd><span>Andar (Shift corre)</span><kbd>Espaço / J</kbd><span>Atacar</span><kbd>K · L · U</kbd><span>Fogo · Gelo · Arcano</span><kbd>E</kbd><span>Falar, coletar, abrir, entrar</span><kbd>1–4</kbd><span>Poção, mana, bomba, tônico</span><kbd>I · C · Esc</kbd><span>Mochila · Personagem · Pausa</span></div>
+    <div id="keys"><kbd>WASD / Setas</kbd><span>Andar (Shift corre)</span><kbd>Espaço / J</kbd><span>Atacar</span><kbd>K · L · U</kbd><span>Fogo · Gelo · Arcano</span><kbd>F</kbd><span>Esquiva (rolamento)</span><kbd>E</kbd><span>Falar, coletar, abrir, entrar</span><kbd>1–4</kbd><span>Poção, mana, bomba, tônico</span><kbd>I · C · Esc</kbd><span>Mochila · Personagem · Pausa</span></div>
   </div>
 </div>
 <script src="game.js"></script>
