@@ -522,3 +522,17 @@ body:has(.overlay) .touch, body:has(.screen) .touch { display: none !important; 
 .res-hero .hero-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px 10px; font-family: 'Anton'; font-style: italic; font-size: 28px; letter-spacing: 2px; text-align: center; background: linear-gradient(0deg, rgba(5,8,20,.95), rgba(5,8,20,0)); transform: skewX(4deg); z-index: 2; }
 .enter .res-hero { animation: inLeft .6s cubic-bezier(.2,1,.3,1) both; }
 @media (max-width: 999px), (max-height: 599px) { .res-hero { display: none; } }
+/* illustrated portraits: the game's flag (right country) sits over the flag painted in the art */
+.card.art .fl { top: 4px; left: 2px; width: 42px; height: 28px; z-index: 3; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.card.art img { object-position: 60% 30%; }
+.card.art:not(.sel) img { filter: saturate(.9) brightness(.92); }
+/* art-board icons */
+.mm-ico { height: 1.25em; width: auto; vertical-align: -0.3em; margin-right: 6px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.res-badge { display: block; height: min(110px, 14vh); margin: -6px auto 2px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); animation: badgeIn .7s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes badgeIn { from { transform: scale(.2) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.trophy-panel { text-align: center; min-width: min(560px, 92vw); }
+.trophy-head .ribbon span { white-space: nowrap; }
+.trophy-head { position: relative; margin: -8px auto 10px; width: min(420px, 80vw); }
+.trophy-head img { width: 100%; display: block; animation: badgeIn .8s cubic-bezier(.2,1.5,.4,1) both; }
+.trophy-head .ribbon { position: relative; margin: -18px auto 0; width: 92%; padding: 8px 16px; background: linear-gradient(180deg, #2f5bd6, #18338f); border: 2px solid #f5c542; border-radius: 6px; box-shadow: 0 8px 20px rgba(0,0,0,.5); transform: perspective(400px) rotateX(8deg); }
+.trophy-head .ribbon span { font-family: 'Anton'; font-style: italic; font-size: clamp(22px, 3.6vw, 36px); letter-spacing: 2px; color: #ffd84a; text-shadow: 0 3px 0 #7a4b00, 0 0 14px rgba(255,216,74,.5); }

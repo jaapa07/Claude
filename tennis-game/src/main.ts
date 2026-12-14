@@ -266,7 +266,7 @@ function startArcade(me: PlayerDef) {
           if (!Save.data.unlocked.includes('muro')) Save.data.unlocked.push('muro');
           Save.flush();
           Audio.music('music_victory');
-          S.resultsScreen({ a: me, b: p, winner: 0, sets: s.match.score.setHistory, ...st, title: 'CAMPEÃO DO CIRCUITO!', lose: false }, [
+          S.resultsScreen({ a: me, b: p, winner: 0, sets: s.match.score.setHistory, ...st, title: 'CAMPEÃO DO CIRCUITO!', lose: false, badge: 'assets/ui/icons/victory.webp' }, [
             ['CRÉDITOS', () => { endSession(); S.creditsScreen(toMenu); }],
             ['MENU PRINCIPAL', () => { endSession(); toMenu(); }],
           ]);
@@ -359,7 +359,7 @@ function careerEvent(c: CareerData, ev: EventDef, round: number, opps: PlayerDef
       Audio.music('music_victory');
       S.resultsScreen({ a: c.me, b: opps[round], winner: won ? 0 : 1, sets: s.match.score.setHistory, ...st, title: champion ? 'CAMPEÃO!' : won ? 'VITÓRIA!' : 'ELIMINADO', lose: !won }, [['CONTINUAR', () => {
         endSession();
-        C.messagePanel(champion ? `CAMPEÃO DO ${cat.label}!` : 'FIM DO TORNEIO', [`${ev.name}: ${champion ? 'título!' : names[round].toLowerCase()}`, `+${pts} pontos · +$ ${prize.toLocaleString('pt-BR')}`, `Ranking: nº ${before} → nº ${after}${after === 1 ? ' · NÚMERO 1 DO MUNDO!' : ''}`], 'CONTINUAR', () => careerHome(c));
+        C.messagePanel(champion ? `CAMPEÃO DO ${cat.label}!` : 'FIM DO TORNEIO', [`${ev.name}: ${champion ? 'título!' : names[round].toLowerCase()}`, `+${pts} pontos · +$ ${prize.toLocaleString('pt-BR')}`, `Ranking: nº ${before} → nº ${after}${after === 1 ? ' · NÚMERO 1 DO MUNDO!' : ''}`], 'CONTINUAR', () => careerHome(c), champion);
       }]]);
     }, ev.doubles && partner && oppPartner ? [partner, oppPartner] : undefined);
   }, () => { advanceWeek(c); careerHome(c); });
@@ -461,7 +461,7 @@ function startTraining(me: PlayerDef, onDone?: (score: number) => void) {
         Save.flush();
         const medal = score >= 1200 ? 'OURO' : score >= 600 ? 'PRATA' : score >= 250 ? 'BRONZE' : '—';
         const gained = onDone ? Math.max(1, Math.floor(score / 250)) : 0;
-        S.resultsScreen({ a: me, b: coach, winner: 0, sets: [], time: '1:00', stats: [{ label: 'Pontos', a: score, b: '' }, { label: 'Recorde', a: best, b: isRecord ? 'NOVO!' : '' }, { label: 'Medalha', a: medal, b: '' }, ...(onDone ? [{ label: 'Evolução', a: `+${gained}`, b: '' }] : [])], title: isRecord ? 'NOVO RECORDE!' : 'FIM DO TREINO', lose: false },
+        S.resultsScreen({ a: me, b: coach, winner: 0, sets: [], time: '1:00', stats: [{ label: 'Pontos', a: score, b: '' }, { label: 'Recorde', a: best, b: isRecord ? 'NOVO!' : '' }, { label: 'Medalha', a: medal, b: '' }, ...(onDone ? [{ label: 'Evolução', a: `+${gained}`, b: '' }] : [])], title: isRecord ? 'NOVO RECORDE!' : 'FIM DO TREINO', lose: false, badge: score >= 250 ? `assets/ui/icons/medal_${score >= 1200 ? 'gold' : score >= 600 ? 'silver' : 'bronze'}.webp` : undefined },
           onDone ? [['VOLTAR AO CIRCUITO', () => { endSession(); onDone(gained); }]] : [
           ['DE NOVO', () => startTraining(me)],
           ['MENU PRINCIPAL', () => { endSession(); toMenu(); }],

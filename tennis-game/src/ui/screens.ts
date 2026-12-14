@@ -125,15 +125,16 @@ export function mainMenu(cb: { arcade: () => void; career: () => void; exhibitio
   const opts = Save.data.options;
   const ex = Save.data.exhibition;
   const venue = VENUES.find((v) => v.id === ex.venue) ?? VENUES[0];
+  const medalIcon = (n: number) => (n >= 250 ? `<img class="mm-ico" src="assets/ui/icons/medal_${n >= 1200 ? 'gold' : n >= 600 ? 'silver' : 'bronze'}.webp" alt=""/>` : '');
   const medal = (n: number) => (n >= 1200 ? 'OURO' : n >= 600 ? 'PRATA' : n >= 250 ? 'BRONZE' : '—');
   const row = (k: string, v: string) => `<div class="mm-row"><span>${k}</span><b>${v}</b></div>`;
   const entries: [string, string, string, () => string, () => void][] = [
     ['CIRCUITO', 'Carreira: crie seu tenista e chegue ao nº 1', 'trophy', () => career
-      ? `<h3>${esc(career.me.name)}</h3><div class="mm-big">Nº <b>${rankOf(career.points)}</b><small>do ranking</small></div>${row('Temporada', String(career.season))}${row('Próximo torneio', esc(SEASON[career.week]?.name ?? '—'))}${row('Categoria', SEASON[career.week] ? CATEGORY[SEASON[career.week].category].label : '—')}${row('Títulos', String(career.titles.length))}`
+      ? `<h3>${esc(career.me.name)}</h3><div class="mm-big">Nº <b>${rankOf(career.points)}</b><small>do ranking</small></div>${row('Temporada', String(career.season))}${row('Próximo torneio', esc(SEASON[career.week]?.name ?? '—'))}${row('Categoria', SEASON[career.week] ? CATEGORY[SEASON[career.week].category].label : '—')}${row('Títulos', `<img class="mm-ico" src="assets/ui/icons/trophy.webp" alt=""/>${career.titles.length}`)}`
       : `<h3>Sua carreira</h3><p>Crie um tenista único e comece no nº 300 do mundo. Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas.</p>`, cb.career],
-    ['ARCADE', 'Cinco partidas e o chefe final', 'joy', () => `<h3>Modo Arcade</h3><p>Cinco adversários em sequência, do fácil ao chefe final.</p>${row('Vitórias no Arcade', String(Save.data.arcadeWins))}${row('Chefe "El Muro"', Save.data.unlocked.includes('muro') ? 'DESBLOQUEADO' : 'bloqueado')}`, cb.arcade],
+    ['ARCADE', 'Cinco partidas e o chefe final', 'joy', () => `<h3>Modo Arcade</h3><p>Cinco adversários em sequência, do fácil ao chefe final.</p>${row('Vitórias no Arcade', String(Save.data.arcadeWins))}${row('Chefe "El Muro"', Save.data.unlocked.includes('muro') ? '<img class="mm-ico" src="assets/ui/icons/crown.webp" alt=""/>DESBLOQUEADO' : 'bloqueado')}`, cb.arcade],
     ['EXIBIÇÃO', 'Regras, arena e adversário livres · 1P ou 2P', 'ball', () => `<h3>Partida livre</h3><p>Escolha arena, regras, adversário, simples ou duplas.</p>${row('Arena', venue.name)}${row('Regras', `${ex.sets === 1 ? 'Set único' : 'Melhor de 3'} · ${ex.games} ${ex.games === 1 ? 'game' : 'games'}`)}${row('Modo', `${ex.twoPlayers ? '1P vs 2P' : '1P vs COM'}${(ex as { doubles?: boolean }).doubles ? ' · duplas' : ''}`)}`, cb.exhibition],
-    ['TREINO', 'Minigame de precisão com alvos', 'target', () => `<h3>Treino de precisão</h3><p>60 segundos acertando os alvos. Combos multiplicam os pontos.</p>${row('Recorde', `${Save.data.records.trainingBest} pts`)}${row('Medalha', medal(Save.data.records.trainingBest))}`, cb.training],
+    ['TREINO', 'Minigame de precisão com alvos', 'target', () => `<h3>Treino de precisão</h3><p>60 segundos acertando os alvos. Combos multiplicam os pontos.</p>${row('Recorde', `${Save.data.records.trainingBest} pts`)}${row('Medalha', medalIcon(Save.data.records.trainingBest) + medal(Save.data.records.trainingBest))}`, cb.training],
     ['OPÇÕES', 'Áudio, gráficos e controles', 'gear', () => `<h3>Opções</h3>${row('Câmera', ({ tv: 'TV alta', arcade: 'Arcade', player: 'Atrás do jogador' } as Record<string, string>)[opts.camera] ?? opts.camera)}${row('Gráficos', ({ low: 'Baixa', medium: 'Média', high: 'Alta' } as Record<string, string>)[opts.quality] ?? opts.quality)}${row('Música', `${Math.round(opts.volume.music * 100)}%`)}${row('Assistência', opts.assist ? 'ligada' : 'desligada')}`, cb.options],
     ['CRÉDITOS', 'Assets e licenças', 'star', () => `<h3>Créditos</h3><p>Jogo original. Modelos, texturas, sons e músicas de bancos livres (CC0 / CC-BY), listados com seus autores.</p>`, cb.credits],
   ];
@@ -170,7 +171,7 @@ export function playerSelect(title: string, onPick: (p: PlayerDef) => void, onBa
   const list = PLAYERS.filter((p) => !ex.includes(p.id));
   const unlocked = (p: PlayerDef) => !p.unlock || Save.data.unlocked.includes(p.id);
   const el = mount(h(`<div class="screen"><h1><span>${title}</span></h1><div class="sub">${opts.who ?? 'Escolha seu tenista'}</div>
-    <div class="select ${window.innerWidth >= 1000 && window.innerHeight >= 600 ? 'showcase' : ''}"><div class="grid">${list.map((p) => `<div class="card ${unlocked(p) ? '' : 'locked'}"><img src="${Portraits.get(p.id)?.head ?? ''}"/>${flag(p.flagColors)}<div class="nm">${unlocked(p) ? p.short : '???'}</div></div>`).join('')}</div>
+    <div class="select ${window.innerWidth >= 1000 && window.innerHeight >= 600 ? 'showcase' : ''}"><div class="grid">${list.map((p) => `<div class="card ${unlocked(p) ? '' : 'locked'} ${Portraits.get(p.id)?.art ? 'art' : ''}"><img src="${Portraits.get(p.id)?.head ?? ''}"/>${flag(p.flagColors)}<div class="nm">${unlocked(p) ? p.short : '???'}</div></div>`).join('')}</div>
     <div class="info"></div></div><div class="hint"><b>←↑→↓</b> escolher <b>ENTER</b> confirmar <b>ESC</b> voltar</div><button class="backbtn">◀ VOLTAR</button></div>`));
   const info = el.querySelector('.info') as HTMLElement;
   const stat = (n: string, v: number) => `<div class="stat"><span>${n}</span><div class="b"><i style="width:${v}%"></i></div><b>${v}</b></div>`;
@@ -303,14 +304,14 @@ export function controlsPanel(onClose: () => void) {
 }
 
 // ------------------------------------------------------------------ results
-export function resultsScreen(r: { a: PlayerDef; b: PlayerDef; winner: 0 | 1; sets: [number, number][]; stats: { label: string; a: string | number; b: string | number }[]; time: string; title: string; lose: boolean }, buttons: [string, () => void][]) {
+export function resultsScreen(r: { a: PlayerDef; b: PlayerDef; winner: 0 | 1; sets: [number, number][]; stats: { label: string; a: string | number; b: string | number }[]; time: string; title: string; lose: boolean; badge?: string }, buttons: [string, () => void][]) {
   const champ = r.winner === 0 ? r.a : r.b;
   const laurel = (flip: boolean) => `<svg class="laurel ${flip ? 'flip' : ''}" viewBox="0 0 60 140"><path d="M48 136C14 112 6 64 26 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => { const y = 120 - i * 16, x = 40 - i * 2.6 - (i > 4 ? (i - 4) * 3 : 0); return `<ellipse cx="${x - 10}" cy="${y - 4}" rx="11" ry="5" transform="rotate(-35 ${x - 10} ${y - 4})" fill="currentColor"/><ellipse cx="${x + 9}" cy="${y - 8}" rx="11" ry="5" transform="rotate(40 ${x + 9} ${y - 8})" fill="currentColor"/>`; }).join('')}</svg>`;
   const hero = !r.lose && Portraits.get(champ.id)?.body
     ? `<div class="res-hero"><div class="rays"></div>${laurel(false)}${laurel(true)}<img src="${Portraits.get(champ.id)!.body}"/><div class="hero-name">${champ.short}</div></div>`
     : '';
   const el = mount(h(`<div class="overlay res-overlay">${hero}<div class="panel results">
-    <div class="result-title ${r.lose ? 'lose' : ''}">${r.title}</div>
+    ${r.badge ? `<img class="res-badge" src="${r.badge}" alt=""/>` : ''}<div class="result-title ${r.lose ? 'lose' : ''}">${r.title}</div>
     <div class="res-head">
       <div class="p ${r.winner === 0 ? 'win' : ''}"><img src="${Portraits.get(r.a.id)?.head}"/><div class="nm">${r.a.short}</div></div>
       <div class="score">${r.sets.map((s) => `${s[0]}-${s[1]}`).join('  ')}<small>TEMPO ${r.time}</small></div>

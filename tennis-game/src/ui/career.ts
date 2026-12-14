@@ -97,7 +97,7 @@ export function careerHub(c: CareerData, a: HubActions) {
         <img src="${Portraits.get(c.me.id)?.head ?? ''}"/>
         <div><div class="cname">${esc(c.me.name)}</div><div class="ctry">${c.me.country}</div>
           <div class="crank">Nº <b>${rank}</b><small> do ranking · melhor ${Math.min(c.bestRank, rank)}</small></div>
-          <div class="cline">${c.points.toLocaleString('pt-BR')} pts · ${money(c.money)} · ${c.titles.length} título(s)</div>
+          <div class="cline">${c.points.toLocaleString('pt-BR')} pts · ${money(c.money)} · ${c.titles.length} título(s)${c.titles.length ? ' ' + '<img class="mm-ico" src="assets/ui/icons/trophy.webp" alt=""/>'.repeat(Math.min(5, c.titles.length)) : ''}</div>
           ${c.statPoints ? `<div class="cline gold">${c.statPoints} ponto(s) de evolução para gastar</div>` : ''}</div>
       </div>
       <div class="cevents">${upcoming.map(({ e, i }) => `<div class="ev ${i === c.week ? 'now' : ''} ${e.category}"><b>${CATEGORY[e.category].label}</b><span>${esc(e.name)}</span><small>${e.doubles ? 'DUPLAS' : 'SIMPLES'} · ${e.minRank < 999 ? `ranking até ${e.minRank}` : 'aberto'}</small></div>`).join('')}</div>
@@ -182,7 +182,9 @@ export function partnerScreen(c: CareerData, onBack: () => void) {
 }
 
 // ------------------------------------------------------------------ simple message panel
-export function messagePanel(title: string, lines: string[], button: string, onOk: () => void) {
-  const el = mount(h(`<div class="overlay"><div class="panel"><div class="result-title">${title}</div>${lines.map((l) => `<p class="cmsg">${l}</p>`).join('')}<button class="item">${button}</button></div></div>`));
+export function messagePanel(title: string, lines: string[], button: string, onOk: () => void, trophy = false) {
+  // trophy: the cup and laurels from the art board, with the title on a ribbon below
+  const head = trophy ? `<div class="trophy-head"><img src="assets/ui/icons/victory.webp" alt=""/><div class="ribbon"><span>${title}</span></div></div>` : `<div class="result-title">${title}</div>`;
+  const el = mount(h(`<div class="overlay"><div class="panel ${trophy ? 'trophy-panel' : ''}">${head}${lines.map((l) => `<p class="cmsg">${l}</p>`).join('')}<button class="item">${button}</button></div></div>`));
   const nav = navigable([el.querySelector('.item') as HTMLElement], { onConfirm: () => { nav.off(); leave(el); onOk(); } });
 }
