@@ -6,10 +6,12 @@ import type { PlayerDef } from '../data/content';
 // Renders portraits of the real 3D athletes (head shots for menus, full body for the VS screen).
 // They are drawn with the game's own renderer into an offscreen float target (a second WebGL context would double
 // GPU memory, which makes iOS Safari kill the page), then tone-mapped (ACES, like the game) and encoded in JS.
-export const Portraits = new Map<string, { head: string; body: string; art?: boolean }>();
+export const Portraits = new Map<string, { head: string; body: string; art?: boolean; bust?: string; win?: string; lose?: string }>();
 
 /** Illustrated head portraits (art board) used instead of the 3D head shot where they exist. */
-const ART = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'liam']);
+const ART = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'liam', 'amara']);
+/** Players whose character sheet also gave a key-art bust and victory / defeat expressions. */
+const SHEET = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'amara']);
 
 let mainRenderer: THREE.WebGLRenderer | null = null;
 export function setPortraitRenderer(r: THREE.WebGLRenderer) { mainRenderer = r; }
@@ -108,7 +110,10 @@ export async function renderPortraits(players: PlayerDef[]) {
     cam.position.set(0.3, 0.75, 3.7);
     cam.lookAt(0, 1.0, 0);
     const bodyUrl = capture(r, scene, cam, 400, 720);
-    Portraits.set(p.id, ART.has(p.id) ? { head: `assets/ui/portraits/${p.id}.webp`, body: bodyUrl, art: true } : { head: headUrl, body: bodyUrl });
+    const dir = 'assets/ui/portraits/';
+    Portraits.set(p.id, !ART.has(p.id) ? { head: headUrl, body: bodyUrl } : SHEET.has(p.id)
+      ? { head: `${dir}${p.id}.webp`, body: bodyUrl, art: true, bust: `${dir}${p.id}_bust.webp`, win: `${dir}${p.id}_win.webp`, lose: `${dir}${p.id}_lose.webp` }
+      : { head: `${dir}${p.id}.webp`, body: bodyUrl, art: true });
     scene.remove(a.root);
     a.dispose();
     await new Promise((res) => setTimeout(res, 0));

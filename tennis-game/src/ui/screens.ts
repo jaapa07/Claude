@@ -1,3 +1,4 @@
+import { flagSvg } from './flag';
 import { Input, type Action } from '../core/input';
 import { Audio } from '../core/audio';
 import { PLAYERS, VENUES, DIFFICULTY, atTime, type PlayerDef, type VenueDef, type DifficultyId } from '../data/content';
@@ -77,10 +78,7 @@ export function wipe() {
   ));
   setTimeout(() => w.remove(), 760);
 }
-const flag = (c: [string, string, string]) =>
-  c[0] === c[2] && c[0].toLowerCase() === '#ffffff' && c[1].toLowerCase() === '#bc002d'
-    ? `<span class="fl disc" style="--d:${c[1]}"></span>` // Japan: red disc on white
-    : `<span class="fl">${c.map((x) => `<i style="background:${x}"></i>`).join('')}</span>`;
+const flag = (c: [string, string, string]) => `<span class="fl">${flagSvg(c)}</span>`;
 
 // ------------------------------------------------------------------ loading
 export function loadingScreen() {
@@ -252,8 +250,8 @@ export function exhibitionSetup(onGo: (s: ExhibitionSetup) => void, onBack: () =
 // ------------------------------------------------------------------ VS screen
 export function vsScreen(a: PlayerDef, b: PlayerDef, v: VenueDef, sub: string, done: () => void) {
   const el = mount(h(`<div class="vs-screen">
-    <div class="vs-half l"><img src="${Portraits.get(a.id)?.body}"/><div class="vs-name"><small>${a.country}</small>${a.short}</div></div>
-    <div class="vs-half r"><img src="${Portraits.get(b.id)?.body}"/><div class="vs-name"><small>${b.country}</small>${b.short}</div></div>
+    <div class="vs-half l ${Portraits.get(a.id)?.bust ? 'art' : ''}"><img src="${Portraits.get(a.id)?.bust ?? Portraits.get(a.id)?.body}"/><div class="vs-name"><small>${a.country}</small>${a.short}</div></div>
+    <div class="vs-half r ${Portraits.get(b.id)?.bust ? 'art' : ''}"><img src="${Portraits.get(b.id)?.bust ?? Portraits.get(b.id)?.body}"/><div class="vs-name"><small>${b.country}</small>${b.short}</div></div>
     <div class="vs-streaks"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="vs-mid"><div class="vs">VS</div></div><div class="vs-flash"></div>
     <div class="vs-bottom"><img src="assets/ui/crest_${v.id}.svg"/><span>${v.name} · ${v.surfaceName.toUpperCase()} · ${sub}</span></div></div>`));
@@ -306,16 +304,17 @@ export function controlsPanel(onClose: () => void) {
 // ------------------------------------------------------------------ results
 export function resultsScreen(r: { a: PlayerDef; b: PlayerDef; winner: 0 | 1; sets: [number, number][]; stats: { label: string; a: string | number; b: string | number }[]; time: string; title: string; lose: boolean; badge?: string }, buttons: [string, () => void][]) {
   const champ = r.winner === 0 ? r.a : r.b;
+  const face = (id: string, won: boolean) => { const p = Portraits.get(id); return (r.sets.length ? (won ? p?.win : p?.lose) : undefined) ?? p?.head ?? ''; };
   const laurel = (flip: boolean) => `<svg class="laurel ${flip ? 'flip' : ''}" viewBox="0 0 60 140"><path d="M48 136C14 112 6 64 26 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => { const y = 120 - i * 16, x = 40 - i * 2.6 - (i > 4 ? (i - 4) * 3 : 0); return `<ellipse cx="${x - 10}" cy="${y - 4}" rx="11" ry="5" transform="rotate(-35 ${x - 10} ${y - 4})" fill="currentColor"/><ellipse cx="${x + 9}" cy="${y - 8}" rx="11" ry="5" transform="rotate(40 ${x + 9} ${y - 8})" fill="currentColor"/>`; }).join('')}</svg>`;
   const hero = !r.lose && Portraits.get(champ.id)?.body
-    ? `<div class="res-hero"><div class="rays"></div>${laurel(false)}${laurel(true)}<img src="${Portraits.get(champ.id)!.body}"/><div class="hero-name">${champ.short}</div></div>`
+    ? `<div class="res-hero ${Portraits.get(champ.id)?.bust ? 'art' : ''}"><div class="rays"></div>${laurel(false)}${laurel(true)}<img src="${Portraits.get(champ.id)!.bust ?? Portraits.get(champ.id)!.body}"/><div class="hero-name">${champ.short}</div></div>`
     : '';
   const el = mount(h(`<div class="overlay res-overlay">${hero}<div class="panel results">
     ${r.badge ? `<img class="res-badge" src="${r.badge}" alt=""/>` : ''}<div class="result-title ${r.lose ? 'lose' : ''}">${r.title}</div>
     <div class="res-head">
-      <div class="p ${r.winner === 0 ? 'win' : ''}"><img src="${Portraits.get(r.a.id)?.head}"/><div class="nm">${r.a.short}</div></div>
+      <div class="p ${r.winner === 0 ? 'win' : ''}"><img src="${face(r.a.id, r.winner === 0)}"/><div class="nm">${r.a.short}</div></div>
       <div class="score">${r.sets.map((s) => `${s[0]}-${s[1]}`).join('  ')}<small>TEMPO ${r.time}</small></div>
-      <div class="p ${r.winner === 1 ? 'win' : ''}"><img src="${Portraits.get(r.b.id)?.head}"/><div class="nm">${r.b.short}</div></div>
+      <div class="p ${r.winner === 1 ? 'win' : ''}"><img src="${face(r.b.id, r.winner === 1)}"/><div class="nm">${r.b.short}</div></div>
     </div>
     <table class="st">${r.stats.map((s) => `<tr><td>${s.a}</td><td>${s.label}</td><td>${s.b}</td></tr>`).join('')}</table>
     <div class="res-btns">${buttons.map(([t]) => `<button class="item">${t}</button>`).join('')}</div></div></div>`));
