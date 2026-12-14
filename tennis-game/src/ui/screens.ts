@@ -304,7 +304,12 @@ export function controlsPanel(onClose: () => void) {
 
 // ------------------------------------------------------------------ results
 export function resultsScreen(r: { a: PlayerDef; b: PlayerDef; winner: 0 | 1; sets: [number, number][]; stats: { label: string; a: string | number; b: string | number }[]; time: string; title: string; lose: boolean }, buttons: [string, () => void][]) {
-  const el = mount(h(`<div class="overlay"><div class="panel results">
+  const champ = r.winner === 0 ? r.a : r.b;
+  const laurel = (flip: boolean) => `<svg class="laurel ${flip ? 'flip' : ''}" viewBox="0 0 60 140"><path d="M48 136C14 112 6 64 26 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => { const y = 120 - i * 16, x = 40 - i * 2.6 - (i > 4 ? (i - 4) * 3 : 0); return `<ellipse cx="${x - 10}" cy="${y - 4}" rx="11" ry="5" transform="rotate(-35 ${x - 10} ${y - 4})" fill="currentColor"/><ellipse cx="${x + 9}" cy="${y - 8}" rx="11" ry="5" transform="rotate(40 ${x + 9} ${y - 8})" fill="currentColor"/>`; }).join('')}</svg>`;
+  const hero = !r.lose && Portraits.get(champ.id)?.body
+    ? `<div class="res-hero"><div class="rays"></div>${laurel(false)}${laurel(true)}<img src="${Portraits.get(champ.id)!.body}"/><div class="hero-name">${champ.short}</div></div>`
+    : '';
+  const el = mount(h(`<div class="overlay res-overlay">${hero}<div class="panel results">
     <div class="result-title ${r.lose ? 'lose' : ''}">${r.title}</div>
     <div class="res-head">
       <div class="p ${r.winner === 0 ? 'win' : ''}"><img src="${Portraits.get(r.a.id)?.head}"/><div class="nm">${r.a.short}</div></div>
@@ -433,7 +438,7 @@ export function arcadeLadder(stage: number, ladder: { p: PlayerDef; v: VenueDef 
 export function touchControls(enabled: boolean) {
   let el = document.querySelector('.touch') as HTMLElement | null;
   if (!el) {
-    el = mount(h(`<div class="touch"><div class="stick"><i></i></div><div class="tbtns"><button data-b="shot">GOLPE</button><button data-b="slice">SLICE</button><button data-b="lob">LOB</button></div></div>`));
+    el = mount(h(`<div class="touch"><div class="stick"><i></i></div><div class="tbtns"><button data-b="shot"><svg viewBox="0 0 32 32" class="bi"><ellipse cx="19" cy="12" rx="8" ry="9.5" transform="rotate(35 19 12)" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 13l10-4M15 17l9-8M17 19l7-10M13 9l9 7" stroke="currentColor" stroke-width="1" opacity=".7"/><path d="M13.5 19.5L6 28" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span>GOLPE</span></button><button data-b="slice"><svg viewBox="0 0 32 32" class="bi"><circle cx="21" cy="11" r="6" fill="currentColor"/><path d="M4 25c6-1 11-5 14-9M3 19c5 0 9-2 12-5M7 29c5-2 9-5 12-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg><span>SLICE</span></button><button data-b="lob"><svg viewBox="0 0 32 32" class="bi"><path d="M4 26C8 8 22 4 28 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3" stroke-linecap="round"/><circle cx="25" cy="10" r="5" fill="currentColor"/></svg><span>LOB</span></button></div></div>`));
     const stick = el.querySelector('.stick') as HTMLElement, knob = stick.querySelector('i') as HTMLElement;
     let id: number | null = null;
     const upd = (e: PointerEvent) => {

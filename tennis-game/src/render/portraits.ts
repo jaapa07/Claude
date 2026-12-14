@@ -97,6 +97,7 @@ export async function renderPortraits(players: PlayerDef[]) {
     const headUrl = capture(r, scene, cam, 256, 256);
     // full body, heroic low angle
     pose('arms_folded', 0.4);
+    if (a.racket) a.racket.visible = false; // folded arms would hold the racket across the face
     a.root.rotation.y = 0.25;
     cam.aspect = 400 / 720;
     cam.fov = 30;

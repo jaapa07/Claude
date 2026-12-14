@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { isMobile } from '../core/platform';
+import { playerBench, ballCart, SpeedBoard } from './props';
 import { Assets } from '../core/assets';
 import type { VenueDef } from '../data/content';
 import { Crowd, type Seat } from './crowd';
@@ -116,6 +117,7 @@ export class Venue {
   private flagUniform = { uTime: { value: 0 } };
   private neonLights: THREE.Mesh[] = [];
   private env: THREE.Texture | null = null;
+  speedBoard: SpeedBoard | null = null;
   private envRT: THREE.WebGLRenderTarget | null = null;
 
   constructor(public def: VenueDef, scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
@@ -417,13 +419,18 @@ export class Venue {
     chair.position.set(-BOARD_X + 1.6, 0, 0);
     chair.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     this.group.add(chair);
-    for (const z of [-2.2, 2.2]) {
-      const b = Assets.g('models/props/bench.glb').scene.clone(true);
-      b.position.set(-BOARD_X + 0.6, 0, z);
+    // players' benches with canopies either side of the umpire, a ball cart across the court
+    for (const z of [-2.75, 2.75]) {
+      const b = playerBench(def.wallAccent, `textures/banner_${def.id}.webp`, def.indoor ? '#3a2a7a' : '#1f3a8a');
+      b.position.set(-BOARD_X + 0.75, 0, z);
       b.rotation.y = Math.PI / 2;
-      b.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; } });
+      b.scale.setScalar(0.92);
       this.group.add(b);
     }
+    const cart = ballCart(def.wallAccent);
+    cart.position.set(BOARD_X - 0.9, 0, 3.2);
+    cart.rotation.y = -0.3;
+    this.group.add(cart);
     const placeProp = (path: string, x: number, z: number, h: number, ry = 0) => {
       const p = Assets.g(path).scene.clone(true);
       const box = new THREE.Box3().setFromObject(p);
@@ -451,7 +458,11 @@ export class Venue {
       b.castShadow = true;
       this.group.add(b);
     };
-    boardBox('textures/board_speed.png', -9.4);
+    // wheeled serve-speed board with an LED read-out of the last serve
+    this.speedBoard = new SpeedBoard(def.wallAccent);
+    this.speedBoard.group.position.set(-9.2, 0, -backDist + 1.1);
+    this.speedBoard.group.scale.setScalar(1.35);
+    this.group.add(this.speedBoard.group);
     boardBox('textures/board_clock.png', 9.4);
     {
       const row = 1 + (['harbor', 'clay', 'lawn', 'neon'].indexOf(def.id) % 5);

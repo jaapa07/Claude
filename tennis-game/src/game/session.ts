@@ -313,7 +313,7 @@ export class Session {
           if (kind === 'smash') this.cam.addShake(0.2);
           this.hud?.setSpeed(e.speedKmh);
           this.venue.crowd.excitement = Math.min(1.2, this.venue.crowd.excitement + (m.rally > 5 ? 0.1 : 0.02));
-          if (kind === 'serve') this.hud?.setMeter(null);
+          if (kind === 'serve') { this.hud?.setMeter(null); this.venue.speedBoard?.set(e.speedKmh); }
           break;
         }
         case 'dive': {
