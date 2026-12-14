@@ -50,7 +50,7 @@ function clearShowcase() {
   if (session) session.ballHidden = false;
   if (session) { for (const p of session.match.players) p.athlete.root.visible = true; session.match.ball.mesh.visible = true; }
 }
-S.MenuHooks.preview = (p, creator = false) => {
+S.MenuHooks.preview = (p, creator = false, layout) => {
   if (!session || !session.opts.demo) return;
   if (!p) {
     clearShowcase();
@@ -59,7 +59,7 @@ S.MenuHooks.preview = (p, creator = false) => {
   }
   if (showcase?.id === p.id) return;
   const wide = window.innerWidth >= 1000 && window.innerHeight >= 600;
-  if (!wide && !creator) return; // on phones the cards fill the screen; keep the arena orbit behind them (the creator leaves room)
+  if (!wide && !creator && layout !== 'menu') return; // on phones the cards fill the screen; keep the arena orbit behind them (the creator leaves room)
   clearShowcase();
   const a = new Athlete(p);
   a.root.position.copy(SHOW_AT);
@@ -72,7 +72,10 @@ S.MenuHooks.preview = (p, creator = false) => {
   const V = THREE.Vector3;
   // phones: the creator fills the left side, so the athlete stands further right
   const dx = wide ? 0 : -1.15;
-  showcase.shot = { kind: 'track', from: new V(0.35 + dx, 1.25, SHOW_AT.z + 5.2), target: () => new V(-0.12 + dx, 0.98, SHOW_AT.z), fov: 30 };
+  showcase.shot = layout === 'menu'
+    // main menu: the athlete stands in the middle, between the mode list and the info panel
+    ? { kind: 'track', from: new V(0.55, 1.3, SHOW_AT.z + 6.4), target: () => new V(0.02, 0.95, SHOW_AT.z), fov: 30 }
+    : { kind: 'track', from: new V(0.35 + dx, 1.25, SHOW_AT.z + 5.2), target: () => new V(-0.12 + dx, 0.98, SHOW_AT.z), fov: 30 };
   session.cam.set(showcase.shot, false);
 };
 function updateShowcase(dt: number) {
@@ -184,6 +187,7 @@ function toMenu() {
     training: () => S.playerSelect('TREINO', (p) => C.trainingMenu([], (kind) => startTraining(p, kind), toMenu), toMenu),
     options: () => S.optionsScreen(toMenu, applyOptions),
     credits: () => S.creditsScreen(toMenu),
+    back: () => S.titleScreen(toMenu),
   });
 }
 

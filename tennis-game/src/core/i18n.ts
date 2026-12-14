@@ -10,6 +10,31 @@ let lang: Lang = 'pt';
 export const getLang = () => lang;
 
 const EXACT: Record<string, string> = {
+  'MODO DE JOGO': 'GAME MODE',
+  'Modo Circuito': 'Tour Mode',
+  'COMEÇAR': 'START',
+  'ABRIR': 'OPEN',
+  'Selecionar': 'Select',
+  'Voltar': 'Back',
+  'Navegar': 'Navigate',
+  'Liberado': 'Unlocked',
+  'Carreiras salvas': 'Career slots',
+  '3 espaços': '3 slots',
+  'Precisão': 'Precision',
+  'Máquina rápida': 'Speed machine',
+  'Potência': 'Power',
+  'Ouro': 'Gold',
+  'Prata': 'Silver',
+  'Bronze': 'Bronze',
+  'Ranking': 'Ranking',
+  'TÍTULOS': 'TITLES',
+  'clique': 'click',
+  'Treino': 'Training',
+  'Minigames: precisão, máquina rápida e potência': 'Minigames: precision, speed machine and power',
+  'Três minigames de 60 segundos: alvos, bolas rápidas e potência.': 'Three 60-second minigames: targets, fast balls and power.',
+  'Crie um tenista único e comece no nº 1000 do mundo. Futures, Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas.': 'Create a unique player and start at world No. 1000. Futures, Challengers, GOLD 250/500/1000 and Grand Slams, in singles and doubles.',
+  'Áudio, gráficos, câmera, controles e idioma.': 'Audio, graphics, camera, controls and language.',
+  'Jogo original. Modelos, texturas, sons e músicas de bancos livres, listados com seus autores e licenças.': 'Original game. Models, textures, sounds and music from free libraries, listed with their authors and licenses.',
   // ---- boot / title / errors
   'CARREGANDO': 'LOADING', 'Carregando': 'Loading', 'Carregando…': 'Loading…',
   'TOQUE PARA JOGAR': 'TAP TO PLAY', 'PRESSIONE ENTER': 'PRESS ENTER',
@@ -140,6 +165,9 @@ const EXACT: Record<string, string> = {
 
 // text assembled from values: [pattern, replacement]
 const PATTERNS: [RegExp, string][] = [
+  [/^(.+) · temporada (\d+)$/, '$1 · season $2'],
+  [/^Nº (\d+) DO RANKING$/, 'WORLD No. $1'],
+  [/^(\d+) pts$/, '$1 pts'],
   [/^(\d+) título\(s\) · Temporada (\d+)$/, '$1 title(s) · Season $2'],
   [/^A carreira de (.+) \(nº (\d+), (\d+) título\(s\)\) será apagada\.$/, "$1's career (No. $2, $3 title(s)) will be deleted."],
   [/^Partida (\d+) de (\d+)$/, 'Match $1 of $2'],

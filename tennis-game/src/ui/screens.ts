@@ -4,6 +4,7 @@ import { Audio } from '../core/audio';
 import { PLAYERS, VENUES, DIFFICULTY, atTime, type PlayerDef, type VenueDef, type DifficultyId } from '../data/content';
 import { Portraits } from '../render/portraits';
 import { Save } from '../core/save';
+import { fxBurst, fxSparkleOn, fxBall, confirmFx } from './fx';
 import { loadCareer, rankOf, SEASON, CATEGORY } from '../game/career';
 
 const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -28,7 +29,7 @@ export function navigable(items: HTMLElement[], opts: { onConfirm: (i: number) =
     else if (a === 'down') move(sel + cols);
     else if (a === 'left') { if (cols > 1) move(sel - 1); else if (opts.onLeftRight) { opts.onLeftRight(sel, -1); Audio.play('ui_move', { vol: 0.6 }); } }
     else if (a === 'right') { if (cols > 1) move(sel + 1); else if (opts.onLeftRight) { opts.onLeftRight(sel, 1); Audio.play('ui_move', { vol: 0.6 }); } }
-    else if (a === 'confirm') { if (opts.isEnabled && !opts.isEnabled(sel)) { Audio.play('ui_back'); return; } Audio.play('ui_ok', { vol: 0.8 }); opts.onConfirm(sel); }
+    else if (a === 'confirm') { if (opts.isEnabled && !opts.isEnabled(sel)) { Audio.play('ui_back'); return; } Audio.play('ui_ok', { vol: 0.8 }); confirmFx(items[sel]); opts.onConfirm(sel); }
     else if (a === 'back' || a === 'pause') { if (opts.onBack) { Audio.play('ui_back', { vol: 0.8 }); opts.onBack(); } }
   });
   items.forEach((el, i) => {
@@ -40,6 +41,7 @@ export function navigable(items: HTMLElement[], opts: { onConfirm: (i: number) =
       const t = ev.target as HTMLElement;
       if (opts.onLeftRight && t.closest('.v')) { const r = (t.closest('.v') as HTMLElement).getBoundingClientRect(); opts.onLeftRight(i, ev.clientX < r.left + r.width / 2 ? -1 : 1); Audio.play('ui_move', { vol: 0.6 }); return; }
       Audio.play('ui_ok', { vol: 0.8 });
+      confirmFx(items[i]);
       opts.onConfirm(i);
     });
   });
@@ -100,41 +102,60 @@ export function loadingScreen() {
 // ------------------------------------------------------------------ title
 export function titleScreen(onStart: () => void) {
   const touch = document.documentElement.classList.contains('is-touch');
-  const el = mount(h(`<div class="title"><img class="logo" src="assets/ui/logo.svg" alt="GRAND SLAM ARCADE"/><div class="press">${touch ? 'TOQUE PARA JOGAR' : 'PRESSIONE ENTER'}</div><div class="copy">© GOLD CIRCUIT TOUR · JOGO ORIGINAL · ASSETS CC0/CC-BY (ver Créditos)</div></div>`));
+  const el = mount(h(`<div class="title kt">
+    <div class="kt-vignette"></div>
+    <div class="kt-stage"><img class="kt-logo" src="assets/ui/kit/logo.webp" alt="GRAND SLAM ARCADE · CIRCUITO DE OURO"/>
+    <button class="kt-cta">${fxBall('kt-ball')}<span>${touch ? 'TOQUE PARA JOGAR' : 'PRESSIONE ENTER'}</span><img class="kt-arrow" src="assets/ui/kit/indicador.svg" alt=""/></button>
+    <div class="kt-keys">${touch ? '' : '<b>ENTER</b> · <b>A</b> · clique'}</div></div>
+    <div class="copy">© GOLD CIRCUIT TOUR · JOGO ORIGINAL · ASSETS CC0/CC-BY (ver Créditos)</div></div>`));
+  const logo = el.querySelector('.kt-logo') as HTMLElement;
+  const cta = el.querySelector('.kt-cta') as HTMLElement;
+  // ambient gold sparkles around the logo (stopped as soon as the screen leaves)
+  const spark = setInterval(() => { if (!el.isConnected) { clearInterval(spark); return; } fxSparkleOn(el, logo, 90); }, 700);
   let done = false;
-  const go = () => { if (done) return; done = true; off(); el.classList.add('out'); setTimeout(() => el.remove(), 380); Audio.unlock(); Audio.play('ui_start'); onStart(); };
+  const go = () => {
+    if (done) return; done = true; off(); clearInterval(spark);
+    cta.classList.add('pressed');
+    const r = cta.getBoundingClientRect();
+    fxBurst(el, 'impacto', r.left + r.width / 2, r.top + r.height / 2, 260);
+    Audio.unlock(); Audio.play('ui_start');
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 380); onStart(); }, 120);
+  };
   const off = Input.onAction((a) => { if (a === 'confirm' || a === 'pause') go(); });
   el.addEventListener('click', go);
-
 }
 
 // ------------------------------------------------------------------ main menu
-export function mainMenu(cb: { arcade: () => void; career: () => void; exhibition: () => void; training: () => void; options: () => void; credits: () => void }) {
-  const ICON: Record<string, string> = {
-    trophy: '<path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 12v4M8 20h8M9 16h6"/>',
-    joy: '<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="14" r="1"/>',
-    ball: '<circle cx="12" cy="12" r="8"/><path d="M5 7c4 2 4 8 0 10M19 7c-4 2-4 8 0 10"/>',
-    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>',
-    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
-    star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
-  };
-  const svg = (k: string) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+export function mainMenu(cb: { arcade: () => void; career: () => void; exhibition: () => void; training: () => void; options: () => void; credits: () => void; back?: () => void }) {
   const career = loadCareer();
   const opts = Save.data.options;
   const ex = Save.data.exhibition;
   const venue = VENUES.find((v) => v.id === ex.venue) ?? VENUES[0];
-  const medalIcon = (n: number) => (n >= 250 ? `<img class="mm-ico" src="assets/ui/icons/medal_${n >= 1200 ? 'gold' : n >= 600 ? 'silver' : 'bronze'}.webp" alt=""/>` : '');
-  const medal = (n: number) => (n >= 1200 ? 'OURO' : n >= 600 ? 'PRATA' : n >= 250 ? 'BRONZE' : '—');
-  const row = (k: string, v: string) => `<div class="mm-row"><span>${k}</span><b>${v}</b></div>`;
-  const entries: [string, string, string, () => string, () => void][] = [
-    ['CIRCUITO', 'Carreira: crie seu tenista e chegue ao nº 1', 'trophy', () => career
-      ? `<h3>${esc(career.me.name)}</h3><div class="mm-big">Nº <b>${rankOf(career.points)}</b><small>do ranking</small></div>${row('Temporada', String(career.season))}${row('Próximo torneio', esc(SEASON[career.week]?.name ?? '—'))}${row('Categoria', SEASON[career.week] ? CATEGORY[SEASON[career.week].category].label : '—')}${row('Títulos', `<img class="mm-ico" src="assets/ui/icons/trophy.webp" alt=""/>${career.titles.length}`)}`
-      : `<h3>Sua carreira</h3><p>Crie um tenista único e comece no nº 1000 do mundo. Futures, Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas.</p>`, cb.career],
-    ['ARCADE', 'Cinco partidas e o chefe final', 'joy', () => `<h3>Modo Arcade</h3><p>Cinco adversários em sequência, do fácil ao chefe final.</p>${row('Vitórias no Arcade', String(Save.data.arcadeWins))}${row('Chefe "El Muro"', Save.data.unlocked.includes('muro') ? '<img class="mm-ico" src="assets/ui/icons/crown.webp" alt=""/>DESBLOQUEADO' : 'bloqueado')}`, cb.arcade],
-    ['EXIBIÇÃO', 'Regras, arena e adversário livres · 1P ou 2P', 'ball', () => `<h3>Partida livre</h3><p>Escolha arena, regras, adversário, simples ou duplas.</p>${row('Arena', venue.name)}${row('Regras', `${ex.sets === 1 ? 'Set único' : 'Melhor de 3'} · ${ex.games} ${ex.games === 1 ? 'game' : 'games'}`)}${row('Modo', `${ex.twoPlayers ? '1P vs 2P' : '1P vs COM'}${(ex as { doubles?: boolean }).doubles ? ' · duplas' : ''}`)}`, cb.exhibition],
-    ['TREINO', 'Minigames: precisão, máquina rápida e potência', 'target', () => `<h3>Treino</h3><p>Três minigames de 60 segundos: alvos, bolas rápidas e potência.</p>${row('Recorde', `${Save.data.records.trainingBest} pts`)}${row('Medalha', medalIcon(Save.data.records.trainingBest) + medal(Save.data.records.trainingBest))}`, cb.training],
-    ['OPÇÕES', 'Áudio, gráficos e controles', 'gear', () => `<h3>Opções</h3>${row('Câmera', ({ tv: 'TV alta', arcade: 'Arcade', player: 'Atrás do jogador' } as Record<string, string>)[opts.camera] ?? opts.camera)}${row('Gráficos', ({ low: 'Baixa', medium: 'Média', high: 'Alta' } as Record<string, string>)[opts.quality] ?? opts.quality)}${row('Música', `${Math.round(opts.volume.music * 100)}%`)}${row('Assistência', opts.assist ? 'ligada' : 'desligada')}`, cb.options],
-    ['CRÉDITOS', 'Assets e licenças', 'star', () => `<h3>Créditos</h3><p>Jogo original. Modelos, texturas, sons e músicas de bancos livres (CC0 / CC-BY), listados com seus autores.</p>`, cb.credits],
+  const best = Save.data.records.trainingBest;
+  const trainRec = (Save.data.records as { train?: Record<string, number> }).train ?? {};
+  const medal = (n: number) => (n >= 1200 ? 'Ouro' : n >= 600 ? 'Prata' : n >= 250 ? 'Bronze' : '—');
+  const muro = Save.data.unlocked.includes('muro');
+  const ico = (k: string) => `assets/ui/kit/icons/${k}.svg`;
+  type Entry = { id: string; name: string; sub: string; icon: string; title: string; desc: string; stats: () => [string, string][]; act: string; go: () => void };
+  const entries: Entry[] = [
+    { id: 'circuito', name: 'CIRCUITO', sub: 'Carreira: crie seu tenista e chegue ao nº 1', icon: 'circuito', title: 'Modo Circuito',
+      desc: career ? `${esc(career.me.name)} · temporada ${career.season}` : 'Crie um tenista único e comece no nº 1000 do mundo. Futures, Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas.',
+      stats: () => career ? [['Ranking', `Nº ${rankOf(career.points)}`], ['Próximo torneio', esc(SEASON[career.week]?.name ?? '—')], ['Categoria', SEASON[career.week] ? CATEGORY[SEASON[career.week].category].label : '—'], ['Títulos', String(career.titles.length)]] : [['Carreiras salvas', '3 espaços']],
+      act: career ? 'CONTINUAR' : 'COMEÇAR', go: cb.career },
+    { id: 'arcade', name: 'ARCADE', sub: 'Cinco partidas e o chefe final', icon: 'arcade', title: 'Modo Arcade',
+      desc: 'Cinco adversários em sequência, do fácil ao chefe final.',
+      stats: () => [['Vitórias no Arcade', String(Save.data.arcadeWins)], ['Chefe "El Muro"', muro ? 'Liberado' : 'Bloqueado']], act: 'JOGAR', go: cb.arcade },
+    { id: 'exibicao', name: 'EXIBIÇÃO', sub: 'Regras, arena e adversário livres · 1P ou 2P', icon: 'exibicao', title: 'Partida livre',
+      desc: 'Escolha arena, regras, adversário, simples ou duplas.',
+      stats: () => [['Arena', venue.name], ['Regras', `${ex.sets === 1 ? 'Set único' : 'Melhor de 3'} · ${ex.games} ${ex.games === 1 ? 'game' : 'games'}`], ['Modo', `${ex.twoPlayers ? '1P vs 2P' : '1P vs COM'}${ex.doubles ? ' · duplas' : ''}`]], act: 'JOGAR', go: cb.exhibition },
+    { id: 'treino', name: 'TREINO', sub: 'Minigames: precisão, máquina rápida e potência', icon: 'treino', title: 'Treino',
+      desc: 'Três minigames de 60 segundos: alvos, bolas rápidas e potência.',
+      stats: () => [['Precisão', `${trainRec.precision ?? best} pts`], ['Máquina rápida', `${trainRec.speed ?? 0} pts`], ['Potência', `${trainRec.power ?? 0} pts`], ['Medalha', medal(best)]], act: 'JOGAR', go: cb.training },
+    { id: 'opcoes', name: 'OPÇÕES', sub: 'Áudio, gráficos e controles', icon: 'opcoes', title: 'Opções',
+      desc: 'Áudio, gráficos, câmera, controles e idioma.',
+      stats: () => [['Câmera', ({ tv: 'TV alta', arcade: 'Arcade', player: 'Atrás do jogador' } as Record<string, string>)[opts.camera] ?? opts.camera], ['Gráficos', ({ low: 'Baixa', medium: 'Média', high: 'Alta' } as Record<string, string>)[opts.quality] ?? opts.quality], ['Música', `${Math.round(opts.volume.music * 100)}%`], ['Assistência', opts.assist ? 'ligada' : 'desligada']], act: 'ABRIR', go: cb.options },
+    { id: 'creditos', name: 'CRÉDITOS', sub: 'Assets e licenças', icon: 'creditos', title: 'Créditos',
+      desc: 'Jogo original. Modelos, texturas, sons e músicas de bancos livres, listados com seus autores e licenças.', stats: () => [], act: 'ABRIR', go: cb.credits },
   ];
   const tips = [
     'Segure GOLPE para bater mais forte; um toque rápido dá uma bola mais segura.',
@@ -144,45 +165,68 @@ export function mainMenu(cb: { arcade: () => void; career: () => void; exhibitio
     'Saque: um toque lança a bola, outro no topo do medidor bate. O topo dá SAQUE PERFEITO.',
     'No saibro a bola quica alto e lenta; na grama, baixa e rápida.',
   ];
-  // hero art: the illustrated stars take turns on the right side
+  // the 3D stars take turns in the centre of the arena (the real athletes, not pictures)
   const stars = PLAYERS.filter((p) => !p.unlock || Save.data.unlocked.includes(p.id));
-  let si = Math.floor(Math.random() * stars.length);
-  const heroImg = (p: PlayerDef) => `assets/ui/portraits/${p.id}_bust.webp`;
-  const el = mount(h(`<div class="menu"><div class="mm-hero"><img class="a" src="${heroImg(stars[si])}" alt=""/><img class="b" alt=""/><div class="mm-plate"><b>${stars[si].name}</b><span>${stars[si].country} · ${stars[si].style}</span></div></div><div class="col"><img class="head" src="assets/ui/logo.svg"/>${entries.map(([t, sub, ic]) => `<button class="item">${svg(ic)}<span class="lbl">${t}</span><small>${sub}</small></button>`).join('')}</div>
-    <aside class="mm-side"><div class="mm-info"></div><div class="mm-tip"><b>DICA</b><span></span></div></aside>
-    <div class="hint"><b>↑↓</b> escolher <b>ENTER</b> confirmar</div></div>`));
-  const info = el.querySelector('.mm-info') as HTMLElement;
-  const tip = el.querySelector('.mm-tip span') as HTMLElement;
+  const cast: PlayerDef[] = career ? [career.me as PlayerDef, ...stars] : stars;
+  let si = career ? 0 : Math.floor(Math.random() * cast.length);
+  const plateHtml = (p: PlayerDef) => `<span class="mk-flag">${flag(p.flagColors)}</span><b>${esc(p.name)}</b><small>${esc(p.country)}${p.style ? ' · ' + esc(p.style) : ''}</small>`;
+  const profile = career ? `<div class="mk-profile"><img src="${ico('perfil')}" alt=""/><div><b>${esc(career.me.name)}</b><small>Nº ${rankOf(career.points)} DO RANKING</small></div><div class="mk-tro"><img src="assets/ui/icons/trophy.webp" alt=""/><b>${career.titles.length}</b><small>TÍTULOS</small></div></div>` : '';
+  const el = mount(h(`<div class="menu mk">
+    <header class="mk-top"><img class="mk-logo" src="assets/ui/kit/logo.webp" alt="GRAND SLAM ARCADE"/>${profile}</header>
+    <nav class="mk-nav">${entries.map((e) => `<button class="mk-btn" style="--i:${entries.indexOf(e)}" data-id="${e.id}"><img class="mk-ico" src="${ico(e.icon)}" alt=""/><span class="mk-txt"><b class="lbl">${e.name}</b><small>${e.sub}</small></span></button>`).join('')}</nav>
+    <div class="mk-plate">${plateHtml(cast[si])}</div>
+    <article class="mk-panel"><div class="mk-eyebrow">MODO DE JOGO</div><div class="mk-head"><img alt=""/><h2></h2></div><p class="mk-desc"></p><div class="mk-stats"></div><button class="mk-go"><span></span><img src="assets/ui/kit/indicador.svg" alt=""/></button></article>
+    <footer class="mk-foot"><div class="mk-tip"><b>DICA</b><span></span></div><div class="mk-keys"><span><i class="k a">A</i> Selecionar</span><span><i class="k b">B</i> Voltar</span><span class="kb"><i class="k">↑↓</i> Navegar</span></div></footer>
+    <button class="backbtn mk-back"><img src="${ico('voltar')}" alt=""/>VOLTAR</button></div>`));
+  const panel = el.querySelector('.mk-panel') as HTMLElement;
+  const tip = el.querySelector('.mk-tip span') as HTMLElement;
+  const plate = el.querySelector('.mk-plate') as HTMLElement;
   let ti = Math.floor(Math.random() * tips.length);
   const nextTip = () => { tip.textContent = tips[ti++ % tips.length]; tip.classList.remove('in'); void tip.offsetWidth; tip.classList.add('in'); };
   nextTip();
-  const hero = el.querySelector('.mm-hero') as HTMLElement;
-  let front = hero.querySelector('img.a') as HTMLImageElement, back = hero.querySelector('img.b') as HTMLImageElement;
-  const plate = hero.querySelector('.mm-plate') as HTMLElement;
-  let beat = 0;
-  const nextHero = () => {
-    si = (si + 1) % stars.length;
-    const p = stars[si];
-    back.onload = () => {
-      back.classList.add('on'); front.classList.remove('on');
-      [front, back] = [back, front];
-      plate.innerHTML = `<b>${p.name}</b><span>${p.country} · ${p.style}</span>`;
-      plate.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,1,.3,1)' });
-    };
-    back.src = heroImg(p);
+  const show3d = () => MenuHooks.preview?.(cast[si], false, 'menu');
+  show3d();
+  const nextStar = () => {
+    si = (si + 1) % cast.length;
+    show3d();
+    plate.innerHTML = plateHtml(cast[si]);
+    plate.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,1,.3,1)' });
   };
-  front.classList.add('on');
-  const timer = setInterval(() => { if (!el.isConnected) { clearInterval(timer); return; } if (beat++ % 2 === 0) nextHero(); else nextTip(); }, 4000);
-  const items = [...el.querySelectorAll('.item')] as HTMLElement[];
+  let beat = 0;
+  const timer = setInterval(() => { if (!el.isConnected) { clearInterval(timer); return; } if (beat++ % 2 === 0) nextStar(); else nextTip(); }, 5000);
+  const items = [...el.querySelectorAll('.mk-btn')] as HTMLElement[];
+  const paintPanel = (i: number) => {
+    const e = entries[i];
+    (panel.querySelector('.mk-head img') as HTMLImageElement).src = ico(e.icon);
+    panel.querySelector('h2')!.textContent = e.title;
+    panel.querySelector('.mk-desc')!.innerHTML = e.desc;
+    panel.querySelector('.mk-stats')!.innerHTML = e.stats().map(([k, v]) => `<div class="mk-stat"><span>${k}</span><b>${v}</b></div>`).join('');
+    panel.querySelector('.mk-go span')!.textContent = e.act;
+    panel.animate([{ opacity: 0.2, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,1,.3,1)' });
+  };
+  let closed = false;
+  const close = () => { closed = true; clearInterval(timer); nav.off(); leave(el); MenuHooks.preview?.(null); };
+  const activate = (i: number) => {
+    if (closed) return;
+    Save.data.lastMenu = i; Save.flush();
+    items[i].classList.add('pressed');
+    close();
+    entries[i].go();
+  };
+  const back = () => { if (closed || !cb.back) return; close(); cb.back(); };
   const nav = navigable(items, {
     start: Save.data.lastMenu ?? 0,
-    onMove: (i) => { info.innerHTML = entries[i][3](); info.animate([{ opacity: 0, transform: 'translateX(18px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,1,.3,1)' }); },
-    onConfirm: (i) => { Save.data.lastMenu = i; Save.flush(); clearInterval(timer); nav.off(); leave(el); entries[i][4](); },
+    onMove: (i) => { paintPanel(i); fxSparkleOn(el, items[i], 64); },
+    onConfirm: activate,
+    onBack: cb.back ? back : undefined,
   });
+  panel.querySelector('.mk-go')!.addEventListener('click', (ev) => { ev.stopPropagation(); Audio.play('ui_ok', { vol: 0.8 }); confirmFx(ev.currentTarget as HTMLElement); activate(nav.sel); });
+  el.querySelector('.mk-back')!.addEventListener('click', (ev) => { ev.stopPropagation(); Audio.play('ui_back', { vol: 0.8 }); back(); });
+  if (!cb.back) (el.querySelector('.mk-back') as HTMLElement).remove();
 }
 
 // ------------------------------------------------------------------ player select
-export const MenuHooks: { preview: ((p: PlayerDef | null, creator?: boolean) => void) | null } = { preview: null };
+export const MenuHooks: { preview: ((p: PlayerDef | null, creator?: boolean, layout?: 'menu') => void) | null } = { preview: null };
 
 export function playerSelect(title: string, onPick: (p: PlayerDef) => void, onBack: () => void, opts: { exclude?: string | string[]; who?: string } = {}) {
   const ex = ([] as string[]).concat(opts.exclude ?? []);
