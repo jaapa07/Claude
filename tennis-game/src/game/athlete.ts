@@ -298,6 +298,24 @@ export function makeOutfitMaterial(src: THREE.MeshStandardMaterial, o: OutfitCol
   return m;
 }
 
+/** Broadcast-style rim light on the athletes: a cool fresnel edge that lifts them off the court and crowd. */
+function addRim(m: THREE.Material) {
+  const sm = m as THREE.MeshStandardMaterial;
+  if (!sm.isMeshStandardMaterial || sm.userData.rim) return;
+  sm.userData.rim = true;
+  const prev = sm.onBeforeCompile.bind(sm);
+  const prevKey = sm.customProgramCacheKey.bind(sm);
+  sm.onBeforeCompile = (sh, r) => {
+    prev(sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      {
+        float rimF = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+        totalEmissiveRadiance += vec3(0.30, 0.34, 0.42) * pow(rimF, 3.0) * 0.9;
+      }`);
+  };
+  sm.customProgramCacheKey = () => prevKey() + '|rim';
+}
+
 // ------------------------------------------------------------------ animated athlete
 export type AnimName =
   | 'idle' | 'ready' | 'run' | 'sprint' | 'walk' | 'forehand' | 'backhand' | 'smash' | 'volley' | 'serve' | 'dive' | 'dive_up' | 'dive_l' | 'dive_up_l'
@@ -440,6 +458,8 @@ export class Athlete {
       this.shape = { chest: chest ? [b.chest, 1, b.chest * 0.97] : null, hips: b.hips ? [b.hips, 1, 1 + (b.hips - 1) * 0.6] : null, head: [f[0] / (b.w * (chest ? b.chest : 1)), f[1] / b.h, f[2] / (b.w * (chest ? b.chest * 0.97 : 1))] };
       this.applyShape();
     }
+
+    this.model.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) (Array.isArray(m.material) ? m.material : [m.material]).forEach(addRim); });
 
     if (opts.racket !== false) {
       const r = Assets.g('models/props/racket.glb').scene.clone(true);

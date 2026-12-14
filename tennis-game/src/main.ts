@@ -43,6 +43,7 @@ const governor = new FpsGovernor((sc) => R.setDynamicScale(sc), isMobile ? 0.55 
 const SHOW_AT = new THREE.Vector3(0, 0, 12.6);
 let showcase: { a: Athlete; id: string; t: number; shot?: Parameters<CameraDirector['set']>[0] } | null = null;
 function clearShowcase() {
+  R.setCloseUp(false);
   if (!showcase) return;
   R.scene.remove(showcase.a.root);
   showcase.a.dispose();
@@ -68,6 +69,7 @@ S.MenuHooks.preview = (p, creator = false, layout) => {
   a.play((['fist_pump', 'cheer', 'point', 'fist_pump'] as AnimName[])[Math.floor(Math.random() * 4)], { fade: 0.12 });
   R.scene.add(a.root);
   showcase = { a, id: p.id, t: 0 };
+  R.setCloseUp(true);
   for (const q of session.match.players) q.athlete.root.visible = false; // the demo rally steps aside
   const V = THREE.Vector3;
   // phones: the creator fills the left side, so the athlete stands further right

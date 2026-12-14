@@ -73,7 +73,7 @@ export class Renderer {
     this.quality = q;
     // phones: lower resolution caps, no ambient occlusion and the same shadow filter on every level (fewer recompiles)
     this.basePR = isMobile
-      ? Math.min(window.devicePixelRatio, q === 'high' ? 1.5 : q === 'medium' ? 1.25 : 1)
+      ? Math.min(window.devicePixelRatio, q === 'high' ? 1.75 : q === 'medium' ? 1.5 : 1.3)
       : Math.min(window.devicePixelRatio, q === 'high' ? 2 : q === 'medium' ? 1.5 : 1);
     this.direct = q === 'low';
     this.renderer.toneMapping = this.direct ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
@@ -85,8 +85,13 @@ export class Renderer {
 
   setDynamicScale(s: number) { this.dynScale = s; this.applyPR(); }
 
+  /** Menus with a 3D athlete close-up: render sharp (full device resolution up to 2x), whatever the quality level. */
+  private closeUp = false;
+  setCloseUp(on: boolean) { if (on === this.closeUp) return; this.closeUp = on; this.applyPR(); }
+
   private applyPR() {
-    this.renderer.setPixelRatio(Math.max(0.5, this.basePR * this.dynScale));
+    const pr = this.closeUp ? Math.max(Math.min(window.devicePixelRatio, 2), this.basePR) : Math.max(0.5, this.basePR * this.dynScale);
+    this.renderer.setPixelRatio(pr);
     this.resize();
   }
 
