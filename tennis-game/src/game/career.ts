@@ -2,7 +2,7 @@
 // Grand Slams (singles and doubles), plays friendlies, trains and spends attribute points.
 import { PLAYERS, VENUES, type PlayerDef, type VenueDef, type DifficultyId } from '../data/content';
 
-export type Category = 'challenger' | 'gold250' | 'gold500' | 'gold1000' | 'slam';
+export type Category = 'future' | 'challenger' | 'gold250' | 'gold500' | 'gold1000' | 'slam';
 export interface EventDef {
   id: string; name: string; category: Category; venue: VenueDef['id']; doubles: boolean;
   rounds: number; // 3 = QF/SF/F, 4 = R16..F, 5 = R32..F
@@ -11,6 +11,7 @@ export interface EventDef {
 
 export const CATEGORY: Record<Category, { label: string; points: number[]; prize: number[]; games: number; diff: DifficultyId[]; field: [number, number] }> = {
   // points/prize per round reached (index = rounds won); last = champion
+  future: { label: 'FUTURES', points: [1, 4, 9, 18, 30], prize: [100, 250, 500, 900, 1800], games: 2, diff: ['easy', 'easy', 'easy', 'easy', 'normal'], field: [450, 1500] },
   challenger: { label: 'CHALLENGER', points: [5, 12, 30, 60, 100], prize: [300, 800, 1600, 3000, 6000], games: 2, diff: ['easy', 'easy', 'normal', 'normal', 'normal'], field: [120, 320] },
   gold250: { label: 'GOLD 250', points: [10, 25, 50, 100, 250], prize: [1000, 2500, 5000, 9000, 18000], games: 3, diff: ['normal', 'normal', 'normal', 'hard', 'hard'], field: [40, 140] },
   gold500: { label: 'GOLD 500', points: [20, 45, 90, 200, 500], prize: [2000, 5000, 10000, 20000, 40000], games: 3, diff: ['normal', 'normal', 'hard', 'hard', 'hard'], field: [15, 70] },
@@ -19,22 +20,29 @@ export const CATEGORY: Record<Category, { label: string; points: number[]; prize
 };
 
 export const SEASON: EventDef[] = [
-  { id: 'c1', name: 'Challenger Porto Azul', category: 'challenger', venue: 'harbor', doubles: false, rounds: 3, minRank: 999 },
-  { id: 'c2', name: 'Challenger Vale Rubro (Duplas)', category: 'challenger', venue: 'clay', doubles: true, rounds: 3, minRank: 999 },
+  { id: 'f1', name: 'Futures Porto Azul', category: 'future', venue: 'harbor', doubles: false, rounds: 3, minRank: 9999 },
+  { id: 'f2', name: 'Futures Vale Rubro', category: 'future', venue: 'clay', doubles: false, rounds: 3, minRank: 9999 },
+  { id: 'c1', name: 'Challenger Porto Azul', category: 'challenger', venue: 'harbor', doubles: false, rounds: 3, minRank: 700 },
+  { id: 'f3', name: 'Futures Bramblewood (Duplas)', category: 'future', venue: 'lawn', doubles: true, rounds: 3, minRank: 9999 },
+  { id: 'c2', name: 'Challenger Vale Rubro (Duplas)', category: 'challenger', venue: 'clay', doubles: true, rounds: 3, minRank: 700 },
   { id: 'g1', name: 'Harbor Open', category: 'gold250', venue: 'harbor', doubles: false, rounds: 4, minRank: 180 },
-  { id: 'c3', name: 'Challenger Bramblewood', category: 'challenger', venue: 'lawn', doubles: false, rounds: 3, minRank: 999 },
+  { id: 'f4', name: 'Futures Cidade Néon', category: 'future', venue: 'neon', doubles: false, rounds: 3, minRank: 9999 },
+  { id: 'c3', name: 'Challenger Bramblewood', category: 'challenger', venue: 'lawn', doubles: false, rounds: 3, minRank: 700 },
   { id: 's1', name: 'Grand Slam do Porto', category: 'slam', venue: 'harbor', doubles: false, rounds: 5, minRank: 90 },
   { id: 'g2', name: 'Terre Rouge Cup', category: 'gold500', venue: 'clay', doubles: false, rounds: 4, minRank: 110 },
+  { id: 'f5', name: 'Futures Terre Rouge', category: 'future', venue: 'clay', doubles: false, rounds: 3, minRank: 9999 },
   { id: 'g3', name: 'Terre Rouge Duplas', category: 'gold250', venue: 'clay', doubles: true, rounds: 4, minRank: 200 },
   { id: 'm1', name: 'Masters do Vale', category: 'gold1000', venue: 'clay', doubles: false, rounds: 5, minRank: 60 },
   { id: 's2', name: 'Grand Slam Terre Rouge', category: 'slam', venue: 'clay', doubles: false, rounds: 5, minRank: 90 },
-  { id: 'c4', name: 'Challenger Cidade Néon', category: 'challenger', venue: 'neon', doubles: false, rounds: 3, minRank: 999 },
+  { id: 'c4', name: 'Challenger Cidade Néon', category: 'challenger', venue: 'neon', doubles: false, rounds: 3, minRank: 700 },
+  { id: 'f6', name: 'Futures Royal Lawn', category: 'future', venue: 'lawn', doubles: false, rounds: 3, minRank: 9999 },
   { id: 'g4', name: 'Royal Lawn Classic', category: 'gold500', venue: 'lawn', doubles: false, rounds: 4, minRank: 110 },
   { id: 's3', name: 'Grand Slam Royal Lawn', category: 'slam', venue: 'lawn', doubles: false, rounds: 5, minRank: 90 },
   { id: 'd1', name: 'Royal Lawn Duplas', category: 'gold500', venue: 'lawn', doubles: true, rounds: 4, minRank: 150 },
+  { id: 'c5', name: 'Challenger Porto Azul II', category: 'challenger', venue: 'harbor', doubles: false, rounds: 3, minRank: 700 },
   { id: 'm2', name: 'Masters Neon', category: 'gold1000', venue: 'neon', doubles: false, rounds: 5, minRank: 60 },
   { id: 's4', name: 'Grand Slam Neon', category: 'slam', venue: 'neon', doubles: false, rounds: 5, minRank: 90 },
-  { id: 'f1', name: 'Finals do Circuito de Ouro', category: 'gold1000', venue: 'neon', doubles: false, rounds: 3, minRank: 8 },
+  { id: 'fn', name: 'Finals do Circuito de Ouro', category: 'gold1000', venue: 'neon', doubles: false, rounds: 3, minRank: 8 },
 ];
 
 export const COUNTRIES: { name: string; code: string; colors: [string, string, string] }[] = [
@@ -62,42 +70,79 @@ export interface CareerData {
   results: { event: string; reached: string; season: number }[];
   partnerId: string | null;
   bestRank: number;
+  /** training minigames already done this week (they only raise attributes once a week each) */
+  trained?: string[];
 }
 
-const FIRST = ['Luca', 'Theo', 'Nico', 'Ivan', 'Bruno', 'Hugo', 'Leo', 'Marco', 'Diego', 'Felix', 'Omar', 'Pablo', 'Tom', 'Yuri', 'Sami', 'Enzo', 'Rui', 'Jonas', 'Kai', 'Aldo'];
-const LAST = ['Varga', 'Moreau', 'Silva', 'Kowal', 'Brandt', 'Rossi', 'Novak', 'Haas', 'Costa', 'Lind', 'Mares', 'Okoye', 'Duarte', 'Ferro', 'Sato', 'Bauer', 'Nunes', 'Petrov', 'Alves', 'Romero'];
+const FIRST = ['Luca', 'Theo', 'Nico', 'Ivan', 'Bruno', 'Hugo', 'Leo', 'Marco', 'Diego', 'Felix', 'Omar', 'Pablo', 'Tom', 'Yuri', 'Sami', 'Enzo', 'Rui', 'Jonas', 'Kai', 'Aldo', 'Caio', 'Dante', 'Emil', 'Gael', 'Igor', 'Jalen', 'Kofi', 'Lars', 'Malik', 'Noah'];
+const FIRST_F = ['Ana', 'Bia', 'Clara', 'Dana', 'Elena', 'Flora', 'Gaia', 'Helena', 'Iris', 'Julia', 'Kira', 'Lara', 'Maya', 'Nina', 'Olga', 'Paula', 'Rita', 'Sara', 'Tessa', 'Vera', 'Yara', 'Zoe', 'Ines', 'Mila', 'Ayumi', 'Nadia', 'Lucia', 'Ingrid', 'Amina', 'Chloe'];
+const LAST = ['Varga', 'Moreau', 'Silva', 'Kowal', 'Brandt', 'Rossi', 'Novak', 'Haas', 'Costa', 'Lind', 'Mares', 'Okoye', 'Duarte', 'Ferro', 'Sato', 'Bauer', 'Nunes', 'Petrov', 'Alves', 'Romero',
+  'Klein', 'Navarro', 'Berg', 'Mendes', 'Tanaka', 'Ferraz', 'Dubois', 'Horvat', 'Ortega', 'Vieira', 'Weiss', 'Castro', 'Mensah', 'Lopes', 'Nakamura', 'Ricci', 'Jansen', 'Pires', 'Quinn', 'Adeyemi'];
+const R_SKINS = ['#f8e1d0', '#f1cdb0', '#e6b994', '#d9a77c', '#c99470', '#b27a52', '#9a6440', '#80502f', '#643c22', '#4a2c19'];
+const R_HAIRC = ['#111111', '#111111', '#2b1a10', '#2b1a10', '#4a2e1a', '#6b4a2a', '#8a6638', '#c9a15a', '#e2cf9a', '#a33a12', '#8c8c8c'];
+const R_HAIR = {
+  m: ['hair_simpleparted', 'hair_simpleparted', 'hair_buzzed', 'hair_buzzed', 'hair_long', 'hair_buns', 'hair_buzzed#mohawk', null],
+  f: ['hair_buzzedfemale#pony', 'hair_buzzedfemale#pony', 'hair_long', 'hair_buzzedfemale#braid', 'hair_buzzedfemale#bun', 'hair_buns', 'hair_simpleparted', 'hair_buzzedfemale'],
+};
+const R_COLORS = ['#e63946', '#1d3557', '#2a9d8f', '#f4a261', '#8338ec', '#ffffff', '#111111', '#3a86ff', '#ffb703', '#0a7d32', '#ff4d8d', '#6c757d', '#9b2226', '#00b4d8'];
+const R_EYES = [undefined, undefined, undefined, '#a8742a', '#4f8a3a', '#3d7cc4', '#8a979f'];
+
+/** The circuit you play on follows your player (men's or women's tour). */
+let tour: 'm' | 'f' = 'm';
+export function setTour(body: 'm' | 'f') { tour = body; }
 
 /** World ranking: a fixed field of points by rank (rank 1 ~ 9000 pts). Your rank = 1 + players above you. */
 /** Points held by the player at a given world rank (dense at the bottom, so one small title is not a leap to the top 100). */
-export function fieldPoints(rank: number) { return Math.round(9000 * Math.pow(rank, -0.75)); }
+export function fieldPoints(rank: number) { return 50 * Math.pow(1000 / rank, 0.75); }
 export function rankOf(points: number) {
-  let lo = 1, hi = 2000;
+  let lo = 1, hi = 3000;
   while (lo < hi) { const mid = (lo + hi) >> 1; if (fieldPoints(mid) > points) lo = mid + 1; else hi = mid; }
   return lo;
 }
 
 let seed = 1;
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pick = <T,>(a: readonly T[]) => a[Math.floor(rnd() * a.length)];
 
-/** Opponent with a ranking: top-8 are the named stars; everyone else is a generated rival built on their looks. */
+/** Name of the player at a world rank (the same every time; the top 8 are the named stars). */
+export function rankedName(rank: number) {
+  if (rank <= 8) return { name: PLAYERS.filter((p) => !p.unlock)[rank - 1].name, country: PLAYERS.filter((p) => !p.unlock)[rank - 1].country };
+  seed = (rank * 7919 + 31 + (tour === 'f' ? 5 : 0)) % 2147483647 || 1;
+  rnd();
+  return { name: `${pick(tour === 'f' ? FIRST_F : FIRST)} ${pick(LAST)}`, country: pick(COUNTRIES).name };
+}
+
+/** Opponent with a ranking: top-8 are the named stars; everyone else is a generic player with their own look. */
 export function rival(rank: number, salt: number): PlayerDef {
   if (rank <= 8) return PLAYERS.filter((p) => !p.unlock)[(rank - 1) % 8];
-  seed = (rank * 7919 + salt * 104729) % 2147483647 || 1;
-  const base = PLAYERS[Math.floor(rnd() * 8)];
-  const c = COUNTRIES[Math.floor(rnd() * COUNTRIES.length)];
-  const lvl = Math.max(35, Math.min(84, 88 - Math.log2(rank) * 6.2));
-  const st = () => Math.round(lvl + (rnd() - 0.5) * 16);
-  const shirts = ['#e63946', '#1d3557', '#2a9d8f', '#f4a261', '#8338ec', '#ffffff', '#111111', '#3a86ff', '#ffb703'];
-  const first = FIRST[Math.floor(rnd() * FIRST.length)], last = LAST[Math.floor(rnd() * LAST.length)];
+  const body = tour;
+  seed = (rank * 7919 + salt * 104729 + (body === 'f' ? 17 : 0)) % 2147483647 || 1;
+  rnd();
+  const c = pick(COUNTRIES);
+  const lvl = Math.max(30, Math.min(84, 88 - Math.log2(rank) * 6.2));
+  const st = () => Math.max(20, Math.round(lvl + (rnd() - 0.5) * 16));
+  const first = pick(body === 'f' ? FIRST_F : FIRST), last = pick(LAST);
+  const skinI = Math.floor(rnd() * R_SKINS.length);
+  const shirt = pick(R_COLORS);
+  let accent = pick(R_COLORS); if (accent === shirt) accent = shirt === '#ffffff' ? '#111111' : '#ffffff';
+  const hatRoll = rnd();
+  const hatColor = rnd() < 0.5 ? '#ffffff' : shirt;
+  const styles = ['Baseliner', 'Contra-atacante', 'Sacador', 'Voleador', 'Todo-terreno', 'Batedor'];
   return {
-    ...base, id: `r${rank}_${salt}`, name: `${first} ${last}`, short: last.toUpperCase(), country: c.name, flag: c.code, flagColors: c.colors,
-    shirt: shirts[Math.floor(rnd() * shirts.length)], shirtAccent: '#ffffff', shorts: rnd() < 0.5 ? '#ffffff' : '#1c1c28',
-    stats: { power: st(), speed: st(), serve: st(), volley: st(), technique: st() }, unlock: undefined, style: `Nº ${rank} do ranking`,
+    id: `g${body}${rank}_${salt}`, name: `${first} ${last}`, short: last.toUpperCase(), country: c.name, flag: c.code, flagColors: c.colors,
+    style: `${pick(styles)} · nº ${rank}`, body, build: Math.floor(rnd() * 5), face: Math.floor(rnd() * 4),
+    hair: pick(R_HAIR[body]), beard: body === 'm' && rnd() < 0.3, skin: skinI > 5 ? 'dark' : 'light', skinTint: R_SKINS[skinI],
+    hairColor: skinI > 6 && rnd() < 0.8 ? '#111111' : pick(R_HAIRC), eyes: pick(R_EYES),
+    hat: hatRoll < 0.15 ? 'cap' : hatRoll < 0.3 ? 'visor' : undefined, hatColor, headband: hatRoll >= 0.3 && hatRoll < 0.45 ? hatColor : undefined,
+    shirt, shirtAccent: accent, shorts: rnd() < 0.5 ? '#ffffff' : rnd() < 0.5 ? '#1c1c28' : shirt, shoes: rnd() < 0.7 ? '#ffffff' : pick(R_COLORS), socks: '#ffffff',
+    racket: pick(R_COLORS), sponsor: Math.floor(rnd() * 6),
+    stats: { power: st(), speed: st(), serve: st(), volley: st(), technique: st() }, catchphrase: 'Hoje é meu dia.',
   };
 }
 
+export const START_RANK = 1000;
 export function newCareer(me: PlayerDef): CareerData {
-  return { version: 1, me, points: fieldPoints(300), money: 2000, statPoints: 0, week: 0, season: 1, titles: [], results: [], partnerId: null, bestRank: 300 };
+  return { version: 1, me, points: fieldPoints(START_RANK), money: 1000, statPoints: 0, week: 0, season: 1, titles: [], results: [], partnerId: null, bestRank: START_RANK, trained: [] };
 }
 
 export const ROUND_NAMES = (rounds: number) => ['1ª RODADA', '2ª RODADA', 'OITAVAS', 'QUARTAS', 'SEMIFINAL', 'FINAL'].slice(6 - rounds);

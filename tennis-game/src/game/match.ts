@@ -128,6 +128,8 @@ export class Match {
   training = false;
   feedT = -1;
   onTrainingLand: ((p: Vec3, inCourt: boolean) => void) | null = null;
+  /** the machine's ball bounced twice on the player's side: not returned */
+  onTrainingMiss: (() => void) | null = null;
 
   constructor(p1: PlayerDef, p2: PlayerDef, public venue: VenueDef, public cfg: MatchConfig, opts: { p2Human: boolean; difficulty: DifficultyId; p1Difficulty?: DifficultyId; demo?: boolean; partners?: [PlayerDef, PlayerDef]; partnerDifficulty?: DifficultyId }, scene: THREE.Object3D) {
     this.players = [
@@ -146,7 +148,14 @@ export class Match {
     this.server = 0;
   }
 
-  emit(e: MatchEvent) { this.events.push(e); }
+  emit(e: MatchEvent) {
+    if (e.type === 'hit' && e.side === 0) this.lastShotKmh = e.speedKmh;
+    this.events.push(e);
+  }
+  /** speed of the human's last shot (training minigames) */
+  lastShotKmh = 0;
+  /** ball machine settings for the training minigames: feed speed range, sideways spread, pause between feeds */
+  trainCfg = { speed: [19, 26] as [number, number], width: 6.4, delay: 1 };
   drain(): MatchEvent[] { const e = this.events; this.events = []; return e; }
 
   surf() { return this.venue.surface; }
@@ -226,9 +235,10 @@ export class Match {
 
   private feed() {
     const machine = { x: (this.rng() - 0.5) * 2, y: 1.0, z: -(COURT.halfLength + 0.5) };
-    const target = { x: (this.rng() - 0.5) * 6.4, y: 0, z: COURT.halfLength - 2.5 - this.rng() * 4 };
+    const tc = this.trainCfg;
+    const target = { x: (this.rng() - 0.5) * tc.width, y: 0, z: COURT.halfLength - 2.5 - this.rng() * 4 };
     const spin = 0.3 + this.rng() * 0.5;
-    const sol = solveShot({ from: machine, target, speed: 19 + this.rng() * 7, spin, minNetClear: 0.6 });
+    const sol = solveShot({ from: machine, target, speed: tc.speed[0] + this.rng() * (tc.speed[1] - tc.speed[0]), spin, minNetClear: 0.6 });
     this.ball.set(machine, sol.v, spin);
     this.lastHitter = 1;
     this.bouncesSinceHit = 0;
@@ -467,7 +477,11 @@ export class Match {
     }
     if (this.training) {
       if (this.feedT >= 0 && (this.feedT -= dt) <= 0) this.feed();
-      if (this.ball.active && (Math.abs(this.ball.pos.z) > COURT.halfLength + 8 || Math.abs(this.ball.pos.x) > 11) && this.feedT < 0) this.feedT = 0.4;
+      if (this.ball.active && (Math.abs(this.ball.pos.z) > COURT.halfLength + 8 || Math.abs(this.ball.pos.x) > 11) && this.feedT < 0) {
+        if (this.lastHitter === 1) this.onTrainingMiss?.();
+        else if (this.bouncesSinceHit === 0) this.onTrainingLand?.(this.ball.pos, false); // hit long, landed outside the area
+        this.feedT = 0.4 * this.trainCfg.delay;
+      }
       const pl = this.players[0];
       if (pl.diving) this.updateDive(pl, dt); else this.updateHuman(pl, inputs.get(pl)!, dt);
       this.updateSwing(pl, dt);
@@ -490,12 +504,13 @@ export class Match {
 
   private onBallEvent(e: NonNullable<ReturnType<Ball['step']>>) {
     if (this.training) {
+      const d = this.trainCfg.delay;
       if (e.type === 'bounce') {
         this.bouncesSinceHit++;
         this.emit({ type: 'bounce', pos: e.p, speed: e.speed, inCourt: true });
-        if (this.lastHitter === 0 && this.bouncesSinceHit === 1) { this.onTrainingLand?.(e.p, isInside(e.p, 'far', 'singles')); if (this.feedT < 0) this.feedT = 0.9; }
-        if (this.lastHitter === 1 && this.bouncesSinceHit === 2 && this.feedT < 0) this.feedT = 0.5;
-      } else { this.emit({ type: 'net', pos: e.p, cord: e.cord }); if (this.feedT < 0) this.feedT = 0.8; }
+        if (this.lastHitter === 0 && this.bouncesSinceHit === 1) { this.onTrainingLand?.(e.p, isInside(e.p, 'far', 'singles')); if (this.feedT < 0) this.feedT = 0.9 * d; }
+        if (this.lastHitter === 1 && this.bouncesSinceHit === 2 && this.feedT < 0) { this.onTrainingMiss?.(); this.feedT = 0.5 * d; }
+      } else { this.emit({ type: 'net', pos: e.p, cord: e.cord }); if (this.lastHitter === 0) this.onTrainingLand?.(e.p, false); if (this.feedT < 0) this.feedT = 0.8 * d; }
       return;
     }
     if (e.type === 'net') {

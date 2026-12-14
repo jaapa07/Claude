@@ -12,8 +12,9 @@ import { Athlete, type AnimName } from './game/athlete';
 import { PLAYERS, VENUES, atTime, type PlayerDef, type VenueDef, type DifficultyId } from './data/content';
 import { defaultConfig, type MatchConfig } from './game/rules';
 import * as S from './ui/screens';
+import type { TrainKind } from './ui/career';
 import * as C from './ui/career';
-import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, listCareers, setSlot, newCareer, rankOf, rival, saveCareer, clearCareer, venueOf, type CareerData, type EventDef } from './game/career';
+import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, listCareers, setSlot, setTour, newCareer, rankOf, rival, saveCareer, clearCareer, venueOf, type CareerData, type EventDef } from './game/career';
 import { Portraits } from './render/portraits';
 import { initLang } from './core/i18n';
 import { isTouch, isMobile, enterFullscreen, registerServiceWorker, FpsGovernor } from './core/platform';
@@ -180,7 +181,7 @@ function toMenu() {
         else pickOpp();
       }, toMenu);
     }, toMenu),
-    training: () => S.playerSelect('TREINO', (p) => startTraining(p), toMenu),
+    training: () => S.playerSelect('TREINO', (p) => C.trainingMenu([], (kind) => startTraining(p, kind), toMenu), toMenu),
     options: () => S.optionsScreen(toMenu, applyOptions),
     credits: () => S.creditsScreen(toMenu),
   });
@@ -301,7 +302,7 @@ function startCareer() {
     C.createPlayer((me) => {
       const nc = newCareer(me);
       saveCareer(nc);
-      renderPortraits([me]).then(() => C.messagePanel('BEM-VINDO AO CIRCUITO', [`${me.name} começa como nº ${rankOf(nc.points)} do mundo.`, 'Vença Challengers para entrar nos torneios GOLD e nos Grand Slams.', 'Treine e ganhe partidas para evoluir seus atributos.'], 'VAMOS', () => careerHome(nc)));
+      renderPortraits([me]).then(() => C.messagePanel('BEM-VINDO AO CIRCUITO', [`${me.name} começa lá embaixo: nº ${rankOf(nc.points)} do mundo.`, 'Jogue Futures e amistosos para chegar ao top 700 e entrar nos Challengers. Depois vêm os torneios GOLD e os Grand Slams.', 'Os minigames de treino sobem seus atributos uma vez por semana cada.'], 'VAMOS', () => careerHome(nc)));
     }, startCareer);
   }, (i) => {
     const c = slots[i]!;
@@ -312,6 +313,7 @@ function startCareer() {
 
 function careerHome(c: CareerData) {
   mode = 'menu';
+  setTour(c.me.body);
   if (!session || !session.opts.demo) attract();
   Audio.music('music_menu');
   c.bestRank = Math.min(c.bestRank, rankOf(c.points));
@@ -319,7 +321,14 @@ function careerHome(c: CareerData) {
   C.careerHub(c, {
     play: () => careerEvent(c, SEASON[c.week], 0, [], []),
     friendly: () => careerFriendly(c),
-    train: () => startTraining(c.me, (gained) => { c.statPoints += gained; saveCareer(c); careerHome(c); }),
+    train: () => C.trainingMenu(c.trained ?? [], (kind) => startTraining(c.me, kind, (gained) => {
+      // each minigame raises its own attribute, once a week
+      c.trained = [...(c.trained ?? []), kind];
+      const k = TRAIN_STAT[kind];
+      c.me.stats[k] = Math.min(99, c.me.stats[k] + gained * 2);
+      saveCareer(c); careerHome(c);
+    }, (c.trained ?? []).includes(kind)), () => careerHome(c)),
+    ranking: () => C.rankingScreen(c, () => careerHome(c)),
     evolve: () => C.evolveScreen(c, () => { saveCareer(c); careerHome(c); }),
     partner: () => C.partnerScreen(c, () => { saveCareer(c); careerHome(c); }),
     skip: () => { advanceWeek(c); careerHome(c); },
@@ -331,6 +340,7 @@ function careerHome(c: CareerData) {
 
 function advanceWeek(c: CareerData) {
   c.week++;
+  c.trained = [];
   if (c.week >= SEASON.length) { c.week = 0; c.season++; c.points = Math.round(c.points * 0.7); } // ranking points age at season end
   saveCareer(c);
 }
@@ -394,8 +404,15 @@ function careerFriendly(c: CareerData) {
   });
 }
 
-// ------------------------------------------------------------------ training: target practice
-function startTraining(me: PlayerDef, onDone?: (score: number) => void) {
+// ------------------------------------------------------------------ training minigames
+const TRAIN_STAT: Record<TrainKind, 'technique' | 'speed' | 'power'> = { precision: 'technique', speed: 'speed', power: 'power' };
+const TRAIN_INFO: Record<TrainKind, { title: string; medals: [number, number, number] }> = {
+  precision: { title: 'TREINO DE PRECISÃO', medals: [250, 600, 1200] },
+  speed: { title: 'MÁQUINA RÁPIDA', medals: [100, 220, 380] },
+  power: { title: 'POTÊNCIA', medals: [250, 550, 900] },
+};
+function startTraining(me: PlayerDef, kind: TrainKind = 'precision', onDone?: (gained: number) => void, done = false) {
+  const info = TRAIN_INFO[kind];
   const coach = PLAYERS.find((p) => p.id !== me.id)!;
   const venue = VENUES[0];
   document.getElementById('fade')!.classList.add('on');
@@ -407,6 +424,8 @@ function startTraining(me: PlayerDef, onDone?: (score: number) => void) {
     applyOptions();
     const m = session.match;
     m.training = true;
+    if (kind === 'speed') m.trainCfg = { speed: [24, 31], width: 8.6, delay: 0.55 };
+    if (kind === 'power') m.trainCfg = { speed: [17, 22], width: 4.5, delay: 1 };
     session.hud?.el.querySelectorAll('.top, .score-box').forEach((e) => ((e as HTMLElement).style.visibility = 'hidden'));
     m.setupPoint();
     Audio.music('music_match');
@@ -428,16 +447,32 @@ function startTraining(me: PlayerDef, onDone?: (score: number) => void) {
       mk((Math.random() - 0.5) * 4, -(4.5 + Math.random() * 2), 1.2, 50, '#3ff7ff');
       mk((Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2), -(10 + Math.random() * 1.2), 1.4, 30, '#ff4d5a');
     };
-    layout();
-    let score = 0, time = 60, combo = 0;
+    if (kind === 'precision') layout();
+    let score = 0, time = 60, combo = 0, best = 0;
     const box = document.createElement('div');
     box.className = 'banner';
     box.style.top = '70px';
-    box.innerHTML = '<div style="font-size:30px"></div>';
+    box.innerHTML = '<div style="font-size:clamp(16px, 2.6vw, 30px)"></div>';
     S.ui().appendChild(box);
-    const paint = () => ((box.firstElementChild as HTMLElement).textContent = `TREINO DE PRECISÃO · ${score} PTS · ${Math.ceil(time)}s${combo > 1 ? ` · COMBO x${combo}` : ''}`);
+    const paint = () => ((box.firstElementChild as HTMLElement).textContent = `${info.title} · ${score} PTS · ${Math.ceil(time)}s${combo > 1 ? ` · x${combo}` : ''}`);
     paint();
-    m.onTrainingLand = (p, inCourt) => {
+    if (kind === 'speed') {
+      // return as many fast, wide balls as possible: every one back in court scores, streaks score more
+      m.onTrainingLand = (_p, inCourt) => {
+        if (inCourt) { combo++; best = Math.max(best, combo); const pts = 10 + Math.min(combo, 10) * 2; score += pts; session!.hud?.call(`+${pts}`, combo > 2 ? `SEQUÊNCIA x${combo}` : 'BOA!', 'gold', 0.7); Audio.play('jingle_point', { vol: 0.4 }); }
+        else { combo = 0; session!.hud?.call('FORA', '', 'red', 0.7); }
+        paint();
+      };
+      m.onTrainingMiss = () => { combo = 0; session!.hud?.call('PERDEU', '', 'red', 0.7); paint(); };
+    } else if (kind === 'power') {
+      // hit hard and keep it in: the speed above 60 km/h scores
+      m.onTrainingLand = (_p, inCourt) => {
+        const kmh = Math.round(m.lastShotKmh);
+        if (inCourt) { const pts = Math.max(5, kmh - 60); score += pts; best = Math.max(best, kmh); session!.hud?.call(`${kmh} KM/H`, `+${pts}`, kmh >= 130 ? 'gold' : 'green', 0.9); Audio.play(kmh >= 130 ? 'crowd_ooh' : 'jingle_point', { vol: 0.45 }); }
+        else session!.hud?.call('FORA', `${kmh} km/h não conta`, 'red', 0.8);
+        paint();
+      };
+    } else m.onTrainingLand = (p, inCourt) => {
       let hit = false;
       for (const t of targets) {
         if (Math.hypot(p.x - t.x, p.z - t.z) < t.r) {
@@ -469,15 +504,23 @@ function startTraining(me: PlayerDef, onDone?: (score: number) => void) {
       if (time <= 0) {
         cleanup();
         modeCleanup = null;
-        const best = Math.max(score, Save.data.records.trainingBest);
-        const isRecord = score > Save.data.records.trainingBest;
-        Save.data.records.trainingBest = best;
+        const recs = Save.data.records as { trainingBest: number; train?: Record<string, number> };
+        recs.train ??= {};
+        const prev = kind === 'precision' ? recs.trainingBest : recs.train[kind] ?? 0;
+        const record = Math.max(score, prev);
+        const isRecord = score > prev;
+        if (kind === 'precision') recs.trainingBest = record; else recs.train[kind] = record;
         Save.flush();
-        const medal = score >= 1200 ? 'OURO' : score >= 600 ? 'PRATA' : score >= 250 ? 'BRONZE' : '—';
-        const gained = onDone ? Math.max(1, Math.floor(score / 250)) : 0;
-        S.resultsScreen({ a: me, b: coach, winner: 0, sets: [], time: '1:00', stats: [{ label: 'Pontos', a: score, b: '' }, { label: 'Recorde', a: best, b: isRecord ? 'NOVO!' : '' }, { label: 'Medalha', a: medal, b: '' }, ...(onDone ? [{ label: 'Evolução', a: `+${gained}`, b: '' }] : [])], title: isRecord ? 'NOVO RECORDE!' : 'FIM DO TREINO', lose: false, badge: score >= 250 ? `assets/ui/icons/medal_${score >= 1200 ? 'gold' : score >= 600 ? 'silver' : 'bronze'}.webp` : undefined },
+        const [b1, b2, b3] = info.medals;
+        const tier = score >= b3 ? 3 : score >= b2 ? 2 : score >= b1 ? 1 : 0;
+        const medal = ['—', 'BRONZE', 'PRATA', 'OURO'][tier];
+        const gained = onDone && !done ? tier : 0;
+        const statName = { technique: 'TÉCNICA', speed: 'VELOCIDADE', power: 'FORÇA' }[TRAIN_STAT[kind]];
+        const extra = kind === 'speed' ? [{ label: 'Maior sequência', a: best, b: '' }] : kind === 'power' ? [{ label: 'Bola mais forte', a: `${best} km/h`, b: '' }] : [];
+        S.resultsScreen({ a: me, b: coach, winner: 0, sets: [], time: '1:00', stats: [{ label: 'Pontos', a: score, b: '' }, ...extra, { label: 'Recorde', a: record, b: isRecord ? 'NOVO!' : '' }, { label: 'Medalha', a: medal, b: '' },
+          ...(onDone ? [{ label: statName, a: done ? 'já treinou esta semana' : gained ? `+${gained * 2}` : 'precisa de medalha', b: '' }] : [])], title: isRecord ? 'NOVO RECORDE!' : 'FIM DO TREINO', lose: false, badge: tier ? `assets/ui/icons/medal_${['', 'bronze', 'silver', 'gold'][tier]}.webp` : undefined },
           onDone ? [['VOLTAR AO CIRCUITO', () => { endSession(); onDone(gained); }]] : [
-          ['DE NOVO', () => startTraining(me)],
+          ['DE NOVO', () => startTraining(me, kind)],
           ['MENU PRINCIPAL', () => { endSession(); toMenu(); }],
         ]);
       }
@@ -544,7 +587,7 @@ async function boot() {
     if (session.flow === 'intro' || session.flow === 'replay' || session.flow === 'matchEnd') session.requestSkip();
   }, { capture: true });
   // expose for automated tests
-  (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, Athlete, PLAYERS, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
+  (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, Athlete, PLAYERS, rival, setTour, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
     touch: (t: Parameters<typeof Input.setTouch>[0]) => Input.setTouch(t),
     demoDoubles: (i: number) => { endSession(); session = new Session(R, { p1: PLAYERS[0], p2: PLAYERS[1], partners: [PLAYERS[5], PLAYERS[6]], venue: VENUES[i], cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; },
     demoVenue: (i: number, time: 'day' | 'sunset' | 'night' = 'day') => { endSession(); session = new Session(R, { p1: PLAYERS[i * 2 % 8], p2: PLAYERS[(i * 2 + 1) % 8], venue: atTime(VENUES[i], time), cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; } };

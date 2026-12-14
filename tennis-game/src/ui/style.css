@@ -397,7 +397,7 @@ html.is-touch .callout { top: 40%; }
 .ev small { grid-column: 2; color: var(--muted); font-size: 14px; }
 .bracket .ev small { grid-column: 1; }
 .ev.now { background: rgba(245,197,66,.14); border-left-color: var(--gold); }
-.ev.challenger { border-left-color: #6b7a99; } .ev.gold250 { border-left-color: #2a9d8f; } .ev.gold500 { border-left-color: #3a86ff; } .ev.gold1000 { border-left-color: #8338ec; } .ev.slam { border-left-color: var(--gold); }
+.ev.future { border-left-color: #8d6e63; } .ev.challenger { border-left-color: #6b7a99; } .ev.gold250 { border-left-color: #2a9d8f; } .ev.gold500 { border-left-color: #3a86ff; } .ev.gold1000 { border-left-color: #8338ec; } .ev.slam { border-left-color: var(--gold); }
 .ev.won { border-left-color: #39e36b; } .ev.won small { color: #39e36b; } .ev.lost { border-left-color: #ff4d5a; opacity: .7; }
 .cact { max-width: 760px; } .cact .item { font-size: clamp(20px, min(3vw, 4.6vh), 30px); }
 .cmsg { font-size: 20px; text-align: center; margin: 6px 0; }
@@ -589,4 +589,22 @@ body:has(.overlay) .touch, body:has(.screen) .touch { display: none !important; 
   .slot img { width: 84px; }
   .slot-name { font-size: 18px; } .slot-rank b { font-size: 24px; } .slot-line, .slot-ctry { font-size: 12px; }
   .slot-plus { font-size: 56px; }
+}
+
+/* training minigame menu + world ranking */
+.item .tstat { font-family: 'Barlow Condensed', sans-serif; font-size: .6em; letter-spacing: 1px; color: var(--gold); border: 1px solid currentColor; padding: 0 6px; margin-left: 8px; vertical-align: middle; }
+.item .tdone { font-family: 'Barlow Condensed', sans-serif; font-size: .55em; color: #7ee787; margin-left: 6px; vertical-align: middle; }
+.rklist { display: grid; gap: 3px; max-width: 620px; width: 100%; margin: 8px 0 10px; }
+.rk { display: grid; grid-template-columns: 70px 1fr 110px 90px; align-items: center; gap: 10px; padding: 4px 14px; background: rgba(8,12,26,.72); border-left: 4px solid rgba(255,255,255,.15); font-family: 'Barlow Condensed', sans-serif; font-size: 20px; color: #dfe6f5; }
+.rk b { font-family: 'Anton'; font-size: 22px; color: #fff; }
+.rk small { font-size: 15px; opacity: .7; letter-spacing: 1px; }
+.rk i { font-style: normal; text-align: right; opacity: .8; }
+.rk.star { border-left-color: var(--gold); }
+.rk.me { background: linear-gradient(90deg, rgba(230,57,70,.85), rgba(230,57,70,.35)); border-left-color: var(--gold); color: #fff; }
+.rk.gap { display: block; text-align: center; background: none; border: 0; padding: 0; opacity: .6; }
+@media (max-height: 520px) {
+  .rklist { gap: 1px; margin: 2px 0 4px; }
+  .rk { font-size: 15px; padding: 1px 10px; grid-template-columns: 50px 1fr 90px 70px; }
+  .rk b { font-size: 16px; }
+  .rk small { font-size: 12px; }
 }

@@ -3,7 +3,7 @@ import { t } from '../core/i18n';
 import { Audio } from '../core/audio';
 import { PLAYERS, type PlayerDef } from '../data/content';
 import { Portraits } from '../render/portraits';
-import { activeSlot, CATEGORY, COUNTRIES, ROUND_NAMES, SEASON, rankOf, type CareerData, type EventDef } from '../game/career';
+import { activeSlot, CATEGORY, COUNTRIES, ROUND_NAMES, SEASON, rankOf, rankedName, fieldPoints, type CareerData, type EventDef } from '../game/career';
 import { navigable, ui, leave, MenuHooks } from './screens';
 
 const h = (html: string) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild as HTMLElement; };
@@ -133,7 +133,7 @@ export function choicePanel(title: string, options: [string, () => void][]) {
 }
 
 // ------------------------------------------------------------------ career hub
-export interface HubActions { play: () => void; friendly: () => void; train: () => void; evolve: () => void; partner: () => void; skip: () => void; restart: () => void; quit: () => void }
+export interface HubActions { play: () => void; friendly: () => void; train: () => void; ranking: () => void; evolve: () => void; partner: () => void; skip: () => void; restart: () => void; quit: () => void }
 export function careerHub(c: CareerData, a: HubActions) {
   const rank = rankOf(c.points);
   const ev = SEASON[c.week];
@@ -156,7 +156,8 @@ export function careerHub(c: CareerData, a: HubActions) {
     <div class="opts cact">
       <button class="item">${locked ? 'TORNEIO BLOQUEADO' : 'JOGAR'} — ${esc(ev.name)}<small>${cat.label} · ${ev.doubles ? 'duplas' : 'simples'} · campeão leva ${cat.points[cat.points.length - 1]} pts e ${money(cat.prize[cat.prize.length - 1])}${locked ? ` · precisa estar no top ${ev.minRank}` : ''}</small></button>
       <button class="item">AMISTOSO<small>Jogo único contra um rival do seu nível: dinheiro e experiência</small></button>
-      <button class="item">TREINO<small>Minigame de precisão: ganha pontos de evolução</small></button>
+      <button class="item">TREINO<small>Minigames: precisão, máquina rápida e potência sobem seus atributos</small></button>
+      <button class="item">RANKING MUNDIAL<small>Veja quem está à sua frente</small></button>
       <button class="item">EVOLUÇÃO<small>Distribua pontos nos atributos</small></button>
       <button class="item">PARCEIRO DE DUPLAS<small>${partner ? partner.name : 'Nenhum escolhido (sorteado no torneio)'}</small></button>
       <button class="item">PULAR SEMANA</button>
@@ -167,10 +168,44 @@ export function careerHub(c: CareerData, a: HubActions) {
   const go = (f: () => void) => { nav.off(); leave(el); f(); };
   const nav = navigable(items, {
     isEnabled: (i) => !(i === 0 && locked),
-    onConfirm: (i) => go([a.play, a.friendly, a.train, a.evolve, a.partner, a.skip, a.restart, a.quit][i]),
+    onConfirm: (i) => go([a.play, a.friendly, a.train, a.ranking, a.evolve, a.partner, a.skip, a.restart, a.quit][i]),
     onBack: () => go(a.quit),
   });
   el.querySelector('.backbtn')!.addEventListener('click', () => go(a.quit));
+}
+
+// ------------------------------------------------------------------ training minigames
+export type TrainKind = 'precision' | 'speed' | 'power';
+export function trainingMenu(done: string[], onPick: (k: TrainKind) => void, onBack: () => void) {
+  const games: [TrainKind, string, string, string][] = [
+    ['precision', 'PRECISÃO', 'TÉCNICA', 'Acerte os alvos do outro lado. Acertos seguidos multiplicam os pontos.'],
+    ['speed', 'MÁQUINA RÁPIDA', 'VELOCIDADE', 'Bolas rápidas e abertas: devolva o máximo que conseguir. Sequências valem mais.'],
+    ['power', 'POTÊNCIA', 'FORÇA', 'Bata forte (segure para carregar) e mantenha a bola dentro. Conta a velocidade.'],
+  ];
+  const el = mount(h(`<div class="screen"><h1><span>TREINO</span></h1><div class="sub">60 segundos · medalha de bronze, prata ou ouro sobe o atributo (+2, +4, +6)</div>
+    <div class="opts" style="max-width:720px">${games.map(([k, n, st, d]) => `<button class="item">${n} <span class="tstat">${st}</span>${done.includes(k) ? ' <span class="tdone">✓ FEITO NESTA SEMANA</span>' : ''}<small>${d}</small></button>`).join('')}</div>
+    <button class="backbtn">◀ VOLTAR</button></div>`));
+  const nav = navigable([...el.querySelectorAll<HTMLElement>('.item')], {
+    onConfirm: (i) => { nav.off(); leave(el); onPick(games[i][0]); },
+    onBack: () => { nav.off(); leave(el); onBack(); },
+  });
+  el.querySelector('.backbtn')!.addEventListener('click', () => { nav.off(); leave(el); onBack(); });
+}
+
+// ------------------------------------------------------------------ world ranking
+export function rankingScreen(c: CareerData, onBack: () => void) {
+  const me = rankOf(c.points);
+  const row = (r: number, mine = false) => {
+    const n = mine ? { name: c.me.name, country: c.me.country } : rankedName(r);
+    return `<div class="rk ${mine ? 'me' : ''} ${r <= 8 && !mine ? 'star' : ''}"><b>${r}</b><span>${esc(n.name)}</span><small>${n.country}</small><i>${(mine ? c.points : Math.round(fieldPoints(r))).toLocaleString('pt-BR')}</i></div>`;
+  };
+  const top = [1, 2, 3, 4, 5].filter((r) => r < me);
+  const around = [me - 2, me - 1].filter((r) => r > 5);
+  const after = [me + 1, me + 2];
+  const el = mount(h(`<div class="screen"><h1><span>RANKING MUNDIAL</span></h1><div class="sub">Você é o nº ${me} · faltam ${me > 1 ? Math.max(1, Math.ceil(fieldPoints(me - 1) - c.points)).toLocaleString('pt-BR') : 0} pts para subir uma posição</div>
+    <div class="rklist">${top.map((r) => row(r)).join('')}${me > 8 ? '<div class="rk gap">···</div>' : ''}${around.map((r) => row(r)).join('')}${row(me, true)}${after.map((r) => row(r)).join('')}</div>
+    <div class="opts" style="max-width:420px"><button class="item">VOLTAR</button></div></div>`));
+  const nav = navigable([el.querySelector('.item') as HTMLElement], { onConfirm: () => { nav.off(); leave(el); onBack(); }, onBack: () => { nav.off(); leave(el); onBack(); } });
 }
 
 // ------------------------------------------------------------------ tournament bracket
