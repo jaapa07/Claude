@@ -14,6 +14,7 @@
 - Materiais PBR por ambientCG — CC0: Grass005, Ground037, Clay005, Asphalt031, Carpet016, Concrete034, Metal032, Wood049, Fabric026, Plastic010. [ambientcg.com](https://ambientcg.com)
 
 ## Áudio
+- **Tennis SFX Pack** (efeitos sintetizados, enviados pelo autor do projeto): passos, derrapagens, deslize no saibro, estalo de saque e smash, fita da rede.
 - **Announcer Voice Pack (Sports, Female)** — voz de Aimee Smith, CC-BY 4.0 (chamadas do juiz). [opengameart.org/content/announcer-voice-pack-sports-female](https://opengameart.org/content/announcer-voice-pack-sports-female)
 - **Free Crowd Cheering Sounds** — Gregor Quendel, CC-BY 4.0. [opengameart.org/content/free-crowd-cheering-sounds](https://opengameart.org/content/free-crowd-cheering-sounds)
 - **Applause** — leezh, CC-BY 3.0. [opengameart.org/content/applause](https://opengameart.org/content/applause)

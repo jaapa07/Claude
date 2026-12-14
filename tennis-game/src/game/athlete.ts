@@ -490,6 +490,8 @@ export class Athlete {
   static bh: BackhandData | null = null;
   private shape: { chest: number[] | null; hips: number[] | null; head: number[] } | null = null;
   private tail: THREE.Object3D | null = null;
+  /** footfall callback (sound), with the running speed in m/s */
+  onStep: ((speed: number) => void) | null = null;
   private tailT = 0;
   /** Bone scales for the build/face; animation clips reset them, so this runs after every mixer update. */
   applyShape() {
@@ -694,7 +696,10 @@ export class Athlete {
     if (mw > 0.001) {
       cyc /= mw; nat /= mw;
       const rate = THREE.MathUtils.clamp(this.base === 'loco' ? Math.max(this.locoSpeed, 0.4) / nat : 1, 0.55, 1.7);
+      const prevPhase = this.gaitPhase;
       this.gaitPhase = (this.gaitPhase + (dt * rate) / cyc) % 1;
+      // a foot lands at the start and the middle of each gait cycle
+      if (this.onStep && mw > 0.4 && this.base === 'loco' && this.locoSpeed > 0.8 && (this.gaitPhase < prevPhase || (prevPhase < 0.5 && this.gaitPhase >= 0.5))) this.onStep(this.locoSpeed);
       for (const n of LOCO_CYCLE) { const a = this.actions.get(n)!; a.time = this.gaitPhase * a.getClip().duration; }
     }
     this.applyWeights();

@@ -587,7 +587,7 @@ async function boot() {
     if (session.flow === 'intro' || session.flow === 'replay' || session.flow === 'matchEnd') session.requestSkip();
   }, { capture: true });
   // expose for automated tests
-  (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, Athlete, PLAYERS, rival, setTour, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
+  (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, Athlete, PLAYERS, rival, setTour, Audio, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
     touch: (t: Parameters<typeof Input.setTouch>[0]) => Input.setTouch(t),
     demoDoubles: (i: number) => { endSession(); session = new Session(R, { p1: PLAYERS[0], p2: PLAYERS[1], partners: [PLAYERS[5], PLAYERS[6]], venue: VENUES[i], cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; },
     demoVenue: (i: number, time: 'day' | 'sunset' | 'night' = 'day') => { endSession(); session = new Session(R, { p1: PLAYERS[i * 2 % 8], p2: PLAYERS[(i * 2 + 1) % 8], venue: atTime(VENUES[i], time), cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; } };

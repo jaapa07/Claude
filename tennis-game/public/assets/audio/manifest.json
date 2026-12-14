@@ -65,5 +65,20 @@
  "bounce_hard2": "assets/audio/bounce_hard2.mp3",
  "bounce_clay2": "assets/audio/bounce_clay2.mp3",
  "bounce_grass2": "assets/audio/bounce_grass2.mp3",
- "bounce_carpet2": "assets/audio/bounce_carpet2.mp3"
+ "bounce_carpet2": "assets/audio/bounce_carpet2.mp3",
+ "step0": "assets/audio/step0.mp3",
+ "step1": "assets/audio/step1.mp3",
+ "step2": "assets/audio/step2.mp3",
+ "skid0": "assets/audio/skid0.mp3",
+ "skid1": "assets/audio/skid1.mp3",
+ "skid2": "assets/audio/skid2.mp3",
+ "serve_crack0": "assets/audio/serve_crack0.mp3",
+ "serve_crack1": "assets/audio/serve_crack1.mp3",
+ "serve_crack2": "assets/audio/serve_crack2.mp3",
+ "slide_clay0": "assets/audio/slide_clay0.mp3",
+ "slide_clay1": "assets/audio/slide_clay1.mp3",
+ "smash_crack0": "assets/audio/smash_crack0.mp3",
+ "smash_crack1": "assets/audio/smash_crack1.mp3",
+ "net_tape": "assets/audio/net_tape.mp3",
+ "net_post": "assets/audio/net_post.mp3"
 }

@@ -110,6 +110,7 @@ export class Session {
         }
       }
       this.updateFlow(dt);
+      this.updateFootwork(dt);
     }
     // ball effects & camera
     const bp = new THREE.Vector3(m.ball.mesh.position.x, m.ball.mesh.position.y, m.ball.mesh.position.z);
@@ -281,6 +282,39 @@ export class Session {
     if (Math.random() < 0.3) Audio.play('camera', { vol: 0.25 });
   }
 
+  // ------------------------------------------------------------------ footwork sounds: steps and skids
+  private feet: { peak: number; cd: number }[] | null = null;
+  private updateFootwork(dt: number) {
+    const m = this.match;
+    if (this.opts.demo) return;
+    const clay = this.opts.venue.surface.tex === 'clay';
+    if (!this.feet) {
+      this.feet = m.players.map(() => ({ peak: 0, cd: 0 }));
+      for (const p of m.players) {
+        p.athlete.onStep = (speed) => {
+          if (this.flow !== 'play') return;
+          const at = p.athlete.root.position;
+          Audio.play(`step${Math.floor(Math.random() * 3)}`, { vol: this.distGain(at) * Math.min(1, 0.25 + speed / 8) * (p.human ? 0.4 : 0.28), rate: 0.94 + Math.random() * 0.12, pan: THREE.MathUtils.clamp(at.x / 8, -1, 1) * m.camEnd() });
+        };
+      }
+    }
+    if (this.flow !== 'play' || (m.phase !== 'rally' && m.phase !== 'pointOver')) return;
+    m.players.forEach((p, i) => {
+      const f = this.feet![i];
+      const speed = Math.hypot(p.vel.x, p.vel.z);
+      f.cd -= dt;
+      f.peak = Math.max(f.peak * Math.pow(0.9, dt * 60), speed);
+      // a hard stop or change of direction after a sprint: the shoes squeak (hard courts) or slide (clay)
+      if (f.peak > 4.6 && speed < f.peak * 0.35 && f.cd <= 0 && !p.diving) {
+        const at = p.athlete.root.position;
+        const vol = this.distGain(at) * Math.min(1, f.peak / 7) * (p.human ? 0.5 : 0.35);
+        Audio.play(clay ? `slide_clay${Math.floor(Math.random() * 2)}` : `skid${Math.floor(Math.random() * 3)}`, { vol, rate: 0.94 + Math.random() * 0.12, pan: THREE.MathUtils.clamp(at.x / 8, -1, 1) * m.camEnd() });
+        if (clay) this.fx.dust(new THREE.Vector3(at.x, 0.03, at.z), 'clay', 0.7);
+        f.peak = speed; f.cd = 0.9;
+      }
+    });
+  }
+
   // ------------------------------------------------------------------ match events -> audio/fx/hud
   private lastPointWinner: Side | null = null;
   private handleEvents(events: MatchEvent[]) {
@@ -297,6 +331,9 @@ export class Session {
           const n = fam === 'hit_power' || fam === 'hit_flat' ? 4 : 3;
           Audio.play(fam + Math.floor(Math.random() * n), { vol: near * (0.6 + 0.45 * Math.min(1, e.power)), rate: 0.96 + Math.random() * 0.08, pan });
           if (e.perfect) Audio.play('hit_pop', { vol: near * 0.25, rate: 1.1, pan }); // sweet-spot ring
+          // serve and smash: an extra crack layered on the recorded hit
+          if (kind === 'serve') Audio.play(`serve_crack${Math.floor(Math.random() * 3)}`, { vol: near * (0.2 + 0.25 * e.power), rate: 0.96 + Math.random() * 0.08, pan });
+          if (kind === 'smash') Audio.play(`smash_crack${Math.floor(Math.random() * 2)}`, { vol: near * 0.45, rate: 0.96 + Math.random() * 0.08, pan });
           Audio.play(['swish1', 'swish2', 'swish3'][Math.floor(Math.random() * 3)], { vol: near * 0.22, pan });
           this.fx.impact(p, e.perfect);
           this.fx.trailColor.set(kind === 'slice' || kind === 'drop' ? '#59b8ff' : kind === 'lob' ? '#ffffff' : kind === 'smash' ? '#ff4d5a' : '#ffb347');
@@ -327,6 +364,7 @@ export class Session {
           const at = new THREE.Vector3(e.pos.x, 0.03, e.pos.z);
           Audio.play('bounce_clay0', { vol: 0.55 * this.distGain(at), rate: 0.5 });
           Audio.play('bounce_grass1', { vol: 0.4 * this.distGain(at), rate: 0.7 });
+          Audio.play(this.opts.venue.surface.tex === 'clay' ? 'slide_clay0' : 'skid1', { vol: 0.45 * this.distGain(at), rate: 0.9 });
           this.fx.dust(at, this.opts.venue.surface.tex, 1.6);
           this.later(() => this.fx.dust(at, this.opts.venue.surface.tex, 1.0), 90);
           this.cam.addShake(0.06);
@@ -343,7 +381,9 @@ export class Session {
           break;
         }
         case 'net':
-          Audio.play('net', { vol: 0.8 });
+          // the tape: a sharp tick on a net cord, the full net otherwise
+          if (e.cord) Audio.play('net_tape', { vol: 0.7, rate: 0.96 + Math.random() * 0.08 });
+          Audio.play('net', { vol: e.cord ? 0.35 : 0.8 });
           if (e.cord) this.venue.crowd.excitement += 0.3;
           break;
         case 'call': {
