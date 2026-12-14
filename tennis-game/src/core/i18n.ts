@@ -63,7 +63,7 @@ const EXACT: Record<string, string> = {
   // players & countries
   'Baseliner agressivo': 'Aggressive baseliner', 'Vamos com tudo!': 'All in!', 'Contra-atacante': 'Counter-puncher', 'Cada bola volta.': 'Every ball comes back.',
   'Sacador-voleador': 'Serve-and-volleyer', 'Saque e rede. Simples.': 'Serve and net. Simple.', 'Dois saques. Dois pontos.': 'Two serves. Two points.',
-  'Saibro / top spin': 'Clay / top spin', 'Potente e agressivo': 'Powerful and aggressive', 'O saibro é minha casa.': 'Clay is my home.', 'Sem pontos fracos.': 'No weak spots.', 'Voleador': 'Volleyer',
+  'Saibro / top spin': 'Clay / top spin', 'Potente e agressivo': 'Powerful and aggressive', 'Ofensiva equilibrada': 'Balanced attacker', 'O saibro é minha casa.': 'Clay is my home.', 'Sem pontos fracos.': 'No weak spots.', 'Voleador': 'Volleyer',
   'Te espero na rede.': 'See you at the net.', 'Defensiva': 'Defensive', 'Paciência vence.': 'Patience wins.', 'Chefe final': 'Final boss',
   'Ninguém passa.': 'Nobody gets past.', 'Vença o modo Arcade': 'Beat Arcade mode', 'Revelação do circuito': 'Rising star of the circuit',
   'Um dia eu chego no topo.': 'One day I will reach the top.', 'Novo Talento': 'New Talent',
