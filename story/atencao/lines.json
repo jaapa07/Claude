@@ -1,0 +1,33 @@
+{
+ "engine": "omnivoice",
+ "voice": "pm_alex",
+ "lang": "pt-br",
+ "ov_speed": 1.08,
+ "lines": [
+  {
+   "at": 0.2,
+   "text": "Antes de recomendar seu post, a IA do X tenta prever o que cada pessoa fará com ele.",
+   "say": "Antes de recomendar seu post, a i á do xis tenta prever o que cada pessoa fará com ele."
+  },
+  {
+   "at": 6.2,
+   "text": "Vai ler? Curtir? Responder? Compartilhar? Ignorar?",
+   "say": "Vai ler?... Curtir?... Responder?... Compartilhar?... Ignorar?",
+   "ov_speed": 0.92
+  },
+  {
+   "at": 11.0,
+   "text": "Você não está competindo apenas com outros criadores."
+  },
+  {
+   "at": 14.9,
+   "text": "Está competindo pela atenção das pessoas."
+  }
+ ],
+ "scenes": {
+  "predict": 6.0,
+  "acoes": 4.9,
+  "criadores": 3.8,
+  "atencao": 4.3
+ }
+}

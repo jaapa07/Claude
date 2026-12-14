@@ -1,0 +1,50 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,60,60,1555,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.22,0:00:00.54,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ANTES{\c&HFFFFFF&} DE RECOMENDAR
+Dialogue: 0,0:00:00.54,0:00:00.71,Cap,,0,0,0,,ANTES {\c&H4DD8FF&}DE{\c&HFFFFFF&} RECOMENDAR
+Dialogue: 0,0:00:00.71,0:00:01.27,Cap,,0,0,0,,ANTES DE {\c&H4DD8FF&}RECOMENDAR{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.27,0:00:01.49,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SEU{\c&HFFFFFF&} POST,
+Dialogue: 0,0:00:01.49,0:00:01.90,Cap,,0,0,0,,SEU {\c&H4DD8FF&}POST,{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.90,0:00:02.02,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}A{\c&HFFFFFF&} IA DO
+Dialogue: 0,0:00:02.02,0:00:02.19,Cap,,0,0,0,,A {\c&H4DD8FF&}IA{\c&HFFFFFF&} DO
+Dialogue: 0,0:00:02.19,0:00:02.36,Cap,,0,0,0,,A IA {\c&H4DD8FF&}DO{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.36,0:00:02.48,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}X{\c&HFFFFFF&} TENTA PREVER
+Dialogue: 0,0:00:02.48,0:00:02.80,Cap,,0,0,0,,X {\c&H4DD8FF&}TENTA{\c&HFFFFFF&} PREVER
+Dialogue: 0,0:00:02.80,0:00:03.16,Cap,,0,0,0,,X TENTA {\c&H4DD8FF&}PREVER{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.16,0:00:03.29,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}O{\c&HFFFFFF&} QUE CADA
+Dialogue: 0,0:00:03.29,0:00:03.51,Cap,,0,0,0,,O {\c&H4DD8FF&}QUE{\c&HFFFFFF&} CADA
+Dialogue: 0,0:00:03.51,0:00:03.77,Cap,,0,0,0,,O QUE {\c&H4DD8FF&}CADA{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.77,0:00:04.14,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PESSOA{\c&HFFFFFF&} FARÁ COM
+Dialogue: 0,0:00:04.14,0:00:04.41,Cap,,0,0,0,,PESSOA {\c&H4DD8FF&}FARÁ{\c&HFFFFFF&} COM
+Dialogue: 0,0:00:04.41,0:00:04.63,Cap,,0,0,0,,PESSOA FARÁ {\c&H4DD8FF&}COM{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.63,0:00:05.29,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ELE.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.22,0:00:06.49,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VAI{\c&HFFFFFF&} LER?
+Dialogue: 0,0:00:06.49,0:00:06.94,Cap,,0,0,0,,VAI {\c&H4DD8FF&}LER?{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.94,0:00:07.57,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CURTIR?{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.57,0:00:08.38,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}RESPONDER?{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.38,0:00:09.37,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COMPARTILHAR?{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.37,0:00:10.36,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}IGNORAR?{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.02,0:00:11.30,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VOCÊ{\c&HFFFFFF&} NÃO ESTÁ
+Dialogue: 0,0:00:11.30,0:00:11.53,Cap,,0,0,0,,VOCÊ {\c&H4DD8FF&}NÃO{\c&HFFFFFF&} ESTÁ
+Dialogue: 0,0:00:11.53,0:00:11.81,Cap,,0,0,0,,VOCÊ NÃO {\c&H4DD8FF&}ESTÁ{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.81,0:00:12.40,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COMPETINDO{\c&HFFFFFF&} APENAS COM
+Dialogue: 0,0:00:12.40,0:00:12.78,Cap,,0,0,0,,COMPETINDO {\c&H4DD8FF&}APENAS{\c&HFFFFFF&} COM
+Dialogue: 0,0:00:12.78,0:00:13.01,Cap,,0,0,0,,COMPETINDO APENAS {\c&H4DD8FF&}COM{\c&HFFFFFF&}
+Dialogue: 0,0:00:13.01,0:00:13.39,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}OUTROS{\c&HFFFFFF&} CRIADORES.
+Dialogue: 0,0:00:13.39,0:00:14.38,Cap,,0,0,0,,OUTROS {\c&H4DD8FF&}CRIADORES.{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.92,0:00:15.19,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTÁ{\c&HFFFFFF&} COMPETINDO PELA
+Dialogue: 0,0:00:15.19,0:00:15.74,Cap,,0,0,0,,ESTÁ {\c&H4DD8FF&}COMPETINDO{\c&HFFFFFF&} PELA
+Dialogue: 0,0:00:15.74,0:00:16.00,Cap,,0,0,0,,ESTÁ COMPETINDO {\c&H4DD8FF&}PELA{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.00,0:00:16.41,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ATENÇÃO{\c&HFFFFFF&} DAS PESSOAS.
+Dialogue: 0,0:00:16.41,0:00:16.63,Cap,,0,0,0,,ATENÇÃO {\c&H4DD8FF&}DAS{\c&HFFFFFF&} PESSOAS.
+Dialogue: 0,0:00:16.63,0:00:17.49,Cap,,0,0,0,,ATENÇÃO DAS {\c&H4DD8FF&}PESSOAS.{\c&HFFFFFF&}

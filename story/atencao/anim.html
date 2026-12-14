@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><title>atencao</title>
+<style>
+html,body{margin:0;width:900px;height:800px;overflow:hidden;background:#0b0e14;color:#e7ecf3;font-family:"DejaVu Sans",sans-serif}
+.st{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.st.on{opacity:1}
+/* scene 1: a post under analysis */
+.post{position:absolute;left:170px;top:90px;width:560px;background:#141a24;border:1px solid #273142;border-radius:18px;padding:22px;box-sizing:border-box;transition:all .9s cubic-bezier(.65,0,.35,1)}
+.who{display:flex;gap:12px;align-items:center}.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ffb347,#ff5f6d)}
+.nm{font-weight:700;font-size:20px}.hd{color:#8a96a8;font-size:16px}
+.txt{font-size:22px;margin:16px 0 14px;line-height:1.35}
+.img{height:230px;border-radius:12px;background:linear-gradient(135deg,#243b55,#141e30);position:relative;overflow:hidden}
+.img:after{content:"";position:absolute;left:40px;bottom:30px;width:170px;height:110px;border-radius:50% 50% 8px 8px;background:#3b6ea5;box-shadow:220px -40px 0 30px #2c5282}
+.acts{display:flex;justify-content:space-between;color:#8a96a8;font-size:18px;margin-top:14px;padding:0 10px}
+#beam{position:absolute;left:150px;width:600px;height:4px;top:90px;background:linear-gradient(90deg,transparent,#5ee7ff,transparent);box-shadow:0 0 28px 8px rgba(94,231,255,.45);opacity:0}
+#lab{position:absolute;left:0;right:0;top:600px;text-align:center;font:700 26px "DejaVu Sans Mono",monospace;color:#5ee7ff;opacity:0;transition:opacity .4s}
+.ppl{position:absolute;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 30px sans-serif;color:#fff;opacity:0;transform:scale(.3);transition:all .5s cubic-bezier(.3,1.6,.5,1)}
+.ppl.on{opacity:1;transform:none}
+/* scene 2: predicted actions */
+#rows{position:absolute;left:90px;right:90px;top:250px}
+.row{display:grid;grid-template-columns:62px 220px 1fr 90px;align-items:center;gap:14px;height:86px;opacity:.12;transition:opacity .3s}
+.row.on{opacity:1}.row .ic{font-size:44px}.row .lb{font:700 30px sans-serif}
+.bar{height:26px;border-radius:13px;background:#1c2431;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:13px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pc{font:700 30px "DejaVu Sans Mono",monospace;text-align:right}
+#mini{position:absolute;left:90px;top:70px;display:flex;gap:16px;align-items:center;font-size:22px;color:#8a96a8}
+#mini .av{width:56px;height:56px}
+#note{position:absolute;left:0;right:0;bottom:36px;text-align:center;color:#5d6878;font-size:17px}
+/* scene 3: the feed */
+#feed{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(3,270px);gap:18px;justify-content:center;padding-top:20px}
+.card{height:300px;border-radius:16px;background:#141a24;border:1px solid #273142;padding:14px;box-sizing:border-box}
+.card .who .av{width:36px;height:36px}.card .ln{height:12px;border-radius:6px;background:#273142;margin-top:12px}
+.card .ph{height:150px;border-radius:10px;margin-top:14px}
+.card.me{border:3px solid #ffd84d;box-shadow:0 0 30px rgba(255,216,77,.4)}
+/* scene 4: attention */
+#eye{position:absolute;left:330px;top:230px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#0b0e14 0 28%,#5ee7ff 29% 46%,#e7ecf3 47% 100%);box-shadow:0 0 80px rgba(94,231,255,.35);transform:scale(.2);opacity:0;transition:all .7s cubic-bezier(.3,1.5,.5,1)}
+#eye.on{transform:none;opacity:1}
+.fly{position:absolute;font-size:58px;opacity:0;transition:all 1.6s cubic-bezier(.2,.7,.2,1)}
+#meter{position:absolute;left:150px;right:150px;top:715px;height:30px;border-radius:15px;background:#1c2431;overflow:hidden;opacity:0;transition:opacity .4s}
+#meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5f6d,#ffd84d);transition:width 3.2s linear}
+#mlab{position:absolute;left:150px;top:675px;font:700 22px sans-serif;color:#8a96a8;opacity:0;transition:opacity .4s}
+</style></head><body>
+<div class="st" id="s1">
+  <div class="post" id="post"><div class="who"><div class="av"></div><div><div class="nm">Você</div><div class="hd">@seu_perfil · agora</div></div></div>
+  <div class="txt">Acabei de publicar meu melhor conteúdo até hoje 🚀</div><div class="img"></div>
+  <div class="acts"><span>💬</span><span>🔁</span><span>❤️</span><span>📊</span></div></div>
+  <div id="beam"></div><div id="lab">modelo de ranking: prevendo reações…</div>
+</div>
+<div class="st" id="s2">
+  <div id="mini"><div class="av"></div><div>Seu post → <b style="color:#e7ecf3">cada pessoa</b> → probabilidade de…</div></div>
+  <div id="rows"></div>
+  <div id="note">valores ilustrativos</div>
+</div>
+<div class="st" id="s3"><div id="feed"></div></div>
+<div class="st" id="s4"><div id="eye"></div><div id="mlab">tempo de atenção disponível</div><div id="meter"><i id="mi"></i></div></div>
+<script>
+const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+const ev = k => window.__ev && window.__ev(k);
+const show = id => { document.querySelectorAll('.st').forEach(e => e.classList.toggle('on', e.id === id)); };
+// scene 1 people around the post
+const COL = ['#ff5f6d', '#5ee7ff', '#7ee787', '#d2a8ff', '#ffd84d', '#ff9f43'];
+const PP = [[60, 140], [770, 120], [40, 420], [790, 400], [180, 650], [640, 660]];
+PP.forEach(([x, y], i) => { const d = document.createElement('div'); d.className = 'ppl'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.background = COL[i]; d.textContent = '?'; $('s1').appendChild(d); });
+// scene 2 rows
+const ROWS = [['👀', 'Ler', 64, '#5ee7ff'], ['❤️', 'Curtir', 23, '#ff5f6d'], ['💬', 'Responder', 7, '#7ee787'], ['🔁', 'Compartilhar', 4, '#d2a8ff'], ['🙈', 'Ignorar', 71, '#8a96a8']];
+ROWS.forEach(([ic, lb, , c]) => { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<span class="ic">${ic}</span><span class="lb">${lb}</span><div class="bar"><i style="background:${c}"></i></div><span class="pc">0%</span>`; $('rows').appendChild(r); });
+// scene 3 feed of 9 cards, ours in the middle
+const GR = ['#243b55,#141e30', '#614385,#516395', '#134e5e,#71b280', '#ee0979,#ff6a00', '#2c3e50,#4ca1af', '#c94b4b,#4b134f', '#0f2027,#2c5364', '#f7971e,#ffd200', '#355c7d,#c06c84'];
+for (let i = 0; i < 18; i++) { const c = document.createElement('div'); c.className = 'card' + (i === 4 ? ' me' : ''); c.innerHTML = `<div class="who"><div class="av" style="background:${COL[i % 6]}"></div><div class="ln" style="width:110px;margin:0"></div></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ph" style="background:linear-gradient(135deg,${GR[i % 9]})"></div>`; $('feed').appendChild(c); }
+async function count(row, to) { const pc = row.querySelector('.pc'); for (let v = 0; v <= to; v += Math.max(1, to / 14 | 0)) { pc.textContent = v + '%'; await sleep(40); } pc.textContent = to + '%'; }
+window.start = async (T) => {          // T: start times (s) of each beat, from the narration
+  const t0 = performance.now(), at = s => sleep(Math.max(0, t0 + s * 1000 - performance.now()));
+  show('s1'); ev('whoosh');
+  await at(0.9); $('beam').style.opacity = 1; $('lab').style.opacity = 1;
+  const b0 = performance.now(); (function f(n) { const u = ((n - b0) / 1400) % 2; const y = 90 + 430 * (u < 1 ? u : 2 - u); $('beam').style.top = y + 'px'; if (n - t0 < T.acoes * 1000) requestAnimationFrame(f); })(b0);
+  for (let i = 0; i < 6; i++) { await at(2.0 + i * 0.45); document.querySelectorAll('.ppl')[i].classList.add('on'); ev('pop'); }
+  await at(T.acoes); show('s2'); ev('whoosh');
+  for (let i = 0; i < 5; i++) {
+    await at(T.words[i]); const r = document.querySelectorAll('.row')[i]; r.classList.add('on'); r.querySelector('i').style.width = ROWS[i][2] + '%'; ev('pop'); count(r, ROWS[i][2]);
+  }
+  await at(T.criadores); show('s3'); ev('whoosh');
+  const feed = $('feed'); const f0 = performance.now(); feed.style.transform = 'translateY(0)';
+  (function f(n) { const u = Math.min(1, (n - f0) / 3200); feed.style.transform = `translateY(${-500 * (1 - Math.pow(1 - u, 3))}px)`; if (u < 1) requestAnimationFrame(f); })(f0);
+  await at(T.atencao); show('s4'); ev('whoosh');
+  await sleep(150); $('eye').classList.add('on'); ev('pop');
+  const FL = ['📱', '🔔', '🎬', '💬', '🎮', '📺', '🛒', '📧'];
+  FL.forEach((e, i) => { const d = document.createElement('div'); d.className = 'fly'; d.textContent = e; const a = i / FL.length * 2 * Math.PI; d.style.left = (420 + 600 * Math.cos(a)) + 'px'; d.style.top = (340 + 600 * Math.sin(a)) + 'px'; $('s4').appendChild(d);
+    setTimeout(() => { d.style.opacity = 1; d.style.left = (420 + 270 * Math.cos(a)) + 'px'; d.style.top = (320 + 235 * Math.sin(a)) + 'px'; }, 200 + i * 120); });
+  await sleep(900); $('meter').style.opacity = 1; $('mlab').style.opacity = 1; await sleep(100); $('mi').style.width = '6%';
+};
+</script></body></html>
