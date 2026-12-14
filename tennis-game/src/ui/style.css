@@ -423,8 +423,8 @@ html.is-touch .callout { top: 40%; }
 .ctxlost b { font-family: 'Anton'; font-size: 30px; color: var(--gold); letter-spacing: 1px; }
 /* phones (short landscape screens): creator rows in two compact columns, everything on one screen */
 @media (max-height: 520px) {
-  .opts.creator { max-width: none !important; width: 58vw; grid-template-columns: 1fr 1fr; gap: 3px 8px; max-height: calc(100vh - 92px); margin-top: 2px; }
-  .opts.creator .opt { grid-template-columns: 92px minmax(0, 1fr); font-size: 14px; padding: 2px 8px; letter-spacing: 0; }
+  .opts.creator { max-width: none !important; width: 58vw; grid-template-columns: 1fr 1fr; gap: 2px 8px; max-height: calc(100vh - 74px); margin-top: 0; }
+  .opts.creator .opt { grid-template-columns: 92px minmax(0, 1fr); font-size: 13px; padding: 1px 8px; letter-spacing: 0; }
   .opts.creator .opt .v small { display: none; }
   .opts.creator .opt .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; letter-spacing: 1px; }
   .opts.creator .opt .v::before, .opts.creator .opt .v::after { font-size: 10px; }

@@ -13,6 +13,9 @@ export interface PlayerDef {
   beard?: boolean;
   build?: number; // 0 magro · 1 atlético · 2 musculoso · 3 robusto · 4 alto (created players)
   face?: number; // 0 oval · 1 quadrado · 2 longo · 3 redondo
+  eyes?: string; // iris colour (created players)
+  hat?: 'visor' | 'cap';
+  hatColor?: string;
   skin: 'light' | 'dark';
   skinTint: string;
   hairColor: string;

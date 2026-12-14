@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Assets } from '../core/assets';
 import type { PlayerDef } from '../data/content';
 import { mirrorClip, sampleMirroredRacket, twoBoneIK, setWorldQuat, type BackhandData } from './backhand';
@@ -23,6 +24,14 @@ export const BUILDS = [
   { w: 1.16, h: 0.96, chest: 1.05 }, // robusto
   { w: 0.96, h: 1.1, chest: 1.0 }, // alto
 ];
+/** female builds: esbelta, atlética, forte, curvilínea (hips), compacta */
+export const BUILDS_F = [
+  { w: 0.9, h: 1.01, chest: 0.97 },
+  { w: 1.0, h: 1.0, chest: 1.0 },
+  { w: 1.05, h: 1.0, chest: 1.1 },
+  { w: 1.0, h: 1.0, chest: 1.0, hips: 1.13 },
+  { w: 1.06, h: 0.94, chest: 1.02 },
+];
 /** head scale x (width), y (height), z (depth) */
 export const FACES = [
   [1, 1, 1], // oval
@@ -30,6 +39,85 @@ export const FACES = [
   [0.93, 1.09, 1.0], // longo
   [1.09, 0.93, 1.07], // redondo
 ];
+
+// ------------------------------------------------------------------ head pieces built in code (head-bone space, female skull; male x1.05)
+// ponytail / braid / high bun hang from the head bone; visor and cap sit on it.
+const pieceCache = new Map<string, THREE.BufferGeometry>();
+const ponyCurve = () => new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.17, -0.095), new THREE.Vector3(0, 0.155, -0.15), new THREE.Vector3(0, 0.06, -0.165), new THREE.Vector3(0, -0.04, -0.145), new THREE.Vector3(0, -0.12, -0.115)]);
+function headPiece(kind: string): THREE.BufferGeometry {
+  let g = pieceCache.get(kind);
+  if (g) return g;
+  if (kind === 'pony') {
+    const curve = ponyCurve();
+    const tube = new THREE.TubeGeometry(curve, 40, 1, 12, false);
+    // taper: thick at the tie, thin at the tip
+    const p = tube.getAttribute('position'), uv = tube.getAttribute('uv');
+    const pt = new THREE.Vector3(), q = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      const t = uv.getX(i);
+      curve.getPointAt(t, pt);
+      const r = 0.03 * (1 - t) ** 0.7 + 0.006 + 0.012 * Math.sin(Math.PI * Math.min(1, t * 1.6));
+      q.set(p.getX(i), p.getY(i), p.getZ(i)).sub(pt).multiplyScalar(r).add(pt);
+      p.setXYZ(i, q.x, q.y, q.z);
+    }
+    tube.computeVertexNormals();
+    const tie = new THREE.TorusGeometry(0.028, 0.008, 8, 18);
+    tie.rotateX(Math.PI / 2.6); tie.translate(0, 0.168, -0.11);
+    g = mergeGeometries([tube, tie.toNonIndexed().setIndex(null)].map((x) => (x.index ? x.toNonIndexed() : x)).map((x) => { x.deleteAttribute('uv'); return x; }))!;
+  } else if (kind === 'braid') {
+    const curve = ponyCurve();
+    const parts: THREE.BufferGeometry[] = [];
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      const t = 0.04 + (i / n) * 0.94;
+      const pt = curve.getPointAt(t), tan = curve.getTangentAt(t);
+      const r = 0.026 * (1 - t) + 0.011;
+      const e = new THREE.SphereGeometry(1, 10, 8);
+      e.scale(r, r * 1.5, r * 0.85);
+      e.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan.clone().negate()));
+      e.rotateY(0); 
+      e.translate(pt.x + (i % 2 ? 0.007 : -0.007), pt.y, pt.z);
+      parts.push(e.toNonIndexed());
+    }
+    const tie = new THREE.TorusGeometry(0.026, 0.008, 8, 18);
+    tie.rotateX(Math.PI / 2.6); tie.translate(0, 0.168, -0.11);
+    parts.push(tie.toNonIndexed());
+    parts.forEach((x) => x.deleteAttribute('uv'));
+    g = mergeGeometries(parts)!;
+  } else if (kind === 'bun') {
+    const b = new THREE.SphereGeometry(0.056, 18, 14);
+    b.scale(1, 0.82, 1); b.translate(0, 0.245, -0.06);
+    const tie = new THREE.TorusGeometry(0.04, 0.007, 8, 20);
+    tie.rotateX(Math.PI / 2 - 0.5); tie.translate(0, 0.215, -0.05);
+    g = mergeGeometries([b.toNonIndexed(), tie.toNonIndexed()].map((x) => { x.deleteAttribute('uv'); return x; }))!;
+  } else {
+    // visor (band + brim) or cap (dome + brim)
+    const parts: THREE.BufferGeometry[] = [];
+    if (kind === 'visor') {
+      const band = new THREE.CylinderGeometry(1, 1, 0.034, 32, 1, true, -Math.PI * 0.62, Math.PI * 1.24);
+      band.scale(0.108, 1, 0.12); band.translate(0, 0.19, -0.012);
+      parts.push(band);
+      const strap = new THREE.TorusGeometry(1, 0.006, 6, 24, Math.PI * 0.8);
+      strap.rotateX(Math.PI / 2); strap.rotateY(Math.PI * 1.1); strap.scale(0.104, 1, 0.116); strap.translate(0, 0.195, -0.012);
+      parts.push(strap);
+    } else {
+      const dome = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+      dome.scale(0.114, 0.11, 0.126); dome.translate(0, 0.165, -0.015);
+      parts.push(dome);
+      const btn = new THREE.SphereGeometry(0.012, 8, 6); btn.translate(0, 0.274, -0.015);
+      parts.push(btn);
+    }
+    // brim: a flattened half disc in front, tipped down a little
+    const brim = new THREE.CylinderGeometry(1, 1, 0.008, 28, 1, false, -Math.PI / 2, Math.PI);
+    brim.scale(0.1, 1, 0.105);
+    brim.rotateX(0.12);
+    brim.translate(0, kind === 'visor' ? 0.183 : 0.17, 0.085);
+    parts.push(brim);
+    g = mergeGeometries(parts.map((x) => { const y = x.index ? x.toNonIndexed() : x; y.deleteAttribute('uv'); return y; }))!;
+  }
+  pieceCache.set(kind, g);
+  return g;
+}
 
 /** Mohawk: the buzzed cut keeps only a raised strip over the middle of the head. */
 const mohawkCache = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
@@ -237,7 +325,7 @@ export class Athlete {
   bones = new Map<string, THREE.Bone>();
   bodyMat: THREE.MeshStandardMaterial | null = null;
 
-  constructor(def: Pick<PlayerDef, 'body' | 'hair' | 'beard' | 'skinTint' | 'hairColor' | 'shirt' | 'shirtAccent' | 'shorts' | 'socks' | 'shoes' | 'headband' | 'sponsor' | 'racket'> & { suit?: boolean; build?: number; face?: number }, opts: { racket?: boolean; shadow?: boolean } = {}) {
+  constructor(def: Pick<PlayerDef, 'body' | 'hair' | 'beard' | 'skinTint' | 'hairColor' | 'shirt' | 'shirtAccent' | 'shorts' | 'socks' | 'shoes' | 'headband' | 'sponsor' | 'racket'> & { suit?: boolean; build?: number; face?: number; eyes?: string; hat?: 'visor' | 'cap'; hatColor?: string }, opts: { racket?: boolean; shadow?: boolean } = {}) {
     const src = Assets.g(def.body === 'f' ? 'models/athlete_f.glb' : 'models/athlete_m.glb');
     this.model = SkeletonUtils.clone(src.scene);
     this.root.add(this.model);
@@ -258,6 +346,20 @@ export class Athlete {
           shirt: def.shirt, accent: def.shirtAccent, shorts: def.shorts, socks: def.socks, shoes: def.shoes, skin: def.skinTint, band: def.headband, sponsor: def.sponsor, female: def.body === 'f', suit: def.suit, plain: def.suit,
         }, false, true);
         sm.material = this.bodyMat;
+      } else if (/Eyes/i.test(mat.name) && def.eyes) {
+        // iris colour: the eye texture has the iris in a circle at the centre
+        const m2 = mat.clone();
+        const iris = new THREE.Color(def.eyes);
+        m2.onBeforeCompile = (sh) => {
+          sh.uniforms.uIris = { value: iris };
+          sh.fragmentShader = 'uniform vec3 uIris;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+            { float dI = distance(vMapUv, vec2(0.5));
+              float l = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11));
+              float inIris = (1.0 - smoothstep(0.1, 0.118, dI)) * smoothstep(0.02, 0.06, l) * (1.0 - smoothstep(0.45, 0.6, l));
+              diffuseColor.rgb = mix(diffuseColor.rgb, uIris * (0.35 + l * 2.6), inIris); }`);
+        };
+        m2.customProgramCacheKey = () => 'iris';
+        sm.material = m2;
       } else if (/Hair/i.test(mat.name)) {
         // eyebrows
         const m2 = mat.clone();
@@ -283,10 +385,33 @@ export class Athlete {
         mesh.bind(skel, bodyMesh.bindMatrix);
       });
     };
+    let cut = '';
     if (def.hair) {
-      const [file, cut] = def.hair.split('#');
+      const [file, c] = def.hair.split('#');
+      cut = c ?? '';
       attachHair(`models/${file}.glb`); // a mohawk keeps the buzzed sides under the raised strip
       if (cut === 'mohawk') attachHair(`models/${file}.glb`, true);
+    }
+    // pieces built in code ride on the head bone
+    const headBone = this.bones.get('Head');
+    if (headBone) {
+      const male = def.body !== 'f';
+      const add = (kind: string, mat: THREE.Material) => {
+        const m = new THREE.Mesh(headPiece(kind), mat);
+        m.castShadow = true;
+        if (male) { m.scale.setScalar(1.05); m.position.set(0, 0.012, -0.004); }
+        if (kind === 'pony' || kind === 'braid') {
+          const pivot = new THREE.Object3D();
+          pivot.position.set(0, 0.17, -0.1);
+          m.position.add(new THREE.Vector3(0, -0.17, 0.1));
+          pivot.add(m);
+          headBone.add(pivot);
+          this.tail = pivot;
+        } else headBone.add(m);
+      };
+      const hairMat = () => new THREE.MeshStandardMaterial({ color: new THREE.Color(def.hairColor).multiplyScalar(1.1), roughness: 0.6 });
+      if (cut === 'pony' || cut === 'braid' || cut === 'bun') add(cut, hairMat());
+      if (def.hat) add(def.hat, new THREE.MeshStandardMaterial({ color: def.hatColor ?? '#ffffff', roughness: 0.7, side: THREE.DoubleSide }));
     }
     if (def.beard) attachHair('models/hair_beard.glb');
 
@@ -306,12 +431,13 @@ export class Athlete {
     this.head = this.bones.get('Head') ?? null;
     this.applyWeights();
     // body build and face shape (created players)
-    const b = BUILDS[def.build ?? 1] ?? BUILDS[1], f = FACES[def.face ?? 0] ?? FACES[0];
-    if (b !== BUILDS[1] || f !== FACES[0]) {
+    const table = def.body === 'f' ? BUILDS_F : BUILDS;
+    const b: { w: number; h: number; chest: number; hips?: number } = table[def.build ?? 1] ?? table[1], f = FACES[def.face ?? 0] ?? FACES[0];
+    if (b !== table[1] || f !== FACES[0]) {
       this.model.scale.set(b.w, b.h, b.w);
       const chest = this.bones.get('spine_03');
       // keep the head's own proportions: undo the body/chest scale, then apply the face shape
-      this.shape = { chest: chest ? [b.chest, 1, b.chest * 0.97] : null, head: [f[0] / (b.w * (chest ? b.chest : 1)), f[1] / b.h, f[2] / (b.w * (chest ? b.chest * 0.97 : 1))] };
+      this.shape = { chest: chest ? [b.chest, 1, b.chest * 0.97] : null, hips: b.hips ? [b.hips, 1, 1 + (b.hips - 1) * 0.6] : null, head: [f[0] / (b.w * (chest ? b.chest : 1)), f[1] / b.h, f[2] / (b.w * (chest ? b.chest * 0.97 : 1))] };
       this.applyShape();
     }
 
@@ -362,11 +488,19 @@ export class Athlete {
   }
 
   static bh: BackhandData | null = null;
-  private shape: { chest: number[] | null; head: number[] } | null = null;
+  private shape: { chest: number[] | null; hips: number[] | null; head: number[] } | null = null;
+  private tail: THREE.Object3D | null = null;
+  private tailT = 0;
   /** Bone scales for the build/face; animation clips reset them, so this runs after every mixer update. */
   applyShape() {
     if (!this.shape) return;
     if (this.shape.chest) this.bones.get('spine_03')?.scale.fromArray(this.shape.chest);
+    if (this.shape.hips) {
+      // wider hips: scale the pelvis, give the spine its normal size back
+      const h = this.shape.hips;
+      this.bones.get('pelvis')?.scale.fromArray(h);
+      this.bones.get('spine_01')?.scale.set(1 / h[0], 1 / h[1], 1 / h[2]);
+    }
     this.head?.scale.fromArray(this.shape.head);
   }
 
@@ -566,6 +700,13 @@ export class Athlete {
     this.applyWeights();
     this.mixer.update(dt);
     this.applyShape();
+    if (this.tail) {
+      // ponytail swings with the stride and a little on its own
+      this.tailT += dt;
+      const run = this.base === 'loco' ? Math.min(1, this.locoSpeed / 5) : 0;
+      this.tail.rotation.z = Math.sin(this.gaitPhase * Math.PI * 4) * 0.22 * run + Math.sin(this.tailT * 2.1) * 0.05;
+      this.tail.rotation.x = -0.25 * run + Math.sin(this.tailT * 1.7) * 0.04;
+    }
     if (this.procedural) this.applyProcedural(dt, false);
     if (this.oneShotName === 'backhand' && this.oneShot) this.applyTwoHand(this.oneShot.time, this.shotW);
   }

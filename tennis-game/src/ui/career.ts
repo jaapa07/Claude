@@ -20,19 +20,22 @@ function mount(el: HTMLElement) {
 // hair: model file (+ '#mohawk' for the cut built from the buzzed hair), name
 const HAIRS: Record<'m' | 'f', [string | null, string][]> = {
   m: [['hair_simpleparted', 'CURTO CLÁSSICO'], ['hair_buzzed', 'RASPADO'], ['hair_long', 'LONGO'], ['hair_buns', 'COQUE'], ['hair_buzzed#mohawk', 'MOICANO'], [null, 'CARECA']],
-  f: [['hair_long', 'LONGO'], ['hair_buns', 'COQUE'], ['hair_simpleparted', 'CURTO'], ['hair_buzzedfemale', 'RASPADO'], ['hair_buzzedfemale#mohawk', 'MOICANO']],
+  f: [['hair_buzzedfemale#pony', 'RABO DE CAVALO'], ['hair_long', 'SOLTO'], ['hair_buzzedfemale#braid', 'TRANÇA'], ['hair_buzzedfemale#bun', 'COQUE ALTO'], ['hair_buns', 'COQUE DUPLO'],
+    ['hair_simpleparted', 'CURTO'], ['hair_buzzedfemale', 'SUPER PRESO'], ['hair_buzzedfemale#mohawk', 'MOICANO']],
 };
-const BUILD_NAMES = ['MAGRO', 'ATLÉTICO', 'MUSCULOSO', 'ROBUSTO', 'ALTO'];
-const BUILD_TIP = ['ágil', 'equilibrado', 'forte', 'potente', 'alcance'];
+const BUILD_NAMES = { m: ['MAGRO', 'ATLÉTICO', 'MUSCULOSO', 'ROBUSTO', 'ALTO'], f: ['ESBELTA', 'ATLÉTICA', 'FORTE', 'CURVILÍNEA', 'COMPACTA'] };
+const BUILD_TIP = { m: ['ágil', 'equilibrado', 'forte', 'potente', 'alcance'], f: ['ágil', 'equilibrada', 'potente', 'estável', 'explosiva'] };
 // stat changes per build: power, speed, serve, volley, technique
-const BUILD_STATS = [[-4, 6, -2, 0, 2], [0, 0, 0, 0, 0], [6, -3, 2, -2, -1], [5, -5, 4, 0, -2], [0, -3, 6, 3, -2]];
+const BUILD_STATS = { m: [[-4, 6, -2, 0, 2], [0, 0, 0, 0, 0], [6, -3, 2, -2, -1], [5, -5, 4, 0, -2], [0, -3, 6, 3, -2]], f: [[-4, 6, -2, 0, 2], [0, 0, 0, 0, 0], [6, -3, 2, -2, -1], [1, 0, 0, -1, 3], [3, 3, -3, 0, -1]] };
+const EYES: [string | undefined, string][] = [[undefined, 'CASTANHO'], ['#a8742a', 'MEL'], ['#4f8a3a', 'VERDE'], ['#3d7cc4', 'AZUL'], ['#8a979f', 'CINZA'], ['#1e140e', 'NEGRO']];
+const HATS: [undefined | 'band' | 'visor' | 'cap', string][] = [[undefined, 'NENHUM'], ['band', 'FAIXA'], ['visor', 'VISEIRA'], ['cap', 'BONÉ']];
 const FACE_NAMES = ['OVAL', 'QUADRADO', 'LONGO', 'REDONDO'];
-const SKINS = ['#f6dcc8', '#ecc6a4', '#ddb08a', '#c99470', '#a86b42', '#80502f', '#5a3620'];
-const HAIRC = ['#111111', '#2b1a10', '#4a2e1a', '#6b4a2a', '#8a6638', '#c9a15a', '#e2cf9a', '#a33a12', '#8c8c8c'];
+const SKINS = ['#f8e1d0', '#f1cdb0', '#e6b994', '#d9a77c', '#c99470', '#b27a52', '#9a6440', '#80502f', '#643c22', '#4a2c19'];
+const HAIRC = ['#111111', '#2b1a10', '#4a2e1a', '#6b4a2a', '#8a6638', '#c9a15a', '#e2cf9a', '#a33a12', '#7a0c10', '#b0480c', '#c99a3a', '#8c8c8c', '#7a3050'];
 const COLORS = ['#ffffff', '#111111', '#c1121f', '#ff5a1f', '#ffd400', '#2a9d8f', '#0a7d32', '#1aa7ec', '#0b3a8c', '#8338ec', '#ff4d8d', '#f5c542'];
 
 export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void) {
-  const st = { name: t('Novo Talento'), country: 0, body: 'm' as 'm' | 'f', build: 1, face: 0, hair: 0, beard: false, band: 0, skin: 1, hairC: 1, shirt: 4, shorts: 8, shoes: 0, racket: 2 };
+  const st = { name: t('Novo Talento'), country: 0, body: 'm' as 'm' | 'f', build: 1, face: 0, hair: 0, beard: false, eyes: 0, hat: 0, hatC: 0, skin: 1, hairC: 1, shirt: 4, shorts: 8, shoes: 0, racket: 2 };
   let ver = 0;
   const build = (): PlayerDef => {
     const c = COUNTRIES[st.country];
@@ -40,20 +43,23 @@ export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void
     return {
       id: `me_s${activeSlot()}_${Date.now().toString(36)}_${ver}`, name: st.name.trim() || t('Novo Talento'), short: last.toUpperCase().slice(0, 12), country: c.name, flag: c.code, flagColors: c.colors,
       style: 'Revelação do circuito', body: st.body, build: st.build, face: st.face, hair: HAIRS[st.body][st.hair % HAIRS[st.body].length][0], beard: st.body === 'm' && st.beard,
-      headband: st.band ? COLORS[st.band - 1] : undefined, skin: st.skin > 3 ? 'dark' : 'light', skinTint: SKINS[st.skin],
+      eyes: EYES[st.eyes][0], headband: HATS[st.hat][0] === 'band' ? COLORS[st.hatC] : undefined, hat: (['visor', 'cap'] as const).find((k) => k === HATS[st.hat][0]), hatColor: COLORS[st.hatC],
+      skin: st.skin > 5 ? 'dark' : 'light', skinTint: SKINS[st.skin],
       hairColor: HAIRC[st.hairC], shirt: COLORS[st.shirt], shirtAccent: st.shirt === 0 ? '#111111' : '#ffffff', shorts: COLORS[st.shorts], shoes: COLORS[st.shoes], socks: '#ffffff',
-      racket: COLORS[st.racket], sponsor: st.country % 6, stats: (([p, s, v, o, t]) => ({ power: 44 + p, speed: 46 + s, serve: 42 + v, volley: 40 + o, technique: 44 + t }))(BUILD_STATS[st.build]), catchphrase: 'Um dia eu chego no topo.',
+      racket: COLORS[st.racket], sponsor: st.country % 6, stats: (([p, s, v, o, t]) => ({ power: 44 + p, speed: 46 + s, serve: 42 + v, volley: 40 + o, technique: 44 + t }))(BUILD_STATS[st.body][st.build]), catchphrase: 'Um dia eu chego no topo.',
     };
   };
   const rows: [string, string, (d: number) => void, () => string][] = [
     ['country', 'PAÍS', (d) => (st.country = (st.country + d + COUNTRIES.length) % COUNTRIES.length), () => COUNTRIES[st.country].name],
     ['body', 'GÊNERO', () => { st.body = st.body === 'm' ? 'f' : 'm'; st.hair = 0; }, () => (st.body === 'm' ? 'MASCULINO' : 'FEMININO')],
-    ['build', 'BIOTIPO', (d) => (st.build = (st.build + d + 5) % 5), () => `${BUILD_NAMES[st.build]} <small>${BUILD_TIP[st.build]}</small>`],
+    ['build', 'BIOTIPO', (d) => (st.build = (st.build + d + 5) % 5), () => `${BUILD_NAMES[st.body][st.build]} <small>${BUILD_TIP[st.body][st.build]}</small>`],
     ['face', 'ROSTO', (d) => (st.face = (st.face + d + 4) % 4), () => FACE_NAMES[st.face]],
     ['hair', 'PENTEADO', (d) => { const n = HAIRS[st.body].length; st.hair = (st.hair + d + n) % n; }, () => HAIRS[st.body][st.hair % HAIRS[st.body].length][1]],
     ['hairc', 'COR DO CABELO', (d) => (st.hairC = (st.hairC + d + HAIRC.length) % HAIRC.length), () => `<i class="sw" style="background:${HAIRC[st.hairC]}"></i>`],
     ['beard', 'BARBA', () => { st.beard = !st.beard; }, () => (st.body === 'f' ? '—' : st.beard ? 'COM BARBA' : 'SEM BARBA')],
-    ['band', 'FAIXA', (d) => (st.band = (st.band + d + COLORS.length + 1) % (COLORS.length + 1)), () => (st.band ? `<i class="sw" style="background:${COLORS[st.band - 1]}"></i>` : 'SEM FAIXA')],
+    ['eyes', 'OLHOS', (d) => (st.eyes = (st.eyes + d + EYES.length) % EYES.length), () => EYES[st.eyes][1]],
+    ['hat', 'ACESSÓRIO', (d) => (st.hat = (st.hat + d + HATS.length) % HATS.length), () => HATS[st.hat][1]],
+    ['hatc', 'COR ACESSÓRIO', (d) => (st.hatC = (st.hatC + d + COLORS.length) % COLORS.length), () => (st.hat ? `<i class="sw" style="background:${COLORS[st.hatC]}"></i>` : '—')],
     ['skin', 'PELE', (d) => (st.skin = (st.skin + d + SKINS.length) % SKINS.length), () => `<i class="sw" style="background:${SKINS[st.skin]}"></i>`],
     ['shirt', 'CAMISA', (d) => (st.shirt = (st.shirt + d + COLORS.length) % COLORS.length), () => `<i class="sw" style="background:${COLORS[st.shirt]}"></i>`],
     ['shorts', 'SHORT', (d) => (st.shorts = (st.shorts + d + COLORS.length) % COLORS.length), () => `<i class="sw" style="background:${COLORS[st.shorts]}"></i>`],
