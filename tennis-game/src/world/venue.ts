@@ -143,7 +143,7 @@ export class Venue {
     sun.shadow.normalBias = 0.03;
     this.sun = sun;
     this.group.add(sun, sun.target);
-    this.group.add(new THREE.HemisphereLight(def.indoor ? '#8a8cff' : '#cfe6ff', def.indoor ? '#1a1030' : '#5a6a40', def.indoor ? 0.5 : 0.35));
+    this.group.add(new THREE.HemisphereLight(def.indoor ? '#8a8cff' : def.night ? '#7d8fc0' : def.time === 'sunset' ? '#ffd2b0' : '#cfe6ff', def.indoor ? '#1a1030' : def.night ? '#141824' : '#5a6a40', def.indoor ? 0.5 : def.night ? 0.45 : 0.35));
 
     // --- court surface
     const court = new THREE.Mesh(new THREE.PlaneGeometry(SURF_W, SURF_L), courtMaterial(def));
@@ -327,6 +327,7 @@ export class Venue {
       m.rotation.y = ry;
       this.group.add(m);
     }
+    Crowd.flagBrightness = def.night ? 0.55 : def.time === 'sunset' ? 0.85 : 1;
     this.crowd = new Crowd(seats, (def.indoor ? 0.92 : 0.8) * Venue.crowdDensity);
     this.group.add(this.crowd.group);
 
@@ -377,6 +378,18 @@ export class Venue {
         f.position.set(x, 22, z);
         f.lookAt(0, 0, 0);
         this.group.add(f);
+        if (def.night) {
+          // lamps on: a glowing panel and a soft halo facing the court
+          const head = new THREE.Vector3(x, 22.4, z).multiplyScalar(0.985);
+          const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.6), new THREE.MeshBasicMaterial({ color: '#fffbe8', toneMapped: false }));
+          glow.position.copy(head);
+          glow.lookAt(0, 2, 0);
+          this.group.add(glow);
+          const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: Assets.t('textures/fx_dot.png'), color: '#fff4d6', transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+          halo.position.copy(head);
+          halo.scale.setScalar(6.5);
+          this.group.add(halo);
+        }
       }
       // flags on the far stand roof line
       const flagMatColors = ['#c1121f', '#f5c542', '#0aa2c0', '#2f8f3a', '#ffffff', def.wallAccent];

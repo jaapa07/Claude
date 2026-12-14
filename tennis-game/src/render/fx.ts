@@ -1,4 +1,30 @@
 import * as THREE from 'three';
+
+const TRAIL_N = 30;
+
+/** An 8-point light star (long cross + short diagonals) with a soft centre, drawn once. */
+function makeStarTexture(): THREE.Texture {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  g.translate(64, 64);
+  const ray = (len: number, w: number, a: number) => {
+    g.save(); g.rotate(a);
+    const gr = g.createLinearGradient(0, 0, len, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.moveTo(0, -w); g.lineTo(len, 0); g.lineTo(0, w); g.closePath(); g.fill();
+    g.restore();
+  };
+  for (let i = 0; i < 4; i++) ray(62, 7, (i * Math.PI) / 2);
+  for (let i = 0; i < 4; i++) ray(34, 4, Math.PI / 4 + (i * Math.PI) / 2);
+  const core = g.createRadialGradient(0, 0, 0, 0, 0, 26);
+  core.addColorStop(0, 'rgba(255,255,255,1)'); core.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = core; g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 import { Assets } from '../core/assets';
 
 // Visual effects: GPU-friendly particle pool (dust, grass bits, sparks, confetti), ball trail ribbon,
@@ -96,7 +122,13 @@ export class FX {
   private flashes: { l: THREE.PointLight; t: number }[] = [];
   private flashNext = 0;
 
+  private stars: { s: THREE.Sprite; t: number; size: number }[] = [];
+  private starTex = makeStarTexture();
+  private ballGlow: THREE.Sprite;
+
   constructor() {
+    this.ballGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: Assets.t('textures/fx_dot.png'), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    this.group.add(this.ballGlow);
     for (let i = 0; i < 2; i++) {
       const l = new THREE.PointLight('#ffffff', 0, 8);
       l.position.set(0, -50, 0);
@@ -120,17 +152,21 @@ export class FX {
     this.group.add(this.points);
 
     // trail ribbon (camera-facing strip)
-    const N = 24;
+    const N = TRAIL_N;
     this.trailGeom = new THREE.BufferGeometry();
     this.trailGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 2 * 3), 3));
     this.trailGeom.setAttribute('alpha', new THREE.BufferAttribute(new Float32Array(N * 2), 1));
+    const sideA = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++) { sideA[i * 2] = 1; sideA[i * 2 + 1] = -1; }
+    this.trailGeom.setAttribute('side', new THREE.BufferAttribute(sideA, 1));
     const idx: number[] = [];
     for (let i = 0; i < N - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     this.trailGeom.setIndex(idx);
     this.trail = new THREE.Mesh(this.trailGeom, new THREE.ShaderMaterial({
       uniforms: { uColor: { value: this.trailColor } },
-      vertexShader: 'attribute float alpha; varying float vA; void main(){ vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: 'uniform vec3 uColor; varying float vA; void main(){ gl_FragColor = vec4(uColor * 1.6, vA * 0.55); }',
+      vertexShader: 'attribute float alpha; attribute float side; varying float vA; varying float vS; void main(){ vA = alpha; vS = side; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      // comet: hot white core along the middle, the shot colour toward soft edges
+      fragmentShader: 'uniform vec3 uColor; varying float vA; varying float vS; void main(){ float e = 1.0 - abs(vS); float core = pow(e, 3.0); vec3 c = mix(uColor * 1.5, vec3(1.6), core * vA); gl_FragColor = vec4(c, vA * (0.15 + 0.85 * e * e) * 0.75); }',
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     }));
     this.trail.frustumCulled = false;
@@ -167,6 +203,11 @@ export class FX {
   }
 
   impact(at: THREE.Vector3, perfect: boolean) {
+    // star-shaped flash at the strings
+    const st = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.starTex, color: perfect ? '#ffd65a' : '#ffffff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, rotation: Math.random() * Math.PI }));
+    st.position.copy(at);
+    this.group.add(st);
+    this.stars.push({ s: st, t: 0, size: perfect ? 1.6 : 0.85 });
     this.burst(at, { n: perfect ? 40 : 12, color: perfect ? '#ffd65a' : '#ffffff', speed: perfect ? 5 : 3, up: 1, size: perfect ? 0.09 : 0.05, life: 0.35, grav: 2, drag: 4 });
     if (perfect) {
       const m = new THREE.Mesh(this.ringGeom, new THREE.MeshBasicMaterial({ color: '#ffe08a', transparent: true, opacity: 1, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -211,7 +252,7 @@ export class FX {
     this.shadow.scale.setScalar(1 + h * 0.25);
     (this.shadow.material as THREE.MeshBasicMaterial).opacity = active ? Math.max(0.12, 0.5 - h * 0.05) : 0;
     if (active) this.trailPts.unshift(pos.clone()); else this.trailPts.length = 0;
-    const N = 24;
+    const N = TRAIL_N;
     if (this.trailPts.length > N) this.trailPts.length = N;
     const posA = this.trailGeom.getAttribute('position') as THREE.BufferAttribute;
     const alA = this.trailGeom.getAttribute('alpha') as THREE.BufferAttribute;
@@ -223,14 +264,18 @@ export class FX {
       const dir = new THREE.Vector3().subVectors(p, next);
       const toCam = new THREE.Vector3().subVectors(camPos, p);
       const side = new THREE.Vector3().crossVectors(dir, toCam).normalize();
-      const w = 0.035 * (1 - i / N);
+      const w = (0.05 + 0.03 * intensity) * Math.pow(1 - i / N, 0.7);
       posA.setXYZ(i * 2, p.x + side.x * w, p.y + side.y * w, p.z + side.z * w);
       posA.setXYZ(i * 2 + 1, p.x - side.x * w, p.y - side.y * w, p.z - side.z * w);
-      const a = this.trailPts.length > 2 ? (1 - i / N) * intensity : 0;
+      const a = this.trailPts.length > 2 ? Math.pow(1 - i / N, 1.4) * intensity : 0;
       alA.setX(i * 2, a); alA.setX(i * 2 + 1, a);
     }
     posA.needsUpdate = true;
     alA.needsUpdate = true;
+    this.ballGlow.position.copy(pos);
+    (this.ballGlow.material as THREE.SpriteMaterial).color.copy(this.trailColor);
+    (this.ballGlow.material as THREE.SpriteMaterial).opacity = active ? intensity * 0.7 : 0;
+    this.ballGlow.scale.setScalar(0.35 + intensity * 0.35);
   }
 
   update(dt: number, camera: THREE.Camera) {
@@ -260,6 +305,13 @@ export class FX {
       (r.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 1 - r.t * 3);
     }
     this.rings = this.rings.filter((r) => (r.t < 0.4 ? true : (this.group.remove(r.m), false)));
+    for (const st of this.stars) {
+      st.t += dt;
+      const k = st.t / 0.22;
+      st.s.scale.setScalar(st.size * Math.min(1, st.t / 0.05) * (1 + k * 0.4));
+      (st.s.material as THREE.SpriteMaterial).opacity = Math.max(0, 1 - k);
+    }
+    this.stars = this.stars.filter((st) => (st.t < 0.22 ? true : (this.group.remove(st.s), st.s.material.dispose(), false)));
     for (const f of this.flashes) { f.t += dt; f.l.intensity = Math.max(0, 40 * (1 - f.t * 10)); }
   }
 }

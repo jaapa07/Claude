@@ -5,7 +5,7 @@ interface SaveData {
   arcadeWins: number;
   lastMenu: number;
   records: { trainingBest: number };
-  exhibition: { venue: string; games: number; sets: number; difficulty: string; twoPlayers: boolean; doubles?: boolean; p1?: string; p2?: string };
+  exhibition: { venue: string; games: number; sets: number; difficulty: string; twoPlayers: boolean; doubles?: boolean; p1?: string; p2?: string; time?: 'day' | 'sunset' | 'night' };
   options: { volume: { music: number; sfx: number; voice: number; crowd: number }; quality: 'low' | 'medium' | 'high'; hudScale: number; shake: boolean; touch: 'auto' | 'on' | 'off'; assist: boolean; hints: boolean; camera: 'tv' | 'arcade' | 'player'; lang?: 'pt' | 'en' };
 }
 

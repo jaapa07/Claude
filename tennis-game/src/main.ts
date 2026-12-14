@@ -9,7 +9,7 @@ import { Session } from './game/session';
 import { CameraDirector } from './render/camera';
 import { Venue } from './world/venue';
 import { Athlete, type AnimName } from './game/athlete';
-import { PLAYERS, VENUES, type PlayerDef, type VenueDef, type DifficultyId } from './data/content';
+import { PLAYERS, VENUES, atTime, type PlayerDef, type VenueDef, type DifficultyId } from './data/content';
 import { defaultConfig, type MatchConfig } from './game/rules';
 import * as S from './ui/screens';
 import * as C from './ui/career';
@@ -137,7 +137,7 @@ function applyOptions() {
 // ------------------------------------------------------------------ background attract mode (AI vs AI)
 function attract() {
   endSession();
-  const v = VENUES[Math.floor(Math.random() * VENUES.length)];
+  const v = atTime(VENUES[Math.floor(Math.random() * VENUES.length)], (['day', 'day', 'sunset', 'night'] as const)[Math.floor(Math.random() * 4)]);
   const a = PLAYERS[Math.floor(Math.random() * 8)];
   let b = PLAYERS[Math.floor(Math.random() * 8)];
   if (b.id === a.id) b = PLAYERS[(PLAYERS.indexOf(a) + 3) % 8];
@@ -248,7 +248,7 @@ function startExhibition(p1: PlayerDef, p2: PlayerDef, setup: S.ExhibitionSetup,
 // ------------------------------------------------------------------ arcade
 function startArcade(me: PlayerDef) {
   const others = PLAYERS.filter((p) => p.id !== me.id && !p.unlock).sort(() => Math.random() - 0.5).slice(0, 4);
-  const venues = [VENUES[0], VENUES[1], VENUES[2], VENUES[0]];
+  const venues = [VENUES[0], atTime(VENUES[1], 'day'), atTime(VENUES[2], 'sunset'), atTime(VENUES[0], 'night')];
   const ladder = others.map((p, i) => ({ p, v: venues[i] }));
   ladder.push({ p: PLAYERS.find((p) => p.id === 'muro')!, v: VENUES[3] });
   const diffs: DifficultyId[] = ['easy', 'normal', 'normal', 'hard', 'boss'];
@@ -333,7 +333,7 @@ function careerEvent(c: CareerData, ev: EventDef, round: number, opps: PlayerDef
     const cat = CATEGORY[ev.category];
     const diff = cat.diff[Math.min(cat.diff.length - 1, round + (cat.diff.length - ev.rounds))];
     const cfg: MatchConfig = { ...defaultConfig(), sets: 1, gamesPerSet: cat.games, tiebreakAt: cat.games };
-    const venue = venueOf(ev.venue);
+    const venue = atTime(venueOf(ev.venue), ev.category === 'slam' || ev.category === 'gold1000' ? (round >= ev.rounds - 2 ? 'night' : 'sunset') : ev.category === 'challenger' ? 'day' : round === ev.rounds - 1 ? 'sunset' : 'day');
     const oppPartner = ev.doubles ? drawOpponent(ev, round, salt + 991) : undefined;
     const names = ROUND_NAMES(ev.rounds);
     playMatch(c.me, opps[round], venue, cfg, diff, false, `${cat.label} · ${names[round]}`, (won, s) => {
@@ -503,7 +503,7 @@ async function boot() {
   }
   initLang(Save.data.options.lang);
   const load = S.loadingScreen();
-  await Assets.loadAll({ ...CORE_ASSETS, hdr: VENUES.map((v) => `sky/${v.hdri}.jpg`) }, (f) => load.set(f * 0.85));
+  await Assets.loadAll({ ...CORE_ASSETS, hdr: [...VENUES.map((v) => `sky/${v.hdri}.jpg`), 'sky/sunset.jpg', 'sky/night.jpg'] }, (f) => load.set(f * 0.85));
   await Assets.loadExtraClips('models/mixamo_clips.json'); // optional motion-capture moves
   await Audio.init();
   load.set(0.9);
@@ -533,7 +533,7 @@ async function boot() {
   (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
     touch: (t: Parameters<typeof Input.setTouch>[0]) => Input.setTouch(t),
     demoDoubles: (i: number) => { endSession(); session = new Session(R, { p1: PLAYERS[0], p2: PLAYERS[1], partners: [PLAYERS[5], PLAYERS[6]], venue: VENUES[i], cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; },
-    demoVenue: (i: number) => { endSession(); session = new Session(R, { p1: PLAYERS[i * 2 % 8], p2: PLAYERS[(i * 2 + 1) % 8], venue: VENUES[i], cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; } };
+    demoVenue: (i: number, time: 'day' | 'sunset' | 'night' = 'day') => { endSession(); session = new Session(R, { p1: PLAYERS[i * 2 % 8], p2: PLAYERS[(i * 2 + 1) % 8], venue: atTime(VENUES[i], time), cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; } };
 }
 
 boot().catch((e) => {

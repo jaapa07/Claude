@@ -32,3 +32,5 @@
 
 ## Tecnologia
 - Three.js (MIT), postprocessing (Zlib), Howler.js (MIT), GSAP, Vite, TypeScript, glTF-Transform (MIT), meshoptimizer (MIT), sharp (Apache-2.0).
+
+- **Sunset / night skies:** Belfast Sunset (Pure Sky) and Qwantani Night (Pure Sky) — Poly Haven, CC0. [polyhaven.com](https://polyhaven.com)

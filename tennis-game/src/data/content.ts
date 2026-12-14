@@ -39,6 +39,8 @@ export const PLAYERS: PlayerDef[] = [
   { id: 'muro', name: '"El Muro"', short: 'EL MURO', country: '???', flag: '???', flagColors: ['#111111', '#f5c542', '#111111'], style: 'Chefe final', body: 'm', hair: null, beard: true, skin: 'dark', skinTint: '#5a3620', hairColor: '#0a0a0a', shirt: '#111111', shirtAccent: '#f5c542', shorts: '#111111', shoes: '#f5c542', socks: '#111111', headband: '#f5c542', racket: '#f5c542', sponsor: 2, stats: { power: 92, speed: 92, serve: 90, volley: 85, technique: 92 }, catchphrase: 'Ninguém passa.', unlock: 'Vença o modo Arcade' },
 ];
 
+export type TimeOfDay = 'day' | 'sunset' | 'night';
+
 export interface VenueDef {
   id: 'harbor' | 'clay' | 'lawn' | 'neon';
   name: string;
@@ -59,6 +61,10 @@ export interface VenueDef {
   officialColor: string;
   officialPants: string;
   indoor?: boolean;
+  /** Night session: the sun becomes the stadium floodlights. */
+  night?: boolean;
+  /** Time of day this definition was built for. */
+  time?: TimeOfDay;
 }
 
 export const VENUES: VenueDef[] = [
@@ -97,3 +103,16 @@ export const DIFFICULTY = {
 export type DifficultyId = keyof typeof DIFFICULTY;
 
 export const SPONSOR_NAMES = ['VOLTA', 'NIMBUS', 'KAIRO', 'PULSE', 'ARDENT', 'LUMEN'];
+
+/** The same arena at another time of day (outdoor arenas only; the indoor arena is always lit the same). */
+export function atTime(v: VenueDef, time: TimeOfDay): VenueDef {
+  if (v.indoor || time === 'day') return { ...v, time: v.indoor ? 'night' : 'day' };
+  if (time === 'sunset') {
+    // low golden sun from the side, warm sky light
+    return { ...v, time, hdri: 'sunset', envIntensity: v.envIntensity * 0.75, bgIntensity: 0.95, exposure: v.exposure * 1.05,
+      sun: { color: '#ffb36b', intensity: v.sun.intensity * 0.85, dir: [0.95, 0.42, -0.35] }, fog: '#6f6070' };
+  }
+  // night: floodlights from high above (cool white), dark sky, little ambient light
+  return { ...v, time, night: true, hdri: 'night', envIntensity: 0.32, bgIntensity: 1, exposure: v.exposure * 1.15,
+    sun: { color: '#eef3ff', intensity: 3.1, dir: [0.25, 1.4, 0.35] }, fog: '#0b1020' };
+}

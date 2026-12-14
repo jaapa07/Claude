@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PLAYERS } from '../data/content';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { Assets } from '../core/assets';
 import { makeOutfitMaterial } from '../game/athlete';
@@ -59,6 +60,8 @@ function bakePose(gltfPath: string, clip: string, t: number): { geom: THREE.Buff
 }
 
 export class Crowd {
+  /** Unlit flags: scaled down at night so they do not glow. */
+  static flagBrightness = 1;
   group = new THREE.Group();
   private meshes: THREE.InstancedMesh[] = [];
   private uniforms = { uTime: { value: 0 }, uExcite: { value: 0 }, uStand: { value: 0 }, uWave: { value: -100 }, uBall: { value: new THREE.Vector3(0, 1, 0) } };
@@ -157,6 +160,64 @@ export class Crowd {
       this.meshes.push(im);
       this.group.add(im);
     });
+    this.addFlags(used);
+  }
+
+  /** Hand-held flags waved by some spectators (country colours of the players). */
+  private addFlags(seats: Seat[]) {
+    const holders = seats.filter(() => Math.random() < 0.085);
+    if (!holders.length) return;
+    const W = 0.74, H = 0.48;
+    const cloth = new THREE.PlaneGeometry(W, H, 10, 3);
+    cloth.translate(W / 2, 0, 0); // left edge on the stick
+    const n = holders.length;
+    const c1 = new Float32Array(n * 3), c2 = new Float32Array(n * 3), c3 = new Float32Array(n * 3), ph = new Float32Array(n);
+    const palettes = [...new Set(PLAYERS.map((p) => p.flagColors.join(',')))].map((x) => x.split(','));
+    const col = new THREE.Color();
+    const flagM = new THREE.InstancedMesh(cloth, new THREE.ShaderMaterial({
+      uniforms: { uTime: this.uniforms.uTime, uExcite: this.uniforms.uExcite, uStand: this.uniforms.uStand, uBright: { value: Crowd.flagBrightness } },
+      vertexShader: `attribute vec3 aC1; attribute vec3 aC2; attribute vec3 aC3; attribute float aPh;
+        uniform float uTime, uExcite, uStand; varying vec3 vC; varying float vShade; varying vec2 vUv;
+        void main() {
+          vUv = uv; float u = uv.x;
+          vC = u < 0.333 ? aC1 : u < 0.667 ? aC2 : aC3;
+          vec3 p = position;
+          float amp = (0.035 + 0.09 * uExcite) * u;
+          float w = sin(u * 9.0 - uTime * (6.0 + 6.0 * uExcite) + aPh * 6.28);
+          p.z += w * amp; p.y += cos(u * 7.0 - uTime * 5.0 + aPh * 3.0) * amp * 0.35;
+          vShade = 0.72 + 0.28 * w;
+          // the arm swings the whole flag more when the crowd is excited; raised when standing
+          float sw = sin(uTime * (2.2 + 3.0 * uExcite) + aPh * 6.28) * (0.15 + 0.55 * uExcite);
+          float c = cos(sw), s = sin(sw);
+          p = vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z);
+          p.y += 0.25 * uStand;
+          gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `uniform float uBright; varying vec3 vC; varying float vShade; varying vec2 vUv;
+        void main() { float hem = smoothstep(0.0, 0.04, vUv.y) * smoothstep(1.0, 0.96, vUv.y); gl_FragColor = vec4(vC * vShade * (0.8 + 0.2 * hem) * uBright, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+      side: THREE.DoubleSide,
+    }), n);
+    const stick = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.012, 0.9, 5).translate(0, -0.25, 0), new THREE.MeshStandardMaterial({ color: '#d8d2c4', roughness: 0.7 }), n);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+    holders.forEach((s, i) => {
+      // above the spectator's hand, facing the court
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.ry + (Math.random() - 0.5) * 0.5);
+      const at = s.pos.clone().add(new THREE.Vector3(0, 1.55, 0));
+      m4.compose(at, q, new THREE.Vector3(1, 1, 1));
+      flagM.setMatrixAt(i, m4);
+      stick.setMatrixAt(i, m4);
+      const pal = palettes[(Math.random() * palettes.length) | 0];
+      col.set(pal[0]).toArray(c1, i * 3); col.set(pal[1]).toArray(c2, i * 3); col.set(pal[2]).toArray(c3, i * 3);
+      ph[i] = Math.random();
+    });
+    cloth.setAttribute('aC1', new THREE.InstancedBufferAttribute(c1, 3));
+    cloth.setAttribute('aC2', new THREE.InstancedBufferAttribute(c2, 3));
+    cloth.setAttribute('aC3', new THREE.InstancedBufferAttribute(c3, 3));
+    cloth.setAttribute('aPh', new THREE.InstancedBufferAttribute(ph, 1));
+    for (const m of [flagM, stick]) { m.frustumCulled = false; m.instanceMatrix.needsUpdate = true; this.group.add(m); }
   }
 
   private waveT = -1;

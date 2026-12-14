@@ -1,6 +1,6 @@
 import { Input, type Action } from '../core/input';
 import { Audio } from '../core/audio';
-import { PLAYERS, VENUES, DIFFICULTY, type PlayerDef, type VenueDef, type DifficultyId } from '../data/content';
+import { PLAYERS, VENUES, DIFFICULTY, atTime, type PlayerDef, type VenueDef, type DifficultyId } from '../data/content';
 import { Portraits } from '../render/portraits';
 import { Save } from '../core/save';
 import { loadCareer, rankOf, SEASON, CATEGORY } from '../game/career';
@@ -209,6 +209,7 @@ export function exhibitionSetup(onGo: (s: ExhibitionSetup) => void, onBack: () =
       <div class="opt" data-k="diff"><span>DIFICULDADE</span><span class="v"></span></div>
       <div class="opt" data-k="mode"><span>JOGADORES</span><span class="v"></span></div>
       <div class="opt" data-k="kind"><span>MODALIDADE</span><span class="v"></span></div>
+      <div class="opt" data-k="time"><span>HORÁRIO</span><span class="v"></span></div>
       <button class="item go">JOGAR!</button>
     </div><div class="hint"><b>←→</b> alterar <b>↑↓</b> navegar <b>ENTER</b> confirmar</div><button class="backbtn">◀ VOLTAR</button></div>`));
   const venues = [...el.querySelectorAll('.venue')] as HTMLElement[];
@@ -219,13 +220,15 @@ export function exhibitionSetup(onGo: (s: ExhibitionSetup) => void, onBack: () =
     (el.querySelector('[data-k="diff"] .v') as HTMLElement).textContent = DIFFICULTY[st.difficulty as DifficultyId].name.toUpperCase();
     (el.querySelector('[data-k="mode"] .v') as HTMLElement).textContent = st.twoPlayers ? '1P vs 2P (local)' : '1P vs COM';
     (el.querySelector('[data-k="kind"] .v') as HTMLElement).textContent = st.doubles ? 'DUPLAS' : 'SIMPLES';
+    (el.querySelector('[data-k="time"] .v') as HTMLElement).textContent = VENUES[vi].indoor ? 'ARENA COBERTA' : ({ day: 'DIA', sunset: 'ENTARDECER', night: 'NOITE' } as const)[st.time ?? 'day'];
   };
   const rows = [el.querySelector('.venues') as HTMLElement, ...el.querySelectorAll('.opt'), el.querySelector('.go') as HTMLElement] as HTMLElement[];
   paintV(); paintOpts();
-  venues.forEach((v, i) => v.addEventListener('click', () => { vi = i; paintV(); Audio.play('ui_move'); }));
+  venues.forEach((v, i) => v.addEventListener('click', () => { vi = i; paintV(); paintOpts(); Audio.play('ui_move'); }));
   const nav = navigable(rows, {
     onLeftRight: (i, d) => {
-      if (i === 0) { vi = (vi + d + VENUES.length) % VENUES.length; paintV(); }
+      if (i === 0) { vi = (vi + d + VENUES.length) % VENUES.length; paintV(); paintOpts(); }
+      else if (i === 6) { const ts = ['day', 'sunset', 'night'] as const; st.time = ts[(ts.indexOf(st.time ?? 'day') + d + 3) % 3]; }
       else if (i === 1) st.games = gamesOpts[(gamesOpts.indexOf(st.games) + d + gamesOpts.length) % gamesOpts.length];
       else if (i === 2) st.sets = st.sets === 1 ? 3 : 1;
       else if (i === 3) st.difficulty = diffs[(diffs.indexOf(st.difficulty as DifficultyId) + d + diffs.length) % diffs.length];
@@ -234,11 +237,11 @@ export function exhibitionSetup(onGo: (s: ExhibitionSetup) => void, onBack: () =
       paintOpts();
     },
     onConfirm: (i) => {
-      if (i !== 6 && i !== 0) return;
+      if (i !== 7 && i !== 0) return;
       st.venue = VENUES[vi].id;
       Save.flush();
       nav.off(); leave(el);
-      onGo({ venue: VENUES[vi], games: st.games, sets: st.sets as 1 | 3, difficulty: st.difficulty as DifficultyId, twoPlayers: st.twoPlayers, doubles: !!st.doubles });
+      onGo({ venue: atTime(VENUES[vi], st.time ?? 'day'), games: st.games, sets: st.sets as 1 | 3, difficulty: st.difficulty as DifficultyId, twoPlayers: st.twoPlayers, doubles: !!st.doubles });
     },
     onBack: () => { nav.off(); leave(el); onBack(); },
   });
