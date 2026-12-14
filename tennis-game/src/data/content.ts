@@ -11,6 +11,8 @@ export interface PlayerDef {
   body: 'm' | 'f';
   hair: string | null;
   beard?: boolean;
+  build?: number; // 0 magro · 1 atlético · 2 musculoso · 3 robusto · 4 alto (created players)
+  face?: number; // 0 oval · 1 quadrado · 2 longo · 3 redondo
   skin: 'light' | 'dark';
   skinTint: string;
   hairColor: string;

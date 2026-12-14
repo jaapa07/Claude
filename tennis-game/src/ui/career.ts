@@ -17,30 +17,43 @@ function mount(el: HTMLElement) {
 }
 
 // ------------------------------------------------------------------ create your player
-const HAIRS: Record<'m' | 'f', (string | null)[]> = { m: ['hair_simpleparted', 'hair_buzzed', 'hair_long', null], f: ['hair_long', 'hair_buns', 'hair_buzzed'] };
-const HAIR_NAMES: Record<'m' | 'f', string[]> = { m: ['CURTO', 'RASPADO', 'LONGO', 'CARECA'], f: ['LONGO', 'COQUE', 'RASPADO'] };
-const SKINS = ['#f5d9c4', '#e9c09a', '#d9a77c', '#a86b42', '#7a4a2c', '#5a3620'];
-const HAIRC = ['#111111', '#2b1a10', '#6b4a2a', '#c9a15a', '#e2c27a', '#a33a12'];
+// hair: model file (+ '#mohawk' for the cut built from the buzzed hair), name
+const HAIRS: Record<'m' | 'f', [string | null, string][]> = {
+  m: [['hair_simpleparted', 'CURTO CLÁSSICO'], ['hair_buzzed', 'RASPADO'], ['hair_long', 'LONGO'], ['hair_buns', 'COQUE'], ['hair_buzzed#mohawk', 'MOICANO'], [null, 'CARECA']],
+  f: [['hair_long', 'LONGO'], ['hair_buns', 'COQUE'], ['hair_simpleparted', 'CURTO'], ['hair_buzzedfemale', 'RASPADO'], ['hair_buzzedfemale#mohawk', 'MOICANO']],
+};
+const BUILD_NAMES = ['MAGRO', 'ATLÉTICO', 'MUSCULOSO', 'ROBUSTO', 'ALTO'];
+const BUILD_TIP = ['ágil', 'equilibrado', 'forte', 'potente', 'alcance'];
+// stat changes per build: power, speed, serve, volley, technique
+const BUILD_STATS = [[-4, 6, -2, 0, 2], [0, 0, 0, 0, 0], [6, -3, 2, -2, -1], [5, -5, 4, 0, -2], [0, -3, 6, 3, -2]];
+const FACE_NAMES = ['OVAL', 'QUADRADO', 'LONGO', 'REDONDO'];
+const SKINS = ['#f6dcc8', '#ecc6a4', '#ddb08a', '#c99470', '#a86b42', '#80502f', '#5a3620'];
+const HAIRC = ['#111111', '#2b1a10', '#4a2e1a', '#6b4a2a', '#8a6638', '#c9a15a', '#e2cf9a', '#a33a12', '#8c8c8c'];
 const COLORS = ['#ffffff', '#111111', '#c1121f', '#ff5a1f', '#ffd400', '#2a9d8f', '#0a7d32', '#1aa7ec', '#0b3a8c', '#8338ec', '#ff4d8d', '#f5c542'];
 
 export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void) {
-  const st = { name: t('Novo Talento'), country: 0, body: 'm' as 'm' | 'f', hair: 0, skin: 1, hairC: 1, shirt: 4, shorts: 8, shoes: 0, racket: 2 };
+  const st = { name: t('Novo Talento'), country: 0, body: 'm' as 'm' | 'f', build: 1, face: 0, hair: 0, beard: false, band: 0, skin: 1, hairC: 1, shirt: 4, shorts: 8, shoes: 0, racket: 2 };
   let ver = 0;
   const build = (): PlayerDef => {
     const c = COUNTRIES[st.country];
     const last = st.name.trim().split(/\s+/).pop() || 'TALENTO';
     return {
       id: `me_s${activeSlot()}_${Date.now().toString(36)}_${ver}`, name: st.name.trim() || t('Novo Talento'), short: last.toUpperCase().slice(0, 12), country: c.name, flag: c.code, flagColors: c.colors,
-      style: 'Revelação do circuito', body: st.body, hair: HAIRS[st.body][st.hair % HAIRS[st.body].length], skin: st.skin > 3 ? 'dark' : 'light', skinTint: SKINS[st.skin],
+      style: 'Revelação do circuito', body: st.body, build: st.build, face: st.face, hair: HAIRS[st.body][st.hair % HAIRS[st.body].length][0], beard: st.body === 'm' && st.beard,
+      headband: st.band ? COLORS[st.band - 1] : undefined, skin: st.skin > 3 ? 'dark' : 'light', skinTint: SKINS[st.skin],
       hairColor: HAIRC[st.hairC], shirt: COLORS[st.shirt], shirtAccent: st.shirt === 0 ? '#111111' : '#ffffff', shorts: COLORS[st.shorts], shoes: COLORS[st.shoes], socks: '#ffffff',
-      racket: COLORS[st.racket], sponsor: st.country % 6, stats: { power: 44, speed: 46, serve: 42, volley: 40, technique: 44 }, catchphrase: 'Um dia eu chego no topo.',
+      racket: COLORS[st.racket], sponsor: st.country % 6, stats: (([p, s, v, o, t]) => ({ power: 44 + p, speed: 46 + s, serve: 42 + v, volley: 40 + o, technique: 44 + t }))(BUILD_STATS[st.build]), catchphrase: 'Um dia eu chego no topo.',
     };
   };
   const rows: [string, string, (d: number) => void, () => string][] = [
     ['country', 'PAÍS', (d) => (st.country = (st.country + d + COUNTRIES.length) % COUNTRIES.length), () => COUNTRIES[st.country].name],
-    ['body', 'CORPO', () => { st.body = st.body === 'm' ? 'f' : 'm'; st.hair = 0; }, () => (st.body === 'm' ? 'MASCULINO' : 'FEMININO')],
-    ['hair', 'CABELO', (d) => { const n = HAIRS[st.body].length; st.hair = (st.hair + d + n) % n; }, () => HAIR_NAMES[st.body][st.hair % HAIRS[st.body].length]],
+    ['body', 'GÊNERO', () => { st.body = st.body === 'm' ? 'f' : 'm'; st.hair = 0; }, () => (st.body === 'm' ? 'MASCULINO' : 'FEMININO')],
+    ['build', 'BIOTIPO', (d) => (st.build = (st.build + d + 5) % 5), () => `${BUILD_NAMES[st.build]} <small>${BUILD_TIP[st.build]}</small>`],
+    ['face', 'ROSTO', (d) => (st.face = (st.face + d + 4) % 4), () => FACE_NAMES[st.face]],
+    ['hair', 'PENTEADO', (d) => { const n = HAIRS[st.body].length; st.hair = (st.hair + d + n) % n; }, () => HAIRS[st.body][st.hair % HAIRS[st.body].length][1]],
     ['hairc', 'COR DO CABELO', (d) => (st.hairC = (st.hairC + d + HAIRC.length) % HAIRC.length), () => `<i class="sw" style="background:${HAIRC[st.hairC]}"></i>`],
+    ['beard', 'BARBA', () => { st.beard = !st.beard; }, () => (st.body === 'f' ? '—' : st.beard ? 'COM BARBA' : 'SEM BARBA')],
+    ['band', 'FAIXA', (d) => (st.band = (st.band + d + COLORS.length + 1) % (COLORS.length + 1)), () => (st.band ? `<i class="sw" style="background:${COLORS[st.band - 1]}"></i>` : 'SEM FAIXA')],
     ['skin', 'PELE', (d) => (st.skin = (st.skin + d + SKINS.length) % SKINS.length), () => `<i class="sw" style="background:${SKINS[st.skin]}"></i>`],
     ['shirt', 'CAMISA', (d) => (st.shirt = (st.shirt + d + COLORS.length) % COLORS.length), () => `<i class="sw" style="background:${COLORS[st.shirt]}"></i>`],
     ['shorts', 'SHORT', (d) => (st.shorts = (st.shorts + d + COLORS.length) % COLORS.length), () => `<i class="sw" style="background:${COLORS[st.shorts]}"></i>`],
@@ -54,7 +67,7 @@ export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void
       <button class="item go">COMEÇAR CARREIRA</button></div></div>
     <div class="hint"><b>←→</b> alterar <b>↑↓</b> navegar <b>ENTER</b> confirmar</div><button class="backbtn">◀ VOLTAR</button></div>`));
   const input = el.querySelector('#pname') as HTMLInputElement;
-  const paint = () => { rows.forEach(([k, , , v]) => ((el.querySelector(`[data-k="${k}"] .v`) as HTMLElement).innerHTML = v())); ver++; MenuHooks.preview?.(build()); };
+  const paint = () => { rows.forEach(([k, , , v]) => ((el.querySelector(`[data-k="${k}"] .v`) as HTMLElement).innerHTML = v())); ver++; MenuHooks.preview?.(build(), true); };
   input.addEventListener('input', () => {
     // names show up in many HTML views: keep them to plain text
     const clean = input.value.replace(/[<>&"'`\\]/g, '');

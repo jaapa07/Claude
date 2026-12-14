@@ -162,7 +162,7 @@ export function mainMenu(cb: { arcade: () => void; career: () => void; exhibitio
 }
 
 // ------------------------------------------------------------------ player select
-export const MenuHooks: { preview: ((p: PlayerDef | null) => void) | null } = { preview: null };
+export const MenuHooks: { preview: ((p: PlayerDef | null, creator?: boolean) => void) | null } = { preview: null };
 
 export function playerSelect(title: string, onPick: (p: PlayerDef) => void, onBack: () => void, opts: { exclude?: string | string[]; who?: string } = {}) {
   const ex = ([] as string[]).concat(opts.exclude ?? []);

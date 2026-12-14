@@ -14,6 +14,59 @@ export interface OutfitColors {
 
 const SKIN_REF = new THREE.Color('#d9a27a');
 
+// ------------------------------------------------------------------ body builds & face shapes (created players)
+/** w = width/depth of the whole body, h = height, chest = extra chest/shoulder breadth. */
+export const BUILDS = [
+  { w: 0.88, h: 1.01, chest: 0.96 }, // magro
+  { w: 1.0, h: 1.0, chest: 1.0 }, // atlético
+  { w: 1.06, h: 1.0, chest: 1.13 }, // musculoso
+  { w: 1.16, h: 0.96, chest: 1.05 }, // robusto
+  { w: 0.96, h: 1.1, chest: 1.0 }, // alto
+];
+/** head scale x (width), y (height), z (depth) */
+export const FACES = [
+  [1, 1, 1], // oval
+  [1.1, 0.96, 1.03], // quadrado
+  [0.93, 1.09, 1.0], // longo
+  [1.09, 0.93, 1.07], // redondo
+];
+
+/** Mohawk: the buzzed cut keeps only a raised strip over the middle of the head. */
+const mohawkCache = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
+function mohawk(g: THREE.BufferGeometry) {
+  let out = mohawkCache.get(g);
+  if (out) return out;
+  const src = g.index ? g.toNonIndexed() : g.clone();
+  const pos = src.getAttribute('position'), nor = src.getAttribute('normal');
+  src.computeBoundingBox();
+  const bb = src.boundingBox!;
+  const cx = (bb.min.x + bb.max.x) / 2, half = (bb.max.x - bb.min.x) * 0.16, top = bb.max.y, span = bb.max.y - bb.min.y;
+  const keep: number[] = [];
+  for (let t = 0; t < pos.count; t += 3) {
+    let ok = true;
+    for (let k = 0; k < 3; k++) if (Math.abs(pos.getX(t + k) - cx) > half || pos.getY(t + k) < top - span * 0.85) ok = false;
+    if (ok) keep.push(t, t + 1, t + 2);
+  }
+  out = new THREE.BufferGeometry();
+  for (const name of Object.keys(src.attributes)) {
+    const a = src.getAttribute(name) as THREE.BufferAttribute;
+    const arr = new (a.array.constructor as any)(keep.length * a.itemSize);
+    keep.forEach((v, i) => { for (let c = 0; c < a.itemSize; c++) arr[i * a.itemSize + c] = a.array[v * a.itemSize + c]; });
+    out.setAttribute(name, new THREE.BufferAttribute(arr, a.itemSize, a.normalized));
+  }
+  // raise the strip: push out along the normal, more on top of the head
+  const p2 = out.getAttribute('position'), n2 = out.getAttribute('normal');
+  for (let i = 0; i < p2.count; i++) {
+    const up = THREE.MathUtils.clamp((p2.getY(i) - (top - span * 0.85)) / (span * 0.85), 0, 1);
+    const d = 0.004 + 0.022 * Math.sqrt(up) * (1 - Math.abs(p2.getX(i) - cx) / half * 0.6);
+    p2.setXYZ(i, p2.getX(i) + n2.getX(i) * d, p2.getY(i) + n2.getY(i) * d, p2.getZ(i) + n2.getZ(i) * d);
+  }
+  void nor;
+  out.computeBoundingSphere();
+  mohawkCache.set(g, out);
+  return out;
+}
+
 export function makeOutfitMaterial(src: THREE.MeshStandardMaterial, o: OutfitColors, instanced = false, fit = false): THREE.MeshStandardMaterial {
   const m = src.clone();
   const sponsorTex = Assets.t('textures/sponsor_atlas.webp');
@@ -184,7 +237,7 @@ export class Athlete {
   bones = new Map<string, THREE.Bone>();
   bodyMat: THREE.MeshStandardMaterial | null = null;
 
-  constructor(def: Pick<PlayerDef, 'body' | 'hair' | 'beard' | 'skinTint' | 'hairColor' | 'shirt' | 'shirtAccent' | 'shorts' | 'socks' | 'shoes' | 'headband' | 'sponsor' | 'racket'> & { suit?: boolean }, opts: { racket?: boolean; shadow?: boolean } = {}) {
+  constructor(def: Pick<PlayerDef, 'body' | 'hair' | 'beard' | 'skinTint' | 'hairColor' | 'shirt' | 'shirtAccent' | 'shorts' | 'socks' | 'shoes' | 'headband' | 'sponsor' | 'racket'> & { suit?: boolean; build?: number; face?: number }, opts: { racket?: boolean; shadow?: boolean } = {}) {
     const src = Assets.g(def.body === 'f' ? 'models/athlete_f.glb' : 'models/athlete_m.glb');
     this.model = SkeletonUtils.clone(src.scene);
     this.root.add(this.model);
@@ -212,7 +265,7 @@ export class Athlete {
         sm.material = m2;
       }
     });
-    const attachHair = (path: string) => {
+    const attachHair = (path: string, mohawkCut = false) => {
       const hg = Assets.g(path);
       const hairScene = SkeletonUtils.clone(hg.scene);
       hairScene.traverse((o) => {
@@ -220,7 +273,7 @@ export class Athlete {
         if (!hm.isSkinnedMesh || !bodyMesh) return;
         const bones = hm.skeleton.bones.map((b) => this.bones.get(b.name) ?? b);
         const skel = new THREE.Skeleton(bones, hm.skeleton.boneInverses);
-        const mesh = new THREE.SkinnedMesh(hm.geometry, (hm.material as THREE.MeshStandardMaterial).clone());
+        const mesh = new THREE.SkinnedMesh(mohawkCut ? mohawk(hm.geometry) : hm.geometry, (hm.material as THREE.MeshStandardMaterial).clone());
         const hmat = mesh.material as THREE.MeshStandardMaterial;
         hmat.color = new THREE.Color(def.hairColor).multiplyScalar(2.4);
         hmat.roughness = 0.65;
@@ -230,7 +283,11 @@ export class Athlete {
         mesh.bind(skel, bodyMesh.bindMatrix);
       });
     };
-    if (def.hair) attachHair(`models/${def.hair}.glb`);
+    if (def.hair) {
+      const [file, cut] = def.hair.split('#');
+      attachHair(`models/${file}.glb`); // a mohawk keeps the buzzed sides under the raised strip
+      if (cut === 'mohawk') attachHair(`models/${file}.glb`, true);
+    }
     if (def.beard) attachHair('models/hair_beard.glb');
 
     this.mixer = new THREE.AnimationMixer(this.model);
@@ -248,6 +305,15 @@ export class Athlete {
     this.neck = this.bones.get('neck_01') ?? null;
     this.head = this.bones.get('Head') ?? null;
     this.applyWeights();
+    // body build and face shape (created players)
+    const b = BUILDS[def.build ?? 1] ?? BUILDS[1], f = FACES[def.face ?? 0] ?? FACES[0];
+    if (b !== BUILDS[1] || f !== FACES[0]) {
+      this.model.scale.set(b.w, b.h, b.w);
+      const chest = this.bones.get('spine_03');
+      // keep the head's own proportions: undo the body/chest scale, then apply the face shape
+      this.shape = { chest: chest ? [b.chest, 1, b.chest * 0.97] : null, head: [f[0] / (b.w * (chest ? b.chest : 1)), f[1] / b.h, f[2] / (b.w * (chest ? b.chest * 0.97 : 1))] };
+      this.applyShape();
+    }
 
     if (opts.racket !== false) {
       const r = Assets.g('models/props/racket.glb').scene.clone(true);
@@ -296,6 +362,13 @@ export class Athlete {
   }
 
   static bh: BackhandData | null = null;
+  private shape: { chest: number[] | null; head: number[] } | null = null;
+  /** Bone scales for the build/face; animation clips reset them, so this runs after every mixer update. */
+  applyShape() {
+    if (!this.shape) return;
+    if (this.shape.chest) this.bones.get('spine_03')?.scale.fromArray(this.shape.chest);
+    this.head?.scale.fromArray(this.shape.head);
+  }
 
   /** Right hand joins the left on the grip and the racket follows the mirrored forehand path. */
   private applyTwoHand(t: number, w: number) {
@@ -492,6 +565,7 @@ export class Athlete {
     }
     this.applyWeights();
     this.mixer.update(dt);
+    this.applyShape();
     if (this.procedural) this.applyProcedural(dt, false);
     if (this.oneShotName === 'backhand' && this.oneShot) this.applyTwoHand(this.oneShot.time, this.shotW);
   }
@@ -587,6 +661,7 @@ export class Athlete {
       if (st) { a.time = st.t; a.setEffectiveWeight(st.w); } else a.setEffectiveWeight(0);
     }
     this.mixer.update(0);
+    this.applyShape();
     this.twist = s.twist; this.headYaw = s.hy; this.headPitch = s.hp; this.leanFwd = s.lf; this.leanSide = s.ls;
     const save = { lookAt: this.lookAt, chestYaw: this.chestYaw };
     this.lookAt = null; this.chestYaw = null;

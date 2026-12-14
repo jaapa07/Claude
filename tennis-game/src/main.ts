@@ -49,7 +49,7 @@ function clearShowcase() {
   if (session) session.ballHidden = false;
   if (session) { for (const p of session.match.players) p.athlete.root.visible = true; session.match.ball.mesh.visible = true; }
 }
-S.MenuHooks.preview = (p) => {
+S.MenuHooks.preview = (p, creator = false) => {
   if (!session || !session.opts.demo) return;
   if (!p) {
     clearShowcase();
@@ -58,7 +58,7 @@ S.MenuHooks.preview = (p) => {
   }
   if (showcase?.id === p.id) return;
   const wide = window.innerWidth >= 1000 && window.innerHeight >= 600;
-  if (!wide) return; // on phones the cards fill the screen; keep the arena orbit behind them
+  if (!wide && !creator) return; // on phones the cards fill the screen; keep the arena orbit behind them (the creator leaves room)
   clearShowcase();
   const a = new Athlete(p);
   a.root.position.copy(SHOW_AT);
@@ -69,7 +69,9 @@ S.MenuHooks.preview = (p) => {
   showcase = { a, id: p.id, t: 0 };
   for (const q of session.match.players) q.athlete.root.visible = false; // the demo rally steps aside
   const V = THREE.Vector3;
-  showcase.shot = { kind: 'track', from: new V(0.35, 1.25, SHOW_AT.z + 5.2), target: () => new V(-0.12, 0.98, SHOW_AT.z), fov: 30 };
+  // phones: the creator fills the left side, so the athlete stands further right
+  const dx = wide ? 0 : -1.15;
+  showcase.shot = { kind: 'track', from: new V(0.35 + dx, 1.25, SHOW_AT.z + 5.2), target: () => new V(-0.12 + dx, 0.98, SHOW_AT.z), fov: 30 };
   session.cam.set(showcase.shot, false);
 };
 function updateShowcase(dt: number) {
@@ -542,7 +544,7 @@ async function boot() {
     if (session.flow === 'intro' || session.flow === 'replay' || session.flow === 'matchEnd') session.requestSkip();
   }, { capture: true });
   // expose for automated tests
-  (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
+  (window as unknown as { __game: unknown }).__game = { get session() { return session; }, R, Athlete, PLAYERS, simulate: (sec: number) => { for (let t = 0; t < sec && session; t += 1 / 60) { session.update(1 / 60); Input.endFrame(); } },
     touch: (t: Parameters<typeof Input.setTouch>[0]) => Input.setTouch(t),
     demoDoubles: (i: number) => { endSession(); session = new Session(R, { p1: PLAYERS[0], p2: PLAYERS[1], partners: [PLAYERS[5], PLAYERS[6]], venue: VENUES[i], cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; },
     demoVenue: (i: number, time: 'day' | 'sunset' | 'night' = 'day') => { endSession(); session = new Session(R, { p1: PLAYERS[i * 2 % 8], p2: PLAYERS[(i * 2 + 1) % 8], venue: atTime(VENUES[i], time), cfg: defaultConfig(), difficulty: 'hard', p2Human: false }, S.ui()); session.skipIntro(); return 'ok'; } };

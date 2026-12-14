@@ -161,6 +161,7 @@ export async function renderPortraits(players: PlayerDef[]) {
       const act = a.actions.get(name)!;
       act.time = t * act.getClip().duration;
       a.mixer.update(0);
+      a.applyShape();
       a.root.updateMatrixWorld(true);
     };
     // head shot
