@@ -13,7 +13,7 @@ import { PLAYERS, VENUES, atTime, type PlayerDef, type VenueDef, type Difficulty
 import { defaultConfig, type MatchConfig } from './game/rules';
 import * as S from './ui/screens';
 import * as C from './ui/career';
-import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, loadCareer, newCareer, rankOf, rival, saveCareer, clearCareer, venueOf, type CareerData, type EventDef } from './game/career';
+import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, listCareers, setSlot, newCareer, rankOf, rival, saveCareer, clearCareer, venueOf, type CareerData, type EventDef } from './game/career';
 import { Portraits } from './render/portraits';
 import { initLang } from './core/i18n';
 import { isTouch, isMobile, enterFullscreen, registerServiceWorker, FpsGovernor } from './core/platform';
@@ -289,13 +289,23 @@ function startArcade(me: PlayerDef) {
 
 // ------------------------------------------------------------------ career (Circuito)
 function startCareer() {
-  const c = loadCareer();
-  if (c) { Portraits.has(c.me.id) ? careerHome(c) : renderPortraits([c.me]).then(() => careerHome(c)); return; }
-  C.createPlayer((me) => {
-    const nc = newCareer(me);
-    saveCareer(nc);
-    renderPortraits([me]).then(() => C.messagePanel('BEM-VINDO AO CIRCUITO', [`${me.name} começa como nº ${rankOf(nc.points)} do mundo.`, 'Vença Challengers para entrar nos torneios GOLD e nos Grand Slams.', 'Treine e ganhe partidas para evoluir seus atributos.'], 'VAMOS', () => careerHome(nc)));
+  // three career slots: continue one, or create a player in an empty one
+  const slots = listCareers();
+  const missing = slots.filter((c): c is CareerData => !!c && !Portraits.has(c.me.id)).map((c) => c.me);
+  const show = () => C.slotScreen(slots, (i) => {
+    setSlot(i);
+    const c = slots[i];
+    if (c) { careerHome(c); return; }
+    C.createPlayer((me) => {
+      const nc = newCareer(me);
+      saveCareer(nc);
+      renderPortraits([me]).then(() => C.messagePanel('BEM-VINDO AO CIRCUITO', [`${me.name} começa como nº ${rankOf(nc.points)} do mundo.`, 'Vença Challengers para entrar nos torneios GOLD e nos Grand Slams.', 'Treine e ganhe partidas para evoluir seus atributos.'], 'VAMOS', () => careerHome(nc)));
+    }, startCareer);
+  }, (i) => {
+    const c = slots[i]!;
+    C.confirmPanel('APAGAR CARREIRA?', [`A carreira de ${c.me.name} (nº ${rankOf(c.points)}, ${c.titles.length} título(s)) será apagada.`, 'Isso não pode ser desfeito.'], 'SIM, APAGAR', 'CANCELAR', () => { clearCareer(i); startCareer(); }, startCareer);
   }, toMenu);
+  if (missing.length) renderPortraits(missing).then(show); else show();
 }
 
 function careerHome(c: CareerData) {

@@ -110,17 +110,34 @@ export function drawOpponent(ev: EventDef, round: number, salt: number): PlayerD
   return rival(rank, salt + round * 13);
 }
 
-export const CAREER_KEY = 'gsa_career_v1';
-export function loadCareer(): CareerData | null {
+// ------------------------------------------------------------------ save slots (3 careers)
+export const SLOTS = 3;
+const OLD_KEY = 'gsa_career_v1';
+const slotKey = (i: number) => `gsa_career_slot_${i}`;
+let slot = (() => { try { return Math.min(SLOTS - 1, Math.max(0, +(localStorage.getItem('gsa_career_last') ?? 0) || 0)); } catch { return 0; } })();
+export const activeSlot = () => slot;
+export function setSlot(i: number) { slot = i; try { localStorage.setItem('gsa_career_last', String(i)); } catch { /* ignore */ } }
+
+function readSlot(i: number): CareerData | null {
   try {
-    const r = localStorage.getItem(CAREER_KEY);
+    // the single career of older versions moves into slot 1
+    if (i === 0 && !localStorage.getItem(slotKey(0)) && localStorage.getItem(OLD_KEY)) {
+      localStorage.setItem(slotKey(0), localStorage.getItem(OLD_KEY)!);
+      localStorage.removeItem(OLD_KEY);
+    }
+    const r = localStorage.getItem(slotKey(i));
     if (!r) return null;
     const c = JSON.parse(r) as CareerData;
     const plain = (x: string) => x.replace(/[<>&"'`\\]/g, '');
     c.me.name = plain(c.me.name); c.me.short = plain(c.me.short); // saves from before names were sanitized
+    // every slot's player needs its own id (portraits are cached by id)
+    if (!c.me.id.startsWith(`me_s${i}_`)) { c.me.id = `me_s${i}_${Date.now().toString(36)}`; localStorage.setItem(slotKey(i), JSON.stringify(c)); }
     return c;
   } catch { return null; }
 }
-export function clearCareer() { try { localStorage.removeItem(CAREER_KEY); } catch { /* ignore */ } }
-export function saveCareer(c: CareerData) { try { localStorage.setItem(CAREER_KEY, JSON.stringify(c)); } catch { /* ignore */ } }
+/** All slots (null = empty). */
+export function listCareers(): (CareerData | null)[] { return Array.from({ length: SLOTS }, (_, i) => readSlot(i)); }
+export function loadCareer(i = slot): CareerData | null { return readSlot(i); }
+export function clearCareer(i = slot) { try { localStorage.removeItem(slotKey(i)); } catch { /* ignore */ } }
+export function saveCareer(c: CareerData, i = slot) { try { localStorage.setItem(slotKey(i), JSON.stringify(c)); } catch { /* ignore */ } }
 export function venueOf(id: VenueDef['id']) { return VENUES.find((v) => v.id === id)!; }

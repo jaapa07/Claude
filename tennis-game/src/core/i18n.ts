@@ -106,6 +106,7 @@ const EXACT: Record<string, string> = {
   'GOLPE': 'SHOT', 'HORÁRIO': 'TIME OF DAY', 'DIA': 'DAY', 'ENTARDECER': 'SUNSET', 'NOITE': 'NIGHT', 'ARENA COBERTA': 'INDOOR ARENA',
   'NOVA CARREIRA': 'NEW CAREER', 'Apaga esta carreira e cria outro tenista': 'Deletes this career and creates another player', 'NOVA CARREIRA?': 'NEW CAREER?',
   'Isso não pode ser desfeito.': 'This cannot be undone.', 'SIM, APAGAR': 'YES, DELETE', 'CANCELAR': 'CANCEL',
+  'Escolha uma carreira': 'Choose a career', 'Crie um tenista': 'Create a player', 'APAGAR CARREIRA': 'DELETE CAREER', 'APAGAR CARREIRA?': 'DELETE CAREER?',
   'Circuito': 'Circuit', 'aberto': 'open', 'duplas': 'doubles', 'simples': 'singles',
   // ---- match HUD / calls
   'REPLAY': 'REPLAY', 'TOQUE PARA PULAR ▶▶': 'TAP TO SKIP ▶▶', 'ENTER PARA PULAR ▶▶': 'ENTER TO SKIP ▶▶', 'TROCA DE LADO': 'CHANGE OF ENDS',
@@ -118,6 +119,7 @@ const EXACT: Record<string, string> = {
 
 // text assembled from values: [pattern, replacement]
 const PATTERNS: [RegExp, string][] = [
+  [/^(\d+) título\(s\) · Temporada (\d+)$/, '$1 title(s) · Season $2'],
   [/^A carreira de (.+) \(nº (\d+), (\d+) título\(s\)\) será apagada\.$/, "$1's career (No. $2, $3 title(s)) will be deleted."],
   [/^Partida (\d+) de (\d+)$/, 'Match $1 of $2'],
   [/^Jogando com (.+)$/, 'Playing as $1'],

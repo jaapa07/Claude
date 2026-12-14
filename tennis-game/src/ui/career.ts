@@ -3,7 +3,7 @@ import { t } from '../core/i18n';
 import { Audio } from '../core/audio';
 import { PLAYERS, type PlayerDef } from '../data/content';
 import { Portraits } from '../render/portraits';
-import { CATEGORY, COUNTRIES, ROUND_NAMES, SEASON, rankOf, type CareerData, type EventDef } from '../game/career';
+import { activeSlot, CATEGORY, COUNTRIES, ROUND_NAMES, SEASON, rankOf, type CareerData, type EventDef } from '../game/career';
 import { navigable, ui, leave, MenuHooks } from './screens';
 
 const h = (html: string) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild as HTMLElement; };
@@ -30,7 +30,7 @@ export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void
     const c = COUNTRIES[st.country];
     const last = st.name.trim().split(/\s+/).pop() || 'TALENTO';
     return {
-      id: `me_${ver}`, name: st.name.trim() || t('Novo Talento'), short: last.toUpperCase().slice(0, 12), country: c.name, flag: c.code, flagColors: c.colors,
+      id: `me_s${activeSlot()}_${Date.now().toString(36)}_${ver}`, name: st.name.trim() || t('Novo Talento'), short: last.toUpperCase().slice(0, 12), country: c.name, flag: c.code, flagColors: c.colors,
       style: 'Revelação do circuito', body: st.body, hair: HAIRS[st.body][st.hair % HAIRS[st.body].length], skin: st.skin > 3 ? 'dark' : 'light', skinTint: SKINS[st.skin],
       hairColor: HAIRC[st.hairC], shirt: COLORS[st.shirt], shirtAccent: st.shirt === 0 ? '#111111' : '#ffffff', shorts: COLORS[st.shorts], shoes: COLORS[st.shoes], socks: '#ffffff',
       racket: COLORS[st.racket], sponsor: st.country % 6, stats: { power: 44, speed: 46, serve: 42, volley: 40, technique: 44 }, catchphrase: 'Um dia eu chego no topo.',
@@ -79,6 +79,38 @@ export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void
   });
   el.querySelector('.backbtn')!.addEventListener('click', () => { nav.off(); leave(el); MenuHooks.preview?.(null); onBack(); });
   paint();
+}
+
+// ------------------------------------------------------------------ career slots
+export function slotScreen(slots: (CareerData | null)[], onPick: (i: number) => void, onDelete: (i: number) => void, onBack: () => void) {
+  const card = (c: CareerData | null, i: number) => c
+    ? `<div class="slot"><div class="slot-n">${i + 1}</div><img src="${Portraits.get(c.me.id)?.head ?? ''}" alt=""/><div class="slot-body"><div class="slot-name">${esc(c.me.name)}</div><div class="slot-ctry">${c.me.country}</div>
+        <div class="slot-rank">Nº <b>${rankOf(c.points)}</b></div><div class="slot-line">${c.titles.length} título(s) · Temporada ${c.season}</div></div></div>`
+    : `<div class="slot empty"><div class="slot-n">${i + 1}</div><div class="slot-plus">+</div><div class="slot-name">NOVA CARREIRA</div><div class="slot-line">Crie um tenista</div></div>`;
+  const el = mount(h(`<div class="screen"><h1><span>CIRCUITO</span></h1><div class="sub">Escolha uma carreira</div>
+    <div class="slots">${slots.map(card).join('')}</div>
+    <div class="hint"><b>←→</b> escolher <b>ENTER</b> confirmar <b>ESC</b> voltar</div><button class="backbtn">◀ VOLTAR</button></div>`));
+  const items = [...el.querySelectorAll<HTMLElement>('.slot')];
+  const nav = navigable(items, {
+    columns: 3,
+    onConfirm: (i) => {
+      if (!slots[i]) { nav.off(); leave(el); onPick(i); return; }
+      // filled slot: continue or delete
+      nav.off();
+      choicePanel(`${slots[i]!.me.name}`, [['CONTINUAR', () => { leave(el); onPick(i); }], ['APAGAR CARREIRA', () => { leave(el); onDelete(i); }], ['VOLTAR', () => { leave(el); slotScreen(slots, onPick, onDelete, onBack); }]]);
+    },
+    onBack: () => { nav.off(); leave(el); onBack(); },
+  });
+  el.querySelector('.backbtn')!.addEventListener('click', () => { nav.off(); leave(el); onBack(); });
+}
+
+/** A small menu of actions. */
+export function choicePanel(title: string, options: [string, () => void][]) {
+  const el = mount(h(`<div class="overlay"><div class="panel confirm"><h2>${esc(title)}</h2>${options.map(([t]) => `<button class="item">${t}</button>`).join('')}</div></div>`));
+  const nav = navigable([...el.querySelectorAll<HTMLElement>('.item')], {
+    onConfirm: (i) => { nav.off(); leave(el); options[i][1](); },
+    onBack: () => { nav.off(); leave(el); options[options.length - 1][1](); },
+  });
 }
 
 // ------------------------------------------------------------------ career hub
