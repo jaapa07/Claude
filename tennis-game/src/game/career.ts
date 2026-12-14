@@ -121,5 +121,6 @@ export function loadCareer(): CareerData | null {
     return c;
   } catch { return null; }
 }
+export function clearCareer() { try { localStorage.removeItem(CAREER_KEY); } catch { /* ignore */ } }
 export function saveCareer(c: CareerData) { try { localStorage.setItem(CAREER_KEY, JSON.stringify(c)); } catch { /* ignore */ } }
 export function venueOf(id: VenueDef['id']) { return VENUES.find((v) => v.id === id)!; }

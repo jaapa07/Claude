@@ -13,7 +13,7 @@ import { PLAYERS, VENUES, atTime, type PlayerDef, type VenueDef, type Difficulty
 import { defaultConfig, type MatchConfig } from './game/rules';
 import * as S from './ui/screens';
 import * as C from './ui/career';
-import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, loadCareer, newCareer, rankOf, rival, saveCareer, venueOf, type CareerData, type EventDef } from './game/career';
+import { CATEGORY, SEASON, ROUND_NAMES, drawOpponent, loadCareer, newCareer, rankOf, rival, saveCareer, clearCareer, venueOf, type CareerData, type EventDef } from './game/career';
 import { Portraits } from './render/portraits';
 import { initLang } from './core/i18n';
 import { isTouch, isMobile, enterFullscreen, registerServiceWorker, FpsGovernor } from './core/platform';
@@ -311,6 +311,8 @@ function careerHome(c: CareerData) {
     evolve: () => C.evolveScreen(c, () => { saveCareer(c); careerHome(c); }),
     partner: () => C.partnerScreen(c, () => { saveCareer(c); careerHome(c); }),
     skip: () => { advanceWeek(c); careerHome(c); },
+    restart: () => C.confirmPanel('NOVA CARREIRA?', [`A carreira de ${c.me.name} (nº ${rankOf(c.points)}, ${c.titles.length} título(s)) será apagada.`, 'Isso não pode ser desfeito.'], 'SIM, APAGAR', 'CANCELAR',
+      () => { clearCareer(); startCareer(); }, () => careerHome(c)),
     quit: () => { saveCareer(c); toMenu(); },
   });
 }

@@ -82,7 +82,7 @@ export function createPlayer(onDone: (me: PlayerDef) => void, onBack: () => void
 }
 
 // ------------------------------------------------------------------ career hub
-export interface HubActions { play: () => void; friendly: () => void; train: () => void; evolve: () => void; partner: () => void; skip: () => void; quit: () => void }
+export interface HubActions { play: () => void; friendly: () => void; train: () => void; evolve: () => void; partner: () => void; skip: () => void; restart: () => void; quit: () => void }
 export function careerHub(c: CareerData, a: HubActions) {
   const rank = rankOf(c.points);
   const ev = SEASON[c.week];
@@ -109,13 +109,14 @@ export function careerHub(c: CareerData, a: HubActions) {
       <button class="item">EVOLUÇÃO<small>Distribua pontos nos atributos</small></button>
       <button class="item">PARCEIRO DE DUPLAS<small>${partner ? partner.name : 'Nenhum escolhido (sorteado no torneio)'}</small></button>
       <button class="item">PULAR SEMANA</button>
+      <button class="item">NOVA CARREIRA<small>Apaga esta carreira e cria outro tenista</small></button>
       <button class="item">SALVAR E SAIR</button>
     </div><button class="backbtn">◀ SAIR</button></div>`));
   const items = [...el.querySelectorAll<HTMLElement>('.cact .item')];
   const go = (f: () => void) => { nav.off(); leave(el); f(); };
   const nav = navigable(items, {
     isEnabled: (i) => !(i === 0 && locked),
-    onConfirm: (i) => go([a.play, a.friendly, a.train, a.evolve, a.partner, a.skip, a.quit][i]),
+    onConfirm: (i) => go([a.play, a.friendly, a.train, a.evolve, a.partner, a.skip, a.restart, a.quit][i]),
     onBack: () => go(a.quit),
   });
   el.querySelector('.backbtn')!.addEventListener('click', () => go(a.quit));
@@ -182,6 +183,15 @@ export function partnerScreen(c: CareerData, onBack: () => void) {
 }
 
 // ------------------------------------------------------------------ simple message panel
+/** Yes/no question; the safe answer is selected first. */
+export function confirmPanel(title: string, lines: string[], yes: string, no: string, onYes: () => void, onNo: () => void) {
+  const el = mount(h(`<div class="overlay"><div class="panel confirm"><div class="result-title lose">${title}</div>${lines.map((l) => `<p class="cmsg">${l}</p>`).join('')}<button class="item">${no}</button><button class="item danger">${yes}</button></div></div>`));
+  const nav = navigable([...el.querySelectorAll<HTMLElement>('.item')], {
+    onConfirm: (i) => { nav.off(); leave(el); (i === 1 ? onYes : onNo)(); },
+    onBack: () => { nav.off(); leave(el); onNo(); },
+  });
+}
+
 export function messagePanel(title: string, lines: string[], button: string, onOk: () => void, trophy = false) {
   // trophy: the cup and laurels from the art board, with the title on a ribbon below
   const head = trophy ? `<div class="trophy-head"><img src="assets/ui/icons/victory.webp" alt=""/><div class="ribbon"><span>${title}</span></div></div>` : `<div class="result-title">${title}</div>`;

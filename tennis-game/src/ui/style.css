@@ -544,3 +544,24 @@ body:has(.overlay) .touch, body:has(.screen) .touch { display: none !important; 
 .res-hero.art img { left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transform: skewX(4deg) scale(1.08); }
 .res-hero.art .rays { opacity: .5; }
 .fl svg, .flag svg { display: block; width: 100%; height: 100%; }
+/* career hub on phones: all 8 actions fit (descriptions only on the selected one) */
+@media (max-height: 520px) {
+  .cact { gap: 0 12px !important; margin-top: 4px !important; }
+  .cact .item { font-size: clamp(16px, 5.4vh, 24px); padding: 2px 14px 1px; }
+  .cact .item small { display: none; }
+  .cact .item.sel small { display: block; font-size: 11px; }
+  .chub { margin: 4px 0 4px !important; }
+}
+.panel.confirm { text-align: center; max-width: min(620px, 92vw); }
+@media (max-height: 520px) {
+  .chub .cevents .ev:nth-child(n+3) { display: none; }
+  .chub .cme img { width: 64px; height: 64px; }
+  .chub .crank b { font-size: 30px; }
+}
+@media (max-height: 520px) {
+  .screen.career { padding-top: 6px; padding-bottom: 4px; }
+  .screen.career h1 { margin-bottom: 0; }
+  .chub .cme { padding: 6px 12px; }
+  .chub .cname { font-size: 22px; }
+  .cact .item { font-size: clamp(15px, 4.8vh, 22px); }
+}
