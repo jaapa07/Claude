@@ -129,10 +129,10 @@ export function mainMenu(cb: { arcade: () => void; career: () => void; exhibitio
   const entries: [string, string, string, () => string, () => void][] = [
     ['CIRCUITO', 'Carreira: crie seu tenista e chegue ao nº 1', 'trophy', () => career
       ? `<h3>${esc(career.me.name)}</h3><div class="mm-big">Nº <b>${rankOf(career.points)}</b><small>do ranking</small></div>${row('Temporada', String(career.season))}${row('Próximo torneio', esc(SEASON[career.week]?.name ?? '—'))}${row('Categoria', SEASON[career.week] ? CATEGORY[SEASON[career.week].category].label : '—')}${row('Títulos', `<img class="mm-ico" src="assets/ui/icons/trophy.webp" alt=""/>${career.titles.length}`)}`
-      : `<h3>Sua carreira</h3><p>Crie um tenista único e comece no nº 300 do mundo. Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas.</p>`, cb.career],
+      : `<h3>Sua carreira</h3><p>Crie um tenista único e comece no nº 1000 do mundo. Futures, Challengers, GOLD 250/500/1000 e Grand Slams, em simples e duplas.</p>`, cb.career],
     ['ARCADE', 'Cinco partidas e o chefe final', 'joy', () => `<h3>Modo Arcade</h3><p>Cinco adversários em sequência, do fácil ao chefe final.</p>${row('Vitórias no Arcade', String(Save.data.arcadeWins))}${row('Chefe "El Muro"', Save.data.unlocked.includes('muro') ? '<img class="mm-ico" src="assets/ui/icons/crown.webp" alt=""/>DESBLOQUEADO' : 'bloqueado')}`, cb.arcade],
     ['EXIBIÇÃO', 'Regras, arena e adversário livres · 1P ou 2P', 'ball', () => `<h3>Partida livre</h3><p>Escolha arena, regras, adversário, simples ou duplas.</p>${row('Arena', venue.name)}${row('Regras', `${ex.sets === 1 ? 'Set único' : 'Melhor de 3'} · ${ex.games} ${ex.games === 1 ? 'game' : 'games'}`)}${row('Modo', `${ex.twoPlayers ? '1P vs 2P' : '1P vs COM'}${(ex as { doubles?: boolean }).doubles ? ' · duplas' : ''}`)}`, cb.exhibition],
-    ['TREINO', 'Minigame de precisão com alvos', 'target', () => `<h3>Treino de precisão</h3><p>60 segundos acertando os alvos. Combos multiplicam os pontos.</p>${row('Recorde', `${Save.data.records.trainingBest} pts`)}${row('Medalha', medalIcon(Save.data.records.trainingBest) + medal(Save.data.records.trainingBest))}`, cb.training],
+    ['TREINO', 'Minigames: precisão, máquina rápida e potência', 'target', () => `<h3>Treino</h3><p>Três minigames de 60 segundos: alvos, bolas rápidas e potência.</p>${row('Recorde', `${Save.data.records.trainingBest} pts`)}${row('Medalha', medalIcon(Save.data.records.trainingBest) + medal(Save.data.records.trainingBest))}`, cb.training],
     ['OPÇÕES', 'Áudio, gráficos e controles', 'gear', () => `<h3>Opções</h3>${row('Câmera', ({ tv: 'TV alta', arcade: 'Arcade', player: 'Atrás do jogador' } as Record<string, string>)[opts.camera] ?? opts.camera)}${row('Gráficos', ({ low: 'Baixa', medium: 'Média', high: 'Alta' } as Record<string, string>)[opts.quality] ?? opts.quality)}${row('Música', `${Math.round(opts.volume.music * 100)}%`)}${row('Assistência', opts.assist ? 'ligada' : 'desligada')}`, cb.options],
     ['CRÉDITOS', 'Assets e licenças', 'star', () => `<h3>Créditos</h3><p>Jogo original. Modelos, texturas, sons e músicas de bancos livres (CC0 / CC-BY), listados com seus autores.</p>`, cb.credits],
   ];
@@ -144,7 +144,11 @@ export function mainMenu(cb: { arcade: () => void; career: () => void; exhibitio
     'Saque: um toque lança a bola, outro no topo do medidor bate. O topo dá SAQUE PERFEITO.',
     'No saibro a bola quica alto e lenta; na grama, baixa e rápida.',
   ];
-  const el = mount(h(`<div class="menu"><div class="col"><img class="head" src="assets/ui/logo.svg"/>${entries.map(([t, sub, ic]) => `<button class="item">${svg(ic)}<span class="lbl">${t}</span><small>${sub}</small></button>`).join('')}</div>
+  // hero art: the illustrated stars take turns on the right side
+  const stars = PLAYERS.filter((p) => !p.unlock || Save.data.unlocked.includes(p.id));
+  let si = Math.floor(Math.random() * stars.length);
+  const heroImg = (p: PlayerDef) => `assets/ui/portraits/${p.id}_bust.webp`;
+  const el = mount(h(`<div class="menu"><div class="mm-hero"><img class="a" src="${heroImg(stars[si])}" alt=""/><img class="b" alt=""/><div class="mm-plate"><b>${stars[si].name}</b><span>${stars[si].country} · ${stars[si].style}</span></div></div><div class="col"><img class="head" src="assets/ui/logo.svg"/>${entries.map(([t, sub, ic]) => `<button class="item">${svg(ic)}<span class="lbl">${t}</span><small>${sub}</small></button>`).join('')}</div>
     <aside class="mm-side"><div class="mm-info"></div><div class="mm-tip"><b>DICA</b><span></span></div></aside>
     <div class="hint"><b>↑↓</b> escolher <b>ENTER</b> confirmar</div></div>`));
   const info = el.querySelector('.mm-info') as HTMLElement;
@@ -152,7 +156,23 @@ export function mainMenu(cb: { arcade: () => void; career: () => void; exhibitio
   let ti = Math.floor(Math.random() * tips.length);
   const nextTip = () => { tip.textContent = tips[ti++ % tips.length]; tip.classList.remove('in'); void tip.offsetWidth; tip.classList.add('in'); };
   nextTip();
-  const timer = setInterval(() => { if (!el.isConnected) { clearInterval(timer); return; } nextTip(); }, 6000);
+  const hero = el.querySelector('.mm-hero') as HTMLElement;
+  let front = hero.querySelector('img.a') as HTMLImageElement, back = hero.querySelector('img.b') as HTMLImageElement;
+  const plate = hero.querySelector('.mm-plate') as HTMLElement;
+  let beat = 0;
+  const nextHero = () => {
+    si = (si + 1) % stars.length;
+    const p = stars[si];
+    back.onload = () => {
+      back.classList.add('on'); front.classList.remove('on');
+      [front, back] = [back, front];
+      plate.innerHTML = `<b>${p.name}</b><span>${p.country} · ${p.style}</span>`;
+      plate.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,1,.3,1)' });
+    };
+    back.src = heroImg(p);
+  };
+  front.classList.add('on');
+  const timer = setInterval(() => { if (!el.isConnected) { clearInterval(timer); return; } if (beat++ % 2 === 0) nextHero(); else nextTip(); }, 4000);
   const items = [...el.querySelectorAll('.item')] as HTMLElement[];
   const nav = navigable(items, {
     start: Save.data.lastMenu ?? 0,
