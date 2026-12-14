@@ -1,0 +1,84 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,8,60,60,1555,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.22,0:00:00.44,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}TEM{\c&HFFFFFF&} GENTE VENDENDO
+Dialogue: 0,0:00:00.44,0:00:00.75,Cap,,0,0,0,,TEM {\c&H4DD8FF&}GENTE{\c&HFFFFFF&} VENDENDO
+Dialogue: 0,0:00:00.75,0:00:01.21,Cap,,0,0,0,,TEM GENTE {\c&H4DD8FF&}VENDENDO{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.21,0:00:01.52,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}CURSO{\c&HFFFFFF&} SOBRE O
+Dialogue: 0,0:00:01.52,0:00:01.83,Cap,,0,0,0,,CURSO {\c&H4DD8FF&}SOBRE{\c&HFFFFFF&} O
+Dialogue: 0,0:00:01.83,0:00:01.95,Cap,,0,0,0,,CURSO SOBRE {\c&H4DD8FF&}O{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.95,0:00:02.46,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ALGORITMO{\c&HFFFFFF&} DO X,
+Dialogue: 0,0:00:02.46,0:00:02.62,Cap,,0,0,0,,ALGORITMO {\c&H4DD8FF&}DO{\c&HFFFFFF&} X,
+Dialogue: 0,0:00:02.62,0:00:02.89,Cap,,0,0,0,,ALGORITMO DO {\c&H4DD8FF&}X,{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.89,0:00:03.35,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ENQUANTO{\c&HFFFFFF&} BOA PARTE
+Dialogue: 0,0:00:03.35,0:00:03.56,Cap,,0,0,0,,ENQUANTO {\c&H4DD8FF&}BOA{\c&HFFFFFF&} PARTE
+Dialogue: 0,0:00:03.56,0:00:03.87,Cap,,0,0,0,,ENQUANTO BOA {\c&H4DD8FF&}PARTE{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.87,0:00:04.04,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DO{\c&HFFFFFF&} CÓDIGO ESTÁ
+Dialogue: 0,0:00:04.04,0:00:04.40,Cap,,0,0,0,,DO {\c&H4DD8FF&}CÓDIGO{\c&HFFFFFF&} ESTÁ
+Dialogue: 0,0:00:04.40,0:00:04.67,Cap,,0,0,0,,DO CÓDIGO {\c&H4DD8FF&}ESTÁ{\c&HFFFFFF&}
+Dialogue: 0,0:00:04.67,0:00:04.84,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} GRAÇA NO
+Dialogue: 0,0:00:04.84,0:00:05.15,Cap,,0,0,0,,DE {\c&H4DD8FF&}GRAÇA{\c&HFFFFFF&} NO
+Dialogue: 0,0:00:05.15,0:00:05.32,Cap,,0,0,0,,DE GRAÇA {\c&H4DD8FF&}NO{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.32,0:00:06.12,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}GITHUB.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.62,0:00:06.73,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}O{\c&HFFFFFF&} REPOSITÓRIO MOSTRA
+Dialogue: 0,0:00:06.73,0:00:07.30,Cap,,0,0,0,,O {\c&H4DD8FF&}REPOSITÓRIO{\c&HFFFFFF&} MOSTRA
+Dialogue: 0,0:00:07.30,0:00:07.63,Cap,,0,0,0,,O REPOSITÓRIO {\c&H4DD8FF&}MOSTRA{\c&HFFFFFF&}
+Dialogue: 0,0:00:07.63,0:00:07.88,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}COMO{\c&HFFFFFF&} O FEED
+Dialogue: 0,0:00:07.88,0:00:07.99,Cap,,0,0,0,,COMO {\c&H4DD8FF&}O{\c&HFFFFFF&} FEED
+Dialogue: 0,0:00:07.99,0:00:08.24,Cap,,0,0,0,,COMO O {\c&H4DD8FF&}FEED{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.24,0:00:08.49,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PARA{\c&HFFFFFF&} VOCÊ É
+Dialogue: 0,0:00:08.49,0:00:08.74,Cap,,0,0,0,,PARA {\c&H4DD8FF&}VOCÊ{\c&HFFFFFF&} É
+Dialogue: 0,0:00:08.74,0:00:08.85,Cap,,0,0,0,,PARA VOCÊ {\c&H4DD8FF&}É{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.85,0:00:09.37,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}MONTADO:{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.37,0:00:09.66,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}BUSCA{\c&HFFFFFF&} OS POSTS,
+Dialogue: 0,0:00:09.66,0:00:09.82,Cap,,0,0,0,,BUSCA {\c&H4DD8FF&}OS{\c&HFFFFFF&} POSTS,
+Dialogue: 0,0:00:09.82,0:00:10.24,Cap,,0,0,0,,BUSCA OS {\c&H4DD8FF&}POSTS,{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.24,0:00:10.72,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}FILTRA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.72,0:00:10.83,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} UM MODELO
+Dialogue: 0,0:00:10.83,0:00:10.99,Cap,,0,0,0,,E {\c&H4DD8FF&}UM{\c&HFFFFFF&} MODELO
+Dialogue: 0,0:00:10.99,0:00:11.32,Cap,,0,0,0,,E UM {\c&H4DD8FF&}MODELO{\c&HFFFFFF&}
+Dialogue: 0,0:00:11.32,0:00:11.62,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PREVÊ{\c&HFFFFFF&} A CHANCE
+Dialogue: 0,0:00:11.62,0:00:11.73,Cap,,0,0,0,,PREVÊ {\c&H4DD8FF&}A{\c&HFFFFFF&} CHANCE
+Dialogue: 0,0:00:11.73,0:00:12.07,Cap,,0,0,0,,PREVÊ A {\c&H4DD8FF&}CHANCE{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.07,0:00:12.23,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} CADA AÇÃO
+Dialogue: 0,0:00:12.23,0:00:12.47,Cap,,0,0,0,,DE {\c&H4DD8FF&}CADA{\c&HFFFFFF&} AÇÃO
+Dialogue: 0,0:00:12.47,0:00:12.72,Cap,,0,0,0,,DE CADA {\c&H4DD8FF&}AÇÃO{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.72,0:00:13.36,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}SUA.{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.02,0:00:14.31,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ATÉ{\c&HFFFFFF&} OS PESOS
+Dialogue: 0,0:00:14.31,0:00:14.53,Cap,,0,0,0,,ATÉ {\c&H4DD8FF&}OS{\c&HFFFFFF&} PESOS
+Dialogue: 0,0:00:14.53,0:00:14.94,Cap,,0,0,0,,ATÉ OS {\c&H4DD8FF&}PESOS{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.94,0:00:15.35,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}ESTÃO{\c&HFFFFFF&} NO CÓDIGO:
+Dialogue: 0,0:00:15.35,0:00:15.58,Cap,,0,0,0,,ESTÃO {\c&H4DD8FF&}NO{\c&HFFFFFF&} CÓDIGO:
+Dialogue: 0,0:00:15.58,0:00:16.24,Cap,,0,0,0,,ESTÃO NO {\c&H4DD8FF&}CÓDIGO:{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.24,0:00:16.53,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}UMA{\c&HFFFFFF&} RESPOSTA PREVISTA
+Dialogue: 0,0:00:16.53,0:00:17.13,Cap,,0,0,0,,UMA {\c&H4DD8FF&}RESPOSTA{\c&HFFFFFF&} PREVISTA
+Dialogue: 0,0:00:17.13,0:00:17.74,Cap,,0,0,0,,UMA RESPOSTA {\c&H4DD8FF&}PREVISTA{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.74,0:00:18.09,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VALE{\c&HFFFFFF&} 5,
+Dialogue: 0,0:00:18.09,0:00:18.44,Cap,,0,0,0,,VALE {\c&H4DD8FF&}5,{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.44,0:00:18.72,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}UMA{\c&HFFFFFF&} CURTIDA 0,7,
+Dialogue: 0,0:00:18.72,0:00:19.26,Cap,,0,0,0,,UMA {\c&H4DD8FF&}CURTIDA{\c&HFFFFFF&} 0,7,
+Dialogue: 0,0:00:19.26,0:00:19.67,Cap,,0,0,0,,UMA CURTIDA {\c&H4DD8FF&}0,7,{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.67,0:00:19.83,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}E{\c&HFFFFFF&} UMA DENÚNCIA,
+Dialogue: 0,0:00:19.83,0:00:20.12,Cap,,0,0,0,,E {\c&H4DD8FF&}UMA{\c&HFFFFFF&} DENÚNCIA,
+Dialogue: 0,0:00:20.12,0:00:20.91,Cap,,0,0,0,,E UMA {\c&H4DD8FF&}DENÚNCIA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:20.91,0:00:21.33,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}MENOS{\c&HFFFFFF&} 234.
+Dialogue: 0,0:00:21.33,0:00:22.10,Cap,,0,0,0,,MENOS {\c&H4DD8FF&}234.{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.02,0:00:23.28,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}PARA{\c&HFFFFFF&} QUEM GOSTA
+Dialogue: 0,0:00:23.28,0:00:23.53,Cap,,0,0,0,,PARA {\c&H4DD8FF&}QUEM{\c&HFFFFFF&} GOSTA
+Dialogue: 0,0:00:23.53,0:00:23.84,Cap,,0,0,0,,PARA QUEM {\c&H4DD8FF&}GOSTA{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.84,0:00:24.00,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DE{\c&HFFFFFF&} TECNOLOGIA,
+Dialogue: 0,0:00:24.00,0:00:24.67,Cap,,0,0,0,,DE {\c&H4DD8FF&}TECNOLOGIA,{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.67,0:00:24.93,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}VALE{\c&HFFFFFF&} ESTUDAR DIRETO
+Dialogue: 0,0:00:24.93,0:00:25.33,Cap,,0,0,0,,VALE {\c&H4DD8FF&}ESTUDAR{\c&HFFFFFF&} DIRETO
+Dialogue: 0,0:00:25.33,0:00:25.67,Cap,,0,0,0,,VALE ESTUDAR {\c&H4DD8FF&}DIRETO{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.67,0:00:25.84,Cap,,0,0,0,,{\fscx108\fscy108\t(0,90,\fscx100\fscy100)}{\c&H4DD8FF&}DA{\c&HFFFFFF&} FONTE.
+Dialogue: 0,0:00:25.84,0:00:26.58,Cap,,0,0,0,,DA {\c&H4DD8FF&}FONTE.{\c&HFFFFFF&}

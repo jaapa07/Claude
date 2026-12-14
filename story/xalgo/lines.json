@@ -1,0 +1,32 @@
+{
+ "engine": "omnivoice",
+ "voice": "pm_alex",
+ "lang": "pt-br",
+ "ov_speed": 1.12,
+ "lines": [
+  {
+   "at": 0.2,
+   "text": "Tem gente vendendo curso sobre o algoritmo do X, enquanto boa parte do código está de graça no GitHub.",
+   "say": "Tem gente vendendo curso sobre o algoritmo do xis, enquanto boa parte do código está de graça no GitHub."
+  },
+  {
+   "at": 6.6,
+   "text": "O repositório mostra como o feed Para Você é montado: busca os posts, filtra, e um modelo prevê a chance de cada ação sua."
+  },
+  {
+   "at": 14.0,
+   "text": "Até os pesos estão no código: uma resposta prevista vale 5, uma curtida 0,7, e uma denúncia, menos 234.",
+   "say": "Até os pesos estão no código: uma resposta prevista vale cinco, uma curtida, zero vírgula sete, e uma denúncia, menos duzentos e trinta e quatro."
+  },
+  {
+   "at": 23.0,
+   "text": "Para quem gosta de tecnologia, vale estudar direto da fonte."
+  }
+ ],
+ "scenes": {
+  "hook": 6.4,
+  "pipeline": 7.4,
+  "pesos": 9.2,
+  "end": 7.0
+ }
+}
