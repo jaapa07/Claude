@@ -9,9 +9,9 @@ import type { PlayerDef } from '../data/content';
 export const Portraits = new Map<string, { head: string; body: string; art?: boolean; bust?: string; win?: string; lose?: string }>();
 
 /** Illustrated head portraits (art board) used instead of the 3D head shot where they exist. */
-const ART = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'liam', 'amara']);
+const ART = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'liam', 'amara', 'muro']);
 /** Players whose character sheet also gave a key-art bust and victory / defeat expressions. */
-const SHEET = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'amara']);
+const SHEET = new Set(['rafa', 'kenji', 'lukas', 'dmitri', 'mateo', 'amara', 'liam', 'muro']);
 
 let mainRenderer: THREE.WebGLRenderer | null = null;
 export function setPortraitRenderer(r: THREE.WebGLRenderer) { mainRenderer = r; }
