@@ -185,7 +185,7 @@ export function stamp(c, s, x, y, k, col = '#2e9e57', rot = -0.18) {
   c.strokeStyle = col; c.lineWidth = 12; c.font = '700 96px Oswald'; const wd = c.measureText(s).width + 60; c.beginPath(); c.roundRect(-wd / 2, -70, wd, 140, 16); c.stroke(); txt(c, s, 0, 4, '700 96px Oswald', col); c.restore();
 }
 // the video call, full screen in POV: a grid of tiles, each a crop of a stickman's own canvas; tiles = [{who, name, talk, off, hand, badge}]
-export function callScreen(c, tiles, { title = 'REUNIÃO DE ALINHAMENTO', clock = '1:40:12', agenda = null, t = 0 } = {}) {
+export function callScreen(c, tiles, { title = 'REUNIÃO DE ALINHAMENTO', clock = '1:40:12', agenda = null, agendaLabel = 'PAUTA', t = 0 } = {}) {
   c.save(); c.fillStyle = '#16181d'; c.fillRect(0, 0, 1080, 1920);
   c.fillStyle = '#22252c'; c.fillRect(0, 250, 1080, 110); txt(c, title, 40, 290, '700 40px Oswald', '#f3eee4', { align: 'left' }); txt(c, '● ' + clock, 40, 334, '700 30px "JetBrains Mono"', '#ff5a4f', { align: 'left' });
   const cols = 2, tw = 500, th = 400, x0 = 30, y0 = 390, gap = 20;
@@ -193,14 +193,15 @@ export function callScreen(c, tiles, { title = 'REUNIÃO DE ALINHAMENTO', clock 
     const x = x0 + (i % cols) * (tw + gap), y = y0 + Math.floor(i / cols) * (th + gap);
     c.save(); c.beginPath(); c.roundRect(x, y, tw, th, 22); c.clip();
     c.fillStyle = T.off ? '#2b2f37' : (T.bg || '#cfd8e0'); c.fillRect(x, y, tw, th);
-    if (T.off) { c.fillStyle = '#4a5160'; c.beginPath(); c.arc(x + tw / 2, y + th / 2 - 20, 70, 0, 7); c.fill(); txt(c, T.initials || '?', x + tw / 2, y + th / 2 - 18, '700 64px Oswald', '#cfd6e0'); txt(c, 'câmera desligada', x + tw / 2, y + th - 80, '700 28px "JetBrains Mono"', '#8b93a3'); }
+    if (T.gone) { c.fillStyle = '#1d2026'; c.fillRect(x, y, tw, th); txt(c, 'removido(a)', x + tw / 2, y + th / 2 - 10, '700 34px "JetBrains Mono"', '#ff5a4f'); txt(c, 'da reunião', x + tw / 2, y + th / 2 + 34, '700 28px "JetBrains Mono"', '#8b93a3'); }
+    else if (T.off) { c.fillStyle = '#4a5160'; c.beginPath(); c.arc(x + tw / 2, y + th / 2 - 20, 70, 0, 7); c.fill(); txt(c, T.initials || '?', x + tw / 2, y + th / 2 - 18, '700 64px Oswald', '#cfd6e0'); txt(c, 'câmera desligada', x + tw / 2, y + th - 80, '700 28px "JetBrains Mono"', '#8b93a3'); }
     else if (T.who) { const cv = T.who.cv; c.drawImage(cv, 46, 140, 420, 430, x + (tw - 440) / 2, y + 10, 440, 450); }
     c.restore();
     if (T.talk) { c.strokeStyle = '#4fe08a'; c.lineWidth = 10; c.beginPath(); c.roundRect(x, y, tw, th, 22); c.stroke(); }
-    c.fillStyle = 'rgba(0,0,0,0.55)'; c.beginPath(); c.roundRect(x + 16, y + th - 62, Math.min(tw - 32, 30 + T.name.length * 22), 46, 12); c.fill(); txt(c, T.name, x + 32, y + th - 38, '700 28px "JetBrains Mono"', '#ffffff', { align: 'left' });
+    if (T.gone) return; c.fillStyle = 'rgba(0,0,0,0.55)'; c.beginPath(); c.roundRect(x + 16, y + th - 62, Math.min(tw - 32, 30 + T.name.length * 22), 46, 12); c.fill(); txt(c, T.name, x + 32, y + th - 38, '700 28px "JetBrains Mono"', '#ffffff', { align: 'left' });
     if (T.hand) { c.save(); c.translate(x + tw - 70, y + 70); c.fillStyle = '#ffcc4d'; c.beginPath(); c.arc(0, 0, 46, 0, 7); c.fill(); c.strokeStyle = '#15171c'; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); for (const dx of [-16, -5, 6, 17]) { c.moveTo(dx, 8); c.lineTo(dx, -22); } c.moveTo(-26, 12); c.lineTo(-30, -2); c.stroke(); c.restore(); }
     if (T.badge) txt(c, T.badge, x + tw - 30, y + 40, '700 30px "JetBrains Mono"', '#ffcc4d', { align: 'right', stroke: 8 });
   });
-  if (agenda) { c.fillStyle = '#22252c'; c.beginPath(); c.roundRect(30, 1660, 1020, 120, 22); c.fill(); txt(c, 'PAUTA', 70, 1720, '700 40px Oswald', '#8b93a3', { align: 'left' }); txt(c, agenda, 1010, 1720, '700 64px "JetBrains Mono"', '#ffcc4d', { align: 'right' }); }
+  if (agenda) { c.fillStyle = '#22252c'; c.beginPath(); c.roundRect(30, 1660, 1020, 120, 22); c.fill(); txt(c, agendaLabel, 70, 1720, '700 40px Oswald', '#8b93a3', { align: 'left' }); txt(c, agenda, 1010, 1720, '700 64px "JetBrains Mono"', '#ffcc4d', { align: 'right' }); }
   c.restore();
 }

@@ -94,7 +94,7 @@ at(LS(14), (t, u) => { office(t, { d: POSE.calm }); const k = ease((t - LS(14)) 
 // ---------- the overlay ----------
 const tStart = 6000 + 12;                           // the meeting clock: 1:40:12 and ticking
 const meet = t => { const s = tStart + Math.floor(t); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
-const TOTAL = T.voice_end + 0.9;
+const TOTAL = Math.max(60, T.voice_end + 2.0);   // at least 60 s: Didi holds the look at the camera, then the loop
 const CHUNKS = chunkCaptions(T); window.CHUNKS = CHUNKS;
 window.TOTAL = TOTAL;
 window.seek = t => {

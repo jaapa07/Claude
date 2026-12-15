@@ -1,6 +1,6 @@
 # Didi Analista: contexto fixo da série
 
-Shorts de 60 s, cômicos e irônicos, sobre a vida de escritório. Formato em 4 blocos:
+Shorts de **no mínimo 60 s** (pode passar), cômicos e irônicos, sobre a vida de escritório. Formato em 4 blocos:
 **1. frase absurda → 2. alguém ri → 3. a virada (fato real) → 4. final irônico que emenda no começo (loop).**
 
 ## Tempo de cada bloco
@@ -54,6 +54,7 @@ Alterne os níveis e mantenha a média da semana perto de 5. Mostre o termômetr
 | `dia05/` | O e-mail que derrubou gigante | 🟢 2 | 1997: o "responder a todos" que travou o e-mail interno da Microsoft (lista Bedlam DL3) |
 | `dia06/` | O inventor da baia | 🔴 8 | Robert Propst criou o Action Office (anos 60), que virou o cubículo, e depois criticou o resultado |
 | `dia07/` | O relógio do joalheiro | 🔴 7 | 1888: Willard Bundy, joalheiro de Auburn (NY), patenteia o relógio de ponto |
+| `dia08/` | A família reestruturada | 🔴 9 | 2021: uma empresa americana de financiamento imobiliário demitiu cerca de 900 funcionários numa única chamada de vídeo |
 
 Média da semana: 5,5.
 
