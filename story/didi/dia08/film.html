@@ -65,17 +65,23 @@ function invite(k) {
   c.restore();
 }
 // the real fact: a grid of ~900 tiny tiles that all go dark
-function bigGrid(t) {
+function bigGrid(t, v = { z: 1, x: 540, y: 960 }) {
   const off = clamp((t - w(6, 'minutos') + 0.3) / 1.1);
   c.fillStyle = '#16181d'; c.fillRect(0, 0, 1080, 1920);
   const n = 30, sz = 34, gap = 2, x0 = (1080 - n * (sz + gap)) / 2, y0 = 420;
+  c.save(); c.translate(540, 960); c.scale(v.z, v.z); c.translate(-v.x, -v.y);
   for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) {
     const i = r * n + q, h = ((i * 2654435761) >>> 0) / 4294967296, x = x0 + q * (sz + gap), y = y0 + r * (sz + gap);
     const dark = h < off;
     c.fillStyle = dark ? '#22252c' : ['#cfd8e0', '#e6d7c3', '#d8e6cf', '#e0cfe0'][i % 4]; c.fillRect(x, y, sz, sz);
-    if (!dark) { c.fillStyle = '#15171c'; c.beginPath(); c.arc(x + sz / 2, y + sz / 2 - 2, 9, 0, 7); c.fill(); c.fillStyle = '#fbf4ea'; c.beginPath(); c.arc(x + sz / 2, y + sz / 2 - 2, 7, 0, 7); c.fill(); }
+    if (!dark) { c.fillStyle = '#15171c'; c.beginPath(); c.arc(x + sz / 2, y + sz / 2 - 2, 9, 0, 7); c.fill(); c.fillStyle = '#fbf4ea'; c.beginPath(); c.arc(x + sz / 2, y + sz / 2 - 2, 7, 0, 7); c.fill();
+      c.fillStyle = '#15171c'; c.fillRect(x + sz / 2 - 3.2, y + sz / 2 - 4, 1.6, 2.2); c.fillRect(x + sz / 2 + 1.6, y + sz / 2 - 4, 1.6, 2.2); c.fillRect(x + 5, y + sz - 6, sz - 10, 3); }
   }
-  const k = clamp((t - w(5, '900')) * 2.5);
+  c.restore();
+  if (v.year) { const k = clamp(v.year * 3); c.save(); c.globalAlpha = k; txt('2021', 540, 1600, `700 ${Math.round(260 + 20 * (1 - k))}px Oswald`, '#ffffff', { stroke: 22 }); c.restore(); }
+  if (v.timer !== undefined) { const s = Math.min(180, Math.floor(v.timer * 60)); c.save(); c.fillStyle = 'rgba(8,9,12,0.8)'; c.beginPath(); c.roundRect(300, 1500, 480, 150, 28); c.fill();
+    c.fillStyle = '#ff5a4f'; c.beginPath(); c.arc(360, 1575, 16, 0, 7); c.fill(); txt(`0${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 570, 1578, '700 100px "JetBrains Mono"', '#ffffff'); c.restore(); }
+  const k = v.count ? clamp((t - w(5, '900')) * 2.5) : 0;
   if (k > 0) { c.save(); c.globalAlpha = k; txt('≈ 900', 540, 1560, '700 190px Oswald', '#ff5a4f', { stroke: 18 }); txt('PESSOAS', 540, 1700, '700 80px Oswald', '#ffffff', { stroke: 12 }); c.restore(); }
 }
 
@@ -88,7 +94,14 @@ at(w(1, 'família'), (t, u) => { office(t, { v: POSE.point }); stage.aim([0.1, 1
 at(LS(2), (t, u) => { office(t, { n: POSE.laugh(t) }); stage.aim([0.5, 1.15, 1.1], [0.85, 0.95, -0.35], 46); });
 at(LS(3), (t, u) => { office(t); stage.aim(...CAM0); }, { invite: true });
 at(LS(4), (t, u) => { office(t, { d: { facing: 0, mood: 'pain', sweat: true, armL: [0.9, -1.2], armR: [-0.9, 1.2] } }); stage.aim([-0.85, 1.1, 0.95 - u * 0.06], [-0.9, 0.95, -0.35], 40); }, { sepia: t => clamp((t - (LE(4) - 0.4)) / 0.4) });
-at(LS(5), (t, u) => { office(t); }, { grid: true, fact: true, sepia: () => 1 });
+// the real fact, cut on the words: one face, pull back, all 900, pan, the call timer, the screens going dark
+const G5 = { sepia: () => 1, fact: true };
+at(LS(5), (t, u) => { office(t); }, { ...G5, grid: (t, u) => ({ z: 7.5 - u * 0.6, x: 558, y: 762, year: u }) });
+at(w(5, 'Uma'), (t, u) => { office(t); }, { ...G5, grid: (t, u) => ({ z: lerp(3.2, 1.6, ease(u / 2.35)), x: 400, y: 900 }) });
+at(w(5, '900'), (t, u) => { office(t); }, { ...G5, grid: (t, u) => ({ z: 1 + 0.03 * u, x: 540, y: 960, count: true }) });
+at(w(5, 'numa'), (t, u) => { office(t); }, { ...G5, grid: (t, u) => ({ z: 2.4, x: 760 - u * 60, y: 1150 - u * 25 }) });
+at(LS(6), (t, u) => { office(t); }, { ...G5, grid: (t, u) => ({ z: 1.05, x: 540, y: 900, timer: 3 * u / (w(6, 'minutos') - 0.1 - LS(6)) }) });
+at(w(6, 'minutos') - 0.1, (t, u) => { office(t); }, { ...G5, grid: (t, u) => ({ z: lerp(4.2, 5.0, u), x: 300, y: 640 }) });
 at(LS(7), (t, u) => { office(t); stage.aim([0.1, 1.95, -2.2 - u * 0.15], [0.1, 2.3, -4.42], 50); }, { sepia: t => 1 - clamp((t - LS(7)) / 0.35) });
 at(LS(8), (t, u) => { office(t); }, { call: true });
 at(w(10, 'Valdecir'), (t, u) => { office(t, { n: { facing: 0, mood: 'shock', sweat: true, armL: [-0.5, -2.3], armR: [0.5, 2.3] } }); stage.aim([0.5, 1.15, 1.1], [0.85, 0.95, -0.35], 46); });
@@ -109,7 +122,7 @@ window.seek = t => {
   stage.draw(t, { vignette: 0.35, bloomStrength: 0.35 });
   if (o.phone) phone(c, news, clamp((t - t0) * 4));
   if (o.invite) invite(t - t0);
-  if (o.grid) bigGrid(t);
+  if (o.grid) bigGrid(t, o.grid(t, t - t0));
   if (o.call) callScreen(c, tiles(t, { valdMood: o.valdMood }), { title: 'ALINHAMENTO RÁPIDO', clock: '0:0' + Math.min(3, Math.floor((t - LS(8)) / 8)) + ':' + String(Math.floor(t - LS(8)) % 60).padStart(2, '0'), agenda: 'REESTRUTURAÇÃO', agendaLabel: 'ASSUNTO', t });
   if (t >= w(13, 'removido') && t < LS(14)) stamp(c, 'REMOVIDO', 300, 600, (t - w(13, 'removido')) * 2, '#d93b30');
   sepia(c, o.sepia ? o.sepia(t) : 0);
