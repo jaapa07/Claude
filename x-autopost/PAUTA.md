@@ -12,7 +12,7 @@ O perfil agora e mais amplo: economia, as noticias mais comentadas dos
 ultimos 2 dias e tecnologia em geral. IA, ETL e integracao continuam, mas
 em pouca quantidade.
 
-Sao 17 posts por dia:
+Sao 19 posts por dia:
 
 - **3 de economia:** abertura do dia, economia no bolso e fechamento.
 - **4 de noticias que bombaram:** o assunto mais comentado das ultimas 48
@@ -23,13 +23,15 @@ Sao 17 posts por dia:
 - **1 de conexao.**
 - **1 opiniao impopular**, de qualquer assunto permitido.
 - **2 engracados sobre a vida** (ver "Posts engracados").
-- **2 de criacao de conteudo digital** (ver "Criacao de conteudo").
+- **3 de criacao de conteudo digital** (ver "Criacao de conteudo").
+- **1 viral da semana:** o que viralizou nas redes e por que funcionou (ver "Viral da semana").
 - **1 achado do GitHub:** um repositorio bom de verdade (ver "Achado do GitHub").
 - Integracao e dados: so no fio de sexta, 15h.
 
 | Execucao | Tipo de post                                                            |
 |----------|-------------------------------------------------------------------------|
 | 02h      | **Bombou no mundo:** a noticia internacional mais comentada das ultimas 48h (ver "Noticias que bombaram") |
+| 06h      | **Dica de criacao de conteudo:** uma dica pratica e rapida pra comecar o dia (ver "Criacao de conteudo") |
 | 07h      | **Economia, abertura:** o que mexe com o dia (dolar, juros, agenda, Focus, dado que sai hoje) |
 | 08h      | **Em alta agora:** o assunto que esta bombando nesta manha (ver "Em alta") |
 | 09h      | **Vida de dev e carreira:** mercado, salario, demissoes, entrevista, remoto, lideranca |
@@ -46,6 +48,7 @@ Sao 17 posts por dia:
 | 20h      | **Economia, fechamento:** dolar, Ibovespa, Copom, IPCA, PIB ou o dado do dia (ver "Economia do Brasil") |
 | 21h      | **Criacao de conteudo:** segundo post do dia, outro angulo (ver "Criacao de conteudo") |
 | 22h      | **Engracado sobre a vida:** fechando o dia com humor (ver "Posts engracados") |
+| 23h      | **Viral da semana:** um post, video ou trend que viralizou nos ultimos 7 dias, por que funcionou e como adaptar (ver "Viral da semana") |
 
 Fios semanais, no lugar do post do horario:
 
@@ -111,9 +114,11 @@ Regras:
 - Nao fingir acontecimento grave ou especifico (doenca, acidente, briga).
   Situacoes cotidianas genericas, como as dos exemplos, estao ok.
 
-## Criacao de conteudo (11h e 21h)
+## Criacao de conteudo (06h, 11h e 21h)
 
-Dois posts por dia sobre criar conteudo digital: para quem posta em X,
+Tres posts por dia sobre criar conteudo digital. O das 06h e sempre uma dica
+pratica e rapida, do tipo "faz isso hoje". Os das 11h e 21h podem ser dica
+ou opiniao. Publico: para quem posta em X,
 Instagram, TikTok, YouTube, LinkedIn ou faz newsletter. Dica pratica ou
 opiniao com lado, no mesmo tom curto e informal.
 
@@ -142,7 +147,7 @@ Regras:
   10 mil seguidores" ou numero de alcance que nao foi verificado.
 - Mudanca de plataforma ou de algoritmo so com fonte confirmada na
   pesquisa (blog oficial da plataforma ou imprensa confiavel).
-- Os dois posts do dia tratam de assuntos diferentes. Nao repetir dica dos
+- Os tres posts do dia tratam de assuntos diferentes. Nao repetir dica dos
   ultimos 30 dias.
 - Pergunta no fim em cerca de metade dos posts.
 
@@ -193,6 +198,40 @@ Exemplos do tom certo:
   só, e tem versão em português. https://github.com/jlevy/the-art-of-command-line"
 - "Tá em alta no GitHub hoje: um comando e ele diz quais modelos de IA rodam
   no seu computador. https://github.com/AlexsJones/llmfit"
+
+## Viral da semana (23h)
+
+Um post por dia sobre algo que viralizou nas redes nos ultimos 7 dias (X,
+Instagram, TikTok, YouTube, LinkedIn): um post, video, meme, formato ou
+trend. O post diz o que foi, por que funcionou e como alguem pode adaptar a
+ideia pro proprio conteudo.
+
+Como fazer:
+
+- Pesquise o que mais viralizou na semana: materias sobre trends e virais
+  (g1, Tecmundo, Canaltech, Olhar Digital, Exame, Meio & Mensagem, B9,
+  Tecnoblog), listas de trends do TikTok e do Instagram, assuntos em alta.
+- Confirme em pelo menos uma fonte que o viral existiu e o que ele era.
+  Numero de visualizacoes so entra se a fonte disser.
+- Descreva o viral pelo que ele e ("aquele video do...", "a trend do...").
+  Nada de mencionar perfis com @ nem expor pessoa comum que viralizou sem
+  querer.
+- Explique o mecanismo em uma frase: gancho, identificacao, humor,
+  polemica, formato simples de copiar, timing.
+- Termine com a dica de como adaptar ou com uma pergunta.
+
+Exemplos do tom certo:
+
+- "A trend da semana é só uma frase na tela e uma música. Funciona pq
+  qualquer um copia em 10 segundos. Formato fácil de repetir viraliza mais
+  que produção cara."
+- "O vídeo mais compartilhado da semana não tinha edição nenhuma. Era só
+  alguém contando uma história real. Autenticidade ainda ganha de câmera
+  boa."
+
+Fora sempre: viral de tragedia, briga, exposicao de pessoa, conteudo
+adulto, politica, religiao, futebol, desafio perigoso. Nao repita um viral
+ja comentado no historico.
 
 ## Nichos
 
