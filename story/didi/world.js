@@ -30,7 +30,7 @@ export function buildWorld(stage) {
     squirm: k => ({ facing: 0, mood: 'pain', sweat: true, look: [0.6 * Math.sin(k * 3), 0], lean: 0.06 * Math.sin(k * 9), armL: [0.4, -2.3], armR: [-0.4, 2.3] }),
     talk: k => ({ facing: 0, talk: Math.sin(k * 14), armL: [0.9, -1.2], armR: [-1.5 - 0.35 * Math.sin(k * 6), 0.7] }),
     laugh: k => ({ facing: 0, mood: 'laugh', lean: -0.08 + 0.04 * Math.sin(k * 18), headTilt: -0.1, armL: [-0.7, -1.5], armR: [0.7, 1.5] }),
-    hand: { facing: 0, mood: 'pain', sweat: true, armL: [0.4, -2.3], armR: [-2.9, 0.15] },          // raises a hand
+    hand: { facing: 0, mood: 'pain', sweat: true, armL: [-0.2, 0.1], armR: [2.45, 0.45] },          // raises a hand
     point: { facing: 0, talk: 0.6, armR: [-1.7, 0.1], armL: [0.9, -1.2] },
     cheer: { facing: 0, mood: 'laugh', armL: [-2.6, -0.2], armR: [2.6, 0.2] },
     sure: { facing: 0, mood: 'angry', lean: 0.1, armL: [0.9, -1.9], armR: [-0.9, 1.9] },                          // leaning in, determined
@@ -79,7 +79,7 @@ export function buildWorld(stage) {
     const glow = new THREE.PointLight('#bcd8ff', 0.25, 1.2, 2); glow.position.set(0, 0.4, -0.35); mon.add(glow);
     W.screens.push({ ...scr, cam, mon });
     g.add(box(0.36, 0.02, 0.13, '#2b2f36', 0.05, 0.745, 0.12));                       // keyboard
-    for (let i = 0; i < cups; i++) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 12), mat(['#f4f1ea', '#c8372d', '#2f6fd6'][i % 3])); cup.position.set(0.35 + i * 0.12, 0.8, 0.15 - (i % 2) * 0.1); cup.castShadow = true; g.add(cup); }
+    for (let i = 0; i < cups; i++) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 12), mat(['#f4f1ea', '#c8372d', '#2f6fd6'][i % 3])); cup.position.set((monX > 0 ? -0.6 : 0.35) + i * 0.12, 0.8, 0.15 - (i % 2) * 0.1); cup.castShadow = true; g.add(cup); }
     if (plaque) { const p = label(0.42, 0.1, (gg, w, h) => { gg.fillStyle = '#2b2f36'; gg.fillRect(0, 0, w, h); gg.fillStyle = '#e2b13c'; fit(gg, plaque, w / 2, h / 2 + 2, w - 16, 40); }); p.position.set(-0.3, 0.8, 0.36); g.add(p); }
     return g;
   };

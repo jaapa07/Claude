@@ -43,10 +43,11 @@ def chatter_line(text, line, path):
     v = spec.get("vozes", {}).get(line.get("voice", VOICE), {})
     ref = os.path.join(part, "..", v["ref"]) if not os.path.isabs(v["ref"]) else v["ref"]
     emo, cfg = float(line.get("emo", v.get("emo", 0.5))), float(line.get("cfg", v.get("cfg", 0.5)))
-    key = hashlib.sha1(json.dumps([text, ref, os.path.getmtime(ref), emo, cfg, spec.get("seed", 7)]).encode()).hexdigest()[:12]
+    seed = int(line.get("seed", spec.get("seed", 7)))
+    key = hashlib.sha1(json.dumps([text, ref, os.path.getmtime(ref), emo, cfg, seed]).encode()).hexdigest()[:12]
     cached = path + "." + key + ".wav"
     if not os.path.exists(cached):                          # CPU synthesis is slow: keep every take, re-voice only what changed
-        torch.manual_seed(spec.get("seed", 7))
+        torch.manual_seed(seed)
         m = chatterbox(); kw = dict(audio_prompt_path=ref, exaggeration=emo, cfg_weight=cfg)
         if spec.get("language_id", "en") != "en": kw["language_id"] = spec["language_id"]
         wav = m.generate(text, **kw); torchaudio.save(cached, wav.cpu(), m.sr)

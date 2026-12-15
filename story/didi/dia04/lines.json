@@ -75,7 +75,9 @@
   {
    "voice": "didi",
    "text": "Valdecir, posso ir rapidinho?",
-   "pause": 0.1
+   "pause": 0.1,
+   "say": "Seu Valdecí, posso ir rapidinho?",
+   "seed": 11
   },
   {
    "voice": "valdecir",
@@ -136,7 +138,9 @@
     "três": "yellow"
    },
    "pause": 0.2,
-   "cena": "Valdecir corre pelo corredor."
+   "cena": "Valdecir corre pelo corredor.",
+   "say": "Mas o Valdecí tomou três cafés.",
+   "seed": 11
   },
   {
    "voice": "narrador",
@@ -151,7 +155,11 @@
    "voice": "nando",
    "text": "Tô em reunião!",
    "pause": 0.5,
-   "cena": "Voz do Nando de dentro do banheiro."
+   "cena": "Voz do Nando de dentro do banheiro.",
+   "say": "Eu tô em reunião!",
+   "seed": 11,
+   "emo": 0.55,
+   "cfg": 0.5
   },
   {
    "voice": "didi",

@@ -60,7 +60,7 @@ at(w(3, 'Câmera'), (t, u) => { office(t); const m = monWorld(0); stage.aim([m[0
 // 7. legs crossed, shaking: from the side, the chair pulled back
 at(w(3, 'Perna'), (t, u) => { office(t, { d: POSE.legs(t), chairZ: -1.5, didiAt: [-0.9, SEAT, -1.3] }); stage.aim([-2.7, 0.85, -0.55], [-0.9, 0.6, -1.3], 52); });
 // 8. "posso ir rapidinho?": Didi raises his hand; the coordinator is right there in the back
-at(LS(4), (t, u) => { office(t, { d: POSE.hand }); stage.aim([-1.25, 1.25, 1.7 - u * 0.1], [0.4, 1.1, -1.8], 52); });
+at(LS(4), (t, u) => { office(t, { d: POSE.hand }); stage.aim([-0.25, 1.15, 1.45 - u * 0.1], [-0.95, 1.0, -0.4], 52); });
 // 9. "vamos alinhar": the call again, Didi's hand up
 at(LS(5), (t, u) => { office(t, { d: POSE.hand, v: POSE.talk(t) }); }, { call: t => ({ agenda: 'ITEM 3/14', tiles: [{ who: vald, name: 'Valdecir (coord.)', talk: true }, { who: didi, name: 'Didi Analista', hand: true }, { who: nando, name: 'Nando' }, { off: true, initials: 'RH', name: 'Patrícia RH' }, { off: true, initials: 'FN', name: 'Financeiro' }, { off: true, initials: 'TI', name: 'Suporte TI' }] }) });
 // 10. "depois do item 14": the coordinator points at the camera
@@ -79,9 +79,9 @@ at(LS(8), (t, u) => { office(t, { d: POSE.sure }); const k = ease(u / 1.6); stag
 at(LS(9), (t, u) => { office(t, { d: POSE.type(t * 2) }); }, { call: t => { const n = t >= w(9, 'Aprovadíssimo') ? 14 : t >= w(9, 'sete') ? 7 : t >= w(9, 'seis') ? 6 : 5; return { agenda: `ITEM ${n}/14`, tiles: [{ who: didi, name: 'Didi Analista', talk: true }, { who: vald, name: 'Valdecir (coord.)' }, { who: nando, name: 'Nando' }, { off: true, initials: 'RH', name: 'Patrícia RH' }, { off: true, initials: 'FN', name: 'Financeiro' }, { off: true, initials: 'TI', name: 'Suporte TI' }] }; },
   stamps: t => [[w(9, 'Aprovado'), 'APROVADO', 300, 980], [w(9, 'Aprovado', 1), 'APROVADO', 780, 1080], [w(9, 'Aprovadíssimo'), 'APROVADÍSSIMO', 540, 900]] });
 // 17. "que reunião produtiva!": the coordinator cheers
-at(LS(10), (t, u) => { office(t, { v: POSE.cheer, d: POSE.calm }); stage.aim([2.3, 1.35, -1.6], [2.6, 1.3, -3.25], 54); });
+at(LS(10), (t, u) => { office(t, { v: POSE.cheer, d: POSE.calm }); stage.aim([2.3, 1.15, -1.45], [2.6, 0.98, -3.25], 54); });
 // 18. "mas o Valdecir tomou três cafés": the three cups
-at(LS(11), (t, u) => { office(t, { v: POSE.calm }); stage.aim([3.25, 1.05, -2.2 - u * 0.05], [3.05, 0.82, -2.62], 40); });
+at(LS(11), (t, u) => { office(t, { v: POSE.calm }); stage.aim([1.75, 1.15, -1.85 - u * 0.05], [2.2, 0.85, -2.6], 50); });
 // 19. he runs down the corridor
 at(w(11, 'cafés') + 0.15, (t, u) => { Wd.use('hall'); place('hall', vald); vald.walk(u * 2.6, { speed: 2.6, facing: 1 }); vald.pose({ facing: 1, lean: 0.25, mood: 'pain', sweat: true, armL: [0.9, -1.6], armR: [-0.4, -1.4], feet: undefined, legL: [0.5 * Math.sin(u * 16), -0.4], legR: [-0.5 * Math.sin(u * 16), -0.4] }); vald.mesh.position.set(0.35, 0, Math.max(-4.0, -0.6 - u * 2.6)); stage.aim([-0.85, 1.4, -1.0], [0.6, 1.0, -4.2], 58); });
 // 20. "banheiro? ocupado.": the sign, the knob rattling
