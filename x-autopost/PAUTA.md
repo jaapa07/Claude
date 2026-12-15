@@ -177,19 +177,22 @@ Como escrever:
   GitHub que vale salvar:", "Tá em alta no GitHub hoje:", "Pra salvar,
   direto do GitHub:". Varie a abertura.
 - Depois, o nome do repositorio no formato dono/nome e o que ele faz.
-- Sem link: escreva o nome, nunca "github.com/...", porque o X transforma
-  em link e o post com link custa mais de 10 vezes mais caro.
-- De 100 a 220 caracteres, tom informal, pergunta no fim so as vezes.
+- **Com link:** este e o unico tipo de post que leva URL. Termine o post com
+  o endereco completo do repositorio, https://github.com/dono/nome, copiado
+  da pagina que voce abriu. Um link so, sempre o do repositorio, nunca
+  encurtado e nunca de outro site.
+- De 100 a 220 caracteres contando o link (o X conta qualquer link como 23
+  caracteres), tom informal, pergunta no fim so as vezes.
 
 Exemplos do tom certo:
 
 - "Achado do GitHub: public-apis/public-apis. Lista com centenas de APIs
-  gratuitas, separadas por tema. Quer treinar integração ou montar projeto
-  de portfólio? Começa por aqui."
-- "Repo do GitHub que vale salvar: jlevy/the-art-of-command-line. O terminal
-  inteiro resumido numa página só, e tem versão em português."
-- "Tá em alta no GitHub hoje: AlexsJones/llmfit. Um comando e ele diz quais
-  modelos de IA rodam no seu computador."
+  gratuitas, separadas por tema. Começa por aqui.
+  https://github.com/public-apis/public-apis"
+- "Repo do GitHub que vale salvar: o terminal inteiro resumido numa página
+  só, e tem versão em português. https://github.com/jlevy/the-art-of-command-line"
+- "Tá em alta no GitHub hoje: um comando e ele diz quais modelos de IA rodam
+  no seu computador. https://github.com/AlexsJones/llmfit"
 
 ## Nichos
 
@@ -629,7 +632,8 @@ Cada fio usa um tema diferente dos 4 fios anteriores do mesmo dia.
 - Primeira pessoa, opiniao com lado, sem jargao de marketing e sem vender
   produto.
 - Uma ideia por post. No maximo dois numeros, sempre com fonte leve.
-- Sem URLs em nenhum post. No maximo uma hashtag. Nada de emoji em
+- Sem URLs, exceto o link do repositorio no post do GitHub (13h). No
+  maximo uma hashtag. Nada de emoji em
   sequencia.
 - Nao opinar sobre partidos, candidatos ou governos, nem no post de
   economia.
