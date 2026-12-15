@@ -48,7 +48,8 @@
    "text": "Didi, e-mail não derruba nem a impressora.",
    "pause": 0.4,
    "cena": "[prova até 10s] A impressora apita ao fundo.",
-   "sfx": "risada_nando"
+   "say": "Rá, rá, rá! Didi, e-mail não derruba nem a impressora.",
+   "emo": 0.8
   },
   {
    "voice": "narrador",

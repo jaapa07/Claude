@@ -50,14 +50,16 @@
     "família": "yellow"
    },
    "pause": 0.1,
-   "sfx": "risada_valdecir"
+   "say": "Rá, rá, rá! Didi, baia é colaboração. Somos uma família!",
+   "emo": 0.8
   },
   {
    "voice": "nando",
    "text": "Família! Isso aí, chefe!",
    "pause": 0.4,
    "cena": "[prova até 10s]",
-   "sfx": "risada_nando"
+   "say": "Rá, rá, rá! Família! Isso aí, chefe!",
+   "emo": 0.8
   },
   {
    "voice": "narrador",

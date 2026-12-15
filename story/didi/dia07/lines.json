@@ -47,14 +47,16 @@
    "voice": "nando",
    "text": "Por isso que sair no horário custa caro!",
    "pause": 0.1,
-   "sfx": "risada_nando"
+   "say": "Rá, rá, rá! Por isso que sair no horário custa caro!",
+   "emo": 0.8
   },
   {
    "voice": "valdecir",
    "text": "Boa, Nando!",
    "pause": 0.4,
    "cena": "[prova até 10s] Os dois riem juntos.",
-   "sfx": "risada_valdecir"
+   "say": "Rá, rá, rá! Boa, Nando!",
+   "emo": 0.8
   },
   {
    "voice": "narrador",

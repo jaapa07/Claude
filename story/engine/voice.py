@@ -24,7 +24,33 @@ os.makedirs(os.path.join(part, "vo"), exist_ok=True); os.makedirs(MODELS, exist_
 def decode(path):
     return subprocess.run([FF, "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
 
-_k = _w = None
+_k = _w = _cb = None
+def chatterbox():
+    """Chatterbox (Resemble AI, open source): clones each character's voice from a short reference WAV.
+    lines.json: "engine": "chatterbox", "language_id": "pt", "vozes": {name: {"ref": path, "emo": exaggeration, "cfg": cfg_weight}}"""
+    global _cb
+    if _cb is None:
+        import torch
+        torch.set_num_threads(os.cpu_count() or 4)
+        if spec.get("language_id", "en") == "en":
+            from chatterbox.tts import ChatterboxTTS as M
+        else:
+            from chatterbox.mtl_tts import ChatterboxMultilingualTTS as M
+        _cb = M.from_pretrained(device="cuda" if torch.cuda.is_available() else "cpu")
+    return _cb
+def chatter_line(text, line, path):
+    import hashlib, torch, torchaudio
+    v = spec.get("vozes", {}).get(line.get("voice", VOICE), {})
+    ref = os.path.join(part, "..", v["ref"]) if not os.path.isabs(v["ref"]) else v["ref"]
+    emo, cfg = float(line.get("emo", v.get("emo", 0.5))), float(line.get("cfg", v.get("cfg", 0.5)))
+    key = hashlib.sha1(json.dumps([text, ref, os.path.getmtime(ref), emo, cfg, spec.get("seed", 7)]).encode()).hexdigest()[:12]
+    cached = path + "." + key + ".wav"
+    if not os.path.exists(cached):                          # CPU synthesis is slow: keep every take, re-voice only what changed
+        torch.manual_seed(spec.get("seed", 7))
+        m = chatterbox(); kw = dict(audio_prompt_path=ref, exaggeration=emo, cfg_weight=cfg)
+        if spec.get("language_id", "en") != "en": kw["language_id"] = spec["language_id"]
+        wav = m.generate(text, **kw); torchaudio.save(cached, wav.cpu(), m.sr)
+    return cached
 def kokoro():
     global _k
     if _k is None:
@@ -143,13 +169,15 @@ async def speak(i, line):
         import soundfile as sf
         a, sr = kokoro().create(text, voice=line.get("voice", VOICE), speed=float(line.get("speed", SPEED)), lang=spec.get("lang", "en-us"))
         sf.write(path + ".wav", a, sr); raw = decode(path + ".wav"); return raw, align(text, raw)
+    if engine == "chatterbox":
+        raw = decode(chatter_line(text, line, path)); return raw, align(text, raw)
     if engine == "edge":
         bounds = await edge(text, line.get("voice", VOICE), path + ".mp3"); return decode(path + ".mp3"), bounds
     offline(text, path + ".wav"); raw = decode(path + ".wav"); return raw, align(text, raw)
 
 async def main():
     global engine
-    order = {"kokoro": ["kokoro", "edge", "offline"], "edge": ["edge", "offline"], "offline": ["offline"]}[engine]
+    order = {"chatterbox": ["chatterbox"], "kokoro": ["kokoro", "edge", "offline"], "edge": ["edge", "offline"], "offline": ["offline"]}[engine]
     for engine in order:
         try:
             lead = spec.get("lead", 0.15)

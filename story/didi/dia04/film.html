@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Didi Analista — A reunião e a bexiga</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, SEAT, thermo, sepia, pill, stamp, callScreen } from '../world.js';
+const { THREE, clamp, lerp, ease, spring, hud, ruleSticker, chunkCaptions, drawCaptions, loadFonts } = S;
+S.LABELS.day = ''; S.LABELS.rule = 'PAUTA';
+const T = window.TIMING, LEVEL = 5;
+const w = (li, word, n = 0) => { const b = s => s.toLowerCase().replace(/[^\p{L}0-9]/gu, ''); let k = 0; for (const x of T.lines[li].words) if (b(x.w) === b(word) && k++ === n) return x.s; throw new Error(`word "${word}" not in line ${li}`); };
+const L0 = li => T.lines[li].words[0].s, LS = li => T.lines[li].start, LE = li => T.lines[li].end;
+const c = document.getElementById('film').getContext('2d');
+const stage = S.createStage(document.getElementById('film'));
+const Wd = buildWorld(stage);
+const { didi, vald, nando, POSE, at: put, place } = Wd;
+const COVER = location.hash === '#cover';
+stage.renderer.toneMappingExposure = 0.95;
+
+// where everyone sits
+const P = { didi: [-0.9, SEAT, -0.35], nando: [0.85, SEAT, -0.35], vald: [2.6, SEAT, -3.25] };
+const chair = Wd.deskDidi.userData.chair;
+function office(t, { d = POSE.squirm(t), n = POSE.type(t), v = POSE.talk(t), chairZ = -0.55, didiAt = P.didi } = {}) {
+  Wd.use('office'); place('office', didi, nando, vald);
+  chair.position.z = chairZ;
+  put(didi, ...didiAt, d); put(nando, ...P.nando, n); put(vald, ...P.vald, v);
+  Wd.clock(10, 40 + Math.floor(t / 20));
+  for (const s of Wd.screens) { const g = s.g; g.fillStyle = '#1d2026'; g.fillRect(0, 0, 320, 192); const cols = ['#cfd8e0', '#2b2f37', '#cfd8e0', '#2b2f37', '#cfd8e0', '#2b2f37']; cols.forEach((col, i) => { g.fillStyle = col; g.fillRect(10 + (i % 3) * 102, 14 + Math.floor(i / 3) * 86, 96, 80); }); g.strokeStyle = '#4fe08a'; g.lineWidth = 5; g.strokeRect(10, 14, 96, 80); s.tx.needsUpdate = true; s.cam.material.color.set(Math.floor(t * 2) % 2 ? '#33ff66' : '#1a8a3a'); }
+}
+const monWorld = (i, dz = 0, dy = 0) => { const m = Wd.screens[i].mon; m.updateMatrixWorld(true); return m.localToWorld(new THREE.Vector3(0, 0.4 + dy, -0.02 - dz)).toArray(); };
+const lerp3 = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
+
+// the opening frame (and the last one, so the loop joins)
+const CAM0 = [[-0.95, 1.2, 1.25], [-0.9, 1.0, -0.35], 46], CAM0b = [[-0.2, 1.55, 2.9], [-0.2, 0.95, -0.9], 60];
+
+// ---------- the shot list ----------
+const SH = [], at = (t0, f, o = {}) => SH.push([t0, f, o]);
+// 0. Didi squirms at his desk; pull out to show the open office (and the coordinator six metres away, on the same call)
+at(0, (t, u) => { office(t); const k = ease(u / 2.6); stage.aim(lerp3(CAM0[0], CAM0b[0], k), lerp3(CAM0[1], CAM0b[1], k), lerp(CAM0[2], CAM0b[2], k)); });
+// 1. "por causa de banheiro": close on his face
+at(w(0, 'banheiro') - 0.25, (t, u) => { office(t); stage.aim([-0.85, 1.1, 0.95 - u * 0.05], [-0.9, 0.95, -0.35], 40); });
+// 2. the coordinator laughs: the call, in POV
+at(LS(1), (t, u) => { office(t, { v: POSE.laugh(t) }); }, { call: t => ({ agenda: 'ITEM 1/14', tiles: [{ who: vald, name: 'Valdecir (coord.)', talk: true }, { who: didi, name: 'Didi Analista' }, { who: nando, name: 'Nando' }, { off: true, initials: 'RH', name: 'Patrícia RH' }, { off: true, initials: 'FN', name: 'Financeiro' }, { off: true, initials: 'TI', name: 'Suporte TI' }] }) });
+// 3. "faltam só 14 itens": the coordinator himself, at his desk
+at(w(1, 'Faltam'), (t, u) => { office(t, { v: POSE.point }); stage.aim([2.45, 1.15, -1.45 + u * 0.08], [2.6, 1.0, -3.25], 50); }, { sticker: [1, ['FALTAM SÓ', '14 ITENS']] });
+// 4. Nando laughs along
+at(LS(2), (t, u) => { office(t, { n: POSE.laugh(t) }); stage.aim([0.5, 1.15, 1.1], [0.85, 0.95, -0.35], 46); });
+// 5. 1h40: the wall clock
+at(LS(3), (t, u) => { office(t); stage.aim([-2.9, 1.95, -0.7 + u * 0.05], [-4.43, 2.1, -1.2], 50); });
+// 6. camera on: the webcam light, Didi's face lit by the screen
+at(w(3, 'Câmera'), (t, u) => { office(t); const m = monWorld(0); stage.aim([m[0] + 0.3, m[1] + 0.05, m[2] - 0.25], [-0.9, 0.95, -0.35], 50); });
+// 7. legs crossed, shaking: from the side, the chair pulled back
+at(w(3, 'Perna'), (t, u) => { office(t, { d: POSE.legs(t), chairZ: -1.5, didiAt: [-0.9, SEAT, -1.3] }); stage.aim([-2.7, 0.85, -0.55], [-0.9, 0.6, -1.3], 52); });
+// 8. "posso ir rapidinho?": Didi raises his hand; the coordinator is right there in the back
+at(LS(4), (t, u) => { office(t, { d: POSE.hand }); stage.aim([-1.25, 1.25, 1.7 - u * 0.1], [0.4, 1.1, -1.8], 52); });
+// 9. "vamos alinhar": the call again, Didi's hand up
+at(LS(5), (t, u) => { office(t, { d: POSE.hand, v: POSE.talk(t) }); }, { call: t => ({ agenda: 'ITEM 3/14', tiles: [{ who: vald, name: 'Valdecir (coord.)', talk: true }, { who: didi, name: 'Didi Analista', hand: true }, { who: nando, name: 'Nando' }, { off: true, initials: 'RH', name: 'Patrícia RH' }, { off: true, initials: 'FN', name: 'Financeiro' }, { off: true, initials: 'TI', name: 'Suporte TI' }] }) });
+// 10. "depois do item 14": the coordinator points at the camera
+at(w(5, 'Depois'), (t, u) => { office(t, { v: POSE.point, d: POSE.hand }); stage.aim([2.6, 1.15, -1.7 - u * 0.05], [2.6, 0.98, -3.25], 44); });
+// 11. "mas o Didi não estava inventando": Didi turns to camera; the picture fades to sepia
+at(LS(6), (t, u) => { office(t, { d: POSE.calm }); stage.aim([-0.9, 1.1, 1.25 - u * 0.12], [-0.9, 0.97, -0.35], 42); }, { sepia: t => clamp((t - (LE(6) - 0.45)) / 0.45) });
+// 12. the real fact: the courtroom
+at(LS(7), (t, u) => { Wd.use('court'); place('court', Wd.judge); put(Wd.judge, 0, 0.5, -2.75, POSE.gavel(0)); Wd.gavel.rotation.z = 0; stage.aim([0.4, 1.7, 2.6 - u * 0.25], [0.2, 1.4, -2.4], 56); }, { sepia: () => 1, fact: true });
+// 13. "condenou": the gavel comes down
+at(w(7, 'condenou') - 0.3, (t, u) => { Wd.use('court'); place('court', Wd.judge); const k = clamp(u / 0.3); put(Wd.judge, 0, 0.5, -2.75, POSE.gavel(k)); Wd.gavel.rotation.z = 1.2 * (1 - ease(k)); const sh = u > 0.3 && u < 0.6 ? 0.01 * Math.sin(u * 120) : 0; stage.aim([1.3 + sh, 1.6, -0.4], [0.25, 1.4, -2.3], 50); }, { sepia: () => 1, fact: true });
+// 14. "controlar a ida ao banheiro": the padlocked bathroom door
+at(w(7, 'controlar'), (t, u) => { Wd.use('court'); place('court'); stage.aim([2.0, 1.3, -1.2 - u * 0.25], [2.35, 1.05, -3.35], 48); }, { sepia: () => 1, fact: true });
+// 15. "portanto, o Didi achou um atalho": back in colour, a low push-in
+at(LS(8), (t, u) => { office(t, { d: POSE.sure }); const k = ease(u / 1.6); stage.aim([-0.9, lerp(0.75, 0.85, k), lerp(1.6, 1.0, k)], [-0.9, 1.0, -0.35], 48); }, { sepia: t => 1 - clamp((t - LS(8)) / 0.35) });
+// 16. "item cinco? aprovado": the call, the agenda racing
+at(LS(9), (t, u) => { office(t, { d: POSE.type(t * 2) }); }, { call: t => { const n = t >= w(9, 'Aprovadíssimo') ? 14 : t >= w(9, 'sete') ? 7 : t >= w(9, 'seis') ? 6 : 5; return { agenda: `ITEM ${n}/14`, tiles: [{ who: didi, name: 'Didi Analista', talk: true }, { who: vald, name: 'Valdecir (coord.)' }, { who: nando, name: 'Nando' }, { off: true, initials: 'RH', name: 'Patrícia RH' }, { off: true, initials: 'FN', name: 'Financeiro' }, { off: true, initials: 'TI', name: 'Suporte TI' }] }; },
+  stamps: t => [[w(9, 'Aprovado'), 'APROVADO', 300, 980], [w(9, 'Aprovado', 1), 'APROVADO', 780, 1080], [w(9, 'Aprovadíssimo'), 'APROVADÍSSIMO', 540, 900]] });
+// 17. "que reunião produtiva!": the coordinator cheers
+at(LS(10), (t, u) => { office(t, { v: POSE.cheer, d: POSE.calm }); stage.aim([2.3, 1.35, -1.6], [2.6, 1.3, -3.25], 54); });
+// 18. "mas o Valdecir tomou três cafés": the three cups
+at(LS(11), (t, u) => { office(t, { v: POSE.calm }); stage.aim([3.25, 1.05, -2.2 - u * 0.05], [3.05, 0.82, -2.62], 40); });
+// 19. he runs down the corridor
+at(w(11, 'cafés') + 0.15, (t, u) => { Wd.use('hall'); place('hall', vald); vald.walk(u * 2.6, { speed: 2.6, facing: 1 }); vald.pose({ facing: 1, lean: 0.25, mood: 'pain', sweat: true, armL: [0.9, -1.6], armR: [-0.4, -1.4], feet: undefined, legL: [0.5 * Math.sin(u * 16), -0.4], legR: [-0.5 * Math.sin(u * 16), -0.4] }); vald.mesh.position.set(0.35, 0, Math.max(-4.0, -0.6 - u * 2.6)); stage.aim([-0.85, 1.4, -1.0], [0.6, 1.0, -4.2], 58); });
+// 20. "banheiro? ocupado.": the sign, the knob rattling
+at(LS(12), (t, u) => { Wd.use('hall'); place('hall', vald); Wd.setOcc(true); put(vald, 0.75, 0, -4.15, POSE.knob); const kk = Math.sin(t * 70) * 0.006; stage.aim([-0.55 + kk, 1.45, -2.7], [0.95, 1.2, -4.45], 52); });
+// 21. inside: Nando, on the call, on the toilet
+at(LS(13), (t, u) => { Wd.use('bath'); place('bath', nando); put(nando, 0, -0.17, -0.8, POSE.sitLaptop); Wd.laptop.position.set(0, 0.62, -0.5); stage.aim([0, 1.05, 1.0 - u * 0.1], [0, 0.82, -0.8], 52); }, { stamps: t => [[w(13, 'reunião'), 'EM REUNIÃO', 540, 700]], stampCol: '#d93b30' });
+// 22. back to Didi, calm, looking at us: the camera slides back to the opening frame (the loop joins)
+at(LS(14), (t, u) => { office(t, { d: POSE.calm }); const k = ease((t - LS(14)) / (TOTAL - LS(14))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
+
+// ---------- the overlay ----------
+const tStart = 6000 + 12;                           // the meeting clock: 1:40:12 and ticking
+const meet = t => { const s = tStart + Math.floor(t); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const TOTAL = T.voice_end + 0.9;
+const CHUNKS = chunkCaptions(T); window.CHUNKS = CHUNKS;
+window.TOTAL = TOTAL;
+window.seek = t => {
+  if (COVER) return cover();
+  let i = 0; while (i + 1 < SH.length && t >= SH[i + 1][0]) i++;
+  const [t0, f, o] = SH[i]; f(t, t - t0);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.35 });
+  if (o.call) { const C = o.call(t); callScreen(c, C.tiles, { clock: meet(t), agenda: C.agenda, t }); }
+  if (o.stamps) for (const [ts, s, x, y] of o.stamps(t)) if (t >= ts) stamp(c, s, x, y, (t - ts) * 2, o.stampCol);
+  const sp = o.sepia ? o.sepia(t) : 0; sepia(c, sp);
+  if (o.fact) pill(c, 'FATO REAL', 330, '#8a5a2b', clamp((t - LS(7)) * 3));
+  if (o.sticker) { const [n, lines] = o.sticker; ruleSticker(c, '', lines, spring((t - t0) * 1.4), 560); }
+  if (!o.call && !o.fact) hud(c, 'REUNIÃO', meet(t));
+  thermo(c, LEVEL);
+  drawCaptions(c, CHUNKS, t);
+};
+function cover() {
+  const tt = 1.2; office(tt); stage.aim([-0.85, 1.1, 0.95], [-0.9, 0.95, -0.35], 40); stage.draw(tt, { vignette: 0.35, bloomStrength: 0.35 });
+  thermo(c, LEVEL); pill(c, 'DIDI ANALISTA', 330);
+  c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  for (const [s, y, col] of [['A REUNIÃO', 480, '#ffffff'], ['E A BEXIGA', 620, '#ffcc4d']]) { c.font = '700 140px Oswald'; c.lineWidth = 16; c.strokeStyle = '#0b0c0f'; c.strokeText(s, 540, y); c.fillStyle = col; c.fillText(s, 540, y); }
+  c.restore();
+}
+await loadFonts();
+window.seek(0);
+window.READY = true;
+</script>
+</body></html>

@@ -46,20 +46,21 @@
   {
    "voice": "valdecir",
    "text": "Didi, foco na pauta. Faltam só 14 itens.",
-   "say": "Didi, foco na pauta. Faltam só catorze itens.",
+   "say": "Rá, rá, rá! Didi, foco na pauta. Faltam só catorze itens.",
    "key": {
     "14": "red"
    },
    "pause": 0.1,
    "cena": "Valdecir ri antes de falar.",
-   "sfx": "risada_valdecir"
+   "emo": 0.8
   },
   {
    "voice": "nando",
    "text": "Catorze! Boa, chefe!",
    "pause": 0.4,
    "cena": "Nando ri e concorda. [prova até 10s]",
-   "sfx": "risada_nando"
+   "say": "Rá, rá, rá! Catorze! Boa, chefe!",
+   "emo": 0.8
   },
   {
    "voice": "narrador",
