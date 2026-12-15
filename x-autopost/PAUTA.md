@@ -12,7 +12,7 @@ O perfil agora e mais amplo: economia, as noticias mais comentadas dos
 ultimos 2 dias e tecnologia em geral. IA, ETL e integracao continuam, mas
 em pouca quantidade.
 
-Sao 16 posts por dia:
+Sao 17 posts por dia:
 
 - **3 de economia:** abertura do dia, economia no bolso e fechamento.
 - **4 de noticias que bombaram:** o assunto mais comentado das ultimas 48
@@ -24,6 +24,7 @@ Sao 16 posts por dia:
 - **1 opiniao impopular**, de qualquer assunto permitido.
 - **2 engracados sobre a vida** (ver "Posts engracados").
 - **2 de criacao de conteudo digital** (ver "Criacao de conteudo").
+- **1 achado do GitHub:** um repositorio bom de verdade (ver "Achado do GitHub").
 - Integracao e dados: so no fio de sexta, 15h.
 
 | Execucao | Tipo de post                                                            |
@@ -35,6 +36,7 @@ Sao 16 posts por dia:
 | 10h      | **Bombou no Brasil:** a noticia brasileira mais comentada das ultimas 48h |
 | 11h      | **Criacao de conteudo:** dica ou opiniao sobre criar conteudo digital (ver "Criacao de conteudo") |
 | 12h      | **Engracado sobre a vida:** humor do dia a dia de adulto (ver "Posts engracados") |
+| 13h      | **Achado do GitHub:** um repositorio que vale salvar, classico ou em alta no dia (ver "Achado do GitHub") |
 | 14h      | **IA:** a novidade de IA mais relevante, so uma por dia (ver "Novidades de IA") |
 | 15h      | **Economia no bolso:** preco, juros, imposto, Pix, credito, salario, consumo |
 | 16h      | **Conexao:** chamar um publico para conversar (ver "Posts de conexao") |
@@ -143,6 +145,51 @@ Regras:
 - Os dois posts do dia tratam de assuntos diferentes. Nao repetir dica dos
   ultimos 30 dias.
 - Pergunta no fim em cerca de metade dos posts.
+
+## Achado do GitHub (13h)
+
+Um post por dia indicando um repositorio do GitHub que vale a pena. O post
+deixa claro que e do GitHub e diz em poucas palavras o que o projeto faz e
+por que vale salvar.
+
+Como escolher:
+
+- Alterne entre dois tipos, um por dia:
+  - **Classico atemporal:** listas e projetos que todo mundo de tech deveria
+    conhecer (APIs gratuitas, roadmaps de estudo, guias de terminal, system
+    design, tutoriais por projeto, livros e cursos gratuitos, ferramentas de
+    produtividade).
+  - **Em alta hoje:** um projeto da pagina de tendencias do GitHub
+    (github.com/trending) que tenha uso pratico e chame atencao.
+- Abra a pagina do repositorio (WebFetch) antes de escrever, para confirmar
+  que ele existe, o nome exato no formato dono/nome, e o que ele faz. Numero
+  de estrelas so entra se foi lido na pagina na hora.
+- Nao repita nenhum repositorio dos ultimos 90 dias (ver historico do X).
+
+Fica de fora sempre: conteudo adulto, pirataria, ferramenta para usar de
+graca um servico pago ou burlar limite, ferramenta de invasao ou de roubo
+de conta, cripto suspeita, e qualquer coisa que pareca golpe. Na duvida,
+pegue outro.
+
+Como escrever:
+
+- Comece deixando claro que e do GitHub: "Achado do GitHub:", "Repo do
+  GitHub que vale salvar:", "Tá em alta no GitHub hoje:", "Pra salvar,
+  direto do GitHub:". Varie a abertura.
+- Depois, o nome do repositorio no formato dono/nome e o que ele faz.
+- Sem link: escreva o nome, nunca "github.com/...", porque o X transforma
+  em link e o post com link custa mais de 10 vezes mais caro.
+- De 100 a 220 caracteres, tom informal, pergunta no fim so as vezes.
+
+Exemplos do tom certo:
+
+- "Achado do GitHub: public-apis/public-apis. Lista com centenas de APIs
+  gratuitas, separadas por tema. Quer treinar integração ou montar projeto
+  de portfólio? Começa por aqui."
+- "Repo do GitHub que vale salvar: jlevy/the-art-of-command-line. O terminal
+  inteiro resumido numa página só, e tem versão em português."
+- "Tá em alta no GitHub hoje: AlexsJones/llmfit. Um comando e ele diz quais
+  modelos de IA rodam no seu computador."
 
 ## Nichos
 
