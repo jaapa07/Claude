@@ -37,7 +37,7 @@ const lerp3 = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
 const CAM0 = [[-0.95, 1.2, 1.25], [-0.9, 1.0, -0.35], 46], CAM0b = [[-0.2, 1.55, 2.9], [-0.2, 0.95, -0.9], 60];
 
 // who is still on the call at time t
-const GONE = () => ({ rh: w(9, 'menor'), nando: w(10, 'caiu'), fn: L0(11) + 0.4, ti: w(11, 'somem'), vald: w(13, 'removido') });
+const GONE = () => ({ rh: w(9, 'menor'), nando: w(10, 'caiu'), fn: L0(11) + 0.4, ti: w(11, 'sumindo'), vald: w(13, 'removido') });
 function tiles(t, { valdMood = null } = {}) {
   const G = GONE();
   vald.pose(valdMood || POSE.talk(t)); nando.pose(t >= w(10, 'Valdecir') ? { facing: 0, mood: 'shock' } : POSE.desk); didi.pose(t >= LS(14) ? POSE.calm : { facing: 0, mood: 'pain', sweat: true });

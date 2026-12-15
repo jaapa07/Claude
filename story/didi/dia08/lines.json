@@ -1,174 +1,179 @@
 {
- "titulo": "A família reestruturada",
- "termometro": 9,
- "engine": "chatterbox",
- "lang": "pt-br",
- "language_id": "pt",
- "align": "estimate",
- "voice": "narrador",
- "speed": 1.0,
- "vozes": {
-  "didi": {
-   "ref": "vozes/didi.wav",
-   "emo": 0.4,
-   "cfg": 0.5,
-   "perfil": "calmo, seco, deadpan"
+  "titulo": "A família reestruturada",
+  "termometro": 9,
+  "engine": "chatterbox",
+  "lang": "pt-br",
+  "language_id": "pt",
+  "align": "estimate",
+  "voice": "narrador",
+  "speed": 1.0,
+  "vozes": {
+    "didi": {
+      "ref": "vozes/didi.wav",
+      "emo": 0.4,
+      "cfg": 0.5,
+      "perfil": "calmo, seco, deadpan"
+    },
+    "valdecir": {
+      "ref": "vozes/valdecir.wav",
+      "emo": 0.7,
+      "cfg": 0.4,
+      "perfil": "animado, corporativo, 'vamos alinhar'"
+    },
+    "nando": {
+      "ref": "vozes/nando.wav",
+      "emo": 0.75,
+      "cfg": 0.4,
+      "perfil": "risonho, puxa-saco"
+    },
+    "narrador": {
+      "ref": "vozes/narrador.wav",
+      "emo": 0.5,
+      "cfg": 0.5,
+      "perfil": "documentário, sério (o 'fato real')"
+    }
   },
-  "valdecir": {
-   "ref": "vozes/valdecir.wav",
-   "emo": 0.7,
-   "cfg": 0.4,
-   "perfil": "animado, corporativo, 'vamos alinhar'"
-  },
-  "nando": {
-   "ref": "vozes/nando.wav",
-   "emo": 0.75,
-   "cfg": 0.4,
-   "perfil": "risonho, puxa-saco"
-  },
-  "narrador": {
-   "ref": "vozes/narrador.wav",
-   "emo": 0.5,
-   "cfg": 0.5,
-   "perfil": "documentário, sério (o 'fato real')"
-  }
- },
- "lines": [
-  {
-   "voice": "didi",
-   "text": "Já demitiram 900 pessoas numa chamada de vídeo.",
-   "say": "Já demitiram novecentas pessoas numa chamada de vídeo.",
-   "key": {
-    "900": "red"
-   },
-   "pause": 0.2,
-   "cena": "Didi na mesa, lendo no celular."
-  },
-  {
-   "voice": "valdecir",
-   "text": "Didi, aqui ninguém demite ninguém. Somos uma família!",
-   "say": "Rá, rá, rá! Didi, aqui ninguém demite ninguém. Somos uma família!",
-   "key": {
-    "família": "yellow"
-   },
-   "pause": 0.1,
-   "cena": "Valdecir ri, aponta a placa da parede.",
-   "emo": 0.8
-  },
-  {
-   "voice": "nando",
-   "text": "Família!",
-   "say": "Rá, rá! Família!",
-   "pause": 0.4,
-   "cena": "Nando concorda. [prova até 10s]",
-   "emo": 0.8
-  },
-  {
-   "voice": "narrador",
-   "text": "Sexta, 17h50. Convite: alinhamento rápido.",
-   "say": "Sexta, cinco e cinquenta. Convite: alinhamento rápido.",
-   "key": {
-    "17h50": "red"
-   },
-   "pause": 0.15,
-   "cena": "Tela da agenda com o convite."
-  },
-  {
-   "voice": "didi",
-   "text": "Sexta, dez pras seis... nunca é bom.",
-   "key": {
-    "nunca": "red"
-   },
-   "pause": 0.4,
-   "cena": "Close no Didi, suando.",
-   "emo": 0.35
-  },
-  {
-   "voice": "narrador",
-   "text": "2021. Uma empresa americana demitiu cerca de 900 funcionários numa única chamada de vídeo.",
-   "say": "Dois mil e vinte e um. Uma empresa americana demitiu cerca de novecentos funcionários numa única chamada de vídeo.",
-   "key": {
-    "900": "red"
-   },
-   "pause": 0.15,
-   "cena": "[VIRADA] Sépia: grade com centenas de quadradinhos."
-  },
-  {
-   "voice": "narrador",
-   "text": "A chamada durou poucos minutos.",
-   "key": {
-    "minutos": "red"
-   },
-   "pause": 0.4,
-   "cena": "Os quadradinhos apagam todos de uma vez."
-  },
-  {
-   "voice": "narrador",
-   "text": "Mas a Sinergia é diferente.",
-   "key": {
-    "Mas": "yellow"
-   },
-   "pause": 0.2,
-   "cena": "Volta à cor. Placa 'SOMOS UMA FAMÍLIA'."
-  },
-  {
-   "voice": "valdecir",
-   "text": "Pessoal, rapidinho: a diretoria vai reestruturar a família.",
-   "key": {
-    "reestruturar": "red"
-   },
-   "pause": 0.3,
-   "cena": "Chamada: Valdecir lendo um papel."
-  },
-  {
-   "voice": "narrador",
-   "text": "Portanto, a família ficou menor.",
-   "key": {
-    "Portanto": "yellow"
-   },
-   "pause": 0.15,
-   "cena": "Quadradinho do RH some."
-  },
-  {
-   "voice": "nando",
-   "text": "Valdecir, meu acesso caiu!",
-   "say": "Seu Valdecí, meu acesso caiu!",
-   "pause": 0.2,
-   "cena": "Quadradinho do Nando some.",
-   "emo": 0.7
-  },
-  {
-   "voice": "narrador",
-   "text": "Um por um, os quadradinhos somem.",
-   "pause": 0.2,
-   "cena": "Financeiro e TI somem."
-  },
-  {
-   "voice": "valdecir",
-   "text": "Ué... por que o meu nome tá na lista?",
-   "key": {
-    "meu": "red"
-   },
-   "pause": 0.3,
-   "cena": "Valdecir lê o papel, choque.",
-   "emo": 0.7
-  },
-  {
-   "voice": "narrador",
-   "text": "Valdecir foi removido da reunião.",
-   "say": "Valdecí foi removido da reunião.",
-   "key": {
-    "removido": "red"
-   },
-   "pause": 0.5,
-   "cena": "Quadradinho do Valdecir vira cinza. Só sobra o Didi."
-  },
-  {
-   "voice": "didi",
-   "text": "Sabe quantas pessoas já foram demitidas numa chamada de vídeo?",
-   "pause": 0.3,
-   "cena": "[LOOP] Didi sozinho na chamada, olha pra câmera.",
-   "emo": 0.3
-  }
- ]
+  "lines": [
+    {
+      "voice": "didi",
+      "text": "Já demitiram 900 pessoas numa chamada de vídeo.",
+      "say": "Já demitiram novecentas pessoas numa chamada de vídeo.",
+      "key": {
+        "900": "red"
+      },
+      "pause": 0.2,
+      "cena": "Didi na mesa, lendo no celular."
+    },
+    {
+      "voice": "valdecir",
+      "text": "Didi, aqui ninguém demite ninguém. Somos uma família!",
+      "say": "Rá, rá, rá! Didi, aqui ninguém demite ninguém. Somos uma família!",
+      "key": {
+        "família": "yellow"
+      },
+      "pause": 0.1,
+      "cena": "Valdecir ri, aponta a placa da parede.",
+      "emo": 0.8
+    },
+    {
+      "voice": "nando",
+      "text": "Família!",
+      "say": "Rá, rá! Família!",
+      "pause": 0.4,
+      "cena": "Nando concorda. [prova até 10s]",
+      "emo": 0.8
+    },
+    {
+      "voice": "narrador",
+      "text": "Sexta, 17h50. Convite: alinhamento rápido.",
+      "say": "Sexta, cinco e cinquenta. Convite: alinhamento rápido.",
+      "key": {
+        "17h50": "red"
+      },
+      "pause": 0.15,
+      "cena": "Tela da agenda com o convite."
+    },
+    {
+      "voice": "didi",
+      "text": "Sexta-feira, dez pras seis... isso nunca é bom.",
+      "key": {
+        "nunca": "red"
+      },
+      "pause": 0.4,
+      "cena": "Close no Didi, suando.",
+      "emo": 0.35,
+      "say": "Sexta-feira, dez pras seis... isso nunca é bom.",
+      "seed": 11
+    },
+    {
+      "voice": "narrador",
+      "text": "2021. Uma empresa americana demitiu, de uma vez, cerca de 900 funcionários numa única chamada de vídeo.",
+      "say": "Dois mil e vinte e um. Uma empresa americana demitiu, de uma vez, cerca de novecentos funcionários numa única chamada de vídeo.",
+      "key": {
+        "900": "red"
+      },
+      "pause": 0.15,
+      "cena": "[VIRADA] Sépia: grade com centenas de quadradinhos.",
+      "seed": 11
+    },
+    {
+      "voice": "narrador",
+      "text": "A chamada durou poucos minutos.",
+      "key": {
+        "minutos": "red"
+      },
+      "pause": 0.4,
+      "cena": "Os quadradinhos apagam todos de uma vez."
+    },
+    {
+      "voice": "narrador",
+      "text": "Mas a Sinergia é diferente.",
+      "key": {
+        "Mas": "yellow"
+      },
+      "pause": 0.2,
+      "cena": "Volta à cor. Placa 'SOMOS UMA FAMÍLIA'."
+    },
+    {
+      "voice": "valdecir",
+      "text": "Pessoal, rapidinho: a diretoria vai reestruturar a família.",
+      "key": {
+        "reestruturar": "red"
+      },
+      "pause": 0.3,
+      "cena": "Chamada: Valdecir lendo um papel."
+    },
+    {
+      "voice": "narrador",
+      "text": "Portanto, a família ficou menor.",
+      "key": {
+        "Portanto": "yellow"
+      },
+      "pause": 0.15,
+      "cena": "Quadradinho do RH some."
+    },
+    {
+      "voice": "nando",
+      "text": "Valdecir, meu acesso caiu!",
+      "say": "Seu Valdecí, meu acesso caiu!",
+      "pause": 0.2,
+      "cena": "Quadradinho do Nando some.",
+      "emo": 0.7
+    },
+    {
+      "voice": "narrador",
+      "text": "E os quadradinhos vão sumindo.",
+      "pause": 0.2,
+      "cena": "Financeiro e TI somem.",
+      "say": "E os quadradinhos vão sumindo.",
+      "seed": 11
+    },
+    {
+      "voice": "valdecir",
+      "text": "Ué... por que o meu nome tá na lista?",
+      "key": {
+        "meu": "red"
+      },
+      "pause": 0.3,
+      "cena": "Valdecir lê o papel, choque.",
+      "emo": 0.7
+    },
+    {
+      "voice": "narrador",
+      "text": "Valdecir foi removido da reunião.",
+      "say": "Valdecí foi removido da reunião.",
+      "key": {
+        "removido": "red"
+      },
+      "pause": 0.5,
+      "cena": "Quadradinho do Valdecir vira cinza. Só sobra o Didi."
+    },
+    {
+      "voice": "didi",
+      "text": "Sabe quantas pessoas já foram demitidas numa chamada de vídeo?",
+      "pause": 0.3,
+      "cena": "[LOOP] Didi sozinho na chamada, olha pra câmera.",
+      "emo": 0.3
+    }
+  ]
 }

@@ -1,0 +1,61 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Didi Analista — canal</title>
+<script type="importmap">{"imports": {"three": "../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+</head><body>
+<canvas id="film" width="2048" height="1152"></canvas>
+<canvas id="face" width="800" height="800"></canvas>
+<script type="module">
+// arte do canal: banner 2048x1152 (área segura do YouTube 1235x338 no centro) e foto de perfil.
+// node didi/canal.js  -> didi/canal/banner.jpg, avatar_800.png, avatar_98.png
+import * as S from '../engine/stage.js';
+import { buildWorld, SEAT } from './world.js';
+await S.loadFonts();
+const cvs = document.getElementById('film'), c = cvs.getContext('2d');
+const stage = S.createStage(cvs);
+const Wd = buildWorld(stage);
+const { didi, vald, nando, POSE, at: put, place } = Wd;
+// fundo: o escritório inteiro, plano aberto
+Wd.use('office'); place('office', didi, nando, vald);
+put(didi, -0.9, SEAT, -0.35, POSE.desk); put(nando, 0.85, SEAT, -0.35, POSE.laugh(0.3)); put(vald, 2.6, SEAT, -3.25, POSE.talk(0.4));
+Wd.clock(17, 50);
+stage.aim([0.4, 2.0, 3.6], [0.6, 1.0, -1.6], 70);
+stage.draw(1, { vignette: 0.25, bloomStrength: 0.3 });
+// faixa da área segura
+const SX = 406, SY = 407, SW = 1236, SH = 338;
+c.fillStyle = 'rgba(10,14,28,0.80)'; c.beginPath(); c.roundRect(SX - 20, SY + 6, SW + 40, SH - 12, 40); c.fill();
+// Didi (cabeça) à esquerda da faixa
+didi.pose({ facing: 0, mood: 'smug', look: 0.25 });
+c.save(); c.beginPath(); c.arc(SX + 160, SY + SH / 2, 140, 0, 7); c.fillStyle = '#2f62d8'; c.fill(); c.clip();
+c.drawImage(didi.cv, 36, 117, 440, 440, SX + 160 - 150, SY + SH / 2 - 150, 300, 300); c.restore();
+c.lineWidth = 8; c.strokeStyle = '#ffffff'; c.beginPath(); c.arc(SX + 160, SY + SH / 2, 140, 0, 7); c.stroke();
+// título
+c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+c.font = '700 132px Oswald'; c.fillStyle = '#ffffff'; c.fillText('DIDI', SX + 340, SY + 180);
+const wd = c.measureText('DIDI ').width; c.fillStyle = '#ffcc4d'; c.fillText('ANALISTA', SX + 340 + wd, SY + 180);
+c.font = '700 34px "JetBrains Mono"'; c.fillStyle = '#c9d6f2'; c.fillText('a vida no escritório, do leve ao ácido', SX + 346, SY + 238);
+// termômetro
+const tx = SX + 346, ty = SY + 268, tw = 760, th = 22;
+const g = c.createLinearGradient(tx, 0, tx + tw, 0); g.addColorStop(0, '#4fe08a'); g.addColorStop(0.5, '#ffcc4d'); g.addColorStop(1, '#ff5a4f');
+c.fillStyle = g; c.beginPath(); c.roundRect(tx, ty, tw, th, 11); c.fill();
+c.font = '700 22px "JetBrains Mono"'; c.fillStyle = '#ffffff'; c.textAlign = 'left'; c.fillText('LEVE', tx, ty + 50); c.textAlign = 'right'; c.fillText('ÁCIDO', tx + tw, ty + 50);
+c.fillStyle = '#fff'; c.beginPath(); c.arc(tx + tw * 0.5, ty + th / 2, 18, 0, 7); c.fill(); c.lineWidth = 5; c.strokeStyle = '#14161b'; c.stroke();
+// Valdecir e Nando nas laterais (dentro da faixa que aparece no computador: y 365-787)
+vald.pose({ facing: 0, mood: 'laugh', armL: [-0.7, -1.5], armR: [0.7, 1.5] });
+c.drawImage(vald.cv, 20, 300, 360, 720);
+nando.pose({ facing: 0, mood: 'laugh', armL: [-0.7, -1.5], armR: [0.7, 1.5] });
+c.drawImage(nando.cv, 1668, 300, 360, 720);
+// avatar
+const f = document.getElementById('face').getContext('2d');
+f.fillStyle = '#2f62d8'; f.fillRect(0, 0, 800, 800);
+const rg = f.createRadialGradient(400, 360, 60, 400, 400, 560); rg.addColorStop(0, '#5a8cf0'); rg.addColorStop(1, '#1d3f9e'); f.fillStyle = rg; f.fillRect(0, 0, 800, 800);
+didi.pose({ facing: 0, mood: 'smug', look: 0.2 });
+f.drawImage(didi.cv, 36, 117, 440, 440, 0, 0, 800, 800);
+window.OUT = { banner: cvs.toDataURL('image/jpeg', 0.93), face: document.getElementById('face').toDataURL('image/png') };
+window.READY = true;
+</script>
+</body></html>

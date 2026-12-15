@@ -11,7 +11,7 @@
   {"at": "reestruturar@8", "type": "sting", "vol": 0.5},
   {"at": "menor@9", "type": "click", "vol": 0.7},
   {"at": "caiu@10", "type": "click", "vol": 0.7},
-  {"at": "somem@11", "type": "click", "vol": 0.6}, {"at": "somem@11+0.3", "type": "click", "vol": 0.6},
+  {"at": "sumindo@11", "type": "click", "vol": 0.6}, {"at": "sumindo@11+0.3", "type": "click", "vol": 0.6},
   {"at": "lista@12", "type": "heartbeat", "vol": 0.7},
   {"at": "removido@13", "type": "hit", "vol": 1.0}, {"at": "removido@13+0.05", "type": "boom", "vol": 0.6}
  ]}
