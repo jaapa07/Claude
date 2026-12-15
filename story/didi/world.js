@@ -5,7 +5,8 @@ import * as S from '../engine/stage.js';
 const { THREE, clamp, lerp, ease, box, room, door, practical, wallWithHoles, Stickman, mat } = S;
 
 export function canvasTex(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; return { cv, g: cv.getContext('2d'), tx }; }
-function label(w, h, draw) { const t = canvasTex(256, Math.round(256 * h / w)); draw(t.g, 256, Math.round(256 * h / w)); return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t.tx, roughness: 0.9, emissive: '#ffffff', emissiveMap: t.tx, emissiveIntensity: 0.15 })); }
+function fit(g, s, x, y, maxW, size) { let k = size; do { g.font = `700 ${k}px Oswald`; k -= 1; } while (g.measureText(s).width > maxW && k > 6); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+function label(w, h, draw) { const t = canvasTex(512, Math.round(512 * h / w)); t.g.scale(2, 2); draw(t.g, 256, Math.round(256 * h / w)); return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t.tx, roughness: 0.9, emissive: '#ffffff', emissiveMap: t.tx, emissiveIntensity: 0.15 })); }
 function lightGroup(group, { hemi = '#eef2f6', ground = '#4a4640', hemiI = 0.75, dir = '#fff6e6', dirI = 0.55, dirPos = [3, 6, 5] } = {}) {
   const h = new THREE.HemisphereLight(hemi, ground, hemiI); group.add(h);
   const d = new THREE.DirectionalLight(dir, dirI); d.position.set(...dirPos); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); d.shadow.camera.left = d.shadow.camera.bottom = -6; d.shadow.camera.right = d.shadow.camera.top = 6; group.add(d); group.add(d.target); return { h, d };
@@ -28,10 +29,10 @@ export function buildWorld(stage) {
     type: k => ({ facing: 0, armL: [0.95 + 0.08 * Math.sin(k * 30), -1.25], armR: [-0.95 - 0.08 * Math.sin(k * 33 + 1), 1.25] }),
     squirm: k => ({ facing: 0, mood: 'pain', sweat: true, look: [0.6 * Math.sin(k * 3), 0], lean: 0.06 * Math.sin(k * 9), armL: [0.4, -2.3], armR: [-0.4, 2.3] }),
     talk: k => ({ facing: 0, talk: Math.sin(k * 14), armL: [0.9, -1.2], armR: [-1.5 - 0.35 * Math.sin(k * 6), 0.7] }),
-    laugh: k => ({ facing: 0, mood: 'laugh', lean: -0.12 + 0.05 * Math.sin(k * 18), headTilt: -0.2, armL: [0.6, -2.0], armR: [-0.6, 2.0] }),
+    laugh: k => ({ facing: 0, mood: 'laugh', lean: -0.08 + 0.04 * Math.sin(k * 18), headTilt: -0.1, armL: [-0.7, -1.5], armR: [0.7, 1.5] }),
     hand: { facing: 0, mood: 'pain', sweat: true, armL: [0.4, -2.3], armR: [-2.9, 0.15] },          // raises a hand
     point: { facing: 0, talk: 0.6, armR: [-1.7, 0.1], armL: [0.9, -1.2] },
-    cheer: { facing: 0, mood: 'laugh', armL: [2.6, 0.3], armR: [-2.6, -0.3] },
+    cheer: { facing: 0, mood: 'laugh', armL: [-2.6, -0.2], armR: [2.6, 0.2] },
     sure: { facing: 0, mood: 'angry', lean: 0.1, armL: [0.9, -1.9], armR: [-0.9, 1.9] },                          // leaning in, determined
     calm: { facing: 0, mood: 'smug', armL: [0.9, -1.2], armR: [-0.9, 1.2] },
     legs: k => ({ facing: 1, mood: 'pain', sweat: true, lean: -0.05, legL: [1.45, -1.4], legR: [1.15 + 0.06 * Math.sin(k * 26), -0.35], armL: [0.6, -0.9], armR: [0.4, -0.5] }),
@@ -52,7 +53,7 @@ export function buildWorld(stage) {
   carp.tx.wrapS = carp.tx.wrapT = THREE.RepeatWrapping; carp.tx.repeat.set(6, 6);
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(8.9, 8.9), new THREE.MeshStandardMaterial({ map: carp.tx, roughness: 1 })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.002; fl.receiveShadow = true; off.add(fl);
   // the sign
-  const sign = label(3.0, 0.42, (g, w, h) => { g.fillStyle = '#2f6fd6'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '700 22px Oswald'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AQUI SOMOS UMA FAMÍLIA ♥', w / 2, h / 2 + 1); });
+  const sign = label(3.0, 0.42, (g, w, h) => { g.fillStyle = '#2f6fd6'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; fit(g, 'AQUI SOMOS UMA FAMÍLIA ♥', w / 2, h / 2 + 1, w - 16, 30); });
   sign.position.set(0.1, 2.35, -4.42); off.add(sign);
   const logo = label(1.1, 0.32, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8372d'; g.font = '700 30px Oswald'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SINERGIA', w / 2, h / 2 + 2); });
   logo.position.set(0.1, 1.9, -4.42); off.add(logo);
@@ -79,7 +80,7 @@ export function buildWorld(stage) {
     W.screens.push({ ...scr, cam, mon });
     g.add(box(0.36, 0.02, 0.13, '#2b2f36', 0.05, 0.745, 0.12));                       // keyboard
     for (let i = 0; i < cups; i++) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.1, 12), mat(['#f4f1ea', '#c8372d', '#2f6fd6'][i % 3])); cup.position.set(0.35 + i * 0.12, 0.8, 0.15 - (i % 2) * 0.1); cup.castShadow = true; g.add(cup); }
-    if (plaque) { const p = label(0.42, 0.1, (gg, w, h) => { gg.fillStyle = '#2b2f36'; gg.fillRect(0, 0, w, h); gg.fillStyle = '#e2b13c'; gg.font = '700 40px Oswald'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; gg.fillText(plaque, w / 2, h / 2 + 2); }); p.position.set(-0.3, 0.8, 0.36); g.add(p); }
+    if (plaque) { const p = label(0.42, 0.1, (gg, w, h) => { gg.fillStyle = '#2b2f36'; gg.fillRect(0, 0, w, h); gg.fillStyle = '#e2b13c'; fit(gg, plaque, w / 2, h / 2 + 2, w - 16, 40); }); p.position.set(-0.3, 0.8, 0.36); g.add(p); }
     return g;
   };
   W.deskDidi = desk(-0.9, 0.2, { monX: -0.5 });
@@ -126,7 +127,7 @@ export function buildWorld(stage) {
   W.laptop = new THREE.Group(); W.laptop.add(box(0.36, 0.02, 0.25, '#c9ced4', 0, 0, 0)); const lid = box(0.36, 0.24, 0.015, '#c9ced4', 0, 0, 0); lid.position.set(0, 0.01, -0.12); lid.rotation.x = -0.25; W.laptop.add(lid);
   const ls = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.2), new THREE.MeshBasicMaterial({ color: '#bfe0ff' })); ls.position.set(0, 0.125, -0.105); ls.rotation.x = -0.25; ls.rotation.y = 0; W.laptop.add(ls);
   W.laptopLight = new THREE.PointLight('#bfe0ff', 1.5, 1.5, 2); W.laptopLight.position.set(0, 0.3, 0.2); W.laptop.add(W.laptopLight);
-  W.laptop.position.set(0, 0.86, -0.55); bath.add(W.laptop);
+  W.laptop.position.set(0, 0.5, -0.42); W.laptop.scale.setScalar(0.8); bath.add(W.laptop);
   const bulb = practical('#fff3dc', 4, 5); bulb.position.set(0, 2.4, 0); bath.add(bulb);
   W.bathL = lightGroup(bath, { hemiI: 0.6 });
   W.bath = bath;

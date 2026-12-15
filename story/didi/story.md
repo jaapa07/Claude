@@ -95,3 +95,8 @@ Igual ao do motor (`engine/voice.py`), com campos a mais:
 - `emo` (opcional): sobrescreve o `exaggeration` do personagem naquela fala.
 - `cena`: o que aparece na tela; `sfx`: efeito (risadas, bip da impressora).
 - `engine: "chatterbox"` e `language_id: "pt"`: o motor ainda precisa ganhar o suporte ao Chatterbox (próximo passo).
+
+## Fluxo de aprovação visual
+Sempre que um personagem ou cenário for desenhado ou mudar, gerar a folha de modelo e mostrar antes de seguir:
+`node engine/render.js didi/modelo.html didi/referencia --at 0,1,2,3,4,5` (rodar dentro de `story/`).
+`referencia/elenco.jpg` traz cada personagem em 6 expressões; `referencia/cenario_*.jpg` traz cada cenário em plano aberto.

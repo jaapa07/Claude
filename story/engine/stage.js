@@ -260,7 +260,7 @@ export class Stickman {
     const limb = (root, a1, a2, l1, l2) => { const j = [root[0] + Math.sin(a1) * l1, root[1] + Math.cos(a1) * l1]; return [j, [j[0] + Math.sin(a1 + a2) * l2, j[1] + Math.cos(a1 + a2) * l2]]; };
     const shY = [neck[0] + Math.sin(lean) * -40, neck[1] + Math.cos(lean) * 40];
     const shL = [shY[0] - 44 * (f === 0 ? 1 : 0.4), shY[1]], shR = [shY[0] + 44 * (f === 0 ? 1 : 0.4), shY[1]];
-    const aL = p.armL || [0.25, -0.2], aR = p.armR || [-0.25, 0.2];
+    const aL = p.armL || [-0.16, 0.08], aR = p.armR || [0.16, -0.08];
     const legL = p.legL || [0.1, -0.05], legR = p.legR || [-0.1, 0.05];
     const AL = limb(shL, aL[0] + lean, aL[1], UP, FO), AR = limb(shR, aR[0] + lean, aR[1], UP, FO);
     const hipL = [hip[0] - 22, hip[1]], hipR = [hip[0] + 22, hip[1]];
