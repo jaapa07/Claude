@@ -1,0 +1,144 @@
+{
+ "titulo": "O inventor da baia",
+ "termometro": 8,
+ "engine": "chatterbox",
+ "lang": "pt-br",
+ "language_id": "pt",
+ "align": "estimate",
+ "voice": "narrador",
+ "speed": 1.0,
+ "vozes": {
+  "didi": {
+   "ref": "vozes/didi.wav",
+   "emo": 0.4,
+   "cfg": 0.5,
+   "perfil": "calmo, seco, deadpan"
+  },
+  "valdecir": {
+   "ref": "vozes/valdecir.wav",
+   "emo": 0.7,
+   "cfg": 0.4,
+   "perfil": "animado, corporativo, 'vamos alinhar'"
+  },
+  "nando": {
+   "ref": "vozes/nando.wav",
+   "emo": 0.75,
+   "cfg": 0.4,
+   "perfil": "risonho, puxa-saco"
+  },
+  "narrador": {
+   "ref": "vozes/narrador.wav",
+   "emo": 0.5,
+   "cfg": 0.5,
+   "perfil": "documentário, sério (o 'fato real')"
+  }
+ },
+ "lines": [
+  {
+   "voice": "didi",
+   "text": "O homem que inventou a baia se arrependeu.",
+   "key": {
+    "arrependeu": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Didi na baia, mexendo na divisória."
+  },
+  {
+   "voice": "valdecir",
+   "text": "Didi, baia é colaboração. Somos uma família!",
+   "key": {
+    "família": "yellow"
+   },
+   "pause": 0.1,
+   "sfx": "risada_valdecir"
+  },
+  {
+   "voice": "nando",
+   "text": "Família! Isso aí, chefe!",
+   "pause": 0.4,
+   "cena": "[prova até 10s]",
+   "sfx": "risada_nando"
+  },
+  {
+   "voice": "narrador",
+   "text": "Segunda-feira. Chega o novo layout da Sinergia.",
+   "key": {
+    "layout": "yellow"
+   },
+   "pause": 0.15,
+   "cena": "Operários tirando as baias."
+  },
+  {
+   "voice": "valdecir",
+   "text": "Agora é open space! Ninguém tem mesa fixa. Liberdade!",
+   "key": {
+    "Liberdade": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "narrador",
+   "text": "Anos 60. Robert Propst cria o Action Office, um escritório pensado pra dar liberdade e movimento.",
+   "say": "Anos sessenta. Robert Propst cria o Action Office, um escritório pensado pra dar liberdade e movimento.",
+   "key": {
+    "liberdade": "yellow"
+   },
+   "pause": 0.15,
+   "cena": "[VIRADA ~25s] Sépia: prancheta, desenho do escritório."
+  },
+  {
+   "voice": "narrador",
+   "text": "Mas as empresas transformaram a ideia em cubículo. E o próprio criador passou a criticar o que virou.",
+   "key": {
+    "cubículo": "red"
+   },
+   "pause": 0.4,
+   "cena": "Sépia: fileiras infinitas de cubículos."
+  },
+  {
+   "voice": "narrador",
+   "text": "Portanto, a Sinergia tirou até o cubículo.",
+   "key": {
+    "Portanto": "yellow"
+   },
+   "pause": 0.2
+  },
+  {
+   "voice": "narrador",
+   "text": "O Didi trabalha em pé. Do lado da impressora.",
+   "key": {
+    "impressora": "red"
+   },
+   "pause": 0.2,
+   "sfx": "bip_impressora"
+  },
+  {
+   "voice": "didi",
+   "text": "Ela apita a cada três segundos. Eu já sei o ritmo.",
+   "pause": 0.3,
+   "cena": "Didi balança a cabeça no ritmo do bip.",
+   "emo": 0.35
+  },
+  {
+   "voice": "narrador",
+   "text": "Mas uma sala continua com porta.",
+   "key": {
+    "porta": "red"
+   },
+   "pause": 0.2
+  },
+  {
+   "voice": "valdecir",
+   "text": "Pessoal, tô na sala. Modo foco. Não bate.",
+   "pause": 0.5,
+   "cena": "Valdecir fecha a porta. Placa 'FOCO'."
+  },
+  {
+   "voice": "didi",
+   "text": "Sabe o que aconteceu com quem inventou a baia?",
+   "pause": 0.3,
+   "cena": "[LOOP] Didi pra câmera.",
+   "emo": 0.3
+  }
+ ]
+}

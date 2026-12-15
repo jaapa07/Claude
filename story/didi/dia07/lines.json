@@ -1,0 +1,150 @@
+{
+ "titulo": "O relógio do joalheiro",
+ "termometro": 7,
+ "engine": "chatterbox",
+ "lang": "pt-br",
+ "language_id": "pt",
+ "align": "estimate",
+ "voice": "narrador",
+ "speed": 1.0,
+ "vozes": {
+  "didi": {
+   "ref": "vozes/didi.wav",
+   "emo": 0.4,
+   "cfg": 0.5,
+   "perfil": "calmo, seco, deadpan"
+  },
+  "valdecir": {
+   "ref": "vozes/valdecir.wav",
+   "emo": 0.7,
+   "cfg": 0.4,
+   "perfil": "animado, corporativo, 'vamos alinhar'"
+  },
+  "nando": {
+   "ref": "vozes/nando.wav",
+   "emo": 0.75,
+   "cfg": 0.4,
+   "perfil": "risonho, puxa-saco"
+  },
+  "narrador": {
+   "ref": "vozes/narrador.wav",
+   "emo": 0.5,
+   "cfg": 0.5,
+   "perfil": "documentário, sério (o 'fato real')"
+  }
+ },
+ "lines": [
+  {
+   "voice": "didi",
+   "text": "O relógio de ponto foi inventado por um joalheiro.",
+   "key": {
+    "joalheiro": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Didi na fila do ponto."
+  },
+  {
+   "voice": "nando",
+   "text": "Por isso que sair no horário custa caro!",
+   "pause": 0.1,
+   "sfx": "risada_nando"
+  },
+  {
+   "voice": "valdecir",
+   "text": "Boa, Nando!",
+   "pause": 0.4,
+   "cena": "[prova até 10s] Os dois riem juntos.",
+   "sfx": "risada_valdecir"
+  },
+  {
+   "voice": "narrador",
+   "text": "18h01. O Didi bate o ponto.",
+   "say": "Dezoito e um. O Didi bate o ponto.",
+   "key": {
+    "18h01": "yellow"
+   },
+   "pause": 0.15
+  },
+  {
+   "voice": "narrador",
+   "text": "22h. Mensagem do Valdecir.",
+   "say": "Vinte e duas horas. Mensagem do Valdecir.",
+   "key": {
+    "22h": "red"
+   },
+   "pause": 0.1,
+   "cena": "Didi no sofá, celular vibra."
+  },
+  {
+   "voice": "valdecir",
+   "text": "Didi, rapidinho. Coisa de cinco minutos.",
+   "key": {
+    "rapidinho": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "narrador",
+   "text": "1888. Willard Bundy, um joalheiro de Nova York, patenteia um relógio que registra a hora de entrada dos funcionários.",
+   "say": "Mil oitocentos e oitenta e oito. Willard Bundy, um joalheiro de Nova York, patenteia um relógio que registra a hora de entrada dos funcionários.",
+   "key": {
+    "1888": "yellow"
+   },
+   "pause": 0.3,
+   "cena": "[VIRADA ~25s] Sépia: oficina de joalheiro, relógio de ponto antigo."
+  },
+  {
+   "voice": "narrador",
+   "text": "Mas o joalheiro só controlava a hora.",
+   "key": {
+    "hora": "yellow"
+   },
+   "pause": 0.2
+  },
+  {
+   "voice": "narrador",
+   "text": "Portanto, a Sinergia foi além.",
+   "key": {
+    "Portanto": "yellow"
+   },
+   "pause": 0.15
+  },
+  {
+   "voice": "narrador",
+   "text": "Ponto no app. Localização ligada. Ausente depois de cinco minutos parado.",
+   "key": {
+    "Ausente": "red"
+   },
+   "pause": 0.2,
+   "cena": "Montagem: telas de app, mapa, bolinha amarela."
+  },
+  {
+   "voice": "didi",
+   "text": "Eu coloquei um ventilador pra mexer o mouse.",
+   "pause": 0.3,
+   "cena": "Ventilador soprando uma folha amarrada no mouse.",
+   "emo": 0.35
+  },
+  {
+   "voice": "valdecir",
+   "text": "Didi, vamos alinhar. Ponto é só formalidade.",
+   "key": {
+    "formalidade": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "didi",
+   "text": "Então por que inventaram?",
+   "pause": 0.6,
+   "cena": "Silêncio. Valdecir sem resposta."
+  },
+  {
+   "voice": "didi",
+   "text": "E sabe quem inventou?",
+   "pause": 0.3,
+   "cena": "[LOOP] Didi pra câmera. Corta pro início.",
+   "emo": 0.3
+  }
+ ]
+}

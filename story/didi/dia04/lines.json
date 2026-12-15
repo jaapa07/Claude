@@ -1,0 +1,163 @@
+{
+ "titulo": "A reunião e a bexiga",
+ "termometro": 5,
+ "engine": "chatterbox",
+ "lang": "pt-br",
+ "language_id": "pt",
+ "align": "estimate",
+ "voice": "narrador",
+ "speed": 1.0,
+ "vozes": {
+  "didi": {
+   "ref": "vozes/didi.wav",
+   "emo": 0.4,
+   "cfg": 0.5,
+   "perfil": "calmo, seco, deadpan"
+  },
+  "valdecir": {
+   "ref": "vozes/valdecir.wav",
+   "emo": 0.7,
+   "cfg": 0.4,
+   "perfil": "animado, corporativo, 'vamos alinhar'"
+  },
+  "nando": {
+   "ref": "vozes/nando.wav",
+   "emo": 0.75,
+   "cfg": 0.4,
+   "perfil": "risonho, puxa-saco"
+  },
+  "narrador": {
+   "ref": "vozes/narrador.wav",
+   "emo": 0.5,
+   "cfg": 0.5,
+   "perfil": "documentário, sério (o 'fato real')"
+  }
+ },
+ "lines": [
+  {
+   "voice": "didi",
+   "text": "A Justiça já mandou empresa pagar por causa de banheiro.",
+   "key": {
+    "banheiro": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Reunião online. Didi de câmera ligada, se contorcendo."
+  },
+  {
+   "voice": "valdecir",
+   "text": "Didi, foco na pauta. Faltam só 14 itens.",
+   "say": "Didi, foco na pauta. Faltam só catorze itens.",
+   "key": {
+    "14": "red"
+   },
+   "pause": 0.1,
+   "cena": "Valdecir ri antes de falar.",
+   "sfx": "risada_valdecir"
+  },
+  {
+   "voice": "nando",
+   "text": "Catorze! Boa, chefe!",
+   "pause": 0.4,
+   "cena": "Nando ri e concorda. [prova até 10s]",
+   "sfx": "risada_nando"
+  },
+  {
+   "voice": "narrador",
+   "text": "1h40 de reunião. Câmera ligada. Perna cruzada.",
+   "say": "Uma hora e quarenta de reunião. Câmera ligada. Perna cruzada.",
+   "key": {
+    "1h40": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Corte: relógio, close na perna do Didi tremendo."
+  },
+  {
+   "voice": "didi",
+   "text": "Valdecir, posso ir rapidinho?",
+   "pause": 0.1
+  },
+  {
+   "voice": "valdecir",
+   "text": "Didi, vamos alinhar. Depois do item 14.",
+   "say": "Didi, vamos alinhar. Depois do item catorze.",
+   "key": {
+    "alinhar": "yellow"
+   },
+   "pause": 0.4,
+   "cena": "Bordão do Valdecir."
+  },
+  {
+   "voice": "narrador",
+   "text": "Mas o Didi não estava inventando.",
+   "key": {
+    "Mas": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "[VIRADA ~25s] Transição sépia."
+  },
+  {
+   "voice": "narrador",
+   "text": "A Justiça do Trabalho já condenou empresas por controlar a ida dos funcionários ao banheiro.",
+   "key": {
+    "condenou": "red"
+   },
+   "pause": 0.4,
+   "cena": "Sépia: martelo de juiz, porta de banheiro com cadeado."
+  },
+  {
+   "voice": "narrador",
+   "text": "Portanto, o Didi achou um atalho.",
+   "key": {
+    "Portanto": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Volta ao escritório. Didi com olhar determinado."
+  },
+  {
+   "voice": "didi",
+   "text": "Item cinco? Aprovado. Item seis? Aprovado. Item sete? Aprovadíssimo.",
+   "key": {
+    "Aprovadíssimo": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Montagem rápida dos itens passando.",
+   "emo": 0.6
+  },
+  {
+   "voice": "valdecir",
+   "text": "Que reunião produtiva! Encerrada!",
+   "pause": 0.3
+  },
+  {
+   "voice": "narrador",
+   "text": "Mas o Valdecir tomou três cafés.",
+   "key": {
+    "três": "yellow"
+   },
+   "pause": 0.2,
+   "cena": "Valdecir corre pelo corredor."
+  },
+  {
+   "voice": "narrador",
+   "text": "Banheiro? Ocupado.",
+   "key": {
+    "Ocupado": "red"
+   },
+   "pause": 0.2,
+   "cena": "Porta trancada."
+  },
+  {
+   "voice": "nando",
+   "text": "Tô em reunião!",
+   "pause": 0.5,
+   "cena": "Voz do Nando de dentro do banheiro."
+  },
+  {
+   "voice": "didi",
+   "text": "Sabe o que a Justiça já mandou empresa pagar?",
+   "pause": 0.3,
+   "cena": "[LOOP] Didi olha pra câmera, 1s de silêncio, corta pro início.",
+   "emo": 0.3
+  }
+ ]
+}
