@@ -38,7 +38,7 @@ export function buildWorld(stage) {
     legs: k => ({ facing: 1, mood: 'pain', sweat: true, lean: -0.05, legL: [1.45, -1.4], legR: [1.15 + 0.06 * Math.sin(k * 26), -0.35], armL: [0.6, -0.9], armR: [0.4, -0.5] }),
     run: { facing: 1, lean: 0.2, mood: 'pain' },
     knob: { facing: 1, mood: 'pain', sweat: true, lean: 0.1, armL: [1.35, -0.1], armR: [0.3, -2.0], legL: [0.05, 0.0], legR: [-0.05, 0.0] },
-    sitLaptop: { facing: 0, talk: 0.7, legL: [1.2, -1.2], legR: [-1.2, 1.2], armL: [1.0, -1.5], armR: [-1.0, 1.5] },
+    sitLaptop: { facing: 0, talk: 0.7, legL: [1.2, -1.2], legR: [-1.2, 1.2], armL: [0.55, -0.35], armR: [-0.55, 0.35] },
     gavel: k => ({ facing: 1, armL: [0.3, -0.3], armR: [-2.4 + 1.4 * k, -0.3] }),
   };
 
@@ -125,8 +125,8 @@ export function buildWorld(stage) {
   toilet.add(box(0.3, 0.25, 0.4, '#f4f6f6', 0, 0, 0.05, { rough: 0.3 }), box(0.46, 0.42, 0.18, '#f4f6f6', 0, 0.43, -0.2, { rough: 0.3 }));
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.17, 0.2, 16), mat('#f4f6f6', { rough: 0.3 })); bowl.position.set(0, 0.33, 0.12); toilet.add(bowl);
   W.laptop = new THREE.Group(); W.laptop.add(box(0.36, 0.02, 0.25, '#c9ced4', 0, 0, 0)); const lid = box(0.36, 0.24, 0.015, '#c9ced4', 0, 0, 0); lid.position.set(0, 0.01, -0.12); lid.rotation.x = -0.25; W.laptop.add(lid);
-  const ls = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.2), new THREE.MeshBasicMaterial({ color: '#bfe0ff' })); ls.position.set(0, 0.125, -0.105); ls.rotation.x = -0.25; ls.rotation.y = 0; W.laptop.add(ls);
-  W.laptopLight = new THREE.PointLight('#bfe0ff', 1.5, 1.5, 2); W.laptopLight.position.set(0, 0.3, 0.2); W.laptop.add(W.laptopLight);
+  const ls = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.2), new THREE.MeshBasicMaterial({ color: '#8fb8e0' })); ls.position.set(0, 0.125, -0.105); ls.rotation.x = -0.25; ls.rotation.y = 0; W.laptop.add(ls);
+  W.laptopLight = new THREE.PointLight('#bfe0ff', 0.5, 1.2, 2); W.laptopLight.position.set(0, 0.3, 0.2); W.laptop.add(W.laptopLight);
   W.laptop.position.set(0, 0.5, -0.42); W.laptop.scale.setScalar(0.8); bath.add(W.laptop);
   const bulb = practical('#fff3dc', 4, 5); bulb.position.set(0, 2.4, 0); bath.add(bulb);
   W.bathL = lightGroup(bath, { hemiI: 0.6 });
