@@ -108,9 +108,10 @@ ele sai somente leitura.
 ### Custo estimado
 
 Na API pay-per-use, publicar um post custa cerca de US$ 0,015, e um post com
-link custa cerca de US$ 0,20. Por isso a pauta proibe URLs, com uma unica
-excecao: o post do GitHub (13h) leva o link do repositorio. Com 18 posts por
-dia sem link e 1 com link, o custo fica perto de US$ 14 por mes. Os dois fios
+link custa cerca de US$ 0,20. Por isso a pauta proibe URLs. No post do
+GitHub (13h), o link do repositorio vai por notificacao no celular, para o
+Rodrigo comentar pelo app. Com 19 posts por dia sem link, o custo fica perto
+de US$ 8,50 por mes. Os dois fios
 semanais adicionam uns 40 posts por mes, cerca de US$ 0,60. Confira os valores
 atuais no Developer Console, eles mudam.
 
