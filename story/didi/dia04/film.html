@@ -87,7 +87,7 @@ at(w(11, 'cafés') + 0.15, (t, u) => { Wd.use('hall'); place('hall', vald); vald
 // 20. "banheiro? ocupado.": the sign, the knob rattling
 at(LS(12), (t, u) => { Wd.use('hall'); place('hall', vald); Wd.setOcc(true); put(vald, 0.75, 0, -4.15, POSE.knob); const kk = Math.sin(t * 70) * 0.006; stage.aim([-0.55 + kk, 1.45, -2.7], [0.95, 1.2, -4.45], 52); });
 // 21. inside: Nando, on the call, on the toilet
-at(LS(13), (t, u) => { Wd.use('bath'); place('bath', nando); put(nando, 0, -0.17, -0.8, POSE.sitLaptop); Wd.laptop.position.set(0, 0.5, -0.42); stage.aim([0, 1.05, 1.0 - u * 0.1], [0, 0.82, -0.8], 52); }, { stamps: t => [[w(13, 'reunião'), 'EM REUNIÃO', 540, 700]], stampCol: '#d93b30' });
+at(LS(13), (t, u) => { Wd.use('bath'); place('bath', nando); put(nando, 0, -0.08, -0.5, POSE.sitLaptop); Wd.laptop.position.set(0, 0.6, -0.28); stage.aim([0, 1.05, 1.0 - u * 0.1], [0, 0.82, -0.8], 52); }, { stamps: t => [[w(13, 'reunião'), 'EM REUNIÃO', 540, 700]], stampCol: '#d93b30' });
 // 22. back to Didi, calm, looking at us: the camera slides back to the opening frame (the loop joins)
 at(LS(14), (t, u) => { office(t, { d: POSE.calm }); const k = ease((t - LS(14)) / (TOTAL - LS(14))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
 

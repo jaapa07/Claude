@@ -38,7 +38,7 @@ export function buildWorld(stage) {
     legs: k => ({ facing: 1, mood: 'pain', sweat: true, lean: -0.05, legL: [1.45, -1.4], legR: [1.15 + 0.06 * Math.sin(k * 26), -0.35], armL: [0.6, -0.9], armR: [0.4, -0.5] }),
     run: { facing: 1, lean: 0.2, mood: 'pain' },
     knob: { facing: 1, mood: 'pain', sweat: true, lean: 0.1, armL: [1.35, -0.1], armR: [0.3, -2.0], legL: [0.05, 0.0], legR: [-0.05, 0.0] },
-    sitLaptop: { facing: 0, talk: 0.7, legL: [1.2, -1.2], legR: [-1.2, 1.2], armL: [0.55, -0.35], armR: [-0.55, 0.35] },
+    sitLaptop: { facing: 0, talk: 0.7, legL: [-0.32, 0.55], legR: [0.32, -0.55], armL: [0.55, -0.35], armR: [-0.55, 0.35] },
     gavel: k => ({ facing: 1, armL: [0.3, -0.3], armR: [-2.4 + 1.4 * k, -0.3] }),
   };
 
