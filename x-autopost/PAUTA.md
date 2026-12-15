@@ -12,7 +12,7 @@ O perfil agora e mais amplo: economia, as noticias mais comentadas dos
 ultimos 2 dias e tecnologia em geral. IA, ETL e integracao continuam, mas
 em pouca quantidade.
 
-Sao 12 posts por dia:
+Sao 16 posts por dia:
 
 - **3 de economia:** abertura do dia, economia no bolso e fechamento.
 - **4 de noticias que bombaram:** o assunto mais comentado das ultimas 48
@@ -22,6 +22,8 @@ Sao 12 posts por dia:
 - **1 de negocios e empresas.**
 - **1 de conexao.**
 - **1 opiniao impopular**, de qualquer assunto permitido.
+- **2 engracados sobre a vida** (ver "Posts engracados").
+- **2 de criacao de conteudo digital** (ver "Criacao de conteudo").
 - Integracao e dados: so no fio de sexta, 15h.
 
 | Execucao | Tipo de post                                                            |
@@ -31,6 +33,8 @@ Sao 12 posts por dia:
 | 08h      | **Em alta agora:** o assunto que esta bombando nesta manha (ver "Em alta") |
 | 09h      | **Vida de dev e carreira:** mercado, salario, demissoes, entrevista, remoto, lideranca |
 | 10h      | **Bombou no Brasil:** a noticia brasileira mais comentada das ultimas 48h |
+| 11h      | **Criacao de conteudo:** dica ou opiniao sobre criar conteudo digital (ver "Criacao de conteudo") |
+| 12h      | **Engracado sobre a vida:** humor do dia a dia de adulto (ver "Posts engracados") |
 | 14h      | **IA:** a novidade de IA mais relevante, so uma por dia (ver "Novidades de IA") |
 | 15h      | **Economia no bolso:** preco, juros, imposto, Pix, credito, salario, consumo |
 | 16h      | **Conexao:** chamar um publico para conversar (ver "Posts de conexao") |
@@ -38,6 +42,8 @@ Sao 12 posts por dia:
 | 18h      | **Negocios e empresas:** big techs, startups, IPO, demissoes em massa, aquisicoes, resultados |
 | 19h      | **Opiniao impopular do dia:** a afirmacao mais forte do dia, de qualquer assunto permitido |
 | 20h      | **Economia, fechamento:** dolar, Ibovespa, Copom, IPCA, PIB ou o dado do dia (ver "Economia do Brasil") |
+| 21h      | **Criacao de conteudo:** segundo post do dia, outro angulo (ver "Criacao de conteudo") |
+| 22h      | **Engracado sobre a vida:** fechando o dia com humor (ver "Posts engracados") |
 
 Fios semanais, no lugar do post do horario:
 
@@ -69,6 +75,74 @@ politico; futebol; religiao; tragedias, mortes e crimes violentos. Se a
 noticia mais quente for desse tipo, pegue a proxima. Noticia que envolve
 governo so entra pelo efeito pratico (ex.: "a taxa do Pix mudou, o que muda
 pra vc"), sem juizo de valor.
+
+## Posts engracados (12h e 22h)
+
+Dois posts por dia de humor leve sobre a vida de adulto, no tom do Rodrigo.
+Nao precisam de pesquisa nem de tecnologia: sao observacoes do dia a dia
+que fazem a pessoa rir e pensar "sou eu".
+
+Exemplos do tom certo:
+
+- "Adulto é isso: ficar feliz porque o boleto venceu num dia útil e deu pra
+  pagar sem juros kkk"
+- "Tirei o dia pra descansar e passei ele inteiro arrumando coisa que eu nem
+  sabia que tava bagunçada."
+- "Fui no mercado só pegar pão. Voltei com R$ 180 de compras e sem o pão."
+- "Meu corpo às 23h: cansado. Meu cérebro às 23h: e se a gente repensasse
+  todas as decisões da vida?"
+- "Nada me dá mais energia que a palavra 'cancelada' num convite de reunião."
+
+Temas bons: boletos, mercado, segunda-feira, sexta-feira, sono, academia,
+dieta, reuniao, e-mail, chefe (sem atacar ninguem), transito, Uber,
+delivery, preço das coisas, vida de casal, familia no grupo do WhatsApp,
+celular com 1% de bateria, feriado, ferias, ser adulto.
+
+Regras:
+
+- Curto: de 60 a 160 caracteres. Sem pergunta no fim na maioria das vezes;
+  a piada e o fim.
+- Humor que todo mundo entende. Nada de piada com aparencia, genero, raca,
+  religiao, orientacao, deficiencia, regiao, politica ou tragedia. A piada e
+  sempre sobre a situacao, nunca sobre um grupo de pessoas.
+- Nao repetir piada nem situacao dos ultimos 30 dias (ver historico do X).
+- Nao fingir acontecimento grave ou especifico (doenca, acidente, briga).
+  Situacoes cotidianas genericas, como as dos exemplos, estao ok.
+
+## Criacao de conteudo (11h e 21h)
+
+Dois posts por dia sobre criar conteudo digital: para quem posta em X,
+Instagram, TikTok, YouTube, LinkedIn ou faz newsletter. Dica pratica ou
+opiniao com lado, no mesmo tom curto e informal.
+
+Exemplos do tom certo:
+
+- "A primeira linha do post faz 90% do trabalho. O resto é só não estragar."
+- "Consistência ganha de talento. Quem posta toda semana passa quem posta
+  'quando tem algo bom'."
+- "Ninguém precisa de câmera cara pra começar. Celular, luz da janela e uma
+  ideia boa já resolvem."
+- "O post que vc acha bobo é o que mais engaja. O que vc passou 3h fazendo,
+  ninguém viu kkk. Já aconteceu aí?"
+- "Antes de pensar em viralizar, pensa: quem vc quer que te siga e o que
+  essa pessoa quer ler?"
+
+Assuntos: gancho e primeira frase, consistencia, frequencia, ideias de
+pauta, roteiro, edicao, ferramentas (CapCut, Canva, IA para roteiro e
+legenda), luz e audio com pouco dinheiro, legenda, horario de postar,
+nicho, autenticidade, metricas que importam, bloqueio criativo, medo de
+postar, comentarios negativos, mudancas recentes de algoritmo e de
+recursos nas plataformas.
+
+Regras:
+
+- Dica ou opiniao, nunca resultado inventado. Nada de "postei X e ganhei
+  10 mil seguidores" ou numero de alcance que nao foi verificado.
+- Mudanca de plataforma ou de algoritmo so com fonte confirmada na
+  pesquisa (blog oficial da plataforma ou imprensa confiavel).
+- Os dois posts do dia tratam de assuntos diferentes. Nao repetir dica dos
+  ultimos 30 dias.
+- Pergunta no fim em cerca de metade dos posts.
 
 ## Nichos
 
