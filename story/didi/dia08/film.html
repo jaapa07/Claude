@@ -29,7 +29,7 @@ const TOTAL = Math.max(60, T.voice_end + 2.0);
 const P = { didi: [-0.9, SEAT, -0.35], nando: [0.85, SEAT, -0.35], vald: [2.6, SEAT, -3.25] };
 function office(t, { d = POSE.desk, n = POSE.type(t), v = POSE.talk(t), who = [didi, nando, vald] } = {}) {
   Wd.use('office'); place('office', ...who);
-  put(didi, ...P.didi, d); put(nando, ...P.nando, n); put(vald, ...P.vald, v);
+  if (who.includes(didi)) put(didi, ...P.didi, d); if (who.includes(nando)) put(nando, ...P.nando, n); if (who.includes(vald)) put(vald, ...P.vald, v);
   Wd.clock(5, 50 + Math.floor(clamp(t / 60) * 3));
   for (const s of Wd.screens) { const g = s.g; g.fillStyle = '#1d2026'; g.fillRect(0, 0, 320, 192); s.tx.needsUpdate = true; }
 }
@@ -38,12 +38,12 @@ const CAM0 = [[-0.95, 1.2, 1.25], [-0.9, 1.0, -0.35], 46], CAM0b = [[-0.2, 1.55,
 
 // who is still on the call at time t
 const GONE = () => ({ rh: w(9, 'menor'), nando: w(10, 'caiu'), fn: L0(11) + 0.4, ti: w(11, 'sumindo'), vald: w(13, 'removido') });
-function tiles(t, { valdMood = null } = {}) {
+function tiles(t, { valdMood = null, guest = false } = {}) {
   const G = GONE();
   vald.pose(valdMood || POSE.talk(t)); nando.pose(t >= w(10, 'Valdecir') ? { facing: 0, mood: 'shock' } : POSE.desk); didi.pose(t >= LS(14) ? POSE.calm : { facing: 0, mood: 'pain', sweat: true });
   return [
-    t >= G.vald ? { gone: true, name: '' } : { who: vald, name: 'Valdecir (coord.)', talk: t < G.vald },
-    { who: didi, name: 'Didi Analista' },
+    guest ? { who: vald, name: 'Valdecir (convidado)', talk: true } : t >= G.vald ? { gone: true, name: '' } : { who: vald, name: 'Valdecir (coord.)', talk: t < G.vald },
+    { who: didi, name: 'Didi Analista', badge: t >= w(14, 'coordenador') ? '★ COORD.' : undefined },
     t >= G.nando ? { gone: true, name: '' } : { who: nando, name: 'Nando' },
     t >= G.rh ? { gone: true, name: '' } : { off: true, initials: 'RH', name: 'Patrícia RH' },
     t >= G.fn ? { gone: true, name: '' } : { off: true, initials: 'FN', name: 'Financeiro' },
@@ -109,7 +109,11 @@ at(LS(11), (t, u) => { office(t, { who: [didi, vald] }); }, { call: true });
 at(LS(12), (t, u) => { office(t, { who: [didi, vald], v: { facing: 0, mood: 'shock', sweat: true, armL: [0.9, -1.9], armR: [-0.9, 1.9] } }); stage.aim([2.6, 1.15, -1.7 - u * 0.08], [2.6, 0.98, -3.25], 44); });
 at(LS(13), (t, u) => { office(t, { who: [didi] }); }, { call: true, valdMood: { facing: 0, mood: 'shock', sweat: true } });
 // the end: Didi alone in the emptied office; the camera slides back to the opening frame
-at(LS(14), (t, u) => { office(t, { who: [didi], d: POSE.calm }); const k = ease((t - LS(14)) / (TOTAL - LS(14))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
+// the button: promoted to coordinator of nobody; Valdecir comes back as a guest
+at(LS(14), (t, u) => { office(t, { who: [didi] }); }, { call: true });
+at(LS(15), (t, u) => { office(t, { who: [didi], d: { facing: 0, mood: 'shock', look: Math.sin(u * 3) * 0.6, armL: [-0.6, -1.2], armR: [0.6, 1.2] } }); const k = ease(u / 1.6); stage.aim(lerp3([-0.9, 1.1, 0.95], [0.4, 1.7, 2.7], k), lerp3([-0.9, 0.97, -0.35], [0.5, 0.95, -1.6], k), lerp(40, 62, k)); });
+at(LS(16), (t, u) => { office(t, { who: [didi] }); }, { call: true, guest: true, valdMood: { facing: 0, mood: 'sad', sweat: true, talk: 0.6 } });
+at(LS(17), (t, u) => { office(t, { who: [didi], d: POSE.calm }); const k = ease((t - LS(17)) / (TOTAL - LS(17))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
 
 // ---------- the overlay ----------
 const clock = t => `17:${String(50 + Math.min(3, Math.floor(t / 15))).padStart(2, '0')}`;
@@ -123,8 +127,9 @@ window.seek = t => {
   if (o.phone) phone(c, news, clamp((t - t0) * 4));
   if (o.invite) invite(t - t0);
   if (o.grid) bigGrid(t, o.grid(t, t - t0));
-  if (o.call) callScreen(c, tiles(t, { valdMood: o.valdMood }), { title: 'ALINHAMENTO RÁPIDO', clock: '0:0' + Math.min(3, Math.floor((t - LS(8)) / 8)) + ':' + String(Math.floor(t - LS(8)) % 60).padStart(2, '0'), agenda: 'REESTRUTURAÇÃO', agendaLabel: 'ASSUNTO', t });
+  if (o.call) callScreen(c, tiles(t, { valdMood: o.valdMood, guest: o.guest }), { title: 'ALINHAMENTO RÁPIDO', clock: '0:0' + Math.min(3, Math.floor((t - LS(8)) / 8)) + ':' + String(Math.floor(t - LS(8)) % 60).padStart(2, '0'), agenda: 'REESTRUTURAÇÃO', agendaLabel: 'ASSUNTO', t });
   if (t >= w(13, 'removido') && t < LS(14)) stamp(c, 'REMOVIDO', 300, 600, (t - w(13, 'removido')) * 2, '#d93b30');
+  if (t >= w(14, 'promovido') && t < LS(15)) stamp(c, 'PROMOVIDO', 540, 1000, (t - w(14, 'promovido')) * 2, '#d99a1e');
   sepia(c, o.sepia ? o.sepia(t) : 0);
   if (o.fact) pill(c, 'FATO REAL', 330, '#8a5a2b', clamp((t - LS(5)) * 3));
   if (!o.call && !o.fact && !o.phone && !o.invite) hud(c, 'SEXTA', clock(t));

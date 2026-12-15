@@ -169,6 +169,32 @@
       "cena": "Quadradinho do Valdecir vira cinza. Só sobra o Didi."
     },
     {
+      "voice": "narrador",
+      "text": "Só sobrou o Didi. Parabéns: promovido a coordenador.",
+      "key": {
+        "coordenador": "yellow"
+      },
+      "pause": 0.3,
+      "cena": "Só o quadradinho do Didi, selo COORDENADOR."
+    },
+    {
+      "voice": "didi",
+      "text": "Coordenador de quem?",
+      "pause": 0.35,
+      "emo": 0.45,
+      "cena": "Didi olha o escritório vazio."
+    },
+    {
+      "voice": "valdecir",
+      "text": "Didi... me adiciona no grupo da família?",
+      "say": "Didi... me adiciona no grupo da família?",
+      "key": {
+        "família": "red"
+      },
+      "pause": 0.4,
+      "cena": "Valdecir volta como convidado, carinha de cachorro."
+    },
+    {
       "voice": "didi",
       "text": "Sabe quantas pessoas já foram demitidas numa chamada de vídeo?",
       "pause": 0.3,

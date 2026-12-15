@@ -1,17 +1,102 @@
-{"mixkit": false, "roomtone": false, "music": "off",
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
  "sfx": [
-  {"at": 0.1, "type": "click", "vol": 0.3},
-  {"at": "chamada@0", "type": "whoosh", "vol": 0.4},
-  {"at": "família@1", "type": "sting", "vol": 0.3},
-  {"at": "17h50@3", "type": "alarm", "vol": 0.35},
-  {"at": "nunca@4", "type": "heartbeat", "vol": 0.6},
-  {"at": "2021@5", "type": "whoosh", "vol": 0.6},
-  {"at": "minutos@6", "type": "rumble", "vol": 0.7}, {"at": "minutos@6+0.3", "type": "hit", "vol": 0.6},
-  {"at": "Mas@7", "type": "whoosh", "vol": 0.5},
-  {"at": "reestruturar@8", "type": "sting", "vol": 0.5},
-  {"at": "menor@9", "type": "click", "vol": 0.7},
-  {"at": "caiu@10", "type": "click", "vol": 0.7},
-  {"at": "sumindo@11", "type": "click", "vol": 0.6}, {"at": "sumindo@11+0.3", "type": "click", "vol": 0.6},
-  {"at": "lista@12", "type": "heartbeat", "vol": 0.7},
-  {"at": "removido@13", "type": "hit", "vol": 1.0}, {"at": "removido@13+0.05", "type": "boom", "vol": 0.6}
- ]}
+  {
+   "at": 0.1,
+   "type": "click",
+   "vol": 0.3
+  },
+  {
+   "at": "chamada@0",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "família@1",
+   "type": "sting",
+   "vol": 0.3
+  },
+  {
+   "at": "17h50@3",
+   "type": "alarm",
+   "vol": 0.35
+  },
+  {
+   "at": "nunca@4",
+   "type": "heartbeat",
+   "vol": 0.6
+  },
+  {
+   "at": "2021@5",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "minutos@6",
+   "type": "rumble",
+   "vol": 0.7
+  },
+  {
+   "at": "minutos@6+0.3",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "Mas@7",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "reestruturar@8",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "menor@9",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "caiu@10",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "sumindo@11",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "sumindo@11+0.3",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "lista@12",
+   "type": "heartbeat",
+   "vol": 0.7
+  },
+  {
+   "at": "removido@13",
+   "type": "hit",
+   "vol": 1.0
+  },
+  {
+   "at": "removido@13+0.05",
+   "type": "boom",
+   "vol": 0.6
+  },
+  {
+   "at": "promovido@14",
+   "type": "sting",
+   "vol": 0.45
+  },
+  {
+   "at": "Didi@16",
+   "type": "click",
+   "vol": 0.7
+  }
+ ]
+}

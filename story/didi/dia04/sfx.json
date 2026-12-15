@@ -1,17 +1,112 @@
-{"mixkit": false, "roomtone": false, "music": "off",
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
  "sfx": [
-  {"at": 0.1, "type": "click", "vol": 0.3},
-  {"at": "Faltam@1", "type": "thud", "vol": 0.5},
-  {"at": "1h40@3", "type": "tick", "vol": 0.6}, {"at": "1h40@3+0.35", "type": "tick", "vol": 0.6},
-  {"at": "Câmera@3", "type": "click", "vol": 0.5},
-  {"at": "rapidinho@4", "type": "sting", "vol": 0.25},
-  {"at": "Mas@6", "type": "whoosh", "vol": 0.6},
-  {"at": "condenou@7", "type": "hit", "vol": 1.0}, {"at": "condenou@7+0.05", "type": "boom", "vol": 0.5},
-  {"at": "controlar@7", "type": "lock", "vol": 0.7},
-  {"at": "Portanto@8", "type": "whoosh", "vol": 0.6},
-  {"at": "cinco@9+0.45", "type": "thud", "vol": 0.7}, {"at": "seis@9+0.45", "type": "thud", "vol": 0.7}, {"at": "Aprovadíssimo@9", "type": "hit", "vol": 0.8},
-  {"at": "Encerrada@10", "type": "sting", "vol": 0.4},
-  {"at": "cafés@11", "type": "whoosh", "vol": 0.5},
-  {"at": "Ocupado@12", "type": "lock", "vol": 0.9}, {"at": "Ocupado@12+0.25", "type": "lock", "vol": 0.9},
-  {"at": "reunião@13", "type": "sting", "vol": 0.35}
- ]}
+  {
+   "at": 0.1,
+   "type": "click",
+   "vol": 0.3
+  },
+  {
+   "at": "Faltam@1",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "1h40@3",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "1h40@3+0.35",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "Câmera@3",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "rapidinho@4",
+   "type": "sting",
+   "vol": 0.25
+  },
+  {
+   "at": "Mas@6",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "condenou@7",
+   "type": "hit",
+   "vol": 1.0
+  },
+  {
+   "at": "condenou@7+0.05",
+   "type": "boom",
+   "vol": 0.5
+  },
+  {
+   "at": "controlar@7",
+   "type": "lock",
+   "vol": 0.7
+  },
+  {
+   "at": "Portanto@8",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "cinco@9+0.45",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "seis@9+0.45",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "Aprovadíssimo@9",
+   "type": "hit",
+   "vol": 0.8
+  },
+  {
+   "at": "Encerrada@10",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "cafés@11",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "Ocupado@12",
+   "type": "lock",
+   "vol": 0.9
+  },
+  {
+   "at": "Ocupado@12+0.25",
+   "type": "lock",
+   "vol": 0.9
+  },
+  {
+   "at": "reunião@13",
+   "type": "sting",
+   "vol": 0.35
+  },
+  {
+   "at": "Começa@15",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "duas@16",
+   "type": "hit",
+   "vol": 0.7
+  }
+ ]
+}

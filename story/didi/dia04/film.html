@@ -88,8 +88,18 @@ at(w(11, 'cafés') + 0.15, (t, u) => { Wd.use('hall'); place('hall', vald); vald
 at(LS(12), (t, u) => { Wd.use('hall'); place('hall', vald); Wd.setOcc(true); put(vald, 0.75, 0, -4.15, POSE.knob); const kk = Math.sin(t * 70) * 0.006; stage.aim([-0.55 + kk, 1.45, -2.7], [0.95, 1.2, -4.45], 52); });
 // 21. inside: Nando, on the call, on the toilet
 at(LS(13), (t, u) => { Wd.use('bath'); place('bath', nando); put(nando, 0, -0.08, -0.5, POSE.sitLaptop); Wd.laptop.position.set(0, 0.6, -0.28); stage.aim([0, 1.05, 1.0 - u * 0.1], [0, 0.82, -0.8], 52); }, { stamps: t => [[w(13, 'reunião'), 'EM REUNIÃO', 540, 420]], stampCol: '#d93b30' });
-// 22. back to Didi, calm, looking at us: the camera slides back to the opening frame (the loop joins)
-at(LS(14), (t, u) => { office(t, { d: POSE.calm }); const k = ease((t - LS(14)) / (TOTAL - LS(14))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
+// 22. the button: Valdecir at the door, knees together, bouncing
+const DANCE = t => ({ facing: 0, mood: 'pain', sweat: true, lean: 0.05 * Math.sin(t * 9), legL: [0.22, 0.05], legR: [-0.22, -0.05], armL: [0.55, 0.25], armR: [-0.55, -0.25] });
+function hallDance(t, cam) { Wd.use('hall'); place('hall', vald); Wd.setOcc(true); put(vald, 0.75, 0, -4.0, DANCE(t)); vald.mesh.position.y = Math.abs(Math.sin(t * 9)) * 0.05; stage.aim(...cam); }
+at(LS(14), (t, u) => hallDance(t, [[0.75, 1.35, -2.35 - u * 0.05], [0.75, 1.15, -4.0], 50]));
+// 23. Nando from the toilet: "a sua!"
+at(LS(15), (t, u) => { Wd.use('bath'); place('bath', nando); put(nando, 0, -0.08, -0.5, { ...POSE.sitLaptop, mood: 'smug' }); Wd.laptop.position.set(0, 0.6, -0.28); stage.aim([0.25, 1.05, 0.85 - u * 0.06], [0, 0.85, -0.8], 50); });
+// 24. Valdecir realizes: next meeting, now
+at(w(15, 'Começa'), (t, u) => { Wd.use('hall'); place('hall', vald); Wd.setOcc(true); put(vald, 0.75, 0, -4.0, { facing: 0, mood: 'shock', sweat: true, armL: [-0.5, -2.3], armR: [0.5, 2.3] }); stage.aim([0.75, 1.45, -2.2 - u * 0.08], [0.75, 1.3, -4.0], 52); }, { sticker: [1, ['NOVA REUNIÃO', 'COMEÇA AGORA']] });
+// 25. "duração prevista: duas horas": wide, the dance, the stamp
+at(LS(16), (t, u) => hallDance(t * 1.4, [[-0.35, 1.4, -1.6 - u * 0.1], [0.75, 0.95, -4.0], 56]), { stamps: t => [[w(16, 'duas'), '2 HORAS', 540, 420]], stampCol: '#d93b30' });
+// 26. back to Didi, calm, looking at us: the camera slides back to the opening frame (the loop joins)
+at(LS(17), (t, u) => { office(t, { d: POSE.calm }); const k = ease((t - LS(17)) / (TOTAL - LS(17))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
 
 // ---------- the overlay ----------
 const tStart = 6000 + 12;                           // the meeting clock: 1:40:12 and ticking

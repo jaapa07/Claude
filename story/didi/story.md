@@ -12,7 +12,9 @@ Shorts de **no mínimo 60 s** (pode passar), cômicos e irônicos, sobre a vida 
 | 10–25 s | Contexto | A situação no escritório |
 | ~25–35 s | Virada | Fato real, cena em sépia, voz do narrador |
 | 35–50 s | Escalada | "Mas…" / "Portanto…" (nunca "e depois") |
-| 50–60 s | Final irônico | Quem riu se dá mal; a última fala puxa a primeira |
+| 50–60 s | Final irônico | Quem riu se dá mal |
+| +5–10 s | Piada extra (o "botão") | Mais uma virada cômica curta antes do loop: o castigo piora, um callback de algo do começo, uma imagem absurda |
+| últimos 3–5 s | Loop | Didi olha pra câmera; a última fala puxa a primeira |
 
 Troque o que está na tela a cada 8 a 12 s (a fala `cena` de cada linha marca o corte).
 
