@@ -26,7 +26,7 @@ function repoInfo() {
 }
 
 // Mostra o que mudou entre o arquivo publicado e o rascunho.
-const LABEL = { title: 'nome', tagline: 'frase', description: 'descrição', genre: 'gênero', kind: 'tipo', status: 'status', statusColor: 'cor do status', missing: 'o que falta', playHidden: 'esconder botão Jogar', repoHidden: 'esconder código no GitHub', platforms: 'plataformas', collections: 'coleções', play: 'link Jogar', version: 'versão', updated: 'atualizado em', tech: 'tecnologias' };
+const LABEL = { title: 'nome', tagline: 'frase', description: 'descrição', genre: 'gênero', kind: 'tipo', status: 'status', statusColor: 'cor do status', missing: 'o que falta', playHidden: 'esconder botão Jogar', repoHidden: 'esconder código no GitHub', consultOnly: 'só para consultar (sem botões)', platforms: 'plataformas', collections: 'coleções', play: 'link Jogar', version: 'versão', updated: 'atualizado em', tech: 'tecnologias' };
 const show = (v) => (v === true ? 'sim' : v === false ? 'não' : v === null || v === undefined || v === '' ? '(vazio)' : Array.isArray(v) ? v.join(', ') || '(vazio)' : String(v));
 function diff(base, cur) {
   const byId = Object.fromEntries(base.map((g) => [g.id, g]));
@@ -137,6 +137,7 @@ async function mount(root) {
       <fieldset class="ed-fs"><legend>Links no site</legend>
         <label class="ed-ck"><input type="checkbox" data-flag="playHidden" ${g.playHidden ? '' : 'checked'}>${icon('play')}Mostrar botão Jogar</label>
         <label class="ed-ck"><input type="checkbox" data-flag="repoHidden" ${g.repoHidden ? '' : 'checked'}>${icon('github')}Mostrar links do código no GitHub</label>
+        <label class="ed-ck"><input type="checkbox" data-flag="consultOnly" ${g.consultOnly ? '' : 'checked'}>${icon('sliders')}Mostrar botões na página do jogo (desmarcado: só para consultar)</label>
         <small class="ed-small">Desmarcado, o link some do site mas continua guardado aqui. Marque de novo quando quiser mostrar.</small></fieldset>
       <div class="ed-row2">${f('play', 'Link Jogar (deixe vazio se não houver)', g.play || '', 'type="url" placeholder="https://jaapa07.github.io/..."')}${f('version', 'Versão (opcional)', g.version || '')}</div>
       ${f('tech', 'Tecnologias (separe por vírgula)', (g.tech || []).join(', '))}

@@ -24,7 +24,7 @@ export function card(g, { eager = false } = {}) {
   return `<article class="card" style="--c2:${esc(g.theme.b || '#111')}">
   <div class="art">${pic(g, 'cover', { alt: '', eager })}
     <div class="over">${genreChip(g)}${statusChip(g)}</div></div>
-  ${favBtn(g)}
+  ${g.consultOnly ? '' : favBtn(g)}
   <div class="body">
     <h3><a href="#${esc(g.id)}">${esc(g.title)}</a></h3>
     <div class="meta">${plats}<span>${icon('clock')}${fdate(g.updated)}</span></div>
@@ -53,7 +53,7 @@ export function spot(g, extra = '') {
   return `<article class="spot reveal"><div class="art">${pic(g, 'banner', { alt: '', sizes: '(max-width:760px) 100vw, 60vw' })}</div>
     <div class="txt"><div style="display:flex;gap:8px;flex-wrap:wrap">${genreChip(g)}${statusChip(g)}</div>
     <h3>${esc(g.title)}</h3><p style="color:var(--ink-2)">${esc(g.description)}</p>${extra}
-    <div style="display:flex;gap:10px;flex-wrap:wrap">${playBtn(g)}<a class="btn" href="#${esc(g.id)}">${icon('info')}Conhecer o jogo</a>${favBtn(g)}</div></div></article>`;
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${playBtn(g)}<a class="btn" href="#${esc(g.id)}">${icon('info')}Conhecer o jogo</a>${g.consultOnly ? '' : favBtn(g)}</div></div></article>`;
 }
 
 export const miniRow = (g, sub) => `<a href="#${esc(g.id)}">${pic(g, 'thumb', { alt: '' })}<span><b>${esc(g.title)}</b><small>${esc(sub)}</small></span></a>`;

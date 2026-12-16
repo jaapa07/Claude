@@ -237,7 +237,7 @@ export function game(id) {
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${genreChip(g)}${statusChip(g)}${liveChip(g)}</div>
       ${m.logo ? `${pic(g, 'logo', { cls: 'logoimg', alt: g.title, eager: true })}<h1 class="sr">${esc(g.title)}</h1>` : `<h1>${esc(g.title)}</h1>`}
       <p class="tag">${esc(g.tagline)}</p>
-      <div class="acts">${playBtn(g)}${ghBtn(g)}${favBtn(g)}
+      <div class="acts"${g.consultOnly ? ' hidden' : ''}>${playBtn(g)}${ghBtn(g)}${favBtn(g)}
         ${g.playHidden ? '' : `<button class="ibtn" type="button" data-test="${esc(g.id)}" aria-pressed="${lib.isTest(g.id)}" aria-label="${lib.isTest(g.id) ? 'Tirar da' : 'Pôr na'} lista para testar">${icon('bookmark')}</button>`}
         <button class="ibtn" type="button" data-share="${esc(g.id)}" aria-label="Compartilhar">${icon('share')}</button></div>
     </div>
@@ -255,7 +255,7 @@ export function game(id) {
       ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${srcNote(h)}</section>` : ''}
       ${ctrl.length || how.length ? `<section id="s-controles"><h2>Como jogar</h2><div class="prose">${sec(how)}${sec(ctrl)}</div>${srcNote(h)}</section>` : ''}
       <section id="s-dev"><h2>Desenvolvimento</h2>${ebookNote(g)}${devBlock(g)}${state.length ? `<div class="prose" style="margin-top:14px">${sec(state)}</div>` : ''}</section>
-      ${g.hideCode ? '' : `<section><h2>Feedback</h2><p style="color:var(--ink-2)">Encontrou um problema ou tem uma ideia? Abra uma issue no repositório do jogo (precisa de conta no GitHub).</p>${feedbackBtn(g)}</section>`}
+      ${g.hideCode || g.consultOnly ? '' : `<section><h2>Feedback</h2><p style="color:var(--ink-2)">Encontrou um problema ou tem uma ideia? Abra uma issue no repositório do jogo (precisa de conta no GitHub).</p>${feedbackBtn(g)}</section>`}
       ${related.length ? `<section id="s-relacionados"><h2>Jogos relacionados</h2><div class="grid">${related.slice(0, 4).map((x) => card(x)).join('')}</div></section>` : ''}
     </div>
     <aside><div class="facts"><dl>
@@ -271,7 +271,7 @@ export function game(id) {
       ${h.license ? `<dt>Licença</dt><dd>${esc(h.license)}</dd>` : ''}
       <dt>Teste online</dt><dd>${g.play ? 'Sim' : 'Não confirmado'}</dd>
       <dt>Live</dt><dd id="live-gh" class="src" style="margin:0">dados de ${fdate((DB.generatedAt || '').slice(0, 10))}</dd>
-    </dl><div class="acts">${g.playHidden ? '' : `${playBtn(g, 'btn primary', 'Jogar versão de teste')}${ghBtn(g, 'btn', 'Código no GitHub')}${g.links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('external')}${esc(l.label)}</a>`).join('')}`}
+    </dl><div class="acts"${g.consultOnly ? ' hidden' : ''}>${g.playHidden ? '' : `${playBtn(g, 'btn primary', 'Jogar versão de teste')}${ghBtn(g, 'btn', 'Código no GitHub')}${g.links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('external')}${esc(l.label)}</a>`).join('')}`}
       <a class="btn ghost" href="#comparar" data-cmp="${esc(g.id)}">${icon('compare')}Comparar</a></div></div></aside>
   </div></div>`;
   return {

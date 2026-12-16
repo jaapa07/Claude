@@ -42,6 +42,7 @@ A Vercel publica sozinha em 1 a 2 minutos. Se você errar uma vírgula ou aspas,
 | `collections` | Coleções da página inicial: `raquete`, `pixel-art`, `navegador-3d`, `godot`, `captura`, `futebol`, `celular` | `["raquete","celular"]` |
 | `play` | Link do botão "Jogar". Use `null` se não houver. Protótipos publicados no próprio site usam a pasta, como `prototipos/night-shift/` | `"https://jaapa07.github.io/Pingpong/"` |
 | `playHidden` | `true` esconde o botão Jogar sem apagar o link | `true` |
+| `consultOnly` | `true` deixa a página do jogo só para consulta: sem botões (Jogar, Código, favoritar, compartilhar, comparar, feedback) | `true` |
 | `repoHidden` | `true` esconde todos os links do código no GitHub (botão, README, documentos, feedback) | `true` |
 | `version` | Versão mostrada. `null` se não houver | `"1.3"` |
 | `updated` | Data da última mudança (ano-mês-dia) | `"2026-12-16"` |

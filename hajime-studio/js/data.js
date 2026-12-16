@@ -75,6 +75,8 @@ export async function load() {
       play: g.play && g.playHidden !== true ? playUrl(g.play) : null,
       // cena 3D para assistir só na página do jogo (cópia em prototipos/<id>/)
       playHidden: g.playHidden === true,
+      // consultOnly: a página do jogo fica só para consulta, sem botões de ação
+      consultOnly: g.consultOnly === true,
       scene: typeof g.scene === 'string' && LOCAL_PLAY.test(g.scene) ? g.scene : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
       links: hideCode ? [] : (g.links || []).map((l) => ({ label: str(l.label, 60), url: safeUrl(l.url) })).filter((l) => l.url),
       mood: str(g.mood, 200), theme: g.theme || {}, media: media[g.id] || {},

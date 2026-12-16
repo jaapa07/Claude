@@ -4,6 +4,7 @@
 - Status "Em desenvolvimento" (amarelo) em Elemental Echo, Festival dos Mundos, Ronin do Véu, Ecos de Aurora, Kai e as Ruínas do Norte, Prancheta, Rei da Praia, Ping Pong 3D, Mesa de Ouro, Snowboard Legends 3D, Ecos da Ruína e Adventures of ROK.
 - Night Shift passa a ser cena 3D só na página dele, como The Abduction (sem botão Jogar).
 - Cor vermelha agora significa "Em testes/Parado".
+- Opção "só para consultar" (`consultOnly`): a página do jogo continua no site, sem botões de ação. Ligada no Adventures of Pingo, agora com status "Finalizado" (verde).
 - Adventures of Pingo: sem o botão Jogar, sem o botão de lista para testar e sem os botões da lateral (`playHidden`); o link do GitHub continua no topo da página. A montagem do site tira do `github.json` publicado os endereços de repositórios com `repoHidden`.
 
 ## 2.4.0 · 2026-12-16

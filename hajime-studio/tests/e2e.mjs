@@ -97,6 +97,7 @@ await test('dados: links de jogar e GitHub batem com data/games.json', async () 
     const pl = p.locator('.ghero a[data-open="jogar"]');
     const play = (await pl.count()) ? await pl.first().getAttribute('href') : null;
     const expPlay = g.playHidden ? null : g.play || null;
+    if (g.consultOnly) assert(!(await p.locator('.ghero .acts, .gbody > aside .acts').evaluateAll((els) => els.some((e) => e.offsetParent))), `${g.id}: só para consultar, mas há botões visíveis`);
     assert((play || null) === expPlay, `${g.id}: jogar ${play} ≠ ${expPlay}`);
     if (g.repoHidden) { assert(!(await p.locator('#app a[href^="https://github.com/"]').count()), `${g.id}: código escondido mas há link do GitHub`); n += expPlay ? 1 : 0; continue; }
     const ghHref = await p.locator('.ghero a[data-open="github"]').getAttribute('href');
@@ -291,18 +292,18 @@ await test('recursos: jogo aleatório, vitrine, comparar e compartilhar', async 
   await p.click('[data-showcase]');
   await p.waitForSelector('#show[open]');
   await p.keyboard.press('Escape');
-  await go(p, 'pingo');
+  await go(p, 'mesa-de-ouro');
   await p.click('[data-cmp]');
   await go(p, 'rei-da-praia');
   await p.click('[data-cmp]');
   await p.waitForTimeout(300);
   const cols = await p.locator('#app').innerText();
-  assert(cols.includes('Adventures of Pingo') && cols.includes('Rei da Praia'), 'comparação sem os 2 jogos');
-  await go(p, 'pingo');
+  assert(cols.includes('Mesa de Ouro') && cols.includes('Rei da Praia'), 'comparação sem os 2 jogos');
+  await go(p, 'mesa-de-ouro');
   await p.click('.ghero [data-share]');
   await p.waitForSelector('#sharedlg[open]');
   const x = await p.locator('#sharedlg a[href^="https://x.com/intent/post"]').getAttribute('href');
-  assert(x.includes(encodeURIComponent('Adventures of Pingo')) || x.includes('Adventures'), 'link do X sem título');
+  assert(x.includes(encodeURIComponent('Mesa de Ouro')) || x.includes('Mesa'), 'link do X sem título');
   await p.context().close();
 });
 
