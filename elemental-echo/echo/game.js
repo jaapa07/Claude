@@ -76,7 +76,7 @@ function loop(ms){
  requestAnimationFrame(loop)
 }
 img.src='heroes.webp'
-Promise.all([img,beasts,panorama,scenery,atlas].map(i=>i.decode())).then(()=>{
+Promise.all([img,beasts,panorama,scenery,atlas,...sheets].map(i=>i.decode())).then(()=>{
  names.forEach((n,i)=>{let a=document.createElement('canvas');a.width=a.height=84;a.getContext('2d').drawImage(img,29,1408*i,118,118,0,0,84,84);let b=document.createElement('button');b.innerHTML='<img alt="" src="'+a.toDataURL()+'">'+n;b.onclick=()=>select(i);$('party').append(b)})
  party();camp();requestAnimationFrame(loop)
 }).catch(e=>{$('notice').hidden=false;$('notice').textContent='Falha ao carregar. Abra Elemental-Echo.html.';console.error(e)})

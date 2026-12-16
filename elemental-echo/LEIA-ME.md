@@ -18,7 +18,7 @@ Os setores 5 a 8 da campanha (Missão 2) agora são feitos à mão. Iara, a vigi
 3. **Aldeia sob a neve.** Resgate os espíritos da ilha noroeste. A ponte de gelo ao sul da aldeia é opcional e vira um atalho até a saída.
 4. **O Lobo da Geada.** Guardião em duas fases. Na fase 1, saia da faixa vermelha antes da investida. Na metade da vida, ele uiva, chama dois filhotes e se cobre de gelo. A armadura só quebra com três pulsos de Faísca. Quebrada, o lobo fica atordoado por 3,6 s e recebe 50% a mais de dano. Depois a armadura volta com duas camadas. O guardião final de Alvorada usa as mesmas duas fases.
 
-Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto. Ela vale ouro extra.
+Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto. Um baú dourado marca a ilha e se abre quando a prova é concluída. A ilha central da missão é a aldeia de Iara, com taverna, loja de poções, forja, torre do relógio, poço, feira e quadro de avisos. As saídas usam portais diferentes por reino, os selos do Ritual viram altares dos três elementos e cada reino ganhou vegetação própria.
 
 ## Controles
 

@@ -33,11 +33,9 @@ function floorSymbols(){
   let col=o.end?'#96e8ff':o.required?'#ffda62':'#f3b7ff'
   shade(x,y,75,26,'#182331ad')
   if(o.end){
-   oval(x,y-48,49,63,'#1f3558');oval(x,y-48,44,58,col);oval(x,y-48,38,51,'#303661')
-   fade(x,y-48,55,ready()?'#7a68ff':'#2d2136')
-   textAt(ready()?'✦':'◆',x,y-38,col,34)
+   oval(x,y+40,70,22,'#18233199')
   }else{fade(x,y-34,58,col+'aa');poly(col,x,y-69,x+21,y-35,x,y-5,x-21,y-35);poly('#fff8de',x,y-63,x+13,y-35,x,y-12)}
-  textAt(o.end&&!ready()?'Saída fechada':tasks[o.type],x,y+21,col,17)
+  textAt(o.end&&!ready()?'Saída fechada':tasks[o.type],x,o.end?y+72:y+21,col,17)
  }
  for(let q of points){
   let col=mode===5||mode===7||mode===3?'#ffe57a':colors[q.id],{x,y}=q
@@ -66,9 +64,10 @@ function minimap(){
 function draw(){
  c.setTransform(cv.width/w,0,0,cv.height/h,0,0);c.save();c.translate(w*.5,h*.55);c.scale(z,z);c.translate(-p.x,-p.y)
  floor();floorSymbols()
- for(let o of [...stuff,...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
+ for(let o of [...stuff,...decor,...liveDecor(),...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
   if(abs(o.x-p.x)>w/z*.5+160||abs(o.y-p.y)>h/z*.6+300)continue
-  if(o.npc)villager(o)
+  if(o.piece)drawPiece(o)
+  else if(o.npc)villager(o)
   else if(o.life!=null)beast(o)
   else if(o.kind!=null){
    c.globalAlpha=o.y>p.y&&o.y-p.y<250&&abs(o.x-p.x)<110?.38:1

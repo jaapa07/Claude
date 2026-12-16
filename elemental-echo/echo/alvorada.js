@@ -41,6 +41,7 @@ function author(index){
  }
  roads=s.roads.map(([i,j])=>link(i,j))
  for(let o of rooms)if(o.bridge!=null&&o.done)roads.push(link(o.i,o.bridge,true))
+ settle()
  npcs=[{x:-78,y:28,npc:true,name:'Iara',lines:s.lines,k:0,t:0}]
 }
 // Pontes de gelo que ainda não foram erguidas (o teste usa para checar conectividade).
@@ -142,11 +143,6 @@ function storyFloor(){
  for(let f of frost){c.globalAlpha=min(1,f.life);oval(f.x,f.y,f.r,f.r*.55,'#dff8ff66');circle(f.x,f.y,f.r*.9,'#ffffff55',2);c.globalAlpha=1}
  for(let o of rooms)if(o.type===11&&!o.done)for(let k of [0,1]){
   let wx=o.x+(k?75:-75),open=active===o&&points[k]?.ok
-  for(let y=o.y-280;y<=o.y+280;y+=28){
-   c.globalAlpha=open?.22:.92
-   poly('#9fe6ff',wx-9,y+8,wx,y-26,wx+9,y+8);poly('#effcff',wx-3,y+5,wx,y-18,wx+3,y+5)
-   c.globalAlpha=1
-  }
   if(!open)textAt(names[k],wx,o.y-300,colors[k],14)
  }
  if(active&&mode===10){

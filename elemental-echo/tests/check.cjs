@@ -1,7 +1,7 @@
 // Run from any directory with Node.js 18+.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const folder=path.join(__dirname,'../echo')
-const code=['art','campaign','alvorada','realms','battle','view'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','assets','campaign','alvorada','realms','battle','view'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
 const sandbox={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{},assert:require('node:assert/strict')}
 vm.runInNewContext(code+'\n('+checks.toString()+')()',sandbox)
 function checks(){
@@ -94,4 +94,13 @@ function checks(){
  mig=migrate({...old,stage:12});assert(valid(mig)&&mig.cleared.length===2)
  assert(!valid({...mig,v:3}))
  console.log('Save migration v1 → v2 OK')
+ // Aldeia e decoração: nada bloqueia eixos das pontes, início, Iara ou provas.
+ for(let n=4;n<=7;n++){
+  state=blank();state.stage=n;generate(n);let hub=rooms[4]
+  assert.equal(decor.filter(o=>o.sheet===0).length,12,'Twelve village pieces');assert(!stuff.some(o=>dist(o,hub)<330))
+  for(let t=-290;t<=290;t+=5){assert(free(hub.x+t,hub.y)||!inside(hub.x+t,hub.y),'West-east axis blocked '+n+' '+t);assert(free(hub.x,hub.y+t)||!inside(hub.x,hub.y+t),'North-south axis blocked '+n+' '+t)}
+  assert(free(0,110)&&free(npcs[0].x,npcs[0].y+30))
+ }
+ for(let n=0;n<384;n+=7){state=blank();state.stage=n;generate(n);assert(decor.every(o=>o.r===0||story[n]),'Only village pieces collide');assert(decor.length>=24)}
+ console.log('Village and decor placement OK')
 }
