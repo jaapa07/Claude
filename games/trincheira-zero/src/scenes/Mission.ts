@@ -32,6 +32,8 @@ export class Mission extends Phaser.Scene {
   far!: Phaser.GameObjects.TileSprite; mid!: Phaser.GameObjects.TileSprite; waterBg!: Phaser.GameObjects.TileSprite;
   rain!: Phaser.GameObjects.Particles.ParticleEmitter; darkness!: Phaser.GameObjects.Rectangle; flashRect!: Phaser.GameObjects.Rectangle;
   nextLightning = 0; bannerObj: any = null; overlayTexts: any[] = [];
+  fxPhys!: Phaser.GameObjects.Group; clouds!: Phaser.GameObjects.TileSprite; reeds!: Phaser.GameObjects.TileSprite;
+  stopUntil = 0; hsPaused = false; nextBird = 0; nextSplash = 0;
 
   constructor() { super('Mission'); }
 
@@ -55,13 +57,15 @@ export class Mission extends Phaser.Scene {
 
     // parallax
     this.add.image(0, 0, 'sky').setOrigin(0).setScrollFactor(0).setDepth(-10);
+    this.clouds = this.add.tileSprite(0, 0, W, 70, 'clouds').setOrigin(0).setScrollFactor(0).setDepth(-9.5);
     this.far = this.add.tileSprite(0, 76, W, 90, 'far').setOrigin(0).setScrollFactor(0).setDepth(-9);
     this.waterBg = this.add.tileSprite(0, 158, W, 14, 'waterbg').setOrigin(0).setScrollFactor(0).setDepth(-8);
     this.mid = this.add.tileSprite(0, 88, W, 110, 'mid').setOrigin(0).setScrollFactor(0).setDepth(-7);
 
+    this.reeds = this.add.tileSprite(0, H - 22, W, 22, 'reeds').setOrigin(0).setScrollFactor(0).setDepth(15).setAlpha(0.85);
     const g = () => this.add.group();
     this.solids = g(); this.platforms = g(); this.targets = g(); this.pBullets = g(); this.eBullets = g();
-    this.pickups = g(); this.grenades = g(); this.misc = g(); this.hazP = g(); this.hazE = g();
+    this.pickups = g(); this.grenades = g(); this.misc = g(); this.hazP = g(); this.hazE = g(); this.fxPhys = g();
 
     this.levelEvents = buildLevel(this);
     this.hostagesTotal = this.targets.getChildren().filter((e: any) => e.isHostage).length;
@@ -85,6 +89,7 @@ export class Mission extends Phaser.Scene {
     P.collider(this.grenades, this.platforms, (gr: any) => gr.bounce(), plat);
     P.collider(this.misc, this.solids);
     P.collider(this.misc, this.platforms, undefined, plat);
+    P.collider(this.fxPhys, this.solids);
     P.collider(this.hazP, this.solids);
     P.collider(this.hazP, this.platforms, undefined, plat);
     P.overlap(this.pBullets, this.solids, (b: any) => b.hitSolid());
@@ -110,6 +115,7 @@ export class Mission extends Phaser.Scene {
     // intro
     this.introUntil = 2600;
     const t1 = T(this, W / 2, 70, 'MISSAO 1', 0xffe040, 2).setOrigin(0.5).setScrollFactor(0).setDepth(30);
+    t1.x = -80; this.tweens.add({ targets: t1, x: W / 2, duration: 450, ease: 'Back.Out' });
     const t2 = T(this, W / 2, 92, 'MANGUE DE SAL', 0xffffff).setOrigin(0.5).setScrollFactor(0).setDepth(30);
     this.time.delayedCall(1700, () => { t1.setText('INICIAR!'); t2.destroy(); });
     this.time.delayedCall(2600, () => t1.destroy());
@@ -169,7 +175,9 @@ export class Mission extends Phaser.Scene {
     this.score += pts;
     if (x !== undefined) {
       const t = T(this, x, y!, String(pts), 0xffffff).setOrigin(0.5).setDepth(26);
-      this.tweens.add({ targets: t, y: y! - 18, alpha: 0, duration: 800, onComplete: () => t.destroy() });
+      t.setScale(0.4);
+      this.tweens.add({ targets: t, scale: 1, duration: 120, ease: 'Back.Out' });
+      this.tweens.add({ targets: t, y: y! - 20, alpha: 0, duration: 750, delay: 150, onComplete: () => t.destroy() });
     }
   }
   banner(text: string, color = 0xffffff, dur = 1200) {
@@ -193,6 +201,35 @@ export class Mission extends Phaser.Scene {
     s.once('animationcomplete', () => s.destroy());
   }
   firePatch(x: number, y: number) { new FirePatch(this, x, y); }
+  muzzle(x: number, y: number, a: number) {
+    const m = this.add.image(x, y, 'muzzle', Math.random() < 0.5 ? 'm0' : 'm1').setOrigin(0.1, 0.5).setRotation(a).setDepth(9);
+    this.time.delayedCall(45, () => m.destroy());
+  }
+  casing(x: number, y: number, dir: number) {
+    if (this.fxPhys.getLength() > 50) return;
+    const c = this.physics.add.image(x, y, 'casing').setDepth(6);
+    this.fxPhys.add(c);
+    c.setVelocity(-dir * (40 + Math.random() * 50), -110 - Math.random() * 70).setBounce(0.45).setAngularVelocity(720 * (Math.random() < 0.5 ? 1 : -1)).setDragX(60);
+    this.tweens.add({ targets: c, alpha: 0, delay: 700, duration: 300, onComplete: () => c.destroy() });
+  }
+  debris(x: number, y: number, frame: string, vx: number, vy: number, tex = 'debris') {
+    if (this.fxPhys.getLength() > 70) return;
+    const d = this.physics.add.image(x, y, tex, frame).setDepth(8);
+    this.fxPhys.add(d);
+    d.setVelocity(vx, vy).setBounce(0.35).setAngularVelocity((Math.random() - 0.5) * 900).setDragX(80);
+    this.tweens.add({ targets: d, alpha: 0, delay: 650, duration: 350, onComplete: () => d.destroy() });
+    return d;
+  }
+  dust(x: number, y: number, flip = false) {
+    const d = this.add.sprite(x, y, 'dust').setOrigin(0.5, 1).setDepth(5.5).setFlipX(flip).play('dust');
+    d.once('animationcomplete', () => d.destroy());
+  }
+  smokePuff(x: number, y: number) {
+    const s = this.add.sprite(x, y, 'smoke').setDepth(7).setAlpha(0.8).play('smoke');
+    this.tweens.add({ targets: s, y: y - 14, alpha: 0, duration: 550, onComplete: () => s.destroy() });
+  }
+  /** Congela o jogo por alguns ms para dar peso aos golpes fortes. */
+  hitstop(ms: number) { this.stopUntil = Math.max(this.stopUntil, performance.now() + ms); }
   puddle(x: number) { new Puddle(this, x, GROUND_Y); }
   spawnPickup(kind: string, x: number, y: number, o: any = {}) { return new Pickup(this, x, y, kind, o); }
   dropRandom(x: number, y: number) {
@@ -203,10 +240,24 @@ export class Mission extends Phaser.Scene {
   }
 
   explode(x: number, y: number, r: number, dmg: number, owner: 'p' | 'e') {
-    const s = this.add.sprite(x, y, 'boom').setDepth(8).setScale(Math.max(0.5, r / 18)).play('boom');
+    const sc = Math.max(0.5, r / 20);
+    const fl = this.add.image(x, y, 'flash').setDepth(9).setBlendMode(Phaser.BlendModes.ADD).setScale(sc * 1.3).setAlpha(0.9);
+    this.tweens.add({ targets: fl, alpha: 0, scale: sc * 1.8, duration: 160, onComplete: () => fl.destroy() });
+    const s = this.add.sprite(x, y - 4 * sc, 'boom').setDepth(8).setScale(sc).play('boom');
     s.once('animationcomplete', () => s.destroy());
+    if (r >= 20) {
+      const ring = this.add.image(x, y, 'ring').setDepth(8).setScale(0.3).setAlpha(0.9);
+      this.tweens.add({ targets: ring, scale: r / 11, alpha: 0, duration: 260, ease: 'Quad.Out', onComplete: () => ring.destroy() });
+    }
+    const n = Math.min(10, 3 + Math.floor(r / 6));
+    for (let i = 0; i < n; i++) this.debris(x, y, 'd' + (i % 3), (Math.random() - 0.5) * 260, -120 - Math.random() * 200);
+    this.time.delayedCall(220, () => { for (let i = 0; i < 2; i++) this.smokePuff(x + (Math.random() - 0.5) * r, y - 6); });
+    if (y > GROUND_Y - 34) {
+      const sco = this.add.image(x, GROUND_Y + 1, 'scorch').setOrigin(0.5, 0.5).setDepth(1.5).setScale(Math.max(0.6, r / 24), 1).setAlpha(0.75);
+      this.tweens.add({ targets: sco, alpha: 0, delay: 2500, duration: 1500, onComplete: () => sco.destroy() });
+    }
     sfx.boom(r > 30);
-    if (r >= 20) this.cameras.main.shake(100, 0.004);
+    if (r >= 20) this.cameras.main.shake(120, 0.005 * sc);
     if (owner === 'p') {
       if (dmg > 0) this.targets.getChildren().slice().forEach((e: any) => {
         if (!e.active || !e.alive) return;
@@ -229,6 +280,8 @@ export class Mission extends Phaser.Scene {
       const aa = n > 1 ? a + (i / (n - 1) - 0.5) * ((def.arc ?? 0) * Math.PI / 180) : a;
       this.spawnShot(x, y, aa, def);
     }
+    this.muzzle(x, y, a);
+    if (def.kind === 'bullet') this.casing(x - Math.cos(a) * 8, y - 2, Math.cos(a) >= 0 ? 1 : -1);
     if (def.kind === 'flame') sfx.flame(); else if (def.kind === 'rocket') sfx.rocket(); else if (def.kind === 'laser') sfx.laser(); else sfx.shot();
   }
   spawnShot(x: number, y: number, a: number, def: Partial<WDef>) {
@@ -259,6 +312,7 @@ export class Mission extends Phaser.Scene {
     s.owner = 'e'; s.life = 3000; s.keepRot = true;
     s.launch(Math.cos(a) * sp, Math.sin(a) * sp);
     s.B.setSize(4, 4);
+    this.muzzle(x, y, a);
     this.eBullets.add(s);
     sfx.eshot();
   }
@@ -323,7 +377,9 @@ export class Mission extends Phaser.Scene {
       if (this.T - this.comboLast <= 1500) this.combo++; else this.combo = 1;
       this.comboLast = this.T;
       if (this.combo > this.maxCombo) this.maxCombo = this.combo;
-      if (this.combo === 10) this.panicSurrender();
+      if (src?.kind === 'knife' || src?.kind === 'melee') this.hitstop(55);
+      else if (e.isBoss || e.scoreVal >= 2000) this.hitstop(110);
+      if (this.combo === 10) { this.hitstop(80); this.panicSurrender(); }
       if (this.combo === 20) this.stampede();
       if (this.combo >= 5 && this.combo > this.postcardCombo && this.T - this.lastSnap > 1500) this.snapPostcard();
       let pts = e.scoreVal * (src?.kind === 'knife' && e.knifeBonus ? 2 : 1);
@@ -469,6 +525,8 @@ export class Mission extends Phaser.Scene {
       }
     }
     if (this.paused) return;
+    if (performance.now() < this.stopUntil) { if (!this.hsPaused) { this.hsPaused = true; this.physics.pause(); this.anims.pauseAll(); } return; }
+    if (this.hsPaused) { this.hsPaused = false; this.physics.resume(); this.anims.resumeAll(); }
     if (this.in.coinP) { this.registry.inc('credits', 1); sfx.coin(); }
 
     this.T += dt;
@@ -486,6 +544,21 @@ export class Mission extends Phaser.Scene {
     this.far.tilePositionX = this.camX * 0.15;
     this.waterBg.tilePositionX = this.camX * 0.3 + t * 0.01;
     this.mid.tilePositionX = this.camX * 0.45;
+    this.clouds.tilePositionX = this.camX * 0.05 + t * 0.003;
+    this.reeds.tilePositionX = this.camX * 1.3;
+    for (const o of this.fxPhys.getChildren().slice() as any[]) if (o.body?.blocked.down) o.setAngularVelocity(0);
+    if (t > this.nextBird) {
+      this.nextBird = t + 6000 + Math.random() * 8000;
+      for (let i = 0; i < 3; i++) {
+        const b = this.add.sprite(W + 10 + i * 12, 30 + Math.random() * 30 + i * 4, 'bird').setScrollFactor(0).setDepth(-8.5).play({ key: 'bird', startFrame: i % 2 });
+        this.tweens.add({ targets: b, x: -20, y: b.y - 10, duration: 7000 + i * 400, onComplete: () => b.destroy() });
+      }
+    }
+    if (this.weather === 'rain' && t > this.nextSplash) {
+      this.nextSplash = t + 40;
+      const sp = this.add.sprite(this.camX + Math.random() * W, GROUND_Y + 1, 'splash').setOrigin(0.5, 1).setDepth(5).play('splash');
+      sp.once('animationcomplete', () => sp.destroy());
+    }
 
     // cronômetro (0 → Caçador, GDD 15.9)
     if (t > this.introUntil && !this.missionDone) {
@@ -517,8 +590,10 @@ export class Mission extends Phaser.Scene {
   updateCamera() {
     const p = this.focus();
     if (!this.locked) {
-      const target = Math.min(p.x - 110, WORLD_W - W);
-      if (target > this.camX) this.camX = target;
+      const look = (this.player.facing > 0 ? 18 : 0);
+      const target = Math.min(p.x - 120 + look, WORLD_W - W);
+      if (target > this.camX) this.camX += Math.max(Math.min(target - this.camX, 0.5), (target - this.camX) * 0.14);
+      if (p.x - this.camX > W - 40) this.camX = Math.min(p.x - (W - 40), WORLD_W - W);
     }
     this.cameras.main.scrollX = Math.round(this.camX);
     const minX = this.camX + 8;

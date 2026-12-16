@@ -10,6 +10,7 @@ export class Soldier extends Ent {
   state = 'IDLE'; st = 0; nextShot = 0; shots = 0; facing = -1; kind: string;
   para: Phaser.GameObjects.Image | null = null; knifeWind = 0; knifeUntil = 0; throwUntil = 0;
   fleeUntil = 0; dying = false; dieAt = 0;
+  deathKind = 'shot'; deathStart = 0; landed = false; burnFx: Phaser.GameObjects.Sprite | null = null; nextSweat = 0;
 
   constructor(m: any, x: number, y: number, kind = 'rifle') {
     super(m, x, y, kind === 'grenadier' ? 'grenadier' : 'soldier', 'stand_fwd');
@@ -26,12 +27,7 @@ export class Soldier extends Ent {
 
   tick(t: number) {
     const m = this.m, B = this.B;
-    if (this.dying) {
-      if (t > this.dieAt - 600) this.setFrame('dead1');
-      if (t > this.dieAt - 300) this.setVisible(Math.floor(t / 60) % 2 === 0);
-      if (t > this.dieAt) this.destroy();
-      return;
-    }
+    if (this.dying) { this.dyingTick(t); return; }
     const onG = B.blocked.down || B.touching.down;
     if (this.para) {
       this.para.setPosition(this.x, this.y - 20);
@@ -46,6 +42,7 @@ export class Soldier extends Ent {
         B.setVelocityX(0);
         if (m.onScreen(this.x, 10)) {
           this.state = 'ALERT'; this.st = t + 300; this.facing = Math.sign(dx) || -1;
+          if (B.blocked.down || B.touching.down) B.setVelocityY(-110);
           const e = m.add.image(this.x, this.y - 30, 'excl').setOrigin(0.5, 1).setDepth(8);
           m.time.delayedCall(350, () => e.destroy());
           sfx.alert();
@@ -96,15 +93,52 @@ export class Soldier extends Ent {
     if (!this.active) return;
     const B = this.B;
     let f: string;
-    if (this.state === 'SURRENDER') f = 'surrender';
-    else if (this.state === 'FLEE' || this.state === 'RUNAWAY') f = 'flee' + (Math.floor(t / 120) % 2);
-    else {
-      const legs = !onG ? 'jump' : Math.abs(B.velocity.x) > 1 ? 'run' + (Math.floor(t / 110) % 4) : 'stand';
+    if (this.state === 'SURRENDER') f = Math.floor(t / 90) % 2 ? 'surrender2' : 'surrender';
+    else if (this.state === 'FLEE' || this.state === 'RUNAWAY') {
+      f = 'flee' + (Math.floor(t / 80) % 4);
+      if (t > this.nextSweat) {
+        this.nextSweat = t + 260;
+        this.m.debris(this.x - this.facing * 3, this.y - 26, undefined as any, -this.facing * 30, -60, 'sweat');
+      }
+    } else {
+      const legs = !onG ? (B.velocity.y < 40 ? 'jump' : 'fall')
+        : Math.abs(B.velocity.x) > 1 ? 'run' + (Math.floor(t / 85) % 8)
+        : Math.floor(t / 480) % 2 ? 'stand2' : 'stand';
       const arms = t < this.throwUntil ? 'throw' : t < this.knifeUntil ? 'knife' : 'fwd';
       f = `${legs}_${arms}`;
     }
     this.setFrame(f);
     this.setFlipX(this.facing < 0);
+  }
+
+  dyingTick(t: number) {
+    const m = this.m, B = this.B, age = t - this.deathStart;
+    const onG = B.blocked.down || B.touching.down;
+    if (onG && age > 80 && !this.landed) {
+      this.landed = true;
+      if (this.deathKind !== 'burn') { m.dust(this.x, this.y); B.setVelocityX(B.velocity.x * 0.3); }
+      if (this.deathKind === 'blast') { m.tweens.killTweensOf(this); this.setAngle(0); }
+    }
+    if (onG) B.setVelocityX(B.velocity.x * 0.85);
+    switch (this.deathKind) {
+      case 'blast': if (this.landed) this.setFrame('dead1'); break;
+      case 'burn':
+        if (age < 900) {
+          this.setFrame(Math.floor(t / 90) % 2 ? 'burn1' : 'burn0');
+          this.setTint(0x6a3018);
+          B.setVelocityX((this.flipX ? 1 : -1) * 70);
+          if (this.burnFx) this.burnFx.setPosition(this.x, this.y - 12);
+        } else {
+          if (this.burnFx) { this.burnFx.destroy(); this.burnFx = null; m.smokePuff(this.x, this.y - 10); }
+          this.setFrame('ash'); this.clearTint(); B.setVelocityX(0);
+        }
+        break;
+      case 'shot':
+        this.setFrame(age < 140 ? 'die0' : !this.landed ? 'dead0' : 'dead1');
+        break;
+    }
+    if (t > this.dieAt - 300) this.setVisible(Math.floor(t / 60) % 2 === 0);
+    if (t > this.dieAt) { if (this.burnFx) this.burnFx.destroy(); this.destroy(); }
   }
 
   attack(t: number) {
@@ -155,10 +189,30 @@ export class Soldier extends Ent {
     const m = this.m;
     m.onKilled(this, src);
     if (this.para) { this.para.destroy(); this.para = null; }
-    this.dying = true; this.dieAt = m.T + 900;
-    this.setFrame('dead0');
-    if (src?.kind === 'fire') this.setTint(0x402818);
-    this.B.setVelocity(-this.facing * 50, -110).setMaxVelocityY(MAX_FALL);
+    this.dying = true; this.deathStart = m.T; this.landed = false;
+    const k = src?.kind;
+    const away = src && typeof src.x === 'number' ? (this.x >= src.x ? 1 : -1) : -this.facing;
+    this.setFlipX(away > 0);
+    this.B.setMaxVelocityY(MAX_FALL);
+    if (k === 'explosion' || k === 'rocket' || k === 'melee') {
+      this.deathKind = 'blast'; this.dieAt = m.T + 1300;
+      this.setFrame('blast');
+      this.B.setVelocity(away * (70 + Math.random() * 40), -230);
+      m.tweens.add({ targets: this, angle: away * 360, duration: 600 });
+    } else if (k === 'fire') {
+      this.deathKind = 'burn'; this.dieAt = m.T + 1500;
+      this.setFrame('burn0');
+      this.burnFx = m.add.sprite(this.x, this.y - 12, 'flame').setDepth(6).play('flame');
+      this.B.setVelocity(0, -40);
+    } else if (k === 'crush') {
+      this.deathKind = 'crush'; this.dieAt = m.T + 900;
+      this.setFrame('dead1'); this.setScale(1.3, 0.35);
+      this.B.setVelocity(0, 0);
+    } else {
+      this.deathKind = 'shot'; this.dieAt = m.T + 1000;
+      this.setFrame('die0');
+      this.B.setVelocity(away * 55, -120);
+    }
     this.alwaysTick = true;
     if (Math.random() < 0.08) m.dropRandom(this.x, this.y - 10);
   }
@@ -176,6 +230,7 @@ export class Crab extends Ent {
   }
   tick(t: number) {
     const m = this.m;
+    if (!this.alive) return;
     if (this.disabled(t)) return;
     if (!m.onScreen(this.x, -30)) { this.B.setVelocityX(0); return; }
     const p = m.focus();
@@ -187,16 +242,18 @@ export class Crab extends Ent {
       this.nextSpit = t + 2200 + Math.random() * 900;
       this.spitUntil = t + 250;
     }
-    this.setFrame(t < this.spitUntil ? 'spit' : 'w' + (Math.floor(t / 150) % 2));
+    const moving = Math.abs(this.B.velocity.x) > 1;
+    this.setFrame(t < this.spitUntil ? 'spit' : 'w' + (Math.floor(t / (moving ? 90 : 260)) % 2));
   }
   onTouch() { if (this.alive) this.m.hurtPlayer(this); }
   die(src?: any) {
     const m = this.m;
     m.onKilled(this, src);
-    this.setFrame('dead');
-    this.B.enable = false;
+    this.setFrame('dead').setFlipY(true);
+    this.alwaysTick = true;
+    this.B.setVelocity((src && typeof src.x === 'number' && src.x > this.x ? -1 : 1) * 40, -150).setBounce(0.3);
     m.puff(this.x, this.y - 6);
-    m.tweens.add({ targets: this, alpha: 0, duration: 500, delay: 300, onComplete: () => this.destroy() });
+    m.tweens.add({ targets: this, alpha: 0, duration: 400, delay: 700, onComplete: () => this.destroy() });
   }
 }
 
@@ -237,7 +294,7 @@ export class Den extends Ent {
 
 // ------------------------------------------------------------ Caçador (GDD 15.9)
 export class Hunter extends Ent {
-  side = 1; sideSwap = 0; nextShot = 0; jet: Phaser.GameObjects.Sprite; facing = -1;
+  side = 1; sideSwap = 0; nextShot = 0; nextPuff = 0; jet: Phaser.GameObjects.Sprite; facing = -1;
   constructor(m: any, x: number, y: number) {
     super(m, x, y, 'hunter', 'jump_fwd');
     this.isEnemy = true; this.hp = this.maxHp = 20; this.scoreVal = 20000;
@@ -256,6 +313,7 @@ export class Hunter extends Ent {
     this.facing = Math.sign(p.x - this.x) || 1;
     this.setFlipX(this.facing < 0);
     this.jet.setPosition(this.x - this.facing * 5, this.y - 7).setFlipX(this.facing < 0);
+    if (t > this.nextPuff) { this.nextPuff = t + 110; m.smokePuff(this.x - this.facing * 5, this.y + 4); }
     if (t > this.nextShot) {
       const a = Math.atan2(p.y - 14 - (this.y - 16), p.x - this.x);
       m.enemyShotAngle(this.x + this.facing * 10, this.y - 16, a, 170);
@@ -274,6 +332,7 @@ export class Hunter extends Ent {
 
 // ------------------------------------------------------------ Major Cravo (rival recorrente, GDD 15.6)
 export class Cravo extends Ent {
+  nextDust = 0;
   phase = 'walk'; st = 0; stopX: number; speech: any = null; barrow: Phaser.GameObjects.Image | null = null; hits = 0;
   constructor(m: any, x: number, y: number) {
     super(m, x, y, m.cravoHelmetLost ? 'cravo2' : 'cravo', 'stand_fwd');
@@ -286,7 +345,7 @@ export class Cravo extends Ent {
     const m = this.m;
     if (this.phase === 'walk') {
       this.B.setVelocityX(-50);
-      this.setFrame('run' + (Math.floor(t / 110) % 4) + '_fwd');
+      this.setFrame('run' + (Math.floor(t / 85) % 8) + '_fwd');
       if (this.x <= this.stopX) {
         this.phase = 'taunt'; this.B.setVelocityX(0); this.st = t + 2600;
         this.speech = m.say(this.x, this.y - 32, 'HA! VOCES NUNCA\nME PEGARAO!');
@@ -301,8 +360,9 @@ export class Cravo extends Ent {
       }
     } else {
       this.B.setVelocityX(150);
-      this.setFrame('flee' + (Math.floor(t / 100) % 2));
-      this.barrow?.setPosition(this.x + 10, this.y);
+      this.setFrame('flee' + (Math.floor(t / 70) % 4));
+      this.barrow?.setPosition(this.x + 10, this.y + (Math.floor(t / 70) % 2));
+      if (t > this.nextDust) { this.nextDust = t + 120; m.dust(this.x - 4, this.y, true); }
       if (this.x > m.camX + W + 30) { this.barrow?.destroy(); this.speech?.destroy(); this.destroy(); }
     }
   }

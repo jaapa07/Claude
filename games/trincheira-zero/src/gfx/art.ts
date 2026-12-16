@@ -63,97 +63,178 @@ const GRENADIER: HPal = { ...SOLDIER, headC: '#5a6a2a', vest: '#8a6a3a' };
 const HUNTER: HPal = { skin: '#a07050', hair: '#111111', head: 'visor', headC: '#3a3a44', vest: '#2a2a34', pants: '#1a1a22', boots: '#101010', gun: '#606068', jetpack: true };
 const CRAVO: HPal = { skin: '#e8b080', hair: '#3a2a1a', head: 'officer', headC: '#6a2a6a', vest: '#7a3a7a', pants: '#3a1a3a', boots: '#101010', gun: '#2a2a2a', mustache: true, medals: true };
 
-export const LEGS = ['stand', 'run0', 'run1', 'run2', 'run3', 'jump', 'crouch'];
-export const ARMS = ['fwd', 'up', 'down', 'throw', 'knife'];
-const SPECIAL = ['surrender', 'flee0', 'flee1', 'dead0', 'dead1', 'victory'];
+// Pernas desenhadas como coxa + canela (com joelho), perna de trás mais escura para dar profundidade.
+type Leg = { k: [number, number]; f: [number, number] };
+type LegPose = { F: Leg; B: Leg; bob: number };
+const RUN: LegPose[] = [
+  { F: { k: [15, 22], f: [17, 27] }, B: { k: [8, 22], f: [5, 25] }, bob: 0 },   // contato
+  { F: { k: [14, 23], f: [15, 27] }, B: { k: [9, 23], f: [7, 23] }, bob: 1 },   // carga
+  { F: { k: [13, 22], f: [12, 27] }, B: { k: [13, 21], f: [10, 24] }, bob: 0 }, // passagem
+  { F: { k: [11, 22], f: [9, 26] }, B: { k: [15, 20], f: [15, 23] }, bob: -1 }, // impulso
+];
+const POSES: Record<string, LegPose> = {
+  stand: { F: { k: [13, 22], f: [13, 27] }, B: { k: [10, 22], f: [9, 27] }, bob: 0 },
+  stand2: { F: { k: [13, 22], f: [13, 27] }, B: { k: [10, 22], f: [9, 27] }, bob: 1 },
+  jump: { F: { k: [15, 21], f: [13, 25] }, B: { k: [10, 22], f: [8, 25] }, bob: 0 },
+  fall: { F: { k: [14, 22], f: [15, 27] }, B: { k: [10, 23], f: [8, 27] }, bob: 0 },
+  land: { F: { k: [16, 24], f: [16, 27] }, B: { k: [7, 24], f: [7, 27] }, bob: 3 },
+};
+RUN.forEach((r, i) => { POSES['run' + i] = r; POSES['run' + (i + 4)] = { F: r.B, B: r.F, bob: r.bob, swap: true } as any; });
 
-function drawLegs(p: P, pal: HPal, legs: string) {
-  const L = (x: number, top: number, bootY: number) => { p(pal.pants, x, top, 3, bootY - top); p(pal.boots, x, bootY, 4, 2); };
-  switch (legs) {
-    case 'run0': L(7, 18, 26); L(14, 18, 26); break;
-    case 'run1': L(10, 18, 26); L(12, 18, 24); break;
-    case 'run2': L(7, 18, 24); L(14, 18, 26); break;
-    case 'run3': L(10, 18, 24); L(12, 18, 26); break;
-    case 'jump': L(8, 18, 23); L(13, 18, 22); break;
-    case 'crouch':
-      p(pal.pants, 7, 23, 3, 3); p(pal.pants, 10, 23, 6, 2); p(pal.pants, 14, 24, 3, 2);
-      p(pal.boots, 6, 26, 4, 2); p(pal.boots, 14, 26, 4, 2); break;
-    default: L(9, 18, 26); L(12, 18, 26);
-  }
+export const LEGS = ['stand', 'stand2', 'run0', 'run1', 'run2', 'run3', 'run4', 'run5', 'run6', 'run7', 'jump', 'fall', 'land', 'crouch'];
+export const ARMS = ['fwd', 'up', 'down', 'throw', 'knife'];
+const SPECIAL = ['surrender', 'surrender2', 'flee0', 'flee1', 'flee2', 'flee3', 'die0', 'dead0', 'dead1', 'blast', 'burn0', 'burn1', 'ash', 'victory'];
+
+function seg(p: P, x0: number, y0: number, x1: number, y1: number, c: string) {
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+  for (let i = 0; i <= n; i++) p(c, Math.round(x0 + (x1 - x0) * i / n) - 1, Math.round(y0 + (y1 - y0) * i / n), 3, 1);
+}
+function leg(p: P, pants: string, boots: string, hip: number, l: Leg, far: boolean) {
+  const c = far ? shade(pants, 0.72) : pants, b = far ? shade(boots, 0.6) : boots;
+  seg(p, hip, 18, l.k[0], l.k[1], c);
+  seg(p, l.k[0], l.k[1], l.f[0], l.f[1] - 1, c);
+  p(shade(c, 1.2), l.k[0] - 1, l.k[1], 1, 1);
+  p(b, l.f[0] - 1, l.f[1] - 1, 4, 2);
+}
+function drawLegsPose(p: P, pants: string, boots: string, name: string) {
+  const pose = POSES[name];
+  const swap = (pose as any).swap;
+  // perna distante primeiro
+  if (!swap) { leg(p, pants, boots, 10, pose.B, true); leg(p, pants, boots, 13, pose.F, false); }
+  else { leg(p, pants, boots, 13, pose.B, true); leg(p, pants, boots, 10, pose.F, false); }
+}
+function drawCrouchLegs(p: P, pal: HPal) {
+  p(shade(pal.pants, 0.72), 6, 23, 4, 3); p(shade(pal.boots, 0.6), 5, 26, 4, 2);
+  p(pal.pants, 9, 23, 7, 2); p(pal.pants, 14, 24, 3, 2); p(shade(pal.pants, 1.2), 13, 23, 1, 1);
+  p(pal.boots, 14, 26, 4, 2);
 }
 
-function drawHead(p: P, pal: HPal, dy: number, mouthOpen = false) {
+function drawHead(p: P, pal: HPal, dy: number, mouthOpen = false, dx = 0) {
   const s = pal.skin;
-  p(s, 9, 4 + dy, 6, 6);
-  p(shade(s, 0.8), 10, 7 + dy, 1, 1);
-  p('#000000', 13, 6 + dy);
-  if (mouthOpen) p('#401010', 13, 8 + dy, 2, 1);
+  const P2: P = (c, x, y, w, h) => p(c, x + dx, y, w, h);
+  P2(s, 9, 4 + dy, 6, 6);
+  P2(shade(s, 0.8), 10, 7 + dy, 1, 1);
+  P2(shade(s, 0.85), 9, 9 + dy, 6, 1);
+  P2('#000000', 13, 6 + dy);
+  if (mouthOpen) P2('#401010', 13, 8 + dy, 2, 1);
   switch (pal.head) {
     case 'band':
-      p(pal.hair, 9, 2 + dy, 6, 2); p(pal.hair, 8, 3 + dy, 1, 3); p(pal.hair, 10, 1 + dy, 1, 1); p(pal.hair, 13, 1 + dy, 1, 1);
-      p(pal.headC, 9, 4 + dy, 6, 1); p(pal.headC, 7, 5 + dy, 2, 1); p(pal.headC, 6, 6 + dy, 1, 1); break;
+      P2(pal.hair, 9, 2 + dy, 6, 2); P2(pal.hair, 8, 3 + dy, 1, 3); P2(pal.hair, 10, 1 + dy, 1, 1); P2(pal.hair, 13, 1 + dy, 1, 1);
+      P2(pal.headC, 9, 4 + dy, 6, 1); P2(pal.headC, 7, 5 + dy, 2, 1); P2(pal.headC, 6, 6 + dy, 1, 1); break;
     case 'helmet':
-      p(pal.headC, 8, 2 + dy, 8, 3); p(shade(pal.headC, 1.3), 10, 2 + dy, 3, 1); p(shade(pal.headC, 0.7), 8, 5 + dy, 8, 1); break;
+      P2(pal.headC, 8, 2 + dy, 8, 3); P2(shade(pal.headC, 1.3), 10, 2 + dy, 3, 1); P2(shade(pal.headC, 0.7), 8, 5 + dy, 8, 1); break;
     case 'capback':
-      p(pal.headC, 9, 2 + dy, 6, 2); p(pal.headC, 6, 4 + dy, 4, 1); p(pal.hair, 9, 4 + dy, 1, 2); break;
+      P2(pal.headC, 9, 2 + dy, 6, 2); P2(pal.headC, 6, 4 + dy, 4, 1); P2(pal.hair, 9, 4 + dy, 1, 2); break;
     case 'ponytail':
-      p(pal.hair, 9, 2 + dy, 6, 3); p(pal.hair, 8, 3 + dy, 1, 3); p(pal.hair, 6, 4 + dy, 2, 2); p(pal.hair, 5, 6 + dy, 2, 3); break;
+      P2(pal.hair, 9, 2 + dy, 6, 3); P2(pal.hair, 8, 3 + dy, 1, 3); P2(pal.hair, 6, 4 + dy, 2, 2); P2(pal.hair, 5, 6 + dy, 2, 3); break;
     case 'bighelmet':
-      p(pal.headC, 7, 1 + dy, 10, 4); p(shade(pal.headC, 1.3), 9, 1 + dy, 4, 1); p(shade(pal.headC, 0.7), 7, 5 + dy, 10, 1); break;
+      P2(pal.headC, 7, 1 + dy, 10, 4); P2(shade(pal.headC, 1.3), 9, 1 + dy, 4, 1); P2(shade(pal.headC, 0.7), 7, 5 + dy, 10, 1); break;
     case 'visor':
-      p(pal.headC, 8, 2 + dy, 8, 4); p('#ff3030', 12, 5 + dy, 4, 2); p('#ffa0a0', 14, 5 + dy, 1, 1); break;
+      P2(pal.headC, 8, 2 + dy, 8, 4); P2('#ff3030', 12, 5 + dy, 4, 2); P2('#ffa0a0', 14, 5 + dy, 1, 1); break;
     case 'officer':
-      p(pal.headC, 8, 1 + dy, 8, 3); p('#202020', 12, 4 + dy, 5, 1); p('#e0c040', 11, 2 + dy, 2, 1); break;
+      P2(pal.headC, 8, 1 + dy, 8, 3); P2('#202020', 12, 4 + dy, 5, 1); P2('#e0c040', 11, 2 + dy, 2, 1); break;
     case 'bald':
-      p(shade(s, 1.15), 10, 3 + dy, 4, 1); p(s, 9, 3 + dy, 6, 1); p(pal.hair, 9, 5 + dy, 1, 2); break;
+      P2(shade(s, 1.15), 10, 3 + dy, 4, 1); P2(s, 9, 3 + dy, 6, 1); P2(pal.hair, 9, 5 + dy, 1, 2); break;
   }
-  if (pal.glasses) p('#101010', 11, 6 + dy, 5, 1);
-  if (pal.beard) p(pal.hair, 10, 8 + dy, 5, 2);
-  if (pal.freckles) { p('#c07050', 12, 7 + dy); p('#c07050', 14, 7 + dy); }
-  if (pal.mustache) p(pal.hair, 12, 8 + dy, 4, 1);
+  if (pal.glasses) P2('#101010', 11, 6 + dy, 5, 1);
+  if (pal.beard) P2(pal.hair, 10, 8 + dy, 5, 2);
+  if (pal.freckles) { P2('#c07050', 12, 7 + dy); P2('#c07050', 14, 7 + dy); }
+  if (pal.mustache) P2(pal.hair, 12, 8 + dy, 4, 1);
 }
 
-function drawHuman(p: P, pal: HPal, legs: string, arms: string, special?: string) {
-  if (special === 'dead1') {
-    p(pal.pants, 14, 23, 8, 3); p(pal.boots, 21, 22, 2, 4); p(pal.vest, 6, 22, 8, 5);
-    p(pal.skin, 1, 22, 5, 5); p(pal.headC, 0, 22, 2, 5); p('#000', 3, 23); return;
-  }
-  if (special === 'dead0') {
-    p(pal.pants, 12, 19, 3, 6); p(pal.pants, 15, 20, 3, 5); p(pal.boots, 12, 25, 3, 2); p(pal.boots, 16, 25, 3, 2);
-    p(pal.vest, 7, 13, 7, 7); p(pal.skin, 3, 9, 6, 6); p(pal.headC, 2, 8, 6, 2); p('#000', 5, 11);
-    p(pal.vest, 13, 10, 2, 4); p(pal.skin, 14, 8, 2, 2); return;
-  }
-  const dy = legs === 'crouch' ? 7 : 0;
-  if (pal.jetpack) { p('#505058', 5, 10 + dy, 4, 9); p('#ff8020', 5, 19 + dy, 4, 2); p('#808088', 6, 11 + dy, 1, 6); }
-  drawLegs(p, pal, legs);
-  p(pal.vest, 9, 10 + dy, 7, 8);
-  p(shade(pal.vest, 1.25), 10, 11 + dy, 1, 5);
-  p(shade(pal.vest, 0.6), 9, 17 + dy, 7, 1);
-  if (pal.medals) { p('#e0c040', 13, 12 + dy); p('#d04040', 14, 12 + dy); }
-  const flee = special === 'flee0' || special === 'flee1';
-  drawHead(p, pal, dy, flee || special === 'surrender');
-  if (special === 'surrender') {
-    p(pal.vest, 7, 4, 2, 7); p(pal.skin, 7, 2, 2, 2); p(pal.vest, 15, 4, 2, 7); p(pal.skin, 15, 2, 2, 2); return;
-  }
-  if (flee) {
-    if (special === 'flee0') { p(pal.vest, 8, 5, 2, 6); p(pal.skin, 8, 3, 2, 2); p(pal.vest, 15, 9, 3, 2); p(pal.skin, 18, 8, 2, 2); }
-    else { p(pal.vest, 15, 4, 2, 7); p(pal.skin, 15, 2, 2, 2); p(pal.vest, 6, 10, 3, 2); p(pal.skin, 4, 10, 2, 2); }
-    return;
-  }
-  if (special === 'victory') { p(pal.vest, 13, 3, 2, 8); p(pal.skin, 13, 1, 3, 3); p(pal.gun, 6, 12, 7, 2); return; }
+function drawTorso(p: P, pal: HPal, dy: number, dx = 0) {
+  if (pal.jetpack) { p('#505058', 5 + dx, 10 + dy, 4, 9); p('#ff8020', 5 + dx, 19 + dy, 4, 2); p('#808088', 6 + dx, 11 + dy, 1, 6); }
+  p(pal.vest, 9 + dx, 10 + dy, 7, 8);
+  p(shade(pal.vest, 1.25), 10 + dx, 11 + dy, 1, 5);
+  p(shade(pal.vest, 0.8), 14 + dx, 11 + dy, 2, 6);
+  p(shade(pal.vest, 0.6), 9 + dx, 17 + dy, 7, 1);
+  p(shade(pal.vest, 0.5), 12 + dx, 17 + dy, 1, 1);
+  if (pal.medals) { p('#e0c040', 13 + dx, 12 + dy); p('#d04040', 14 + dx, 12 + dy); }
+}
+
+function drawArms(p: P, pal: HPal, arms: string, dy: number) {
+  const sl = pal.vest, sk = pal.skin, g = pal.gun, gl = shade(pal.gun, 1.7);
   switch (arms) {
     case 'up':
-      p(pal.vest, 12, 7 + dy, 2, 5); p(pal.skin, 12, 5 + dy, 2, 2); p(pal.gun, 12, dy, 2, 6); p(shade(pal.gun, 1.6), 12, 1 + dy, 1, 3); break;
+      p(shade(sl, 0.8), 11, 8 + dy, 1, 4); p(sl, 12, 7 + dy, 2, 5); p(sk, 12, 5 + dy, 2, 2); p(g, 12, dy, 2, 6); p(gl, 12, 1 + dy, 1, 3); break;
     case 'down':
-      p(pal.vest, 12, 14 + dy, 2, 4); p(pal.skin, 12, 18 + dy, 2, 2); p(pal.gun, 12, 19 + dy, 2, 7); break;
+      p(sl, 12, 14 + dy, 2, 4); p(sk, 12, 18 + dy, 2, 2); p(g, 12, 19 + dy, 2, 7); p(gl, 12, 21 + dy, 1, 3); break;
     case 'throw':
-      p(pal.vest, 6, 8 + dy, 3, 3); p(pal.skin, 5, 6 + dy, 2, 2); p(pal.gun, 8, 13 + dy, 6, 1); break;
+      p(sl, 6, 8 + dy, 3, 3); p(sk, 5, 6 + dy, 2, 2); p(g, 8, 13 + dy, 6, 1); break;
     case 'knife':
-      p(pal.vest, 12, 13 + dy, 5, 2); p(pal.skin, 17, 13 + dy, 2, 2); p('#d8d8e0', 19, 13 + dy, 4, 1); p('#909098', 19, 14 + dy, 1, 1); break;
+      p(sl, 12, 13 + dy, 5, 2); p(sk, 17, 13 + dy, 2, 2); p('#e8e8f0', 19, 13 + dy, 4, 1); p('#909098', 19, 14 + dy, 1, 1); break;
     default:
-      p(pal.vest, 12, 12 + dy, 4, 2); p(pal.skin, 16, 12 + dy, 2, 2);
-      p(pal.gun, 15, 11 + dy, 8, 2); p(pal.gun, 17, 13 + dy, 1, 2); p(shade(pal.gun, 1.6), 16, 11 + dy, 3, 1);
+      p(shade(sl, 0.8), 11, 13 + dy, 2, 2);
+      p(sl, 12, 12 + dy, 4, 2); p(sk, 16, 12 + dy, 2, 2);
+      p(g, 15, 11 + dy, 8, 2); p(g, 17, 13 + dy, 1, 2); p(g, 19, 13 + dy, 2, 1); p(gl, 16, 11 + dy, 4, 1); p('#000000', 22, 11 + dy, 1, 1);
   }
+}
+
+function drawSpecial(p: P, pal: HPal, n: string) {
+  const sk = pal.skin, sl = pal.vest;
+  switch (n) {
+    case 'surrender': case 'surrender2': {
+      const o = n === 'surrender2' ? 1 : 0;
+      drawLegsPose(p, pal.pants, pal.boots, 'stand');
+      drawTorso(p, pal, o); drawHead(p, pal, o, true);
+      p(sl, 7 - o, 4 + o, 2, 7); p(sk, 7 - o, 2 + o, 2, 2); p(sl, 15 + o, 4 + o, 2, 7); p(sk, 15 + o, 2 + o, 2, 2);
+      p('#a0d8ff', 6, 1 + o * 2, 1, 2);
+      return;
+    }
+    case 'flee0': case 'flee1': case 'flee2': case 'flee3': {
+      const i = +n.slice(4);
+      const pose = POSES['run' + i * 2];
+      drawLegsPose(p, pal.pants, pal.boots, 'run' + i * 2);
+      drawTorso(p, pal, pose.bob); drawHead(p, pal, pose.bob, true);
+      if (i % 2 === 0) { p(sl, 8, 5, 2, 6); p(sk, 8, 3, 2, 2); p(sl, 15, 9, 3, 2); p(sk, 18, 8, 2, 2); }
+      else { p(sl, 15, 4, 2, 7); p(sk, 15, 2, 2, 2); p(sl, 6, 10, 3, 2); p(sk, 4, 10, 2, 2); }
+      return;
+    }
+    case 'burn0': case 'burn1': {
+      const b = n === 'burn1';
+      drawLegsPose(p, pal.pants, pal.boots, b ? 'run2' : 'run6');
+      drawTorso(p, pal, 0); drawHead(p, pal, 0, true);
+      p(sl, b ? 7 : 8, 3, 2, 8); p(sk, b ? 6 : 8, 1, 2, 2); p(sl, b ? 15 : 14, 3, 2, 8); p(sk, b ? 16 : 14, 1, 2, 2);
+      return;
+    }
+    case 'die0':
+      drawLegsPose(p, pal.pants, pal.boots, 'stand');
+      drawTorso(p, pal, 1, -1); drawHead(p, pal, 1, true, -2);
+      p(sl, 13, 7, 2, 5); p(sk, 14, 5, 2, 2); p(sl, 7, 8, 2, 4); p(sk, 6, 7, 2, 2);
+      return;
+    case 'dead0':
+      p(shade(pal.pants, 0.72), 12, 19, 3, 6); p(pal.pants, 15, 20, 3, 5); p(pal.boots, 12, 25, 3, 2); p(pal.boots, 16, 25, 3, 2);
+      p(sl, 7, 13, 7, 7); p(sk, 3, 9, 6, 6); p(pal.headC, 2, 8, 6, 2); p('#000', 5, 11);
+      p(sl, 13, 10, 2, 4); p(sk, 14, 8, 2, 2);
+      return;
+    case 'dead1':
+      p(pal.pants, 14, 23, 8, 3); p(shade(pal.pants, 0.72), 15, 22, 7, 1); p(pal.boots, 21, 22, 2, 4); p(sl, 6, 22, 8, 5);
+      p(sk, 1, 22, 5, 5); p(pal.headC, 0, 22, 2, 5); p('#000', 3, 23); p(sk, 8, 21, 2, 1);
+      return;
+    case 'blast':
+      // braços e pernas abertos (o sprite gira no ar)
+      seg(p, 10, 17, 6, 25, pal.pants); seg(p, 14, 17, 18, 25, pal.pants); p(pal.boots, 4, 25, 4, 2); p(pal.boots, 17, 25, 4, 2);
+      drawTorso(p, pal, 2); drawHead(p, pal, 2, true);
+      seg(p, 9, 13, 4, 8, sl); seg(p, 16, 13, 21, 8, sl); p(sk, 2, 6, 2, 2); p(sk, 21, 6, 2, 2);
+      return;
+    case 'ash':
+      p('#2a2420', 6, 24, 12, 4); p('#403830', 8, 22, 8, 2); p('#5a5048', 10, 21, 4, 1); p('#ffffff', 10, 24); p('#ffffff', 13, 24);
+      return;
+    case 'victory':
+      drawLegsPose(p, pal.pants, pal.boots, 'stand');
+      drawTorso(p, pal, 0); drawHead(p, pal, 0, true);
+      p(sl, 13, 3, 2, 8); p(sk, 13, 1, 3, 3); p(pal.gun, 6, 12, 7, 2);
+      return;
+  }
+}
+
+function drawHuman(p: P, pal: HPal, legs: string, arms: string) {
+  if (legs === 'crouch') { drawCrouchLegs(p, pal); drawTorso(p, pal, 7); drawHead(p, pal, 7); drawArms(p, pal, arms, 7); return; }
+  const pose = POSES[legs];
+  drawLegsPose(p, pal.pants, pal.boots, legs);
+  drawTorso(p, pal, pose.bob);
+  drawHead(p, pal, pose.bob);
+  drawArms(p, pal, arms, pose.bob);
 }
 
 function humanSheet(scene: Phaser.Scene, key: string, pal: HPal) {
@@ -161,38 +242,41 @@ function humanSheet(scene: Phaser.Scene, key: string, pal: HPal) {
   for (const l of LEGS) for (const a of ARMS) names.push(`${l}_${a}`);
   names.push(...SPECIAL);
   sheet(scene, key, 24, 28, names, (p, n) => {
-    if (SPECIAL.includes(n)) {
-      const legs = n.startsWith('flee') ? (n === 'flee0' ? 'run0' : 'run2') : 'stand';
-      drawHuman(p, pal, legs, 'fwd', n);
-    } else {
-      const [l, a] = n.split('_');
-      drawHuman(p, pal, l, a);
-    }
+    if (SPECIAL.includes(n)) drawSpecial(p, pal, n);
+    else { const [l, a] = n.split('_'); drawHuman(p, pal, l, a); }
   });
 }
 
+/** Deslocamento vertical do tronco (balanço) para cada quadro de pernas: usado para posicionar o cano. */
+export function legBob(legs: string) { return legs === 'crouch' ? 7 : POSES[legs]?.bob ?? 0; }
+
 function hostageSheet(scene: Phaser.Scene) {
   const skin = '#e8b090', hair = '#6a4020', pants = '#3a4a8a', rope = '#c8a060';
-  sheet(scene, 'hostage', 24, 28, ['tied', 'thanks', 'salute', 'run0', 'run1'], (p, n) => {
-    if (n === 'tied') {
+  const names = ['tied', 'tied2', 'thanks', 'salute', 'run0', 'run1', 'run2', 'run3'];
+  sheet(scene, 'hostage', 24, 28, names, (p, n) => {
+    if (n === 'tied' || n === 'tied2') {
+      const o = n === 'tied2' ? 1 : 0;
       p(pants, 6, 22, 12, 4); p(shade(pants, 0.7), 5, 25, 4, 3); p(shade(pants, 0.7), 15, 25, 4, 3);
       p(skin, 4, 26, 2, 2); p(skin, 18, 26, 2, 2);
-      p(skin, 8, 13, 8, 9); p(shade(skin, 0.85), 8, 13, 1, 9);
-      p(skin, 7, 13, 1, 4); p(skin, 16, 13, 1, 4);
+      p(skin, 8, 13, 8, 9); p(shade(skin, 0.85), 8, 13, 1, 9); p(shade(skin, 0.85), 14, 14, 2, 7);
+      p(skin, 7 - o, 13, 1, 4); p(skin, 16 + o, 13, 1, 4);
       p(rope, 7, 15, 10, 1); p(rope, 7, 18, 10, 1); p(shade(rope, 0.7), 8, 16, 1, 2);
-      p(skin, 9, 6, 6, 6); p(hair, 9, 5, 6, 2); p(hair, 8, 6, 1, 4); p(hair, 10, 10, 5, 3);
-      p('#000', 11, 8); p('#000', 13, 8); p('#80c0ff', 13, 9);
+      p(skin, 9 + o, 6, 6, 6); p(hair, 9 + o, 5, 6, 2); p(hair, 8 + o, 6, 1, 4); p(hair, 10 + o, 10, 5, 3);
+      p('#000', 11 + o * 2, 8); p('#000', 13 + o * 2, 8); if (!o) p('#80c0ff', 13, 9);
       return;
     }
-    const legsRun = n === 'run0' ? [[7, 18], [14, 18]] : n === 'run1' ? [[10, 18], [12, 16]] : [[9, 18], [12, 18]];
-    legsRun.forEach(([x, top]) => { p(pants, x, top, 3, 26 - top); p(skin, x, 26, 3, 2); });
-    p(skin, 8, 10, 8, 8); p(shade(skin, 0.85), 8, 10, 1, 8);
-    p(pants, 8, 17, 8, 1);
-    p(skin, 9, 3, 6, 6); p(hair, 9, 2, 6, 2); p(hair, 8, 3, 1, 4); p(hair, 10, 7, 5, 3);
-    p('#000', 13, 5);
-    if (n === 'thanks') { p('#401010', 13, 7); p(skin, 6, 3, 2, 7); p(skin, 16, 3, 2, 7); }
+    const run = n.startsWith('run') ? +n.slice(3) : -1;
+    const pose = run >= 0 ? POSES['run' + run * 2] : POSES.stand;
+    drawLegsPose(p, pants, skin, run >= 0 ? 'run' + run * 2 : 'stand');
+    const d = pose.bob;
+    p(skin, 8, 10 + d, 8, 8); p(shade(skin, 0.85), 8, 10 + d, 1, 8); p(shade(skin, 0.85), 14, 11 + d, 2, 6);
+    p(pants, 8, 17 + d, 8, 1);
+    p(skin, 9, 3 + d, 6, 6); p(hair, 9, 2 + d, 6, 2); p(hair, 8, 3 + d, 1, 4); p(hair, 10, 7 + d, 5, 3);
+    p('#000', 13, 5 + d);
+    if (n === 'thanks') { p('#401010', 13, 7); p(skin, 6, 2, 2, 7); p(skin, 16, 2, 2, 7); }
     else if (n === 'salute') { p(skin, 14, 3, 3, 2); p(skin, 13, 5, 2, 6); p(skin, 7, 11, 2, 6); }
-    else { p(skin, 6, 5, 2, 6); p(skin, 16, 9, 3, 2); p('#401010', 13, 7); }
+    else if (run % 2 === 0) { p(skin, 6, 5 + d, 2, 6); p(skin, 16, 9 + d, 3, 2); p('#401010', 13, 7 + d); }
+    else { p(skin, 16, 4 + d, 2, 6); p(skin, 5, 10 + d, 3, 2); p('#401010', 13, 7 + d); }
   });
 }
 
@@ -287,13 +371,58 @@ export function makeArt(scene: Phaser.Scene) {
   sheet(scene, 'shock', 16, 12, ['s0', 's1'], (p, n, i) => {
     for (let x = 0; x < 16; x++) { const h = Math.round(Math.sin((x / 15) * Math.PI) * (8 + i * 2)); p('#80c0ff', x, 11 - h, 1, h); p('#ffffff', x, 11 - h, 1, 1); }
   });
-  sheet(scene, 'boom', 40, 40, ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'], (p, n, i) => {
-    const r2 = rng(100 + i);
-    const r = [5, 9, 13, 15, 17, 18, 18, 17][i];
-    if (i >= 4) disc(p, 20, 20 - (i - 4) * 2, r, i >= 6 ? '#404040' : '#606060', 6, r2);
-    if (i < 6) disc(p, 20, 20, r - (i >= 4 ? 4 : 0), '#e04010', 5, r2);
-    if (i < 5) disc(p, 20, 20, r - 3 - (i >= 3 ? 3 : 0), '#ffa020', 4, r2);
-    if (i < 3) disc(p, 20, 20, r - 6, '#fff8c0', 3, r2);
+  sheet(scene, 'boom', 48, 48, Array.from({ length: 12 }, (_, i) => 'b' + i), (p, n, i, ctx, ox) => {
+    const R0 = rng(999);
+    const blobs = Array.from({ length: 7 }, () => ({ x: (R0() - 0.5) * 18, y: (R0() - 0.5) * 12, r: 0.55 + R0() * 0.45 }));
+    const t = i / 11, rj = rng(200 + i);
+    const size = i === 0 ? 6 : Math.min(19, 7 + i * 3);
+    const rise = i > 5 ? (i - 5) * 2.2 : 0;
+    blobs.forEach((bl) => {
+      const r = size * bl.r;
+      const cx = 24 + bl.x * (0.35 + t), cy = 26 + bl.y * (0.35 + t) - rise;
+      let o: string, m: string, c: string | null;
+      if (i <= 2) { o = '#ffc030'; m = '#fff0a0'; c = '#ffffff'; }
+      else if (i <= 4) { o = '#e04010'; m = '#ff9020'; c = '#ffe870'; }
+      else if (i <= 6) { o = '#901c0c'; m = '#d04810'; c = '#ff9030'; }
+      else if (i <= 8) { o = '#3a3030'; m = '#5a4840'; c = i === 7 ? '#c04010' : '#6a5a50'; }
+      else { o = '#505050'; m = '#727272'; c = null; }
+      disc(p, cx, cy, r, o, 2.5, rj); disc(p, cx, cy, r * 0.72, m, 2, rj); if (c) disc(p, cx - 1, cy - 1, r * 0.4, c, 1.5, rj);
+    });
+    if (i >= 9) for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) if ((x + y) % 2 === 0 && rj() < (i - 8) * 0.3) ctx.clearRect(ox + x, y, 1, 1);
+  });
+  single(scene, 'flash', 48, 48, (p) => {
+    for (let y = -23; y <= 23; y++) for (let x = -23; x <= 23; x++) {
+      const d = Math.sqrt(x * x + y * y);
+      if (d < 8) p('#ffffff', 24 + x, 24 + y); else if (d < 15) p('#fff0b0', 24 + x, 24 + y); else if (d < 23 && (x + y) % 2 === 0) p('#ffb040', 24 + x, 24 + y);
+    }
+  });
+  single(scene, 'ring', 32, 32, (p) => { for (let a = 0; a < 96; a++) { const x = Math.round(16 + Math.cos(a / 96 * Math.PI * 2) * 14), y = Math.round(16 + Math.sin(a / 96 * Math.PI * 2) * 14); p('#fff4d0', x, y, 2, 2); } });
+  single(scene, 'scorch', 30, 6, (p) => { for (let y = 0; y < 6; y++) { const w = Math.round(Math.sqrt(1 - ((y - 2.5) / 3) ** 2) * 15); p(y === 0 || y === 5 ? '#3a2a1a' : '#1e1610', 15 - w, y, w * 2, 1); } });
+  sheet(scene, 'debris', 4, 4, ['d0', 'd1', 'd2'], (p, n, i) => { const c = ['#3a2a20', '#6a4a2a', '#505050'][i]; p(c, 0, 0, i === 1 ? 4 : 3, i === 2 ? 3 : 2); p(shade(c, 1.4), 0, 0, 1, 1); });
+  sheet(scene, 'smoke', 14, 14, ['s0', 's1', 's2', 's3'], (p, n, i) => { const r2 = rng(400 + i); disc(p, 7, 7, 3 + i, i < 2 ? '#8a8a8a' : '#6a6a6a', 2, r2); disc(p, 6, 6, 1 + i * 0.7, '#a8a8a8', 1.5, r2); });
+  sheet(scene, 'dust', 12, 8, ['u0', 'u1', 'u2', 'u3'], (p, n, i) => { const r2 = rng(500 + i); const c = i < 2 ? '#d8c8a0' : '#b8a888'; disc(p, 4, 5 - i * 0.5, 1 + i, c, 1.5, r2); disc(p, 8, 5 - i * 0.6, 1 + i * 0.7, c, 1.5, r2); });
+  sheet(scene, 'muzzle', 10, 10, ['m0', 'm1'], (p, n, i) => {
+    if (i === 0) { p('#ffe060', 0, 4, 10, 2); p('#ffe060', 3, 1, 2, 8); p('#ffffff', 1, 4, 6, 2); p('#ffffff', 3, 3, 2, 4); }
+    else { p('#ffa020', 0, 3, 9, 4); p('#ffe060', 1, 4, 8, 2); p('#ffffff', 1, 4, 4, 2); p('#ffe060', 5, 1, 1, 2); p('#ffe060', 5, 7, 1, 2); }
+  });
+  single(scene, 'casing', 3, 2, (p) => { p('#e0b030', 0, 0, 3, 2); p('#fff0a0', 0, 0, 1, 1); });
+  single(scene, 'rope', 7, 2, (p) => { p('#c8a060', 0, 0, 7, 1); p('#8a6a3a', 1, 1, 5, 1); });
+  single(scene, 'sweat', 2, 3, (p) => { p('#a0d8ff', 0, 1, 2, 2); p('#ffffff', 0, 0, 1, 1); });
+  sheet(scene, 'splash', 7, 4, ['a', 'b'], (p, n, i) => { if (i === 0) { p('#c0d8ff', 3, 0, 1, 3); p('#c0d8ff', 1, 2, 1, 1); p('#c0d8ff', 5, 2, 1, 1); } else { p('#a0c0f0', 0, 3, 1, 1); p('#a0c0f0', 6, 3, 1, 1); p('#a0c0f0', 2, 1, 1, 1); p('#a0c0f0', 4, 1, 1, 1); } });
+  sheet(scene, 'shine', 7, 7, ['a', 'b'], (p, n, i) => { if (i === 0) { p('#ffffff', 3, 0, 1, 7); p('#ffffff', 0, 3, 7, 1); } else { p('#ffffff', 3, 2, 1, 3); p('#ffffff', 2, 3, 3, 1); } });
+  single(scene, 'gbubble', 4, 4, (p) => { disc(p, 2, 2, 1, '#a0d040'); p('#e0ff90', 1, 1); });
+  sheet(scene, 'bird', 9, 5, ['a', 'b'], (p, n, i) => { const c = '#2a2a3a'; p(c, 3, 2, 3, 2); if (i === 0) { p(c, 0, 0, 3, 1); p(c, 6, 0, 3, 1); p(c, 2, 1, 1, 1); p(c, 6, 1, 1, 1); } else { p(c, 0, 3, 3, 1); p(c, 6, 3, 3, 1); } });
+  single(scene, 'clouds', 304, 70, (p) => {
+    const cl = (x: number, y: number, w: number) => { for (const o of [0, -304, 304]) { p('#e8c0b0', x + o, y, w, 3); p('#f6dccc', x + o + 4, y - 2, w - 10, 2); p('#fff0e4', x + o + 8, y - 3, w - 18, 1); p('#c8a0a8', x + o + 6, y + 3, w - 8, 1); } };
+    cl(30, 40, 30); cl(120, 22, 40); cl(196, 54, 24); cl(256, 28, 34); cl(80, 62, 20);
+  });
+  single(scene, 'reeds', 128, 22, (p) => {
+    const r2 = rng(88);
+    for (let x = 0; x < 128; x += 2) {
+      const h = 6 + Math.round(r2() * 14), lean = r2() < 0.5 ? -1 : 1;
+      for (let y = 0; y < h; y++) p(y < 3 && r2() < 0.3 ? '#2a4a20' : '#16281a', x + Math.round(lean * (y / h) * 2), 21 - y, 1, 1);
+    }
+    p('#0e1a10', 0, 20, 128, 2);
   });
   sheet(scene, 'puff', 12, 12, ['p0', 'p1', 'p2', 'p3'], (p, n, i) => {
     const r = 2 + i;
@@ -349,7 +478,6 @@ export function makeArt(scene: Phaser.Scene) {
     p(cols[cols.length - 1], 0, cols.length * bh, W, H - cols.length * bh);
     disc(p, 228, 132, 16, '#fbe0a0');
     disc(p, 228, 132, 12, '#fff4c8');
-    [[30, 40, 26], [120, 26, 34], [190, 56, 22], [260, 30, 30]].forEach(([x, y, w]) => { p('#e8c0b0', x, y, w, 2); p('#f4d8c8', x + 4, y - 1, w - 10, 1); p('#c8a0a8', x + 6, y + 2, w - 8, 1); });
   });
   single(scene, 'far', 256, 90, (p) => {
     for (let x = 0; x < 256; x++) {
@@ -435,10 +563,11 @@ export function makeArt(scene: Phaser.Scene) {
   });
 
   // veículo Tatu
-  sheet(scene, 'tatu', 40, 26, ['t0', 't1'], (p, n, i) => {
+  sheet(scene, 'tatu', 40, 26, ['t0', 't1', 't2'], (p, n, i) => {
     const hull = '#5a7a3a';
     p('#2a2a2a', 3, 18, 34, 7); p('#3a3a3a', 4, 18, 32, 1);
-    for (let k = 0; k < 5; k++) { disc(p, 7 + k * 6.5, 21, 2, '#505050'); p('#202020', 7 + k * 6.5 + (i ? 1 : -1), 21); }
+    for (let k = 0; k < 5; k++) { disc(p, 7 + k * 6.5, 21, 2, '#505050'); p('#202020', 7 + k * 6.5 + [-1, 0, 1][i], 21 + [0, -1, 0][i]); }
+    for (let x = 4 + i; x < 36; x += 3) p('#4a4a4a', x, 18, 1, 1);
     p(hull, 4, 9, 32, 9); p(shade(hull, 1.3), 6, 9, 28, 2); p(shade(hull, 0.7), 4, 16, 32, 2);
     disc(p, 20, 8, 6, shade(hull, 0.9)); p(shade(hull, 1.3), 17, 3, 4, 1);
     p('#80c0e0', 22, 6, 3, 2);
@@ -467,10 +596,10 @@ export function makeArt(scene: Phaser.Scene) {
     p('#a0c040', 8, 4, 18, 2); p('#80a030', 4, 6, 26, 2); p('#5a5a60', 6, 10, 22, 1);
     disc(p, 12, 2, 2, '#a0c040'); disc(p, 22, 3, 1, '#a0c040');
   });
-  single(scene, 'cabin', 46, 40, (p) => {
+  sheet(scene, 'cabin', 46, 40, ['open', 'blink'], (p, nm, ci) => {
     p('#2a2a2a', 2, 32, 42, 8); for (let k = 0; k < 6; k++) disc(p, 6 + k * 7, 36, 2, '#505050');
     p('#8a5a2a', 4, 6, 38, 26); p('#aa7a3a', 4, 6, 38, 2); p('#5a3a1a', 4, 30, 38, 2);
-    p('#202020', 8, 11, 20, 10); p('#ff3030', 11, 14, 4, 3); p('#ff3030', 20, 14, 4, 3); p('#ffa0a0', 12, 14); p('#ffa0a0', 21, 14);
+    p('#202020', 8, 11, 20, 10); if (ci === 0) { p('#ff3030', 11, 14, 4, 3); p('#ff3030', 20, 14, 4, 3); p('#ffa0a0', 12, 14); p('#ffa0a0', 21, 14); } else { p('#ff3030', 11, 16, 4, 1); p('#ff3030', 20, 16, 4, 1); }
     p('#e0c020', 4, 24, 38, 2); for (let x = 4; x < 42; x += 6) p('#202020', x, 24, 3, 2);
     p('#3a3a3a', 32, 0, 6, 8); p('#606060', 30, 0, 10, 2);
     p('#6a6a6a', 30, 12, 8, 2); p('#6a6a6a', 30, 16, 8, 2);
@@ -482,7 +611,13 @@ export function makeAnims(scene: Phaser.Scene) {
   const a = scene.anims;
   const mk = (key: string, tex: string, frames: string[], rate: number, repeat = -1, hide = false) =>
     a.create({ key, frames: frames.map((f) => ({ key: tex, frame: f })), frameRate: rate, repeat, hideOnComplete: hide });
-  mk('boom', 'boom', ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'], 20, 0, true);
+  mk('boom', 'boom', Array.from({ length: 12 }, (_, i) => 'b' + i), 22, 0, true);
+  mk('smoke', 'smoke', ['s0', 's1', 's2', 's3'], 8, 0, true);
+  mk('dust', 'dust', ['u0', 'u1', 'u2', 'u3'], 14, 0, true);
+  mk('splash', 'splash', ['a', 'b'], 14, 0, true);
+  mk('shine', 'shine', ['b', 'a', 'b'], 14, 0, true);
+  mk('bird', 'bird', ['a', 'b'], 6);
+  mk('tread', 'tatu', ['t0', 't1', 't2'], 14);
   mk('flame', 'flame', ['f0', 'f1', 'f2'], 16);
   mk('fire', 'fire', ['a', 'b'], 8);
   mk('shock', 'shock', ['s0', 's1'], 12);

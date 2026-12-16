@@ -28,17 +28,19 @@ export class Hostage extends Ent {
     this.freed = true; this.hittable = false;
     this.setFrame('thanks');
     sfx.hostage();
+    for (let i = 0; i < 3; i++) m.debris(this.x + (i - 1) * 4, this.y - 14 + i * 3, undefined as any, (i - 1) * 50, -90 - i * 20, 'rope');
+    this.B.setVelocityY(-150);
     this.icon?.destroy();
     m.onHostage(this);
     m.time.delayedCall(450, () => { if (this.active) { this.setFrame('salute'); m.hostageReward(this); } });
     m.time.delayedCall(950, () => { this.running = true; this.alwaysTick = true; });
   }
   tick(t: number) {
-    if (this.pole.active && this.freed && Math.abs(this.pole.x - this.x) > 1) this.pole.setAlpha(0.6);
+    if (!this.freed) { this.setFrame(Math.floor(t / 400 + this.x) % 5 === 0 ? 'tied2' : 'tied'); return; }
     if (!this.running) return;
     this.B.setVelocityX(-75);
     if (this.B.blocked.left && this.B.blocked.down) this.B.setVelocityY(-230); // pula obstáculos
-    this.setFrame('run' + (Math.floor(t / 120) % 2));
+    this.setFrame('run' + (Math.floor(t / 90) % 4));
     this.setFlipX(true);
     if (!this.m.onScreen(this.x, -30)) this.destroy();
   }
@@ -46,7 +48,7 @@ export class Hostage extends Ent {
 
 // ------------------------------------------------------------ Itens e caixas
 export class Pickup extends Phaser.Physics.Arcade.Sprite {
-  m: any; kind: string; hidden = false; run = false; runVx = 0; born: number; life = 0;
+  m: any; kind: string; hidden = false; run = false; runVx = 0; born: number; life = 0; nextShine = 0;
   constructor(m: any, x: number, y: number, kind: string, o: any = {}) {
     const crate = kind.startsWith('crate_');
     super(m, x, y, crate ? 'crate' : 'items', crate ? kind.slice(6) : kind);
@@ -64,6 +66,8 @@ export class Pickup extends Phaser.Physics.Arcade.Sprite {
     if (o.run) { this.run = true; this.runVx = o.vx ?? 60; }
     this.born = m.T;
     this.life = o.life ?? 0;
+    if (['coin', 'medal', 'crown'].includes(kind)) m.tweens.add({ targets: this, scaleX: 0.15, yoyo: true, repeat: -1, duration: 260, ease: 'Sine.InOut' });
+    this.nextShine = m.T + 300 + Math.random() * 900;
   }
   tick(t: number) {
     const B = this.body as Phaser.Physics.Arcade.Body;
@@ -72,6 +76,11 @@ export class Pickup extends Phaser.Physics.Arcade.Sprite {
       const age = t - this.born;
       if (age > this.life) { this.destroy(); return; }
       if (age > this.life - 800) this.setAlpha(Math.floor(t / 70) % 2 ? 0.3 : 1);
+    }
+    if (!this.hidden && t > this.nextShine) {
+      this.nextShine = t + 1100 + Math.random() * 900;
+      const s = this.m.add.sprite(this.x + (Math.random() - 0.5) * 8, this.y - 6 - Math.random() * 6, 'shine').setDepth(8).play('shine');
+      s.once('animationcomplete', () => s.destroy());
     }
     if (this.x < this.m.camX - 60) this.destroy();
   }
@@ -156,7 +165,7 @@ export class Barrel extends Ent {
 // ------------------------------------------------------------ Tatu (minitanque)
 export class Tatu extends Phaser.Physics.Arcade.Sprite {
   m: any; hp = 6; maxHp = 6; occupied = false; alive = true; dyingAt = 0; facing = 1; aim = 0;
-  nextShot = 0; nextShell = 0; isVehicle = true; enteredAt = -1; gun: Phaser.GameObjects.Image; hint: any;
+  nextShot = 0; nextShell = 0; isVehicle = true; enteredAt = -1; recoil = 0; nextSmoke = 0; gun: Phaser.GameObjects.Image; hint: any;
   constructor(m: any, x: number, y: number) {
     super(m, x, y, 'tatu', 't0');
     this.m = m;
@@ -172,7 +181,10 @@ export class Tatu extends Phaser.Physics.Arcade.Sprite {
   get onGround() { return this.B.blocked.down || this.B.touching.down; }
   tick(t: number, dt: number) {
     const m = this.m;
-    this.gun.setPosition(this.x, this.y - 19);
+    this.recoil *= 0.75;
+    const bob = Math.abs(this.B.velocity.x) > 1 ? Math.floor(t / 70) % 2 : 0;
+    this.gun.setPosition(this.x - Math.cos(this.aim) * this.recoil, this.y - 19 + bob - Math.sin(this.aim) * this.recoil);
+    if (this.occupied && t > this.nextSmoke) { this.nextSmoke = t + (Math.abs(this.B.velocity.x) > 1 ? 120 : 380); m.smokePuff(this.x - this.facing * 13, this.y - 8); }
     const near = !this.occupied && Math.abs(m.player.x - this.x) < 26 && !m.player.dead;
     this.hint.setPosition(this.x, this.y - 30).setVisible(near && Math.floor(t / 300) % 2 === 0);
     const I = m.in;
@@ -199,14 +211,20 @@ export class Tatu extends Phaser.Physics.Arcade.Sprite {
       m.spawnShot(tx, ty, this.aim + (Math.random() - 0.5) * 0.08, { kind: 'bullet', dmg: 1, speed: 420, tex: 'bullet' });
       this.nextShot = t + 80;
       sfx.shot();
+      m.muzzle(tx, ty, this.aim);
+      m.casing(this.x, this.y - 20, Math.cos(this.aim) >= 0 ? 1 : -1);
+      this.recoil = 1.5;
     }
     if (I.bombP && t >= this.nextShell) {
       const g = new Grenade(m, tx, ty, Math.cos(this.aim) * 250, Math.sin(this.aim) * 250 - 40, 'p', 'shell', 28, 6, 1);
       g.setDepth(7);
       this.nextShell = t + 700;
       sfx.grenade();
+      m.muzzle(tx, ty, this.aim);
+      m.smokePuff(tx, ty);
+      this.recoil = 4;
     }
-    this.setFrame(vx ? 't' + (Math.floor(t / 90) % 2) : 't0');
+    this.setFrame(vx ? 't' + (Math.floor(t / 70) % 3) : 't0');
     this.setFlipX(this.facing < 0);
     if (this.hp <= 2) this.setAlpha(Math.floor(t / 120) % 2 ? 0.6 : 1); else this.setAlpha(1);
   }

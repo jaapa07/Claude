@@ -6,7 +6,7 @@ export class Shot extends Phaser.Physics.Arcade.Sprite {
   m: any; owner: 'p' | 'e' = 'p'; dmg = 1; pierce = 0; hitSet = new Set<any>(); kind = 'bullet';
   born: number; life = 2000; homing = false; cluster = false; napalm = false; incendiary = false;
   ricochet = 0; explodeR = 0; shardSplit = false; noSolid = false; windy = false; keepRot = false;
-  growFlame = false; onLand: ((s: Shot) => void) | null = null;
+  growFlame = false; nextTrail = 0; onLand: ((s: Shot) => void) | null = null;
 
   constructor(m: any, x: number, y: number, tex: string) {
     super(m, x, y, tex);
@@ -28,6 +28,7 @@ export class Shot extends Phaser.Physics.Arcade.Sprite {
     const age = t - this.born;
     if (age > this.life) { this.expire(); return; }
     if (this.x < m.camX - 40 || this.x > m.camX + W + 40 || this.y < -120 || this.y > H + 40) { this.destroy(); return; }
+    if (this.kind === 'rocket' && t > this.nextTrail) { this.nextTrail = t + 45; m.smokePuff(this.x - Math.cos(this.rotation) * 6, this.y - Math.sin(this.rotation) * 6); }
     if (this.growFlame) this.setScale(0.6 + (age / this.life) * 0.8);
     if (this.windy) this.B.setAccelerationX(m.wind);
     if (this.kind === 'rocket' && this.owner === 'p') {

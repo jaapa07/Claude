@@ -3,13 +3,14 @@ import { JUMP_V, RUN_V, MAX_FALL, GROUND_Y } from '../config';
 import { WEAPONS, fuseKey } from '../data/weapons';
 import { sfx } from '../audio/sfx';
 import { Grenade } from './projectiles';
+import { legBob } from '../gfx/art';
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
   m: any; facing = 1; dead = false; deadUntil = 0; invulnUntil = 0;
   weapon: { id: string; ammo: number; until?: number } = { id: 'pistol', ammo: Infinity };
   grenades = 10; colete = false; nextShot = 0; nextBomb = 0; knifeUntil = 0; throwUntil = 0;
   dropUntil = 0; vehicle: any = null; lastCrate = { id: '', t: -99999 }; crouching = false; sweepT = 0;
-  isVehicle = false;
+  isVehicle = false; curLegs = 'stand'; wasOnGround = true; fallVy = 0; landUntil = 0; deathStart = 0;
 
   constructor(m: any, x: number, y: number, tex: string) {
     super(m, x, y, tex, 'stand_fwd');
@@ -28,7 +29,8 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const m = this.m, I = m.in, B = this.B;
     if (this.dead) {
       if (B.blocked.down) B.setVelocityX(0);
-      if (t > this.deadUntil - 500) this.setFrame('dead1');
+      const dt0 = t - this.deathStart;
+      this.setFrame(dt0 < 140 ? 'die0' : dt0 < 420 && !B.blocked.down ? 'dead0' : 'dead1');
       if (t >= this.deadUntil) m.afterDeath();
       return;
     }
@@ -36,6 +38,13 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (m.missionDone) { B.setVelocityX(0); if (this.onGround) this.setFrame('victory'); return; }
 
     const onG = this.onGround;
+    // aterrissagem: quadro de impacto + poeira
+    if (onG && !this.wasOnGround && this.fallVy > 160) {
+      this.landUntil = t + 90;
+      m.dust(this.x - 6, this.y, true); m.dust(this.x + 6, this.y);
+    }
+    if (!onG) this.fallVy = B.velocity.y;
+    this.wasOnGround = onG;
     // entrar no veículo: ↓ + pulo perto do Tatu vazio
     if (I.down && I.jumpP && onG) {
       const v = m.misc.getChildren().find((o: any) => o.isVehicle && o.alive && !o.occupied && !o.dyingAt && Math.abs(o.x - this.x) < 26 && Math.abs(o.y - this.y) < 20);
@@ -51,7 +60,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
 
     if (I.jumpP && onG) {
       if (I.down && m.onPlatform(this)) this.dropUntil = t + 260;
-      else { B.setVelocityY(JUMP_V); sfx.jump(); }
+      else { B.setVelocityY(JUMP_V); sfx.jump(); m.dust(this.x, this.y); }
     }
     // hitbox menor abaixado
     if (this.crouching) B.setSize(10, 13, false).setOffset(7, 15);
@@ -66,7 +75,14 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     else if (!I.fire) this.sweepT = 0;
     if (I.bombP && this.grenades > 0 && t >= this.nextBomb) this.throwGrenade(t);
 
-    const legs = !onG ? 'jump' : this.crouching ? 'crouch' : Math.abs(B.velocity.x) > 5 ? 'run' + (Math.floor(t / 100) % 4) : 'stand';
+    let legs: string;
+    if (!onG) legs = B.velocity.y < 40 ? 'jump' : 'fall';
+    else if (this.crouching) legs = 'crouch';
+    else if (t < this.landUntil) legs = 'land';
+    else if (Math.abs(B.velocity.x) > 5) legs = 'run' + (Math.floor(t / 72) % 8);
+    else legs = Math.floor(t / 480) % 2 ? 'stand2' : 'stand';
+    if (legs !== this.curLegs && (legs === 'run0' || legs === 'run4')) m.dust(this.x - this.facing * 5, this.y, this.facing < 0);
+    this.curLegs = legs;
     const arms = t < this.knifeUntil ? 'knife' : t < this.throwUntil ? 'throw' : (this.crouching && aim === 'down' ? 'fwd' : aim);
     this.setFrame(`${legs}_${arms}`);
     this.setFlipX(this.facing < 0);
@@ -74,7 +90,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
   }
 
   muzzle(aim: string) {
-    const c = this.crouching ? 7 : 0;
+    const c = legBob(this.curLegs);
     if (aim === 'up') return { x: this.x + this.facing * 1, y: this.y - 28 + c, a: -Math.PI / 2 };
     if (aim === 'down') return { x: this.x + this.facing * 1, y: this.y - 2, a: Math.PI / 2 };
     return { x: this.x + this.facing * 11, y: this.y - 16 + c, a: this.facing > 0 ? 0 : Math.PI };
@@ -175,7 +191,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const m = this.m;
     if (this.dead) return;
     this.dead = true;
-    this.deadUntil = m.T + 1400;
+    this.deadUntil = m.T + 1400; this.deathStart = m.T;
     this.setVisible(true).setAlpha(1);
     this.B.enable = true;
     this.setFrame('dead0');

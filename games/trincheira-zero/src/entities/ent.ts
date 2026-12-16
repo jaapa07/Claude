@@ -6,7 +6,7 @@ export class Ent extends Phaser.Physics.Arcade.Sprite {
   hp = 1; maxHp = 1; alive = true; hittable = true; usesGround = true;
   isEnemy = false; isHostage = false; melee = false; knifeBonus = false; isBoss = false;
   radius = 8; lockTag: string | null = null; neutralized = false; scoreVal = 0; invuln = false;
-  frozenUntil = 0; stunUntil = 0; alwaysTick = false;
+  frozenUntil = 0; stunUntil = 0; alwaysTick = false; isProp = false;
   m: any;
   constructor(m: any, x: number, y: number, tex: string, frame?: string) {
     super(m, x, y, tex, frame);
@@ -33,6 +33,7 @@ export class Ent extends Phaser.Physics.Arcade.Sprite {
     if (this.invuln) { this.m.spark(src?.x ?? this.x, src?.y ?? this.y - 10); sfx.tink(); return; }
     this.hp -= d;
     this.flash();
+    if ((this.isBoss || this.isProp) && Math.random() < 0.5) this.m.spark(src?.x ?? this.x, src?.y ?? this.cy());
     if (this.hp <= 0) { this.alive = false; this.die(src); }
   }
   flash() {

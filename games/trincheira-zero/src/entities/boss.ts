@@ -45,7 +45,7 @@ export class Rivet extends Ent {
 export class Boss {
   m: any; ax: number; phase = 0; hull: Phaser.GameObjects.Image | null; cables: Phaser.GameObjects.Graphics;
   arms: BossPart[] = []; cauldron: BossPart | null = null; cabin: BossPart | null = null; rivet: Rivet | null = null;
-  nextAct = 0; armIdx = 0; busy = false; name = 'DRAGA CARNICEIRA'; done = false;
+  nextAct = 0; armIdx = 0; busy = false; nextFx = 0; name = 'DRAGA CARNICEIRA'; done = false;
 
   constructor(m: any, ax: number) {
     this.m = m; this.ax = ax;
@@ -70,6 +70,7 @@ export class Boss {
     this.cauldron.invuln = true; this.cauldron.scoreVal = 15000;
     this.cauldron.B.setSize(30, 22, false).setOffset(2, 4);
     this.cabin = new BossPart(m, hx + 40, top + 2, 'cabin', 40, this, 'cabin');
+    this.cabin.setFrame('open');
     this.cabin.invuln = true; this.cabin.scoreVal = 50000;
     this.cabin.B.setSize(40, 34, false).setOffset(3, 6);
     this.phase = 1;
@@ -93,9 +94,32 @@ export class Boss {
         this.cables.lineBetween(this.hull!.x - 40, GROUND_Y - 44, a.x, a.y - 62);
       });
     }
+    this.ambient(t);
     if (this.phase === 1 && !this.busy && t >= this.nextAct) this.slam();
     if (this.phase === 2 && t >= this.nextAct) this.throwSludge(t);
     if (this.phase === 3) this.cabinAI(t);
+  }
+
+  /** Animação de fundo: braços balançando, cabine piscando, bolhas e fumaça de avaria. */
+  ambient(t: number) {
+    const m = this.m;
+    if (this.phase === 1) this.arms.forEach((a, i) => {
+      if (a.active && a.alive && !a.dangerous && !m.tweens.isTweening(a)) { a.y = 110 + Math.sin(t / 320 + i * 1.7) * 3; a.setAngle(Math.sin(t / 500 + i) * 2); }
+    });
+    const c = this.cabin;
+    if (c && c.active) c.setFrame(t % 2600 < 130 ? 'blink' : 'open');
+    if (t < this.nextFx) return;
+    this.nextFx = t + 160;
+    const cd = this.cauldron;
+    if (cd && cd.active && cd.alive && this.phase < 3) {
+      const b = m.add.image(cd.x - 10 + Math.random() * 20, cd.y - 22, 'gbubble').setDepth(4);
+      m.tweens.add({ targets: b, y: b.y - 10 - Math.random() * 8, alpha: 0, duration: 600, onComplete: () => b.destroy() });
+    }
+    for (const part of [...this.arms, cd, c]) {
+      if (part && part.active && part.alive && !part.invuln && part.hp < part.maxHp / 2 && Math.random() < 0.5)
+        m.smokePuff(part.x + (Math.random() - 0.5) * 16, part.y - part.displayHeight * 0.7);
+    }
+    if (this.phase === 3 && c && c.active && c.mode === 'chase' && c.B.blocked.down && Math.abs(c.B.velocity.x) > 1) m.dust(c.x - Math.sign(c.B.velocity.x) * 18, c.y, c.B.velocity.x > 0);
   }
 
   slam() {
