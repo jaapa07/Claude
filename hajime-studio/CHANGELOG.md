@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0 · 2026-12-16
+- Menu do topo em grupos (Jogos e Desenvolvimento), com o e-book em destaque como botão; no celular, atalho do e-book no topo e no menu lateral.
+- Faixa do e-book logo depois do destaque da página inicial.
+- Página Editar (`#editar`): muda status, "O que falta", textos, plataformas, coleções e link; mostra as mudanças, bloqueia link inválido e gera o `games.json` para colar no GitHub. Rascunho salvo no navegador.
+- Campo opcional `missing` ("O que falta") no card, na página do jogo e na comparação; cores por status.
+- Página Como jogar no celular (`#como-jogar-no-celular`), com passo a passo e as instruções de toque do README de cada jogo.
+- Night Shift jogável pelo site, a partir de uma cópia do arquivo original em `prototipos/night-shift/`.
+- Corrigido: a lista de arquivos do modo offline estava fixa no gerador e deixava arquivos novos de fora.
+- Endereço oficial do site passa a ser https://hajime-studio.vercel.app/.
+
 ## 2.2.1 · 2026-12-16
 - Guia `docs/COMO-EDITAR-JOGOS.md`: onde mudar os jogos e o que um jogo de celular precisa ter.
 - `montar-site.mjs` avisa (sem bloquear) jogos de celular sem a coleção, sem a plataforma ou sem imagem da tela no celular.

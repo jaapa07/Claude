@@ -80,18 +80,31 @@
   <a class="logo" href="#inicio"><img src="assets/brand/mark.svg" width="36" height="36" alt=""><span><b>HAJIME</b><small>GAME STUDIO</small></span></a>
   <nav class="nav" aria-label="Principal">
    <a href="#inicio" data-nav="inicio">Início</a>
-   <a href="#jogos" data-nav="jogos">Todos os jogos</a>
-   <a href="#jogar" data-nav="jogar">Jogar agora</a>
-   <a href="#em-desenvolvimento" data-nav="em-desenvolvimento" class="opt">Em desenvolvimento</a>
-   <a href="#prototipos" data-nav="prototipos" class="opt">Protótipos</a>
-   <a href="#desenvolvimento" data-nav="desenvolvimento">Desenvolvimento</a>
-   <a href="#devlog" data-nav="devlog">Atualizações</a>
-   <a href="#ebook" data-nav="ebook" class="nav-ebook">E-book</a>
+   <details class="dd" data-group="jogos jogar em-desenvolvimento prototipos celular como-jogar-no-celular comparar">
+    <summary>Jogos<svg class="icon caret" aria-hidden="true"><use href="#i-chev-r"/></svg></summary>
+    <div class="ddm">
+     <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span><b>Todos os jogos</b><small>Catálogo com filtros</small></span></a>
+     <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><b>Jogar agora</b><small>Com versão de teste online</small></span></a>
+     <a href="#em-desenvolvimento" data-nav="em-desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><b>Em desenvolvimento</b><small>Jogos sendo feitos</small></span></a>
+     <a href="#prototipos" data-nav="prototipos"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>Protótipos</b><small>Testes técnicos</small></span></a>
+     <a href="#celular" data-nav="celular"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Para celular</b><small>Jogos com controles de toque</small></span></a>
+     <a href="#como-jogar-no-celular" data-nav="como-jogar-no-celular"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><b>Como jogar no celular</b><small>Passo a passo e controles</small></span></a>
+     <a href="#comparar" data-nav="comparar"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span><b>Comparar jogos</b><small>Lado a lado</small></span></a>
+    </div>
+   </details>
+   <details class="dd" data-group="desenvolvimento devlog">
+    <summary>Desenvolvimento<svg class="icon caret" aria-hidden="true"><use href="#i-chev-r"/></svg></summary>
+    <div class="ddm">
+     <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span><b>Como são feitos</b><small>Processo, ferramentas e histórico</small></span></a>
+     <a href="#devlog" data-nav="devlog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Atualizações</b><small>Diário de desenvolvimento</small></span></a>
+    </div>
+   </details>
+   <a href="#ebook" data-nav="ebook" class="nav-ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book</a>
    <a href="#biblioteca" data-nav="biblioteca">Favoritos</a>
    <a href="#sobre" data-nav="sobre">Sobre</a>
-   <a href="https://github.com/jaapa07" target="_blank" rel="noopener" class="opt">GitHub</a>
   </nav>
   <div class="tools">
+   <a class="ebk-top" href="#ebook" data-nav="ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book</a>
    <button class="searchbtn" type="button" data-search aria-label="Buscar jogos (Ctrl+K)"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
    <button class="ibtn" type="button" id="themebtn" aria-label="Alternar tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
    <button class="ibtn menubtn" type="button" id="menubtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -107,9 +120,11 @@
   <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar agora</a>
   <a href="#em-desenvolvimento" data-nav="em-desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Em desenvolvimento</a>
   <a href="#prototipos" data-nav="prototipos"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Protótipos</a>
+  <a href="#celular" data-nav="celular"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Para celular</a>
+  <a href="#como-jogar-no-celular" data-nav="como-jogar-no-celular"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Como jogar no celular</a>
   <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Desenvolvimento</a>
   <a href="#devlog" data-nav="devlog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Atualizações</a>
-  <a href="#ebook" data-nav="ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book: Jogos com IA</a>
+  <a href="#ebook" data-nav="ebook" class="drw-ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book: Jogos com IA</a>
   <a href="#biblioteca" data-nav="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoritos e biblioteca</a>
   <a href="#comparar" data-nav="comparar"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Comparar jogos</a>
   <a href="#sobre" data-nav="sobre"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Sobre o estúdio</a>

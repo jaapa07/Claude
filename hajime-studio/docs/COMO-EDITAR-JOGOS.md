@@ -4,7 +4,16 @@ Tudo o que aparece sobre cada jogo (nome, texto, gênero, status, plataformas, l
 
 ## Onde editar
 
-**Pelo site do GitHub, sem instalar nada:**
+**Pela página Editar do site (mais fácil):** abra `https://hajime-studio.vercel.app/#editar`. A página não aparece no menu.
+
+1. Escolha o jogo e mude status, "O que falta", textos, plataformas, coleções ou link.
+2. Confira a lista de mudanças à direita. Se algo estiver errado, como um link de outro site, ela avisa e não deixa copiar.
+3. Clique em **Copiar o arquivo**, depois em **Abrir o editor do GitHub**. No editor, apague tudo (Ctrl+A), cole (Ctrl+V) e clique em **Commit changes**.
+
+A página só monta o arquivo: quem salva é o GitHub, com a sua conta, e ninguém sem acesso ao repositório consegue gravar. O rascunho fica guardado no seu navegador até você salvar ou descartar.
+
+
+**Direto no GitHub:**
 
 1. Abra o repositório `jaapa07/hajime-studio` no GitHub.
 2. Entre em `data` › `games.json`.
@@ -24,10 +33,11 @@ A Vercel publica sozinha em 1 a 2 minutos. Se você errar uma vírgula ou aspas,
 | `tagline` | Frase curta do card | `"Tênis de mesa competitivo 3D"` |
 | `description` | Texto da página do jogo | |
 | `genre` | Gênero: `RPG`, `Ação`, `Esporte`, `Corrida`, `Party`, `Estratégia`, `Plataforma` ou `Protótipo` | `"Esporte"` |
-| `status` | Situação do jogo, aparece no card e na página | `"Em produção"` |
+| `status` | Situação do jogo, aparece no card e na página. Cores: "Funcionando" verde, "Jogável, faltando coisas" azul, protótipo roxo, o resto amarelo | `"Funcionando"` |
+| `missing` | O que falta (opcional), aparece no card e na página | `"Faltam as fases 3 e 4"` |
 | `platforms` | Onde roda: `Navegador`, `Celular`, `PC` | `["Navegador","Celular"]` |
 | `collections` | Coleções da página inicial: `raquete`, `pixel-art`, `navegador-3d`, `godot`, `captura`, `futebol`, `celular` | `["raquete","celular"]` |
-| `play` | Link do botão "Jogar". Use `null` se não houver | `"https://jaapa07.github.io/Pingpong/"` |
+| `play` | Link do botão "Jogar". Use `null` se não houver. Protótipos publicados no próprio site usam a pasta, como `prototipos/night-shift/` | `"https://jaapa07.github.io/Pingpong/"` |
 | `version` | Versão mostrada. `null` se não houver | `"1.3"` |
 | `updated` | Data da última mudança (ano-mês-dia) | `"2026-12-16"` |
 | `tech` | Tecnologias | `["three.js","Vite"]` |
@@ -60,6 +70,10 @@ Se o jogo funciona no celular, ele precisa de **três coisas**. Sem elas, ele n�
 
 Antes de marcar como celular, abra o jogo no telefone e confira se dá para jogar só com toque.
 
+Na página Editar, ao marcar **Celular**, a coleção é marcada junto e aparece a lista das 3 etapas com o que falta.
+
+A página [Como jogar no celular](https://hajime-studio.vercel.app/#como-jogar-no-celular) lista sozinha todos os jogos com `"Celular"` e mostra as instruções de toque do README de cada um.
+
 ### Aviso automático
 
 Ao montar o site (`node scripts/montar-site.mjs`, que a Vercel e o GitHub rodam a cada publicação), aparece um **AVISO** para cada jogo de celular incompleto. O aviso não impede a publicação: é um lembrete. Exemplo:
@@ -76,3 +90,12 @@ Na Vercel, ele aparece no log do build (**Deployments** › publicação › **B
 1. Copie a linha de um jogo parecido em `data/games.json`, cole no fim da lista (com vírgula entre os jogos) e troque `id`, textos, `repo` e links.
 2. Se for de celular, siga as três etapas acima.
 3. Mapeie as imagens em `scripts/build_assets.py` e rode a coleta, as imagens e o `montar-site.mjs` (veja "Tarefas comuns" no README).
+
+## Publicar um protótipo de arquivo único no site
+
+Protótipos que são um único `index.html` (como o Night Shift) podem ser publicados no próprio site:
+
+1. Copie o arquivo, sem mudar nada, para `prototipos/<id>/index.html`.
+2. Em `data/games.json`, coloque `"play": "prototipos/<id>/"`.
+
+O original continua no repositório de origem. Se o arquivo carregar bibliotecas de fora (o Night Shift usa o three.js do cdn.jsdelivr.net), ele precisa de internet.

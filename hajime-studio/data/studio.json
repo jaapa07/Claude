@@ -8,6 +8,8 @@
   "xHandle": "@rodrigohajime",
   "siteUrl": "https://hajime-studio.vercel.app/",
   "lang": "pt-BR",
+  "siteRepo": "jaapa07/hajime-studio",
+  "siteBranch": "main",
   "ebook": {
     "title": "Jogos com IA: do prompt ao frame",
     "edition": "Edição 2.0 · Completa",

@@ -54,7 +54,7 @@ const assert = (c, msg) => { if (!c) throw new Error(msg); };
 // ---------------------------------------------------------------- rotas
 await test('rotas: todas as páginas abrem com h1 e sem erro', async () => {
   const p = await page();
-  const routes = ['ebook', 'inicio', 'jogos', 'jogar', 'em-desenvolvimento', 'prototipos', 'celular', 'favoritos', 'desenvolvimento', 'devlog', 'atualizacoes', 'sobre', 'biblioteca', 'comparar', 'genero-rpg', 'colecao-raquete', 'rota-que-nao-existe'];
+  const routes = ['ebook', 'editar', 'como-jogar-no-celular', 'inicio', 'jogos', 'jogar', 'em-desenvolvimento', 'prototipos', 'celular', 'favoritos', 'desenvolvimento', 'devlog', 'atualizacoes', 'sobre', 'biblioteca', 'comparar', 'genero-rpg', 'colecao-raquete', 'rota-que-nao-existe'];
   for (const r of routes) {
     await go(p, r);
     const h1 = await p.locator('h1').count();
@@ -361,6 +361,103 @@ await test('e-book: página, faixa na home, aviso nos 6 jogos e botão só com l
     await q.context().close();
   }
   return `${e.games.length} jogos; link de compra ${e.url ? 'configurado' : 'ainda não configurado'}`;
+});
+
+// ---------------------------------------------------------------- menu, editor, celular, protótipo
+await test('menu: grupos Jogos e Desenvolvimento abrem, fecham e marcam a página atual', async () => {
+  const p = await page({ viewport: { width: 1408, height: 800 } });
+  await go(p, 'inicio');
+  const nav = await p.evaluate(() => { const n = [...document.querySelector('.nav').children].at(-1).getBoundingClientRect(); return { r: n.right, t: document.querySelector('.tools').getBoundingClientRect().left }; });
+  assert(nav.r <= nav.t, `menu passa por baixo da busca (${nav.r} > ${nav.t})`);
+  await p.click('.dd >> nth=0 >> summary');
+  assert(await p.locator('.dd[open] a[href="#jogar"]').isVisible(), 'submenu Jogos não abriu');
+  await p.click('.dd >> nth=1 >> summary');
+  assert((await p.locator('.dd[open]').count()) === 1, 'dois submenus abertos');
+  await p.keyboard.press('Escape');
+  assert((await p.locator('.dd[open]').count()) === 0, 'Esc não fechou');
+  await p.click('.dd >> nth=0 >> summary');
+  await p.click('.dd[open] a[href="#prototipos"]');
+  await p.waitForFunction(() => location.hash === '#prototipos');
+  assert((await p.locator('.dd[open]').count()) === 0, 'submenu ficou aberto depois de navegar');
+  await p.waitForSelector('.dd.cur', { timeout: 3000 }).catch(() => {});
+  assert(await p.locator('.dd.cur').count(), 'grupo Jogos não ficou marcado');
+  assert(await p.locator('.nav a.nav-ebook').isVisible(), 'e-book não aparece no menu');
+  await p.context().close();
+  const m = await page({ viewport: { width: 390, height: 800 } });
+  await go(m, 'inicio');
+  assert(await m.locator('.ebk-top').isVisible(), 'atalho do e-book não aparece no celular');
+  await m.context().close();
+  return 'sem sobreposição a 1408 px; e-book visível no PC e no celular';
+});
+
+await test('editor: muda status e "o que falta", gera games.json só com a linha mudada e bloqueia link inválido', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1408, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+  await p.goto(BASE + '#editar', { waitUntil: 'networkidle' });
+  await p.waitForSelector('#ed-pick');
+  await p.selectOption('#ed-pick', 'rally-pixel');
+  await p.fill('input[data-k="status"]', 'Jogável, faltando coisas');
+  await p.fill('textarea[data-k="missing"]', 'Teste automático');
+  assert((await p.locator('.ed-ch > li').count()) === 1, 'lista de mudanças');
+  await p.click('[data-ed="copy"]');
+  const txt = await p.evaluate(() => navigator.clipboard.readText());
+  const out = JSON.parse(txt);
+  const g = out.find((x) => x.id === 'rally-pixel');
+  assert(g.status === 'Jogável, faltando coisas' && g.missing === 'Teste automático', 'campos no arquivo');
+  const orig = (await readFile(join(ROOT, 'data/games.json'), 'utf8')).split('\n');
+  const diff = txt.split('\n').filter((l, i) => l !== orig[i]).length;
+  assert(diff === 1, `${diff} linhas mudaram`);
+  await p.fill('input[data-k="play"]', 'https://site-falso.example/');
+  assert(await p.locator('.ed-err').count(), 'link inválido não foi bloqueado');
+  assert(!(await p.locator('[data-ed="copy"]').count()), 'botão copiar com erro');
+  await p.fill('input[data-k="play"]', g.play);
+  // jogo de celular sem imagem do celular mostra o que falta
+  await p.selectOption('#ed-pick', 'adventures-of-rok');
+  await p.check('input[data-arr="platforms"][value="Celular"]');
+  assert(await p.locator('input[data-arr="collections"][value="celular"]').isChecked(), 'coleção celular não foi marcada');
+  assert((await p.locator('.ed-mobile li.no').count()) === 1, 'falta da imagem do celular');
+  // o rascunho volta ao recarregar; descartar limpa
+  await p.reload({ waitUntil: 'networkidle' }); await p.waitForSelector('#ed-pick');
+  assert((await p.locator('.ed-ch > li').count()) === 2, 'rascunho não voltou');
+  p.once('dialog', (d) => d.accept());
+  await p.click('[data-ed="discard"]');
+  assert((await p.locator('.ed-ch > li').count()) === 0, 'descartar');
+  // um "O que falta" publicado aparece no card e na página
+  const data = JSON.parse(await readFile(join(ROOT, 'data/games.json'), 'utf8')).map((x) => (x.id === 'rally-pixel' ? { ...x, missing: 'Faltam testes' } : x));
+  await ctx.close();
+  const c2 = await browser.newContext({ serviceWorkers: 'block' });
+  const q = await c2.newPage();
+  await q.route('**/data/games.json', (r) => r.fulfill({ json: data }));
+  await q.goto(BASE + '#rally-pixel', { waitUntil: 'networkidle' }); await q.waitForSelector('#app .view');
+  assert((await q.locator('#s-sobre .falta').textContent()).includes('Faltam testes'), 'o que falta na página');
+  await c2.close();
+  return 'arquivo válido, 1 linha alterada, link inválido bloqueado, rascunho salvo';
+});
+
+await test('celular: página "Como jogar no celular" lista os jogos de celular com passo a passo', async () => {
+  const p = await page();
+  await go(p, 'como-jogar-no-celular');
+  const mob = games.filter((g) => g.platforms.includes('Celular'));
+  assert((await p.locator('.mgame').count()) === mob.length, 'jogos de celular');
+  assert((await p.locator('.mstep').count()) === 5, 'passos');
+  const playN = await p.locator('.mgame a.btn.primary').count();
+  assert(playN === mob.filter((g) => g.play).length, `${playN} botões Jogar`);
+  await go(p, 'celular');
+  assert(await p.locator('#app a[href="#como-jogar-no-celular"]').first().isVisible(), 'link na lista de celular');
+  await p.context().close();
+  return `${mob.length} jogos, ${playN} com versão online`;
+});
+
+await test('protótipo: Night Shift abre pelo site (cópia do arquivo original)', async () => {
+  const p = await page();
+  await go(p, 'night-shift');
+  const href = await p.locator('#app .ghero a:has-text("Jogar")').first().getAttribute('href');
+  assert(href === 'prototipos/night-shift/', href);
+  const r = await p.request.get(BASE + href);
+  assert(r.ok() && (await r.text()).includes('<title>Night Shift</title>'), 'arquivo do protótipo');
+  await p.context().close();
+  return 'link relativo ao site';
 });
 
 // ---------------------------------------------------------------- acessibilidade

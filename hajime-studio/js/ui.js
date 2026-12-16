@@ -4,7 +4,9 @@ import { pic } from './data.js';
 import { lib } from './state.js';
 
 export const genreChip = (g) => `<span class="chip" style="--c:var(--g-${g.gmeta.key})"><span class="dot"></span>${esc(g.genre)}</span>`;
-export const statusChip = (g) => `<span class="chip st ${g.kind === 'prototipo' ? 'proto' : ''}">${esc(g.status)}</span>`;
+const stClass = (g) => (g.kind === 'prototipo' || /prot[oó]tipo/i.test(g.status) ? 'proto' : /^funcionando/i.test(g.status) ? 'ok' : /falta|jog[aá]vel/i.test(g.status) ? 'part' : '');
+export const statusChip = (g) => `<span class="chip st ${stClass(g)}">${esc(g.status)}</span>`;
+export const missingLine = (g) => (g.missing ? `<p class="falta">${icon('info')}<span><b>O que falta:</b> ${esc(g.missing)}</span></p>` : '');
 export const liveChip = (g) => (g.play ? `<span class="chip live">${icon('play', 'fill')}Teste online</span>` : '');
 
 export const favBtn = (g, cls = 'ibtn fav') => {
@@ -27,6 +29,7 @@ export function card(g, { eager = false } = {}) {
     <h3><a href="#${esc(g.id)}">${esc(g.title)}</a></h3>
     <div class="meta">${plats}<span>${icon('clock')}${fdate(g.updated)}</span></div>
     <p class="more-info">${esc(g.tagline)}</p>
+    ${missingLine(g)}
     <div class="tech">${g.tech.map(esc).join(' · ')}</div>
     <div class="acts">${g.play ? playBtn(g, 'btn primary sm', 'Jogar') : ''}<a class="btn sm" href="#${esc(g.id)}" aria-label="Detalhes de ${esc(g.title)}">${icon('info')}Detalhes</a></div>
   </div></article>`;

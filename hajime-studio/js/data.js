@@ -21,6 +21,9 @@ export const COLLECTIONS = {
   'celular': { title: 'Jogue no celular', text: 'Jogos com controles de toque, segundo os READMEs.' },
 };
 
+// Protótipos publicados dentro do próprio site (pasta prototipos/<id>/).
+export const LOCAL_PLAY = /^prototipos\/[a-z0-9-]{2,60}\/$/;
+export const playUrl = (u) => (typeof u === 'string' && LOCAL_PLAY.test(u) ? u : safeUrl(u));
 const okId = (s) => typeof s === 'string' && /^[a-z0-9-]{2,60}$/.test(s);
 const str = (s, max = 4000) => (typeof s === 'string' ? s.slice(0, max) : '');
 const arr = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string').map((x) => x.slice(0, 80)) : []);
@@ -57,8 +60,8 @@ export async function load() {
     const out = {
       id: g.id, title: str(g.title, 120), genre: str(g.genre, 40), kind: g.kind === 'prototipo' ? 'prototipo' : 'jogo',
       tagline: str(g.tagline, 200), description: str(g.description), tech: arr(g.tech), platforms: arr(g.platforms),
-      status: str(g.status, 60), version: g.version ? str(g.version, 40) : null, updated: str(g.updated, 10),
-      play: g.play ? safeUrl(g.play) : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
+      status: str(g.status, 60), missing: str(g.missing, 300).trim(), version: g.version ? str(g.version, 40) : null, updated: str(g.updated, 10),
+      play: g.play ? playUrl(g.play) : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
       links: (g.links || []).map((l) => ({ label: str(l.label, 60), url: safeUrl(l.url) })).filter((l) => l.url),
       mood: str(g.mood, 200), theme: g.theme || {}, media: media[g.id] || {},
       gh: {

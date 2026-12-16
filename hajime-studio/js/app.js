@@ -3,13 +3,14 @@ import { esc, icon, norm, toast, $, $$, reduceMotion, store, stem } from './util
 import { DB, load, pic, GENRES } from './data.js';
 import { lib, onChange } from './state.js';
 import * as V from './views.js';
+import { editor } from './editor.js';
 
 const ROUTES = {
   inicio: V.home, jogos: () => V.catalog('jogos'), jogar: () => V.catalog('jogar'), 'em-desenvolvimento': () => V.catalog('em-desenvolvimento'),
   prototipos: () => V.catalog('prototipos'), celular: () => V.catalog('celular'), favoritos: () => V.catalog('favoritos'),
-  desenvolvimento: V.dev, devlog: V.devlog, atualizacoes: V.devlog, sobre: V.about, biblioteca: V.library, comparar: V.compare, ebook: V.ebook,
+  desenvolvimento: V.dev, devlog: V.devlog, atualizacoes: V.devlog, sobre: V.about, biblioteca: V.library, comparar: V.compare, ebook: V.ebook, editar: editor, 'como-jogar-no-celular': V.mobileHowTo,
 };
-const NAV_OF = (r) => (DB.byId[r] ? 'jogos' : r.startsWith('genero-') || r.startsWith('colecao-') || r === 'celular' ? 'jogos' : r === 'atualizacoes' ? 'devlog' : r);
+const NAV_OF = (r) => (DB.byId[r] ? 'jogos' : r.startsWith('genero-') || r.startsWith('colecao-') ? 'jogos' : r === 'atualizacoes' ? 'devlog' : r);
 const TITLES = { inicio: '', jogos: 'Todos os jogos', jogar: 'Jogar agora', 'em-desenvolvimento': 'Em desenvolvimento', prototipos: 'Protótipos', desenvolvimento: 'Como os jogos são feitos', devlog: 'Diário de desenvolvimento', sobre: 'Sobre o estúdio', biblioteca: 'Minha biblioteca', comparar: 'Comparar jogos', favoritos: 'Favoritos', celular: 'Jogos para celular' };
 
 let lastRoute = null;
@@ -33,6 +34,7 @@ function route() {
   // navegação ativa
   const nav = NAV_OF(r);
   $$('[data-nav]').forEach((a) => (a.dataset.nav === nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $$('.dd').forEach((d) => { d.classList.toggle('cur', d.dataset.group.split(' ').includes(nav)); d.open = false; });
   closeDrawer();
   if (lastRoute !== null) {
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -154,8 +156,12 @@ function closeDrawer() { $('#drawer')?.classList.remove('open'); $('#menubtn')?.
 
 // ---------- eventos globais ----------
 function bind() {
+  // menus do topo: um aberto por vez; fecham ao clicar fora
+  $$('.dd').forEach((d) => d.addEventListener('toggle', () => { if (d.open) $$('.dd[open]').forEach((o) => o !== d && (o.open = false)); }));
   document.addEventListener('click', (e) => {
     const t = e.target;
+    const inDd = t.closest('.dd'); $$('.dd[open]').forEach((o) => o !== inDd && (o.open = false));
+    if (t.closest('.ddm a')) t.closest('.dd').open = false;
     const fav = t.closest('[data-fav]');
     if (fav) { e.preventDefault(); const on = lib.toggleFav(fav.dataset.fav); $$(`[data-fav="${fav.dataset.fav}"]`).forEach((b) => { b.setAttribute('aria-pressed', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }); toast(on ? 'Adicionado aos favoritos' : 'Removido dos favoritos'); return; }
     const tst = t.closest('[data-test]');
@@ -193,7 +199,7 @@ function bind() {
     }
     if ($('#lb').open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) V.lbMove(e.key === 'ArrowRight' ? 1 : -1);
     if ($('#show').open && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) $('#show')._move(e.key === 'ArrowRight' ? 1 : -1);
-    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Escape') { const d = $('.dd[open]'); if (d) { d.open = false; d.querySelector('summary').focus(); } closeDrawer(); }
   });
   $('#sq').addEventListener('input', drawSearch);
   $('#show').addEventListener('close', () => { clearInterval(showT); if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); });

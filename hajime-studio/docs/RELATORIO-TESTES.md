@@ -10,12 +10,16 @@ Data: 16/12/2026. Todos os números abaixo saíram de execuções reais neste am
 
 ## Testes de ponta a ponta (`node tests/e2e.mjs`)
 
-**29 de 29 passaram** na rodada final (resultado bruto em `tests/resultado.json`).
+**33 de 33 passaram** na rodada final (resultado bruto em `tests/resultado.json`).
 
 | Área | O que foi verificado | Resultado |
 |---|---|---|
 | E-book | Página com título e os 6 jogos; faixa na home; aviso só nas páginas dos 6 jogos; botão de compra ausente sem link, presente com link da Hotmart e recusado para outros sites e `javascript:` | Passou |
-| Rotas | 17 rotas com exatamente um `h1`; as 20 páginas `#id` com título certo; páginas `jogo/<id>/` com Open Graph, canonical e JSON-LD redirecionando para o app | Passou |
+| Menu | Grupos Jogos e Desenvolvimento abrem e fecham (um por vez, Esc, ao navegar), marcam a página atual e não passam por baixo da busca a 1408 px; e-book visível no menu do PC e no topo do celular | Passou |
+| Editor | `#editar` muda status e "O que falta" e gera um `games.json` válido com só a linha mudada; link de outro site é bloqueado; marcar Celular marca a coleção e mostra a falta da imagem do celular; rascunho volta ao recarregar e é descartado; "O que falta" publicado aparece na página do jogo | Passou |
+| Celular | `#como-jogar-no-celular` lista os jogos com "Celular", 5 passos e um botão Jogar por jogo com versão online; link a partir da lista de celular | Passou |
+| Protótipo | Night Shift abre por `prototipos/night-shift/` (link relativo ao site) | Passou |
+| Rotas | 19 rotas com exatamente um `h1`; as 20 páginas `#id` com título certo; páginas `jogo/<id>/` com Open Graph, canonical e JSON-LD redirecionando para o app | Passou |
 | Dados | Links de jogar e de GitHub dos 20 jogos iguais a `data/games.json` (30 links), com `rel="noopener"`; nenhum texto de nota, estrelas, downloads ou usuários | Passou |
 | Imagens | 326 imagens em 22 páginas carregam e têm `width` e `height`; galeria abre, navega com setas e fecha com Esc | Passou |
 | Busca | Ctrl+K e `/` abrem; "ruinas" acha *Kai e as Ruínas do Norte* e *Ecos da Ruína* (sem acento e sem plural); termo sem resultado mostra ajuda; histórico salvo | Passou |

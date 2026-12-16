@@ -2,7 +2,7 @@
 import { esc, icon, fdate, fdateLong, norm, plural, today, daysBetween, pdate, store, stem } from './util.js';
 import { DB, GENRES, COLLECTIONS, pic, shotSrc, KIND_LABEL, liveRepo } from './data.js';
 import { lib } from './state.js';
-import { card, rail, tile, spot, genreChip, statusChip, liveChip, favBtn, playBtn, ghBtn, miniRow, commitsLabel } from './ui.js';
+import { card, rail, tile, spot, genreChip, statusChip, liveChip, missingLine, favBtn, playBtn, ghBtn, miniRow, commitsLabel } from './ui.js';
 import { md } from './md.js';
 
 const main = () => DB.games.filter((g) => g.kind === 'jogo');
@@ -44,19 +44,19 @@ export function home() {
   const posts = timeline().slice(0, 4);
   const studio = DB.studio;
   return { html: `<div class="view"><h1 class="sr">${esc(studio.name || 'HAJIME GAME STUDIO')}: jogos independentes</h1>${hero}
+    ${ebookBand()}
     ${rail('Jogue agora, de graça', 'Versões de teste publicadas no GitHub Pages. Abrem em nova aba.', playable.map((x) => card(x)), { more: '#jogar', moreLabel: 'Todos os jogáveis' })}
     ${rail('Atualizados recentemente', 'Pela data da última alteração registrada no catálogo.', recent.map((x) => card(x)), { more: '#jogos', moreLabel: 'Ver catálogo' })}
     <section class="sec band reveal"><div class="wrap">
       <div class="sec-h"><div><h2>Descubra um jogo</h2><p>Sorteie um jogo do catálogo ou abra a vitrine em tela cheia.</p></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="button" data-random>${icon('shuffle')}Descubra um jogo aleatório</button><button class="btn" type="button" data-showcase>${icon('film')}Modo vitrine</button><a class="btn" href="#comparar">${icon('compare')}Comparar jogos</a></div>
     </div></section>
-    ${ebookBand()}
     ${rail('RPG e aventura', 'Mundos para explorar, criaturas e histórias.', rpg.map((x) => card(x)), { more: '#genero-rpg', moreLabel: 'Ver RPGs' })}
     ${rail('Ação', 'Combate, reflexo e táticas.', g('Ação').map((x) => tile(x)), { wide: true, more: '#genero-acao', moreLabel: 'Ver ação' })}
     ${rail('Esportes', 'Tênis, tênis de mesa e futebol de praia.', g('Esporte').map((x) => card(x)), { more: '#genero-esporte', moreLabel: 'Ver esportes' })}
     ${rail('Corrida', 'Karts e pranchas na neve.', g('Corrida').map((x) => tile(x)), { wide: true })}
     ${estr ? `<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>Estratégia</h2><p>Decisões no lugar dos reflexos.</p></div></div>${spot(estr)}</div></section>` : ''}
-    ${rail('Jogos para celular', 'Têm controles de toque segundo a documentação de cada jogo.', mobile.map((x) => card(x)), { more: '#celular', moreLabel: 'Ver todos' })}
+    ${rail('Jogos para celular', 'Têm controles de toque segundo a documentação de cada jogo.', mobile.map((x) => card(x)), { more: '#como-jogar-no-celular', moreLabel: 'Como jogar no celular' })}
     <section class="sec reveal"><div class="wrap"><div class="sec-h"><div><h2>Coleções</h2><p>Agrupadas pelo que os jogos têm em comum.</p></div></div><div class="tiles">${cols}</div></div></section>
     <section class="sec band reveal"><div class="wrap"><div class="sec-h"><div><h2>Experiências e protótipos</h2><p>Testes técnicos que ficaram nas branches do repositório.</p></div><a class="more" href="#prototipos">Ver protótipos${icon('chev-r')}</a></div><div class="tiles">${protos().map((x) => tile(x, x.tagline)).join('')}</div></div></section>
     <section class="sec reveal"><div class="wrap"><div class="sec-h"><div><h2>Diário de desenvolvimento</h2><p>O que mudou nos jogos, tirado do histórico real dos repositórios.</p></div><a class="more" href="#devlog">Abrir o devlog${icon('chev-r')}</a></div>
@@ -130,7 +130,7 @@ export function catalog(route) {
     if (u.get('online') === '1') F.online = true;
   } catch {}
   return { html: `<div class="view"><div class="wrap">
-    <header class="page-h"><h1>${esc(preset.title)}</h1><p>${esc(preset.text)}</p></header>
+    <header class="page-h"><h1>${esc(preset.title)}</h1><p>${esc(preset.text)}</p>${route === 'celular' ? `<p><a class="btn sm" href="#como-jogar-no-celular">${icon('phone')}Como jogar no celular</a></p>` : ''}</header>
     <div class="filters" id="filters"></div>
     <div class="ctrls"><div class="l"><span class="count" id="count" aria-live="polite"></span><button class="btn sm ghost" type="button" id="clearf">${icon('x')}Limpar filtros</button><button class="btn sm ghost" type="button" id="sharef">${icon('share')}Copiar link dos filtros</button></div>
       <div class="l"><label class="sr" for="sort">Ordenar</label><select id="sort"><option value="recentes">Atualizados recentemente</option><option value="az">Nome (A a Z)</option><option value="genero">Gênero</option><option value="commits">Mais commits</option></select>
@@ -245,8 +245,8 @@ export function game(id) {
   <nav class="gtabs" aria-label="Seções do jogo"><div class="wrap">${tabs.map(([k, l]) => `<a href="#${esc(g.id)}" data-jump="${k}">${esc(l)}</a>`).join('')}</div></nav>
   <div class="wrap gbody">
     <div>
-      <section id="s-sobre"><h2>Sobre o jogo</h2><div class="prose"><p style="font-size:18px;color:var(--ink)">${esc(g.description)}</p>${intro ? md(intro.md) : ''}</div>
-        ${g.play ? `<p class="src">${icon('info')} Todos os jogos estão em produção, sem versão final. O botão Jogar abre uma versão de teste publicada no GitHub Pages, que pode mudar ou ter falhas. O catálogo funciona offline; os jogos dependem de cada site.</p>` : `<p class="src">Este jogo ainda não tem versão de teste publicada que o README confirme. O código está no GitHub.</p>`}</section>
+      <section id="s-sobre"><h2>Sobre o jogo</h2>${missingLine(g)}<div class="prose"><p style="font-size:18px;color:var(--ink)">${esc(g.description)}</p>${intro ? md(intro.md) : ''}</div>
+        ${g.play ? `<p class="src">${icon('info')} Todos os jogos estão em produção, sem versão final. O botão Jogar abre uma versão de teste publicada, que pode mudar ou ter falhas. O catálogo funciona offline; os jogos dependem de cada site.</p>` : `<p class="src">Este jogo ainda não tem versão de teste publicada que o README confirme. O código está no GitHub.</p>`}</section>
       ${gal ? `<section id="s-galeria"><h2>Galeria</h2><div class="gal">${gal}</div>${evo}<p class="src">Imagens tiradas dos repositórios ou capturadas rodando o próprio jogo. Cada uma indica se é captura de gameplay, tela do jogo ou arte.</p></section>` : ''}
       ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${srcNote(h)}</section>` : ''}
       ${ctrl.length || how.length ? `<section id="s-controles"><h2>Como jogar</h2><div class="prose">${sec(how)}${sec(ctrl)}</div>${srcNote(h)}</section>` : ''}
@@ -257,6 +257,7 @@ export function game(id) {
     <aside><div class="facts"><dl>
       <dt>Gênero</dt><dd>${esc(g.genre)}</dd>
       <dt>Status</dt><dd>${esc(g.status)}</dd>
+      ${g.missing ? `<dt>O que falta</dt><dd>${esc(g.missing)}</dd>` : ''}
       <dt>Versão</dt><dd>${esc(versionTxt)}</dd>
       <dt>Plataformas</dt><dd>${g.platforms.map(esc).join(', ')}</dd>
       <dt>Tecnologia</dt><dd>${g.tech.map(esc).join(', ')}</dd>
@@ -529,13 +530,58 @@ export function library() {
   } };
 }
 
+// =============== COMO JOGAR NO CELULAR ===============
+// Passo a passo geral e, para cada jogo com "Celular" em plataformas, o link Jogar e as
+// seções de controles do próprio README (nada é escrito aqui sobre um jogo específico).
+const MOBILE_SEC = /controle|como jogar|jogar online|jogar a vers|instalar como app/i;
+const MOBILE_LINE = /no celular h[áa]|controles? de toque|anal[óo]gico virtual|bot[õo]es (de toque )?na tela|joystick e bot[õo]es|reconhece o toque|em p[ée] ou deitado|celular em p[ée]|tela de toque/i;
+function mobileTip(g) {
+  for (const s of g.gh.sections) {
+    for (const raw of String(s.md || '').split('\n')) {
+      const l = raw.trim();
+      if (!l || l.startsWith('|') || l.startsWith('```') || /npm |http:\/\/|localhost|\?touch|\?plataforma/i.test(l)) continue;
+      if (MOBILE_LINE.test(l)) return l.replace(/^[-*]\s+/, '');
+    }
+  }
+  return '';
+}
+export function mobileHowTo() {
+  const list = DB.games.filter((g) => g.platforms.includes('Celular')).sort((a, b) => (b.play ? 1 : 0) - (a.play ? 1 : 0) || byUpdated(a, b));
+  const step = (n, t, body) => `<li class="mstep"><b class="n">${n}</b><div><h3>${t}</h3>${body}</div></li>`;
+  const item = (g) => {
+    const tip = mobileTip(g);
+    const secs = g.gh.sections.filter((s) => MOBILE_SEC.test(s.title || ''));
+    return `<article class="mgame panel" id="m-${esc(g.id)}">
+      <div class="mgame-h"><a class="mthumb" href="#${esc(g.id)}">${pic(g, 'cover', { alt: '' })}</a>
+        <div><h3><a href="#${esc(g.id)}">${esc(g.title)}</a></h3><div class="kicker">${statusChip(g)}${liveChip(g)}</div></div></div>
+      ${tip ? `<div class="prose mtip">${md(tip)}</div>` : ''}
+      ${missingLine(g)}
+      <div class="acts">${g.play ? playBtn(g, 'btn primary sm', 'Jogar no celular') : `<span class="mnone">${icon('info')}Ainda sem versão online para abrir no celular.</span>`}<a class="btn sm" href="#${esc(g.id)}">${icon('info')}Página do jogo</a></div>
+      ${secs.length ? `<details class="mdet"><summary>Controles e instruções do README</summary><div class="prose">${secs.map((s) => `<h4>${esc(s.title)}</h4>${md(s.md)}`).join('')}</div>${srcNote(g.gh)}</details>` : ''}
+    </article>`;
+  };
+  return { title: `Como jogar no celular · ${DB.studio.name || 'HAJIME GAME STUDIO'}`, desc: 'Passo a passo para abrir e jogar os jogos do estúdio no celular.',
+    html: `<div class="view"><div class="wrap">
+    <header class="page-h"><h1>Como jogar no celular</h1><p>${plural(list.length, 'jogo tem', 'jogos têm')} controles de toque, segundo o README de cada um. Nenhum precisa de loja de aplicativos: tudo abre no navegador do celular.</p></header>
+    <section class="sec" style="padding-top:12px"><h2 class="sr">Passo a passo</h2><ol class="msteps">
+      ${step(1, 'Abra o jogo no navegador', '<p>Toque em <b>Jogar no celular</b>. O jogo abre numa nova aba do Chrome (Android) ou do Safari (iPhone). Não precisa de conta.</p>')}
+      ${step(2, 'Deixe na posição certa', '<p>Alguns jogos são jogados em pé e outros deitados. Se o jogo pedir, gire o celular. A dica de cada jogo, abaixo, vem do README dele.</p>')}
+      ${step(3, 'Use os botões na tela', '<p>Os jogos de celular mostram analógico e botões de toque. Em vários deles dá para mudar o tamanho dos botões nas opções.</p>')}
+      ${step(4, 'Tela cheia e ícone na tela inicial', '<p><b>Android (Chrome):</b> menu ⋮ › <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.<br><b>iPhone (Safari):</b> botão Compartilhar › <b>Adicionar à Tela de Início</b>.<br>Assim o jogo abre como um app, sem a barra do navegador. Os jogos que funcionam sem internet depois da primeira abertura dizem isso no README.</p>')}
+      ${step(5, 'Se algo não funcionar', '<p>Atualize a página, confira se o celular não está em modo de economia de energia e tente pelo Chrome ou Safari atualizados. Todos os jogos estão em produção e podem ter falhas: conte o que aconteceu pelo botão de feedback na página do jogo.</p>')}
+    </ol></section>
+    <section class="sec"><div class="sec-h"><div><h2>Jogos com controles de toque</h2><p>Primeiro os que já têm versão online para testar.</p></div></div>
+      <div class="mlist">${list.map(item).join('')}</div></section>
+  </div></div>` };
+}
+
 // =============== COMPARAR ===============
 export function compare() {
   let sel = store.list('hgs:cmp', (x) => DB.byId[x]).slice(0, 3);
   if (!sel.length) sel = main().sort(byUpdated).slice(0, 2).map((g) => g.id);
   const draw = (root) => {
     const gs = sel.map((id) => DB.byId[id]);
-    const rows = [['Gênero', (g) => esc(g.genre)], ['Status', (g) => esc(g.status)], ['Plataformas', (g) => g.platforms.map(esc).join(', ')], ['Tecnologia', (g) => g.tech.map(esc).join(', ')], ['Teste online', (g) => (g.play ? 'Sim' : 'Não confirmado')], ['Versão', (g) => esc(g.version || 'Sem versão publicada')], ['Atualizado', (g) => fdate(g.updated)], ['Primeiro commit', (g) => fdate(g.gh.firstCommit)], ['Commits', (g) => g.gh.commitCount.toLocaleString('pt-BR')], ['Documentos', (g) => g.gh.docs.length], ['Coleções', (g) => g.collections.map((c) => esc(COLLECTIONS[c]?.title || c)).join(', ') || '—']];
+    const rows = [['Gênero', (g) => esc(g.genre)], ['Status', (g) => esc(g.status)], ['O que falta', (g) => esc(g.missing || '—')], ['Plataformas', (g) => g.platforms.map(esc).join(', ')], ['Tecnologia', (g) => g.tech.map(esc).join(', ')], ['Teste online', (g) => (g.play ? 'Sim' : 'Não confirmado')], ['Versão', (g) => esc(g.version || 'Sem versão publicada')], ['Atualizado', (g) => fdate(g.updated)], ['Primeiro commit', (g) => fdate(g.gh.firstCommit)], ['Commits', (g) => g.gh.commitCount.toLocaleString('pt-BR')], ['Documentos', (g) => g.gh.docs.length], ['Coleções', (g) => g.collections.map((c) => esc(COLLECTIONS[c]?.title || c)).join(', ') || '—']];
     root.querySelector('#cmpt').innerHTML = `<table><thead><tr><th scope="col"><span class="sr">Item</span></th>${gs.map((g) => `<th scope="col">${pic(g, 'thumb', { alt: '' })}<a href="#${esc(g.id)}">${esc(g.title)}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([l, f]) => `<tr><th scope="row">${l}</th>${gs.map((g) => `<td>${f(g)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     root.querySelectorAll('[data-sel]').forEach((s, i) => (s.value = sel[i] || ''));
     store.set('hgs:cmp', sel);

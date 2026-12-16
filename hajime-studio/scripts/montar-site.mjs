@@ -40,7 +40,7 @@ execFileSync(process.execPath, [join(root, 'scripts/build-pages.mjs')], { stdio:
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
-const items = ['index.html', 'offline.html', 'manifest.webmanifest', 'sw.js', 'robots.txt', 'sitemap.xml', 'css', 'js', 'data', 'assets', 'jogo'];
+const items = ['index.html', 'offline.html', 'manifest.webmanifest', 'sw.js', 'robots.txt', 'sitemap.xml', 'css', 'js', 'data', 'assets', 'jogo', 'prototipos'];
 for (const it of items) {
   if (!existsSync(join(root, it))) { console.error(`ERRO: falta ${it}`); process.exit(1); }
   cpSync(join(root, it), join(out, it), { recursive: true });

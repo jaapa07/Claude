@@ -18,6 +18,8 @@ const games = rd('data/games.json');
 const gh = existsSync(join(root, 'data/github.json')) ? rd('data/github.json') : {};
 const media = existsSync(join(root, 'data/media.json')) ? rd('data/media.json') : {};
 const SITE = studio.siteUrl.replace(/\/?$/, '/');
+// Link Jogar absoluto (protótipos publicados no próprio site usam caminho relativo).
+const absPlay = (p) => (p && !/^https:\/\//.test(p) ? SITE + p : p);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // JSON dentro de <script>: impede que "</script>" feche a tag.
@@ -42,7 +44,7 @@ function gamePage(g) {
     genre: g.genre, gamePlatform: g.platforms, applicationCategory: 'Game', inLanguage: 'pt-BR',
     author: { '@type': 'Person', name: studio.creator, url: studio.github },
     publisher: { '@type': 'Organization', name: studio.name, url: SITE },
-    codeRepository: repoUrl(g), ...(g.play ? { gameLocation: g.play } : {}),
+    codeRepository: repoUrl(g), ...(g.play ? { gameLocation: absPlay(g.play) } : {}),
     ...(first ? { dateCreated: first.slice(0, 10) } : {}), dateModified: g.updated, ...(g.version ? { version: g.version } : {}),
     creativeWorkStatus: g.status,
   };
@@ -81,7 +83,7 @@ function gamePage(g) {
 <p><strong>${esc(g.tagline)}</strong></p>
 <p>${esc(g.description)}</p>
 <ul><li>Gênero: ${esc(g.genre)}</li><li>Status: ${esc(g.status)} (sem versão final)</li><li>Plataformas: ${esc(g.platforms.join(', '))}</li><li>Tecnologias: ${esc(g.tech.join(', '))}</li></ul>
-<p>${g.play ? `<a href="${esc(g.play)}">Jogar a versão de teste</a> · ` : ''}<a href="${esc(repoUrl(g))}">Código no GitHub</a></p>
+<p>${g.play ? `<a href="${esc(absPlay(g.play))}">Jogar a versão de teste</a> · ` : ''}<a href="${esc(repoUrl(g))}">Código no GitHub</a></p>
 </body>
 </html>
 `;
@@ -130,7 +132,7 @@ writeFileSync(join(root, 'sw.js'), `// Service worker do HAJIME GAME STUDIO. Ger
 const VERSION = '${VERSION}';
 const SHELL = 'hgs-shell-' + VERSION;
 const IMAGES = 'hgs-img-v1';
-const PRECACHE = ["./", "index.html", "offline.html", "manifest.webmanifest", "css/tokens.css", "css/app.css", "js/app.js", "js/data.js", "js/md.js", "js/state.js", "js/ui.js", "js/util.js", "js/views.js", "data/studio.json", "data/games.json", "data/github.json", "data/media.json", "data/devlog.json", "assets/fonts/unbounded-latin.woff2", "assets/fonts/inter-latin.woff2", "assets/brand/mark.svg", "assets/brand/icon-192.png"];
+const PRECACHE = ${JSON.stringify(shell)};
 const MAX_IMAGES = 220;
 
 self.addEventListener('install', (e) => {

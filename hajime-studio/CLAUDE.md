@@ -5,11 +5,12 @@ Guia para quem (pessoa ou agente) for mexer neste projeto.
 ## Regras do projeto
 - Não invente métricas, notas, downloads, usuários, notícias nem funcionalidades. Todo número vem de `data/github.json` (gerado) ou da contagem dos próprios dados.
 - `data/games.json` é editorial: só muda com revisão humana. Scripts de coleta nunca escrevem nele.
-- Link "Jogar" só entra quando o README do jogo confirma o endereço.
-- Todos os jogos estão em produção, sem versão final. Não escreva "lançado" nem "versão final".
+- Link "Jogar" só entra quando o README do jogo confirma o endereço, ou quando o dono publica um protótipo em `prototipos/<id>/` (cópia sem alteração do original).
+- Nenhum jogo tem versão final. Não escreva "lançado" nem "versão final". O status de cada jogo (e o campo opcional `missing`, "O que falta") é decidido pelo dono, pela página `#editar` ou em `data/games.json`; não invente status.
 - Imagens: só dos próprios jogos. Etiquete o tipo (captura, tela ou arte) em `scripts/build_assets.py`; não apresente arte como gameplay.
 - Nunca coloque token ou credencial no navegador. A API do GitHub só é chamada sem token, no GitHub Pages, no máximo 1 vez a cada 6 h por repositório.
 - Jogo de celular: `"Celular"` em `platforms`, `"celular"` em `collections` e uma imagem da tela no celular na galeria (legenda com "celular"). `montar-site.mjs` avisa o que falta. Passo a passo em `docs/COMO-EDITAR-JOGOS.md`.
+- Menu do topo: grupos em `<details class="dd">` (`data-group` lista as rotas do grupo). Página nova entra num grupo, não como item solto.
 - Não crie botão decorativo: todo botão precisa fazer algo.
 - Não altere os repositórios originais dos jogos.
 
