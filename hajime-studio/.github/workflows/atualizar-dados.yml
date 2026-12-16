@@ -1,0 +1,44 @@
+# Atualiza data/github.json (commits, tags, README, documentos) a partir da API pública do GitHub.
+# Só grava dados coletados; nunca altera data/games.json (descrições e links de gameplay),
+# que continuam sendo revisados à mão. O token é o GITHUB_TOKEN do próprio Actions:
+# fica no servidor e nunca vai para o navegador.
+name: Atualizar dados do GitHub
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # todo dia, 06:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Coletar dados dos repositórios
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/collect.mjs --api
+      - name: Regenerar páginas, sitemap e service worker
+        run: node scripts/build-pages.mjs
+      - name: Gravar se algo mudou
+        run: |
+          if git diff --quiet -- data/github.json; then
+            echo "Nada mudou nos repositórios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github.json jogo sitemap.xml sw.js index.html
+          git commit -m "Atualiza dados coletados do GitHub"
+          git push

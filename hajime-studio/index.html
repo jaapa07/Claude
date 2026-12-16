@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAJIME GAME STUDIO · Jogos independentes</title>
+<meta name="claude:search" content="Plataforma do estúdio independente HAJIME GAME STUDIO com 17 jogos e 3 protótipos: banner de destaques, carrosséis por gênero, páginas de cada jogo com galeria de capturas reais, links para jogar versões de teste e para o GitHub. Tem busca, filtros, favoritos, devlog com o histórico real de commits e uma aba que explica como cada jogo foi desenvolvido. Parece uma loja de games em tema escuro.">
+<meta name="description" content="Jogos independentes de Rodrigo Hajime: RPGs, esportes, corrida e ação que rodam no navegador. Todos em produção, com código aberto no GitHub.">
+<meta name="theme-color" content="#07070c">
+<link rel="canonical" href="https://jaapa07.github.io/hajime-studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HAJIME GAME STUDIO">
+<meta property="og:title" content="HAJIME GAME STUDIO · Jogos independentes">
+<meta property="og:description" content="Jogos independentes que rodam no navegador. Todos em produção, com código aberto no GitHub.">
+<meta property="og:image" content="https://jaapa07.github.io/hajime-studio/assets/brand/og-studio.jpg">
+<meta property="og:url" content="https://jaapa07.github.io/hajime-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@rodrigohajime">
+<link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!--PRELOAD-->
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/games/atlas-das-dobras/banner-960.avif 960w, assets/games/atlas-das-dobras/banner.avif 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="assets/games/atlas-das-dobras/logo.webp" fetchpriority="high">
+<!--/PRELOAD-->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<!--LDJSON-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"HAJIME GAME STUDIO","url":"https://jaapa07.github.io/hajime-studio/","logo":"https://jaapa07.github.io/hajime-studio/assets/brand/icon-512.png","founder":{"@type":"Person","name":"Rodrigo Hajime"},"sameAs":["https://github.com/jaapa07","https://x.com/rodrigohajime"]},{"@type":"ItemList","name":"Jogos do estúdio","itemListElement":[{"@type":"ListItem","position":1,"name":"Atlas das Dobras","url":"https://jaapa07.github.io/hajime-studio/jogo/atlas-das-dobras/"},{"@type":"ListItem","position":2,"name":"Festival dos Mundos","url":"https://jaapa07.github.io/hajime-studio/jogo/festival-dos-mundos/"},{"@type":"ListItem","position":3,"name":"Elemental Echo","url":"https://jaapa07.github.io/hajime-studio/jogo/elemental-echo/"},{"@type":"ListItem","position":4,"name":"Ronin do Véu","url":"https://jaapa07.github.io/hajime-studio/jogo/ronin-do-veu/"},{"@type":"ListItem","position":5,"name":"Ecos de Aurora","url":"https://jaapa07.github.io/hajime-studio/jogo/ecos-de-aurora/"},{"@type":"ListItem","position":6,"name":"Grand Slam Arcade","url":"https://jaapa07.github.io/hajime-studio/jogo/grand-slam-arcade/"},{"@type":"ListItem","position":7,"name":"Kai e as Ruínas do Norte","url":"https://jaapa07.github.io/hajime-studio/jogo/kai-ruinas-do-norte/"},{"@type":"ListItem","position":8,"name":"Rally Pixel: Circuito Ciano","url":"https://jaapa07.github.io/hajime-studio/jogo/rally-pixel/"},{"@type":"ListItem","position":9,"name":"Kart Legends 3D","url":"https://jaapa07.github.io/hajime-studio/jogo/kart-legends-3d/"},{"@type":"ListItem","position":10,"name":"Prancheta Futebol Manager","url":"https://jaapa07.github.io/hajime-studio/jogo/prancheta/"},{"@type":"ListItem","position":11,"name":"Mesa de Ouro","url":"https://jaapa07.github.io/hajime-studio/jogo/mesa-de-ouro/"},{"@type":"ListItem","position":12,"name":"Zona Quente","url":"https://jaapa07.github.io/hajime-studio/jogo/zona-quente/"},{"@type":"ListItem","position":13,"name":"Rei da Praia","url":"https://jaapa07.github.io/hajime-studio/jogo/rei-da-praia/"},{"@type":"ListItem","position":14,"name":"Adventures of Pingo","url":"https://jaapa07.github.io/hajime-studio/jogo/pingo/"},{"@type":"ListItem","position":15,"name":"Snowboard Legends 3D","url":"https://jaapa07.github.io/hajime-studio/jogo/snowboard-legends/"},{"@type":"ListItem","position":16,"name":"Ecos da Ruína","url":"https://jaapa07.github.io/hajime-studio/jogo/ecos-da-ruina/"},{"@type":"ListItem","position":17,"name":"Adventures of ROK","url":"https://jaapa07.github.io/hajime-studio/jogo/adventures-of-rok/"},{"@type":"ListItem","position":18,"name":"Ping Pong 3D","url":"https://jaapa07.github.io/hajime-studio/jogo/ping-pong-3d/"},{"@type":"ListItem","position":19,"name":"Night Shift","url":"https://jaapa07.github.io/hajime-studio/jogo/night-shift/"},{"@type":"ListItem","position":20,"name":"The Abduction","url":"https://jaapa07.github.io/hajime-studio/jogo/the-abduction/"}]}]}</script>
+<!--/LDJSON-->
+</head>
+<body>
+<a class="skip" href="#app">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+ <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+ <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+ <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+ <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+ <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+ <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-12 8"/></symbol>
+ <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+ <symbol id="i-xlogo" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" opacity="0"/><path d="M4 4h4.5L20 20h-4.5zM19.5 4 13.6 10.6M10.4 13.4 4.5 20"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+ <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.9 2a2.5 2.5 0 0 1-4 .7L15 16H9l-1.7 1.7a2.5 2.5 0 0 1-4-.7l-.9-2A5 5 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#inicio"><img src="assets/brand/mark.svg" width="36" height="36" alt=""><span><b>HAJIME</b><small>GAME STUDIO</small></span></a>
+  <nav class="nav" aria-label="Principal">
+   <a href="#inicio" data-nav="inicio">Início</a>
+   <a href="#jogos" data-nav="jogos">Todos os jogos</a>
+   <a href="#jogar" data-nav="jogar">Jogar agora</a>
+   <a href="#em-desenvolvimento" data-nav="em-desenvolvimento" class="opt">Em desenvolvimento</a>
+   <a href="#prototipos" data-nav="prototipos" class="opt">Protótipos</a>
+   <a href="#desenvolvimento" data-nav="desenvolvimento">Desenvolvimento</a>
+   <a href="#devlog" data-nav="devlog">Atualizações</a>
+   <a href="#biblioteca" data-nav="biblioteca">Favoritos</a>
+   <a href="#sobre" data-nav="sobre">Sobre</a>
+   <a href="https://github.com/jaapa07" target="_blank" rel="noopener" class="opt">GitHub</a>
+  </nav>
+  <div class="tools">
+   <button class="searchbtn" type="button" data-search aria-label="Buscar jogos (Ctrl+K)"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+   <button class="ibtn" type="button" id="themebtn" aria-label="Alternar tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+   <button class="ibtn menubtn" type="button" id="menubtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<div class="drawer" id="drawer">
+ <div class="scrim"></div>
+ <nav aria-label="Menu">
+  <a href="#inicio" data-nav="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
+  <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Todos os jogos</a>
+  <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar agora</a>
+  <a href="#em-desenvolvimento" data-nav="em-desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Em desenvolvimento</a>
+  <a href="#prototipos" data-nav="prototipos"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Protótipos</a>
+  <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Desenvolvimento</a>
+  <a href="#devlog" data-nav="devlog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Atualizações</a>
+  <a href="#biblioteca" data-nav="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoritos e biblioteca</a>
+  <a href="#comparar" data-nav="comparar"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Comparar jogos</a>
+  <a href="#sobre" data-nav="sobre"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Sobre o estúdio</a>
+  <a href="https://github.com/jaapa07" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+ </nav>
+</div>
+
+<main id="app" tabindex="-1">
+ <div class="wrap" style="padding-block:40px" aria-busy="true">
+  <div class="sk" style="height:min(60vh,560px)"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:24px"><div class="sk" style="aspect-ratio:2/3"></div><div class="sk" style="aspect-ratio:2/3"></div><div class="sk" style="aspect-ratio:2/3"></div><div class="sk" style="aspect-ratio:2/3"></div></div>
+ </div>
+ <noscript><div class="wrap"><p>Ative o JavaScript para usar a plataforma. Lista dos jogos:</p><!--NOSCRIPT--><ul><li><a href="jogo/atlas-das-dobras/">Atlas das Dobras</a>: RPG de aventura em diorama de papel 3D</li><li><a href="jogo/festival-dos-mundos/">Festival dos Mundos</a>: Party game de tabuleiro 3D para 1 a 4 jogadores</li><li><a href="jogo/elemental-echo/">Elemental Echo</a>: Ação com três heróis elementais que se revezam</li><li><a href="jogo/ronin-do-veu/">Ronin do Véu</a>: Luta em pixel art com equipe de heróis</li><li><a href="jogo/ecos-de-aurora/">Ecos de Aurora</a>: RPG de ação 3D offline no estilo dos MMORPGs isométricos</li><li><a href="jogo/grand-slam-arcade/">Grand Slam Arcade</a>: Tênis arcade 3D, Circuito de Ouro</li><li><a href="jogo/kai-ruinas-do-norte/">Kai e as Ruínas do Norte</a>: RPG de ação top-down em pixel art</li><li><a href="jogo/rally-pixel/">Rally Pixel: Circuito Ciano</a>: RPG de tênis em pixel art 2.5D</li><li><a href="jogo/kart-legends-3d/">Kart Legends 3D</a>: Corrida de kart arcade 3D</li><li><a href="jogo/prancheta/">Prancheta Futebol Manager</a>: Manager de futebol em pixel art</li><li><a href="jogo/mesa-de-ouro/">Mesa de Ouro</a>: Tênis de mesa competitivo 3D</li><li><a href="jogo/zona-quente/">Zona Quente</a>: FPS tático em primeira pessoa</li><li><a href="jogo/rei-da-praia/">Rei da Praia</a>: Futebol de praia arcade 3D, 5 contra 5</li><li><a href="jogo/pingo/">Adventures of Pingo</a>: RPG de captura e batalha de criaturas</li><li><a href="jogo/snowboard-legends/">Snowboard Legends 3D</a>: Snowboard 3D com pilotos rigados</li><li><a href="jogo/ecos-da-ruina/">Ecos da Ruína</a>: RPG 2D de ação e captura de criaturas</li><li><a href="jogo/adventures-of-rok/">Adventures of ROK</a>: Plataforma 2.5D com visual pré-renderizado</li><li><a href="jogo/ping-pong-3d/">Ping Pong 3D</a>: Tênis de mesa contra a CPU até 11 pontos</li><li><a href="jogo/night-shift/">Night Shift</a>: Cena de tiro com câmera corporal e drone</li><li><a href="jogo/the-abduction/">The Abduction</a>: Cena noturna de abdução</li></ul><!--/NOSCRIPT--></div></noscript>
+</main>
+
+<nav class="tabbar" aria-label="Atalhos">
+ <a href="#inicio" data-nav="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
+ <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Jogos</a>
+ <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar</a>
+ <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Dev</a>
+ <a href="#biblioteca" data-nav="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Biblioteca</a>
+</nav>
+
+<footer class="site">
+ <div class="wrap">
+  <div><a class="logo" href="#inicio"><img src="assets/brand/mark.svg" width="36" height="36" alt=""><span><b>HAJIME</b><small>GAME STUDIO</small></span></a>
+   <p style="margin-top:14px;max-width:44ch">Jogos independentes de Rodrigo Hajime. Todos estão em produção, sem versão final; os links "Jogar" abrem versões de teste.</p></div>
+  <div><h2>Jogos</h2><a href="#jogos">Todos os jogos</a><a href="#jogar">Jogar agora</a><a href="#prototipos">Protótipos</a><a href="#comparar">Comparar</a></div>
+  <div><h2>Estúdio</h2><a href="#desenvolvimento">Desenvolvimento</a><a href="#devlog">Atualizações</a><a href="#sobre">Sobre</a><a href="#biblioteca">Minha biblioteca</a></div>
+  <div><h2>Redes</h2><a href="https://github.com/jaapa07" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/rodrigohajime" target="_blank" rel="noopener">X · @rodrigohajime</a></div>
+ </div>
+</footer>
+
+<dialog id="search" aria-label="Buscar jogos">
+ <div class="sbox">
+  <div class="in"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="sq">Buscar</label><input id="sq" type="search" placeholder="Busque por nome, gênero, tecnologia ou plataforma" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="sres"><button class="ibtn" type="button" data-close aria-label="Fechar busca"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="res" id="sres"></div>
+  <div class="foot"><span>↑ ↓ para navegar</span><span>Enter para abrir</span><span>Esc para fechar</span><span>Ctrl K ou / abre a busca</span></div>
+ </div>
+</dialog>
+<dialog id="lb" class="lb" aria-label="Imagem ampliada"></dialog>
+<dialog id="show" class="lb show" aria-label="Modo vitrine"></dialog>
+<dialog id="sharedlg" aria-label="Compartilhar"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

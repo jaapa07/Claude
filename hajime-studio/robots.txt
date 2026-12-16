@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jaapa07.github.io/hajime-studio/sitemap.xml

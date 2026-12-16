@@ -1,0 +1,46 @@
+# Publica o site no GitHub Pages a cada push na branch principal.
+# Em Settings > Pages, escolha "GitHub Actions" como fonte.
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Atualizar dados do GitHub']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conferir dados e gerar páginas
+        run: |
+          node -e "for (const f of ['studio','games','github','media','devlog']) JSON.parse(require('fs').readFileSync('data/'+f+'.json','utf8'))"
+          node scripts/build-pages.mjs
+      - name: Montar a pasta publicada
+        run: |
+          mkdir _site
+          cp -r index.html offline.html manifest.webmanifest sw.js robots.txt sitemap.xml css js data assets jogo _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

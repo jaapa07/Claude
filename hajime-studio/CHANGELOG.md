@@ -1,0 +1,32 @@
+# Changelog
+
+## 2.0.0 — 2026-12-16
+
+Reconstrução do catálogo de uma página como a plataforma HAJIME GAME STUDIO.
+
+### Adicionado
+- Marca centralizada em `data/studio.json` (nome, slogan, links), logotipo próprio (torii com sol nascente) e ícones do app.
+- Página inicial com destaque em carrossel, trilhos por gênero, coleções, protótipos, devlog e criador.
+- Página própria para cada um dos 20 projetos, mantendo os links `#id` antigos.
+- Aba **Desenvolvimento**: processo, linha do tempo, mapa de commits e origem de cada jogo.
+- **Devlog** com notas manuais (`data/devlog.json`) e commits agrupados por dia.
+- Busca global (Ctrl+K e `/`) sem acentos, com sugestões e histórico.
+- Filtros combináveis com contagens reais, grade ou lista e link compartilhável.
+- Biblioteca pessoal: favoritos, lista para testar, recentes e preferências.
+- Jogo aleatório, modo vitrine, comparação de jogos, compartilhamento e feedback por issue.
+- Imagens reais de todos os jogos em WebP e AVIF, imagem de compartilhamento por jogo.
+- Páginas estáticas por jogo, sitemap, robots e dados estruturados (Schema.org).
+- PWA com service worker e página offline.
+- Coleta de dados do GitHub (`scripts/collect.mjs`) e GitHub Actions de atualização e publicação.
+- Testes de ponta a ponta com Playwright.
+
+### Mantido
+- Os 20 jogos com títulos, descrições, tecnologias, plataformas, datas e links do catálogo anterior.
+- Status "Em produção" em todos, sem versão final.
+- Favoritos salvos pela versão anterior (chave `jogos-fav`).
+
+## 1.1.0 — 2026-12-16
+- Todos os jogos marcados como "Em produção"; links passam a dizer "versão de teste".
+
+## 1.0.0 — 2026-12-16
+- Catálogo de uma página com os 20 jogos e links para jogar e para o GitHub.

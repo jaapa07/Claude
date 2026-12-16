@@ -1,0 +1,22 @@
+{
+  "name": "HAJIME GAME STUDIO",
+  "short_name": "HAJIME",
+  "description": "Jogos independentes de Rodrigo Hajime. Todos em produção, com código aberto no GitHub.",
+  "lang": "pt-BR",
+  "start_url": "./#inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07070c",
+  "theme_color": "#07070c",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/brand/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Jogar agora", "url": "./#jogar" },
+    { "name": "Minha biblioteca", "url": "./#biblioteca" },
+    { "name": "Atualizações", "url": "./#devlog" }
+  ]
+}

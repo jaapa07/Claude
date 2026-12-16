@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HAJIME GAME STUDIO">
+  <defs>
+    <linearGradient id="hgs-sun" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ffc34d"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0d0d16"/>
+  <path d="M10 46a22 22 0 0 1 44 0Z" fill="url(#hgs-sun)"/>
+  <path d="M8 20c8 2.6 16 3.6 24 3.6S48 22.6 56 20v5.2c-8 2.2-16 3.2-24 3.2S16 27.4 8 25.2Z" fill="#f3f1f8"/>
+  <rect x="17" y="24" width="6" height="28" rx="1.5" fill="#f3f1f8"/>
+  <rect x="41" y="24" width="6" height="28" rx="1.5" fill="#f3f1f8"/>
+  <rect x="20" y="33" width="24" height="4.5" rx="1" fill="#f3f1f8"/>
+  <rect x="6" y="51" width="52" height="3" rx="1.5" fill="#f3f1f8" opacity=".25"/>
+</svg>

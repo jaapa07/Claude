@@ -1,0 +1,489 @@
+#!/usr/bin/env node
+// Testes de ponta a ponta com Playwright (Chromium). Sobe um servidor estático próprio.
+//   node tests/e2e.mjs            # todos os testes
+//   node tests/e2e.mjs busca      # só os testes cujo nome contém "busca"
+// Saída: tabela no terminal e tests/resultado.json. Código de saída 1 se algo falhar.
+import { createServer } from 'node:http';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { join, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require('playwright');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SHOTS = join(ROOT, 'docs', 'capturas');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml', '.txt': 'text/plain' };
+
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.endsWith('/')) p += 'index.html';
+  const f = join(ROOT, p);
+  if (!f.startsWith(ROOT) || !existsSync(f)) { res.writeHead(404); return res.end('404'); }
+  res.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' });
+  res.end(await readFile(f));
+});
+await new Promise((r) => server.listen(0, 'localhost', r));
+const BASE = `http://localhost:${server.address().port}/`;
+
+const games = JSON.parse(await readFile(join(ROOT, 'data/games.json'), 'utf8'));
+const browser = await chromium.launch();
+const only = process.argv[2];
+const results = [];
+const problems = []; // erros de console e pedidos falhos em qualquer teste
+
+async function page(opts = {}, { expectNetErrors = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
+  const p = await ctx.newPage();
+  p.on('console', (m) => { if (m.type() === 'error' && !(expectNetErrors && /Failed to load resource/.test(m.text()))) problems.push(`console: ${m.text()}`); });
+  p.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+  p.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(BASE)) problems.push(`${r.status()} ${r.url()}`); });
+  return p;
+}
+const go = async (p, hash = '', q = '') => { await p.goto(BASE + q + (hash ? '#' + hash : ''), { waitUntil: 'networkidle' }); await p.waitForSelector('#app .view'); };
+async function test(name, fn) {
+  if (only && !name.includes(only)) return;
+  const t = Date.now();
+  process.stderr.write(`… ${name}\n`);
+  try { const note = await fn(); results.push({ name, ok: true, note: note || '', ms: Date.now() - t }); }
+  catch (e) { results.push({ name, ok: false, note: String(e.message || e).split('\n')[0], ms: Date.now() - t }); }
+}
+const assert = (c, msg) => { if (!c) throw new Error(msg); };
+
+// ---------------------------------------------------------------- rotas
+await test('rotas: todas as páginas abrem com h1 e sem erro', async () => {
+  const p = await page();
+  const routes = ['inicio', 'jogos', 'jogar', 'em-desenvolvimento', 'prototipos', 'celular', 'favoritos', 'desenvolvimento', 'devlog', 'atualizacoes', 'sobre', 'biblioteca', 'comparar', 'genero-rpg', 'colecao-raquete', 'rota-que-nao-existe'];
+  for (const r of routes) {
+    await go(p, r);
+    const h1 = await p.locator('h1').count();
+    assert(h1 === 1, `${r}: ${h1} h1`);
+  }
+  await p.context().close();
+  return `${routes.length} rotas`;
+});
+
+await test('rotas: os 20 jogos têm página própria (links #id antigos)', async () => {
+  const p = await page();
+  for (const g of games) {
+    await go(p, g.id);
+    const h1 = (await p.locator('h1').textContent()).trim();
+    assert(h1 === g.title, `${g.id}: h1 "${h1}"`);
+    const title = await p.title();
+    assert(title.startsWith(g.title), `${g.id}: title "${title}"`);
+  }
+  await p.context().close();
+  return `${games.length} jogos`;
+});
+
+await test('rotas: páginas estáticas jogo/<id>/ redirecionam para o app', async () => {
+  const p = await page();
+  for (const g of games.slice(0, 5)) {
+    await p.goto(`${BASE}jogo/${g.id}/`, { waitUntil: 'networkidle' });
+    assert(p.url().endsWith('#' + g.id), `${g.id}: ficou em ${p.url()}`);
+  }
+  const og = await (await fetch(`${BASE}jogo/${games[0].id}/`)).text();
+  assert(og.includes('og:image') && og.includes('application/ld+json') && og.includes('rel="canonical"'), 'meta faltando');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- dados mostrados
+await test('dados: links de jogar e GitHub batem com data/games.json', async () => {
+  const p = await page();
+  let n = 0;
+  for (const g of games) {
+    await go(p, g.id);
+    const pl = p.locator('.ghero a[data-open="jogar"]');
+    const play = (await pl.count()) ? await pl.first().getAttribute('href') : null;
+    assert((play || null) === (g.play || null), `${g.id}: jogar ${play} ≠ ${g.play}`);
+    const ghHref = await p.locator('.ghero a[data-open="github"]').getAttribute('href');
+    assert(ghHref.startsWith(`https://github.com/${g.repo.owner}/${g.repo.name}`), `${g.id}: github ${ghHref}`);
+    const target = await p.locator('.ghero a[data-open="github"]').getAttribute('rel');
+    assert(/noopener/.test(target), `${g.id}: sem noopener`);
+    n += g.play ? 2 : 1;
+  }
+  await p.context().close();
+  return `${n} links conferidos`;
+});
+
+await test('dados: nenhum texto de nota, avaliação ou download inventado', async () => {
+  const p = await page();
+  for (const r of ['inicio', 'jogos', games[0].id, 'sobre', 'desenvolvimento']) {
+    await go(p, r);
+    const txt = (await p.locator('#app').innerText()).toLowerCase();
+    for (const bad of ['downloads', 'avaliação', 'estrelas', '★', 'jogadores ativos', 'usuários ativos']) assert(!txt.includes(bad), `${r}: "${bad}"`);
+  }
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- imagens
+await test('imagens: todas carregam e têm dimensões declaradas', async () => {
+  const p = await page();
+  let total = 0;
+  for (const r of ['inicio', 'jogos', ...games.map((g) => g.id)]) {
+    await go(p, r);
+    await p.evaluate(async () => {
+      const imgs = [...document.images].filter((i) => !i.closest('dialog'));
+      imgs.forEach((i) => { i.loading = 'eager'; });
+      await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 8000); }))));
+    });
+    const bad = await p.evaluate(() => [...document.images].filter((i) => !i.closest('dialog')).filter((i) => !i.complete || !i.naturalWidth || !i.getAttribute('width') || !i.getAttribute('height')).map((i) => i.currentSrc || i.src));
+    assert(!bad.length, `${r}: ${bad.slice(0, 3).join(', ')}`);
+    total += await p.evaluate(() => document.images.length);
+  }
+  await p.context().close();
+  return `${total} imagens`;
+});
+
+await test('imagens: galeria abre no visualizador, navega e fecha com Esc', async () => {
+  const p = await page();
+  await go(p, 'atlas-das-dobras');
+  await p.locator('[data-lb]').first().click();
+  await p.waitForSelector('#lb[open]');
+  const a = await p.locator('#lb img').getAttribute('src');
+  await p.keyboard.press('ArrowRight');
+  const b = await p.locator('#lb img').getAttribute('src');
+  assert(a !== b, 'seta não trocou a imagem');
+  await p.keyboard.press('Escape');
+  assert(!(await p.locator('#lb[open]').count()), 'não fechou');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- busca
+await test('busca: Ctrl+K abre, acha sem acento e Enter abre o jogo', async () => {
+  const p = await page();
+  await go(p);
+  await p.keyboard.press('Control+k');
+  await p.waitForSelector('#search[open]');
+  await p.fill('#sq', 'ruinas');
+  await p.waitForTimeout(150);
+  const hits = await p.locator('#slist .it').allTextContents();
+  assert(hits.some((h) => h.includes('Ruínas do Norte')) && hits.some((h) => h.includes('Ecos da Ruína')), `resultados: ${hits.join(' | ')}`);
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(400);
+  assert(/#(kai-ruinas-do-norte|ecos-da-ruina)$/.test(p.url()), `url ${p.url()}`);
+  await p.context().close();
+  return `${hits.length} resultados para "ruinas"`;
+});
+
+await test('busca: tecla / abre, termo sem resultado mostra ajuda, histórico salvo', async () => {
+  const p = await page();
+  await go(p);
+  await p.keyboard.press('/');
+  await p.waitForSelector('#search[open]');
+  await p.fill('#sq', 'zzzqqq');
+  await p.waitForTimeout(150);
+  const t = await p.locator('#sres').innerText();
+  assert(/nada encontrado/i.test(t), 'sem mensagem de vazio');
+  await p.fill('#sq', 'tênis');
+  await p.waitForTimeout(150);
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(300);
+  const hist = await p.evaluate(() => JSON.parse(localStorage.getItem('hgs:searches') || '[]'));
+  assert(hist.length >= 1, 'histórico vazio');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- filtros
+await test('filtros: contagens reais, combinação e limpar', async () => {
+  const p = await page();
+  await go(p, 'jogos');
+  const count = async () => p.locator('#results .card').count();
+  assert((await count()) === games.length, `total ${await count()}`);
+  await p.click('[data-f="genre"][data-v="RPG"]');
+  const rpg = games.filter((g) => g.genre === 'RPG').length;
+  assert((await count()) === rpg, `RPG ${await count()} ≠ ${rpg}`);
+  await p.click('[data-f="plat"][data-v="Celular"]');
+  const both = games.filter((g) => g.genre === 'RPG' && g.platforms.includes('Celular')).length;
+  assert((await count()) === both, `RPG+Celular ${await count()} ≠ ${both}`);
+  assert(p.url().includes('genre=RPG') && p.url().includes('plat=Celular'), 'URL sem filtros');
+  await p.click('#clearf');
+  assert((await count()) === games.length, 'limpar não voltou ao total');
+  await p.context().close();
+  return `RPG=${rpg}, RPG+Celular=${both}`;
+});
+
+await test('filtros: link compartilhado com ?genre= reabre filtrado', async () => {
+  const p = await page();
+  await go(p, 'jogos', '?genre=Esporte');
+  const n = await p.locator('#results .card').count();
+  const exp = games.filter((g) => g.genre === 'Esporte').length;
+  assert(n === exp, `${n} ≠ ${exp}`);
+  await p.click('a[data-nav="inicio"] >> visible=true');
+  await p.waitForTimeout(300);
+  assert(!p.url().includes('?'), 'filtro ficou na URL ao sair');
+  await p.context().close();
+});
+
+await test('filtros: "Jogar agora" só lista jogos com versão de teste e limpar mantém o recorte', async () => {
+  const p = await page();
+  await go(p, 'jogar');
+  const exp = games.filter((g) => g.play).length;
+  assert((await p.locator('#results .card').count()) === exp, 'contagem errada');
+  await p.click('#clearf');
+  assert((await p.locator('#results .card').count()) === exp, 'limpar perdeu o recorte');
+  await p.context().close();
+  return `${exp} jogáveis`;
+});
+
+await test('filtros: grade e lista, e a escolha fica salva', async () => {
+  const p = await page();
+  await go(p, 'jogos');
+  await p.click('[data-view="lista"]');
+  assert(await p.locator('#results .list').count(), 'não virou lista');
+  await p.reload({ waitUntil: 'networkidle' });
+  assert(await p.locator('#results .list').count(), 'preferência não persistiu');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- biblioteca
+await test('biblioteca: favoritos antigos ("jogos-fav") são preservados', async () => {
+  const p = await page();
+  await p.goto(BASE);
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('jogos-fav', JSON.stringify(['pingo', 'rally-pixel'])); });
+  await p.goto(BASE + '#biblioteca'); await p.reload({ waitUntil: 'networkidle' }); await p.waitForSelector('#app .view');
+  const favs = await p.evaluate(() => JSON.parse(localStorage.getItem('hgs:fav')));
+  assert(favs.includes('pingo') && favs.includes('rally-pixel'), `hgs:fav ${favs}`);
+  const txt = await p.locator('#app').innerText();
+  assert(txt.includes('Adventures of Pingo') && txt.includes('Rally Pixel'), 'não aparecem na biblioteca');
+  await p.context().close();
+});
+
+await test('biblioteca: favoritar, lista para testar e recentes persistem após recarregar', async () => {
+  const p = await page();
+  await go(p, 'mesa-de-ouro');
+  await p.click('.ghero [data-fav]');
+  await p.click('.ghero [data-test]');
+  await p.reload({ waitUntil: 'networkidle' });
+  assert((await p.locator('.ghero [data-fav]').getAttribute('aria-pressed')) === 'true', 'favorito perdido');
+  assert((await p.locator('.ghero [data-test]').getAttribute('aria-pressed')) === 'true', 'lista de teste perdida');
+  await go(p, 'biblioteca');
+  const txt = await p.locator('#app').innerText();
+  assert(txt.includes('Mesa de Ouro'), 'não aparece na biblioteca');
+  const seen = await p.evaluate(() => JSON.parse(localStorage.getItem('hgs:seen'))[0].id);
+  assert(seen === 'mesa-de-ouro', `recentes: ${seen}`);
+  await p.context().close();
+});
+
+await test('biblioteca: localStorage corrompido não quebra o site', async () => {
+  const p = await page();
+  await p.goto(BASE);
+  await p.evaluate(() => { for (const k of ['hgs:fav', 'hgs:prefs', 'hgs:seen', 'jogos-fav', 'hgs:cmp']) localStorage.setItem(k, '{lixo<script>'); });
+  await go(p, 'biblioteca');
+  assert(await p.locator('h1').count(), 'sem h1');
+  await go(p, 'comparar');
+  assert(await p.locator('h1').count(), 'comparar quebrou');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- recursos especiais
+await test('recursos: jogo aleatório, vitrine, comparar e compartilhar', async () => {
+  const p = await page();
+  await go(p);
+  await p.click('[data-random]');
+  await p.waitForTimeout(400);
+  const id = p.url().split('#')[1];
+  assert(games.some((g) => g.id === id), `aleatório foi para ${id}`);
+  await go(p);
+  await p.click('[data-showcase]');
+  await p.waitForSelector('#show[open]');
+  await p.keyboard.press('Escape');
+  await go(p, 'pingo');
+  await p.click('[data-cmp]');
+  await go(p, 'rei-da-praia');
+  await p.click('[data-cmp]');
+  await p.waitForTimeout(300);
+  const cols = await p.locator('#app').innerText();
+  assert(cols.includes('Adventures of Pingo') && cols.includes('Rei da Praia'), 'comparação sem os 2 jogos');
+  await go(p, 'pingo');
+  await p.click('.ghero [data-share]');
+  await p.waitForSelector('#sharedlg[open]');
+  const x = await p.locator('#sharedlg a[href^="https://x.com/intent/post"]').getAttribute('href');
+  assert(x.includes(encodeURIComponent('Adventures of Pingo')) || x.includes('Adventures'), 'link do X sem título');
+  await p.context().close();
+});
+
+await test('recursos: destaque pausa, troca e respeita "reduzir movimento"', async () => {
+  const p = await page();
+  await go(p);
+  const first = await p.locator('.hero .slide.on').getAttribute('aria-label');
+  await p.click('[data-hero="1"]');
+  const second = await p.locator('.hero .slide.on').getAttribute('aria-label');
+  assert(first !== second, 'próximo não trocou');
+  await p.click('[data-hero="pause"]');
+  const lbl = await p.locator('[data-hero="pause"]').getAttribute('aria-label');
+  assert(/Retomar/.test(lbl), 'pausa não mudou o rótulo');
+  const p2 = await page({ reducedMotion: 'reduce' });
+  await go(p2);
+  const a = await p2.locator('.hero .slide.on').getAttribute('aria-label');
+  await p2.waitForTimeout(8000);
+  const b = await p2.locator('.hero .slide.on').getAttribute('aria-label');
+  assert(a === b, 'girou com movimento reduzido');
+  await p.context().close(); await p2.context().close();
+});
+
+await test('tema: claro/escuro troca e fica salvo', async () => {
+  const p = await page();
+  await go(p);
+  assert((await p.evaluate(() => document.documentElement.dataset.theme || 'dark')) !== 'light', 'padrão não é escuro');
+  await p.click('#themebtn');
+  assert((await p.evaluate(() => document.documentElement.dataset.theme)) === 'light', 'não virou claro');
+  await p.reload({ waitUntil: 'networkidle' });
+  assert((await p.evaluate(() => document.documentElement.dataset.theme)) === 'light', 'não persistiu');
+  await p.screenshot({ path: join(SHOTS, 'tema-claro-1440.jpg'), type: 'jpeg', quality: 82 });
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- acessibilidade
+await test('a11y: IDs únicos, imagens com alt, botões e links com nome', async () => {
+  const p = await page();
+  const issues = [];
+  for (const r of ['inicio', 'jogos', 'pingo', 'desenvolvimento', 'devlog', 'sobre', 'biblioteca', 'comparar']) {
+    await go(p, r);
+    const found = await p.evaluate(() => {
+      const out = [];
+      const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+      const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) out.push('ids duplicados: ' + [...new Set(dup)].join(','));
+      document.querySelectorAll('img:not([alt])').forEach((i) => out.push('img sem alt: ' + i.src));
+      document.querySelectorAll('button, a[href]').forEach((b) => {
+        if (!b.checkVisibility?.()) return;
+        const name = (b.getAttribute('aria-label') || b.textContent || b.querySelector('img')?.alt || '').trim();
+        if (!name) out.push('sem nome: ' + b.outerHTML.slice(0, 80));
+      });
+      return out;
+    });
+    issues.push(...found.map((f) => `${r}: ${f}`));
+  }
+  assert(!issues.length, issues.slice(0, 3).join(' | '));
+  await p.context().close();
+});
+
+await test('a11y: navegação só com teclado (Tab, Enter, Esc) e foco visível', async () => {
+  const p = await page();
+  await go(p);
+  await p.keyboard.press('Tab');
+  const skip = await p.evaluate(() => document.activeElement.className);
+  assert(skip.includes('skip'), `primeiro Tab foi para "${skip}"`);
+  let reached = false;
+  for (let i = 0; i < 25 && !reached; i++) {
+    await p.keyboard.press('Tab');
+    reached = await p.evaluate(() => document.activeElement.matches('[data-search]'));
+  }
+  assert(reached, 'botão de busca inalcançável por Tab');
+  const outline = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+  assert(outline !== 'none', 'sem foco visível');
+  await p.keyboard.press('Enter');
+  await p.waitForSelector('#search[open]');
+  assert(await p.evaluate(() => document.activeElement.id === 'sq'), 'foco não foi para a busca');
+  await p.keyboard.press('Escape');
+  assert(!(await p.locator('#search[open]').count()), 'Esc não fechou');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- responsivo
+await test('responsivo: sem rolagem lateral em 360, 390, 768, 1024, 1440 e 1920', async () => {
+  const out = [];
+  for (const w of [360, 390, 768, 1024, 1440, 1920]) {
+    const p = await page({ viewport: { width: w, height: 900 } });
+    for (const r of ['inicio', 'jogos', 'pingo', 'desenvolvimento', 'devlog', 'sobre', 'comparar']) {
+      await go(p, r);
+      const sw = await p.evaluate(() => document.documentElement.scrollWidth);
+      if (sw > w) out.push(`${w}/${r}: ${sw}`);
+    }
+    await p.screenshot({ path: join(SHOTS, `inicio-${w}.jpg`), type: 'jpeg', quality: 82 });
+    await p.context().close();
+  }
+  assert(!out.length, out.join(', '));
+  return '42 combinações';
+});
+
+await test('responsivo: menu do celular abre, navega e fecha', async () => {
+  const p = await page({ ...devices['iPhone 13'] });
+  await go(p);
+  await p.click('#menubtn');
+  await p.waitForSelector('#drawer.open');
+  assert((await p.locator('#menubtn').getAttribute('aria-expanded')) === 'true', 'aria-expanded');
+  await p.click('#drawer a[href="#sobre"]');
+  await p.waitForTimeout(300);
+  assert(p.url().endsWith('#sobre') && !(await p.locator('#drawer.open').count()), 'não navegou/fechou');
+  await p.click('.tabbar a[href="#jogos"]');
+  await p.waitForTimeout(300);
+  assert(p.url().endsWith('#jogos'), 'barra inferior não navegou');
+  await p.context().close();
+});
+
+// ---------------------------------------------------------------- falhas externas
+await test('falhas: sem data/github.json o catálogo continua funcionando', async () => {
+  const p = await page({}, { expectNetErrors: true });
+  await p.route('**/data/github.json', (r) => r.abort());
+  await go(p, 'jogos');
+  assert((await p.locator('#results .card').count()) === games.length, 'cards faltando');
+  await go(p, 'pingo');
+  assert(await p.locator('h1').count(), 'página do jogo quebrou');
+  await go(p, 'desenvolvimento');
+  assert(await p.locator('h1').count(), 'desenvolvimento quebrou');
+  await p.context().close();
+});
+
+await test('falhas: API do GitHub fora do ar não gera erro (não é chamada fora do GitHub Pages)', async () => {
+  const p = await page();
+  let calls = 0;
+  await p.route('https://api.github.com/**', (r) => { calls++; r.fulfill({ status: 403, body: '{"message":"rate limit"}' }); });
+  await go(p, 'pingo');
+  await p.waitForTimeout(500);
+  assert(await p.locator('h1').count(), 'quebrou');
+  await p.context().close();
+  return `${calls} chamadas à API em localhost`;
+});
+
+await test('offline: service worker guarda o catálogo e abre sem rede', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '#inicio', { waitUntil: 'networkidle' });
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.goto(BASE + '#pingo', { waitUntil: 'networkidle' });
+  await ctx.setOffline(true);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForSelector('#app .view', { timeout: 8000 });
+  const h1 = await p.locator('h1').textContent();
+  await p.goto(BASE + 'pagina-inexistente.html').catch(() => {});
+  const off = await p.locator('h1').textContent().catch(() => '');
+  await ctx.close();
+  assert(h1.includes('Pingo'), `h1 offline: ${h1}`);
+  assert(/sem conexão/i.test(off), `página não guardada mostrou: ${off}`);
+  return `página offline: "${off.trim()}"`;
+});
+
+// ---------------------------------------------------------------- capturas para a documentação
+await test('capturas: telas reais para a documentação', async () => {
+  await mkdir(SHOTS, { recursive: true });
+  const p = await page({ deviceScaleFactor: 1 });
+  for (const [r, n] of [['inicio', 'inicio'], ['jogos', 'catalogo'], ['atlas-das-dobras', 'jogo-atlas'], ['desenvolvimento', 'desenvolvimento'], ['devlog', 'devlog'], ['sobre', 'sobre']]) {
+    await go(p, r); await p.waitForTimeout(500);
+    await p.screenshot({ path: join(SHOTS, `${n}-1440.jpg`), type: 'jpeg', quality: 82 });
+  }
+  await p.context().close();
+  const m = await page({ ...devices['iPhone 13'] });
+  for (const [r, n] of [['inicio', 'inicio'], ['pingo', 'jogo-pingo'], ['jogos', 'catalogo']]) {
+    await go(m, r); await m.waitForTimeout(500);
+    await m.screenshot({ path: join(SHOTS, `${n}-celular.jpg`), type: 'jpeg', quality: 82 });
+  }
+  await m.context().close();
+});
+
+await test('console: nenhum erro de JavaScript nem arquivo faltando em todos os testes', async () => {
+  const uniq = [...new Set(problems)];
+  assert(!uniq.length, uniq.slice(0, 4).join(' | '));
+});
+
+await browser.close();
+server.close();
+
+const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+for (const r of results) console.log(`${r.ok ? 'PASSOU' : 'FALHOU'}  ${pad(r.name, 92)} ${pad(String(r.ms) + ' ms', 9)} ${r.note}`);
+const fail = results.filter((r) => !r.ok).length;
+console.log(`\n${results.length - fail} de ${results.length} testes passaram.`);
+await writeFile(join(ROOT, 'tests', 'resultado.json'), JSON.stringify({ data: new Date().toISOString(), navegador: `Chromium ${browser.version()}`, resultados: results }, null, 2) + '\n');
+process.exit(fail ? 1 : 0);

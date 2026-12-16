@@ -1,0 +1,9 @@
+[
+  {
+    "date": "2026-12-16",
+    "type": "Estúdio",
+    "title": "Nova plataforma do HAJIME GAME STUDIO",
+    "body": "O antigo catálogo de uma página virou uma plataforma: páginas próprias para cada jogo, galeria com capturas reais, busca, filtros, biblioteca pessoal e esta aba de desenvolvimento. Os dados de commits vêm direto dos repositórios no GitHub; nenhum número foi digitado à mão.",
+    "links": [{ "label": "Código do site", "url": "https://github.com/jaapa07/Claude" }]
+  }
+]

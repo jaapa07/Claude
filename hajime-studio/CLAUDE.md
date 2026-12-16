@@ -1,0 +1,24 @@
+# CLAUDE.md
+
+Guia para quem (pessoa ou agente) for mexer neste projeto.
+
+## Regras do projeto
+- Não invente métricas, notas, downloads, usuários, notícias nem funcionalidades. Todo número vem de `data/github.json` (gerado) ou da contagem dos próprios dados.
+- `data/games.json` é editorial: só muda com revisão humana. Scripts de coleta nunca escrevem nele.
+- Link "Jogar" só entra quando o README do jogo confirma o endereço.
+- Todos os jogos estão em produção, sem versão final. Não escreva "lançado" nem "versão final".
+- Imagens: só dos próprios jogos. Etiquete o tipo (captura, tela ou arte) em `scripts/build_assets.py`; não apresente arte como gameplay.
+- Nunca coloque token ou credencial no navegador. A API do GitHub só é chamada sem token, no GitHub Pages, no máximo 1 vez a cada 6 h por repositório.
+- Não crie botão decorativo: todo botão precisa fazer algo.
+- Não altere os repositórios originais dos jogos.
+
+## Código
+- JavaScript em módulos ES, sem dependências. Todo texto vindo de dados passa por `esc()`; URLs externas passam por `safeUrl()` (só https, hosts permitidos); Markdown passa por `md.js`, que escapa tudo antes de formatar.
+- Ícones: `icon('nome')` usa o sprite `#i-nome` em `index.html`. Ícone novo precisa de `<symbol>` lá.
+- Novas páginas: crie a função em `js/views.js` devolvendo `{ html, mount? }` e registre em `ROUTES` (`js/app.js`). Cada página tem exatamente um `h1`.
+- Cores e espaçamentos só via variáveis de `css/tokens.css`.
+- Depois de mudar dados ou arquivos do app, rode `node scripts/build-pages.mjs` (atualiza páginas por jogo, sitemap e a versão do service worker).
+
+## Testes
+- `node tests/e2e.mjs` antes de publicar. Não declare um teste como feito sem rodar.
+- Relatório em `docs/RELATORIO-TESTES.md`, sempre com os resultados reais.

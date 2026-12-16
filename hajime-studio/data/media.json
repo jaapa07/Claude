@@ -1,0 +1,1179 @@
+{
+ "atlas-das-dobras": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Vila do Compasso à beira-mar",
+   "from": "capturado rodando dist/ do repositório atlas_v2"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "arte",
+   "cap": "Ilustração da vila",
+   "from": "atlas_v2/dist/vila.webp"
+  },
+  "logo": {
+   "w": 900,
+   "h": 531
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1600,
+    "h": 900,
+    "kind": "arte",
+    "cap": "Ilustração da vila",
+    "from": "atlas_v2/dist/vila.webp"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Abertura: o castelo de papel",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Livro do Atlas",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Diálogo na praia",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 900,
+    "kind": "arte",
+    "cap": "Os oito mundos do Atlas",
+    "from": "atlas_v2/assets/plates/sky.webp"
+   },
+   {
+    "src": "shot-6",
+    "w": 1254,
+    "h": 1254,
+    "kind": "arte",
+    "cap": "Parceiros e criaturas",
+    "from": "atlas_v2/assets/plates/leap.webp"
+   }
+  ],
+  "evolution": []
+ },
+ "festival-dos-mundos": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Tela de título",
+   "from": "capturado rodando o build web (branch gh-pages)"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Cena de abertura do festival",
+   "from": "capturado rodando o build web"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o build web"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Cena de abertura",
+    "from": "capturado rodando o build web"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Menu principal com os modos",
+    "from": "capturado rodando o build web"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Escolha de jogadores e CPU",
+    "from": "capturado rodando o build web"
+   },
+   {
+    "src": "shot-5",
+    "w": 256,
+    "h": 256,
+    "kind": "arte",
+    "cap": "Nina",
+    "from": "festival/assets/characters"
+   },
+   {
+    "src": "shot-6",
+    "w": 256,
+    "h": 256,
+    "kind": "arte",
+    "cap": "Pipa",
+    "from": "festival/assets/characters"
+   }
+  ],
+  "evolution": []
+ },
+ "elemental-echo": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Setor de neve com o tutorial",
+   "from": "capturado rodando Elemental-Echo.html"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Combate no setor de neve",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Setor de neve com o tutorial",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Menu inicial",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1200,
+    "h": 680,
+    "kind": "captura",
+    "cap": "Versão 1.0 (folha de testes)",
+    "from": "Elemental/tests/screens-1.0.png"
+   },
+   {
+    "src": "shot-4",
+    "w": 1448,
+    "h": 1086,
+    "kind": "arte",
+    "cap": "Os reinos",
+    "from": "Elemental/echo/worlds.webp"
+   }
+  ],
+  "evolution": [
+   {
+    "src": "evo-1",
+    "w": 1100,
+    "h": 1750,
+    "kind": "captura",
+    "cap": "Versão 0.2",
+    "from": "Elemental/tests/screens-0.2.png"
+   },
+   {
+    "src": "evo-2",
+    "w": 1100,
+    "h": 1750,
+    "kind": "captura",
+    "cap": "Versão 0.4",
+    "from": "Elemental/tests/screens-0.4.png"
+   },
+   {
+    "src": "evo-3",
+    "w": 1200,
+    "h": 680,
+    "kind": "captura",
+    "cap": "Versão 0.7",
+    "from": "Elemental/tests/screens-0.7.png"
+   },
+   {
+    "src": "evo-4",
+    "w": 1200,
+    "h": 680,
+    "kind": "captura",
+    "cap": "Versão 1.0",
+    "from": "Elemental/tests/screens-1.0.png"
+   }
+  ]
+ },
+ "ronin-do-veu": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Chefe dragão (versão 2)",
+   "from": "Ronin2d/docs/img/v2_dragao.png"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Lago das pétalas (versão 2)",
+   "from": "Ronin2d/docs/img/v2_lago.png"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Lago das pétalas",
+    "from": "Ronin2d/docs/img/v2_lago.png"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "Ronin2d/docs/img/v2_title.png"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Monte sua equipe",
+    "from": "Ronin2d/docs/img/v2_equipe.png"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Mapa do Véu",
+    "from": "Ronin2d/docs/img/v2_mapa.png"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "No celular deitado",
+    "from": "Ronin2d/docs/img/v2_mobile.png"
+   }
+  ],
+  "evolution": []
+ },
+ "ecos-de-aurora": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Floresta das Cerejeiras",
+   "from": "Rpg/docs/img/cenario-3d.jpg"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Heróis na vila",
+   "from": "Rpg/docs/img/herois-3d.jpg"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1100,
+    "h": 618,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "Rpg/docs/img/titulo.jpg"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 640,
+    "kind": "captura",
+    "cap": "Monstros",
+    "from": "Rpg/docs/img/monstros-3d.jpg"
+   },
+   {
+    "src": "shot-3",
+    "w": 1100,
+    "h": 618,
+    "kind": "captura",
+    "cap": "Combate no deserto",
+    "from": "Rpg/docs/img/combate.jpg"
+   },
+   {
+    "src": "shot-4",
+    "w": 1100,
+    "h": 618,
+    "kind": "captura",
+    "cap": "Masmorra",
+    "from": "Rpg/docs/img/masmorra.jpg"
+   },
+   {
+    "src": "shot-5",
+    "w": 960,
+    "h": 540,
+    "kind": "captura",
+    "cap": "Montaria",
+    "from": "Rpg/docs/img/montaria.jpg"
+   },
+   {
+    "src": "shot-6",
+    "w": 863,
+    "h": 360,
+    "kind": "captura",
+    "cap": "No celular",
+    "from": "Rpg/docs/img/celular.jpg"
+   }
+  ],
+  "evolution": []
+ },
+ "grand-slam-arcade": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Menu principal sobre a quadra",
+   "from": "capturado rodando o build do repositório grand_slam"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "arte",
+   "cap": "Retrato de atleta",
+   "from": "grand_slam/public/assets/ui/portraits"
+  },
+  "logo": {
+   "w": 900,
+   "h": 242
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Menu principal",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Criação de tenista em 3D",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 499,
+    "h": 719,
+    "kind": "arte",
+    "cap": "Retrato de atleta",
+    "from": "grand_slam/public/assets/ui/portraits"
+   }
+  ],
+  "evolution": []
+ },
+ "kai-ruinas-do-norte": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Casa do Kai: começo da aventura",
+   "from": "capturado rodando o jogo (repositório rpgmax)"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela de título",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Escolha seu herói",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Primeiro diálogo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Barra de itens e habilidades",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 476,
+    "h": 700,
+    "kind": "arte",
+    "cap": "Kai",
+    "from": "rpgmax/hero_art.webp"
+   }
+  ],
+  "evolution": []
+ },
+ "rally-pixel": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Vila Raquete",
+   "from": "capturado rodando o jogo (repositório Tennis)"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela de título",
+   "from": "capturado rodando o jogo"
+  },
+  "logo": {
+   "w": 518,
+   "h": 258
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Vila Raquete",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Conversa com moradores",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "kart-legends-3d": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Cânion Solar",
+   "from": "kart-legends-3d/docs/screenshots"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Cidade Neon",
+   "from": "kart-legends-3d/docs/screenshots"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Cidade Neon",
+    "from": "kart-legends-3d/docs/screenshots"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Pico Boreal",
+    "from": "kart-legends-3d/docs/screenshots"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Porto das Lanternas",
+    "from": "kart-legends-3d/docs/screenshots"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Bosque de Cristal",
+    "from": "kart-legends-3d/docs/screenshots"
+   },
+   {
+    "src": "shot-5",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Vale dos Moinhos",
+    "from": "kart-legends-3d/docs/screenshots"
+   },
+   {
+    "src": "shot-6",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Pódio",
+    "from": "kart-legends-3d/docs/screenshots"
+   }
+  ],
+  "evolution": []
+ },
+ "prancheta": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Treino no campo",
+   "from": "f_manager/prints"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela inicial",
+   "from": "f_manager/prints"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1600,
+    "h": 1075,
+    "kind": "tela",
+    "cap": "Tela inicial",
+    "from": "f_manager/prints"
+   },
+   {
+    "src": "shot-2",
+    "w": 1600,
+    "h": 1075,
+    "kind": "captura",
+    "cap": "Centro de treinamento",
+    "from": "f_manager/prints"
+   },
+   {
+    "src": "shot-3",
+    "w": 1600,
+    "h": 1075,
+    "kind": "captura",
+    "cap": "Partida",
+    "from": "f_manager/prints"
+   },
+   {
+    "src": "shot-4",
+    "w": 1600,
+    "h": 1075,
+    "kind": "captura",
+    "cap": "Escritório",
+    "from": "f_manager/prints"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 1075,
+    "kind": "captura",
+    "cap": "Categorias de base",
+    "from": "f_manager/prints"
+   },
+   {
+    "src": "shot-6",
+    "w": 780,
+    "h": 1688,
+    "kind": "captura",
+    "cap": "No celular",
+    "from": "f_manager/prints"
+   }
+  ],
+  "evolution": []
+ },
+ "mesa-de-ouro": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Tutorial no PC",
+   "from": "Pingpong/f_lesson_pc.png"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Tutorial",
+   "from": "Pingpong/f_lesson_pc.png"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Tutorial no PC",
+    "from": "Pingpong/f_lesson_pc.png"
+   },
+   {
+    "src": "shot-2",
+    "w": 1600,
+    "h": 668,
+    "kind": "captura",
+    "cap": "Tutorial no celular",
+    "from": "Pingpong/f_lesson_cel.png"
+   },
+   {
+    "src": "shot-3",
+    "w": 1600,
+    "h": 668,
+    "kind": "tela",
+    "cap": "Menu no celular",
+    "from": "Pingpong/f_menu_cel.png"
+   }
+  ],
+  "evolution": []
+ },
+ "zona-quente": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Menu principal",
+   "from": "Cs/docs/screenshots"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Carga plantada",
+   "from": "Cs/docs/screenshots"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Carga plantada",
+    "from": "Cs/docs/screenshots"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Campanha Operação Meridiano",
+    "from": "Cs/docs/screenshots"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Mata-mata",
+    "from": "Cs/docs/screenshots"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Arena de sniper",
+    "from": "Cs/docs/screenshots"
+   },
+   {
+    "src": "shot-5",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Treino de mira",
+    "from": "Cs/docs/screenshots"
+   }
+  ],
+  "evolution": []
+ },
+ "rei-da-praia": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Partida ao pôr do sol",
+   "from": "beach_soccer/docs/screenshots"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Campeão",
+   "from": "beach_soccer/docs/screenshots"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "beach_soccer/docs/screenshots"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Partida de dia",
+    "from": "beach_soccer/docs/screenshots"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Modo Fogo",
+    "from": "beach_soccer/docs/screenshots"
+   },
+   {
+    "src": "shot-4",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Partida à noite",
+    "from": "beach_soccer/docs/screenshots"
+   },
+   {
+    "src": "shot-5",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Troféu",
+    "from": "beach_soccer/docs/screenshots"
+   }
+  ],
+  "evolution": []
+ },
+ "pingo": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Batalha na floresta",
+   "from": "Pingo/docs/capturas"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela de título",
+   "from": "Pingo/docs/capturas"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "Pingo/docs/capturas"
+   },
+   {
+    "src": "shot-2",
+    "w": 1600,
+    "h": 900,
+    "kind": "captura",
+    "cap": "Batalha",
+    "from": "Pingo/docs/capturas"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Quarto do jogador",
+    "from": "Pingo/docs/capturas"
+   },
+   {
+    "src": "shot-4",
+    "w": 1600,
+    "h": 1285,
+    "kind": "arte",
+    "cap": "Criaturas lendárias",
+    "from": "Pingo/docs/capturas"
+   },
+   {
+    "src": "shot-5",
+    "w": 1376,
+    "h": 640,
+    "kind": "arte",
+    "cap": "Líderes da liga",
+    "from": "Pingo/docs/capturas"
+   },
+   {
+    "src": "shot-6",
+    "w": 1600,
+    "h": 693,
+    "kind": "arte",
+    "cap": "Criaturas",
+    "from": "Pingo/docs/capturas"
+   }
+  ],
+  "evolution": []
+ },
+ "snowboard-legends": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Tela de título na montanha",
+   "from": "capturado rodando o build web (branch gh-pages)"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela de título",
+   "from": "capturado rodando o build web"
+  },
+  "logo": {
+   "w": 900,
+   "h": 334
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o build web"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Menu de modos",
+    "from": "capturado rodando o build web"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Participantes",
+    "from": "capturado rodando o build web"
+   }
+  ],
+  "evolution": []
+ },
+ "ecos-da-ruina": {
+  "credit": {},
+  "banner": {
+   "w": 1440,
+   "h": 810,
+   "kind": "captura",
+   "cap": "Bosque das Lanternas",
+   "from": "ecos_ruina/docs/screenshots"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Vila transformada",
+   "from": "ecos_ruina/docs/screenshots"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 960,
+    "h": 540,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "ecos_ruina/docs/screenshots"
+   },
+   {
+    "src": "shot-2",
+    "w": 960,
+    "h": 540,
+    "kind": "captura",
+    "cap": "Captura de criatura",
+    "from": "ecos_ruina/docs/screenshots"
+   },
+   {
+    "src": "shot-3",
+    "w": 960,
+    "h": 540,
+    "kind": "captura",
+    "cap": "Galeria de combate",
+    "from": "ecos_ruina/docs/screenshots"
+   },
+   {
+    "src": "shot-4",
+    "w": 960,
+    "h": 540,
+    "kind": "captura",
+    "cap": "Cervo de Ossos",
+    "from": "ecos_ruina/docs/screenshots"
+   },
+   {
+    "src": "shot-5",
+    "w": 960,
+    "h": 540,
+    "kind": "captura",
+    "cap": "A ponte da Raiz Viva",
+    "from": "ecos_ruina/docs/screenshots"
+   }
+  ],
+  "evolution": []
+ },
+ "adventures-of-rok": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "arte",
+   "cap": "Cena de abertura",
+   "from": "adventures-of-rok/public/assets/cine"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "arte",
+   "cap": "Cena final",
+   "from": "adventures-of-rok/public/assets/cine"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "arte",
+    "cap": "Abertura",
+    "from": "adventures-of-rok/public/assets/cine"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "arte",
+    "cap": "Abertura",
+    "from": "adventures-of-rok/public/assets/cine"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "arte",
+    "cap": "Fundo do título",
+    "from": "adventures-of-rok/public/assets/cine"
+   },
+   {
+    "src": "shot-4",
+    "w": 1600,
+    "h": 900,
+    "kind": "arte",
+    "cap": "Mapa da Ilha Sumaúma",
+    "from": "adventures-of-rok/public/assets/map"
+   },
+   {
+    "src": "shot-5",
+    "w": 1280,
+    "h": 720,
+    "kind": "arte",
+    "cap": "Final",
+    "from": "adventures-of-rok/public/assets/cine"
+   }
+  ],
+  "evolution": []
+ },
+ "ping-pong-3d": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Saque contra a CPU",
+   "from": "capturado rodando o protótipo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Partida",
+   "from": "capturado rodando o protótipo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Saque",
+    "from": "capturado rodando o protótipo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Rali",
+    "from": "capturado rodando o protótipo"
+   }
+  ],
+  "evolution": []
+ },
+ "night-shift": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Drone sobre o pátio",
+   "from": "capturado rodando o protótipo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Noite com chuva",
+   "from": "capturado rodando o protótipo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Drone",
+    "from": "capturado rodando o protótipo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Visão da bodycam",
+    "from": "capturado rodando o protótipo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela inicial",
+    "from": "capturado rodando o protótipo"
+   }
+  ],
+  "evolution": []
+ },
+ "the-abduction": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Posto na estrada à noite",
+   "from": "capturado rodando o protótipo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Posto sob a chuva",
+   "from": "capturado rodando o protótipo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Posto na estrada",
+    "from": "capturado rodando o protótipo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1280,
+    "h": 720,
+    "kind": "captura",
+    "cap": "Estrada molhada",
+    "from": "capturado rodando o protótipo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1280,
+    "h": 720,
+    "kind": "tela",
+    "cap": "Tela inicial",
+    "from": "capturado rodando o protótipo"
+   }
+  ],
+  "evolution": []
+ }
+}
