@@ -104,3 +104,12 @@ Protótipos que são um único `index.html` (como o Night Shift) podem ser publi
 2. Em `data/games.json`, coloque `"play": "prototipos/<id>/"`.
 
 O original continua no repositório de origem. Se o arquivo carregar bibliotecas de fora (o Night Shift usa o three.js do cdn.jsdelivr.net), ele precisa de internet.
+
+### Cena para assistir só na página do jogo
+
+Para mostrar uma cena (como The Abduction) apenas na página do próprio jogo, sem botão Jogar e fora das listas:
+
+1. Copie o arquivo, sem mudar nada, para `prototipos/<id>/index.html`.
+2. Em `data/games.json`, coloque `"scene": "prototipos/<id>/"` e deixe `"play": null`.
+
+A página do jogo ganha a seção "Assista à cena", com um player que só carrega quando a pessoa clica e roda isolado do resto do site.

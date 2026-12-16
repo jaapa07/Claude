@@ -72,7 +72,9 @@ export async function load() {
       id: g.id, title: str(g.title, 120), genre: str(g.genre, 40), kind: g.kind === 'prototipo' ? 'prototipo' : 'jogo',
       tagline: str(g.tagline, 200), description: str(g.description), tech: arr(g.tech), platforms: arr(g.platforms),
       status: str(g.status, 60), statusColor: statusColorOf(g), hideCode, missing: str(g.missing, 300).trim(), version: g.version ? str(g.version, 40) : null, updated: str(g.updated, 10),
-      play: g.play && g.playHidden !== true ? playUrl(g.play) : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
+      play: g.play && g.playHidden !== true ? playUrl(g.play) : null,
+      // cena 3D para assistir só na página do jogo (cópia em prototipos/<id>/)
+      scene: typeof g.scene === 'string' && LOCAL_PLAY.test(g.scene) ? g.scene : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
       links: hideCode ? [] : (g.links || []).map((l) => ({ label: str(l.label, 60), url: safeUrl(l.url) })).filter((l) => l.url),
       mood: str(g.mood, 200), theme: g.theme || {}, media: media[g.id] || {},
       gh: {

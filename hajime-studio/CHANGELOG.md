@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.4.0 · 2026-12-16
+- The Abduction: cena 3D para assistir só na página dele (campo `scene`), carregada ao clicar e isolada do site; sem botão Jogar e fora das listas.
 - Status com cor escolhida pelo dono: verde (finalizado ou versionado), amarelo (em andamento), vermelho (em testes). Legenda no catálogo; "Em desenvolvimento" lista os amarelos.
 - Página Editar: criar status novo com cor; status já usado puxa a cor; chaves para esconder o botão Jogar e os links do código sem apagar o link.
 - Textos de "todos em produção" trocados por textos que seguem o status de cada jogo.

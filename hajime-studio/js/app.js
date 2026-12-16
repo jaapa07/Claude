@@ -154,6 +154,23 @@ async function share(id) {
 function openDrawer() { $('#drawer').classList.add('open'); $('#drawer nav a')?.focus(); $('#menubtn').setAttribute('aria-expanded', 'true'); }
 function closeDrawer() { $('#drawer')?.classList.remove('open'); $('#menubtn')?.setAttribute('aria-expanded', 'false'); }
 
+// ---------- cena 3D na página do jogo ----------
+// Só carrega a cena (three.js) quando a pessoa pede. O iframe roda isolado (sandbox).
+function playScene(full) {
+  const box = $('.scene'); if (!box) return;
+  let f = box.querySelector('iframe');
+  if (!f) {
+    f = document.createElement('iframe');
+    f.src = box.dataset.scene; f.title = `Cena 3D: ${box.dataset.title}`;
+    f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
+    f.setAttribute('allow', 'fullscreen; autoplay');
+    f.allowFullscreen = true;
+    box.replaceChildren(f);
+    f.focus();
+  }
+  if (full) f.requestFullscreen?.().catch(() => toast('O navegador não deixou abrir em tela cheia'));
+}
+
 // ---------- eventos globais ----------
 function bind() {
   // menus do topo: um aberto por vez; fecham ao clicar fora
@@ -162,6 +179,7 @@ function bind() {
     const t = e.target;
     const inDd = t.closest('.dd'); $$('.dd[open]').forEach((o) => o !== inDd && (o.open = false));
     if (t.closest('.ddm a')) t.closest('.dd').open = false;
+    if (t.closest('[data-scene-play]') || t.closest('[data-scene-full]')) { playScene(!!t.closest('[data-scene-full]')); return; }
     const fav = t.closest('[data-fav]');
     if (fav) { e.preventDefault(); const on = lib.toggleFav(fav.dataset.fav); $$(`[data-fav="${fav.dataset.fav}"]`).forEach((b) => { b.setAttribute('aria-pressed', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }); toast(on ? 'Adicionado aos favoritos' : 'Removido dos favoritos'); return; }
     const tst = t.closest('[data-test]');

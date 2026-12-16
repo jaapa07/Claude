@@ -479,6 +479,26 @@ await test('protótipo: Night Shift abre pelo site (cópia do arquivo original)'
   return 'link relativo ao site';
 });
 
+await test('protótipo: The Abduction mostra a cena 3D só na própria página', async () => {
+  // contexto próprio: o three.js vem de um CDN que o teste não acessa; aqui só conferimos o player
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
+  const p = await ctx.newPage();
+  await p.route('https://cdn.jsdelivr.net/**', (r) => r.abort());
+  await p.goto(BASE + '#the-abduction', { waitUntil: 'networkidle' }); await p.waitForSelector('#app .view');
+  assert(await p.locator('#s-cena').count(), 'seção da cena');
+  assert(!(await p.locator('.ghero a[data-open="jogar"], .gbody aside a[data-open="jogar"]').count()), 'botão Jogar não deveria aparecer');
+  await p.click('[data-scene-play]');
+  const f = p.locator('.scene iframe');
+  assert((await f.getAttribute('src')) === 'prototipos/the-abduction/', 'src da cena');
+  assert((await f.getAttribute('sandbox')) === 'allow-scripts allow-pointer-lock', 'sandbox');
+  const r = await p.request.get(BASE + 'prototipos/the-abduction/');
+  assert(r.ok() && (await r.text()).includes('<title>The Abduction</title>'), 'arquivo da cena');
+  // não aparece fora da página dele
+  for (const h of ['inicio', 'jogar', 'night-shift']) { await p.goto(BASE + '#' + h); await p.waitForSelector('#app .view'); assert(!(await p.locator('.scene').count()), `cena em #${h}`); }
+  await ctx.close();
+  return 'player carrega sob demanda, isolado';
+});
+
 // ---------------------------------------------------------------- acessibilidade
 await test('a11y: IDs únicos, imagens com alt, botões e links com nome', async () => {
   const p = await page();

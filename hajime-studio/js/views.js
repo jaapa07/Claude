@@ -225,7 +225,7 @@ export function game(id) {
   const gal = (m.gallery || []).map((s, i) => `<figure><button type="button" data-lb="${i}" aria-label="Ampliar: ${esc(s.cap)}"><img src="${shotSrc(g, s, true)}" width="640" height="${Math.round(640 * s.h / s.w)}" loading="lazy" decoding="async" alt="${esc(s.cap)}"></button><figcaption><span class="kind ${esc(s.kind)}">${esc(KIND_LABEL[s.kind])}</span>${esc(s.cap)}</figcaption></figure>`).join('');
   const evo = (m.evolution || []).length ? `<h3 style="margin-top:22px;font-size:17px">Evolução visual</h3><p class="src">Folhas de teste das versões, guardadas no repositório. Mostram o mesmo jogo em fases diferentes do desenvolvimento.</p><div class="evo">${m.evolution.map((s) => `<figure><img src="${shotSrc(g, s)}" width="${s.w}" height="${s.h}" loading="lazy" alt="${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`).join('')}</div>` : '';
   const shareUrl = (DB.studio.siteUrl || '') + `jogo/${g.id}/`;
-  const tabs = [['sobre', 'Sobre'], gal && ['galeria', 'Galeria'], (story.length || mech.length) && ['jogo', 'História e mecânicas'], (ctrl.length || how.length) && ['controles', 'Como jogar'], ['dev', 'Desenvolvimento'], related.length && ['relacionados', 'Relacionados']].filter(Boolean);
+  const tabs = [['sobre', 'Sobre'], g.scene && ['cena', 'Cena 3D'], gal && ['galeria', 'Galeria'], (story.length || mech.length) && ['jogo', 'História e mecânicas'], (ctrl.length || how.length) && ['controles', 'Como jogar'], ['dev', 'Desenvolvimento'], related.length && ['relacionados', 'Relacionados']].filter(Boolean);
   const tags = h.tags.length ? h.tags.join(', ') : null;
   const versionTxt = g.version || (tags ? h.tags.at(-1) : 'Sem versão publicada');
   const html = `<div class="view">
@@ -247,6 +247,10 @@ export function game(id) {
     <div>
       <section id="s-sobre"><h2>Sobre o jogo</h2>${missingLine(g)}<div class="prose"><p style="font-size:18px;color:var(--ink)">${esc(g.description)}</p>${intro ? md(intro.md) : ''}</div>
         ${g.play ? `<p class="src">${icon('info')} ${g.statusColor === 'verde' ? 'O botão Jogar abre a versão publicada pelo estúdio.' : 'Este jogo ainda não está finalizado: o botão Jogar abre uma versão de teste, que pode mudar ou ter falhas.'} O catálogo funciona offline; os jogos dependem de cada site.</p>` : `<p class="src">Este jogo não tem versão para jogar disponível no momento.${g.hideCode ? '' : ' O código está no GitHub.'}</p>`}</section>
+      ${g.scene ? `<section id="s-cena"><h2>Assista à cena</h2>
+        <div class="scene" data-scene="${esc(g.scene)}" data-title="${esc(g.title)}">${pic(g, 'banner', { alt: '' })}
+          <button class="btn primary" type="button" data-scene-play>${icon('play', 'fill')}Assistir à cena 3D</button></div>
+        <p class="src">${icon('info')} Cena em three.js rodando no navegador. Precisa de internet e de uma placa de vídeo com WebGL; use o som e mova o mouse para olhar em volta. <button class="linkbtn" type="button" data-scene-full>Tela cheia</button></p></section>` : ''}
       ${gal ? `<section id="s-galeria"><h2>Galeria</h2><div class="gal">${gal}</div>${evo}<p class="src">Imagens tiradas dos repositórios ou capturadas rodando o próprio jogo. Cada uma indica se é captura de gameplay, tela do jogo ou arte.</p></section>` : ''}
       ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${srcNote(h)}</section>` : ''}
       ${ctrl.length || how.length ? `<section id="s-controles"><h2>Como jogar</h2><div class="prose">${sec(how)}${sec(ctrl)}</div>${srcNote(h)}</section>` : ''}
