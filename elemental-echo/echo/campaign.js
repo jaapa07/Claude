@@ -1,0 +1,82 @@
+// Uma linha por reino: território, guardião, história, família de vegetação.
+const worlds=[
+ ['Alvorada','Lobo da Geada','A neve cobriu a aldeia. Apenas três pegadas saem do vale, mas as três são suas.',2],
+ ['Caldeira de Ignis','Titã de Basalto','O sino da forja toca sozinho. Entre as brasas, Faísca reconhece o ritmo de um segundo coração.',1],
+ ['Mata dos Sussurros','Coruja Anciã','As árvores repetem o último pedido dos viajantes. Tragam os espíritos de volta.',0],
+ ['Cânion do Sol','Escorpião Real','Sob a areia existe um rio. Aqua precisa encontrar os selos que secaram seu leito.',1],
+ ['Ilhas Suspensas','Grifo da Tormenta','Os moinhos perderam o vento. Cada ponte recuperada aproxima o arquipélago do chão.',2],
+ ['Noite Boreal','Raposa da Aurora','O lago reflete um quarto viajante. A raposa sabe por que ele ficou do outro lado.',2],
+ ['Rochedo Antigo','Sentinela de Pedra','Uma inscrição revela que o quarto viajante era o primeiro eco, esquecido quando o tempo se partiu.',0],
+ ['Coração de Prisma','Dragão do Eclipse','As duas luas se alinharam. Reúna os ecos e liberte o dragão que guarda a última lembrança.',2]
+]
+const chapters=['Passos paralelos','Vigília','O caminho das luzes','Vozes perdidas','O círculo','Correntes cruzadas','A grande caça','O espelho','Contratempo','Última defesa','Convergência','O guardião']
+const tasks=['Ecos','Caçada','Runas','Resgate','Defesa','Cristais','Ritual','Precisão','Ressonância','Guardião','Ponte de gelo','Sequência de ecos']
+const key='ElementalEcho_v1',blank=()=>({v:2,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
+let state=blank(),realm,chapter,sector,roads,rooms,active,elapsed,points,shots,waves,marks,trail,echoes,rings,dashTime,dashCD,dx,dy,charge,combo,lastCombo,mode,stageTime,paused=true,prev,saveOK=true
+// v2: setores 4 a 7 viraram a missão autoral. Saves antigos nesses setores perdem só as salas do setor atual.
+function migrate(d){
+ if(d&&typeof d==='object'&&d.v==null){if(d.stage>=4&&d.stage<=7)d.cleared=[];d.v=2}
+ return d
+}
+function valid(d){
+ return d&&(d.v==null||d.v===2)&&Number.isInteger(d.stage)&&d.stage>=0&&d.stage<=384&&Array.isArray(d.cleared)&&d.cleared.length<=9&&d.cleared.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&new Set(d.cleared).size===d.cleared.length&&Array.isArray(d.up)&&d.up.length===4&&d.up.every(i=>Number.isInteger(i)&&i>=0&&i<=10)&&[d.gold,d.seconds,d.kills].every(x=>Number.isFinite(x)&&x>=0)
+}
+try{let d=migrate(JSON.parse(localStorage.getItem(key)));if(valid(d))state=d}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{saveOK=false}}
+function maxHP(){return 8+state.up[0]*2+(state.easy?6:0)}
+function at(o,x=0,y=0){return {x:o.x+x,y:o.y+y}}
+function inside(x,y){return rooms.some(o=>hypot((x-o.x)/300,(y-o.y)/290)<1)||roads.some(([a,b,u,v])=>x>=min(a,u)-42&&x<=max(a,u)+42&&y>=min(b,v)-42&&y<=max(b,v)+42)}
+function free(x,y){return (inside(x,y)||onIce(x,y))&&!stuff.some(o=>hypot(x-o.x,(y-o.y)*1.4)<o.r)}
+function pick(n){return Math.floor(rnd()*n)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=pick(i+1);[a[j],a[i]]=[a[i],a[j]]}return a}
+function generate(index){
+ realm=Math.floor(index/48);chapter=Math.floor(index/4)%12;sector=index%4;lv=worlds[realm][3];seed=8351+index*3011
+ rooms=[];roads=[];land=[];terrain=[];stuff=[]
+ let order=shuffle([0,1,2,3,4,5,6,7,8]);let exit=[0,2,6,8][pick(4)]
+ let hard=chapter===11&&sector===3
+ let n=index===0?3:index<4?6:8
+ let list=[4,...shuffle([0,1,2,3,5,6,7,8].filter(k=>k!==exit)).slice(0,n-2),exit]
+ for(let i=0;i<9;i++){
+  let x=(i%3-1)*770,y=(Math.floor(i/3)-1)*750
+  let type=order[i]
+  if(i===4)type=[0,1,2,3,4,5,1,0,7,4,8,6][chapter]
+  if(i===exit)type=hard?9:[1,4,6,8][sector]
+  if(!index)type=i===4?0:i===exit?1:2
+  rooms.push({i,x,y,type,required:list.includes(i),done:state.cleared.includes(i),base:pick(3),rot:rnd()*tau})
+  land.push([x,y,324,312])
+  for(let j=0;j<135;j++){let a=rnd()*tau,r=280*Math.sqrt(rnd());terrain.push([x+r*cos(a),y+r*sin(a),rnd(),rnd()])}
+  for(let j=0;j<4;j++){
+   let a=tau*(j+.5)/4+(rnd()-.5)*.21,kind=j===2&&rnd()<.28?1:pick(5)==0?2:0
+   stuff.push({x:x+252*cos(a),y:y+248*sin(a),kind,r:kind===1?54:32,s:.73+rnd()*.32,unique:j===1||j===2})
+  }
+ }
+ let edges=[];for(let i=0;i<9;i++){if(i%3<2)edges.push([i,i+1]);if(i<6)edges.push([i,i+3])}
+ let group=rooms.map(o=>o.i)
+ for(let [i,j] of shuffle(edges)){
+  let a=group[i],b=group[j]
+  if(a===b&&rnd()>.55)continue
+  group=group.map(g=>g===b?a:g);roads.push([rooms[i].x,rooms[i].y,rooms[j].x,rooms[j].y])
+ }
+ portal=rooms[exit];portal.end=true
+ author(index)
+}
+function resetAction(){
+ active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
+}
+function start(){
+ if(state.stage>=384)return finale()
+ generate(state.stage);resetAction();bake();hp=maxHP();p={x:0,y:110};stageTime=0;play();hud()
+}
+function ready(){return rooms.every(o=>o===portal||!o.required||o.done)}
+function checkpoint(o){
+ if(o.done)return
+ o.done=true;state.cleared.push(o.i);let pay=o.required?5:15;state.gold+=pay;hp=min(maxHP(),hp+3)
+ burst(p,'#ffdf70');tone(870);say('Selo restaurado · +'+pay+' ouro · +3 vida',2)
+ openBridge(o);resetAction();save()
+ if(o.bridge!=null){bake();say('A ponte de gelo agora é permanente · +'+pay+' ouro',2.5)}
+ if(o===portal){
+  state.stage++;state.cleared=[];state.gold+=15;save()
+  if(state.stage===384)return finale()
+  camp(true)
+ }
+}

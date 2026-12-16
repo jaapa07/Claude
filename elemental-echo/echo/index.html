@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Elemental Echo</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#173346;color:white;font:600 15px system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100dvh}
+button,.panel{font:inherit;color:white;background:#112538ed;border:1px solid #ffffff42;border-radius:18px;box-shadow:0 4px 0 #0a172753;cursor:pointer;padding:10px 15px}
+button:active{transform:translateY(2px)}header,footer,#notice,#stick,#pulse,#guide{position:absolute}
+header{top:max(14px,env(safe-area-inset-top));left:4%;display:flex;gap:8px;align-items:center}
+small{display:block;color:#ffdd83;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}b{font-size:19px}#count{color:#ffdf78}#hp{color:#ff7674;letter-spacing:3px;font-size:19px}
+footer{display:flex;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:8px}
+footer button{padding:4px 14px 4px 4px;display:flex;align-items:center;gap:3px}footer img{width:47px;height:49px;object-fit:cover}button.sel{border:2px solid #ffdc77;background:#27465d;color:#ffe59e}
+#notice{left:50%;top:25%;transform:translateX(-50%);pointer-events:none;max-width:90%;width:max-content;text-align:center;background:#112538e8;border-radius:24px;padding:9px 18px}
+#guide{left:3%;bottom:24px;font-size:13px;background:#10253ac9;padding:9px;border-radius:10px}
+#pulse{right:5%;bottom:8%;width:84px;height:84px;border-radius:50%;border:3px solid #f9dd8c;background:radial-gradient(#4aaec1,#21506e);font-size:26px;padding:0}
+#pulse small{color:white;letter-spacing:0}#stick{display:none;border:2px solid #ffffff99;background:#12263860;border-radius:50%;width:106px;height:106px;bottom:9%;left:6%}#nub{width:48px;height:48px;margin:27px;background:#fffb;border-radius:50%}
+dialog{width:min(400px,92%);background:#11283c;color:white;border:1px solid #88b9c4;padding:24px;border-radius:24px;text-align:center;max-height:92dvh;touch-action:pan-y}dialog::backdrop{background:#07142199}dialog button{width:100%;margin:4px auto;background:#234563}dialog p{font-weight:400;line-height:1.5}dialog h2{margin:0;color:#ffdf88}#resume{color:#182f40;background:#ffdc77}
+@media(pointer:coarse),(max-width:970px){#stick{display:block}#guide{display:none}#pulse{bottom:10%}footer{bottom:max(9px,env(safe-area-inset-bottom))}footer button{font-size:13px;padding-right:9px}footer img{width:32px;height:39px}}
+@media(max-width:650px){header{left:10px;gap:4px;top:max(10px,env(safe-area-inset-top))}header button,.panel{padding:7px 10px;font-size:13px;border-radius:14px}b{font-size:15px}small{font-size:10px}#hp{font-size:15px;letter-spacing:1px}#stick,#pulse{bottom:15%}#notice{font-size:13px}}
+
+#guide{display:none}#notice{top:22%;font-size:14px;z-index:1}header{left:12px;top:12px;align-items:stretch}header button{text-align:left}#place{font-size:16px}#hp{font-size:16px}#quest{position:absolute;top:92px;left:12px;max-width:min(70vw,410px);background:#122439d9;border-radius:12px;padding:8px 13px;pointer-events:none;font-size:14px}
+dialog{padding:0;max-height:90dvh;overflow:auto;width:min(480px,94vw);box-shadow:0 18px 50px #0007}dialog *{touch-action:pan-y}dialog::backdrop{background:#0217249e;backdrop-filter:blur(5px)}#inner{padding:19px}dialog p{margin:9px 0;font-size:15px}#banner{width:100%;height:145px;display:block}#maps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}#maps button{font-size:14px;padding:10px 5px;margin:0;border-radius:12px}#maps button:disabled{opacity:.56}#maps .wide{grid-column:span 2}h2{font: bold 29px Georgia}#pulse{bottom:16%;width:79px;height:79px}#dash{position:absolute;bottom:calc(16% + 85px);right:5%;padding:10px;font-size:14px}#stick{bottom:16%}#bar{height:5px;background:#354864;border-radius:4px;overflow:hidden}#fill{background:#59f7dc;height:100%}#maps b{color:#ffda79}#notice{top:auto;bottom:26%}
+@media(max-width:660px),(max-height:500px){header{top:6px;left:6px}header button,.panel{padding:6px 9px}#quest{top:68px;font-size:12px;max-width:65vw;left:6px;padding:6px 9px}#notice{bottom:33%;max-width:70%;font-size:12px}#place{font-size:13px}#hp,#count{font-size:13px}#pulse{width:64px;height:64px}#dash{bottom:calc(16% + 69px)}#banner{height:95px}#inner{padding:13px}dialog p{font-size:14px}}
+</style>
+<canvas id="game"></canvas><header><button id="menu"><small id="zone"></small><b id="place"></b> ☰</button><div class="panel"><span id="hp"></span><br><span id="count"></span><div id="bar"><div id="fill"></div></div></div></header>
+<div id="quest"></div><div id="notice" hidden></div><div id="stick"><div id="nub"></div></div><button id="pulse">✦<small>Pulso</small></button><button id="dash">Esquiva</button><footer id="party"></footer>
+<dialog id="modal"><canvas id="banner" width="720" height="284"></canvas><div id="inner"><small id="sub"></small><h2 id="title"></h2><p id="help"></p><div id="maps"></div><button id="resume">Jogar</button></div></dialog>
+<input hidden type=file id="file" accept=".json">
+<script src="art.js"></script><script src="campaign.js"></script><script src="alvorada.js"></script><script src="realms.js"></script><script src="battle.js"></script><script src="view.js"></script><script src="input.js"></script><script src="game.js"></script></html>
