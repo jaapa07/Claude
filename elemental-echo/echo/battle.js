@@ -94,6 +94,7 @@ function enemies(dt){
   if(m.life<=0){burst(m,'#ffde7c');state.kills++;onKill(m);continue}
   let d=max(1,dist(p,m)),a=atan2(p.y-m.y,p.x-m.x),type=(m.sp??m.kind)%4
   if(m.guard){guardian(m,dt,d,a);if(!active)return;continue}
+  if(m.freeze>0){m.freeze-=dt;m.cd=max(m.cd,.3);continue}
   let speed=dt*(m.slow>0?.32:1)*(state.easy?.67:1)*(m.boss?56:74+realm*4)*riftSpeed()*ngSpeed()
   if(d>(type===2?151:35)){m.x+=speed*cos(a);m.y+=speed*sin(a)}
   if(m.cd<=0){
@@ -152,6 +153,6 @@ function step(dt){
   if(o&&(!o.end||ready()))begin(o)
  }
  if(active){tickEcho(dt);realmPattern(dt);enemies(dt);if(active)objective(dt)}
- storyTick(dt);trioTick(dt);riftTick(dt);coachTick(dt);dangerTick()
+ storyTick(dt);trioTick(dt);riftTick(dt);coachTick(dt);dangerTick();movesTick(dt)
  rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud()
 }

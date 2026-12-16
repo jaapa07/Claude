@@ -1,7 +1,9 @@
 // Run from any directory with Node.js 18+.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const folder=path.join(__dirname,'../echo')
-const code=['art','sound','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken','coach'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','sound','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken','moves','coach'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+// Arquivos que dependem do DOM real (entrada e menus) não rodam aqui, mas a sintaxe de todos é conferida.
+for(const n of fs.readdirSync(folder).filter(n=>n.endsWith('.js')))new vm.Script(fs.readFileSync(path.join(folder,n),'utf8'),{filename:n})
 const sandbox={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{},assert:require('node:assert/strict')}
 vm.runInNewContext(code+'\n('+checks.toString()+')()',sandbox)
 function checks(){
@@ -296,5 +298,25 @@ function checks(){
  let b2={...b,tired:0,life:100,max:100,armor:0,phase:2,inv:0},b3={...b2,tired:1};hurt(b2,4,0);hurt(b3,4,0);assert((100-b3.life)>(100-b2.life)*1.25,'Counter window +30% damage')
 }
 console.log('Tutorial, danger cues and boss counter window OK')
+{
+ // Golpes: sequência de 3 com finalizador e golpe carregado.
+ state=blank();state.stage=1;generate(1);resetAction();begin(rooms.find(o=>o.type===1));paused=false;p={x:active.x,y:active.y};dir=6
+ const mob=(x,y,o={})=>({x:active.x+x,y:active.y+y,life:60,max:60,cd:9,slow:0,burn:0,tag:-1,age:0,hit:0,kind:0,sp:0,...o})
+ let a=facing(),fwd=(d,s=0)=>mob(cos(a)*d-sin(a)*s,sin(a)*d+cos(a)*s)
+ hero=0;let far=fwd(300),side=fwd(300,160);mobs=[far,side];chainN=0;lastPulse=-9
+ for(let k=0;k<3;k++){cd=0;clock+=.3;pulseDown();pulseUp()}
+ assert(far.life<60&&far.slow>=3&&side.life===60,'Ice lance hits only the line ahead');assert(usedFin)
+ hero=1;let b1=fwd(110);mobs=[b1];chainN=0;lastPulse=-9;for(let k=0;k<3;k++){cd=0;clock+=.3;pulseDown()};pulseUp();assert(b1.life<60-7&&b1.burn>=3,'Explosion '+JSON.stringify([b1.life,b1.burn,usedFin,dist(b1,p)]))
+ hero=2;let t1=fwd(120);mobs=[t1];let d0=dist(t1,p);chainN=0;lastPulse=-9;for(let k=0;k<3;k++){cd=0;clock+=.3;pulseDown()};pulseUp();assert(dist(t1,p)>d0+60&&dist(t1,active)<=241,'Tornado pushes but keeps on the island')
+ chainN=0;cd=0;clock+=5;let solo=fwd(300);mobs=[solo];pulseDown();pulseUp();assert.equal(solo.life,60,'Single tap: no finisher')
+ // carregado
+ hero=0;let fz=mob(100,0),g=mob(-100,0,{guard:true,boss:true});mobs=[fz,g];cd=0;pulseDown();movesTick(.5);pulseUp();assert(!fz.freeze,'Short hold is not a charged strike')
+ cd=0;pulseDown();movesTick(.9);pulseUp();assert(fz.freeze>0&&!g.freeze&&g.slow>0&&usedCharge,'Ice prison freezes mobs, not guardians')
+ let x=fz.x;fz.cd=-1;enemies(.1);assert.equal(fz.x,x,'Frozen mob stands still')
+ hero=2;let v=mob(220,0);mobs=[v];cd=0;pulseDown();movesTick(.9);pulseUp();assert(dist(v,p)<90,'Vortex pulls in')
+ hero=1;let e0=embers.length;mobs=[fwd(95)];cd=0;pulseDown();movesTick(.9);pulseUp();assert(embers.length>=e0+3&&mobs[0].burn>0,'Fire trail')
+ paused=true;pulseDown();assert(holdT===0||holdT==null);holdT=1;pulseUp();paused=false
+}
+console.log('Moves: three-hit finishers and charged strikes OK')
  console.log('Trio: thorns, ice shortcut, windmill flight ('+mills+' sectors), affinities, trinity and dodges OK')
 }

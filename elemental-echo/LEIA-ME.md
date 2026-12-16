@@ -1,4 +1,4 @@
-# Elemental Echo • Base jogável 1.2
+# Elemental Echo • Base jogável 1.3
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
@@ -12,6 +12,20 @@ Na primeira vez, um tutorial guia os setores 1 e 2. Os balões amarelos e o cont
 4. No setor 2, o tutorial ensina os ecos: pise no selo da cor do herói e troque de herói em cima dele.
 
 Na oficina, compre vida, dano, recarga ou alcance. A cada quatro setores você completa uma missão. O último setor de cada reino termina com o guardião.
+
+## Novidades da 1.3 · golpes diferentes
+
+Cada herói agora tem três golpes:
+
+| Herói | Pulso (toque) | Finalizador (3º pulso seguido) | Golpe carregado (segure e solte) |
+|---|---|---|---|
+| Aqua | desacelera | **Lança de gelo:** linha de gelo à frente que fere e desacelera | **Prisão de gelo:** congela os inimigos ao redor por 2 s (guardiões só desaceleram) |
+| Faísca | queima | **Explosão:** área à frente com dano alto e queimadura | **Rastro de fogo:** três explosões em linha que deixam brasas no chão |
+| Vento | empurra | **Tornado:** cone que empurra para longe e desfaz projéteis | **Vórtice:** puxa os inimigos próximos para perto e desfaz projéteis |
+
+- Três pulsos com menos de 1 s entre eles soltam o finalizador.
+- Para o golpe carregado, segure o Pulso (Espaço, clique ou botão A) até o anel ao redor do herói encher, cerca de 0,8 s, e solte. Segurar o Pulso não dispara mais pulsos automaticamente.
+- O tutorial ganhou um passo que ensina os dois golpes novos.
 
 ## Novidades da 1.2 · som e música gravados
 

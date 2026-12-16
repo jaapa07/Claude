@@ -86,7 +86,7 @@ function draw(){
    c.globalAlpha=1
   }else actor(o)
  }
- drawAnims(false);coachDraw()
+ drawAnims(false);coachDraw();movesDraw()
  for(let q of rings){c.globalAlpha=1-q.age/.37;circle(q.x,q.y,q.r*q.age/.37,q.col,10);c.globalAlpha=1}
  for(let q of shots){fade(q.x,q.y,23,'#ff621a');oval(q.x,q.y,8,8,'#ffe369')}
  for(let f of fx)oval(f.x+cos(f.a)*f.r,f.y+sin(f.a)*f.r,5-f.r/15,5-f.r/15,f.col)

@@ -39,6 +39,7 @@ function guide(back){
  btn('Aqua desacelera. Faísca queima. Vento empurra. Misture pulsos no mesmo inimigo. Quatro combos ativam Eclipse. Os três elementos no mesmo alvo em 2,7 s causam a Trindade.',back,false,true)
  btn('O ponto colorido na barra de vida e o retrato aceso mostram o herói eficaz (×1,5). Cada criatura resiste a outro elemento (×0,6).',back,false,true)
  btn('Esquivas: Aqua desacelera ao redor, Faísca deixa brasas e Vento vai mais longe e desfaz projéteis. No mapa, Aqua congela lagos, Faísca queima espinhos e Vento gira moinhos.',back,false,true)
+ btn('Golpes: três pulsos seguidos soltam o finalizador (Aqua: Lança de gelo, Faísca: Explosão, Vento: Tornado). Segure o Pulso até o anel encher e solte para o golpe carregado (Prisão de gelo, Rastro de fogo, Vórtice).',back,false,true)
  btn('Perigo: o botão Esquiva pisca em vermelho e setas na borda apontam ataques fora da tela. Depois da investida, o guardião fica cansado: contra-ataque para +30% de dano.',back,false,true)
  btn(state.easy?'Dificuldade atual • leve':'Dificuldade atual • normal',()=>{state.easy=!state.easy;hp=maxHP();guide(back)},false,true)
  btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;if(state.audio)audioResume();guide(back)})
@@ -85,17 +86,17 @@ window.onkeydown=e=>{
  let k=e.key.toLowerCase()
  if(k==='m'||k==='escape')return pause()
  if(['1','2','3'].includes(k))select(+k-1)
- if(k===' '){e.preventDefault();attack()}
+ if(k===' '){e.preventDefault();if(!e.repeat)pulseDown()}
  if(k==='shift')dodge()
  keys[k]=true
 }
-window.onkeyup=e=>keys[e.key.toLowerCase()]=false
+window.onkeyup=e=>{let k=e.key.toLowerCase();keys[k]=false;if(k===' ')pulseUp()}
 window.onblur=clearInput
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms
  pollPad(dt);musicTick()
- if(!paused){if(keys[' '])attack();step(dt);draw();perfWatch(dt)}
+ if(!paused){step(dt);draw();perfWatch(dt)}
  requestAnimationFrame(loop)
 }
 img.src='heroes.webp'

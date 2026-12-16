@@ -7,6 +7,7 @@ const COACH=[
  {id:'kill',ui:null,text:()=>'Cada herói tem um elemento: Aqua desacelera, Faísca queima e Vento empurra. Derrote a matilha.',done:()=>!active||!mobs.length},
  {id:'switch',ui:'party',text:()=>touchUI?'Toque em outro retrato para trocar de herói.':'Troque de herói: 1, 2, 3, Q/E ou clique no retrato.',done:()=>hero!==coachHero},
  {id:'weak',ui:'party',text:()=>'O retrato aceso com ×1,5 é o herói eficaz contra o inimigo mais próximo. O ponto colorido na vida do monstro mostra o mesmo.',done:()=>coachT>7},
+ {id:'moves',ui:'pulse',text:()=>touchUI?'Golpes: toque 3 vezes seguidas no ✦ Pulso para o finalizador. Segure o botão até o anel encher e solte para o golpe carregado.':'Golpes: aperte Espaço 3 vezes seguidas para o finalizador. Segure até o anel encher e solte para o golpe carregado.',done:()=>usedFin&&usedCharge||coachT>14},
  {id:'map',ui:null,text:()=>'O ponto branco no minimapa é você. Siga as pontes até a ilha amarela. A seta no chão mostra o caminho.',done:()=>!!active&&active!==coachRoom},
  {id:'free',ui:null,text:()=>'Restaure as ilhas amarelas e depois vá até a saída azul. Os três heróis servem em qualquer prova deste setor.',done:()=>state.stage>=1},
  {id:'echo',ui:'party',text:()=>'Ecos: pise no selo com a cor do herói e troque de herói em cima dele. O eco fica parado no selo enquanto você leva o próximo herói ao outro selo.',done:()=>state.stage>=1&&rooms.some(o=>o.type===0&&o.done)||state.stage>=2}

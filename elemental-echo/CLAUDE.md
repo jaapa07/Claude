@@ -33,6 +33,15 @@ Os scripts clássicos compartilham escopo e carregam na ordem de echo/index.html
 - heroes.webp usa cinco colunas de poses e 24 linhas de 176 px. Cada grupo de oito linhas cobre um herói. A sequência começa olhando para baixo. beasts.webp e biomes.webp usam quatro colunas por duas linhas na ordem dos reinos. worlds.webp é a arte do diário. ilhas.webp usa os recortes de crops. art-src/ guarda as folhas originais enviadas (PNG com halo colorido) e o script de limpeza.
 - models/ guarda GLBs e arquivos Blender de referência. A caminhada é uma animação por grupos articulados. Não há rig humanoide completo. O Canvas não carrega esses arquivos. A cena não é 3D em tempo real.
 
+## 1.3: golpes
+
+- moves.js (carrega depois de awaken.js):
+  - pulseDown() dispara o pulso e começa a carga; pulseUp() solta o golpe carregado se held() ≥ CHARGE_T (0,8 s). held() usa o tempo real (performance.now), porque o tempo de jogo anda mais devagar quando o aparelho perde quadros.
+  - chainN conta pulsos com menos de 1 s entre eles, e o terceiro chama finisher(hero). charged(hero) aplica os golpes carregados.
+  - Inimigos comuns congelados usam m.freeze (enemies() pula movimento e ataque). Guardiões não congelam nem são puxados ou empurrados.
+  - keepIn() mantém o inimigo empurrado dentro da ilha. movesDraw() desenha o anel de carga, o gelo e os nomes dos golpes.
+- Entradas: teclado (keydown sem repeat / keyup de Espaço), mouse (pointerdown/up), botão de toque (pointer capture + pointerup/cancel) e controle (borda de A/RT). O disparo automático ao segurar foi removido.
+
 ## 1.2: áudio gravado
 
 - echo/audio/ tem 11 músicas (mus0–7 por reino, muscamp, musfight, musboss; MP3 mono 48 kbps) e 16 efeitos (fx*.mp3, 64 kbps), todos CC0 do OpenGameArt (créditos em audio/CREDITOS.md). São 5,5 MB, e o HTML empacotado tem cerca de 22 MB.
@@ -73,4 +82,4 @@ São 12.860 inimigos nas provas obrigatórias (tests/pace.cjs). A campanha ainda
 
 Prompt de retomada para Claude
 
-Leia CLAUDE.md e LEIA-ME.md (versão 1.2). Execute os testes e jogue as missões autorais (stages r·48+4 a r·48+11). Preserve o jogo offline, os arquivos originais dos protagonistas, o save (v:5) e a versão web/. Cronometre o tutorial e uma missão autoral jogados à mão e crie a Missão 4 autoral (stages r·48+12 a r·48+15, com migração v5→v6). Atualize o guia, os testes e a compilação HTML. Entregue o ZIP com fontes e uma versão jogável. Registre claramente o que testou.
+Leia CLAUDE.md e LEIA-ME.md (versão 1.3). Execute os testes e jogue as missões autorais (stages r·48+4 a r·48+11). Preserve o jogo offline, os arquivos originais dos protagonistas, o save (v:5) e a versão web/. Cronometre o tutorial e uma missão autoral jogados à mão e crie a Missão 4 autoral (stages r·48+12 a r·48+15, com migração v5→v6). Atualize o guia, os testes e a compilação HTML. Entregue o ZIP com fontes e uma versão jogável. Registre claramente o que testou.
