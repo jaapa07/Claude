@@ -259,7 +259,7 @@ function musicTick(){
  let r=realm??0,th=THEMES[r],[root,sc,bpm,lead,prog,padType]=th,S=SCALES[sc],e=60/bpm/2
  if(musRealm!==r){musRealm=r;musStep=0;musBar=0;musT=AC.currentTime+.1}
  if(musT<AC.currentTime)musT=AC.currentTime+.05
- let fight=!!(active&&mobs.length),boss=mobs.some(m=>m.boss&&!m.clone),out=bus.music
+ let ms=mobs||[],fight=!!(active&&ms.length),boss=ms.some(m=>m.boss&&!m.clone),out=bus.music
  let vol=paused?.45:1
  while(musT<AC.currentTime+.25){
   let t=musT,k=musStep%16,deg=prog[musBar%prog.length],note=(d,o=0)=>root*2**((S[((d%S.length)+S.length)%S.length]+12*(Math.floor(d/S.length)+o))/12)
