@@ -7,7 +7,7 @@ Tudo o que aparece sobre cada jogo (nome, texto, gênero, status, plataformas, l
 **Pela página Editar do site (mais fácil):** abra `https://hajime-studio.vercel.app/#editar`. A página não aparece no menu.
 
 1. Escolha o jogo e mude status, cor do status, "O que falta", textos, plataformas, coleções ou links.
-   - **Criar status:** escreva um nome novo no campo Status e escolha a cor: verde (finalizado ou versionado), amarelo (em andamento) ou vermelho (em testes). Se escolher um status que outro jogo já usa, a cor vem junto.
+   - **Criar status:** escreva um nome novo no campo Status e escolha a cor: verde (finalizado ou versionado), amarelo (em andamento) ou vermelho (em testes ou parado). Se escolher um status que outro jogo já usa, a cor vem junto.
    - **Links:** desmarque "Mostrar botão Jogar" ou "Mostrar links do código no GitHub" para tirar o link do site. O link continua guardado; é só marcar de novo para voltar.
 2. Confira a lista de mudanças à direita. Se algo estiver errado, como um link de outro site, ela avisa e não deixa copiar.
 3. Clique em **Copiar o arquivo**, depois em **Abrir o editor do GitHub**. No editor, apague tudo (Ctrl+A), cole (Ctrl+V) e clique em **Commit changes**.
@@ -36,7 +36,7 @@ A Vercel publica sozinha em 1 a 2 minutos. Se você errar uma vírgula ou aspas,
 | `description` | Texto da página do jogo | |
 | `genre` | Gênero: `RPG`, `Ação`, `Esporte`, `Corrida`, `Party`, `Estratégia`, `Plataforma` ou `Protótipo` | `"Esporte"` |
 | `status` | Nome do status, livre (você pode criar um novo) | `"Versão 1.0"` |
-| `statusColor` | Cor do status: `verde` = finalizado ou versionado, `amarelo` = em andamento, `vermelho` = em testes | `"verde"` |
+| `statusColor` | Cor do status: `verde` = finalizado ou versionado, `amarelo` = em andamento, `vermelho` = em testes ou parado | `"verde"` |
 | `missing` | O que falta (opcional), aparece no card e na página | `"Faltam as fases 3 e 4"` |
 | `platforms` | Onde roda: `Navegador`, `Celular`, `PC` | `["Navegador","Celular"]` |
 | `collections` | Coleções da página inicial: `raquete`, `pixel-art`, `navegador-3d`, `godot`, `captura`, `futebol`, `celular` | `["raquete","celular"]` |

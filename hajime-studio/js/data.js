@@ -15,7 +15,7 @@ export const GENRES = {
 export const STATUS_COLORS = {
   verde: { label: 'Finalizado ou versionado' },
   amarelo: { label: 'Em andamento' },
-  vermelho: { label: 'Em testes' },
+  vermelho: { label: 'Em testes/Parado' },
 };
 export const statusColorOf = (g) => (STATUS_COLORS[g.statusColor] ? g.statusColor
   : g.kind === 'prototipo' || /prot[oó]tipo|teste/i.test(g.status || '') ? 'vermelho'

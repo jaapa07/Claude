@@ -140,7 +140,7 @@ async function mount(root) {
         <small class="ed-small">Desmarcado, o link some do site mas continua guardado aqui. Marque de novo quando quiser mostrar.</small></fieldset>
       <div class="ed-row2">${f('play', 'Link Jogar (deixe vazio se não houver)', g.play || '', 'type="url" placeholder="https://jaapa07.github.io/..."')}${f('version', 'Versão (opcional)', g.version || '')}</div>
       ${f('tech', 'Tecnologias (separe por vírgula)', (g.tech || []).join(', '))}
-      <p class="ed-hint">${icon('info')}Verde: finalizado ou versionado. Amarelo: em andamento. Vermelho: em testes. Só use verde quando o jogo estiver mesmo pronto.</p>
+      <p class="ed-hint">${icon('info')}Verde: finalizado ou versionado. Amarelo: em andamento. Vermelho: em testes ou parado. Só use verde quando o jogo estiver mesmo pronto.</p>
       <div class="ed-acts">${isNew ? '' : `<button class="btn sm" type="button" data-ed="undo">${icon('refresh')}Desfazer mudanças deste jogo</button>`}${isNew ? `<button class="btn sm" type="button" data-ed="remove">${icon('trash')}Remover este jogo novo</button>` : ''}</div>
     </div>`;
   }

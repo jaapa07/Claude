@@ -271,7 +271,7 @@ export function game(id) {
       ${h.license ? `<dt>Licença</dt><dd>${esc(h.license)}</dd>` : ''}
       <dt>Teste online</dt><dd>${g.play ? 'Sim' : 'Não confirmado'}</dd>
       <dt>Live</dt><dd id="live-gh" class="src" style="margin:0">dados de ${fdate((DB.generatedAt || '').slice(0, 10))}</dd>
-    </dl><div class="acts">${playBtn(g, 'btn primary', 'Jogar versão de teste')}${ghBtn(g, 'btn', 'Código no GitHub')}${g.links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('external')}${esc(l.label)}</a>`).join('')}
+    </dl><div class="acts">${g.playHidden ? '' : `${playBtn(g, 'btn primary', 'Jogar versão de teste')}${ghBtn(g, 'btn', 'Código no GitHub')}${g.links.map((l) => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${icon('external')}${esc(l.label)}</a>`).join('')}`}
       <a class="btn ghost" href="#comparar" data-cmp="${esc(g.id)}">${icon('compare')}Comparar</a></div></div></aside>
   </div></div>`;
   return {
@@ -356,7 +356,7 @@ export function dev() {
       <div class="step">${icon('file')}<h3>1. Especificação</h3><p>O jogo começa num documento: prompt mestre, GDD ou spec, com regras, gênero, escopo e critérios de aceite. Vários exigem que tudo seja original.</p></div>
       <div class="step">${icon('code')}<h3>2. Construção com IA</h3><p>O código é escrito com o Claude Code em branches próprias (claude/…). Quando o projeto cresce, ganha um repositório só dele.</p></div>
       <div class="step">${icon('check')}<h3>3. Testes e revisão</h3><p>Relatórios de QA, testes automatizados e capturas de tela registram o que foi verificado e o que ainda falta.</p></div>
-      <div class="step">${icon('globe')}<h3>4. Publicação</h3><p>Versões de teste vão para o GitHub Pages ou viram executáveis. Cada jogo mostra seu status: verde finalizado ou versionado, amarelo em andamento, vermelho em testes.</p></div>
+      <div class="step">${icon('globe')}<h3>4. Publicação</h3><p>Versões de teste vão para o GitHub Pages ou viram executáveis. Cada jogo mostra seu status: verde finalizado ou versionado, amarelo em andamento, vermelho em testes ou parado.</p></div>
       <div class="step">${icon('refresh')}<h3>5. Iteração</h3><p>Cada mudança vira um commit. O devlog e as linhas do tempo abaixo mostram esse histórico.</p></div>
     </div></section>
     </div>${ebookBand()}<div class="wrap">
