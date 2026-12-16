@@ -449,6 +449,7 @@ await test('editor: muda status e "o que falta", gera games.json só com a linha
   assert((await q.locator('#s-sobre .falta').textContent()).includes('Faltam testes'), 'o que falta na página');
   assert(await q.locator('.ghero .chip.st.verde').count(), 'cor verde do status');
   assert(!(await q.locator('.ghero a[data-open="jogar"], .gbody aside a[data-open="jogar"]').count()), 'botão Jogar escondido apareceu');
+  assert(!(await q.locator('.ghero [data-test]').count()), 'botão de lista para testar apareceu com Jogar escondido');
   assert(!(await q.locator('#app a[href^="https://github.com/"]').count()), 'link do GitHub escondido apareceu');
   await c2.close();
   return 'arquivo válido, 1 linha alterada, link inválido bloqueado, rascunho salvo';

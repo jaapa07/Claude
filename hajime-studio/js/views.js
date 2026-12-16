@@ -238,7 +238,7 @@ export function game(id) {
       ${m.logo ? `${pic(g, 'logo', { cls: 'logoimg', alt: g.title, eager: true })}<h1 class="sr">${esc(g.title)}</h1>` : `<h1>${esc(g.title)}</h1>`}
       <p class="tag">${esc(g.tagline)}</p>
       <div class="acts">${playBtn(g)}${ghBtn(g)}${favBtn(g)}
-        <button class="ibtn" type="button" data-test="${esc(g.id)}" aria-pressed="${lib.isTest(g.id)}" aria-label="${lib.isTest(g.id) ? 'Tirar da' : 'Pôr na'} lista para testar">${icon('bookmark')}</button>
+        ${g.playHidden ? '' : `<button class="ibtn" type="button" data-test="${esc(g.id)}" aria-pressed="${lib.isTest(g.id)}" aria-label="${lib.isTest(g.id) ? 'Tirar da' : 'Pôr na'} lista para testar">${icon('bookmark')}</button>`}
         <button class="ibtn" type="button" data-share="${esc(g.id)}" aria-label="Compartilhar">${icon('share')}</button></div>
     </div>
   </header>
@@ -508,7 +508,7 @@ export function about() {
 // =============== BIBLIOTECA ===============
 export function library() {
   const favs = lib.favs().map((id) => DB.byId[id]).filter(Boolean);
-  const tests = lib.tests().map((id) => DB.byId[id]).filter(Boolean);
+  const tests = lib.tests().map((id) => DB.byId[id]).filter((g) => g && !g.playHidden);
   const seen = lib.seen().map((e) => ({ g: DB.byId[e.id], t: e.t })).filter((e) => e.g);
   const opened = lib.opened().map((e) => ({ g: DB.byId[e.id], t: e.t, what: e.what })).filter((e) => e.g);
   const p = lib.prefs(); const qs = lib.searches();
