@@ -2,7 +2,7 @@
 
 ## GitHub Pages (recomendado)
 
-O site foi feito para ter um repositório próprio, por exemplo `jaapa07/hajime-studio`, publicado em `https://jaapa07.github.io/hajime-studio/`.
+O site foi feito para ter um repositório próprio, por exemplo `jaapa07/hajime-studio`, publicado em `https://hajime-studio.vercel.app/`.
 
 1. Crie o repositório e envie o conteúdo desta pasta para a raiz dele (a pasta `.github/workflows` tem que ficar na raiz).
 2. Em **Settings › Pages**, em *Source*, escolha **GitHub Actions**.
