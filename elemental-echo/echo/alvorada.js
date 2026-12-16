@@ -97,7 +97,7 @@ function hurt(m,n,i){
   else if(clock-(m.note??-9)>2.2){m.note=clock;say('O gelo absorve o golpe. Use o pulso de Faísca.',1.6)}
   return
  }
- m.life-=n*affinity(m,i)*(m.stun>0?1.5:1)
+ m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)
  if(m.wolf&&m.phase===1)m.life=max(m.life,m.max/2-.01)
 }
 function wolf(m,dt,d,a){

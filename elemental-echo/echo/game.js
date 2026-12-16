@@ -1,7 +1,7 @@
 const modal=$('modal')
 function clearInput(){keys={};sx=sy=0;prev=false;$('nub').style.transform=''}
-function party(){[...$('party').children].forEach((b,j)=>b.classList.toggle('sel',j===hero))}
-function play(){clearInput();modal.close();paused=false}
+function party(){[...$('party').children].forEach((b,j)=>{b.classList.toggle('sel',j===hero);let e=b.querySelector('em');if(e)e.textContent='Nv '+level(j)})}
+function play(){clearInput();modal.close();paused=false;party()}
 function page(title,sub,body,action,label){
  paused=true;clearInput();save()
  let a=$('banner').getContext('2d'),n=min(7,Math.floor(state.stage/48))
@@ -21,11 +21,14 @@ function camp(next=false){
  page(next?'Setor concluído':'Elemental Echo',a[0]+' · Missão '+(ch+1)+' · Setor '+(n%4+1)+'/4'+(tale?' · '+tale.name:''),(after?after+' ':'')+(n%48===0?a[2]:tale?tale.text:'Restaure os selos amarelos, complete a prova azul e avance até '+a[1]+'.'),start,n===0&&!state.cleared.length?'Começar aventura':'Entrar em '+chapterName(n))
  btn('Como jogar',()=>guide(()=>camp(next)));btn('Talentos · '+state.gold+' ¤',()=>shop(()=>camp(next)))
  btn('Diário',()=>journal(()=>camp(next)));btn('Progresso',()=>storage(()=>camp(next)))
+ moreButtons(()=>camp(next))
 }
 function pause(){
  if(paused)return
- page(chapterName(state.stage),worlds[realm][0]+' · Setor '+(sector+1)+'/4',hint(),play,'Continuar')
- btn('Como jogar',()=>guide(pauseReturn));btn('Talentos · '+state.gold+' ¤',()=>shop(pauseReturn));btn('Diário',()=>journal(pauseReturn));btn('Progresso',()=>storage(pauseReturn));btn('Voltar ao centro',()=>{resetAction();p={x:0,y:110};play()},false,true)
+ page(rift?'Fenda de Eco':chapterName(state.stage),rift?'Andar '+rift.floor+' · '+mutators[rift.mut][0]+' · '+mutators[rift.mut][1]:worlds[realm][0]+' · Setor '+(sector+1)+'/4',hint(),play,'Continuar')
+ btn('Como jogar',()=>guide(pauseReturn));btn('Talentos · '+state.gold+' ¤',()=>shop(pauseReturn));btn('Diário',()=>journal(pauseReturn));btn('Progresso',()=>storage(pauseReturn));moreButtons(pauseReturn)
+ btn('Voltar ao centro',()=>{resetAction();p={x:0,y:110};play()},false,true)
+ if(rift)btn('Sair da fenda',()=>riftEnd(true),false,true)
 }
 function pauseReturn(){paused=false;pause()}
 function guide(back){
@@ -85,6 +88,6 @@ function loop(ms){
 }
 img.src='heroes.webp'
 Promise.all([img,beasts,panorama,scenery,atlas,...sheets].map(i=>i.decode())).then(()=>{
- names.forEach((n,i)=>{let a=document.createElement('canvas');a.width=a.height=84;a.getContext('2d').drawImage(img,29,1408*i,118,118,0,0,84,84);let b=document.createElement('button');b.innerHTML='<img alt="" src="'+a.toDataURL()+'">'+n;b.onclick=()=>select(i);$('party').append(b)})
+ names.forEach((n,i)=>{let a=document.createElement('canvas');a.width=a.height=84;a.getContext('2d').drawImage(img,29,1408*i,118,118,0,0,84,84);let b=document.createElement('button');b.innerHTML='<img alt="" src="'+a.toDataURL()+'">'+n+'<em></em>';b.onclick=()=>select(i);$('party').append(b)})
  party();camp();requestAnimationFrame(loop)
 }).catch(e=>{$('notice').hidden=false;$('notice').textContent='Falha ao carregar. Abra Elemental-Echo.html.';console.error(e)})

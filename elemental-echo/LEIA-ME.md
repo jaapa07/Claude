@@ -1,4 +1,4 @@
-# Elemental Echo • Base jogável 0.2
+# Elemental Echo • Base jogável 0.6
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
@@ -27,6 +27,13 @@ Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto
 - **Trindade.** Acerte o mesmo alvo com Aqua, Faísca e Vento em até 2,7 s para causar dano extra em área e desacelerar. Os ecos contam, então um eco pulsando ajuda a fechar a Trindade.
 - **Esquivas próprias.** A de Aqua desacelera os inimigos próximos. A de Faísca deixa brasas que queimam. A de Vento vai mais longe, dura mais e desfaz projéteis.
 - **Chaves do mapa (a partir da Missão 3).** Cada setor tem espinhos sobre uma ponte, que só o pulso de Faísca queima, e um lago raso, que o pulso de Aqua congela e transforma em atalho. Também tem um moinho parado: o pulso de Vento faz girar, e a corrente verde leva o grupo voando até perto da saída. Essas mudanças valem até você sair do setor. Cada chave usada revela um baú da cor do herói (+5 ouro e +1 vida), que só paga uma vez por setor.
+
+## Progressão
+
+- **Níveis dos heróis (até 30).** Cada herói ganha XP com os próprios abates, e os ecos contam. Cada nível dá +1,5% de dano. Nos níveis 5, 10, 20 e 30 surge um poder novo. Veja em Menu › Heróis.
+- **Relíquias (12, duas equipadas).** Os guardiões entregam relíquias na primeira vitória. As outras vêm dos contratos, das Fendas e das ilhas secretas. Cada uma muda o estilo de jogo, como ecos com dano total, Eclipse a cada 3 combos ou uma janela maior para a Trindade.
+- **Contratos de Iara.** São sempre três metas ativas, com ouro e XP, e uma relíquia a cada 5 contratos.
+- **Fendas de Eco.** Abrem depois do guardião de Alvorada. Os andares não têm fim e usam setores sorteados com um modificador (Fúria, Chuva de brasas, Robustos ou Eco forte). A cada andar os inimigos ficam mais fortes. Se a vida acabar, a fenda se fecha, mas ouro, XP e relíquias ficam com você. A campanha não é afetada.
 
 ## Controles
 

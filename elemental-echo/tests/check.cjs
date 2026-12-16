@@ -1,7 +1,7 @@
 // Run from any directory with Node.js 18+.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const folder=path.join(__dirname,'../echo')
-const code=['art','assets','campaign','alvorada','trio','realms','battle','view'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','assets','campaign','alvorada','trio','progress','realms','battle','view'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
 const sandbox={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{},assert:require('node:assert/strict')}
 vm.runInNewContext(code+'\n('+checks.toString()+')()',sandbox)
 function checks(){
@@ -93,10 +93,11 @@ function checks(){
  console.log('Two-phase guardian OK')
  // Migração de saves v1.
  let old={stage:5,cleared:[1,2],gold:9,up:[1,0,0,0],seconds:60,kills:3,easy:false,audio:true}
- let mig=migrate(JSON.parse(JSON.stringify(old)));assert(valid(mig)&&mig.v===2&&!mig.cleared.length&&mig.gold===9)
+ let mig=migrate(JSON.parse(JSON.stringify(old)));assert(valid(mig)&&mig.v===3&&!mig.cleared.length&&mig.gold===9&&mig.xp.length===3&&mig.rel.length===0)
  mig=migrate({...old,stage:12});assert(valid(mig)&&mig.cleared.length===2)
- assert(!valid({...mig,v:3}))
- console.log('Save migration v1 → v2 OK')
+ assert(!valid({...mig,v:4}));assert(!valid({...mig,eq:[5,-1]}),'Cannot equip an unowned relic')
+ let v2={...old,v:2,stage:12};assert(valid(migrate(v2))&&v2.cleared.length===2&&v2.v===3,'v2 → v3 keeps progress')
+ console.log('Save migration v1 → v2 → v3 OK')
  // Aldeia e decoração: nada bloqueia eixos das pontes, início, Iara ou provas.
  for(let n=4;n<=7;n++){
   state=blank();state.stage=n;generate(n);let hub=rooms[4]
@@ -145,5 +146,41 @@ function checks(){
  generate(60);t=thorns[0];p=at(t,-t.dx*150,-t.dy*150);cast(p,1,false);p=at(loot[0]);trioTick(.02);assert.equal(state.gold,gold0+5,'Reload cannot farm the chest');assert.equal(loot[0].idx,5,'Shown open')
  begin(portal);mobs=[];checkpoint(portal);assert.deepEqual(state.loot,[],'Next sector resets loot')
  console.log('Bestiary (24 species, 8 families) and elemental chests OK')
+ // --- Progressão v3 ---
+ let stored=null;globalThis.localStorage={setItem:(k,v)=>stored=JSON.parse(v),getItem:()=>null};globalThis.page=()=>{};globalThis.btn=()=>{};globalThis.play=()=>{paused=false}
+ const mk=(o={})=>({x:p.x,y:p.y+40,kind:0,sp:0,life:7,max:7,slow:0,burn:0,tag:-1,age:0,hit:0,cd:9,...o})
+ // Níveis e poderes
+ state=blank();generate(9);resetAction();paused=false;hp=maxHP()
+ assert.equal(level(0),1);state.xp[0]=xpFor(5);assert.equal(level(0),5);state.xp[2]=1e9;assert.equal(level(2),30)
+ assert(Math.abs(heroPower(0)-1.06)<1e-9); begin(rooms.find(o=>o.type===1)||rooms.find(o=>!o.idle));mobs=[mk({sp:4,life:99,max:99})];hero=0;cast(p,0,false);assert.equal(mobs[0].slow,4,'Aqua Nv 5 slow lasts 4 s')
+ state.xp=[0,0,0];mobs=[mk({sp:4,life:2,max:7})];cast(p,1,false);enemies(.02);assert.equal(state.xp[1],10,'Kill XP goes to the hero who landed it')
+ state.xp[0]=xpFor(10);hp=3;mobs=[mk({sp:4,life:1})];cast(p,0,false);enemies(.02);assert.equal(hp,4,'Aqua Nv 10 heals on kill')
+ // Relíquias
+ assert(giveRelic(1)&&state.eq[0]===1&&maxHP()===12,'Basalt heart +4 HP and auto-equip');assert(!giveRelic(1))
+ giveRelic(10);assert.equal(echoSpan(),20);giveRelic(5);assert(state.rel.includes(5)&&!state.eq.includes(5),'With both slots full a new relic goes to the collection')
+ state.eq=[5,10];let g0=state.gold;assert.equal(goldGain(10),13);assert.equal(state.gold,g0+13)
+ state.rel.push(11);state.eq=[11,5];resetAction();immune=0;let h0=hp;damage(2);assert.equal(hp,h0,'Shell absorbs first hit');immune=0;damage(2);assert(hp<h0)
+ assert(valid(JSON.parse(JSON.stringify(state))))
+ state=blank();state.stage=7;generate(7);resetAction();begin(portal);for(let q of mobs)q.life=0;enemies(.02);objective(.02);assert(state.rel.includes(9),'First wolf gives the Iara compass')
+ state=blank();state.stage=47;generate(47);resetAction();begin(portal);for(let q of mobs)q.life=0;enemies(.02);objective(.02);assert(state.rel.includes(8)&&state.stage===48,'Alvorada guardian gives the Frost fang')
+ // Contratos
+ state=blank();fillContracts();assert.equal(state.con.list.length,3)
+ state.con.list=[[0,1,2,0],[1,0,1,0],[4,0,3,0]];g0=state.gold
+ contract(0,0);assert.equal(state.con.list[0][3],0,'Wrong hero does not count');contract(0,1);contract(0,1)
+ assert.equal(state.con.n,1);assert(state.gold>g0);assert.equal(state.con.list.length,3);assert.equal(state.xp[1],120)
+ state.con.n=3;contract(1);assert.equal(state.con.n,4);state.con.list.push([4,0,1,0]);state.con.list=state.con.list.filter(c=>c[0]===4).slice(-1).concat(state.con.list.filter(c=>c[0]!==4)).slice(0,3)
+ contract(4);assert.equal(state.con.n,5);assert.equal(state.rel.length,1,'Every 5 contracts gives a relic')
+ assert(valid(JSON.parse(JSON.stringify(state))))
+ // Fendas de Eco: isolamento da campanha
+ state=blank();state.stage=60;state.cleared=[1,2];generate(60);assert(riftOpen())
+ riftStart();assert(rift&&rift.floor===1&&state.cleared.length===0&&rift.idx>=8&&rift.idx<=60)
+ assert(rooms.filter(o=>o.required&&!o.end).length<=2,'Floors are short')
+ begin(portal);let boss0=mobs.length?mobs[0].max:null
+ save();assert.equal(stored.stage,60);assert.deepEqual(stored.cleared,[1,2],'Save during a rift keeps the campaign')
+ mobs=[];checkpoint(portal);assert.equal(rift.floor,2);assert.equal(state.best,1);assert.equal(state.stage,60)
+ riftFloor();resetAction();immune=0;hp=1;damage(5);assert(!rift,'Death closes the rift');assert.equal(state.stage,60);assert.deepEqual(state.cleared,[1,2])
+ state.stage=10;assert(!riftOpen())
+ rift={floor:10,mut:2,stash:{stage:60,cleared:[],loot:[]}};assert(Math.abs(riftLife()-3.3)<1e-9);rift=null
+ console.log('Progression: hero levels and perks, relics, contracts and rifts OK')
  console.log('Trio: thorns, ice shortcut, windmill flight ('+mills+' sectors), affinities, trinity and dodges OK')
 }

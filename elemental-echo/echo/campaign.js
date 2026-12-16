@@ -11,19 +11,26 @@ const worlds=[
 ]
 const chapters=['Passos paralelos','Vigília','O caminho das luzes','Vozes perdidas','O círculo','Correntes cruzadas','A grande caça','O espelho','Contratempo','Última defesa','Convergência','O guardião']
 const tasks=['Ecos','Caçada','Runas','Resgate','Defesa','Cristais','Ritual','Precisão','Ressonância','Guardião','Ponte de gelo','Sequência de ecos']
-const key='ElementalEcho_v1',blank=()=>({v:2,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
+const key='ElementalEcho_v1',blank=()=>({v:3,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
 let state=blank(),realm,chapter,sector,roads,rooms,active,elapsed,points,shots,waves,marks,trail,echoes,rings,dashTime,dashCD,dx,dy,charge,combo,lastCombo,mode,stageTime,paused=true,prev,saveOK=true
 // v2: setores 4 a 7 viraram a missão autoral. Saves antigos nesses setores perdem só as salas do setor atual.
+// v3: níveis por herói (xp), relíquias (rel, eq), contratos (con) e melhor andar das Fendas (best).
 function migrate(d){
  if(d&&typeof d==='object'&&d.v==null){if(d.stage>=4&&d.stage<=7)d.cleared=[];d.v=2}
+ if(d&&typeof d==='object'&&d.v===2)Object.assign(d,{v:3,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0})
  return d
 }
+const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
 function valid(d){
- return d&&(d.v==null||d.v===2)&&Number.isInteger(d.stage)&&d.stage>=0&&d.stage<=384&&Array.isArray(d.cleared)&&d.cleared.length<=9&&d.cleared.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&new Set(d.cleared).size===d.cleared.length&&Array.isArray(d.up)&&d.up.length===4&&d.up.every(i=>Number.isInteger(i)&&i>=0&&i<=10)&&[d.gold,d.seconds,d.kills].every(x=>Number.isFinite(x)&&x>=0)&&(d.loot==null||Array.isArray(d.loot)&&d.loot.length<=3&&new Set(d.loot).size===d.loot.length&&d.loot.every(i=>[0,1,2].includes(i)))
+ return d&&d.v===3&&Array.isArray(d.xp)&&d.xp.length===3&&d.xp.every(x=>Number.isFinite(x)&&x>=0)
+  &&Array.isArray(d.rel)&&d.rel.length<=12&&new Set(d.rel).size===d.rel.length&&d.rel.every(i=>int(i,0,11))
+  &&Array.isArray(d.eq)&&d.eq.length===2&&d.eq.every(i=>i===-1||d.rel.includes(i))&&(d.eq[0]===-1||d.eq[0]!==d.eq[1])
+  &&d.con&&int(d.con.n,0,1e9)&&Array.isArray(d.con.list)&&d.con.list.length<=3&&d.con.list.every(c=>Array.isArray(c)&&c.length===4&&int(c[0],0,5)&&int(c[1],0,2)&&int(c[2],1,99)&&int(c[3],0,99))
+  &&int(d.best,0,1e9)&&Number.isInteger(d.stage)&&d.stage>=0&&d.stage<=384&&Array.isArray(d.cleared)&&d.cleared.length<=9&&d.cleared.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&new Set(d.cleared).size===d.cleared.length&&Array.isArray(d.up)&&d.up.length===4&&d.up.every(i=>Number.isInteger(i)&&i>=0&&i<=10)&&[d.gold,d.seconds,d.kills].every(x=>Number.isFinite(x)&&x>=0)&&(d.loot==null||Array.isArray(d.loot)&&d.loot.length<=3&&new Set(d.loot).size===d.loot.length&&d.loot.every(i=>[0,1,2].includes(i)))
 }
 try{let d=migrate(JSON.parse(localStorage.getItem(key)));if(valid(d))state=d}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{saveOK=false}}
-function maxHP(){return 8+state.up[0]*2+(state.easy?6:0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(rift?{...state,...rift.stash}:state))}catch{saveOK=false}}
+function maxHP(){return 8+state.up[0]*2+(state.easy?6:0)+(relic(1)?4:0)}
 function at(o,x=0,y=0){return {x:o.x+x,y:o.y+y}}
 function inside(x,y){return rooms.some(o=>hypot((x-o.x)/300,(y-o.y)/290)<1)||roads.some(([a,b,u,v])=>x>=min(a,u)-42&&x<=max(a,u)+42&&y>=min(b,v)-42&&y<=max(b,v)+42)}
 function free(x,y){return (inside(x,y)||onIce(x,y))&&!stuff.some(o=>hypot(x-o.x,(y-o.y)*1.4)<o.r)&&!blocked(x,y)&&!thornAt(x,y)}
@@ -63,7 +70,7 @@ function generate(index){
  author(index)
 }
 function resetAction(){
- active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];embers=[];walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
+ active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];embers=[];shell=relic(11);walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
 }
 function start(){
  if(state.stage>=384)return finale()
@@ -72,11 +79,15 @@ function start(){
 function ready(){return rooms.every(o=>o===portal||!o.required||o.done)}
 function checkpoint(o){
  if(o.done)return
- o.done=true;state.cleared.push(o.i);let pay=o.required?5:15;state.gold+=pay;hp=min(maxHP(),hp+3)
+ o.done=true;state.cleared.push(o.i);let pay=goldGain(o.required?5:15);if(!o.required){contract(5);contract(3)}
+ if(o.secret&&Math.random()<.3)giveRelic(randomRelic());hp=min(maxHP(),hp+3)
  burst(p,'#ffdf70');tone(870);say('Selo restaurado · +'+pay+' ouro · +3 vida',2)
  openBridge(o);resetAction();save()
  if(o.bridge!=null){bake();say('A ponte de gelo agora é permanente · +'+pay+' ouro',2.5)}
+ if(o===portal&&rift)return riftClear()
  if(o===portal){
+  if(o.type===9){let r=state.stage===7?9:guardianRelic[realm];giveRelic(r)}
+  contract(4)
   state.stage++;state.cleared=[];state.loot=[];state.gold+=15;save()
   if(state.stage===384)return finale()
   camp(true)

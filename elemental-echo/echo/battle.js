@@ -21,7 +21,7 @@ function spawn(n,boss=false){
  waves++
  for(let i=0;i<n;i++){
   let a=active.rot+tau*i/n,r=boss?0:180,kind=boss?realm:(realm+i+waves-1)%8,sp=boss?null:family[realm][(i+waves-1)%4]
-  let life=(boss?70:mode===8?21:7)+Math.floor(state.stage/32)*(boss?5:1)
+  let life=((boss?70:mode===8?21:7)+Math.floor(state.stage/32)*(boss?5:1))*riftLife()
   mobs.push({...at(active,r*cos(a),r*sin(a)),boss,kind,sp,life,max:life,cd:1.6+i*.38,slow:0,burn:0,tag:-1,age:0,hit:0,...(boss&&kind===0?{wolf:true,phase:1,armor:0,stun:0,inv:0,step:0}:{})})
  }
 }
@@ -36,9 +36,9 @@ function select(i){
  }
  hero=i;cd=0;tone(380+i*120);party();bark(i)
 }
-function attack(){if(!paused&&cd<=0){cd=.53-state.up[2]*.016;cast(p,hero,false);prev=true}}
+function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1);cast(p,hero,false);prev=true}}
 function cast(o,i,ghost){
- let range=[174,152,201][i]+state.up[3]*4
+ let range=[174,152,201][i]+state.up[3]*4+rangeBonus(i)
  rings.push({...at(o),r:range,age:0,col:colors[i]})
  if(!ghost)tone([390,263,540][i])
  for(let m of mobs){
@@ -47,29 +47,33 @@ function cast(o,i,ghost){
   if(mix){
    combo++;lastCombo=clock
    burst(m,'#ffe798');say(['Vapor','Vapor','Nevasca','Tornado solar'][m.tag+i]+' · combo '+combo,1)
-   if(combo%4===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');say('Eclipse · cura e dano em área',1.5)}
+   if(combo%(relic(7)?3:4)===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');say('Eclipse · cura e dano em área',1.5)}
   }
-  m.tag=i;m.age=clock;m.hit=.15;markHit(m,i)
-  hurt(m,([3,4,2.7][i]+state.up[1]*.42+(mix?5:0))*(ghost?.67:1),i)
-  if(i===0)m.slow=2.6
-  if(i===1)m.burn=2
-  if(i===2){for(let q of shots)if(dist(q,o)<range)q.dead=true;let d=max(1,dist(m,o));m.x+=25*(m.x-o.x)/d;m.y+=25*(m.y-o.y)/d}
+  m.tag=i;m.age=clock;m.hit=.15;m.lastBy=i;m.lastWeak=i===weakOf(m);markHit(m,i)
+  hurt(m,([3,4,2.7][i]+state.up[1]*.42+(mix?5:0))*(ghost?echoMult():1),i)
+  if(i===0)m.slow=perk(0,5)?4:2.6
+  if(i===1){m.burn=(perk(1,5)?3.5:2)*(relic(3)?2:1);if(perk(1,30)&&!ghost&&embers.length<12)embers.push({x:m.x,y:m.y,life:2})}
+  if(i===2&&perk(2,20))m.cd+=.6
+  if(i===2&&perk(2,30))m.slow=max(m.slow,.6)
+  if(i===2){for(let q of shots)if(dist(q,o)<range)q.dead=true;let d=max(1,dist(m,o));let push=perk(2,5)?45:25;m.x+=push*(m.x-o.x)/d;m.y+=push*(m.y-o.y)/d}
  }
  iceCast(o,i,range);trioCast(o,i,range)
  if(mode===6&&active)for(let q of points)if(q.id===i&&dist(q,o)<83&&!q.ok){q.ok=true;burst(q,colors[i]);tone(660)}
 }
 function dodge(){
  if(paused||dashCD>0)return
- dashCD=1.5;dashTime=.17;immune=max(immune,.42);dx=-sin(dir*tau/8);dy=cos(dir*tau/8);burst(p,colors[hero]);signature()
+ dashCD=dodgeCD();dashTime=.17;immune=max(immune,.42);dx=-sin(dir*tau/8);dy=cos(dir*tau/8);burst(p,colors[hero]);signature()
 }
 function damage(n){
  if(immune>0)return
+ if(shell){shell=false;immune=1;burst(p,'#bdf3ff');say('A Concha das Marés absorveu o golpe.',1.4);return}
  hp-=state.easy?1:n;immune=1.35;tone(120);burst(p,'#ff7369')
+ if(hp<=0&&rift){hp=0;resetAction();return riftEnd(false)}
  if(hp<=0){resetAction();p={x:0,y:110};hp=maxHP();say('Você voltou ao centro. Selos e ouro mantidos.',3)}
 }
 function tickEcho(dt){
  trail.push({...p,f:frame(),d:dir,time:clock,fire:prev});prev=false
- while(trail.length>1&&clock-trail[0].time>15)trail.shift()
+ while(trail.length>1&&clock-trail[0].time>echoSpan())trail.shift()
  for(let e of echoes){
   e.wait+=dt
   if(e.wait>=e.duration){e.k=0;e.wait=0}
@@ -84,11 +88,11 @@ function danger(o,r,delay){marks.push({...at(o),r,left:delay,total:delay})}
 function enemies(dt){
  for(let m of mobs){
   m.slow-=dt;m.cd-=dt;m.hit-=dt
-  if(m.burn>0){m.burn-=dt;if(!(m.armor>0||m.inv>0))m.life-=dt*1.2}
-  if(m.life<=0){burst(m,'#ffde7c');state.kills++;continue}
+  if(m.burn>0){m.burn-=dt;if(!(m.armor>0||m.inv>0))m.life-=dt*(perk(1,5)?2:1.2)}
+  if(m.life<=0){burst(m,'#ffde7c');state.kills++;onKill(m);continue}
   let d=max(1,dist(p,m)),a=atan2(p.y-m.y,p.x-m.x),type=(m.sp??m.kind)%4
   if(m.wolf){wolf(m,dt,d,a);if(!active)return;continue}
-  let speed=dt*(m.slow>0?.32:1)*(state.easy?.67:1)*(m.boss?56:74+realm*4)
+  let speed=dt*(m.slow>0?.32:1)*(state.easy?.67:1)*(m.boss?56:74+realm*4)*riftSpeed()
   if(d>(type===2?151:35)){m.x+=speed*cos(a);m.y+=speed*sin(a)}
   if(m.cd<=0){
    m.cd=(m.boss?1.6:2.9)-realm*.065
@@ -145,6 +149,6 @@ function step(dt){
   if(o&&(!o.end||ready()))begin(o)
  }
  if(active){tickEcho(dt);realmPattern(dt);enemies(dt);if(active)objective(dt)}
- storyTick(dt);trioTick(dt)
+ storyTick(dt);trioTick(dt);riftTick(dt)
  rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud()
 }

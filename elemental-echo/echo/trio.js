@@ -16,7 +16,7 @@ const species=[
 const family=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[16,17,18,19],[1,2,21,20],[12,19,14,9],[22,23,20,6]]
 function weakOf(m){return m.sp!=null?species[m.sp][1]:weak[m.kind]}
 function resistOf(m){return m.sp!=null?species[m.sp][2]:resist[m.kind]}
-function affinity(m,i){return i<0?1:i===weakOf(m)?1.5:i===resistOf(m)?.6:1}
+function affinity(m,i){return i<0?1:i===weakOf(m)?(relic(8)?1.8:1.5):i===resistOf(m)?.6:1}
 const barks=[
  ['Aqua: Deixa comigo, eu seguro o ritmo.','Aqua: A água sempre encontra um caminho.','Aqua: Respira. Eu congelo o resto.'],
  ['Faísca: Minha vez! Vai esquentar.','Faísca: Espinhos? Ótimo, adoro uma fogueira.','Faísca: Fiquem atrás de mim!'],
@@ -34,11 +34,11 @@ function trinity(m){
  m.hits=[-9,-9,-9];hurt(m,12,-1);m.slow=max(m.slow,3)
  for(let q of mobs)if(q!==m&&dist(q,m)<150)hurt(q,5,-1)
  for(let i=0;i<3;i++)fx.push(...Array.from({length:10},(_,j)=>({x:m.x,y:m.y-28,a:j*tau/10+i*.2,r:i*6,col:colors[i]})))
- tone(1320);tri=true
+ tone(1320);tri=true;contract(1)
 }
 function markHit(m,i){
  m.hits??=[-9,-9,-9];m.hits[i]=clock
- if(m.hits.every(t=>clock-t<2.7))trinity(m)
+ if(m.hits.every(t=>clock-t<triWindow()))trinity(m)
 }
 // Chaves do mundo a partir da Missão 3 (stage 8): uma por herói em cada setor gerado.
 // Ficam na memória do setor. Ao recarregar o setor, voltam ao estado inicial (o save não muda).
@@ -81,7 +81,7 @@ function openChests(){
   let opened=(state.loot||[]).includes(b.id)
   b.idx=[2,4,6][b.id]+(opened?1:0)
   if(!opened&&!flight&&dist(p,b)<46){
-   state.loot=[...(state.loot||[]),b.id];state.gold+=5;hp=min(maxHP(),hp+1);burst(b,colors[b.id]);tone(980)
+   state.loot=[...(state.loot||[]),b.id];goldGain(5);contract(3);hp=min(maxHP(),hp+1);burst(b,colors[b.id]);tone(980)
    say('Baú de '+names[b.id]+' · +5 ouro · +1 vida',2);save()
   }
  }

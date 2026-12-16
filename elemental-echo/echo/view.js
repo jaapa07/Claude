@@ -59,7 +59,7 @@ function minimap(){
  for(let o of rooms){
   let x=o.x*k,y=o.y*k
   oval(x,y,r*.196,r*.19,o.idle?'#3d4c60':o.done?'#289a7b':'#506278')
-  if(o.secret&&!o.found&&!o.done)continue
+  if(o.secret&&!o.found&&!o.done&&!relic(9))continue
   if(!o.done)oval(x,y,r*.098,r*.098,o.end?'#8befff':o.required?'#ffdc65':'#dc9ef0')
   if(active===o)circle(x,y,r*.196,'white',1)
  }
@@ -107,7 +107,7 @@ function hint(){
 }
 function hud(){
  let a=rooms.filter(o=>o.required&&!o.end)
- $('zone').textContent=''+worlds[realm][0]+' · '+(chapter+1)+'/12'
+ $('zone').textContent=rift?'Fenda · andar '+rift.floor+' · '+mutators[rift.mut][0]:worlds[realm][0]+' · '+(chapter+1)+'/12'
  $('place').textContent=active?tasks[mode]:chapterName(state.stage)
  $('hp').textContent='♥ '+hp+'/'+maxHP()
  $('count').textContent='◆ '+a.filter(o=>o.done).length+'/'+a.length+' · '+state.gold+' ¤'
