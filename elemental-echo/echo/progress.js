@@ -15,7 +15,7 @@ function gainXP(h,n){
  let before=level(h);state.xp[h]+=n;let after=level(h)
  if(after>before){
   let pk=perks[h].find(([L])=>L===after)
-  say(names[h]+' chegou ao nível '+after+(pk?' · Novo poder: '+pk[1]:''),2.6);tone(1180);party()
+  say(names[h]+' chegou ao nível '+after+(pk?' · Novo poder: '+pk[1]:''),2.6);sfx('level');party()
  }
 }
 // --- Relíquias: 12 colecionáveis, 2 equipadas.

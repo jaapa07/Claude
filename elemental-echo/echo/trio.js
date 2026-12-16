@@ -39,7 +39,7 @@ function trinity(m){
  m.hits=[-9,-9,-9];triBreak(m);hurt(m,12,-1);m.slow=max(m.slow,3)
  for(let q of mobs)if(q!==m&&dist(q,m)<150)hurt(q,5,-1)
  for(let i=0;i<3;i++)fx.push(...Array.from({length:10},(_,j)=>({x:m.x,y:m.y-28,a:j*tau/10+i*.2,r:i*6,col:colors[i]})))
- tone(1320);tri=true;contract(1);specialFx(m,hero);awakeGain(25)
+ sfx('trinity');tri=true;contract(1);specialFx(m,hero);awakeGain(25)
 }
 function markHit(m,i){
  m.hits??=[-9,-9,-9];m.hits[i]=clock
@@ -86,7 +86,7 @@ function openChests(){
   let opened=(state.loot||[]).includes(b.id)
   b.idx=[2,4,6][b.id]+(opened?1:0)
   if(!opened&&!flight&&dist(p,b)<46){
-   state.loot=[...(state.loot||[]),b.id];goldGain(5);contract(3);hp=min(maxHP(),hp+1);burst(b,colors[b.id]);tone(980)
+   state.loot=[...(state.loot||[]),b.id];goldGain(5);contract(3);hp=min(maxHP(),hp+1);burst(b,colors[b.id]);sfx('coin')
    say('Baú de '+names[b.id]+' · +5 ouro · +1 vida',2);save()
   }
  }

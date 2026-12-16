@@ -20,7 +20,7 @@ function hurt(m,n,i){
   else if(clock-(m.note??-9)>2.2){m.note=clock;say(g.block,1.6)}
   return
  }
- m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)*awakePower()
+ m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)*(m.tired>0?1.3:1)*awakePower()
  if(m.guard&&m.phase===1)m.life=max(m.life,m.max/2-.01)
 }
 function breakArmor(m){m.armor=0;m.stun=3.6;m.lunge=null;m.burrowed=false;points=[];burst(m,'#ffffff');shake(10);say(GUARD[m.kind].broken,2)}
@@ -41,7 +41,7 @@ function guardian(m,dt,d,a){
  let pace=(m.slow>0?.45:1)*(state.easy?.67:1)*riftSpeed()*ngSpeed(),g=GUARD[m.kind],k=m.kind
  m.inv-=dt
  if(m.phase===1&&m.life<=m.max/2){
-  m.phase=2;m.inv=1.6;m.lunge=null;m.cd=2.3;m.step=0
+  m.phase=2;sfx('roar');m.inv=1.6;m.lunge=null;m.cd=2.3;m.step=0
   burst(m,'#ffffff');burst(m,g.col);tone(160);shake(14);say(g.enter,2.8)
   defend(m)
   if(k===0)for(let j of [-1,1])mobs.push({...at(active,j*150,-90),boss:false,kind:0,life:7,max:7,cd:2+j*.3,slow:0,burn:0,tag:-1,age:0,hit:0})
@@ -57,12 +57,13 @@ function guardian(m,dt,d,a){
   }
  }
  if(m.inv>0)return
+ if(m.tired>0){m.tired-=dt;return}
  let armored=m.phase===2&&m.armor>0
  if(m.lunge){
   let L=m.lunge
   if((L.t-=dt)<=0){
    m.x+=L.vx*dt*pace;m.y+=L.vy*dt*pace
-   if((L.run-=dt)<=0||dist(m,active)>285)m.lunge=null
+   if((L.run-=dt)<=0||dist(m,active)>285){m.lunge=null;m.tired=1.4;if(clock-(m.tiredNote??-9)>12){m.tiredNote=clock;say('Ele está cansado: contra-ataque agora!',1.6)}}
    if(d<70)damage(1)
   }
   return
@@ -100,6 +101,8 @@ function guardLook(o,x,y,r){
   else if(g.key==='pads'){c.globalAlpha=.35;oval(x,y-r*.45,r*.55,r*.6,'#efe6c8');c.globalAlpha=1}
   else if(typeof g.key==='number')for(let j=0;j<o.armor;j++){let a=clock*2+j*tau/o.armor,X=x+r*.48*cos(a),Y=y-r*.45+r*.2*sin(a);poly(o.kind===1?'#ffb35c':'#e8fdff',X,Y-16,X+8,Y,X,Y+12,X-8,Y)}
  }
+ if(o.tired>0&&!(o.stun>0))textAt('Contra-ataque!',x,y-r*1.12-30,'#9effa8',18)
+ if(o.lunge&&o.lunge.t>0)textAt('!',x,y-r*1.12-30,'#ff4a3a',34)
  if(o.stun>0)for(let j=0;j<3;j++)textAt('✶',x+38*cos(clock*4+j*2.1),y-r*.95+9*sin(clock*4+j*2.1),'#fff2a6',20)
 }
 function guardHint(){

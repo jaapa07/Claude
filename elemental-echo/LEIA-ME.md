@@ -1,13 +1,28 @@
-# Elemental Echo • Base jogável 1.0.1
+# Elemental Echo • Base jogável 1.1
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
-## A primeira missão
+## A primeira missão (tutorial jogável)
 
-1. Em Alvorada, leve Aqua até o círculo azul à esquerda. Troque para Faísca enquanto estiver sobre o selo. Caminhe até o círculo vermelho e fique nele por meio segundo.
-2. No minimapa, você é o ponto branco. Alcance a ilha marcada em amarelo e entre nas runas na ordem destacada com o personagem indicado.
-3. Siga até a marca azul e vença a primeira matilha. As marcas roxas são opcionais e pagam 15 moedas, três vezes a recompensa normal.
-4. Na oficina, compre vida, dano, recarga ou alcance. A cada quatro setores você completa uma missão. O último setor de cada reino termina com o guardião.
+Na primeira vez, um tutorial guia os setores 1 e 2. Os balões amarelos e o contorno no botão certo mostram o que fazer. Se já conhece o jogo, use **Pular tutorial** no menu.
+
+1. O setor 1 começa em combate: ande e use o pulso perto da matilha.
+2. Troque de herói e veja o retrato com ×1,5, que indica o herói eficaz contra o inimigo mais próximo.
+3. Siga a seta amarela no chão até as ilhas amarelas e depois vá até a saída azul. Todas as provas do setor 1 servem para qualquer herói.
+4. No setor 2, o tutorial ensina os ecos: pise no selo da cor do herói e troque de herói em cima dele.
+
+Na oficina, compre vida, dano, recarga ou alcance. A cada quatro setores você completa uma missão. O último setor de cada reino termina com o guardião.
+
+## Novidades da 1.1
+
+- **Som e música.** Trilha procedural com tema próprio para cada reino. No combate entram bateria e baixo; contra o guardião, uma linha mais tensa. Golpes, acertos, esquiva, selos, combos, Trindade, Despertar, moedas e nível têm sons próprios. Em Como jogar há opções separadas para Som e Música.
+- **Missão 3 autoral nos 8 reinos** (setores 9 a 12 de cada reino), com três provas que exigem dois elementos:
+  - **Vapor:** Aqua enche o gêiser e Faísca ferve. Fogo num gêiser seco não funciona.
+  - **Fogo-fátuo:** Faísca acende a esfera e Vento a empurra até o alvo enquanto ela brilha.
+  - **Blocos de gelo:** Aqua congela o bloco e Vento o empurra até a placa cinza antes que derreta.
+- **Avisos de perigo.** O botão Esquiva pisca em vermelho quando um ataque vai acertar você. Nas três primeiras vezes aparece também um texto. Setas na borda da tela apontam ataques e guardiões fora da tela, e funcionam mesmo com o som desligado.
+- **Contra-ataque.** Depois da investida, o guardião fica cansado por 1,4 s, parado, e recebe 30% a mais de dano. A faixa da investida mostra setas no sentido do avanço, e um "!" vermelho aparece sobre o guardião antes dele avançar.
+- Saves antigos são migrados para o formato v5. Quem já tinha progresso não vê o tutorial. Os setores 9 a 12 já concluídos voltam a ficar abertos, porque agora são missões novas.
 
 ## Missão 2 de Alvorada · A Ponte de Gelo (autoral)
 

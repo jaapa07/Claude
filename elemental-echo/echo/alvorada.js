@@ -117,6 +117,6 @@ function storyFloor(){
   oval(shore.x,shore.y,30,18,'#173144aa');circle(shore.x,shore.y,30,colors[0],3);textAt('Aqua',shore.x,shore.y+5,colors[0],13)
  }
  for(let m of mobs)if(m.lunge&&m.lunge.t>0){
-  let L=m.lunge;c.save();c.translate(m.x,m.y);c.rotate(L.a);c.globalAlpha=.35+.25*sin(clock*25);box(0,-34,360,68,'#ff4a3a');c.globalAlpha=1;c.restore()
+  let L=m.lunge;c.save();c.translate(m.x,m.y);c.rotate(L.a);c.globalAlpha=.35+.25*sin(clock*25);box(0,-34,360,68,'#ff4a3a');c.globalAlpha=.9;for(let k=0;k<4;k++){let X=60+k*80+((clock*260)%80);poly('#fff0c3',X+18,0,X,-20,X+6,0,X,20)}c.globalAlpha=1;c.restore()
  }
 }

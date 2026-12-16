@@ -37,16 +37,16 @@ function select(i){
  }
  hero=i;cd=0;tone(380+i*120);party();bark(i)
 }
-function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1)*(awakened()?.75:1);cast(p,hero,false);pulseSwing();prev=true}}
+function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1)*(awakened()?.75:1);cast(p,hero,false);pulseSwing();coachPulsed=true;prev=true}}
 function cast(o,i,ghost){
  let range=[174,152,201][i]+state.up[3]*4+rangeBonus(i)+awakeRange()
  rings.push({...at(o),r:range,age:0,col:colors[i]});pulseFx(o,i,range,ghost)
- if(!ghost)tone([390,263,540][i])
+ if(!ghost)sfx('pulse',i)
  for(let m of mobs){
   if(dist(o,m)>range||m.life<=0)continue
   let mix=m.tag>=0&&m.tag!==i&&clock-m.age<2.7
   if(mix){
-   combo++;lastCombo=clock;awakeGain(6)
+   combo++;lastCombo=clock;awakeGain(6);sfx('combo')
    burst(m,'#ffe798');say(['Vapor','Vapor','Nevasca','Tornado solar'][m.tag+i]+' · combo '+combo,1)
    if(combo%(relic(7)?3:4)===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');specialFx(p,hero);awakeGain(12);say('Eclipse · cura e dano em área',1.5)}
   }
@@ -69,7 +69,7 @@ function dodge(){
 function damage(n){
  if(immune>0)return
  if(shell){shell=false;immune=1;burst(p,'#bdf3ff');say('A Concha das Marés absorveu o golpe.',1.4);return}
- hp-=state.easy?1:n;immune=1.35;tone(120);burst(p,'#ff7369');shake(7);buzz(60)
+ hp-=state.easy?1:n;immune=1.35;sfx('hurt');burst(p,'#ff7369');shake(7);buzz(60)
  if(hp<=0&&rift){hp=0;resetAction();return riftEnd(false)}
  if(hp<=0){knocks++;resetAction();p={x:0,y:110};hp=maxHP();say('Você voltou ao centro. Selos e ouro mantidos.',3)}
 }
@@ -152,6 +152,6 @@ function step(dt){
   if(o&&(!o.end||ready()))begin(o)
  }
  if(active){tickEcho(dt);realmPattern(dt);enemies(dt);if(active)objective(dt)}
- storyTick(dt);trioTick(dt);riftTick(dt)
+ storyTick(dt);trioTick(dt);riftTick(dt);coachTick(dt);dangerTick()
  rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud()
 }

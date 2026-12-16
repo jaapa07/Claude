@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),vm=require('vm')
 const folder=process.argv[2]||path.join(__dirname,'../echo')
-const code=['art','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','sound','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken','coach'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
 const sb={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{}}
 vm.runInNewContext(code+`
 let total=0,req=0,byRealm=[0,0,0,0,0,0,0,0]

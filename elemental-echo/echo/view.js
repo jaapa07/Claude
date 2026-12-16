@@ -47,7 +47,7 @@ function floorSymbols(){
   textAt(o.end&&!ready()?'Saída fechada':tasks[o.type],x,o.end?y+72:y+21,col,17)
  }
  for(let q of points){
-  if(q.seal)continue
+  if(q.seal||mode>=16)continue
   let col=mode===5||mode===7||mode===3?'#ffe57a':colors[q.id],{x,y}=q
   if(q.ok&&mode!==0&&mode!==9)continue
   let next=points.find(a=>!a.ok)
@@ -86,15 +86,15 @@ function draw(){
    c.globalAlpha=1
   }else actor(o)
  }
- drawAnims(false)
+ drawAnims(false);coachDraw()
  for(let q of rings){c.globalAlpha=1-q.age/.37;circle(q.x,q.y,q.r*q.age/.37,q.col,10);c.globalAlpha=1}
  for(let q of shots){fade(q.x,q.y,23,'#ff621a');oval(q.x,q.y,8,8,'#ffe369')}
  for(let f of fx)oval(f.x+cos(f.a)*f.r,f.y+sin(f.a)*f.r,5-f.r/15,5-f.r/15,f.col)
- c.restore();lighting();air();minimap()
+ c.restore();lighting();air();edgeArrows();minimap()
 }
 function hint(){
  let next=points.find(q=>!q.ok)
- if(!active&&story[state.stage]&&!ready()&&npcs.some(n=>dist(p,n)<135))return 'Converse com Iara para ouvir as pistas.'
+ if(!active&&story[state.stage]&&!ready()&&npcs.some(n=>dist(p,n)<135))return 'Converse com '+(story[state.stage].npc||'Iara')+' para ouvir as pistas.'
  if(!active&&trioHint())return trioHint()
  if(!active)return ready()?'Vá até a saída azul e vença o desafio final.':'Siga as pontes até os pontos amarelos. Roxo vale ouro extra.'
  if(mode>=12)return missionHint()

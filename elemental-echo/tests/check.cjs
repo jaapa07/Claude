@@ -1,7 +1,7 @@
 // Run from any directory with Node.js 18+.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const folder=path.join(__dirname,'../echo')
-const code=['art','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','sound','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken','coach'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
 const sandbox={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{},assert:require('node:assert/strict')}
 vm.runInNewContext(code+'\n('+checks.toString()+')()',sandbox)
 function checks(){
@@ -33,9 +33,10 @@ function checks(){
   for(let [x,y,u,v] of roads)for(let j=0;j<=40;j++)assert(free(x+(u-x)*j/40,y+(v-y)*j/40),'Bridge blocked at '+n)
   assert(ready())
  }
- assert.equal(all.size,16);assert.equal(boss,16)
+ assert.equal(all.size,19);assert.equal(boss,16)
  console.log('Connected sectors: 384. Bosses:',boss,'Required challenges:',total)
  state=blank();generate(0);p={x:-85,y:0};paused=false;hero=0;hp=8
+ assert(rooms[4].type===1&&portal.type===4,'First sector starts with a fight');rooms[4].type=0
  begin(rooms[4]);tickEcho(.02)
  select(1);assert(echoes[0].fixed);p.x=85
  for(let i=0;i<40&&active;i++){clock+=.02;tickEcho(.02);objective(.02)}
@@ -114,13 +115,15 @@ function checks(){
  console.log('Eight guardians: each phase 2 breaks only with its element or trio cooperation')
  // Migração de saves v1.
  let old={stage:5,cleared:[1,2],gold:9,up:[1,0,0,0],seconds:60,kills:3,easy:false,audio:true}
- let mig=migrate(JSON.parse(JSON.stringify(old)));assert(valid(mig)&&mig.v===4&&!mig.cleared.length&&mig.gold===9&&mig.xp.length===3&&mig.rel.length===0)
+ let mig=migrate(JSON.parse(JSON.stringify(old)));assert(valid(mig)&&mig.v===5&&!mig.cleared.length&&mig.gold===9&&mig.xp.length===3&&mig.rel.length===0)
  mig=migrate({...old,stage:12});assert(valid(mig)&&mig.cleared.length===2)
- assert(!valid({...mig,v:5}));assert(!valid({...mig,st:'4'+mig.st.slice(1)}));assert(!valid({...mig,eq:[5,-1]}),'Cannot equip an unowned relic')
- let v2={...old,v:2,stage:12};assert(valid(migrate(v2))&&v2.cleared.length===2&&v2.v===4,'v2 → v4 keeps progress')
+ assert(!valid({...mig,v:6}));assert(!valid({...mig,st:'4'+mig.st.slice(1)}));assert(!valid({...mig,eq:[5,-1]}),'Cannot equip an unowned relic')
+ let v2={...old,v:2,stage:12};assert(valid(migrate(v2))&&v2.cleared.length===2&&v2.v===5,'v2 → v5 keeps progress')
  let v3a={...migrate({...old,stage:12}),v:3,stage:53,cleared:[1,2]};delete v3a.st;migrate(v3a);assert(valid(v3a)&&!v3a.cleared.length&&v3a.st.length===384,'v3 → v4 clears authored realm sectors')
  let v3b={...migrate({...old,stage:12}),v:3,stage:60,cleared:[1,2]};migrate(v3b);assert(valid(v3b)&&v3b.cleared.length===2)
- console.log('Save migration v1 → v2 → v3 → v4 OK')
+ let v4a={...migrate({...old,stage:20}),v:4,stage:57,cleared:[1,2]};delete v4a.tut;delete v4a.mus;migrate(v4a);assert(valid(v4a)&&!v4a.cleared.length&&v4a.tut===true&&v4a.mus===true,'v4 → v5 clears Mission 3 sectors')
+ let v4b={...migrate({...old,stage:20}),v:4,stage:61,cleared:[1,2]};migrate(v4b);assert(valid(v4b)&&v4b.cleared.length===2)
+ console.log('Save migration v1 → v2 → v3 → v4 → v5 OK')
  // Aldeia e decoração: nada bloqueia eixos das pontes, início, Iara ou provas.
  for(let n=4;n<=7;n++){
   state=blank();state.stage=n;generate(n);let hub=rooms[4]
@@ -232,6 +235,21 @@ function checks(){
  missionCast(shore,2,60);missionObjective(.01);assert(flight,'Vento raises the current and carries the hero')
  flight=null;p={...at(points[0])};missionObjective(.01);assert(points[0].ok)
  mobs=[];checkpoint(o15);generate(n15);assert(roads.some(r=>r[4]==='wind'),'Wind bridge persists')
+
+ // Missão 3: provas de dois elementos em sequência
+ const find3=(t)=>{for(let r=0;r<8;r++)for(let k=8;k<12;k++){let n=r*48+k;state=blank();state.stage=n;generate(n);let o=rooms.find(o=>o.type===t);if(o)return [n,o]}return null}
+ for(let r=0;r<8;r++)for(let k=8;k<12;k++)assert(story[r*48+k]&&story[r*48+k].mission===MISSIONS3[r][0],'Mission 3 authored '+r)
+ let [,o16]=find3(16);resetAction();begin(o16);let gz=points[0]
+ twoCast(gz,1);assert(!gz.ok,'Fire on a dry geyser does nothing');twoCast(gz,0);assert(gz.wet>0);twoTick(6);twoCast(gz,1);assert(!gz.ok,'Water cools down');twoCast(gz,0);twoCast(gz,1);assert(gz.ok,'Water then fire makes steam')
+ for(let q of points){twoCast(q,0);twoCast(q,1)};objective(.02);assert(o16.done,'Three geysers finish the trial')
+ let [,o17]=find3(17);resetAction();begin(o17);let orb=points.find(q=>q.orb),goal=points.find(q=>q.goal),x0=orb.x
+ let behind=(q,t)=>({x:q.x-(t.x-q.x)/dist(q,t)*80,y:q.y-(t.y-q.y)/dist(q,t)*80})
+ twoCast(behind(orb,goal),2);assert.equal(orb.x,x0,'Unlit flame does not move');twoCast(orb,1);assert(orb.lit>0)
+ for(let k=0;k<6&&!orb.ok;k++)twoCast(behind(orb,goal),2);assert(orb.ok&&goal.ok,'Wind carries the lit flame to the altar')
+ let [,o18]=find3(18);resetAction();begin(o18);let blk=points.find(q=>q.block),pl=points.filter(q=>q.plate).sort((a,b)=>dist(a,blk)-dist(b,blk))[0],bx=blk.x
+ twoCast(behind(blk,pl),2);assert.equal(blk.x,bx,'A puddle cannot be pushed');twoCast(blk,0);assert(blk.frozen>0)
+ for(let k=0;k<6&&!blk.ok;k++)twoCast(behind(blk,pl),2);assert(blk.ok&&pl.ok,'Wind pushes the ice block onto the plate')
+ console.log('Mission 3 in all realms: steam, will-o-wisp and ice blocks OK')
  console.log('Missions: trinity seal, braziers, sand runes, wind bridge and stone/wind/ice styles OK')
  // --- Estrelas, revisitas e Nova Campanha+ ---
  state=blank();state.stage=9;generate(9);resetAction();knocks=0
@@ -263,5 +281,20 @@ function checks(){
  awakeT=1;awakeTick(1.1);assert.equal(awakeT,0);assert(!heroFrame(0,0,0))
  state.stage=10;generate(10);resetAction();begin(rooms.find(o=>o.type===1)||portal);for(let q of mobs){q.life=0};let a0=awake;enemies(.02);assert(awake>a0,'Kills charge the meter')
  console.log('Strikes, power FX and Awakening OK')
+{
+ // Tutorial: começa em combate, passos avançam, pular marca o save; avisos de perigo; contra-ataque do guardião.
+ state=blank();assert.equal(state.tut,false);generate(0);assert(rooms[4].type===1&&rooms.filter(o=>o.required).every(o=>o.type!==0),'Sector 1 doable with any hero')
+ rift=null;replay=null;coachStep=0;coachPulsed=false;assert(coachOn());coachTick(.1);assert.equal(COACH[coachStep].id,'pulse')
+ coachPulsed=true;coachTick(.1);assert.equal(COACH[coachStep].id,'kill')
+ coachSkip();assert(state.tut&&!coachOn(),'Skip ends the tutorial')
+ state.tut=false;state.stage=2;assert(!coachOn(),'No tutorial past sector 2');state.stage=0
+ p={x:0,y:0};marks=[{x:10,y:0,r:60,left:.5,hero:0}];assert(threat(),'Mark about to fire is a threat');marks=[{x:10,y:0,r:60,left:2,hero:0}];assert(!threat(),'Fresh mark is not yet a threat');marks=[]
+ let g={x:200,y:0,lunge:{t:.3,a:Math.PI}};mobs=[g];assert(threat()===g,'Lunge aimed at player');g.lunge.a=0;assert(!threat(),'Lunge aimed away');mobs=[]
+ state=blank();state.stage=7;generate(7);resetAction();begin(portal);let b=mobs.find(m=>m.boss);assert(b,'boss')
+ b.inv=0;b.lunge={t:0,run:.01,vx:0,vy:0,x:b.x,y:b.y,a:0};guardian(b,.05,dist(b,p),0);assert(!b.lunge&&b.tired>0,'Boss is tired after a lunge')
+ let x=b.x;guardian(b,.05,dist(b,p),0);assert.equal(b.x,x,'Tired boss stands still')
+ let b2={...b,tired:0,life:100,max:100,armor:0,phase:2,inv:0},b3={...b2,tired:1};hurt(b2,4,0);hurt(b3,4,0);assert((100-b3.life)>(100-b2.life)*1.25,'Counter window +30% damage')
+}
+console.log('Tutorial, danger cues and boss counter window OK')
  console.log('Trio: thorns, ice shortcut, windmill flight ('+mills+' sectors), affinities, trinity and dodges OK')
 }

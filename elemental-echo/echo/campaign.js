@@ -10,10 +10,11 @@ const worlds=[
  ['Coração de Prisma','Dragão do Eclipse','As duas luas se alinharam. Reúna os ecos e liberte o dragão que guarda a última lembrança.',2]
 ]
 const chapters=['Passos paralelos','Vigília','O caminho das luzes','Vozes perdidas','O círculo','Correntes cruzadas','A grande caça','O espelho','Contratempo','Última defesa','Convergência','O guardião']
-const tasks=['Ecos','Caçada','Runas','Resgate','Defesa','Cristais','Ritual','Precisão','Ressonância','Guardião','Ponte de gelo','Sequência de ecos','Selo da Trindade','Braseiros','Tempestade de areia','Ponte de vento']
-const key='ElementalEcho_v1',blank=()=>({v:4,st:'0'.repeat(384),ng:0,sm:0,gfx:0,vib:true,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
+const tasks=['Ecos','Caçada','Runas','Resgate','Defesa','Cristais','Ritual','Precisão','Ressonância','Guardião','Ponte de gelo','Sequência de ecos','Selo da Trindade','Braseiros','Tempestade de areia','Ponte de vento','Vapor','Fogo-fátuo','Blocos de gelo']
+const key='ElementalEcho_v1',blank=()=>({v:5,tut:false,mus:true,st:'0'.repeat(384),ng:0,sm:0,gfx:0,vib:true,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
 let state=blank(),realm,chapter,sector,roads,rooms,active,elapsed,points,shots,waves,marks,trail,echoes,rings,dashTime,dashCD,dx,dy,charge,combo,lastCombo,mode,stageTime,paused=true,prev,saveOK=true
 // v2: setores 4 a 7 viraram a missão autoral. Saves antigos nesses setores perdem só as salas do setor atual.
+// v5: Missão 3 autoral em cada reino (stages r·48+8 a r·48+11), tutorial concluído (tut) e música (mus).
 // v4: missões autorais nos reinos 1 a 7 (setores 4 a 7 de cada reino), estrelas (st), Nova Campanha+ (ng),
 //     marcos de estrelas resgatados (sm), qualidade gráfica (gfx) e vibração (vib).
 // v3: níveis por herói (xp), relíquias (rel, eq), contratos (con) e melhor andar das Fendas (best).
@@ -21,11 +22,12 @@ function migrate(d){
  if(d&&typeof d==='object'&&d.v==null){if(d.stage>=4&&d.stage<=7)d.cleared=[];d.v=2}
  if(d&&typeof d==='object'&&d.v===2)Object.assign(d,{v:3,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0})
  if(d&&typeof d==='object'&&d.v===3){if(d.stage>=48&&d.stage%48>=4&&d.stage%48<=7){d.cleared=[];d.loot=[]}Object.assign(d,{v:4,st:'0'.repeat(384),ng:0,sm:0,gfx:0,vib:true})}
+ if(d&&typeof d==='object'&&d.v===4){if(d.stage%48>=8&&d.stage%48<=11){d.cleared=[];d.loot=[]}Object.assign(d,{v:5,tut:d.stage>0||(d.ng||0)>0,mus:true})}
  return d
 }
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
 function valid(d){
- return d&&d.v===4&&typeof d.st==='string'&&/^[0-3]{384}$/.test(d.st)&&int(d.ng,0,99)&&int(d.sm,0,16)&&int(d.gfx,0,1)&&typeof d.vib==='boolean'&&Array.isArray(d.xp)&&d.xp.length===3&&d.xp.every(x=>Number.isFinite(x)&&x>=0)
+ return d&&d.v===5&&typeof d.tut==='boolean'&&typeof d.mus==='boolean'&&typeof d.st==='string'&&/^[0-3]{384}$/.test(d.st)&&int(d.ng,0,99)&&int(d.sm,0,16)&&int(d.gfx,0,1)&&typeof d.vib==='boolean'&&Array.isArray(d.xp)&&d.xp.length===3&&d.xp.every(x=>Number.isFinite(x)&&x>=0)
   &&Array.isArray(d.rel)&&d.rel.length<=12&&new Set(d.rel).size===d.rel.length&&d.rel.every(i=>int(i,0,11))
   &&Array.isArray(d.eq)&&d.eq.length===2&&d.eq.every(i=>i===-1||d.rel.includes(i))&&(d.eq[0]===-1||d.eq[0]!==d.eq[1])
   &&d.con&&int(d.con.n,0,1e9)&&Array.isArray(d.con.list)&&d.con.list.length<=3&&d.con.list.every(c=>Array.isArray(c)&&c.length===4&&int(c[0],0,5)&&int(c[1],0,2)&&int(c[2],1,99)&&int(c[3],0,99))
@@ -51,7 +53,7 @@ function generate(index){
   let type=order[i]
   if(i===4)type=[0,1,2,3,4,5,1,0,7,4,8,6][chapter]
   if(i===exit)type=hard?9:[1,4,6,8][sector]
-  if(!index)type=i===4?0:i===exit?1:2
+  if(!index)type=i===4?1:i===exit?4:5
   rooms.push({i,x,y,type,required:list.includes(i),done:state.cleared.includes(i),base:pick(3),rot:rnd()*tau})
   land.push([x,y,324,312])
   for(let j=0;j<135;j++){let a=rnd()*tau,r=280*Math.sqrt(rnd());terrain.push([x+r*cos(a),y+r*sin(a),rnd(),rnd()])}
@@ -84,7 +86,7 @@ function checkpoint(o){
  if(o.done)return
  o.done=true;state.cleared.push(o.i);let pay=goldGain(o.required?5:15);if(!o.required){contract(5);contract(3)}
  if(o.secret&&Math.random()<.3)giveRelic(randomRelic());hp=min(maxHP(),hp+3)
- burst(p,'#ffdf70');tone(870);say('Selo restaurado · +'+pay+' ouro · +3 vida',2)
+ burst(p,'#ffdf70');sfx('seal');say('Selo restaurado · +'+pay+' ouro · +3 vida',2)
  openBridge(o);resetAction();save()
  if(o.bridge!=null){bake();say('A ponte de gelo agora é permanente · +'+pay+' ouro',2.5)}
  if(o===portal&&rift)return riftClear()

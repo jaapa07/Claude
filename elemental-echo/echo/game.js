@@ -22,6 +22,7 @@ function camp(next=false){
  btn('Como jogar',()=>guide(()=>camp(next)));btn('Talentos · '+state.gold+' ¤',()=>shop(()=>camp(next)))
  btn('Diário',()=>journal(()=>camp(next)));btn('Progresso',()=>storage(()=>camp(next)))
  moreButtons(()=>camp(next))
+ if(coachOn())btn('Pular tutorial',()=>{coachSkip();camp(next)},false,true)
 }
 function pause(){
  if(paused)return
@@ -37,8 +38,10 @@ function guide(back){
  btn('Aqua desacelera. Faísca queima. Vento empurra. Misture pulsos no mesmo inimigo. Quatro combos ativam Eclipse. Os três elementos no mesmo alvo em 2,7 s causam a Trindade.',back,false,true)
  btn('O ponto colorido na barra de vida e o retrato aceso mostram o herói eficaz (×1,5). Cada criatura resiste a outro elemento (×0,6).',back,false,true)
  btn('Esquivas: Aqua desacelera ao redor, Faísca deixa brasas e Vento vai mais longe e desfaz projéteis. No mapa, Aqua congela lagos, Faísca queima espinhos e Vento gira moinhos.',back,false,true)
+ btn('Perigo: o botão Esquiva pisca em vermelho e setas na borda apontam ataques fora da tela. Depois da investida, o guardião fica cansado: contra-ataque para +30% de dano.',back,false,true)
  btn(state.easy?'Dificuldade atual • leve':'Dificuldade atual • normal',()=>{state.easy=!state.easy;hp=maxHP();guide(back)},false,true)
- btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;guide(back)})
+ btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;if(state.audio)audioResume();guide(back)})
+ btn(state.mus!==false?'Música ligada':'Música desligada',()=>{state.mus=state.mus===false;guide(back)})
  btn(state.vib?'Vibração ligada':'Vibração desligada',()=>{state.vib=!state.vib;buzz(40);guide(back)})
  btn(state.gfx===1?'Gráficos · leve (mais FPS)':'Gráficos · completo (luz e sombras)',()=>{state.gfx=state.gfx===1?0:1;resize();guide(back)},false,true)
  btn(iosBrowser?'Tela cheia: no iPhone, Compartilhar › Adicionar à Tela de Início':'Tela cheia (F)',toggleFull,false,true)
@@ -90,7 +93,7 @@ window.onblur=clearInput
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms
- pollPad(dt)
+ pollPad(dt);musicTick()
  if(!paused){if(keys[' '])attack();step(dt);draw();perfWatch(dt)}
  requestAnimationFrame(loop)
 }

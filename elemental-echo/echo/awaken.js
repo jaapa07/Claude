@@ -24,7 +24,7 @@ function awaken(){
  awake=0;awakeT=AWAKE_TIME;immune=max(immune,1.2)
  swingStart(2);fxAt(p,hero,2,1.6,0,.7)
  for(let m of mobs)if(dist(m,p)<260)hurt(m,6,-1)
- burst(p,'#ffffff');shake(9);buzz(90);tone(1500)
+ burst(p,'#ffffff');shake(9);buzz(90);sfx('awaken')
  say(['Aqua','Faísca','Vento'][hero]+' despertou! O trio ganha +60% de dano e mais alcance por 12 s.',2.6)
 }
 // Golpes: pulsos seguidos alternam corte e retorno. Trindade, Eclipse e Despertar usam o especial.
@@ -40,8 +40,9 @@ function facing(){return atan2(cos(dir*tau/8),-sin(dir*tau/8))}
 // Efeitos animados. Cada um toca os 12 quadros da sequência no tempo dado.
 function fxAt(o,h,act,scale,rot,dur){if(anims.length<40)anims.push({x:o.x,y:o.y,h,act,s:scale,rot,t:0,d:dur})}
 function pulseFx(o,i,range,ghost){fxAt({x:o.x,y:o.y},i,4,range/66,0,ghost?.32:.4);let a=anims[anims.length-1];if(a){a.ground=true;a.ghost=ghost}}
-function hitFx(m,i){if(anims.filter(a=>a.act===4&&a.small).length<6){fxAt({x:m.x,y:m.y-40},i,4,.55,Math.random()*tau,.3);anims[anims.length-1].small=true}}
-function dodgeFx(){fxAt({x:p.x,y:p.y-40},hero,3,1.1,atan2(dy,dx),.34);swingStart(3)}
+let lastHitSfx=-1
+function hitFx(m,i){if(clock-lastHitSfx>.08){lastHitSfx=clock;sfx('hit',i)}if(anims.filter(a=>a.act===4&&a.small).length<6){fxAt({x:m.x,y:m.y-40},i,4,.55,Math.random()*tau,.3);anims[anims.length-1].small=true}}
+function dodgeFx(){sfx('dodge');fxAt({x:p.x,y:p.y-40},hero,3,1.1,atan2(dy,dx),.34);swingStart(3)}
 function specialFx(o,i){fxAt({x:o.x,y:o.y-40},i,2,1.1,0,.55)}
 function awakeTick(dt){
  if(awakeT>0){awakeT-=dt;if(awakeT<=0){awakeT=0;say('O Despertar terminou.',1.4)}}

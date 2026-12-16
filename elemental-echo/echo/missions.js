@@ -67,9 +67,11 @@ function missionStart(o){
  if(mode===13){points=Array.from({length:3},(_,i)=>{let a=o.rot+tau*i/3;return {...at(o,150*cos(a),145*sin(a)),id:1,lit:0,ok:false,brazier:true}});spawn(2)}
  if(mode===14){points=Array.from({length:4},(_,i)=>{let a=o.rot+tau*i/4;return {...at(o,152*cos(a),146*sin(a)),id:(i+o.base)%3,open:0,ok:false}});spawn(1)}
  if(mode===15)buildWind(o)
+ if(mode>=16)twoStart(o)
 }
 function missionCast(o,i,range){
  if(!active)return
+ if(mode>=16)return twoCast(o,i)
  if(mode===12){let q=points[0];if(q&&!q.ok&&dist(o,q)<=range+30){q.hits[i]=clock;burst(q,colors[i])
   if(q.hits.every(t=>clock-t<triWindow())){q.hits=[-9,-9,-9];q.n++;tone(1320);shake(5);say('Selo da Trindade · '+q.n+'/'+q.goal,1.6);if(q.n>=q.goal)q.ok=true;else spawn(1)}}}
  if(mode===13){
@@ -82,6 +84,7 @@ function missionCast(o,i,range){
  if(mode===15&&i===2&&shore&&dist(o,shore)<=range){if(windOn<=0)say('A corrente de vento subiu! Entre nela.',1.8);windOn=6}
 }
 function missionObjective(dt){
+ if(mode>=16)return twoTick(dt)
  if(mode===13)for(let q of points){q.lit-=dt;q.ok=q.lit>0}
  if(mode===14){
   for(let q of points)q.open-=dt
@@ -96,6 +99,7 @@ function missionObjective(dt){
 }
 function missionFloor(){
  if(!active)return
+ if(mode>=16)return twoFloor()
  if(mode===12){let q=points[0];if(!q)return
   fade(q.x,q.y-50,80,'#ffffff55')
   for(let i=0;i<3;i++){let on=clock-q.hits[i]<triWindow(),a=-tau/4+i*tau/3
@@ -113,9 +117,131 @@ function missionDecor(){
  return list
 }
 function missionHint(){
+ if(mode>=16)return twoHint()
  if(mode===12){let q=points[0];return q?'Toque o cristal com Aqua, Faísca e Vento em sequência rápida (ecos contam) · '+q.n+'/'+q.goal:''}
  if(mode===13)return 'Faísca acende os braseiros. Vento espalha o fogo. Aqua apaga. Mantenha os três acesos · '+points.filter(q=>q.ok).length+'/3'
  if(mode===14){let q=points.find(q=>!q.ok);return q?(q.open>0?'Pise na runa com '+names[q.id]+' antes que a areia volte.':'A areia cobre a runa. Use o pulso de Vento para varrer.'):''}
  if(mode===15)return windOn>0?'Entre na corrente verde na beira.':'Use o pulso de Vento sobre o círculo verde da beira para erguer a corrente.'
+ return ''
+}
+// --- Missão 3 autoral de cada reino (stages r·48+8 a r·48+11): provas que pedem dois elementos em sequência.
+// 16 Vapor: Aqua enche o gêiser, depois Faísca ferve a água (vapor permanente).
+// 17 Fogo-fátuo: Faísca acende a chama, depois Vento sopra a chama até o altar.
+// 18 Blocos de gelo: Aqua congela a poça, depois Vento empurra o bloco até a placa.
+// [missão, NPC, estilo da ponte, provas A e B, nomes, textos, falas, epílogo]. Os mapas usam TPL[(s+2)%4] e saídas próprias.
+const EXIT3=[1,6,8,4]
+const MISSIONS3=[
+ ['O Gêiser Adormecido','Iara','wind',[[16],[18,17],[16,18],[17,16]],
+  ['Fontes congeladas','O sopro do vale','Blocos de neve','A trilha aberta'],
+  ['O lobo fugiu, mas deixou o vale congelado. Os gêiseres de Alvorada dormem sob o gelo: Aqua enche cada um de água e Faísca ferve até virar vapor.','No vale sul, uma chama azul guia os viajantes. Faísca acende a chama e o pulso de Vento sopra até o altar. Na ilha norte, o gelo pede outro truque.','As poças da aldeia podem virar blocos de gelo com Aqua. Vento empurra cada bloco até as placas antigas que abrem a trilha.','A trilha para o norte está quase livre. Reacenda o fogo-fátuo, acorde o último gêiser e defenda a aldeia da matilha.'],
+  [['Iara: Os gêiseres dormem. Aqua enche de água, depois Faísca ferve.','Iara: Fogo num gêiser seco não faz nada. Primeiro a água!','Iara: A água esfria rápido. Faísca precisa chegar logo depois.'],['Iara: A chama do vale só voa acesa. Faísca acende, Vento sopra.','Iara: Sopre de trás da chama para empurrar na direção certa.','Iara: As poças do norte congelam com Aqua. Depois Vento empurra o bloco.'],['Iara: Cada placa espera um bloco de gelo.','Iara: Se o bloco derreter antes da placa, congele de novo.','Iara: Um eco de Aqua pode congelar enquanto Vento empurra.'],['Iara: Primeiro a chama, depois o gêiser. Os três precisam trabalhar juntos.','Iara: A matilha vem em ondas no fim. Fique perto da saída.','Iara: Depois daqui, o norte inteiro espera por vocês.']],
+  'O vapor dos gêiseres derrete a trilha norte. Iara sorri: Alvorada respira de novo.'],
+ ['A Fornalha Fria','Brasa','stone',[[17],[16,18],[17,16],[18,17]],
+  ['A chama perdida','Caldeiras rachadas','O molde de gelo','O último fole'],
+  ['A grande fornalha apagou. Brasa precisa da chama-mãe: Faísca acende o fogo-fátuo e Vento sopra a chama até o altar da forja.','As caldeiras secaram e racharam. Aqua enche de água e Faísca ferve: o vapor move as engrenagens. Os moldes pedem blocos de gelo.','Para temperar o metal, a forja usa gelo. Aqua congela a água dos moldes e Vento empurra os blocos até as placas.','O fole da forja precisa de vento e de fogo. Leve a chama até o altar, empurre o gelo para o lugar e defenda a forja.'],
+  [['Brasa: A chama-mãe só se move acesa. Faísca, acenda!','Brasa: Vento, sopre de trás da chama. Ela voa para longe de você.','Brasa: Se apagar no caminho, acenda de novo.'],['Brasa: Caldeira seca não ferve. Aqua primeiro, Faísca logo depois.','Brasa: Os moldes do norte viram blocos de gelo com Aqua.','Brasa: Empurre os blocos com Vento até as placas.'],['Brasa: O gelo derrete rápido perto da lava. Seja ligeiro.','Brasa: Um eco de Aqua pode manter o bloco congelado.','Brasa: A chama do canto também precisa chegar ao altar.'],['Brasa: Gelo nas placas e fogo no altar. Depois, aguentem a onda.','Brasa: Os ferreiros contam com vocês.','Brasa: A forja já está quente. Falta pouco.']],
+  'A fornalha ruge outra vez. Brasa martela o primeiro aço em semanas: três lâminas com as cores do trio.'],
+ ['O Pântano de Vapor','Musgo','ice',[[16],[17,16],[18,17],[16,18]],
+  ['Brejo frio','Luzes do pântano','Raízes presas','O coração do brejo'],
+  ['O brejo esfriou e as plantas murcharam. Musgo pede vapor: Aqua enche as fontes de lama e Faísca ferve a água.','Luzes dançam sobre o pântano. Uma delas é a chama-guia: Faísca acende, Vento leva até o altar de musgo.','Raízes prenderam as placas antigas. Blocos de gelo empurrados por Vento pesam o bastante para abrir caminho.','O coração do brejo precisa de calor e de peso. Vapor nos gêiseres, gelo nas placas e calma no ritual.'],
+  [['Musgo: As fontes estão frias. Água de Aqua, depois o fogo de Faísca.','Musgo: Vapor faz as plantas acordarem.','Musgo: Os espinhos não estão aqui, mas a lama atrasa.'],['Musgo: A chama-guia só voa acesa.','Musgo: Sopre devagar, Vento. Ela foge de você.','Musgo: Os gêiseres do sul também pedem vapor.'],['Musgo: As placas pedem peso. Gelo serve.','Musgo: Congele a poça e empurre com Vento.','Musgo: A chama do canto precisa do altar.'],['Musgo: Gêiseres primeiro, depois as placas.','Musgo: O ritual da saída pede o pulso de cada herói.','Musgo: A mata está ouvindo.']],
+  'O vapor quente sobe e as flores do brejo abrem ao mesmo tempo. Musgo planta uma semente para cada herói.'],
+ ['Miragens','Duna','wind',[[17],[16,17],[18,16],[17,18]],
+  ['A chama no deserto','Oásis seco','Pedras de gelo','O portão das miragens'],
+  ['No deserto, uma chama falsa engana os viajantes. A verdadeira obedece ao trio: Faísca acende e Vento sopra até o altar.','O oásis secou. Aqua enche as fontes, Faísca ferve, e o vapor revela o caminho escondido.','As placas do templo pedem peso frio. Aqua congela as poças e Vento empurra os blocos antes que derretam ao sol.','O portão das miragens só abre com chama, vapor e gelo. Depois, os saqueadores atacam.'],
+  [['Duna: Só a chama acesa voa com o vento.','Duna: Empurre de trás. A chama vai para o lado contrário a você.','Duna: As miragens não queimam. A chama verdadeira brilha laranja.'],['Duna: Fonte seca não ferve. Aqua primeiro.','Duna: O vapor mostra o caminho. Faísca logo depois da água.','Duna: A chama do norte também precisa ir ao altar.'],['Duna: O sol derrete o gelo depressa.','Duna: Congele e empurre na mesma hora.','Duna: Um eco pode congelar enquanto você sopra.'],['Duna: Chama no altar e gelo nas placas.','Duna: O portão se abre, mas os saqueadores vêm em ondas.','Duna: Fique de olho nas costas.']],
+  'O portão se abre e a miragem vira um oásis de verdade. Duna enche três cantis e entrega um a cada herói.'],
+ ['Correntes de Gelo','Brisa','ice',[[18],[17,18],[16,17],[18,16]],
+  ['Ilhas pesadas','A chama do farol','Nuvens frias','O moinho do céu'],
+  ['As ilhas perderam o equilíbrio. Placas antigas precisam de peso: Aqua congela as poças e Vento empurra os blocos.','O farol das ilhas apagou. Faísca acende a chama-guia e Vento sopra até o altar do farol.','Nuvens frias cobrem os gêiseres. Aqua enche, Faísca ferve: o vapor sustenta as ilhas.','O grande moinho do céu pede tudo de uma vez: gelo nas placas, vapor nos gêiseres e coragem na saída.'],
+  [['Brisa: Cada placa espera um bloco. Aqua congela, Vento empurra.','Brisa: Cuidado para o bloco não cair da ilha.','Brisa: Empurre de perto, Vento.'],['Brisa: O farol precisa da chama-guia.','Brisa: Faísca acende, Vento sopra até o altar.','Brisa: Os blocos do norte pedem placas.'],['Brisa: Os gêiseres sustentam as ilhas.','Brisa: Aqua enche, Faísca ferve, rápido.','Brisa: A chama do canto ainda está apagada.'],['Brisa: Gelo, vapor e depois a ressonância.','Brisa: Misturem os pulsos nos inimigos.','Brisa: Quase lá. Ouço o moinho girar.']],
+  'O moinho do céu gira e as ilhas voltam a flutuar estáveis. Brisa amarra uma fita verde no pulso de Vento.'],
+ ['Fogos-fátuos','Lume','wind',[[17],[17,16],[18,17],[16,17]],
+  ['Luzes perdidas','O gêiser escuro','Gelo sem luar','A procissão'],
+  ['Na Noite Boreal, os fogos-fátuos guiam as almas para casa. Faísca reacende cada chama e Vento sopra até os altares.','Gêiseres escuros esfriaram o lago. Aqua enche, Faísca ferve, e o vapor reflete a aurora.','Sem luar, as placas da vila afundaram. Blocos de gelo empurrados por Vento as levantam de novo.','A procissão das luzes precisa de vapor e de chama. Depois, as sombras tentam apagá-la.'],
+  [['Lume: As luzes estão apagadas. Faísca acende.','Lume: Vento leva a chama ao altar. Sopre de trás.','Lume: Se apagar na escuridão, acenda de novo.'],['Lume: O gêiser escuro precisa de água e fogo.','Lume: O vapor reflete a aurora no lago.','Lume: Mais uma chama espera no norte.'],['Lume: As placas afundaram. Gelo pesa.','Lume: Aqua congela, Vento empurra.','Lume: A chama do canto ilumina o caminho.'],['Lume: Vapor e chama para a procissão.','Lume: As sombras atacam no fim. Defendam as luzes.','Lume: Obrigado, trio. A noite está mais clara.']],
+  'Os fogos-fátuos sobem juntos e formam uma aurora nova. Lume diz que um deles tinha o rosto de um quarto viajante.'],
+ ['O Mecanismo','Escriba','ice',[[18],[16,18],[17,18],[16,17]],
+  ['Engrenagens de pedra','Caldeiras antigas','O selo de chama','O mecanismo desperta'],
+  ['Sob o Rochedo existe uma máquina antiga. As placas de pedra pedem peso: Aqua congela as poças e Vento empurra os blocos.','As caldeiras do mecanismo secaram. Aqua enche, Faísca ferve, e o vapor faz as engrenagens girarem.','O selo de chama guarda a câmara central. Faísca acende a chama e Vento sopra até o altar.','O mecanismo desperta inteiro. Vapor, chama e precisão: depois, as estátuas acordam.'],
+  [['Escriba: As placas pedem peso. Gelo serve.','Escriba: Aqua congela a poça. Vento empurra o bloco.','Escriba: Anotei tudo: o gelo derrete em alguns segundos.'],['Escriba: Caldeira seca não ferve.','Escriba: Aqua primeiro, Faísca logo depois.','Escriba: Os blocos do norte também pedem placas.'],['Escriba: A chama só voa acesa.','Escriba: Vento sopra de trás.','Escriba: O gelo das placas ainda falta.'],['Escriba: Vapor e chama movem o mecanismo.','Escriba: Os círculos de ressonância pedem pulsos misturados.','Escriba: A inscrição final está quase legível.']],
+  'O mecanismo gira e revela uma câmara com três estátuas: Aqua, Faísca e Vento, esculpidas há séculos.'],
+ ['O Coração Dividido','Íris','stone',[[16],[17,18],[18,16],[17,16]],
+  ['Vapor de prisma','A chama dupla','Gelo de luz','O coração reunido'],
+  ['O prisma se partiu em pedaços. Cada pedaço pede dois elementos. Primeiro, vapor: Aqua enche e Faísca ferve.','A chama dupla só passa pelo prisma soprada por Vento. Faísca acende e Vento leva. Os blocos de luz pedem gelo.','Blocos de gelo refletem a luz até as placas. Aqua congela, Vento empurra, e os gêiseres terminam o caminho.','O coração do prisma quer chama e vapor juntos. Depois, a defesa final antes do dragão.'],
+  [['Íris: Vapor primeiro. Água de Aqua, fogo de Faísca.','Íris: Cada pedaço do prisma pede dois elementos.','Íris: A ordem importa.'],['Íris: A chama dupla voa com Vento.','Íris: As poças do norte viram gelo com Aqua.','Íris: Empurre o gelo até as placas.'],['Íris: O gelo reflete a luz.','Íris: Os gêiseres do sul ainda dormem.','Íris: Ecos ajudam a manter tudo ao mesmo tempo.'],['Íris: Chama no altar, vapor nos gêiseres.','Íris: Depois, aguentem as ondas.','Íris: O dragão sente o coração batendo de novo.']],
+  'O coração do prisma volta a bater. No reflexo, o trio vê o caminho até o dragão.']
+]
+for(let r=0;r<8;r++){
+ let [title,npc,style,trials,names_,texts,lines,outro]=MISSIONS3[r]
+ for(let s=0;s<4;s++){
+  let T=TPL[(s+2)%4],rooms_={},[A,B]=trials[s],[br,to,req]=T.bridge,bt=style==='wind'?15:10
+  rooms_[T.A]={type:A,req:1}
+  if(T.B!=null&&B!=null)rooms_[T.B]={type:B,req:1}
+  rooms_[br]={type:bt,bridge:to,req}
+  rooms_[T.exit[0]]={type:EXIT3[s],end:1}
+  rooms_[T.secret]={type:[7,5,7,5][s],secret:1}
+  story[r*48+8+s]={mission:title,npc,style,name:names_[s],text:texts[s],roads:T.roads,rooms:rooms_,lines:lines[s],thorns:[],...(s===3?{outro}:{})}
+ }
+}
+// Provas de dois elementos.
+function pushFrom(o,q,d,room){
+ let L=max(1,dist(o,q)),x=q.x+(q.x-o.x)/L*d,y=q.y+(q.y-o.y)/L*d,R=hypot(x-room.x,(y-room.y)*1.04)
+ if(R>255){x=room.x+(x-room.x)*255/R;y=room.y+(y-room.y)*255/R}
+ q.x=x;q.y=y
+}
+function twoStart(o){
+
+ if(mode===16){points=[0,1,2].map(k=>{let a=o.rot+tau*k/3;return {...at(o,205*cos(a),190*sin(a)),id:0,geyser:true,wet:0,ok:false}});spawn(2)}
+ if(mode===17){let a=o.rot;points=[{...at(o,-170*cos(a),-150*sin(a)),id:1,orb:true,lit:0,ok:false},{...at(o,195*cos(a),180*sin(a)),id:2,goal:true,ok:false}];spawn(1)}
+ if(mode===18){let a=o.rot;points=[0,1].flatMap(k=>{let b=a+k*Math.PI;return [{...at(o,95*cos(b+.9),90*sin(b+.9)),id:0,block:true,frozen:0,ok:false},{...at(o,225*cos(b),210*sin(b)),id:2,plate:true,ok:false}]});spawn(1)}
+ for(let q of points)for(let k=0;k<10&&!free(q.x,q.y);k++){q.x=o.x+(q.x-o.x)*.9;q.y=o.y+(q.y-o.y)*.9}
+}
+
+function twoCast(o,i){
+ if(mode===16)for(let q of points){
+  if(q.ok||dist(o,q)>95)continue
+  if(i===0){q.wet=5;burst(q,colors[0])}
+  if(i===1){if(q.wet>0){q.ok=true;burst(q,'#ffffff');sfx('seal');say('Vapor! O gêiser acordou.',1.4)}else if(clock-(q.note??-9)>2){q.note=clock;say('Gêiser seco. Primeiro a água de Aqua.',1.6)}}
+ }
+ if(mode===17){let q=points.find(q=>q.orb),g=points.find(q=>q.goal);if(!q||q.ok)return
+  if(i===1&&dist(o,q)<=110){if(q.lit<=0)burst(q,'#ffa84a');q.lit=8}
+  if(i===2&&dist(o,q)<=135){if(q.lit>0){pushFrom(o,q,150,active);burst(q,'#d6ffb0')}else if(clock-(q.note??-9)>2){q.note=clock;say('A chama está apagada. Faísca acende primeiro.',1.6)}}
+  if(dist(q,g)<60){q.ok=g.ok=true;q.x=g.x;q.y=g.y;sfx('seal');say('A chama chegou ao altar!',1.6)}
+ }
+ if(mode===18)for(let q of points){
+  if(!q.block||q.ok)continue
+  if(i===0&&dist(o,q)<=95){if(q.frozen<=0)burst(q,colors[0]);q.frozen=11}
+  if(i===2&&dist(o,q)<=130){if(q.frozen>0){pushFrom(o,q,140,active)}else if(clock-(q.note??-9)>2){q.note=clock;say('É só uma poça. Aqua congela primeiro.',1.6)}}
+  let pl=points.find(r=>r.plate&&!r.ok&&dist(r,q)<52)
+  if(pl&&q.frozen>0){q.ok=pl.ok=true;q.x=pl.x;q.y=pl.y;sfx('seal');burst(pl,'#bff2ff')}
+ }
+}
+function twoTick(dt){
+ if(mode===16)for(let q of points)q.wet-=dt
+ if(mode===17)for(let q of points)if(q.orb&&!q.ok)q.lit-=dt
+ if(mode===18)for(let q of points)if(q.block&&!q.ok)q.frozen-=dt
+}
+function twoFloor(){
+ if(mode===16)for(let q of points){
+  oval(q.x,q.y,52,28,'#4b3a2c');oval(q.x,q.y-2,44,22,q.ok?'#e9f7ff':q.wet>0?'#3fa8ff':'#6b5644')
+  if(q.ok)for(let k=0;k<4;k++){let t=(clock*.8+k/4)%1;c.globalAlpha=1-t;oval(q.x+sin(clock*2+k)*10,q.y-30-t*120,16+t*26,12+t*18,'#ffffff');c.globalAlpha=1}
+  else if(q.wet>0){c.beginPath();c.arc(q.x,q.y,58,-tau/4,-tau/4+tau*q.wet/5);c.strokeStyle='#bfe9ff';c.lineWidth=3;c.stroke()}
+ }
+ if(mode===17)for(let q of points){
+  if(q.goal){circle(q.x,q.y,50,q.ok?'#ffe27a':colors[2],4);oval(q.x,q.y,36,20,'#2c3e2a99');textAt('Altar',q.x,q.y+5,'#e7ffd7',13)}
+  if(q.orb){let on=q.lit>0||q.ok,f=1+.12*sin(clock*14);if(on){fade(q.x,q.y-44,70*f,'#ffa04acc');oval(q.x,q.y-44,15*f,19*f,'#fff1b0')}else{oval(q.x,q.y-40,14,17,'#5b6a7e');textAt('Faísca',q.x,q.y+12,colors[1],12)}shadow(q.x,q.y,18)
+   if(q.lit>0&&!q.ok){c.beginPath();c.arc(q.x,q.y,30,-tau/4,-tau/4+tau*q.lit/8);c.strokeStyle='#ffd59a';c.lineWidth=3;c.stroke()}}
+ }
+ if(mode===18)for(let q of points){
+  if(q.plate){box(q.x-40,q.y-24,80,48,q.ok?'#7fd9a8':'#8a8f99');box(q.x-32,q.y-18,64,36,q.ok?'#a8f0c8':'#a6abb5')}
+  if(q.block){if(q.frozen>0||q.ok){poly('#bff2ff',q.x-34,q.y-6,q.x,q.y-24,q.x+34,q.y-6,q.x,q.y+12);poly('#e9fbff',q.x-34,q.y-6,q.x,q.y-24,q.x,q.y-64,q.x-34,q.y-46);poly('#8fd3ec',q.x+34,q.y-6,q.x,q.y+12,q.x,q.y-28,q.x+34,q.y-46);poly('#f4fdff',q.x-34,q.y-46,q.x,q.y-64,q.x+34,q.y-46,q.x,q.y-28)}
+   else{oval(q.x,q.y,40,20,'#3fa8ffaa');textAt('Aqua',q.x,q.y+5,'#e1f4ff',12)}}
+ }
+}
+function twoHint(){
+ if(mode===16)return 'Aqua enche o gêiser de água, depois Faísca ferve. Fogo num gêiser seco não funciona · '+points.filter(q=>q.ok).length+'/3'
+ if(mode===17){let q=points.find(q=>q.orb);return q&&q.lit>0?'Sopre a chama com Vento: ela voa para o lado oposto a você. Leve até o altar.':'Acenda a chama com Faísca. Depois o pulso de Vento sopra a chama até o altar.'}
+ if(mode===18)return 'Aqua congela a poça. Vento empurra o bloco até a placa cinza antes que derreta · '+points.filter(q=>q.plate&&q.ok).length+'/2'
  return ''
 }

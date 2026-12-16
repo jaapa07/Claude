@@ -27,10 +27,11 @@ dialog{padding:0;max-height:90dvh;overflow:auto;width:min(480px,94vw);box-shadow
 #wake{right:calc(max(4%,env(safe-area-inset-right)) + 12px);bottom:calc(16% + 94px)}
 #wake[hidden]{display:none}#stick{transition:opacity .2s}#stick.float{opacity:.85}
 @media(max-height:500px){#pulse{width:70px;height:70px}#dash,#wake{width:56px;height:56px;font-size:9.5px}#dash{right:calc(4% + 78px)}#wake{bottom:calc(16% + 78px)}#notice{top:auto;bottom:calc(max(9px,env(safe-area-inset-bottom)) + 60px);max-width:55%}}}
+#coach{position:absolute;left:50%;transform:translateX(-50%);top:calc(max(6px,env(safe-area-inset-top)) + 150px);width:min(520px,90vw);background:#2a2350f0;border:2px solid #ffe27a;border-radius:16px;padding:10px 14px;font-size:15px;text-align:center;pointer-events:none;z-index:2;box-shadow:0 6px 24px #0008}.coach{box-shadow:0 0 0 4px #ffe27a,0 0 22px 8px #ffe27aaa!important;animation:pulse .8s infinite alternate}#dash.warn{border:2px solid #ff5a4a;box-shadow:0 0 0 4px #ff5a4a88,0 0 20px 6px #ff5a4aaa;animation:pulse .35s infinite alternate}@media(max-height:500px){#coach{top:auto;bottom:calc(max(9px,env(safe-area-inset-bottom)) + 62px);font-size:13px;width:min(470px,56vw)}}
 #notice.loading{top:45%;bottom:auto;font-size:16px}
 </style>
 <canvas id="game"></canvas><header><button id="menu"><small id="zone"></small><b id="place"></b> ☰</button><div class="panel"><span id="hp"></span><br><span id="count"></span><div id="bar"><div id="fill"></div></div></div><button id="full" title="Tela cheia" aria-label="Tela cheia">⛶</button></header>
-<div id="quest"></div><div id="notice" class="loading">Carregando o jogo…</div><div id="stick"><div id="nub"></div></div><button id="pulse">✦<small>Pulso</small></button><button id="dash">Esquiva</button><button id="wake" hidden>Despertar</button><footer id="party"></footer>
+<div id="quest"></div><div id="coach" hidden></div><div id="notice" class="loading">Carregando o jogo…</div><div id="stick"><div id="nub"></div></div><button id="pulse">✦<small>Pulso</small></button><button id="dash">Esquiva</button><button id="wake" hidden>Despertar</button><footer id="party"></footer>
 <dialog id="modal"><canvas id="banner" width="720" height="284"></canvas><div id="inner"><small id="sub"></small><h2 id="title"></h2><p id="help"></p><div id="maps"></div><button id="resume">Jogar</button></div></dialog>
 <input hidden type=file id="file" accept=".json">
 <script>let $=s=>document.getElementById(s),cv=$('game'),c=cv.getContext('2d'),img=new Image(),tau=Math.PI*2,{sin,cos,hypot,atan2,round,abs,min,max}=Math
@@ -38,7 +39,6 @@ const names=['Aqua','Faísca','Vento'],colors=['#65edff','#ff815a','#b1ff78']
 let w,h,z,lv=0,hero=0,clock=0,last=0,p,walk,dir,keys={},sx=0,sy=0,stuff,land,mobs,gems,portal,terrain,t,seed,hp=3,immune=0,cd=0,ring,fx=[],until=0,done=[[],[],[]],audio,won=false
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 function say(txt,d=3){$('notice').textContent=txt;until=clock+d}
-function tone(f){if(!state.audio)return;try{audio??=new AudioContext();let a=audio.createOscillator(),b=audio.createGain();a.frequency.value=f;b.gain.value=.08;b.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.25);a.connect(b).connect(audio.destination);a.start();a.stop(audio.currentTime+.26)}catch{}}
 function oval(x,y,a,b,col){c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=col;c.fill()}
 function line(x,y,X,Y,col,l){c.strokeStyle=col;c.lineWidth=l;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
 function poly(col,...a){c.fillStyle=col;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
@@ -172,6 +172,119 @@ function air(){
  let shade=c.createRadialGradient(w/2,h/2,min(w,h)*.34,w/2,h/2,hypot(w,h)*.54);shade.addColorStop(0,'#13203400');shade.addColorStop(1,'#17263e54');box(0,0,w,h,shade)
 }
 function burst(o,col){for(let j=0;j<16;j++)fx.push({x:o.x,y:o.y-28,a:j*tau/16,r:0,col})}
+</script><script>// Som e música gerados em tempo real (Web Audio), sem arquivos: o jogo continua um HTML único e offline.
+// Música: um tema por reino (escala, andamento e timbre), com camadas que entram no combate e no chefe.
+// Efeitos: sfx(nome, herói) para pulso, golpe, esquiva, dano, selo, combo, Trindade, Despertar, chefe e baú.
+// state.audio liga/desliga tudo; state.mus liga/desliga só a música.
+let AC=null,bus=null,musT=0,musStep=0,musBar=0,musRealm=-1,musOn=false
+const SCALES={pent:[0,2,4,7,9],minp:[0,3,5,7,10],dor:[0,2,3,5,7,9,10],phr:[0,1,4,5,7,8,10],lyd:[0,2,4,6,7,9,11],min:[0,2,3,5,7,8,10],whole:[0,2,4,6,8,10]}
+// [nota base (Hz), escala, bpm, timbre da melodia, progressão (graus), cor do pad]
+const THEMES=[
+ [146.8,'pent',84,'bell',[0,3,4,2],'sine'],
+ [164.8,'phr',96,'pluck',[0,1,0,5],'sawtooth'],
+ [196.0,'dor',78,'marimba',[0,3,4,3],'triangle'],
+ [220.0,'phr',90,'pluck',[0,1,4,1],'sawtooth'],
+ [130.8,'lyd',88,'flute',[0,4,1,4],'sine'],
+ [185.0,'min',70,'glass',[0,5,3,4],'sine'],
+ [146.8,'dor',80,'marimba',[0,6,3,4],'triangle'],
+ [123.5,'whole',100,'glass',[0,2,4,1],'sawtooth']
+]
+function audioInit(){
+ if(AC||!state.audio)return AC
+ try{
+  AC=new (window.AudioContext||window.webkitAudioContext)()
+  let m=AC.createGain();m.gain.value=1;m.connect(AC.destination)
+  let comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(m)
+  let music=AC.createGain();music.gain.value=1.5;music.connect(comp)
+  let fx=AC.createGain();fx.gain.value=2.2;fx.connect(comp)
+  // Eco simples para dar espaço à música.
+  let dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.33;fb.gain.value=.32;wet.gain.value=.28
+  music.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(comp)
+  bus={m,music,fx,comp}
+  audio=AC
+ }catch{AC=null}
+ return AC
+}
+function audioResume(){if(audioInit()&&AC.state==='suspended')AC.resume().catch(()=>{})}
+function env(g,t,a,peak,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function osc(type,f,t,dur,peak,out,a=.005,detune=0){
+ let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.detune.value=detune
+ env(g,t,a,peak,dur);o.connect(g).connect(out);o.start(t);o.stop(t+a+dur+.05);return o
+}
+let noiseBuf=null
+function noise(t,dur,peak,out,type='bandpass',f=1200,q=1,f2=null){
+ noiseBuf??=(()=>{let b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})()
+ let s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=noiseBuf;fl.type=type;fl.frequency.setValueAtTime(f,t);fl.Q.value=q
+ if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur)
+ env(g,t,.004,peak,dur);s.connect(fl).connect(g).connect(out);s.start(t);s.stop(t+dur+.05)
+}
+// Sino suave no lugar do bipe antigo: todas as chamadas a tone() continuam funcionando.
+function tone(f){
+ if(!state.audio||!audioInit())return
+ let t=AC.currentTime;osc('sine',f,t,.32,.12,bus.fx);osc('sine',f*2.01,t,.18,.04,bus.fx)
+}
+function sfx(name,h=0){
+ if(!state.audio||!audioInit())return
+ let t=AC.currentTime,o=bus.fx
+ switch(name){
+  case 'pulse':
+   if(h===0){let s=osc('sine',880,t,.22,.16,o);s.frequency.exponentialRampToValueAtTime(330,t+.2);noise(t,.18,.05,o,'bandpass',2400,4,700)}
+   if(h===1){let s=osc('sawtooth',160,t,.2,.09,o);s.frequency.exponentialRampToValueAtTime(70,t+.2);noise(t,.22,.14,o,'highpass',1800,.7)}
+   if(h===2){noise(t,.3,.16,o,'bandpass',500,2,3200);osc('triangle',520,t,.16,.05,o).frequency.exponentialRampToValueAtTime(900,t+.15)}
+   break
+  case 'hit':noise(t,.07,.08,o,'lowpass',900,1);osc('square',140+h*40,t,.06,.04,o);break
+  case 'dodge':noise(t,.22,.1,o,'bandpass',900,1.5,2600);break
+  case 'hurt':{let s=osc('sine',180,t,.25,.25,o);s.frequency.exponentialRampToValueAtTime(60,t+.25);noise(t,.12,.1,o,'lowpass',500);break}
+  case 'seal':[0,4,7,12].forEach((k,i)=>osc('sine',523*2**(k/12),t+i*.07,.4,.1,o));break
+  case 'combo':osc('triangle',660,t,.12,.07,o);osc('triangle',990,t+.06,.16,.07,o);break
+  case 'trinity':[0,4,7,11,14].forEach((k,i)=>{osc('sine',392*2**(k/12),t+i*.03,.9,.07,o);osc('triangle',196*2**(k/12),t,.9,.03,o)});noise(t,.6,.05,o,'highpass',4000,.5);break
+  case 'awaken':{let s=osc('sawtooth',110,t,1.1,.1,o,.3);s.frequency.exponentialRampToValueAtTime(880,t+1);[0,7,12,19].forEach((k,i)=>osc('sine',440*2**(k/12),t+.5+i*.08,.8,.08,o));noise(t,1,.06,o,'bandpass',400,1,5000);break}
+  case 'roar':{let s=osc('sawtooth',90,t,.9,.14,o,.05);s.frequency.exponentialRampToValueAtTime(45,t+.9);noise(t,.9,.16,o,'lowpass',700,1,200);break}
+  case 'coin':osc('square',988,t,.08,.05,o);osc('square',1319,t+.07,.2,.05,o);break
+  case 'level':[0,4,7,12,16].forEach((k,i)=>osc('triangle',523*2**(k/12),t+i*.09,.3,.08,o));break
+  case 'step':noise(t,.05,.025,o,'lowpass',400);break
+  case 'ui':osc('sine',740,t,.08,.06,o);break
+ }
+}
+// --- Música. A cada quadro agenda as notas da próxima ~0,2 s (lookahead), em colcheias.
+function voice(kind,f,t,d,v,out){
+ if(kind==='bell'){osc('sine',f,t,d*1.6,v,out);osc('sine',f*2.76,t,d*.5,v*.25,out)}
+ else if(kind==='pluck'){let o=osc('sawtooth',f,t,d*.7,v*.6,out);let fl=AC.createBiquadFilter();o.disconnect();fl.type='lowpass';fl.frequency.setValueAtTime(2400,t);fl.frequency.exponentialRampToValueAtTime(300,t+d);let g=AC.createGain();env(g,t,.004,v*.6,d*.7);o.connect(fl).connect(g).connect(out)}
+ else if(kind==='marimba'){osc('triangle',f,t,d*.8,v,out);osc('sine',f*4,t,d*.2,v*.2,out)}
+ else if(kind==='flute'){let o=osc('sine',f,t,d*1.2,v*.8,out,.06);let l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d*1.3)}
+ else osc('sine',f,t,d*2,v*.8,out,.02,7)
+}
+function musicTick(){
+ if(!AC||!state.audio||state.mus===false){musOn=false;return}
+ let r=realm??0,th=THEMES[r],[root,sc,bpm,lead,prog,padType]=th,S=SCALES[sc],e=60/bpm/2
+ if(musRealm!==r){musRealm=r;musStep=0;musBar=0;musT=AC.currentTime+.1}
+ if(musT<AC.currentTime)musT=AC.currentTime+.05
+ let fight=!!(active&&mobs.length),boss=mobs.some(m=>m.boss&&!m.clone),out=bus.music
+ let vol=paused?.45:1
+ while(musT<AC.currentTime+.25){
+  let t=musT,k=musStep%16,deg=prog[musBar%prog.length],note=(d,o=0)=>root*2**((S[((d%S.length)+S.length)%S.length]+12*(Math.floor(d/S.length)+o))/12)
+  if(k===0){// pad: tríade do grau
+   for(let j of [0,2,4]){let o=osc(padType,note(deg+j,0)/2,t,e*15,.035*vol,out,.6,j*4-4);if(padType==='sawtooth'){let fl=AC.createBiquadFilter();fl.type='lowpass';fl.frequency.value=700;o.disconnect();let g=AC.createGain();env(g,t,.6,.035*vol,e*15);o.connect(fl).connect(g).connect(out)}}
+  }
+  if(k%4===0)osc('triangle',note(deg,-1)/2,t,e*3,.1*vol,out,.01)
+  // melodia: passeio na escala com semente por compasso, pausas para respirar
+  let h=Math.sin((musBar*16+k)*12.9898+r*78.233)*43758.5453,rnd=h-Math.floor(h)
+  if((k%2===0&&rnd<.62)||(boss&&rnd<.35)){let d=deg+[0,2,4,1,3,5,7][Math.floor(rnd*7)];voice(lead,note(d,1),t,e*1.6,.07*vol,out)}
+  if(fight){
+   if(k%4===0)(()=>{let o=osc('sine',120,t,.18,.22*vol,out);o.frequency.exponentialRampToValueAtTime(45,t+.15)})()
+   if(k%2===1)noise(t,.04,.035*vol,out,'highpass',7000,.5)
+   if(k===4||k===12)noise(t,.12,.06*vol,out,'bandpass',1800,.8)
+   if(boss&&k%2===0)osc('sawtooth',note(deg,-1),t,e*.8,.03*vol,out)
+  }
+  musT+=e;musStep++;if(musStep%16===0)musBar++
+ }
+ musOn=true
+}
+if(typeof window!=='undefined'&&window.addEventListener){
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else if(state.audio)AC.resume().catch(()=>{})})
+// O navegador só libera áudio depois de um toque ou tecla.
+;['pointerdown','keydown','touchend'].forEach(ev=>window.addEventListener(ev,()=>audioResume(),{passive:true}))
+}
 </script><script>// Atlas 4×3 de células 256 px (objeto centrado e apoiado na base). Índice = coluna + linha × 4.
 // vila.webp:     0 taverna, 1 loja de poções, 2 forja, 3 torre do relógio, 4 barraca de frutas, 5 carroça de feno,
 //                6 poço, 7 quadro de avisos, 8 poste com lanterna, 9 placa, 10 caixas e barril, 11 banco
@@ -262,10 +375,11 @@ const worlds=[
  ['Coração de Prisma','Dragão do Eclipse','As duas luas se alinharam. Reúna os ecos e liberte o dragão que guarda a última lembrança.',2]
 ]
 const chapters=['Passos paralelos','Vigília','O caminho das luzes','Vozes perdidas','O círculo','Correntes cruzadas','A grande caça','O espelho','Contratempo','Última defesa','Convergência','O guardião']
-const tasks=['Ecos','Caçada','Runas','Resgate','Defesa','Cristais','Ritual','Precisão','Ressonância','Guardião','Ponte de gelo','Sequência de ecos','Selo da Trindade','Braseiros','Tempestade de areia','Ponte de vento']
-const key='ElementalEcho_v1',blank=()=>({v:4,st:'0'.repeat(384),ng:0,sm:0,gfx:0,vib:true,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
+const tasks=['Ecos','Caçada','Runas','Resgate','Defesa','Cristais','Ritual','Precisão','Ressonância','Guardião','Ponte de gelo','Sequência de ecos','Selo da Trindade','Braseiros','Tempestade de areia','Ponte de vento','Vapor','Fogo-fátuo','Blocos de gelo']
+const key='ElementalEcho_v1',blank=()=>({v:5,tut:false,mus:true,st:'0'.repeat(384),ng:0,sm:0,gfx:0,vib:true,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0,stage:0,cleared:[],gold:0,up:[0,0,0,0],seconds:0,kills:0,easy:false,audio:true})
 let state=blank(),realm,chapter,sector,roads,rooms,active,elapsed,points,shots,waves,marks,trail,echoes,rings,dashTime,dashCD,dx,dy,charge,combo,lastCombo,mode,stageTime,paused=true,prev,saveOK=true
 // v2: setores 4 a 7 viraram a missão autoral. Saves antigos nesses setores perdem só as salas do setor atual.
+// v5: Missão 3 autoral em cada reino (stages r·48+8 a r·48+11), tutorial concluído (tut) e música (mus).
 // v4: missões autorais nos reinos 1 a 7 (setores 4 a 7 de cada reino), estrelas (st), Nova Campanha+ (ng),
 //     marcos de estrelas resgatados (sm), qualidade gráfica (gfx) e vibração (vib).
 // v3: níveis por herói (xp), relíquias (rel, eq), contratos (con) e melhor andar das Fendas (best).
@@ -273,11 +387,12 @@ function migrate(d){
  if(d&&typeof d==='object'&&d.v==null){if(d.stage>=4&&d.stage<=7)d.cleared=[];d.v=2}
  if(d&&typeof d==='object'&&d.v===2)Object.assign(d,{v:3,xp:[0,0,0],rel:[],eq:[-1,-1],con:{n:0,list:[]},best:0})
  if(d&&typeof d==='object'&&d.v===3){if(d.stage>=48&&d.stage%48>=4&&d.stage%48<=7){d.cleared=[];d.loot=[]}Object.assign(d,{v:4,st:'0'.repeat(384),ng:0,sm:0,gfx:0,vib:true})}
+ if(d&&typeof d==='object'&&d.v===4){if(d.stage%48>=8&&d.stage%48<=11){d.cleared=[];d.loot=[]}Object.assign(d,{v:5,tut:d.stage>0||(d.ng||0)>0,mus:true})}
  return d
 }
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b
 function valid(d){
- return d&&d.v===4&&typeof d.st==='string'&&/^[0-3]{384}$/.test(d.st)&&int(d.ng,0,99)&&int(d.sm,0,16)&&int(d.gfx,0,1)&&typeof d.vib==='boolean'&&Array.isArray(d.xp)&&d.xp.length===3&&d.xp.every(x=>Number.isFinite(x)&&x>=0)
+ return d&&d.v===5&&typeof d.tut==='boolean'&&typeof d.mus==='boolean'&&typeof d.st==='string'&&/^[0-3]{384}$/.test(d.st)&&int(d.ng,0,99)&&int(d.sm,0,16)&&int(d.gfx,0,1)&&typeof d.vib==='boolean'&&Array.isArray(d.xp)&&d.xp.length===3&&d.xp.every(x=>Number.isFinite(x)&&x>=0)
   &&Array.isArray(d.rel)&&d.rel.length<=12&&new Set(d.rel).size===d.rel.length&&d.rel.every(i=>int(i,0,11))
   &&Array.isArray(d.eq)&&d.eq.length===2&&d.eq.every(i=>i===-1||d.rel.includes(i))&&(d.eq[0]===-1||d.eq[0]!==d.eq[1])
   &&d.con&&int(d.con.n,0,1e9)&&Array.isArray(d.con.list)&&d.con.list.length<=3&&d.con.list.every(c=>Array.isArray(c)&&c.length===4&&int(c[0],0,5)&&int(c[1],0,2)&&int(c[2],1,99)&&int(c[3],0,99))
@@ -303,7 +418,7 @@ function generate(index){
   let type=order[i]
   if(i===4)type=[0,1,2,3,4,5,1,0,7,4,8,6][chapter]
   if(i===exit)type=hard?9:[1,4,6,8][sector]
-  if(!index)type=i===4?0:i===exit?1:2
+  if(!index)type=i===4?1:i===exit?4:5
   rooms.push({i,x,y,type,required:list.includes(i),done:state.cleared.includes(i),base:pick(3),rot:rnd()*tau})
   land.push([x,y,324,312])
   for(let j=0;j<135;j++){let a=rnd()*tau,r=280*Math.sqrt(rnd());terrain.push([x+r*cos(a),y+r*sin(a),rnd(),rnd()])}
@@ -336,7 +451,7 @@ function checkpoint(o){
  if(o.done)return
  o.done=true;state.cleared.push(o.i);let pay=goldGain(o.required?5:15);if(!o.required){contract(5);contract(3)}
  if(o.secret&&Math.random()<.3)giveRelic(randomRelic());hp=min(maxHP(),hp+3)
- burst(p,'#ffdf70');tone(870);say('Selo restaurado · +'+pay+' ouro · +3 vida',2)
+ burst(p,'#ffdf70');sfx('seal');say('Selo restaurado · +'+pay+' ouro · +3 vida',2)
  openBridge(o);resetAction();save()
  if(o.bridge!=null){bake();say('A ponte de gelo agora é permanente · +'+pay+' ouro',2.5)}
  if(o===portal&&rift)return riftClear()
@@ -468,7 +583,7 @@ function storyFloor(){
   oval(shore.x,shore.y,30,18,'#173144aa');circle(shore.x,shore.y,30,colors[0],3);textAt('Aqua',shore.x,shore.y+5,colors[0],13)
  }
  for(let m of mobs)if(m.lunge&&m.lunge.t>0){
-  let L=m.lunge;c.save();c.translate(m.x,m.y);c.rotate(L.a);c.globalAlpha=.35+.25*sin(clock*25);box(0,-34,360,68,'#ff4a3a');c.globalAlpha=1;c.restore()
+  let L=m.lunge;c.save();c.translate(m.x,m.y);c.rotate(L.a);c.globalAlpha=.35+.25*sin(clock*25);box(0,-34,360,68,'#ff4a3a');c.globalAlpha=.9;for(let k=0;k<4;k++){let X=60+k*80+((clock*260)%80);poly('#fff0c3',X+18,0,X,-20,X+6,0,X,20)}c.globalAlpha=1;c.restore()
  }
 }
 </script><script>// Guardiões em duas fases. Fase 1: perseguição, sopro e investida. Na metade da vida começa a fase 2,
@@ -493,7 +608,7 @@ function hurt(m,n,i){
   else if(clock-(m.note??-9)>2.2){m.note=clock;say(g.block,1.6)}
   return
  }
- m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)*awakePower()
+ m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)*(m.tired>0?1.3:1)*awakePower()
  if(m.guard&&m.phase===1)m.life=max(m.life,m.max/2-.01)
 }
 function breakArmor(m){m.armor=0;m.stun=3.6;m.lunge=null;m.burrowed=false;points=[];burst(m,'#ffffff');shake(10);say(GUARD[m.kind].broken,2)}
@@ -514,7 +629,7 @@ function guardian(m,dt,d,a){
  let pace=(m.slow>0?.45:1)*(state.easy?.67:1)*riftSpeed()*ngSpeed(),g=GUARD[m.kind],k=m.kind
  m.inv-=dt
  if(m.phase===1&&m.life<=m.max/2){
-  m.phase=2;m.inv=1.6;m.lunge=null;m.cd=2.3;m.step=0
+  m.phase=2;sfx('roar');m.inv=1.6;m.lunge=null;m.cd=2.3;m.step=0
   burst(m,'#ffffff');burst(m,g.col);tone(160);shake(14);say(g.enter,2.8)
   defend(m)
   if(k===0)for(let j of [-1,1])mobs.push({...at(active,j*150,-90),boss:false,kind:0,life:7,max:7,cd:2+j*.3,slow:0,burn:0,tag:-1,age:0,hit:0})
@@ -530,12 +645,13 @@ function guardian(m,dt,d,a){
   }
  }
  if(m.inv>0)return
+ if(m.tired>0){m.tired-=dt;return}
  let armored=m.phase===2&&m.armor>0
  if(m.lunge){
   let L=m.lunge
   if((L.t-=dt)<=0){
    m.x+=L.vx*dt*pace;m.y+=L.vy*dt*pace
-   if((L.run-=dt)<=0||dist(m,active)>285)m.lunge=null
+   if((L.run-=dt)<=0||dist(m,active)>285){m.lunge=null;m.tired=1.4;if(clock-(m.tiredNote??-9)>12){m.tiredNote=clock;say('Ele está cansado: contra-ataque agora!',1.6)}}
    if(d<70)damage(1)
   }
   return
@@ -573,6 +689,8 @@ function guardLook(o,x,y,r){
   else if(g.key==='pads'){c.globalAlpha=.35;oval(x,y-r*.45,r*.55,r*.6,'#efe6c8');c.globalAlpha=1}
   else if(typeof g.key==='number')for(let j=0;j<o.armor;j++){let a=clock*2+j*tau/o.armor,X=x+r*.48*cos(a),Y=y-r*.45+r*.2*sin(a);poly(o.kind===1?'#ffb35c':'#e8fdff',X,Y-16,X+8,Y,X,Y+12,X-8,Y)}
  }
+ if(o.tired>0&&!(o.stun>0))textAt('Contra-ataque!',x,y-r*1.12-30,'#9effa8',18)
+ if(o.lunge&&o.lunge.t>0)textAt('!',x,y-r*1.12-30,'#ff4a3a',34)
  if(o.stun>0)for(let j=0;j<3;j++)textAt('✶',x+38*cos(clock*4+j*2.1),y-r*.95+9*sin(clock*4+j*2.1),'#fff2a6',20)
 }
 function guardHint(){
@@ -655,9 +773,11 @@ function missionStart(o){
  if(mode===13){points=Array.from({length:3},(_,i)=>{let a=o.rot+tau*i/3;return {...at(o,150*cos(a),145*sin(a)),id:1,lit:0,ok:false,brazier:true}});spawn(2)}
  if(mode===14){points=Array.from({length:4},(_,i)=>{let a=o.rot+tau*i/4;return {...at(o,152*cos(a),146*sin(a)),id:(i+o.base)%3,open:0,ok:false}});spawn(1)}
  if(mode===15)buildWind(o)
+ if(mode>=16)twoStart(o)
 }
 function missionCast(o,i,range){
  if(!active)return
+ if(mode>=16)return twoCast(o,i)
  if(mode===12){let q=points[0];if(q&&!q.ok&&dist(o,q)<=range+30){q.hits[i]=clock;burst(q,colors[i])
   if(q.hits.every(t=>clock-t<triWindow())){q.hits=[-9,-9,-9];q.n++;tone(1320);shake(5);say('Selo da Trindade · '+q.n+'/'+q.goal,1.6);if(q.n>=q.goal)q.ok=true;else spawn(1)}}}
  if(mode===13){
@@ -670,6 +790,7 @@ function missionCast(o,i,range){
  if(mode===15&&i===2&&shore&&dist(o,shore)<=range){if(windOn<=0)say('A corrente de vento subiu! Entre nela.',1.8);windOn=6}
 }
 function missionObjective(dt){
+ if(mode>=16)return twoTick(dt)
  if(mode===13)for(let q of points){q.lit-=dt;q.ok=q.lit>0}
  if(mode===14){
   for(let q of points)q.open-=dt
@@ -684,6 +805,7 @@ function missionObjective(dt){
 }
 function missionFloor(){
  if(!active)return
+ if(mode>=16)return twoFloor()
  if(mode===12){let q=points[0];if(!q)return
   fade(q.x,q.y-50,80,'#ffffff55')
   for(let i=0;i<3;i++){let on=clock-q.hits[i]<triWindow(),a=-tau/4+i*tau/3
@@ -701,10 +823,132 @@ function missionDecor(){
  return list
 }
 function missionHint(){
+ if(mode>=16)return twoHint()
  if(mode===12){let q=points[0];return q?'Toque o cristal com Aqua, Faísca e Vento em sequência rápida (ecos contam) · '+q.n+'/'+q.goal:''}
  if(mode===13)return 'Faísca acende os braseiros. Vento espalha o fogo. Aqua apaga. Mantenha os três acesos · '+points.filter(q=>q.ok).length+'/3'
  if(mode===14){let q=points.find(q=>!q.ok);return q?(q.open>0?'Pise na runa com '+names[q.id]+' antes que a areia volte.':'A areia cobre a runa. Use o pulso de Vento para varrer.'):''}
  if(mode===15)return windOn>0?'Entre na corrente verde na beira.':'Use o pulso de Vento sobre o círculo verde da beira para erguer a corrente.'
+ return ''
+}
+// --- Missão 3 autoral de cada reino (stages r·48+8 a r·48+11): provas que pedem dois elementos em sequência.
+// 16 Vapor: Aqua enche o gêiser, depois Faísca ferve a água (vapor permanente).
+// 17 Fogo-fátuo: Faísca acende a chama, depois Vento sopra a chama até o altar.
+// 18 Blocos de gelo: Aqua congela a poça, depois Vento empurra o bloco até a placa.
+// [missão, NPC, estilo da ponte, provas A e B, nomes, textos, falas, epílogo]. Os mapas usam TPL[(s+2)%4] e saídas próprias.
+const EXIT3=[1,6,8,4]
+const MISSIONS3=[
+ ['O Gêiser Adormecido','Iara','wind',[[16],[18,17],[16,18],[17,16]],
+  ['Fontes congeladas','O sopro do vale','Blocos de neve','A trilha aberta'],
+  ['O lobo fugiu, mas deixou o vale congelado. Os gêiseres de Alvorada dormem sob o gelo: Aqua enche cada um de água e Faísca ferve até virar vapor.','No vale sul, uma chama azul guia os viajantes. Faísca acende a chama e o pulso de Vento sopra até o altar. Na ilha norte, o gelo pede outro truque.','As poças da aldeia podem virar blocos de gelo com Aqua. Vento empurra cada bloco até as placas antigas que abrem a trilha.','A trilha para o norte está quase livre. Reacenda o fogo-fátuo, acorde o último gêiser e defenda a aldeia da matilha.'],
+  [['Iara: Os gêiseres dormem. Aqua enche de água, depois Faísca ferve.','Iara: Fogo num gêiser seco não faz nada. Primeiro a água!','Iara: A água esfria rápido. Faísca precisa chegar logo depois.'],['Iara: A chama do vale só voa acesa. Faísca acende, Vento sopra.','Iara: Sopre de trás da chama para empurrar na direção certa.','Iara: As poças do norte congelam com Aqua. Depois Vento empurra o bloco.'],['Iara: Cada placa espera um bloco de gelo.','Iara: Se o bloco derreter antes da placa, congele de novo.','Iara: Um eco de Aqua pode congelar enquanto Vento empurra.'],['Iara: Primeiro a chama, depois o gêiser. Os três precisam trabalhar juntos.','Iara: A matilha vem em ondas no fim. Fique perto da saída.','Iara: Depois daqui, o norte inteiro espera por vocês.']],
+  'O vapor dos gêiseres derrete a trilha norte. Iara sorri: Alvorada respira de novo.'],
+ ['A Fornalha Fria','Brasa','stone',[[17],[16,18],[17,16],[18,17]],
+  ['A chama perdida','Caldeiras rachadas','O molde de gelo','O último fole'],
+  ['A grande fornalha apagou. Brasa precisa da chama-mãe: Faísca acende o fogo-fátuo e Vento sopra a chama até o altar da forja.','As caldeiras secaram e racharam. Aqua enche de água e Faísca ferve: o vapor move as engrenagens. Os moldes pedem blocos de gelo.','Para temperar o metal, a forja usa gelo. Aqua congela a água dos moldes e Vento empurra os blocos até as placas.','O fole da forja precisa de vento e de fogo. Leve a chama até o altar, empurre o gelo para o lugar e defenda a forja.'],
+  [['Brasa: A chama-mãe só se move acesa. Faísca, acenda!','Brasa: Vento, sopre de trás da chama. Ela voa para longe de você.','Brasa: Se apagar no caminho, acenda de novo.'],['Brasa: Caldeira seca não ferve. Aqua primeiro, Faísca logo depois.','Brasa: Os moldes do norte viram blocos de gelo com Aqua.','Brasa: Empurre os blocos com Vento até as placas.'],['Brasa: O gelo derrete rápido perto da lava. Seja ligeiro.','Brasa: Um eco de Aqua pode manter o bloco congelado.','Brasa: A chama do canto também precisa chegar ao altar.'],['Brasa: Gelo nas placas e fogo no altar. Depois, aguentem a onda.','Brasa: Os ferreiros contam com vocês.','Brasa: A forja já está quente. Falta pouco.']],
+  'A fornalha ruge outra vez. Brasa martela o primeiro aço em semanas: três lâminas com as cores do trio.'],
+ ['O Pântano de Vapor','Musgo','ice',[[16],[17,16],[18,17],[16,18]],
+  ['Brejo frio','Luzes do pântano','Raízes presas','O coração do brejo'],
+  ['O brejo esfriou e as plantas murcharam. Musgo pede vapor: Aqua enche as fontes de lama e Faísca ferve a água.','Luzes dançam sobre o pântano. Uma delas é a chama-guia: Faísca acende, Vento leva até o altar de musgo.','Raízes prenderam as placas antigas. Blocos de gelo empurrados por Vento pesam o bastante para abrir caminho.','O coração do brejo precisa de calor e de peso. Vapor nos gêiseres, gelo nas placas e calma no ritual.'],
+  [['Musgo: As fontes estão frias. Água de Aqua, depois o fogo de Faísca.','Musgo: Vapor faz as plantas acordarem.','Musgo: Os espinhos não estão aqui, mas a lama atrasa.'],['Musgo: A chama-guia só voa acesa.','Musgo: Sopre devagar, Vento. Ela foge de você.','Musgo: Os gêiseres do sul também pedem vapor.'],['Musgo: As placas pedem peso. Gelo serve.','Musgo: Congele a poça e empurre com Vento.','Musgo: A chama do canto precisa do altar.'],['Musgo: Gêiseres primeiro, depois as placas.','Musgo: O ritual da saída pede o pulso de cada herói.','Musgo: A mata está ouvindo.']],
+  'O vapor quente sobe e as flores do brejo abrem ao mesmo tempo. Musgo planta uma semente para cada herói.'],
+ ['Miragens','Duna','wind',[[17],[16,17],[18,16],[17,18]],
+  ['A chama no deserto','Oásis seco','Pedras de gelo','O portão das miragens'],
+  ['No deserto, uma chama falsa engana os viajantes. A verdadeira obedece ao trio: Faísca acende e Vento sopra até o altar.','O oásis secou. Aqua enche as fontes, Faísca ferve, e o vapor revela o caminho escondido.','As placas do templo pedem peso frio. Aqua congela as poças e Vento empurra os blocos antes que derretam ao sol.','O portão das miragens só abre com chama, vapor e gelo. Depois, os saqueadores atacam.'],
+  [['Duna: Só a chama acesa voa com o vento.','Duna: Empurre de trás. A chama vai para o lado contrário a você.','Duna: As miragens não queimam. A chama verdadeira brilha laranja.'],['Duna: Fonte seca não ferve. Aqua primeiro.','Duna: O vapor mostra o caminho. Faísca logo depois da água.','Duna: A chama do norte também precisa ir ao altar.'],['Duna: O sol derrete o gelo depressa.','Duna: Congele e empurre na mesma hora.','Duna: Um eco pode congelar enquanto você sopra.'],['Duna: Chama no altar e gelo nas placas.','Duna: O portão se abre, mas os saqueadores vêm em ondas.','Duna: Fique de olho nas costas.']],
+  'O portão se abre e a miragem vira um oásis de verdade. Duna enche três cantis e entrega um a cada herói.'],
+ ['Correntes de Gelo','Brisa','ice',[[18],[17,18],[16,17],[18,16]],
+  ['Ilhas pesadas','A chama do farol','Nuvens frias','O moinho do céu'],
+  ['As ilhas perderam o equilíbrio. Placas antigas precisam de peso: Aqua congela as poças e Vento empurra os blocos.','O farol das ilhas apagou. Faísca acende a chama-guia e Vento sopra até o altar do farol.','Nuvens frias cobrem os gêiseres. Aqua enche, Faísca ferve: o vapor sustenta as ilhas.','O grande moinho do céu pede tudo de uma vez: gelo nas placas, vapor nos gêiseres e coragem na saída.'],
+  [['Brisa: Cada placa espera um bloco. Aqua congela, Vento empurra.','Brisa: Cuidado para o bloco não cair da ilha.','Brisa: Empurre de perto, Vento.'],['Brisa: O farol precisa da chama-guia.','Brisa: Faísca acende, Vento sopra até o altar.','Brisa: Os blocos do norte pedem placas.'],['Brisa: Os gêiseres sustentam as ilhas.','Brisa: Aqua enche, Faísca ferve, rápido.','Brisa: A chama do canto ainda está apagada.'],['Brisa: Gelo, vapor e depois a ressonância.','Brisa: Misturem os pulsos nos inimigos.','Brisa: Quase lá. Ouço o moinho girar.']],
+  'O moinho do céu gira e as ilhas voltam a flutuar estáveis. Brisa amarra uma fita verde no pulso de Vento.'],
+ ['Fogos-fátuos','Lume','wind',[[17],[17,16],[18,17],[16,17]],
+  ['Luzes perdidas','O gêiser escuro','Gelo sem luar','A procissão'],
+  ['Na Noite Boreal, os fogos-fátuos guiam as almas para casa. Faísca reacende cada chama e Vento sopra até os altares.','Gêiseres escuros esfriaram o lago. Aqua enche, Faísca ferve, e o vapor reflete a aurora.','Sem luar, as placas da vila afundaram. Blocos de gelo empurrados por Vento as levantam de novo.','A procissão das luzes precisa de vapor e de chama. Depois, as sombras tentam apagá-la.'],
+  [['Lume: As luzes estão apagadas. Faísca acende.','Lume: Vento leva a chama ao altar. Sopre de trás.','Lume: Se apagar na escuridão, acenda de novo.'],['Lume: O gêiser escuro precisa de água e fogo.','Lume: O vapor reflete a aurora no lago.','Lume: Mais uma chama espera no norte.'],['Lume: As placas afundaram. Gelo pesa.','Lume: Aqua congela, Vento empurra.','Lume: A chama do canto ilumina o caminho.'],['Lume: Vapor e chama para a procissão.','Lume: As sombras atacam no fim. Defendam as luzes.','Lume: Obrigado, trio. A noite está mais clara.']],
+  'Os fogos-fátuos sobem juntos e formam uma aurora nova. Lume diz que um deles tinha o rosto de um quarto viajante.'],
+ ['O Mecanismo','Escriba','ice',[[18],[16,18],[17,18],[16,17]],
+  ['Engrenagens de pedra','Caldeiras antigas','O selo de chama','O mecanismo desperta'],
+  ['Sob o Rochedo existe uma máquina antiga. As placas de pedra pedem peso: Aqua congela as poças e Vento empurra os blocos.','As caldeiras do mecanismo secaram. Aqua enche, Faísca ferve, e o vapor faz as engrenagens girarem.','O selo de chama guarda a câmara central. Faísca acende a chama e Vento sopra até o altar.','O mecanismo desperta inteiro. Vapor, chama e precisão: depois, as estátuas acordam.'],
+  [['Escriba: As placas pedem peso. Gelo serve.','Escriba: Aqua congela a poça. Vento empurra o bloco.','Escriba: Anotei tudo: o gelo derrete em alguns segundos.'],['Escriba: Caldeira seca não ferve.','Escriba: Aqua primeiro, Faísca logo depois.','Escriba: Os blocos do norte também pedem placas.'],['Escriba: A chama só voa acesa.','Escriba: Vento sopra de trás.','Escriba: O gelo das placas ainda falta.'],['Escriba: Vapor e chama movem o mecanismo.','Escriba: Os círculos de ressonância pedem pulsos misturados.','Escriba: A inscrição final está quase legível.']],
+  'O mecanismo gira e revela uma câmara com três estátuas: Aqua, Faísca e Vento, esculpidas há séculos.'],
+ ['O Coração Dividido','Íris','stone',[[16],[17,18],[18,16],[17,16]],
+  ['Vapor de prisma','A chama dupla','Gelo de luz','O coração reunido'],
+  ['O prisma se partiu em pedaços. Cada pedaço pede dois elementos. Primeiro, vapor: Aqua enche e Faísca ferve.','A chama dupla só passa pelo prisma soprada por Vento. Faísca acende e Vento leva. Os blocos de luz pedem gelo.','Blocos de gelo refletem a luz até as placas. Aqua congela, Vento empurra, e os gêiseres terminam o caminho.','O coração do prisma quer chama e vapor juntos. Depois, a defesa final antes do dragão.'],
+  [['Íris: Vapor primeiro. Água de Aqua, fogo de Faísca.','Íris: Cada pedaço do prisma pede dois elementos.','Íris: A ordem importa.'],['Íris: A chama dupla voa com Vento.','Íris: As poças do norte viram gelo com Aqua.','Íris: Empurre o gelo até as placas.'],['Íris: O gelo reflete a luz.','Íris: Os gêiseres do sul ainda dormem.','Íris: Ecos ajudam a manter tudo ao mesmo tempo.'],['Íris: Chama no altar, vapor nos gêiseres.','Íris: Depois, aguentem as ondas.','Íris: O dragão sente o coração batendo de novo.']],
+  'O coração do prisma volta a bater. No reflexo, o trio vê o caminho até o dragão.']
+]
+for(let r=0;r<8;r++){
+ let [title,npc,style,trials,names_,texts,lines,outro]=MISSIONS3[r]
+ for(let s=0;s<4;s++){
+  let T=TPL[(s+2)%4],rooms_={},[A,B]=trials[s],[br,to,req]=T.bridge,bt=style==='wind'?15:10
+  rooms_[T.A]={type:A,req:1}
+  if(T.B!=null&&B!=null)rooms_[T.B]={type:B,req:1}
+  rooms_[br]={type:bt,bridge:to,req}
+  rooms_[T.exit[0]]={type:EXIT3[s],end:1}
+  rooms_[T.secret]={type:[7,5,7,5][s],secret:1}
+  story[r*48+8+s]={mission:title,npc,style,name:names_[s],text:texts[s],roads:T.roads,rooms:rooms_,lines:lines[s],thorns:[],...(s===3?{outro}:{})}
+ }
+}
+// Provas de dois elementos.
+function pushFrom(o,q,d,room){
+ let L=max(1,dist(o,q)),x=q.x+(q.x-o.x)/L*d,y=q.y+(q.y-o.y)/L*d,R=hypot(x-room.x,(y-room.y)*1.04)
+ if(R>255){x=room.x+(x-room.x)*255/R;y=room.y+(y-room.y)*255/R}
+ q.x=x;q.y=y
+}
+function twoStart(o){
+
+ if(mode===16){points=[0,1,2].map(k=>{let a=o.rot+tau*k/3;return {...at(o,205*cos(a),190*sin(a)),id:0,geyser:true,wet:0,ok:false}});spawn(2)}
+ if(mode===17){let a=o.rot;points=[{...at(o,-170*cos(a),-150*sin(a)),id:1,orb:true,lit:0,ok:false},{...at(o,195*cos(a),180*sin(a)),id:2,goal:true,ok:false}];spawn(1)}
+ if(mode===18){let a=o.rot;points=[0,1].flatMap(k=>{let b=a+k*Math.PI;return [{...at(o,95*cos(b+.9),90*sin(b+.9)),id:0,block:true,frozen:0,ok:false},{...at(o,225*cos(b),210*sin(b)),id:2,plate:true,ok:false}]});spawn(1)}
+ for(let q of points)for(let k=0;k<10&&!free(q.x,q.y);k++){q.x=o.x+(q.x-o.x)*.9;q.y=o.y+(q.y-o.y)*.9}
+}
+
+function twoCast(o,i){
+ if(mode===16)for(let q of points){
+  if(q.ok||dist(o,q)>95)continue
+  if(i===0){q.wet=5;burst(q,colors[0])}
+  if(i===1){if(q.wet>0){q.ok=true;burst(q,'#ffffff');sfx('seal');say('Vapor! O gêiser acordou.',1.4)}else if(clock-(q.note??-9)>2){q.note=clock;say('Gêiser seco. Primeiro a água de Aqua.',1.6)}}
+ }
+ if(mode===17){let q=points.find(q=>q.orb),g=points.find(q=>q.goal);if(!q||q.ok)return
+  if(i===1&&dist(o,q)<=110){if(q.lit<=0)burst(q,'#ffa84a');q.lit=8}
+  if(i===2&&dist(o,q)<=135){if(q.lit>0){pushFrom(o,q,150,active);burst(q,'#d6ffb0')}else if(clock-(q.note??-9)>2){q.note=clock;say('A chama está apagada. Faísca acende primeiro.',1.6)}}
+  if(dist(q,g)<60){q.ok=g.ok=true;q.x=g.x;q.y=g.y;sfx('seal');say('A chama chegou ao altar!',1.6)}
+ }
+ if(mode===18)for(let q of points){
+  if(!q.block||q.ok)continue
+  if(i===0&&dist(o,q)<=95){if(q.frozen<=0)burst(q,colors[0]);q.frozen=11}
+  if(i===2&&dist(o,q)<=130){if(q.frozen>0){pushFrom(o,q,140,active)}else if(clock-(q.note??-9)>2){q.note=clock;say('É só uma poça. Aqua congela primeiro.',1.6)}}
+  let pl=points.find(r=>r.plate&&!r.ok&&dist(r,q)<52)
+  if(pl&&q.frozen>0){q.ok=pl.ok=true;q.x=pl.x;q.y=pl.y;sfx('seal');burst(pl,'#bff2ff')}
+ }
+}
+function twoTick(dt){
+ if(mode===16)for(let q of points)q.wet-=dt
+ if(mode===17)for(let q of points)if(q.orb&&!q.ok)q.lit-=dt
+ if(mode===18)for(let q of points)if(q.block&&!q.ok)q.frozen-=dt
+}
+function twoFloor(){
+ if(mode===16)for(let q of points){
+  oval(q.x,q.y,52,28,'#4b3a2c');oval(q.x,q.y-2,44,22,q.ok?'#e9f7ff':q.wet>0?'#3fa8ff':'#6b5644')
+  if(q.ok)for(let k=0;k<4;k++){let t=(clock*.8+k/4)%1;c.globalAlpha=1-t;oval(q.x+sin(clock*2+k)*10,q.y-30-t*120,16+t*26,12+t*18,'#ffffff');c.globalAlpha=1}
+  else if(q.wet>0){c.beginPath();c.arc(q.x,q.y,58,-tau/4,-tau/4+tau*q.wet/5);c.strokeStyle='#bfe9ff';c.lineWidth=3;c.stroke()}
+ }
+ if(mode===17)for(let q of points){
+  if(q.goal){circle(q.x,q.y,50,q.ok?'#ffe27a':colors[2],4);oval(q.x,q.y,36,20,'#2c3e2a99');textAt('Altar',q.x,q.y+5,'#e7ffd7',13)}
+  if(q.orb){let on=q.lit>0||q.ok,f=1+.12*sin(clock*14);if(on){fade(q.x,q.y-44,70*f,'#ffa04acc');oval(q.x,q.y-44,15*f,19*f,'#fff1b0')}else{oval(q.x,q.y-40,14,17,'#5b6a7e');textAt('Faísca',q.x,q.y+12,colors[1],12)}shadow(q.x,q.y,18)
+   if(q.lit>0&&!q.ok){c.beginPath();c.arc(q.x,q.y,30,-tau/4,-tau/4+tau*q.lit/8);c.strokeStyle='#ffd59a';c.lineWidth=3;c.stroke()}}
+ }
+ if(mode===18)for(let q of points){
+  if(q.plate){box(q.x-40,q.y-24,80,48,q.ok?'#7fd9a8':'#8a8f99');box(q.x-32,q.y-18,64,36,q.ok?'#a8f0c8':'#a6abb5')}
+  if(q.block){if(q.frozen>0||q.ok){poly('#bff2ff',q.x-34,q.y-6,q.x,q.y-24,q.x+34,q.y-6,q.x,q.y+12);poly('#e9fbff',q.x-34,q.y-6,q.x,q.y-24,q.x,q.y-64,q.x-34,q.y-46);poly('#8fd3ec',q.x+34,q.y-6,q.x,q.y+12,q.x,q.y-28,q.x+34,q.y-46);poly('#f4fdff',q.x-34,q.y-46,q.x,q.y-64,q.x+34,q.y-46,q.x,q.y-28)}
+   else{oval(q.x,q.y,40,20,'#3fa8ffaa');textAt('Aqua',q.x,q.y+5,'#e1f4ff',12)}}
+ }
+}
+function twoHint(){
+ if(mode===16)return 'Aqua enche o gêiser de água, depois Faísca ferve. Fogo num gêiser seco não funciona · '+points.filter(q=>q.ok).length+'/3'
+ if(mode===17){let q=points.find(q=>q.orb);return q&&q.lit>0?'Sopre a chama com Vento: ela voa para o lado oposto a você. Leve até o altar.':'Acenda a chama com Faísca. Depois o pulso de Vento sopra a chama até o altar.'}
+ if(mode===18)return 'Aqua congela a poça. Vento empurra o bloco até a placa cinza antes que derreta · '+points.filter(q=>q.plate&&q.ok).length+'/2'
  return ''
 }
 </script><script>// O trio elemental: identidade de cada herói fora e dentro do combate.
@@ -748,7 +992,7 @@ function trinity(m){
  m.hits=[-9,-9,-9];triBreak(m);hurt(m,12,-1);m.slow=max(m.slow,3)
  for(let q of mobs)if(q!==m&&dist(q,m)<150)hurt(q,5,-1)
  for(let i=0;i<3;i++)fx.push(...Array.from({length:10},(_,j)=>({x:m.x,y:m.y-28,a:j*tau/10+i*.2,r:i*6,col:colors[i]})))
- tone(1320);tri=true;contract(1);specialFx(m,hero);awakeGain(25)
+ sfx('trinity');tri=true;contract(1);specialFx(m,hero);awakeGain(25)
 }
 function markHit(m,i){
  m.hits??=[-9,-9,-9];m.hits[i]=clock
@@ -795,7 +1039,7 @@ function openChests(){
   let opened=(state.loot||[]).includes(b.id)
   b.idx=[2,4,6][b.id]+(opened?1:0)
   if(!opened&&!flight&&dist(p,b)<46){
-   state.loot=[...(state.loot||[]),b.id];goldGain(5);contract(3);hp=min(maxHP(),hp+1);burst(b,colors[b.id]);tone(980)
+   state.loot=[...(state.loot||[]),b.id];goldGain(5);contract(3);hp=min(maxHP(),hp+1);burst(b,colors[b.id]);sfx('coin')
    say('Baú de '+names[b.id]+' · +5 ouro · +1 vida',2);save()
   }
  }
@@ -864,7 +1108,7 @@ function gainXP(h,n){
  let before=level(h);state.xp[h]+=n;let after=level(h)
  if(after>before){
   let pk=perks[h].find(([L])=>L===after)
-  say(names[h]+' chegou ao nível '+after+(pk?' · Novo poder: '+pk[1]:''),2.6);tone(1180);party()
+  say(names[h]+' chegou ao nível '+after+(pk?' · Novo poder: '+pk[1]:''),2.6);sfx('level');party()
  }
 }
 // --- Relíquias: 12 colecionáveis, 2 equipadas.
@@ -1150,16 +1394,16 @@ function select(i){
  }
  hero=i;cd=0;tone(380+i*120);party();bark(i)
 }
-function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1)*(awakened()?.75:1);cast(p,hero,false);pulseSwing();prev=true}}
+function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1)*(awakened()?.75:1);cast(p,hero,false);pulseSwing();coachPulsed=true;prev=true}}
 function cast(o,i,ghost){
  let range=[174,152,201][i]+state.up[3]*4+rangeBonus(i)+awakeRange()
  rings.push({...at(o),r:range,age:0,col:colors[i]});pulseFx(o,i,range,ghost)
- if(!ghost)tone([390,263,540][i])
+ if(!ghost)sfx('pulse',i)
  for(let m of mobs){
   if(dist(o,m)>range||m.life<=0)continue
   let mix=m.tag>=0&&m.tag!==i&&clock-m.age<2.7
   if(mix){
-   combo++;lastCombo=clock;awakeGain(6)
+   combo++;lastCombo=clock;awakeGain(6);sfx('combo')
    burst(m,'#ffe798');say(['Vapor','Vapor','Nevasca','Tornado solar'][m.tag+i]+' · combo '+combo,1)
    if(combo%(relic(7)?3:4)===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');specialFx(p,hero);awakeGain(12);say('Eclipse · cura e dano em área',1.5)}
   }
@@ -1182,7 +1426,7 @@ function dodge(){
 function damage(n){
  if(immune>0)return
  if(shell){shell=false;immune=1;burst(p,'#bdf3ff');say('A Concha das Marés absorveu o golpe.',1.4);return}
- hp-=state.easy?1:n;immune=1.35;tone(120);burst(p,'#ff7369');shake(7);buzz(60)
+ hp-=state.easy?1:n;immune=1.35;sfx('hurt');burst(p,'#ff7369');shake(7);buzz(60)
  if(hp<=0&&rift){hp=0;resetAction();return riftEnd(false)}
  if(hp<=0){knocks++;resetAction();p={x:0,y:110};hp=maxHP();say('Você voltou ao centro. Selos e ouro mantidos.',3)}
 }
@@ -1265,7 +1509,7 @@ function step(dt){
   if(o&&(!o.end||ready()))begin(o)
  }
  if(active){tickEcho(dt);realmPattern(dt);enemies(dt);if(active)objective(dt)}
- storyTick(dt);trioTick(dt);riftTick(dt)
+ storyTick(dt);trioTick(dt);riftTick(dt);coachTick(dt);dangerTick()
  rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud()
 }
 </script><script>const beasts=new Image(),scenery=new Image(),panorama=new Image()
@@ -1317,7 +1561,7 @@ function floorSymbols(){
   textAt(o.end&&!ready()?'Saída fechada':tasks[o.type],x,o.end?y+72:y+21,col,17)
  }
  for(let q of points){
-  if(q.seal)continue
+  if(q.seal||mode>=16)continue
   let col=mode===5||mode===7||mode===3?'#ffe57a':colors[q.id],{x,y}=q
   if(q.ok&&mode!==0&&mode!==9)continue
   let next=points.find(a=>!a.ok)
@@ -1356,15 +1600,15 @@ function draw(){
    c.globalAlpha=1
   }else actor(o)
  }
- drawAnims(false)
+ drawAnims(false);coachDraw()
  for(let q of rings){c.globalAlpha=1-q.age/.37;circle(q.x,q.y,q.r*q.age/.37,q.col,10);c.globalAlpha=1}
  for(let q of shots){fade(q.x,q.y,23,'#ff621a');oval(q.x,q.y,8,8,'#ffe369')}
  for(let f of fx)oval(f.x+cos(f.a)*f.r,f.y+sin(f.a)*f.r,5-f.r/15,5-f.r/15,f.col)
- c.restore();lighting();air();minimap()
+ c.restore();lighting();air();edgeArrows();minimap()
 }
 function hint(){
  let next=points.find(q=>!q.ok)
- if(!active&&story[state.stage]&&!ready()&&npcs.some(n=>dist(p,n)<135))return 'Converse com Iara para ouvir as pistas.'
+ if(!active&&story[state.stage]&&!ready()&&npcs.some(n=>dist(p,n)<135))return 'Converse com '+(story[state.stage].npc||'Iara')+' para ouvir as pistas.'
  if(!active&&trioHint())return trioHint()
  if(!active)return ready()?'Vá até a saída azul e vença o desafio final.':'Siga as pontes até os pontos amarelos. Roxo vale ouro extra.'
  if(mode>=12)return missionHint()
@@ -1495,7 +1739,7 @@ function awaken(){
  awake=0;awakeT=AWAKE_TIME;immune=max(immune,1.2)
  swingStart(2);fxAt(p,hero,2,1.6,0,.7)
  for(let m of mobs)if(dist(m,p)<260)hurt(m,6,-1)
- burst(p,'#ffffff');shake(9);buzz(90);tone(1500)
+ burst(p,'#ffffff');shake(9);buzz(90);sfx('awaken')
  say(['Aqua','Faísca','Vento'][hero]+' despertou! O trio ganha +60% de dano e mais alcance por 12 s.',2.6)
 }
 // Golpes: pulsos seguidos alternam corte e retorno. Trindade, Eclipse e Despertar usam o especial.
@@ -1511,8 +1755,9 @@ function facing(){return atan2(cos(dir*tau/8),-sin(dir*tau/8))}
 // Efeitos animados. Cada um toca os 12 quadros da sequência no tempo dado.
 function fxAt(o,h,act,scale,rot,dur){if(anims.length<40)anims.push({x:o.x,y:o.y,h,act,s:scale,rot,t:0,d:dur})}
 function pulseFx(o,i,range,ghost){fxAt({x:o.x,y:o.y},i,4,range/66,0,ghost?.32:.4);let a=anims[anims.length-1];if(a){a.ground=true;a.ghost=ghost}}
-function hitFx(m,i){if(anims.filter(a=>a.act===4&&a.small).length<6){fxAt({x:m.x,y:m.y-40},i,4,.55,Math.random()*tau,.3);anims[anims.length-1].small=true}}
-function dodgeFx(){fxAt({x:p.x,y:p.y-40},hero,3,1.1,atan2(dy,dx),.34);swingStart(3)}
+let lastHitSfx=-1
+function hitFx(m,i){if(clock-lastHitSfx>.08){lastHitSfx=clock;sfx('hit',i)}if(anims.filter(a=>a.act===4&&a.small).length<6){fxAt({x:m.x,y:m.y-40},i,4,.55,Math.random()*tau,.3);anims[anims.length-1].small=true}}
+function dodgeFx(){sfx('dodge');fxAt({x:p.x,y:p.y-40},hero,3,1.1,atan2(dy,dx),.34);swingStart(3)}
 function specialFx(o,i){fxAt({x:o.x,y:o.y-40},i,2,1.1,0,.55)}
 function awakeTick(dt){
  if(awakeT>0){awakeT-=dt;if(awakeT<=0){awakeT=0;say('O Despertar terminou.',1.4)}}
@@ -1552,6 +1797,75 @@ function awakeHud(){
  b.hidden=!awakeOpen()
  b.style.setProperty?.('--fill',(awakeT>0?100*awakeT/AWAKE_TIME:awake)+'%')
  b.classList?.toggle('ready',awake>=100&&awakeT<=0);b.classList?.toggle('on',awakeT>0)
+}
+</script><script>// Tutorial jogável (setores 1 e 2), avisos de perigo e leitura visual dos ataques.
+// O primeiro setor começa em combate (Caçada no centro) e pode ser concluído com qualquer herói.
+// Os ecos são ensinados no setor 2. state.tut marca o tutorial como concluído (ou pulado).
+const touchUI=typeof matchMedia!=='undefined'&&matchMedia('(pointer:coarse)').matches
+const COACH=[
+ {id:'pulse',ui:'pulse',text:()=>touchUI?'Inimigos! Arraste o dedo na metade esquerda da tela para andar e toque em ✦ Pulso perto deles.':'Inimigos! Ande com WASD ou as setas e aperte Espaço (ou clique) para usar o pulso perto deles.',done:()=>coachPulsed},
+ {id:'kill',ui:null,text:()=>'Cada herói tem um elemento: Aqua desacelera, Faísca queima e Vento empurra. Derrote a matilha.',done:()=>!active||!mobs.length},
+ {id:'switch',ui:'party',text:()=>touchUI?'Toque em outro retrato para trocar de herói.':'Troque de herói: 1, 2, 3, Q/E ou clique no retrato.',done:()=>hero!==coachHero},
+ {id:'weak',ui:'party',text:()=>'O retrato aceso com ×1,5 é o herói eficaz contra o inimigo mais próximo. O ponto colorido na vida do monstro mostra o mesmo.',done:()=>coachT>7},
+ {id:'map',ui:null,text:()=>'O ponto branco no minimapa é você. Siga as pontes até a ilha amarela. A seta no chão mostra o caminho.',done:()=>!!active&&active!==coachRoom},
+ {id:'free',ui:null,text:()=>'Restaure as ilhas amarelas e depois vá até a saída azul. Os três heróis servem em qualquer prova deste setor.',done:()=>state.stage>=1},
+ {id:'echo',ui:'party',text:()=>'Ecos: pise no selo com a cor do herói e troque de herói em cima dele. O eco fica parado no selo enquanto você leva o próximo herói ao outro selo.',done:()=>state.stage>=1&&rooms.some(o=>o.type===0&&o.done)||state.stage>=2}
+]
+let coachStep=0,coachT=0,coachHero=0,coachRoom=null,coachPulsed=false,dodgeTips=0,dodged=0,lastTip=-9
+function coachOn(){return !state.tut&&!rift&&!replay&&state.stage<=1}
+function coachSkip(){state.tut=true;coachStep=COACH.length;save();coachUI(null)}
+function coachTick(dt){
+ if(!coachOn()){coachUI(null);return}
+ let s=COACH[coachStep]
+ if(!s){state.tut=true;save();say('Tutorial concluído! Agora a aventura é toda sua.',3);coachUI(null);return}
+ if(s.id==='echo'&&state.stage<1){coachUI(null);return}
+ coachT+=dt
+ if(s.done()){coachStep++;coachT=0;coachHero=hero;coachRoom=active;sfx('ui');return}
+ coachUI(s)
+}
+function coachUI(s){
+ let b=typeof $==='function'&&$('coach');if(!b)return
+ b.hidden=!s;if(s)b.textContent=s.text()
+ for(let id of ['pulse','party','dash'])$(id)?.classList?.toggle('coach',!!s&&s.ui===id)
+}
+// Seta no chão apontando para o objetivo do tutorial (inimigo mais próximo ou próxima ilha).
+function coachTarget(){
+ if(!coachOn())return null
+ let s=COACH[coachStep];if(!s)return null
+ if(s.id==='pulse'||s.id==='kill')return mobs.reduce((b,m)=>!b||dist(m,p)<dist(b,p)?m:b,null)
+ if(s.id==='map'||s.id==='free'){if(active)return null;let left=rooms.filter(o=>o.required&&!o.done&&o!==portal);return ready()?portal:left.sort((a,b)=>dist(a,p)-dist(b,p))[0]}
+ return null
+}
+function coachDraw(){
+ let t=coachTarget();if(!t||dist(t,p)<150)return
+ let a=atan2(t.y-p.y,t.x-p.x),k=70+8*sin(clock*6)
+ c.save();c.translate(p.x+cos(a)*k,p.y+sin(a)*k*.7);c.rotate(a);c.globalAlpha=.85
+ poly('#ffe27a',22,0,-10,-16,-4,0,-10,16);c.restore()
+}
+// --- Perigo: ameaça mais próxima do jogador (área vermelha, projétil vindo, investida mirando).
+function threat(){
+ for(let q of marks)if(dist(q,p)<q.r+30&&q.left<1)return q
+ for(let q of shots)if(dist(q,p)<170)return q
+ for(let m of mobs)if(m.lunge&&m.lunge.t>0){let L=m.lunge,dx=p.x-m.x,dy=p.y-m.y,along=dx*cos(L.a)+dy*sin(L.a),side=abs(-dx*sin(L.a)+dy*cos(L.a));if(along>0&&along<400&&side<60)return m}
+ return null
+}
+// Dica de esquiva só no perigo: o botão pisca e, nas primeiras vezes, aparece o texto.
+function dangerTick(){
+ let t=threat(),warn=!!t&&dashCD<=0&&dashTime<=0
+ $('dash')?.classList?.toggle('warn',warn)
+ if(warn&&dodgeTips<3&&clock-lastTip>6&&clock>until&&!(coachOn()&&coachStep<1)){dodgeTips++;lastTip=clock;say(touchUI?'Perigo! Toque em Esquiva para escapar.':'Perigo! Aperte Shift (ou botão direito) para esquivar.',1.8)}
+}
+// Ataques fora da tela: setas vermelhas na borda (funcionam com o som desligado).
+function edgeArrows(){
+ let list=[...marks,...shots,...mobs.filter(m=>m.lunge&&m.lunge.t>0||m.guard)]
+ for(let o of list){
+  let X=(o.x-p.x)*z+w*.5,Y=(o.y-p.y)*z+h*.55
+  if(X>20&&X<w-20&&Y>20&&Y<h-20)continue
+  let a=atan2(Y-h*.55,X-w*.5),t=min((w*.5-26)/max(.01,abs(cos(a))),(h*.45-34)/max(.01,abs(sin(a))))
+  let ex=w*.5+cos(a)*t,ey=h*.55+sin(a)*t
+  let col=o.guard&&!(o.lunge&&o.lunge.t>0)?'#ffd36e':'#ff4a3a'
+  c.save();c.translate(ex,ey);c.rotate(a);c.globalAlpha=.6+.4*sin(clock*12);poly(col,16,0,-10,-12,-10,12);c.restore()
+ }
 }
 </script><script>let st=$('stick')
 function steer(e){let b=st.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=max(35,hypot(x,y));sx=x/d;sy=y/d;$('nub').style.transform='translate('+sx*35+'px,'+sy*35+'px)'}
@@ -1645,6 +1959,7 @@ function camp(next=false){
  btn('Como jogar',()=>guide(()=>camp(next)));btn('Talentos · '+state.gold+' ¤',()=>shop(()=>camp(next)))
  btn('Diário',()=>journal(()=>camp(next)));btn('Progresso',()=>storage(()=>camp(next)))
  moreButtons(()=>camp(next))
+ if(coachOn())btn('Pular tutorial',()=>{coachSkip();camp(next)},false,true)
 }
 function pause(){
  if(paused)return
@@ -1660,8 +1975,10 @@ function guide(back){
  btn('Aqua desacelera. Faísca queima. Vento empurra. Misture pulsos no mesmo inimigo. Quatro combos ativam Eclipse. Os três elementos no mesmo alvo em 2,7 s causam a Trindade.',back,false,true)
  btn('O ponto colorido na barra de vida e o retrato aceso mostram o herói eficaz (×1,5). Cada criatura resiste a outro elemento (×0,6).',back,false,true)
  btn('Esquivas: Aqua desacelera ao redor, Faísca deixa brasas e Vento vai mais longe e desfaz projéteis. No mapa, Aqua congela lagos, Faísca queima espinhos e Vento gira moinhos.',back,false,true)
+ btn('Perigo: o botão Esquiva pisca em vermelho e setas na borda apontam ataques fora da tela. Depois da investida, o guardião fica cansado: contra-ataque para +30% de dano.',back,false,true)
  btn(state.easy?'Dificuldade atual • leve':'Dificuldade atual • normal',()=>{state.easy=!state.easy;hp=maxHP();guide(back)},false,true)
- btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;guide(back)})
+ btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;if(state.audio)audioResume();guide(back)})
+ btn(state.mus!==false?'Música ligada':'Música desligada',()=>{state.mus=state.mus===false;guide(back)})
  btn(state.vib?'Vibração ligada':'Vibração desligada',()=>{state.vib=!state.vib;buzz(40);guide(back)})
  btn(state.gfx===1?'Gráficos · leve (mais FPS)':'Gráficos · completo (luz e sombras)',()=>{state.gfx=state.gfx===1?0:1;resize();guide(back)},false,true)
  btn(iosBrowser?'Tela cheia: no iPhone, Compartilhar › Adicionar à Tela de Início':'Tela cheia (F)',toggleFull,false,true)
@@ -1713,7 +2030,7 @@ window.onblur=clearInput
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms
- pollPad(dt)
+ pollPad(dt);musicTick()
  if(!paused){if(keys[' '])attack();step(dt);draw();perfWatch(dt)}
  requestAnimationFrame(loop)
 }

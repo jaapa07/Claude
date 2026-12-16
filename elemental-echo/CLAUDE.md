@@ -33,6 +33,14 @@ Os scripts clássicos compartilham escopo e carregam na ordem de echo/index.html
 - heroes.webp usa cinco colunas de poses e 24 linhas de 176 px. Cada grupo de oito linhas cobre um herói. A sequência começa olhando para baixo. beasts.webp e biomes.webp usam quatro colunas por duas linhas na ordem dos reinos. worlds.webp é a arte do diário. ilhas.webp usa os recortes de crops. art-src/ guarda as folhas originais enviadas (PNG com halo colorido) e o script de limpeza.
 - models/ guarda GLBs e arquivos Blender de referência. A caminhada é uma animação por grupos articulados. Não há rig humanoide completo. O Canvas não carrega esses arquivos. A cena não é 3D em tempo real.
 
+## 1.1: som, Missão 3, tutorial e combate
+
+- sound.js: WebAudio procedural. sfx(nome,herói) para efeitos e musicTick() no loop (agendamento com 0,25 s de antecedência, tema por reino em THEMES, bateria em combate e linha extra com guardião). Ganhos: master 1 → compressor, música 1,5 com delay, efeitos 2,2. state.audio liga tudo; state.mus liga só a música. tone() saiu de art.js e virou um sino suave em sound.js.
+- Missão 3 (stages r·48+8 a r·48+11) em missions.js: MISSIONS3, EXIT3 e moldes TPL[(s+2)%4]. Provas de dois elementos são os modos 16 (Vapor), 17 (Fogo-fátuo) e 18 (Blocos de gelo), tratados por twoStart/twoCast/twoTick/twoFloor/twoHint.
+- coach.js: tutorial nos setores 1 e 2 (COACH, coachTick, coachUI com #coach e classe .coach, seta no chão coachDraw). state.tut marca concluído ou pulado. threat()/dangerTick() fazem o botão Esquiva piscar (#dash.warn) só no perigo; edgeArrows() desenha setas na borda para ameaças fora da tela. O stage 0 agora tem Caçada no centro, Cristais nas laterais e Defesa na saída.
+- Guardiões: depois da investida, m.tired=1,4 s (parado, dano ×1,3, rótulo "Contra-ataque!").
+- Save v5: tut e mus. migrate v4→v5 reabre setores 8 a 11 de cada reino e marca tut para quem já tinha progresso.
+
 ## PC e celular
 
 Celular (1.0.1): o direcional flutuante fica em input.js (floatId; pointerdown de toque na metade esquerda do canvas). O CSS @media(pointer:coarse) no fim do style de index.html posiciona os botões redondos e o #notice. perfWatch() liga gfx=1 uma única vez se a média ficar abaixo de 32 fps em 6 s. iosBrowser troca a dica de tela cheia. O teste em celular é feito com os aparelhos emulados do Playwright (iPhone 13, Pixel 7, Galaxy S9+) e toques via CDP.
@@ -57,4 +65,4 @@ São 12.860 inimigos nas provas obrigatórias (tests/pace.cjs). A campanha ainda
 
 Prompt de retomada para Claude
 
-Leia CLAUDE.md e LEIA-ME.md (versão 1.0). Execute os testes e jogue as missões autorais (stages r·48+4 a r·48+7). Preserve o jogo offline, os arquivos originais dos protagonistas, o save (v:4) e a versão web/. Crie a Missão 3 autoral de um reino com uma mecânica que combine dois elementos em sequência. Atualize o guia, os testes e a compilação HTML. Entregue o ZIP com fontes e uma versão jogável. Registre claramente o que testou.
+Leia CLAUDE.md e LEIA-ME.md (versão 1.1). Execute os testes e jogue as missões autorais (stages r·48+4 a r·48+11). Preserve o jogo offline, os arquivos originais dos protagonistas, o save (v:5) e a versão web/. Cronometre o tutorial e uma missão autoral jogados à mão e crie a Missão 4 autoral (stages r·48+12 a r·48+15, com migração v5→v6). Atualize o guia, os testes e a compilação HTML. Entregue o ZIP com fontes e uma versão jogável. Registre claramente o que testou.

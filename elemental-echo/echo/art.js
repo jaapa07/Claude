@@ -3,7 +3,6 @@ const names=['Aqua','Faísca','Vento'],colors=['#65edff','#ff815a','#b1ff78']
 let w,h,z,lv=0,hero=0,clock=0,last=0,p,walk,dir,keys={},sx=0,sy=0,stuff,land,mobs,gems,portal,terrain,t,seed,hp=3,immune=0,cd=0,ring,fx=[],until=0,done=[[],[],[]],audio,won=false
 function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
 function say(txt,d=3){$('notice').textContent=txt;until=clock+d}
-function tone(f){if(!state.audio)return;try{audio??=new AudioContext();let a=audio.createOscillator(),b=audio.createGain();a.frequency.value=f;b.gain.value=.08;b.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.25);a.connect(b).connect(audio.destination);a.start();a.stop(audio.currentTime+.26)}catch{}}
 function oval(x,y,a,b,col){c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=col;c.fill()}
 function line(x,y,X,Y,col,l){c.strokeStyle=col;c.lineWidth=l;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
 function poly(col,...a){c.fillStyle=col;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
