@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.4 · 2026-12-16
+- História ou Premissa escrita para mais 16 jogos, só com fatos dos documentos de cada repositório (README, especificação, prompt mestre). Jogos de aventura e RPG mostram "História"; esportivos, corrida, FPS e gestão mostram "Premissa" (campo `storyTitle`).
+- Ping Pong 3D, Night Shift e The Abduction ficam sem esse texto, porque não há documento de história para basear.
+
 ## 2.4.3 · 2026-12-16
 - Adventures of Pingo: a seção História mostrava anotações técnicas de fases; agora mostra um resumo da história escrito a partir da especificação do jogo (campo editorial `story`, que a coleta diária não sobrescreve).
 

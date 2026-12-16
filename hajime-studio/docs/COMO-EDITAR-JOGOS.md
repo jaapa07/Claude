@@ -43,6 +43,7 @@ A Vercel publica sozinha em 1 a 2 minutos. Se você errar uma vírgula ou aspas,
 | `play` | Link do botão "Jogar". Use `null` se não houver. Protótipos publicados no próprio site usam a pasta, como `prototipos/night-shift/` | `"https://jaapa07.github.io/Pingpong/"` |
 | `playHidden` | `true` esconde o botão Jogar sem apagar o link | `true` |
 | `story` | Texto da seção História (Markdown). Se existir, substitui o trecho tirado do repositório | `"Em Pindorama..."` |
+| `storyTitle` | Título dessa seção. Sem ele, aparece "História". Use "Premissa" em jogos sem enredo (esporte, corrida) | `"Premissa"` |
 | `consultOnly` | `true` deixa a página do jogo só para consulta: sem botões (Jogar, Código, favoritar, compartilhar, comparar, feedback) | `true` |
 | `repoHidden` | `true` esconde todos os links do código no GitHub (botão, README, documentos, feedback) | `true` |
 | `version` | Versão mostrada. `null` se não houver | `"1.3"` |

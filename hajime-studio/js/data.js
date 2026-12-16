@@ -76,6 +76,7 @@ export async function load() {
       // cena 3D para assistir só na página do jogo (cópia em prototipos/<id>/)
       // story: texto editorial da história (substitui a seção "História" tirada do repositório)
       story: str(g.story, 6000).trim(),
+      storyTitle: g.storyTitle === 'Premissa' ? 'Premissa' : 'História',
       playHidden: g.playHidden === true,
       // consultOnly: a página do jogo fica só para consulta, sem botões de ação
       consultOnly: g.consultOnly === true,
