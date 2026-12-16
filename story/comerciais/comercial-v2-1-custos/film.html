@@ -13,10 +13,10 @@ const GOLD = '#f5b942', RED = '#e0483a', GAMES = ['fest.jpg','gs.jpg','rally.jpg
 const CTA = (T, i, button, small) => [
   { type: 'rows', from: T.s(i) - .15, head: [{ w: 'O QUE TEM', at: T.s(i) - .1 }, { w: 'DENTRO', at: T.s(i) + .2, color: GOLD }], items: [
     { label: 'Parte 1', sub: 'do zero ao primeiro jogo', value: '6 cap.', at: T.s(i) + .2 },
-    { label: 'Parte 2', sub: 'os 7 jogos por dentro', value: '9 cap.', at: T.s(i) + .55, bar: '#c79a6a' },
+    { label: 'Parte 2', sub: 'os 6 jogos por dentro', value: '9 cap.', at: T.s(i) + .55, bar: '#c79a6a' },
     { label: 'Parte 3', sub: 'arte, sprites e som', value: '4 cap.', at: T.s(i + 1) },
     { label: 'Parte 4', sub: 'método, erros e FAQ', value: '7 cap.', at: T.s(i + 1) + .35, bar: RED }] },
-  { type: 'cta', from: T.s(i + 2) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', sub: 'do prompt ao frame', button, bAt: T.s(i + 2) + .45, small }];
+  { type: 'cta', from: T.s(i + 2) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA', sub: 'do prompt ao frame', button, bAt: T.s(i + 2) + .45, small }];
 window.AD = {
   total: 30, skipCaption: [6, 7, 8],
   lines: window.TIMING.lines.map(l => l.text),
@@ -36,7 +36,7 @@ window.AD = {
     { type: 'slam', from: T.s(4) - .05, items: [
       { w: 'SEM PLANO PAGO,', at: T.w(4,0), y: 820, px: 130 },
       { w: 'ESSE JOGO NÃO SAI.', at: T.w(4,3), y: 1010, px: 120, color: '#fff', bar: RED }] },
-    { type: 'rows', from: T.s(5) - .1, gap: 165, head: [{ w: 'NA EDIÇÃO 2.0', at: T.s(5) }, { w: 'PLANOS E PREÇOS', at: T.w(5,6), color: GOLD }], items: [
+    { type: 'rows', from: T.s(5) - .1, gap: 165, head: [{ w: 'NO LIVRO', at: T.s(5) }, { w: 'PLANOS E PREÇOS', at: T.w(5,6), color: GOLD }], items: [
       { label: 'ChatGPT Go', value: 'R$ 39,99', at: T.w(5,6) },
       { label: 'ChatGPT Plus', value: 'R$ 99,90', at: T.w(5,6) + .3 },
       { label: 'Claude Pro', value: 'US$ 20', at: T.w(5,8), bar: '#c79a6a' },

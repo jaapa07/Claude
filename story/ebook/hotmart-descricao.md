@@ -1,7 +1,7 @@
-# Hotmart: Jogos com IA 2.0: do prompt ao frame (edição completa)
+# Hotmart: Jogos com IA: do prompt ao frame
 
 ## Nome do produto
-Jogos com IA 2.0: do prompt ao frame (edição completa)
+Jogos com IA: do prompt ao frame
 
 ## Descrição curta (chamada)
 Do zero ao jogo publicado: quanto custa de verdade, como começar sem saber programar e como 6 jogos completos foram criados com IA: um party game 3D, dois jogos de tênis, um kart, um RPG de criaturas e um RPG de papel. Estrutura dos projetos, prompts mestres, código, assets com Blender e ChatGPT, e os erros reais que apareceram no caminho.
@@ -20,7 +20,7 @@ Este ebook mostra o outro lado: **6 jogos completos**, criados com o Claude Code
 - **Adventures of Pingo:** RPG de captura com 180 criaturas inspiradas na fauna brasileira
 - **Atlas das Dobras:** RPG de papel cujos sprites foram refeitos com o ChatGPT (com antes e depois)
 
-**Novo na edição 2.0: para quem está começando**
+**Novo nesta edição: para quem está começando**
 - **O básico sem jargão:** chat, agente, prompt, token e contexto explicados de forma simples
 - **Nada é de graça:** o que o plano grátis faz e não faz, e por que o limite acaba tão rápido
 - **Planos e preços:** ChatGPT Go, Plus e Pro; Claude Pro, Max e Team, com o valor em reais e três combinações recomendadas

@@ -46,7 +46,7 @@
     ],
     [
      "IA?",
-     "IA?"
+     "í-á?"
     ]
    ]
   },
@@ -167,19 +167,19 @@
    ]
   },
   {
-   "wav": "d5.wav",
+   "wav": "d5c.wav",
    "words": [
     [
-     "Na",
-     "Na"
+     "No",
+     "No"
     ],
     [
-     "edição",
-     "edição"
+     "meu",
+     "meu"
     ],
     [
-     "2,",
-     "dois,"
+     "livro,",
+     "livro,"
     ],
     [
      "eu",
@@ -244,24 +244,28 @@
     ],
     [
      "IA:",
-     "IA."
+     "í-á."
     ]
    ]
   },
   {
-   "wav": "e2b.wav",
+   "wav": "e3.wav",
    "words": [
     [
-     "A",
-     "A"
+     "Do",
+     "Do"
     ],
     [
-     "segunda",
-     "segunda"
+     "prompt",
+     "prómpiti"
     ],
     [
-     "edição.",
-     "edição."
+     "ao",
+     "ao"
+    ],
+    [
+     "frame.",
+     "frêime."
     ]
    ]
   },

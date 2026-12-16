@@ -13,10 +13,10 @@ const GOLD = '#f5b942', RED = '#e0483a', GAMES = ['fest.jpg','gs.jpg','rally.jpg
 const CTA = (T, i, button, small) => [
   { type: 'rows', from: T.s(i) - .15, head: [{ w: 'O QUE TEM', at: T.s(i) - .1 }, { w: 'DENTRO', at: T.s(i) + .2, color: GOLD }], items: [
     { label: 'Parte 1', sub: 'do zero ao primeiro jogo', value: '6 cap.', at: T.s(i) + .2 },
-    { label: 'Parte 2', sub: 'os 7 jogos por dentro', value: '9 cap.', at: T.s(i) + .55, bar: '#c79a6a' },
+    { label: 'Parte 2', sub: 'os 6 jogos por dentro', value: '9 cap.', at: T.s(i) + .55, bar: '#c79a6a' },
     { label: 'Parte 3', sub: 'arte, sprites e som', value: '4 cap.', at: T.s(i + 1) },
     { label: 'Parte 4', sub: 'método, erros e FAQ', value: '7 cap.', at: T.s(i + 1) + .35, bar: RED }] },
-  { type: 'cta', from: T.s(i + 2) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', sub: 'do prompt ao frame', button, bAt: T.s(i + 2) + .45, small }];
+  { type: 'cta', from: T.s(i + 2) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA', sub: 'do prompt ao frame', button, bAt: T.s(i + 2) + .45, small }];
 window.AD = {
   total: 30, skipCaption: [6, 7, 8],
   lines: window.TIMING.lines.map(l => l.text),
@@ -38,9 +38,9 @@ window.AD = {
     { type: 'rows', from: T.s(4) - .1, head: [{ w: 'ONDE', at: T.w(4,0) }, { w: 'PROCURAR', at: T.w(4,1), color: GOLD }], items: [
       { label: 'Documentação oficial', at: T.w(4,1) },
       { label: 'Assets livres', sub: 'e como ler a licença', at: T.w(4,2) },
-      { label: 'Comunidades', sub: 'fóruns, Discord e vídeos', at: T.w(4,4), bar: RED }] },
+      { label: 'Palavras certas', sub: 'pesquise em inglês', at: T.w(4,4), bar: RED }] },
     { type: 'big', from: T.s(5) - .1, n: '30', label: 'DIAS PRO PRIMEIRO JOGO', strike: false,
-      items: ['semana 1 · explorar de graça', 'semana 2 · construir', 'semana 4 · publicar'] },
+      items: ['semana 1 · grátis', 'semana 2 · assine e construa', 'semana 3 · arte', 'semana 4 · termine e publique'] },
     ...CTA(T, 6, 'LINK NA DESCRIÇÃO', 'Ebook em PDF · edição completa'),
   ],
 };

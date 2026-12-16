@@ -5,7 +5,7 @@ S = "/tmp/claude-0/s/260327137492/scratchpad"
 CB = os.environ.get("VOICE") == "chatterbox"
 VO = S + ("/vo_cb" if CB else "/vo")
 SUB = {"I-A?": "IA?", "I-A": "IA", "I-A.": "IA:", "duzentos e oitenta e nove": "289", "Quarenta e quatro": "44",
-       "dois,": "2,", "dois.": "2.", "trinta": "30", "três dê.": "3D.", "chat gê pê tê": "ChatGPT", "Clóde,": "Claude,", "prómpiti,": "prompt,", "tôquen": "token", "IA.": "IA:", "chat GPT,": "ChatGPT,", "chat GPT": "ChatGPT", "já": None}
+       "dois,": "2,", "dois.": "2.", "trinta": "30", "três dê.": "3D.", "chat gê pê tê": "ChatGPT", "tchat gê pê tê": "ChatGPT", "í-á?": "IA?", "í-á.": "IA:", "Clóde,": "Claude,", "prómpiti,": "prompt,", "prómpiti": "prompt", "prómpti": "prompt", "frêime.": "frame.", "freime.": "frame.", "tôquen": "token", "IA.": "IA:", "chat GPT,": "ChatGPT,", "chat GPT": "ChatGPT", "já": None}
 def pairs(spoken):
     toks = spoken.split(); out = []; i = 0
     while i < len(toks):
@@ -18,9 +18,9 @@ def pairs(spoken):
         else: out.append([toks[i], toks[i]]); i += 1
     return out
 jobs = json.load(open(VO + "/texts.json")) if CB else {j["out"].split("/")[-1]: j["text"] for f in ["all", "redo2", "redo3", "v2", "v2b", "v2c"] for j in json.load(open(f"{VO}/{f}.json"))}
-ADS = {"comercial-v2-1-custos": ["d1", "d2", "d3", "d4", "d6", "d5", "c1", "e2b", "c5"],
-       "comercial-v2-2-sprites": ["f1", "f2", "f3b", "f4", "f6", "f5", "c1", "e2b", "c7"],
-       "comercial-v2-3-iniciantes": ["g1b", "g2a", "g3b", "g6", "g4", "g5", "c1", "e2b", "c5"]}
+ADS = {"comercial-v2-1-custos": ["d1", "d2", "d3", "d4", "d6", "d5c", "c1", "e3", "c5"],
+       "comercial-v2-2-sprites": ["f1", "f2", "f3b", "f4", "f6", "f5", "c1", "e3", "c7"],
+       "comercial-v2-3-iniciantes": ["g1b", "g2a", "g3b", "g6", "g4", "g5", "c1", "e3", "c5"]}
 for folder, names in ADS.items():
     L = [{"wav": n + ".wav", "words": pairs(jobs[n + ".wav"])} for n in names]
     json.dump({"lead": .35, "gaps": [.45, .45, .35, .45, .45, .6, .12, .3], "wav_dir": VO, "asr": VO + "/asr.json", "lines": L},
