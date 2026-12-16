@@ -1,10 +1,10 @@
-# Hotmart: Jogos com IA: do prompt ao frame
+# Hotmart: Jogos com IA 2.0: do prompt ao frame (edição completa)
 
 ## Nome do produto
-Jogos com IA: do prompt ao frame
+Jogos com IA 2.0: do prompt ao frame (edição completa)
 
 ## Descrição curta (chamada)
-Veja por dentro como 6 jogos completos foram criados com IA: um party game 3D, dois jogos de tênis, um kart, um RPG de criaturas e um RPG de papel. Estrutura dos projetos, prompts mestres, código, assets com Blender e ChatGPT, e os erros reais que apareceram no caminho.
+Do zero ao jogo publicado: quanto custa de verdade, como começar sem saber programar e como 6 jogos completos foram criados com IA: um party game 3D, dois jogos de tênis, um kart, um RPG de criaturas e um RPG de papel. Estrutura dos projetos, prompts mestres, código, assets com Blender e ChatGPT, e os erros reais que apareceram no caminho.
 
 ## Descrição completa
 
@@ -19,6 +19,17 @@ Este ebook mostra o outro lado: **6 jogos completos**, criados com o Claude Code
 - **Kart Legends 3D:** corrida de kart com 12 pistas, itens e tela dividida
 - **Adventures of Pingo:** RPG de captura com 180 criaturas inspiradas na fauna brasileira
 - **Atlas das Dobras:** RPG de papel cujos sprites foram refeitos com o ChatGPT (com antes e depois)
+
+**Novo na edição 2.0: para quem está começando**
+- **O básico sem jargão:** chat, agente, prompt, token e contexto explicados de forma simples
+- **Nada é de graça:** o que o plano grátis faz e não faz, e por que o limite acaba tão rápido
+- **Planos e preços:** ChatGPT Go, Plus e Pro; Claude Pro, Max e Team, com o valor em reais e três combinações recomendadas
+- **Quanto custou de verdade:** os números de cada jogo tirados do histórico do projeto, incluindo o Pingo (289 commits e 44 horas de trabalho) e o meu gasto no mês
+- **Onde procurar:** documentação oficial, assets livres, licenças e as palavras certas para pesquisar
+- **Passo a passo do primeiro jogo:** do protótipo no chat ao jogo publicado no GitHub Pages
+- **Sprites no ChatGPT:** o método da prancha, prompts prontos e os limites de cada plano
+- **Assets dentro do Claude:** SVG, pixel art por script, 3D no Blender e som, com prompts prontos
+- **Plano de 30 dias** e perguntas frequentes
 
 **O que você vai aprender**
 - **O prompt mestre:** o documento que faz a IA construir um jogo inteiro sem se perder
@@ -36,9 +47,9 @@ Este ebook mostra o outro lado: **6 jogos completos**, criados com o Claude Code
 - Capítulo extra sobre filmes animados feitos com o mesmo método
 
 **Para quem é**
-Desenvolvedores, criadores de conteúdo e curiosos que querem usar IA para criar jogos de verdade, e não só protótipos. Ajuda saber o básico de programação, mas o método e as lições servem para qualquer pessoa que trabalhe com IA.
+Para quem nunca usou IA para programar e quer começar do jeito certo, e para desenvolvedores que querem ver o método por dentro. A Parte 1 começa do zero; as Partes 2 a 4 mostram o código, os assets e os erros reais.
 
 **O que você recebe**
-Ebook em PDF com 36 páginas, trechos de código comentados, estruturas de pastas, capturas de tela dos jogos e tabelas comparativas.
+Ebook em PDF com 36 páginas em 4 partes e 28 capítulos, tabelas de preços e custos, prompts prontos, trechos de código comentados, estruturas de pastas, capturas de tela dos jogos e tabelas comparativas.
 
 **Pare de pedir jogos para a IA. Aprenda a dirigir a IA.**
