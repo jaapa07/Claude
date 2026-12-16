@@ -10,8 +10,8 @@
   0.12,
   0.3
  ],
- "wav_dir": "/tmp/claude-0/s/260327137492/scratchpad/vo",
- "asr": "/tmp/claude-0/s/260327137492/scratchpad/vo/asr.json",
+ "wav_dir": "/tmp/claude-0/s/260327137492/scratchpad/vo_cb",
+ "asr": "/tmp/claude-0/s/260327137492/scratchpad/vo_cb/asr.json",
  "lines": [
   {
    "wav": "g1b.wav",
@@ -88,7 +88,7 @@
     ],
     [
      "prompt,",
-     "prompt,"
+     "prómpiti,"
     ],
     [
      "um",
@@ -96,7 +96,7 @@
     ],
     [
      "token",
-     "token"
+     "tôquen"
     ],
     [
      "e",
@@ -236,7 +236,7 @@
     ],
     [
      "IA:",
-     "I-A."
+     "IA."
     ]
    ]
   },

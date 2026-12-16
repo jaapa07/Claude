@@ -373,7 +373,7 @@
   function shown(sc) {
     if (sc._shown) return sc._shown;
     const out = new Set(), add = v => { if (typeof v === 'string' || typeof v === 'number') String(v).split(/\s+/).forEach(w => { const n = norm(w); if (n) out.add(n); }); };
-    [sc.head, sc.items].forEach(list => (list || []).forEach(x => typeof x === 'object' ? [x.w, x.text, x.label, x.name, x.sub].forEach(add) : add(x)));
+    [sc.head, sc.items].forEach(list => (list || []).forEach(x => typeof x === 'object' ? [x.w, x.text, x.label, x.name, x.sub, x.n, x.value].forEach(add) : add(x)));
     [sc.label, sc.n, sc.title].forEach(add);
     return (sc._shown = out);
   }
