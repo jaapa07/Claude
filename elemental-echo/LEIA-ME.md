@@ -1,4 +1,4 @@
-# Elemental Echo • Base jogável 1.1
+# Elemental Echo • Base jogável 1.2
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
@@ -12,6 +12,13 @@ Na primeira vez, um tutorial guia os setores 1 e 2. Os balões amarelos e o cont
 4. No setor 2, o tutorial ensina os ecos: pise no selo da cor do herói e troque de herói em cima dele.
 
 Na oficina, compre vida, dano, recarga ou alcance. A cada quatro setores você completa uma missão. O último setor de cada reino termina com o guardião.
+
+## Novidades da 1.2 · som e música gravados
+
+- **Trilha gravada.** Cada um dos 8 reinos tem a sua música, e há faixas próprias para o acampamento, o combate e o guardião. A troca entre elas é suave (crossfade).
+- **Efeitos gravados.** Água no pulso de Aqua, fogo no de Faísca e vento no de Vento, além de acertos, esquiva, dano, selos, combo, Trindade, Despertar, rugido do guardião, moedas e subida de nível.
+- **iPhone:** o jogo pede ao Safari que toque mesmo com a chave de silencioso ligada (Safari 16.4 ou mais novo).
+- Todo o áudio tem licença CC0 (OpenGameArt). Os créditos estão em echo/audio/CREDITOS.md. Os arquivos vão dentro do HTML, então o jogo continua funcionando offline. Enquanto um arquivo carrega, toca o som sintetizado da 1.1.
 
 ## Novidades da 1.1
 

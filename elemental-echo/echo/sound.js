@@ -1,6 +1,8 @@
-// Som e música gerados em tempo real (Web Audio), sem arquivos: o jogo continua um HTML único e offline.
-// Música: um tema por reino (escala, andamento e timbre), com camadas que entram no combate e no chefe.
-// Efeitos: sfx(nome, herói) para pulso, golpe, esquiva, dano, selo, combo, Trindade, Despertar, chefe e baú.
+// Som e música (Web Audio). Desde a 1.2 o jogo usa áudio gravado (echo/audio/, licença CC0; créditos em
+// audio/CREDITOS.md): uma faixa por reino, acampamento, combate e guardião, mais efeitos gravados.
+// build_echo.py embute os MP3 no HTML, então o jogo continua offline. Enquanto um arquivo carrega (ou se falhar),
+// a versão sintetizada abaixo toca no lugar: música por reino com camadas de combate e efeitos por herói.
+// sfx(nome, herói) para pulso, golpe, esquiva, dano, selo, combo, Trindade, Despertar, chefe e baú.
 // state.audio liga/desliga tudo; state.mus liga/desliga só a música.
 let AC=null,bus=null,musT=0,musStep=0,musBar=0,musRealm=-1,musOn=false
 const SCALES={pent:[0,2,4,7,9],minp:[0,3,5,7,10],dor:[0,2,3,5,7,9,10],phr:[0,1,4,5,7,8,10],lyd:[0,2,4,6,7,9,11],min:[0,2,3,5,7,8,10],whole:[0,2,4,6,8,10]}
@@ -26,8 +28,13 @@ function audioInit(){
   // Eco simples para dar espaço à música.
   let dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.33;fb.gain.value=.32;wet.gain.value=.28
   music.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(comp)
-  bus={m,music,fx,comp}
+  let rec=AC.createGain();rec.gain.value=.55;rec.connect(comp)
+  bus={m,music,fx,comp,rec}
   audio=AC
+  // iPhone: sem isto a chave de silencioso cala o Web Audio (Safari 16.4+).
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  for(let n in SND)if(n.startsWith('fx'))sndGet(n)
+  sndGet('musfight')
  }catch{AC=null}
  return AC
 }
@@ -49,9 +56,33 @@ function tone(f){
  if(!state.audio||!audioInit())return
  let t=AC.currentTime;osc('sine',f,t,.32,.12,bus.fx);osc('sine',f*2.01,t,.18,.04,bus.fx)
 }
+// --- Áudio gravado. Os caminhos ficam literais para o build trocar por data: URLs.
+const SND={mus0:'audio/mus0.mp3',mus1:'audio/mus1.mp3',mus2:'audio/mus2.mp3',mus3:'audio/mus3.mp3',mus4:'audio/mus4.mp3',mus5:'audio/mus5.mp3',mus6:'audio/mus6.mp3',mus7:'audio/mus7.mp3',
+ muscamp:'audio/muscamp.mp3',musfight:'audio/musfight.mp3',musboss:'audio/musboss.mp3',
+ fxaqua:'audio/fxaqua.mp3',fxfaisca:'audio/fxfaisca.mp3',fxvento:'audio/fxvento.mp3',fxhit1:'audio/fxhit1.mp3',fxhit2:'audio/fxhit2.mp3',fxhit3:'audio/fxhit3.mp3',
+ fxdodge:'audio/fxdodge.mp3',fxhurt:'audio/fxhurt.mp3',fxseal:'audio/fxseal.mp3',fxcombo:'audio/fxcombo.mp3',fxtrinity:'audio/fxtrinity.mp3',
+ fxawaken:'audio/fxawaken.mp3',fxroar:'audio/fxroar.mp3',fxcoin:'audio/fxcoin.mp3',fxlevel:'audio/fxlevel.mp3',fxui:'audio/fxui.mp3'}
+// efeito → [arquivos, volume]
+const SFXFILE={pulse:[['fxaqua','fxfaisca','fxvento'],.42],hit:[['fxhit1','fxhit2','fxhit3'],.26],dodge:[['fxdodge'],.32],hurt:[['fxhurt'],.42],seal:[['fxseal'],.4],
+ combo:[['fxcombo'],.34],trinity:[['fxtrinity'],.48],awaken:[['fxawaken'],.45],roar:[['fxroar'],.5],coin:[['fxcoin'],.36],level:[['fxlevel'],.4],ui:[['fxui'],.3]}
+let sndBuf={},sndLoad={},musCamp=true,tracks={},musWant=''
+function sndGet(n){
+ if(sndBuf[n])return sndBuf[n]
+ if(!sndLoad[n]&&AC&&SND[n]&&typeof fetch==='function'){
+  sndLoad[n]=fetch(SND[n]).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no)))
+   .then(b=>{sndBuf[n]=b}).catch(()=>{sndBuf[n]=null})
+ }
+ return null
+}
+function playFile(list,h,vol){
+ let n=list.length===3&&list[0]==='fxaqua'?list[h]:list[Math.floor(Math.random()*list.length)],b=sndGet(n);if(!b)return false
+ let s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.playbackRate.value=.94+Math.random()*.12;g.gain.value=vol
+ s.connect(g).connect(bus.fx);s.start();return true
+}
 function sfx(name,h=0){
  if(!state.audio||!audioInit())return
  let t=AC.currentTime,o=bus.fx
+ let file=SFXFILE[name];if(file&&playFile(file[0],h,file[1]))return
  switch(name){
   case 'pulse':
    if(h===0){let s=osc('sine',880,t,.22,.16,o);s.frequency.exponentialRampToValueAtTime(330,t+.2);noise(t,.18,.05,o,'bandpass',2400,4,700)}
@@ -80,13 +111,27 @@ function voice(kind,f,t,d,v,out){
  else if(kind==='flute'){let o=osc('sine',f,t,d*1.2,v*.8,out,.06);let l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=5;lg.gain.value=f*.012;l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d*1.3)}
  else osc('sine',f,t,d*2,v*.8,out,.02,7)
 }
+// Faixas gravadas: cada uma toca em laço; trocar de cena faz um crossfade de ~1,5 s.
+// Faixas que ficam caladas por 20 s param, e os buffers de outros reinos são liberados (memória do celular).
+function recMusic(want,vol){
+ let now=AC.currentTime
+ bus.rec.gain.setTargetAtTime(want?.55*vol:0,now,.15)
+ if(want&&!tracks[want]&&sndGet(want)){let s=AC.createBufferSource(),g=AC.createGain();s.buffer=sndBuf[want];s.loop=true;g.gain.value=.0001;s.connect(g).connect(bus.rec);s.start();tracks[want]={s,g,quiet:0}}
+ for(let n in tracks){let k=tracks[n],on=n===want;k.g.gain.setTargetAtTime(on?1:.0001,now,on?.5:.4);k.quiet=on?0:k.quiet||now
+  if(!on&&now-k.quiet>20){try{k.s.stop()}catch{};delete tracks[n]}}
+ if(musWant!==want){musWant=want;for(let n in sndBuf)if(n.startsWith('mus')&&n!==want&&!tracks[n]&&!['musfight','musboss','muscamp','mus'+(realm??0)].includes(n)){delete sndBuf[n];delete sndLoad[n]}}
+ return !!tracks[want]
+}
 function musicTick(){
- if(!AC||!state.audio||state.mus===false){musOn=false;return}
+ if(!AC||!state.audio||state.mus===false){musOn=false;if(AC&&bus)recMusic('',0);return}
  let r=realm??0,th=THEMES[r],[root,sc,bpm,lead,prog,padType]=th,S=SCALES[sc],e=60/bpm/2
  if(musRealm!==r){musRealm=r;musStep=0;musBar=0;musT=AC.currentTime+.1}
  if(musT<AC.currentTime)musT=AC.currentTime+.05
  let ms=mobs||[],fight=!!(active&&ms.length),boss=ms.some(m=>m.boss&&!m.clone),out=bus.music
  let vol=paused?.45:1
+ let want=musCamp?'muscamp':boss?'musboss':fight?'musfight':'mus'+r
+ sndGet('mus'+r);if(boss)sndGet('musboss')
+ if(recMusic(want,musCamp?1:vol)){musT=AC.currentTime+.05;musOn=true;return}
  while(musT<AC.currentTime+.25){
   let t=musT,k=musStep%16,deg=prog[musBar%prog.length],note=(d,o=0)=>root*2**((S[((d%S.length)+S.length)%S.length]+12*(Math.floor(d/S.length)+o))/12)
   if(k===0){// pad: tríade do grau

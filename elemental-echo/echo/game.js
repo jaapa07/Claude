@@ -1,7 +1,7 @@
 const modal=$('modal')
 function clearInput(){keys={};sx=sy=0;prev=false;$('nub').style.transform=''}
 function party(){[...$('party').children].forEach((b,j)=>{b.classList.toggle('sel',j===hero);let e=b.querySelector('em');if(e)e.textContent='Nv '+level(j)})}
-function play(){clearInput();modal.close();paused=false;party()}
+function play(){clearInput();modal.close();paused=false;musCamp=false;party()}
 function page(title,sub,body,action,label){
  paused=true;clearInput();save()
  let a=$('banner').getContext('2d'),n=min(7,Math.floor(state.stage/48))
@@ -14,6 +14,7 @@ function btn(txt,fn,disabled=false,wide=false){
  let b=document.createElement('button');b.textContent=txt;b.disabled=disabled;b.onclick=fn;if(wide)b.className='wide';$('maps').append(b)
 }
 function camp(next=false){
+ musCamp=true;sndGet('muscamp')
  let n=state.stage
  if(n===384)return finale()
  let a=worlds[Math.floor(n/48)],ch=Math.floor(n/4)%12

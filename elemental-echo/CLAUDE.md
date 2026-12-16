@@ -33,6 +33,14 @@ Os scripts clássicos compartilham escopo e carregam na ordem de echo/index.html
 - heroes.webp usa cinco colunas de poses e 24 linhas de 176 px. Cada grupo de oito linhas cobre um herói. A sequência começa olhando para baixo. beasts.webp e biomes.webp usam quatro colunas por duas linhas na ordem dos reinos. worlds.webp é a arte do diário. ilhas.webp usa os recortes de crops. art-src/ guarda as folhas originais enviadas (PNG com halo colorido) e o script de limpeza.
 - models/ guarda GLBs e arquivos Blender de referência. A caminhada é uma animação por grupos articulados. Não há rig humanoide completo. O Canvas não carrega esses arquivos. A cena não é 3D em tempo real.
 
+## 1.2: áudio gravado
+
+- echo/audio/ tem 11 músicas (mus0–7 por reino, muscamp, musfight, musboss; MP3 mono 48 kbps) e 16 efeitos (fx*.mp3, 64 kbps), todos CC0 do OpenGameArt (créditos em audio/CREDITOS.md). São 5,5 MB, e o HTML empacotado tem cerca de 22 MB.
+- sound.js: SND lista os caminhos como literais 'audio/x.mp3', que build_echo.py troca por data: URLs (regex de webp e mp3). sndGet() decodifica sob demanda. Os efeitos e musfight carregam no audioInit; a faixa do reino, muscamp e musboss carregam quando são pedidas.
+- recMusic(want) toca cada faixa em laço num bus próprio (bus.rec, sem o delay), com crossfade. Uma faixa calada por 20 s para, e os buffers de outros reinos são liberados para poupar memória no celular. musCamp vale true em camp() e false em play().
+- sfx() tenta o arquivo (SFXFILE: nome → arquivos e volume, com pitch aleatório de ±6%) e cai na síntese se o buffer não estiver pronto. 'step' continua sintetizado. Se a faixa pedida não carregou, a música procedural toca no lugar.
+- navigator.audioSession.type='playback' faz o iPhone tocar com a chave de silencioso.
+
 ## 1.1: som, Missão 3, tutorial e combate
 
 - sound.js: WebAudio procedural. sfx(nome,herói) para efeitos e musicTick() no loop (agendamento com 0,25 s de antecedência, tema por reino em THEMES, bateria em combate e linha extra com guardião). Ganhos: master 1 → compressor, música 1,5 com delay, efeitos 2,2. state.audio liga tudo; state.mus liga só a música. tone() saiu de art.js e virou um sino suave em sound.js.
@@ -65,4 +73,4 @@ São 12.860 inimigos nas provas obrigatórias (tests/pace.cjs). A campanha ainda
 
 Prompt de retomada para Claude
 
-Leia CLAUDE.md e LEIA-ME.md (versão 1.1). Execute os testes e jogue as missões autorais (stages r·48+4 a r·48+11). Preserve o jogo offline, os arquivos originais dos protagonistas, o save (v:5) e a versão web/. Cronometre o tutorial e uma missão autoral jogados à mão e crie a Missão 4 autoral (stages r·48+12 a r·48+15, com migração v5→v6). Atualize o guia, os testes e a compilação HTML. Entregue o ZIP com fontes e uma versão jogável. Registre claramente o que testou.
+Leia CLAUDE.md e LEIA-ME.md (versão 1.2). Execute os testes e jogue as missões autorais (stages r·48+4 a r·48+11). Preserve o jogo offline, os arquivos originais dos protagonistas, o save (v:5) e a versão web/. Cronometre o tutorial e uma missão autoral jogados à mão e crie a Missão 4 autoral (stages r·48+12 a r·48+15, com migração v5→v6). Atualize o guia, os testes e a compilação HTML. Entregue o ZIP com fontes e uma versão jogável. Registre claramente o que testou.
