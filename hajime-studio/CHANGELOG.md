@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1 · 2026-12-16
+- Guia `docs/COMO-EDITAR-JOGOS.md`: onde mudar os jogos e o que um jogo de celular precisa ter.
+- `montar-site.mjs` avisa (sem bloquear) jogos de celular sem a coleção, sem a plataforma ou sem imagem da tela no celular.
+
 ## 2.2.0 — 2026-12-16
 
 ### Adicionado

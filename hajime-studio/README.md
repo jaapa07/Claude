@@ -65,7 +65,7 @@ Os textos e o link ficam em `data/studio.json`, no bloco `ebook`. Hoje o link é
 
 Depois rode `node scripts/build-pages.mjs`. Para mudar quais jogos aparecem no e-book, edite a lista `games` com os IDs.
 
-Para **adicionar um jogo**: inclua uma linha em `data/games.json`, mapeie as imagens em `scripts/build_assets.py`, rode a coleta, as imagens e o `build-pages.mjs`.
+Para **mudar ou adicionar jogos**, veja o passo a passo em [`docs/COMO-EDITAR-JOGOS.md`](docs/COMO-EDITAR-JOGOS.md), incluindo o que um **jogo de celular** precisa ter (plataforma `Celular`, coleção `celular` e uma imagem da tela no celular). Resumo para **adicionar um jogo**: inclua uma linha em `data/games.json`, mapeie as imagens em `scripts/build_assets.py`, rode a coleta, as imagens e o `build-pages.mjs`.
 
 Os links "Jogar" só entram quando o README do jogo confirma o endereço da versão de teste. A coleta automática nunca altera `data/games.json`.
 

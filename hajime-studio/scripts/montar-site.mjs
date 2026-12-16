@@ -22,6 +22,20 @@ const ids = games.map((g) => g.id);
 const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
 if (dup.length) { console.error(`ERRO: id repetido em data/games.json: ${dup.join(', ')}`); process.exit(1); }
 
+// Avisos (não impedem a publicação): jogo de celular precisa das três marcações.
+// Veja docs/COMO-EDITAR-JOGOS.md, seção "Jogo que roda no celular".
+const media = JSON.parse(readFileSync(join(root, 'data/media.json'), 'utf8'));
+const avisos = [];
+for (const g of games) {
+  const plat = (g.platforms || []).includes('Celular');
+  const col = (g.collections || []).includes('celular');
+  if (plat && !col) avisos.push(`${g.id}: tem "Celular" em platforms, mas falta "celular" em collections.`);
+  if (col && !plat) avisos.push(`${g.id}: tem "celular" em collections, mas falta "Celular" em platforms.`);
+  const tela = (media[g.id]?.gallery || []).some((s) => /celular/i.test(s.cap || ''));
+  if ((plat || col) && !tela) avisos.push(`${g.id}: é de celular, mas a galeria não tem uma imagem da tela do celular (legenda com "celular").`);
+}
+if (avisos.length) console.warn(`\nAVISO: ${avisos.length} ponto(s) de jogos de celular para completar (o site é publicado mesmo assim):\n- ${avisos.join('\n- ')}\n`);
+
 execFileSync(process.execPath, [join(root, 'scripts/build-pages.mjs')], { stdio: 'inherit' });
 
 rmSync(out, { recursive: true, force: true });

@@ -9,6 +9,7 @@ Guia para quem (pessoa ou agente) for mexer neste projeto.
 - Todos os jogos estão em produção, sem versão final. Não escreva "lançado" nem "versão final".
 - Imagens: só dos próprios jogos. Etiquete o tipo (captura, tela ou arte) em `scripts/build_assets.py`; não apresente arte como gameplay.
 - Nunca coloque token ou credencial no navegador. A API do GitHub só é chamada sem token, no GitHub Pages, no máximo 1 vez a cada 6 h por repositório.
+- Jogo de celular: `"Celular"` em `platforms`, `"celular"` em `collections` e uma imagem da tela no celular na galeria (legenda com "celular"). `montar-site.mjs` avisa o que falta. Passo a passo em `docs/COMO-EDITAR-JOGOS.md`.
 - Não crie botão decorativo: todo botão precisa fazer algo.
 - Não altere os repositórios originais dos jogos.
 
