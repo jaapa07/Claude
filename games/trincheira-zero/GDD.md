@@ -26,6 +26,7 @@
 3. **Escolha de rota**: cada missão se divide pelo menos uma vez, com caminhos de dificuldade e recompensa diferentes.
 4. **Recompensa constante**: reféns, itens de pontos e armas aparecem a cada poucos segundos.
 5. **Morte rápida, volta rápida**: o jogador morre com um tiro e renasce na hora, piscando e invulnerável.
+6. **O mundo reage**: cenário destrutível, clima que muda as regras e inimigos que lembram do jogador (seção 15).
 
 ---
 
@@ -50,7 +51,7 @@ Layout baseado na captura de referência do gênero. Todos os elementos são des
 |---|---|---|
 | Pontuação P1 | Topo esquerdo | Conta subindo rápido (tween) |
 | MUN / GRN | Ao lado da pontuação | `∞` com a pistola; número com arma especial ou granadas |
-| Cronômetro | Centro do topo, fonte grande | Começa em 60 e cai 1 a cada ~4 s. Em 0 o jogador perde uma vida |
+| Cronômetro | Centro do topo, fonte grande | Começa em 60 e cai 1 a cada ~4 s. Em 0 chega o **Caçador** (ver 15.9), em vez de o jogador perder uma vida |
 | P2 | Topo direito | "INSERIR FICHA" piscando até o P2 entrar |
 | Vidas | Abaixo da pontuação | `1P=n` |
 | Reféns | Rodapé esquerdo | Um ícone por refém salvo e ainda não contabilizado |
@@ -397,3 +398,133 @@ Configurações de arcade (menu oculto, tecla F2): dificuldade 1 a 8, vidas por 
 - [ ] Todos os sprites, músicas e SFX são autorais ou têm licença livre registrada em `CREDITS.md`.
 - [ ] Logotipo e título próprios.
 - [ ] Layouts de fase desenhados do zero (não copiados de detonados ou mapas).
+
+---
+
+## 15. Diferenciais (v2): o que torna Trincheira Zero único
+
+Esta seção acrescenta mecânicas que fogem do padrão do gênero. Elas têm prioridade sobre as regras anteriores quando houver conflito.
+
+### 15.1 Armas híbridas
+Pegar **duas caixas diferentes em até 5 s** funde as armas numa versão híbrida, com 50% da munição somada.
+
+| Combinação | Arma híbrida | Efeito |
+|---|---|---|
+| M + F | **Brasa Contínua** | Metralhadora com balas incendiárias que deixam chamas no chão por 2 s |
+| R + S | **Foguete Cacho** | Foguete que se abre em 6 minifoguetes ao chegar perto do alvo |
+| E + L | **Leque Prisma** | 5 feixes finos que ricocheteiam 1 vez nas paredes |
+| F + E | **Sopro de Dragão** | Cone largo de fogo de curto alcance |
+| M + L | **Agulha** | Rajada perfurante que atravessa até 3 inimigos |
+| R + F | **Napalm** | Foguete que cobre uma área de fogo ao explodir |
+
+No HUD aparece um anel de 5 s em volta do ícone da arma: se a segunda caixa vier antes de o anel fechar, as armas se fundem.
+
+### 15.2 Reféns com profissão
+Cada refém tem um ofício visível no uniforme. O item que ele solta depende do ofício, e alguns **seguem o jogador** por um tempo.
+
+| Ofício | Ícone | Efeito |
+|---|---|---|
+| Médico | Cruz | Dá **Colete** (aguenta 1 acerto sem perder vida) |
+| Mecânico | Chave inglesa | Conserta o veículo atual em +3 HP ou chama um Tatu |
+| Cozinheiro | Chapéu | Solta um banquete (5 itens de pontos) |
+| Engenheiro | Capacete | Abre um **atalho secreto** marcado com uma seta amarela |
+| Fotógrafo | Câmera | Revela itens e reféns escondidos na tela por 10 s |
+| Cão farejador | Coleira | Acompanha o jogador por 30 s, morde inimigos e acha caixas enterradas |
+| Repórter | Microfone | Narra as próximas 3 mortes; cada uma vale pontos dobrados |
+
+**Escolta opcional**: em cada missão, um refém VIP (general, cientista) precisa ser levado vivo até o helicóptero de extração. Ele anda sozinho, se esconde quando há tiro e pode ser atingido. Se chegar vivo, vale **+50.000** e libera uma arma híbrida no início da missão seguinte.
+
+### 15.3 Pânico em cadeia
+Matar inimigos em sequência rápida enche o **medidor de Pânico** (embaixo da pontuação).
+- Cada morte em até 1,5 s da anterior soma 1 ponto de combo.
+- Combo 10: inimigos comuns na tela têm 50% de chance de **se render na hora**.
+- Combo 20: **Debandada**. Todos os soldados comuns fogem, largando armas e itens.
+- Render-se dá pontos: um inimigo rendido pode ser **revistado** (toque) e solta um item.
+
+### 15.4 Cenário destrutível com consequências
+- Torres de vigia, caixas-d'água, guindastes e pontes têm HP. Derrubados, **esmagam inimigos** que estiverem embaixo.
+- Coberturas (sacos de areia, muros) se desgastam em 3 estágios visíveis. O inimigo atrás delas fica exposto.
+- Destruir uma ponte ou um dique **muda a rota**: por exemplo, inundar a parte de baixo da Missão 2 força a rota submersa e abre uma terceira rota.
+- Barris: vermelho explode, azul congela, verde solta gás que faz os inimigos tossirem (atordoados por 2 s).
+
+### 15.5 Clima dinâmico que muda as regras
+O clima muda dentro da missão, com aviso de 3 s.
+
+| Clima | Efeito na jogabilidade |
+|---|---|
+| Chuva forte | Lança-chamas com alcance −50%; o chão fica escorregadio; os relâmpagos iluminam inimigos escondidos |
+| Vento | Granadas e projéteis em arco desviam na direção do vento (indicada por uma biruta no HUD) |
+| Noite | Só a área da lanterna do jogador e os clarões dos tiros ficam visíveis; os olhos dos inimigos brilham |
+| Tempestade de areia | Visão reduzida; os inimigos atiram às cegas; a areia movediça avança |
+| Nevasca | Inimigos e jogador mais lentos; os projéteis deixam rastro visível |
+
+### 15.6 Rival recorrente: Major Cravo
+Um comandante inimigo com nome e personalidade aparece em **todas as missões**.
+- Em cada missão ele foge de um jeito cômico diferente (jetpack com defeito, carrinho de mão, disfarce de refém).
+- Se o jogador o acertar antes de ele fugir, ele **perde um item do uniforme**, e isso muda a luta final: sem o capacete, ele fica vulnerável na cabeça; sem o rádio, não chama reforços.
+- Na missão final ele **troca de lado** se o jogador tiver salvo todos os VIPs, e luta como aliado contra o General Ferrugem.
+
+### 15.7 Chefes que reagem e deixam peças
+- Se o jogador chega **de veículo**, o chefe usa um padrão antiveículo diferente (ímã, armadilha de óleo).
+- Peças destruídas do chefe **viram armas temporárias**. A pá da Draga Carniceira, por exemplo, vira um martelo pesado por 15 s.
+- Cada chefe tem um **ponto fraco secreto** (dano 3×) indicado por um detalhe visual sutil, como uma solda malfeita ou um parafuso solto.
+
+### 15.8 Co-op com ações em dupla
+- **Arremesso**: um jogador pode erguer o outro e lançá-lo para cima, alcançando áreas secretas.
+- **Socorro**: em co-op, um jogador atingido fica **caído por 5 s** em vez de morrer. O parceiro encosta para levantá-lo. Se não for socorrido, perde a vida normalmente.
+- **Veículo de dois lugares**: Tatu e Gaivota aceitam piloto e atirador. O atirador mira 360° de forma independente.
+- **Toca aqui**: os dois apertam a granada ao mesmo tempo, um encostado no outro, e lançam uma granada dupla com raio 2×. Custa 1 granada de cada.
+
+### 15.9 Cronômetro menos punitivo: o Caçador
+Quando o cronômetro chega a 0, o jogador não perde uma vida. Em vez disso, entra o **Caçador**, um soldado de elite com mochila-foguete que persegue o jogador até a próxima trava de câmera. Derrotá-lo dá **+20.000** e recarrega o cronômetro. Assim quem é lento sente pressão, mas não sofre punição seca.
+
+### 15.10 Montarias de fauna
+Além dos veículos, há animais que podem ser montados (encostar e apertar ↓ + pular):
+
+| Montaria | Missão | Habilidade |
+|---|---|---|
+| **Capivara-Blindada** | 1 | Nada e cruza o mangue; investida que derruba inimigos |
+| **Bode-Canhoneiro** | 4 | Pulo duplo nas ruínas; cabeçada que quebra paredes |
+| **Pinguim-Trenó** | 3 | Desliza no gelo em alta velocidade e atira para frente |
+
+### 15.11 Coletáveis e progressão leve
+- **3 Medalhas de Desafio por missão**, por exemplo: "zerar sem faca", "salvar todos os reféns" e "não usar veículo".
+- As medalhas liberam **skins** (uniforme de gala, pijama, traje de mergulho), **galeria de arte conceitual** e **comentários dos devs**.
+- **Cartão-postal**: ao fim de cada missão o jogo gera uma "foto" automática do momento de maior combo, com moldura e data. Fica guardada num álbum e pode ser baixada como PNG.
+
+### 15.12 Diretor de intensidade
+Um sistema invisível ajusta o ritmo pela performance recente:
+- Jogador morrendo muito: menos inimigos simultâneos e mais caixas de arma (sem mudar o HP dos chefes).
+- Jogador dominando: mais inimigos, ondas extras e caixas mais raras, mas pontuação ×1,5.
+- Desativado no modo Desafio e nas dificuldades 7 e 8, para manter o placar justo.
+
+### 15.13 Acessibilidade
+- Mira assistida (trava suave no inimigo mais próximo).
+- Opção de segurar para atirar continuamente.
+- Paletas para daltonismo (projéteis inimigos sempre num contorno de cor única configurável).
+- Redução de flashes e de tremor de tela.
+- Remapeamento completo de teclas e controle.
+- Modo História: vidas infinitas, sem placar.
+
+### 15.14 Tema opcional: "Brasil de Fantasia"
+Uma alternativa de identidade que diferencia o jogo dos concorrentes:
+
+| Missão | Releitura |
+|---|---|
+| 1 | Mangue com palafitas e caranguejeiros, inspirado no litoral nordestino |
+| 2 | Porto chuvoso com estivadores e guindastes enferrujados |
+| 3 | Serra nublada com araucárias e geada, inspirada no sul |
+| 4 | Sertão com cânions, cactos e um trem de carga |
+| Final | Nave cravada no meio da floresta amazônica |
+
+- **Trilha**: rock com elementos de maracatu, baião, guitarrada e frevo, um ritmo por missão.
+- **Humor**: inimigos gritando falas curtas em português, placas e grafites com piadas nos cenários.
+- **Comida bônus regional**: tapioca, pão de queijo, açaí, coxinha (com os mesmos valores da tabela 6.2).
+
+### 15.15 Impacto no roadmap
+| Marco | Diferenciais incluídos |
+|---|---|
+| M1 | Pânico em cadeia, reféns com profissão, cenário destrutível básico, Caçador |
+| M2 | Armas híbridas, clima dinâmico, Major Cravo, montarias, chefes que deixam peças |
+| M3 | Escolta de VIP, co-op com ações em dupla, finais diferentes (Cravo aliado) |
+| M4 | Diretor de intensidade, acessibilidade, cartões-postais, skins e tema Brasil |
