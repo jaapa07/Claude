@@ -351,7 +351,7 @@ await test('e-book: página, faixa na home, aviso nos 6 jogos e botão só com l
   assert(!(await p.locator('.ebk-note').count()), 'aviso em jogo fora do e-book');
   await p.context().close();
   // com link válido o botão aparece; com link de outro site, não
-  for (const [url, expect] of [['https://pay.hotmart.com/TESTE', 1], ['https://site-falso.example/x', 0], ['javascript:alert(1)', 0]]) {
+  for (const [url, expect] of [['https://pay.hotmart.com/TESTE', 1], ['https://hotm.io/TESTE', 1], ['https://site-falso.example/x', 0], ['javascript:alert(1)', 0]]) {
     const q = await page();
     await q.route('**/data/studio.json', (r) => r.fulfill({ json: { ...studio, ebook: { ...e, url } } }));
     await go(q, 'ebook');

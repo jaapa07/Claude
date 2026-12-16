@@ -56,10 +56,10 @@ docs/                   arquitetura, publicação, relatório de testes e captur
 
 ### Link do e-book na Hotmart
 
-Os textos e o link ficam em `data/studio.json`, no bloco `ebook`. Enquanto `url` for `null`, o site mostra "Link de compra na Hotmart em breve". Para ativar o botão de compra, coloque o link (precisa começar com `https://` e ser de `hotmart.com` ou `hotm.art`):
+Os textos e o link ficam em `data/studio.json`, no bloco `ebook`. Hoje o link é `https://hotm.io/VEoJlQQ`. Se `url` for `null`, o site mostra "Link de compra na Hotmart em breve". Para ativar o botão de compra, coloque o link (precisa começar com `https://` e ser de `hotmart.com`, `hotm.io` ou `hotm.art`):
 
 ```json
-"url": "https://pay.hotmart.com/SEU-CODIGO"
+"url": "https://hotm.io/SEU-CODIGO"
 ```
 
 Depois rode `node scripts/build-pages.mjs`. Para mudar quais jogos aparecem no e-book, edite a lista `games` com os IDs.

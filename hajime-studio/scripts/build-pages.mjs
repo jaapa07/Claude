@@ -109,7 +109,7 @@ html = fill(html, 'PRELOAD', `\n<link rel="preload" as="image" type="image/avif"
 html = fill(html, 'LDJSON', `\n<script type="application/ld+json">${ld({
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', name: studio.name, url: SITE, logo: `${SITE}assets/brand/icon-512.png`, founder: { '@type': 'Person', name: studio.creator }, sameAs: [studio.github, studio.x].filter(Boolean) },
-    ...(studio.ebook?.title ? [{ '@type': 'Book', name: studio.ebook.title, bookFormat: 'https://schema.org/EBookFormat', inLanguage: 'pt-BR', description: studio.ebook.description, author: { '@type': 'Person', name: studio.creator }, url: /^https:\/\/([a-z0-9-]+\.)*(hotmart\.com|hotm\.art)\//.test(studio.ebook.url || '') ? studio.ebook.url : `${SITE}#ebook` }] : []),
+    ...(studio.ebook?.title ? [{ '@type': 'Book', name: studio.ebook.title, bookFormat: 'https://schema.org/EBookFormat', inLanguage: 'pt-BR', description: studio.ebook.description, author: { '@type': 'Person', name: studio.creator }, url: /^https:\/\/([a-z0-9-]+\.)*(hotmart\.com|hotm\.art|hotm\.io)\//.test(studio.ebook.url || '') ? studio.ebook.url : `${SITE}#ebook` }] : []),
     { '@type': 'ItemList', name: 'Jogos do estúdio', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: `${SITE}jogo/${g.id}/` })) },
   ],
 })}</script>\n`);
