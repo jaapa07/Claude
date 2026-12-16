@@ -2,13 +2,27 @@
 // 0 Aqua (água/gelo), 1 Faísca (fogo), 2 Vento (ar). A ordem segue names e colors.
 // Afinidades por criatura (índice = kind = reino de origem): fraqueza ×1,5 e resistência ×0,6.
 const weak=[1,0,1,2,0,2,2,0],resist=[0,1,2,0,2,1,0,2]
-function affinity(m,i){return i<0?1:i===weak[m.kind]?1.5:i===resist[m.kind]?.6:1}
+// Bestiário (bestiario.webp, 4 colunas × 6 linhas): gelo, fogo, mata, deserto, mar, sombra.
+// A coluna define o comportamento: 0 corpo a corpo, 1 artilharia no jogador, 2 disparo à distância, 3 corpo a corpo com onda.
+const species=[
+ ['Yeti',1,0],['Coruja-da-neve',1,2],['Ouriço de gelo',1,0],['Carneiro glacial',2,0],
+ ['Salamandra',0,1],['Morcego de lava',2,1],['Diabrete',0,1],['Caracol vulcânico',0,2],
+ ['Cogumelo travesso',1,0],['Aranha-bolota',1,2],['Planta carnívora',1,0],['Javali',0,2],
+ ['Golem de areia',0,1],['Naja real',2,0],['Escaravelho',0,2],['Feneco',2,1],
+ ['Caranguejo',2,0],['Água-viva',1,0],['Serpente marinha',2,0],['Tartaruga-rocha',1,0],
+ ['Bruxa espectral',2,1],['Corvo',0,2],['Olho do abismo',1,0],['Dragão de ossos',0,1]
+]
+// Famílias por reino. Noite Boreal e Rochedo misturam linhas.
+const family=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[16,17,18,19],[1,2,21,20],[12,19,14,9],[22,23,20,6]]
+function weakOf(m){return m.sp!=null?species[m.sp][1]:weak[m.kind]}
+function resistOf(m){return m.sp!=null?species[m.sp][2]:resist[m.kind]}
+function affinity(m,i){return i<0?1:i===weakOf(m)?1.5:i===resistOf(m)?.6:1}
 const barks=[
  ['Aqua: Deixa comigo, eu seguro o ritmo.','Aqua: A água sempre encontra um caminho.','Aqua: Respira. Eu congelo o resto.'],
  ['Faísca: Minha vez! Vai esquentar.','Faísca: Espinhos? Ótimo, adoro uma fogueira.','Faísca: Fiquem atrás de mim!'],
  ['Vento: Leve como uma brisa.','Vento: Os moinhos sentem a minha falta.','Vento: Eu cuido dos projéteis, vocês do resto.']
 ]
-let lastBark=-30,tri=false,embers=[],thorns=[],shortcut=null,mill=null,flight=null
+let lastBark=-30,tri=false,loot=[],embers=[],thorns=[],shortcut=null,mill=null,flight=null
 function bark(i){if(clock-lastBark>22&&clock>until){lastBark=clock;say(barks[i][Math.floor(Math.random()*3)],1.9)}}
 // Esquivas com assinatura: Aqua desacelera ao redor, Faísca deixa brasas, Vento vai mais longe e desfaz projéteis.
 function signature(){
@@ -30,7 +44,7 @@ function markHit(m,i){
 // Ficam na memória do setor. Ao recarregar o setor, voltam ao estado inicial (o save não muda).
 function gapOf(a,b){let dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y),e=dx?300:290,s=dx?770:750;return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,dx,dy,len:s-2*e}}
 function trioKeys(index){
- thorns=[];shortcut=null;mill=null;flight=null
+ thorns=[];shortcut=null;mill=null;flight=null;loot=[]
  if(index<8||story[index])return
  let has=(a,b)=>roads.some(([x,y,u,v])=>x===a.x&&y===a.y&&u===b.x&&v===b.y||x===b.x&&y===b.y&&u===a.x&&v===a.y)
  // Faísca: espinhos sobre uma ponte de madeira.
@@ -54,13 +68,26 @@ function trioKeys(index){
 function thornAt(x,y){return thorns.some(t=>!t.burnt&&abs((x-t.x)*t.dx+(y-t.y)*t.dy)<28&&abs(t.dx?y-t.y:x-t.x)<62)}
 function trioCast(o,i,range){
  if(tri){tri=false;say('Trindade elemental · Aqua, Faísca e Vento no mesmo alvo!',1.8)}
- if(i===1)for(let t of thorns)if(!t.burnt&&dist(o,t)<=range){t.burnt=true;t.fire=1.2;burst(t,'#ff9a3c');tone(300);say('Faísca queimou os espinhos. Caminho livre!',1.8)}
+ if(i===1)for(let t of thorns)if(!t.burnt&&dist(o,t)<=range){t.burnt=true;t.fire=1.2;burst(t,'#ff9a3c');reward(1,at(t));tone(300);say('Faísca queimou os espinhos. Caminho livre!',1.8)}
  if(i===0&&shortcut&&!shortcut.ok&&dist(o,shortcut)<=range){
-  let s=shortcut,A=rooms[s.a],B=rooms[s.b];s.ok=true;roads.push([A.x,A.y,B.x,B.y,true]);burst(s,'#cdfaff');tone(1040);say('Aqua congelou o lago. Novo atalho!',1.8)
+  let s=shortcut,A=rooms[s.a],B=rooms[s.b];s.ok=true;roads.push([A.x,A.y,B.x,B.y,true]);reward(0,at(s));burst(s,'#cdfaff');tone(1040);say('Aqua congelou o lago. Novo atalho!',1.8)
  }
  if(i===2&&mill&&dist(o,mill)<=range){if(mill.spin<=0)say('Vento girou o moinho. Entre na corrente de ar!',2);mill.spin=9;tone(700)}
 }
+// Baú elemental: aparece quando a chave do herói é usada. state.loot guarda os já abertos no setor atual.
+function reward(i,o){if(!loot.some(b=>b.id===i))loot.push({...o,id:i,piece:true,sheet:4,size:74})}
+function openChests(){
+ for(let b of loot){
+  let opened=(state.loot||[]).includes(b.id)
+  b.idx=[2,4,6][b.id]+(opened?1:0)
+  if(!opened&&!flight&&dist(p,b)<46){
+   state.loot=[...(state.loot||[]),b.id];state.gold+=5;hp=min(maxHP(),hp+1);burst(b,colors[b.id]);tone(980)
+   say('Baú de '+names[b.id]+' · +5 ouro · +1 vida',2);save()
+  }
+ }
+}
 function trioTick(dt){
+ openChests()
  embers=embers.filter(e=>(e.life-=dt)>0)
  for(let e of embers)for(let m of mobs)if(dist(e,m)<38)m.burn=max(m.burn,1.5)
  for(let t of thorns)t.fire-=dt
@@ -70,7 +97,7 @@ function fly(dt){
  let f=flight;f.t=min(1,f.t+dt/1.15);let k=f.t*f.t*(3-2*f.t)
  p={x:f.a.x+(f.b.x-f.a.x)*k,y:f.a.y+(f.b.y-f.a.y)*k}
  if(Math.random()<.5)fx.push({x:p.x,y:p.y-30-lift(),a:Math.random()*tau,r:0,col:colors[2]})
- if(f.t>=1){flight=null;burst(p,colors[2])}
+ if(f.t>=1){flight=null;burst(p,colors[2]);let d=max(1,dist(f.b,portal));reward(2,at(f.b,(portal.x-f.b.x)/d*70,(portal.y-f.b.y)/d*70))}
 }
 function lift(){return flight?sin(Math.PI*flight.t)*150:0}
 function trioDecor(){
@@ -79,6 +106,7 @@ function trioDecor(){
   if(t.dx)for(let k of [-1,1])list.push({x:t.x,y:t.y+k*26+20,piece:true,sheet:1,idx:9,size:82})
   else list.push({x:t.x,y:t.y+30,piece:true,sheet:1,idx:9,size:128})
  }
+ list.push(...loot)
  if(mill)list.push({x:mill.x,y:mill.y,piece:true,sheet:1,idx:10,size:150,glow:mill.spin>0?'#a8ff7aaa':null})
  return list
 }

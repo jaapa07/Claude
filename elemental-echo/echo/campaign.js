@@ -19,7 +19,7 @@ function migrate(d){
  return d
 }
 function valid(d){
- return d&&(d.v==null||d.v===2)&&Number.isInteger(d.stage)&&d.stage>=0&&d.stage<=384&&Array.isArray(d.cleared)&&d.cleared.length<=9&&d.cleared.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&new Set(d.cleared).size===d.cleared.length&&Array.isArray(d.up)&&d.up.length===4&&d.up.every(i=>Number.isInteger(i)&&i>=0&&i<=10)&&[d.gold,d.seconds,d.kills].every(x=>Number.isFinite(x)&&x>=0)
+ return d&&(d.v==null||d.v===2)&&Number.isInteger(d.stage)&&d.stage>=0&&d.stage<=384&&Array.isArray(d.cleared)&&d.cleared.length<=9&&d.cleared.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&new Set(d.cleared).size===d.cleared.length&&Array.isArray(d.up)&&d.up.length===4&&d.up.every(i=>Number.isInteger(i)&&i>=0&&i<=10)&&[d.gold,d.seconds,d.kills].every(x=>Number.isFinite(x)&&x>=0)&&(d.loot==null||Array.isArray(d.loot)&&d.loot.length<=3&&new Set(d.loot).size===d.loot.length&&d.loot.every(i=>[0,1,2].includes(i)))
 }
 try{let d=migrate(JSON.parse(localStorage.getItem(key)));if(valid(d))state=d}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{saveOK=false}}
@@ -77,7 +77,7 @@ function checkpoint(o){
  openBridge(o);resetAction();save()
  if(o.bridge!=null){bake();say('A ponte de gelo agora é permanente · +'+pay+' ouro',2.5)}
  if(o===portal){
-  state.stage++;state.cleared=[];state.gold+=15;save()
+  state.stage++;state.cleared=[];state.loot=[];state.gold+=15;save()
   if(state.stage===384)return finale()
   camp(true)
  }

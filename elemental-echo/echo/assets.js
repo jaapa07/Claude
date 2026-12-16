@@ -5,9 +5,11 @@
 //                8 muralha de gelo, 9 muralha de espinhos, 10 moinho, 11 baú aberto
 // natureza.webp: 0 salgueiro, 1 árvore de outono, 2 magnólia, 3 árvore morta, 4 tronco, 5 rocha com musgo,
 //                6 cactos, 7 rocha nevada, 8 margaridas, 9 arbusto de frutas, 10 cogumelos luminosos, 11 taboas
-const village=new Image(),magic=new Image(),nature=new Image()
-village.src='vila.webp';magic.src='magia.webp';nature.src='natureza.webp'
-const sheets=[village,magic,nature]
+// bestiario.webp: 24 criaturas (ver species em trio.js). baus.webp: pares fechado/aberto: madeira, Aqua, Faísca, Vento, cristal, lava.
+const village=new Image(),magic=new Image(),nature=new Image(),bestiary=new Image(),chests=new Image()
+village.src='vila.webp';magic.src='magia.webp';nature.src='natureza.webp';bestiary.src='bestiario.webp';chests.src='baus.webp'
+const sheets=[village,magic,nature,bestiary,chests]
+const realmChest=[2,10,6,4,0,2,0,8]
 // Tamanho de desenho (px de mundo) de cada peça da natureza e a flora de cada reino [folha, índice].
 const plantSize=[195,190,180,185,115,125,105,125,72,82,98,88]
 const flora=[
@@ -62,7 +64,8 @@ function liveDecor(){
  let list=[]
  for(let o of rooms){
   if(o.end&&!o.done&&active!==o)list.push({x:o.x,y:o.y+40,piece:true,sheet:1,idx:portalOf[realm],size:150,alpha:ready()?1:.55,glow:ready()?['#61e9ffaa','#ff8a3daa','#79ff6daa','#c47bffaa'][portalOf[realm]]:null})
-  if(o.secret&&(o.found||o.done))list.push({x:o.x+70,y:o.y-95,piece:true,sheet:1,idx:o.done?11:7,size:88,glow:o.done?null:'#ffe58a66'})
+  if(o.secret&&(o.found||o.done))list.push({x:o.x+70,y:o.y-95,piece:true,sheet:4,idx:realmChest[realm]+(o.done?1:0),size:84,glow:o.done?null:'#ffe58a66'})
+  else if(!o.required&&!o.idle&&!o.secret&&o.type>=0)list.push({x:o.x+64,y:o.y-88,piece:true,sheet:4,idx:o.done?1:0,size:66})
   if(o.type===11&&!o.done)for(let k of [0,1]){
    let open=active===o&&points[k]?.ok
    for(let y=o.y-255;y<=o.y+260;y+=64)list.push({x:o.x+(k?75:-75),y,piece:true,sheet:1,idx:8,size:96,alpha:open?.22:1})

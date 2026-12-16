@@ -38,7 +38,13 @@ function guide(back){
 }
 function journal(back){
  page('Oito lembranças','Missões completas · '+Math.floor(state.stage/4)+'/96',Math.floor(state.seconds/60)+' min ativos · '+state.kills+' derrotados · '+state.gold+' ouro',back,'Voltar')
+ btn('Bestiário',()=>bestiaryPage(back),false,true)
  worlds.forEach(([n,b],i)=>btn((i<Math.floor(state.stage/48)?'✓ ':i===Math.floor(state.stage/48)?'◆ ':'')+n+' · '+b,()=>{page(n,b,worlds[i][2],()=>journal(back),'Diário');$('banner').getContext('2d').drawImage(panorama,3+i%4*362,208+Math.floor(i/4)*337,356,290,0,0,720,284)},false,true))
+}
+function bestiaryPage(back){
+ let seen=[...new Set(family.slice(0,min(7,Math.floor(state.stage/48))+1).flat())]
+ page('Bestiário',seen.length+' de 24 criaturas','Cada criatura é fraca a um herói (×1,5) e resiste a outro (×0,6). Os reinos seguintes revelam novas famílias.',()=>journal(back),'Diário')
+ for(let i of seen){let [n,w,r]=species[i];btn(n+' · fraca a '+names[w]+' · resiste a '+names[r],()=>{},false,true)}
 }
 function shop(back){
  page('Oficina dos ecos',state.gold+' ouro','As melhorias valem para os três heróis. Cada talento tem dez níveis.',back,'Voltar')

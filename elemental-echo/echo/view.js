@@ -12,12 +12,15 @@ function actor(o){
  c.drawImage(img,176*f,(a*8+d)*176,176,176,o.x-64,o.y-110+sin(clock*3)*1.6-(o===p?lift():0),128,128);c.globalAlpha=1
 }
 function beast(o){
- let n=o.kind,r=o.boss?155:77,x=o.x,y=o.y+sin(clock*4+o.kind)*5
+ let n=o.kind,r=o.boss?155:o.sp!=null?92:77,x=o.x,y=o.y+sin(clock*4+o.kind)*5
  shadow(o.x,o.y,r*.4);if(o.hit>0)c.globalAlpha=.58
  if(o.wolf)wolfLook(o,x,y,r)
- c.drawImage(beasts,n%4*288,Math.floor(n/4)*288,288,288,x-r/2,y-r*.9,r,r)
+ if(o.sp!=null){
+  let sq=1+.06*sin(clock*8+o.x),face=p.x<o.x?-1:1
+  c.save();c.translate(x,o.y);c.scale(face,1/sq);c.drawImage(bestiary,o.sp%4*256,Math.floor(o.sp/4)*256,256,256,-r/2*sq,-r*.97+sin(clock*4+o.kind)*4,r*sq,r);c.restore()
+ }else c.drawImage(beasts,n%4*288,Math.floor(n/4)*288,288,288,x-r/2,y-r*.9,r,r)
  c.globalAlpha=1;box(x-r*.35,y-r-3,r*.7,7,'#182238');box(x-r*.35,y-r-3,r*.7*o.life/o.max,6,o.slow>0?'cyan':'#ff6868')
- oval(x+r*.35+10,y-r,7,7,'#102038');oval(x+r*.35+10,y-r,5,5,colors[weak[n]])
+ oval(x+r*.35+10,y-r,7,7,'#102038');oval(x+r*.35+10,y-r,5,5,colors[weakOf(o)])
  if(o.boss)textAt(worlds[realm][1]+(o.wolf?' · Fase '+o.phase:''),x,y-r-12,'#ffebae',18)
 }
 function floorSymbols(){
@@ -110,7 +113,7 @@ function hud(){
  $('count').textContent='◆ '+a.filter(o=>o.done).length+'/'+a.length+' · '+state.gold+' ¤'
  $('fill').style.width=100*hp/maxHP()+'%'
  $('notice').hidden=clock>until;$('quest').textContent=hint()
- let kids=$('party').children,near=mobs.reduce((b,m)=>!b||dist(m,p)<dist(b,p)?m:b,null),eff=near&&dist(near,p)<450?weak[near.kind]:-1
+ let kids=$('party').children,near=mobs.reduce((b,m)=>!b||dist(m,p)<dist(b,p)?m:b,null),eff=near&&dist(near,p)<450?weakOf(near):-1
  if(kids)[...kids].forEach((b,j)=>b.classList.toggle('eff',j===eff))
  $('pulse').style.opacity=cd>0?.55:1;$('dash').style.opacity=dashCD>0?.48:1
 }

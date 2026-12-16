@@ -131,5 +131,19 @@ function checks(){
  mobs=[{x:60,y:20,kind:3,life:20,max:20,slow:0,burn:0,tag:-1,age:0,hit:0}];hero=0;dashCD=0;dodge();assert(mobs[0].slow>0,'Aqua dodge slows')
  hero=1;dashCD=0;dodge();assert(embers.length===4);mobs[0].x=embers[2].x;mobs[0].y=embers[2].y;mobs[0].burn=0;trioTick(.02);assert(mobs[0].burn>0,'Faísca dodge leaves embers')
  hero=2;dashCD=0;shots=[{x:20,y:20,vx:0,vy:0,life:3}];dodge();assert(dashTime>.2&&shots[0].dead,'Vento dodge is longer and clears shots')
+ // Bestiário: 24 espécies, fraqueza diferente da resistência, famílias válidas e inimigos do reino.
+ assert.equal(species.length,24);for(let [n,w,r] of species)assert(n&&w!==r&&[0,1,2].includes(w)&&[0,1,2].includes(r))
+ assert.equal(family.length,8);assert(family.every(f=>f.length===4&&f.every(i=>i>=0&&i<24)))
+ assert.equal(new Set(family.flat()).size,24,'Every creature appears somewhere')
+ for(let r=0;r<8;r++){state=blank();state.stage=r*48+9;generate(state.stage);let o=rooms.find(o=>o.type===4)||rooms.find(o=>!o.idle);begin(o);mobs=[];spawn(4);assert(mobs.every(m=>family[r].includes(m.sp)),'Realm '+r+' family')}
+ state=blank();state.stage=47;generate(47);begin(portal);assert(mobs[0].sp==null&&mobs[0].wolf,'Guardians keep their own art')
+ // Baús elementais: aparecem ao usar a chave, pagam uma vez e ficam no save até o próximo setor.
+ state=blank();state.stage=60;generate(60);resetAction();paused=false;hp=maxHP();let gold0=state.gold
+ t=thorns[0];p=at(t,-t.dx*150,-t.dy*150);hero=1;cast(p,1,false);assert(loot.length===1&&loot[0].id===1)
+ p=at(loot[0]);trioTick(.02);assert.equal(state.gold,gold0+5);assert.deepEqual(state.loot,[1]);trioTick(.02);assert.equal(state.gold,gold0+5,'Pays once')
+ assert(valid(JSON.parse(JSON.stringify(state))));assert(!valid({...state,loot:[1,1]}));assert(!valid({...state,loot:[4]}))
+ generate(60);t=thorns[0];p=at(t,-t.dx*150,-t.dy*150);cast(p,1,false);p=at(loot[0]);trioTick(.02);assert.equal(state.gold,gold0+5,'Reload cannot farm the chest');assert.equal(loot[0].idx,5,'Shown open')
+ begin(portal);mobs=[];checkpoint(portal);assert.deepEqual(state.loot,[],'Next sector resets loot')
+ console.log('Bestiary (24 species, 8 families) and elemental chests OK')
  console.log('Trio: thorns, ice shortcut, windmill flight ('+mills+' sectors), affinities, trinity and dodges OK')
 }

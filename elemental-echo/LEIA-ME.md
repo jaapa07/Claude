@@ -23,9 +23,10 @@ Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto
 ## O trio elemental
 
 - **Fraquezas.** Cada criatura é fraca a um herói (×1,5) e resiste a outro (×0,6). O ponto colorido ao lado da barra de vida e o retrato aceso com ×1,5 mostram quem é eficaz contra o inimigo mais próximo.
+- **Bestiário.** São 24 criaturas em seis famílias (gelo, fogo, mata, deserto, mar e sombra), cada uma com fraqueza, resistência e estilo de ataque. Cada reino tem a sua família. O Diário lista as criaturas já reveladas.
 - **Trindade.** Acerte o mesmo alvo com Aqua, Faísca e Vento em até 2,7 s para causar dano extra em área e desacelerar. Os ecos contam, então um eco pulsando ajuda a fechar a Trindade.
 - **Esquivas próprias.** A de Aqua desacelera os inimigos próximos. A de Faísca deixa brasas que queimam. A de Vento vai mais longe, dura mais e desfaz projéteis.
-- **Chaves do mapa (a partir da Missão 3).** Cada setor tem espinhos sobre uma ponte, que só o pulso de Faísca queima, e um lago raso, que o pulso de Aqua congela e transforma em atalho. Também tem um moinho parado: o pulso de Vento faz girar, e a corrente verde leva o grupo voando até perto da saída. Essas mudanças valem até você sair do setor.
+- **Chaves do mapa (a partir da Missão 3).** Cada setor tem espinhos sobre uma ponte, que só o pulso de Faísca queima, e um lago raso, que o pulso de Aqua congela e transforma em atalho. Também tem um moinho parado: o pulso de Vento faz girar, e a corrente verde leva o grupo voando até perto da saída. Essas mudanças valem até você sair do setor. Cada chave usada revela um baú da cor do herói (+5 ouro e +1 vida), que só paga uma vez por setor.
 
 ## Controles
 
@@ -41,7 +42,7 @@ Cada selo concluído registra o setor, as salas restauradas, o ouro e as melhori
 
 ## Escopo
 
-A campanha combina 8 reinos, 12 missões por reino e 4 setores por missão. São 384 setores gerados por semente. Uma missão, A Ponte de Gelo, é autoral. As outras 95 reutilizam dez tipos de prova e mapas em grade de 3 × 3 com pontes diferentes. Não são 96 histórias autorais. Oito criaturas aparecem como inimigos comuns e como guardiões ampliados com padrões de ataque adicionais. Só o Lobo da Geada tem duas fases próprias. A arte dos monstros é estática, com movimento pelo código. Os heróis usam sprites pré-renderizados em oito direções.
+A campanha combina 8 reinos, 12 missões por reino e 4 setores por missão. São 384 setores gerados por semente. Uma missão, A Ponte de Gelo, é autoral. As outras 95 reutilizam dez tipos de prova e mapas em grade de 3 × 3 com pontes diferentes. Não são 96 histórias autorais. Os inimigos comuns vêm de um bestiário de 24 criaturas. Os oito guardiões têm arte própria e padrões de ataque adicionais. Só o Lobo da Geada tem duas fases próprias. A arte dos monstros é estática, com movimento pelo código. Os heróis usam sprites pré-renderizados em oito direções.
 
 A meta é superar 20 horas de campanha. A duração, o equilíbrio e a variedade ainda precisam de partidas completas. O Diário mostra os minutos ativos. Com 384 setores, a meta exige média superior a 3 min 07,5 s por setor. Não há espera obrigatória para aumentar a duração. Base testada em navegador de computador. Teste em aparelhos físicos ainda pendente.
 

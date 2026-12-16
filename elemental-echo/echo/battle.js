@@ -20,9 +20,9 @@ function begin(o){
 function spawn(n,boss=false){
  waves++
  for(let i=0;i<n;i++){
-  let a=active.rot+tau*i/n,r=boss?0:180,kind=boss?realm:(realm+i+waves-1)%8
+  let a=active.rot+tau*i/n,r=boss?0:180,kind=boss?realm:(realm+i+waves-1)%8,sp=boss?null:family[realm][(i+waves-1)%4]
   let life=(boss?70:mode===8?21:7)+Math.floor(state.stage/32)*(boss?5:1)
-  mobs.push({...at(active,r*cos(a),r*sin(a)),boss,kind,life,max:life,cd:1.6+i*.38,slow:0,burn:0,tag:-1,age:0,hit:0,...(boss&&kind===0?{wolf:true,phase:1,armor:0,stun:0,inv:0,step:0}:{})})
+  mobs.push({...at(active,r*cos(a),r*sin(a)),boss,kind,sp,life,max:life,cd:1.6+i*.38,slow:0,burn:0,tag:-1,age:0,hit:0,...(boss&&kind===0?{wolf:true,phase:1,armor:0,stun:0,inv:0,step:0}:{})})
  }
 }
 function select(i){
@@ -86,7 +86,7 @@ function enemies(dt){
   m.slow-=dt;m.cd-=dt;m.hit-=dt
   if(m.burn>0){m.burn-=dt;if(!(m.armor>0||m.inv>0))m.life-=dt*1.2}
   if(m.life<=0){burst(m,'#ffde7c');state.kills++;continue}
-  let d=max(1,dist(p,m)),a=atan2(p.y-m.y,p.x-m.x),type=m.kind%4
+  let d=max(1,dist(p,m)),a=atan2(p.y-m.y,p.x-m.x),type=(m.sp??m.kind)%4
   if(m.wolf){wolf(m,dt,d,a);if(!active)return;continue}
   let speed=dt*(m.slow>0?.32:1)*(state.easy?.67:1)*(m.boss?56:74+realm*4)
   if(d>(type===2?151:35)){m.x+=speed*cos(a);m.y+=speed*sin(a)}
