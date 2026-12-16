@@ -42,7 +42,8 @@ function guide(back){
  btn(state.vib?'Vibração ligada':'Vibração desligada',()=>{state.vib=!state.vib;buzz(40);guide(back)})
  btn(state.gfx===1?'Gráficos · leve (mais FPS)':'Gráficos · completo (luz e sombras)',()=>{state.gfx=state.gfx===1?0:1;resize();guide(back)},false,true)
  btn('Tela cheia (F)',toggleFull,false,true)
- btn('PC: mouse esquerdo pulso, direito esquiva, roda ou Q/E troca herói. Controle: analógico, A pulso, B esquiva, LB/RB troca, Start menu.',back,false,true)
+ btn('Despertar (depois do primeiro Lobo): abates, combos e a Trindade enchem o medidor. Cheio, aperte R, o botão Despertar ou Y no controle: 12 s com forma desperta, +60% de dano, mais alcance e pulsos mais rápidos.',back,false,true)
+ btn('PC: mouse esquerdo pulso, direito esquiva, roda ou Q/E troca herói. R desperta. Controle: analógico, A pulso, B esquiva, Y desperta, LB/RB troca, Start menu.',back,false,true)
 }
 function journal(back){
  page('Oito lembranças','Missões completas · '+Math.floor(state.stage/4)+'/96',Math.floor(state.seconds/60)+' min ativos · '+state.kills+' derrotados · '+state.gold+' ouro',back,'Voltar')
@@ -51,7 +52,7 @@ function journal(back){
 }
 function bestiaryPage(back){
  let seen=[...new Set(family.slice(0,min(7,Math.floor(state.stage/48))+1).flat())]
- page('Bestiário',seen.length+' de 24 criaturas','Cada criatura é fraca a um herói (×1,5) e resiste a outro (×0,6). Os reinos seguintes revelam novas famílias.',()=>journal(back),'Diário')
+ page('Bestiário',seen.length+' de '+species.length+' criaturas','Cada criatura é fraca a um herói (×1,5) e resiste a outro (×0,6). Os reinos seguintes revelam novas famílias.',()=>journal(back),'Diário')
  for(let i of seen){let [n,w,r]=species[i];btn(n+' · fraca a '+names[w]+' · resiste a '+names[r],()=>{},false,true)}
 }
 function shop(back){
@@ -74,7 +75,7 @@ function finale(){
  btn('Nova campanha (do zero)',()=>{page('Começar de novo?','Salve uma cópia antes','A campanha atual será substituída.',finale,'Cancelar');btn('Confirmar',()=>{state=blank();camp()})},false,true)
 }
 modal.oncancel=e=>e.preventDefault()
-$('menu').onclick=pause;$('dash').onpointerdown=dodge
+$('menu').onclick=pause;$('dash').onpointerdown=dodge;$('wake').onpointerdown=awaken
 window.onkeydown=e=>{
  if(paused)return
  let k=e.key.toLowerCase()

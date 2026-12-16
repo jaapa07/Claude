@@ -10,10 +10,15 @@ const species=[
  ['Cogumelo travesso',1,0],['Aranha-bolota',1,2],['Planta carnívora',1,0],['Javali',0,2],
  ['Golem de areia',0,1],['Naja real',2,0],['Escaravelho',0,2],['Feneco',2,1],
  ['Caranguejo',2,0],['Água-viva',1,0],['Serpente marinha',2,0],['Tartaruga-rocha',1,0],
- ['Bruxa espectral',2,1],['Corvo',0,2],['Olho do abismo',1,0],['Dragão de ossos',0,1]
+ ['Bruxa espectral',2,1],['Corvo',0,2],['Olho do abismo',1,0],['Dragão de ossos',0,1],
+ // Fauna 0.8 (fauna.webp, 4 × 4, ids 24 a 39): duas criaturas próprias por reino.
+ ['Lebre-de-geada',1,0],['Pinguim arcano',1,2],['Touro de magma',0,1],['Mariposa-brasa',0,2],
+ ['Sapo-cogumelo',1,0],['Ent menor',1,2],['Esfinge-gato',2,1],['Jarro maldito',2,0],
+ ['Baleia alada',1,2],['Ave-trovão',0,2],['Coelho lunar',1,0],['Lanterna-fantasma',1,2],
+ ['Gárgula',2,0],['Escaravelho-relógio',0,1],['Aranha de cristal',1,0],['Caracol prismático',2,1]
 ]
-// Famílias por reino. Noite Boreal e Rochedo misturam linhas.
-const family=[[0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],[16,17,18,19],[1,2,21,20],[12,19,14,9],[22,23,20,6]]
+// Famílias por reino (seis espécies): quatro do bestiário e duas da fauna 0.8. Noite Boreal e Rochedo misturam linhas.
+const family=[[0,1,2,3,24,25],[4,5,6,7,26,27],[8,9,10,11,28,29],[12,13,14,15,30,31],[16,17,18,19,32,33],[1,2,21,20,34,35],[12,19,14,9,36,37],[22,23,20,6,38,39]]
 function weakOf(m){return m.sp!=null?species[m.sp][1]:weak[m.kind]}
 function resistOf(m){return m.sp!=null?species[m.sp][2]:resist[m.kind]}
 function affinity(m,i){return i<0?1:i===weakOf(m)?(relic(8)?1.8:1.5):i===resistOf(m)?.6:1}
@@ -34,7 +39,7 @@ function trinity(m){
  m.hits=[-9,-9,-9];triBreak(m);hurt(m,12,-1);m.slow=max(m.slow,3)
  for(let q of mobs)if(q!==m&&dist(q,m)<150)hurt(q,5,-1)
  for(let i=0;i<3;i++)fx.push(...Array.from({length:10},(_,j)=>({x:m.x,y:m.y-28,a:j*tau/10+i*.2,r:i*6,col:colors[i]})))
- tone(1320);tri=true;contract(1)
+ tone(1320);tri=true;contract(1);specialFx(m,hero);awakeGain(25)
 }
 function markHit(m,i){
  m.hits??=[-9,-9,-9];m.hits[i]=clock

@@ -6,9 +6,9 @@
 // natureza.webp: 0 salgueiro, 1 árvore de outono, 2 magnólia, 3 árvore morta, 4 tronco, 5 rocha com musgo,
 //                6 cactos, 7 rocha nevada, 8 margaridas, 9 arbusto de frutas, 10 cogumelos luminosos, 11 taboas
 // bestiario.webp: 24 criaturas (ver species em trio.js). baus.webp: pares fechado/aberto: madeira, Aqua, Faísca, Vento, cristal, lava.
-const village=new Image(),magic=new Image(),nature=new Image(),bestiary=new Image(),chests=new Image()
-village.src='vila.webp';magic.src='magia.webp';nature.src='natureza.webp';bestiary.src='bestiario.webp';chests.src='baus.webp'
-const sheets=[village,magic,nature,bestiary,chests]
+const village=new Image(),magic=new Image(),nature=new Image(),bestiary=new Image(),chests=new Image(),fauna=new Image()
+village.src='vila.webp';magic.src='magia.webp';nature.src='natureza.webp';bestiary.src='bestiario.webp';chests.src='baus.webp';fauna.src='fauna.webp'
+const sheets=[village,magic,nature,bestiary,chests,fauna]
 const realmChest=[2,10,6,4,0,2,0,8]
 // Tamanho de desenho (px de mundo) de cada peça da natureza e a flora de cada reino [folha, índice].
 const plantSize=[195,190,180,185,115,125,105,125,72,82,98,88]

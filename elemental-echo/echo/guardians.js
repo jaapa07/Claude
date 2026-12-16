@@ -20,7 +20,7 @@ function hurt(m,n,i){
   else if(clock-(m.note??-9)>2.2){m.note=clock;say(g.block,1.6)}
   return
  }
- m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)
+ m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)*awakePower()
  if(m.guard&&m.phase===1)m.life=max(m.life,m.max/2-.01)
 }
 function breakArmor(m){m.armor=0;m.stun=3.6;m.lunge=null;m.burrowed=false;points=[];burst(m,'#ffffff');shake(10);say(GUARD[m.kind].broken,2)}

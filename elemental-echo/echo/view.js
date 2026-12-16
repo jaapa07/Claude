@@ -7,9 +7,11 @@ function textAt(txt,x,y,col='white',s=15){
 function circle(x,y,r,col,l=3){c.strokeStyle=col;c.lineWidth=l;c.beginPath();c.arc(x,y,r,0,tau);c.stroke()}
 function actor(o){
  let a=o===p?hero:o.id,d=o===p?dir:o.d,f=o===p?frame():o.f
- shadow(o.x,o.y,30);c.globalAlpha=o===p?(immune>0&&sin(clock*24)>0?.55:1):.63
+ shadow(o.x,o.y,30);if(o===p)awakeAura(o);c.globalAlpha=o===p?(immune>0&&sin(clock*24)>0?.55:1):.63
  if(o!==p){fade(o.x,o.y-38,72,colors[a]+'bb');textAt('ECO',o.x,o.y-106,colors[a])}
- c.drawImage(img,176*f,(a*8+d)*176,176,176,o.x-64,o.y-110+sin(clock*3)*1.6-(o===p?lift():0),128,128);c.globalAlpha=1
+ let Y=o.y-110+sin(clock*3)*1.6-(o===p?lift():0),hf=o===p?heroFrame(a,d,f):null
+ if(hf)c.drawImage(hf[0],hf[1],hf[2],hf[3],hf[3],o.x-64,Y,128,128)
+ else c.drawImage(img,176*f,(a*8+d)*176,176,176,o.x-64,Y,128,128);c.globalAlpha=1
 }
 function beast(o){
  let n=o.kind,r=o.boss?155:o.sp!=null?92:77,x=o.x,y=o.y+sin(clock*4+o.kind)*5
@@ -20,7 +22,7 @@ function beast(o){
  y-=guardLift(o)
  if(o.sp!=null){
   let sq=1+.06*sin(clock*8+o.x),face=p.x<o.x?-1:1
-  c.save();c.translate(x,o.y);c.scale(face,1/sq);c.drawImage(bestiary,o.sp%4*256,Math.floor(o.sp/4)*256,256,256,-r/2*sq,-r*.97+sin(clock*4+o.kind)*4,r*sq,r);c.restore()
+  c.save();c.translate(x,o.y);c.scale(face,1/sq);c.drawImage(o.sp>=24?fauna:bestiary,o.sp%4*256,Math.floor(o.sp%24/4)*256,256,256,-r/2*sq,-r*.97+sin(clock*4+o.kind)*4,r*sq,r);c.restore()
  }else c.drawImage(beasts,n%4*288,Math.floor(n/4)*288,288,288,x-r/2,y-r*.9,r,r)
  c.globalAlpha=1;box(x-r*.35,y-r-3,r*.7,7,'#182238');box(x-r*.35,y-r-3,r*.7*o.life/o.max,6,o.slow>0?'cyan':'#ff6868')
  oval(x+r*.35+10,y-r,7,7,'#102038');oval(x+r*.35+10,y-r,5,5,colors[weakOf(o)])
@@ -71,7 +73,7 @@ function minimap(){
 }
 function draw(){
  c.setTransform(cv.width/w,0,0,cv.height/h,0,0);c.save();let [qx,qy]=camShake(1/60);c.translate(w*.5+qx,h*.55+qy);c.scale(z,z);c.translate(-p.x,-p.y)
- floor();clouds();floorSymbols()
+ floor();clouds();floorSymbols();drawAnims(true)
  for(let o of [...stuff,...decor,...liveDecor(),...trioDecor(),...missionDecor(),...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
   if(abs(o.x-p.x)>w/z*.5+160||abs(o.y-p.y)>h/z*.6+300)continue
   if(o.piece)drawPiece(o)
@@ -84,6 +86,7 @@ function draw(){
    c.globalAlpha=1
   }else actor(o)
  }
+ drawAnims(false)
  for(let q of rings){c.globalAlpha=1-q.age/.37;circle(q.x,q.y,q.r*q.age/.37,q.col,10);c.globalAlpha=1}
  for(let q of shots){fade(q.x,q.y,23,'#ff621a');oval(q.x,q.y,8,8,'#ffe369')}
  for(let f of fx)oval(f.x+cos(f.a)*f.r,f.y+sin(f.a)*f.r,5-f.r/15,5-f.r/15,f.col)
@@ -120,5 +123,5 @@ function hud(){
  $('notice').hidden=clock>until;$('quest').textContent=hint()
  let kids=$('party').children,near=mobs.reduce((b,m)=>!b||dist(m,p)<dist(b,p)?m:b,null),eff=near&&dist(near,p)<450?weakOf(near):-1
  if(kids)[...kids].forEach((b,j)=>b.classList.toggle('eff',j===eff))
- $('pulse').style.opacity=cd>0?.55:1;$('dash').style.opacity=dashCD>0?.48:1
+ awakeHud();$('pulse').style.opacity=cd>0?.55:1;$('dash').style.opacity=dashCD>0?.48:1
 }

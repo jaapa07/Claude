@@ -49,6 +49,7 @@ function dodgeCD(){return 1.5*(relic(0)?.6:1)-(hero===2&&perk(2,10)?.5:0)}
 let kills10=0,shell=false
 function onKill(m){
  if(m.clone)return
+ awakeGain(m.boss?30:7)
  let by=m.lastBy??-1
  gainXP(by,m.boss?150:10)
  if(by===0&&perk(0,10))hp=min(maxHP(),hp+1)

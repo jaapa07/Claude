@@ -73,7 +73,7 @@ function generate(index){
  author(index)
 }
 function resetAction(){
- active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];embers=[];shell=relic(11);walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
+ active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];embers=[];anims=[];swing=null;shell=relic(11);walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
 }
 function start(){
  if(state.stage>=384)return finale()

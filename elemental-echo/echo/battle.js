@@ -21,7 +21,7 @@ function begin(o){
 function spawn(n,boss=false){
  waves++
  for(let i=0;i<n;i++){
-  let a=active.rot+tau*i/n,r=boss?0:180,kind=boss?realm:(realm+i+waves-1)%8,sp=boss?null:family[realm][(i+waves-1)%4]
+  let a=active.rot+tau*i/n,r=boss?0:180,kind=boss?realm:(realm+i+waves-1)%8,sp=boss?null:family[realm][(i+waves-1)%family[realm].length]
   let life=((boss?70:mode===8?21:7)+Math.floor(state.stage/32)*(boss?5:1))*riftLife()*ngLife()
   mobs.push({...at(active,r*cos(a),r*sin(a)),boss,kind,sp,life,max:life,cd:1.6+i*.38,slow:0,burn:0,tag:-1,age:0,hit:0,...(boss?{guard:true,wolf:kind===0,phase:1,armor:0,stun:0,inv:0,step:0}:{})})
  }
@@ -37,21 +37,22 @@ function select(i){
  }
  hero=i;cd=0;tone(380+i*120);party();bark(i)
 }
-function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1);cast(p,hero,false);prev=true}}
+function attack(){if(!paused&&cd<=0){cd=(.53-state.up[2]*.016)*(hero===1&&perk(1,20)?.85:1)*(awakened()?.75:1);cast(p,hero,false);pulseSwing();prev=true}}
 function cast(o,i,ghost){
- let range=[174,152,201][i]+state.up[3]*4+rangeBonus(i)
- rings.push({...at(o),r:range,age:0,col:colors[i]})
+ let range=[174,152,201][i]+state.up[3]*4+rangeBonus(i)+awakeRange()
+ rings.push({...at(o),r:range,age:0,col:colors[i]});pulseFx(o,i,range,ghost)
  if(!ghost)tone([390,263,540][i])
  for(let m of mobs){
   if(dist(o,m)>range||m.life<=0)continue
   let mix=m.tag>=0&&m.tag!==i&&clock-m.age<2.7
   if(mix){
-   combo++;lastCombo=clock
+   combo++;lastCombo=clock;awakeGain(6)
    burst(m,'#ffe798');say(['Vapor','Vapor','Nevasca','Tornado solar'][m.tag+i]+' · combo '+combo,1)
-   if(combo%(relic(7)?3:4)===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');say('Eclipse · cura e dano em área',1.5)}
+   if(combo%(relic(7)?3:4)===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');specialFx(p,hero);awakeGain(12);say('Eclipse · cura e dano em área',1.5)}
   }
   m.tag=i;m.age=clock;m.hit=.15;m.lastBy=i;m.lastWeak=i===weakOf(m);markHit(m,i)
   hurt(m,([3,4,2.7][i]+state.up[1]*.42+(mix?5:0))*(ghost?echoMult():1),i)
+  if(!ghost)hitFx(m,i)
   if(i===0)m.slow=perk(0,5)?4:2.6
   if(i===1){m.burn=(perk(1,5)?3.5:2)*(relic(3)?2:1);if(perk(1,30)&&!ghost&&embers.length<12)embers.push({x:m.x,y:m.y,life:2})}
   if(i===2&&perk(2,20))m.cd+=.6
@@ -63,7 +64,7 @@ function cast(o,i,ghost){
 }
 function dodge(){
  if(paused||dashCD>0)return
- dashCD=dodgeCD();dashTime=.17;immune=max(immune,.42);dx=-sin(dir*tau/8);dy=cos(dir*tau/8);burst(p,colors[hero]);signature()
+ dashCD=dodgeCD();dashTime=.17;immune=max(immune,.42);dx=-sin(dir*tau/8);dy=cos(dir*tau/8);burst(p,colors[hero]);signature();dodgeFx()
 }
 function damage(n){
  if(immune>0)return
@@ -138,7 +139,7 @@ function objective(dt){
  if(solved)checkpoint(o)
 }
 function step(dt){
- clock+=dt;stageTime+=dt;state.seconds+=dt;immune-=dt;cd-=dt;dashTime-=dt;dashCD-=dt
+ awakeTick(dt);clock+=dt;stageTime+=dt;state.seconds+=dt;immune-=dt;cd-=dt;dashTime-=dt;dashCD-=dt
  if(clock-lastCombo>5)combo=0
  if(flight){fly(dt);trioTick(dt);rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud();return}
  let x=sx+ +!!(keys.d||keys.arrowright)-!!(keys.a||keys.arrowleft),y=sy+ +!!(keys.s||keys.arrowdown)-!!(keys.w||keys.arrowup),r=hypot(x,y)

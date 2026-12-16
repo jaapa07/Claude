@@ -1,7 +1,7 @@
 // Run from any directory with Node.js 18+.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const folder=path.join(__dirname,'../echo')
-const code=['art','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','assets','campaign','alvorada','guardians','missions','trio','progress','stars','realms','battle','view','depth','awaken'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
 const sandbox={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{},assert:require('node:assert/strict')}
 vm.runInNewContext(code+'\n('+checks.toString()+')()',sandbox)
 function checks(){
@@ -156,9 +156,9 @@ function checks(){
  hero=1;dashCD=0;dodge();assert(embers.length===4);mobs[0].x=embers[2].x;mobs[0].y=embers[2].y;mobs[0].burn=0;trioTick(.02);assert(mobs[0].burn>0,'Faísca dodge leaves embers')
  hero=2;dashCD=0;shots=[{x:20,y:20,vx:0,vy:0,life:3}];dodge();assert(dashTime>.2&&shots[0].dead,'Vento dodge is longer and clears shots')
  // Bestiário: 24 espécies, fraqueza diferente da resistência, famílias válidas e inimigos do reino.
- assert.equal(species.length,24);for(let [n,w,r] of species)assert(n&&w!==r&&[0,1,2].includes(w)&&[0,1,2].includes(r))
- assert.equal(family.length,8);assert(family.every(f=>f.length===4&&f.every(i=>i>=0&&i<24)))
- assert.equal(new Set(family.flat()).size,24,'Every creature appears somewhere')
+ assert.equal(species.length,40);for(let [n,w,r] of species)assert(n&&w!==r&&[0,1,2].includes(w)&&[0,1,2].includes(r))
+ assert.equal(family.length,8);assert(family.every(f=>f.length===6&&f.every(i=>i>=0&&i<40)))
+ assert.equal(new Set(family.flat()).size,40,'Every creature appears somewhere')
  for(let r=0;r<8;r++){state=blank();state.stage=r*48+9;generate(state.stage);let o=rooms.find(o=>o.type===4)||rooms.find(o=>!o.idle);begin(o);mobs=[];spawn(4);assert(mobs.every(m=>family[r].includes(m.sp)),'Realm '+r+' family')}
  state=blank();state.stage=47;generate(47);begin(portal);assert(mobs[0].sp==null&&mobs[0].wolf,'Guardians keep their own art')
  // Baús elementais: aparecem ao usar a chave, pagam uma vez e ficam no save até o próximo setor.
@@ -168,7 +168,7 @@ function checks(){
  assert(valid(JSON.parse(JSON.stringify(state))));assert(!valid({...state,loot:[1,1]}));assert(!valid({...state,loot:[4]}))
  generate(60);t=thorns[0];p=at(t,-t.dx*150,-t.dy*150);cast(p,1,false);p=at(loot[0]);trioTick(.02);assert.equal(state.gold,gold0+5,'Reload cannot farm the chest');assert.equal(loot[0].idx,5,'Shown open')
  begin(portal);mobs=[];checkpoint(portal);assert.deepEqual(state.loot,[],'Next sector resets loot')
- console.log('Bestiary (24 species, 8 families) and elemental chests OK')
+ console.log('Bestiary (40 species, 8 families of 6) and elemental chests OK')
  // --- Progressão v3 ---
  let stored=null;globalThis.localStorage={setItem:(k,v)=>stored=JSON.parse(v),getItem:()=>null};globalThis.page=()=>{};globalThis.btn=()=>{};globalThis.play=()=>{paused=false}
  const mk=(o={})=>({x:p.x,y:p.y+40,kind:0,sp:0,life:7,max:7,slow:0,burn:0,tag:-1,age:0,hit:0,cd:9,...o})
@@ -248,5 +248,20 @@ function checks(){
  assert(valid(JSON.parse(JSON.stringify(state))));assert(ngLife()===1.5&&Math.abs(ngSpeed()-1.1)<1e-9)
  generate(9);resetAction();begin(rooms.find(o=>o.type===1)||portal);if(mobs[0]&&!mobs[0].boss)assert.equal(mobs[0].max,7*1.5,'NG+ enemies are tougher')
  console.log('Stars, replays, milestones and New Game+ OK')
+
+ // --- Golpes, poderes e Despertar (0.8) ---
+ state=blank();state.stage=3;generate(3);resetAction();paused=false;awake=0;awakeT=0
+ awakeGain(200);assert.equal(awake,0,'Awakening locked before the first wolf')
+ state.stage=9;generate(9);resetAction();hp=maxHP()
+ lastSwing=-9;anims=[];cd=0;attack();assert(swing&&swing.k===0&&anims.some(a=>a.act===0)&&anims.some(a=>a.act===4),'Pulse plays the cut and the impact')
+ cd=0;clock+=.3;awakeTick(.3);attack();assert.equal(swing.k,1,'A quick second pulse plays the return strike')
+ assert.equal(heroFrame(0,0,0)[0],strikes);dodge();assert.equal(swing.k,3,'Dodge plays the dodge frames')
+ awakeGain(60);awakeGain(60);assert.equal(awake,100);mobs=[mk({life:99,max:99,sp:4})];let lf=mobs[0].life
+ awaken();assert(awakeT===AWAKE_TIME&&awake===0&&mobs[0].life<lf,'Awakening hits nearby enemies');assert.equal(heroFrame(1,6,2)[0],forms)
+ swing=null;let hf=heroFrame(2,3,4);assert(hf[1]===(2*8+3)*128&&hf[2]===4*128,'Awakened walk frame')
+ let m1=mk({life:50,max:50,sp:4}),m2=mk({life:50,max:50,sp:4});hurt(m1,5,2);awakeT=0;hurt(m2,5,2);assert(50-m1.life>(50-m2.life)*1.55,'Awakened damage +60%')
+ awakeT=1;awakeTick(1.1);assert.equal(awakeT,0);assert(!heroFrame(0,0,0))
+ state.stage=10;generate(10);resetAction();begin(rooms.find(o=>o.type===1)||portal);for(let q of mobs){q.life=0};let a0=awake;enemies(.02);assert(awake>a0,'Kills charge the meter')
+ console.log('Strikes, power FX and Awakening OK')
  console.log('Trio: thorns, ice shortcut, windmill flight ('+mills+' sectors), affinities, trinity and dodges OK')
 }

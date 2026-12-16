@@ -8,7 +8,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault())
 cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||paused)return;if(e.button===0){keys[' ']=true;attack()}if(e.button===2)dodge()})
 window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&e.button===0)keys[' ']=false})
 cv.addEventListener('wheel',e=>{if(paused)return;e.preventDefault();select((hero+(e.deltaY>0?1:2))%3)},{passive:false})
-window.addEventListener('keydown',e=>{if(paused)return;let k=e.key.toLowerCase();if(k==='q')select((hero+2)%3);if(k==='e')select((hero+1)%3);if(k==='f')toggleFull()})
+window.addEventListener('keydown',e=>{if(paused)return;let k=e.key.toLowerCase();if(k==='q')select((hero+2)%3);if(k==='e')select((hero+1)%3);if(k==='f')toggleFull();if(k==='r')awaken()})
 // --- Tela cheia e paisagem (celular e PC).
 function toggleFull(){
  let d=document,el=d.documentElement
@@ -35,6 +35,7 @@ function pollPad(dt){
   if(Math.hypot(ax,ay)>.22){sx=ax;sy=ay;padMoved=true}else if(padMoved){sx=sy=0;padMoved=false}
   if(b(0)||b(7))attack()
   if(hit(1)||hit(6))dodge()
+  if(hit(3))awaken()
   if(hit(4))select((hero+2)%3);if(hit(5))select((hero+1)%3)
   if(hit(14))select(0);if(hit(12))select(1);if(hit(15))select(2)
   if(hit(9)||hit(8))pause()

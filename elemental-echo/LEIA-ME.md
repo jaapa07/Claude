@@ -1,4 +1,4 @@
-# Elemental Echo • Base jogável 0.7
+# Elemental Echo • Base jogável 1.0
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
@@ -19,6 +19,13 @@ Os setores 5 a 8 da campanha (Missão 2) agora são feitos à mão. Iara, a vigi
 4. **O Lobo da Geada.** Guardião em duas fases. Na fase 1, saia da faixa vermelha antes da investida. Na metade da vida, ele uiva, chama dois filhotes e se cobre de gelo. A armadura só quebra com três pulsos de Faísca. Quebrada, o lobo fica atordoado por 3,6 s e recebe 50% a mais de dano. Depois a armadura volta com duas camadas. O guardião final de Alvorada usa as mesmas duas fases.
 
 Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto. Um baú dourado marca a ilha e se abre quando a prova é concluída. A ilha central da missão é a aldeia de Iara, com taverna, loja de poções, forja, torre do relógio, poço, feira e quadro de avisos. As saídas usam portais diferentes por reino, os selos do Ritual viram altares dos três elementos e cada reino ganhou vegetação própria.
+
+## Novidades da 1.0 (arte dos pacotes 0.8 a 1.0)
+
+- **Golpes animados.** Cada pulso toca um golpe do herói na direção em que ele está olhando. Pulsos seguidos alternam corte e retorno, e a esquiva tem animação própria. A Trindade, o Eclipse e o Despertar usam o golpe especial.
+- **Efeitos de poder.** Arcos, explosões e rastros nas cores de cada herói: azul de Aqua, laranja de Faísca e verde de Vento. O pulso em área marca no chão até onde vai o alcance.
+- **Despertar.** Liberado depois do primeiro Lobo da Geada. Abates, combos, Eclipse e Trindade enchem o medidor do botão Despertar. Cheio, aperte **R**, toque em **Despertar** ou use **Y** no controle. O trio assume a forma desperta (asas e diadema) por 12 s, com +60% de dano, +40 de alcance e pulsos 25% mais rápidos. Ao despertar, o herói solta uma onda que fere os inimigos próximos.
+- **Fauna nova.** São 16 criaturas novas, duas por reino, e o Bestiário chega a 40 espécies. Cada reino tem agora seis espécies; Noite Boreal, Rochedo e Prisma, que repetiam criaturas, ganharam espécies próprias.
 
 ## Novidades da 0.7
 
@@ -73,7 +80,8 @@ Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto
 
 - **Teclado:** WASD ou setas para andar. Espaço dispara o pulso e pode ser mantido pressionado. Shift esquiva. Q e E trocam de herói. F ativa a tela cheia. M abre o menu.
 - **Mouse:** o botão esquerdo dispara o pulso (segure para repetir), o direito esquiva e a roda troca de herói.
-- **Controle (Xbox, PlayStation ou genérico):** o analógico move, A ou RT dispara o pulso, B ou LT esquiva, LB e RB trocam de herói, o direcional escolhe o herói e Start abre o menu. Nos menus, o direcional escolhe a opção e A confirma.
+- **Despertar:** tecla R, botão Despertar na tela ou Y no controle.
+- **Controle (Xbox, PlayStation ou genérico):** o analógico move, A ou RT dispara o pulso, B ou LT esquiva, Y desperta, LB e RB trocam de herói, o direcional escolhe o herói e Start abre o menu. Nos menus, o direcional escolhe a opção e A confirma.
 - 1, 2 e 3 ou os retratos trocam de herói. No celular use o direcional e os botões de ação.
 - Aqua desacelera, Faísca causa dano contínuo e Vento empurra. Misture elementos no mesmo alvo em até 2,7 segundos. Quatro combos próximos ativam Eclipse.
 - Os ecos repetem até 15 segundos de movimento e pulsos da prova atual. Em Ecos, um herói trocado sobre o próprio selo fica fixo. Ao selecionar o herói de novo, seu eco desaparece. Sair da arena reinicia a prova.
@@ -85,7 +93,7 @@ Cada selo concluído registra o setor, as salas restauradas, o ouro e as melhori
 
 ## Escopo
 
-A campanha combina 8 reinos, 12 missões por reino e 4 setores por missão. São 384 setores gerados por semente. Oito missões são autorais, uma por reino. As outras 88 reutilizam os tipos de prova e mapas em grade de 3 × 3 com pontes diferentes. Não são 96 histórias autorais. Os inimigos comuns vêm de um bestiário de 24 criaturas. Os oito guardiões têm arte própria e padrões de ataque adicionais. Os oito guardiões têm duas fases, cada uma com uma defesa elemental própria. A arte dos monstros é estática, com movimento pelo código. Os heróis usam sprites pré-renderizados em oito direções.
+A campanha combina 8 reinos, 12 missões por reino e 4 setores por missão. São 384 setores gerados por semente. Oito missões são autorais, uma por reino. As outras 88 reutilizam os tipos de prova e mapas em grade de 3 × 3 com pontes diferentes. Não são 96 histórias autorais. Os inimigos comuns vêm de um bestiário de 40 criaturas. Os oito guardiões têm arte própria e padrões de ataque adicionais. Os oito guardiões têm duas fases, cada uma com uma defesa elemental própria. A arte dos monstros é estática, com movimento pelo código. Os heróis usam sprites pré-renderizados em oito direções.
 
 A meta é superar 20 horas de campanha. A duração, o equilíbrio e a variedade ainda precisam de partidas completas. O Diário mostra os minutos ativos. Com 384 setores, a meta exige média superior a 3 min 07,5 s por setor. Não há espera obrigatória para aumentar a duração. Estrelas, revisitas, Nova Campanha+ e Fendas somam tempo opcional. As 20 a 30 horas são uma estimativa, não uma medição. O jogo foi testado no Chromium com computador e celular emulados. O teste em aparelhos físicos ainda está pendente.
 
