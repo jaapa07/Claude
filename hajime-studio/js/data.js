@@ -74,6 +74,8 @@ export async function load() {
       status: str(g.status, 60), statusColor: statusColorOf(g), hideCode, missing: str(g.missing, 300).trim(), version: g.version ? str(g.version, 40) : null, updated: str(g.updated, 10),
       play: g.play && g.playHidden !== true ? playUrl(g.play) : null,
       // cena 3D para assistir só na página do jogo (cópia em prototipos/<id>/)
+      // story: texto editorial da história (substitui a seção "História" tirada do repositório)
+      story: str(g.story, 6000).trim(),
       playHidden: g.playHidden === true,
       // consultOnly: a página do jogo fica só para consulta, sem botões de ação
       consultOnly: g.consultOnly === true,

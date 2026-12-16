@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.3 · 2026-12-16
+- Adventures of Pingo: a seção História mostrava anotações técnicas de fases; agora mostra um resumo da história escrito a partir da especificação do jogo (campo editorial `story`, que a coleta diária não sobrescreve).
+
 ## 2.4.2 · 2026-12-16
 - Zona Quente e Mesa de Ouro com status "Protótipo" (vermelho) e listados na página Protótipos.
 - Contagem de jogos e protótipos do catálogo calculada a partir dos dados.

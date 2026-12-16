@@ -220,7 +220,7 @@ export function game(id) {
   const secs = h.sections || [];
   const pick = (kind) => secs.filter((s) => s.kind === kind);
   const intro = secs.find((s) => s.title === 'Resumo');
-  const story = pick('História'); const mech = pick('Mecânicas'); const ctrl = pick('Controles'); const how = pick('Como jogar'); const state = pick('Estado do projeto');
+  const story = g.story ? [{ title: 'História', md: g.story }] : pick('História'); const mech = pick('Mecânicas'); const ctrl = pick('Controles'); const how = pick('Como jogar'); const state = pick('Estado do projeto');
   const sec = (arr) => arr.map((s) => `<h3>${esc(s.title)}</h3>${md(s.md)}`).join('');
   const related = DB.games.filter((x) => x.id !== g.id && (x.genre === g.genre || x.collections.some((c) => g.collections.includes(c)))).sort(byUpdated).slice(0, 8);
   const gal = (m.gallery || []).map((s, i) => `<figure><button type="button" data-lb="${i}" aria-label="Ampliar: ${esc(s.cap)}"><img src="${shotSrc(g, s, true)}" width="640" height="${Math.round(640 * s.h / s.w)}" loading="lazy" decoding="async" alt="${esc(s.cap)}"></button><figcaption><span class="kind ${esc(s.kind)}">${esc(KIND_LABEL[s.kind])}</span>${esc(s.cap)}</figcaption></figure>`).join('');
@@ -253,7 +253,7 @@ export function game(id) {
           <button class="btn primary" type="button" data-scene-play>${icon('play', 'fill')}Assistir à cena 3D</button></div>
         <p class="src">${icon('info')} Cena em three.js rodando no navegador. Precisa de internet e de uma placa de vídeo com WebGL; use o som e mova o mouse para olhar em volta. <button class="linkbtn" type="button" data-scene-full>Tela cheia</button></p></section>` : ''}
       ${gal ? `<section id="s-galeria"><h2>Galeria</h2><div class="gal">${gal}</div>${evo}<p class="src">Imagens tiradas dos repositórios ou capturadas rodando o próprio jogo. Cada uma indica se é captura de gameplay, tela do jogo ou arte.</p></section>` : ''}
-      ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${srcNote(h)}</section>` : ''}
+      ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${g.story && !mech.length ? '<p class="src">Resumo da história escrito a partir da especificação do jogo.</p>' : srcNote(h)}</section>` : ''}
       ${ctrl.length || how.length ? `<section id="s-controles"><h2>Como jogar</h2><div class="prose">${sec(how)}${sec(ctrl)}</div>${srcNote(h)}</section>` : ''}
       <section id="s-dev"><h2>Desenvolvimento</h2>${ebookNote(g)}${devBlock(g)}${state.length ? `<div class="prose" style="margin-top:14px">${sec(state)}</div>` : ''}</section>
       ${g.hideCode || g.consultOnly ? '' : `<section><h2>Feedback</h2><p style="color:var(--ink-2)">Encontrou um problema ou tem uma ideia? Abra uma issue no repositório do jogo (precisa de conta no GitHub).</p>${feedbackBtn(g)}</section>`}
