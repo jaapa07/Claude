@@ -1,0 +1,286 @@
+{
+ "lead": 0.35,
+ "gaps": [
+  0.45,
+  0.45,
+  0.35,
+  0.45,
+  0.45,
+  0.6,
+  0.12,
+  0.3
+ ],
+ "wav_dir": "/tmp/claude-0/s/260327137492/scratchpad/vo",
+ "asr": "/tmp/claude-0/s/260327137492/scratchpad/vo/asr.json",
+ "lines": [
+  {
+   "wav": "d1.wav",
+   "words": [
+    [
+     "Dá",
+     "Dá"
+    ],
+    [
+     "pra",
+     "pra"
+    ],
+    [
+     "fazer",
+     "fazer"
+    ],
+    [
+     "um",
+     "um"
+    ],
+    [
+     "jogo",
+     "jogo"
+    ],
+    [
+     "inteiro",
+     "inteiro"
+    ],
+    [
+     "com",
+     "com"
+    ],
+    [
+     "IA?",
+     "I-A?"
+    ]
+   ]
+  },
+  {
+   "wav": "d2.wav",
+   "words": [
+    [
+     "Dá.",
+     "Dá."
+    ],
+    [
+     "Mas",
+     "Mas"
+    ],
+    [
+     "não",
+     "não"
+    ],
+    [
+     "de",
+     "de"
+    ],
+    [
+     "graça.",
+     "graça."
+    ]
+   ]
+  },
+  {
+   "wav": "d3.wav",
+   "words": [
+    [
+     "O",
+     "O"
+    ],
+    [
+     "Pingo",
+     "Pingo"
+    ],
+    [
+     "teve",
+     "teve"
+    ],
+    [
+     "289",
+     "duzentos e oitenta e nove"
+    ],
+    [
+     "commits",
+     "commits"
+    ],
+    [
+     "em",
+     "em"
+    ],
+    [
+     "seis",
+     "seis"
+    ],
+    [
+     "dias.",
+     "dias."
+    ]
+   ]
+  },
+  {
+   "wav": "d4.wav",
+   "words": [
+    [
+     "44",
+     "Quarenta e quatro"
+    ],
+    [
+     "horas",
+     "horas"
+    ],
+    [
+     "de",
+     "de"
+    ],
+    [
+     "trabalho.",
+     "trabalho."
+    ]
+   ]
+  },
+  {
+   "wav": "d6.wav",
+   "words": [
+    [
+     "Sem",
+     "Sem"
+    ],
+    [
+     "plano",
+     "plano"
+    ],
+    [
+     "pago,",
+     "pago,"
+    ],
+    [
+     "esse",
+     "esse"
+    ],
+    [
+     "jogo",
+     "jogo"
+    ],
+    [
+     "não",
+     "não"
+    ],
+    [
+     "sai.",
+     "sai."
+    ]
+   ]
+  },
+  {
+   "wav": "d5.wav",
+   "words": [
+    [
+     "Na",
+     "Na"
+    ],
+    [
+     "edição",
+     "edição"
+    ],
+    [
+     "2,",
+     "dois,"
+    ],
+    [
+     "eu",
+     "eu"
+    ],
+    [
+     "mostro",
+     "mostro"
+    ],
+    [
+     "os",
+     "os"
+    ],
+    [
+     "planos,",
+     "planos,"
+    ],
+    [
+     "os",
+     "os"
+    ],
+    [
+     "preços,",
+     "preços,"
+    ],
+    [
+     "e",
+     "e"
+    ],
+    [
+     "quanto",
+     "quanto"
+    ],
+    [
+     "eu",
+     "eu"
+    ],
+    [
+     "gastei",
+     "gastei"
+    ],
+    [
+     "de",
+     "de"
+    ],
+    [
+     "verdade.",
+     "verdade."
+    ]
+   ]
+  },
+  {
+   "wav": "c1.wav",
+   "words": [
+    [
+     "Jogos",
+     "Jogos"
+    ],
+    [
+     "com",
+     "com"
+    ],
+    [
+     "IA:",
+     "I-A."
+    ]
+   ]
+  },
+  {
+   "wav": "e2b.wav",
+   "words": [
+    [
+     "A",
+     "A"
+    ],
+    [
+     "segunda",
+     "segunda"
+    ],
+    [
+     "edição.",
+     "edição."
+    ]
+   ]
+  },
+  {
+   "wav": "c5.wav",
+   "words": [
+    [
+     "Link",
+     "Link"
+    ],
+    [
+     "na",
+     "na"
+    ],
+    [
+     "descrição.",
+     "descrição."
+    ]
+   ]
+  }
+ ]
+}

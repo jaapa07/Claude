@@ -298,6 +298,23 @@
     if (sc.head) headline(sc.head, 300, t, 110);
     if (sc.label) pill(sc.label, W / 2, 1470, { px: 60, s: back(prog(t, sc.labelAt ?? sc.from + .6, .3)), bg: C.red, color: '#fff' });
   };
+  // rows of label + value (prices, steps) appearing at word times
+  R.rows = (sc, t, lt) => {
+    bgNavy(t);
+    if (sc.head) headline(sc.head, 330, t, 104);
+    const n = sc.items.length, gap = sc.gap || 190, y0 = 520 + (4 - n) * gap / 2;
+    sc.items.forEach((it, i) => {
+      const p = prog(t, it.at, .35); if (p <= 0) return;
+      const y = y0 + i * gap, pe = ease(p);
+      g.save(); g.globalAlpha = clamp(p * 2); g.translate((1 - pe) * 160, 0);
+      g.fillStyle = it.bg || C.cream; rrect(80, y - 70, 920, 150, 28); g.fill();
+      g.fillStyle = it.bar || C.blue; rrect(80, y - 70, 22, 150, [28, 0, 0, 28]); g.fill();
+      text(it.label, 135, y + (it.sub ? 0 : 22), { px: fit(it.label, 60, it.value ? 520 : 820), align: 'left', color: C.ink, shadow: false });
+      if (it.sub) text(it.sub, 137, y + 50, { px: 34, fam: 'Literata', wt: 400, align: 'left', color: '#55607a', shadow: false });
+      if (it.value) text(it.value, 965, y + 24, { px: fit(it.value, 72, 380), align: 'right', color: it.vc || C.red, shadow: false });
+      g.restore();
+    });
+  };
   // a big number with crossed-out items
   R.big = (sc, t, lt) => {
     g.fillStyle = C.navy; g.fillRect(0, 0, W, H); bgNavy(t);
@@ -312,7 +329,7 @@
       g.save(); g.globalAlpha = clamp(q * 2);
       text(s, W / 2, y, { px: 54, fam: 'Literata', wt: 600, color: '#fff', shadow: false });
       font(54, 'Literata', 600); const tw = g.measureText(s).width, c = ease(prog(lt, .6 + i * .32, .25));
-      g.strokeStyle = C.red; g.lineWidth = 8; g.beginPath(); g.moveTo(W / 2 - tw / 2 - 20, y - 18); g.lineTo(W / 2 - tw / 2 - 20 + (tw + 40) * c, y - 18); g.stroke();
+      if (sc.strike !== false) { g.strokeStyle = C.red; g.lineWidth = 8; g.beginPath(); g.moveTo(W / 2 - tw / 2 - 20, y - 18); g.lineTo(W / 2 - tw / 2 - 20 + (tw + 40) * c, y - 18); g.stroke(); }
       g.restore();
     });
   };
@@ -322,10 +339,10 @@
     const glow = g.createRadialGradient(W / 2, 800, 50, W / 2, 800, 700); glow.addColorStop(0, 'rgba(245,185,66,.35)'); glow.addColorStop(1, 'rgba(245,185,66,0)');
     g.fillStyle = glow; g.fillRect(0, 0, W, H);
     const p = back(prog(lt, 0, .5)), fl = Math.sin(t * 2) * 10;
-    card('capa.jpg', W / 2, 820 + fl, 820, t, { h: 820, s: lerp(.6, 1, p), a: clamp(p * 2), rot: lerp(-8, -2, ease(prog(lt, 0, .6))), z0: 1, z1: 1, frame: C.cream });
+    card(sc.cover || 'capa.jpg', W / 2, 820 + fl, 820, t, { h: 820, s: lerp(.6, 1, p), a: clamp(p * 2), rot: lerp(-8, -2, ease(prog(lt, 0, .6))), z0: 1, z1: 1, frame: C.cream });
     const tp = ease(prog(lt, .25, .4));
-    text('JOGOS COM IA', W / 2, 300 - (1 - tp) * 40, { px: 130, color: '#fff', a: tp, stroke: 0 });
-    text('do prompt ao frame', W / 2, 380 - (1 - tp) * 40, { px: 64, fam: 'Literata', wt: 600, color: C.gold, a: tp });
+    text(sc.title || 'JOGOS COM IA', W / 2, 300 - (1 - tp) * 40, { px: 130, color: '#fff', a: tp, stroke: 0 });
+    text(sc.sub || 'do prompt ao frame', W / 2, 380 - (1 - tp) * 40, { px: 64, fam: 'Literata', wt: 600, color: C.gold, a: tp });
     const ba = sc.bAt ?? sc.from + .7, bp = back(prog(t, ba, .35)), pulse = 1 + .04 * Math.sin(Math.max(0, t - ba - .4) * 6);
     if (bp > 0) pill(sc.button, W / 2, 1380, { px: 80, s: bp * pulse, bg: C.gold });
     if (sc.small) text(sc.small, W / 2, 1530, { px: 46, fam: 'Literata', wt: 400, color: C.cream, a: ease(prog(t, ba + .3, .4)), shadow: false });
@@ -341,8 +358,8 @@
     const glow = g.createRadialGradient(W / 2, 1180, 50, W / 2, 1180, 600); glow.addColorStop(0, 'rgba(245,185,66,.3)'); glow.addColorStop(1, 'rgba(245,185,66,0)');
     g.fillStyle = glow; g.fillRect(0, 0, W, H);
     const p = back(prog(lt, 0, .35));
-    card('capa.jpg', W / 2, 640, 600, t, { h: 600, s: lerp(.85, 1, p), rot: -3 + Math.sin(t * 2) * 1, z0: 1, z1: 1, frame: C.cream });
-    text('JOGOS COM IA', W / 2, 250, { px: 110, color: '#fff' });
+    card(sc.cover || 'capa.jpg', W / 2, 640, 600, t, { h: 600, s: lerp(.85, 1, p), rot: -3 + Math.sin(t * 2) * 1, z0: 1, z1: 1, frame: C.cream });
+    text(sc.title || 'JOGOS COM IA', W / 2, 250, { px: 110, color: '#fff' });
     const pulse = 1 + .05 * Math.sin(lt * 6);
     pill(sc.button, W / 2, 1180, { px: 96, s: back(prog(lt, .05, .3)) * pulse, bg: C.gold });
     const ay = 1350 + Math.abs(Math.sin(lt * 4)) * 40, ap = ease(prog(lt, .3, .3));

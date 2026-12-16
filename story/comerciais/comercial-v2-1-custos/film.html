@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Comercial V2-1: nada é de graça</title>
+<style>
+@font-face{font-family:Oswald;font-weight:500;src:url(../fonts/oswald-latin-500-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:700;src:url(../fonts/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Literata;font-weight:400;src:url(../fonts/literata-latin-400-normal.woff2)}
+@font-face{font-family:Literata;font-weight:600;src:url(../fonts/literata-latin-600-normal.woff2)}
+html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}
+</style></head><body><canvas id="film"></canvas>
+<script src="timing.js"></script>
+<script>
+const GOLD = '#f5b942', RED = '#e0483a', GAMES = ['fest.jpg','gs.jpg','rally.jpg','kart.jpg','pingo.jpg','atlas.jpg'];
+const CTA = (T, i, button, small) => [
+  { type: 'cta', from: T.s(i) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', sub: 'do prompt ao frame', button, bAt: 99, small: '' },
+  { type: 'cta2', from: T.s(i + 2) - .1, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', button, small, imgs: GAMES }];
+window.AD = {
+  total: 30, skipCaption: [6, 7, 8],
+  lines: window.TIMING.lines.map(l => l.text),
+  images: [...GAMES, 'capa2.jpg'],
+  scenes: T => [
+    { type: 'mosaic', from: 0, pre: .8, imgs: GAMES,
+      head: [{ w: 'UM JOGO', at: -.3 }, { w: 'INTEIRO', at: T.w(0,5) }, { w: 'COM IA?', at: T.w(0,6), color: GOLD }] },
+    { type: 'slam', from: T.s(1) - .05, items: [
+      { w: 'DÁ.', at: T.w(1,0), y: 820, px: 230 },
+      { w: 'MAS NÃO DE GRAÇA.', at: T.w(1,1), y: 1080, px: 130, color: '#fff', bar: RED }] },
+    { type: 'stats', from: T.s(2) - .1, items: [
+      { n: 289, count: true, label: 'commits no Pingo', at: T.w(2,3) },
+      { n: 6, label: 'dias de trabalho', at: T.w(2,6) },
+
+      ] },
+    { type: 'shot', from: T.s(3) - .1, img: 'pingo.jpg', z0: 1.0, z1: 1.15, head: [{ w: '44 HORAS', at: T.w(3,0), color: GOLD }], label: 'DE TRABALHO' },
+    { type: 'slam', from: T.s(4) - .05, items: [
+      { w: 'SEM PLANO PAGO,', at: T.w(4,0), y: 820, px: 130 },
+      { w: 'ESSE JOGO NÃO SAI.', at: T.w(4,3), y: 1010, px: 120, color: '#fff', bar: RED }] },
+    { type: 'rows', from: T.s(5) - .1, gap: 165, head: [{ w: 'PLANOS', at: T.w(5,6) }, { w: 'E PREÇOS', at: T.w(5,8), color: GOLD }], items: [
+      { label: 'ChatGPT Go', value: 'R$ 39,99', at: T.w(5,6) },
+      { label: 'ChatGPT Plus', value: 'R$ 99,90', at: T.w(5,6) + .3 },
+      { label: 'Claude Pro', value: 'US$ 20', at: T.w(5,8), bar: '#c79a6a' },
+      { label: 'Claude Team', sub: 'o plano que eu uso', value: 'US$ 25–125', at: T.w(5,8) + .3, bar: '#c79a6a' },
+      { label: 'Meu mês, 6 jogos', value: 'R$ 240–810', at: T.w(5,12), bar: RED, bg: '#f5b942', vc: '#0d1220' }] },
+    ...CTA(T, 6, 'LINK NA DESCRIÇÃO', 'Ebook em PDF · edição completa'),
+  ],
+};
+</script>
+<script src="../ad.js"></script>
+</body></html>
