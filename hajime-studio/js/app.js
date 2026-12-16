@@ -7,7 +7,7 @@ import * as V from './views.js';
 const ROUTES = {
   inicio: V.home, jogos: () => V.catalog('jogos'), jogar: () => V.catalog('jogar'), 'em-desenvolvimento': () => V.catalog('em-desenvolvimento'),
   prototipos: () => V.catalog('prototipos'), celular: () => V.catalog('celular'), favoritos: () => V.catalog('favoritos'),
-  desenvolvimento: V.dev, devlog: V.devlog, atualizacoes: V.devlog, sobre: V.about, biblioteca: V.library, comparar: V.compare,
+  desenvolvimento: V.dev, devlog: V.devlog, atualizacoes: V.devlog, sobre: V.about, biblioteca: V.library, comparar: V.compare, ebook: V.ebook,
 };
 const NAV_OF = (r) => (DB.byId[r] ? 'jogos' : r.startsWith('genero-') || r.startsWith('colecao-') || r === 'celular' ? 'jogos' : r === 'atualizacoes' ? 'devlog' : r);
 const TITLES = { inicio: '', jogos: 'Todos os jogos', jogar: 'Jogar agora', 'em-desenvolvimento': 'Em desenvolvimento', prototipos: 'Protótipos', desenvolvimento: 'Como os jogos são feitos', devlog: 'Diário de desenvolvimento', sobre: 'Sobre o estúdio', biblioteca: 'Minha biblioteca', comparar: 'Comparar jogos', favoritos: 'Favoritos', celular: 'Jogos para celular' };

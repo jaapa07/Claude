@@ -12,6 +12,7 @@ Site estático (HTML, CSS e JavaScript sem framework), pronto para o GitHub Page
 - **Desenvolvimento**: a aba que explica como os jogos são feitos, com processo, linha do tempo de cada projeto, mapa de commits por dia e origem de cada jogo.
 - **Atualizações (devlog)**: notas do estúdio e dias de trabalho agrupados a partir dos commits.
 - **Biblioteca pessoal** no navegador: favoritos (preserva os do catálogo antigo), lista para testar, vistos e abertos recentemente, histórico de busca e preferências de tema, visualização, densidade e movimento.
+- **E-book "Jogos com IA: do prompt ao frame"** (`#ebook`): faixa na home e na aba Desenvolvimento, página própria com os assuntos e os 6 jogos do livro, e aviso na página de cada um desses jogos.
 - **Extras**: jogo aleatório, modo vitrine em tela cheia, comparação de até 3 jogos, busca global com Ctrl+K ou `/`.
 - **PWA**: instalável; o catálogo abre sem internet. Os jogos ficam em outros sites e **não** funcionam offline.
 
@@ -52,6 +53,16 @@ docs/                   arquitetura, publicação, relatório de testes e captur
 | Regerar imagens | `python3 scripts/build_assets.py --src <origem> --fonts <fontes>` (Pillow com AVIF) |
 | Publicar nota no devlog | `node scripts/new-post.mjs --title "..." --body "..." [--game id]` |
 | Rodar os testes | `node tests/e2e.mjs` (precisa do pacote `playwright` com Chromium) |
+
+### Link do e-book na Hotmart
+
+Os textos e o link ficam em `data/studio.json`, no bloco `ebook`. Enquanto `url` for `null`, o site mostra "Link de compra na Hotmart em breve". Para ativar o botão de compra, coloque o link (precisa começar com `https://` e ser de `hotmart.com` ou `hotm.art`):
+
+```json
+"url": "https://pay.hotmart.com/SEU-CODIGO"
+```
+
+Depois rode `node scripts/build-pages.mjs`. Para mudar quais jogos aparecem no e-book, edite a lista `games` com os IDs.
 
 Para **adicionar um jogo**: inclua uma linha em `data/games.json`, mapeie as imagens em `scripts/build_assets.py`, rode a coleta, as imagens e o `build-pages.mjs`.
 

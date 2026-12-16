@@ -78,6 +78,14 @@ export async function load() {
     date: p.date, title: str(p.title, 200), body: str(p.body, 4000), game: okId(p.game) ? p.game : null,
     type: str(p.type, 40) || 'Notícia', links: (p.links || []).map((l) => ({ label: str(l.label, 60), url: safeUrl(l.url) })).filter((l) => l.url),
   }));
+  // E-book (data/studio.json > ebook). O botão de compra só aparece com um link https da Hotmart válido.
+  const e = studio && typeof studio.ebook === 'object' ? studio.ebook : null;
+  DB.ebook = e && str(e.title) ? {
+    title: str(e.title, 160), edition: str(e.edition, 80), byline: str(e.byline, 160), description: str(e.description, 1200),
+    topics: arr(e.topics).slice(0, 12), store: str(e.store, 40) || 'Hotmart',
+    url: e.url ? safeUrl(e.url) : null,
+    games: arr(e.games).filter((id) => DB.byId[id]),
+  } : null;
   DB.ready = true;
   return DB;
 }

@@ -50,6 +50,7 @@ export function home() {
       <div class="sec-h"><div><h2>Descubra um jogo</h2><p>Sorteie um jogo do catálogo ou abra a vitrine em tela cheia.</p></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" type="button" data-random>${icon('shuffle')}Descubra um jogo aleatório</button><button class="btn" type="button" data-showcase>${icon('film')}Modo vitrine</button><a class="btn" href="#comparar">${icon('compare')}Comparar jogos</a></div>
     </div></section>
+    ${ebookBand()}
     ${rail('RPG e aventura', 'Mundos para explorar, criaturas e histórias.', rpg.map((x) => card(x)), { more: '#genero-rpg', moreLabel: 'Ver RPGs' })}
     ${rail('Ação', 'Combate, reflexo e táticas.', g('Ação').map((x) => tile(x)), { wide: true, more: '#genero-acao', moreLabel: 'Ver ação' })}
     ${rail('Esportes', 'Tênis, tênis de mesa e futebol de praia.', g('Esporte').map((x) => card(x)), { more: '#genero-esporte', moreLabel: 'Ver esportes' })}
@@ -249,7 +250,7 @@ export function game(id) {
       ${gal ? `<section id="s-galeria"><h2>Galeria</h2><div class="gal">${gal}</div>${evo}<p class="src">Imagens tiradas dos repositórios ou capturadas rodando o próprio jogo. Cada uma indica se é captura de gameplay, tela do jogo ou arte.</p></section>` : ''}
       ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${srcNote(h)}</section>` : ''}
       ${ctrl.length || how.length ? `<section id="s-controles"><h2>Como jogar</h2><div class="prose">${sec(how)}${sec(ctrl)}</div>${srcNote(h)}</section>` : ''}
-      <section id="s-dev"><h2>Desenvolvimento</h2>${devBlock(g)}${state.length ? `<div class="prose" style="margin-top:14px">${sec(state)}</div>` : ''}</section>
+      <section id="s-dev"><h2>Desenvolvimento</h2>${ebookNote(g)}${devBlock(g)}${state.length ? `<div class="prose" style="margin-top:14px">${sec(state)}</div>` : ''}</section>
       <section><h2>Feedback</h2><p style="color:var(--ink-2)">Encontrou um problema ou tem uma ideia? Abra uma issue no repositório do jogo (precisa de conta no GitHub).</p>${feedbackBtn(g)}</section>
       ${related.length ? `<section id="s-relacionados"><h2>Jogos relacionados</h2><div class="grid">${related.slice(0, 4).map((x) => card(x)).join('')}</div></section>` : ''}
     </div>
@@ -353,6 +354,7 @@ export function dev() {
       <div class="step">${icon('globe')}<h3>4. Publicação</h3><p>Versões de teste vão para o GitHub Pages ou viram executáveis. Nenhum jogo tem versão final: todos estão em produção.</p></div>
       <div class="step">${icon('refresh')}<h3>5. Iteração</h3><p>Cada mudança vira um commit. O devlog e as linhas do tempo abaixo mostram esse histórico.</p></div>
     </div></section>
+    </div>${ebookBand()}<div class="wrap">
     <section class="sec"><div class="sec-h"><div><h2>Linha do tempo dos projetos</h2><p>Cada barra vai do primeiro ao último commit. Toque para abrir o desenvolvimento do jogo.</p></div></div>
     <div class="gantt"><div class="axis"><span></span><div><span>${fdate(first)}</span><span>${fdate(last)}</span></div><span style="text-align:right">commits</span></div>
     ${gs.map((g) => `<a class="row" href="#${esc(g.id)}" data-jumpdev style="--c1:${esc(g.theme.a || '#888')};--c2:${esc(g.theme.accent || '#fff')}"><span>${esc(g.title)}</span><span class="lane"><span class="bar" style="left:${pos(g.gh.firstCommit).toFixed(2)}%;width:${Math.max(1.2, pos(g.gh.lastCommit) - pos(g.gh.firstCommit)).toFixed(2)}%"></span></span><span class="n">${g.gh.commitCount}</span></a>`).join('')}
@@ -422,6 +424,54 @@ export function devlog() {
     });
     draw();
   } };
+}
+
+// =============== E-BOOK ===============
+// Divulgação do e-book "Jogos com IA". Textos e link vêm de data/studio.json > ebook.
+function ebookCta(e, { page = false } = {}) {
+  const buy = e.url ? `<a class="btn primary" href="${esc(e.url)}" target="_blank" rel="noopener" data-ebook-buy>${icon('book')}Conhecer o e-book na ${esc(e.store)}${icon('external')}</a>` : '';
+  const more = page ? '' : `<a class="btn" href="#ebook">${icon('info')}Ver o que tem no e-book</a>`;
+  const soon = e.url ? '' : `<p class="ebk-soon">${icon('clock')}Link de compra na ${esc(e.store)} em breve.</p>`;
+  return `${buy || more ? `<div class="ebk-cta">${buy}${more}</div>` : ''}${soon}`;
+}
+function ebookMosaic(e) {
+  return `<div class="ebk-grid" aria-label="Jogos que aparecem no e-book">${e.games.map((id) => { const g = DB.byId[id]; return `<a href="#${esc(id)}" class="ebk-tile">${pic(g, 'banner', { sizes: '(max-width:700px) 50vw, 300px' })}<span>${esc(g.title)}</span></a>`; }).join('')}</div>`;
+}
+export function ebookBand({ heading = 'h2' } = {}) {
+  const e = DB.ebook; if (!e) return '';
+  return `<section class="ebk reveal" aria-labelledby="ebk-t"><div class="wrap ebk-in">
+    <div class="ebk-txt">
+      ${e.edition ? `<span class="ebk-badge">${esc(e.edition)}</span>` : ''}
+      ${e.byline ? `<p class="ebk-by">${esc(e.byline)}</p>` : ''}
+      <${heading} id="ebk-t" class="ebk-title">${esc(e.title)}</${heading}>
+      <p class="ebk-desc">${esc(e.description)}</p>
+      ${ebookCta(e)}
+    </div>${ebookMosaic(e)}</div></section>`;
+}
+export function ebookNote(g) {
+  const e = DB.ebook; if (!e || !e.games.includes(g.id)) return '';
+  return `<aside class="ebk-note">${icon('book')}<div><b>Este jogo está no e-book "${esc(e.title)}"</b><p>Como ele foi feito com IA, as ferramentas usadas e o que deu errado no caminho.</p><p><a href="#ebook">Conhecer o e-book</a>${e.url ? ` · <a href="${esc(e.url)}" target="_blank" rel="noopener" data-ebook-buy>Comprar na ${esc(e.store)}</a>` : ''}</p></div></aside>`;
+}
+export function ebook() {
+  const e = DB.ebook; if (!e) return notFound();
+  const games = e.games.map((id) => DB.byId[id]);
+  return { title: `${e.title} · E-book · ${DB.studio.name || 'HAJIME GAME STUDIO'}`, desc: e.description, html: `<div class="view">
+    <section class="ebk ebk-page"><div class="wrap ebk-in">
+      <div class="ebk-txt">
+        ${e.edition ? `<span class="ebk-badge">${esc(e.edition)}</span>` : ''}
+        ${e.byline ? `<p class="ebk-by">${esc(e.byline)}</p>` : ''}
+        <h1 class="ebk-title">${esc(e.title)}</h1>
+        <p class="ebk-desc">${esc(e.description)}</p>
+        ${ebookCta(e, { page: true })}
+      </div>${ebookMosaic(e)}</div></section>
+    <div class="wrap">
+      ${e.topics.length ? `<section class="sec"><div class="sec-h"><div><h2>O que o e-book cobre</h2><p>Os assuntos que o próprio e-book anuncia.</p></div></div>
+        <ul class="ebk-topics">${e.topics.map((t, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</li>`).join('')}</ul></section>` : ''}
+      <section class="sec"><div class="sec-h"><div><h2>Os jogos do e-book</h2><p>Todos estão em produção, sem versão final. Abra cada um para ver capturas, histórico de commits e, quando houver, a versão de teste.</p></div></div>
+        <div class="grid">${games.map((g) => card(g)).join('')}</div></section>
+      <section class="sec"><div class="sec-h"><div><h2>Veja o processo antes de comprar</h2><p>A aba Desenvolvimento mostra, com os dados dos repositórios, como cada jogo foi construído.</p></div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#desenvolvimento">${icon('code')}Como os jogos são feitos</a><a class="btn" href="#devlog">${icon('clock')}Diário de desenvolvimento</a></div></section>
+    </div></div>` };
 }
 
 // =============== SOBRE ===============

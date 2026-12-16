@@ -1,174 +1,180 @@
 {
-  "data": "2026-12-16T15:43:44.761Z",
+  "data": "2026-12-16T15:52:55.138Z",
   "navegador": "Chromium 158.0.8127.88",
   "resultados": [
     {
       "name": "rotas: todas as páginas abrem com h1 e sem erro",
       "ok": true,
-      "note": "16 rotas",
-      "ms": 3446
+      "note": "17 rotas",
+      "ms": 3360
     },
     {
       "name": "rotas: os 20 jogos têm página própria (links #id antigos)",
       "ok": true,
       "note": "20 jogos",
-      "ms": 1894
+      "ms": 1923
     },
     {
       "name": "rotas: páginas estáticas jogo/<id>/ redirecionam para o app",
       "ok": true,
       "note": "",
-      "ms": 3450
+      "ms": 3391
     },
     {
       "name": "dados: links de jogar e GitHub batem com data/games.json",
       "ok": true,
       "note": "30 links conferidos",
-      "ms": 1999
+      "ms": 1968
     },
     {
       "name": "dados: nenhum texto de nota, avaliação ou download inventado",
       "ok": true,
       "note": "",
-      "ms": 1122
+      "ms": 1056
     },
     {
       "name": "imagens: todas carregam e têm dimensões declaradas",
       "ok": true,
-      "note": "326 imagens",
-      "ms": 2479
+      "note": "332 imagens",
+      "ms": 2410
     },
     {
       "name": "imagens: galeria abre no visualizador, navega e fecha com Esc",
       "ok": true,
       "note": "",
-      "ms": 860
+      "ms": 870
     },
     {
       "name": "busca: Ctrl+K abre, acha sem acento e Enter abre o jogo",
       "ok": true,
       "note": "2 resultados para \"ruinas\"",
-      "ms": 1454
+      "ms": 1491
     },
     {
       "name": "busca: tecla / abre, termo sem resultado mostra ajuda, histórico salvo",
       "ok": true,
       "note": "",
-      "ms": 1554
+      "ms": 1543
     },
     {
       "name": "filtros: contagens reais, combinação e limpar",
       "ok": true,
       "note": "RPG=5, RPG+Celular=3",
-      "ms": 990
+      "ms": 976
     },
     {
       "name": "filtros: link compartilhado com ?genre= reabre filtrado",
       "ok": true,
       "note": "",
-      "ms": 1034
+      "ms": 1084
     },
     {
       "name": "filtros: \"Jogar agora\" só lista jogos com versão de teste e limpar mantém o recorte",
       "ok": true,
       "note": "10 jogáveis",
-      "ms": 833
+      "ms": 815
     },
     {
       "name": "filtros: grade e lista, e a escolha fica salva",
       "ok": true,
       "note": "",
-      "ms": 1595
+      "ms": 1593
     },
     {
       "name": "biblioteca: favoritos antigos (\"jogos-fav\") são preservados",
       "ok": true,
       "note": "",
-      "ms": 939
+      "ms": 881
     },
     {
       "name": "biblioteca: favoritar, lista para testar e recentes persistem após recarregar",
       "ok": true,
       "note": "",
-      "ms": 1600
+      "ms": 1555
     },
     {
       "name": "biblioteca: localStorage corrompido não quebra o site",
       "ok": true,
       "note": "",
-      "ms": 715
+      "ms": 702
     },
     {
       "name": "recursos: jogo aleatório, vitrine, comparar e compartilhar",
       "ok": true,
       "note": "",
-      "ms": 5094
+      "ms": 5600
     },
     {
       "name": "recursos: destaque pausa, troca e respeita \"reduzir movimento\"",
       "ok": true,
       "note": "",
-      "ms": 10003
+      "ms": 9850
     },
     {
       "name": "tema: claro/escuro troca e fica salvo",
       "ok": true,
       "note": "",
-      "ms": 1768
+      "ms": 1767
+    },
+    {
+      "name": "e-book: página, faixa na home, aviso nos 6 jogos e botão só com link da Hotmart",
+      "ok": true,
+      "note": "6 jogos; link de compra ainda não configurado",
+      "ms": 3635
     },
     {
       "name": "a11y: IDs únicos, imagens com alt, botões e links com nome",
       "ok": true,
       "note": "",
-      "ms": 1257
+      "ms": 1221
     },
     {
       "name": "a11y: navegação só com teclado (Tab, Enter, Esc) e foco visível",
       "ok": true,
       "note": "",
-      "ms": 989
+      "ms": 922
     },
     {
       "name": "responsivo: sem rolagem lateral em 360, 390, 768, 1024, 1440 e 1920",
       "ok": true,
       "note": "42 combinações",
-      "ms": 7029
+      "ms": 6936
     },
     {
       "name": "responsivo: menu do celular abre, navega e fecha",
       "ok": true,
       "note": "",
-      "ms": 1898
+      "ms": 1912
     },
     {
       "name": "falhas: sem data/github.json o catálogo continua funcionando",
       "ok": true,
       "note": "",
-      "ms": 940
+      "ms": 973
     },
     {
       "name": "falhas: API do GitHub fora do ar não gera erro (não é chamada fora do GitHub Pages)",
       "ok": true,
       "note": "0 chamadas à API em localhost",
-      "ms": 1332
+      "ms": 1318
     },
     {
       "name": "offline: service worker guarda o catálogo e abre sem rede",
       "ok": true,
       "note": "página offline: \"Você está sem conexão\"",
-      "ms": 1745
+      "ms": 1758
     },
     {
       "name": "capturas: telas reais para a documentação",
       "ok": true,
       "note": "",
-      "ms": 7469
+      "ms": 7428
     },
     {
       "name": "console: nenhum erro de JavaScript nem arquivo faltando em todos os testes",
       "ok": true,
       "note": "",
-      "ms": 0
+      "ms": 1
     }
   ]
 }

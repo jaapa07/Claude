@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 — 2026-12-16
+
+### Adicionado
+- Divulgação do e-book "Jogos com IA: do prompt ao frame" (Edição 2.0): faixa na home e na aba Desenvolvimento, página `#ebook`, aviso nas páginas dos 6 jogos do livro, item no menu e no rodapé, dados estruturados (Schema.org Book).
+- Botão de compra na Hotmart que só aparece com um link válido em `data/studio.json`.
+
 ## 2.0.0 — 2026-12-16
 
 Reconstrução do catálogo de uma página como a plataforma HAJIME GAME STUDIO.

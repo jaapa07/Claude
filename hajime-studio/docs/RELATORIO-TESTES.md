@@ -10,11 +10,12 @@ Data: 16/12/2026. Todos os números abaixo saíram de execuções reais neste am
 
 ## Testes de ponta a ponta (`node tests/e2e.mjs`)
 
-**28 de 28 passaram** na rodada final (resultado bruto em `tests/resultado.json`).
+**29 de 29 passaram** na rodada final (resultado bruto em `tests/resultado.json`).
 
 | Área | O que foi verificado | Resultado |
 |---|---|---|
-| Rotas | 16 rotas com exatamente um `h1`; as 20 páginas `#id` com título certo; páginas `jogo/<id>/` com Open Graph, canonical e JSON-LD redirecionando para o app | Passou |
+| E-book | Página com título e os 6 jogos; faixa na home; aviso só nas páginas dos 6 jogos; botão de compra ausente sem link, presente com link da Hotmart e recusado para outros sites e `javascript:` | Passou |
+| Rotas | 17 rotas com exatamente um `h1`; as 20 páginas `#id` com título certo; páginas `jogo/<id>/` com Open Graph, canonical e JSON-LD redirecionando para o app | Passou |
 | Dados | Links de jogar e de GitHub dos 20 jogos iguais a `data/games.json` (30 links), com `rel="noopener"`; nenhum texto de nota, estrelas, downloads ou usuários | Passou |
 | Imagens | 326 imagens em 22 páginas carregam e têm `width` e `height`; galeria abre, navega com setas e fecha com Esc | Passou |
 | Busca | Ctrl+K e `/` abrem; "ruinas" acha *Kai e as Ruínas do Norte* e *Ecos da Ruína* (sem acento e sem plural); termo sem resultado mostra ajuda; histórico salvo | Passou |

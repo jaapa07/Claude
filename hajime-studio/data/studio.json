@@ -7,5 +7,29 @@
   "x": "https://x.com/rodrigohajime",
   "xHandle": "@rodrigohajime",
   "siteUrl": "https://jaapa07.github.io/hajime-studio/",
-  "lang": "pt-BR"
+  "lang": "pt-BR",
+  "ebook": {
+    "title": "Jogos com IA: do prompt ao frame",
+    "edition": "Edição 2.0 · Completa",
+    "byline": "E-book · por Rodrigo Hajime · dezembro de 2026",
+    "description": "Do zero ao jogo publicado: o que é cada ferramenta, quanto custa de verdade, como seis jogos foram feitos com o Claude Code sem MCP, como criar sprites no ChatGPT e assets dentro do Claude, e o que quebrou no caminho.",
+    "topics": [
+      "O que é cada ferramenta",
+      "Quanto custa de verdade",
+      "Como seis jogos foram feitos com o Claude Code, sem MCP",
+      "Como criar sprites no ChatGPT",
+      "Como criar assets dentro do Claude",
+      "O que quebrou no caminho"
+    ],
+    "games": [
+      "kart-legends-3d",
+      "grand-slam-arcade",
+      "pingo",
+      "rally-pixel",
+      "atlas-das-dobras",
+      "festival-dos-mundos"
+    ],
+    "url": null,
+    "store": "Hotmart"
+  }
 }

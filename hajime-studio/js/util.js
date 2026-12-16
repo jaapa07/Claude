@@ -4,7 +4,7 @@
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Só aceita https para hosts conhecidos; o resto vira null e o link não é desenhado. */
-const HOSTS = ['github.com', 'jaapa07.github.io', 'x.com', 'twitter.com'];
+const HOSTS = ['github.com', 'jaapa07.github.io', 'x.com', 'twitter.com', 'hotmart.com', 'hotm.art'];
 export function safeUrl(u) {
   try {
     const url = new URL(u);

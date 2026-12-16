@@ -54,7 +54,7 @@ const assert = (c, msg) => { if (!c) throw new Error(msg); };
 // ---------------------------------------------------------------- rotas
 await test('rotas: todas as páginas abrem com h1 e sem erro', async () => {
   const p = await page();
-  const routes = ['inicio', 'jogos', 'jogar', 'em-desenvolvimento', 'prototipos', 'celular', 'favoritos', 'desenvolvimento', 'devlog', 'atualizacoes', 'sobre', 'biblioteca', 'comparar', 'genero-rpg', 'colecao-raquete', 'rota-que-nao-existe'];
+  const routes = ['ebook', 'inicio', 'jogos', 'jogar', 'em-desenvolvimento', 'prototipos', 'celular', 'favoritos', 'desenvolvimento', 'devlog', 'atualizacoes', 'sobre', 'biblioteca', 'comparar', 'genero-rpg', 'colecao-raquete', 'rota-que-nao-existe'];
   for (const r of routes) {
     await go(p, r);
     const h1 = await p.locator('h1').count();
@@ -333,6 +333,34 @@ await test('tema: claro/escuro troca e fica salvo', async () => {
   assert((await p.evaluate(() => document.documentElement.dataset.theme)) === 'light', 'não persistiu');
   await p.screenshot({ path: join(SHOTS, 'tema-claro-1440.jpg'), type: 'jpeg', quality: 82 });
   await p.context().close();
+});
+
+await test('e-book: página, faixa na home, aviso nos 6 jogos e botão só com link da Hotmart', async () => {
+  const studio = JSON.parse(await readFile(join(ROOT, 'data/studio.json'), 'utf8'));
+  const e = studio.ebook;
+  const p = await page();
+  await go(p, 'ebook');
+  assert((await p.locator('h1').textContent()).trim() === e.title, 'título');
+  assert((await p.locator('#app .card').count()) === e.games.length, 'jogos do e-book');
+  const buy = await p.locator('[data-ebook-buy]').count();
+  assert(e.url ? buy === 1 : buy === 0, `botão de compra: ${buy} com url=${e.url}`);
+  await go(p, 'inicio');
+  assert(await p.locator('.ebk').count(), 'faixa da home');
+  for (const id of e.games) { await go(p, id); assert(await p.locator('.ebk-note').count(), `aviso em ${id}`); }
+  await go(p, games.find((g) => !e.games.includes(g.id)).id);
+  assert(!(await p.locator('.ebk-note').count()), 'aviso em jogo fora do e-book');
+  await p.context().close();
+  // com link válido o botão aparece; com link de outro site, não
+  for (const [url, expect] of [['https://pay.hotmart.com/TESTE', 1], ['https://site-falso.example/x', 0], ['javascript:alert(1)', 0]]) {
+    const q = await page();
+    await q.route('**/data/studio.json', (r) => r.fulfill({ json: { ...studio, ebook: { ...e, url } } }));
+    await go(q, 'ebook');
+    const n = await q.locator('[data-ebook-buy]').count();
+    assert(n === expect, `${url}: ${n} botões`);
+    if (n) assert((await q.locator('[data-ebook-buy]').getAttribute('rel')).includes('noopener'), 'sem noopener');
+    await q.context().close();
+  }
+  return `${e.games.length} jogos; link de compra ${e.url ? 'configurado' : 'ainda não configurado'}`;
 });
 
 // ---------------------------------------------------------------- acessibilidade
