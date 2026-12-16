@@ -8,7 +8,6 @@ function oval(x,y,a,b,col){c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=
 function line(x,y,X,Y,col,l){c.strokeStyle=col;c.lineWidth=l;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()}
 function poly(col,...a){c.fillStyle=col;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
 function box(x,y,a,b,col){c.fillStyle=col;c.fillRect(x,y,a,b)}
-function shadow(x,y,r){oval(x+5,y,r,r*.36,'#153c4a39')}
 function dist(a,b){return hypot(a.x-b.x,a.y-b.y)}
 const atlas=new Image(),ground=document.createElement('canvas')
 atlas.src='ilhas.webp'
@@ -71,7 +70,9 @@ function bake(){
   if(cold){
    for(let i=0;i<d;i+=14){let X=x+cos(a)*i,Y=y+sin(a)*i
     if(land.some(([j,k,r,s])=>hypot((X-j)/(r-40),(Y-k)/(s-40))<1))continue
-    box(i,-46,15,92,'#a9e7fb');box(i,-46,15,10,'#effdff');box(i+13,-46,2,92,'#7fcbe6')
+    if(cold==='stone'){box(i,-46,15,92,'#7d7168');box(i,-46,15,10,'#b3a596');box(i+13,-46,2,92,'#5a4f48')}
+    else if(cold==='wind'){c.globalAlpha=.55;box(i,-40,15,80,'#bfffb0');line(i,-20+8*sin(i/20),i+14,-20+8*sin(i/20+1),'#ffffff',2);line(i,18+8*sin(i/24),i+14,18+8*sin(i/24+1),'#ffffff',2);c.globalAlpha=1;continue}
+    else{box(i,-46,15,92,'#a9e7fb');box(i,-46,15,10,'#effdff');box(i+13,-46,2,92,'#7fcbe6')}
     if(rnd()<.4)line(i+2,-30+rnd()*50,i+12,-20+rnd()*50,'#ffffffaa',1.5)}
    c.restore();continue
   }
@@ -130,7 +131,7 @@ function floor(){
  }}
 }
 function air(){
- for(let i=0;i<46;i++){
+ for(let i=0;i<(state.gfx===1?16:46);i++){
  let x=(i*191+clock*(14+i%12))%(w+120)-60,y=(i*79+clock*(lv==1?-15:10)+20000)%(h+80)-40+18*sin(clock+i)
  c.save();c.translate(x,y);c.rotate(clock*.9+i);if(lv==1)fade(0,0,12,'#ffb8339e');oval(0,0,2+i%4,1+i%2,['#fffdc3bb','#ffcb50','#ffd7f1ee'][lv]);c.restore()}
  let shade=c.createRadialGradient(w/2,h/2,min(w,h)*.34,w/2,h/2,hypot(w,h)*.54);shade.addColorStop(0,'#13203400');shade.addColorStop(1,'#17263e54');box(0,0,w,h,shade)

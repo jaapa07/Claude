@@ -1,4 +1,4 @@
-# Elemental Echo • Base jogável 0.6
+# Elemental Echo • Base jogável 0.7
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
@@ -20,6 +20,40 @@ Os setores 5 a 8 da campanha (Missão 2) agora são feitos à mão. Iara, a vigi
 
 Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto. Um baú dourado marca a ilha e se abre quando a prova é concluída. A ilha central da missão é a aldeia de Iara, com taverna, loja de poções, forja, torre do relógio, poço, feira e quadro de avisos. As saídas usam portais diferentes por reino, os selos do Ritual viram altares dos três elementos e cada reino ganhou vegetação própria.
 
+## Novidades da 0.7
+
+- **Missões autorais em todos os reinos.** A Missão 2 de cada reino agora é feita à mão, com NPC, história e ponte própria: O Sino da Forja (Brasa), Raízes Antigas (Musgo), O Rio Sob a Areia (Duna), Os Moinhos Calados (Brisa), A Aurora Perdida (Lume), As Runas de Pedra (Escriba) e A Convergência (Íris). Elas trazem quatro provas novas que exigem os três elementos:
+  - **Selo da Trindade:** acerte o cristal com Aqua, Faísca e Vento em sequência rápida (os ecos contam).
+  - **Braseiros:** Faísca acende, Vento espalha o fogo e Aqua apaga. Mantenha os três acesos.
+  - **Tempestade de areia:** Vento varre a areia e o herói da cor da runa pisa nela.
+  - **Ponte de vento:** Vento ergue uma corrente na margem e o grupo voa até o outro lado.
+- **Oito guardiões em duas fases.** Na metade da vida, cada guardião muda e só quebra a defesa com o elemento certo:
+  - o Lobo cede a Faísca;
+  - o Titã cede a Aqua e deixa lava;
+  - a Coruja cede a Faísca e teleporta;
+  - o Escorpião se enterra e cede a Vento;
+  - o Grifo voa e cede a Aqua;
+  - a Raposa cria cópias que só Faísca desfaz;
+  - a Sentinela exige ecos parados nas placas;
+  - o Dragão só cai com a Trindade.
+
+  Com a defesa quebrada, o guardião fica atordoado e recebe mais dano.
+- **Estrelas e revisitas.** Cada setor vale até três estrelas:
+  - ★ concluir;
+  - ★★ sem cair nenhuma vez;
+  - ★★★ restaurar todas as ilhas, inclusive as opcionais e as secretas.
+
+  Em Menu › Estrelas você escolhe reino, missão e setor para revisitar sem perder o ponto da campanha. A cada 24 estrelas, você ganha uma relíquia (ou 150 de ouro).
+- **Nova Campanha+.** Depois do final, recomece mantendo níveis, relíquias, talentos, ouro, contratos e estrelas. A cada ciclo, os inimigos ganham +50% de vida e +10% de velocidade, e o ouro rende +25%.
+- **Visual com profundidade.** O visual ganhou luz própria em cada reino: a Noite Boreal e o Coração de Prisma ficam escuros, iluminados pelos heróis, ecos, pulsos, braseiros e portais. Há também sombras projetadas pelo sol, sombras de nuvens, névoa ao fundo e tremor de câmera nos golpes fortes. Em Como jogar, o modo **Gráficos leve** desliga esses efeitos para ganhar desempenho em aparelhos mais simples.
+
+## PC e celular
+
+- **Arquivo único:** Elemental-Echo.html abre offline em qualquer navegador moderno, no PC ou no celular.
+- **Versão instalável:** a pasta web/ é o jogo como app (PWA). Publique-a em um endereço HTTPS, por exemplo no GitHub Pages ou no Netlify. No celular, abra o endereço e escolha "Adicionar à tela inicial". No PC, use o botão de instalar do Chrome ou do Edge. Depois do primeiro acesso, o jogo funciona sem internet.
+- **Tela cheia:** botão ⛶ no topo ou tecla F. No celular, o jogo tenta girar para paisagem, mas também funciona em retrato.
+- **Vibração** nos golpes recebidos e nos tremores, que você pode desligar em Como jogar.
+
 ## O trio elemental
 
 - **Fraquezas.** Cada criatura é fraca a um herói (×1,5) e resiste a outro (×0,6). O ponto colorido ao lado da barra de vida e o retrato aceso com ×1,5 mostram quem é eficaz contra o inimigo mais próximo.
@@ -37,7 +71,9 @@ Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto
 
 ## Controles
 
-- WASD ou setas para andar. Espaço dispara o pulso e pode ser mantido pressionado. Shift esquiva. M abre o menu.
+- **Teclado:** WASD ou setas para andar. Espaço dispara o pulso e pode ser mantido pressionado. Shift esquiva. Q e E trocam de herói. F ativa a tela cheia. M abre o menu.
+- **Mouse:** o botão esquerdo dispara o pulso (segure para repetir), o direito esquiva e a roda troca de herói.
+- **Controle (Xbox, PlayStation ou genérico):** o analógico move, A ou RT dispara o pulso, B ou LT esquiva, LB e RB trocam de herói, o direcional escolhe o herói e Start abre o menu. Nos menus, o direcional escolhe a opção e A confirma.
 - 1, 2 e 3 ou os retratos trocam de herói. No celular use o direcional e os botões de ação.
 - Aqua desacelera, Faísca causa dano contínuo e Vento empurra. Misture elementos no mesmo alvo em até 2,7 segundos. Quatro combos próximos ativam Eclipse.
 - Os ecos repetem até 15 segundos de movimento e pulsos da prova atual. Em Ecos, um herói trocado sobre o próprio selo fica fixo. Ao selecionar o herói de novo, seu eco desaparece. Sair da arena reinicia a prova.
@@ -45,12 +81,12 @@ Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto
 
 ## Salvamento
 
-Cada selo concluído registra o setor, as salas restauradas, o ouro e as melhorias. A posição e os inimigos da prova atual são temporários. A opção Progresso permite exportar e importar Echo-save.json. Exporte antes de renomear o HTML, trocar de navegador ou limpar os dados. O salvamento automático pode variar com o suporte do navegador a armazenamento em arquivos locais. O formato é independente do jogo Ilhas Elementais. Saves da versão 0.1 são migrados ao abrir ou importar. Se o save estava nos setores 5 a 8, só as salas já feitas desse setor são refeitas.
+Cada selo concluído registra o setor, as salas restauradas, o ouro e as melhorias. A posição e os inimigos da prova atual são temporários. A opção Progresso permite exportar e importar Echo-save.json. Exporte antes de renomear o HTML, trocar de navegador ou limpar os dados. O salvamento automático pode variar com o suporte do navegador a armazenamento em arquivos locais. O formato é independente do jogo Ilhas Elementais. Saves antigos são migrados ao abrir ou importar. Se o save estava em um setor que virou missão autoral, só as salas já feitas desse setor são refeitas.
 
 ## Escopo
 
-A campanha combina 8 reinos, 12 missões por reino e 4 setores por missão. São 384 setores gerados por semente. Uma missão, A Ponte de Gelo, é autoral. As outras 95 reutilizam dez tipos de prova e mapas em grade de 3 × 3 com pontes diferentes. Não são 96 histórias autorais. Os inimigos comuns vêm de um bestiário de 24 criaturas. Os oito guardiões têm arte própria e padrões de ataque adicionais. Só o Lobo da Geada tem duas fases próprias. A arte dos monstros é estática, com movimento pelo código. Os heróis usam sprites pré-renderizados em oito direções.
+A campanha combina 8 reinos, 12 missões por reino e 4 setores por missão. São 384 setores gerados por semente. Oito missões são autorais, uma por reino. As outras 88 reutilizam os tipos de prova e mapas em grade de 3 × 3 com pontes diferentes. Não são 96 histórias autorais. Os inimigos comuns vêm de um bestiário de 24 criaturas. Os oito guardiões têm arte própria e padrões de ataque adicionais. Os oito guardiões têm duas fases, cada uma com uma defesa elemental própria. A arte dos monstros é estática, com movimento pelo código. Os heróis usam sprites pré-renderizados em oito direções.
 
-A meta é superar 20 horas de campanha. A duração, o equilíbrio e a variedade ainda precisam de partidas completas. O Diário mostra os minutos ativos. Com 384 setores, a meta exige média superior a 3 min 07,5 s por setor. Não há espera obrigatória para aumentar a duração. Base testada em navegador de computador. Teste em aparelhos físicos ainda pendente.
+A meta é superar 20 horas de campanha. A duração, o equilíbrio e a variedade ainda precisam de partidas completas. O Diário mostra os minutos ativos. Com 384 setores, a meta exige média superior a 3 min 07,5 s por setor. Não há espera obrigatória para aumentar a duração. Estrelas, revisitas, Nova Campanha+ e Fendas somam tempo opcional. As 20 a 30 horas são uma estimativa, não uma medição. O jogo foi testado no Chromium com computador e celular emulados. O teste em aparelhos físicos ainda está pendente.
 
 Abra CLAUDE.md para continuar o desenvolvimento.

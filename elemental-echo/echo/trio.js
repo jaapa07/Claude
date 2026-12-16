@@ -31,7 +31,7 @@ function signature(){
  if(hero===2){dashTime=.25;immune=max(immune,.6);for(let q of shots)if(dist(q,p)<150)q.dead=true;rings.push({...at(p),r:150,age:0,col:colors[2]})}
 }
 function trinity(m){
- m.hits=[-9,-9,-9];hurt(m,12,-1);m.slow=max(m.slow,3)
+ m.hits=[-9,-9,-9];triBreak(m);hurt(m,12,-1);m.slow=max(m.slow,3)
  for(let q of mobs)if(q!==m&&dist(q,m)<150)hurt(q,5,-1)
  for(let i=0;i<3;i++)fx.push(...Array.from({length:10},(_,j)=>({x:m.x,y:m.y-28,a:j*tau/10+i*.2,r:i*6,col:colors[i]})))
  tone(1320);tri=true;contract(1)

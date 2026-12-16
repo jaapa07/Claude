@@ -17,18 +17,19 @@ function camp(next=false){
  let n=state.stage
  if(n===384)return finale()
  let a=worlds[Math.floor(n/48)],ch=Math.floor(n/4)%12
- let tale=story[n],after=next&&story[n-1]?.outro
- page(next?'Setor concluído':'Elemental Echo',a[0]+' · Missão '+(ch+1)+' · Setor '+(n%4+1)+'/4'+(tale?' · '+tale.name:''),(after?after+' ':'')+(n%48===0?a[2]:tale?tale.text:'Restaure os selos amarelos, complete a prova azul e avance até '+a[1]+'.'),start,n===0&&!state.cleared.length?'Começar aventura':'Entrar em '+chapterName(n))
+ let tale=story[n],ngTag=state.ng?' · NG+'+state.ng:'',after=next&&story[n-1]?.outro
+ page(next?'Setor concluído · '+starsText(starsOf(n-1)):'Elemental Echo',a[0]+ngTag+' · '+'Missão '+(ch+1)+' · Setor '+(n%4+1)+'/4'+(tale?' · '+tale.name:''),(after?after+' ':'')+(n%48===0?a[2]:tale?tale.text:'Restaure os selos amarelos, complete a prova azul e avance até '+a[1]+'.'),start,n===0&&!state.cleared.length?'Começar aventura':'Entrar em '+chapterName(n))
  btn('Como jogar',()=>guide(()=>camp(next)));btn('Talentos · '+state.gold+' ¤',()=>shop(()=>camp(next)))
  btn('Diário',()=>journal(()=>camp(next)));btn('Progresso',()=>storage(()=>camp(next)))
  moreButtons(()=>camp(next))
 }
 function pause(){
  if(paused)return
- page(rift?'Fenda de Eco':chapterName(state.stage),rift?'Andar '+rift.floor+' · '+mutators[rift.mut][0]+' · '+mutators[rift.mut][1]:worlds[realm][0]+' · Setor '+(sector+1)+'/4',hint(),play,'Continuar')
+ page(rift?'Fenda de Eco':replay?'Revisita':chapterName(state.stage),rift?'Andar '+rift.floor+' · '+mutators[rift.mut][0]+' · '+mutators[rift.mut][1]:worlds[realm][0]+' · Setor '+(sector+1)+'/4',hint(),play,'Continuar')
  btn('Como jogar',()=>guide(pauseReturn));btn('Talentos · '+state.gold+' ¤',()=>shop(pauseReturn));btn('Diário',()=>journal(pauseReturn));btn('Progresso',()=>storage(pauseReturn));moreButtons(pauseReturn)
  btn('Voltar ao centro',()=>{resetAction();p={x:0,y:110};play()},false,true)
  if(rift)btn('Sair da fenda',()=>riftEnd(true),false,true)
+ if(replay)btn('Sair da revisita',()=>{replayEnd();camp()},false,true)
 }
 function pauseReturn(){paused=false;pause()}
 function guide(back){
@@ -37,7 +38,11 @@ function guide(back){
  btn('O ponto colorido na barra de vida e o retrato aceso mostram o herói eficaz (×1,5). Cada criatura resiste a outro elemento (×0,6).',back,false,true)
  btn('Esquivas: Aqua desacelera ao redor, Faísca deixa brasas e Vento vai mais longe e desfaz projéteis. No mapa, Aqua congela lagos, Faísca queima espinhos e Vento gira moinhos.',back,false,true)
  btn(state.easy?'Dificuldade atual • leve':'Dificuldade atual • normal',()=>{state.easy=!state.easy;hp=maxHP();guide(back)},false,true)
- btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;guide(back)},false,true)
+ btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;guide(back)})
+ btn(state.vib?'Vibração ligada':'Vibração desligada',()=>{state.vib=!state.vib;buzz(40);guide(back)})
+ btn(state.gfx===1?'Gráficos · leve (mais FPS)':'Gráficos · completo (luz e sombras)',()=>{state.gfx=state.gfx===1?0:1;resize();guide(back)},false,true)
+ btn('Tela cheia (F)',toggleFull,false,true)
+ btn('PC: mouse esquerdo pulso, direito esquiva, roda ou Q/E troca herói. Controle: analógico, A pulso, B esquiva, LB/RB troca, Start menu.',back,false,true)
 }
 function journal(back){
  page('Oito lembranças','Missões completas · '+Math.floor(state.stage/4)+'/96',Math.floor(state.seconds/60)+' min ativos · '+state.kills+' derrotados · '+state.gold+' ouro',back,'Voltar')
@@ -65,7 +70,8 @@ function storage(back){
 function finale(){
  page('A última lembrança','Oito reinos restaurados','Os três reconhecem o quarto viajante. É a memória de todos os passos que deram juntos. Livre da maldição, o dragão conduz o grupo para casa. Tempo ativo de '+Math.floor(state.seconds/60)+' minutos.',()=>storage(finale),'Exportar progresso')
  btn('Jornada concluída · Diário',()=>journal(finale),false,true)
- btn('Nova campanha',()=>{page('Começar de novo?','Salve uma cópia antes','A campanha atual será substituída.',finale,'Cancelar');btn('Confirmar',()=>{state=blank();camp()})},false,true)
+ btn('Nova Campanha+ · ciclo '+((state.ng||0)+1),()=>{page('Nova Campanha+','Ciclo '+((state.ng||0)+1),'A história recomeça em Alvorada. Você mantém níveis, relíquias, talentos, ouro, contratos e estrelas. Inimigos têm +50% de vida e +10% de velocidade por ciclo; o ouro rende +25% por ciclo.',finale,'Cancelar');btn('Começar',newGamePlus,false,true)},false,true)
+ btn('Nova campanha (do zero)',()=>{page('Começar de novo?','Salve uma cópia antes','A campanha atual será substituída.',finale,'Cancelar');btn('Confirmar',()=>{state=blank();camp()})},false,true)
 }
 modal.oncancel=e=>e.preventDefault()
 $('menu').onclick=pause;$('dash').onpointerdown=dodge
@@ -83,6 +89,7 @@ window.onblur=clearInput
 document.onvisibilitychange=()=>{if(document.hidden)pause()}
 function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms
+ pollPad(dt)
  if(!paused){if(keys[' '])attack();step(dt);draw()}
  requestAnimationFrame(loop)
 }

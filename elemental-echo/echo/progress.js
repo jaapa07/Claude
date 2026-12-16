@@ -41,13 +41,14 @@ function giveRelic(i){
  say('Relíquia encontrada · '+relics[i][0]+' · '+relics[i][1],3.2);tone(1400);return true
 }
 function randomRelic(){let left=[3,6,11,...relics.map((_,i)=>i)].filter((i,k,a)=>a.indexOf(i)===k&&!state.rel.includes(i));return left.length?left[Math.floor(Math.random()*min(3,left.length))]:null}
-function goldGain(n){let g=Math.round(n*(relic(5)?1.3:1)*(rift?.mut===2?2:1));state.gold+=g;return g}
+function goldGain(n){let g=Math.round(n*(relic(5)?1.3:1)*(rift?.mut===2?2:1)*(1+.25*(state.ng||0)));state.gold+=g;return g}
 function rangeBonus(i){return i===0&&perk(0,30)?30:i===2&&perk(2,30)?40:0}
 function echoSpan(){return relic(10)?20:15}
 function triWindow(){return relic(6)?4:2.7}
 function dodgeCD(){return 1.5*(relic(0)?.6:1)-(hero===2&&perk(2,10)?.5:0)}
 let kills10=0,shell=false
 function onKill(m){
+ if(m.clone)return
  let by=m.lastBy??-1
  gainXP(by,m.boss?150:10)
  if(by===0&&perk(0,10))hp=min(maxHP(),hp+1)
@@ -87,6 +88,7 @@ const mutators=[['Fúria','Inimigos 40% mais rápidos.'],['Chuva de brasas','Ár
 let rift=null
 function riftOpen(){return (rift?rift.stash.stage:state.stage)>=48}
 function riftLife(){return rift?(1+.12*rift.floor)*(rift.mut===2?1.5:1):1}
+function ngSpeed(){return 1+.1*(state.ng||0)}
 function riftSpeed(){return rift?.mut===0?1.4:1}
 function echoMult(){return rift?.mut===3?1.5:relic(2)?1:.67}
 function riftStart(){
@@ -146,10 +148,11 @@ function contractsPage(back){
 }
 function riftPage(back){
  page('Fendas de Eco',riftOpen()?'Melhor andar · '+(state.best||0):'Bloqueado','Andares sem fim com setores sorteados dos reinos alcançados e um modificador por andar. A cada andar os inimigos ficam mais fortes. A cada 5 andares, uma relíquia. Se a vida acabar, a fenda se fecha e você mantém o que ganhou.',back,'Voltar')
- if(riftOpen())btn('Entrar na fenda',riftStart,false,true)
+ if(riftOpen()&&!replay)btn('Entrar na fenda',riftStart,false,true)
  else btn('Derrote o Lobo da Geada no fim de Alvorada para abrir',()=>{},true,true)
 }
 function moreButtons(back){
  btn('Heróis · Nv '+[0,1,2].map(level).join('/'),()=>heroesPage(back));btn('Relíquias · '+state.rel.length+'/12',()=>relicsPage(back))
  btn('Contratos · '+state.con.n,()=>contractsPage(back));btn(riftOpen()?'Fendas · andar '+(state.best||0):'Fendas 🔒',()=>riftPage(back))
+ btn('Estrelas · '+starTotal()+' ★',()=>rift||replay?0:starsPage(back),!!(rift||replay),true)
 }

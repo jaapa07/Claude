@@ -15,14 +15,15 @@ function begin(o){
  case 10:buildBridge(o);break
  case 11:sequenceStart(o);break
  }
+ if(mode>=12)missionStart(o)
  if(n>7&&[0,2,7].includes(mode))spawn(2)
 }
 function spawn(n,boss=false){
  waves++
  for(let i=0;i<n;i++){
   let a=active.rot+tau*i/n,r=boss?0:180,kind=boss?realm:(realm+i+waves-1)%8,sp=boss?null:family[realm][(i+waves-1)%4]
-  let life=((boss?70:mode===8?21:7)+Math.floor(state.stage/32)*(boss?5:1))*riftLife()
-  mobs.push({...at(active,r*cos(a),r*sin(a)),boss,kind,sp,life,max:life,cd:1.6+i*.38,slow:0,burn:0,tag:-1,age:0,hit:0,...(boss&&kind===0?{wolf:true,phase:1,armor:0,stun:0,inv:0,step:0}:{})})
+  let life=((boss?70:mode===8?21:7)+Math.floor(state.stage/32)*(boss?5:1))*riftLife()*ngLife()
+  mobs.push({...at(active,r*cos(a),r*sin(a)),boss,kind,sp,life,max:life,cd:1.6+i*.38,slow:0,burn:0,tag:-1,age:0,hit:0,...(boss?{guard:true,wolf:kind===0,phase:1,armor:0,stun:0,inv:0,step:0}:{})})
  }
 }
 function select(i){
@@ -31,7 +32,7 @@ function select(i){
   let pad=points.find(q=>q.id===hero&&dist(q,p)<51)
   echoes=echoes.filter(e=>e.id!==i&&e.id!==hero)
   let rec=trail.length?trail.slice():[{...p,d:dir,f:0,time:clock,fire:false}]
-  echoes.push({...p,id:hero,d:dir,f:0,rec,k:0,wait:0,duration:max(.65,clock-rec[0].time),fixed:!!pad&&(mode===0||mode===11)})
+  echoes.push({...p,id:hero,d:dir,f:0,rec,k:0,wait:0,duration:max(.65,clock-rec[0].time),fixed:!!pad&&(mode===0||mode===11||mode===9&&points.length>0)})
   trail=[]
  }
  hero=i;cd=0;tone(380+i*120);party();bark(i)
@@ -57,7 +58,7 @@ function cast(o,i,ghost){
   if(i===2&&perk(2,30))m.slow=max(m.slow,.6)
   if(i===2){for(let q of shots)if(dist(q,o)<range)q.dead=true;let d=max(1,dist(m,o));let push=perk(2,5)?45:25;m.x+=push*(m.x-o.x)/d;m.y+=push*(m.y-o.y)/d}
  }
- iceCast(o,i,range);trioCast(o,i,range)
+ iceCast(o,i,range);trioCast(o,i,range);missionCast(o,i,range)
  if(mode===6&&active)for(let q of points)if(q.id===i&&dist(q,o)<83&&!q.ok){q.ok=true;burst(q,colors[i]);tone(660)}
 }
 function dodge(){
@@ -67,9 +68,9 @@ function dodge(){
 function damage(n){
  if(immune>0)return
  if(shell){shell=false;immune=1;burst(p,'#bdf3ff');say('A Concha das Marés absorveu o golpe.',1.4);return}
- hp-=state.easy?1:n;immune=1.35;tone(120);burst(p,'#ff7369')
+ hp-=state.easy?1:n;immune=1.35;tone(120);burst(p,'#ff7369');shake(7);buzz(60)
  if(hp<=0&&rift){hp=0;resetAction();return riftEnd(false)}
- if(hp<=0){resetAction();p={x:0,y:110};hp=maxHP();say('Você voltou ao centro. Selos e ouro mantidos.',3)}
+ if(hp<=0){knocks++;resetAction();p={x:0,y:110};hp=maxHP();say('Você voltou ao centro. Selos e ouro mantidos.',3)}
 }
 function tickEcho(dt){
  trail.push({...p,f:frame(),d:dir,time:clock,fire:prev});prev=false
@@ -91,8 +92,8 @@ function enemies(dt){
   if(m.burn>0){m.burn-=dt;if(!(m.armor>0||m.inv>0))m.life-=dt*(perk(1,5)?2:1.2)}
   if(m.life<=0){burst(m,'#ffde7c');state.kills++;onKill(m);continue}
   let d=max(1,dist(p,m)),a=atan2(p.y-m.y,p.x-m.x),type=(m.sp??m.kind)%4
-  if(m.wolf){wolf(m,dt,d,a);if(!active)return;continue}
-  let speed=dt*(m.slow>0?.32:1)*(state.easy?.67:1)*(m.boss?56:74+realm*4)*riftSpeed()
+  if(m.guard){guardian(m,dt,d,a);if(!active)return;continue}
+  let speed=dt*(m.slow>0?.32:1)*(state.easy?.67:1)*(m.boss?56:74+realm*4)*riftSpeed()*ngSpeed()
   if(d>(type===2?151:35)){m.x+=speed*cos(a);m.y+=speed*sin(a)}
   if(m.cd<=0){
    m.cd=(m.boss?1.6:2.9)-realm*.065
@@ -129,7 +130,8 @@ function objective(dt){
   for(let q of points)if(!q.ok&&dist(q,p)<47){q.ok=true;burst(q,'#ffdf88');tone(490)}
  }
  if(mode===4&&mobs.length===0&&waves<3)spawn(waves+3)
- let solved=points.length?points.every(q=>q.ok):!mobs.length
+ if(mode>=12)missionObjective(dt)
+ let solved=mode===9?!mobs.length:points.length?points.every(q=>q.ok):!mobs.length
  if(mode===3)solved=solved&&dist(p,o)<59
  if(mode===6)solved=solved&&!mobs.length
  if(mode===0||mode===11){charge=solved?charge+dt:0;solved=charge>.55}
@@ -143,7 +145,7 @@ function step(dt){
  if(r>.14){dir=(round(atan2(-x,y)*8/tau)+8)%8;walk+=dt*13}else walk=0
  let k=dt*236/max(1,r)*groundSpeed(),u=dashTime>0?dx*dt*705:r>.14?x*k:0,v=dashTime>0?dy*dt*705:r>.14?y*k:0
  if(free(p.x+u,p.y)&&!gate(p.x,p.x+u,p.y))p.x+=u;if(free(p.x,p.y+v))p.y+=v
- if(active&&dist(p,active)>(mode===10?560:340)){resetAction();say('Desafio interrompido. Volte para recomeçar.',2)}
+ if(active&&dist(p,active)>(mode===10||mode===15?560:340)){resetAction();say('Desafio interrompido. Volte para recomeçar.',2)}
  if(!active){
   let o=rooms.find(o=>!o.done&&dist(o,p)<207)
   if(o&&(!o.end||ready()))begin(o)

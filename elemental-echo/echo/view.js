@@ -14,14 +14,17 @@ function actor(o){
 function beast(o){
  let n=o.kind,r=o.boss?155:o.sp!=null?92:77,x=o.x,y=o.y+sin(clock*4+o.kind)*5
  shadow(o.x,o.y,r*.4);if(o.hit>0)c.globalAlpha=.58
- if(o.wolf)wolfLook(o,x,y,r)
+ if(o.guard)guardLook(o,x,y,r)
+ if(o.guard&&o.burrowed&&o.armor>0){oval(x,o.y,62,24,'#c99a5c');oval(x,o.y-8,46,18,'#e8c387');for(let j=0;j<5;j++)oval(x+cos(clock*3+j)*40,o.y-6+sin(clock*5+j)*6,5,3,'#fff1c4');box(x-r*.35,o.y-60,r*.7,7,'#182238');box(x-r*.35,o.y-60,r*.7*o.life/o.max,6,'#ff6868');c.globalAlpha=1;return}
+ if(o.clone)c.globalAlpha=.55+.25*sin(clock*9+o.x)
+ y-=guardLift(o)
  if(o.sp!=null){
   let sq=1+.06*sin(clock*8+o.x),face=p.x<o.x?-1:1
   c.save();c.translate(x,o.y);c.scale(face,1/sq);c.drawImage(bestiary,o.sp%4*256,Math.floor(o.sp/4)*256,256,256,-r/2*sq,-r*.97+sin(clock*4+o.kind)*4,r*sq,r);c.restore()
  }else c.drawImage(beasts,n%4*288,Math.floor(n/4)*288,288,288,x-r/2,y-r*.9,r,r)
  c.globalAlpha=1;box(x-r*.35,y-r-3,r*.7,7,'#182238');box(x-r*.35,y-r-3,r*.7*o.life/o.max,6,o.slow>0?'cyan':'#ff6868')
  oval(x+r*.35+10,y-r,7,7,'#102038');oval(x+r*.35+10,y-r,5,5,colors[weakOf(o)])
- if(o.boss)textAt(worlds[realm][1]+(o.wolf?' · Fase '+o.phase:''),x,y-r-12,'#ffebae',18)
+ if(o.boss)textAt(worlds[o.kind][1]+(o.guard?' · Fase '+o.phase:''),x,y-r-12,'#ffebae',18)
 }
 function floorSymbols(){
  for(let o of rooms){
@@ -42,14 +45,15 @@ function floorSymbols(){
   textAt(o.end&&!ready()?'Saída fechada':tasks[o.type],x,o.end?y+72:y+21,col,17)
  }
  for(let q of points){
+  if(q.seal)continue
   let col=mode===5||mode===7||mode===3?'#ffe57a':colors[q.id],{x,y}=q
-  if(q.ok&&mode!==0)continue
+  if(q.ok&&mode!==0&&mode!==9)continue
   let next=points.find(a=>!a.ok)
   c.globalAlpha=[2,7].includes(mode)&&next!==q?.38:1
   oval(x,y,45,45,q.ok?'#107d54cf':'#173144ba');circle(x,y,44,col,4);circle(x,y,36,col,1)
   textAt(q.ok?'✓':mode===5?'◆':mode===3?'✦':mode===7?String(points.indexOf(q)+1):names[q.id],x,y+6,col,mode===5||mode===3?30:17);c.globalAlpha=1
  }
- storyFloor();trioFloor()
+ storyFloor();trioFloor();missionFloor()
  for(let q of marks){oval(q.x,q.y,q.r,q.r,'#ff281c44');circle(q.x,q.y,q.r,'#ff7762');circle(q.x,q.y,q.r*(1-q.left/q.total),'#fff0c3',2)}
 }
 function minimap(){
@@ -66,9 +70,9 @@ function minimap(){
  oval(p.x*k,p.y*k,5,5,'#0d2347');oval(p.x*k,p.y*k,3.6,3.6,'white');c.restore()
 }
 function draw(){
- c.setTransform(cv.width/w,0,0,cv.height/h,0,0);c.save();c.translate(w*.5,h*.55);c.scale(z,z);c.translate(-p.x,-p.y)
- floor();floorSymbols()
- for(let o of [...stuff,...decor,...liveDecor(),...trioDecor(),...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
+ c.setTransform(cv.width/w,0,0,cv.height/h,0,0);c.save();let [qx,qy]=camShake(1/60);c.translate(w*.5+qx,h*.55+qy);c.scale(z,z);c.translate(-p.x,-p.y)
+ floor();clouds();floorSymbols()
+ for(let o of [...stuff,...decor,...liveDecor(),...trioDecor(),...missionDecor(),...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
   if(abs(o.x-p.x)>w/z*.5+160||abs(o.y-p.y)>h/z*.6+300)continue
   if(o.piece)drawPiece(o)
   else if(o.npc)villager(o)
@@ -83,19 +87,20 @@ function draw(){
  for(let q of rings){c.globalAlpha=1-q.age/.37;circle(q.x,q.y,q.r*q.age/.37,q.col,10);c.globalAlpha=1}
  for(let q of shots){fade(q.x,q.y,23,'#ff621a');oval(q.x,q.y,8,8,'#ffe369')}
  for(let f of fx)oval(f.x+cos(f.a)*f.r,f.y+sin(f.a)*f.r,5-f.r/15,5-f.r/15,f.col)
- c.restore();air();minimap()
+ c.restore();lighting();air();minimap()
 }
 function hint(){
  let next=points.find(q=>!q.ok)
  if(!active&&story[state.stage]&&!ready()&&npcs.some(n=>dist(p,n)<135))return 'Converse com Iara para ouvir as pistas.'
  if(!active&&trioHint())return trioHint()
  if(!active)return ready()?'Vá até a saída azul e vença o desafio final.':'Siga as pontes até os pontos amarelos. Roxo vale ouro extra.'
+ if(mode>=12)return missionHint()
  if(mode===10){
   let left=ice.filter(s=>!s.ok).length
   if(left)return hero===1?'Faísca derrete o gelo. Troque para Aqua e use o pulso perto das placas ('+left+' faltando).':hero===0?'Pulse com Aqua na beira para congelar a próxima placa ('+left+' faltando).':'Troque para Aqua. Um eco de Aqua continua congelando enquanto você luta.'
   return 'Atravesse antes que o gelo derreta e pise no selo do outro lado.'
  }
- if(mode===9&&mobs.some(m=>m.wolf))return wolfHint()
+ if(mode===9&&mobs.some(m=>m.guard))return guardHint()
  if(mode===0||mode===11){
   let q=points.find(q=>q.id===hero)
   if(mode===11&&next&&!(q&&dist(p,q)<53)&&next.id===hero)return 'Barreiras de gelo abrem enquanto alguém pisa no selo. Leve '+names[hero]+' ao selo da mesma cor.'
@@ -107,7 +112,7 @@ function hint(){
 }
 function hud(){
  let a=rooms.filter(o=>o.required&&!o.end)
- $('zone').textContent=rift?'Fenda · andar '+rift.floor+' · '+mutators[rift.mut][0]:worlds[realm][0]+' · '+(chapter+1)+'/12'
+ $('zone').textContent=rift?'Fenda · andar '+rift.floor+' · '+mutators[rift.mut][0]:(replay?'Revisita · ':'')+worlds[realm][0]+' · '+(chapter+1)+'/12'+(state.ng?' · NG+'+state.ng:'')
  $('place').textContent=active?tasks[mode]:chapterName(state.stage)
  $('hp').textContent='♥ '+hp+'/'+maxHP()
  $('count').textContent='◆ '+a.filter(o=>o.done).length+'/'+a.length+' · '+state.gold+' ¤'

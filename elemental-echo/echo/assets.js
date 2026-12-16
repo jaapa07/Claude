@@ -45,10 +45,12 @@ function dress(index){
   }
  }
 }
+// Reinos 1 a 7 ganham um acampamento menor com peças da vila nas mesmas posições seguras da aldeia.
+const camps=[null,[2,10,8,9,5],[4,6,11,9,7],[4,5,10,8],[0,9,11,8,6],[1,8,11,7],[3,6,9,10],[1,3,8,7]]
 function settle(){
  let hub=rooms[4]
  stuff=stuff.filter(o=>dist(o,hub)>330)
- for(let [i,x,y,size,r] of hamlet)plant(at(hub,x,y),0,i,size,r)
+ for(let [i,x,y,size,r] of hamlet)if(!realm||camps[realm].includes(i))plant(at(hub,x,y),0,i,size,r)
 }
 function blocked(x,y){return decor.some(o=>o.r&&hypot(x-o.x,(y-o.y)*1.4)<o.r)}
 function drawPiece(o){

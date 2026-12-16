@@ -26,8 +26,8 @@ const story={
   lines:['Iara: O lobo está depois do lago norte. A ponte sai da ilha nordeste.','Iara: Quando ele uivar, o gelo cobre o corpo. Só o fogo de Faísca racha a armadura.','Iara: Com a armadura quebrada, ataque com tudo. O atordoamento dura pouco.','Iara: Se ele se agachar e o chão brilhar em linha, saia da frente.']}
 }
 let ice=[],shore=null,frost=[],npcs=[]
-function chapterName(n){return story[n]?'A Ponte de Gelo':chapters[Math.floor(n/4)%12]}
-function link(i,j,cold){let a=rooms[i],b=rooms[j],r=[a.x,a.y,b.x,b.y];if(cold)r.push(true);return r}
+function chapterName(n){return story[n]?story[n].mission||'A Ponte de Gelo':chapters[Math.floor(n/4)%12]}
+function link(i,j,cold){let a=rooms[i],b=rooms[j],r=[a.x,a.y,b.x,b.y];if(cold)r.push(cold===true||cold==='ice'?true:cold);return r}
 function author(index){
  let s=story[index];npcs=[]
  if(!s)return
@@ -36,17 +36,18 @@ function author(index){
   o.end=false;o.secret=false;o.found=false;o.bridge=null
   if(o.i===4||!d){o.type=-1;o.required=false;o.done=true;o.idle=true;continue}
   o.idle=false;o.type=d.type;o.required=!!(d.req||d.end);o.end=!!d.end;o.secret=!!d.secret;o.done=state.cleared.includes(o.i)
-  if(d.bridge!=null)o.bridge=d.bridge
+  if(d.bridge!=null){o.bridge=d.bridge;o.style=s.style||'ice'}
   if(o.end)portal=o
  }
  roads=s.roads.map(([i,j])=>link(i,j))
- for(let o of rooms)if(o.bridge!=null&&o.done)roads.push(link(o.i,o.bridge,true))
+ for(let o of rooms)if(o.bridge!=null&&o.done)roads.push(link(o.i,o.bridge,o.style))
+ thorns=(s.thorns||[]).map(([i,j])=>({...gapOf(rooms[i],rooms[j]),burnt:false,fire:0}))
  settle()
- npcs=[{x:-78,y:28,npc:true,name:'Iara',lines:s.lines,k:0,t:0}]
+ npcs=[{x:-78,y:28,npc:true,name:s.npc||'Iara',lines:s.lines,k:0,t:0}]
 }
 // Pontes de gelo que ainda não foram erguidas (o teste usa para checar conectividade).
-function iceLinks(){return rooms.filter(o=>o.bridge!=null&&!o.done).map(o=>link(o.i,o.bridge,true))}
-function openBridge(o){if(o.bridge!=null)roads.push(link(o.i,o.bridge,true))}
+function iceLinks(){return rooms.filter(o=>o.bridge!=null&&!o.done).map(o=>link(o.i,o.bridge,o.style))}
+function openBridge(o){if(o.bridge!=null)roads.push(link(o.i,o.bridge,o.style||'ice'))}
 function buildBridge(o){
  let b=rooms[o.bridge],dx=Math.sign(b.x-o.x),dy=Math.sign(b.y-o.y),g=dx?[300,470]:[290,460],len=(g[1]-g[0])/3
  ice=[0,1,2].map(k=>{let s=g[0]+len*(k+.5);return {x:o.x+dx*s,y:o.y+dy*s,ok:false,t:0,dx,dy,half:len/2+8}})
@@ -79,55 +80,15 @@ function gate(x0,x1,y){
  return false
 }
 function sequenceStart(o){points=[-150,0,150].map((x,k)=>({x:o.x+x,y:o.y,id:k,ok:false}))}
-function groundSpeed(){return frost.some(f=>dist(f,p)<f.r)?.55:1}
+function groundSpeed(){return frost.some(f=>!f.lava&&dist(f,p)<f.r)?.55:1}
 function storyTick(dt){
  frost=frost.filter(f=>(f.life-=dt)>0)
+ if(frost.some(f=>f.lava&&dist(f,p)<f.r*.8))damage(1)
  for(let o of rooms)if(o.secret&&!o.found&&!o.done&&dist(p,o)<520){o.found=true;say('Você encontrou uma ilha secreta! Ela vale ouro extra.',2.5)}
  for(let n of npcs){
   if(dist(p,n)<135&&!active){n.t-=dt;if(n.t<=0){say(n.lines[n.k%n.lines.length],3.6);n.k++;n.t=3.9}}
   else n.t=0
  }
-}
-// Guardião de Alvorada em duas fases. Fase 1: perseguição, sopro e investida.
-// Fase 2 (metade da vida): uivo, filhotes, armadura que só o pulso de Faísca quebra, geada no chão.
-function hurt(m,n,i){
- if(m.inv>0)return
- if(m.armor>0){
-  if(i===1){m.armor--;burst(m,'#d8fbff');tone(1250);if(!m.armor){m.stun=3.6;m.lunge=null;say('Armadura quebrada! O lobo está atordoado.',2)}}
-  else if(clock-(m.note??-9)>2.2){m.note=clock;say('O gelo absorve o golpe. Use o pulso de Faísca.',1.6)}
-  return
- }
- m.life-=n*affinity(m,i)*heroPower(i)*(m.slow>0&&perk(0,20)?1.25:1)*(m.stun>0?1.5:1)
- if(m.wolf&&m.phase===1)m.life=max(m.life,m.max/2-.01)
-}
-function wolf(m,dt,d,a){
- let pace=(m.slow>0?.45:1)*(state.easy?.67:1)
- m.inv-=dt
- if(m.phase===1&&m.life<=m.max/2){
-  m.phase=2;m.armor=3;m.inv=1.6;m.lunge=null;m.cd=2.3;m.step=0
-  burst(m,'#ffffff');burst(m,'#9eeaff');tone(160);say('O Lobo da Geada uiva! A armadura de gelo cobre o corpo.',2.6)
-  for(let j of [-1,1])mobs.push({...at(active,j*150,-90),boss:false,kind:0,life:7,max:7,cd:2+j*.3,slow:0,burn:0,tag:-1,age:0,hit:0})
- }
- if(m.stun>0){m.stun-=dt;if(m.stun<=0){m.armor=2;say('A armadura de gelo se refaz.',1.6)}return}
- if(m.inv>0)return
- if(m.lunge){
-  let L=m.lunge
-  if((L.t-=dt)<=0){
-   m.x+=L.vx*dt*pace;m.y+=L.vy*dt*pace
-   if((L.run-=dt)<=0||dist(m,active)>285)m.lunge=null
-   if(d<70)damage(1)
-  }
-  return
- }
- if(d>62){let v=dt*pace*(m.phase===2?70:56);m.x+=v*cos(a);m.y+=v*sin(a)}
- if(m.phase===2&&(m.drop=(m.drop||0)-dt)<=0){m.drop=.55;frost.push({x:m.x,y:m.y,r:56,life:5})}
- if(d<58)damage(1)
- if((m.cd-=dt)>0)return
- let next=m.phase===1?['sopro','investida'][m.step++%2]:['investida','anel','investida','sopro'][m.step++%4]
- m.cd=m.phase===1?2.2:1.5
- if(next==='investida'){let s=720;m.lunge={t:m.phase===1?.85:.62,run:.5,vx:cos(a)*s,vy:sin(a)*s,x:m.x,y:m.y,a};tone(220)}
- if(next==='sopro')for(let j=0;j<5;j++){let b=a+(j-2)*.3;shots.push({...at(m),vx:cos(b)*165,vy:sin(b)*165,life:3})}
- if(next==='anel'){for(let j=0;j<12;j++){let b=j*tau/12+clock;shots.push({...at(m),vx:cos(b)*140,vy:sin(b)*140,life:3.2})}danger(p,72,1.1)}
 }
 function villager(o){
  shadow(o.x,o.y,24)
@@ -140,7 +101,7 @@ function villager(o){
  if(dist(p,o)>135&&!active)textAt('!',o.x,y-108,'#ffdf78',20)
 }
 function storyFloor(){
- for(let f of frost){c.globalAlpha=min(1,f.life);oval(f.x,f.y,f.r,f.r*.55,'#dff8ff66');circle(f.x,f.y,f.r*.9,'#ffffff55',2);c.globalAlpha=1}
+ for(let f of frost){c.globalAlpha=min(1,f.life);if(f.lava){fade(f.x,f.y,f.r,'#ff5a1acc',.55);oval(f.x,f.y,f.r*.55,f.r*.3,'#ffd36a')}else{oval(f.x,f.y,f.r,f.r*.55,'#dff8ff66');circle(f.x,f.y,f.r*.9,'#ffffff55',2)}c.globalAlpha=1}
  for(let o of rooms)if(o.type===11&&!o.done)for(let k of [0,1]){
   let wx=o.x+(k?75:-75),open=active===o&&points[k]?.ok
   if(!open)textAt(names[k],wx,o.y-300,colors[k],14)
@@ -148,7 +109,8 @@ function storyFloor(){
  if(active&&mode===10){
   for(let s of ice){
    c.save();c.translate(s.x,s.y);if(!s.dx)c.rotate(tau/4)
-   if(s.ok){c.globalAlpha=s.t>4.5&&sin(clock*20)>0?.55:1;box(-s.half,-44,s.half*2,88,'#bfefff');box(-s.half,-44,s.half*2,9,'#f4fdff');line(-s.half+8,-20,s.half-12,14,'#ffffffaa',2);c.globalAlpha=1}
+   let stone=active.style==='stone'
+   if(s.ok){c.globalAlpha=s.t>4.5&&sin(clock*20)>0?.55:1;box(-s.half,-44,s.half*2,88,stone?'#8a7f76':'#bfefff');box(-s.half,-44,s.half*2,9,stone?'#b9aea2':'#f4fdff');line(-s.half+8,-20,s.half-12,14,'#ffffffaa',2);c.globalAlpha=1}
    else{c.setLineDash([9,8]);c.strokeStyle='#cdf6ffaa';c.lineWidth=3;c.strokeRect(-s.half,-44,s.half*2,88);c.setLineDash([])}
    c.restore()
   }
@@ -157,16 +119,4 @@ function storyFloor(){
  for(let m of mobs)if(m.lunge&&m.lunge.t>0){
   let L=m.lunge;c.save();c.translate(m.x,m.y);c.rotate(L.a);c.globalAlpha=.35+.25*sin(clock*25);box(0,-34,360,68,'#ff4a3a');c.globalAlpha=1;c.restore()
  }
-}
-function wolfLook(o,x,y,r){
- if(o.phase===2)fade(x,y-r*.45,r*.85,'#8ee8ffaa')
- if(o.armor>0)for(let j=0;j<o.armor;j++){let a=clock*2+j*tau/o.armor,X=x+r*.48*cos(a),Y=y-r*.45+r*.2*sin(a);poly('#e8fdff',X,Y-16,X+8,Y,X,Y+12,X-8,Y)}
- if(o.stun>0)for(let j=0;j<3;j++)textAt('✶',x+38*cos(clock*4+j*2.1),y-r*.95+9*sin(clock*4+j*2.1),'#fff2a6',20)
-}
-function wolfHint(){
- let m=mobs.find(m=>m.wolf)
- if(!m)return 'Derrote os filhotes.'
- if(m.stun>0)return 'Atordoado! Ataque com todos os heróis agora.'
- if(m.armor>0)return 'A armadura de gelo só quebra com o pulso de Faísca. Faltam '+m.armor+'.'
- return m.phase===1?'Fase 1 · Derrote o lobo. Saia da faixa vermelha antes da investida.':'Fase 2 · Fuja da geada no chão e quebre a armadura com Faísca.'
 }
