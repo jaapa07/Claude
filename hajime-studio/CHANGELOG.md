@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 — 2026-12-16
+
+### Adicionado
+- `scripts/montar-site.mjs`: confere os JSON, regenera as páginas e monta `_site`. A Vercel e o GitHub Pages publicam a partir dele; dado inválido bloqueia a publicação em vez de quebrar o site.
+- Configuração da Vercel (`vercel.json`) e imagens de divulgação para LinkedIn e Linktree em `docs/divulgacao/`.
+
 ## 2.1.0 — 2026-12-16
 
 ### Adicionado

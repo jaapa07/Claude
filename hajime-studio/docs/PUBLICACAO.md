@@ -19,11 +19,17 @@ Se o site ficar numa subpasta de outro repositório (como hoje, em `jaapa07/Clau
 ## Vercel
 
 1. Em https://vercel.com/new, escolha **Import Git Repository** e selecione `jaapa07/hajime-studio`.
-2. Em *Framework Preset*, deixe **Other**. Deixe *Build Command* e *Output Directory* vazios (o site já está pronto na raiz).
+2. Em *Application Preset*, deixe **Other** e não mexa em *Build and Output Settings*: o `vercel.json` já define tudo.
 3. Clique em **Deploy**. A cada push na `main` a Vercel publica de novo sozinha.
-4. Se a Vercel for o endereço principal, troque `siteUrl` em `data/studio.json` pelo domínio da Vercel e rode `node scripts/build-pages.mjs` (canonical, Open Graph e sitemap usam esse endereço).
 
-`vercel.json` define o cache (dados por 10 minutos, imagens por 7 dias, service worker sempre revalidado) e `.vercelignore` deixa testes, scripts e capturas fora da publicação. O workflow que atualiza os dados continua funcionando: ele grava no repositório e a Vercel publica.
+A cada publicação a Vercel roda `node scripts/montar-site.mjs`, que:
+- confere se todos os `data/*.json` são válidos e se não há jogo com id repetido. Se houver erro, a publicação falha e **a versão anterior continua no ar**; o motivo aparece no log da Vercel;
+- regenera as páginas por jogo, o sitemap, o `index.html` e o service worker;
+- monta a pasta `_site` só com o que vai ao ar (testes, scripts e documentação ficam de fora).
+
+O GitHub Pages usa o mesmo script. Se a Vercel for o endereço principal, troque `siteUrl` em `data/studio.json` pelo domínio da Vercel (canonical, Open Graph e sitemap usam esse endereço).
+
+`vercel.json` também define o cache (dados por 10 minutos, imagens por 7 dias, service worker sempre revalidado).
 
 ## Qualquer hospedagem estática
 

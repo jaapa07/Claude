@@ -30,15 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Conferir dados e gerar páginas
-        run: |
-          node -e "for (const f of ['studio','games','github','media','devlog']) JSON.parse(require('fs').readFileSync('data/'+f+'.json','utf8'))"
-          node scripts/build-pages.mjs
-      - name: Montar a pasta publicada
-        run: |
-          mkdir _site
-          cp -r index.html offline.html manifest.webmanifest sw.js robots.txt sitemap.xml css js data assets jogo _site/
-          touch _site/.nojekyll
+      - name: Conferir dados, gerar páginas e montar o site
+        run: node scripts/montar-site.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

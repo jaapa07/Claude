@@ -50,6 +50,7 @@ docs/                   arquitetura, publicação, relatório de testes e captur
 |---|---|
 | Atualizar commits e README dos jogos | `node scripts/collect.mjs --api` (ou `--git <pasta-de-clones>`) |
 | Regerar páginas, sitemap e service worker | `node scripts/build-pages.mjs` |
+| Conferir os dados e montar a pasta publicada (`_site`) | `node scripts/montar-site.mjs` (a Vercel e o GitHub Pages rodam sozinhos) |
 | Regerar imagens | `python3 scripts/build_assets.py --src <origem> --fonts <fontes>` (Pillow com AVIF) |
 | Publicar nota no devlog | `node scripts/new-post.mjs --title "..." --body "..." [--game id]` |
 | Rodar os testes | `node tests/e2e.mjs` (precisa do pacote `playwright` com Chromium) |
