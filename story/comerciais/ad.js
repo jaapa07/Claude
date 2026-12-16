@@ -368,9 +368,24 @@
   };
 
   // ---------- frame ----------
-  function captions(t) {
+  // words the scene already shows on screen: a caption that repeats them is left out
+  const norm = w => String(w).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9$]/g, '');
+  function shown(sc) {
+    if (sc._shown) return sc._shown;
+    const out = new Set(), add = v => { if (typeof v === 'string' || typeof v === 'number') String(v).split(/\s+/).forEach(w => { const n = norm(w); if (n) out.add(n); }); };
+    [sc.head, sc.items].forEach(list => (list || []).forEach(x => typeof x === 'object' ? [x.w, x.text, x.label, x.name, x.sub].forEach(add) : add(x)));
+    [sc.label, sc.n, sc.title].forEach(add);
+    return (sc._shown = out);
+  }
+  function repeats(ch, sc) {
+    const set = shown(sc), all = ch.words.map(w => norm(w.w)).filter(Boolean);
+    const content = all.filter(w => !FUNC.has(w)), ws = content.length ? content : all;
+    return ws.length && ws.filter(w => set.has(w)).length / ws.length >= .5;
+  }
+  function captions(t, sc) {
     const ch = CHUNKS.find(c => t >= c.s - .05 && t < c.e + .25);
     if (!ch || AD.noCaptionsAfter && t >= AD.noCaptionsAfter) return;
+    if (sc && repeats(ch, sc)) return;
     const y = 1640, px = 74;
     font(px, 'Oswald', 700);
     const ws = ch.words.map(w => w.w.toUpperCase()), sp = g.measureText(' ').width;
@@ -398,7 +413,7 @@
     const fl = 1 - clamp(lt / .12);                                     // a short white flash on every cut
     if (fl > 0 && sc.from > 0) { g.fillStyle = `rgba(255,255,255,${fl * .35})`; g.fillRect(0, 0, W, H); }
     if (!/^cta|slam/.test(sc.type)) brand(t);
-    if (!/^cta/.test(sc.type)) captions(t);
+    if (!/^cta/.test(sc.type)) captions(t, sc);
     const fo = clamp((t - (AD.total - .5)) / .5);                         // fade out at the very end
     if (fo > 0) { g.fillStyle = `rgba(0,0,0,${fo})`; g.fillRect(0, 0, W, H); }
   }
@@ -407,7 +422,7 @@
     await Promise.all([...files].map(async f => { IMG[f] = await loadImg(f); BLUR[f] = blurOf(IMG[f]); }));
     SC = AD.scenes(T).sort((a, b) => a.from - b.from);
     SC.forEach((s, i) => { s.to = SC[i + 1] ? SC[i + 1].from : AD.total; });
-    window.CUTS = SC.map(s => s.from).filter(x => x > 0); window.CTA = (SC.find(s => s.type === 'cta2') || {}).from;
+    window.CUTS = SC.map(s => s.from).filter(x => x > 0); const c2 = SC.find(s => s.type === 'cta2'), c1 = SC.find(s => s.type === 'cta'); window.CTA = c2 ? c2.from : c1 && (c1.bAt ?? c1.from);   // the hit lands with the button
     window.TOTAL = AD.total; window.seek = seek; seek(0); window.READY = true;
   })().catch(e => { console.error(String(e)); });
 })();

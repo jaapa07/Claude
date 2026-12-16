@@ -32,24 +32,22 @@ Este ebook mostra o outro lado: **6 jogos completos**, criados com o Claude Code
 - **Plano de 30 dias** e perguntas frequentes
 
 **O que você vai aprender**
-- **O prompt mestre:** o documento que faz a IA construir um jogo inteiro sem se perder
+- **O prompt mestre:** o documento que faz a IA construir um jogo inteiro sem se perder, com um modelo pronto para copiar
 - **Regras absolutas e definição de pronto:** como impedir placeholders e resultados inventados
 - **Times de agentes:** como dividir um jogo grande em módulos com contratos
-- **6 jeitos de criar assets com IA:** Blender sem tela, modelos 3D escritos em código, pixel art gerada a partir de 3D, assets gratuitos (CC0), sprites desenhados em código e pranchas do ChatGPT
-- **Claude + ChatGPT juntos:** quando usar cada um e o que dá errado ao misturar estilos
+- **6 jeitos de criar assets com IA:** Blender sem tela, modelos 3D escritos em código, pixel art gerada a partir de 3D, assets gratuitos (CC0), sprites desenhados em código e pranchas do ChatGPT, e quando usar cada IA
 - **Som sem gravar nada:** trilhas e efeitos criados pela IA
 - **Bots que jogam por você:** testes que jogaram um RPG por mais de 14 horas
 - **14 erros reais** com a causa e a solução de cada um
 
 **Bônus**
-- Modelo de prompt mestre pronto para copiar e adaptar ao seu jogo
-- Checklist com 12 passos para o seu primeiro jogo com IA
+- Checklist para conferir antes de chamar o seu jogo de pronto
 - Capítulo extra sobre filmes animados feitos com o mesmo método
 
 **Para quem é**
 Para quem nunca usou IA para programar e quer começar do jeito certo, e para desenvolvedores que querem ver o método por dentro. A Parte 1 começa do zero; as Partes 2 a 4 mostram o código, os assets e os erros reais.
 
 **O que você recebe**
-Ebook em PDF com 36 páginas em 4 partes e 28 capítulos, tabelas de preços e custos, prompts prontos, trechos de código comentados, estruturas de pastas, capturas de tela dos jogos e tabelas comparativas.
+Ebook em PDF com 33 páginas em 4 partes e 26 capítulos, tabelas de preços e custos, prompts prontos, trechos de código comentados, estruturas de pastas, capturas de tela dos jogos e tabelas comparativas.
 
 **Pare de pedir jogos para a IA. Aprenda a dirigir a IA.**

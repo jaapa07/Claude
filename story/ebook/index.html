@@ -157,7 +157,7 @@ footer code{background:rgba(255,255,255,.15);color:#fff}
 </header>
 
 <nav><div class="wrap scroll">
- <a href="#tese">Comece aqui</a><a href="#parte1">Parte 1</a><a href="#planos">Planos</a><a href="#custo">Quanto custou</a><a href="#primeiro">Primeiro jogo</a><a href="#parte2">Parte 2</a><a href="#jogos">Os jogos</a><a href="#estrutura">Estrutura</a><a href="#pingo">Pingo</a><a href="#atlas">Atlas</a><a href="#parte3">Parte 3</a><a href="#chatgpt">Sprites no ChatGPT</a><a href="#claude">Assets no Claude</a><a href="#som">Som</a><a href="#parte4">Parte 4</a><a href="#testes">Testes</a><a href="#erros">Erros</a><a href="#modelo">Prompt mestre</a><a href="#plano30">30 dias</a><a href="#faq">Perguntas</a><a href="#filmes">Bônus</a>
+ <a href="#tese">Comece aqui</a><a href="#parte1">Parte 1</a><a href="#planos">Planos</a><a href="#custo">Quanto custou</a><a href="#primeiro">Primeiro jogo</a><a href="#parte2">Parte 2</a><a href="#jogos">Os jogos</a><a href="#estrutura">Estrutura</a><a href="#pingo">Pingo</a><a href="#atlas">Atlas</a><a href="#parte3">Parte 3</a><a href="#chatgpt">Sprites no ChatGPT</a><a href="#claude">Assets no Claude</a><a href="#som">Som</a><a href="#parte4">Parte 4</a><a href="#testes">Testes</a><a href="#erros">Erros</a><a href="#prompt">Prompt mestre</a><a href="#plano30">30 dias</a><a href="#faq">Perguntas</a><a href="#filmes">Bônus</a>
 </div></nav>
 
 <main>
@@ -186,7 +186,7 @@ footer code{background:rgba(255,255,255,.15);color:#fff}
    <h3>Chat, agente e gerador de imagem</h3>
    <p><b>Chat</b> é a conversa no navegador ou no app: você escreve, a IA responde. O ChatGPT e o Claude funcionam assim. Num chat, a IA pode escrever código, mas é você quem copia, cola, roda e devolve o erro. Para um jogo pequeno de uma tela isso funciona. Para um jogo com 50 arquivos, vira um trabalho braçal enorme.</p>
    <p><b>Agente de código</b> é uma IA que trabalha dentro de uma pasta de projeto: ela cria arquivos, roda comandos, testa, lê o erro e corrige sozinha, e guarda cada passo no histórico. Os seis jogos deste ebook foram feitos com o <b>Claude Code</b>, o agente de código da Anthropic. Ele roda no terminal, no app de desktop e no navegador (em <code>claude.ai/code</code>, ligado ao seu GitHub).</p>
-   <p><b>Gerador de imagem</b> é a parte que pinta. O ChatGPT gera imagens dentro do próprio chat. O Claude não pinta imagens: ele escreve código que desenha (SVG, pixel art por script, modelos 3D no Blender). Essa diferença define como você vai criar a arte do jogo, e é o assunto dos capítulos 16 a 18.</p>
+   <p><b>Gerador de imagem</b> é a parte que pinta. O ChatGPT gera imagens dentro do próprio chat. O Claude não pinta imagens: ele escreve código que desenha (SVG, pixel art por script, modelos 3D no Blender). Essa diferença define como você vai criar a arte do jogo, e é o assunto dos capítulos 16 e 17.</p>
    <div class="lesson"><b>Na prática</b>Os seis jogos usaram o Claude Code para todo o código e quase toda a arte, e o ChatGPT para pintar as pranchas de personagens do Atlas 3.0.</div>
   </div>
   <div>
@@ -228,14 +228,14 @@ footer code{background:rgba(255,255,255,.15);color:#fff}
    </ul>
   </div>
   <div>
-   <div class="warn"><b>A conta que ninguém faz</b>O Pingo teve 289 commits em 6 dias de trabalho e 44 horas com atividade registrada. Um projeto assim lê o mesmo documento de 100 KB várias vezes, roda testes, gera milhares de imagens por script e coloca vários agentes em paralelo. Tudo isso consome limite. Não existe plano grátis que aguente esse volume.</div>
-   <h3>Por que o limite acaba tão rápido</h3>
+      <h3>Por que o limite acaba tão rápido</h3>
    <p>A IA não cobra por pergunta: ela conta tokens. E num projeto de jogo, quem mais gasta não é o seu pedido, é tudo que a IA precisa ler para responder:</p>
    <ul>
     <li>O <code>GAME_SPEC_PINGO.md</code> tem cerca de 100 KB. Em português, isso dá algo como 25 a 30 mil tokens <em>cada vez que o arquivo inteiro é lido</em>.</li>
     <li>Cada arquivo de código aberto, cada saída de teste e cada screenshot conferido entra no contexto.</li>
     <li>Agentes em paralelo multiplicam o consumo: quatro agentes trabalhando ao mesmo tempo gastam como quatro pessoas.</li>
     <li>Modelos maiores gastam mais limite por resposta do que os menores.</li>
+    <li>Somado, um projeto do tamanho do Pingo (capítulo 4) não cabe em nenhum plano grátis.</li>
    </ul>
    <div class="lesson"><b>Regra prática</b>Use o grátis para decidir <em>se</em> você quer fazer o jogo. Pague quando for <em>construir</em>. E assine por um mês de cada vez: dá para cancelar entre projetos.</div>
   </div>
@@ -295,18 +295,18 @@ footer code{background:rgba(255,255,255,.15);color:#fff}
    <tr><td><b>Total</b></td><td>19 nov a 16 dez</td><td class="n"></td><td class="n">132</td><td class="n">508</td><td class="n"></td><td></td></tr>
   </tbody>
  </table></div>
- <p class="note">* O Kart e o Atlas 3.0 foram enviados ao GitHub de uma vez só, então o histórico registra uma hora, não o tempo real de trabalho. “Arquivos de imagem/3D” conta PNG, JPG, WebP, SVG e GLB no repositório, incluindo os gerados por script.</p>
+ <p class="note">* O Kart e o Atlas 3.0 foram enviados ao GitHub de uma vez só, então o histórico registra uma hora, não o tempo real de trabalho. Por isso o número de commits mede o estilo de trabalho, não o tamanho do jogo (e 100 dos commits do Pingo são “Ponto de salvamento”). “Arquivos de imagem/3D” conta PNG, JPG, WebP, SVG e GLB no repositório, incluindo os gerados por script.</p>
  <div class="two">
   <div>
    <h3>Por que o Pingo foi o maior</h3>
    <p>O Pingo sozinho tem 57% dos commits de todos os jogos. Não foi por ser mais difícil de programar, e sim pelo volume:</p>
    <ul>
     <li><b>180 criaturas</b>, cada uma com sprite próprio esculpido em código e depois pixelizado. São mais de 15 mil arquivos de imagem gerados por script.</li>
-    <li><b>Uma especificação de cerca de 100 KB</b>, lida e relida durante o projeto.</li>
-    <li><b>Agentes em “ondas”</b>: vários subagentes trabalhando ao mesmo tempo, cada um com contrato e diário. O próprio coordenador anotou o limite: “máquina com 4 CPUs sobrecarregada”.</li>
+    <li><b>A especificação de 100 KB</b> (capítulo 2), lida e relida durante o projeto.</li>
+    <li><b>Agentes em paralelo</b>: vários subagentes ao mesmo tempo, cada um gastando limite (como funcionam está no capítulo 8).</li>
     <li><b>Uma única sessão longa</b>: os 284 commits com coautoria do Claude apontam para a mesma sessão do Claude Code.</li>
    </ul>
-   <p>Em horas, foram 44 horas com atividade distribuídas em 6 dias, uma média de mais de 7 horas por dia. Isso passa várias vezes pela janela de 5 horas de qualquer plano de entrada. Para um projeto desse tamanho, o plano precisa ser de uso alto (Max, Ultra ou um assento Team Premium).</p>
+   <p>Em horas, foram 44 horas com atividade distribuídas em 6 dias, uma média de mais de 7 horas por dia. Isso passa várias vezes pela janela de 5 horas de qualquer plano de entrada.</p>
   </div>
   <div>
    <h3>Quanto eu gastei</h3>
@@ -319,7 +319,7 @@ footer code{background:rgba(255,255,255,.15);color:#fff}
      <tr><td><b>Computador com placa de vídeo</b></td><td class="n">não precisou</td></tr>
     </tbody>
    </table>
-   <p>O assento Standard (US$ 25) é a porta de entrada do Team; o Premium (US$ 125) dá 5 vezes mais uso e é o que um projeto como o Pingo pede. Em reais, no exemplo de câmbio acima, isso coloca o mês inteiro dos seis jogos entre cerca de <b>R$ 240</b> e <b>R$ 810</b>.</p>
+   <p>A faixa vai do assento Standard ao Premium (tabela do capítulo 3). Em reais, no exemplo de câmbio acima, isso coloca o mês inteiro dos seis jogos entre cerca de <b>R$ 240</b> e <b>R$ 810</b>.</p>
    <div class="lesson"><b>E os tokens?</b>Nas assinaturas você não recebe uma conta de tokens: o uso é descontado do limite do plano, e o quanto já foi usado aparece nas configurações de uso da conta. Por isso o custo real de um jogo é “quantos meses de assinatura ele ocupou” e “qual plano ele exigiu”, não um valor por token.</div>
    <div class="warn"><b>Atenção</b>Esses jogos foram feitos por alguém que já sabia o que pedir. Se você está começando, conte com mais tempo (e mais meses de assinatura) para o primeiro projeto. É normal.</div>
   </div>
@@ -380,7 +380,7 @@ footer code{background:rgba(255,255,255,.15);color:#fff}
  <div class="steps">
   <div><b>1. Ideia em 5 linhas</b>gênero, o que o jogador faz, como ganha, como perde, uma referência de estilo</div>
   <div><b>2. Protótipo no chat</b>peça uma versão de uma tela no Claude (artefato) e jogue</div>
-  <div><b>3. Documento do jogo</b>transforme a conversa num prompt mestre (capítulo 26)</div>
+  <div><b>3. Documento do jogo</b>transforme a conversa num prompt mestre (capítulo 24)</div>
   <div><b>4. Projeto no GitHub</b>crie uma conta e um repositório vazio</div>
   <div><b>5. Claude Code</b>abra o repositório em claude.ai/code e entregue o documento</div>
   <div><b>6. Arte</b>código no Claude, pranchas no ChatGPT, ou os dois</div>
@@ -424,9 +424,8 @@ e o que você não conseguiu testar.</code></pre></div>
    <h3>Como conversar com o agente</h3>
    <ul>
     <li><b>Descreva o que você vê, não o que você acha que é o erro:</b> “ao apertar espaço duas vezes o personagem atravessa o chão”.</li>
-    <li><b>Peça prova:</b> “rode o jogo e me mostre um screenshot”, “escreva um teste que reproduza o erro antes de corrigir”.</li>
     <li><b>Peça para ele dizer o que não sabe:</b> o relatório honesto vale ouro.</li>
-    <li><b>Salve sempre:</b> com commits, qualquer mudança ruim pode ser desfeita.</li>
+    <li><b>Os tropeços mais comuns</b> estão no capítulo 23.</li>
    </ul>
   </div>
  </div>
@@ -441,27 +440,27 @@ e o que você não conseguiu testar.</code></pre></div>
  <div class="cards">
   <article class="card"><img src="img/festival_personagens.jpg" alt="Personagens do Festival dos Mundos" loading="lazy"><div>
    <h3>Festival dos Mundos</h3><div class="g">Party game de tabuleiro 3D · 1 a 4 jogadores</div>
-   <p>8 personagens, 7 tabuleiros, 28 minigames e 6 modos. Godot 4.3 com GDScript; todo modelo 3D é um script Python que roda no Blender sem tela.</p>
+   <p>8 personagens, 7 tabuleiros, 28 minigames e 6 modos.</p>
    <span class="tag">Godot 4.3</span><span class="tag">Blender bpy</span><span class="tag">Web · PC · Android</span><br><a href="https://jaapa07.github.io/festival/">Jogar →</a></div></article>
   <article class="card"><img src="img/gs_menu.jpg" alt="Grand Slam Arcade" loading="lazy"><div>
    <h3>Grand Slam Arcade</h3><div class="g">Tênis arcade 3D · Circuito de Ouro</div>
-   <p>9 tenistas, 4 quadras com física própria, carreira do nº 1000 ao nº 1, duplas e 2 jogadores. Física da bola com efeito Magnus.</p>
+   <p>9 tenistas, 4 quadras com física própria, carreira do nº 1000 ao nº 1, duplas e 2 jogadores.</p>
    <span class="tag">TypeScript</span><span class="tag">three 0.170</span><span class="tag">PWA</span><br><a href="https://jaapa07.github.io/grand_slam/">Jogar →</a></div></article>
   <article class="card"><img src="img/tennis_titulo.jpg" alt="Tela de título do Rally Pixel" loading="lazy"><div>
    <h3>Rally Pixel: Circuito Ciano</h3><div class="g">RPG de tênis em pixel art 2.5D</div>
-   <p>Mundo para explorar, 2 atos, ranking de 100 tenistas, 16 casas, missões e 2 jogadores. JavaScript puro, sem build, funciona offline.</p>
+   <p>Mundo para explorar, 2 atos, ranking de 100 tenistas, 16 casas, missões e 2 jogadores.</p>
    <span class="tag">JS puro</span><span class="tag">three r128</span><span class="tag">PWA</span><br><a href="https://jaapa07.github.io/Tennis/">Jogar →</a></div></article>
   <article class="card"><img src="img/kart_bosque.jpg" alt="Kart Legends 3D no Bosque de Cristal" loading="lazy"><div>
    <h3>Kart Legends 3D</h3><div class="g">Corrida de kart arcade</div>
-   <p>12 pistas em 3 copas, 14 personagens, 8 karts, 8 itens, modo batalha e tela dividida. Cada modelo 3D é código TypeScript que vira GLB.</p>
+   <p>12 pistas em 3 copas, 14 personagens, 8 karts, 8 itens, modo batalha e tela dividida.</p>
    <span class="tag">React + R3F</span><span class="tag">Rapier</span><span class="tag">TypeScript</span></div></article>
   <article class="card"><img src="img/pingo_batalha.jpg" alt="Batalha no Pingo" loading="lazy"><div>
    <h3>Adventures of Pingo</h3><div class="g">RPG de captura de criaturas em pixel art</div>
-   <p>180 criaturas inspiradas em bichos brasileiros, 16 ginásios, 2 mapas e pós-jogo. Sprites esculpidos em código e pixelizados; som 100% sintetizado.</p>
+   <p>180 criaturas inspiradas em bichos brasileiros, 16 ginásios, 2 mapas e pós-jogo.</p>
    <span class="tag">TypeScript + DOM</span><span class="tag">Electron</span><span class="tag">Capacitor</span><br><a href="https://jaapa07.github.io/Pingo/">Jogar →</a></div></article>
   <article class="card"><img src="img/atlas_prancha_party.jpg" alt="Prancha pintada dos parceiros do Atlas" loading="lazy" style="object-position:center 30%"><div>
    <h3>Atlas das Dobras</h3><div class="g">RPG de aventura em diorama de papel 3D</div>
-   <p>Prólogo e 8 capítulos, 7 parceiros, batalhas com comandos de precisão. Na edição 3.0, a arte em SVG foi refeita com pranchas pintadas no ChatGPT.</p>
+   <p>Prólogo e 8 capítulos, 7 parceiros, batalhas com comandos de precisão.</p>
    <span class="tag">three 0.187</span><span class="tag">Vite 7</span><span class="tag">Claude + ChatGPT</span><br><a href="https://jaapa07.github.io/atlas/">Jogar v1 →</a> · <a href="https://jaapa07.github.io/atlas_v2/">v2 →</a></div></article>
  </div>
 </div></section>
@@ -523,27 +522,17 @@ Eixos: Y para cima, frente do kart = +Z, unidades em metros.</code></pre><p clas
  <h2>Ficha técnica lado a lado</h2>
  <div class="scroll">
  <table class="wide">
-  <thead><tr><th>Jogo</th><th>Motor e linguagem</th><th>Código</th><th>Modelos e sprites</th><th>Som</th><th>Commits e período</th><th>Plataformas</th></tr></thead>
+  <thead><tr><th>Jogo</th><th>Motor e linguagem</th><th>Código</th><th>Plataformas</th></tr></thead>
   <tbody>
-   <tr><td><b>Festival dos Mundos</b></td><td>Godot 4.3, GDScript tipado</td><td>25.124 linhas GDScript + 15.966 Python</td><td>162 GLB gerados por scripts do Blender</td><td>25 músicas (Python → MIDI → fluidsynth), 67 efeitos e 44 vozes sintetizados</td><td>38 commits; 31 em 01/12</td><td>Web, Windows, Linux, Android</td></tr>
-   <tr><td><b>Grand Slam Arcade</b></td><td>TypeScript, three 0.170, Vite 5</td><td>cerca de 10.500 linhas</td><td>rigs CC0 da Quaternius + GLB autorais via gltf-transform</td><td>82 MP3 (CC0/CC-BY) + raquetadas por síntese modal em Python</td><td>37 commits; 27/11 a 14/12</td><td>Web/PWA, celular</td></tr>
-   <tr><td><b>Rally Pixel</b></td><td>JavaScript puro, three r128, sem build</td><td>cerca de 4.300 linhas, muito densas (game.js tem 150 KB)</td><td>sprites desenhados em código, depois trocados por pacotes de arte</td><td>chiptune e efeitos em WebAudio</td><td>35 commits; 08 a 13/12</td><td>Web/PWA, PC e celular</td></tr>
-   <tr><td><b>Kart Legends 3D</b></td><td>React 18, R3F, Rapier, TypeScript</td><td>20.858 linhas + 24.279 em scripts de assets</td><td>modelos escritos em TypeScript → GLB; kits CC0 da Kenney e Quaternius</td><td>música e efeitos sintetizados em TypeScript; motor em Web Audio ao vivo</td><td>1 commit; 12/12</td><td>Web, PC e celular</td></tr>
-   <tr><td><b>Adventures of Pingo</b></td><td>TypeScript, DOM e CSS, Vite 5</td><td>cerca de 42 mil linhas + 37 mil em ferramentas</td><td>14.865 PNG pixelizados de modelos esculpidos em código</td><td>tudo em Web Audio, sem nenhum arquivo de som</td><td>289 commits; 19 a 28/11</td><td>Web, Windows, Mac, Linux, Android, iOS</td></tr>
-   <tr><td><b>Atlas das Dobras</b></td><td>TypeScript, three 0.187, Vite 7</td><td>cerca de 22.800 linhas (v2: 23.300)</td><td>303 SVGs escritos à mão; na v2, 9 pranchas pintadas no ChatGPT</td><td>37 partituras em TypeScript → MIDI → OGG</td><td>106 commits; 01 a 15/12 (+2 na v2)</td><td>Web/PWA, HTML portátil</td></tr>
+   <tr><td><b>Festival dos Mundos</b></td><td>Godot 4.3, GDScript tipado</td><td>25.124 linhas GDScript + 15.966 Python</td><td>Web, Windows, Linux, Android</td></tr>
+   <tr><td><b>Grand Slam Arcade</b></td><td>TypeScript, three 0.170, Vite 5</td><td>cerca de 10.500 linhas</td><td>Web/PWA, celular</td></tr>
+   <tr><td><b>Rally Pixel</b></td><td>JavaScript puro, three r128, sem build</td><td>cerca de 4.300 linhas, muito densas (game.js tem 150 KB)</td><td>Web/PWA, PC e celular</td></tr>
+   <tr><td><b>Kart Legends 3D</b></td><td>React 18, R3F, Rapier, TypeScript</td><td>20.858 linhas + 24.279 em scripts de assets</td><td>Web, PC e celular</td></tr>
+   <tr><td><b>Adventures of Pingo</b></td><td>TypeScript, DOM e CSS, Vite 5</td><td>cerca de 42 mil linhas + 37 mil em ferramentas</td><td>Web, Windows, Mac, Linux, Android, iOS</td></tr>
+   <tr><td><b>Atlas das Dobras</b></td><td>TypeScript, three 0.187, Vite 7</td><td>cerca de 22.800 linhas (v2: 23.300)</td><td>Web/PWA, HTML portátil</td></tr>
   </tbody>
  </table>
  </div>
- <h3>Commits por jogo</h3>
- <div class="bars read" aria-label="Commits por jogo">
-  <div><span>Pingo</span><i style="width:100%"></i><span>289</span></div>
-  <div><span>Atlas (v1 + v2)</span><i style="width:37.4%"></i><span>108</span></div>
-  <div><span>Festival</span><i style="width:13.1%"></i><span>38</span></div>
-  <div><span>Grand Slam</span><i style="width:12.8%"></i><span>37</span></div>
-  <div><span>Rally Pixel</span><i style="width:12.1%"></i><span>35</span></div>
-  <div><span>Kart Legends 3D</span><i class="c" style="width:1%"></i><span>1</span></div>
- </div>
- <p class="note read">Número de commits mede o estilo de trabalho, não o tamanho: o Kart entrou inteiro num commit só, e 100 dos commits do Pingo são “Ponto de salvamento”.</p>
 </div></section>
 
 <section class="ch" id="festival"><div class="wrap">
@@ -715,7 +704,7 @@ k.progress = k.lap * n + lastCp + rel;</code></pre><p class="src">kart-legends-3
     <li><b>IA justa:</b> os rivais mandam os mesmos comandos que um jogador, pela mesma física, seguindo uma linha de corrida. Não há “elástico”.</li>
     <li><b>Assets:</b> “Não há Blender neste ambiente”, diz <code>docs/ASSET_PIPELINE.md</code>. Então os karts e personagens foram escritos em TypeScript e exportados para GLB, e um script renderiza cada GLB em PNG para a IA “OLHAR o resultado”.</li>
    </ul>
-   <div class="lesson"><b>O que o relatório admite</b>Medido só em renderização por software: 0 a 2 FPS em 1280×720. Pistas de 340 a 640 mil triângulos, a maior com 22 MB. 278/278 testes unitários e 13/13 e2e passam, mas nenhuma pessoa correu uma prova inteira. Os documentos também ficaram para trás: o QA ainda fala em 8 personagens, e o jogo tem 14.</div>
+   <div class="lesson"><b>O que o relatório admite</b>Medido só em renderização por software: 0 a 2 FPS em 1280×720. Pistas de 340 a 640 mil triângulos, a maior com 22 MB. 278/278 testes unitários e 13/13 e2e passam. Os documentos também ficaram para trás: o QA ainda fala em 8 personagens, e o jogo tem 14.</div>
   </div>
  </div>
 </div></section>
@@ -806,7 +795,7 @@ this.frames.forEach((frame, name) =&gt; frame.visible = name === pose);</code></
  </div>
 </div></section>
 
-<div class="part" id="parte3"><div class="wrap"><div class="k">PARTE 3</div><h2>Assets, sprites e som</h2><p>Como criar sprites no ChatGPT, assets por código dentro do Claude, como juntar os dois e como fazer som sem gravar nada.</p></div></div>
+<div class="part" id="parte3"><div class="wrap"><div class="k">PARTE 3</div><h2>Assets, sprites e som</h2><p>Como criar sprites no ChatGPT, assets por código dentro do Claude, quando usar cada uma e como fazer som sem gravar nada.</p></div></div>
 
 <section class="ch" id="chatgpt"><div class="wrap">
  <div class="num">Capítulo 16</div>
@@ -814,7 +803,7 @@ this.frames.forEach((frame, name) =&gt; frame.visible = name === pose);</code></
  <p class="lede read">O ChatGPT pinta muito bem e erra em coisas que jogo precisa: manter o mesmo personagem igual em várias imagens, fundo transparente limpo e pixel art com grade de verdade. O segredo é pedir do jeito certo e deixar o resto para um script.</p>
  <div class="two">
   <div>
-   <figure class="shot"><img src="img/atlas_prancha_tomo.jpg" alt="Prancha com 12 poses do personagem Tomo em fundo escuro" loading="lazy"><figcaption>Prancha do protagonista do Atlas 3.0: várias poses numa imagem só. É assim que se mantém o personagem igual.</figcaption></figure>
+   <figure class="shot"><img src="img/atlas_prancha_party.jpg" alt="Prancha pintada com nove parceiros do Atlas" loading="lazy"><figcaption>Prancha dos parceiros do Atlas 3.0: nove personagens numa imagem só. É assim que se mantém o estilo igual.</figcaption></figure>
    <h3>O método da prancha</h3>
    <ol>
     <li><b>Defina o estilo uma vez:</b> escreva um parágrafo de “bíblia de arte” (técnica, paleta, contorno, luz) e use o mesmo texto em todos os pedidos.</li>
@@ -822,9 +811,8 @@ this.frames.forEach((frame, name) =&gt; frame.visible = name === pose);</code></
     <li><b>Fundo liso:</b> peça fundo de uma cor só, bem diferente do personagem, ou transparente. Isso facilita recortar.</li>
     <li><b>Espaço entre as células:</b> peça margem entre as figuras, sem nada encostando.</li>
     <li><b>Mantenha a conversa:</b> para a próxima prancha, continue na mesma conversa e envie a prancha anterior como referência.</li>
-    <li><b>Recorte com script:</b> o Claude escreve o programa que corta a grade e gera um arquivo por pose (veja o capítulo 18).</li>
+    <li><b>Recorte com script:</b> o Claude escreve o programa que corta a grade e gera um arquivo por pose (o caso completo está no capítulo 15).</li>
    </ol>
-   <p>Foi exatamente assim no Atlas 3.0: nove pranchas em <code>assets/plates</code> (protagonista, parceiros, chefes, moradores, casas, céus), recortadas pelo <code>tools/plates.mjs</code>.</p>
   </div>
   <div>
    <h3>Modelos de pedido</h3>
@@ -871,13 +859,13 @@ com fundo transparente. Mesmo estilo e mesma paleta.</code></pre><p class="src">
   <figure class="shot"><img src="img/festival_personagens.jpg" alt="Personagens 3D do Festival" loading="lazy"><figcaption>Festival: cada personagem é um script Python rodando no Blender sem tela.</figcaption></figure>
  </div>
  <div class="scroll"><table class="stack">
-  <thead><tr><th>Técnica</th><th>O que o Claude escreve</th><th>Onde foi usada</th><th>Bom para</th></tr></thead>
+  <thead><tr><th>Técnica</th><th>O que o Claude escreve</th><th>Bom para</th></tr></thead>
   <tbody>
-   <tr><td><b>SVG</b></td><td>desenho vetorial em texto: formas, cores, contornos</td><td>Atlas (303 SVGs na primeira versão)</td><td>personagens simples, ícones, interface</td></tr>
-   <tr><td><b>Pixel art por script</b></td><td>um programa que monta o sprite e reduz para pixels</td><td>Pingo (180 criaturas)</td><td>muitos personagens no mesmo estilo</td></tr>
-   <tr><td><b>Modelos 3D no Blender</b></td><td>um script Python (<code>bpy</code>) que modela e exporta GLB</td><td>Festival (162 GLB)</td><td>personagens e cenários 3D</td></tr>
-   <tr><td><b>Modelos 3D em código</b></td><td>geometria em TypeScript convertida em GLB</td><td>Kart</td><td>karts, pistas, objetos de formas simples</td></tr>
-   <tr><td><b>Som sintetizado</b></td><td>código que gera efeitos e música</td><td>Pingo e outros</td><td>sons de interface, golpes, música simples</td></tr>
+   <tr><td><b>SVG</b></td><td>desenho vetorial em texto: formas, cores, contornos</td><td>personagens simples, ícones, interface</td></tr>
+   <tr><td><b>Pixel art por script</b></td><td>um programa que monta o sprite e reduz para pixels</td><td>muitos personagens no mesmo estilo</td></tr>
+   <tr><td><b>Modelos 3D no Blender</b></td><td>um script Python (<code>bpy</code>) que modela e exporta GLB</td><td>personagens e cenários 3D</td></tr>
+   <tr><td><b>Modelos 3D em código</b></td><td>geometria em TypeScript convertida em GLB</td><td>karts, pistas, objetos de formas simples</td></tr>
+   <tr><td><b>Som sintetizado</b></td><td>código que gera efeitos e música</td><td>sons de interface, golpes, música simples</td></tr>
   </tbody>
  </table></div>
  <div class="two">
@@ -906,50 +894,8 @@ Tire um screenshot da prévia e me mostre.</code></pre></div>
  </div>
 </div></section>
 
-<section class="ch" id="juntos"><div class="wrap">
- <div class="num">Capítulo 18</div>
- <h2>Claude e ChatGPT juntos: o caso do Atlas</h2>
- <p class="lede read">O Atlas das Dobras é o melhor exemplo de divisão de trabalho: o Claude fez o jogo e a primeira arte em SVG; na edição 3.0, as pranchas pintadas (que o autor gerou no ChatGPT) substituíram os personagens, e o Claude recortou e integrou tudo.</p>
- <div class="pair">
-  <figure class="shot"><img src="img/atlas_antes_svg.jpg" alt="Personagens desenhados em SVG, estilo simples" loading="lazy"><figcaption>Antes: personagens em SVG desenhados por código.</figcaption></figure>
-  <figure class="shot"><img src="img/atlas_prancha_party.jpg" alt="Prancha pintada com nove parceiros do Atlas" loading="lazy"><figcaption>Depois: prancha pintada com os parceiros.</figcaption></figure>
- </div>
- <div class="steps">
-  <div><b>1. Claude: o briefing</b>lista de personagens, poses e estilo, escrita como pedido para o gerador de imagem</div>
-  <div><b>2. ChatGPT: as pranchas</b>nove imagens em grade de 3×3 ou 4×4, mesmo estilo</div>
-  <div><b>3. Claude: o recorte</b>script que acha as faixas entre as células, tira o fundo e gera WebP</div>
-  <div><b>4. Claude: a integração</b>manifesto de arquivos, poses no jogo, testes e screenshots</div>
- </div>
- <div class="two">
-  <div>
-   <h3>O que o script de recorte resolve</h3>
-   <div class="codebox"><pre><code>// cada prancha vira uma lista de nomes, na ordem das células
-party: 'tomo ferrolho fennec andorinha veu pinca turfa prisma rosinha',
-tomo:  'idle blink jump land run0 run1 run2 run3 wind hit hurt victory'
-// 9 nomes = grade 3x3; 12 ou 16 = grade de 4 colunas
-// o corte procura a faixa mais vazia perto de cada divisão</code></pre><p class="src">atlas_v2/tools/plates.mjs (resumido)</p></div>
-   <p>Para mudar um personagem, você troca a prancha e roda o script de novo. Nenhum recorte manual.</p>
-  </div>
-  <div>
-   <h3>Quando usar cada um</h3>
-   <div class="scroll"><table class="stack">
-    <thead><tr><th>Precisa de</th><th>Use</th></tr></thead>
-    <tbody>
-     <tr><td>arte pintada, rica em detalhe</td><td>ChatGPT (pranchas)</td></tr>
-     <tr><td>muitos personagens no mesmo estilo</td><td>Claude (script)</td></tr>
-     <tr><td>3D</td><td>Claude (Blender ou código)</td></tr>
-     <tr><td>interface, ícones, botões</td><td>Claude (SVG)</td></tr>
-     <tr><td>som e música</td><td>Claude (síntese) ou bibliotecas livres</td></tr>
-     <tr><td>recortar, redimensionar, organizar</td><td>sempre script do Claude</td></tr>
-    </tbody>
-   </table></div>
-   <p class="note">O relatório da edição 3.0 é honesto sobre o que faltou: alguns inimigos, interiores e objetos ainda usam a arte anterior, e “falta percorrer toda a campanha de forma contínua sem assistência”. Misturar dois estilos é o erro mais comum desse caminho; planeje trocar tudo de uma vez.</p>
-  </div>
- </div>
-</div></section>
-
 <section class="ch" id="assets"><div class="wrap">
- <div class="num">Capítulo 19</div>
+ <div class="num">Capítulo 18</div>
  <h2>Seis jeitos de fazer assets com IA</h2>
  <p class="lede read">Nenhum jogo teve um artista 3D nem um MCP. Cada um achou um caminho diferente, e todos funcionam sem intervenção manual depois de escritos.</p>
  <table class="stack">
@@ -963,17 +909,29 @@ tomo:  'idle blink jump land run0 run1 run2 run3 wind hit hurt victory'
    <tr><td><b>SVG → ChatGPT → recorte</b></td><td>Atlas</td><td>folhas de referência, pranchas pintadas, recorte automático e manifesto</td><td>estilo ilustrado de alto nível</td></tr>
   </tbody>
  </table>
+ <h3>Quando usar cada IA</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Precisa de</th><th>Use</th></tr></thead>
+  <tbody>
+   <tr><td>arte pintada, rica em detalhe</td><td>ChatGPT (pranchas)</td></tr>
+   <tr><td>muitos personagens no mesmo estilo</td><td>Claude (script)</td></tr>
+   <tr><td>3D</td><td>Claude (Blender ou código)</td></tr>
+   <tr><td>interface, ícones, botões</td><td>Claude (SVG)</td></tr>
+   <tr><td>som e música</td><td>Claude (síntese) ou bibliotecas livres</td></tr>
+   <tr><td>recortar, redimensionar, organizar</td><td>sempre script do Claude</td></tr>
+  </tbody>
+ </table></div>
  <h3>Regras que valeram para todos</h3>
  <ul class="read">
   <li><b>A IA precisa ver o asset:</b> renderize para PNG e mostre (o <code>preview.ts</code> do Kart, os retratos do Festival, as folhas de contato do Atlas).</li>
-  <li><b>Manifesto de origem:</b> <code>assets/manifest.json</code> no Festival, <code>ASSET_MANIFEST.md</code> e <code>LICENSES.md</code> no Kart, <code>CREDITS.md</code> no Atlas.</li>
-  <li><b>Valide no build:</b> o Atlas falha se faltar arte (<code>validate-content.ts</code>), porque um relógio de sol sem a parte <code>main</code> derrubava toda batalha no deserto.</li>
+  <li><b>Manifesto de origem:</b> <code>assets/manifest.json</code> no Festival, <code>ASSET_MANIFEST.md</code> e <code>LICENSES.md</code> no Kart.</li>
+  <li><b>Valide no build:</b> o Atlas falha se faltar arte (<code>validate-content.ts</code>).</li>
   <li><b>Pense no celular desde o início:</b> o build Web do Festival caiu de 165 MB para 85 MB; o Grand Slam cortou 80% da memória de textura.</li>
  </ul>
 </div></section>
 
 <section class="ch" id="som"><div class="wrap">
- <div class="num">Capítulo 20</div>
+ <div class="num">Capítulo 19</div>
  <h2>Som sem gravar nada</h2>
  <div class="two">
   <div>
@@ -988,16 +946,15 @@ tomo:  'idle blink jump land run0 run1 run2 run3 wind hit hurt victory'
    </ul>
   </div>
   <div>
-   <div class="lesson"><b>O ponto cego</b>Festival e Kart registram que o áudio “nunca foi ouvido por uma pessoa”. A IA consegue medir volume e duração, mas não sabe se ficou bom. Ouça antes de publicar: no Pingo, a voz de bla-bla-bla passou a vir desligada por padrão depois do retorno de um jogador real.</div>
-   <div class="lesson"><b>Web exige cuidado</b>O Festival ficou mudo no navegador por causa de barramentos criados em tempo de execução. Teste o áudio na plataforma final, não só no editor.</div>
+   <div class="lesson"><b>O ponto cego</b>A IA consegue medir volume e duração, mas não sabe se ficou bom. Ouça antes de publicar: no Pingo, a voz de bla-bla-bla passou a vir desligada por padrão depois do retorno de um jogador real.</div>
   </div>
  </div>
 </div></section>
 
-<div class="part" id="parte4"><div class="wrap"><div class="k">PARTE 4</div><h2>Método, testes e erros</h2><p>Por que tudo foi feito sem MCP, bots que jogam por você, os erros reais e os de iniciante, os modelos de prompt mestre e um plano de 30 dias.</p></div></div>
+<div class="part" id="parte4"><div class="wrap"><div class="k">PARTE 4</div><h2>Método, testes e erros</h2><p>Por que tudo foi feito sem MCP, bots que jogam por você, os erros reais e os de iniciante, o modelo de prompt mestre e um plano de 30 dias.</p></div></div>
 
 <section class="ch" id="semmcp"><div class="wrap read">
- <div class="num">Capítulo 21</div>
+ <div class="num">Capítulo 20</div>
  <h2>Por que tudo isso foi feito sem MCP</h2>
  <p class="lede">MCP é o protocolo que conecta a IA a programas como o Blender ou um navegador. Nenhum dos seis jogos usou. O que fez o papel dele foram ferramentas de linha de comando que a IA chama, lê a saída e corrige.</p>
  <table class="stack">
@@ -1015,145 +972,63 @@ tomo:  'idle blink jump land run0 run1 run2 run3 wind hit hurt victory'
 </div></section>
 
 <section class="ch" id="testes"><div class="wrap">
- <div class="num">Capítulo 22</div>
+ <div class="num">Capítulo 21</div>
  <h2>Bots que jogam por você</h2>
  <p class="lede read">O teste que mais achou bug foi sempre o mesmo: deixar uma máquina jogar do começo ao fim pelos controles.</p>
  <div class="two">
   <ul>
-   <li><b>Rally Pixel:</b> bot do início ao nº 1, 14h09 de jogo, 150 partidas, zero erros de JavaScript; QA em 6 tamanhos de tela a 60 FPS. Ganchos só de leitura: <code>RP.debug</code> e <code>Match._dbg</code>.</li>
-   <li><b>Festival:</b> 100 partidas só com IA por tabuleiro, 24/24 minigames concluídos com 4 CPUs, 28/28 jogados por toque.</li>
-   <li><b>Kart:</b> 278 testes Vitest e 13 e2e; o gancho <code>?e2e=1</code> acelera a simulação e entrega o kart ao piloto automático.</li>
+   <li><b>Rally Pixel:</b> o bot de jogada completa (capítulo 12) e QA em 6 tamanhos de tela a 60 FPS. Ganchos só de leitura: <code>RP.debug</code> e <code>Match._dbg</code>.</li>
+   <li><b>Festival:</b> 24/24 minigames concluídos só por CPUs e partidas simuladas por tabuleiro (o relatório está no capítulo 8).</li>
+   <li><b>Kart:</b> testes Vitest e e2e; o gancho <code>?e2e=1</code> acelera a simulação e entrega o kart ao piloto automático.</li>
   </ul>
   <ul>
-   <li><b>Grand Slam:</b> ~23 bots Playwright; “verificado com um crawler” e “derrubando 30% das primeiras requisições” para simular rede ruim no celular.</li>
-   <li><b>Pingo:</b> simulador de equilíbrio, playtests com emulação de iPhone 13, e um verificador que reprova o build com TODO, placeholder ou <code>Math.random</code>.</li>
-   <li><b>Atlas:</b> <code>validate-content.ts</code> no build e testes e2e com Playwright.</li>
+   <li><b>Grand Slam:</b> bots Playwright; “verificado com um crawler” e “derrubando 30% das primeiras requisições” para simular rede ruim no celular.</li>
+   <li><b>Pingo:</b> playtests com emulação de iPhone 13 e um verificador que reprova o build com TODO, placeholder ou <code>Math.random</code>.</li>
+   <li><b>Atlas:</b> validação de conteúdo no build e testes e2e com Playwright.</li>
   </ul>
  </div>
  <div class="lesson read"><b>Como fazer no seu jogo</b>Exponha um objeto de depuração só de leitura (<code>window.debug</code>), use semente fixa e passo de simulação fixo, e peça à IA um bot que jogue até o fim e salve screenshots a cada fase. Cuidado com paralelismo: no Pingo, vários Playwright ao mesmo tempo derrubaram uns aos outros (“Target closed”), e o limite virou 3 agentes.</div>
 </div></section>
 
 <section class="ch" id="erros"><div class="wrap">
- <div class="num">Capítulo 23</div>
+ <div class="num">Capítulo 22</div>
  <h2>Erros reais e como foram resolvidos</h2>
+ <p class="lede read">Os erros contados nos capítulos de cada jogo (o som mudo do Festival, o iPhone do Grand Slam, o saque do Rally, o atalho do Kart, o chefe do Pingo e os dois estilos do Atlas) não se repetem aqui. Estes são os outros.</p>
  <table class="stack">
   <thead><tr><th>Jogo</th><th>Problema</th><th>Causa</th><th>Solução</th></tr></thead>
   <tbody>
-   <tr><td>Festival</td><td>sem som no navegador</td><td>barramentos de áudio criados em tempo de execução</td><td>declarar em <code>default_bus_layout.tres</code></td></tr>
-   <tr><td>Festival</td><td>toques ignorados nas escolhas</td><td>lambda gravando em variável local copiada</td><td>gravar em membros + teste dos 28 minigames por toque</td></tr>
-   <tr><td>Grand Slam</td><td>iPhone travando</td><td>segundo contexto WebGL para retratos</td><td>retratos renderizados pelo renderizador principal</td></tr>
    <tr><td>Grand Slam</td><td>“congelou” depois de um ace</td><td>replay que não dava para pular</td><td>toque pula, vigia de 15 s, caixa de erro na tela</td></tr>
    <tr><td>Grand Slam</td><td>crash <code>_cacheIndex</code></td><td>timers chamando animações já descartadas</td><td><code>later()</code> que ignora timers depois do fim da partida</td></tr>
-   <tr><td>Rally Pixel</td><td>todo saque à direita era falta</td><td><code>b.box</code> no lugar de <code>S.box</code></td><td>achado pelo bot de jogada completa</td></tr>
    <tr><td>Rally Pixel</td><td>versão antiga presa no celular</td><td>cache do service worker</td><td>rede primeiro, versão na tela de título, ícones renomeados</td></tr>
    <tr><td>Rally Pixel</td><td>sem botões de toque em alguns aparelhos</td><td><code>pointer:coarse</code> sozinho não basta</td><td>checar também <code>maxTouchPoints</code></td></tr>
-   <tr><td>Kart</td><td>atalho cortando a pista</td><td>progresso sem checar checkpoint</td><td>progresso limitado ao próximo checkpoint</td></tr>
-   <tr><td>Pingo</td><td>chefe impossível</td><td>atributos, IA e golpes iniciais</td><td>simulador de batalhas</td></tr>
    <tr><td>Pingo</td><td>publicação automática parada</td><td>scripts de teste entrando no tsc do CI</td><td>regra: só enviar com tsc limpo</td></tr>
    <tr><td>Pingo</td><td>“copiado” sem copiar no iPhone</td><td>API de área de transferência</td><td>caminho próprio para iOS</td></tr>
    <tr><td>Atlas</td><td>toda batalha no deserto quebrava</td><td>arte sem a parte <code>main</code></td><td>validação de conteúdo no build</td></tr>
-   <tr><td>Atlas v2</td><td>dois estilos no mesmo jogo</td><td>arte nova só para parte do elenco</td><td>registrado em <code>EDICAO-3.md</code>; falta completar</td></tr>
   </tbody>
  </table>
  <div class="lesson read"><b>O padrão</b>Metade dos erros só aparece no celular ou no navegador real. A outra metade, só jogando até o fim. Os dois se resolvem com o mesmo hábito: testar na plataforma final, com um bot, antes de dizer que está pronto.</div>
 </div></section>
 
 <section class="ch" id="erros-iniciante"><div class="wrap">
- <div class="num">Capítulo 24</div>
+ <div class="num">Capítulo 23</div>
  <h2>Erros de iniciante (e como evitar)</h2>
  <div class="scroll"><table class="stack">
   <thead><tr><th>Erro</th><th>O que acontece</th><th>Faça assim</th></tr></thead>
   <tbody>
-   <tr><td><b>Pedir “faça um jogo igual ao X”</b></td><td>resultado genérico, e problema de direitos</td><td>descreva o seu jogo; cite referências só como estudo</td></tr>
    <tr><td><b>Pedir tudo numa frase</b></td><td>a IA inventa o que faltou</td><td>escreva o prompt mestre primeiro</td></tr>
    <tr><td><b>Aceitar “pronto” sem jogar</b></td><td>o jogo quebra na segunda fase</td><td>exija screenshots, bots e relatório honesto</td></tr>
    <tr><td><b>Trabalhar sem commits</b></td><td>uma mudança ruim apaga horas de trabalho</td><td>commits pequenos; dá para voltar qualquer passo</td></tr>
-   <tr><td><b>Dez pedidos de uma vez</b></td><td>difícil saber o que quebrou</td><td>uma mudança por vez, testada</td></tr>
    <tr><td><b>Conversa gigante</b></td><td>o limite acaba e a IA esquece o começo</td><td>guarde as decisões em arquivos (ESTADO.md) e comece sessões novas</td></tr>
-   <tr><td><b>Imagens soltas no ChatGPT</b></td><td>o personagem muda a cada imagem</td><td>pranchas com todas as poses</td></tr>
-   <tr><td><b>Recortar assets à mão</b></td><td>horas perdidas a cada mudança</td><td>script de recorte e redimensionamento</td></tr>
    <tr><td><b>Colar senha ou chave no chat</b></td><td>a chave fica exposta no histórico e no repositório</td><td>nunca cole chaves; use variáveis de ambiente</td></tr>
-   <tr><td><b>Achar que o grátis basta</b></td><td>o projeto para no meio</td><td>planeje um mês de assinatura para construir</td></tr>
   </tbody>
  </table></div>
- <p class="note">O capítulo 23 traz os 14 erros reais dos seis jogos, com causa e solução: do “sem som no navegador” do Festival ao “chefe impossível” do Pingo.</p>
-</div></section>
-
-<section class="ch" id="modelo"><div class="wrap">
- <div class="num">Capítulo 25</div>
- <h2>Modelo de prompt mestre</h2>
- <div class="two">
-  <div>
-   <p class="lede">Um esqueleto tirado dos seis projetos. Preencha cada seção e entregue o arquivo inteiro à IA.</p>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code># [NOME DO JOGO] — Prompt Mestre
-
-&gt; Documento único para uma IA de código criar o jogo completo.
-&gt; Leia tudo antes de escrever código. Siga as seções na ordem.
-
-## 0. Regras absolutas
-- Jogo 100% original: referências só para ritmo e sistemas.
-- Proibido placeholder, TODO e resultados inventados.
-- Não declare nada pronto sem ter rodado e visto o screenshot.
-- Pergunte antes de qualquer coisa paga.
-
-## 1. Pilha obrigatória
-Motor, linguagem, versões, plataformas.
-
-## 2. O jogo
-Premissa, verbo principal, vitória e derrota, modos, controles.
-
-## 3. Conteúdo
-Personagens, fases, itens, inimigos (com números).
-
-## 4. Assets
-Como cada tipo é gerado (script, Blender sem tela, CC0, imagem).
-Manifesto de origem e licença de cada arquivo.
-
-## 5. Som
-Trilha, efeitos, volume alvo (−14 LUFS).
-
-## 6. Arquitetura
-Simulação com passo fixo e semente; objeto de depuração só leitura.
-
-## 7. Equipe (se houver agentes)
-Módulos, donos, contratos; quem faz commit.
-
-## 8. Ordem de implementação
-Passo 1 … passo N.
-
-## 9. Testes
-Bot que joga até o fim, screenshots por fase, celular real.
-
-## 10. Definição de pronto
-Lista de verificação que precisa estar toda marcada.
-
-## 11. Relatório final
-O que falta, o que não foi testado por uma pessoa.</code></pre></div>
-  </div>
-  <div>
-   <h3>Checklist</h3>
-   <ol>
-    <li>Escreva o prompt mestre com regras absolutas e definição de pronto.</li>
-    <li>Escolha a pilha pelo destino: Godot para multiplataforma pesado, Three.js/TypeScript para web, DOM para pixel art leve.</li>
-    <li>Decida o caminho dos assets (capítulo 19) antes de começar.</li>
-    <li>Coloque a simulação separada da tela, com semente.</li>
-    <li>Gere todo asset por script e guarde o script no repositório.</li>
-    <li>Peça à IA para renderizar e olhar cada asset.</li>
-    <li>Para projetos grandes, divida em módulos com contratos.</li>
-    <li>Publique no GitHub Pages desde o primeiro dia.</li>
-    <li>Rode um bot que jogue até o fim.</li>
-    <li>Teste no celular de verdade e ouça o som.</li>
-    <li>Exija o relatório honesto.</li>
-    <li>Se usar outra IA para a arte, planeje a troca completa.</li>
-   </ol>
-  </div>
- </div>
+ <p class="note">Os outros tropeços de quem começa estão nos capítulos onde aparecem: copiar outro jogo (5), pedir dez coisas de uma vez (6), achar que o grátis basta (2), imagens soltas e recorte à mão (16).</p>
 </div></section>
 
 <section class="ch" id="prompt"><div class="wrap">
- <div class="num">Capítulo 26</div>
- <h2>Prompt mestre para iniciantes</h2>
- <p class="lede read">É o documento que transforma uma ideia em instruções. Todos os jogos grandes tinham um. Este modelo é a versão enxuta: preencha os colchetes e entregue ao Claude Code.</p>
+ <div class="num">Capítulo 24</div>
+ <h2>Prompt mestre: o modelo</h2>
+ <p class="lede read">É o documento que transforma uma ideia em instruções. Todos os jogos grandes tinham um. Este modelo é tirado dos seis projetos: preencha os colchetes e entregue ao Claude Code.</p>
  <div class="two">
   <div class="codebox"><pre><code># PROMPT MESTRE: [nome do jogo]
 Leia este arquivo inteiro antes de escrever código.
@@ -1203,13 +1078,23 @@ HTML + JavaScript, sem build. Publicar no GitHub Pages.
     <li>O RELATORIO.md diz o que não foi testado</li>
     <li>O jogo está publicado e o link abre numa aba anônima</li>
    </ul>
-   <div class="lesson"><b>Cresça aos poucos</b>Depois que o primeiro jogo estiver publicado, acrescente seções ao prompt: progressão, salvamento, mais fases, agentes em paralelo. Os prompts do Festival (358 linhas) e do Grand Slam (368 linhas) nasceram assim.</div>
+   <div class="lesson"><b>Cresça aos poucos</b>Depois que o primeiro jogo estiver publicado, acrescente seções ao prompt. Os prompts do Festival (358 linhas) e do Grand Slam (368 linhas) nasceram assim.</div>
+   <h3>Seções para projetos grandes</h3>
+   <ul>
+    <li><b>Pilha obrigatória:</b> motor, linguagem e versões exatas.</li>
+    <li><b>Conteúdo com números:</b> personagens, fases, itens e inimigos contados.</li>
+    <li><b>Assets:</b> como cada tipo é gerado (capítulo 18) e um manifesto com origem e licença.</li>
+    <li><b>Som:</b> trilha, efeitos e volume alvo (−14 LUFS).</li>
+    <li><b>Arquitetura:</b> simulação separada da tela, com passo fixo e semente.</li>
+    <li><b>Equipe:</b> módulos, donos, contratos e quem faz commit.</li>
+    <li><b>Ordem de implementação:</b> passo 1 … passo N, com publicação desde o primeiro dia.</li>
+   </ul>
   </div>
  </div>
 </div></section>
 
 <section class="ch" id="plano30"><div class="wrap">
- <div class="num">Capítulo 27</div>
+ <div class="num">Capítulo 25</div>
  <h2>Um plano de 30 dias</h2>
  <div class="steps">
   <div><b>Semana 1 · grátis</b>use o chat todo dia; faça 3 protótipos de uma tela; escolha o que mais divertiu</div>
@@ -1221,7 +1106,7 @@ HTML + JavaScript, sem build. Publicar no GitHub Pages.
 </div></section>
 
 <section class="ch" id="faq"><div class="wrap read">
- <div class="num">Capítulo 28</div>
+ <div class="num">Capítulo 26</div>
  <h2>Perguntas frequentes</h2>
  <h3>Preciso saber programar?</h3>
  <p>Para começar, não. Para terminar um jogo grande, você vai aprender no caminho: ler mensagens de erro, entender a estrutura de pastas, saber o que é um commit. Peça para a IA explicar tudo que ela fizer.</p>
@@ -1229,10 +1114,8 @@ HTML + JavaScript, sem build. Publicar no GitHub Pages.
  <p>Não. Os seis jogos foram feitos sem placa de vídeo dedicada. O Claude Code no navegador roda na nuvem.</p>
  <h3>Posso vender o jogo?</h3>
  <p>O código e a arte que você cria com as ferramentas são seus segundo os termos de uso de cada empresa, mas confira os termos atuais e as licenças de qualquer asset de terceiros. E nunca use nomes, personagens ou músicas de outras franquias.</p>
- <h3>Qual a diferença entre usar o chat e o Claude Code?</h3>
- <p>No chat, você é o “agente”: copia, cola, roda e devolve o erro. No Claude Code, a IA faz isso sozinha dentro do projeto e guarda o histórico. Para um jogo de uma tela, o chat basta; acima disso, o agente economiza dias.</p>
  <h3>ChatGPT ou Claude?</h3>
- <p>Os dois. Neste projeto, o Claude fez o código e a maior parte da arte por script; o ChatGPT pintou as pranchas que pediam acabamento de ilustração. Se só puder pagar um, comece pelo Claude Pro e faça a arte por código.</p>
+ <p>Se só puder pagar um, comece pelo Claude Pro e faça a arte por código (capítulo 17). O ChatGPT entra quando o jogo pedir arte pintada.</p>
 </div></section>
 
 <section class="ch" id="filmes"><div class="wrap">

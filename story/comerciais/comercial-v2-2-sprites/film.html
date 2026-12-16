@@ -11,12 +11,16 @@ html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920
 <script>
 const GOLD = '#f5b942', RED = '#e0483a', GAMES = ['fest.jpg','gs.jpg','rally.jpg','kart.jpg','pingo.jpg','atlas.jpg'];
 const CTA = (T, i, button, small) => [
-  { type: 'cta', from: T.s(i) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', sub: 'do prompt ao frame', button, bAt: 99, small: '' },
-  { type: 'cta2', from: T.s(i + 2) - .1, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', button, small, imgs: GAMES }];
+  { type: 'rows', from: T.s(i) - .15, head: [{ w: 'O QUE TEM', at: T.s(i) - .1 }, { w: 'DENTRO', at: T.s(i) + .2, color: GOLD }], items: [
+    { label: 'Parte 1', sub: 'do zero ao primeiro jogo', value: '6 cap.', at: T.s(i) + .2 },
+    { label: 'Parte 2', sub: 'os 7 jogos por dentro', value: '9 cap.', at: T.s(i) + .55, bar: '#c79a6a' },
+    { label: 'Parte 3', sub: 'arte, sprites e som', value: '4 cap.', at: T.s(i + 1) },
+    { label: 'Parte 4', sub: 'método, erros e FAQ', value: '7 cap.', at: T.s(i + 1) + .35, bar: RED }] },
+  { type: 'cta', from: T.s(i + 2) - .15, cover: 'capa2.jpg', title: 'JOGOS COM IA 2.0', sub: 'do prompt ao frame', button, bAt: T.s(i + 2) + .45, small }];
 window.AD = {
   total: 30, skipCaption: [6, 7, 8],
   lines: window.TIMING.lines.map(l => l.text),
-  images: [...GAMES, 'capa2.jpg', 'antes.jpg', 'pecas.jpg', 'criaturas.jpg', 'tomo.png', 'party.jpg', 'fest.jpg', 'kart2.jpg'],
+  images: [...GAMES, 'capa2.jpg', 'antes.jpg', 'pecas.jpg', 'criaturas.jpg', 'tomo.png', 'party.jpg', 'kart2.jpg', 'atlas.jpg'],
   scenes: T => [
     { type: 'names', from: 0, end: T.s(1), head: [{ w: 'MUDA', at: -.3 }, { w: 'DE CARA?', at: T.w(0,3), color: GOLD }], items: [
       { img: 'antes.jpg', name: 'Imagem 1', at: 0 },
@@ -34,9 +38,11 @@ window.AD = {
     { type: 'trio', from: T.s(4) - .1, head: [{ w: 'MODELOS', at: T.w(4,5) }, { w: '3D', at: T.w(4,6), color: GOLD }], items: [
       { img: 'fest.jpg', label: 'BLENDER', at: T.w(4,3) - .1 },
       { img: 'kart2.jpg', label: '3D EM CÓDIGO', at: T.w(4,5), bg: '#f6f1e7' }] },
-    { type: 'shot', from: T.s(5) - .1, img: 'capa2.jpg', w: 820, cy: 920, z0: 1, z1: 1.06, rot: -2,
-      head: [{ w: 'PASSO A PASSO', at: T.w(5,1) }, { w: '+ PROMPTS', at: T.w(5,8), color: GOLD }] },
-    ...CTA(T, 6, 'GARANTA O SEU', 'Ebook em PDF · edição completa · link na descrição'),
+    { type: 'doc', from: T.s(5) - .1, bg: 'atlas.jpg', title: 'prompts.md', head: [{ w: 'PASSO A PASSO', at: T.w(5,1) }, { w: '+ PROMPTS', at: T.w(5,8), color: GOLD }], items: [
+      { text: 'Estilo fixo', sub: 'a mesma cara em toda imagem', at: T.w(5,3) },
+      { text: 'Cenários e mapas', sub: 'fundos prontos para o jogo', at: T.w(5,6), color: '#c79a6a' },
+      { text: 'Ícones e interface', sub: 'itens, botões e menus', at: T.w(5,9), color: RED }] },
+    ...CTA(T, 6, 'GARANTA O SEU', 'Ebook em PDF · edição completa'),
   ],
 };
 </script>
