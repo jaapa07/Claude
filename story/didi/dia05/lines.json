@@ -1,6 +1,6 @@
 {
   "titulo": "O e-mail que derrubou gigante",
-  "termometro": 2,
+  "termometro": 9,
   "engine": "chatterbox",
   "lang": "pt-br",
   "language_id": "pt",
@@ -38,36 +38,35 @@
       "voice": "didi",
       "text": "Um e-mail já derrubou a Microsoft.",
       "key": {
-        "Microsoft": "yellow"
+        "Microsoft": "red"
       },
-      "pause": 0.2,
-      "cena": "Didi na baia, falando com o Nando."
+      "pause": 0.35,
+      "cena": "Didi na mesa, olhar fixo na câmera."
     },
     {
       "voice": "nando",
-      "text": "Didi, e-mail não derruba nem a impressora.",
-      "pause": 0.4,
-      "cena": "[prova até 10s] A impressora apita ao fundo.",
-      "say": "Rá, rá, rá! Didi, e-mail não derruba nem a impressora.",
-      "emo": 0.8
+      "text": "Rá, rá! Didi, e-mail não derruba nem a impressora.",
+      "pause": 0.3,
+      "cena": "Nando rindo.",
+      "seed": 7,
+      "say": "Rá, rá! Didi, imêiu não derruba nem a impressora."
     },
     {
       "voice": "narrador",
       "text": "Segunda, 9h. O Valdecir manda um e-mail pra empresa inteira.",
-      "say": "Segunda, nove da manhã. O Valdecir manda um e-mail pra empresa inteira.",
-      "key": {
-        "inteira": "yellow"
-      },
-      "pause": 0.15
+      "say": "Segunda, nove horas. O Valdecir manda um e-mail pra empresa inteira.",
+      "pause": 0.2,
+      "cena": "Caixa de entrada: Para TODOS (300)."
     },
     {
       "voice": "valdecir",
       "text": "Assunto: lavem as canecas. Somos uma família.",
+      "say": "Assunto: lavem as canecas. Somos uma família.",
       "key": {
-        "família": "yellow"
+        "canecas": "yellow"
       },
       "pause": 0.3,
-      "cena": "Close no e-mail: 'Para: TODOS'."
+      "cena": "Valdecir na mesa, três canecas sujas."
     },
     {
       "voice": "narrador",
@@ -75,12 +74,14 @@
       "key": {
         "todos": "red"
       },
-      "pause": 0.15
+      "pause": 0.2,
+      "cena": "Close no botão RESPONDER A TODOS, cursor clica."
     },
     {
       "voice": "nando",
-      "text": "Me tira dessa lista.",
-      "pause": 0.15
+      "text": "Me tira dessa lista!",
+      "pause": 0.2,
+      "cena": "Nando digitando."
     },
     {
       "voice": "narrador",
@@ -89,18 +90,18 @@
       "key": {
         "300": "red"
       },
-      "pause": 0.4,
-      "cena": "Contador de e-mails disparando."
+      "pause": 0.3,
+      "cena": "Caixa de entrada inundando, contador subindo."
     },
     {
       "voice": "narrador",
       "text": "1997. Uma lista interna da Microsoft, com milhares de funcionários.",
       "say": "Mil novecentos e noventa e sete. Uma lista interna da Microsoft, com milhares de funcionários.",
       "key": {
-        "1997": "yellow"
+        "1997": "red"
       },
       "pause": 0.15,
-      "cena": "[VIRADA ~28s] Sépia: monitores de tubo."
+      "cena": "[VIRADA] Sépia: chuva de envelopes."
     },
     {
       "voice": "narrador",
@@ -108,69 +109,79 @@
       "key": {
         "travam": "red"
       },
-      "pause": 0.4
+      "pause": 0.35,
+      "cena": "Janela de erro: servidor não responde."
     },
     {
       "voice": "narrador",
-      "text": "Portanto, o Didi decide resolver.",
+      "text": "Portanto, a diretoria da Sinergia exige um culpado.",
       "key": {
-        "Portanto": "yellow"
+        "culpado": "red"
       },
-      "pause": 0.2
-    },
-    {
-      "voice": "didi",
-      "text": "Pessoal. Parem. De responder. A todos.",
-      "pause": 0.3,
-      "cena": "Didi digitando com raiva contida.",
-      "emo": 0.6
-    },
-    {
-      "voice": "narrador",
-      "text": "Ele respondeu a todos.",
-      "key": {
-        "todos": "red"
-      },
-      "pause": 0.5,
-      "cena": "Tela congela. Silêncio total."
+      "pause": 0.25,
+      "cena": "E-mail da diretoria. Valdecir e Nando viram pro Didi."
     },
     {
       "voice": "valdecir",
       "text": "Didi... foi você?",
-      "pause": 0.5,
-      "cena": "Valdecir na porta, com a TI atrás."
+      "say": "Didi... foi você?",
+      "pause": 0.35,
+      "cena": "Valdecir aponta.",
+      "seed": 11
     },
     {
       "voice": "didi",
-      "text": "Não. Foi o Nando.",
-      "pause": 0.3,
+      "text": "Eu só pedi pra pararem.",
+      "pause": 0.35,
       "emo": 0.35,
-      "cena": "Didi aponta pro Nando sem tirar o olho da tela."
-    },
-    {
-      "voice": "nando",
-      "text": "Não fui eu! Respondendo a todos.",
-      "key": {
-        "todos": "red"
-      },
-      "pause": 0.3,
-      "cena": "Nando digita desesperado; contador de e-mails explode."
+      "cena": "O e-mail do Didi: PAREM DE RESPONDER A TODOS, para TODOS (300)."
     },
     {
       "voice": "narrador",
-      "text": "Servidor da Sinergia: fora do ar. Canecas: sujas.",
+      "text": "O Didi foi desligado. Por e-mail. Com cópia pra empresa inteira.",
       "key": {
-        "sujas": "red"
+        "desligado": "red"
       },
-      "pause": 0.5,
-      "cena": "Tela azul no servidor. Corte seco pra pia cheia de canecas."
+      "pause": 0.3,
+      "cena": "E-mail do RH, carimbo DESLIGADO."
+    },
+    {
+      "voice": "narrador",
+      "text": "E 300 pessoas responderam a todos.",
+      "say": "E trezentas pessoas responderam a todos.",
+      "key": {
+        "300": "red"
+      },
+      "pause": 0.2,
+      "cena": "Inundação de RE: Sucesso na nova jornada!"
+    },
+    {
+      "voice": "nando",
+      "text": "Sucesso na nova jornada, Didi!",
+      "key": {
+        "jornada": "yellow"
+      },
+      "pause": 0.35,
+      "cena": "Nando digita feliz."
+    },
+    {
+      "voice": "valdecir",
+      "text": "Antes de sair... lava as canecas?",
+      "key": {
+        "canecas": "yellow"
+      },
+      "pause": 0.45,
+      "cena": "Valdecir estende três canecas pro Didi, que segura a caixa."
     },
     {
       "voice": "didi",
       "text": "Um e-mail já derrubou a Microsoft.",
+      "key": {
+        "Microsoft": "red"
+      },
       "pause": 0.3,
-      "cena": "[LOOP] Didi pra câmera. Mesma frase do início.",
-      "emo": 0.3
+      "emo": 0.3,
+      "cena": "[LOOP] Didi com a caixa na mesa, olha pra câmera."
     }
   ]
 }

@@ -1,0 +1,191 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Didi Analista — O e-mail que derrubou gigante</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+// Ep. 3 (ácido 9/10): o "responder a todos" das canecas vira caça ao culpado; o Didi é desligado por e-mail, com cópia pra todos.
+import * as S from '../../engine/stage.js';
+import { buildWorld, SEAT, thermo, sepia, pill, stamp } from '../world.js';
+const { THREE, clamp, lerp, ease, spring, hud, ruleSticker, chunkCaptions, drawCaptions, loadFonts } = S;
+S.LABELS.day = ''; S.LABELS.rule = 'PAUTA';
+const T = window.TIMING, LEVEL = 9;
+const w = (li, word, n = 0) => { const b = s => s.toLowerCase().replace(/[^\p{L}0-9]/gu, ''); let k = 0; for (const x of T.lines[li].words) if (b(x.w) === b(word) && k++ === n) return x.s; throw new Error(`word "${word}" not in line ${li}`); };
+const L0 = li => T.lines[li].words[0].s, LS = li => T.lines[li].start, LE = li => T.lines[li].end;
+const c = document.getElementById('film').getContext('2d');
+await loadFonts();
+const stage = S.createStage(document.getElementById('film'));
+const Wd = buildWorld(stage);
+const { didi, vald, nando, POSE, at: put, place } = Wd;
+const COVER = location.hash === '#cover';
+stage.renderer.toneMappingExposure = 0.95;
+const TOTAL = Math.max(60, T.voice_end + 2.0);
+
+// the moving box: a cardboard box on Didi's desk, from the firing on
+const BOX = new THREE.Group(); {
+  const mt = col => new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.3), mt('#c89a5b')); b.position.y = 0.14; b.castShadow = true; BOX.add(b);
+  const tape = new THREE.Mesh(new THREE.BoxGeometry(0.43, 0.012, 0.07), mt('#e3c48a')); tape.position.y = 0.285; BOX.add(tape);
+  const fl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.012, 0.14), mt('#b88a4d')); fl.position.set(0, 0.3, -0.2); fl.rotation.x = -0.9; BOX.add(fl);
+}
+BOX.position.set(-0.6, 0.76, 0.32); BOX.rotation.y = -0.35; BOX.scale.setScalar(0.75); Wd.office.add(BOX);
+
+const P = { didi: [-0.9, SEAT, -0.35], nando: [0.85, SEAT, -0.35], vald: [2.6, SEAT, -3.25] };
+const firedAt = () => w(12, 'desligado');
+function office(t, { d = POSE.desk, n = POSE.type(t), v = POSE.talk(t), who = [didi, nando, vald] } = {}) {
+  Wd.use('office'); place('office', ...who);
+  if (who.includes(didi)) put(didi, ...P.didi, d); if (who.includes(nando)) put(nando, ...P.nando, n); if (who.includes(vald)) put(vald, ...P.vald, v);
+  Wd.clock(9, Math.min(59, Math.floor(t / 1.2)));
+  BOX.visible = t >= firedAt();
+  const n2 = inboxCount(t);
+  for (const s of Wd.screens) { const g = s.g; g.fillStyle = '#f4f5f7'; g.fillRect(0, 0, 320, 192); g.fillStyle = '#2f6fd6'; g.fillRect(0, 0, 320, 40);
+    g.fillStyle = '#fff'; g.font = '700 22px Oswald'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('E-MAIL', 12, 21);
+    if (n2) { g.fillStyle = '#d93b30'; g.beginPath(); g.roundRect(200, 8, 110, 26, 13); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(String(n2), 255, 22); }
+    g.fillStyle = '#c9ced4'; for (let k = 0; k < 5; k++) g.fillRect(14, 56 + k * 26, 220 - (k % 2) * 60, 12); s.tx.needsUpdate = true; }
+}
+const lerp3 = (a, b, k) => a.map((x, i) => lerp(x, b[i], k));
+const CAM0 = [[-0.95, 1.2, 1.25], [-0.9, 1.0, -0.35], 46], CAM0b = [[-0.2, 1.55, 2.9], [-0.2, 0.95, -0.9], 60];
+
+// ---------- the inbox ----------
+const NAMES = [['Patrícia RH', 'PR', '#d86f9b'], ['Jorge Financeiro', 'JF', '#3f9e6e'], ['Suporte TI', 'TI', '#5b6270'], ['Carla Compras', 'CC', '#d18f1c'], ['Bruno Comercial', 'BC', '#2f6fd6'],
+  ['Lívia Jurídico', 'LJ', '#8a5a2b'], ['Marcos Logística', 'ML', '#c8372d'], ['Ana Marketing', 'AM', '#9b59b6'], ['Sr. Osvaldo', 'SO', '#14161b'], ['Estagiário 3', 'E3', '#16a3a8']];
+const FLOOD1 = ['Me tira dessa lista', 'Também quero sair', 'Quem me colocou aqui?', '+1', 'PAREM DE RESPONDER A TODOS', 'Alguém viu minha caneca?', 'Me tira também', 'Isso é golpe?'];
+const FLOOD2 = ['Sucesso na nova jornada!', 'Voa, Didi!', 'Quem é Didi?', '+1', 'Parabéns pela trajetória!', 'Vai fazer falta (quem?)', 'Sucesso!!', 'Somos uma família'];
+const flood1 = () => [LS(6), LE(6) + 0.3], flood2 = () => [LS(13), LE(13) + 0.3];
+function inboxCount(t) {
+  if (t < w(2, 'manda')) return 0;
+  const [a1, b1] = flood1(), [a2, b2] = flood2();
+  let n = 1 + (t >= w(4, 'todos') ? 1 : 0) + (t >= LS(5) ? 1 : 0) + Math.floor(298 * clamp((t - a1) / (b1 - a1)));
+  if (t >= LS(9)) n += 1; if (t >= LS(11)) n += 1; if (t >= LS(12)) n += 1;
+  n += Math.floor(300 * clamp((t - a2) / (b2 - a2)));
+  return n;
+}
+const txt = (s, x, y, font, fill, o = {}) => { c.font = font; c.textAlign = o.align || 'center'; c.textBaseline = 'middle'; if (o.stroke) { c.lineJoin = 'round'; c.lineWidth = o.stroke; c.strokeStyle = '#0b0c0f'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); };
+function avatar(x, y, r, ini, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); txt(ini, x, y + 2, `700 ${Math.round(r * 0.8)}px Oswald`, '#fff'); }
+// rows: newest first; n = how many replies have arrived (drives the scroll)
+function inbox(t, { subject, previews, n }) {
+  c.fillStyle = '#eef0f3'; c.fillRect(0, 0, 1080, 1920);
+  const rh = 150, y0 = 390, frac = n - Math.floor(n);
+  for (let r = -1; r < 11; r++) {
+    const i = Math.floor(n) - r; if (i < 0) continue;
+    const y = y0 + (r + frac) * rh; if (y > 1920) break;
+    const [name, ini, col] = NAMES[(i * 7) % NAMES.length], pv = previews[(i * 5) % previews.length];
+    c.fillStyle = '#ffffff'; c.fillRect(20, y, 1040, rh - 10);
+    c.fillStyle = '#2f6fd6'; c.beginPath(); c.arc(42, y + 70, 8, 0, 7); c.fill();
+    avatar(110, y + 70, 44, ini, col);
+    txt(name, 180, y + 38, '700 36px Oswald', '#14161b', { align: 'left' }); txt('agora', 1030, y + 38, '700 26px "JetBrains Mono"', '#8b93a3', { align: 'right' });
+    txt(subject, 180, y + 80, '700 28px "JetBrains Mono"', '#2b3a55', { align: 'left' }); txt(pv, 180, y + 116, '700 26px "JetBrains Mono"', '#6b7380', { align: 'left' });
+  }
+  c.fillStyle = '#eef0f3'; c.fillRect(0, 0, 1080, 250);
+  c.fillStyle = '#2f6fd6'; c.fillRect(0, 250, 1080, 120); txt('CAIXA DE ENTRADA', 40, 312, '700 48px Oswald', '#fff', { align: 'left' });
+  const cnt = inboxCount(t); c.fillStyle = '#d93b30'; c.beginPath(); c.roundRect(760, 280, 280, 64, 32); c.fill(); txt(cnt + ' não lidos', 900, 313, '700 34px "JetBrains Mono"', '#fff');
+}
+// one open e-mail; o.reply = 0..1 hover on "responder a todos", o.click = time since the click
+function mail(t, m, o = {}) {
+  c.fillStyle = 'rgba(8,9,12,0.6)'; c.fillRect(0, 0, 1080, 1920);
+  const y = 380 + 40 * (1 - clamp(spring((o.k ?? 1) * 1.4)));
+  c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(50, y, 980, 860, 28); c.fill();
+  c.fillStyle = '#2f6fd6'; c.beginPath(); c.roundRect(50, y, 980, 110, [28, 28, 0, 0]); c.fill(); txt(m.title || 'E-MAIL', 90, y + 56, '700 44px Oswald', '#fff', { align: 'left' });
+  avatar(130, y + 200, 52, m.ini, m.col);
+  txt(m.from, 210, y + 178, '700 44px Oswald', '#14161b', { align: 'left' });
+  txt('Para: ', 210, y + 232, '700 32px "JetBrains Mono"', '#6b7380', { align: 'left' });
+  c.fillStyle = o.toHL ? '#ffe1dd' : '#eef0f3'; c.beginPath(); c.roundRect(325, y + 210, 360, 46, 23); c.fill();
+  txt('TODOS (300)', 505, y + 234, '700 32px "JetBrains Mono"', o.toHL ? '#d93b30' : '#2b3a55');
+  c.fillStyle = '#e3e6eb'; c.fillRect(90, y + 290, 900, 4);
+  txt(m.subject, 90, y + 350, '700 50px Oswald', '#14161b', { align: 'left' });
+  m.body.forEach((s, i) => txt(s, 90, y + 450 + i * 62, '700 38px "JetBrains Mono"', '#2b3a55', { align: 'left' }));
+  if (m.buttons) {
+    const by = y + 730; [['Responder', 90, 250], ['Responder a todos', 360, 380], ['Encaminhar', 760, 230]].forEach(([s, x, wd], i) => {
+      const hot = i === 1 ? (o.reply || 0) : 0; c.fillStyle = hot ? `rgba(217,59,48,${0.25 + 0.75 * hot})` : '#eef0f3'; c.beginPath(); c.roundRect(x, by, wd, 90, 45); c.fill();
+      txt(s, x + wd / 2, by + 46, '700 34px Oswald', hot > 0.5 ? '#fff' : '#2b3a55'); });
+    if (o.cursor !== undefined) { const k = ease(clamp(o.cursor)), cx = lerp(820, 560, k), cy = lerp(y + 560, by + 60, k);
+      if (o.click > 0) { c.strokeStyle = `rgba(217,59,48,${1 - clamp(o.click * 2)})`; c.lineWidth = 8; c.beginPath(); c.arc(cx, cy, 30 + 120 * clamp(o.click * 2), 0, 7); c.stroke(); }
+      c.save(); c.translate(cx, cy); c.scale(2.2, 2.2); c.fillStyle = '#fff'; c.strokeStyle = '#14161b'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 34); c.lineTo(9, 26); c.lineTo(16, 40); c.lineTo(22, 37); c.lineTo(15, 23); c.lineTo(27, 23); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+  }
+}
+const MAIL_VALD = { from: 'Valdecir (coord.)', ini: 'VA', col: '#5b6270', subject: 'Lavem as canecas', body: ['Pessoal,', 'a pia não é depósito.', 'Lavem as canecas.', '', 'Somos uma família ♥'], buttons: true };
+const MAIL_DIDI = { from: 'Didi Analista', ini: 'DA', col: '#2f6fd6', subject: 'RE: RE: RE: Lavem as canecas', body: ['PAREM.', 'DE.', 'RESPONDER.', 'A TODOS.'] };
+const MAIL_DIR = { title: 'URGENTE', from: 'Diretoria', ini: 'DR', col: '#14161b', subject: 'Quem foi?', body: ['O servidor caiu.', 'Queremos um nome', 'até as 10h.'] };
+const MAIL_RH = { title: 'COMUNICADO', from: 'RH Sinergia', ini: 'RH', col: '#d86f9b', subject: 'Desligamento: Didi Analista', body: ['Comunicamos o desligamento', 'do colaborador Didi Analista.', 'Agradecemos a parceria!', '', 'Somos uma família ♥'] };
+
+// the real fact: a storm of envelopes, then the server gives up
+function storm(t) {
+  c.fillStyle = '#1a1c22'; c.fillRect(0, 0, 1080, 1920);
+  const u = t - LS(7), n = Math.min(260, Math.floor(20 + u * 40));
+  for (let i = 0; i < n; i++) {
+    const h = ((i * 2654435761) >>> 0) / 4294967296, h2 = ((i * 40503 + 7) % 997) / 997;
+    const x = h * 1080, y = ((h2 * 1920 + (u + h) * (300 + 500 * h)) % 2100) - 120, r = (h - 0.5) * 0.8, s = 0.6 + h2 * 0.9;
+    c.save(); c.translate(x, y); c.rotate(r); c.scale(s, s); c.fillStyle = '#f4f1ea'; c.fillRect(-60, -40, 120, 80); c.strokeStyle = '#8b93a3'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(-60, -40); c.lineTo(0, 8); c.lineTo(60, -40); c.stroke(); c.restore();
+  }
+  const ky = clamp((t - LS(7)) * 2.5); if (ky > 0 && t < LS(8)) { c.save(); c.globalAlpha = ky; txt('1997', 540, 960, `700 ${Math.round(250 + 30 * (1 - ky))}px Oswald`, '#ffffff', { stroke: 22 }); c.restore(); }
+  const ke = clamp((t - w(8, 'travam') + 0.15) * 3);
+  if (ke > 0) { const sh = t - w(8, 'travam') < 0.5 ? 10 * Math.sin(t * 90) : 0; c.save(); c.globalAlpha = ke; c.translate(sh, 0);
+    c.fillStyle = '#f4f1ea'; c.beginPath(); c.roundRect(110, 740, 860, 420, 22); c.fill(); c.fillStyle = '#c8372d'; c.beginPath(); c.roundRect(110, 740, 860, 100, [22, 22, 0, 0]); c.fill();
+    txt('ERRO', 160, 792, '700 52px Oswald', '#fff', { align: 'left' }); txt('O servidor de e-mail', 540, 930, '700 54px Oswald', '#14161b'); txt('NÃO RESPONDE', 540, 1010, '700 78px Oswald', '#c8372d');
+    c.fillStyle = '#d9dde3'; c.beginPath(); c.roundRect(700, 1070, 230, 66, 33); c.fill(); txt('OK', 815, 1104, '700 38px Oswald', '#14161b'); c.restore(); }
+}
+
+// ---------- the shot list ----------
+const SH = [], at = (t0, f, o = {}) => SH.push([t0, f, o]);
+const NOTURN = { facing: 0, armL: [0.9, -1.2], armR: [-0.9, 1.2] };
+at(0, (t, u) => { office(t); const k = ease(u / 2.0); stage.aim(lerp3(CAM0[0], CAM0b[0], k), lerp3(CAM0[1], CAM0b[1], k), lerp(CAM0[2], CAM0b[2], k)); });
+at(LS(1), (t, u) => { office(t, { n: POSE.laugh(t) }); stage.aim([0.5, 1.15, 1.1], [0.85, 0.95, -0.35], 46); });
+at(w(1, 'impressora') - 0.2, (t, u) => { office(t, { n: POSE.laugh(t), v: POSE.laugh(t) }); stage.aim([2.45, 1.15, -1.45], [2.6, 1.0, -3.25], 50); });
+at(LS(2), (t, u) => { office(t, { v: POSE.type(t) }); const k = ease(u / 2); stage.aim(lerp3([0.4, 2.0, 3.0], [0.9, 1.7, 1.6], k), [1.2, 0.95, -1.6], 62); });
+at(w(2, 'manda'), (t, u) => { office(t, { v: POSE.type(t) }); stage.aim(...CAM0); }, { mail: t => [MAIL_VALD, { k: t - w(2, 'manda') }] });
+at(LS(3), (t, u) => { office(t, { v: POSE.talk(t) }); stage.aim([1.75, 1.15, -1.85 - u * 0.05], [2.2, 0.85, -2.6], 50); }, { sticker: ['LAVEM AS', 'CANECAS'] });
+at(LS(4), (t, u) => { office(t); stage.aim(...CAM0); }, { mail: t => [MAIL_VALD, { cursor: (t - LS(4)) / Math.max(0.4, w(4, 'todos') - LS(4)), reply: clamp((t - w(4, 'todos') + 0.4) * 3), click: t - w(4, 'todos') }] });
+at(LS(5), (t, u) => { office(t, { n: { ...POSE.type(t * 1.6), mood: 'angry' } }); stage.aim([0.5, 1.15, 1.1 - u * 0.08], [0.85, 0.95, -0.35], 44); });
+at(LS(6), (t, u) => { office(t); }, { inbox: t => ({ subject: 'RE: RE: Lavem as canecas', previews: FLOOD1, n: 3 + 40 * ease(clamp((t - flood1()[0]) / (flood1()[1] - flood1()[0]))) }) });
+at(LS(7), (t, u) => { office(t); }, { storm: true, fact: true, sepia: () => 1 });
+at(LS(9), (t, u) => { office(t); stage.aim(...CAM0); }, { mail: t => [MAIL_DIR, { k: t - LS(9) }], sepia: t => 1 - clamp((t - LS(9)) / 0.35) });
+at(w(9, 'culpado'), (t, u) => { const tn = clamp((t - w(9, 'culpado')) * 3); office(t, { n: { facing: tn > 0.5 ? -1 : 0, mood: 'smug' }, v: { facing: tn > 0.5 ? -1 : 0, mood: 'angry', armL: [0.9, -1.2], armR: [-0.9, 1.2] } }); stage.aim([0.6, 1.75, 2.6 - u * 0.1], [0.7, 0.9, -1.4], 62); });
+at(LS(10), (t, u) => { office(t, { v: { ...POSE.point, mood: 'angry' } }); stage.aim([2.6, 1.15, -1.7 - u * 0.08], [2.6, 0.98, -3.25], 44); });
+at(LS(11), (t, u) => { office(t, { d: { ...NOTURN, mood: 'smug' } }); stage.aim([-0.9, 1.1, 0.95 - u * 0.05], [-0.9, 0.97, -0.35], 40); });
+at(w(11, 'pedi'), (t, u) => { office(t); stage.aim(...CAM0); }, { mail: t => [MAIL_DIDI, { k: 1, toHL: true }] });
+at(LS(12), (t, u) => { office(t); stage.aim(...CAM0); }, { mail: t => [MAIL_RH, { k: t - LS(12), toHL: t >= w(12, 'Com') }], stamps: t => [[w(12, 'desligado'), 'DESLIGADO', 540, 980]] });
+at(LS(13), (t, u) => { office(t); }, { inbox: t => ({ subject: 'RE: Desligamento: Didi Analista', previews: FLOOD2, n: 2 + 40 * ease(clamp((t - flood2()[0]) / (flood2()[1] - flood2()[0]))) }) });
+at(LS(14), (t, u) => { office(t, { n: { ...POSE.type(t * 1.4), mood: 'laugh' } }); stage.aim([0.5, 1.15, 1.1 - u * 0.06], [0.85, 0.95, -0.35], 44); });
+at(LS(15), (t, u) => { office(t, { v: { ...POSE.hand, mood: 'smug', sweat: false } }); stage.aim([2.45, 1.2, -1.6 - u * 0.05], [2.6, 0.72, -3.25], 50); }, { sticker: ['ANTES DE SAIR', 'LAVA AS CANECAS?'] });
+at(w(15, 'canecas'), (t, u) => { office(t, { d: { ...NOTURN, mood: 'sad' } }); stage.aim([-0.7, 1.22, 1.15 - u * 0.05], [-0.8, 0.92, -0.2], 54); });
+// the end: Didi and the box; the camera slides back to the opening frame
+at(LS(16), (t, u) => { office(t, { d: { ...NOTURN, mood: 'smug' } }); const k = ease((t - LS(16)) / (TOTAL - LS(16))); stage.aim(lerp3([-0.9, 1.1, 0.95], CAM0[0], k), lerp3([-0.9, 0.97, -0.35], CAM0[1], k), lerp(40, CAM0[2], k)); });
+
+// ---------- the overlay ----------
+const clock = t => `9:${String(Math.min(59, Math.floor(t / 1.2))).padStart(2, '0')}`;
+const CHUNKS = chunkCaptions(T); window.CHUNKS = CHUNKS;
+window.TOTAL = TOTAL;
+window.seek = t => {
+  if (COVER) return cover();
+  let i = 0; while (i + 1 < SH.length && t >= SH[i + 1][0]) i++;
+  const [t0, f, o] = SH[i]; f(t, t - t0);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.35 });
+  if (o.inbox) inbox(t, o.inbox(t));
+  if (o.storm) storm(t);
+  if (o.mail) { const [m, mo] = o.mail(t); mail(t, m, mo); }
+  if (o.stamps) for (const [ts, s, x, y] of o.stamps(t)) if (t >= ts) stamp(c, s, x, y, (t - ts) * 2, '#d93b30');
+  if (o.sticker) ruleSticker(c, '', o.sticker, spring((t - t0) * 1.4), 1000);
+  sepia(c, o.sepia ? o.sepia(t) : 0);
+  if (o.fact) pill(c, 'FATO REAL', 330, '#8a5a2b', clamp((t - LS(7)) * 3));
+  if (!o.inbox && !o.mail && !o.fact) hud(c, 'SEGUNDA', clock(t));
+  thermo(c, LEVEL);
+  drawCaptions(c, CHUNKS, t);
+};
+function cover() {
+  const tt = LS(12) + 2.5; office(tt); stage.aim(...CAM0); stage.draw(tt, { vignette: 0.35, bloomStrength: 0.35 });
+  mail(tt, MAIL_RH, { k: 1, toHL: true }); stamp(c, 'DESLIGADO', 540, 980, 1, '#d93b30');
+  thermo(c, LEVEL); pill(c, 'DIDI ANALISTA', 330);
+  c.save(); c.fillStyle = 'rgba(8,9,12,0.7)'; c.fillRect(0, 1330, 1080, 330); c.restore();
+  txt('RESPONDER', 540, 1410, '700 130px Oswald', '#ffffff', { stroke: 16 }); txt('A TODOS', 540, 1560, '700 140px Oswald', '#ff5a4f', { stroke: 16 });
+}
+window.seek(0);
+window.READY = true;
+</script>
+</body></html>

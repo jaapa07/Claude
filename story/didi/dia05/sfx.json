@@ -1,0 +1,122 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "sfx": [
+  {
+   "at": 0.1,
+   "type": "click",
+   "vol": 0.3
+  },
+  {
+   "at": "Microsoft@0",
+   "type": "sting",
+   "vol": 0.3
+  },
+  {
+   "at": "impressora@1",
+   "type": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "at": "manda@2",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "canecas@3",
+   "type": "drip",
+   "vol": 0.5
+  },
+  {
+   "at": "todos@4",
+   "type": "click",
+   "vol": 0.9
+  },
+  {
+   "at": "lista@5",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "300@6",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "300@6+0.3",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "300@6+0.6",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "300@6+0.9",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "1997@7",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "travam@8",
+   "type": "hit",
+   "vol": 0.8
+  },
+  {
+   "at": "travam@8+0.05",
+   "type": "alarm",
+   "vol": 0.4
+  },
+  {
+   "at": "culpado@9",
+   "type": "heartbeat",
+   "vol": 0.7
+  },
+  {
+   "at": "você@10",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "desligado@12",
+   "type": "hit",
+   "vol": 1.0
+  },
+  {
+   "at": "desligado@12+0.05",
+   "type": "boom",
+   "vol": 0.6
+  },
+  {
+   "at": "300@13",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "300@13+0.3",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "300@13+0.6",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "jornada@14",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "canecas@15",
+   "type": "drip",
+   "vol": 0.6
+  }
+ ]
+}

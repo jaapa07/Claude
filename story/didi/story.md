@@ -53,7 +53,7 @@ Alterne os níveis e mantenha a média da semana perto de 5. Mostre o termômetr
 | Pasta | Título | Nível | Fato real (conferir fonte) |
 |---|---|---|---|
 | `dia04/` | A reunião e a bexiga | 🟡 5 | A Justiça do Trabalho já condenou empresas por restringir a ida ao banheiro |
-| `dia05/` | O e-mail que derrubou gigante | 🟢 2 | 1997: o "responder a todos" que travou o e-mail interno da Microsoft (lista Bedlam DL3) |
+| `dia05/` | O e-mail que derrubou gigante | 🔴 9 | 1997: o "responder a todos" que travou o e-mail interno da Microsoft (lista Bedlam DL3). Na Sinergia, o Didi pede pra pararem e é desligado por e-mail, com cópia pra todos |
 | `dia06/` | O inventor da baia | 🔴 8 | Robert Propst criou o Action Office (anos 60), que virou o cubículo, e depois criticou o resultado |
 | `dia07/` | O relógio do joalheiro | 🔴 7 | 1888: Willard Bundy, joalheiro de Auburn (NY), patenteia o relógio de ponto |
 | `dia08/` | A família reestruturada | 🔴 9 | 2021: uma empresa americana de financiamento imobiliário demitiu cerca de 900 funcionários numa única chamada de vídeo |
