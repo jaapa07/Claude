@@ -9,7 +9,7 @@ function actor(o){
  let a=o===p?hero:o.id,d=o===p?dir:o.d,f=o===p?frame():o.f
  shadow(o.x,o.y,30);c.globalAlpha=o===p?(immune>0&&sin(clock*24)>0?.55:1):.63
  if(o!==p){fade(o.x,o.y-38,72,colors[a]+'bb');textAt('ECO',o.x,o.y-106,colors[a])}
- c.drawImage(img,176*f,(a*8+d)*176,176,176,o.x-64,o.y-110+sin(clock*3)*1.6,128,128);c.globalAlpha=1
+ c.drawImage(img,176*f,(a*8+d)*176,176,176,o.x-64,o.y-110+sin(clock*3)*1.6-(o===p?lift():0),128,128);c.globalAlpha=1
 }
 function beast(o){
  let n=o.kind,r=o.boss?155:77,x=o.x,y=o.y+sin(clock*4+o.kind)*5
@@ -17,6 +17,7 @@ function beast(o){
  if(o.wolf)wolfLook(o,x,y,r)
  c.drawImage(beasts,n%4*288,Math.floor(n/4)*288,288,288,x-r/2,y-r*.9,r,r)
  c.globalAlpha=1;box(x-r*.35,y-r-3,r*.7,7,'#182238');box(x-r*.35,y-r-3,r*.7*o.life/o.max,6,o.slow>0?'cyan':'#ff6868')
+ oval(x+r*.35+10,y-r,7,7,'#102038');oval(x+r*.35+10,y-r,5,5,colors[weak[n]])
  if(o.boss)textAt(worlds[realm][1]+(o.wolf?' · Fase '+o.phase:''),x,y-r-12,'#ffebae',18)
 }
 function floorSymbols(){
@@ -45,7 +46,7 @@ function floorSymbols(){
   oval(x,y,45,45,q.ok?'#107d54cf':'#173144ba');circle(x,y,44,col,4);circle(x,y,36,col,1)
   textAt(q.ok?'✓':mode===5?'◆':mode===3?'✦':mode===7?String(points.indexOf(q)+1):names[q.id],x,y+6,col,mode===5||mode===3?30:17);c.globalAlpha=1
  }
- storyFloor()
+ storyFloor();trioFloor()
  for(let q of marks){oval(q.x,q.y,q.r,q.r,'#ff281c44');circle(q.x,q.y,q.r,'#ff7762');circle(q.x,q.y,q.r*(1-q.left/q.total),'#fff0c3',2)}
 }
 function minimap(){
@@ -64,7 +65,7 @@ function minimap(){
 function draw(){
  c.setTransform(cv.width/w,0,0,cv.height/h,0,0);c.save();c.translate(w*.5,h*.55);c.scale(z,z);c.translate(-p.x,-p.y)
  floor();floorSymbols()
- for(let o of [...stuff,...decor,...liveDecor(),...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
+ for(let o of [...stuff,...decor,...liveDecor(),...trioDecor(),...npcs,...echoes,...mobs,p].sort((a,b)=>a.y-b.y)){
   if(abs(o.x-p.x)>w/z*.5+160||abs(o.y-p.y)>h/z*.6+300)continue
   if(o.piece)drawPiece(o)
   else if(o.npc)villager(o)
@@ -84,6 +85,7 @@ function draw(){
 function hint(){
  let next=points.find(q=>!q.ok)
  if(!active&&story[state.stage]&&!ready()&&npcs.some(n=>dist(p,n)<135))return 'Converse com Iara para ouvir as pistas.'
+ if(!active&&trioHint())return trioHint()
  if(!active)return ready()?'Vá até a saída azul e vença o desafio final.':'Siga as pontes até os pontos amarelos. Roxo vale ouro extra.'
  if(mode===10){
   let left=ice.filter(s=>!s.ok).length
@@ -108,5 +110,7 @@ function hud(){
  $('count').textContent='◆ '+a.filter(o=>o.done).length+'/'+a.length+' · '+state.gold+' ¤'
  $('fill').style.width=100*hp/maxHP()+'%'
  $('notice').hidden=clock>until;$('quest').textContent=hint()
+ let kids=$('party').children,near=mobs.reduce((b,m)=>!b||dist(m,p)<dist(b,p)?m:b,null),eff=near&&dist(near,p)<450?weak[near.kind]:-1
+ if(kids)[...kids].forEach((b,j)=>b.classList.toggle('eff',j===eff))
  $('pulse').style.opacity=cd>0?.55:1;$('dash').style.opacity=dashCD>0?.48:1
 }

@@ -30,7 +30,9 @@ function pause(){
 function pauseReturn(){paused=false;pause()}
 function guide(back){
  page('Um trio, uma memória','Controles e ecos','Mova com WASD, setas ou direcional. Espaço usa o pulso. Shift esquiva. Troque pelos retratos ou 1, 2, 3. Nos desafios, a troca cria um eco que repete até 15 s de movimentos e pulsos. Troque em cima do selo correto para fixar o eco. Saia da ilha para reiniciar a prova. M abre o menu.',back,'Voltar')
- btn('Aqua desacelera. Faísca queima. Vento empurra. Misture pulsos no mesmo inimigo. Quatro combos ativam Eclipse.',back,false,true)
+ btn('Aqua desacelera. Faísca queima. Vento empurra. Misture pulsos no mesmo inimigo. Quatro combos ativam Eclipse. Os três elementos no mesmo alvo em 2,7 s causam a Trindade.',back,false,true)
+ btn('O ponto colorido na barra de vida e o retrato aceso mostram o herói eficaz (×1,5). Cada criatura resiste a outro elemento (×0,6).',back,false,true)
+ btn('Esquivas: Aqua desacelera ao redor, Faísca deixa brasas e Vento vai mais longe e desfaz projéteis. No mapa, Aqua congela lagos, Faísca queima espinhos e Vento gira moinhos.',back,false,true)
  btn(state.easy?'Dificuldade atual • leve':'Dificuldade atual • normal',()=>{state.easy=!state.easy;hp=maxHP();guide(back)},false,true)
  btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;guide(back)},false,true)
 }

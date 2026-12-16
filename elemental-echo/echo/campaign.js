@@ -26,7 +26,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{saveOK
 function maxHP(){return 8+state.up[0]*2+(state.easy?6:0)}
 function at(o,x=0,y=0){return {x:o.x+x,y:o.y+y}}
 function inside(x,y){return rooms.some(o=>hypot((x-o.x)/300,(y-o.y)/290)<1)||roads.some(([a,b,u,v])=>x>=min(a,u)-42&&x<=max(a,u)+42&&y>=min(b,v)-42&&y<=max(b,v)+42)}
-function free(x,y){return (inside(x,y)||onIce(x,y))&&!stuff.some(o=>hypot(x-o.x,(y-o.y)*1.4)<o.r)&&!blocked(x,y)}
+function free(x,y){return (inside(x,y)||onIce(x,y))&&!stuff.some(o=>hypot(x-o.x,(y-o.y)*1.4)<o.r)&&!blocked(x,y)&&!thornAt(x,y)}
 function pick(n){return Math.floor(rnd()*n)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=pick(i+1);[a[j],a[i]]=[a[i],a[j]]}return a}
 function generate(index){
@@ -59,10 +59,11 @@ function generate(index){
  }
  portal=rooms[exit];portal.end=true
  dress(index)
+ trioKeys(index)
  author(index)
 }
 function resetAction(){
- active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
+ active=null;points=[];mobs=[];shots=[];marks=[];trail=[];echoes=[];rings=[];fx=[];ice=[];frost=[];embers=[];walk=dir=cd=dashCD=dashTime=immune=charge=combo=0;lastCombo=-10
 }
 function start(){
  if(state.stage>=384)return finale()

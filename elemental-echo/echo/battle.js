@@ -34,7 +34,7 @@ function select(i){
   echoes.push({...p,id:hero,d:dir,f:0,rec,k:0,wait:0,duration:max(.65,clock-rec[0].time),fixed:!!pad&&(mode===0||mode===11)})
   trail=[]
  }
- hero=i;cd=0;tone(380+i*120);party()
+ hero=i;cd=0;tone(380+i*120);party();bark(i)
 }
 function attack(){if(!paused&&cd<=0){cd=.53-state.up[2]*.016;cast(p,hero,false);prev=true}}
 function cast(o,i,ghost){
@@ -49,18 +49,18 @@ function cast(o,i,ghost){
    burst(m,'#ffe798');say(['Vapor','Vapor','Nevasca','Tornado solar'][m.tag+i]+' · combo '+combo,1)
    if(combo%4===0){hp=min(maxHP(),hp+2);for(let q of mobs)hurt(q,7,-1);burst(p,'#ffffff');say('Eclipse · cura e dano em área',1.5)}
   }
-  m.tag=i;m.age=clock;m.hit=.15
+  m.tag=i;m.age=clock;m.hit=.15;markHit(m,i)
   hurt(m,([3,4,2.7][i]+state.up[1]*.42+(mix?5:0))*(ghost?.67:1),i)
   if(i===0)m.slow=2.6
   if(i===1)m.burn=2
   if(i===2){for(let q of shots)if(dist(q,o)<range)q.dead=true;let d=max(1,dist(m,o));m.x+=25*(m.x-o.x)/d;m.y+=25*(m.y-o.y)/d}
  }
- iceCast(o,i,range)
+ iceCast(o,i,range);trioCast(o,i,range)
  if(mode===6&&active)for(let q of points)if(q.id===i&&dist(q,o)<83&&!q.ok){q.ok=true;burst(q,colors[i]);tone(660)}
 }
 function dodge(){
  if(paused||dashCD>0)return
- dashCD=1.5;dashTime=.17;immune=max(immune,.42);dx=-sin(dir*tau/8);dy=cos(dir*tau/8);burst(p,colors[hero])
+ dashCD=1.5;dashTime=.17;immune=max(immune,.42);dx=-sin(dir*tau/8);dy=cos(dir*tau/8);burst(p,colors[hero]);signature()
 }
 function damage(n){
  if(immune>0)return
@@ -134,6 +134,7 @@ function objective(dt){
 function step(dt){
  clock+=dt;stageTime+=dt;state.seconds+=dt;immune-=dt;cd-=dt;dashTime-=dt;dashCD-=dt
  if(clock-lastCombo>5)combo=0
+ if(flight){fly(dt);trioTick(dt);rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud();return}
  let x=sx+ +!!(keys.d||keys.arrowright)-!!(keys.a||keys.arrowleft),y=sy+ +!!(keys.s||keys.arrowdown)-!!(keys.w||keys.arrowup),r=hypot(x,y)
  if(r>.14){dir=(round(atan2(-x,y)*8/tau)+8)%8;walk+=dt*13}else walk=0
  let k=dt*236/max(1,r)*groundSpeed(),u=dashTime>0?dx*dt*705:r>.14?x*k:0,v=dashTime>0?dy*dt*705:r>.14?y*k:0
@@ -144,6 +145,6 @@ function step(dt){
   if(o&&(!o.end||ready()))begin(o)
  }
  if(active){tickEcho(dt);realmPattern(dt);enemies(dt);if(active)objective(dt)}
- storyTick(dt)
+ storyTick(dt);trioTick(dt)
  rings=rings.filter(q=>(q.age+=dt)<.37);fx=fx.filter(q=>(q.r+=dt*125)<68);hud()
 }

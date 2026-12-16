@@ -20,6 +20,13 @@ Os setores 5 a 8 da campanha (Missão 2) agora são feitos à mão. Iara, a vigi
 
 Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto. Um baú dourado marca a ilha e se abre quando a prova é concluída. A ilha central da missão é a aldeia de Iara, com taverna, loja de poções, forja, torre do relógio, poço, feira e quadro de avisos. As saídas usam portais diferentes por reino, os selos do Ritual viram altares dos três elementos e cada reino ganhou vegetação própria.
 
+## O trio elemental
+
+- **Fraquezas.** Cada criatura é fraca a um herói (×1,5) e resiste a outro (×0,6). O ponto colorido ao lado da barra de vida e o retrato aceso com ×1,5 mostram quem é eficaz contra o inimigo mais próximo.
+- **Trindade.** Acerte o mesmo alvo com Aqua, Faísca e Vento em até 2,7 s para causar dano extra em área e desacelerar. Os ecos contam, então um eco pulsando ajuda a fechar a Trindade.
+- **Esquivas próprias.** A de Aqua desacelera os inimigos próximos. A de Faísca deixa brasas que queimam. A de Vento vai mais longe, dura mais e desfaz projéteis.
+- **Chaves do mapa (a partir da Missão 3).** Cada setor tem espinhos sobre uma ponte, que só o pulso de Faísca queima, e um lago raso, que o pulso de Aqua congela e transforma em atalho. Também tem um moinho parado: o pulso de Vento faz girar, e a corrente verde leva o grupo voando até perto da saída. Essas mudanças valem até você sair do setor.
+
 ## Controles
 
 - WASD ou setas para andar. Espaço dispara o pulso e pode ser mantido pressionado. Shift esquiva. M abre o menu.

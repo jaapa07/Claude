@@ -7,7 +7,7 @@ button:active{transform:translateY(2px)}header,footer,#notice,#stick,#pulse,#gui
 header{top:max(14px,env(safe-area-inset-top));left:4%;display:flex;gap:8px;align-items:center}
 small{display:block;color:#ffdd83;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}b{font-size:19px}#count{color:#ffdf78}#hp{color:#ff7674;letter-spacing:3px;font-size:19px}
 footer{display:flex;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:8px}
-footer button{padding:4px 14px 4px 4px;display:flex;align-items:center;gap:3px}footer img{width:47px;height:49px;object-fit:cover}button.sel{border:2px solid #ffdc77;background:#27465d;color:#ffe59e}
+footer button{padding:4px 14px 4px 4px;display:flex;align-items:center;gap:3px}footer img{width:47px;height:49px;object-fit:cover}button.sel{border:2px solid #ffdc77;background:#27465d;color:#ffe59e}footer button.eff{box-shadow:0 0 0 3px #fff3,0 0 16px 4px #ffe27acc}footer button.eff::after{content:'×1,5';font-size:11px;color:#ffe27a;margin-left:4px}
 #notice{left:50%;top:25%;transform:translateX(-50%);pointer-events:none;max-width:90%;width:max-content;text-align:center;background:#112538e8;border-radius:24px;padding:9px 18px}
 #guide{left:3%;bottom:24px;font-size:13px;background:#10253ac9;padding:9px;border-radius:10px}
 #pulse{right:5%;bottom:8%;width:84px;height:84px;border-radius:50%;border:3px solid #f9dd8c;background:radial-gradient(#4aaec1,#21506e);font-size:26px;padding:0}
@@ -24,4 +24,4 @@ dialog{padding:0;max-height:90dvh;overflow:auto;width:min(480px,94vw);box-shadow
 <div id="quest"></div><div id="notice" hidden></div><div id="stick"><div id="nub"></div></div><button id="pulse">✦<small>Pulso</small></button><button id="dash">Esquiva</button><footer id="party"></footer>
 <dialog id="modal"><canvas id="banner" width="720" height="284"></canvas><div id="inner"><small id="sub"></small><h2 id="title"></h2><p id="help"></p><div id="maps"></div><button id="resume">Jogar</button></div></dialog>
 <input hidden type=file id="file" accept=".json">
-<script src="art.js"></script><script src="assets.js"></script><script src="campaign.js"></script><script src="alvorada.js"></script><script src="realms.js"></script><script src="battle.js"></script><script src="view.js"></script><script src="input.js"></script><script src="game.js"></script></html>
+<script src="art.js"></script><script src="assets.js"></script><script src="campaign.js"></script><script src="alvorada.js"></script><script src="trio.js"></script><script src="realms.js"></script><script src="battle.js"></script><script src="view.js"></script><script src="input.js"></script><script src="game.js"></script></html>

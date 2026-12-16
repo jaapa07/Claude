@@ -1,7 +1,7 @@
 // Run from any directory with Node.js 18+.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
 const folder=path.join(__dirname,'../echo')
-const code=['art','assets','campaign','alvorada','realms','battle','view'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
+const code=['art','assets','campaign','alvorada','trio','realms','battle','view'].map(n=>fs.readFileSync(path.join(folder,n+'.js'),'utf8')).join('\n')
 const sandbox={console,document:{createElement:()=>({}),getElementById:()=>({getContext:()=>({}),style:{}})},Image:class{},assert:require('node:assert/strict')}
 vm.runInNewContext(code+'\n('+checks.toString()+')()',sandbox)
 function checks(){
@@ -27,6 +27,9 @@ function checks(){
    if(o.required)total++
    if(!o.end){o.done=true;openBridge(o)}
   }
+  // Espinhos bloqueiam, mas Faísca sempre pode queimar: a ponte fica livre depois.
+  for(let t of thorns){assert(!free(t.x,t.y),'Thorns block at '+n);t.burnt=true}
+  if(n>=8&&!story[n])assert(thorns.length===1&&(shortcut||roads.length===12),'Trio keys at '+n)
   for(let [x,y,u,v] of roads)for(let j=0;j<=40;j++)assert(free(x+(u-x)*j/40,y+(v-y)*j/40),'Bridge blocked at '+n)
   assert(ready())
  }
@@ -82,7 +85,7 @@ function checks(){
  hurt(m,m.max,0);assert(m.life>0&&m.life<m.max/2,'Phase 1 cannot skip phase 2')
  enemies(.02);assert(m.phase===2&&m.armor===3&&mobs.length===3,'Howl, armor and cubs')
  m.inv=0;let l=m.life;hurt(m,9,0);hurt(m,9,2);assert.equal(m.life,l,'Armor blocks Aqua and Vento')
- for(let i=0;i<3;i++)hurt(m,4,1);assert(m.armor===0&&m.stun>0);hurt(m,4,0);assert.equal(m.life,l-6,'Stunned wolf takes 150%')
+ for(let i=0;i<3;i++)hurt(m,4,1);assert(m.armor===0&&m.stun>0);hurt(m,4,2);assert.equal(m.life,l-6,'Stunned wolf takes 150%')
  for(let i=0;i<200;i++)enemies(.02);assert(m.stun<=0&&m.armor===2,'Armor regrows after stun')
  for(let q of mobs)q.life=0;enemies(.02);objective(.02)
  assert.equal(state.stage,8);assert.equal(state.cleared.length,0)
@@ -103,4 +106,30 @@ function checks(){
  }
  for(let n=0;n<384;n+=7){state=blank();state.stage=n;generate(n);assert(decor.every(o=>o.r===0||story[n]),'Only village pieces collide');assert(decor.length>=24)}
  console.log('Village and decor placement OK')
+ // Trio: chaves do mundo, afinidades, Trindade e esquivas.
+ let mills=0
+ for(let n=8;n<384;n++){
+  state=blank();state.stage=n;generate(n)
+  if(!mill)continue
+  mills++;assert(free(mill.lift.x,mill.lift.y)&&free(mill.to.x,mill.to.y),'Windmill path at '+n);assert(dist(mill.to,portal)>207);let src=rooms[mill.room];assert(dist(mill.lift,src)>207,'Updraft outside the challenge trigger')
+ }
+ assert(mills>250,'Most sectors get a windmill: '+mills)
+ state=blank();state.stage=60;generate(60);resetAction();paused=false;hp=maxHP()
+ let t=thorns[0];p=at(t,-t.dx*150,-t.dy*150)
+ cast(p,0,false);cast(p,2,false);assert(!t.burnt,'Only Faísca burns thorns');cast(p,1,false);assert(t.burnt&&free(t.x,t.y))
+ let sc=shortcut;assert(!free(sc.x,sc.y));p=at(sc,-sc.dx*120,-sc.dy*120);cast(p,1,false);assert(!sc.ok);cast(p,0,false);assert(sc.ok&&free(sc.x,sc.y),'Aqua freezes the shortcut')
+ for(let n=60;!mill;n++){state.stage=n;generate(n)}resetAction();paused=false
+ p=at(mill,0,90);cast(p,0,false);assert(mill.spin<=0);cast(p,2,false);assert(mill.spin>0,'Vento spins the windmill')
+ p=at(mill.lift);step(.02);assert(flight,'Updraft launches');for(let i=0;i<80&&flight;i++){clock+=.02;step(.02)}
+ assert(!flight&&dist(p,mill.to)<1,'Flight lands next to the exit')
+ let mob={x:0,y:0,kind:0,life:50,max:50,slow:0,burn:0,tag:-1,age:0,hit:0}
+ hurt(mob,10,1);assert.equal(mob.life,35,'Wolf kind weak to Faísca');hurt(mob,10,0);assert.equal(mob.life,29,'Resists Aqua');hurt(mob,10,2);assert.equal(mob.life,19)
+ for(let k=0;k<8;k++){assert.notEqual(weak[k],resist[k]);assert([0,1,2].includes(weak[k])&&[0,1,2].includes(resist[k]))}
+ state=blank();generate(9);resetAction();begin(rooms.find(o=>o.type===1)||rooms[4]);mobs=[{x:0,y:0,kind:2,life:90,max:90,slow:0,burn:0,tag:-1,age:0,hit:0}];p={x:0,y:20};clock=100
+ cast(p,0,false);clock+=.5;cast(p,1,false);let before=mobs[0].life;clock+=.5;cast(p,2,false)
+ assert(mobs[0].life<before-12&&mobs[0].slow>=3,'Trinity triggers on the third element')
+ mobs=[{x:60,y:20,kind:3,life:20,max:20,slow:0,burn:0,tag:-1,age:0,hit:0}];hero=0;dashCD=0;dodge();assert(mobs[0].slow>0,'Aqua dodge slows')
+ hero=1;dashCD=0;dodge();assert(embers.length===4);mobs[0].x=embers[2].x;mobs[0].y=embers[2].y;mobs[0].burn=0;trioTick(.02);assert(mobs[0].burn>0,'Faísca dodge leaves embers')
+ hero=2;dashCD=0;shots=[{x:20,y:20,vx:0,vy:0,life:3}];dodge();assert(dashTime>.2&&shots[0].dead,'Vento dodge is longer and clears shots')
+ console.log('Trio: thorns, ice shortcut, windmill flight ('+mills+' sectors), affinities, trinity and dodges OK')
 }
