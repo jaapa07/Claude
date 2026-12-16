@@ -1,7 +1,8 @@
 # Changelog
 
 ## 2.4.2 · 2026-12-16
-- Zona Quente e Mesa de Ouro com status "Protótipo" (vermelho).
+- Zona Quente e Mesa de Ouro com status "Protótipo" (vermelho) e listados na página Protótipos.
+- Contagem de jogos e protótipos do catálogo calculada a partir dos dados.
 
 ## 2.4.1 · 2026-12-16
 - Status "Em desenvolvimento" (amarelo) em Elemental Echo, Festival dos Mundos, Ronin do Véu, Ecos de Aurora, Kai e as Ruínas do Norte, Prancheta, Rei da Praia, Ping Pong 3D, Mesa de Ouro, Snowboard Legends 3D, Ecos da Ruína e Adventures of ROK.

@@ -99,7 +99,7 @@ function mountHero(root) {
 
 // =============== CATÁLOGO ===============
 const PRESETS = {
-  jogos: { title: 'Todos os jogos', text: 'Os 17 jogos e os 3 protótipos do estúdio. Combine os filtros à vontade.' },
+  jogos: { title: 'Todos os jogos', text: 'Jogos e protótipos do estúdio. Combine os filtros à vontade.' },
   jogar: { title: 'Jogar agora', text: 'Jogos com versão para jogar no navegador. Os que não estão finalizados podem mudar ou ter falhas.', f: { online: true } },
   'em-desenvolvimento': { title: 'Em desenvolvimento', text: 'Jogos com status em andamento (amarelo).', f: { color: 'amarelo' } },
   prototipos: { title: 'Protótipos', text: 'Experimentos técnicos que deram origem a outros projetos ou testaram ideias.', f: { kind: 'prototipo' } },
@@ -121,6 +121,7 @@ export function catalog(route) {
     preset = { title: c?.title || 'Coleção', text: c?.text || '', f: { col: k } };
   }
   preset = preset || PRESETS.jogos;
+  if (preset === PRESETS.jogos) preset = { ...preset, text: `${plural(main().length, 'jogo', 'jogos')} e ${plural(protos().length, 'protótipo', 'protótipos')} do estúdio. Combine os filtros à vontade.` };
   Object.assign(F, preset.f || {});
   // filtros vindos da URL (?g=RPG&p=Celular...) quando o site roda no GitHub Pages
   try {
