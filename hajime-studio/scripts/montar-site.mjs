@@ -45,5 +45,15 @@ for (const it of items) {
   if (!existsSync(join(root, it))) { console.error(`ERRO: falta ${it}`); process.exit(1); }
   cpSync(join(root, it), join(out, it), { recursive: true });
 }
+// Jogos com repoHidden: tira do github.json publicado os endereços do repositório no GitHub.
+const ghOut = join(out, 'data/github.json');
+const gh = JSON.parse(readFileSync(ghOut, 'utf8'));
+const hidden = games.filter((g) => g.repoHidden === true).map((g) => g.id);
+for (const id of hidden) {
+  const h = gh.games?.[id]; if (!h) continue;
+  delete h.repoUrl; delete h.readmePath; h.docs = []; h.origins = [];
+}
+writeFileSync(ghOut, JSON.stringify(gh));
+if (hidden.length) console.log(`Código escondido (sem links do GitHub): ${hidden.join(', ')}.`);
 writeFileSync(join(out, '.nojekyll'), '');
 console.log(`_site pronto com ${items.length} itens.`);

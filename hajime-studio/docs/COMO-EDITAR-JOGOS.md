@@ -107,7 +107,7 @@ O original continua no repositório de origem. Se o arquivo carregar bibliotecas
 
 ### Cena para assistir só na página do jogo
 
-Para mostrar uma cena (como The Abduction) apenas na página do próprio jogo, sem botão Jogar e fora das listas:
+Para mostrar uma cena (como The Abduction e Night Shift) apenas na página do próprio jogo, sem botão Jogar e fora das listas:
 
 1. Copie o arquivo, sem mudar nada, para `prototipos/<id>/index.html`.
 2. Em `data/games.json`, coloque `"scene": "prototipos/<id>/"` e deixe `"play": null`.

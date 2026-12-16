@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1 · 2026-12-16
+- Status "Em desenvolvimento" (amarelo) em Elemental Echo, Festival dos Mundos, Ronin do Véu, Ecos de Aurora, Kai e as Ruínas do Norte, Prancheta, Rei da Praia, Ping Pong 3D, Mesa de Ouro, Snowboard Legends 3D, Ecos da Ruína e Adventures of ROK.
+- Night Shift passa a ser cena 3D só na página dele, como The Abduction (sem botão Jogar).
+- Adventures of Pingo sem links do código no GitHub (`repoHidden`); a montagem do site também tira os endereços do repositório do `github.json` publicado.
+
 ## 2.4.0 · 2026-12-16
 - The Abduction: cena 3D para assistir só na página dele (campo `scene`), carregada ao clicar e isolada do site; sem botão Jogar e fora das listas.
 - Status com cor escolhida pelo dono: verde (finalizado ou versionado), amarelo (em andamento), vermelho (em testes). Legenda no catálogo; "Em desenvolvimento" lista os amarelos.

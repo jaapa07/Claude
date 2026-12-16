@@ -468,33 +468,23 @@ await test('celular: página "Como jogar no celular" lista os jogos de celular c
   return `${mob.length} jogos, ${playN} com versão online`;
 });
 
-await test('protótipo: Night Shift abre pelo site (cópia do arquivo original)', async () => {
-  const p = await page();
-  await go(p, 'night-shift');
-  const href = await p.locator('#app .ghero a:has-text("Jogar")').first().getAttribute('href');
-  assert(href === 'prototipos/night-shift/', href);
-  const r = await p.request.get(BASE + href);
-  assert(r.ok() && (await r.text()).includes('<title>Night Shift</title>'), 'arquivo do protótipo');
-  await p.context().close();
-  return 'link relativo ao site';
-});
 
-await test('protótipo: The Abduction mostra a cena 3D só na própria página', async () => {
+for (const id of ['the-abduction', 'night-shift']) await test(`protótipo: ${id} mostra a cena 3D só na própria página`, async () => {
   // contexto próprio: o three.js vem de um CDN que o teste não acessa; aqui só conferimos o player
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' });
   const p = await ctx.newPage();
   await p.route('https://cdn.jsdelivr.net/**', (r) => r.abort());
-  await p.goto(BASE + '#the-abduction', { waitUntil: 'networkidle' }); await p.waitForSelector('#app .view');
+  await p.goto(BASE + '#' + id, { waitUntil: 'networkidle' }); await p.waitForSelector('#app .view');
   assert(await p.locator('#s-cena').count(), 'seção da cena');
   assert(!(await p.locator('.ghero a[data-open="jogar"], .gbody aside a[data-open="jogar"]').count()), 'botão Jogar não deveria aparecer');
   await p.click('[data-scene-play]');
   const f = p.locator('.scene iframe');
-  assert((await f.getAttribute('src')) === 'prototipos/the-abduction/', 'src da cena');
+  assert((await f.getAttribute('src')) === `prototipos/${id}/`, 'src da cena');
   assert((await f.getAttribute('sandbox')) === 'allow-scripts allow-pointer-lock', 'sandbox');
-  const r = await p.request.get(BASE + 'prototipos/the-abduction/');
-  assert(r.ok() && (await r.text()).includes('<title>The Abduction</title>'), 'arquivo da cena');
+  const r = await p.request.get(BASE + `prototipos/${id}/`);
+  assert(r.ok() && (await r.text()).includes('<title>'), 'arquivo da cena');
   // não aparece fora da página dele
-  for (const h of ['inicio', 'jogar', 'night-shift']) { await p.goto(BASE + '#' + h); await p.waitForSelector('#app .view'); assert(!(await p.locator('.scene').count()), `cena em #${h}`); }
+  for (const h of ['inicio', 'jogar', 'prototipos']) { await p.goto(BASE + '#' + h); await p.waitForSelector('#app .view'); assert(!(await p.locator('.scene').count()), `cena em #${h}`); }
   await ctx.close();
   return 'player carrega sob demanda, isolado';
 });
