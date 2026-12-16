@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jogos com IA: do prompt ao frame</title>
-<meta name="claude:search" content="Ebook em português sobre criar jogos e mundos 3D com inteligência artificial: Claude Code, MCPs, Blender e Three.js. Capítulos sobre arquitetura determinística, cenários low-poly, personagens, voz e som gerados em código, pipeline de renderização, Blender com glTF e um roteiro para transformar o motor em jogo. Guia técnico com trechos de código, checklists e lições aprendidas.">
+<meta name="claude:search" content="Ebook em português sobre seis jogos criados com o Claude Code, sem MCP: um party game em Godot com modelos do Blender, dois jogos de tênis em Three.js, um jogo de kart, um RPG de criaturas em pixel art e um RPG de papel com sprites refeitos no ChatGPT. Mostra a estrutura de cada projeto, o prompt mestre, os pipelines de assets, áudio e testes, trechos de código e os erros que foram corrigidos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#111214);--ink:light-dark(#141518,#ecebe6);--mute:light-dark(#5d6068,#a3a5ab);
---blue:#1d4fb0;--blue2:light-dark(#1d4fb0,#6f9bff);--clay:#c79a6a;--red:light-dark(#d81f26,#ff5a52);
+--blue:#1d4fb0;--blue2:light-dark(#1d4fb0,#7aa2ff);--clay:#c79a6a;--red:light-dark(#d81f26,#ff5a52);
 --line:light-dark(#e3e4e8,#2a2c31);--code:light-dark(#f4f5f7,#1a1c20);--card:light-dark(#f7f4ef,#1a1b1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -18,43 +18,41 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h2{font-size:clamp(32px,5vw,50px);margin:0 0 18px}
-h3{font-size:24px;font-weight:500;margin:34px 0 10px}
+h3{font-size:24px;font-weight:500;margin:32px 0 10px}
 p,ul,ol{margin:0 0 16px}
+li{margin-bottom:6px}
 a{color:var(--blue2)}
-code{font:500 .86em 'JetBrains Mono',monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .scroll{overflow-x:auto}
 td code{white-space:nowrap;overflow-wrap:normal}
 code,pre{font-variant-ligatures:none}
+code{font:500 .86em 'JetBrains Mono',monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 pre{overflow-x:auto;background:var(--code);border-radius:10px;padding:16px 18px;margin:0;font:500 13.5px/1.6 'JetBrains Mono',monospace}
 pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.read{max-width:720px}
-/* hero */
-.hero{background:var(--blue);color:#fff;padding:56px 0 0}
-.hero .by{font:500 15px Oswald,sans-serif;letter-spacing:.02em;opacity:.85;margin-bottom:18px}
-.hero h1{font-size:clamp(46px,7.4vw,96px);max-width:15ch}
-.hero .sub{font-size:clamp(18px,2.2vw,22px);max-width:40ch;margin:20px 0 0;opacity:.95}
-.car{display:block;width:100%;max-width:980px;height:auto;margin:28px auto 0}
-.states{max-width:980px;margin:0 auto}
-.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:500 15px Oswald,sans-serif;padding:10px 0 26px;text-align:center}
-.states b{display:block;font-size:20px}
-.states span{opacity:.8;font-weight:400;font-family:Literata,serif;font-size:14px}
-/* nav */
+.read{max-width:740px}
+.hero{background:var(--blue);color:#fff;padding:52px 0 40px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero .by{font:500 15px Oswald,sans-serif;opacity:.85;margin-bottom:18px}
+.hero h1{font-size:clamp(46px,6.6vw,90px)}
+.hero .sub{font-size:clamp(18px,2vw,21px);max-width:36ch;margin:20px 0 0;opacity:.95}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mosaic figure{margin:0;position:relative}
+.mosaic img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mosaic figcaption{position:absolute;left:8px;bottom:8px;font:500 13px Oswald,sans-serif;background:rgba(10,12,20,.78);color:#fff;padding:3px 8px;border-radius:4px}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}}
 nav{border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
 @media(min-width:900px){nav{position:sticky;top:0}}
-nav .scroll{display:flex;gap:4px;padding:8px 0;white-space:nowrap}
-nav a{flex:none;font:500 15px Oswald,sans-serif;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px}
+nav .scroll{display:flex;gap:2px;padding:8px 0;white-space:nowrap}
+nav a{flex:none;font:500 15px Oswald,sans-serif;color:var(--ink);text-decoration:none;padding:10px 11px;border-radius:6px}
 nav a:hover,nav a:focus-visible{background:var(--code);outline:none}
-/* thesis */
-.thesis{padding:56px 0 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
-.thesis .big{font:700 clamp(28px,3.6vw,42px)/1.12 Oswald,sans-serif}
+.thesis{padding-top:56px;padding-bottom:24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.thesis .big{font:700 clamp(28px,3.5vw,40px)/1.12 Oswald,sans-serif;margin-bottom:20px}
 .thesis .big em{font-style:normal;color:var(--red)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
 .facts div{border-top:3px solid var(--ink);padding-top:8px}
 .facts b{display:block;font:700 44px/1 Oswald,sans-serif}
 .facts span{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.thesis{grid-template-columns:1fr}}
-/* chapters */
 section.ch{padding:64px 0;border-top:1px solid var(--line)}
 .num{font:700 18px Oswald,sans-serif;color:var(--clay);margin-bottom:6px}
 .lede{font-size:20px;line-height:1.5;margin-bottom:24px}
@@ -62,42 +60,49 @@ section.ch{padding:64px 0;border-top:1px solid var(--line)}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 .codebox{position:relative;margin:0 0 20px}
 .codebox button{position:absolute;top:8px;right:8px}
+.codebox .src{font:500 13px 'JetBrains Mono',monospace;color:var(--mute);margin:6px 0 0}
 button{font:500 14px Oswald,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:8px 14px;min-height:36px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.lesson{background:var(--card);border-radius:12px;padding:18px 20px;margin:0 0 20px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lesson{background:var(--card);border-radius:12px;padding:18px 20px;margin:0 0 18px}
 .lesson b{font-family:Oswald,sans-serif;font-weight:500;font-size:18px;display:block;margin-bottom:4px}
 .note{font-size:15px;color:var(--mute);border-left:3px solid var(--clay);padding-left:14px;margin:0 0 20px}
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 18px}
-.gal figure{margin:0}
-.gal img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block;background:#222}
-.gal figcaption{font:500 14px Oswald,sans-serif;margin-top:6px}
-.gal figcaption span{display:block;font:400 13px Literata,serif;color:var(--mute)}
-@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sheet{width:100%;border-radius:10px;display:block}
-/* pipeline steps */
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 24px;counter-reset:s}
+.shot{margin:0 0 20px}
+.shot img{width:100%;display:block;border-radius:10px}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card div{padding:14px 16px 16px}
+.card h3{margin:0 0 4px;font-size:22px}
+.card .g{font-size:14px;color:var(--mute);margin-bottom:8px}
+.card p{font-size:15px;margin:0 0 10px}
+.card a{font:500 15px Oswald,sans-serif;text-decoration:none}
+.tag{display:inline-block;font:500 12px Oswald,sans-serif;background:var(--blue);color:#fff;border-radius:4px;padding:2px 7px;margin:0 4px 4px 0}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 24px}
 .steps div{background:var(--blue);color:#fff;border-radius:10px;padding:14px 12px;font-size:14px;line-height:1.4}
 .steps div:nth-child(even){background:var(--clay);color:#1b140c}
 .steps b{display:block;font:700 18px Oswald,sans-serif;margin-bottom:4px}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* demo */
-.demo{background:var(--card);border-radius:12px;padding:16px}
-.demo canvas{width:100%;height:auto;display:block;border-radius:8px;background:#0e1420}
-.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
-.ctrl input{flex:1 1 180px;accent-color:var(--red);min-height:44px}
-.ctrl output{font:500 15px 'JetBrains Mono',monospace;min-width:7ch}
-/* tables */
 table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:500 15px Oswald,sans-serif}
-/* bars */
-.bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+td b{font-family:Oswald,sans-serif;font-weight:500}
+.wide{min-width:880px}
+.bars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
 .bars i{display:block;height:16px;border-radius:3px;background:var(--blue2)}
-.bars i.r{background:var(--red)}
-.check li{margin-bottom:6px}
+.bars i.c{background:var(--clay)}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;display:block}
+.gal figcaption{font:500 14px Oswald,sans-serif;margin-top:6px}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{background:var(--blue);color:#fff;padding:40px 0;font-size:15px}
 footer h2{font-size:32px}
+footer code{background:rgba(255,255,255,.15);color:#fff}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 </style>
@@ -106,522 +111,641 @@ footer h2{font-size:32px}
 <body>
 
 <header class="hero">
- <div class="wrap">
-  <div class="by">Ebook · por Rodrigo Hajime · dezembro de 2026</div>
-  <h1>Jogos com IA: do prompt ao frame</h1>
-  <p class="sub">O que aprendi criando mundos 3D, personagens, som e filmes com Claude, MCPs, Blender e Three.js, e como levar isso para jogos.</p>
-  <svg class="car" viewBox="0 0 500 140" role="img" aria-label="O mesmo carro em três estados: wireframe, argila e pintura final">
-   <defs>
-    <clipPath id="c1"><rect x="0" y="0" width="167" height="140"/></clipPath>
-    <clipPath id="c2"><rect x="167" y="0" width="166" height="140"/></clipPath>
-    <clipPath id="c3"><rect x="333" y="0" width="167" height="140"/></clipPath>
-    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b8ae6"/><stop offset=".55" stop-color="#173f92"/><stop offset="1" stop-color="#0d2860"/></linearGradient>
-    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bd8f"/><stop offset="1" stop-color="#a87b4d"/></linearGradient>
-    <path id="body" d="M478 108 L484 90 L477 72 L445 64 L370 54 L300 42 L230 16 L165 15 L95 32 L45 48 L20 58 L14 82 L25 108 Z"/>
-    <path id="glass" d="M295 43 L232 20 L167 19 L95 37 L95 45 L295 45 Z"/>
-   </defs>
-   <ellipse cx="250" cy="128" rx="235" ry="7" fill="#000" opacity=".25"/>
-   <g clip-path="url(#c1)" fill="none" stroke="#9fe0ff" stroke-width="1.2">
-    <use href="#body"/><use href="#glass"/>
-    <path d="M14 82 L484 90 M20 70 L477 72 M45 48 L445 64 M95 32 L300 42 M165 15 L95 45 M230 16 L165 45 M95 32 L25 108 M45 48 L60 108 M95 45 L110 108 M150 45 L160 108"/>
-    <circle cx="112" cy="104" r="34"/><circle cx="112" cy="104" r="22"/>
-    <path d="M112 70 V138 M78 104 H146 M88 80 L136 128 M136 80 L88 128"/>
-   </g>
-   <g clip-path="url(#c2)">
-    <use href="#body" fill="url(#cg)"/><use href="#glass" fill="#8d6640"/>
-    <path d="M14 82 L484 90" stroke="#9c7247" stroke-width="1.5"/>
-   </g>
-   <g clip-path="url(#c3)">
-    <use href="#body" fill="url(#pg)"/><use href="#glass" fill="#0b0e14"/>
-    <path d="M300 42 L370 54 L445 64 L477 72" stroke="#cfe0ff" stroke-width="2" fill="none" opacity=".8"/>
-    <rect x="478" y="74" width="6" height="10" fill="#e8f6ff"/>
-    <circle cx="392" cy="104" r="34" fill="#141416"/><circle cx="392" cy="104" r="24" fill="#3a3d44"/>
-    <g stroke="#6a6e76" stroke-width="5"><path d="M392 84 V124 M374 96 L410 112 M374 112 L410 96"/></g>
-    <rect x="404" y="98" width="10" height="14" fill="#d01e1e"/>
-   </g>
-   <line x1="167" y1="6" x2="167" y2="134" stroke="#fff" stroke-dasharray="3 5" opacity=".6"/>
-   <line x1="333" y1="6" x2="333" y2="134" stroke="#fff" stroke-dasharray="3 5" opacity=".6"/>
-  </svg>
-  <div class="states">
-   <div><b>Ideia</b><span>o prompt e as regras</span></div>
-   <div><b>Código</b><span>Three.js, Python, Blender</span></div>
-   <div><b>Frame</b><span>o que o jogador vê</span></div>
+ <div class="wrap grid">
+  <div>
+   <div class="by">Ebook · por Rodrigo Hajime · dezembro de 2026</div>
+   <h1>Jogos com IA: do prompt ao frame</h1>
+   <p class="sub">Seis jogos feitos com o Claude Code em menos de um mês, sem MCP: a estrutura de cada um, o que a IA criou, como os assets nasceram (Blender, código e ChatGPT) e o que quebrou no caminho.</p>
+  </div>
+  <div class="mosaic">
+   <figure><img src="img/kart_neon.jpg" alt="Corrida de kart numa cidade neon à noite"><figcaption>Kart Legends 3D</figcaption></figure>
+   <figure><img src="img/gs_menu.jpg" alt="Menu do Grand Slam Arcade sobre uma quadra de saibro"><figcaption>Grand Slam Arcade</figcaption></figure>
+   <figure><img src="img/pingo_batalha.jpg" alt="Batalha em pixel art entre duas criaturas numa floresta"><figcaption>Adventures of Pingo</figcaption></figure>
+   <figure><img src="img/tennis_vila.jpg" alt="Vila em pixel art com academia de tênis e personagens"><figcaption>Rally Pixel</figcaption></figure>
+   <figure><img src="img/atlas_vila.jpg" alt="Ilustração de vila costeira em papel recortado"><figcaption>Atlas das Dobras</figcaption></figure>
+   <figure><img src="img/festival_personagens.jpg" alt="Oito personagens 3D estilo brinquedo"><figcaption>Festival dos Mundos</figcaption></figure>
   </div>
  </div>
 </header>
 
 <nav><div class="wrap scroll">
- <a href="#tese">A tese</a><a href="#feito">O que foi feito</a><a href="#mentalidade">Mentalidade</a><a href="#tempo">Tempo</a><a href="#three">Three.js</a><a href="#personagens">Personagens</a><a href="#som">Voz e som</a><a href="#render">Render</a><a href="#blender">Blender</a><a href="#mcp">MCPs</a><a href="#jogo">Do filme ao jogo</a><a href="#prompts">Prompts</a><a href="#erros">Erros</a><a href="#checklist">Checklist</a>
+ <a href="#tese">A tese</a><a href="#jogos">Os jogos</a><a href="#estrutura">A estrutura</a><a href="#ficha">Ficha técnica</a><a href="#festival">Festival</a><a href="#grandslam">Grand Slam</a><a href="#rally">Rally Pixel</a><a href="#kart">Kart</a><a href="#pingo">Pingo</a><a href="#atlas">Atlas + ChatGPT</a><a href="#assets">Assets</a><a href="#semmcp">Sem MCP</a><a href="#som">Som</a><a href="#testes">Testes</a><a href="#erros">Erros</a><a href="#modelo">Modelo</a><a href="#filmes">Filmes</a>
 </div></nav>
 
 <main>
 <div class="wrap thesis" id="tese">
  <div>
   <p class="big">A IA não desenha o seu jogo. Ela <em>escreve o código</em> que desenha, e é isso que torna tudo repetível, corrigível e seu.</p>
-  <p class="read">Este ebook junta o que aprendi construindo um estúdio inteiro com o Claude Code: um motor 3D em Three.js, personagens, narração em português, trilha e efeitos sonoros, renderização automática e uma série de filmes curtos. Nada disso usou imagem ou vídeo gerado por IA: tudo saiu de código que a IA escreveu e eu revisei. Os mesmos princípios valem, quase sem mudança, para jogos.</p>
-  <p class="read"><b>O que fazer depois de ler:</b> escrever um arquivo de regras (<code>CLAUDE.md</code>) para o seu jogo, fazer cada cena ser uma função do tempo ou do estado, e exigir provas visuais (stills, folhas de contato, screenshots) antes de qualquer etapa cara.</p>
+  <p class="read">Entre 19 de novembro e 16 de dezembro de 2026, seis jogos completos saíram de sessões do Claude Code: um party game em Godot, dois jogos de tênis, um jogo de kart, um RPG de criaturas e um RPG de papel. Nenhum usou MCP. O que fez funcionar foi sempre a mesma estrutura: um documento mestre escrito para a IA, regras do que é proibido, uma definição de pronto, ferramentas de linha de comando que geram os assets, e bots que jogam o jogo e tiram screenshots para provar que ele funciona.</p>
+  <p class="read"><b>O que fazer depois de ler:</b> escreva o prompt mestre do seu jogo com o modelo do capítulo 15, gere os assets por script, e não aceite “pronto” sem um bot ter jogado até o fim.</p>
  </div>
  <div class="facts">
-  <div><b>19</b><span>filmes renderizados a partir de código</span></div>
-  <div><b>6</b><span>arquivos no motor (<code>stage.js</code>, voz, som, render, encode, vendor)</span></div>
-  <div><b>1.088</b><span>linhas no arquivo de regras que é o sistema inteiro</span></div>
-  <div><b>R$ 0</b><span>em ferramentas além da assinatura do Claude</span></div>
+  <div><b>6</b><span>jogos (7 com a edição 3.0 do Atlas)</span></div>
+  <div><b>508</b><span>commits, praticamente todos com coautoria do Claude</span></div>
+  <div><b>200 mil+</b><span>linhas de código, scripts de assets incluídos</span></div>
+  <div><b>0</b><span>MCPs: tudo por scripts, Blender sem tela e Playwright</span></div>
  </div>
 </div>
 
-<section class="ch" id="feito"><div class="wrap">
+<section class="ch" id="jogos"><div class="wrap">
  <div class="num">Capítulo 1</div>
- <h2>O que foi construído</h2>
- <p class="lede read">Seis produções, todas no mesmo motor: cenários 3D low-poly com luz e sombra reais, bonecos de palito em 2D, narração, legenda palavra a palavra, efeitos e trilha.</p>
- <div class="gal">
-  <figure><img src="img/reveillon.jpg" alt="Capa de Réveillon de 1999" loading="lazy"><figcaption>Réveillon de 1999<span>2 partes · terror</span></figcaption></figure>
-  <figure><img src="img/joseon.jpg" alt="Capa de O Templo de 1592" loading="lazy"><figcaption>O Templo de 1592<span>3 partes · Joseon</span></figcaption></figure>
-  <figure><img src="img/jantar.jpg" alt="Capa de O Jantar" loading="lazy"><figcaption>O Jantar<span>5 partes · comédia</span></figcaption></figure>
-  <figure><img src="img/sombra.jpg" alt="Capa de O Homem Sem Sombra" loading="lazy"><figcaption>O Homem Sem Sombra<span>3 partes · comédia</span></figcaption></figure>
-  <figure><img src="img/quarto313.jpg" alt="Capa de QUARTO 313" loading="lazy"><figcaption>QUARTO 313<span>4 episódios · suspense</span></figcaption></figure>
+ <h2>Os seis jogos</h2>
+ <p class="lede read">Gêneros diferentes, motores diferentes, o mesmo método. Cada card leva ao jogo publicado quando ele existe.</p>
+ <div class="cards">
+  <article class="card"><img src="img/festival_personagens.jpg" alt="Personagens do Festival dos Mundos" loading="lazy"><div>
+   <h3>Festival dos Mundos</h3><div class="g">Party game de tabuleiro 3D · 1 a 4 jogadores</div>
+   <p>8 personagens, 7 tabuleiros, 28 minigames e 6 modos. Godot 4.3 com GDScript; todo modelo 3D é um script Python que roda no Blender sem tela.</p>
+   <span class="tag">Godot 4.3</span><span class="tag">Blender bpy</span><span class="tag">Web · PC · Android</span><br><a href="https://jaapa07.github.io/festival/">Jogar →</a></div></article>
+  <article class="card"><img src="img/gs_menu.jpg" alt="Grand Slam Arcade" loading="lazy"><div>
+   <h3>Grand Slam Arcade</h3><div class="g">Tênis arcade 3D · Circuito de Ouro</div>
+   <p>9 tenistas, 4 quadras com física própria, carreira do nº 1000 ao nº 1, duplas e 2 jogadores. Física da bola com efeito Magnus.</p>
+   <span class="tag">TypeScript</span><span class="tag">three 0.170</span><span class="tag">PWA</span><br><a href="https://jaapa07.github.io/grand_slam/">Jogar →</a></div></article>
+  <article class="card"><img src="img/tennis_titulo.jpg" alt="Tela de título do Rally Pixel" loading="lazy"><div>
+   <h3>Rally Pixel: Circuito Ciano</h3><div class="g">RPG de tênis em pixel art 2.5D</div>
+   <p>Mundo para explorar, 2 atos, ranking de 100 tenistas, 16 casas, missões e 2 jogadores. JavaScript puro, sem build, funciona offline.</p>
+   <span class="tag">JS puro</span><span class="tag">three r128</span><span class="tag">PWA</span><br><a href="https://jaapa07.github.io/Tennis/">Jogar →</a></div></article>
+  <article class="card"><img src="img/kart_bosque.jpg" alt="Kart Legends 3D no Bosque de Cristal" loading="lazy"><div>
+   <h3>Kart Legends 3D</h3><div class="g">Corrida de kart arcade</div>
+   <p>12 pistas em 3 copas, 14 personagens, 8 karts, 8 itens, modo batalha e tela dividida. Cada modelo 3D é código TypeScript que vira GLB.</p>
+   <span class="tag">React + R3F</span><span class="tag">Rapier</span><span class="tag">TypeScript</span></div></article>
+  <article class="card"><img src="img/pingo_batalha.jpg" alt="Batalha no Pingo" loading="lazy"><div>
+   <h3>Adventures of Pingo</h3><div class="g">RPG de captura de criaturas em pixel art</div>
+   <p>180 criaturas inspiradas em bichos brasileiros, 16 ginásios, 2 mapas e pós-jogo. Sprites esculpidos em código e pixelizados; som 100% sintetizado.</p>
+   <span class="tag">TypeScript + DOM</span><span class="tag">Electron</span><span class="tag">Capacitor</span><br><a href="https://jaapa07.github.io/Pingo/">Jogar →</a></div></article>
+  <article class="card"><img src="img/atlas_prancha_party.jpg" alt="Prancha pintada dos parceiros do Atlas" loading="lazy" style="object-position:center 30%"><div>
+   <h3>Atlas das Dobras</h3><div class="g">RPG de aventura em diorama de papel 3D</div>
+   <p>Prólogo e 8 capítulos, 7 parceiros, batalhas com comandos de precisão. Na edição 3.0, a arte em SVG foi refeita com pranchas pintadas no ChatGPT.</p>
+   <span class="tag">three 0.187</span><span class="tag">Vite 7</span><span class="tag">Claude + ChatGPT</span><br><a href="https://jaapa07.github.io/atlas/">Jogar v1 →</a> · <a href="https://jaapa07.github.io/atlas_v2/">v2 →</a></div></article>
+ </div>
+</div></section>
+
+<section class="ch" id="estrutura"><div class="wrap">
+ <div class="num">Capítulo 2</div>
+ <h2>A estrutura que se repetiu</h2>
+ <p class="lede read">Olhando os seis repositórios lado a lado, o processo é quase idêntico. Não há truque de prompt: há documentos.</p>
+ <div class="steps">
+  <div><b>Prompt mestre</b>um arquivo único, escrito para a IA, com tudo o que o jogo precisa ter</div>
+  <div><b>Regras absolutas</b>o que é proibido: nomes de franquias, canvas 2D, placeholders</div>
+  <div><b>Definição de pronto</b>a lista que a IA precisa cumprir antes de parar</div>
+  <div><b>Time de agentes</b>módulos com dono e contratos fixos entre eles</div>
+  <div><b>Bots e screenshots</b>a IA joga, mede e olha o resultado</div>
+  <div><b>Relatório honesto</b>o que falta, o que nunca foi testado por uma pessoa</div>
  </div>
  <div class="two">
   <div>
-   <p>A sexta produção é o documentário <b>“A criação de um carro do zero”</b>: 4 min 05 s em 16:9 e um corte de 50 s para Reels. Um único modelo de carro, feito a partir de um perfil lateral em 13 pontos, aparece em todos os estados: wireframe, argila, metal cru, primer e pintura azul-meia-noite. Ele passa por estúdio de design, túnel de vento, fábrica com robôs de solda, motor em corte com pistões se mexendo, cabine de pintura, dinamômetro e uma estrada ao pôr do sol. São 35 planos.</p>
-   <p>Ao lado, a folha de contato do documentário: uma grade de quadros que o próprio pipeline gera para conferir o filme inteiro de uma vez, antes de publicar.</p>
+   <h3>1. O prompt mestre</h3>
+   <p>Quatro jogos têm esse arquivo no repositório: <code>PROMPT_MESTRE.md</code> (Festival, 358 linhas; Atlas), <code>docs/GAME_SPEC.md</code> (Grand Slam, 368 linhas) e <code>GAME_SPEC_PINGO.md</code> (cerca de 100 KB). O Rally Pixel usa <code>docs/RALLY-PIXEL.md</code> como design e histórico de versões; o Kart cita uma especificação externa (“seção 27”) que ficou fora do repositório. Todos começam dizendo à IA como usar o arquivo:</p>
+   <div class="codebox"><pre><code>&gt; Documento único para uma IA de código criar, do zero e em
+&gt; uma única execução longa, um party game de tabuleiro 3D completo.
+&gt; Leia este arquivo inteiro antes de escrever qualquer linha de código.
+&gt; Siga as seções na ordem. Tudo marcado como OBRIGATÓRIO é critério de aceite.</code></pre><p class="src">festival/PROMPT_MESTRE.md</p></div>
+   <div class="codebox"><pre><code>&gt; Como usar: entregue este arquivo inteiro a uma IA de código com a instrução:
+&gt; "Implemente o projeto completo descrito em GAME_SPEC.md, seguindo todas
+&gt; as regras. Não pare antes de cumprir a Definição de Pronto (seção 16)."</code></pre><p class="src">grand_slam/docs/GAME_SPEC.md</p></div>
+   <h3>2. Regras absolutas</h3>
+   <ul>
+    <li><b>Jogo 100% original:</b> as referências servem para estudar ritmo e sistemas, nunca para copiar nomes, personagens, músicas ou arte.</li>
+    <li><b>3D de verdade:</b> “Nada de Canvas 2D” (Grand Slam, Festival); no Pingo, o contrário: nada de canvas nem WebGL no jogo, só DOM.</li>
+    <li><b>Sem enrolação:</b> “Proibido placeholder”, “Não invente resultados. Não declare nada pronto sem ter rodado” (Festival); “Não pergunte, não resuma, não pare no meio” (Pingo).</li>
+   </ul>
+  </div>
+  <div>
+   <h3>3. Time de agentes com contratos</h3>
+   <p>Nos projetos grandes, um coordenador dividiu o trabalho entre subagentes em paralelo, cada um dono de um módulo:</p>
+   <div class="codebox"><pre><code>Documento de trabalho da equipe. Cada módulo tem um dono;
+não edite arquivos de outro módulo.
+Eixos: Y para cima, frente do kart = +Z, unidades em metros.</code></pre><p class="src">kart-legends-3d/docs/CONTRACTS.md</p></div>
+   <ul>
+    <li><b>Festival:</b> <code>docs/BRIEF_EQUIPE.md</code> diz “Vários agentes trabalham ao mesmo tempo” e “Não faça git commit/push. O coordenador commita”.</li>
+    <li><b>Pingo:</b> agentes em “ondas”, cada um com contrato (<code>MODELOS.md</code>, <code>TAREFA-*.md</code>) e diário (<code>QA-*.md</code>). O coordenador registrou tudo em <code>docs/ESTADO.md</code>, até o limite de agentes: “máquina com 4 CPUs sobrecarregada”.</li>
+   </ul>
+   <h3>4. Relatório honesto</h3>
+   <p>Os melhores repositórios terminam com um documento que diz a verdade sobre o estado do jogo:</p>
+   <ul>
+    <li><code>LIMITACOES.md</code> (Festival): sem GPU, os 60 FPS nunca foram medidos, e o áudio “nunca foi ouvido por uma pessoa”.</li>
+    <li><code>QA_REPORT.md</code> (Kart): veredito “PARCIAL”, “nenhuma corrida inteira foi pilotada por uma pessoa”.</li>
+    <li><code>RELATORIO_TESTES.md</code> (Festival): 16/16 testes, 100 partidas só com IA por tabuleiro, 0 erros.</li>
+   </ul>
+   <div class="lesson"><b>Lição</b>Peça o relatório honesto no próprio prompt mestre. Saber o que a IA não conseguiu verificar vale mais do que uma lista de recursos.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="ch" id="ficha"><div class="wrap">
+ <div class="num">Capítulo 3</div>
+ <h2>Ficha técnica lado a lado</h2>
+ <div class="scroll">
+ <table class="wide">
+  <thead><tr><th>Jogo</th><th>Motor e linguagem</th><th>Código</th><th>Modelos e sprites</th><th>Som</th><th>Commits e período</th><th>Plataformas</th></tr></thead>
+  <tbody>
+   <tr><td><b>Festival dos Mundos</b></td><td>Godot 4.3, GDScript tipado</td><td>25.124 linhas GDScript + 15.966 Python</td><td>162 GLB gerados por scripts do Blender</td><td>25 músicas (Python → MIDI → fluidsynth), 67 efeitos e 44 vozes sintetizados</td><td>38 commits; 31 em 01/12</td><td>Web, Windows, Linux, Android</td></tr>
+   <tr><td><b>Grand Slam Arcade</b></td><td>TypeScript, three 0.170, Vite 5</td><td>cerca de 10.500 linhas</td><td>rigs CC0 da Quaternius + GLB autorais via gltf-transform</td><td>82 MP3 (CC0/CC-BY) + raquetadas por síntese modal em Python</td><td>37 commits; 27/11 a 14/12</td><td>Web/PWA, celular</td></tr>
+   <tr><td><b>Rally Pixel</b></td><td>JavaScript puro, three r128, sem build</td><td>cerca de 4.300 linhas, muito densas (game.js tem 150 KB)</td><td>sprites desenhados em código, depois trocados por pacotes de arte</td><td>chiptune e efeitos em WebAudio</td><td>35 commits; 08 a 13/12</td><td>Web/PWA, PC e celular</td></tr>
+   <tr><td><b>Kart Legends 3D</b></td><td>React 18, R3F, Rapier, TypeScript</td><td>20.858 linhas + 24.279 em scripts de assets</td><td>modelos escritos em TypeScript → GLB; kits CC0 da Kenney e Quaternius</td><td>música e efeitos sintetizados em TypeScript; motor em Web Audio ao vivo</td><td>1 commit; 12/12</td><td>Web, PC e celular</td></tr>
+   <tr><td><b>Adventures of Pingo</b></td><td>TypeScript, DOM e CSS, Vite 5</td><td>cerca de 42 mil linhas + 37 mil em ferramentas</td><td>14.865 PNG pixelizados de modelos esculpidos em código</td><td>tudo em Web Audio, sem nenhum arquivo de som</td><td>289 commits; 19 a 28/11</td><td>Web, Windows, Mac, Linux, Android, iOS</td></tr>
+   <tr><td><b>Atlas das Dobras</b></td><td>TypeScript, three 0.187, Vite 7</td><td>cerca de 22.800 linhas (v2: 23.300)</td><td>303 SVGs escritos à mão; na v2, 9 pranchas pintadas no ChatGPT</td><td>37 partituras em TypeScript → MIDI → OGG</td><td>106 commits; 01 a 15/12 (+2 na v2)</td><td>Web/PWA, HTML portátil</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <h3>Commits por jogo</h3>
+ <div class="bars read" aria-label="Commits por jogo">
+  <div><span>Pingo</span><i style="width:100%"></i><span>289</span></div>
+  <div><span>Atlas (v1 + v2)</span><i style="width:37.4%"></i><span>108</span></div>
+  <div><span>Festival</span><i style="width:13.1%"></i><span>38</span></div>
+  <div><span>Grand Slam</span><i style="width:12.8%"></i><span>37</span></div>
+  <div><span>Rally Pixel</span><i style="width:12.1%"></i><span>35</span></div>
+  <div><span>Kart Legends 3D</span><i class="c" style="width:1%"></i><span>1</span></div>
+ </div>
+ <p class="note read">Número de commits mede o estilo de trabalho, não o tamanho: o Kart entrou inteiro num commit só, e 100 dos commits do Pingo são “Ponto de salvamento”.</p>
+</div></section>
+
+<section class="ch" id="festival"><div class="wrap">
+ <div class="num">Capítulo 4</div>
+ <h2>Festival dos Mundos: Godot + Blender sem tela</h2>
+ <div class="two">
+  <div>
+   <p class="lede">Um party game de tabuleiro original para até 4 pessoas: comprar Cristais do Festival por 20 moedas, minigame a cada rodada, “Reta Final” com casas vermelhas dobradas e 3 cristais de bônus sorteados.</p>
+   <figure class="shot"><img src="img/festival_personagens.jpg" alt="Retratos de oito personagens estilo brinquedo" loading="lazy"><figcaption>Os retratos dos personagens, renderizados a partir dos modelos gerados pelo Blender.</figcaption></figure>
+   <h3>Estrutura</h3>
+   <div class="codebox"><pre><code>PROMPT_MESTRE.md        a especificação para a IA (358 linhas)
+docs/BRIEF_EQUIPE.md    instruções para os agentes em paralelo
+data/                   personagens, itens, minigames e tabuleiros em JSON
+scenes/                 58 cenas .tscn (menus, tabuleiros, m01–m28)
+scripts/core/           Game, Economy, BoardGraph, Rng, Save, Audio, Toon
+scripts/board/          board_session (1.513 linhas), câmera, peão, dado
+scripts/ai/board_ai.gd  IA em 3 níveis (289 linhas)
+scripts/minigames/      base (565) + 28 minigames (300–609 cada)
+tools/blender/          characters.py (1.764), tabuleiros, castelos, minigames
+tools/audio/            compose.py (945), sfx.py (991), voices.py (266)
+tests/unit, tests/sim   testes e partidas simuladas só com IA</code></pre></div>
+  </div>
+  <div>
+   <h3>Blender por script, sem MCP</h3>
+   <p>Não existe nenhum arquivo <code>.blend</code> no repositório. Cada personagem, tabuleiro e cenário é um script Python que monta a cena com primitivas (<code>sphere</code>, <code>cyl</code>, <code>tube</code>, <code>extrude_shape</code>), cria um esqueleto rígido, anima 22 ações e exporta GLB. Quatro Blenders rodam em paralelo:</p>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code># tools/build_characters.sh
+for c in "$@"; do echo $c; done | xargs -P 4 -I{} sh -c \
+  'blender -b -P tools/blender/characters.py -- {} 2&gt;&amp;1 | grep -E "EXPORTED|Error|Traceback"'</code></pre></div>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>def export_glb(path, animations=False):
+    kw = dict(filepath=path, export_format="GLB", export_yup=True, export_apply=True,
+              export_texcoords=True, export_normals=True, export_materials="EXPORT")
+    if animations:
+        kw.update(export_animations=True, export_animation_mode="NLA_TRACKS",
+                  export_nla_strips=True, export_force_sampling=True,
+                  export_def_bones=False, export_anim_single_armature=True)
+    bpy.ops.export_scene.gltf(**kw)
+    print("EXPORTED", path)</code></pre><p class="src">festival/tools/blender/lib.py:314</p></div>
+   <p>Cada ação vira uma trilha NLA para o exportador levar todas juntas. Para dar vida ao boneco rígido, uma simulação de mola (<code>spring_sim</code>, <code>characters.py:624</code>) é “assada” quadro a quadro: orelhas, rabos e chapéus balançam com atraso.</p>
+   <h3>O que mais a IA criou</h3>
+   <ul>
+    <li>Shader toon com contorno de espessura adaptada à distância, céu e água com espuma.</li>
+    <li>Tabuleiros como grafos com arestas que dependem de estado (maré, ponte, noite) e uma validação que prova que não há beco sem saída em nenhuma combinação.</li>
+    <li>“Juice”: tremida de câmera, faíscas e <i>hitstop</i> (o tempo cai para 10% por 70 ms no impacto).</li>
+   </ul>
+   <div class="lesson"><b>Erro que ensinou</b>No build Web o jogo ficou mudo: os barramentos de áudio eram criados em tempo de execução com <code>AudioServer.add_bus()</code>. A correção foi declará-los em <code>default_bus_layout.tres</code>. Outro: escolhas por toque eram ignoradas porque os lambdas gravavam numa variável local capturada por cópia; agora gravam em membros, e um teste joga os 28 minigames por toque.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="ch" id="grandslam"><div class="wrap">
+ <div class="num">Capítulo 5</div>
+ <h2>Grand Slam Arcade: física de verdade, assets reais</h2>
+ <div class="two">
+  <div>
+   <p class="lede">Tênis arcade 3D com a sensação dos jogos de fliperama do fim dos anos 90 e identidade 100% original. O primeiro commit já trouxe 197 arquivos e 12.100 linhas, e o resto foi refinamento.</p>
+   <div class="pair">
+    <figure class="shot"><img src="img/gs_menu.jpg" alt="Menu principal sobre a quadra de saibro" loading="lazy"><figcaption>Menu sobre a quadra Terre Rouge.</figcaption></figure>
+    <figure class="shot"><img src="img/gs_criador.jpg" alt="Criador de jogador" loading="lazy"><figcaption>Criador de jogador da carreira.</figcaption></figure>
+   </div>
+   <h3>Estrutura</h3>
+   <div class="codebox"><pre><code>docs/GAME_SPEC.md     especificação "entregue a uma IA de código" (368)
+src/main.ts           boot, fluxo de telas, laço do jogo (612)
+src/game/match.ts     saque, rally, IA, pontos (1.102)
+src/game/athlete.ts   animação em 3 camadas + shader do uniforme (852)
+src/game/physics.ts   arrasto, Magnus, quique, solver inverso (207)
+src/game/rules.ts     15/30/40, deuce, tie-break, let, ace (179)
+src/world/            quadra, torcida instanciada, objetos
+src/render/           pós-processamento, câmera, retratos
+scripts/              baixar, gerar e comprimir assets (glTF, sharp)
+tools/                ~23 bots de QA com Playwright</code></pre></div>
+  </div>
+  <div>
+   <h3>A física</h3>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>let ax = -DRAG * speed * v.x;
+let ay = -GRAVITY - DRAG * speed * v.y;
+let az = -DRAG * speed * v.z;
+// Magnus: omega = spin * normalize(up x vHoriz); a = k * omega x v
+const hl = Math.hypot(v.x, v.z);
+if (hl &gt; 0.01 &amp;&amp; s.spin !== 0) {
+  const wx = (v.z / hl) * s.spin, wz = (-v.x / hl) * s.spin;
+  ax += MAGNUS * (0 * v.z - wz * v.y);
+  ay += MAGNUS * (wz * v.x - wx * v.z);
+  az += MAGNUS * (wx * v.y - 0 * v.x);
+}</code></pre><p class="src">grand_slam/src/game/physics.ts:47</p></div>
+   <p>Para mirar, um solver inverso faz bisseção no ângulo de saída até a bola cair no ponto escolhido, e reduz a velocidade em 7% a cada tentativa se ela não passar da rede.</p>
+   <h3>O que a IA criou</h3>
+   <ul>
+    <li>Torcida com modelos reais em <code>InstancedMesh</code>; um shader de vértice faz balanço, palmas, cabeças seguindo a bola e a ola.</li>
+    <li>Backhand de duas mãos espelhando o clipe do forehand e corrigindo com IK.</li>
+    <li>Uniforme pintado em shader e o corpo suavizado por baixo da roupa (<code>clothfit.ts</code>) para não marcar.</li>
+    <li>Retratos gerados do próprio modelo 3D com filtro de tinta; raquetadas e quiques por síntese modal em Python.</li>
+   </ul>
+   <div class="lesson"><b>Erros que ensinaram (celular)</b>Memória de textura caiu de 314 MB para 62 MB e triângulos por quadro de 1,03 milhão para 0,62 milhão (um vaso tinha 92 mil triângulos; ficou com 7 mil). O iPhone travava por causa de um segundo contexto WebGL só para retratos. A tela preta no modo leve vinha do canvas dimensionado antes do compositor. Recompilar shaders ao mudar luzes congelava o celular: a solução foi um par fixo de luzes.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="ch" id="rally"><div class="wrap">
+ <div class="num">Capítulo 6</div>
+ <h2>Rally Pixel: um RPG inteiro sem build</h2>
+ <div class="two">
+  <div>
+   <p class="lede">Um RPG de tênis em pixel art 2.5D: explorar a Vila Raquete, conversar, subir de nível, comprar raquetes e vencer duplas rivais até o nº 1 do ranking. A referência declarada é o tênis portátil do ano 2000, sem copiar nada.</p>
+   <figure class="shot"><img src="img/tennis_vila.jpg" alt="Vila Raquete com a Treinadora Marta falando" loading="lazy"><figcaption>Primeira cena: a Treinadora Marta recebe a Tuca na Vila Raquete.</figcaption></figure>
+   <h3>Estrutura</h3>
+   <div class="codebox"><pre><code>index.html (417)       HUD, diálogos, menus, toque e todo o CSS
+sw.js                  cache offline, rede primeiro
+js/core.js (186)       buffer de pixels → DataTexture, fonte 3x5
+js/pixel.js (378)      sprites chibi procedurais + recorte das folhas
+js/audio.js (75)       sequenciador chiptune
+js/world.js (797)      mapa 128x56, prédios, NPCs, câmera ortográfica
+js/match.js (901)      quadra, física, IA, regras, efeitos, câmeras
+js/game.js (1.581)     elenco, diálogos, XP, loja, missões, save, laço 60 Hz
+js/vendor/three.min.js three r128 junto, para rodar offline
+prototipo/rally-pixel-v1.html   a primeira versão, só a partida</code></pre></div>
+  </div>
+  <div>
+   <h3>A IA que vê o futuro</h3>
+   <p>O adversário roda a mesma função de física numa cópia da bola, 240 passos à frente, e escolhe quem da dupla chega primeiro:</p>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>function sim(b) {
+  const c = { ...b }, out = [];
+  for (let i = 1; i &lt; 240; i++) {
+    stepBall(c, 1 / 60, false);
+    out.push({ x: c.x, y: c.y, z: c.z, t: i / 60, bn: c.bn });
+    if (c.bn &gt;= 2) break;
+  }
+  return out;
+}</code></pre><p class="src">tennis/js/match.js:415</p></div>
+   <p>A mesma previsão alimenta a “devolução assistida” do jogador no celular. E a altura desenhada da bola é exagerada perto do chão para o quique aparecer na tela pequena, sem mexer na física.</p>
+   <h3>A arte em duas fases</h3>
+   <p>Primeiro tudo foi desenhado em código, pixel a pixel num buffer que vira textura com filtro <i>nearest</i>. Da v17 à v25, os sprites de código foram trocados por pacotes de arte desenhados à parte (“pack v3/v4”), e o código passou a recortar as folhas em poses: pronto, saque, forehand, backhand, smash, mergulho, vitória.</p>
+   <div class="lesson"><b>O bot que jogou 14 horas</b>“Um bot jogou o jogo inteiro só pelos controles, do início ao nº 1 do ranking: 14h09 de jogo no ritmo dele, 150 partidas e nenhum erro de JavaScript.” Foi esse tipo de jogada completa que achou um saque sempre falta (<code>b.box</code> no lugar de <code>S.box</code>), uma bola de missão dentro do lago e um NPC preso numa cerca.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="ch" id="kart"><div class="wrap">
+ <div class="num">Capítulo 7</div>
+ <h2>Kart Legends 3D: simulação separada da tela</h2>
+ <div class="two">
+  <div>
+   <p class="lede">Corrida de kart arcade com drift de 3 níveis de turbo, itens por posição, 8 corredores e 3 voltas. A arquitetura tem três camadas: uma simulação pura em TypeScript a 60 Hz com semente fixa, a cena em React Three Fiber, e a interface em React.</p>
+   <figure class="shot"><img src="img/kart_neon.jpg" alt="Corrida na Cidade Neon" loading="lazy"><figcaption>Cidade Neon, uma das 12 pistas.</figcaption></figure>
+   <h3>Estrutura</h3>
+   <div class="codebox"><pre><code>src/app/            fluxo e configurações (Zustand)
+src/components/     20 telas, HUD, minimapa, controles de toque
+src/data/           pistas, karts, personagens, itens (declarativo)
+src/game/           ai, audio, battle, camera, input, items,
+                    physics, racing, save, tracks, vehicles, vfx
+src/scenes/         cenas R3F, incluindo tela dividida
+src/shaders/        céu com aurora e linhas de velocidade
+scripts/lib/geo.ts  primitivas: box, lathe, tube, extrude
+scripts/lib/glb.ts  skin, clipes de animação, WebP, meshopt → GLB
+scripts/tracks/defs pistas como listas de pontos de controle
+e2e/                7 testes Playwright</code></pre></div>
+  </div>
+  <div>
+   <h3>Código que impede atalho</h3>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>const lastCp = cps[k.checkpointsPassed]!;
+let rel = (cur - lastCp + n) % n;
+if (rel &gt; n / 2) rel -= n;
+// não deixa o progresso passar do próximo checkpoint
+// sem validá-lo (corte de caminho)
+const span = (cps[k.nextCheckpoint]! - lastCp + n) % n || n;
+rel = Math.min(rel, span);
+k.progress = k.lap * n + lastCp + rel;</code></pre><p class="src">kart-legends-3d/src/game/racing/progress.ts:96</p></div>
+   <ul>
+    <li><b>Física:</b> cada kart é uma esfera no Rapier; um raio acha o chão e a aderência é um amortecimento da velocidade lateral, com 5 tipos de piso.</li>
+    <li><b>IA justa:</b> os rivais mandam os mesmos comandos que um jogador, pela mesma física, seguindo uma linha de corrida. Não há “elástico”.</li>
+    <li><b>Assets:</b> “Não há Blender neste ambiente”, diz <code>docs/ASSET_PIPELINE.md</code>. Então os karts e personagens foram escritos em TypeScript e exportados para GLB, e um script renderiza cada GLB em PNG para a IA “OLHAR o resultado”.</li>
+   </ul>
+   <div class="lesson"><b>O que o relatório admite</b>Medido só em renderização por software: 0 a 2 FPS em 1280×720. Pistas de 340 a 640 mil triângulos, a maior com 22 MB. 278/278 testes unitários e 13/13 e2e passam, mas nenhuma pessoa correu uma prova inteira. Os documentos também ficaram para trás: o QA ainda fala em 8 personagens, e o jogo tem 14.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="ch" id="pingo"><div class="wrap">
+ <div class="num">Capítulo 8</div>
+ <h2>Adventures of Pingo: 289 commits, 180 criaturas</h2>
+ <div class="two">
+  <div>
+   <p class="lede">Um RPG de captura de criaturas em pixel art, no estilo dos portáteis do início dos anos 2000, passado em Pingorama: andar em grade, encontros no mato alto, batalhas de 4 golpes, 16 ginásios com quebra-cabeças próprios e um cartel de tráfico de animais como vilão.</p>
+   <figure class="shot"><img src="img/pingo_criaturas.jpg" alt="Dez criaturas em pixel art inspiradas em animais brasileiros" loading="lazy"><figcaption>Criaturas inspiradas em bichos brasileiros: onça, tamanduá, sucuri, boto, mico-leão.</figcaption></figure>
+   <h3>Estrutura</h3>
+   <div class="codebox"><pre><code>GAME_SPEC_PINGO.md     especificação mestre (~100 KB)
+src/core/              laço, entrada, rng, save, plataforma (1.482)
+src/battle/            motor (956), IA (666), tela, animações (4.561)
+src/world/             cena, NPCs, encontros, mecânicas dos ginásios (5.088)
+src/ui/                palco com escala inteira, fonte bitmap, 37 telas (5.148)
+src/audio/             sintetizador, sequenciador, instrumentos (2.337)
+src/data/              criaturas, golpes, 220 zonas, músicas (23.821)
+tools/render/          escultura e pixelização dos sprites
+tools/models/          192 modelos de criaturas em TypeScript
+tools/verify.ts        falha o build com TODO, placeholder, Math.random
+plataformas/           android, ios, desktop</code></pre></div>
+  </div>
+  <div>
+   <h3>Escultura em código → pixel art</h3>
+   <p>Nenhuma imagem foi baixada. Cada criatura é esculpida em TypeScript com primitivas (<code>blob</code>, <code>limb</code>, <code>lathe</code>, <code>tube</code>), recebe um esqueleto com quadros-chave e é renderizada pelo Three.js 8 vezes maior, no Chromium sem tela. Depois vem a pixelização: cada bloco de 8×8 vira um pixel da rampa de cores dominante, com sombra, base e luz pela claridade, pixels órfãos removidos e contorno de 1 px.</p>
+   <div class="codebox"><pre><code>// passe de identidade: R = id da rampa, G = plano, B = viés de luz
+m.userData.idMat = new THREE.MeshBasicMaterial({
+  color: new THREE.Color((id + 1) * 8 / 255, o.plano ? 1 : 0, ((o.vies ?? 0) + 1) / 2),
+  side: THREE.DoubleSide });</code></pre><p class="src">pingo/tools/render/materials.ts:19</p></div>
+   <p>O jogo em si não usa canvas: é um palco de 320×180 em DOM, ampliado por número inteiro com <code>image-rendering: pixelated</code>. Resultado: 14.865 PNGs gerados.</p>
+   <h3>Como a IA trabalhou</h3>
+   <ul>
+    <li>Quatro fases: fundação (19/11, 65 commits), playtest e mapa B (20/11, 142), lançamento (21 e 22/11, 47) e versão em inglês (27 e 28/11, 35).</li>
+    <li>Vários modelos na mesma empreitada, pelos trailers dos commits: Opus 5.5 (215), Fable 5.2 (61), Sonnet 5.5 (7) e Haiku 5.5 (1).</li>
+    <li>Pedidos do autor registrados no diário: “trabalhar até ~90% da cota da sessão”, status “a cada 15 min”, “faça tudo o que resta”.</li>
+   </ul>
+   <div class="lesson"><b>Equilíbrio por simulação</b>Um time no nível 62 perdia para um chefe nível 43. A causa não era a fórmula de dano: eram totais de atributos, uma IA que insistia em golpes sem efeito e conjuntos iniciais só de golpes de status. Um simulador de batalhas (<code>sim-equilibrio.ts</code>) achou e confirmou a correção.</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="ch" id="atlas"><div class="wrap">
+ <div class="num">Capítulo 9</div>
+ <h2>Atlas das Dobras: Claude no código, ChatGPT na arte</h2>
+ <p class="lede read">O único projeto com duas IAs. O Claude construiu o jogo inteiro com arte vetorial escrita à mão; depois exportou folhas de referência, as pranchas foram repintadas no ChatGPT e o Claude escreveu o pipeline que recorta e encaixa a arte nova.</p>
+ <div class="pair">
+  <figure class="shot"><img src="img/atlas_antes_svg.jpg" alt="Folha com 39 personagens vetoriais simples" loading="lazy"><figcaption><b>Antes (atlas, v1):</b> os 39 personagens em SVG escritos pelo Claude, exportados como folha para repaginar.</figcaption></figure>
+  <figure class="shot"><img src="img/atlas_prancha_tomo.jpg" alt="Prancha com 12 poses pintadas do herói Tomo" loading="lazy"><figcaption><b>Depois (atlas_v2, edição 3.0):</b> prancha de 12 poses do herói Tomo, pintada no ChatGPT.</figcaption></figure>
+ </div>
+ <div class="two">
+  <div>
+   <h3>Fase 1: tudo em código (Claude)</h3>
+   <p>O prompt mestre exigia sprites como “arquivos SVG escritos à mão… separados em partes… rasterizado no build… WebP 2× com borda branca e grão de papel”. Cada parte do SVG é marcada como <code>&lt;g id="p:NOME"&gt;</code>, separada por regex, renderizada com resvg em 2×, recebe a borda de tesoura e o grão, e vai para um <code>manifest.json</code> que guarda a posição original. O boneco de papel é remontado com pivôs (<code>rigs.ts</code>) e animado com quadros-chave (<code>anims.ts</code>). 303 SVGs no total.</p>
+   <h3>Fase 2: a ponte para o ChatGPT</h3>
+   <p>Em 14/12 o Claude exportou folhas de referência: a folha completa, personagens, inimigos, cenário por região (mais 184 PNGs de 1024 px) e as peças de cada personagem com nome. O brief que acompanha as peças:</p>
+   <div class="codebox"><pre><code>Use a folha do personagem (e a folha repaginada geral) como
+referência de estilo. Gere cada peça em uma imagem própria, com
+fundo transparente (ou branco liso) e pelo menos 512 px, sem
+texto. Mantenha a mesma pose e a mesma proporção…</code></pre><p class="src">atlas/docs/folhas/pecas/LEIA-ME.md:5</p></div>
+   <figure class="shot"><img src="img/atlas_pecas_tomo.jpg" alt="Tomo montado e suas peças separadas com nomes" loading="lazy"><figcaption>A folha de referência do Tomo: montado e em peças nomeadas.</figcaption></figure>
+  </div>
+  <div>
+   <h3>Fase 3: recortar e encaixar (Claude)</h3>
+   <p>A arte voltou como 9 pranchas em grade 3×3 ou 4×3. O <code>tools/plates.mjs</code> procura a linha de corte com menos “tinta” perto de cada divisão, apara as bordas e injeta os recortes no mesmo manifesto. O build gera 98 imagens <code>plate-*.webp</code>.</p>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>const pose = /walk|run/.test(c) ? 'run' + (Math.floor(this.age * (c === 'run' ? 12 : 8)) % 4)
+  : /hurt|shake/.test(c) ? 'hurt' : /victory|celebrate/.test(c) ? 'victory'
+  : c === 'stamp_air' ? 'tomo-act' : /jump|fall|air/.test(c) ? 'jump'
+  : /hit|strike|stomp/.test(c) ? 'hit' : /wind|charge|ready/.test(c) ? 'wind'
+  : /land|defend/.test(c) ? 'land'
+  : c === 'sleep' || this.age % 3.8 &lt; .13 ? 'blink' : 'idle';
+this.frames.forEach((frame, name) =&gt; frame.visible = name === pose);</code></pre><p class="src">atlas_v2/src/render/puppet.ts:245 · as animações antigas viram troca de pose</p></div>
+   <h3>A comparação</h3>
    <table class="stack">
-    <thead><tr><th>Peça</th><th>O que faz</th></tr></thead>
+    <thead><tr><th>Critério</th><th>Claude (SVG em código)</th><th>ChatGPT (pranchas pintadas)</th></tr></thead>
     <tbody>
-     <tr><td><code>stage.js</code></td><td>palco 3D, peças de cenário, luzes, Stickman, física gravada, HUD e legendas</td></tr>
-     <tr><td><code>voice.py</code></td><td>narração Kokoro e o tempo de cada palavra (<code>timing.js</code>)</td></tr>
-     <tr><td><code>sound.py</code></td><td>efeitos e trilha sintetizados, mixagem a −14 LUFS</td></tr>
-     <tr><td><code>render.js</code></td><td>abre a página no Chromium e salva cada quadro</td></tr>
-     <tr><td><code>encode.py</code></td><td>junta quadros e áudio no MP4</td></tr>
-     <tr><td><code>estudio.py</code></td><td>uma história em JSON vira episódios, roteiros, legendas e prompts</td></tr>
+     <tr><td>Visual</td><td>vetor chapado, simples</td><td>ilustração rica, com textura e luz</td></tr>
+     <tr><td>Animação</td><td>peças articuladas, qualquer pose</td><td>poses fixas: 13 do Tomo, 1 dos aldeões</td></tr>
+     <tr><td>Consistência</td><td>total: o mesmo código desenha tudo</td><td>parcial: “Alguns inimigos, interiores e objetos ainda usam a arte anterior”</td></tr>
+     <tr><td>Limpeza</td><td>pronta para o jogo</td><td>precisa de recorte, remoção de fundo e franja</td></tr>
+     <tr><td>Edição</td><td>mudar uma linha muda o personagem</td><td>mudar exige gerar de novo</td></tr>
     </tbody>
    </table>
+   <div class="lesson"><b>Lição</b>Use cada IA no que ela faz melhor: a de imagem para o estilo, o Claude para o pipeline, o recorte, o manifesto e a validação. E planeje a troca inteira: arte nova pela metade deixa dois estilos no mesmo jogo.</div>
+   <p class="note">Os repositórios chamam a arte nova de “edição revisada recebida” e não citam o ChatGPT; a origem das pranchas é informação do autor. As dimensões (1254×1254, 1672×941) e o resíduo de fundo no Tomo batem com imagens geradas e recortadas.</p>
   </div>
-  <img class="sheet" src="img/carro_sheet.jpg" alt="Folha de contato do documentário do carro: grade de quadros com o carro em cada etapa" loading="lazy">
  </div>
 </div></section>
 
-<section class="ch" id="mentalidade"><div class="wrap read">
- <div class="num">Capítulo 2</div>
- <h2>A IA é o estúdio; você é o diretor</h2>
- <p class="lede">O maior salto não veio de um prompt esperto. Veio de escrever um arquivo de regras que a IA segue em toda sessão.</p>
- <h3>O arquivo de regras é o jogo</h3>
- <p>O sistema inteiro dos filmes é um arquivo Markdown de 1.088 linhas, salvo como <code>CLAUDE.md</code> na pasta do projeto. Ele diz o formato, a história, o visual, os planos, o código do motor e os portões de aprovação. Em qualquer sessão nova, o Claude lê esse arquivo e trabalha do mesmo jeito. Para um jogo, esse arquivo é o seu <i>game design document</i> executável:</p>
- <ul>
-  <li><b>o formato:</b> resolução, duração de uma partida, plataformas;</li>
-  <li><b>as regras do mundo:</b> paleta, estilo, o que é proibido (no meu caso: frames de IA, personagens 3D brilhantes, emojis, música com voz);</li>
-  <li><b>as peças do motor:</b> que funções existem e como usá-las;</li>
-  <li><b>os portões:</b> o que a IA mostra antes de seguir.</li>
+<section class="ch" id="assets"><div class="wrap">
+ <div class="num">Capítulo 10</div>
+ <h2>Seis jeitos de fazer assets com IA</h2>
+ <p class="lede read">Nenhum jogo teve um artista 3D nem um MCP. Cada um achou um caminho diferente, e todos funcionam sem intervenção manual depois de escritos.</p>
+ <table class="stack">
+  <thead><tr><th>Caminho</th><th>Jogo</th><th>Como funciona</th><th>Melhor para</th></tr></thead>
+  <tbody>
+   <tr><td><b>Blender sem tela</b></td><td>Festival</td><td>scripts <code>bpy</code> com primitivas, esqueleto, ações e export GLB; 4 processos em paralelo</td><td>personagens animados e cenários com cara de brinquedo</td></tr>
+   <tr><td><b>Modelo em TypeScript → GLB</b></td><td>Kart</td><td>primitivas próprias, skin e clipes escritos em código, compressão meshopt</td><td>quando não há Blender no ambiente</td></tr>
+   <tr><td><b>Escultura → pixel art</b></td><td>Pingo</td><td>modelo 3D em código, render 8×, pixelização em rampas de cor, contorno</td><td>centenas de sprites coerentes</td></tr>
+   <tr><td><b>CC0 + pipeline</b></td><td>Grand Slam</td><td>rigs da Quaternius, texturas Poly Haven, gltf-transform e sharp para otimizar</td><td>visual realista com licença livre</td></tr>
+   <tr><td><b>Pixel em código → pacote de arte</b></td><td>Rally Pixel</td><td>sprites desenhados num buffer, depois folhas desenhadas recortadas em poses</td><td>protótipo rápido que ganha arte final depois</td></tr>
+   <tr><td><b>SVG → ChatGPT → recorte</b></td><td>Atlas</td><td>folhas de referência, pranchas pintadas, recorte automático e manifesto</td><td>estilo ilustrado de alto nível</td></tr>
+  </tbody>
+ </table>
+ <h3>Regras que valeram para todos</h3>
+ <ul class="read">
+  <li><b>A IA precisa ver o asset:</b> renderize para PNG e mostre (o <code>preview.ts</code> do Kart, os retratos do Festival, as folhas de contato do Atlas).</li>
+  <li><b>Manifesto de origem:</b> <code>assets/manifest.json</code> no Festival, <code>ASSET_MANIFEST.md</code> e <code>LICENSES.md</code> no Kart, <code>CREDITS.md</code> no Atlas.</li>
+  <li><b>Valide no build:</b> o Atlas falha se faltar arte (<code>validate-content.ts</code>), porque um relógio de sol sem a parte <code>main</code> derrubava toda batalha no deserto.</li>
+  <li><b>Pense no celular desde o início:</b> o build Web do Festival caiu de 165 MB para 85 MB; o Grand Slam cortou 80% da memória de textura.</li>
  </ul>
- <h3>Portões de aprovação</h3>
- <p>Antes de renderizar qualquer coisa, a IA mostra o roteiro completo. Depois de montar os planos, mostra 6 stills dos momentos-chave. Só então faz o render completo. Em jogo, o equivalente é: <b>mostre o design da fase, depois 6 screenshots, depois a build</b>. Isso economiza horas, porque o erro aparece no still, não no vídeo de 60 s.</p>
- <div class="lesson"><b>Lição</b>Diga explicitamente o que a IA não pode fazer. “Sem imagens de IA”, “pergunte antes de qualquer coisa paga” e “nunca copie os nomes dos exemplos” evitaram mais retrabalho do que qualquer instrução positiva.</div>
- <h3>Escolher antes de escrever</h3>
- <p>A IA propõe 10 premissas e dá nota de 1 a 5 em cinco critérios (“o que eu faria?”, relógio correndo, segredo, lugar comum que vira mortal, herói que vale o medo). A melhor nota vira o roteiro. Para jogos, troque os critérios: diversão do verbo principal, clareza do objetivo, risco e recompensa, legibilidade na tela do celular.</p>
 </div></section>
 
-<section class="ch" id="tempo"><div class="wrap">
- <div class="num">Capítulo 3</div>
- <h2>Tudo é função do tempo</h2>
- <div class="two">
-  <div>
-   <p class="lede">A decisão de arquitetura mais importante: a cena inteira é uma função pura de <code>t</code>. A página do filme expõe <code>window.seek(t)</code>, e qualquer instante pode ser desenhado em qualquer ordem.</p>
-   <p>Isso permite renderizar em 3 faixas paralelas, pular direto para o segundo 30 para conferir um still, e ter o mesmo quadro sempre que rodar de novo. O contrato da página é pequeno:</p>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>window.TOTAL = 62.4;            // duração em segundos
-window.seek = t =&gt; {            // desenha o instante t
-  stage.use(t &lt; 8 ? 'quarto' : 'corredor');
-  stage.aim([0, 1.6, 4], [0, 1.2, 0], 62);
-  heroi.walk(t, { speed: 1.1 });
-  stage.draw(t, { fisheye: t &gt; 40 ? 1 : 0 });
-  drawCaptions(ctx, CHUNKS, t);
-};
-window.READY = true;            // o renderizador espera por isso</code></pre></div>
-   <p><b>Aleatoriedade com semente.</b> Nada de <code>Math.random()</code>: o motor usa um gerador com semente, então as janelas acesas de um prédio são sempre as mesmas.</p>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>export function rng(seed) {
-  let s = seed &gt;&gt;&gt; 0 || 1;
-  return () =&gt; ((s = (s * 1664525 + 1013904223) &gt;&gt;&gt; 0) / 4294967296);
-}</code></pre></div>
-   <p><b>Física gravada.</b> Física não é função do tempo: depende do passo anterior. A saída é simular uma vez com cannon-es a 120 Hz, gravar posição e rotação de cada corpo, e depois só ler a gravação no instante <code>t</code> (<code>recordPhysics</code> e <code>applyPhysics</code>).</p>
-  </div>
-  <div class="demo">
-   <canvas id="demo" width="640" height="420" aria-label="Demonstração: uma bola quica e um prédio com janelas acesas, controlados pelo tempo"></canvas>
-   <div class="ctrl">
-    <button type="button" id="play">Tocar</button>
-    <input type="range" id="t" min="0" max="8" step="0.01" value="2.4" aria-label="Tempo">
-    <output id="tout">t = 2.40 s</output>
-   </div>
-   <p class="note" style="margin:12px 0 0">Arraste o tempo para trás e para frente: o quadro é sempre o mesmo para o mesmo <code>t</code>, porque a bola é uma fórmula e as janelas vêm de <code>rng(7)</code>.</p>
-  </div>
- </div>
- <div class="lesson read"><b>Para jogos</b>Jogo tem entrada do jogador, então não dá para ser só função de <code>t</code>. Mas dá para ser função de <i>(estado inicial, semente, lista de entradas)</i>. Use passo de simulação fixo, guarde as entradas por tick e você ganha replays, testes automáticos e depuração com a IA (“rode a partida 42 até o tick 900 e me mostre o screenshot”).</div>
-</div></section>
-
-<section class="ch" id="three"><div class="wrap">
- <div class="num">Capítulo 4</div>
- <h2>Three.js na prática</h2>
- <p class="lede read">Low-poly com luz boa parece intencional. Low-poly com luz ruim parece inacabado. Quase todo o “visual” veio de configuração e luz, não de modelagem.</p>
- <div class="two">
-  <div>
-   <h3>A configuração que funcionou</h3>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>const renderer = new THREE.WebGLRenderer({
-  antialias: true, preserveDrawingBuffer: true });   // permite ler o quadro
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(size, 0.55, 0.5, 0.82));
-composer.addPass(new OutputPass());
-composer.addPass(new ShaderPass(LensShader)); // vinheta, grão, olho de peixe</code></pre></div>
-   <h3>A regra das três luzes</h3>
-   <p>Todo cenário tem:</p>
-   <ul>
-    <li><b>uma luz prática quente</b> (<code>practical()</code>): abajur, lâmpada, vela;</li>
-    <li><b>um preenchimento frio</b> (<code>coldFill()</code>): sem ele, cenas noturnas viram preto puro depois da compressão do vídeo;</li>
-    <li><b>um acento forte</b> (<code>accent()</code>): a fresta da porta, uma tela, uma sirene.</li>
-   </ul>
-  </div>
-  <div>
-   <h3>Cenários como grupos</h3>
-   <p>Cada cenário é construído uma vez no carregamento, como um <code>THREE.Group</code> em <code>stage.sets</code>, e a troca é só visibilidade: <code>stage.use('cozinha')</code>. Sem recarregar, sem travar. Em jogo, é o mesmo que pré-carregar as salas de uma fase.</p>
-   <h3>Um modelo, vários estados</h3>
-   <p>O carro do documentário é um <code>ExtrudeGeometry</code> feito do perfil lateral. Os estados são só troca de material: <code>MeshBasicMaterial</code> em wireframe, argila fosca, metal cru, primer e <code>MeshPhysicalMaterial</code> com <i>clearcoat</i> para a pintura. Um modelo, cinco looks, zero arquivos externos.</p>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>car.userData.state = (st, { roll = 0 } = {}) =&gt; {
-  body.material = M[st];                 // 'wire' | 'clay' | 'bare' | 'primer' | 'paint'
-  edges.visible = st === 'wire';
-  spin.forEach(r =&gt; r.rotation.z = -roll / 0.36);  // roda gira pela distância
-};</code></pre></div>
-   <h3>Pequenas coisas que pesaram</h3>
-   <ul>
-    <li><b>Cache de material</b> por cor e opções: centenas de caixas, poucos materiais.</li>
-    <li><b><code>flatShading: true</code></b> em tudo: a faceta é o estilo.</li>
-    <li><b>Lente de 60 a 75°</b> em interiores: com lente fechada a câmera não vê quase nada do cômodo.</li>
-    <li><b><code>CanvasTexture</code></b> para telas, placas e celulares: desenhar em 2D e colar no 3D.</li>
-    <li><b>Buracos reais</b> nas paredes (<code>wallWithHoles</code>) para portas e janelas, para a luz vazar de verdade.</li>
-   </ul>
-  </div>
- </div>
-</div></section>
-
-<section class="ch" id="personagens"><div class="wrap read">
- <div class="num">Capítulo 5</div>
- <h2>Personagens: menos é legível</h2>
- <p class="lede">Bonecos de palito 2D dentro de um mundo 3D foram a melhor escolha de estilo: a IA consegue animar, ficam legíveis na tela do celular e não caem no vale da estranheza.</p>
- <p>Cada boneco é um plano que sempre olha para a câmera (<i>billboard</i>), desenhado em canvas 2D com contorno grosso, olhos de ponto e sem boca, e que <b>projeta sombra real</b> no cenário 3D. A pose é dada por ângulos de junta:</p>
- <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>const lia = new Stickman({ mark: { type: 'band', color: '#7a1f2b' } });
-lia.pose({ lean: 0.1, armL: [0.4, -0.8], armR: [-1.2, 0.3], facing: 1 });
-lia.walk(t, { speed: 1.1 });   // IK de 2 ossos: o pé apoiado não escorrega</code></pre></div>
- <ul>
-  <li><b>Uma marca por protagonista</b> (boné, cachecol, faixa, bigode ou uma cor): é o que faz o público reconhecer o personagem em planos diferentes, e faz funcionar duplos e reflexos, como em QUARTO 313.</li>
-  <li><b>IK de 2 ossos</b> (<code>ik2</code>) calcula o joelho a partir do quadril e do pé. Sem isso, o pé desliza no chão e a caminhada parece patinação.</li>
-  <li><b>Animais e objetos</b> seguem o mesmo método, para tudo parecer do mesmo mundo.</li>
- </ul>
- <div class="lesson"><b>Consistência de personagem</b>Quando os episódios também geraram prompts para vídeo (Veo/Flow), o personagem teve uma ficha fixa: corte de cabelo, cicatriz na sobrancelha esquerda, jaqueta de veludo vinho, relógio e aliança do lado esquerdo. Escreva a ficha uma vez e repita igual em todo prompt; nunca descreva de memória.</div>
+<section class="ch" id="semmcp"><div class="wrap read">
+ <div class="num">Capítulo 11</div>
+ <h2>Por que tudo isso foi feito sem MCP</h2>
+ <p class="lede">MCP é o protocolo que conecta a IA a programas como o Blender ou um navegador. Nenhum dos seis jogos usou. O que fez o papel dele foram ferramentas de linha de comando que a IA chama, lê a saída e corrige.</p>
+ <table class="stack">
+  <thead><tr><th>Em vez de um MCP de…</th><th>Foi usado</th></tr></thead>
+  <tbody>
+   <tr><td>Blender</td><td><code>blender -b -P script.py</code>: o Blender roda sem tela, executa o script e exporta</td></tr>
+   <tr><td>Navegador</td><td>scripts Playwright que abrem o jogo, jogam, leem o console e salvam screenshots</td></tr>
+   <tr><td>Godot</td><td><code>godot --headless</code> para exportar, rodar testes e simular partidas</td></tr>
+   <tr><td>Áudio</td><td>Python/TypeScript gerando WAV, fluidsynth e ffmpeg para converter</td></tr>
+   <tr><td>Publicação</td><td>GitHub Actions publicando no GitHub Pages a cada push</td></tr>
+  </tbody>
+ </table>
+ <div class="lesson"><b>A vantagem</b>Tudo fica no repositório e roda de novo igual: qualquer pessoa (ou outra sessão da IA) refaz um personagem com um comando. Um MCP é ótimo para ajustes interativos, mas o que ele faz numa sessão some quando ela acaba; um script fica.</div>
+ <p>Onde um MCP ajudaria: mexer no Blender aberto olhando o viewport, ou depurar o jogo rodando num celular real. Para gerar e testar em lote, scripts e modo sem tela foram suficientes nos seis jogos.</p>
 </div></section>
 
 <section class="ch" id="som"><div class="wrap">
- <div class="num">Capítulo 6</div>
- <h2>Voz e som feitos em código</h2>
+ <div class="num">Capítulo 12</div>
+ <h2>Som sem gravar nada</h2>
  <div class="two">
   <div>
-   <p class="lede">Som é metade da experiência e foi a parte mais subestimada. Tudo roda localmente e de graça.</p>
-   <h3>Narração com Kokoro</h3>
-   <p>O Kokoro (modelo ONNX, cerca de 350 MB, baixado uma vez) fala português com vozes como <code>pm_alex</code> (narrador), <code>pf_dora</code> e <code>pm_santa</code>. Cada fala tem duas formas: o que aparece na legenda e o que é falado.</p>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>{"voice": "pm_alex", "speed": 1.1, "lang": "pt-br", "lines": [
-  {"text": "São 3:13 da manhã.",
-   "say":  "São três e treze da manhã.",
-   "key":  {"3:13": "red"}},
-  {"text": "Abre, sou eu.", "voice": "pf_dora", "pause": 0.4}
-]}</code></pre></div>
-   <p>O <code>voice.py</code> fala o <code>say</code>, mede onde cada palavra cai e grava <code>timing.js</code>. Sem acesso ao modelo de alinhamento, o tempo das palavras é estimado pelas pausas reais do áudio, e ficou bom o bastante para legenda palavra a palavra.</p>
-  </div>
-  <div>
-   <h3>Efeitos sintetizados</h3>
-   <p>Batidas na porta, vento, motor, solda, trilha grave: tudo gerado com <code>numpy</code> (tons, ruído, envelopes, filtros) a partir de um <code>sfx.json</code> com o instante de cada efeito. Nenhum download, nenhuma licença para conferir.</p>
-   <h3>Mixagem a −14 LUFS</h3>
-   <p>O resultado final é medido e normalizado para −14 LUFS, o nível que as redes usam. A mesma ideia vale para jogo: normalize todos os efeitos para não ter um som que estoura.</p>
-   <h3>Velocidade da mixagem</h3>
-   <div class="bars" aria-label="Tempo de mixagem antes e depois">
-    <div><span>Convolução longa</span><i class="r" style="width:100%"></i><span>dezenas de min</span></div>
-    <div><span>Média móvel</span><i style="width:3%"></i><span>9 s</span></div>
-   </div>
-   <p class="note">Trocar as convoluções longas por uma média móvel deu o mesmo som e derrubou a mixagem de dezenas de minutos para 9 segundos. Pergunte à IA “isso precisa ser exato ou só parecer igual?”.</p>
-  </div>
- </div>
-</div></section>
-
-<section class="ch" id="render"><div class="wrap">
- <div class="num">Capítulo 7</div>
- <h2>O pipeline de render</h2>
- <p class="lede read">Um navegador sem tela é a sua placa de vídeo. O Playwright abre a página, chama <code>seek(t)</code> e salva o canvas, quadro a quadro.</p>
- <div class="steps">
-  <div><b>Roteiro</b>lines.json com 20 a 30 falas</div>
-  <div><b>Voz</b>voice.py gera áudio e timing.js</div>
-  <div><b>Stills</b>render.js --at 0,12,30 para conferir</div>
-  <div><b>Quadros</b>30 fps em 3 faixas paralelas</div>
-  <div><b>Som</b>sound.py mixa voz, trilha e efeitos</div>
-  <div><b>MP4</b>encode.py, capa e folha de contato</div>
- </div>
- <div class="two">
-  <div>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>python engine/fetch_vendor.py
-python engine/voice.py part1
-node engine/render.js part1/film.html part1/stills --at 0,12,30
-node engine/render.js part1/film.html part1/frames --from 0 --to 600
-python engine/sound.py part1 60
-python engine/encode.py part1
-node engine/render.js "part1/film.html#cover" part1/cover</code></pre></div>
-   <p>O Chromium roda com SwiftShader (<code>--use-angle=swiftshader</code>), então funciona até em servidor sem GPU. O modo capa é só um <code>#cover</code> na URL: a mesma página desenha a capa.</p>
-  </div>
-  <div>
-   <h3>Verificações automáticas</h3>
-   <p>O renderizador recusa um render completo se alguma legenda terminar em palavra de ligação (“de”, “que”, “para”, “the”, “of”). Regras de qualidade que viram código deixam de depender de memória, minha ou da IA.</p>
-   <p>Ele também espera <code>window.READY</code> por até 3 minutos e, se a página quebrar, mostra os erros do console em vez de gerar 1.800 quadros pretos.</p>
-   <h3>Tudo local</h3>
-   <p>Three.js, cannon-es e as fontes ficam em <code>engine/vendor</code>, baixados do registro do npm. O render nunca depende de CDN. Num ambiente com a rede bloqueada para jsDelivr e Hugging Face, isso foi o que salvou o projeto.</p>
-  </div>
- </div>
-</div></section>
-
-<section class="ch" id="blender"><div class="wrap">
- <div class="num">Capítulo 8</div>
- <h2>Blender: quando o código não basta</h2>
- <p class="note read">Os filmes deste repositório foram feitos 100% em código. Este capítulo reúne o fluxo de trabalho com Blender que se encaixa nesse motor, para quando você precisa de modelos orgânicos, rigs ou texturas pintadas.</p>
- <div class="two">
-  <div>
-   <h3>Código ou Blender?</h3>
-   <table class="stack">
-    <thead><tr><th>Use código (Three.js)</th><th>Use Blender</th></tr></thead>
-    <tbody>
-     <tr><td>caixas, salas, prédios, peças repetidas</td><td>formas orgânicas: rostos, criaturas, roupas</td></tr>
-     <tr><td>variações por parâmetro e semente</td><td>personagens com esqueleto e animação</td></tr>
-     <tr><td>perfis extrudados (o carro)</td><td>texturas pintadas e baking de luz</td></tr>
-     <tr><td>estados por troca de material</td><td>esculpir, retopologia, UV</td></tr>
-    </tbody>
-   </table>
-   <h3>A IA dentro do Blender</h3>
-   <p>O Blender tem uma API Python completa (<code>bpy</code>). Isso significa que a IA pode gerar um script que constrói a cena, aplica modificadores e exporta, e você roda em modo sem tela:</p>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>blender -b -P gerar_bau.py -- --saida assets/bau.glb</code></pre></div>
-   <p>Com um servidor MCP para Blender (capítulo 9), a IA conversa direto com o Blender aberto: lê a cena, cria objetos, roda código e tira screenshot do viewport para conferir.</p>
-  </div>
-  <div>
-   <h3>Exportar para Three.js sem dor</h3>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>import bpy
-bpy.ops.object.select_all(action='SELECT')
-bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-bpy.ops.export_scene.gltf(
-    filepath='assets/bau.glb', export_format='GLB',
-    export_yup=True, export_apply=True,
-    export_animations=True, export_draco_mesh_compression_enable=True)</code></pre></div>
-   <ul class="check">
-    <li><b>Escala em metros</b> e transformações aplicadas antes de exportar.</li>
-    <li><b>GLB</b> (um arquivo só) com compressão Draco ou meshopt.</li>
-    <li><b>Nomes claros</b> nos objetos: o código acha as peças por nome (<code>getObjectByName('tampa')</code>).</li>
-    <li><b>Poucos materiais</b> e texturas em potência de 2; para low-poly, cores por vértice dispensam textura.</li>
-    <li><b>Animações como clipes</b> nomeados, tocados com <code>AnimationMixer</code>.</li>
-    <li><b>Mantenha o estilo:</b> <code>flatShading</code> e as mesmas três luzes, para o modelo do Blender parecer do mesmo mundo.</li>
+   <p class="lede read">Em quase todos os jogos, a trilha foi escrita nota por nota pela IA e os efeitos foram sintetizados.</p>
+   <ul>
+    <li><b>Festival:</b> 25 músicas compostas em Python, gravadas num MIDI próprio e tocadas com fluidsynth; 67 efeitos com numpy; 44 vozes de “bla-bla-bla” por formantes; tudo a −14 LUFS.</li>
+    <li><b>Pingo:</b> “não há arquivos de som”. Forró, frevo e baião tocados ao vivo em Web Audio com sanfona, zabumba e berimbau sintetizados, mais o grito de cada espécie.</li>
+    <li><b>Kart:</b> DSP, instrumentos e músicas em TypeScript, codificados em OGG; o ronco do motor é sintetizado ao vivo.</li>
+    <li><b>Atlas:</b> 37 partituras em TypeScript → MIDI → FluidSynth → OGG.</li>
+    <li><b>Grand Slam:</b> raquetadas e quiques por síntese modal com reverberação, mais efeitos CC0.</li>
+    <li><b>Rally Pixel:</b> chiptune com uma faixa por região, em 75 linhas.</li>
    </ul>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>const gltf = await new GLTFLoader().loadAsync('assets/bau.glb');
-const mixer = new THREE.AnimationMixer(gltf.scene);
-mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, 'abrir')).play();
-// num filme: mixer.setTime(t)  ·  num jogo: mixer.update(dt)</code></pre></div>
+  </div>
+  <div>
+   <div class="lesson"><b>O ponto cego</b>Festival e Kart registram que o áudio “nunca foi ouvido por uma pessoa”. A IA consegue medir volume e duração, mas não sabe se ficou bom. Ouça antes de publicar: no Pingo, a voz de bla-bla-bla passou a vir desligada por padrão depois do retorno de um jogador real.</div>
+   <div class="lesson"><b>Web exige cuidado</b>O Festival ficou mudo no navegador por causa de barramentos criados em tempo de execução. Teste o áudio na plataforma final, não só no editor.</div>
   </div>
  </div>
 </div></section>
 
-<section class="ch" id="mcp"><div class="wrap">
- <div class="num">Capítulo 9</div>
- <h2>MCPs: dar mãos para a IA</h2>
+<section class="ch" id="testes"><div class="wrap">
+ <div class="num">Capítulo 13</div>
+ <h2>Bots que jogam por você</h2>
+ <p class="lede read">O teste que mais achou bug foi sempre o mesmo: deixar uma máquina jogar do começo ao fim pelos controles.</p>
  <div class="two">
-  <div>
-   <p class="lede">O MCP (Model Context Protocol) é o padrão que liga a IA a ferramentas: um programa, um site, um banco de dados. Sem MCP, a IA escreve código e você roda. Com MCP, ela roda, olha o resultado e corrige.</p>
-   <h3>MCPs úteis para criar jogos</h3>
-   <table class="stack">
-    <thead><tr><th>MCP</th><th>Para quê</th></tr></thead>
-    <tbody>
-     <tr><td>Blender</td><td>criar e ajustar modelos, rodar <code>bpy</code>, screenshot do viewport</td></tr>
-     <tr><td>Navegador (Playwright)</td><td>abrir o jogo, clicar, jogar, ler o console, capturar a tela</td></tr>
-     <tr><td>GitHub</td><td>versionar cada etapa, abrir PRs, revisar diffs</td></tr>
-     <tr><td>Artefatos</td><td>publicar uma versão jogável numa página para testar e compartilhar</td></tr>
-     <tr><td>Docs e Drive</td><td>manter o documento de design e os roteiros num lugar só</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <div>
-   <h3>O que aprendi</h3>
-   <div class="lesson"><b>Feche o ciclo com imagem</b>A IA acerta muito mais quando vê o resultado. Peça sempre: “rode, tire um screenshot, descreva o que vê, corrija”. No motor de filmes, os stills e a folha de contato fazem esse papel.</div>
-   <div class="lesson"><b>Um MCP roda código de verdade</b>O MCP do Blender executa Python arbitrário na sua máquina. Salve o arquivo antes, use só servidores de fonte confiável e revise o que a IA vai rodar quando o comando apagar ou sobrescrever algo.</div>
-   <div class="lesson"><b>Ferramentas pequenas e previsíveis</b>Quando não há MCP, um script com linha de comando clara (<code>render.js PAGE OUT --at 0,12</code>) funciona igual: a IA chama, lê a saída e segue. Mensagens de erro úteis valem mais que documentação.</div>
-   <div class="lesson"><b>Nem tudo precisa de MCP</b>Para geometria simples, pedir o código Three.js direto foi mais rápido e mais versionável do que modelar no Blender pelo MCP.</div>
-  </div>
+  <ul>
+   <li><b>Rally Pixel:</b> bot do início ao nº 1, 14h09 de jogo, 150 partidas, zero erros de JavaScript; QA em 6 tamanhos de tela a 60 FPS. Ganchos só de leitura: <code>RP.debug</code> e <code>Match._dbg</code>.</li>
+   <li><b>Festival:</b> 100 partidas só com IA por tabuleiro, 24/24 minigames concluídos com 4 CPUs, 28/28 jogados por toque.</li>
+   <li><b>Kart:</b> 278 testes Vitest e 13 e2e; o gancho <code>?e2e=1</code> acelera a simulação e entrega o kart ao piloto automático.</li>
+  </ul>
+  <ul>
+   <li><b>Grand Slam:</b> ~23 bots Playwright; “verificado com um crawler” e “derrubando 30% das primeiras requisições” para simular rede ruim no celular.</li>
+   <li><b>Pingo:</b> simulador de equilíbrio, playtests com emulação de iPhone 13, e um verificador que reprova o build com TODO, placeholder ou <code>Math.random</code>.</li>
+   <li><b>Atlas:</b> <code>validate-content.ts</code> no build e testes e2e com Playwright.</li>
+  </ul>
  </div>
-</div></section>
-
-<section class="ch" id="jogo"><div class="wrap">
- <div class="num">Capítulo 10</div>
- <h2>Do filme ao jogo</h2>
- <p class="lede read">O motor dos filmes já tem 80% de um jogo: cenários, luz, personagens, física, som e HUD. O que falta é entrada, laço de jogo e estado.</p>
- <div class="two">
-  <div>
-   <h3>O laço com passo fixo</h3>
-   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>const DT = 1 / 60; let acc = 0, last = performance.now();
-const state = criarEstado({ seed: 42 });
-function frame(now) {
-  acc += Math.min(0.25, (now - last) / 1000); last = now;
-  while (acc &gt;= DT) {                 // a simulação anda em passos iguais
-    atualizar(state, lerEntrada(), DT);
-    world.step(DT);                    // cannon-es ao vivo
-    acc -= DT;
-  }
-  desenhar(state, acc / DT);           // render interpolado
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);</code></pre></div>
-  </div>
-  <div>
-   <h3>O que reaproveitar do motor</h3>
-   <ul class="check">
-    <li><code>room()</code>, <code>door()</code>, <code>tower()</code> e <code>stage.use()</code> viram as salas da fase.</li>
-    <li><code>Stickman</code> com <code>walk()</code> vira o jogador; o IK mantém os pés no chão.</li>
-    <li><code>practical / coldFill / accent</code> dão clima a cada sala.</li>
-    <li><code>hud()</code>, <code>ruleSticker()</code> e <code>phone()</code> viram a interface.</li>
-    <li>A escolha final dos filmes (“VOCÊ ABRE?”, verde ou vermelho) já é uma mecânica de decisão.</li>
-    <li>O <code>sound.py</code> gera o pacote de efeitos do jogo de uma vez.</li>
-   </ul>
-   <h3>Teste com a IA</h3>
-   <p>Exponha um modo de teste: <code>window.debug = { estado, avancar(n), screenshot() }</code>. Com o MCP do navegador, a IA joga, avança 600 ticks, confere a posição e tira o screenshot. É o mesmo truque do <code>window.seek</code>, aplicado ao jogo.</p>
-  </div>
- </div>
-</div></section>
-
-<section class="ch" id="prompts"><div class="wrap read">
- <div class="num">Capítulo 11</div>
- <h2>Prompts que funcionaram</h2>
- <p class="lede">Os melhores pedidos descrevem o resultado, os limites e a prova que eu quero ver.</p>
- <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>Crie um jogo de navegador em Three.js, vertical 1080x1920, sessões de 2 min.
-Cenários low-poly com flatShading e três luzes (quente, fria, acento).
-Personagens: bonecos de palito 2D em planos voltados para a câmera, com sombra real.
-Regras: sem imagens de IA, sem bibliotecas por CDN no build final,
-pergunte antes de qualquer coisa paga.
-Antes de programar, mostre: o loop de jogo em 5 linhas e 3 ideias de fase com nota.
-Depois de montar a primeira fase, mostre 6 screenshots. Só então siga.</code></pre></div>
- <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>Um modelo de [objeto] em todos os estados: wireframe, argila, metal cru, pintura.
-Um único modelo, os estados só por troca de material, com uma função state(nome).</code></pre></div>
- <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>Rode a cena, gere stills em 0, 12 e 30 s e uma folha de contato.
-Descreva o que vê em cada quadro e corrija o que estiver escuro, cortado ou ilegível.</code></pre></div>
- <h3>Padrões que se repetiram</h3>
- <ul>
-  <li><b>Escreva números duas vezes:</b> forma de tela (“3:13”) e forma falada (“três e treze”).</li>
-  <li><b>Exemplos mostram nível, não conteúdo:</b> diga “nunca copie o cenário, os nomes ou as falas dos exemplos”.</li>
-  <li><b>Peça a tabela:</b> checklists em tabela (linha e item) forçam a IA a preencher cada ponto.</li>
-  <li><b>“Você escolhe”</b> é uma resposta válida num portão: a IA decide e segue.</li>
- </ul>
+ <div class="lesson read"><b>Como fazer no seu jogo</b>Exponha um objeto de depuração só de leitura (<code>window.debug</code>), use semente fixa e passo de simulação fixo, e peça à IA um bot que jogue até o fim e salve screenshots a cada fase. Cuidado com paralelismo: no Pingo, vários Playwright ao mesmo tempo derrubaram uns aos outros (“Target closed”), e o limite virou 3 agentes.</div>
 </div></section>
 
 <section class="ch" id="erros"><div class="wrap">
- <div class="num">Capítulo 12</div>
+ <div class="num">Capítulo 14</div>
  <h2>Erros reais e como foram resolvidos</h2>
  <table class="stack">
-  <thead><tr><th>Problema</th><th>Causa</th><th>Solução</th></tr></thead>
+  <thead><tr><th>Jogo</th><th>Problema</th><th>Causa</th><th>Solução</th></tr></thead>
   <tbody>
-   <tr><td>Render em Python não rodava</td><td>a máquina tinha o Playwright do Node, não o do Python</td><td><code>render.js</code>, gêmeo do <code>render.py</code> com a mesma linha de comando</td></tr>
-   <tr><td>Downloads bloqueados</td><td>rede sem jsDelivr, Hugging Face e Mixkit</td><td>vendor pelo registro do npm, efeitos sintetizados, tempo das palavras estimado</td></tr>
-   <tr><td>Mixagem levava dezenas de minutos</td><td>convoluções longas em numpy</td><td>média móvel: mesmo som em 9 s</td></tr>
-   <tr><td>Noites viravam preto chapado</td><td>compressão do vídeo esmaga sombras</td><td>luz fria de preenchimento em todo cenário</td></tr>
-   <tr><td>Interiores sem contexto</td><td>lente fechada</td><td>FOV de 60 a 75° em cômodos</td></tr>
-   <tr><td>Legendas soltas (“a casa de”)</td><td>quebra por contagem de palavras</td><td>quebra por sentido e verificação automática no render</td></tr>
-   <tr><td>Títulos longos estouravam a capa</td><td>tamanho de fonte fixo</td><td>ajuste automático do título e rótulo da parte</td></tr>
-   <tr><td>Pé deslizando no chão</td><td>animação só por ângulo</td><td>IK de 2 ossos com o pé apoiado fixo</td></tr>
+   <tr><td>Festival</td><td>sem som no navegador</td><td>barramentos de áudio criados em tempo de execução</td><td>declarar em <code>default_bus_layout.tres</code></td></tr>
+   <tr><td>Festival</td><td>toques ignorados nas escolhas</td><td>lambda gravando em variável local copiada</td><td>gravar em membros + teste dos 28 minigames por toque</td></tr>
+   <tr><td>Grand Slam</td><td>iPhone travando</td><td>segundo contexto WebGL para retratos</td><td>retratos renderizados pelo renderizador principal</td></tr>
+   <tr><td>Grand Slam</td><td>“congelou” depois de um ace</td><td>replay que não dava para pular</td><td>toque pula, vigia de 15 s, caixa de erro na tela</td></tr>
+   <tr><td>Grand Slam</td><td>crash <code>_cacheIndex</code></td><td>timers chamando animações já descartadas</td><td><code>later()</code> que ignora timers depois do fim da partida</td></tr>
+   <tr><td>Rally Pixel</td><td>todo saque à direita era falta</td><td><code>b.box</code> no lugar de <code>S.box</code></td><td>achado pelo bot de jogada completa</td></tr>
+   <tr><td>Rally Pixel</td><td>versão antiga presa no celular</td><td>cache do service worker</td><td>rede primeiro, versão na tela de título, ícones renomeados</td></tr>
+   <tr><td>Rally Pixel</td><td>sem botões de toque em alguns aparelhos</td><td><code>pointer:coarse</code> sozinho não basta</td><td>checar também <code>maxTouchPoints</code></td></tr>
+   <tr><td>Kart</td><td>atalho cortando a pista</td><td>progresso sem checar checkpoint</td><td>progresso limitado ao próximo checkpoint</td></tr>
+   <tr><td>Pingo</td><td>chefe impossível</td><td>atributos, IA e golpes iniciais</td><td>simulador de batalhas</td></tr>
+   <tr><td>Pingo</td><td>publicação automática parada</td><td>scripts de teste entrando no tsc do CI</td><td>regra: só enviar com tsc limpo</td></tr>
+   <tr><td>Pingo</td><td>“copiado” sem copiar no iPhone</td><td>API de área de transferência</td><td>caminho próprio para iOS</td></tr>
+   <tr><td>Atlas</td><td>toda batalha no deserto quebrava</td><td>arte sem a parte <code>main</code></td><td>validação de conteúdo no build</td></tr>
+   <tr><td>Atlas v2</td><td>dois estilos no mesmo jogo</td><td>arte nova só para parte do elenco</td><td>registrado em <code>EDICAO-3.md</code>; falta completar</td></tr>
   </tbody>
  </table>
- <div class="lesson read"><b>O padrão por trás</b>Quase todo problema virou uma regra no arquivo de regras ou uma verificação no código. Erro que se repete é sinal de que falta uma linha no <code>CLAUDE.md</code>.</div>
+ <div class="lesson read"><b>O padrão</b>Metade dos erros só aparece no celular ou no navegador real. A outra metade, só jogando até o fim. Os dois se resolvem com o mesmo hábito: testar na plataforma final, com um bot, antes de dizer que está pronto.</div>
 </div></section>
 
-<section class="ch" id="checklist"><div class="wrap">
- <div class="num">Capítulo 13</div>
- <h2>Checklist para o seu primeiro jogo com IA</h2>
+<section class="ch" id="modelo"><div class="wrap">
+ <div class="num">Capítulo 15</div>
+ <h2>Modelo de prompt mestre</h2>
  <div class="two">
-  <ol class="check">
-   <li>Escreva o <code>CLAUDE.md</code>: formato, estilo, proibições, peças do motor e portões.</li>
-   <li>Peça 10 ideias com nota e escolha uma.</li>
-   <li>Baixe as dependências para uma pasta local; nada de CDN na build.</li>
-   <li>Monte o palco: renderer, tone mapping, sombras, três luzes.</li>
-   <li>Construa as salas como grupos e troque por visibilidade.</li>
-   <li>Faça a simulação com passo fixo e semente.</li>
-   <li>Exponha um modo de teste (<code>window.debug</code>).</li>
-  </ol>
-  <ol class="check" start="8">
-   <li>Peça 6 screenshots antes de cada etapa grande.</li>
-   <li>Gere voz e efeitos em código e normalize o volume.</li>
-   <li>Use o Blender só onde o código não chega; exporte GLB.</li>
-   <li>Conecte os MCPs que fecham o ciclo: navegador, Blender, GitHub.</li>
-   <li>Transforme cada erro repetido em regra ou verificação.</li>
-   <li>Faça commit de cada etapa que funciona.</li>
-   <li>Publique uma versão jogável e teste no celular.</li>
-  </ol>
+  <div>
+   <p class="lede">Um esqueleto tirado dos seis projetos. Preencha cada seção e entregue o arquivo inteiro à IA.</p>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code># [NOME DO JOGO] — Prompt Mestre
+
+&gt; Documento único para uma IA de código criar o jogo completo.
+&gt; Leia tudo antes de escrever código. Siga as seções na ordem.
+
+## 0. Regras absolutas
+- Jogo 100% original: referências só para ritmo e sistemas.
+- Proibido placeholder, TODO e resultados inventados.
+- Não declare nada pronto sem ter rodado e visto o screenshot.
+- Pergunte antes de qualquer coisa paga.
+
+## 1. Pilha obrigatória
+Motor, linguagem, versões, plataformas.
+
+## 2. O jogo
+Premissa, verbo principal, vitória e derrota, modos, controles.
+
+## 3. Conteúdo
+Personagens, fases, itens, inimigos (com números).
+
+## 4. Assets
+Como cada tipo é gerado (script, Blender sem tela, CC0, imagem).
+Manifesto de origem e licença de cada arquivo.
+
+## 5. Som
+Trilha, efeitos, volume alvo (−14 LUFS).
+
+## 6. Arquitetura
+Simulação com passo fixo e semente; objeto de depuração só leitura.
+
+## 7. Equipe (se houver agentes)
+Módulos, donos, contratos; quem faz commit.
+
+## 8. Ordem de implementação
+Passo 1 … passo N.
+
+## 9. Testes
+Bot que joga até o fim, screenshots por fase, celular real.
+
+## 10. Definição de pronto
+Lista de verificação que precisa estar toda marcada.
+
+## 11. Relatório final
+O que falta, o que não foi testado por uma pessoa.</code></pre></div>
+  </div>
+  <div>
+   <h3>Checklist</h3>
+   <ol>
+    <li>Escreva o prompt mestre com regras absolutas e definição de pronto.</li>
+    <li>Escolha a pilha pelo destino: Godot para multiplataforma pesado, Three.js/TypeScript para web, DOM para pixel art leve.</li>
+    <li>Decida o caminho dos assets (capítulo 10) antes de começar.</li>
+    <li>Coloque a simulação separada da tela, com semente.</li>
+    <li>Gere todo asset por script e guarde o script no repositório.</li>
+    <li>Peça à IA para renderizar e olhar cada asset.</li>
+    <li>Para projetos grandes, divida em módulos com contratos.</li>
+    <li>Publique no GitHub Pages desde o primeiro dia.</li>
+    <li>Rode um bot que jogue até o fim.</li>
+    <li>Teste no celular de verdade e ouça o som.</li>
+    <li>Exija o relatório honesto.</li>
+    <li>Se usar outra IA para a arte, planeje a troca completa.</li>
+   </ol>
+  </div>
  </div>
- <h3>Glossário rápido</h3>
- <table class="stack">
-  <thead><tr><th>Termo</th><th>O que é</th></tr></thead>
-  <tbody>
-   <tr><td>MCP</td><td>protocolo que liga a IA a ferramentas externas (Blender, navegador, GitHub)</td></tr>
-   <tr><td>Billboard</td><td>plano que sempre olha para a câmera; usado nos bonecos 2D</td></tr>
-   <tr><td>IK</td><td>cinemática inversa: calcula as juntas a partir de onde a mão ou o pé deve estar</td></tr>
-   <tr><td>Tone mapping ACES</td><td>conversão de luz para a tela com aparência de cinema</td></tr>
-   <tr><td>glTF / GLB</td><td>formato padrão para levar modelos do Blender para a web</td></tr>
-   <tr><td>LUFS</td><td>medida de volume percebido; −14 é o padrão das redes</td></tr>
-   <tr><td>Passo fixo</td><td>simulação que avança sempre o mesmo intervalo, independente do FPS</td></tr>
-  </tbody>
- </table>
+</div></section>
+
+<section class="ch" id="filmes"><div class="wrap">
+ <div class="num">Bônus</div>
+ <h2>O mesmo método, aplicado a filmes</h2>
+ <p class="lede read">Antes dos jogos, o mesmo jeito de trabalhar gerou 19 filmes curtos num motor Three.js próprio: cenários low-poly, bonecos de palito 2D com sombra real, narração Kokoro em português, efeitos sintetizados e renderização quadro a quadro com Playwright.</p>
+ <div class="gal">
+  <figure><img src="img/reveillon.jpg" alt="Capa de Réveillon de 1999" loading="lazy"><figcaption>Réveillon de 1999</figcaption></figure>
+  <figure><img src="img/joseon.jpg" alt="Capa de O Templo de 1592" loading="lazy"><figcaption>O Templo de 1592</figcaption></figure>
+  <figure><img src="img/jantar.jpg" alt="Capa de O Jantar" loading="lazy"><figcaption>O Jantar</figcaption></figure>
+  <figure><img src="img/sombra.jpg" alt="Capa de O Homem Sem Sombra" loading="lazy"><figcaption>O Homem Sem Sombra</figcaption></figure>
+  <figure><img src="img/quarto313.jpg" alt="Capa de QUARTO 313" loading="lazy"><figcaption>QUARTO 313</figcaption></figure>
+ </div>
+ <div class="two">
+  <div>
+   <p>A ideia central é a mesma da simulação dos jogos: a cena é uma função pura do tempo. A página expõe <code>window.seek(t)</code>, e o renderizador pede cada quadro em qualquer ordem, em 3 faixas paralelas.</p>
+   <div class="codebox"><button type="button" class="cp">Copiar</button><pre><code>window.TOTAL = 62.4;
+window.seek = t =&gt; {
+  stage.use(t &lt; 8 ? 'quarto' : 'corredor');
+  heroi.walk(t, { speed: 1.1 });
+  stage.draw(t);
+  drawCaptions(ctx, CHUNKS, t);
+};
+window.READY = true;</code></pre><p class="src">contrato de story/engine/render.js</p></div>
+  </div>
+  <div>
+   <ul>
+    <li><b>Três luzes</b> em todo cenário: uma quente, um preenchimento frio (sem ele a noite vira preto depois da compressão) e um acento.</li>
+    <li><b>Um modelo, vários estados:</b> o carro do documentário passa de wireframe a argila, metal, primer e pintura só trocando material.</li>
+    <li><b>Regras viram código:</b> o renderizador recusa legenda terminada em “de”, “que” ou “para”.</li>
+    <li><b>Mixagem 100× mais rápida:</b> trocar convolução longa por média móvel levou a mixagem de dezenas de minutos para 9 s, com o mesmo som.</li>
+   </ul>
+  </div>
+ </div>
 </div></section>
 </main>
 
 <footer><div class="wrap read">
- <h2>Comece pequeno, mas comece com regras</h2>
- <p>Um cenário, um personagem, três luzes e um arquivo de regras já são um jogo em potencial. O resto é iterar com a IA, sempre olhando o frame.</p>
- <p style="opacity:.8;margin:0">Baseado no repositório de estúdio de histórias: motor em <code style="background:rgba(255,255,255,.15);color:#fff">story/engine</code>, séries em <code style="background:rgba(255,255,255,.15);color:#fff">story/</code> e documentário em <code style="background:rgba(255,255,255,.15);color:#fff">story/historias/doc_001_carro</code>.</p>
+ <h2>Comece pelo documento, não pelo código</h2>
+ <p>Seis jogos, seis gêneros, um método: um prompt mestre honesto, assets por script, bots que jogam e um relatório que diz o que falta. A IA escreve; você decide e verifica.</p>
+ <p style="opacity:.85;margin:0">Fontes: os repositórios <code>festival</code>, <code>grand_slam</code>, <code>Tennis</code>, <code>kart-legends-3d</code>, <code>Pingo</code>, <code>atlas</code>, <code>atlas_v2</code> e <code>Claude/story</code>.</p>
 </div></footer>
 
 <script>
 {
- // copy buttons
  for (const b of document.querySelectorAll('.cp')) b.addEventListener('click', async () => {
   const txt = b.parentElement.querySelector('code').textContent;
   try { await navigator.clipboard.writeText(txt); b.textContent = 'Copiado'; } catch (e) { b.textContent = 'Não copiou'; }
   setTimeout(() => b.textContent = 'Copiar', 1500);
  });
-
- // demo: everything is a function of t
- const cv = document.getElementById('demo'), g = cv.getContext('2d');
- const slider = document.getElementById('t'), out = document.getElementById('tout'), play = document.getElementById('play');
- const rng = seed => { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
- const r = rng(7), wins = Array.from({ length: 48 }, () => ({ lit: r() < 0.38, on: r() * 8 }));
- const draw = t => {
-  const W = cv.width, H = cv.height;
-  g.fillStyle = '#0e1420'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#1b2436'; g.fillRect(380, 70, 200, 300);
-  wins.forEach((w, i) => {
-   const x = 398 + (i % 6) * 30, y = 90 + Math.floor(i / 6) * 34;
-   g.fillStyle = (w.lit || t > w.on) ? '#ffd08a' : '#0b0f18'; g.fillRect(x, y, 18, 20);
-  });
-  g.fillStyle = '#2a3346'; g.fillRect(0, 370, W, 50);
-  const ph = (t * 1.3) % 1, x = 40 + ((t * 40) % 300), y = 360 - Math.abs(Math.sin(ph * Math.PI)) * 230 * Math.exp(-0.05 * t);
-  g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(x, 372, 20 * (0.6 + (y / 360) * 0.4), 5, 0, 0, 7); g.fill();
-  g.fillStyle = '#ff5a52'; g.beginPath(); g.arc(x, y - 18, 18, 0, 7); g.fill();
-  g.fillStyle = '#ecebe6'; g.font = '500 20px "JetBrains Mono", monospace'; g.fillText('seek(' + t.toFixed(2) + ')', 24, 40);
-  out.textContent = 't = ' + t.toFixed(2) + ' s';
- };
- let raf = 0, t0 = 0;
- const tick = now => { let t = (now - t0) / 1000; if (t > 8) { t = 0; t0 = now; } slider.value = t; draw(t); raf = requestAnimationFrame(tick); };
- const stop = () => { cancelAnimationFrame(raf); raf = 0; play.textContent = 'Tocar'; };
- play.addEventListener('click', () => {
-  if (raf) return stop();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { slider.value = Math.min(8, +slider.value + 1); draw(+slider.value); return; }
-  t0 = performance.now() - slider.value * 1000; play.textContent = 'Pausar'; raf = requestAnimationFrame(tick);
- });
- slider.addEventListener('input', () => { stop(); draw(+slider.value); });
- draw(+slider.value);
 }
 </script>
 </body>
