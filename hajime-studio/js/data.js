@@ -11,6 +11,15 @@ export const GENRES = {
   'Plataforma': { key: 'plataforma', icon: 'leaf', label: 'Plataforma' },
   'Protótipo': { key: 'prototipo', icon: 'flask', label: 'Protótipos' },
 };
+// Cor do status: o dono escolhe uma das três para cada jogo (campo statusColor).
+export const STATUS_COLORS = {
+  verde: { label: 'Finalizado ou versionado' },
+  amarelo: { label: 'Em andamento' },
+  vermelho: { label: 'Em testes' },
+};
+export const statusColorOf = (g) => (STATUS_COLORS[g.statusColor] ? g.statusColor
+  : g.kind === 'prototipo' || /prot[oó]tipo|teste/i.test(g.status || '') ? 'vermelho'
+  : /finaliz|versionad/i.test(g.status || '') ? 'verde' : 'amarelo');
 export const COLLECTIONS = {
   'raquete': { title: 'Raquetes e quadras', text: 'Tênis, tênis de mesa e o protótipo que deu origem ao Mesa de Ouro.' },
   'pixel-art': { title: 'Feitos em pixel art', text: 'Sprites desenhados à mão, do RPG ao manager de futebol.' },
@@ -56,19 +65,21 @@ export async function load() {
   DB.games = (Array.isArray(games) ? games : []).filter((g) => okId(g?.id) && str(g.title)).map((g) => {
     const h = gh.games?.[g.id] || {};
     const repo = g.repo || {};
-    const repoUrl = safeUrl(h.repoUrl) || safeUrl(`https://github.com/${repo.owner}/${repo.name}`);
+    // repoHidden: o dono não quer mostrar o código; playHidden: não quer mostrar o botão Jogar.
+    const hideCode = g.repoHidden === true;
+    const repoUrl = hideCode ? null : safeUrl(h.repoUrl) || safeUrl(`https://github.com/${repo.owner}/${repo.name}`);
     const out = {
       id: g.id, title: str(g.title, 120), genre: str(g.genre, 40), kind: g.kind === 'prototipo' ? 'prototipo' : 'jogo',
       tagline: str(g.tagline, 200), description: str(g.description), tech: arr(g.tech), platforms: arr(g.platforms),
-      status: str(g.status, 60), missing: str(g.missing, 300).trim(), version: g.version ? str(g.version, 40) : null, updated: str(g.updated, 10),
-      play: g.play ? playUrl(g.play) : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
-      links: (g.links || []).map((l) => ({ label: str(l.label, 60), url: safeUrl(l.url) })).filter((l) => l.url),
+      status: str(g.status, 60), statusColor: statusColorOf(g), hideCode, missing: str(g.missing, 300).trim(), version: g.version ? str(g.version, 40) : null, updated: str(g.updated, 10),
+      play: g.play && g.playHidden !== true ? playUrl(g.play) : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),
+      links: hideCode ? [] : (g.links || []).map((l) => ({ label: str(l.label, 60), url: safeUrl(l.url) })).filter((l) => l.url),
       mood: str(g.mood, 200), theme: g.theme || {}, media: media[g.id] || {},
       gh: {
         commits: Array.isArray(h.commits) ? h.commits : [], commitCount: +h.commitCount || 0,
         firstCommit: h.firstCommit || null, lastCommit: h.pushedAt || null, tags: arr(h.tags),
-        sections: Array.isArray(h.sections) ? h.sections : [], docs: Array.isArray(h.docs) ? h.docs : [],
-        origins: Array.isArray(h.origins) ? h.origins : [], readmePath: safeUrl(h.readmePath), license: h.license || null,
+        sections: Array.isArray(h.sections) ? h.sections : [], docs: !hideCode && Array.isArray(h.docs) ? h.docs : [],
+        origins: !hideCode && Array.isArray(h.origins) ? h.origins : [], readmePath: hideCode ? null : safeUrl(h.readmePath), license: h.license || null,
         languages: h.languages || null, stale: !!h.stale,
       },
     };

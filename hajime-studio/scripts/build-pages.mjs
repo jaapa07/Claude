@@ -44,7 +44,7 @@ function gamePage(g) {
     genre: g.genre, gamePlatform: g.platforms, applicationCategory: 'Game', inLanguage: 'pt-BR',
     author: { '@type': 'Person', name: studio.creator, url: studio.github },
     publisher: { '@type': 'Organization', name: studio.name, url: SITE },
-    codeRepository: repoUrl(g), ...(g.play ? { gameLocation: absPlay(g.play) } : {}),
+    ...(g.repoHidden ? {} : { codeRepository: repoUrl(g) }), ...(g.play && !g.playHidden ? { gameLocation: absPlay(g.play) } : {}),
     ...(first ? { dateCreated: first.slice(0, 10) } : {}), dateModified: g.updated, ...(g.version ? { version: g.version } : {}),
     creativeWorkStatus: g.status,
   };
@@ -82,8 +82,8 @@ function gamePage(g) {
 <h1>${esc(g.title)}</h1>
 <p><strong>${esc(g.tagline)}</strong></p>
 <p>${esc(g.description)}</p>
-<ul><li>Gênero: ${esc(g.genre)}</li><li>Status: ${esc(g.status)} (sem versão final)</li><li>Plataformas: ${esc(g.platforms.join(', '))}</li><li>Tecnologias: ${esc(g.tech.join(', '))}</li></ul>
-<p>${g.play ? `<a href="${esc(absPlay(g.play))}">Jogar a versão de teste</a> · ` : ''}<a href="${esc(repoUrl(g))}">Código no GitHub</a></p>
+<ul><li>Gênero: ${esc(g.genre)}</li><li>Status: ${esc(g.status)}</li><li>Plataformas: ${esc(g.platforms.join(', '))}</li><li>Tecnologias: ${esc(g.tech.join(', '))}</li></ul>
+<p>${[g.play && !g.playHidden ? `<a href="${esc(absPlay(g.play))}">Jogar</a>` : '', g.repoHidden ? '' : `<a href="${esc(repoUrl(g))}">Código no GitHub</a>`].filter(Boolean).join(' · ')}</p>
 </body>
 </html>
 `;

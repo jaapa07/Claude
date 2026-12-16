@@ -3,11 +3,12 @@
 // própria conta; sem acesso ao repositório, o GitHub não deixa salvar. Nenhuma chave ou
 // senha passa por esta página.
 import { esc, safeUrl, icon, toast, store } from './util.js';
-import { DB, GENRES, COLLECTIONS, playUrl } from './data.js';
+import { DB, GENRES, COLLECTIONS, playUrl, STATUS_COLORS, statusColorOf } from './data.js';
 
 const DRAFT = 'hgs:editor';
 const PLATS = ['Navegador', 'Celular', 'PC'];
-const STATUS_SUG = ['Funcionando', 'Jogável, faltando coisas', 'Em desenvolvimento', 'Em produção', 'Em produção · demo', 'Protótipo'];
+// Sugestões de status com a cor de cada um; o dono pode criar outros.
+const STATUS_SUG = [['Finalizado', 'verde'], ['Versão 1.0', 'verde'], ['Em andamento', 'amarelo'], ['Jogável, faltando coisas', 'amarelo'], ['Em testes', 'vermelho'], ['Protótipo', 'vermelho']];
 const GUIDE = 'docs/COMO-EDITAR-JOGOS.md';
 const okId = (s) => /^[a-z0-9-]{2,60}$/.test(s);
 const okRepo = (s) => /^[A-Za-z0-9_.-]{1,100}$/.test(s);
@@ -25,8 +26,8 @@ function repoInfo() {
 }
 
 // Mostra o que mudou entre o arquivo publicado e o rascunho.
-const LABEL = { title: 'nome', tagline: 'frase', description: 'descrição', genre: 'gênero', kind: 'tipo', status: 'status', missing: 'o que falta', platforms: 'plataformas', collections: 'coleções', play: 'link Jogar', version: 'versão', updated: 'atualizado em', tech: 'tecnologias' };
-const show = (v) => (v === null || v === undefined || v === '' ? '(vazio)' : Array.isArray(v) ? v.join(', ') || '(vazio)' : String(v));
+const LABEL = { title: 'nome', tagline: 'frase', description: 'descrição', genre: 'gênero', kind: 'tipo', status: 'status', statusColor: 'cor do status', missing: 'o que falta', playHidden: 'esconder botão Jogar', repoHidden: 'esconder código no GitHub', platforms: 'plataformas', collections: 'coleções', play: 'link Jogar', version: 'versão', updated: 'atualizado em', tech: 'tecnologias' };
+const show = (v) => (v === true ? 'sim' : v === false ? 'não' : v === null || v === undefined || v === '' ? '(vazio)' : Array.isArray(v) ? v.join(', ') || '(vazio)' : String(v));
 function diff(base, cur) {
   const byId = Object.fromEntries(base.map((g) => [g.id, g]));
   const out = [];
@@ -52,6 +53,7 @@ function problems(list) {
     seen.add(g.id);
     if (!String(g.title || '').trim()) errs.push(`${g.id}: falta o nome.`);
     if (!String(g.status || '').trim()) errs.push(`${name}: falta o status.`);
+    if (!STATUS_COLORS[g.statusColor]) errs.push(`${name}: escolha a cor do status.`);
     if (g.play && !playUrl(g.play)) errs.push(`${name}: o link Jogar precisa começar com https:// e ser do GitHub Pages (jaapa07.github.io), ou ser uma pasta do site como prototipos/nome/.`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(g.updated || '')) errs.push(`${name}: a data precisa estar no formato ano-mês-dia.`);
     if (!g.repo || !okRepo(g.repo.owner || '') || !okRepo(g.repo.name || '')) errs.push(`${name}: falta o repositório (dono e nome).`);
@@ -108,7 +110,8 @@ async function mount(root) {
   const save = () => store.set(DRAFT, { base: baseText, list });
   const gi = repoInfo();
 
-  const statuses = [...new Set([...STATUS_SUG, ...list.map((g) => g.status).filter(Boolean)])];
+  // nome do status → cor (os já usados nos jogos valem mais que as sugestões)
+  const colorOf = (skip) => { const m = new Map(STATUS_SUG); list.forEach((g) => g !== skip && g.status && m.set(g.status, statusColorOf(g))); return m; };
   const genres = Object.keys(GENRES);
 
   function form(g) {
@@ -118,7 +121,8 @@ async function mount(root) {
     return `<div class="ed-form">
       ${isNew ? `<div class="ed-row3">${f('id', 'Código (vira o endereço #código)', g.id, 'pattern="[a-z0-9-]{2,60}" required')}${f('repo.owner', 'Dono do repositório', g.repo?.owner)}${f('repo.name', 'Nome do repositório', g.repo?.name)}</div>` : ''}
       <div class="ed-row2">${f('title', 'Nome do jogo', g.title, 'required maxlength="120"')}
-        <label class="ed-f"><span>Status</span><input class="input" data-k="status" list="ed-status" value="${esc(g.status || '')}" required maxlength="60"><small>Escolha da lista ou escreva outro.</small></label></div>
+        <label class="ed-f"><span>Status</span><input class="input" data-k="status" list="ed-status" value="${esc(g.status || '')}" required maxlength="60"><small>Escolha da lista ou escreva um nome novo para criar um status.</small></label></div>
+      <fieldset class="ed-fs ed-colors"><legend>Cor do status</legend>${Object.entries(STATUS_COLORS).map(([k, v]) => `<label class="ed-ck st-opt ${k}"><input type="radio" name="ed-color" data-color value="${k}" ${statusColorOf(g) === k ? 'checked' : ''}><i class="dot" aria-hidden="true"></i>${esc(v.label)}</label>`).join('')}</fieldset>
       <label class="ed-f"><span>O que falta <small>(opcional, aparece no card e na página do jogo)</small></span><textarea class="input ed-ta" data-k="missing" rows="2" maxlength="300" placeholder="Ex.: faltam as fases 3 e 4; ainda sem som">${esc(g.missing || '')}</textarea></label>
       <label class="ed-f"><span>Frase curta (card)</span><input class="input" data-k="tagline" value="${esc(g.tagline || '')}" maxlength="200"></label>
       <label class="ed-f"><span>Descrição (página do jogo)</span><textarea class="input ed-ta" data-k="description" rows="4" maxlength="4000">${esc(g.description || '')}</textarea></label>
@@ -130,9 +134,13 @@ async function mount(root) {
       <fieldset class="ed-fs"><legend>Plataformas</legend>${PLATS.map((p) => `<label class="ed-ck"><input type="checkbox" data-arr="platforms" value="${p}" ${(g.platforms || []).includes(p) ? 'checked' : ''}>${icon(p === 'Celular' ? 'phone' : p === 'PC' ? 'monitor' : 'globe')}${p}</label>`).join('')}</fieldset>
       <fieldset class="ed-fs"><legend>Coleções</legend>${Object.entries(COLLECTIONS).map(([k, c]) => `<label class="ed-ck"><input type="checkbox" data-arr="collections" value="${k}" ${(g.collections || []).includes(k) ? 'checked' : ''}>${esc(c.title)}</label>`).join('')}</fieldset>
       <div id="ed-mob">${mobileCheck(g)}</div>
+      <fieldset class="ed-fs"><legend>Links no site</legend>
+        <label class="ed-ck"><input type="checkbox" data-flag="playHidden" ${g.playHidden ? '' : 'checked'}>${icon('play')}Mostrar botão Jogar</label>
+        <label class="ed-ck"><input type="checkbox" data-flag="repoHidden" ${g.repoHidden ? '' : 'checked'}>${icon('github')}Mostrar links do código no GitHub</label>
+        <small class="ed-small">Desmarcado, o link some do site mas continua guardado aqui. Marque de novo quando quiser mostrar.</small></fieldset>
       <div class="ed-row2">${f('play', 'Link Jogar (deixe vazio se não houver)', g.play || '', 'type="url" placeholder="https://jaapa07.github.io/..."')}${f('version', 'Versão (opcional)', g.version || '')}</div>
       ${f('tech', 'Tecnologias (separe por vírgula)', (g.tech || []).join(', '))}
-      <p class="ed-hint">${icon('info')}O link Jogar só deve entrar quando o README do jogo confirmar o endereço. Não descreva nenhum jogo como "lançado" ou "versão final".</p>
+      <p class="ed-hint">${icon('info')}Verde: finalizado ou versionado. Amarelo: em andamento. Vermelho: em testes. Só use verde quando o jogo estiver mesmo pronto.</p>
       <div class="ed-acts">${isNew ? '' : `<button class="btn sm" type="button" data-ed="undo">${icon('refresh')}Desfazer mudanças deste jogo</button>`}${isNew ? `<button class="btn sm" type="button" data-ed="remove">${icon('trash')}Remover este jogo novo</button>` : ''}</div>
     </div>`;
   }
@@ -157,10 +165,10 @@ async function mount(root) {
   function draw(focusSel) {
     const g = list.find((x) => x.id === cur);
     box.innerHTML = `${restored ? `<p class="ed-note">${icon('info')}Continuando o rascunho salvo neste navegador.</p>` : ''}
-      <datalist id="ed-status">${statuses.map((s) => `<option value="${esc(s)}"></option>`).join('')}</datalist>
+      <datalist id="ed-status">${[...colorOf()].map(([s, c]) => `<option value="${esc(s)}">${esc(STATUS_COLORS[c].label)}</option>`).join('')}</datalist>
       <div class="ed-grid">
         <div class="panel">
-          <div class="ed-pick"><label class="ed-f"><span>Jogo</span><select id="ed-pick">${list.map((x) => `<option value="${esc(x.id)}" ${x.id === cur ? 'selected' : ''}>${esc(x.title || x.id)}${diff(base, [x]).length && base.some((b) => b.id === x.id) ? ' •' : ''}</option>`).join('')}</select></label>
+          <div class="ed-pick"><label class="ed-f"><span>Jogo</span><select id="ed-pick">${list.map((x) => `<option value="${esc(x.id)}" ${x.id === cur ? 'selected' : ''}>${esc(x.title || x.id)}${diff(base.filter((b) => b.id === x.id), [x]).length ? ' •' : ''}</option>`).join('')}</select></label>
             <button class="btn sm" type="button" data-ed="new">${icon('sparkles')}Novo jogo</button></div>
           ${form(g)}
         </div>
@@ -184,7 +192,16 @@ async function mount(root) {
       else if (k === 'id') { const nv = v.trim().toLowerCase(); g.id = nv; cur = nv; }
       else if (k === 'play' || k === 'version') g[k] = v.trim() || null;
       else if (k === 'missing') { if (v.trim()) g.missing = v; else delete g.missing; }
-      else g[k] = v;
+      else if (k === 'status') {
+        g.status = v;
+        // status que já existe: usa a mesma cor
+        const c = colorOf(g).get(v.trim());
+        if (c && c !== g.statusColor) { g.statusColor = c; const r = box.querySelector(`input[data-color][value="${c}"]`); if (r) r.checked = true; }
+      } else g[k] = v;
+    } else if (el.dataset.color !== undefined) {
+      g.statusColor = el.value;
+    } else if (el.dataset.flag) {
+      if (el.checked) delete g[el.dataset.flag]; else g[el.dataset.flag] = true;
     } else if (el.dataset.arr) {
       const k = el.dataset.arr; const set = new Set(g[k] || []);
       el.checked ? set.add(el.value) : set.delete(el.value);
@@ -210,7 +227,7 @@ async function mount(root) {
     const a = b.dataset.ed;
     if (a === 'new') {
       let n = 1; while (list.some((x) => x.id === `novo-jogo-${n}`)) n++;
-      const g = { id: `novo-jogo-${n}`, title: '', genre: 'Ação', kind: 'jogo', tagline: '', description: '', tech: [], platforms: ['Navegador'], status: 'Em desenvolvimento', version: null, updated: today(), repo: { owner: 'jaapa07', name: '' }, play: null, links: [], collections: [], mood: '', theme: { a: '#8ecae6', b: '#14324a', accent: '#ffb703' }, origins: [] };
+      const g = { id: `novo-jogo-${n}`, title: '', genre: 'Ação', kind: 'jogo', tagline: '', description: '', tech: [], platforms: ['Navegador'], status: 'Em andamento', statusColor: 'amarelo', version: null, updated: today(), repo: { owner: 'jaapa07', name: '' }, play: null, links: [], collections: [], mood: '', theme: { a: '#8ecae6', b: '#14324a', accent: '#ffb703' }, origins: [] };
       list.push(g); cur = g.id; save(); draw('input[data-k="title"]');
       toast('Jogo novo criado. Ele aparece sem imagens até elas serem geradas.');
     } else if (a === 'remove') {

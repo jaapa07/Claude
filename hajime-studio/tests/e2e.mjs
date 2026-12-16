@@ -96,12 +96,14 @@ await test('dados: links de jogar e GitHub batem com data/games.json', async () 
     await go(p, g.id);
     const pl = p.locator('.ghero a[data-open="jogar"]');
     const play = (await pl.count()) ? await pl.first().getAttribute('href') : null;
-    assert((play || null) === (g.play || null), `${g.id}: jogar ${play} ≠ ${g.play}`);
+    const expPlay = g.playHidden ? null : g.play || null;
+    assert((play || null) === expPlay, `${g.id}: jogar ${play} ≠ ${expPlay}`);
+    if (g.repoHidden) { assert(!(await p.locator('#app a[href^="https://github.com/"]').count()), `${g.id}: código escondido mas há link do GitHub`); n += expPlay ? 1 : 0; continue; }
     const ghHref = await p.locator('.ghero a[data-open="github"]').getAttribute('href');
     assert(ghHref.startsWith(`https://github.com/${g.repo.owner}/${g.repo.name}`), `${g.id}: github ${ghHref}`);
     const target = await p.locator('.ghero a[data-open="github"]').getAttribute('rel');
     assert(/noopener/.test(target), `${g.id}: sem noopener`);
-    n += g.play ? 2 : 1;
+    n += expPlay ? 2 : 1;
   }
   await p.context().close();
   return `${n} links conferidos`;
@@ -396,6 +398,7 @@ await test('editor: muda status e "o que falta", gera games.json só com a linha
   p.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
   await p.goto(BASE + '#editar', { waitUntil: 'networkidle' });
   await p.waitForSelector('#ed-pick');
+  assert(!(await p.locator('#ed-pick option', { hasText: '•' }).count()), 'jogo sem mudança marcado como mudado');
   await p.selectOption('#ed-pick', 'rally-pixel');
   await p.fill('input[data-k="status"]', 'Jogável, faltando coisas');
   await p.fill('textarea[data-k="missing"]', 'Teste automático');
@@ -423,14 +426,30 @@ await test('editor: muda status e "o que falta", gera games.json só com a linha
   p.once('dialog', (d) => d.accept());
   await p.click('[data-ed="discard"]');
   assert((await p.locator('.ed-ch > li').count()) === 0, 'descartar');
-  // um "O que falta" publicado aparece no card e na página
-  const data = JSON.parse(await readFile(join(ROOT, 'data/games.json'), 'utf8')).map((x) => (x.id === 'rally-pixel' ? { ...x, missing: 'Faltam testes' } : x));
+  // criar status novo com cor; status existente puxa a cor; esconder links
+  await p.selectOption('#ed-pick', 'pingo');
+  await p.fill('input[data-k="status"]', 'Versão 2 publicada');
+  await p.click('label.st-opt.verde');
+  await p.uncheck('input[data-flag="playHidden"]');
+  await p.uncheck('input[data-flag="repoHidden"]');
+  await p.selectOption('#ed-pick', 'kart-legends-3d');
+  await p.fill('input[data-k="status"]', 'Versão 2 publicada');
+  assert(await p.locator('input[data-color][value="verde"]').isChecked(), 'status existente não puxou a cor');
+  await p.click('[data-ed="copy"]');
+  const t2 = JSON.parse(await p.evaluate(() => navigator.clipboard.readText()));
+  const pg = t2.find((x) => x.id === 'pingo');
+  assert(pg.statusColor === 'verde' && pg.playHidden === true && pg.repoHidden === true && pg.play, 'cor ou links escondidos no arquivo');
+  // um "O que falta", cor e links escondidos publicados aparecem certos no site
+  const data = JSON.parse(await readFile(join(ROOT, 'data/games.json'), 'utf8')).map((x) => (x.id === 'rally-pixel' ? { ...x, missing: 'Faltam testes', statusColor: 'verde', playHidden: true, repoHidden: true } : x));
   await ctx.close();
   const c2 = await browser.newContext({ serviceWorkers: 'block' });
   const q = await c2.newPage();
   await q.route('**/data/games.json', (r) => r.fulfill({ json: data }));
   await q.goto(BASE + '#rally-pixel', { waitUntil: 'networkidle' }); await q.waitForSelector('#app .view');
   assert((await q.locator('#s-sobre .falta').textContent()).includes('Faltam testes'), 'o que falta na página');
+  assert(await q.locator('.ghero .chip.st.verde').count(), 'cor verde do status');
+  assert(!(await q.locator('.ghero a[data-open="jogar"], .gbody aside a[data-open="jogar"]').count()), 'botão Jogar escondido apareceu');
+  assert(!(await q.locator('#app a[href^="https://github.com/"]').count()), 'link do GitHub escondido apareceu');
   await c2.close();
   return 'arquivo válido, 1 linha alterada, link inválido bloqueado, rascunho salvo';
 });

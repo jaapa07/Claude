@@ -1,6 +1,6 @@
 // Service worker do HAJIME GAME STUDIO. Gerado por scripts/build-pages.mjs; não edite à mão.
 // Guarda o catálogo para uso offline. Os jogos ficam em outros sites e NÃO funcionam offline.
-const VERSION = '9d3aa78708';
+const VERSION = 'bd2b350dfb';
 const SHELL = 'hgs-shell-' + VERSION;
 const IMAGES = 'hgs-img-v1';
 const PRECACHE = ["./","index.html","offline.html","manifest.webmanifest","css/tokens.css","css/app.css","js/app.js","js/data.js","js/editor.js","js/md.js","js/state.js","js/ui.js","js/util.js","js/views.js","data/studio.json","data/games.json","data/github.json","data/media.json","data/devlog.json","assets/fonts/unbounded-latin.woff2","assets/fonts/inter-latin.woff2","assets/brand/mark.svg","assets/brand/icon-192.png"];

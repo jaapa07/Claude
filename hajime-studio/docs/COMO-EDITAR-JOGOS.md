@@ -6,7 +6,9 @@ Tudo o que aparece sobre cada jogo (nome, texto, gênero, status, plataformas, l
 
 **Pela página Editar do site (mais fácil):** abra `https://hajime-studio.vercel.app/#editar`. A página não aparece no menu.
 
-1. Escolha o jogo e mude status, "O que falta", textos, plataformas, coleções ou link.
+1. Escolha o jogo e mude status, cor do status, "O que falta", textos, plataformas, coleções ou links.
+   - **Criar status:** escreva um nome novo no campo Status e escolha a cor: verde (finalizado ou versionado), amarelo (em andamento) ou vermelho (em testes). Se escolher um status que outro jogo já usa, a cor vem junto.
+   - **Links:** desmarque "Mostrar botão Jogar" ou "Mostrar links do código no GitHub" para tirar o link do site. O link continua guardado; é só marcar de novo para voltar.
 2. Confira a lista de mudanças à direita. Se algo estiver errado, como um link de outro site, ela avisa e não deixa copiar.
 3. Clique em **Copiar o arquivo**, depois em **Abrir o editor do GitHub**. No editor, apague tudo (Ctrl+A), cole (Ctrl+V) e clique em **Commit changes**.
 
@@ -33,18 +35,21 @@ A Vercel publica sozinha em 1 a 2 minutos. Se você errar uma vírgula ou aspas,
 | `tagline` | Frase curta do card | `"Tênis de mesa competitivo 3D"` |
 | `description` | Texto da página do jogo | |
 | `genre` | Gênero: `RPG`, `Ação`, `Esporte`, `Corrida`, `Party`, `Estratégia`, `Plataforma` ou `Protótipo` | `"Esporte"` |
-| `status` | Situação do jogo, aparece no card e na página. Cores: "Funcionando" verde, "Jogável, faltando coisas" azul, protótipo roxo, o resto amarelo | `"Funcionando"` |
+| `status` | Nome do status, livre (você pode criar um novo) | `"Versão 1.0"` |
+| `statusColor` | Cor do status: `verde` = finalizado ou versionado, `amarelo` = em andamento, `vermelho` = em testes | `"verde"` |
 | `missing` | O que falta (opcional), aparece no card e na página | `"Faltam as fases 3 e 4"` |
 | `platforms` | Onde roda: `Navegador`, `Celular`, `PC` | `["Navegador","Celular"]` |
 | `collections` | Coleções da página inicial: `raquete`, `pixel-art`, `navegador-3d`, `godot`, `captura`, `futebol`, `celular` | `["raquete","celular"]` |
 | `play` | Link do botão "Jogar". Use `null` se não houver. Protótipos publicados no próprio site usam a pasta, como `prototipos/night-shift/` | `"https://jaapa07.github.io/Pingpong/"` |
+| `playHidden` | `true` esconde o botão Jogar sem apagar o link | `true` |
+| `repoHidden` | `true` esconde todos os links do código no GitHub (botão, README, documentos, feedback) | `true` |
 | `version` | Versão mostrada. `null` se não houver | `"1.3"` |
 | `updated` | Data da última mudança (ano-mês-dia) | `"2026-12-16"` |
 | `tech` | Tecnologias | `["three.js","Vite"]` |
 
 Não mude o `id`: ele é o endereço da página do jogo (`#mesa-de-ouro`) e o nome da pasta das imagens.
 
-Regras: o link "Jogar" só entra se o README do jogo confirmar o endereço, e nenhum jogo é descrito como "lançado" ou "versão final".
+Regras: o link "Jogar" só entra se o README do jogo confirmar o endereço (ou se for um protótipo publicado no próprio site). Use verde só quando o jogo estiver mesmo pronto ou com versão publicada.
 
 ## Jogo que roda no celular
 

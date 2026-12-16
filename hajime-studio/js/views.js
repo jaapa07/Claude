@@ -2,7 +2,7 @@
 import { esc, icon, fdate, fdateLong, norm, plural, today, daysBetween, pdate, store, stem } from './util.js';
 import { DB, GENRES, COLLECTIONS, pic, shotSrc, KIND_LABEL, liveRepo } from './data.js';
 import { lib } from './state.js';
-import { card, rail, tile, spot, genreChip, statusChip, liveChip, missingLine, favBtn, playBtn, ghBtn, miniRow, commitsLabel } from './ui.js';
+import { card, rail, tile, spot, genreChip, statusChip, liveChip, missingLine, statusLegend, favBtn, playBtn, ghBtn, miniRow, commitsLabel } from './ui.js';
 import { md } from './md.js';
 
 const main = () => DB.games.filter((g) => g.kind === 'jogo');
@@ -45,7 +45,7 @@ export function home() {
   const studio = DB.studio;
   return { html: `<div class="view"><h1 class="sr">${esc(studio.name || 'HAJIME GAME STUDIO')}: jogos independentes</h1>${hero}
     ${ebookBand()}
-    ${rail('Jogue agora, de graça', 'Versões de teste publicadas no GitHub Pages. Abrem em nova aba.', playable.map((x) => card(x)), { more: '#jogar', moreLabel: 'Todos os jogáveis' })}
+    ${rail('Jogue agora, de graça', 'Versões para jogar no navegador. Abrem em nova aba.', playable.map((x) => card(x)), { more: '#jogar', moreLabel: 'Todos os jogáveis' })}
     ${rail('Atualizados recentemente', 'Pela data da última alteração registrada no catálogo.', recent.map((x) => card(x)), { more: '#jogos', moreLabel: 'Ver catálogo' })}
     <section class="sec band reveal"><div class="wrap">
       <div class="sec-h"><div><h2>Descubra um jogo</h2><p>Sorteie um jogo do catálogo ou abra a vitrine em tela cheia.</p></div></div>
@@ -100,8 +100,8 @@ function mountHero(root) {
 // =============== CATÁLOGO ===============
 const PRESETS = {
   jogos: { title: 'Todos os jogos', text: 'Os 17 jogos e os 3 protótipos do estúdio. Combine os filtros à vontade.' },
-  jogar: { title: 'Jogar agora', text: 'Jogos com versão de teste publicada. Todos estão em produção: podem mudar ou ter falhas.', f: { online: true } },
-  'em-desenvolvimento': { title: 'Em desenvolvimento', text: 'Nenhum jogo tem versão final ainda. Estes são os jogos em produção.', f: { kind: 'jogo' } },
+  jogar: { title: 'Jogar agora', text: 'Jogos com versão para jogar no navegador. Os que não estão finalizados podem mudar ou ter falhas.', f: { online: true } },
+  'em-desenvolvimento': { title: 'Em desenvolvimento', text: 'Jogos com status em andamento (amarelo).', f: { color: 'amarelo' } },
   prototipos: { title: 'Protótipos', text: 'Experimentos técnicos que deram origem a outros projetos ou testaram ideias.', f: { kind: 'prototipo' } },
   celular: { title: 'Jogos para celular', text: 'Segundo os READMEs, estes jogos têm controles de toque.', f: { plat: ['Celular'] } },
   favoritos: { title: 'Favoritos', text: 'Os jogos que você marcou com o coração. Ficam salvos só neste navegador.', f: { fav: true } },
@@ -130,7 +130,7 @@ export function catalog(route) {
     if (u.get('online') === '1') F.online = true;
   } catch {}
   return { html: `<div class="view"><div class="wrap">
-    <header class="page-h"><h1>${esc(preset.title)}</h1><p>${esc(preset.text)}</p>${route === 'celular' ? `<p><a class="btn sm" href="#como-jogar-no-celular">${icon('phone')}Como jogar no celular</a></p>` : ''}</header>
+    <header class="page-h"><h1>${esc(preset.title)}</h1><p>${esc(preset.text)}</p>${statusLegend()}${route === 'celular' ? `<p><a class="btn sm" href="#como-jogar-no-celular">${icon('phone')}Como jogar no celular</a></p>` : ''}</header>
     <div class="filters" id="filters"></div>
     <div class="ctrls"><div class="l"><span class="count" id="count" aria-live="polite"></span><button class="btn sm ghost" type="button" id="clearf">${icon('x')}Limpar filtros</button><button class="btn sm ghost" type="button" id="sharef">${icon('share')}Copiar link dos filtros</button></div>
       <div class="l"><label class="sr" for="sort">Ordenar</label><select id="sort"><option value="recentes">Atualizados recentemente</option><option value="az">Nome (A a Z)</option><option value="genero">Gênero</option><option value="commits">Mais commits</option></select>
@@ -149,7 +149,7 @@ function applyFilters(list) {
     (!F.tech.length || F.tech.every((t) => g.tech.includes(t))) &&
     (!F.status.length || F.status.includes(g.status)) &&
     (!F.kind || g.kind === F.kind) && (!F.online || g.play) && (!F.fav || favs.includes(g.id)) &&
-    (!F.col || g.collections.includes(F.col)) &&
+    (!F.col || g.collections.includes(F.col)) && (!F.color || g.statusColor === F.color) &&
     (!F.recent || daysBetween(g.updated, now) <= F.recent) &&
     (!q || q.split(/\s+/).map(stem).every((w) => g.haystack.includes(w))));
 }
@@ -246,12 +246,12 @@ export function game(id) {
   <div class="wrap gbody">
     <div>
       <section id="s-sobre"><h2>Sobre o jogo</h2>${missingLine(g)}<div class="prose"><p style="font-size:18px;color:var(--ink)">${esc(g.description)}</p>${intro ? md(intro.md) : ''}</div>
-        ${g.play ? `<p class="src">${icon('info')} Todos os jogos estão em produção, sem versão final. O botão Jogar abre uma versão de teste publicada, que pode mudar ou ter falhas. O catálogo funciona offline; os jogos dependem de cada site.</p>` : `<p class="src">Este jogo ainda não tem versão de teste publicada que o README confirme. O código está no GitHub.</p>`}</section>
+        ${g.play ? `<p class="src">${icon('info')} ${g.statusColor === 'verde' ? 'O botão Jogar abre a versão publicada pelo estúdio.' : 'Este jogo ainda não está finalizado: o botão Jogar abre uma versão de teste, que pode mudar ou ter falhas.'} O catálogo funciona offline; os jogos dependem de cada site.</p>` : `<p class="src">Este jogo não tem versão para jogar disponível no momento.${g.hideCode ? '' : ' O código está no GitHub.'}</p>`}</section>
       ${gal ? `<section id="s-galeria"><h2>Galeria</h2><div class="gal">${gal}</div>${evo}<p class="src">Imagens tiradas dos repositórios ou capturadas rodando o próprio jogo. Cada uma indica se é captura de gameplay, tela do jogo ou arte.</p></section>` : ''}
       ${story.length || mech.length ? `<section id="s-jogo"><h2>História e mecânicas</h2><div class="prose">${sec(story)}${sec(mech)}</div>${srcNote(h)}</section>` : ''}
       ${ctrl.length || how.length ? `<section id="s-controles"><h2>Como jogar</h2><div class="prose">${sec(how)}${sec(ctrl)}</div>${srcNote(h)}</section>` : ''}
       <section id="s-dev"><h2>Desenvolvimento</h2>${ebookNote(g)}${devBlock(g)}${state.length ? `<div class="prose" style="margin-top:14px">${sec(state)}</div>` : ''}</section>
-      <section><h2>Feedback</h2><p style="color:var(--ink-2)">Encontrou um problema ou tem uma ideia? Abra uma issue no repositório do jogo (precisa de conta no GitHub).</p>${feedbackBtn(g)}</section>
+      ${g.hideCode ? '' : `<section><h2>Feedback</h2><p style="color:var(--ink-2)">Encontrou um problema ou tem uma ideia? Abra uma issue no repositório do jogo (precisa de conta no GitHub).</p>${feedbackBtn(g)}</section>`}
       ${related.length ? `<section id="s-relacionados"><h2>Jogos relacionados</h2><div class="grid">${related.slice(0, 4).map((x) => card(x)).join('')}</div></section>` : ''}
     </div>
     <aside><div class="facts"><dl>
@@ -352,7 +352,7 @@ export function dev() {
       <div class="step">${icon('file')}<h3>1. Especificação</h3><p>O jogo começa num documento: prompt mestre, GDD ou spec, com regras, gênero, escopo e critérios de aceite. Vários exigem que tudo seja original.</p></div>
       <div class="step">${icon('code')}<h3>2. Construção com IA</h3><p>O código é escrito com o Claude Code em branches próprias (claude/…). Quando o projeto cresce, ganha um repositório só dele.</p></div>
       <div class="step">${icon('check')}<h3>3. Testes e revisão</h3><p>Relatórios de QA, testes automatizados e capturas de tela registram o que foi verificado e o que ainda falta.</p></div>
-      <div class="step">${icon('globe')}<h3>4. Publicação</h3><p>Versões de teste vão para o GitHub Pages ou viram executáveis. Nenhum jogo tem versão final: todos estão em produção.</p></div>
+      <div class="step">${icon('globe')}<h3>4. Publicação</h3><p>Versões de teste vão para o GitHub Pages ou viram executáveis. Cada jogo mostra seu status: verde finalizado ou versionado, amarelo em andamento, vermelho em testes.</p></div>
       <div class="step">${icon('refresh')}<h3>5. Iteração</h3><p>Cada mudança vira um commit. O devlog e as linhas do tempo abaixo mostram esse histórico.</p></div>
     </div></section>
     </div>${ebookBand()}<div class="wrap">
@@ -468,7 +468,7 @@ export function ebook() {
     <div class="wrap">
       ${e.topics.length ? `<section class="sec"><div class="sec-h"><div><h2>O que o e-book cobre</h2><p>Os assuntos que o próprio e-book anuncia.</p></div></div>
         <ul class="ebk-topics">${e.topics.map((t, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(t)}</li>`).join('')}</ul></section>` : ''}
-      <section class="sec"><div class="sec-h"><div><h2>Os jogos do e-book</h2><p>Todos estão em produção, sem versão final. Abra cada um para ver capturas, histórico de commits e, quando houver, a versão de teste.</p></div></div>
+      <section class="sec"><div class="sec-h"><div><h2>Os jogos do e-book</h2><p>Abra cada um para ver capturas, histórico de commits e, quando houver, a versão de teste.</p></div></div>
         <div class="grid">${games.map((g) => card(g)).join('')}</div></section>
       <section class="sec"><div class="sec-h"><div><h2>Veja o processo antes de comprar</h2><p>A aba Desenvolvimento mostra, com os dados dos repositórios, como cada jogo foi construído.</p></div></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#desenvolvimento">${icon('code')}Como os jogos são feitos</a><a class="btn" href="#devlog">${icon('clock')}Diário de desenvolvimento</a></div></section>
@@ -568,7 +568,7 @@ export function mobileHowTo() {
       ${step(2, 'Deixe na posição certa', '<p>Alguns jogos são jogados em pé e outros deitados. Se o jogo pedir, gire o celular. A dica de cada jogo, abaixo, vem do README dele.</p>')}
       ${step(3, 'Use os botões na tela', '<p>Os jogos de celular mostram analógico e botões de toque. Em vários deles dá para mudar o tamanho dos botões nas opções.</p>')}
       ${step(4, 'Tela cheia e ícone na tela inicial', '<p><b>Android (Chrome):</b> menu ⋮ › <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.<br><b>iPhone (Safari):</b> botão Compartilhar › <b>Adicionar à Tela de Início</b>.<br>Assim o jogo abre como um app, sem a barra do navegador. Os jogos que funcionam sem internet depois da primeira abertura dizem isso no README.</p>')}
-      ${step(5, 'Se algo não funcionar', '<p>Atualize a página, confira se o celular não está em modo de economia de energia e tente pelo Chrome ou Safari atualizados. Todos os jogos estão em produção e podem ter falhas: conte o que aconteceu pelo botão de feedback na página do jogo.</p>')}
+      ${step(5, 'Se algo não funcionar', '<p>Atualize a página, confira se o celular não está em modo de economia de energia e tente pelo Chrome ou Safari atualizados. Jogos que não estão finalizados podem ter falhas: conte o que aconteceu pelo botão de feedback na página do jogo.</p>')}
     </ol></section>
     <section class="sec"><div class="sec-h"><div><h2>Jogos com controles de toque</h2><p>Primeiro os que já têm versão online para testar.</p></div></div>
       <div class="mlist">${list.map(item).join('')}</div></section>

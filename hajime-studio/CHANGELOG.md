@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 · 2026-12-16
+- Status com cor escolhida pelo dono: verde (finalizado ou versionado), amarelo (em andamento), vermelho (em testes). Legenda no catálogo; "Em desenvolvimento" lista os amarelos.
+- Página Editar: criar status novo com cor; status já usado puxa a cor; chaves para esconder o botão Jogar e os links do código sem apagar o link.
+- Textos de "todos em produção" trocados por textos que seguem o status de cada jogo.
+- Os status atuais ficaram: Em produção = amarelo, Protótipo = vermelho.
+
 ## 2.3.0 · 2026-12-16
 - Menu do topo em grupos (Jogos e Desenvolvimento), com o e-book em destaque como botão; no celular, atalho do e-book no topo e no menu lateral.
 - Faixa do e-book logo depois do destaque da página inicial.

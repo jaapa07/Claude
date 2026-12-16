@@ -1,11 +1,11 @@
 // Componentes de interface reutilizáveis (strings HTML; todo dado passa por esc()).
 import { esc, icon, fdate, plural } from './util.js';
-import { pic } from './data.js';
+import { pic, STATUS_COLORS } from './data.js';
 import { lib } from './state.js';
 
 export const genreChip = (g) => `<span class="chip" style="--c:var(--g-${g.gmeta.key})"><span class="dot"></span>${esc(g.genre)}</span>`;
-const stClass = (g) => (g.kind === 'prototipo' || /prot[oó]tipo/i.test(g.status) ? 'proto' : /^funcionando/i.test(g.status) ? 'ok' : /falta|jog[aá]vel/i.test(g.status) ? 'part' : '');
-export const statusChip = (g) => `<span class="chip st ${stClass(g)}">${esc(g.status)}</span>`;
+export const statusChip = (g) => `<span class="chip st ${esc(g.statusColor)}" title="${esc(STATUS_COLORS[g.statusColor]?.label || '')}"><i class="dot" aria-hidden="true"></i>${esc(g.status)}</span>`;
+export const statusLegend = () => `<p class="st-legend">${Object.entries(STATUS_COLORS).map(([k, v]) => `<span class="${k}"><i class="dot" aria-hidden="true"></i>${esc(v.label)}</span>`).join('')}</p>`;
 export const missingLine = (g) => (g.missing ? `<p class="falta">${icon('info')}<span><b>O que falta:</b> ${esc(g.missing)}</span></p>` : '');
 export const liveChip = (g) => (g.play ? `<span class="chip live">${icon('play', 'fill')}Teste online</span>` : '');
 
