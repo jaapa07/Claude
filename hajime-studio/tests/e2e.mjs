@@ -221,7 +221,7 @@ await test('filtros: link compartilhado com ?genre= reabre filtrado', async () =
 await test('filtros: "Jogar agora" só lista jogos com versão de teste e limpar mantém o recorte', async () => {
   const p = await page();
   await go(p, 'jogar');
-  const exp = games.filter((g) => g.play).length;
+  const exp = games.filter((g) => g.play && !g.playHidden).length;
   assert((await p.locator('#results .card').count()) === exp, 'contagem errada');
   await p.click('#clearf');
   assert((await p.locator('#results .card').count()) === exp, 'limpar perdeu o recorte');
@@ -461,7 +461,7 @@ await test('celular: página "Como jogar no celular" lista os jogos de celular c
   assert((await p.locator('.mgame').count()) === mob.length, 'jogos de celular');
   assert((await p.locator('.mstep').count()) === 5, 'passos');
   const playN = await p.locator('.mgame a.btn.primary').count();
-  assert(playN === mob.filter((g) => g.play).length, `${playN} botões Jogar`);
+  assert(playN === mob.filter((g) => g.play && !g.playHidden).length, `${playN} botões Jogar`);
   await go(p, 'celular');
   assert(await p.locator('#app a[href="#como-jogar-no-celular"]').first().isVisible(), 'link na lista de celular');
   await p.context().close();
