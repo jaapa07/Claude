@@ -41,7 +41,7 @@ function guide(back){
  btn(state.audio?'Som ligado':'Som desligado',()=>{state.audio=!state.audio;guide(back)})
  btn(state.vib?'Vibração ligada':'Vibração desligada',()=>{state.vib=!state.vib;buzz(40);guide(back)})
  btn(state.gfx===1?'Gráficos · leve (mais FPS)':'Gráficos · completo (luz e sombras)',()=>{state.gfx=state.gfx===1?0:1;resize();guide(back)},false,true)
- btn('Tela cheia (F)',toggleFull,false,true)
+ btn(iosBrowser?'Tela cheia: no iPhone, Compartilhar › Adicionar à Tela de Início':'Tela cheia (F)',toggleFull,false,true)
  btn('Despertar (depois do primeiro Lobo): abates, combos e a Trindade enchem o medidor. Cheio, aperte R, o botão Despertar ou Y no controle: 12 s com forma desperta, +60% de dano, mais alcance e pulsos mais rápidos.',back,false,true)
  btn('PC: mouse esquerdo pulso, direito esquiva, roda ou Q/E troca herói. R desperta. Controle: analógico, A pulso, B esquiva, Y desperta, LB/RB troca, Start menu.',back,false,true)
 }
@@ -91,11 +91,13 @@ document.onvisibilitychange=()=>{if(document.hidden)pause()}
 function loop(ms){
  let dt=min(.05,(ms-last)/1000);last=ms
  pollPad(dt)
- if(!paused){if(keys[' '])attack();step(dt);draw()}
+ if(!paused){if(keys[' '])attack();step(dt);draw();perfWatch(dt)}
  requestAnimationFrame(loop)
 }
 img.src='heroes.webp'
 Promise.all([img,beasts,panorama,scenery,atlas,...sheets].map(i=>i.decode())).then(()=>{
  names.forEach((n,i)=>{let a=document.createElement('canvas');a.width=a.height=84;a.getContext('2d').drawImage(img,29,1408*i,118,118,0,0,84,84);let b=document.createElement('button');b.innerHTML='<img alt="" src="'+a.toDataURL()+'">'+n+'<em></em>';b.onclick=()=>select(i);$('party').append(b)})
+ $('notice').classList.remove('loading');$('notice').hidden=true
  party();camp();requestAnimationFrame(loop)
+ if(iosBrowser)btn('iPhone: toque em Compartilhar › Adicionar à Tela de Início para jogar em tela cheia e sem internet.',()=>{},false,true)
 }).catch(e=>{$('notice').hidden=false;$('notice').textContent='Falha ao carregar. Abra Elemental-Echo.html.';console.error(e)})

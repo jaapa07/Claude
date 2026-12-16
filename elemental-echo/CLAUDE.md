@@ -35,6 +35,8 @@ Os scripts clássicos compartilham escopo e carregam na ordem de echo/index.html
 
 ## PC e celular
 
+Celular (1.0.1): o direcional flutuante fica em input.js (floatId; pointerdown de toque na metade esquerda do canvas). O CSS @media(pointer:coarse) no fim do style de index.html posiciona os botões redondos e o #notice. perfWatch() liga gfx=1 uma única vez se a média ficar abaixo de 32 fps em 6 s. iosBrowser troca a dica de tela cheia. O teste em celular é feito com os aparelhos emulados do Playwright (iPhone 13, Pixel 7, Galaxy S9+) e toques via CDP.
+
 Elemental-Echo.html funciona offline em PC e celular. python3 build_echo.py também gera web/, a versão instalável (PWA): index.html com manifest e service worker cache-first, ícones 192/512 feitos do retrato de Aqua (Pillow). Hospede web/ em qualquer HTTPS (GitHub Pages, Netlify). Depois do primeiro acesso, o jogo abre sem internet e pode ser instalado na tela inicial (celular) ou como app (Chrome/Edge no PC). O nome do cache muda a cada build (hash do HTML).
 
 ## Validação e próximas iterações

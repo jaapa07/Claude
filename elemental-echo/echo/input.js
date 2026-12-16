@@ -1,7 +1,7 @@
 let st=$('stick')
 function steer(e){let b=st.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2,d=max(35,hypot(x,y));sx=x/d;sy=y/d;$('nub').style.transform='translate('+sx*35+'px,'+sy*35+'px)'}
 st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);steer(e)};st.onpointermove=e=>{if(st.hasPointerCapture(e.pointerId))steer(e)};st.onlostpointercapture=()=>clearInput();$('pulse').onpointerdown=attack
-function resize(){w=cv.clientWidth;h=cv.clientHeight;let d=state.gfx===1?1:min(2,devicePixelRatio);cv.width=w*d;cv.height=h*d;z=max(.6,min(1.35,w/690,h/625))}
+function resize(){w=cv.clientWidth;h=cv.clientHeight;let d=state.gfx===1?1:min(2,devicePixelRatio);cv.width=w*d;cv.height=h*d;z=max(w<520?.74:.6,min(1.35,w/690,h/625))}
 window.onresize=resize;resize()
 // --- PC: mouse (esquerdo pulso, direito esquiva, roda troca herói), Q/E troca herói.
 cv.addEventListener('contextmenu',e=>e.preventDefault())
@@ -43,3 +43,26 @@ function pollPad(dt){
  padPrev=g.buttons.map(x=>x.pressed)
 }
 window.addEventListener('gamepadconnected',()=>say('Controle conectado · analógico move, A pulso, B esquiva, LB/RB troca herói',3))
+
+// --- Direcional flutuante: no celular, tocar em qualquer ponto da metade esquerda da tela põe o direcional ali.
+let floatId=null
+cv.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||paused||e.clientX>innerWidth*.5||floatId!=null)return
+ floatId=e.pointerId;cv.setPointerCapture(e.pointerId)
+ let b=st.getBoundingClientRect();st.style.left=(e.clientX-b.width/2)+'px';st.style.top=(e.clientY-b.height/2)+'px';st.style.bottom='auto';st.classList.add('float')
+ steer(e)
+})
+cv.addEventListener('pointermove',e=>{if(e.pointerId===floatId)steer(e)})
+function floatEnd(e){if(e.pointerId!==floatId)return;floatId=null;st.style.left=st.style.top=st.style.bottom='';st.classList.remove('float');sx=sy=0;$('nub').style.transform=''}
+cv.addEventListener('pointerup',floatEnd);cv.addEventListener('pointercancel',floatEnd)
+// --- Desempenho: se o jogo ficar abaixo de ~32 quadros por segundo por alguns segundos, liga os gráficos leves uma vez.
+let perfT=0,perfN=0,perfDone=false
+function perfWatch(dt){
+ if(perfDone||state.gfx===1)return
+ perfT+=dt;perfN++
+ if(perfT>=6){let fps=perfN/perfT;perfT=perfN=0
+  if(fps<32){perfDone=true;state.gfx=1;resize();save();say('Gráficos leves ativados para o jogo ficar mais fluido. Você pode mudar em Como jogar.',4)}
+  else if(fps>50)perfDone=true}
+}
+// --- iPhone: o Safari não tem tela cheia para páginas; a dica é instalar na tela de início.
+const iosBrowser=/iP(hone|od|ad)/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches

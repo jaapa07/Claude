@@ -1,4 +1,4 @@
-# Elemental Echo • Base jogável 1.0
+# Elemental Echo • Base jogável 1.0.1
 
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
@@ -19,6 +19,16 @@ Os setores 5 a 8 da campanha (Missão 2) agora são feitos à mão. Iara, a vigi
 4. **O Lobo da Geada.** Guardião em duas fases. Na fase 1, saia da faixa vermelha antes da investida. Na metade da vida, ele uiva, chama dois filhotes e se cobre de gelo. A armadura só quebra com três pulsos de Faísca. Quebrada, o lobo fica atordoado por 3,6 s e recebe 50% a mais de dano. Depois a armadura volta com duas camadas. O guardião final de Alvorada usa as mesmas duas fases.
 
 Cada setor tem uma ilha secreta que só aparece no mapa quando você chega perto. Um baú dourado marca a ilha e se abre quando a prova é concluída. A ilha central da missão é a aldeia de Iara, com taverna, loja de poções, forja, torre do relógio, poço, feira e quadro de avisos. As saídas usam portais diferentes por reino, os selos do Ritual viram altares dos três elementos e cada reino ganhou vegetação própria.
+
+## Ajustes para celular (1.0.1)
+
+- **Direcional flutuante:** toque em qualquer ponto da metade esquerda da tela e o direcional aparece embaixo do seu dedo.
+- **Botões redondos e maiores para o polegar:** Esquiva fica à esquerda do Pulso e Despertar logo acima, com o medidor de carga dentro do botão.
+- **Mensagens sem cobrir os controles:** em retrato aparecem abaixo da dica e, em paisagem, acima da barra dos heróis.
+- **Personagens maiores** em telas estreitas.
+- **Aviso de carregamento** no primeiro acesso.
+- **Gráficos leves automáticos:** se o jogo ficar abaixo de cerca de 32 quadros por segundo, os gráficos leves ligam sozinhos uma vez. Você pode mudar de novo em Como jogar.
+- **iPhone:** o Safari não deixa sites usarem tela cheia, então o jogo mostra como adicionar à tela de início, que abre em tela cheia e funciona sem internet.
 
 ## Novidades da 1.0 (arte dos pacotes 0.8 a 1.0)
 
