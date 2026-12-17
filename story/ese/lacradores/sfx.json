@@ -1,0 +1,19 @@
+{
+ "mixkit": false,
+ "music": {"level": -15},
+ "bed": [{"at": 0, "level": 0.6}, {"at": "internet@0", "level": 0.35}, {"at": "treta@14", "level": 0.8}, {"at": "quarto@16", "level": 1.0}],
+ "sfx": [
+  {"at": "internet@0+0.1", "type": "hit", "vol": 0.8},
+  {"at": "três@1", "type": "tick", "vol": 0.6},
+  {"at": "comida@2", "type": "click", "vol": 0.6},
+  {"at": "ofensivo@3", "type": "sting", "vol": 0.5},
+  {"at": "cancelamentos@4", "type": "thud", "vol": 0.7},
+  {"at": "tranquilo@5", "type": "whoosh", "vol": 0.3},
+  {"at": "trava@7", "type": "hit", "vol": 0.7},
+  {"at": "impressora@9", "type": "click", "vol": 0.7},
+  {"at": "trinta@11", "type": "sting", "vol": 0.4},
+  {"at": "bolacha@13", "type": "hit", "vol": 0.8},
+  {"at": "lacrou@14", "type": "sting", "vol": 0.6},
+  {"at": "quarto@16", "type": "thud", "vol": 0.6}
+ ]
+}

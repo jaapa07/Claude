@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>E se não existissem jogos?</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, P } from '../futebol/mundo.js';
+const { THREE, clamp, lerp, ease, spring, loadFonts } = S;
+const CW = 1080, CH = 1920;
+const T = window.TIMING;
+const COVER = location.hash === '#cover';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+await loadFonts();
+const stage = S.createStage(canvas);
+const Wd = buildWorld(stage);
+const X = { people: [] };
+const ALL = [...Wd.people];
+// a printer on the right desk, and a glowing phone for the sleeper
+const office = stage.sets.office, bedS = stage.sets.bed;
+const printer = new THREE.Group(); printer.add(S.box(0.75, 0.42, 0.5, '#eceff1', 0, 0, 0)); const mwWin = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.28), new THREE.MeshStandardMaterial({ color: '#111', emissive: '#ffb74d', emissiveIntensity: 1.2 })); mwWin.position.set(-0.08, 0.21, 0.252); printer.add(mwWin); printer.position.set(2.2, 0.79, -1.0); office.add(printer);
+const street = stage.sets.street, hop = new THREE.Group(); [[0, 0], [0, 1], [-0.35, 2], [0.35, 2], [0, 3], [-0.35, 4], [0.35, 4], [0, 5]].forEach(([x, z]) => { for (const [w, d, dx, dz] of [[0.66, 0.04, 0, -0.33], [0.66, 0.04, 0, 0.33], [0.04, 0.66, -0.33, 0], [0.04, 0.66, 0.33, 0]]) hop.add(S.box(w, 0.012, d, '#ffffff', x + dx, 0.005, -z * 0.7 + dz + 4.4)); }); street.add(hop);
+const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide })); office.add(paper);
+const pebble = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshStandardMaterial({ color: '#777' })); stage.sets.street.add(pebble);
+const phone = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.02), new THREE.MeshStandardMaterial({ color: '#111', emissive: '#9ad0ff', emissiveIntensity: 2.5 })); bedS.add(phone);
+const phL = new THREE.PointLight('#9ad0ff', 3, 2, 1.5); phone.add(phL);
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'EP 6: E SE NÃO EXISTISSE CHOCOLATE?';
+
+const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
+const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const Wt = (w, i) => { const x = T.lines[i].words.find(v => bare(v.w) === bare(w)); return x ? x.s : Ls(i); };
+const NL = T.lines.length, END = T.voice_end + 3.0;
+window.TOTAL = END;
+const CHK = S.chunkCaptions(T); window.CHUNKS = CHK;
+const bubbles = [], tags = [];
+const bub = (obj, dy, text, t0, col = '#ffffff', fg = '#111') => { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; bubbles.push({ v, text, t0, col, fg }); };
+const tag = (text, t0, y = 560, col = '#e53935', rot = -0.06) => tags.push({ text, t0, y, col, rot });
+ALL.forEach((p, i) => p.userData.ph = i);
+function reset(t) {
+  stage.scene.fog = null; stage.scene.background = null; stage.renderer.toneMappingExposure = 0.9;
+  ALL.forEach(p => { P.idle(p, t, p.userData.ph * 0.7); p.position.y = p.userData.y0; });
+  [...Wd.kids, ...Wd.adults, Wd.uncle, Wd.neighbor].forEach(o => o.visible = false); paper.visible = false; hop.visible = false; pebble.visible = false;
+  Wd.tumble.visible = false; Wd.flip.forEach(f => f.visible = false); Wd.cap.visible = false; phone.visible = false;
+}
+// outdoor sets borrow the street lighting, then show only their own group
+const out = (name, mode = 'day') => { Wd.use('street', mode); for (const k in stage.sets) stage.sets[k].visible = k === name; Wd.sky.visible = true; };
+const SH = []; const shot = (at, f) => SH.push({ at, f });
+const awake = (on) => Wd.sleeper.userData.eyes.forEach(e => e.scale.set(1.3, on ? 1.3 : 0.25, 1));
+const phoneOn = () => { phone.visible = true; phone.position.set(0.05, 1.55, -1.45); phone.rotation.set(Math.PI / 2, 0, 0); };
+const kidsPlay = t => { hop.visible = true; pebble.visible = true; Wd.kids.forEach((p, i) => { p.visible = true; P.hop(p, t, i, 0.35); p.position.x = -1.6 + i * 1.05; p.position.z = 3.2 + (i % 2) * 0.5; }); const k = (t * 0.7) % 1; pebble.position.set(0, 0.08 + Math.sin(k * Math.PI) * 0.8, 4.4 - k * 3.5); };
+// 0 · title
+shot(0, (t, u) => { Wd.use('street', 'sunset'); stage.aim([0, 2 + u * 0.3, 14 - u], [0, 2.2, -4], 50); });
+// 1 · out of the bedroom: the sun exists, and it burns
+shot(Ls(1), (t, u) => { Wd.use('bed', 'day'); awake(true); stage.aim([2.2, 2.4, 1.6 - u * 0.1], [0, 1.0, -1.3], 48); });
+shot(Wt('sol', 1) - 0.2, (t, u) => { Wd.use('street', 'day'); Wd.kids.forEach((p, i) => { p.visible = i === 1; }); const p = Wd.kids[1]; p.position.set(0, 0, 4.5); p.userData.armR.rotation.set(-2.2, 0, -0.4); p.userData.eyes.forEach(e => e.scale.set(1.3, t > Wt('queima', 1) ? 1.8 : 0.3, 1)); if (t > Wt('queima', 1)) P.hop(p, t, 0, 0.5);
+  stage.aim([0.4, 1.0, 7.2 - u * 0.2], [0, 0.7, 4.5], 46); if (t > Wt('sol', 1)) tag('ISSO EXISTE?! ☀️', Wt('sol', 1), 560, '#f57c00', -0.05); if (t > Wt('queima', 1)) tag('AI, QUEIMA! 🔥', Wt('queima', 1), 760, '#e53935', 0.06); });
+// 2-3 · moms change the shout
+shot(Ls(2), (t, u) => { Wd.use('room'); stage.aim([2.5, 2.0, 3.5 - u * 0.1], [0, 1.2, 0], 55); });
+shot(Ls(3), (t, u) => { Wd.use('room'); const m = Wd.coaches[3]; P.shout(m, t, 0, 1); P.point(m, t, 0); stage.aim([0.3, 1.3, -1.9], [0, 1.0, 1.3], 50); });
+// 4-5 · "just one more" becomes "next episode"
+shot(Ls(4), (t, u) => { Wd.use('bed', 'night'); awake(true); phoneOn(); stage.aim([2.6, 2.6, 2.8 - u * 0.2], [0, 0.8, -1.2], 48); });
+// 6-7 · the online trash talker vs the microwave
+shot(Ls(6), (t, u) => { Wd.use('office'); P.shout(Wd.coB, t, 0, 1); Wd.coB.rotation.y = 1.2; stage.aim([0, 1.7, 5.5 - u * 0.2], [0.8, 1.2, -0.5], 50); });
+shot(Wt('micro-ondas', 7) - 0.2, (t, u) => { Wd.use('office'); P.shout(Wd.coB, t, 0, 1); P.point(Wd.coB, t, 0); Wd.coB.rotation.y = 1.2; stage.aim([-0.6, 1.6, 3.0], [1.4, 1.0, -0.6], 52);
+  bub(Wd.coB, 1.75, 'VOCÊ É MUITO RUIM!! 😤', Wt('micro-ondas', 7) - 0.1, '#ffcdd2'); if (t > Wt('responde', 7)) { bub(printer, 0.75, '…  🔇', Wt('responde', 7), '#ffffff'); tag('PLIM! 🍿', Wt('responde', 7) + 0.6, 560, '#37474f', 0.05); } });
+// 8-9 · board games gone: Christmas in peace
+shot(Ls(8), (t, u) => { Wd.use('room'); stage.aim([0.4, 1.5, -3.2], [0, 1.0, 1.3], 58); });
+shot(Ls(9), (t, u) => { Wd.use('room'); Wd.coaches.forEach((p, i) => { p.userData.armL.rotation.set(0, 0, 1.4); p.userData.armR.rotation.set(0, 0, -1.4); p.userData.mouth.scale.y = 0.6; }); stage.aim([0.4, 1.5, -3.2 + u * 0.15], [0, 1.0, 1.3], 58); if (t > Wt('Natal', 9)) tag('NATAL EM PAZ 🎄', Wt('Natal', 9), 560, '#2e7d32', -0.05); });
+// 10-11 · kids invent a game with a pebble
+shot(Ls(10), (t, u) => { Wd.use('street', 'day'); kidsPlay(t); stage.aim([0, 4.5, 9.5 - u * 0.3], [0, 0, 3.4], 50); });
+shot(Wt('amarelinha', 11) - 0.2, (t, u) => { Wd.use('street', 'day'); kidsPlay(t); stage.aim([1.6, 1.4, 6.6], [0, 0.4, 3.2], 50); if (t > Wt('cinco', 11)) tag('JOGO NOVO EM 5 MIN', Wt('cinco', 11), 560, '#1e88e5', 0.05); });
+// 12-13 · games come back, with rules and a cousin
+shot(Ls(12), (t, u) => { Wd.use('street', 'day'); kidsPlay(t); stage.aim([-3, 2.5, 9], [0, 0.6, 3.4], 50); });
+shot(Ls(13), (t, u) => { Wd.use('street', 'day'); kidsPlay(t); Wd.uncle.visible = true; Wd.uncle.position.set(1.3, 0, 4.0); P.shout(Wd.uncle, t, 0, 1); P.cross(Wd.uncle); stage.aim([0.5, 1.8, 8.5], [0.6, 0.8, 3.4], 50);
+  if (t > Wt('valeu', 13) - 0.3) bub(Wd.uncle, 1.9, 'NÃO VALEU!', Wt('valeu', 13) - 0.3, '#fff59d'); });
+// 14-15 · born knowing how to press start
+shot(Ls(14), (t, u) => { Wd.use('room'); Wd.coaches.forEach((p, i) => { P.shout(p, t, i * 1.3, 1); P.hop(p, t, i, 0.08); }); stage.aim([0.4, 1.5, -3.2], [0, 1.0, 1.3], 58); });
+shot(Ls(15), (t, u) => { Wd.use('room'); Wd.coaches.forEach((p, i) => { P.shout(p, t, i * 1.3, 1); P.hop(p, t, i, 0.08); }); stage.aim([2.5, 2.0, 3.5 - u * 0.2], [0, 1.2, 0], 55); });
+shot(Ls(NL - 1), (t, u) => { Wd.use('street', 'sunset'); stage.aim([0, 9, 18], [0, 1, 2], 52); });
+
+// ---------- 2D ----------
+function txt(s, x, y, font, fill, stroke = 0, align = 'center') { c.font = font; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineJoin = 'round'; c.lineWidth = stroke; c.strokeStyle = '#07080b'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); }
+function fit(s, f0, max) { let px = parseInt(f0.match(/(\d+)px/)[1]); c.font = f0; while (c.measureText(s).width > max && px > 20) { px -= 4; c.font = f0.replace(/\d+px/, px + 'px'); } return c.font; }
+function pill(s, k, y = 250, col = '#ffcc4d', fg = '#14100a') { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k); c.font = '700 40px Oswald'; const w = c.measureText(s).width + 64; c.fillStyle = col; c.beginPath(); c.roundRect(540 - w / 2, y - 36, w, 72, 36); c.fill(); txt(s, 540, y + 2, '700 40px Oswald', fg); c.restore(); }
+function title(rows, k, y = 420) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 1.5); const s = 0.9 + 0.1 * clamp(spring(k * 1.2), 0, 1.1); c.translate(540, y); c.scale(s, s); rows.forEach((r, i) => txt(r.s, 0, i * 150, fit(r.s, '700 150px Oswald', 980), r.c || '#fff', 18)); c.restore(); }
+function wrap(s, max, font) { c.font = font; const w = s.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (c.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out; }
+function drawBubble(b, t) { const v = b.v.clone().project(stage.camera); if (v.z > 1) return; let x = (v.x + 1) / 2 * CW, y = (1 - v.y) / 2 * CH; const k = clamp(spring((t - b.t0) * 1.6), 0, 1.15);
+  const font = '700 52px Oswald', lines = wrap(b.text, 560, font), w = Math.max(...lines.map(l => c.measureText(l).width)) + 70, h = lines.length * 62 + 44;
+  const bx = clamp(x - w / 2, 30, CW - 30 - w), by = clamp(y - h - 40, 330, CH - 700);
+  c.save(); c.translate(x, by + h + 30); c.scale(k, k); c.translate(-x, -(by + h + 30));
+  c.fillStyle = b.col; c.strokeStyle = '#111'; c.lineWidth = 7; c.beginPath(); c.roundRect(bx, by, w, h, 34); c.moveTo(clamp(x, bx + 40, bx + w - 40) - 22, by + h - 2); c.lineTo(clamp(x, bx + 30, bx + w - 30), Math.min(y - 10, by + h + 40)); c.lineTo(clamp(x, bx + 40, bx + w - 40) + 22, by + h - 2); c.fill(); c.stroke();
+  c.fillStyle = b.col; c.fillRect(clamp(x, bx + 40, bx + w - 40) - 18, by + h - 10, 36, 10);
+  lines.forEach((l, i) => txt(l, bx + w / 2, by + 52 + i * 62, font, b.fg)); c.restore(); }
+function drawTag(g, t) { const k = clamp(spring((t - g.t0) * 1.4), 0, 1.15); if (k <= 0) return; c.save(); c.translate(540, g.y); c.rotate(g.rot); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  c.font = '700 96px Oswald'; const w = c.measureText(g.text).width + 90; if (w > 1000) c.scale(1000 / w, 1000 / w); c.fillStyle = g.col; c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.beginPath(); c.roundRect(-w / 2, -80, w, 160, 26); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.setLineDash([22, 14]); c.beginPath(); c.roundRect(-w / 2 + 14, -66, w - 28, 132, 18); c.stroke(); c.setLineDash([]); txt(g.text, 0, 4, '700 96px Oswald', '#fff'); c.restore(); }
+function counter(label, value, k, col = '#ffcc4d', y = 560) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.fillStyle = 'rgba(5,7,12,0.6)'; c.beginPath(); c.roundRect(120, y - 115, 840, 230, 34); c.fill();
+  txt(label, 540, y - 64, '700 40px Oswald', 'rgba(255,255,255,0.85)'); txt(value, 540, y + 34, '700 116px "JetBrains Mono"', col); c.restore(); }
+function captions(t) { const ch = CHK.find(x => t >= x.s && t < x.e); if (!ch) return; const fem = T.lines[ch.li].v === 'f', base = fem ? '#ffd2ec' : '#ffffff', pop = clamp((t - ch.s) / 0.09);
+  c.save(); const font = '700 84px Oswald'; c.font = font; const parts = ch.words.map(w => ({ ...w, s: w.w.toUpperCase() })), sp = 24, ws = parts.map(p => c.measureText(p.s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  const sc = tot > 960 ? 960 / tot : 1; c.translate(540, 1300); c.scale(sc * (0.9 + 0.1 * pop), sc * (0.9 + 0.1 * pop)); let x = -tot / 2;
+  parts.forEach((p, i) => { txt(p.s, x + ws[i] / 2, 0, font, p.key ? (p.color || '#ffcc4d') : base, 15); x += ws[i] + sp; }); c.restore(); }
+function phoneUI(k, head, hcol, body) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 2); const x = 190, y = 300, w = 700, h = 900;
+  c.translate(0, (1 - clamp(k * 2)) * 80);
+  c.fillStyle = '#111'; c.beginPath(); c.roundRect(x - 20, y - 20, w + 40, h + 40, 60); c.fill(); c.fillStyle = '#f5f5f5'; c.beginPath(); c.roundRect(x, y, w, h, 44); c.fill();
+  c.fillStyle = hcol; c.beginPath(); c.roundRect(x, y, w, 120, [44, 44, 0, 0]); c.fill(); txt(head, x + 40, y + 62, '700 44px Oswald', '#fff', 0, 'left');
+  c.save(); c.beginPath(); c.rect(x, y + 120, w, h - 120); c.clip(); body(x, y + 120, w, h - 120); c.restore(); c.restore(); }
+const chip = (s, x, y, w, bg, fg = '#222', strike = false) => { c.fillStyle = bg; c.beginPath(); c.roundRect(x, y, w, 110, 26); c.fill(); txt(s, x + 28, y + 56, '700 38px Oswald', fg, 0, 'left'); if (strike) { c.strokeStyle = '#e53935'; c.lineWidth = 10; c.beginPath(); c.moveTo(x + 10, y + 60); c.lineTo(x + w - 10, y + 50); c.stroke(); } };
+
+function bigBubble(t, s, t0, y, col) { const k = clamp(spring((t - t0) * 1.5), 0, 1.1); if (k <= 0) return; c.save(); c.translate(540, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.roundRect(-440, -110, 880, 220, 50); c.fill(); c.beginPath(); c.moveTo(-60, 100); c.lineTo(20, 100); c.lineTo(-90, 180); c.fill(); txt(s, 0, 4, fit(s, '700 72px Oswald', 800), '#111', 0); c.restore(); }
+function moms(t) { if (t < Ls(3) || t >= Ls(4)) return; const s1 = Ls(3) + 0.2, s2 = Wt('celular', 3) - 0.9;
+  bigBubble(t, '"DESLIGA ESSE JOGO E VEM JANTAR!"', s1, 520, '#ffffff'); if (t > s2 - 0.5) { c.strokeStyle = '#e53935'; c.lineWidth = 14; const k = clamp((t - s2 + 0.5) / 0.3); c.beginPath(); c.moveTo(130, 540); c.lineTo(130 + 820 * k, 500); c.stroke(); }
+  if (t > s2) bigBubble(t, '"SAI DESSE CELULAR!"', s2, 820, '#fff59d'); }
+function nextEp(t) { const k = clamp((t - Ls(5) - 0.2) / 0.3) * clamp((Ls(6) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k;
+  c.fillStyle = 'rgba(10,10,14,0.9)'; c.beginPath(); c.roundRect(110, 420, 860, 500, 30); c.fill(); c.fillStyle = '#e50914'; c.fillRect(110, 420, 860, 14);
+  txt('PRÓXIMO EPISÓDIO EM', 540, 560, '700 64px Oswald', '#fff'); const n = Math.max(1, 5 - Math.floor((t - Ls(5)) * 1.6)); txt(String(n), 540, 720, '700 170px Oswald', '#ffcc4d');
+  txt('EP 847 de 900', 540, 860, '700 40px Oswald', '#aaa'); c.fillStyle = 'rgba(0,0,0,0.65)'; c.beginPath(); c.roundRect(360, 1400, 360, 120, 30); c.fill(); txt('04:12', 540, 1462, '700 84px "JetBrains Mono"', '#ff5252'); c.restore(); }
+function partida(t) { const k = clamp((t - Ls(4) - 0.1) / 0.3) * clamp((Ls(5) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(10,10,14,0.85)'; c.beginPath(); c.roundRect(110, 460, 860, 300, 30); c.fill();
+  txt('JOGAR NOVAMENTE?', 540, 560, '700 70px Oswald', '#4fe08a'); txt('▶ SIM    SIM', 540, 680, '700 60px Oswald', '#fff'); c.restore(); }
+function board(t) { const k = clamp((t - Ls(8) - 0.1) / 0.3) * clamp((Ls(9) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.translate(540, 700); c.rotate(-0.05);
+  c.fillStyle = '#1565c0'; c.fillRect(-330, -230, 660, 460); c.fillStyle = '#fff'; c.fillRect(-300, -200, 600, 400); const cols = ['#e53935', '#fdd835', '#43a047', '#1e88e5'];
+  for (let i = 0; i < 10; i++) { c.fillStyle = cols[i % 4]; c.fillRect(-300 + i * 60, -200, 60, 60); c.fillRect(-300 + i * 60, 140, 60, 60); }
+  txt('TABULEIRO DA DISCÓRDIA', 0, 0, fit('TABULEIRO DA DISCÓRDIA', '700 60px Oswald', 520), '#111', 0); c.strokeStyle = '#e53935'; c.lineWidth = 30; c.beginPath(); c.moveTo(-360, -260); c.lineTo(360, 260); c.moveTo(360, -260); c.lineTo(-360, 260); c.stroke(); c.restore(); }
+function start(t) { const s = Wt('start', 15); if (t < s - 0.1 || t >= Ls(NL - 1)) return; const blink = Math.floor((t - s) * 3) % 2 === 0; c.save(); c.globalAlpha = clamp((t - s + 0.1) / 0.2);
+  c.fillStyle = 'rgba(0,0,0,0.7)'; c.beginPath(); c.roundRect(170, 520, 740, 200, 30); c.fill(); if (blink) txt('PRESS START', 540, 625, '700 110px "JetBrains Mono"', '#ffcc4d'); c.restore(); }
+function overlays(t) {
+  pill('E SE… · EP 5', Math.min(clamp(t / 0.3), clamp((Le(0) + 0.6 - t) / 0.4)), 250);
+  if (t < Ls(1)) title([{ s: 'E SE NÃO EXISTISSEM' }, { s: 'JOGOS?', c: '#ffcc4d' }], clamp(t / 0.5) * clamp((Ls(1) - t) / 0.3), 420);
+  moms(t); partida(t); nextEp(t); board(t); start(t);
+  for (const b of bubbles) drawBubble(b, t);
+  for (const g of tags) drawTag(g, t);
+  if (t >= Ls(NL - 1) - 0.1) S.endCard(c, Ls(NL - 1), t, ['QUAL JOGO VOCÊ', 'SALVARIA?'], 'VIDEOGAME', 'TABULEIRO', '');
+  c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#ffcc4d'; c.fillRect(0, 0, CW * t / END, 8);
+}
+function cover() {
+  reset(2); Wd.use('room'); Wd.coaches.forEach((p, i) => { P.shout(p, 2, i * 1.3, 1); P.hop(p, 2, i, 0.08); }); stage.aim([0.4, 1.4, -3.4], [0, 1.15, 1.3], 58); stage.draw(2, { vignette: 0.35, bloomStrength: 0.25 });
+  pill('E SE… · EP 5', 1, 230); title([{ s: 'E SE NÃO EXISTISSEM' }, { s: 'JOGOS?', c: '#ffcc4d' }], 1, 400);
+  drawTag({ text: 'MÃE: "SAI DESSE CELULAR!"', t0: -5, y: 1480, col: '#e53935', rot: -0.04 }, 5);
+}
+window.seek = t => {
+  bubbles.length = 0; tags.length = 0;
+  if (COVER) { cover(); return; }
+  let k = 0; while (k + 1 < SH.length && t >= SH[k + 1].at) k++;
+  const s = SH[k]; reset(t); s.f(t, t - s.at); Wd.sky.position.copy(stage.camera.position);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.22 });
+  overlays(t); if (t < Ls(NL - 1) - 0.1) captions(t);
+  const fade = clamp((t - (END - 0.6)) / 0.6); if (fade > 0) { c.fillStyle = `rgba(0,0,0,${fade})`; c.fillRect(0, 0, CW, CH); }
+};
+window.seek(0); window.READY = true;
+</script>
+</body></html>
