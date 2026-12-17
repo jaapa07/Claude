@@ -8,7 +8,7 @@ Três formatos de gancho diferentes, para ver qual a audiência responde melhor:
 | 2 | `02-e-se-a-terra-parasse.mp4` | Curiosidade "E se...?" | Replays e compartilhamentos |
 | 3 | `03-escolha-uma-porta.mp4` | Escolha interativa com contagem | Comentários |
 
-Todos: 1080x1920, 10 s, legenda grande queimada no vídeo, narração em português feita com o **VoiceStudio (motor padrão OmniVoice)**, sem música e sem nenhuma imagem ou personagem de terceiros.
+Todos: 1080x1920, 10 s, legenda grande queimada no vídeo, narração em português com **voz feminina gerada pelo Chatterbox** (Resemble AI, licença MIT), clonada a partir do áudio de referência enviado pelo time, sem música e sem nenhuma imagem ou personagem de terceiros.
 
 ---
 
@@ -66,7 +66,7 @@ Restrictions: no gore, no people visibly injured, no real city landmarks, no tex
 
 ## 3. Escolha uma porta
 
-**Narração:** "Você tem dez segundos. Uma porta te deixa rico. A outra apaga a sua memória. Qual você abre? Responde aí nos comentários."
+**Narração:** "Você tem dez segundos. Uma porta te deixa rico. A outra porta apaga a sua memória. Qual você abre? Responde aí nos comentários."
 
 **Legenda do post:** Sem pensar muito: dourada ou azul? 👇
 **Hashtags:** #escolha #vocepreferiria #desafio #misterio #comenta
@@ -96,6 +96,7 @@ Restrictions: no face visible, no text or numbers in frame (countdown goes in ed
 - O que ganhar vira série: faça o "Dia 2" do 1, mais "E se...?" do 2, mais escolhas do 3.
 
 ## Pontos de atenção
-- **Licença da voz:** o código do VoiceStudio/OmniVoice é aberto, mas o **modelo de voz OmniVoice tem licença CC-BY-NC (uso não comercial)**. Para teste não tem problema. Para conta monetizada, anúncio ou cliente, é preciso outro motor de voz com licença comercial (o VoiceStudio tem vários no Model Manager) ou a licença Pro deles. Não usamos clonagem de voz de ninguém.
+- **Voz:** Chatterbox tem licença MIT (permite uso comercial). A voz é um **clone da pessoa do áudio de referência**: antes de postar publicamente, confirme que ela autorizou o uso da voz dela. O Chatterbox coloca uma marca d'água inaudível (Perth) no áudio, que identifica o áudio como gerado por IA.
+- A versão anterior usava o VoiceStudio/OmniVoice, cujo modelo é CC-BY-NC (não comercial). Por isso a troca para o Chatterbox é melhor.
 - **Pokémon:** não usei personagens nem a arte deles. A criaturinha e o mundo são originais.
-- Eu não consigo ouvir o áudio: vale escutar a pronúncia antes de postar.
+- Eu não consigo ouvir o áudio. Conferi as 3 narrações com transcrição automática (Whisper) e o texto bate, mas vale escutar a entonação antes de postar.
