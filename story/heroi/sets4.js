@@ -82,7 +82,7 @@ export function receipt(c, x, y, w, title, items, total, k = 1) { if (k <= 0) re
   c.fillRect(x + 30, y + 150 + n * 56, w - 60, 4); txt(c, 'TOTAL', x + 30, y + 200 + n * 56, 40, '#111', { align: 'left', stroke: 0 }); txt(c, total, x + w - 30, y + 200 + n * 56, 40, '#c8372d', { align: 'right', stroke: 0 }); c.restore(); }
 // a souvenir shop: shelves of mugs and shirts
 export function shop(c, t, o = {}) { sky(c, '#ffe0b0', '#f0b878', 0, 1900); c.fillStyle = '#e8b880'; c.fillRect(-3000, -3000, 7000, 4400);
-  rrect(c, 140, 160, 800, 140, 14, '#c8372d', 8); txt(c, o.sign || 'LEMBRANCINHAS', 540, 232, 70, '#fff', { stroke: 0 });
+  rrect(c, 140, 270, 800, 140, 14, '#c8372d', 8); txt(c, o.sign || 'LEMBRANCINHAS', 540, 342, 70, '#fff', { stroke: 0 });
   for (let r = 0; r < 3; r++) { rrect(c, 40, 560 + r * 260, 1000, 24, 6, '#7a4a2a', 6); for (let i = 0; i < 6; i++) { const x = 110 + i * 170, yy = 560 + r * 260; if ((i + r) % 2) { rrect(c, x - 40, yy - 110, 80, 110, 10, ['#fff', '#ffcc33', '#4fb6ff'][r], 6); c.lineWidth = 8; c.strokeStyle = OL; c.beginPath(); c.arc(x + 46, yy - 55, 24, -1.2, 1.2); c.stroke(); } else tshirt(c, x, yy - 10, 0.35, ['EU ♥', 'TREVAS'], ['#ff8acc', '#4fe08a', '#ffcc33'][r]); } }
   c.fillStyle = '#b8885a'; c.fillRect(-3000, 1350, 7000, 2000); }
 // a t-shirt, bottom centre (x, y)
