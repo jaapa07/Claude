@@ -26,6 +26,12 @@ npm run build      # gera dist/ (site estático, pronto para GitHub Pages)
 | Entrar/sair do Tatu (ejetar) | ↓ + Z perto dele | | |
 | Ficha / começar / pausa | 5 / Enter / P | Esc = pausa | Select / Start |
 
+**Celular (toque):** os controles aparecem sozinhos em aparelhos com tela de toque.
+Analógico flutuante na metade esquerda (encoste o dedo em qualquer ponto e arraste), botões
+TIRO, PULO e GRAN à direita (dá para deslizar o dedo de um para o outro), mais FICHA, START,
+pausa (II) e tela cheia. Funciona em paisagem (recomendado) e em retrato; no celular a tela do
+jogo usa zoom fracionário para ocupar o máximo de espaço. Código em `src/util/touch.ts`.
+
 ## O que já está implementado
 
 **Base do GDD**

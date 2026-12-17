@@ -1,3 +1,4 @@
+import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H, GROUND_Y, DIFFICULTY } from '../config';
 import { Inp } from '../util/input';
@@ -484,7 +485,7 @@ export class Mission extends Phaser.Scene {
     this.physics.pause();
     const a = T(this, W / 2, 80, 'CONTINUAR?', 0xffe040, 2).setOrigin(0.5).setScrollFactor(0).setDepth(50);
     const b = T(this, W / 2, 104, '9', 0xffffff, 2).setOrigin(0.5).setScrollFactor(0).setDepth(50);
-    const c = T(this, W / 2, 126, 'PRESSIONE ENTER', 0xffffff).setOrigin(0.5).setScrollFactor(0).setDepth(50);
+    const c = T(this, W / 2, 126, `PRESSIONE ${okKey()}`, 0xffffff).setOrigin(0.5).setScrollFactor(0).setDepth(50);
     this.overlayTexts = [a, b, c];
   }
 

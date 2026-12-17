@@ -1,3 +1,4 @@
+import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
@@ -23,7 +24,7 @@ export class CharSelect extends Phaser.Scene {
     });
     this.frame = this.add.rectangle(46, 120, 58, 82).setStrokeStyle(2, 0xffe040);
     this.nameText = T(this, W / 2, 200, '', 0xffe040).setOrigin(0.5);
-    T(this, W / 2, 214, '< > ESCOLHER   ENTER CONFIRMAR', 0xc0c0c0).setOrigin(0.5);
+    T(this, W / 2, 214, `< > ESCOLHER   ${okKey()} CONFIRMAR`, 0xc0c0c0).setOrigin(0.5);
   }
   update(_t: number, dt: number) {
     if (this.done) return;

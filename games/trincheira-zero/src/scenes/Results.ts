@@ -1,3 +1,4 @@
+import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
@@ -55,7 +56,7 @@ export class Results extends Phaser.Scene {
     }
     this.time.delayedCall(400 + lines.length * 350 + 600, () => {
       this.ready = true;
-      const c = T(this, W / 2, 206, 'ENTER CONTINUAR', 0xffffff).setOrigin(0.5);
+      const c = T(this, W / 2, 206, `${okKey()} CONTINUAR`, 0xffffff).setOrigin(0.5);
       this.tweens.add({ targets: c, alpha: 0.2, yoyo: true, repeat: -1, duration: 400 });
     });
   }

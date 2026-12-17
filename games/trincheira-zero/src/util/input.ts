@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { touch } from './touch';
 
 export interface InState {
   left: boolean; right: boolean; up: boolean; down: boolean;
@@ -7,7 +8,7 @@ export interface InState {
   leftP: boolean; rightP: boolean; upP: boolean; downP: boolean;
 }
 
-/** Teclado (setas/ZXC ou WASD/JKL) + gamepad, com detecção de "acabou de apertar". */
+/** Teclado (setas/ZXC ou WASD/JKL) + gamepad + toque, com detecção de "acabou de apertar". */
 export class Inp {
   keys: any; prev: any = {}; scene: Phaser.Scene;
   constructor(scene: Phaser.Scene) {
@@ -32,6 +33,7 @@ export class Inp {
       coin: d('FIVE') || b(8),
       pause: d('P', 'ESC'),
     };
+    for (const n of Object.keys(touch)) cur[n] = cur[n] || (touch as any)[n];
     for (const n of ['jump', 'fire', 'bomb', 'start', 'coin', 'pause', 'left', 'right', 'up', 'down']) {
       cur[n] = !!cur[n];
       cur[n + 'P'] = cur[n] && !this.prev[n];

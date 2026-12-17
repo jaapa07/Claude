@@ -1,3 +1,4 @@
+import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
@@ -19,7 +20,7 @@ export class NameEntry extends Phaser.Scene {
     T(this, W / 2, 54, String(this.score).padStart(7, '0'), 0xffffff).setOrigin(0.5);
     T(this, W / 2, 70, 'DIGITE SUAS INICIAIS', 0xc0c0c0).setOrigin(0.5);
     for (let i = 0; i < 3; i++) this.slots.push(T(this, W / 2 - 20 + i * 20, 92, 'A', 0xffffff, 2).setOrigin(0.5));
-    T(this, W / 2, 130, '^ _ LETRA   < > POSICAO   ENTER OK', 0xc0c0c0).setOrigin(0.5);
+    T(this, W / 2, 130, `^ _ LETRA   < > POSICAO   ${okKey()} OK`, 0xc0c0c0).setOrigin(0.5);
   }
   update(time: number) {
     const I = this.inp.read();
@@ -54,6 +55,6 @@ export class NameEntry extends Phaser.Scene {
       T(this, 100, 40 + i * 14, e ? e.name : '---', c);
       T(this, 234, 40 + i * 14, e ? String(e.score).padStart(7, '0') : '0000000', c).setOrigin(1, 0);
     }
-    T(this, W / 2, 206, 'ENTER', 0xc0c0c0).setOrigin(0.5);
+    T(this, W / 2, 206, okKey(), 0xc0c0c0).setOrigin(0.5);
   }
 }

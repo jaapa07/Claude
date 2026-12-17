@@ -1,3 +1,4 @@
+import { isTouchDevice } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
@@ -28,7 +29,7 @@ export class Title extends Phaser.Scene {
     const top = loadRanking()[0];
     T(this, W / 2, 104, 'RECORDE ' + (top ? `${String(top.score).padStart(7, '0')} ${top.name}` : '0000000 ---'), 0x90e0ff).setOrigin(0.5);
     this.prompt = T(this, W / 2, 124, 'INSERIR FICHA', 0xffffff).setOrigin(0.5);
-    T(this, W / 2, 136, 'TECLA 5 = FICHA   ENTER = JOGAR', 0xc0c0c0).setOrigin(0.5);
+    T(this, W / 2, 136, isTouchDevice() ? 'FICHA = CREDITO   START = JOGAR' : 'TECLA 5 = FICHA   ENTER = JOGAR', 0xc0c0c0).setOrigin(0.5);
     T(this, W / 2, 200, 'SETAS MOVER  Z PULAR  X ATIRAR  C GRANADA', 0xffffff).setOrigin(0.5);
     T(this, W / 2, 210, 'P PAUSA   _+Z ENTRA/SAI DO TATU', 0xc0c0c0).setOrigin(0.5);
     this.credText = T(this, W - 4, 4, '', 0xffffff).setOrigin(1, 0);
@@ -42,7 +43,7 @@ export class Title extends Phaser.Scene {
     this.mid.tilePositionX += dt * 0.012;
     const cr = this.registry.get('credits') ?? 0;
     this.credText.setText('CREDITOS ' + String(cr).padStart(2, '0'));
-    this.prompt.setText(cr > 0 ? 'PRESSIONE ENTER' : 'INSERIR FICHA').setVisible(Math.floor(this.t / 400) % 2 === 0);
+    this.prompt.setText(isTouchDevice() ? 'TOQUE START' : cr > 0 ? 'PRESSIONE ENTER' : 'INSERIR FICHA').setVisible(Math.floor(this.t / 400) % 2 === 0);
     if (I.coinP) { audioUnlock(); this.registry.inc('credits', 1); sfx.coin(); }
     if (I.startP || I.fireP || this.clicked) {
       this.clicked = false;
