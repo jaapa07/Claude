@@ -85,7 +85,7 @@ shot(Ls(15), (t, u) => { out('forest', 'dusk'); fog('#7a4a3a', 200); X.trees.set
 shot(Wt('apareceram', 15) - 0.2, (t, u) => { out('forest', 'day'); fog('#cfe8ff', 220); const r = (t - Wt('apareceram', 15) + 0.2) * 45; X.trees.set(1, { r }); X.groundM.color.set('#8d6e63').lerp(new THREE.Color('#3f7d2e'), clamp(r / 110)); stage.aim([0, 40, 80], [0, 4, -10], 50); });
 // 16-17 · a factory of rain, shade and home
 shot(Ls(16), (t, u) => { out('forest', 'sunset'); fog('#e0a070', 220); X.mistAt(t, 0.5); stage.aim([30, 20 - u, 60], [0, 6, -10], 50); });
-shot(Ls(17), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 120); zoo(t); X.mistAt(t, 0.4); stage.aim([7.5, gy(7.5, 13.5, 2.4), 13.5 - u * 0.4], [4, gy(4, 3.5, 3.0), 3.5], 50);
+shot(Ls(17), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 260); zoo(t); X.mistAt(t, 0.4); stage.aim([0, 34 - u * 3, 70 - u * 6], [0, 4, 0], 52);
   [['CHUVA 🌧', Wt('chuva', 17), 520, '#1e88e5', -0.05], ['SOMBRA 🌳', Wt('sombra', 17), 700, '#2e7d32', 0.04], ['CASA 🐒', Wt('casa', 17), 880, '#6d4c41', -0.04]].forEach(g => { if (t > g[1]) tag(g[0], g[1], g[2], g[3], g[4]); }); });
 shot(Ls(NL - 1), (t, u) => { out('forest', 'sunset'); fog('#e0a070', 220); stage.aim([0, 30, 80], [0, 6, -10], 50); });
 
