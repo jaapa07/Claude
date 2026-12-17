@@ -1,0 +1,308 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  }
+ },
+ "lines": [
+  {
+   "voice": "goblin",
+   "text": "Greve! Greve! Greve!",
+   "key": {
+    "Greve": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "greve"
+   ]
+  },
+  {
+   "voice": "orc",
+   "text": "Ou paga hora extra, ou a gente saqueia o refeitório!",
+   "key": {
+    "refeitório": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "extra"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Isso é um motim!",
+   "key": {
+    "motim": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Tecnicamente, é um direito trabalhista.",
+   "key": {
+    "trabalhista": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "demonio",
+   "text": "Então eu vou substituir todos por inteligência artificial!",
+   "key": {
+    "artificial": "red"
+   },
+   "pause": 1.2,
+   "must": [
+    "substituir"
+   ]
+  },
+  {
+   "voice": "golem",
+   "text": "Olá. Sou o Golem I.A. Faço o trabalho de cem monstros.",
+   "key": {
+    "cem": "blue"
+   },
+   "pause": 0.4,
+   "say": "Olá. Sou o Golem I A. Faço o trabalho de cem monstros.",
+   "must": [
+    "golem"
+   ]
+  },
+  {
+   "voice": "golem",
+   "text": "Tarefa um: calcular a folha de pagamento.",
+   "key": {
+    "pagamento": "blue"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "golem",
+   "text": "Resultado: todos os funcionários devem dinheiro à empresa.",
+   "key": {
+    "devem": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "dinheiro"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Perfeito!",
+   "key": {
+    "Perfeito": "green"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "golem",
+   "text": "Tarefa dois: aumentar a eficiência do castelo.",
+   "key": {
+    "eficiência": "blue"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "golem",
+   "text": "Solução encontrada: demitir o Rei Demônio.",
+   "key": {
+    "demitir": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "demitir"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "O quê?!",
+   "key": {
+    "quê": "red"
+   },
+   "pause": 0.4,
+   "must": []
+  },
+  {
+   "voice": "golem",
+   "text": "Ele custa caro, chega tarde e só faz reunião.",
+   "key": {
+    "reunião": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "orc",
+   "text": "A máquina tem razão.",
+   "key": {
+    "razão": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "luna",
+   "text": "Pela primeira vez, concordo com uma máquina.",
+   "key": {
+    "máquina": "blue"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "demonio",
+   "text": "Kai! Faz alguma coisa!",
+   "key": {
+    "coisa": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Já tentou desligar e ligar?",
+   "key": {
+    "ligar": "green"
+   },
+   "pause": 2.0
+  },
+  {
+   "voice": "golem",
+   "text": "Reiniciado. Nova análise: o problema é o salário baixo.",
+   "key": {
+    "baixo": "green"
+   },
+   "pause": 0.4,
+   "must": [
+    "salário"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Desliga de novo!",
+   "key": {
+    "novo": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "pipo",
+   "text": "Como RH, eu aprovo o aumento.",
+   "key": {
+    "aumento": "green"
+   },
+   "pause": 0.3,
+   "say": "Como érre agá, eu aprovo o aumento.",
+   "must": [
+    "aprovo"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Tá bom! Aumento de cinco por cento!",
+   "key": {
+    "cinco": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "A inflação do reino é de quarenta.",
+   "key": {
+    "quarenta": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "demonio",
+   "text": "Então é um aumento negativo. De nada.",
+   "key": {
+    "negativo": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Chega. Eu me demito.",
+   "key": {
+    "demito": "red"
+   },
+   "pause": 0.3
+  }
+ ]
+}

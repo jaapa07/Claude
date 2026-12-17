@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · Ep 4</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob } from '../anime.js';
+import { callScreen, smoke, flames } from '../sets.js';
+import { reception, receptionDesk, office, cubicle, meeting, beach, seaMonster, laptopFront, stamp, paperStorm } from '../sets2.js';
+import { firedBox, confetti, partyHat, clock, mailCard, videoPlayer, chartUp, badge, whiteboard } from '../sets3.js';
+const notif = (c, k, app, title, body, col = '#8fe0ff', y = 260) => { if (k <= 0) return; c.save(); c.translate(0, lerp(-300, 0, easeOut(clamp(k)))); rrect(c, 70, y, 940, 190, 30, 'rgba(250,250,255,0.97)', 6); rrect(c, 100, y + 40, 110, 110, 24, col, 5); txt(c, app, 240, y + 60, 34, '#666', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); txt(c, title, 240, y + 108, 40, '#111', { align: 'left', stroke: 0 }); txt(c, body, 240, y + 152, 32, '#333', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); c.restore(); };
+run({ ep: 'EPISÓDIO 4 · O ONBOARDING DO INFERNO', end: { big: 'CONTINUA', sub: ['— AGORA ELE É O CHEFE.'] }, freezeAt: ({ L1 }) => L1(22) + 0.4,
+shots: ({ c, T, TK, w, L0, L1, HY, at, K }) => {
+  const kai = (o) => person(c, K.kai, Object.assign({ s: 1, talk: TK('kai', o.t) }, o));
+  const pipo = (o) => person(c, K.pipo, Object.assign({ s: 0.6, fly: 70, talk: TK('pipo', o.t) }, o));
+  const dem = (o) => person(c, K.demonio, Object.assign({ s: 1.6, talk: TK('demonio', o.t) }, o));
+  const orc = (o) => person(c, K.orc, Object.assign({ s: 1.05, talk: TK('orc', o.t) }, o));
+  const gob = (o) => person(c, K.goblin, Object.assign({ s: 1, talk: TK('goblin', o.t) }, o));
+  const rec = (o) => person(c, K.recepcionista, Object.assign({ s: 1, talk: TK('recepcionista', o.t), armL: [1.2, 1.2], armR: [1.2, 1.2] }, o));
+  const close = (bg, who, y = 1700, o = {}) => (t, u) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); if (o.lines) speedLines(c, t, 540, 820, o.lines, 90, 300); cam(c, { x: 540, y: HY(y, o.s || 1) + (o.dy || 60), z: o.z || 2.2, ...shake(t, o.shake || 0) }, () => who(t, u)); };
+  // 0: the "remote" job = at the beach, camera on, sea monster as the tripod
+  at(0, (t, u) => { cam(c, { x: 540, y: lerp(1150, 1250, ease(clamp(u / 2.5))), z: lerp(1.0, 1.25, ease(clamp(u / 2.5))) }, () => { beach(c, t);
+      seaMonster(c, 820, 1500, 1, { t, expr: 'tired', hold: (cc) => { cc.save(); cc.translate(-260, -560); cc.rotate(0.25); laptopFront(cc, 0, 0, 0.6, '#ff3a3a'); cc.restore(); } });
+      kai({ x: 360, y: 1760, t, expr: 'tired', gloom: 0.6, armL: [0.4, 0.2], armR: [0.4, 0.2] }); });
+    notif(c, (u - 0.3) * 3, 'DARK CORP · 06:58', 'DAILY OBRIGATÓRIA', 'Todo dia. 07:00. Câmera ligada.', '#ff3a3a'); });
+  // 1: the call: the demon king
+  at(L0(1) - 0.1, (t, u) => { c.fillStyle = '#14121c'; c.fillRect(0, 0, W, H);
+    cam(c, { x: 540, y: 960, z: 1.05 }, () => callScreen(c, 50, 300, 980, 1180, t, (cc) => { meeting(cc, t); person(cc, K.demonio, { x: 540, y: 2300, s: 2.6, t, expr: 'happy', talk: TK('demonio', t), armL: [1.5, 0.3], armR: [1.5, 0.3] }); },
+      (cc, x, y) => person(cc, K.kai, { x, y: y + 120, s: 0.62, t, expr: 'tired' }), { title: 'DAILY · DARK CORP · 47 pessoas' }));
+    if (u > 1.0) pop(c, 'SOMOS UMA FAMÍLIA', u - 1.0, { y: 1600, size: 90, col: '#ff8acc', life: 2 }); });
+  // 2: Kai: the family doesn't dock pay for bathroom
+  at(L0(2) - 0.1, (t, u) => { close('#2a1e2a', (t) => kai({ x: 540, y: 1700, t, expr: 'angry', vein: true, armR: [2.4, 0.6] }), 1700, { lines: 'rgba(255,90,80,0.4)' })(t, u);
+    const k = clamp((u - 1.2) * 2); if (k > 0) { c.save(); c.globalAlpha = k; rrect(c, 120, 300, 840, 330, 24, '#ffffff', 7); txt(c, 'HOLERITE · KAI', 540, 360, 44, '#8e1b28', { stroke: 0 });
+      [['Salário', '+ 1.000'], ['Banheiro (4 min)', '-  120'], ['Suspiro em reunião', '-   35'], ['Câmera desligada', '-  845']].forEach(([a, b], i) => { txt(c, a, 170, 430 + i * 50, 34, '#333', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); txt(c, b, 910, 430 + i * 50, 34, i ? '#c8372d' : '#2a8a4a', { align: 'right', stroke: 0, font: '"JetBrains Mono"' }); }); c.restore(); } });
+  // 3-4: onboarding, 47 videos
+  at(L0(3) - 0.2, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.25 }, () => { reception(c, t); rec({ x: 380, y: 1270, t, expr: 'neutral' }); receptionDesk(c, 540, 1500); });
+    const k = clamp((u - 0.8) * 2.5); if (k > 0) { c.save(); c.globalAlpha = k; rrect(c, 600, 380, 400, 230, 20, '#fff', 7); txt(c, 'ONBOARDING', 800, 430, 40, '#8e1b28', { stroke: 0 }); txt(c, '0 / 47', 800, 530, 100, '#222', { stroke: 0 }); c.restore(); } });
+  at(L0(4) - 0.1, (t, u) => { c.fillStyle = '#0e0c14'; c.fillRect(0, 0, W, H);
+    videoPlayer(c, 80, 520, 920, 520, 'Vídeo 1 de 47 · duração 3h12', clamp(u / 12), t, (cc) => { cc.fillStyle = '#5a1838'; cc.fillRect(0, 0, W, H); person(cc, K.demonio, { x: 540, y: 1600, s: 1.9, t, expr: 'smug', talk: 0.5 + 0.5 * Math.sin(t * 9), armR: [2.4, 0.4] }); txt(cc, 'POR QUE VOCÊ TEM SORTE', 540, 600, 54, '#ffcc33', { stroke: 10 }); txt(cc, 'DE ESTAR AQUI', 540, 670, 54, '#ffcc33', { stroke: 10 }); });
+    person(c, K.kai, { x: 540, y: 2050, s: 1.3, t, expr: u > 2 ? 'dead' : 'tired', headTilt: u > 2 ? 0.3 : 0 }); });
+  // 5-7: the veterans
+  at(L0(5) - 0.1, (t, u) => cam(c, { x: 540, y: 1150, z: 1.15 }, () => { office(c, t); cubicle(c, 760, 1300); orc({ x: 400, y: 1800, t, expr: 'smug', armR: [1.8, 0.8], lean: -0.1 }); kai({ x: 820, y: 1820, s: 0.85, t, expr: 'neutral', look: [-1, 0] }); }));
+  at(L0(6) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'neutral', headTilt: -0.15 })));
+  at(L0(7) - 0.1, (t, u) => { cam(c, { x: 540, y: 1200, z: 1.2 }, () => { office(c, t); orc({ x: 540, y: 1800, t, expr: 'dead', gloom: 1 }); for (let i = 0; i < 9; i++) { const y = Math.min(1380 - i * 34, -300 + (u - i * 0.06) * 2600); rrect(c, 330 + (i % 2) * 14, y, 420, 40, 4, i % 3 ? '#f4f1ea' : '#ffe7a0', 5); } });
+    pop(c, '+1 TAREFA', u - 0.2, { y: 520, size: 110, col: '#ff5a4f', life: 0.6 }); pop(c, '+1 TAREFA', u - 0.8, { y: 680, size: 110, col: '#ff5a4f', life: 0.6, rot: 0.08 }); pop(c, '+1 TAREFA', u - 1.4, { y: 840, size: 110, col: '#ff5a4f', life: 0.6 }); });
+  // 8-10: never answer e-mail after six
+  at(L0(8) - 0.1, (t, u) => cam(c, { x: 560, y: 1250, z: 1.6 }, () => { office(c, t, 0.5); clock(c, 760, 900, 110, 18, 1 + u * 3); gob({ x: 420, y: 1800, t, expr: 'determined', armR: [2.9, 0.1], look: [0.5, -0.3] }); }));
+  at(L0(9) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'neutral', armR: [2.0, 1.4] })));
+  at(L0(10) - 0.1, (t, u) => { close('#2a1e2a', (t) => gob({ x: 540, y: 1700, t, expr: 'dead', gloom: 1 }), 1700, { z: 2.0 })(t, u); stamp(c, 540, 620, 'SUA FUNÇÃO', u - 0.6); });
+  // 11-16: the big news
+  const room = (t, o = {}) => { meeting(c, t, o.screen ? { screen: o.screen } : {}); dem(Object.assign({ x: 540, y: 1700, t, expr: 'happy', armL: [2.5, 0.3], armR: [2.5, 0.3] }, o.dem || {})); rrect(c, -200, 1560, 1480, 80, 10, '#5a2a1a', 7);
+    gob({ x: 120, y: 1950, s: 0.9, t, expr: o.gob || 'neutral' }); orc({ x: 960, y: 1960, s: 0.9, t, expr: o.orc || 'neutral' }); kai({ x: 540, y: 2050, s: 0.8, t, expr: o.kai || 'neutral' }); };
+  const recScreen = (k) => (cc) => { txt(cc, 'LUCRO Q3', 540, 300, 60, '#2a8a4a', { stroke: 0 }); chartUp(cc, 220, 360, 640, 300, k); };
+  at(L0(11) - 0.1, (t, u) => { cam(c, { x: 540, y: 1000, z: 1.0 }, () => room(t, { screen: recScreen(0) })); });
+  at(L0(12) - 0.1, (t, u) => { cam(c, { x: 540, y: 1000, z: 1.0 }, () => room(t, { screen: recScreen(u * 1.2), dem: { expr: 'sparkle' }, orc: 'sparkle', gob: 'happy', kai: 'happy' })); confetti(c, t, clamp(u * 2)); pop(c, 'RECORDE!', u - 0.6, { y: 540, size: 150, col: '#4fe08a' }); });
+  at(L0(13) - 0.1, (t, u) => { c.fillStyle = '#fff0b0'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 440, 16); cam(c, { x: 540, y: HY(1700, 1.05) + 60, z: 2.0 }, () => orc({ x: 540, y: 1700, t, expr: 'sparkle', blush: true, armL: [1.2, 1.6], armR: [1.2, 1.6] })); });
+  at(L0(14) - 0.15, (t, u) => { c.fillStyle = '#2a0008'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,60,40,0.7)', 110, 260); cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.45, ...shake(t, 10) }, () => dem({ x: 540, y: 1700, t, expr: 'smug', armR: [2.6, 0.4] })); impact(c, 1 - (u - 0.45) * 5, '#ff3a3a'); });
+  at(L0(15) - 0.1, (t, u) => { cam(c, { x: 540, y: 1000, z: 1.0 }, () => { room(t, { dem: { expr: 'happy' }, orc: 'dead', gob: 'dead', kai: 'shock' }); partyHat(c, 540, HY(1700, 1.6) - 20, 110); }); confetti(c, t, 1); pop(c, 'DEMISSÕES!', u - 0.2, { y: 520, size: 140, col: '#ff5a4f', life: 2 }); });
+  at(L0(16) - 0.15, (t, u) => { cam(c, { x: 540, y: 1380, z: 1.2 }, () => { office(c, t); gob({ x: 540, y: 1800, t, expr: 'cry', open: true, armL: [0.9, 1.6], armR: [0.9, 1.6] }); firedBox(c, 540, 1660, 1.1); });
+    mailCard(c, 90, 280, 900, 'bot-demissao@darkcorp', 'Você foi desligado :)', ['Script: demissao_auto.py', 'Autor: Goblin (você)'], '#e2312c', u * 3); });
+  // 17-19: Pipo is HR now
+  at(L0(17) - 0.1, (t, u) => { c.fillStyle = '#eaf2ff'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 400, 10, '#8fd0ff'); cam(c, { x: 540, y: 1250, z: 1.6 }, () => { pipo({ x: 540, y: 1500, s: 1.1, t, fly: 0, expr: 'smug' }); badge(c, 540, 1455, 'RH', '#3a6fd0', 1.3); }); });
+  at(L0(18) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'shock' })));
+  at(L0(19) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.15 }, () => { office(c, t); firedBox(c, 300, 1700, 1); firedBox(c, 760, 1720, 1); firedBox(c, 530, 1820, 1.1); pipo({ x: 540, y: 1300, s: 0.8, t, fly: 60, expr: 'happy' }); badge(c, 540, 1205, 'RH', '#3a6fd0', 0.9); });
+    if (u > 0.9) txt(c, 'RH (o antigo)', 300, 1460, 34, '#fff', { stroke: 8, font: '"JetBrains Mono"' }); });
+  // 20-22: the promotion
+  at(L0(20) - 0.1, (t, u) => { c.fillStyle = '#3a0a1a'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 460, 18, '#ffcc33'); cam(c, { x: 540, y: 1150, z: 1.0 }, () => { office(c, t); dem({ x: 720, y: 1820, t, expr: 'happy', armL: [1.8, 0.2] }); kai({ x: 320, y: 1820, t, expr: 'shock' }); }); stamp(c, 540, 600, 'GERENTE', u - 0.8, '#ffcc33', -0.12); });
+  at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#fff0b0'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 440, 16); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => kai({ x: 540, y: 1700, t, expr: 'sparkle', blush: true, armL: [1.2, 1.6], armR: [1.2, 1.6] })); });
+  at(L0(22) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.0 }, () => { office(c, t); dem({ x: 720, y: 1820, t, expr: 'smug', armL: [2.0, 0.3], hold: (cc, hr, hl) => { for (let i = 0; i < 8; i++) rrect(cc, hl[0] - 70, hl[1] - 30 - i * 34, 140, 32, 4, i % 2 ? '#f4f1ea' : '#ffe7a0', 4); } }); kai({ x: 320, y: 1820, t, expr: 'dead', gloom: 1, armL: [1.2, 1.4], armR: [1.2, 1.4] }); }); pop(c, 'RESPONSABILIDADE', u - 0.8, { y: 520, size: 100, col: '#ff5a4f', life: 3 }); });
+} });
+</script>
+</body></html>

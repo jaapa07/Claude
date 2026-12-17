@@ -1,0 +1,301 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  }
+ },
+ "lines": [
+  {
+   "voice": "demonio",
+   "text": "Você não pode se demitir. Você assinou um contrato de sangue.",
+   "key": {
+    "sangue": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "contrato"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Eu assinei com caneta.",
+   "key": {
+    "caneta": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "demonio",
+   "text": "A caneta era de sangue.",
+   "key": {
+    "sangue": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "luna",
+   "text": "Tem um jeito de voltar pro seu mundo. O portal da entrevista.",
+   "key": {
+    "portal": "blue"
+   },
+   "pause": 0.4,
+   "must": [
+    "portal"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Só tem um problema. O portal só abre em horário comercial.",
+   "key": {
+    "comercial": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "portal"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "É claro que abre.",
+   "key": {
+    "claro": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "demonio",
+   "text": "Guardas! Impeçam o funcionário do mês!",
+   "key": {
+    "mês": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "guardas"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Eu nunca fui funcionário do mês!",
+   "key": {
+    "nunca": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "Agora é. Pra dar mais culpa.",
+   "key": {
+    "culpa": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "luna",
+   "text": "Vai, Kai! Eu seguro eles!",
+   "key": {
+    "seguro": "blue"
+   },
+   "pause": 0.3,
+   "say": "Vai, Cai! Eu seguro eles!",
+   "must": [
+    "seguro"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Eu levo o vale-alimentação!",
+   "key": {
+    "vale": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Kai! Você vai perder a pizza de sexta!",
+   "key": {
+    "pizza": "yellow"
+   },
+   "pause": 0.3,
+   "say": "Cai! Você vai perder a pizza de sexta!",
+   "must": [
+    "pizza"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Pode comer por mim!",
+   "key": {
+    "comer": "green"
+   },
+   "pause": 2.2
+  },
+  {
+   "voice": "entrevistadora",
+   "text": "Kai? Kai! Você dormiu?",
+   "key": {
+    "dormiu": "yellow"
+   },
+   "pause": 0.5,
+   "say": "Cai? Cai! Você dormiu?",
+   "must": [
+    "dormiu"
+   ]
+  },
+  {
+   "voice": "entrevistadora",
+   "text": "Vou repetir. Qual é o seu maior defeito?",
+   "key": {
+    "defeito": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "kai",
+   "text": "Eu trabalho demais.",
+   "key": {
+    "demais": "green"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "entrevistadora",
+   "text": "Perfeito. Contratado! Começa segunda.",
+   "key": {
+    "segunda": "green"
+   },
+   "pause": 0.4,
+   "must": [
+    "contratado"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "É remoto, né?",
+   "key": {
+    "remoto": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "entrevistadora",
+   "text": "Híbrido. Cinco dias presenciais.",
+   "key": {
+    "Cinco": "red"
+   },
+   "pause": 1.0,
+   "must": [
+    "cinco"
+   ]
+  },
+  {
+   "voice": "entrevistadora",
+   "text": "Ah, e conheça o seu novo gestor.",
+   "key": {
+    "gestor": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "rei",
+   "text": "Bem-vindo à família! Temos pizza na sexta!",
+   "key": {
+    "pizza": "yellow"
+   },
+   "pause": 0.6,
+   "must": [
+    "pizza",
+    "sexta"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Nããão!",
+   "key": {
+    "Nããão": "red"
+   },
+   "pause": 0.3,
+   "say": "Nããããão!",
+   "must": []
+  }
+ ]
+}

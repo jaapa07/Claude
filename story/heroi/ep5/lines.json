@@ -1,0 +1,285 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  }
+ },
+ "lines": [
+  {
+   "voice": "demonio",
+   "text": "Kai, sua equipe precisa entregar cento e vinte por cento.",
+   "key": {
+    "cento": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "equipe"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Cento e vinte por cento de quê?",
+   "key": {
+    "quê": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "vinte"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Não importa. O número é bonito.",
+   "key": {
+    "bonito": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Pessoal, reunião rápida.",
+   "key": {
+    "rápida": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "orc",
+   "text": "Toda reunião rápida dura duas horas.",
+   "key": {
+    "horas": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Vamos fazer um feedback sanduíche.",
+   "key": {
+    "sanduíche": "yellow"
+   },
+   "pause": 0.3,
+   "say": "Vamos fazer um fidibéqui sanduíche.",
+   "must": [
+    "sanduíche"
+   ]
+  },
+  {
+   "voice": "goblin",
+   "text": "Da última vez, o sanduíche era só pão.",
+   "key": {
+    "pão": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Esqueleto, você está há trezentos anos no mesmo cargo.",
+   "key": {
+    "trezentos": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "cargo"
+   ]
+  },
+  {
+   "voice": "esqueleto",
+   "text": "Eu morri esperando a promoção.",
+   "key": {
+    "promoção": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Ótimo! Isso é resiliência!",
+   "key": {
+    "resiliência": "yellow"
+   },
+   "pause": 1.4
+  },
+  {
+   "voice": "pipo",
+   "text": "Kai... você falou igual ao rei.",
+   "key": {
+    "rei": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "kai",
+   "text": "Não. Não, não, não.",
+   "key": {
+    "Não": "red"
+   },
+   "pause": 0.8,
+   "must": []
+  },
+  {
+   "voice": "kai",
+   "text": "Eu virei o chefe que eu odiava?",
+   "key": {
+    "odiava": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "rei",
+   "text": "Bem-vindo ao clube, meu filho!",
+   "key": {
+    "clube": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "O senhor aqui?",
+   "key": {
+    "senhor": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Agora sou consultor. Cobro cinquenta mil pra dizer o óbvio.",
+   "key": {
+    "óbvio": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "consultor"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Contratado!",
+   "key": {
+    "Contratado": "green"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "rei",
+   "text": "Primeira recomendação: cortar o cafezinho.",
+   "key": {
+    "cafezinho": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "orc",
+   "text": "O cafezinho era a única coisa que mantinha a gente vivo.",
+   "key": {
+    "vivo": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "cafezinho"
+   ]
+  },
+  {
+   "voice": "esqueleto",
+   "text": "Eu discordo.",
+   "key": {
+    "discordo": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Chega. A equipe precisa de aumento.",
+   "key": {
+    "aumento": "green"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "demonio",
+   "text": "Ótima ideia. Aumento de metas!",
+   "key": {
+    "metas": "red"
+   },
+   "pause": 0.3
+  }
+ ]
+}

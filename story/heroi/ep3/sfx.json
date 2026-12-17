@@ -3,7 +3,7 @@
  "sfx": [
   {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
   {"at": 0.4, "type": "rumble", "vol": 0.7},
-  {"at": "quinta@2+0.4", "type": "click", "vol": 0.6},
+  {"at": "quintafeira@2+0.4", "type": "click", "vol": 0.6},
   {"at": "planilha@4", "type": "sting", "vol": 0.4},
   {"at": "mutado@7", "type": "click", "vol": 0.6},
   {"at": "tela@9+0.6", "type": "hiss", "vol": 0.5},

@@ -1,0 +1,317 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  }
+ },
+ "lines": [
+  {
+   "voice": "kai",
+   "text": "Remoto, eles disseram.",
+   "key": {
+    "Remoto": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "demonio",
+   "text": "Kai! Câmera ligada, por favor. Somos uma família.",
+   "key": {
+    "família": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "câmera"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Família não desconta do salário quando eu vou ao banheiro.",
+   "key": {
+    "banheiro": "red"
+   },
+   "pause": 1.2,
+   "must": [
+    "família",
+    "banheiro"
+   ]
+  },
+  {
+   "voice": "recepcionista",
+   "text": "Seu onboarding tem quarenta e sete vídeos obrigatórios.",
+   "key": {
+    "obrigatórios": "red"
+   },
+   "pause": 0.4,
+   "say": "Seu onbôrding tem quarenta e sete vídeos obrigatórios.",
+   "must": [
+    "vídeos"
+   ]
+  },
+  {
+   "voice": "recepcionista",
+   "text": "O primeiro se chama: por que você tem sorte de estar aqui.",
+   "key": {
+    "sorte": "yellow"
+   },
+   "pause": 1.2,
+   "must": [
+    "sorte"
+   ]
+  },
+  {
+   "voice": "orc",
+   "text": "Dica de veterano: nunca termine uma tarefa rápido.",
+   "key": {
+    "rápido": "yellow"
+   },
+   "pause": 0.3,
+   "must": [
+    "tarefa"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Por quê?",
+   "key": {
+    "quê": "yellow"
+   },
+   "pause": 0.3,
+   "must": []
+  },
+  {
+   "voice": "orc",
+   "text": "Porque aí te dão outra.",
+   "key": {
+    "outra": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "goblin",
+   "text": "E nunca, nunca responda e-mail depois das seis.",
+   "key": {
+    "seis": "yellow"
+   },
+   "pause": 0.3,
+   "say": "E nunca, nunca responda imeio depois das seis.",
+   "must": [
+    "nunca"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "E se eu responder?",
+   "key": {
+    "responder": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "Vira a sua função.",
+   "key": {
+    "função": "red"
+   },
+   "pause": 1.2
+  },
+  {
+   "voice": "demonio",
+   "text": "Pessoal! Temos uma grande notícia!",
+   "key": {
+    "notícia": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "Batemos a meta! Lucro recorde!",
+   "key": {
+    "recorde": "green"
+   },
+   "pause": 0.6,
+   "must": [
+    "lucro"
+   ]
+  },
+  {
+   "voice": "orc",
+   "text": "Aumento?",
+   "key": {
+    "Aumento": "yellow"
+   },
+   "pause": 0.9,
+   "must": []
+  },
+  {
+   "voice": "demonio",
+   "text": "Não. Demissões.",
+   "key": {
+    "Demissões": "red"
+   },
+   "pause": 0.5,
+   "must": [
+    "demissões"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Pra celebrar a eficiência.",
+   "key": {
+    "eficiência": "red"
+   },
+   "pause": 1.2
+  },
+  {
+   "voice": "goblin",
+   "text": "Eu fui demitido por um e-mail que eu mesmo automatizei.",
+   "key": {
+    "automatizei": "red"
+   },
+   "pause": 1.0,
+   "say": "Eu fui demitido por um imeio que eu mesmo automatizei.",
+   "must": [
+    "demitido"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Relaxa. Eu sou do RH agora.",
+   "key": {
+    "RH": "green"
+   },
+   "pause": 0.3,
+   "say": "Relaxa. Eu sou do érre agá agora.",
+   "must": [
+    "relaxa"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Desde quando?",
+   "key": {
+    "quando": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "pipo",
+   "text": "Desde que o RH foi demitido.",
+   "key": {
+    "demitido": "red"
+   },
+   "pause": 1.2,
+   "say": "Desde que o érre agá foi demitido.",
+   "must": [
+    "demitido"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Kai, você foi promovido a gerente!",
+   "key": {
+    "gerente": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "promovido"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Com aumento?",
+   "key": {
+    "aumento": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "voice": "demonio",
+   "text": "Com responsabilidade.",
+   "key": {
+    "responsabilidade": "red"
+   },
+   "pause": 0.3
+  }
+ ]
+}
