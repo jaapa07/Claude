@@ -1,0 +1,20 @@
+{
+ "mixkit": false,
+ "music": {"level": -15},
+ "bed": [{"at": 0, "level": 0.6}, {"at": "Brasil@0", "level": 0.35}, {"at": "votação@14", "level": 0.7}, {"at": "coloca@16", "level": 1.0}],
+ "sfx": [
+  {"at": "Brasil@0+0.1", "type": "hit", "vol": 0.8},
+  {"at": "triplica@1", "type": "sting", "vol": 0.5},
+  {"at": "santinhos@2", "type": "whoosh", "vol": 0.5},
+  {"at": "festa@3", "type": "click", "vol": 0.6},
+  {"at": "Brasília@4", "type": "whoosh", "vol": 0.4},
+  {"at": "dólar@5", "type": "whoosh", "vol": 0.6},
+  {"at": "placa@7", "type": "thud", "vol": 0.8},
+  {"at": "pudim@9", "type": "click", "vol": 0.6},
+  {"at": "próxima@11", "type": "tick", "vol": 0.6},
+  {"at": "buraco@13", "type": "sting", "vol": 0.5},
+  {"at": "piscina@14", "type": "hit", "vol": 0.6},
+  {"at": "Política@14", "type": "sting", "vol": 0.6},
+  {"at": "coloca@16", "type": "hit", "vol": 0.7}
+ ]
+}

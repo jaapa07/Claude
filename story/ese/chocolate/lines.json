@@ -1,0 +1,148 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse chocolate?",
+   "key": {
+    "chocolate": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a Páscoa vira só um feriado com coelho. Um coelho desempregado.",
+   "key": {
+    "Páscoa": "yellow",
+    "desempregado": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o brigadeiro?",
+   "key": {
+    "brigadeiro": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Vira uma bolinha triste de leite condensado. Nenhuma festa infantil sobrevive.",
+   "key": {
+    "triste": "red",
+    "sobrevive": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quem vive dizendo que tá de dieta?",
+   "key": {
+    "dieta": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Finalmente consegue. E fica insuportável contando pra todo mundo.",
+   "key": {
+    "consegue": "green",
+    "insuportável": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o fim de namoro?",
+   "key": {
+    "namoro": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem pote de chocolate, o pessoal chora abraçado num pacote de bolacha de água e sal.",
+   "key": {
+    "chora": "red",
+    "sal": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a gaveta escondida da mãe?",
+   "key": {
+    "gaveta": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Fica vazia. E ela finalmente admite que não guardava pra visita.",
+   "key": {
+    "vazia": "red",
+    "visita": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o cacau?",
+   "key": {
+    "cacau": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Volta a ser só uma fruta esquisita. Ninguém sabe o que fazer com ela.",
+   "key": {
+    "esquisita": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então o mundo ia ficar mais saudável?",
+   "key": {
+    "saudável": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por uma semana. Aí alguém torra um grão, mistura com açúcar e fala: prova isso aqui.",
+   "key": {
+    "açúcar": "yellow",
+    "prova": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Em três dias tem fila, tem ovo de Páscoa de cento e vinte reais… e pronto. Chocolate de novo.",
+   "key": {
+    "fila": "yellow",
+    "reais": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: não tem como fugir do chocolate.",
+   "key": {
+    "fugir": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não tem. A gente até resiste. Mas só até abrir a gaveta.",
+   "key": {
+    "gaveta": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual doce você salvaria do fim do mundo? Comenta aí.",
+   "key": {
+    "doce": "yellow",
+    "Comenta": "green"
+   }
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existissem jogos?",
+   "key": {
+    "jogos": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: milhões de pessoas iam sair do quarto e descobrir que o sol existe. E que ele queima.",
+   "key": {
+    "sol": "yellow",
+    "queima": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as mães?",
+   "key": {
+    "mães": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Param de gritar desliga esse jogo e vem jantar. Agora gritam: sai desse celular.",
+   "key": {
+    "jantar": "yellow",
+    "celular": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o só mais uma partida?",
+   "key": {
+    "partida": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acaba. Agora é só mais um episódio. Mesma madrugada, outro botão.",
+   "key": {
+    "episódio": "yellow",
+    "madrugada": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quem xinga no online?",
+   "key": {
+    "xinga": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Fica sem plateia. Vai xingar o micro-ondas. E o micro-ondas não responde.",
+   "key": {
+    "micro-ondas": "yellow",
+    "responde": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os jogos de tabuleiro?",
+   "key": {
+    "tabuleiro": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Somem. E pela primeira vez a família passa um Natal inteiro sem ninguém virar inimigo.",
+   "key": {
+    "Natal": "green",
+    "inimigo": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a criançada?",
+   "key": {
+    "criançada": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Volta pra rua. Pega uma pedra, desenha uma amarelinha… e inventa um jogo novo em cinco minutos.",
+   "key": {
+    "amarelinha": "yellow",
+    "cinco": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então os jogos voltam?",
+   "key": {
+    "voltam": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Voltam. Com regra, com placar e com um primo dizendo que não valeu.",
+   "key": {
+    "placar": "yellow",
+    "valeu": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: o ser humano não vive sem jogar.",
+   "key": {
+    "jogar": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não vive. A gente já nasce sabendo apertar start.",
+   "key": {
+    "start": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual jogo você salvaria do fim do mundo? Comenta aí.",
+   "key": {
+    "jogo": "yellow",
+    "Comenta": "green"
+   }
+  }
+ ]
+}

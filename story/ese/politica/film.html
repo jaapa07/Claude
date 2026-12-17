@@ -124,7 +124,7 @@ function overlays(t) {
   c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#ffcc4d'; c.fillRect(0, 0, CW * t / END, 8);
 }
 function cover() {
-  reset(6); out('capital', 'day'); X.park.visible = true; coaster(6.5); stage.aim([10, 9, 58], [0, 12, 22], 52); stage.draw(6, { vignette: 0.35, bloomStrength: 0.25 });
+  reset(6); out('capital', 'day'); X.park.visible = true; coaster(6.5); stage.aim([16, 4, 54], [0, 9, 22], 56); Wd.sky.position.copy(stage.camera.position); stage.draw(6, { vignette: 0.35, bloomStrength: 0.25 });
   pill('E SE… · EP 3', 1, 230); title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'POLÍTICA NO BRASIL?', c: '#ffcc4d' }], 1, 400);
   tags.length = 0; tag('BRASÍLIA VIRA PARQUE', -5, 1480, '#e53935', -0.04); drawTag(tags[0], 5);
 }
