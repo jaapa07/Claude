@@ -23,7 +23,7 @@ Durante 8 minutos, nada mudaria. Depois, o céu apaga, a Lua some junto e a Terr
 📚 Ciência de verdade: a luz do Sol leva cerca de 8 minutos e 20 segundos para chegar à Terra; a Lua só brilha porque reflete o Sol; a Terra viaja a cerca de 107 mil km/h; sem o Sol, a superfície esfriaria para cerca de −18 °C em uma semana e perto de −70 °C em um ano; o fundo do oceano continuaria líquido sob o gelo; fontes hidrotermais têm vida que não depende da luz do Sol; a aurora boreal é causada pelo vento solar.
 
 💬 Você sobreviveria? Comenta: ISLÂNDIA ou ACABOU PRA MIM.
-🔔 Inscreva-se para o EP 2: E se a Lua sumisse?
+🔔 Inscreva-se para o EP 2: E se o futebol acabasse?
 
 #esese #curiosidades #ciencia #espaco #sol #universo #shorts
 
@@ -52,7 +52,7 @@ Você sobreviveria?
 🟢 SIM: ia pra Islândia
 🔴 NÃO: acabou pra mim
 
-Siga para o EP 2: E se a Lua sumisse? 🌙
+Siga para o EP 2: E se o futebol acabasse? ⚽
 #esese #curiosidades #ciencia #espaco #sol #reels
 
 ## Dica de postagem
