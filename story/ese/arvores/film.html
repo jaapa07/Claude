@@ -1,0 +1,152 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>E se não existissem árvores?</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, P } from '../futebol/mundo.js';
+import { extras } from './extra.js';
+const { THREE, clamp, lerp, ease, spring, loadFonts } = S;
+const CW = 1080, CH = 1920;
+const T = window.TIMING;
+const COVER = location.hash === '#cover';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+await loadFonts();
+const stage = S.createStage(canvas);
+const Wd = buildWorld(stage);
+const X = extras(stage, Wd);
+const ALL = [...Wd.people, ...X.people];
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'EP 9: E SE NÃO EXISTISSE ESCRITÓRIO?';
+
+const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
+const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const Wt = (w, i) => { const x = T.lines[i].words.find(v => bare(v.w) === bare(w)); return x ? x.s : Ls(i); };
+const NL = T.lines.length, END = T.voice_end + 3.0;
+window.TOTAL = END;
+const CHK = S.chunkCaptions(T); window.CHUNKS = CHK;
+const bubbles = [], tags = [];
+const bub = (obj, dy, text, t0, col = '#ffffff', fg = '#111') => { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; bubbles.push({ v, text, t0, col, fg }); };
+const tag = (text, t0, y = 560, col = '#e53935', rot = -0.06) => tags.push({ text, t0, y, col, rot });
+ALL.forEach((p, i) => p.userData.ph = i);
+function reset(t) {
+  stage.scene.fog = null; stage.scene.background = null; stage.renderer.toneMappingExposure = 0.9;
+  ALL.forEach(p => { P.idle(p, t, p.userData.ph * 0.7); p.position.y = p.userData.y0; });
+  [...Wd.kids, ...Wd.adults, Wd.uncle, Wd.neighbor, X.stop, X.sTree, X.shade, ...X.waiting].forEach(o => o.visible = false);
+  Wd.tumble.visible = false; Wd.flip.forEach(f => f.visible = false); Wd.cap.visible = false;
+  X.trees.set(1); X.hillTrees.set(1); X.groundM.color.set('#3f7d2e'); X.hillM.color.set('#4c8a33'); X.riverM.color.set('#3d8bd6'); X.mistAt(t, 0); X.clouds.visible = false; X.river.visible = false; X.animals.visible = false; X.rain.visible = false; X.mudAt(t, 0); X.riverU.value = 0;
+}
+const out = (name, mode = 'day') => { Wd.use('street', mode); for (const k in stage.sets) stage.sets[k].visible = k === name; Wd.sky.visible = true; };
+const SH = []; const shot = (at, f) => SH.push({ at, f });
+const fog = (col, d) => { stage.scene.fog = new THREE.Fog(col, d * 0.3, d); };
+const vanish = (t, t0, dur = 1.2) => 1 - ease(clamp((t - t0) / dur));
+// 0 · aerial forest
+shot(0, (t, u) => { out('forest', 'day'); fog('#cfe8ff', 220); stage.aim([0, 40 - u * 2, 80 - u * 3], [0, 4, -10], 50); });
+// 1 · trees make rain: mist rises and builds clouds
+shot(Ls(1), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 220); X.mistAt(t, 1); X.clouds.visible = true; X.clouds.children.forEach((c, i) => c.scale.set(ease(clamp((t - Ls(1) - i * 0.08) / 1.5)), 0.5 * ease(clamp((t - Ls(1) - i * 0.08) / 1.5)), ease(clamp((t - Ls(1) - i * 0.08) / 1.5)))); stage.aim([20, 18 + u * 4, 50], [0, 18, -10], 52); });
+// 2 · without the trees
+shot(Ls(2), (t, u) => { out('forest', 'day'); fog('#e8dcc8', 220); const k = vanish(t, Ls(2) - 0.3); X.trees.set(k); X.groundM.color.set('#3f7d2e').lerp(new THREE.Color('#a1887f'), 1 - k); stage.aim([20, 18, 50], [0, 6, -10], 52); });
+// 3 · the flying rivers stop
+shot(Ls(3), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 260); X.river.visible = true; X.riverU.t.value = t; X.riverU.amt.value = 1 - ease(clamp((t - Wt('param', 3)) / 1.0)); X.mistAt(t, 0.6); stage.aim([-20 + u * 3, 42, 95], [0, 24, 0], 52); });
+shot(Wt('Sudeste', 3) - 0.2, (t, u) => { out('forest', 'day'); fog('#e8dcc8', 220); X.trees.set(0.15); X.groundM.color.set('#bca27a'); X.river.visible = true; X.riverU.t.value = t; X.riverU.amt.value = 0; stage.aim([10, 14, 40 - u], [0, 2, 0], 50); if (t > Wt('seco', 3)) tag('SUDESTE MAIS SECO', Wt('seco', 3), 560, '#bf360c', -0.05); });
+// 4-5 · shade, and a bus stop turned oven
+shot(Ls(4), (t, u) => { Wd.use('street', 'day'); X.stop.visible = X.sTree.visible = X.shade.visible = true; X.waiting.forEach(p => p.visible = true); stage.aim([0.5, 2.0, 11 - u * 0.4], [0, 1.8, 4], 50); });
+shot(Ls(5), (t, u) => { Wd.use('street', 'day'); X.stop.visible = true; X.waiting.forEach((p, i) => { p.visible = true; p.userData.mouth.scale.set(1.3, 1.4, 1); p.userData.armR.rotation.set(-2.6, 0, -0.3 + 0.3 * Math.sin(t * 9 + i)); });
+  const k = vanish(t, Ls(5)); X.sTree.visible = X.shade.visible = k > 0.02; X.sTree.scale.setScalar(Math.max(k, 0.001)); X.shade.material.opacity = 0.3 * k; stage.aim([0.2, 1.8, 9 - u * 0.4], [-0.6, 1.4, 4], 48); });
+shot(Wt('forno', 5) - 0.3, (t, u) => { Wd.use('street', 'day'); X.stop.visible = true; X.waiting.forEach((p, i) => { p.visible = true; p.userData.mouth.scale.set(1.3, 1.4, 1); p.userData.armR.rotation.set(-2.6, 0, -0.3 + 0.3 * Math.sin(t * 9 + i)); P.hop(p, t, i, 0.1); });
+  stage.aim([-1.5, 1.4, 6.6], [-1.5, 1.2, 4], 50); tag('PONTO DE ÔNIBUS = FORNO 🥵', Wt('forno', 5) - 0.2, 560, '#e65100', 0.05); });
+// 6-7 · soil: the hill and the mud
+shot(Ls(6), (t, u) => { out('hill', 'day'); fog('#cfe8ff', 160); stage.aim([30 - u, 12, 50], [0, 6, -6], 50); });
+shot(Ls(7), (t, u) => { out('hill', 'day'); fog('#aab2bd', 160); X.rain.visible = true; X.rainAt(t); const k = vanish(t, Ls(7) - 0.2, 1.0); X.hillTrees.set(k); X.hillM.color.set('#4c8a33').lerp(new THREE.Color('#7a5a3a'), 1 - k);
+  const m = clamp((t - Wt('morro', 7)) / 1.2); X.mudAt(t, m); X.riverM.color.set('#3d8bd6').lerp(new THREE.Color('#7b5534'), m); stage.aim([36 - u, 17, 58], [0, 5, -4], 50); if (t > Wt('lama', 7)) tag('RIO DE LAMA', Wt('lama', 7), 560, '#5d4037', 0.05); });
+// 8-9 · animals lose their home
+const gy = (x, z, o) => X.hgt(x, z) + o;
+const zoo = t => { X.animals.visible = true; X.monkeys.forEach((p, i) => P.hop(p, t, i, 0.2)); X.toucans.forEach((b, i) => { b.rotation.x = Math.sin(t * 3 + i) * 0.1; }); X.sloth.rotation.y = Math.sin(t * 0.5) * 0.2; };
+shot(Ls(8), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 120); zoo(t); stage.aim([0.5, gy(0.5, 13, 2.2), 13 - u * 0.4], [0.5, gy(0.5, 5, 1.6), 4], 52); });
+shot(Ls(9), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 120); zoo(t); stage.aim([2, gy(2, 10.5, 1.8), 10.5 - u * 0.3], [2.5, gy(2.5, 4, 2.2), 4], 50); });
+shot(Wt('perderiam', 9) - 0.2, (t, u) => { out('forest', 'day'); fog('#e8dcc8', 120); zoo(t); const k = vanish(t, Wt('perderiam', 9) - 0.2, 0.8); X.trees.set(k); X.groundM.color.set('#3f7d2e').lerp(new THREE.Color('#a1887f'), 1 - k);
+  [X.animals.children[X.animals.children.length - 1], X.animals.children[X.animals.children.length - 2]].forEach(o => o.scale.setScalar(Math.max(k, 0.001))); X.monkeys.forEach(p => { p.userData.eyes.forEach(e => e.scale.setScalar(1.8)); p.userData.mouth.scale.set(0.6, 1.6, 1); });
+  stage.aim([1, gy(1, 13, 2.6), 13], [1, gy(1, 5, 1.0), 4], 50); if (t > Wt('casa', 9)) tag('SEM CASA', Wt('casa', 9), 560, '#e53935', -0.05); });
+// 10-11 · air: algae and carbon
+shot(Ls(10), (t, u) => { Wd.use('street', 'day'); Wd.adults.forEach((p, i) => { p.visible = i > 2 && i < 6; p.userData.mouth.scale.set(0.5, 0.2, 1); p.userData.eyes.forEach(e => e.scale.set(1.3, 0.5, 1)); }); stage.aim([0, 1.6, 11], [0, 1.4, 6.8], 46); });
+shot(Ls(11), (t, u) => { out('sea', 'day'); fog('#bfe3ff', 200); X.o2At(t); stage.aim([0, 6 - u * 0.5, 22], [0, 0, -10], 52); });
+shot(Wt('gás', 11) - 0.2, (t, u) => { out('forest', 'sunset'); fog('#d08a5a', 200); X.trees.set(0); X.groundM.color.set('#b08860'); stage.aim([0, 20, 70], [0, 10, 0], 50); });
+// 12-13 · everyday life without wood
+shot(Ls(12), (t, u) => { Wd.use('room'); stage.aim([2.5, 2.0, 3.5 - u * 0.1], [0, 1.2, 0], 55); });
+// 14-15 · it already happened: 400 million years ago, then trees took over
+shot(Ls(14), (t, u) => { out('forest', 'dusk'); fog('#7a4a3a', 200); X.trees.set(0); X.groundM.color.set('#8d6e63'); stage.aim([0, 30, 70 - u * 2], [0, 4, -10], 50); });
+shot(Ls(15), (t, u) => { out('forest', 'dusk'); fog('#7a4a3a', 200); X.trees.set(0); X.groundM.color.set('#8d6e63'); stage.aim([0, 30 - u, 68 - u * 2], [0, 4, -10], 50); });
+shot(Wt('apareceram', 15) - 0.2, (t, u) => { out('forest', 'day'); fog('#cfe8ff', 220); const r = (t - Wt('apareceram', 15) + 0.2) * 45; X.trees.set(1, { r }); X.groundM.color.set('#8d6e63').lerp(new THREE.Color('#3f7d2e'), clamp(r / 110)); stage.aim([0, 40, 80], [0, 4, -10], 50); });
+// 16-17 · a factory of rain, shade and home
+shot(Ls(16), (t, u) => { out('forest', 'sunset'); fog('#e0a070', 220); X.mistAt(t, 0.5); stage.aim([30, 20 - u, 60], [0, 6, -10], 50); });
+shot(Ls(17), (t, u) => { out('forest', 'day'); fog('#cfe8ff', 120); zoo(t); X.mistAt(t, 0.4); stage.aim([7.5, gy(7.5, 13.5, 2.4), 13.5 - u * 0.4], [4, gy(4, 3.5, 3.0), 3.5], 50);
+  [['CHUVA 🌧', Wt('chuva', 17), 520, '#1e88e5', -0.05], ['SOMBRA 🌳', Wt('sombra', 17), 700, '#2e7d32', 0.04], ['CASA 🐒', Wt('casa', 17), 880, '#6d4c41', -0.04]].forEach(g => { if (t > g[1]) tag(g[0], g[1], g[2], g[3], g[4]); }); });
+shot(Ls(NL - 1), (t, u) => { out('forest', 'sunset'); fog('#e0a070', 220); stage.aim([0, 30, 80], [0, 6, -10], 50); });
+
+// ---------- 2D ----------
+function txt(s, x, y, font, fill, stroke = 0, align = 'center') { c.font = font; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineJoin = 'round'; c.lineWidth = stroke; c.strokeStyle = '#07080b'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); }
+function fit(s, f0, max) { let px = parseInt(f0.match(/(\d+)px/)[1]); c.font = f0; while (c.measureText(s).width > max && px > 20) { px -= 4; c.font = f0.replace(/\d+px/, px + 'px'); } return c.font; }
+function pill(s, k, y = 250, col = '#ffcc4d', fg = '#14100a') { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k); c.font = '700 40px Oswald'; const w = c.measureText(s).width + 64; c.fillStyle = col; c.beginPath(); c.roundRect(540 - w / 2, y - 36, w, 72, 36); c.fill(); txt(s, 540, y + 2, '700 40px Oswald', fg); c.restore(); }
+function title(rows, k, y = 420) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 1.5); const s = 0.9 + 0.1 * clamp(spring(k * 1.2), 0, 1.1); c.translate(540, y); c.scale(s, s); rows.forEach((r, i) => txt(r.s, 0, i * 150, fit(r.s, '700 150px Oswald', 980), r.c || '#fff', 18)); c.restore(); }
+function wrap(s, max, font) { c.font = font; const w = s.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (c.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out; }
+function drawBubble(b, t) { const v = b.v.clone().project(stage.camera); if (v.z > 1) return; let x = (v.x + 1) / 2 * CW, y = (1 - v.y) / 2 * CH; const k = clamp(spring((t - b.t0) * 1.6), 0, 1.15);
+  const font = '700 52px Oswald', lines = wrap(b.text, 560, font), w = Math.max(...lines.map(l => c.measureText(l).width)) + 70, h = lines.length * 62 + 44;
+  const bx = clamp(x - w / 2, 30, CW - 30 - w), by = clamp(y - h - 40, 330, CH - 700);
+  c.save(); c.translate(x, by + h + 30); c.scale(k, k); c.translate(-x, -(by + h + 30));
+  c.fillStyle = b.col; c.strokeStyle = '#111'; c.lineWidth = 7; c.beginPath(); c.roundRect(bx, by, w, h, 34); c.moveTo(clamp(x, bx + 40, bx + w - 40) - 22, by + h - 2); c.lineTo(clamp(x, bx + 30, bx + w - 30), Math.min(y - 10, by + h + 40)); c.lineTo(clamp(x, bx + 40, bx + w - 40) + 22, by + h - 2); c.fill(); c.stroke();
+  c.fillStyle = b.col; c.fillRect(clamp(x, bx + 40, bx + w - 40) - 18, by + h - 10, 36, 10);
+  lines.forEach((l, i) => txt(l, bx + w / 2, by + 52 + i * 62, font, b.fg)); c.restore(); }
+function drawTag(g, t) { const k = clamp(spring((t - g.t0) * 1.4), 0, 1.15); if (k <= 0) return; c.save(); c.translate(540, g.y); c.rotate(g.rot); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  c.font = '700 96px Oswald'; const w = c.measureText(g.text).width + 90; if (w > 1000) c.scale(1000 / w, 1000 / w); c.fillStyle = g.col; c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.beginPath(); c.roundRect(-w / 2, -80, w, 160, 26); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.setLineDash([22, 14]); c.beginPath(); c.roundRect(-w / 2 + 14, -66, w - 28, 132, 18); c.stroke(); c.setLineDash([]); txt(g.text, 0, 4, '700 96px Oswald', '#fff'); c.restore(); }
+function counter(label, value, k, col = '#ffcc4d', y = 560) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.fillStyle = 'rgba(5,7,12,0.6)'; c.beginPath(); c.roundRect(120, y - 115, 840, 230, 34); c.fill();
+  txt(label, 540, y - 64, '700 40px Oswald', 'rgba(255,255,255,0.85)'); txt(value, 540, y + 34, '700 116px "JetBrains Mono"', col); c.restore(); }
+function captions(t) { const ch = CHK.find(x => t >= x.s && t < x.e); if (!ch) return; const fem = T.lines[ch.li].v === 'f', base = fem ? '#ffd2ec' : '#ffffff', pop = clamp((t - ch.s) / 0.09);
+  c.save(); const font = '700 84px Oswald'; c.font = font; const parts = ch.words.map(w => ({ ...w, s: w.w.toUpperCase() })), sp = 24, ws = parts.map(p => c.measureText(p.s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  const sc = tot > 960 ? 960 / tot : 1; c.translate(540, 1300); c.scale(sc * (0.9 + 0.1 * pop), sc * (0.9 + 0.1 * pop)); let x = -tot / 2;
+  parts.forEach((p, i) => { txt(p.s, x + ws[i] / 2, 0, font, p.key ? (p.color || '#ffcc4d') : base, 15); x += ws[i] + sp; }); c.restore(); }
+
+function counterAt(t, s0, s1, label, val, col, y = 560) { if (t < s0 || t >= s1) return; counter(label, val, clamp((t - s0) / 0.3), col, y); }
+function noWood(t) { const k = clamp((t - Ls(13) + 0.1) / 0.3) * clamp((Ls(14) - t) / 0.2); if (k <= 0) return; const items = [['📄', 'PAPEL', 'papel'], ['✏️', 'LÁPIS', 'lápis'], ['🪑', 'MESA', 'mesa'], ['📚', 'LIVRO', 'livro']];
+  c.save(); c.globalAlpha = k; items.forEach((it, i) => { const x = 270 + (i % 2) * 540, y = 600 + Math.floor(i / 2) * 380, s = Wt(it[2], 13); const ap = clamp((t - s + 0.3) / 0.2); if (ap <= 0) return;
+    c.globalAlpha = k * ap; c.fillStyle = 'rgba(5,7,12,0.65)'; c.beginPath(); c.roundRect(x - 200, y - 160, 400, 320, 30); c.fill(); txt(it[0], x, y - 30, '700 140px Oswald', '#fff'); txt(it[1], x, y + 110, '700 56px Oswald', '#ffcc4d');
+    if (t > s + 0.1) { c.strokeStyle = '#e53935'; c.lineWidth = 18; c.beginPath(); c.moveTo(x - 170, y - 130); c.lineTo(x + 170, y + 130); c.stroke(); } }); c.restore(); }
+function heat(t) { if (t < Ls(5) + 0.4 || t >= Ls(6)) return; const k = clamp((t - Ls(5) - 0.4) / 0.6); c.save(); c.globalAlpha = 0.18 * k; c.fillStyle = '#ff6d00'; c.fillRect(0, 0, CW, CH); c.restore(); }
+function overlays(t) {
+  pill('E SE… · EP 8', Math.min(clamp(t / 0.3), clamp((Le(0) + 0.6 - t) / 0.4)), 250);
+  if (t < Ls(1)) title([{ s: 'E SE NÃO EXISTISSEM' }, { s: 'ÁRVORES?', c: '#7ee08a' }], clamp(t / 0.5) * clamp((Ls(1) - t) / 0.3), 420);
+  counterAt(t, Wt('metade', 1) - 0.2, Ls(2), 'CHUVA DA AMAZÔNIA QUE VEM DAS ÁRVORES', 'ATÉ ' + Math.round(50 * ease((t - Wt('metade', 1) + 0.2) / 0.8)) + '%', '#4fc3f7');
+  heat(t); counterAt(t, Wt('dez', 5) - 0.2, Wt('forno', 5) - 0.3, 'ASFALTO AO SOL × CHÃO NA SOMBRA', '+' + Math.round(10 * ease((t - Wt('dez', 5) + 0.2) / 0.8)) + ' °C', '#ff7043');
+  counterAt(t, Wt('maioria', 9) - 0.2, Wt('perderiam', 9) - 0.2, 'ANIMAIS TERRESTRES QUE VIVEM EM FLORESTAS', 'A MAIORIA', '#7ee08a');
+  counterAt(t, Wt('algas', 11) - 0.2, Wt('gás', 11) - 0.2, 'OXIGÊNIO QUE VEM DO MAR', '≈ METADE', '#69f0ae');
+  counterAt(t, Wt('esquentaria', 11) - 0.3, Ls(12), 'GÁS CARBÔNICO NO AR', '▲ SOBE', '#ff7043');
+  noWood(t);
+  counterAt(t, Wt('quatrocentos', 15) - 0.2, Wt('apareceram', 15) - 0.2, 'A TERRA SEM NENHUMA ÁRVORE, HÁ…', '400 MI DE ANOS', '#ffcc4d');
+  for (const b of bubbles) drawBubble(b, t);
+  for (const g of tags) drawTag(g, t);
+  if (t >= Ls(NL - 1) - 0.1) S.endCard(c, Ls(NL - 1), t, ['QUAL ÁRVORE MARCOU', 'A SUA INFÂNCIA?'], 'MANGUEIRA', 'OUTRA (COMENTA)', '');
+  c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#7ee08a'; c.fillRect(0, 0, CW * t / END, 8);
+}
+function cover() {
+  reset(3); out('forest', 'day'); fog('#cfe8ff', 220); const k = 0.5; X.trees.set(1, { r: 70 }); X.groundM.color.set('#8d6e63'); X.mistAt(3, 0.5); stage.aim([0, 30, 70], [0, 4, -10], 50); Wd.sky.position.copy(stage.camera.position); stage.draw(3, { vignette: 0.35, bloomStrength: 0.25 });
+  pill('E SE… · EP 8', 1, 230); title([{ s: 'E SE NÃO EXISTISSEM' }, { s: 'ÁRVORES?', c: '#7ee08a' }], 1, 400);
+  drawTag({ text: 'O BRASIL FICARIA SECO', t0: -5, y: 1480, col: '#bf360c', rot: -0.04 }, 5);
+}
+window.seek = t => {
+  bubbles.length = 0; tags.length = 0;
+  if (COVER) { cover(); return; }
+  let k = 0; while (k + 1 < SH.length && t >= SH[k + 1].at) k++;
+  const s = SH[k]; reset(t); s.f(t, t - s.at); Wd.sky.position.copy(stage.camera.position);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.22 });
+  overlays(t); if (t < Ls(NL - 1) - 0.1) captions(t);
+  const fade = clamp((t - (END - 0.6)) / 0.6); if (fade > 0) { c.fillStyle = `rgba(0,0,0,${fade})`; c.fillRect(0, 0, CW, CH); }
+};
+window.seek(0); window.READY = true;
+</script>
+</body></html>
