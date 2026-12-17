@@ -1199,7 +1199,7 @@ function drawTitle(dt) {
   if (pressed.confirm || pressed.attack) goMap();
 }
 
-let mapHover = null;
+let resetArm = 0;
 function drawMap(dt) {
   const t = performance.now() / 1000;
   // oceano
@@ -1251,7 +1251,11 @@ function drawMap(dt) {
     text(save.cleared.includes(r.i) ? 'Libertada ✔' : 'Disponível', 108, H - 24, { size: 12, color: save.cleared.includes(r.i) ? '#5dff8a' : '#ffd25d', weight: 700 });
     button(save.cleared.includes(r.i) ? 'JOGAR DE NOVO' : 'ENTRAR', W - 232, H - 78, 206, 48, () => { scene = 'select'; sceneT = 0; }, { col: '#7b4dff', size: 18 });
   } else text(r.needs ? 'Bloqueada: liberte o Reino Congelado e o Laboratório' : 'Bloqueada: liberte uma ilha vizinha primeiro', 108, H - 24, { size: 12, color: '#8890a8', weight: 600 });
-  button('Apagar progresso', W - 142, 12, 130, 26, () => { if (confirm('Apagar todo o progresso?')) { save = { cleared: [], known: [13] }; persist(); selectedRegion = 6; } }, { col: '#3a2c5c', size: 11 });
+  const armed = resetArm > performance.now();
+  button(armed ? 'Toque de novo p/ apagar' : 'Apagar progresso', W - 172, 12, 160, 26, () => {
+    if (resetArm > performance.now()) { save = { cleared: [], known: [13] }; persist(); selectedRegion = 6; resetArm = 0; }
+    else resetArm = performance.now() + 3000;
+  }, { col: armed ? '#8c2c3a' : '#3a2c5c', size: 11 });
   if (pressed.confirm && unl) { scene = 'select'; sceneT = 0; }
 }
 
