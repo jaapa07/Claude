@@ -1,34 +1,41 @@
 # E SE O SOL SUMISSE? (EP 1)
 
-## Narração (≈58 s)
-**Gancho (0–5 s)** — E se o Sol sumisse agora? Você só ia perceber daqui a 8 minutos.
-**Ato 1 (5–22 s)** — Porque a luz leva 8 minutos pra chegar aqui. Durante esse tempo, o céu continua azul. A Terra nem sente. Aí o céu apaga. Sem luz, sem gravidade do Sol: a Terra sai em linha reta, no escuro, a 107 mil km por hora.
-**Ato 2 (22–42 s)** — Primeira semana: a temperatura cai pra uns 18 graus negativos. As plantas morrem em semanas. Em um ano, o mar congela por cima. Mas lá embaixo… o fundo do oceano continua líquido. E perto dos vulcões ainda tem vida.
-**Virada (42–55 s)** — A humanidade não acaba na hora. Quem vive perto de energia geotérmica, como Islândia, aguenta décadas. Cidades subterrâneas, plantação com luz de LED, tudo movido a calor da Terra.
-**Final (55–60 s)** — Mas a gente ia sentir saudade de uma coisa. Do nascer do sol. Você ia sobreviver? Comenta.
+Vídeo final: `sol.mp4` (81 s) · capa `cover.jpg` · posts em `post.md`.
+Vozes: clonadas com Chatterbox Multilingual (Resemble AI) a partir das duas gravações enviadas: ELA pergunta, ELE responde.
 
-## Cenas (formato 3 painéis)
-**Cena 1 — "Oito minutos"**
-- Imagem: praia ao pôr do sol dourado, família rindo, o Sol ainda no céu; em cima, o Sol com um relógio 8:00 sobreposto. Estilo animação 3D tipo Pixar, cores quentes.
-- Movimento: câmera recua devagar; o céu escurece só no último segundo.
-**Cena 2 — "A Terra sai voando"**
-- Imagem: a Terra pequena e azul deslizando sozinha pelo espaço preto, com a linha da órbita ficando para trás; estrelas nítidas.
-- Movimento: travelling lateral lento, a Terra foge para a direita.
-**Cena 3 — "Cidade do fundo do mar"**
-- Imagem: cidade iluminada por LEDs quentes dentro de uma cúpula na Islândia, vapor de gêiser, neve e céu totalmente negro com aurora fraca.
-- Movimento: câmera sobe sobre a cúpula e revela a noite eterna.
+## Roteiro final (diálogo)
+- **ELA:** E se o Sol sumisse… agora?
+- **ELE:** Você não ia perceber nada. Por oito minutos inteiros.
+- **ELA:** Como assim, oito minutos?
+- **ELE:** É o tempo que a luz do Sol leva pra chegar aqui. Você ia ver um Sol que já não existe.
+- **ELE:** Aí, de repente… o céu apaga.
+- **ELA:** E a Lua?
+- **ELE:** Some também. A Lua não tem luz própria. Ela só refletia o Sol.
+- **ELE:** E sem a gravidade do Sol, a Terra sai da órbita e voa em linha reta, no escuro, a cento e sete mil quilômetros por hora.
+- **ELA:** Tá, mas e o frio?
+- **ELE:** Em uma semana, dezoito graus negativos.
+- **ELE:** Em um ano, setenta graus negativos. O mar congela por cima.
+- **ELA:** Então acabou tudo?
+- **ELE:** Não. Embaixo do gelo, o fundo do oceano continua líquido por milhares de anos.
+- **ELE:** E lá no fundo, perto dos vulcões submarinos, existe vida que nunca precisou do Sol.
+- **ELA:** E as pessoas?
+- **ELE:** Quem morasse perto do calor da Terra, como na Islândia, poderia resistir. Cidades em cúpulas, plantação com luz artificial.
+- **ELA:** Mas pelo menos ia ter aurora boreal, né?
+- **ELE:** Nem isso. A aurora é feita pelo vento solar. Sem Sol, o céu fica preto pra sempre.
+- **ELA:** Então do que a gente ia sentir mais falta?
+- **ELE:** De uma coisa que você vê todo dia e nunca repara.
+- **ELE:** O nascer do sol.
+- **ELA:** E você? Sobreviveria? Comenta aí.
 
-## Post
-**TikTok:** E se o Sol sumisse agora? Você só ia notar daqui a 8 minutos 😳 Você sobrevivia? 👇
-#esese #curiosidades #espaço #ciência #imagine
-**Instagram / Shorts:** E SE O SOL SUMISSE? ☀️❌
-⏱ 8 min: ninguém percebe.
-🌍 A Terra sai voando em linha reta.
-❄️ 1 semana: -18 °C.
-🌊 1 ano: o mar congela por cima, o fundo segue líquido.
-🌋 Quem vive perto de energia geotérmica aguenta décadas.
-Você sobrevivia? A: ficava na Islândia / B: ia pro fundo do mar
-**Comentário fixado:** Qual é o primeiro lugar que você ia? Comenta 👇
+## Como foi feito
+1. `lines.json`: o roteiro, com a voz de cada fala (`v`: `f` ou `m`) e as palavras de destaque da legenda.
+2. As falas foram geradas com o Chatterbox Multilingual (pt), clonando `ref_f.wav` e `ref_m.wav`, e salvas em `vo/rawNN.wav`. Cada take foi conferido com Whisper e as falas erradas foram geradas de novo.
+3. `python3 ../../engine/voice.py sol` (engine `files`): junta as falas e mede o tempo de cada palavra (Whisper small, pt).
+4. `python3 ../../engine/sound.py sol 81`: trilha, efeitos e mixagem a -14 LUFS.
+5. `film.html` + `mundo.js`: as cenas 3D (praia, espaço, cidade congelando, mar congelado, fundo do mar, cúpulas, aurora, nascer do sol).
+6. `node ../../engine/render.js sol/film.html sol/frames --force` e `python3 ../../engine/encode.py sol`.
+
+As gravações de referência e as falas geradas não vão para o repositório (estão no .gitignore).
 
 ## Próximos EPs
 2. E se a Lua sumisse? 3. E se ninguém dormisse? 4. E se a Terra parasse de girar? 5. E se as abelhas sumissem?

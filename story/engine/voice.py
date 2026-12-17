@@ -3,6 +3,7 @@ Each line has "text" (the caption form: "11:58 PM") and optionally "say" (the sp
 Main voice: Kokoro-82M, a free open model that runs on this computer's CPU. Word times come from faster-whisper, also local.
 If Kokoro can't run, it falls back by itself to edge-tts (a free online voice), then to the computer's own voice
 (Windows SAPI, macOS say, Linux espeak-ng). Force one with "engine": "kokoro" | "edge" | "offline" in lines.json.
+"engine": "files" uses lines voiced elsewhere (vo/raw00.wav ...); "asr_lang": "pt" and "whisper": "small" set the timing model.
 needs: pip install kokoro-onnx soundfile faster-whisper edge-tts imageio-ffmpeg numpy  (models download on the first run)"""
 import asyncio, difflib, json, os, platform, re, shutil, subprocess, sys, tempfile, urllib.request, wave
 import numpy as np
@@ -40,8 +41,8 @@ def whisper():
     global _w
     if _w is None:
         from faster_whisper import WhisperModel, download_model
-        d = os.path.join(MODELS, "whisper-base.en")
-        if not os.path.exists(os.path.join(d, "model.bin")): print("downloading the timing model (once)"); download_model("base.en", output_dir=d)
+        name = spec.get("whisper", "base.en"); d = os.path.join(MODELS, "whisper-" + name)
+        if not os.path.exists(os.path.join(d, "model.bin")): print("downloading the timing model (once)"); download_model(name, output_dir=d)
         _w = WhisperModel(d, device="cpu", compute_type="int8")
     return _w
 
@@ -88,7 +89,7 @@ def align(text, raw):
     if spec.get("align") == "estimate": return estimate(text, raw)   # no timing model reachable: estimate from the audio
     try:
         audio = np.frombuffer(raw, np.int16).astype(np.float32)[::3] / 32768      # 48 kHz -> 16 kHz
-        segs, _ = whisper().transcribe(audio, language="en", word_timestamps=True, beam_size=1, initial_prompt=text)
+        segs, _ = whisper().transcribe(audio, language=spec.get("asr_lang", "en"), word_timestamps=True, beam_size=1, initial_prompt=text)
         heard = [(w.word, w.start, w.end) for s in segs for w in s.words]
     except Exception as e:
         print("word timing fell back to an estimate:", e); return estimate(text, raw)
@@ -139,6 +140,8 @@ def offline(text, path):
 async def speak(i, line):
     """one line -> (pcm at 48 kHz, word boundaries relative to that pcm)"""
     text, path = line.get("say", line["text"]).strip(), os.path.join(part, "vo", f"line{i:02d}")
+    if engine == "files":                                   # lines already voiced elsewhere (e.g. a cloned voice): vo/rawNN.wav
+        raw = decode(os.path.join(part, "vo", f"raw{i:02d}.wav")); return raw, align(text, raw)
     if engine == "kokoro":
         import soundfile as sf
         a, sr = kokoro().create(text, voice=line.get("voice", VOICE), speed=float(line.get("speed", SPEED)), lang=spec.get("lang", "en-us"))
@@ -149,7 +152,7 @@ async def speak(i, line):
 
 async def main():
     global engine
-    order = {"kokoro": ["kokoro", "edge", "offline"], "edge": ["edge", "offline"], "offline": ["offline"]}[engine]
+    order = {"files": ["files"], "kokoro": ["kokoro", "edge", "offline"], "edge": ["edge", "offline"], "offline": ["offline"]}[engine]
     for engine in order:
         try:
             lead = spec.get("lead", 0.15)

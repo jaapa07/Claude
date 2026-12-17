@@ -1,0 +1,31 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {"m": "ref_m.wav", "f": "ref_f.wav"},
+ "lines": [
+  {"v": "f", "text": "E se o Sol sumisse… agora?", "key": {"Sol": "yellow"}, "pause": 0.35},
+  {"v": "m", "text": "Você não ia perceber nada. Por oito minutos inteiros.", "key": {"oito": "yellow"}},
+  {"v": "f", "text": "Como assim, oito minutos?", "key": {"oito": "yellow"}},
+  {"v": "m", "text": "É o tempo que a luz do Sol leva pra chegar aqui. Você ia ver um Sol que já não existe.", "key": {"luz": "yellow", "existe": "red"}},
+  {"v": "m", "text": "Aí, de repente… o céu apaga.", "key": {"apaga": "red"}, "pause": 0.6},
+  {"v": "f", "text": "E a Lua?", "key": {"Lua": "blue"}},
+  {"v": "m", "text": "Some também. A Lua não tem luz própria. Ela só refletia o Sol.", "key": {"Some": "red"}},
+  {"v": "m", "text": "E sem a gravidade do Sol, a Terra sai da órbita e voa em linha reta, no escuro, a cento e sete mil quilômetros por hora.", "key": {"órbita": "red", "escuro": "blue"}},
+  {"v": "f", "text": "Tá, mas e o frio?", "key": {"frio": "blue"}},
+  {"v": "m", "text": "Em uma semana, dezoito graus negativos.", "key": {"dezoito": "blue", "negativos": "blue"}},
+  {"v": "m", "text": "Em um ano, setenta graus negativos. O mar congela por cima.", "key": {"setenta": "blue", "congela": "blue"}},
+  {"v": "f", "text": "Então acabou tudo?", "key": {"acabou": "red"}},
+  {"v": "m", "text": "Não. Embaixo do gelo, o fundo do oceano continua líquido por milhares de anos.", "key": {"líquido": "blue"}},
+  {"v": "m", "text": "E lá no fundo, perto dos vulcões submarinos, existe vida que nunca precisou do Sol.", "key": {"vida": "green"}},
+  {"v": "f", "text": "E as pessoas?", "key": {"pessoas": "yellow"}},
+  {"v": "m", "text": "Quem morasse perto do calor da Terra, como na Islândia, poderia resistir. Cidades em cúpulas, plantação com luz artificial.", "key": {"Islândia": "yellow", "cúpulas": "green"}},
+  {"v": "f", "text": "Mas pelo menos ia ter aurora boreal, né?", "key": {"aurora": "green"}},
+  {"v": "m", "text": "Nem isso. A aurora é feita pelo vento solar. Sem Sol, o céu fica preto pra sempre.", "key": {"Nem": "red", "sempre": "red"}, "pause": 0.5},
+  {"v": "f", "text": "Então do que a gente ia sentir mais falta?", "key": {"falta": "yellow"}},
+  {"v": "m", "text": "De uma coisa que você vê todo dia e nunca repara.", "key": {"nunca": "yellow"}, "pause": 0.5},
+  {"v": "m", "text": "O nascer do sol.", "key": {"nascer": "yellow", "sol": "yellow"}, "pause": 0.8},
+  {"v": "f", "text": "E você? Sobreviveria? Comenta aí.", "key": {"Sobreviveria": "yellow"}}
+ ]
+}

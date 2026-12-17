@@ -1,0 +1,81 @@
+{
+ "music": {
+  "level": -14
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.5
+  },
+  {
+   "at": "apaga@4",
+   "level": 1.0
+  },
+  {
+   "at": "frio@8",
+   "level": 0.8
+  },
+  {
+   "at": "nascer@20",
+   "level": 0.4
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0.1,
+   "type": "swell",
+   "vol": 0.5
+  },
+  {
+   "at": "tempo@3",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "apaga@4",
+   "type": "click",
+   "vol": 0.8
+  },
+  {
+   "at": "apaga@4+0.05",
+   "type": "hit",
+   "vol": 0.9
+  },
+  {
+   "at": "também@6",
+   "type": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": "órbita@7",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "frio@8",
+   "type": "rumble",
+   "vol": 0.5
+  },
+  {
+   "at": "congela@10",
+   "type": "glass",
+   "vol": 0.6
+  },
+  {
+   "at": "vulcões@13",
+   "type": "rumble",
+   "vol": 0.6
+  },
+  {
+   "at": "nem@17",
+   "type": "hit",
+   "vol": 0.7
+  },
+  {
+   "at": "nascer@20",
+   "type": "swell",
+   "vol": 0.7
+  }
+ ],
+ "mixkit": false
+}
