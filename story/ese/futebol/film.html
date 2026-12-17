@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>E se o futebol acabasse?</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, P } from './mundo.js';
+const { THREE, clamp, lerp, ease, spring, loadFonts } = S;
+const CW = 1080, CH = 1920;
+const T = window.TIMING;
+const COVER = location.hash === '#cover';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+await loadFonts();
+const stage = S.createStage(canvas);
+const Wd = buildWorld(stage);
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'EP 3: E SE NINGUÉM DORMISSE?';
+
+const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
+const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const Wt = (w, i) => { const x = T.lines[i].words.find(v => bare(v.w) === bare(w)); return x ? x.s : Ls(i); };
+const NL = T.lines.length, END = T.voice_end + 3.0;
+window.TOTAL = END;
+const CHK = S.chunkCaptions(T); window.CHUNKS = CHK;
+
+function reset(t) {
+  stage.scene.fog = null; stage.scene.background = null; stage.renderer.toneMappingExposure = 0.9;
+  Wd.people.forEach(p => { P.idle(p, t, p.userData.ph * 0.7); p.position.y = p.userData.y0; });
+  Wd.flood.forEach(f => { f.panel.visible = f.gl.visible = true; f.L.intensity = 9000; });
+  Wd.shops.visible = true; Wd.sign.visible = true; Wd.players.forEach(p => p.visible = true); Wd.ball.visible = true;
+  Wd.star.rotation.set(0, 0, 0); Wd.star.position.set(0, 0, -2); [...Wd.kids, ...Wd.adults, Wd.uncle].forEach(p => p.visible = false);
+}
+const bubbles = [];   // [{pos: Vector3, text, t0, col}] filled by shots, drawn after the 3D
+const tags = [];      // 2D stickers [{text, t0, y, col, rot}]
+const bub = (obj, dy, text, t0, col = '#ffffff', fg = '#111') => { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; bubbles.push({ v, text, t0, col, fg }); };
+const tag = (text, t0, y = 560, col = '#e53935', rot = -0.06) => tags.push({ text, t0, y, col, rot });
+
+// ---------- shots ----------
+const SH = []; const shot = (at, f) => SH.push({ at, f });
+const game = (t) => { Wd.players.forEach((p, i) => { const a = t * 0.4 + i; p.position.x = Math.sin(a * 0.9 + i) * 18; p.position.z = Math.cos(a * 0.7 + i * 2) * 26; p.rotation.y = a; P.hop(p, t, i, 0.25); });
+  Wd.ball.position.set(Math.sin(t * 0.9) * 12, 0.4 + Math.abs(Math.sin(t * 3)) * 2, Math.cos(t * 0.6) * 18); Wd.ball.rotation.x = t * 6; };
+// 0 · the stadium at night, the lights go out
+shot(0, (t, u) => { Wd.use('stadium', 'night'); Wd.shops.visible = false; Wd.sign.visible = false; game(t);
+  const off = Wt('amanhã', 0); Wd.flood.forEach((f, i) => { const on = t < off + i * 0.22; f.panel.visible = f.gl.visible = on; f.L.intensity = on ? 9000 : 0; });
+  const a = 0.3 + u * 0.05; stage.aim([Math.sin(a) * 70, 34 - u * 1.5, Math.cos(a) * 70], [0, 0, 0], 52); });
+// 1 · ten million coaches
+shot(Ls(1), (t, u) => { Wd.use('field', 'day'); stage.aim([0, 14 + u * 2.2, 18 + u * 1.5], [0, 0, -30], 55); });
+shot(Wt('Todos', 1) - 0.1, (t, u) => { Wd.use('room'); Wd.coaches.forEach((p, i) => P.shout(p, t, i * 1.3, 1)); stage.aim([0.4, 1.5, -3.2], [0, 1.0, 1.3], 58); });
+shot(Ls(2), (t, u) => { Wd.use('room'); Wd.coaches.forEach((p, i) => P.point(p, t, i)); stage.aim([0, 1.25, -1.6 + u * 0.1], [0, 1.05, 1.3], 46); });
+shot(Ls(3), (t, u) => { Wd.use('field', 'day'); stage.aim([-8 + u * 1.2, 2.2, 10], [0, 1.2, 0], 50); if (t > Wt('contratado', 3)) tag('SEM CONTRATO', Wt('contratado', 3), 560); });
+// 2 · Sunday: silence, a tumbleweed, a man shouting at his plant
+shot(Ls(4), (t, u) => { Wd.use('street', 'day'); Wd.tumble.position.set(-14 + (t - Ls(4)) * 4.2, 0.6 + Math.abs(Math.sin(t * 5)) * 0.35, 1); Wd.tumble.rotation.z = -t * 6; stage.aim([0, 1.2, 12], [0, 1.6, -4], 50); });
+shot(Ls(5), (t, u) => { Wd.use('street', 'day'); Wd.tumble.position.set(-14 + (t - Ls(4)) * 4.2, 0.6 + Math.abs(Math.sin(t * 5)) * 0.35, 1); Wd.tumble.rotation.z = -t * 6; stage.aim([-6, 0.4, 6], [4, 1.6, -2], 46); });
+shot(Wt('vizinho', 5) - 0.1, (t, u) => { Wd.use('street', 'day'); const k = t > Wt('grita', 5); if (k) P.shout(Wd.neighbor, t, 0, 1); Wd.neighbor.rotation.y = 1.3;
+  stage.aim([0.6, 4.6, -4.2 + u * 0.05], [2.4, 4.3, -9.2], 46); if (t > Wt('planta', 5) - 0.35) bub(Wd.neighbor, 1.7, 'JUIZ LADRÃO!', Wt('planta', 5) - 0.35); });
+// 3 · stadiums become malls
+shot(Ls(6), (t, u) => { Wd.use('stadium', 'day'); Wd.shops.visible = false; Wd.sign.visible = false; Wd.players.forEach(p => p.visible = false); Wd.ball.visible = false; stage.aim([0, 8 + u, 40], [0, 4, -20], 55); });
+shot(Ls(7), (t, u) => { Wd.use('stadium', 'day'); Wd.players.forEach(p => p.visible = false); Wd.ball.visible = false; Wd.shoppers.forEach((p, i) => { p.position.x += Math.sin(t * 0.5 + i) * 0.02; P.hop(p, t, i, 0.05); });
+  const a = u * 0.06; stage.aim([Math.sin(a) * 30, 14, 52 - u * 1.5], [0, 8, -40], 52); if (t > Wt('rim', 7) - 0.15) tag('INGRESSO: 1 RIM', Wt('rim', 7) - 0.15, 560, '#ff2d78', 0.05); });
+// 4 · the player who falls in the supermarket
+shot(Ls(8), (t, u) => { Wd.use('market'); stage.aim([0.4, 1.6, 4.5 - u * 0.3], [0, 1.0, -3], 52); });
+shot(Ls(9), (t, u) => { Wd.use('market'); const s = Wt('caindo', 9) + 0.1, k = ease((t - s) / 0.5); Wd.star.rotation.x = -1.45 * k; Wd.star.position.y = 0.25 * k; Wd.star.rotation.z = k > 0.99 ? Math.sin(t * 9) * 0.25 : 0;
+  if (k > 0.5) { const uu = Wd.star.userData; uu.armL.rotation.set(-2.2, 0, 0.6); uu.armR.rotation.set(-2.2, 0, -0.6); uu.mouth.scale.y = 1.4; }
+  Wd.clerk.userData.armR.rotation.set(0, 0, -0.2); stage.aim([2.2, 0.9, 1.6], [0, 0.4, -2.4], 50);
+  if (t > s + 0.3) bub(Wd.star, 1.0, 'AAAAAI!', s + 0.3, '#ffeb3b'); if (t > Wt('encostar', 9)) tag('NINGUÉM ENCOSTOU', Wt('encostar', 9), 560); });
+// 5 · the VAR goes into politics
+shot(Ls(10), (t, u) => { Wd.use('plenary'); Wd.screenDraw('VAR', 'CHECANDO...'); stage.aim([0, 4.5, 13], [0, 5.2, -9], 48); });
+shot(Ls(11), (t, u) => { Wd.use('plenary'); const k = clamp((t - Ls(11)) / (Le(11) - Ls(11) - 0.5)); const s = Math.round(660 * k);
+  Wd.screenDraw('VAR', `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, '#ff5252');
+  const angry = t > Wt('ninguém', 11); Wd.suits.forEach((p, i) => { if (angry || i % 4 === 0) P.shout(p, t, i, angry ? 1 : 0.6); P.hop(p, t, i, angry ? 0.12 : 0); });
+  stage.aim([-2 + u * 0.3, 4.5, -6.5], [0, 1.6, 6], 55); });
+// 6 · Monday at the office
+shot(Ls(12), (t, u) => { Wd.use('office'); stage.aim([0, 1.7, 5.5 - u * 0.2], [0, 1.2, 0], 50); });
+shot(Ls(13), (t, u) => { Wd.use('office'); stage.aim([0.2, 1.45, 3.0], [0, 1.25, 0.3], 48);
+  const q = Wt('perguntar', 13), a = Wt('ouvir', 13); if (t > q) { bub(Wd.coA, 1.75, 'COMO VOCÊ ESTÁ?', q); P.point(Wd.coA, t, 0); }
+  if (t > a) { bub(Wd.coB, 1.75, 'ENTÃO… MINHA VIDA TÁ UMA LOUCURA, DEIXA EU TE CONTAR…', a, '#ffffff'); P.shout(Wd.coB, t, 1, 0.5); Wd.coA.userData.eyes.forEach(e => e.scale.setScalar(1.8)); } });
+shot(Ls(14), (t, u) => { Wd.use('office'); const uu = Wd.coA.userData; uu.mouth.scale.y = 1.6; uu.eyes.forEach(e => e.scale.setScalar(2)); uu.armL.rotation.set(-2.6, 0, 0.6); uu.armR.rotation.set(-2.6, 0, -0.6);
+  stage.aim([-1.7, 1.4, 2.8 - u * 0.15], [-0.7, 1.25, 0.3], 42); });
+// 7 · the "cartolas" stay just fine
+shot(Ls(15), (t, u) => { Wd.use('pool', 'day'); Wd.bills.forEach(b => { const y = 5 - ((b.userData.h + t * 0.8) % 5); b.position.set(b.userData.x + Math.sin(t + b.userData.ph) * 0.4, y, b.userData.z); b.rotation.set(t + b.userData.ph, t * 0.7, 0); });
+  Wd.boss.position.y = -0.55 + Math.sin(t * 1.5) * 0.04; stage.aim([0, 5, 9], [0, 0.5, 0], 52); });
+shot(Ls(16), (t, u) => { Wd.use('pool', 'day'); Wd.bills.forEach(b => { const y = 5 - ((b.userData.h + t * 0.8) % 5); b.position.set(b.userData.x * 0.4 + Math.sin(t + b.userData.ph) * 0.4, y, b.userData.z * 0.4 + 1); b.rotation.set(t + b.userData.ph, t * 0.7, 0); });
+  Wd.boss.position.y = -0.55 + Math.sin(t * 1.5) * 0.04; const uu = Wd.boss.userData; uu.armL.rotation.set(0, 0, 2.6); uu.armR.rotation.set(0, 0, -2.6); uu.mouth.scale.set(1.8, 0.5, 0.4);
+  stage.aim([0.3, 1.0, 2.6 - u * 0.1], [0, 0.65, 0], 44); });
+// 8 · jerseys become pajamas
+shot(Ls(17), (t, u) => { Wd.use('bed'); stage.aim([2.6, 2.6, 2.8], [0, 0.8, -1.2], 48); });
+shot(Ls(18), (t, u) => { Wd.use('bed'); stage.aim([1.8, 2.3, 1.0 - u * 0.05], [0, 0.85, -1.5], 46); if (t > Wt('oitocentos', 18) - 0.1) tag('R$ 800', Wt('oitocentos', 18) - 0.1, 560, '#2e7d32', 0.06); });
+// 9 · and then a bottle cap in the street…
+shot(Ls(19), (t, u) => { Wd.use('street', 'day'); Wd.kids.forEach(p => p.visible = false); Wd.adults.forEach(p => p.visible = false); Wd.uncle.visible = false; stage.aim([-8 + u * 0.8, 1.8, 10], [0, 1.5, -6], 52); });
+const kick = t => { const per = 1.4, k = ((t % per) / per); Wd.cap.position.set(lerp(-2, 2, k) * (Math.floor(t / per) % 2 ? -1 : 1), 0.05 + Math.sin(k * Math.PI) * 0.6, 3 + Math.sin(t) * 0.3); Wd.cap.rotation.x = t * 12;
+  Wd.kids.forEach((p, i) => { p.visible = true; p.position.x = -1.5 + i + Math.sin(t * 1.5 + i) * 0.5; P.hop(p, t, i, 0.12); p.rotation.y = Math.sin(t + i) * 0.5; }); };
+shot(Ls(20), (t, u) => { Wd.use('street', 'sunset'); Wd.adults.forEach(p => p.visible = false); Wd.uncle.visible = false; kick(t); stage.aim([0, 0.9, 8], [0, 0.5, 3], 55); });
+shot(Wt('chinelos', 20) - 0.1, (t, u) => { Wd.use('street', 'sunset'); Wd.adults.forEach(p => p.visible = false); Wd.uncle.visible = false; kick(t); stage.aim([-2.9, 0.25, 3.6], [-2.6, 0.05, 2.5], 40); if (t > Wt('chinelos', 20)) tag('TRAVE OFICIAL', Wt('chinelos', 20), 560, '#1e88e5', 0.04); });
+shot(Ls(21), (t, u) => { Wd.use('street', 'sunset'); kick(t); [...Wd.adults, Wd.uncle].forEach(p => p.visible = true); Wd.adults.forEach((p, i) => { P.shout(p, t, i, 1); P.hop(p, t, i, 0.1); }); P.cross(Wd.uncle);
+  stage.aim([0, 2.4, 13 - u * 0.4], [0, 1.2, 4], 52);
+  if (t > Wt('impedimento', 21)) { bub(Wd.adults[2], 1.8, 'IMPEDIDO!', Wt('impedimento', 21), '#ff5252', '#fff'); bub(Wd.adults[6], 1.8, 'NUNCA!', Wt('impedimento', 21) + 0.4); }
+  if (t > Wt('tio', 21)) bub(Wd.uncle, 1.9, 'NO MEU TEMPO ERA MELHOR', Wt('tio', 21), '#fff59d'); });
+shot(Ls(22), (t, u) => { Wd.use('street', 'sunset'); kick(t); [...Wd.adults, Wd.uncle].forEach(p => p.visible = true); Wd.adults.forEach((p, i) => { P.shout(p, t, i, 1); P.hop(p, t, i, 0.25); }); P.shout(Wd.uncle, t, 3, 1); stage.aim([4, 1.2, 9], [0, 1.3, 4], 50); });
+shot(Ls(23), (t, u) => { Wd.use('street', 'dusk'); kick(t); [...Wd.adults, Wd.uncle].forEach(p => p.visible = true); Wd.adults.forEach((p, i) => { P.shout(p, t, i, 1); P.hop(p, t, i, 0.25); }); P.shout(Wd.uncle, t, 3, 1); stage.aim([0, 3 + u * 3, 12 + u * 2], [0, 1, 2], 52); });
+shot(Ls(NL - 1), (t, u) => { Wd.use('street', 'dusk'); kick(t); Wd.adults.forEach(p => p.visible = true); Wd.adults.forEach((p, i) => { P.shout(p, t, i, 1); P.hop(p, t, i, 0.25); }); stage.aim([0, 9, 18], [0, 1, 2], 52); });
+
+// ---------- 2D ----------
+function txt(s, x, y, font, fill, stroke = 0, align = 'center') { c.font = font; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineJoin = 'round'; c.lineWidth = stroke; c.strokeStyle = '#07080b'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); }
+function fit(s, f0, max) { let px = parseInt(f0.match(/(\d+)px/)[1]); c.font = f0; while (c.measureText(s).width > max && px > 20) { px -= 4; c.font = f0.replace(/\d+px/, px + 'px'); } return c.font; }
+function pill(s, k, y = 250, col = '#ffcc4d', fg = '#14100a') { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k); c.font = '700 40px Oswald'; const w = c.measureText(s).width + 64; c.fillStyle = col; c.beginPath(); c.roundRect(540 - w / 2, y - 36, w, 72, 36); c.fill(); txt(s, 540, y + 2, '700 40px Oswald', fg); c.restore(); }
+function title(rows, k, y = 420) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 1.5); const s = 0.9 + 0.1 * clamp(spring(k * 1.2), 0, 1.1); c.translate(540, y); c.scale(s, s); rows.forEach((r, i) => txt(r.s, 0, i * 150, fit(r.s, '700 150px Oswald', 980), r.c || '#fff', 18)); c.restore(); }
+function wrap(s, max, font) { c.font = font; const w = s.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (c.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out; }
+function drawBubble(b, t) { const v = b.v.clone().project(stage.camera); if (v.z > 1) return; let x = (v.x + 1) / 2 * CW, y = (1 - v.y) / 2 * CH; const k = clamp(spring((t - b.t0) * 1.6), 0, 1.15);
+  const font = '700 52px Oswald', lines = wrap(b.text, 560, font), w = Math.max(...lines.map(l => c.measureText(l).width)) + 70, h = lines.length * 62 + 44;
+  const bx = clamp(x - w / 2, 30, CW - 30 - w), by = clamp(y - h - 40, 330, CH - 700);
+  c.save(); c.translate(x, by + h + 30); c.scale(k, k); c.translate(-x, -(by + h + 30));
+  c.fillStyle = b.col; c.strokeStyle = '#111'; c.lineWidth = 7; c.beginPath(); c.roundRect(bx, by, w, h, 34); c.moveTo(clamp(x, bx + 40, bx + w - 40) - 22, by + h - 2); c.lineTo(clamp(x, bx + 30, bx + w - 30), Math.min(y - 10, by + h + 40)); c.lineTo(clamp(x, bx + 40, bx + w - 40) + 22, by + h - 2); c.fill(); c.stroke();
+  c.fillStyle = b.col; c.fillRect(clamp(x, bx + 40, bx + w - 40) - 18, by + h - 10, 36, 10);
+  lines.forEach((l, i) => txt(l, bx + w / 2, by + 52 + i * 62, font, b.fg)); c.restore(); }
+function drawTag(g, t) { const k = clamp(spring((t - g.t0) * 1.4), 0, 1.15); if (k <= 0) return; c.save(); c.translate(540, g.y); c.rotate(g.rot); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  c.font = '700 96px Oswald'; const w = c.measureText(g.text).width + 90; if (w > 1000) c.scale(1000 / w, 1000 / w); c.fillStyle = g.col; c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.beginPath(); c.roundRect(-w / 2, -80, w, 160, 26); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.setLineDash([22, 14]); c.beginPath(); c.roundRect(-w / 2 + 14, -66, w - 28, 132, 18); c.stroke(); c.setLineDash([]); txt(g.text, 0, 4, '700 96px Oswald', '#fff'); c.restore(); }
+function counter(label, value, k, col = '#ffcc4d', y = 560) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.fillStyle = 'rgba(5,7,12,0.6)'; c.beginPath(); c.roundRect(120, y - 115, 840, 230, 34); c.fill();
+  txt(label, 540, y - 64, '700 40px Oswald', 'rgba(255,255,255,0.85)'); txt(value, 540, y + 34, '700 116px "JetBrains Mono"', col); c.restore(); }
+function captions(t) { const ch = CHK.find(x => t >= x.s && t < x.e); if (!ch) return; const fem = T.lines[ch.li].v === 'f', base = fem ? '#ffd2ec' : '#ffffff', pop = clamp((t - ch.s) / 0.09);
+  c.save(); const font = '700 84px Oswald'; c.font = font; const parts = ch.words.map(w => ({ ...w, s: w.w.toUpperCase() })), sp = 24, ws = parts.map(p => c.measureText(p.s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  const sc = tot > 960 ? 960 / tot : 1; c.translate(540, 1300); c.scale(sc * (0.9 + 0.1 * pop), sc * (0.9 + 0.1 * pop)); let x = -tot / 2;
+  parts.forEach((p, i) => { txt(p.s, x + ws[i] / 2, 0, font, p.key ? (p.color || '#ffcc4d') : base, 15); x += ws[i] + sp; }); c.restore(); }
+function overlays(t) {
+  pill('E SE… · EP 2', Math.min(clamp(t / 0.3), clamp((Le(0) + 0.6 - t) / 0.4)), 250);
+  if (t < Ls(1)) title([{ s: 'E SE O FUTEBOL' }, { s: 'ACABASSE?', c: '#ffcc4d' }], clamp(t / 0.5) * clamp((Ls(1) - t) / 0.3), 420);
+  if (t >= Ls(1) && t < Wt('Todos', 1) - 0.1) counter('TÉCNICOS DESEMPREGADOS', Math.round(10000000 * ease((t - Ls(1)) / 1.6)).toLocaleString('pt-BR'), clamp((t - Ls(1)) / 0.3));
+  if (t >= Ls(4) && t < Wt('vizinho', 5) - 0.1) counter('DOMINGO', '16:00', clamp((t - Ls(4)) / 0.3), '#ffffff', 540);
+  if (t >= Ls(11) && t < Le(11) + 0.2) { const k = clamp((t - Ls(11)) / (Le(11) - Ls(11) - 0.5)), q = Math.round(660 * k); counter('VAR REVISANDO O LANCE', `${String(Math.floor(q / 60)).padStart(2, '0')}:${String(q % 60).padStart(2, '0')}`, clamp((t - Ls(11)) / 0.3), '#ff5252'); }
+  for (const b of bubbles) drawBubble(b, t);
+  for (const g of tags) drawTag(g, t);
+  if (t >= Ls(NL - 1) - 0.1) S.endCard(c, Ls(NL - 1), t, ['VOCÊ SOBREVIVIA', 'SEM FUTEBOL?'], 'SIM, DE BOA', 'NÃO, EU MORRO', '');
+  c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#ffcc4d'; c.fillRect(0, 0, CW * t / END, 8);
+}
+function cover() {
+  reset(2); bubbles.length = 0; Wd.use('room'); Wd.coaches.forEach((p, i) => P.shout(p, 2, i * 1.3, 1)); stage.aim([0.4, 1.4, -3.4], [0, 1.15, 1.3], 58); stage.draw(2, { vignette: 0.35, bloomStrength: 0.3 });
+  pill('E SE… · EP 2', 1, 230); title([{ s: 'E SE O FUTEBOL' }, { s: 'ACABASSE?', c: '#ffcc4d' }], 1, 400);
+  tags.length = 0; tag('10 MILHÕES DE TÉCNICOS DESEMPREGADOS', -5, 1480, '#e53935', -0.04); drawTag(tags[0], 5);
+}
+window.seek = t => {
+  bubbles.length = 0; tags.length = 0;
+  if (COVER) { cover(); return; }
+  let k = 0; while (k + 1 < SH.length && t >= SH[k + 1].at) k++;
+  const s = SH[k]; reset(t); s.f(t, t - s.at);
+  stage.draw(t, { vignette: 0.35, bloomStrength: stage.sets.stadium.visible && t < Ls(1) ? 0.6 : 0.22 });
+  overlays(t); if (t < Ls(NL - 1) - 0.1) captions(t);
+  const fade = clamp((t - (END - 0.6)) / 0.6); if (fade > 0) { c.fillStyle = `rgba(0,0,0,${fade})`; c.fillRect(0, 0, CW, CH); }
+};
+Wd.people.forEach((p, i) => p.userData.ph = i);
+window.seek(0); window.READY = true;
+</script>
+</body></html>

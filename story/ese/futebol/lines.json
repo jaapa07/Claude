@@ -1,0 +1,201 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se o futebol acabasse… amanhã?",
+   "key": {
+    "futebol": "yellow",
+    "acabasse": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeiro dia: dez milhões de técnicos desempregados. Todos no sofá da sua casa.",
+   "key": {
+    "técnicos": "yellow",
+    "sofá": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Dez milhões?",
+   "key": {
+    "milhões": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Todo brasileiro é técnico. Só não foi contratado ainda.",
+   "key": {
+    "técnico": "yellow",
+    "contratado": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o domingo?",
+   "key": {
+    "domingo": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Domingo às quatro da tarde, silêncio total. O vizinho que gritava juiz ladrão agora grita com a planta.",
+   "key": {
+    "silêncio": "blue",
+    "planta": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os estádios de futebol?",
+   "key": {
+    "estádios": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Viram shopping. A diferença é que agora eles admitem que o ingresso custa um rim.",
+   "key": {
+    "shopping": "yellow",
+    "rim": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os jogadores?",
+   "key": {
+    "jogadores": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Continuam caindo no chão sem ninguém encostar. Só que agora no supermercado.",
+   "key": {
+    "caindo": "red",
+    "supermercado": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o VAR?",
+   "key": {
+    "VAR": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Vai pra política. Leva onze minutos pra revisar um lance e no final ninguém concorda com nada.",
+   "key": {
+    "política": "red",
+    "onze": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a segunda-feira no trabalho?",
+   "key": {
+    "segunda-feira": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Um caos. Sem assunto, as pessoas vão ter que perguntar como o outro está. E ouvir a resposta.",
+   "key": {
+    "caos": "red",
+    "resposta": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Que horror.",
+   "key": {
+    "horror": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "E os cartolas?",
+   "key": {
+    "cartolas": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Esses ficam bem. Cartola sempre fica bem.",
+   "key": {
+    "sempre": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as camisas de time?",
+   "key": {
+    "camisas": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Viram pijama. Um pijama de oitocentos reais.",
+   "key": {
+    "pijama": "blue",
+    "oitocentos": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então o mundo ia ficar melhor?",
+   "key": {
+    "melhor": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por uma semana. Aí alguém chuta uma tampinha na rua, bota dois chinelos de trave…",
+   "key": {
+    "semana": "yellow",
+    "chinelos": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "E em uma hora já tem briga, impedimento duvidoso e um tio dizendo que no tempo dele era melhor.",
+   "key": {
+    "impedimento": "red",
+    "tio": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: o futebol nunca acaba.",
+   "key": {
+    "nunca": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ele só muda de campo.",
+   "key": {
+    "campo": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Sobrevivia sem futebol? Comenta aí.",
+   "key": {
+    "Sobrevivia": "yellow"
+   }
+  }
+ ]
+}
