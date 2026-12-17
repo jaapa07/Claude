@@ -1,0 +1,17 @@
+[
+ {"at": 0, "mood": "tension"},
+ {"at": "Eu@1", "mood": "comic"},
+ {"at": "A@2", "mood": "tension"},
+ {"at": "Tem@3", "mood": "epic"},
+ {"at": "Só@4", "mood": "comic"},
+ {"at": "Guardas@6", "mood": "epic"},
+ {"at": "Agora@8", "mood": "comic"},
+ {"at": "Vai@9", "mood": "epic"},
+ {"at": "comer@12+0.6", "mood": "silence"},
+ {"at": "Kai@13", "mood": "chill"},
+ {"at": "Perfeito@16", "mood": "epic"},
+ {"at": "Híbrido@18", "mood": "silence"},
+ {"at": "Ah@19", "mood": "tension"},
+ {"at": "Bemvindo@20", "mood": "comic"},
+ {"at": "Nããão@21", "mood": "cliff"}
+]

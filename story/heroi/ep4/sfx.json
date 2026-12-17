@@ -1,0 +1,19 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": 0.5, "type": "click", "vol": 0.6},
+  {"at": "Kai@1-0.1", "type": "click", "vol": 0.6},
+  {"at": "banheiro@2+0.5", "type": "sting", "vol": 0.5},
+  {"at": "obrigatórios@3+0.3", "type": "click", "vol": 0.6},
+  {"at": "outra@7", "type": "thud", "vol": 0.7},
+  {"at": "outra@7+0.5", "type": "thud", "vol": 0.7},
+  {"at": "função@10", "type": "hit", "vol": 0.8},
+  {"at": "recorde@12", "type": "applause", "vol": 0.5},
+  {"at": "Demissões@14", "type": "boom", "vol": 0.7},
+  {"at": "eficiência@15", "type": "applause", "vol": 0.3},
+  {"at": "demitido@16", "type": "drip", "vol": 0.6},
+  {"at": "gerente@20", "type": "hit", "vol": 0.8},
+  {"at": "responsabilidade@22+0.3", "type": "boom", "vol": 0.8}
+ ]
+}

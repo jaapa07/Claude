@@ -1,0 +1,18 @@
+[
+ {"at": 0, "mood": "epic"},
+ {"at": "Isso@2", "mood": "tension"},
+ {"at": "Tecnicamente@3", "mood": "comic"},
+ {"at": "Então@4", "mood": "tension"},
+ {"at": "Olá@5", "mood": "chill"},
+ {"at": "Resultado@7", "mood": "silence"},
+ {"at": "Perfeito@8", "mood": "comic"},
+ {"at": "Solução@10", "mood": "silence"},
+ {"at": "quê@11", "mood": "tension"},
+ {"at": "A@13", "mood": "comic"},
+ {"at": "Kai@15", "mood": "tension"},
+ {"at": "ligar@16+0.4", "mood": "silence"},
+ {"at": "Reiniciado@17", "mood": "chill"},
+ {"at": "Desliga@18", "mood": "comic"},
+ {"at": "Então@22", "mood": "sad"},
+ {"at": "Chega@23", "mood": "cliff"}
+]

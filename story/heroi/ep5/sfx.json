@@ -1,0 +1,16 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": "bonito@2", "type": "sting", "vol": 0.4},
+  {"at": "horas@4", "type": "tick", "vol": 0.6},
+  {"at": "pão@6", "type": "thud", "vol": 0.6},
+  {"at": "resiliência@9", "type": "victory", "vol": 0.4},
+  {"at": "odiava@12", "type": "sting", "vol": 0.6},
+  {"at": "óbvio@15+0.3", "type": "click", "vol": 0.6},
+  {"at": "Contratado@16", "type": "hit", "vol": 0.8},
+  {"at": "cafezinho@17+0.2", "type": "knock", "vol": 0.7},
+  {"at": "discordo@19+0.4", "type": "drip", "vol": 0.6},
+  {"at": "metas@21", "type": "boom", "vol": 0.8}
+ ]
+}
