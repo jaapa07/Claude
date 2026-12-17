@@ -34,7 +34,8 @@ shots: ({ c, T, TK, w, L0, L1, HY, at, K }) => {
   at(L0(1) - 0.1, (t, u) => { c.fillStyle = '#14121c'; c.fillRect(0, 0, W, H);
     cam(c, { x: 540, y: 960, z: 1.05 }, () => callScreen(c, 50, 300, 980, 1180, t, (cc) => { meeting(cc, t); person(cc, K.demonio, { x: 540, y: 2300, s: 2.6, t, expr: 'happy', talk: TK('demonio', t), armL: [1.5, 0.3], armR: [1.5, 0.3] }); },
       (cc, x, y) => person(cc, K.kai, { x, y: y + 120, s: 0.62, t, expr: 'tired' }), { title: 'DAILY · DARK CORP · 47 pessoas' }));
-    if (u > 1.0) pop(c, 'SOMOS UMA FAMÍLIA', u - 1.0, { y: 1600, size: 90, col: '#ff8acc', life: 2 }); });
+  });
+  at(w(1, 'Somos') - 0.1, (t, u) => { c.fillStyle = '#fff0f5'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 440, 16, '#ff8acc'); cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.45 }, () => dem({ x: 540, y: 1700, t, expr: 'happy', blush: true, armL: [1.3, 1.6], armR: [1.3, 1.6] })); pop(c, 'FAMÍLIA', u, { y: 520, size: 150, col: '#ff8acc', life: 2 }); });
   // 2: Kai: the family doesn't dock pay for bathroom
   at(L0(2) - 0.1, (t, u) => { close('#2a1e2a', (t) => kai({ x: 540, y: 1700, t, expr: 'angry', vein: true, armR: [2.4, 0.6] }), 1700, { lines: 'rgba(255,90,80,0.4)' })(t, u);
     const k = clamp((u - 1.2) * 2); if (k > 0) { c.save(); c.globalAlpha = k; rrect(c, 120, 300, 840, 330, 24, '#ffffff', 7); txt(c, 'HOLERITE · KAI', 540, 360, 44, '#8e1b28', { stroke: 0 });
