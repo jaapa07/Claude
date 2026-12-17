@@ -18,12 +18,22 @@ for ep in eps:
         out = f"aud/e{ep}_{i:02d}.wav"
         if os.path.exists(out): continue
         sents = [s for s in re.split(r"(?<=[.?!:,])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", text) if s]
+        merged = []
+        for snt in sents:
+            if merged and len(snt.split()) < 3: merged[-1] = merged[-1] + " " + snt
+            else: merged.append(snt)
+        if len(merged) > 1 and len(merged[0].split()) < 3 and len(EP[ep]) and i > 0: pass
+        sents = merged
         pieces = []
         for s in sents:
             best = None
-            for seed in [42, 7, 123]:
+            for seed, variant in [(42, s), (7, s), (123, s), (5, s.rstrip(".") + "..."), (9, s.rstrip(".") + "!")]:
+                if best is not None and seed in (5, 9): break
                 torch.manual_seed(seed)
-                w = m.generate(s, language_id="pt", audio_prompt_path=CB + "/a1.wav", exaggeration=0.6, cfg_weight=0.5)
+                try:
+                    w = m.generate(variant, language_id="pt", audio_prompt_path=CB + "/a1.wav", exaggeration=0.6, cfg_weight=0.5)
+                except Exception as ex:
+                    print(f"e{ep} b{i} seed{seed} ERROR {ex}", file=log, flush=True); continue
                 w = w.squeeze(0).numpy()
                 # trim trailing silence/noise
                 env = np.convolve(np.abs(w), np.ones(480) / 480, "same"); idx = np.where(env > 0.01)[0]
@@ -37,7 +47,17 @@ for ep in eps:
                 print(f"e{ep} b{i} seed{seed} dur={dur:.2f} sim={sim:.2f} | {hyp}", file=log, flush=True)
                 if best is None or score > best[0]: best = (score, w)
                 if ok: break
+            if best is None: continue
             pieces.append(best[1]); pieces.append(np.zeros(int(0.12 * m.sr), dtype=np.float32))
+        if not pieces:  # every take failed: retry once with a slightly longer line
+            alt = ("Resposta: " if shot.startswith(("ra_", "riddle")) else "Agora, ") + text[0].lower() + text[1:]
+            for seed in [42, 7]:
+                torch.manual_seed(seed)
+                try:
+                    w = m.generate(alt, language_id="pt", audio_prompt_path=CB + "/a1.wav", exaggeration=0.6, cfg_weight=0.5).squeeze(0).numpy()
+                    pieces = [w, None]; print(f"e{ep} b{i} FALLBACK {alt}", file=log, flush=True); break
+                except Exception as ex:
+                    print(f"e{ep} b{i} fallback ERROR {ex}", file=log, flush=True)
         a = np.concatenate(pieces[:-1])
         ta.save(out, torch.from_numpy(a).unsqueeze(0), m.sr)
         print(f"SAVED {out} {len(a)/m.sr:.2f}", file=log, flush=True)

@@ -171,7 +171,7 @@ Narração:
 15. Uma voz no seu ouvido pergunta: eu estou sempre vindo, mas nunca chego. O que eu sou?
 16. Pausa e pensa.
 17. O amanhã.
-18. E na sua mão, o número cai. Um.
+18. E na sua mão, o número cai para um.
 19. Você só tem uma chance de voltar. E salvar ela.
 20. Comenta voltar, se você voltaria por ela.
 
@@ -183,7 +183,7 @@ Narração:
 1. Último dia. Se você não voltar agora, ela fica presa pra sempre.
 2. Um dia.
 3. Você fecha os olhos. E se concentra na voz dela.
-4. E cai.
+4. E você cai, sem parar.
 5. O mundo está desabando. A lua rachada tocou o chão.
 6. O dragão está caído. A chama dele quase apagada.
 7. Ele diz: eu sabia que você ia voltar. Ela está no centro do mundo.

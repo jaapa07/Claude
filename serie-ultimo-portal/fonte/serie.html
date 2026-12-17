@@ -536,8 +536,9 @@ hospital_girl:(t,lt,d)=>{x.save();x.translate(540,960);x.scale(1+lt*0.04,1+lt*0.
 Object.assign(S,NS);
 
 /* ================= ep6-7 + season 2 shots ================= */
-const ICE='hue-rotate(175deg) saturate(0.75) brightness(1.15)';
-function F(base,filter,extra){return(t,lt,d)=>{x.save();x.filter=filter;S[base](t,lt,d);x.restore();x.filter='none';if(extra)extra(t,lt,d)}}
+const ICE='hue-rotate(175deg) saturate(0.75) brightness(1.15)';const ICEF='saturate(.25) brightness(1.25)';
+const OFF=document.createElement('canvas');OFF.width=W;OFF.height=H;const OX=OFF.getContext('2d');
+function F(base,filter,extra){return(t,lt,d)=>{S[base](t,lt,d);x.save();x.setTransform(1,0,0,1,0,0);OX.clearRect(0,0,W,H);OX.drawImage(cv,0,0);x.filter=filter;x.drawImage(OFF,0,0);x.filter='none';if(filter===ICEF){x.globalCompositeOperation='multiply';x.fillStyle='rgb(170,210,255)';x.fillRect(0,0,W,H);x.globalCompositeOperation='screen';x.fillStyle='rgba(60,90,140,.35)';x.fillRect(0,0,W,H)}x.restore();x.filter='none';if(extra)extra(t,lt,d)}}
 function snowfall(t,n){const r=rng(77);for(let i=0;i<(n||90);i++){const sp=60+r()*120,px=(r()*W+Math.sin(t+i)*40),py=((t*sp+r()*H)%H);ell(px,py,3+r()*4,3+r()*4,'rgba(255,255,255,.8)')}}
 function iceBg(t){bgGrad('#9fc6e6','#e8f4ff');stars(t,0,1);pines(1350,'#6d93b5',33,600);pines(1600,'#4f7598',34,500);x.fillStyle='#f4faff';x.fillRect(0,1500,W,H);fog(t,'rgba(255,255,255,.25)',700,4)}
 function liaHand(t,n0,n1,swapAt,lt){x.save();handPOV(t,n0,n1,swapAt,lt);x.restore();
@@ -597,18 +598,18 @@ portal_two:(t,lt,d)=>{bgGrad('#05030c','#0c1424');stars(t,120,18);portalRing(t,5
 girl_wake:(t,lt,d)=>{hospitalRoom(t);x.fillStyle='rgba(20,30,60,.25)';x.fillRect(0,0,W,H);girl(540,1000,1.6,t,{closed:lt<d*0.45});x.fillStyle='#e9eef0';rr(60,1340,960,400,40);x.fill();if(lt>d*0.45&&lt<d*0.45+0.15){x.fillStyle='rgba(255,255,255,.5)';x.fillRect(0,0,W,H)}vignette(.5)},
 girl_talk:(t,lt,d)=>{hospitalRoom(t);x.fillStyle='rgba(0,0,0,.1)';x.fillRect(0,0,W,H);girl(540,1000,2.0,t,{talk:true});vignette(.5)},
 girl_world:(t,lt,d)=>{iceBg(t);girl(540,1050,1.9,t,{talk:true});snowfall(t,70);vignette(.5)},
-forest_ice:F('forest_wake',ICE,(t)=>snowfall(t)),
+forest_ice:F('forest_wake',ICEF,(t)=>snowfall(t)),
 creature_ice:(t,lt,d)=>{iceBg(t);x.save();x.filter=ICE;creature(540,1050,2.6,t,'normal');x.restore();x.filter='none';for(let i=0;i<6;i++){const p=((t*0.7+i/6)%1);ell(540+Math.sin(i)*40,880-p*300,30*p+10,20*p+8,`rgba(255,255,255,${0.5*(1-p)})`)}snowfall(t);vignette(.4)},
-wolves_ice:F('wolves','hue-rotate(160deg) brightness(1.6) saturate(.6)',(t)=>snowfall(t)),
-run_ice:F('run','hue-rotate(160deg) brightness(1.5) saturate(.6)',(t)=>snowfall(t,60)),
+wolves_ice:F('wolves',ICEF,(t)=>snowfall(t)),
+run_ice:F('run',ICEF,(t)=>snowfall(t,60)),
 river_ice:(t,lt,d)=>{iceBg(t);x.fillStyle='#bfe3f5';x.beginPath();x.moveTo(380,900);x.lineTo(700,900);x.lineTo(1000,H);x.lineTo(80,H);x.fill();const k=ease(lt/(d*0.6));x.save();x.beginPath();x.moveTo(540-k*100,900);x.lineTo(540+k*100,900);x.lineTo(540+k*400,H);x.lineTo(540-k*400,H);x.clip();x.fillStyle='#2a6aa0';x.fillRect(0,900,W,H);x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=5;for(let i=0;i<10;i++){const y=950+((t*150+i*110)%1000);x.beginPath();x.moveTo(300,y);x.lineTo(780,y);x.stroke()}x.restore();snowfall(t);vignette(.4)},
 dragon_frozen:(t,lt,d)=>{x.save();x.filter='grayscale(.5) brightness(.8)';eye(t,0.15,0,0.2);x.restore();x.filter='none';x.fillStyle='rgba(170,220,255,.55)';x.fillRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=6;const r=rng(3);for(let i=0;i<12;i++){x.beginPath();let px=r()*W,py=r()*H;x.moveTo(px,py);for(let k=0;k<4;k++){px+=(r()-.5)*240;py+=(r()-.5)*240;x.lineTo(px,py)}x.stroke()}snowfall(t);vignette(.5)},
 dragon_eye_ice:(t,lt,d)=>{x.save();x.filter='hue-rotate(170deg) saturate(.8)';S.dragon_eye2(t,lt,d);x.restore();x.filter='none';x.fillStyle='rgba(180,230,255,.18)';x.fillRect(0,0,W,H);snowfall(t,50)},
 ice_crack:(t,lt,d)=>{x.save();shake(6,t);S.dragon_frozen(t,lt,d);const k=ease(lt/d);x.strokeStyle='#fff';x.lineWidth=10;x.shadowColor='#bff4ff';x.shadowBlur=30;const r=rng(17);for(let i=0;i<9;i++){x.beginPath();let px=540,py=960;x.moveTo(px,py);for(let s=0;s<6*k;s++){px+=Math.cos(i/9*TAU)*90+(r()-.5)*60;py+=Math.sin(i/9*TAU)*90+(r()-.5)*60;x.lineTo(px,py)}x.stroke()}x.restore()},
-dragon_fly_ice:F('dragon_fly','hue-rotate(160deg) saturate(.7) brightness(1.1)',(t)=>snowfall(t,60)),
+dragon_fly_ice:F('dragon_fly',ICEF,(t)=>snowfall(t,60)),
 sky_eye:(t,lt,d)=>{bgGrad('#1a2a44','#6d8bb0');const k=ease(lt/(d*0.6));x.save();x.beginPath();x.ellipse(540,620,520,260*k+1,0,0,TAU);x.clip();x.translate(540,620);x.scale(0.75,0.75);x.translate(-540,-960);eye(t,1,0.7,1);x.restore();
   for(let i=0;i<8;i++){const cx=((t*40+i*300)%(W+600))-300,cy=300+((i*170)%700);ell(cx,cy,260,70,'rgba(220,230,245,.75)')}pines(1700,'#24324a',7,500);snowfall(t,50);vignette(.5)},
-golem_ice:F('golem','hue-rotate(170deg) saturate(.6) brightness(1.3)',(t)=>snowfall(t,60)),
+golem_ice:F('golem',ICEF,(t)=>snowfall(t,60)),
 golem_snow:(t,lt,d)=>{iceBg(t);const k=ease(lt/d);x.save();x.globalAlpha=1-k;x.filter='hue-rotate(170deg) saturate(.6) brightness(1.3)';golem(540,1000+k*200,1.05,t,1-k);x.restore();x.filter='none';const r=rng(9);for(let i=0;i<200*k;i++)ell(540+(r()-.5)*900*k,700+r()*800+k*300,6,6,'#fff');snowfall(t);vignette(.4)},
 snow_letter:(t,lt,d)=>{x.fillStyle='#f4faff';x.fillRect(0,0,W,H);radial(540,960,700,'rgba(160,200,240,.35)');snowfall(t,60);x.save();x.globalAlpha=.85;handwrite([['L I A','#5a7fa8']],540,900,320,lt/(d*0.6));x.restore();vignette(.4)},
 snow_fico:(t,lt,d)=>{x.fillStyle='#f4faff';x.fillRect(0,0,W,H);snowfall(t,60);handwrite([['EU','#5a7fa8'],['FICO.','#5a7fa8']],540,780,260,lt/(d*0.6));vignette(.4)},
