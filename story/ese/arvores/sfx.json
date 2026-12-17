@@ -1,0 +1,22 @@
+{
+ "mixkit": false,
+ "music": {"level": -16},
+ "bed": [{"at": 0, "level": 0.55}, {"at": "metade@1", "level": 0.4}, {"at": "quatrocentos@15", "level": 0.7}, {"at": "apareceram@15", "level": 1.0}],
+ "sfx": [
+  {"at": "existissem@0", "type": "sting", "vol": 0.5},
+  {"at": "param@3", "type": "whoosh", "vol": 0.6},
+  {"at": "seco@3", "type": "thud", "vol": 0.5},
+  {"at": "forno@5", "type": "hit", "vol": 0.6},
+  {"at": "morro@7", "type": "rumble", "vol": 0.8},
+  {"at": "lama@7", "type": "thud", "vol": 0.6},
+  {"at": "perderiam@9", "type": "sting", "vol": 0.4},
+  {"at": "esquentaria@11", "type": "rumble", "vol": 0.5},
+  {"at": "papel@13", "type": "click", "vol": 0.5},
+  {"at": "lápis@13", "type": "click", "vol": 0.5},
+  {"at": "mesa@13", "type": "click", "vol": 0.5},
+  {"at": "livro@13", "type": "hit", "vol": 0.6},
+  {"at": "quatrocentos@15", "type": "tick", "vol": 0.5},
+  {"at": "apareceram@15", "type": "whoosh", "vol": 0.7},
+  {"at": "casa@17", "type": "hit", "vol": 0.6}
+ ]
+}
