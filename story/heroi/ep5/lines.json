@@ -82,6 +82,11 @@
    "ref": null,
    "pitch": 0.88,
    "ex": 0.3
+  },
+  "esqueleto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.82,
+   "ex": 0.35
   }
  },
  "lines": [

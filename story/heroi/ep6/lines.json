@@ -94,7 +94,8 @@
    "pause": 0.3,
    "must": [
     "greve"
-   ]
+   ],
+   "say": "Gréve. Gréve. Gréve!"
   },
   {
    "voice": "orc",
