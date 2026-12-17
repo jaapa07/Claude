@@ -1,0 +1,22 @@
+[
+ {"at": 0, "mood": "chill"},
+ {"at": "trabalhar@1+0.5", "mood": "silence"},
+ {"at": "trabalhar@1+1.4", "mood": "tension"},
+ {"at": "Finalmente@2-0.5", "mood": "epic"},
+ {"at": "presencial@3", "mood": "comic"},
+ {"at": "salário@6", "mood": "tension"},
+ {"at": "Experiência@7+0.7", "mood": "silence"},
+ {"at": "Experiência@7+1.0", "mood": "comic"},
+ {"at": "Contemple@9", "mood": "epic"},
+ {"at": "Foi@10-1.6", "mood": "silence"},
+ {"at": "Foi@10", "mood": "comic"},
+ {"at": "teste@11+1.0", "mood": "tension"},
+ {"at": "técnica@12-0.2", "mood": "epic"},
+ {"at": "quase@13", "mood": "comic"},
+ {"at": "guerreiro@17-0.8", "mood": "epic"},
+ {"at": "Também@18", "mood": "sad"},
+ {"at": "primeira@19", "mood": "epic"},
+ {"at": "adicional@20-0.5", "mood": "silence"},
+ {"at": "pizza@21", "mood": "comic"},
+ {"at": "sexta@21+0.6", "mood": "cliff"}
+]

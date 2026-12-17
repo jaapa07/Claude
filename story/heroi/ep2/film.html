@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · Ep 2</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob } from '../anime.js';
+import { bigSword, smoke, flames } from '../sets.js';
+import { forest, chicken, cave, bigDragon, laptopFront, ropes, desk, paperStorm, stamp, chest, portal, hologram } from '../sets2.js';
+const walk = (t, a = 0.45) => ({ legL: [a * Math.sin(t * 9), 0.25], legR: [-a * Math.sin(t * 9), 0.25], armL: [0.2 - 0.3 * Math.sin(t * 9), 0.2], armR: [0.2 + 0.3 * Math.sin(t * 9), 0.2], bob: -Math.abs(Math.sin(t * 9)) * 10 });
+run({ ep: 'EPISÓDIO 2 · O DRAGÃO, A DÍVIDA E A GALINHA', end: { big: 'CONTINUA', sub: ['— A BATALHA CONTRA O', 'CAPITALISMO MEDIEVAL.'] }, freezeAt: ({ L1 }) => L1(22) + 0.35,
+shots: ({ c, T, TK, w, L0, L1, HY, at, K }) => {
+  const kai = (o) => person(c, K.kai, Object.assign({ s: 1, talk: TK('kai', o.t) }, o));
+  const luna = (o) => person(c, K.luna, Object.assign({ s: 1.05, talk: TK('luna', o.t) }, o));
+  const pipo = (o) => person(c, K.pipo, Object.assign({ s: 0.6, fly: 70, talk: TK('pipo', o.t) }, o));
+  const drag = (o) => bigDragon(c, o.x, o.y, o.s || 1, Object.assign({ talk: TK('dragao', o.t) }, o));
+  const face = (who, x, y, z, o = {}) => cam(c, { x, y: HY(y) + (o.dy || 40), z, ...(o.sh || {}) }, o.draw);
+  // 0-1: the walk
+  at(0, (t, u) => cam(c, { x: 540, y: 1250, z: lerp(1.15, 1.0, ease(u / 3)) }, () => { forest(c, t); luna({ x: 760, y: 1800, t, expr: 'neutral', ...walk(t) }); kai({ x: 380, y: 1800, t, expr: 'tired', sweat: 0.5, ...walk(t + 0.3) }); pipo({ x: 560, y: 1640, t, expr: 'sleep' }); }));
+  at(L0(1) - 0.1, (t, u) => cam(c, { x: 760, y: HY(1800, 1.05) + 60, z: 2.0 }, () => { forest(c, t); luna({ x: 760, y: 1800, t, expr: 'neutral', ...walk(t, 0.2) }); }));
+  // 8 hours later
+  at(L1(1) + 0.2, (t, u) => { c.fillStyle = '#120a1a'; c.fillRect(0, 0, W, H); txt(c, '8 HORAS DEPOIS', 540, 900, 120, '#ffcc33', { stroke: 14 }); txt(c, '(3 quilômetros)', 540, 1030, 50, '#ffffff', { stroke: 8 }); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28 + u * 6; c.fillStyle = '#ffcc33'; c.fillRect(540 + Math.cos(a) * 300 - 6, 700 + Math.sin(a) * 60 - 6, 12, 12); } });
+  at(L1(1) + 1.25, (t, u) => cam(c, { x: 540, y: 1560, z: 1.5 }, () => { forest(c, t, { dusk: true }); luna({ x: 820, y: 1800, t, expr: 'neutral' }); kai({ x: 520 - u * 30, y: 1800, chibi: 1, rot: -1.45, t, expr: 'cry', open: true, sweat: 1, vein: true, armL: [2.9, 0.1], armR: [2.6 + 0.3 * Math.sin(t * 8), 0.1] }); }));
+  at(L0(3) - 0.1, (t, u) => cam(c, { x: 820, y: HY(1800, 1.05) + 60, z: 2.1 }, () => { forest(c, t, { dusk: true }); luna({ x: 820, y: 1800, t, expr: 'smug' }); }));
+  at(L1(3) + 0.15, (t, u) => { const k = ease(clamp(u / 1.4)); cam(c, { x: 540, y: lerp(1500, 900, k), z: lerp(1.5, 0.75, k) }, () => { forest(c, t, { dusk: true, mountain: k }); luna({ x: 820, y: 1800, t, expr: 'neutral' }); kai({ x: 520, y: 1800, chibi: 1, rot: -1.45, t, expr: 'dead' }); }); pop(c, '...', u - 1.2, { y: 600, size: 200, col: '#fff', life: 1 }); });
+  // the merchant
+  at(L0(4) - 0.2, (t, u) => { const k = easeOut(clamp(u / 0.3)); cam(c, { x: 540, y: 1250, z: 1.2 }, () => { forest(c, t); kai({ x: 330, y: 1800, t, expr: 'shock' }); person(c, K.comerciante, { x: lerp(1100, 760, k), y: 1800, s: 1, t, expr: 'smug', talk: TK('comerciante', t), armR: [1.6, 0.3], hold: (cc, hr) => bigSword(cc, hr[0], hr[1] + 20, -0.4, 0.55) }); }); sparkles(c, t, 640, 900, 260, 10); });
+  at(L0(5) - 0.1, (t, u) => { c.fillStyle = '#ffe9a0'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,255,255,0.8)', 70, 300); face('kai', 540, 1500, 2.2, { draw: () => kai({ x: 540, y: 1500, t, expr: 'sparkle', blush: true }) }); });
+  at(L1(5) + 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.2 }, () => { forest(c, t); kai({ x: 330, y: 1800, t, expr: 'happy', armR: [2.2, 0.3], hold: (cc, hr) => bigSword(cc, hr[0], hr[1] + 20, 0.1, 0.55) }); if (u < 0.35) person(c, K.comerciante, { x: 760, y: 1800, s: 1, t, expr: 'smug' }); else smoke(c, 760, 1400, 120 + 100 * (u - 0.35), clamp(1.4 - u)); }); pop(c, 'POOF', u - 0.35, { x: 760, y: 700, size: 140, col: '#d0c8ff' });
+    if (u > 0.8) { const k = clamp((u - 0.8) / 0.3); c.save(); c.globalAlpha = k; rrect(c, 140, 420, 800, 230, 20, '#f4f1ea', 8); txt(c, '*Assinatura mensal:', 540, 490, 54, '#4a2a1a', { stroke: 0 }); txt(c, '99 MOEDAS', 540, 580, 80, '#c8372d', { stroke: 0 }); c.restore(); } });
+  at(L0(6) - 0.15, (t, u) => { const fade = clamp((u - 1.4) / 0.6); cam(c, { x: 400, y: HY(1800) + 250, z: 1.6 }, () => { forest(c, t); kai({ x: 330, y: 1800, t, expr: u > 1.6 ? 'dead' : 'shock', sweat: 1, armR: [2.2, 0.3], hold: (cc, hr) => { cc.save(); cc.globalAlpha = 1 - fade; bigSword(cc, hr[0], hr[1] + 20, 0.1, 0.55); cc.restore(); if (fade > 0) bigSword(cc, hr[0], hr[1] + 20, 0.1, 0.55 * 0.12); } }); });
+    const k = easeOut(clamp(u / 0.3)); c.save(); c.translate(0, lerp(-300, 0, k)); rrect(c, 90, 240, 900, 170, 30, 'rgba(250,250,255,0.97)', 6); rrect(c, 120, 275, 100, 100, 22, '#8fe0ff', 5); c.save(); c.translate(170, 327); c.scale(0.09, 0.09); bigSword(c, 0, 380, 0.6); c.restore(); txt(c, 'ESPADA LENDÁRIA™', 250, 290, 40, '#111', { align: 'left', stroke: 0 }); txt(c, 'Seu período gratuito terminou.', 250, 350, 36, '#444', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); c.restore();
+    if (fade > 0) pop(c, 'BZZZT', u - 1.4, { y: 900, size: 120, col: '#8fe0ff' }); });
+  at(L0(7) - 0.1, (t, u) => { c.fillStyle = '#e8e8e8'; c.fillRect(0, 0, W, H); cam(c, { x: 560, y: HY(1500) + 150, z: 2.0 }, () => kai({ x: 540, y: 1500, t, expr: 'dead', armR: [1.7, 1.2], hold: (cc, hr) => bigSword(cc, hr[0], hr[1], -0.6, 0.55 * 0.12) })); });
+  // the chicken
+  at(L0(8) - 0.15, (t, u) => cam(c, { x: 540, y: 1200, z: 1.15, ...shake(t, 4) }, () => { forest(c, t); chicken(c, 820, 1820, 0.9, { t }); kai({ x: 300, y: 1800, t, expr: 'tired' }); pipo({ x: 520, y: 1600, s: 0.75, t, expr: 'panic', fly: 140 + Math.sin(t * 30) * 20, arms: [3, 3] }); }));
+  const tB = L1(8) + 0.1;
+  at(tB, (t, u) => { c.fillStyle = '#1a0a2a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 960, 'rgba(255,255,255,0.55)', 100, 200);
+    c.save(); c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 900); c.lineTo(0, 1020); c.clip(); cam(c, { x: 540, y: 960, z: 1 }, () => { c.fillStyle = '#3a0a2a'; c.fillRect(0, 0, W, H); person(c, K.pipo, { x: 540, y: 1000, s: 1.3, t, fly: 0, expr: 'panic', sweat: 1 }); }); c.restore();
+    c.save(); c.beginPath(); c.moveTo(0, 1040); c.lineTo(W, 920); c.lineTo(W, H); c.lineTo(0, H); c.clip(); cam(c, { x: 540, y: 1100, z: 1.6 + 0.1 * Math.sin(t * 20) }, () => { c.fillStyle = '#2a0a0a'; c.fillRect(0, 0, W, H * 2); chicken(c, 520, 1650, 1.2, { t, evil: true }); }); c.restore();
+    c.strokeStyle = '#fff'; c.lineWidth = 12; c.beginPath(); c.moveTo(0, 1030); c.lineTo(W, 910); c.stroke();
+    if (Math.sin(t * 11) > 0.7) { c.strokeStyle = '#ffee88'; c.lineWidth = 8; c.beginPath(); c.moveTo(300, 0); c.lineTo(380, 300); c.lineTo(330, 340); c.lineTo(420, 700); c.stroke(); }
+    pop(c, 'GOGOGOGO', u, { x: 800, y: 300, size: 80, col: '#c08aff', life: 1.4, rot: 0.2 }); });
+  at(tB + 1.5, (t, u) => { const step = u > 0.3, faint = clamp((u - 0.7) / 0.4); cam(c, { x: 540, y: 1250, z: 1.2, ...shake(t, step && u < 0.6 ? 14 : 0) }, () => { forest(c, t); chicken(c, step ? 760 : 820, 1820, 0.9, { t, step: step && u < 0.5, evil: true }); kai({ x: 300, y: 1800, t, expr: 'tired' }); pipo({ x: 520, y: lerp(1600, 1820, faint), s: 0.75, t, expr: faint > 0 ? 'dead' : 'shock', fly: lerp(140, 0, faint), rot: faint * -1.5, sweat: 1 }); });
+    pop(c, 'TOC.', u - 0.3, { y: 700, size: 140, col: '#ffffff', life: 0.7 }); pop(c, 'DESMAIOU', u - 0.9, { y: 560, size: 110, col: '#ff5a4f', life: 1.0 }); });
+  at(L0(9) - 0.1, (t, u) => cam(c, { x: 460, y: 1560, z: 1.6 }, () => { forest(c, t); kai({ x: 300, y: 1800, t, expr: 'tired', look: [0.6, 0.6] }); pipo({ x: 560, y: 1820, s: 0.75, t, expr: 'dead', fly: 0, rot: -1.5 }); }));
+  at(L0(10) - 0.1, (t, u) => cam(c, { x: 520, y: 1700, z: 2.4 }, () => { forest(c, t); pipo({ x: 560, y: 1820, s: 0.75, t, expr: 'cry', fly: 0, rot: -1.5 }); }));
+  // the cave
+  at(L1(10) + 0.4, (t, u) => { const k = clamp(u / 1.0); cam(c, { x: 540, y: 1100, z: 1.0, ...shake(t, 6 * k) }, () => { cave(c, t); c.fillStyle = `rgba(0,0,0,${0.85 - 0.5 * k})`; c.fillRect(-2000, -2000, 5000, 6000); c.save(); c.fillStyle = '#ffcc33'; c.shadowColor = '#ffcc33'; c.shadowBlur = 40; for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(540 + sd * 70, 650, 26, 34 * k, 0, 0, 7); c.fill(); } c.restore();
+    kai({ x: 300, y: 1850, t, expr: 'determined', sweat: 0.8, armR: [1.2, 0.3] }); luna({ x: 780, y: 1850, t, expr: 'angry', armR: [2.6, 0.4] }); }); pop(c, 'RRRRR...', u, { y: 420, size: 100, col: '#ff8a3a', life: 1.3 }); });
+  at(L0(11) - 0.15, (t, u) => cam(c, { x: 540, y: 600, z: 1.2 }, () => { cave(c, t, { lit: true }); drag({ x: 540, y: 1500, s: 1, t, expr: 'sad', glasses: true }); }));
+  at(L1(11) + 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.0 }, () => { cave(c, t, { lit: true }); kai({ x: 300, y: 1850, t, expr: 'dead' }); luna({ x: 780, y: 1850, t, expr: 'dead' }); }); for (const [x, y] of [[300, 700], [780, 700]]) pop(c, '?', u, { x, y, size: 160, col: '#ffffff', life: 1.2 }); });
+  at(L0(12) - 0.1, (t, u) => { cam(c, { x: 540, y: 900, z: 0.9 }, () => { cave(c, t, { lit: true }); drag({ x: 380, y: 1500, s: 0.85, t, expr: 'cry', open: true, glasses: true }); }); stamp(c, 540, 1180, '360 PARCELAS', u - 1.0); });
+  at(L0(13) - 0.1, (t, u) => cam(c, { x: 540, y: HY(1700) + 60, z: 2.1 }, () => { cave(c, t, { lit: true }); kai({ x: 540, y: 1700, t, expr: 'tired' }); }));
+  at(L0(14) - 0.1, (t, u) => cam(c, { x: 540, y: 500, z: 1.3 }, () => { cave(c, t, { lit: true }); drag({ x: 540, y: 1400, s: 1, t, expr: 'smug', glasses: true }); }));
+  at(L1(14) + 0.1, (t, u) => { cam(c, { x: 540, y: HY(1700) + 160, z: 1.7 }, () => { cave(c, t, { lit: true, bills: false }); person(c, K.gerente, { x: 540, y: 1700, s: 1, t, expr: 'dead', sweat: 1, talk: 0, armL: [1.0, 1.4], armR: [1.0, 1.4] }); ropes(c, 540, 1700); laptopFront(c, 540, 1520, 1); }); pop(c, 'tec tec tec', u, { y: 1180, size: 60, col: '#fff', life: 1.5 }); });
+  // the negotiation
+  at(L0(15) - 0.1, (t, u) => { cam(c, { x: 540, y: HY(1700) + 60, z: 2.0 }, () => { cave(c, t, { lit: true }); kai({ x: 540, y: 1700, t, expr: 'determined', wind: 1, look: [0, 0] }); }); });
+  at(L1(15) + 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.0, ...shake(t, 3) }, () => { cave(c, t, { lit: true });
+    for (let i = 0; i < 3; i++) { const a = (u * 1.4 + i / 3) % 1; person(c, K.goblin, { x: lerp(-100, 1200, a), y: 1100 - Math.sin(a * 3.14) * 400, s: 0.5, rot: a * 12, t, expr: 'shock' }); }
+    luna({ x: 860, y: 1300, s: 0.8, t, expr: 'angry', armR: [2.8 * Math.abs(Math.sin(t * 8)), 0.3] }); desk(c, 520, 1640, 760); kai({ x: 420, y: 1640 + 0, s: 1, chibi: 1, t, expr: 'determined', sweat: 1, armL: [1.4 + 0.4 * Math.sin(t * 40), 1.2], armR: [1.4 + 0.4 * Math.cos(t * 40), 1.2] }); laptopFront(c, 640, 1610, 0.8, '#2fb36a'); paperStorm(c, t, clamp(u), 540, 1200); });
+    flowLines(c, t, 'rgba(255,255,255,0.35)', 1); stamp(c, 540, 500, 'APROVADO', u - 0.8, '#2fb36a', -0.15); stamp(c, 540, 760, 'NEGADO', u - 1.4, '#e2312c', 0.12); stamp(c, 540, 1020, 'CARIMBADO', u - 2.0, '#3a6fd0', -0.08); });
+  at(L0(16) - 0.1, (t, u) => { c.fillStyle = '#ffe9a0'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,255,255,0.7)', 70, 340); cam(c, { x: 540, y: 520, z: 1.3 }, () => drag({ x: 540, y: 1400, s: 1, t, expr: 'sparkle', glasses: true })); sparkles(c, t, 540, 800, 430, 14); });
+  at(L0(17) - 0.1, (t, u) => cam(c, { x: 540, y: HY(1700) + 60, z: 2.1 }, () => { cave(c, t, { lit: true }); kai({ x: 540, y: 1700, t, expr: 'happy', armR: [2.4, 0.4] }); }));
+  at(L1(17) + 0.1, (t, u) => { cam(c, { x: 540, y: 520, z: 1.3 }, () => { cave(c, t, { lit: true }); drag({ x: 540, y: 1400, s: 1, t, expr: 'cry', open: true, glasses: true }); }); pop(c, 'BUÁÁÁÁ', u, { y: 1100, size: 150, col: '#8fe0ff', life: 1.6 }); });
+  // the treasure
+  at(L0(18) - 0.1, (t, u) => cam(c, { x: 540, y: 1200, z: 1.0 }, () => { cave(c, t, { lit: true }); drag({ x: 760, y: 1500, s: 0.7, t, expr: 'happy', glasses: true }); chest(c, 400, 1800, 0); kai({ x: 260, y: 1850, t, expr: 'sparkle' }); }));
+  at(L1(18) + 0.1, (t, u) => { const open = ease(clamp(u / 0.3)), close = u > 1.25 ? ease(clamp((u - 1.25) / 0.4)) : 0; cam(c, { x: 540, y: 1500, z: 1.6 }, () => { cave(c, t, { lit: true }); chest(c, 540, 1800, open * (1 - close)); if (open > 0.5 && close < 1) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,230,150,0.5)'; c.beginPath(); c.moveTo(400, 1650); c.lineTo(680, 1650); c.lineTo(900, 900); c.lineTo(180, 900); c.fill(); c.restore(); } });
+    if (open > 0.6 && close < 0.5) { const k = clamp((u - 0.3) / 0.25); c.save(); c.globalAlpha = k; c.translate(540, 760); c.rotate(-0.04); rrect(c, -380, -160, 760, 320, 24, '#ffffff', 8); txt(c, 'PARABÉNS!', 0, -80, 80, '#e2483a', { stroke: 0 }); txt(c, 'VOCÊ GANHOU', 0, 10, 56, '#333', { stroke: 0 }); txt(c, 'VISIBILIDADE', 0, 90, 70, '#3a6fd0', { stroke: 0 }); c.restore(); } });
+  at(L1(18) + 1.7, (t, u) => cam(c, { x: 540, y: 1250, z: 1.1 }, () => { cave(c, t, { lit: true }); kai({ x: 520 + Math.sin(t * 30) * 8, y: 1850, t, expr: 'angry', vein: true, armL: [2.6, 0.5], armR: [2.6, 0.5], lean: 0.25 }); luna({ x: 360, y: 1850, t, expr: 'tired', sweat: 1, armR: [1.6, 0.2], lean: -0.2 }); }));
+  // the demon king's call
+  at(L0(19) - 0.3, (t, u) => { cam(c, { x: 540, y: 960, z: 1.0, ...shake(t, 8) }, () => { cave(c, t); portal(c, t, 540, 900, easeOut(clamp(u / 0.4))); }); hologram(c, () => cam(c, { x: 540, y: HY(1500, 1.3) + 260, z: 1.25 }, () => person(c, K.demonio, { x: 540, y: 1500, s: 1.3, t, expr: 'angry', talk: TK('demonio', t), armR: [2.0, 0.3] })), t); vignette(c, 0.7, '80,0,40'); });
+  at(L0(20) - 0.1, (t, u) => cam(c, { x: 540, y: HY(1700) + 60, z: 2.1 }, () => { cave(c, t, { lit: true }); kai({ x: 540, y: 1700, t, expr: 'tired', look: [0, -0.5] }); }));
+  at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#1a0010'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,60,60,0.6)', 100, 250); hologram(c, () => cam(c, { x: 540, y: HY(1500, 1.3) + 90, z: 2.2, ...shake(t, 10) }, () => person(c, K.demonio, { x: 540, y: 1500, s: 1.3, t, expr: 'angry', vein: true, yell: 1, talk: TK('demonio', t) })), t); });
+  at(L1(21) + 0.1, (t, u) => { cam(c, { x: 540, y: 960, z: 1.0, ...shake(t, 25 * Math.exp(-u * 3)) }, () => { cave(c, t); flames(c, t, 540, 1300, clamp(1.2 - u), ['#ffffff', '#ff8acc', '#ff3a8a']); }); impact(c, 1 - u * 3); pop(c, 'KABOOM!', u, { y: 700, size: 190, col: '#ff3a8a' }); });
+  at(L0(22) - 0.1, (t, u) => { c.fillStyle = '#20101a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(255,255,255,0.4)', 70, 360); cam(c, { x: 540, y: HY(1700) + 60, z: lerp(2.0, 2.4, ease(u / 1.5)) }, () => kai({ x: 540, y: 1700, t, expr: 'determined', wind: 1, look: [0, 0.1] })); });
+} });
+</script>
+</body></html>

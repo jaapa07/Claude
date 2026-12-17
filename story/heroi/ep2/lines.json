@@ -1,0 +1,281 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "kai",
+   "text": "Quanto falta?",
+   "key": {
+    "falta": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "luna",
+   "text": "Três quilômetros.",
+   "key": {
+    "quilômetros": "blue"
+   },
+   "pause": 1.8,
+   "must": [
+    "três"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Você falou três quilômetros!",
+   "key": {
+    "três": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "luna",
+   "text": "Em linha reta.",
+   "key": {
+    "reta": "blue"
+   },
+   "pause": 1.8
+  },
+  {
+   "voice": "comerciante",
+   "text": "Psiu! Espada lendária. Só uma moeda!",
+   "key": {
+    "moeda": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Fechado!",
+   "key": {
+    "Fechado": "green"
+   },
+   "pause": 1.4
+  },
+  {
+   "voice": "espada",
+   "text": "Seu período gratuito terminou.",
+   "key": {
+    "gratuito": "red"
+   },
+   "pause": 1.6
+  },
+  {
+   "voice": "kai",
+   "text": "Eu comprei um cabo.",
+   "key": {
+    "cabo": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "pipo",
+   "text": "Corram! É uma besta ancestral!",
+   "key": {
+    "ancestral": "red"
+   },
+   "pause": 3.2
+  },
+  {
+   "voice": "kai",
+   "text": "Você não destruía montanhas?",
+   "key": {
+    "montanhas": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "pipo",
+   "text": "Montanhas não têm bico.",
+   "key": {
+    "bico": "green"
+   },
+   "pause": 1.4
+  },
+  {
+   "voice": "dragao",
+   "text": "Vocês são do banco?",
+   "key": {
+    "banco": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "voice": "dragao",
+   "text": "Financiei essa caverna em trezentas e sessenta parcelas!",
+   "key": {
+    "parcelas": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "caverna"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Então você não sequestrou ninguém?",
+   "key": {
+    "sequestrou": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "dragao",
+   "text": "Sequestrei o gerente.",
+   "key": {
+    "gerente": "red"
+   },
+   "pause": 1.6
+  },
+  {
+   "voice": "kai",
+   "text": "Deixa comigo. Eu sei negociar.",
+   "key": {
+    "negociar": "yellow"
+   },
+   "pause": 3.2
+  },
+  {
+   "voice": "kai",
+   "text": "Consegui reduzir sua parcela!",
+   "key": {
+    "reduzir": "green"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "kai",
+   "text": "Agora são só mais oitocentos e quarenta meses.",
+   "key": {
+    "meses": "red"
+   },
+   "pause": 1.6
+  },
+  {
+   "voice": "dragao",
+   "text": "Tome, herói. O meu tesouro.",
+   "key": {
+    "tesouro": "yellow"
+   },
+   "pause": 2.9
+  },
+  {
+   "voice": "demonio",
+   "text": "Herói! Você destruiu meu esquema financeiro!",
+   "key": {
+    "financeiro": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "esquema"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Era seu banco?",
+   "key": {
+    "banco": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "Era minha fintech!",
+   "key": {
+    "fintech": "red"
+   },
+   "pause": 1.4,
+   "say": "Era minha fintéque!",
+   "must": [
+    "minha"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Agora ficou pessoal.",
+   "key": {
+    "pessoal": "red"
+   },
+   "pause": 0.3
+  }
+ ]
+}

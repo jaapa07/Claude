@@ -1,0 +1,99 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · Ep 3</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob } from '../anime.js';
+import { bigSword, smoke, flames } from '../sets.js';
+import { castleOut, reception, receptionDesk, office, cubicle, meeting, router, beach, seaMonster, laptopFront, stamp } from '../sets2.js';
+const tiptoe = (t) => ({ legL: [0.5 * Math.sin(t * 6), 0.8], legR: [-0.5 * Math.sin(t * 6), 0.8], armL: [1.4, -1.2], armR: [1.4, -1.2], lean: 0.15, bob: -Math.abs(Math.sin(t * 6)) * 14 });
+const notif = (c, k, app, title, body, col = '#8fe0ff', y = 260) => { if (k <= 0) return; c.save(); c.translate(0, lerp(-300, 0, easeOut(clamp(k)))); rrect(c, 70, y, 940, 190, 30, 'rgba(250,250,255,0.97)', 6); rrect(c, 100, y + 40, 110, 110, 24, col, 5); txt(c, app, 240, y + 60, 34, '#666', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); txt(c, title, 240, y + 108, 40, '#111', { align: 'left', stroke: 0 }); txt(c, body, 240, y + 152, 32, '#333', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); c.restore(); };
+run({ ep: 'EPISÓDIO 3 · O CHEFE FINAL TEM UMA REUNIÃO', freezeAt: ({ L1 }) => L1(23) + 0.15, tail: 4.2,
+end: { big: 'FIM', credits: ['O HERÓI QUE SÓ QUERIA UM EMPREGO', 'Kai ........ desempregado (ex)', 'Pipo ........ vale-alimentação', 'Luna ........ a única normal', 'Rei Baltazar ........ ainda deve a pizza', 'Rei Demônio ........ CEO, Dark Corp', 'Monstro marinho ........ suporte de TI'] },
+shots: ({ c, T, TK, w, L0, L1, HY, at, K }) => {
+  const kai = (o) => person(c, K.kai, Object.assign({ s: 1, talk: TK('kai', o.t) }, o));
+  const luna = (o) => person(c, K.luna, Object.assign({ s: 1.05, talk: TK('luna', o.t) }, o));
+  const pipo = (o) => person(c, K.pipo, Object.assign({ s: 0.6, fly: 70, talk: TK('pipo', o.t) }, o));
+  const dem = (o) => person(c, K.demonio, Object.assign({ s: 1.6, talk: TK('demonio', o.t) }, o));
+  const tie = (cc) => { poly(cc, [[-14, -300], [14, -300], [20, -200], [0, -180], [-20, -200]], '#c8372d', 5); };
+  // 0-2: the castle, the reception
+  at(0, (t, u) => { cam(c, { x: 540, y: lerp(1200, 1100, u), z: lerp(1.0, 1.2, ease(u / 2)) }, () => { castleOut(c, t); for (const [x, ch, f] of [[420, 'kai', 0], [660, 'luna', 0]]) person(c, K[ch], { x, y: 1880, s: 0.55, t, expr: 'determined', wind: 1 }); person(c, K.pipo, { x: 540, y: 1800, s: 0.35, t, fly: 60, expr: 'determined' }); }); vignette(c, 0.6); });
+  at(L1(0) - 0.25, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.25 }, () => { reception(c, t); person(c, K.recepcionista, { x: 380, y: 1270, s: 1, t, expr: 'neutral', talk: TK('recepcionista', t), armL: [1.2, 1.2], armR: [1.2, 1.2] }); receptionDesk(c, 540, 1500); }); });
+  at(L0(1) - 0.1, (t, u) => cam(c, { x: 540, y: 1180, z: 1.15 }, () => { reception(c, t); kai({ x: 380, y: 1820, t, expr: 'determined', armR: [1.2, 0.2] }); luna({ x: 700, y: 1820, t, expr: 'angry', armR: [2.6, 0.4] }); pipo({ x: 540, y: 1600, t, expr: 'determined', fly: 160 }); }));
+  at(L0(2) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.25 }, () => { reception(c, t); person(c, K.recepcionista, { x: 380, y: 1270, s: 1, t, expr: 'neutral', talk: TK('recepcionista', t), armL: [1.2, 1.2], armR: [1.2, 1.2] }); receptionDesk(c, 540, 1500); });
+    if (u > 1.0) { const k = clamp((u - 1.0) / 0.3); c.save(); c.globalAlpha = k; rrect(c, 640, 380, 360, 300, 20, '#ffffff', 7); rrect(c, 640, 380, 360, 80, [20, 20, 0, 0], '#e2312c', 0); txt(c, 'QUINTA', 820, 422, 46, '#fff', { stroke: 0 }); txt(c, '14:00', 820, 570, 110, '#222', { stroke: 0 }); c.restore(); } });
+  at(L1(2) + 0.2, (t, u) => { cam(c, { x: 540 + u * 100, y: 1200, z: 1.0 }, () => { reception(c, t); receptionDesk(c, 300, 1500); person(c, K.recepcionista, { x: 160, y: 1270, s: 1, t, expr: 'neutral', armL: [1.2, 1.2], armR: [1.2, 1.2], look: [-1, 0] }); kai({ x: 520 + u * 140, y: 1820, chibi: 1, t, expr: 'smug', ...tiptoe(t) }); luna({ x: 720 + u * 140, y: 1820, chibi: 1, t, expr: 'tired', ...tiptoe(t + 0.4) }); pipo({ x: 620 + u * 140, y: 1640, s: 0.5, t, expr: 'smug' }); }); pop(c, 'sneak sneak', u, { y: 600, size: 80, col: '#c0c8ff', life: 1.3, rot: 0.05 }); });
+  // 3-5: the office
+  at(L0(3) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.15 }, () => { office(c, t); cubicle(c, 220, 1280); person(c, K.esqueleto, { x: 220, y: 1500, s: 0.8, t, expr: 'sleep', headTilt: 0.5, armL: [1.3, 1.5], armR: [1.3, 1.5] }); person(c, K.orc, { x: 700, y: 1800, s: 1.05, t, expr: 'tired', gloom: 0.8, talk: TK('orc', t), armR: [0.9, 1.6], hold: (cc, hr) => { rrect(cc, hr[0] - 30, hr[1] - 80, 60, 90, 10, '#f4f1ea', 5); } }); }); for (let i = 0; i < 3; i++) { const a = (t * 0.6 + i / 3) % 1; txt(c, 'z', 300 + a * 60, 800 - a * 160, 50 + 30 * a, '#fff', { stroke: 8 }); } });
+  at(L0(4) - 0.1, (t, u) => { c.fillStyle = '#2a0a0a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,80,60,0.6)', 90, 300); cam(c, { x: 540, y: HY(1700, 1, 1) + 30, z: 2.0, ...shake(t, 8) }, () => person(c, K.goblin, { x: 540, y: 1700, s: 1, chibi: 1, t, expr: 'angry', vein: true, yell: 1, talk: TK('goblin', t), armL: [2.7, 0.3], armR: [2.7, 0.3] })); });
+  at(L0(5) - 0.1, (t, u) => { c.fillStyle = '#ddd6e8'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => kai({ x: 540, y: 1700, t, expr: 'cry', open: true, gloom: 0.6 })); });
+  // 6-9: the meeting
+  const room = (t, o = {}) => { meeting(c, t); dem(Object.assign({ x: 540, y: 1700, t, expr: 'angry', armL: [2.5, 0.3], armR: [2.5, 0.3] }, o)); rrect(c, -200, 1560, 1480, 80, 10, '#5a2a1a', 7);
+    person(c, K.goblin, { x: 120, y: 1950, s: 0.9, t, expr: 'neutral', talk: TK('goblin', t), armR: o.gobHand ? [2.9, 0.1] : [0.3, 0.2] }); person(c, K.orc, { x: 960, y: 1960, s: 0.9, t, expr: 'tired', talk: TK('orc', t), armL: o.orcHand ? [2.9, 0.1] : [0.3, 0.2] }); };
+  at(L0(6) - 0.1, (t, u) => { cam(c, { x: 540, y: 1100, z: 1.0 }, () => room(t)); flames(c, t, 540, 1920, 0.4, ['#ff3a10', '#ff8a1a', '#ffcc33']); });
+  at(L0(7) - 0.1, (t, u) => { cam(c, { x: 240, y: 1500, z: 1.8 }, () => room(t, { gobHand: true, expr: 'neutral', armL: [0.3, 0.1], armR: [0.3, 0.1] }));
+    c.save(); c.translate(820, 520); rrect(c, -110, -110, 220, 220, 40, '#e2312c', 8); c.fillStyle = '#fff'; rrect(c, -26, -70, 52, 90, 26, '#fff', 0); c.strokeStyle = '#fff'; c.lineWidth = 12; c.beginPath(); c.arc(0, -5, 50, 0.2, Math.PI - 0.2); c.moveTo(0, 45); c.lineTo(0, 75); c.stroke(); c.lineWidth = 16; c.beginPath(); c.moveTo(-70, -80); c.lineTo(70, 80); c.stroke(); c.restore(); });
+  at(L0(8) - 0.1, (t, u) => { c.fillStyle = '#2a0008'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,60,40,0.7)', 110, 260); cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.45, ...shake(t, 12) }, () => dem({ x: 540, y: 1700, t, expr: 'angry', vein: true, yell: 1, armL: [2.7, 0.3], armR: [2.7, 0.3] })); });
+  at(L0(9) - 0.1, (t, u) => cam(c, { x: 840, y: 1500, z: 1.8 }, () => room(t, { orcHand: true, expr: 'neutral', armL: [0.3, 0.1], armR: [0.3, 0.1] })));
+  at(L1(9) + 0.1, (t, u) => { cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.5, ...shake(t, 4 + 10 * u) }, () => { meeting(c, t); dem({ x: 540, y: 1700, t, expr: 'angry', vein: true, sweat: 0.5, headTilt: 0.05 * Math.sin(t * 40) }); }); for (const sd of [-1, 1]) smoke(c, 540 + sd * 200, 640 - u * 100, 50, 0.8); pop(c, 'TIC', u - 0.3, { x: 720, y: 900, size: 90, col: '#ff5a4f', life: 0.4 }); });
+  // Luna's battle
+  const tL = L1(9) + 0.75;
+  at(tL, (t, u) => { c.fillStyle = '#10142a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 960, 'rgba(160,210,255,0.6)', 110, 200);
+    cam(c, { x: 540, y: 1100, z: 1.0 }, () => { for (let i = 0; i < 4; i++) { const a = clamp((u - i * 0.25) / 0.6); person(c, i % 2 ? K.cavaleiro : K.goblin, { x: 540 + (i % 2 ? 1 : -1) * lerp(150, 900, a), y: 1500 - Math.sin(a * 3.14) * 500, s: 0.8, rot: a * 10 * (i % 2 ? 1 : -1), t, expr: 'shock' }); }
+      luna({ x: 540, y: 1600, s: 1.2, t, expr: 'angry', wind: 1, armR: [lerp(3.0, 0.6, (u * 3) % 1), 0.1], hold: (cc, hr) => bigSword(cc, hr[0], hr[1], lerp(-2.6, 0.6, (u * 3) % 1), 0.5) }); });
+    c.save(); c.strokeStyle = 'rgba(230,245,255,0.9)'; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.arc(540, 960, 420, -0.4 + u * 4, 0.9 + u * 4); c.stroke(); c.restore(); pop(c, 'ZASH!', (u * 2) % 1, { x: 300, y: 500, size: 120, col: '#bfe6ff', life: 0.5 }); impact(c, 0.5 - ((u * 3) % 1) * 2, '#cfe9ff'); });
+  // 10: payment refused, the throw, the router
+  at(L0(10) - 0.2, (t, u) => { cam(c, { x: 540, y: HY(1700) + 160, z: 1.6 }, () => { meeting(c, t); kai({ x: 540, y: 1700, t, expr: u > 0.9 ? 'dead' : 'determined', armR: [2.6, 0.3], hold: (cc, hr) => bigSword(cc, hr[0], hr[1], 0, 0.55 * 0.12) }); });
+    notif(c, u * 3, 'ESPADA LENDÁRIA™ · agora', 'PAGAMENTO RECUSADO', 'Cartão do herói: saldo 0 moedas', '#e2312c'); });
+  at(L1(10) + 0.3, (t, u) => { const fly = clamp(u / 0.8), hit = u > 0.8, off = u > 1.15;
+    cam(c, { x: 540, y: 1000, z: 1.0, ...shake(t, hit && !off ? 10 : 0) }, () => { office(c, t, off ? 0.94 : 0); router(c, 760, 700, 1.3, t, !off);
+      if (!hit) { c.save(); c.translate(lerp(200, 760, fly), lerp(1500, 700, fly) - Math.sin(fly * 3.14) * 300); c.rotate(u * 25); bigSword(c, 0, 0, 0, 0.12 * 0.9); c.restore(); kai({ x: 200, y: 1900, s: 0.9, t, expr: 'angry', armR: [2.8 - fly * 2, 0.2] }); } });
+    if (hit && !off) pop(c, 'TOINC!', u - 0.8, { y: 400, size: 130, col: '#ffcc33', life: 0.4 });
+    if (off) { pop(c, 'click.', u - 1.15, { y: 900, size: 100, col: '#888', life: 1.2 }); } });
+  // 11-13: in the dark, only eyes
+  const darkEyes = (t, who) => { c.fillStyle = '#050508'; c.fillRect(0, 0, W, H); const R = [[200, 500], [760, 420], [480, 900], [880, 1100], [160, 1200], [620, 1350]];
+    R.forEach(([x, y], i) => { const blink = Math.sin(t * 3 + i * 2) > 0.95 ? 0.15 : 1; for (const sd of [-1, 1]) { c.fillStyle = i === 2 ? '#ff3a20' : '#ffffff'; c.beginPath(); c.ellipse(x + sd * 34, y, 18, 26 * blink, 0, 0, 7); c.fill(); } }); };
+  at(L0(11) - 0.1, (t, u) => { darkEyes(t); pop(c, 'CAIU O SISTEMA!', u, { y: 700, size: 100, col: '#ff5a4f', life: 0.9, rot: -0.1 }); });
+  at(L0(12) - 0.05, (t, u) => { darkEyes(t + 1); pop(c, 'EU NÃO SALVEI!', u, { y: 1000, size: 100, col: '#ffcc33', life: 0.9, rot: 0.08 }); });
+  at(L0(13) - 0.05, (t, u) => { darkEyes(t + 2); pop(c, 'CHAMA O TI!', u, { y: 600, size: 110, col: '#8fe0ff', life: 1.4, rot: -0.05 }); });
+  // 14: Kai fixes it
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 640, y: 1000, z: 1.4 }, () => { office(c, t, 0.9); router(c, 760, 900, 1.3, t, false); kai({ x: 480, y: 1800, t, expr: 'tired', armR: [1.8, 0.4] }); }); c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,240,200,0.12)'; c.beginPath(); c.arc(640, 860, 300, 0, 7); c.fill(); c.restore(); });
+  at(L1(14) + 0.1, (t, u) => { const on = u > 1.9; cam(c, { x: 640, y: 1000, z: 1.4 }, () => { office(c, t, on ? 0 : 0.9); router(c, 760, 900, 1.3, t, on); kai({ x: 480, y: 1800, t, expr: on ? 'smug' : 'determined', armR: [2.2, 0.5] }); });
+    if (!on) txt(c, ['3', '2', '1'][Math.min(2, Math.floor(u / 0.6))], 540, 700, 260, '#ffcc33', { stroke: 18 }); else { impact(c, 1 - (u - 1.9) * 4, '#ffffff'); sparkles(c, t, 640, 860, 320, 14); pop(c, 'PLIM!', u - 1.9, { y: 600, size: 160, col: '#4fe08a' }); } });
+  // 15-17: the demon king kneels, the offer
+  at(L0(15) - 0.1, (t, u) => { c.fillStyle = '#fff0f5'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 440, 16, '#ff8acc'); cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.45 }, () => dem({ x: 540, y: 1700, t, expr: 'cry', open: true, blush: true, armL: [1.2, 1.6], armR: [1.2, 1.6] })); });
+  at(L0(16) - 0.1, (t, u) => { c.fillStyle = '#ffe9a0'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(255,255,255,0.7)', 70, 340); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => kai({ x: 540, y: 1700, t, expr: 'smug', look: [0, 0], armR: [2.6, 1.4] })); });
+  at(L1(16) + 0.1, (t, u) => { const k = ease(clamp(u / 0.5)); cam(c, { x: 540, y: 1150, z: 0.95 }, () => { office(c, t); kai({ x: 300, y: 1800, t, expr: 'smug' }); dem({ x: 720, y: 1800 + 380 * k, t, expr: 'cry', headTilt: 0.5 * k, lean: 0.5 * k, armL: [1.0, 0.4], armR: [1.0, 0.4] }); }); pop(c, 'MESTRE!', u - 0.5, { y: 520, size: 130, col: '#ff8acc', life: 1 }); });
+  at(L0(17) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 0.95 }, () => { office(c, t); kai({ x: 250, y: 1800, t, expr: 'sparkle' }); dem({ x: 760, y: 1800, t, expr: 'happy', armR: [1.5, 0.2] }); });
+    const items = ['10.000 MOEDAS', '100% REMOTO', 'FÉRIAS REMUNERADAS', 'PLANO DE SAÚDE', 'HORÁRIO FLEXÍVEL']; const n = (L1(17) - L0(17)) / items.length;
+    c.save(); c.translate(540, 560); c.rotate(-0.03); rrect(c, -420, -300, 840, 600, 26, 'rgba(255,255,255,0.97)', 8); txt(c, 'PROPOSTA · DARK CORP', 0, -240, 50, '#8e1b28', { stroke: 0 });
+    items.forEach((s, i) => { const k = clamp((u - i * n) / 0.2); if (k <= 0) return; c.globalAlpha = k; c.strokeStyle = '#2fb36a'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(-355, -140 + i * 92); c.lineTo(-335, -120 + i * 92); c.lineTo(-300, -165 + i * 92); c.stroke(); txt(c, s, -270, -140 + i * 92, 54, '#222', { align: 'left', stroke: 0 }); c.globalAlpha = 1; }); c.restore(); });
+  at(L1(17) + 0.05, (t, u) => { cam(c, { x: 540, y: HY(1800) + 200, z: 1.6 }, () => { office(c, t); kai({ x: 440, y: 1800, t, expr: 'sparkle', armR: [1.5, 0.1] }); dem({ x: 760, y: 1800, s: 1.2, t, expr: 'happy', armL: [1.5, 0.1] }); }); pop(c, 'FECHADO!', u, { y: 500, size: 140, col: '#4fe08a' }); });
+  // 18-20
+  at(L0(18) - 0.1, (t, u) => { c.fillStyle = '#1b2440'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(160,200,255,0.6)', 90, 300); cam(c, { x: 540, y: HY(1700, 1.05) + 60, z: 2.1, ...shake(t, 8) }, () => luna({ x: 540, y: 1700, t, expr: 'angry', vein: true, yell: 1, armL: [2.4, 0.4], armR: [2.4, 0.4] })); });
+  at(L0(19) - 0.1, (t, u) => { c.fillStyle = '#e8e8e8'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => kai({ x: 540, y: 1700, t, expr: 'tired' })); });
+  at(L0(20) - 0.1, (t, u) => { cam(c, { x: 540, y: 960, z: 1.35 }, () => { office(c, t); pipo({ x: 540, y: 1500, s: 1.1, t, expr: 'smug', fly: 0, hold: undefined }); c.save(); c.translate(540, 1500 - 235 * 1.1 + 90); c.scale(1.1, 1.1); poly(c, [[-20, 0], [20, 0], [28, 120], [0, 150], [-28, 120]], '#3a6fd0', 6); poly(c, [[-26, -8], [26, -8], [0, 16]], '#3a6fd0', 6); c.restore(); }); });
+  // 3 months later: the beach
+  at(L1(20) + 0.2, (t, u) => { c.fillStyle = '#5ac8ff'; c.fillRect(0, 0, W, H); txt(c, '3 MESES DEPOIS', 540, 900, 120, '#ffffff', { stroke: 14 }); for (let i = 0; i < 9; i++) { c.fillStyle = '#fff3a0'; const a = i / 9 * 6.28 + u; c.beginPath(); c.arc(540 + Math.cos(a) * 320, 900 + Math.sin(a) * 320, 14, 0, 7); c.fill(); } });
+  const beachScene = (t, o = {}) => { beach(c, t); luna({ x: 900, y: 1700, s: 0.8, t, expr: 'sleep', rot: -1.4, talk: 0 }); pipo({ x: 140, y: 1720, s: 0.7, t, fly: 0, expr: 'happy', hold: undefined }); c.save(); c.translate(140, 1560); blob(c, 0, 0, 90, 30, '#e8a04a', 6); c.fillStyle = '#6a3a1a'; c.fillRect(-90, 10, 180, 26); c.fillStyle = '#4fb36a'; c.fillRect(-94, 36, 188, 10); blob(c, 0, 60, 90, 26, '#e8a04a', 6); c.restore();
+    if (o.kai !== false) kai({ x: 520, y: 1750, t, expr: o.expr || 'happy', armL: [1.0, 1.2], armR: o.armR || [1.0, 1.2] }); if (o.laptop) laptopFront(c, 560, 1600, 0.8, '#4fb6ff'); };
+  at(L1(20) + 1.3, (t, u) => cam(c, { x: 540, y: 1150, z: lerp(1.0, 1.1, u / 3) }, () => beachScene(t, { laptop: true })));
+  at(L0(21) - 0.3, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.3 }, () => beachScene(t, { laptop: true, expr: 'shock' })); notif(c, u * 3, 'DARK CORP CHAT · agora', 'REI DEMÔNIO', 'Consegue entrar numa call rapidinha?', '#ff3a3a'); });
+  at(L1(21) + 0.2, (t, u) => { const fly = clamp((u - 0.4) / 0.7); cam(c, { x: 540, y: 1150, z: 1.0 }, () => { beachScene(t, { kai: u < 0.4 ? true : true, laptop: u < 0.4, expr: 'angry', armR: u < 0.4 ? [1.0, 1.2] : [2.8 - fly, 0.1] });
+      if (u >= 0.4 && fly < 1) { c.save(); c.translate(lerp(560, 640, fly), lerp(1500, 1050, fly) - Math.sin(fly * 3.14) * 600); c.rotate(fly * 14); laptopFront(c, 0, 0, 0.5); c.restore(); }
+      if (fly >= 1) { c.save(); c.strokeStyle = '#fff'; c.lineWidth = 10; const a = u - 1.1; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(640, 1060, 60 + a * 300 + i * 40, 14 + a * 60, 0, 0, 7); c.stroke(); } c.restore(); }
+      if (u > 1.5) seaMonster(c, 640, 1500, clamp((u - 1.5) / 0.8), { t, expr: 'neutral', hold: (cc) => { cc.save(); cc.translate(330, -560); cc.rotate(-0.3); laptopFront(cc, 0, 0, 0.6); cc.restore(); } }); });
+    pop(c, 'SPLASH', u - 1.1, { y: 700, size: 130, col: '#8fe0ff', life: 0.6 }); });
+  at(L0(22) - 0.1, (t, u) => cam(c, { x: 640, y: 800, z: 1.3 }, () => { beach(c, t); seaMonster(c, 640, 1500, 1, { t, expr: 'neutral', talk: TK('monstro', t), hold: (cc) => { cc.save(); cc.translate(330, -560); cc.rotate(-0.3); laptopFront(cc, 0, 0, 0.6); cc.restore(); } }); }));
+  at(L0(23) - 0.1, (t, u) => { c.fillStyle = '#1a0a1a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(255,255,255,0.6)', 120, 260); cam(c, { x: 540, y: HY(1700) + 60, z: lerp(2.2, 2.8, u), ...shake(t, 14) }, () => kai({ x: 540, y: 1700, t, expr: 'cry', open: true, yell: 1, armL: [2.8, 0.6], armR: [2.8, 0.6] })); });
+} });
+</script>
+</body></html>

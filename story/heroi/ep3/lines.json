@@ -1,0 +1,297 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "recepcionista",
+   "text": "Vocês têm horário marcado?",
+   "key": {
+    "marcado": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Viemos derrotar o Rei Demônio.",
+   "key": {
+    "Demônio": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "recepcionista",
+   "text": "Ele tem disponibilidade quinta-feira, às quatorze horas.",
+   "key": {
+    "quinta": "yellow"
+   },
+   "pause": 1.2,
+   "must": [
+    "quinta"
+   ]
+  },
+  {
+   "voice": "orc",
+   "text": "Mais uma reunião que poderia ser um pergaminho.",
+   "key": {
+    "pergaminho": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "goblin",
+   "text": "Quem mexeu na planilha?",
+   "key": {
+    "planilha": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "kai",
+   "text": "Eu atravessei dimensões pra voltar pro escritório.",
+   "key": {
+    "escritório": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "demonio",
+   "text": "Meu plano é dominar todos os reinos!",
+   "key": {
+    "dominar": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "goblin",
+   "text": "Desculpa, chefe. Seu microfone está mutado.",
+   "key": {
+    "mutado": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "voice": "demonio",
+   "text": "Meu plano é dominar todos os reinos!",
+   "key": {
+    "reinos": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "orc",
+   "text": "Consegue compartilhar a tela?",
+   "key": {
+    "tela": "yellow"
+   },
+   "pause": 2.8
+  },
+  {
+   "voice": "espada",
+   "text": "Pagamento recusado.",
+   "key": {
+    "recusado": "red"
+   },
+   "pause": 2.4
+  },
+  {
+   "voice": "orc",
+   "text": "Caiu o sistema!",
+   "key": {
+    "sistema": "red"
+   },
+   "pause": 0.1
+  },
+  {
+   "voice": "goblin",
+   "text": "Eu não salvei!",
+   "key": {
+    "salvei": "red"
+   },
+   "pause": 0.1
+  },
+  {
+   "voice": "recepcionista",
+   "text": "Chama o TI!",
+   "key": {
+    "TI": "yellow"
+   },
+   "pause": 1.0,
+   "say": "Chama o tê í!",
+   "must": [
+    "chama"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Deixa eu ver isso aqui.",
+   "key": {
+    "ver": "yellow"
+   },
+   "pause": 2.4
+  },
+  {
+   "voice": "demonio",
+   "text": "Você resolveu em dez segundos um problema que temos há seiscentos anos!",
+   "key": {
+    "seiscentos": "yellow"
+   },
+   "pause": 0.3,
+   "must": [
+    "segundos"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Já tentou desligar e ligar?",
+   "key": {
+    "ligar": "green"
+   },
+   "pause": 1.2
+  },
+  {
+   "voice": "demonio",
+   "text": "Trabalhe pra mim. Dez mil moedas, remoto, férias e plano de saúde!",
+   "key": {
+    "remoto": "green"
+   },
+   "pause": 0.5,
+   "must": [
+    "moedas"
+   ]
+  },
+  {
+   "voice": "luna",
+   "text": "Mas ele é o vilão!",
+   "key": {
+    "vilão": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "O outro ofereceu pizza na sexta.",
+   "key": {
+    "pizza": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "pipo",
+   "text": "Eu negociei vale-alimentação.",
+   "key": {
+    "vale": "green"
+   },
+   "pause": 2.6,
+   "must": [
+    "negociei"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Consegue entrar numa call rapidinha?",
+   "key": {
+    "rapidinha": "red"
+   },
+   "pause": 2.6,
+   "say": "Consegue entrar numa cól rapidinha?",
+   "must": [
+    "rapidinha"
+   ]
+  },
+  {
+   "voice": "monstro",
+   "text": "Você está sem áudio.",
+   "key": {
+    "áudio": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "Nããão!",
+   "key": {
+    "Nããão": "red"
+   },
+   "pause": 0.3,
+   "say": "Nããããão!"
+  }
+ ]
+}

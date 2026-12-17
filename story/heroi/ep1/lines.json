@@ -1,0 +1,269 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "lines": [
+  {
+   "voice": "entrevistadora",
+   "text": "Então, Kai... qual é o seu maior defeito?",
+   "say": "Então, Cai... qual é o seu maior defeito?",
+   "key": {
+    "defeito": "yellow"
+   },
+   "pause": 0.6,
+   "must": [
+    "defeito"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Precisar... trabalhar.",
+   "key": {
+    "trabalhar": "red"
+   },
+   "pause": 2.8
+  },
+  {
+   "voice": "rei",
+   "text": "Finalmente! O herói escolhido pela profecia!",
+   "key": {
+    "profecia": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "voice": "kai",
+   "text": "É presencial? Na vaga dizia remoto.",
+   "key": {
+    "remoto": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "rei",
+   "text": "Tome! A espada sagrada dos seus ancestrais!",
+   "key": {
+    "espada": "yellow"
+   },
+   "pause": 2.2
+  },
+  {
+   "voice": "rei",
+   "text": "Sua missão: derrotar o Rei Demônio, salvar sete reinos e recuperar doze artefatos lendários!",
+   "key": {
+    "Demônio": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "kai",
+   "text": "E o salário?",
+   "key": {
+    "salário": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "voice": "rei",
+   "text": "Experiência.",
+   "key": {
+    "Experiência": "red"
+   },
+   "pause": 2.0
+  },
+  {
+   "voice": "rei",
+   "text": "E ambiente familiar!",
+   "key": {
+    "familiar": "yellow"
+   },
+   "pause": 1.6
+  },
+  {
+   "voice": "rei",
+   "text": "Contemple! Uma criatura lendária, capaz de destruir montanhas!",
+   "key": {
+    "montanhas": "yellow"
+   },
+   "pause": 2.6
+  },
+  {
+   "voice": "pipo",
+   "text": "Foi mal. Comi feijão.",
+   "key": {
+    "feijão": "green"
+   },
+   "pause": 0.9
+  },
+  {
+   "voice": "rei",
+   "text": "Agora, o teste de combate!",
+   "key": {
+    "combate": "red"
+   },
+   "pause": 3.6
+  },
+  {
+   "voice": "rei",
+   "text": "Uma técnica de combate jamais vista!",
+   "key": {
+    "jamais": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "Eu quase quebrei a coluna.",
+   "key": {
+    "coluna": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "pipo",
+   "text": "Finge que foi planejado.",
+   "key": {
+    "planejado": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "rei",
+   "text": "Seu equipamento, herói!",
+   "key": {
+    "equipamento": "yellow"
+   },
+   "pause": 4.6
+  },
+  {
+   "voice": "kai",
+   "text": "Esse vale-refeição venceu em mil e trezentos.",
+   "key": {
+    "venceu": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "luna",
+   "text": "Esse é o guerreiro que vai salvar o mundo?",
+   "key": {
+    "mundo": "blue"
+   },
+   "pause": 0.5
+  },
+  {
+   "voice": "kai",
+   "text": "Também estou preocupado.",
+   "key": {
+    "preocupado": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "voice": "rei",
+   "text": "Sua primeira missão: derrotar o terrível Dragão da Montanha!",
+   "key": {
+    "Dragão": "red"
+   },
+   "pause": 3.0
+  },
+  {
+   "voice": "kai",
+   "text": "Tem adicional de periculosidade?",
+   "key": {
+    "periculosidade": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "voice": "rei",
+   "text": "Tem pizza na sexta.",
+   "key": {
+    "pizza": "yellow"
+   },
+   "pause": 0.3,
+   "must": [
+    "pizza",
+    "sexta"
+   ],
+   "say": "Tem pizza... na sexta."
+  }
+ ],
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "entrevistadora": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.45
+  },
+  "comerciante": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.16,
+   "ex": 0.7
+  },
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "espada": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.3
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "orc": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.55
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  }
+ }
+}

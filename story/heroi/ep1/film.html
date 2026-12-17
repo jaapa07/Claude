@@ -1,0 +1,166 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · Ep 1</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { chunkCaptions, loadFonts } from '../../engine/stage.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, talker, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, itemCard, subtitle, txt, rrect, poly, blob, star } from '../anime.js';
+import { bedroom, laptopBack, callScreen, hall, banquet, debris, bigSword, scroll, flames, smoke, courtyard, statue, mountain, ICON } from '../sets.js';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+const T = window.TIMING, TK = talker(T);
+const bare = s => s.toLowerCase().replace(/[^\p{L}0-9]/gu, '');
+const w = (li, word, n = 0) => { let k = 0; for (const x of T.lines[li].words) if (bare(x.w) === bare(word) && k++ === n) return x.s; throw new Error(`"${word}" not in line ${li}`); };
+const L0 = i => T.lines[i].words[0].s, L1 = i => T.lines[i].end;
+const K = CAST, HY = (y, s = 1, chibi = 0) => y - lerp(437, 263, chibi) * s;     // head centre of a person standing at y
+const SH = [], at = (t0, f) => SH.push([t0, f]);
+const LOGO = (t) => { c.save(); c.globalAlpha = 0.92; rrect(c, 36, 96, 560, 92, 20, 'rgba(14,12,24,0.78)', 0); txt(c, 'O HERÓI QUE SÓ QUERIA UM EMPREGO', 316, 128, 34, '#ffcc33', { stroke: 0 }); txt(c, 'EPISÓDIO 1 · A PIOR ENTREVISTA DO MUNDO', 316, 166, 24, '#ffffff', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); };
+let FX = [];                         // screen-space effects of this frame, set by the shot
+// ================= shots =================
+// --- the interview ---
+const interviewer = (expr) => (cc) => { cc.fillStyle = '#3a4660'; cc.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) rrect(cc, 110 + i * 70, 420, 54, 160, 4, ['#e2483a', '#3a8ee8', '#ffcc33', '#2fb36a', '#7b3fb8', '#f4f1ea'][i], 4); rrect(cc, 90, 580, 460, 24, 4, '#6a4a2a', 5); };
+const selfKai = (t, expr) => (cc, x, y) => { person(cc, K.kai, { x, y: y + 120, s: 0.62, expr, t, headTilt: expr === 'sleep' ? 0.35 : 0 }); };
+at(0, (t, u) => { c.fillStyle = '#14121c'; c.fillRect(0, 0, W, H);
+  cam(c, { x: 540, y: 960, z: lerp(1.0, 1.08, ease(u / 3)) }, () => callScreen(c, 50, 300, 980, 1180, t, (cc) => { interviewer()(cc); person(cc, K.entrevistadora, { x: 420, y: 1900, s: 2.4, expr: 'neutral', talk: TK('entrevistadora', t), t, look: [0.2, 0] }); }, selfKai(t, 'sleep')));
+  for (let i = 0; i < 3; i++) { const a = (t * 0.7 + i / 3) % 1; txt(c, 'z', 900 + a * 60, 1150 - a * 200, 50 + 40 * a, '#ffffff', { stroke: 8 }); } });
+at(L0(1) - 0.15, (t, u) => { bedroom(c, t); cam(c, { x: 540, y: HY(1330, 1.2) + 60, z: 2.0 }, () => { bedroom(c, t); person(c, K.kai, { x: 540, y: 1330, s: 1.2, expr: 'sleep', talk: TK('kai', t) * 0.6, t, headTilt: 0.3 + 0.05 * Math.sin(t * 2), armL: [0.9, 1.6], armR: [0.9, 1.6] }); laptopBack(c, 540, 1330); }); });
+at(L1(1) + 0.5, (t, u) => { cam(c, { x: 540, y: 960, z: 1.12 }, () => callScreen(c, 50, 300, 980, 1180, t, (cc) => { interviewer()(cc); person(cc, K.entrevistadora, { x: 420, y: 1900, s: 2.4, expr: 'dead', t, sweat: clamp(u * 2) }); }, selfKai(t, 'sleep'))); pop(c, '...', u, { y: 520, size: 200, col: '#ffffff', life: 1.2 }); });
+at(L1(1) + 1.4, (t, u) => { const k = clamp(u / 1.3);       // the screen glows and swallows him
+  cam(c, { x: 540, y: 1000, z: 1.0, ...shake(t, 6 * k) }, () => { bedroom(c, t); const pull = ease(clamp((u - 0.5) / 0.8));
+    person(c, K.kai, { x: lerp(540, 540, pull), y: lerp(1330, 1050, pull), s: lerp(1.2, 0.05, pull), rot: pull * 9, expr: u > 0.25 ? 'shock' : 'sleep', t, armL: [2.6, 0.3], armR: [2.6, 0.3], squash: -0.3 * pull, wind: 1 });
+    laptopBack(c, 540, 1330, k); });
+  c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(160,220,255,${0.5 * k})`; c.beginPath(); c.arc(540, 960, 200 + 900 * k, 0, 7); c.fill(); c.restore();
+  speedLines(c, t, 540, 960, `rgba(220,245,255,${0.8 * k})`, 110, 200); pop(c, 'SHLUUURP!', u - 0.5, { y: 520, size: 160, col: '#8fe0ff', life: 1.1 }); impact(c, (u - 1.15) * 5); });
+// --- the throne hall ---
+const ReiAt = (x, y, o = {}) => person(c, K.rei, Object.assign({ x, y, s: 1.05, t: o.t, talk: TK('rei', o.t) }, o));
+at(L0(2) - 0.55, (t, u) => { const fall = clamp(u / 0.35), hit = u - 0.35;
+  cam(c, { x: 540, y: 1180, z: 1.0, ...shake(t, hit > 0 ? 22 * Math.exp(-hit * 5) : 0) }, () => { hall(c, t);
+    ReiAt(560, 1340, { t, expr: hit > 0 ? 'sparkle' : 'shock', armL: [2.7, 0.2], armR: [2.7, 0.2] }); banquet(c, t, hit > 0 ? 1 : 0);
+    if (hit < 0) person(c, K.kai, { x: 500, y: lerp(-300, 1330, fall * fall), s: 1, rot: 3.1, expr: 'shock', t, armL: [2.8, 0], armR: [2.8, 0] });
+    else { person(c, K.kai, { x: 780, y: 1318, s: 1, rot: -1.57, expr: 'dead', t, squash: hit < 0.2 ? 0.2 : 0 }); debris(c, t, clamp(hit * 1.2), 520, 1300); } });
+  if (hit > 0) { impact(c, 1 - hit * 6); pop(c, 'CRASH!!', hit, { y: 560, size: 190, col: '#ff8a3d' }); } });
+at(w(2, 'herói') - 0.1, (t, u) => { c.fillStyle = '#2a1830'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(255,214,90,0.55)', 80, 260);
+  cam(c, { x: 560, y: HY(1340, 1.05) + 120, z: lerp(2.0, 2.2, u / 2) }, () => ReiAt(560, 1340, { t, expr: 'sparkle', armL: [2.7, 0.2], armR: [2.7, 0.2] })); sparkles(c, t, 540, 800, 420, 14); });
+at(L0(3) - 0.1, (t, u) => { cam(c, { x: 560, y: HY(1330) + 30, z: 2.0 }, () => { hall(c, t); banquet(c, t, 1); person(c, K.kai, { x: 560, y: 1335, s: 1, expr: 'tired', talk: TK('kai', t), t, look: [-0.3, 0],
+    hold: (cc, hr) => { blob(cc, -10, HY(0) - 70, 40, 24, '#c97a3a'); blob(cc, 32, HY(0) - 72, 12, 14, '#f4efe6', 4); } }); }); });
+at(L0(4) - 0.1, (t, u) => { cam(c, { x: 540, y: 1260, z: 1.05 }, () => { hall(c, t); banquet(c, t, 1);
+  ReiAt(730, 1760, { t, expr: 'happy', armL: [1.4, -0.2], armR: [1.4, -0.2], hold: (cc, hr, hl) => bigSword(cc, (hr[0] + hl[0]) / 2 - 40, hr[1], -1.57, 0.9) });
+  person(c, K.kai, { x: 280, y: 1760, s: 1, expr: 'shock', t, sweat: clamp(u), look: [0.5, -0.4] }); }); });
+at(w(4, 'espada') + 0.25, (t, u) => { const tip = ease(clamp((u - 0.9) / 0.45)), down = u > 1.35;
+  cam(c, { x: 450, y: 1280, z: 1.15, ...shake(t, down ? 18 * Math.exp(-(u - 1.35) * 6) : 3 * (u < 0.9 ? 1 : 0)) }, () => { hall(c, t); banquet(c, t, 1);
+    ReiAt(760, 1760, { t, expr: 'happy', armL: [0.3, 0.1], armR: [0.3, 0.1] });
+    if (!down) person(c, K.kai, { x: 380 + Math.sin(t * 40) * 4, y: 1760, s: 1, expr: 'panic', t, sweat: 1, armL: [2.9, 0.1], armR: [2.9, 0.1], squash: 0.05 * Math.sin(t * 30), hold: (cc, hr, hl) => bigSword(cc, (hr[0] + hl[0]) / 2, hr[1] + 30, tip * 1.4, 0.95) });
+    else { person(c, K.kai, { x: 380, y: 1760, s: 1, squash: 0.55, expr: 'dead', t }); bigSword(c, 330, 1700, 1.45, 0.95); } });
+  if (down) pop(c, 'PLOFT!', u - 1.35, { y: 600, size: 190, col: '#ffcc33' }); });
+// --- the mission, the salary ---
+const missionShot = (t) => { const u = t - L0(5) + 0.1; const k = clamp(u / 4);
+  cam(c, { x: 540, y: lerp(900, 1250, ease(k)), z: 1.0 }, () => { hall(c, t);
+    scroll(c, 540, 300, clamp(u / 1.2), [['MISSÕES DO HERÓI', '#8e1b28', 62], ['• Derrotar o Rei Demônio'], ['• Salvar 7 reinos'], ['• Recuperar 12 artefatos'], ['• Levar o lixo pra fora'], ['• Bater meta do trimestre'], ['• Trazer café pro rei'], ['• ...'], ['(continua no verso)', '#8a6a4a', 40]], { h: 1000 });
+    ReiAt(820, 1900, { t, expr: 'happy', armL: [0.3, 0.1], armR: [2.2, 0.4] }); person(c, K.kai, { x: 230, y: 1900, s: 1, expr: 'dead', t, sweat: clamp(u / 2) }); }); };
+at(L0(5) - 0.1, (t) => missionShot(t));
+at(w(5, 'sete') - 0.05, (t, u) => { c.fillStyle = '#e9e2f5'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: HY(1700) + 60, z: lerp(2.0, 2.4, u) }, () => person(c, K.kai, { x: 540, y: 1700, s: 1, expr: 'shock', t, sweat: 1, look: [0, -0.6] })); pop(c, '7?!', u, { x: 820, y: 560, size: 150, col: '#ff5a4f', life: 1 }); });
+at(w(5, 'recuperar') - 0.05, (t) => missionShot(t));
+at(w(5, 'artefatos') + 0.05, (t, u) => { c.fillStyle = '#2a1830'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: HY(1700) + 60, z: 2.3 }, () => person(c, K.kai, { x: 540, y: 1700, s: 1, expr: 'dead', t, gloom: 1, sweat: 1 })); pop(c, '12?!', u, { x: 820, y: 560, size: 150, col: '#ff5a4f', life: 1 }); });
+at(L0(6) - 0.1, (t, u) => { c.fillStyle = '#101020'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(255,255,255,0.35)', 60, 380);
+  cam(c, { x: 540, y: HY(1400) + 20, z: lerp(2.0, 2.6, ease(u / 1.2)) }, () => person(c, K.kai, { x: 540, y: 1400, s: 1, expr: 'determined', talk: TK('kai', t), t, wind: 1 })); });
+at(L0(7) - 0.05, (t, u) => { c.fillStyle = '#f4e6c0'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 460, 16, '#ffcc33');
+  cam(c, { x: 560, y: HY(1340, 1.05) + 120, z: 2.3 }, () => ReiAt(560, 1340, { t, expr: 'happy', armL: [0.4, 0.2], armR: [2.4, 0.5] })); });
+at(L1(7) + 0.25, (t, u) => { c.fillStyle = '#d9d9d9'; c.fillRect(0, 0, W, H);       // Kai turns to stone
+  cam(c, { x: 540, y: HY(1400) + 20, z: 2.4 }, () => { c.save(); c.filter = 'grayscale(1) contrast(1.2)'; person(c, K.kai, { x: 540, y: 1400, s: 1, expr: 'dead', t: 0, gloom: 1 }); c.restore(); });
+  c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.moveTo(420, 600); c.lineTo(470, 700); c.lineTo(440, 780); c.lineTo(500, 900); c.stroke(); pop(c, 'CRACK', u, { y: 1200, size: 120, col: '#ffffff', rot: 0.1 }); });
+at(L1(7) + 0.85, (t, u) => { const run = clamp(u / 1.05), slam = u > 0.8;
+  cam(c, { x: lerp(200, -500, ease(clamp(u / 0.8))), y: 1100, z: 1.0, ...shake(t, slam ? 16 * Math.exp(-(u - 0.8) * 6) : 0) }, () => { hall(c, t, { doorOpen: slam ? 0 : 1 - ease(clamp((u - 0.55) / 0.25)) });
+    for (const [gx, f] of [[-700, false], [-300, true]]) person(c, K.guarda, { x: slam ? (f ? -420 : -580) : gx, y: 1210, s: 1, expr: 'neutral', t, flip: f, armL: [1.3, 0.3], armR: [1.3, 0.3] });
+    person(c, K.kai, { x: lerp(300, -470, run), y: 1500 - Math.abs(Math.sin(t * 22)) * 30, s: 1, chibi: 1, expr: slam ? 'dead' : 'panic', t, sweat: 1, squash: slam ? 0.3 : 0, armL: [2.2 + Math.sin(t * 22), 0.3], armR: [2.2 - Math.sin(t * 22), 0.3], legL: [0.6 * Math.sin(t * 22), 0.5], legR: [-0.6 * Math.sin(t * 22), 0.5] }); });
+  if (!slam) flowLines(c, t, 'rgba(255,255,255,0.6)', -1); else pop(c, 'BAM!!', u - 0.8, { y: 600, size: 200, col: '#ff5a4f' }); });
+at(L0(8) - 0.1, (t, u) => { cam(c, { x: 560, y: HY(1340, 1.05) + 120, z: 2.0 }, () => { hall(c, t); ReiAt(560, 1340, { t, expr: 'happy', blush: true, armL: [2.4, 0.4], armR: [2.4, 0.4] }); }); sparkles(c, t, 540, 800, 400, 10); });
+at(L1(8) + 0.15, (t, u) => { cam(c, { x: -500, y: 900, z: 1.45 }, () => { hall(c, t);
+    for (const [gx, f] of [[-640, false], [-360, true]]) person(c, K.guarda, { x: gx, y: 1210, s: 1, expr: 'sad', gloom: 1, t, flip: f, sweat: 0.8, headTilt: f ? 0.15 : -0.15 }); });
+  c.fillStyle = 'rgba(30,20,70,0.35)'; c.fillRect(0, 0, W, H); pop(c, 'socorro', u - 0.3, { y: 520, size: 80, col: '#b8c2ff', rot: 0.04, life: 1.3 }); });
+// --- Pipo ---
+at(L0(9) - 0.1, (t, u) => { const k = clamp(u / 1.5); c.fillStyle = '#1a1020'; c.fillRect(0, 0, W, H);
+  cam(c, { x: 540, y: 1100, z: lerp(1.0, 1.25, ease(u / 4)), ...shake(t, 5 * k) }, () => { hall(c, t); c.fillStyle = `rgba(20,10,30,${0.5 * k})`; c.fillRect(-2000, -1000, 5000, 4000);
+    flames(c, t, 540, 1500, k * 1.4); c.save(); c.globalAlpha = 0.85; c.filter = 'brightness(0)'; person(c, K.pipo, { x: 540, y: 1380, s: 1.3, t, fly: 60 + 40 * k }); c.restore();
+    ReiAt(900, 1800, { t, expr: 'sparkle', armL: [2.6, 0.2], armR: [2.6, 0.2] }); });
+  speedLines(c, t, 540, 900, `rgba(255,220,120,${0.6 * k})`, 90, 300); });
+at(w(9, 'capaz') - 0.15, (t, u) => { c.fillStyle = '#2a1020'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 900, 'rgba(255,214,90,0.6)', 90, 300);
+  cam(c, { x: 540, y: 1000, z: lerp(1.25, 1.4, u / 3) }, () => { flames(c, t, 540, 1500, 0.6); person(c, K.pipo, { x: 540, y: 1380, s: 1.3, t, fly: 100, expr: 'sparkle', arms: [2.4, 2.4] }); });
+  sparkles(c, t, 540, 900, 380, 16); impact(c, 1 - u * 4); });
+at(L1(9) + 0.05, (t, u) => { const inh = ease(clamp(u / 0.9)), puff = u > 0.9 && u < 1.6, burp = u > 1.75;
+  cam(c, { x: 540, y: 1120, z: 1.65 }, () => { hall(c, t); person(c, K.pipo, { x: 540, y: 1460, s: 1.3, t, fly: 60, expr: burp ? 'happy' : inh < 1 ? 'determined' : 'shock', squash: -0.12 * inh * (puff || burp ? 0 : 1), blush: burp });
+    if (puff) smoke(c, 540, 1000 - (u - 0.9) * 120, 26 + (u - 0.9) * 20, 1 - (u - 0.9)); });
+  pop(c, 'puf', u - 0.9, { y: 620, size: 90, col: '#dddddd', rot: 0.1, life: 0.8 }); pop(c, 'BUUURP', u - 1.75, { y: 620, size: 170, col: '#86d84a', rot: -0.05 }); });
+at(L0(10) - 0.05, (t, u) => { cam(c, { x: 540, y: 1080, z: 2.0 }, () => { hall(c, t); person(c, K.pipo, { x: 540, y: 1460, s: 1.3, t, fly: 60, expr: 'happy', blush: true, talk: TK('pipo', t), arms: [1.2, 2.6] }); }); });
+at(L1(10) + 0.3, (t, u) => { c.fillStyle = '#e8e8e8'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: HY(1400) + 20, z: 2.5 }, () => person(c, K.kai, { x: 540, y: 1400, s: 1, expr: 'dead', t, sweat: 1 })); });
+// --- the combat test ---
+const KN = { x: -380 };
+at(L0(11) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.0 }, () => { courtyard(c, t, 0.3); statue(c, 760, 1500, 0);
+  person(c, K.rei, { x: 900, y: 1650, s: 1.05, t, expr: 'determined', talk: TK('rei', t), armR: [2.0, 0.1] }); person(c, K.kai, { x: 450, y: 1700, s: 1, expr: 'tired', t }); person(c, K.pipo, { x: 220, y: 1600, s: 0.6, t, fly: 80, expr: 'neutral' }); }); });
+at(L1(11) + 0.25, (t, u) => { const step = Math.floor(u * 2.2), sh = 16 * Math.exp(-((u * 2.2) % 1) * 6);
+  cam(c, { x: 540, y: 1150, z: 1.0, ...shake(t, sh) }, () => { courtyard(c, t, 0.3); statue(c, 760, 1500, 0);
+    person(c, K.cavaleiro, { x: lerp(-300, 220, clamp(u / 1.2)), y: 1720, s: 1.9, t, expr: 'neutral', armR: [0.4, 0.2], legL: [0.25 * Math.sin(u * 7), 0.2], legR: [-0.25 * Math.sin(u * 7), 0.2], hold: (cc, hr) => bigSword(cc, hr[0], hr[1], 0.3, 0.6) });
+    person(c, K.kai, { x: 520, y: 1700, s: 1, chibi: 1, expr: 'panic', t, sweat: 1, armL: [2.8, 0.2], armR: [2.8, 0.2] }); });
+  pop(c, 'TUM', (u * 2.2) % 1, { y: 560, size: 120, col: '#ffffff', life: 0.5 }); });
+at(L1(11) + 1.35, (t, u) => { const run = clamp(u / 0.6), trip = u > 0.6, slide = clamp((u - 0.6) / 0.3), fall = ease(clamp((u - 1.0) / 0.45)), crash = u - 1.45;
+  cam(c, { x: 560, y: 1200, z: 0.95, ...shake(t, crash > 0 ? 28 * Math.exp(-crash * 4) : 0) }, () => { courtyard(c, t, crash > 0 ? 0.3 : 0.3);
+    const kx = crash > 0 ? 220 : 220; person(c, K.cavaleiro, { x: kx, y: 1720, s: 1.9, t, expr: 'neutral', squash: crash > 0 ? 0.75 : 0, armL: [1.0, 0.3], armR: [1.0, 0.3] });
+    statue(c, 760, 1500, fall);
+    if (!trip) person(c, K.kai, { x: lerp(520, 640, run), y: 1700, s: 1, chibi: 1, expr: 'panic', t, sweat: 1, armL: [2.2 + Math.sin(t * 22), 0.3], armR: [2.2 - Math.sin(t * 22), 0.3], legL: [0.6 * Math.sin(t * 22), 0.5], legR: [-0.6 * Math.sin(t * 22), 0.5] });
+    else person(c, K.kai, { x: lerp(820, 900, slide), y: 1700, s: 1, chibi: 1, rot: -1.5, expr: 'shock', t, armL: [2.8, 0], armR: [2.8, 0] });
+    if (crash > 0) smoke(c, 300, 1650, 110 + 80 * crash, clamp(1 - crash * 0.7)); });
+  if (trip && u < 1.0) pop(c, 'TOINC', u - 0.88, { y: 600, size: 110, col: '#ffcc33', life: 0.5 });
+  if (crash > 0) { impact(c, 1 - crash * 5); pop(c, 'CRAAASH!!', crash, { y: 560, size: 180, col: '#ff8a3d' }); } });
+at(L0(12) - 0.1, (t, u) => { cam(c, { x: 540, y: 960, z: 1.0 }, () => { courtyard(c, t, 1); }); cam(c, { x: 540, y: HY(1700, 1.05) + 200, z: 1.6 }, () => person(c, K.rei, { x: 540, y: 1700, s: 1.05, t, expr: 'sparkle', talk: TK('rei', t), armL: [2.7, 0.2], armR: [2.7, 0.2] }));
+  sparkles(c, t, 540, 900, 420, 12); pop(c, 'ÊÊÊÊ!', u, { y: 380, size: 120, col: '#4fe08a', life: 1.5 }); });
+at(L0(13) - 0.1, (t, u) => { cam(c, { x: 640, y: 1640, z: 2.0 }, () => { courtyard(c, t, 1); statue(c, 760, 1500, 1); person(c, K.kai, { x: 900, y: 1700, s: 1, chibi: 1, rot: -1.5, expr: 'cry', open: true, talk: TK('kai', t), t, sweat: 1 }); }); });
+at(L0(14) - 0.1, (t, u) => { cam(c, { x: 640, y: 1600, z: 2.0 }, () => { courtyard(c, t, 1); person(c, K.kai, { x: 900, y: 1700, s: 1, chibi: 1, rot: -1.5, expr: 'dead', t, sweat: 1 }); person(c, K.pipo, { x: 560, y: 1640, s: 0.55, t, fly: 40, expr: 'smug', talk: TK('pipo', t) }); }); });
+// --- the equipment ---
+const ITEMS = [['ESPADA ENFERRUJADA', 'ATAQUE +1 · TÉTANO +99', ICON.sword], ['ESCUDO DE MADEIRA', 'DEFESA: 2 · ACEITA CUPIM', ICON.shield], ['ARMADURA INFANTIL', 'TAMANHO 6 ANOS', ICON.armor], ['VALE-REFEIÇÃO', 'VALIDADE: ANO 1300', ICON.voucher]];
+const kitKai = (n) => ({ hold: (cc, hr, hl) => { if (n >= 1) { cc.save(); cc.translate(hr[0], hr[1]); cc.scale(0.4, 0.4); bigSword(cc, 0, 0, 0.4, 1, true); cc.restore(); } if (n >= 2) { cc.save(); cc.translate(hl[0], hl[1]); cc.scale(0.7, 0.7); ICON.shield(cc); cc.restore(); } },
+  outfit: n >= 3 ? (cc, o) => poly(cc, [[-34, o.neckY + 30], [34, o.neckY + 30], [28, o.neckY + 90], [0, o.neckY + 100], [-28, o.neckY + 90]], '#c9d3e2', 5) : null });
+at(L0(15) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.0 }, () => { hall(c, t); ReiAt(760, 1760, { t, expr: 'happy', armL: [2.5, 0.3], armR: [2.5, 0.3] }); person(c, K.kai, { x: 330, y: 1760, s: 1, expr: 'tired', t }); }); });
+const tItems = L1(15) + 0.15, dI = (L0(16) - 0.1 - tItems) / 4;
+at(tItems, (t, u) => { const n = Math.min(4, 1 + Math.floor(u / dI));
+  cam(c, { x: 540, y: HY(1700) + 260, z: 1.45 }, () => { hall(c, t); person(c, K.kai, Object.assign({ x: 540, y: 1700, s: 1, expr: 'dead', t, sweat: n / 4, armL: [0.6, 0.6], armR: [0.6, 0.6] }, kitKai(n))); });
+  const i = n - 1; itemCard(c, (u - i * dI) * 1.6, ITEMS[i][0], ITEMS[i][1], ITEMS[i][2]); });
+at(L0(16) - 0.1, (t, u) => { cam(c, { x: 540, y: HY(1700) + 60, z: 2.1 }, () => { hall(c, t); person(c, K.kai, Object.assign({ x: 540, y: 1700, s: 1, expr: 'tired', vein: true, talk: TK('kai', t), t, armL: [0.6, 0.6], armR: [1.6, 1.3] }, kitKai(3), { hold: (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1] - 30); cc.scale(0.6, 0.6); ICON.voucher(cc); cc.restore(); } })); }); });
+// Luna enters
+at(L0(17) - 0.35, (t, u) => { const k = easeOut(clamp(u / 0.5)); c.fillStyle = '#1b2440'; c.fillRect(0, 0, W, H); flowLines(c, t, 'rgba(180,220,255,0.35)', 1);
+  cam(c, { x: 540, y: HY(1700) + 180, z: lerp(1.3, 1.6, ease(u / 3)) }, () => person(c, K.luna, { x: lerp(1300, 540, k), y: 1700, s: 1.05, expr: 'angry', talk: TK('luna', t), t, look: [-0.5, 0], wind: 1 }));
+  sparkles(c, t, 540, 800, 380, 8, '#bfe6ff'); if (u < 0.6) pop(c, 'SHIIIN', u, { y: 420, size: 110, col: '#bfe6ff', life: 0.9 }); });
+at(L0(18) - 0.1, (t, u) => { c.fillStyle = '#e9e2f5'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => person(c, K.kai, Object.assign({ x: 540, y: 1700, s: 1, expr: 'sad', gloom: 0.7, talk: TK('kai', t), t, sweat: 1 }, kitKai(3)))); });
+// --- the first mission ---
+at(L0(19) - 0.1, (t, u) => { cam(c, { x: 560, y: HY(1340, 1.05) + 140, z: lerp(1.6, 2.1, ease(u / 3)) }, () => { hall(c, t); ReiAt(560, 1340, { t, expr: 'determined', armR: [1.7, 0.1], armL: [0.3, 0.1] }); }); vignette(c, 0.8, '120,0,0'); });
+at(w(19, 'Dragão') - 0.1, (t, u) => { cam(c, { x: 540, y: 900, z: lerp(1.0, 1.15, u / 3), ...shake(t, 12) }, () => mountain(c, t)); pop(c, 'ROOOAAAR!!', u - 0.4, { y: 420, size: 150, col: '#ff5a2a', life: 1.6 }); });
+at(L1(19) + 1.7, (t, u) => { c.fillStyle = '#2a1a12'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: 900, z: 1.0 }, () => scroll(c, 540, 260, clamp(u / 0.6), [['MISSÃO Nº 1', '#8e1b28', 66], ['Dragão da Montanha', '#4a2a1a', 56], ['Perigo: EXTREMO', '#c8372d', 52], ['Mortalidade: 97%', '#4a2a1a', 46], ['', ''], ['RECOMPENSA:', '#4a2a1a', 56], ['3 MOEDAS DE COBRE', '#c8372d', 74]], { h: 860, gap: 100 }));
+  for (let i = 0; i < 3; i++) blob(c, 400 + i * 140, 1250, 46, 46, '#c77a3a', 7); pop(c, '3?!', u - 0.6, { x: 860, y: 1400, size: 130, col: '#ff5a4f', life: 1.2 }); });
+at(L0(20) - 0.1, (t, u) => { cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => { hall(c, t); person(c, K.kai, Object.assign({ x: 540, y: 1700, s: 1, expr: 'determined', sweat: 1, talk: TK('kai', t), t }, kitKai(3))); }); });
+at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#fff0c8'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 420, 14, '#ffcc33');
+  cam(c, { x: 560, y: HY(1340, 1.05) + 140, z: 2.0 }, () => ReiAt(560, 1340, { t, expr: 'happy', armL: [0.3, 0.1], armR: [1.9, 0.9], hold: (cc, hr) => { poly(cc, [[hr[0], hr[1]], [hr[0] + 120, hr[1] - 40], [hr[0] + 110, hr[1] + 60]], '#ffcc5a', 6); for (const [a, b] of [[40, 0], [80, 0], [70, 30]]) blob(cc, hr[0] + a, hr[1] + b, 11, 11, '#d6392c', 3); } })); });
+const tF = L1(21) + 0.3;
+at(tF, (t, u) => { c.fillStyle = '#20202a'; c.fillRect(0, 0, W, H); speedLines(c, 1, 540, 860, 'rgba(255,255,255,0.4)', 70, 340);
+  cam(c, { x: 540, y: HY(1700) + 60, z: 2.5 }, () => person(c, K.kai, Object.assign({ x: 540, y: 1700, s: 1, expr: 'cry', t: 0.3, gloom: 0.6, sweat: 1, vein: true }, kitKai(3)))); });
+// ================= runner =================
+SH.sort((a, b) => a[0] - b[0]);
+const CHUNKS = chunkCaptions(T); window.CHUNKS = CHUNKS; window.TOTAL = Math.ceil(tF + 4.6);
+function frame(t) { let i = 0; while (i + 1 < SH.length && t >= SH[i + 1][0]) i++; c.save(); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); SH[i][1](t, t - SH[i][0]); c.restore(); }
+window.seek = t => {
+  if (t >= tF) {   // the freeze frame: sepia, and the "continua" banner
+    frame(tF + 0.01); c.save(); c.filter = 'sepia(0.85) contrast(1.15) saturate(1.2)'; c.drawImage(canvas, 0, 0); c.restore(); LOGO(t);
+    const k = easeOut(clamp((t - tF - 0.25) / 0.45)); c.save(); c.translate(lerp(-900, 0, k), 0);
+    poly(c, [[40, 1430], [700, 1430], [800, 1520], [700, 1610], [40, 1610]], '#f2c230', 10); txt(c, 'CONTINUA', 380, 1522, 110, OL, { stroke: 0 }); c.restore();
+    const k2 = clamp((t - tF - 0.9) / 0.4); c.save(); c.globalAlpha = k2; txt(c, '— SE ELE NÃO PEDIR DEMISSÃO.', 540, 1700, 56, '#ffffff', { stroke: 10 }); c.restore();
+    return; }
+  frame(t); LOGO(t);
+  const ch = CHUNKS.find(x => t >= x.s && t < x.e); if (ch) subtitle(c, ch, T.lines[ch.li].voice);
+};
+await loadFonts(); await document.fonts.load('700 40px "JetBrains Mono"');
+window.seek(0); window.READY = true;
+</script>
+</body></html>

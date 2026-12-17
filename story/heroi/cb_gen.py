@@ -1,0 +1,37 @@
+"""cb_gen.py PART : Chatterbox (MIT) voices for every line of PART/lines.json -> PART/vo/lineNN.wav.
+lines.json "cb_voices": {name: {"ref": "path or null (default voice)", "pitch": 1.0, "ex": 0.5}}; a line's "voice" picks one.
+Up to 4 takes per line, kept when faster-whisper hears the line's "must" words (default: the key words). Existing wavs are skipped."""
+import sys, os, json, subprocess, re, torch, torchaudio
+part = sys.argv[1]; spec = json.load(open(os.path.join(part, "lines.json"))); VO = spec["cb_voices"]
+FW = os.environ.get("FW", "/tmp/claude-0/s/148882327810/scratchpad/fw/bin/python")
+os.makedirs(os.path.join(part, "vo"), exist_ok=True)
+from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+CHK = """
+import sys, soundfile as sf, numpy as np
+from math import gcd
+from scipy.signal import resample_poly
+from faster_whisper import WhisperModel
+M = WhisperModel('small', device='cpu', compute_type='int8')
+for p in sys.argv[1:]:
+    a, sr = sf.read(p); g = gcd(16000, sr)
+    s, _ = M.transcribe(resample_poly(a, 16000 // g, sr // g).astype(np.float32), language='pt')
+    print(' '.join(x.text.strip() for x in s), flush=True)"""
+norm = lambda s: re.sub(r"[^\w ]", "", s.lower())
+for i, L in enumerate(spec["lines"]):
+    out = os.path.join(part, "vo", f"line{i:02d}.wav")
+    if os.path.exists(out): continue
+    v = VO[L.get("voice", "kai")]; say = L.get("say", L["text"]); must = [norm(x) for x in L.get("must", list(L.get("key", {}).keys()))]
+    takes = []
+    for k in range(4):
+        torch.manual_seed(100 + 17 * i + k)
+        kw = {"audio_prompt_path": os.path.join(part, "..", v["ref"])} if v.get("ref") else {}
+        w = m.generate(say, language_id="pt", exaggeration=v.get("ex", 0.5) + [0, 0.1, -0.05, 0.15][k], cfg_weight=v.get("cfg", 0.5), **kw)
+        p = os.path.join(part, "vo", f"_take{i:02d}_{k}.wav"); torchaudio.save(p, w.cpu(), m.sr)
+        r = subprocess.run([FW, "-c", CHK, p], capture_output=True, text=True).stdout.strip()
+        ok = all(x in norm(r) for x in must); takes.append((ok, p)); print(f"line {i:2d} take {k} {w.shape[-1] / m.sr:5.2f}s {'OK ' if ok else '-- '} {r}", flush=True)
+        if ok: break
+    p = next((p for ok, p in takes if ok), takes[0][1]); pt = v.get("pitch", 1.0); sr = m.sr
+    af = f"asetrate={int(sr * pt)},aresample={sr},atempo={1 / pt * v.get('tempo', 1.0):.4f}" if pt != 1 else f"atempo={v.get('tempo', 1.0)}"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", af + ",silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse", out], check=True)
+    for _, q in takes: os.remove(q)

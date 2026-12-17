@@ -1,0 +1,21 @@
+[
+ {"at": 0, "mood": "comic"},
+ {"at": "quilômetros@1+0.6", "mood": "silence"},
+ {"at": "falou@2-1.0", "mood": "sad"},
+ {"at": "reta@3+0.3", "mood": "epic"},
+ {"at": "Psiu@4-0.2", "mood": "comic"},
+ {"at": "período@6-0.5", "mood": "tension"},
+ {"at": "comprei@7", "mood": "sad"},
+ {"at": "Corram@8", "mood": "epic"},
+ {"at": "Você@9", "mood": "comic"},
+ {"at": "Vocês@11-1.2", "mood": "tension"},
+ {"at": "banco@11+0.4", "mood": "silence"},
+ {"at": "Financiei@12", "mood": "comic"},
+ {"at": "Deixa@15", "mood": "epic"},
+ {"at": "Consegui@16", "mood": "comic"},
+ {"at": "meses@17+0.4", "mood": "sad"},
+ {"at": "Tome@18", "mood": "comic"},
+ {"at": "Herói@19-0.4", "mood": "tension"},
+ {"at": "fintech@21+0.4", "mood": "epic"},
+ {"at": "pessoal@22+0.4", "mood": "cliff"}
+]

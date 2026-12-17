@@ -1,0 +1,31 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": 0.4, "type": "rumble", "vol": 0.7},
+  {"at": "quinta@2+0.4", "type": "click", "vol": 0.6},
+  {"at": "planilha@4", "type": "sting", "vol": 0.4},
+  {"at": "mutado@7", "type": "click", "vol": 0.6},
+  {"at": "tela@9+0.6", "type": "hiss", "vol": 0.5},
+  {"at": "tela@9+1.1", "type": "whoosh", "vol": 0.9},
+  {"at": "tela@9+1.5", "type": "hit", "vol": 0.7},
+  {"at": "tela@9+1.9", "type": "hit", "vol": 0.7},
+  {"at": "Pagamento@10-0.2", "type": "alarm", "vol": 0.3},
+  {"at": "recusado@10+0.8", "type": "whoosh", "vol": 0.7},
+  {"at": "recusado@10+1.4", "type": "knock", "vol": 0.9},
+  {"at": "recusado@10+1.75", "type": "click", "vol": 0.8},
+  {"at": "aqui@14+0.4", "type": "tick", "vol": 0.6},
+  {"at": "aqui@14+1.0", "type": "tick", "vol": 0.6},
+  {"at": "aqui@14+1.6", "type": "tick", "vol": 0.6},
+  {"at": "aqui@14+2.1", "type": "victory", "vol": 0.5},
+  {"at": "ligar@16+0.5", "type": "thud", "vol": 0.7},
+  {"at": "saúde@17+0.2", "type": "applause", "vol": 0.4},
+  {"at": "vilão@18-0.4", "type": "sting", "vol": 0.5},
+  {"at": "negociei@20+1.3", "type": "whoosh", "vol": 0.5},
+  {"at": "Consegue@21-0.3", "type": "click", "vol": 0.7},
+  {"at": "rapidinha@21+1.0", "type": "whoosh", "vol": 0.8},
+  {"at": "rapidinha@21+1.5", "type": "drip", "vol": 0.9},
+  {"at": "rapidinha@21+2.0", "type": "rumble", "vol": 0.8},
+  {"at": "Nããão@23+0.4", "type": "boom", "vol": 0.8}
+ ]
+}
