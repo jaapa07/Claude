@@ -1,0 +1,209 @@
+{
+ "engine": "omnivoice",
+ "voice": "pm_alex",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_voices": {
+  "leo": "male, young adult, moderate pitch",
+  "valdir": "male, elderly, low pitch"
+ },
+ "lines": [
+  {
+   "text": "Imagine que você acabou de mandar um áudio de quatro minutos xingando o seu chefe.",
+   "key": {
+    "xingando": "red"
+   },
+   "pause": 0.2
+  },
+  {
+   "text": "No grupo da empresa.",
+   "key": {
+    "empresa": "red"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Quarenta e oito pessoas. Incluindo ele.",
+   "key": {
+    "ele": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "Uma hora antes. Happy hour da firma, no Bar da Univel.",
+   "say": "Uma hora antes. Répi áuer da firma, no Bar da Univel.",
+   "key": {
+    "firma": "yellow"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "O Seu Valdir pagou uma rodada e fez um discurso de vinte minutos sobre resiliência.",
+   "key": {
+    "resiliência": "yellow"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Uma rodada. Pra vinte pessoas. Num balde.",
+   "key": {
+    "balde": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Na quarta cerveja, o Léo te provoca.",
+   "key": {
+    "provoca": "yellow"
+   },
+   "pause": 0.2
+  },
+  {
+   "text": "Duvido você falar o que pensa dele. Manda no grupo da galera.",
+   "voice": "leo",
+   "key": {
+    "Duvido": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Você segura o microfone. E solta o verbo.",
+   "key": {
+    "verbo": "red"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Que ele é careca por fora e por dentro.",
+   "key": {
+    "dentro": "yellow"
+   },
+   "pause": 0.2
+  },
+  {
+   "text": "Que o discurso de resiliência foi copiado do LinkedIn.",
+   "say": "Que o discurso de resiliência foi copiado do Linquedin.",
+   "key": {
+    "LinkedIn": "yellow"
+   },
+   "pause": 0.2
+  },
+  {
+   "text": "Que a planilha dele tem mais erro do que fórmula.",
+   "key": {
+    "erro": "yellow"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Quatro minutos e doze segundos de pura verdade.",
+   "key": {
+    "verdade": "green"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Você solta o botão. O Dudu chora de rir.",
+   "key": {
+    "rir": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Aí, na mesa do lado, o celular do Seu Valdir faz plim.",
+   "key": {
+    "plim": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "Depois mais um plim. E mais quarenta e seis.",
+   "key": {
+    "seis": "red"
+   },
+   "pause": 0.35,
+   "say": "Depois, mais um plim! E mais quarenta e seis."
+  },
+  {
+   "text": "Você olha a tela. Não era o grupo da galera.",
+   "key": {
+    "galera": "red"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "Era o Firma Oficial. Com foguetinho no nome.",
+   "key": {
+    "foguetinho": "red"
+   },
+   "pause": 0.3,
+   "say": "Era o... Firma Oficial. Com foguetinho no nome."
+  },
+  {
+   "text": "Dois tracinhos azuis.",
+   "key": {
+    "azuis": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "O Seu Valdir coloca o fone de ouvido.",
+   "key": {
+    "fone": "yellow"
+   },
+   "pause": 0.25
+  },
+  {
+   "text": "E aumenta o volume.",
+   "key": {
+    "volume": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "O Dudu para de rir. O Léo finge que nem te conhece.",
+   "key": {
+    "conhece": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "O Seu Valdir levanta. E vem andando até a sua mesa.",
+   "key": {
+    "mesa": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "text": "A parte da planilha... é verdade.",
+   "voice": "valdir",
+   "key": {
+    "verdade": "green"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "Segunda-feira, você arruma. Sozinho. Às sete da manhã.",
+   "voice": "valdir",
+   "key": {
+    "sete": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "text": "Aí ele pega o seu celular... e fixa o áudio no grupo.",
+   "key": {
+    "fixa": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "text": "O que você faz agora?",
+   "key": {
+    "agora": "yellow"
+   },
+   "pause": 0.2
+  }
+ ]
+}

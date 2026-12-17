@@ -1,0 +1,41 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "bed": [
+  {"at": 0, "level": 0.8},
+  {"at": "Uma@3", "level": 0.4},
+  {"at": "segura@8", "level": 0.6},
+  {"at": "plim@14", "level": 0.9},
+  {"at": "Dois@18", "level": 0.2},
+  {"at": "volume@20", "level": 0.9},
+  {"at": "verdade@23", "level": 0.1},
+  {"at": "fixa@25", "level": 1.0}
+ ],
+ "music": {"level": -16},
+ "sfx": [
+  {"at": 0.05, "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "empresa@1", "type": "sting", "vol": 0.5},
+  {"at": "ele@2", "type": "hit", "vol": 0.7},
+  {"at": "antes@3", "type": "whoosh", "vol": 0.6},
+  {"at": "balde@5", "type": "glass", "vol": 0.5},
+  {"at": "Duvido@7", "type": "sting", "vol": 0.4},
+  {"at": "segura@8", "type": "click", "vol": 0.6},
+  {"at": "rir@13", "type": "applause", "vol": 0.25},
+  {"at": "plim@14", "type": "file:fx/plim.wav", "vol": 0.9},
+  {"at": "plim@15", "type": "file:fx/plim.wav", "vol": 0.8},
+  {"at": "seis@15", "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "seis@15+0.15", "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "seis@15+0.27", "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "seis@15+0.36", "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "seis@15+0.44", "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "seis@15+0.5", "type": "file:fx/plim.wav", "vol": 0.6},
+  {"at": "galera@16", "type": "heartbeat", "vol": 0.7},
+  {"at": "azuis@18", "type": "hit", "vol": 0.8},
+  {"at": "volume@20+0.2", "type": "file:fx/leak.wav", "vol": 0.35},
+  {"at": "levanta@22", "type": "creak", "vol": 0.6},
+  {"at": "verdade@23", "type": "sting", "vol": 0.4},
+  {"at": "sete@24", "type": "sad", "vol": 0.5},
+  {"at": "fixa@25", "type": "hit", "vol": 0.9},
+  {"at": "fixa@25+0.1", "type": "file:fx/plim.wav", "vol": 0.8}
+ ]
+}
