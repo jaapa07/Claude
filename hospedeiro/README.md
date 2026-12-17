@@ -17,6 +17,13 @@ Para jogar, abra `index.html` por um servidor local (por exemplo `python3 -m htt
   - Feras (Instinto): +15% de velocidade.
   - Monstros (Fome): cada golpe cura 1 de vida.
 - **Especial por facção** (custa 50 de fúria): Investida, Onda Espiritual, Pulso, Rugido e Dreno.
+- **Corrente de Almas:** as últimas 3 almas que você possuiu ficam com você (HUD no topo). Elas valem para tudo que depende de personagens anteriores:
+  - **Eco** (U ou Q / botão ECO): a alma mais recente aparece como fantasma e dá um golpe com o efeito da facção dela (atordoar, empurrar, derrubar ou curar). Recarga de 9 s.
+  - **Ressonâncias:** 10 sequências de almas (4 de heróis específicos, 6 de facções) dão poderes enquanto a sequência estiver na corrente. Cada uma descoberta entra no **Livro de Ressonâncias**, aberto pelo mapa.
+  - **Rejeição:** almas rivais na corrente (Oriente × Monstros, Sci-fi × Feras) fazem o corpo apodrecer 2× mais rápido, a menos que uma ressonância esteja ativa.
+  - **Guardiões:** cada ilha tem um NPC com um baú que só abre se o corpo atual ou a corrente tiver a alma pedida (uma facção, ou 3 a 4 facções diferentes).
+- **Lacaios sem alma:** mascarados, goblins, robôs e espectros não podem ser possuídos e nunca são enganados pelo disfarce.
+- **Cenário:** caixas e barris quebráveis soltam comida, poção e moedas. Depois do chefe, um portal leva para fora.
 - **Mapa:** 8 ilhas que vão sendo liberadas em sequência, cada uma com 3 arenas e um chefe. Todo corpo possuído entra na coleção e pode ser escolhido como corpo inicial.
 
 ## Controles
@@ -28,16 +35,21 @@ Para jogar, abra `index.html` por um servidor local (por exemplo `python3 -m htt
 | Pulo (soco no ar) | K, X ou Espaço | PULO |
 | Especial | L ou C | ESPEC |
 | Possuir | E ou V | POSSUIR |
+| Eco da corrente | U ou Q | ECO |
 | Pausa | Esc ou P | botão II |
 
 ## Estrutura
 
 - `index.html`: página e escala da tela.
 - `game.js`: o jogo inteiro (Canvas 2D, sem dependências).
-- `assets/`: sprites (8 quadros de 192 px por herói), cenários de 1536 × 504 e ilhas de 448 × 448, convertidos para WebP.
+- `assets/`: tudo convertido para WebP ou MP3.
+  - `herois/` (parado, corrida e pulo) e `ataque/` (preparo, soco e recuperação), quadros de 192 px.
+  - `lacaios/`, `efeitos/`, `mundo/` (itens, objetos, NPCs, interface e decoração em grade).
+  - `cenarios/` (1536 × 504) e `ilhas/` (448 × 448).
+  - `musicas/` (um loop por ilha e um do mapa) e `sons/` (efeitos).
 
 ## Limitações conhecidas
 
 - Os cenários têm uma tela de largura e se repetem espelhados. Camadas separadas permitiriam paralaxe real.
-- Os personagens têm só parado, corrida e pulo. O soco reaproveita o quadro de pulo. Quadros de soco, dano e queda deixariam o combate mais legível.
-- Não há música, e os efeitos sonoros são sintetizados.
+- Não há quadros de dano e de queda: o jogo inclina e tinge o sprite. Lacaios usam 4 quadros para tudo.
+- O progresso fica só no navegador (localStorage).
