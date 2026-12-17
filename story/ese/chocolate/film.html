@@ -72,7 +72,7 @@ shot(Ls(2), (t, u) => { Wd.use('room'); stage.aim([2.5, 2.0, 3.5 - u * 0.1], [0,
 shot(Wt('festa', 3) - 0.2, (t, u) => { Wd.use('room'); Wd.coaches.forEach((p, i) => { p.userData.mouth.scale.set(1.2, 0.25, 1); p.userData.head.rotation.x = 0.2; }); stage.aim([0.4, 1.5, -3.2], [0, 1.0, 1.3], 58); if (t > Wt('sobrevive', 3)) tag('FESTA CANCELADA', Wt('sobrevive', 3), 560, '#e53935', 0.05); });
 // 4-5 · the dieter finally makes it and won't shut up
 shot(Ls(4), (t, u) => { Wd.use('office'); stage.aim([0, 1.7, 5.5 - u * 0.2], [0, 1.2, 0], 50); });
-shot(Ls(5), (t, u) => { Wd.use('office'); P.shout(Wd.coA, t, 0, 1); P.point(Wd.coA, t, 0); Wd.coB.userData.eyes.forEach(e => e.scale.set(1.3, 0.35, 1)); stage.aim([0.2, 1.45, 3.0], [0, 1.25, 0.3], 48);
+shot(Ls(5), (t, u) => { Wd.use('office'); P.shout(Wd.coA, t, 0, 1); P.point(Wd.coA, t, 0); Wd.coB.userData.eyes.forEach(e => e.scale.set(1.3, 0.35, 1)); stage.aim([-0.2, 1.5, 3.6], [-0.1, 1.3, 0.3], 50);
   bub(Wd.coA, 1.75, 'PERDI 4 KG! JÁ FALEI?', Ls(5) + 0.5, '#c8e6c9'); if (t > Wt('insuportável', 5)) tag('PELA 47ª VEZ', Wt('insuportável', 5), 560, '#e53935', -0.05); });
 // 6-7 · heartbreak with crackers
 shot(Ls(6), (t, u) => { Wd.use('bed', 'night'); awake(false); stage.aim([2.6, 2.6, 2.8 - u * 0.2], [0, 0.8, -1.2], 48); });
@@ -80,7 +80,7 @@ shot(Ls(7), (t, u) => { Wd.use('bed', 'night'); awake(false); Wd.sleeper.userDat
 // 8-9 · mom's secret drawer
 shot(Ls(8), (t, u) => { Wd.use('room'); stage.aim([2.5, 2.0, 3.5 - u * 0.1], [0, 1.2, 0], 55); });
 // 10-11 · cocoa is just a weird fruit
-shot(Ls(10), (t, u) => { Wd.use('market'); pod.visible = podStand.visible = true; pod.rotation.y = t * 0.6; stage.aim([0.6, 1.4, -1.2], [0, 0.95, -3.2], 46); });
+shot(Ls(10), (t, u) => { Wd.use('market'); pod.visible = podStand.visible = true; pod.rotation.y = t * 0.6; Wd.star.position.set(-1.4, 0, -1.2); stage.aim([0.6, 1.4, -1.2], [0, 0.95, -3.2], 46); });
 shot(Ls(11), (t, u) => { Wd.use('market'); pod.visible = podStand.visible = true; pod.rotation.y = t * 0.6; P.idle(Wd.star, t, 0); Wd.star.position.set(-0.9, 0, -2.6); Wd.clerk.position.set(0.9, 0, -2.6); Wd.star.rotation.y = 0.6; Wd.clerk.rotation.y = -0.6;
   stage.aim([0, 1.6, 0.6 - u * 0.2], [0, 1.0, -3], 52); if (t > Wt('esquisita', 11)) { bub(Wd.star, 1.8, '???', Wt('esquisita', 11), '#ffffff'); bub(Wd.clerk, 1.8, 'COME CRU?', Wt('esquisita', 11) + 0.4, '#fff59d'); } });
 // 12-13 · healthy for a week, then someone roasts a bean
@@ -153,7 +153,7 @@ function overlays(t) {
 }
 function cover() {
   reset(2); Wd.use('street', 'day'); bunny.visible = true; bunny.userData.armL.rotation.set(-0.9, 0, 0.2); bunny.userData.armR.rotation.set(-0.9, 0, -0.2); bunny.userData.head.rotation.x = 0.25; bunny.userData.mouth.scale.set(1, 0.3, 1);
-  stage.aim([0.3, 1.2, 7.0], [0, 1.15, 4.4], 46); Wd.sky.position.copy(stage.camera.position); stage.draw(2, { vignette: 0.35, bloomStrength: 0.25 });
+  stage.aim([0.3, 0.9, 8.4], [0, 1.3, 4.4], 46); Wd.sky.position.copy(stage.camera.position); stage.draw(2, { vignette: 0.35, bloomStrength: 0.25 });
   pill('E SE… · EP 6', 1, 230); title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'CHOCOLATE?', c: '#ffcc4d' }], 1, 400);
   drawTag({ text: 'COELHO DESEMPREGADO 🐰', t0: -5, y: 1480, col: '#6d4c41', rot: -0.04 }, 5);
 }
