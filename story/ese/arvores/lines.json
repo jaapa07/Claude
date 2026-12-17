@@ -1,0 +1,157 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existissem árvores?",
+   "key": {
+    "árvores": "green"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a chuva mudaria. Na Amazônia, até metade da chuva vem da água que as próprias árvores soltam no ar.",
+   "key": {
+    "chuva": "yellow",
+    "metade": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E sem essa água?",
+   "key": {
+    "água": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Os rios voadores param. E o Sudeste do Brasil fica bem mais seco.",
+   "key": {
+    "voadores": "yellow",
+    "seco": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a sombra?",
+   "key": {
+    "sombra": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Some. O asfalto ao sol fica dez graus mais quente que o chão na sombra. O ponto de ônibus vira forno.",
+   "key": {
+    "dez": "red",
+    "forno": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o solo?",
+   "key": {
+    "solo": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem raiz pra segurar, a primeira chuva forte leva a terra embora. O morro desce e o rio enche de lama.",
+   "key": {
+    "raiz": "green",
+    "lama": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os bichos?",
+   "key": {
+    "bichos": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Macaco, tucano, preguiça. A maioria dos animais da terra vive nas florestas. Todos perderiam a casa.",
+   "key": {
+    "florestas": "green",
+    "casa": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a gente ia ficar sem ar?",
+   "key": {
+    "ar": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não na hora. Boa parte do oxigênio vem das algas do mar. Mas o gás carbônico ia sobrar, e o planeta esquentaria.",
+   "key": {
+    "algas": "green",
+    "esquentaria": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as coisas do dia a dia?",
+   "key": {
+    "dia": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem madeira: sem papel, sem lápis, sem mesa. E sem a desculpa de que você tá lendo um livro.",
+   "key": {
+    "madeira": "yellow",
+    "livro": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Isso já aconteceu?",
+   "key": {
+    "aconteceu": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Já. Há uns quatrocentos milhões de anos não existia nenhuma árvore. Aí elas apareceram e mudaram o planeta inteiro.",
+   "key": {
+    "quatrocentos": "yellow",
+    "planeta": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: a gente deve muito a elas.",
+   "key": {
+    "deve": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Deve tudo. Uma árvore é uma fábrica de chuva, sombra e casa. De graça.",
+   "key": {
+    "fábrica": "green",
+    "graça": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual árvore marcou a sua infância? Comenta aí.",
+   "key": {
+    "infância": "yellow",
+    "Comenta": "green"
+   }
+  }
+ ]
+}

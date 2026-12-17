@@ -1,0 +1,148 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse internet?",
+   "key": {
+    "internet": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: você ia ter que perguntar o caminho pra um estranho. Na rua. Olhando nos olhos.",
+   "key": {
+    "estranho": "yellow",
+    "olhos": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as fotos de comida?",
+   "key": {
+    "comida": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Você ia ter que levar o prato até a casa de cada amigo pra mostrar.",
+   "key": {
+    "prato": "yellow",
+    "amigo": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as discussões?",
+   "key": {
+    "discussões": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ninguém sabe quem tem razão. A briga dura até alguém achar uma enciclopédia na casa da avó.",
+   "key": {
+    "razão": "yellow",
+    "enciclopédia": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o grupo do trabalho?",
+   "key": {
+    "trabalho": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Fica no trabalho. Às dez da noite ninguém te manda um áudio de sete minutos dizendo bom dia, pessoal.",
+   "key": {
+    "sete": "red",
+    "pessoal": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os vídeos de gatinho?",
+   "key": {
+    "gatinho": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Viram ao vivo. O vizinho abre a janela e grita: vem ver meu gato caindo do sofá!",
+   "key": {
+    "gato": "yellow",
+    "sofá": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a paquera?",
+   "key": {
+    "paquera": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Volta pro bilhetinho. E se ninguém responder, pelo menos você não sabe se visualizou.",
+   "key": {
+    "bilhetinho": "yellow",
+    "visualizou": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a vida ia ficar mais tranquila?",
+   "key": {
+    "tranquila": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por um dia. Aí alguém liga dois computadores com um fio bem comprido.",
+   "key": {
+    "fio": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Na mesma tarde já tem meme, tem briga nos comentários e um tio mandando corrente. Internet de novo.",
+   "key": {
+    "meme": "yellow",
+    "corrente": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: a gente sempre dá um jeito de se conectar.",
+   "key": {
+    "conectar": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sempre. Nem que seja pra discutir com um desconhecido.",
+   "key": {
+    "desconhecido": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Quanto tempo aguentava sem internet? Comenta aí.",
+   "key": {
+    "aguentava": "yellow",
+    "Comenta": "green"
+   }
+  }
+ ]
+}

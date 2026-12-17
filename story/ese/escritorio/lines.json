@@ -1,0 +1,149 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse escritório?",
+   "key": {
+    "escritório": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a reunião que podia ser um e-mail finalmente vira um e-mail. E ninguém lê.",
+   "key": {
+    "e-mail": "yellow",
+    "lê": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o trânsito?",
+   "key": {
+    "trânsito": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acaba a hora do rush. A cidade inteira acorda às oito e cinquenta e nove e liga a câmera às nove.",
+   "key": {
+    "cinquenta": "yellow",
+    "câmera": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a calça social?",
+   "key": {
+    "calça": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aposentada. Agora é camisa de botão em cima e bermuda de time embaixo.",
+   "key": {
+    "camisa": "yellow",
+    "bermuda": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o cafezinho?",
+   "key": {
+    "cafezinho": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem copa, sem fofoca. Você descobre que a única pessoa que conversava com você era a moça do café.",
+   "key": {
+    "fofoca": "red",
+    "café": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o chefe?",
+   "key": {
+    "chefe": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Continua. Só que agora ele aparece congelado na tela, de boca aberta, perguntando: tá me ouvindo?",
+   "key": {
+    "congelado": "yellow",
+    "ouvindo": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a briga do ar-condicionado?",
+   "key": {
+    "ar-condicionado": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabou. Agora você briga sozinho com o ventilador.",
+   "key": {
+    "sozinho": "red",
+    "ventilador": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então todo mundo ia trabalhar mais feliz?",
+   "key": {
+    "feliz": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por um mês. Aí alguém sente falta de gente, aluga uma salinha, coloca uma mesa e uma cafeteira.",
+   "key": {
+    "salinha": "yellow",
+    "cafeteira": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Em uma semana tem crachá, catraca e reunião às oito da manhã. Escritório de novo.",
+   "key": {
+    "crachá": "yellow",
+    "oito": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: não tem como fugir da segunda-feira.",
+   "key": {
+    "segunda-feira": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não tem. Mas pelo menos dá pra fugir da calça social.",
+   "key": {
+    "calça": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Prefere escritório ou trabalhar de casa? Comenta aí.",
+   "key": {
+    "escritório": "yellow",
+    "casa": "green"
+   }
+  }
+ ]
+}

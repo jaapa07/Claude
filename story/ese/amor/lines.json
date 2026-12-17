@@ -1,0 +1,150 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse o amor?",
+   "key": {
+    "amor": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: o Dia dos Namorados vira só doze de junho. Um dia qualquer.",
+   "key": {
+    "Namorados": "red",
+    "qualquer": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as músicas?",
+   "key": {
+    "músicas": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Noventa por cento das músicas somem. O sertanejo vira podcast de agronegócio.",
+   "key": {
+    "Noventa": "red",
+    "podcast": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as floriculturas?",
+   "key": {
+    "floriculturas": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Viram loja de cacto. O presente perfeito pra quem não sente nada.",
+   "key": {
+    "cacto": "green",
+    "nada": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o casamento?",
+   "key": {
+    "casamento": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Vira contrato de dividir aluguel. Com uma cláusula de quem lava a louça.",
+   "key": {
+    "aluguel": "yellow",
+    "louça": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as indiretas no status?",
+   "key": {
+    "indiretas": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabam. Ninguém mais posta música triste às duas da manhã esperando alguém ver.",
+   "key": {
+    "triste": "red",
+    "ver": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a sogra?",
+   "key": {
+    "sogra": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Continua existindo. Agora sem motivo nenhum pra te visitar. E vem mesmo assim.",
+   "key": {
+    "motivo": "yellow",
+    "assim": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a vida ia ser mais simples?",
+   "key": {
+    "simples": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por uns dias. Aí alguém divide o guarda-chuva com um estranho na chuva.",
+   "key": {
+    "guarda-chuva": "yellow",
+    "estranho": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Rola um olhar, um café, um chegou bem… e pronto. Amor de novo.",
+   "key": {
+    "olhar": "yellow",
+    "Amor": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja: não tem como fugir do amor.",
+   "key": {
+    "amor": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não tem. A gente até finge que não quer. Mas sempre olha o celular quando ele vibra.",
+   "key": {
+    "finge": "yellow",
+    "vibra": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você? Viveria sem amor? Marca aquela pessoa aqui nos comentários.",
+   "key": {
+    "amor": "red",
+    "Marca": "green"
+   }
+  }
+ ]
+}
