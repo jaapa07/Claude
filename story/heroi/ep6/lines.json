@@ -87,15 +87,16 @@
  "lines": [
   {
    "voice": "goblin",
-   "text": "Greve! Greve! Greve!",
+   "text": "É greve! É greve! Greve geral!",
    "key": {
     "Greve": "red"
    },
    "pause": 0.3,
    "must": [
-    "greve"
+    "greve",
+    "geral"
    ],
-   "say": "Gréve. Gréve. Gréve!"
+   "say": "É greve! É greve! Greve geral!"
   },
   {
    "voice": "orc",
