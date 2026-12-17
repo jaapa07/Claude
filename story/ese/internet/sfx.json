@@ -1,0 +1,18 @@
+{
+ "mixkit": false,
+ "music": {"level": -15},
+ "bed": [{"at": 0, "level": 0.6}, {"at": "internet@0", "level": 0.35}, {"at": "meme@14", "level": 0.8}, {"at": "desconhecido@16", "level": 1.0}],
+ "sfx": [
+  {"at": "internet@0+0.1", "type": "hit", "vol": 0.8},
+  {"at": "olhos@1", "type": "sting", "vol": 0.5},
+  {"at": "amigo@3", "type": "click", "vol": 0.6},
+  {"at": "enciclopédia@5", "type": "thud", "vol": 0.7},
+  {"at": "sete@7", "type": "tick", "vol": 0.6},
+  {"at": "caindo@9", "type": "whoosh", "vol": 0.6},
+  {"at": "sofá@9", "type": "thud", "vol": 0.8},
+  {"at": "visualizou@11", "type": "click", "vol": 0.6},
+  {"at": "fio@13", "type": "sting", "vol": 0.4},
+  {"at": "corrente@14", "type": "hit", "vol": 0.6},
+  {"at": "desconhecido@16", "type": "hit", "vol": 0.7}
+ ]
+}
