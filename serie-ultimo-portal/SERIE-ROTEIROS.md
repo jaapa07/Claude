@@ -312,21 +312,25 @@ Narração:
 2. Três dias.
 3. Ela explica: toda vez que alguém sai, alguém precisa ficar no lugar.
 4. Por isso existem estátuas. Por isso existem guardiões.
-5. A Lia pergunta: e quem inventou essa regra?
-6. O céu responde. O Arquiteto desce.
-7. Uma máscara do tamanho de uma montanha. Sem corpo. Só olhos.
-8. Ele diz: eu criei esse mundo pra ninguém morrer sozinho.
-9. Mas ele precisa de um guardião. E o dragão está morrendo.
-10. O dragão já não consegue mais voar.
-11. O Arquiteto pergunta: quanto mais eu vivo, mais eu diminuo. O que eu sou?
-12. Pausa e pensa.
-13. Uma vela.
-14. Ele diz: igual ao dragão. E igual a vocês.
-15. Daqui a dois dias, alguém vai ficar. Vocês escolhem quem.
-16. Você ainda não consegue falar. Mas você já sabe a sua resposta.
-17. A Lia percebe o seu olhar. E chora.
-18. Na mão dela: dois.
-19. Comenta quem deveria ficar: você, a Lia, ou o dragão?
+5. Cada estátua já foi alguém que tentou voltar pra casa.
+6. A Lia pergunta: e quem inventou essa regra?
+7. O céu responde. O Arquiteto desce.
+8. Uma máscara do tamanho de uma montanha. Sem corpo. Só olhos.
+9. Ele diz: eu criei esse mundo pra ninguém morrer sozinho.
+10. Mas ele precisa de um guardião. E o dragão está morrendo.
+11. Sem guardião, esse mundo inteiro derrete. Com todo mundo dentro.
+12. O dragão já não consegue mais voar.
+13. Ele olha pra você. E pela primeira vez, ele parece ter medo.
+14. O Arquiteto pergunta: quanto mais eu vivo, mais eu diminuo. O que eu sou?
+15. Pausa e pensa.
+16. Uma vela.
+17. Ele diz: igual ao dragão. E igual a vocês.
+18. Daqui a dois dias, alguém vai ficar. Vocês escolhem quem.
+19. A Lia velha abaixa a cabeça. Ela já sabe quem fica. Porque ela já viveu esse dia.
+20. Você ainda não consegue falar. Mas você já sabe a sua resposta.
+21. A Lia percebe o seu olhar. E chora.
+22. Na mão dela: dois.
+23. Comenta quem deveria ficar: você, a Lia, ou o dragão?
 
 ## T2 · Episódio 6: A Escolha  (`t2-ep06.mp4`)
 **Post:** O dragão fez a escolha dele 🐉 T2 Dia 6  
@@ -337,20 +341,24 @@ Narração:
 2. Dois dias.
 3. Você escreve na neve: eu fico.
 4. A Lia apaga com o pé. Ninguém fica sozinho. Você me ensinou isso.
-5. O Arquiteto se irrita. E cria um dragão de sombra, feito do medo de todo mundo que passou por aqui.
-6. O dragão de fogo, já fraco, voa contra ele. Fogo contra sombra. Pela última vez.
-7. O dragão cai. E pede pra vocês chegarem perto.
-8. Ele diz: eu fui o primeiro guardião. Fiquei aqui por mil anos.
-9. E eu escolho ficar de novo. Pra sempre.
-10. Antes de fechar os olhos, ele pergunta: o que passa, mas nunca volta?
-11. Pausa e pensa.
-12. O tempo.
-13. Ele arranca a última escama. E entrega pra Lia.
-14. A escama vira uma chave de fogo.
-15. A Lia velha sorri. E começa a desaparecer.
-16. Mas antes, ela sussurra: o Arquiteto mentiu sobre uma coisa.
-17. Na mão da Lia: um.
-18. Comenta mentira, se você quer saber o que ele escondeu.
+5. Você tenta dizer que não. Mas a sua voz ainda é só fumaça fria.
+6. O Arquiteto se irrita. E cria um dragão de sombra, feito do medo de todo mundo que passou por aqui.
+7. O dragão de fogo, já fraco, voa contra ele. Fogo contra sombra. Pela última vez.
+8. A sombra morde a asa dele. E o céu inteiro fica vermelho.
+9. O dragão cai. E pede pra vocês chegarem perto.
+10. Ele diz: eu fui o primeiro guardião. Fiquei aqui por mil anos.
+11. E eu escolho ficar de novo. Pra sempre.
+12. A Lia grita que não. Mas ele já decidiu.
+13. Antes de fechar os olhos, ele pergunta: o que passa, mas nunca volta?
+14. Pausa e pensa.
+15. O tempo.
+16. Ele arranca a última escama. E entrega pra Lia.
+17. A escama vira uma chave de fogo.
+18. A Lia velha sorri. E começa a desaparecer.
+19. Porque agora, a Lia de doze anos não vai precisar ficar aqui.
+20. Mas antes, ela sussurra: o Arquiteto mentiu sobre uma coisa.
+21. Na mão da Lia: um.
+22. Comenta mentira, se você quer saber o que ele escondeu.
 
 ## T2 · Episódio 7: O Último Guardião  (`t2-ep07.mp4`)
 **Post:** Final da temporada 2 🌕  
