@@ -575,6 +575,7 @@ const RIDDLES={amanha:[['EU ESTOU SEMPRE','VINDO, MAS','NUNCA CHEGO.','O QUE EU 
  nome:[['O QUE É SEU,','MAS OS OUTROS','USAM MAIS','DO QUE VOCÊ?'],'O SEU NOME','arch']};
 const RBG={hosp:t=>hospitalRoom(t),end:t=>S.guardian_end(t,1,9),ice:t=>{iceBg(t);snowfall(t)},golemice:t=>S.golem_ice(t,5,6),sea:t=>S.sunken(t,1,9),lib:t=>shelf(t,1),arch:t=>{bgGrad('#140a24','#05030a');mask(540,800,1.3,t,0)},dragon:t=>S.dragon_eye2(t,1,9)};
 const N2={
+_eyefz:(t,lt,d)=>eye(t,0.15,0,0.2),
 nurse:(t,lt,d)=>{hospitalRoom(t);girl(540,900,1.4,t,{});const px=lerp(-300,1400,lt/d);x.save();x.translate(px,1050);x.fillStyle='#4a8fb0';rr(-110,-200,220,620,90);x.fill();ell(0,-280,80,80,'#f3d2b3',INK,8);x.restore();vignette(.4)},
 hospital_ghost:(t,lt,d)=>{hospitalRoom(t);x.save();x.globalAlpha=0.35+0.25*Math.sin(t*4);girl(540,900,1.4,t,{});x.restore();vignette(.6)},
 doctor:(t,lt,d)=>{hospitalRoom(t);bustCoat(540,1000,1.7,t);vignette(.4)},
@@ -603,8 +604,9 @@ creature_ice:(t,lt,d)=>{iceBg(t);x.save();x.filter=ICE;creature(540,1050,2.6,t,'
 wolves_ice:F('wolves',ICEF,(t)=>snowfall(t)),
 run_ice:F('run',ICEF,(t)=>snowfall(t,60)),
 river_ice:(t,lt,d)=>{iceBg(t);x.fillStyle='#bfe3f5';x.beginPath();x.moveTo(380,900);x.lineTo(700,900);x.lineTo(1000,H);x.lineTo(80,H);x.fill();const k=ease(lt/(d*0.6));x.save();x.beginPath();x.moveTo(540-k*100,900);x.lineTo(540+k*100,900);x.lineTo(540+k*400,H);x.lineTo(540-k*400,H);x.clip();x.fillStyle='#2a6aa0';x.fillRect(0,900,W,H);x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=5;for(let i=0;i<10;i++){const y=950+((t*150+i*110)%1000);x.beginPath();x.moveTo(300,y);x.lineTo(780,y);x.stroke()}x.restore();snowfall(t);vignette(.4)},
-dragon_frozen:(t,lt,d)=>{x.save();x.filter='grayscale(.5) brightness(.8)';eye(t,0.15,0,0.2);x.restore();x.filter='none';x.fillStyle='rgba(170,220,255,.55)';x.fillRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=6;const r=rng(3);for(let i=0;i<12;i++){x.beginPath();let px=r()*W,py=r()*H;x.moveTo(px,py);for(let k=0;k<4;k++){px+=(r()-.5)*240;py+=(r()-.5)*240;x.lineTo(px,py)}x.stroke()}snowfall(t);vignette(.5)},
-dragon_eye_ice:(t,lt,d)=>{x.save();x.filter='hue-rotate(170deg) saturate(.8)';S.dragon_eye2(t,lt,d);x.restore();x.filter='none';x.fillStyle='rgba(180,230,255,.18)';x.fillRect(0,0,W,H);snowfall(t,50)},
+dragon_frozen:(t,lt,d)=>{F('_eyefz','grayscale(.5) brightness(.8)')(t,lt,d);x.fillStyle='rgba(170,220,255,.55)';x.fillRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=6;const r=rng(3);for(let i=0;i<12;i++){x.beginPath();let px=r()*W,py=r()*H;x.moveTo(px,py);for(let k=0;k<4;k++){px+=(r()-.5)*240;py+=(r()-.5)*240;x.lineTo(px,py)}x.stroke()}snowfall(t);vignette(.5)},
+dragon_eye_ice:F('dragon_eye2','hue-rotate(170deg) saturate(.8)',(t)=>{x.fillStyle='rgba(180,230,255,.18)';x.fillRect(0,0,W,H);snowfall(t,50)}),
+worm_ice:F('worm',ICEF,(t)=>snowfall(t,60)),
 ice_crack:(t,lt,d)=>{x.save();shake(6,t);S.dragon_frozen(t,lt,d);const k=ease(lt/d);x.strokeStyle='#fff';x.lineWidth=10;x.shadowColor='#bff4ff';x.shadowBlur=30;const r=rng(17);for(let i=0;i<9;i++){x.beginPath();let px=540,py=960;x.moveTo(px,py);for(let s=0;s<6*k;s++){px+=Math.cos(i/9*TAU)*90+(r()-.5)*60;py+=Math.sin(i/9*TAU)*90+(r()-.5)*60;x.lineTo(px,py)}x.stroke()}x.restore()},
 dragon_fly_ice:F('dragon_fly',ICEF,(t)=>snowfall(t,60)),
 sky_eye:(t,lt,d)=>{bgGrad('#1a2a44','#6d8bb0');const k=ease(lt/(d*0.6));x.save();x.beginPath();x.ellipse(540,620,520,260*k+1,0,0,TAU);x.clip();x.translate(540,620);x.scale(0.75,0.75);x.translate(-540,-960);eye(t,1,0.7,1);x.restore();
