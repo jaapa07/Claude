@@ -20,7 +20,7 @@ Mas aí alguém chuta uma tampinha na rua, bota dois chinelos de trave… e em u
 Porque o futebol nunca acaba. Ele só muda de campo.
 
 💬 Você sobrevivia sem futebol? Comenta: DE BOA ou EU MORRO.
-🔔 Inscreva-se para o EP 3: E se ninguém dormisse?
+🔔 Inscreva-se para o EP 3: E se não existisse política no Brasil?
 
 #esese #futebol #humor #brasil #comedia #shorts
 

@@ -1,0 +1,27 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {"m": "ref_m.wav", "f": "ref_f.wav"},
+ "lines": [
+  {"v": "f", "text": "E se não existisse política no Brasil?", "key": {"política": "yellow", "Brasil": "green"}, "pause": 0.35},
+  {"v": "m", "text": "Primeira coisa: o horário eleitoral vira desenho animado. A audiência triplica.", "key": {"desenho": "yellow", "triplica": "green"}},
+  {"v": "f", "text": "E os santinhos?", "key": {"santinhos": "yellow"}},
+  {"v": "m", "text": "A rua fica limpa pela primeira vez em quarenta anos. Os garis fazem festa.", "key": {"limpa": "green", "festa": "yellow"}},
+  {"v": "f", "text": "E Brasília?", "key": {"Brasília": "yellow"}},
+  {"v": "m", "text": "Vira parque temático. Atração principal: a montanha-russa do dólar.", "key": {"parque": "green", "dólar": "red"}},
+  {"v": "f", "text": "E as promessas de asfalto?", "key": {"asfalto": "yellow"}},
+  {"v": "m", "text": "Acabam. E o buraco da sua rua vira patrimônio histórico. Com placa e tudo.", "key": {"buraco": "red", "patrimônio": "yellow"}},
+  {"v": "f", "text": "E o grupo da família?", "key": {"família": "yellow"}},
+  {"v": "m", "text": "Paz total. O tio e a tia voltam a se falar. O assunto agora é receita de pudim.", "key": {"Paz": "green", "pudim": "yellow"}},
+  {"v": "f", "text": "E as reuniões?", "key": {"reuniões": "yellow"}},
+  {"v": "m", "text": "Acabou a reunião pra marcar a reunião que ia decidir a data da próxima reunião.", "key": {"marcar": "yellow", "próxima": "red"}},
+  {"v": "f", "text": "Então o país ia ficar melhor?", "key": {"melhor": "green"}},
+  {"v": "m", "text": "Por uns três dias. Aí alguém precisa decidir quem conserta o buraco.", "key": {"três": "yellow", "buraco": "red"}},
+  {"v": "m", "text": "Faz uma votação no condomínio, aparece um candidato a síndico prometendo piscina… e pronto. Política de novo.", "key": {"síndico": "yellow", "piscina": "blue", "Política": "red"}},
+  {"v": "f", "text": "Ou seja: não tem como fugir.", "key": {"fugir": "red"}},
+  {"v": "m", "text": "Não tem. O problema nunca foi a política. É quem a gente coloca lá.", "key": {"nunca": "yellow", "coloca": "green"}, "pause": 0.6},
+  {"v": "f", "text": "E você? Sem política, o Brasil ia ser melhor ou pior? Comenta aí.", "key": {"melhor": "green", "pior": "red"}}
+ ]
+}
