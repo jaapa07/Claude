@@ -6,8 +6,10 @@ from transformers import pipeline
 CB = "/tmp/claude-0/s/872218445831/scratchpad/cb"
 m = ChatterboxMultilingualTTS.from_local(CB + "/model", "cpu")
 asr = pipeline("automatic-speech-recognition", model=CB + "/whisper", device="cpu")
+NUM = {"99":"noventa e nove","100":"cem","80":"oitenta","12":"doze","10":"dez","1000":"mil","7":"sete","6":"seis","5":"cinco","4":"quatro","3":"tres","2":"dois","1":"um","0":"zero"}
 def norm(s):
-    s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"\d+", lambda m: NUM.get(m.group(0), m.group(0)), s.lower().replace("mil anos","mil anos"))
+    s = unicodedata.normalize("NFD", s); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z ]", "", s)
 os.makedirs("aud", exist_ok=True); log = open("tts.log", "a")
 eps = [int(a) for a in sys.argv[1:]] or [1, 2, 3]
@@ -19,7 +21,7 @@ for ep in eps:
         pieces = []
         for s in sents:
             best = None
-            for seed in [42, 7, 123, 999]:
+            for seed in [42, 7, 123]:
                 torch.manual_seed(seed)
                 w = m.generate(s, language_id="pt", audio_prompt_path=CB + "/a1.wav", exaggeration=0.6, cfg_weight=0.5)
                 w = w.squeeze(0).numpy()

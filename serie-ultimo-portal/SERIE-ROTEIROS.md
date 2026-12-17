@@ -1,24 +1,21 @@
-# Série "O ÚLTIMO PORTAL": episódios 1 a 5 (≈90 s cada, vertical 9:16)
+# Série "O ÚLTIMO PORTAL" (temporadas 1 e 2, ~75-95 s por episódio, vertical 9:16)
 
 Animação original (mundo, personagens e criaturas criados do zero, sem relação com nenhuma franquia). Narração em 2ª pessoa ("você") com a voz feminina do Chatterbox, legenda palavra a palavra, trilha e efeitos sintetizados (originais, sem direito autoral).
 
 ## Estrutura que prende o espectador
-- **0-3 s:** gancho direto ("Se você está vendo isso, você tem sete dias..."), já com a mão brilhando.
-- **Contador fixo no canto** (7 → 6 → 5 → 4 → 3 → 2 dias): todo episódio termina com o número caindo, criando urgência de série.
-- **Um enigma por episódio** com "PAUSA E PENSA" e contagem de 3 s (pausar e rever conta como retenção).
-- **Uma revelação + um novo mistério** a cada episódio; final sempre em cliffhanger com uma palavra para comentar (comentário = alcance).
+- **0-3 s:** gancho direto, já com imagem forte (a mão com o número brilhando, o olho do dragão...).
+- **Contador fixo no canto:** na T1 são os seus dias (7 → 0); na T2, os dias da Lia (7 → 0). Todo episódio termina com o número caindo.
+- **Um enigma por episódio**, com "PAUSA E PENSA" e contagem de 3 s (pausar e rever conta como retenção).
+- **Uma revelação + um novo mistério** por episódio; final sempre em cliffhanger com uma palavra para comentar.
 
-## Bíblia do mistério (para continuar a série)
-- Você está preso num mundo com 7 dias para sair. Já tentou **99 vezes**; a cada falha, perde a memória.
-- A **criaturinha de fogo** é o coração desse mundo: se você sair, o mundo acaba e ela some. Por isso ela apaga sua memória (olhos roxos) e escreveu o falso aviso "não confie no dragão" imitando sua letra.
-- O **dragão** é o aliado que sempre tentou te tirar de lá.
-- O **Rei Sem Rosto** é você da tentativa 99.
-- Ep. 5 termina num **hospital**: a menina de cabelo laranja com presilha de chama tem olhos roxos e diz "você saiu cedo demais", e o número na sua mão ainda brilha (2). Pistas: a lua rachada aparece na janela do hospital.
-- Ganchos abertos para o Dia 6: quem é a menina? Você saiu mesmo? O que acontece no dia zero?
+## Bíblia do mistério
+- **T1:** você está em coma há 99 dias, depois de salvar uma menina (a Lia) de um incêndio. Sua mente está presa num mundo com 7 dias para sair. A criaturinha de fogo é a Lia, também em coma (quarto 99), com medo de ficar sozinha; por isso apagava sua memória. No dia zero, você volta e sai com ela. A Lia acorda, e aparece um 7 na mão dela.
+- **T2:** o mundo congelou e você volta como criaturinha de gelo (papéis invertidos). Surge o Arquiteto, que criou o mundo; a regra é que alguém sempre precisa ficar como guardião. A Lia já viveu 80 anos lá (a Lia velha, o Bibliotecário). O dragão foi o primeiro guardião e escolhe ficar para sempre. O Arquiteto é um menino que nunca acordou e tem medo de ficar sozinho. A Lia diz o nome dele, e todos saem.
+- **Gancho para a T3:** a lua de verdade tem uma rachadura nova, e no quarto ao lado um menino acorda com um 7 na mão.
 
-## Episódio 1: A Marca
+## T1 · Episódio 1: A Marca  (`ep01-a-marca.mp4`)
 **Post:** Você teria coragem de passar pela porta? 🐉 Dia 1 de 7.  
-**Hashtags:** #oultimoportal #historia #misterio #dragao #animacao #serie
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
 
 Narração:
 1. Se você está vendo isso, você tem sete dias pra sair desse mundo.
@@ -45,9 +42,9 @@ Narração:
 22. Na sua mão, o sete virou seis.
 23. Comenta dragão, se você quer o dia dois.
 
-## Episódio 2: O Dragão que te Conhece
+## T1 · Episódio 2: O Dragão que te Conhece  (`ep02.mp4`)
 **Post:** 99 tentativas. Nenhuma lembrança. Dia 2 de 7 🔥  
-**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
 
 Narração:
 1. O dragão disse que você já esteve aqui antes. E ele tinha a prova.
@@ -72,9 +69,9 @@ Narração:
 20. O número na sua mão: cinco.
 21. Comenta roxo, se você já desconfiou dela.
 
-## Episódio 3: O Rei Sem Rosto
+## T1 · Episódio 3: O Rei Sem Rosto  (`ep03.mp4`)
 **Post:** O rei tinha o seu moletom… e o seu rosto. Dia 3 🌙  
-**Hashtags:** #oultimoportal #plottwist #misterio #animacao #serie
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
 
 Narração:
 1. Você descobriu por que sempre perde. E a resposta estava do seu lado o tempo todo.
@@ -99,9 +96,9 @@ Narração:
 20. Na sua mão: quatro.
 21. Comenta lua, se você quer saber quem ela é de verdade.
 
-## Episódio 4: Quem é Ela
+## T1 · Episódio 4: Quem é Ela  (`ep04.mp4`)
 **Post:** Você salvaria ela ou sairia? Responde 👇 Dia 4  
-**Hashtags:** #oultimoportal #escolha #enigma #animacao #serie
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
 
 Narração:
 1. A lua está caindo. E a criaturinha sabe por quê.
@@ -126,9 +123,9 @@ Narração:
 20. Mas a criaturinha sussurra: se você usar essa chave, eu desapareço.
 21. Comenta: você salva ela, ou sai desse mundo?
 
-## Episódio 5: O Último Portal
+## T1 · Episódio 5: O Último Portal  (`ep05.mp4`)
 **Post:** Quem é a menina do hospital? Dia 5 🏥🔥  
-**Hashtags:** #oultimoportal #final #plottwist #animacao #serie
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
 
 Narração:
 1. Você tem a última chave. E só uma escolha: sair, ou salvar a única amiga que você tem.
@@ -152,11 +149,240 @@ Narração:
 19. E ela sussurra: você saiu cedo demais.
 20. Comenta portal, se você quer o dia seis.
 
+## T1 · Episódio 6: Ninguém Mais Vê Ela  (`ep06.mp4`)
+**Post:** Ninguém mais vê ela… Dia 6 👻  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. Você acordou. Mas a menina de cabelo laranja continua ali, segurando a sua mão.
+2. Dois dias.
+3. Uma enfermeira entra no quarto. E passa direto por ela.
+4. Como se ela não estivesse ali.
+5. O médico diz que você ficou em coma por noventa e nove dias.
+6. Você salvou uma menina de um incêndio. E bateu a cabeça.
+7. Você aponta pra ela. E o médico não vê ninguém.
+8. No fim do corredor, uma porta. Quarto noventa e nove.
+9. Lá dentro, a mesma menina. Dormindo. Em coma.
+10. No cabelo dela, uma presilha em forma de chama.
+11. A criaturinha de fogo. Era ela o tempo todo.
+12. Ela não estava te prendendo. Ela estava com medo de ficar sozinha.
+13. Você volta pro quarto. A menina que segurava a sua mão sumiu.
+14. Na janela, a lua rachada aparece no céu de verdade. E ela está caindo aqui também.
+15. Uma voz no seu ouvido pergunta: eu estou sempre vindo, mas nunca chego. O que eu sou?
+16. Pausa e pensa.
+17. O amanhã.
+18. E na sua mão, o número cai. Um.
+19. Você só tem uma chance de voltar. E salvar ela.
+20. Comenta voltar, se você voltaria por ela.
+
+## T1 · Episódio 7: O Dia Zero  (`ep07.mp4`)
+**Post:** O dia zero. Final da temporada 1 🔥  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. Último dia. Se você não voltar agora, ela fica presa pra sempre.
+2. Um dia.
+3. Você fecha os olhos. E se concentra na voz dela.
+4. E cai.
+5. O mundo está desabando. A lua rachada tocou o chão.
+6. O dragão está caído. A chama dele quase apagada.
+7. Ele diz: eu sabia que você ia voltar. Ela está no centro do mundo.
+8. Você corre entre árvores pegando fogo.
+9. No centro, o último chefe. O Guardião do Fim, feito da lua quebrada.
+10. Ele diz: ninguém sai daqui sozinho.
+11. E faz a última pergunta: o que você pode quebrar, sem nunca tocar?
+12. Pausa e pensa.
+13. Uma promessa.
+14. Você promete pra criaturinha: eu não vou te deixar aqui.
+15. E a chama dela volta a brilhar.
+16. Vocês atravessam o portal. Juntos.
+17. No hospital, no quarto noventa e nove, alguém abre os olhos. É ela.
+18. O número na sua mão finalmente apaga. Zero.
+19. Mas na mão dela, acaba de aparecer um número sete.
+20. Fim da temporada um. Comenta temporada dois, se você quer saber o que vem aí.
+
+## T2 · Episódio 1: O Número Dela  (`t2-ep01.mp4`)
+**Post:** Temporada 2 começou ❄️ Agora o número é dela.  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. Ela acordou do coma com um número sete na mão. E ninguém sabe por quê.
+2. Temporada dois. Sete dias.
+3. O nome dela é Lia. E ela lembra de tudo do outro mundo.
+4. Ela diz: quando eu durmo, ouço o dragão chamando. Ele precisa da gente.
+5. Naquela noite, vocês dois dormem. E caem.
+6. Mas o mundo mudou. Agora, tudo está congelado.
+7. E quando você olha pra baixo, você não tem mais mãos. Você virou uma criaturinha de gelo.
+8. A Lia está ali. E não te reconhece.
+9. Você tenta falar. Mas só sai fumaça fria.
+10. Então, os lobos de gelo aparecem.
+11. A Lia te pega no colo e corre.
+12. Na saída da floresta, uma placa de gelo pergunta: o que corre, mas não tem pernas?
+13. Pausa e pensa.
+14. O rio.
+15. O rio congelado se abre. E vocês atravessam.
+16. Do outro lado, o dragão. Preso dentro do gelo.
+17. O olho dele se abre. E ele diz: vocês não deveriam ter voltado.
+18. Alguém construiu esse mundo antes de vocês. E esse alguém acordou.
+19. Na mão da Lia, o sete vira seis.
+20. Comenta gelo, se você quer o dia dois.
+
+## T2 · Episódio 2: O Arquiteto Acordou  (`t2-ep02.mp4`)
+**Post:** Um olho no céu 👁️ T2 Dia 2  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. O dragão disse que alguém construiu esse mundo. E esse alguém acordou.
+2. Seis dias.
+3. A Lia bate no gelo até ele rachar. E o dragão se solta.
+4. Ele está fraco. Mas ainda voa.
+5. No céu, uma coisa se abre. Um olho gigante, olhando pra vocês.
+6. O dragão diz: é o Arquiteto. Ele criou esse mundo.
+7. A Lia pergunta: e por que ele quer a gente?
+8. Porque vocês foram os primeiros a sair.
+9. Então o chão treme. Um guardião de gelo, enviado pelo Arquiteto.
+10. Ele é três vezes maior que o guardião de pedra.
+11. Você sopra gelo. Mas ele nem sente.
+12. A Lia percebe: ele não ataca quem fica parado.
+13. E o guardião pergunta: se você diz o meu nome, eu desapareço. Quem sou eu?
+14. Pausa e pensa.
+15. O silêncio.
+16. Vocês ficam em silêncio. E o guardião se desfaz em neve.
+17. Na neve, aparecem letras. Um nome. O nome da Lia.
+18. O Arquiteto não quer vocês dois. Ele quer só ela.
+19. Na mão dela: cinco.
+20. Comenta Lia, se você protegeria ela.
+
+## T2 · Episódio 3: A Cidade Afundada  (`t2-ep03.mp4`)
+**Post:** Lia aos 80 anos?! T2 Dia 3 🌊  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. O Arquiteto quer a Lia. E ninguém sabe por quê.
+2. Cinco dias.
+3. O dragão leva vocês pro único lugar onde o Arquiteto não enxerga.
+4. Uma cidade inteira, afundada no fundo do mar.
+5. As casas ainda têm luzes acesas. Como se alguém ainda morasse lá.
+6. A Lia descobre que consegue respirar debaixo d'água.
+7. Numa das casas, a porta tem um desenho. Uma chama. Igual à presilha dela.
+8. Lá dentro, uma foto. Uma senhora de cabelo laranja, com a mesma presilha.
+9. Atrás da foto, está escrito: Lia, aos oitenta anos.
+10. A Lia treme. Ela tem só doze anos.
+11. Então a cidade inteira treme. Um verme de gelo cerca as casas.
+12. E ele pergunta: eu te sigo o dia todo, mas sumo quando a luz apaga. Quem sou eu?
+13. Pausa e pensa.
+14. A sua sombra.
+15. A Lia apaga as luzes da cidade. E o verme se perde no escuro.
+16. Mas como ela pode ter oitenta anos aqui?
+17. O dragão responde baixinho: porque ela já viveu aqui antes. A vida inteira.
+18. Na mão dela: quatro.
+19. Comenta foto, se você quer entender esse mistério.
+
+## T2 · Episódio 4: A Biblioteca das Vidas  (`t2-ep04.mp4`)
+**Post:** A biblioteca onde sua vida acaba hoje 📖 T2 Dia 4  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. A Lia já viveu uma vida inteira nesse mundo. Mas ela não lembra de nada.
+2. Quatro dias.
+3. O dragão leva vocês até a Biblioteca das Vidas.
+4. Cada livro é a vida de alguém que ficou preso aqui.
+5. Você acha um livro com o seu nome. As páginas acabam hoje.
+6. O livro da Lia é o maior da biblioteca. Oitenta anos de páginas.
+7. Na última página, uma frase: ela vai ficar aqui, pra sempre, como guardiã.
+8. A Lia fecha o livro com força. Eu não vou ficar.
+9. Então, entre as prateleiras, aparece um vulto de máscara branca.
+10. É o Bibliotecário. E ele tenta arrancar o livro das mãos dela.
+11. Ele diz: eu tenho folhas, mas não sou árvore. O que eu sou?
+12. Pausa e pensa.
+13. Um livro.
+14. A Lia arranca a última página. E o livro começa a brilhar.
+15. O Bibliotecário tira a máscara.
+16. É a Lia. Velha. Com oitenta anos.
+17. Ela diz: eu sou você. E eu fiquei aqui por sua causa.
+18. Na mão dela: três.
+19. Comenta livro, se você quer saber o que a velha Lia vai fazer.
+
+## T2 · Episódio 5: O Arquiteto  (`t2-ep05.mp4`)
+**Post:** Alguém vai ter que ficar. Quem? T2 Dia 5  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. A Lia velha diz que ficou nesse mundo por causa da Lia de agora.
+2. Três dias.
+3. Ela explica: toda vez que alguém sai, alguém precisa ficar no lugar.
+4. Por isso existem estátuas. Por isso existem guardiões.
+5. A Lia pergunta: e quem inventou essa regra?
+6. O céu responde. O Arquiteto desce.
+7. Uma máscara do tamanho de uma montanha. Sem corpo. Só olhos.
+8. Ele diz: eu criei esse mundo pra ninguém morrer sozinho.
+9. Mas ele precisa de um guardião. E o dragão está morrendo.
+10. O dragão já não consegue mais voar.
+11. O Arquiteto pergunta: quanto mais eu vivo, mais eu diminuo. O que eu sou?
+12. Pausa e pensa.
+13. Uma vela.
+14. Ele diz: igual ao dragão. E igual a vocês.
+15. Daqui a dois dias, alguém vai ficar. Vocês escolhem quem.
+16. Você ainda não consegue falar. Mas você já sabe a sua resposta.
+17. A Lia percebe o seu olhar. E chora.
+18. Na mão dela: dois.
+19. Comenta quem deveria ficar: você, a Lia, ou o dragão?
+
+## T2 · Episódio 6: A Escolha  (`t2-ep06.mp4`)
+**Post:** O dragão fez a escolha dele 🐉 T2 Dia 6  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. Alguém precisa ficar. E você já decidiu que vai ser você.
+2. Dois dias.
+3. Você escreve na neve: eu fico.
+4. A Lia apaga com o pé. Ninguém fica sozinho. Você me ensinou isso.
+5. O Arquiteto se irrita. E cria um dragão de sombra, feito do medo de todo mundo que passou por aqui.
+6. O dragão de fogo, já fraco, voa contra ele. Fogo contra sombra. Pela última vez.
+7. O dragão cai. E pede pra vocês chegarem perto.
+8. Ele diz: eu fui o primeiro guardião. Fiquei aqui por mil anos.
+9. E eu escolho ficar de novo. Pra sempre.
+10. Antes de fechar os olhos, ele pergunta: o que passa, mas nunca volta?
+11. Pausa e pensa.
+12. O tempo.
+13. Ele arranca a última escama. E entrega pra Lia.
+14. A escama vira uma chave de fogo.
+15. A Lia velha sorri. E começa a desaparecer.
+16. Mas antes, ela sussurra: o Arquiteto mentiu sobre uma coisa.
+17. Na mão da Lia: um.
+18. Comenta mentira, se você quer saber o que ele escondeu.
+
+## T2 · Episódio 7: O Último Guardião  (`t2-ep07.mp4`)
+**Post:** Final da temporada 2 🌕  
+**Hashtags:** #oultimoportal #misterio #enigma #animacao #serie #historia
+
+Narração:
+1. O Arquiteto mentiu. E a última página do livro da Lia mostra o porquê.
+2. Um dia.
+3. Ninguém precisa ficar. O Arquiteto só tem medo de ficar sozinho.
+4. Porque ele também é alguém que nunca acordou.
+5. A Lia fica de frente pra máscara gigante. E a máscara racha.
+6. Atrás dela, um menino. Do seu tamanho. Sozinho há mil anos.
+7. Ele diz: só me liberto se alguém responder. O que é seu, mas os outros usam mais do que você?
+8. Pausa e pensa.
+9. O seu nome.
+10. A Lia pergunta o nome dele. E grita bem alto. O mundo inteiro para.
+11. Você sente suas mãos de volta. Você não é mais de gelo.
+12. O portal se abre. Grande o bastante pra todo mundo.
+13. As noventa e nove estátuas descem dos pedestais. E atravessam.
+14. O dragão abre as asas uma última vez. E fica, porque escolheu ficar.
+15. No hospital, você e a Lia acordam no mesmo segundo.
+16. O número na mão dela apaga. Zero.
+17. Mas na janela, a lua de verdade tem uma rachadura nova.
+18. E no quarto ao lado, um menino acorda com um número sete na mão.
+19. Fim da temporada dois. Comenta três, se você quer a terceira temporada.
+
 ## Como postar
-- Um episódio por dia, no mesmo horário. Na legenda, sempre "Dia X de 7".
-- Fixe um comentário com "Parte 2 já está no perfil 👆" quando o próximo sair.
-- Use as perguntas do final (DRAGÃO, ROXO, LUA, SALVA OU SAI?, PORTAL) para medir engajamento.
+- Um episódio por dia, no mesmo horário. Na legenda: "Dia X de 7" (T2: "T2 · Dia X").
+- Fixe um comentário com "Parte seguinte já no perfil 👆" quando o próximo sair.
+- Use as palavras de comentário do final de cada episódio para medir engajamento.
 
 ## Cuidados
 - A voz é um clone da pessoa do áudio de referência: confirme a autorização dela antes de publicar. O Chatterbox (licença MIT) coloca uma marca d'água inaudível de áudio gerado por IA.
 - Eu não ouço áudio: cada trecho de narração foi conferido automaticamente por transcrição (Whisper) e regerado quando não batia, mas vale ouvir antes de postar.
+- O tema de coma/hospital é tratado de forma leve, mas se o público for infantil, vale avaliar.

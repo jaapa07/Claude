@@ -117,5 +117,7 @@ EP = {
 ("outro","Comenta portal, se você quer o dia seis."),
 ],
 }
+from beats2 import EP2
+EP.update(EP2)
 if __name__ == "__main__":
     for k,v in EP.items(): print(k, len(v), sum(len(t.split()) for _,t in v), "words")

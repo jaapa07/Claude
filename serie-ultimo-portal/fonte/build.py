@@ -6,7 +6,13 @@ META = {1: ("DRAGÃO", "DIA 2 AMANHÃ", 6, 7, "hand6", 0.45),
         2: ("ROXO", "DIA 3 AMANHÃ", 5, 6, "hand5", 0.35),
         3: ("LUA", "DIA 4 AMANHÃ", 4, 5, "hand4", 0.35),
         4: ("SALVA OU SAI?", "DIA 5 AMANHÃ", 3, 4, "hand3", 0.35),
-        5: ("PORTAL", "DIA 6 AMANHÃ", 2, 3, "hand2", 0.4)}
+        5: ("PORTAL", "DIA 6 AMANHÃ", 2, 3, "hand2", 0.4),
+        6: ("VOLTAR", "DIA 7 AMANHÃ", 1, 2, "hand_2_1", 0.4), 7: ("TEMPORADA 2", "EM BREVE", 0, 1, "hand_1_0", 0.4),
+        11: ("GELO", "DIA 2 AMANHÃ", 6, 7, "lia_hand_7_6", 0.4), 12: ("LIA", "DIA 3 AMANHÃ", 5, 6, "lia_hand_6_5", 0.4),
+        13: ("FOTO", "DIA 4 AMANHÃ", 4, 5, "lia_hand_5_4", 0.4), 14: ("LIVRO", "DIA 5 AMANHÃ", 3, 4, "lia_hand_4_3", 0.4),
+        15: ("QUEM FICA?", "DIA 6 AMANHÃ", 2, 3, "lia_hand_3_2", 0.4), 16: ("MENTIRA", "DIA 7 AMANHÃ", 1, 2, "lia_hand_2_1", 0.4),
+        17: ("TEMPORADA 3", "EM BREVE", 0, 1, "lia_hand_1_0", 0.4)}
+SEASON, DIA = (2, ep - 10) if ep > 10 else (1, ep)
 word, nxt, num, start_num, swap_shot, swap_k = META[ep]
 EXTRA = {"title": 0.5, "riddle1": 0.8, "riddle2": 0.8, "riddle3": 0.8, "riddle3_answer": 0.6, "hand3": 0.7, "hand2": 0.7, "hospital_girl": 0.6, "creature_shield": 0.4, "riddle1_answer": 0.6, "riddle2_answer": 0.6, "dragon_eye2": 0.4,
          "hand6": 0.7, "hand5": 0.7, "hand4": 0.7, "creature_purple": 0.4, "king_unmask": 0.6, "moon_fall": 0.6,
@@ -21,7 +27,9 @@ for i in range(len(beats)):
 gaps = []
 for (shot, _), a in zip(beats, auds):
     g = 0.15 + EXTRA.get(shot, 0)
-    if shot.endswith("_timer"): g = 2.6
+    if shot.endswith("_timer") or shot.startswith("rt_"): g = 2.6
+    if shot.startswith("rq_"): g += 0.8
+    if shot.startswith("ra_") or shot.startswith("hand_") or shot.startswith("lia_hand_"): g += 0.6
     gaps.append(g)
 total = 0.15 + sum(len(a) / SR for a in auds) + sum(gaps)
 if total < 88:  # breathe a little more, but keep pace
@@ -73,7 +81,7 @@ for b in tl[1:]:
     seg = np.arange(L) / SR; n = rng.standard_normal(L).astype(np.float32)
     n = np.convolve(n, np.ones(12) / 12, "same"); env = np.sin(np.pi * seg / 0.4) ** 2
     sfx[i - L // 2:i + L // 2] += n * env * 0.25
-    if b["shot"] in IMPACT:
+    if b["shot"] in IMPACT or b["shot"].startswith(("ra_", "hand_", "lia_hand_")) or b["shot"] in ("guardian_end", "fall", "ice_crack", "architect_crack", "creature_glow", "sky_eye", "golem_ice", "new_kid", "girl_wake"):
         L2 = int(1.6 * SR); seg = np.arange(L2) / SR
         if i + L2 < N:
             boom = np.sin(2 * np.pi * (110 * np.exp(-seg * 2.5) + 35) * seg) * np.exp(-seg * 2.2)
@@ -89,7 +97,7 @@ mix = mix[:int(TOTAL * SR)]
 mix /= max(1.0, np.max(np.abs(mix)) / 0.97)
 sf.write(f"mix_e{ep}.wav", mix, SR)
 sw = [b for b in tl if b["shot"] == swap_shot][0]
-cfg = {"tl": tl, "ep": ep, "word": word, "next": nxt, "num": num, "total": round(TOTAL, 3),
+cfg = {"tl": tl, "ep": ep, "season": SEASON, "dia": DIA, "word": word, "next": nxt, "num": num, "total": round(TOTAL, 3),
        "counter": [[0, start_num], [round(sw["s"] + (sw["e"] - sw["s"]) * swap_k, 3), num]]}
 json.dump(cfg, open(f"cfg_e{ep}.json", "w"), ensure_ascii=False)
 print(f"ep{ep} total={TOTAL:.1f}s beats={len(tl)}")
