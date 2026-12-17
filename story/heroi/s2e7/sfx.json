@@ -1,0 +1,21 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": "mil@1", "type": "ring", "vol": 0.6},
+  {"at": "semana@2", "type": "hit", "vol": 0.6},
+  {"at": "descontada@3", "type": "tick", "vol": 0.8},
+  {"at": "Péssimas@5", "type": "drip", "vol": 0.4},
+  {"at": "produtividade@7", "type": "servo", "vol": 0.5},
+  {"at": "trabalhei@8", "type": "hit", "vol": 0.6},
+  {"at": "cobrar@11", "type": "alarm", "vol": 0.5},
+  {"at": "Cobrar@12", "type": "hit", "vol": 0.7},
+  {"at": "folha@13", "type": "thud", "vol": 0.9},
+  {"at": "boleto@14", "type": "sting", "vol": 0.5},
+  {"at": "Bissexto@17", "type": "sting", "vol": 0.6},
+  {"at": "Aprovado@19", "type": "thud", "vol": 0.9},
+  {"at": "Aprovado@19+0.3", "type": "victory", "vol": 0.5},
+  {"at": "onze@21", "type": "sting", "vol": 0.6},
+  {"at": "Nããão@22+0.4", "type": "boom", "vol": 0.8}
+ ]
+}

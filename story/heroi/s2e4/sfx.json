@@ -1,0 +1,23 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": "reinventei@0", "type": "applause", "vol": 0.3},
+  {"at": "multipropriedade@2", "type": "sting", "vol": 0.4},
+  {"at": "trezentos@3", "type": "tick", "vol": 0.6},
+  {"at": "seis@5", "type": "tick", "vol": 0.6},
+  {"at": "Bissexto@6", "type": "sting", "vol": 0.5},
+  {"at": "quatro@7", "type": "hit", "vol": 0.6},
+  {"at": "exclusivo@8", "type": "thud", "vol": 0.8},
+  {"at": "chaveiro@10", "type": "glass", "vol": 0.4},
+  {"at": "hoje@11", "type": "alarm", "vol": 0.4},
+  {"at": "presença@13", "type": "creak", "vol": 0.5},
+  {"at": "sangue@14", "type": "sting", "vol": 0.6},
+  {"at": "caneta@15", "type": "drip", "vol": 0.8},
+  {"at": "Parabéns@16", "type": "applause", "vol": 0.5},
+  {"at": "dívida@18", "type": "boom", "vol": 0.6},
+  {"at": "Corre@19", "type": "whoosh", "vol": 0.8},
+  {"at": "boleto@20", "type": "thud", "vol": 0.8},
+  {"at": "boleto@22", "type": "boom", "vol": 0.7}
+ ]
+}

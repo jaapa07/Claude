@@ -1,0 +1,231 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "goblin",
+   "text": "Bem-vindos à Goblin Airlines! Onde tudo é opcional.",
+   "key": {
+    "opcional": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "Eu já paguei a passagem.",
+   "key": {
+    "passagem": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "A passagem dá direito ao avião. O assento é à parte.",
+   "key": {
+    "assento": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "kai",
+   "text": "Quanto custa sentar?",
+   "key": {
+    "sentar": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "Sentado, cinquenta moedas. Em pé, cem. Ocupa mais altura.",
+   "key": {
+    "altura": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "altura"
+   ]
+  },
+  {
+   "voice": "goblin",
+   "text": "Mala de mão? Tem mão? Taxa de mão.",
+   "key": {
+    "Taxa": "red"
+   },
+   "pause": 0.6,
+   "must": [
+    "taxa"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Eu sou a mala. Sou isento?",
+   "key": {
+    "isento": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "Dragão é bagagem viva. Taxa dupla.",
+   "key": {
+    "dupla": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "kai",
+   "text": "E o lanche?",
+   "key": {
+    "lanche": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "O lanche é o cheiro do lanche da primeira classe.",
+   "key": {
+    "cheiro": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "golem",
+   "text": "Aqui é o seu piloto. Golem I.A. O piloto humano foi otimizado.",
+   "key": {
+    "otimizado": "red"
+   },
+   "pause": 0.4,
+   "say": "Aqui é o seu piloto. Golem I A. O piloto humano foi otimizado."
+  },
+  {
+   "voice": "kai",
+   "text": "Otimizado pra onde?",
+   "key": {},
+   "pause": 0.3,
+   "must": [
+    "otimizado"
+   ]
+  },
+  {
+   "voice": "golem",
+   "text": "Pra fora do avião. Em pleno voo.",
+   "key": {
+    "voo": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "golem",
+   "text": "Turbulência à frente. Máscaras de oxigênio disponíveis por assinatura.",
+   "key": {
+    "assinatura": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Assinatura?!",
+   "key": {
+    "Assinatura": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "Plano mensal. Primeiro respiro grátis.",
+   "key": {
+    "grátis": "green"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "golem",
+   "text": "Pouso concluído. Destino: o mais barato disponível.",
+   "key": {
+    "barato": "red"
+   },
+   "pause": 0.4,
+   "say": "Pouso concluído. Destino. O mais barato disponível."
+  },
+  {
+   "voice": "kai",
+   "text": "Esse não é o meu destino!",
+   "key": {
+    "destino": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "golem",
+   "text": "Agora é. Bem-vindo ao Resort Trevas Inclusive.",
+   "key": {
+    "Trevas": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "pipo",
+   "text": "Kai, seu celular tem trinta mensagens do Rei.",
+   "key": {
+    "mensagens": "yellow"
+   },
+   "pause": 0.4,
+   "say": "Cai, seu celular tem trinta mensagens do Rei."
+  },
+  {
+   "voice": "kai",
+   "text": "Modo avião.",
+   "key": {
+    "avião": "green"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "rei",
+   "text": "Eu vi que você leu!",
+   "key": {
+    "leu": "red"
+   },
+   "pause": 0.4
+  }
+ ]
+}

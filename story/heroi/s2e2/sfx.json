@@ -1,0 +1,22 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": 0, "type": "engine", "vol": 0.4},
+  {"at": "assento@2", "type": "tick", "vol": 0.6},
+  {"at": "altura@4", "type": "sting", "vol": 0.4},
+  {"at": "Taxa@5", "type": "tick", "vol": 0.7},
+  {"at": "dupla@7", "type": "thud", "vol": 0.8},
+  {"at": "cheiro@9", "type": "hiss", "vol": 0.4},
+  {"at": "Aqui@10", "type": "servo", "vol": 0.5},
+  {"at": "voo@12", "type": "whoosh", "vol": 0.8},
+  {"at": "Turbulência@13", "type": "rumble", "vol": 0.7},
+  {"at": "assinatura@13", "type": "alarm", "vol": 0.4},
+  {"at": "Assinatura@14", "type": "hit", "vol": 0.6},
+  {"at": "Pouso@16", "type": "engine", "vol": 0.5},
+  {"at": "Trevas@18", "type": "sting", "vol": 0.6},
+  {"at": "mensagens@19", "type": "ring", "vol": 0.6},
+  {"at": "avião@20", "type": "click", "vol": 0.8},
+  {"at": "leu@21", "type": "boom", "vol": 0.7}
+ ]
+}

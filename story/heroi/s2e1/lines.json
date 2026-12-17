@@ -1,0 +1,236 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  }
+ },
+ "lines": [
+  {
+   "voice": "kai",
+   "text": "Rei, eu queria tirar minhas férias.",
+   "key": {
+    "férias": "green"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "rei",
+   "text": "Férias? Mas você só trabalhou onze meses e vinte e nove dias!",
+   "key": {
+    "onze": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "meses"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "É exatamente o prazo da lei.",
+   "key": {
+    "lei": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "rei",
+   "text": "A lei não conhece a nossa cultura.",
+   "key": {
+    "cultura": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "rei",
+   "text": "Tá bem. Aprovado. Mas fica no grupo do WhatsApp.",
+   "key": {
+    "WhatsApp": "green"
+   },
+   "pause": 0.4,
+   "must": [
+    "aprovado"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "Só pra emergências.",
+   "key": {
+    "emergências": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "pipo",
+   "text": "Emergência aqui é quando alguém respira.",
+   "key": {
+    "respira": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "rei",
+   "text": "E leva o notebook. Só por garantia.",
+   "key": {
+    "notebook": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "garantia"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Garantia de quê?",
+   "key": {},
+   "pause": 0.3,
+   "must": [
+    "garantia"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "De que você não vai descansar demais.",
+   "key": {
+    "demais": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "golem",
+   "text": "Sugestão: vender dez dias de férias. A empresa compra.",
+   "key": {
+    "vender": "red"
+   },
+   "pause": 0.4,
+   "say": "Sugestão. Vender dez dias de férias. A empresa compra."
+  },
+  {
+   "voice": "kai",
+   "text": "E se eu não quiser vender?",
+   "key": {
+    "vender": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "golem",
+   "text": "Venda já realizada. Obrigado pela colaboração.",
+   "key": {
+    "realizada": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "kai",
+   "text": "Pelo menos são vinte dias de paz.",
+   "key": {
+    "paz": "green"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "rei",
+   "text": "Kai, só uma dúvida rapidinha.",
+   "key": {
+    "rapidinha": "yellow"
+   },
+   "pause": 0.4,
+   "say": "Cai, só uma dúvida rapidinha."
+  },
+  {
+   "voice": "kai",
+   "text": "Eu ainda nem saí da mesa!",
+   "key": {
+    "mesa": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Então aproveita e termina o relatório.",
+   "key": {
+    "relatório": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "luna",
+   "text": "Kai. Coloca a resposta automática.",
+   "key": {
+    "automática": "blue"
+   },
+   "pause": 0.4,
+   "say": "Cai. Coloca a resposta automática."
+  },
+  {
+   "voice": "kai",
+   "text": "Fora do escritório. Retorno em vinte dias.",
+   "key": {
+    "Retorno": "green"
+   },
+   "pause": 0.8,
+   "must": [
+    "escritório"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "Respondi sua resposta automática. Urgente.",
+   "key": {
+    "Urgente": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "kai",
+   "text": "Eu vou viajar. Pra bem longe.",
+   "key": {
+    "longe": "green"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "pipo",
+   "text": "Eu vou junto! Na sua mala!",
+   "key": {
+    "mala": "yellow"
+   },
+   "pause": 0.4
+  }
+ ]
+}

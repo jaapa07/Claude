@@ -1,0 +1,258 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "demonio",
+   "text": "Depois de ser demitido pela I.A., eu me reinventei.",
+   "key": {
+    "reinventei": "yellow"
+   },
+   "pause": 0.4,
+   "say": "Depois de ser demitido pela I A, eu me reinventei.",
+   "must": [
+    "demitido"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Agora sou consultor de experiências imobiliárias.",
+   "key": {
+    "imobiliárias": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "consultor"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Você vende multipropriedade.",
+   "key": {
+    "multipropriedade": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "vende"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Eu vendo sonhos. Parcelados em trezentos anos.",
+   "key": {
+    "trezentos": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "sonhos"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "A apresentação dura só noventa minutos.",
+   "key": {
+    "noventa": "green"
+   },
+   "pause": 0.8,
+   "must": [
+    "apresentação"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Já faz seis horas, Kai.",
+   "key": {
+    "seis": "red"
+   },
+   "pause": 0.8,
+   "say": "Já faz seis horas, Cai.",
+   "must": [
+    "horas"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Você ganha uma semana por ano no castelo. Em fevereiro. Bissexto.",
+   "key": {
+    "Bissexto": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "fevereiro"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Isso é uma vez a cada quatro anos!",
+   "key": {
+    "quatro": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "anos"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Por isso é exclusivo.",
+   "key": {
+    "exclusivo": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "kai",
+   "text": "Eu só quero o brinde e ir embora.",
+   "key": {
+    "brinde": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "O brinde é um chaveiro. Do castelo que você ainda não comprou.",
+   "key": {
+    "chaveiro": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "demonio",
+   "text": "Oferta válida só hoje. Desde mil e quatrocentos.",
+   "key": {
+    "hoje": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "oferta"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Eu não vou assinar nada.",
+   "key": {
+    "nada": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "Ótimo. É só uma confirmação de presença.",
+   "key": {
+    "presença": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "pipo",
+   "text": "Kai, isso é um contrato de sangue de novo.",
+   "key": {
+    "sangue": "red"
+   },
+   "pause": 0.3,
+   "say": "Cai, isso é um contrato de sangue de novo."
+  },
+  {
+   "voice": "kai",
+   "text": "Eu reconheço essa caneta!",
+   "key": {
+    "caneta": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "demonio",
+   "text": "Parabéns! Agora você é sócio-proprietário!",
+   "key": {
+    "Parabéns": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Sócio do quê?",
+   "key": {},
+   "pause": 0.3,
+   "must": [
+    "sócio"
+   ]
+  },
+  {
+   "voice": "demonio",
+   "text": "Da dívida do castelo.",
+   "key": {
+    "dívida": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "luna",
+   "text": "Kai! Corre! A praia está aberta!",
+   "key": {
+    "praia": "blue"
+   },
+   "pause": 0.3,
+   "say": "Cai! Corre! A praia está aberta!"
+  },
+  {
+   "voice": "demonio",
+   "text": "O primeiro boleto vence amanhã!",
+   "key": {
+    "boleto": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Eu tô de férias!",
+   "key": {
+    "férias": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "O boleto não.",
+   "key": {
+    "não": "red"
+   },
+   "pause": 0.4,
+   "must": [
+    "boleto"
+   ]
+  }
+ ]
+}

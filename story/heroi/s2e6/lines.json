@@ -1,0 +1,260 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "dragao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.6
+  },
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  }
+ },
+ "lines": [
+  {
+   "voice": "dragao",
+   "text": "Bem-vindos ao passeio do dragão! Foto inclusa.",
+   "key": {
+    "inclusa": "green"
+   },
+   "pause": 0.4,
+   "must": [
+    "passeio"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Finalmente algo incluso.",
+   "key": {
+    "incluso": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "dragao",
+   "text": "A foto é inclusa. Ver a foto é cobrado.",
+   "key": {
+    "cobrado": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "dragao",
+   "text": "Primeira parada: a loja de lembrancinhas.",
+   "key": {
+    "lembrancinhas": "yellow"
+   },
+   "pause": 0.3,
+   "say": "Primeira parada. A loja de lembrancinhas.",
+   "must": [
+    "loja"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Já? A gente nem saiu.",
+   "key": {
+    "saiu": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "dragao",
+   "text": "Segunda parada: outra loja de lembrancinhas.",
+   "key": {
+    "outra": "red"
+   },
+   "pause": 0.8,
+   "say": "Segunda parada. Outra loja de lembrancinhas.",
+   "must": [
+    "loja"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Kai, essa camiseta diz: eu sobrevivi às férias.",
+   "key": {
+    "sobrevivi": "green"
+   },
+   "pause": 0.3,
+   "say": "Cai, essa camiseta diz. Eu sobrevivi às férias.",
+   "must": [
+    "camiseta"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Ainda não.",
+   "key": {
+    "não": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "ainda"
+   ]
+  },
+  {
+   "voice": "dragao",
+   "text": "Agora, o vulcão sagrado! Ninguém pode chegar perto.",
+   "key": {
+    "perto": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "vulcão"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Por quê?",
+   "key": {},
+   "pause": 0.3,
+   "must": []
+  },
+  {
+   "voice": "dragao",
+   "text": "Porque é o meu escritório. Estou em home office.",
+   "key": {
+    "office": "yellow"
+   },
+   "pause": 1.0,
+   "say": "Porque é o meu escritório. Estou em rôme ófice.",
+   "must": [
+    "escritório"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "Kai, emergência! Ninguém acha a senha do wi-fi!",
+   "key": {
+    "senha": "red"
+   },
+   "pause": 0.3,
+   "say": "Cai, emergência! Ninguém acha a senha do uai-fai!"
+  },
+  {
+   "voice": "kai",
+   "text": "Tá colada no roteador.",
+   "key": {
+    "roteador": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Tá, mas e o roteador? Onde fica?",
+   "key": {
+    "roteador": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Debaixo da sua mesa. Há três anos.",
+   "key": {
+    "três": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "mesa"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "Viu? Sem você a empresa para.",
+   "key": {
+    "para": "yellow"
+   },
+   "pause": 0.6,
+   "must": [
+    "empresa"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "Isso foi quase um elogio.",
+   "key": {
+    "elogio": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "rei",
+   "text": "Por isso suas férias foram canceladas. Volta amanhã.",
+   "key": {
+    "canceladas": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Canceladas?! Eu paguei o resort, o voo, a multipropriedade!",
+   "key": {
+    "multipropriedade": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "paguei"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "E a empresa agradece seu investimento.",
+   "key": {
+    "investimento": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "dragao",
+   "text": "Fim do passeio! Gorjeta obrigatória de cinquenta por cento.",
+   "key": {
+    "obrigatória": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "gorjeta"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Obrigatória não é gorjeta!",
+   "key": {
+    "gorjeta": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "dragao",
+   "text": "Aqui é.",
+   "key": {},
+   "pause": 0.4,
+   "must": []
+  }
+ ]
+}

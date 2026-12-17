@@ -1,0 +1,22 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": "comida@2", "type": "tick", "vol": 0.7},
+  {"at": "bebida@2", "type": "tick", "vol": 0.7},
+  {"at": "piscina@2", "type": "tick", "vol": 0.7},
+  {"at": "quarto@2", "type": "tick", "vol": 0.7},
+  {"at": "pulseira@4", "type": "sting", "vol": 0.4},
+  {"at": "quebrado@6", "type": "creak", "vol": 0.6},
+  {"at": "setecentos@9", "type": "creak", "vol": 0.5},
+  {"at": "muro@11", "type": "thud", "vol": 0.8},
+  {"at": "dormir@12+0.5", "type": "drip", "vol": 0.3},
+  {"at": "Kai@13", "type": "ring", "vol": 0.8},
+  {"at": "férias@14", "type": "hit", "vol": 0.6},
+  {"at": "Hóspede@17", "type": "alarm", "vol": 0.5},
+  {"at": "relaxamento@17", "type": "tick", "vol": 0.6},
+  {"at": "Taxa@18", "type": "hit", "vol": 0.6},
+  {"at": "gratuita@19", "type": "servo", "vol": 0.5},
+  {"at": "multipropriedade@21", "type": "sting", "vol": 0.6}
+ ]
+}

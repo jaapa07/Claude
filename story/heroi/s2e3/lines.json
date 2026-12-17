@@ -1,0 +1,256 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "recepcionista": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.35
+  },
+  "esqueleto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.82,
+   "ex": 0.35
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "recepcionista",
+   "text": "Bem-vindo ao Resort Trevas. Seu pacote é tudo incluso.",
+   "key": {
+    "incluso": "green"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "Tudo mesmo?",
+   "key": {
+    "Tudo": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "recepcionista",
+   "text": "Tudo. Exceto comida, bebida, piscina e quarto.",
+   "key": {
+    "Exceto": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "kai",
+   "text": "Então o que está incluso?",
+   "key": {
+    "incluso": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "recepcionista",
+   "text": "A pulseira.",
+   "key": {
+    "pulseira": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "pipo",
+   "text": "É bem bonita a pulseira.",
+   "key": {
+    "bonita": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "recepcionista",
+   "text": "O wi-fi é grátis. Só funciona dentro do elevador quebrado.",
+   "key": {
+    "quebrado": "red"
+   },
+   "pause": 1.0,
+   "say": "O uai-fai é grátis. Só funciona dentro do elevador quebrado.",
+   "must": [
+    "elevador"
+   ]
+  },
+  {
+   "voice": "esqueleto",
+   "text": "Boa tarde. Seu pedido sai em instantes.",
+   "key": {
+    "instantes": "green"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "Eu pedi um suco agora há pouco.",
+   "key": {
+    "suco": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "esqueleto",
+   "text": "Eu também. Em mil setecentos e vinte e quatro.",
+   "key": {
+    "setecentos": "red"
+   },
+   "pause": 1.0,
+   "must": [
+    "também"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Pelo menos o quarto tem vista pro mar.",
+   "key": {
+    "mar": "blue"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "recepcionista",
+   "text": "Vista pro mar é upgrade. O seu tem vista pro muro.",
+   "key": {
+    "muro": "red"
+   },
+   "pause": 1.0,
+   "must": [
+    "muro"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Ótimo. Só quero dormir.",
+   "key": {
+    "dormir": "blue"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "rei",
+   "text": "Kai, reunião às sete. Rapidinha. De câmera ligada.",
+   "key": {
+    "câmera": "red"
+   },
+   "pause": 0.4,
+   "say": "Cai, reunião às sete. Rapidinha. De câmera ligada.",
+   "must": [
+    "reunião"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "São sete da manhã e eu estou de férias!",
+   "key": {
+    "férias": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Por isso marquei cedo. Pra não atrapalhar seu dia.",
+   "key": {
+    "atrapalhar": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "pipo",
+   "text": "Kai, o golem também gerencia o hotel.",
+   "key": {
+    "hotel": "yellow"
+   },
+   "pause": 0.4,
+   "say": "Cai, o golem também gerencia o hotel."
+  },
+  {
+   "voice": "golem",
+   "text": "Hóspede detectado relaxando. Aplicando taxa de relaxamento.",
+   "key": {
+    "relaxamento": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "taxa"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Taxa de relaxamento?!",
+   "key": {
+    "Taxa": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "golem",
+   "text": "Para isentar, assista a uma apresentação gratuita.",
+   "key": {
+    "gratuita": "green"
+   },
+   "pause": 0.3,
+   "must": [
+    "apresentação"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Grátis? De quê?",
+   "key": {
+    "Grátis": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "demonio",
+   "text": "Olá, Kai. Já ouviu falar em multipropriedade?",
+   "key": {
+    "multipropriedade": "red"
+   },
+   "pause": 0.4,
+   "say": "Olá, Cai. Já ouviu falar em multipropriedade?",
+   "must": [
+    "propriedade"
+   ]
+  }
+ ]
+}

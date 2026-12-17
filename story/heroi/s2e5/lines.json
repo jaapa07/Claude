@@ -1,0 +1,244 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "monstro": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.4
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "goblin": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.32,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "luna",
+   "text": "Finalmente. Uma praia. Sem chefe.",
+   "key": {
+    "chefe": "blue"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "kai",
+   "text": "Sem e-mail. Sem reunião. Só eu e o mar.",
+   "key": {
+    "mar": "blue"
+   },
+   "pause": 0.3,
+   "say": "Sem email. Sem reunião. Só eu e o mar.",
+   "must": [
+    "reunião"
+   ]
+  },
+  {
+   "voice": "pipo",
+   "text": "E mais trezentos turistas.",
+   "key": {
+    "turistas": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "goblin",
+   "text": "Guarda-sol? Cem moedas a hora.",
+   "key": {
+    "hora": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "moedas"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "E a sombra?",
+   "key": {
+    "sombra": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "A sombra é do guarda-sol. Também é cobrada.",
+   "key": {
+    "cobrada": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "luna",
+   "text": "Eu vou entrar no mar.",
+   "key": {
+    "mar": "blue"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "monstro",
+   "text": "Taxa de mergulho. E de saída do mar.",
+   "key": {
+    "saída": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "mergulho"
+   ]
+  },
+  {
+   "voice": "luna",
+   "text": "Saída?!",
+   "key": {
+    "Saída": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "monstro",
+   "text": "A entrada era promocional.",
+   "key": {
+    "promocional": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "rei",
+   "text": "Kai, por que você não está online?",
+   "key": {
+    "online": "red"
+   },
+   "pause": 0.3,
+   "say": "Cai, por que você não está online?"
+  },
+  {
+   "voice": "kai",
+   "text": "Porque eu estou na praia!",
+   "key": {
+    "praia": "blue"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Manda uma foto. Pra eu saber que é verdade.",
+   "key": {
+    "foto": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "kai",
+   "text": "Pronto. Foto.",
+   "key": {
+    "Foto": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "rei",
+   "text": "Que lindo! Vou usar no post: nossos colaboradores amam trabalhar remoto!",
+   "key": {
+    "remoto": "red"
+   },
+   "pause": 1.0,
+   "say": "Que lindo! Vou usar no post. Nossos colaboradores amam trabalhar remoto!"
+  },
+  {
+   "voice": "luna",
+   "text": "Kai, você está vermelho.",
+   "key": {
+    "vermelho": "red"
+   },
+   "pause": 0.3,
+   "say": "Cai, você está vermelho."
+  },
+  {
+   "voice": "kai",
+   "text": "É raiva.",
+   "key": {
+    "raiva": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "pipo",
+   "text": "É queimadura de terceiro grau.",
+   "key": {
+    "terceiro": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "queimadura"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Eu esqueci o protetor.",
+   "key": {
+    "protetor": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "Protetor solar. Quinhentas moedas. Ou um rim.",
+   "key": {
+    "rim": "red"
+   },
+   "pause": 0.6,
+   "must": [
+    "protetor"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Aceita parcelado?",
+   "key": {
+    "parcelado": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "goblin",
+   "text": "Aceito. Em trezentos anos. Sou sócio do castelo.",
+   "key": {
+    "castelo": "red"
+   },
+   "pause": 0.4
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · T2 · Ep 5</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob } from '../anime.js';
+import { stamp, beach, seaMonster } from '../sets2.js';
+import { umbrella, priceTag, phone, receipt } from '../sets4.js';
+import { badge } from '../sets3.js';
+import { mk } from '../s2lib.js';
+run({ ep: 'TEMPORADA 2 · EP 5 · A PRAIA', freezeAt: ({ L1 }) => L1(21) + 0.6, tail: 4.6,
+end: { big: 'CONTINUA', sub: '— O PASSEIO TURÍSTICO.' },
+shots: (ctx) => { const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { kai, rei, pipo, luna, gob, mon, close, run2, phoneShot, call, reiCall, selfKai } = mk(ctx);
+  const shore = (t, u, who, o = {}) => cam(c, { x: o.x || 540, y: o.y || 1150, z: o.z || 1.0, ...shake(t, o.shake || 0) }, () => { beach(c, t); who(t, u); });
+  const crowd = (t) => { const P = [K.goblin, K.orc, K.esqueleto, K.gerente, K.recepcionista, K.goblin, K.orc]; for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) person(c, P[(i + r * 3) % 7], { x: -60 + i * 190 + r * 90, y: 1500 + r * 160, s: 0.55 + r * 0.1, t: t + i, expr: ['happy', 'tired', 'neutral'][(i + r) % 3] }); };
+  const sand = (bg = '#f4dca0') => { c.fillStyle = '#5ac8ff'; c.fillRect(0, 0, W, H); c.fillStyle = '#1aa0d0'; c.fillRect(0, 600, W, 260); c.fillStyle = bg; c.fillRect(0, 860, W, 1100); };
+  const selfie = (cc, hr) => phone(cc, hr[0], hr[1] - 70, 0.22, {});
+  // 0-2: finally, a beach
+  at(0, (t, u) => { shore(t, u, (t) => { luna({ x: 360, y: 1820, t, expr: 'happy', armR: [2.6, 0.3] }); kai({ x: 700, y: 1820, t, expr: 'sparkle', vac: true, armL: [2.4, 0.5], armR: [2.4, 0.5] }); }); sparkles(c, t, 540, 500, 420, 12); });
+  at(L0(1) - 0.1, close('#bfefff', (t) => kai({ x: 540, y: 1700, t, expr: 'sleep', vac: true, blush: true, armL: [0.4, 0.3], armR: [0.4, 0.3] }), 1700, { flow: 'rgba(255,255,255,0.6)' }));
+  at(L0(2) - 0.1, (t, u) => { shore(t, u, (t) => { crowd(t); }, { y: 1250, z: 1.1 }); cam(c, { x: 540, y: 1250, z: 1.5 }, () => pipo({ x: 900, y: 1700, s: 0.9, t, fly: 0, expr: 'tired', gloom: 1 })); pop(c, '+300', u - 0.7, { y: 500, size: 140, col: '#ff5a4f', life: 1.4 }); });
+  // 3-5: the shade is extra
+  at(L0(3) - 0.1, (t, u) => { shore(t, u, (t) => { umbrella(c, 380, 1820, 1.0, '#ff5a4f'); gob({ x: 720, y: 1820, t, armR: [1.8, 0.4] }); }, { y: 1250, z: 1.2 }); priceTag(c, 120, 560, 'GUARDA-SOL: 100/h', -0.1, 1.1); });
+  at(L0(4) - 0.1, (t, u) => { sand(); blob(c, 340, 1760, 280, 60, 'rgba(0,0,0,0.25)', 0); cam(c, { x: 540, y: 1250, z: 1.3 }, () => { umbrella(c, 300, 1820, 1.0, '#ff5a4f'); kai({ x: 760, y: 1820, t, expr: 'tired', vac: true, sweat: 1, look: [-0.6, 0] }); }); blob(c, 880, 260, 120, 120, '#fff3a0', 0); });
+  at(L0(5) - 0.1, (t, u) => { sand(); c.fillStyle = 'rgba(0,0,0,0.3)'; c.beginPath(); c.ellipse(420, 1400, 340, 90, 0, 0, 7); c.fill(); priceTag(c, 300, 1300, 'SOMBRA: 50', -0.05, 1.2); cam(c, { x: 540, y: HY(2000) - 100, z: 1.3 }, () => gob({ x: 760, y: 2000, t, expr: 'smug', armL: [1.6, 0.4] })); });
+  // 6-9: the sea charges an exit fee
+  at(L0(6) - 0.1, (t, u) => shore(t, u, (t) => luna({ x: lerp(300, 620, clamp(u / 2)), y: 1820, t, expr: 'happy', ...run2(t * 0.5) }), { y: 1150, z: 1.05 }));
+  at(L0(7) - 0.1, (t, u) => { shore(t, u, (t) => { mon({ x: 540, y: 1250, k: clamp(u * 1.2), t, expr: 'smug' }); luna({ x: 820, y: 1820, t, expr: 'shock' }); }, { shake: u < 0.8 ? 10 : 0 }); if (u > 1.0) priceTag(c, 120, 400, 'MERGULHO: 200', -0.1, 1.1); });
+  at(L0(8) - 0.1, close('#103050', (t) => luna({ x: 540, y: 1700, t, expr: 'shock', armL: [2.4, 0.5], armR: [2.4, 0.5] }), 1700, { lines: 'rgba(140,200,255,0.5)', shake: 6 }));
+  at(L0(9) - 0.1, (t, u) => { shore(t, u, (t) => mon({ x: 540, y: 1250, k: 1, t, expr: 'happy' })); rrect(c, 160, 1480, 760, 300, 20, '#fff', 8); txt(c, 'ENTRADA ... promo', 540, 1560, 50, '#2fb36a', { stroke: 0 }); txt(c, 'SAÍDA ...... 500', 540, 1680, 50, '#c8372d', { stroke: 0 }); });
+  // 10-14: the boss wants a photo
+  at(L0(10) - 0.3, phoneShot('#2a1a2a', { time: '10:14', buzz: 1, notifs: [['Rei Baltazar', 'por que offline?', '#e2312c'], ['Rei Baltazar', 'tá na praia??', '#e2312c'], ['Rei Baltazar', 'prova', '#e2312c']], rate: 2 }));
+  at(L0(11) - 0.1, close('#2a0a10', (t) => kai({ x: 540, y: 1700, t, expr: 'angry', vein: true, vac: true, yell: 1, armL: [2.8, 0.4], armR: [2.8, 0.4] }), 1700, { lines: 'rgba(255,60,60,0.6)', shake: 8 }));
+  at(L0(12) - 0.1, (t, u) => call(t, reiCall(t, 'smug', '#5a2a3a'), selfKai(t, 'tired'), { title: 'Rei Baltazar · chamada' }));
+  at(L0(13) - 0.1, (t, u) => { sand(); cam(c, { x: 540, y: HY(1700) + 60, z: 2.0 }, () => kai({ x: 540, y: 1700, t, expr: 'happy', vac: true, armR: [1.7, 0.4], hold: selfie })); c.strokeStyle = '#fff'; c.lineWidth = 10; for (const [x, y, a, b] of [[100, 300, 1, 1], [980, 300, -1, 1], [100, 1400, 1, -1], [980, 1400, -1, -1]]) { c.beginPath(); c.moveTo(x, y + b * 80); c.lineTo(x, y); c.lineTo(x + a * 80, y); c.stroke(); } if (u > 0.9) impact(c, 1 - (u - 0.9) * 3); });
+  at(L0(14) - 0.1, (t, u) => { c.fillStyle = '#e8ecf2'; c.fillRect(0, 0, W, H); rrect(c, 80, 260, 920, 1120, 24, '#fff', 8); blob(c, 170, 350, 50, 50, '#b0242e', 0); txt(c, 'Rei Baltazar · CEO', 250, 330, 40, '#222', { align: 'left', stroke: 0 }); txt(c, 'Gestor humanizado | Pai de família', 250, 380, 28, '#888', { align: 'left', stroke: 0, font: '"JetBrains Mono"' });
+    txt(c, 'Nossos colaboradores AMAM', 540, 470, 46, '#222', { stroke: 0 }); txt(c, 'trabalhar remoto! #família', 540, 530, 46, '#3a6fd0', { stroke: 0 });
+    c.save(); c.beginPath(); c.rect(130, 580, 820, 640); c.clip(); c.fillStyle = '#5ac8ff'; c.fillRect(130, 580, 820, 640); c.fillStyle = '#f4dca0'; c.fillRect(130, 950, 820, 300); person(c, { ...K.kai, top: '#2fa8a0', scarf: '#ffcc33' }, { x: 540, y: 1500, s: 1.5, t: 0, expr: 'happy' }); c.restore(); txt(c, '♥ 4.812   ·   "inspirador"', 540, 1290, 38, '#c8372d', { stroke: 0, font: '"JetBrains Mono"' }); });
+  // 15-21: sunburn
+  at(L0(15) - 0.1, close('#103050', (t) => luna({ x: 540, y: 1700, t, expr: 'shock', armR: [1.8, 0.4] })));
+  at(L0(16) - 0.1, close('#3a0a10', (t) => kai({ x: 540, y: 1700, t, expr: 'angry', vein: true, vac: true, burn: true }), 1700, { lines: 'rgba(255,80,40,0.5)' }));
+  at(L0(17) - 0.1, (t, u) => { c.fillStyle = '#fff0b0'; c.fillRect(0, 0, W, H); rrect(c, 140, 300, 800, 300, 20, '#fff', 8); txt(c, 'QUEIMADURA', 540, 390, 70, '#c8372d', { stroke: 0 }); txt(c, '3º GRAU', 540, 490, 90, '#c8372d', { stroke: 0 }); cam(c, { x: 540, y: 1250, z: 1.4 }, () => pipo({ x: 540, y: 1600, s: 1.0, t, fly: 0, expr: 'tired', armR: [1.8, 0.6] })); });
+  at(L0(18) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'cry', vac: true, burn: true })));
+  at(L0(19) - 0.1, (t, u) => { sand(); cam(c, { x: 540, y: HY(2000) - 100, z: 1.3 }, () => gob({ x: 540, y: 2000, t, expr: 'smug', armR: [2.4, 0.5], hold: (cc, hr) => { rrect(cc, hr[0] - 40, hr[1] - 160, 80, 160, 20, '#ffcc33', 6); txt(cc, 'FPS', hr[0], hr[1] - 80, 30, '#8e1b28', { stroke: 0 }); } })); priceTag(c, 150, 450, 'PROTETOR: 500', -0.08, 1.2); if (u > 1.4) priceTag(c, 330, 640, 'OU 1 RIM', 0.1, 1.2, '#ffb0b0'); });
+  at(L0(20) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'sad', vac: true, burn: true, armR: [1.6, 1.0] })));
+  at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#2a1030'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 800, 400, 12, '#ffcc33'); cam(c, { x: 540, y: HY(1800) - 40, z: 1.6 }, () => gob({ x: 540, y: 1800, t, expr: 'happy', armR: [2.4, 0.5] })); pop(c, 'SÓCIO DO CASTELO', u - 1.5, { y: 520, size: 100, col: '#ffcc33', life: 3 }); });
+} });
+</script>
+</body></html>

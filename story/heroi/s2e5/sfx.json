@@ -1,0 +1,20 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": "turistas@2", "type": "applause", "vol": 0.3},
+  {"at": "hora@3", "type": "tick", "vol": 0.7},
+  {"at": "cobrada@5", "type": "tick", "vol": 0.7},
+  {"at": "Taxa@7", "type": "rumble", "vol": 0.7},
+  {"at": "Saída@8", "type": "hit", "vol": 0.6},
+  {"at": "promocional@9", "type": "sting", "vol": 0.4},
+  {"at": "Kai@10", "type": "ring", "vol": 0.8},
+  {"at": "praia@11", "type": "hit", "vol": 0.6},
+  {"at": "Foto@13", "type": "click", "vol": 0.9},
+  {"at": "remoto@14", "type": "applause", "vol": 0.4},
+  {"at": "vermelho@15", "type": "sting", "vol": 0.5},
+  {"at": "terceiro@17", "type": "hiss", "vol": 0.5},
+  {"at": "rim@19", "type": "thud", "vol": 0.8},
+  {"at": "castelo@21", "type": "boom", "vol": 0.7}
+ ]
+}

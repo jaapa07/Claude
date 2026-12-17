@@ -1,0 +1,25 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.55},
+  {"at": "férias@0+0.4", "type": "swell", "vol": 0.4},
+  {"at": "onze@1", "type": "sting", "vol": 0.6},
+  {"at": "cultura@3", "type": "hit", "vol": 0.5},
+  {"at": "Aprovado@4+0.4", "type": "thud", "vol": 0.8},
+  {"at": "emergências@5", "type": "ring", "vol": 0.5},
+  {"at": "respira@6", "type": "sting", "vol": 0.4},
+  {"at": "notebook@7", "type": "whoosh", "vol": 0.6},
+  {"at": "demais@9", "type": "thud", "vol": 0.8},
+  {"at": "Sugestão@10", "type": "servo", "vol": 0.5},
+  {"at": "realizada@12", "type": "thud", "vol": 0.8},
+  {"at": "paz@13", "type": "choir", "vol": 0.4},
+  {"at": "Kai@14", "type": "ring", "vol": 0.7},
+  {"at": "mesa@15", "type": "hit", "vol": 0.6},
+  {"at": "relatório@16", "type": "thud", "vol": 0.5},
+  {"at": "Fora@18", "type": "keys", "vol": 0.6},
+  {"at": "Respondi@19", "type": "ring", "vol": 0.7},
+  {"at": "Urgente@19", "type": "alarm", "vol": 0.4},
+  {"at": "viajar@20", "type": "whoosh", "vol": 0.8},
+  {"at": "mala@21", "type": "boom", "vol": 0.5}
+ ]
+}

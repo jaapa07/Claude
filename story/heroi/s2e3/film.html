@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · T2 · Ep 3</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob } from '../anime.js';
+import { stamp, receptionDesk, meeting } from '../sets2.js';
+import { resort, suitcase, wristband, room, bed, pool, phone, receipt, priceTag, palm } from '../sets4.js';
+import { badge } from '../sets3.js';
+import { mk } from '../s2lib.js';
+run({ ep: 'TEMPORADA 2 · EP 3 · ALL INCLUSIVE', freezeAt: ({ L1 }) => L1(21) + 0.6, tail: 4.6,
+end: { big: 'CONTINUA', sub: '— A MULTIPROPRIEDADE.' },
+shots: (ctx) => { const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { kai, rei, pipo, rec, esq, gol, dem, close, run2, phoneShot, call, reiCall, selfKai } = mk(ctx);
+  const lobby = (t, u, who) => cam(c, { x: 540, y: 1010, z: 1.0 }, () => { resort(c, t); who(t, u); });
+  const desk = (t) => { rec({ x: 700, y: 1820, t, expr: 'happy', armR: [1.6, 0.4] }); receptionDesk(c, 700, 1820); };
+  const wifi = (x, y, s, col = '#4fe08a') => { c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = col; c.lineCap = 'round'; c.lineWidth = 22; for (let i = 1; i <= 3; i++) { c.beginPath(); c.arc(0, 0, i * 50, -2.3, -0.84); c.stroke(); } blob(c, 0, 0, 16, 16, col, 0); c.restore(); };
+  const tray = (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1] - 20); blob(cc, 0, 0, 120, 24, '#c8c8d0', 6); rrect(cc, -30, -110, 60, 100, 10, 'rgba(255,200,80,0.8)', 5); cc.strokeStyle = 'rgba(255,255,255,0.7)'; cc.lineWidth = 3; for (let i = 0; i < 3; i++) { cc.beginPath(); cc.moveTo(-50 + i * 50, -110); cc.lineTo(-80 + i * 50, -200); cc.stroke(); } cc.restore(); };
+  const web = (x, y, r) => { c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(i * 0.31) * r, y + Math.sin(i * 0.31) * r); c.stroke(); } for (let k = 1; k < 4; k++) { c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * 0.31; c.lineTo(x + Math.cos(a) * r * k / 4, y + Math.sin(a) * r * k / 4); } c.stroke(); } };
+  // 0-6: everything included (except everything)
+  at(0, (t, u) => lobby(t, u, (t) => { desk(t); suitcase(c, 150, 1820, 0.6, '#ff8a4a'); kai({ x: 300, y: 1820, t, expr: 'sparkle', vac: true }); }));
+  at(L0(1) - 0.1, close('#fff0b0', (t) => kai({ x: 540, y: 1700, t, expr: 'sparkle', vac: true, blush: true, armL: [1.2, 1.6], armR: [1.2, 1.6] }), 1700, { lines: 'rgba(255,255,255,0.7)' }));
+  at(L0(2) - 0.1, (t, u) => { c.fillStyle = '#2a1a2a'; c.fillRect(0, 0, W, H); rrect(c, 160, 280, 760, 640, 20, '#f4f1ea', 8); txt(c, 'INCLUSO', 540, 350, 60, '#2fb36a', { stroke: 0 });
+    ['comida', 'bebida', 'piscina', 'quarto'].forEach((s, i) => { const at0 = w(2, s) - L0(2) + 0.05; if (u < at0) return; txt(c, s, 260, 450 + i * 110, 60, '#222', { align: 'left', stroke: 0 }); const k = clamp((u - at0) * 4); c.strokeStyle = '#e2312c'; c.lineWidth = 14; c.lineCap = 'round'; c.beginPath(); c.moveTo(700, 420 + i * 110); c.lineTo(700 + 60 * k, 420 + i * 110 + 60 * k); c.moveTo(760, 420 + i * 110); c.lineTo(760 - 60 * k, 420 + i * 110 + 60 * k); c.stroke(); });
+    cam(c, { x: 540, y: HY(1950) - 60, z: 1.35 }, () => rec({ x: 540, y: 1950, t, expr: 'happy', armR: [2.2, 0.5] })); });
+  at(L0(3) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'tired', vac: true, sweat: 1 })));
+  at(L0(4) - 0.1, (t, u) => { c.fillStyle = '#3a1a3a'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 900, 460, 14, '#ff8acc'); wristband(c, 540, 900, 1.0 + 0.04 * Math.sin(t * 4), t); });
+  at(L0(5) - 0.1, close('#fff0b0', (t) => { pipo({ x: 540, y: 1500, s: 1.1, t, fly: 0, expr: 'sparkle', blush: true, armR: [2.4, 0.6], hold: (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1]); cc.scale(0.3, 0.3); rrect(cc, -380, -70, 760, 140, 70, '#ff8acc', 9); cc.restore(); } }); }, 1500, { s: 1.1, z: 1.35, dy: 120, over: (t) => sparkles(c, t, 540, 800, 300, 10) }));
+  at(L0(6) - 0.1, (t, u) => { c.fillStyle = '#5a4450'; c.fillRect(0, 0, W, H); rrect(c, 240, 340, 600, 1200, 10, '#8a8a96', 10); c.fillStyle = '#2a2430'; c.fillRect(270, 370, 540, 1150);
+    cam(c, { x: 540, y: 1320, z: 1.0 }, () => { kai({ x: 440, y: 1820, s: 0.95, t, expr: 'happy', vac: true, lean: -0.1, armR: [2.6, 0.3], hold: (cc, hr) => phone(cc, hr[0], hr[1] - 60, 0.25, {}) }); person(c, K.orc, { x: 640, y: 1820, s: 0.95, t, expr: 'tired' }); person(c, K.goblin, { x: 760, y: 1820, s: 0.9, t, expr: 'dead' }); });
+    rrect(c, 300, 200, 480, 120, 14, '#e2312c', 8); txt(c, 'ELEVADOR QUEBRADO', 540, 262, 46, '#fff', { stroke: 0 }); wifi(820, 520, 1.0); txt(c, 'WI-FI GRÁTIS', 820, 600, 34, '#4fe08a', { stroke: 6, font: '"JetBrains Mono"' }); });
+  // 7-9: the waiter since 1724
+  at(L0(7) - 0.1, (t, u) => cam(c, { x: 540, y: 1150, z: 1.05 }, () => { pool(c, t); esq({ x: 540, y: 1820, t, expr: 'happy', armR: [1.6, 1.3], hold: tray }); web(250, 1230, 160); }));
+  at(L0(8) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.4 }, () => { pool(c, t); kai({ x: 540, y: 1820, t, expr: 'tired', vac: true, armR: [1.6, 0.6] }); rrect(c, 260, 1480, 560, 40, 10, '#f4f1ea', 7); }); });
+  at(L0(9) - 0.1, (t, u) => { c.fillStyle = '#1a1a24'; c.fillRect(0, 0, W, H); web(0, 0, 400); web(W, 0, 360); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2 }, () => esq({ x: 540, y: 1700, t, expr: 'happy', hold: tray, armR: [1.6, 1.3] }));
+    if (u > 0.9) { c.save(); c.globalAlpha = clamp((u - 0.9) * 3); rrect(c, 230, 300, 620, 200, 16, '#fff3a0', 8); txt(c, 'PEDIDO Nº 1', 540, 360, 50, '#222', { stroke: 0 }); txt(c, 'aberto em 1724', 540, 440, 40, '#c8372d', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); } });
+  // 10-12: the room
+  at(L0(10) - 0.1, (t, u) => { c.fillStyle = '#5ac8ff'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 600, 400, 14); c.fillStyle = '#1aa0d0'; c.fillRect(0, 700, W, 400); c.fillStyle = '#f4dca0'; c.fillRect(0, 1100, W, 900); cam(c, { x: 540, y: HY(1950) - 120, z: 1.4 }, () => kai({ x: 540, y: 1950, t, expr: 'sparkle', vac: true, armL: [2.6, 0.3], armR: [2.6, 0.3] })); txt(c, '(imaginação)', 540, 360, 40, '#fff', { stroke: 8, font: '"JetBrains Mono"' }); });
+  at(L0(11) - 0.1, (t, u) => { cam(c, { x: 540, y: 1100, z: 1.0 }, () => { room(c, t); rec({ x: 860, y: 1820, t, expr: 'happy', armL: [1.8, 0.4] }); kai({ x: 220, y: 1820, t, expr: u > 1.6 ? 'dead' : 'shock', vac: true }); }); stamp(c, 540, 560, 'UPGRADE: R$ 900', u - 0.8, '#2fb36a', -0.1); });
+  at(L0(12) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.2 }, () => { room(c, t, { label: '' }); bed(c, 540, 1820, 1.1); kai({ vac: true, x: 760, y: 1640, s: 0.9, t, expr: 'sleep', rot: -1.45 }); }));
+  // 13-15: the 7 a.m. meeting
+  at(L0(13) - 0.3, (t, u) => { phoneShot('#14121c', { time: '06:58', buzz: 1, notifs: [['Rei Baltazar', 'reunião 07:00', '#e2312c'], ['Rei Baltazar', 'rapidinha', '#e2312c'], ['Rei Baltazar', 'câmera ligada', '#e2312c']], rate: 2 })(t, u); });
+  at(L0(14) - 0.1, close('#2a0a10', (t) => kai({ x: 540, y: 1700, t, expr: 'angry', vein: true, vac: true, yell: 1, armL: [2.8, 0.4], armR: [2.8, 0.4] }), 1700, { lines: 'rgba(255,60,60,0.6)', shake: 10 }));
+  at(L0(15) - 0.1, (t, u) => call(t, reiCall(t, 'happy', '#3a4a6a', (cc) => { blob(cc, 840, 520, 90, 90, '#ffd27a', 0); }), selfKai(t, 'dead'), { title: 'REUNIÃO RAPIDINHA · 07:00 · dur. 3h' }));
+  // 16-21: relaxing is a fee
+  at(L0(16) - 0.1, (t, u) => { c.fillStyle = '#fff0b0'; c.fillRect(0, 0, W, H); gol({ x: 700, y: 2150, s: 0.75, t, face: 'smile' }); badge(c, 700, 1760, 'GERENTE DO HOTEL', '#3a6fd0', 1.0); cam(c, { x: 540, y: 1250, z: 1.4 }, () => pipo({ x: 300, y: 1500, s: 1.0, t, fly: 0, expr: 'shock', armR: [2.0, 0.6] })); });
+  at(L0(17) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 1.05 }, () => { pool(c, t); rrect(c, 260, 1640, 560, 60, 20, '#f4f1ea', 7); kai({ vac: true, x: 700, y: 1620, s: 0.85, t, expr: 'happy', rot: -1.3 }); gol({ x: 900, y: 1830, s: 0.55, t, face: 'alert' }); });
+    c.fillStyle = 'rgba(255,40,40,0.25)'; c.beginPath(); c.moveTo(860, 780); c.lineTo(160, 1500); c.lineTo(600, 1600); c.fill(); receipt(c, 120, 300, 520, 'COBRANÇA', [['relaxamento', '200'], ['sorriso', '50'], ['sombra', '30']], '280', u - 1.6); });
+  at(L0(18) - 0.1, close('#2a0a10', (t) => kai({ x: 540, y: 1700, t, expr: 'shock', vac: true, yell: 1, armL: [2.8, 0.4], armR: [2.8, 0.4] }), 1700, { lines: 'rgba(255,60,60,0.6)', shake: 8 }));
+  at(L0(19) - 0.1, (t, u) => { c.fillStyle = '#10141e'; c.fillRect(0, 0, W, H); gol({ x: 540, y: 2350, s: 1.05, t, face: 'smile' }); if (u > 1.0) { c.save(); c.globalAlpha = clamp((u - 1.0) * 3); c.translate(540, 420); c.rotate(-0.05); rrect(c, -360, -110, 720, 220, 20, '#ffcc33', 8); txt(c, 'APRESENTAÇÃO', 0, -30, 60, '#8e1b28', { stroke: 0 }); txt(c, 'GRATUITA*  (*6 horas)', 0, 50, 40, '#222', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); } });
+  at(L0(20) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'tired', vac: true, look: [-0.5, 0] })));
+  at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#1a0008'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 900, 'rgba(255,40,60,0.5)', 110, 260); sparkles(c, t, 540, 800, 500, 16, '#ffcc33');
+    cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.45 }, () => dem({ x: 540, y: 1700, t, expr: 'happy', armL: [2.2, 0.5], armR: [1.4, 1.2] })); if (u > 1.2) { c.save(); c.globalAlpha = clamp((u - 1.2) * 3); rrect(c, 200, 300, 680, 130, 16, '#1a1018', 7); txt(c, 'MULTIPROPRIEDADE', 540, 365, 60, '#ffcc33', { stroke: 0 }); c.restore(); } });
+} });
+</script>
+</body></html>

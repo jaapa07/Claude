@@ -1,0 +1,258 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "kai": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "pipo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.65
+  },
+  "luna": {
+   "ref": null,
+   "ex": 0.4
+  },
+  "golem": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.3
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.7
+  },
+  "demonio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "kai",
+   "text": "Voltei. Mais cansado do que quando saí.",
+   "key": {
+    "cansado": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "pipo",
+   "text": "Sua caixa de entrada tem quatro mil e-mails.",
+   "key": {
+    "mil": "red"
+   },
+   "pause": 0.3,
+   "say": "Sua caixa de entrada tem quatro mil emails.",
+   "must": [
+    "caixa"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Eu só fiquei fora uma semana!",
+   "key": {
+    "semana": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "golem",
+   "text": "Correção. Seis dias e vinte e três horas. Uma hora descontada.",
+   "key": {
+    "descontada": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "rei",
+   "text": "Kai! Que bom! Como foram as férias?",
+   "key": {
+    "férias": "yellow"
+   },
+   "pause": 0.3,
+   "say": "Cai! Que bom! Como foram as férias?"
+  },
+  {
+   "voice": "kai",
+   "text": "Péssimas.",
+   "key": {
+    "Péssimas": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Ótimo. Ninguém volta querendo sair de novo.",
+   "key": {
+    "sair": "green"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "golem",
+   "text": "Relatório: nas suas férias, a produtividade aumentou trinta por cento.",
+   "key": {
+    "produtividade": "green"
+   },
+   "pause": 0.3,
+   "say": "Relatório. Nas suas férias, a produtividade aumentou trinta por cento."
+  },
+  {
+   "voice": "kai",
+   "text": "Porque eu trabalhei de férias!",
+   "key": {
+    "trabalhei": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "golem",
+   "text": "Conclusão: férias aumentam a produtividade.",
+   "key": {
+    "aumentam": "green"
+   },
+   "pause": 0.3,
+   "say": "Conclusão. Férias aumentam a produtividade."
+  },
+  {
+   "voice": "rei",
+   "text": "Então vamos dar mais férias?",
+   "key": {
+    "mais": "yellow"
+   },
+   "pause": 0.3,
+   "must": [
+    "férias"
+   ]
+  },
+  {
+   "voice": "golem",
+   "text": "Não. Vamos cobrar pelas férias.",
+   "key": {
+    "cobrar": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "Cobrar?!",
+   "key": {
+    "Cobrar": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Brilhante! Plano Férias Premium. Desconto em folha.",
+   "key": {
+    "folha": "red"
+   },
+   "pause": 1.0,
+   "must": [
+    "premium"
+   ]
+  },
+  {
+   "voice": "luna",
+   "text": "Kai, chegou um boleto. Do castelo.",
+   "key": {
+    "boleto": "red"
+   },
+   "pause": 0.4,
+   "say": "Cai, chegou um boleto. Do castelo."
+  },
+  {
+   "voice": "demonio",
+   "text": "Bom dia, sócio! Sua semana em fevereiro está confirmada.",
+   "key": {
+    "fevereiro": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "kai",
+   "text": "De que ano?",
+   "key": {
+    "ano": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "demonio",
+   "text": "Dois mil e oitenta e quatro. Bissexto.",
+   "key": {
+    "Bissexto": "red"
+   },
+   "pause": 1.0,
+   "must": [
+    "bissexto"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Eu preciso de férias das minhas férias.",
+   "key": {
+    "férias": "green"
+   },
+   "pause": 0.6,
+   "must": [
+    "preciso"
+   ]
+  },
+  {
+   "voice": "rei",
+   "text": "Aprovado!",
+   "key": {
+    "Aprovado": "green"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "kai",
+   "text": "Sério?",
+   "key": {
+    "Sério": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "rei",
+   "text": "Sério. Daqui a onze meses e vinte e nove dias.",
+   "key": {
+    "onze": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "meses"
+   ]
+  },
+  {
+   "voice": "kai",
+   "text": "Nããão!",
+   "key": {
+    "Nããão": "red"
+   },
+   "pause": 0.3,
+   "say": "Nããããão!",
+   "must": []
+  }
+ ]
+}

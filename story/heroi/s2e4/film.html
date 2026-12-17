@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · T2 · Ep 4</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob } from '../anime.js';
+import { stamp, meeting, castleOut } from '../sets2.js';
+import { calendar, receipt, priceTag, resort } from '../sets4.js';
+import { bloodContract, pen, clock, badge, confetti, chartUp } from '../sets3.js';
+import { mk } from '../s2lib.js';
+run({ ep: 'TEMPORADA 2 · EP 4 · A MULTIPROPRIEDADE', freezeAt: ({ L1 }) => L1(22) + 0.6, tail: 4.6,
+end: { big: 'CONTINUA', sub: '— A PRAIA.' },
+shots: (ctx) => { const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { kai, rei, pipo, luna, dem, close, run2 } = mk(ctx);
+  const tie = (cc, g) => poly(cc, [[-14, g.neckY + 16], [14, g.neckY + 16], [18, g.neckY + g.torso * 0.7], [0, g.neckY + g.torso * 0.8], [-18, g.neckY + g.torso * 0.7]], '#ffcc33', 5);
+  const D = (o) => dem(Object.assign({ outfit: tie }, o));
+  const slide = (draw) => (cc) => { cc.fillStyle = '#fff'; cc.fillRect(140, 220, 800, 480); draw(cc); };
+  const pitch = (t, u, draw, o = {}) => { cam(c, { x: 540, y: o.y || 930, z: o.z || 0.95 }, () => { meeting(c, t, { screen: slide(draw) }); D({ x: o.x || 760, y: 1820, s: 1.3, t, expr: o.expr || 'happy', armL: [2.0, 0.6] }); if (o.kai !== false) kai({ x: 220, y: 1820, t, expr: o.kexpr || 'tired', vac: true }); }); };
+  const keychain = (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1]); cc.strokeStyle = '#ccc'; cc.lineWidth = 6; cc.beginPath(); cc.arc(0, 0, 22, 0, 7); cc.stroke(); cc.translate(0, 70); rrect(cc, -40, -40, 80, 80, 6, '#8a8a96', 5); poly(cc, [[-50, -40], [-30, -70], [-10, -40], [10, -70], [30, -40], [50, -70], [50, -40]], '#8a8a96', 5); cc.restore(); };
+  // 0-3: the reinvented demon
+  at(0, (t, u) => pitch(t, u, (cc) => { txt(cc, 'MINHA JORNADA', 540, 290, 54, '#8e1b28', { stroke: 0 }); txt(cc, 'demitido pela I.A.  →  coach  →  vendedor', 540, 400, 30, '#333', { stroke: 0, font: '"JetBrains Mono"' }); chartUp(cc, 300, 640, 480, 200, 1, '#c8372d'); }, { kai: true, kexpr: 'shock' }));
+  at(L0(1) - 0.1, (t, u) => { close('#2a1030', (t) => D({ x: 540, y: 1700, t, expr: 'smug', armR: [1.4, 1.3] }), 1700, { s: 1.6, z: 1.3, dy: 160, lines: 'rgba(255,200,80,0.3)' })(t, u); badge(c, 540, 1180, 'CONSULTOR DE EXPERIÊNCIAS', '#ffcc33', 1.1); });
+  at(L0(2) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'tired', vac: true, gloom: 1 })));
+  at(L0(3) - 0.1, (t, u) => { pitch(t, u, (cc) => { txt(cc, 'SONHOS', 540, 330, 100, '#2fb36a', { stroke: 0 }); txt(cc, 'em 300x sem juros*', 540, 450, 50, '#222', { stroke: 0 }); txt(cc, '*com juros', 540, 600, 30, '#999', { stroke: 0, font: '"JetBrains Mono"' }); }, { kexpr: 'dead' }); sparkles(c, t, 760, 1000, 260, 10, '#ffcc33'); });
+  // 4-5: 90 minutes (six hours)
+  at(L0(4) - 0.1, (t, u) => { c.fillStyle = '#f4f1ea'; c.fillRect(0, 0, W, H); clock(c, 540, 520, 220, 2, 0); txt(c, '90 MINUTOS', 540, 850, 80, '#2fb36a', { stroke: 10 }); cam(c, { x: 540, y: HY(1950, 1.6) - 240, z: 1.1 }, () => D({ x: 540, y: 1950, t, expr: 'happy', armR: [2.4, 0.4] })); });
+  at(L0(5) - 0.1, (t, u) => { c.fillStyle = '#2a2a34'; c.fillRect(0, 0, W, H); clock(c, 540, 480, 200, 8, (u * 600) % 60); txt(c, '6 HORAS DEPOIS', 540, 780, 80, '#ffcc33', { stroke: 10 }); cam(c, { x: 540, y: 1250, z: 1.4 }, () => pipo({ x: 540, y: 1560, s: 1.0, t, fly: 0, expr: 'dead', gloom: 1 })); });
+  // 6-8: one week in February (leap years)
+  at(L0(6) - 0.1, (t, u) => pitch(t, u, (cc) => { calendar(cc, 540, 460, 0.8, 'FEVEREIRO', '29', 'só ano bissexto', '#3a6fd0'); }, { kexpr: 'neutral' }));
+  at(L0(7) - 0.1, close('#2a0a10', (t) => kai({ x: 540, y: 1700, t, expr: 'angry', vein: true, vac: true, yell: 1, armR: [2.6, 0.5] }), 1700, { lines: 'rgba(255,60,60,0.6)', shake: 8 }));
+  at(L0(8) - 0.1, (t, u) => { close('#1a0a1a', (t) => D({ x: 540, y: 1700, t, expr: 'smug', armR: [2.2, 0.8] }), 1700, { s: 1.6, z: 1.3, dy: 160 })(t, u); sparkles(c, t, 540, 800, 400, 14, '#ffcc33'); stamp(c, 540, 520, 'EXCLUSIVO', u - 0.5, '#ffcc33', -0.12); });
+  // 9-11: the gift, the offer
+  at(L0(9) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'tired', vac: true, armR: [1.4, 1.2] })));
+  at(L0(10) - 0.1, (t, u) => { c.fillStyle = '#fff0b0'; c.fillRect(0, 0, W, H); sparkles(c, t, 540, 600, 300, 10); c.save(); c.translate(540, 620); c.scale(3.2, 3.2); c.rotate(Math.sin(t * 2) * 0.15); keychain(c, [0, -60]); c.restore(); txt(c, 'BRINDE', 540, 300, 90, '#c8372d', { stroke: 10 }); cam(c, { x: 540, y: HY(2000, 1.6) - 240, z: 1.1 }, () => D({ x: 540, y: 2000, t, expr: 'happy', armL: [2.0, 0.6] })); });
+  at(L0(11) - 0.1, (t, u) => { c.fillStyle = '#c8372d'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 700, 'rgba(255,255,255,0.5)', 90, 260); c.save(); c.translate(540, 560); c.rotate(-0.08 + Math.sin(t * 8) * 0.02); rrect(c, -380, -150, 760, 300, 24, '#ffcc33', 10); txt(c, 'SÓ HOJE!', 0, -30, 130, '#8e1b28', { stroke: 0 }); c.restore();
+    if (u > 1.3) txt(c, '(desde 1400)', 540, 820, 60, '#fff', { stroke: 10, font: '"JetBrains Mono"' }); cam(c, { x: 540, y: HY(2000, 1.6) - 240, z: 1.1 }, () => D({ x: 540, y: 2000, t, expr: 'happy', armL: [2.6, 0.3], armR: [2.6, 0.3] })); });
+  // 12-16: just a confirmation of attendance
+  at(L0(12) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'determined', vac: true, armL: [0.6, 2.6], armR: [0.6, 2.6] })));
+  at(L0(13) - 0.1, (t, u) => { c.fillStyle = '#1a0a14'; c.fillRect(0, 0, W, H); bloodContract(c, 540, 760, clamp(u * 1.5), t, { rot: -0.03, lines: ['CONFIRMAÇÃO DE PRESENÇA', '(e cessão de 300 anos)', 'Cláusula 1: a alma (de novo)', 'Cláusula 2: o boleto', '*letras miúdas: tudo'] }); cam(c, { x: 540, y: HY(2100, 1.6) - 240, z: 1.1 }, () => D({ x: 540, y: 2100, t, expr: 'happy', armR: [2.0, 0.8] })); });
+  at(L0(14) - 0.1, close('#2a0a10', (t) => pipo({ x: 540, y: 1500, s: 1.1, t, fly: 0, expr: 'panic', sweat: 1, armL: [2.6, 0.4], armR: [2.6, 0.4] }), 1500, { s: 1.1, z: 1.35, dy: 120, lines: 'rgba(255,60,60,0.6)', shake: 6 }));
+  at(L0(15) - 0.1, (t, u) => { c.fillStyle = '#1a0008'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 900, 'rgba(255,40,60,0.5)', 110, 260); c.save(); c.translate(540, 760); c.scale(3, 3); c.rotate(0.4); pen(c, 0, 0, 0); c.restore(); for (let i = 0; i < 3; i++) { const dy = ((t * 400 + i * 120) % 360); blob(c, 600 + i * 6, 1000 + dy, 14, 22, '#b01020', 0); } pop(c, 'ESSA CANETA!', u - 0.4, { y: 330, size: 110, col: '#ff5a4f', life: 1.5 }); });
+  at(L0(16) - 0.1, (t, u) => { c.fillStyle = '#2a1030'; c.fillRect(0, 0, W, H); confetti(c, t, 1, 70); cam(c, { x: 540, y: HY(1800, 1.6) - 160, z: 1.2 }, () => D({ x: 540, y: 1800, t, expr: 'happy', armL: [2.7, 0.3], armR: [2.7, 0.3] })); stamp(c, 540, 520, 'SÓCIO-PROPRIETÁRIO', u - 0.6, '#2fb36a', -0.1); });
+  at(L0(17) - 0.1, close('#ddd6e8', (t) => kai({ x: 540, y: 1700, t, expr: 'shock', vac: true })));
+  at(L0(18) - 0.1, (t, u) => { c.fillStyle = '#1a1a24'; c.fillRect(0, 0, W, H); receipt(c, 140, 260, 800, 'DÍVIDA DO CASTELO', [['torre norte', '2.000.000'], ['fosso', '900.000'], ['dragão (juros)', '6.666.666'], ['sua parte', 'tudo']], '∞', clamp(u * 1.4)); });
+  // 19-22: escape (the bill follows)
+  at(L0(19) - 0.1, (t, u) => { c.fillStyle = '#10142a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 960, 'rgba(160,210,255,0.6)', 110, 200); cam(c, { x: 540, y: 1150, z: 1.1 }, () => { luna({ x: 400, y: 1820, t, expr: 'determined', wind: 1, ...run2(t) }); kai({ x: 760, y: 1820, t, expr: 'shock', vac: true }); }); pop(c, 'PRAIA!', u - 0.8, { y: 500, size: 140, col: '#8fe0ff', life: 1 }); });
+  at(L0(20) - 0.1, (t, u) => { c.fillStyle = '#2a0a10'; c.fillRect(0, 0, W, H); c.save(); c.translate(540, 620); c.rotate(0.05); rrect(c, -380, -260, 760, 520, 16, '#f4f1ea', 9); txt(c, 'BOLETO', 0, -170, 90, '#222', { stroke: 0 }); c.fillStyle = '#222'; for (let i = 0; i < 40; i++) c.fillRect(-320 + i * 16, -60, (i * 7) % 3 + 4, 160); txt(c, 'VENCE AMANHÃ', 0, 190, 60, '#c8372d', { stroke: 0 }); c.restore();
+    cam(c, { x: 540, y: HY(2050, 1.6) - 240, z: 1.1 }, () => D({ x: 540, y: 2050, t, expr: 'angry', yell: 1, armR: [2.6, 0.4] })); });
+  at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#ffe9a0'; c.fillRect(0, 0, W, H); flowLines(c, t, 'rgba(255,255,255,0.8)', -1); cam(c, { x: 540, y: 1250, z: 1.3 }, () => kai({ x: 540, y: 1820, t, expr: 'panic', vac: true, ...run2(t), yell: 1 })); });
+  at(L0(22) - 0.1, (t, u) => { c.fillStyle = '#1a0008'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 800, 'rgba(255,40,60,0.5)', 110, 260); cam(c, { x: 540, y: HY(1700, 1.6) + 170, z: 1.45 }, () => D({ x: 540, y: 1700, t, expr: 'smug', armR: [2.6, 0.3], hold: (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1] - 80); cc.rotate(0.2); rrect(cc, -80, -100, 160, 200, 8, '#f4f1ea', 6); txt(cc, 'BOLETO', 0, -60, 30, '#c8372d', { stroke: 0 }); cc.restore(); } })); });
+} });
+</script>
+</body></html>
