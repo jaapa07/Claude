@@ -14,7 +14,7 @@ export async function run(cfg) {
   SH.sort((a, b) => a[0] - b[0]);
   const tF = cfg.freezeAt(ctx);
   const CHUNKS = chunkCaptions(T); window.CHUNKS = CHUNKS; window.TOTAL = Math.ceil(tF + (cfg.tail || 4.6));
-  const LOGO = () => { c.save(); c.globalAlpha = 0.92; rrect(c, 36, 96, 600, 92, 20, 'rgba(14,12,24,0.78)', 0); txt(c, 'O HERÓI QUE SÓ QUERIA UM EMPREGO', 336, 128, 34, '#ffcc33', { stroke: 0 }); txt(c, cfg.ep, 336, 166, 24, '#ffffff', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); };
+  const LOGO = () => { c.save(); c.globalAlpha = 0.92; rrect(c, 36, 96, 600, 92, 20, 'rgba(14,12,24,0.78)', 0); txt(c, cfg.title || 'O HERÓI QUE SÓ QUERIA UM EMPREGO', 336, 128, 34, '#ffcc33', { stroke: 0 }); txt(c, cfg.ep, 336, 166, 24, '#ffffff', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); };
   const frame = t => { let i = 0; while (i + 1 < SH.length && t >= SH[i + 1][0]) i++; c.save(); c.fillStyle = '#000'; c.fillRect(0, 0, W, H); SH[i][1](t, t - SH[i][0]); c.restore(); };
   window.seek = t => {
     if (t >= tF && cfg.end.credits) { c.fillStyle = '#000'; c.fillRect(0, 0, W, H); const k = clamp((t - tF) / 0.3); c.save(); c.globalAlpha = k; txt(c, cfg.end.big, 540, 760, 220, '#ffffff', { stroke: 0 }); cfg.end.credits.forEach((s, i) => txt(c, s, 540, 1000 + i * 64 - (t - tF) * 40, 40, i % 2 ? '#ffcc33' : '#bbbbbb', { stroke: 0, font: '"JetBrains Mono"' })); c.restore(); return; }

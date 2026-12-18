@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Herói Que Só Queria Um Emprego · Só Um Ajuste</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { office, laptopFront, stamp, paperStorm } from '../sets2.js';
+import { calendar, phone } from '../sets4.js';
+import { confetti, mailCard } from '../sets3.js';
+run({ ep: 'A VIDA DE DESIGNER · EP 1', title: 'SÓ UM AJUSTE', freezeAt: ({ L1 }) => L1(21) + 0.6, tail: 4.8,
+end: { big: 'SÓ UM AJUSTE', sub: ['Marca aquele cliente.'] },
+shots: ({ c, T, TK, w, L0, L1, HY, at, K }) => {
+  const des = (o) => person(c, K.kai, Object.assign({ s: 1, talk: TK('designer', o.t) }, o));
+  const cli = (o) => person(c, K.cliente, Object.assign({ s: 1.05, talk: TK('cliente', o.t) }, o));
+  const close = (bg, who, o = {}) => (t, u) => { c.fillStyle = bg; c.fillRect(0, 0, W, H); if (o.lines) speedLines(c, t, 540, 820, o.lines, 90, 300); cam(c, { x: 540, y: HY(1700) + 60, z: 2.2, ...shake(t, o.shake || 0) }, () => who(t, u)); if (o.over) o.over(t, u); };
+  // the client's chat bubble (top of screen)
+  const bubble = (s, k = 1, red) => { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); const y = 230 - (1 - easeOut(clamp(k * 3))) * 40; rrect(c, 60, y, 960, 190, 30, '#fbf8ef', 8); blob(c, 120, y + 50, 24, 24, red ? '#e2312c' : '#3a6fd0', 0); txt(c, 'CLIENTE', 160, y + 52, 30, '#333', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); txt(c, 'agora', 980, y + 52, 26, '#999', { align: 'right', stroke: 0, font: '"JetBrains Mono"' });
+    const L = s.split('|'); L.forEach((l, i) => txt(c, l, 100, y + 110 + i * 54, 50, '#111', { align: 'left', stroke: 0 })); c.restore(); };
+  // the bakery logo. st: { k size, col, font, duck, alive, t, ugly }
+  const logo = (cc, x, y, s, st = {}) => { cc.save(); cc.translate(x, y); cc.scale(s * (st.k || 1), s * (st.k || 1)); const col = st.col || '#e8a04a';
+    if (st.ugly) { cc.strokeStyle = '#3a3a3a'; cc.lineWidth = 9; cc.beginPath(); for (let i = 0; i < 40; i++) { const a = i * 0.7; cc.lineTo(Math.cos(a) * (150 + (i * 37 % 40)), Math.sin(a) * (140 + (i * 23 % 50))); } cc.stroke(); cc.fillStyle = '#ff00ff'; cc.fillRect(-60, -40, 120, 80); txt(cc, 'PADARIA DO ZE', 0, 210, 64, '#00c000', { stroke: 0, font: '"Comic Sans MS", "Comic Neue", cursive' }); cc.restore(); return; }
+    blob(cc, 0, 0, 230, 230, '#fff7e6', 10); blob(cc, 0, 0, 200, 200, col, 8);
+    blob(cc, 0, 10, 130, 70, '#d8823a', 8); cc.strokeStyle = '#a85a1a'; cc.lineWidth = 8; for (let i = -1; i <= 1; i++) { cc.beginPath(); cc.moveTo(i * 50 - 20, -20); cc.lineTo(i * 50 + 20, 40); cc.stroke(); }
+    if (st.duck) { cc.save(); cc.translate(120, -110); cc.scale(st.duck, st.duck); blob(cc, 0, 0, 90, 70, '#ffd230', 7); blob(cc, 40, -70, 55, 50, '#ffd230', 7); poly(cc, [[85, -75], [140, -62], [88, -50]], '#ff8a2a', 5); rrect(cc, 10, -95, 90, 30, 10, '#1a1a24', 0); cc.restore(); }
+    if (st.alive) { for (let i = 0; i < 8; i++) star(cc, Math.cos(i + st.t * 2) * 270, Math.sin(i * 1.7 + st.t * 2) * 270, 26, 4); }
+    txt(cc, 'PADARIA DO ZÉ', 0, 300, 72, '#3a2a1a', { stroke: 0, font: st.font }); cc.restore(); };
+  // the designer's screen with the artboard
+  const board = (t, u, ver, st = {}, o = {}) => { c.fillStyle = '#20222c'; c.fillRect(0, 0, W, H); rrect(c, 40, 470, 1000, 1000, 24, '#2c2f3a', 8); rrect(c, 40, 470, 1000, 70, [24, 24, 0, 0], '#1a1c24', 0); txt(c, `logo_v${String(ver).padStart(2, '0')}.png`, 90, 505, 30, '#cfd3dc', { align: 'left', stroke: 0, font: '"JetBrains Mono"' });
+    c.save(); c.beginPath(); c.rect(80, 570, 920, 860); c.clip(); c.fillStyle = '#ffffff'; c.fillRect(80, 570, 920, 860); logo(c, 540, 950, 1.15, Object.assign({ t }, st)); c.restore();
+    c.save(); c.translate(860, 1540); c.rotate(-0.05); rrect(c, -150, -45, 300, 90, 16, '#4fe0c0', 7); txt(c, `VERSÃO ${String(ver).padStart(2, '0')}`, 0, 3, 46, '#103a30', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); if (o.over) o.over(t, u); };
+  const desk = (t, who) => cam(c, { x: 540, y: 1150, z: 1.0 }, () => { office(c, t, 0.15); who(t); });
+  // 0: hook, the folder of finals
+  at(0, (t, u) => { c.fillStyle = '#161820'; c.fillRect(0, 0, W, H); const F = ['logo.png', 'logo_final.png', 'logo_final_FINAL.png', 'logo_final_FINAL_2.png', 'logo_agora_vai.png', 'logo_agora_vai_MESMO.png', 'logo_v47_juro.png', 'logo_v47_juro (1).png', 'logo_ultimo_ultimo.png', 'socorro.png'];
+    rrect(c, 60, 230, 960, 880, 20, '#f4f1ea', 8); F.forEach((f, i) => { const k = clamp(u * 6 - i * 0.6); if (k <= 0) return; c.save(); c.globalAlpha = k; rrect(c, 100, 262 + i * 82, 70, 56, 8, '#3a8ee8', 4); txt(c, f, 200, 290 + i * 82, 38, '#222', { align: 'left', stroke: 0, font: '"JetBrains Mono"' }); c.restore(); });
+    cam(c, { x: 540, y: HY(2050) - 200, z: 1.3, ...shake(t, 4) }, () => des({ x: 540, y: 2050, t, expr: 'dead', gloom: 1 })); pop(c, 'SÓ UM AJUSTE', u - 0.6, { y: 1180, size: 120, col: '#ff5a4f', life: 3 }); });
+  // 1: monday
+  at(L0(1) - 0.1, (t, u) => { desk(t, (t) => { des({ x: 360, y: 1820, t, expr: 'happy' }); laptopFront(c, 640, 1500, 0.8); }); calendar(c, 540, 560, 0.9, 'SEGUNDA', '1', 'tudo vai dar certo', '#2fb36a'); });
+  // 2-6: bigger, smaller, more alive
+  at(L0(2) - 0.1, (t, u) => { board(t, u, 1, { k: 1 + 0.6 * clamp((u - 1.4) / 0.6) }); bubble('Amei o logo! Só aumenta|um pouquinho?', u); });
+  at(L0(3) - 0.1, (t, u) => { const k = u < 1.2 ? 3.2 : lerp(3.2, 0.5, clamp((u - 1.2) / 0.4)); board(t, u, 2, { k }); bubble('Ficou grande demais. Diminui,|mas sem ficar pequeno.', u); });
+  at(L0(4) - 0.1, (t, u) => { board(t, u, 3, { k: 1 }); bubble('E dá pra deixar mais... vivo?', u); });
+  at(L0(5) - 0.1, close('#ddd6e8', (t) => des({ x: 540, y: 1700, t, expr: 'tired', sweat: 1, look: [0.3, -0.2] })));
+  at(L0(6) - 0.1, close('#dbe8f6', (t) => cli({ x: 540, y: 1700, t, expr: 'smug', armR: [1.6, 1.2] })));
+  // 7-9: blue, but redder
+  at(L0(7) - 0.1, (t, u) => { const a = clamp((u - 1.2) / 1.2); const col = `rgb(${Math.round(lerp(58, 226, a))},${Math.round(lerp(110, 49, a))},${Math.round(lerp(208, 44, a))})`; board(t, u, 4, { col, alive: 1 }); bubble('Pode ser azul. Mas um|azul mais vermelho.', u); });
+  at(L0(8) - 0.1, close('#3a0a10', (t) => des({ x: 540, y: 1700, t, expr: 'dead', gloom: 1 })));
+  at(L0(9) - 0.1, (t, u) => { close('#fff0b0', (t) => cli({ x: 540, y: 1700, t, expr: 'sparkle', armL: [2.4, 0.5], armR: [2.4, 0.5] }))(t, u); sparkles(c, t, 540, 800, 400, 14); });
+  // 10-11: the nephew's version
+  at(L0(10) - 0.1, (t, u) => { c.fillStyle = '#c0c0c0'; c.fillRect(0, 0, W, H); rrect(c, 40, 470, 1000, 1000, 0, '#ffffff', 8); rrect(c, 40, 470, 1000, 60, 0, '#1a5adf', 0); txt(c, 'sem título - Paint', 70, 500, 32, '#fff', { align: 'left', stroke: 0 }); logo(c, 540, 950, 1.0, { ugly: true }); bubble('Meu sobrinho fez no Paint.|Usa a fonte dele.', u); });
+  at(L0(11) - 0.1, close('#2a0a10', (t) => des({ x: 540, y: 1700, t, expr: 'shock', yell: 1, armL: [2.8, 0.4], armR: [2.8, 0.4] }), { lines: 'rgba(255,60,60,0.6)', shake: 10 }));
+  // 12-14: the duck
+  at(L0(12) - 0.1, (t, u) => { board(t, u, 9, { col: '#e2312c', duck: easeOut(clamp((u - 0.6) * 2.5)) }); bubble('Coloca um pato.', u); });
+  at(L0(13) - 0.1, close('#ddd6e8', (t) => des({ x: 540, y: 1700, t, expr: 'tired', armR: [1.4, 1.0] })));
+  at(L0(14) - 0.1, (t, u) => { board(t, u, 10, { col: '#e2312c', duck: u < 1.2 ? 1 : 0 }); bubble('Exatamente. Tira o pato.', u, true); if (u > 1.2) txt(c, 'o pato saiu do grupo.', 540, 1660, 40, '#fff', { stroke: 8, font: '"JetBrains Mono"' }); });
+  // 15-16: back to version one, 47 versions later
+  at(L0(15) - 0.1, (t, u) => { board(t, u, u > 1.6 ? 1 : 46, {}); bubble('Sabe o que seria legal?|A primeira versão.', u); });
+  at(L0(16) - 0.1, (t, u) => { c.fillStyle = '#161820'; c.fillRect(0, 0, W, H); paperStorm(c, t, 1, 540, 900); const n = Math.min(47, Math.floor(1 + u * 30)); txt(c, String(n), 540, 900, 380, '#ffcc33', { stroke: 16 }); txt(c, 'VERSÕES', 540, 1160, 90, '#fff', { stroke: 10 }); });
+  // 17-21: the payment
+  at(L0(17) - 0.1, close('#ddd6e8', (t) => des({ x: 540, y: 1700, t, expr: 'sparkle', armR: [1.8, 1.0], hold: (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1] - 60); cc.rotate(0.15); rrect(cc, -80, -100, 160, 200, 8, '#fff', 6); txt(cc, 'NOTA', 0, -50, 34, '#2fb36a', { stroke: 0 }); txt(cc, 'R$', 0, 20, 50, '#222', { stroke: 0 }); cc.restore(); } })));
+  at(L0(18) - 0.1, (t, u) => { c.fillStyle = '#2a1a3a'; c.fillRect(0, 0, W, H); phone(c, 540, 860, 1.2, { time: '23:59', bg: '#8a3ab8', screen: (cc) => { txt(cc, 'Obrigado ao', 0, -60, 44, '#fff', { stroke: 6 }); txt(cc, '@designer', 0, 0, 56, '#ffcc33', { stroke: 6 }); txt(cc, 'pelo trampo!!', 0, 60, 44, '#fff', { stroke: 6 }); txt(cc, '(visto por 3 pessoas)', 0, 300, 28, '#eee', { stroke: 0, font: '"JetBrains Mono"' }); } }); pop(c, 'PAGO EM EXPOSIÇÃO', u - 1.4, { y: 1620, size: 80, col: '#ff5a4f', life: 3 }); });
+  at(L0(19) - 0.1, close('#ddd6e8', (t) => des({ x: 540, y: 1700, t, expr: 'neutral', look: [0.5, 0] })));
+  at(L0(20) - 0.1, (t, u) => { close('#dbe8f6', (t) => cli({ x: 540, y: 1700, t, expr: 'happy', armR: [2.2, 0.6] }))(t, u); if (u > 0.3) { c.save(); c.globalAlpha = clamp((u - 0.3) * 3); rrect(c, 190, 260, 700, 200, 20, '#fff', 8); txt(c, '12 SEGUIDORES', 540, 340, 70, '#222', { stroke: 0 }); txt(c, '(a mãe, o sobrinho e 10 bots)', 540, 415, 30, '#666', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); } });
+  at(L0(21) - 0.1, (t, u) => { c.fillStyle = '#1a0a1a'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 900, 'rgba(255,60,60,0.5)', 110, 260); const fall = clamp((u - 0.9) / 0.5); cam(c, { x: 540, y: HY(1900) - 40, z: 1.5, ...shake(t, u > 0.9 ? 10 : 0) }, () => des({ x: 540, y: 1900, t, expr: 'dead', rot: fall * 1.4, gloom: 1 })); bubble('Ah! E só mais um ajuste.', u, true); });
+} });
+</script>
+</body></html>

@@ -27,6 +27,8 @@ export const CAST = {
   gerente: { name: 'GERENTE', tag: '#9ab', skin: '#f0d0b4', hair: '#6a5a4a', hairStyle: 'bald', iris: '#3a3a3a', top: '#2a3448', pants: '#222a38', shoes: '#111', glasses: true, tie: '#c8372d' },
   dragao: { name: 'DRAGÃO', tag: '#ff6a3a' }, monstro: { name: 'MONSTRO MARINHO', tag: '#3ad0c0' }, espada: { name: 'ESPADA LENDÁRIA', tag: '#8fe0ff' },
   golem: { name: 'GOLEM I.A.', tag: '#4fe0ff' },
+  designer: { name: 'DESIGNER', tag: '#e2483a' },
+  cliente: { name: 'CLIENTE', tag: '#3a8ee8', skin: '#f0d0b4', hair: '#6a4a2a', hairStyle: 'bald', iris: '#3a3a3a', top: '#f4f1ea', pants: '#3a4a6a', shoes: '#4a2a1a', glasses: true, stache: '#5a3a2a', tie: '#e2b030', width: 1.25 },
   cavaleiro: { name: 'CAVALEIRO', tag: '#aaa', skin: '#555', hair: '#333', hairStyle: 'none', iris: '#ff4020', top: '#5c6170', pants: '#3e424e', shoes: '#2a2c33', fullHelm: '#6d7383', width: 1.4 },
 };
 

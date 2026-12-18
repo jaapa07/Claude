@@ -1,0 +1,10 @@
+[
+ {"at": 0, "mood": "tension"},
+ {"at": "Começou@1", "mood": "chill"},
+ {"at": "Oi@2", "mood": "comic"},
+ {"at": "Isso@8", "mood": "sad"},
+ {"at": "Perfeito@9", "mood": "comic"},
+ {"at": "Quarenta@16", "mood": "tension"},
+ {"at": "Vou@18", "mood": "comic"},
+ {"at": "Ah@21", "mood": "cliff"}
+]

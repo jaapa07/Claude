@@ -1,0 +1,234 @@
+{
+ "engine": "chatterbox",
+ "voice": "kai",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "ov_voices": {
+  "_narrator": "male, middle-aged, low pitch",
+  "kai": "male, young adult, low pitch",
+  "pipo": "male, child, high pitch",
+  "rei": "male, elderly, moderate pitch",
+  "luna": "female, young adult, low pitch",
+  "demonio": "male, middle-aged, very low pitch",
+  "entrevistadora": "female, middle-aged, moderate pitch"
+ },
+ "cb_voices": {
+  "designer": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.5
+  },
+  "cliente": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.08,
+   "ex": 0.65
+  }
+ },
+ "lines": [
+  {
+   "voice": "designer",
+   "text": "Isso aqui era só um ajuste.",
+   "key": {
+    "ajuste": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "designer",
+   "text": "Começou numa segunda-feira.",
+   "key": {
+    "segunda": "yellow"
+   },
+   "pause": 0.4,
+   "must": [
+    "começou"
+   ]
+  },
+  {
+   "voice": "cliente",
+   "text": "Oi! Amei o logo! Só aumenta um pouquinho?",
+   "key": {
+    "pouquinho": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "voice": "cliente",
+   "text": "Ficou grande demais. Diminui, mas sem ficar pequeno.",
+   "key": {
+    "pequeno": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "voice": "cliente",
+   "text": "E dá pra deixar mais vivo?",
+   "key": {
+    "vivo": "green"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "designer",
+   "text": "Mais vivo como?",
+   "key": {
+    "como": "yellow"
+   },
+   "pause": 0.3,
+   "must": [
+    "vivo"
+   ]
+  },
+  {
+   "voice": "cliente",
+   "text": "Não sei. Você que é o criativo.",
+   "key": {
+    "criativo": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "cliente",
+   "text": "Pode ser azul. Mas um azul mais vermelho.",
+   "key": {
+    "vermelho": "red"
+   },
+   "pause": 0.3,
+   "must": [
+    "azul"
+   ]
+  },
+  {
+   "voice": "designer",
+   "text": "Isso é vermelho.",
+   "key": {
+    "vermelho": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "cliente",
+   "text": "Perfeito! Viu como você entende?",
+   "key": {
+    "entende": "green"
+   },
+   "pause": 0.8
+  },
+  {
+   "voice": "cliente",
+   "text": "Meu sobrinho fez uma versão no Paint. Usa a fonte dele.",
+   "key": {
+    "sobrinho": "yellow"
+   },
+   "pause": 0.3,
+   "say": "Meu sobrinho fez uma versão no Péint. Usa a fonte dele.",
+   "must": [
+    "sobrinho"
+   ]
+  },
+  {
+   "voice": "designer",
+   "text": "É Comic Sans.",
+   "key": {
+    "Comic": "red"
+   },
+   "pause": 0.8,
+   "say": "É Cômic Sans.",
+   "must": []
+  },
+  {
+   "voice": "cliente",
+   "text": "Coloca um pato.",
+   "key": {
+    "pato": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "designer",
+   "text": "É uma padaria.",
+   "key": {
+    "padaria": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "cliente",
+   "text": "Exatamente. Tira o pato.",
+   "key": {
+    "Tira": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "pato"
+   ]
+  },
+  {
+   "voice": "cliente",
+   "text": "Sabe o que seria legal? A primeira versão.",
+   "key": {
+    "primeira": "green"
+   },
+   "pause": 1.0
+  },
+  {
+   "voice": "designer",
+   "text": "Quarenta e sete versões depois.",
+   "key": {
+    "versões": "red"
+   },
+   "pause": 0.6,
+   "must": [
+    "versões"
+   ]
+  },
+  {
+   "voice": "designer",
+   "text": "E o pagamento?",
+   "key": {
+    "pagamento": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "cliente",
+   "text": "Vou te pagar em exposição. Posto nos meus stories.",
+   "key": {
+    "exposição": "red"
+   },
+   "pause": 0.3,
+   "say": "Vou te pagar em exposição. Posto nos meus stórís.",
+   "must": [
+    "exposição"
+   ]
+  },
+  {
+   "voice": "designer",
+   "text": "Quantos seguidores você tem?",
+   "key": {
+    "seguidores": "yellow"
+   },
+   "pause": 0.3
+  },
+  {
+   "voice": "cliente",
+   "text": "Doze. Mas são muito engajados.",
+   "key": {
+    "Doze": "red"
+   },
+   "pause": 0.8,
+   "must": [
+    "engajados"
+   ]
+  },
+  {
+   "voice": "cliente",
+   "text": "Ah! E só mais um ajuste.",
+   "key": {
+    "ajuste": "red"
+   },
+   "pause": 0.4
+  }
+ ]
+}
