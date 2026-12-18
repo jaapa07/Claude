@@ -64,7 +64,7 @@ await test('rotas: todas as páginas abrem com h1 e sem erro', async () => {
   return `${routes.length} rotas`;
 });
 
-await test('rotas: os 20 jogos têm página própria (links #id antigos)', async () => {
+await test('rotas: todos os jogos têm página própria (links #id antigos)', async () => {
   const p = await page();
   for (const g of games) {
     await go(p, g.id);

@@ -1175,5 +1175,73 @@
    }
   ],
   "evolution": []
+ },
+ "hospedeiro": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Combo no Porto dos Corsários",
+   "from": "capturado rodando o jogo (repositório hosped)"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela de título",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Mapa do Arquipélago das Dimensões",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Combate no Porto dos Corsários",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Chegada ao Porto dos Corsários",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "tela",
+    "cap": "Tela de título no celular, na horizontal",
+    "from": "capturado rodando o jogo num iPhone 13 emulado"
+   },
+   {
+    "src": "shot-6",
+    "w": 1536,
+    "h": 504,
+    "kind": "arte",
+    "cap": "Cenário do Castelo da Lua Sangrenta",
+    "from": "hosped/assets/cenarios/7.webp"
+   }
+  ],
+  "evolution": []
  }
 }

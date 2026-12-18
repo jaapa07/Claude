@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.0 · 2026-12-18
+- Novo jogo: **Hospedeiro** (repositório jaapa07/hosped), brawler 2.5D em pixel art em que você possui o corpo dos inimigos. Status "Em desenvolvimento" (amarelo), versão 9.9, para navegador e celular.
+- Capa, banner e galeria feitos com capturas reais do jogo rodando (computador e iPhone na horizontal) e um cenário do repositório. Premissa escrita a partir do README e do GAME_DESIGN.md.
+
 ## 2.4.4 · 2026-12-16
 - História ou Premissa escrita para mais 16 jogos, só com fatos dos documentos de cada repositório (README, especificação, prompt mestre). Jogos de aventura e RPG mostram "História"; esportivos, corrida, FPS e gestão mostram "Premissa" (campo `storyTitle`).
 - Ping Pong 3D, Night Shift e The Abduction ficam sem esse texto, porque não há documento de história para basear.

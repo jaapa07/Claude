@@ -27,6 +27,15 @@ GAMES = {g['id']: g for g in json.load(open(os.path.join(ROOT, 'data', 'games.js
 # Cada item: (arquivo, kind, legenda, origem)
 S = lambda f, k, cap, o: {'f': f, 'kind': k, 'cap': cap, 'from': o}
 SOURCES = {
+ 'hospedeiro': dict(
+   banner=S('live/hosped/f-end.png', 'captura', 'Combo no Porto dos Corsários', 'capturado rodando o jogo (repositório hosped)'),
+   cover=S('live/hosped/t0.png', 'tela', 'Tela de título', 'capturado rodando o jogo'), focus=.78,
+   gallery=[S('live/hosped/t0.png', 'tela', 'Tela de título', 'capturado rodando o jogo'),
+            S('live/hosped/s0.png', 'tela', 'Mapa do Arquipélago das Dimensões', 'capturado rodando o jogo'),
+            S('live/hosped/f-end.png', 'captura', 'Combate no Porto dos Corsários', 'capturado rodando o jogo'),
+            S('live/hosped/s3.png', 'captura', 'Chegada ao Porto dos Corsários', 'capturado rodando o jogo'),
+            S('live/hosped/mob-title.png', 'tela', 'Tela de título no celular, na horizontal', 'capturado rodando o jogo num iPhone 13 emulado'),
+            S('raw/hospedeiro/cenario-castelo.webp', 'arte', 'Cenário do Castelo da Lua Sangrenta', 'hosped/assets/cenarios/7.webp')]),
  'atlas-das-dobras': dict(
    banner=S('live/atlas/move.png', 'captura', 'Vila do Compasso à beira-mar', 'capturado rodando dist/ do repositório atlas_v2'),
    cover=S('raw/atlas-das-dobras/dist__vila.webp', 'arte', 'Ilustração da vila', 'atlas_v2/dist/vila.webp'), focus=.55,

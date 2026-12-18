@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-12-16T14:35:34.667Z",
- "source": "clones git",
+ "generatedAt": "2026-12-17T15:51:31.125Z",
+ "source": "API pública do GitHub",
  "games": {
   "atlas-das-dobras": {
    "repoUrl": "https://github.com/jaapa07/atlas_v2",
    "pushedAt": "2026-12-16",
    "firstCommit": "2026-12-01",
-   "commitCount": 110,
+   "commitCount": 104,
    "origins": [
     {
      "label": "atlas",
      "url": "https://github.com/jaapa07/atlas",
-     "commitCount": 106,
+     "commitCount": 100,
      "firstCommit": "2026-12-01",
      "lastCommit": "2026-12-15"
     },
@@ -504,7 +504,12 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "TypeScript": 1544797,
+    "CSS": 47757,
+    "JavaScript": 14958,
+    "HTML": 1510
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/atlas_v2/blob/HEAD/README.md",
    "sections": [
@@ -780,7 +785,12 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "GDScript": 855705,
+    "Python": 850184,
+    "GDShader": 16989,
+    "Shell": 571
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/festival/blob/HEAD/README.md",
    "sections": [
@@ -962,7 +972,11 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "HTML": 43760184,
+    "JavaScript": 159450,
+    "Python": 12415
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Elemental/blob/HEAD/LEIA-ME.md",
    "sections": [
@@ -1088,7 +1102,11 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "JavaScript": 267667,
+    "Python": 46421,
+    "HTML": 8988
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Ronin2d/blob/HEAD/README.md",
    "sections": [
@@ -1219,7 +1237,12 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "HTML": 3368190,
+    "JavaScript": 564706,
+    "Python": 167711,
+    "Shell": 1518
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Rpg/blob/HEAD/README.md",
    "sections": [
@@ -1695,7 +1718,13 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "TypeScript": 439062,
+    "CSS": 81181,
+    "JavaScript": 64528,
+    "HTML": 17936,
+    "Python": 7877
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/grand_slam/blob/HEAD/README.md",
    "sections": [
@@ -2136,7 +2165,10 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "Python": 119443,
+    "HTML": 61765
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/rpgmax/blob/HEAD/README.md",
    "sections": [
@@ -2372,7 +2404,10 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "JavaScript": 321860,
+    "HTML": 63559
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Tennis/blob/HEAD/README.md",
    "sections": [
@@ -2412,14 +2447,14 @@
   "kart-legends-3d": {
    "repoUrl": "https://github.com/jaapa07/kart-legends-3d",
    "pushedAt": "2026-12-12",
-   "firstCommit": "2026-11-20",
-   "commitCount": 106,
+   "firstCommit": "2026-11-24",
+   "commitCount": 101,
    "origins": [
     {
      "label": "Claude · kart-legends-3d",
      "url": "https://github.com/jaapa07/Claude/tree/claude/tender-noether-llhsqr/kart-legends-3d",
-     "commitCount": 105,
-     "firstCommit": "2026-11-20",
+     "commitCount": 100,
+     "firstCommit": "2026-11-24",
      "lastCommit": "2026-12-02"
     }
    ],
@@ -2905,8 +2940,13 @@
     }
    ],
    "tags": [],
-   "license": "Arquivo de licença no repositório",
-   "languages": null,
+   "license": null,
+   "languages": {
+    "TypeScript": 2429392,
+    "CSS": 76409,
+    "HTML": 823,
+    "JavaScript": 714
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/kart-legends-3d/blob/HEAD/README.md",
    "sections": [
@@ -3142,7 +3182,10 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "JavaScript": 233806,
+    "HTML": 18402
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/f_manager/blob/HEAD/README.md",
    "sections": [
@@ -3264,7 +3307,12 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "TypeScript": 322195,
+    "CSS": 25803,
+    "JavaScript": 1862,
+    "HTML": 1208
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Pingpong/blob/HEAD/README.md",
    "sections": [
@@ -3346,7 +3394,13 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "JavaScript": 592983,
+    "CSS": 27200,
+    "Python": 7919,
+    "Shell": 5633,
+    "HTML": 4890
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Cs/blob/HEAD/README.md",
    "sections": [
@@ -3871,7 +3925,13 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "TypeScript": 315321,
+    "Python": 159251,
+    "JavaScript": 123734,
+    "CSS": 50320,
+    "HTML": 9698
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/beach_soccer/blob/HEAD/README.md",
    "sections": [
@@ -4337,17 +4397,25 @@
     }
    ],
    "tags": [
-    "pc-1.0.0",
-    "pc-1.1.0",
-    "pc-1.1.1",
-    "pc-1.2.0",
-    "pc-1.2.1",
-    "pc-1.2.2",
+    "pc-1.3.0",
     "pc-1.2.3",
-    "pc-1.3.0"
+    "pc-1.2.2",
+    "pc-1.2.1",
+    "pc-1.2.0",
+    "pc-1.1.1",
+    "pc-1.1.0",
+    "pc-1.0.0"
    ],
    "license": null,
-   "languages": null,
+   "languages": {
+    "TypeScript": 5288731,
+    "JavaScript": 768036,
+    "CSS": 19143,
+    "Shell": 8465,
+    "Swift": 5232,
+    "Java": 3668,
+    "HTML": 2168
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Pingo/blob/HEAD/docs/JOGAR.md",
    "sections": [
@@ -4359,11 +4427,6 @@
      "title": "Jogar a versão publicada",
      "kind": "Como jogar",
      "md": "Abra o endereço do GitHub Pages no Chrome, Edge, Firefox ou Safari:\n\n    https://<usuário>.github.io/<repositório>/      (ex.: https://jaapa07.github.io/Pingo/)\n\nNa primeira visita aparece, no rodapé, \"Guardando o jogo para jogar sem internet: N%\". Quando virar\n\"Pronto: o jogo já funciona sem internet\", pode desligar a rede. No Chrome/Edge dá para instalar como\naplicativo (ícone de instalar na barra de endereço).\n\nControles: setas ou WASD andam · **Z** ou Enter = A (confirmar) · **X** ou Shift = B (voltar/correr) ·\n**Esc** ou C = Menu · V = Select. As teclas podem ser trocadas em Opções."
-    },
-    {
-     "title": "História",
-     "md": "> ## ⚠ REESTRUTURA DA LIGA (vale sobre qualquer linha antiga deste arquivo e sobre arquivos já escritos)\n> O mapa B só abre depois da **Liga dos Guardiões**, vencida após a 8ª insígnia (spec 4.5, 5 e \"Liga dos Guardiões\").\n> - **Ordem:** 1 Vento A2 · 2 Inseto A3 · 3 Rio A4 · 4 Encanto A5 · 5 Trovão A6 · 6 Assombro A7 · 7 Ferro A8 · 8 Mata **A10 Vila Buriti (zona nova)** · **Liga em `A-LG` Platô da Liga** · 9 Terra B2 · 10 Pedra B3 · 11 Brasa B4 · 12 Ginga B5 · 13 Veneno B6 · 14 Geada B7 · 15 Mente B8 · 16 Lenda A9 · Garrote + Conselho no PP.\n> - **Níveis do ás:** 10 (era 12; ajuste do jogo honesto, ver docs/EQUILIBRIO.md), 17, 22, 26, 30, 33, 36, 40 · Liga 41–46 · **55, 58, 61, 63, 66, 68, 70, 72 · Garrote 74 · rival 8 75 · Conselho 73→77 (Guardião-Mor 77) · revanches fase 4 ás 81** (mapa B refeito em 20/11 pela medição do jogo honesto, docs/EQUILIBRIO-MAPA-B.md; rotas e selvagens de cada trecho = ás do próximo líder − 6 a − 2; Chocalho do Mutirão só a 5+ níveis depois da Liga; experiência das batalhas depois da Liga × 0,55, `FATOR_EXP_POS_LIGA` no motor, e **inteira de novo a partir de 12 insígnias**, `FATOR_EXP_INSIGNIA_12 = 1.0` — decisão do autor de 20/11, docs/DECISOES-FINAIS.md). Selvagens do mapa B começam em 48–51. Estágio final só em equipes de nível ≥ 36.\n> - **Amuletos:** faro (missão, após 1) · facao=2 · **remo=3** · lampiao = evento do Farol (antes da 5) · **quebra-pedra=6** · **forca=7** · **mergulho=9** · escalar=10 · cachoeira=12 · voo=14.\n> - **Caminho do mapa A:** A4 —cais sul (exige `amuleto:remo` **e** `flag:usina-ok`)→ A-BA → A5 (4) → A6 (Farol, 5) → A-GB (Lampião) → A7 (6) → A-R5 (Quebra-pedra) → A8 (7) → **A-R7 Estrada do Buriti (Força)** → **A10** (8) → **A-LG** (portão: `insignias:8`). A-R6 (Cachoeira) e A-RS (Mergulho) viram áreas de retorno de",
-     "kind": "História"
     }
    ],
    "docs": [
@@ -4459,20 +4522,13 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "Python": 174297,
+    "GDScript": 144542
+   },
    "description": null,
-   "readmePath": "https://github.com/jaapa07/Snowboard_legends/blob/HEAD/CLAUDE.md",
-   "sections": [
-    {
-     "title": "Resumo",
-     "md": "Spec obrigatória: `docs/SPEC_MASTER_V3.md` (seções 18–24 prevalecem). Status real: `IMPLEMENTATION_STATUS.md`."
-    },
-    {
-     "title": "Comandos Godot",
-     "kind": "Controles",
-     "md": "```\ngodot --headless --path . --import\ngodot --headless --path . --fixed-fps 60 -- --race vale_pinheiros --laps 5 --autoplay --seed 99   # imprime RACE_RESULT {json}\ngodot --headless --path . --fixed-fps 60 res://tests/debug_slide.tscn\n```\nTestes devem rodar como **cena** (não `--script`), senão os autoloads (Registry, Save, Inputs, Audio, Game — nesta ordem) não carregam.\n`--check-only --script` acusa falsos positivos \"Identifier not found: Registry/Game/Audio\"."
-    }
-   ],
+   "readmePath": null,
+   "sections": [],
    "docs": [
     {
      "name": "CLAUDE",
@@ -4495,12 +4551,12 @@
    "repoUrl": "https://github.com/jaapa07/ecos_ruina",
    "pushedAt": "2026-11-24",
    "firstCommit": "2026-11-23",
-   "commitCount": 138,
+   "commitCount": 127,
    "origins": [
     {
      "label": "Claude · ecos_da_ruina",
      "url": "https://github.com/jaapa07/Claude/tree/claude/clever-brown-jt3sky/ecos_da_ruina",
-     "commitCount": 111,
+     "commitCount": 100,
      "firstCommit": "2026-11-23",
      "lastCommit": "2026-11-24"
     }
@@ -4962,8 +5018,12 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
-   "description": null,
+   "languages": {
+    "GDScript": 1069954,
+    "Python": 358638,
+    "HTML": 10149
+   },
+   "description": "ecos_ruina",
    "readmePath": "https://github.com/jaapa07/ecos_ruina/blob/HEAD/README.md",
    "sections": [
     {
@@ -5074,7 +5134,11 @@
    ],
    "tags": [],
    "license": null,
-   "languages": null,
+   "languages": {
+    "TypeScript": 2171951,
+    "CSS": 51835,
+    "HTML": 832
+   },
    "description": null,
    "readmePath": "https://github.com/jaapa07/adventures-of-rok/blob/HEAD/README.md",
    "sections": [
@@ -5117,7 +5181,7 @@
    "tags": [],
    "license": null,
    "languages": null,
-   "description": null,
+   "description": "Claude",
    "readmePath": "https://github.com/jaapa07/Claude/blob/claude/affectionate-ritchie-x5axnv/ping-pong/README.md",
    "sections": [
     {
@@ -5154,7 +5218,7 @@
    "tags": [],
    "license": null,
    "languages": null,
-   "description": null,
+   "description": "Claude",
    "readmePath": null,
    "sections": [],
    "docs": []
@@ -5180,7 +5244,7 @@
    "tags": [],
    "license": null,
    "languages": null,
-   "description": null,
+   "description": "Claude",
    "readmePath": null,
    "sections": [],
    "docs": []
