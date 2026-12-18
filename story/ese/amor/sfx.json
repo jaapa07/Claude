@@ -1,0 +1,19 @@
+{
+ "mixkit": false,
+ "music": {"level": -15},
+ "bed": [{"at": 0, "level": 0.6}, {"at": "qualquer@1", "level": 0.4}, {"at": "guarda-chuva@13", "level": 0.7}, {"at": "Amor@14", "level": 1.0}],
+ "sfx": [
+  {"at": "amor@0", "type": "sting", "vol": 0.5},
+  {"at": "qualquer@1", "type": "thud", "vol": 0.6},
+  {"at": "Noventa@3", "type": "whoosh", "vol": 0.6},
+  {"at": "podcast@3", "type": "click", "vol": 0.6},
+  {"at": "nada@5", "type": "hit", "vol": 0.6},
+  {"at": "louça@7", "type": "sting", "vol": 0.5},
+  {"at": "Acabam@9", "type": "thud", "vol": 0.6},
+  {"at": "motivo@11", "type": "tick", "vol": 0.5},
+  {"at": "assim@11", "type": "hit", "vol": 0.7},
+  {"at": "bem@14", "type": "click", "vol": 0.5},
+  {"at": "Amor@14", "type": "sting", "vol": 0.6},
+  {"at": "vibra@16", "type": "rumble", "vol": 0.5}
+ ]
+}
