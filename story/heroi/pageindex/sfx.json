@@ -1,0 +1,19 @@
+{
+ "mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}],
+ "sfx": [
+  {"at": 0, "type": "file:fx/music.wav", "vol": 0.5},
+  {"at": 0.1, "type": "whoosh", "vol": 0.6},
+  {"at": "parecido@0", "type": "glass", "vol": 0.5},
+  {"at": "certo@0", "type": "sting", "vol": 0.5},
+  {"at": "PageIndex@1", "type": "whoosh", "vol": 0.6},
+  {"at": "vetores@1", "type": "hit", "vol": 0.6},
+  {"at": "chunks@1", "type": "hit", "vol": 0.6},
+  {"at": "árvore@2", "type": "swell", "vol": 0.5},
+  {"at": "raciocina@3", "type": "click", "vol": 0.8},
+  {"at": "seção@3", "type": "click", "vol": 0.8},
+  {"at": "página@3", "type": "ring", "vol": 0.5},
+  {"at": "chegou@4", "type": "boom", "vol": 0.6},
+  {"at": "acerto@4", "type": "applause", "vol": 0.3},
+  {"at": "Tá@5", "type": "click", "vol": 0.9}
+ ]
+}

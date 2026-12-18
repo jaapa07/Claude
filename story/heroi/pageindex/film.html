@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PageIndex em 30s</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, txt, rrect, poly, blob, star, sparkles, pop, speedLines, impact } from '../anime.js';
+run({ ep: 'GITHUB · VectifyAI/PageIndex', title: 'RAG SEM VETORES', freezeAt: ({ L1 }) => L1(5) + 0.4, tail: 1.8,
+end: { big: 'PAGEINDEX', sub: ['RAG sem vetores. Open source.'], sepia: false, color: '#4fe0c0' },
+shots: ({ c, T, w, L0, L1, at }) => {
+  const bg = (a = '#0b1220', b = '#16233f') => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.save(); c.globalAlpha = 0.07; c.strokeStyle = '#8fb8ff'; c.lineWidth = 2; for (let x = 0; x < W; x += 60) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 60) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } c.restore(); };
+  const E = (x) => easeOut(clamp(x));
+  const card = (x, y, w, h, title, sub, o = {}) => { c.save(); c.globalAlpha = o.a ?? 1; c.translate(x, y); c.scale(o.s || 1, o.s || 1);
+    rrect(c, -w / 2, -h / 2, w, h, 16, o.fill || '#f4f1ea', o.lw ?? 5); if (o.ring) { c.strokeStyle = o.ring; c.lineWidth = 10; c.beginPath(); c.roundRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 22); c.stroke(); }
+    if (title) txt(c, title, 0, sub ? -12 : 2, o.size || 32, o.col || '#1a1a24', { stroke: 0, font: o.font });
+    if (sub) txt(c, sub, 0, 26, 24, o.subcol || '#666', { stroke: 0, font: '"JetBrains Mono"' }); c.restore(); };
+  const xmark = (x, y, r, k) => { if (k <= 0) return; c.save(); c.strokeStyle = '#ff4d4d'; c.lineWidth = 22; c.lineCap = 'round'; const e = E(k);
+    c.beginPath(); c.moveTo(x - r, y - r); c.lineTo(x - r + 2 * r * Math.min(1, e * 2), y - r + 2 * r * Math.min(1, e * 2)); c.stroke();
+    if (e > 0.5) { const f = (e - 0.5) * 2; c.beginPath(); c.moveTo(x + r, y - r); c.lineTo(x + r - 2 * r * f, y - r + 2 * r * f); c.stroke(); } c.restore(); };
+  const query = (s, k, y = 300) => { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); rrect(c, 70, y, 940, 130, 65, '#ffffff', 6); blob(c, 140, y + 65, 34, 34, '#4fe0c0', 5); txt(c, '?', 140, y + 67, 48, '#0b1220', { stroke: 0 });
+    txt(c, s, 200, y + 67, 44, '#111', { align: 'left', stroke: 0 }); c.restore(); };
+  const doc = (x, y, s, title) => { c.save(); c.translate(x, y); c.scale(s, s); poly(c, [[-90, -120], [50, -120], [90, -80], [90, 120], [-90, 120]], '#f4f1ea', 6); poly(c, [[50, -120], [50, -80], [90, -80]], '#cfcabd', 5);
+    c.fillStyle = '#b9b3a4'; for (let i = 0; i < 6; i++) c.fillRect(-60, -60 + i * 28, i % 3 === 2 ? 80 : 120, 10); rrect(c, -62, -112, 70, 34, 8, '#e2483a', 0); txt(c, 'PDF', -27, -94, 24, '#fff', { stroke: 0 }); if (title) txt(c, title, 0, 160, 32, '#fff', { stroke: 6 }); c.restore(); };
+  // the tree index of a 10-K
+  const N = [{ id: 0, x: 540, y: 360, t: 'Relatório 10-K', w: 420 },
+    { id: 1, p: 0, x: 200, y: 610, t: '1. Visão geral', w: 300 }, { id: 2, p: 0, x: 540, y: 610, t: '2. Finanças', w: 300 }, { id: 3, p: 0, x: 880, y: 610, t: '3. Riscos', w: 280 },
+    { id: 4, p: 2, x: 310, y: 860, t: '2.1 Receita', w: 300 }, { id: 5, p: 2, x: 700, y: 860, t: '2.2 Margem operac.', w: 380 },
+    { id: 6, p: 1, x: 85, y: 860, t: '1.1', w: 100 }, { id: 7, p: 3, x: 995, y: 860, t: '3.1', w: 100 },
+    { id: 8, p: 5, x: 700, y: 1110, t: 'p. 71', w: 220 }];
+  const PATH = [0, 2, 5, 8];
+  const tree = (k, path = -1, o = {}) => { const vis = (n) => clamp(k * 6 - [0, 1, 1, 1, 2, 2, 2, 2, 3][n.id] * 1.1);
+    for (const n of N) if (n.p !== undefined) { const p = N[n.p], v = vis(n); if (v <= 0) continue; const on = path >= 0 && PATH.includes(n.id) && PATH.indexOf(n.id) <= path + 0.001;
+      c.save(); c.strokeStyle = on ? '#4fe0c0' : 'rgba(200,215,255,0.55)'; c.lineWidth = on ? 12 : 6; c.beginPath(); c.moveTo(p.x, p.y + 36); const my = (p.y + n.y) / 2; c.bezierCurveTo(p.x, my, n.x, my, n.x, lerp(p.y + 36, n.y - 36, E(v))); c.stroke(); c.restore(); }
+    for (const n of N) { const v = vis(n); if (v <= 0) continue; const on = path >= 0 && PATH.indexOf(n.id) >= 0 && PATH.indexOf(n.id) <= path + 0.001;
+      const dim = path >= 0 && !on; card(n.x, n.y, n.w, 76, n.t, null, { s: 0.6 + 0.4 * E(v * 1.4), a: dim ? 0.45 : 1, fill: n.id === 8 ? '#ffd84d' : on ? '#c9fff1' : '#f4f1ea', ring: on ? '#4fe0c0' : null, size: n.id === 0 ? 38 : 32 }); } };
+  // 0: the hook, similar but not relevant
+  at(0, (t, u) => { bg('#1a0d14', '#2a1430'); query('Margem operacional de 2023?', 0.4 + u * 2, 270);
+    const CH = [['Margem do café', '2019'], ['Operação', 'logística'], ['Margem', 'de erro'], ['2023', 'calendário'], ['Margem operacional', '2023 · p. 71'], ['Operacional', 'manual TI']];
+    const wrong = 0, right = 4, tN = w(0, 'Não') - L0(0);
+    CH.forEach(([a, b], i) => { const x = 290 + (i % 2) * 500, y = 620 + Math.floor(i / 2) * 210, k = clamp(0.5 + u * 3 - i * 0.25); if (k <= 0) return;
+      const rot = Math.sin(i * 2.3) * 0.05; c.save(); c.translate(x, y + (1 - E(k)) * 200); c.rotate(rot);
+      const pick = i === wrong && u > 1.6, good = i === right && u > tN;
+      card(0, 0, 440, 150, a, b, { fill: pick ? '#ffd0d0' : good ? '#c9fff1' : '#f4f1ea', ring: pick ? '#ff4d4d' : good ? '#4fe0c0' : null, size: 38 }); c.restore(); });
+    if (u > 1.6) { const k = E((u - 1.6) * 3); c.save(); c.globalAlpha = k; txt(c, '🧲 "parecido"', 290, 500, 40, '#ff8a8a', { stroke: 8 }); c.restore(); xmark(290, 620, 60, (u - 2.2) * 3); }
+    if (u > tN) { c.save(); c.globalAlpha = E((u - tN) * 3); txt(c, 'o certo ficou pra trás', 290, 1150, 34, '#4fe0c0', { stroke: 8 }); c.restore(); }
+    pop(c, 'PARECIDO ≠ CERTO', u + 0.3, { y: 1290, size: 96, col: '#ff5a4f', life: 99 }); });
+  // 1: PageIndex, no vectors, no chunks
+  at(L0(1) - 0.1, (t, u) => { bg(); const k = E(u * 2.5);
+    c.save(); c.globalAlpha = k; c.translate(540, 470); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k); rrect(c, -380, -120, 760, 240, 40, '#f4f1ea', 8);
+    for (let i = 0; i < 3; i++) { rrect(c, -330 + i * 22, -60 + i * 22, 90, 110, 10, ['#4fe0c0', '#ffd84d', '#e2483a'][i], 5); }
+    txt(c, 'PageIndex', 70, -10, 104, '#0b1220', { stroke: 0 }); txt(c, 'open source · MIT', 70, 70, 32, '#555', { stroke: 0, font: '"JetBrains Mono"' }); c.restore();
+    const tv = w(1, 'vetores') - L0(1), tc = w(1, 'chunks') - L0(1);
+    if (u > tv - 0.3) { const e = E((u - tv + 0.3) * 3); c.save(); c.globalAlpha = e; c.translate(290, 920);
+      for (let j = 2; j >= 0; j--) { blob(c, 0, 40 - j * 60 + 60, 130, 40, '#5b7fd6', 6); c.fillStyle = '#5b7fd6'; c.fillRect(-130, -20 - j * 60 + 60, 260, 60); } blob(c, 0, -80, 130, 40, '#7f9ff0', 6);
+      txt(c, '[0.12, -0.8, 0.33…]', 0, 190, 30, '#cfe3ff', { stroke: 6, font: '"JetBrains Mono"' }); txt(c, 'BANCO VETORIAL', 0, -170, 40, '#fff', { stroke: 8 }); c.restore(); xmark(290, 920, 150, (u - tv) * 2.5); }
+    if (u > tc - 0.3) { const e = E((u - tc + 0.3) * 3); c.save(); c.globalAlpha = e; c.translate(790, 920);
+      for (let i = 0; i < 4; i++) { c.save(); c.translate(((i % 2) - 0.5) * 120 + Math.sin(i + t * 3) * 6, (Math.floor(i / 2) - 0.5) * 140); c.rotate((i - 1.5) * 0.12); rrect(c, -55, -55, 110, 110, 8, '#f4f1ea', 5); c.fillStyle = '#b9b3a4'; for (let q = 0; q < 3; q++) c.fillRect(-35, -25 + q * 22, 70, 8); c.restore(); }
+      txt(c, '✂', 0, 0, 90, '#fff', { stroke: 8 }); txt(c, 'CHUNKS', 0, -170, 40, '#fff', { stroke: 8 }); c.restore(); xmark(790, 920, 150, (u - tc) * 2.5); } });
+  // 2: document -> tree index
+  at(L0(2) - 0.1, (t, u) => { bg('#0b1a1a', '#0f2a33'); const tA = w(2, 'árvore') - L0(2);
+    if (u < tA + 0.4) { const k = clamp((u - tA + 0.2) / 0.6); c.save(); c.globalAlpha = 1 - k; doc(540, 650, 2.2 - k, 'documento de 300 páginas'); c.restore(); }
+    if (u > tA - 0.2) tree((u - tA + 0.2) / 1.6);
+    const tS = w(2, 'sumário') - L0(2); if (u > tS) { c.save(); c.globalAlpha = E((u - tS) * 3); rrect(c, 260, 1230, 560, 80, 40, '#ffd84d', 6); txt(c, 'é o sumário do livro', 540, 1272, 40, '#0b1220', { stroke: 0 }); c.restore(); } });
+  // 3: the AI reasons down the tree and cites the page
+  at(L0(3) - 0.1, (t, u) => { bg('#0b1a1a', '#0f2a33'); const tP = w(3, 'página') - L0(3), D = L1(3) - L0(3);
+    const path = clamp((u - 0.6) / (tP - 0.6)) * 3; tree(1, path);
+    query('Margem operacional de 2023?', 1, 190);
+    const seg = Math.min(2.999, path), i = Math.floor(seg), f = E(seg - i), A = N[PATH[i]], B = N[PATH[Math.min(3, i + 1)]];
+    const bx = lerp(A.x, B.x, f), by = lerp(A.y, B.y, f); if (u > 0.6) { c.save(); c.translate(bx + 150, by - 30); blob(c, 0, 0, 52, 46, '#4fe0c0', 6); blob(c, -16, -4, 9, 11, OL, 0); blob(c, 16, -4, 9, 11, OL, 0); rrect(c, -24, 16, 48, 8, 4, OL, 0); txt(c, 'IA', 0, -66, 30, '#4fe0c0', { stroke: 6 }); c.restore(); }
+    const think = [['receita? não…', 1.2], ['finanças → margem', 2.4]]; think.forEach(([s, a], j) => { if (u > a && u < tP) { c.save(); c.globalAlpha = clamp((u - a) * 3) * clamp((tP - u) * 3); txt(c, s, 300 + j * 420, 1250, 36, '#c9fff1', { stroke: 8, font: '"JetBrains Mono"' }); c.restore(); } });
+    if (u > tP) { const k = E((u - tP) * 3); c.save(); c.translate(540, 1250); c.scale(k, k); rrect(c, -330, -50, 660, 100, 24, '#ffd84d', 7); txt(c, '📄 fonte: página 71', 0, 2, 50, '#0b1220', { stroke: 0 }); c.restore(); sparkles(c, t, 700, 1110, 160, 10); } });
+  // 4: 98.7% on FinanceBench
+  at(L0(4) - 0.1, (t, u) => { bg('#08140e', '#0f2a1c'); const t9 = w(4, '98,7%') - L0(4); speedLines(c, t, 540, 760, 'rgba(79,224,192,0.25)', 70, 330);
+    const v = 98.7 * E(clamp((u - t9 + 0.6) / 1.0)); c.save(); c.font = '700 260px Oswald'; txt(c, v.toFixed(1).replace('.', ',') + '%', 540, 760, 260, '#4fe0c0', { stroke: 16 }); c.restore();
+    txt(c, 'de acerto', 540, 960, 64, '#fff', { stroke: 10 }); rrect(c, 300, 380, 480, 100, 50, '#f4f1ea', 6); txt(c, 'FinanceBench', 540, 432, 54, '#0b1220', { stroke: 0 });
+    txt(c, 'perguntas sobre relatórios financeiros', 540, 1080, 32, '#cfe3ff', { stroke: 6, font: '"JetBrains Mono"' }); if (u > t9 + 0.4) sparkles(c, t, 540, 760, 420, 16); });
+  // 5: on GitHub, save it
+  at(L0(5) - 0.1, (t, u) => { bg(); const k = E(u * 3); c.save(); c.globalAlpha = k;
+    rrect(c, 90, 420, 900, 520, 36, '#0d1117', 8); blob(c, 200, 530, 56, 56, '#f4f1ea', 0); txt(c, '</>', 200, 534, 44, '#0d1117', { stroke: 0, font: '"JetBrains Mono"' });
+    txt(c, 'VectifyAI /', 290, 505, 40, '#8b949e', { align: 'left', stroke: 0 }); txt(c, 'PageIndex', 290, 562, 64, '#58a6ff', { align: 'left', stroke: 0 });
+    txt(c, 'Vectorless, reasoning-based RAG', 540, 680, 38, '#e6edf3', { stroke: 0, font: '"JetBrains Mono"' });
+    const sOn = u > 0.9; rrect(c, 330, 770, 420, 110, 20, sOn ? '#f2c230' : '#21262d', 5); txt(c, (sOn ? '★ Starred' : '☆ Star'), 540, 826, 54, sOn ? '#0b1220' : '#e6edf3', { stroke: 0 }); c.restore();
+    const tS = w(5, 'Salva') - L0(5); if (u > tS) { const e = E((u - tS) * 3); c.save(); c.translate(540, 1060); c.scale(e, e); poly(c, [[-45, -65], [45, -65], [45, 65], [0, 35], [-45, 65]], '#ffd84d', 8); c.restore(); }
+    rrect(c, 110, 1200, 860, 100, 50, '#ffd84d', 6); txt(c, 'github.com/VectifyAI/PageIndex', 540, 1252, 46, '#0b1220', { stroke: 0 }); });
+} });
+</script>
+</body></html>

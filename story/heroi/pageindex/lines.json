@@ -1,0 +1,12 @@
+{
+ "engine": "chatterbox", "voice": "narrador", "speed": 1.1, "lang": "pt-br", "align": "estimate", "ov_seed": 7,
+ "cb_voices": { "narrador": { "ref": "ref/voz1.wav", "ex": 0.5 } },
+ "lines": [
+  { "voice": "narrador", "text": "Seu RAG com banco vetorial acha o trecho parecido. Não o trecho certo.", "say": "Seu rég com banco vetorial acha o trecho parecido. Não o trecho certo.", "key": { "parecido": "red", "certo": "green" }, "must": ["vetorial", "parecido", "certo"], "pause": 0.2 },
+  { "voice": "narrador", "text": "O PageIndex é open source e joga fora os vetores e os chunks.", "say": "O Péig Índex é ôpen sórce, e joga fora os vetores e os chânks.", "key": { "PageIndex": "yellow", "vetores": "red", "chunks": "red" }, "must": ["vetores", "fora"], "pause": 0.2 },
+  { "voice": "narrador", "text": "Primeiro, ele transforma o documento num índice em árvore, igual um sumário.", "key": { "árvore": "green", "sumário": "yellow" }, "must": ["documento", "árvore", "sumário"], "pause": 0.2 },
+  { "voice": "narrador", "text": "Depois, a IA raciocina por essa árvore como um especialista: abre a seção certa e cita a página.", "say": "Depois, a I A raciocina por essa árvore como um especialista: abre a seção certa, e cita a página.", "key": { "raciocina": "yellow", "página": "green" }, "must": ["raciocina", "especialista", "página"], "pause": 0.2 },
+  { "voice": "narrador", "text": "No FinanceBench, chegou a 98,7% de acerto.", "say": "No Fáinens Bénch, chegou a noventa e oito vírgula sete por cento de acerto.", "key": { "98,7%": "green" }, "must": ["acerto"], "pause": 0.2 },
+  { "voice": "narrador", "text": "Tá no GitHub. Salva esse vídeo.", "say": "Tá no Guit Rãb. Salva esse vídeo.", "key": { "Salva": "yellow" }, "must": ["salva", "vídeo"] }
+ ]
+}
