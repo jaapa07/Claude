@@ -20,7 +20,7 @@ Mais simples? Por uns dias. Aí alguém divide o guarda-chuva com um estranho na
 A gente até finge que não quer. Mas sempre olha o celular quando ele vibra. 📳
 
 💬 Você viveria sem amor? Marca aquela pessoa aqui nos comentários.
-🔔 Siga pra mais "E se…"
+🔔 EP 11: E se não existisse o BTS? Segue pra não perder!
 
 #esese #amor #humor #comedia #namorados #shorts
 

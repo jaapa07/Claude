@@ -1,0 +1,28 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {"m": "ref_m.wav", "f": "ref_f.wav"},
+ "lines": [
+  {"v": "f", "text": "E se não existisse o BTS?", "say": "E se não existisse o Bi Ti És?", "key": {"BTS?": "purple", "BTS": "purple"}, "pause": 0.35},
+  {"v": "m", "text": "Primeira coisa: milhões de fãs iam ganhar tempo livre. Muito tempo livre. Ninguém ia saber o que fazer às três da manhã.", "key": {"milhões": "purple", "três": "yellow"}},
+  {"v": "f", "text": "E o K-pop?", "say": "E o Keipóp?", "key": {"K-pop?": "purple"}},
+  {"v": "m", "text": "Continuava existindo, mas sem o grupo que fez o mundo inteiro decorar coreografia na sala de casa.", "key": {"coreografia": "yellow"}},
+  {"v": "f", "text": "E a Coreia do Sul?", "key": {"Coreia": "yellow"}},
+  {"v": "m", "text": "Perdia dinheiro. Um estudo estimou que o grupo movimentava mais de três bilhões de dólares por ano na economia do país.", "key": {"bilhões": "green"}},
+  {"v": "f", "text": "E os fãs?", "key": {"fãs?": "purple"}},
+  {"v": "m", "text": "O ARMY ia procurar outra missão. Organizado do jeito que é, em uma semana resolvia o trânsito de São Paulo.", "say": "O Ármi ia procurar outra missão. Organizado do jeito que é, em uma semana resolvia o trânsito de São Paulo.", "key": {"ARMY": "purple", "trânsito": "yellow"}},
+  {"v": "f", "text": "E as redes sociais?", "key": {"redes": "yellow"}},
+  {"v": "m", "text": "Os assuntos do momento iam ficar vazios. Só ia sobrar bom dia de grupo da família e briga de futebol.", "key": {"vazios": "red", "futebol": "yellow"}},
+  {"v": "f", "text": "E as mães?", "key": {"mães?": "yellow"}},
+  {"v": "m", "text": "Paravam de perguntar por que o quarto da filha tem mais pôster que parede.", "key": {"pôster": "purple", "parede": "yellow"}},
+  {"v": "f", "text": "E os shows no Brasil?", "key": {"shows": "purple"}},
+  {"v": "m", "text": "Sem fila de três dias na calçada. A barraca de camping voltava a ser usada pra acampar.", "key": {"fila": "red", "acampar": "green"}},
+  {"v": "f", "text": "Então o mundo ia ser mais calmo?", "key": {"calmo?": "green"}},
+  {"v": "m", "text": "Mais calmo e mais sem graça. O lightstick ia virar lanterna de queda de energia.", "say": "Mais calmo e mais sem graça. O laitstique ia virar lanterna de queda de energia.", "key": {"lightstick": "purple", "lanterna": "yellow"}},
+  {"v": "f", "text": "Ou seja, nada mudava?", "key": {"nada": "red"}},
+  {"v": "m", "text": "Mudava. Muita gente nunca ia ter aprendido uma palavra em coreano. Nem o famoso coraçãozinho de dedo.", "key": {"coreano": "purple", "coraçãozinho": "red"}},
+  {"v": "f", "text": "E você? É ARMY ou nunca ouviu? Comenta aí!", "say": "E você? É Ármi ou nunca ouviu? Comenta aí!", "key": {"ARMY": "purple"}}
+ ]
+}

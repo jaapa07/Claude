@@ -1,0 +1,193 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>E se não existisse o BTS?</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, P, pill as pill3, JERSEY } from '../futebol/mundo.js';
+const { THREE, clamp, lerp, ease, spring, loadFonts } = S;
+const CW = 1080, CH = 1920;
+const T = window.TIMING;
+const COVER = location.hash === '#cover';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+await loadFonts();
+const stage = S.createStage(canvas);
+const Wd = buildWorld(stage);
+const X = { people: [] };
+const ALL = [...Wd.people];
+
+const STD = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 });
+const PURP = '#9b5cff';
+const office = stage.sets.office, bedS = stage.sets.bed, street = stage.sets.street, room = stage.sets.room, stad = stage.sets.stadium;
+// ---- concert: purple crowd, a stage, beams and a sea of lightsticks ----
+{ const cc = new THREE.Color(); for (let i = 0; i < Wd.crowd.count; i++) { cc.set(i % 5 ? '#2a1f3d' : '#4a2f73'); Wd.crowd.setColorAt(i, cc); } Wd.crowd.instanceColor.needsUpdate = true; }
+const glowTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
+const lsN0 = Wd.crowd.count, lsG = new THREE.BufferGeometry(), lsP = new Float32Array((lsN0 + 1600) * 3), lsBase = [];
+{ const m = new THREE.Matrix4(), v = new THREE.Vector3(); for (let i = 0; i < lsN0; i++) { Wd.crowd.getMatrixAt(i, m); v.setFromMatrixPosition(m); lsBase.push([v.x, v.y + 1.3, v.z, Math.random() * 6]); } }
+for (let i = 0; i < 1600; i++) lsBase.push([(Math.random() - 0.5) * 50, 1.5, -28 + Math.random() * 70, Math.random() * 6]);
+const floorC = new THREE.Mesh(new THREE.PlaneGeometry(120, 160).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#141019', roughness: 0.95 })); floorC.position.y = 0.03; stad.add(floorC);
+lsG.setAttribute('position', new THREE.BufferAttribute(lsP, 3));
+const lsM = new THREE.PointsMaterial({ color: '#c79bff', size: 1.6, map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+const sticks = new THREE.Points(lsG, lsM); stad.add(sticks);
+const sticksAt = (t, on = 1) => { for (let i = 0; i < lsBase.length; i++) { const [x, y, z, ph] = lsBase[i]; lsP.set([x + Math.sin(t * 3 + ph) * 0.4, y + Math.abs(Math.sin(t * 3 + ph)) * 0.5, z], i * 3); } lsG.attributes.position.needsUpdate = true; lsM.opacity = on; };
+const stageG = new THREE.Group(); stad.add(stageG); stageG.position.set(0, 0, -38);
+stageG.add(S.box(34, 2.4, 10, '#1a1426', 0, 0, 0));
+const led = new THREE.Mesh(new THREE.PlaneGeometry(30, 13), new THREE.MeshBasicMaterial({ color: '#7a3cff' })); led.position.set(0, 9.5, -4.6); stageG.add(led);
+const ledTex = (() => { const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 440; return new THREE.CanvasTexture(cv); })(); led.material.map = ledTex; led.material.color.set('#ffffff');
+const ledDraw = (s, bg = '#5b21b6') => { const g = ledTex.image.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 1024, 440); g.fillStyle = '#fff'; g.font = '700 220px Oswald, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 512, 230); ledTex.needsUpdate = true; };
+ledDraw('💜');
+const beams = []; for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.ConeGeometry(2.2, 40, 16, 1, true), new THREE.MeshBasicMaterial({ color: i % 2 ? '#b388ff' : '#ffffff', transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); b.position.set(-14 + i * 5.6, 22, 2); stageG.add(b); beams.push(b); }
+const stageL = new THREE.PointLight('#a970ff', 3000, 80, 1.5); stageL.position.set(0, 12, 8); stageG.add(stageL);
+// ---- street: tents for the 3-day queue, a glowing lightstick ----
+const tents = new THREE.Group(); street.add(tents);
+for (let i = 0; i < 9; i++) { const tn = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.0, 4), STD(['#43a047', '#1e88e5', '#fb8c00', '#8e24aa'][i % 4])); tn.rotation.y = Math.PI / 4; tn.position.set(-6 + i * 1.5, 0.5, 8.2); tents.add(tn); }
+const mkStick = () => { const g = new THREE.Group(); g.add(S.box(0.05, 0.3, 0.05, '#222', 0, 0, 0)); const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshStandardMaterial({ color: '#e7d6ff', emissive: '#a970ff', emissiveIntensity: 3 })); bulb.position.y = 0.36; g.add(bulb); return g; };
+const handSticks = Wd.adults.map(p => { const s = mkStick(); s.position.set(0, -0.35, 0); p.userData.armR.add(s); return s; });
+const bedStick = mkStick(); bedS.add(bedStick); const bedStickL = new THREE.PointLight('#a970ff', 6, 4, 1.4); bedStick.add(bedStickL); bedStickL.position.y = 0.4;
+// ---- bedroom posters: more poster than wall ----
+const posters = new THREE.Group(); bedS.add(posters);
+const posterTex = (k) => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 180; const g = cv.getContext('2d'); const bg = ['#7e57c2', '#5e35b1', '#ab47bc', '#3949ab', '#8e24aa'][k % 5]; g.fillStyle = bg; g.fillRect(0, 0, 128, 180); g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(8, 8, 112, 120); g.fillStyle = bg; g.font = '700 70px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(['💜', '★', '♪', '✦', '♥'][k % 5], 64, 70); g.fillStyle = '#fff'; g.fillRect(16, 142, 96, 10); g.fillRect(30, 160, 68, 8); return new THREE.CanvasTexture(cv); };
+for (let r = 0; r < 4; r++) for (let q = 0; q < 14; q++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.86), new THREE.MeshStandardMaterial({ map: posterTex(r * 3 + q), roughness: 0.8 })); p.position.set(-4.4 + q * 0.68 + (r % 2) * 0.2, 0.55 + r * 0.9, -2.88); p.rotation.z = ((r * 7 + q * 3) % 5 - 2) * 0.03; posters.add(p); }
+const mom = person0({ h: 1.0, jersey: '#00897b', hair: '#5d4037' });
+function person0(o) { const p = pill3(o); p.userData.y0 = 0; bedS.add(p); ALL.push(p); return p; }
+const phone = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.02), new THREE.MeshStandardMaterial({ color: '#111', emissive: '#9ad0ff', emissiveIntensity: 0 })); bedS.add(phone);
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'SIGA PRA MAIS E SE…';
+
+const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
+const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const Wt = (w, i) => { const x = T.lines[i].words.find(v => bare(v.w) === bare(w)); return x ? x.s : Ls(i); };
+const NL = T.lines.length, END = T.voice_end + 3.0;
+window.TOTAL = END;
+const CHK = S.chunkCaptions(T, { red: '#ff5a4f', yellow: '#ffcc4d', amber: '#ffcc4d', green: '#4fe08a', blue: '#5ab4ff', purple: '#c79bff' }); window.CHUNKS = CHK;
+const bubbles = [], tags = [];
+const bub = (obj, dy, text, t0, col = '#ffffff', fg = '#111') => { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; bubbles.push({ v, text, t0, col, fg }); };
+const tag = (text, t0, y = 560, col = '#7e3ff2', rot = -0.06) => tags.push({ text, t0, y, col, rot });
+ALL.forEach((p, i) => p.userData.ph = i);
+function reset(t) {
+  stage.scene.fog = null; stage.scene.background = null; stage.renderer.toneMappingExposure = 0.9;
+  ALL.forEach(p => { P.idle(p, t, p.userData.ph * 0.7); p.position.y = p.userData.y0; });
+  [...Wd.kids, ...Wd.adults, Wd.uncle, Wd.neighbor].forEach(o => o.visible = false); Wd.tumble.visible = false; Wd.flip.forEach(f => f.visible = false); Wd.cap.visible = false;
+  Wd.players.forEach(p => p.visible = false); Wd.ball.visible = false; (Wd.goals || []).forEach(g => g.visible = false); if (Wd.sign) Wd.sign.visible = false; Wd.shops.visible = false;
+  tents.visible = false; handSticks.forEach(s => s.visible = false); bedStick.visible = false; posters.visible = false; mom.visible = false; phone.visible = false; sticks.visible = true;
+  Wd.sleeper.visible = true; Wd.sleeper.userData.eyes.forEach(e => e.scale.set(1.3, 0.25, 1));
+}
+const SH = []; const shot = (at, f) => SH.push({ at, f });
+const awake = (on) => Wd.sleeper.userData.eyes.forEach(e => e.scale.set(1.3, on ? 1.3 : 0.25, 1));
+const concert = (t, on = 1) => { Wd.use('stadium', 'night'); sticks.visible = on > 0; sticksAt(t, on); beams.forEach((b, i) => { b.visible = on > 0; b.rotation.z = Math.sin(t * 1.2 + i) * 0.35; b.material.opacity = 0.12 * on; }); stageL.intensity = 3000 * on; Wd.flood.forEach(f => { f.L.intensity = 600; f.gl.visible = false; }); };
+const fans = (t, mode = 'cheer') => { Wd.adults.forEach((p, i) => { p.visible = true; if (mode === 'cheer') { P.shout(p, t, i * 0.9, 0.8); P.hop(p, t, i * 0.6, 0.1); } }); };
+const dance = (t) => Wd.coaches.forEach((p, i) => { const k = Math.sin(t * 6); p.userData.armL.rotation.set(0, 0, 1.2 + k * 0.9); p.userData.armR.rotation.set(0, 0, -1.2 + k * 0.9); p.position.y = p.userData.y0 + Math.abs(Math.sin(t * 6)) * 0.12; p.rotation.y = Math.PI + Math.sin(t * 3) * 0.4; });
+// 0 · title: a stadium of purple lights
+shot(0, (t, u) => { concert(t); stage.aim([0, 22 - u * 1.5, 70 - u * 4], [0, 8, -38], 50); });
+// 1 · millions of fans with free time; 3 a.m. and nothing to do
+shot(Ls(1), (t, u) => { concert(t); stage.aim([30 - u * 2, 14, 40], [0, 6, -38], 50); });
+shot(Wt('três', 1) - 0.3, (t, u) => { Wd.use('bed', 'night'); awake(true); stage.aim([2.6, 2.6, 2.8 - u * 0.2], [0, 0.8, -1.2], 48); });
+// 2-3 · k-pop stays, but the living-room choreography goes
+shot(Ls(2), (t, u) => { Wd.use('room'); dance(t); stage.aim([0.4, 1.5, -3.2], [0, 1.0, 1.3], 58); });
+shot(Ls(3), (t, u) => { Wd.use('room'); const stop = t > Wt('decorar', 3) - 0.2 ? 0 : 1; if (!stop) dance(t); else Wd.coaches.forEach(p => { p.userData.eyes.forEach(e => e.scale.set(1.3, 0.5, 1)); }); stage.aim([0.4, 1.6, -3.4 + u * 0.2], [0, 1.0, 1.3], 58); if (t > Wt('coreografia', 3)) tag('CORÊ NA SALA 💃', Wt('coreografia', 3), 560, '#7e3ff2', -0.05); });
+// 4-5 · South Korea loses money
+shot(Ls(4), (t, u) => { Wd.use('street', 'day'); stage.aim([-8 + u * 0.8, 1.8, 10], [0, 1.5, -6], 52); });
+shot(Ls(5), (t, u) => { Wd.use('market'); Wd.star.visible = false; stage.aim([0, 1.7, 3.2 - u * 0.3], [0, 1.0, -3], 50); });
+// 6-7 · the fandom finds a new mission: São Paulo traffic
+shot(Ls(6), (t, u) => { concert(t, 0.15); stage.aim([0, 10, 40 - u], [0, 4, -20], 50); });
+shot(Ls(7), (t, u) => { Wd.use('street', 'day'); Wd.adults.forEach((p, i) => { p.visible = true; p.position.set(-4.8 + (i % 5) * 2.4, 0, 6.4 + Math.floor(i / 5) * 1.1); p.rotation.y = 0; }); handSticks.forEach(s => s.visible = true); Wd.adults.forEach((p, i) => p.userData.armR.rotation.set(0, 0, -2.6));
+  stage.aim([0, 3.6, 17 - u * 0.3], [0, 1.0, 6.8], 50); if (t > Wt('missão', 7)) tag('NOVA MISSÃO 🫡', Wt('missão', 7), 1560, '#7e3ff2', 0.04); });
+// 8-9 · trending topics go empty
+shot(Ls(8), (t, u) => { Wd.use('office'); stage.aim([0, 1.7, 5.5 - u * 0.2], [0, 1.2, 0], 50); });
+// 10-11 · moms: more poster than wall
+shot(Ls(10), (t, u) => { Wd.use('bed', 'day'); posters.visible = true; mom.visible = true; mom.position.set(2.4, 0, 0.6); mom.rotation.y = -0.6; stage.aim([3.4, 1.9, 3.6 - u * 0.2], [0, 1.4, -2.6], 52); });
+shot(Ls(11), (t, u) => { Wd.use('bed', 'day'); posters.visible = true; mom.visible = true; mom.position.set(2.4, 0, 0.6); mom.rotation.y = -0.9; P.point(mom, t, 0); stage.aim([1.2 - u * 0.2, 1.7, 2.6], [-0.6, 1.6, -2.9], 56); if (t > Wt('parede', 11)) tag('MAIS PÔSTER QUE PAREDE', Wt('parede', 11), 560, '#7e3ff2', -0.05); });
+// 12-13 · no more 3-day queue; tents go back to camping
+shot(Ls(12), (t, u) => { Wd.use('street', 'dusk'); tents.visible = true; fans(t, 'calm'); Wd.adults.forEach((p, i) => p.position.set(-6 + i * 1.5, 0, 5.6)); stage.aim([-9 + u * 0.8, 1.8, 13], [0, 0.8, 7], 48); });
+shot(Ls(13), (t, u) => { Wd.use('street', 'night'); tents.visible = true; fans(t, 'calm'); Wd.adults.forEach((p, i) => { p.position.set(-6 + i * 1.5, 0, 5.6); p.userData.eyes.forEach(e => e.scale.set(1.3, 0.4, 1)); }); stage.aim([7 - u * 0.6, 1.8, 13], [0, 0.8, 7], 48); if (t > Wt('acampar', 13)) tag('CAMPING DE VERDADE ⛺', Wt('acampar', 13), 560, '#2e7d32', 0.04); });
+// 14-15 · calmer, and more boring: lightstick becomes a blackout lamp
+shot(Ls(14), (t, u) => { concert(t, 0); stage.aim([0, 10, 50 - u], [0, 4, -20], 50); });
+shot(Ls(15), (t, u) => { const dark = t > Wt('lanterna', 15) - 0.4; Wd.use('bed', 'night'); awake(true); bedStick.visible = dark; bedStick.position.set(0.6, 1.25, -0.6); bedStick.rotation.z = 0.5; stage.renderer.toneMappingExposure = dark ? 0.55 : 0.9;
+  stage.aim([2.4, 2.4, 2.4 - u * 0.2], [0.2, 0.9, -1.0], 48); if (dark) tag('QUEDA DE ENERGIA 🔦', Wt('lanterna', 15) - 0.4, 560, '#37474f', -0.05); });
+// 16-17 · nothing would change? It would: no Korean words, no finger heart
+shot(Ls(16), (t, u) => { Wd.use('room'); stage.aim([2.5, 2.0, 3.5 - u * 0.1], [0, 1.2, 0], 55); });
+shot(Ls(17), (t, u) => { concert(t); stage.aim([-26 + u * 2, 12, 42], [0, 7, -38], 50); });
+shot(Ls(NL - 1), (t, u) => { concert(t); stage.aim([0, 20, 66], [0, 8, -38], 50); });
+// ---------- 2D ----------
+function txt(s, x, y, font, fill, stroke = 0, align = 'center') { c.font = font; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineJoin = 'round'; c.lineWidth = stroke; c.strokeStyle = '#07080b'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); }
+function fit(s, f0, max) { let px = parseInt(f0.match(/(\d+)px/)[1]); c.font = f0; while (c.measureText(s).width > max && px > 20) { px -= 4; c.font = f0.replace(/\d+px/, px + 'px'); } return c.font; }
+function pill(s, k, y = 250, col = '#ffcc4d', fg = '#14100a') { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k); c.font = '700 40px Oswald'; const w = c.measureText(s).width + 64; c.fillStyle = col; c.beginPath(); c.roundRect(540 - w / 2, y - 36, w, 72, 36); c.fill(); txt(s, 540, y + 2, '700 40px Oswald', fg); c.restore(); }
+function title(rows, k, y = 420) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 1.5); const s = 0.9 + 0.1 * clamp(spring(k * 1.2), 0, 1.1); c.translate(540, y); c.scale(s, s); rows.forEach((r, i) => txt(r.s, 0, i * 150, fit(r.s, '700 150px Oswald', 980), r.c || '#fff', 18)); c.restore(); }
+function wrap(s, max, font) { c.font = font; const w = s.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (c.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out; }
+function drawBubble(b, t) { const v = b.v.clone().project(stage.camera); if (v.z > 1) return; let x = (v.x + 1) / 2 * CW, y = (1 - v.y) / 2 * CH; const k = clamp(spring((t - b.t0) * 1.6), 0, 1.15);
+  const font = '700 52px Oswald', lines = wrap(b.text, 560, font), w = Math.max(...lines.map(l => c.measureText(l).width)) + 70, h = lines.length * 62 + 44;
+  const bx = clamp(x - w / 2, 30, CW - 30 - w), by = clamp(y - h - 40, 330, CH - 700);
+  c.save(); c.translate(x, by + h + 30); c.scale(k, k); c.translate(-x, -(by + h + 30));
+  c.fillStyle = b.col; c.strokeStyle = '#111'; c.lineWidth = 7; c.beginPath(); c.roundRect(bx, by, w, h, 34); c.moveTo(clamp(x, bx + 40, bx + w - 40) - 22, by + h - 2); c.lineTo(clamp(x, bx + 30, bx + w - 30), Math.min(y - 10, by + h + 40)); c.lineTo(clamp(x, bx + 40, bx + w - 40) + 22, by + h - 2); c.fill(); c.stroke();
+  c.fillStyle = b.col; c.fillRect(clamp(x, bx + 40, bx + w - 40) - 18, by + h - 10, 36, 10);
+  lines.forEach((l, i) => txt(l, bx + w / 2, by + 52 + i * 62, font, b.fg)); c.restore(); }
+function drawTag(g, t) { const k = clamp(spring((t - g.t0) * 1.4), 0, 1.15); if (k <= 0) return; c.save(); c.translate(540, g.y); c.rotate(g.rot); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  c.font = '700 96px Oswald'; const w = c.measureText(g.text).width + 90; if (w > 1000) c.scale(1000 / w, 1000 / w); c.fillStyle = g.col; c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.beginPath(); c.roundRect(-w / 2, -80, w, 160, 26); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.setLineDash([22, 14]); c.beginPath(); c.roundRect(-w / 2 + 14, -66, w - 28, 132, 18); c.stroke(); c.setLineDash([]); txt(g.text, 0, 4, '700 96px Oswald', '#fff'); c.restore(); }
+function counter(label, value, k, col = '#ffcc4d', y = 560) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.fillStyle = 'rgba(5,7,12,0.6)'; c.beginPath(); c.roundRect(120, y - 115, 840, 230, 34); c.fill();
+  txt(label, 540, y - 64, '700 40px Oswald', 'rgba(255,255,255,0.85)'); txt(value, 540, y + 34, '700 116px "JetBrains Mono"', col); c.restore(); }
+function captions(t) { const ch = CHK.find(x => t >= x.s && t < x.e); if (!ch) return; const fem = T.lines[ch.li].v === 'f', base = fem ? '#ffd2ec' : '#ffffff', pop = clamp((t - ch.s) / 0.09);
+  c.save(); const font = '700 84px Oswald'; c.font = font; const parts = ch.words.map(w => ({ ...w, s: w.w.toUpperCase() })), sp = 24, ws = parts.map(p => c.measureText(p.s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  const sc = tot > 960 ? 960 / tot : 1; c.translate(540, 1300); c.scale(sc * (0.9 + 0.1 * pop), sc * (0.9 + 0.1 * pop)); let x = -tot / 2;
+  parts.forEach((p, i) => { txt(p.s, x + ws[i] / 2, 0, font, p.key ? (p.color || '#ffcc4d') : base, 15); x += ws[i] + sp; }); c.restore(); }
+function phoneUI(k, head, hcol, body) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 2); const x = 190, y = 300, w = 700, h = 900;
+  c.translate(0, (1 - clamp(k * 2)) * 80);
+  c.fillStyle = '#111'; c.beginPath(); c.roundRect(x - 20, y - 20, w + 40, h + 40, 60); c.fill(); c.fillStyle = '#f5f5f5'; c.beginPath(); c.roundRect(x, y, w, h, 44); c.fill();
+  c.fillStyle = hcol; c.beginPath(); c.roundRect(x, y, w, 120, [44, 44, 0, 0]); c.fill(); txt(head, x + 40, y + 62, '700 44px Oswald', '#fff', 0, 'left');
+  c.save(); c.beginPath(); c.rect(x, y + 120, w, h - 120); c.clip(); body(x, y + 120, w, h - 120); c.restore(); c.restore(); }
+const chip = (s, x, y, w, bg, fg = '#222', strike = false) => { c.fillStyle = bg; c.beginPath(); c.roundRect(x, y, w, 110, 26); c.fill(); txt(s, x + 28, y + 56, '700 38px Oswald', fg, 0, 'left'); if (strike) { c.strokeStyle = '#e53935'; c.lineWidth = 10; c.beginPath(); c.moveTo(x + 10, y + 60); c.lineTo(x + w - 10, y + 50); c.stroke(); } };
+
+function bigBubble(t, s, t0, y, col) { const k = clamp(spring((t - t0) * 1.5), 0, 1.1); if (k <= 0) return; c.save(); c.translate(540, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.roundRect(-440, -110, 880, 220, 50); c.fill(); c.beginPath(); c.moveTo(-60, 100); c.lineTo(20, 100); c.lineTo(-90, 180); c.fill(); txt(s, 0, 4, fit(s, '700 72px Oswald', 800), '#111', 0); c.restore(); }
+
+function hearts(t, t0, n = 14) { if (t < t0) return; for (let i = 0; i < n; i++) { const ph = (i * 0.37) % 1, k = ((t - t0) * 0.35 + ph) % 1; const x = 120 + ((i * 173) % 840) + Math.sin(t * 2 + i) * 30, y = 1500 - k * 1200; c.save(); c.globalAlpha = Math.sin(k * Math.PI) * 0.9; txt('❤️', x, y, `700 ${50 + (i % 3) * 20}px Oswald`, '#fff'); c.restore(); } }
+
+function hearts2(t, t0, e = '💜', n = 14) { if (t < t0) return; for (let i = 0; i < n; i++) { const ph = (i * 0.37) % 1, k = ((t - t0) * 0.35 + ph) % 1; const x = 120 + ((i * 173) % 840) + Math.sin(t * 2 + i) * 30, y = 1500 - k * 1200; c.save(); c.globalAlpha = Math.sin(k * Math.PI) * 0.9; txt(e, x, y, `700 ${50 + (i % 3) * 20}px Oswald`, '#fff'); c.restore(); } }
+const win = (a, b) => t => clamp((t - a - 0.1) / 0.3) * clamp((b - t) / 0.2);
+function clock3(t) { const k = clamp((t - Wt('três', 1) - 0.1) / 0.3) * clamp((Ls(2) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(5,7,12,0.7)'; c.beginPath(); c.roundRect(240, 420, 600, 300, 40); c.fill();
+  txt('03:00', 540, 540, '700 150px "JetBrains Mono"', '#ff5252'); txt('E AGORA? 😶', 540, 665, '700 56px Oswald', '#fff'); c.restore(); }
+function money(t) { const a = Ls(5), k = clamp((t - a - 0.1) / 0.3) * clamp((Ls(6) - t) / 0.2); if (k <= 0) return; counter('MOVIMENTAVA NA ECONOMIA DA COREIA', 'US$ 3+ BI/ANO', k, '#4fe08a', 600);
+  const x = clamp((t - Wt('país', 5) + 0.2) / 0.3); if (x > 0) drawTag({ text: '-US$ 3 BI 💸', t0: Wt('país', 5) - 0.2, y: 860, col: '#c62828', rot: 0.05 }, t); }
+function traffic(t) { const k = clamp((t - Wt('trânsito', 7) + 0.5) / 0.3) * clamp((Ls(8) - t) / 0.2);
+  phoneUI(k, '🗺 TRÂNSITO · SÃO PAULO', '#1565c0', (x, y, w, h) => { const ok = t > Wt('Paulo', 7) - 0.1; c.fillStyle = '#eceff1'; c.fillRect(x, y, w, h);
+    for (let i = 0; i < 6; i++) { c.strokeStyle = ok ? '#43a047' : (i % 2 ? '#e53935' : '#fb8c00'); c.lineWidth = 26; c.beginPath(); c.moveTo(x + 40, y + 70 + i * 100); c.lineTo(x + w - 40, y + 100 + i * 90); c.stroke(); }
+    txt(ok ? '0 KM DE LENTIDÃO ✅' : '1.200 KM DE LENTIDÃO', x + w / 2, y + 690, '700 56px Oswald', ok ? '#2e7d32' : '#c62828'); if (ok) txt('ORGANIZADO PELO FANDOM 💜', x + w / 2, y + 760, '700 40px Oswald', '#555'); }); }
+function trends(t) { const k = clamp((t - Ls(9) - 0.1) / 0.3) * clamp((Ls(10) - t) / 0.2);
+  phoneUI(k, '🔥 ASSUNTOS DO MOMENTO', '#111', (x, y, w, h) => { const gone = clamp((t - Wt('vazios', 9) + 0.1) / 0.6); const tops = ['#MÚSICA NOVA 💜', '#FANCAM', '#VOLTAAA', '#ARMYSELCA', '#COMEBACK'];
+    tops.forEach((s, i) => { c.globalAlpha = clamp(k * 2) * (1 - gone); chip(s, x + 30, y + 30 + i * 125, w - 60, '#ede7f6', '#4527a0'); });
+    const r = [['☀️ BOM DIA (GRUPO DA FAMÍLIA)', Wt('dia', 9)], ['⚽ BRIGA DE FUTEBOL', Wt('futebol', 9)]]; r.forEach((m, i) => { const ap = clamp((t - m[1]) / 0.2); if (ap <= 0) return; c.globalAlpha = clamp(k * 2) * ap; chip(m[0], x + 30, y + 30 + i * 125, w - 60, '#fff3e0', '#e65100'); }); }); }
+function korean(t) { const t0 = Wt('coreano', 17) - 0.3, k = clamp((t - t0) / 0.3) * clamp((Ls(NL - 1) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(5,7,12,0.7)'; c.beginPath(); c.roundRect(140, 380, 800, 330, 40); c.fill();
+  txt('안녕하세요', 540, 500, '700 110px sans-serif', '#c79bff'); txt('= OLÁ', 540, 630, '700 70px Oswald', '#fff'); c.restore();
+  const h = Wt('coraçãozinho', 17) - 0.2; if (t > h) { const s = clamp(spring((t - h) * 1.5), 0, 1.1); c.save(); c.translate(540, 900); c.scale(s, s); txt('🫰', 0, 0, '700 240px Oswald', '#fff'); c.restore(); hearts2(t, h, '💜', 10); } }
+function overlays(t) {
+  pill('E SE… · EP 11', Math.min(clamp(t / 0.3), clamp((Le(0) + 0.6 - t) / 0.4)), 250, '#c79bff');
+  if (t < Ls(1)) title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'O BTS?', c: '#c79bff' }], clamp(t / 0.5) * clamp((Ls(1) - t) / 0.3), 420);
+  if (t > Wt('milhões', 1) && t < Wt('três', 1) - 0.3) drawTag({ text: 'TEMPO LIVRE: INFINITO ⏳', t0: Wt('milhões', 1), y: 600, col: '#7e3ff2', rot: -0.04 }, t);
+  clock3(t); money(t); traffic(t); trends(t); korean(t);
+  for (const b of bubbles) drawBubble(b, t);
+  for (const g of tags) drawTag(g, t);
+  if (t >= Ls(NL - 1) - 0.1) S.endCard(c, Ls(NL - 1), t, ['VOCÊ É', 'ARMY?'], 'SOU ARMY 💜', 'NUNCA OUVI', '');
+  c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#c79bff'; c.fillRect(0, 0, CW * t / END, 8);
+}
+function cover() {
+  reset(2); concert(2); stage.aim([0, 16, 58], [0, 8, -38], 50); Wd.sky.position.copy(stage.camera.position); stage.draw(2, { vignette: 0.35, bloomStrength: 0.35 });
+  pill('E SE… · EP 11', 1, 230, '#c79bff'); title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'O BTS?', c: '#c79bff' }], 1, 400); hearts2(3, 0, '💜', 10);
+  drawTag({ text: 'O FANDOM RESOLVE O TRÂNSITO 🫡', t0: -5, y: 1640, col: '#7e3ff2', rot: -0.04 }, 5);
+}
+window.seek = t => {
+  bubbles.length = 0; tags.length = 0;
+  if (COVER) { cover(); return; }
+  let k = 0; while (k + 1 < SH.length && t >= SH[k + 1].at) k++;
+  const s = SH[k]; reset(t); s.f(t, t - s.at); Wd.sky.position.copy(stage.camera.position);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.22 });
+  overlays(t); if (t < Ls(NL - 1) - 0.1) captions(t);
+  const fade = clamp((t - (END - 0.6)) / 0.6); if (fade > 0) { c.fillStyle = `rgba(0,0,0,${fade})`; c.fillRect(0, 0, CW, CH); }
+};
+window.seek(0); window.READY = true;
+</script>
+</body></html>

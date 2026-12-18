@@ -46,7 +46,7 @@ const printer = new THREE.Group(); printer.add(S.box(0.7, 0.32, 0.5, '#cfd8dc', 
 const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide })); office.add(paper);
 const phone = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.02), new THREE.MeshStandardMaterial({ color: '#111', emissive: '#9ad0ff', emissiveIntensity: 2.5 })); bedS.add(phone);
 const phL = new THREE.PointLight('#9ad0ff', 3, 2, 1.5); phone.add(phL);
-S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'SIGA PRA MAIS E SE…';
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'EP 11: E SE NÃO EXISTISSE O BTS?';
 
 const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
 const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
