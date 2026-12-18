@@ -1,0 +1,66 @@
+{
+ "cb_voices": {
+  "eu": {
+   "ref": "ref/voz1.wav",
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "eu",
+   "text": "Aumenta o logo só um pouquinho?",
+   "must": [
+    "logo"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "Mais um tiquinho.",
+   "must": [
+    "tiquinho"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "Ainda tem espaço dos lados.",
+   "must": [
+    "espaço"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "Quero ver da minha casa.",
+   "must": [
+    "casa"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "Agora sim!",
+   "must": [
+    "agora"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "Testa sem o pato?",
+   "must": [
+    "pato"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "O pato saiu do grupo.",
+   "must": [
+    "grupo"
+   ]
+  },
+  {
+   "voice": "eu",
+   "text": "Aumenta o logo só um pouquinho?",
+   "must": [
+    "logo"
+   ]
+  }
+ ]
+}
