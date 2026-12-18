@@ -1,0 +1,19 @@
+{
+ "mixkit": false,
+ "music": {"level": -15},
+ "bed": [{"at": 0, "level": 0.7}, {"at": "milhões@1", "level": 0.45}, {"at": "coreano@17", "level": 0.8}, {"at": "coraçãozinho@17", "level": 1.0}],
+ "sfx": [
+  {"at": "BTS@0", "type": "hit", "vol": 0.8},
+  {"at": "três@1", "type": "tick", "vol": 0.6},
+  {"at": "coreografia@3", "type": "whoosh", "vol": 0.6},
+  {"at": "país@5", "type": "thud", "vol": 0.6},
+  {"at": "missão@7", "type": "sting", "vol": 0.5},
+  {"at": "Paulo@7", "type": "hit", "vol": 0.6},
+  {"at": "vazios@9", "type": "whoosh", "vol": 0.5},
+  {"at": "futebol@9", "type": "click", "vol": 0.6},
+  {"at": "parede@11", "type": "hit", "vol": 0.6},
+  {"at": "acampar@13", "type": "sting", "vol": 0.5},
+  {"at": "lanterna@15", "type": "thud", "vol": 0.7},
+  {"at": "coraçãozinho@17", "type": "sting", "vol": 0.6}
+ ]
+}
