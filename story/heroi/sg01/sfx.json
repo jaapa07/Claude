@@ -1,0 +1,15 @@
+{"mixkit": false, "roomtone": false, "music": "off", "bed": [{"at": 0, "level": 0.3}], "sfx": [
+ {"at": 0, "type": "file:fx/music.wav", "vol": 0.5},
+ {"at": "Três@0", "type": "gurgle", "vol": 0.6},
+ {"at": "lanternas@2", "type": "whoosh", "vol": 0.5}, {"at": "sozinhas@2", "type": "ring", "vol": 0.35},
+ {"at": "Devolve@3", "type": "heartbeat", "vol": 0.6},
+ {"at": "importante@7", "type": "glass", "vol": 0.6},
+ {"at": "Finalmente@8", "type": "swell", "vol": 0.5},
+ {"at": "Sete@14", "type": "heartbeat", "vol": 0.6},
+ {"at": "estátua@16", "type": "rumble", "vol": 0.6},
+ {"at": "Você@19", "type": "sting", "vol": 0.5},
+ {"at": "CORRE@20", "type": "growl", "vol": 0.7},
+ {"at": "Agora@24", "type": "hiss", "vol": 0.5},
+ {"at": "Ele@26", "type": "choir", "vol": 0.5}, {"at": "Ele@26", "type": "boom", "vol": 0.5},
+ {"at": "Parado@29", "type": "sting", "vol": 0.5}
+]}

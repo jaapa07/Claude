@@ -167,3 +167,34 @@ export function mk(ctx) {
     rrect(c, 80, y, 920, 230, 30, 'rgba(20,16,36,0.88)', 8); rrect(c, 120, y - 34, 330, 70, 35, P.red, 6); txt(c, ep, 285, y + 2, 36, '#fff', { stroke: 0 }); txt(c, name, 540, y + 130, 74, P.cream, { stroke: 0 }); c.restore(); };
   return { ch, H1, close, B, title };
 }
+
+// ---------- ep2: the night road through the bamboo ----------
+export function bambooRoad(c, t, o = {}) {
+  nightSky(c, t, { mx: o.mx ?? 300, my: 300, ms: 0.9 });
+  const sc = o.scroll || 0, lit = o.lit ?? 1;
+  for (let layer = 0; layer < 3; layer++) { const k = 0.4 + layer * 0.3, col = ['#16202a', '#1d2b34', '#26383f'][layer];
+    for (let i = -6; i < 18; i++) { const x = ((i * 130 + layer * 47 - sc * k) % 2400 + 2400) % 2400 - 800, w = 26 + layer * 8;
+      c.fillStyle = col; c.fillRect(x, -600, w, 2400); c.fillStyle = 'rgba(0,0,0,0.25)'; for (let j = 0; j < 12; j++) c.fillRect(x - 2, -400 + j * 180 + (i % 3) * 30, w + 4, 6);
+      c.fillStyle = col; for (let j = 0; j < 3; j++) { c.save(); c.translate(x + w / 2, 200 + j * 260 + (i % 4) * 40); c.rotate(-0.6 + (i % 2) * 1.2 + Math.sin(t * 1.5 + i) * 0.05); c.beginPath(); c.ellipse(60, 0, 70, 12, 0, 0, 7); c.fill(); c.restore(); } } }
+  // road
+  const g = c.createLinearGradient(0, 1450, 0, 2700); g.addColorStop(0, '#3b3a48'); g.addColorStop(1, '#22212c'); c.fillStyle = g; c.fillRect(-600, 1450, W + 1200, 2700);
+  c.fillStyle = 'rgba(0,0,0,0.25)'; for (let i = 0; i < 20; i++) { const x = ((i * 170 - sc) % 2200 + 2200) % 2200 - 600; c.beginPath(); c.ellipse(x, 1560 + (i % 3) * 60, 26, 8, 0, 0, 7); c.fill(); }
+  // stone lanterns along the road (go out with lit)
+  for (let i = 0; i < 5; i++) { const x = ((i * 520 - sc * 1.0) % 2600 + 2600) % 2600 - 700, on = clamp(lit * 5 - (4 - i));
+    rrect(c, x - 24, 1380, 48, 90, 6, P.stoneD, 6); rrect(c, x - 44, 1350, 88, 30, 10, P.stone, 6);
+    if (on > 0) { c.save(); c.globalAlpha = on; c.shadowColor = P.amber; c.shadowBlur = 40; rrect(c, x - 14, 1395, 28, 36, 4, P.amber, 0); c.restore(); } }
+  fog(c, t, o.fogK ?? 0.7, 1650);
+}
+// gwishin: faceless hungry spirit in white, sewn mouth; hang = upside-down from above (y = rope top)
+export function gwishin(c, x, y, s, o = {}) {
+  const t = o.t || 0, a = o.a ?? 1; if (a <= 0) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s * (o.hang ? -1 : 1)); c.rotate(Math.sin(t * 2 + x) * 0.06);
+  const g = c.createLinearGradient(0, -420, 0, 0); g.addColorStop(0, '#f4f6fb'); g.addColorStop(1, 'rgba(200,210,230,0.15)');
+  c.fillStyle = g; c.strokeStyle = 'rgba(27,20,32,0.6)'; c.lineWidth = 5; c.beginPath(); c.moveTo(-70, -300); c.quadraticCurveTo(-110, -120, -90 + Math.sin(t * 5) * 14, 0); c.lineTo(90 + Math.sin(t * 5 + 1) * 14, 0); c.quadraticCurveTo(110, -120, 70, -300); c.closePath(); c.fill(); c.stroke();
+  for (const sd of [-1, 1]) { c.save(); c.translate(sd * 70, -270); c.rotate(sd * (0.9 + Math.sin(t * 4 + sd) * 0.25)); rrect(c, -14, 0, 28, 170, 14, '#eef1f7', 4); c.strokeStyle = '#1b1420'; c.lineWidth = 3; for (let f = -1; f <= 1; f++) { c.beginPath(); c.moveTo(f * 8, 170); c.lineTo(f * 10, 205); c.stroke(); } c.restore(); }
+  blob(c, 0, -360, 70, 82, '#eef1f7', 5);
+  c.fillStyle = '#0d0a14'; c.beginPath(); c.moveTo(-74, -380); c.quadraticCurveTo(-90, -200, -60, -120); c.lineTo(-40, -300); c.lineTo(40, -300); c.lineTo(60, -120); c.quadraticCurveTo(90, -200, 74, -380); c.quadraticCurveTo(0, -470, -74, -380); c.fill();
+  c.strokeStyle = '#5a1a26'; c.lineWidth = 4; c.beginPath(); c.moveTo(-26, -318); c.lineTo(26, -318); c.stroke(); for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * 10, -328); c.lineTo(i * 10, -308); c.stroke(); }
+  for (const sd of [-1, 1]) { c.save(); c.shadowColor = '#7FE0D0'; c.shadowBlur = 20; blob(c, sd * 24, -362, 7, 4, '#d8fff8', 0); c.restore(); }
+  if (o.hang) { c.strokeStyle = '#1b1420'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 600); c.stroke(); }
+  c.restore();
+}

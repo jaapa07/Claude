@@ -29,6 +29,16 @@
  },
  "lines": [
   {
+   "voice": "narrador",
+   "text": "Era Joseon. Dizem que quem anda de noite pela estrada dos bambus… nunca volta sozinho.",
+   "key": {
+    "sozinho": "red"
+   },
+   "must": [
+    "sozinho"
+   ]
+  },
+  {
    "voice": "minjae",
    "text": "Moça, as cordas tão apertadas. Afrouxa só um pouquinho?",
    "key": {
@@ -134,7 +144,10 @@
    "text": "Então fica quieto e conta até sete.",
    "key": {
     "sete": "yellow"
-   }
+   },
+   "must": [
+    "quieto"
+   ]
   },
   {
    "voice": "minjae",
@@ -190,7 +203,10 @@
    "text": "Sete pontos. Então a lenda é verdade.",
    "key": {
     "lenda": "yellow"
-   }
+   },
+   "must": [
+    "lenda"
+   ]
   },
   {
    "voice": "minjae",
@@ -261,6 +277,16 @@
    "key": {
     "cicatriz": "red"
    }
+  },
+  {
+   "voice": "narrador",
+   "text": "Uma marca. Uma cicatriz. E, muito longe dali, alguém sentiu as duas acenderem.",
+   "key": {
+    "alguém": "red"
+   }
   }
- ]
+ ],
+ "vs_voices": {
+  "narrador": "male, middle-aged, low pitch"
+ }
 }

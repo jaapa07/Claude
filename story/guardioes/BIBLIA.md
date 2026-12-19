@@ -338,6 +338,15 @@ Ninguém nasce herói — mas quem divide a comida, divide o destino. Os selos s
   | Dona Kkot-nim | feminina padrão | 1.1 | — |
 
 - **Duração:** mínimo de 60 s por episódio (o Ep 1 tem 31 falas, cerca de 75 a 80 s).
+- **Narração e personagens de apoio:** vozes gratuitas do VoiceStudio (motor OmniVoice), criadas a partir de uma descrição em texto e reaproveitadas em todos os episódios para manter o mesmo timbre.
+
+  | Personagem | Descrição da voz |
+  |---|---|
+  | Narrador | masculino, meia-idade, voz grave |
+  | Monge Hyeon e Dona Kkot-nim | criadas conforme cada um aparece |
+
+  Atenção: os pesos padrão do OmniVoice têm licença CC-BY-NC, ou seja, só para uso não comercial. Para monetizar os vídeos, troque essas falas por Chatterbox (licença MIT).
+- **A partir do Ep 2:** o Chatterbox (feminino e masculino) faz o elenco principal, e o VoiceStudio faz a narração.
 
 ---
 

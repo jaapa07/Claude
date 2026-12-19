@@ -127,7 +127,7 @@ function hairFront(c, r, ch, t) {
   } else if (ch.hairStyle === 'bun') {
     blob(c, 0, -r * 1.15, r * 0.38, r * 0.32, ch.hair); c.beginPath(); c.moveTo(-r * 1.05, r * 0.05); c.quadraticCurveTo(-r * 1.1, -r * 1.15, 0, -r * 1.05); c.quadraticCurveTo(r * 1.1, -r * 1.15, r * 1.05, r * 0.05); c.quadraticCurveTo(r * 0.6, -r * 0.55, 0, -r * 0.5); c.quadraticCurveTo(-r * 0.6, -r * 0.55, -r * 1.05, r * 0.05); c.closePath(); c.stroke(); c.fill();
   } else if (ch.hairStyle === 'pony') {
-    const sw = Math.sin(t * 3) * 0.12; c.save(); c.translate(r * 0.15, -r * 1.0); c.rotate(0.5 + sw); c.beginPath(); c.moveTo(-r * 0.2, 0); c.quadraticCurveTo(r * 0.9, -r * 0.2, r * 1.35, r * 0.9); c.quadraticCurveTo(r * 0.7, r * 0.5, r * 0.15, r * 0.25); c.closePath(); c.stroke(); c.fill(); c.restore();
+    const sw = Math.sin(t * 3) * 0.12; c.save(); c.translate(r * 0.45, -r * 1.05); c.rotate(0.35 + sw); c.beginPath(); c.moveTo(-r * 0.25, 0); c.quadraticCurveTo(r * 1.3, -r * 0.45, r * 1.9, r * 1.25); c.quadraticCurveTo(r * 1.0, r * 0.75, r * 0.2, r * 0.3); c.closePath(); c.stroke(); c.fill(); c.restore();
     blob(c, r * 0.1, -r * 1.02, r * 0.16, r * 0.14, ch.ring || '#3fb07a', 5);
     c.fillStyle = ch.hair; c.beginPath(); c.moveTo(-r * 1.05, r * 0.15); c.quadraticCurveTo(-r * 1.1, -r * 1.15, 0, -r * 1.05); c.quadraticCurveTo(r * 1.1, -r * 1.15, r * 1.05, r * 0.15); c.lineTo(r * 0.8, -r * 0.3); c.quadraticCurveTo(r * 0.3, -r * 0.6, -r * 0.1, -r * 0.45); c.lineTo(-r * 0.5, -r * 0.1); c.lineTo(-r * 0.75, -r * 0.45); c.closePath(); c.stroke(); c.fill();
   } else if (ch.hairStyle === 'bald') {
