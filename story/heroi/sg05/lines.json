@@ -1,0 +1,407 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.35
+  },
+  "kkotnim": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.75
+  },
+  "doyun": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.12,
+   "ex": 0.7
+  },
+  "dokkaebi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.85
+  },
+  "hwari": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.8
+  },
+  "mascarado": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.35
+  },
+  "taeryong": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.45
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Três noites depois do festival, a névoa voltou. E com ela, o Clã da Máscara Branca.",
+   "key": {
+    "Máscara": "red",
+    "Branca": "red"
+   },
+   "must": [
+    "névoa",
+    "máscara"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Gente… por que tem vinte máscaras brancas no telhado?",
+   "key": {
+    "máscaras": "red"
+   },
+   "must": [
+    "telhado"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Porque a gente é famoso?",
+   "key": {
+    "famoso": "yellow"
+   },
+   "say": "Porque a gente é famoso?",
+   "must": [
+    "famoso"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Fiquem atrás de mim.",
+   "key": {
+    "atrás": "yellow"
+   },
+   "must": [
+    "atrás"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Atrás dela é o lugar mais seguro do reino.",
+   "key": {
+    "seguro": "yellow"
+   },
+   "must": [
+    "seguro",
+    "reino"
+   ]
+  },
+  {
+   "voice": "mascarado",
+   "text": "Entreguem o garoto da marca.",
+   "key": {
+    "marca": "red"
+   },
+   "must": [
+    "garoto",
+    "marca"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Que garoto? Eu não conheço nenhum garoto.",
+   "key": {
+    "nenhum": "yellow"
+   },
+   "must": [
+    "conheço"
+   ]
+  },
+  {
+   "voice": "mascarado",
+   "text": "A sua mão está brilhando.",
+   "key": {
+    "brilhando": "yellow"
+   },
+   "must": [
+    "brilhando"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ah. Isso aí é… reflexo da lua.",
+   "key": {
+    "lua": "yellow"
+   },
+   "must": [
+    "reflexo"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Se quiser ele, vai ter que passar por mim.",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "passar"
+   ]
+  },
+  {
+   "voice": "mascarado",
+   "text": "Eu sei.",
+   "key": {
+    "sei": "red"
+   },
+   "must": [
+    "sei"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Espada contra espada. Ninguém no telhado respirava.",
+   "key": {
+    "Espada": "yellow"
+   },
+   "must": [
+    "espada",
+    "respirava"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Eles lutam igual! Os mesmos golpes!",
+   "key": {
+    "igual": "red"
+   },
+   "must": [
+    "golpes"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Como se tivessem aprendido com o mesmo mestre!",
+   "key": {
+    "mestre": "yellow"
+   },
+   "must": [
+    "mestre"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Quem te ensinou esse golpe?!",
+   "key": {
+    "ensinou": "red"
+   },
+   "must": [
+    "ensinou"
+   ]
+  },
+  {
+   "voice": "mascarado",
+   "text": "Você ainda abaixa o ombro esquerdo antes de atacar.",
+   "key": {
+    "ombro": "yellow"
+   },
+   "must": [
+    "ombro",
+    "atacar"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "…O quê?",
+   "key": {
+    "quê": "red"
+   },
+   "say": "O quê?",
+   "must": [
+    "quê"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "A espada dele parou a um dedo do pescoço dela. E recuou.",
+   "key": {
+    "recuou": "red"
+   },
+   "must": [
+    "pescoço",
+    "recuou"
+   ]
+  },
+  {
+   "voice": "mascarado",
+   "text": "Hoje não.",
+   "key": {
+    "Hoje": "red"
+   },
+   "must": [
+    "hoje"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ei! Volta aqui! Ninguém ameaça ela e vai embora assim!",
+   "key": {
+    "ameaça": "red"
+   },
+   "must": [
+    "volta",
+    "embora"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Min-Jae. Para.",
+   "key": {
+    "Para": "red"
+   },
+   "say": "Mindjé. Para.",
+   "must": [
+    "para"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Você tá tremendo.",
+   "key": {
+    "tremendo": "yellow"
+   },
+   "must": [
+    "tremendo"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Não tô.",
+   "key": {
+    "Não": "red"
+   },
+   "must": [
+    "não"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Tá sim. E você tá com ciúmes.",
+   "key": {
+    "ciúmes": "red"
+   },
+   "must": [
+    "ciúmes"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Eu? Ciúmes de um cara sem rosto? Por favor.",
+   "key": {
+    "rosto": "yellow"
+   },
+   "must": [
+    "ciúmes",
+    "rosto"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Ele comeu três bolinhos de nervoso.",
+   "key": {
+    "nervoso": "yellow"
+   },
+   "must": [
+    "bolinhos",
+    "nervoso"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Quatro.",
+   "key": {
+    "Quatro": "red"
+   },
+   "must": [
+    "quatro"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, no último telhado, o vento soprou mais forte que o segredo.",
+   "key": {
+    "segredo": "red"
+   },
+   "must": [
+    "vento",
+    "segredo"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Esses olhos… eu conheço esses olhos.",
+   "key": {
+    "olhos": "yellow"
+   },
+   "must": [
+    "olhos",
+    "conheço"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Faz tempo, Seo-Yun.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "say": "Faz tempo, Sôiun.",
+   "must": [
+    "tempo"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Tae-Ryong? Você… está vivo?",
+   "key": {
+    "vivo": "red"
+   },
+   "say": "Teriôngue? Você... está vivo?",
+   "must": [
+    "vivo"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na mão de Min-Jae, o ponto preto ficou gelado.",
+   "key": {
+    "preto": "red",
+    "gelado": "red"
+   },
+   "say": "E, na mão de Mindjé, o ponto preto ficou gelado.",
+   "must": [
+    "preto",
+    "gelado"
+   ]
+  }
+ ]
+}

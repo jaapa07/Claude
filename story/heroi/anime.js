@@ -21,6 +21,7 @@ export const CAST = {
   dokkaebi: { name: 'DOKKAEBI', tag: '#6adf6a' },
   narradora: { name: 'NARRADORA', tag: '#8a8aa0' },
   fantasma: { name: '???', tag: '#9aa8b8' },
+  mascarado: { name: 'MÁSCARA BRANCA', tag: '#d8d8e0' },
   niko: { name: 'NIKO', tag: '#7B4FD9', skin: '#fbe3c4', hair: '#2A1B3D', hairStyle: 'messy', iris: '#6a3fc0', top: '#7B4FD9', pants: '#4a2f8a', shoes: '#FFF1CF', belt: false, scarf: '#FFC530' },
   aurora: { name: 'DONA AURORA', tag: '#FFC530', skin: '#f3d6bf', hair: '#efe8f4', hairStyle: 'bun', glasses: true, iris: '#6a4a2a', top: '#9a6ad8', pants: '#9a6ad8', shoes: '#5a3a2a', robe: '#9a6ad8', fur: '#FFC530', scarf: '#FFC530' },
   crianca: { name: 'LILI', tag: '#ffb347', skin: '#f7d9bd', hair: '#7a3a1a', hairStyle: 'bun', iris: '#3a2a1a', top: '#FFC530', pants: '#e2a020', shoes: '#c0392b', belt: false },

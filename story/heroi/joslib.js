@@ -289,3 +289,16 @@ export function hwari(c, x, y, s, o = {}) {
   if (o.food) { c.save(); c.translate(80, -200); c.rotate(-0.5); rrect(c, -4, -120, 8, 160, 3, '#c9a66b', 3); for (let i = 0; i < 3; i++) blob(c, 0, -100 + i * 34, 20, 16, '#b8322a', 4); c.restore(); }
   c.restore();
 }
+
+// ---------- ep5: the rooftops of Hanseong ----------
+export function rooftops(c, t, o = {}) {
+  nightSky(c, t, { mx: 260, my: 280, ms: 1.2 });
+  for (let d = 0; d < 3; d++) { const y = 1000 + d * 220, sc = 0.6 + d * 0.3, col = ['#1e1a2c', '#28223a', '#3a3048'][d];
+    for (let i = -2; i < 6; i++) { const x = i * 420 * sc + (d % 2) * 200; c.fillStyle = col; c.strokeStyle = OL; c.lineWidth = 5; c.beginPath(); c.moveTo(x - 60, y); c.quadraticCurveTo(x + 200 * sc, y - 120 * sc, x + 460 * sc, y); c.lineTo(x + 420 * sc, y + 40); c.lineTo(x - 20, y + 40); c.closePath(); c.fill(); c.stroke(); rrect(c, x - 20, y + 40, 440 * sc, 200, 0, d === 2 ? '#4a3e50' : col, 4);
+      if (o.clan && d < 2) for (let k = 0; k < 2; k++) masked(c, x + (120 + k * 160) * sc, y - 60 * sc + k * 10, 0.28 * sc + 0.1, t + i + k); } }
+  // the near roof the fight happens on
+  const g = c.createLinearGradient(0, 1620, 0, 2700); g.addColorStop(0, '#3a3046'); g.addColorStop(1, '#1a1622'); c.fillStyle = g; c.fillRect(-600, 1640, W + 1200, 1100);
+  c.strokeStyle = 'rgba(0,0,0,0.35)'; c.lineWidth = 6; for (let i = 0; i < 30; i++) { c.beginPath(); c.moveTo(-600 + i * 80, 1640); c.lineTo(-900 + i * 100, 2700); c.stroke(); }
+  rrect(c, -600, 1600, W + 1200, 50, 20, '#4a4058', 7);
+  fog(c, t, o.fogK ?? 0.7, 1500);
+}
