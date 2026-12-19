@@ -103,7 +103,7 @@ Ninguém nasce herói — mas quem divide a comida, divide o destino. Os selos s
   - Uma pena de grou atrás da orelha (ele jura que dá sorte).
 - **Invenções:** pipa-voadora de bambu, "lanterna anti-fantasma" (explode), espingarda de arroz.
 - **Paleta:** laranja #D9682B · couro #6B4226 · cobre #B87333.
-- **Voz (Chatterbox):** masculina, voz1, tom 1.15, expressividade 0.7.
+- **Voz (Chatterbox):** masculina, voz2, tom 1.12, expressividade 0.7.
 
 ### BORI — espírito ancestral dragão (guardião nº 1)
 - **Silhueta:** do tamanho de um gato, **redondo como um bolinho de arroz**, cauda longa terminando em chama azul.
@@ -330,7 +330,7 @@ Ninguém nasce herói — mas quem divide a comida, divide o destino. Os selos s
   |---|---|---|---|
   | Min-Jae | voz1 (masculina) | 1.02 | 0.6 |
   | Bori | voz2 (masculina) | 1.5 | 0.7 |
-  | Do-Yun | voz1 | 1.15 | 0.7 |
+  | Do-Yun | voz2 | 1.12 | 0.7 |
   | Tae-Ryong | voz2 | 0.85 | 0.45 |
   | Monge Hyeon | voz2 | 0.8 | — |
   | Seo-Yun | feminina padrão | 0.95 | 0.4 |
@@ -338,15 +338,16 @@ Ninguém nasce herói — mas quem divide a comida, divide o destino. Os selos s
   | Dona Kkot-nim | feminina padrão | 1.1 | — |
 
 - **Duração:** mínimo de 60 s por episódio (o Ep 1 tem 31 falas, cerca de 75 a 80 s).
-- **Narração e personagens de apoio:** vozes gratuitas do VoiceStudio (motor OmniVoice), criadas a partir de uma descrição em texto e reaproveitadas em todos os episódios para manter o mesmo timbre.
+- **Monetização (do Ep 3 em diante):** **só Chatterbox (licença MIT)**, inclusive narração e personagens de apoio.
 
-  | Personagem | Descrição da voz |
-  |---|---|
-  | Narrador | masculino, meia-idade, voz grave |
-  | Monge Hyeon e Dona Kkot-nim | criadas conforme cada um aparece |
+  | Personagem | Voz | Tom | Expressividade |
+  |---|---|---|---|
+  | Narradora | feminina padrão | 0.88 | 0.35 |
+  | Dona Kkot-nim | feminina padrão | 1.12 | 0.75 |
+  | Dokkaebi | voz1 | 1.38 | 0.85 |
 
-  Atenção: os pesos padrão do OmniVoice têm licença CC-BY-NC, ou seja, só para uso não comercial. Para monetizar os vídeos, troque essas falas por Chatterbox (licença MIT).
-- **A partir do Ep 2:** o Chatterbox (feminino e masculino) faz o elenco principal, e o VoiceStudio faz a narração.
+- **Ep 2:** as duas falas do narrador usam o VoiceStudio (OmniVoice, licença CC-BY-NC, só para uso não comercial). Para monetizar o Ep 2, essas duas falas precisam ser trocadas pela narradora do Chatterbox.
+- **Ep 1:** usa só Chatterbox e já pode ser monetizado.
 
 ---
 

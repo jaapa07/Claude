@@ -1,0 +1,313 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.35
+  },
+  "kkotnim": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.75
+  },
+  "doyun": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.12,
+   "ex": 0.7
+  },
+  "dokkaebi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Hanseong, a cidade murada. Depois do toque de recolher, nem os fantasmas andam sozinhos.",
+   "key": {
+    "Hanseong": "yellow"
+   },
+   "say": "Ransóngue, a cidade murada. Depois do toque de recolher, nem os fantasmas andam sozinhos.",
+   "must": [
+    "fantasmas"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Uau. Uma cidade inteira cheirando a comida.",
+   "key": {
+    "comida": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Foco. Precisamos achar o inventor antes da meia-noite.",
+   "key": {
+    "inventor": "yellow"
+   }
+  },
+  {
+   "voice": "kkotnim",
+   "text": "MIN-JAE! Você me deve sete bolinhos!",
+   "key": {
+    "deve": "red"
+   },
+   "say": "MINDJÉ! Você me deve sete bolinhos!",
+   "must": [
+    "bolinhos"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Dona Kkot-nim?! O que a senhora tá fazendo na capital?!",
+   "key": {
+    "capital": "yellow"
+   },
+   "say": "Dona Cótnim?! O que a senhora tá fazendo na capital?!",
+   "must": [
+    "capital"
+   ]
+  },
+  {
+   "voice": "kkotnim",
+   "text": "Cobrando! Eu atravesso o reino inteiro por um calote!",
+   "key": {
+    "calote": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Ele rouba bolinho de todo mundo?",
+   "key": {
+    "todo": "yellow"
+   },
+   "must": [
+    "rouba"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "É o hobby dele.",
+   "key": {
+    "hobby": "yellow"
+   },
+   "must": [
+    "dele"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Ninguém se mexe! Ou se mexe, mas devagar!",
+   "key": {
+    "devagar": "yellow"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "Eu sou Do-Yun, o maior inventor de Hanseong. Talvez do mundo.",
+   "key": {
+    "mundo": "yellow"
+   },
+   "say": "Eu sou Dôiun, o maior inventor de Ransóngue. Talvez do mundo."
+  },
+  {
+   "voice": "minjae",
+   "text": "Por que a sua sobrancelha tá pegando fogo?",
+   "key": {
+    "fogo": "red"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "Detalhe técnico.",
+   "key": {
+    "técnico": "yellow"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "Olhem! A lanterna anti-fantasma. Espanta qualquer espírito da cidade!",
+   "key": {
+    "anti-fantasma": "yellow"
+   },
+   "must": [
+    "lanterna"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Eu sou um espírito. Tô bem aqui.",
+   "key": {
+    "aqui": "yellow"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "…Ela ainda tá em fase de testes.",
+   "key": {
+    "testes": "yellow"
+   }
+  },
+  {
+   "voice": "dokkaebi",
+   "text": "Hehehe! Quem me prendeu dentro de uma lanterna?!",
+   "key": {
+    "lanterna": "red"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Um dokkaebi. Ninguém encosta nele.",
+   "key": {
+    "dokkaebi": "yellow"
+   },
+   "say": "Um docabí. Ninguém encosta nele.",
+   "must": [
+    "encosta"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ele roubou o meu bolinho!",
+   "key": {
+    "roubou": "yellow"
+   }
+  },
+  {
+   "voice": "dokkaebi",
+   "text": "Aposta comigo! Se perder, eu levo o seu nome!",
+   "key": {
+    "nome": "red"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Topo! Adivinha o que eu tenho no bolso!",
+   "key": {
+    "bolso": "yellow"
+   }
+  },
+  {
+   "voice": "dokkaebi",
+   "text": "Um bolinho!",
+   "key": {
+    "bolinho": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Errado! Dois bolinhos!",
+   "key": {
+    "Dois": "yellow"
+   },
+   "must": [
+    "errado"
+   ]
+  },
+  {
+   "voice": "dokkaebi",
+   "text": "Trapaceiro! Eu gosto de você!",
+   "key": {
+    "Trapaceiro": "yellow"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "Vocês expulsaram um dokkaebi com… matemática de bolinho?",
+   "key": {
+    "matemática": "yellow"
+   },
+   "say": "Vocês expulsaram um docabí com… matemática de bolinho?"
+  },
+  {
+   "voice": "seoyun",
+   "text": "Do-Yun. A gente precisa do mapa dos selos.",
+   "key": {
+    "mapa": "yellow"
+   },
+   "say": "Dôiun. A gente precisa do mapa dos selos."
+  },
+  {
+   "voice": "doyun",
+   "text": "O mapa não é de papel. É de engrenagem.",
+   "key": {
+    "engrenagem": "yellow"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "O segundo selo está no Rio das Lanternas. Na noite do festival.",
+   "key": {
+    "Rio": "yellow"
+   },
+   "must": [
+    "festival"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Espera. Esse nó vermelho na sua testa…",
+   "key": {
+    "nó": "yellow"
+   },
+   "must": [
+    "vermelho"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Onde você arrumou isso?",
+   "key": {
+    "arrumou": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Era da minha mãe. Por quê?",
+   "key": {
+    "mãe": "yellow"
+   }
+  },
+  {
+   "voice": "doyun",
+   "text": "Porque só uma pessoa no reino sabia dar esse nó. E ela desapareceu há dezenove anos.",
+   "key": {
+    "desapareceu": "red"
+   }
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no telhado da oficina, uma máscara branca ouviu tudo.",
+   "key": {
+    "máscara": "red"
+   }
+  }
+ ]
+}
