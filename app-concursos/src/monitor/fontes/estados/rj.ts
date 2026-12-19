@@ -1,6 +1,6 @@
-// Rio de Janeiro (IOERJ). DESLIGADO POR PADRÃO: o site monta o link do PDF de forma ofuscada no visualizador,
-// o que pode indicar que não querem link direto. Não é login nem bloqueio e o robots.txt permite, mas é uma
-// decisão do responsável pelo app. Para ligar: MONITOR_RJ=1.
+// Rio de Janeiro (IOERJ). O site monta o link do PDF de forma ofuscada no visualizador. Não é login nem
+// bloqueio e o robots.txt permite. Decisão do responsável: ligado, com pedido formal de autorização à IOERJ
+// quando o app for lançado (modelo em docs/pedido-autorizacao-ioerj.md). Se a IOERJ pedir, desligue com MONITOR_RJ=0.
 // Lemos só a Parte I (Poder Executivo), onde saem os editais estaduais.
 
 import { baixar, baixarTexto } from "../../http";
@@ -15,7 +15,7 @@ export const fonteRJ: Fonte = {
   esfera: "estadual",
   uf: "RJ",
   async buscar(data) {
-    if (process.env.MONITOR_RJ !== "1") throw new Error("Pendente: desligado até decisão do responsável (link do PDF ofuscado pelo site). Ligue com MONITOR_RJ=1.");
+    if (process.env.MONITOR_RJ === "0") throw new Error("Desligado por MONITOR_RJ=0.");
     const sel = `${BASE}/do_seleciona_edicao.php?data=${Buffer.from(data.replaceAll("-", "")).toString("base64")}`;
     const html = await baixarTexto(sel);
     const atos: Ato[] = [];

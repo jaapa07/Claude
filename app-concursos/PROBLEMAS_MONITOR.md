@@ -24,7 +24,7 @@ Teste completo em 17 e 18/12/2026, todas as fontes no mesmo dia. Rodada inteira:
 | RO | ✅ | lista da página inicial + PDF | PDFs de 600 páginas. |
 | RR | ✅ | formulário do mês + PDF | Costuma atrasar: o monitor deve olhar vários dias. |
 | AC | ⚠️ parcial | só a busca do site | robots.txt PROÍBE robôs no download do PDF: usamos só o trecho da busca (1 por edição). |
-| RJ | ⏸️ desligado | PDF da Parte I | Link do PDF ofuscado pelo site (zona cinzenta). Decisão do responsável: MONITOR_RJ=1 liga. |
+| RJ | ✅ | PDF da Parte I | Link do PDF ofuscado pelo site. Decisão: ligado + pedido de autorização à IOERJ no lançamento (docs/pedido-autorizacao-ioerj.md). MONITOR_RJ=0 desliga. |
 | PB, BA, MA, PI, DF, TO | 🚫 bloqueado daqui | — | Recusam conexões de fora do Brasil. Leitor da PB pronto; os outros precisam ser pesquisados de um servidor no Brasil. |
 | RN | 🚫 bloqueado | — | Cloudflare bloqueia o robô identificado. Pedir liberação ao DEI-RN. |
 
@@ -32,7 +32,7 @@ Teste completo em 17 e 18/12/2026, todas as fontes no mesmo dia. Rodada inteira:
 
 1. **Servidor precisa ficar no Brasil.** 7 estados (PB, BA, MA, PI, DF, TO e talvez RN) recusam acesso de fora do país. Na Vercel: região `gru1` (São Paulo) para a rota do monitor.
 2. **Cadastro no INLABS** para o DOU (gratuito).
-3. **RJ:** decidir entre ligar, pedir autorização à IOERJ, ou manter desligado.
+3. **RJ:** ligado. Enviar à IOERJ o pedido de autorização (docs/pedido-autorizacao-ioerj.md) quando o app for lançado.
 4. **RN:** pedir liberação ao DEI-RN (Departamento Estadual de Imprensa).
 5. **Precisão da classificação:** em dois dias, 22 itens na fila e só 3 editais de abertura; muitos itens são retificações e portarias genéricas. A fila é para revisão humana; a página pública só mostra abertura/autorização com relevância ≥ 50.
 6. **Recorte de atos em PDF** é aproximado: às vezes o título vem cortado ou "Ato sem título". A IA corrige na leitura, mas a fila fica menos legível.

@@ -44,7 +44,7 @@ Variáveis do monitor:
 | `INLABS_EMAIL`, `INLABS_SENHA` | Cadastro gratuito em inlabs.in.gov.br (DOU). |
 | `CRON_SECRET` | Protege `/api/cron/monitor` (mínimo 16 caracteres). O `vercel.json` agenda às 11h de Brasília. |
 | `NODE_EXTRA_CA_CERTS=certs/sectigo-dv-r36.pem` | Necessário para Minas Gerais (o servidor manda o certificado incompleto). |
-| `MONITOR_RJ=1` | Liga o Rio de Janeiro (desligado por padrão; ver PROBLEMAS_MONITOR.md). |
+| `MONITOR_RJ=0` | Desliga o Rio de Janeiro (ligado; pedido de autorização à IOERJ em docs/pedido-autorizacao-ioerj.md). |
 
 Regras de acesso: identificação honesta (`RadarConcursos/0.1`), 1 requisição por segundo por site, respeito ao
 robots.txt (no Acre não baixamos o PDF por isso), sem login, sem captcha, sem disfarce de navegador.
