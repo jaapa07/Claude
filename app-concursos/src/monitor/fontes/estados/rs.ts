@@ -2,7 +2,7 @@
 // Usamos o assunto oficial "Edital de Concurso" e também a busca por "concurso público".
 
 import { baixarJson } from "../../http";
-import { htmlParaTexto } from "../../texto";
+import { htmlParaTexto, tituloDoAto } from "../../texto";
 import type { Ato, Fonte } from "../../tipos";
 
 const API = "https://doe-backend.pro.rs.gov.br/public/materias";
@@ -30,7 +30,7 @@ export const fonteRS: Fonte = {
       const texto = htmlParaTexto(m.conteudo ?? "");
       atos.push({
         fonte: "DOE-RS", esfera: "estadual", uf: "RS", data,
-        titulo: texto.split("\n").find((l) => /edital|aviso|portaria|concurso/i.test(l))?.slice(0, 200) ?? m.nomeAssunto ?? "Matéria",
+        titulo: tituloDoAto(texto),
         orgao: [m.nomeEntidade, m.nomeEntidadeCliente].filter(Boolean).join(" / ") || null,
         texto,
         url: `https://www.diariooficial.rs.gov.br/materia?id=${id}`,

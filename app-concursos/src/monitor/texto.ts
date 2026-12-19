@@ -64,7 +64,7 @@ export function recortarAtos(bruto: string, max = 12_000): { titulo: string; tex
 }
 
 // Cabeçalho/rodapé de página do diário (não é título de ato)
-const CABECALHO = /DI[ÁA]RIO OFICIAL|^\s*(SEÇÃO|P[ÁA]GINA)\b|\b(segunda|ter[çc]a|quarta|quinta|sexta)-feira\b|\bde (janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de \d{4}\s*$/i;
+const CABECALHO = /DI[ÁA]RIO OFICIAL|EDI[ÇC][ÃA]O N[°º.]|\d[ºª°]\s*FEIRA|^\s*(SEÇÃO|P[ÁA]GINA)\b|\b(segunda|ter[çc]a|quarta|quinta|sexta)-feira\b|\bde (janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro) de \d{4}\s*$/i;
 
 /** Título do ato: a primeira linha que começa como ato (EDITAL, PORTARIA…), senão a primeira linha com texto que não seja cabeçalho. */
 export function tituloDoAto(t: string): string {

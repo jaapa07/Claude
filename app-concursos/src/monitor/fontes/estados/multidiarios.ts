@@ -8,7 +8,11 @@ import type { Ato, Fonte } from "../../tipos";
 type Hit = { _source: { conteudo: string; data: string; pagina: number; diario_id: number | string } };
 type Resposta = { hits: { total: number | { value: number }; hits: Hit[] } };
 
-export function fonteMultiDiarios(cfg: { id: string; uf: string; nome: string; base: string; maxPaginas?: number }): Fonte {
+export function fonteMultiDiarios(cfg: {
+  id: string; uf: string; nome: string; base: string; maxPaginas?: number;
+  /** link público do ato; padrão: download do PDF da edição */
+  linkPagina?: (edicao: string, pagina: number) => string;
+}): Fonte {
   return {
     id: cfg.id,
     nome: cfg.nome,
@@ -36,7 +40,8 @@ export function fonteMultiDiarios(cfg: { id: string; uf: string; nome: string; b
         const fechar = () => {
           if (!bloco.length) return;
           const texto = bloco.map((h) => h._source.conteudo).join("\n");
-          const url = `${cfg.base}/portal/edicoes/download/${edicao}#page=${bloco[0]._source.pagina}`;
+          const pag = bloco[0]._source.pagina;
+          const url = cfg.linkPagina ? cfg.linkPagina(edicao, pag) : `${cfg.base}/portal/edicoes/download/${edicao}#page=${pag}`;
           for (const a of recortarAtos(texto)) atos.push({ fonte: cfg.id, esfera: "estadual", uf: cfg.uf, data, titulo: a.titulo, orgao: null, texto: a.texto, url });
           bloco = [];
         };

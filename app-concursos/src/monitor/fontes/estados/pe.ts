@@ -2,7 +2,7 @@
 // Não usamos o endpoint de busca, que exige o cabeçalho Referer do próprio site (anti-hotlink).
 
 import { baixarJson } from "../../http";
-import type { Ato, Fonte } from "../../tipos";
+import type { Fonte } from "../../tipos";
 
 type Materia = { codigo: number; titulo?: string; subtitulo?: string; texto?: string; nomeCategoria?: string };
 

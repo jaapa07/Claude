@@ -1,6 +1,6 @@
 // Tipos do monitor diário de editais.
 
-export type Esfera = "federal" | "estadual";
+export type Esfera = "federal" | "estadual" | "municipal";
 
 /** Um ato publicado num diário oficial (já recortado do diário). */
 export type Ato = {

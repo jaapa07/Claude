@@ -29,6 +29,9 @@ export const fontesEstaduais: Fonte[] = [
   fonteAutopage({ id: "DIOE-PR", uf: "PR", nome: "Diário Oficial do Estado do Paraná", base: "https://www.dioe.pr.gov.br" }),
   fonteMG,
   fonteRO,
+  // Sergipe: o PDF é vendido (exige login). Usamos só o texto da busca pública e o link do visualizador.
+  fonteMultiDiarios({ id: "DOE-SE", uf: "SE", nome: "Diário Oficial do Estado de Sergipe", base: "https://iose.se.gov.br", linkPagina: (e, p) => `https://iose.se.gov.br/ver-flip/${e}/#/e:${e}/p:${p}` }),
+  fontePendente("DOE-TO", "TO", "Diário Oficial do Estado do Tocantins", "nenhum servidor *.to.gov.br respondeu daqui (provável bloqueio de fora do Brasil); estrutura do site ainda não verificada."),
   fonteRR,
   fonteRJ,
   fontePendente("DOE-RN", "RN", "Diário Oficial do Estado do Rio Grande do Norte", "a Cloudflare do site bloqueia o robô identificado (403). Pedir liberação ao DEI-RN ou testar de servidor no Brasil."),

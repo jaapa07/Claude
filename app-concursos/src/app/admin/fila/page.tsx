@@ -72,7 +72,7 @@ export default function Fila() {
           <summary className="font-bold text-marinho cursor-pointer">
             Saúde das fontes: {fontes.filter((f) => f.ok).length} de {fontes.length} funcionando na última leitura
           </summary>
-          <table className="mt-3 w-full text-xs">
+          <table className="mt-3 w-full text-xs [&_td]:pr-4 [&_th]:pr-4">
             <thead><tr className="text-left text-slate-500"><th>Fonte</th><th>Dia</th><th>Atos lidos</th><th>Novos</th><th>Situação</th></tr></thead>
             <tbody>
               {fontes.sort((a, b) => Number(a.ok) - Number(b.ok) || a.fonte.localeCompare(b.fonte)).map((f) => (
@@ -94,7 +94,7 @@ export default function Fila() {
               {Object.entries(ROTULO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
             <select className="border rounded-lg px-2 py-1" value={filtro.esfera} onChange={(e) => setFiltro({ ...filtro, esfera: e.target.value })}>
-              <option value="">Federal e estadual</option><option value="federal">Federal</option><option value="estadual">Estadual</option>
+              <option value="">Todas as esferas</option><option value="federal">Federal</option><option value="estadual">Estadual</option><option value="municipal">Municipal (no diário do estado)</option>
             </select>
             <select className="border rounded-lg px-2 py-1" value={filtro.uf} onChange={(e) => setFiltro({ ...filtro, uf: e.target.value })}>
               <option value="">Todas as UFs</option>{ufs.map((u) => <option key={u}>{u}</option>)}

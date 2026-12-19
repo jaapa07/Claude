@@ -11,6 +11,7 @@ export default async function Editais({ searchParams }: PageProps<"/editais">) {
   const sp = await searchParams;
   const uf = typeof sp.uf === "string" && UFS.includes(sp.uf) ? sp.uf : null;
   const federal = sp.esfera === "federal";
+  const municipais = sp.municipais === "1";
   const lista = (await listarCandidatos()).filter(
     (c) =>
       (c.tipo === "abertura" || c.tipo === "autorizacao") &&
@@ -18,7 +19,8 @@ export default async function Editais({ searchParams }: PageProps<"/editais">) {
       c.status !== "descartado" &&
       (diasAte(c.data) ?? -999) >= -45 &&
       (!uf || c.uf === uf) &&
-      (!federal || c.esfera === "federal"),
+      (!federal || c.esfera === "federal") &&
+      (municipais || c.esfera !== "municipal"),
   );
 
   return (
@@ -36,6 +38,9 @@ export default async function Editais({ searchParams }: PageProps<"/editais">) {
         {UFS.map((u) => (
           <Link key={u} href={`/editais?uf=${u}`} className={`rounded-full px-2.5 py-1 border ${uf === u ? "bg-marinho text-white" : "bg-white"}`}>{u}</Link>
         ))}
+        <Link href={`/editais?${uf ? `uf=${uf}&` : ""}${municipais ? "" : "municipais=1"}`} className={`rounded-full px-3 py-1 border ${municipais ? "bg-teal text-white" : "bg-white"}`}>
+          {municipais ? "✓ incluindo prefeituras" : "+ prefeituras"}
+        </Link>
       </nav>
       {lista.length === 0 && <Cartao><p className="text-sm text-slate-600">Nenhum edital encontrado com esse filtro nos últimos 45 dias.</p></Cartao>}
       <ul className="space-y-3">
@@ -46,7 +51,7 @@ export default async function Editais({ searchParams }: PageProps<"/editais">) {
                 <span className={`rounded-full px-2 py-0.5 font-bold ${c.tipo === "abertura" ? "bg-teal text-white" : "bg-ouro text-marinho"}`}>
                   {c.tipo === "abertura" ? "Edital de abertura" : "Concurso autorizado"}
                 </span>
-                <span className="font-semibold text-marinho">{c.uf ?? "Federal"}</span>
+                <span className="font-semibold text-marinho">{c.uf ?? "Federal"}{c.esfera === "municipal" ? " · prefeitura" : ""}</span>
                 <span className="text-slate-500">{formatarData(c.data)} · {c.fonte}</span>
                 {c.banca_provavel && <span className="text-slate-500">banca: {c.banca_provavel}</span>}
                 {c.vagas_mencionadas && <span className="text-slate-500">{c.vagas_mencionadas} vagas</span>}

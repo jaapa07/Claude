@@ -1,7 +1,7 @@
 // Uma rodada do monitor: para cada fonte, busca os atos do dia, filtra os que falam de concurso público,
 // classifica e guarda como candidatos para revisão. Uma fonte com erro não derruba as outras.
 
-import { bancaProvavel, classificar, falaDeConcurso, linksNoTexto, relevancia, vagasMencionadas } from "./classificar";
+import { bancaProvavel, classificar, ehMunicipal, falaDeConcurso, linksNoTexto, relevancia, vagasMencionadas } from "./classificar";
 import { idCandidato, registrarExecucao, salvarCandidato } from "./armazenar";
 import { todasAsFontes } from "./fontes";
 import { concursoDoAto, concursosPublicados } from "./vincular";
@@ -32,6 +32,7 @@ export async function executarMonitor(data: string, filtro?: string[]): Promise<
           const textoGuardado = TIPOS_COM_NOMES.has(tipo) ? ato.texto.slice(0, 600) : ato.texto.slice(0, MAX_TEXTO);
           const c: Candidato = {
             ...ato,
+            esfera: ato.esfera === "estadual" && ehMunicipal(ato.orgao, ato.texto) ? "municipal" : ato.esfera,
             texto: textoGuardado,
             id: idCandidato(ato.fonte, ato.data, ato.titulo, ato.texto),
             tipo,

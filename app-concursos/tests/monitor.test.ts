@@ -80,3 +80,20 @@ test("recorta ato em página sem quebras de linha", () => {
   assert.equal(atos[0].titulo, "CONCURSO PÚBLICO 001/2025 Torna pública a retificação do edital do concurso público. Protocolo 1926990");
   assert.ok(!atos[0].texto.includes("Termo Aditivo"));
 });
+
+test("lista de aprovados não vira edital de abertura", () => {
+  const lista = "Convocação regida pelo edital de abertura nº 1/2025.\n" + Array.from({ length: 8 }, (_, i) => `${900 + i} MARIA SILVA SOUZA ${i + 1}° NÃO ED 8457`).join("\n");
+  assert.equal(classificar("CONVOCAÇÃO", lista), "resultado");
+});
+
+test("citação de 'edital de abertura' no meio do texto não basta", () => {
+  const t = "PORTARIA Nº 5. Nomeia servidor para cargo em comissão. ".repeat(10) + "nos termos do edital de abertura do concurso público.";
+  assert.notEqual(classificar("PORTARIA Nº 5", t), "abertura");
+});
+
+test("2ª chamada é convocação, e prefeitura é municipal", async () => {
+  const { ehMunicipal } = await import("../src/monitor/classificar");
+  assert.equal(classificar("CONCURSO PÚBLICO – EDITAL Nº 001/2026", "determina a publicação da 2ª Chamada do Concurso Público"), "resultado");
+  assert.equal(ehMunicipal("PREFEITURA MUNICIPAL DE JAQUIRANA", ""), true);
+  assert.equal(ehMunicipal("Secretaria de Estado da Fazenda", "concurso público"), false);
+});

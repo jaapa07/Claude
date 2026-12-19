@@ -1,6 +1,7 @@
 // Santa Catarina: API de busca por matéria (portal.doe.sea.sc.gov.br/apis), com órgão, tipo e texto integral.
 
 import { baixarJson } from "../../http";
+import { tituloDoAto } from "../../texto";
 import type { Ato, Fonte } from "../../tipos";
 
 type Materia = { cdMateria?: number; id?: number; categoria?: string; assunto?: string; resumo?: string; preview?: string; extrato?: string };
@@ -25,7 +26,7 @@ export const fonteSC: Fonte = {
         const texto = m.resumo ?? "";
         atos.push({
           fonte: "DOE-SC", esfera: "estadual", uf: "SC", data,
-          titulo: texto.split("\n").find((l) => /edital|aviso|portaria|concurso/i.test(l))?.trim().slice(0, 200) ?? m.assunto ?? "Matéria",
+          titulo: tituloDoAto(texto),
           orgao: m.categoria ?? null,
           texto,
           url: m.preview ? new URL(m.preview, "https://portal.doe.sea.sc.gov.br").toString() : (m.extrato ?? null),

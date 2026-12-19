@@ -17,14 +17,23 @@ const REGRAS: [TipoAto, RegExp][] = [
   ["suspensao", /\bsuspen(de|sao|so)\b/],
   ["cancelamento", /\b(cancela|anula|revoga|torna sem efeito)/],
   ["homologacao", /\bhomolog/],
-  ["resultado", /\b(resultado|classificacao final|convoca(cao|r)?\b|nomea|gabarito|aprovados)/],
+  ["resultado", /\b(resultado|classificacao final|convoca(cao|r)?\b|nomea|gabarito|aprovados|\d+\s?[aoªº°] chamada)/],
   ["autorizacao", /\bautoriza(r|da|do)?\b.{0,80}\b(realizacao|provimento)\b.{0,80}\bconcurso|fica(m)? autorizad[ao]s?.{0,120}concurso/],
-  ["abertura", /\b(abertura|torna(m)? public[ao]s?.{0,60}(realizacao|abertura)|inscricoes (estarao |serao )?abertas|edital de abertura|periodo de inscric|estabelece as instrucoes destinadas a realizacao)/],
+  ["abertura", /\b(torna(m)? public[ao]s?.{0,60}(realizacao|abertura)|inscricoes (estarao |serao )?abertas|periodo de inscric|estabelece as instrucoes destinadas a realizacao)/],
 ];
 
+/** Lista de classificados/convocados: várias linhas com posição (12°, 3º) ou "NOME ... nota". Tem nomes de pessoas. */
+export function ehListaDeCandidatos(texto: string): boolean {
+  const posicoes = texto.match(/\b\d{1,4}\s?[°º]\s/g)?.length ?? 0;
+  const nomesMaiusculos = texto.match(/\b[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}(?: (?:DA|DE|DO|DOS|DAS|E))? [A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,} [A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}\b/g)?.length ?? 0;
+  return posicoes >= 5 || (posicoes >= 2 && nomesMaiusculos >= 8);
+}
+
 export function classificar(titulo: string, texto: string): TipoAto {
+  if (ehListaDeCandidatos(texto.slice(0, 6000))) return "resultado";
   const cabeca = sem(`${titulo}\n${texto.slice(0, 1500)}`);
   for (const [tipo, re] of REGRAS) if (re.test(cabeca)) return tipo;
+  if (/\b(edital de abertura|abertura de (concurso|inscric))/.test(sem(`${titulo}\n${texto.slice(0, 300)}`))) return "abertura";
   const t = sem(texto);
   if (/\binscric/.test(t) && /\bvagas?\b/.test(t) && /\bedital\b/.test(t)) return "abertura";
   return "outro";
@@ -63,4 +72,9 @@ export function vagasMencionadas(texto: string): number | null {
 export function linksNoTexto(texto: string): string[] {
   const achados = texto.match(/https?:\/\/[^\s"'<>)\]]+|www\.[a-z0-9.-]+\.[a-z]{2,}(\/[^\s"'<>)\]]*)?/gi) ?? [];
   return [...new Set(achados.map((l) => l.replace(/[.,;:]+$/, "")))].slice(0, 10);
+}
+
+/** Ato de prefeitura ou câmara municipal publicado no diário do estado. */
+export function ehMunicipal(orgao: string | null, texto: string): boolean {
+  return /\b(prefeitura municipal|munic[ií]pio de|c[âa]mara municipal|c[âa]mara de vereadores)\b/i.test(`${orgao ?? ""}\n${texto.slice(0, 600)}`);
 }
