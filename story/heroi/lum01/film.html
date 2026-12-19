@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Mundo de Luminária</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, zupi, spark, orbe, nimbo, quartzo, lumi, mapa, cart, stall, pot, sky, room, village, forest, abyss, market, towerOut, towerIn, colorBurst, grayVillage, gray, mk } from '../lumlib.js';
+run({ ep: 'EP 1 · VOCÊ ACORDA EM OUTRO MUNDO', title: 'O MUNDO DE LUMINÁRIA', freezeAt: ({ L1 }) => L1(17) + 0.6, tail: 4.2,
+end: { big: 'CONTINUA…', sub: ['Ep 2: Meu primeiro Lume'], sepia: false, color: '#FFC530' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, Z, title } = mk(ctx);
+  const nk = (o) => ch('niko', o), au = (o) => ch('aurora', o);
+  const wide = (bg, draw, o = {}) => (t, u) => cam(c, { x: o.x || 540, y: o.y || 1320, z: o.z || 1, ...shake(t, o.shake || 0) }, () => { bg(t, u); draw(t, u); });
+  // 0: morning stretch in the strange bedroom + title
+  at(0, (t, u) => { wide((t) => room(c, t), (t) => nk({ x: 400, y: 1640, t, expr: u < 1.6 ? 'sleep' : 'happy', armL: [2.6 + 0.2 * Math.sin(t * 3), 0.3], armR: [2.6 + 0.2 * Math.sin(t * 3 + 1), 0.3], squash: 0.03 * Math.sin(t * 2) }), { y: 1380 })(t, u); title(u, 'EPISÓDIO 1', 'Você acorda em outro mundo'); });
+  // 1: two moons
+  at(L0(1) - 0.1, (t, u) => { const z = lerp(1, 1.5, easeOut(clamp(u / 1.5))); cam(c, { x: 540, y: lerp(1320, 700, easeOut(clamp(u / 1.2))), z }, () => room(c, t)); });
+  // 2: "a cartoon?!"
+  at(L0(2) - 0.1, close((t) => room(c, t), (t) => nk({ x: 540, y: 1640, t, expr: 'shock', armL: [0.9, 1.6], armR: [0.9, 1.6], look: [0, 0.4] }), { y: H1(1640) + 140, z: 1.6, lines: 'rgba(123,79,217,0.35)' }));
+  // 3-4: Zupi on the bed
+  at(L0(3) - 0.1, (t, u) => wide((t) => room(c, t), (t) => { nk({ x: 300, y: 1640, t, expr: 'neutral', look: [1, 0] }); const k = easeOut(clamp(u * 3)); Z(850, 1300 - 40 * Math.abs(Math.sin(t * 6)), 0.9 * k, t, { flap: 1 }); }, { y: 1380 })(t, u));
+  at(L0(4) - 0.1, (t, u) => wide((t) => room(c, t), (t) => { nk({ x: 260, y: 1640 - 160 * Math.sin(Math.PI * clamp(u / 0.6)), t, expr: 'panic', yell: 1, armL: [2.8, 0.3], armR: [2.8, 0.3] }); Z(850, 1300, 0.9, t, { look: -1 }); }, { y: 1380, shake: 6 })(t, u));
+  // 5: "do you bite?"
+  at(L0(5) - 0.1, (t, u) => cam(c, { x: 640, y: 1280, z: 1.45 }, () => { room(c, t); nk({ x: 470, y: 1640, t, expr: 'sweat' === 1 ? 'neutral' : 'neutral', sweat: 1, armR: [1.4, 0.2], lean: 0.12 }); Z(800, 1300, 0.9, t, { look: -1, blink: (t % 2.2) > 2.05 }); }));
+  // 6: charging
+  at(L0(6) - 0.1, close((t) => room(c, t), (t, u) => Z(540, 1420, 1.6, t, { glow: clamp(u / 1.2), flap: 1, sq: 0.05 * Math.sin(t * 20) }), { y: 1150, z: 1.2, shake: 3 }));
+  // 7: zap!
+  at(L0(7) - 0.1, (t, u) => { cam(c, { x: 540, y: 1360, z: 1.15, ...shake(t, 14) }, () => { room(c, t); nk({ x: 380, y: 1640, t, expr: 'shock', yell: 1, armL: [2.4, 0.8], armR: [2.4, 0.8] }); Z(820, 1300, 0.9, t, { glow: 1 }); spark(c, 790, 1140, 380, 1300, 1, t); });
+    if (u < 0.25) { c.save(); c.globalAlpha = 0.5 * (1 - u / 0.25); c.fillStyle = '#fff6b0'; c.fillRect(0, 0, W, H); c.restore(); } });
+  // 8: who's the boss
+  at(L0(8) - 0.1, close((t) => room(c, t), (t) => { nk({ x: 540, y: 1640, t, expr: 'dead', gloom: 0.3 }); Z(560, H1(1640) - 80, 0.55, t, { flap: 1 }); c.save(); c.globalAlpha = 0.6; for (let i = 0; i < 3; i++) blob(c, 470 + i * 70, H1(1640) - 120 - ((t * 80 + i * 40) % 160), 20, 20, '#9a90a8', 0); c.restore(); }, { y: H1(1640) + 60, z: 1.5 }));
+  // 9: the street full of Lumis
+  at(L0(9) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { village(c, t, { scroll: u * 160 }); [[120, 1560, 0.8, 0], [880, 1600, 0.9, 2], [700, 1060, 0.7, 1], [260, 1000, 0.6, 1], [980, 1520, 0.6, 0]].forEach(([x, y, s, k]) => lumi(c, x, y, s, k, t)); nk({ x: 520, y: 1600, t, expr: 'sparkle', armL: [1.6, 0.4], armR: [1.6, 0.4], bob: -10 * Math.abs(Math.sin(t * 8)) }); Z(700, 1600, 0.45, t, { flap: 1 }); sparkles(c, t, 540, 1200, 300, 10); }));
+  // 10: "NOT my street"
+  at(L0(10) - 0.1, close((t) => village(c, t, { scroll: 160 }), (t) => nk({ x: 540, y: 1640, t, expr: 'tired', armR: [0.6, 1.8] }), { y: H1(1640) + 140, z: 1.6 }));
+  // 11-12: Dona Aurora
+  at(L0(11) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { village(c, t, { scroll: 160 }); const k = easeOut(clamp(u * 2)); au({ x: lerp(1200, 760, k), y: 1600, t, expr: 'happy', armR: [1.2, 0.4], bob: -8 * Math.abs(Math.sin(t * 5)) * (1 - k) }); nk({ x: 330, y: 1600, t, expr: 'shock', flip: true }); Z(180, 1600, 0.45, t); }));
+  at(L0(12) - 0.1, (t, u) => cam(c, { x: 620, y: 1300, z: 1.3 }, () => { village(c, t, { scroll: 160 }); [[960, 1560, 0.7, 0], [500, 1060, 0.6, 1], [1000, 1100, 0.5, 1], [420, 1560, 0.6, 2]].forEach(([x, y, s, k]) => lumi(c, x, y, s, k, t)); au({ x: 720, y: 1600, t, expr: 'happy', armL: [2.2, 0.3], armR: [2.2, 0.3] }); }));
+  // 13: the Orbe and the map
+  at(L0(13) - 0.1, (t, u) => { cam(c, { x: 640, y: H1(1640) + 100, z: 1.7 }, () => { village(c, t, { scroll: 160 }); au({ x: 640, y: 1640, t, expr: 'happy', armR: [1.3, 0.2], hold: (cc, hr) => orbe(cc, hr[0] + 30, hr[1] - 50, 0.55, { t, glow: 0.6 + 0.3 * Math.sin(t * 4) }) }); });
+    const tm = w(13, 'mapa') - L0(13); if (u > tm) { const k = easeOut(clamp((u - tm) * 3)); mapa(c, 300, 560, 1.4 * k, { t, rot: -0.1 }); } });
+  // 14: "thanks... I think?"
+  at(L0(14) - 0.1, close((t) => village(c, t, { scroll: 160 }), (t) => nk({ x: 540, y: 1640, t, expr: 'neutral', look: [0.5, 0.3], headTilt: 0.15, hold: (cc, hr, hl) => { orbe(cc, hr[0] + 20, hr[1] - 40, 0.5, { t, glow: 0.3 }); mapa(cc, hl[0] - 30, hl[1] - 30, 0.4, { t }); } }), { y: H1(1640) + 120, z: 1.6 }));
+  // 15: the map glows
+  at(L0(15) - 0.1, (t, u) => { c.fillStyle = '#2A1B3D'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 820, 'rgba(255,197,48,0.25)', 70, 330); mapa(c, 540, 820, 2.8, { t, lit: clamp(u * 1.5) }); });
+  // 16: the black tower wakes
+  at(L0(16) - 0.1, (t, u) => { cam(c, { x: 540, y: lerp(1100, 1250, clamp(u / 3)), z: lerp(1.15, 1, clamp(u / 3)), ...shake(t, u > 0.4 && u < 1.2 ? 6 : 0) }, () => towerOut(c, t, { eclipse: 0 })); vignette(c, 0.7); });
+  // 17: "and I woke up too. great."
+  at(L0(17) - 0.1, close((t) => village(c, t, { night: true, scroll: 160 }), (t) => { nk({ x: 540, y: 1640, t, expr: 'tired', gloom: 0.4, hold: (cc, hr) => mapa(cc, hr[0], hr[1] - 30, 0.4, { t, lit: 1 }) }); Z(760, 1640, 0.5, t, { look: -1 }); }, { y: H1(1640) + 120, z: 1.5 }));
+} });
+</script>
+</body></html>

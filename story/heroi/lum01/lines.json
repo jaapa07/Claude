@@ -1,0 +1,161 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "aurora": {
+   "ref": null,
+   "pitch": 0.86,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "Aaah… que sono bom.",
+   "must": [
+    "sono"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Ué… duas luas?!",
+   "key": {
+    "luas": "yellow"
+   },
+   "say": "Uê! Duas luas?",
+   "must": [
+    "duas",
+    "luas"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Eu dormi no meu quarto e acordei num desenho animado?!",
+   "key": {
+    "desenho": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Aaah! Tem um bicho na minha cama!",
+   "key": {
+    "bicho": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Oi, pequenino… você morde?",
+   "key": {
+    "morde": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi-pi-pi!",
+   "say": "Zupí pí pí!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Ai! Ele dá choque!",
+   "key": {
+    "choque": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Tá bom. Já entendi quem manda aqui.",
+   "key": {
+    "manda": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Uau… tem criatura em todo canto!",
+   "key": {
+    "criatura": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Tá. Isso NÃO é a minha rua.",
+   "key": {
+    "rua": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Ora, ora. Um novato de cabelo em pé!",
+   "key": {
+    "novato": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Bem-vindo a Luminária. Aqui, as criaturas se chamam Lumis.",
+   "key": {
+    "Luminária": "yellow",
+    "Lumis": "yellow"
+   },
+   "must": [
+    "luminária"
+   ]
+  },
+  {
+   "voice": "aurora",
+   "text": "Tome esta Orbe. E este mapa.",
+   "key": {
+    "Orbe": "yellow",
+    "mapa": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Valeu… eu acho?",
+   "must": [
+    "valeu"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Ei… o mapa tá brilhando!",
+   "key": {
+    "brilhando": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "A torre negra. Ela acordou de novo.",
+   "key": {
+    "torre": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "E eu acordei junto. Que ótimo.",
+   "key": {
+    "ótimo": "yellow"
+   }
+  }
+ ]
+}

@@ -12,6 +12,15 @@ const TAU = Math.PI * 2;
 
 // ---------------- the cast ----------------
 export const CAST = {
+  niko: { name: 'NIKO', tag: '#7B4FD9', skin: '#fbe3c4', hair: '#2A1B3D', hairStyle: 'messy', iris: '#6a3fc0', top: '#7B4FD9', pants: '#4a2f8a', shoes: '#FFF1CF', belt: false, scarf: '#FFC530' },
+  aurora: { name: 'DONA AURORA', tag: '#FFC530', skin: '#f3d6bf', hair: '#efe8f4', hairStyle: 'bun', glasses: true, iris: '#6a4a2a', top: '#9a6ad8', pants: '#9a6ad8', shoes: '#5a3a2a', robe: '#9a6ad8', fur: '#FFC530', scarf: '#FFC530' },
+  crianca: { name: 'LILI', tag: '#ffb347', skin: '#f7d9bd', hair: '#7a3a1a', hairStyle: 'bun', iris: '#3a2a1a', top: '#FFC530', pants: '#e2a020', shoes: '#c0392b', belt: false },
+  vesper: { name: 'VESPER', tag: '#c05aff', skin: '#e9d2e6', hair: '#d8c8ff', hairStyle: 'bun', iris: '#c05aff', top: '#2A1B3D', pants: '#1a1028', shoes: '#4a1f6a', cape: '#4a1f6a', belt: false },
+  umbro: { name: 'UMBRO', tag: '#5a3a8a', skin: '#3a2a4a', hair: '#1a1024', hairStyle: 'bald', iris: '#ffcc33', glowEyes: true, hood: '#1a1024', top: '#1a1024', pants: '#120a1a', shoes: '#0a0610', cape: '#2A1B3D', robe: '#1a1024', fur: '#2A1B3D', belt: false },
+  zupi: { name: 'ZUPI', tag: '#FFC530' },
+  mercador: { name: 'MERCADOR', tag: '#3fb0a0', skin: '#dff0ff', hair: '#ffffff', hairStyle: 'bald', iris: '#3a6a8a', beard: '#ffffff', glasses: true, top: '#3fb0a0', pants: '#2a7a70', shoes: '#5a3a2a', robe: '#3fb0a0', fur: '#FFC530', belt: false },
+  nimbo: { name: 'NIMBO', tag: '#9fd8ff' },
+  quartzo: { name: 'QUARTZO', tag: '#7fe0d0' },
   kai: { name: 'KAI', tag: '#e2483a', skin: '#f7dcc6', hair: '#1f1c26', hairStyle: 'messy', iris: '#7a4a2a', top: '#5d6d8c', pants: '#2b2f3c', shoes: '#e9e6df', scarf: '#d8392c', bags: true },
   pipo: { name: 'PIPO', tag: '#ffcc33', dragon: true, body: '#ffcf33', belly: '#fff1b8', iris: '#2f9a4a' },
   rei: { name: 'REI BALTAZAR', tag: '#f0b429', skin: '#f3d2b6', hair: '#f4f4f0', hairStyle: 'bald', iris: '#3a6fd0', top: '#b0242e', pants: '#7a1820', shoes: '#4a2a1a', beard: '#f7f7f2', crown: true, robe: '#b0242e', fur: '#fbf8f0', width: 1.35 },
