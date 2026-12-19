@@ -30,6 +30,11 @@
    "ref": "ref/voz1.wav",
    "pitch": 1.3,
    "ex": 0.6
+  },
+  "quartzo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.55
   }
  },
  "lines": [
