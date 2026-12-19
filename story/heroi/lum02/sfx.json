@@ -1,0 +1,83 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": "Alô@2",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "Zupi@5",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "Desculpa@7",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "pago@7",
+   "type": "glass",
+   "vol": 0.4
+  },
+  {
+   "at": "carrinho@10",
+   "type": "rumble",
+   "vol": 0.6
+  },
+  {
+   "at": "Socorro@11",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "Zupi@13",
+   "type": "boom",
+   "vol": 0.6
+  },
+  {
+   "at": "acendeu@19",
+   "type": "choir",
+   "vol": 0.4
+  },
+  {
+   "at": "Zupi@24",
+   "type": "ball",
+   "vol": 0.6
+  },
+  {
+   "at": "botão@1",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "rápido@9",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "abraço@20",
+   "type": "swell",
+   "vol": 0.4
+  },
+  {
+   "at": "torre@22",
+   "type": "rumble",
+   "vol": 0.5
+  }
+ ]
+}

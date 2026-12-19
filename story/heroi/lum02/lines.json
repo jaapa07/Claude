@@ -1,0 +1,211 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "aurora": {
+   "ref": null,
+   "pitch": 0.86,
+   "ex": 0.4
+  },
+  "crianca": {
+   "ref": null,
+   "pitch": 1.28,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "Tá. Como é que essa Orbe funciona?",
+   "key": {
+    "Orbe": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Não tem botão, não tem manual, não tem nada.",
+   "key": {
+    "manual": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Abre! Liga! Alô?!",
+   "key": {
+    "Alô": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ok, Orbe. Comando de voz. Brilha!",
+   "key": {
+    "Brilha": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Nada. Zero.",
+   "key": {
+    "Zero": "yellow"
+   },
+   "must": [
+    "zero"
+   ]
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Ei! Devolve a minha Orbe!",
+   "key": {
+    "Devolve": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Desculpa! Foi mal! Eu pago depois!",
+   "key": {
+    "pago": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Volta aqui, bolinha!",
+   "key": {
+    "bolinha": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ele é rápido demais pra uma bola com asa!",
+   "key": {
+    "rápido": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ops… o carrinho!",
+   "key": {
+    "carrinho": "red"
+   }
+  },
+  {
+   "voice": "crianca",
+   "text": "Socorro!",
+   "key": {
+    "Socorro": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Cuidado!",
+   "key": {
+    "Cuidado": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Zupi, faz alguma coisa!",
+   "key": {
+    "Zupi": "yellow"
+   },
+   "say": "Zupí, faz alguma coisa!",
+   "must": [
+    "coisa"
+   ]
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi-pi!",
+   "say": "Zupí pí!",
+   "must": []
+  },
+  {
+   "voice": "crianca",
+   "text": "De novo! De novo!",
+   "key": {
+    "novo": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Não! De novo não!",
+   "key": {
+    "não": "red"
+   }
+  },
+  {
+   "voice": "crianca",
+   "text": "Valeu, moço do cabelo espetado!",
+   "key": {
+    "espetado": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Você quase destruiu a vila… mas salvou o dia.",
+   "key": {
+    "salvou": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "E olha: a Orbe acendeu.",
+   "key": {
+    "acendeu": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ela tá quentinha. Tipo um abraço.",
+   "key": {
+    "abraço": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "A Orbe brilha quando alguém tem coragem de ajudar.",
+   "key": {
+    "coragem": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Guarde bem. A torre negra vai querer essa luz.",
+   "key": {
+    "torre": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Então… parceiros?",
+   "key": {
+    "parceiros": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  }
+ ]
+}
