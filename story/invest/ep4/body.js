@@ -10,7 +10,7 @@ const D = [
     H.hand('óleo', 300, 1080, 42, COL.yellow, clamp((t - H.Wt('Óleo', 3)) / 0.4)); H.hand('células', 790, 1080, 42, COL.chalk, clamp((t - H.Wt('células', 3)) / 0.4)); H.hand('hormônios', 540, 1340, 46, COL.mint, clamp((t - H.Wt('hormônios', 3)) / 0.4)); },
   // 2 · weak evidence: the scale barely tips
   (H, k, t) => { H.path([[540, 900], [540, 1300]], clamp(k / 0.5)); H.path([[440, 1300], [640, 1300]], clamp(k / 0.5)); const tilt = 0.06 * Math.sin(t * 1.5); H.c.save(); H.c.translate(540, 920); H.c.rotate(tilt); H.path([[-300, 0], [300, 0]], clamp((k - 0.4) / 0.5));
-    H.arc(-300, 60, 90, 0, Math.PI, clamp((k - 0.8) / 0.4)); H.arc(300, 60, 90, 0, Math.PI, clamp((k - 0.8) / 0.4)); H.c.restore(); H.hand('provas?', 240, 1100, 44, COL.chalk, clamp((k - 1.2) / 0.4)); H.hand('açúcar + leite + cacau', 540, 1380, 40, COL.dim, clamp((t - H.Wt('misturam', 5)) / 0.4)); },
+    H.arc(-300, 60, 90, 0, Math.PI, clamp((k - 0.8) / 0.4)); H.arc(300, 60, 90, 0, Math.PI, clamp((k - 0.8) / 0.4)); H.c.restore(); H.hand('provas?', 240, 1100, 44, COL.chalk, clamp((k - 1.2) / 0.4)); H.hand('açúcar + leite + cacau', 540, 850, 40, COL.dim, clamp((t - H.Wt('misturam', 5)) / 0.4)); },
   // 3 · the whole diet weighs more
   (H, k, t) => { const days = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']; days.forEach((d, i) => { const h = 120 + (i * 53 % 160), x = 170 + i * 110, kk = clamp((k - i * 0.12) / 0.4); H.rect(x, 1260 - h * kk, 70, h * kk, kk > 0 ? 1 : 0, COL.yellow, 6); H.hand(d, x + 35, 1300, 38, COL.chalk, kk); });
     H.hand('açúcar todo dia', 540, 900, 50, COL.mint, clamp((k - 0.9) / 0.4)); },
