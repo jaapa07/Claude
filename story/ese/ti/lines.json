@@ -1,0 +1,163 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse a TI?",
+   "key": {
+    "TI?": "blue",
+    "TI": "blue"
+   },
+   "say": "E se não existisse a tê í?",
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém mais ia ouvir \"já tentou desligar e ligar de novo?\". Ia ter que descobrir sozinho.",
+   "key": {
+    "desligar": "yellow",
+    "sozinho": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a senha?",
+   "key": {
+    "senha?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ficar num post-it colado no monitor. Ah, espera. Isso já acontece.",
+   "key": {
+    "post-it": "yellow",
+    "acontece.": "red"
+   },
+   "say": "Ia ficar num pôstit colado no monitor. Ah, espera. Isso já acontece."
+  },
+  {
+   "v": "f",
+   "text": "E a impressora?",
+   "key": {
+    "impressora?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Continuava sem funcionar. A diferença é que agora ninguém ia saber o porquê.",
+   "key": {
+    "funcionar.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o chamado?",
+   "key": {
+    "chamado?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem TI, sem chamado. A reclamação ia direto pro grupo da empresa, com print torto e vinte pontos de exclamação.",
+   "key": {
+    "grupo": "green",
+    "exclamação.": "red"
+   },
+   "say": "Sem tê í, sem chamado. A reclamação ia direto pro grupo da empresa, com print torto e vinte pontos de exclamação."
+  },
+  {
+   "v": "f",
+   "text": "E quando o Wi-Fi cai?",
+   "key": {
+    "Wi-Fi": "blue"
+   },
+   "say": "E quando o uaifai cai?"
+  },
+  {
+   "v": "m",
+   "text": "O escritório inteiro ia pro corredor com o notebook levantado, procurando sinal que nem antena de TV.",
+   "key": {
+    "notebook": "yellow",
+    "antena": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os vírus?",
+   "key": {
+    "vírus?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Festa. Alguém clica em \"você ganhou um iPhone\" e em dez minutos a empresa inteira tá trabalhando pra um hacker.",
+   "key": {
+    "iPhone\"": "yellow",
+    "hacker.": "red"
+   },
+   "say": "Festa. Alguém clica em \"você ganhou um aifone\" e em dez minutos a empresa inteira tá trabalhando pra um ráquer."
+  },
+  {
+   "v": "f",
+   "text": "E a família?",
+   "key": {
+    "família?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aí é o pior. O sobrinho que mexe com computador vira o suporte oficial de todo mundo. No almoço de domingo.",
+   "key": {
+    "sobrinho": "blue",
+    "domingo.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então o mundo ia parar?",
+   "key": {
+    "parar?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por uns três dias. Aí alguém percebe que o cabo tava fora da tomada, liga, e vira herói da empresa.",
+   "key": {
+    "tomada,": "yellow",
+    "herói": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja, a TI faz falta?",
+   "key": {
+    "TI": "blue"
+   },
+   "say": "Ou seja, a tê í faz falta?"
+  },
+  {
+   "v": "m",
+   "text": "Faz. Quando tudo funciona, ninguém lembra que ela existe. Quando cai, todo mundo sabe o ramal de cor.",
+   "key": {
+    "existe.": "blue",
+    "ramal": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Já chamou a TI pra algo que era só ligar na tomada? Comenta aí!",
+   "key": {
+    "TI": "blue",
+    "tomada?": "yellow"
+   },
+   "say": "E você? Já chamou a tê í pra algo que era só ligar na tomada? Comenta aí!"
+  }
+ ]
+}

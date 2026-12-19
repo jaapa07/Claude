@@ -1,0 +1,185 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>E se não existisse a TI?</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, P, pill as pill3, JERSEY } from '../futebol/mundo.js';
+const { THREE, clamp, lerp, ease, spring, loadFonts } = S;
+const CW = 1080, CH = 1920;
+const T = window.TIMING;
+const COVER = location.hash === '#cover';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+await loadFonts();
+const stage = S.createStage(canvas);
+const Wd = buildWorld(stage);
+const X = { people: [] };
+const ALL = [...Wd.people];
+
+const mk = (parent, o, x, z, ry = 0) => { const p = pill3(o); p.position.set(x, o.y || 0, z); p.rotation.y = ry; p.userData.y0 = o.y || 0; parent.add(p); ALL.push(p); return p; };
+const STD = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 });
+const office = stage.sets.office, room = stage.sets.room;
+// monitors we can draw on
+const mons = [-1.6, 1.6].map(x => { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const tex = new THREE.CanvasTexture(cv);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.51), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.set(x, 1.15, -1.47); office.add(m); return { m, cv, tex, last: '' }; });
+const monDraw = (mode) => mons.forEach((o, i) => { if (o.last === mode) return; o.last = mode; const g = o.cv.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (mode === 'off') { g.fillStyle = '#050505'; g.fillRect(0, 0, 512, 320); }
+  else if (mode === 'bsod') { g.fillStyle = '#1565c0'; g.fillRect(0, 0, 512, 320); g.fillStyle = '#fff'; g.font = '700 110px sans-serif'; g.fillText(':(', 140, 120); g.font = '700 34px sans-serif'; g.fillText('DEU RUIM', 330, 120); g.font = '24px monospace'; g.fillText('ERRO 0x000BOLETO', 256, 250); }
+  else if (mode === 'hack') { g.fillStyle = '#100'; g.fillRect(0, 0, 512, 320); g.fillStyle = '#ff1744'; g.font = '700 120px sans-serif'; g.fillText('💀', 256, 130); g.font = '700 44px monospace'; g.fillText('HACKED', 256, 260); }
+  else { g.fillStyle = '#e3f2fd'; g.fillRect(0, 0, 512, 320); g.fillStyle = '#1e88e5'; g.fillRect(0, 0, 512, 40); g.fillStyle = '#90a4ae'; for (let k = 0; k < 6; k++) g.fillRect(30, 70 + k * 38, 300 + (k * 53 % 140), 16); }
+  o.tex.needsUpdate = true; });
+// post-it with the password, stuck on the left monitor
+const piCv = document.createElement('canvas'); piCv.width = 256; piCv.height = 256; { const g = piCv.getContext('2d'); g.fillStyle = '#fff176'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#1a237e'; g.font = '700 44px sans-serif'; g.textAlign = 'center'; g.fillText('SENHA:', 128, 90); g.font = '700 54px sans-serif'; g.fillText('123456', 128, 170); }
+const postit = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(piCv) })); postit.position.set(-1.25, 1.3, -1.44); postit.rotation.z = -0.12; office.add(postit);
+// printer with a blinking error light
+const printer = new THREE.Group(); printer.add(S.box(0.7, 0.32, 0.5, '#cfd8dc', 0, 0, 0), S.box(0.5, 0.04, 0.3, '#455a64', 0, 0.32, -0.05)); printer.position.set(2.3, 0.79, -1.0); office.add(printer);
+const pLed = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshStandardMaterial({ color: '#f00', emissive: '#ff1744', emissiveIntensity: 4 })); pLed.position.set(0.25, 0.25, 0.26); printer.add(pLed);
+// alarm light for the virus
+const alarm = new THREE.PointLight('#ff1744', 0, 16, 1.2); alarm.position.set(0, 3.2, 0); office.add(alarm);
+// people walking the corridor with laptops up high
+const lapCrowd = []; for (let i = 0; i < 6; i++) { const p = mk(office, { h: 0.95, suit: i % 2 === 0, jersey: JERSEY[(i + 2) % JERSEY.length] }, (i % 2 ? 0.6 : -0.6), 1.0 + i * 0.9, Math.PI); const lap = new THREE.Group(); lap.add(S.box(0.45, 0.03, 0.32, '#37474f', 0, 0, 0)); const scr = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.3, 0.02), new THREE.MeshStandardMaterial({ color: '#263238', emissive: '#64b5f6', emissiveIntensity: 1 })); scr.position.set(0, 0.15, -0.16); lap.add(scr); lap.position.set(0, 1.95, 0); p.add(lap); lapCrowd.push(p); }
+// the nephew with a laptop on the family sofa
+const lapN = new THREE.Group(); lapN.add(S.box(0.4, 0.03, 0.28, '#37474f', 0, 0, 0)); const lapNs = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.26, 0.02), new THREE.MeshStandardMaterial({ color: '#263238', emissive: '#64b5f6', emissiveIntensity: 1.2 })); lapNs.position.set(0, 0.13, 0.14); lapN.add(lapNs); room.add(lapN);
+// a plug and its socket
+const plug = new THREE.Group(); plug.add(S.box(0.12, 0.16, 0.06, '#eeeeee', 0, 0, 0)); const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.2, 6), STD('#222')); cable.rotation.z = Math.PI / 2; cable.position.set(-0.6, 0.08, 0); plug.add(cable); office.add(plug);
+const socket = S.box(0.16, 0.2, 0.03, '#fafafa', 0, 0, 0); office.add(socket); socket.position.set(0.3, 0.3, -3.88);
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'EP 13: E SE NÃO EXISTISSE PRAIA?';
+
+const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
+const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const Wt = (w, i) => { const x = T.lines[i].words.find(v => bare(v.w) === bare(w)); return x ? x.s : Ls(i); };
+const NL = T.lines.length, END = T.voice_end + 3.0;
+window.TOTAL = END;
+const CHK = S.chunkCaptions(T); window.CHUNKS = CHK;
+const bubbles = [], tags = [];
+const bub = (obj, dy, text, t0, col = '#ffffff', fg = '#111') => { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; bubbles.push({ v, text, t0, col, fg }); };
+const tag = (text, t0, y = 560, col = '#1565c0', rot = -0.06) => tags.push({ text, t0, y, col, rot });
+ALL.forEach((p, i) => p.userData.ph = i);
+function reset(t) {
+  stage.scene.fog = null; stage.scene.background = null; stage.renderer.toneMappingExposure = 0.9;
+  ALL.forEach(p => { P.idle(p, t, p.userData.ph * 0.7); p.position.y = p.userData.y0; });
+  [...Wd.kids, ...Wd.adults, Wd.uncle, Wd.neighbor].forEach(o => o.visible = false); Wd.tumble.visible = false; Wd.flip.forEach(f => f.visible = false); Wd.cap.visible = false;
+  lapCrowd.forEach(p => p.visible = false); lapN.visible = false; plug.visible = false; socket.visible = false; postit.visible = true; alarm.intensity = 0; pLed.visible = false; printer.visible = true;
+  Wd.coA.visible = Wd.coB.visible = true; Wd.coA.position.set(-0.7, 0, 0.3); Wd.coB.position.set(0.7, 0, -0.9); Wd.coA.rotation.y = 0.9; Wd.coB.rotation.y = -0.9; monDraw('work');
+}
+const SH = []; const shot = (at, f) => SH.push({ at, f });
+const atDesk = () => { Wd.coA.position.set(-1.6, 0, -0.35); Wd.coA.rotation.y = Math.PI; Wd.coB.position.set(1.6, 0, -0.35); Wd.coB.rotation.y = Math.PI; };
+// 0 · title: the office, two blue screens
+shot(0, (t, u) => { Wd.use('office'); atDesk(); monDraw('bsod'); stage.aim([0, 2.2, 7.4 - u * 0.3], [0, 1.0, -1.0], 50); });
+// 1 · nobody to say "turn it off and on again"
+shot(Ls(1), (t, u) => { Wd.use('office'); atDesk(); monDraw('bsod'); Wd.coA.rotation.y = Math.PI * 0.75; P.cross(Wd.coA); stage.aim([-0.4, 1.6, 1.6 - u * 0.1], [-1.6, 1.15, -1.4], 50); if (t > Wt('sozinho', 1)) tag('SE VIRA 🤷', Wt('sozinho', 1), 560, '#c62828', 0.05); });
+// 2-3 · the password on a post-it
+shot(Ls(2), (t, u) => { Wd.use('office'); atDesk(); stage.aim([-0.9, 1.4, 0.9 - u * 0.1], [-1.5, 1.2, -1.45], 46); });
+shot(Ls(3), (t, u) => { Wd.use('office'); atDesk(); stage.aim([-1.1, 1.32, 0.15 - u * 0.04], [-1.3, 1.28, -1.45], 40); if (t > Wt('acontece', 3) - 0.2) tag('ISSO JÁ ACONTECE 😬', Wt('acontece', 3) - 0.2, 1560, '#c62828', -0.05); });
+// 4-5 · the printer still doesn't work
+shot(Ls(4), (t, u) => { Wd.use('office'); atDesk(); pLed.visible = Math.sin(t * 12) > 0; stage.aim([1.4, 1.5, 0.8 - u * 0.1], [2.3, 0.95, -1.0], 46); });
+shot(Ls(5), (t, u) => { Wd.use('office'); atDesk(); pLed.visible = Math.sin(t * 12) > 0; Wd.coB.position.set(2.3, 0, 0.1); Wd.coB.rotation.y = Math.PI; P.shout(Wd.coB, t, 0, 0.6); stage.aim([3.6, 1.6, 1.6 - u * 0.1], [2.3, 1.0, -0.6], 48); if (t > Wt('porquê', 5) - 0.2) tag('NINGUÉM SABE O PORQUÊ 🤷', Wt('porquê', 5) - 0.2, 560, '#455a64', 0.04); });
+// 6-7 · complaints go straight to the company group
+shot(Ls(6), (t, u) => { Wd.use('office'); atDesk(); monDraw('bsod'); stage.aim([0, 2.0, 6.8 - u * 0.3], [0, 1.0, -1.0], 50); });
+// 8-9 · wifi down: laptops raised in the corridor
+shot(Ls(8), (t, u) => { Wd.use('office'); atDesk(); monDraw('off'); stage.aim([0, 2.0, 6.8 - u * 0.3], [0, 1.0, -1.0], 50); });
+shot(Ls(9), (t, u) => { Wd.use('office'); Wd.coA.visible = Wd.coB.visible = false; lapCrowd.forEach((p, i) => { p.visible = true; p.position.z = -0.2 + i * 0.7 + (t - Ls(9)) * 0.35; p.rotation.y = Math.sin(t * 2 + i) * 0.5; p.userData.armL.rotation.set(0, 0, 2.9); p.userData.armR.rotation.set(0, 0, -2.9); });
+  stage.aim([1.4, 2.1, 8.2], [0, 1.5, 2.0], 52); if (t > Wt('antena', 9)) tag('📡 PROCURANDO SINAL…', Wt('antena', 9), 560, '#1565c0', -0.04); });
+// 10-11 · viruses: free iPhone, whole company working for a hacker
+shot(Ls(10), (t, u) => { Wd.use('office'); atDesk(); stage.aim([0, 2.0, 6.8 - u * 0.3], [0, 1.0, -1.0], 50); });
+shot(Ls(11), (t, u) => { Wd.use('office'); atDesk(); const hk = t > Wt('dez', 11) - 0.2; monDraw(hk ? 'hack' : 'work'); if (hk) { alarm.intensity = 7 * (0.5 + 0.5 * Math.sin(t * 8)); [Wd.coA, Wd.coB].forEach((p, i) => P.shout(p, t, i, 0.7)); }
+  stage.aim([0, 2.0, 6.8 - u * 0.3], [0, 1.0, -1.0], 50); if (hk) tag('TRABALHANDO PRO HACKER 💀', Wt('dez', 11) - 0.2, 1560, '#b71c1c', -0.04); });
+// 12-13 · the nephew becomes family tech support
+shot(Ls(12), (t, u) => { Wd.use('room'); stage.aim([2.5, 2.0, 3.5 - u * 0.1], [0, 1.2, 0], 55); });
+shot(Ls(13), (t, u) => { Wd.use('room'); const n = Wd.coaches[3]; lapN.visible = true; n.getWorldPosition(lapN.position); lapN.position.y = 0.95; lapN.position.z -= 0.35; lapN.rotation.y = Math.PI;
+  Wd.coaches.forEach((p, i) => { if (i !== 3) P.point(p, t, i); }); stage.aim([0.4, 1.5, -3.2 + u * 0.15], [0, 1.0, 1.3], 58);
+  const qs = [['ARRUMA MEU ZAP?', Wt('sobrinho', 13), 1], ['TÁ LENTO!!', Wt('suporte', 13), 5], ['IMPRIME PRA MIM?', Wt('domingo', 13) - 0.3, 0]]; qs.forEach(q => { if (t > q[1]) bub(Wd.coaches[q[2]], 1.0, q[0], q[1], '#fff8e1'); }); });
+// 14-15 · three days of chaos, then someone plugs the cable back in
+shot(Ls(14), (t, u) => { Wd.use('office'); atDesk(); monDraw('off'); stage.renderer.toneMappingExposure = 0.45; [Wd.coA, Wd.coB].forEach((p, i) => P.shout(p, t, i, 0.5)); stage.aim([0, 2.0, 6.8 - u * 0.3], [0, 1.0, -1.0], 50); });
+shot(Ls(15), (t, u) => { Wd.use('office'); const on = t > Wt('liga', 15) - 0.1; plug.visible = socket.visible = true; const k = clamp((t - Wt('tomada', 15) + 0.6) / 0.6); plug.position.set(0.3, 0.3, -3.88 + 0.35 * (1 - k)); plug.rotation.y = Math.PI / 2;
+  if (!on) { stage.renderer.toneMappingExposure = 0.5; monDraw('off'); stage.aim([0.9, 0.55, -2.9], [0.3, 0.3, -3.88], 46); }
+  else { atDesk(); Wd.coA.position.set(0, 0, 0.6); Wd.coA.rotation.y = 0; P.shout(Wd.coA, t, 0, 1); P.hop(Wd.coA, t, 0, 0.2); stage.aim([0, 1.5, 3.6], [0, 1.1, 0.4], 48); tag('ERA A TOMADA 🔌', Wt('liga', 15) - 0.1, 560, '#f9a825', -0.05); if (t > Wt('herói', 15)) tag('HERÓI DA EMPRESA 🏆', Wt('herói', 15), 1560, '#2e7d32', 0.05); } });
+// 16-17 · nobody remembers IT exists until it breaks
+shot(Ls(16), (t, u) => { Wd.use('office'); atDesk(); stage.aim([0, 2.2, 7.4 - u * 0.3], [0, 1.0, -1.0], 50); });
+shot(Ls(17), (t, u) => { Wd.use('office'); atDesk(); const down = t > Wt('cai', 17) - 0.1; monDraw(down ? 'bsod' : 'work'); if (down) [Wd.coA, Wd.coB].forEach((p, i) => { p.rotation.y = 0; P.shout(p, t, i, 0.8); }); stage.aim([0, 2.0, 6.8 - u * 0.3], [0, 1.0, -1.0], 50); });
+shot(Ls(NL - 1), (t, u) => { Wd.use('office'); atDesk(); monDraw('bsod'); stage.aim([0, 2.6, 8.2], [0, 1.0, -1.0], 50); });
+// ---------- 2D ----------
+function txt(s, x, y, font, fill, stroke = 0, align = 'center') { c.font = font; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineJoin = 'round'; c.lineWidth = stroke; c.strokeStyle = '#07080b'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); }
+function fit(s, f0, max) { let px = parseInt(f0.match(/(\d+)px/)[1]); c.font = f0; while (c.measureText(s).width > max && px > 20) { px -= 4; c.font = f0.replace(/\d+px/, px + 'px'); } return c.font; }
+function pill(s, k, y = 250, col = '#ffcc4d', fg = '#14100a') { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k); c.font = '700 40px Oswald'; const w = c.measureText(s).width + 64; c.fillStyle = col; c.beginPath(); c.roundRect(540 - w / 2, y - 36, w, 72, 36); c.fill(); txt(s, 540, y + 2, '700 40px Oswald', fg); c.restore(); }
+function title(rows, k, y = 420) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 1.5); const s = 0.9 + 0.1 * clamp(spring(k * 1.2), 0, 1.1); c.translate(540, y); c.scale(s, s); rows.forEach((r, i) => txt(r.s, 0, i * 150, fit(r.s, '700 150px Oswald', 980), r.c || '#fff', 18)); c.restore(); }
+function wrap(s, max, font) { c.font = font; const w = s.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (c.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out; }
+function drawBubble(b, t) { const v = b.v.clone().project(stage.camera); if (v.z > 1) return; let x = (v.x + 1) / 2 * CW, y = (1 - v.y) / 2 * CH; const k = clamp(spring((t - b.t0) * 1.6), 0, 1.15);
+  const font = '700 52px Oswald', lines = wrap(b.text, 560, font), w = Math.max(...lines.map(l => c.measureText(l).width)) + 70, h = lines.length * 62 + 44;
+  const bx = clamp(x - w / 2, 30, CW - 30 - w), by = clamp(y - h - 40, 330, CH - 700);
+  c.save(); c.translate(x, by + h + 30); c.scale(k, k); c.translate(-x, -(by + h + 30));
+  c.fillStyle = b.col; c.strokeStyle = '#111'; c.lineWidth = 7; c.beginPath(); c.roundRect(bx, by, w, h, 34); c.moveTo(clamp(x, bx + 40, bx + w - 40) - 22, by + h - 2); c.lineTo(clamp(x, bx + 30, bx + w - 30), Math.min(y - 10, by + h + 40)); c.lineTo(clamp(x, bx + 40, bx + w - 40) + 22, by + h - 2); c.fill(); c.stroke();
+  c.fillStyle = b.col; c.fillRect(clamp(x, bx + 40, bx + w - 40) - 18, by + h - 10, 36, 10);
+  lines.forEach((l, i) => txt(l, bx + w / 2, by + 52 + i * 62, font, b.fg)); c.restore(); }
+function drawTag(g, t) { const k = clamp(spring((t - g.t0) * 1.4), 0, 1.15); if (k <= 0) return; c.save(); c.translate(540, g.y); c.rotate(g.rot); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  c.font = '700 96px Oswald'; const w = c.measureText(g.text).width + 90; if (w > 1000) c.scale(1000 / w, 1000 / w); c.fillStyle = g.col; c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.beginPath(); c.roundRect(-w / 2, -80, w, 160, 26); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.setLineDash([22, 14]); c.beginPath(); c.roundRect(-w / 2 + 14, -66, w - 28, 132, 18); c.stroke(); c.setLineDash([]); txt(g.text, 0, 4, '700 96px Oswald', '#fff'); c.restore(); }
+function counter(label, value, k, col = '#ffcc4d', y = 560) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.fillStyle = 'rgba(5,7,12,0.6)'; c.beginPath(); c.roundRect(120, y - 115, 840, 230, 34); c.fill();
+  txt(label, 540, y - 64, '700 40px Oswald', 'rgba(255,255,255,0.85)'); txt(value, 540, y + 34, '700 116px "JetBrains Mono"', col); c.restore(); }
+function captions(t) { const ch = CHK.find(x => t >= x.s && t < x.e); if (!ch) return; const fem = T.lines[ch.li].v === 'f', base = fem ? '#ffd2ec' : '#ffffff', pop = clamp((t - ch.s) / 0.09);
+  c.save(); const font = '700 84px Oswald'; c.font = font; const parts = ch.words.map(w => ({ ...w, s: w.w.toUpperCase() })), sp = 24, ws = parts.map(p => c.measureText(p.s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  const sc = tot > 960 ? 960 / tot : 1; c.translate(540, 1300); c.scale(sc * (0.9 + 0.1 * pop), sc * (0.9 + 0.1 * pop)); let x = -tot / 2;
+  parts.forEach((p, i) => { txt(p.s, x + ws[i] / 2, 0, font, p.key ? (p.color || '#ffcc4d') : base, 15); x += ws[i] + sp; }); c.restore(); }
+function phoneUI(k, head, hcol, body) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 2); const x = 190, y = 300, w = 700, h = 900;
+  c.translate(0, (1 - clamp(k * 2)) * 80);
+  c.fillStyle = '#111'; c.beginPath(); c.roundRect(x - 20, y - 20, w + 40, h + 40, 60); c.fill(); c.fillStyle = '#f5f5f5'; c.beginPath(); c.roundRect(x, y, w, h, 44); c.fill();
+  c.fillStyle = hcol; c.beginPath(); c.roundRect(x, y, w, 120, [44, 44, 0, 0]); c.fill(); txt(head, x + 40, y + 62, '700 44px Oswald', '#fff', 0, 'left');
+  c.save(); c.beginPath(); c.rect(x, y + 120, w, h - 120); c.clip(); body(x, y + 120, w, h - 120); c.restore(); c.restore(); }
+const chip = (s, x, y, w, bg, fg = '#222', strike = false) => { c.fillStyle = bg; c.beginPath(); c.roundRect(x, y, w, 110, 26); c.fill(); txt(s, x + 28, y + 56, '700 38px Oswald', fg, 0, 'left'); if (strike) { c.strokeStyle = '#e53935'; c.lineWidth = 10; c.beginPath(); c.moveTo(x + 10, y + 60); c.lineTo(x + w - 10, y + 50); c.stroke(); } };
+
+function bigBubble(t, s, t0, y, col) { const k = clamp(spring((t - t0) * 1.5), 0, 1.1); if (k <= 0) return; c.save(); c.translate(540, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.roundRect(-440, -110, 880, 220, 50); c.fill(); c.beginPath(); c.moveTo(-60, 100); c.lineTo(20, 100); c.lineTo(-90, 180); c.fill(); txt(s, 0, 4, fit(s, '700 72px Oswald', 800), '#111', 0); c.restore(); }
+
+function hearts(t, t0, n = 14) { if (t < t0) return; for (let i = 0; i < n; i++) { const ph = (i * 0.37) % 1, k = ((t - t0) * 0.35 + ph) % 1; const x = 120 + ((i * 173) % 840) + Math.sin(t * 2 + i) * 30, y = 1500 - k * 1200; c.save(); c.globalAlpha = Math.sin(k * Math.PI) * 0.9; txt('❤️', x, y, `700 ${50 + (i % 3) * 20}px Oswald`, '#fff'); c.restore(); } }
+
+function noTurn(t) { const t0 = Wt('desligar', 1) - 0.6, k = clamp((t - t0) / 0.3) * clamp((Ls(2) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.translate(540, 640); c.rotate(-0.03);
+  c.fillStyle = '#fff'; c.strokeStyle = '#111'; c.lineWidth = 8; c.beginPath(); c.roundRect(-430, -150, 860, 300, 50); c.fill(); c.stroke(); txt('"JÁ TENTOU DESLIGAR', 0, -45, '700 66px Oswald', '#1565c0'); txt('E LIGAR DE NOVO?"', 0, 45, '700 66px Oswald', '#1565c0');
+  const x = clamp((t - Wt('sozinho', 1) + 0.6) / 0.3); if (x > 0) { c.strokeStyle = '#e53935'; c.lineWidth = 22; c.beginPath(); c.moveTo(-400, -120); c.lineTo(-400 + 800 * x, 120); c.stroke(); } c.restore(); }
+function printerLCD(t) { const k = clamp((t - Ls(5) - 0.1) / 0.3) * clamp((Ls(6) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.fillStyle = '#1b2a1b'; c.strokeStyle = '#90a4ae'; c.lineWidth = 12; c.beginPath(); c.roundRect(170, 420, 740, 260, 30); c.fill(); c.stroke();
+  txt('⚠ ERRO 0x00F', 540, 500, '700 64px "JetBrains Mono"', '#a5ff8a'); txt('ATOLAMENTO DE PAPEL', 540, 580, '700 44px "JetBrains Mono"', '#a5ff8a'); txt('(SEM PAPEL)', 540, 640, '700 36px "JetBrains Mono"', '#7cb342'); c.restore(); }
+function grupo(t) { const k = clamp((t - Wt('grupo', 7) + 0.5) / 0.3) * clamp((Ls(8) - t) / 0.2);
+  phoneUI(k, '🏢 GRUPO DA EMPRESA', '#075e54', (x, y, w, h) => { c.fillStyle = '#ece5dd'; c.fillRect(x, y, w, h);
+    const ms = [['NADA FUNCIONA', Wt('grupo', 7)], ['ALGUÉM???', Wt('print', 7) + 0.3]];
+    ms.forEach((m, i) => { if (t < m[1]) return; chip(m[0], x + 30, y + 30 + i * 140, w - 160, '#fff'); });
+    if (t > Wt('print', 7)) { c.save(); c.translate(x + w / 2, y + 470); c.rotate(-0.22); c.fillStyle = '#90a4ae'; c.fillRect(-240, -130, 480, 260); c.fillStyle = '#1565c0'; c.fillRect(-200, -100, 400, 180); txt(':(', -100, -10, '700 90px sans-serif', '#fff'); c.restore(); }
+    if (t > Wt('vinte', 7)) { const n = Math.floor(clamp((t - Wt('vinte', 7)) / 0.8) * 20); txt('!'.repeat(Math.max(1, n)), x + w / 2, y + 690, '700 60px Oswald', '#c62828'); } }); }
+function wifi(t) { const k = clamp((t - Wt('Wi-Fi', 8) + 0.1) / 0.3) * clamp((Ls(9) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.translate(540, 700); const bars = Math.max(0, 4 - Math.floor((t - Wt('Wi-Fi', 8)) * 4));
+  for (let i = 0; i < 4; i++) { c.strokeStyle = i < bars ? '#fff' : 'rgba(255,255,255,0.18)'; c.lineWidth = 34; c.lineCap = 'round'; c.beginPath(); c.arc(0, 120, 60 + i * 70, -Math.PI * 0.75, -Math.PI * 0.25); c.stroke(); }
+  if (bars === 0) txt('SEM CONEXÃO', 0, 240, '700 80px Oswald', '#ff5252', 14); c.restore(); }
+function iphone(t) { const t0 = Wt('clica', 11) - 0.2, k = clamp((t - t0) / 0.25) * clamp((Wt('dez', 11) - 0.2 - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.translate(540, 720); c.scale(0.8 + 0.2 * k, 0.8 + 0.2 * k);
+  c.fillStyle = '#fff'; c.strokeStyle = '#ffd600'; c.lineWidth = 14; c.beginPath(); c.roundRect(-400, -230, 800, 460, 40); c.fill(); c.stroke(); txt('🎉 PARABÉNS!!! 🎉', 0, -140, '700 64px Oswald', '#d50000'); txt('VOCÊ GANHOU UM IPHONE', 0, -40, '700 64px Oswald', '#222');
+  c.fillStyle = '#00c853'; c.beginPath(); c.roundRect(-220, 60, 440, 110, 30); c.fill(); txt('CLIQUE AQUI 👆', 0, 117, '700 56px Oswald', '#fff'); c.restore(); }
+function ramal(t) { const t0 = Wt('ramal', 17) - 0.3; if (t < t0 || t > Ls(NL - 1)) return; counter('TODO MUNDO SABE DE COR', '☎ RAMAL 2222', clamp((t - t0) / 0.3), '#ffcc4d', 600); }
+function overlays(t) {
+  pill('E SE… · EP 12', Math.min(clamp(t / 0.3), clamp((Le(0) + 0.6 - t) / 0.4)), 250, '#5ab4ff');
+  if (t < Ls(1)) title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'A TI?', c: '#5ab4ff' }], clamp(t / 0.5) * clamp((Ls(1) - t) / 0.3), 420);
+  noTurn(t); printerLCD(t); grupo(t); wifi(t); iphone(t); ramal(t);
+  if (t > Wt('três', 15) - 0.6 && t < Wt('liga', 15) - 0.1 || (t > Ls(14) && t < Ls(15))) { const d = 1 + Math.floor(clamp((t - Ls(14)) / (Wt('tomada', 15) - Ls(14))) * 2.99); counter('SEM TI', 'DIA ' + d + ' 🔥', 1, '#ff5252', 600); }
+  for (const b of bubbles) drawBubble(b, t);
+  for (const g of tags) drawTag(g, t);
+  if (t >= Ls(NL - 1) - 0.1) S.endCard(c, Ls(NL - 1), t, ['JÁ CHAMOU A TI', 'PRA LIGAR NA TOMADA?'], 'JÁ 🔌', 'NUNCA (MENTIRA)', '');
+  c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#5ab4ff'; c.fillRect(0, 0, CW * t / END, 8);
+}
+function cover() {
+  reset(2); Wd.use('office'); atDesk(); monDraw('bsod'); Wd.coA.position.set(-0.5, 0, 0.9); Wd.coA.rotation.y = 0.3; P.shout(Wd.coA, 2.1, 0, 1); stage.aim([0, 1.8, 5.6], [0, 1.1, -0.6], 50); Wd.sky.position.copy(stage.camera.position); stage.draw(2, { vignette: 0.35, bloomStrength: 0.25 });
+  pill('E SE… · EP 12', 1, 230, '#5ab4ff'); title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'A TI?', c: '#5ab4ff' }], 1, 400);
+  drawTag({ text: 'A SENHA NO POST-IT 😬', t0: -5, y: 1640, col: '#c62828', rot: -0.04 }, 5);
+}
+window.seek = t => {
+  bubbles.length = 0; tags.length = 0;
+  if (COVER) { cover(); return; }
+  let k = 0; while (k + 1 < SH.length && t >= SH[k + 1].at) k++;
+  const s = SH[k]; reset(t); s.f(t, t - s.at); Wd.sky.position.copy(stage.camera.position);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.22 });
+  overlays(t); if (t < Ls(NL - 1) - 0.1) captions(t);
+  const fade = clamp((t - (END - 0.6)) / 0.6); if (fade > 0) { c.fillStyle = `rgba(0,0,0,${fade})`; c.fillRect(0, 0, CW, CH); }
+};
+window.seek(0); window.READY = true;
+</script>
+</body></html>

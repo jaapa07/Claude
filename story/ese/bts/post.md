@@ -20,7 +20,7 @@ Mais calmo? Sim. E mais sem graça: o lightstick ia virar lanterna de queda de e
 E muita gente nunca ia ter aprendido uma palavra em coreano. Nem o coraçãozinho de dedo. 🫰
 
 💬 É ARMY ou nunca ouviu? Comenta aí!
-🔔 Segue pra mais "E se…"
+🔔 EP 12: E se não existisse a TI? Segue pra não perder!
 
 #esese #bts #kpop #army #humor #shorts
 

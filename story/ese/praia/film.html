@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>E se não existisse praia?</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import * as S from '../../engine/stage.js';
+import { buildWorld, P, pill as pill3, JERSEY } from '../futebol/mundo.js';
+const { THREE, clamp, lerp, ease, spring, loadFonts } = S;
+const CW = 1080, CH = 1920;
+const T = window.TIMING;
+const COVER = location.hash === '#cover';
+const canvas = document.getElementById('film'), c = canvas.getContext('2d');
+await loadFonts();
+const stage = S.createStage(canvas);
+const Wd = buildWorld(stage);
+const X = { people: [] };
+const ALL = [...Wd.people];
+
+const mk = (parent, o, x, z, ry = 0) => { const p = pill3(o); p.position.set(x, o.y || 0, z); p.rotation.y = ry; p.userData.y0 = o.y || 0; parent.add(p); ALL.push(p); return p; };
+const STD = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
+const street = stage.sets.street, pool = stage.sets.pool, field = stage.sets.field, market = stage.sets.market;
+// ---- the beach (a set of our own) ----
+const beach = new THREE.Group(); stage.scene.add(beach); stage.sets.beach = beach;
+beach.add(new THREE.Mesh(new THREE.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), STD('#f3dca2')));
+const seaM = new THREE.MeshStandardMaterial({ color: '#1e9bd7', roughness: 0.2, metalness: 0.1 }); const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 200, 60, 20).rotateX(-Math.PI / 2), seaM); sea.position.set(0, 0.03, -104); beach.add(sea);
+const foam = new THREE.Mesh(new THREE.PlaneGeometry(400, 1.2).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.8 })); foam.position.set(0, 0.05, -4); beach.add(foam);
+const umbs = []; const UC = ['#e53935', '#fdd835', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa'];
+for (let i = 0; i < 14; i++) { const g = new THREE.Group(); const can = new THREE.Mesh(new THREE.ConeGeometry(1.1, 0.45, 12, 1, true), new THREE.MeshStandardMaterial({ color: UC[i % 6], side: THREE.DoubleSide })); can.position.y = 2.1; g.add(can, S.box(0.05, 2.1, 0.05, '#eee', 0, 0, 0)); g.position.set(-14 + (i % 7) * 4.6 + (i > 6 ? 2 : 0), 0, 1 + (i > 6 ? 4 : 0)); beach.add(g); umbs.push(g); }
+const bathers = []; for (let i = 0; i < 12; i++) bathers.push(mk(beach, { h: 0.95, jersey: i % 3 ? SK(i) : UC[i % 6] }, -9 + (i % 6) * 3.4, 1.8 + Math.floor(i / 6) * 4, (i % 5 - 2) * 0.4));
+function SK(i) { return ['#f1c9a0', '#d9a273', '#a8704a', '#7a4a2c'][i % 4]; }
+const corn = mk(beach, { h: 1.0, jersey: '#fafafa', hair: '#222' }, 1.5, 3.4, 0); { const cart = new THREE.Group(); cart.add(S.box(0.9, 0.8, 0.5, '#ffb300', 0, 0, 0)); const cob = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.25, 4, 8), STD('#fdd835')); cob.position.set(0, 0.95, 0); cart.add(cob); cart.position.set(0.85, 0, 0.2); corn.add(cart); }
+// ---- street: shirtless carioca, sweat drops, mate vendor, white clothes and puddles ----
+const shirtless = mk(market, { h: 1.0, jersey: '#d9a273', hair: '#222' }, 0, -1, 0); { const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.36, 0.3, 20), STD('#1565c0')); sh.position.y = 0.36; shirtless.add(sh); }
+const vendor = mk(street, { h: 1.0, jersey: '#ff6f00', hair: '#222' }, 0, 6.6, 0); { const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.6, 14), new THREE.MeshStandardMaterial({ color: '#cfd8dc', metalness: 0.8, roughness: 0.3 })); tank.position.set(0.42, 0.75, 0); vendor.add(tank); const bx = S.box(0.5, 0.25, 0.35, '#e53935', -0.45, 0.6, 0); vendor.add(bx); }
+const puddles = []; for (let i = 0; i < 7; i++) { const pd = new THREE.Mesh(new THREE.CircleGeometry(0.45, 20).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#5c7a99', roughness: 0.05, metalness: 0.4 })); pd.position.set(-4.5 + i * 1.5, 0.09, 6.0 + (i % 2) * 0.8); street.add(pd); puddles.push(pd); }
+const whites = Wd.adults; const nyL = new THREE.PointLight('#fff1c4', 0, 30, 1.0); nyL.position.set(0, 7, 4); street.add(nyL);
+// ---- park: farofa family ----
+const farofa = new THREE.Group(); field.add(farofa);
+{ const u = new THREE.Group(); const can = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.5, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#e53935', side: THREE.DoubleSide })); can.position.y = 2.2; u.add(can, S.box(0.05, 2.2, 0.05, '#eee', 0, 0, 0)); farofa.add(u);
+  farofa.add(S.box(0.7, 0.5, 0.45, '#1e88e5', 1.2, 0, 0.6), S.box(0.74, 0.08, 0.5, '#fafafa', 1.2, 0.5, 0.6)); const spk = S.box(0.35, 0.5, 0.3, '#212121', -1.3, 0, 0.7); farofa.add(spk);
+  for (let i = 0; i < 4; i++) { const ch = new THREE.Group(); ch.add(S.box(0.5, 0.05, 0.5, '#fdd835', 0, 0.35, 0), S.box(0.5, 0.5, 0.05, '#fdd835', 0, 0.35, -0.25)); ch.position.set(-0.9 + i * 0.6, 0, -0.6); farofa.add(ch); } }
+const fam = [0, 1, 2, 3].map(i => mk(field, { h: i < 2 ? 1.0 : 0.7, jersey: UC[i] }, -0.9 + i * 0.6, -0.5, 0));
+const notes = new THREE.Group(); field.add(notes);
+// ---- club pool: forty kids and an uncle with a grill ----
+const kidsP = []; for (let i = 0; i < 26; i++) kidsP.push(mk(pool, { h: 0.6, jersey: UC[i % 6] }, -5 + (i % 9) * 1.25, -3 + Math.floor(i / 9) * 2.6, (i % 7 - 3) * 0.5));
+const tio = mk(pool, { h: 1.05, jersey: '#fdd835', hair: '#bbb' }, 7.5, 2.5, -0.8); const grill = S.box(1.0, 0.85, 0.5, '#424242', 7.5, 0, 1.6); pool.add(grill);
+const smokeN = 60, smG = new THREE.BufferGeometry(), smP = new Float32Array(smokeN * 3); smG.setAttribute('position', new THREE.BufferAttribute(smP, 3));
+const dotTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
+const smoke = new THREE.Points(smG, new THREE.PointsMaterial({ color: '#cfcfcf', size: 0.9, map: dotTex, transparent: true, depthWrite: false, opacity: 0.6 })); pool.add(smoke);
+const smokeAt = t => { for (let i = 0; i < smokeN; i++) { const k = ((t * 0.4 + i / smokeN) % 1); smP.set([7.5 + Math.sin(i * 7 + t) * 0.3 * k * 3, 0.9 + k * 4, 1.6 + Math.cos(i * 3) * 0.3 * k * 3], i * 3); } smG.attributes.position.needsUpdate = true; };
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'SIGA PRA MAIS E SE…';
+
+const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
+const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const Wt = (w, i) => { const x = T.lines[i].words.find(v => bare(v.w) === bare(w)); return x ? x.s : Ls(i); };
+const NL = T.lines.length, END = T.voice_end + 3.0;
+window.TOTAL = END;
+const CHK = S.chunkCaptions(T); window.CHUNKS = CHK;
+const bubbles = [], tags = [];
+const bub = (obj, dy, text, t0, col = '#ffffff', fg = '#111') => { const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += dy; bubbles.push({ v, text, t0, col, fg }); };
+const tag = (text, t0, y = 560, col = '#ef6c00', rot = -0.06) => tags.push({ text, t0, y, col, rot });
+ALL.forEach((p, i) => p.userData.ph = i);
+function reset(t) {
+  stage.scene.fog = null; stage.scene.background = null; stage.renderer.toneMappingExposure = 0.9;
+  ALL.forEach(p => { P.idle(p, t, p.userData.ph * 0.7); p.position.y = p.userData.y0; });
+  [...Wd.kids, ...Wd.adults, Wd.uncle, Wd.neighbor].forEach(o => o.visible = false); Wd.tumble.visible = false; Wd.flip.forEach(f => f.visible = false); Wd.cap.visible = false;
+  Wd.boss.visible = false; Wd.bills.forEach(b => b.visible = false); vendor.visible = false; puddles.forEach(p => p.visible = false); Wd.star.visible = false; shirtless.visible = false; nyL.intensity = 0;
+  sea.scale.set(1, 1, 1); sea.position.y = 0.03; foam.visible = true; umbs.forEach(u => u.visible = true); bathers.forEach(b => b.visible = true); corn.visible = false;
+  field.children.forEach((o, i) => { o.visible = i === 0 || o === farofa || o === notes || fam.includes(o); });
+}
+const out = (name, mode = 'day') => { Wd.use('street', mode); for (const k in stage.sets) stage.sets[k].visible = k === name; Wd.sky.visible = true; };
+const SH = []; const shot = (at, f) => SH.push({ at, f });
+const waves = t => { seaM.color.setHSL(0.55, 0.75, 0.45 + 0.03 * Math.sin(t * 2)); foam.position.z = -4 + Math.sin(t * 1.3) * 0.6; };
+// 0 · title: a beach... and then no beach
+shot(0, (t, u) => { out('beach', 'day'); waves(t); const k = clamp((t - Le(0) + 0.2) / 0.6); sea.position.y = 0.03 - k * 3; foam.visible = k < 0.5; umbs.forEach((g, i) => g.visible = k < 0.2 + (i % 7) * 0.1); bathers.forEach(b => { b.rotation.y = k > 0.3 ? Math.PI : b.rotation.y; });
+  stage.aim([0, 4.5 - u * 0.2, 14 - u * 0.4], [0, 1.0, -6], 50); });
+// 1 · the carioca goes shirtless at the mall
+shot(Ls(1), (t, u) => { Wd.use('market'); shirtless.visible = true; shirtless.position.set(0, 0, 0.5 - (t - Ls(1)) * 0.25); shirtless.rotation.y = 0; P.hop(shirtless, t, 0, 0.04); stage.aim([0.6, 1.5, 3.4 - u * 0.15], [0, 1.0, -1], 48); if (t > Wt('shopping', 1)) tag('SEM CAMISA NO SHOPPING 🛍', Wt('shopping', 1), 560, '#ef6c00', -0.05); });
+// 2-3 · summer is just heat
+shot(Ls(2), (t, u) => { Wd.use('street', 'day'); Wd.adults.forEach((p, i) => { p.visible = true; p.userData.mouth.scale.set(1, 0.9, 1); }); stage.renderer.toneMappingExposure = 1.25; stage.aim([-6 + u * 0.6, 1.8, 11], [0, 1.4, 6], 50); });
+// 4-5 · the mate vendor sells in traffic (he already does)
+shot(Ls(4), (t, u) => { Wd.use('street', 'day'); vendor.visible = true; vendor.position.set(-3 + (t - Ls(4)) * 0.6, 0, 6.6); vendor.rotation.y = Math.PI / 2; P.hop(vendor, t, 0, 0.05); P.shout(vendor, t, 0, 0.3); stage.aim([vendor.position.x * 0.5, 1.5, 10.5], [vendor.position.x, 1.2, 6.6], 46); });
+shot(Ls(5), (t, u) => { Wd.use('street', 'day'); vendor.visible = true; vendor.position.set(0.5, 0, 6.6); vendor.rotation.y = 0; P.shout(vendor, t, 0, 0.6); stage.aim([0.5, 1.5, 9.6 - u * 0.2], [0.5, 1.3, 6.6], 44); bub(vendor, 1.7, 'OLHA O MATE! 🧃', Ls(5) + 0.2, '#fff3e0'); if (t > Wt('isso', 5) - 0.3) tag('ELE JÁ FAZ ISSO 😅', Wt('isso', 5) - 0.3, 1560, '#455a64', 0.04); });
+// 6-7 · the farofa moves to the park
+shot(Ls(6), (t, u) => { Wd.use('field'); farofa.position.set(0, 0, 0); stage.aim([2.5, 2.0, 6.5 - u * 0.3], [0, 1.0, 0], 50); });
+shot(Ls(7), (t, u) => { Wd.use('field'); fam.forEach((p, i) => { P.hop(p, t, i, 0.12); p.userData.armL.rotation.set(0, 0, 1.4 + Math.sin(t * 7 + i) * 0.4); }); stage.aim([-2.6, 1.6, 4.5 - u * 0.2], [-0.4, 0.9, 0], 48); if (t > Wt('pagode', 7)) tag('PAGODE PRA PRAÇA INTEIRA 🔊', Wt('pagode', 7), 560, '#6a1b9a', -0.04); });
+// 8-9 · no sand in the car
+shot(Ls(8), (t, u) => { out('beach', 'day'); waves(t); stage.aim([2.3, 0.6, 3 - u * 0.2], [2.3, 0, -2], 55); });
+// 10-11 · holidays at the club pool
+shot(Ls(10), (t, u) => { Wd.use('pool', 'day'); smokeAt(t); kidsP.forEach((k, i) => { k.position.y = -0.35 + Math.abs(Math.sin(t * 5 + i)) * 0.15; }); stage.aim([0, 6, 12 - u * 0.4], [0, 0, -1], 52); });
+shot(Ls(11), (t, u) => { Wd.use('pool', 'day'); smokeAt(t); kidsP.forEach((k, i) => { k.position.y = -0.35 + Math.abs(Math.sin(t * 5 + i)) * 0.15; P.shout(k, t, i, 0.7); }); const g = t > Wt('churrasco', 11) - 0.3;
+  if (!g) stage.aim([-2, 2.2, 6.5 - u * 0.2], [0, 0.2, -1], 52); else { stage.aim([5.2, 1.8, 5.4], [7.4, 1.3, 1.8], 48); bub(tio, 1.9, 'QUEM QUER LINGUIÇA? 🌭', Wt('churrasco', 11) - 0.2, '#fff8e1'); } });
+// 12-13 · New Year: jumping seven puddles in white
+shot(Ls(12), (t, u) => { Wd.use('street', 'dusk'); nyL.intensity = 18; puddles.forEach(p => p.visible = true); stage.aim([0, 3.2, 15 - u * 0.3], [0, 0.6, 6.5], 50); });
+shot(Ls(13), (t, u) => { Wd.use('street', 'dusk'); nyL.intensity = 18; puddles.forEach(p => p.visible = true); Wd.adults.forEach((p, i) => { if (i > 6) return; p.visible = true; p.position.set(-4.5 + i * 1.5, 0, 6.4); P.hop(p, t, i * 0.4, 0.5); p.userData.armL.rotation.set(0, 0, 2.4); p.userData.armR.rotation.set(0, 0, -2.4); });
+  stage.aim([0, 2.2, 15.5 - u * 0.2], [0, 1.0, 6.5], 50); if (t > Wt('poças', 13)) tag('7 POÇAS 💦', Wt('poças', 13), 560, '#1565c0', -0.05); });
+// 14-15 · calmer, paler, no tan lines
+shot(Ls(14), (t, u) => { Wd.use('street', 'day'); stage.aim([-8 + u * 0.8, 1.8, 10], [0, 1.5, -6], 52); });
+shot(Ls(15), (t, u) => { Wd.use('office'); Wd.coA.visible = Wd.coB.visible = true; [Wd.coA, Wd.coB].forEach(p => { p.userData.mouth.scale.set(1, 0.3, 1); }); stage.aim([0, 1.7, 5.5 - u * 0.2], [0, 1.2, 0], 50); if (t > Wt('marquinha', 15)) tag('SEM MARQUINHA 😩', Wt('marquinha', 15), 560, '#ad1457', 0.04); });
+// 16-17 · the beach is where everyone suffers in the same sun (R$15 corn)
+shot(Ls(16), (t, u) => { out('beach', 'sunset'); waves(t); stage.aim([0, 5, 16 - u * 0.5], [0, 1.0, -6], 50); });
+shot(Ls(17), (t, u) => { out('beach', 'day'); waves(t); corn.visible = true; P.shout(corn, t, 0, 0.3); const m = t > Wt('milho', 17) - 0.4; if (!m) stage.aim([0, 3.5, 13 - u * 0.3], [0, 1.0, -4], 50); else { stage.aim([0.9, 1.5, 6.8], [1.7, 1.1, 3.4], 48); tag('MILHO: R$ 15 🌽', Wt('milho', 17) - 0.4, 560, '#f9a825', -0.05); } });
+shot(Ls(NL - 1), (t, u) => { out('beach', 'sunset'); waves(t); stage.aim([0, 5, 16], [0, 1.0, -6], 50); });
+// ---------- 2D ----------
+function txt(s, x, y, font, fill, stroke = 0, align = 'center') { c.font = font; c.textAlign = align; c.textBaseline = 'middle'; if (stroke) { c.lineJoin = 'round'; c.lineWidth = stroke; c.strokeStyle = '#07080b'; c.strokeText(s, x, y); } c.fillStyle = fill; c.fillText(s, x, y); }
+function fit(s, f0, max) { let px = parseInt(f0.match(/(\d+)px/)[1]); c.font = f0; while (c.measureText(s).width > max && px > 20) { px -= 4; c.font = f0.replace(/\d+px/, px + 'px'); } return c.font; }
+function pill(s, k, y = 250, col = '#ffcc4d', fg = '#14100a') { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k); c.font = '700 40px Oswald'; const w = c.measureText(s).width + 64; c.fillStyle = col; c.beginPath(); c.roundRect(540 - w / 2, y - 36, w, 72, 36); c.fill(); txt(s, 540, y + 2, '700 40px Oswald', fg); c.restore(); }
+function title(rows, k, y = 420) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 1.5); const s = 0.9 + 0.1 * clamp(spring(k * 1.2), 0, 1.1); c.translate(540, y); c.scale(s, s); rows.forEach((r, i) => txt(r.s, 0, i * 150, fit(r.s, '700 150px Oswald', 980), r.c || '#fff', 18)); c.restore(); }
+function wrap(s, max, font) { c.font = font; const w = s.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (c.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out; }
+function drawBubble(b, t) { const v = b.v.clone().project(stage.camera); if (v.z > 1) return; let x = (v.x + 1) / 2 * CW, y = (1 - v.y) / 2 * CH; const k = clamp(spring((t - b.t0) * 1.6), 0, 1.15);
+  const font = '700 52px Oswald', lines = wrap(b.text, 560, font), w = Math.max(...lines.map(l => c.measureText(l).width)) + 70, h = lines.length * 62 + 44;
+  const bx = clamp(x - w / 2, 30, CW - 30 - w), by = clamp(y - h - 40, 330, CH - 700);
+  c.save(); c.translate(x, by + h + 30); c.scale(k, k); c.translate(-x, -(by + h + 30));
+  c.fillStyle = b.col; c.strokeStyle = '#111'; c.lineWidth = 7; c.beginPath(); c.roundRect(bx, by, w, h, 34); c.moveTo(clamp(x, bx + 40, bx + w - 40) - 22, by + h - 2); c.lineTo(clamp(x, bx + 30, bx + w - 30), Math.min(y - 10, by + h + 40)); c.lineTo(clamp(x, bx + 40, bx + w - 40) + 22, by + h - 2); c.fill(); c.stroke();
+  c.fillStyle = b.col; c.fillRect(clamp(x, bx + 40, bx + w - 40) - 18, by + h - 10, 36, 10);
+  lines.forEach((l, i) => txt(l, bx + w / 2, by + 52 + i * 62, font, b.fg)); c.restore(); }
+function drawTag(g, t) { const k = clamp(spring((t - g.t0) * 1.4), 0, 1.15); if (k <= 0) return; c.save(); c.translate(540, g.y); c.rotate(g.rot); c.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  c.font = '700 96px Oswald'; const w = c.measureText(g.text).width + 90; if (w > 1000) c.scale(1000 / w, 1000 / w); c.fillStyle = g.col; c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.beginPath(); c.roundRect(-w / 2, -80, w, 160, 26); c.fill(); c.shadowBlur = 0;
+  c.strokeStyle = '#fff'; c.lineWidth = 8; c.setLineDash([22, 14]); c.beginPath(); c.roundRect(-w / 2 + 14, -66, w - 28, 132, 18); c.stroke(); c.setLineDash([]); txt(g.text, 0, 4, '700 96px Oswald', '#fff'); c.restore(); }
+function counter(label, value, k, col = '#ffcc4d', y = 560) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.fillStyle = 'rgba(5,7,12,0.6)'; c.beginPath(); c.roundRect(120, y - 115, 840, 230, 34); c.fill();
+  txt(label, 540, y - 64, '700 40px Oswald', 'rgba(255,255,255,0.85)'); txt(value, 540, y + 34, '700 116px "JetBrains Mono"', col); c.restore(); }
+function captions(t) { const ch = CHK.find(x => t >= x.s && t < x.e); if (!ch) return; const fem = T.lines[ch.li].v === 'f', base = fem ? '#ffd2ec' : '#ffffff', pop = clamp((t - ch.s) / 0.09);
+  c.save(); const font = '700 84px Oswald'; c.font = font; const parts = ch.words.map(w => ({ ...w, s: w.w.toUpperCase() })), sp = 24, ws = parts.map(p => c.measureText(p.s).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  const sc = tot > 960 ? 960 / tot : 1; c.translate(540, 1300); c.scale(sc * (0.9 + 0.1 * pop), sc * (0.9 + 0.1 * pop)); let x = -tot / 2;
+  parts.forEach((p, i) => { txt(p.s, x + ws[i] / 2, 0, font, p.key ? (p.color || '#ffcc4d') : base, 15); x += ws[i] + sp; }); c.restore(); }
+function phoneUI(k, head, hcol, body) { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 2); const x = 190, y = 300, w = 700, h = 900;
+  c.translate(0, (1 - clamp(k * 2)) * 80);
+  c.fillStyle = '#111'; c.beginPath(); c.roundRect(x - 20, y - 20, w + 40, h + 40, 60); c.fill(); c.fillStyle = '#f5f5f5'; c.beginPath(); c.roundRect(x, y, w, h, 44); c.fill();
+  c.fillStyle = hcol; c.beginPath(); c.roundRect(x, y, w, 120, [44, 44, 0, 0]); c.fill(); txt(head, x + 40, y + 62, '700 44px Oswald', '#fff', 0, 'left');
+  c.save(); c.beginPath(); c.rect(x, y + 120, w, h - 120); c.clip(); body(x, y + 120, w, h - 120); c.restore(); c.restore(); }
+const chip = (s, x, y, w, bg, fg = '#222', strike = false) => { c.fillStyle = bg; c.beginPath(); c.roundRect(x, y, w, 110, 26); c.fill(); txt(s, x + 28, y + 56, '700 38px Oswald', fg, 0, 'left'); if (strike) { c.strokeStyle = '#e53935'; c.lineWidth = 10; c.beginPath(); c.moveTo(x + 10, y + 60); c.lineTo(x + w - 10, y + 50); c.stroke(); } };
+
+function bigBubble(t, s, t0, y, col) { const k = clamp(spring((t - t0) * 1.5), 0, 1.1); if (k <= 0) return; c.save(); c.translate(540, y); c.scale(k, k); c.fillStyle = col; c.beginPath(); c.roundRect(-440, -110, 880, 220, 50); c.fill(); c.beginPath(); c.moveTo(-60, 100); c.lineTo(20, 100); c.lineTo(-90, 180); c.fill(); txt(s, 0, 4, fit(s, '700 72px Oswald', 800), '#111', 0); c.restore(); }
+
+function hearts(t, t0, n = 14) { if (t < t0) return; for (let i = 0; i < n; i++) { const ph = (i * 0.37) % 1, k = ((t - t0) * 0.35 + ph) % 1; const x = 120 + ((i * 173) % 840) + Math.sin(t * 2 + i) * 30, y = 1500 - k * 1200; c.save(); c.globalAlpha = Math.sin(k * Math.PI) * 0.9; txt('❤️', x, y, `700 ${50 + (i % 3) * 20}px Oswald`, '#fff'); c.restore(); } }
+
+function heat(t) { const t0 = Wt('Quarenta', 3) - 0.3, k = clamp((t - t0) / 0.3) * clamp((Ls(4) - t) / 0.2); if (k <= 0) return; counter('SEM MAR, SEM BRISA', '40 °C 🥵', k, '#ff5252', 600);
+  c.save(); c.globalAlpha = 0.18 * k; c.fillStyle = '#ff6d00'; c.fillRect(0, 0, CW, CH); c.restore(); }
+function sand(t) { const k = clamp((t - Ls(9) - 0.1) / 0.3) * clamp((Ls(10) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(5,7,12,0.7)'; c.beginPath(); c.roundRect(120, 360, 840, 520, 40); c.fill();
+  txt('🚗 TAPETE DO CARRO', 540, 440, '700 60px Oswald', '#fff'); c.fillStyle = '#37474f'; c.fillRect(220, 500, 640, 250); const g = t > Wt('Finalmente', 9) + 0.6;
+  if (!g) { c.fillStyle = '#e8c88a'; for (let i = 0; i < 160; i++) c.fillRect(230 + (i * 97 % 620), 510 + (i * 53 % 230), 8, 8); txt('AREIA DE 3 MESES ATRÁS', 540, 810, '700 48px Oswald', '#e8c88a'); }
+  else txt('LIMPINHO ✨', 540, 625, '700 90px Oswald', '#a5ff8a'); c.restore(); }
+function club(t) { const t0 = Wt('metro', 11) - 0.3, k = clamp((t - t0) / 0.3) * clamp((Wt('churrasco', 11) - 0.3 - t) / 0.2); if (k <= 0) return; counter('PISCINA DO CLUBE · 1,20 m', '40 CRIANÇAS 😵', k, '#ffcc4d', 600); }
+function clock(t) { const t0 = Wt('onze', 13) - 0.3, k = clamp((t - t0) / 0.3) * clamp((Ls(14) - t) / 0.2); if (k <= 0) return; c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(5,7,12,0.7)'; c.beginPath(); c.roundRect(240, 760, 600, 200, 40); c.fill(); txt('23:59 🎆', 540, 860, '700 110px "JetBrains Mono"', '#ffcc4d'); c.restore(); }
+function overlays(t) {
+  pill('E SE… · EP 13', Math.min(clamp(t / 0.3), clamp((Le(0) + 0.6 - t) / 0.4)), 250, '#ffcc4d');
+  if (t < Ls(1)) title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'PRAIA?', c: '#ffcc4d' }], clamp(t / 0.5) * clamp((Ls(1) - t) / 0.3), 420);
+  heat(t); sand(t); club(t); clock(t);
+  for (const b of bubbles) drawBubble(b, t);
+  for (const g of tags) drawTag(g, t);
+  if (t >= Ls(NL - 1) - 0.1) S.endCard(c, Ls(NL - 1), t, ['VOCÊ É TIME', 'PRAIA OU PISCINA?'], 'PRAIA 🏖', 'PISCINA 🏊', '');
+  c.fillStyle = 'rgba(255,255,255,0.22)'; c.fillRect(0, 0, CW, 8); c.fillStyle = '#ffcc4d'; c.fillRect(0, 0, CW * t / END, 8);
+}
+function cover() {
+  reset(2); out('beach', 'day'); waves(2); sea.position.y = -3; foam.visible = false; umbs.forEach((g, i) => g.visible = i % 3 === 0); stage.aim([0, 4.2, 13], [0, 1.0, -6], 50); Wd.sky.position.copy(stage.camera.position); stage.draw(2, { vignette: 0.35, bloomStrength: 0.25 });
+  pill('E SE… · EP 13', 1, 230, '#ffcc4d'); title([{ s: 'E SE NÃO EXISTISSE' }, { s: 'PRAIA?', c: '#ffcc4d' }], 1, 400);
+  drawTag({ text: 'SEM CAMISA NO SHOPPING 🛍', t0: -5, y: 1640, col: '#ef6c00', rot: -0.04 }, 5);
+}
+window.seek = t => {
+  bubbles.length = 0; tags.length = 0;
+  if (COVER) { cover(); return; }
+  let k = 0; while (k + 1 < SH.length && t >= SH[k + 1].at) k++;
+  const s = SH[k]; reset(t); s.f(t, t - s.at); Wd.sky.position.copy(stage.camera.position);
+  stage.draw(t, { vignette: 0.35, bloomStrength: 0.22 });
+  overlays(t); if (t < Ls(NL - 1) - 0.1) captions(t);
+  const fade = clamp((t - (END - 0.6)) / 0.6); if (fade > 0) { c.fillStyle = `rgba(0,0,0,${fade})`; c.fillRect(0, 0, CW, CH); }
+};
+window.seek(0); window.READY = true;
+</script>
+</body></html>

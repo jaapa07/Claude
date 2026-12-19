@@ -1,0 +1,157 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse praia?",
+   "key": {
+    "praia?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: o carioca ia ter que achar outro lugar pra andar sem camisa. Tipo o shopping.",
+   "key": {
+    "camisa.": "yellow",
+    "shopping.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o verão?",
+   "key": {
+    "verão?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Virava só calor. Quarenta graus sem mar é só sofrimento com protetor solar.",
+   "key": {
+    "Quarenta": "red",
+    "sofrimento": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o vendedor de mate e biscoito?",
+   "key": {
+    "mate": "green",
+    "biscoito?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia vender no engarrafamento. Pensando bem, ele já faz isso.",
+   "key": {
+    "engarrafamento.": "red",
+    "isso.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a farofa?",
+   "key": {
+    "farofa?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "O farofeiro ia pro parque. Com cadeira, guarda-sol, isopor e caixinha de som tocando pagode pra praça inteira.",
+   "key": {
+    "parque.": "green",
+    "pagode": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a areia?",
+   "key": {
+    "areia?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Finalmente, ninguém ia achar areia no carro três meses depois da viagem.",
+   "key": {
+    "carro": "red",
+    "três": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as férias?",
+   "key": {
+    "férias?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam pro clube. Piscina de um metro e vinte, quarenta crianças e um tio fazendo churrasco do lado.",
+   "key": {
+    "quarenta": "red",
+    "churrasco": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o Réveillon?",
+   "key": {
+    "Réveillon?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem pular sete ondas. O povo ia pular sete poças na rua, de branco, às onze e cinquenta e nove.",
+   "key": {
+    "poças": "blue",
+    "branco,": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então o Brasil ia ser mais tranquilo?",
+   "key": {
+    "tranquilo?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Mais tranquilo e mais branquelo. Ninguém ia ter marquinha de biquíni pra mostrar na segunda-feira.",
+   "key": {
+    "branquelo.": "yellow",
+    "marquinha": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ou seja, a praia faz falta?",
+   "key": {
+    "praia": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Faz. Praia é o único lugar onde todo mundo sofre junto no mesmo sol, pagando quinze reais num milho.",
+   "key": {
+    "sol,": "yellow",
+    "milho.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Praia ou piscina? Comenta aí!",
+   "key": {
+    "Praia": "yellow",
+    "piscina?": "blue"
+   }
+  }
+ ]
+}
