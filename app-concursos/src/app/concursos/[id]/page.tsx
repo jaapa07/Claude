@@ -5,6 +5,8 @@ import { alertasDoConcurso, diasAte, formatarData, normasDoConcurso } from "@/li
 import { pontos } from "@/lib/plano";
 import { Aviso, Cartao, Contagem, Titulo } from "@/components/ui";
 import { listarCandidatos } from "@/monitor/armazenar";
+import Bloqueio from "@/components/Bloqueio";
+import { usuarioAtual } from "@/lib/contas/atual";
 
 export const instant = false; // dados lidos a cada visita (datas e contagens mudam todo dia)
 
@@ -22,6 +24,9 @@ export default async function PainelConcurso({ params }: PageProps<"/concursos/[
   const c = await obterConcurso(id);
   if (!c) notFound();
   const normas = normasDoConcurso(c, await listarNormas());
+  const atual = await usuarioAtual();
+  // Grátis: 1 item do radar. Premium: todos. O corte acontece no servidor (o resto nem vai para o navegador).
+  const normasVisiveis = atual?.premium ? normas : normas.slice(0, 1);
   const alertas = alertasDoConcurso(c, normas);
   // Atos do diário oficial ligados a este concurso pelo monitor (retificação, prorrogação, suspensão…)
   const atos = (await listarCandidatos()).filter((a) => a.concurso_id === c.id && a.tipo !== "abertura" && a.status !== "descartado");
@@ -101,7 +106,7 @@ export default async function PainelConcurso({ params }: PageProps<"/concursos/[
         </p>
         {normas.length ? (
           <ul className="space-y-3">
-            {normas.map((n) => (
+            {normasVisiveis.map((n) => (
               <li key={n.id} className="border rounded-xl p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`text-[11px] font-bold rounded-full px-2 py-0.5 ${ROTULO_NORMA[n.nivel].cor}`}>{ROTULO_NORMA[n.nivel].txt}</span>
@@ -113,7 +118,17 @@ export default async function PainelConcurso({ params }: PageProps<"/concursos/[
               </li>
             ))}
           </ul>
-        ) : <p className="text-sm text-slate-500">Nenhuma mudança de legislação cadastrada para as disciplinas deste concurso.</p>}
+        ) : null}
+        {normas.length > normasVisiveis.length && (
+          <div className="mt-3">
+            <Bloqueio
+              logado={!!atual}
+              titulo={`Mais ${normas.length - normasVisiveis.length} mudança(s) de legislação para este concurso`}
+              texto="Veja o que mudou, se a banca pode cobrar a regra nova ou a antiga e o link para o texto oficial."
+            />
+          </div>
+        )}
+        {!normas.length && <p className="text-sm text-slate-500">Nenhuma mudança de legislação cadastrada para as disciplinas deste concurso.</p>}
       </Cartao>
 
       {atos.length > 0 && (

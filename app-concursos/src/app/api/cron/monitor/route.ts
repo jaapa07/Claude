@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "crypto";
 import { executarMonitor } from "@/monitor/executar";
+import { limparPendentes } from "@/lib/contas/direitos";
 
 export const maxDuration = 800; // ler o DOU e 27 diários leva alguns minutos
 
@@ -11,5 +12,6 @@ export async function GET(req: Request) {
   if (!ok) return Response.json({ erro: "Não autorizado." }, { status: 401 });
   const hoje = new Date(Date.now() - 3 * 3600_000).toISOString().slice(0, 10);
   const resultados = await executarMonitor(hoje);
-  return Response.json({ data: hoje, resultados });
+  const emails_pendentes_apagados = await limparPendentes(); // retenção: compra não reivindicada em 180 dias
+  return Response.json({ data: hoje, resultados, emails_pendentes_apagados });
 }

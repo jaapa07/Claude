@@ -43,3 +43,6 @@ next-env.d.ts
 
 # resultados do monitor (dados operacionais, podem conter nomes de pessoas)
 /data/monitor/
+
+# contas, sessões, aceites e auditoria (dados pessoais: nunca no git)
+/data/contas/

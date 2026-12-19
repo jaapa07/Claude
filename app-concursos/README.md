@@ -72,3 +72,19 @@ Detalhes em `../Politica_Provas_Anteriores.md`. Recomenda-se revisão por advoga
 - Notificações (push do PWA / e-mail) quando abrir edital, mudar data ou sair gabarito.
 - Painel admin para o radar de legislação.
 - Geração de material de estudo próprio por tópico do edital.
+
+## Grátis e Premium (contas e pagamento)
+
+| Grátis (com ou sem conta) | Premium (Hotmart) |
+|---|---|
+| Editais novos, painel do concurso, alertas, links de provas anteriores, 1 item do radar de legislação | Plano de estudos automático, recalcular plano, radar de legislação completo |
+
+- Conta: só e-mail e senha (`/cadastrar`, `/entrar`, `/conta`). O plano de estudos continua salvo só no aparelho.
+- Senha (regra Lincros): 12+ caracteres, minúscula, maiúscula e especial; scrypt; troca obrigatória a cada 90 dias; diferente das últimas 5; bloqueio após 5 erros (desbloqueia pela recuperação de senha).
+- Sessão no servidor: cookie `HttpOnly`, `SameSite=Lax`, `Secure` em produção; expira após 72 h sem uso ou 30 dias; logout e troca de senha derrubam a sessão.
+- Termo de Uso com versão, hash e prova de aceite (data UTC, IP e navegador). Os textos em `content/termos/` são **rascunhos para o jurídico**.
+- Pagamento: a Hotmart chama `POST /api/hotmart/webhook` com o cabeçalho `X-HOTMART-HOTTOK`. Compra aprovada libera; reembolso, chargeback ou cancelamento retira. O Premium só se liga a um **e-mail confirmado**. Confira o formato com um envio de teste no painel da Hotmart antes de lançar.
+- Auditoria: `data/contas/auditoria.jsonl` (só acrescenta; sem senha, token nem e-mail).
+- Variáveis: `SITE_URL`, `HOTMART_HOTTOK`, `HOTMART_PRODUTOS`, `HOTMART_CHECKOUT_URL`, `PRECO_PREMIUM`.
+
+**Antes de lançar:** trocar os arquivos JSON por banco de dados; escolher o provedor de e-mail (sem ele não há confirmação nem recuperação de senha); aprovar os textos com o jurídico/DPO; definir o prazo de guarda dos registros; MFA na área admin.
