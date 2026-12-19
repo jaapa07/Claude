@@ -14,3 +14,4 @@ for (const data of datas.length ? datas : [hoje]) {
   console.log(`\n== ${data}`);
   for (const x of r) console.log(`${x.ok ? "ok  " : "ERRO"} ${x.fonte.padEnd(8)} atos=${String(x.atos_lidos).padStart(5)} novos=${String(x.candidatos).padStart(3)} ${(x.duracao_ms / 1000).toFixed(1)}s ${x.erro ?? ""}`);
 }
+process.exit(0); // fecha a conexão com o banco

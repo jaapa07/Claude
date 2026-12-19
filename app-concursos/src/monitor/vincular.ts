@@ -1,8 +1,8 @@
 // Liga atos de acompanhamento (retificação, prorrogação, suspensão…) a um concurso já publicado no app,
 // comparando o órgão do concurso com o texto do ato. Sem dependência de "server-only" para rodar no CLI.
+// Os concursos vêm do banco.
 
-import { promises as fs } from "fs";
-import path from "path";
+import { q } from "../lib/banco";
 
 type Resumo = { id: string; orgao: string; edital: string };
 
@@ -10,16 +10,7 @@ const sem = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").to
 const PALAVRAS_FRACAS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "secretaria", "estado", "estadual", "federal", "brasil", "nacional", "ministerio", "governo"]);
 
 export async function concursosPublicados(): Promise<Resumo[]> {
-  const dir = path.join(process.cwd(), "data", "concursos");
-  try {
-    const arqs = (await fs.readdir(dir)).filter((f) => f.endsWith(".json"));
-    return Promise.all(arqs.map(async (f) => {
-      const c = JSON.parse(await fs.readFile(path.join(dir, f), "utf8"));
-      return { id: c.id, orgao: c.orgao ?? "", edital: c.edital ?? "" };
-    }));
-  } catch {
-    return [];
-  }
+  return q<Resumo>("select id, coalesce(dados->>'orgao', '') as orgao, coalesce(dados->>'edital', '') as edital from concursos");
 }
 
 /** Devolve o id do concurso que o ato provavelmente atualiza, ou null. */

@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "crypto";
-import { emSerie, gravarJson, lerJson } from "./armazem";
+import { banco, q } from "../banco";
 import { auditar } from "./auditoria";
 import { normalizarEmail, obterPorEmail, obterUsuario } from "./usuarios";
 
@@ -15,19 +15,6 @@ export const EVENTOS_LIBERAM = ["PURCHASE_APPROVED", "PURCHASE_COMPLETE"] as con
 export const EVENTOS_REVOGAM = ["PURCHASE_REFUNDED", "PURCHASE_CHARGEBACK", "PURCHASE_CANCELED", "PURCHASE_PROTEST", "SUBSCRIPTION_CANCELLATION"] as const;
 /** E-mail de compra não reivindicado é apagado depois deste prazo (P5). */
 export const PRAZO_PENDENTE_DIAS = 180;
-
-type Transacao = {
-  produto: string;
-  status: "ativo" | "revogado";
-  usuario_id?: string;
-  email?: string; // só enquanto ninguém confirmou o e-mail; apagado ao vincular (P3)
-  ultimo_evento: string;
-  criada_em: string;
-  atualizada_em: string;
-};
-type Base = { transacoes: Record<string, Transacao>; eventos: string[] };
-const ARQ = "direitos.json";
-const ler = () => lerJson<Base>(ARQ, { transacoes: {}, eventos: [] });
 
 /** Confere o cabeçalho X-HOTMART-HOTTOK contra HOTMART_HOTTOK, em tempo constante. */
 export function hottokValido(recebido: string | null): boolean {
@@ -67,56 +54,48 @@ export async function processarEvento(e: Evento): Promise<ResultadoWebhook> {
     return "ignorado";
   }
   const dono = await obterPorEmail(e.email);
-  const vinculo = dono?.email_verificado ? dono.id : undefined; // só vincula a e-mail confirmado
-  const r = await emSerie(ARQ, async () => {
-    const b = await ler();
-    if (b.eventos.includes(e.id)) return "repetido" as const; // idempotente: a Hotmart pode reenviar
-    const agora = new Date().toISOString();
-    const t = b.transacoes[e.transacao] ?? { produto: e.produto, status: "ativo", criada_em: agora, atualizada_em: agora, ultimo_evento: e.evento };
-    t.status = libera ? "ativo" : "revogado";
-    t.ultimo_evento = e.evento;
-    t.atualizada_em = agora;
-    if (vinculo) { t.usuario_id = vinculo; delete t.email; } else if (!t.usuario_id) t.email = e.email;
-    b.transacoes[e.transacao] = t;
-    b.eventos = [...b.eventos, e.id].slice(-5000);
-    await gravarJson(ARQ, b);
+  const vinculo = dono?.email_verificado ? dono.id : null; // só vincula a e-mail confirmado
+  const status = libera ? "ativo" : "revogado";
+  const r = await (await banco()).tx(async (t) => {
+    // Idempotente: se a Hotmart reenviar o mesmo aviso, a segunda vez não faz nada.
+    const novo = await t.q("insert into eventos_hotmart (id) values ($1) on conflict do nothing returning id", [e.id]);
+    if (!novo.length) return "repetido" as const;
+    await t.q(
+      `insert into transacoes (transacao, produto, status, usuario_id, email, ultimo_evento)
+       values ($1, $2, $3, $4::uuid, case when $4::uuid is null then $5 end, $6)
+       on conflict (transacao) do update set
+         status = excluded.status,
+         ultimo_evento = excluded.ultimo_evento,
+         atualizada_em = now(),
+         usuario_id = coalesce(excluded.usuario_id, transacoes.usuario_id),
+         email = case when coalesce(excluded.usuario_id, transacoes.usuario_id) is null then excluded.email end`,
+      [e.transacao, e.produto, status, vinculo, e.email, e.evento],
+    );
     return libera ? ("liberado" as const) : ("revogado" as const);
   });
-  if (r !== "repetido") await auditar(r === "liberado" ? "plano_liberado" : "plano_revogado", { usuario_id: vinculo, detalhe: `${e.evento} transação ${e.transacao}` });
+  if (r !== "repetido") await auditar(r === "liberado" ? "plano_liberado" : "plano_revogado", { usuario_id: vinculo ?? undefined, detalhe: `${e.evento} transação ${e.transacao}` });
   return r;
 }
 
-/** Ao confirmar o e-mail, a pessoa recebe as compras feitas antes com esse e-mail. */
+/** Ao confirmar o e-mail, a pessoa recebe as compras feitas antes com esse e-mail (e o e-mail sai da transação). */
 export async function vincularPendentes(usuario_id: string): Promise<number> {
   const u = await obterUsuario(usuario_id);
   if (!u?.email_verificado) return 0;
-  const n = await emSerie(ARQ, async () => {
-    const b = await ler();
-    let n = 0;
-    for (const t of Object.values(b.transacoes)) {
-      if (!t.usuario_id && t.email === u.email) { t.usuario_id = u.id; delete t.email; n++; }
-    }
-    if (n) await gravarJson(ARQ, b);
-    return n;
-  });
-  if (n) await auditar("plano_liberado", { usuario_id, detalhe: `${n} compra(s) vinculada(s) ao confirmar o e-mail` });
-  return n;
+  const r = await q("update transacoes set usuario_id = $1, email = null where usuario_id is null and email = $2 returning transacao", [u.id, u.email]);
+  if (r.length) await auditar("plano_liberado", { usuario_id, detalhe: `${r.length} compra(s) vinculada(s) ao confirmar o e-mail` });
+  return r.length;
 }
 
 export async function ehPremium(usuario_id: string): Promise<boolean> {
-  const b = await ler();
-  return Object.values(b.transacoes).some((t) => t.usuario_id === usuario_id && t.status === "ativo");
+  const r = await q("select 1 from transacoes where usuario_id = $1 and status = 'ativo' limit 1", [usuario_id]);
+  return r.length > 0;
 }
 
 /** Retenção: apaga o e-mail de compras nunca reivindicadas depois de PRAZO_PENDENTE_DIAS. */
-export function limparPendentes(agora = new Date()): Promise<number> {
-  return emSerie(ARQ, async () => {
-    const b = await ler();
-    let n = 0;
-    for (const t of Object.values(b.transacoes)) {
-      if (t.email && agora.getTime() - new Date(t.criada_em).getTime() > PRAZO_PENDENTE_DIAS * 86400_000) { delete t.email; n++; }
-    }
-    if (n) await gravarJson(ARQ, b);
-    return n;
-  });
+export async function limparPendentes(agora = new Date()): Promise<number> {
+  const r = await q(
+    "update transacoes set email = null where email is not null and criada_em < $1 returning transacao",
+    [new Date(agora.getTime() - PRAZO_PENDENTE_DIAS * 86400_000)],
+  );
+  return r.length;
 }

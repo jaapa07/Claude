@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import path from "path";
-import { acrescentarLinha, lerLinhas } from "./armazem";
+import { q } from "../banco";
 
 /**
  * Termo de Uso como componente (Lincros P8): versão, vigência, hash do conteúdo e prova de aceite
@@ -20,12 +20,13 @@ export type Aceite = { usuario_id: string; versao: string; hash: string; em: str
 export async function registrarAceite(usuario_id: string, ip: string, navegador: string): Promise<Aceite> {
   const t = termoAtual();
   const a: Aceite = { usuario_id, versao: t.versao, hash: t.hash, em: new Date().toISOString(), ip, navegador: navegador.slice(0, 300) };
-  await acrescentarLinha("aceites.jsonl", a);
+  await q("insert into aceites (usuario_id, versao, hash, em, ip, navegador) values ($1, $2, $3, $4, $5, $6)", [a.usuario_id, a.versao, a.hash, a.em, a.ip, a.navegador]);
   return a;
 }
 
 /** A pessoa aceitou a versão vigente? Se o termo mudar, o próximo acesso pede novo aceite. */
 export async function aceitouVigente(usuario_id: string): Promise<boolean> {
   const t = termoAtual();
-  return (await lerLinhas<Aceite>("aceites.jsonl")).some((a) => a.usuario_id === usuario_id && a.versao === t.versao && a.hash === t.hash);
+  const r = await q("select 1 from aceites where usuario_id = $1 and versao = $2 and hash = $3 limit 1", [usuario_id, t.versao, t.hash]);
+  return r.length > 0;
 }

@@ -46,3 +46,5 @@ next-env.d.ts
 
 # contas, sessões, aceites e auditoria (dados pessoais: nunca no git)
 /data/contas/
+# banco local de desenvolvimento (PGlite)
+/data/banco-local/

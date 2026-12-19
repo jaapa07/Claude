@@ -5,6 +5,7 @@ import { tmpdir } from "os";
 import path from "path";
 
 process.env.CONTAS_DIR = mkdtempSync(path.join(tmpdir(), "contas-"));
+process.env.BANCO_LOCAL = "memoria";
 process.env.HOTMART_HOTTOK = "hottok-de-teste-1234567890";
 process.env.HOTMART_PRODUTOS = "123";
 
@@ -13,7 +14,9 @@ const U = await import("../src/lib/contas/usuarios");
 const S = await import("../src/lib/contas/sessao");
 const D = await import("../src/lib/contas/direitos");
 const T = await import("../src/lib/contas/tokens");
-const { lerJson, lerLinhas } = await import("../src/lib/contas/armazem");
+const { lerLinhas } = await import("../src/lib/contas/armazem");
+const { q } = await import("../src/lib/banco");
+const M = await import("../src/monitor/armazenar");
 const { lerAuditoria } = await import("../src/lib/contas/auditoria");
 
 const ctx = { ip: "127.0.0.1", navegador: "teste" };
@@ -59,7 +62,7 @@ test("cadastro: recusa senha fraca, exige termo e não revela e-mail já cadastr
   assert.deepEqual(a, b);
   const u = (await U.obterPorEmail(email))!;
   assert.equal(JSON.stringify(U.publico(u)).includes("scrypt"), false, "objeto público não tem hash");
-  const aceites = await lerLinhas<{ usuario_id: string; ip: string; hash: string }>("aceites.jsonl");
+  const aceites = await q<{ usuario_id: string; ip: string; hash: string }>("select usuario_id, ip, hash from aceites");
   assert.ok(aceites.some((x) => x.usuario_id === u.id && x.ip === ctx.ip && x.hash.length === 64), "aceite registrado com IP e hash");
 });
 
@@ -139,8 +142,8 @@ test("hotmart: compra antes do cadastro só libera depois de confirmar o e-mail;
   await U.confirmarEmail(await ultimaChave(email));
   await D.vincularPendentes(u.id);
   assert.equal(await D.ehPremium(u.id), true);
-  const base = await lerJson<{ transacoes: Record<string, { email?: string }> }>("direitos.json", { transacoes: {} });
-  assert.equal(base.transacoes.HP0001.email, undefined, "e-mail apagado depois de vincular");
+  const [tr] = await q<{ email: string | null }>("select email from transacoes where transacao = 'HP0001'");
+  assert.equal(tr.email, null, "e-mail apagado depois de vincular");
   assert.equal(await D.processarEvento(D.lerEventoHotmart(corpo("PURCHASE_REFUNDED", "e2"))!), "revogado");
   assert.equal(await D.ehPremium(u.id), false);
 });
@@ -157,9 +160,9 @@ test("exclusão de conta: apaga e-mail e senha e encerra sessões", async () => 
   assert.equal((await U.excluirConta(u.id, SENHA, ctx)).ok, true);
   assert.equal(await U.obterPorEmail(u.email), null);
   assert.equal(await S.lerSessao(t), null);
-  const bruto = await lerJson<Record<string, { email: string; senha_hash: string }>>("usuarios.json", {});
-  assert.equal(bruto[u.id].senha_hash, "");
-  assert.equal(bruto[u.id].email.includes("@"), false);
+  const [bruto] = await q<{ email: string; senha_hash: string }>("select email, senha_hash from usuarios where id = $1", [u.id]);
+  assert.equal(bruto.senha_hash, "");
+  assert.equal(bruto.email.includes("@"), false);
 });
 
 test("auditoria não guarda senha, hash nem e-mail", async () => {
@@ -167,4 +170,37 @@ test("auditoria não guarda senha, hash nem e-mail", async () => {
   assert.equal(t.includes(SENHA), false);
   assert.equal(t.includes("scrypt$"), false);
   assert.equal(t.includes("@exemplo.com"), false);
+});
+
+test("banco: auditoria e aceites não podem ser alterados nem apagados", async () => {
+  await assert.rejects(q("update auditoria set detalhe = 'x'"), /só aceita inclusão/);
+  await assert.rejects(q("delete from auditoria"), /só aceita inclusão/);
+  await assert.rejects(q("delete from aceites"), /só aceita inclusão/);
+});
+
+test("banco: um e-mail só tem uma conta ativa, mesmo com cadastros simultâneos", async () => {
+  const email = novoEmail();
+  await Promise.all([1, 2, 3].map(() => U.cadastrar({ email, senha: SENHA, aceitouTermo: true, ...ctx })));
+  const [{ n }] = await q<{ n: number }>("select count(*)::int as n from usuarios where email = $1 and status = 'ativo'", [email]);
+  assert.equal(n, 1);
+});
+
+test("banco: chave de uso único não vale duas vezes nem com dois cliques ao mesmo tempo", async () => {
+  const u = await criar();
+  const t = await T.criarToken(u.id, "recuperar_senha");
+  const r = await Promise.all([T.consumirToken(t, "recuperar_senha"), T.consumirToken(t, "recuperar_senha")]);
+  assert.equal(r.filter(Boolean).length, 1);
+});
+
+test("banco: concursos semeados e candidato do monitor sem sobrescrever a revisão", async () => {
+  const [{ n }] = await q<{ n: number }>("select count(*)::int as n from concursos");
+  assert.ok(n >= 1, "data/concursos carregado no banco novo");
+  const c = { fonte: "DOE-SP", esfera: "estadual" as const, uf: "SP", data: "2026-12-18", titulo: "Edital", orgao: null, texto: "abertura de concurso", url: null,
+    id: "0123456789abcdef", tipo: "abertura" as const, relevancia: 80, banca_provavel: null, vagas_mencionadas: 10, links_no_texto: [], trecho: "abertura",
+    status: "novo" as const, concurso_id: null, criado_em: new Date().toISOString() };
+  assert.equal(await M.salvarCandidato(c), true);
+  await M.atualizarCandidato(c.id, { status: "descartado" });
+  assert.equal(await M.salvarCandidato(c), false);
+  assert.equal((await M.obterCandidato(c.id))!.status, "descartado");
+  assert.equal(await M.obterCandidato("'; drop table x; --"), null);
 });

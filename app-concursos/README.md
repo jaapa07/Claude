@@ -87,4 +87,25 @@ Detalhes em `../Politica_Provas_Anteriores.md`. Recomenda-se revisão por advoga
 - Auditoria: `data/contas/auditoria.jsonl` (só acrescenta; sem senha, token nem e-mail).
 - Variáveis: `SITE_URL`, `HOTMART_HOTTOK`, `HOTMART_PRODUTOS`, `HOTMART_CHECKOUT_URL`, `PRECO_PREMIUM`.
 
-**Antes de lançar:** trocar os arquivos JSON por banco de dados; escolher o provedor de e-mail (sem ele não há confirmação nem recuperação de senha); aprovar os textos com o jurídico/DPO; definir o prazo de guarda dos registros; MFA na área admin.
+**Antes de lançar:** escolher o provedor de e-mail (sem ele não há confirmação nem recuperação de senha); aprovar os textos com o jurídico/DPO; definir o prazo de guarda dos registros; MFA na área admin.
+
+## Banco de dados
+
+PostgreSQL 15+ (testado no 16). Esquema em `db/migracoes/001_inicial.sql`; as migrações rodam sozinhas na primeira conexão (com trava para duas instâncias não migrarem juntas). Banco novo recebe os concursos de `data/concursos`.
+
+- **Produção:** `DATABASE_URL` (Neon ou Supabase pela Vercel). O site e o monitor (`npm run monitor`) gravam no mesmo banco.
+- **Desenvolvimento:** sem `DATABASE_URL`, usa PGlite (Postgres embutido) em `data/banco-local/`. Não rode o site e o monitor ao mesmo tempo nesse modo (o banco local é de um processo só).
+- **Testes:** `npm test` usa banco em memória; com `DATABASE_URL` apontando para um banco vazio, roda contra o Postgres real.
+- `npm run banco` cria as tabelas e mostra quantas linhas cada uma tem.
+
+| Tabela | O que guarda | Dado pessoal? | Prazo |
+|---|---|---|---|
+| concursos | concursos publicados (JSON) | não | permanente |
+| candidatos, execucoes | achados do monitor e saúde das fontes | pode ter nome em ato oficial (só ligado a concurso, cortado) | execuções: 60 dias |
+| usuarios | e-mail, hash da senha, bloqueio | sim | até excluir a conta (e-mail e senha apagados na hora) |
+| sessoes, tokens | hash do cookie e das chaves | indireto | 30 dias / 30 min a 24 h |
+| transacoes, eventos_hotmart | compras da Hotmart | e-mail só até vincular | e-mail apagado em 180 dias se não vinculado |
+| aceites | prova de aceite do termo (IP, navegador) | sim | **a definir com o DPO**; o banco não deixa alterar nem apagar |
+| auditoria | entradas, falhas, plano | id e IP | 5 anos; o banco só deixa apagar depois disso |
+
+Regras: consultas sempre com parâmetros; a conta ativa é única por e-mail (índice do banco); bloqueio, chave de uso único e limite de recuperação são feitos numa única instrução (sem brecha com cliques simultâneos).

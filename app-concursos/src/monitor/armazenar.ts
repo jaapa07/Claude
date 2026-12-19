@@ -1,71 +1,61 @@
-// Guarda candidatos e o histórico de execuções em data/monitor (arquivos JSON, como o resto do MVP).
+// Guarda candidatos e o histórico de execuções no banco (src/lib/banco).
+// O CLI do monitor (npm run monitor) grava no mesmo banco do site quando DATABASE_URL está definida.
 
-import { promises as fs } from "fs";
-import path from "path";
 import { createHash } from "crypto";
+import { iso, q } from "../lib/banco";
 import type { Candidato, ResultadoFonte, StatusCandidato } from "./tipos";
-
-const DIR = path.join(process.cwd(), "data", "monitor");
-const DIR_CAND = path.join(DIR, "candidatos");
-const ARQ_EXEC = path.join(DIR, "execucoes.json");
 
 export const idCandidato = (fonte: string, data: string, titulo: string, texto: string) =>
   createHash("sha256").update(`${fonte}|${data}|${titulo}|${texto.slice(0, 2000)}`).digest("hex").slice(0, 16);
 
+type LinhaCand = { id: string; status: StatusCandidato; concurso_id: string | null; criado_em: unknown; dados: Candidato | string };
+const deLinha = (l: LinhaCand): Candidato => {
+  const d = typeof l.dados === "string" ? (JSON.parse(l.dados) as Candidato) : l.dados;
+  return { ...d, id: l.id, status: l.status, concurso_id: l.concurso_id, criado_em: iso(l.criado_em) };
+};
+
+/** Grava o candidato novo. Se já existia, não mexe (mantém a revisão feita). */
 export async function salvarCandidato(c: Candidato): Promise<boolean> {
-  await fs.mkdir(DIR_CAND, { recursive: true });
-  const arq = path.join(DIR_CAND, `${c.id}.json`);
-  try {
-    await fs.access(arq);
-    return false; // já existia: não sobrescreve a revisão feita
-  } catch {
-    await fs.writeFile(arq, JSON.stringify(c, null, 1), "utf8");
-    return true;
-  }
+  const concurso = c.concurso_id ? (await q("select 1 from concursos where id = $1", [c.concurso_id])).length > 0 : false;
+  const r = await q(
+    `insert into candidatos (id, data, fonte, tipo, relevancia, status, concurso_id, dados, criado_em)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9) on conflict (id) do nothing returning id`,
+    [c.id, c.data, c.fonte, c.tipo, c.relevancia, c.status, concurso ? c.concurso_id : null, JSON.stringify(c), c.criado_em],
+  );
+  return r.length > 0;
 }
 
 export async function listarCandidatos(): Promise<Candidato[]> {
-  try {
-    const arqs = (await fs.readdir(DIR_CAND)).filter((f) => f.endsWith(".json"));
-    const lista = await Promise.all(arqs.map(async (f) => JSON.parse(await fs.readFile(path.join(DIR_CAND, f), "utf8")) as Candidato));
-    return lista.sort((a, b) => b.data.localeCompare(a.data) || b.relevancia - a.relevancia);
-  } catch {
-    return [];
-  }
+  const linhas = await q<LinhaCand>("select id, status, concurso_id, criado_em, dados from candidatos order by data desc, relevancia desc");
+  return linhas.map(deLinha);
 }
 
 export async function obterCandidato(id: string): Promise<Candidato | null> {
   if (!/^[a-f0-9]{16}$/.test(id)) return null;
-  try {
-    return JSON.parse(await fs.readFile(path.join(DIR_CAND, `${id}.json`), "utf8")) as Candidato;
-  } catch {
-    return null;
-  }
+  const [l] = await q<LinhaCand>("select id, status, concurso_id, criado_em, dados from candidatos where id = $1", [id]);
+  return l ? deLinha(l) : null;
 }
 
 export async function atualizarCandidato(id: string, mudanca: { status: StatusCandidato; concurso_id?: string | null }) {
-  const c = await obterCandidato(id);
-  if (!c) return null;
-  const novo = { ...c, ...mudanca };
-  await fs.writeFile(path.join(DIR_CAND, `${id}.json`), JSON.stringify(novo, null, 1), "utf8");
-  return novo;
+  const [l] = await q<LinhaCand>(
+    `update candidatos set status = $2,
+       concurso_id = case when $3::boolean then (select id from concursos where id = $4) else concurso_id end
+     where id = $1 returning id, status, concurso_id, criado_em, dados`,
+    [id, mudanca.status, mudanca.concurso_id !== undefined, mudanca.concurso_id ?? null],
+  );
+  return l ? deLinha(l) : null;
 }
 
 export async function registrarExecucao(resultados: ResultadoFonte[]) {
-  await fs.mkdir(DIR, { recursive: true });
-  let hist: ResultadoFonte[] = [];
-  try {
-    hist = JSON.parse(await fs.readFile(ARQ_EXEC, "utf8"));
-  } catch {}
-  // mantém os últimos 60 dias de histórico por fonte
-  const todos = [...resultados, ...hist].slice(0, 60 * 40);
-  await fs.writeFile(ARQ_EXEC, JSON.stringify(todos, null, 1), "utf8");
+  for (const r of resultados) {
+    await q(
+      "insert into execucoes (fonte, data, ok, atos_lidos, candidatos, erro, duracao_ms) values ($1, $2, $3, $4, $5, $6, $7)",
+      [r.fonte, r.data, r.ok, r.atos_lidos, r.candidatos, r.erro, r.duracao_ms],
+    );
+  }
+  await q("delete from execucoes where em < now() - interval '60 days'"); // guarda 60 dias de histórico
 }
 
 export async function listarExecucoes(): Promise<ResultadoFonte[]> {
-  try {
-    return JSON.parse(await fs.readFile(ARQ_EXEC, "utf8"));
-  } catch {
-    return [];
-  }
+  return q<ResultadoFonte>("select fonte, data, ok, atos_lidos, candidatos, erro, duracao_ms from execucoes order by em desc, id desc limit 2400");
 }

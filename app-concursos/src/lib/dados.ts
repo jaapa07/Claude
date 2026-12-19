@@ -1,30 +1,33 @@
 import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
+import { connection } from "next/server";
+import { q } from "./banco";
 import { ConcursoSchema, NormaSchema, type Concurso, type Norma } from "./tipos";
 
-// Armazenamento simples em arquivos JSON (primeira versão). Trocar por banco de dados ao publicar.
+// Concursos ficam no banco (o banco novo é semeado com data/concursos). Normas ficam no git (data/normas.json).
 const DIR = path.join(process.cwd(), "data");
-const DIR_CONCURSOS = path.join(DIR, "concursos");
 
 export async function listarConcursos(): Promise<Concurso[]> {
-  const arquivos = (await fs.readdir(DIR_CONCURSOS)).filter((f) => f.endsWith(".json"));
-  const lista = await Promise.all(arquivos.map(async (f) => ConcursoSchema.parse(JSON.parse(await fs.readFile(path.join(DIR_CONCURSOS, f), "utf8")))));
+  await connection(); // lido do banco a cada visita (nunca no build)
+  const linhas = await q<{ dados: unknown }>("select dados from concursos");
+  const lista = linhas.map((l) => ConcursoSchema.parse(typeof l.dados === "string" ? JSON.parse(l.dados) : l.dados));
   return lista.sort((a, b) => (a.datas.prova_objetiva ?? "9999").localeCompare(b.datas.prova_objetiva ?? "9999"));
 }
 
 export async function obterConcurso(id: string): Promise<Concurso | null> {
   if (!/^[a-z0-9-]+$/.test(id)) return null;
-  try {
-    return ConcursoSchema.parse(JSON.parse(await fs.readFile(path.join(DIR_CONCURSOS, `${id}.json`), "utf8")));
-  } catch {
-    return null;
-  }
+  await connection();
+  const [l] = await q<{ dados: unknown }>("select dados from concursos where id = $1", [id]);
+  return l ? ConcursoSchema.parse(typeof l.dados === "string" ? JSON.parse(l.dados) : l.dados) : null;
 }
 
 export async function salvarConcurso(c: Concurso): Promise<void> {
   const valido = ConcursoSchema.parse(c);
-  await fs.writeFile(path.join(DIR_CONCURSOS, `${valido.id}.json`), JSON.stringify(valido, null, 1), "utf8");
+  await q(
+    "insert into concursos (id, dados) values ($1, $2) on conflict (id) do update set dados = excluded.dados, atualizado_em = now()",
+    [valido.id, JSON.stringify(valido)],
+  );
 }
 
 export async function listarNormas(): Promise<Norma[]> {
