@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A Lenda dos Sete Guardiões</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, nightSky, fog, lantern, temple, altar, jar, bori, haetae, ghost, masked, mark, cake, sword, mk } from '../joslib.js';
+run({ ep: 'EP 1 · O LADRÃO DO TEMPLO', title: 'A LENDA DOS SETE GUARDIÕES', freezeAt: ({ L1 }) => L1(30) + 0.6, tail: 4.4,
+end: { big: 'CONTINUA…', sub: ['Ep 2: A Garota da Espada'], sepia: false, color: '#E3B04B' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, B, title } = mk(ctx);
+  const mj = (o) => ch('minjae', o), sy = (o) => ch('seoyun', o);
+  const tOut = L0(2) + 0.3, tBack = L0(26);
+  const lit = (t) => t >= tBack ? clamp((t - tBack) / 1.2) : 1 - clamp((t - tOut) / 2.2);
+  const fogK = (t) => t < L0(3) ? 0.5 : (t < L0(16) ? 1 : 0.6);
+  const TP = (t) => temple(c, t, { lit: lit(t), fogK: fogK(t) });
+  const dark = (k) => { c.save(); c.globalAlpha = k; c.fillStyle = '#05030c'; c.fillRect(0, 0, W, H); c.restore(); };
+  const holdC = (cc, hr) => cake(cc, hr[0] + 10, hr[1] - 20, 0.9);
+  const ALT = (t, o = {}) => altar(c, 540, 1540, 0.9, Object.assign({ t }, o));
+  const HT = (t, o = {}) => haetae(c, 930, 1720, 0.55, Object.assign({ t }, o));
+  const run_ = (t, sp = 15) => ({ legL: [0.6 * Math.sin(t * sp), 0.3], legR: [-0.6 * Math.sin(t * sp), 0.3], armL: [0.6 - 0.6 * Math.sin(t * sp), 0.6], armR: [0.6 + 0.6 * Math.sin(t * sp), 0.6], bob: -16 * Math.abs(Math.sin(t * sp)) });
+  // 0: hungry thief sneaks into the night temple + title
+  at(0, (t, u) => { cam(c, { x: 540, y: lerp(1050, 1330, ease(clamp(u / 3))), z: 1 }, () => { TP(t); ALT(t); HT(t); mj(Object.assign({ x: 260 + u * 40, y: 1700, t, expr: 'sparkle', lean: 0.15, look: [1, 0] }, { legL: [0.3 * Math.sin(t * 6), 0.3], legR: [-0.3 * Math.sin(t * 6), 0.3] })); }); title(u, 'EPISÓDIO 1', 'O Ladrão do Templo'); });
+  // 1: every temple wants to kill me
+  at(L0(1) - 0.1, close(TP, (t) => mj({ x: 540, y: 1640, t, expr: 'neutral', sweat: 1, look: [Math.sin(t * 3), 0], armL: [0.4, 1.4] }), { y: H1(1640) + 130, z: 1.7 }));
+  // 2: the lanterns go out, back to front
+  at(L0(2) - 0.1, (t, u) => { cam(c, { x: 540, y: 1150, z: 0.95 }, () => { TP(t); ALT(t); HT(t); mj({ x: 300, y: 1700, t, s: 0.8, expr: 'shock', look: [0.6, -0.6] }); }); dark(0.35 * (1 - lit(t))); });
+  // 3: POV — the bride in the mist
+  at(L0(3) - 0.1, (t, u) => { cam(c, { x: 560, y: 1300, z: lerp(1.0, 1.25, clamp(u / 3)), ...shake(t, 2) }, () => { TP(t); ghost(c, 700, 1640, 0.9, { t, a: clamp(u * 2) * (1 - clamp((u - 2.6) * 2)), flick: 1 }); fog(c, t, 1, 1700); }); dark(0.3); vignette(c, 0.9); });
+  // 4: who said that?!
+  at(L0(4) - 0.1, close(TP, (t) => mj({ x: 540, y: 1640, t, expr: 'panic', yell: 1, armL: [2.6, 0.3], armR: [2.6, 0.3] }), { y: H1(1640) + 130, z: 1.75, lines: 'rgba(127,224,208,0.35)', shake: 5 }));
+  // 5: "yet." crooked grin
+  at(L0(5) - 0.1, close(TP, (t) => mj({ x: 540, y: 1640, t, expr: 'smug', look: [-0.8, 0.3], headTilt: -0.12 }), { y: H1(1640) + 120, z: 1.9 }));
+  // 6: grabs the rice cake at the altar
+  at(L0(6) - 0.1, (t, u) => cam(c, { x: 560, y: 1380, z: 1.35 }, () => { TP(t); ALT(t, { cake: u < 0.8 }); mj({ x: 740, y: 1700, t, expr: 'sparkle', lean: -0.2, armR: [u < 0.8 ? 1.9 : 2.5, 0.2], hold: u > 0.8 ? holdC : null, flip: true }); }));
+  // 7: the elbow cracks the first jar
+  at(L0(7) - 0.1, (t, u) => { cam(c, { x: 540, y: 1100, z: 1, ...shake(t, u < 0.5 ? 8 : 2) }, () => { TP(t); jar(c, 540, 1300, 4, { crack: clamp(u * 1.5), open: clamp(u - 0.5) * 0.6 }); }); dark(0.2); });
+  // 8: Bori bursts out
+  at(L0(8) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.25 }, () => { TP(t); ALT(t, { cake: false, crack: 1, open: 1 }); const k = easeOut(clamp(u / 0.6)); B(270 * 0.9 + 540 - 300 * 0.9 + 0, lerp(1460, 1360, k), 0.4 + 0.9 * k, t, { puff: 1, arms: 1, yell: u < 0.5 }); sparkles(c, t, 400, 1200, 300, 14, '#bff6ff'); });
+    if (u < 0.25) { c.save(); c.globalAlpha = 0.6 * (1 - u / 0.25); c.fillStyle = '#d8fff8'; c.fillRect(0, 0, W, H); c.restore(); } });
+  // 9: a talking lizard?!
+  at(L0(9) - 0.1, close(TP, (t) => mj({ x: 540, y: 1640, t, expr: 'shock', armR: [1.4, 0.3], hold: holdC }), { y: H1(1640) + 130, z: 1.75 }));
+  // 10-11: Bori, offended
+  at(L0(10) - 0.1, close(TP, (t) => B(540, 1560, 1.6, t, { puff: 1, smug: 1, arms: 1 }), { y: 1300, z: 1.2, lines: 'rgba(79,195,176,0.35)' }));
+  at(L0(11) - 0.1, close(TP, (t) => B(540, 1560, 1.6, t, { look: 1, arms: 1 }), { y: 1300, z: 1.2 }));
+  // 12-13: finders keepers / it is literally stealing
+  at(L0(12) - 0.1, (t, u) => cam(c, { x: 540, y: 1400, z: 1.45 }, () => { TP(t); mj({ x: 400, y: 1680, t, expr: 'smug', armR: [2.5, 0.3], hold: holdC }); B(760, 1680, 0.7, t, { look: -1 }); }));
+  at(L0(13) - 0.1, (t, u) => cam(c, { x: 540, y: 1400, z: 1.45 }, () => { TP(t); mj({ x: 400, y: 1680, t, expr: 'smug', armR: [2.5, 0.3], hold: holdC }); B(760, 1680, 0.7, t, { look: -1, blink: (t % 1.6) > 1.45 }); }));
+  // 14: the voice again — they hug in terror
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: 1380, z: 1.3, ...shake(t, 3) }, () => { TP(t); ghost(c, 540, 1480, 0.75, { t, a: 0.55 * clamp(u), flick: 1 }); mj({ x: 470, y: 1700, t, expr: 'panic', sweat: 1, armL: [1.3, 1.5], armR: [1.3, 1.5] }); B(600, 1560, 0.55, t, { scared: 1, rot: 0.2 }); fog(c, t, 1, 1750); }); dark(0.25); vignette(c, 0.8); });
+  // 15: not my voice, I swear
+  at(L0(15) - 0.1, close(TP, (t) => B(540, 1560, 1.6, t, { scared: 1, sq: 0.04 * Math.sin(t * 30) }), { y: 1300, z: 1.2 }));
+  // 16: dolly-in on the Haetae — the eyes ignite
+  at(L0(16) - 0.1, (t, u) => { const k = clamp(u / 2.5); cam(c, { x: lerp(820, 860, k), y: lerp(1500, 1470, k), z: lerp(1.3, 2.4, ease(k)) }, () => { TP(t); HT(t, { awake: clamp((u - 1.2) / 0.8) }); }); dark(0.15); });
+  // 17: Bori explains
+  at(L0(17) - 0.1, close(TP, (t) => B(540, 1560, 1.6, t, { scared: 1, look: 1 }), { y: 1300, z: 1.2 }));
+  // 18: who broke the seal?
+  at(L0(18) - 0.1, close(TP, (t) => mj({ x: 540, y: 1640, t, expr: 'neutral', sweat: 1, look: [0.5, 0], hold: holdC, armR: [1.2, 0.4] }), { y: H1(1640) + 130, z: 1.8 }));
+  // 19: "You." punch-in
+  at(L0(19) - 0.1, (t, u) => close(TP, (t) => B(540, 1560, 1.6, t, { blink: 0, look: 0, sad: 1 }), { y: 1300, z: lerp(1.2, 1.7, easeOut(clamp(u * 3))) })(t, u));
+  // 20: RUN! the Haetae roars
+  at(L0(20) - 0.1, (t, u) => { cam(c, { x: 720, y: 1400, z: 1.3, ...shake(t, 14) }, () => { TP(t); haetae(c, 930, 1720, 0.75, { t, awake: 1, roar: 1, noBase: true }); mj(Object.assign({ x: 380 - u * 200, y: 1720, t, expr: 'panic', yell: 1, flip: true, lean: 0.25 }, run_(t))); }); speedLines(c, t, 700, 900, 'rgba(255,80,60,0.35)', 80, 300); });
+  // 21-24: the chase
+  const chase = (o = {}) => (t, u) => { cam(c, { x: 540, y: 1380, z: 1.05, ...shake(t, 4) }, () => { temple(c, t, { lit: lit(t), fogK: 0.5, mx: 800 - u * 60 }); const hx = 1060 - 40 * Math.sin(t * 3), hy = 1740 - 120 * Math.abs(Math.sin(t * 4)); haetae(c, hx, hy, 0.6, { t, awake: 1, roar: 0.6, noBase: true, flip: false });
+      mj(Object.assign({ x: 420, y: 1740, t, expr: o.ex || 'panic', yell: o.yell ? 1 : 0, lean: -0.25, flip: true, hold: o.cake ? holdC : null }, run_(t), o.armUp ? { armR: [2.9, 0.1] } : {})); B(420, H1(1740) - 130 + Math.sin(t * 15) * 8, 0.42, t, Object.assign({ scared: !o.happy, arms: 1 }, o.b || {})); }); speedLines(c, t, 540, 1300, 'rgba(255,255,255,0.3)', 60, 520); };
+  at(L0(21) - 0.1, chase({ yell: 1, cake: 1 }));
+  at(L0(22) - 0.1, chase({ cake: 1 }));
+  at(L0(23) - 0.1, chase({ yell: 1, cake: 1, armUp: 1 }));
+  // 24: "now we're talking!" -> a sneeze of blue fire
+  at(L0(24) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.2, ...shake(t, u > 1 ? 10 : 2) }, () => { temple(c, t, { lit: lit(t), fogK: 0.4 }); B(540, 1600, 1.4, t, { puff: 1, arms: 1, smug: u < 1, yell: u > 1 }); if (u > 1) { const k = clamp((u - 1) / 0.5); c.save(); c.globalAlpha = 1 - clamp((u - 1.6) * 2); c.shadowColor = '#6AB8FF'; c.shadowBlur = 40; blob(c, 540, 1420 - k * 40, 40 + 30 * k, 30 + 20 * k, '#6AB8FF', 0); blob(c, 540, 1420 - k * 40, 20 + 14 * k, 14 + 10 * k, '#e8f6ff', 0); c.restore(); } }); sparkles(c, t, 540, 1000, 300, 10, '#ffe08a'); });
+  // 25: that was a sneeze
+  at(L0(25) - 0.1, close(TP, (t) => mj({ x: 540, y: 1640, t, expr: 'dead', gloom: 0.3 }), { y: H1(1640) + 130, z: 1.8 }));
+  // 26: the mark ignites — the Haetae bows, the lanterns come back
+  at(L0(26) - 0.1, (t, u) => { if (u < 1.3) { c.fillStyle = '#0d0a1c'; c.fillRect(0, 0, W, H); speedLines(c, t, 540, 900, 'rgba(255,224,138,0.5)', 90, 260); mark(c, 540, 900, 1.9, clamp(u / 0.5), t, 1); impact(c, 1 - clamp(u / 0.3), '#fff6d0', '#fff6d0'); return; }
+    cam(c, { x: 620, y: 1420, z: 1.15 }, () => { TP(t); haetae(c, 880, 1740, 0.62, { t, awake: 1 - clamp((u - 1.3) / 1.5) * 0.7, bow: easeOut(clamp((u - 1.3) / 0.8)), noBase: true }); mj({ x: 400, y: 1740, t, expr: 'shock', armR: [2.4, 0.1] }); B(260, 1740, 0.45, t, { scared: 1 }); }); });
+  // 27: it bowed. to you.
+  at(L0(27) - 0.1, close(TP, (t) => B(540, 1560, 1.6, t, { look: 1, blush: 0 }), { y: 1300, z: 1.2, over: (t) => sparkles(c, t, 540, 800, 340, 10, '#ffe08a') }));
+  // 28: seven dots, seven seals (the last one is black)
+  at(L0(28) - 0.1, (t, u) => { c.fillStyle = '#120e22'; c.fillRect(0, 0, W, H); mark(c, 540, 860, 1.7, 1, t, 1); B(860, 1700, 0.9, t, { look: -1 }); vignette(c, 0.7); });
+  // 29: a blade at his neck (moon backlight), the watcher on the roof
+  at(L0(29) - 0.1, (t, u) => { cam(c, { x: 560, y: 1380, z: 1.25 }, () => { TP(t); masked(c, 940, 700, 0.5, t); sy({ x: 760, y: 1720, t, expr: 'angry', flip: true, armR: [1.5, 0.05], hold: (cc, hr) => sword(cc, hr[0], hr[1], Math.PI, 0.55) }); mj({ x: 380, y: 1720, t, expr: 'panic', sweat: 1, armL: [2.7, 0.3], armR: [2.7, 0.3] }); B(220, 1720, 0.4, t, { scared: 1 }); }); impact(c, 1 - clamp(u / 0.2), '#dfe8f2', '#dfe8f2'); });
+  // 30: "I can explain. It starts with hunger." -> the masked watcher
+  at(L0(30) - 0.1, (t, u) => { if (u < 2.4) { close(TP, (t) => { mj({ x: 540, y: 1640, t, expr: 'happy', sweat: 1, armL: [2.7, 0.3], armR: [2.7, 0.3] }); sword(c, 900, H1(1640) + 150, Math.PI, 0.7); }, { y: H1(1640) + 130, z: 1.7 })(t, u); return; }
+    cam(c, { x: 540, y: 900, z: lerp(1.4, 1.8, clamp((u - 2.4) / 3)) }, () => { nightSky(c, t, { mx: 540, my: 520, ms: 2.4 }); c.fillStyle = P.roof; c.beginPath(); c.moveTo(-600, 1300); c.quadraticCurveTo(540, 980, W + 600, 1300); c.lineTo(W + 600, 2700); c.lineTo(-600, 2700); c.fill(); masked(c, 540, 1110, 1.0, t); }); vignette(c, 0.8); });
+} });
+</script>
+</body></html>

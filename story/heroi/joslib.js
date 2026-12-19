@@ -1,0 +1,169 @@
+// joslib.js: A Lenda dos Sete Guardiões — Joseon night world for the canvas engine.
+// Night blue-violet, warm amber lanterns, cold teal spirits. Chibi cast via person(..., {chibi: 1}).
+import { W, H, OL, clamp, lerp, ease, easeOut, person, cam, shake, speedLines, sparkles, txt, rrect, poly, blob, star, vignette } from './anime.js';
+export const P = { night: '#1A1530', night2: '#2E3A5F', moon: '#fff4cf', amber: '#FFB347', teal: '#7FE0D0', red: '#B8322A', green: '#2E8B57', blue: '#3A6EA5', wood: '#5a3a22', stone: '#8d8a96', stoneD: '#5f5c68', roof: '#2b2838', fog: '#c9d6e8', cream: '#FFF1CF', gold: '#E3B04B', jade: '#3fb07a', bori: '#4FC3B0' };
+const R = (s) => { let x = s; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
+
+// ---------- sky + fog ----------
+export function nightSky(c, t, o = {}) {
+  const g = c.createLinearGradient(0, -600, 0, 1500); g.addColorStop(0, '#0d0a1c'); g.addColorStop(0.6, P.night); g.addColorStop(1, P.night2);
+  c.fillStyle = g; c.fillRect(-600, -600, W + 1200, H + 1600);
+  const r = R(3); c.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { const x = r() * (W + 1200) - 600, y = r() * 1200 - 500; c.globalAlpha = 0.3 + 0.5 * Math.abs(Math.sin(t * 1.5 + i)); c.fillRect(x, y, 4, 4); } c.globalAlpha = 1;
+  const mx = o.mx ?? 800, my = o.my ?? 260, ms = o.ms ?? 1;
+  c.save(); c.shadowColor = P.moon; c.shadowBlur = 90; blob(c, mx, my, 110 * ms, 110 * ms, o.red ? '#ffb0a0' : P.moon, 0); c.restore();
+  blob(c, mx - 30 * ms, my - 20 * ms, 22 * ms, 18 * ms, 'rgba(0,0,0,0.06)', 0); blob(c, mx + 34 * ms, my + 30 * ms, 16 * ms, 14 * ms, 'rgba(0,0,0,0.06)', 0);
+}
+export function fog(c, t, k = 1, y0 = 1500) {
+  if (k <= 0) return; c.save(); c.globalAlpha = 0.55 * k;
+  for (let i = 0; i < 7; i++) { const x = ((t * (20 + i * 6) + i * 260) % (W + 1400)) - 700, y = y0 + (i % 3) * 120 - 120; c.fillStyle = P.fog; c.beginPath(); c.ellipse(x, y, 520, 70 + (i % 2) * 30, 0, 0, 7); c.fill(); }
+  c.restore();
+}
+export function lantern(c, x, y, s, lit, t, col = P.amber) {
+  c.save(); c.translate(x, y + Math.sin(t * 2 + x) * 3); c.scale(s, s);
+  c.strokeStyle = OL; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -70); c.lineTo(0, -40); c.stroke();
+  if (lit > 0) { c.save(); c.globalAlpha = 0.45 * lit; const g = c.createRadialGradient(0, 0, 5, 0, 0, 120); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,179,71,0)'); c.fillStyle = g; c.fillRect(-120, -120, 240, 240); c.restore(); }
+  rrect(c, -30, -42, 60, 84, 26, lit > 0.5 ? col : '#4a4258', 5); rrect(c, -22, -48, 44, 10, 4, P.red, 4); rrect(c, -22, 38, 44, 10, 4, P.red, 4);
+  c.restore();
+}
+
+// ---------- the temple ----------
+// lit: 0..1 how many lanterns still lit (they go out from the back), fogK: fog strength
+export function temple(c, t, o = {}) {
+  nightSky(c, t, o);
+  const lit = o.lit ?? 1;
+  // far mountains
+  c.fillStyle = '#1f1a36'; c.beginPath(); c.moveTo(-600, 1100); for (let x = -600; x <= W + 600; x += 120) c.lineTo(x, 820 + 120 * Math.sin(x * 0.006) + 60 * Math.sin(x * 0.017)); c.lineTo(W + 600, 1100); c.fill();
+  // main hall
+  const hx = 540, hy = 1180;
+  rrect(c, hx - 420, hy - 260, 840, 300, 0, '#3a2a2a', 7);
+  for (let i = 0; i < 6; i++) rrect(c, hx - 400 + i * 156, hy - 260, 34, 300, 4, P.red, 5);
+  for (let i = 0; i < 5; i++) { rrect(c, hx - 350 + i * 156, hy - 210, 100, 220, 4, '#5a4030', 5); c.fillStyle = `rgba(255,200,120,${0.5 * lit})`; c.fillRect(hx - 340 + i * 156, hy - 200, 80, 200); }
+  // dancheong band
+  for (let i = 0; i < 18; i++) rrect(c, hx - 430 + i * 48, hy - 300, 46, 40, 2, ['#2E8B57', '#3A6EA5', '#B8322A'][i % 3], 3);
+  // curved roof
+  c.fillStyle = P.roof; c.strokeStyle = OL; c.lineWidth = 8; c.beginPath(); c.moveTo(hx - 600, hy - 330); c.quadraticCurveTo(hx - 520, hy - 300, hx - 420, hy - 400); c.lineTo(hx - 300, hy - 520); c.quadraticCurveTo(hx, hy - 560, hx + 300, hy - 520); c.lineTo(hx + 420, hy - 400); c.quadraticCurveTo(hx + 520, hy - 300, hx + 600, hy - 330); c.lineTo(hx + 470, hy - 290); c.lineTo(hx - 470, hy - 290); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,0.08)'; c.lineWidth = 5; for (let i = 0; i < 14; i++) { c.beginPath(); c.moveTo(hx - 360 + i * 55, hy - 500 + Math.abs(i - 6.5) * 6); c.lineTo(hx - 440 + i * 68, hy - 300); c.stroke(); }
+  // courtyard ground
+  const g = c.createLinearGradient(0, hy, 0, 2700); g.addColorStop(0, '#4a4660'); g.addColorStop(1, '#2a2638'); c.fillStyle = g; c.fillRect(-600, hy + 40, W + 1200, 2700);
+  c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 4; for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(-600, hy + 90 + i * i * 14); c.lineTo(W + 600, hy + 90 + i * i * 14); c.stroke(); }
+  // lantern strings (go out from the back = right to left)
+  for (let i = 0; i < 9; i++) { const x = -260 + i * 200, on = clamp((lit * 9) - (8 - i)); lantern(c, x, 760 + 30 * Math.sin(i), 0.9, on, t); }
+  if (o.fogK !== 0) fog(c, t, o.fogK ?? 0.6, 1600);
+}
+// the altar with seven celadon jars; crack = 0..1 on the first jar
+export function altar(c, x, y, s, o = {}) {
+  const t = o.t || 0; c.save(); c.translate(x, y); c.scale(s, s);
+  rrect(c, -360, -40, 720, 120, 10, '#5a3022', 8); rrect(c, -380, -60, 760, 30, 8, '#7a4430', 7);
+  for (let i = 0; i < 7; i++) { const jx = -300 + i * 100; jar(c, jx, -60, 0.8, { t, crack: i === 0 ? (o.crack || 0) : 0, open: i === 0 ? (o.open || 0) : 0, black: i === 6 }); }
+  if (o.cake !== false) { blob(c, 330, -80, 34, 22, '#fff', 6); blob(c, 330, -96, 30, 16, '#fff7ea', 5); blob(c, 320, -100, 6, 4, '#ff9fb0', 0); }
+  c.restore();
+}
+export function jar(c, x, y, s, o = {}) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  if (o.open) { c.save(); c.globalAlpha = o.open; const g = c.createRadialGradient(0, -70, 5, 0, -70, 220); g.addColorStop(0, 'rgba(127,224,208,0.9)'); g.addColorStop(1, 'rgba(127,224,208,0)'); c.fillStyle = g; c.fillRect(-220, -290, 440, 440); c.restore(); }
+  c.beginPath(); c.moveTo(-28, 0); c.quadraticCurveTo(-56, -50, -30, -96); c.lineTo(-22, -112); c.lineTo(22, -112); c.lineTo(30, -96); c.quadraticCurveTo(56, -50, 28, 0); c.closePath();
+  c.fillStyle = o.black ? '#2a2a35' : '#9fd0c0'; c.fill(); c.strokeStyle = OL; c.lineWidth = 6; c.stroke();
+  c.strokeStyle = P.red; c.lineWidth = 6; c.beginPath(); c.moveTo(-40, -70); c.lineTo(40, -70); c.stroke();
+  rrect(c, -12, -102, 24, 50, 3, '#f6edc6', 4); c.strokeStyle = P.red; c.lineWidth = 3; c.beginPath(); c.moveTo(-6, -92); c.lineTo(6, -80); c.moveTo(6, -92); c.lineTo(-6, -80); c.stroke();
+  if (o.crack > 0) { c.strokeStyle = P.teal; c.lineWidth = 6; c.shadowColor = P.teal; c.shadowBlur = 20; c.beginPath(); c.moveTo(-10, -112); c.lineTo(4, -80 * 1 + 10); c.lineTo(-8, -60); c.lineTo(10, -30 + 20 * (1 - o.crack)); c.stroke(); }
+  c.restore();
+}
+
+// ---------- creatures ----------
+// Bori: round teal rice-cake dragon, jade horns, whiskers, blue-flame tail. feet at (x, y)
+export function bori(c, x, y, s = 1, o = {}) {
+  const t = o.t || 0, talk = o.talk || 0; c.save(); c.translate(x, y); c.rotate(o.rot || 0); c.scale(s * (o.flip ? -1 : 1) * (1 + (o.sq || 0) * 0.5), s * (1 - (o.sq || 0)));
+  c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(0, 4, 90, 14, 0, 0, 7); c.fill();
+  // tail with flame
+  c.save(); c.strokeStyle = OL; c.lineWidth = 34; c.lineCap = 'round'; c.beginPath(); c.moveTo(60, -40); c.quadraticCurveTo(150, -20 + Math.sin(t * 4) * 20, 170, -110); c.stroke(); c.strokeStyle = P.bori; c.lineWidth = 22; c.stroke();
+  const fl = 1 + 0.15 * Math.sin(t * 18); c.translate(172, -128); c.shadowColor = '#6AB8FF'; c.shadowBlur = 30; poly(c, [[0, 26], [-22, 0], [0, -46 * fl], [22, 0]], '#6AB8FF', 5); poly(c, [[0, 14], [-10, 0], [0, -22 * fl], [10, 0]], '#e8f6ff', 0); c.restore();
+  // feet
+  for (const sd of [-1, 1]) blob(c, sd * 40, -10, 26, 16, P.bori, 7);
+  // body
+  blob(c, 0, -90, 100 * (o.puff ? 1.12 : 1), 90, P.bori, 10); blob(c, 0, -60, 62, 46, P.cream, 0);
+  for (let i = 0; i < 3; i++) { c.strokeStyle = 'rgba(0,0,0,0.12)'; c.lineWidth = 4; c.beginPath(); c.arc(0, -40 - i * 18, 40, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+  // horns
+  for (const sd of [-1, 1]) poly(c, [[sd * 40, -168], [sd * 62, -230], [sd * 70, -224], [sd * 58, -160]], P.jade, 6);
+  // whiskers (antennas when scared)
+  c.strokeStyle = OL; c.lineWidth = 5; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 70, -96); const up = o.scared ? -1 : 1; c.quadraticCurveTo(sd * 130, -96 + up * 10 + Math.sin(t * 5) * 8, sd * 160, -96 - up * 50); c.stroke(); }
+  // arms
+  for (const sd of [-1, 1]) blob(c, sd * 88, -70 - (o.arms ? 30 : 0), 18, 14, P.bori, 6);
+  // eyes
+  const shut = o.blink ? 0.12 : 1;
+  for (const sd of [-1, 1]) { c.save(); c.translate(sd * 38, -118); c.scale(1, shut); if (o.cry) { c.strokeStyle = OL; c.lineWidth = 7; c.beginPath(); c.arc(0, 4, 16, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } else { blob(c, 0, 0, 24, 28, P.gold, 6); c.fillStyle = OL; c.beginPath(); c.ellipse(2 + (o.look || 0) * 5, 2, o.scared ? 9 : 5, 18, 0, 0, 7); c.fill(); blob(c, -7, -10, 5, 5, '#fff', 0); } c.restore(); }
+  if (o.smug) { c.strokeStyle = OL; c.lineWidth = 6; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 16, -150); c.lineTo(sd * 58, -142); c.stroke(); } }
+  // mouth
+  c.strokeStyle = OL; c.lineWidth = 6; if (talk > 0.05 || o.yell) blob(c, 0, -74, 14 + 6 * talk, 6 + 16 * Math.max(talk, o.yell ? 1 : 0), '#5a1a26', 5); else { c.beginPath(); if (o.sad || o.scared) c.arc(0, -64, 12, Math.PI * 1.2, Math.PI * 1.8); else { c.moveTo(-14, -80); c.quadraticCurveTo(0, -66, 14, -80); } c.stroke(); }
+  if (o.blush) for (const sd of [-1, 1]) blob(c, sd * 62, -88, 14, 8, 'rgba(255,120,140,0.6)', 0);
+  if (o.cry) for (const sd of [-1, 1]) { c.fillStyle = '#9fd8ff'; c.fillRect(sd * 38 - 6, -110, 12, 60 + 10 * Math.sin(t * 8)); }
+  c.restore();
+}
+// Haetae: stone guardian lion. awake 0..1 (red eyes), bow 0..1, feet at (x, y)
+export function haetae(c, x, y, s = 1, o = {}) {
+  const t = o.t || 0, aw = o.awake || 0, bow = o.bow || 0; c.save(); c.translate(x, y); c.scale(s * (o.flip ? -1 : 1), s);
+  c.fillStyle = 'rgba(0,0,0,0.3)'; c.beginPath(); c.ellipse(0, 6, 260, 30, 0, 0, 7); c.fill();
+  if (!o.noBase) rrect(c, -240, -60, 480, 70, 8, P.stoneD, 8);
+  const by = o.noBase ? 0 : -60;
+  // legs + body
+  for (const lx of [-150, -60, 70, 160]) rrect(c, lx - 30, by - 150, 60, 150, 20, P.stone, 7);
+  blob(c, 0, by - 200, 220, 110, P.stone, 9);
+  // mane + head
+  c.save(); c.translate(-150, by - 280 + bow * 120); c.rotate(-bow * 0.5 + (aw ? Math.sin(t * 6) * 0.03 : 0));
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; blob(c, Math.cos(a) * 110, Math.sin(a) * 100, 50, 46, P.stoneD, 7); }
+  blob(c, 0, 0, 115, 105, P.stone, 9);
+  // horn
+  poly(c, [[-10, -100], [10, -170], [26, -96]], P.stoneD, 7);
+  // eyes
+  for (const sd of [-1, 1]) { blob(c, sd * 44, -20, 30, 24, '#5b5866', 6); if (aw > 0) { c.save(); c.shadowColor = '#ff3030'; c.shadowBlur = 40 * aw; blob(c, sd * 44, -20, 18 * aw + 4, 14 * aw + 3, `rgba(255,60,50,${aw})`, 0); c.restore(); } }
+  c.strokeStyle = OL; c.lineWidth = 7; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 18, -52); c.lineTo(sd * 72, -46 + (aw ? -12 : 0)); c.stroke(); }
+  // snout + mouth
+  blob(c, 0, 40, 60, 40, '#a3a0ab', 7); blob(c, 0, 26, 20, 14, OL, 0);
+  if (o.roar) { blob(c, 0, 72, 50, 26 + 16 * o.roar, '#3a1820', 6); for (const sd of [-1, 1]) poly(c, [[sd * 30, 52], [sd * 22, 72], [sd * 14, 52]], '#fff', 3); }
+  else { c.beginPath(); c.moveTo(-40, 68); c.quadraticCurveTo(0, 84, 40, 68); c.stroke(); }
+  // cracks
+  if (aw > 0) { c.strokeStyle = 'rgba(255,90,60,' + aw * 0.8 + ')'; c.lineWidth = 4; c.beginPath(); c.moveTo(70, -70); c.lineTo(50, -40); c.lineTo(66, -10); c.moveTo(-80, 30); c.lineTo(-60, 60); c.stroke(); }
+  c.restore();
+  // tail
+  c.strokeStyle = OL; c.lineWidth = 30; c.lineCap = 'round'; c.beginPath(); c.moveTo(200, by - 220); c.quadraticCurveTo(290, by - 330 + Math.sin(t * 3) * aw * 30, 250, by - 380); c.stroke(); c.strokeStyle = P.stone; c.lineWidth = 18; c.stroke();
+  c.restore();
+}
+// the Bride of the Mist: only a silhouette in the fog
+export function ghost(c, x, y, s, o = {}) {
+  const t = o.t || 0, a = o.a ?? 1; if (a <= 0) return; c.save(); c.globalAlpha = a * (0.7 + 0.3 * Math.sin(t * 9) * (o.flick || 0)); c.translate(x, y + Math.sin(t * 1.4) * 10); c.scale(s, s);
+  const g = c.createLinearGradient(0, -520, 0, 0); g.addColorStop(0, 'rgba(240,248,255,0.95)'); g.addColorStop(1, 'rgba(201,214,232,0)');
+  c.fillStyle = g; c.beginPath(); c.moveTo(0, -520); c.quadraticCurveTo(-130, -470, -150, -260); c.quadraticCurveTo(-170, -60, -120 + Math.sin(t * 2) * 20, 0); c.lineTo(120 + Math.sin(t * 2 + 1) * 20, 0); c.quadraticCurveTo(170, -60, 150, -260); c.quadraticCurveTo(130, -470, 0, -520); c.fill();
+  c.fillStyle = 'rgba(20,16,30,0.9)'; c.beginPath(); c.ellipse(0, -400, 60, 76, 0, 0, 7); c.fill(); // the face is never shown: dark hollow under the veil
+  c.fillStyle = 'rgba(15,12,20,0.9)'; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 40, -440); c.quadraticCurveTo(sd * 90, -260, sd * 70, -120); c.lineTo(sd * 55, -120); c.quadraticCurveTo(sd * 70, -260, sd * 30, -420); c.fill(); }
+  c.restore();
+}
+// the masked watcher on the roof
+export function masked(c, x, y, s, t) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = '#0a0810'; c.beginPath(); c.moveTo(-90, 0); c.lineTo(-60 + Math.sin(t * 3) * 10, -260); c.lineTo(60 + Math.sin(t * 3 + 1) * 14, -260); c.lineTo(110 + Math.sin(t * 2) * 30, 0); c.fill();
+  blob(c, 0, -300, 50, 56, '#0a0810', 0); blob(c, 0, -292, 36, 44, '#f4f1ea', 4);
+  rrect(c, -110, -352, 220, 18, 9, '#0a0810', 0); blob(c, 0, -362, 54, 30, '#0a0810', 0);
+  c.restore();
+}
+// the seven-dot mark on a hand (big insert)
+export function mark(c, x, y, s, k, t, lit = 1) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  blob(c, 0, 60, 150, 170, '#f6d7b0', 8); for (let i = 0; i < 4; i++) rrect(c, -130 + i * 72, -210 + Math.abs(i - 1.5) * 20, 56, 180, 28, '#f6d7b0', 7); rrect(c, 120, -20, 56, 150, 28, '#f6d7b0', 7);
+  for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 7, px = Math.cos(a) * 80, py = 60 + Math.sin(a) * 80, black = i === 6, on = !black && i < lit;
+    if (on || (black && k > 0.5)) { c.save(); c.shadowColor = black ? '#9a7bff' : '#ffe08a'; c.shadowBlur = 40 * k; blob(c, px, py, 18, 18, black ? '#140f20' : '#ffd34a', 4); c.restore(); } else blob(c, px, py, 14, 14, 'rgba(120,90,60,0.35)', 3); }
+  if (k > 0) { c.save(); c.globalAlpha = 0.5 * k; c.strokeStyle = '#ffe08a'; c.lineWidth = 6; c.beginPath(); c.arc(0, 60, 80, 0, 7); c.stroke(); c.restore(); }
+  c.restore();
+}
+export function cake(c, x, y, s) { c.save(); c.translate(x, y); c.scale(s, s); blob(c, 0, 0, 34, 22, '#fff', 6); blob(c, 0, -16, 30, 16, '#fff7ea', 5); blob(c, -10, -20, 6, 4, '#ff9fb0', 0); c.restore(); }
+export function sword(c, x, y, rot, s = 1) { c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.save(); c.shadowColor = '#cfe8ff'; c.shadowBlur = 20; poly(c, [[0, -8], [520, -6], [560, 0], [520, 6], [0, 8]], '#dfe8f2', 4); c.restore(); rrect(c, -20, -26, 16, 52, 4, P.gold, 4); rrect(c, -110, -10, 92, 20, 8, '#1a1418', 4); c.restore(); }
+
+// ---------- shared shot helpers ----------
+export function mk(ctx) {
+  const { c, TK, HY, K } = ctx;
+  const ch = (who, o) => person(c, K[who], Object.assign({ chibi: 1, s: 1 }, o, { talk: o.talk != null ? o.talk : TK(who, o.t) }));
+  const H1 = (y, s = 1) => HY(y, s, 1);
+  const close = (bg, draw, o = {}) => (t, u) => { bg(t, u); cam(c, { x: o.x || 540, y: o.y || 1250, z: o.z || 1.7, ...shake(t, o.shake || 0) }, () => draw(t, u)); if (o.lines) speedLines(c, t, 540, 900, o.lines, 90, 300); if (o.over) o.over(t, u); };
+  const B = (x, y, s, t, o = {}) => bori(c, x, y, s, Object.assign({ t, talk: TK('bori', t) }, o));
+  const title = (u, ep, name, y = 330) => { const k = easeOut(clamp(u * 2.5)) * (1 - clamp((u - 2.6) * 3)); if (k <= 0) return; c.save(); c.globalAlpha = k; c.translate(0, (1 - k) * 40);
+    rrect(c, 80, y, 920, 230, 30, 'rgba(20,16,36,0.88)', 8); rrect(c, 120, y - 34, 330, 70, 35, P.red, 6); txt(c, ep, 285, y + 2, 36, '#fff', { stroke: 0 }); txt(c, name, 540, y + 130, 74, P.cream, { stroke: 0 }); c.restore(); };
+  return { ch, H1, close, B, title };
+}

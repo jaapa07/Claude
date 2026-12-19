@@ -1,0 +1,285 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "minjae",
+   "text": "Três dias sem comer. Hoje… eu janto no templo.",
+   "key": {
+    "templo": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Por que todo templo à noite parece que quer me matar?",
+   "key": {
+    "matar": "red"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "As lanternas apagaram sozinhas. Normal. Super normal.",
+   "key": {
+    "sozinhas": "red"
+   }
+  },
+  {
+   "voice": "fantasma",
+   "text": "Devolve… o que não é seu…",
+   "key": {
+    "Devolve": "red"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Quem disse isso?! Eu nem peguei nada ainda!",
+   "key": {
+    "ainda": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Ainda.",
+   "key": {
+    "Ainda": "yellow"
+   },
+   "must": [
+    "ainda"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Bolinho de arroz… vem com o papai.",
+   "key": {
+    "Bolinho": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Ops. Isso era… importante?",
+   "key": {
+    "importante": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Finalmente! Trezentos anos preso num pote!",
+   "key": {
+    "Trezentos": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Um lagarto falante?!",
+   "key": {
+    "lagarto": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Lagarto?! Eu sou o Bori, espírito ancestral dos dragões!",
+   "key": {
+    "Bori": "yellow"
+   },
+   "say": "Lagarto?! Eu sou o Bóri, espírito ancestral dos dragões!",
+   "must": [
+    "dragões"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "E isso aí na sua mão é o MEU bolinho.",
+   "key": {
+    "MEU": "yellow"
+   },
+   "must": [
+    "bolinho"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Achado não é roubado.",
+   "key": {
+    "roubado": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "É literalmente roubado. Você tá num templo.",
+   "key": {
+    "literalmente": "yellow"
+   }
+  },
+  {
+   "voice": "fantasma",
+   "text": "Sete selos… um quebrado…",
+   "key": {
+    "quebrado": "red"
+   },
+   "must": [
+    "selos"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Essa voz não é minha. Eu juro.",
+   "key": {
+    "juro": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "E por que a estátua tá olhando pra mim?",
+   "key": {
+    "estátua": "red"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "É o Haetae. Ele acorda quando alguém quebra um selo.",
+   "key": {
+    "Haetae": "yellow"
+   },
+   "say": "É o Rétê. Ele acorda quando alguém quebra um selo.",
+   "must": [
+    "selo"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "E quem quebrou o selo?",
+   "must": [
+    "quebrou"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Você.",
+   "key": {
+    "Você": "yellow"
+   },
+   "must": [
+    "você"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "CORRE!",
+   "key": {
+    "CORRE": "red"
+   },
+   "must": [
+    "corre"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Bori, solta um fogo! Um raio! Qualquer coisa!",
+   "key": {
+    "fogo": "yellow"
+   },
+   "say": "Bóri, solta um fogo! Um raio! Qualquer coisa!"
+  },
+  {
+   "voice": "bori",
+   "text": "Tô fraco. Trezentos anos sem comer. Me dá o bolinho!",
+   "key": {
+    "bolinho": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Toma! Toma o bolinho!",
+   "key": {
+    "Toma": "yellow"
+   },
+   "must": [
+    "toma"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Agora sim!",
+   "key": {
+    "sim": "yellow"
+   },
+   "must": [
+    "agora"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Isso foi um espirro.",
+   "key": {
+    "espirro": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Ele… parou?",
+   "key": {
+    "parou": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Ele se curvou. Pra você. Isso não devia acontecer.",
+   "key": {
+    "curvou": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Sete pontos na sua mão. Sete selos. Você tem um problema enorme, garoto.",
+   "key": {
+    "Sete": "yellow"
+   },
+   "must": [
+    "selos"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Parado. Ladrão de templo.",
+   "key": {
+    "Ladrão": "red"
+   },
+   "must": [
+    "ladrão"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Eu posso explicar. Começa com fome.",
+   "key": {
+    "fome": "yellow"
+   }
+  }
+ ]
+}

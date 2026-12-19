@@ -1,0 +1,266 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "minjae",
+   "text": "Moça, as cordas tão apertadas. Afrouxa só um pouquinho?",
+   "key": {
+    "cordas": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Não.",
+   "key": {
+    "Não": "yellow"
+   },
+   "must": [
+    "não"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Pelo menos me diz seu nome. Pra eu saber quem me prendeu.",
+   "key": {
+    "nome": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Seo-Yun. E você fala demais pra um ladrão.",
+   "key": {
+    "Seo-Yun": "yellow"
+   },
+   "say": "Sôiun. E você fala demais pra um ladrão.",
+   "must": [
+    "ladrão"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Ele come demais também.",
+   "key": {
+    "come": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Quem falou isso?",
+   "must": [
+    "falou"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Meu estômago. Ele tem opinião própria.",
+   "key": {
+    "estômago": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Quieto. Os sinos tocaram três vezes.",
+   "key": {
+    "sinos": "red"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Três vezes é ruim. Três vezes é muito ruim.",
+   "key": {
+    "ruim": "red"
+   }
+  },
+  {
+   "voice": "fantasma",
+   "text": "Fome… fome…",
+   "key": {
+    "Fome": "red"
+   },
+   "must": [
+    "fome"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Tem gente pendurada nos bambus. De cabeça pra baixo!",
+   "key": {
+    "baixo": "red"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Espíritos famintos. Fica atrás de mim.",
+   "key": {
+    "famintos": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Eu tô amarrado! Atrás de você é o único lugar onde eu consigo ficar!",
+   "key": {
+    "amarrado": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Então fica quieto e conta até sete.",
+   "key": {
+    "sete": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Um… dois… cinco… me perdi!",
+   "key": {
+    "perdi": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Ela é rápida! Eu gosto dela!",
+   "key": {
+    "rápida": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "São muitos…",
+   "key": {
+    "muitos": "red"
+   },
+   "must": [
+    "muitos"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Seo-Yun! Atrás de você!",
+   "key": {
+    "Atrás": "red"
+   },
+   "say": "Sôiun! Atrás de você!",
+   "must": [
+    "atrás"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ai! Eu tropecei! Foi de propósito! Tropeço heroico!",
+   "key": {
+    "heroico": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Mostra a sua mão.",
+   "key": {
+    "mão": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Sete pontos. Então a lenda é verdade.",
+   "key": {
+    "lenda": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Que lenda? Ninguém me conta nada!",
+   "key": {
+    "nada": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Mudança de planos. Você vem comigo pra Hanseong.",
+   "key": {
+    "Hanseong": "yellow"
+   },
+   "say": "Mudança de planos. Você vem comigo pra Ransóngue.",
+   "must": [
+    "comigo"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Preso não costuma ganhar viagem.",
+   "key": {
+    "viagem": "yellow"
+   }
+  },
+  {
+   "voice": "minjae",
+   "text": "Toma. O último bolinho. Metade é sua.",
+   "key": {
+    "Metade": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Eu não gosto de doce.",
+   "key": {
+    "doce": "yellow"
+   }
+  },
+  {
+   "voice": "bori",
+   "text": "Ela comeu tudo. Eu vi.",
+   "key": {
+    "tudo": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "…Estava bom.",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "bom"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ei… a sua mão tá brilhando.",
+   "key": {
+    "brilhando": "yellow"
+   }
+  },
+  {
+   "voice": "seoyun",
+   "text": "Essa cicatriz… nunca brilhou antes.",
+   "key": {
+    "cicatriz": "red"
+   }
+  }
+ ]
+}

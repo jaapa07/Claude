@@ -12,6 +12,12 @@ const TAU = Math.PI * 2;
 
 // ---------------- the cast ----------------
 export const CAST = {
+  minjae: { name: 'MIN-JAE', tag: '#C0392B', skin: '#f6d7b0', hair: '#1a1418', hairStyle: 'messy', iris: '#8a5a2b', top: '#F2E6C9', pants: '#5A7A9A', shoes: '#c9a66b', belt: false, band: '#C0392B' },
+  seoyun: { name: 'SEO-YUN', tag: '#1F4E5F', skin: '#f7dcc0', hair: '#141018', hairStyle: 'pony', ring: '#3fb07a', iris: '#4a4a5a', top: '#1F4E5F', pants: '#173a47', shoes: '#2a1f1a', belt: '#E3B04B', cape: '#8E8E9A' },
+  doyun: { name: 'DO-YUN', tag: '#D9682B', skin: '#f6d2a8', hair: '#3a2416', hairStyle: 'messy', iris: '#5a3a1a', top: '#D9682B', pants: '#6B4226', shoes: '#3a2a1a', glasses: true, belt: '#6B4226' },
+  taeryong: { name: 'TAE-RYONG', tag: '#6E1E2B', skin: '#eed3b5', hair: '#0f0c12', hairStyle: 'bun', iris: '#F2A93B', top: '#15121A', pants: '#15121A', shoes: '#0f0c12', robe: '#15121A', fur: '#6E1E2B', belt: false },
+  bori: { name: 'BORI', tag: '#4FC3B0' },
+  fantasma: { name: '???', tag: '#9aa8b8' },
   niko: { name: 'NIKO', tag: '#7B4FD9', skin: '#fbe3c4', hair: '#2A1B3D', hairStyle: 'messy', iris: '#6a3fc0', top: '#7B4FD9', pants: '#4a2f8a', shoes: '#FFF1CF', belt: false, scarf: '#FFC530' },
   aurora: { name: 'DONA AURORA', tag: '#FFC530', skin: '#f3d6bf', hair: '#efe8f4', hairStyle: 'bun', glasses: true, iris: '#6a4a2a', top: '#9a6ad8', pants: '#9a6ad8', shoes: '#5a3a2a', robe: '#9a6ad8', fur: '#FFC530', scarf: '#FFC530' },
   crianca: { name: 'LILI', tag: '#ffb347', skin: '#f7d9bd', hair: '#7a3a1a', hairStyle: 'bun', iris: '#3a2a1a', top: '#FFC530', pants: '#e2a020', shoes: '#c0392b', belt: false },
@@ -120,6 +126,10 @@ function hairFront(c, r, ch, t) {
     c.strokeStyle = 'rgba(140,170,210,0.5)'; c.lineWidth = 6; c.beginPath(); c.arc(0, -r * 0.4, r * 0.75, Math.PI * 1.2, Math.PI * 1.45); c.stroke();
   } else if (ch.hairStyle === 'bun') {
     blob(c, 0, -r * 1.15, r * 0.38, r * 0.32, ch.hair); c.beginPath(); c.moveTo(-r * 1.05, r * 0.05); c.quadraticCurveTo(-r * 1.1, -r * 1.15, 0, -r * 1.05); c.quadraticCurveTo(r * 1.1, -r * 1.15, r * 1.05, r * 0.05); c.quadraticCurveTo(r * 0.6, -r * 0.55, 0, -r * 0.5); c.quadraticCurveTo(-r * 0.6, -r * 0.55, -r * 1.05, r * 0.05); c.closePath(); c.stroke(); c.fill();
+  } else if (ch.hairStyle === 'pony') {
+    const sw = Math.sin(t * 3) * 0.12; c.save(); c.translate(r * 0.15, -r * 1.0); c.rotate(0.5 + sw); c.beginPath(); c.moveTo(-r * 0.2, 0); c.quadraticCurveTo(r * 0.9, -r * 0.2, r * 1.35, r * 0.9); c.quadraticCurveTo(r * 0.7, r * 0.5, r * 0.15, r * 0.25); c.closePath(); c.stroke(); c.fill(); c.restore();
+    blob(c, r * 0.1, -r * 1.02, r * 0.16, r * 0.14, ch.ring || '#3fb07a', 5);
+    c.fillStyle = ch.hair; c.beginPath(); c.moveTo(-r * 1.05, r * 0.15); c.quadraticCurveTo(-r * 1.1, -r * 1.15, 0, -r * 1.05); c.quadraticCurveTo(r * 1.1, -r * 1.15, r * 1.05, r * 0.15); c.lineTo(r * 0.8, -r * 0.3); c.quadraticCurveTo(r * 0.3, -r * 0.6, -r * 0.1, -r * 0.45); c.lineTo(-r * 0.5, -r * 0.1); c.lineTo(-r * 0.75, -r * 0.45); c.closePath(); c.stroke(); c.fill();
   } else if (ch.hairStyle === 'bald') {
     c.beginPath(); c.moveTo(-r * 1.02, r * 0.1); c.quadraticCurveTo(-r * 1.1, -r * 0.4, -r * 0.8, -r * 0.55); c.lineTo(-r * 0.75, -r * 0.1); c.closePath(); c.stroke(); c.fill(); c.beginPath(); c.moveTo(r * 1.02, r * 0.1); c.quadraticCurveTo(r * 1.1, -r * 0.4, r * 0.8, -r * 0.55); c.lineTo(r * 0.75, -r * 0.1); c.closePath(); c.stroke(); c.fill();
   }
@@ -155,6 +165,7 @@ export function head(c, r, ch, st) {
   if (ch.stache) { c.fillStyle = ch.stache; c.beginPath(); c.moveTo(0, r * 0.45); c.quadraticCurveTo(-r * 0.35, r * 0.35, -r * 0.55, r * 0.62); c.quadraticCurveTo(-r * 0.25, r * 0.6, 0, r * 0.53); c.quadraticCurveTo(r * 0.25, r * 0.6, r * 0.55, r * 0.62); c.quadraticCurveTo(r * 0.35, r * 0.35, 0, r * 0.45); c.fill(); }
   if (ch.glasses) { c.strokeStyle = OL; c.lineWidth = 5; for (const sd of [-1, 1]) { c.beginPath(); c.roundRect(sd * r * 0.42 - r * 0.28, r * 0.0, r * 0.56, r * 0.38, 8); c.stroke(); } c.beginPath(); c.moveTo(-r * 0.14, r * 0.15); c.lineTo(r * 0.14, r * 0.15); c.stroke(); }
   hairFront(c, r, ch, t);
+  if (ch.band) { c.save(); c.fillStyle = ch.band; c.strokeStyle = OL; c.lineWidth = 5; c.beginPath(); c.moveTo(-r * 1.04, -r * 0.42); c.quadraticCurveTo(0, -r * 0.72, r * 1.04, -r * 0.42); c.lineTo(r * 1.02, -r * 0.24); c.quadraticCurveTo(0, -r * 0.52, -r * 1.02, -r * 0.24); c.closePath(); c.fill(); c.stroke(); poly(c, [[r * 1.0, -r * 0.36], [r * 1.45, -r * 0.2 + Math.sin(t * 6) * 8], [r * 1.4, -r * 0.02 + Math.sin(t * 6 + 1) * 8], [r * 0.98, -r * 0.26]], ch.band, 5); c.restore(); }
   if (ch.helmet) { c.fillStyle = ch.helmet; c.strokeStyle = OL; c.lineWidth = 7; c.beginPath(); c.arc(0, -r * 0.1, r * 1.08, Math.PI, 0); c.lineTo(r * 1.1, r * 0.05); c.lineTo(-r * 1.1, r * 0.05); c.closePath(); c.stroke(); c.fill(); c.fillStyle = '#c9312c'; c.beginPath(); c.moveTo(-r * 0.1, -r * 1.15); c.quadraticCurveTo(0, -r * 1.7, r * 0.5, -r * 1.55); c.quadraticCurveTo(r * 0.2, -r * 1.3, r * 0.1, -r * 1.12); c.closePath(); c.stroke(); c.fill(); }
   if (ch.crown) { c.fillStyle = '#f2c230'; c.strokeStyle = OL; c.lineWidth = 6; const y0 = -r * 0.85; c.beginPath(); c.moveTo(-r * 0.7, y0); c.lineTo(-r * 0.8, y0 - r * 0.7); c.lineTo(-r * 0.4, y0 - r * 0.35); c.lineTo(0, y0 - r * 0.85); c.lineTo(r * 0.4, y0 - r * 0.35); c.lineTo(r * 0.8, y0 - r * 0.7); c.lineTo(r * 0.7, y0); c.closePath(); c.stroke(); c.fill(); for (const [x, col] of [[-0.4, '#e2483a'], [0, '#3a8ee8'], [0.4, '#2fb36a']]) blob(c, x * r, y0 - r * 0.15, r * 0.08, r * 0.08, col, 3); c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillRect(-r * 0.55, y0 - r * 0.12, r * 0.1, r * 0.08); }
   if (ch.horns) { c.fillStyle = '#e8e0d0'; c.strokeStyle = OL; c.lineWidth = 7; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * r * 0.55, -r * 0.75); c.quadraticCurveTo(sd * r * 1.5, -r * 1.0, sd * r * 1.45, -r * 2.0); c.quadraticCurveTo(sd * r * 1.05, -r * 1.25, sd * r * 0.25, -r * 0.95); c.closePath(); c.stroke(); c.fill(); } }
