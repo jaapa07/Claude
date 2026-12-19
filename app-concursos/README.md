@@ -23,6 +23,33 @@ Variáveis:
 | `ANTHROPIC_API_KEY` | Leitura do edital com IA. Alternativa em máquina própria: `ant auth login`. |
 | `ADMIN_SENHA` | Senha da área /admin (mínimo 12 caracteres). |
 
+## Monitor diário de editais (DOU e diários estaduais)
+
+Todo dia o monitor lê o Diário Oficial da União (pelo INLABS, canal oficial de dados abertos) e os diários
+oficiais dos estados, separa o que fala de concurso público, classifica (abertura, autorização, retificação,
+prorrogação, suspensão, cancelamento) e põe na **Fila do monitor** (`/admin/fila`) para revisão humana.
+Editais de abertura aparecem também na página pública **Editais novos** (`/editais`).
+
+```bash
+npm run monitor                          # hoje
+npm run monitor -- 2026-12-18 2026-12-17 # dias específicos
+npm run monitor -- 2026-12-18 DOE-SP DOU # só algumas fontes
+npm test                                 # testes do classificador e dos leitores
+```
+
+Variáveis do monitor:
+
+| Variável | Para quê |
+|---|---|
+| `INLABS_EMAIL`, `INLABS_SENHA` | Cadastro gratuito em inlabs.in.gov.br (DOU). |
+| `CRON_SECRET` | Protege `/api/cron/monitor` (mínimo 16 caracteres). O `vercel.json` agenda às 11h de Brasília. |
+| `NODE_EXTRA_CA_CERTS=certs/sectigo-dv-r36.pem` | Necessário para Minas Gerais (o servidor manda o certificado incompleto). |
+| `MONITOR_RJ=1` | Liga o Rio de Janeiro (desligado por padrão; ver PROBLEMAS_MONITOR.md). |
+
+Regras de acesso: identificação honesta (`RadarConcursos/0.1`), 1 requisição por segundo por site, respeito ao
+robots.txt (no Acre não baixamos o PDF por isso), sem login, sem captcha, sem disfarce de navegador.
+Situação de cada estado e problemas: **PROBLEMAS_MONITOR.md**.
+
 ## Regras jurídicas adotadas (não remover)
 
 1. Nenhum robô acessa sites de bancas (os Termos de Uso da FGV proíbem ferramentas automatizadas). O edital é baixado **manualmente** pelo administrador.
@@ -41,7 +68,7 @@ Detalhes em `../Politica_Provas_Anteriores.md`. Recomenda-se revisão por advoga
 
 ## Próximas fases
 
-- Monitor diário de editais pelo **DOU/INLABS** (canal oficial e de domínio público), e não pelo site das bancas.
+- Testar BA, MA, PI, DF, TO e PB a partir de servidor no Brasil; pedir liberação ao RN.
 - Notificações (push do PWA / e-mail) quando abrir edital, mudar data ou sair gabarito.
 - Painel admin para o radar de legislação.
 - Geração de material de estudo próprio por tópico do edital.
