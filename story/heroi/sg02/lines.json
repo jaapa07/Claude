@@ -25,11 +25,16 @@
    "ref": null,
    "pitch": 0.95,
    "ex": 0.4
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.35
   }
  },
  "lines": [
   {
-   "voice": "narrador",
+   "voice": "narradora",
    "text": "Era Joseon. Dizem que quem anda de noite pela estrada dos bambus… nunca volta sozinho.",
    "key": {
     "sozinho": "red"
@@ -279,14 +284,15 @@
    }
   },
   {
-   "voice": "narrador",
+   "voice": "narradora",
    "text": "Uma marca. Uma cicatriz. E, muito longe dali, alguém sentiu as duas acenderem.",
    "key": {
     "alguém": "red"
-   }
+   },
+   "must": [
+    "marca",
+    "cicatriz"
+   ]
   }
- ],
- "vs_voices": {
-  "narrador": "male, middle-aged, low pitch"
- }
+ ]
 }

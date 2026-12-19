@@ -338,7 +338,7 @@ Ninguém nasce herói — mas quem divide a comida, divide o destino. Os selos s
   | Dona Kkot-nim | feminina padrão | 1.1 | — |
 
 - **Duração:** mínimo de 60 s por episódio (o Ep 1 tem 31 falas, cerca de 75 a 80 s).
-- **Monetização (do Ep 3 em diante):** **só Chatterbox (licença MIT)**, inclusive narração e personagens de apoio.
+- **Monetização (temporada inteira):** **só Chatterbox (licença MIT)**, inclusive narração e personagens de apoio.
 
   | Personagem | Voz | Tom | Expressividade |
   |---|---|---|---|
@@ -346,8 +346,7 @@ Ninguém nasce herói — mas quem divide a comida, divide o destino. Os selos s
   | Dona Kkot-nim | feminina padrão | 1.12 | 0.75 |
   | Dokkaebi | voz1 | 1.38 | 0.85 |
 
-- **Ep 2:** as duas falas do narrador usam o VoiceStudio (OmniVoice, licença CC-BY-NC, só para uso não comercial). Para monetizar o Ep 2, essas duas falas precisam ser trocadas pela narradora do Chatterbox.
-- **Ep 1:** usa só Chatterbox e já pode ser monetizado.
+- **Ep 1 e Ep 2:** também só Chatterbox. As duas falas de narrador do Ep 2, antes no VoiceStudio (CC-BY-NC), foram regravadas com a narradora do Chatterbox.
 
 ---
 
