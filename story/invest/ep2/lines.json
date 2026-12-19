@@ -1,0 +1,76 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "Foi o açúcar que deixou a criançada agitada?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Três pistas. Um veredito.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista um: os testes não acharam diferença.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Em estudos, crianças tomaram bebida com açúcar ou com adoçante, sem saber qual. O comportamento foi o mesmo.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista dois: quem mudou foi o olhar dos pais.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Num estudo, mães que achavam que o filho tinha comido açúcar viram ele mais agitado. Ele tinha tomado adoçante.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista três: o verdadeiro culpado é a festa.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Muita gente, muita brincadeira, horário fora do normal. Qualquer criança fica elétrica.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Veredito: culpado?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Inocente. Pelo menos da agitação. Pros dentes, aí já é outra história.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Teste de uma semana: repare no ambiente, não no doce.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Anota onde a criança estava quando ficou agitada. O padrão aparece rápido.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E na sua casa, a culpa sempre cai no doce? Comenta aí.",
+   "pause": 0.35
+  }
+ ]
+}

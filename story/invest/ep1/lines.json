@@ -1,0 +1,76 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "Foi o celular na cama que tirou seu sono?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Três pistas. Um veredito.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista um: a luz da tela engana o relógio do corpo.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "A luz forte à noite atrasa a melatonina, o hormônio que avisa que está escuro.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista dois: o problema maior é o conteúdo.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Mais um vídeo, mais uma mensagem. O cérebro fica ligado e o sono vai ficando pra depois.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista três: a notificação te acorda de novo.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Um aviso no meio da noite já basta pra quebrar o sono em pedaços.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Veredito: culpado?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Em parte. A luz pesa pouco. O que te prende é não conseguir largar.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Teste de uma semana: celular fora da cama meia hora antes de dormir.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Anota como você acorda. Em sete dias, você tem a sua própria prova.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E aí, o seu fica na cama ou longe dela? Comenta aí.",
+   "pause": 0.35
+  }
+ ]
+}

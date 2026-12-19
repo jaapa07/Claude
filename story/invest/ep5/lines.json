@@ -1,0 +1,76 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "Foi o pão à noite que te engordou?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Três pistas. Um veredito.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista um: o corpo faz a conta do dia inteiro.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "O que pesa é a soma do que você come e gasta, não o horário no relógio.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista dois: o problema é o que vem junto.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "À noite, o pão vem com manteiga, frios e refrigerante. E a fome do fim do dia aumenta a porção.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista três: comer tarde pode atrapalhar o sono.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Jantar pesado em cima da hora de dormir piora o sono. E dormir mal aumenta a fome no dia seguinte.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Veredito: culpado?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Inocente. O pão sozinho não engorda à noite. O pacote completo, sim.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Teste de uma semana: mantenha o pão e mude o acompanhamento.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Anota o que vem junto com ele. Em sete dias, você descobre o verdadeiro suspeito.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E aí, o pão da noite é sagrado na sua casa? Comenta aí.",
+   "pause": 0.35
+  }
+ ]
+}

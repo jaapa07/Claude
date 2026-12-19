@@ -1,0 +1,76 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "Foi o frio que te deixou gripado?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Três pistas. Um veredito.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista um: gripe e resfriado vêm de vírus.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Sem vírus, não tem gripe. Nem com cabelo molhado, nem descalço no piso gelado.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista dois: no frio, a gente se fecha junto.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Janela fechada, todo mundo no mesmo lugar. O vírus passa de um pro outro com muito mais facilidade.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista três: o ar frio e seco ajuda o vírus.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Alguns vírus duram mais no ar seco, e o nariz gelado se defende um pouco pior.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Veredito: culpado?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Cúmplice. O frio não cria o vírus, mas abre a porta pra ele.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Teste de uma semana: abra a janela uns minutos por dia.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "E lave as mãos ao chegar em casa. Ar circulando e mão limpa derrubam o cúmplice.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E aí, você também levava bronca por sair de cabelo molhado? Comenta aí.",
+   "pause": 0.35
+  }
+ ]
+}

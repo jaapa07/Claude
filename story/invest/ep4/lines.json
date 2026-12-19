@@ -1,0 +1,76 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "Foi o chocolate que te deu espinha?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Três pistas. Um veredito.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista um: a espinha começa dentro do poro.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Óleo da pele, células mortas e bactéria entopem o poro. E os hormônios mandam muito nisso.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista dois: as provas contra o chocolate são fracas.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Os estudos são pequenos e misturam açúcar, leite e cacau. Não dá pra condenar o cacau sozinho.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Pista três: a dieta inteira pesa mais.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Muito açúcar, todo dia, aparece ligado a mais espinha em algumas pessoas.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Veredito: culpado?",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Quase inocente. Um quadradinho não te condena. O exagero de todo dia, talvez.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Teste de uma semana: corte o doce do dia a dia, não só o chocolate.",
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Fotografa a pele no primeiro e no sétimo dia. Se piorar muito, procura um dermatologista.",
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E você, já botou a culpa no chocolate? Comenta aí.",
+   "pause": 0.35
+  }
+ ]
+}
