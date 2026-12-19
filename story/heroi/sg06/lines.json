@@ -1,0 +1,410 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.35
+  },
+  "kkotnim": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.75
+  },
+  "doyun": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.12,
+   "ex": 0.7
+  },
+  "dokkaebi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.85
+  },
+  "hwari": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.8
+  },
+  "mascarado": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.35
+  },
+  "taeryong": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.45
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, ninguém dormiu. Tae-Ryong sentou perto do fogo, como se nunca tivesse ido embora.",
+   "key": {
+    "fogo": "yellow"
+   },
+   "say": "Naquela noite, ninguém dormiu. Teriôngue sentou perto do fogo, como se nunca tivesse ido embora.",
+   "must": [
+    "dormiu",
+    "fogo"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Eu acendi incenso pra você durante dez anos.",
+   "key": {
+    "incenso": "yellow"
+   },
+   "must": [
+    "incenso"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Eu sei. Eu via a fumaça.",
+   "key": {
+    "fumaça": "yellow"
+   },
+   "must": [
+    "fumaça"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Ele vigiava ela. Isso é bonito ou assustador?",
+   "key": {
+    "assustador": "red"
+   },
+   "must": [
+    "bonito",
+    "assustador"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Assustador. Muito assustador.",
+   "key": {
+    "Assustador": "red"
+   },
+   "must": [
+    "assustador"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Me conta do incêndio. Tudo.",
+   "key": {
+    "incêndio": "red"
+   },
+   "must": [
+    "incêndio"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Você era um bebê. A casa queimava, e alguém de máscara branca te colocou nos meus braços.",
+   "key": {
+    "máscara": "red",
+    "branca": "red"
+   },
+   "must": [
+    "bebê",
+    "braços"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Essa lua na sua mão… foi o fogo que fez.",
+   "key": {
+    "lua": "yellow"
+   },
+   "must": [
+    "lua",
+    "fogo"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "E de que lado você está?",
+   "key": {
+    "lado": "red"
+   },
+   "must": [
+    "lado"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Do lado de quem estiver vivo no final.",
+   "key": {
+    "vivo": "red"
+   },
+   "must": [
+    "vivo",
+    "final"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Isso não é um lado. É uma desculpa.",
+   "key": {
+    "desculpa": "red"
+   },
+   "must": [
+    "desculpa"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Alguém quer bolinho? Eu que fiz. Sem pólvora. Quase.",
+   "key": {
+    "pólvora": "red"
+   },
+   "must": [
+    "bolinho",
+    "pólvora"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Me dá. Hum… estranho.",
+   "key": {
+    "estranho": "yellow"
+   },
+   "must": [
+    "estranho"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "O que foi?",
+   "key": {
+    "foi": "yellow"
+   },
+   "must": [
+    "foi"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Esse era igual ao da minha mãe. Mas eu não lembro do gosto do bolinho dela.",
+   "key": {
+    "gosto": "red"
+   },
+   "must": [
+    "mãe",
+    "gosto"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Min-Jae… é a marca. Cada vez que você usa, ela come uma lembrança.",
+   "key": {
+    "lembrança": "red"
+   },
+   "say": "Mindjé... é a marca. Cada vez que você usa, ela come uma lembrança.",
+   "must": [
+    "marca",
+    "lembrança"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Comeu o quê, Bori? Fala.",
+   "key": {
+    "Fala": "red"
+   },
+   "say": "Comeu o quê, Bóri? Fala.",
+   "must": [
+    "comeu"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "O gosto do bolinho dela. Desculpa. Eu devia ter contado.",
+   "key": {
+    "Desculpa": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "contado"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Tá tudo bem, Bori. É só um gosto.",
+   "key": {
+    "gosto": "yellow"
+   },
+   "say": "Tá tudo bem, Bóri. É só um gosto.",
+   "must": [
+    "tudo",
+    "gosto"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas não estava tudo bem. Ele subiu sozinho no telhado, debaixo da lua cheia.",
+   "key": {
+    "sozinho": "yellow"
+   },
+   "must": [
+    "telhado",
+    "lua"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Posso sentar?",
+   "key": {
+    "sentar": "yellow"
+   },
+   "must": [
+    "sentar"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "E se um dia eu esquecer o seu nome?",
+   "key": {
+    "nome": "red"
+   },
+   "must": [
+    "esquecer",
+    "nome"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Então eu falo de novo. Todo dia, se precisar.",
+   "key": {
+    "Todo": "yellow",
+    "dia": "yellow"
+   },
+   "must": [
+    "novo",
+    "precisar"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Eu vou lembrar das coisas por você. Prometo.",
+   "key": {
+    "Prometo": "yellow"
+   },
+   "must": [
+    "lembrar",
+    "prometo"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Promete com o dedinho?",
+   "key": {
+    "dedinho": "yellow"
+   },
+   "must": [
+    "dedinho"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Não estraga o momento.",
+   "key": {
+    "momento": "red"
+   },
+   "must": [
+    "estraga",
+    "momento"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Tarde demais. Já estraguei.",
+   "key": {
+    "estraguei": "yellow"
+   },
+   "must": [
+    "tarde"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Lá embaixo, perto do fogo, a bolsa de Do-Yun estava aberta.",
+   "key": {
+    "aberta": "red"
+   },
+   "say": "Lá embaixo, perto do fogo, a bolsa de Dôiun estava aberta.",
+   "must": [
+    "bolsa",
+    "aberta"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "O mapa! Cadê o mapa de engrenagem?!",
+   "key": {
+    "mapa": "red"
+   },
+   "must": [
+    "mapa"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Desculpa, Seo-Yun. Eu ainda não posso confiar em vocês.",
+   "key": {
+    "confiar": "red"
+   },
+   "say": "Desculpa, Sôiun. Eu ainda não posso confiar em vocês.",
+   "must": [
+    "confiar"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "TAE-RYONG!",
+   "key": {
+    "TAE-RYONG": "red"
+   },
+   "say": "TERIÔNGUE!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E a névoa levou ele embora. De novo.",
+   "key": {
+    "névoa": "red"
+   },
+   "must": [
+    "névoa",
+    "novo"
+   ]
+  }
+ ]
+}

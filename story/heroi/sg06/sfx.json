@@ -1,0 +1,78 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": "incêndio@5",
+   "type": "rumble",
+   "vol": 0.5
+  },
+  {
+   "at": "queimava@6",
+   "type": "boom",
+   "vol": 0.4
+  },
+  {
+   "at": "fogo@7",
+   "type": "hiss",
+   "vol": 0.4
+  },
+  {
+   "at": "pólvora@11",
+   "type": "boom",
+   "vol": 0.3
+  },
+  {
+   "at": "gosto@14",
+   "type": "sad",
+   "vol": 0.4
+  },
+  {
+   "at": "lembrança@15",
+   "type": "heartbeat",
+   "vol": 0.5
+  },
+  {
+   "at": "Prometo@23",
+   "type": "swell",
+   "vol": 0.4
+  },
+  {
+   "at": "estraga@25",
+   "type": "sting",
+   "vol": 0.3
+  },
+  {
+   "at": "mapa@28",
+   "type": "alarm",
+   "vol": 0.3
+  },
+  {
+   "at": "confiar@29",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "TAE-RYONG@30",
+   "type": "sting",
+   "vol": 0.6
+  },
+  {
+   "at": "névoa@31",
+   "type": "whoosh",
+   "vol": 0.5
+  }
+ ]
+}

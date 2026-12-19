@@ -292,7 +292,7 @@ export function hwari(c, x, y, s, o = {}) {
 
 // ---------- ep5: the rooftops of Hanseong ----------
 export function rooftops(c, t, o = {}) {
-  nightSky(c, t, { mx: 260, my: 280, ms: 1.2 });
+  nightSky(c, t, { mx: o.mx ?? 260, my: o.my ?? 280, ms: o.ms ?? 1.2 });
   for (let d = 0; d < 3; d++) { const y = 1000 + d * 220, sc = 0.6 + d * 0.3, col = ['#1e1a2c', '#28223a', '#3a3048'][d];
     for (let i = -2; i < 6; i++) { const x = i * 420 * sc + (d % 2) * 200; c.fillStyle = col; c.strokeStyle = OL; c.lineWidth = 5; c.beginPath(); c.moveTo(x - 60, y); c.quadraticCurveTo(x + 200 * sc, y - 120 * sc, x + 460 * sc, y); c.lineTo(x + 420 * sc, y + 40); c.lineTo(x - 20, y + 40); c.closePath(); c.fill(); c.stroke(); rrect(c, x - 20, y + 40, 440 * sc, 200, 0, d === 2 ? '#4a3e50' : col, 4);
       if (o.clan && d < 2) for (let k = 0; k < 2; k++) masked(c, x + (120 + k * 160) * sc, y - 60 * sc + k * 10, 0.28 * sc + 0.1, t + i + k); } }
@@ -301,4 +301,27 @@ export function rooftops(c, t, o = {}) {
   c.strokeStyle = 'rgba(0,0,0,0.35)'; c.lineWidth = 6; for (let i = 0; i < 30; i++) { c.beginPath(); c.moveTo(-600 + i * 80, 1640); c.lineTo(-900 + i * 100, 2700); c.stroke(); }
   rrect(c, -600, 1600, W + 1200, 50, 20, '#4a4058', 7);
   fog(c, t, o.fogK ?? 0.7, 1500);
+}
+
+// ---------- ep6: the camp fire, the burning house ----------
+export function fire(c, x, y, s, t) { c.save(); c.translate(x, y); c.scale(s, s); c.save(); c.globalAlpha = 0.35; const g = c.createRadialGradient(0, -60, 20, 0, -60, 520); g.addColorStop(0, '#ffb347'); g.addColorStop(1, 'rgba(255,179,71,0)'); c.fillStyle = g; c.fillRect(-520, -580, 1040, 1040); c.restore();
+  for (let i = 0; i < 3; i++) { c.save(); c.rotate(-0.5 + i * 0.5); rrect(c, -90, -14, 180, 28, 12, '#5a3a22', 5); c.restore(); }
+  c.save(); c.shadowColor = '#ff8a2a'; c.shadowBlur = 40; for (let i = 0; i < 7; i++) { const fx = -60 + i * 20, fh = 110 + 50 * Math.sin(t * 11 + i * 1.7); poly(c, [[fx - 26, 0], [fx, -fh], [fx + 26, 0]], ['#ff5a2a', '#ffb347', '#ffd34a'][i % 3], 0); } c.restore();
+  for (let i = 0; i < 6; i++) { const k = ((t * 0.6 + i / 6) % 1); blob(c, Math.sin(i * 3 + t) * 40, -140 - k * 300, 4, 4, `rgba(255,200,120,${1 - k})`, 0); } c.restore(); }
+export function camp(c, t, o = {}) {
+  nightSky(c, t, { mx: 820, my: 300, ms: 1.0 });
+  poly(c, [[-600, 1200], [-200, 1000], [200, 1120], [600, 980], [1000, 1100], [1700, 1000], [1700, 1300], [-600, 1300]], '#1a1828', 0);
+  for (let i = 0; i < 14; i++) { const x = -500 + i * 150, h = 500 + (i * 137 % 200); rrect(c, x, 1300 - h, 26, h, 8, '#1f3a2a', 4); for (let k = 0; k < 4; k++) rrect(c, x - 2, 1300 - h + k * 120, 30, 10, 4, '#2a4a36', 0); }
+  const g = c.createLinearGradient(0, 1300, 0, 2700); g.addColorStop(0, '#2e2a3a'); g.addColorStop(1, '#1a1622'); c.fillStyle = g; c.fillRect(-600, 1300, W + 1200, 1400);
+  rrect(c, 120, 1700, 300, 70, 30, '#4a3a2e', 6); rrect(c, 660, 1700, 300, 70, 30, '#4a3a2e', 6);
+  if (o.bag) { rrect(c, 860, 1660, 120, 90, 20, '#8a5a3a', 6); if (o.bag > 1) { c.save(); c.translate(920, 1660); c.rotate(-0.4); rrect(c, -60, -20, 120, 30, 10, '#6a4a2a', 5); c.restore(); } }
+  fire(c, 540, 1820, 1, t);
+  fog(c, t, o.fogK ?? 0.4, 1600);
+}
+export function burning(c, t) {
+  const g = c.createLinearGradient(0, -600, 0, 2700); g.addColorStop(0, '#2a0806'); g.addColorStop(1, '#6a1a0a'); c.fillStyle = g; c.fillRect(-600, -600, W + 1200, H + 1600);
+  rrect(c, 140, 900, 800, 600, 0, '#1a0a08', 7); c.fillStyle = '#0e0606'; c.beginPath(); c.moveTo(40, 920); c.quadraticCurveTo(540, 720, 1040, 920); c.lineTo(1040, 960); c.lineTo(40, 960); c.fill();
+  c.save(); c.shadowColor = '#ff6a2a'; c.shadowBlur = 60; for (let i = 0; i < 18; i++) { const fx = 80 + i * 55, fh = 300 + 160 * Math.sin(t * 8 + i * 1.3); poly(c, [[fx - 50, 1000], [fx, 1000 - fh], [fx + 50, 1000]], ['#ff3a1a', '#ff8a2a', '#ffd34a'][i % 3], 0); } c.restore();
+  for (let i = 0; i < 24; i++) { const k = ((t * 0.4 + i / 24) % 1); blob(c, (i * 97) % 1080, 1500 - k * 1400, 5, 5, `rgba(255,180,90,${1 - k})`, 0); }
+  const sk = c.createLinearGradient(0, 1500, 0, 2700); sk.addColorStop(0, '#2a0a06'); sk.addColorStop(1, '#100404'); c.fillStyle = sk; c.fillRect(-600, 1500, W + 1200, 1200);
 }
