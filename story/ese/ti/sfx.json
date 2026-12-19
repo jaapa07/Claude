@@ -1,0 +1,21 @@
+{
+ "mixkit": false,
+ "music": {"level": -15},
+ "bed": [{"at": 0, "level": 0.6}, {"at": "desligar@1", "level": 0.4}, {"at": "tomada@15", "level": 0.7}, {"at": "herói@15", "level": 1.0}],
+ "sfx": [
+  {"at": "TI@0", "type": "hit", "vol": 0.7},
+  {"at": "sozinho@1", "type": "thud", "vol": 0.6},
+  {"at": "acontece@3", "type": "sting", "vol": 0.5},
+  {"at": "porquê@5", "type": "click", "vol": 0.6},
+  {"at": "print@7", "type": "click", "vol": 0.5},
+  {"at": "vinte@7", "type": "tick", "vol": 0.6},
+  {"at": "Wi-Fi@8", "type": "whoosh", "vol": 0.6},
+  {"at": "antena@9", "type": "sting", "vol": 0.4},
+  {"at": "dez@11", "type": "rumble", "vol": 0.7},
+  {"at": "domingo@13", "type": "hit", "vol": 0.6},
+  {"at": "liga@15", "type": "click", "vol": 0.7},
+  {"at": "herói@15", "type": "sting", "vol": 0.6},
+  {"at": "cai@17", "type": "thud", "vol": 0.7},
+  {"at": "ramal@17", "type": "tick", "vol": 0.5}
+ ]
+}
