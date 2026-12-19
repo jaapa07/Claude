@@ -1,0 +1,16 @@
+{"mixkit":false,"roomtone":false,"music":"off","bed":[{"at":0,"level":0.3}],"sfx":[
+{"at":0,"type":"file:fx/music.wav","vol":0.5},
+{"at":"MIN-JAE@3","type":"slam","vol":0.6},
+{"at":"Ninguém@8","type":"boom","vol":0.7},
+{"at":"sobrancelha@10","type":"hiss","vol":0.4},
+{"at":"Olhem@12","type":"swell","vol":0.4},
+{"at":"Hehehe@15","type":"boom","vol":0.8},
+{"at":"Hehehe@15","type":"growl","vol":0.5},
+{"at":"roubou@17","type":"whoosh","vol":0.5},
+{"at":"Dois@21","type":"sting","vol":0.5},
+{"at":"gosto@22","type":"whoosh","vol":0.5},
+{"at":"engrenagem@25","type":"click","vol":0.5},
+{"at":"Rio@26","type":"choir","vol":0.35},
+{"at":"nó@27","type":"heartbeat","vol":0.5},
+{"at":"desapareceu@30","type":"sting","vol":0.5},
+{"at":"máscara@31","type":"creak","vol":0.5}]}

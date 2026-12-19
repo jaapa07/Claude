@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A Lenda dos Sete Guardiões</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, nightSky, fog, lantern, temple, altar, jar, bori, haetae, ghost, masked, mark, cake, sword, bambooRoad, gwishin, cityNight, workshop, dokkaebi, gearMap, mk } from '../joslib.js';
+run({ ep: 'EP 3 · O INVENTOR EXPLOSIVO', title: 'A LENDA DOS SETE GUARDIÕES', freezeAt: ({ L1 }) => L1(31) + 0.6, tail: 4.4,
+end: { big: 'CONTINUA…', sub: ['Ep 4: O Festival das Lanternas'], sepia: false, color: '#E3B04B' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, B, title } = mk(ctx);
+  const mj = (o) => ch('minjae', o), sy = (o) => ch('seoyun', o), dy = (o) => ch('doyun', o), kk = (o) => ch('kkotnim', o);
+  const tBoom = L0(15), tGone = L0(22) + 0.6;
+  const CT = (t, o = {}) => cityNight(c, t, Object.assign({ market: 1, scroll: 300 }, o));
+  const WS = (t, o = {}) => workshop(c, t, Object.assign({ green: t > tBoom && t < tGone ? 0.6 + 0.4 * Math.sin(t * 9) : 0, smoke: t > tBoom && t < tBoom + 3 ? 1 : 0 }, o));
+  const walk = (t, sp = 7) => ({ legL: [0.4 * Math.sin(t * sp), 0.3], legR: [-0.4 * Math.sin(t * sp), 0.3], bob: -8 * Math.abs(Math.sin(t * sp)) });
+  const brow = (x, y, t, k = 1) => { c.save(); c.shadowColor = '#ff8a2a'; c.shadowBlur = 30; for (let i = 0; i < 4; i++) { const fx = x - 30 + i * 20, fh = (40 + 20 * Math.sin(t * 14 + i)) * k; poly(c, [[fx - 12, y], [fx, y - fh], [fx + 12, y]], i % 2 ? '#ffd34a' : '#ff6a2a', 0); } c.restore(); };
+  const ltn = (x, y, s, t, o = {}) => { c.save(); c.translate(x, y); c.scale(s, s); if (o.shake) c.rotate(Math.sin(t * 40) * 0.12); rrect(c, -50, -120, 100, 20, 6, '#b87333', 5); c.save(); c.shadowColor = o.green ? '#4aff7a' : '#ffb347'; c.shadowBlur = 40; rrect(c, -60, -100, 120, 150, 30, o.green ? '#6adf8a' : '#ffcf7a', 6); c.restore(); for (let i = 0; i < 3; i++) rrect(c, -60, -70 + i * 40, 120, 8, 3, '#b87333', 0); rrect(c, -50, 50, 100, 20, 6, '#b87333', 5); blob(c, 0, -20, 14, 14, '#9a7a4a', 4); c.restore(); };
+  const knot = (x, y, s, t) => { c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = '#ff4a3a'; c.shadowBlur = 30 * (0.6 + 0.4 * Math.sin(t * 4)); c.strokeStyle = '#C0392B'; c.lineWidth = 22; for (let i = 0; i < 4; i++) { c.save(); c.rotate(i * Math.PI / 2); c.beginPath(); c.ellipse(0, -70, 36, 66, 0, 0, 7); c.stroke(); c.restore(); } blob(c, 0, 0, 34, 34, '#C0392B', 6); for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * 10, 30); c.quadraticCurveTo(sd * 40, 160, sd * 20, 260); c.stroke(); } c.restore(); };
+  // 0: Hanseong at night + title
+  at(0, (t, u) => { cam(c, { x: 540, y: lerp(900, 1300, ease(clamp(u / 4))), z: 1 }, () => { CT(t, { scroll: 300 + u * 80 }); sy(Object.assign({ x: 680, y: 1760, t, expr: 'neutral' }, walk(t))); mj(Object.assign({ x: 380, y: 1760, t, expr: 'happy' }, walk(t))); B(380, 1440, 0.4, t, {}); }); title(u, 'EPISÓDIO 3', 'O Inventor Explosivo'); });
+  at(L0(1) - 0.1, close(CT, (t) => mj({ x: 540, y: 1640, t, expr: 'happy', blush: 1, look: [0.5, -0.2] }), { y: H1(1640) + 130, z: 1.75, over: (t) => sparkles(c, t, 540, 700, 300, 6, '#ffe08a') }));
+  at(L0(2) - 0.1, close(CT, (t) => sy({ x: 540, y: 1640, t, expr: 'angry', look: [-0.6, 0] }), { y: H1(1640) + 120, z: 1.8 }));
+  // 3-5: Dona Kkot-nim, the debt collector
+  at(L0(3) - 0.1, (t, u) => { cam(c, { x: 540, y: 1380, z: 1.2, ...shake(t, u < 0.4 ? 10 : 2) }, () => { CT(t); kk({ x: lerp(1200, 760, easeOut(clamp(u / 0.5))), y: 1740, t, expr: 'angry', yell: 1, armR: [2.6, 0.4], flip: true }); mj({ x: 380, y: 1740, t, expr: 'panic', sweat: 1 }); }); speedLines(c, t, 540, 1300, 'rgba(233,143,174,0.35)', 60, 450); });
+  at(L0(4) - 0.1, close(CT, (t) => mj({ x: 540, y: 1640, t, expr: 'shock', sweat: 1 }), { y: H1(1640) + 130, z: 1.75 }));
+  at(L0(5) - 0.1, close(CT, (t) => kk({ x: 540, y: 1640, t, expr: 'angry', vein: 1, yell: 1, armR: [2.4, 0.3] }), { y: H1(1640) + 120, z: 1.7, shake: 5 }));
+  at(L0(6) - 0.1, close(CT, (t) => sy({ x: 540, y: 1640, t, expr: 'tired', look: [-0.5, 0] }), { y: H1(1640) + 120, z: 1.8 }));
+  at(L0(7) - 0.1, close(CT, (t) => B(540, 1560, 1.6, t, { smug: 1 }), { y: 1300, z: 1.2 }));
+  // 8: an explosion — Do-Yun steps out of the smoke
+  at(L0(8) - 0.1, (t, u) => { cam(c, { x: 540, y: 1380, z: 1.1, ...shake(t, u < 0.5 ? 16 : 2) }, () => { WS(t, { smoke: 1 }); dy({ x: 540, y: 1740, t, expr: 'smug', armR: [2.4, 0.4] }); brow(570, H1(1740) - 70, t); mj({ x: 200, y: 1760, t, s: 0.8, expr: 'shock' }); sy({ x: 880, y: 1760, t, s: 0.8, expr: 'shock', flip: true }); }); impact(c, 1 - clamp(u / 0.3), '#ffb347', '#fff'); });
+  at(L0(9) - 0.1, close(WS, (t) => { dy({ x: 540, y: 1640, t, expr: 'smug', armR: [1.9, 0.6] }); brow(570, H1(1640) - 70, t); }, { y: H1(1640) + 120, z: 1.7, over: (t) => sparkles(c, t, 540, 700, 300, 8, '#ffe08a') }));
+  at(L0(10) - 0.1, close(WS, (t) => mj({ x: 540, y: 1640, t, expr: 'shock', look: [0.6, -0.4] }), { y: H1(1640) + 130, z: 1.75 }));
+  at(L0(11) - 0.1, close(WS, (t) => { dy({ x: 540, y: 1640, t, expr: 'neutral', sweat: 1, armR: [2.8, 1.6] }); brow(570, H1(1640) - 70, t, 0.4); }, { y: H1(1640) + 120, z: 1.85 }));
+  // 12-14: the anti-ghost lantern
+  at(L0(12) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.2 }, () => { WS(t); dy({ x: 360, y: 1740, t, expr: 'happy', armR: [1.6, 0.2] }); ltn(640, 1320, 1.3, t); }); sparkles(c, t, 640, 1240, 260, 8, '#ffcf7a'); });
+  at(L0(13) - 0.1, close(WS, (t) => B(540, 1560, 1.6, t, { smug: 1, arms: 1 }), { y: 1300, z: 1.2 }));
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.25 }, () => { WS(t); dy({ x: 360, y: 1740, t, expr: 'panic', sweat: 1 }); ltn(640, 1320, 1.3, t, { shake: 1, green: u > 0.5 }); }); });
+  // 15: the dokkaebi bursts out
+  at(L0(15) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1, ...shake(t, u < 0.6 ? 18 : 4) }, () => { WS(t); dokkaebi(c, 560, 1760, lerp(0.3, 1.6, easeOut(clamp(u / 0.5))), { t, yell: 1 }); dy({ x: 180, y: 1780, t, s: 0.8, expr: 'dead' }); }); impact(c, 1 - clamp(u / 0.3), '#4aff7a', '#eaffea'); });
+  at(L0(16) - 0.1, close(WS, (t) => sy({ x: 540, y: 1640, t, expr: 'angry', armR: [1.6, 0.3], hold: (cc, hr) => sword(cc, hr[0], hr[1], -1.1, 0.5) }), { y: H1(1640) + 120, z: 1.7 }));
+  // 17: it steals the cake
+  at(L0(17) - 0.1, (t, u) => { cam(c, { x: 540, y: 1360, z: 1.15 }, () => { WS(t); mj({ x: 340, y: 1740, t, expr: 'angry', vein: 1, yell: 1, armR: [2.2, 0.4] }); dokkaebi(c, 760, 1700, 1.0, { t, cake: 1, flip: true }); }); });
+  at(L0(18) - 0.1, close(WS, (t) => dokkaebi(c, 540, 1760, 2.0, { t, talk: TK(t) }), { y: 1260, z: 1.0 }));
+  at(L0(19) - 0.1, close(WS, (t) => mj({ x: 540, y: 1640, t, expr: 'smug', armR: [1.2, 1.6] }), { y: H1(1640) + 130, z: 1.75 }));
+  at(L0(20) - 0.1, close(WS, (t) => dokkaebi(c, 540, 1760, 2.0, { t, yell: 1, look: 1 }), { y: 1260, z: 1.0 }));
+  at(L0(21) - 0.1, (t, u) => { close(WS, (t) => mj({ x: 540, y: 1640, t, expr: 'happy', armR: [2.4, 0.3], hold: (cc, hr) => { cake(cc, hr[0] - 30, hr[1] - 20, 0.8); cake(cc, hr[0] + 30, hr[1] - 20, 0.8); } }), { y: H1(1640) + 100, z: 1.6, lines: 'rgba(255,224,138,0.4)' })(t, u); });
+  at(L0(22) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1 }, () => { WS(t); dokkaebi(c, 540 + u * 300, 1700 - u * 500, 1.4 * (1 - clamp((u - 0.8) * 1.5)), { t, talk: TK(t), a: 1 - clamp((u - 1.2) * 2) }); }); sparkles(c, t, 540, 1100, 400, 12, '#6adf6a'); });
+  at(L0(23) - 0.1, close(WS, (t) => { dy({ x: 540, y: 1640, t, expr: 'shock', sweat: 1 }); brow(570, H1(1640) - 70, t, 0.25); }, { y: H1(1640) + 120, z: 1.75 }));
+  at(L0(24) - 0.1, close(WS, (t) => sy({ x: 540, y: 1640, t, expr: 'neutral', look: [0.6, 0] }), { y: H1(1640) + 120, z: 1.8 }));
+  // 25-26: the gear map
+  at(L0(25) - 0.1, (t, u) => { cam(c, { x: 540, y: 1100, z: 1 }, () => { WS(t, { lamp: 0.4 }); gearMap(c, 540, 820, 1.2, t, clamp((u - 0.6) * 2)); dy({ x: 300, y: 1760, t, expr: 'happy', armR: [2.0, 0.6] }); }); });
+  at(L0(26) - 0.1, (t, u) => { c.fillStyle = '#0a1418'; c.fillRect(0, 0, W, H); gearMap(c, 540, 900, 2.0 + u * 0.05, t, 1); txt(c, 'RIO DAS LANTERNAS', 540, 1520, 64, '#7FE0D0'); vignette(c, 0.7); });
+  // 27-30: the red knot
+  at(L0(27) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.25 }, () => { WS(t, { lamp: 0.6 }); dy({ x: 720, y: 1740, t, expr: 'shock', flip: true, armR: [1.6, 0.1] }); mj({ x: 360, y: 1740, t, expr: 'neutral' }); }); });
+  at(L0(28) - 0.1, (t, u) => { c.fillStyle = '#140a0a'; c.fillRect(0, 0, W, H); knot(540, 860, 1.6, t); vignette(c, 0.8); });
+  at(L0(29) - 0.1, close(WS, (t) => mj({ x: 540, y: 1640, t, expr: 'sad', armR: [2.6, 1.8], look: [0, -0.4] }), { y: H1(1640) + 130, z: 1.8 }));
+  at(L0(30) - 0.1, (t, u) => { close(WS, (t) => dy({ x: 540, y: 1640, t, expr: 'sad', look: [-0.3, 0.2] }), { y: H1(1640) + 120, z: lerp(1.7, 2.0, clamp(u / 5)), lamp: 0.4 })(t, u); c.save(); c.globalAlpha = 0.3; c.fillStyle = '#05030c'; c.fillRect(0, 0, W, H); c.restore(); });
+  // 31: on the roof, the white mask
+  at(L0(31) - 0.1, (t, u) => { cam(c, { x: 540, y: lerp(1300, 760, ease(clamp(u / 4))), z: lerp(1, 1.4, clamp(u / 4)) }, () => { CT(t, { fogK: 0.8, market: 0 }); c.fillStyle = P.roof; c.strokeStyle = OL; c.lineWidth = 8; c.beginPath(); c.moveTo(380, 1010); c.quadraticCurveTo(760, 860, 1200, 1000); c.lineTo(1200, 1100); c.lineTo(420, 1100); c.closePath(); c.fill(); c.stroke(); rrect(c, 440, 1100, 760, 260, 0, '#5a4a3a', 7); c.save(); c.fillStyle = 'rgba(255,190,110,0.7)'; c.fillRect(560, 1160, 120, 100); c.restore(); masked(c, 760, 935, 0.6, t); }); vignette(c, 0.85); });
+} });
+</script>
+</body></html>
