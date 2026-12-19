@@ -1,0 +1,213 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "aurora": {
+   "ref": null,
+   "pitch": 0.86,
+   "ex": 0.4
+  },
+  "umbro": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "As duas luas tão se cruzando.",
+   "key": {
+    "cruzando": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Noite do eclipse. A sombra fica mais forte.",
+   "key": {
+    "forte": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Mais forte? Ela já era forte o suficiente!",
+   "key": {
+    "forte": "red"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Niko. Me ouve?",
+   "key": {
+    "ouve": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Dona Aurora?! A senhora mora dentro da Orbe agora?",
+   "key": {
+    "Orbe": "yellow"
+   },
+   "must": [
+    "aurora"
+   ]
+  },
+  {
+   "voice": "aurora",
+   "text": "É uma ligação, meu filho. A Orbe é um telefone muito chique.",
+   "key": {
+    "telefone": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "No meio do nada tem sinal. No meu quarto nunca tinha.",
+   "key": {
+    "sinal": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Preciso te contar por que você veio pra Luminária.",
+   "must": [
+    "contar"
+   ]
+  },
+  {
+   "voice": "aurora",
+   "text": "Foi a Orbe que te chamou. Ela procura alguém de fora, que ainda sabe sonhar colorido.",
+   "key": {
+    "colorido": "yellow"
+   },
+   "must": [
+    "chamou",
+    "colorido"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Então eu não caí aqui por acaso.",
+   "key": {
+    "acaso": "yellow"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Ninguém cai por acaso. A não ser da cama.",
+   "key": {
+    "cama": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ei! Isso foi uma vez só!",
+   "key": {
+    "vez": "yellow"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Que reunião bonita.",
+   "key": {
+    "bonita": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Quem falou isso?!",
+   "must": [
+    "falou"
+   ]
+  },
+  {
+   "voice": "umbro",
+   "text": "Eu sou Umbro. E o eclipse é meu.",
+   "key": {
+    "Umbro": "red"
+   },
+   "must": [
+    "eclipse"
+   ]
+  },
+  {
+   "voice": "umbro",
+   "text": "Me tragam a Orbe… ou Luminária apaga de vez.",
+   "key": {
+    "apaga": "red"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Ele é bem dramático, né?",
+   "key": {
+    "dramático": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Shh! Ele pode ouvir!",
+   "key": {
+    "ouvir": "red"
+   }
+  },
+  {
+   "voice": "aurora",
+   "text": "Niko, a ligação tá caindo… confie nos seus amigos…",
+   "key": {
+    "amigos": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Dona Aurora? Alô? Ela desligou na minha cara.",
+   "key": {
+    "desligou": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi…",
+   "say": "Zupí…",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Tudo bem. Agora é pessoal.",
+   "key": {
+    "pessoal": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "ZU-PI!",
+   "say": "ZUPÍ!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Bora dormir. Amanhã a gente salva o mundo.",
+   "key": {
+    "mundo": "yellow"
+   }
+  }
+ ]
+}

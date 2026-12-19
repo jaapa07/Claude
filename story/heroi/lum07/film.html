@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Mundo de Luminária</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, zupi, spark, orbe, nimbo, quartzo, lumi, mapa, cart, stall, pot, sky, room, village, forest, abyss, market, towerOut, towerIn, colorBurst, grayVillage, gray, mk } from '../lumlib.js';
+run({ ep: 'EP 7 · A NOITE DAS DUAS LUAS', title: 'O MUNDO DE LUMINÁRIA', freezeAt: ({ L1 }) => L1(23) + 0.6, tail: 4.2,
+end: { big: 'CONTINUA…', sub: ['Ep 8: A Escolha de Vesper'], sepia: false, color: '#FFC530' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, Z, N, Q, title } = mk(ctx);
+  const nk = (o) => ch('niko', o), um = (o) => ch('umbro', o);
+  const ecl = (t) => clamp((t - L0(0)) / (L0(14) - L0(0)));
+  const NV = (t) => { village(c, t, { night: true, scroll: 500 }); c.save(); c.globalAlpha = 0.35 * ecl(t); c.fillStyle = '#120a20'; c.fillRect(-600, -600, W + 1200, H + 1600); c.restore(); };
+  const SK = (t) => sky(c, t, { eclipse: ecl(t), mx: 540, my: 700, ms: 1.6 });
+  const holo = (x, y, s, t, flick = 0) => { c.save(); c.globalAlpha = 0.75 * (flick ? (Math.sin(t * 40) > 0 ? 1 : 0.3) : 1); const g = c.createLinearGradient(0, y, 0, y - 520 * s); g.addColorStop(0, 'rgba(255,224,138,0.6)'); g.addColorStop(1, 'rgba(255,224,138,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(x - 40 * s, y); c.lineTo(x - 260 * s, y - 520 * s); c.lineTo(x + 260 * s, y - 520 * s); c.lineTo(x + 40 * s, y); c.fill();
+    c.filter = 'sepia(1) hue-rotate(10deg) saturate(1.5)'; person(c, K.aurora, { x, y: y - 40 * s, s: s * 0.9, chibi: 1, t, expr: 'happy', talk: TK('aurora', t), armR: [1.2, 0.5] }); c.restore(); };
+  const holdO = (t, g = 0.8) => (cc, hr) => orbe(cc, hr[0] + 10, hr[1] - 50, 0.5, { t, glow: g });
+  at(0, (t, u) => { cam(c, { x: 540, y: 1250, z: 1 }, () => { SK(t); rrect(c, -600, 1500, W + 1200, 1200, 0, '#3a2a5a', 8); nk({ x: 460, y: 1560, t, expr: 'neutral', look: [0.3, -1] }); Z(640, 1560, 0.45, t); Q(260, 1560, 0.45, t, { lit: 1 }); N(800, 1100, 0.5, t); }); title(u, 'EPISÓDIO 7', 'A Noite das Duas Luas'); });
+  at(L0(1) - 0.1, close(SK, (t) => N(540, 1200, 1.4, t, { sad: 1, rain: 0 }), { y: 1150, z: 1.1 }));
+  at(L0(3) - 0.1, (t, u) => { c.fillStyle = '#120a20'; c.fillRect(0, 0, W, H); orbe(c, 540, 1100, 2.2, { t, glow: 0.8 + 0.2 * Math.sin(t * 8) }); holo(540, 940, 1.1, t); });
+  at(L0(4) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'shock', armR: [1.9, 0.4], hold: holdO(t, 1) }), { y: H1(1640) + 120, z: 1.55 }));
+  at(L0(5) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.05 }, () => { NV(t); nk({ x: 300, y: 1600, t, expr: 'neutral', armR: [1.6, 0.4], hold: (cc, hr) => { orbe(cc, hr[0] + 10, hr[1] - 50, 0.4, { t, glow: 1 }); } }); holo(640, 1330, 1.3, t); }));
+  at(L0(7) - 0.1, (t, u) => { c.fillStyle = '#120a20'; c.fillRect(0, 0, W, H); orbe(c, 540, 1240, 1.6, { t, glow: 0.9 }); holo(540, 1120, 1.4, t); });
+  // 6: flashback: the Orbe called Niko from his own room
+  at(L0(8) - 0.1, (t, u) => { cam(c, { x: 540, y: 1340, z: 1 }, () => { room(c, t, { day: false }); nk({ x: 820, y: 1330, t, expr: 'sleep', s: 0.8, rot: -1.45, talk: 0 }); const k = clamp(u / 2); orbe(c, 540, 650, 0.6 + 0.4 * k, { t, glow: k }); spark(c, 540, 650, 820, 1220, clamp(u - 2.5) , t, '#ffe08a'); }); c.save(); c.filter = 'none'; c.globalAlpha = 0.18; c.fillStyle = '#ffe9b0'; c.fillRect(0, 0, W, H); c.restore(); });
+  at(L0(9) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'neutral', look: [0.4, 0.4], hold: holdO(t, 0.6) }), { y: H1(1640) + 130, z: 1.6 }));
+  at(L0(10) - 0.1, (t, u) => { cam(c, { x: 640, y: 1400, z: 1.1, ...shake(t, u > 1.6 && u < 2.0 ? 10 : 0) }, () => { room(c, t); const k = clamp((u - 1.0) / 0.6); nk({ x: lerp(820, 640, k), y: lerp(1260, 1720, k * k), t, s: 0.8, expr: k > 0.9 ? 'dead' : 'sleep', rot: lerp(-1.45, -1.8, k), talk: 0 }); }); });
+  // 9-12: Umbro
+  at(L0(12) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.05 }, () => { NV(t); nk({ x: 400, y: 1600, t, expr: 'shock', hold: holdO(t, 0.5) }); Z(600, 1600, 0.45, t); }); c.save(); c.globalAlpha = 0.5 * clamp(u); const g = c.createRadialGradient(540, 400, 50, 540, 400, 900); g.addColorStop(0, 'rgba(18,10,32,0)'); g.addColorStop(1, 'rgba(18,10,32,0.95)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); });
+  at(L0(13) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'panic', sweat: 1, look: [Math.sin(t * 5), 0], hold: holdO(t, 0.4) }), { y: H1(1640) + 130, z: 1.65, shake: 3 }));
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1 }, () => towerOut(c, t, { eclipse: 1 })); c.save(); c.globalAlpha = 0.85 * easeOut(clamp(u)); c.translate(0, 0); um({ x: 540, y: 1400, s: 2.2, t, expr: 'smug', armL: [1.2, 0.4], armR: [1.2, 0.4] }); c.restore(); });
+  at(L0(15) - 0.1, close((t) => towerOut(c, t, { eclipse: 1 }), (t) => um({ x: 540, y: 1640, t, expr: 'angry', armR: [1.45, 0.05] }), { y: H1(1640) + 130, z: 1.75, lines: 'rgba(192,90,255,0.35)', shake: 4 }));
+  at(L0(18) - 0.1, (t, u) => { c.fillStyle = '#120a20'; c.fillRect(0, 0, W, H); orbe(c, 540, 1240, 1.6, { t, glow: 0.5 }); holo(540, 1120, 1.4, t, 1); });
+  at(L0(19) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'tired', armR: [1.9, 0.6], hold: (cc, hr) => orbe(cc, hr[0] + 20, hr[1] - 70, 0.5, { t, glow: 0.1 }) }), { y: H1(1640) + 130, z: 1.6 }));
+  at(L0(20) - 0.1, close(NV, (t) => Z(540, 1600, 1.3, t, { sad: 1 }), { y: 1240, z: 1.2 }));
+  at(L0(21) - 0.1, (t, u) => cam(c, { x: 540, y: H1(1640) + 100, z: 1.45 }, () => { SK(t); rrect(c, -600, 1600, W + 1200, 1200, 0, '#3a2a5a', 8); nk({ x: 540, y: 1640, t, expr: 'angry', armR: [2.9, 0.1], hold: holdO(t, 0.9) }); }));
+  // --- extended scenes ---
+  at(L0(2) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'panic', sweat: 1, armL: [0.4, 1.6], armR: [0.4, 1.6] }), { y: H1(1640) + 130, z: 1.65, shake: 2 }));
+  at(L0(6) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'tired', armR: [2.6, 0.3], hold: holdO(t, 1) }), { y: H1(1640) + 130, z: 1.6 }));
+  at(L0(11) - 0.1, close(NV, (t) => nk({ x: 540, y: 1640, t, expr: 'angry', blush: 1, vein: 1, armR: [2.3, 0.5], hold: holdO(t, 0.6) }), { y: H1(1640) + 130, z: 1.7 }));
+  at(L0(16) - 0.1, close(NV, (t) => Q(540, 1600, 1.3, t, { lit: 1 }), { y: 1380, z: 1.4 }));
+  at(L0(17) - 0.1, close(NV, (t) => N(540, 1200, 1.4, t, { sad: 1 }), { y: 1150, z: 1.1, shake: 2 }));
+  at(L0(22) - 0.1, close(NV, (t) => Z(540, 1600, 1.3, t, { glow: 1, yell: 1, flap: 1 }), { y: 1240, z: 1.2, lines: 'rgba(255,197,48,0.4)' }));
+  at(L0(23) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { SK(t); rrect(c, -600, 1500, W + 1200, 1200, 0, '#3a2a5a', 8); nk({ x: 460, y: 1560, t, expr: 'smug', armR: [1.45, 0.05], hold: holdO(t, 0.9) }); Z(640, 1560, 0.45, t, { glow: 0.5 }); Q(260, 1560, 0.45, t, { lit: 1 }); N(800, 1100, 0.5, t, { color: 1 }); }));
+} });
+</script>
+</body></html>

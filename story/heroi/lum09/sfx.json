@@ -1,0 +1,58 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 0.2,
+   "type": "rumble",
+   "vol": 0.5
+  },
+  {
+   "at": "cristal@4",
+   "type": "choir",
+   "vol": 0.4
+  },
+  {
+   "at": "topo@7",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "Apagar@15",
+   "type": "boom",
+   "vol": 0.8
+  },
+  {
+   "at": "faísca@17",
+   "type": "sad",
+   "vol": 0.4
+  },
+  {
+   "at": "perde@21",
+   "type": "rumble",
+   "vol": 0.5
+  },
+  {
+   "at": "acabou@22",
+   "type": "swell",
+   "vol": 0.5
+  },
+  {
+   "at": "aprendiz@14",
+   "type": "sting",
+   "vol": 0.4
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Mundo de Luminária</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, zupi, spark, orbe, nimbo, quartzo, lumi, mapa, cart, stall, pot, sky, room, village, forest, abyss, market, towerOut, towerIn, colorBurst, grayVillage, gray, mk } from '../lumlib.js';
+run({ ep: 'EP 9 · A TORRE NEGRA', title: 'O MUNDO DE LUMINÁRIA', freezeAt: ({ L1 }) => L1(22) + 0.6, tail: 4.2,
+end: { big: 'CONTINUA…', sub: ['Ep 10: A Luz de Luminária'], sepia: false, color: '#FFC530' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, Z, N, Q, title } = mk(ctx);
+  const nk = (o) => ch('niko', o), ve = (o) => ch('vesper', o), um = (o) => ch('umbro', o);
+  const tA = L1(15) - 0.3, dark = (t) => t > tA;
+  const TI = (t) => { towerIn(c, t); if (dark(t)) { gray(c, 0.7); c.save(); c.globalAlpha = 0.45; c.fillStyle = '#05020a'; c.fillRect(-600, -600, W + 1200, H + 1600); c.restore(); } };
+  const stairs = (t, k) => { c.fillStyle = '#140a1e'; c.fillRect(-600, -600, W + 1200, H + 1600); c.strokeStyle = 'rgba(192,90,255,0.2)'; c.lineWidth = 6; c.beginPath(); c.arc(540, 2200, 1500, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+    const steps = [[150, 1600], [330, 1480], [510, 1360], [690, 1240], [870, 1120], [1000, 1000]]; steps.forEach(([x, y], i) => { const gap = i % 2 === 1; if (gap && k <= 0) return; const kk = gap ? clamp(k * 3 - (i - 1) * 0.5) : 1; if (kk <= 0) return; c.save(); if (gap) { c.shadowColor = '#7fe0d0'; c.shadowBlur = 30; } rrect(c, x - 90, y, 180 * (gap ? kk : 1), 40, 8, gap ? '#9ff0e4' : '#3a2a4a', 7); c.restore(); }); };
+  const holdO = (t, g, dk) => (cc, hr) => orbe(cc, hr[0] + 10, hr[1] - 50, 0.5, { t, glow: g, dark: dk });
+  at(0, (t, u) => { cam(c, { x: 540, y: lerp(1350, 900, easeOut(clamp(u / 3))), z: 1 }, () => { towerOut(c, t, { eclipse: 1 }); nk({ x: 440, y: 1600, t, s: 0.8, expr: 'shock', look: [0, -1] }); ve({ x: 620, y: 1600, t, s: 0.8, expr: 'neutral' }); Q(270, 1600, 0.4, t, { lit: 1 }); Z(760, 1600, 0.4, t); N(820, 1200, 0.45, t); }); title(u, 'EPISÓDIO 9', 'A Torre Negra'); });
+  at(L0(1) - 0.1, (t, u) => cam(c, { x: 540, y: 1340, z: 1.3 }, () => { towerOut(c, t, { eclipse: 1 }); rrect(c, 640, 1420, 110, 140, 50, '#3a2a4a', 7); rrect(c, 650, 1370, 120, 40, 6, '#f3e2b4', 5); txt(c, 'FUNDOS', 710, 1392, 24, OL, { stroke: 0 }); ve({ x: 440, y: 1600, t, expr: 'smug', armR: [1.5, 0.05] }); }));
+  at(L0(3) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { stairs(t, 0); Q(150, 1600, 0.6, t); nk({ x: 330, y: 1480, t, s: 0.8, expr: 'tired' }); }));
+  at(L0(4) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1 }, () => { stairs(t, clamp(u / 1.5)); Q(150, 1600, 0.6, t, { lit: 1 }); nk({ x: 330, y: 1480, t, s: 0.8, expr: 'sparkle' }); }); sparkles(c, t, 700, 1100, 300, 10, '#bff6ff'); });
+  at(L0(5) - 0.1, close((t) => stairs(t, 1), (t) => N(540, 1250, 1.4, t, { sad: 1 }), { y: 1160, z: 1.1, over: (t) => { c.save(); c.globalAlpha = 0.3; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); c.restore(); } }));
+  at(L0(7) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { TI(t); um({ x: 540, y: 1400, t, s: 1.3, expr: 'smug', armL: [1.0, 0.4], armR: [1.0, 0.4] }); nk({ x: 260, y: 1640, t, s: 0.8, expr: 'shock', flip: true }); ve({ x: 830, y: 1640, t, s: 0.8, expr: 'angry' }); }));
+  at(L0(8) - 0.1, (t, u) => cam(c, { x: lerp(300, 780, clamp(u / 4)), y: 1200, z: 1.5 }, () => TI(t)));
+  at(L0(11) - 0.1, close(TI, (t) => nk({ x: 540, y: 1640, t, expr: 'angry', armR: [1.45, 0.05], hold: holdO(t, 0.6) }), { y: H1(1640) + 130, z: 1.7, lines: 'rgba(255,197,48,0.3)' }));
+  at(L0(12) - 0.1, close(TI, (t) => um({ x: 540, y: 1640, t, expr: 'smug', armL: [1.3, 0.6] }), { y: H1(1640) + 130, z: 1.75 }));
+  at(L0(15) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.05, ...shake(t, dark(t) ? 12 : 0) }, () => { TI(t); um({ x: 540, y: 1400, t, s: 1.3, expr: 'angry', armL: [2.8, 0.1], armR: [2.8, 0.1] }); }); if (t > tA - 0.2) { const k = clamp((t - tA + 0.2) / 0.6); c.save(); c.globalAlpha = 0.9 * (1 - k); c.fillStyle = '#05020a'; c.beginPath(); c.arc(540, 900, 100 + k * 1500, 0, 7); c.fill(); c.restore(); } });
+  at(L0(16) - 0.1, close(TI, (t, u) => Z(540, 1600 + Math.min(0, -60 + u * 60), 1.3, t, { dim: 1, sad: 1, blink: u > 1.5 }), { y: 1240, z: 1.2 }));
+  at(L0(17) - 0.1, close(TI, (t) => { nk({ x: 540, y: 1640, t, expr: 'cry', armL: [0.8, 1.2], armR: [0.8, 1.2] }); Z(540, H1(1640) + 260, 0.45, t, { dim: 1, sad: 1, blink: 1 }); }, { y: H1(1640) + 130, z: 1.55 }));
+  at(L0(18) - 0.1, close(TI, (t) => ve({ x: 540, y: 1640, t, expr: 'panic', armR: [1.9, 0.4], hold: (cc, hr) => orbe(cc, hr[0] + 10, hr[1] - 50, 0.5, { t, glow: 0, dark: true }) }), { y: H1(1640) + 130, z: 1.6 }));
+  at(L0(19) - 0.1, (t, u) => cam(c, { x: 540, y: 1330, z: 1.25 }, () => { TI(t); nk({ x: 540, y: 1700, t, expr: 'sad', gloom: 0.8, squash: 0.15, armL: [0.2, 0.4], armR: [0.2, 0.4] }); }));
+  at(L0(21) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.1 }, () => { TI(t); um({ x: 540, y: 1500, t, s: 1.6, expr: 'smug', armL: [1.3, 0.5], armR: [1.3, 0.5] }); nk({ x: 540, y: 1720, t, s: 0.7, expr: 'sad', squash: 0.15 }); }));
+  at(L0(22) - 0.1, (t, u) => { const k = easeOut(clamp(u / 1.2)); cam(c, { x: 540, y: H1(1640) + 130, z: 1.6 }, () => { TI(t); nk({ x: 540, y: 1640 + (1 - k) * 80, t, expr: 'angry', squash: 0.15 * (1 - k), armR: [lerp(0.4, 2.9, k), 0.1], hold: (cc, hr) => orbe(cc, hr[0] + 10, hr[1] - 110, 0.5, { t, glow: k > 0.9 ? 0.25 + 0.1 * Math.sin(t * 6) : 0, dark: k < 0.9 }) }); }); });
+  // --- extended scenes ---
+  at(L0(2) - 0.1, close((t) => towerOut(c, t, { eclipse: 1 }), (t) => nk({ x: 540, y: 1640, t, expr: 'tired', armR: [0.6, 1.8] }), { y: H1(1640) + 130, z: 1.65 }));
+  at(L0(6) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.1 }, () => { stairs(t, 1); Q(540, 1500, 0.9, t, { lit: 1 }); N(760, 1150, 0.6, t, { sad: 1 }); }); sparkles(c, t, 540, 1200, 260, 8, '#bff6ff'); });
+  at(L0(9) - 0.1, (t, u) => cam(c, { x: lerp(780, 400, clamp(u / 3)), y: 1250, z: 1.6 }, () => { TI(t); N(lerp(780, 400, clamp(u / 3)) + 200, 1000, 0.6, t, { sad: 1 }); }));
+  at(L0(10) - 0.1, close(TI, (t) => ve({ x: 540, y: 1640, t, expr: 'cry', look: [0.4, -0.6] }), { y: H1(1640) + 130, z: 1.65 }));
+  at(L0(13) - 0.1, close(TI, (t) => ve({ x: 540, y: 1640, t, expr: 'angry', yell: 1, vein: 1, armR: [1.45, 0.05] }), { y: H1(1640) + 130, z: 1.7, lines: 'rgba(192,90,255,0.35)' }));
+  at(L0(14) - 0.1, close(TI, (t) => um({ x: 540, y: 1640, t, expr: 'smug', headTilt: 0.15, armL: [0.6, 1.6] }), { y: H1(1640) + 130, z: 1.8 }));
+  at(L0(20) - 0.1, close(TI, (t) => Q(540, 1600, 1.3, t, { lit: 0.4 }), { y: 1380, z: 1.4 }));
+} });
+</script>
+</body></html>

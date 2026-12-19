@@ -1,0 +1,58 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": "sumiu@0",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "Zupi@2",
+   "type": "ball",
+   "vol": 0.5
+  },
+  {
+   "at": "Solta@4",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "cinza@7",
+   "type": "sad",
+   "vol": 0.3
+  },
+  {
+   "at": "Segura@14",
+   "type": "choir",
+   "vol": 0.3
+  },
+  {
+   "at": "brilhando@18",
+   "type": "swell",
+   "vol": 0.5
+  },
+  {
+   "at": "secreta@19",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "cinza@8",
+   "type": "sad",
+   "vol": 0.4
+  }
+ ]
+}

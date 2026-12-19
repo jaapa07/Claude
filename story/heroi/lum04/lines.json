@@ -1,0 +1,214 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  },
+  "quartzo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "Pelo mapa, a torre fica do outro lado desse abismo.",
+   "key": {
+    "abismo": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "E a ponte caiu faz cem anos.",
+   "key": {
+    "cem": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Perfeito. Eu tenho medo de altura.",
+   "key": {
+    "medo": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi?",
+   "say": "Zupí?",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Não, Zupi. Voar não é uma opção pra mim.",
+   "key": {
+    "Voar": "yellow"
+   },
+   "say": "Não, Zupí. Voar não é uma opção pra mim."
+  },
+  {
+   "voice": "quartzo",
+   "text": "Quem tá pisando na minha cabeça?",
+   "key": {
+    "cabeça": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Desculpa! Eu achei que você era uma pedra.",
+   "key": {
+    "pedra": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Eu SOU uma pedra. Uma pedra com sentimentos.",
+   "key": {
+    "sentimentos": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Desculpa, senhor Pedra. Machucou?",
+   "key": {
+    "Machucou": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Só o meu orgulho.",
+   "key": {
+    "orgulho": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Eu sou o Quartzo. Eu faço pontes de cristal… mas sem brilho, não sai nada.",
+   "key": {
+    "cristal": "yellow"
+   },
+   "must": [
+    "quartzo",
+    "cristal"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "A Orbe! Zupi, Nimbo, todo mundo junto!",
+   "key": {
+    "junto": "yellow"
+   },
+   "say": "A Orbe! Zupí, Nimbo, todo mundo junto!"
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  },
+  {
+   "voice": "nimbo",
+   "text": "Chuva de arco-íris!",
+   "key": {
+    "Chuva": "yellow"
+   },
+   "must": [
+    "chuva"
+   ]
+  },
+  {
+   "voice": "quartzo",
+   "text": "Tá saindo! Tá saindo uma ponte!",
+   "key": {
+    "ponte": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Que lindo! Parece gelo de arco-íris!",
+   "key": {
+    "arco-íris": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Agora só falta eu atravessar. De olho fechado.",
+   "key": {
+    "fechado": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Pode abrir. A ponte é transparente.",
+   "key": {
+    "transparente": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Por que você me contou isso?!",
+   "key": {
+    "contou": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Pra você aproveitar a vista.",
+   "key": {
+    "vista": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ok. Chegamos. Ninguém olha pra baixo.",
+   "must": [
+    "chegamos"
+   ]
+  },
+  {
+   "voice": "quartzo",
+   "text": "Vou com vocês. Alguém precisa construir a volta.",
+   "key": {
+    "volta": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Bem-vindo ao time, Quartzo.",
+   "key": {
+    "time": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Time? Eu nunca tive um time.",
+   "key": {
+    "nunca": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Tô emocionado. Por dentro. Pedra não chora.",
+   "key": {
+    "chora": "yellow"
+   }
+  }
+ ]
+}

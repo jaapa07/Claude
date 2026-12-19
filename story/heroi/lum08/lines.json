@@ -1,0 +1,211 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "vesper": {
+   "ref": null,
+   "pitch": 0.93,
+   "ex": 0.35
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  },
+  "quartzo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "Zupi sumiu! Alguém viu o Zupi?",
+   "key": {
+    "sumiu": "yellow"
+   },
+   "say": "Zupí sumiu! Alguém viu o Zupí?",
+   "must": [
+    "sumiu"
+   ]
+  },
+  {
+   "voice": "vesper",
+   "text": "Procurando isso?",
+   "must": [
+    "procurando"
+   ]
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  },
+  {
+   "voice": "nimbo",
+   "text": "Ela prendeu o Zupi numa bolha!",
+   "key": {
+    "bolha": "red"
+   },
+   "say": "Ela prendeu o Zupí numa bolha!"
+  },
+  {
+   "voice": "niko",
+   "text": "Solta ele, Vesper!",
+   "key": {
+    "Solta": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Troca justa. O bichinho pela Orbe.",
+   "key": {
+    "Troca": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Por que você ajuda o Umbro?",
+   "key": {
+    "Umbro": "yellow"
+   },
+   "must": [
+    "ajuda"
+   ]
+  },
+  {
+   "voice": "vesper",
+   "text": "A minha vila foi a primeira a ficar cinza.",
+   "key": {
+    "cinza": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Minha avó, meus amigos… tudo virou cinza num dia só.",
+   "key": {
+    "cinza": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Ele prometeu devolver as cores se eu levasse a Orbe.",
+   "key": {
+    "prometeu": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "As cores estão presas na torre. Ele não vai devolver nada.",
+   "key": {
+    "presas": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Mentira.",
+   "must": [
+    "mentira"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Vem com a gente. Vê com os seus próprios olhos.",
+   "key": {
+    "olhos": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Olha a Orbe. Ela só acende quando alguém ajuda.",
+   "key": {
+    "ajuda": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Toma. Segura.",
+   "key": {
+    "Segura": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Você… me deu a Orbe?",
+   "must": [
+    "orbe"
+   ]
+  },
+  {
+   "voice": "nimbo",
+   "text": "Ele fez isso mesmo?!",
+   "key": {
+    "mesmo": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Corajoso ou maluco. Ainda não decidi.",
+   "key": {
+    "maluco": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Ela tá brilhando… na minha mão.",
+   "key": {
+    "brilhando": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Tá. Leva o bicho. E me leva junto. Eu sei a entrada secreta da torre.",
+   "key": {
+    "secreta": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "A gente tem uma rival no time. Que emoção.",
+   "key": {
+    "emoção": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  },
+  {
+   "voice": "vesper",
+   "text": "E… desculpa pelo cabelo.",
+   "key": {
+    "cabelo": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Tá perdoada. Quase.",
+   "key": {
+    "Quase": "yellow"
+   }
+  }
+ ]
+}

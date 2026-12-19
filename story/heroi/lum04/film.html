@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Mundo de Luminária</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, zupi, spark, orbe, nimbo, quartzo, lumi, mapa, cart, stall, pot, sky, room, village, forest, abyss, market, towerOut, towerIn, colorBurst, grayVillage, gray, mk } from '../lumlib.js';
+run({ ep: 'EP 4 · A PONTE DE CRISTAL', title: 'O MUNDO DE LUMINÁRIA', freezeAt: ({ L1 }) => L1(24) + 0.6, tail: 4.2,
+end: { big: 'CONTINUA…', sub: ['Ep 5: Vesper'], sepia: false, color: '#FFC530' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, Z, N, Q, title } = mk(ctx);
+  const nk = (o) => ch('niko', o);
+  const tB = L0(14), br = (t) => clamp((t - tB) / 2.2);
+  const A = (t) => abyss(c, t, { bridge: br(t) });
+  const walk = (t, sp = 8) => ({ legL: [0.4 * Math.sin(t * sp), 0.3], legR: [-0.4 * Math.sin(t * sp), 0.3], bob: -8 * Math.abs(Math.sin(t * sp)) });
+  at(0, (t, u) => { cam(c, { x: 540, y: 1300, z: 1 }, () => { A(t); nk({ x: 170, y: 1500, t, expr: 'neutral', s: 0.8, hold: (cc, hr) => mapa(cc, hr[0], hr[1] - 30, 0.4, { t }) }); Z(250, 1500, 0.4, t); N(110, 1150, 0.5, t); }); title(u, 'EPISÓDIO 4', 'A Ponte de Cristal'); });
+  at(L0(1) - 0.1, (t, u) => cam(c, { x: 320, y: 1550, z: 1.8 }, () => { A(t); N(220, 1400, 0.7, t, { sad: 1 }); }));
+  at(L0(2) - 0.1, close(A, (t) => nk({ x: 200, y: 1500, t, expr: 'panic', sweat: 1, look: [0.6, 0.8], armL: [0.3, 1.5], armR: [0.3, 1.5] }), { x: 260, y: H1(1500) + 120, z: 1.7, shake: 2 }));
+  // 3-4: the rock that talks
+  at(L0(5) - 0.1, (t, u) => cam(c, { x: 300, y: 1360, z: 1.3 }, () => { A(t); Q(220, 1500, 0.8, t); nk({ x: 220, y: 1500 - 220, t, expr: 'shock', s: 0.8, armL: [2.2, 0.4], armR: [2.2, 0.4] }); }));
+  at(L0(6) - 0.1, (t, u) => cam(c, { x: 300, y: 1360, z: 1.3 }, () => { A(t); Q(160, 1500, 0.8, t); const k = clamp(u / 0.5); nk({ x: lerp(160, 360, k), y: 1500 - 220 * (1 - k) - 120 * Math.sin(Math.PI * k), t, expr: 'panic', s: 0.8, sweat: 1, armL: [2.6, 0.3], armR: [2.6, 0.3] }); }));
+  at(L0(7) - 0.1, close(A, (t) => Q(240, 1500, 1.3, t), { x: 240, y: 1340, z: 1.5 }));
+  at(L0(10) - 0.1, close(A, (t, u) => Q(240, 1500, 1.3, t, { lit: 0.15 * Math.sin(t * 3) + 0.1 }), { x: 240, y: 1260, z: 1.4 }));
+  // 7-9: all together
+  at(L0(11) - 0.1, (t, u) => cam(c, { x: 330, y: 1300, z: 1.25 }, () => { A(t); Q(110, 1500, 0.6, t); nk({ x: 290, y: 1500, t, s: 0.85, expr: 'smug', armR: [2.9, 0.1], hold: (cc, hr) => orbe(cc, hr[0], hr[1] - 70, 0.5, { t, glow: 0.5 }) }); Z(420, 1500, 0.45, t); N(300, 980, 0.5, t); }));
+  at(L0(12) - 0.1, close(A, (t, u) => Z(260, 1500, 1.2, t, { glow: 1, yell: 1 }), { x: 260, y: 1180, z: 1.3, shake: 4 }));
+  at(L0(13) - 0.1, close(A, (t) => N(320, 1150, 1.3, t, { color: 1, rain: 1 }), { x: 320, y: 1150, z: 1.2, over: (t) => sparkles(c, t, 540, 900, 400, 14) }));
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: 1400, z: 1 }, () => { A(t); Q(150, 1500, 0.7, t, { lit: 1 }); }); sparkles(c, t, 560, 1060, 300, 12, '#bff6ff'); });
+  // 11-13: crossing with eyes shut
+  const cross = (o = {}) => (t, u) => cam(c, { x: o.x || 540, y: o.y || 1300, z: o.z || 1.2, ...shake(t, o.sh || 0) }, () => { A(t); const x = lerp(o.x0 || 340, o.x1 || 520, clamp(u / 3)); nk(Object.assign({ x, y: 1490, t, s: 0.85, expr: o.expr || 'sleep', armL: [1.4, 0.2], armR: [1.4, 0.2] }, walk(t, 5))); Z(x - 60, H1(1490, 0.85) - 110, 0.35, t); if (o.q) Q(150, 1500, 0.7, t, { lit: 1 }); });
+  at(L0(16) - 0.1, cross({ q: 1 }));
+  at(L0(17) - 0.1, close(A, (t) => Q(200, 1500, 1.3, t, { lit: 1 }), { x: 220, y: 1300, z: 1.5 }));
+  at(L0(18) - 0.1, (t, u) => { cam(c, { x: 560, y: 1700, z: 1.4, ...shake(t, 8) }, () => { A(t); nk({ x: 560, y: 1490, t, s: 0.9, expr: 'panic', yell: 1, sweat: 1, look: [0, 1], armL: [2.6, 0.3], armR: [2.6, 0.3] }); }); });
+  at(L0(20) - 0.1, (t, u) => cam(c, { x: 820, y: 1300, z: 1.3 }, () => { A(t); nk({ x: 870, y: 1500, t, s: 0.85, expr: 'tired', gloom: 0.3 }); Z(990, 1500, 0.4, t); N(780, 1000, 0.5, t); }));
+  at(L0(21) - 0.1, (t, u) => cam(c, { x: 760, y: 1300, z: 1.2 }, () => { A(t); const d = u * 60; nk(Object.assign({ x: 860 + d, y: 1500, t, s: 0.85, expr: 'happy' }, walk(t))); Q(700 + d, 1500, 0.55, t, { lit: 1 }); Z(990 + d, 1500, 0.4, t, { glow: 0.4 }); N(840 + d, 1000, 0.5, t); }));
+  // --- extended scenes ---
+  at(L0(3) - 0.1, close(A, (t) => Z(240, 1500 - 30 * Math.abs(Math.sin(t * 8)), 1.2, t, { flap: 1, look: 1 }), { x: 260, y: 1180, z: 1.3 }));
+  at(L0(4) - 0.1, close(A, (t) => nk({ x: 220, y: 1500, t, expr: 'tired', sweat: 1, armR: [0.6, 1.8] }), { x: 260, y: H1(1500) + 120, z: 1.7 }));
+  at(L0(8) - 0.1, close(A, (t) => nk({ x: 300, y: 1500, t, s: 0.85, expr: 'sad', blush: 1, lean: 0.15, armR: [1.2, 0.3] }), { x: 300, y: H1(1500) + 120, z: 1.6 }));
+  at(L0(9) - 0.1, close(A, (t) => Q(240, 1500, 1.3, t), { x: 240, y: 1340, z: 1.6 }));
+  at(L0(15) - 0.1, (t, u) => { cam(c, { x: lerp(300, 760, clamp(u / 3)), y: 1380, z: 1.15 }, () => { A(t); N(300, 1050, 0.7, t, { color: 1 }); }); sparkles(c, t, 560, 1100, 360, 12, '#bff6ff'); });
+  at(L0(19) - 0.1, close(A, (t) => Q(220, 1500, 1.3, t, { lit: 1 }), { x: 220, y: 1300, z: 1.6 }));
+  at(L0(22) - 0.1, close(A, (t) => { nk({ x: 430, y: 1500, t, s: 0.9, expr: 'happy', armR: [1.45, 0.05] }); Q(720, 1500, 0.8, t, { lit: 1 }); }, { x: 580, y: H1(1500) + 120, z: 1.4 }));
+  at(L0(23) - 0.1, close(A, (t) => Q(540, 1500, 1.3, t, { lit: 1 }), { x: 540, y: 1340, z: 1.5, over: (t) => sparkles(c, t, 540, 800, 300, 8, '#bff6ff') }));
+  at(L0(24) - 0.1, (t, u) => cam(c, { x: 760, y: 1300, z: 1.2 }, () => { A(t); nk({ x: 900, y: 1500, t, s: 0.85, expr: 'happy' }); Q(720, 1500 - 10 * Math.abs(Math.sin(t * 20)), 0.55, t, { lit: 1 }); Z(990, 1500, 0.4, t, { glow: 0.4 }); N(840, 1000, 0.5, t, { color: 1, rain: 1 }); }));
+} });
+</script>
+</body></html>

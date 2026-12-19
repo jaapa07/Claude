@@ -1,0 +1,204 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  },
+  "quartzo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.55
+  },
+  "mercador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.18,
+   "ex": 0.7
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "Um mercado… nas nuvens?",
+   "key": {
+    "nuvens": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Cuidado. Aqui tudo é caro e tudo voa.",
+   "key": {
+    "caro": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Até as barracas voam?!",
+   "key": {
+    "barracas": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi! Zu-pi!",
+   "say": "Zupí! Zupí!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Zupi, para de pegar coisa! A gente não tem dinheiro!",
+   "key": {
+    "dinheiro": "yellow"
+   },
+   "say": "Zupí, para de pegar coisa! A gente não tem dinheiro!"
+  },
+  {
+   "voice": "quartzo",
+   "text": "Ele comeu três tortas de luz.",
+   "key": {
+    "tortas": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Três?! Ele é do tamanho de uma torta!",
+   "key": {
+    "Três": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Quanto custa uma torta de luz?",
+   "must": [
+    "custa"
+   ]
+  },
+  {
+   "voice": "mercador",
+   "text": "Uma lembrança feliz cada.",
+   "key": {
+    "lembrança": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Vocês cobram em lembrança?!",
+   "key": {
+    "lembrança": "yellow"
+   }
+  },
+  {
+   "voice": "mercador",
+   "text": "Lembrança é a moeda mais valiosa do mundo, garoto.",
+   "key": {
+    "moeda": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Tá. Pode levar o dia que eu ganhei uma bicicleta.",
+   "key": {
+    "bicicleta": "yellow"
+   }
+  },
+  {
+   "voice": "mercador",
+   "text": "Que lembrança linda. Hm… essa aqui tem uma torre negra no fundo.",
+   "key": {
+    "torre": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Torre negra? Na minha lembrança?",
+   "must": [
+    "torre"
+   ]
+  },
+  {
+   "voice": "mercador",
+   "text": "Toda lembrança roubada vai pra torre. É lá que o Umbro guarda as cores.",
+   "key": {
+    "cores": "yellow"
+   },
+   "must": [
+    "guarda",
+    "cores"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Então a cor da floresta, da vila… tá tudo lá em cima.",
+   "must": [
+    "floresta"
+   ]
+  },
+  {
+   "voice": "nimbo",
+   "text": "E se a gente pegar de volta, tudo acende.",
+   "key": {
+    "acende": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Plano: subir na torre, pegar as cores, não morrer.",
+   "key": {
+    "morrer": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Eu voto no não morrer.",
+   "key": {
+    "morrer": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi!",
+   "say": "Zupí!",
+   "must": []
+  },
+  {
+   "voice": "quartzo",
+   "text": "Ele votou sim. E comeu mais uma torta.",
+   "key": {
+    "torta": "yellow"
+   }
+  },
+  {
+   "voice": "mercador",
+   "text": "Ei! E quem paga as tortas?!",
+   "key": {
+    "tortas": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Corre!",
+   "key": {
+    "Corre": "red"
+   },
+   "must": [
+    "corre"
+   ]
+  }
+ ]
+}

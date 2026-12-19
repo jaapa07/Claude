@@ -1,0 +1,206 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "vesper": {
+   "ref": null,
+   "pitch": 0.93,
+   "ex": 0.35
+  },
+  "umbro": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  },
+  "quartzo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "A torre negra. Bem mais alta de perto.",
+   "key": {
+    "alta": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Entrada secreta: a porta dos fundos. Nem tudo é épico.",
+   "key": {
+    "fundos": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Uma porta com placa escrita fundos. Que vilão organizado.",
+   "key": {
+    "organizado": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Escada sem degrau. Que arquitetura horrível.",
+   "key": {
+    "horrível": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Deixa comigo. Degrau de cristal!",
+   "key": {
+    "cristal": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Tá escuro. Eu tô com medo do escuro e sou uma nuvem.",
+   "key": {
+    "escuro": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Deixa que eu ilumino. Um pouquinho.",
+   "key": {
+    "ilumino": "yellow"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Bem-vindos ao topo.",
+   "key": {
+    "topo": "red"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Olhem. Todas as cores de Luminária, guardadas nos meus potes.",
+   "key": {
+    "cores": "red"
+   },
+   "must": [
+    "potes"
+   ]
+  },
+  {
+   "voice": "nimbo",
+   "text": "A minha floresta tá ali! Naquele pote verde!",
+   "key": {
+    "floresta": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "E a minha vila… tá ali também.",
+   "key": {
+    "vila": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Devolve. Agora.",
+   "key": {
+    "Devolve": "yellow"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Sem a Orbe, vocês são só crianças no escuro.",
+   "key": {
+    "escuro": "red"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Mestre, você prometeu devolver!",
+   "key": {
+    "prometeu": "yellow"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Eu prometo muita coisa, aprendiz.",
+   "key": {
+    "aprendiz": "red"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Apagar.",
+   "key": {
+    "Apagar": "red"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu… pi…",
+   "say": "Zu… pí…",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Zupi! Ele perdeu a faísca!",
+   "key": {
+    "faísca": "yellow"
+   },
+   "say": "Zupí! Ele perdeu a faísca!"
+  },
+  {
+   "voice": "vesper",
+   "text": "A Orbe tá apagando também!",
+   "key": {
+    "apagando": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Então é isso? A gente perde?",
+   "key": {
+    "perde": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Ei. Pedra não desiste.",
+   "key": {
+    "desiste": "yellow"
+   }
+  },
+  {
+   "voice": "umbro",
+   "text": "Na minha torre, a luz sempre perde.",
+   "key": {
+    "perde": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Não. Ainda não acabou.",
+   "key": {
+    "acabou": "yellow"
+   }
+  }
+ ]
+}

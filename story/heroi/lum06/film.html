@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Mundo de Luminária</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, zupi, spark, orbe, nimbo, quartzo, lumi, mapa, cart, stall, pot, sky, room, village, forest, abyss, market, towerOut, towerIn, colorBurst, grayVillage, gray, mk } from '../lumlib.js';
+run({ ep: 'EP 6 · O MERCADO FLUTUANTE', title: 'O MUNDO DE LUMINÁRIA', freezeAt: ({ L1 }) => L1(22) + 0.6, tail: 4.2,
+end: { big: 'CONTINUA…', sub: ['Ep 7: A Noite das Duas Luas'], sepia: false, color: '#FFC530' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, Z, N, Q, title } = mk(ctx);
+  const nk = (o) => ch('niko', o), me = (o) => ch('mercador', o);
+  const M = (t) => market(c, t);
+  const pie = (x, y, s = 1) => { c.save(); c.translate(x, y); c.scale(s, s); c.save(); c.shadowColor = '#ffe08a'; c.shadowBlur = 25; blob(c, 0, 0, 50, 22, '#e8a04a', 6); blob(c, 0, -8, 40, 12, '#ffe08a', 0); c.restore(); c.restore(); };
+  const pies = (t, n = 6) => { for (let i = 0; i < n; i++) pie(150 + i * 160 + Math.sin(t + i) * 20, 700 + (i % 3) * 160 + Math.sin(t * 2 + i) * 30, 0.9); };
+  const thought = (x, y, k, draw) => { if (k <= 0) return; c.save(); c.globalAlpha = clamp(k * 3); c.translate(x, y); c.scale(easeOut(clamp(k * 2)), easeOut(clamp(k * 2))); blob(c, 0, 0, 280, 200, '#fff', 8); blob(c, 160, 230, 30, 30, '#fff', 6); blob(c, 200, 290, 16, 16, '#fff', 5); draw(); c.restore(); };
+  const bike = (tw) => { c.save(); c.strokeStyle = OL; c.lineWidth = 10; for (const x of [-100, 100]) { c.beginPath(); c.arc(x, 40, 60, 0, 7); c.stroke(); } c.strokeStyle = '#e2483a'; c.lineWidth = 14; c.beginPath(); c.moveTo(-100, 40); c.lineTo(-20, -40); c.lineTo(70, -40); c.lineTo(100, 40); c.moveTo(-20, -40); c.lineTo(0, 40); c.lineTo(70, -40); c.stroke(); c.restore();
+    if (tw) { c.save(); c.globalAlpha = tw; poly(c, [[150, 60], [160, -60], [150, -70], [168, -110], [186, -70], [176, -60], [186, 60]], '#2A1B3D', 0); c.restore(); } };
+  at(0, (t, u) => { cam(c, { x: 540, y: 1320, z: 1 }, () => { M(t); pies(t, 4); nk({ x: 440, y: 1620, t, expr: 'sparkle', look: [0.2, -0.6] }); Q(220, 1620, 0.45, t, { lit: 1 }); Z(640, 1620, 0.45, t); N(820, 1100, 0.55, t); }); title(u, 'EPISÓDIO 6', 'O Mercado Flutuante'); });
+  at(L0(1) - 0.1, close(M, (t) => { N(540, 1200, 1.3, t); pies(t, 3); }, { y: 1150, z: 1.1 }));
+  at(L0(3) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.05 }, () => { M(t); pies(t, 5); Z(540 + Math.sin(t * 4) * 250, 1200 + Math.sin(t * 8) * 100, 0.7, t, { flap: 1, yell: 1 }); }));
+  at(L0(4) - 0.1, (t, u) => cam(c, { x: 540, y: 1320, z: 1.05 }, () => { M(t); pies(t, 4); const sp = 12; nk({ x: 360 + Math.sin(t * 2) * 60, y: 1620, t, expr: 'angry', yell: 1, lean: 0.2, legL: [0.5 * Math.sin(t * sp), 0.3], legR: [-0.5 * Math.sin(t * sp), 0.3], armL: [2.4, 0.4], armR: [2.4, 0.4], bob: -14 * Math.abs(Math.sin(t * sp)) }); Z(760, 1200, 0.6, t, { flap: 1 }); pie(800, 1100, 0.8); }));
+  at(L0(5) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.2 }, () => { M(t); Q(340, 1620, 0.7, t, { lit: 1 }); Z(720, 1620, 0.9, t, { sq: -0.25, glow: 0.6 }); }));
+  at(L0(7) - 0.1, (t, u) => cam(c, { x: 540, y: 1320, z: 1.15 }, () => { M(t); stall(c, 800, 1620, 1, '#3fb0a0'); me({ x: 800, y: 1560, t, expr: 'happy' }); nk({ x: 330, y: 1620, t, expr: 'neutral', armR: [1.3, 0.3] }); }));
+  at(L0(8) - 0.1, close(M, (t) => { me({ x: 540, y: 1640, t, expr: 'smug', armR: [1.6, 1.2] }); }, { y: H1(1640) + 120, z: 1.6 }));
+  at(L0(9) - 0.1, close(M, (t) => nk({ x: 540, y: 1640, t, expr: 'shock', yell: 1 }), { y: H1(1640) + 130, z: 1.7, lines: 'rgba(255,255,255,0.6)' }));
+  at(L0(11) - 0.1, (t, u) => { close(M, (t) => nk({ x: 540, y: 1640, t, expr: 'happy', look: [0.5, -0.8] }), { y: H1(1640) - 100, z: 1.3 })(t, u); thought(560, 620, u - 0.5, () => bike(0)); });
+  at(L0(12) - 0.1, (t, u) => { close(M, (t) => me({ x: 540, y: 1640, t, expr: 'neutral', look: [0, -0.6], armR: [2.4, 0.2] }), { y: H1(1640) - 100, z: 1.3 })(t, u); thought(560, 620, 1, () => bike(clamp((u - 1.4) * 2))); });
+  at(L0(13) - 0.1, close(M, (t) => nk({ x: 540, y: 1640, t, expr: 'shock', look: [0, -0.5] }), { y: H1(1640) + 130, z: 1.7 }));
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: lerp(1150, 1300, clamp(u / 4)), z: 1 }, () => towerOut(c, t)); const cols = ['#ff6a6a', '#ffb347', '#ffe066', '#6adf8a', '#6ab8ff', '#c08aff']; for (let i = 0; i < 10; i++) { const k = ((u * 0.4 + i * 0.1) % 1); blob(c, lerp(i * 110, 540, k), lerp(1700, 300, k), 18, 18, cols[i % 6], 0); } });
+  at(L0(15) - 0.1, (t, u) => cam(c, { x: 540, y: 1320, z: 1.1 }, () => { M(t); nk({ x: 540, y: 1620, t, expr: 'neutral', look: [0.3, -1], armR: [2.8, 0.1] }); }));
+  at(L0(16) - 0.1, close(M, (t) => N(540, 1200, 1.4, t, { rain: 0 }), { y: 1150, z: 1.1, over: (t) => sparkles(c, t, 540, 800, 380, 12) }));
+  at(L0(17) - 0.1, (t, u) => cam(c, { x: 540, y: 1340, z: 1.25 }, () => { M(t); nk({ x: 540, y: 1640, t, expr: 'smug', armR: [1.4 + 0.2 * Math.sin(t * 5), 1.6] }); Q(270, 1640, 0.5, t, { lit: 1 }); Z(800, 1640, 0.5, t); }));
+  at(L0(19) - 0.1, close(M, (t) => { Z(540, 1600, 1.3, t, { yell: 1, flap: 1, glow: 0.5 }); pie(600, 1450, 1.0); }, { y: 1240, z: 1.2 }));
+  at(L0(20) - 0.1, (t, u) => cam(c, { x: 540, y: 1340, z: 1.25 }, () => { M(t); Q(340, 1640, 0.75, t, { lit: 1 }); Z(740, 1640, 0.75, t, { sq: -0.2 }); pie(740 - clamp(u / 2) * 0, 1480 - 40 * Math.abs(Math.sin(t * 6)), 0.9 - clamp(u / 2) * 0.9); }));
+  // --- extended scenes ---
+  at(L0(2) - 0.1, (t, u) => cam(c, { x: 540, y: lerp(1000, 1300, easeOut(clamp(u / 1.5))), z: 1 }, () => { M(t); pies(t, 6); stall(c, 820, 1500 - 60 * Math.sin(t * 2), 0.8, '#3fb0a0'); nk({ x: 360, y: 1620, t, expr: 'shock', look: [0.6, -0.6] }); }));
+  at(L0(6) - 0.1, close(M, (t) => nk({ x: 540, y: 1640, t, expr: 'shock', yell: 1, armL: [1.6, 0.3], armR: [1.6, 0.3] }), { y: H1(1640) + 130, z: 1.7, lines: 'rgba(255,255,255,0.5)' }));
+  at(L0(10) - 0.1, close(M, (t) => me({ x: 540, y: 1640, t, expr: 'smug', armR: [2.2, 0.4], armL: [0.8, 1.5] }), { y: H1(1640) + 120, z: 1.6, over: (t) => sparkles(c, t, 540, 700, 300, 8) }));
+  at(L0(18) - 0.1, close(M, (t) => Q(540, 1600, 1.3, t, { lit: 1 }), { y: 1380, z: 1.4 }));
+  at(L0(21) - 0.1, close(M, (t) => me({ x: 540, y: 1640, t, expr: 'angry', vein: 1, yell: 1, armR: [2.6, 0.3], armL: [2.6, 0.3] }), { y: H1(1640) + 120, z: 1.6, shake: 6 }));
+  at(L0(22) - 0.1, (t, u) => cam(c, { x: 540, y: 1320, z: 1, ...shake(t, 3) }, () => { M(t); const sp = 14, x = 300 + u * 260; nk({ x, y: 1620, t, expr: 'panic', yell: 1, lean: 0.25, legL: [0.5 * Math.sin(t * sp), 0.3], legR: [-0.5 * Math.sin(t * sp), 0.3], armL: [0.6 - 0.5 * Math.sin(t * sp), 0.6], armR: [0.6 + 0.5 * Math.sin(t * sp), 0.6], bob: -14 * Math.abs(Math.sin(t * sp)) }); Q(x - 220, 1620 - 20 * Math.abs(Math.sin(t * sp)), 0.45, t, { lit: 1 }); Z(x + 160, 1400, 0.45, t, { flap: 1 }); N(x - 60, 1080, 0.5, t); speedLines(c, t, 540, 1300, 'rgba(255,255,255,0.35)', 60, 500); }));
+} });
+</script>
+</body></html>

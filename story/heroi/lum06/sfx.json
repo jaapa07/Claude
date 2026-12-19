@@ -1,0 +1,73 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 0.2,
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "Zupi@3",
+   "type": "ball",
+   "vol": 0.6
+  },
+  {
+   "at": "dinheiro@4",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "tortas@5",
+   "type": "gurgle",
+   "vol": 0.5
+  },
+  {
+   "at": "lembrança@8",
+   "type": "choir",
+   "vol": 0.3
+  },
+  {
+   "at": "torre@12",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "cores@14",
+   "type": "rumble",
+   "vol": 0.5
+  },
+  {
+   "at": "torta@20",
+   "type": "gurgle",
+   "vol": 0.5
+  },
+  {
+   "at": "barracas@2",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "moeda@10",
+   "type": "keys",
+   "vol": 0.4
+  },
+  {
+   "at": "Corre@22",
+   "type": "whoosh",
+   "vol": 0.6
+  }
+ ]
+}

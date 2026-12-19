@@ -1,0 +1,219 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "vesper": {
+   "ref": null,
+   "pitch": 0.93,
+   "ex": 0.35
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  },
+  "quartzo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "Uma vila inteira… sem cor.",
+   "key": {
+    "cor": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Que nem a minha floresta.",
+   "must": [
+    "floresta"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Ninguém na rua. Nem um cachorro. Nem um Lumi.",
+   "key": {
+    "Lumi": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Não toque em nada. Essa vila já foi apagada.",
+   "key": {
+    "apagada": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "E você é quem? A fiscal do cinza?",
+   "key": {
+    "fiscal": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Vesper. Aprendiz da torre negra.",
+   "key": {
+    "Vesper": "yellow"
+   },
+   "must": [
+    "aprendiz"
+   ]
+  },
+  {
+   "voice": "vesper",
+   "text": "E essa Orbe aí… o mestre Umbro quer ela.",
+   "key": {
+    "Umbro": "red"
+   },
+   "must": [
+    "mestre"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Fila. Todo mundo quer essa Orbe.",
+   "key": {
+    "Fila": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Na fila, eu sou o primeiro. Pedra sabe esperar.",
+   "key": {
+    "esperar": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Me entrega por bem.",
+   "key": {
+    "bem": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "E por mal?",
+   "key": {
+    "mal": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Por mal eu apago o seu cabelo.",
+   "key": {
+    "cabelo": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ela não faria isso.",
+   "must": [
+    "faria"
+   ]
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi?!",
+   "say": "Zupí?!",
+   "must": []
+  },
+  {
+   "voice": "quartzo",
+   "text": "Ela fez. Seu cabelo tá cinza.",
+   "key": {
+    "cinza": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Meu cabelo é a minha personalidade!",
+   "key": {
+    "personalidade": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Calma, Niko! Cinza também combina com você!",
+   "key": {
+    "combina": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "NÃO combina!",
+   "key": {
+    "NÃO": "red"
+   },
+   "must": [
+    "combina"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Orbe, brilha!",
+   "key": {
+    "brilha": "yellow"
+   }
+  },
+  {
+   "voice": "vesper",
+   "text": "Hm. Você é mais forte do que parece. Até a próxima, novato.",
+   "key": {
+    "próxima": "yellow"
+   }
+  },
+  {
+   "voice": "quartzo",
+   "text": "Sumiu numa nuvem de fumaça. Que exibida.",
+   "key": {
+    "exibida": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Gente… eu acabei de ganhar uma rival?",
+   "key": {
+    "rival": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi-pi…",
+   "say": "Zupí pí…",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Rival ou não… ela parecia triste.",
+   "key": {
+    "triste": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "E alguém me explica como eu lavo cinza do cabelo?",
+   "key": {
+    "cabelo": "yellow"
+   }
+  }
+ ]
+}

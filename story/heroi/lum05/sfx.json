@@ -1,0 +1,58 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 0.2,
+   "type": "hum",
+   "vol": 0.3
+  },
+  {
+   "at": "apagada@3",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "cabelo@11",
+   "type": "boom",
+   "vol": 0.6
+  },
+  {
+   "at": "Zupi@13",
+   "type": "ball",
+   "vol": 0.5
+  },
+  {
+   "at": "cinza@14",
+   "type": "sad",
+   "vol": 0.4
+  },
+  {
+   "at": "brilha@18",
+   "type": "choir",
+   "vol": 0.5
+  },
+  {
+   "at": "próxima@19",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "NÃO@17",
+   "type": "hit",
+   "vol": 0.5
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 0.2,
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "cabeça@5",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "Zupi@12",
+   "type": "ball",
+   "vol": 0.5
+  },
+  {
+   "at": "Chuva@13",
+   "type": "rain",
+   "vol": 0.4
+  },
+  {
+   "at": "ponte@14",
+   "type": "choir",
+   "vol": 0.5
+  },
+  {
+   "at": "transparente@17",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "contou@18",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "lindo@15",
+   "type": "choir",
+   "vol": 0.35
+  },
+  {
+   "at": "chora@24",
+   "type": "drip",
+   "vol": 0.4
+  }
+ ]
+}
