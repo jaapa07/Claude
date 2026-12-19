@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Hospedeiro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#07060f">
+<title>Hospedeiro</title>
+<meta name="claude:search" content="Protótipo jogável de beat 'em up 2.5D em pixel art. O jogador é um espírito que nocauteia inimigos e possui os corpos deles, explorando um mapa de oito ilhas com arenas e chefes. Brawler de rolagem lateral com controles de teclado e de toque.">
+<style>
+  html, body { margin: 0; height: 100%; background: #07060f; overflow: hidden; touch-action: none; overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #000; }
+  #rotate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px; color: #e9e4ff; font: 600 16px system-ui, sans-serif; background: #07060fee;
+    text-align: center; padding: 24px; pointer-events: none; }
+  #rotate .ph { width: 38px; height: 64px; border: 3px solid #b9a7ff; border-radius: 8px; animation: rot 1.8s infinite; }
+  @keyframes rot { 0%,30% { transform: rotate(0) } 60%,100% { transform: rotate(90deg) } }
+  @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="896" height="504"></canvas></div>
+<div id="rotate"><div class="ph"></div>Gire o celular para jogar na horizontal</div>
+<script src="clima.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
