@@ -22,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <nav className="text-sm flex gap-4 opacity-90">
               <Link href="/">Concursos</Link>
+              <Link href="/editais">Editais novos</Link>
               <Link href="/admin">Cadastrar edital</Link>
             </nav>
           </div>

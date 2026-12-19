@@ -6,14 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "monitor": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 tsx --env-file-if-exists=.env.local scripts/monitor.mts",
+    "test": "NODE_NO_WARNINGS=1 tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -24,6 +29,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

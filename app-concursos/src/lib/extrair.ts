@@ -15,7 +15,12 @@ Regras:
 
 export class ExtracaoRecusada extends Error {}
 
-export async function extrairEdital(pdf: Buffer): Promise<EditalExtraido> {
+/** Lê o edital a partir do PDF (upload do admin) ou do texto do ato (achado pelo monitor no diário oficial). */
+export async function extrairEdital(entrada: Buffer | string): Promise<EditalExtraido> {
+  const documento =
+    typeof entrada === "string"
+      ? ({ type: "text", text: `Texto do ato publicado no diário oficial:\n\n${entrada}` } as const)
+      : ({ type: "document", source: { type: "base64", media_type: "application/pdf", data: entrada.toString("base64") } } as const);
   const resposta = await client.beta.messages.parse({
     model: "claude-opus-5-5",
     max_tokens: 64000,
@@ -27,8 +32,8 @@ export async function extrairEdital(pdf: Buffer): Promise<EditalExtraido> {
       {
         role: "user",
         content: [
-          { type: "document", source: { type: "base64", media_type: "application/pdf", data: pdf.toString("base64") } },
-          { type: "text", text: "Extraia os dados deste edital." },
+          documento,
+          { type: "text", text: "Extraia os dados deste edital. Se o texto for só um extrato ou aviso, preencha o que houver e explique em observacoes onde está o edital completo." },
         ],
       },
     ],

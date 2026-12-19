@@ -4,8 +4,11 @@ import { obterConcurso, listarNormas } from "@/lib/dados";
 import { alertasDoConcurso, diasAte, formatarData, normasDoConcurso } from "@/lib/analise";
 import { pontos } from "@/lib/plano";
 import { Aviso, Cartao, Contagem, Titulo } from "@/components/ui";
+import { listarCandidatos } from "@/monitor/armazenar";
 
 export const instant = false; // dados lidos a cada visita (datas e contagens mudam todo dia)
+
+const ROTULO_ATO: Record<string, string> = { retificacao: "retificação", prorrogacao: "prorrogação", suspensao: "suspensão", cancelamento: "cancelamento", resultado: "resultado / convocação", homologacao: "homologação", autorizacao: "autorização", outro: "ato relacionado" };
 
 const real = (v: number | null) => (v === null ? "—" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
 const ROTULO_NORMA = {
@@ -20,6 +23,10 @@ export default async function PainelConcurso({ params }: PageProps<"/concursos/[
   if (!c) notFound();
   const normas = normasDoConcurso(c, await listarNormas());
   const alertas = alertasDoConcurso(c, normas);
+  // Atos do diário oficial ligados a este concurso pelo monitor (retificação, prorrogação, suspensão…)
+  const atos = (await listarCandidatos()).filter((a) => a.concurso_id === c.id && a.tipo !== "abertura" && a.status !== "descartado");
+  const urgente = atos.find((a) => ["retificacao", "suspensao", "cancelamento", "prorrogacao"].includes(a.tipo) && (diasAte(a.data) ?? -99) >= -15);
+  if (urgente) alertas.unshift({ nivel: urgente.tipo === "retificacao" || urgente.tipo === "prorrogacao" ? "atencao" : "critico", titulo: `Novo ato no diário oficial: ${ROTULO_ATO[urgente.tipo]}`, texto: `${urgente.titulo} (${formatarData(urgente.data)}). Confira o que mudou no link oficial, na seção "Diário oficial" abaixo.` });
 
   return (
     <div className="space-y-5">
@@ -108,6 +115,23 @@ export default async function PainelConcurso({ params }: PageProps<"/concursos/[
           </ul>
         ) : <p className="text-sm text-slate-500">Nenhuma mudança de legislação cadastrada para as disciplinas deste concurso.</p>}
       </Cartao>
+
+      {atos.length > 0 && (
+        <Cartao>
+          <Titulo>Diário oficial</Titulo>
+          <p className="text-sm text-slate-600 mb-2">Atos sobre este concurso encontrados pelo monitor diário. Sempre confira no link oficial.</p>
+          <ul className="text-sm space-y-2">
+            {atos.map((a) => (
+              <li key={a.id} className="border-b pb-2">
+                <span className="text-xs font-bold uppercase text-teal">{ROTULO_ATO[a.tipo] ?? a.tipo}</span>{" "}
+                <span className="text-slate-500 text-xs">{formatarData(a.data)} · {a.fonte}</span>
+                <p className="font-semibold text-marinho">{a.titulo}</p>
+                {a.url && <a className="text-teal underline text-xs" href={a.url} target="_blank" rel="noopener noreferrer">Ler no diário oficial ↗</a>}
+              </li>
+            ))}
+          </ul>
+        </Cartao>
+      )}
 
       <Cartao>
         <Titulo>Provas anteriores</Titulo>
