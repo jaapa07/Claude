@@ -1,0 +1,68 @@
+{
+ "mixkit": false,
+ "roomtone": false,
+ "music": "off",
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "type": "file:fx/music.wav",
+   "vol": 0.5
+  },
+  {
+   "at": 0.2,
+   "type": "hum",
+   "vol": 0.3
+  },
+  {
+   "at": "sombra@4",
+   "type": "hiss",
+   "vol": 0.4
+  },
+  {
+   "at": "tristeza@7",
+   "type": "rain",
+   "vol": 0.4
+  },
+  {
+   "at": "Zupi@14",
+   "type": "boom",
+   "vol": 0.7
+  },
+  {
+   "at": "pequeno@15",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "colorido@18",
+   "type": "choir",
+   "vol": 0.5
+  },
+  {
+   "at": "chovo@19",
+   "type": "rain",
+   "vol": 0.3
+  },
+  {
+   "at": "Feliz@6",
+   "type": "drip",
+   "vol": 0.4
+  },
+  {
+   "at": "Lumis@17",
+   "type": "choir",
+   "vol": 0.4
+  },
+  {
+   "at": "chuva@23",
+   "type": "rain",
+   "vol": 0.5
+  }
+ ]
+}

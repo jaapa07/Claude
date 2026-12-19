@@ -1,0 +1,198 @@
+{
+ "engine": "chatterbox",
+ "voice": "niko",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "niko": {
+   "ref": null,
+   "pitch": 1.04,
+   "ex": 0.5
+  },
+  "zupi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.55,
+   "ex": 0.7
+  },
+  "nimbo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "niko",
+   "text": "A estrada pra torre passa por uma floresta. Que tipo de floresta é cinza?",
+   "key": {
+    "cinza": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu…",
+   "say": "Zu…",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Os Lumis daqui perderam o brilho.",
+   "key": {
+    "brilho": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Ei… pequeninos? Vocês tão bem?",
+   "key": {
+    "pequeninos": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Psiu. Fala baixo. A sombra escuta.",
+   "key": {
+    "sombra": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Uma nuvem falante. Claro. Por que não?",
+   "key": {
+    "nuvem": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Nuvem, sim. Falante, sim. Feliz… não.",
+   "key": {
+    "Feliz": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Eu sou o Nimbo. Eu chovia arco-íris. Agora só chovo tristeza.",
+   "key": {
+    "tristeza": "yellow"
+   },
+   "must": [
+    "nimbo",
+    "tristeza"
+   ]
+  },
+  {
+   "voice": "niko",
+   "text": "Quem fez isso com vocês?",
+   "must": [
+    "quem"
+   ]
+  },
+  {
+   "voice": "nimbo",
+   "text": "A sombra da torre. Ela suga a cor de tudo.",
+   "key": {
+    "cor": "red"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Sugar a cor? Isso é crime contra o arco-íris!",
+   "key": {
+    "crime": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Tá. Eu tenho uma Orbe que brilha quando alguém ajuda.",
+   "key": {
+    "ajuda": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Então bora ajudar.",
+   "key": {
+    "ajudar": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Zupi, uma faísca. Pequena. Bem pequena.",
+   "key": {
+    "pequena": "yellow"
+   },
+   "say": "Zupí, uma faísca. Pequena. Bem pequena."
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-PI!",
+   "say": "ZuPÍ!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Isso não foi pequeno!",
+   "key": {
+    "pequeno": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Olha as árvores! Tão ficando verdes!",
+   "key": {
+    "verdes": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "E os Lumis tão acordando!",
+   "key": {
+    "Lumis": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Mas acendeu! Olha, eu tô colorido!",
+   "key": {
+    "colorido": "yellow"
+   }
+  },
+  {
+   "voice": "nimbo",
+   "text": "Posso ir com vocês? Eu chovo quando tá calor.",
+   "key": {
+    "chovo": "yellow"
+   }
+  },
+  {
+   "voice": "niko",
+   "text": "Uma nuvem de estimação. Minha mãe nunca ia acreditar.",
+   "key": {
+    "estimação": "yellow"
+   }
+  },
+  {
+   "voice": "zupi",
+   "text": "Zu-pi-pi!",
+   "say": "Zupí pí!",
+   "must": []
+  },
+  {
+   "voice": "niko",
+   "text": "Tá, Zupi. Você também é de estimação.",
+   "key": {
+    "estimação": "yellow"
+   },
+   "say": "Tá, Zupí. Você também é de estimação."
+  },
+  {
+   "voice": "niko",
+   "text": "Próxima parada: a torre. E nada de chuva na minha cabeça.",
+   "key": {
+    "chuva": "yellow"
+   }
+  }
+ ]
+}

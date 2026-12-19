@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Mundo de Luminária</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, zupi, spark, orbe, nimbo, quartzo, lumi, mapa, cart, stall, pot, sky, room, village, forest, abyss, market, towerOut, towerIn, colorBurst, grayVillage, gray, mk } from '../lumlib.js';
+run({ ep: 'EP 3 · A FLORESTA SEM BRILHO', title: 'O MUNDO DE LUMINÁRIA', freezeAt: ({ L1 }) => L1(23) + 0.6, tail: 4.2,
+end: { big: 'CONTINUA…', sub: ['Ep 4: A Ponte de Cristal'], sepia: false, color: '#FFC530' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, Z, N, title } = mk(ctx);
+  const nk = (o) => ch('niko', o);
+  const tC = w(14, 'ZuPI') ;
+  const F = (o = {}) => (t) => forest(c, t, Object.assign({ gray: t < tC ? 0.92 : Math.max(0, 0.92 - (t - tC) * 1.2), fog: t < tC ? 0.5 : 0 }, o));
+  const walk = (t, sp = 8) => ({ legL: [0.4 * Math.sin(t * sp), 0.3], legR: [-0.4 * Math.sin(t * sp), 0.3], bob: -8 * Math.abs(Math.sin(t * sp)) });
+  const gl = (t) => t < tC ? 0 : 1;
+  at(0, (t, u) => { cam(c, { x: 540, y: 1300, z: 1 }, () => { F({ scroll: u * 200 })(t); nk(Object.assign({ x: 480, y: 1600, t, expr: 'neutral', look: [0.6, -0.2], hold: (cc, hr) => orbe(cc, hr[0] + 20, hr[1] - 40, 0.45, { t, glow: 0.2 }) }, walk(t))); Z(700, 1600, 0.5, t, { dim: 1 }); }); title(u, 'EPISÓDIO 3', 'A Floresta Sem Brilho'); });
+  at(L0(1) - 0.1, close(F(), (t) => Z(540, 1600, 1.3, t, { dim: 1, sad: 1, sq: 0.03 * Math.sin(t * 30) }), { y: 1260, z: 1.2 }));
+  at(L0(2) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: lerp(1, 1.15, u / 4) }, () => { F()(t); [[200, 1620, 0.8, 0], [420, 1660, 0.7, 2], [760, 1630, 0.8, 1], [930, 1680, 0.6, 0]].forEach(([x, y, s, k]) => { c.save(); c.translate(x, y); c.rotate(0.6); lumi(c, 0, 0, s, k, 0, 1); c.restore(); }); nk({ x: 560, y: 1560, t, expr: 'sad' }); }));
+  at(L0(4) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.05 }, () => { F()(t); nk({ x: 330, y: 1600, t, expr: 'shock', armL: [2.2, 0.5], armR: [2.2, 0.5] }); N(lerp(1300, 760, easeOut(clamp(u * 1.5))), 1180, 0.9, t, { color: 0 }); }));
+  at(L0(5) - 0.1, close(F(), (t) => nk({ x: 540, y: 1640, t, expr: 'tired', armR: [0.6, 1.8] }), { y: H1(1640) + 130, z: 1.6 }));
+  at(L0(7) - 0.1, close(F(), (t) => N(540, 1250, 1.5, t, { color: 0, rain: 1, sad: 1 }), { y: 1150, z: 1.1 }));
+  at(L0(8) - 0.1, close(F(), (t) => nk({ x: 540, y: 1640, t, expr: 'angry', look: [0.3, 0] }), { y: H1(1640) + 130, z: 1.7 }));
+  at(L0(9) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: lerp(1.2, 1, clamp(u / 3)) }, () => towerOut(c, t, { eclipse: 0.3 })); c.save(); c.globalAlpha = 0.5; c.strokeStyle = '#120a20'; c.lineWidth = 40; c.lineCap = 'round'; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(540, 500); c.quadraticCurveTo(200 + i * 160, 1000 + Math.sin(t * 2 + i) * 80, i * 270, 1900); c.stroke(); } c.restore(); gray(c, 0.6); });
+  at(L0(11) - 0.1, close(F(), (t) => nk({ x: 540, y: 1640, t, expr: 'neutral', armR: [1.9, 0.4], hold: (cc, hr) => orbe(cc, hr[0] + 10, hr[1] - 60, 0.55, { t, glow: 0.3 }) }), { y: H1(1640) + 120, z: 1.55 }));
+  at(L0(12) - 0.1, close(F(), (t) => nk({ x: 540, y: 1640, t, expr: 'smug', armL: [2.5, 2.2], hold: (cc, hr) => orbe(cc, hr[0] + 10, hr[1] - 40, 0.45, { t, glow: 0.3 }) }), { y: H1(1640) + 130, z: 1.7, lines: 'rgba(255,197,48,0.3)' }));
+  at(L0(13) - 0.1, (t, u) => cam(c, { x: 620, y: 1380, z: 1.4 }, () => { F()(t); nk({ x: 440, y: 1640, t, expr: 'neutral', armR: [1.5, 0.3], headTilt: 0.15 }); Z(820, 1640, 0.7, t, { look: -1, glow: clamp(u / 2) * 0.6 }); }));
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.05, ...shake(t, 16) }, () => { F()(t); nk({ x: 360, y: 1600, t, expr: 'shock', yell: 1, armL: [2.6, 0.3], armR: [2.6, 0.3], hold: (cc, hr) => orbe(cc, hr[0], hr[1] - 50, 0.5, { t, glow: 1 }) }); Z(760, 1600, 0.8, t, { glow: 1, yell: 1 }); spark(c, 790, 1310, 380, 1100, 1, t); }); if (u < 0.5) { c.save(); c.globalAlpha = 0.8 * (1 - u / 0.5); c.fillStyle = '#fff6b0'; c.fillRect(0, 0, W, H); c.restore(); } });
+  at(L0(15) - 0.1, close(F(), (t) => { nk({ x: 540, y: 1640, t, expr: 'dead', gloom: 0.2 }); c.save(); c.globalAlpha = 0.6; for (let i = 0; i < 4; i++) blob(c, 440 + i * 70, H1(1640) - 120 - ((t * 90 + i * 50) % 180), 22, 22, '#9a90a8', 0); c.restore(); }, { y: H1(1640) + 130, z: 1.6 }));
+  at(L0(18) - 0.1, close(F(), (t) => N(540, 1200, 1.6, t, { color: 1, rain: 1 }), { y: 1120, z: 1.1, over: (t) => sparkles(c, t, 540, 800, 400, 14) }));
+  at(L0(19) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1.15 }, () => { F()(t); nk({ x: 540, y: 1620, t, expr: 'happy', blush: 1 }); N(540, 820 + Math.sin(t * 2) * 10, 0.8, t, { color: 1, rain: 1 }); Z(780, 1620, 0.5, t, { glow: 0.4 }); }));
+  at(L0(20) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { F({ scroll: 300 + u * 260 })(t); [[160, 1620, 0.6, 0], [960, 1640, 0.6, 2]].forEach(([x, y, s, k]) => lumi(c, x, y, s, k, t)); nk(Object.assign({ x: 480, y: 1600, t, expr: 'happy' }, walk(t))); N(640, 1000, 0.6, t, { color: 1 }); Z(720, 1600, 0.5, t, { glow: 0.4, flap: 1 }); }));
+  // --- extended scenes ---
+  at(L0(3) - 0.1, (t, u) => cam(c, { x: 540, y: 1420, z: 1.5 }, () => { F()(t); [[300, 1660, 0.8, 0], [760, 1660, 0.8, 2]].forEach(([x, y, s, k]) => { c.save(); c.translate(x, y); c.rotate(0.5); lumi(c, 0, 0, s, k, 0, 1); c.restore(); }); nk({ x: 540, y: 1660, t, expr: 'sad', lean: 0.25, squash: 0.08, armR: [1.0, 0.3], armL: [1.0, 0.3] }); }));
+  at(L0(6) - 0.1, close(F(), (t) => N(540, 1250, 1.5, t, { color: 0, sad: 1 }), { y: 1150, z: 1.1 }));
+  at(L0(10) - 0.1, close(F(), (t) => nk({ x: 540, y: 1640, t, expr: 'angry', vein: 1, yell: 1, armL: [2.4, 0.4], armR: [0.6, 1.8] }), { y: H1(1640) + 130, z: 1.7, lines: 'rgba(226,49,44,0.35)', shake: 4 }));
+  at(L0(16) - 0.1, (t, u) => cam(c, { x: 540, y: lerp(900, 1300, easeOut(clamp(u / 1.5))), z: 1 }, () => { F()(t); N(760, 1000, 0.7, t, { color: 1, rain: 1 }); sparkles(c, t, 540, 900, 420, 12); }));
+  at(L0(17) - 0.1, (t, u) => cam(c, { x: 540, y: 1320, z: 1.05 }, () => { F()(t); [[160, 1620, 0.8, 0], [380, 1660, 0.7, 2], [740, 1630, 0.8, 1], [940, 1680, 0.6, 0]].forEach(([x, y, s, k], i) => lumi(c, x, y - 40 * Math.abs(Math.sin(t * 6 + i)), s, k, t)); nk({ x: 560, y: 1560, t, expr: 'sparkle', armL: [2.7, 0.3], armR: [2.7, 0.3], bob: -20 * Math.abs(Math.sin(t * 7)) }); sparkles(c, t, 540, 1300, 380, 10); }));
+  at(L0(21) - 0.1, close(F(), (t) => Z(540, 1600 - 40 * Math.abs(Math.sin(t * 8)), 1.3, t, { flap: 1, glow: 0.6 }), { y: 1260, z: 1.2 }));
+  at(L0(22) - 0.1, close(F(), (t) => { nk({ x: 460, y: 1640, t, expr: 'happy', blush: 1, armR: [2.3, 0.6] }); Z(760, H1(1640) - 40, 0.6, t, { flap: 1 }); }, { x: 580, y: H1(1640) + 130, z: 1.5 }));
+  at(L0(23) - 0.1, (t, u) => cam(c, { x: 540, y: 1300, z: 1 }, () => { F({ scroll: 560 + u * 200 })(t); nk(Object.assign({ x: 480, y: 1600, t, expr: u > 2 ? 'tired' : 'happy' }, walk(t))); N(500, H1(1600) - 120, 0.55, t, { color: 1, rain: u > 2 ? 1 : 0 }); Z(720, 1600, 0.5, t, { glow: 0.5 }); }));
+} });
+</script>
+</body></html>
