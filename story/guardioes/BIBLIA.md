@@ -378,3 +378,16 @@ A T1 **planta** e **não responde**. Estes fios ficam abertos de propósito:
 10. **O Monge Hyeon.**
     - O monge cego enxerga espíritos.
     - Na última cena da T2, ele abre os olhos, e eles são **dourados**.
+
+### 10.1 Pistas plantadas nos episódios 3–7 (para pagar na T2)
+| Ep | Pista | O que fica em aberto |
+|---|---|---|
+| 3 | Do-Yun reconhece o **nó vermelho**: "só uma pessoa no reino sabia dar esse nó, e ela desapareceu há dezenove anos." | Quem é a mãe de Min-Jae e por que sumiu no ano em que ele nasceu. |
+| 3 | O dokkaebi diz "Eu gosto de você!" e foge. | Ele volta na T2 como aliado cômico (e cobrador de apostas). |
+| 4 | A Noiva da Névoa chama Min-Jae de **Han-Byeol**, e Hwa-Ri confirma que é o nome verdadeiro dele. | Por que ele tem outro nome. Espíritos não mentem nomes, então o nome é real. |
+| 5 | O mascarado sabe que Seo-Yun "abaixa o ombro esquerdo antes de atacar": eles treinaram com o mesmo mestre. | Quem foi o mestre dos dois. |
+| 5 | O ponto preto da marca **congela** quando Tae-Ryong aparece sem máscara. | Ligação entre Tae-Ryong e o Sétimo Guardião. |
+| 6 | No incêndio, **alguém de máscara branca** entregou a bebê Seo-Yun a Tae-Ryong. | O Clã da Máscara Branca salvou ou causou o incêndio? |
+| 6 | Tae-Ryong rouba o mapa de engrenagem: "Ainda não posso confiar em vocês." | O mapa continua com ele no fim da T1. |
+| 7 | Bori lembra que quem o selou tinha uma **faixa vermelha na testa**, igual à de Min-Jae. | O selador de 300 anos atrás é um ancestral de Min-Jae (ou a mãe dele?). |
+| 7 | Nos Picos de Jade, um **olho roxo** se abre (a mesma cor do brilho do ponto preto). | O Sétimo Guardião acorda. Abertura da T2. |
