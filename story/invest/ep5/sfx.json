@@ -1,0 +1,48 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -17
+ },
+ "sfx": [
+  {
+   "at": 0.4,
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": 5.46,
+   "type": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "at": 14.27,
+   "type": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "at": 24.36,
+   "type": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "at": 43.34,
+   "type": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "at": 35.56,
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": 37.72,
+   "type": "hit",
+   "vol": 0.7
+  },
+  {
+   "at": 54.64,
+   "type": "sting",
+   "vol": 0.4
+  }
+ ]
+}
