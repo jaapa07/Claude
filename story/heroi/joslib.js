@@ -325,3 +325,38 @@ export function burning(c, t) {
   for (let i = 0; i < 24; i++) { const k = ((t * 0.4 + i / 24) % 1); blob(c, (i * 97) % 1080, 1500 - k * 1400, 5, 5, `rgba(255,180,90,${1 - k})`, 0); }
   const sk = c.createLinearGradient(0, 1500, 0, 2700); sk.addColorStop(0, '#2a0a06'); sk.addColorStop(1, '#100404'); c.fillStyle = sk; c.fillRect(-600, 1500, W + 1200, 1200);
 }
+
+// ---------- ep7: Dolgeobi, the Black Hunger, the Jade Peaks ----------
+export function dolgeobi(c, x, y, s, o = {}) {
+  const t = o.t || 0; c.save(); c.translate(x, y); c.scale(s * (o.flip ? -1 : 1), s);
+  for (const lx of [-150, -60, 60, 150]) rrect(c, lx - 34, -60, 68, 70, 24, '#7a8a7a', 6);
+  blob(c, 220, -110, 70, 60, '#8a9a8a', 7); blob(c, 250, -130, 12, o.blink ? 2 : 12, OL, 0); c.strokeStyle = OL; c.lineWidth = 5;
+  const tk = o.talk || 0; if (tk > 0.05) blob(c, 262, -88, 20, 4 + 10 * tk, '#3a1a1a', 4); else { c.beginPath(); c.moveTo(240, -90); c.lineTo(285, -92); c.stroke(); }
+  blob(c, 0, -110, 230, 110, '#6a7a6a', 7);
+  // hanok roof shell
+  c.fillStyle = '#3a5a8a'; c.strokeStyle = OL; c.lineWidth = 7; c.beginPath(); c.moveTo(-280, -120); c.quadraticCurveTo(0, -330, 280, -120); c.lineTo(230, -150); c.quadraticCurveTo(0, -300, -230, -150); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#4a6a9a'; c.beginPath(); c.moveTo(-230, -150); c.quadraticCurveTo(0, -300, 230, -150); c.quadraticCurveTo(0, -200, -230, -150); c.fill();
+  c.strokeStyle = 'rgba(20,30,50,0.6)'; c.lineWidth = 4; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(i * 50, -150 - 60 * Math.cos(i / 5)); c.lineTo(i * 56, -120); c.stroke(); }
+  for (let i = 0; i < 6; i++) blob(c, -200 + i * 80, -130 + (i % 2) * 10, 22, 10, '#5a8a4a', 0);
+  if (o.glow) { c.save(); c.globalAlpha = o.glow; c.shadowColor = '#7FE0D0'; c.shadowBlur = 60; c.strokeStyle = '#7FE0D0'; c.lineWidth = 10; c.beginPath(); c.arc(0, -150, 300, Math.PI, 0); c.stroke(); c.restore(); }
+  c.restore();
+}
+// the Black Hunger: a swirling maw of smoke full of eyes
+export function fomeNegra(c, x, y, s, t, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s);
+  for (let i = 0; i < 16; i++) { const ang = i / 16 * Math.PI * 2 + t * 0.4, r = 260 + 50 * Math.sin(t * 3 + i); blob(c, Math.cos(ang) * r, Math.sin(ang) * r * 0.8, 150, 130, i % 2 ? '#0a0612' : '#160c22', 0); }
+  blob(c, 0, 0, 300, 250, '#08040e', 0);
+  const m = o.open ?? (0.5 + 0.5 * Math.sin(t * 2)); c.save(); c.fillStyle = '#2a0010'; c.beginPath(); c.ellipse(0, 60, 180, 40 + 100 * m, 0, 0, 7); c.fill(); c.fillStyle = '#e8e0d0'; for (let i = -4; i <= 4; i++) { poly(c, [[i * 38 - 16, 60 - (40 + 100 * m) + 4], [i * 38, 60 - (40 + 100 * m) * 0.4], [i * 38 + 16, 60 - (40 + 100 * m) + 4]], '#e8e0d0', 0); } c.restore();
+  for (let i = 0; i < 9; i++) { const ex = Math.cos(i * 2.4) * 200, ey = -120 + Math.sin(i * 1.7) * 90, op = 0.5 + 0.5 * Math.sin(t * 2 + i * 1.3); c.save(); c.shadowColor = '#ff3a4a'; c.shadowBlur = 30; blob(c, ex, ey, 26, 26 * op + 2, '#ff4a5a', 0); blob(c, ex, ey, 6, 18 * op + 1, '#100008', 0); c.restore(); }
+  c.restore();
+}
+export function jadePeaks(c, t, o = {}) {
+  const g = c.createLinearGradient(0, -600, 0, 2700); g.addColorStop(0, '#0a1020'); g.addColorStop(1, '#2a3a4a'); c.fillStyle = g; c.fillRect(-600, -600, W + 1200, H + 1600);
+  for (let i = 0; i < 80; i++) { const k = ((t * 0.08 + i / 80) % 1); blob(c, (i * 131) % 1400 - 160 + Math.sin(t + i) * 20, -200 + k * 2400, 4, 4, 'rgba(255,255,255,0.7)', 0); }
+  poly(c, [[-600, 1500], [-200, 700], [100, 1100], [540, 300], [980, 1100], [1300, 800], [1700, 1500]], '#1a3a3a', 8);
+  poly(c, [[340, 650], [540, 300], [740, 650], [640, 600], [540, 680], [440, 600]], '#e8f4f0', 5);
+  poly(c, [[-600, 1700], [-100, 1200], [300, 1600], [800, 1150], [1700, 1700], [1700, 2700], [-600, 2700]], '#2a5a50', 8);
+  rrect(c, 470, 820, 140, 120, 10, '#6aa89a', 6); c.fillStyle = '#3a6a8a'; c.beginPath(); c.moveTo(440, 830); c.quadraticCurveTo(540, 760, 640, 830); c.fill();
+  if (o.eye) { const e = o.eye; c.save(); c.translate(540, 560); c.shadowColor = '#9a7bff'; c.shadowBlur = 80 * e; c.fillStyle = '#140f20'; c.beginPath(); c.ellipse(0, 0, 260, 120 * e, 0, 0, 7); c.fill(); c.fillStyle = '#9a7bff'; c.beginPath(); c.ellipse(0, 0, 70 * e, 110 * e, 0, 0, 7); c.fill(); c.fillStyle = '#08040e'; c.beginPath(); c.ellipse(0, 0, 14, 90 * e, 0, 0, 7); c.fill(); c.restore(); }
+  fog(c, t, 0.6, 1400);
+}

@@ -1,0 +1,478 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.35
+  },
+  "kkotnim": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.75
+  },
+  "doyun": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.12,
+   "ex": 0.7
+  },
+  "dokkaebi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.85
+  },
+  "hwari": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.8
+  },
+  "mascarado": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.35
+  },
+  "taeryong": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.45
+  },
+  "dolgeobi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "fome": {
+   "ref": null,
+   "pitch": 0.68,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Floresta de Bambu. Aqui, os bambus repetem o que você mais tem medo de ouvir.",
+   "key": {
+    "medo": "red"
+   },
+   "must": [
+    "bambu",
+    "medo"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Sem o mapa, a gente tá perdido. Literalmente.",
+   "key": {
+    "perdido": "red"
+   },
+   "must": [
+    "mapa",
+    "perdido"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Relaxa. Eu sigo o cheiro de comida.",
+   "key": {
+    "comida": "yellow"
+   },
+   "must": [
+    "cheiro",
+    "comida"
+   ]
+  },
+  {
+   "voice": "fantasma",
+   "text": "Você vai esquecer todo mundo…",
+   "key": {
+    "esquecer": "red"
+   },
+   "must": [
+    "esquecer"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Quem falou isso?",
+   "key": {
+    "Quem": "red"
+   },
+   "must": [
+    "falou"
+   ]
+  },
+  {
+   "voice": "fantasma",
+   "text": "Você vai ficar sozinha de novo…",
+   "key": {
+    "sozinha": "red"
+   },
+   "must": [
+    "sozinha"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Não escuta. São os bambus. Eles mentem.",
+   "key": {
+    "mentem": "yellow"
+   },
+   "must": [
+    "bambus",
+    "mentem"
+   ]
+  },
+  {
+   "voice": "fantasma",
+   "text": "Você só explode coisas. Ninguém precisa de você.",
+   "key": {
+    "Ninguém": "red"
+   },
+   "must": [
+    "explode",
+    "precisa"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Essa doeu um pouquinho.",
+   "key": {
+    "doeu": "yellow"
+   },
+   "must": [
+    "doeu"
+   ]
+  },
+  {
+   "voice": "dolgeobi",
+   "text": "Quem entra na floresta com medo… fica nela para sempre.",
+   "key": {
+    "sempre": "red"
+   },
+   "must": [
+    "floresta",
+    "sempre"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Dolgeobi! Velho casco de telhado! Você tá vivo!",
+   "key": {
+    "Dolgeobi": "yellow"
+   },
+   "say": "Dolgóbi! Velho casco de telhado! Você tá vivo!",
+   "must": [
+    "casco",
+    "vivo"
+   ]
+  },
+  {
+   "voice": "dolgeobi",
+   "text": "Bori. O pequeno. Você ainda não contou pra eles?",
+   "key": {
+    "contou": "red"
+   },
+   "say": "Bóri. O pequeno. Você ainda não contou pra eles?",
+   "must": [
+    "pequeno",
+    "contou"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Contou o quê, Bori?",
+   "key": {
+    "quê": "red"
+   },
+   "say": "Contou o quê, Bóri?",
+   "must": [
+    "contou"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Eu fui o primeiro guardião selado. E eu lembro de quem me selou.",
+   "key": {
+    "primeiro": "yellow",
+    "guardião": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "selou"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Era alguém com uma faixa vermelha na testa. Igual à sua.",
+   "key": {
+    "faixa": "red",
+    "vermelha": "red"
+   },
+   "must": [
+    "faixa",
+    "testa"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Igual à minha?",
+   "key": {
+    "minha": "red"
+   },
+   "must": [
+    "igual"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Antes que alguém respondesse, a floresta inteira ficou com fome.",
+   "key": {
+    "fome": "red"
+   },
+   "must": [
+    "floresta",
+    "fome"
+   ]
+  },
+  {
+   "voice": "fome",
+   "text": "Memórias… quentinhas… me dá.",
+   "key": {
+    "Memórias": "red"
+   },
+   "must": [
+    "memórias"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "A Fome Negra! Todo mundo junto!",
+   "key": {
+    "Fome": "red",
+    "Negra": "red"
+   },
+   "must": [
+    "fome",
+    "junto"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Plano? Alguém tem um plano?!",
+   "key": {
+    "plano": "yellow"
+   },
+   "must": [
+    "plano"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Tenho! O plano de sempre!",
+   "key": {
+    "sempre": "yellow"
+   },
+   "must": [
+    "plano",
+    "sempre"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Roubar bolinho não é plano!",
+   "key": {
+    "Roubar": "red"
+   },
+   "must": [
+    "roubar",
+    "plano"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Não é roubar. É dividir.",
+   "key": {
+    "dividir": "yellow"
+   },
+   "must": [
+    "dividir"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Bori, Hwa-Ri, Dolgeobi! Comam comigo!",
+   "key": {
+    "Comam": "yellow"
+   },
+   "say": "Bóri, Uári, Dolgóbi! Comam comigo!",
+   "must": [
+    "comam",
+    "comigo"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "Finalmente alguém com educação.",
+   "key": {
+    "educação": "yellow"
+   },
+   "must": [
+    "educação"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "E cada guardião que comia… ficava maior.",
+   "key": {
+    "maior": "yellow"
+   },
+   "must": [
+    "guardião",
+    "maior"
+   ]
+  },
+  {
+   "voice": "fome",
+   "text": "Você vai esquecer… eu prometo.",
+   "key": {
+    "prometo": "red"
+   },
+   "must": [
+    "esquecer"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "Hoje não.",
+   "key": {
+    "Hoje": "red"
+   },
+   "must": [
+    "hoje"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Tae-Ryong!",
+   "key": {
+    "Tae-Ryong": "yellow"
+   },
+   "say": "Teriôngue!",
+   "must": []
+  },
+  {
+   "voice": "taeryong",
+   "text": "Agora, Min-Jae. Acende a sua mão.",
+   "key": {
+    "Acende": "yellow"
+   },
+   "say": "Agora, Mindjé. Acende a sua mão.",
+   "must": [
+    "agora",
+    "mão"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Seo-Yun… segura a minha mão. Se eu esquecer, você lembra.",
+   "key": {
+    "lembra": "yellow"
+   },
+   "say": "Sôiun... segura a minha mão. Se eu esquecer, você lembra.",
+   "must": [
+    "segura",
+    "lembra"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Eu lembro. Vai.",
+   "key": {
+    "lembro": "yellow"
+   },
+   "must": [
+    "lembro"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "A luz de três selos cortou a noite. E a Fome Negra recuou. Por enquanto.",
+   "key": {
+    "recuou": "yellow"
+   },
+   "must": [
+    "luz",
+    "recuou"
+   ]
+  },
+  {
+   "voice": "taeryong",
+   "text": "O mapa fica comigo. Até a gente se ver de novo.",
+   "key": {
+    "comigo": "red"
+   },
+   "must": [
+    "mapa",
+    "comigo"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Foi embora de novo. Que mania.",
+   "key": {
+    "mania": "yellow"
+   },
+   "must": [
+    "mania"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Três pontos dourados. E o sétimo, o ponto preto, piscou uma vez.",
+   "key": {
+    "preto": "red",
+    "piscou": "red"
+   },
+   "must": [
+    "dourados",
+    "piscou"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Muito longe, nos Picos de Jade, alguma coisa abriu os olhos.",
+   "key": {
+    "olhos": "red"
+   },
+   "must": [
+    "jade",
+    "olhos"
+   ]
+  }
+ ]
+}
