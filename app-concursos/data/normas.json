@@ -1,0 +1,17 @@
+[
+ {"id":"ec-132-2023","titulo":"Emenda Constitucional nº 132/2023 (Reforma Tributária)","status":"vigente","publicacao":"2023-12-20","vigencia_inicio":"2023-12-20",
+  "resumo":"Cria o IBS, a CBS e o Imposto Seletivo e define a transição do sistema tributário sobre o consumo até 2033.",
+  "fonte":"https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm","disciplinas":["Tributári"],"certeza":"já é norma"},
+ {"id":"lc-214-2025","titulo":"Lei Complementar nº 214/2025 (IBS, CBS e Imposto Seletivo)","status":"vigente","publicacao":"2025-01-16","vigencia_inicio":"2025-01-16",
+  "resumo":"Regulamenta o IBS, a CBS e o Imposto Seletivo. Vários dispositivos têm vigência escalonada (2026, 2027, 2029 e 2033).",
+  "fonte":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm","disciplinas":["Tributári"],"certeza":"já é norma"},
+ {"id":"cbs-2027","titulo":"CBS em vigor plena; extinção do PIS e da Cofins","status":"vigencia_futura","publicacao":"2023-12-20","vigencia_inicio":"2027-01-01",
+  "resumo":"A partir de 2027 a CBS passa a ser cobrada com alíquota cheia, o PIS e a Cofins deixam de existir, o IPI tem alíquota zerada (exceto produtos com industrialização incentivada na Zona Franca de Manaus) e começa o Imposto Seletivo.",
+  "fonte":"https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm","disciplinas":["Tributári"],"certeza":"já é lei, com data marcada"},
+ {"id":"ibs-transicao-2029","titulo":"Transição do ICMS e do ISS para o IBS","status":"vigencia_futura","publicacao":"2023-12-20","vigencia_inicio":"2029-01-01",
+  "resumo":"De 2029 a 2032 as alíquotas do ICMS e do ISS caem gradualmente e as do IBS sobem; em 2033 o ICMS e o ISS são extintos.",
+  "fonte":"https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm","disciplinas":["Tributári"],"certeza":"já é norma, com data marcada"},
+ {"id":"lei-15270-2025","titulo":"Lei nº 15.270/2025 (IRPF: isenção até R$ 5 mil e tributação mínima de altas rendas)","status":"vigente","publicacao":"2025-11-26","vigencia_inicio":"2026-01-01",
+  "resumo":"Amplia a faixa de isenção do IRPF e cria a tributação mínima para altas rendas, incluindo retenção sobre lucros e dividendos acima do limite mensal.",
+  "fonte":"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm","disciplinas":["Tributári"],"certeza":"já é lei — confira o texto e a data de vigência na fonte"}
+]
