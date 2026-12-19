@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A Lenda dos Sete Guardiões</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, impact, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { P, nightSky, fog, lantern, temple, altar, jar, bori, haetae, ghost, masked, mark, cake, sword, bambooRoad, gwishin, cityNight, workshop, dokkaebi, gearMap, riverFest, hwari, skyLantern, mk } from '../joslib.js';
+run({ ep: 'EP 4 · O FESTIVAL DAS LANTERNAS', title: 'A LENDA DOS SETE GUARDIÕES', freezeAt: ({ L1 }) => L1(32) + 0.6, tail: 4.4,
+end: { big: 'CONTINUA…', sub: ['Ep 5: O Guerreiro Sem Rosto'], sepia: false, color: '#E3B04B' },
+shots: (ctx) => {
+  const { c, T, TK, w, L0, L1, HY, at, K } = ctx; const { ch, H1, close, B, title } = mk(ctx);
+  const mj = (o) => ch('minjae', o), sy = (o) => ch('seoyun', o), dy = (o) => ch('doyun', o);
+  const tMid = L0(11), tDawn = L0(27), tNoiva = L0(30);
+  const RF = (t, o = {}) => { const mid = t >= tMid && t < tDawn, dawn = t >= tDawn ? clamp((t - tDawn) / 2.5) * (t >= tNoiva ? 0.5 : 1) : 0;
+    riverFest(c, t, Object.assign({ red: mid, crowd: t < tDawn ? 1 : 0, faceless: mid, fogK: mid ? 0.9 : (t >= tNoiva ? 1 : 0.4), dawn, lit: mid ? 0.6 : 1 }, o)); if (mid) { c.save(); c.globalAlpha = 0.18; c.fillStyle = '#5a0a1a'; c.fillRect(-600, -600, W + 1200, H + 1600); c.restore(); } };
+  const HW = (x, y, s, t, o = {}) => hwari(c, x, y, s, Object.assign({ t, talk: TK('hwari', t) }, o));
+  const walk = (t, sp = 7) => ({ legL: [0.4 * Math.sin(t * sp), 0.3], legR: [-0.4 * Math.sin(t * sp), 0.3], bob: -8 * Math.abs(Math.sin(t * sp)) });
+  const lant = (cc, hr) => skyLantern(cc, hr[0], hr[1] - 60, 0.9, 0);
+  // 0: the festival + title
+  at(0, (t, u) => { cam(c, { x: 540, y: lerp(800, 1280, ease(clamp(u / 4))), z: 1 }, () => { RF(t); dy(Object.assign({ x: 280, y: 1940, t, s: 0.9, expr: 'happy' }, walk(t))); mj(Object.assign({ x: 540, y: 1940, t, expr: 'happy' }, walk(t))); sy(Object.assign({ x: 800, y: 1940, t, expr: 'neutral' }, walk(t))); }); title(u, 'EPISÓDIO 4', 'O Festival das Lanternas'); });
+  at(L0(1) - 0.1, close(RF, (t) => dy({ x: 540, y: 1640, t, expr: 'neutral', armR: [2.2, 0.8] }), { y: H1(1640) + 120, z: 1.7 }));
+  at(L0(2) - 0.1, close(RF, (t) => mj({ x: 540, y: 1640, t, expr: 'happy', blush: 1 }), { y: H1(1640) + 130, z: 1.75, over: (t) => sparkles(c, t, 540, 700, 300, 6, '#ffe08a') }));
+  at(L0(3) - 0.1, close(RF, (t) => sy({ x: 540, y: 1640, t, expr: 'tired', look: [-0.5, 0] }), { y: H1(1640) + 120, z: 1.8 }));
+  at(L0(4) - 0.1, close(RF, (t) => mj({ x: 540, y: 1640, t, expr: 'smug', armR: [1.6, 1.2] }), { y: H1(1640) + 130, z: 1.75 }));
+  at(L0(5) - 0.1, close(RF, (t) => dy({ x: 540, y: 1640, t, expr: 'angry', vein: 1, yell: 1, armR: [2.6, 0.3] }), { y: H1(1640) + 120, z: 1.7, shake: 5 }));
+  // 6-10: the lantern, almost
+  at(L0(6) - 0.1, close(RF, (t) => sy({ x: 540, y: 1640, t, expr: 'neutral', blush: 1, look: [-0.4, 0.2], armR: [1.6, 0.2], hold: lant }), { y: H1(1640) + 100, z: 1.6 }));
+  at(L0(7) - 0.1, close(RF, (t) => B(540, 1560, 1.6, t, { smug: 1, blush: 1 }), { y: 1300, z: 1.2, over: (t) => sparkles(c, t, 540, 700, 300, 8, '#ffd0e0') }));
+  at(L0(8) - 0.1, close(RF, (t) => mj({ x: 540, y: 1640, t, expr: 'angry', blush: 1 }), { y: H1(1640) + 130, z: 1.8 }));
+  const two = (o = {}) => (t, u) => cam(c, { x: 540, y: 1340, z: o.z || 1.4 }, () => { RF(t); mj({ x: 420, y: 1760, t, expr: o.m || 'neutral', blush: o.bl ? 1 : 0, armR: [1.9, 0.1] }); sy({ x: 660, y: 1760, t, expr: o.s || 'neutral', flip: true, blush: o.bl ? 1 : 0, armR: [1.9, 0.1] }); skyLantern(c, 540, 1330 - (o.up ? easeOut(clamp(u / 3)) * 500 : 0), 1.1, t); if (o.b) B(540, 1500 + 200 * (1 - easeOut(clamp(u / 0.3))), 0.6, t, { yell: 1, arms: 1 }); });
+  at(L0(9) - 0.1, two({ s: 'happy', bl: 1 }));
+  at(L0(10) - 0.1, (t, u) => { two({ m: 'shock', s: 'neutral', bl: 1, z: lerp(1.4, 1.9, ease(clamp(u / 2))) })(t, u); sparkles(c, t, 540, 900, 300, 10, '#ffd0e0'); });
+  // 11: MIDNIGHT — Bori interrupts, the world turns
+  at(L0(11) - 0.1, (t, u) => { cam(c, { x: 540, y: 1340, z: 1.4, ...shake(t, u < 0.5 ? 12 : 3) }, () => { RF(t); mj({ x: 420, y: 1760, t, expr: 'shock', armR: [1.9, 0.1] }); sy({ x: 660, y: 1760, t, expr: 'shock', flip: true, armR: [1.9, 0.1] }); skyLantern(c, 540, 1330 - u * 300, 1.1, t, '#ff5a4a'); B(540, 1450, 0.7, t, { yell: 1, arms: 1 }); }); impact(c, 1 - clamp(u / 0.3), '#ff5a4a', '#fff'); });
+  at(L0(12) - 0.1, close(RF, (t) => sy({ x: 540, y: 1640, t, expr: 'angry', vein: 1, blush: 1, yell: 1 }), { y: H1(1640) + 120, z: 1.8, shake: 4 }));
+  // 13: the bells — nobody has a face
+  at(L0(13) - 0.1, (t, u) => { cam(c, { x: 540, y: lerp(1400, 1500, clamp(u / 4)), z: lerp(1.0, 1.5, ease(clamp(u / 4))) }, () => { RF(t); }); vignette(c, 0.9); });
+  // 14: Hwa-Ri appears on the bridge
+  at(L0(14) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.1 }, () => { RF(t); HW(540, 1240, 1.1 * easeOut(clamp(u / 0.6)), t, { wink: 1, a: clamp(u / 0.4) }); }); sparkles(c, t, 540, 900, 300, 10, '#ffb0d0'); });
+  at(L0(15) - 0.1, close(RF, (t) => dy({ x: 540, y: 1640, t, expr: 'panic', sweat: 1, armR: [2.6, 1.8] }), { y: H1(1640) + 120, z: 1.75, shake: 3 }));
+  at(L0(16) - 0.1, (t, u) => { cam(c, { x: 540, y: 1340, z: 1.3 }, () => { RF(t); HW(740, 1760, 0.75, t, { food: 1, flip: true }); mj({ x: 380, y: 1760, t, expr: 'happy', blush: 1, look: [0.8, 0] }); }); sparkles(c, t, 700, 1100, 200, 6, '#ffb0d0'); });
+  at(L0(17) - 0.1, close(RF, (t) => sy({ x: 540, y: 1640, t, expr: 'panic', yell: 1, armR: [2.4, 0.3] }), { y: H1(1640) + 120, z: 1.8, shake: 6 }));
+  at(L0(18) - 0.1, close(RF, (t) => mj({ x: 540, y: 1640, t, expr: 'happy', sweat: 1, armR: [1.4, 0.2], hold: (cc, hr) => { rrect(cc, hr[0] - 4, hr[1] - 120, 8, 130, 3, '#c9a66b', 3); } }), { y: H1(1640) + 130, z: 1.75 }));
+  // 19: the trap closes
+  at(L0(19) - 0.1, (t, u) => { close(RF, (t) => HW(540, 1900, 1.6, t, {}), { y: 1200, z: 1.0, lines: 'rgba(255,90,74,0.35)' })(t, u); c.save(); c.globalAlpha = 0.25 + 0.1 * Math.sin(t * 4); c.fillStyle = '#3a0010'; c.fillRect(0, 0, W, H); c.restore(); vignette(c, 0.9); });
+  at(L0(20) - 0.1, close(RF, (t) => B(540, 1560, 1.6, t, { cry: 1, yell: 1, arms: 1 }), { y: 1300, z: 1.2 }));
+  at(L0(21) - 0.1, close(RF, (t) => sy({ x: 540, y: 1640, t, expr: 'neutral', armR: [1.6, 0.3], hold: (cc, hr) => sword(cc, hr[0], hr[1], -1.1, 0.5) }), { y: H1(1640) + 120, z: 1.85 }));
+  at(L0(22) - 0.1, close(RF, (t) => HW(540, 1900, 1.6, t, { wink: 1 }), { y: 1200, z: 1.0 }));
+  // 23-25: sharing the last cake with the fox
+  at(L0(23) - 0.1, (t, u) => { cam(c, { x: 540, y: 1340, z: 1.3 }, () => { RF(t); HW(740, 1760, 0.75, t, { flip: true }); mj({ x: 380, y: 1760, t, expr: 'happy', armR: [1.4, 0.2], hold: (cc, hr) => cake(cc, hr[0] + 10, hr[1] - 20, 0.9) }); }); });
+  at(L0(24) - 0.1, close(RF, (t) => HW(540, 1900, 1.6, t, { }), { y: 1200, z: 1.0, over: (t) => sparkles(c, t, 540, 700, 300, 8, '#ffd0e0') }));
+  at(L0(25) - 0.1, (t, u) => { cam(c, { x: 540, y: 1340, z: 1.25 }, () => { RF(t); const k = clamp((u - 0.8) / 1.5); HW(lerp(740, 420, k), lerp(1760, 1500, k), 0.75 * (1 - 0.8 * k), t, { wink: 1, a: 1 - k }); mj({ x: 380, y: 1760, t, expr: 'shock', armR: [1.6, 0.3] }); }); sparkles(c, t, 420, 1200, 260, 14, '#ffb0d0'); });
+  at(L0(26) - 0.1, (t, u) => { c.fillStyle = '#0e1418'; c.fillRect(0, 0, W, H); mark(c, 540, 900, 1.8, 1, t, 2); sparkles(c, t, 540, 900, 300, 10, '#ffe08a'); vignette(c, 0.7); });
+  // 27-29: dawn, she stayed
+  const dawnTwo = (o = {}) => (t, u) => cam(c, { x: 540, y: 1360, z: o.z || 1.45 }, () => { RF(t); rrect(c, 300, 1700, 480, 70, 20, '#5f5c68', 6); mj({ x: 410, y: 1760, t, expr: o.m || 'tired', look: o.ml || [0, 0] }); sy({ x: 680, y: 1760, t, expr: o.s || 'neutral', flip: true, blush: o.bl ? 1 : 0, look: o.sl || [0, 0] }); B(410, 1470, 0.35, t, { blink: 1 }); });
+  at(L0(27) - 0.1, dawnTwo({ s: 'happy', sl: [0, -0.5] }));
+  at(L0(28) - 0.1, dawnTwo({ m: 'happy', ml: [1, 0], s: 'neutral', bl: 1, z: 1.7 }));
+  at(L0(29) - 0.1, close(RF, (t) => sy({ x: 540, y: 1640, t, expr: 'smug', blush: 1, look: [-0.6, 0] }), { y: H1(1640) + 120, z: 1.85 }));
+  // 30: the Bride of the Mist rises from the river
+  at(L0(30) - 0.1, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.1, ...shake(t, 2) }, () => { RF(t); ghost(c, 540, 1500 - 160 * easeOut(clamp(u / 2)), 1.3, { t, a: clamp(u / 1.2), flick: 1 }); }); c.save(); c.globalAlpha = 0.35; c.fillStyle = '#05030c'; c.fillRect(0, 0, W, H); c.restore(); vignette(c, 0.95); });
+  at(L0(31) - 0.1, close(RF, (t) => mj({ x: 540, y: 1640, t, expr: 'shock', sweat: 1 }), { y: H1(1640) + 130, z: 1.85 }));
+  at(L0(32) - 0.1, (t, u) => { close(RF, (t) => HW(540, 1900, 1.6, t, { a: 0.9 }), { y: 1200, z: lerp(1.0, 1.25, clamp(u / 4)) })(t, u); c.save(); c.globalAlpha = 0.3; c.fillStyle = '#05030c'; c.fillRect(0, 0, W, H); c.restore(); vignette(c, 0.9); });
+} });
+</script>
+</body></html>

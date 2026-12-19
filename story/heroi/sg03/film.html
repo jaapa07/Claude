@@ -49,11 +49,11 @@ shots: (ctx) => {
   at(L0(16) - 0.1, close(WS, (t) => sy({ x: 540, y: 1640, t, expr: 'angry', armR: [1.6, 0.3], hold: (cc, hr) => sword(cc, hr[0], hr[1], -1.1, 0.5) }), { y: H1(1640) + 120, z: 1.7 }));
   // 17: it steals the cake
   at(L0(17) - 0.1, (t, u) => { cam(c, { x: 540, y: 1360, z: 1.15 }, () => { WS(t); mj({ x: 340, y: 1740, t, expr: 'angry', vein: 1, yell: 1, armR: [2.2, 0.4] }); dokkaebi(c, 760, 1700, 1.0, { t, cake: 1, flip: true }); }); });
-  at(L0(18) - 0.1, close(WS, (t) => dokkaebi(c, 540, 1760, 2.0, { t, talk: TK(t) }), { y: 1260, z: 1.0 }));
+  at(L0(18) - 0.1, close(WS, (t) => dokkaebi(c, 540, 1760, 2.0, { t, talk: TK('dokkaebi', t) }), { y: 1260, z: 1.0 }));
   at(L0(19) - 0.1, close(WS, (t) => mj({ x: 540, y: 1640, t, expr: 'smug', armR: [1.2, 1.6] }), { y: H1(1640) + 130, z: 1.75 }));
   at(L0(20) - 0.1, close(WS, (t) => dokkaebi(c, 540, 1760, 2.0, { t, yell: 1, look: 1 }), { y: 1260, z: 1.0 }));
   at(L0(21) - 0.1, (t, u) => { close(WS, (t) => mj({ x: 540, y: 1640, t, expr: 'happy', armR: [2.4, 0.3], hold: (cc, hr) => { cake(cc, hr[0] - 30, hr[1] - 20, 0.8); cake(cc, hr[0] + 30, hr[1] - 20, 0.8); } }), { y: H1(1640) + 100, z: 1.6, lines: 'rgba(255,224,138,0.4)' })(t, u); });
-  at(L0(22) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1 }, () => { WS(t); dokkaebi(c, 540 + u * 300, 1700 - u * 500, 1.4 * (1 - clamp((u - 0.8) * 1.5)), { t, talk: TK(t), a: 1 - clamp((u - 1.2) * 2) }); }); sparkles(c, t, 540, 1100, 400, 12, '#6adf6a'); });
+  at(L0(22) - 0.1, (t, u) => { cam(c, { x: 540, y: 1300, z: 1 }, () => { WS(t); dokkaebi(c, 540 + u * 300, 1700 - u * 500, 1.4 * (1 - clamp((u - 0.8) * 1.5)), { t, talk: TK('dokkaebi', t), a: 1 - clamp((u - 1.2) * 2) }); }); sparkles(c, t, 540, 1100, 400, 12, '#6adf6a'); });
   at(L0(23) - 0.1, close(WS, (t) => { dy({ x: 540, y: 1640, t, expr: 'shock', sweat: 1 }); brow(570, H1(1640) - 70, t, 0.25); }, { y: H1(1640) + 120, z: 1.75 }));
   at(L0(24) - 0.1, close(WS, (t) => sy({ x: 540, y: 1640, t, expr: 'neutral', look: [0.6, 0] }), { y: H1(1640) + 120, z: 1.8 }));
   // 25-26: the gear map

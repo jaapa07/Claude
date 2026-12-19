@@ -252,3 +252,40 @@ export function gearMap(c, x, y, s, t, k = 1) {
     c.restore(); }
   c.restore();
 }
+
+// ---------- ep4: the River of Lanterns festival ----------
+export function skyLantern(c, x, y, s, t, col = '#ffb347') { c.save(); c.translate(x, y + Math.sin(t * 2 + x) * 6); c.scale(s, s); c.save(); c.shadowColor = col; c.shadowBlur = 40; poly(c, [[-40, -60], [40, -60], [30, 50], [-30, 50]], col, 5); c.restore(); rrect(c, -30, 44, 60, 10, 3, '#8a5a2a', 3); c.save(); c.globalAlpha = 0.8; blob(c, 0, 30, 12, 16, '#fff3c0', 0); c.restore(); c.restore(); }
+export function riverFest(c, t, o = {}) {
+  const dawn = o.dawn || 0, lit = o.lit ?? 1;
+  nightSky(c, t, { mx: 820, my: 260, ms: 1.1, red: o.red });
+  if (dawn) { c.save(); c.globalAlpha = dawn; const g = c.createLinearGradient(0, -600, 0, 1300); g.addColorStop(0, '#6a8ac9'); g.addColorStop(0.6, '#f2a37a'); g.addColorStop(1, '#ffd89a'); c.fillStyle = g; c.fillRect(-600, -600, W + 1200, 1900); blob(c, 540, 1180, 160 * dawn, 160 * dawn, '#fff0b0', 0); c.restore(); }
+  // far hills + city
+  poly(c, [[-600, 1150], [-100, 980], [300, 1080], [700, 960], [1200, 1060], [1700, 1150]], '#232038', 0);
+  // sky lanterns rising
+  for (let i = 0; i < 26; i++) { const r = ((i * 977) % 1000) / 1000, x = -300 + r * 1700, y = 1100 - ((t * (20 + r * 30) + i * 150) % 1400); skyLantern(c, x, y, 0.25 + r * 0.35, t, (i % 5 === 0 && o.red) ? '#ff5a4a' : '#ffb347'); }
+  // river
+  const g = c.createLinearGradient(0, 1250, 0, 1800); g.addColorStop(0, dawn ? '#7a8ab0' : '#1a2a48'); g.addColorStop(1, dawn ? '#3a4a6a' : '#0a1428'); c.fillStyle = g; c.fillRect(-600, 1250, W + 1200, 600);
+  c.save(); c.globalAlpha = 0.25; c.strokeStyle = '#9ad8ff'; c.lineWidth = 4; for (let i = 0; i < 14; i++) { const y = 1290 + i * 36, x = ((t * 60 + i * 200) % 1600) - 400; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 180, y); c.stroke(); } c.restore();
+  for (let i = 0; i < 12; i++) { const x = ((i * 190 + t * 30) % 1800) - 400, y = 1320 + (i % 4) * 110; c.save(); c.globalAlpha = lit; c.shadowColor = '#ffb347'; c.shadowBlur = 30; poly(c, [[x - 26, y], [x + 26, y], [x + 18, y - 26], [x - 18, y - 26]], '#ffcf7a', 3); c.restore(); }
+  // the bridge
+  c.strokeStyle = OL; c.lineWidth = 7; c.fillStyle = '#6b4a30'; c.beginPath(); c.moveTo(-600, 1300); c.quadraticCurveTo(540, 1080, 1700, 1300); c.lineTo(1700, 1340); c.quadraticCurveTo(540, 1120, -600, 1340); c.closePath(); c.fill(); c.stroke();
+  for (let i = 0; i < 12; i++) { const x = -400 + i * 180, y = 1300 - 220 * Math.sin(Math.PI * (x + 600) / 2300) + 0; rrect(c, x, y - 60, 16, 60, 3, '#5a3a22', 4); lantern(c, x + 8, y - 80, 0.4, lit, t, (o.red && i % 2) ? '#ff5a4a' : P.amber); }
+  // bank
+  const b = c.createLinearGradient(0, 1800, 0, 2700); b.addColorStop(0, '#4a4256'); b.addColorStop(1, '#2a2434'); c.fillStyle = b; c.fillRect(-600, 1780, W + 1200, 1000);
+  rrect(c, -600, 1780, W + 1200, 20, 0, '#6a6070', 5);
+  if (o.crowd) for (let i = 0; i < 9; i++) { const x = -200 + i * 170 + Math.sin(t * 0.7 + i) * 20, s = 0.8 + (i % 3) * 0.1; c.save(); c.globalAlpha = o.crowd; c.translate(x, 1820); c.scale(s, s); rrect(c, -50, -220, 100, 220, 40, ['#d8d0e0', '#c9b8d0', '#b8c8d8'][i % 3], 5); blob(c, 0, -270, 46, 54, '#f4ecf4', 5); if (o.faceless) { /* no face */ } else { blob(c, -14, -274, 5, 7, OL, 0); blob(c, 14, -274, 5, 7, OL, 0); } c.restore(); }
+  fog(c, t, o.fogK ?? 0.4, 1700);
+}
+// Hwa-Ri: the nine-tailed fox spirit. feet at (x,y)
+export function hwari(c, x, y, s, o = {}) {
+  const t = o.t || 0, a = o.a ?? 1; if (a <= 0) return; c.save(); c.globalAlpha = a; c.translate(x, y + Math.sin(t * 3) * 6); c.scale(s * (o.flip ? -1 : 1), s);
+  for (let i = 0; i < 9; i++) { const ang = -1.3 + i * 0.325 + Math.sin(t * 2 + i) * 0.08; c.save(); c.translate(0, -150); c.rotate(ang); c.save(); c.shadowColor = '#ffb0d0'; c.shadowBlur = 20; blob(c, 0, -170, 34, 120, i % 2 ? '#fff3f7' : '#ffe0ea', 5); c.restore(); blob(c, 0, -270, 20, 30, '#ff8fb0', 0); c.restore(); }
+  rrect(c, -60, -260, 120, 260, 50, '#C0392B', 7); rrect(c, -60, -140, 120, 22, 6, '#f2c94c', 5);
+  blob(c, 0, -330, 82, 76, '#fff3f0', 7);
+  for (const sd of [-1, 1]) { poly(c, [[sd * 30, -390], [sd * 76, -470], [sd * 80, -370]], '#fff3f0', 6); poly(c, [[sd * 44, -396], [sd * 70, -446], [sd * 70, -384]], '#ff8fb0', 0); }
+  for (const sd of [-1, 1]) { if (o.wink && sd > 0) { c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.moveTo(sd * 34 - 16, -338); c.quadraticCurveTo(sd * 34, -350, sd * 34 + 16, -338); c.stroke(); } else { c.save(); c.translate(sd * 34, -338); c.rotate(sd * 0.25); blob(c, 0, 0, 18, 12, '#f2c94c', 5); blob(c, 0, 0, 4, 10, OL, 0); c.restore(); } }
+  blob(c, -40, -312, 12, 6, 'rgba(255,120,150,0.5)', 0); blob(c, 40, -312, 12, 6, 'rgba(255,120,150,0.5)', 0);
+  c.strokeStyle = OL; c.lineWidth = 5; const tk = o.talk || 0; if (tk > 0.05) blob(c, 0, -300, 14, 5 + 10 * tk, '#7a1a2a', 4); else { c.beginPath(); c.moveTo(-18, -302); c.quadraticCurveTo(-6, -292, 0, -302); c.quadraticCurveTo(6, -292, 18, -302); c.stroke(); }
+  if (o.food) { c.save(); c.translate(80, -200); c.rotate(-0.5); rrect(c, -4, -120, 8, 160, 3, '#c9a66b', 3); for (let i = 0; i < 3; i++) blob(c, 0, -100 + i * 34, 20, 16, '#b8322a', 4); c.restore(); }
+  c.restore();
+}

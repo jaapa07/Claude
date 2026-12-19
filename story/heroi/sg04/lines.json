@@ -1,0 +1,405 @@
+{
+ "engine": "chatterbox",
+ "voice": "minjae",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "minjae": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.6
+  },
+  "bori": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.7
+  },
+  "fantasma": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.3
+  },
+  "seoyun": {
+   "ref": null,
+   "pitch": 0.95,
+   "ex": 0.4
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.88,
+   "ex": 0.35
+  },
+  "kkotnim": {
+   "ref": null,
+   "pitch": 1.12,
+   "ex": 0.75
+  },
+  "doyun": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.12,
+   "ex": 0.7
+  },
+  "dokkaebi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.85
+  },
+  "hwari": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Lua das Lanternas. À meia-noite, por uma hora, os vivos e os mortos andam na mesma rua.",
+   "key": {
+    "mortos": "red"
+   },
+   "must": [
+    "mortos",
+    "rua"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "O segundo selo está debaixo da ponte. Só precisamos esperar a meia-noite.",
+   "key": {
+    "ponte": "yellow"
+   },
+   "must": [
+    "ponte"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ótimo. Até lá, eu vou provar todas as barracas.",
+   "key": {
+    "barracas": "yellow"
+   },
+   "must": [
+    "barracas"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Você não tem dinheiro.",
+   "key": {
+    "dinheiro": "red"
+   },
+   "must": [
+    "dinheiro"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Detalhe técnico.",
+   "key": {
+    "técnico": "yellow"
+   },
+   "must": [
+    "técnico"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Ei! Essa frase é minha!",
+   "key": {
+    "minha": "red"
+   },
+   "must": [
+    "frase"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Min-Jae. Vem. Vamos soltar uma lanterna.",
+   "key": {
+    "lanterna": "yellow"
+   },
+   "say": "Mindjé. Vem. Vamos soltar uma lanterna.",
+   "must": [
+    "lanterna"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Ela chamou você. Sozinho. Uiuiui.",
+   "key": {
+    "Sozinho": "red"
+   },
+   "say": "Ela chamou você. Sozinho. Ui, ui, ui.",
+   "must": [
+    "sozinho"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Quieto, Bori.",
+   "key": {
+    "Quieto": "red"
+   },
+   "say": "Quieto, Bóri.",
+   "must": [
+    "quieto"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Dizem que quem solta a lanterna junto… fica junto.",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "junto"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "E a gente… vai soltar junto?",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "soltar"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "MEIA-NOITE! Os mortos chegaram!",
+   "key": {
+    "mortos": "red"
+   },
+   "say": "MEIA NOITE! Os mortos chegaram!",
+   "must": [
+    "mortos"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Bori! Logo agora?!",
+   "key": {
+    "agora": "red"
+   },
+   "say": "Bóri! Logo agora?!",
+   "must": [
+    "agora"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "Os sinos tocaram três vezes. E ninguém no festival tinha rosto.",
+   "key": {
+    "rosto": "red"
+   },
+   "must": [
+    "festival",
+    "rosto"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "Hihihi. Visitantes vivos! Que delícia.",
+   "key": {
+    "vivos": "red"
+   },
+   "say": "Hi hi hi. Visitantes vivos! Que delícia.",
+   "must": [
+    "vivos"
+   ]
+  },
+  {
+   "voice": "doyun",
+   "text": "Uma raposa de nove caudas! Ninguém olha nos olhos dela!",
+   "key": {
+    "raposa": "yellow"
+   },
+   "must": [
+    "raposa",
+    "olhos"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Ela tá dando espetinho de graça!",
+   "key": {
+    "graça": "yellow"
+   },
+   "must": [
+    "espetinho"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Min-Jae, não come!",
+   "key": {
+    "não": "red"
+   },
+   "say": "Mindjé, não come!",
+   "must": [
+    "come"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Já comi.",
+   "key": {
+    "comi": "yellow"
+   },
+   "must": [
+    "comi"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "Comida de espírito. Agora você fica aqui até o amanhecer.",
+   "key": {
+    "amanhecer": "red"
+   },
+   "must": [
+    "amanhecer"
+   ]
+  },
+  {
+   "voice": "bori",
+   "text": "Ele é burro, mas é o nosso burro!",
+   "key": {
+    "nosso": "yellow"
+   },
+   "must": [
+    "burro"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Então eu fico também.",
+   "key": {
+    "fico": "yellow"
+   },
+   "must": [
+    "fico"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "Por um garoto que rouba bolinho? Interessante.",
+   "key": {
+    "Interessante": "yellow"
+   },
+   "must": [
+    "interessante"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Hwa-Ri. Eu divido o meu último bolinho com você.",
+   "key": {
+    "divido": "yellow"
+   },
+   "say": "Uári. Eu divido o meu último bolinho com você.",
+   "must": [
+    "divido",
+    "bolinho"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "Ninguém divide comida com uma raposa há trezentos anos.",
+   "key": {
+    "raposa": "yellow"
+   },
+   "must": [
+    "raposa",
+    "anos"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "Tá bom, ladrãozinho. Eu sou sua. Segundo selo.",
+   "key": {
+    "selo": "yellow"
+   },
+   "must": [
+    "selo"
+   ]
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na mão dele, o segundo ponto acendeu.",
+   "key": {
+    "acendeu": "yellow"
+   },
+   "must": [
+    "ponto",
+    "acendeu"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Olha. O sol tá nascendo.",
+   "key": {
+    "sol": "yellow"
+   },
+   "must": [
+    "nascendo"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Você ficou. A noite inteira.",
+   "key": {
+    "inteira": "yellow"
+   },
+   "must": [
+    "ficou",
+    "noite"
+   ]
+  },
+  {
+   "voice": "seoyun",
+   "text": "Não se acostuma.",
+   "key": {
+    "acostuma": "red"
+   },
+   "must": [
+    "acostuma"
+   ]
+  },
+  {
+   "voice": "fantasma",
+   "text": "Devolve… Han-Byeol…",
+   "key": {
+    "Han-Byeol": "red"
+   },
+   "say": "Devolve... Ranbiól...",
+   "must": [
+    "devolve"
+   ]
+  },
+  {
+   "voice": "minjae",
+   "text": "Quem é Han-Byeol?",
+   "key": {
+    "Han-Byeol": "red"
+   },
+   "say": "Quem é Ranbiól?",
+   "must": [
+    "quem"
+   ]
+  },
+  {
+   "voice": "hwari",
+   "text": "É você, bobinho. O seu nome verdadeiro.",
+   "key": {
+    "verdadeiro": "red"
+   },
+   "must": [
+    "nome",
+    "verdadeiro"
+   ]
+  }
+ ]
+}
