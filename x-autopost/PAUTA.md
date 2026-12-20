@@ -12,51 +12,36 @@ O perfil agora e mais amplo: economia, as noticias mais comentadas dos
 ultimos 2 dias e tecnologia em geral. IA, ETL e integracao continuam, mas
 em pouca quantidade.
 
-Sao 19 posts por dia:
+Sao 10 posts por dia:
 
-- **3 de economia:** abertura do dia, economia no bolso e fechamento.
-- **4 de noticias que bombaram:** o assunto mais comentado das ultimas 48
-  horas, no Brasil e no mundo.
-- **1 de vida de dev e carreira.**
+- **2 de economia:** abertura do dia e fechamento.
+- **3 de noticias que bombaram:** o assunto mais comentado das ultimas 48
+  horas, no Brasil e no mundo (08h, 10h e 17h).
 - **1 de IA** (so um por dia).
-- **1 de negocios e empresas.**
-- **1 de conexao.**
-- **1 opiniao impopular**, de qualquer assunto permitido.
-- **2 engracados sobre a vida** (ver "Posts engracados").
-- **3 de criacao de conteudo digital** (ver "Criacao de conteudo").
-- **1 viral da semana:** o que viralizou nas redes e por que funcionou (ver "Viral da semana").
-- **1 achado do GitHub:** um repositorio bom de verdade (ver "Achado do GitHub").
-- Integracao e dados: so no fio de sexta, 15h.
+- **1 engracado sobre a vida** (ver "Posts engracados").
+- **1 de criacao de conteudo digital** (ver "Criacao de conteudo").
+- **1 viral da semana** (ver "Viral da semana").
+- **1 achado do GitHub** (ver "Achado do GitHub").
+
+As secoes de vida de dev, negocios, conexao e opiniao impopular continuam
+na pauta como referencia de assunto, mas nao tem mais horario proprio.
 
 | Execucao | Tipo de post                                                            |
 |----------|-------------------------------------------------------------------------|
-| 02h      | **Bombou no mundo:** a noticia internacional mais comentada das ultimas 48h (ver "Noticias que bombaram") |
-| 06h      | **Dica de criacao de conteudo:** uma dica pratica e rapida pra comecar o dia (ver "Criacao de conteudo") |
 | 07h      | **Economia, abertura:** o que mexe com o dia (dolar, juros, agenda, Focus, dado que sai hoje) |
 | 08h      | **Em alta agora:** o assunto que esta bombando nesta manha (ver "Em alta") |
-| 09h      | **Vida de dev e carreira:** mercado, salario, demissoes, entrevista, remoto, lideranca |
 | 10h      | **Bombou no Brasil:** a noticia brasileira mais comentada das ultimas 48h |
-| 11h      | **Criacao de conteudo:** dica ou opiniao sobre criar conteudo digital (ver "Criacao de conteudo") |
 | 12h      | **Engracado sobre a vida:** humor do dia a dia de adulto (ver "Posts engracados") |
 | 13h      | **Achado do GitHub:** um repositorio que vale salvar, classico ou em alta no dia (ver "Achado do GitHub") |
 | 14h      | **IA:** a novidade de IA mais relevante, so uma por dia (ver "Novidades de IA") |
-| 15h      | **Economia no bolso:** preco, juros, imposto, Pix, credito, salario, consumo |
-| 16h      | **Conexao:** chamar um publico para conversar (ver "Posts de conexao") |
 | 17h      | **Em alta da tarde:** outro assunto que bombou hoje, diferente dos anteriores |
-| 18h      | **Negocios e empresas:** big techs, startups, IPO, demissoes em massa, aquisicoes, resultados |
-| 19h      | **Opiniao impopular do dia:** a afirmacao mais forte do dia, de qualquer assunto permitido |
 | 20h      | **Economia, fechamento:** dolar, Ibovespa, Copom, IPCA, PIB ou o dado do dia (ver "Economia do Brasil") |
-| 21h      | **Criacao de conteudo:** segundo post do dia, outro angulo (ver "Criacao de conteudo") |
-| 22h      | **Engracado sobre a vida:** fechando o dia com humor (ver "Posts engracados") |
-| 23h      | **Viral da semana:** um post, video ou trend que viralizou nos ultimos 7 dias, por que funcionou e como adaptar (ver "Viral da semana") |
+| 21h      | **Criacao de conteudo:** dica pratica ou opiniao sobre criar conteudo digital (ver "Criacao de conteudo") |
+| 22h      | **Viral da semana:** um post, video ou trend que viralizou nos ultimos 7 dias, por que funcionou e como adaptar (ver "Viral da semana") |
 
-Fios semanais, no lugar do post do horario:
+Sem fios semanais por enquanto: todo horario publica um post unico.
 
-- **Terca, 10h:** fio curto sobre a noticia da semana que mais rendeu.
-- **Sexta, 15h:** fio curto de integracao e dados (unico espaco fixo do
-  nicho tecnico).
-
-## Noticias que bombaram (02h, 10h, 08h e 17h)
+## Noticias que bombaram (08h, 10h e 17h)
 
 Quatro posts por dia pegam carona no que todo mundo esta comentando.
 
@@ -81,7 +66,7 @@ noticia mais quente for desse tipo, pegue a proxima. Noticia que envolve
 governo so entra pelo efeito pratico (ex.: "a taxa do Pix mudou, o que muda
 pra vc"), sem juizo de valor.
 
-## Posts engracados (12h e 22h)
+## Posts engracados (12h)
 
 Dois posts por dia de humor leve sobre a vida de adulto, no tom do Rodrigo.
 Nao precisam de pesquisa nem de tecnologia: sao observacoes do dia a dia
@@ -114,7 +99,7 @@ Regras:
 - Nao fingir acontecimento grave ou especifico (doenca, acidente, briga).
   Situacoes cotidianas genericas, como as dos exemplos, estao ok.
 
-## Criacao de conteudo (06h, 11h e 21h)
+## Criacao de conteudo (21h)
 
 Tres posts por dia sobre criar conteudo digital. O das 06h e sempre uma dica
 pratica e rapida, do tipo "faz isso hoje". Os das 11h e 21h podem ser dica
@@ -147,7 +132,7 @@ Regras:
   10 mil seguidores" ou numero de alcance que nao foi verificado.
 - Mudanca de plataforma ou de algoritmo so com fonte confirmada na
   pesquisa (blog oficial da plataforma ou imprensa confiavel).
-- Os tres posts do dia tratam de assuntos diferentes. Nao repetir dica dos
+- Nao repetir a dica nem o assunto dos ultimos 30 dias. Nao repetir dica dos
   ultimos 30 dias.
 - Pergunta no fim em cerca de metade dos posts.
 
@@ -203,7 +188,7 @@ Exemplos do tom certo:
 - "Tá em alta no GitHub hoje: AlexsJones/llmfit. Um comando e ele diz quais
   modelos de IA rodam no seu computador."
 
-## Viral da semana (23h)
+## Viral da semana (22h)
 
 Um post por dia sobre algo que viralizou nas redes nos ultimos 7 dias (X,
 Instagram, TikTok, YouTube, LinkedIn): um post, video, meme, formato ou

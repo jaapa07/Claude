@@ -1,9 +1,8 @@
 # x-autopost
 
 Agente que publica automaticamente na conta **@rodrigohajime** no X (Twitter).
-Uma tarefa agendada no Claude Code roda dezenove vezes por dia (2h, 6h, 7h,
-8h, 9h, 10h, 11h, 12h, 13h, 14h, 15h, 16h, 17h, 18h, 19h, 20h, 21h, 22h e 23h,
-horario de Brasilia), escreve um post seguindo a pauta em `PAUTA.md`, publica e faz
+Uma tarefa agendada no Claude Code roda dez vezes por dia (7h, 8h, 10h,
+12h, 13h, 14h, 17h, 20h, 21h e 22h, horario de Brasilia), escreve um post seguindo a pauta em `PAUTA.md`, publica e faz
 commit do registro. Os posts cobrem economia (3 por dia), as noticias que mais
 bombaram nos ultimos 2 dias (4 por dia), carreira, negocios, uma novidade de
 IA, conexao, 2 posts engracados sobre a vida, 3 sobre criacao de
@@ -110,8 +109,8 @@ ele sai somente leitura.
 Na API pay-per-use, publicar um post custa cerca de US$ 0,015, e um post com
 link custa cerca de US$ 0,20. Por isso a pauta proibe URLs. No post do
 GitHub (13h), o link do repositorio vai por notificacao no celular, para o
-Rodrigo comentar pelo app. Com 19 posts por dia sem link, o custo fica perto
-de US$ 8,50 por mes. Os dois fios
+Rodrigo comentar pelo app. Com 10 posts por dia sem link, o custo fica perto
+de US$ 4,50 por mes. Os dois fios
 semanais adicionam uns 40 posts por mes, cerca de US$ 0,60. Confira os valores
 atuais no Developer Console, eles mudam.
 
