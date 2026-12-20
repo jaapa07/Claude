@@ -1,7 +1,241 @@
 {
- "generatedAt": "2026-12-17T15:51:31.125Z",
+ "generatedAt": "2026-12-19T15:01:41.880Z",
  "source": "API pública do GitHub",
  "games": {
+  "hospedeiro": {
+   "repoUrl": "https://github.com/jaapa07/hosped",
+   "pushedAt": "2026-12-18",
+   "firstCommit": "2026-12-17",
+   "commitCount": 31,
+   "origins": [
+    {
+     "label": "hosped",
+     "url": "https://github.com/jaapa07/hosped",
+     "commitCount": 31,
+     "firstCommit": "2026-12-17",
+     "lastCommit": "2026-12-18"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "8fa1d16",
+     "d": "2026-12-18",
+     "s": "v9.9.5: curva de dificuldade por ilha, medida com campanhas completas"
+    },
+    {
+     "sha": "78ae862",
+     "d": "2026-12-18",
+     "s": "v9.9.4: MVP avaliado; primeira ilha mais justa, carregamento menor e primeiro acesso mais simples"
+    },
+    {
+     "sha": "814ab2e",
+     "d": "2026-12-17",
+     "s": "v9.9.3: HUD sem sobreposições, som e efeitos de clima, botões de toque e controle personalizáveis"
+    },
+    {
+     "sha": "eda7c34",
+     "d": "2026-12-17",
+     "s": "v9.9.2: chuva e noite menos escuras"
+    },
+    {
+     "sha": "d6a1189",
+     "d": "2026-12-17",
+     "s": "v9.9.1: atualiza para a entrega 9.9 e deixa o passo do jogador 8% mais rápido"
+    },
+    {
+     "sha": "a8b1df0",
+     "d": "2026-12-17",
+     "s": "v8.6: menus organizados, voltar padronizado com Esc/B em todas as telas"
+    },
+    {
+     "sha": "8ef5de4",
+     "d": "2026-12-17",
+     "s": "v8.5: equipamentos só dão atributos, sem desenho no personagem"
+    },
+    {
+     "sha": "95ab871",
+     "d": "2026-12-17",
+     "s": "v8.4: elmo procura a cabeça no desenho de cada pose"
+    },
+    {
+     "sha": "82c8a21",
+     "d": "2026-12-17",
+     "s": "v8.4: ajustes de equipamento por corpo (pacote Equipamentos-20) sobre os trajes pintados"
+    },
+    {
+     "sha": "54c181b",
+     "d": "2026-12-17",
+     "s": "v8.3: peças vestidas no corpo (elmo, armadura, luvas e botas recortados pela silhueta)"
+    },
+    {
+     "sha": "5e202e9",
+     "d": "2026-12-17",
+     "s": "v8.2: base 8.1 (Santuário, Limiar, Nêmesis, encaixes) + QA de ponta a ponta e robustez"
+    },
+    {
+     "sha": "a675d71",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: corrige a versão do artefato"
+    },
+    {
+     "sha": "e9fc667",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão nova do artefato"
+    },
+    {
+     "sha": "45f544a",
+     "d": "2026-12-17",
+     "s": "Pontos de talento conquistados ao longo do jogo (v5.6)"
+    },
+    {
+     "sha": "0bf64fa",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão nova do artefato"
+    },
+    {
+     "sha": "8267267",
+     "d": "2026-12-17",
+     "s": "Pacote 15: clima, dia e noite e efeitos de combate (v5.5)"
+    },
+    {
+     "sha": "6ee4902",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão nova do artefato"
+    },
+    {
+     "sha": "1d79f01",
+     "d": "2026-12-17",
+     "s": "Pulo duplo e Golpe Supremo (v5.4)"
+    },
+    {
+     "sha": "7dfdf85",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão nova do artefato"
+    },
+    {
+     "sha": "2656dde",
+     "d": "2026-12-17",
+     "s": "Pacote 16: espaços de save, exportar/importar, controle e ajustes (v5.3)"
+    },
+    {
+     "sha": "bf4bf87",
+     "d": "2026-12-17",
+     "s": "Link do jogo no GitHub Pages"
+    },
+    {
+     "sha": "899b8b3",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão do artefato"
+    },
+    {
+     "sha": "e6b3607",
+     "d": "2026-12-17",
+     "s": "v5.2: Pacote 13 parte 2 (armas avulsas, consumíveis, cristais, relíquias)"
+    },
+    {
+     "sha": "09da3d5",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão do artefato"
+    },
+    {
+     "sha": "bd337f3",
+     "d": "2026-12-17",
+     "s": "PENDENCIAS: toque ajustado na v5.1"
+    },
+    {
+     "sha": "5333159",
+     "d": "2026-12-17",
+     "s": "v5.1: correções para celular"
+    },
+    {
+     "sha": "3ed264f",
+     "d": "2026-12-17",
+     "s": "CLAUDE.md: versão do artefato"
+    },
+    {
+     "sha": "c7f30ed",
+     "d": "2026-12-17",
+     "s": "v5: auditoria + Pacote 13 Equipamentos (núcleo)"
+    },
+    {
+     "sha": "72a17ef",
+     "d": "2026-12-17",
+     "s": "v4: chefes de região, inimigos com papel, clipes de combo e talentos"
+    },
+    {
+     "sha": "ef11a79",
+     "d": "2026-12-17",
+     "s": "Poderes das almas, missões de memória, dissolução e novos menus"
+    },
+    {
+     "sha": "e5dfb2e",
+     "d": "2026-12-17",
+     "s": "Hospedeiro: protótipo jogável com Corrente de Almas"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "JavaScript": 590107,
+    "Python": 23178,
+    "HTML": 2382
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/hosped/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "**Versão atual 9.9. Comece por V9.9.md e QA-9.9.md. As notas seguintes são históricas.**\n\n**Versão atual 9.3. Leia [V9.3.md](https://github.com/jaapa07/hosped/blob/HEAD/V9.3.md) antes das notas históricas.**\n\n**Versão 8.7. Leia primeiro [V8.7.md](https://github.com/jaapa07/hosped/blob/HEAD/V8.7.md). As notas abaixo são históricas.**\n\n \n**Versão 8.1** — Comece por INICIO-CLAUDE.md. As instruções e notas abaixo são históricas.\n \n**Atualização 8.0** — Leia V8.md e Hospedeiro-8.0-QA.md. Os registros abaixo descrevem versões anteriores.\n \n**Versão 7.0** — Leia V7.md primeiro. As notas de versões anteriores abaixo são históricas.\n\n\nBrawler 2.5D em pixel art. Você é um espírito lutador: nocauteia inimigos e **possui o corpo deles**.\n\nPara jogar, abra `index.html` por um servidor local (por exemplo `python3 -m http.server` nesta pasta) e acesse `http://localhost:8000`. Funciona no computador e no celular, na horizontal.\n\n\n**Jogar:** https://jaapa07.github.io/hosped/ (no celular, gire na horizontal; \"Adicionar à tela inicial\" abre em tela cheia)."
+    },
+    {
+     "title": "Mecânicas do protótipo",
+     "kind": "Mecânicas",
+     "md": "- **Possessão:** inimigo nocauteado fica caído por alguns segundos. Perto dele, aperte POSSUIR para trocar de corpo. O corpo antigo cai e pode ser possuído de novo.\n- **Apodrecimento:** todo corpo perde vida com o tempo. É preciso trocar de corpo para sobreviver.\n- **Espírito:** se o corpo cair, você vira espírito e tem 8 segundos para possuir outro corpo. Um golpe nesse estado encerra a partida.\n- **Disfarce:** inimigos da mesma facção do seu corpo ignoram você até serem atacados. Arenas só com inimigos disfarçados são liberadas sem luta.\n- **Memórias:** a primeira vez que você usa uma facção na partida, ganha um bônus permanente até o fim dela.\n  - Sucata (Ferro-Velho): +20% de dano.\n  - Oriente (Disciplina): 20% de chance de esquivar.\n  - Sci-fi (Blindagem): o corpo apodrece 35% mais devagar.\n  - Feras (Instinto): +15% de velocidade.\n  - Monstros (Fome): cada golpe cura 1 de vida.\n- **Especial por facção** (custa 50 de fúria): Investida, Onda Espiritual, Pulso, Rugido e Dreno.\n- **Corrente de Almas:** as últimas 3 almas que você possuiu ficam com você (HUD no topo). Elas valem para tudo que depende de personagens anteriores:\n  - **Eco** (U ou Q / botão ECO): a alma mais recente aparece como fantasma e dá um golpe com o efeito da facção dela (atordoar, empurrar, derrubar ou curar). Recarga de 9 s.\n  - **Ressonâncias:** 10 sequências de almas (4 de heróis específicos, 6 de facções) dão poderes enquanto a sequência estiver na corrente. Cada uma descoberta entra no **Livro de Ressonâncias**, aberto pelo mapa.\n  - **Rejeição:** almas rivais na corrente (Oriente × Monstros, Sci-fi × Feras) fazem o corpo apodrecer 2× mais rápido, a menos que uma ressonância esteja ativa.\n  - **Guardiões:** cada ilha tem um NPC com um baú que só abre se o corpo atual ou a corrente tiver a alma pedida (uma facção, ou 3 a 4 facções diferentes).\n- **Defesa e esquiva** (I ou Shift / botão DEFESA): segure para bloquear (75% menos dano). Apertar logo antes do golpe faz a **defesa perfeita**, que anula o dano e atordoa o atacante. Com uma direção, o botão faz uma **esquiva**; um golpe que passa durante ela conta como **esquiva perfeita**.\n- **Diário das Almas** (mapa, pausa ou Coleção no título): toda alma que você deixa para trás passa a conversar com você. Cada uma pede uma **missão de memória** numa ilha específica (quebrar caixas, ligar geradores, curar viajantes com poções, pousar em marcas, acender braseiros, ativar selos, combos, defesas perfeitas e outras). Ao cumprir, volte ao Diário e fale com ela de novo para **liberar o poder**.\n- **Poderes das almas:** 20 especiais próprios (Roda em Brasa, Corvo do Vazio, Lótus do Amanhecer, Campo Magnético, Selo do Escaravelho e outros) com animação, magia, som e recarga. Um corpo com o poder liberado troca o especial de facção pelo poder da alma, e o Eco dessa alma também passa a usá-lo. Os chefes já lutam com o poder deles.\n- **Dissolução:** lacaios viram pó ao cair, corpos abandonados se desfazem e o corpo novo se forma do pó ao ser possuído.\n- **Lacaios sem alma:** mascarados, goblins, robôs e espectros não podem ser possuídos e nunca são enganados pelo disfarce.\n- **Inimigos da região** (24, três por ilha): também sem "
+    },
+    {
+     "title": "Controles",
+     "kind": "Controles",
+     "md": "| Ação | Teclado | Controle | Toque |\n|---|---|---|---|\n| Mover | Setas ou WASD | Analógico ou direcional | Arrastar na metade esquerda |\n| Soco (soco, chute, gancho; contra-ataque após defesa perfeita) | J ou Z | X / Quadrado | SOCO |\n| Pulo (de novo no ar: pulo duplo; soco no ar) | K, X ou Espaço | A / Xis | PULO |\n| Golpe Supremo (fúria cheia) | T ou G | RT, L3 ou R3 | SUPREMO |\n| Especial | L ou C | Y / Triângulo | ESPEC |\n| Possuir | E ou V | B / Círculo | POSSUIR |\n| Eco da corrente | U ou Q | LB | ECO |\n| Defesa (com direção: esquiva) | I, O ou Shift | RB | DEFESA |\n| Cinto 1 / 2 | R / F | LT / Select | botões abaixo do HUD |\n| Pausa | Esc ou P | Start | botão II |\n\nNos menus com controle: direcional escolhe, A confirma, B volta. Ajustes permitem mudar volume, vibração, tremor de tela e\ntamanho e opacidade dos botões de toque."
+    },
+    {
+     "title": "Progresso",
+     "kind": "Estado do projeto",
+     "md": "- 3 espaços de save (título → Espaços). O progresso fica no navegador do aparelho.\n- Exportar gera um arquivo e copia um código `HOSP1:…`; importe em outro aparelho por arquivo ou \"Colar código\"."
+    },
+    {
+     "title": "Limitações conhecidas",
+     "kind": "Estado do projeto",
+     "md": "- Os cenários têm uma tela de largura e se repetem espelhados. Camadas separadas permitiriam paralaxe real.\n- Lacaios usam 4 quadros para tudo, e os inimigos da região usam 3 (parado, avanço e ação). Os chefes têm um quadro por fase e se movem por efeito, sem animação de caminhada.\n- A vida dos JSON foi reduzida para o dano dos corpos: os inimigos ficam com metade e os chefes com 34%. O balanceamento ainda não foi ajustado em jogo.\n- Os ataques dos chefes usam três padrões comuns (investida, faixas e pulsos) com a cor e os tempos de cada um. Regras únicas, como cópias falsas, casulos que curam ou a ordem da coroa, aparecem só como texto da fase. Só a Órbita Zero tem efeito próprio: ela puxa o jogador para o centro.\n- O talento Arquivo vivo dá 20% a mais de moedas ao liberar um poder, porque o jogo não tem experiência. Os talentos de energia usam a barra de fúria.\n- Os quadros novos do pacote 11 vêm em dois formatos (H e A). O jogo usa só o atlas A, que já contém as 5 poses novas.\n- Telas de título, resultado, Coleção e Ajustes seguem o pacote de menus; o mapa ainda usa o visual anterior.\n- O progresso fica só no navegador (localStorage)."
+    }
+   ],
+   "docs": [
+    {
+     "name": "ASSETS",
+     "path": "ASSETS.md",
+     "url": "https://github.com/jaapa07/hosped/blob/HEAD/ASSETS.md"
+    },
+    {
+     "name": "CHANGELOG",
+     "path": "CHANGELOG.md",
+     "url": "https://github.com/jaapa07/hosped/blob/HEAD/CHANGELOG.md"
+    },
+    {
+     "name": "CLAUDE",
+     "path": "CLAUDE.md",
+     "url": "https://github.com/jaapa07/hosped/blob/HEAD/CLAUDE.md"
+    },
+    {
+     "name": "QA-9.9",
+     "path": "QA-9.9.md",
+     "url": "https://github.com/jaapa07/hosped/blob/HEAD/QA-9.9.md"
+    },
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/hosped/blob/HEAD/README.md"
+    }
+   ]
+  },
   "atlas-das-dobras": {
    "repoUrl": "https://github.com/jaapa07/atlas_v2",
    "pushedAt": "2026-12-16",

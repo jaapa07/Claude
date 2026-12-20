@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.1 · 2026-12-20
+- Quem já tinha aberto o site continuava vendo a lista antiga de jogos (o Hospedeiro não aparecia): o service worker mostrava primeiro a cópia guardada dos dados. Agora os dados vêm da rede primeiro, e a cópia guardada só é usada sem internet ou se a rede demorar mais de 6 segundos.
+
 ## 2.5.0 · 2026-12-18
 - Novo jogo: **Hospedeiro** (repositório jaapa07/hosped), brawler 2.5D em pixel art em que você possui o corpo dos inimigos. Status "Em desenvolvimento" (amarelo), versão 9.9, para navegador e celular.
 - Capa, banner e galeria feitos com capturas reais do jogo rodando (computador e iPhone na horizontal) e um cenário do repositório. Premissa escrita a partir do README e do GAME_DESIGN.md.

@@ -1,6 +1,6 @@
 // Service worker do HAJIME GAME STUDIO. Gerado por scripts/build-pages.mjs; não edite à mão.
 // Guarda o catálogo para uso offline. Os jogos ficam em outros sites e NÃO funcionam offline.
-const VERSION = 'e93207ad69';
+const VERSION = '23626516bd';
 const SHELL = 'hgs-shell-' + VERSION;
 const IMAGES = 'hgs-img-v1';
 const PRECACHE = ["./","index.html","offline.html","manifest.webmanifest","css/tokens.css","css/app.css","js/app.js","js/data.js","js/editor.js","js/md.js","js/state.js","js/ui.js","js/util.js","js/views.js","data/studio.json","data/games.json","data/github.json","data/media.json","data/devlog.json","assets/fonts/unbounded-latin.woff2","assets/fonts/inter-latin.woff2","assets/brand/mark.svg","assets/brand/icon-192.png"];
@@ -34,12 +34,16 @@ self.addEventListener('fetch', (e) => {
     }));
     return;
   }
-  // Dados: usa a cópia guardada e atualiza em segundo plano.
+  // Dados: rede primeiro, para jogo novo ou mudado aparecer na hora. A cópia guardada só entra
+  // sem rede ou se a rede demorar mais de 6 segundos.
   if (url.pathname.includes('/data/')) {
     e.respondWith(caches.open(SHELL).then(async (c) => {
-      const hit = await c.match(req);
-      const net = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
+      const net = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
+      const late = new Promise((ok) => setTimeout(ok, 6000));
+      try {
+        const r = await Promise.race([net, late.then(() => c.match(req)).then((hit) => hit || net)]);
+        return r.ok ? r : (await c.match(req)) || r;
+      } catch { return (await c.match(req)) || Response.error(); }
     }));
     return;
   }

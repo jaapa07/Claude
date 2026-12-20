@@ -163,12 +163,16 @@ self.addEventListener('fetch', (e) => {
     }));
     return;
   }
-  // Dados: usa a cópia guardada e atualiza em segundo plano.
+  // Dados: rede primeiro, para jogo novo ou mudado aparecer na hora. A cópia guardada só entra
+  // sem rede ou se a rede demorar mais de 6 segundos.
   if (url.pathname.includes('/data/')) {
     e.respondWith(caches.open(SHELL).then(async (c) => {
-      const hit = await c.match(req);
-      const net = fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
+      const net = fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; });
+      const late = new Promise((ok) => setTimeout(ok, 6000));
+      try {
+        const r = await Promise.race([net, late.then(() => c.match(req)).then((hit) => hit || net)]);
+        return r.ok ? r : (await c.match(req)) || r;
+      } catch { return (await c.match(req)) || Response.error(); }
     }));
     return;
   }
