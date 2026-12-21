@@ -49,5 +49,6 @@ export function createPalette({cobble=null}={}){
   };
   mat.lake.normalMap=tex.waterN.clone();mat.lake.normalMap.wrapS=mat.lake.normalMap.wrapT=THREE.RepeatWrapping;mat.lake.normalMap.repeat.set(6,6);mat.lake.normalMap.needsUpdate=true;
   tex.waterN.repeat.set(2,2);
+  for(const [k,m] of Object.entries(mat))if(m&&m.isMaterial&&!m.name)m.name=k;// nomes usados pelas versões Godot/Unity
   return {tex,mat};
 }

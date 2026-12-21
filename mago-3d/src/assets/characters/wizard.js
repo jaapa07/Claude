@@ -15,6 +15,7 @@ export function createWizard(ctx){
     gem:new THREE.MeshStandardMaterial({color:0x9fe8ff,emissive:0x39b8ff,emissiveIntensity:1.8,roughness:.1}),
     magic:new THREE.MeshBasicMaterial({color:new THREE.Color(0x6fd3ff).multiplyScalar(1.6),transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide})
   };
+  for(const [k,v] of Object.entries(m))v.name='mago_'+k;
   const W={m,faceOpen,faceBlink,phase:0,cast:null,squash:0,blinkT:2+R()*3,blinking:0};
   const mesh=(geo,mt,x=0,y=0,z=0,p,shadow=true)=>{const o=new THREE.Mesh(geo,mt);o.position.set(x,y,z);o.castShadow=shadow;if(p)p.add(o);return o};
   const noOl=o=>{o.userData.noOutline=true;return o};
@@ -96,6 +97,9 @@ export function createWizard(ctx){
   // capa
   const capeG=new THREE.PlaneGeometry(.82,1.04,10,16).translate(0,-.52,0);W.capeG=capeG;W.capeBase=capeG.attributes.position.array.slice();
   const cape=mesh(capeG,m.cape,0,1.2,-.19,body);cape.rotation.y=Math.PI;
+  // nomes das partes móveis (usados pelas versões Godot e Unity para animar o modelo exportado)
+  root.name='Mago';body.name='Corpo';head.name='Cabeca';hair.name='Cabelo';hat.name='Chapeu';staff.name='Cajado';aura.name='Aura';
+  W.legs[0].name='PernaE';W.legs[1].name='PernaD';W.arms[0].name='BracoE';W.arms[1].name='BracoD';W.orb.name='Orbe';ring.name='Anel';W.frame.name='Moldura';cape.name='Capa';
   addOutlines(root,outlineMaterial(.016));
   head.traverse(o=>{if(o.isMesh)o.receiveShadow=false});hat.traverse(o=>{if(o.isMesh)o.castShadow=false});
   root.traverse(o=>{if(o.userData.isOutline)o.castShadow=false});

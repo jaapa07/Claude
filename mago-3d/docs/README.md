@@ -3,6 +3,17 @@
 Protótipo jogável de RPG de fantasia estilizado em **Three.js r170** (sem build, ES modules puros).
 Tudo é 3D gerado em código: modelos, texturas procedurais (canvas), partículas e shaders.
 
+## Versões do jogo
+
+| Versão | Pasta | Como rodar | Status |
+|---|---|---|---|
+| **v1 — Web (Three.js)** | `src/`, `index.html` | `npm run html` gera `build/RPG_Arcano.html`; é só abrir o arquivo no navegador | testada |
+| **v2 — Unity (URP)** | `v2_unity/` | Unity 2022.3 LTS → Add project → Play (veja `v2_unity/LEIAME.md`) | compila (C# e shaders); **não foi executada no Unity** neste ambiente |
+| **v3 — Godot 4.3** | `v3_godot/` | Godot 4.3 → Import → F5, ou a exportação web com `python rodar_web.py` (veja `v3_godot/LEIAME.md`) | testada: jogo automático e capturas em Forward+ e WebGL |
+
+As versões v2 e v3 carregam o mesmo mundo exportado da v1 (`node tools/export_assets.cjs http://localhost:8765/ --mundo`).
+Os arquivos grandes do mundo (~28 MB) não vão para o git; eles estão nos ZIPs de `build/`.
+
 ## Como executar
 
 Os módulos ES exigem um servidor HTTP (abrir o `index.html` direto pelo `file://` não funciona).

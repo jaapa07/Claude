@@ -1,0 +1,9 @@
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+*.csproj
+*.sln
+# mundo exportado (~28 MB): vai no ZIP; para regenerar, veja tools/export_assets.cjs --mundo
+Assets/StreamingAssets/RPGArcano/mundo/

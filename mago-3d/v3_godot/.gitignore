@@ -1,0 +1,3 @@
+.godot/
+# mundo exportado (~28 MB): gerado por tools/export_assets.cjs --mundo; vai no ZIP, não no git
+assets/mundo/
