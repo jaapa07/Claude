@@ -15,7 +15,7 @@ import wave
 with wave.open(os.path.join(part, "mix.wav")) as w: need = int(w.getnframes() / w.getframerate() * 30)
 have = len([n for n in os.listdir(os.path.join(part, "frames")) if n.endswith(".jpg")])
 if have < need - 3: sys.exit(f"STOP: frames/ has {have} frames but the sound needs {need}: the render stopped early, render again")
-for crf in (22, 24, 26, 28, 30):
+for crf in [c for c in (22, 24, 26, 28, 30) if c >= int(os.environ.get("CRF0", "22"))]:  # CRF0=26 skips tries that a detailed film never fits
     subprocess.run([FF, "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(part, "frames", "f%05d.jpg"),
                     "-i", os.path.join(part, "mix.wav"), "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p",
                     "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-maxrate", "1100k", "-bufsize", "2200k",
@@ -24,7 +24,7 @@ for crf in (22, 24, 26, 28, 30):
     mb = os.path.getsize(out) / 1e6
     if mb < 10: break
 subprocess.run([FF, "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(part, "frames", "f%05d.jpg"), "-i", os.path.join(part, "mix.wav"),
-                "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
+                "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
                 "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv", "-c:a", "aac", "-b:a", "192k", "-shortest",
                 "-movflags", "+faststart", out[:-4] + "_master.mp4"], check=True)
 rows = -(-len(os.listdir(os.path.join(part, "frames"))) // 540)
