@@ -1,6 +1,8 @@
 // Magias: dados de jogo + efeitos visuais independentes de conjuração, deslocamento e impacto.
 import * as THREE from 'three';
 import {clamp,lerp,TAU} from '../../core/util.js';
+import {VFX_SPRITES} from './vfxSprites.js';
+const KINDS=['orb','fire','ice','shield'];
 
 export const SPELLS=[
   {id:'orb',name:'Orbe Arcano',cost:8,cd:.35,dmg:12,col:0x6fd3ff,c2:0xd6f6ff,spd:24,delay:.16,pose:.42},
@@ -15,6 +17,8 @@ export class SpellFX{
   constructor(ctx){
     this.ctx=ctx;const {scene,palette}=ctx;this.scene=scene;this.glow=ctx.glow;this.smoke=ctx.smoke;this.lights=ctx.lights;
     this.circleTex=palette.tex.circle;this.scorchTex=palette.tex.scorch;
+    // sprites do kit (assets/textures/vfx): brilho de conjuração, núcleo do projétil e clarão de impacto
+    this.spr={};const TL=new THREE.TextureLoader();for(const k of KINDS){const tx=TL.load(VFX_SPRITES[k]);tx.colorSpace=THREE.SRGBColorSpace;this.spr[k]=tx}
     this.items=[];// efeitos temporários {obj,t,life,update(k,dt),done}
     this.projectiles=[];
     this.geo={sphere:new THREE.SphereGeometry(1,20,14),plane:new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),ring:new THREE.RingGeometry(.82,1,56).rotateX(-Math.PI/2),
@@ -33,6 +37,12 @@ export class SpellFX{
   }
   decalMesh(tex,color,size,{additive=true}={}){const m=new THREE.Mesh(this.geo.plane,new THREE.MeshBasicMaterial({map:tex,color:new THREE.Color(color).multiplyScalar(additive?1.4:1),transparent:true,depthWrite:false,blending:additive?THREE.AdditiveBlending:THREE.NormalBlending,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));m.scale.setScalar(size);m.renderOrder=3;this.scene.add(m);return m}
   add(obj,life,update){this.items.push({obj,t:0,life,update})}
+  /** Billboard aditivo com um sprite do kit. follow(): posição a seguir a cada quadro. */
+  sprite(kind,pos,size,life,{spin=0,grow=.4,peak=.2,op=1,follow=null,tint=0xffffff}={}){
+    const m=new THREE.Sprite(new THREE.SpriteMaterial({map:this.spr[kind],color:tint,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));
+    m.position.copy(pos);m.renderOrder=5;this.scene.add(m);const r0=Math.random()*TAU;
+    this.add(m,life,(k,dt)=>{if(follow)follow(m.position);const a=k<peak?k/peak:1-(k-peak)/(1-peak);m.material.opacity=op*a*a*(3-2*a);m.material.rotation=r0+spin*k*life;m.scale.setScalar(size*(1-grow+grow*Math.min(1,k/peak)+grow*.5*k))});return m}
+  projSprite(i){const k=KINDS[i],m=new THREE.Sprite(new THREE.SpriteMaterial({map:this.spr[k],blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));m.renderOrder=5;m.scale.setScalar([.95,1.25,.9][i]);this.scene.add(m);return m}
   /** Círculo mágico no chão (gira, cresce e some). */
   circle(pos,color,size,life=.7,{spin=1.5,grow=.25,y=.06}={}){const m=this.decalMesh(this.circleTex,color,size);m.position.set(pos.x,pos.y+y,pos.z);
     this.add(m,life,(k,dt)=>{m.rotation.y+=dt*spin;m.scale.setScalar(size*(1+grow*k)*(k<.15?k/.15:1));m.material.opacity=k<.15?k/.15:1-Math.pow((k-.15)/.85,2)})}
@@ -43,7 +53,8 @@ export class SpellFX{
 
   // ---------- conjuração ----------
   castStart(i,W,P){
-    const s=SPELLS[i],feet=P.pos;
+    const s=SPELLS[i],feet=P.pos,kind=KINDS[i],o=W.origin(kind,V());
+    this.sprite(kind,o,[.75,.9,.8,1.1][i],s.delay+.18,{spin:[4,0,2,-2][i],grow:.8,peak:.75,follow:v=>W.origin(kind,v)});
     if(i===0){this.circle(feet,s.col,2.2,.55);this.converge(W,s,18)}
     if(i===1){this.circle(feet,s.col,2.4,.7,{spin:-2});const hand=W.origin('fire',V());for(let k=0;k<26;k++){const a=k/26*TAU;this.glow.emit(hand.x+Math.cos(a)*.35,hand.y+(Math.random()-.5)*.2,hand.z+Math.sin(a)*.35,-Math.sin(a)*1.6,1.2,Math.cos(a)*1.6,k%2?s.col:s.c2,.22,.4,0,2)}}
     if(i===2){this.circle(feet,s.col,2.3,.6,{spin:2.5});this.converge(W,s,22,.9);for(let k=0;k<10;k++){const o=W.origin('ice',V()),v=rd().multiplyScalar(1.2);this.glow.emit(o.x,o.y,o.z,v.x,v.y,v.z,0xffffff,.12,.6,0,1)}}
@@ -58,16 +69,17 @@ export class SpellFX{
     else{mesh=new THREE.Mesh(this.geo.sphere,new THREE.MeshBasicMaterial({color:new THREE.Color(s.c2).multiplyScalar(i===1?2.2:2.6)}));mesh.scale.setScalar(i===1?.28:.18)}
     mesh.position.copy(origin);this.scene.add(mesh);
     const L=this.lights.get();if(L){L.busy=true;L.l.color.set(s.col);L.l.intensity=i===1?22:12;L.l.position.copy(origin)}
-    this.projectiles.push({mesh,i,vel:dir.clone().multiplyScalar(s.spd),life:1.9,L,target,t:0,roll:0});
+    this.projectiles.push({mesh,i,vel:dir.clone().multiplyScalar(s.spd),life:1.9,L,target,t:0,roll:0,spr:this.projSprite(i)});
     this.burst(origin,i===1?30:20,[s.col,s.c2],{speed:2.5,size:.25,life:.35,grav:0,drag:3});
   }
 
   // ---------- atualização ----------
-  update(dt,t,{groundAt,dummies,colliders,player,onHit}){
+  update(dt,t,{groundAt,dummies,colliders,player,onHit,onSelf}){
     for(let k=this.items.length-1;k>=0;k--){const it=this.items[k];it.t+=dt;const kk=clamp(it.t/it.life,0,1);it.update(kk,dt);if(kk>=1){this.scene.remove(it.obj);it.obj.traverse?.(o=>{if(o.material&&o.material!==this.iceMat)o.material.dispose()});this.items.splice(k,1)}}
     for(let k=this.projectiles.length-1;k>=0;k--){const p=this.projectiles[k],s=SPELLS[p.i],pos=p.mesh.position;p.t+=dt;p.life-=dt;
       if(p.i===0&&p.target){const want=V().set(p.target.x,p.target.y+1.45,p.target.z).sub(pos).normalize().multiplyScalar(s.spd);p.vel.lerp(want,1-Math.exp(-4*dt))}
       pos.addScaledVector(p.vel,dt);if(p.L)p.L.l.position.copy(pos);
+      p.spr.position.copy(pos);if(p.i===0)p.spr.material.rotation+=dt*9;if(p.i===1){p.spr.scale.setScalar(1.25*(1+Math.sin(t*37)*.08));p.spr.position.y+=.08}
       const dirN=V().copy(p.vel).normalize();
       if(p.i===0){for(let j=0;j<2;j++){const a=p.t*18+j*Math.PI,side=V().crossVectors(dirN,V().set(0,1,0)).normalize(),up=V().crossVectors(side,dirN);const off=side.multiplyScalar(Math.cos(a)*.22).add(up.multiplyScalar(Math.sin(a)*.22));this.glow.emit(pos.x+off.x,pos.y+off.y,pos.z+off.z,0,0,0,j?s.col:s.c2,.16,.45)}
         this.glow.emit(pos.x,pos.y,pos.z,0,0,0,s.col,.55,.12);p.mesh.scale.setScalar(.18*(1+Math.sin(t*30)*.12))}
@@ -78,19 +90,23 @@ export class SpellFX{
       let hit=null,end=p.life<=0||pos.y<groundAt(pos.x,pos.z)+.05;
       for(const d of dummies)if(Math.hypot(pos.x-d.x,pos.z-d.z)<.7&&pos.y>d.y+.3&&pos.y<d.y+2.6){hit=d;end=true;break}
       if(!end&&pos.y<player.y+7)for(const c of colliders){if(c.r>1.2&&!c.tree&&Math.hypot(pos.x-c.x,pos.z-c.z)<c.r-.2){end=true;break}}
-      if(end){this.impact(p,pos.clone(),hit,groundAt,onHit);this.scene.remove(p.mesh);if(p.mesh.material!==this.iceMat)p.mesh.material.dispose();this.projectiles.splice(k,1)}}
+      if(end){this.impact(p,pos.clone(),hit,groundAt,onHit,player,onSelf);this.scene.remove(p.mesh);this.scene.remove(p.spr);p.spr.material.dispose();if(p.mesh.material!==this.iceMat)p.mesh.material.dispose();this.projectiles.splice(k,1)}}
     // escudo ativo
     if(this.shieldT>0){this.shieldT-=dt;const u=this.shield.material.uniforms,on=Math.min(1,(this.shieldDur-this.shieldT)*5),off=Math.min(1,this.shieldT*2.5);
       u.t.value=t;u.op.value=on*off;this.shield.position.set(player.x,player.y+1.05,player.z);this.shield.rotation.y+=dt*.6;this.shield.scale.setScalar(.6+.4*on+(1-off)*.3);
       this.shieldRing.visible=true;this.shieldRing.position.set(player.x,player.y+.07,player.z);this.shieldRing.rotation.y-=dt*1.2;this.shieldRing.material.opacity=on*off*.9;
       for(let j=0;j<3;j++){const a=t*2.4+j*TAU/3;this.glow.emit(player.x+Math.cos(a)*1.25,player.y+.6+Math.sin(t*3+j)*.4,player.z+Math.sin(a)*1.25,0,.2,0,j?0xb48cff:0xffffff,.2,.35)}
-      if(this.shieldT<=0){this.shield.visible=false;this.shieldRing.visible=false;this.burst(V().set(player.x,player.y+1,player.z),60,[0xb48cff,0xe8dcff],{speed:5,size:.3,life:.7})}}
+      if(this.shieldT<=0){this.shield.visible=false;this.shieldRing.visible=false;this.sprite('shield',V().set(player.x,player.y+1.05,player.z),3.6,.6,{spin:2,grow:.6,peak:.15});this.burst(V().set(player.x,player.y+1,player.z),60,[0xb48cff,0xe8dcff],{speed:5,size:.3,life:.7})}}
   }
-  startShield(dur,player){this.shieldT=this.shieldDur=dur;this.shield.visible=true}
+  startShield(dur,player){this.shieldT=this.shieldDur=dur;this.shield.visible=true;if(player)this.sprite('shield',V().set(player.x,player.y+1.05,player.z),3.2,.55,{spin:-2,grow:.7,peak:.25})}
+  /** Escudo absorve dano: pulso visual. */
+  absorb(player){this.shieldT=Math.max(this.shieldT,.4);this.sprite('shield',V().set(player.x,player.y+1.05,player.z),2.9,.35,{grow:.3,peak:.2,op:.8});this.burst(V().set(player.x,player.y+1.1,player.z),24,[0xb48cff,0xffffff],{speed:3,size:.22,life:.4})}
 
   // ---------- impacto ----------
-  impact(p,pos,hit,groundAt,onHit){
+  impact(p,pos,hit,groundAt,onHit,player,onSelf){
     const s=SPELLS[p.i],gy=groundAt(pos.x,pos.z),ground=V().set(pos.x,gy,pos.z);
+    this.sprite(KINDS[p.i],p.i===2?V().set(pos.x,gy+1,pos.z):pos,[1.7,3.4,2.6][p.i],[.45,.55,.6][p.i],{spin:[5,0,1][p.i],grow:.75,peak:.18,op:[.75,1,1][p.i]});
+    if(p.i===1&&player&&onSelf){const d=Math.hypot(player.x-pos.x,player.z-pos.z);if(d<2.4&&Math.abs(player.y-pos.y)<3)onSelf(Math.round(14*(1-d/2.4))+4,pos)}
     if(p.L){p.L.busy=false}
     if(p.i===0){this.flash(pos,s.col,40);this.shock(pos,s.col,1.4,.35,{flat:false});this.shock(V().set(pos.x,gy+.08,pos.z),s.col,2.2,.5);this.burst(pos,50,[s.col,s.c2,0xffffff],{speed:5,size:.32,life:.6});this.circle(ground,s.col,1.6,.6,{spin:3})}
     if(p.i===1){this.flash(pos,0xff8a30,110,.5);

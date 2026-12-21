@@ -53,7 +53,8 @@ ctx.smoke=new Particles(scene,{max:900,additive:false,soft:.55});
 ctx.lights=new LightPool(scene,5);
 
 /* ---------- estado ---------- */
-const P={pos:new THREE.Vector3(),vel:new THREE.Vector3(),vy:0,ground:true,yaw:0,hp:100,mp:100,cds:[0,0,0,0],lock:0};
+const P={pos:new THREE.Vector3(),vel:new THREE.Vector3(),vy:0,ground:true,yaw:0,hp:100,mp:100,cds:[0,0,0,0],lock:0,lv:1,xp:0,hurtCd:0,calm:0,dead:0};
+const xpNeed=lv=>60+lv*40;
 const cam={yaw:0,pitch:.2,dist:6.4,tx:0,ty:0,tz:0,cy:0,cd:3.2,cp:.05,side:0};
 let W,fx,hud,started=false,pending=[];
 
@@ -75,16 +76,28 @@ async function build(){
 /* ---------- magias ---------- */
 const KIND=['orb','fire','ice','shield'];
 function cast(i){
-  const s=SPELLS[i];if(!started||P.cds[i]>0||P.mp<s.cost||P.lock>0)return;
+  const s=SPELLS[i];if(!started||P.dead||P.cds[i]>0||P.mp<s.cost||P.lock>0)return;
   P.mp-=s.cost;P.cds[i]=s.cd;P.lock=s.pose*.55;hud.showSpell(s);
-  if(i===3){W.startCast('shield',s.pose);fx.castStart(3,W,P);pending.push({t:s.delay,fn:()=>fx.startShield(s.dur)});return}
+  if(i===3){W.startCast('shield',s.pose);fx.castStart(3,W,P);pending.push({t:s.delay,fn:()=>fx.startShield(s.dur,P.pos)});return}
   const fwd=new THREE.Vector3(-Math.sin(cam.yaw),0,-Math.cos(cam.yaw));let best=null,bs=-1;
   for(const d of ctx.dummies){const v=new THREE.Vector3(d.x-P.pos.x,0,d.z-P.pos.z),dist=v.length();if(dist>40)continue;v.normalize();const dot=v.dot(fwd);if(dot>.8&&dot-dist*.004>bs){bs=dot-dist*.004;best=d}}
   P.yaw=best?Math.atan2(best.x-P.pos.x,best.z-P.pos.z):Math.atan2(fwd.x,fwd.z);W.root.rotation.y=P.yaw;
   W.startCast(KIND[i],s.pose);fx.castStart(i,W,P);
   pending.push({t:s.delay,fn:()=>{const o=W.origin(KIND[i],new THREE.Vector3());const dir=best?new THREE.Vector3(best.x,best.y+1.45,best.z).sub(o).normalize():new THREE.Vector3(Math.sin(P.yaw),.02,Math.cos(P.yaw)).normalize();fx.launch(i,o,dir,best)}});
 }
-function onHit(d,val,crit,s,vel){d.flash=1;const l=Math.hypot(vel.x,vel.z)||1,k=s.id==='fire'?5:3;d.vx+=vel.x/l*k;d.vz+=vel.z/l*k;hud.damage(new THREE.Vector3(d.x+(Math.random()-.5)*.6,d.y+2.4,d.z),val,crit,s.col)}
+function onHit(d,val,crit,s,vel){d.flash=1;const l=Math.hypot(vel.x,vel.z)||1,k=s.id==='fire'?5:3;d.vx+=vel.x/l*k;d.vz+=vel.z/l*k;hud.damage(new THREE.Vector3(d.x+(Math.random()-.5)*.6,d.y+2.4,d.z),val,crit,s.col);gainXp(Math.ceil(val/2))}
+/* ---------- progressão ---------- */
+function gainXp(n){P.xp+=n;while(P.xp>=xpNeed(P.lv)){P.xp-=xpNeed(P.lv);P.lv++;P.hp=100;P.mp=100;hud.levelUp(P.lv);
+  fx.sprite('orb',new THREE.Vector3(P.pos.x,P.pos.y+1,P.pos.z),3.4,.9,{spin:3,grow:.8,peak:.2});fx.circle(P.pos,0xffd36a,3.4,1.2,{spin:2});
+  for(let k=0;k<70;k++){const a=Math.random()*6.3;ctx.glow.emit(P.pos.x+Math.cos(a)*.9,P.pos.y+.1,P.pos.z+Math.sin(a)*.9,Math.cos(a)*.6,3+Math.random()*3,Math.sin(a)*.6,k%2?0xffd36a:0xfff6d0,.22,1,0,1.2)}}}
+/* ---------- dano no jogador (ponto de integração para inimigos e armadilhas) ---------- */
+function damagePlayer(n,from){if(!started||P.dead||P.hurtCd>0)return;P.calm=0;
+  if(fx.shieldT>0){fx.absorb(P.pos);return}
+  P.hp=Math.max(0,P.hp-n);P.hurtCd=.5;W.hurt();ctx.shake=Math.max(ctx.shake,.3);hud.damage(new THREE.Vector3(P.pos.x,P.pos.y+2.2,P.pos.z),'-'+n,false,0xff4a4a);hud.flashHurt();
+  if(from){const dx=P.pos.x-from.x,dz=P.pos.z-from.z,l=Math.hypot(dx,dz)||1;P.vel.x+=dx/l*6;P.vel.z+=dz/l*6;P.vy=Math.max(P.vy,3.5);P.ground=false}
+  if(P.hp<=0){P.dead=1;W.defeat(true);hud.defeat(true)}}
+function respawn(){const [sx,sz]=layout.at(-6,-3.5);P.pos.set(sx,ctx.groundAt(sx,sz),sz);P.vel.set(0,0,0);P.hp=100;P.mp=100;P.dead=0;W.defeat(false);hud.defeat(false);
+  fx.circle(P.pos,0x8fe9ff,3,1.2);for(let k=0;k<50;k++){const a=Math.random()*6.3;ctx.glow.emit(P.pos.x+Math.cos(a)*.8,P.pos.y+.1,P.pos.z+Math.sin(a)*.8,0,2+Math.random()*2.5,0,k%2?0x8fe9ff:0xffffff,.2,.9,0,1)}}
 
 /* ---------- entrada ---------- */
 const keys=new Set(),joy={x:0,y:0,id:null};let wantJump=false,drag=null;
@@ -113,26 +126,27 @@ function update(dt){
   fwd.set(-Math.sin(cam.yaw),0,-Math.cos(cam.yaw));right.set(Math.cos(cam.yaw),0,-Math.sin(cam.yaw));
   dir.set(0,0,0).addScaledVector(fwd,mz).addScaledVector(right,mx);const mag=Math.min(1,dir.length());if(mag>.05)dir.normalize();
   const run=keys.has('ShiftLeft')||keys.has('ShiftRight')||Math.hypot(joy.x,joy.y)>.92;
-  const spd=(run?8.5:4.4)*mag*(P.lock>0?.35:1),k=1-Math.exp(-(P.ground?12:3)*dt);
+  if(P.dead){mx=mz=0;dir.set(0,0,0)}
+  const spd=(run?8.5:4.4)*mag*(P.lock>0?.35:1)*(P.dead?0:1),k=1-Math.exp(-(P.ground?12:3)*dt);
   P.vel.x=lerp(P.vel.x,dir.x*spd,k);P.vel.z=lerp(P.vel.z,dir.z*spd,k);
-  if(mag>.05&&P.lock<=0)P.yaw=Math.atan2(dir.x,dir.z);
+  if(mag>.05&&P.lock<=0&&!P.dead)P.yaw=Math.atan2(dir.x,dir.z);
   W.root.rotation.y+=wrapAngle(P.yaw-W.root.rotation.y)*(1-Math.exp(-14*dt));
   P.pos.x+=P.vel.x*dt;P.pos.z+=P.vel.z*dt;
   for(const c of ctx.colliders){const dx=P.pos.x-c.x,dz=P.pos.z-c.z,d=Math.hypot(dx,dz),m=c.r+.45;if(d<m&&d>1e-5){P.pos.x=c.x+dx/d*m;P.pos.z=c.z+dz/d*m}}
   const rr=Math.hypot(P.pos.x,P.pos.z);if(rr>170){P.pos.x*=170/rr;P.pos.z*=170/rr}
   const gy=ctx.groundAt(P.pos.x,P.pos.z);
-  if((keys.has('Space')||wantJump)&&P.ground&&started){P.vy=7;P.ground=false;for(let i=0;i<14;i++){const a=Math.random()*6.3;ctx.glow.emit(P.pos.x,P.pos.y+.1,P.pos.z,Math.cos(a)*2,.6,Math.sin(a)*2,0x9fd8ff,.22,.5,0,3)}}
+  if((keys.has('Space')||wantJump)&&P.ground&&started&&!P.dead){P.vy=7;P.ground=false;for(let i=0;i<14;i++){const a=Math.random()*6.3;ctx.glow.emit(P.pos.x,P.pos.y+.1,P.pos.z,Math.cos(a)*2,.6,Math.sin(a)*2,0x9fd8ff,.22,.5,0,3)}}
   wantJump=false;P.vy-=20*dt;P.pos.y+=P.vy*dt;
   if(P.pos.y<=gy){if(!P.ground&&P.vy<-4){W.land(-P.vy);for(let i=0;i<16;i++){const a=Math.random()*6.3;ctx.smoke.emit(P.pos.x,gy+.1,P.pos.z,Math.cos(a)*2.2,.3,Math.sin(a)*2.2,0xd8cdb4,.5,.6,0,3,1.5)}}P.pos.y=gy;P.vy=0;P.ground=true}
   else if(P.pos.y>gy+.08)P.ground=false;
   W.root.position.copy(P.pos);
   const sp=Math.hypot(P.vel.x,P.vel.z);
-  P.mp=Math.min(100,P.mp+dt*7);for(let i=0;i<4;i++)P.cds[i]=Math.max(0,P.cds[i]-dt);P.lock-=dt;
+  P.mp=Math.min(100,P.mp+dt*7);P.hurtCd-=dt;P.calm+=dt;if(P.calm>4&&!P.dead)P.hp=Math.min(100,P.hp+dt*4);if(P.dead){P.dead+=dt;if(P.dead>3.6)respawn()}for(let i=0;i<4;i++)P.cds[i]=Math.max(0,P.cds[i]-dt);P.lock-=dt;
   for(let i=pending.length-1;i>=0;i--){pending[i].t-=dt;if(pending[i].t<=0){const f=pending[i].fn;pending.splice(i,1);f()}}
   W.update(dt,T,{speed:sp,run,grounded:P.ground});
   W.origin('orb',tv);if(Math.random()<dt*(sp>1?22:7))ctx.glow.emit(tv.x+(Math.random()-.5)*.2,tv.y+(Math.random()-.5)*.2,tv.z+(Math.random()-.5)*.2,(Math.random()-.5)*.4,.4+Math.random()*.4,(Math.random()-.5)*.4,Math.random()<.5?0x7fdcff:0xb48cff,.11,.9,0,1);
   W.aura.getWorldPosition(tv);if(Math.random()<dt*14){const a=Math.random()*6.3;ctx.glow.emit(tv.x+Math.cos(a)*.16,tv.y,tv.z+Math.sin(a)*.16,-Math.sin(a)*.8,.5,Math.cos(a)*.8,Math.random()<.6?0x6fd3ff:0xb48cff,.09,.6,0,2)}
-  fx.update(dt,T,{groundAt:ctx.groundAt,dummies:ctx.dummies,colliders:ctx.colliders,player:P.pos,onHit});
+  fx.update(dt,T,{groundAt:ctx.groundAt,dummies:ctx.dummies,colliders:ctx.colliders,player:P.pos,onHit,onSelf:(n,from)=>damagePlayer(n,from)});
   ctx.lights.update(dt);
   for(const d of ctx.dummies){d.vx+=(-40*d.tx-5*d.vx)*dt;d.vz+=(-40*d.tz-5*d.vz)*dt;d.tx+=d.vx*dt*.25;d.tz+=d.vz*dt*.25;
     const inv=tv.set(d.tx,0,d.tz).applyAxisAngle(THREE.Object3D.DEFAULT_UP,-d.root.rotation.y);d.piv.rotation.x=clamp(inv.z,-.5,.5);d.piv.rotation.z=-clamp(inv.x,-.5,.5);
@@ -180,4 +194,4 @@ function start(d){
   requestAnimationFrame(frame);
 }
 build().then(()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})}).catch(e=>{console.error(e);say('Erro ao montar o mundo: '+e.message)});
-window.__game={P,cam,cast,begin,keys,ctx,renderer,perf,get W(){return W}};
+window.__game={P,cam,cast,begin,keys,ctx,renderer,perf,damagePlayer,gainXp,get W(){return W},get fx(){return fx}};

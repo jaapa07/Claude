@@ -64,3 +64,19 @@ body:not(.playing) .hud{opacity:0;pointer-events:none!important}
 @media (pointer:coarse){#joy,#jump{display:block}#tip{display:none}}
 @media (max-width:600px){#map{width:100px;height:100px}.sk{width:52px;height:52px}#me .pic{width:48px;height:48px}#me b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){#start,.bar i,.hud{transition:none}}
+
+/* experiência, nível, dano e derrota */
+.xpbar{height:5px;margin-top:5px;border-radius:3px;background:#0b0d22;border:1px solid rgba(244,194,90,.45);overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#c98a1e,#ffe08a);box-shadow:0 0 6px #ffd36a;transition:width .25s}
+#me .lv{font-size:10px;line-height:.95}
+#banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.9);z-index:6;pointer-events:none;opacity:0;transition:opacity .35s,transform .35s;text-align:center;
+  font:800 42px/1.1 Cinzel,serif;color:#fff3cf;text-shadow:0 0 18px rgba(255,200,90,.85),0 3px 2px #000;letter-spacing:.04em}
+#banner small{display:block;font:700 16px/1.4 Nunito,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffd36a}
+#banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#banner.dead{color:#ffd9d9;text-shadow:0 0 18px rgba(255,60,60,.7),0 3px 2px #000}
+#banner.dead small{color:#ff9a9a}
+#vign{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(200,0,0,.55))}
+body.hurt #vign{animation:hurt .5s ease-out}
+body.down #vign{opacity:.55;transition:opacity 1s;background:radial-gradient(ellipse at center,rgba(20,0,10,.15) 30%,rgba(40,0,20,.75))}
+@keyframes hurt{0%{opacity:1}100%{opacity:0}}
+.dmg.self{color:#ff5a5a!important}

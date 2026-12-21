@@ -27,6 +27,10 @@ copie `node_modules/three` para `vendor/three` e troque os dois caminhos do impo
 | Câmera | arrastar, roda = zoom, Q/E | arrastar |
 | Painel de desempenho | P | — |
 
+Acertar os bonecos de treino dá experiência (barra dourada sob a mana); ao subir de nível, vida e mana enchem.
+A vida regenera depois de 4 s sem dano. Uma bola de fogo que explode a menos de 2,4 m do mago também o fere; o escudo absorve o dano.
+Com a vida em zero, o mago cai e volta à praça depois de alguns segundos.
+
 ## Estrutura
 
 ```
@@ -34,6 +38,9 @@ mago-3d/
 ├── index.html                 HUD (HTML), tela inicial, importmap
 ├── css/hud.css                visual da interface (molduras azul/ouro, barras, slots, minimapa)
 ├── docs/README.md             este documento
+├── assets/textures/vfx/       sprites do kit RPG Arcano (arcano, fogo, gelo, escudo), originais 512 px
+├── tools/                     ferramentas: embed_vfx.py, exporter.js + export_assets.cjs, visualizar_assets.html
+├── build/                     (gerado, fora do git) RPG_Arcano_assets/ e o ZIP com .glb e .png
 └── src/
     ├── main.js                renderizador, pós-processamento, loop, entrada, câmera, combate
     ├── core/                  utilitários reaproveitáveis (sem conteúdo de jogo)
@@ -50,6 +57,7 @@ mago-3d/
     │   ├── environment/       layout (mapa/alturas), terrain, sky, mountains (+lago/cachoeira), vegetation
     │   ├── props/props.js     postes, cercas, barris, caixotes, bancos, floreiras, estandartes, cristais, bonecos
     │   └── fx/spells.js       definição das 4 magias + efeitos (conjuração, trajeto, impacto)
+    │       fx/vfxSprites.js   GERADO: sprites do kit embutidos (data URI, 256 px)
     └── ui/hud.js              barras, recargas, minimapa, números de dano
 ```
 
@@ -97,6 +105,34 @@ Para um modelo rigado, crie `characters/wizardGltf.js` que carregue o GLB com `G
 Para manter a direção de arte, aplique `toon()` de `core/materials.js` aos materiais importados e
 `addOutlines(root)`.
 
+### Sprites de efeito do kit
+
+Os PNGs de `assets/textures/vfx/` viram `src/assets/fx/vfxSprites.js` (data URI de 256 px, assim funcionam dentro do artefato e sem servidor de arquivos).
+Para trocar um efeito, substitua o PNG (mesmo nome) e rode `python3 tools/embed_vfx.py`.
+No código, `SpellFX.sprite(tipo, posição, tamanho, duração, {spin, grow, peak, op, follow})` cria um billboard aditivo temporário.
+
+### Dano, nível e derrota (pontos de integração para inimigos)
+
+- `damagePlayer(n, origem)` em `main.js`: aplica dano (o escudo absorve), empurra o mago, toca a animação de dano e, com a vida em zero, a de derrota e o renascimento.
+- `gainXp(n)`: experiência; a curva está em `xpNeed(nível)`.
+- No mago: `W.hurt()` (recuo e brilho vermelho) e `W.defeat(true|false)` (cai de costas / levanta).
+Um inimigo só precisa chamar `damagePlayer` ao acertar e entrar em `ctx.dummies` (ou numa lista própria) para receber as magias.
+
+### Exportar os assets (.glb e .png)
+
+```bash
+cd mago-3d
+python3 -m http.server 8765
+```
+
+Em outro terminal (requer Node e Playwright):
+
+```bash
+node tools/export_assets.cjs http://localhost:8765/
+```
+
+Isso gera `build/RPG_Arcano_assets/` (modelos, texturas e vfx). Para conferir os modelos, abra `http://localhost:8765/tools/visualizar_assets.html`.
+
 ### Adicionar uma magia
 
 1. Acrescente a definição em `SPELLS` (`fx/spells.js`): `id, name, key, mana, cd, dmg, color, pose`.
@@ -120,11 +156,14 @@ Para manter a direção de arte, aplique `toon()` de `core/materials.js` aos mat
 - Praça: piso de pedras irregulares, anel decorativo, fonte octogonal com escudos, dois níveis, cascatas, cristal flutuante, respingos e névoa; canteiros, bancos, postes.
 - Vila: 10 casas enxaimel (telhados azul/vermelho/roxo, janelas com floreiras, portas em arco, chaminés), mercado com barracas listradas, moinho, avenida com estandartes até a escadaria, castelo com torres e ameias.
 - Ambiente: céu com nuvens, montanhas com neve, lago com píer, cachoeira com névoa, árvores variadas, flores e grama.
-- 4 magias com conjuração, trajeto e impacto próprios; escudo com bolha hexagonal e quebra ao final.
+- 4 magias com conjuração, trajeto e impacto próprios, usando os sprites do kit (brilho na mão, núcleo do projétil, clarão de impacto) junto com partículas, luzes e decalques; escudo com bolha hexagonal, absorção de dano e quebra ao final.
+- Animações procedurais de parado, andar, correr, pular, conjurar (4 poses), dano e derrota; nível e experiência no HUD.
+- Exportação: 19 modelos .glb, texturas .png e os sprites de efeito em `build/RPG_Arcano_assets.zip`.
 - HUD redesenhado mantendo vida, mana, recargas, minimapa, dicas e controles de toque.
 
 **Precisa de produção artística (fora do alcance procedural):**
-- Modelo do mago esculpido e rigado em `.glb` com animações reais (o atual é montado com primitivas e animado proceduralmente).
+- Modelo do mago esculpido e rigado em `.glb` com animações reais. O `.glb` exportado é estático (sem esqueleto); as animações atuais existem só em código.
+- Folhas de animação (flipbook) para os efeitos: os sprites do kit são estáticos; o movimento vem de escala, rotação e partículas.
 - Texturas pintadas à mão (atlas) para telhados, paredes, pedras e tecidos; ícones finais das magias e retrato do personagem.
 - Modelos dedicados de fonte, castelo e casas com silhuetas mais orgânicas (hoje são primitivas compostas).
 - Áudio (música ambiente, passos, magias, impactos) — ainda não há som.

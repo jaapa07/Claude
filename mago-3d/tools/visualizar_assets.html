@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>RPG Arcano — vitrine de modelos .glb</title>
+<style>html,body{margin:0;height:100%;background:#1a1d3a;color:#fff;font:14px system-ui}#i{position:fixed;left:12px;top:10px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><div id="i">Carregando modelos de build/RPG_Arcano_assets/modelos…</div>
+<script type="module">
+// Vitrine: carrega os .glb exportados por tools/export_assets.cjs com GLTFLoader e mostra lado a lado.
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const R=new THREE.WebGLRenderer({antialias:true});R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x9fc8e8);S.add(new THREE.HemisphereLight(0xffffff,0x557744,1.6));const sun=new THREE.DirectionalLight(0xfff0d0,2.4);sun.position.set(20,40,30);S.add(sun);
+const C=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,2000);const O=new OrbitControls(C,R.domElement);
+const base='../build/RPG_Arcano_assets/modelos/';
+const list=['personagens/aprendiz_arcano','arquitetura/casa_telhado_azul','arquitetura/casa_telhado_vermelho','arquitetura/casa_telhado_roxo','arquitetura/barraca_azul','arquitetura/barraca_vermelha','arquitetura/moinho','arquitetura/praca_e_fonte','arquitetura/castelo',
+ 'props/poste','props/barril','props/caixote','props/caixote_frutas','props/banco','props/floreira','props/estandarte','props/cristais_azuis','props/cristais_roxos','props/boneco_treino'];
+const L=new GLTFLoader();let x=0,tris=0;const info=[];
+for(const n of list){const g=await L.loadAsync(base+n+'.glb');const o=g.scene;const b=new THREE.Box3().setFromObject(o),sz=b.getSize(new THREE.Vector3());
+  const k=n.startsWith('props')||n.includes('personagens')?3:1;o.scale.setScalar(k);o.position.x=x+sz.x*k/2;x+=sz.x*k+2;S.add(o);o.traverse(m=>{if(m.isMesh)tris+=m.geometry.index?m.geometry.index.count/3:m.geometry.attributes.position.count/3});info.push(n)}
+window.__loaded=info.length;document.getElementById('i').textContent=`${info.length} modelos · ${(tris/1000).toFixed(0)} mil triângulos (props e personagem ampliados 3×)`;
+O.target.set(x/2,4,0);C.position.set(x/2,30,x*.55);O.update();
+(function f(){R.render(S,C);requestAnimationFrame(f)})();
+</script></body></html>

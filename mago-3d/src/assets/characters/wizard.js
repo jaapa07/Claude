@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {clamp,lerp,damp,R,TAU} from '../../core/util.js';
 import {toon,outlineMaterial,addOutlines} from '../../core/materials.js';
 import * as TX from '../../core/textures.js';
-const UP=new THREE.Vector3(0,1,0);
+const UP=new THREE.Vector3(0,1,0),RED=new THREE.Color(0xff2a2a);
 
 export function createWizard(ctx){
   const faceOpen=TX.face(),faceBlink=TX.face({blink:true});[faceOpen,faceBlink].forEach(t=>{t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping});
@@ -105,6 +105,11 @@ export function createWizard(ctx){
   /** Ponto de saída da magia (orbe do cajado, ou a mão livre para o fogo). */
   W.origin=(kind,out)=>{root.updateMatrixWorld(true);return kind==='fire'?aura.getWorldPosition(out):W.orb.getWorldPosition(out)};
   W.land=v=>{W.squash=clamp(v/12,0,1)};
+  // dano e derrota
+  const tinted=Object.values(m).filter(x=>x.isMeshToonMaterial);tinted.forEach(x=>x.userData.e0=x.emissive.clone());
+  W.hurtT=0;W.down=0;W.downK=0;
+  W.hurt=()=>{W.hurtT=.45;W.cast=null};
+  W.defeat=on=>{W.down=on?1:0;W.cast=null};
   W.update=(dt,t,{speed,run,grounded})=>{
     const a=clamp(speed/4.5,0,1),air=!grounded;
     W.phase+=dt*(speed>.2?4.2+speed*1.05:0);
@@ -116,14 +121,20 @@ export function createWizard(ctx){
     if(kind==='ice'){aR=lerp(aR,-1.25,cst);staffX=1.05*cst;lean+=.12*cst}
     if(kind==='fire'){aL=lerp(aL,-1.6,cst);aR=lerp(aR,.35,cst);twist=-.35*cst;zL=lerp(zL,.05,cst)}
     if(kind==='shield'){aR=lerp(aR,-2.75,cst);zL=lerp(zL,1.2,cst);aL=lerp(aL,-.3,cst)}
+    // dano: recuo rápido; derrota: cai de costas com braços abertos
+    W.hurtT=Math.max(0,W.hurtT-dt);const hk=Math.sin(clamp(W.hurtT/.45,0,1)*Math.PI);
+    lean-=.42*hk;aL-=.6*hk;aR-=.3*hk;zL+=.5*hk;twist+=.25*hk;
+    W.downK=damp(W.downK,W.down,W.down?4.5:2.5,dt);const dk=W.downK;
+    if(dk>.001){lean=lerp(lean,-1.42,dk);aL=lerp(aL,-2.6,dk);aR=lerp(aR,-2.5,dk);zL=lerp(zL,.9,dk);zR=lerp(zR,-.9,dk);l0=lerp(l0,.35,dk);l1=lerp(l1,-.15,dk)}
+    const red=hk*.3;tinted.forEach(x=>x.emissive.copy(x.userData.e0).lerp(RED,red));
     W.legs[0].rotation.x=damp(W.legs[0].rotation.x,l0,18,dt);W.legs[1].rotation.x=damp(W.legs[1].rotation.x,l1,18,dt);
     W.arms[0].rotation.x=damp(W.arms[0].rotation.x,aL,16,dt);W.arms[1].rotation.x=damp(W.arms[1].rotation.x,aR,20,dt);
     W.arms[0].rotation.z=damp(W.arms[0].rotation.z,zL,10,dt);W.arms[1].rotation.z=damp(W.arms[1].rotation.z,zR-(kind?.1*cst:0),10,dt);
     staff.rotation.x=-W.arms[1].rotation.x*.88+staffX;staff.rotation.z=-W.arms[1].rotation.z*.9;
     W.squash=Math.max(0,W.squash-dt*5);const sq=Math.sin(W.squash*Math.PI)*.12;
     body.scale.set(1+sq*.5,1-sq,1+sq*.5);
-    body.position.y=Math.abs(c)*.07*a+Math.sin(t*2.2)*.008*(1-a);
-    body.rotation.x=damp(body.rotation.x,lean-(kind?.05*cst:0),8,dt);body.rotation.z=s*.035*a;body.rotation.y=damp(body.rotation.y,twist,10,dt);
+    body.position.y=(Math.abs(c)*.07*a+Math.sin(t*2.2)*.008*(1-a))*(1-W.downK)+W.downK*.12;
+    body.rotation.x=damp(body.rotation.x,lean-(kind?.05*cst:0),W.down?6:12,dt);body.rotation.z=s*.035*a;body.rotation.y=damp(body.rotation.y,twist,10,dt);
     head.rotation.x=-body.rotation.x*.6+Math.sin(t*1.3)*.02;head.rotation.y=Math.sin(t*.7)*.08*(1-a)-body.rotation.y*.5;
     hair.rotation.x=Math.sin(W.phase*2)*.03*a;
     hat.rotation.x=-.13+Math.sin(W.phase*2)*.04*a-a*.06+(air?.1:0);hat.rotation.z=.07+Math.sin(t*1.7)*.02;
@@ -132,7 +143,7 @@ export function createWizard(ctx){
     const pulse=1+Math.sin(t*4)*.15+cst*1.6;m.orb.emissiveIntensity=2.6*pulse;W.light.intensity=3*pulse;
     // piscar
     W.blinkT-=dt;if(W.blinkT<=0){W.blinking=.13;W.blinkT=2+R()*4}
-    if(W.blinking>0){W.blinking-=dt;if(m.face.map!==faceBlink){m.face.map=faceBlink}}else if(m.face.map!==faceOpen){m.face.map=faceOpen}
+    if(W.blinking>0||W.downK>.5||hk>.3){W.blinking-=dt;if(m.face.map!==faceBlink){m.face.map=faceBlink}}else if(m.face.map!==faceOpen){m.face.map=faceOpen}
     // capa
     const p=capeG.attributes.position,b=W.capeBase,sw=clamp(speed/8,0,1)+(air?.5:0);
     for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],tt=-y;const wave=Math.sin(t*(5+sw*6)+tt*4.5+x*4)*.035*tt*(1+sw*2.5);

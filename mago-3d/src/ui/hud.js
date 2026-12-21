@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const $=id=>document.getElementById(id);
 export class Hud{
   constructor({spells,onCast,marks,colliders,paths,plazaR}){
-    this.spells=spells;this.hp=$('hp');this.mp=$('mp');this.sk=[...document.querySelectorAll('.sk')];this.name=$('spellName');this.dmg=[];this.perf=$('perf');
+    this.spells=spells;this.hp=$('hp');this.mp=$('mp');this.sk=[...document.querySelectorAll('.sk')];this.name=$('spellName');this.dmg=[];this.perf=$('perf');this.xp=$('xp');this.lv=document.querySelector('#me .lv');this.lvl=0;this.banner=$('banner');
     this.sk.forEach(b=>b.addEventListener('click',()=>onCast(+b.dataset.i)));
     const c=$('map').querySelector('canvas');this.mctx=c.getContext('2d');this.MS=c.width;this.scale=this.MS/2/110;
     this.base=document.createElement('canvas');this.base.width=this.base.height=this.MS;this.drawBase(marks,paths,plazaR);
@@ -24,6 +24,7 @@ export class Hud{
       if(m.type==='train'){g.fillStyle='#e23b2e';g.beginPath();g.arc(x,y,5,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}}}
   update(P,cam,spells){
     this.hp.firstElementChild.style.width=P.hp+'%';this.hp.lastElementChild.textContent=`${Math.round(P.hp)} / 100`;
+    this.xp.firstElementChild.style.width=(P.xp/(60+P.lv*40)*100).toFixed(1)+'%';if(this.lvl!==P.lv){this.lvl=P.lv;this.lv.innerHTML='Nv<br>'+P.lv}
     this.mp.firstElementChild.style.width=P.mp+'%';this.mp.lastElementChild.textContent=`${Math.floor(P.mp)} / 100`;
     this.sk.forEach((b,i)=>{const r=P.cds[i]/spells[i].cd;b.querySelector('.cd').style.setProperty('--p',r.toFixed(3));b.querySelector('.t').textContent=P.cds[i]>.95?Math.ceil(P.cds[i]):'';b.classList.toggle('no',P.mp<spells[i].cost)});
     const g=this.mctx,MS=this.MS,s=this.scale;g.clearRect(0,0,MS,MS);g.save();g.translate(MS/2,MS/2);g.rotate(cam.yaw);g.translate(-P.pos.x*s-MS/2,-P.pos.z*s-MS/2);g.drawImage(this.base,0,0);g.restore();
@@ -31,9 +32,14 @@ export class Hud{
     g.rotate(-(P.yaw-cam.yaw)+Math.PI);g.fillStyle='#ffd36a';g.strokeStyle='#2a1a05';g.lineWidth=3;g.beginPath();g.moveTo(0,-15);g.lineTo(10,11);g.lineTo(0,6);g.lineTo(-10,11);g.closePath();g.fill();g.stroke();g.restore();
     const n=this.north||(this.north=$('map').querySelector('.n'));if(n){n.style.left=(50+Math.sin(cam.yaw)*50)+'%';n.style.top=(50-Math.cos(cam.yaw)*50)+'%'}
   }
+  /** Faixa central (subiu de nível / derrota). */
+  say(html,cls,ms){const b=this.banner;b.innerHTML=html;b.className='on '+cls;clearTimeout(this.bt);if(ms)this.bt=setTimeout(()=>b.className='',ms)}
+  levelUp(lv){this.say(`<small>Subiu de nível!</small>Nível ${lv}`,'lvup',2200)}
+  defeat(on){if(on)this.say('<small>Você foi derrotado</small>Retornando à praça…','dead');else this.banner.className='';document.body.classList.toggle('down',on)}
+  flashHurt(){document.body.classList.remove('hurt');void document.body.offsetWidth;document.body.classList.add('hurt')}
   showSpell(s){this.name.textContent=s.name;this.name.style.setProperty('--c','#'+new THREE.Color(s.col).getHexString());this.name.style.opacity=1;clearTimeout(this.nt);this.nt=setTimeout(()=>this.name.style.opacity=0,700);
     const b=this.sk[SPELLS_INDEX(this.spells,s)];if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),250)}}
-  damage(pos,val,crit,color){const e=document.createElement('div');e.className='dmg';e.textContent=crit?val+'!':val;e.style.setProperty('--c','#'+new THREE.Color(color).getHexString());if(crit)e.style.fontSize='32px';document.body.appendChild(e);this.dmg.push({e,pos:pos.clone(),t:0})}
+  damage(pos,val,crit,color){const e=document.createElement('div');e.className='dmg';e.textContent=crit?val+'!':val;if(typeof val==='string')e.classList.add('self');e.style.setProperty('--c','#'+new THREE.Color(color).getHexString());if(crit)e.style.fontSize='32px';document.body.appendChild(e);this.dmg.push({e,pos:pos.clone(),t:0})}
   tick(dt,camera){for(let i=this.dmg.length-1;i>=0;i--){const o=this.dmg[i];o.t+=dt;o.pos.y+=dt*1.2;this.v.copy(o.pos).project(camera);
     if(o.t>1.1||this.v.z>1){o.e.remove();this.dmg.splice(i,1);continue}
     o.e.style.left=((this.v.x+1)/2*innerWidth)+'px';o.e.style.top=((1-this.v.y)/2*innerHeight)+'px';o.e.style.opacity=Math.min(1,(1.1-o.t)*3);o.e.style.transform=`translate(-50%,-50%) scale(${1+Math.max(0,.2-o.t)*2})`}}
