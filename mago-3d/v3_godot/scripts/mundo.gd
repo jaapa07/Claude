@@ -9,6 +9,7 @@ var info: Dictionary = {}
 var alturas := PackedFloat32Array()
 var amostras := 561
 var origem := Vector2(-280, -280)
+var corpo: StaticBody3D
 
 
 func carregar() -> void:
@@ -16,7 +17,10 @@ func carregar() -> void:
 	var h: Dictionary = info["alturas"]
 	amostras = int(h["amostras"])
 	origem = Vector2(h["origem"][0], h["origem"][1])
+	# abre espaço para as regiões e trilhas do Cenario (só troncos e pedras: as casas ficam)
+	info["colisores"] = (info["colisores"] as Array).filter(func(c): return float(c["r"]) > 2.5 or not Cenario.limpo(c["x"], c["z"], false))
 	alturas = FileAccess.get_file_as_bytes(BASE + str(h["arquivo"])).to_float32_array()
+	_aplainar(Cenario.SANTUARIO, Cenario.NIVEL_SANTUARIO, 10.0, 12.5)
 	var cena: Node3D = (load(BASE + "mundo.glb") as PackedScene).instantiate()
 	cena.name = "Cenario"
 	add_child(cena)
@@ -24,6 +28,14 @@ func carregar() -> void:
 	_sombras(cena)
 	_vegetacao()
 	_colisao()
+
+
+## Nivela o chão em volta de `c` (plataforma do Santuário).
+func _aplainar(c: Vector2, nivel: float, r0: float, r1: float) -> void:
+	for z in range(int(c.y - r1) - 1, int(c.y + r1) + 2):
+		for x in range(int(c.x - r1) - 1, int(c.x + r1) + 2):
+			var k := (z - int(origem.y)) * amostras + x - int(origem.x)
+			alturas[k] = lerpf(nivel, alturas[k], smoothstep(r0, r1, Vector2(x, z).distance_to(c)))
 
 
 ## Altura do chão caminhável (interpolação bilinear da grade de 1 m).
@@ -63,8 +75,12 @@ func _vegetacao() -> void:
 		mm.use_colors = true
 		mm.mesh = mi.mesh
 		mm.instance_count = n
+		var baixa := nome in ["grama", "flores"]
 		for k in n:
 			var o := k * 19
+			if Cenario.limpo(dados[o + 12], dados[o + 14], baixa):
+				mm.set_instance_transform(k, Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), Vector3(dados[o + 12], -50, dados[o + 14])))
+				continue
 			var base := Basis(Vector3(dados[o], dados[o + 1], dados[o + 2]), Vector3(dados[o + 4], dados[o + 5], dados[o + 6]), Vector3(dados[o + 8], dados[o + 9], dados[o + 10]))
 			mm.set_instance_transform(k, Transform3D(base, Vector3(dados[o + 12], dados[o + 13], dados[o + 14])))
 			mm.set_instance_color(k, Color(dados[o + 16], dados[o + 17], dados[o + 18]))
@@ -73,7 +89,9 @@ func _vegetacao() -> void:
 		mmi.multimesh = mm
 		var mat := mi.get_active_material(0) as BaseMaterial3D
 		if mat:
-			mmi.material_override = Materiais.toon_de(mat, false, true)
+			var tm := Materiais.toon_de(mat, false, true)
+			tm.set_shader_parameter("vento", {"grama": 0.16, "flores": 0.1, "arvore_copa": 0.012, "pinheiro_copa": 0.01, "arbusto": 0.03}.get(nome, 0.0))
+			mmi.material_override = tm
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if t["sombra"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if nome in ["grama", "flores"]:
 			mmi.visibility_range_end = 70.0  # grama e flores somem ao longe (desempenho)
@@ -84,7 +102,7 @@ func _vegetacao() -> void:
 
 
 func _colisao() -> void:
-	var corpo := StaticBody3D.new()
+	corpo = StaticBody3D.new()
 	corpo.name = "Colisao"
 	add_child(corpo)
 	var hm := HeightMapShape3D.new()
@@ -97,10 +115,20 @@ func _colisao() -> void:
 	cs.position = Vector3(origem.x + (amostras - 1) * 0.5, 0, origem.y + (amostras - 1) * 0.5)
 	corpo.add_child(cs)
 	for c in info["colisores"]:
-		var cil := CylinderShape3D.new()
-		cil.radius = float(c["r"])
-		cil.height = 30.0
-		var s := CollisionShape3D.new()
-		s.shape = cil
-		s.position = Vector3(c["x"], altura(c["x"], c["z"]), c["z"])
-		corpo.add_child(s)
+		_cilindro(c["x"], c["z"], float(c["r"]))
+
+
+## Obstáculo novo (peças do Cenario): segura o mago, as criaturas e as magias.
+func adicionar_colisor(x: float, z: float, r: float) -> void:
+	info["colisores"].append({"x": x, "z": z, "r": r})
+	_cilindro(x, z, r)
+
+
+func _cilindro(x: float, z: float, r: float) -> void:
+	var cil := CylinderShape3D.new()
+	cil.radius = r
+	cil.height = 30.0
+	var s := CollisionShape3D.new()
+	s.shape = cil
+	s.position = Vector3(x, altura(x, z), z)
+	corpo.add_child(s)

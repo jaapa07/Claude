@@ -16,6 +16,10 @@ var _sons := {}
 var _ultimo := {}
 var _calma: AudioStreamPlayer
 var _luta: AudioStreamPlayer
+var _mistico: AudioStreamPlayer
+## Nas regiões antigas toca a música do Santuário no lugar da de exploração.
+var mistico := false
+var _mix2 := 0.0
 var _mix := 0.0  # 0 = exploração, 1 = combate
 var _espera := 0.0
 
@@ -37,6 +41,7 @@ func _ready() -> void:
 		_tocadores.append(p)
 	_calma = _musica("musica_exploracao")
 	_luta = _musica("musica_batalha")
+	_mistico = _musica("musica_santuario")
 
 
 func _musica(nome: String) -> AudioStreamPlayer:
@@ -95,5 +100,11 @@ func _process(dt: float) -> void:
 		_luta.play()
 	elif _mix <= 0 and _luta.playing:
 		_luta.stop()
-	_calma.volume_db = linear_to_db(maxf(0.0001, vol_musica * cos(_mix * PI / 2) * 0.75))
+	_mix2 = move_toward(_mix2, 1.0 if mistico else 0.0, dt / 2.5)
+	if _mix2 > 0 and not _mistico.playing:
+		_mistico.play()
+	elif _mix2 <= 0 and _mistico.playing:
+		_mistico.stop()
+	_calma.volume_db = linear_to_db(maxf(0.0001, vol_musica * cos(_mix * PI / 2) * cos(_mix2 * PI / 2) * 0.75))
+	_mistico.volume_db = linear_to_db(maxf(0.0001, vol_musica * cos(_mix * PI / 2) * sin(_mix2 * PI / 2) * 0.75))
 	_luta.volume_db = linear_to_db(maxf(0.0001, vol_musica * sin(_mix * PI / 2) * 0.75))

@@ -34,8 +34,8 @@ func _rodar(main: Node, pasta: String, so: PackedStringArray) -> void:
 		var i: Inimigo = main.inimigos._novo(tipo, c)
 		i.corpo.rotation.y = PI * 0.88
 		main.jogador.global_position = c + Vector3(3.5, 0, 2.5) * esc
-		cam.global_position = c + Vector3(0.3, 1.9, 5.2 if tipo != "guardiao" else 8.6) * esc
-		cam.look_at(c + Vector3(0, 1.3 if tipo != "guardiao" else 2.1, 0) * esc)
+		cam.global_position = c + Vector3(0.3, 1.9, 5.2 if not i.chefe else 8.6) * esc
+		cam.look_at(c + Vector3(0, 1.3 if not i.chefe else 2.1, 0) * esc)
 		cam.current = true
 		i.d = i.d.duplicate()
 		i.d["vel"] = 0.0
@@ -48,8 +48,8 @@ func _rodar(main: Node, pasta: String, so: PackedStringArray) -> void:
 		# de frente para o rosto
 		main.jogador.visible = false
 		var f := (-i.corpo.global_basis.z.normalized()).rotated(Vector3.UP, 0.35)
-		cam.global_position = c + f * (5.0 if tipo != "guardiao" else 8.6) * esc + Vector3(0, 1.7, 0) * esc
-		cam.look_at(c + Vector3(0, 1.3 if tipo != "guardiao" else 2.1, 0) * esc)
+		cam.global_position = c + f * (5.0 if not i.chefe else 8.6) * esc + Vector3(0, 1.7, 0) * esc
+		cam.look_at(c + Vector3(0, 1.3 if not i.chefe else 2.1, 0) * esc)
 		await process_frame
 		await process_frame
 		await process_frame

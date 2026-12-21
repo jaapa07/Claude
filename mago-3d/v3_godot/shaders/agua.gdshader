@@ -13,13 +13,17 @@ uniform float opacidade = 0.86;
 void fragment() {
 	vec3 w = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec2 uv = w.xz * escala;
-	vec3 n1 = texture(ondas, uv + vec2(TIME * velocidade, TIME * velocidade * 0.6)).rgb;
-	vec3 n2 = texture(ondas, uv * 1.7 - vec2(TIME * velocidade * 0.8, -TIME * velocidade * 0.3)).rgb;
+	vec3 n1 = texture(ondas, uv * 1.9 + vec2(TIME * velocidade, TIME * velocidade * 0.6)).rgb;
+	vec3 n2 = texture(ondas, uv * 3.1 - vec2(TIME * velocidade * 0.8, -TIME * velocidade * 0.3)).rgb;
 	NORMAL_MAP = normalize(n1 + n2 - 1.0) * 0.5 + 0.5;
 	NORMAL_MAP_DEPTH = 0.6;
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0);
 	ALBEDO = mix(cor_funda.rgb, cor_rasa.rgb, fres);
-	EMISSION = brilho.rgb * 0.35;
+	// riscos de luz na superfície
+	float a = sin(w.x * 1.1 + n1.x * 7.0 + TIME * 0.6) * sin(w.z * 1.3 + n2.y * 7.0 - TIME * 0.5);
+	float risco = smoothstep(0.88, 0.99, 1.0 - abs(a)) * (1.0 - fres) * 0.35;
+	ALBEDO = mix(ALBEDO, vec3(0.75, 0.95, 1.0), risco);
+	EMISSION = brilho.rgb * 0.35 + vec3(0.2, 0.3, 0.35) * risco;
 	ROUGHNESS = 0.08;
 	METALLIC = 0.0;
 	ALPHA = mix(opacidade, 1.0, fres * 0.5);

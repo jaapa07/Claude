@@ -5,6 +5,7 @@ extends Node3D
 ##  2 Chamas no Lago: o Lago em Chamas e a caça às Fagulhas.
 ##  3 O Céu Antigo: o Rito das Constelações e os guardas do caminho (Silfos e Golens).
 ##  4 O Guardião do Véu: as Ondinas do moinho e o chefe na clareira ao sul.
+##  5 a 8, o segundo ato e as tarefas livres: ver ato2.gd. 9 é o Epílogo (jogo livre).
 ## Missões que usam os elementos de jeitos diferentes (não só "derrote 10"):
 ##  • O Lago em Chamas — apagar as Chamas do Véu com Água, Terra ou Ar (o Fogo as alimenta).
 ##  • O Rito das Constelações — no círculo de pedras cai a noite; as runas acendem numa ordem e o mago
@@ -46,14 +47,23 @@ const CAPITULOS := [
 	{"titulo": "Chamas no Lago", "texto": "O Véu se rasgou sobre o lago. Chamas que não queimam lenha, e criaturas de fagulha saindo delas."},
 	{"titulo": "O Céu Antigo", "texto": "As pedras do leste guardam a ordem das primeiras estrelas. Silfos e Golens vigiam o caminho."},
 	{"titulo": "O Guardião do Véu", "texto": "Algo grande atravessou o rasgo. Na clareira ao sul, além do moinho, o Guardião desperta."},
-	{"titulo": "Epílogo", "texto": "O rasgo se fechou, por enquanto. A vila está a salvo, e as criaturas que restaram ainda rondam os campos."},
+	{"titulo": "O Bosque Sussurrante", "texto": "O rasgo se fechou, mas a podridão ficou. A oeste, a Árvore-Mãe adoeceu.",},
+	{"titulo": "Ruínas da Ordem", "texto": "A Árvore falou de uma luz antiga, guardada nas ruínas do leste."},
+	{"titulo": "O Inverno Preso", "texto": "Quatro aprendizes sumiram ao norte, onde um inverno se recusa a ir embora."},
+	{"titulo": "A Fenda do Véu", "texto": "Tudo leva ao sul. Alguém prendeu o rasgo aberto, e está esperando."},
+	{"titulo": "Epílogo", "texto": "A Fenda se fechou de vez. O vale é seu para andar: há contratos, cristais e um santuário à sua espera."},
 ]
 
+## O capítulo do Epílogo (jogo livre).
+const FIM := 9
+
 var capitulo := 0
+var ato2: Ato2
 var mundo: Mundo
 var jogador: Jogador
 var magias: Magias
 var visual: Node
+var cenario: Cenario
 var lista: Array = []
 var chamas: Array = []
 var pedras: Array = []
@@ -89,6 +99,10 @@ func montar() -> void:
 		{"id": "horta", "cap": 1, "titulo": "A Horta do Moinho", "resumo": "Faça os brotos crescerem com Água e Terra. O Fogo queima a plantação.", "x": 2.0, "z": 29.0, "cor": Color("7fe05a"), "feito": false, "progresso": "0/4",
 			"lore": "O moleiro jura que a seca começou no mesmo dia em que as chamas surgiram no lago."},
 	]
+	ato2 = Ato2.new()
+	ato2.name = "Ato2"
+	ato2.ms = self
+	add_child(ato2)
 	if visual:
 		_sol = visual.get_node_or_null("SolEstilizado")
 		var we := visual.get_node_or_null("AmbienteRPG") as WorldEnvironment
@@ -105,7 +119,10 @@ func montar() -> void:
 	_montar_lago()
 	_montar_rito()
 	_montar_horta()
+	ato2.montar()
 	for m in lista:
+		if m.get("livre", false):
+			continue
 		faroes[m["id"]] = _farol(Vector3(m["x"], magias.chao(m["x"], m["z"]), m["z"]), m["cor"])
 		faroes[m["id"]].visible = false
 	magias.impacto.connect(_impacto)
@@ -113,7 +130,7 @@ func montar() -> void:
 
 func ativa(id: String) -> bool:
 	var m := missao(id)
-	return not m.is_empty() and m["cap"] == capitulo and not m["feito"]
+	return not m.is_empty() and not m["feito"] and (capitulo >= m["desde"] if m.get("livre", false) else m["cap"] == capitulo)
 
 
 ## Missões do capítulo atual (para o painel e o minimapa).
@@ -122,18 +139,22 @@ func atuais() -> Array:
 	for m in lista:
 		if m["cap"] == capitulo:
 			r.append(m)
+	for m in lista:
+		if m.get("livre", false) and ativa(m["id"]):
+			r.append(m)
 	return r
 
 
 ## Abre o capítulo n: mostra faróis, acende as chamas do lago etc.
 func abrir_capitulo(n: int, silencioso := false) -> void:
 	capitulo = n
-	for m in lista:
-		(faroes[m["id"]] as Node3D).visible = m["cap"] == n and not m["feito"]
+	for id in faroes:
+		(faroes[id] as Node3D).visible = ativa(id)
 	var lago_vivo: bool = n >= 2 and not missao("lago")["feito"]
 	for c in chamas:
 		c.visible = lago_vivo and c.dados["acesa"]
 		c.miravel = c.visible
+	ato2.atualizar()
 	if not silencioso:
 		var cap: Dictionary = CAPITULOS[mini(n, CAPITULOS.size() - 1)]
 		capitulo_mudou.emit(n, cap["titulo"], cap["texto"])
@@ -160,7 +181,7 @@ func estado() -> Dictionary:
 		if m["feito"]:
 			feitas.append(m["id"])
 		contas[m["id"]] = m.get("conta", 0)
-	return {"capitulo": capitulo, "feitas": feitas, "contas": contas, "vistos": vistos.keys()}
+	return {"capitulo": capitulo, "feitas": feitas, "contas": contas, "vistos": vistos.keys(), "ato2": ato2.estado()}
 
 
 ## Recupera um jogo salvo (sem anúncios): missões feitas, contagens e o mundo como ficou.
@@ -190,6 +211,7 @@ func restaurar(e: Dictionary) -> void:
 		rito["estado"] = "completo"
 		for p in pedras:
 			p.dados["fixa"] = true
+	ato2.restaurar(e.get("ato2", {}))
 	abrir_capitulo(int(e.get("capitulo", 1)), true)
 
 
@@ -205,13 +227,16 @@ func _concluir(id: String) -> void:
 	if m["feito"]:
 		return
 	m["feito"] = true
-	var f: Node3D = faroes[id]
-	var tw := create_tween()
-	tw.tween_property(f, "scale:x", 0.01, 1.2)
-	tw.parallel().tween_property(f, "scale:z", 0.01, 1.2)
-	tw.tween_callback(f.hide)
+	if faroes.has(id):
+		var f: Node3D = faroes[id]
+		var tw := create_tween()
+		tw.tween_property(f, "scale:x", 0.01, 1.2)
+		tw.parallel().tween_property(f, "scale:z", 0.01, 1.2)
+		tw.tween_callback(f.hide)
 	concluida.emit(m)
 	mudou.emit()
+	if m.get("livre", false):
+		return
 	# capítulo completo: abre o próximo
 	for o in lista:
 		if o["cap"] == capitulo and not o["feito"]:
@@ -410,8 +435,8 @@ func _textura_runa(segs: Array) -> ImageTexture:
 func _montar_rito() -> void:
 	var cy := magias.chao(RITO.x, RITO.y)
 	var centro := Vector3(RITO.x, cy, RITO.y)
-	var pedra := _mat(Color("6e6a64"))
-	var musgo := _mat(Color("4f6a3a"))
+	var pedra := Cenario.toon(Color("a29c98"), Color.BLACK, true)
+	var musgo := Cenario.toon(Color("6a9a48"))
 	var altar := CylinderMesh.new()
 	altar.top_radius = 1.1
 	altar.bottom_radius = 1.4
@@ -424,10 +449,8 @@ func _montar_rito() -> void:
 	var circ := magias._plano_textura(magias.tex_circulo, Color("8a70ff"), 15.0, true)
 	circ.global_position = centro + Vector3(0, 0.08, 0)
 	(circ.material_override as StandardMaterial3D).albedo_color.a = 0.25
-	var bloco := BoxMesh.new()
-	bloco.size = Vector3(1.2, 3.6, 0.75)
-	var topo := BoxMesh.new()
-	topo.size = Vector3(1.0, 0.3, 0.65)
+	var bloco := Cenario.menir()
+	var topo := Formas.torno([Vector2(0.62, -0.3), Vector2(0.66, 0.0), Vector2(0.4, 0.25), Vector2(0, 0.32)], 9)
 	var face := QuadMesh.new()
 	face.size = Vector2(0.95, 0.95)
 	for k in 5:
@@ -441,11 +464,11 @@ func _montar_rito() -> void:
 		corpo.look_at_from_position(pos, Vector3(centro.x, pos.y, centro.z), Vector3.UP)
 		corpo.global_position = pos
 		corpo.rotate_object_local(Vector3.FORWARD, randf_range(-0.06, 0.06))
-		_malha(bloco, pedra, corpo, Vector3(0, 1.8, 0))
-		_malha(topo, musgo, corpo, Vector3(0, 3.65, 0))
+		_malha(bloco, pedra, corpo)
+		_malha(topo, musgo, corpo, Vector3(0, 3.55, 0.04)).scale = Vector3(0.85, 1, 0.6)
 		var mr := _mat_aditivo(Color(0.75, 0.65, 1.0, 0.12))
 		mr.albedo_texture = _textura_runa(RUNAS[k])
-		var runa := _malha(face, mr, corpo, Vector3(0, 2.1, -0.4))
+		var runa := _malha(face, mr, corpo, Vector3(0, 2.0, -0.62))
 		runa.rotation.y = PI
 		runa.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var luz := OmniLight3D.new()
@@ -615,6 +638,20 @@ func _aplicar_noite(dt: float) -> void:
 		_env.fog_light_color = (_base["fog"] as Color).lerp(Color("1a1e44"), n)
 		_env.tonemap_exposure = lerpf(_base["exp"], _base["exp"] * 1.1, n)
 	_ceu_estrelas.emitting = n > 0.3
+	# luz e névoa próprias de cada região
+	for id in Cenario.REGIOES:
+		var p := Cenario.peso(id, jp)
+		if p <= 0.0:
+			continue
+		var g: Dictionary = Cenario.REGIOES[id]
+		p *= 1.0 - n
+		if _sol:
+			_sol.light_energy = lerpf(_sol.light_energy, _base["sol"] * float(g["sol"]), p)
+			_sol.light_color = _sol.light_color.lerp(g["sol_cor"], p)
+		if _env:
+			_env.ambient_light_energy = lerpf(_env.ambient_light_energy, _base["amb"] * float(g["amb"]), p)
+			_env.background_energy_multiplier = lerpf(_env.background_energy_multiplier, _base["bg"] * lerpf(float(g["sol"]), 1.0, 0.35), p)
+			_env.fog_light_color = _env.fog_light_color.lerp(g["nevoa"], p)
 
 
 # ------------------------------------------------------------ A Horta do Moinho
@@ -729,6 +766,7 @@ func _impacto(pos: Vector3, els: Array, raio: float, atingido: Node3D, forca: fl
 					_reagir_chama(al, els, forca)
 			elif ativa("horta"):
 				_reagir_canteiro(al, els, forca)
+	ato2.impacto(pos, els, raio, atingido, forca)
 	if atingido is Alvo and (atingido as Alvo).dados.get("tipo", "") == "pedra":
 		_reagir_pedra(atingido as Alvo)
 
@@ -742,6 +780,8 @@ func _process(dt: float) -> void:
 	for id in faroes:
 		var f: Node3D = faroes[id]
 		if f.visible:
+			f.global_position.x = missao(id)["x"]
+			f.global_position.z = missao(id)["z"]
 			var mi := f.get_child(0) as MeshInstance3D
 			(mi.material_override as StandardMaterial3D).albedo_color.a = 0.12 + 0.06 * sin(_t * 2.0)
 	for a in chamas:

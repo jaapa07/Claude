@@ -30,13 +30,16 @@ roda = zoom · P = painel de desempenho.
 | `scripts/jogador.gd` | mago (CharacterBody3D): movimento, pulo, animação procedural, piscar, dano/derrota, XP/nível |
 | `scripts/magias.gd` | magias dos 4 elementos, linhagens, Tríades, escudo, mira e marcador de alvo |
 | `scripts/inimigos.gd`, `inimigo.gd`, `formas.gd` | acampamentos, comportamento e corpo das criaturas (malhas feitas em código) |
-| `scripts/som.gd` + `assets/sons/` | efeitos e as duas músicas (gerados por `tools/gerar_sons.py`); a de combate entra sozinha |
+| `scripts/som.gd` + `assets/sons/` | efeitos e as duas músicas (gerados por `../tools/gerar_sons.py`); a de combate entra sozinha |
+| `scripts/cenario.gd` | as quatro regiões novas, trilhas, Santuário, Grão-Mestre, cachoeira, pássaros e enfeites da vila |
+| `scripts/missoes.gd`, `ato2.gd` | capítulos, faróis e progresso; o segundo ato (5–8) e as tarefas livres |
+| `assets/kit/` | aproveitado do pacote de assets enviado: lobo, wyvern, Grão-Mestre, Santuário, retratos e brasões |
 | `scripts/hud.gd`, `minimapa.gd`, `numeros.gd` | interface: retrato, barras, minimapa, barra de magias, números de dano |
 | `scripts/materiais.gd` | converte os materiais do GLB para os shaders toon/água/cascata |
 | `scripts/visual_rpg_arcano.gd` | o script de visual enviado (sol, céu, SSAO, glow, névoa) |
 | `shaders/` | toon em faixas, contorno invertido, água, cascata, sprite aditivo, escudo, vinheta |
 | `assets/mundo/` | exportado da versão web por `tools/export_assets.cjs --mundo` (não vai pro git — está no ZIP) |
-| `testes/` | `teste_jogo.gd` (jornada inteira), `galeria.gd` (foto das criaturas), `combate.gd` (fotos de combate e menus), `retrato.gd` |
+| `testes/` | `teste_jogo.gd` (capítulos 1–4), `teste_ato2.gd` (capítulos 5–9), `vistas.gd` (fotos do cenário), `galeria.gd` (foto das criaturas), `combate.gd` (fotos de combate e menus), `retrato.gd` |
 
 ## Teste automático
 ```
@@ -55,14 +58,23 @@ levar dano, derrota e renascimento. Com GPU: `-- --quadros=<pasta>` salva captur
 - **Fusão:** dois elementos diferentes em até 1,5 s: o segundo explode na magia da linhagem do par.
 - **Roda dos elementos:** Água › Fogo › Ar › Terra › Água. Fraqueza = dano em dobro ("FRACO!"); mesmo elemento = metade.
 - **Capítulos:** 1 O Primeiro Círculo (treino e horta) · 2 Chamas no Lago (lago e Fagulhas) · 3 O Céu Antigo
-  (rito e Silfos/Golens) · 4 O Guardião do Véu (Ondinas e o chefe, que troca de elemento) · Epílogo (jogo livre).
-- **Criaturas:** Fagulha (Fogo), Ondina (Água), Golem (Terra), Silfo (Ar) e o Guardião. Derrotadas soltam essências
+  (rito e Silfos/Golens) · 4 O Guardião do Véu (Ondinas e o chefe, que troca de elemento).
+- **Segundo ato:** 5 O Bosque Sussurrante (Lumes fugitivos e as raízes da Árvore-Mãe) · 6 Ruínas da Ordem (espelhos de luz e
+  a Vigília, três ondas) · 7 O Inverno Preso (aprendizes no gelo e a chama levada contra o tempo) · 8 A Fenda do Véu
+  (âncoras que trocam de elemento e o Arauto do Vazio, chefe em três fases) · Epílogo (jogo livre).
+- **Tarefas livres:** despertar os 10 cristais (a partir do cap. 2) e Contratos de caça que se renovam (a partir do cap. 3).
+- **Santuário Arcano** (leste da vila): recupera vida e mana. **Grão-Mestre** (na praça): repete a orientação do capítulo.
+- **Criaturas:** Fagulha (Fogo), Ondina (Água), Golem (Terra), Silfo (Ar), Cepo Raivoso (Terra), Sentinela (Ar), Gélido (Água),
+  Lobo das Sombras (Fogo), Wyvern de Cristal (Ar), e os chefes Guardião e Arauto. Derrotadas soltam essências
   (mana) e voltam depois de um tempo.
-- **Recompensas:** combo de acertos (mais XP), 11 conquistas, bestiário e crônicas no grimório (G).
+- **Recompensas:** combo de acertos (mais XP), 15 conquistas, bestiário e crônicas no grimório (G).
 - **Progresso salvo:** automático (nível, afinidades, capítulo, grimório). A tela inicial oferece "Continuar".
-- **Opções:** botão "Opções": sensibilidade da câmera (mouse e dedo), volume da música e dos efeitos, e apagar o progresso.
+- **Opções:** botão "Opções": sensibilidade da câmera (o dedo tem o seu próprio controle no celular), volume da música e dos efeitos, e apagar o progresso.
 - **Celular:** joystick à esquerda, arrastar à direita gira a câmera, botões de magia, Pular e Esquiva à direita.
 - **Esquiva:** arranco curto em que nada acerta o mago. Se um golpe passar por ele no arranco, é uma *esquiva perfeita*:
   +15 de mana e um instante de câmera lenta. As criaturas piscam antes de atacar.
 - **Mira:** um anel dourado marca quem vai receber a magia. Sem ninguém na frente, mira na criatura que está atacando de perto.
-- Teste automático: `godot --headless --path . --script res://testes/teste_jogo.gd` (cobre a jornada inteira).
+- Teste automático: `godot --headless --path . --script res://testes/teste_jogo.gd` (capítulos 1–4) e `res://testes/teste_ato2.gd`
+  (capítulos 5–9). Os dois podem rodar ao mesmo tempo com `XDG_DATA_HOME` diferentes.
+- **Desempenho:** no celular o jogo usa sombras leves (mapa de 2048, 2 cascatas). `threaded_cull_minimum_instances` fica alto
+  de propósito: a versão web não tem threads e, sem isso, o cenário some quando passa de 1000 objetos.

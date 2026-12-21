@@ -1,5 +1,5 @@
 extends SceneTree
-## Teste automático da jornada: afinidade de origem, despertares (Linhagem e Tríade), fusão, os 4 capítulos
+## Teste automático da jornada: afinidade de origem, despertares (Linhagem e Tríade), fusão, os capítulos 1 a 4
 ## com missões e criaturas (roda dos elementos), o Guardião, conquistas, grimório, toque, derrota e o
 ## progresso salvo (um jogo novo continua de onde parou). Com --quadros=<pasta>, salva capturas (precisa de GPU / Vulkan).
 ## Uso: godot --headless --script res://testes/teste_jogo.gd
@@ -239,7 +239,8 @@ func _rodar() -> void:
 	await _esperar(1.0)
 	_checar(ms.missao("guardiao")["feito"] and ms.missao("ondinas")["feito"] and "guardiao" in main.conquistas, "Guardião e Ondinas vencidos")
 	await _esperar_capitulo(ms, 5)
-	_checar(ms.capitulo == 5, "epílogo")
+	_checar(ms.capitulo == 5 and ms.ativa("lumes") and ms.ativa("contrato"), "capítulo 5 (segundo ato) abriu")
+	_checar(main.hud.fala.visible or not main.hud._falas.is_empty() or main.hud._faixa_t > 0, "mestre da Ordem fala na abertura do capítulo")
 	main.alternar_grimorio()
 	await _esperar(0.3)
 	await _quadro("8_grimorio")
@@ -286,7 +287,11 @@ func _rodar() -> void:
 	arr3.position = t3.position + Vector2(100, 0)
 	arr3.relative = Vector2(100, 0)
 	main._input(arr3)
-	_checar(absf(main.camera.yaw - yaw0) > 0.8, "toque: arrastar gira a câmera (%.2f rad em 100 px)" % absf(main.camera.yaw - yaw0))
+	t.pressed = false  # solta o joystick para o mago não andar até as criaturas
+	main._input(t)
+	await _esperar(1.0)
+	var giro := absf(main.camera.yaw - yaw0)
+	_checar(giro > 0.15 and giro < 0.4, "toque: arrastar gira a câmera com calma (%.2f rad em 100 px)" % giro)
 	await _quadro("9_toque")
 	for ev in [t, t2, t3]:
 		ev.pressed = false
@@ -296,9 +301,10 @@ func _rodar() -> void:
 	j.posicionar(Vector3(sp["x"], 0, sp["z"]), sp["yaw"])
 	var p_e := j.global_position
 	j.mp = 50
+	var hp0: float = j.hp
 	main.esquivar()
 	main.dano_no_jogador(40, j.global_position + Vector3(1, 0, 0))
-	_checar(j.hp == 100 and j.mp >= 64 and int(main.stats.get("esquivas", 0)) == 1, "esquiva perfeita: sem dano e +15 de mana")
+	_checar(j.hp == hp0 and j.mp >= 64 and int(main.stats.get("esquivas", 0)) == 1, "esquiva perfeita: sem dano (vida %d → %d) e +15 de mana (%d)" % [hp0, j.hp, j.mp])
 	await _esperar(1.5)
 	_checar(j.global_position.distance_to(p_e) > 3.0 and Engine.time_scale == 1.0, "esquiva andou %.1f m e o tempo voltou ao normal" % j.global_position.distance_to(p_e))
 	_checar(Som.eu != null and main.som._calma.playing, "música tocando")
@@ -327,7 +333,7 @@ func _rodar() -> void:
 	_checar(main.hud.botao_continuar.visible, "tela inicial oferece Continuar: " + main.hud.botao_continuar.text)
 	main.continuar_jogo()
 	await _esperar(0.5)
-	_checar(main.jogando and main.elementos.size() == 3 and main.jogador.nivel == nivel and main.missoes.capitulo == 5 and main.missoes.missao("lago")["feito"] and main.grimorio["fusoes"].has("fogo>agua"), "continuou: Tríade, nível %d, epílogo, missões e fusões" % main.jogador.nivel)
+	_checar(main.jogando and main.elementos.size() == 3 and main.jogador.nivel == nivel and main.missoes.capitulo == 5 and main.missoes.missao("lago")["feito"] and main.grimorio["fusoes"].has("fogo>agua"), "continuou: Tríade, nível %d, capítulo 5, missões e fusões" % main.jogador.nivel)
 	await _quadro("10_continuou")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://rpg_arcano_progresso.json"))
 	print("fim: falhas = ", falhas)

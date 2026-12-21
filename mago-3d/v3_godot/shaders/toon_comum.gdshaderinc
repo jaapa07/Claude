@@ -11,6 +11,8 @@ uniform vec3 uv_escala = vec3(1.0);
 uniform vec3 uv_desloc = vec3(0.0);
 uniform vec4 emissao : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 realce : source_color = vec4(0.0, 0.0, 0.0, 1.0); // brilho de dano/acerto
+uniform float vento = 0.0; // balanço (metros por metro de altura)
+uniform float brilho_proprio = 0.0; // quanto da própria cor a peça emite
 uniform float faixas : hint_range(2.0, 6.0) = 4.0;
 uniform float sombra_minima : hint_range(0.0, 1.0) = 0.12;
 uniform float forca_rim : hint_range(0.0, 1.0) = 0.3;
@@ -19,6 +21,12 @@ varying vec2 uv_t;
 
 void vertex() {
 	uv_t = UV * uv_escala.xy + uv_desloc.xy;
+	if (vento > 0.0) {
+		vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		float f = sin(TIME * 1.7 + w.x * 0.32 + w.z * 0.27) + 0.5 * sin(TIME * 3.9 + w.x * 1.1);
+		VERTEX.x += f * vento * max(VERTEX.y, 0.0);
+		VERTEX.z += f * vento * 0.5 * max(VERTEX.y, 0.0);
+	}
 }
 
 void fragment() {
@@ -36,7 +44,7 @@ void fragment() {
 		NORMAL_MAP_DEPTH = forca_normal;
 	}
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	EMISSION = emissao.rgb + realce.rgb + vec3(1.0, 0.95, 0.85) * fres * forca_rim * base.rgb * 0.6;
+	EMISSION = emissao.rgb + base.rgb * brilho_proprio + realce.rgb + vec3(1.0, 0.95, 0.85) * fres * forca_rim * base.rgb * 0.6;
 }
 
 void light() {

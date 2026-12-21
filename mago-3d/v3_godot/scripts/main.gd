@@ -18,7 +18,24 @@ const CONQUISTAS := [
 	{"id": "esquivas", "nome": "Passo do Véu", "desc": "Faça 5 esquivas perfeitas.", "xp": 30},
 	{"id": "convergencia", "nome": "Convergência", "desc": "Use a magia da Tríade.", "xp": 20},
 	{"id": "guardiao", "nome": "Porta Fechada", "desc": "Vença o Guardião do Véu.", "xp": 80},
+	{"id": "explorador", "nome": "Pés de Vento", "desc": "Visite as quatro regiões além da vila.", "xp": 40},
+	{"id": "cristais", "nome": "Dez Notas", "desc": "Desperte os dez cristais do vale.", "xp": 80},
+	{"id": "contratos", "nome": "Braço da Ordem", "desc": "Cumpra 5 contratos.", "xp": 60},
+	{"id": "arauto", "nome": "Estrelas em Ordem", "desc": "Vença o Arauto do Vazio e feche a Fenda.", "xp": 150},
 ]
+## Quem fala na abertura de cada capítulo: [retrato, nome, cor, falas].
+const MESTRES := {
+	1: ["arcanista", "Aurélio, o Arcanista", Color("7f9aff"), ["Então é você. A Ordem já teve sete círculos. Hoje, tem você.", "Aqueça as mãos na arena e ajude a horta do moinho. Depois conversamos."]],
+	2: ["pyromante", "Ígnea, a Piromante", Color("ff7a2e"), ["Conheço fogo, aprendiz. Aquilo no lago não é fogo.", "Não o alimente. Apague tudo, e cuidado com as Fagulhas."]],
+	3: ["tempestade", "Zéfira, da Tempestade", Color("ffe04a"), ["As pedras do leste cantam quando anoitece. Olhe a ordem das estrelas e repita.", "Silfos e Golens guardam o caminho. Não vão pedir licença."]],
+	4: ["umbramante", "Noctis, o Umbramante", Color("c060ff"), ["Sinto um peso na clareira do sul. O Guardião atravessou.", "Ele troca de pele. Olhe a cor, use o elemento que a vence."]],
+	5: ["geomante", "Brisa de Raiz, a Geomante", Color("7ad05a"), ["Você fechou o rasgo, mas a podridão ficou na terra. A Árvore-Mãe está adoecendo.", "Siga a trilha do oeste. Junte os Lumes e corte as raízes podres. O vento corta melhor."]],
+	6: ["arcanista", "Aurélio, o Arcanista", Color("7f9aff"), ["A Árvore falou das Ruínas? Então ela confia em você.", "Gire os espelhos até a luz tocar o Primeiro Arquimago. E prepare-se: a luz acorda os guardas."]],
+	7: ["criomante", "Nívea, a Criomante", Color("8fe0ff"), ["Quatro aprendizes meus foram ao vale do norte e não voltaram.", "Quebre o gelo sem medo. E leve a chama do arco: esse inverno precisa ouvir um não."]],
+	8: ["umbramante", "Noctis, o Umbramante", Color("c060ff"), ["Eu menti para você. A Fenda nunca se fechou. Alguém a prendeu com quatro âncoras.", "Quebre-as. E, quando o Arauto vier, não o deixe terminar de falar."]],
+	9: ["arcanista", "Aurélio, o Arcanista", Color("7f9aff"), ["A Fenda se fechou. Os sete círculos têm mestre outra vez, e não sou eu.", "Descanse no Santuário, se quiser. Mas sempre haverá contratos a cumprir."]],
+}
+const BRASOES := {"agua+fogo": "arcanista", "fogo+terra": "pyromante", "ar+fogo": "tempestade", "agua+terra": "geomante", "agua+ar": "criomante", "ar+terra": "umbramante"}
 
 var mundo: Mundo
 var jogador: Jogador
@@ -29,6 +46,7 @@ var numeros: NumerosDano
 var visual: VisualRPGArcano
 var missoes: Missoes
 var inimigos: Inimigos
+var cenario: Cenario
 var elementos: Array = []
 var conquistas: Array = []
 var stats := {"magias": 0, "fraquezas": 0, "abates": 0, "combo_max": 0}
@@ -43,6 +61,7 @@ var continuando := false
 var grimorio := {"fusoes": {}, "reacoes": [], "cronicas": []}
 var _dedos := {}
 var jogando := false
+var leve := false  # força o modo de celular (testes)
 var _arrasto := {}
 var _espera_renascer := 0.0
 
@@ -54,6 +73,11 @@ func _ready() -> void:
 	visual = VisualRPGArcano.new()
 	visual.name = "Visual"
 	visual.profundidade_de_campo = false  # em 3ª pessoa o desfoque atrapalha a leitura do mapa
+	# celular: sombras em mapa menor e com 2 cascatas; navegador no computador: qualidade média
+	if leve or OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("mobile"):
+		visual.qualidade = VisualRPGArcano.Qualidade.BAIXA
+	elif OS.has_feature("web"):
+		visual.qualidade = VisualRPGArcano.Qualidade.MEDIA
 	add_child(visual)
 	_alinhar_sol()
 	mundo = Mundo.new()
@@ -90,7 +114,15 @@ func _ready() -> void:
 	magias.dano_proprio.connect(func(n: int, de: Vector3): dano_no_jogador(n, de))
 	magias.fusao.connect(_fusao)
 	magias.curou.connect(_curar)
+	cenario = Cenario.new()
+	cenario.name = "CenarioNovo"
+	cenario.mundo = mundo
+	cenario.magias = magias
+	cenario.jogador = jogador
+	add_child(cenario)
+	cenario.montar()
 	missoes = Missoes.new()
+	missoes.cenario = cenario
 	missoes.name = "Missoes"
 	missoes.mundo = mundo
 	missoes.jogador = jogador
@@ -106,7 +138,16 @@ func _ready() -> void:
 	inimigos.dano_jogador = dano_no_jogador
 	add_child(inimigos)
 	inimigos.derrotado.connect(_inimigo_derrotado)
-	inimigos.troca_guardiao.connect(func(el: String): hud.aviso("O Guardião agora é %s: use %s!" % [Magias.ELEMENTOS[el]["elemento"], _quem_vence(el)], Magias.ELEMENTOS[el]["cor"]))
+	inimigos.mudou_fase.connect(func(_n: int):
+		hud.aviso("O Arauto se enfurece e chama reforços!", Color("ff9ac0"))
+		Som.tocar("guardiao_ruge", 2.0, 0.0))
+	missoes.ato2.inimigos = inimigos
+	missoes.ato2.cumpriu_contrato.connect(func(n: int):
+		if n >= 5:
+			_conquistar("contratos"))
+	missoes.ato2.cristais_completos.connect(func(): _conquistar("cristais"))
+	cenario.entrou.connect(_entrou_regiao)
+	inimigos.troca_guardiao.connect(func(el: String): hud.aviso("%s agora é %s: use %s!" % ["O Arauto" if inimigos.guardiao and inimigos.guardiao.tipo == "arauto" else "O Guardião", Magias.ELEMENTOS[el]["elemento"], _quem_vence(el)], Magias.ELEMENTOS[el]["cor"]))
 	numeros = NumerosDano.new()
 	add_child(numeros)
 	_particulas_ambiente()
@@ -120,6 +161,9 @@ func _ready() -> void:
 	hud.despertar.connect(despertar)
 	hud.sensibilidade_mudou.connect(func(x: float):
 		camera.sensibilidade = x
+		_salvar_opcoes())
+	hud.toque_mudou.connect(func(x: float):
+		camera.sensibilidade_toque = x
 		_salvar_opcoes())
 	hud.volume_mudou.connect(func(musica: float, efeitos: float):
 		som.vol_musica = musica
@@ -236,6 +280,9 @@ func _aplicar_elementos() -> void:
 		hud.linhagem_escolhida(magias.linhagem)
 	else:
 		hud.titulo_lbl.text = ("Aprendiz de " + str(Magias.ELEMENTOS[elementos[0]]["elemento"])).to_upper()
+	hud.brasao.visible = not magias.linhagem.is_empty()
+	if hud.brasao.visible:
+		hud.brasao.texture = load("res://assets/kit/brasao_%s.png" % BRASOES[Magias.chave_de(elementos[0], elementos[1])])
 	_atualizar_grimorio(false)
 
 
@@ -368,7 +415,14 @@ func _inimigo_derrotado(i: Inimigo) -> void:
 	if not i.tipo in grimorio["bestiario"]:
 		grimorio["bestiario"].append(i.tipo)
 		_atualizar_grimorio(false)
+	missoes.ato2.derrotou(i.tipo)
 	match i.tipo:
+		"arauto":
+			camera_lenta(0.25, 1.4)
+			camera.tremor = 1.0
+			cenario.fechar_portal()
+			missoes.contar("arauto")
+			_conquistar("arauto")
 		"fagulha":
 			missoes.contar("fagulhas")
 		"silfo", "golem":
@@ -438,17 +492,56 @@ func _missao_concluida(m: Dictionary) -> void:
 
 
 func _missoes_mudaram() -> void:
-	hud.titulo_capitulo = "Cap. %d · %s" % [missoes.capitulo, Missoes.CAPITULOS[mini(missoes.capitulo, Missoes.CAPITULOS.size() - 1)]["titulo"]] if missoes.capitulo < 5 else "Epílogo"
+	hud.titulo_capitulo = "Cap. %d · %s" % [missoes.capitulo, Missoes.CAPITULOS[mini(missoes.capitulo, Missoes.CAPITULOS.size() - 1)]["titulo"]] if missoes.capitulo < Missoes.FIM else "Epílogo"
 	hud.atualizar_missoes(missoes.atuais())
 
 
 func _capitulo_mudou(n: int, titulo: String, texto: String) -> void:
 	inimigos.definir_capitulo(n)
-	hud.anunciar("Capítulo %d" % n if n < 5 else "Fim do Primeiro Ato", titulo, 4.0)
+	hud.anunciar("Capítulo %d" % n if n < Missoes.FIM else "Fim do Segundo Ato", titulo, 4.0)
 	get_tree().create_timer(4.2).timeout.connect(func(): hud.aviso(texto, Color("e8d6a0")))
-	grimorio["cronicas"].append(["Capítulo %d · %s" % [n, titulo] if n < 5 else titulo, texto])
+	Som.tocar("capitulo", -4.0, 0.0)
+	_mestre_fala(n)
+	grimorio["cronicas"].append(["Capítulo %d · %s" % [n, titulo] if n < Missoes.FIM else titulo, texto])
 	_atualizar_grimorio(false)
 	salvar()
+
+
+func _mestre_fala(n: int) -> void:
+	if MESTRES.has(n):
+		var m: Array = MESTRES[n]
+		hud.falar(m[0], m[1], m[2], m[3])
+
+
+func _entrou_regiao(_id: String, nome: String, texto: String) -> void:
+	if not jogando:
+		return
+	hud.anunciar(texto, nome, 2.8)
+	stats["regioes"] = maxi(int(stats.get("regioes", 0)), cenario.visitadas.size())
+	if cenario.visitadas.size() >= 4:
+		_conquistar("explorador")
+
+
+## Santuário (cura e mana) e conversa com o Grão-Mestre na praça.
+func _lugares(dt: float) -> void:
+	var p := Vector2(jogador.global_position.x, jogador.global_position.z)
+	var no_santuario := p.distance_to(Cenario.SANTUARIO) < 9.5
+	som.mistico = no_santuario or cenario.regiao != ""
+	if no_santuario and jogador.morto <= 0:
+		jogador.hp = minf(100.0, jogador.hp + 12.0 * dt)
+		jogador.mp = minf(100.0, jogador.mp + 12.0 * dt)
+	if no_santuario != _no_santuario:
+		_no_santuario = no_santuario
+		if no_santuario:
+			hud.anunciar("Descanse: vida e mana voltam aqui", "Santuário Arcano", 2.6)
+	var perto := p.distance_to(Cenario.MESTRE) < 3.2
+	if perto and not _com_mestre and not hud.fala.visible:
+		_mestre_fala(missoes.capitulo)
+	_com_mestre = perto
+
+
+var _no_santuario := false
+var _com_mestre := true
 
 
 func alternar_grimorio() -> void:
@@ -556,7 +649,7 @@ func _ler_progresso() -> Dictionary:
 func _salvar_opcoes() -> void:
 	var f := FileAccess.open(ARQUIVO_OPCOES, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"sensibilidade": camera.sensibilidade, "musica": som.vol_musica, "efeitos": som.vol_efeitos}))
+		f.store_string(JSON.stringify({"sensibilidade": camera.sensibilidade, "toque": camera.sensibilidade_toque, "musica": som.vol_musica, "efeitos": som.vol_efeitos}))
 
 
 func _carregar_opcoes() -> void:
@@ -564,9 +657,10 @@ func _carregar_opcoes() -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO_OPCOES))
 		if d is Dictionary:
 			camera.sensibilidade = clampf(float(d.get("sensibilidade", 1.0)), 0.3, 2.5)
+			camera.sensibilidade_toque = clampf(float(d.get("toque", 1.0)), 0.3, 2.5)
 			som.vol_musica = clampf(float(d.get("musica", som.vol_musica)), 0.0, 1.0)
 			som.vol_efeitos = clampf(float(d.get("efeitos", som.vol_efeitos)), 0.0, 1.0)
-	hud.definir_sensibilidade(camera.sensibilidade)
+	hud.definir_sensibilidade(camera.sensibilidade, camera.sensibilidade_toque)
 	hud.definir_volumes(som.vol_musica, som.vol_efeitos)
 
 
@@ -657,7 +751,7 @@ func _input(e: InputEvent) -> void:
 				hud.toque.ativo = true
 				hud.toque.base = e.position
 				hud.toque.dedo = e.position
-			else:
+			elif not "cam" in _dedos.values():  # um dedo só gira a câmera
 				_dedos[e.index] = "cam"
 		else:
 			if _dedos.get(e.index, "") == "joy":
@@ -671,7 +765,7 @@ func _input(e: InputEvent) -> void:
 				if d.length() > ControlesToque.RAIO * 1.4:  # o joystick acompanha o dedo
 					hud.toque.base = e.position - d.normalized() * ControlesToque.RAIO * 1.4
 			"cam":
-				camera.girar(e.relative.x, e.relative.y * 0.8)
+				camera.girar_toque(e.relative.x, e.relative.y)
 
 
 func _acao_toque(acao: String) -> void:
@@ -687,6 +781,8 @@ func _acao_toque(acao: String) -> void:
 			hud.grimorio.visible = false
 		"opcoes":
 			hud.opcoes.visible = true
+		"fala":
+			hud.passar_fala()
 		"modal":
 			pass
 		_:
@@ -709,10 +805,9 @@ func _process(dt: float) -> void:
 		if eixo.length() > 0.2:
 			x += eixo.x
 			y += eixo.y
-		var jv: Vector2 = hud.toque.vetor()
-		if jv.length() > 0.12:
-			x += jv.x
-			y -= jv.y
+		var jv: Vector2 = hud.toque.comando()
+		x += jv.x
+		y -= jv.y
 	jogador.entrada = Vector2(x, y).limit_length(1.0)
 	jogador.correndo = Input.is_physical_key_pressed(KEY_SHIFT) or hud.toque.vetor().length() > 0.92
 	_combo_t -= dt
@@ -727,11 +822,13 @@ func _process(dt: float) -> void:
 		_espera_renascer -= dt
 		if _espera_renascer <= 0:
 			_renascer()
+	if jogando:
+		_lugares(dt)
 	som.combate = jogando and jogador.morto <= 0 and inimigos.em_combate()
 	camera.combate = som.combate
 	hud.atualizar(jogador, magias.dados, camera.yaw, dt)
 	var g := inimigos.guardiao
-	if g and is_instance_valid(g) and not g.morto and g.visto and g.global_position.distance_to(jogador.global_position) < 40.0:
+	if g and is_instance_valid(g) and not g.morto and g.visto and g.global_position.distance_to(jogador.global_position) < 45.0:
 		hud.mostrar_chefe("%s · %s" % [g.d["nome"], Magias.ELEMENTOS[g.el]["elemento"]], g.hp / g.hp_max, Magias.ELEMENTOS[g.el]["cor"], "Fraqueza: " + _quem_vence(g.el), dt)
 	else:
 		hud.esconder_chefe()

@@ -43,6 +43,7 @@ func _process(dt: float) -> void:
 	if alvo == null:
 		return
 	_t += dt
+	_girar_suave(dt)
 	var pv := vitrine
 	if pv:
 		yaw = alvo.yaw + 0.45 + sin(_t * 0.3) * 0.75
@@ -75,6 +76,25 @@ var sensibilidade := 1.0
 func girar(dx: float, dy: float) -> void:
 	yaw -= dx * 0.0085 * sensibilidade
 	pitch = clampf(pitch + dy * 0.0055 * sensibilidade, -0.15, 1.1)
+
+
+## Sensibilidade do dedo (celular), separada da do mouse: atravessar a tela inteira gira pouco mais de meia volta.
+var sensibilidade_toque := 1.0
+var _sobra := Vector2.ZERO
+
+
+func girar_toque(dx: float, dy: float) -> void:
+	_sobra += Vector2(dx * 0.0026, dy * 0.0016) * sensibilidade_toque
+
+
+## O giro do dedo entra aos poucos: tira os trancos do toque sem perder o ponto final.
+func _girar_suave(dt: float) -> void:
+	if _sobra.length_squared() < 0.0000001:
+		return
+	var parte := _sobra * (1.0 - exp(-16.0 * dt))
+	_sobra -= parte
+	yaw -= parte.x
+	pitch = clampf(pitch + parte.y, -0.15, 1.1)
 
 
 func zoom(sinal: float) -> void:

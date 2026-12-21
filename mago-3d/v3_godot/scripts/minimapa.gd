@@ -21,6 +21,15 @@ func _draw() -> void:
 	# mundo girado: o "para cima" do mapa é a direção da câmera
 	draw_set_transform(c, yaw_camera, Vector2.ONE)
 	var o := Vector2(-jogador.x, -jogador.z) * escala
+	for id in Cenario.REGIOES:
+		var g: Dictionary = Cenario.REGIOES[id]
+		draw_circle(Vector2(g["x"], g["z"]) * escala + o, float(g["r"]) * escala, {"bosque": Color("1f6a4a"), "ruinas": Color("b8a468"), "gelo": Color("e6f2ff"), "fenda": Color("4a2350")}[id])
+		var tr := PackedVector2Array()
+		for p in Cenario.trilha(id):
+			tr.append(p * escala + o)
+		draw_polyline(tr, Color("c9a46a"), 3.5, true)
+	draw_circle(Cenario.SANTUARIO * escala + o, 10.5 * escala, Color("a8b0e0"))
+	draw_arc(Cenario.SANTUARIO * escala + o, 6.0 * escala, 0, TAU, 24, Color("5a6ad8"), 2.0)
 	for cam in info.get("caminhos", []):
 		var pts := PackedVector2Array()
 		for p in cam["pontos"]:
@@ -57,7 +66,9 @@ func _draw() -> void:
 		var longe := p.length() > borda
 		if longe:
 			p = p.normalized() * borda
-		var r := 7.0 + sin(_t * 4.0) * 1.5
+		if longe and m.get("livre", false):
+			continue  # tarefas livres só aparecem quando estão no alcance do mapa
+		var r := (5.0 if m.get("livre", false) else 7.0) + sin(_t * 4.0) * 1.5
 		var los := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)])
 		draw_colored_polygon(los, m["cor"])
 		los.append(los[0])

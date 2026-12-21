@@ -17,6 +17,8 @@ window/stretch/aspect="expand"
 theme/custom_font="res://assets/fontes/Nunito.ttf"
 
 [rendering]
+; A versão web roda sem threads: acima deste número de objetos o Godot dividiria o trabalho entre threads e nada apareceria
+limits/spatial_indexer/threaded_cull_minimum_instances=65536
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="mobile"
 renderer/rendering_method.web="gl_compatibility"

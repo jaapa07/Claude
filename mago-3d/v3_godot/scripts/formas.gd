@@ -74,3 +74,54 @@ static func folha(larg: float, comp: float, dobra := 0.25) -> ArrayMesh:
 			t.append_array([ant[q], at[q], ant[q + 1], ant[q + 1], at[q], at[q + 1]])
 		ant = at
 	return _malha(t, false)
+
+
+## Separa uma malha importada nas peças soltas que a formam (pernas, asas…), para poder animá-las.
+## Devolve [{"malha", "centro", "min", "max", "sup"}], com os vértices de cada peça relativos ao centro dela.
+static func ilhas(malha: Mesh) -> Array:
+	var chave := "ilhas_" + malha.resource_path
+	if _cache.has(chave):
+		return _cache[chave]
+	var saida: Array = []
+	for sup in malha.get_surface_count():
+		var arr := malha.surface_get_arrays(sup)
+		var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var ix: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(vs.size()))
+		var id := {}
+		var pai: Array = []
+		var no := PackedInt32Array()
+		for v in vs:
+			var k := v.snapped(Vector3.ONE * 0.001)
+			if not id.has(k):
+				id[k] = pai.size()
+				pai.append(pai.size())
+			no.append(id[k])
+		var raiz := func(a: int) -> int:
+			while pai[a] != a:
+				a = pai[a]
+			return a
+		for t in range(0, ix.size(), 3):
+			var a: int = raiz.call(no[ix[t]])
+			for q in [1, 2]:
+				pai[raiz.call(no[ix[t + q]])] = a
+		var grupos := {}
+		for t in range(0, ix.size(), 3):
+			var g: int = raiz.call(no[ix[t]])
+			if not grupos.has(g):
+				grupos[g] = PackedVector3Array()
+			for q in 3:
+				grupos[g].append(vs[ix[t + q]])
+		for g in grupos:
+			var ps: PackedVector3Array = grupos[g]
+			var mn := ps[0]
+			var mx := ps[0]
+			for p in ps:
+				mn = mn.min(p)
+				mx = mx.max(p)
+			var c := (mn + mx) * 0.5
+			var rel := PackedVector3Array()
+			for p in ps:
+				rel.append(p - c)
+			saida.append({"malha": _malha(rel, true), "centro": c, "min": mn, "max": mx, "sup": sup})
+	_cache[chave] = saida
+	return saida

@@ -4,6 +4,9 @@ extends Control
 
 const RAIO := 84.0
 
+## Parte do centro que não move nada (o dedo nunca fica parado de verdade).
+const ZONA_MORTA := 0.16
+
 var ativo := false
 var base := Vector2.ZERO
 var dedo := Vector2.ZERO
@@ -14,6 +17,15 @@ func vetor() -> Vector2:
 		return Vector2.ZERO
 	var v := (dedo - base) / RAIO
 	return v.limit_length(1.0)
+
+
+## Comando para andar: zona morta no centro e resposta progressiva (pouco dedo = passo lento).
+func comando() -> Vector2:
+	var v := vetor()
+	var f := v.length()
+	if f <= ZONA_MORTA:
+		return Vector2.ZERO
+	return v / f * pow((f - ZONA_MORTA) / (1.0 - ZONA_MORTA), 1.35)
 
 
 func _process(_dt: float) -> void:

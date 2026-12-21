@@ -10,6 +10,7 @@ signal grimorio_pedido
 signal continuar
 signal despertar(el: String)
 signal sensibilidade_mudou(v: float)
+signal toque_mudou(v: float)
 signal volume_mudou(musica: float, efeitos: float)
 signal apagar_progresso
 
@@ -64,11 +65,20 @@ var combo_lbl: Label
 var _combo_t := 0.0
 var opcoes: PanelContainer
 var botao_opcoes: Button
-var sens_slider: HSlider
-var sens_valor: Label
+var linha_toque: VBoxContainer
+var linha_mouse: VBoxContainer
 var titulo_capitulo := ""
+var _titulos_missao: Array = []
+var _titular_t := 0.0
 var botao_esquiva: Button
 var chefe: VBoxContainer
+var fala: PanelContainer
+var fala_rosto: TextureRect
+var fala_nome: Label
+var fala_texto: Label
+var _falas: Array = []
+var _fala_t := 0.0
+var brasao: TextureRect
 var chefe_barra: ProgressBar
 var chefe_nome: Label
 var chefe_dica: Label
@@ -156,6 +166,7 @@ func montar(info: Dictionary) -> void:
 	_grimorio()
 	_combo()
 	_chefe()
+	_fala()
 	_opcoes()
 	_aviso_girar()
 
@@ -255,7 +266,15 @@ func _retrato() -> void:
 	v.add_theme_constant_override("separation", 4)
 	h.add_child(v)
 	titulo_lbl = _label("APRENDIZ ARCANO", cinzel, 18, Color.WHITE)
-	v.add_child(titulo_lbl)
+	var lt := HBoxContainer.new()
+	brasao = TextureRect.new()
+	brasao.custom_minimum_size = Vector2(26, 26)
+	brasao.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	brasao.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	brasao.visible = false
+	lt.add_child(brasao)
+	lt.add_child(titulo_lbl)
+	v.add_child(lt)
 	hp_barra = _barra(Color("e2392e"), Color("ff8a7a"), 18)
 	mp_barra = _barra(Color("2b7fe8"), Color("8fd0ff"), 18)
 	xp_barra = _barra(Color("d9a233"), Color("ffe08a"), 6)
@@ -609,16 +628,38 @@ func _painel_missoes() -> void:
 func atualizar_missoes(lista: Array) -> void:
 	for c in painel_missoes.get_children():
 		c.queue_free()
+	_titulos_missao.clear()
 	painel_missoes.add_child(_label(titulo_capitulo.to_upper() if titulo_capitulo != "" else "MISSÕES", cinzel, 15, OURO))
 	for m in lista:
 		var feito: bool = m["feito"]
-		var t := _label("• " + str(m["titulo"]) + ("  " + str(m["progresso"]) if m["progresso"] != "" and not feito else ""), nunito, 15, Color(0.6, 0.62, 0.7) if feito else (m["cor"] as Color).lightened(0.25))
+		var livre: bool = m.get("livre", false)
+		var t := _label("", nunito, 13 if livre else 15, Color(0.6, 0.62, 0.7) if feito else (m["cor"] as Color).lightened(0.25))
+		t.clip_text = true
+		t.custom_minimum_size = Vector2(262, 0)
 		painel_missoes.add_child(t)
+		_titulos_missao.append([t, m])
+		if livre:
+			continue  # tarefas livres ocupam uma linha só
 		var r := _label("Concluída" if feito else str(m["resumo"]), nunito, 12, Color(0.55, 0.58, 0.7) if feito else Color("dfe4ff"))
 		r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		r.custom_minimum_size = Vector2(262, 0)
 		painel_missoes.add_child(r)
 	mapa.missoes = lista
+	_titular_missoes()
+
+
+## Título, progresso e a distância até cada missão aberta.
+func _titular_missoes() -> void:
+	for par in _titulos_missao:
+		var m: Dictionary = par[1]
+		var txt := ("◇ " if m.get("livre", false) else "• ") + str(m["titulo"])
+		if not m["feito"]:
+			if m["progresso"] != "":
+				txt += "  " + str(m["progresso"])
+			var dist := Vector2(m["x"] - mapa.jogador.x, m["z"] - mapa.jogador.z).length()
+			if dist > 14.0:
+				txt += "  · %d m" % roundi(dist)
+		(par[0] as Label).text = txt
 
 
 func aviso(texto: String, cor := Color.WHITE) -> void:
@@ -692,6 +733,7 @@ func ativar_toque() -> void:
 	botao_pulo.visible = true
 	botao_esquiva.visible = true
 	ajuda_painel.visible = false
+	linha_mouse.visible = false
 	botao_grimorio.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	botao_opcoes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for s in slots:
@@ -713,6 +755,8 @@ func acao_toque(pos: Vector2) -> String:
 		return "esquivar"
 	if botao_grimorio.get_global_rect().grow(8).has_point(pos):
 		return "grimorio"
+	if fala.visible and fala.get_global_rect().has_point(pos):
+		return "fala"
 	if botao_opcoes.get_global_rect().grow(8).has_point(pos):
 		return "opcoes"
 	return ""
@@ -724,6 +768,10 @@ func _posicionar_toque(tela: Vector2) -> void:
 		barra.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		barra.position = tela - barra.size * 1.3 - Vector2(24, 20)
 		botao_pulo.position = Vector2(tela.x - 104 - 30, barra.position.y - 104 - 18)
+		# a fala dos mestres cabe no rodapé, entre o joystick e as magias
+		fala.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		fala.size.x = minf(620.0, barra.position.x - 262.0 - 14.0)
+		fala.position = Vector2(262, tela.y - fala.size.y - 20)
 		botao_esquiva.position = botao_pulo.position + Vector2(-96 - 18, 8)
 
 
@@ -863,26 +911,9 @@ func _opcoes() -> void:
 	v.add_theme_constant_override("separation", 14)
 	opcoes.add_child(v)
 	v.add_child(_label("Opções", cinzel, 32, Color("fff3cf")))
-	var h := HBoxContainer.new()
-	v.add_child(h)
-	var l := _label("Sensibilidade da câmera", nunito, 18, Color("dfe4ff"))
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(l)
-	sens_valor = _label("1,0", cinzel, 18, OURO_CLARO)
-	h.add_child(sens_valor)
-	sens_slider = HSlider.new()
-	sens_slider.min_value = 0.3
-	sens_slider.max_value = 2.5
-	sens_slider.step = 0.1
-	sens_slider.value = 1.0
-	sens_slider.custom_minimum_size = Vector2(0, 40)
-	sens_slider.focus_mode = Control.FOCUS_NONE
-	_estilo_slider(sens_slider)
-	sens_slider.value_changed.connect(func(x: float):
-		sens_valor.text = ("%.1f" % x).replace(".", ",")
-		sensibilidade_mudou.emit(x))
-	v.add_child(sens_slider)
-	v.add_child(_label("Arraste o mouse ou o dedo para girar. Mais alto = gira mais rápido.", nunito, 14, Color("aab3e8")))
+	linha_toque = _sensibilidade(v, "Câmera no toque (dedo)", func(x: float): toque_mudou.emit(x))
+	linha_mouse = _sensibilidade(v, "Câmera no mouse", func(x: float): sensibilidade_mudou.emit(x))
+	v.add_child(_label("Menor = gira mais devagar. Vale na hora e fica salvo.", nunito, 14, Color("aab3e8")))
 	vol_musica = _volume(v, "Música")
 	vol_efeitos = _volume(v, "Efeitos")
 	var hb := HBoxContainer.new()
@@ -896,6 +927,33 @@ func _opcoes() -> void:
 		apagar_progresso.emit()
 		apagar.text = "Progresso apagado")
 	hb.add_child(apagar)
+
+
+func _sensibilidade(pai: Control, texto: String, mudou: Callable) -> VBoxContainer:
+	var cx := VBoxContainer.new()
+	pai.add_child(cx)
+	var h := HBoxContainer.new()
+	cx.add_child(h)
+	var l := _label(texto, nunito, 18, Color("dfe4ff"))
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	var valor := _label("1,0", cinzel, 18, OURO_CLARO)
+	h.add_child(valor)
+	var s := HSlider.new()
+	s.min_value = 0.3
+	s.max_value = 2.5
+	s.step = 0.1
+	s.value = 1.0
+	s.custom_minimum_size = Vector2(0, 40)
+	s.focus_mode = Control.FOCUS_NONE
+	_estilo_slider(s)
+	s.value_changed.connect(func(x: float):
+		valor.text = ("%.1f" % x).replace(".", ",")
+		mudou.call(x))
+	cx.add_child(s)
+	cx.set_meta("slider", s)
+	cx.set_meta("valor", valor)
+	return cx
 
 
 func _estilo_slider(s: HSlider) -> void:
@@ -944,6 +1002,74 @@ func definir_volumes(musica: float, efeitos: float) -> void:
 	vol_efeitos.set_value_no_signal(efeitos)
 
 
+# ------------------------------------------------------------ fala dos mestres
+func _fala() -> void:
+	fala = PanelContainer.new()
+	var st := _caixa(14, 2)
+	st.bg_color = Color("161029", 0.93)
+	st.set_content_margin_all(10)
+	fala.add_theme_stylebox_override("panel", st)
+	fala.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	fala.offset_left = -290
+	fala.offset_right = 290
+	fala.offset_top = 150
+	fala.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fala.visible = false
+	jogo.add_child(fala)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fala.add_child(h)
+	fala_rosto = TextureRect.new()
+	fala_rosto.custom_minimum_size = Vector2(92, 92)
+	fala_rosto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fala_rosto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(fala_rosto)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(v)
+	fala_nome = _label("", cinzel, 17, OURO_CLARO)
+	fala_texto = _label("", nunito, 17, Color("eeeaff"))
+	fala_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fala_texto.custom_minimum_size = Vector2(200, 62)
+	v.add_child(fala_nome)
+	v.add_child(fala_texto)
+
+
+## Um mestre da Ordem fala com o mago (não interrompe o jogo; tocar na caixa passa adiante).
+func falar(retrato: String, nome: String, cor: Color, falas: Array) -> void:
+	_falas = []
+	for f in falas:
+		_falas.append([retrato, nome, cor, f])
+	_fala_t = 0.0
+
+
+func passar_fala() -> void:
+	_fala_t = 0.0
+
+
+func _atualizar_fala(dt: float) -> void:
+	if (_falas.is_empty() and not fala.visible) or despertar_aberto():
+		return
+	_fala_t -= dt
+	if _faixa_t > 0 and not fala.visible:
+		return  # espera o título do capítulo sair da tela
+	if _fala_t <= 0:
+		if _falas.is_empty():
+			fala.visible = false
+			return
+		var f: Array = _falas.pop_front()
+		fala_rosto.texture = load("res://assets/kit/retrato_%s.png" % f[0])
+		fala_nome.text = f[1]
+		fala_nome.add_theme_color_override("font_color", (f[2] as Color).lightened(0.3))
+		fala_texto.text = f[3]
+		fala_texto.visible_ratio = 0.0
+		_fala_t = 2.8 + str(f[3]).length() * 0.05
+		fala.visible = true
+	fala_texto.visible_ratio = minf(1.0, fala_texto.visible_ratio + dt * 55.0 / maxf(1.0, fala_texto.text.length()))
+
+
 # ------------------------------------------------------------ chefe
 func _chefe() -> void:
 	chefe = VBoxContainer.new()
@@ -984,9 +1110,10 @@ func esconder_chefe() -> void:
 	chefe.visible = false
 
 
-func definir_sensibilidade(x: float) -> void:
-	sens_slider.set_value_no_signal(x)
-	sens_valor.text = ("%.1f" % x).replace(".", ",")
+func definir_sensibilidade(mouse: float, dedo: float) -> void:
+	for par in [[linha_mouse, mouse], [linha_toque, dedo]]:
+		(par[0].get_meta("slider") as HSlider).set_value_no_signal(par[1])
+		(par[0].get_meta("valor") as Label).text = ("%.1f" % par[1]).replace(".", ",")
 
 
 # ------------------------------------------------------------ estado
@@ -1018,11 +1145,16 @@ func atualizar(j: Jogador, magias: Array, yaw_camera: float, dt: float) -> void:
 	mapa.yaw_jogador = j.yaw
 	mapa.yaw_camera = yaw_camera
 	mapa.queue_redraw()
+	_titular_t -= dt
+	if _titular_t <= 0:
+		_titular_t = 0.4
+		_titular_missoes()
 	_nome_t -= dt
 	nome_magia.modulate.a = clampf(_nome_t * 3, 0, 1)
 	_faixa_t -= dt
 	if not _derrota:
 		faixa_caixa.modulate.a = clampf(_faixa_t * 2.5, 0, 1)
+	_atualizar_fala(dt)
 	_aviso_t -= dt
 	aviso_lbl.modulate.a = clampf(_aviso_t * 1.5, 0, 1)
 	_combo_t -= dt

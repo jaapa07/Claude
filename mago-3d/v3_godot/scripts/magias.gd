@@ -161,6 +161,7 @@ func pares() -> Array:
 func convergencia(p: Vector3, alvo: Node3D) -> void:
 	var c := Vector3(p.x, chao(p.x, p.z), p.z)
 	Som.tocar("convergencia", 1.0, 0.03)
+	Som.tocar("magia_arcana", -3.0, 0.03)
 	circulo(c, triade["cor"], 12.0, 2.2, 0.8, 0.1)
 	circulo(c, triade["c2"], 7.0, 1.8, -1.6, 0.2)
 	clarao(c + Vector3(0, 3, 0), triade["cor"], 18.0, 1.0)
@@ -984,6 +985,8 @@ func _emissor(pos: Vector3, qtd: int, cores: Array, tam: float, vida: float, dur
 func habilidade(chave: String, p: Vector3, f: float, alvo: Node3D) -> void:
 	var L: Dictionary = LINHAGENS[chave]
 	Som.tocar("linhagem" if f >= 0.8 else "fusao", -1.0, 0.05, p)
+	if chave == "ar+fogo":
+		Som.tocar("magia_raio", -2.0, 0.06, p)
 	var els: Array = Array(chave.split("+"))
 	var s := {"nome": L["hab"], "cor": L["cor"], "c2": L["c2"], "dano": L["dano"], "els": els}
 	var cor: Color = L["cor"]
