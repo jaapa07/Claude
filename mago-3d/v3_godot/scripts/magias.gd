@@ -1,13 +1,15 @@
 class_name Magias
 extends Node3D
-## Magia elemental. O aprendiz escolhe duas afinidades entre Fogo, Água, Terra e Ar: as duas viram as
-## magias 1 e 2, e o par revela uma Linhagem (6 possíveis), que dá a magia 3. A 4 é o Escudo Arcano.
+## Magia elemental. O aprendiz começa com uma afinidade (Fogo, Água, Terra ou Ar). No nível 3 desperta a
+## segunda: o par revela uma Linhagem (6 possíveis) e a sua magia. No nível 6 desperta a terceira: a Tríade
+## (4 possíveis), cuja Convergência dispara as três linhagens do trio. Magias: 1–3 = elementos, 4 = linhagem
+## ou Tríade, 5 = Escudo Arcano. Slots ainda não despertados ficam trancados.
 ## Fusão: lançar um elemento e o outro em até 1,5 s faz o segundo projétil explodir numa versão menor da
 ## magia da linhagem (e registra a descoberta no grimório).
 ## Efeitos em três etapas (conjuração, trajeto, impacto) com sprites do kit, partículas (CPUParticles3D,
 ## funcionam em todo renderizador), luzes rápidas, ondas de choque e círculos mágicos no chão.
 
-signal acertou(boneco: Boneco, dano: int, critico: bool, magia: Dictionary)
+signal acertou(alvo: Node3D, dano: int, critico: bool, magia: Dictionary, mult: float)
 signal dano_proprio(n: int, de: Vector3)
 ## Toda magia que chega a algum lugar avisa: posição, elementos, raio, alvo atingido (ou null) e força (0–1).
 signal impacto(pos: Vector3, elementos: Array, raio: float, atingido: Node3D, forca: float)
@@ -41,6 +43,19 @@ const LINHAGENS := {
 	"ar+terra": {"nome": "Duna", "hab": "Redemoinho de Areia", "cor": Color("e0b870"), "c2": Color("fff0c0"), "dano": 9, "raio": 3.6, "sprite": "arcano", "tint": Color(1.0, 0.8, 0.45),
 		"desc": "Nômades das areias do Véu. O vento ergue a terra e a transforma em lâmina giratória."},
 }
+## As 4 Tríades (três elementos). Chave: os três em ordem alfabética.
+const TRIADES := {
+	"agua+fogo+terra": {"nome": "Primordial", "hab": "Convergência Primordial", "cor": Color("ffcf6a"), "c2": Color("fff4d0"),
+		"desc": "Fogo, água e pedra: a matéria do mundo antes de ter forma. O Primordial refaz o chão sob os pés do inimigo."},
+	"agua+ar+fogo": {"nome": "Tempestuoso", "hab": "Convergência da Tempestade", "cor": Color("9ab4ff"), "c2": Color("ffffff"),
+		"desc": "Calor, chuva e vento: a tempestade inteira obedece. Onde o Tempestuoso aponta, o céu desaba."},
+	"agua+ar+terra": {"nome": "Ancestral", "hab": "Convergência Ancestral", "cor": Color("8fe07a"), "c2": Color("eaffd8"),
+		"desc": "Rio, vento e raiz: a paciência das florestas mais velhas. O Ancestral cura o mundo e quem o fere paga."},
+	"ar+fogo+terra": {"nome": "Cataclísmico", "hab": "Convergência do Cataclismo", "cor": Color("ff7a4a"), "c2": Color("ffe0c0"),
+		"desc": "Fogo, vento e rocha: o vulcão que acorda. O Cataclísmico não pede licença ao chão."},
+}
+const NIVEL_SEGUNDA := 3
+const NIVEL_TERCEIRA := 6
 const JANELA_FUSAO := 1.5
 ## Intensidade geral dos efeitos (luzes, brilhos, partículas aditivas). 1 = original.
 const INTENSIDADE := 0.6
@@ -56,11 +71,13 @@ var bonecos: Array[Boneco] = []
 ## Tudo o que pode ser mirado e atingido: bonecos e alvos de missão (precisam de raio_alvo, altura_alvo,
 ## meia_altura e miravel).
 var alvos: Array[Node3D] = []
-## As 4 magias ativas: elemento A, elemento B, linhagem, escudo.
+## As 5 magias ativas: elementos A, B, C, linhagem/Tríade, escudo (trancadas até despertar).
 var dados: Array = []
 var elementos: Array = []
 var chave_linhagem := ""
 var linhagem: Dictionary = {}
+var chave_triade := ""
+var triade: Dictionary = {}
 var tex := {}
 var tex_circulo: Texture2D
 var tex_queimado: Texture2D
@@ -90,19 +107,65 @@ var _ultimo_el := ""
 var _ultimo_t := -10.0
 
 
-static func chave_de(a: String, b: String) -> String:
+static func chave_de(a: String, b: String, c := "") -> String:
 	var l := [a, b]
+	if c != "":
+		l.append(c)
 	l.sort()
 	return "+".join(l)
 
 
-## Sela as duas afinidades: monta as 4 magias ativas.
-func definir_elementos(a: String, b: String) -> void:
-	elementos = [a, b]
-	chave_linhagem = chave_de(a, b)
-	linhagem = LINHAGENS[chave_linhagem]
-	var hab := {"id": "lin", "els": [a, b], "nome": linhagem["hab"], "custo": 30, "cd": 6.0, "dano": linhagem["dano"], "cor": linhagem["cor"], "c2": linhagem["c2"], "atraso": 0.35, "pose": 0.75, "sprite": linhagem["sprite"], "tint": linhagem["tint"], "vis": "lin", "anim": "shield"}
-	dados = [ELEMENTOS[a], ELEMENTOS[b], hab, ESCUDO_DADOS]
+static func trancada(nome: String, nivel: int) -> Dictionary:
+	return {"id": "trancada", "bloqueado": true, "nivel": nivel, "els": [], "nome": nome, "custo": 0, "cd": 1.0, "cor": Color("5a5a78"), "c2": Color("8a8aa8"), "sprite": "arcano", "tint": Color(0.3, 0.3, 0.4), "vis": "trancada"}
+
+
+## Monta as 5 magias a partir das afinidades despertadas (1 a 3, na ordem em que vieram).
+func definir_elementos(els: Array) -> void:
+	elementos = els.duplicate()
+	chave_linhagem = ""
+	linhagem = {}
+	chave_triade = ""
+	triade = {}
+	dados = [ELEMENTOS[els[0]]]
+	dados.append(ELEMENTOS[els[1]] if els.size() > 1 else trancada("Segunda afinidade", NIVEL_SEGUNDA))
+	dados.append(ELEMENTOS[els[2]] if els.size() > 2 else trancada("Terceira afinidade", NIVEL_TERCEIRA))
+	if els.size() == 1:
+		dados.append(trancada("Linhagem", NIVEL_SEGUNDA))
+	else:
+		chave_linhagem = chave_de(els[0], els[1])
+		linhagem = LINHAGENS[chave_linhagem]
+		if els.size() == 2:
+			dados.append({"id": "lin", "els": [els[0], els[1]], "nome": linhagem["hab"], "custo": 30, "cd": 6.0, "dano": linhagem["dano"], "cor": linhagem["cor"], "c2": linhagem["c2"], "atraso": 0.35, "pose": 0.75, "sprite": linhagem["sprite"], "tint": linhagem["tint"], "vis": "lin", "anim": "shield"})
+		else:
+			chave_triade = chave_de(els[0], els[1], els[2])
+			triade = TRIADES[chave_triade]
+			dados.append({"id": "triade", "els": els.duplicate(), "nome": triade["hab"], "custo": 45, "cd": 9.0, "dano": 40, "cor": triade["cor"], "c2": triade["c2"], "atraso": 0.45, "pose": 0.9, "sprite": "arcano", "tint": triade["cor"], "vis": "triade", "anim": "shield"})
+	dados.append(ESCUDO_DADOS)
+
+
+## Pares de linhagem disponíveis (1 com duas afinidades, 3 com a Tríade).
+func pares() -> Array:
+	var r: Array = []
+	for x in elementos.size():
+		for y in range(x + 1, elementos.size()):
+			r.append(chave_de(elementos[x], elementos[y]))
+	return r
+
+
+## Convergência da Tríade: as três linhagens do trio, uma depois da outra, no mesmo ponto.
+func convergencia(p: Vector3, alvo: Node3D) -> void:
+	var c := Vector3(p.x, chao(p.x, p.z), p.z)
+	circulo(c, triade["cor"], 12.0, 2.2, 0.8, 0.1)
+	circulo(c, triade["c2"], 7.0, 1.8, -1.6, 0.2)
+	clarao(c + Vector3(0, 3, 0), triade["cor"], 18.0, 1.0)
+	var col := explosao(c + Vector3(0, 0.2, 0), 80, [triade["cor"], triade["c2"], Color.WHITE], 9.0, 0.3, 1.4, 0.0, 1.0)
+	col.spread = 12.0
+	camera.tremor = maxf(camera.tremor, 0.5)
+	var atraso := 0.0
+	for k in pares():
+		var chave: String = k
+		pendentes.append({"t": atraso, "f": func(): habilidade(chave, c, 0.85, alvo if alvo and is_instance_valid(alvo) else null)})
+		atraso += 0.45
 
 
 func _ready() -> void:
@@ -383,6 +446,8 @@ func lancar(i: int) -> Dictionary:
 		return {}
 	var s: Dictionary = dados[i]
 	var j := jogador
+	if s.get("bloqueado", false):
+		return {}
 	if j.morto > 0 or j.recargas[i] > 0 or j.mp < s["custo"] or j.trava > 0:
 		return {}
 	j.mp -= s["custo"]
@@ -399,15 +464,19 @@ func lancar(i: int) -> Dictionary:
 	j.modelo.rotation.y = j.yaw
 	j.iniciar_conjuracao(s["anim"], s["pose"])
 	_conjurar(s)
-	if s["vis"] == "lin":
+	if s["vis"] in ["lin", "triade"]:
 		var chave := chave_linhagem
+		var tri: bool = s["vis"] == "triade"
 		pendentes.append({"t": s["atraso"], "f": func():
 			var p: Vector3
 			if melhor and is_instance_valid(melhor):
 				p = melhor.global_position
 			else:
 				p = j.global_position + Vector3(sin(j.yaw), 0, cos(j.yaw)) * 9.0
-			habilidade(chave, p, 1.0, melhor)})
+			if tri:
+				convergencia(p, melhor)
+			else:
+				habilidade(chave, p, 1.0, melhor)})
 		return s
 	# fusão: outro elemento lançado logo depois do primeiro
 	var el: String = s["el"]
@@ -448,7 +517,7 @@ func _conjurar(s: Dictionary) -> void:
 			p.emission_ring_radius = 1.3
 			p.emission_ring_inner_radius = 1.2
 			p.emission_ring_height = 0.05
-		"lin":
+		"lin", "triade":
 			circulo(pes, cor, 3.4, 1.0, 1.5)
 			circulo(pes, c2, 2.2, 0.9, -2.5)
 			explosao(j.origem(tipo), 30, [cor, c2], 2.5, 0.2, 0.6, 1.0, 2.0)
@@ -605,10 +674,10 @@ func _projeteis(dt: float) -> void:
 		for b in alvos:
 			if not is_instance_valid(b) or b in p["ja"] or not _atinge(b, pos):
 				continue
-			if s.get("atravessa", false) and b is Boneco and p["fus"] == "":
+			if s.get("atravessa", false) and feribel(b) and p["fus"] == "":
 				# o vento corta e segue em frente
 				p["ja"].append(b)
-				_ferir(b as Boneco, s, v, 2.0)
+				_ferir(b, s, v, 2.0)
 				choque(pos, s["cor"], 1.2, 0.3, false)
 				explosao(pos, 16, [s["cor"], Color.WHITE], 4.0, 0.16, 0.35)
 				impacto.emit(pos, s["els"], 0.8, b, 1.0)
@@ -637,11 +706,26 @@ func _projeteis(dt: float) -> void:
 			projeteis.remove_at(k)
 
 
-func _ferir(b: Boneco, s: Dictionary, dir: Vector3, empurrao: float, mult := 1.0) -> void:
+static func feribel(b: Node3D) -> bool:
+	return is_instance_valid(b) and (b is Boneco or (b is Inimigo and not (b as Inimigo).morto))
+
+
+## Dano de magia num boneco ou criatura (com crítico e, nas criaturas, a roda dos elementos).
+func _ferir(b: Node3D, s: Dictionary, dir: Vector3, empurrao: float, mult := 1.0) -> void:
+	if not feribel(b):
+		return
 	var dano := maxi(1, int(round(float(s["dano"]) * mult * randf_range(0.85, 1.15))))
 	var crit := randf() < 0.15
-	acertou.emit(b, dano * 2 if crit else dano, crit, s)
-	b.acertar(dir, empurrao)
+	if crit:
+		dano *= 2
+	var m_el := 1.0
+	if b is Boneco:
+		(b as Boneco).acertar(dir, empurrao)
+	else:
+		var r := (b as Inimigo).ferir(dano, s["els"], dir, empurrao)
+		dano = r["dano"]
+		m_el = r["mult"]
+	acertou.emit(b, dano, crit, s, m_el)
 
 
 func _impacto(p: Dictionary, pos: Vector3, atingido: Node3D) -> void:
@@ -705,12 +789,12 @@ func _impacto(p: Dictionary, pos: Vector3, atingido: Node3D) -> void:
 			choque(pos, cor, 1.8, 0.3, false)
 			choque(Vector3(pos.x, gy + 0.08, pos.z), cor, 3.0, 0.4)
 			explosao(pos, 36, [cor, Color.WHITE], 7.0, 0.14, 0.45, 0.0, 4.0)
-	if atingido is Boneco:
-		_ferir(atingido as Boneco, s, p["vel"], 5.0 if vis == "fogo" else 3.0)
+	if feribel(atingido):
+		_ferir(atingido, s, p["vel"], 5.0 if vis == "fogo" else 3.0)
 	impacto.emit(pos, s["els"], raio, atingido, 1.0)
 	if p["fus"] != "":
 		fusao.emit(p["fus"], p["ordem"])
-		habilidade(p["fus"], atingido.global_position if atingido else pc, 0.6, atingido)
+		habilidade(p["fus"], atingido.global_position if atingido and is_instance_valid(atingido) else pc, 0.6, atingido if atingido and is_instance_valid(atingido) else null)
 
 
 # ------------------------------------------------------------ peças de efeito reutilizáveis
@@ -783,9 +867,11 @@ func raio_eletrico(a: Vector3, b: Vector3, cor: Color, vida := 0.35) -> void:
 
 ## Dano em área nos bonecos e aviso para as missões.
 func _area(c: Vector3, r: float, dano: float, els: Array, s: Dictionary, empurrao: float, forca := 1.0) -> void:
-	for b in bonecos:
+	for b in alvos.duplicate():
+		if not feribel(b):
+			continue
 		var d := Vector2(b.global_position.x - c.x, b.global_position.z - c.z)
-		if d.length() < r + 0.5:
+		if d.length() < r + 0.5 + float(b.get("raio_alvo")) * 0.5:
 			_ferir(b, s, Vector3(d.x, 0, d.y), empurrao, dano / float(s["dano"]))
 	impacto.emit(c, els, r, null, forca)
 
@@ -872,8 +958,7 @@ func habilidade(chave: String, p: Vector3, f: float, alvo: Node3D) -> void:
 				raio_eletrico(de, para, c2, 0.25)
 				clarao(para, cor, 8.0 * f, 0.3)
 				explosao(para, 20, [cor, Color.WHITE], 5.0, 0.16, 0.35, 0.0, 3.0)
-				if atual is Boneco:
-					_ferir(atual as Boneco, s, para - de, 3.0, f)
+				_ferir(atual, s, para - de, 3.0, f)
 				impacto.emit(para, els, 1.0, atual, f)
 				de = para
 				n += 1

@@ -1,6 +1,11 @@
 class_name Missoes
 extends Node3D
-## As três primeiras missões, feitas para usar os elementos de jeitos diferentes (não só "mate 10"):
+## A história em capítulos. Cada capítulo libera missões; terminar todas abre o próximo.
+##  1 O Primeiro Círculo: treino na arena e a Horta do Moinho.
+##  2 Chamas no Lago: o Lago em Chamas e a caça às Fagulhas.
+##  3 O Céu Antigo: o Rito das Constelações e os guardas do caminho (Silfos e Golens).
+##  4 O Guardião do Véu: as Ondinas do moinho e o chefe na clareira ao sul.
+## Missões que usam os elementos de jeitos diferentes (não só "derrote 10"):
 ##  • O Lago em Chamas — apagar as Chamas do Véu com Água, Terra ou Ar (o Fogo as alimenta).
 ##  • O Rito das Constelações — no círculo de pedras cai a noite; as runas acendem numa ordem e o mago
 ##    precisa acertar as pedras na mesma ordem. Errou, a sequência recomeça.
@@ -12,6 +17,7 @@ signal concluida(m: Dictionary)
 ## Primeira vez que o mago vê uma reação do mundo (vai para o grimório).
 signal descoberta(chave: String, titulo: String, texto: String)
 signal aviso(texto: String, cor: Color)
+signal capitulo_mudou(n: int, titulo: String, texto: String)
 
 
 ## Alvo de missão: mesmo contrato dos bonecos para mira e colisão das magias.
@@ -34,6 +40,16 @@ const RUNAS := [
 	[[0.24, 0.14, 0.76, 0.86], [0.76, 0.14, 0.24, 0.86], [0.24, 0.14, 0.24, 0.86], [0.76, 0.14, 0.76, 0.86]],
 ]
 
+const CAPITULOS := [
+	{"titulo": "Prólogo", "texto": ""},
+	{"titulo": "O Primeiro Círculo", "texto": "A Ordem dos Sete Círculos aceita um novo aprendiz. Treine na arena e ajude a vila: a seca chegou à horta."},
+	{"titulo": "Chamas no Lago", "texto": "O Véu se rasgou sobre o lago. Chamas que não queimam lenha, e criaturas de fagulha saindo delas."},
+	{"titulo": "O Céu Antigo", "texto": "As pedras do leste guardam a ordem das primeiras estrelas. Silfos e Golens vigiam o caminho."},
+	{"titulo": "O Guardião do Véu", "texto": "Algo grande atravessou o rasgo. Na clareira ao sul, além do moinho, o Guardião desperta."},
+	{"titulo": "Epílogo", "texto": "O rasgo se fechou, por enquanto. A vila está a salvo, e as criaturas que restaram ainda rondam os campos."},
+]
+
+var capitulo := 0
 var mundo: Mundo
 var jogador: Jogador
 var magias: Magias
@@ -56,11 +72,21 @@ var _t := 0.0
 
 func montar() -> void:
 	lista = [
-		{"id": "lago", "titulo": "O Lago em Chamas", "resumo": "Apague as Chamas do Véu com Água, Terra ou Ar. O Fogo só as alimenta.", "x": LAGO.x, "z": LAGO.z, "cor": Color("ff8a4a"), "feito": false, "progresso": "0/5",
+		{"id": "treino", "cap": 1, "meta": 12, "conta": 0, "titulo": "Primeiras Faíscas", "resumo": "Acerte os bonecos de treino da arena 12 vezes.", "x": 16.0, "z": -18.7, "cor": Color("ffd36a"), "feito": false, "progresso": "0/12",
+			"lore": "O mestre da arena diz que todo arquimago começou errando bonecos de palha."},
+		{"id": "fagulhas", "cap": 2, "meta": 5, "conta": 0, "titulo": "Caça às Fagulhas", "resumo": "Derrote 5 Fagulhas do Véu perto do lago. A Água vence o Fogo.", "x": 17.0, "z": -28.0, "cor": Color("ff7a1e"), "feito": false, "progresso": "0/5",
+			"lore": "As Fagulhas não são fogo de verdade: são saudade de fogo, vindas de um mundo que já queimou."},
+		{"id": "guardas", "cap": 3, "meta": 5, "conta": 0, "titulo": "Os Guardas do Caminho", "resumo": "Derrote 5 Silfos ou Golens. O Fogo vence o Ar; o Ar vence a Terra.", "x": 26.0, "z": -13.0, "cor": Color("7ff0bc"), "feito": false, "progresso": "0/5",
+			"lore": "Silfos e Golens não servem ao Véu: só odeiam quem acorda as pedras antigas."},
+		{"id": "ondinas", "cap": 4, "meta": 4, "conta": 0, "titulo": "Águas Paradas", "resumo": "Derrote 4 Ondinas Sombrias junto ao moinho. A Terra vence a Água.", "x": -15.0, "z": 30.0, "cor": Color("3aa8ff"), "feito": false, "progresso": "0/4",
+			"lore": "O poço do moinho voltou a ter água limpa. O moleiro jura que ouviu alguém agradecer lá do fundo."},
+		{"id": "guardiao", "cap": 4, "meta": 1, "conta": 0, "titulo": "O Guardião do Véu", "resumo": "Vença o Guardião na clareira ao sul. Ele troca de elemento: use a fraqueza da vez.", "x": 21.0, "z": 51.0, "cor": Color("b9a0ff"), "feito": false, "progresso": "",
+			"lore": "O Guardião não era mau: era a porta. Com ele caído, o rasgo do Véu se fecha devagar, como uma ferida."},
+		{"id": "lago", "cap": 2, "titulo": "O Lago em Chamas", "resumo": "Apague as Chamas do Véu com Água, Terra ou Ar. O Fogo só as alimenta.", "x": LAGO.x, "z": LAGO.z, "cor": Color("ff8a4a"), "feito": false, "progresso": "0/5",
 			"lore": "As Chamas do Véu nascem onde o Véu está fino. Apagá-las não fecha o rasgo: só o esconde, por enquanto."},
-		{"id": "rito", "titulo": "O Rito das Constelações", "resumo": "No círculo de pedras a leste, repita a ordem em que as estrelas acendem.", "x": RITO.x, "z": RITO.y, "cor": Color("b9a0ff"), "feito": false, "progresso": "",
+		{"id": "rito", "cap": 3, "titulo": "O Rito das Constelações", "resumo": "No círculo de pedras a leste, repita a ordem em que as estrelas acendem.", "x": RITO.x, "z": RITO.y, "cor": Color("b9a0ff"), "feito": false, "progresso": "",
 			"lore": "As cinco pedras são mais velhas que o castelo. Guardam a ordem em que as estrelas acenderam no primeiro céu."},
-		{"id": "horta", "titulo": "A Horta do Moinho", "resumo": "Faça os brotos crescerem com Água e Terra. O Fogo queima a plantação.", "x": 2.0, "z": 29.0, "cor": Color("7fe05a"), "feito": false, "progresso": "0/4",
+		{"id": "horta", "cap": 1, "titulo": "A Horta do Moinho", "resumo": "Faça os brotos crescerem com Água e Terra. O Fogo queima a plantação.", "x": 2.0, "z": 29.0, "cor": Color("7fe05a"), "feito": false, "progresso": "0/4",
 			"lore": "O moleiro jura que a seca começou no mesmo dia em que as chamas surgiram no lago."},
 	]
 	if visual:
@@ -81,7 +107,90 @@ func montar() -> void:
 	_montar_horta()
 	for m in lista:
 		faroes[m["id"]] = _farol(Vector3(m["x"], magias.chao(m["x"], m["z"]), m["z"]), m["cor"])
+		faroes[m["id"]].visible = false
 	magias.impacto.connect(_impacto)
+
+
+func ativa(id: String) -> bool:
+	var m := missao(id)
+	return not m.is_empty() and m["cap"] == capitulo and not m["feito"]
+
+
+## Missões do capítulo atual (para o painel e o minimapa).
+func atuais() -> Array:
+	var r: Array = []
+	for m in lista:
+		if m["cap"] == capitulo:
+			r.append(m)
+	return r
+
+
+## Abre o capítulo n: mostra faróis, acende as chamas do lago etc.
+func abrir_capitulo(n: int, silencioso := false) -> void:
+	capitulo = n
+	for m in lista:
+		(faroes[m["id"]] as Node3D).visible = m["cap"] == n and not m["feito"]
+	var lago_vivo: bool = n >= 2 and not missao("lago")["feito"]
+	for c in chamas:
+		c.visible = lago_vivo and c.dados["acesa"]
+		c.miravel = c.visible
+	if not silencioso:
+		var cap: Dictionary = CAPITULOS[mini(n, CAPITULOS.size() - 1)]
+		capitulo_mudou.emit(n, cap["titulo"], cap["texto"])
+	mudou.emit()
+
+
+## Missões de contagem (treino, caçadas, chefe).
+func contar(id: String, n := 1) -> void:
+	if not ativa(id):
+		return
+	var m := missao(id)
+	m["conta"] = mini(int(m["meta"]), int(m["conta"]) + n)
+	m["progresso"] = "%d/%d" % [m["conta"], m["meta"]] if int(m["meta"]) > 1 else ""
+	mudou.emit()
+	if m["conta"] >= m["meta"]:
+		_concluir(id)
+
+
+## Estado para salvar.
+func estado() -> Dictionary:
+	var feitas: Array = []
+	var contas := {}
+	for m in lista:
+		if m["feito"]:
+			feitas.append(m["id"])
+		contas[m["id"]] = m.get("conta", 0)
+	return {"capitulo": capitulo, "feitas": feitas, "contas": contas, "vistos": vistos.keys()}
+
+
+## Recupera um jogo salvo (sem anúncios): missões feitas, contagens e o mundo como ficou.
+func restaurar(e: Dictionary) -> void:
+	for k in e.get("vistos", []):
+		vistos[k] = true
+	for m in lista:
+		m["conta"] = int(e.get("contas", {}).get(m["id"], 0))
+		if m.has("meta") and int(m["meta"]) > 1:
+			m["progresso"] = "%d/%d" % [m["conta"], m["meta"]]
+		if m["id"] in e.get("feitas", []):
+			m["feito"] = true
+	if missao("lago")["feito"]:
+		for c in chamas:
+			c.dados["acesa"] = false
+			magias.alvos.erase(c)
+	if missao("horta")["feito"]:
+		for c in canteiros:
+			c.dados["g"] = 1.0
+			c.dados["pronto"] = true
+			c.miravel = false
+			magias.alvos.erase(c)
+			for fl in c.dados["flores"]:
+				fl.visible = true
+			_crescer(c)
+	if missao("rito")["feito"]:
+		rito["estado"] = "completo"
+		for p in pedras:
+			p.dados["fixa"] = true
+	abrir_capitulo(int(e.get("capitulo", 1)), true)
 
 
 func missao(id: String) -> Dictionary:
@@ -103,6 +212,11 @@ func _concluir(id: String) -> void:
 	tw.tween_callback(f.hide)
 	concluida.emit(m)
 	mudou.emit()
+	# capítulo completo: abre o próximo
+	for o in lista:
+		if o["cap"] == capitulo and not o["feito"]:
+			return
+	get_tree().create_timer(3.5).timeout.connect(func(): abrir_capitulo(capitulo + 1))
 
 
 func _descobrir(chave: String, titulo: String, texto: String) -> void:
@@ -211,6 +325,8 @@ func _montar_lago() -> void:
 		luz.omni_range = 8.0
 		luz.position.y = 1.4
 		alvo.add_child(luz)
+		alvo.visible = false
+		alvo.miravel = false
 		alvo.dados = {"tipo": "chama", "vida": 2.0, "fogo": fogo, "brasas": brasas, "fumaca": fumaca, "luz": luz, "acesa": true}
 		chamas.append(alvo)
 
@@ -384,7 +500,7 @@ func _rito(dt: float) -> void:
 	var r := rito
 	match r["estado"]:
 		"dormindo":
-			if dist < 10.0 and jogador.morto == 0:
+			if dist < 10.0 and jogador.morto == 0 and ativa("rito"):
 				var seq := [0, 1, 2, 3, 4]
 				seq.shuffle()
 				r["seq"] = seq
@@ -609,8 +725,9 @@ func _impacto(pos: Vector3, els: Array, raio: float, atingido: Node3D, forca: fl
 		var al := a as Alvo
 		if al == atingido or (Vector2(al.global_position.x - pos.x, al.global_position.z - pos.z).length() < raio + al.raio_alvo and absf(al.global_position.y - pos.y) < 4.0):
 			if al.dados["tipo"] == "chama":
-				_reagir_chama(al, els, forca)
-			else:
+				if ativa("lago"):
+					_reagir_chama(al, els, forca)
+			elif ativa("horta"):
 				_reagir_canteiro(al, els, forca)
 	if atingido is Alvo and (atingido as Alvo).dados.get("tipo", "") == "pedra":
 		_reagir_pedra(atingido as Alvo)

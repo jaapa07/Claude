@@ -1,7 +1,23 @@
 extends Node3D
 ## RPG Arcano — versão Godot. Monta o mundo, o mago, a câmera, as magias, os bonecos, as missões e o HUD,
-## e trata entrada (teclado, mouse, controle e toque), estados (tela inicial / jogando), linhagem,
-## grimório, nível, dano, derrota e renascimento.
+## e trata entrada (teclado, mouse, controle e toque), estados (tela inicial / jogando), progressão de
+## afinidades (origem → Linhagem no nível 3 → Tríade no nível 6), capítulos, criaturas, conquistas, combo,
+## grimório, progresso salvo, nível, dano, derrota e renascimento.
+
+const ARQUIVO := "user://rpg_arcano_progresso.json"
+const ARQUIVO_OPCOES := "user://rpg_arcano_opcoes.json"
+const CONQUISTAS := [
+	{"id": "faisca", "nome": "Primeira Faísca", "desc": "Lance a primeira magia.", "xp": 5},
+	{"id": "despertar", "nome": "Despertar", "desc": "Desperte a segunda afinidade e a sua Linhagem.", "xp": 20},
+	{"id": "triade", "nome": "A Tríade", "desc": "Desperte a terceira afinidade.", "xp": 40},
+	{"id": "alquimista", "nome": "Alquimista", "desc": "Descubra uma fusão.", "xp": 15},
+	{"id": "fusoes4", "nome": "Mestre das Fusões", "desc": "Descubra 4 fusões diferentes.", "xp": 50},
+	{"id": "fraqueza", "nome": "Ponto Fraco", "desc": "Acerte 10 criaturas com a fraqueza delas.", "xp": 25},
+	{"id": "cacador", "nome": "Caçador do Véu", "desc": "Derrote 15 criaturas.", "xp": 40},
+	{"id": "combo10", "nome": "Ritmo Arcano", "desc": "Chegue a um combo de 10.", "xp": 25},
+	{"id": "convergencia", "nome": "Convergência", "desc": "Use a magia da Tríade.", "xp": 20},
+	{"id": "guardiao", "nome": "Porta Fechada", "desc": "Vença o Guardião do Véu.", "xp": 80},
+]
 
 var mundo: Mundo
 var jogador: Jogador
@@ -11,6 +27,15 @@ var hud: Hud
 var numeros: NumerosDano
 var visual: VisualRPGArcano
 var missoes: Missoes
+var inimigos: Inimigos
+var elementos: Array = []
+var conquistas: Array = []
+var stats := {"magias": 0, "fraquezas": 0, "abates": 0, "combo_max": 0}
+var combo := 0
+var _combo_t := 0.0
+var _salvar_t := 60.0
+var _despertar_pendente := false
+var continuando := false
 ## O que o mago já aprendeu: fusões feitas, reações do mundo e crônicas das missões.
 var grimorio := {"fusoes": {}, "reacoes": [], "cronicas": []}
 var _dedos := {}
@@ -66,6 +91,15 @@ func _ready() -> void:
 	missoes.visual = visual
 	add_child(missoes)
 	missoes.montar()
+	inimigos = Inimigos.new()
+	inimigos.name = "Inimigos"
+	inimigos.mundo = mundo
+	inimigos.jogador = jogador
+	inimigos.magias = magias
+	inimigos.dano_jogador = dano_no_jogador
+	add_child(inimigos)
+	inimigos.derrotado.connect(_inimigo_derrotado)
+	inimigos.troca_guardiao.connect(func(el: String): hud.aviso("O Guardião agora é %s: use %s!" % [Magias.ELEMENTOS[el]["elemento"], _quem_vence(el)], Magias.ELEMENTOS[el]["cor"]))
 	numeros = NumerosDano.new()
 	add_child(numeros)
 	_particulas_ambiente()
@@ -75,11 +109,27 @@ func _ready() -> void:
 	hud.jogar.connect(comecar)
 	hud.magia_clicada.connect(lancar)
 	hud.grimorio_pedido.connect(alternar_grimorio)
-	missoes.mudou.connect(func(): hud.atualizar_missoes(missoes.lista))
+	hud.continuar.connect(continuar_jogo)
+	hud.despertar.connect(despertar)
+	hud.sensibilidade_mudou.connect(func(x: float):
+		camera.sensibilidade = x
+		_salvar_opcoes())
+	hud.apagar_progresso.connect(func(): DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQUIVO)))
+	missoes.mudou.connect(_missoes_mudaram)
+	missoes.capitulo_mudou.connect(_capitulo_mudou)
 	missoes.aviso.connect(func(t: String, c: Color): hud.aviso(t, c))
 	missoes.descoberta.connect(_descoberta)
 	missoes.concluida.connect(_missao_concluida)
-	hud.atualizar_missoes(missoes.lista)
+	_carregar_opcoes()
+	var salvo := _ler_progresso()
+	if not salvo.is_empty():
+		var els: Array = salvo.get("elementos", [])
+		var nome := "Afinidade: " + str(Magias.ELEMENTOS[els[0]]["elemento"])
+		if els.size() == 2:
+			nome = "Linhagem " + Hud._de(Magias.LINHAGENS[Magias.chave_de(els[0], els[1])]["nome"])
+		elif els.size() == 3:
+			nome = "Tríade " + str(Magias.TRIADES[Magias.chave_de(els[0], els[1], els[2])]["nome"])
+		hud.mostrar_continuar("Continuar · %s · Nível %d" % [nome, int(salvo.get("nivel", 1))])
 
 
 func _alinhar_sol() -> void:
@@ -112,41 +162,187 @@ func _particulas_ambiente() -> void:
 	p.position = Vector3(0, 1.8, 0)
 
 
-## Sela as afinidades e começa (para testes e atalhos).
-func escolher_linhagem(a: String, b: String) -> void:
-	hud.escolhidos = [a, b]
-	hud._atualizar_escolha()
+## Começa com a afinidade de origem `el` (para testes e atalhos).
+func escolher_origem(el: String) -> void:
+	hud.escolher(el)
 	comecar()
 
 
 func comecar() -> void:
 	if jogando:
 		return
-	if hud.escolhidos.size() != 2:
-		hud.lin_titulo.text = "Escolha duas afinidades para começar"
+	if hud.escolhidos.is_empty():
+		hud.lin_titulo.text = "Escolha uma afinidade para começar"
 		return
-	magias.definir_elementos(hud.escolhidos[0], hud.escolhidos[1])
-	hud.definir_magias(magias.dados)
-	hud.linhagem_escolhida(magias.linhagem)
+	elementos = [hud.escolhidos[0]]
+	_iniciar_partida()
+	var e: Dictionary = Magias.ELEMENTOS[elementos[0]]
+	hud.anunciar("Afinidade de origem", str(e["elemento"]), 3.0)
+	missoes.abrir_capitulo(1)
+	inimigos.definir_capitulo(1)
+	salvar()
+
+
+## Retoma o progresso salvo.
+func continuar_jogo() -> void:
+	if jogando:
+		return
+	var d := _ler_progresso()
+	if d.is_empty():
+		return
+	continuando = true
+	elementos = d["elementos"]
+	jogador.nivel = int(d.get("nivel", 1))
+	jogador.xp = int(d.get("xp", 0))
+	grimorio = d.get("grimorio", grimorio)
+	conquistas = d.get("conquistas", [])
+	for k in d.get("stats", {}):
+		stats[k] = d["stats"][k]
+	missoes.restaurar(d.get("missoes", {}))
+	_iniciar_partida()
+	hud.anunciar("Bem-vindo de volta", str(Missoes.CAPITULOS[mini(missoes.capitulo, Missoes.CAPITULOS.size() - 1)]["titulo"]), 3.0)
+	inimigos.definir_capitulo(missoes.capitulo)
+	_checar_despertar()
+
+
+func _iniciar_partida() -> void:
+	_aplicar_elementos()
 	jogando = true
-	hud.anunciar("O Véu reconhece a sua linhagem", "Linhagem " + Hud._de(magias.linhagem["nome"]), 3.2)
-	_atualizar_grimorio(false)
+	inimigos.ativo = true
 	camera.vitrine = false
 	camera.yaw = jogador.yaw + PI
 	hud.comecar()
 
 
+func _aplicar_elementos() -> void:
+	magias.definir_elementos(elementos)
+	hud.definir_magias(magias.dados)
+	if not magias.triade.is_empty():
+		hud.titulo_lbl.text = ("Tríade " + str(magias.triade["nome"])).to_upper()
+	elif not magias.linhagem.is_empty():
+		hud.linhagem_escolhida(magias.linhagem)
+	else:
+		hud.titulo_lbl.text = ("Aprendiz de " + str(Magias.ELEMENTOS[elementos[0]]["elemento"])).to_upper()
+	_atualizar_grimorio(false)
+
+
+## Abre a escolha de afinidade se o nível já permite (nível 3: segunda; nível 6: terceira).
+func _checar_despertar() -> void:
+	if hud.despertar_aberto():
+		return
+	var n := jogador.nivel
+	if (elementos.size() == 1 and n >= Magias.NIVEL_SEGUNDA) or (elementos.size() == 2 and n >= Magias.NIVEL_TERCEIRA):
+		hud.mostrar_despertar(elementos, n)
+
+
+func despertar(el: String) -> void:
+	if el in elementos or elementos.size() >= 3:
+		return
+	hud.fechar_despertar()
+	elementos.append(el)
+	_aplicar_elementos()
+	magias.efeito_nivel(jogador.global_position)
+	magias.explosao(jogador.global_position + Vector3(0, 1, 0), 80, [Magias.ELEMENTOS[el]["cor"], Color.WHITE], 6.0, 0.3, 1.2, 0.0, 1.2)
+	if elementos.size() == 2:
+		hud.anunciar("Sua Linhagem despertou", "Linhagem " + Hud._de(magias.linhagem["nome"]), 3.5)
+		_conquistar("despertar")
+	else:
+		hud.anunciar("A Tríade se completa", str(magias.triade["nome"]), 3.5)
+		_conquistar("triade")
+	salvar()
+	_checar_despertar.call_deferred()
+
+
 func lancar(i: int) -> void:
-	if not jogando:
+	if not jogando or hud.despertar_aberto():
+		return
+	if i >= magias.dados.size():
+		return
+	var d: Dictionary = magias.dados[i]
+	if d.get("bloqueado", false):
+		hud.aviso("%s: desperta no nível %d" % [d["nome"], d["nivel"]], Color("c8c8e0"))
 		return
 	var s := magias.lancar(i)
 	if not s.is_empty():
 		hud.mostrar_magia(s, i)
+		stats["magias"] += 1
+		_conquistar("faisca")
+		if s["vis"] == "triade":
+			_conquistar("convergencia")
 
 
-func _acertou(b: Boneco, dano: int, crit: bool, s: Dictionary) -> void:
-	numeros.mostrar(b.global_position + Vector3(0, 2.4, 0), str(dano) + ("!" if crit else ""), s["cor"], crit)
-	jogador.ganhar_xp(ceili(dano / 2.0))
+func _acertou(b: Node3D, dano: int, crit: bool, s: Dictionary, mult: float) -> void:
+	var cor: Color = s["cor"]
+	var texto := str(dano) + ("!" if crit else "")
+	if b is Inimigo:
+		if mult > 1.0:
+			texto += " FRACO!"
+			cor = Color("ffe08a")
+			stats["fraquezas"] += 1
+			if stats["fraquezas"] >= 10:
+				_conquistar("fraqueza")
+		elif mult < 1.0:
+			texto += " resiste"
+			cor = Color("9a9ab0")
+	var y := 2.4 if b is Boneco else float((b as Inimigo).d["voo"]) * float((b as Inimigo).d.get("escala", 1.0)) + 1.4
+	numeros.mostrar(b.global_position + Vector3(0, y, 0), texto, cor, crit or mult > 1.0)
+	# combo: acertos seguidos rendem mais experiência
+	combo += 1
+	_combo_t = 2.5
+	stats["combo_max"] = maxi(stats["combo_max"], combo)
+	hud.mostrar_combo(combo)
+	if combo >= 10:
+		_conquistar("combo10")
+	var bonus := 1.0 + minf(combo, 20) * 0.05
+	if b is Boneco:
+		# bonecos só ensinam o básico: depois do nível 3 não rendem mais experiência
+		if jogador.nivel < Magias.NIVEL_SEGUNDA:
+			jogador.ganhar_xp(ceili(dano / 3.0 * bonus))
+		missoes.contar("treino")
+	else:
+		jogador.ganhar_xp(ceili(dano / 5.0 * bonus))
+
+
+func _inimigo_derrotado(i: Inimigo) -> void:
+	stats["abates"] += 1
+	jogador.ganhar_xp(int(i.d["xp"]))
+	numeros.mostrar(i.global_position + Vector3(0, 3.0, 0), "+%d xp" % int(i.d["xp"]), Color("ffd36a"), true)
+	if stats["abates"] >= 15:
+		_conquistar("cacador")
+	if not grimorio.has("bestiario"):
+		grimorio["bestiario"] = []
+	if not i.tipo in grimorio["bestiario"]:
+		grimorio["bestiario"].append(i.tipo)
+		_atualizar_grimorio(false)
+	match i.tipo:
+		"fagulha":
+			missoes.contar("fagulhas")
+		"silfo", "golem":
+			missoes.contar("guardas")
+		"ondina":
+			missoes.contar("ondinas")
+		"guardiao":
+			missoes.contar("guardiao")
+			_conquistar("guardiao")
+
+
+func _quem_vence(el: String) -> String:
+	for e in Inimigos.VENCE:
+		if Inimigos.VENCE[e] == el:
+			return Magias.ELEMENTOS[e]["elemento"]
+	return "?"
+
+
+func _conquistar(id: String) -> void:
+	if id in conquistas:
+		return
+	for c in CONQUISTAS:
+		if c["id"] == id:
+			conquistas.append(id)
+			hud.aviso("Conquista: %s (+%d xp)" % [c["nome"], c["xp"]], Color("ffd36a"))
+			jogador.ganhar_xp(int(c["xp"]))
+			_atualizar_grimorio(false)
+			return
 
 
 func _curar(n: int) -> void:
@@ -162,7 +358,10 @@ func _fusao(chave: String, ordem: Array) -> void:
 		return
 	grimorio["fusoes"][k] = true
 	hud.anunciar("Fusão descoberta! %s → %s" % [Magias.ELEMENTOS[ordem[0]]["elemento"], Magias.ELEMENTOS[ordem[1]]["elemento"]], str(L["hab"]), 2.6)
-	jogador.ganhar_xp(15)
+	jogador.ganhar_xp(20)
+	_conquistar("alquimista")
+	if grimorio["fusoes"].size() >= 4:
+		_conquistar("fusoes4")
 	_atualizar_grimorio(false)
 
 
@@ -178,6 +377,21 @@ func _missao_concluida(m: Dictionary) -> void:
 	jogador.ganhar_xp(60)
 	magias.efeito_nivel(jogador.global_position)
 	_atualizar_grimorio(false)
+	salvar()
+
+
+func _missoes_mudaram() -> void:
+	hud.titulo_capitulo = "Cap. %d · %s" % [missoes.capitulo, Missoes.CAPITULOS[mini(missoes.capitulo, Missoes.CAPITULOS.size() - 1)]["titulo"]] if missoes.capitulo < 5 else "Epílogo"
+	hud.atualizar_missoes(missoes.atuais())
+
+
+func _capitulo_mudou(n: int, titulo: String, texto: String) -> void:
+	inimigos.definir_capitulo(n)
+	hud.anunciar("Capítulo %d" % n if n < 5 else "Fim do Primeiro Ato", titulo, 4.0)
+	get_tree().create_timer(4.2).timeout.connect(func(): hud.aviso(texto, Color("e8d6a0")))
+	grimorio["cronicas"].append(["Capítulo %d · %s" % [n, titulo] if n < 5 else titulo, texto])
+	_atualizar_grimorio(false)
+	salvar()
 
 
 func alternar_grimorio() -> void:
@@ -189,47 +403,110 @@ func alternar_grimorio() -> void:
 		_atualizar_grimorio(true)
 
 
+func _cor(c: Color) -> String:
+	return c.lightened(0.2).to_html(false)
+
+
 func _atualizar_grimorio(abrir: bool) -> void:
 	if magias.dados.is_empty():
 		return
-	var L: Dictionary = magias.linhagem
-	var a: Dictionary = Magias.ELEMENTOS[magias.elementos[0]]
-	var b: Dictionary = Magias.ELEMENTOS[magias.elementos[1]]
-	var t := "[b][color=#ffe08a]Linhagem %s[/color][/b]   [color=#aab3e8]%s + %s[/color]\n%s\n\n" % [Hud._de(L["nome"]), a["elemento"], b["elemento"], L["desc"]]
+	var nomes: Array = []
+	for e in elementos:
+		nomes.append(Magias.ELEMENTOS[e]["elemento"])
+	var t := ""
+	if not magias.triade.is_empty():
+		t += "[b][color=#ffe08a]Tríade %s[/color][/b]   [color=#aab3e8]%s[/color]\n%s\n\n" % [magias.triade["nome"], " + ".join(nomes), magias.triade["desc"]]
+	if not magias.linhagem.is_empty():
+		t += "[b][color=#ffe08a]Linhagem %s[/color][/b]   [color=#aab3e8]%s + %s[/color]\n%s\n\n" % [Hud._de(magias.linhagem["nome"]), nomes[0], nomes[1], magias.linhagem["desc"]]
+	else:
+		t += "[b][color=#ffe08a]Aprendiz de %s[/color][/b]\nNo nível %d desperta a segunda afinidade e a sua Linhagem.\n\n" % [nomes[0], Magias.NIVEL_SEGUNDA]
 	t += "[b]Magias[/b]\n"
 	for i in magias.dados.size():
 		var s: Dictionary = magias.dados[i]
-		t += "  [color=#%s]%d · %s[/color]   custo %d · recarga %.1f s\n" % [(s["cor"] as Color).lightened(0.2).to_html(false), i + 1, s["nome"], s["custo"], s["cd"]]
-	t += "\n[b]Fusões[/b]   [color=#aab3e8]lance um elemento e o outro em até 1,5 s[/color]\n"
-	for ordem in [[a, b], [b, a]]:
-		var k := "%s>%s" % [ordem[0]["el"], ordem[1]["el"]]
-		if grimorio["fusoes"].has(k):
-			t += "  [color=#ffe08a]%s → %s[/color]: %s no ponto de impacto\n" % [ordem[0]["elemento"], ordem[1]["elemento"], L["hab"]]
+		if s.get("bloqueado", false):
+			t += "  [color=#6a6a8a]%d · %s (nível %d)[/color]\n" % [i + 1, s["nome"], s["nivel"]]
 		else:
-			t += "  [color=#6a6a8a]%s → %s: ???[/color]\n" % [ordem[0]["elemento"], ordem[1]["elemento"]]
+			t += "  [color=#%s]%d · %s[/color]   custo %d · recarga %.1f s\n" % [_cor(s["cor"]), i + 1, s["nome"], s["custo"], s["cd"]]
+	t += "\n[b]Roda dos elementos[/b]   [color=#aab3e8]Água › Fogo › Ar › Terra › Água (dobro de dano na fraqueza, metade no mesmo elemento)[/color]\n"
+	if elementos.size() >= 2:
+		t += "\n[b]Fusões[/b]   [color=#aab3e8]lance um elemento e outro em até 1,5 s[/color]\n"
+		for x in elementos:
+			for y in elementos:
+				if x == y:
+					continue
+				var k := "%s>%s" % [x, y]
+				var L: Dictionary = Magias.LINHAGENS[Magias.chave_de(x, y)]
+				if grimorio["fusoes"].has(k):
+					t += "  [color=#ffe08a]%s → %s[/color]: %s\n" % [Magias.ELEMENTOS[x]["elemento"], Magias.ELEMENTOS[y]["elemento"], L["hab"]]
+				else:
+					t += "  [color=#6a6a8a]%s → %s: ???[/color]\n" % [Magias.ELEMENTOS[x]["elemento"], Magias.ELEMENTOS[y]["elemento"]]
+	t += "\n[b]Bestiário[/b]\n"
+	var vistos: Array = grimorio.get("bestiario", [])
+	if vistos.is_empty():
+		t += "  [color=#6a6a8a]Nenhuma criatura derrotada ainda.[/color]\n"
+	for tipo in vistos:
+		var d: Dictionary = Inimigos.TIPOS[tipo]
+		var fraq := "muda de elemento" if d["el"] == "ciclo" else "fraqueza: " + _quem_vence(d["el"])
+		t += "  [color=#%s]%s[/color] (%s) — %s\n" % [_cor(d["cor"]), d["nome"], fraq, d["desc"]]
+	t += "\n[b]Conquistas[/b]   [color=#aab3e8]%d de %d[/color]\n" % [conquistas.size(), CONQUISTAS.size()]
+	for c in CONQUISTAS:
+		if c["id"] in conquistas:
+			t += "  [color=#ffd36a]%s[/color] — %s\n" % [c["nome"], c["desc"]]
+		else:
+			t += "  [color=#6a6a8a]%s — %s[/color]\n" % [c["nome"], c["desc"]]
 	t += "\n[b]O que o mundo ensinou[/b]\n"
 	if grimorio["reacoes"].is_empty():
 		t += "  [color=#6a6a8a]Nada ainda. Experimente os elementos nas missões.[/color]\n"
 	for r in grimorio["reacoes"]:
 		t += "  [color=#e8d6a0]%s[/color] — %s\n" % r
 	t += "\n[b]Crônicas[/b]\n"
-	if grimorio["cronicas"].is_empty():
-		t += "  [color=#6a6a8a]Complete missões para ouvir as histórias da vila.[/color]\n"
 	for c in grimorio["cronicas"]:
 		t += "  [color=#b9a0ff]%s[/color] — %s\n" % c
-	t += "\n[b]Outras linhagens[/b]\n  "
-	var outras: Array = []
-	for k in Magias.LINHAGENS:
-		if k != magias.chave_linhagem:
-			var els: Array = Array(k.split("+"))
-			outras.append("[color=#6a6a8a]??? (%s + %s)[/color]" % [Magias.ELEMENTOS[els[0]]["elemento"], Magias.ELEMENTOS[els[1]]["elemento"]])
-	t += " · ".join(outras)
 	hud.mostrar_grimorio(t, abrir or hud.grimorio.visible)
 
 
 func _nivel_subiu(n: int) -> void:
 	hud.anunciar("Subiu de nível!", "Nível %d" % n, 2.2)
 	magias.efeito_nivel(jogador.global_position)
+	if jogando:
+		get_tree().create_timer(1.2).timeout.connect(_checar_despertar)
+		salvar()
+
+
+# ------------------------------------------------------------ progresso salvo
+func salvar() -> void:
+	if not jogando or elementos.is_empty():
+		return
+	var d := {"versao": 1, "elementos": elementos, "nivel": jogador.nivel, "xp": jogador.xp, "grimorio": grimorio,
+		"conquistas": conquistas, "stats": stats, "missoes": missoes.estado()}
+	var f := FileAccess.open(ARQUIVO, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(d))
+
+
+func _ler_progresso() -> Dictionary:
+	if not FileAccess.file_exists(ARQUIVO):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO))
+	if d is Dictionary and d.get("elementos", []).size() > 0:
+		# o JSON traz números como float e as fusões como dicionário
+		d["grimorio"]["fusoes"] = d["grimorio"].get("fusoes", {})
+		return d
+	return {}
+
+
+func _salvar_opcoes() -> void:
+	var f := FileAccess.open(ARQUIVO_OPCOES, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify({"sensibilidade": camera.sensibilidade}))
+
+
+func _carregar_opcoes() -> void:
+	if FileAccess.file_exists(ARQUIVO_OPCOES):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO_OPCOES))
+		if d is Dictionary:
+			camera.sensibilidade = clampf(float(d.get("sensibilidade", 1.0)), 0.3, 2.5)
+	hud.definir_sensibilidade(camera.sensibilidade)
 
 
 ## Ponto de integração para inimigos e armadilhas.
@@ -261,7 +538,7 @@ func _renascer() -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.physical_keycode:
-			KEY_1, KEY_2, KEY_3, KEY_4:
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
 				lancar(e.physical_keycode - KEY_1)
 			KEY_ENTER, KEY_KP_ENTER:
 				comecar()
@@ -271,6 +548,7 @@ func _unhandled_input(e: InputEvent) -> void:
 				alternar_grimorio()
 			KEY_ESCAPE:
 				hud.grimorio.visible = false
+				hud.opcoes.visible = false
 			KEY_SPACE:
 				if jogando:
 					jogador.pular()
@@ -323,7 +601,7 @@ func _input(e: InputEvent) -> void:
 				if d.length() > ControlesToque.RAIO * 1.4:  # o joystick acompanha o dedo
 					hud.toque.base = e.position - d.normalized() * ControlesToque.RAIO * 1.4
 			"cam":
-				camera.girar(e.relative.x * 1.25, e.relative.y * 1.0)
+				camera.girar(e.relative.x, e.relative.y * 0.8)
 
 
 func _acao_toque(acao: String) -> void:
@@ -335,6 +613,10 @@ func _acao_toque(acao: String) -> void:
 				alternar_grimorio()
 		"fechar_grimorio":
 			hud.grimorio.visible = false
+		"opcoes":
+			hud.opcoes.visible = true
+		"modal":
+			pass
 		_:
 			if acao.begins_with("m"):
 				lancar(int(acao.substr(1)))
@@ -361,6 +643,14 @@ func _process(dt: float) -> void:
 			y -= jv.y
 	jogador.entrada = Vector2(x, y).limit_length(1.0)
 	jogador.correndo = Input.is_physical_key_pressed(KEY_SHIFT) or hud.toque.vetor().length() > 0.92
+	_combo_t -= dt
+	if _combo_t <= 0:
+		combo = 0
+	if jogando:
+		_salvar_t -= dt
+		if _salvar_t <= 0:
+			_salvar_t = 60.0
+			salvar()
 	if _espera_renascer > 0:
 		_espera_renascer -= dt
 		if _espera_renascer <= 0:

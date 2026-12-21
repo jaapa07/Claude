@@ -44,7 +44,7 @@ func _process(dt: float) -> void:
 	var pv := vitrine
 	if pv:
 		yaw = alvo.yaw + 0.45 + sin(_t * 0.3) * 0.75
-	cy += wrapf(yaw - cy, -PI, PI) * (1.0 - exp(-(6.0 if pv else 12.0) * dt))
+	cy += wrapf(yaw - cy, -PI, PI) * (1.0 - exp(-(6.0 if pv else 20.0) * dt))
 	cd = _d(cd, 3.2 if pv else dist, 6 if pv else 3, dt)
 	cp = _d(cp, 0.05 if pv else pitch, 6 if pv else 3, dt)
 	var tela := get_viewport().get_visible_rect().size
@@ -66,9 +66,13 @@ func _process(dt: float) -> void:
 	alvo.yaw_camera = yaw
 
 
+## Sensibilidade escolhida nas opções (0,3 a 2,5; 1 = padrão).
+var sensibilidade := 1.0
+
+
 func girar(dx: float, dy: float) -> void:
-	yaw -= dx * 0.006
-	pitch = clampf(pitch + dy * 0.004, -0.15, 1.1)
+	yaw -= dx * 0.0085 * sensibilidade
+	pitch = clampf(pitch + dy * 0.0055 * sensibilidade, -0.15, 1.1)
 
 
 func zoom(sinal: float) -> void:

@@ -17,7 +17,7 @@ var hp := 100.0
 var mp := 100.0
 var nivel := 1
 var xp := 0
-var recargas := [0.0, 0.0, 0.0, 0.0]
+var recargas := [0.0, 0.0, 0.0, 0.0, 0.0]
 var trava := 0.0  # durante a pose de magia anda mais devagar e não gira
 var morto := 0.0
 var cd_dano := 0.0
@@ -195,7 +195,7 @@ func _process(dt: float) -> void:
 	trava -= dt
 	if calmo > 4 and morto <= 0:
 		hp = minf(100, hp + dt * 4)
-	for i in 4:
+	for i in recargas.size():
 		recargas[i] = maxf(0, recargas[i] - dt)
 	if morto > 0:
 		morto += dt

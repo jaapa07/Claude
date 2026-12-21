@@ -7,6 +7,10 @@ extends CanvasLayer
 signal jogar
 signal magia_clicada(i: int)
 signal grimorio_pedido
+signal continuar
+signal despertar(el: String)
+signal sensibilidade_mudou(v: float)
+signal apagar_progresso
 
 const AZUL := Color("151a44")
 const AZUL2 := Color("0b0d22")
@@ -53,6 +57,15 @@ var botao_pulo: Button
 var toque: ControlesToque
 var modo_toque := false
 var girar_aviso: Control
+var botao_continuar: Button
+var painel_despertar: Control
+var combo_lbl: Label
+var _combo_t := 0.0
+var opcoes: PanelContainer
+var botao_opcoes: Button
+var sens_slider: HSlider
+var sens_valor: Label
+var titulo_capitulo := ""
 
 
 func montar(info: Dictionary) -> void:
@@ -121,6 +134,8 @@ func montar(info: Dictionary) -> void:
 	jogo.visible = false
 	_tela_inicial()
 	_grimorio()
+	_combo()
+	_opcoes()
 	_aviso_girar()
 
 
@@ -340,7 +355,14 @@ func definir_magias(magias: Array) -> void:
 		var tecla := _label(str(i + 1), cinzel, 13, OURO_CLARO)
 		tecla.position = Vector2(5, 1)
 		slot.add_child(tecla)
-		var custo := _label(str(s["custo"]), nunito, 12, Color.WHITE)
+		if s.get("bloqueado", false):
+			icone.modulate = Color(0.4, 0.4, 0.5, 0.5)
+			var tr := _label("Nv %d" % s["nivel"], cinzel, 15, Color("c8c8e0"))
+			tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+			tr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			tr.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			slot.add_child(tr)
+		var custo := _label(str(s["custo"]) if not s.get("bloqueado", false) else "", nunito, 12, Color.WHITE)
 		custo.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		custo.position = Vector2(-20, -19)
 		slot.add_child(custo)
@@ -369,7 +391,7 @@ func _ajuda() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	p.add_child(v)
-	for linha in ["[WASD] andar   [Shift] correr", "[Espaço] pular", "[1]–[4] ou clique: magias", "1 e 2 em seguida: fusão", "Arraste: girar câmera · roda: zoom", "[G] grimório   [P] desempenho"]:
+	for linha in ["[WASD] andar   [Shift] correr", "[Espaço] pular", "[1]–[5] ou clique: magias", "Dois elementos em seguida: fusão", "Arraste: girar câmera · roda: zoom", "[G] grimório   [P] desempenho"]:
 		v.add_child(_label(linha, nunito, 14, Color("e8eaff")))
 
 
@@ -397,7 +419,11 @@ func _tela_inicial() -> void:
 	inicio.add_child(v)
 	v.add_child(_label("ORDEM DOS SETE CÍRCULOS", nunito, 16, OURO))
 	v.add_child(_label("RPG Arcano", cinzel, 56, Color("fff3cf")))
-	v.add_child(_label("Escolha duas afinidades. O par desperta a sua Linhagem.", nunito, 20, Color("dfe4ff")))
+	botao_continuar = _botao_redondo("Continuar", 20, Vector2(420, 50))
+	botao_continuar.visible = false
+	botao_continuar.pressed.connect(func(): continuar.emit())
+	v.add_child(botao_continuar)
+	v.add_child(_label("Escolha a sua afinidade de origem. As outras despertam com o tempo.", nunito, 20, Color("dfe4ff")))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	v.add_child(h)
@@ -438,6 +464,7 @@ func _tela_inicial() -> void:
 		c.pressed.connect(func(): escolher(chave))
 		h.add_child(c)
 		cartas[el] = c
+		c.set_meta("cv", cv)
 	lin_titulo = _label("", cinzel, 26, OURO_CLARO)
 	v.add_child(lin_titulo)
 	lin_desc = _label("", nunito, 16, Color("dfe4ff"))
@@ -449,7 +476,7 @@ func _tela_inicial() -> void:
 	v.add_child(hb)
 	var b := Button.new()
 	botao_jogar = b
-	b.text = "Selar e Jogar"
+	b.text = "Começar a jornada"
 	b.custom_minimum_size = Vector2(250, 56)
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_override("font", cinzel)
@@ -471,15 +498,15 @@ func _tela_inicial() -> void:
 	_atualizar_escolha()
 
 
-## Marca/desmarca uma afinidade (no máximo duas; a terceira tira a mais antiga).
+## Escolhe a afinidade de origem (uma só).
 func escolher(el: String) -> void:
-	if el in escolhidos:
-		escolhidos.erase(el)
-	else:
-		escolhidos.append(el)
-		if escolhidos.size() > 2:
-			escolhidos.pop_front()
+	escolhidos = [el]
 	_atualizar_escolha()
+
+
+func mostrar_continuar(texto: String) -> void:
+	botao_continuar.text = texto
+	botao_continuar.visible = texto != ""
 
 
 func _atualizar_escolha() -> void:
@@ -497,14 +524,14 @@ func _atualizar_escolha() -> void:
 			st.shadow_color = Color(cor, 0.5) if marcado else Color(0, 0, 0, 0.3)
 			st.shadow_size = 14 if marcado else 4
 			c.add_theme_stylebox_override(estado, st)
-	if escolhidos.size() == 2:
-		var L: Dictionary = Magias.LINHAGENS[Magias.chave_de(escolhidos[0], escolhidos[1])]
-		lin_titulo.text = "Linhagem %s · %s" % [_de(L["nome"]), L["hab"]]
-		lin_desc.text = L["desc"]
+	if escolhidos.size() >= 1:
+		var e: Dictionary = Magias.ELEMENTOS[escolhidos[0]]
+		lin_titulo.text = "Origem: %s · %s" % [e["elemento"], e["nome"]]
+		lin_desc.text = "No nível %d desperta a segunda afinidade e a sua Linhagem. No nível %d, a terceira: a Tríade." % [Magias.NIVEL_SEGUNDA, Magias.NIVEL_TERCEIRA]
 		botao_jogar.disabled = false
 	else:
-		lin_titulo.text = "Linhagem: escolha %s afinidade%s" % ["duas" if escolhidos.is_empty() else "mais uma", "s" if escolhidos.is_empty() else ""]
-		lin_desc.text = "Fogo, Água, Terra e Ar formam seis linhagens diferentes. Cada uma tem a sua magia ancestral."
+		lin_titulo.text = "Escolha uma afinidade"
+		lin_desc.text = "Fogo, Água, Terra e Ar formam 6 linhagens e 4 tríades. O caminho que você seguir decide qual."
 		botao_jogar.disabled = true
 
 
@@ -556,7 +583,7 @@ func _painel_missoes() -> void:
 func atualizar_missoes(lista: Array) -> void:
 	for c in painel_missoes.get_children():
 		c.queue_free()
-	painel_missoes.add_child(_label("MISSÕES", cinzel, 15, OURO))
+	painel_missoes.add_child(_label(titulo_capitulo.to_upper() if titulo_capitulo != "" else "MISSÕES", cinzel, 15, OURO))
 	for m in lista:
 		var feito: bool = m["feito"]
 		var t := _label("• " + str(m["titulo"]) + ("  " + str(m["progresso"]) if m["progresso"] != "" and not feito else ""), nunito, 15, Color(0.6, 0.62, 0.7) if feito else (m["cor"] as Color).lightened(0.25))
@@ -639,12 +666,15 @@ func ativar_toque() -> void:
 	botao_pulo.visible = true
 	ajuda_painel.visible = false
 	botao_grimorio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	botao_opcoes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for s in slots:
 		(s["botao"] as Button).mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 ## Que botão está sob o dedo: "m0".."m3", "pular", "grimorio" ou "".
 func acao_toque(pos: Vector2) -> String:
+	if despertar_aberto() or opcoes.visible:
+		return "modal"
 	if grimorio.visible:
 		return "grimorio" if grimorio.get_global_rect().has_point(pos) else "fechar_grimorio"
 	for i in slots.size():
@@ -654,6 +684,8 @@ func acao_toque(pos: Vector2) -> String:
 		return "pular"
 	if botao_grimorio.get_global_rect().grow(8).has_point(pos):
 		return "grimorio"
+	if botao_opcoes.get_global_rect().grow(8).has_point(pos):
+		return "opcoes"
 	return ""
 
 
@@ -663,6 +695,182 @@ func _posicionar_toque(tela: Vector2) -> void:
 		barra.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		barra.position = tela - barra.size * 1.3 - Vector2(24, 20)
 		botao_pulo.position = Vector2(tela.x - 104 - 40, barra.position.y - 104 - 22)
+
+
+# ------------------------------------------------------------ despertar, combo e opções
+## Mostra as afinidades que faltam; ao tocar numa, emite `despertar`.
+func mostrar_despertar(atuais: Array, nivel: int) -> void:
+	if painel_despertar:
+		painel_despertar.queue_free()
+	var fundo := ColorRect.new()
+	fundo.color = Color(0.02, 0.02, 0.08, 0.72)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fundo)
+	painel_despertar = fundo
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_CENTER)
+	v.position = Vector2(-380, -230)
+	v.custom_minimum_size = Vector2(760, 0)
+	v.add_theme_constant_override("separation", 12)
+	fundo.add_child(v)
+	var t := _label("Despertar · Nível %d" % nivel, cinzel, 40, Color("fff3cf"))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var sub := _label("Uma nova afinidade acorda em você. Escolha qual.", nunito, 19, Color("dfe4ff"))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 14)
+	v.add_child(h)
+	for el in Magias.ORDEM_ELEMENTOS:
+		if el in atuais:
+			continue
+		var e: Dictionary = Magias.ELEMENTOS[el]
+		var res: Dictionary
+		var nome_res: String
+		if atuais.size() == 1:
+			res = Magias.LINHAGENS[Magias.chave_de(atuais[0], el)]
+			nome_res = "Linhagem " + _de(res["nome"])
+		else:
+			res = Magias.TRIADES[Magias.chave_de(atuais[0], atuais[1], el)]
+			nome_res = "Tríade: " + str(res["nome"])
+		var c := Button.new()
+		c.custom_minimum_size = Vector2(230, 250)
+		c.focus_mode = Control.FOCUS_NONE
+		for estado in ["normal", "hover", "pressed"]:
+			var st := StyleBoxFlat.new()
+			var cor: Color = e["cor"]
+			st.bg_color = Color(cor.darkened(0.6), 0.95 if estado != "normal" else 0.85)
+			st.border_color = OURO_CLARO if estado == "hover" else Color(cor, 0.8)
+			st.set_border_width_all(3)
+			st.set_corner_radius_all(14)
+			st.shadow_color = Color(cor, 0.4)
+			st.shadow_size = 10
+			c.add_theme_stylebox_override(estado, st)
+		var cv := VBoxContainer.new()
+		cv.set_anchors_preset(Control.PRESET_FULL_RECT)
+		cv.offset_left = 10
+		cv.offset_right = -10
+		cv.offset_top = 10
+		cv.offset_bottom = -10
+		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(cv)
+		var ic := TextureRect.new()
+		ic.texture = load("res://assets/vfx/%s_vfx.png" % e["sprite"])
+		ic.self_modulate = e["tint"]
+		ic.custom_minimum_size = Vector2(0, 64)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var im := CanvasItemMaterial.new()
+		im.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		ic.material = im
+		cv.add_child(ic)
+		for par in [[e["elemento"], cinzel, 24, Color("fff3cf")], [nome_res, cinzel, 16, OURO_CLARO], [res["hab"], nunito, 15, (res["cor"] as Color).lightened(0.3)], [res["desc"], nunito, 13, Color("c8cff5")]]:
+			var l := _label(par[0], par[1], par[2], par[3])
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size = Vector2(205, 0)
+			cv.add_child(l)
+		var chave: String = el
+		c.pressed.connect(func():
+			painel_despertar.queue_free()
+			painel_despertar = null
+			despertar.emit(chave))
+		h.add_child(c)
+
+
+func fechar_despertar() -> void:
+	if despertar_aberto():
+		painel_despertar.queue_free()
+	painel_despertar = null
+
+
+func despertar_aberto() -> bool:
+	return painel_despertar != null and is_instance_valid(painel_despertar)
+
+
+func mostrar_combo(n: int) -> void:
+	if n < 3:
+		return
+	combo_lbl.text = "Combo ×%d" % n
+	combo_lbl.add_theme_font_size_override("font_size", 26 + mini(n, 20))
+	_combo_t = 2.2
+
+
+func _combo() -> void:
+	combo_lbl = _label("", cinzel, 28, OURO_CLARO)
+	combo_lbl.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	combo_lbl.position = Vector2(-330, -60)
+	combo_lbl.size = Vector2(300, 50)
+	combo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	combo_lbl.add_theme_constant_override("outline_size", 8)
+	combo_lbl.add_theme_color_override("font_outline_color", Color("5a2a00"))
+	combo_lbl.modulate.a = 0
+	jogo.add_child(combo_lbl)
+
+
+func _opcoes() -> void:
+	botao_opcoes = _botao_redondo("Opções", 15, Vector2(100, 40))
+	botao_opcoes.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	botao_opcoes.position = Vector2(-420, 18)
+	botao_opcoes.pressed.connect(func(): opcoes.visible = not opcoes.visible)
+	jogo.add_child(botao_opcoes)
+	opcoes = PanelContainer.new()
+	var st := _caixa(14, 3)
+	st.bg_color = Color("161029", 0.96)
+	st.set_content_margin_all(20)
+	opcoes.add_theme_stylebox_override("panel", st)
+	opcoes.set_anchors_preset(Control.PRESET_CENTER)
+	opcoes.custom_minimum_size = Vector2(520, 0)
+	opcoes.position = Vector2(-260, -150)
+	opcoes.visible = false
+	add_child(opcoes)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	opcoes.add_child(v)
+	v.add_child(_label("Opções", cinzel, 32, Color("fff3cf")))
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	var l := _label("Sensibilidade da câmera", nunito, 18, Color("dfe4ff"))
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(l)
+	sens_valor = _label("1,0", cinzel, 18, OURO_CLARO)
+	h.add_child(sens_valor)
+	sens_slider = HSlider.new()
+	sens_slider.min_value = 0.3
+	sens_slider.max_value = 2.5
+	sens_slider.step = 0.1
+	sens_slider.value = 1.0
+	sens_slider.custom_minimum_size = Vector2(0, 40)
+	sens_slider.focus_mode = Control.FOCUS_NONE
+	var grab := StyleBoxFlat.new()
+	grab.bg_color = OURO
+	grab.content_margin_top = 8
+	grab.content_margin_bottom = 8
+	sens_slider.add_theme_stylebox_override("slider", grab)
+	sens_slider.value_changed.connect(func(x: float):
+		sens_valor.text = ("%.1f" % x).replace(".", ",")
+		sensibilidade_mudou.emit(x))
+	v.add_child(sens_slider)
+	v.add_child(_label("Arraste o mouse ou o dedo para girar. Mais alto = gira mais rápido.", nunito, 14, Color("aab3e8")))
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	v.add_child(hb)
+	var fechar := _botao_redondo("Fechar", 16, Vector2(120, 44))
+	fechar.pressed.connect(func(): opcoes.visible = false)
+	hb.add_child(fechar)
+	var apagar := _botao_redondo("Apagar progresso salvo", 14, Vector2(240, 44))
+	apagar.pressed.connect(func():
+		apagar_progresso.emit()
+		apagar.text = "Progresso apagado")
+	hb.add_child(apagar)
+
+
+func definir_sensibilidade(x: float) -> void:
+	sens_slider.set_value_no_signal(x)
+	sens_valor.text = ("%.1f" % x).replace(".", ",")
 
 
 # ------------------------------------------------------------ estado
@@ -683,6 +891,8 @@ func atualizar(j: Jogador, magias: Array, yaw_camera: float, dt: float) -> void:
 	xp_barra.value = 100.0 * j.xp / j.xp_necessario()
 	nivel_txt.text = "Nv\n%d" % j.nivel
 	for i in mini(slots.size(), magias.size()):
+		if magias[i].get("bloqueado", false):
+			continue
 		var s: Dictionary = slots[i]
 		var cd: float = magias[i]["cd"]
 		(s["recarga"] as TextureProgressBar).value = 1000.0 * j.recargas[i] / cd
@@ -699,6 +909,8 @@ func atualizar(j: Jogador, magias: Array, yaw_camera: float, dt: float) -> void:
 		faixa_caixa.modulate.a = clampf(_faixa_t * 2.5, 0, 1)
 	_aviso_t -= dt
 	aviso_lbl.modulate.a = clampf(_aviso_t * 1.5, 0, 1)
+	_combo_t -= dt
+	combo_lbl.modulate.a = clampf(_combo_t * 2.0, 0, 1)
 	var tela := get_viewport().get_visible_rect().size
 	girar_aviso.visible = modo_toque and tela.y > tela.x * 1.05
 	if modo_toque:
