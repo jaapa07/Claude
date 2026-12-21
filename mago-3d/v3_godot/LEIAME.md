@@ -42,3 +42,17 @@ godot --headless --path v3_godot --script res://testes/teste_jogo.gd
 ```
 Confere: nascer no chão, andar, pular, acertar bonecos com as 4 magias, escudo absorvendo dano, subir de nível,
 levar dano, derrota e renascimento. Com GPU: `-- --quadros=<pasta>` salva capturas de cada etapa.
+
+
+## Linhagens, missões e celular (nova versão)
+
+- **Tela inicial:** escolha 2 de 4 afinidades (Fogo, Água, Terra, Ar). O par desperta uma das 6 linhagens
+  (Bruma, Forjador, Fulminante, Raiz, Geada, Duna). Magias: 1 e 2 = seus elementos, 3 = magia da linhagem, 4 = Escudo Arcano.
+- **Fusão:** lance um elemento e o outro em até 1,5 s; o segundo projétil explode numa versão menor da magia da linhagem.
+- **Missões:** O Lago em Chamas (apagar 5 Chamas do Véu: Fogo só as alimenta), O Rito das Constelações
+  (círculo de pedras a leste: cai a noite, repita a ordem das runas), A Horta do Moinho (Água e Terra fazem crescer, Fogo queima).
+- **Grimório:** tecla G ou botão "Grimório": linhagem, magias, fusões, reações do mundo e crônicas.
+- **Celular:** abra a versão web no navegador do celular, na horizontal. Joystick à esquerda, arrastar à direita gira a câmera,
+  botões de magia e Pular no canto direito. Para jogar fora do computador, a pasta `RPG_Arcano_v3_web` precisa estar hospedada
+  num endereço HTTPS (ex.: GitHub Pages, Netlify, itch.io).
+- Teste automático: `godot --headless --path . --script res://testes/teste_jogo.gd` (cobre linhagem, fusão, missões, grimório e toque).

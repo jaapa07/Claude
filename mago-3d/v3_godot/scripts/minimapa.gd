@@ -9,6 +9,8 @@ var yaw_camera := 0.0
 var escala := 0.0
 var marcador_norte: Control
 var centro_tela: Control
+var missoes: Array = []
+var _t := 0.0
 
 
 func _draw() -> void:
@@ -45,6 +47,21 @@ func _draw() -> void:
 			"train":
 				draw_circle(p, 4, Color("e23b2e"))
 				draw_arc(p, 4, 0, TAU, 16, Color.WHITE, 1.5)
+	# missões ainda abertas: losango pulsante (preso na borda se estiver longe)
+	_t = Time.get_ticks_msec() / 1000.0
+	var borda := tam.x * 0.5 - 12
+	for m in missoes:
+		if m["feito"]:
+			continue
+		var p := Vector2(m["x"], m["z"]) * escala + o
+		var longe := p.length() > borda
+		if longe:
+			p = p.normalized() * borda
+		var r := 7.0 + sin(_t * 4.0) * 1.5
+		var los := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)])
+		draw_colored_polygon(los, m["cor"])
+		los.append(los[0])
+		draw_polyline(los, Color("1a1030"), 2.0, true)
 	draw_set_transform(c, 0, Vector2.ONE)
 	# cone de visão e seta do jogador
 	var cone := PackedVector2Array([Vector2.ZERO])

@@ -7,6 +7,11 @@ var mats: Array[ShaderMaterial] = []
 var inclinacao := Vector2.ZERO
 var vel := Vector2.ZERO
 var brilho := 0.0
+# alvo para as magias (mira e colisão)
+var raio_alvo := 0.7
+var altura_alvo := 1.45
+var meia_altura := 1.15
+var miravel := true
 
 
 func _ready() -> void:
