@@ -20,18 +20,21 @@ export function buildPlaza(ctx){
 function buildFountain(ctx){
   const {mat}=ctx.palette,g=new THREE.Group();ctx.static.add(g);
   M(cylUV(new THREE.CylinderGeometry(5.05,5.15,.2,8),5,.2,2),mat.base,0,.1,0,g);
-  M(cylUV(new THREE.CylinderGeometry(4.5,4.62,.9,8),4.6,.9,2),mat.wall,0,.65,0,g);
+  M(cylUV(new THREE.CylinderGeometry(4.5,4.62,.9,8,1,true),4.6,.9,2),mat.wall,0,.65,0,g);// aberto em cima: a tampa escondia a água
+  M(new THREE.CylinderGeometry(4.02,4.02,.7,8,1,true),new THREE.MeshStandardMaterial({color:0x2c5f7a,roughness:.9,side:THREE.BackSide}),0,.7,0,g).castShadow=false;
   M(lathe([[4.0,1.08],[4.0,1.2],[4.8,1.2],[4.85,1.12],[4.8,1.04],[4.0,1.04]],8),mat.stoneLight,0,0,0,g);
-  const water=M(new THREE.CircleGeometry(4.05,8).rotateX(-Math.PI/2),mat.water,0,.95,0,g);water.castShadow=false;
+  // água da fonte: azul mágico e menos espelhada que o lago (reflexo rasante deixava a superfície branca)
+  const fwater=mat.water.clone();fwater.color.set(0x1d8be6);fwater.emissive.set(0x1a6fe0);fwater.emissiveIntensity=.75;fwater.envMapIntensity=.3;fwater.opacity=.9;
+  const water=M(new THREE.CircleGeometry(4.05,8).rotateX(-Math.PI/2),fwater,0,1.0,0,g);water.castShadow=false;
   // brasões nas faces do octógono
   for(let k=0;k<8;k++){const a=(k+.5)/8*TAU,r=4.6*Math.cos(Math.PI/8)+.02;const s=M(new THREE.PlaneGeometry(.62,.78),mat.shield,Math.sin(a)*r,.66,Math.cos(a)*r,g);s.rotation.y=a;s.castShadow=false}
   // pedestal e taças
   M(lathe([[0,0],[1.15,0],[1.15,.22],[.85,.36],[.58,.52],[.46,1.0],[.54,1.1],[.44,1.2],[.42,1.6],[.62,1.74],[1.55,1.9],[1.75,2.06],[1.7,2.16],[1.45,2.1],[0,2.0]],28),mat.stoneLight,0,.2,0,g);
   M(new THREE.TorusGeometry(1.72,.05,8,48).rotateX(Math.PI/2),mat.gold,0,2.33,0,g);
-  M(new THREE.CircleGeometry(1.5,32).rotateX(-Math.PI/2),mat.water,0,2.27,0,g).castShadow=false;
+  M(new THREE.CircleGeometry(1.5,32).rotateX(-Math.PI/2),fwater,0,2.27,0,g).castShadow=false;
   M(lathe([[0,0],[.32,0],[.26,.55],[.32,.7],[.78,.85],[.82,.95],[.72,.98],[0,.9]],24),mat.stoneLight,0,2.25,0,g);
   M(new THREE.TorusGeometry(.8,.035,8,32).rotateX(Math.PI/2),mat.gold,0,3.2,0,g);
-  M(new THREE.CircleGeometry(.7,24).rotateX(-Math.PI/2),mat.water,0,3.17,0,g).castShadow=false;
+  M(new THREE.CircleGeometry(.7,24).rotateX(-Math.PI/2),fwater,0,3.17,0,g).castShadow=false;
   // suporte dourado do cristal
   M(new THREE.TorusGeometry(.26,.04,8,20).rotateX(Math.PI/2),mat.gold,0,3.35,0,g);
   for(let k=0;k<4;k++){const a=k/4*TAU+.4,c=new THREE.CatmullRomCurve3([new THREE.Vector3(Math.cos(a)*.24,3.35,Math.sin(a)*.24),new THREE.Vector3(Math.cos(a)*.42,3.8,Math.sin(a)*.42),new THREE.Vector3(Math.cos(a)*.3,4.3,Math.sin(a)*.3)]);M(new THREE.TubeGeometry(c,12,.035,6),mat.gold,0,0,0,g)}
@@ -53,6 +56,6 @@ function buildFountain(ctx){
     crystal.children.forEach((c,i)=>{if(i){const a=c.userData.a+t*1.2;c.position.set(Math.cos(a)*1.1,-.2+Math.sin(t*2+i)*.12,Math.sin(a)*1.1)}});
     light.intensity=20+Math.sin(t*3)*4;
     if(Math.random()<dt*24){const e=ends[Math.random()*8|0];ctx.glow.emit(e.x,e.y+.05,e.z,rnd(-.6,.6),rnd(.6,1.4),rnd(-.6,.6),0xcfefff,.12,.5,-6)}
-    if(Math.random()<dt*6){const a=Math.random()*TAU;ctx.smoke.emit(Math.sin(a)*2.9,1.1,Math.cos(a)*2.9,0,.5,0,0xf2fbff,.9,1.2,0,1,1)}
+    if(Math.random()<dt*2){const a=Math.random()*TAU;ctx.smoke.emit(Math.sin(a)*2.9,1.1,Math.cos(a)*2.9,0,.4,0,0xe8f6ff,.7,1,0,1,1)}
   });
 }

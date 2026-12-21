@@ -5,7 +5,8 @@ import {toon} from '../../core/materials.js';
 const skyShader=(top,mid,hor)=>new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new THREE.Color(top)},mid:{value:new THREE.Color(mid)},hor:{value:new THREE.Color(hor)},sun:{value:new THREE.Vector3(.45,.6,.3).normalize()}},
   vertexShader:`varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`uniform vec3 top,mid,hor,sun;varying vec3 vP;void main(){float h=max(vP.y,0.);vec3 c=mix(hor,mid,smoothstep(0.,.16,h));c=mix(c,top,smoothstep(.16,.7,h));float s=max(dot(normalize(vP),sun),0.);c+=vec3(1.,.9,.7)*(pow(s,600.)*4.+pow(s,24.)*.18);if(vP.y<0.)c=mix(hor,vec3(.36,.5,.32),smoothstep(0.,-.3,vP.y));gl_FragColor=vec4(c,1.);}`});
-export const SUN_DIR=new THREE.Vector3(.45,.6,.3).normalize();
+// sol de fim de tarde, 42° de elevação (mesma direção usada no script Godot)
+export const SUN_DIR=new THREE.Vector3(.617,.669,.411).normalize();
 export function buildSky(ctx){
   const sky=new THREE.Mesh(new THREE.SphereGeometry(700,32,16),skyShader(0x2a78e0,0x6fb6f2,0xc8e4f8));sky.renderOrder=-1;sky.frustumCulled=false;ctx.scene.add(sky);
   const cloudMat=toon(0xffffff,{rim:.15,emissive:0x8fa6c8,emissiveIntensity:.35,fog:false});

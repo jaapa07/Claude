@@ -5,6 +5,8 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {PAINTED} from './assets/paintedTextures.js';
 import {clamp,lerp,damp,wrapAngle,nextFrame} from './core/util.js';
 import {Particles,LightPool} from './core/particles.js';
 import {bakeStatic} from './core/batching.js';
@@ -27,23 +29,28 @@ const canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 let PR=Math.min(devicePixelRatio||1,1.75);renderer.setPixelRatio(PR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.info.autoReset=false;renderer.toneMappingExposure=1.0;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.info.autoReset=false;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0xc8e4f8,90,440);
+// neblina exponencial: separa o castelo e as montanhas do primeiro plano
+scene.fog=new THREE.FogExp2(0xc2daf0,.0034);
 const camera=new THREE.PerspectiveCamera(55,1,.1,900);
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
+// oclusão de ambiente (sombra de contato em quinas, pés de paredes, sob bancos e barracas)
+const ao=new GTAOPass(scene,camera,256,256);ao.output=GTAOPass.OUTPUT.Default;ao.blendIntensity=1;
+ao.updateGtaoMaterial({radius:1.4,distanceExponent:1.6,thickness:2.5,scale:2.4,samples:12});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:12});
+composer.addPass(ao);
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.32,.5,.9);composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},sat:{value:1.12},vig:{value:.26},warm:{value:.025}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D tDiffuse;uniform float sat,vig,warm;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,sat);c.rgb+=vec3(warm,warm*.4,-warm)*l;c.rgb=(c.rgb-.5)*1.05+.5;float d=distance(vUv,vec2(.5));c.rgb*=1.-vig*smoothstep(.42,.85,d);gl_FragColor=c;}`});
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float sat,vig,warm;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,sat);c.rgb+=vec3(warm,warm*.4,-warm)*l;c.rgb=(c.rgb-.5)*1.08+.5;float d=distance(vUv,vec2(.5));c.rgb*=1.-vig*smoothstep(.42,.85,d);gl_FragColor=c;}`});
 composer.addPass(grade);
 
 /* ---------- luzes ---------- */
 scene.add(new THREE.HemisphereLight(0xd8ecff,0x5a7a3c,.75));
-const sun=new THREE.DirectionalLight(0xfff0d0,2.7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:200});sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;
+const sun=new THREE.DirectionalLight(0xfff1d6,2.8);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.radius=3;
+const SH=30;Object.assign(sun.shadow.camera,{left:-SH,right:SH,top:SH,bottom:-SH,near:1,far:220});sun.shadow.bias=-.00025;sun.shadow.normalBias=.035;
 scene.add(sun,sun.target);const SUNOFF=SUN_DIR.clone().multiplyScalar(90);
 
 /* ---------- contexto compartilhado pelos assets ---------- */
@@ -60,7 +67,7 @@ let W,fx,hud,started=false,pending=[];
 
 /* ---------- montagem do mundo ---------- */
 async function build(){
-  say('Gerando texturas…');await nextFrame();ctx.palette=createPalette();
+  say('Gerando texturas…');await nextFrame();const cob=new Image();cob.src=PAINTED.cobble;await cob.decode().catch(()=>{});ctx.palette=createPalette({cobble:cob.naturalWidth?cob:null});
   say('Céu, terreno e água…');await nextFrame();
   scene.environment=buildEnvironment(renderer);scene.environmentIntensity=.55;
   buildSky(ctx);buildTerrain(ctx);buildMountains(ctx);buildWater(ctx);
@@ -116,7 +123,7 @@ const endJoy=()=>{joy.id=null;joy.x=joy.y=0;knob.style.transform=''};joyEl.addEv
 $('jump').addEventListener('pointerdown',e=>{e.preventDefault();wantJump=true});
 
 /* ---------- laço ---------- */
-const fwd=new THREE.Vector3(),right=new THREE.Vector3(),dir=new THREE.Vector3(),tv=new THREE.Vector3();
+const snapV=new THREE.Vector3();const fwd=new THREE.Vector3(),right=new THREE.Vector3(),dir=new THREE.Vector3(),tv=new THREE.Vector3();
 let T=0,moteAcc=0;
 function update(dt){
   T+=dt;
@@ -166,15 +173,16 @@ function update(dt){
   cy=Math.max(cy,ctx.height(cx,cz)+.6);
   ctx.shake=Math.max(0,ctx.shake-dt*1.5);const sh=ctx.shake*ctx.shake*.5;
   camera.position.set(cx+(Math.random()-.5)*sh,cy+(Math.random()-.5)*sh,cz+(Math.random()-.5)*sh);camera.lookAt(lx,cam.ty+.1,lz);
-  sun.position.copy(P.pos).add(SUNOFF);sun.target.position.copy(P.pos);
+  // sombra segue o jogador, presa à grade de texels para não tremular
+  const tx=SH*2/sun.shadow.mapSize.x;snapV.copy(P.pos);snapV.x=Math.round(snapV.x/tx)*tx;snapV.z=Math.round(snapV.z/tx)*tx;sun.position.copy(snapV).add(SUNOFF);sun.target.position.copy(snapV);
 }
 
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();const s=h*PR/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));ctx.glow.setScale(s);ctx.smoke.setScale(s);bloom.resolution.set(w/2,h/2)}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();const s=h*PR/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));ctx.glow.setScale(s);ctx.smoke.setScale(s);bloom.resolution.set(w/2,h/2);ao.setSize(w*PR,h*PR)}
 addEventListener('resize',resize);
 
 /* ---------- desempenho: ajuste automático de qualidade ---------- */
 const perf={acc:0,frames:0,fps:60,slow:0,level:0};
-function qualityStep(){perf.level++;if(perf.level===1){PR=1;renderer.setPixelRatio(PR);resize()}else if(perf.level===2){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null;bloom.enabled=false}}
+function qualityStep(){perf.level++;if(perf.level===1){PR=1;renderer.setPixelRatio(PR);ao.enabled=false;resize()}else if(perf.level===2){sun.shadow.mapSize.set(2048,2048);sun.shadow.map?.dispose();sun.shadow.map=null;bloom.enabled=false}}
 const clock=new THREE.Clock();let hudAcc=0;
 function frame(){const raw=clock.getDelta(),dt=Math.min(raw,.05);update(dt);
   perf.acc+=raw;perf.frames++;if(perf.acc>=1){perf.fps=perf.frames/perf.acc;perf.acc=0;perf.frames=0;if(started&&perf.level<2&&!window.__noAdapt){perf.slow=perf.fps<32?perf.slow+1:0;if(perf.slow>=3){perf.slow=0;qualityStep()}}}
@@ -194,4 +202,4 @@ function start(d){
   requestAnimationFrame(frame);
 }
 build().then(()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})}).catch(e=>{console.error(e);say('Erro ao montar o mundo: '+e.message)});
-window.__game={P,cam,cast,begin,keys,ctx,renderer,perf,damagePlayer,gainXp,get W(){return W},get fx(){return fx}};
+window.__game={P,cam,cast,begin,keys,ctx,renderer,composer,perf,damagePlayer,gainXp,get W(){return W},get fx(){return fx}};

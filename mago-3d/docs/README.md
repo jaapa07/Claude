@@ -14,6 +14,9 @@ python3 -m http.server 8080
 
 Depois abra `http://localhost:8080`. Alternativa com Node: `npx serve .`
 
+**Arquivo único (.html):** `npm install` e depois `npm run html` geram `build/RPG_Arcano.html` (~1 MB), com Three.js,
+código, CSS e texturas embutidos. Abre com dois cliques, sem servidor e sem internet.
+
 O Three.js vem do CDN `cdn.jsdelivr.net` via `importmap` no `index.html`. Para rodar offline,
 copie `node_modules/three` para `vendor/three` e troque os dois caminhos do importmap.
 
@@ -39,6 +42,7 @@ mago-3d/
 ├── css/hud.css                visual da interface (molduras azul/ouro, barras, slots, minimapa)
 ├── docs/README.md             este documento
 ├── assets/textures/vfx/       sprites do kit RPG Arcano (arcano, fogo, gelo, escudo), originais 512 px
+├── godot/                     visual equivalente para Godot 4 (script de ambiente, shaders toon e contorno, testes)
 ├── tools/                     ferramentas: embed_vfx.py, exporter.js + export_assets.cjs, visualizar_assets.html
 ├── build/                     (gerado, fora do git) RPG_Arcano_assets/ e o ZIP com .glb e .png
 └── src/
@@ -142,12 +146,19 @@ Isso gera `build/RPG_Arcano_assets/` (modelos, texturas e vfx). Para conferir os
 
 ## Renderização e desempenho
 
+Direção de luz alinhada com o script Godot da equipe (`godot/visual_rpg_arcano.gd`): sol #FFF1D6 a 42°, ACES com exposição 1,05,
+neblina exponencial #C2DAF0, contraste 1,08 e saturação 1,12, oclusão de ambiente (GTAO) para sombra de contato.
+Piso da praça e caminhos com textura pintada à mão (`assets/textures/pisos/pedras_pintadas.jpg`, relevo gerado do brilho);
+para trocá-la, substitua o JPG e rode `python3 tools/embed_textures.py`.
+
+
 - Toon shading com mapa de gradiente de 4 tons + rim light; contorno por casca invertida.
 - Iluminação: sol direcional com sombra 2048 que acompanha o jogador, hemisfério e mapa de ambiente (PMREM do céu).
+- Sombra 4096 (alta) presa à grade de texels para não tremular ao andar; AO em meia resolução com remoção de ruído.
 - Pós: bloom leve (força .32, limiar .9 — só brilhos fortes), correção de cor (saturação, calor, vinheta), ACES.
 - Estáticos fundidos por material/bloco (~140 malhas, ~110 mil triângulos); vegetação instanciada (árvores, pinheiros, arbustos, 6.500 tufos de grama, 1.600 flores) sem sombra na grama/flores.
-- Medido em 1280×720: ~600 draw calls e ~1,4 mi triângulos por quadro, contando sombra, contornos e bloom.
-- Qualidade adaptativa: abaixo de 32 fps por 3 s reduz a resolução; persistindo, sombra 1024 e bloom desligado. Tecla **P** mostra fps, chamadas e triângulos.
+- Medido em 1280×720: ~1.140 draw calls e ~2,9 mi triângulos por quadro na qualidade alta (a AO desenha a cena uma segunda vez); ~600 e ~1,4 mi sem AO.
+- Qualidade adaptativa: abaixo de 32 fps por 3 s reduz a resolução e desliga a AO; persistindo, sombra 1024 e bloom desligado. Tecla **P** mostra fps, chamadas e triângulos.
 
 ## O que foi implementado × o que precisa de produção artística
 

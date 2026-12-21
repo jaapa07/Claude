@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import * as TX from '../core/textures.js';
 import {std} from '../core/materials.js';
 
-export function createPalette(){
+export function createPalette({cobble=null}={}){
   const tex={
     plaza:TX.stones({cells:10,seed:21,colors:[0xbdb3a2,0xa89f8f,0xc9bfac,0x9c937f,0xb6a88e,0x8f8a80,0xb8a990],grout:0x6a6355,gap:.16,round:.55,jitter:.9}),
     path:TX.stones({cells:9,seed:22,colors:[0xb9ab90,0xa99b80,0xc3b69b,0x9e9480],grout:0x6f6552,gap:.16,round:.5,jitter:.9}),
@@ -16,8 +16,11 @@ export function createPalette(){
     banner:TX.banner(),shield:TX.shield(),target:TX.target(),circle:TX.magicCircle(),scorch:TX.scorch(),
     awnBlue:TX.awning('#2f58c8','#f4ecd8'),awnRed:TX.awning('#c9352a','#f4ecd8'),valBlue:TX.valance('#2f58c8','#f4ecd8'),valRed:TX.valance('#c9352a','#f4ecd8'),
   };
+  // piso de pedras pintado à mão (assets/textures/pisos), quando disponível: ladrilho de 4 m
+  if(cobble){const p=TX.fromImage(cobble,{strength:7});for(const t of[p.map,p.normalMap])t.repeat.set(.75,.75);tex.plaza=p;
+    const q={map:p.map.clone(),normalMap:p.normalMap.clone()};for(const t of[q.map,q.normalMap]){t.repeat.set(.75,.75);t.offset.set(.37,.21);t.needsUpdate=true}tex.path=q}
   const pbr=(t,o={})=>std(0xffffff,{map:t.map,normalMap:t.normalMap,...o});
-  const water=std(0x2fa6e6,{roughness:.06,metalness:0,normalMap:tex.waterN,normalScale:new THREE.Vector2(.5,.5),transparent:true,opacity:.82,envMapIntensity:1.4});
+  const water=std(0x2a9be8,{roughness:.08,metalness:0,emissive:0x1670d0,emissiveIntensity:.45,normalMap:tex.waterN,normalScale:new THREE.Vector2(.5,.5),transparent:true,opacity:.82,envMapIntensity:.75});
   const mat={
     plaza:pbr(tex.plaza,{roughness:.92}),plazaDark:pbr(tex.plaza,{color:0xa79c8b,roughness:.92}),
     path:pbr(tex.path,{roughness:.92,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),

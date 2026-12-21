@@ -14,6 +14,16 @@ export function normalFromHeight(H,w,h,strength=4){
     d[i]=(nx/L*.5+.5)*255;d[i+1]=(ny/L*.5+.5)*255;d[i+2]=(1/L*.5+.5)*255;d[i+3]=255}
   g.putImageData(img,0,0);return toTexture(c,{srgb:false});
 }
+/** Textura pintada (imagem já carregada) → {map, normalMap}; a altura vem do brilho, suavizada. */
+export function fromImage(img,{size=1024,strength=6,blur=2}={}){
+  const c=makeCanvas(size,size),g=c.getContext('2d');g.drawImage(img,0,0,size,size);
+  const h=makeCanvas(size,size),hg=h.getContext('2d');hg.filter=`blur(${blur}px)`;
+  // borda repetida para o desfoque não criar costura no ladrilho
+  for(const dx of[-size,0,size])for(const dy of[-size,0,size])hg.drawImage(c,dx,dy);
+  const d=hg.getImageData(0,0,size,size).data,H=new Float32Array(size*size);
+  for(let i=0;i<size*size;i++)H[i]=(d[i*4]*.3+d[i*4+1]*.55+d[i*4+2]*.15)/255;
+  return{map:toTexture(c),normalMap:normalFromHeight(H,size,size,strength)};
+}
 function fromBuffers(w,h,rgb,H,strength){
   const c=makeCanvas(w,h),g=c.getContext('2d'),img=g.createImageData(w,h),d=img.data;
   for(let i=0;i<w*h;i++){d[i*4]=clamp(rgb[i*3],0,1)*255;d[i*4+1]=clamp(rgb[i*3+1],0,1)*255;d[i*4+2]=clamp(rgb[i*3+2],0,1)*255;d[i*4+3]=255}

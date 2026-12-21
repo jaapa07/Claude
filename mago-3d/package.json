@@ -1,0 +1,13 @@
+{
+  "name": "rpg-arcano-mago-3d",
+  "private": true,
+  "type": "module",
+  "description": "RPG Arcano: protótipo 3D em Three.js (sem build para rodar; o build só gera o .html único).",
+  "scripts": {
+    "html": "node tools/build_single_html.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "0.170.0"
+  }
+}
