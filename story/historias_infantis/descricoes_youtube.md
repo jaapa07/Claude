@@ -64,7 +64,7 @@ O gigante Bóris acordou e não estava bravo: estava triste, porque ninguém fal
 **Título:** A Lua ficou com SOLUÇO e tudo flutuou! 🌙🐑 | A Lua com Soluço – Parte 1
 
 **Descrição:**
-Toda vez que a Lua soluça, o mundo inteirinho flutua: as ovelhas, as meias e até a sopa! A raposinha Juju e o tatu Tonico pulam na cama para subir até o céu e ajudar. Pula com a gente: um, dois, três e já! Mas... e se o soluço parar bem no meio do caminho? 😳
+Toda vez que a Lua soluça, o mundo inteirinho flutua: as ovelhas, as meias e até a sopa! Teve ovelha que foi parar no telhado! 🏠 A raposinha Juju e o tatu Tonico pulam na cama para subir até o céu e ajudar. Pula com a gente: um, dois, três e já! Mas... e se o soluço parar bem no meio do caminho? 😳
 
 #historiasinfantis #historiaparadormir #lua #desenhoinfantil #shorts
 
@@ -72,7 +72,7 @@ Toda vez que a Lua soluça, o mundo inteirinho flutua: as ovelhas, as meias e at
 **Título:** Como curar o soluço da Lua? 💧😮‍💨👻 | A Lua com Soluço – Parte 2
 
 **Descrição:**
-Beber água, prender a respiração ou levar um susto? Juju e Tonico tentam de tudo! Prende a respiração com a gente e conta até cinco. Nada funciona... até a Juju encostar a orelha na barriga da Lua e descobrir uma coisa surpreendente. ✨
+Beber água, prender a respiração ou levar um susto? Juju e Tonico tentam de tudo! Prende a respiração com a gente e conta até cinco. E agora faz a sua careta mais engraçada! 😜 Nada funciona... até a Juju encostar a orelha na barriga da Lua e descobrir uma coisa surpreendente. ✨
 
 #historiasinfantis #contacomigo #lua #desenhoinfantil #shorts
 
@@ -80,7 +80,7 @@ Beber água, prender a respiração ou levar um susto? Juju e Tonico tentam de t
 **Título:** Quem estava dentro da barriga da Lua? ⭐ | A Lua com Soluço – Parte 3 (final)
 
 **Descrição:**
-Mexe os dedinhos e faz cosquinha na Lua! É assim que aparece o Pingo, a menor estrela do céu, que achava que ninguém ia sentir a falta dele. Olha bem para o céu: está faltando um pontinho no coração de estrelas... Uma história para lembrar que até a menor luzinha faz falta. 💛
+Mexe os dedinhos e faz cosquinha na Lua! É assim que aparece o Pingo, a menor estrela do céu, que achava que ninguém ia sentir a falta dele. Olha bem para o céu: está faltando um pontinho no coração de estrelas... Sopra bem forte para ajudar o Pingo a voar até lá! 💨 Uma história para lembrar que até a menor luzinha faz falta. 💛
 
 #historiasinfantis #historiaparadormir #autoestima #desenhoinfantil #shorts
 
