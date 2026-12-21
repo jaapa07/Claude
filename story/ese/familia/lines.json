@@ -27,9 +27,9 @@
   },
   {
    "v": "f",
-   "text": "E a tia?",
+   "text": "E a tia do bom dia?",
    "key": {
-    "tia?": "yellow"
+    "tia": "yellow"
    }
   },
   {
@@ -42,14 +42,14 @@
   },
   {
    "v": "f",
-   "text": "E as notícias falsas?",
+   "text": "E as notícias falsas do grupo?",
    "key": {
-    "falsas?": "red"
+    "falsas": "red"
    }
   },
   {
    "v": "m",
-   "text": "Iam morrer de solidão. Ninguém mais ia descobrir que chá de casca de banana cura boleto.",
+   "text": "Elas iam morrer de solidão. Ninguém mais ia descobrir que chá de casca de banana cura boleto.",
    "key": {
     "solidão.": "blue",
     "boleto.": "yellow"
@@ -94,7 +94,7 @@
   },
   {
    "v": "m",
-   "text": "Iam ter que ser ao vivo. Em vez de sair do grupo, o primo ia ter que sair da sala. De costas, batendo a porta.",
+   "text": "Elas iam ter que ser ao vivo. Em vez de sair do grupo, o primo ia ter que sair da sala. De costas, batendo a porta.",
    "key": {
     "vivo.": "red",
     "porta.": "yellow"
@@ -109,7 +109,7 @@
   },
   {
    "v": "m",
-   "text": "Ia. Até você perceber que faz três meses que não sabe se a sua avó está bem.",
+   "text": "Ia sim. Até você perceber que faz três meses que não sabe se a sua avó está bem.",
    "key": {
     "três": "red",
     "avó": "yellow"
