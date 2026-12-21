@@ -1,5 +1,7 @@
 # Elemental Echo • Base jogável 1.3
 
+> **Novidade:** a v2, feita no Godot 4, está em `v2/`. É uma demo jogável da fase de Alvorada com chefe. Veja [v2/LEIA-ME.md](v2/LEIA-ME.md) ou jogue em https://jaapa07.github.io/Elemental/v2/.
+
 Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador.
 
 ## A primeira missão (tutorial jogável)
