@@ -285,7 +285,7 @@ func _rodar() -> void:
 	var arr3 := InputEventScreenDrag.new()
 	arr3.index = 2
 	arr3.position = t3.position + Vector2(100, 0)
-	arr3.relative = Vector2(100, 0)
+	arr3.relative = Vector2(900, -500)  # como o Godot web entrega com dois dedos: tem de ser ignorado
 	main._input(arr3)
 	t.pressed = false  # solta o joystick para o mago não andar até as criaturas
 	main._input(t)
@@ -296,6 +296,16 @@ func _rodar() -> void:
 	for ev in [t, t2, t3]:
 		ev.pressed = false
 		main._input(ev)
+	# ---- câmera e paredes: encostado em cada casa, em qualquer ângulo, a câmera fica do lado de fora
+	var dentro := 0
+	var cam: CameraJogo = main.camera
+	for w: Vector3 in cam._paredes.filter(func(q): return q.z < 4.0):
+		for k in 24:
+			var dir := Vector2.from_angle(TAU * k / 24.0)
+			var de := Vector2(w.x, w.y) + Vector2.from_angle(TAU * (k % 5) / 5.0) * (w.z + 0.4)
+			var fim := de + dir * 6.0 * cam._livre(de, dir, 6.0)
+			dentro += int(fim.distance_to(Vector2(w.x, w.y)) < w.z - 0.6)
+	_checar(not cam._paredes.is_empty() and dentro == 0, "câmera não entra nas %d construções (%d ângulos dentro)" % [cam._paredes.size(), dentro])
 	# ---- esquiva
 	await _esperar(0.6)
 	j.posicionar(Vector3(sp["x"], 0, sp["z"]), sp["yaw"])

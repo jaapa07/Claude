@@ -60,6 +60,7 @@ var continuando := false
 ## O que o mago já aprendeu: fusões feitas, reações do mundo e crônicas das missões.
 var grimorio := {"fusoes": {}, "reacoes": [], "cronicas": []}
 var _dedos := {}
+var _dedo_cam := Vector2.ZERO  # última posição do dedo da câmera
 var jogando := false
 var leve := false  # força o modo de celular (testes)
 var _arrasto := {}
@@ -753,6 +754,7 @@ func _input(e: InputEvent) -> void:
 				hud.toque.dedo = e.position
 			elif not "cam" in _dedos.values():  # um dedo só gira a câmera
 				_dedos[e.index] = "cam"
+				_dedo_cam = e.position
 		else:
 			if _dedos.get(e.index, "") == "joy":
 				hud.toque.ativo = false
@@ -765,7 +767,18 @@ func _input(e: InputEvent) -> void:
 				if d.length() > ControlesToque.RAIO * 1.4:  # o joystick acompanha o dedo
 					hud.toque.base = e.position - d.normalized() * ControlesToque.RAIO * 1.4
 			"cam":
-				camera.girar_toque(e.relative.x, e.relative.y)
+				# não usar e.relative: na web, com dois dedos na tela, o Godot 4.3 mede a partir do OUTRO dedo
+				# e a câmera saltava enquanto o mago andava
+				var passo: Vector2 = e.position - _dedo_cam
+				_dedo_cam = e.position
+				camera.girar_toque(passo.x, passo.y)
+
+
+## Ao sair do jogo (central de controle, ligação, outra aba) nenhum dedo fica preso.
+func _notification(o_que: int) -> void:
+	if o_que in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and hud and hud.toque:
+		_dedos.clear()
+		hud.toque.ativo = false
 
 
 func _acao_toque(acao: String) -> void:

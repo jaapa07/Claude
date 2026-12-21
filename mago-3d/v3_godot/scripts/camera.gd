@@ -30,6 +30,28 @@ func _ready() -> void:
 	cam.current = true
 
 
+var _perto := 1.0
+var _paredes: Array = []
+
+
+## Quanto do braço da câmera (0 a 1) cabe antes de entrar numa construção.
+func _livre(de: Vector2, dir: Vector2, comp: float) -> float:
+	if _paredes.is_empty():
+		for k in mundo.info["colisores"]:
+			var r := float(k["r"])
+			if r >= 2.5 and not (absf(r - 5.2) < 0.01 or absf(r - 13.4) < 0.01):  # fonte e lago são baixos
+				_paredes.append(Vector3(k["x"], k["z"], r))
+	var livre := comp
+	for w: Vector3 in _paredes:
+		var o := de - Vector2(w.x, w.y)
+		var r := minf(w.z - 0.5, o.length() - 0.02)  # o colisor é um pouco maior que a parede
+		var b := o.dot(dir)
+		var q := b * b - (o.length_squared() - r * r)
+		if q > 0 and b < 0:
+			livre = minf(livre, maxf(0.0, -b - sqrt(q)))
+	return clampf(maxf(livre, 0.7) / maxf(comp, 0.01), 0.0, 1.0)
+
+
 func iniciar(pos: Vector3, yaw_jogador: float) -> void:
 	tx = pos + Vector3(0, 1.12, 0)
 	cy = yaw_jogador + 0.45
@@ -59,7 +81,11 @@ func _process(dt: float) -> void:
 	var lx := tx.x - cos(cy) * lado
 	var lz := tx.z + sin(cy) * lado
 	var c := cos(cp)
-	var pos := Vector3(lx + sin(cy) * c * cd, tx.y + sin(cp) * cd + (0.1 if pv else 0.4), lz + cos(cy) * c * cd)
+	# parede no caminho: chega mais perto do mago (rápido) e volta devagar quando abre espaço
+	var livre := 1.0 if pv else _livre(Vector2(lx, lz), Vector2(sin(cy), cos(cy)), c * cd)
+	_perto = _d(_perto, livre, 25.0 if livre < _perto else 3.0, dt)
+	_perto = minf(_perto, livre + 0.12)
+	var pos := Vector3(lx + sin(cy) * c * cd * _perto, tx.y + sin(cp) * cd * _perto + (0.1 if pv else 0.4) + pow(1.0 - _perto, 1.5) * 4.2, lz + cos(cy) * c * cd * _perto)
 	pos.y = maxf(pos.y, mundo.altura(pos.x, pos.z) + 0.6)
 	tremor = maxf(0, tremor - dt * 1.5)
 	var sh := tremor * tremor * 0.5
