@@ -70,7 +70,7 @@ func _alinhar_sol() -> void:
 
 ## Vagalumes e poeira de luz em volta do jogador.
 func _particulas_ambiente() -> void:
-	var p := magias._particulas(90, [Color("fff2b0"), Color("d8ffb0"), Color.WHITE], 0.07, 4.0)
+	var p := magias._particulas(90, [Color("fff2b0"), Color("d8ffb0"), Color.WHITE], 0.06, 4.0)
 	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	p.emission_box_extents = Vector3(24, 1.5, 24)
 	p.direction = Vector3.UP
@@ -78,6 +78,13 @@ func _particulas_ambiente() -> void:
 	p.initial_velocity_min = 0.1
 	p.initial_velocity_max = 0.3
 	p.gravity = Vector3.ZERO
+	# perto da câmera os vagalumes viravam manchas brancas grandes: somem abaixo de 6 m e ficam mais discretos
+	var m := (p.material_override as StandardMaterial3D).duplicate() as StandardMaterial3D
+	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	m.distance_fade_min_distance = 3.0
+	m.distance_fade_max_distance = 8.0
+	m.albedo_color = Color(1, 1, 1, 0.55)
+	p.material_override = m
 	p.emitting = true
 	jogador.add_child(p)
 	p.position = Vector3(0, 1.8, 0)

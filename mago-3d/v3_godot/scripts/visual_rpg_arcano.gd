@@ -108,12 +108,12 @@ func _criar_ambiente() -> Environment:
 	# Luz ambiente e reflexos vindos do céu
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_sky_contribution = 0.65
-	env.ambient_light_energy = 1.0
+	env.ambient_light_energy = 0.8
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 
 	# Tonemap: corrige cores lavadas sem estourar o rosto do personagem
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.05
+	env.tonemap_exposure = 0.92
 	env.tonemap_white = 6.0
 
 	# SSAO: sombra de contato (pés de parede, sob bancas, entre pedras)
@@ -145,10 +145,10 @@ func _criar_ambiente() -> Environment:
 	env.glow_normalized = true
 	for nivel in 7:
 		env.set_glow_level(nivel, nivel in [1, 3, 5])
-	env.glow_intensity = 0.45
+	env.glow_intensity = 0.3
 	env.glow_strength = 1.0
-	env.glow_bloom = 0.15
-	env.glow_hdr_threshold = 1.35
+	env.glow_bloom = 0.05
+	env.glow_hdr_threshold = 1.7
 	env.glow_hdr_scale = 1.6
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
 
@@ -157,7 +157,7 @@ func _criar_ambiente() -> Environment:
 	env.fog_light_color = COR_NEBLINA
 	env.fog_light_energy = 1.0
 	env.fog_sun_scatter = 0.25  # halo quente na direção do sol
-	env.fog_density = 0.0045
+	env.fog_density = 0.0032
 	env.fog_aerial_perspective = 0.4  # distância puxa a cor do céu
 	env.fog_sky_affect = 0.35
 	env.fog_height = 0.0
@@ -165,7 +165,7 @@ func _criar_ambiente() -> Environment:
 
 	# Neblina volumétrica leve: raios de luz entre as árvores (só na qualidade alta)
 	env.volumetric_fog_enabled = qualidade == Qualidade.ALTA
-	env.volumetric_fog_density = 0.008
+	env.volumetric_fog_density = 0.004
 	env.volumetric_fog_albedo = COR_NEBLINA
 	env.volumetric_fog_anisotropy = 0.35
 	env.volumetric_fog_length = 80.0

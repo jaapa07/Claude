@@ -13,6 +13,8 @@ const DADOS := [
 	{"id": "ice", "nome": "Lança de Gelo", "custo": 14, "cd": 0.75, "dano": 20, "cor": Color("8fe9ff"), "c2": Color("ffffff"), "vel": 30.0, "atraso": 0.2, "pose": 0.5, "sprite": "gelo"},
 	{"id": "shield", "nome": "Escudo Arcano", "custo": 25, "cd": 7.0, "dur": 5.0, "cor": Color("b48cff"), "c2": Color("e8dcff"), "atraso": 0.25, "pose": 0.7, "sprite": "escudo"},
 ]
+## Intensidade geral dos efeitos (luzes, brilhos, partículas aditivas). 1 = original.
+const INTENSIDADE := 0.6
 const SPRITE := preload("res://shaders/sprite_aditivo.gdshader")
 const ESCUDO := preload("res://shaders/escudo.gdshader")
 
@@ -105,6 +107,7 @@ func _mat_particula(aditivo: bool) -> StandardMaterial3D:
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = tex_brilho
+	m.albedo_color = Color(1, 1, 1, 0.7 if aditivo else 1.0)
 	m.no_depth_test = false
 	m.disable_receive_shadows = true
 	return m
@@ -118,7 +121,7 @@ func _plano_textura(t: Texture2D, cor: Color, tam: float, aditivo := true) -> Me
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if aditivo else BaseMaterial3D.BLEND_MODE_MIX
 	m.albedo_texture = t
-	m.albedo_color = Color(cor.r * (1.4 if aditivo else 1.0), cor.g * (1.4 if aditivo else 1.0), cor.b * (1.4 if aditivo else 1.0), 1)
+	m.albedo_color = Color(cor.r * (0.9 if aditivo else 1.0), cor.g * (0.9 if aditivo else 1.0), cor.b * (0.9 if aditivo else 1.0), 1)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.render_priority = 1
 	mi.material_override = m
@@ -172,7 +175,7 @@ func choque(pos: Vector3, cor: Color, tam: float, vida := 0.45, achatado := true
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.albedo_color = cor * 2.0
+	m.albedo_color = cor * 1.1
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -187,6 +190,7 @@ func choque(pos: Vector3, cor: Color, tam: float, vida := 0.45, achatado := true
 func clarao(pos: Vector3, cor: Color, energia: float, vida := 0.35) -> void:
 	var l := OmniLight3D.new()
 	l.light_color = cor
+	energia *= INTENSIDADE
 	l.light_energy = energia
 	l.omni_range = 9.0
 	l.shadow_enabled = false
@@ -342,7 +346,7 @@ func _disparar(i: int, origem: Vector3, dir: Vector3, alvo: Boneco) -> void:
 		nucleo.mesh = esfera
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.albedo_color = s["c2"] * (2.2 if i == 1 else 2.6)
+		m.albedo_color = s["c2"] * (1.5 if i == 1 else 1.7)
 		nucleo.material_override = m
 		nucleo.scale = Vector3.ONE * (0.28 if i == 1 else 0.18)
 	nucleo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -358,7 +362,7 @@ func _disparar(i: int, origem: Vector3, dir: Vector3, alvo: Boneco) -> void:
 	no.add_child(spr)
 	var luz := OmniLight3D.new()
 	luz.light_color = s["cor"]
-	luz.light_energy = 3.0 if i == 1 else 2.0
+	luz.light_energy = (3.0 if i == 1 else 2.0) * INTENSIDADE
 	luz.omni_range = 7.0
 	no.add_child(luz)
 	var rastro: CPUParticles3D
@@ -493,7 +497,7 @@ func _impacto(p: Dictionary, pos: Vector3, atingido: Boneco) -> void:
 				m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 				m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-				m.albedo_color = par[0] * 1.6
+				m.albedo_color = par[0] * 1.0
 				bola.material_override = m
 				bola.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				add_child(bola)
