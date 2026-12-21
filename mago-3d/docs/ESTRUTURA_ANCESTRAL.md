@@ -72,3 +72,69 @@ reacender o selo → aprender a escola → voltar à vila (novas falas, loja e g
 - Modelos: monólitos, estátuas, colunas e arcos em ruína, golem, Sombra do Véu e partes do cajado.
 - Efeitos: um círculo rúnico e um impacto por escola.
 - Trilha ambiente (drones, sinos, coros graves) e sons de runas.
+
+---
+
+# Parte 2: dupla afinidade (fusão de classes) e missões
+
+## 9. Dupla afinidade
+O mago escolhe **2 afinidades** entre 6 elementos de base: Fogo, Água, Terra, Ar, Luz e Sombra.
+O par escolhido define uma **Linhagem**: uma classe híbrida com mecânica própria, e não só um dano diferente.
+São 15 linhagens possíveis.
+
+| Par | Linhagem | Mecânica única (combate + exploração) |
+|---|---|---|
+| Fogo + Água | **Bruma** | cria nuvens de vapor que deixam o mago invisível; gêiseres escaldantes; atravessa áreas vigiadas |
+| Fogo + Terra | **Forjador** | rios de magma; forja armas e chaves rúnicas durante a missão |
+| Fogo + Ar | **Fulminante** | plasma e raios em corrente; ataques que saltam entre inimigos |
+| Fogo + Luz | **Solar** | revela runas ocultas e queima sombras; dano extra à noite |
+| Fogo + Sombra | **Chama Negra** | maldição que se espalha; troca vida por poder (risco × recompensa) |
+| Água + Terra | **Raiz** | faz brotar pontes de vinhas e muros de árvore; cura em área |
+| Água + Ar | **Geada** | congela lagos para andar por cima; desliza; prende inimigos no gelo |
+| Água + Luz | **Prisma** | refrata a luz: reflete projéteis e cura aliados |
+| Água + Sombra | **Maré Negra** | puxa e afoga; respira debaixo d'água e enxerga no escuro |
+| Terra + Ar | **Duna** | tempestades de areia, areia movediça; molda o terreno |
+| Terra + Luz | **Cristalino** | cria plataformas de cristal; amplifica as próprias magias |
+| Terra + Sombra | **Ossário** | desperta guardiões de pedra ancestrais (invocações) |
+| Ar + Luz | **Celeste** | plana e se teletransporta entre feixes de luz |
+| Ar + Sombra | **Sussurro** | fala com espíritos e ouve ecos do passado; silencia inimigos |
+| Luz + Sombra | **Crepúsculo** | (proibida, secreta) desacelera o tempo por instantes |
+
+Regras que tornam o sistema autêntico:
+- **Fusão no combate**: lançar o elemento A e, em até 1,5 s, o elemento B produz o efeito de fusão
+  (exemplo: água + fogo vira uma explosão de vapor).
+- **Mundo sistêmico**: os elementos reagem entre si e com o cenário. Fogo derrete gelo, água conduz raio,
+  vento espalha fogo e a luz apaga sombras.
+- **Grimório vivo**: não existe uma lista de receitas. O jogador descobre as fusões experimentando, e cada
+  descoberta é escrita no grimório como uma "palavra" rúnica (runa A + runa B).
+- **Rito de Fusão**: a linhagem é selada num altar ancestral, com custo e escolha permanente
+  (é possível trocar mais tarde por uma missão rara).
+
+## 10. Tipos de missão (não é "mate 10 lobos")
+1. **Ecos do Passado**: com Sussurro ou Prisma, o mago revive cenas da Ordem como um fantasma e investiga
+   como um arquimago morreu.
+2. **Rito das Constelações**: à noite, reacender um círculo de pedras colocando as runas na ordem das estrelas
+   (enigma usando o céu).
+3. **Anomalias Elementais**: o mundo se desequilibra (um lago pegando fogo, neve no deserto) e é preciso
+   neutralizar com a fusão oposta.
+4. **Escolta de Espírito**: guiar um espírito elemental moribundo até o santuário dele. O elemento do espírito
+   transforma o terreno por onde ele passa.
+5. **Duelos de Rito**: duelos formais entre magos com regras (só fusões, sem curar, etiqueta). A reputação muda
+   conforme a honra no duelo.
+6. **Expedições ao Véu**: incursões com tempo contado numa dimensão onde os elementos se invertem (o fogo cura,
+   a água queima).
+7. **Selos Vivos**: masmorras que se reorganizam conforme a linhagem do jogador; cada par abre caminhos
+   diferentes (vale jogar de novo).
+8. **O Aprendiz**: o jogador adota um aprendiz NPC, ensina magias a ele, e ele passa a lutar e a resolver coisas
+   com o que aprendeu.
+9. **Ofícios Arcanos**: a magia como profissão na vila, por exemplo irrigar campos (Raiz), acender o farol
+   (Solar) ou congelar o rio para a caravana passar (Geada).
+10. **Mistérios Proibidos**: pistas espalhadas que levam à linhagem Crepúsculo, com consequências para o Véu.
+
+Princípios: pistas no lugar de setas na tela, escolhas com custo e o mundo que lembra o que o jogador fez
+(fusões proibidas corrompem regiões; a reputação divide a Ordem e os Renegados).
+
+## 11. Primeira fatia jogável sugerida
+- 4 elementos (Fogo, Água, Terra, Ar), que dão 6 linhagens, mais as fusões no combate.
+- 3 missões: Anomalia Elemental (lago em chamas), Rito das Constelações e Ofício Arcano.
+- Grimório vivo registrando as descobertas.
