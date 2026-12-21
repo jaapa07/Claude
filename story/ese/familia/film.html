@@ -14,7 +14,7 @@ import { S, THREE, filme, pessoa, A, G, PELE, CAB, rosto, junta, box, sph, cyl, 
 const { sin, cos, abs, PI } = Math;
 filme({ ep: 15, titulo: ['E SE NÃO EXISTISSE', 'GRUPO DA FAMÍLIA?'],
  fim: { q: ['JÁ SILENCIOU O', 'GRUPO DA FAMÍLIA?'], a: 'SILENCIEI 🔕', b: 'EU SOU A TIA 🕊', prox: 'EP 16: E SE NÃO EXISTISSE SEGUNDA-FEIRA?' }, capaTag: 'BOM DIA ÀS 5H40 🕊',
- capa: W => ({ set: 'corredor', l: 'casa', f: t => { W.tiaPose(t); W.vizs.forEach(p => p.visible = false); return [[0.25, 1.35, 3.6], [0, 0.98, 0], 38, 60]; } }),
+ capa: W => ({ set: 'corredor', l: 'casa', f: t => { W.tiaPose(t); W.vizs.forEach(p => p.visible = false); return [[0.25, 1.35, 4.5], [0.08, 1.12, 0], 38, 60]; } }),
  monta(W) {
   const { w, Ls, Le } = W;
   const TIA = { cabelo: 'coque', cor: CAB.ruivo, camisa: '#e85c9c', saia: '#7a3b8c', oculos: '#7a3b8c', cilios: 1, brinco: '#ffd34d', gordo: 0.45, pele: PELE[4], h: 0.95 }, TIO = { cabelo: 'calvo', cor: CAB.grisalho, bigode: 1, gordo: 0.9, camisa: '#ffffff', regata: 1, calca: '#3d6b8a', short: 1, sapato: '#e8b13d', pele: PELE[1] }, VO = { cabelo: 'coque', cor: CAB.branco, corSobr: '#a9a49c', camisa: '#8a7fd0', saia: '#4a4f8a', oculos: '#b98a3d', h: 0.86, pele: PELE[1], gordo: 0.25 }, PRIMO = { cabelo: 'topete', cor: CAB.preto, camisa: '#e4392e', calca: '#23262e', pele: PELE[5], sapato: '#ffffff' };
