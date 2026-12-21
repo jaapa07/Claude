@@ -31,6 +31,10 @@ p{margin:0 0 var(--s3)}
 .ibtn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);cursor:pointer;color:var(--ink);transition:background var(--d-fast),transform var(--d-fast)}
 .ibtn:hover{background:var(--surface-2)}
 .ibtn:active{transform:scale(.94)}
+.langbtn{height:44px;min-width:44px;padding:0 12px;display:inline-grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);cursor:pointer;color:var(--ink);font:700 13px/1 var(--f-body,inherit);letter-spacing:.06em;transition:background var(--d-fast)}
+.langbtn:hover{background:var(--surface-2)}
+/* Telas bem estreitas: a troca de idioma fica no menu ☰ */
+@media (max-width:400px){.langbtn{display:none}}
 .fav[aria-pressed=true]{color:#fff;background:var(--brand);border-color:var(--brand)}
 .fav[aria-pressed=true] .icon{fill:currentColor}
 .fav.pop{animation:pop .45s var(--ease-out)}
@@ -76,6 +80,8 @@ p{margin:0 0 var(--s3)}
 .drawer nav{position:absolute;right:0;top:0;bottom:0;width:min(340px,88vw);background:var(--bg-2);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:4px;overflow:auto;animation:slidein var(--d-mid) var(--ease-out)}
 .drawer nav a{padding:14px 12px;border-radius:12px;text-decoration:none;font-weight:600;display:flex;gap:12px;align-items:center}
 .drawer nav a[aria-current=page]{background:var(--surface-2)}
+.drawer nav .drw-lang{padding:14px 12px;border-radius:12px;font:inherit;font-weight:600;display:flex;gap:12px;align-items:center;background:none;border:0;color:inherit;cursor:pointer;text-align:left;width:100%}
+.drawer nav .drw-lang:hover{background:var(--surface-2)}
 @keyframes slidein{from{transform:translateX(30px);opacity:0}}
 .tabbar{display:none}
 @media(max-width:900px){

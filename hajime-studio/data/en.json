@@ -1,0 +1,277 @@
+{
+ "studio": {
+  "tagline": "Independent games made with code, art and artificial intelligence",
+  "ebook": {
+   "edition": "Edition 2.0 · Complete",
+   "byline": "E-book · by Rodrigo Hajime · December 2026",
+   "description": "From zero to a published game: what each tool is, what it really costs, how six games were made with Claude Code without MCP, how to create sprites in ChatGPT and assets inside Claude, and what broke along the way.",
+   "topics": [
+    "What each tool is",
+    "What it really costs",
+    "How six games were made with Claude Code, without MCP",
+    "How to create sprites in ChatGPT",
+    "How to create assets inside Claude",
+    "What broke along the way"
+   ]
+  }
+ },
+ "games": {
+  "hospedeiro": {
+   "tagline": "2.5D pixel art brawler: possess your enemies' bodies",
+   "description": "You are a fighting spirit: you knock out enemies and possess their bodies. Every body rots over time, and the last three souls stay in the Corrente de Almas, unlocking echoes, resonances and powers. A map of 8 islands with arenas, elites and three-phase bosses, talents, gear, weather and day and night. Plays on computer and phone, in landscape, with keyboard, controller or touch.",
+   "mood": "Pixel art, body possession and islands between dimensions",
+   "story": "In **Hospedeiro**, you are a fighting spirit. You knock out enemies and **possess their bodies**. Every body rots over time, so you have to switch bodies to survive. If the body falls, you become a spirit and have 8 seconds to possess another one.\n\n**The Corrente de Almas**\n\nThe last three souls you possessed stay with you. The most recent one shows up as a ghost to strike a blow, the **Eco**. Some sequences of souls awaken powers, the **Ressonâncias**. And each soul left behind starts talking to you in the **Diário das Almas**, asking for a memory quest to unlock its power.\n\n**The Arquipélago das Dimensões**\n\nThere are 8 islands, unlocked in sequence, each with 3 arenas, an elite and a three-phase boss. The journey starts at **Porto dos Corsários** and goes through **Distrito Industrial**, **Cidade Neon**, **Santuário Escarlate**, **Reino Congelado**, **Estação Orbital** and **Laboratório Abandonado**, all the way to **Castelo da Lua Sangrenta**.\n\nThe bodies come from five factions: Sucata, Oriente, Sci-fi, Feras and Monstros. Enemies from the same faction as your body ignore you until they are attacked."
+  },
+  "atlas-das-dobras": {
+   "tagline": "Adventure RPG in a 3D paper diorama",
+   "description": "Cut-out characters, turn-based combat with precision commands staged in a pop-up atlas, partners, a marginalia audience and a hub that changes as you progress. A prologue and 8 chapters, from Vila do Compasso to Arquivo do Mundo. Edition 3.0.",
+   "mood": "Handmade paper, pop-up books and fantasy adventure",
+   "story": "In **Atlas das Dobras**, the world is a handmade paper atlas, with cut-out characters and scenery that rises like pop-up folds.\n\nYou are **Tomo Ruma**, an apprentice cartographer who carries the **Pena de Cartógrafo** and a wooden **Carimbo**. Floating beside him is **Rosa-dos-Ventos**, \"Rosinha\", a folded-paper compass that talks a lot and makes jokes about direction.\n\nThe adventure starts in **Vila do Compasso**, where the village map has been torn. With the Pena, Tomo redraws the erased parts of the world and brings back bridges, stairs, chests and trapped villagers.\n\n**Prologue and 8 chapters**\n\n- **Bosque das Lanternas:** the lanterns have gone out and the paper fireflies have fled.\n- **Deserto dos Relógios:** time has stopped at the oasis.\n- **Cidade Suspensa:** the kites holding up the city are being cut.\n- **Teatro dos Ecos:** Tomo loses his own name, and another figure uses it.\n- Then come **Arquipélago de Tinta**, **Ferrovia de Cristal**, **Montanha dos Espelhos** and **Arquivo do Mundo**.\n\nAlong the way, partners like **Besouro Ferrolho** and **Areia Fennec** join the group, each with a new way to explore.\n\n**The Encadernador**\n\nA tall figure, made of leather covers and sewing thread, is taking apart the Atlas do Mundo to rebind it \"the right way\", erasing what it doesn't like. Its agents are the **Traças Grampeadoras** and **Mestre Guilhotina**.\n\nA paper adventure, with a light tone and humor written in Portuguese.",
+   "version": "Edition 2.0"
+  },
+  "festival-dos-mundos": {
+   "tagline": "3D board party game for 1 to 4 players",
+   "description": "Four explorers travel across board-worlds competing for Cristais de Festival. 8 characters, 7 boards with their own mechanics, 28 minigames, team and campaign modes, AI with 3 levels.",
+   "mood": "Charismatic characters, colorful boards and a party atmosphere",
+   "story": "In **Festival dos Mundos**, four explorers travel across board-worlds competing for **Cristais de Festival**. Whoever has the most crystals at the end wins.\n\nYou choose from eight characters, like **Pipa**, a little aviator fox, **Brasa**, a cook salamander, **Quartzo**, a shy crystal golem, and **Sálvia**, a librarian owl. Between rounds, everyone faces off in minigames.\n\nThe party is hosted by **Madame Confete**, a llama master of ceremonies with a party top hat. She explains the rules and announces the events.\n\n**Seven board-worlds**\n\n- **Porto das Nuvens:** a port city above the clouds, with docks, balloons and seagulls.\n- **Floresta dos Relógios:** clock-trees and a day and night cycle.\n- **Mercado Flutuante:** a market on colorful boats.\n- **Vulcão de Vidro:** pink lava and a mine cart that crosses the map.\n- **Estação Aurora:** a train station in the snow, under the northern lights.\n- **Arquipélago de Coral:** tropical islands with a tide that rises and falls.\n- **Cidadela do Barão:** a floating, stormy castle.\n\n**Barão Breu**\n\nA storm cloud with a top hat and monocle. He shows up in boss events with his wheel of punishments. In the Fuja do Barão mode, players have to escape him across the board.\n\nA colorful party for the family, with up to four players."
+  },
+  "elemental-echo": {
+   "tagline": "Action with three elemental heroes who take turns",
+   "description": "Aqua, Faísca and Vento, each with a pulse, a finisher and a charged attack. Sectors with echoes, an upgrade workshop and a guardian at the end of each realm. A single HTML file that runs without internet. Version 1.3.",
+   "mood": "Water, fire and wind in elemental effects",
+   "story": "In **Elemental Echo**, you command the elemental trio **Aqua**, **Faísca** and **Vento** and switch heroes at any time. Aqua freezes and slows, Faísca burns and Vento pushes.\n\nThe journey crosses eight realms, like **Alvorada**, **Noite Boreal** and **Coração de Prisma**. In each sector, you restore islands, rescue spirits and solve trials that call for two or three elements, with the help of echoes, which repeat your moves.\n\nIn the village, **Iara**, the lookout, gives hints and contracts. At the end of each realm a guardian waits, like **Lobo da Geada**, who only lowers its defense against the right element."
+  },
+  "ronin-do-veu": {
+   "tagline": "Pixel art fighting with a team of heroes",
+   "description": "2D version in canvas and pixel art, edition v7: team, leveling, talents, gear, daily missions, dojo, challenges and a stage map. Runs on PC and on phones in portrait.",
+   "mood": "Samurai, pixel art and an Eastern atmosphere",
+   "story": "In **Ronin do Véu**, you fight through side-scrolling action stages with a team of up to three heroes and switch between them mid-combat.\n\nThe journey starts with **Ren**, of fire, **Yuki**, of ice, and **Kuro**, of shadow. In the villages, you meet **Mestre Itsu** and follow the trail to **Porto da Lua**.\n\nAlong the way come ninjas, onis, ghosts and kitsunes, plus bosses like **Kagero**, **Umbra** and **Gorramu**. In the **Universo do Véu**, the stages go through **Templo Dourado**, **Cemitério do Shogun** and **Céu do Dragão Lunar**. Challenges unlock another 14 heroes."
+  },
+  "ecos-de-aurora": {
+   "tagline": "Offline 3D action RPG in the style of isometric MMORPGs",
+   "description": "Characters, monsters and scenery modeled in Blender, with optional 2D sprites. Classes, attributes, gear, cards, risky refining, bosses and a continent to explore. A single file that saves in the browser.",
+   "mood": "Medieval fantasy, monsters and gear",
+   "story": "In **Ecos de Aurora**, you create your character and start as an apprentice on a huge continent, with cities, fields and dungeons.\n\n**The Canção da Aurora**\n\nA prologue in scenes introduces the world and the goal: gather the **12 fragments of the Canção**. The story is split into 12 chapters, told by the **Cronista**, whom you meet in the cities.\n\nEach chapter ends with a choice between **Coração** and **Ambição**. The choices give different rewards and lead to different endings. When you beat the last boss, you see the epilogue for your ending: Coração, Ambição or Viajante.\n\n**A continent to explore**\n\n- **Varied biomes:** cherry trees, jade, fjord, abyssal reef, land of giants and starry abyss.\n- **Guilda dos Caçadores:** **Capitã Brisa** hands out wanted posters, named monsters that are much stronger.\n- **Viewpoints:** each field map has one, with a story about the region.\n\nAlong the way, you change class, collect gear and cards, hunt monsters and face bosses.\n\nAfter the ending, the adventure continues in the postgame."
+  },
+  "grand-slam-arcade": {
+   "tagline": "3D arcade tennis, Circuito de Ouro",
+   "description": "3D tennis with real models, animations, textures, HDRIs, sounds and music, and an HTML and CSS interface. Published to GitHub Pages on every push.",
+   "mood": "Tennis stadium, athletes and sports lighting",
+   "story": "Create your tennis player, with name, country, body, hair, skin and colors, and enter the **GOLD CIRCUIT TOUR** ranked No. 300. The goal is to reach No. 1.\n\nThe season goes through Challengers, GOLD 250, 500 and 1000 tournaments and Grand Slams, in singles and doubles. Each tournament requires a minimum ranking and has a draw, points, prize money and titles. In between, there are friendlies and training to improve your attributes.\n\nMatches take place in four fictional arenas: **Harbor Open**, on hard court; **Terre Rouge Cup**, on clay; **Royal Lawn Classic**, on grass; and **Neon Arena Finals**, indoors. In Arcade mode, the final boss is **\"El Muro\"**."
+  },
+  "kai-ruinas-do-norte": {
+   "tagline": "Top-down pixel art action RPG",
+   "description": "The Véu de Aurora is fading and the beasts of Valdoria have awakened. Gather the three fragments of the Chave Antiga, open the Ruínas do Norte and face Ignar, o Dragão Vermelho. PC and phone, with controller support.",
+   "mood": "Epic fantasy, ancient ruins and dragons",
+   "story": "In the valley of **Valdoria**, a light called the **Véu de Aurora** kept the beasts asleep. Now that light is fading, and the monsters have awakened.\n\nYou choose one of eight heroes and set out to save the valley. There is also a personal question: what happened to your father, the cartographer **Tomás**?\n\n**The journey**\n\n- Gather the three fragments of the **Chave Antiga**.\n- Open the **Ruínas do Norte**.\n- Recover the **Relíquia** in the **Masmorra Esquecida**.\n- Face **Ignar, o Dragão Vermelho**, and rekindle the Aurora.\n\n**Where to go**\n\n- **Brisaverde:** the open world, with weather, side quests, swimming and diving.\n- **Masmorra Esquecida**, **Caverna de Cristal** and **Fenda Infinita:** more areas to explore. Along the way, there are bosses to face.\n\n**Crônicas de Valdoria**\n\nThe story is told in an animated prologue and epilogue, in the dialogue and in the Crônicas de Valdoria. During the adventure, you can also fish, cook, forge and brew alchemy potions."
+  },
+  "rally-pixel": {
+   "tagline": "2.5D pixel art tennis RPG",
+   "description": "Explore Vila Raquete, talk to the locals and challenge rival doubles pairs on five types of court. Two acts, a world ranking with 100 players, special shots, day, night and rain, and a 2-player mode on the same keyboard.",
+   "mood": "Retro sports in pixel art",
+   "story": "It all starts in **Vila Raquete**. You play as **Tuca**, choose your doubles partner and head out to the courts in search of rivals. Talk to the locals, earn XP and coins and buy rackets and shoes.\n\n**Act 1: Circuito Ciano**\n\n- Explore Vila Raquete, **Praia Coral**, **Pico Ventania** and **Campo do Lago**.\n- Challenge five rival pairs on hard, grass, clay, sand and mountain courts.\n- Compete in the **Copa Ciano** at **Arena Ciano** and the Torneio de Simples, and face **Capitã Maré**.\n\n**Act 2: Arquipélago Solar**\n\nThree islands, **Brasa**, **Névoa** and **Coroa**, bring six new rivals, two badges, the five-match **Liga Real** and a secret boss.\n\n**People along the way**\n\nHelp **Dona Lurdes** find the lost balls and do the quests for **Nina** and **Seu Zé**. By playing together, you and each doubles partner go from Conhecidos to Alma gêmea. You play by day, at night and in the rain, and a secret rival only shows up at night on the beach.\n\nThere is also the **Ranking Mundial**, with 100 players, 12 tournaments and 4 Grand Slams. The goal is to reach No. 1."
+  },
+  "kart-legends-3d": {
+   "tagline": "3D arcade kart racing",
+   "description": "14 drivers, 8 karts, 12 tracks in three cups, 7 AI opponents, 8 items and drifting with three mini-turbo levels. Four game modes and saved progress. In Portuguese and English. Partial delivery according to the specification.",
+   "mood": "Speed, drivers and colorful tracks",
+   "story": "Choose one of fourteen drivers and a kart and race three-lap races against computer-controlled opponents. There are twelve tracks, split into three cups.\n\nIn **Campeonato**, you race the four tracks of a cup, add up points and fight for the trophy. Each race pays coins based on your finishing position. With them, you buy tires, accessories and the ninja drivers **Yuki**, **Kaito**, **Ren** and **Sora** in the shop. The other drivers are unlocked through missions.\n\nIn **Batalha**, the karts face off with items in minigames like **Estoura-Balão**, **Caça-Cristais** and **Rei da Coroa**, in the **Praça do Coreto** and **Cratera Lunar** arenas."
+  },
+  "prancheta": {
+   "tagline": "Pixel art soccer manager",
+   "description": "Take over a small club, watch the training center grow in pixel art, talk to the players and negotiate transfers until you dominate the leagues. Short sessions, in the spirit of old mobile manager games. Fictional clubs and players.",
+   "mood": "Soccer, strategy and management",
+   "story": "You start as an unknown coach, with offers only from small clubs. Meet targets, beat strong teams, win titles and make friends with agents so your reputation grows. Bigger clubs start calling, until it's Europe's turn. And you can be fired.\n\nThe world has 44 countries from the Americas and Europe, with leagues, state championships, national cups, continental tournaments like the **Copa dos Gigantes** and a club World Cup. All clubs and players are fictional.\n\nDay to day, you talk to the players, negotiate in the market, manage the bank and sponsorships and watch the training center grow in pixel art."
+  },
+  "mesa-de-ouro": {
+   "tagline": "Competitive 3D table tennis",
+   "description": "Real physics, official rules, a CPU with playing styles, a career with a world ranking and replays. Installs as an app and works offline after the first launch.",
+   "mood": "Competitive table tennis in a premium arena",
+   "story": "Create your athlete and enter the world ranking at No. 64. The goal is to reach No. 1, currently held by **Mei Lanxi**.\n\nThe season has six tournaments, from the **Copa do Clube** to the **Mundial Mesa de Ouro**. The biggest ones require a minimum ranking. Each round earns points, XP and prize money: XP improves your attributes, and prize money buys equipment in the shop.\n\nMatches take place in three arenas: **Clube Vila Esperança**, **Arena Neon** and **Ginásio Ouro**, with a crowd and a big screen. Along the way are eight fictional rivals, each with their own style and biography. They also score points and improve."
+  },
+  "zona-quente": {
+   "tagline": "First-person tactical FPS",
+   "description": "Matches against bots in plant-and-defuse style, deathmatch, special arenas, aim training and the Operação Meridiano campaign with 8 missions. Fictional factions, maps and weapons.",
+   "mood": "Cinematic tactical action",
+   "story": "**Zona Quente** is a first-person tactical FPS. Factions, maps and weapons are fictional.\n\nIn the **Operação Meridiano** campaign, you command a squad through 8 missions, each with a briefing, radio dialogue and a star rating. There are stealth, escort and boss missions. They go through **Porto de Itaquara** (by day and at night), **Favela do Mirante**, **Estação Luz do Norte**, **Telhados do Centro**, the **Usina** at night, **Plataforma Albatroz** and **Base Costeira**.\n\nOutside the campaign, you face bots in plant-and-defuse matches, deathmatch, special arenas and aim training."
+  },
+  "rei-da-praia": {
+   "tagline": "3D arcade beach soccer, 5 vs 5",
+   "description": "Flicks, bicycle kicks, scissor kicks, volleys and diving headers earn style points that fill the crest meter. When it's full, the team enters Modo Fogo. Matches by day, at sunset and at night.",
+   "mood": "Sand, summer and sunset",
+   "story": "In **Rei da Praia**, you step onto the sand for 5 vs 5 beach soccer, with no offside and throw-ins taken by hand. The ball bounces little, so the game invites you to play in the air.\n\nFlicks, bicycle kicks, scissor kicks, volleys and diving headers earn style points. They fill the crest on the scoreboard, which goes from blue to gold. When it's full, your team enters **Modo Fogo**, with a blue aura and shots that leave a trail of flames.\n\nYou play with national teams of fictional players, in arenas by day, at night and at sunset. You can play the Copa as a knockout, follow seasons in Modo Carreira and take on the Desafios da Praia."
+  },
+  "pingo": {
+   "tagline": "Creature capture and battle RPG",
+   "description": "Two maps, 16 badges and 180 creatures, for PC and phone, 100% offline. The free demo goes up to the 2nd badge and can be installed as an app.",
+   "mood": "Original creatures, adventure and exploration",
+   "story": "In **Pindorama**, a land inspired by Brazilian nature, creatures are not prisoners: they are partners. The Cuia de Captura takes them in, and every creature released goes back to its habitat.\n\nThe adventure starts in **Vila Jacarandá**, home to your house and the lab of **Profª Ipê Amarelo**. You play as **Kauê** or **Ayra**, receive the **Ovo Pintado** and, right at the start, have your starter stolen by **Tainá**, the competitive rival who will mature over the course of the story.\n\n**Two maps, 16 badges**\n\n- **Costa do Sol:** coastline, Atlantic Forest, bay and mountains. Here are the first 8 gyms and the **Liga dos Guardiões**.\n- **Sertão das Névoas:** cerrado, wetlands, plateaus and icy mountains. It only opens after the Liga, by train or by sailboat, and holds almost all the other gyms.\n\n**The Cartel Ferrugem**\n\nA gang of animal traffickers, led by **Coronel Garrote** and the lieutenants **Lata**, **Arame** and **Rebite**, threatens the wildlife of Pindorama. The Cartel's schemes go through the Usina, the Pantanal, the Farol, the Mina and the Laboratório, and every rescued creature is returned to its habitat. Along the way you can count on **Seu Aroeira**, a guide who gives you the Faro, and **Drª Buriti**, a researcher from the sertão.\n\n**The Pico Pindorama**\n\nWith all 16 badges, the Portão dos Guardiões opens high in the mountains between the two maps. There waits the **Conselho dos Guardiões**: four masters and **Guardião-Mor Arandu**. Along the way, the **Diário de Campo** gathers 180 creatures, among them legendaries like Boitatá, Boiúna, Mapinguari and Uirapuru, which appear only once.\n\nA sunny adventure, with Brazilian humor and a conservation message."
+  },
+  "snowboard-legends": {
+   "tagline": "3D snowboarding with rigged riders",
+   "description": "9 riders modeled in Blender with 24 animations each. Builds for Windows and Linux. The project's status file lists what has already been verified and what is still missing.",
+   "mood": "Mountains, snow and speed",
+   "story": "In **Snowboard Legends**, you ride down snowy mountains against three other riders. Each race has five runs, and between them a cable car takes everyone back to the top.\n\nAlong the way, you do tricks in the air, collect coins and trade them for items like a snowball, an ice mine and an aurora shield. The riders, like **Niko**, **Mika**, **Taro** and **Luna**, have different styles. The courses go from **Vale dos Pinheiros** to **Cume Celestial**, passing through **Lago Cristal** and **Pico Vulcânico**.\n\nA contest of speed, board control and fun rivalry."
+  },
+  "ecos-da-ruina": {
+   "tagline": "2D action and creature-capture RPG",
+   "description": "Five playable regions, from Floresta dos Esquecidos to Catedral do Vazio, with an epilogue and credits. Executables for Linux and Windows, with no network or installation needed.",
+   "mood": "Dark fantasy, mystery and creatures",
+   "story": "In **Auralis**, the **Eco** is the energy that gives a voice to creatures and lands. Five guardians kept it in balance, until the **Ordem do Vazio** began binding them with chains of metal-eco to drain their memory.\n\nYou are the apprentice of **Mestra Ione** and you wake up on the road near **Vila Lúmen** remembering almost nothing. In your pocket, only a letter from her: \"If I don't come back, go to Lúmen. Look for Anciã Maru. And bring seals.\"\n\n**Five regions, five guardians**\n\n- **Floresta dos Esquecidos:** the Cervo de Ossos guards Ione's first clue.\n- **Minas da Brasa:** the Ferreiro Devorador forged chains without knowing it.\n- **Pântano dos Sussurros:** the Bruxa Afogada kept reflections and memories.\n- **Fortaleza do Eclipse:** the Cavaleiro Sem Rosto also forgot who he was.\n- **Catedral do Vazio:** the throne of the Rei dos Ecos.\n\nEach freed guardian gives back an artifact with one of your memories inside. Along the way, you capture creatures, bond with them and follow Ione's trail through journals, notes and what the villagers say.\n\n**The Rei dos Ecos**\n\nHe leads the Ordem do Vazio, but he doesn't want power: he wants to remember who he was. Rescuing Ione and recovering your past is also the path to him.\n\nA cozy adventure in the villages, one of discovery on the routes and of tension in the dungeons, with no graphic violence."
+  },
+  "adventures-of-rok": {
+   "tagline": "2.5D platformer with a pre-rendered look",
+   "description": "Tamá, the strong giant anteater, and Lili, the agile golden lion tamarin, cross Ilha Sumaúma to recover the Semente-Mãe stolen by Barão Javardo. Made only with DOM and CSS 3D.",
+   "mood": "Brazilian nature and charismatic characters",
+   "story": "On **Ilha Sumaúma**, the duo **Tamá** and **Lili** are sleeping in the giant tree when **Barão Javardo**'s logging machines arrive. The industrial boar invades the island and steals the tree's **Semente-Mãe**.\n\nYou control both and switch heroes at any time. Tamá, the giant anteater, is strong. Lili, the golden lion tamarin, is agile and can glide.\n\n**Four worlds, four bosses**\n\n- **Mata Alta:** sunny jungle, treetops and an illegal sawmill. Boss: **Major Motosserra**.\n- **Grutas Âmbar:** dark caves, oil lamps and mine tracks. Boss: **Rainha Morcega-Lâmpada**.\n- **Recife Bromélia:** beach, corals and a shipwreck, with underwater sections. Boss: **Polvo-Draga**.\n- **Fábrica Javarda:** the industry that devours the jungle, where the **Lagarta-Trator** chases the duo. Final boss: **Barão Javardo**.\n\nAlong the way, you pick up hand weapons, like a green coconut and a clay pot, use mounts and find hidden bonus rooms.\n\n**The goal**\n\nRecover the Semente-Mãe and replant it, so the jungle can be reborn.\n\nA tropical adventure, with darker caves and factory and lots of physical humor."
+  },
+  "ping-pong-3d": {
+   "tagline": "Table tennis against the CPU to 11 points",
+   "description": "First table tennis prototype, in a single HTML file. It gave rise to Mesa de Ouro.",
+   "mood": "Minimalist sports competition"
+  },
+  "night-shift": {
+   "tagline": "Shooting scene with a body camera and drone",
+   "description": "3D first-person scene experiment with a bodycam look.",
+   "mood": "Night and body camera"
+  },
+  "the-abduction": {
+   "tagline": "Nighttime abduction scene",
+   "description": "3D nighttime scene experiment with a flying saucer and a beam of light.",
+   "mood": "Science fiction and alien light"
+  }
+ },
+ "devlog": {
+  "2026-12-16|Nova plataforma do HAJIME GAME STUDIO": {
+   "title": "New HAJIME GAME STUDIO platform",
+   "body": "The old one-page catalog became a platform: dedicated pages for each game, a gallery with real screenshots, search, filters, a personal library and this development tab. The commit data comes straight from the GitHub repositories; no number was typed in by hand."
+  }
+ },
+ "captions": {
+  "A ponte da Raiz Viva": "The Raiz Viva bridge",
+  "Abertura": "Opening",
+  "Abertura: o castelo de papel": "Opening: the paper castle",
+  "Arena de sniper": "Sniper arena",
+  "Barra de itens e habilidades": "Item and skill bar",
+  "Batalha": "Battle",
+  "Batalha na floresta": "Battle in the forest",
+  "Bosque das Lanternas": "Bosque das Lanternas",
+  "Bosque de Cristal": "Bosque de Cristal",
+  "Campanha Operação Meridiano": "Operação Meridiano campaign",
+  "Campeão": "Champion",
+  "Captura de criatura": "Catching a creature",
+  "Carga plantada": "Charge planted",
+  "Casa do Kai: começo da aventura": "Kai's house: the start of the adventure",
+  "Categorias de base": "Youth teams",
+  "Cena de abertura": "Opening scene",
+  "Cena de abertura do festival": "Festival opening scene",
+  "Cena final": "Final scene",
+  "Centro de treinamento": "Training center",
+  "Cenário do Castelo da Lua Sangrenta": "Castelo da Lua Sangrenta background",
+  "Cervo de Ossos": "Cervo de Ossos",
+  "Chefe dragão (versão 2)": "Dragon boss (version 2)",
+  "Chegada ao Porto dos Corsários": "Arriving at Porto dos Corsários",
+  "Cidade Neon": "Cidade Neon",
+  "Combate no Porto dos Corsários": "Fighting at Porto dos Corsários",
+  "Combate no deserto": "Fighting in the desert",
+  "Combate no setor de neve": "Fighting in the snow sector",
+  "Combo no Porto dos Corsários": "Combo at Porto dos Corsários",
+  "Conversa com moradores": "Talking to villagers",
+  "Criaturas": "Creatures",
+  "Criaturas lendárias": "Legendary creatures",
+  "Criação de tenista em 3D": "3D tennis player creator",
+  "Cânion Solar": "Cânion Solar",
+  "Diálogo na praia": "Dialogue on the beach",
+  "Drone": "Drone",
+  "Drone sobre o pátio": "Drone over the yard",
+  "Escolha de jogadores e CPU": "Choosing players and CPU",
+  "Escolha seu herói": "Choose your hero",
+  "Escritório": "Office",
+  "Estrada molhada": "Wet road",
+  "Final": "Final",
+  "Floresta das Cerejeiras": "Floresta das Cerejeiras",
+  "Fundo do título": "Title background",
+  "Galeria de combate": "Combat gallery",
+  "Heróis na vila": "Heroes in the village",
+  "Ilustração da vila": "Village illustration",
+  "Kai": "Kai",
+  "Lago das pétalas": "Petal lake",
+  "Lago das pétalas (versão 2)": "Petal lake (version 2)",
+  "Livro do Atlas": "The Atlas book",
+  "Líderes da liga": "League leaders",
+  "Mapa da Ilha Sumaúma": "Ilha Sumaúma map",
+  "Mapa do Arquipélago das Dimensões": "Arquipélago das Dimensões map",
+  "Mapa do Véu": "Map of the Véu",
+  "Masmorra": "Dungeon",
+  "Mata-mata": "Knockout",
+  "Menu de modos": "Modes menu",
+  "Menu inicial": "Start menu",
+  "Menu no celular": "Menu on mobile",
+  "Menu principal": "Main menu",
+  "Menu principal com os modos": "Main menu with the modes",
+  "Menu principal sobre a quadra": "Main menu over the court",
+  "Modo Fogo": "Modo Fogo",
+  "Monstros": "Monsters",
+  "Montaria": "Mount",
+  "Monte sua equipe": "Build your team",
+  "Nina": "Nina",
+  "No celular": "On mobile",
+  "No celular deitado": "On mobile, in landscape",
+  "Noite com chuva": "Rainy night",
+  "Os oito mundos do Atlas": "The eight worlds of the Atlas",
+  "Os reinos": "The realms",
+  "Parceiros e criaturas": "Partners and creatures",
+  "Participantes": "Participants",
+  "Partida": "Match",
+  "Partida ao pôr do sol": "Match at sunset",
+  "Partida de dia": "Day match",
+  "Partida à noite": "Night match",
+  "Pico Boreal": "Pico Boreal",
+  "Pipa": "Pipa",
+  "Porto das Lanternas": "Porto das Lanternas",
+  "Posto na estrada": "Roadside gas station",
+  "Posto na estrada à noite": "Roadside gas station at night",
+  "Posto sob a chuva": "Gas station in the rain",
+  "Primeiro diálogo": "First dialogue",
+  "Pódio": "Podium",
+  "Quarto do jogador": "Player's room",
+  "Rali": "Rally",
+  "Retrato de atleta": "Athlete portrait",
+  "Saque": "Serve",
+  "Saque contra a CPU": "Serving against the CPU",
+  "Setor de neve com o tutorial": "Snow sector with the tutorial",
+  "Tela de título": "Title screen",
+  "Tela de título na montanha": "Title screen on the mountain",
+  "Tela de título no celular, na horizontal": "Title screen on mobile, in landscape",
+  "Tela inicial": "Start screen",
+  "Treino de mira": "Aim training",
+  "Treino no campo": "Training on the pitch",
+  "Troféu": "Trophy",
+  "Tutorial": "Tutorial",
+  "Tutorial no PC": "Tutorial on PC",
+  "Tutorial no celular": "Tutorial on mobile",
+  "Vale dos Moinhos": "Vale dos Moinhos",
+  "Versão 0.2": "Version 0.2",
+  "Versão 0.4": "Version 0.4",
+  "Versão 0.7": "Version 0.7",
+  "Versão 1.0": "Version 1.0",
+  "Versão 1.0 (folha de testes)": "Version 1.0 (test sheet)",
+  "Vila Raquete": "Vila Raquete",
+  "Vila do Compasso à beira-mar": "Vila do Compasso by the sea",
+  "Vila transformada": "Transformed village",
+  "Visão da bodycam": "Bodycam view"
+ },
+ "sources": {
+  "capturado rodando Elemental-Echo.html": "captured running Elemental-Echo.html",
+  "capturado rodando dist/ do repositório atlas_v2": "captured running dist/ from the atlas_v2 repository",
+  "capturado rodando o build do repositório grand_slam": "captured running the build from the grand_slam repository",
+  "capturado rodando o build web": "captured running the web build",
+  "capturado rodando o build web (branch gh-pages)": "captured running the web build (gh-pages branch)",
+  "capturado rodando o jogo": "captured running the game",
+  "capturado rodando o jogo (repositório Tennis)": "captured running the game (Tennis repository)",
+  "capturado rodando o jogo (repositório hosped)": "captured running the game (hosped repository)",
+  "capturado rodando o jogo (repositório rpgmax)": "captured running the game (rpgmax repository)",
+  "capturado rodando o jogo num iPhone 13 emulado": "captured running the game on an emulated iPhone 13",
+  "capturado rodando o protótipo": "captured running the prototype"
+ }
+}

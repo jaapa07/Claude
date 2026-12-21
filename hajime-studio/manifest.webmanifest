@@ -1,7 +1,7 @@
 {
   "name": "HAJIME GAME STUDIO",
   "short_name": "HAJIME",
-  "description": "Jogos independentes de Rodrigo Hajime. Todos em produção, com código aberto no GitHub.",
+  "description": "Jogos independentes de Rodrigo Hajime, com o código no GitHub.",
   "lang": "pt-BR",
   "start_url": "./#inicio",
   "scope": "./",

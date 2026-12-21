@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0 · 2026-12-21
+- Versão em inglês do site. Botão **EN / PT** no topo (em telas bem estreitas, no menu ☰). A escolha fica salva no navegador, e `?lang=en` abre direto em inglês.
+- Textos da interface lado a lado no código (`L('pt', 'en')`, em `js/i18n.js`); textos de cada jogo, legendas das imagens, e-book e devlog em inglês em `data/en.json`. O que não tiver tradução aparece em português.
+- O que vem dos repositórios (README e commits) não é traduzido, e o modo inglês avisa isso. A página do e-book avisa que o e-book é em português. A página de edição (`#editar`) fica em português.
+- Em português, as páginas ficaram iguais às de antes (comparadas uma a uma, 19 rotas).
+- Novo teste: troca de idioma, escolha salva, `?lang=en` e 13 páginas sem rótulos em português.
+
 ## 2.5.1 · 2026-12-20
 - Quem já tinha aberto o site continuava vendo a lista antiga de jogos (o Hospedeiro não aparecia): o service worker mostrava primeiro a cópia guardada dos dados. Agora os dados vêm da rede primeiro, e a cópia guardada só é usada sem internet ou se a rede demorar mais de 6 segundos.
 

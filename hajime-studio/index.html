@@ -32,7 +32,7 @@
 <!--/LDJSON-->
 </head>
 <body>
-<a class="skip" href="#app">Pular para o conteúdo</a>
+<a class="skip" href="#app" data-en="Skip to content">Pular para o conteúdo</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
@@ -77,57 +77,59 @@
 <header class="top">
  <div class="wrap">
   <a class="logo" href="#inicio"><img src="assets/brand/mark.svg" width="36" height="36" alt=""><span><b>HAJIME</b><small>GAME STUDIO</small></span></a>
-  <nav class="nav" aria-label="Principal">
-   <a href="#inicio" data-nav="inicio">Início</a>
+  <nav class="nav" aria-label="Principal" data-en-aria="Main">
+   <a href="#inicio" data-nav="inicio" data-en="Home">Início</a>
    <details class="dd" data-group="jogos jogar em-desenvolvimento prototipos celular como-jogar-no-celular comparar">
-    <summary>Jogos<svg class="icon caret" aria-hidden="true"><use href="#i-chev-r"/></svg></summary>
+    <summary data-en="Games">Jogos<svg class="icon caret" aria-hidden="true"><use href="#i-chev-r"/></svg></summary>
     <div class="ddm">
-     <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span><b>Todos os jogos</b><small>Catálogo com filtros</small></span></a>
-     <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><b>Jogar agora</b><small>Com versão de teste online</small></span></a>
-     <a href="#em-desenvolvimento" data-nav="em-desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><b>Em desenvolvimento</b><small>Jogos sendo feitos</small></span></a>
-     <a href="#prototipos" data-nav="prototipos"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b>Protótipos</b><small>Testes técnicos</small></span></a>
-     <a href="#celular" data-nav="celular"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Para celular</b><small>Jogos com controles de toque</small></span></a>
-     <a href="#como-jogar-no-celular" data-nav="como-jogar-no-celular"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><b>Como jogar no celular</b><small>Passo a passo e controles</small></span></a>
-     <a href="#comparar" data-nav="comparar"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span><b>Comparar jogos</b><small>Lado a lado</small></span></a>
+     <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span><b data-en="All games">Todos os jogos</b><small data-en="Catalog with filters">Catálogo com filtros</small></span></a>
+     <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><b data-en="Play now">Jogar agora</b><small data-en="With an online test build">Com versão de teste online</small></span></a>
+     <a href="#em-desenvolvimento" data-nav="em-desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span><b data-en="In development">Em desenvolvimento</b><small data-en="Games being made">Jogos sendo feitos</small></span></a>
+     <a href="#prototipos" data-nav="prototipos"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span><b data-en="Prototypes">Protótipos</b><small data-en="Technical tests">Testes técnicos</small></span></a>
+     <a href="#celular" data-nav="celular"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span><b data-en="For mobile">Para celular</b><small data-en="Games with touch controls">Jogos com controles de toque</small></span></a>
+     <a href="#como-jogar-no-celular" data-nav="como-jogar-no-celular"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span><b data-en="How to play on mobile">Como jogar no celular</b><small data-en="Step by step and controls">Passo a passo e controles</small></span></a>
+     <a href="#comparar" data-nav="comparar"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span><b data-en="Compare games">Comparar jogos</b><small data-en="Side by side">Lado a lado</small></span></a>
     </div>
    </details>
    <details class="dd" data-group="desenvolvimento devlog">
-    <summary>Desenvolvimento<svg class="icon caret" aria-hidden="true"><use href="#i-chev-r"/></svg></summary>
+    <summary data-en="Development">Desenvolvimento<svg class="icon caret" aria-hidden="true"><use href="#i-chev-r"/></svg></summary>
     <div class="ddm">
-     <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span><b>Como são feitos</b><small>Processo, ferramentas e histórico</small></span></a>
-     <a href="#devlog" data-nav="devlog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span><b>Atualizações</b><small>Diário de desenvolvimento</small></span></a>
+     <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span><b data-en="How they&#39;re made">Como são feitos</b><small data-en="Process, tools and history">Processo, ferramentas e histórico</small></span></a>
+     <a href="#devlog" data-nav="devlog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span><b data-en="Updates">Atualizações</b><small data-en="Development diary">Diário de desenvolvimento</small></span></a>
     </div>
    </details>
    <a href="#ebook" data-nav="ebook" class="nav-ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book</a>
-   <a href="#biblioteca" data-nav="biblioteca">Favoritos</a>
-   <a href="#sobre" data-nav="sobre">Sobre</a>
+   <a href="#biblioteca" data-nav="biblioteca" data-en="Favorites">Favoritos</a>
+   <a href="#sobre" data-nav="sobre" data-en="About">Sobre</a>
   </nav>
   <div class="tools">
    <a class="ebk-top" href="#ebook" data-nav="ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book</a>
-   <button class="searchbtn" type="button" data-search aria-label="Buscar jogos (Ctrl+K)"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+   <button class="searchbtn" type="button" data-search aria-label="Buscar jogos (Ctrl+K)" data-en-aria="Search games (Ctrl+K)"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span data-en="Search">Buscar</span><kbd>Ctrl K</kbd></button>
+   <button class="langbtn" type="button" id="langbtn" data-lang-switch lang="en" aria-label="Switch to English" title="Switch to English">EN</button>
    <button class="ibtn" type="button" id="themebtn" aria-label="Alternar tema"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
-   <button class="ibtn menubtn" type="button" id="menubtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+   <button class="ibtn menubtn" type="button" id="menubtn" aria-label="Abrir menu" data-en-aria="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
  </div>
 </header>
 
 <div class="drawer" id="drawer">
  <div class="scrim"></div>
- <nav aria-label="Menu">
-  <a href="#inicio" data-nav="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
-  <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Todos os jogos</a>
-  <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar agora</a>
-  <a href="#em-desenvolvimento" data-nav="em-desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Em desenvolvimento</a>
-  <a href="#prototipos" data-nav="prototipos"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Protótipos</a>
-  <a href="#celular" data-nav="celular"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Para celular</a>
-  <a href="#como-jogar-no-celular" data-nav="como-jogar-no-celular"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Como jogar no celular</a>
-  <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Desenvolvimento</a>
-  <a href="#devlog" data-nav="devlog"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Atualizações</a>
-  <a href="#ebook" data-nav="ebook" class="drw-ebook"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book: Jogos com IA</a>
-  <a href="#biblioteca" data-nav="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoritos e biblioteca</a>
-  <a href="#comparar" data-nav="comparar"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Comparar jogos</a>
-  <a href="#sobre" data-nav="sobre"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Sobre o estúdio</a>
+ <nav aria-label="Menu" data-en-aria="Menu">
+  <a href="#inicio" data-nav="inicio" data-en="Home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
+  <a href="#jogos" data-nav="jogos" data-en="All games"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Todos os jogos</a>
+  <a href="#jogar" data-nav="jogar" data-en="Play now"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar agora</a>
+  <a href="#em-desenvolvimento" data-nav="em-desenvolvimento" data-en="In development"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Em desenvolvimento</a>
+  <a href="#prototipos" data-nav="prototipos" data-en="Prototypes"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Protótipos</a>
+  <a href="#celular" data-nav="celular" data-en="For mobile"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Para celular</a>
+  <a href="#como-jogar-no-celular" data-nav="como-jogar-no-celular" data-en="How to play on mobile"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Como jogar no celular</a>
+  <a href="#desenvolvimento" data-nav="desenvolvimento" data-en="Development"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Desenvolvimento</a>
+  <a href="#devlog" data-nav="devlog" data-en="Updates"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Atualizações</a>
+  <a href="#ebook" data-nav="ebook" class="drw-ebook" data-en="E-book: Games with AI (in Portuguese)"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>E-book: Jogos com IA</a>
+  <a href="#biblioteca" data-nav="biblioteca" data-en="Favorites and library"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoritos e biblioteca</a>
+  <a href="#comparar" data-nav="comparar" data-en="Compare games"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Comparar jogos</a>
+  <a href="#sobre" data-nav="sobre" data-en="About the studio"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Sobre o estúdio</a>
   <a href="https://github.com/jaapa07" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+  <button class="drw-lang" type="button" data-lang-switch lang="en"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span>English version</span></button>
  </nav>
 </div>
 
@@ -139,34 +141,34 @@
  <noscript><div class="wrap"><p>Ative o JavaScript para usar a plataforma. Lista dos jogos:</p><!--NOSCRIPT--><ul><li><a href="jogo/hospedeiro/">Hospedeiro</a>: Brawler 2.5D em pixel art: possua o corpo dos inimigos</li><li><a href="jogo/atlas-das-dobras/">Atlas das Dobras</a>: RPG de aventura em diorama de papel 3D</li><li><a href="jogo/festival-dos-mundos/">Festival dos Mundos</a>: Party game de tabuleiro 3D para 1 a 4 jogadores</li><li><a href="jogo/elemental-echo/">Elemental Echo</a>: Ação com três heróis elementais que se revezam</li><li><a href="jogo/ronin-do-veu/">Ronin do Véu</a>: Luta em pixel art com equipe de heróis</li><li><a href="jogo/ecos-de-aurora/">Ecos de Aurora</a>: RPG de ação 3D offline no estilo dos MMORPGs isométricos</li><li><a href="jogo/grand-slam-arcade/">Grand Slam Arcade</a>: Tênis arcade 3D, Circuito de Ouro</li><li><a href="jogo/kai-ruinas-do-norte/">Kai e as Ruínas do Norte</a>: RPG de ação top-down em pixel art</li><li><a href="jogo/rally-pixel/">Rally Pixel: Circuito Ciano</a>: RPG de tênis em pixel art 2.5D</li><li><a href="jogo/kart-legends-3d/">Kart Legends 3D</a>: Corrida de kart arcade 3D</li><li><a href="jogo/prancheta/">Prancheta Futebol Manager</a>: Manager de futebol em pixel art</li><li><a href="jogo/mesa-de-ouro/">Mesa de Ouro</a>: Tênis de mesa competitivo 3D</li><li><a href="jogo/zona-quente/">Zona Quente</a>: FPS tático em primeira pessoa</li><li><a href="jogo/rei-da-praia/">Rei da Praia</a>: Futebol de praia arcade 3D, 5 contra 5</li><li><a href="jogo/pingo/">Adventures of Pingo</a>: RPG de captura e batalha de criaturas</li><li><a href="jogo/snowboard-legends/">Snowboard Legends 3D</a>: Snowboard 3D com pilotos rigados</li><li><a href="jogo/ecos-da-ruina/">Ecos da Ruína</a>: RPG 2D de ação e captura de criaturas</li><li><a href="jogo/adventures-of-rok/">Adventures of ROK</a>: Plataforma 2.5D com visual pré-renderizado</li><li><a href="jogo/ping-pong-3d/">Ping Pong 3D</a>: Tênis de mesa contra a CPU até 11 pontos</li><li><a href="jogo/night-shift/">Night Shift</a>: Cena de tiro com câmera corporal e drone</li><li><a href="jogo/the-abduction/">The Abduction</a>: Cena noturna de abdução</li></ul><!--/NOSCRIPT--></div></noscript>
 </main>
 
-<nav class="tabbar" aria-label="Atalhos">
- <a href="#inicio" data-nav="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
- <a href="#jogos" data-nav="jogos"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Jogos</a>
- <a href="#jogar" data-nav="jogar"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar</a>
- <a href="#desenvolvimento" data-nav="desenvolvimento"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Dev</a>
- <a href="#biblioteca" data-nav="biblioteca"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Biblioteca</a>
+<nav class="tabbar" aria-label="Atalhos" data-en-aria="Shortcuts">
+ <a href="#inicio" data-nav="inicio" data-en="Home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
+ <a href="#jogos" data-nav="jogos" data-en="Games"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Jogos</a>
+ <a href="#jogar" data-nav="jogar" data-en="Play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Jogar</a>
+ <a href="#desenvolvimento" data-nav="desenvolvimento" data-en="Dev"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Dev</a>
+ <a href="#biblioteca" data-nav="biblioteca" data-en="Library"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Biblioteca</a>
 </nav>
 
 <footer class="site">
  <div class="wrap">
   <div><a class="logo" href="#inicio"><img src="assets/brand/mark.svg" width="36" height="36" alt=""><span><b>HAJIME</b><small>GAME STUDIO</small></span></a>
-   <p style="margin-top:14px;max-width:44ch">Jogos independentes de Rodrigo Hajime. Status: verde finalizado ou versionado, amarelo em andamento, vermelho em testes ou parado.</p></div>
-  <div><h2>Jogos</h2><a href="#jogos">Todos os jogos</a><a href="#jogar">Jogar agora</a><a href="#prototipos">Protótipos</a><a href="#comparar">Comparar</a></div>
-  <div><h2>Estúdio</h2><a href="#ebook">E-book: Jogos com IA</a><a href="#desenvolvimento">Desenvolvimento</a><a href="#devlog">Atualizações</a><a href="#sobre">Sobre</a><a href="#biblioteca">Minha biblioteca</a></div>
-  <div><h2>Redes</h2><a href="https://github.com/jaapa07" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/rodrigohajime" target="_blank" rel="noopener">X · @rodrigohajime</a></div>
+   <p style="margin-top:14px;max-width:44ch" data-en="Indie games by Rodrigo Hajime. Status: green finished or versioned, yellow in progress, red testing or on hold.">Jogos independentes de Rodrigo Hajime. Status: verde finalizado ou versionado, amarelo em andamento, vermelho em testes ou parado.</p></div>
+  <div><h2 data-en="Games">Jogos</h2><a href="#jogos" data-en="All games">Todos os jogos</a><a href="#jogar" data-en="Play now">Jogar agora</a><a href="#prototipos" data-en="Prototypes">Protótipos</a><a href="#comparar" data-en="Compare">Comparar</a></div>
+  <div><h2 data-en="Studio">Estúdio</h2><a href="#ebook" data-en="E-book: Games with AI (in Portuguese)">E-book: Jogos com IA</a><a href="#desenvolvimento" data-en="Development">Desenvolvimento</a><a href="#devlog" data-en="Updates">Atualizações</a><a href="#sobre" data-en="About">Sobre</a><a href="#biblioteca" data-en="My library">Minha biblioteca</a></div>
+  <div><h2 data-en="Social">Redes</h2><a href="https://github.com/jaapa07" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/rodrigohajime" target="_blank" rel="noopener">X · @rodrigohajime</a></div>
  </div>
 </footer>
 
-<dialog id="search" aria-label="Buscar jogos">
+<dialog id="search" aria-label="Buscar jogos" data-en-aria="Search games">
  <div class="sbox">
-  <div class="in"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="sq">Buscar</label><input id="sq" type="search" placeholder="Busque por nome, gênero, tecnologia ou plataforma" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="sres"><button class="ibtn" type="button" data-close aria-label="Fechar busca"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="in"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="sq" data-en="Search">Buscar</label><input id="sq" type="search" placeholder="Busque por nome, gênero, tecnologia ou plataforma" data-en-ph="Search by name, genre, technology or platform" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="sres"><button class="ibtn" type="button" data-close aria-label="Fechar busca" data-en-aria="Close search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="res" id="sres"></div>
-  <div class="foot"><span>↑ ↓ para navegar</span><span>Enter para abrir</span><span>Esc para fechar</span><span>Ctrl K ou / abre a busca</span></div>
+  <div class="foot"><span data-en="↑ ↓ to move">↑ ↓ para navegar</span><span data-en="Enter to open">Enter para abrir</span><span data-en="Esc to close">Esc para fechar</span><span data-en="Ctrl K or / opens search">Ctrl K ou / abre a busca</span></div>
  </div>
 </dialog>
-<dialog id="lb" class="lb" aria-label="Imagem ampliada"></dialog>
-<dialog id="show" class="lb show" aria-label="Modo vitrine"></dialog>
-<dialog id="sharedlg" aria-label="Compartilhar"></dialog>
+<dialog id="lb" class="lb" aria-label="Imagem ampliada" data-en-aria="Enlarged image"></dialog>
+<dialog id="show" class="lb show" aria-label="Modo vitrine" data-en-aria="Showcase mode"></dialog>
+<dialog id="sharedlg" aria-label="Compartilhar" data-en-aria="Share"></dialog>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script type="module" src="js/app.js"></script>
 </body>

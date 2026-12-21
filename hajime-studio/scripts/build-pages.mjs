@@ -123,7 +123,7 @@ console.log(`${games.length} páginas em jogo/, sitemap.xml (${urls.length} URLs
 // service worker: a versão muda quando qualquer arquivo do app muda
 const shell = ['./', 'index.html', 'offline.html', 'manifest.webmanifest', 'css/tokens.css', 'css/app.css',
   ...readdirSync(join(root, 'js')).sort().map((f) => 'js/' + f),
-  ...['studio', 'games', 'github', 'media', 'devlog'].map((f) => `data/${f}.json`),
+  ...['studio', 'games', 'github', 'media', 'devlog', 'en'].map((f) => `data/${f}.json`),
   'assets/fonts/unbounded-latin.woff2', 'assets/fonts/inter-latin.woff2', 'assets/brand/mark.svg', 'assets/brand/icon-192.png'];
 const hash = createHash('sha1'); for (const f of shell.slice(1)) hash.update(readFileSync(join(root, f)));
 const VERSION = hash.digest('hex').slice(0, 10);

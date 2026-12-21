@@ -18,5 +18,13 @@ a{display:inline-block;padding:12px 22px;border-radius:999px;background:linear-g
 <p>As páginas que você já abriu continuam disponíveis no catálogo. Os jogos rodam em outros sites e precisam de internet para abrir.</p>
 <a href="./#inicio">Voltar ao catálogo</a>
 </main>
+<script>
+try { if (localStorage.getItem('hgs:lang') === 'en') {
+  document.documentElement.lang = 'en'; document.title = 'Offline · HAJIME GAME STUDIO';
+  document.querySelector('h1').textContent = 'You are offline';
+  document.querySelector('p').textContent = 'Pages you already opened are still available in the catalog. The games run on other sites and need internet to open.';
+  document.querySelector('a').textContent = 'Back to the catalog';
+} } catch (e) {}
+</script>
 </body>
 </html>

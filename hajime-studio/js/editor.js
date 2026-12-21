@@ -4,6 +4,7 @@
 // senha passa por esta página.
 import { esc, safeUrl, icon, toast, store } from './util.js';
 import { DB, GENRES, COLLECTIONS, playUrl, STATUS_COLORS, statusColorOf } from './data.js';
+import { EN } from './i18n.js';
 
 const DRAFT = 'hgs:editor';
 const PLATS = ['Navegador', 'Celular', 'PC'];
@@ -79,6 +80,7 @@ export function editor() {
   const gi = repoInfo();
   const html = `<div class="view"><div class="wrap">
   <header class="page-h"><h1>Editar jogos</h1>
+    ${EN ? '<p lang="en"><b>This page is only in Portuguese.</b> It is the owner\'s tool for editing the game list. The English texts of each game are in <code>data/en.json</code>.</p>' : ''}
     <p>Mude status, textos, plataformas e links dos jogos. Esta página só monta o arquivo <code>data/games.json</code>: nada é salvo por aqui. Para publicar, você cola o arquivo no GitHub com a sua conta, e só quem tem acesso ao repositório consegue salvar. O rascunho fica guardado só neste navegador.</p>
     ${gi?.guide ? `<p><a href="${esc(gi.guide)}" target="_blank" rel="noopener">${icon('book')} Guia: como mudar os jogos</a></p>` : ''}
   </header>

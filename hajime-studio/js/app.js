@@ -4,6 +4,7 @@ import { DB, load, pic, GENRES } from './data.js';
 import { lib, onChange } from './state.js';
 import * as V from './views.js';
 import { editor } from './editor.js';
+import { L, EN, setLang, tPlatform } from './i18n.js';
 
 const ROUTES = {
   inicio: V.home, jogos: () => V.catalog('jogos'), jogar: () => V.catalog('jogar'), 'em-desenvolvimento': () => V.catalog('em-desenvolvimento'),
@@ -11,7 +12,9 @@ const ROUTES = {
   desenvolvimento: V.dev, devlog: V.devlog, atualizacoes: V.devlog, sobre: V.about, biblioteca: V.library, comparar: V.compare, ebook: V.ebook, editar: editor, 'como-jogar-no-celular': V.mobileHowTo,
 };
 const NAV_OF = (r) => (DB.byId[r] ? 'jogos' : r.startsWith('genero-') || r.startsWith('colecao-') ? 'jogos' : r === 'atualizacoes' ? 'devlog' : r);
-const TITLES = { inicio: '', jogos: 'Todos os jogos', jogar: 'Jogar agora', 'em-desenvolvimento': 'Em desenvolvimento', prototipos: 'Protótipos', desenvolvimento: 'Como os jogos são feitos', devlog: 'Diário de desenvolvimento', sobre: 'Sobre o estúdio', biblioteca: 'Minha biblioteca', comparar: 'Comparar jogos', favoritos: 'Favoritos', celular: 'Jogos para celular' };
+const TITLES = EN
+  ? { inicio: '', jogos: 'All games', jogar: 'Play now', 'em-desenvolvimento': 'In development', prototipos: 'Prototypes', desenvolvimento: 'How the games are made', devlog: 'Development diary', sobre: 'About the studio', biblioteca: 'My library', comparar: 'Compare games', favoritos: 'Favorites', celular: 'Mobile games' }
+  : { inicio: '', jogos: 'Todos os jogos', jogar: 'Jogar agora', 'em-desenvolvimento': 'Em desenvolvimento', prototipos: 'Protótipos', desenvolvimento: 'Como os jogos são feitos', devlog: 'Diário de desenvolvimento', sobre: 'Sobre o estúdio', biblioteca: 'Minha biblioteca', comparar: 'Comparar jogos', favoritos: 'Favoritos', celular: 'Jogos para celular' };
 
 let lastRoute = null;
 let firstRoute = true;
@@ -27,7 +30,7 @@ function route() {
   view.mount?.(app);
   // título, descrição e imagem de compartilhamento
   const name = DB.studio.name || 'HAJIME GAME STUDIO';
-  document.title = view.title || (TITLES[r] ? `${TITLES[r]} · ${name}` : `${name} · Jogos independentes`);
+  document.title = view.title || (TITLES[r] ? `${TITLES[r]} · ${name}` : `${name} · ${L('Jogos independentes', 'Indie games')}`);
   setMeta('description', view.desc || DB.studio.tagline);
   setMeta('og:title', document.title, true); setMeta('og:description', view.desc || DB.studio.tagline, true);
   if (view.img) setMeta('og:image', new URL(view.img, location.href).href, true);
@@ -69,7 +72,7 @@ function applyPrefs() {
   document.body.classList.toggle('compact', p.density === 'compacto');
   document.body.classList.toggle('reduce', p.motion === 'reduzido');
   const dark = root.dataset.theme !== 'light';
-  const tb = $('#themebtn'); if (tb) { tb.innerHTML = icon(dark ? 'sun' : 'moon'); tb.setAttribute('aria-label', dark ? 'Usar tema claro' : 'Usar tema escuro'); }
+  const tb = $('#themebtn'); if (tb) { tb.innerHTML = icon(dark ? 'sun' : 'moon'); tb.setAttribute('aria-label', dark ? L('Usar tema claro', 'Use light theme') : L('Usar tema escuro', 'Use dark theme')); }
 }
 
 // ---------- busca global (Ctrl+K) ----------
@@ -99,16 +102,16 @@ function drawSearch() {
   if (!q) {
     hits = [];
     const hist = lib.searches();
-    const sug = ['RPG', 'pixel art', 'three.js', 'Godot', 'celular', 'tênis', 'futebol', 'criaturas'];
-    box.innerHTML = `${hist.length ? `<div class="grp">Buscas recentes</div><div class="sug">${hist.map((h) => `<button class="fchip" type="button" data-sq="${esc(h)}">${icon('clock')}${esc(h)}</button>`).join('')}<button class="fchip" type="button" data-sqclear>${icon('x')}Limpar</button></div>` : ''}
-      <div class="grp">Sugestões</div><div class="sug">${sug.map((s) => `<button class="fchip" type="button" data-sq="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-      <div class="grp">Gêneros</div><div class="sug">${Object.entries(GENRES).filter(([k]) => DB.games.some((g) => g.genre === k)).map(([k, v]) => `<a class="fchip" href="#genero-${v.key}" data-close>${esc(k)}</a>`).join('')}</div>`;
+    const sug = EN ? ['RPG', 'pixel art', 'three.js', 'Godot', 'mobile', 'tennis', 'soccer', 'creatures'] : ['RPG', 'pixel art', 'three.js', 'Godot', 'celular', 'tênis', 'futebol', 'criaturas'];
+    box.innerHTML = `${hist.length ? `<div class="grp">${L('Buscas recentes', 'Recent searches')}</div><div class="sug">${hist.map((h) => `<button class="fchip" type="button" data-sq="${esc(h)}">${icon('clock')}${esc(h)}</button>`).join('')}<button class="fchip" type="button" data-sqclear>${icon('x')}${L('Limpar', 'Clear')}</button></div>` : ''}
+      <div class="grp">${L('Sugestões', 'Suggestions')}</div><div class="sug">${sug.map((s) => `<button class="fchip" type="button" data-sq="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+      <div class="grp">${L('Gêneros', 'Genres')}</div><div class="sug">${Object.entries(GENRES).filter(([k]) => DB.games.some((g) => g.genre === k)).map(([k, v]) => `<a class="fchip" href="#genero-${v.key}" data-close>${esc(EN ? v.label : k)}</a>`).join('')}</div>`;
     return;
   }
   hits = DB.games.map((g) => ({ g, s: score(g, q) })).filter((x) => x.s).sort((a, b) => b.s - a.s).map((x) => x.g);
   sel = 0;
-  box.innerHTML = hits.length ? `<div class="grp">${hits.length} ${hits.length === 1 ? 'jogo' : 'jogos'}</div><div role="listbox" id="slist" aria-label="Resultados">${hits.map((g, i) => `<a class="it" role="option" id="sopt${i}" href="#${esc(g.id)}" aria-selected="${i === 0}" data-close data-sqsave>${pic(g, 'thumb', { alt: '' })}<span><b>${hl(g.title, q)}</b><small>${esc(g.genre)} · ${hl(g.tech.join(', '), q)} · ${esc(g.platforms.join(', '))}</small></span></a>`).join('')}</div>`
-    : `<div class="empty" style="margin:8px"><h3>Nada encontrado para "${esc(q)}"</h3><p>Busque por nome, gênero (RPG, corrida), tecnologia (three.js, Godot) ou plataforma (celular).</p></div>`;
+  box.innerHTML = hits.length ? `<div class="grp">${hits.length} ${hits.length === 1 ? L('jogo', 'game') : L('jogos', 'games')}</div><div role="listbox" id="slist" aria-label="${L('Resultados', 'Results')}">${hits.map((g, i) => `<a class="it" role="option" id="sopt${i}" href="#${esc(g.id)}" aria-selected="${i === 0}" data-close data-sqsave>${pic(g, 'thumb', { alt: '' })}<span><b>${hl(g.title, q)}</b><small>${esc(g.genreLabel)} · ${hl(g.tech.join(', '), q)} · ${esc(g.platforms.map(tPlatform).join(', '))}</small></span></a>`).join('')}</div>`
+    : `<div class="empty" style="margin:8px"><h3>${L('Nada encontrado para', 'Nothing found for')} "${esc(q)}"</h3><p>${L('Busque por nome, gênero (RPG, corrida), tecnologia (three.js, Godot) ou plataforma (celular).', 'Search by name, genre (RPG, racing), technology (three.js, Godot) or platform (mobile).')}</p></div>`;
   $('#sq').setAttribute('aria-activedescendant', hits.length ? 'sopt0' : '');
 }
 function moveSel(n) {
@@ -124,11 +127,11 @@ function showcase() {
   const draw = () => {
     const g = list[showI];
     d.innerHTML = `<div class="stage"><div class="frame">${pic(g, 'banner', { alt: '', eager: true })}</div>
-      <div class="meta"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="chip">${esc(g.genre)}</span><span class="chip">${esc(g.status)}</span></div><h2>${esc(g.title)}</h2><p>${esc(g.tagline)}</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#${esc(g.id)}" data-close>${icon('info')}Conhecer o jogo</a>${g.play ? `<a class="btn primary" href="${esc(g.play)}" target="_blank" rel="noopener">${icon('play', 'fill')}Jogar</a>` : ''}</div></div></div>
-      <button class="ibtn x" type="button" data-close aria-label="Sair da vitrine">${icon('x')}</button>
-      <button class="ibtn pv" type="button" data-shm="-1" aria-label="Anterior">${icon('chev-l')}</button>
-      <button class="ibtn nx" type="button" data-shm="1" aria-label="Próximo">${icon('chev-r')}</button>`;
+      <div class="meta"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="chip">${esc(g.genreLabel)}</span><span class="chip">${esc(g.statusLabel)}</span></div><h2>${esc(g.title)}</h2><p>${esc(g.tagline)}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#${esc(g.id)}" data-close>${icon('info')}${L('Conhecer o jogo', 'About the game')}</a>${g.play ? `<a class="btn primary" href="${esc(g.play)}" target="_blank" rel="noopener">${icon('play', 'fill')}${L('Jogar', 'Play')}</a>` : ''}</div></div></div>
+      <button class="ibtn x" type="button" data-close aria-label="${L('Sair da vitrine', 'Leave showcase')}">${icon('x')}</button>
+      <button class="ibtn pv" type="button" data-shm="-1" aria-label="${L('Anterior', 'Previous')}">${icon('chev-l')}</button>
+      <button class="ibtn nx" type="button" data-shm="1" aria-label="${L('Próximo', 'Next')}">${icon('chev-r')}</button>`;
   };
   d._move = (n) => { showI = (showI + n + list.length) % list.length; draw(); };
   showI = Math.floor(Math.random() * list.length); draw(); d.showModal();
@@ -168,7 +171,7 @@ function playScene(full) {
     box.replaceChildren(f);
     f.focus();
   }
-  if (full) f.requestFullscreen?.().catch(() => toast('O navegador não deixou abrir em tela cheia'));
+  if (full) f.requestFullscreen?.().catch(() => toast(L('O navegador não deixou abrir em tela cheia', 'The browser did not allow full screen')));
 }
 
 // ---------- eventos globais ----------
@@ -183,10 +186,10 @@ function bind() {
     const fav = t.closest('[data-fav]');
     if (fav) { e.preventDefault(); const on = lib.toggleFav(fav.dataset.fav); $$(`[data-fav="${fav.dataset.fav}"]`).forEach((b) => { b.setAttribute('aria-pressed', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }); toast(on ? 'Adicionado aos favoritos' : 'Removido dos favoritos'); return; }
     const tst = t.closest('[data-test]');
-    if (tst) { const on = lib.toggleTest(tst.dataset.test); tst.setAttribute('aria-pressed', on); toast(on ? 'Adicionado à lista para testar' : 'Removido da lista para testar'); return; }
+    if (tst) { const on = lib.toggleTest(tst.dataset.test); tst.setAttribute('aria-pressed', on); toast(on ? L('Adicionado à lista para testar', 'Added to your test list') : L('Removido da lista para testar', 'Removed from your test list')); return; }
     const op = t.closest('[data-open]'); if (op) lib.markOpened(op.dataset.id, op.dataset.open);
     const sh = t.closest('[data-share]'); if (sh) return share(sh.dataset.share);
-    if (t.closest('[data-copy]')) { const v = $('#shareurl').value; navigator.clipboard?.writeText(v).then(() => toast('Link copiado'), () => toast('Selecione e copie o link')); return; }
+    if (t.closest('[data-copy]')) { const v = $('#shareurl').value; navigator.clipboard?.writeText(v).then(() => toast(L('Link copiado', 'Link copied')), () => toast(L('Selecione e copie o link', 'Select and copy the link'))); return; }
     if (t.closest('[data-random]')) { const pool = DB.games; location.hash = pool[Math.floor(Math.random() * pool.length)].id; return; }
     if (t.closest('[data-showcase]')) return showcase();
     if (t.closest('[data-search]')) return openSearch();
@@ -196,17 +199,18 @@ function bind() {
     if (t.closest('[data-sqsave]')) lib.addSearch($('#sq').value);
     const q = t.closest('[data-q]'); if (q) return openSearch(q.dataset.q);
     if (t.closest('[data-clearq]')) { lib.clearSearches(); route(); return; }
-    if (t.closest('[data-wipe]')) { lib.clearAll(); applyPrefs(); toast('Dados locais apagados'); route(); return; }
+    if (t.closest('[data-wipe]')) { lib.clearAll(); applyPrefs(); toast(L('Dados locais apagados', 'Local data cleared')); route(); return; }
     const sm = t.closest('[data-shm]'); if (sm) return $('#show')._move(+sm.dataset.shm);
     const lm = t.closest('[data-lbm]'); if (lm) return V.lbMove(+lm.dataset.lbm);
     if (t.closest('[data-lbx]')) return $('#lb').close();
     if (t.closest('[data-close]')) { t.closest('dialog')?.close(); }
+    if (t.closest('[data-lang-switch]')) { setLang(EN ? 'pt' : 'en'); return; }
     if (t.closest('#themebtn')) { const dark = document.documentElement.dataset.theme !== 'light'; lib.setPref('theme', dark ? 'claro' : 'escuro'); return; }
     if (t.closest('#menubtn')) return openDrawer();
     if (t.closest('#drawer .scrim')) return closeDrawer();
     if (t.tagName === 'DIALOG') t.close();
   });
-  document.addEventListener('change', (e) => { const p = e.target.closest('[data-pref]'); if (p) { lib.setPref(p.dataset.pref, p.value); toast('Preferência salva'); } });
+  document.addEventListener('change', (e) => { const p = e.target.closest('[data-pref]'); if (p) { lib.setPref(p.dataset.pref, p.value); toast(L('Preferência salva', 'Preference saved')); } });
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) { e.preventDefault(); openSearch(); return; }
@@ -226,10 +230,31 @@ function bind() {
   matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', applyPrefs);
 }
 
+// Textos fixos do index.html: cada elemento traz a versão em inglês em data-en (texto), data-en-aria e data-en-ph.
+function applyLang() {
+  const sw = $$('[data-lang-switch]');
+  if (!EN) return;
+  document.documentElement.lang = 'en';
+  $$('[data-en]').forEach((el) => {
+    const nodes = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+    const tn = nodes[nodes.length - 1];
+    if (tn) tn.textContent = el.dataset.en; else el.append(el.dataset.en);
+  });
+  $$('[data-en-aria]').forEach((el) => el.setAttribute('aria-label', el.dataset.enAria));
+  $$('[data-en-ph]').forEach((el) => el.setAttribute('placeholder', el.dataset.enPh));
+  // O botão passa a oferecer o português.
+  sw.forEach((b) => {
+    b.setAttribute('lang', 'pt-BR');
+    if (b.id === 'langbtn') { b.textContent = 'PT'; b.setAttribute('aria-label', 'Mudar para português'); b.title = 'Mudar para português'; }
+    else { const s = b.querySelector('span'); if (s) s.textContent = 'Versão em português'; }
+  });
+}
+
 async function start() {
+  applyLang();
   applyPrefs();
   try { await load(); } catch (e) { console.error(e); }
-  if (!DB.games.length) { $('#app').innerHTML = `<div class="wrap"><div class="empty" style="margin-top:40px"><h3>Não foi possível carregar o catálogo</h3><p>Verifique a conexão e recarregue a página.</p></div></div>`; return; }
+  if (!DB.games.length) { $('#app').innerHTML = `<div class="wrap"><div class="empty" style="margin-top:40px"><h3>${L('Não foi possível carregar o catálogo', 'Could not load the catalog')}</h3><p>${L('Verifique a conexão e recarregue a página.', 'Check your connection and reload the page.')}</p></div></div>`; return; }
   bind(); route();
   // PWA: só fora de iframes e em https (GitHub Pages). Não registra em visualizadores embutidos.
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window.self) {

@@ -1,4 +1,5 @@
 // Utilitários compartilhados: escape, URLs seguras, datas, armazenamento local e ícones.
+import { EN } from './i18n.js';
 
 /** Escapa texto para HTML. Todo dado que entra em template string passa por aqui. */
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,11 +18,12 @@ export function safeUrl(u) {
 /** Remove acentos e caixa para comparar textos na busca. */
 export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESES = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 /** '2026-12-16' -> Date local (não UTC). */
 export const pdate = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
-export const fdate = (s) => { if (!s) return '—'; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
-export const fdateLong = (s) => { if (!s) return '—'; const d = pdate(s); return `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
+// Em inglês: 'Dec 16, 2026' (evita a confusão entre dia/mês e mês/dia).
+export const fdate = (s) => { if (!s) return '—'; const [y, m, d] = s.split('-'); return EN ? `${MESES[+m - 1]} ${+d}, ${y}` : `${d}/${m}/${y}`; };
+export const fdateLong = (s) => { if (!s) return '—'; const d = pdate(s); return EN ? `${MESES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`; };
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export const daysBetween = (a, b) => Math.round((pdate(b) - pdate(a)) / 864e5);
 export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;

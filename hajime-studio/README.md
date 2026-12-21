@@ -2,6 +2,8 @@
 
 Plataforma dos jogos independentes de Rodrigo Hajime: 16 jogos e 5 protótipos, cada um com seu status (verde finalizado ou versionado, amarelo em andamento, vermelho em testes ou parado). O site lista os jogos, abre as versões de teste publicadas e mostra como cada um foi desenvolvido, com dados tirados dos repositórios no GitHub.
 
+O site tem versão em inglês (botão **EN / PT** no topo). Como manter as traduções: [docs/COMO-EDITAR-JOGOS.md](docs/COMO-EDITAR-JOGOS.md#versão-em-inglês).
+
 Site estático (HTML, CSS e JavaScript sem framework), pronto para o GitHub Pages.
 
 ## O que tem

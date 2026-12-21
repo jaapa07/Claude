@@ -93,6 +93,23 @@ AVISO: 1 ponto(s) de jogos de celular para completar (o site é publicado mesmo 
 
 Na Vercel, ele aparece no log do build (**Deployments** › publicação › **Build Logs**).
 
+## Versão em inglês
+
+O site tem um botão **EN / PT** no topo (no celular, também no menu ☰). A escolha fica salva no navegador, e o link `https://hajime-studio.vercel.app/?lang=en` abre direto em inglês.
+
+- **Textos da interface** (menus, botões, páginas): ficam no código, lado a lado, como `L('Todos os jogos', 'All games')`.
+- **Textos de cada jogo** (frase curta, descrição, história ou premissa, clima, o que falta, versão): ficam em `data/en.json`, em `games` > id do jogo. Se um jogo ou um campo não estiver lá, o site mostra o texto em português.
+- **Ao mudar um texto em `data/games.json`**, mude também a tradução em `data/en.json`. O editor do site (`#editar`) só mexe no português.
+- **Ao adicionar um jogo**, coloque uma entrada para ele em `data/en.json`, assim:
+
+```json
+"id-do-jogo": { "tagline": "...", "description": "...", "mood": "...", "story": "..." }
+```
+
+- Gênero, status e plataforma são traduzidos pelo próprio site (por exemplo, "Em desenvolvimento" vira "In development"). Um status novo que você criar aparece em português até ganhar tradução em `js/i18n.js`.
+- O que vem dos repositórios (seções do README, mecânicas, controles e commits) não é traduzido. No modo inglês, o site avisa isso.
+- O e-book é em português, e a página dele avisa isso no modo inglês.
+
 ## Adicionar um jogo novo
 
 1. Copie a linha de um jogo parecido em `data/games.json`, cole no fim da lista (com vírgula entre os jogos) e troque `id`, textos, `repo` e links.

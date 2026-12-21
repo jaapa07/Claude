@@ -515,6 +515,46 @@ await test('a11y: IDs únicos, imagens com alt, botões e links com nome', async
   await p.context().close();
 });
 
+await test('idioma: botão troca para inglês e de volta, a escolha fica salva e os textos dos jogos vêm de data/en.json', async () => {
+  const en = JSON.parse(await readFile(join(ROOT, 'data/en.json'), 'utf8'));
+  const p = await page();
+  await go(p, 'inicio');
+  assert((await p.locator('#langbtn').textContent()).trim() === 'EN', 'botão não mostra EN');
+  assert((await p.locator('.nav a[data-nav="inicio"]').textContent()).trim() === 'Início', 'menu não está em português');
+  await Promise.all([p.waitForNavigation(), p.click('#langbtn')]); await p.waitForSelector('#app .view');
+  assert(await p.evaluate(() => document.documentElement.lang) === 'en', 'html lang não virou en');
+  assert((await p.locator('.nav a[data-nav="inicio"]').textContent()).trim() === 'Home', 'menu não traduziu');
+  assert((await p.locator('#langbtn').textContent()).trim() === 'PT', 'botão não oferece PT');
+  // Páginas da interface sem os rótulos em português mais comuns (o texto vindo dos repositórios fica de fora: está em .prose).
+  const UI = ['Jogar agora', 'Todos os jogos', 'Conhecer o jogo', 'Ver todos', 'Teste online', 'Em desenvolvimento', 'Favoritar', 'Detalhes'];
+  const routes = ['inicio', 'jogos', 'jogar', 'em-desenvolvimento', 'prototipos', 'celular', 'como-jogar-no-celular', 'desenvolvimento', 'devlog', 'sobre', 'biblioteca', 'comparar', 'ebook'];
+  for (const r of routes) {
+    await go(p, r);
+    const txt = await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('.prose, script, noscript, dialog').forEach((e) => e.remove()); return c.innerText; });
+    const left = UI.filter((s) => txt.includes(s));
+    assert(!left.length, `${r}: ainda em português: ${left.join(', ')}`);
+  }
+  // Página do jogo: frase e título da seção em inglês.
+  await go(p, 'hospedeiro');
+  const tag = (await p.locator('.ghero p').first().textContent()).trim();
+  assert(tag === en.games.hospedeiro.tagline, `frase do Hospedeiro: "${tag}"`);
+  assert(/Premise/.test(await p.locator('#s-jogo h2').textContent()), 'seção Premise não apareceu');
+  // A escolha fica salva.
+  await p.reload(); await p.waitForSelector('#app .view');
+  assert(await p.evaluate(() => document.documentElement.lang) === 'en', 'escolha não ficou salva');
+  // E volta para o português.
+  await Promise.all([p.waitForNavigation(), p.click('#langbtn')]); await p.waitForSelector('#app .view');
+  assert(await p.evaluate(() => document.documentElement.lang) === 'pt-BR', 'não voltou para pt-BR');
+  assert((await p.locator('.nav a[data-nav="inicio"]').textContent()).trim() === 'Início', 'menu não voltou');
+  await p.context().close();
+  // Link direto com ?lang=en.
+  const q = await page();
+  await go(q, 'jogos', '?lang=en');
+  assert((await q.locator('h1').textContent()).trim() !== 'Todos os jogos', '?lang=en não abriu em inglês');
+  await q.context().close();
+  return `${routes.length} páginas em inglês, ${Object.keys(en.games).length} jogos traduzidos`;
+});
+
 await test('a11y: navegação só com teclado (Tab, Enter, Esc) e foco visível', async () => {
   const p = await page();
   await go(p);
