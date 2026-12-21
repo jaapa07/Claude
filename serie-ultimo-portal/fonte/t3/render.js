@@ -1,0 +1,5 @@
+// render.js ep from to outdir  (24fps frames)
+const{chromium}=require('playwright');const fs=require('fs');const[ep,a,b,dir]=process.argv.slice(2);const cfg=JSON.parse(fs.readFileSync(__dirname+`/cfg_e${ep}.json`));fs.mkdirSync(dir,{recursive:true});
+(async()=>{const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage();let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});p.on('console',m=>{if(m.type()=='error'){bad++;console.log(m.text().slice(0,300))}});await p.goto('file://'+__dirname+'/ep.html');await p.evaluate(async c=>{await window.ready;setup(c)},cfg);
+for(let f=+a;f<+b;f++){const o=`${dir}/${String(f).padStart(5,'0')}.jpg`;if(fs.existsSync(o))continue;const d=await p.evaluate(t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.93)},f/24);fs.writeFileSync(o+'.t',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(o+'.t',o)}
+await br.close();console.log('done',a,b,'errors',bad)})()
