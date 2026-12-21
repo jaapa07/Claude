@@ -42,6 +42,8 @@ var luz: OmniLight3D
 var particulas: Array[CPUParticles3D] = []
 var orbes: Array[Node3D] = []
 var _t := 0.0
+## Velocidade média no chão (a mira antecipa o movimento).
+var ritmo := Vector3.ZERO
 var _flash := 0.0
 var _troca := 8.0
 var _anel_slam: MeshInstance3D
@@ -696,6 +698,16 @@ func _mover(alvo: Vector3, vel: float, dt: float, gira := true) -> void:
 
 
 func _colisoes() -> void:
+	# criaturas não ficam uma dentro da outra
+	for o in gerente.vivos:
+		if o == self or not is_instance_valid(o) or o.morto:
+			continue
+		var dv := Vector2(global_position.x - o.global_position.x, global_position.z - o.global_position.z)
+		var junto: float = (raio_alvo + o.raio_alvo) * 1.15
+		var q := dv.length()
+		if q < junto:
+			dv = dv / q if q > 0.01 else Vector2.from_angle(float(get_instance_id() % 628) * 0.01)
+			global_position += Vector3(dv.x, 0, dv.y) * (junto - q) * 0.12
 	var p := global_position
 	for c in gerente.colisores_grandes:
 		var v := Vector2(p.x - c.x, p.z - c.y)
@@ -781,6 +793,10 @@ func _process(dt: float) -> void:
 func _animar(dt: float, dist: float) -> void:
 	var b: Node3D = partes["base"]
 	var passo := Vector2(global_position.x - _pos_ant.x, global_position.z - _pos_ant.z).length() / maxf(dt, 0.001)
+	if dt > 0.0:
+		var vv := (global_position - _pos_ant) / dt
+		vv.y = 0
+		ritmo = ritmo.lerp(vv.limit_length(8.0), 1.0 - exp(-8.0 * dt))
 	_pos_ant = global_position
 	_andar = lerpf(_andar, clampf(passo / maxf(0.5, d["vel"]), 0.0, 1.2), 1.0 - exp(-8.0 * dt))
 	_esticar = maxf(0.0, _esticar - dt * 3.5)

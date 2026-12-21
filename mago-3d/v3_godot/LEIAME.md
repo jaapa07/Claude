@@ -73,7 +73,8 @@ levar dano, derrota e renascimento. Com GPU: `-- --quadros=<pasta>` salva captur
 - **Celular:** joystick à esquerda, arrastar à direita gira a câmera, botões de magia, Pular e Esquiva à direita.
 - **Esquiva:** arranco curto em que nada acerta o mago. Se um golpe passar por ele no arranco, é uma *esquiva perfeita*:
   +15 de mana e um instante de câmera lenta. As criaturas piscam antes de atacar.
-- **Mira:** um anel dourado marca quem vai receber a magia. Sem ninguém na frente, mira na criatura que está atacando de perto.
+- **Mira:** uma moldura em volta do corpo mostra quem vai receber a magia. Quem está atacando tem prioridade e o boneco de treino
+  fica por último; tocar num bicho trava a mira nele. Teste: `res://testes/teste_mira.gd`.
 - Teste automático: `godot --headless --path . --script res://testes/teste_jogo.gd` (capítulos 1–4) e `res://testes/teste_ato2.gd`
   (capítulos 5–9). Os dois podem rodar ao mesmo tempo com `XDG_DATA_HOME` diferentes.
 - **Desempenho:** no celular o jogo usa sombras leves (mapa de 2048, 2 cascatas). `threaded_cull_minimum_instances` fica alto

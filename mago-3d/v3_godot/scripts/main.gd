@@ -60,6 +60,7 @@ var continuando := false
 ## O que o mago já aprendeu: fusões feitas, reações do mundo e crônicas das missões.
 var grimorio := {"fusoes": {}, "reacoes": [], "cronicas": []}
 var _dedos := {}
+var _toques := {}  # onde e quando cada dedo encostou
 var _dedo_cam := Vector2.ZERO  # última posição do dedo da câmera
 var jogando := false
 var leve := false  # força o modo de celular (testes)
@@ -468,7 +469,7 @@ func _fusao(chave: String, ordem: Array) -> void:
 		hud.aviso("Fusão: " + str(L["hab"]), L["cor"])
 		return
 	grimorio["fusoes"][k] = true
-	hud.anunciar("Fusão descoberta! %s → %s" % [Magias.ELEMENTOS[ordem[0]]["elemento"], Magias.ELEMENTOS[ordem[1]]["elemento"]], str(L["hab"]), 2.6)
+	hud.anunciar("Fusão descoberta! %s › %s" % [Magias.ELEMENTOS[ordem[0]]["elemento"], Magias.ELEMENTOS[ordem[1]]["elemento"]], str(L["hab"]), 2.6)
 	jogador.ganhar_xp(20)
 	_conquistar("alquimista")
 	if grimorio["fusoes"].size() >= 4:
@@ -588,9 +589,9 @@ func _atualizar_grimorio(abrir: bool) -> void:
 				var k := "%s>%s" % [x, y]
 				var L: Dictionary = Magias.LINHAGENS[Magias.chave_de(x, y)]
 				if grimorio["fusoes"].has(k):
-					t += "  [color=#ffe08a]%s → %s[/color]: %s\n" % [Magias.ELEMENTOS[x]["elemento"], Magias.ELEMENTOS[y]["elemento"], L["hab"]]
+					t += "  [color=#ffe08a]%s › %s[/color]: %s\n" % [Magias.ELEMENTOS[x]["elemento"], Magias.ELEMENTOS[y]["elemento"], L["hab"]]
 				else:
-					t += "  [color=#6a6a8a]%s → %s: ???[/color]\n" % [Magias.ELEMENTOS[x]["elemento"], Magias.ELEMENTOS[y]["elemento"]]
+					t += "  [color=#6a6a8a]%s › %s: ???[/color]\n" % [Magias.ELEMENTOS[x]["elemento"], Magias.ELEMENTOS[y]["elemento"]]
 	t += "\n[b]Bestiário[/b]\n"
 	var vistos: Array = grimorio.get("bestiario", [])
 	if vistos.is_empty():
@@ -743,6 +744,7 @@ func _input(e: InputEvent) -> void:
 			return  # na tela inicial os botões recebem o clique emulado
 		var tela := get_viewport().get_visible_rect().size
 		if e.pressed:
+			_toques[e.index] = [e.position, Time.get_ticks_msec()]
 			var acao := hud.acao_toque(e.position)
 			if acao != "":
 				_dedos[e.index] = "botao"
@@ -758,6 +760,10 @@ func _input(e: InputEvent) -> void:
 		else:
 			if _dedos.get(e.index, "") == "joy":
 				hud.toque.ativo = false
+			var ini: Array = _toques.get(e.index, [Vector2.INF, 0])
+			if _dedos.get(e.index, "") in ["cam", "joy"] and Time.get_ticks_msec() - int(ini[1]) < 300 and e.position.distance_to(ini[0]) < 24.0:
+				magias.travar_em(e.position)  # toque curto num bicho, em qualquer lado da tela: trava a mira nele
+			_toques.erase(e.index)
 			_dedos.erase(e.index)
 	elif e is InputEventScreenDrag:
 		match _dedos.get(e.index, ""):

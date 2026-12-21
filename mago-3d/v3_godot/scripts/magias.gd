@@ -108,6 +108,7 @@ var _ultimo_t := -10.0
 var marcar := false
 var marca: Node3D
 var seta: MeshInstance3D
+var moldura: MeshInstance3D
 var _marcado: Node3D
 var _marca_t := 0.0
 
@@ -287,6 +288,42 @@ func _criar_marca() -> void:
 	seta.material_override = ouro
 	seta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(seta)
+	# moldura: quatro cantos virados para a câmera, com contorno escuro
+	var v := PackedVector3Array()
+	var cs := PackedColorArray()
+	for passo in [[0.075, Color(0.1, 0.05, 0.15, 0.8)], [0.035, Color.WHITE]]:
+		var g: float = passo[0]
+		for sx in [-1.0, 1.0]:
+			for sy in [-1.0, 1.0]:
+				for ret in [Rect2(1.0 - 0.36, 1.0 - g, 0.36 + g, 2.0 * g), Rect2(1.0 - g, 1.0 - 0.36, 2.0 * g, 0.36 + g)]:
+					var q: Array = []
+					for c in [ret.position, Vector2(ret.end.x, ret.position.y), ret.end, Vector2(ret.position.x, ret.end.y)]:
+						q.append(Vector3(c.x * sx, c.y * sy, 0))
+					for n in [0, 1, 2, 0, 2, 3]:
+						v.append(q[n])
+						cs.append(passo[1])
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = v
+	arr[Mesh.ARRAY_COLOR] = cs
+	var mm := ArrayMesh.new()
+	mm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.billboard_keep_scale = true
+	mat.no_depth_test = true
+	mat.disable_fog = true
+	mat.render_priority = 20
+	moldura = MeshInstance3D.new()
+	moldura.mesh = mm
+	moldura.material_override = mat
+	moldura.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(moldura)
+	moldura.visible = false
 	marca.visible = false
 	seta.visible = false
 
@@ -465,33 +502,90 @@ func _centro(a: Node3D) -> Vector3:
 	return a.global_position + Vector3(0, float(a.get("altura_alvo")), 0)
 
 
-## Alvo mais alinhado com a câmera a até 40 m (bonecos e alvos de missão ativos).
+## Alvo travado pelo toque: vale até cair, sumir ou ficar longe.
+var alvo_fixo: Node3D
+var _grandes: Array = []
+
+
+## Escolhe quem recebe a magia. Soma pontos (menos é melhor): ângulo com a câmera, distância e o tipo de alvo.
+## Criatura que está atacando passa na frente das outras, e boneco de treino fica por último.
 func _mirar() -> Node3D:
-	var j := jogador
-	var fwd := Vector3(-sin(camera.yaw), 0, -cos(camera.yaw))
+	var j := jogador.global_position
+	if alvo_fixo:
+		if is_instance_valid(alvo_fixo) and alvo_fixo.get("miravel") and alvo_fixo.global_position.distance_to(j) < 32.0:
+			return alvo_fixo
+		alvo_fixo = null
+	var fwd := Vector2(-sin(camera.yaw), -cos(camera.yaw))
 	var melhor: Node3D = null
-	var bs := -1.0
+	var bs := INF
 	for b in alvos:
 		if not is_instance_valid(b) or not b.get("miravel"):
 			continue
-		var v := b.global_position - j.global_position
-		v.y = 0
+		var v := Vector2(b.global_position.x - j.x, b.global_position.z - j.z)
 		var d := v.length()
-		if d > 40 or d < 0.01:
+		if d > 40.0 or d < 0.01:
 			continue
-		var dot := v.normalized().dot(fwd)
-		if dot > 0.8 and dot - d * 0.004 > bs:
-			bs = dot - d * 0.004
+		var ang := absf(v.angle_to(fwd))
+		var bicho := b as Inimigo
+		var caca := bicho != null and bicho.estado == "cacando"
+		# quem ataca de perto pode ser mirado até fora da tela; o resto, só na frente
+		if ang > 0.65 and not (caca and (ang < 0.85 or d < 13.0)):
+			continue
+		var pts := ang + d * 0.02
+		if caca:
+			pts -= 0.1 if bicho.preparo > 0 else 0.0
+		elif bicho:
+			pts += 0.3
+		elif b is Boneco:
+			pts += 1.2
+		else:
+			pts += 0.3
+		if b == _marcado:
+			pts -= 0.12  # não fica pulando entre dois alvos parecidos
+		if pts < bs and _tapado(j, b):
+			pts += 1.0
+		if pts < bs:
+			bs = pts
 			melhor = b
-	if melhor == null:
-		# ninguém na frente: mira na criatura mais próxima que esteja atacando (ajuda no celular)
-		var perto := 13.0
-		for b in alvos:
-			if is_instance_valid(b) and b is Inimigo and not (b as Inimigo).morto and (b as Inimigo).estado == "cacando":
-				var d := b.global_position.distance_to(j.global_position)
-				if d < perto:
-					perto = d
-					melhor = b
+	return melhor
+
+
+## Há uma construção ou pedra grande entre o mago e o alvo?
+func _tapado(de: Vector3, b: Node3D) -> bool:
+	if _grandes.is_empty():
+		for c in mundo.info["colisores"]:
+			if float(c["r"]) > 1.2 and not (absf(float(c["x"]) - LAGO.x) < 0.01 and absf(float(c["z"]) - LAGO.y) < 0.01):
+				_grandes.append(Vector3(c["x"], c["z"], float(c["r"]) - 0.2))
+	var p := Vector2(de.x, de.z)
+	var q := Vector2(b.global_position.x, b.global_position.z)
+	for g: Vector3 in _grandes:
+		var c := Vector2(g.x, g.y)
+		if c.distance_to(q) > g.z and c.distance_to(p) > g.z and Geometry2D.get_closest_point_to_segment(c, p, q).distance_to(c) < g.z:
+			return true
+	return false
+
+
+## Toque na tela: trava a mira no alvo mais perto do dedo. Devolve o alvo (ou null se não havia nenhum ali).
+func travar_em(ponto: Vector2) -> Node3D:
+	var cam := camera.cam
+	var melhor: Node3D = null
+	var md := INF
+	for b in alvos:
+		if not is_instance_valid(b) or not b.get("miravel") or not b.is_visible_in_tree():
+			continue
+		var c := _centro(b)
+		if cam.is_position_behind(c) or c.distance_to(jogador.global_position) > 32.0:
+			continue
+		var tela := cam.unproject_position(c)
+		var tam := tela.distance_to(cam.unproject_position(c + cam.global_basis.x * (float(b.get("raio_alvo")) + 0.4)))
+		var d := tela.distance_to(ponto) - tam
+		if d < 34.0 and d < md:  # folga para a ponta do dedo
+			md = d
+			melhor = b
+	if melhor:
+		alvo_fixo = melhor
+		_marca_t = 0.0
+		Som.tocar("acerto", -12.0, 0.02)
 	return melhor
 
 
@@ -503,7 +597,8 @@ func _atualizar_marca(dt: float) -> void:
 		_marcado = _mirar() if marcar else null
 	var a: Node3D = _marcado if _marcado and is_instance_valid(_marcado) else null
 	marca.visible = a != null
-	seta.visible = a is Inimigo and (a as Inimigo).tipo != "guardiao"
+	seta.visible = a is Inimigo and not (a as Inimigo).chefe
+	moldura.visible = a != null
 	if a == null:
 		return
 	var r := float(a.get("raio_alvo"))
@@ -511,6 +606,11 @@ func _atualizar_marca(dt: float) -> void:
 	marca.global_position = marca.global_position.lerp(Vector3(p.x, chao(p.x, p.z) + 0.14, p.z), 1.0 if marca.global_position.distance_to(p) > 6.0 else 1.0 - exp(-20.0 * dt))
 	marca.rotation.y += dt * 1.2
 	marca.scale = Vector3.ONE * (r + 0.35) * (1.0 + 0.05 * sin(_t * 5.0))
+	# moldura em volta do corpo: aparece mesmo com o alvo atrás de grama ou de outro bicho
+	var tam := maxf(r, float(a.get("meia_altura")) * 0.85) + 0.12
+	moldura.global_position = _centro(a)
+	moldura.scale = Vector3.ONE * tam * (1.0 + 0.04 * sin(_t * 5.0))
+	(moldura.material_override as StandardMaterial3D).albedo_color = Color("ff9a5a") if a == alvo_fixo else Color("ffe07a")
 	if seta.visible:
 		var topo := float((a as Inimigo).d["topo"]) + (0.42 if (a as Inimigo).barra.visible else 0.0)
 		seta.global_position = p + Vector3(0, topo + 0.25 + 0.08 * sin(_t * 5.0), 0)
@@ -571,7 +671,10 @@ func lancar(i: int) -> Dictionary:
 		var o := j.origem(s["anim"])
 		var dir: Vector3
 		if melhor and is_instance_valid(melhor):
-			dir = (_centro(melhor) - o).normalized()
+			var c := _centro(melhor)
+			if melhor is Inimigo:  # mira onde a criatura vai estar
+				c += (melhor as Inimigo).ritmo * minf(0.8, c.distance_to(o) / float(s["vel"]))
+			dir = (c - o).normalized()
 		else:
 			dir = Vector3(sin(j.yaw), 0.02, cos(j.yaw)).normalized()
 		_disparar(s, o, dir, melhor, fus, ordem)})
@@ -712,9 +815,18 @@ func _process(dt: float) -> void:
 
 func _atinge(a: Node3D, pos: Vector3) -> bool:
 	var bp := a.global_position
-	var r := float(a.get("raio_alvo"))
+	var r := float(a.get("raio_alvo")) + (0.2 if a is Inimigo else 0.0)
 	var cy := bp.y + float(a.get("altura_alvo"))
 	return Vector2(pos.x - bp.x, pos.z - bp.z).length() < r and absf(pos.y - cy) < float(a.get("meia_altura"))
+
+
+## O trecho percorrido neste quadro passou pelo alvo? (magia rápida em celular lento não pula o bicho)
+func _cruzou(a: Node3D, de: Vector3, ate: Vector3) -> bool:
+	var n := maxi(1, ceili(de.distance_to(ate) / 0.4))
+	for k in range(1, n + 1):
+		if _atinge(a, de.lerp(ate, float(k) / n)):
+			return true
+	return false
 
 
 func _projeteis(dt: float) -> void:
@@ -727,9 +839,11 @@ func _projeteis(dt: float) -> void:
 		p["t"] += dt
 		p["vida"] -= dt
 		var alvo: Node3D = p["alvo"] if p["alvo"] and is_instance_valid(p["alvo"]) else null
-		if alvo and vis in ["agua", "ar"] and not alvo in p["ja"]:
+		if alvo and (vis in ["agua", "ar"] or alvo is Inimigo) and not alvo in p["ja"] and alvo.get("miravel"):
 			var quer: Vector3 = (_centro(alvo) - no.global_position).normalized() * float(s["vel"])
-			p["vel"] = (p["vel"] as Vector3).lerp(quer, 1.0 - exp(-(4.0 if vis == "agua" else 2.5) * dt))
+			p["vel"] = (p["vel"] as Vector3).lerp(quer, 1.0 - exp(-(6.0 if alvo is Inimigo else (4.0 if vis == "agua" else 2.5)) * dt))
+		# no primeiro quadro o caminho começa no peito do mago: bicho colado nele também é atingido
+		var antes: Vector3 = no.global_position if p["t"] > dt * 1.5 else jogador.global_position + Vector3(0, 1.2, 0)
 		no.global_position += p["vel"] * dt
 		var v: Vector3 = p["vel"]
 		if v.length() > 0.01:
@@ -752,7 +866,7 @@ func _projeteis(dt: float) -> void:
 		var fim: bool = p["vida"] <= 0 or pos.y < chao(pos.x, pos.z) + 0.05
 		var atingido: Node3D = null
 		for b in alvos:
-			if not is_instance_valid(b) or b in p["ja"] or not _atinge(b, pos):
+			if not is_instance_valid(b) or b in p["ja"] or not _cruzou(b, antes, pos):
 				continue
 			if s.get("atravessa", false) and feribel(b) and p["fus"] == "":
 				# o vento corta e segue em frente

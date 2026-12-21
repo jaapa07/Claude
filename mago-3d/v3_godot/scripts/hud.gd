@@ -652,7 +652,7 @@ func atualizar_missoes(lista: Array) -> void:
 func _titular_missoes() -> void:
 	for par in _titulos_missao:
 		var m: Dictionary = par[1]
-		var txt := ("◇ " if m.get("livre", false) else "• ") + str(m["titulo"])
+		var txt := ("+ " if m.get("livre", false) else "• ") + str(m["titulo"])
 		if not m["feito"]:
 			if m["progresso"] != "":
 				txt += "  " + str(m["progresso"])
