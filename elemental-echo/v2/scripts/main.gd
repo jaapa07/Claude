@@ -9,6 +9,9 @@ const SHIELDS := [3]
 var level: Level
 var world: Node2D
 var ground_fx: Node2D
+var shadows: Node2D
+var lights: Node2D
+var trail: Node2D
 var top_fx: Node2D
 var player: Player
 var cam: Camera2D
@@ -40,6 +43,13 @@ func _ready() -> void:
 	ground_fx = Node2D.new()
 	ground_fx.z_index = -5
 	add_child(ground_fx)
+	trail = Node2D.new()
+	trail.set_script(load("res://scripts/pegadas.gd"))
+	trail.z_index = -8
+	add_child(trail)
+	shadows = Node2D.new()
+	shadows.z_index = -7
+	add_child(shadows)
 	world = Node2D.new()
 	world.name = "World"
 	world.y_sort_enabled = true
@@ -47,6 +57,9 @@ func _ready() -> void:
 	top_fx = Node2D.new()
 	top_fx.z_index = 20
 	add_child(top_fx)
+	lights = Node2D.new()
+	lights.z_index = 12
+	add_child(lights)
 	_spawn_objects()
 	cam = Camera2D.new()
 	cam.position_smoothing_enabled = true
@@ -59,9 +72,11 @@ func _ready() -> void:
 	cam.global_position = player.global_position
 	cam.reset_smoothing()
 	_add_snow()
+	_add_mood()
 	hud = CanvasLayer.new()
 	hud.set_script(load("res://scripts/hud.gd"))
 	hud.main = self
+	hud.layer = 5
 	add_child(hud)
 	Sfx.play_music("muscamp")
 
@@ -92,24 +107,20 @@ func _spawn_objects() -> void:
 				npc.position = pos
 				world.add_child(npc)
 				_solid(pos, 16)
+				_light(pos + Vector2(24, -58), 110, Color(1.0, 0.7, 0.32, 0.6))
 			"I":
-				hint_spots.append({"pos": pos, "text": level.hints.get(id, "")})
-				_prop(Sheets.atlas("vila", 9, 4, 256), pos, 0.36, 12)
+				hint_spots.append({"pos": pos, "text": level.hints.get(id.replace("_", ","), "")})
+				_prop(["inverno", 12, 0.42, 12, null, 0.0], pos)
 			"S":
-				var s := _prop(Sheets.atlas("magia", 4, 4, 256), pos, 0.5, 24)
+				var s := _prop(Sheets.PROPS.S[0], pos)
 				statues.append({"node": s, "id": id, "pos": pos})
 			"K":
 				var opened: bool = Game.save.chests.has(id)
-				var k := _prop(Sheets.atlas("baus", 3 if opened else 2, 4, 256), pos, 0.42, 20)
+				var k := _prop(["baus", 3 if opened else 2, 0.42, 20, [Vector2(0, -24), 80, Color(1.0, 0.82, 0.4, 0.4)], 0.0], pos)
 				chests.append({"node": k, "id": id, "open": opened, "pos": pos})
 			"H":
-				var h: Array = Sheets.HOUSES[house_i % Sheets.HOUSES.size()]
+				_prop(Sheets.HOUSES[house_i % Sheets.HOUSES.size()], pos)
 				house_i += 1
-				_prop(Sheets.atlas(h[0], h[1], h[2], h[3]), pos, h[4], 0, Vector2(150, 56))
-			"T", "t", "R", "L":
-				var d: Array = Sheets.PROPS[ch]
-				var spr := _prop(Sheets.atlas(d[0], d[1], d[2], d[3]), pos, d[4] * randf_range(0.9, 1.1), d[5])
-				spr.flip_h = randf() < 0.5
 			"c", "s", "h":
 				var kind := {"c": "chaser", "s": "shooter", "h": "shield"}[ch] as String
 				var pool: Array = {"c": CHASERS, "s": SHOOTERS, "h": SHIELDS}[ch]
@@ -125,13 +136,20 @@ func _spawn_objects() -> void:
 				s2.z_index = -3
 				add_child(s2)
 				seals.append(s2)
+			_:
+				# Enfeite: a célula decide a variação, o tamanho e o lado, então o cenário é sempre igual.
+				var h := hash(o.cell)
+				var opts: Array = Sheets.PROPS[ch]
+				var free: bool = "TtRodkzej".contains(ch)
+				var jitter := Vector2(h / 7 % 17 - 8, h / 131 % 13 - 6) if free else Vector2.ZERO
+				_prop(opts[h % opts.size()], pos + jitter, 0.9 + (h / 13 % 25) / 100.0 if free else 1.0, free and h / 5 % 2 == 0)
 	# Portas: cada selo liga-se à porta mais próxima.
 	for d in level.doors:
 		if Game.save.doors.has(d.id):
 			level.open_door(d)
 			continue
 		var wall := Sprite2D.new()
-		wall.texture = Sheets.atlas("magia", 8, 4, 256)
+		wall.texture = Sheets.atlas("magia", 8)
 		var c := level.door_center(d)
 		var w: float = d.cells.size() * level.cell
 		wall.position = c + Vector2(0, 30)
@@ -159,27 +177,53 @@ func _spawn_objects() -> void:
 	player.hero = int(Game.save.get("hero", 0))
 	world.add_child(player)
 
-func _prop(tex: Texture2D, pos: Vector2, s: float, r: float, rect := Vector2.ZERO) -> Sprite2D:
+# Cria um objeto do cenário: desenho, sombra no chão, luz e colisão (formato em Sheets.PROPS).
+func _prop(d: Array, pos: Vector2, k := 1.0, flip := false) -> Sprite2D:
 	var spr := Sprite2D.new()
-	spr.texture = tex
-	spr.scale = Vector2(s, s)
-	spr.offset = Vector2(0, -tex.get_size().y * 0.44)
+	spr.texture = Sheets.atlas(d[0], d[1])
+	spr.scale = Vector2.ONE * d[2] * k
+	spr.offset = Sheets.base_offset(d[0])
+	spr.flip_h = flip
 	spr.position = pos + Vector2(0, 14)
+	if d[5] > 0.0:
+		spr.material = Fx.sway(d[5])
 	world.add_child(spr)
-	if r > 0:
-		_solid(pos + Vector2(0, 6), r)
-	elif rect != Vector2.ZERO:
+	var sh := Sprite2D.new()
+	sh.texture = spr.texture
+	sh.offset = spr.offset
+	sh.flip_h = flip
+	sh.position = spr.position + Vector2(0, -3)
+	cast_shadow(sh, spr.scale.x)
+	shadows.add_child(sh)
+	if d[4] != null:
+		var lp: Vector2 = d[4][0]
+		_light(spr.position + Vector2(-lp.x if flip else lp.x, lp.y), d[4][1], d[4][2])
+	if d[3] is Vector2:
 		var b := StaticBody2D.new()
 		b.collision_layer = 1
 		b.collision_mask = 0
-		b.position = pos
+		b.position = pos + Vector2(0, 14 - d[3].y / 2.0)
 		var cs := CollisionShape2D.new()
-		var sh := RectangleShape2D.new()
-		sh.size = rect
-		cs.shape = sh
+		var rc := RectangleShape2D.new()
+		rc.size = d[3]
+		cs.shape = rc
 		b.add_child(cs)
 		add_child(b)
+	elif d[3] > 0:
+		_solid(pos + Vector2(0, 6), d[3])
 	return spr
+
+# Sombra projetada: o próprio desenho, escuro e deitado para a direita.
+static func cast_shadow(sh: Sprite2D, s: float) -> void:
+	sh.scale = Vector2(s, s * 0.42)
+	sh.skew = 0.95
+	sh.modulate = Color(0.10, 0.16, 0.38, 0.30)
+
+func _light(pos: Vector2, r: float, col: Color) -> void:
+	var l := Fx.light(col, r)
+	l.set_script(load("res://scripts/luzinha.gd"))
+	l.position = pos
+	lights.add_child(l)
 
 func _solid(pos: Vector2, r: float) -> void:
 	var b := StaticBody2D.new()
@@ -203,7 +247,8 @@ func _enemy(kind: String, sp: int, pos: Vector2) -> Enemy:
 
 func _add_snow() -> void:
 	var p := CPUParticles2D.new()
-	p.amount = 90
+	p.amount = 110
+	p.texture = load("res://assets/terreno/luz.webp")
 	p.lifetime = 6.0
 	p.preprocess = 6.0
 	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -214,11 +259,36 @@ func _add_snow() -> void:
 	p.gravity = Vector2(0, 30)
 	p.initial_velocity_min = 40
 	p.initial_velocity_max = 80
-	p.scale_amount_min = 2.0
-	p.scale_amount_max = 4.5
+	p.scale_amount_min = 0.05
+	p.scale_amount_max = 0.13
 	p.color = Color(1, 1, 1, 0.75)
 	p.z_index = 15
 	cam.add_child(p)
+
+# Clima da tela: sol quente entrando pelo alto à esquerda e cantos azulados.
+func _add_mood() -> void:
+	var cl := CanvasLayer.new()
+	cl.layer = 2
+	add_child(cl)
+	for spec in [[Vector2(0.5, 0.48), 0.86, [Color(0.08, 0.14, 0.36, 0.0), Color(0.08, 0.14, 0.36, 0.0), Color(0.08, 0.14, 0.36, 0.34)], false], [Vector2(0.0, 0.0), 1.0, [Color(1.0, 0.72, 0.42, 0.20), Color(1.0, 0.72, 0.42, 0.06), Color(1.0, 0.72, 0.42, 0.0)], true]]:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray(spec[2])
+		var t := GradientTexture2D.new()
+		t.width = 256
+		t.height = 256
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = spec[0]
+		t.fill_to = spec[0] + Vector2(spec[1] * 0.75, 0.0)
+		t.gradient = g
+		var r := TextureRect.new()
+		r.texture = t
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.set_anchors_preset(Control.PRESET_FULL_RECT)
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if spec[3]:
+			r.material = Fx.add_material()
+		cl.add_child(r)
 
 # --- Laço ---
 func _process(delta: float) -> void:
@@ -281,7 +351,8 @@ func _spots_tick(delta: float) -> void:
 	for k in chests:
 		if not k.open and pp.distance_to(k.pos) < 70:
 			k.open = true
-			k.node.texture = Sheets.atlas("baus", 3, 4, 256)
+			k.node.texture = Sheets.atlas("baus", 3)
+			burst(k.pos + Vector2(0, -40), Color("ffd76a"), Vector2.UP, 14, 0.9)
 			var g := 25 + randi() % 20
 			Game.save.gold += g
 			Game.save.chests.append(k.id)
@@ -345,9 +416,40 @@ func pop(pos: Vector2, text: String, col: Color, size := 22) -> void:
 	n.position = pos
 	top_fx.add_child(n)
 
-func hit_fx(pos: Vector2, el: int) -> void:
+func hit_fx(pos: Vector2, el: int, dirv := Vector2.ZERO, force := 1.0) -> void:
 	if el >= 0:
-		spawn_power(pos + Vector2(0, -50), el, 4, 0.55, randf() * TAU, 0.3)
+		spawn_power(pos + Vector2(0, -50), el, 4, 0.55 * force, randf() * TAU, 0.3)
+		burst(pos + Vector2(0, -50), Game.HERO_COLORS[el], dirv, int(9 * force), force)
+
+func burst(pos: Vector2, col: Color, dirv := Vector2.ZERO, count := 10, force := 1.0, star := true) -> void:
+	if top_fx.get_child_count() > 70:
+		return
+	var n := Node2D.new()
+	n.set_script(load("res://scripts/fx_burst.gd"))
+	n.col = col
+	n.dirv = dirv
+	n.count = count
+	n.force = force
+	n.star = star
+	n.position = pos
+	top_fx.add_child(n)
+
+func slash_fx(pos: Vector2, col: Color, a: float, side: float) -> void:
+	var n := Node2D.new()
+	n.set_script(load("res://scripts/fx_slash.gd"))
+	n.col = col
+	n.a = a
+	n.side = side
+	n.position = pos
+	top_fx.add_child(n)
+
+# Pausa curtíssima no impacto: dá peso aos golpes fortes.
+func hitstop(ms: int) -> void:
+	if Engine.time_scale < 1.0 or DisplayServer.get_name() == "headless":
+		return
+	Engine.time_scale = 0.06
+	await get_tree().create_timer(ms / 1000.0, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 func shoot(pos: Vector2, dirv: Vector2, spd: float, dmg: int) -> void:
 	var p := Node2D.new()
@@ -432,7 +534,10 @@ func on_player_dead() -> void:
 
 func on_enemy_dead(e: Enemy, _fell: bool) -> void:
 	Sfx.play("fxhit1", -6.0)
+	burst(e.global_position + Vector2(0, -45), Color("e8f6ff"), Vector2.ZERO, 18, 1.25)
+	ring(e.global_position, 80, Color("e8f6ff"))
 	if e.kind == "boss":
+		hitstop(220)
 		Game.save.boss = true
 		Game.write_save()
 		shake(14)

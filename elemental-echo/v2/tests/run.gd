@@ -17,6 +17,30 @@ func frames(n: int) -> void:
 	for i in n:
 		await get_tree().physics_frame
 
+# Existe caminho a pé entre duas células? (considera água, abismo, rocha, portas e colisão dos objetos)
+func _reach(lv, from: Vector2i, to: Vector2i, hero: int) -> bool:
+	var space = lv.get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	var c := CircleShape2D.new()
+	c.radius = 12
+	q.shape = c
+	q.collision_mask = 1
+	var seen := {from: true}
+	var open := [from]
+	while open.size() > 0:
+		var n: Vector2i = open.pop_back()
+		if (n - to).length() < 2.0:
+			return true
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var m: Vector2i = n + d
+			if seen.has(m):
+				continue
+			seen[m] = true
+			q.transform = Transform2D(0.0, lv.center(m))
+			if lv.standable(lv.center(m), hero) and space.intersect_shape(q, 1).is_empty():
+				open.append(m)
+	return false
+
 func _ready() -> void:
 	_run.call_deferred()
 
@@ -30,13 +54,17 @@ func _run() -> void:
 	main.start_game(false)
 	var p = main.player
 	var lv = main.level
-	check(lv.size == Vector2i(64, 62), "tamanho do mapa")
-	check(p.global_position.distance_to(lv.center(Vector2i(32, 57))) < 1, "início no P")
-	check(lv.type_at(lv.center(Vector2i(10, 37))) == Level.T.WATER, "rio é água")
-	check(lv.type_at(lv.center(Vector2i(20, 23))) == Level.T.CHASM, "abismo")
+	check(lv.size == Vector2i(72, 78), "tamanho do mapa")
+	check(p.global_position.distance_to(lv.center(Vector2i(34, 71))) < 1, "início no P")
+	check(lv.type_at(lv.center(Vector2i(20, 45))) == Level.T.WATER, "rio é água")
+	check(lv.type_at(lv.center(Vector2i(20, 26))) == Level.T.CHASM, "abismo")
 	check(main.seals.size() == 2 and main.level.doors.size() == 1, "dois selos e uma porta")
 	check(main.seals.all(func(s): return s.door == lv.doors[0]), "selos ligados à porta")
 	check(main.boss != null, "guardião criado")
+	check(main.hint_spots.size() == 5 and main.hint_spots.all(func(h): return h.text != ""), "placas têm texto")
+	check(_reach(lv, Vector2i(34, 71), Vector2i(38, 38), 0) and not _reach(lv, Vector2i(34, 71), Vector2i(38, 38), 1), "só Aqua atravessa o rio")
+	check(not _reach(lv, Vector2i(38, 38), Vector2i(28, 21), 0) and _reach(lv, Vector2i(24, 23), Vector2i(11, 18), 0) and _reach(lv, Vector2i(24, 23), Vector2i(45, 18), 1), "abismo separa o campo do pátio e os selos são alcançáveis")
+	check(not _reach(lv, Vector2i(28, 17), Vector2i(31, 4), 0), "porta fecha o caminho da arena")
 
 	# Movimento: andar para cima
 	var y0: float = p.global_position.y
@@ -75,14 +103,14 @@ func _run() -> void:
 	await frames(2)
 
 	# Água: só Aqua
-	p.global_position = lv.center(Vector2i(20, 37))
+	p.global_position = lv.center(Vector2i(20, 45))
 	p.switch_to(0)
 	p.switch_to(1)
 	check(p.hero == 0 or lv.type_at(p.global_position) != Level.T.WATER, "não troca para outro herói sobre a água")
-	check(lv.standable(lv.center(Vector2i(20, 37)), 0) and not lv.standable(lv.center(Vector2i(20, 37)), 1), "água só para Aqua")
+	check(lv.standable(lv.center(Vector2i(20, 45)), 0) and not lv.standable(lv.center(Vector2i(20, 45)), 1), "água só para Aqua")
 
-	# Salto de Faísca sobre o abismo curto (linhas 22–24)
-	p.global_position = lv.center(Vector2i(20, 25))
+	# Salto de Faísca sobre o abismo curto (linhas 25–27)
+	p.global_position = lv.center(Vector2i(20, 28))
 	p.last_safe = p.global_position
 	await frames(1)
 	p.hero = 1; p._set_mask()
@@ -90,23 +118,23 @@ func _run() -> void:
 	p.aim = Vector2.UP
 	p.use_skill()
 	await frames(40)
-	check(lv.cell_of(p.global_position).y <= 21 and p.air.is_empty(), "Faísca salta o abismo curto (%s)" % str(lv.cell_of(p.global_position)))
+	check(lv.cell_of(p.global_position).y <= 24 and p.air.is_empty(), "Faísca salta o abismo curto (%s)" % str(lv.cell_of(p.global_position)))
 	# Salto curto demais no abismo longo: cai e volta
-	p.global_position = lv.center(Vector2i(50, 26))
+	p.global_position = lv.center(Vector2i(58, 30))
 	p.last_safe = p.global_position
 	p.skill_cd = [0.0, 0.0, 0.0]
 	p.hp = 10
 	p.aim = Vector2.UP
 	p.use_skill()
 	await frames(40)
-	check(lv.cell_of(p.global_position) == Vector2i(50, 26) and p.hp == 9, "salto curto no abismo longo cai e perde 1 de vida")
+	check(lv.cell_of(p.global_position) == Vector2i(58, 30) and p.hp == 9, "salto curto no abismo longo cai e perde 1 de vida")
 	# Vento plana até o platô secreto
 	p.hero = 2; p._set_mask()
 	p.invuln = 0
 	p.skill_cd = [0.0, 0.0, 0.0]
 	p.use_skill()
 	await frames(60)
-	check(lv.cell_of(p.global_position).y <= 18 and lv.standable(p.global_position, 2), "Vento plana sobre o abismo longo (%s)" % str(lv.cell_of(p.global_position)))
+	check(lv.cell_of(p.global_position).y <= 22 and lv.standable(p.global_position, 2), "Vento plana sobre o abismo longo (%s)" % str(lv.cell_of(p.global_position)))
 
 	# Ecos e porta
 	var sa = main.seals.filter(func(s): return s.hero == 0)[0]
@@ -140,17 +168,17 @@ func _run() -> void:
 	sh.queue_free()
 
 	# Empurrão para o abismo derruba o inimigo
-	var c2 = main._enemy("chaser", 0, lv.center(Vector2i(20, 25)))
+	var c2 = main._enemy("chaser", 0, lv.center(Vector2i(20, 28)))
 	await frames(2)
-	c2.take_hit(1, 2, lv.center(Vector2i(20, 27)), {"push": 200.0})
+	c2.take_hit(1, 2, lv.center(Vector2i(20, 30)), {"push": 200.0})
 	check(c2.dead, "empurrado para o abismo cai")
 	await frames(30)
 
 	# Checkpoint
-	p.global_position = lv.center(Vector2i(33, 30)) + Vector2(0, 50)
+	p.global_position = lv.center(Vector2i(38, 38)) + Vector2(0, 50)
 	p.hp = 3
 	await frames(3)
-	check(p.hp == Player.MAX_HP and game.save.checkpoint == "33_30", "estátua cura e salva")
+	check(p.hp == Player.MAX_HP and game.save.checkpoint == "38_38", "estátua cura e salva")
 
 	# Guardião: investida -> cansado; fase 2 com armadura que só Faísca quebra
 	var b = main.boss
@@ -182,7 +210,7 @@ func _run() -> void:
 	p.hp = 1
 	p.hurt(1, p.global_position + Vector2(10, 0))
 	await get_tree().create_timer(2.0).timeout
-	check(p.hp == Player.MAX_HP and p.global_position.distance_to(lv.center(Vector2i(33, 30)) + Vector2(0, 60)) < 2, "desmaio volta à estátua (hp %d, pos %s, cp %s)" % [p.hp, str(lv.cell_of(p.global_position)), game.save.checkpoint])
+	check(p.hp == Player.MAX_HP and p.global_position.distance_to(lv.center(Vector2i(38, 38)) + Vector2(0, 60)) < 2, "desmaio volta à estátua (hp %d, pos %s, cp %s)" % [p.hp, str(lv.cell_of(p.global_position)), game.save.checkpoint])
 
 	print("Testes v2: %d ok, %d falhas" % [passes, fails])
 	get_tree().quit(1 if fails > 0 else 0)

@@ -28,6 +28,10 @@ var clock := 0.0
 var dead := false
 var sprite: Sprite2D
 var ground: Node2D
+var shadow: Sprite2D
+var flash_mat: ShaderMaterial
+var base_scale := 1.0
+var punch := 0.0
 # Guardião
 var phase := 1
 var armor := 0
@@ -73,7 +77,19 @@ func _ready() -> void:
 		var s := 0.5 if kind == "shield" else 0.42
 		sprite.scale = Vector2(s, s)
 		sprite.offset = Vector2(0, -112)
+	base_scale = sprite.scale.x
+	flash_mat = ShaderMaterial.new()
+	flash_mat.shader = load("res://shaders/impacto.gdshader")
+	sprite.material = flash_mat
 	add_child(sprite)
+	shadow = Sprite2D.new()
+	shadow.texture = sprite.texture
+	shadow.region_enabled = true
+	shadow.region_rect = sprite.region_rect
+	shadow.offset = sprite.offset
+	shadow.z_index = -6
+	main.cast_shadow(shadow, base_scale)
+	add_child(shadow)
 
 func weak() -> int:
 	return Game.SPECIES[sp][1] if kind != "boss" else 1
@@ -267,9 +283,10 @@ func take_hit(amount: float, el: int, from: Vector2, status: Dictionary) -> void
 	if react:
 		_reaction(tag, el)
 	_damage(amount * mult, true)
-	if mult > 1.2:
-		main.pop(global_position + Vector2(randf_range(-20, 20), -130), "%d!" % ceili(amount * mult), Color("ffe27a"))
+	var strong := mult > 1.2
+	main.pop(global_position + Vector2(randf_range(-26, 26), -118 if kind != "boss" else -190), ("%d!" if strong else "%d") % ceili(amount * mult), Color("ffe27a") if strong else Color.WHITE, 28 if strong else 19)
 	flash = 0.15
+	punch = 1.0
 	if status.has("slow"): slow_t = max(slow_t, status.slow)
 	if status.has("burn"): burn_t = max(burn_t, status.burn)
 	if status.has("freeze") and kind != "boss": freeze_t = max(freeze_t, status.freeze)
@@ -280,7 +297,9 @@ func take_hit(amount: float, el: int, from: Vector2, status: Dictionary) -> void
 			_knock(v, max(0.0, v.length() - status.pull))
 	tag = el
 	tag_t = clock
-	main.hit_fx(global_position, el)
+	main.hit_fx(global_position, el, global_position - from, 1.3 if strong else 1.0)
+	if strong:
+		main.hitstop(35)
 
 func _reaction(a: int, b: int) -> void:
 	var pair := [min(a, b), max(a, b)]
@@ -343,16 +362,20 @@ func _die(fell: bool) -> void:
 
 # --- Visual ---
 func _visual(to_p: Vector2) -> void:
-	var s := sprite.scale.abs()
-	sprite.scale = Vector2(s.x * (-1.0 if to_p.x < 0 else 1.0), s.y)
+	# Achata no golpe, encolhe antes de investir e estica na investida.
+	punch = max(0.0, punch - get_physics_process_delta_time() * 6.0)
+	var sq: float = punch * 0.22 + (0.12 * min(1.0, st / 0.4) if state == "windup" else 0.0) - (0.10 if state == "lunge" else 0.0)
+	var face := -1.0 if to_p.x < 0 else 1.0
 	if kind == "boss":
-		sprite.scale.x = s.x * (1.0 if to_p.x < 0 else -1.0)
+		face = -face
+	sprite.scale = Vector2(base_scale * (1.0 + sq) * face, base_scale * (1.0 - sq))
+	shadow.scale.x = base_scale * face
 	var bob := sin(clock * 6.0 + sp) * 3.0
-	sprite.position.y = bob
+	sprite.position = Vector2(sin(clock * 70.0) * punch * 5.0, bob)
 	var col := Color.WHITE
 	if freeze_t > 0: col = Color(0.65, 0.85, 1.2)
 	elif burn_t > 0 and int(clock * 8) % 2 == 0: col = Color(1.25, 0.85, 0.7)
-	if flash > 0: col = Color(1.6, 1.6, 1.6)
+	flash_mat.set_shader_parameter("flash", clampf(flash / 0.15, 0.0, 1.0) * 0.85)
 	if state == "windup" and int(clock * 14) % 2 == 0: col = Color(1.5, 0.7, 0.7)
 	sprite.modulate = col
 
@@ -369,7 +392,10 @@ func _draw_ground() -> void:
 			var a := lunge_dir.angle()
 			var pts := PackedVector2Array([Vector2(0, -w), Vector2(L, -w), Vector2(L, w), Vector2(0, w)])
 			var tr := Transform2D(a, Vector2.ZERO)
-			ground.draw_colored_polygon(tr * pts, Color(1, 0.3, 0.25, 0.18 + 0.22 * k))
+			ground.draw_colored_polygon(tr * pts, Color(1, 0.3, 0.25, 0.14 + 0.10 * k))
+			if k > 0.05:
+				ground.draw_colored_polygon(tr * PackedVector2Array([Vector2(0, -w), Vector2(L * k, -w), Vector2(L * k, w), Vector2(0, w)]), Color(1, 0.25, 0.2, 0.22))
+			ground.draw_polyline(tr * PackedVector2Array([Vector2(0, -w), Vector2(L, -w), Vector2(L, w), Vector2(0, w)]), Color(1, 0.35, 0.28, 0.9), 2.5, true)
 			for i in 4:
 				var x := fmod(clock * 300.0 + i * L / 4.0, L)
 				ground.draw_colored_polygon(tr * PackedVector2Array([Vector2(x + 18, 0), Vector2(x, -14), Vector2(x + 5, 0), Vector2(x, 14)]), Color(1, 0.95, 0.8, 0.8))

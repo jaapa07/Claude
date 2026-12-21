@@ -4,7 +4,7 @@ class_name Level
 extends Node2D
 
 enum T { SNOW, GRASS, PATH, ICE, WATER, CHASM, ROCK }
-const OBJECTS := "PNISTtRHLKcshBAFVD"
+const OBJECTS := "PNISTtRHLKcshBAFVDQOWwmgqxnyfjbupUvrezodk"
 
 var data := {}
 var cell := 48
@@ -34,12 +34,17 @@ func load_level(path: String) -> void:
 				door_cells.append(Vector2i(x, y))
 			elif OBJECTS.contains(ch):
 				objects.append({"ch": ch, "cell": Vector2i(x, y), "pos": center(Vector2i(x, y))})
-	# Vizinhos de relva/caminho deixam o chão do objeto com a mesma cor.
+	# O chão debaixo de um objeto copia o piso mais comum entre os vizinhos.
 	for o in objects:
 		var c: Vector2i = o.cell
-		var near := [type_at_cell(c + Vector2i(1, 0)), type_at_cell(c - Vector2i(1, 0))]
-		if near.has(T.GRASS):
-			grid[c.y * w + c.x] = T.GRASS
+		var votes := {}
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var t := type_at_cell(c + d)
+			if t == T.GRASS or t == T.PATH or t == T.ICE:
+				votes[t] = votes.get(t, 0) + 1
+		for t in votes:
+			if votes[t] >= 2:
+				grid[c.y * w + c.x] = t
 	_build_terrain()
 	_build_collisions()
 	_build_doors(door_cells)
@@ -91,7 +96,12 @@ func _build_terrain() -> void:
 			var t := grid[y * size.x + x]
 			a.set_pixel(x, y, Color(1.0 if t == T.WATER else 0.0, 1.0 if t == T.CHASM else 0.0, 1.0 if t == T.ROCK else 0.0, 1.0 if t == T.PATH else 0.0))
 			b.set_pixel(x, y, Color(1.0 if t == T.ICE else 0.0, 1.0 if t == T.GRASS else 0.0, 0.0, 1.0))
+	# Máscaras ampliadas com filtro cúbico: cantos arredondados em vez de degraus.
+	a.resize(size.x * 4, size.y * 4, Image.INTERPOLATE_CUBIC)
+	b.resize(size.x * 4, size.y * 4, Image.INTERPOLATE_CUBIC)
 	var mat := ShaderMaterial.new()
+	for n in ["neve", "calcada", "relva", "gelo", "paredao", "caustica", "ruido"]:
+		mat.set_shader_parameter("t_" + n, load("res://assets/terreno/%s.webp" % n))
 	mat.shader = load("res://shaders/terrain.gdshader")
 	mat.set_shader_parameter("mask_a", ImageTexture.create_from_image(a))
 	mat.set_shader_parameter("mask_b", ImageTexture.create_from_image(b))

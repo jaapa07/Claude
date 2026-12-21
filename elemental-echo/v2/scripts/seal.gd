@@ -5,19 +5,28 @@ var hero := 0
 var active := false
 var door: Dictionary = {}
 var t := 0.0
+var glow_spr: Sprite2D
+
+func _ready() -> void:
+	var s := Sprite2D.new()
+	s.texture = Sheets.atlas("pecas", 11 + hero)
+	s.scale = Vector2(0.5, 0.5)
+	s.offset = Vector2(0, -62)
+	s.show_behind_parent = true
+	add_child(s)
+	glow_spr = Fx.light(Game.HERO_COLORS[hero], 80)
+	add_child(glow_spr)
 
 func _process(delta: float) -> void:
 	t += delta
+	var want := 0.85 if active else 0.22 + 0.10 * sin(t * 3.0)
+	glow_spr.modulate.a = lerpf(glow_spr.modulate.a, want, min(1.0, delta * 6.0))
 	queue_redraw()
 
 func _draw() -> void:
 	var c: Color = Game.HERO_COLORS[hero]
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.55))
-	var glow := c
-	glow.a = 0.55 if active else 0.18 + 0.08 * sin(t * 3.0)
-	draw_circle(Vector2.ZERO, 44, glow)
-	draw_arc(Vector2.ZERO, 44, 0, TAU, 40, c, 4)
-	draw_arc(Vector2.ZERO, 30, t, t + TAU * 0.75, 30, Color(1, 1, 1, 0.7), 3)
+	draw_arc(Vector2.ZERO, 62, t, t + TAU * (1.0 if active else 0.3), 40, Color(c.r, c.g, c.b, 0.9 if active else 0.6), 4)
 	draw_set_transform(Vector2.ZERO)
 	if not active:
 		var f := ThemeDB.fallback_font

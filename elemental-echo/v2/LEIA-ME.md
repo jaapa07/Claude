@@ -56,7 +56,7 @@ A cena principal é `main.tscn`. Todo o conteúdo é montado por código a parti
 | Pausa | Esc / M | Start |
 
 ## Como a fase é feita
-O mapa está em `levels/alvorada.json` e é gerado por `tools/make_alvorada.py`. Cada caractere é uma célula de 48 px.
+O mapa (72 × 78 células) está em `levels/alvorada.json` e é gerado por `tools/make_alvorada.py`. Cada caractere é uma célula de 48 px.
 
 **Terreno**
 
@@ -70,33 +70,64 @@ O mapa está em `levels/alvorada.json` e é gerado por `tools/make_alvorada.py`.
 | `~` | água |
 | `X` | abismo |
 
-**Objetos**
+**Objetos de jogo**
 
 | Caractere | Objeto |
 |---|---|
 | `P` | início do jogador |
-| `N` | NPC |
-| `I` | dica |
+| `N` | NPC (Iara) |
+| `I` | placa de dica (texto em `hints`, pela posição `"x,y"`) |
 | `S` | estátua de salvamento |
-| `T` / `t` | árvores |
-| `R` | pedra |
-| `H` | casa |
-| `L` | poste |
 | `K` | baú |
-| `c` | perseguidor |
-| `s` | atirador |
-| `h` | escudeiro |
+| `c` / `s` / `h` | perseguidor / atirador / escudeiro |
 | `B` | chefe |
 | `A` / `F` / `V` | selos de Aqua, Faísca e Vento |
 | `D` | porta |
 
+**Cenário**
+
+| Caractere | Objeto | Caractere | Objeto |
+|---|---|---|---|
+| `H` | casa (6 modelos, na ordem) | `y` | boneco de neve |
+| `Q` | torre do relógio | `f` | fogueira |
+| `O` | torre com estandartes | `j` | tronco ou toco |
+| `W` | moinho | `b` | cerca |
+| `w` | poço | `u` | canoa |
+| `m` | feira | `p` | ponte quebrada (não bloqueia) |
+| `g` | quadro de avisos | `U` / `v` | pilar / pilar quebrado |
+| `q` | carroça | `r` | arco em ruínas |
+| `x` | caixas e barril | `e` | cristais e espinhos de gelo |
+| `n` | banco | `z` | árvore seca |
+| `L` | lampião | `o` / `d` | enfeites de neve / de relva (não bloqueiam) |
+| `T` / `t` | árvores | `k` | pedras ou toco pequeno |
+| `R` | pedra grande | | |
+
+Tamanho, colisão, luz e balanço de cada objeto ficam na tabela `PROPS` de `scripts/sheets.gd`. Para trocar a arte de um objeto, basta mudar a linha dele ali.
+
 Um shader pinta o terreno a partir de máscaras, com bordas irregulares, paredões nos abismos e água animada. Para criar uma fase nova, copie o script, desenhe o mapa em texto e rode `python3 tools/make_alvorada.py`.
+
+## Arte: de onde vem e como refazer
+Tudo fica em `assets/`. Para trocar uma imagem, substitua o arquivo mantendo o nome e o tamanho.
+
+| Arquivo | O que é | Como refazer |
+|---|---|---|
+| `terreno/*.webp` | neve, calçada, relva, gelo, paredão, água (512 px, emendam nos lados) | `python3 tools/make_texturas.py` |
+| `inverno.webp` | casas, árvores e objetos da v1 cobertos de neve (células de 320 px) | `python3 tools/make_inverno.py` |
+| `pecas.webp` | peças 3D: Iara, fogueira, ponte, pilares, selos… (células de 256 px) | `python tools/make_pecas.py pasta_temporaria` (precisa de `pip install bpy pillow`) |
+| `heroes`, `strikes`, `poderes`, `bestiario`, `beasts`… | arte da v1 | — |
+
+Os scripts de textura e neve precisam de `pip install numpy scipy pillow`. Nada disso é necessário para abrir e jogar.
+
+- **Chão:** `shaders/terrain.gdshader`. As cores da água, do abismo e da luz são os `uniform` do começo do arquivo.
+- **Luzes e clima:** `_light` e `_add_mood` em `scripts/main.gd`.
+- **Efeitos de golpe:** `fx_slash.gd` (rastro), `fx_burst.gd` (estilhaços), `impacto.gdshader` (clarão) e `hitstop` em `main.gd` (pausa no impacto).
 
 ## Testes
 ```
-godot --headless --path v2 res://tests/test.tscn
+godot --headless --path . res://tests/test.tscn
 ```
-São 39 verificações automáticas:
+São 43 verificações automáticas:
+- **Mapa:** placas com texto, só Aqua atravessa o rio, selos alcançáveis, porta fecha a arena.
 - **Movimento e golpes:** movimento, golpes, finalizador, golpe carregado, reações elementais.
 - **Terreno e dons:** água, salto, queda, planar.
 - **Ecos e porta:** ecos, porta, salvamento.
@@ -106,12 +137,12 @@ São 39 verificações automáticas:
 
 ## Exportar para a web
 ```
-godot --headless --path v2 --export-release "Web" ../build/web/index.html
+godot --headless --path . --export-release "Web" ../build/web/index.html
 ```
 A exportação usa a versão sem threads, que funciona no GitHub Pages. O resultado vai para `web/v2/`.
 
 ## Próximos passos sugeridos
 - Mais reinos: Vulcão, Templo dos Ventos etc., cada um com um mapa em texto e um chefe próprio.
-- Arte de chão em tiles e animações de ataque dos inimigos.
+- Animações de ataque dos inimigos (hoje cada um tem um desenho só).
 - Exportar para Android (APK/AAB) e iOS pelo próprio Godot.
 - Menu de mapa do mundo e progressão entre fases.

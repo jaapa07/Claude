@@ -41,6 +41,7 @@ var last_safe := Vector2.ZERO
 var clock := 0.0
 var frozen_input := false
 var body: Sprite2D
+var shadow: Sprite2D
 var used := {"finisher": false, "charged": false, "skill": false}
 
 func _ready() -> void:
@@ -51,6 +52,10 @@ func _ready() -> void:
 	sh.radius = 16
 	cs.shape = sh
 	add_child(cs)
+	shadow = Sprite2D.new()
+	shadow.region_enabled = true
+	shadow.z_index = -6
+	add_child(shadow)
 	body = Sprite2D.new()
 	body.texture = Sheets.tex("heroes")
 	body.region_enabled = true
@@ -111,6 +116,8 @@ func _physics_process(delta: float) -> void:
 		dir = Sheets.dir_of(aim)
 	elif velocity.length() > 30:
 		dir = Sheets.dir_of(velocity)
+	if velocity.length() > 60 and air.is_empty() and main.level.type_at(position) == Level.T.SNOW:
+		main.trail.step(global_position, velocity)
 	walk_t = walk_t + delta * 12.0 if velocity.length() > 30 and air.is_empty() else 0.0
 	_update_sprite()
 	queue_redraw()
@@ -198,6 +205,8 @@ func slash(k: int) -> void:
 	swing = {"act": k, "t": 0.0, "d": 0.26}
 	var a := aim
 	main.spawn_power(global_position + a * 60 + Vector2(0, -36), hero, k, 0.85, a.angle(), 0.3)
+	main.slash_fx(global_position + Vector2(0, -34), Game.HERO_COLORS[hero], a.angle(), 1.0 if k == 0 else -1.0)
+	velocity += a * 130.0
 	Sfx.play(["fxaqua", "fxfaisca", "fxvento"][hero], -8.0)
 	for e in enemies_in_arc(a, 130.0, 1.15):
 		e.take_hit(dmg(1.0), hero, global_position, _status())
@@ -235,6 +244,7 @@ func finisher() -> void:
 			main.clear_shots_cone(global_position, a, 300, 0.65)
 			for e in enemies_in_arc(a, 300.0, 0.65):
 				e.take_hit(dmg(1.6), 2, global_position, {"push": 150.0})
+	main.hitstop(70)
 	main.pop(global_position + Vector2(0, -150), FINISHERS[hero] + "!", Game.HERO_COLORS[hero])
 	Sfx.play("fxcombo", -5.0)
 
@@ -264,6 +274,8 @@ func charged() -> void:
 			main.clear_shots_near(global_position, 260)
 			for e in enemies_near(global_position, 265):
 				e.take_hit(dmg(1.8), 2, global_position, {"pull": 70.0})
+	main.hitstop(90)
+	main.burst(global_position + a * 40 + Vector2(0, -40), Game.HERO_COLORS[hero], Vector2.ZERO, 18, 1.4)
 	main.pop(global_position + Vector2(0, -150), CHARGED[hero] + "!", Game.HERO_COLORS[hero])
 	Sfx.play("fxtrinity", -4.0)
 	main.buzz(60)
@@ -398,6 +410,11 @@ func _update_sprite() -> void:
 		body.region_rect = Sheets.hero_region(hero, dir, poses[int(walk_t) % 8] if walk_t > 0 else 0)
 		body.scale = Vector2(0.78, 0.78)
 		body.offset = Vector2(0, -62)
+	shadow.texture = body.texture
+	shadow.region_rect = body.region_rect
+	shadow.offset = body.offset
+	main.cast_shadow(shadow, body.scale.x)
+	shadow.position = Vector2(-body.position.y * 0.6, 0)
 
 func _draw() -> void:
 	var lift: float = -body.position.y
