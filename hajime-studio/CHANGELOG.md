@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.6.1 · 2026-12-21
+- Kart Legends 3D ganhou o botão Jogar, com o link https://jaapa07.github.io/kart-legends-3d/ (conferido: o jogo abre e carrega sem erros).
+
 ## 2.6.0 · 2026-12-21
 - Versão em inglês do site. Botão **EN / PT** no topo (em telas bem estreitas, no menu ☰). A escolha fica salva no navegador, e `?lang=en` abre direto em inglês.
 - Textos da interface lado a lado no código (`L('pt', 'en')`, em `js/i18n.js`); textos de cada jogo, legendas das imagens, e-book e devlog em inglês em `data/en.json`. O que não tiver tradução aparece em português.

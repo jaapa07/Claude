@@ -21,10 +21,10 @@ Data: 16/12/2026. Todos os números abaixo saíram de execuções reais neste am
 | Celular | `#como-jogar-no-celular` lista os jogos com "Celular", 5 passos e um botão Jogar por jogo com versão online; link a partir da lista de celular | Passou |
 | Protótipos | The Abduction e Night Shift mostram a cena só na própria página, sem botão Jogar, em iframe isolado carregado ao clicar | Passou |
 | Rotas | 19 rotas com exatamente um `h1`; as 20 páginas `#id` com título certo; páginas `jogo/<id>/` com Open Graph, canonical e JSON-LD redirecionando para o app | Passou |
-| Dados | Links de jogar e de GitHub dos 21 jogos iguais a `data/games.json` (respeitando links escondidos) (31 links), com `rel="noopener"`; nenhum texto de nota, estrelas, downloads ou usuários | Passou |
+| Dados | Links de jogar e de GitHub dos 21 jogos iguais a `data/games.json` (respeitando links escondidos) (32 links), com `rel="noopener"`; nenhum texto de nota, estrelas, downloads ou usuários | Passou |
 | Imagens | 326 imagens em 22 páginas carregam e têm `width` e `height`; galeria abre, navega com setas e fecha com Esc | Passou |
 | Busca | Ctrl+K e `/` abrem; "ruinas" acha *Kai e as Ruínas do Norte* e *Ecos da Ruína* (sem acento e sem plural); termo sem resultado mostra ajuda; histórico salvo | Passou |
-| Filtros | Contagens reais (RPG = 5; RPG + Celular = 4); filtros vão para a URL e reabrem pelo link; saem da URL ao navegar; "Jogar agora" lista 10 jogos e limpar mantém o recorte; grade ou lista persiste | Passou |
+| Filtros | Contagens reais (RPG = 5; RPG + Celular = 4); filtros vão para a URL e reabrem pelo link; saem da URL ao navegar; "Jogar agora" lista 11 jogos e limpar mantém o recorte; grade ou lista persiste | Passou |
 | Biblioteca | Favoritos antigos (`jogos-fav`) migrados; favorito, lista para testar e recentes persistem após recarregar; `localStorage` corrompido não quebra nada | Passou |
 | Recursos | Jogo aleatório, modo vitrine, comparar dois jogos, diálogo de compartilhar com link do X | Passou |
 | Movimento | Carrossel troca e pausa; com "reduzir movimento" não gira sozinho em 8 s | Passou |
