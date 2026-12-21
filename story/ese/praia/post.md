@@ -21,7 +21,7 @@ Mais tranquilo? Sim. E mais branquelo: ninguém ia ter marquinha de biquíni pra
 A praia faz falta: é o único lugar onde todo mundo sofre junto no mesmo sol, pagando quinze reais num milho. 🌽
 
 💬 Praia ou piscina? Comenta aí!
-🔔 Segue pra mais "E se…"
+🔔 EP 14: E se o Neymar não existisse? Segue pra não perder!
 
 #esese #praia #verao #humor #brasil #shorts
 

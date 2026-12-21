@@ -55,7 +55,7 @@ const smokeN = 60, smG = new THREE.BufferGeometry(), smP = new Float32Array(smok
 const dotTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
 const smoke = new THREE.Points(smG, new THREE.PointsMaterial({ color: '#cfcfcf', size: 0.9, map: dotTex, transparent: true, depthWrite: false, opacity: 0.6 })); pool.add(smoke);
 const smokeAt = t => { for (let i = 0; i < smokeN; i++) { const k = ((t * 0.4 + i / smokeN) % 1); smP.set([7.5 + Math.sin(i * 7 + t) * 0.3 * k * 3, 0.9 + k * 4, 1.6 + Math.cos(i * 3) * 0.3 * k * 3], i * 3); } smG.attributes.position.needsUpdate = true; };
-S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'SIGA PRA MAIS E SE…';
+S.LABELS.comment = 'COMENTE ABAIXO'; S.LABELS.follow = 'EP 14: E SE O NEYMAR NÃO EXISTISSE?';
 
 const Ls = i => T.lines[i].start, Le = i => T.lines[i].end;
 const bare = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');

@@ -1,0 +1,116 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "oitenta@15",
+   "level": 0.7
+  },
+  {
+   "at": "ouro@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "Neymar@0",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "existisse@0 + 0.8",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "macarrão@1",
+   "type": "sting",
+   "vol": 0.45
+  },
+  {
+   "at": "rolar@3",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "vento@3",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "222@5",
+   "type": "sting",
+   "vol": 0.45
+  },
+  {
+   "at": "pão@5",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "craque@7",
+   "type": "hit",
+   "vol": 0.45
+  },
+  {
+   "at": "todo@7",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "Onze@9",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "goleiro@9",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "vazio@11",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "sobrar@11",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "técnico@13",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "gato@13",
+   "type": "meow",
+   "vol": 0.6
+  },
+  {
+   "at": "faltar@15",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "ouro@17",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "chorar@17",
+   "type": "sting",
+   "vol": 0.4
+  }
+ ]
+}

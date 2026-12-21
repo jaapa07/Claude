@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se o Neymar não existisse?",
+   "key": {
+    "Neymar": "yellow"
+   },
+   "say": "E se o Neimar não existisse?",
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: os barbeiros iam trabalhar bem menos. Em 2018, um monte de criança pediu cabelo de macarrão instantâneo.",
+   "key": {
+    "barbeiros": "yellow",
+    "macarrão": "yellow"
+   },
+   "say": "Primeira coisa: os barbeiros iam trabalhar bem menos. Em dois mil e dezoito, um monte de criança pediu cabelo de macarrão instantâneo."
+  },
+  {
+   "v": "f",
+   "text": "E a pelada na rua?",
+   "key": {
+    "pelada": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ser mais rápida. Ninguém ia rolar cinco vezes no chão por causa de um vento lateral.",
+   "key": {
+    "rolar": "yellow",
+    "vento": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o time de Paris?",
+   "key": {
+    "Paris?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Economizava 222 milhões de euros. Dava pra comprar pão francês pro resto da vida.",
+   "key": {
+    "milhões": "green",
+    "pão": "yellow"
+   },
+   "say": "Economizava duzentos e vinte e dois milhões de euros. Dava pra comprar pão francês pro resto da vida."
+  },
+  {
+   "v": "f",
+   "text": "E a discussão no bar?",
+   "key": {
+    "bar?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabava às oito da noite. Sem craque contra cai-cai, todo mundo ia pra casa cedo.",
+   "key": {
+    "craque": "green",
+    "cai-cai,": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a camisa dez da Seleção?",
+   "key": {
+    "dez": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ser decidida no par ou ímpar. Onze jogadores, três horas de reunião, e o goleiro ganhava.",
+   "key": {
+    "ímpar.": "yellow",
+    "goleiro": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os comerciais de TV?",
+   "key": {
+    "comerciais": "yellow"
+   },
+   "say": "E os comerciais de tevê?"
+  },
+  {
+   "v": "m",
+   "text": "O intervalo ia ficar vazio. Só ia sobrar geladeira em promoção.",
+   "key": {
+    "vazio.": "red",
+    "geladeira": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quando o Brasil perdesse a Copa?",
+   "key": {
+    "perdesse": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "A gente ia ter que achar outro culpado. Provavelmente o técnico. Ou o gato.",
+   "key": {
+    "culpado.": "red",
+    "gato.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então ia ser mais tranquilo?",
+   "key": {
+    "tranquilo?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia. Só que iam faltar oitenta gols na conta da Seleção. Em jogo oficial, ninguém fez mais do que ele.",
+   "key": {
+    "oitenta": "yellow",
+    "ninguém": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Oitenta?",
+   "key": {
+    "Oitenta?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Oitenta. E o pênalti do ouro olímpico no Maracanã, que fez até quem reclama dele chorar abraçado com o vizinho.",
+   "key": {
+    "ouro": "yellow",
+    "chorar": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Ele é craque ou cai-cai? Comenta aí!",
+   "key": {
+    "craque": "green",
+    "cai-cai?": "red"
+   }
+  }
+ ]
+}
