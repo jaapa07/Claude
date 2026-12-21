@@ -802,7 +802,7 @@ func mostrar_combo(n: int) -> void:
 func _combo() -> void:
 	combo_lbl = _label("", cinzel, 28, OURO_CLARO)
 	combo_lbl.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	combo_lbl.position = Vector2(-330, -60)
+	combo_lbl.position = Vector2(-330, 30)
 	combo_lbl.size = Vector2(300, 50)
 	combo_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	combo_lbl.add_theme_constant_override("outline_size", 8)
