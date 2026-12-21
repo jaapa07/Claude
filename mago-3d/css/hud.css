@@ -1,0 +1,66 @@
+/* Interface do RPG Arcano: painéis azul-noite com moldura dourada dupla. */
+:root{color-scheme:dark;--gold:#e9b955;--gold-d:#8a6424;--gold-l:#ffe7a6;--navy:#12173a;--navy2:#1c2456;--ink:#f3ecff;--hp1:#ff6a48;--hp2:#c8281c;--mp1:#6fd0ff;--mp2:#1f6fe0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0d0b1c;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.hud{position:fixed;pointer-events:none;z-index:2;transition:opacity .4s}
+body:not(.playing) .hud{opacity:0;pointer-events:none!important}
+.frame{background:linear-gradient(180deg,rgba(28,36,86,.92),rgba(14,17,44,.92));border:2px solid var(--gold);border-radius:14px;box-shadow:0 0 0 2px #0b0d22,0 0 0 3px var(--gold-d),inset 0 1px 0 rgba(255,231,166,.35),inset 0 0 18px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.45)}
+.frame::before,.frame::after{content:"";position:absolute;width:9px;height:9px;background:var(--gold-l);transform:rotate(45deg);top:-6px;box-shadow:0 0 6px rgba(255,210,120,.8)}
+.frame::before{left:14px}.frame::after{right:14px}
+/* jogador */
+#me{top:14px;left:14px;display:flex;gap:12px;align-items:center;padding:9px 16px 9px 9px}
+#me .pic{width:62px;height:62px;border-radius:50%;border:3px solid var(--gold);background:radial-gradient(circle at 50% 38%,#4a3596,#140f2e);overflow:hidden;flex:none;position:relative;box-shadow:0 0 0 2px #0b0d22,0 0 12px rgba(120,90,255,.5)}
+#me .pic svg{position:absolute;inset:0}
+#me .lv{position:absolute;bottom:-3px;left:-6px;font:800 11px/1 Cinzel,serif;background:linear-gradient(#2a2f70,#151a44);border:2px solid var(--gold);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;color:var(--gold-l);text-align:center}
+#me b{display:block;font:800 16px/1.2 Cinzel,serif;color:#fff;letter-spacing:.04em;text-shadow:0 2px 2px #000}
+.bar{width:min(200px,36vw);height:14px;border-radius:8px;background:#070818;border:1px solid #000;box-shadow:0 0 0 1px var(--gold-d);overflow:hidden;margin-top:5px;position:relative}
+.bar i{display:block;height:100%;border-radius:8px;transition:width .15s;position:relative}
+.bar i::after{content:"";position:absolute;inset:1px 2px auto;height:40%;border-radius:6px;background:rgba(255,255,255,.35)}
+#hp i{background:linear-gradient(var(--hp1),var(--hp2))}
+#mp i{background:linear-gradient(var(--mp1),var(--mp2))}
+.bar span{position:absolute;inset:0;font:800 10px/14px Nunito;text-align:center;color:#fff;text-shadow:0 1px 2px #000}
+/* minimapa */
+#map{top:14px;right:14px;width:164px;height:164px;border-radius:50%;padding:0;overflow:visible;border:4px solid var(--gold)}
+#map::before,#map::after{display:none}
+#map canvas{width:100%;height:100%;display:block;border-radius:50%}
+#map .n{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);font:800 12px/1 Cinzel,serif;color:var(--gold-l);background:#151a44;border:2px solid var(--gold);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+/* barra de magias */
+#skills{bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:10px 12px;pointer-events:auto}
+.sk{position:relative;width:62px;height:62px;border-radius:12px;border:2px solid var(--gold);background:#0f1230;padding:0;cursor:pointer;overflow:hidden;color:#fff;box-shadow:0 0 0 2px #0b0d22,inset 0 0 12px rgba(0,0,0,.6)}
+.sk:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sk svg{width:100%;height:100%;display:block}
+.sk .k{position:absolute;left:4px;top:2px;font:800 12px Cinzel,serif;color:var(--gold-l);text-shadow:0 1px 2px #000}
+.sk .c{position:absolute;right:4px;bottom:2px;font:800 11px Nunito;color:#bfe6ff;text-shadow:0 1px 2px #000}
+.sk .cd{position:absolute;inset:0;background:conic-gradient(rgba(5,3,15,.78) calc(var(--p,0)*1turn),transparent 0)}
+.sk .t{position:absolute;inset:0;display:grid;place-items:center;font:800 18px Cinzel,serif;color:#fff;text-shadow:0 0 6px #000}
+.sk.no{filter:grayscale(.75) brightness(.65)}
+.sk.fire{border-color:#ff9a3a}.sk.ice{border-color:#62d6ff}.sk.sh{border-color:#b48cff}
+.sk.on{box-shadow:0 0 0 2px #0b0d22,0 0 16px currentColor}
+/* ajuda */
+#tip{bottom:16px;left:14px;padding:10px 14px;font-size:13px;line-height:1.75;max-width:270px}
+#tip kbd{font:800 11px Nunito;background:linear-gradient(#2e3a8a,#1b2260);border:1px solid var(--gold);border-radius:5px;padding:0 6px;color:var(--gold-l)}
+#spellName{top:21%;left:50%;transform:translateX(-50%);font:800 24px Cinzel,serif;color:#fff;text-shadow:0 0 14px var(--c,#5cc8ff),0 2px 4px #000;opacity:0;transition:opacity .3s}
+.dmg{position:fixed;font:800 24px Cinzel,serif;color:#fff;-webkit-text-stroke:1px rgba(0,0,0,.5);text-shadow:0 0 10px var(--c),0 2px 3px #000;pointer-events:none;z-index:3;transform:translate(-50%,-50%);white-space:nowrap}
+#perf{top:190px;right:14px;padding:8px 12px;font:700 12px/1.5 ui-monospace,monospace;display:none}
+#perf.on{display:block}
+/* tela inicial */
+#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;background:linear-gradient(90deg,rgba(9,8,28,.94),rgba(22,18,60,.7) 36%,rgba(0,0,0,0) 60%);transition:opacity .5s}
+#start.hide{opacity:0;pointer-events:none}
+#start .box{text-align:left;padding:24px clamp(20px,6vw,80px);max-width:600px}
+#start h1{font:800 clamp(36px,7vw,60px)/1.05 Cinzel,serif;margin:0 0 10px;background:linear-gradient(#fff6d6,#e9b955 60%,#a8722a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2a1a05) drop-shadow(0 0 18px rgba(120,80,255,.6))}
+#start p{margin:0 0 20px;color:#dcd2ff;font-size:16px}
+#play{font:800 20px Cinzel,serif;color:#1a1033;background:linear-gradient(#ffe7a6,#e9b955);border:2px solid #fff1c4;border-radius:40px;padding:12px 46px;cursor:pointer;box-shadow:0 0 0 3px #3a2a08,0 0 30px rgba(233,185,85,.55);min-height:48px}
+#play:disabled{filter:grayscale(1);opacity:.6;cursor:wait}
+#play:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#load{margin-top:14px;font-size:13px;color:#b5a8e6;min-height:20px}
+#keys{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font-size:13px;color:#cfc3f5}
+#keys kbd{font:800 11px Nunito;background:#2a2150;border:1px solid var(--gold-d);border-radius:5px;padding:1px 6px;color:#ffe6b0}
+@media (max-aspect-ratio:23/20){#start{align-items:flex-end;background:linear-gradient(0deg,rgba(9,8,28,.95),rgba(22,18,60,.7) 45%,rgba(0,0,0,0) 70%)}#start .box{text-align:center;margin:0 auto}#keys{justify-content:center}}
+/* toque */
+#joy{left:22px;bottom:118px;width:132px;height:132px;border-radius:50%;background:rgba(20,24,60,.45);border:2px solid rgba(233,185,85,.7);pointer-events:auto;display:none;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9b7bff,#4b2aa8);border:2px solid var(--gold)}
+#jump{right:22px;bottom:118px;width:76px;height:76px;border-radius:50%;pointer-events:auto;display:none;font:800 13px Cinzel,serif;color:#fff;background:radial-gradient(circle at 40% 35%,#6a4dd6,#2a1870);border:2px solid var(--gold)}
+@media (pointer:coarse){#joy,#jump{display:block}#tip{display:none}}
+@media (max-width:600px){#map{width:100px;height:100px}.sk{width:52px;height:52px}#me .pic{width:48px;height:48px}#me b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#start,.bar i,.hud{transition:none}}
