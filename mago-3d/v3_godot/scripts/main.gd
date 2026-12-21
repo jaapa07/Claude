@@ -15,6 +15,7 @@ const CONQUISTAS := [
 	{"id": "fraqueza", "nome": "Ponto Fraco", "desc": "Acerte 10 criaturas com a fraqueza delas.", "xp": 25},
 	{"id": "cacador", "nome": "Caçador do Véu", "desc": "Derrote 15 criaturas.", "xp": 40},
 	{"id": "combo10", "nome": "Ritmo Arcano", "desc": "Chegue a um combo de 10.", "xp": 25},
+	{"id": "esquivas", "nome": "Passo do Véu", "desc": "Faça 5 esquivas perfeitas.", "xp": 30},
 	{"id": "convergencia", "nome": "Convergência", "desc": "Use a magia da Tríade.", "xp": 20},
 	{"id": "guardiao", "nome": "Porta Fechada", "desc": "Vença o Guardião do Véu.", "xp": 80},
 ]
@@ -34,6 +35,8 @@ var stats := {"magias": 0, "fraquezas": 0, "abates": 0, "combo_max": 0}
 var combo := 0
 var _combo_t := 0.0
 var _salvar_t := 60.0
+var som: Som
+var _perfeita := false
 var _despertar_pendente := false
 var continuando := false
 ## O que o mago já aprendeu: fusões feitas, reações do mundo e crônicas das missões.
@@ -45,6 +48,9 @@ var _espera_renascer := 0.0
 
 
 func _ready() -> void:
+	som = Som.new()
+	som.name = "Som"
+	add_child(som)
 	visual = VisualRPGArcano.new()
 	visual.name = "Visual"
 	visual.profundidade_de_campo = false  # em 3ª pessoa o desfoque atrapalha a leitura do mapa
@@ -67,6 +73,7 @@ func _ready() -> void:
 	camera.alvo = jogador
 	add_child(camera)
 	camera.iniciar(jogador.global_position, jogador.yaw)
+	som.ouvinte = jogador
 	magias = Magias.new()
 	magias.mundo = mundo
 	magias.jogador = jogador
@@ -113,6 +120,10 @@ func _ready() -> void:
 	hud.despertar.connect(despertar)
 	hud.sensibilidade_mudou.connect(func(x: float):
 		camera.sensibilidade = x
+		_salvar_opcoes())
+	hud.volume_mudou.connect(func(musica: float, efeitos: float):
+		som.vol_musica = musica
+		som.vol_efeitos = efeitos
 		_salvar_opcoes())
 	hud.apagar_progresso.connect(func(): DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQUIVO)))
 	missoes.mudou.connect(_missoes_mudaram)
@@ -209,6 +220,8 @@ func _iniciar_partida() -> void:
 	_aplicar_elementos()
 	jogando = true
 	inimigos.ativo = true
+	magias.marcar = true
+	som.iniciar_musica()
 	camera.vitrine = false
 	camera.yaw = jogador.yaw + PI
 	hud.comecar()
@@ -261,6 +274,7 @@ func lancar(i: int) -> void:
 	var d: Dictionary = magias.dados[i]
 	if d.get("bloqueado", false):
 		hud.aviso("%s: desperta no nível %d" % [d["nome"], d["nivel"]], Color("c8c8e0"))
+		Som.tocar("negado")
 		return
 	var s := magias.lancar(i)
 	if not s.is_empty():
@@ -269,6 +283,45 @@ func lancar(i: int) -> void:
 		_conquistar("faisca")
 		if s["vis"] == "triade":
 			_conquistar("convergencia")
+	elif jogador.morto <= 0 and jogador.recargas[i] <= 0 and jogador.mp < d["custo"]:
+		hud.aviso("Mana insuficiente. Derrote criaturas para recuperar mais rápido.", Color("8fd0ff"))
+		Som.tocar("negado")
+
+
+func esquivar() -> void:
+	if not jogando or hud.despertar_aberto() or not jogador.esquivar():
+		return
+	_perfeita = false
+	var c := jogador.global_position
+	magias.choque(c + Vector3(0, 0.15, 0), Color("8fe9ff"), 1.4, 0.3)
+	for k in 4:  # rastro de luz
+		get_tree().create_timer(0.06 * k).timeout.connect(func(): magias.explosao(jogador.global_position + Vector3(0, 0.9, 0), 12, [Color("8fe9ff"), Color("b9a0ff"), Color.WHITE], 1.0, 0.28, 0.45, 0.0, 2.0))
+
+
+## Um golpe passou pelo mago durante o arranco: recompensa e câmera lenta por um instante.
+func _esquiva_perfeita() -> void:
+	if _perfeita:
+		return
+	_perfeita = true
+	jogador.mp = minf(100.0, jogador.mp + 15.0)
+	jogador.esquiva_cd = minf(jogador.esquiva_cd, 0.5)
+	numeros.mostrar(jogador.global_position + Vector3(0, 2.4, 0), "Esquiva perfeita! +15 mana", Color("8fe9ff"), true)
+	Som.tocar("esquiva_perfeita")
+	stats["esquivas"] = int(stats.get("esquivas", 0)) + 1
+	if stats["esquivas"] >= 5:
+		_conquistar("esquivas")
+	camera_lenta(0.35, 0.3)
+
+
+## Desacelera o jogo por `seg` segundos reais.
+func camera_lenta(ritmo: float, seg: float) -> void:
+	Engine.time_scale = ritmo
+	await get_tree().create_timer(seg, true, false, true).timeout
+	Engine.time_scale = 1.0
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 
 
 func _acertou(b: Node3D, dano: int, crit: bool, s: Dictionary, mult: float) -> void:
@@ -286,6 +339,7 @@ func _acertou(b: Node3D, dano: int, crit: bool, s: Dictionary, mult: float) -> v
 			cor = Color("9a9ab0")
 	var y := 2.4 if b is Boneco else float((b as Inimigo).d["voo"]) * float((b as Inimigo).d.get("escala", 1.0)) + 1.4
 	numeros.mostrar(b.global_position + Vector3(0, y, 0), texto, cor, crit or mult > 1.0)
+	Som.tocar("fraco" if mult > 1.0 else "acerto", -4.0 if mult > 1.0 else -8.0, 0.08)
 	# combo: acertos seguidos rendem mais experiência
 	combo += 1
 	_combo_t = 2.5
@@ -322,6 +376,8 @@ func _inimigo_derrotado(i: Inimigo) -> void:
 		"ondina":
 			missoes.contar("ondinas")
 		"guardiao":
+			camera_lenta(0.25, 1.1)
+			camera.tremor = 1.0
 			missoes.contar("guardiao")
 			_conquistar("guardiao")
 
@@ -372,6 +428,7 @@ func _descoberta(_chave: String, titulo: String, texto: String) -> void:
 
 
 func _missao_concluida(m: Dictionary) -> void:
+	Som.tocar("missao", 0.0, 0.0)
 	hud.anunciar("Missão concluída", str(m["titulo"]), 3.0)
 	grimorio["cronicas"].append([m["titulo"], m["lore"]])
 	jogador.ganhar_xp(60)
@@ -466,6 +523,7 @@ func _atualizar_grimorio(abrir: bool) -> void:
 
 
 func _nivel_subiu(n: int) -> void:
+	Som.tocar("nivel", 0.0, 0.0)
 	hud.anunciar("Subiu de nível!", "Nível %d" % n, 2.2)
 	magias.efeito_nivel(jogador.global_position)
 	if jogando:
@@ -498,7 +556,7 @@ func _ler_progresso() -> Dictionary:
 func _salvar_opcoes() -> void:
 	var f := FileAccess.open(ARQUIVO_OPCOES, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"sensibilidade": camera.sensibilidade}))
+		f.store_string(JSON.stringify({"sensibilidade": camera.sensibilidade, "musica": som.vol_musica, "efeitos": som.vol_efeitos}))
 
 
 func _carregar_opcoes() -> void:
@@ -506,12 +564,18 @@ func _carregar_opcoes() -> void:
 		var d = JSON.parse_string(FileAccess.get_file_as_string(ARQUIVO_OPCOES))
 		if d is Dictionary:
 			camera.sensibilidade = clampf(float(d.get("sensibilidade", 1.0)), 0.3, 2.5)
+			som.vol_musica = clampf(float(d.get("musica", som.vol_musica)), 0.0, 1.0)
+			som.vol_efeitos = clampf(float(d.get("efeitos", som.vol_efeitos)), 0.0, 1.0)
 	hud.definir_sensibilidade(camera.sensibilidade)
+	hud.definir_volumes(som.vol_musica, som.vol_efeitos)
 
 
 ## Ponto de integração para inimigos e armadilhas.
 func dano_no_jogador(n: int, de: Vector3) -> void:
 	if not jogando:
+		return
+	if jogador.invulneravel() and jogador.morto <= 0:
+		_esquiva_perfeita()
 		return
 	if not jogador.receber_dano(n, de, magias.escudo_ativo()):
 		magias.absorver()
@@ -519,11 +583,13 @@ func dano_no_jogador(n: int, de: Vector3) -> void:
 	if jogador.cd_dano > 0.45:  # dano aplicado agora
 		numeros.mostrar(jogador.global_position + Vector3(0, 2.2, 0), "-%d" % n, Color("ff4a4a"))
 		hud.ferido()
+		Som.tocar("dano")
 		camera.tremor = maxf(camera.tremor, 0.3)
 
 
 func _derrotado() -> void:
 	hud.derrota(true)
+	Som.tocar("derrota", 0.0, 0.0)
 	_espera_renascer = 3.6
 
 
@@ -542,6 +608,8 @@ func _unhandled_input(e: InputEvent) -> void:
 				lancar(e.physical_keycode - KEY_1)
 			KEY_ENTER, KEY_KP_ENTER:
 				comecar()
+			KEY_F, KEY_C:
+				esquivar()
 			KEY_P:
 				hud.alternar_desempenho()
 			KEY_G:
@@ -562,6 +630,8 @@ func _unhandled_input(e: InputEvent) -> void:
 				if _arrasto["mov"] < 6:
 					lancar(0)
 				_arrasto = {}
+		elif e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
+			esquivar()
 		elif e.pressed and jogando and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 			camera.zoom(-1.0 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0)
 	elif e is InputEventMouseMotion and not _arrasto.is_empty():
@@ -608,6 +678,8 @@ func _acao_toque(acao: String) -> void:
 	match acao:
 		"pular":
 			jogador.pular()
+		"esquivar":
+			esquivar()
 		"grimorio":
 			if not hud.grimorio.visible:
 				alternar_grimorio()
@@ -655,4 +727,11 @@ func _process(dt: float) -> void:
 		_espera_renascer -= dt
 		if _espera_renascer <= 0:
 			_renascer()
+	som.combate = jogando and jogador.morto <= 0 and inimigos.em_combate()
+	camera.combate = som.combate
 	hud.atualizar(jogador, magias.dados, camera.yaw, dt)
+	var g := inimigos.guardiao
+	if g and is_instance_valid(g) and not g.morto and g.visto and g.global_position.distance_to(jogador.global_position) < 40.0:
+		hud.mostrar_chefe("%s · %s" % [g.d["nome"], Magias.ELEMENTOS[g.el]["elemento"]], g.hp / g.hp_max, Magias.ELEMENTOS[g.el]["cor"], "Fraqueza: " + _quem_vence(g.el), dt)
+	else:
+		hud.esconder_chefe()

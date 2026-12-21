@@ -10,6 +10,7 @@ signal grimorio_pedido
 signal continuar
 signal despertar(el: String)
 signal sensibilidade_mudou(v: float)
+signal volume_mudou(musica: float, efeitos: float)
 signal apagar_progresso
 
 const AZUL := Color("151a44")
@@ -66,11 +67,26 @@ var botao_opcoes: Button
 var sens_slider: HSlider
 var sens_valor: Label
 var titulo_capitulo := ""
+var botao_esquiva: Button
+var chefe: VBoxContainer
+var chefe_barra: ProgressBar
+var chefe_nome: Label
+var chefe_dica: Label
+var vol_musica: HSlider
+var vol_efeitos: HSlider
+
+
+## Fonte com o peso pedido (os arquivos são variáveis e, sem isto, abrem no traço mais fino).
+static func fonte(nome: String, peso: int) -> Font:
+	var f := FontVariation.new()
+	f.base_font = load("res://assets/fontes/%s.ttf" % nome)
+	f.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): peso}
+	return f
 
 
 func montar(info: Dictionary) -> void:
-	cinzel = load("res://assets/fontes/Cinzel.ttf")
-	nunito = load("res://assets/fontes/Nunito.ttf")
+	cinzel = fonte("Cinzel", 700)
+	nunito = fonte("Nunito", 650)
 	jogo = Control.new()
 	jogo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	jogo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -100,9 +116,13 @@ func montar(info: Dictionary) -> void:
 	botao_pulo.visible = false
 	botao_pulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	jogo.add_child(botao_pulo)
+	botao_esquiva = _botao_redondo("Esquiva", 17, Vector2(96, 96))
+	botao_esquiva.visible = false
+	botao_esquiva.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	jogo.add_child(botao_esquiva)
 	aviso_lbl = _label("", nunito, 21, Color.WHITE)
 	aviso_lbl.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	aviso_lbl.position = Vector2(-450, 100)
+	aviso_lbl.position = Vector2(-450, 112)
 	aviso_lbl.size = Vector2(900, 34)
 	aviso_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	aviso_lbl.add_theme_constant_override("outline_size", 6)
@@ -135,6 +155,7 @@ func montar(info: Dictionary) -> void:
 	_tela_inicial()
 	_grimorio()
 	_combo()
+	_chefe()
 	_opcoes()
 	_aviso_girar()
 
@@ -192,7 +213,7 @@ func _retrato() -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	p.add_child(h)
-	# retrato: recorte dos olhos do mago num círculo dourado
+	# retrato do mago num círculo dourado
 	var moldura := Panel.new()
 	moldura.custom_minimum_size = Vector2(66, 66)
 	var mc := StyleBoxFlat.new()
@@ -204,10 +225,7 @@ func _retrato() -> void:
 	moldura.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	h.add_child(moldura)
 	var rosto := TextureRect.new()
-	var at := AtlasTexture.new()
-	at.atlas = load("res://assets/texturas/rosto_piscando.png")
-	at.region = Rect2(330, 330, 360, 360)  # olhos/nariz (lado frontal da textura do rosto)
-	rosto.texture = at
+	rosto.texture = load("res://assets/texturas/retrato.png")  # foto do próprio modelo (testes/retrato.gd)
 	rosto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	rosto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	rosto.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -303,7 +321,10 @@ func definir_magias(magias: Array) -> void:
 	p.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	p.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	p.position = Vector2(-170, -104)
+	p.offset_left = 0
+	p.offset_right = 0
+	p.offset_top = -16
+	p.offset_bottom = -16
 	jogo.add_child(p)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
@@ -391,7 +412,7 @@ func _ajuda() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 2)
 	p.add_child(v)
-	for linha in ["[WASD] andar   [Shift] correr", "[Espaço] pular", "[1]–[5] ou clique: magias", "Dois elementos em seguida: fusão", "Arraste: girar câmera · roda: zoom", "[G] grimório   [P] desempenho"]:
+	for linha in ["[WASD] andar   [Shift] correr", "[Espaço] pular   [F] esquivar", "[1]–[5] ou clique: magias", "Dois elementos em seguida: fusão", "Arraste: girar câmera · roda: zoom", "[G] grimório   [P] desempenho"]:
 		v.add_child(_label(linha, nunito, 14, Color("e8eaff")))
 
 
@@ -461,7 +482,9 @@ func _tela_inicial() -> void:
 		desc.custom_minimum_size = Vector2(142, 0)
 		cv.add_child(desc)
 		var chave: String = el
-		c.pressed.connect(func(): escolher(chave))
+		c.pressed.connect(func():
+			Som.tocar("clique")
+			escolher(chave))
 		h.add_child(c)
 		cartas[el] = c
 		c.set_meta("cv", cv)
@@ -477,22 +500,24 @@ func _tela_inicial() -> void:
 	var b := Button.new()
 	botao_jogar = b
 	b.text = "Começar a jornada"
-	b.custom_minimum_size = Vector2(250, 56)
+	b.custom_minimum_size = Vector2(300, 56)
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_override("font", cinzel)
 	b.add_theme_font_size_override("font_size", 24)
 	b.add_theme_color_override("font_color", Color("1a1030"))
-	b.add_theme_color_override("font_disabled_color", Color("5a5470"))
+	b.add_theme_color_override("font_disabled_color", Color("d8d2ea"))
 	for estado in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var st := StyleBoxFlat.new()
-		st.bg_color = OURO if estado in ["normal", "focus", "pressed"] else (OURO_CLARO if estado == "hover" else Color("6a6250"))
+		st.bg_color = OURO if estado in ["normal", "focus", "pressed"] else (OURO_CLARO if estado == "hover" else Color("3a3560"))
 		st.set_corner_radius_all(28)
 		st.border_color = Color("fff3cf")
 		st.set_border_width_all(2)
 		b.add_theme_stylebox_override(estado, st)
-	b.pressed.connect(func(): jogar.emit())
+	b.pressed.connect(func():
+		Som.tocar("clique")
+		jogar.emit())
 	hb.add_child(b)
-	var dica := _label("Teclado: WASD andar · 1–4 magias · G grimório\nCelular: joystick à esquerda, arraste à direita", nunito, 14, Color("aab3e8"))
+	var dica := _label("Teclado: WASD andar · 1–5 magias · F esquivar · G grimório\nCelular: joystick à esquerda, arraste à direita", nunito, 14, Color("aab3e8"))
 	dica.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hb.add_child(dica)
 	_atualizar_escolha()
@@ -545,6 +570,7 @@ func linhagem_escolhida(L: Dictionary) -> void:
 
 func _botao_redondo(texto: String, tam: int, minimo: Vector2) -> Button:
 	var b := Button.new()
+	b.pressed.connect(func(): Som.tocar("clique"))
 	b.text = texto
 	b.custom_minimum_size = minimo
 	b.size = minimo
@@ -664,6 +690,7 @@ func ativar_toque() -> void:
 	modo_toque = true
 	toque.visible = true
 	botao_pulo.visible = true
+	botao_esquiva.visible = true
 	ajuda_painel.visible = false
 	botao_grimorio.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	botao_opcoes.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -682,6 +709,8 @@ func acao_toque(pos: Vector2) -> String:
 			return "m%d" % i
 	if botao_pulo.visible and botao_pulo.get_global_rect().grow(10).has_point(pos):
 		return "pular"
+	if botao_esquiva.visible and botao_esquiva.get_global_rect().grow(8).has_point(pos):
+		return "esquivar"
 	if botao_grimorio.get_global_rect().grow(8).has_point(pos):
 		return "grimorio"
 	if botao_opcoes.get_global_rect().grow(8).has_point(pos):
@@ -694,7 +723,8 @@ func _posicionar_toque(tela: Vector2) -> void:
 		barra.scale = Vector2.ONE * 1.3
 		barra.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		barra.position = tela - barra.size * 1.3 - Vector2(24, 20)
-		botao_pulo.position = Vector2(tela.x - 104 - 40, barra.position.y - 104 - 22)
+		botao_pulo.position = Vector2(tela.x - 104 - 30, barra.position.y - 104 - 18)
+		botao_esquiva.position = botao_pulo.position + Vector2(-96 - 18, 8)
 
 
 # ------------------------------------------------------------ despertar, combo e opções
@@ -702,6 +732,7 @@ func _posicionar_toque(tela: Vector2) -> void:
 func mostrar_despertar(atuais: Array, nivel: int) -> void:
 	if painel_despertar:
 		painel_despertar.queue_free()
+	_faixa_t = 0.0
 	var fundo := ColorRect.new()
 	fundo.color = Color(0.02, 0.02, 0.08, 0.72)
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -709,7 +740,7 @@ func mostrar_despertar(atuais: Array, nivel: int) -> void:
 	painel_despertar = fundo
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_CENTER)
-	v.position = Vector2(-380, -230)
+	v.position = Vector2(-380, -250)
 	v.custom_minimum_size = Vector2(760, 0)
 	v.add_theme_constant_override("separation", 12)
 	fundo.add_child(v)
@@ -736,7 +767,7 @@ func mostrar_despertar(atuais: Array, nivel: int) -> void:
 			res = Magias.TRIADES[Magias.chave_de(atuais[0], atuais[1], el)]
 			nome_res = "Tríade: " + str(res["nome"])
 		var c := Button.new()
-		c.custom_minimum_size = Vector2(230, 250)
+		c.custom_minimum_size = Vector2(230, 300)
 		c.focus_mode = Control.FOCUS_NONE
 		for estado in ["normal", "hover", "pressed"]:
 			var st := StyleBoxFlat.new()
@@ -775,6 +806,7 @@ func mostrar_despertar(atuais: Array, nivel: int) -> void:
 			cv.add_child(l)
 		var chave: String = el
 		c.pressed.connect(func():
+			Som.tocar("clique")
 			painel_despertar.queue_free()
 			painel_despertar = null
 			despertar.emit(chave))
@@ -824,7 +856,7 @@ func _opcoes() -> void:
 	opcoes.add_theme_stylebox_override("panel", st)
 	opcoes.set_anchors_preset(Control.PRESET_CENTER)
 	opcoes.custom_minimum_size = Vector2(520, 0)
-	opcoes.position = Vector2(-260, -150)
+	opcoes.position = Vector2(-260, -230)
 	opcoes.visible = false
 	add_child(opcoes)
 	var v := VBoxContainer.new()
@@ -845,16 +877,14 @@ func _opcoes() -> void:
 	sens_slider.value = 1.0
 	sens_slider.custom_minimum_size = Vector2(0, 40)
 	sens_slider.focus_mode = Control.FOCUS_NONE
-	var grab := StyleBoxFlat.new()
-	grab.bg_color = OURO
-	grab.content_margin_top = 8
-	grab.content_margin_bottom = 8
-	sens_slider.add_theme_stylebox_override("slider", grab)
+	_estilo_slider(sens_slider)
 	sens_slider.value_changed.connect(func(x: float):
 		sens_valor.text = ("%.1f" % x).replace(".", ",")
 		sensibilidade_mudou.emit(x))
 	v.add_child(sens_slider)
 	v.add_child(_label("Arraste o mouse ou o dedo para girar. Mais alto = gira mais rápido.", nunito, 14, Color("aab3e8")))
+	vol_musica = _volume(v, "Música")
+	vol_efeitos = _volume(v, "Efeitos")
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	v.add_child(hb)
@@ -866,6 +896,92 @@ func _opcoes() -> void:
 		apagar_progresso.emit()
 		apagar.text = "Progresso apagado")
 	hb.add_child(apagar)
+
+
+func _estilo_slider(s: HSlider) -> void:
+	for par in [["slider", Color("3a3560")], ["grabber_area", OURO], ["grabber_area_highlight", OURO_CLARO]]:
+		var st := StyleBoxFlat.new()
+		st.bg_color = par[1]
+		st.set_corner_radius_all(6)
+		st.content_margin_top = 6
+		st.content_margin_bottom = 6
+		s.add_theme_stylebox_override(par[0], st)
+	# bolinha grande, fácil de pegar com o dedo
+	var img := Image.create(34, 34, false, Image.FORMAT_RGBA8)
+	for y in 34:
+		for x in 34:
+			var d := Vector2(x - 16.5, y - 16.5).length()
+			img.set_pixel(x, y, Color(Color("fff3cf") if d < 12.0 else Color("8a5a10"), clampf(16.0 - d, 0.0, 1.0)))
+	var tx := ImageTexture.create_from_image(img)
+	for n in ["grabber", "grabber_highlight", "grabber_disabled"]:
+		s.add_theme_icon_override(n, tx)
+
+
+func _volume(pai: Control, texto: String) -> HSlider:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 16)
+	pai.add_child(h)
+	var l := _label(texto, nunito, 18, Color("dfe4ff"))
+	l.custom_minimum_size = Vector2(90, 0)
+	h.add_child(l)
+	var s := HSlider.new()
+	s.max_value = 1.0
+	s.step = 0.05
+	s.custom_minimum_size = Vector2(0, 40)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.focus_mode = Control.FOCUS_NONE
+	_estilo_slider(s)
+	s.value_changed.connect(func(_x: float):
+		volume_mudou.emit(vol_musica.value, vol_efeitos.value)
+		if s == vol_efeitos:
+			Som.tocar("essencia"))
+	h.add_child(s)
+	return s
+
+
+func definir_volumes(musica: float, efeitos: float) -> void:
+	vol_musica.set_value_no_signal(musica)
+	vol_efeitos.set_value_no_signal(efeitos)
+
+
+# ------------------------------------------------------------ chefe
+func _chefe() -> void:
+	chefe = VBoxContainer.new()
+	chefe.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	chefe.offset_left = -200
+	chefe.offset_right = 200
+	chefe.offset_top = 10
+	chefe.add_theme_constant_override("separation", 2)
+	chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chefe.visible = false
+	jogo.add_child(chefe)
+	chefe_nome = _label("", cinzel, 21, Color("fff3cf"))
+	chefe_barra = _barra(Color("9a5cf0"), Color("d8c0ff"), 16)
+	chefe_barra.max_value = 1.0
+	chefe_barra.step = 0.001
+	chefe_dica = _label("", nunito, 15, Color("fff3cf"))
+	chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	chefe_dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for l in [chefe_nome, chefe_dica]:
+		l.add_theme_constant_override("outline_size", 9)
+		l.add_theme_color_override("font_outline_color", Color(AZUL, 0.95))
+	for c in [chefe_nome, chefe_barra, chefe_dica]:
+		chefe.add_child(c)
+
+
+func mostrar_chefe(nome: String, vida: float, cor: Color, dica: String, dt: float) -> void:
+	if not chefe.visible:
+		chefe.visible = true
+		chefe_barra.value = vida
+		Som.tocar("guardiao_ruge", 0.0, 0.0)
+	chefe_nome.text = nome
+	chefe_dica.text = dica
+	chefe_barra.value = lerpf(chefe_barra.value, vida, 1.0 - exp(-8.0 * dt))
+	(chefe_barra.get_theme_stylebox("fill") as StyleBoxFlat).bg_color = cor
+
+
+func esconder_chefe() -> void:
+	chefe.visible = false
 
 
 func definir_sensibilidade(x: float) -> void:

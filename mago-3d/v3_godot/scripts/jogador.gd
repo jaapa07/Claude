@@ -10,6 +10,9 @@ const ANDAR := 4.4
 const CORRER := 8.5
 const PULO := 7.0
 const GRAVIDADE := 20.0
+const ESQUIVA_VEL := 17.0
+const ESQUIVA_DUR := 0.26
+const ESQUIVA_CD := 1.1
 
 var mundo: Mundo
 var yaw := 0.0
@@ -23,6 +26,11 @@ var morto := 0.0
 var cd_dano := 0.0
 var calmo := 0.0
 var correndo := false
+## Esquiva: arranco curto em que nada acerta o mago.
+var esquiva_t := 0.0
+var esquiva_cd := 0.0
+var esquiva_dir := Vector3.ZERO
+var _pe := 0
 var no_ar := false
 var entrada := Vector2.ZERO  # x = lado, y = frente (de -1 a 1)
 var yaw_camera := 0.0
@@ -159,6 +167,10 @@ func _physics_process(dt: float) -> void:
 	var k := 1.0 - exp(-(12.0 if is_on_floor() else 3.0) * dt)
 	velocity.x = lerpf(velocity.x, dir.x * vel, k)
 	velocity.z = lerpf(velocity.z, dir.z * vel, k)
+	if esquiva_t > 0:
+		velocity.x = esquiva_dir.x * ESQUIVA_VEL
+		velocity.z = esquiva_dir.z * ESQUIVA_VEL
+		mag = 0
 	if mag > 0.05 and trava <= 0 and morto <= 0:
 		yaw = atan2(dir.x, dir.z)
 	modelo.rotation.y = lerp_angle(modelo.rotation.y, yaw, 1.0 - exp(-14 * dt))
@@ -181,8 +193,31 @@ func _physics_process(dt: float) -> void:
 	no_ar = not is_on_floor()
 
 
+## Arranco na direção do movimento (ou para onde o mago olha).
+func esquivar() -> bool:
+	if morto > 0 or esquiva_cd > 0:
+		return false
+	var dir := Vector3(-sin(yaw_camera), 0, -cos(yaw_camera)) * entrada.y + Vector3(cos(yaw_camera), 0, -sin(yaw_camera)) * entrada.x
+	if dir.length() < 0.1:
+		dir = Vector3(sin(yaw), 0, cos(yaw))
+	esquiva_dir = dir.normalized()
+	yaw = atan2(esquiva_dir.x, esquiva_dir.z)
+	esquiva_t = ESQUIVA_DUR
+	esquiva_cd = ESQUIVA_CD
+	trava = 0
+	conj = {}
+	Som.tocar("esquiva", -2.0)
+	return true
+
+
+## Vale um pouco além do arranco, para o tempo de reação ser justo no celular.
+func invulneravel() -> bool:
+	return esquiva_cd > ESQUIVA_CD - ESQUIVA_DUR - 0.12
+
+
 func pular() -> bool:
 	if is_on_floor() and morto <= 0:
+		Som.tocar("pulo", -4.0)
 		velocity.y = PULO
 		return true
 	return false
@@ -193,6 +228,8 @@ func _process(dt: float) -> void:
 	cd_dano -= dt
 	calmo += dt
 	trava -= dt
+	esquiva_t -= dt
+	esquiva_cd = maxf(0, esquiva_cd - dt)
 	if calmo > 4 and morto <= 0:
 		hp = minf(100, hp + dt * 4)
 	for i in recargas.size():
@@ -213,6 +250,11 @@ func _animar(dt: float, t: float) -> void:
 	var ar := not is_on_floor()
 	fase += dt * (4.2 + speed * 1.05 if speed > 0.2 else 0.0)
 	var s := sin(fase)
+	var pe := int(floor(fase / PI))
+	if pe != _pe:
+		_pe = pe
+		if a > 0.3 and not ar and esquiva_t <= 0:
+			Som.tocar("passo%d" % (randi() % 3), -13.0 if not correndo else -10.0, 0.12)
 	var c := cos(fase)
 	var cst := 0.0
 	var tipo := ""
@@ -255,6 +297,13 @@ func _animar(dt: float, t: float) -> void:
 			aR = lerpf(aR, -2.75, cst)
 			zL = lerpf(zL, 1.2, cst)
 			aL = lerpf(aL, -0.3, cst)
+	if esquiva_t > 0:
+		incl = 0.75
+		aL = 0.9
+		aR = 0.7
+		zL = 0.5
+		l0 = 0.7
+		l1 = -0.5
 	# dano e derrota
 	t_dano = maxf(0, t_dano - dt)
 	var hk := sin(clampf(t_dano / 0.45, 0, 1) * PI)

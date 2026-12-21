@@ -291,6 +291,17 @@ func _rodar() -> void:
 	for ev in [t, t2, t3]:
 		ev.pressed = false
 		main._input(ev)
+	# ---- esquiva
+	await _esperar(0.6)
+	j.posicionar(Vector3(sp["x"], 0, sp["z"]), sp["yaw"])
+	var p_e := j.global_position
+	j.mp = 50
+	main.esquivar()
+	main.dano_no_jogador(40, j.global_position + Vector3(1, 0, 0))
+	_checar(j.hp == 100 and j.mp >= 64 and int(main.stats.get("esquivas", 0)) == 1, "esquiva perfeita: sem dano e +15 de mana")
+	await _esperar(1.5)
+	_checar(j.global_position.distance_to(p_e) > 3.0 and Engine.time_scale == 1.0, "esquiva andou %.1f m e o tempo voltou ao normal" % j.global_position.distance_to(p_e))
+	_checar(Som.eu != null and main.som._calma.playing, "música tocando")
 	# ---- dano, derrota e renascimento
 	j.cd_dano = 0
 	main.dano_no_jogador(30, j.global_position + Vector3(1, 0, 0))

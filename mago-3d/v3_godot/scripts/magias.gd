@@ -105,6 +105,11 @@ var anel_escudo: MeshInstance3D
 var _t := 0.0
 var _ultimo_el := ""
 var _ultimo_t := -10.0
+var marcar := false
+var marca: Node3D
+var seta: MeshInstance3D
+var _marcado: Node3D
+var _marca_t := 0.0
 
 
 static func chave_de(a: String, b: String, c := "") -> String:
@@ -155,6 +160,7 @@ func pares() -> Array:
 ## Convergência da Tríade: as três linhagens do trio, uma depois da outra, no mesmo ponto.
 func convergencia(p: Vector3, alvo: Node3D) -> void:
 	var c := Vector3(p.x, chao(p.x, p.z), p.z)
+	Som.tocar("convergencia", 1.0, 0.03)
 	circulo(c, triade["cor"], 12.0, 2.2, 0.8, 0.1)
 	circulo(c, triade["c2"], 7.0, 1.8, -1.6, 0.2)
 	clarao(c + Vector3(0, 3, 0), triade["cor"], 18.0, 1.0)
@@ -243,6 +249,45 @@ func _ready() -> void:
 	add_child(escudo)
 	anel_escudo = _plano_textura(tex_circulo, ESCUDO_DADOS["cor"], 3.4, true)
 	anel_escudo.visible = false
+	_criar_marca()
+
+
+func _criar_marca() -> void:
+	var ouro := StandardMaterial3D.new()
+	ouro.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ouro.albedo_color = Color("ffd76a")
+	# quatro arcos em volta do alvo
+	marca = Node3D.new()
+	add_child(marca)
+	var t := PackedVector3Array()
+	for q in 4:
+		for i in 8:
+			var a0 := TAU * q / 4.0 + 1.05 * i / 8.0
+			var a1 := a0 + 1.05 / 8.0
+			var e0 := Vector3(cos(a0), 0, sin(a0))
+			var e1 := Vector3(cos(a1), 0, sin(a1))
+			t.append_array([e0 * 0.82, e0, e1, e0 * 0.82, e1, e1 * 0.82])
+	var am := []
+	am.resize(Mesh.ARRAY_MAX)
+	am[Mesh.ARRAY_VERTEX] = t
+	var malha := ArrayMesh.new()
+	malha.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, am)
+	var chao_m := ouro.duplicate() as StandardMaterial3D
+	chao_m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	chao_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	chao_m.albedo_color.a = 0.85
+	var mi := MeshInstance3D.new()
+	mi.mesh = malha
+	mi.material_override = chao_m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	marca.add_child(mi)
+	seta = MeshInstance3D.new()
+	seta.mesh = Formas.torno([Vector2(0, -0.2), Vector2(0.11, 0.04), Vector2(0, 0.1)], 4, Callable(), true)
+	seta.material_override = ouro
+	seta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(seta)
+	marca.visible = false
+	seta.visible = false
 
 
 ## Altura do chão para efeitos: sobre o lago, a superfície da água.
@@ -260,6 +305,7 @@ func _mat_particula(aditivo: bool) -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if aditivo else BaseMaterial3D.BLEND_MODE_MIX
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.billboard_keep_scale = true  # sem isto toda partícula sai com 1 m, seja qual for o tamanho pedido
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = tex_brilho
 	m.albedo_color = Color(1, 1, 1, 0.7 if aditivo else 1.0)
@@ -436,7 +482,38 @@ func _mirar() -> Node3D:
 		if dot > 0.8 and dot - d * 0.004 > bs:
 			bs = dot - d * 0.004
 			melhor = b
+	if melhor == null:
+		# ninguém na frente: mira na criatura mais próxima que esteja atacando (ajuda no celular)
+		var perto := 13.0
+		for b in alvos:
+			if is_instance_valid(b) and b is Inimigo and not (b as Inimigo).morto and (b as Inimigo).estado == "cacando":
+				var d := b.global_position.distance_to(j.global_position)
+				if d < perto:
+					perto = d
+					melhor = b
 	return melhor
+
+
+## Marca no chão e seta sobre a criatura ou alvo que vai receber a próxima magia.
+func _atualizar_marca(dt: float) -> void:
+	_marca_t -= dt
+	if _marca_t <= 0:
+		_marca_t = 0.08
+		_marcado = _mirar() if marcar else null
+	var a: Node3D = _marcado if _marcado and is_instance_valid(_marcado) else null
+	marca.visible = a != null
+	seta.visible = a is Inimigo and (a as Inimigo).tipo != "guardiao"
+	if a == null:
+		return
+	var r := float(a.get("raio_alvo"))
+	var p := a.global_position
+	marca.global_position = marca.global_position.lerp(Vector3(p.x, chao(p.x, p.z) + 0.14, p.z), 1.0 if marca.global_position.distance_to(p) > 6.0 else 1.0 - exp(-20.0 * dt))
+	marca.rotation.y += dt * 1.2
+	marca.scale = Vector3.ONE * (r + 0.35) * (1.0 + 0.05 * sin(_t * 5.0))
+	if seta.visible:
+		var topo := float((a as Inimigo).d["topo"]) + (0.42 if (a as Inimigo).barra.visible else 0.0)
+		seta.global_position = p + Vector3(0, topo + 0.25 + 0.08 * sin(_t * 5.0), 0)
+		seta.rotation.y = _t * 2.0
 
 
 # ------------------------------------------------------------ lançar
@@ -539,6 +616,7 @@ func _disparar(s: Dictionary, origem: Vector3, dir: Vector3, alvo: Node3D, fus: 
 	var vis: String = s["vis"]
 	var cor: Color = s["cor"]
 	var c2: Color = s["c2"]
+	Som.tocar("lancar_" + vis, -3.0, 0.08)
 	var no := Node3D.new()
 	add_child(no)
 	no.global_position = origem
@@ -628,6 +706,7 @@ func _process(dt: float) -> void:
 			efeitos.remove_at(k)
 	_projeteis(dt)
 	_atualizar_escudo(dt)
+	_atualizar_marca(dt)
 
 
 func _atinge(a: Node3D, pos: Vector3) -> bool:
@@ -736,6 +815,7 @@ func _impacto(p: Dictionary, pos: Vector3, atingido: Node3D) -> void:
 	var gy := chao(pos.x, pos.z)
 	var pc := Vector3(pos.x, gy, pos.z)
 	var raio := 1.2
+	Som.tocar("impacto_" + vis, -2.0, 0.08, pos)
 	match vis:
 		"agua":
 			sprite("gelo", pos, 1.8, 0.45, 4.0, 0.75, 0.18, 0.8, Callable(), s["tint"])
@@ -764,7 +844,7 @@ func _impacto(p: Dictionary, pos: Vector3, atingido: Node3D) -> void:
 				var tam: float = par[1]
 				_efeito(bola, par[2], func(k: float, _dt: float):
 					bola.scale = Vector3.ONE * (0.2 + tam * pow(k, 0.4))
-					m.albedo_color.a = 1.0 - k)
+					m.albedo_color.a = (1.0 - k) * 0.45)
 			explosao(pos, 60, [Color("ff7a1e"), Color("ffd25a"), Color("ff4a10")], 8.0, 0.4, 0.9, -9.0, 1.5, 2.0)
 			explosao(pos, 14, [Color("7d6d60"), Color("a08a74")], 1.6, 1.0, 1.4, 1.4, 1.0, 0.0, false)
 			queimado(pc, 2.6)
@@ -903,6 +983,7 @@ func _emissor(pos: Vector3, qtd: int, cores: Array, tam: float, vida: float, dur
 ## Magia da linhagem `chave` no ponto `p`. f = força (1 = magia 3; 0,6 = fusão no impacto).
 func habilidade(chave: String, p: Vector3, f: float, alvo: Node3D) -> void:
 	var L: Dictionary = LINHAGENS[chave]
+	Som.tocar("linhagem" if f >= 0.8 else "fusao", -1.0, 0.05, p)
 	var els: Array = Array(chave.split("+"))
 	var s := {"nome": L["hab"], "cor": L["cor"], "c2": L["c2"], "dano": L["dano"], "els": els}
 	var cor: Color = L["cor"]
@@ -1044,6 +1125,7 @@ func habilidade(chave: String, p: Vector3, f: float, alvo: Node3D) -> void:
 
 # ------------------------------------------------------------ escudo
 func _iniciar_escudo(dur: float) -> void:
+	Som.tocar("escudo", -3.0, 0.03)
 	escudo_t = dur
 	escudo_dur = dur
 	escudo.visible = true
@@ -1056,6 +1138,7 @@ func escudo_ativo() -> bool:
 
 ## Escudo segura um golpe: pulso visual.
 func absorver() -> void:
+	Som.tocar("escudo_absorve", -2.0)
 	escudo_t = maxf(escudo_t, 0.4)
 	var c := jogador.global_position + Vector3(0, 1.05, 0)
 	sprite("escudo", c, 2.9, 0.35, 0.0, 0.3, 0.2, 0.8)

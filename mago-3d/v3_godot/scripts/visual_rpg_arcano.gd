@@ -176,7 +176,18 @@ func _criar_ambiente() -> Environment:
 	env.adjustment_brightness = 1.0
 	env.adjustment_contrast = 1.08
 	env.adjustment_saturation = 1.12
+	# Navegador/celular (renderizador Compatibility): não há SSAO nem luz rebatida e as cores saem lavadas;
+	# menos luz de céu e exposição devolvem o contraste
+	if _compat():
+		env.ambient_light_energy = 0.6
+		env.tonemap_exposure = 0.8
+		env.adjustment_saturation = 1.0
+		env.adjustment_contrast = 1.12
 	return env
+
+
+static func _compat() -> bool:
+	return RenderingServer.get_rendering_device() == null
 
 
 func _criar_atributos_de_camera() -> CameraAttributesPractical:

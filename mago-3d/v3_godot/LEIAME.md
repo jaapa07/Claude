@@ -19,7 +19,7 @@ sombras mais simples que no editor/desktop.
 **Exportar de novo para a web:** Projeto → Exportar → preset *Web* (precisa dos templates 4.3 instalados).
 
 ## Controles
-WASD andar · Shift correr · Espaço pular · 1–4 ou clique nas magias · arrastar o mouse gira a câmera ·
+WASD andar · Shift correr · Espaço pular · F, C ou botão direito esquiva · 1–5 ou clique nas magias · G grimório · arrastar o mouse gira a câmera ·
 roda = zoom · P = painel de desempenho.
 
 ## Estrutura
@@ -28,13 +28,15 @@ roda = zoom · P = painel de desempenho.
 | `main.tscn` + `scripts/main.gd` | orquestra mundo, jogador, câmera, magias, HUD, sol e partículas ambientes |
 | `scripts/mundo.gd` | carrega `assets/mundo/` (GLB do cenário, alturas, vegetação em MultiMesh, colisores) |
 | `scripts/jogador.gd` | mago (CharacterBody3D): movimento, pulo, animação procedural, piscar, dano/derrota, XP/nível |
-| `scripts/magias.gd` | Orbe Arcano, Bola de Fogo, Lança de Gelo, Escudo Arcano + efeitos (sprites do kit) |
+| `scripts/magias.gd` | magias dos 4 elementos, linhagens, Tríades, escudo, mira e marcador de alvo |
+| `scripts/inimigos.gd`, `inimigo.gd`, `formas.gd` | acampamentos, comportamento e corpo das criaturas (malhas feitas em código) |
+| `scripts/som.gd` + `assets/sons/` | efeitos e as duas músicas (gerados por `tools/gerar_sons.py`); a de combate entra sozinha |
 | `scripts/hud.gd`, `minimapa.gd`, `numeros.gd` | interface: retrato, barras, minimapa, barra de magias, números de dano |
 | `scripts/materiais.gd` | converte os materiais do GLB para os shaders toon/água/cascata |
 | `scripts/visual_rpg_arcano.gd` | o script de visual enviado (sol, céu, SSAO, glow, névoa) |
 | `shaders/` | toon em faixas, contorno invertido, água, cascata, sprite aditivo, escudo, vinheta |
 | `assets/mundo/` | exportado da versão web por `tools/export_assets.cjs --mundo` (não vai pro git — está no ZIP) |
-| `testes/teste_jogo.gd` | teste automático de jogabilidade |
+| `testes/` | `teste_jogo.gd` (jornada inteira), `galeria.gd` (foto das criaturas), `combate.gd` (fotos de combate e menus), `retrato.gd` |
 
 ## Teste automático
 ```
@@ -56,8 +58,11 @@ levar dano, derrota e renascimento. Com GPU: `-- --quadros=<pasta>` salva captur
   (rito e Silfos/Golens) · 4 O Guardião do Véu (Ondinas e o chefe, que troca de elemento) · Epílogo (jogo livre).
 - **Criaturas:** Fagulha (Fogo), Ondina (Água), Golem (Terra), Silfo (Ar) e o Guardião. Derrotadas soltam essências
   (mana) e voltam depois de um tempo.
-- **Recompensas:** combo de acertos (mais XP), 10 conquistas, bestiário e crônicas no grimório (G).
+- **Recompensas:** combo de acertos (mais XP), 11 conquistas, bestiário e crônicas no grimório (G).
 - **Progresso salvo:** automático (nível, afinidades, capítulo, grimório). A tela inicial oferece "Continuar".
-- **Opções:** botão "Opções": sensibilidade da câmera (mouse e dedo) e apagar o progresso.
-- **Celular:** joystick à esquerda, arrastar à direita gira a câmera, botões de magia e Pular à direita.
+- **Opções:** botão "Opções": sensibilidade da câmera (mouse e dedo), volume da música e dos efeitos, e apagar o progresso.
+- **Celular:** joystick à esquerda, arrastar à direita gira a câmera, botões de magia, Pular e Esquiva à direita.
+- **Esquiva:** arranco curto em que nada acerta o mago. Se um golpe passar por ele no arranco, é uma *esquiva perfeita*:
+  +15 de mana e um instante de câmera lenta. As criaturas piscam antes de atacar.
+- **Mira:** um anel dourado marca quem vai receber a magia. Sem ninguém na frente, mira na criatura que está atacando de perto.
 - Teste automático: `godot --headless --path . --script res://testes/teste_jogo.gd` (cobre a jornada inteira).

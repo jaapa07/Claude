@@ -16,6 +16,8 @@ var lado := 0.0
 var tx := Vector3.ZERO
 var vitrine := true
 var tremor := 0.0
+## Em combate a câmera sai de trás do mago para ele não tapar a criatura.
+var combate := false
 var _t := 0.0
 
 
@@ -48,7 +50,7 @@ func _process(dt: float) -> void:
 	cd = _d(cd, 3.2 if pv else dist, 6 if pv else 3, dt)
 	cp = _d(cp, 0.05 if pv else pitch, 6 if pv else 3, dt)
 	var tela := get_viewport().get_visible_rect().size
-	lado = _d(lado, 0.8 if pv and tela.x / tela.y > 1.15 else 0.0, 3, dt)
+	lado = _d(lado, 1.3 if pv and tela.x / tela.y > 1.15 else (0.0 if pv else (0.95 if combate else 0.0)), 3, dt)
 	var p := alvo.global_position
 	tx.x = _d(tx.x, p.x, 10, dt)
 	tx.y = _d(tx.y, p.y + (1.12 if pv else 1.45), 5, dt)

@@ -9,15 +9,15 @@ signal troca_guardiao(el: String)
 ## Roda dos elementos: a chave vence o valor.
 const VENCE := {"agua": "fogo", "fogo": "ar", "ar": "terra", "terra": "agua"}
 const TIPOS := {
-	"fagulha": {"nome": "Fagulha do Véu", "el": "fogo", "hp": 42, "vel": 3.2, "dano": 8, "alcance": 9.0, "distancia": true, "recarga": 2.2, "cor": Color("ff7a1e"), "xp": 14, "voo": 1.5,
+	"fagulha": {"alvo": 1.5, "topo": 2.75, "nome": "Fagulha do Véu", "el": "fogo", "hp": 42, "vel": 3.2, "dano": 8, "alcance": 9.0, "distancia": true, "recarga": 2.2, "cor": Color("ff7a1e"), "xp": 14, "voo": 1.5,
 		"desc": "Brasa viva que escapou do rasgo. Cospe fogo de longe."},
-	"ondina": {"nome": "Ondina Sombria", "el": "agua", "hp": 55, "vel": 2.6, "dano": 9, "alcance": 8.0, "distancia": true, "recarga": 2.4, "cor": Color("3aa8ff"), "xp": 16, "voo": 0.9,
+	"ondina": {"alvo": 0.95, "meia": 1.1, "topo": 2.3, "nome": "Ondina Sombria", "el": "agua", "hp": 55, "vel": 2.6, "dano": 9, "alcance": 8.0, "distancia": true, "recarga": 2.4, "cor": Color("3aa8ff"), "xp": 16, "voo": 0.9,
 		"desc": "Água parada que aprendeu a odiar. Lança bolhas geladas."},
-	"golem": {"nome": "Golem de Musgo", "el": "terra", "hp": 95, "vel": 2.0, "dano": 16, "alcance": 1.9, "recarga": 2.0, "cor": Color("c08a4a"), "xp": 24, "voo": 0.0,
+	"golem": {"alvo": 1.15, "meia": 1.2, "topo": 2.65, "nome": "Golem de Musgo", "el": "terra", "hp": 95, "vel": 2.0, "dano": 16, "alcance": 1.9, "recarga": 2.0, "cor": Color("c08a4a"), "xp": 24, "voo": 0.0,
 		"desc": "Pedra antiga com raiva antiga. Lento, mas cada soco dói."},
-	"silfo": {"nome": "Silfo Errante", "el": "ar", "hp": 36, "vel": 4.6, "dano": 7, "alcance": 1.8, "recarga": 1.3, "cor": Color("7ff0bc"), "xp": 14, "voo": 1.3,
+	"silfo": {"alvo": 1.3, "topo": 2.35, "nome": "Silfo Errante", "el": "ar", "hp": 36, "vel": 4.6, "dano": 7, "alcance": 1.8, "recarga": 1.3, "cor": Color("7ff0bc"), "xp": 14, "voo": 1.3,
 		"desc": "Um sopro com vontade própria. Rápido e difícil de acertar."},
-	"guardiao": {"nome": "Guardião do Véu", "el": "ciclo", "hp": 720, "vel": 2.2, "dano": 14, "alcance": 13.0, "distancia": true, "recarga": 1.8, "cor": Color("b9a0ff"), "xp": 300, "voo": 2.2, "escala": 1.7, "aggro": 20.0, "coleira": 34.0,
+	"guardiao": {"alvo": 2.0, "meia": 1.8, "topo": 4.1, "nome": "Guardião do Véu", "el": "ciclo", "hp": 720, "vel": 2.2, "dano": 14, "alcance": 13.0, "distancia": true, "recarga": 1.8, "cor": Color("b9a0ff"), "xp": 300, "voo": 2.0, "escala": 1.4, "aggro": 20.0, "coleira": 34.0,
 		"desc": "Atravessou o rasgo inteiro. Troca de elemento a cada poucos segundos: use sempre a fraqueza da vez."},
 }
 const CAMPOS := [
@@ -107,6 +107,14 @@ func invocar_guardiao() -> void:
 	magias.circulo(pos, Color("b9a0ff"), 12.0, 3.0, 0.5)
 
 
+## Alguma criatura perseguindo o mago por perto? (música de combate)
+func em_combate() -> bool:
+	for i in vivos:
+		if is_instance_valid(i) and i.estado == "cacando" and i.global_position.distance_to(jogador.global_position) < 30.0:
+			return true
+	return false
+
+
 func _morreu(i: Inimigo) -> void:
 	vivos.erase(i)
 	magias.alvos.erase(i)
@@ -162,6 +170,7 @@ func disparar(i: Inimigo) -> void:
 	var vel := 13.0 if i.tipo != "guardiao" else 15.0
 	projeteis.append({"no": no, "vel": (alvo - o).normalized() * vel, "vida": 3.0, "dano": int(i.d["dano"]), "cor": cor, "rastro": r})
 	magias.explosao(o, 14, [cor, Color.WHITE], 2.5, 0.2, 0.3)
+	Som.tocar("tiro_inimigo", -2.0, 0.12, o)
 	if i.tipo == "guardiao":
 		# o Guardião atira em leque
 		for lado in [-0.35, 0.35]:
@@ -198,6 +207,7 @@ func _process(dt: float) -> void:
 			no.global_position += dv.normalized() * minf(dv.length(), (8.0 + e["t"] * 14.0) * dt)
 			if dv.length() < 0.4:
 				jogador.mp = minf(100.0, jogador.mp + 4.0)
+				Som.tocar("essencia", -6.0, 0.15)
 				no.queue_free()
 				essencias.remove_at(k)
 	for k in range(_reaparecer.size() - 1, -1, -1):
