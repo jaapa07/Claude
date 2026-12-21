@@ -109,10 +109,10 @@
   },
   {
    "v": "m",
-   "text": "Ia sim. Até você perceber que faz três meses que não sabe se a sua avó está bem.",
+   "text": "Com certeza. Até você perceber que faz três meses que não tem notícia da vovó.",
    "key": {
-    "três": "red",
-    "avó": "yellow"
+    "três": "yellow",
+    "vovó": "red"
    }
   },
   {
