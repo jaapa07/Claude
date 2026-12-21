@@ -1,0 +1,131 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "corrida@5",
+   "level": 0.8
+  },
+  {
+   "at": "avião@6",
+   "level": 0.35
+  },
+  {
+   "at": "batalha@11",
+   "level": 0.8
+  },
+  {
+   "at": "única@11",
+   "level": 0.25
+  },
+  {
+   "at": "Metade@13",
+   "level": 0.8
+  },
+  {
+   "at": "Então@14",
+   "level": 0.35
+  },
+  {
+   "at": "quarenta@17",
+   "level": 0.8
+  }
+ ],
+ "sfx": [
+  {
+   "at": "fila@0 + 0.4",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "entrar@1",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "perguntar@1",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "todas@3",
+   "type": "hit",
+   "vol": 0.45
+  },
+  {
+   "at": "Largada@5",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "chegada@5",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "vovó@5",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "já@7",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "mala@7",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "profissão@9",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "rapidinho@9",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "batalha@11",
+   "type": "thud",
+   "vol": 0.8
+  },
+  {
+   "at": "sonho@11",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "Metade@13",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "reclama@15",
+   "type": "hit",
+   "vol": 0.4
+  },
+  {
+   "at": "cinco@17",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "saber@17",
+   "type": "sting",
+   "vol": 0.5
+  }
+ ]
+}

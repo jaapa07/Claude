@@ -1,0 +1,157 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse segunda-feira?",
+   "key": {
+    "segunda-feira?": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: nenhuma dieta ia começar. Toda dieta do Brasil começa na segunda.",
+   "key": {
+    "dieta": "yellow",
+    "segunda.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a academia?",
+   "key": {
+    "academia?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia falir. Segunda é o único dia em que todo mundo aparece. Na quarta, só sobra o instrutor. E a esteira.",
+   "key": {
+    "falir.": "red",
+    "esteira.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o domingo à noite?",
+   "key": {
+    "domingo": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ser feliz. Pela primeira vez, ninguém ia ficar deitado olhando pro teto e fazendo conta de quantas horas ainda dá pra dormir.",
+   "key": {
+    "feliz.": "green",
+    "teto": "blue",
+    "dormir.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o chefe?",
+   "key": {
+    "chefe?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia passar a reunião das oito pra terça. Com o mesmo nome: alinhamento rápido. Duas horas e meia.",
+   "key": {
+    "terça.": "yellow",
+    "rápido.": "green",
+    "Duas": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o despertador?",
+   "key": {
+    "despertador?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia pedir desculpa. Pela primeira vez na vida, alguém ia abraçar o despertador.",
+   "key": {
+    "desculpa.": "blue",
+    "abraçar": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quem vive dizendo: segunda eu resolvo?",
+   "key": {
+    "resolvo?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ter que resolver na sexta. Às seis da tarde. O país parava.",
+   "key": {
+    "sexta.": "red",
+    "parava.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a semana ia ser melhor?",
+   "key": {
+    "melhor?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por sete dias. Aí todo mundo ia olhar bem pra terça e perceber que ela tem cara de segunda.",
+   "key": {
+    "terça": "yellow",
+    "segunda.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E agora?",
+   "key": {}
+  },
+  {
+   "v": "m",
+   "text": "Agora a gente acaba com a terça. Depois com a quarta. Até sobrar só o sábado. E alguém vai marcar reunião no sábado.",
+   "key": {
+    "terça.": "red",
+    "quarta.": "red",
+    "sábado.": "green",
+    "reunião": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a dieta?",
+   "key": {
+    "dieta?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Começa amanhã. Sem falta.",
+   "key": {
+    "amanhã.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? O que é pior: segunda ou domingo à noite? Comenta aí!",
+   "key": {
+    "segunda": "red",
+    "domingo": "blue"
+   }
+  }
+ ]
+}

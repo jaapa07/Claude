@@ -1,0 +1,152 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse grupo da família?",
+   "key": {
+    "família?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém ia receber bom dia com flor, glitter e uma pomba, às 5h40 da manhã.",
+   "key": {
+    "pomba,": "yellow",
+    "5h40": "red"
+   },
+   "say": "Primeira coisa: ninguém ia receber bom dia com flor, glíter e uma pomba, às cinco e quarenta da manhã."
+  },
+  {
+   "v": "f",
+   "text": "E a tia?",
+   "key": {
+    "tia?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ter que dar bom dia de porta em porta. Com a pomba.",
+   "key": {
+    "porta": "yellow",
+    "pomba.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as notícias falsas?",
+   "key": {
+    "falsas?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam morrer de solidão. Ninguém mais ia descobrir que chá de casca de banana cura boleto.",
+   "key": {
+    "solidão.": "blue",
+    "boleto.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os áudios do tio?",
+   "key": {
+    "áudios": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sete minutos, com cachorro latindo, panela de pressão, e a informação importante só no final: era engano.",
+   "key": {
+    "Sete": "red",
+    "engano.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o churrasco de domingo?",
+   "key": {
+    "churrasco": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem grupo, ninguém ia combinar quem leva o quê. Iam chegar catorze farofas e nenhuma carne.",
+   "key": {
+    "catorze": "yellow",
+    "carne.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as brigas?",
+   "key": {
+    "brigas?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam ter que ser ao vivo. Em vez de sair do grupo, o primo ia ter que sair da sala. De costas, batendo a porta.",
+   "key": {
+    "vivo.": "red",
+    "porta.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a vida ia ser mais silenciosa?",
+   "key": {
+    "silenciosa?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia. Até você perceber que faz três meses que não sabe se a sua avó está bem.",
+   "key": {
+    "três": "red",
+    "avó": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Nossa. E aí?",
+   "key": {}
+  },
+  {
+   "v": "m",
+   "text": "Aí você cria um grupo. Só pra saber dela. E no dia seguinte, às 5h40 da manhã…",
+   "key": {
+    "grupo.": "green",
+    "5h40": "red"
+   },
+   "say": "Aí você cria um grupo. Só pra saber dela. E no dia seguinte, às cinco e quarenta da manhã..."
+  },
+  {
+   "v": "f",
+   "text": "Não me diga.",
+   "key": {}
+  },
+  {
+   "v": "m",
+   "text": "Chega a pomba.",
+   "key": {
+    "pomba.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Já silenciou o grupo da família? Comenta aí!",
+   "key": {
+    "silenciou": "red"
+   }
+  }
+ ]
+}

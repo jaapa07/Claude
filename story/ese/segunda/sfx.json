@@ -1,0 +1,129 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "deitado@5",
+   "level": 0.25
+  },
+  {
+   "at": "chefe@6",
+   "level": 0.35
+  },
+  {
+   "at": "sábado@15",
+   "level": 0.6
+  },
+  {
+   "at": "amanhã@17",
+   "level": 0.9
+  }
+ ],
+ "sfx": [
+  {
+   "at": "existisse@0",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "segunda-feira@0 + 0.5",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "dieta@1",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "falir@3",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "esteira@3",
+   "type": "sting",
+   "vol": 0.45
+  },
+  {
+   "at": "feliz@5",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "conta@5",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "terça@7",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "Duas@7",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "desculpa@9",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "abraçar@9",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "sexta@11",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "parava@11",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "cara@13",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "terça@15",
+   "type": "hit",
+   "vol": 0.55
+  },
+  {
+   "at": "quarta@15",
+   "type": "hit",
+   "vol": 0.55
+  },
+  {
+   "at": "Até@15",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "reunião@15",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "Sem@17",
+   "type": "sting",
+   "vol": 0.5
+  }
+ ]
+}

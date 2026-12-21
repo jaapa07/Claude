@@ -1,0 +1,116 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "avó@13",
+   "level": 0.3
+  },
+  {
+   "at": "Chega@17",
+   "level": 0.9
+  }
+ ],
+ "sfx": [
+  {
+   "at": "grupo@0",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "ninguém@1",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "pomba@1",
+   "type": "sting",
+   "vol": 0.45
+  },
+  {
+   "at": "porta@3",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "pomba@3",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "solidão@5",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "boleto@5",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "cachorro@7",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "panela@7",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "engano@7",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "catorze@9",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "nenhuma@9",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "vivo@11",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "batendo@11 + 0.15",
+   "type": "thud",
+   "vol": 0.95
+  },
+  {
+   "at": "três@13",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "cria@15",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "Chega@17",
+   "type": "whoosh",
+   "vol": 0.7
+  },
+  {
+   "at": "pomba@17",
+   "type": "hit",
+   "vol": 0.6
+  }
+ ]
+}

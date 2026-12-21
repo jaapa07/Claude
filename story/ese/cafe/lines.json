@@ -1,0 +1,154 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse café?",
+   "key": {
+    "café?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém ia falar antes das dez da manhã. Só grunhido.",
+   "key": {
+    "dez": "yellow",
+    "grunhido.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o trabalho?",
+   "key": {
+    "trabalho?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "A empresa ia descobrir que a produtividade nunca foi da equipe. Era da garrafa térmica.",
+   "key": {
+    "produtividade": "green",
+    "garrafa": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a fofoca?",
+   "key": {
+    "fofoca?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem a pausa do cafezinho, ia ter que entrar na agenda. Quinze horas: falar mal do Cláudio.",
+   "key": {
+    "agenda.": "blue",
+    "Cláudio.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as visitas?",
+   "key": {
+    "visitas?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam sentar na sala e ninguém ia saber o que oferecer. Aceita uma água… morna?",
+   "key": {
+    "água…": "blue",
+    "morna?": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o primeiro encontro?",
+   "key": {
+    "encontro?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Em vez de: vamos tomar um café, ia ser: vamos tomar um caldo. O romance acabava ali.",
+   "key": {
+    "caldo.": "green",
+    "romance": "pink"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o pão na chapa?",
+   "key": {
+    "pão": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ficava viúvo. De luto no balcão da padaria, olhando pro copo vazio.",
+   "key": {
+    "viúvo.": "red",
+    "vazio.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a história do Brasil?",
+   "key": {
+    "história": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa mudava de verdade. No século dezenove, o café virou o produto que o país mais vendia pro mundo.",
+   "key": {
+    "verdade.": "red",
+    "café": "yellow",
+    "mundo.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Pelo menos todo mundo ia dormir melhor?",
+   "key": {
+    "dormir": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Oito horas por noite, pele boa, coração calmo. E um mau humor histórico.",
+   "key": {
+    "boa,": "green",
+    "histórico.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quanto tempo isso ia durar?",
+   "key": {}
+  },
+  {
+   "v": "m",
+   "text": "Até quinta. Alguém ia torrar uma semente, jogar água quente, dar um gole e dizer: agora sim, pode falar comigo.",
+   "key": {
+    "quinta.": "yellow",
+    "falar": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Com açúcar ou sem? Comenta aí!",
+   "key": {
+    "açúcar": "yellow"
+   }
+  }
+ ]
+}

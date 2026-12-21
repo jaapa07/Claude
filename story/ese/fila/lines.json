@@ -1,0 +1,154 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse fila?",
+   "key": {
+    "fila?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: o brasileiro ia perder o passatempo favorito. Ver uma fila, entrar nela, e só depois perguntar pra que é.",
+   "key": {
+    "passatempo": "yellow",
+    "depois": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o banco?",
+   "key": {
+    "banco?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Quarenta pessoas num caixa só, todas falando ao mesmo tempo: é só uma perguntinha.",
+   "key": {
+    "Quarenta": "red",
+    "perguntinha.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o supermercado?",
+   "key": {
+    "supermercado?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Virava corrida de carrinho. Largada no açougue, chegada no caixa, e a vovó ganhando por dentro.",
+   "key": {
+    "corrida": "red",
+    "vovó": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o avião?",
+   "key": {
+    "avião?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Continuava igual. O avião nem parou ainda e já tem gente de pé no corredor, com a mala na cabeça.",
+   "key": {
+    "igual.": "yellow",
+    "pé": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o fura-fila?",
+   "key": {
+    "fura-fila?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Coitado. Ia ficar sem profissão. Vinte anos de carreira dizendo: eu só fui ali rapidinho.",
+   "key": {
+    "profissão.": "red",
+    "rapidinho.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o pão quentinho?",
+   "key": {
+    "pão": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Às cinco da tarde, batalha na padaria. A única vítima foi um sonho.",
+   "key": {
+    "batalha": "red",
+    "sonho.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o banheiro feminino da balada?",
+   "key": {
+    "balada?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Esse era o pior. Metade das amizades do Brasil nasceu naquela fila.",
+   "key": {
+    "amizades": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então fila é bom?",
+   "key": {
+    "bom?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não. Mas é o único lugar onde todo mundo reclama junto, da mesma coisa, no mesmo tom.",
+   "key": {
+    "Não.": "red",
+    "junto,": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E se alguém inventasse a fila de novo?",
+   "key": {
+    "novo?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Em cinco minutos já tinha quarenta pessoas. E ninguém ia saber pra que é.",
+   "key": {
+    "quarenta": "red",
+    "ninguém": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Já entrou numa fila sem saber pra quê? Comenta aí!",
+   "key": {
+    "fila": "yellow"
+   }
+  }
+ ]
+}
