@@ -58,4 +58,34 @@ O gigante Bóris acordou e não estava bravo: estava triste, porque ninguém fal
 
 ---
 
+## Série 3 — A Lua com Soluço
+
+### Parte 1 — Hic!
+**Título:** A Lua ficou com SOLUÇO e tudo flutuou! 🌙🐑 | A Lua com Soluço – Parte 1
+
+**Descrição:**
+Toda vez que a Lua soluça, o mundo inteirinho flutua: as ovelhas, as meias e até a sopa! A raposinha Juju e o tatu Tonico pulam na cama para subir até o céu e ajudar. Pula com a gente: um, dois, três e já! Mas... e se o soluço parar bem no meio do caminho? 😳
+
+#historiasinfantis #historiaparadormir #lua #desenhoinfantil #shorts
+
+### Parte 2 — Três jeitos
+**Título:** Como curar o soluço da Lua? 💧😮‍💨👻 | A Lua com Soluço – Parte 2
+
+**Descrição:**
+Beber água, prender a respiração ou levar um susto? Juju e Tonico tentam de tudo! Prende a respiração com a gente e conta até cinco. Nada funciona... até a Juju encostar a orelha na barriga da Lua e descobrir uma coisa surpreendente. ✨
+
+#historiasinfantis #contacomigo #lua #desenhoinfantil #shorts
+
+### Parte 3 — Quem a Lua engoliu
+**Título:** Quem estava dentro da barriga da Lua? ⭐ | A Lua com Soluço – Parte 3 (final)
+
+**Descrição:**
+Mexe os dedinhos e faz cosquinha na Lua! É assim que aparece o Pingo, a menor estrela do céu, que achava que ninguém ia sentir a falta dele. Olha bem para o céu: está faltando um pontinho no coração de estrelas... Uma história para lembrar que até a menor luzinha faz falta. 💛
+
+#historiasinfantis #historiaparadormir #autoestima #desenhoinfantil #shorts
+
+**Comentário fixado (sugestão):** Você percebeu que o coração de estrelas já aparecia incompleto no céu nas Partes 1 e 2? Volta lá e procura! 👀⭐
+
+---
+
 **Dica de publicação:** publique as partes em dias seguidos, ou em sequência no mesmo dia, e fixe no comentário de cada parte o link da próxima. Assim o "Continua..." puxa a criança (e quem assiste com ela) para o próximo vídeo. Marque o vídeo como "conteúdo para crianças" (COPPA) ao publicar.
