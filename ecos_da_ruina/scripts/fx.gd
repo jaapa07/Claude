@@ -10,6 +10,7 @@ const SHEETS := {
 	"bond": ["fx_bond", 32, 32, 3, 10.0],
 	"shards": ["fx_shards", 24, 20, 2, 6.0],
 	"slash": ["fx_slash", 20, 32, 3, 30.0],
+	"lanca": ["fx_lanca", 20, 32, 3, 30.0],
 	"sparkle": ["fx_sparkle", 16, 12, 2, 8.0],
 	"vortex": ["fx_vortex", 32, 32, 2, 10.0],
 	"seal": ["fx_seal", 10, 10, 2, 14.0],

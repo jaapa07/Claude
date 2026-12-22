@@ -135,6 +135,8 @@ ITEMS = {
                              "desc": "+40 de vida máxima. Técnica do Rito da Convergência: raiz, brasa, véu e sombra num só fio."},
     "coroa_harmonia": {"nome": "Coroa da Harmonia", "tipo": "amuleto", "hp": 60, "raridade": 3, "icone": 3, "folha": "icons_catedral",
                        "desc": "+60 de vida máxima. Prêmio das Provas da Harmonia, guardado no velho arquivo da Catedral."},
+    "broche_cinco_ecos": {"nome": "Broche dos Cinco Ecos", "tipo": "amuleto", "hp": 60, "vigor": 1.15, "raridade": 3, "icone": 0, "folha": "icons_revanche",
+                          "desc": "+60 de vida máxima e vigor 15% mais rápido. Uma pedra para cada guardião vencido de novo no Salão da Harmonia."},
     "lente_estelar": {"nome": "Lente Estelar", "tipo": "amuleto", "hp": 25, "raridade": 2, "icone": 4, "folha": "icons_catedral",
                       "desc": "+25 de vida máxima. A cartógrafa Mira a lapidou com o desenho das estrelas invertidas."},
     "manto_aurora": {"nome": "Manto da Aurora", "tipo": "protecao", "reducao": 0.22, "raridade": 3, "icone": 5, "folha": "icons_catedral",
@@ -162,9 +164,9 @@ QUESTS = {
         {"texto": "Observe as três estrelas invertidas (Escadaria, Jardim e o Coro da Catedral) para a cartógrafa Mira.", "flag": "estrelas_ok"},
         {"texto": "Conte a Mira o desenho das estrelas.", "flag": "estrelas_entregue"}]},
     "provas_harmonia": {"nome": "Provas da Harmonia", "tipo": "secundaria", "ativa_se": "harmonia_aberta", "etapas": [
-        {"texto": "Vença a Prova da Floresta e das Minas no Salão da Harmonia.", "flag": "prova1_ok"},
-        {"texto": "Vença a Prova do Pântano e da Fortaleza.", "flag": "prova2_ok"},
-        {"texto": "Vença a Prova do Vazio e abra o arquivo.", "flag": "prova3_ok"}]},
+        {"texto": "Vença os ecos do Cervo de Ossos e do Ferreiro Devorador no Salão da Harmonia.", "flag": "prova1_ok"},
+        {"texto": "Vença os ecos da Bruxa Afogada e do Cavaleiro Sem Rosto.", "flag": "prova2_ok"},
+        {"texto": "Vença o eco do Rei e abra o arquivo.", "flag": "prova3_ok"}]},
 }
 
 CONTRACTS = {
@@ -369,7 +371,8 @@ dl("rc_placa2", v(["Segunda sala: \"VÉU E SOMBRA.\" O Olhar Velado firma o cami
 dl("rc_placa3", v(["Terceira sala: \"OS QUATRO.\" Raiz até a ilha. Brasa no cristal que esconde a marca. Véu na marca. Sombra na fissura.",
                    "Do outro lado da fissura, a alavanca abre o altar."]))
 dl("placa_harmonia", v(["SALÃO DA HARMONIA. Três provas: Floresta e Minas; Pântano e Fortaleza; o Vazio.",
-                        "Cada sala fecha as portas até a prova acabar. Descanse antes no Acampamento."]))
+                        "Nos pedestais dormem os ecos dos guardiões. Desafie um e a arena dele se abre, com o eco mais forte que a lembrança.",
+                        "Você entra de vida cheia. Perder ou desistir (menu de pausa) não tira fragmentos nem progresso; vencer os dois ecos de uma sala abre a próxima."]))
 dl("inscricao_catedral", v(["Inscrição revelada: \"Eu, Ivar, Arquivista, guardo aqui o Eco de Auralis para que nada se perca.\"",
                             "Abaixo, em letra mais nova e trêmula: \"...e quem guardará o meu nome?\""]))
 dl("arquivo_harmonia", v(["O velho arquivo de Ivar: prateleiras de marfim com o nome de cada criatura, rio e canção de Auralis.",

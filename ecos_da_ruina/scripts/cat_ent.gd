@@ -15,6 +15,8 @@ class_name CatEnt
 ##  cristal_ione — a prisão de cristal da Mestra Ione (32x48).
 ##  selo_harmonia— selo que só a Harmonia dos Ecos abre (pós-jogo).
 ##  adorno       — decoração ("frame"): estandartes, lanternas e fitas de festa do epílogo.
+##  eco_guardiao — pedestal do Salão da Harmonia com o eco de um guardião ("boss"): abre a revanche (scripts/revanche.gd).
+##  saida_prova  — portal da antessala da arena: deixa a prova e volta ao Salão.
 ##  nome         — criado pelo Rei dos Ecos ao hesitar: o herói devolve a ele o nome "Ivar".
 
 const CPROPS := {"prisma": 0, "prisma_seta": 1, "emissor": 2, "cristal_off": 3, "cristal_on": 4, "ancora_off": 5, "ancora_on": 6,
@@ -115,11 +117,36 @@ func _ready() -> void:
 			a.play("idle_down")
 			add_child(a)
 			anim = a
+		"eco_guardiao":
+			reach = 30.0
+			lit = Revanche.vencido(str(def["boss"]))
+			sprite = Sprite2D.new()
+			sprite.texture = Art.sprite_tex("rev_pedestal")
+			sprite.region_enabled = true
+			sprite.region_rect = Rect2(48 if lit else 0, 0, 48, 24)
+			add_child(sprite)
+			var ed: Dictionary = Data.enemies[str(def["boss"])]
+			var g := AnimatedSprite2D.new()
+			g.sprite_frames = Art.creature_frames(str(ed["sprite"]), int(ed["frame"][0]), int(ed["frame"][1]))
+			g.offset = Vector2(0, -float(ed["frame"][1]) / 2.0)
+			g.modulate = Color(1.3, 1.1, 0.75, 0.8) if lit else Color(0.6, 0.85, 1.5, 0.6)
+			g.play("idle")
+			add_child(g)
+			anim = g
+		"saida_prova":
+			solid = false
+			reach = 26.0
+			var pt := AnimatedSprite2D.new()
+			pt.sprite_frames = Art.fx_frames("fort_rift", 32, 32, 2, 4.0, true)
+			pt.offset = Vector2(0, -12)
+			pt.play("a")
+			add_child(pt)
+			anim = pt
 	if solid:
 		collision_layer = 1
 		var cs := CollisionShape2D.new()
 		var r := RectangleShape2D.new()
-		r.size = Vector2(20, 12) if kind == "cristal_ione" else Vector2(12, 10)
+		r.size = Vector2(20, 12) if kind == "cristal_ione" else Vector2(36, 14) if kind == "eco_guardiao" else Vector2(12, 10)
 		cs.shape = r
 		add_child(cs)
 
@@ -185,6 +212,8 @@ func prompt() -> String:
 		"cristal_ione": return "" if Game.has_flag("ione_livre") else "Mestra Ione"
 		"nome": return "Dizer o nome"
 		"eco_ione": return "" if Game.has_flag("ione_livre") else "Eco de Ione"
+		"eco_guardiao": return "Desafiar o eco"
+		"saida_prova": return "Voltar ao Salão"
 	return ""
 
 func interact(player: Node) -> void:
@@ -212,6 +241,10 @@ func interact(player: Node) -> void:
 			Catedral.say_name(world, def.get("rei_node"))
 		"eco_ione":
 			world.start_dialog(str(def.get("dialog", "eco_ione_1")), self)
+		"eco_guardiao":
+			Revanche.abrir(world, str(def["boss"]))
+		"saida_prova":
+			Revanche.sair(world)
 
 func _prisma() -> void:
 	if world.creature_action(self, "prisma", "%s cantou no cristal: o prisma gira e dobra o feixe!",
@@ -445,6 +478,9 @@ func _process(delta: float) -> void:
 			if anim:
 				anim.modulate.a = 0.4 + 0.2 * sin(glow_t * 2.5)
 				anim.position.y = -1.0 + sin(glow_t * 1.7) * 1.5
+		"eco_guardiao":
+			if anim:
+				anim.position.y = -4.0 + sin(glow_t * 1.5) * 1.5
 		"ancora":
 			if lit and sprite:
 				sprite.modulate = Color(1.0 + 0.12 * sin(glow_t * 4.0), 1.0, 1.0)

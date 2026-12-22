@@ -31,7 +31,7 @@ func init(p_world: Node, p_kind: String, e: Dictionary) -> void:
 	def_arena = [int(e["x0"]), int(e["y0"]), int(e["w"]), int(e["h"])]
 	quebra = e.get("quebra", [])
 	boss = true
-	bdef = Data.bosses["ferreiro"]
+	bdef = Revanche.bdef("ferreiro", self)
 	max_hp = float(bdef["hp"]); hp = max_hp
 	invulnerable = true
 	radius = 18.0
@@ -58,7 +58,7 @@ func _ai(delta: float) -> void:
 	if bst == B.DORMANT:
 		_anim("idle")
 		return
-	bt -= delta
+	bt -= delta * float(bdef.get("ritmo", 1.0))
 	wave_cd -= delta
 	if phase == 3:
 		big_cd -= delta
@@ -283,6 +283,8 @@ func root(_sec: float) -> bool:
 	return false
 
 func _give_rewards(_src: String) -> void:
+	if Revanche.vitoria(self):
+		return
 	if Game.has_flag(bdef["flag_morte"]):
 		return
 	Game.set_flag(bdef["flag_morte"])                # forjas reabrem, elevador e rotas novas

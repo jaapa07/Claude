@@ -40,7 +40,7 @@ var falls := 0
 func init(p_world: Node, p_kind: String, e: Dictionary) -> void:
 	super.init(p_world, p_kind, e)
 	boss = true
-	bdef = Data.bosses["bruxa"]
+	bdef = Revanche.bdef("bruxa", self)
 	max_hp = float(bdef["hp"]); hp = max_hp
 	invulnerable = true
 	radius = 16.0
@@ -75,7 +75,7 @@ func _ai(delta: float) -> void:
 	if bst == B.DORMANT:
 		_anim("idle")
 		return
-	bt -= delta
+	bt -= delta * float(bdef.get("ritmo", 1.0))
 	attack_cd -= delta
 	real_mark_t = max(0.0, real_mark_t - delta)
 	var pp: Vector2 = world.player.global_position
@@ -361,6 +361,8 @@ func root(_sec: float) -> bool:
 	return false
 
 func _give_rewards(_src: String) -> void:
+	if Revanche.vitoria(self):
+		return
 	if Game.has_flag(bdef["flag_morte"]):
 		return
 	_clear_copies(true)

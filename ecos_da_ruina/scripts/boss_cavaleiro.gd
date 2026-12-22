@@ -32,7 +32,7 @@ var last_kind := ""          # "fisico" | "distancia" (último golpe recebido; u
 func init(p_world: Node, p_kind: String, e: Dictionary) -> void:
 	super.init(p_world, p_kind, e)
 	boss = true
-	bdef = Data.bosses["cavaleiro"]
+	bdef = Revanche.bdef("cavaleiro", self)
 	max_hp = float(bdef["hp"]); hp = max_hp
 	invulnerable = true
 	radius = 16.0
@@ -332,6 +332,8 @@ func root(_sec: float) -> bool:
 	return false
 
 func _give_rewards(_src: String) -> void:
+	if Revanche.vitoria(self):
+		return
 	if Game.has_flag(bdef["flag_morte"]):
 		return
 	Game.set_flag(bdef["flag_morte"])

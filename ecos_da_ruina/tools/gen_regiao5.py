@@ -481,14 +481,10 @@ def salao():
     m.spawns = {"from_acampamento": [19, 44], "default": [19, 43]}
     m.ent(type="exit", x=16, y=45, w=8, h=1, to="acampamento_aurora", spawn="from_harmonia")
     m.ent(type="sign", id="placa_harmonia", dialog="placa_harmonia", x=17, y=41)
-    for i, (y0, ens) in enumerate([(28, [("lobo", 12, 31), ("lobo", 27, 31), ("mineiro", 14, 35), ("automato", 25, 35)]),
-                                    (15, [("sapo", 12, 18), ("espectro", 27, 18), ("lanceiro", 14, 22), ("arqueiro", 25, 22)]),
-                                    (2, [("escriba", 12, 5), ("escriba", 27, 5), ("sentinela_prisma", 19, 4), ("fragmento", 14, 9), ("armadura", 25, 9)])]):
-        enc = "prova%d" % (i + 1)
-        for k, (kind, x, y) in enumerate(ens):
-            m.ent(type="enemy", kind=kind, id="%s_%d" % (enc, k), x=x, y=y, enc=enc, nivel=21 + i)
-        m.ent(type="encounter", id=enc, x=8, y=y0, w=24, h=11, flag_done="prova%d_ok" % (i + 1), flag_active="tmp_prova%d" % (i + 1))
-    door(m, "sh_porta1_in", [[18, 39], [19, 39], [20, 39], [21, 39]], closes=["tmp_prova1"])
+    # um pedestal por guardião: a revanche acontece na arena original (scripts/revanche.gd, data/revanche.json)
+    for boss, x, y in [("cervo", 12, 32), ("ferreiro", 27, 32), ("bruxa", 12, 19), ("cavaleiro", 27, 19), ("rei", 19, 6)]:
+        m.ent(type="eco_guardiao", id="eco_" + boss, boss=boss, x=x, y=y)
+        m.spawns["rev_" + boss] = [x, y + 2]
     door(m, "sh_porta1_out", [[18, 27], [19, 27], [20, 27], [21, 27]], opens=["prova1_ok"])
     door(m, "sh_porta2_out", [[18, 14], [19, 14], [20, 14], [21, 14]], opens=["prova2_ok"])
     door(m, "sh_porta3_out", [[32, 6], [32, 7]], opens=["prova3_ok"], open_char="п")

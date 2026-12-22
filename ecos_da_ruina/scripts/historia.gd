@@ -173,7 +173,7 @@ func _give(id: String) -> void:
 
 # =============================================================== CENAS (chegadas, descobertas, o Arauto)
 func _cena_ok(cid: String, c: Dictionary) -> bool:
-	if str(c.get("mapa", "")) != world.map_id or Game.has_flag("cena_" + cid):
+	if Revanche.on() or str(c.get("mapa", "")) != world.map_id or Game.has_flag("cena_" + cid):
 		return false
 	if c.has("if") and not Game.has_flag(str(c["if"])):
 		return false

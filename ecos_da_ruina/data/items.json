@@ -723,6 +723,16 @@
   "folha": "icons_catedral",
   "desc": "+60 de vida máxima. Prêmio das Provas da Harmonia, guardado no velho arquivo da Catedral."
  },
+ "broche_cinco_ecos": {
+  "nome": "Broche dos Cinco Ecos",
+  "tipo": "amuleto",
+  "hp": 60,
+  "vigor": 1.15,
+  "raridade": 3,
+  "icone": 0,
+  "folha": "icons_revanche",
+  "desc": "+60 de vida máxima e vigor 15% mais rápido. Uma pedra para cada guardião vencido de novo no Salão da Harmonia."
+ },
  "lente_estelar": {
   "nome": "Lente Estelar",
   "tipo": "amuleto",

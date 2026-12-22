@@ -217,6 +217,8 @@ func _fill_pause(s: MenuScreen) -> void:
 		# fica no FIM da lista: os testes navegam o menu de pausa por posição
 		_it("Artefatos (%d/%d)" % [Historia.count(), Historia.artefatos().size()], func(): open_artefatos(), "Os artefatos dos guardiões e as lembranças que você recuperou."),
 	]
+	if Revanche.on():      # só durante uma prova do Salão da Harmonia, também no fim da lista
+		items.append(_it("Desistir da prova", func(): Revanche.desistir(world), "Volta ao Salão da Harmonia, sem perder fragmentos nem progresso."))
 	s.setup("Pausa — " + world.map.get("name", ""), items, "Pausa — a simulação está parada.")
 
 # =============================================================== EQUIPE

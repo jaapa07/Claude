@@ -1,6 +1,6 @@
 extends Node2D
 ## Camada visual do clima: partículas (CPUParticles2D, compatíveis com web/gl_compatibility) que espalham os
-## sprites desenhados à mão em assets/src/80_clima.pxl, presas à tela/câmera; tom do mundo por CanvasModulate;
+## sprites desenhados à mão em assets/src/80_clima.pxl e 94_revanche.pxl, presas à tela/câmera; tom do mundo por CanvasModulate;
 ## ícone do clima no canto do HUD. Nada é desenhado por código. Trocas de clima fazem transição suave.
 
 const FADE := 3.0          # segundos da transição entre climas
@@ -31,6 +31,7 @@ func _ready() -> void:
 	_build_heat()
 	_build_sun()
 	_build_fog()
+	_build_wind()
 	Catedral.build_aurora(self)   # Região 5: fitas da aurora no céu invertido
 	for k in groups:
 		weight[k] = 0.0
@@ -195,6 +196,36 @@ func _build_fog() -> void:
 	puffs.scale_amount_min = 3.0
 	puffs.scale_amount_max = 3.0
 	puffs.color_ramp = _ramp()
+
+## Ventania: rajadas longas, folhas soltas e poeira rente ao chão, tudo na horizontal, da esquerda para a direita.
+func _build_wind() -> void:
+	var g := _group("ventania")
+	var dust := _emitter(g, Art.sprite_tex("clima_vento_poeira"), 3, 26, 2.2)
+	dust.position = Vector2(SW * 0.3, SH * 0.5 + 20.0)
+	dust.emission_rect_extents = Vector2(SW * 0.5, SH * 0.5 - 10.0)
+	dust.direction = Vector2(1, 0)
+	dust.spread = 3.0
+	dust.initial_velocity_min = 110.0
+	dust.initial_velocity_max = 170.0
+	dust.color_ramp = _ramp(0.8)
+	var gusts := _emitter(g, Art.sprite_tex("clima_vento_rajada"), 3, 8, 1.6)
+	gusts.position = Vector2(SW * 0.2, SH * 0.5)
+	gusts.emission_rect_extents = Vector2(SW * 0.45, SH * 0.5 - 10.0)
+	gusts.direction = Vector2(1, 0)
+	gusts.spread = 0.0
+	gusts.initial_velocity_min = 190.0
+	gusts.initial_velocity_max = 260.0
+	gusts.color_ramp = _ramp(0.85)
+	var leaves := _emitter(g, Art.sprite_tex("clima_vento_folhas"), 8, 20, 3.0)
+	leaves.position = Vector2(-20.0, SH * 0.5 - 10.0)
+	leaves.emission_rect_extents = Vector2(14.0, SH * 0.5)
+	leaves.direction = Vector2(1, 0.06)
+	leaves.spread = 6.0
+	leaves.initial_velocity_min = 150.0
+	leaves.initial_velocity_max = 230.0
+	# sobem e descem no caminho, como folha solta
+	leaves.tangential_accel_min = -22.0
+	leaves.tangential_accel_max = 22.0
 
 func _set_emitting(g: Node, on: bool) -> void:
 	for p in g.get_children():
