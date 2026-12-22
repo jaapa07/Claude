@@ -9,5 +9,7 @@ Anote aqui cada arquivo:
 | Arquivo | Autor | Link | Licença |
 |---|---|---|---|
 | texturas/metal-*.png, rocha-*.png, coral-*.png | Pacote andorinha-base-cinematografica, enviado pelo dono do projeto | não informado | Geradas proceduralmente, segundo o GUIA-CLAUDE.md |
+| ../rpg/scene.js | Pacote andorinha-rpg-base, enviado pelo dono do projeto | não informado | não informada |
+| modelos.js, retratos.js | Feitos para este jogo | gerados por ferramentas/ | do projeto |
 
 Depois de trocar uma textura, rode `python3 ferramentas/embutir-texturas.py`.

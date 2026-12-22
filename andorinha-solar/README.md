@@ -1,6 +1,6 @@
 # Andorinha Solar
 
-Jogo 3D original de tiro espacial, em português, feito para o navegador.
+Jogo 3D original em português, feito para o navegador: missões de voo e uma aventura a pé em tempo real nas pousadas.
 
 ## Como jogar
 Abra `index.html` no navegador. Não precisa instalar nada nem de internet (sem rede, só muda a fonte dos títulos).
@@ -16,7 +16,23 @@ Abra `index.html` no navegador. Não precisa instalar nada nem de internet (sem 
 | Meia-volta (voo livre) | R | Virar |
 | Pausar | P | Pausar |
 
+## Aventura a pé (Recife Aurora)
+No mapa, escolha **Recife Aurora** e pouse na vila.
+
+| Ação | Teclado e mouse | Toque |
+|---|---|---|
+| Andar / olhar | WASD / mouse | Arrastar à esquerda / à direita |
+| Atirar | Clique | Tiro |
+| Faca (avança no inimigo, 3 golpes) | F ou botão direito | Faca |
+| Rolar (esquiva) | Espaço ou Shift | Rolar |
+| Falar, acender, abrir | E | Botão na tela |
+| Comer fruta | Q | Fruta |
+| Pausar | P | Pausar |
+
+As peças achadas a pé melhoram a faca, a arma, o traje e o avião na oficina da Dona Breu.
+
 ## Conteúdo
+- Aventura em Recife Aurora: vila, três faróis, ruínas com ondas de inimigos, chefe, baús e seis conchas
 - Campanha de 10 missões em mapa ramificado, com rotas secretas e dois finais
 - Trilho, voo livre 360°, submarino e veículo terrestre
 - 9 chefes, 2 aliados, 30 medalhas e oficina com 5 melhorias
@@ -28,6 +44,12 @@ Abra `index.html` no navegador. Não precisa instalar nada nem de internet (sem 
 - `materiais.js`: metal, casco, rocha, coral, cristal, vidro e níveis de detalhe
 - `graficos.js`: céu, água, terreno, sombras, partículas e brilho
 - `jogo.js`: regras, telas e comandos
+- `rpg/aventura.js`: regras, combate, câmera e telas da parte a pé
+- `rpg/mundo.js`: relevo, vila, bosque, ruínas e arena
+- `rpg/natureza.js`: árvores, relva, pedras, chão e sombras de contato
+- `rpg/escultura.js`: personagens e inimigos esculpidos por código
+- `rpg/scene.js`: disposição da vila, do protótipo enviado pelo dono do projeto
+- `assets/modelos.js` e `assets/retratos.js`: modelos e retratos já prontos. Depois de mudar `escultura.js`, rode `node ferramentas/esculpir.js` e `node ferramentas/retratos.js` (pedem Playwright e meshoptimizer)
 - `lib/`: three.js 0.160.0 (licença MIT)
 - `assets/texturas.js`: as seis texturas embutidas, para abrir sem servidor. Gerado por `ferramentas/embutir-texturas.py`
 - `assets/texturas/`: PNG originais das texturas

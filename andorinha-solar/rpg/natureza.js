@@ -75,20 +75,36 @@ function mineral(m,o){const id=JSON.stringify(o);m.customProgramCacheKey=()=>'mi
   ${o.musgo?`float mu=smoothstep(.35,.8,vNw.y+(f3(vPp*1.3)-.45)*.9);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.05,.09,.025),vec3(.17,.23,.06),f3(vPp*3.)),mu*${o.musgo.toFixed(2)});`:''}`)+(o.mar?`diffuseColor.rgb*=mix(.32,1.,smoothstep(${(o.mar-1.4).toFixed(2)},${(o.mar+.9).toFixed(2)},vPp.y+f3(vPp*.5)*1.6));`:''))
  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+RELEVO)};return m}
 /* ---------- chão da ilha: areia ondulada, relva e trilha de seixos ---------- */
-function solo(m){m.customProgramCacheKey=()=>'solo';m.onBeforeCompile=s=>{s.uniforms.uQual=uQual;s.uniforms.uVt=uV.uT;s.vertexShader='attribute vec3 zona;varying vec3 vPp,vNw,vZn;\n'+s.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nvPp=(modelMatrix*vec4(transformed,1.)).xyz;vNw=normalize(objectNormal);vZn=zona;');
- s.fragmentShader='varying vec3 vPp,vNw,vZn;uniform float uQual,uVt;\n'+NOISE+`
+function solo(m){m.customProgramCacheKey=()=>'solo';m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uQual,uVt:uV.uT,uAo:uV.uAo,uAoV:uV.uAoV,uAlto:uV.uAlto});s.vertexShader='attribute vec3 zona;varying vec3 vPp,vNw,vZn;\n'+s.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nvPp=(modelMatrix*vec4(transformed,1.)).xyz;vNw=normalize(objectNormal);vZn=zona;');
+ s.fragmentShader='varying vec3 vPp,vNw,vZn;uniform float uQual,uVt;\n'+AOF+NOISE+`
  vec2 seixo(vec2 p){/* distância à borda e cor de cada pedrinha */vec2 i=floor(p),f=fract(p);float a=9.,b=9.;vec2 k=vec2(0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),o=vec2(hs(i+g),hs(i+g+17.))*.75;float d=length(g+o-f);if(d<a){b=a;a=d;k=i+g;}else if(d<b)b=d;}return vec2(b-a,hs(k+5.));}
  float areia(vec2 p){float w=p.y*1.5+fb(p*.16)*7.;return (sin(w)*.5+.5)*.045*smoothstep(.35,.6,ns(p*.09+3.))+fb(p*1.7)*.05+ns(p*13.)*.008;}
  float alt3(vec3 q){vec2 p=q.xz;float g=vZn.x,t=vZn.y;float h=areia(p);h=mix(h,fb(p*2.6)*.16+ns(p*9.)*.05,g);if(t>.02){vec2 s1=seixo(p*1.05+fb(p*.4));float falha=smoothstep(.36,.56,ns(p*.33+9.));h=mix(h,h*.5+smoothstep(.02,.32,s1.x)*.17*falha,t);}return h;}
  `+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec2 p=vPp.xz;float g=vZn.x,t=vZn.y;float n=fb(p*.9),f=fb(p*4.7);
  vec3 ar=diffuseColor.rgb*(.84+f*.3)*(.93+ns(p*24.)*.14);
- vec3 gr=diffuseColor.rgb*(.42+n*.95)*(.72+f*.6);gr=mix(gr,gr*vec3(1.35,1.12,.62),smoothstep(.5,.72,fb(p*.21+40.))*.6);
+ vec3 gr=diffuseColor.rgb*(.42+n*.95)*(.72+f*.6);gr=mix(gr,gr*vec3(1.35,1.12,.62),smoothstep(.5,.72,fb(p*.21+40.))*.6)*vec3(.8,.78,.74);gr=mix(gr,ar*vec3(.62,.52,.38),smoothstep(.56,.74,fb(p*.55+11.))*.55);
  diffuseColor.rgb=mix(ar,gr,g);
  if(t>.02){vec2 s1=seixo(p*1.05+fb(p*.4));float falha=smoothstep(.36,.56,ns(p*.33+9.));vec3 pd=mix(vec3(.36,.30,.25),vec3(.62,.54,.44),s1.y)*(.75+f*.5);diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb*.62,pd,smoothstep(.02,.16,s1.x)),t*falha);}
  /* areia molhada: mais escura e lisa, com o limite que a onda deixou */
  float mare=-1.02+sin(uVt*.55)*.13+(ns(p*.25+uVt*.05)-.5)*.35;float mo=1.-smoothstep(mare+.12,mare+.55+n*.3,vPp.y);diffuseColor.rgb*=mix(1.,.52,mo);
- diffuseColor.rgb*=.9+.2*n;`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.16,mo*.85);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+RELEVO.replace('clamp(length(fwidth(vPp))*.8,.012,.2)','clamp(length(fwidth(vPp))*.8,.02,.35)').replace('vec3 pn=normalize(nw-gr','gr*=1.-mo*.8;vec3 pn=normalize(nw-gr'))};return m}
+ diffuseColor.rgb*=.9+.2*n;
+ {vec2 ao=aoV(p);float lo=max(1.-uAlto,smoothstep(26.,40.,distance(vPp,cameraPosition)-6.));diffuseColor.rgb*=mix(vec3(1.),vec3(.34,.33,.36),ao.r)*mix(vec3(1.),vec3(.5,.52,.6),ao.g*lo);}`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.16,mo*.85);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+RELEVO.replace('clamp(length(fwidth(vPp))*.8,.012,.2)','clamp(length(fwidth(vPp))*.8,.02,.35)').replace('vec3 pn=normalize(nw-gr','gr*=1.-mo*.8;vec3 pn=normalize(nw-gr'))};return m}
+/* sombra de contato e das copas, pintada uma vez para a ilha toda: serve a perto, a longe e ao modo leve */
+uV.uAo={value:null};uV.uAoV={value:new T.Vector4(0,0,1,1)};uV.uCp={value:new T.Vector2};uV.uMp={value:null};uV.uMv={value:new T.Vector4(0,0,1,1)};uV.uAlto={value:1};
+const AOF='uniform sampler2D uAo;uniform vec4 uAoV;uniform float uAlto;vec2 aoV(vec2 w){return texture2D(uAo,(w-uAoV.xy)/uAoV.zw).rg;}\n';
+/* tapete de relva que acompanha o jogador: denso perto, nada longe */
+function tapete(n,lado,geo){rng=semente(77);const g=new T.InstancedBufferGeometry();for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);g.setIndex(geo.index);const a=new Float32Array(n*4);for(let i=0;i<n;i++)a.set([rng()*lado,rng()*lado,rng()*6.283,R(.7,1.35)],i*4);g.setAttribute('gi',new T.InstancedBufferAttribute(a,4));g.instanceCount=n;rng=Math.random;
+ const m=new T.MeshStandardMaterial({vertexColors:true,side:2,roughness:.85,envMapIntensity:.3});m.customProgramCacheKey=()=>'tapete';m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uVt:uV.uT,uAo:uV.uAo,uAoV:uV.uAoV,uAlto:uV.uAlto,uCp:uV.uCp,uMp:uV.uMp,uMv:uV.uMv});
+  s.vertexShader='attribute vec4 gi;attribute float bal;uniform float uVt;uniform vec2 uCp;uniform sampler2D uMp;uniform vec4 uMv;varying vec3 vTi;\n'+AOF+s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position;{const float T=${lado.toFixed(1)};vec2 q=mod(gi.xy-uCp,T)-T*.5+uCp;vec4 m=texture2D(uMp,(q-uMv.xy)/uMv.z);float d=distance(q,uCp);float h=fract(gi.x*7.13+gi.y*3.7);float e=gi.w*smoothstep(h*.55+.18,h*.55+.42,m.g)*(1.-smoothstep(T*.3,T*.49,d));float c=cos(gi.z),s=sin(gi.z);transformed=vec3(position.x*c-position.z*s,position.y,position.x*s+position.z*c)*e;
+  float g=sin(uVt*.9+q.x*.06+q.y*.05)*.5+.5;transformed.xz+=vec2(sin(uVt*1.7+q.x*.35+q.y*.2),cos(uVt*1.4+q.y*.4))*bal*.13*(.4+g)*e;transformed+=vec3(q.x,e<.05?-50.:m.r-.05,q.y);
+  vec2 ao=aoV(q);float to=sin(q.x*.31+sin(q.y*.23)*2.)*.5+.5;vTi=mix(vec3(.86,1.,.78),vec3(1.22,1.02,.62),to*.7+h*.3)*(.8+h*.35)*(1.-ao.r*.6)*(1.-ao.g*mix(.5,.0,uAlto));}`);
+  s.fragmentShader='varying vec3 vTi;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb*=vTi;').replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n normal=normalize(vNormal);').replace('#include <opaque_fragment>',`
+ #if NUM_DIR_LIGHTS > 0
+ {vec3 Ls=directionalLights[0].direction;float tl=pow(max(dot(normalize(-vViewPosition),Ls),0.),2.5)*.9+.1;outgoingLight+=diffuseColor.rgb*diffuseColor.rgb*directionalLights[0].color*tl*.6;}
+ #endif
+ #include <opaque_fragment>`)};
+ const o=new T.Mesh(g,m);o.frustumCulled=false;o.receiveShadow=true;o.userData.tapete=n;return o}
 /* o que fica entre a lente e o piloto (ou o chefe) se desfaz em pontos */
 uV.uTela={value:new T.Vector2(1,1)};uV.uVe={value:new T.Vector4(0,0,0,0)};uV.uVe2={value:new T.Vector4(0,0,0,0)};
 const DIS=`{float dz=1./gl_FragCoord.w;vec2 sp=gl_FragCoord.xy/uTela.y;float k=1.-smoothstep(3.2,5.6,dz);
@@ -96,4 +112,4 @@ const DIS=`{float dz=1./gl_FragCoord.w;vec2 sp=gl_FragCoord.xy/uTela.y;float k=1
  if(uVe2.w>0.)k=max(k,(1.-smoothstep(uVe2.w,uVe2.w*1.6,length(sp-uVe2.xy)))*step(dz,uVe2.z-4.));
  if(k>.01){float d=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(d<k*1.02)discard;}}`;
 function desfaz(m){if(m.userData.desfaz)return;m.userData.desfaz=1;const f=m.onBeforeCompile,c=m.customProgramCacheKey.call(m);m.customProgramCacheKey=()=>'des'+c;m.onBeforeCompile=(s,r)=>{f.call(m,s,r);Object.assign(s.uniforms,{uTela:uV.uTela,uVe:uV.uVe,uVe2:uV.uVe2});s.fragmentShader='uniform vec2 uTela;uniform vec4 uVe,uVe2;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+DIS)};m.needsUpdate=true}
-return{desfaz,uV,texturas,folhagem,profund,flamboyant,coqueiro,capim,florzinha,pedraGeo,mineral,solo,get tufo(){return tufo},get flor(){return flor},get palma(){return palma}}})();
+return{desfaz,tapete,uV,texturas,folhagem,profund,flamboyant,coqueiro,capim,florzinha,pedraGeo,mineral,solo,get tufo(){return tufo},get flor(){return flor},get palma(){return palma}}})();
