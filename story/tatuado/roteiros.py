@@ -137,7 +137,7 @@ serpente|Quer fugir, guerreiro? Ou quer que ele _ache_ que você fugiu?|fugir fu
 bento|Véu… da *SERPENTE*!|serpente|Véu… da Serpente!|1.7
 borrao|Cem Bentos?! Qual é o _verdadeiro_?!|qual verdadeiro
 bento|O que está te dando um *chute*.|chute||1.0
-narradora|O Barão fugiu com o Tigre. E a Íris fugiu com a _culpa_.|fugiu culpa
+narradora|O Barão fugiu com o Tigre. E a caçadora fugiu com a _culpa_.|fugiu culpa
 andorinha|E o seu efeito colateral, qual é?|efeito
 bento|Eu só consigo falar a verdade. E a verdade é que… eu sinto falta _dela_.|verdade falta
 serpente|E do _gato_?|gato

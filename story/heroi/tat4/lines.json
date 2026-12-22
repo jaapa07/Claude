@@ -366,7 +366,7 @@
   },
   {
    "voice": "narradora",
-   "text": "O Barão fugiu com o Tigre. E a Íris fugiu com a culpa.",
+   "text": "O Barão fugiu com o Tigre. E a caçadora fugiu com a culpa.",
    "key": {
     "culpa": "red"
    },
@@ -374,7 +374,7 @@
     "fugiu",
     "culpa"
    ],
-   "say": "O Barão fugiu com o Tigre. E a Íris fugiu com a culpa."
+   "say": "O Barão fugiu com o Tigre. E a caçadora fugiu com a culpa."
   },
   {
    "voice": "andorinha",
