@@ -220,9 +220,9 @@ teo|Eu queria tanto isso. Por que parece que falta _tudo_?|queria falta
 vo|Porque falta, meu filho. Mas pelo… *cresce*.|filho cresce
 narradora|E, no escuro, bem no meio da testa…|escuro testa
 teo|Vó? Tem alguma coisa *coçando*.|coisa'''
-E[7]='''narradora|Um fio. Um *único* fio. Dois milímetros de altura.|único altura
+E[7]='''narradora|Um fio. Um *único* fio, de dois milímetros de altura.|único altura
 fio|Tamanho não é _documento_!|tamanho documento
-teo|*CELSO?!*||Celso?
+teo|*CELSO*?! É você?!|você|Celso? É você?
 fio|A raiz ficou, garoto! A *RAIZ*!|raiz|A raiz ficou, garoto! A raiz!
 breno|Ele voltou! Em versão _econômica_!|voltou
 vo|Ao amanhecer, o Imperador vai apontar a Grande Pinça pro mundo de _vocês_.|amanhecer imperador

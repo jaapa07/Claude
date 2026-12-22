@@ -65,7 +65,7 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Um fio. Um único fio. Dois milímetros de altura.",
+   "text": "Um fio. Um único fio, de dois milímetros de altura.",
    "key": {
     "único": "yellow"
    },
@@ -73,7 +73,7 @@
     "único",
     "altura"
    ],
-   "say": "Um fio. Um único fio. Dois milímetros de altura."
+   "say": "Um fio. Um único fio, de dois milímetros de altura."
   },
   {
    "voice": "fio",
@@ -89,12 +89,14 @@
   },
   {
    "voice": "teo",
-   "text": "CELSO?!",
+   "text": "CELSO?! É você?!",
    "key": {
     "CELSO": "yellow"
    },
-   "must": [],
-   "say": "Celso?"
+   "must": [
+    "você"
+   ],
+   "say": "Celso? É você?"
   },
   {
    "voice": "fio",

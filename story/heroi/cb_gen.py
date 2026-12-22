@@ -29,7 +29,7 @@ for i, L in enumerate(spec["lines"]):
         w = m.generate(say, language_id="pt", exaggeration=v.get("ex", 0.5) + [0, 0.1, -0.05, 0.15][k], cfg_weight=v.get("cfg", 0.5), **kw)
         p = os.path.join(part, "vo", f"_take{i:02d}_{k}.wav"); torchaudio.save(p, w.cpu(), m.sr)
         r = subprocess.run([FW, "-c", CHK, p], capture_output=True, text=True).stdout.strip()
-        ok = all(x in norm(r) for x in must); takes.append((ok, p)); print(f"line {i:2d} take {k} {w.shape[-1] / m.sr:5.2f}s {'OK ' if ok else '-- '} {r}", flush=True)
+        ok = all(x in norm(r) for x in must) and len(norm(r).split()) <= len(norm(say).split()) * 1.3 + 2; takes.append((ok, p)); print(f"line {i:2d} take {k} {w.shape[-1] / m.sr:5.2f}s {'OK ' if ok else '-- '} {r}", flush=True)
         if ok: break
     p = next((p for ok, p in takes if ok), takes[0][1]); pt = v.get("pitch", 1.0); sr = m.sr
     af = f"asetrate={int(sr * pt)},aresample={sr},atempo={1 / pt * v.get('tempo', 1.0):.4f}" if pt != 1 else f"atempo={v.get('tempo', 1.0)}"
