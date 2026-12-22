@@ -40,7 +40,7 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Prisão do Castelo Liso. Nenhum pelo entra. Nenhum pelo sai.",
+   "text": "Prisão do Castelo Liso. Nenhum pelo entra… e nenhum pelo sai.",
    "key": {
     "pelo": "red"
    },
@@ -48,7 +48,7 @@
     "prisão",
     "castelo"
    ],
-   "say": "Prisão do Castelo Liso. Nenhum pelo entra. Nenhum pelo sai."
+   "say": "Prisão do Castelo Liso. Nenhum pelo entra... e nenhum pelo sai."
   },
   {
    "voice": "breno",
@@ -230,7 +230,7 @@
   },
   {
    "voice": "pinca",
-   "text": "Que cena linda. Vou arrancar os dois de uma vez!",
+   "text": "Mas que cena linda! Vou arrancar os dois de uma vez!",
    "key": {
     "dois": "red"
    },
@@ -238,7 +238,7 @@
     "cena",
     "arrancar"
    ],
-   "say": "Que cena linda. Vou arrancar os dois de uma vez!"
+   "say": "Mas que cena linda! Vou arrancar os dois de uma vez!"
   },
   {
    "voice": "celso",
