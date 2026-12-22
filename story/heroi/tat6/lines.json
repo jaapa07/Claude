@@ -50,15 +50,16 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Sexta marca. Dentro do vulcão. Porque na praia não tinha.",
+   "text": "A sexta marca ficava dentro de um vulcão. Porque na praia não tinha.",
    "key": {
     "vulcão": "red"
    },
    "must": [
+    "sexta",
     "marca",
     "praia"
    ],
-   "say": "Sexta marca. Dentro do vulcão. Porque na praia não tinha."
+   "say": "A sexta marca ficava dentro de um vulcão. Porque na praia não tinha."
   },
   {
    "voice": "dragao",

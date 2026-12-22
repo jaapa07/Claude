@@ -173,7 +173,7 @@ bento|Nenhum. Por quê? _Auuuuu!_|nenhum|Nenhum. Por quê? Auuuu!|.4
 tigre|Um gato. Morando com um _cachorro_. Que fase.|gato cachorro
 narradora|Cinco marcas. Dois dias. E, no horizonte… o fogo do _dragão_.|marcas fogo
 nina|Bento… vem logo. Eu estou perdendo a minha _cor_.|logo perdendo cor||.8'''
-E[6]='''narradora|Sexta marca. Dentro do _vulcão_. Porque na praia não tinha.|marca praia
+E[6]='''narradora|A sexta marca ficava dentro de um _vulcão_. Porque na praia não tinha.|sexta marca praia
 dragao|Quem ousa?! Ah, oi. Vocês trouxeram *salsicha*?|trouxeram salsicha
 bento|Eu vim buscar a sua marca.|marca
 dragao|O meu fogo é a _raiva_. Quanta raiva cabe em você, pequenino?|fogo raiva
