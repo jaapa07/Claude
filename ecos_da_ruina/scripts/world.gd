@@ -628,7 +628,8 @@ func cycle_behavior() -> void:
 	var i := order.find(Game.behavior)
 	Game.behavior = order[(i + 1) % order.size()]
 	var names := {"acompanhar": "Acompanhar", "atacar": "Atacar alvo", "proteger": "Proteger", "preservar": "Preservar (poupa criaturas com ≤20% de vida)"}
-	say("Comportamento: " + names[Game.behavior])
+	if Game.active_ind().is_empty():      # com criatura, o HUD mostra "Modo: ..." por alguns segundos (hud.gd)
+		say("Comportamento: " + names[Game.behavior])
 	Audio.play("ui_move")
 
 func safe_pos_near(p: Vector2) -> Vector2:

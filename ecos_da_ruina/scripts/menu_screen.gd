@@ -5,7 +5,10 @@ class_name MenuScreen
 signal closed
 
 var title := ""
-var items: Array = []           # {"t": String, "fn": Callable, "en": bool, "info": String|Callable, "l": Callable, "r": Callable}
+## Itens: {"t": String, "fn": Callable, "en": bool, "info": String|Callable, "l": Callable, "r": Callable}
+## Para caber na lista estreita: "v" é o valor em coluna à direita e "lb" os rótulos sem o valor, do completo ao mais curto
+## (vale o primeiro que couber). "t" continua sendo o texto inteiro; "lb_ok": o painel já diz tudo, não precisa repetir "t" nele.
+var items: Array = []
 var sel := 0
 var info_default := ""
 var can_cancel := true
@@ -73,8 +76,17 @@ func _input(event: InputEvent) -> void:
 				if on_key.is_valid():
 					on_key.call()
 			_refresh()
+		elif event is InputEventJoypadButton and event.pressed:
+			get_viewport().set_input_as_handled()
+			key_capture = ""        # quem está no controle não tem tecla para apertar: desiste da troca
+			_refresh()
 		return
-	if event.is_action_pressed("ui_up"):
+	if event is InputEventJoypadMotion:
+		return            # o analógico navega por Pad.nav (um passo por inclinação, com repetição)
+	if event is InputEventJoypadButton and event.is_action_pressed("pause"):
+		if can_cancel:
+			close()
+	elif event.is_action_pressed("ui_up"):
 		_move(-1)
 	elif event.is_action_pressed("ui_down"):
 		_move(1)
@@ -107,6 +119,14 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+## Passo de navegação vindo do controle.
+func nav(action: String) -> void:
+	match action:
+		"ui_up": _move(-1)
+		"ui_down": _move(1)
+		"ui_left": _side("l")
+		"ui_right": _side("r")
 
 func _item_at(p: Vector2) -> int:
 	if title_mode:
@@ -164,6 +184,18 @@ func close() -> void:
 	closed.emit()
 	queue_free()
 
+## Primeiro rótulo do item que cabe em `room` pixels (o mais curto, se nenhum couber).
+func _label_for(it: Dictionary, room: float) -> String:
+	var opts: Array = it.get("lb", [it.get("t", "")])
+	for o in opts:
+		if str(o).length() * 8.0 <= room:
+			return str(o)
+	return str(opts[-1])
+
+## A linha mostra o rótulo completo (só com o valor em coluna)? Senão o texto inteiro vai para o painel lateral.
+func _shown_whole(it: Dictionary, shown: String) -> bool:
+	return it.has("lb") and (it.get("lb_ok", false) or str(it["lb"][0]) == shown)
+
 func _info_text() -> String:
 	if items.is_empty():
 		return Game.k(info_default)
@@ -179,6 +211,13 @@ var _list_panel: NinePatchRect
 var _title_lab: Label
 var _rows: Array = []
 var _row_icons: Array = []
+var _vals: Array = []          # valores em coluna, à direita
+var _mq: Control               # linha selecionada que não coube: o texto desliza dentro desta janela
+var _mq_lab: Label
+var _mq_t := 0.0
+var _mq_src := ""
+const MQ_WAIT := 0.9           # pausa em cada ponta
+const MQ_SPEED := 40.0         # pixels por segundo
 var _sel_bar: NinePatchRect
 var _cursor: TextureRect
 var _count_lab: Label
@@ -209,18 +248,26 @@ func _build() -> void:
 	_cursor = TextureRect.new(); _cursor.texture = Art.sprite_tex("fx_target"); _cursor.rotation = -PI / 2.0
 	_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_cursor)
 	_title_lab = Fonts.label("", 11, Color(1.0, 0.85, 0.4)); _title_lab.clip_text = true
+	_title_lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_title_lab.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; add_child(_title_lab)
 	for i in VIS:
 		var l := Fonts.label("", 10)
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER     # centrado: o corte da caixa não come o acento das maiúsculas
 		add_child(l)
 		_rows.append(l)
+		var vl := Fonts.label("", 8)
+		vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; vl.visible = false
+		add_child(vl)
+		_vals.append(vl)
 		var ic := TextureRect.new(); ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.size = Vector2(12, 12); ic.visible = false
 		add_child(ic)
 		_row_icons.append(ic)
+	_mq = Control.new(); _mq.clip_contents = true; _mq.visible = false; _mq.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_mq)
+	_mq_lab = Fonts.label("", 8); _mq_lab.position = Vector2(0, 3); _mq.add_child(_mq_lab)
 	_up_arrow = Fonts.label("▲", 8, Color(1, 0.85, 0.45)); add_child(_up_arrow)
 	_down_arrow = Fonts.label("▼", 8, Color(1, 0.85, 0.45)); add_child(_down_arrow)
 	_count_lab = Fonts.label("", 8, Color(0.6, 0.6, 0.75)); add_child(_count_lab)
@@ -229,7 +276,7 @@ func _build() -> void:
 	_info_lab = Fonts.label("", 9, Color(0.92, 0.92, 1.0))
 	_info_panel.add_child(_info_lab)
 	_info_page_lab = Fonts.label("", 7, Color(0.7, 0.75, 1.0)); _info_panel.add_child(_info_page_lab)
-	_foot_lab = Fonts.label("", 8, Color(0.65, 0.65, 0.8)); _foot_lab.clip_text = true; add_child(_foot_lab)
+	_foot_lab = Fonts.label("", 8, Color(0.65, 0.65, 0.8)); _foot_lab.clip_text = true; _foot_lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; add_child(_foot_lab)
 	_info_icon = TextureRect.new(); _info_icon.scale = Vector2(2, 2); _info_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_info_panel.add_child(_info_icon)
 	_key_panel = UIKit.panel(Vector2(100, 108), Vector2(280, 34), UIKit.FR_WARN); _key_panel.visible = false
@@ -248,6 +295,14 @@ func _process(delta: float) -> void:
 	_t += delta
 	# o cursor "respira"; o brilho de raridade pulsa; páginas longas do painel viram sozinhas
 	_cursor.modulate.a = 0.75 + 0.25 * sin(_t * 6.0)
+	if _mq.visible:
+		# vai e volta devagar, com pausa nas pontas
+		_mq_t += delta
+		var over: float = maxf(0.0, _mq_lab.text.length() * 8.0 - _mq.size.x)
+		var run := over / MQ_SPEED
+		var ph := fmod(_mq_t, 2.0 * (MQ_WAIT + run))
+		var off := clampf(ph - MQ_WAIT, 0.0, run) if ph < MQ_WAIT * 2.0 + run else clampf(2.0 * (MQ_WAIT + run) - ph, 0.0, run)
+		_mq_lab.position.x = -roundf(off * MQ_SPEED)
 	if _info_glow.visible:
 		_info_glow.modulate.a = 0.55 + 0.35 * sin(_t * 3.0)
 	if _info_pages.size() > 1:
@@ -262,6 +317,8 @@ func _footer_text() -> String:
 	var cur: Dictionary = items[sel] if (sel >= 0 and sel < items.size()) else {}
 	var adj: bool = (cur.has("l") and cur["l"].is_valid()) or (cur.has("r") and cur["r"].is_valid())
 	if footer.begins_with("↑↓ navegar"):
+		if Pad.active:
+			return "%s: ↑↓ navegar  •  %s%s volta" % ["Direcional", "← → ajustar  •  " if adj else Pad.label("interact") + " confirma  •  ", Pad.label("dodge")]
 		if TouchControls.active:
 			return "Toque no item  •  OK confirma  •  Voltar sai" if not adj else "Toque no valor para mudar  •  Voltar sai"
 		if adj:
@@ -299,20 +356,22 @@ func _refresh() -> void:
 		_title_lab.visible = false; _info_panel.visible = false; _count_lab.visible = false; _info_glow.visible = false
 		_up_arrow.visible = false; _down_arrow.visible = false
 		var x := 170.0; var y := 120.0
+		_mq.visible = false
 		_list_panel.position = Vector2(x - 12, y - 10); _list_panel.size = Vector2(164, items.size() * 16 + 18)
 		for r in VIS:
 			var l: Label = _rows[r]
 			_row_icons[r].visible = false
+			_vals[r].visible = false
 			l.visible = r < items.size()
 			if r < items.size():
 				var it: Dictionary = items[r]
-				l.text = it["t"]; l.position = Vector2(x + 4, y + r * 16.0); l.size = Vector2(140, 14)
+				l.text = it["t"]; l.position = Vector2(x + 4, y + r * 16.0 - 3.0); l.size = Vector2(140, 14)
 				l.modulate = (Color(1, 0.95, 0.75) if r == sel else Color.WHITE) if it.get("en", true) else Color(0.5, 0.5, 0.55)
 		_sel_bar.visible = true; _cursor.visible = true
 		_sel_bar.position = Vector2(x - 4, y + sel * 16.0 - 3); _sel_bar.size = Vector2(148, 15)
 		_cursor.position = Vector2(x - 10, y + sel * 16.0 + 10)
 		_foot_lab.text = _info_text().get_slice("\n", 0)
-		_foot_lab.position = Vector2(8, 248); _foot_lab.size = Vector2(464, 12); _foot_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_foot_lab.position = Vector2(8, 246); _foot_lab.size = Vector2(464, 12); _foot_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		return
 	_logo.visible = false; _sub.visible = false
 	_title_lab.visible = true
@@ -329,18 +388,21 @@ func _refresh() -> void:
 		if right_used:
 			_right = 432.0
 		if left_used and right_used:
-			_lw = min(list_w, 200.0)
+			_lw = min(list_w, 208.0)
 		else:
 			_lw = min(list_w, 240.0)
 	var pw := _lw + 12.0
 	_list_panel.position = Vector2(X0 - 6, Y0 - 6); _list_panel.size = Vector2(pw, 232)
-	_title_lab.text = title; _title_lab.position = Vector2(X0 + 2, Y0 + 1); _title_lab.size = Vector2(_lw - 4, 14)
+	_title_lab.text = title; _title_lab.position = Vector2(X0 + 2, Y0 - 2); _title_lab.size = Vector2(_lw - 4, 14)
+	_mq.visible = false
 	for r in VIS:
 		var i := scroll + r
 		var l: Label = _rows[r]
 		var ic: TextureRect = _row_icons[r]
 		l.visible = i < items.size()
 		ic.visible = false
+		var vl: Label = _vals[r]
+		vl.visible = false
 		if i >= items.size():
 			continue
 		var it: Dictionary = items[i]
@@ -352,20 +414,36 @@ func _refresh() -> void:
 			ic.visible = true
 			ic.modulate = Color.WHITE if it.get("en", true) else Color(0.5, 0.5, 0.5)
 			tx += 13.0
-		l.position = Vector2(tx, Y0 + 22.0 + r * 16.0)
-		l.size = Vector2(X0 + _lw - 4.0 - tx, 14)
+		var room := X0 + _lw - 4.0 - tx
+		var val := str(it.get("v", ""))
+		if val != "":
+			vl.visible = true
+			vl.text = val
+			vl.size = Vector2(val.length() * 8.0, 8)
+			vl.position = Vector2(tx + room - vl.size.x, Y0 + 22.0 + r * 16.0)
+			room -= vl.size.x + 8.0
+		l.position = Vector2(tx, Y0 + 19.0 + r * 16.0)
+		l.size = Vector2(room, 14)
 		l.add_theme_font_size_override("font_size", 8)
 		if it.get("hdr", false):
 			l.modulate = Color(0.6, 0.72, 1.0)
-			var ht := str(it["t"])
+			var ht := _label_for(it, room)
 			l.text = ("— " + ht + " —") if ht.length() * 8 + 40 < _lw else ht
 		else:
-			l.text = it["t"]
+			l.text = _label_for(it, room)
 			var base_col: Color = it.get("col", Color.WHITE)
 			l.modulate = base_col if it.get("en", true) else base_col.darkened(0.5)
+			vl.modulate = l.modulate if it.has("col") or not it.get("en", true) else Color(1.0, 0.92, 0.65)
+			if i == sel and l.text.length() * 8.0 > room + 1.0:
+				_mq.visible = true
+				_mq.position = l.position; _mq.size = l.size
+				_mq_lab.modulate = l.modulate
+				if _mq_src != l.text:
+					_mq_src = l.text; _mq_t = 0.0; _mq_lab.text = l.text; _mq_lab.position.x = 0.0
+				l.visible = false
 	var row := sel - scroll
 	_sel_bar.visible = row >= 0 and row < VIS and not items.is_empty()
-	_sel_bar.position = Vector2(X0 - 2, Y0 + 19.0 + row * 16.0); _sel_bar.size = Vector2(_lw - 2, 15)
+	_sel_bar.position = Vector2(X0 - 2, Y0 + 19.0 + row * 16.0); _sel_bar.size = Vector2(_lw + 1, 15)
 	_cursor.visible = _sel_bar.visible
 	_cursor.position = Vector2(X0 - 9, Y0 + 30.0 + row * 16.0)
 	# rolagem: setas mostram que há mais itens acima/abaixo
@@ -393,7 +471,7 @@ func _refresh() -> void:
 	var srow := sel - scroll
 	if srow >= 0 and srow < VIS and not cur.is_empty() and not cur.get("hdr", false):
 		var rl: Label = _rows[srow]
-		if Fonts.pixel().get_string_size(str(cur.get("t", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x > rl.size.x + 1.0:
+		if rl.text != str(cur.get("t", "")) and not _shown_whole(cur, rl.text) or rl.text.length() * 8.0 > rl.size.x + 1.0:
 			src = str(cur["t"]) + ("\n\n" + src if src.strip_edges() != "" else "")
 	var cols := int(txt_w / 8.0)
 	var rows := 20
@@ -417,4 +495,4 @@ func _refresh() -> void:
 		_info_glow.position = _info_panel.position; _info_glow.size = _info_panel.size
 		_info_glow.self_modulate = glow_col
 	_foot_lab.text = _footer_text()
-	_foot_lab.position = Vector2(X0, 254); _foot_lab.size = Vector2(472.0 - X0, 12); _foot_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_foot_lab.position = Vector2(X0, 252); _foot_lab.size = Vector2(472.0 - X0, 12); _foot_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

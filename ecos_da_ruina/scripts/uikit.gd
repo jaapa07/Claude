@@ -21,6 +21,13 @@ const IC_CRISTAL := 5
 const IC_ECO := 6
 const IC_INFO := 7
 
+# ---- ícones pequenos do HUD (coluna em hud3_icons.png); 0-3 são os modos da criatura
+const MI_ESTRELA := 4
+const MI_FRAG := 5
+const MI_SELO := 6
+const MI_TONICO := 7
+const MI_ECO := 12
+
 static func panel(pos: Vector2, size: Vector2, kind := FR_MENU) -> NinePatchRect:
 	var p := NinePatchRect.new()
 	p.texture = Art.region("ui2_frames", kind * 24, 0, 24, 24)
@@ -29,6 +36,26 @@ static func panel(pos: Vector2, size: Vector2, kind := FR_MENU) -> NinePatchRect
 	p.size = size
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return p
+
+## Moldura fina e translúcida do HUD (assets/src/95_hud.pxl, 12x12, margem 4).
+static func thin(pos: Vector2, size: Vector2) -> NinePatchRect:
+	var p := NinePatchRect.new()
+	p.texture = Art.sprite_tex("hud3_frame")
+	p.patch_margin_left = 4; p.patch_margin_right = 4; p.patch_margin_top = 4; p.patch_margin_bottom = 4
+	p.position = pos
+	p.size = size
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+static func mini_tex(idx: int) -> Texture2D:
+	return Art.region("hud3_icons", idx * 10, 0, 10, 10)
+
+static func mini(idx: int) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = mini_tex(idx)
+	t.size = Vector2(10, 10)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
 
 ## Barra de seleção dos menus (9-slice 12x12, margem 4).
 static func sel_bar() -> NinePatchRect:

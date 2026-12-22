@@ -10,6 +10,7 @@ var toasts: Array = []
 const TOAST_MAX_VIS := 3
 const TOAST_LIFE := 3.2
 var banner_t := 0.0
+var banner_dur := 2.8
 var boss: Node = null
 var dlg_lines: Array = []
 var dlg_i := 0
@@ -50,6 +51,7 @@ var memory_tint := false
 var _root: Control
 var _top: CanvasLayer
 var _toast_layer: Control
+var _hp_panel: NinePatchRect
 var _hp: TextureProgressBar
 var _vig: TextureProgressBar
 var _en: TextureProgressBar
@@ -58,23 +60,38 @@ var _hero_lab: Label
 var _cr_panel: NinePatchRect
 var _cr_icon: TextureRect
 var _cr_icon_sp := ""
-var _cr_name: Label
+var _cr_name: Label          # "Nv12", ou a mensagem "Nenhuma criatura"
 var _cr_hp: TextureProgressBar
-var _cr_skill: Label
+var _cr_skill: Label         # tecla da habilidade / segundos de recarga
+var _cr_star: TextureRect    # estrela acesa: habilidade pronta (toque ou tecla de nome comprido)
 var _cr_cd: TextureProgressBar
-var _cr_beh: Label
+var _cr_beh: TextureRect     # ícone do modo da criatura
+var _note: NinePatchRect     # nome da criatura ou "Modo: ..." por alguns segundos, só quando muda
+var _note_lab: Label
+var _note_t := 0.0
+var _note_uuid := ""
+var _note_beh := ""
 var _res: Array = []
-var _swap_lab: Label
+var _rp: NinePatchRect
+var _r_icons: Array = []
 var _frag_lab: Label
 var _seal_lab: Label
 var _ton_lab: Label
-var _eco_lab: Label
+var _ecos: Array = []
 var _boss_panel: NinePatchRect
 var _boss_name: Label
 var _boss_bar: TextureProgressBar
 var _prompt: NinePatchRect
 var _prompt_lab: Label
+var _obj: NinePatchRect
 var _obj_lab: Label
+var _obj_text := ""
+var _obj_map := ""
+var _obj_t := 0.0
+var _idle_t := 0.0
+const OBJ_SECS := 7.0        # objetivo na tela ao mudar ou ao entrar no mapa
+const OBJ_IDLE := 5.0        # parado por este tempo, o objetivo volta
+const NOTE_SECS := 3.0
 var _hint: NinePatchRect
 var _hint_lab: Label
 var _hint_icon: TextureRect
@@ -83,7 +100,6 @@ var _cap_lab: Label
 var _cap_bar: TextureProgressBar
 var _banner: NinePatchRect
 var _banner_lab: Label
-var _banner_y := 100.0   # abaixo da linha "Modo:" do quadro da criatura (y 88–96)
 var _dlg: NinePatchRect
 var _dlg_tab: NinePatchRect
 var _dlg_name: Label
@@ -107,65 +123,72 @@ func _ready() -> void:
 	_root.size = size
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
-	# herói
-	var hp_panel := UIKit.panel(Vector2(4, 4), Vector2(150, 38), UIKit.FR_HUD)
-	_root.add_child(hp_panel)
-	_hero_lab = Fonts.label("Herói", 8, Color(1, 0.9, 0.6)); _hero_lab.position = Vector2(7, 6); hp_panel.add_child(_hero_lab)
-	_hp_lab = Fonts.label("", 7); _hp_lab.position = Vector2(86, 6); _hp_lab.size = Vector2(58, 10); _hp_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; hp_panel.add_child(_hp_lab)
-	_hp = Art.bar(1, 140); _hp.position = Vector2(5, 17); _hp.size = Vector2(140, 6); hp_panel.add_child(_hp)
-	_vig = Art.bar(2, 140); _vig.position = Vector2(5, 24); hp_panel.add_child(_vig)
-	_en = Art.bar(3, 140); _en.position = Vector2(5, 29); hp_panel.add_child(_en)
-	# criatura ativa
-	_cr_panel = UIKit.panel(Vector2(4, 44), Vector2(150, 42), UIKit.FR_HUD)
+	# herói: nível à esquerda, vida com o número por cima, vigor e energia finos
+	_hp_panel = UIKit.thin(Vector2(4, 4), Vector2(106, 26))
+	_root.add_child(_hp_panel)
+	_hero_lab = Fonts.label("", 8, Color(1, 0.9, 0.6)); _hero_lab.position = Vector2(5, 4); _hero_lab.size = Vector2(16, 18)
+	_hero_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _hp_panel.add_child(_hero_lab)
+	_hp = Art.bar(1, 77); _hp.position = Vector2(25, 4); _hp.size = Vector2(77, 9); _hp_panel.add_child(_hp)
+	_hp_lab = Fonts.label("", 8); _hp_lab.position = Vector2(25, 5); _hp_lab.size = Vector2(77, 8); _hp_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _hp_panel.add_child(_hp_lab)
+	_vig = Art.bar(2, 77); _vig.position = Vector2(25, 14); _hp_panel.add_child(_vig)
+	_en = Art.bar(3, 77); _en.position = Vector2(25, 19); _hp_panel.add_child(_en)
+	# criatura ativa: retrato, nível, modo (ícone), habilidade, vida e recarga
+	_cr_panel = UIKit.thin(Vector2(4, 32), Vector2(106, 28))
 	_root.add_child(_cr_panel)
-	_cr_name = Fonts.label("", 8, Color(0.75, 1.0, 0.8)); _cr_name.position = Vector2(32, 6); _cr_panel.add_child(_cr_name)
-	_cr_hp = Art.bar(4, 112); _cr_hp.position = Vector2(32, 16); _cr_hp.size = Vector2(112, 5); _cr_panel.add_child(_cr_hp)
-	_cr_skill = Fonts.label("", 7, Color(1, 1, 0.7)); _cr_skill.position = Vector2(32, 23); _cr_panel.add_child(_cr_skill)
-	_cr_cd = Art.bar(3, 112); _cr_cd.position = Vector2(32, 33); _cr_panel.add_child(_cr_cd)
-	_cr_beh = Fonts.label("", 7, Color(0.8, 0.8, 0.95)); _cr_beh.position = Vector2(6, 88); _root.add_child(_cr_beh)
+	_cr_name = Fonts.label("", 8, Color(0.75, 1.0, 0.8)); _cr_panel.add_child(_cr_name)
+	_cr_beh = UIKit.mini(0); _cr_beh.position = Vector2(65, 3); _cr_panel.add_child(_cr_beh)
+	_cr_skill = Fonts.label("", 8, Color(1, 1, 0.7)); _cr_panel.add_child(_cr_skill)
+	_cr_star = UIKit.mini(UIKit.MI_ESTRELA); _cr_star.position = Vector2(91, 3); _cr_panel.add_child(_cr_star)
+	_cr_hp = Art.bar(4, 72); _cr_hp.position = Vector2(30, 14); _cr_hp.size = Vector2(72, 6); _cr_panel.add_child(_cr_hp)
+	_cr_cd = Art.bar(3, 72); _cr_cd.position = Vector2(30, 21); _cr_panel.add_child(_cr_cd)
 	for i in 2:
-		var p := UIKit.panel(Vector2(156 + i * 34, 44), Vector2(32, 30), UIKit.FR_HUD)
+		var p := UIKit.thin(Vector2(112 + i * 26, 32), Vector2(24, 28))
 		p.visible = false
 		_root.add_child(p)
-		var bar := Art.bar(4, 24); bar.position = Vector2(4, 23); p.add_child(bar)
-		_res.append({"panel": p, "bar": bar, "icon": null, "sp": ""})
-	_swap_lab = Fonts.label("", 7, Color(0.7, 0.85, 1)); _swap_lab.position = Vector2(158, 76); _root.add_child(_swap_lab)
-	# recursos (direita)
-	var rp := UIKit.panel(Vector2(358, 4), Vector2(118, 38), UIKit.FR_HUD)
-	_root.add_child(rp)
-	var i1 := UIKit.icon(3); i1.position = Vector2(5, 4); rp.add_child(i1)
-	_frag_lab = Fonts.label("0", 8, Color(0.7, 0.95, 1)); _frag_lab.position = Vector2(21, 8); rp.add_child(_frag_lab)
-	var i2 := UIKit.icon(0); i2.position = Vector2(56, 4); rp.add_child(i2)
-	_seal_lab = Fonts.label("0", 8); _seal_lab.position = Vector2(72, 8); rp.add_child(_seal_lab)
-	var i3 := UIKit.icon(2); i3.position = Vector2(84, 4); rp.add_child(i3)
-	_ton_lab = Fonts.label("0", 8); _ton_lab.position = Vector2(100, 8); rp.add_child(_ton_lab)
-	var i4 := UIKit.icon(6); i4.position = Vector2(5, 19); rp.add_child(i4)
-	_eco_lab = Fonts.label("—", 7, Color(0.75, 1, 0.65)); _eco_lab.position = Vector2(21, 24); _eco_lab.size = Vector2(92, 10); _eco_lab.clip_text = true; rp.add_child(_eco_lab)
-	# chefão: moldura carmim própria
-	_boss_panel = UIKit.panel(Vector2(156, 3), Vector2(200, 32), UIKit.FR_BOSS); _boss_panel.visible = false; _root.add_child(_boss_panel)
-	_boss_name = Fonts.label("", 10, Color(1, 0.85, 0.5)); _boss_name.position = Vector2(6, 7); _boss_name.size = Vector2(188, 10)
-	_boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _boss_name.clip_text = true; _boss_panel.add_child(_boss_name)
-	_boss_bar = Art.bar(1, 184); _boss_bar.position = Vector2(8, 19); _boss_bar.size = Vector2(184, 6); _boss_panel.add_child(_boss_bar)
-	# dica, captura, prompt, objetivo
-	_hint = UIKit.panel(Vector2(10, 204), Vector2(460, 28), UIKit.FR_HUD); _root.add_child(_hint)
+		var bar := Art.bar(4, 18); bar.position = Vector2(3, 21); p.add_child(bar)
+		var cdl := Fonts.label("", 8, Color(0.7, 0.85, 1)); cdl.position = Vector2(0, 8); cdl.size = Vector2(24, 8)
+		cdl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; p.add_child(cdl)
+		_res.append({"panel": p, "bar": bar, "icon": null, "sp": "", "cd": cdl})
+	_note = UIKit.thin(Vector2(4, 62), Vector2(80, 16)); _note.visible = false; _root.add_child(_note)
+	_note_lab = Fonts.label("", 8, Color(0.85, 0.88, 1.0)); _note_lab.position = Vector2(5, 4); _note.add_child(_note_lab)
+	# recursos (direita): uma linha só; a largura acompanha os números
+	_rp = UIKit.thin(Vector2(376, 4), Vector2(100, 18))
+	_root.add_child(_rp)
+	for ic in [UIKit.MI_FRAG, UIKit.MI_SELO, UIKit.MI_TONICO]:
+		var t := UIKit.mini(ic); t.position.y = 4; _rp.add_child(t); _r_icons.append(t)
+	_frag_lab = Fonts.label("0", 8, Color(0.7, 0.95, 1)); _rp.add_child(_frag_lab)
+	_seal_lab = Fonts.label("0", 8); _rp.add_child(_seal_lab)
+	_ton_lab = Fonts.label("0", 8); _rp.add_child(_ton_lab)
+	# Ecos nos atalhos 1 e 2, só ícone (à esquerda do ícone do clima, que fica em weather_fx.gd)
+	for i in 2:
+		var ep := UIKit.thin(Vector2(410 + i * 22, 24), Vector2(20, 20)); ep.visible = false; _root.add_child(ep)
+		var ei := UIKit.mini(UIKit.MI_ECO); ei.position = Vector2(5, 5); ep.add_child(ei)
+		var el := Fonts.label("", 8); el.position = Vector2(0, 7); el.size = Vector2(20, 8); el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; ep.add_child(el)
+		_ecos.append({"panel": ep, "icon": ei, "cd": el})
+	# chefão: moldura carmim própria, entre os dois cantos
+	_boss_panel = UIKit.panel(Vector2(138, 2), Vector2(204, 27), UIKit.FR_BOSS); _boss_panel.visible = false; _root.add_child(_boss_panel)
+	_boss_name = Fonts.label("", 8, Color(1, 0.85, 0.5)); _boss_name.position = Vector2(6, 6); _boss_name.size = Vector2(192, 8)
+	_boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _boss_panel.add_child(_boss_name)
+	_boss_bar = Art.bar(1, 184); _boss_bar.position = Vector2(10, 16); _boss_bar.size = Vector2(184, 6); _boss_panel.add_child(_boss_bar)
+	# dica, captura, prompt, objetivo: posições em _layout_bottom()
+	_hint = UIKit.panel(Vector2(10, 204), Vector2(460, 28), UIKit.FR_HUD); _hint.visible = false; _root.add_child(_hint)
 	_hint_icon = UIKit.toast_icon(UIKit.IC_INFO); _hint_icon.position = Vector2(6, 6); _hint.add_child(_hint_icon)
-	_hint_lab = Fonts.label("", 8, Color(0.85, 1.0, 0.85)); _hint_lab.position = Vector2(24, 5); _hint_lab.size = Vector2(430, 20); _hint_lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hint_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _hint_lab.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; _hint.add_child(_hint_lab)
+	_hint_lab = Fonts.label("", 8, Color(0.85, 1.0, 0.85)); _hint_lab.position = Vector2(26, 6); _hint.add_child(_hint_lab)
 	_cap = UIKit.panel(Vector2(40, 160), Vector2(400, 40), UIKit.FR_HUD); _cap.visible = false; _root.add_child(_cap)
-	_cap_lab = Fonts.label("", 8, Color(0.75, 1, 1)); _cap_lab.position = Vector2(6, 5); _cap_lab.size = Vector2(388, 24); _cap_lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_cap_lab = Fonts.label("", 8, Color(0.75, 1, 1)); _cap_lab.position = Vector2(6, 6)
 	_cap_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _cap.add_child(_cap_lab)
-	_cap_bar = Art.bar(3, 300); _cap_bar.position = Vector2(50, 31); _cap.add_child(_cap_bar)
-	_prompt = UIKit.panel(Vector2(190, 234), Vector2(100, 18), UIKit.FR_MENU); _prompt.visible = false; _root.add_child(_prompt)
-	_prompt_lab = Fonts.label("", 9); _prompt_lab.position = Vector2(4, 5); _prompt_lab.size = Vector2(92, 10)
-	_prompt_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _prompt.add_child(_prompt_lab)
-	_obj_lab = Fonts.label("", 7, Color(1, 0.95, 0.75)); _obj_lab.position = Vector2(6, 252); _obj_lab.size = Vector2(468, 18); _obj_lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_obj_lab.max_lines_visible = 2; _obj_lab.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; _root.add_child(_obj_lab)
+	_cap_bar = Art.bar(3, 300); _cap.add_child(_cap_bar)
+	_prompt = UIKit.panel(Vector2(190, 248), Vector2(100, 18), UIKit.FR_MENU); _prompt.visible = false; _root.add_child(_prompt)
+	_prompt_lab = Fonts.label("", 8); _prompt_lab.position = Vector2(8, 5); _prompt.add_child(_prompt_lab)
+	_obj = UIKit.thin(Vector2(4, 248), Vector2(100, 18)); _obj.visible = false; _root.add_child(_obj)
+	var oi := UIKit.toast_icon(UIKit.IC_MISSAO); oi.position = Vector2(3, 1); _obj.add_child(oi)
+	_obj_lab = Fonts.label("", 8, Color(1, 0.95, 0.75)); _obj_lab.position = Vector2(22, 6); _obj.add_child(_obj_lab)
 	# tom de lembrança (sépia), abaixo da faixa e do diálogo: o passado aparece por trás do texto
 	_mem = ColorRect.new(); _mem.size = size; _mem.color = Color(0.32, 0.22, 0.1, 0.0); _mem.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_mem)
-	# faixa com nome do mapa (desce do alto e some)
-	_banner = UIKit.panel(Vector2(110, _banner_y), Vector2(260, 30), UIKit.FR_TAB); _banner.visible = false; add_child(_banner)
-	_banner_lab = Fonts.label("", 16, Color(1, 0.9, 0.55)); _banner_lab.position = Vector2(4, 8); _banner_lab.size = Vector2(252, 16)
+	# faixa com o nome do mapa: estreita, no alto, entre os dois cantos do HUD
+	_banner = UIKit.thin(Vector2(140, 6), Vector2(200, 18)); _banner.visible = false; add_child(_banner)
+	_banner_lab = Fonts.label("", 8, Color(1, 0.9, 0.55)); _banner_lab.position = Vector2(0, 6)
 	_banner_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _banner.add_child(_banner_lab)
 	# diálogo: caixa, aba com o nome, retrato emoldurado, seta "continuar" e contador de páginas
 	_dlg = UIKit.panel(Vector2(DLG_X, 184), Vector2(DLG_W, 82), UIKit.FR_DLG); _dlg.visible = false; add_child(_dlg)
@@ -226,8 +249,9 @@ static func toast_kind(t: String) -> int:
 func _toast_maxw() -> float:
 	return 330.0 if TouchControls.active else 420.0
 
+## Centro da coluna de avisos: no toque, à esquerda dos botões de jogo; nos menus, entre as setas dos dois lados.
 func _toast_cx() -> float:
-	return 176.0 if TouchControls.active else 240.0
+	return 176.0 if TouchControls.active and not (ui != null and ui.has_screen()) else 240.0
 
 func add_toast(t: String) -> void:
 	t = Game.k(t)
@@ -271,18 +295,34 @@ func add_toast(t: String) -> void:
 		old["node"].queue_free()
 	_toast_layout()
 
+## Base da pilha de avisos: acima do diálogo ou de tudo o que estiver na parte de baixo da tela.
+var _toast_at := Vector2.ZERO
+func _toast_bottom() -> float:
+	if dlg_active:
+		return _dlg.position.y - 16.0
+	var b := 226.0 if TouchControls.active else 240.0
+	if _root.visible:
+		for n in [_cap, _hint, _prompt, _obj]:
+			if n.visible:
+				b = min(b, n.position.y - 4.0)
+	return b
+
 func _toast_layout() -> void:
+	var bottom := _toast_bottom()
 	var vis: Array = []
+	var top := 64.0
+	if banner_t > 0.0 and _boss_on():
+		top = 80.0 + _banner.size.y + 2.0
+	var room := bottom - top      # não sobe até os quadros do alto: o que não cabe espera a vez
 	for x in toasts:
 		if x["out"]:
 			continue
-		if not x["shown"] and vis.size() >= TOAST_MAX_VIS:
+		if not x["shown"] and (vis.size() >= TOAST_MAX_VIS or (vis.size() > 0 and x["node"].size.y + 2.0 > room)):
 			break
+		room -= x["node"].size.y + 2.0
 		vis.append(x)
 	# empilha de baixo para cima, acima da caixa de dica/diálogo
-	var bottom := (_dlg.position.y - 16.0) if dlg_active else (_hint.position.y - 4.0 if _hint.visible else 196.0)
-	if TouchControls.active:
-		bottom = min(bottom, 188.0)
+	_toast_at = Vector2(_toast_cx(), bottom)
 	var y := bottom
 	for k in range(vis.size() - 1, -1, -1):
 		var x: Dictionary = vis[k]
@@ -295,12 +335,20 @@ func _toast_layout() -> void:
 			p.position = target + Vector2(-14, 0)
 			p.modulate.a = 0.0
 			var tw := p.create_tween().set_parallel(true)
+			x["to"] = target
+			x["tw"] = tw
 			tw.tween_property(p, "position", target, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tw.tween_property(p, "modulate:a", 1.0, 0.18)
 			if x["kind"] in [UIKit.IC_NIVEL, UIKit.IC_CAPTURA, UIKit.IC_ECO]:
 				Audio.play("ui_ok", -14.0)
-		elif p.position.distance_to(target) > 0.5:
+		elif target.distance_to(x["to"]) > 0.5:
+			# um movimento por vez: o anterior para antes (dois ao mesmo tempo deixavam avisos um sobre o outro)
+			if x["tw"].is_valid():
+				x["tw"].kill()
+			p.modulate.a = 1.0
 			var tw2 := p.create_tween()
+			x["to"] = target
+			x["tw"] = tw2
 			tw2.tween_property(p, "position", target, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func _toast_tick(delta: float) -> void:
@@ -317,26 +365,38 @@ func _toast_tick(delta: float) -> void:
 			x["out"] = true
 			changed = true
 			var p: NinePatchRect = x["node"]
+			if x["tw"].is_valid():
+				x["tw"].kill()
 			var tw := p.create_tween().set_parallel(true)
 			tw.tween_property(p, "modulate:a", 0.0, 0.22)
 			tw.tween_property(p, "position:y", p.position.y - 6.0, 0.22)
 			tw.chain().tween_callback(func():
 				toasts.erase(x)
 				p.queue_free())
-	if changed or waiting > 0:
+	if changed or waiting > 0 or (not toasts.is_empty() and _toast_at.distance_to(Vector2(_toast_cx(), _toast_bottom())) > 0.5):
 		_toast_layout()
 
 # =============================================================== FAIXA DO MAPA
+## Nome do mapa em letra comum, no alto, por pouco tempo. "Lugar — Sala" vira duas linhas.
 func show_banner(t: String) -> void:
-	_banner_lab.text = t
-	var big: bool = t.length() * 16 + 40 <= 440
-	_banner_lab.add_theme_font_size_override("font_size", 16 if big else 8)
-	var w: float = clamp(t.length() * (16.0 if big else 8.0) + 48.0, 160.0, 452.0)
-	_banner.size = Vector2(w, 32 if big else 24)
-	_banner_lab.size = Vector2(w - 8, 16)
-	_banner_lab.position = Vector2(4, 8)
-	_banner.position = Vector2(round(240.0 - w / 2.0), _banner_y)
-	banner_t = 2.8
+	var lines: Array = []
+	for part in t.split(" — "):
+		lines.append_array(wrap_lines(part, 24))
+	var longest := 0
+	for ln in lines:
+		longest = maxi(longest, str(ln).length())
+	_banner_lab.text = "\n".join(lines)
+	var w := longest * 8.0 + 20.0
+	_banner.size = Vector2(w, lines.size() * 10.0 + 9.0)
+	_banner_lab.size = Vector2(w, lines.size() * 10.0)
+	_banner.position = Vector2(round(240.0 - w / 2.0), _banner_y())
+	banner_t = banner_dur
+
+## Altura da faixa: no alto da tela; durante um chefão, abaixo da barra dele e dos quadros do canto.
+func _banner_y() -> float:
+	if _boss_on():
+		return 80.0
+	return 6.0 if _banner.size.y < 24.0 else 2.0      # duas linhas: termina antes das reservas (y 32)
 
 # =============================================================== DIÁLOGO
 ## Falantes de nome composto reconhecidos como "Nome: fala" (os simples são uma palavra só).
@@ -475,9 +535,9 @@ func _process(delta: float) -> void:
 	_banner.visible = banner_t > 0.0 and Game.in_game
 	if _banner.visible:
 		# desce suave do alto e some no fim
-		var age := 2.8 - banner_t
+		var age := banner_dur - banner_t
 		_banner.modulate.a = clamp(min(age / 0.3, banner_t / 0.6), 0.0, 1.0)
-		_banner.position.y = _banner_y - 10.0 * (1.0 - clamp(age / 0.3, 0.0, 1.0))
+		_banner.position.y = _banner_y() - 5.0 * (1.0 - clamp(age / 0.3, 0.0, 1.0))
 	_dlg.visible = dlg_active
 	_dlg_tab.visible = dlg_active and dlg_speaker != ""
 	if dlg_active:
@@ -491,7 +551,6 @@ func _process(delta: float) -> void:
 		_dlg_more.visible = done
 		_dlg_more.position.y = _dlg.size.y - 14.0 + (1.0 if fmod(_time, 0.8) < 0.4 else 0.0)
 	_root.visible = world != null and Game.in_game and world.player != null and not hud_hidden
-	_obj_lab.visible = not (ui != null and ui.has_screen())
 	if _root.visible:
 		_update_hud()
 
@@ -531,48 +590,85 @@ func _input(event: InputEvent) -> void:
 func _beh_name() -> String:
 	return {"acompanhar": "Acompanhar", "atacar": "Atacar alvo", "proteger": "Proteger", "preservar": "Preservar"}.get(Game.behavior, "")
 
+## Recorta o retrato no desenho (sem a margem vazia do quadro) e encolhe só se passar de `mx`.
+static var _crop := {}
+static func portrait_fit(species_id: String, mx: float) -> TextureRect:
+	var t := UIKit.portrait(species_id)
+	if not _crop.has(species_id):
+		var full := Rect2i(Vector2i.ZERO, Vector2i(t.size))
+		var img := t.texture.get_image()
+		_crop[species_id] = img.get_used_rect() if img != null and img.get_used_rect().size.x > 0 else full
+	var r: Rect2i = _crop[species_id]
+	t.texture = Art.region(Data.sp(species_id)["sprite"], r.position.x, r.position.y, r.size.x, r.size.y)
+	t.size = Vector2(r.size)
+	t.scale = Vector2.ONE * minf(1.0, mx / float(maxi(r.size.x, r.size.y)))
+	return t
+
+func _boss_on() -> bool:
+	return boss != null and is_instance_valid(boss) and boss.alive_flag
+
+func _show_note(t: String) -> void:
+	_note_lab.text = t
+	_note.size.x = t.length() * 8.0 + 10.0
+	_note_t = NOTE_SECS
+
+const BEH_ICON := {"acompanhar": 0, "atacar": 1, "proteger": 2, "preservar": 3}
+const ECO_ICON := {"raiz_viva": 8, "ruptura_ignea": 9, "olhar_velado": 10, "passo_umbral": 11}
+
 func _update_hud() -> void:
-	_touch_layout()
+	var dt := get_process_delta_time()
 	var p: Player = world.player
 	var maxhp := Game.hero_max_hp()
 	var hp := float(Game.hero["hp"])
-	_hero_lab.text = "Nv.%d" % Game.hero_level()
+	_hero_lab.text = "Nv\n%d" % Game.hero_level()
 	_hp_lab.text = "%d/%d" % [int(hp), int(maxhp)]
 	_hp.value = hp / maxhp * 1000.0
 	_vig.value = p.vigor / Player.VIGOR_MAX * 1000.0
 	_en.value = p.energy / Player.ENERGY_MAX * 1000.0
 	var ac := Game.active_ind()
-	_cr_panel.visible = true
-	if not ac.is_empty():
+	var has := not ac.is_empty()
+	for n in [_cr_hp, _cr_cd, _cr_beh]:
+		n.visible = has
+	_cr_panel.size.x = 106.0 if has else 138.0
+	if has:
 		if _cr_icon_sp != ac["species_id"]:
 			if _cr_icon:
 				_cr_icon.queue_free()
-			_cr_icon = UIKit.portrait(ac["species_id"])
-			_cr_icon.position = Vector2(3, 20 - _cr_icon.size.y / 2.0 + 0)
-			_cr_icon.position = Vector2(16 - _cr_icon.size.x / 2.0, 20 - _cr_icon.size.y / 2.0)
+			_cr_icon = portrait_fit(ac["species_id"], 24.0)
+			_cr_icon.position = (Vector2(15, 14) - _cr_icon.size * _cr_icon.scale / 2.0).round()
 			_cr_panel.add_child(_cr_icon)
 			_cr_icon_sp = ac["species_id"]
-		_cr_name.position = Vector2(32, 5); _cr_skill.position = Vector2(32, 23)
-		_cr_hp.visible = true; _cr_cd.visible = true
-		_cr_name.text = "%s %d" % [Game.creature_name(ac).left(9), ac["nivel"]]
+		_cr_name.position = Vector2(30, 4)
+		_cr_name.text = "Nv%d" % ac["nivel"]
 		_cr_hp.value = float(ac["hp"]) / Game.creature_hp_max(ac) * 1000.0
 		var sk: Dictionary = Data.skills[Game.hab_active(ac)]
 		var cd: float = float(Game.skill_cd.get(ac["uuid"], 0.0))
-		var qk: String = "Estrela" if TouchControls.active else Game.key_label("skill")
-		_cr_skill.text = ("%s pronta" % qk if TouchControls.active else "%s pronto" % qk) if cd <= 0.0 else "%s %.0fs" % [qk, cd]
+		# pronta: a tecla (ou a estrela, no toque); em recarga: os segundos
+		var qk: String = "" if Game.touch_labels() else Game.key_label("skill")
+		_cr_star.visible = cd <= 0.0 and (qk == "" or qk.length() > 3)
+		_cr_skill.text = ("%d" % ceili(cd)) if cd > 0.0 else ("" if _cr_star.visible else qk)
+		_cr_skill.position = Vector2(102.0 - _cr_skill.text.length() * 8.0, 4)
 		_cr_cd.value = (1.0 - cd / float(sk["recarga"])) * 1000.0
-		_cr_beh.text = "Modo: " + _beh_name() + ("" if TouchControls.active else "  (%s)" % Game.key_label("behavior"))
+		_cr_beh.texture = UIKit.mini_tex(int(BEH_ICON.get(Game.behavior, 0)))
+		if _note_uuid != ac["uuid"]:
+			_show_note(Game.creature_name(ac))
+		elif _note_beh != Game.behavior:
+			_show_note("Modo: " + _beh_name())
+		_note_uuid = ac["uuid"]
 	else:
 		if _cr_icon:
 			_cr_icon.queue_free(); _cr_icon = null; _cr_icon_sp = ""
-		# sem criatura: texto centralizado dentro do quadro, com a dica do que fazer
-		_cr_name.position = Vector2(8, 9); _cr_skill.position = Vector2(8, 24)
-		_cr_hp.visible = false; _cr_cd.visible = false
+		# sem criatura: duas linhas alinhadas à esquerda, com a dica do que fazer
+		_cr_star.visible = false
+		_cr_name.position = Vector2(5, 5); _cr_skill.position = Vector2(5, 16)
 		_cr_name.text = "Nenhuma criatura"
-		_cr_hp.value = 0
-		_cr_skill.text = "Capture: Selo" if TouchControls.active else "Capture: tecla %s" % Game.key_label("capture")
-		_cr_cd.value = 0
-		_cr_beh.text = ""
+		var ck := Game.key_label("capture")
+		_cr_skill.text = "Capture: Selo" if Game.touch_labels() else ("Capture: tecla %s" % ck if ck.length() == 1 and not Pad.active else "Capture: %s" % ck)
+		_note_uuid = ""
+	_note_beh = Game.behavior
+	_note_t = maxf(0.0, _note_t - dt)
+	_note.visible = _note_t > 0.0 and has
+	_note.modulate.a = clampf(_note_t / 0.4, 0.0, 1.0)
 	var k := 0
 	for i in Game.team.size():
 		if i == Game.active_idx:
@@ -581,90 +677,187 @@ func _update_hud() -> void:
 			break
 		var r: Dictionary = Game.individuals[Game.team[i]]
 		var slot: Dictionary = _res[k]
-		slot["panel"].visible = true
+		slot["panel"].visible = has
 		if slot["sp"] != r["species_id"]:
 			if slot["icon"]:
 				slot["icon"].queue_free()
-			var ic := UIKit.portrait(r["species_id"])
-			ic.scale = Vector2.ONE * (16.0 / max(ic.size.x, ic.size.y))
-			ic.position = Vector2(8, 4)
+			var ic := portrait_fit(r["species_id"], 18.0)
+			ic.position = (Vector2(12, 11) - ic.size * ic.scale / 2.0).round()
 			slot["panel"].add_child(ic)
+			slot["cd"].move_to_front()      # os segundos ficam por cima do retrato
 			slot["icon"] = ic
 			slot["sp"] = r["species_id"]
-		slot["icon"].modulate = Color(0.5, 0.4, 0.4) if r.get("exausta", false) else Color.WHITE
+		var wait: bool = Game.swap_cd > 0.0
+		slot["icon"].modulate = Color(0.5, 0.4, 0.4) if r.get("exausta", false) else (Color(0.55, 0.55, 0.65) if wait else Color.WHITE)
+		slot["cd"].text = ("%d" % ceili(Game.swap_cd)) if wait else ""
 		slot["bar"].value = float(r["hp"]) / Game.creature_hp_max(r) * 1000.0
 		k += 1
 	for j in range(k, 2):
 		_res[j]["panel"].visible = false
-	_swap_lab.text = ("Troca %.0fs" % Game.swap_cd) if (Game.swap_cd > 0.0 and Game.team.size() > 1) else ""
+	# recursos: ícone + número, encostados à direita
 	_frag_lab.text = str(Game.fragments)
 	_seal_lab.text = str(Game.item_count("selo_basico") + Game.item_count("selo_refinado"))
 	_ton_lab.text = str(Game.item_count("pocao"))
-	var ecos: Array = []
-	for i in 2:
+	var rx := 4.0
+	var labs := [_frag_lab, _seal_lab, _ton_lab]
+	for i in 3:
+		_r_icons[i].position.x = rx
+		labs[i].position = Vector2(rx + 12.0, 5)
+		rx += 12.0 + labs[i].text.length() * 8.0 + 5.0
+	_rp.size.x = rx
+	_rp.position.x = 476.0 - rx
+	var clima: bool = Weather.fx != null and Weather.fx.icon_panel.visible
+	var ex := 454.0 if clima else 476.0
+	for i in [1, 0]:
 		var eid: String = Game.eco_slots[i]
-		if eid != "":
-			ecos.append("%d:%s%s" % [i + 1, Data.skills[eid]["nome"], "" if p.eco_cd[i] <= 0.0 else " %.0fs" % p.eco_cd[i]])
-	_eco_lab.text = "  ".join(ecos) if not ecos.is_empty() else "Ecos: —"
+		var es: Dictionary = _ecos[i]
+		es["panel"].visible = eid != ""
+		if eid == "":
+			continue
+		ex -= 20.0
+		es["panel"].position.x = ex
+		ex -= 2.0
+		es["icon"].texture = UIKit.mini_tex(int(ECO_ICON.get(eid, UIKit.MI_ECO)))
+		var ecd: float = p.eco_cd[i]
+		es["icon"].modulate = Color.WHITE if ecd <= 0.0 else Color(0.45, 0.45, 0.55)
+		es["cd"].text = ("%d" % ceili(ecd)) if ecd > 0.0 else ""
 	# chefão
-	var b_ok = boss != null and is_instance_valid(boss) and boss.alive_flag
+	var b_ok := _boss_on()
 	_boss_panel.visible = b_ok
 	if b_ok:
-		_boss_name.text = boss.shown_name
+		_boss_name.text = str(boss.shown_name).left(24)
 		_boss_bar.value = boss.hp / boss.max_hp * 1000.0
-	# captura
-	_cap.visible = p.aiming or p.cap_state != ""
-	if _cap.visible:
-		_cap_bar.visible = p.cap_state == "canal"
-		if p.cap_state == "voo":
-			_cap_lab.text = "Selo em voo..."
-		elif p.cap_state == "canal":
-			_cap_lab.text = "Canalizando vínculo... chance %d%%" % int(p.cap_chance * 100.0 + 0.5)
-			_cap_bar.value = p.cap_timer / Player.CAPTURE_CHANNEL * 1000.0
-		elif p.cap_target != null and is_instance_valid(p.cap_target):
-			var t: Node = p.cap_target
-			var head: String = "%s — vida %d%%" % [t.shown_name, int(t.hp / t.max_hp * 100.0)]
-			if p.cap_msg == "":
-				_cap_lab.text = head + Game.k("\nChance %d%%  •  {capturar}: lançar  •  {trocar}: outro alvo  •  {cancelar}: cancelar" % int(p.chance_for(t) * 100.0 + 0.5))
-			else:
-				_cap_lab.text = head + "\n" + p.cap_msg
-		else:
-			_cap_lab.text = p.cap_msg if p.cap_msg != "" else "Mirando..."
+	_update_cap(p)
 	# prompt
-	_prompt.visible = world.current_prompt != ""
+	var busy: bool = dlg_active or (ui != null and ui.has_screen())
+	_prompt.visible = world.current_prompt != "" and not busy
 	if _prompt.visible:
-		_prompt_lab.text = "E  " + world.current_prompt
-		var w: float = _prompt_lab.get_minimum_size().x + 16.0
-		_prompt.size.x = w
-		_prompt.position.x = round((170.0 if TouchControls.active else 240.0) - w / 2.0)
-		_prompt_lab.size.x = w - 8.0
+		_prompt_lab.text = "%s  %s" % ["E" if Game.touch_labels() else Game.key_label("interact"), world.current_prompt]
+		_prompt.size.x = _prompt_lab.text.length() * 8.0 + 16.0
+	_update_objective(p, dt, busy)
+	var hint := Game.k(Game.tutorial_hint()) if bool(Game.pref("dicas")) else ""
+	_hint.visible = hint != "" and not dlg_active and not _cap.visible     # mirando, o quadro da captura já explica
+	if _hint.visible:
+		# dica longa: a caixa cresce para cima em vez de cortar o texto
+		var hw := _bottom_w(460.0)
+		var hl := wrap_lines(hint, int((hw - 34.0) / 8.0))
+		_hint_lab.text = "\n".join(hl)
+		_hint.size = Vector2(hw, maxf(28.0, hl.size() * 10.0 + 10.0))
+		_hint_lab.position.y = roundf((_hint.size.y - hl.size() * 10.0) / 2.0) + 1.0
+		_hint_icon.position.y = roundf((_hint.size.y - 16.0) / 2.0)
+	_layout_bottom()
+
+func _update_cap(p: Player) -> void:
+	_cap.visible = (p.aiming or p.cap_state != "") and not dlg_active
+	if not _cap.visible:
+		return
+	var txt := ""
+	var opts: Array = []       # "Selo: lançar" etc.: cada um fica inteiro numa linha
+	if p.cap_state == "voo":
+		txt = "Selo em voo..."
+	elif p.cap_state == "canal":
+		txt = "Canalizando vínculo... chance %d%%" % int(p.cap_chance * 100.0 + 0.5)
+		_cap_bar.value = p.cap_timer / Player.CAPTURE_CHANNEL * 1000.0
+	elif p.cap_target != null and is_instance_valid(p.cap_target):
+		var t: Node = p.cap_target
+		txt = "%s — vida %d%%\n" % [t.shown_name, int(t.hp / t.max_hp * 100.0)]
+		if p.cap_msg == "":
+			opts = ["Chance %d%%" % int(p.chance_for(t) * 100.0 + 0.5), Game.k("{capturar}: lançar"), Game.k("{trocar}: outro alvo"), Game.k("{cancelar}: cancelar")]
+		else:
+			txt += p.cap_msg
+	else:
+		txt = p.cap_msg if p.cap_msg != "" else "Mirando..."
+	var cw := _bottom_w(400.0)
+	var cols := int((cw - 16.0) / 8.0)
+	var cl := wrap_lines(txt.strip_edges(), cols)
+	var cur := ""
+	for o in opts:
+		if cur != "" and cur.length() + 3 + str(o).length() > cols:
+			cl.append(cur)
+			cur = ""
+		cur += (" • " if cur != "" else "") + str(o)
+	if cur != "":
+		cl.append(cur)
+	_cap_lab.text = "\n".join(cl)
+	_cap_lab.size = Vector2(cw - 12.0, cl.size() * 10.0)
+	_cap_bar.visible = p.cap_state == "canal"
+	_cap.size = Vector2(cw, cl.size() * 10.0 + (19.0 if _cap_bar.visible else 11.0))
+	_cap_bar.size.x = cw - 40.0
+	_cap_bar.position = Vector2(20, _cap.size.y - 11.0)
+
+## Objetivo: aparece ao mudar e ao entrar no mapa, recolhe sozinho e volta por um tempo quando o herói fica parado.
+func _update_objective(p: Player, dt: float, busy: bool) -> void:
 	var obj := Game.objective_text()
 	var ct := Game.contract_progress_text()
 	if ct != "":
 		obj = "[Contrato] " + ct
-	_obj_lab.text = Game.k(("Objetivo: " + obj) if obj != "" else "")
-	var hint := Game.k(Game.tutorial_hint()) if bool(Game.pref("dicas")) else ""
-	_hint.visible = hint != "" and not dlg_active
-	if _hint_lab.text != hint:
-		_hint_lab.text = hint
-		# dica longa: a caixa cresce para cima em vez de cortar o texto
-		var lines: int = maxi(1, ceili(float(hint.length() * 8) / _hint_lab.size.x))
-		var hh: float = max(28.0, lines * 10.0 + 10.0)
-		var bottom: float = 224.0 if TouchControls.active else 232.0
-		_hint.size.y = hh
-		_hint.position.y = bottom - hh
-		_hint_lab.size.y = hh - 10.0
-
-
-## No toque, os textos de baixo não podem ficar sob os botões da direita.
-var _touch_done := false
-func _touch_layout() -> void:
-	if _touch_done or not TouchControls.active:
+	obj = Game.k(obj)
+	if obj != _obj_text or str(world.map_id) != _obj_map:
+		_obj_text = obj
+		_obj_map = str(world.map_id)
+		_obj_t = OBJ_SECS
+		_idle_t = 0.0
+	if busy or _cap.visible:
+		_obj.visible = false
 		return
-	_touch_done = true
-	_obj_lab.size.x = 330.0
-	_obj_lab.position.y = 242.0
-	_prompt.position.y = 222.0
-	_hint.position.x = 6.0
-	_hint.size.x = 336.0
-	_hint_lab.size.x = 306.0
+	if p.move_input != Vector2.ZERO or p.state != Player.S.FREE or p.aiming or world.in_combat():
+		_idle_t = 0.0
+	else:
+		var before := _idle_t
+		_idle_t += dt
+		if before < OBJ_IDLE and _idle_t >= OBJ_IDLE:
+			_obj_t = maxf(_obj_t, OBJ_SECS)
+	_obj_t = maxf(0.0, _obj_t - dt)
+	_obj.visible = _obj_t > 0.0 and obj != ""
+	if not _obj.visible:
+		return
+	_obj.modulate.a = clampf(_obj_t / 0.4, 0.0, 1.0)
+	var cols := int((_bottom_w(472.0) - 28.0) / 8.0)
+	var ol := wrap_lines(obj, cols)
+	if ol.size() > 3:
+		ol = ol.slice(0, 3)
+		ol[2] = str(ol[2]).left(cols - 1) + "…"
+	var longest := 0
+	for ln in ol:
+		longest = maxi(longest, str(ln).length())
+	_obj_lab.text = "\n".join(ol)
+	_obj.size = Vector2(longest * 8.0 + 28.0, ol.size() * 10.0 + 9.0)
+
+## Largura livre na parte de baixo: no toque, os botões da direita (até o tamanho máximo) ficam fora.
+func _bottom_w(full: float) -> float:
+	return 334.0 if TouchControls.active else full
+
+## Empilha de baixo para cima, sem sobrepor: objetivo, prompt, dica, captura (e os avisos por cima, em _toast_layout).
+func _layout_bottom() -> void:
+	var cx := 171.0 if TouchControls.active else 240.0
+	var y := 266.0
+	if _obj.visible:
+		y -= _obj.size.y
+		_obj.position = Vector2(4, y)
+		y -= 2.0
+	for n in [_prompt, _hint, _cap]:
+		if n.visible:
+			y -= n.size.y
+			n.position = Vector2(roundf(cx - n.size.x / 2.0), y)
+			y -= 2.0
+
+## Quadros visíveis agora, para os testes conferirem que nada se sobrepõe.
+func visible_rects() -> Dictionary:
+	var out := {}
+	if _root.visible:
+		var named := {"herói": _hp_panel, "criatura": _cr_panel, "reserva 1": _res[0]["panel"], "reserva 2": _res[1]["panel"], "nota": _note,
+			"recursos": _rp, "eco 1": _ecos[0]["panel"], "eco 2": _ecos[1]["panel"], "chefe": _boss_panel, "prompt": _prompt, "objetivo": _obj, "dica": _hint, "captura": _cap}
+		if Weather.fx != null:
+			named["clima"] = Weather.fx.icon_panel
+			named["nome do clima"] = Weather.fx.name_panel
+		for k in named:
+			if named[k].visible:
+				out[k] = Rect2(named[k].position, named[k].size)
+	if _banner.visible:
+		out["faixa"] = Rect2(_banner.position, _banner.size)
+	if dlg_active:
+		out["diálogo"] = Rect2(_dlg.position, _dlg.size)
+	for i in toasts.size():
+		if toasts[i]["shown"] and not toasts[i]["out"]:
+			out["aviso %d" % i] = Rect2(toasts[i]["node"].position, toasts[i]["node"].size)
+	return out

@@ -125,8 +125,26 @@ func _refresh(s: MenuScreen, items: Array) -> void:
 func _it(t: String, fn: Callable, info = "", en := true) -> Dictionary:
 	return {"t": t, "fn": fn, "info": info, "en": en}
 
-func _hdr(t: String) -> Dictionary:
-	return {"t": t, "hdr": true}
+func _hdr(t: String, short := "") -> Dictionary:
+	return {"t": t, "hdr": true} if short == "" else {"t": t, "hdr": true, "lb": [t, short]}
+
+## Coluna de valor e rótulos (do completo ao mais curto) de um item, para caber na lista estreita do toque.
+func _col(it: Dictionary, labels: Array, value := "") -> Dictionary:
+	it["lb"] = labels
+	if value != "":
+		it["v"] = value
+	return it
+
+## Nome do item do inventário e, se houver, o nome curto de data/items.json.
+func _names(id: String) -> Array:
+	var d: Dictionary = Data.items[id]
+	return [d["nome"], d["curto"]] if d.has("curto") else [d["nome"]]
+
+## O controle foi pego ou largado: dicas e rodapés da tela aberta mudam de nome de botão.
+func device_changed() -> void:
+	var t := _top()
+	if t != null:
+		t._refresh()
 
 func _confirm(title: String, msg: String, yes: Callable) -> void:
 	var s: MenuScreen
@@ -159,6 +177,13 @@ func _slot_label(i: int) -> String:
 		return "%s — vazio" % nm
 	return "%s — Nv.%d  %s  %d%%  %dmin%s" % [nm, inf["nivel"], inf["mapa"], int(inf.get("conquista", 0)), int(inf["tempo"] / 60.0), " (backup)" if inf["recuperado"] else ""]
 
+## Linha do slot: nível e conquista na lista; o resto aparece no painel.
+func _slot_col(it: Dictionary, i: int) -> Dictionary:
+	var inf := SaveSys.slot_info(i)
+	if inf.is_empty():
+		return it
+	return _col(it, [_slot_label(i), "%s — Nv.%d  %d%%" % ["Autosave" if i == 0 else "Slot %d" % i, inf["nivel"], int(inf.get("conquista", 0))]])
+
 func _slot_menu(main: Node, saving: bool, continue_best: bool) -> void:
 	if continue_best:
 		var best := -1
@@ -174,7 +199,7 @@ func _slot_menu(main: Node, saving: bool, continue_best: bool) -> void:
 	var items: Array = []
 	for i in [0, 1, 2, 3]:
 		var idx: int = i
-		items.append(_it(_slot_label(idx), func(): main.continue_from_slot(idx), "Carrega este slot.", not SaveSys.slot_info(idx).is_empty()))
+		items.append(_slot_col(_it(_slot_label(idx), func(): main.continue_from_slot(idx), "Carrega este slot.", not SaveSys.slot_info(idx).is_empty()), idx))
 	s.setup("Carregar jogo", items, "O autosave é gravado ao chegar em cada área e nos santuários.")
 
 func _new_game_slots(main: Node) -> void:
@@ -182,11 +207,11 @@ func _new_game_slots(main: Node) -> void:
 	var items: Array = []
 	for i in [1, 2, 3]:
 		var idx: int = i
-		items.append(_it(_slot_label(idx), func():
+		items.append(_slot_col(_it(_slot_label(idx), func():
 			if SaveSys.slot_info(idx).is_empty():
 				main.start_new_game(idx)
 			else:
-				_confirm("Sobrescrever slot %d?" % idx, "Já existe um jogo salvo neste slot. Ele será substituído ao salvar.", func(): main.start_new_game(idx)), "Inicia uma nova aventura neste slot."))
+				_confirm("Sobrescrever slot %d?" % idx, "Já existe um jogo salvo neste slot. Ele será substituído ao salvar.", func(): main.start_new_game(idx)), "Inicia uma nova aventura neste slot."), idx))
 	s.setup("Novo jogo", items, "Escolha o slot.")
 
 # =============================================================== PAUSA
@@ -254,11 +279,14 @@ func _fill_team(s: MenuScreen) -> void:
 		var uuid: String = Game.team[i]
 		var ind: Dictionary = Game.individuals[uuid]
 		var lab := "%s%s Nv.%d  %d/%d%s" % ["★ " if i == Game.active_idx else "  ", Game.creature_name(ind), ind["nivel"], int(ind["hp"]), int(Game.creature_hp_max(ind)), " [exausta]" if ind.get("exausta", false) else ""]
-		items.append(_it(lab, func(): _creature_menu(uuid, s), func(): return creature_info(ind)))
+		var tm := "★ " if i == Game.active_idx else "  "
+		items.append(_col(_it(lab, func(): _creature_menu(uuid, s), func(): return creature_info(ind)),
+			["%s%s Nv.%d" % [tm, Game.creature_name(ind), ind["nivel"]], tm + Game.creature_name(ind)],
+			"exausta" if ind.get("exausta", false) else "%d/%d" % [int(ind["hp"]), int(Game.creature_hp_max(ind))]))
 	items.append(_hdr("Gerenciar"))
 	items.append(_it("Santuário (%d/%d)" % [Game.sanctuary.size(), Game.SANCTUARY_CAP], func(): open_storage(), "Armazenamento: leve criaturas para a equipe, dê apelidos, ordene e compare."))
-	items.append(_it("Comportamento: %s" % hud._beh_name(), func():
-		world.cycle_behavior(); _fill_team(s), "Acompanhar, Atacar alvo, Proteger ou Preservar (poupa criaturas selvagens com ≤20% de vida). No jogo: {comportamento}.",))
+	items.append(_col(_it("Comportamento: %s" % hud._beh_name(), func():
+		world.cycle_behavior(); _fill_team(s), "Acompanhar, Atacar alvo, Proteger ou Preservar (poupa criaturas selvagens com ≤20% de vida). No jogo: {comportamento}."), ["Comportamento", "Modo"], hud._beh_name()))
 	items.append(_it("Voltar", func(): s.close()))
 	s.setup("Equipe", items, "Selecione uma criatura.")
 	s.sel = 1
@@ -278,7 +306,7 @@ func _creature_menu(uuid: String, parent: MenuScreen) -> void:
 	items.append(_it("Apelido…", func(): _rename(ind, func(): s.close(); _fill_team(parent)), "Dá um apelido (até 12 letras)."))
 	var ev := Game.evolution_status(ind)
 	items.append(_it("Evoluir" + ("" if ev["possivel"] else " (indisponível)"), func(): _evolve_confirm(ind, func(): s.close(); _fill_team(parent)), ev.get("motivo", "") if not ev["possivel"] else "Confirme a evolução fora de combate.", ev["possivel"] and not world.in_combat()))
-	items.append(_it("Habilidades…", func(): open_habilidades(uuid, func(): s.setup(Game.creature_name(ind), items, creature_info(ind))), "Escolha qual habilidade aprendida a criatura usa no Q (botão estrela no toque)."))
+	items.append(_it("Habilidades…", func(): open_habilidades(uuid, func(): s.setup(Game.creature_name(ind), items, creature_info(ind))), "Escolha qual habilidade aprendida a criatura usa com {habilidade}."))
 	items.append(_it("Enviar ao santuário", func():
 		if Game.move_to_sanctuary(uuid):
 			world.refresh_companion(true); s.close(); _fill_team(parent)
@@ -291,6 +319,20 @@ func _creature_menu(uuid: String, parent: MenuScreen) -> void:
 		if not (it["info"] is Callable) and it["t"] != "Evoluir (indisponível)":
 			pass
 
+## Apelido pelo controle ou pelo toque: confirmar grava, voltar desiste (o menu de trás está parado).
+var _rename_le: LineEdit = null
+func _input(event: InputEvent) -> void:
+	if _rename_le == null or not is_instance_valid(_rename_le) or _rename_le.is_queued_for_deletion():
+		return
+	if not (event is InputEventJoypadButton or event is InputEventAction) or not event.is_pressed():
+		return
+	if event.is_action("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_rename_le.text_submitted.emit(_rename_le.text)
+	elif event.is_action("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_rename_le.queue_free()
+
 func _rename(ind: Dictionary, done: Callable) -> void:
 	var le := LineEdit.new()
 	le.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -302,6 +344,14 @@ func _rename(ind: Dictionary, done: Callable) -> void:
 	le.add_theme_font_override("font", font)
 	le.add_theme_font_size_override("font_size", 8)
 	add_child(le)
+	# enquanto escreve, o menu de trás não recebe as teclas (nem os botões do controle)
+	var back := _top()
+	if back != null:
+		back.active = false
+	_rename_le = le
+	le.tree_exited.connect(func():
+		if is_instance_valid(back):
+			back.active = true)
 	le.grab_focus()
 	le.text_submitted.connect(func(t):
 		ind["apelido"] = t.strip_edges()
@@ -374,8 +424,8 @@ func _hab_fill(s: MenuScreen, ind: Dictionary, novas: Array) -> void:
 		items.append(_it(lab, func():
 			if Game.hab_set_active(uuid, h):
 				Audio.play("ui_ok")
-				toast("%s usará %s no Q." % [Game.creature_name(ind), Data.skills[h]["nome"]])
-			_hab_fill(s, ind, novas), func(): return Game.hab_text(ind, h) + ("\n\n[ATIVA — usada no Q]" if h == Game.hab_active(ind) else "\n\nConfirme para usar no Q.")))
+				toast("%s usará %s com {habilidade}." % [Game.creature_name(ind), Data.skills[h]["nome"]])
+			_hab_fill(s, ind, novas), func(): return Game.hab_text(ind, h) + ("\n\n[ATIVA — usada com {habilidade}]" if h == Game.hab_active(ind) else "\n\nConfirme para usar com {habilidade}.")))
 	var locked: Array = []
 	for e in Game.hab_list(ind["species_id"]):
 		if not learned.has(str(e["id"])):
@@ -386,6 +436,7 @@ func _hab_fill(s: MenuScreen, ind: Dictionary, novas: Array) -> void:
 			var h2: String = str(e["id"])
 			var nv: int = int(e.get("nivel", 1))
 			items.append(_it("  %s  (Nv.%d)" % [Data.skills[h2]["nome"], nv], Callable(), func(): return Game.hab_text(ind, h2) + "\n\nAprende no nível %d." % nv, false))
+			_col(items[-1], ["  " + str(Data.skills[h2]["nome"])], "Nv.%d" % nv)
 	var ev = Game.sp_of(ind).get("evolucao")
 	if ev != null:
 		var exclusive: Array = []
@@ -398,6 +449,7 @@ func _hab_fill(s: MenuScreen, ind: Dictionary, novas: Array) -> void:
 				var h3: String = str(e3["id"])
 				var nv3: int = int(e3.get("nivel", 1))
 				items.append(_it("  %s  (Nv.%d)" % [Data.skills[h3]["nome"], nv3], Callable(), func(): return Game.hab_text(ind, h3) + "\n\nExclusiva da forma evoluída: aprende no nível %d após evoluir." % nv3, false))
+				_col(items[-1], ["  " + str(Data.skills[h3]["nome"])], "Nv.%d" % nv3)
 	items.append(_it("Voltar", func(): s.close()))
 	var keep := s.sel
 	s.set_items(items)
@@ -420,6 +472,9 @@ func open_storage() -> void:
 			var ind: Dictionary = Game.individuals[u]
 			var uu: String = u
 			items.append(_it("%s Nv.%d  %s" % [Game.creature_name(ind), ind["nivel"], Game.sp_of(ind)["nome"]], func(): _storage_menu(uu, fill), func(): return creature_info(ind, Game.active_ind())))
+			var esp: String = Game.sp_of(ind)["nome"]
+			var ap: String = Game.creature_name(ind)
+			_col(items[-1], [ap] if ap == esp else ["%s · %s" % [ap, esp], ap], "Nv.%d" % ind["nivel"])
 		items.append(_it("Voltar", func(): s.close()))
 		s.set_items(items)
 	s.setup("Santuário (%d/%d)" % [Game.sanctuary.size(), Game.SANCTUARY_CAP], [], "Selecione uma criatura.")
@@ -436,7 +491,7 @@ func _storage_menu(uuid: String, refill: Callable) -> void:
 		else:
 			toast("Equipe cheia (3)."), "", Game.team.size() < 3))
 	items.append(_it("Apelido…", func(): _rename(ind, func(): s.close(); refill.call())))
-	items.append(_it("Habilidades…", func(): open_habilidades(uuid, func(): s.setup(Game.creature_name(ind), items, creature_info(ind, Game.active_ind()))), "Escolha qual habilidade aprendida a criatura usa no Q."))
+	items.append(_it("Habilidades…", func(): open_habilidades(uuid, func(): s.setup(Game.creature_name(ind), items, creature_info(ind, Game.active_ind()))), "Escolha qual habilidade aprendida a criatura usa com {habilidade}."))
 	items.append(_it("Liberar…", func():
 		var why := Game.can_release(uuid)
 		if why != "":
@@ -458,11 +513,13 @@ func _fill_inventory(s: MenuScreen) -> void:
 	items.append(_hdr("Herói Nv.%d  XP %d/%d" % [Game.hero_level(), int(Game.hero["xp"]), Game.xp_to_next(Game.hero_level())]))
 	items.append(_it("Vida %d/%d Atq %.0f Red %d%%" % [int(Game.hero["hp"]), int(Game.hero_max_hp()), Game.hero_atk(), int(Game.hero_reduction() * 100)], Callable(),
 		"Vida %d/%d\nAtaque %.0f\nRedução de dano %d%%\n\nFragmentos: %d" % [int(Game.hero["hp"]), int(Game.hero_max_hp()), Game.hero_atk(), int(Game.hero_reduction() * 100), Game.fragments]))
+	_col(items[-1], [items[-1]["t"], "Vida %d/%d  Atq %.0f" % [int(Game.hero["hp"]), int(Game.hero_max_hp()), Game.hero_atk()]])
+	items[-1]["lb_ok"] = true
 	items.append(_hdr("Talentos (%d pontos)" % int(Game.hero["talent_points"])))
 	for k in ["espada", "resistencia", "vinculo"]:
 		var kk: String = k
 		var desc = {"espada": "+2 de dano de espada por ponto.", "resistencia": "+6 vida e +2% de redução de dano por ponto.", "vinculo": "+2% de chance de captura por ponto."}[kk]
-		items.append(_it("%s: %d" % [kk.capitalize(), int(Game.hero["talents"][kk])], func():
+		items.append(_it("%s: %d" % [{"espada": "Espada", "resistencia": "Resistência", "vinculo": "Vínculo"}[kk], int(Game.hero["talents"][kk])], func():
 			if Game.spend_talent(kk):
 				Audio.play("levelup"); _fill_inventory(s)
 			else:
@@ -490,6 +547,7 @@ func _fill_inventory(s: MenuScreen) -> void:
 		row["col"] = Game.rarity_color(idd)
 		row["icol"] = Game.rarity_color(idd).lerp(Color.WHITE, 0.55)
 		row["icon"] = Game.item_icon(idd)
+		_col(row, _names(idd), ("+%d" % lv if lv > 0 else "") + ("●" if eq else ""))
 		items.append(row)
 	var accs: Array = []
 	for ida in Data.items:
@@ -501,6 +559,7 @@ func _fill_inventory(s: MenuScreen) -> void:
 					users.append(Game.creature_name(Game.individuals[u]))
 			var ra := _it("%s%s" % [Data.items[idac]["nome"], (" x%d" % Game.item_count(idac)) if Game.item_count(idac) > 1 else ""], Callable(),
 				Data.items[idac]["desc"] + "\n\nEm uso por: " + (", ".join(users) if users.size() > 0 else "ninguém") + "\nEquipe pela tela da Equipe (escolha a criatura).")
+			_col(ra, _names(idac), ("x%d" % Game.item_count(idac)) if Game.item_count(idac) > 1 else "")
 			ra["col"] = Game.rarity_color(idac)
 			ra["icon"] = Game.item_icon(idac)
 			accs.append(ra)
@@ -513,6 +572,7 @@ func _fill_inventory(s: MenuScreen) -> void:
 		var id2c: String = id2
 		if it2["tipo"] in ["selo", "consumivel", "consumivel_criatura"] and Game.item_count(id2c) > 0:
 			var r2 := _it("%s x%d" % [it2["nome"], Game.item_count(id2c)], func(): _use_item(id2c, s), it2["desc"] + "\nAção: usar", it2["tipo"] != "selo")
+			_col(r2, _names(id2c), "x%d" % Game.item_count(id2c))
 			r2["icon"] = Game.item_icon(id2c)
 			items.append(r2)
 	var mats: Array = []
@@ -520,6 +580,7 @@ func _fill_inventory(s: MenuScreen) -> void:
 		var it3: Dictionary = Data.items[id3]
 		if it3["tipo"] in ["material", "tecnica", "historia", "melhoria"] and Game.item_count(id3) > 0:
 			var r3 := _it("%s%s" % [it3["nome"], (" x%d" % Game.item_count(id3)) if it3["tipo"] in ["material", "melhoria"] else ""], Callable(), it3["desc"])
+			_col(r3, _names(id3), ("x%d" % Game.item_count(id3)) if it3["tipo"] in ["material", "melhoria"] else "")
 			r3["icon"] = Game.item_icon(id3)
 			if it3.has("raridade"):
 				r3["col"] = Game.rarity_color(id3)
@@ -547,11 +608,12 @@ func _fill_inventory(s: MenuScreen) -> void:
 			Game.eco_changed.emit()
 			toast("%s no atalho %d." % [Data.skills[ee]["nome"], to + 1])
 			_fill_inventory(s), Data.skills[ee]["descricao"] + "\nTravessia contextual ({interagir}) não gasta energia.\nConfirme para trocar o atalho (1/2) deste Eco."))
+		_col(items[-1], [Data.skills[ee]["nome"]], ("atalho %d" % (slot_i + 1)) if slot_i >= 0 else "—")
 	if Game.ecos.is_empty():
 		items.append(_it("(nenhum ainda)", Callable(), "Guardiões concedem Ecos permanentes."))
 	items.append(_it("Voltar", func(): s.close()))
-	s.setup("Inventário e herói", items, "")
 	s.list_w = 220.0
+	s.setup("Inventário e herói", items, "")
 	s.sel = 1
 
 func _equip_menu(id: String, parent: MenuScreen) -> void:
@@ -592,13 +654,15 @@ func _fill_craft(s: MenuScreen) -> void:
 				if Game.craft(r):
 					Audio.play("levelup"); world.shake(1.0, 0.1)
 				_fill_craft(s)), info, why == "" or why == "Faltam materiais." or why == "Fragmentos insuficientes.")
+		if row["t"] == Data.items[r]["nome"]:
+			_col(row, _names(r))
 		row["col"] = Game.rarity_color(r)
 		row["icol"] = Game.rarity_color(r).lerp(Color.WHITE, 0.55)
 		row["icon"] = Game.item_icon(r)
 		items.append(row)
 	items.append(_it("Voltar", func(): s.close()))
-	s.setup("Montar (%d frag.)" % Game.fragments, items, "")
 	s.list_w = 230.0
+	s.setup("Montar (%d frag.)" % Game.fragments, items, "")
 
 func open_dismantle() -> void:
 	var s := _push("Desmontar equipamento", [], "")
@@ -618,12 +682,13 @@ func _fill_dismantle(s: MenuScreen) -> void:
 			row["col"] = Game.rarity_color(idd)
 			row["icol"] = Game.rarity_color(idd).lerp(Color.WHITE, 0.55)
 			row["icon"] = Game.item_icon(idd)
+			_col(row, _names(idd), ("+%d" % Game.upgrade_level(idd)) if Game.upgrade_level(idd) > 0 else "")
 			items.append(row)
 	if items.is_empty():
 		items.append(_it("(nada para desmontar)", Callable(), "Peças equipadas não podem ser desmontadas."))
 	items.append(_it("Voltar", func(): s.close()))
-	s.setup("Desmontar", items, "")
 	s.list_w = 230.0
+	s.setup("Desmontar", items, "")
 
 func _use_item(id: String, s: MenuScreen) -> void:
 	if world.in_combat():
@@ -689,7 +754,12 @@ func open_diary() -> void:
 	var items: Array = []
 	items.append(_hdr("Missões"))
 	for l in lines:
-		items.append(_it(l, Callable(), "\n".join(lines)))
+		# a linha perde o [tipo] e o recuo quando não cabe; a etapa comprida desliza ao ser selecionada
+		var li := _it(l, Callable(), "\n".join(lines))
+		var ls := str(l)
+		_col(li, [ls, ls.split(" [")[0]] if not ls.begins_with(" ") else [ls, " " + ls.strip_edges()])
+		li["lb_ok"] = true
+		items.append(li)
 	# o fio da história: memórias dos guardiões e as páginas da Mestra Ione
 	var mems: Array = []
 	for f in Data.story.get("memorias", {}):
@@ -704,9 +774,11 @@ func open_diary() -> void:
 				txt = txt.left(260).rstrip(" ") + "…"
 			txt += "\n\n[OK / E: reler inteira]"
 			var row := _it(m["titulo"], func(): reread(mlines), txt)
+			var mt := str(m["titulo"])
+			_col(row, [mt.replace("Memória do ", "").replace("Memória da ", "").replace("Carta encontrada com", "Carta com")])
 			row["col"] = Color(0.85, 0.8, 1.0)
 			mems.append(row)
-	items.append(_hdr("Memórias e Diário de Ione"))
+	items.append(_hdr("Memórias e Diário de Ione", "Memórias de Ione"))
 	if mems.is_empty():
 		items.append(_it("(nenhuma ainda)", Callable(), "Cada guardião que cai mostra uma memória do passado e o rastro da Mestra Ione, sua mentora desaparecida."))
 	else:
@@ -717,17 +789,19 @@ func open_diary() -> void:
 		if str(did).begins_with("bilhete_") and Game.has_flag("leu_" + str(did)):
 			var bl: Array = Data.dialogs[did][0].get("lines", [])
 			var brow := _it(str(bl[1] if bl.size() > 1 else bl[0]).left(34) + "...", Callable(), "\n\n".join(bl))
+			_col(brow, [brow["t"], str(brow["t"]).left(20).strip_edges() + "…"])
 			brow["col"] = Color(0.9, 0.85, 0.7)
 			bils.append(brow)
 	if not bils.is_empty():
 		items.append(_hdr("Bilhetes encontrados (%d)" % bils.size()))
 		items.append_array(bils)
 	items.append(_it("Voltar", func(): s.close(), "\n".join(lines)))
-	s.setup("Diário", items, "\n".join(lines))
 	s.list_w = 250.0
+	s.setup("Diário", items, "\n".join(lines))
 
 func open_map() -> void:
 	var s := _push("Mapa", [], "")
+	s.list_w = 250.0
 	var items: Array = []
 	for rid in Data.regions:
 		var r: Dictionary = Data.regions[rid]
@@ -764,9 +838,12 @@ func open_map() -> void:
 						blk.append("⚠ " + part.strip_edges())
 				info = "%s\n\n%s" % [nm, "\n".join(blk)]
 			items.append(_it("%s %s%s" % ["+" if visited else "·", nm, "  ⚠" if note != "" else ""], Callable(), info))
+			# a região já está no cabeçalho: nome comprido "Lugar — Sala" fica só com a sala
+			var pre := "+ " if visited else "· "
+			var sala := nm.get_slice(" — ", nm.get_slice_count(" — ") - 1)
+			_col(items[-1], [pre + nm, pre + sala, sala, pre + sala.get_slice(" da ", 0)], "⚠" if note != "" else "")
 	items.append(_it("Voltar", func(): s.close()))
 	s.setup("Mapa de Auralis", items, "+ visitada   · ainda não visitada   ⚠ bloqueio.")
-	s.list_w = 250.0
 
 # =============================================================== SALVAR
 func open_save_slots() -> void:
@@ -774,12 +851,12 @@ func open_save_slots() -> void:
 	var items: Array = []
 	for i in [1, 2, 3]:
 		var idx: int = i
-		items.append(_it(_slot_label(idx), func():
+		items.append(_slot_col(_it(_slot_label(idx), func():
 			if world.save_now(idx):
 				toast("Jogo salvo no slot %d." % idx)
 				s.close()
 			else:
-				toast("Não é possível salvar agora (combate/captura)." if not Game.can_save() or world.in_combat() else SaveSys.last_error), "Grava neste slot. Só em estado estável."))
+				toast("Não é possível salvar agora (combate/captura)." if not Game.can_save() or world.in_combat() else SaveSys.last_error), "Grava neste slot. Só em estado estável."), idx))
 	s.setup("Salvar jogo", items, "Fora de combate e de capturas. Posição insegura usa o santuário associado.")
 
 # =============================================================== SANTUÁRIO (MENU)
@@ -803,6 +880,7 @@ func open_shop(shop_id := "ysa") -> void:
 	var shop: Dictionary = Data.forge.get("lojas", {}).get(shop_id, {"nome": "Loja", "itens": []})
 	var title: String = shop["nome"]
 	var s := _push(title, [], "")
+	s.list_w = 200.0
 	var items: Array = []
 	for id in shop["itens"]:
 		var idd: String = id
@@ -813,6 +891,7 @@ func open_shop(shop_id := "ysa") -> void:
 				toast(err)
 			else:
 				Audio.play("pickup"); toast("Comprou %s." % it["nome"]); s.footer = "Fragmentos: %d" % Game.fragments, it["desc"] + "\nPreço: %d fragmentos." % int(it["preco"])))
+		_col(items[-1], _names(idd), str(int(it["preco"])))
 	items.append(_it("Sair", func(): s.close()))
 	s.setup(title, items, "Fragmentos: %d" % Game.fragments)
 	s.footer = "Fragmentos: %d" % Game.fragments
@@ -829,16 +908,20 @@ func _fill_options(s: MenuScreen) -> void:
 		Audio.apply_volumes()
 		Game.save_prefs()
 		_fill_options(s)
+	# rótulos curtos para a lista estreita do toque (o completo aparece no painel)
+	var curtos := {"Velocidade do texto": "Vel. do texto", "Opacidade dos botões": "Opacidade botões", "Perigo por forma e cor": "Perigo: forma e cor",
+		"Habilidade da criatura": "Habil. criatura", "Restaurar controles padrão": "Restaurar controles"}
+	var short := func(label: String) -> Array: return [label, curtos[label]] if curtos.has(label) else [label]
 	var pct := func(v: float) -> String: return "%d%%" % int(round(v * 100.0))
 	# valor numérico com ← → (e toque nas metades da linha); passo, mínimo e máximo
 	var slider := func(label: String, key: String, info: String, lo := 0.0, hi := 1.0, step := 0.1) -> Dictionary:
-		return {"t": "%s: %s" % [label, pct.call(float(p[key]))], "info": info,
+		return {"t": "%s: %s" % [label, pct.call(float(p[key]))], "lb": short.call(label), "v": pct.call(float(p[key])), "info": info,
 			"l": func(): p[key] = max(lo, snappedf(float(p[key]) - step, step)); save.call(),
 			"r": func(): p[key] = min(hi, snappedf(float(p[key]) + step, step)); save.call()}
 	# liga/desliga; `inv` para chaves guardadas ao contrário (reduz_tremor = tremor desligado)
 	var toggle := func(label: String, key: String, info: String, inv := false) -> Dictionary:
 		var on: bool = bool(p[key]) != inv
-		return {"t": "%s: %s" % [label, "Ligado" if on else "Desligado"], "info": info,
+		return {"t": "%s: %s" % [label, "Ligado" if on else "Desligado"], "lb": short.call(label), "v": "Sim" if on else "Não", "info": info,
 			"fn": func(): p[key] = not bool(p[key]); save.call(),
 			"l": func(): p[key] = not bool(p[key]); save.call(),
 			"r": func(): p[key] = not bool(p[key]); save.call()}
@@ -852,7 +935,7 @@ func _fill_options(s: MenuScreen) -> void:
 			var v = opts[(idx + d + opts.size()) % opts.size()][0]
 			p[key] = v
 			save.call()
-		return {"t": "%s: %s" % [label, opts[idx][1]], "info": info,
+		return {"t": "%s: %s" % [label, opts[idx][1]], "lb": short.call(label), "v": str(opts[idx][-1]), "info": info,
 			"fn": func(): step.call(1), "l": func(): step.call(-1), "r": func(): step.call(1)}
 	var speeds: Array = []
 	for k in Game.TEXT_SPEEDS.size():
@@ -874,7 +957,7 @@ func _fill_options(s: MenuScreen) -> void:
 	items.append(toggle.call("Vibração", "vibracao", "Vibra ao levar dano e em tremores fortes (só no celular, se o navegador permitir)."))
 	items.append(slider.call("Tamanho dos botões", "toque_tamanho", "Tamanho dos botões de toque (Espada, Escudo, Selo...).", 0.8, 1.4, 0.1))
 	items.append(slider.call("Opacidade dos botões", "toque_alfa", "Quanto os botões de toque cobrem a tela. Menos opaco deixa ver o jogo por trás.", 0.3, 1.0, 0.1))
-	items.append(choice.call("Setas dos menus", "setas_lado", [["laterais", "Nas laterais"], ["direita", "Todas à direita"], ["esquerda", "Todas à esquerda"]],
+	items.append(choice.call("Setas dos menus", "setas_lado", [["laterais", "Nas laterais", "Laterais"], ["direita", "Todas à direita", "Direita"], ["esquerda", "Todas à esquerda", "Esquerda"]],
 		"Onde ficam as setas, o OK e o Voltar nos menus e diálogos do toque."))
 	items.append(_hdr("Jogo"))
 	var dif_step := func(d: int):
@@ -885,33 +968,54 @@ func _fill_options(s: MenuScreen) -> void:
 		var i: int = order.find(Game.difficulty)
 		Game.difficulty = str(order[(i + d + order.size()) % order.size()])
 		_fill_options(s)
-	items.append({"t": "Dificuldade: %s" % Game.difficulty_name(),
+	items.append({"t": "Dificuldade: %s" % Game.difficulty_name(), "lb": ["Dificuldade"], "v": Game.difficulty_name(),
 		"info": "História: metade do dano inimigo e avisos de ataque 35% mais longos.\nAventura (padrão): 25% menos dano e avisos 20% mais longos.\nDesafio: valores originais.\n\nMuda só fora de combate e fica gravada no jogo salvo.",
 		"fn": func(): dif_step.call(1), "l": func(): dif_step.call(-1), "r": func(): dif_step.call(1)})
 	var langs: Array = []
 	for lk in Game.LANGS:
-		langs.append([lk, Game.LANGS[lk]])
+		langs.append([lk, Game.LANGS[lk], str(Game.LANGS[lk]).get_slice(" (", 0)])
 	items.append(choice.call("Idioma", "idioma", langs, "Idioma dos textos. Por enquanto, só português do Brasil."))
-	items.append(_hdr("Teclado (E troca a tecla)"))
+	items.append(_hdr("Teclado (E troca a tecla)", "Teclado (E troca)"))
 	for a in Game.ACTION_NAMES:
 		var aa: String = a
 		var keys: Array = p["keys"].get(aa, Game.DEFAULT_KEYS[aa])
 		var names: Array = []
 		for k in keys:
-			names.append(OS.get_keycode_string(int(k)))
-		items.append({"t": "%s: %s" % [Game.ACTION_NAMES[aa], " / ".join(names)], "info": "Aperte E e depois a nova tecla (Esc cancela).\n\nMouse: botão esquerdo ataca, direito defende.",
+			var kn := OS.get_keycode_string(int(k))
+			names.append(str(Game.KEY_NAMES.get(kn, kn)))
+		items.append({"t": "%s: %s" % [Game.ACTION_NAMES[aa], " / ".join(names)], "lb": short.call(Game.ACTION_NAMES[aa]), "v": "/".join(names), "info": "Aperte E e depois a nova tecla (Esc cancela).\n\nMouse: botão esquerdo ataca, direito defende.",
 			"fn": func(): s.key_capture = aa; s.on_key = func(): _fill_options(s)})
 	items.append(_it("Restaurar controles padrão", func(): Game.reset_keys(); toast("Controles restaurados."); _fill_options(s), "Volta todas as teclas ao padrão."))
+	_col(items[-1], short.call("Restaurar controles padrão"))
 	items.append(_it("Restaurar opções padrão", func():
 		_confirm("Restaurar opções?", "Som, texto, acessibilidade e botões de toque voltam ao padrão. As teclas remapeadas ficam como estão.", func():
 			Game.reset_prefs(); Audio.apply_volumes(); toast("Opções restauradas."); _fill_options(s)), "Som, texto, acessibilidade e toque voltam ao padrão (pede confirmação)."))
 	items.append(_it("Voltar", func(): s.close(), "As opções são salvas na hora."))
+	# no FIM da lista (as posições dos outros itens não mudam)
+	items.append(_it("Botões do controle", func(): open_pad_help(), "Mostra o que cada botão do controle (gamepad) faz. Basta conectar o controle e apertar um botão."))
 	var keep := s.sel
 	s.list_w = 250.0
 	s.setup("Opções", items, "")
 	s.sel = keep
 	s._fix_sel(1)
 	s._refresh()
+
+## Lista dos botões do controle, com os nomes do modelo conectado.
+func open_pad_help() -> void:
+	var s := _push("Controle", [], "")
+	s.list_w = 250.0
+	var items: Array = []
+	for row in [["Andar", "Analógico", "O analógico esquerdo ou o direcional movem o herói e navegam nos menus."],
+			["Ataque", "attack", "Segure e solte para o golpe forte."], ["Defesa", "guard", "Segure para defender de frente. Com o selo na mira, cancela."],
+			["Esquiva", "dodge", "Com as Botas do Vento, segure para correr. Nos menus, volta."], ["Interagir", "interact", "Falar, abrir, pegar. Nos menus, confirma."],
+			["Capturar (selo)", "capture", "Uma vez para mirar, outra para lançar."], ["Habil. criatura", "skill", "Habilidade da criatura ativa."],
+			["Trocar criatura", "swap", "Com o selo na mira, troca de alvo."], ["Comportamento", "behavior", "Aperte o analógico esquerdo."],
+			["Tônico", "consumable", "Cura o herói."], ["Eco 1", "eco1", "Analógico direito para a esquerda."], ["Eco 2", "eco2", "Analógico direito para a direita."],
+			["Mapa", "map", "Aperte o analógico direito."], ["Equipe", "inventory", "Abre a tela da equipe."], ["Pausa", "pause", "Abre e fecha o menu."]]:
+		var nm: String = row[1] if row[1] == "Analógico" else ({"eco1": "Dir. ←", "eco2": "Dir. →"}.get(row[1], Pad.label(row[1])))
+		items.append(_col(_it("%s: %s" % [row[0], nm], Callable(), row[2]), [row[0]], nm))
+	items.append(_it("Voltar", func(): s.close(), "Volta às opções."))
+	s.setup("Botões do controle", items, "")
 
 # =============================================================== FORJA (melhoria de equipamento)
 ## Lista o equipamento usado; a informação mostra antes → depois e o custo. Confirmar pede uma tela de comparação.
@@ -954,15 +1058,17 @@ func _fill_forge(s: MenuScreen) -> void:
 						Audio.play("levelup")
 						world.shake(1.0, 0.1)
 					_fill_forge(s)), func(): return _forge_info(idd)))
+		_col(items[-1], ["%s: %s" % [label, Data.items[id]["nome"]]] + _names(id), "+%d" % Game.upgrade_level(id))["lb_ok"] = true
 	items.append(_hdr("Oficina"))
 	items.append(_it("Montar equipamento", func(): open_craft(), "Monte peças novas com essências e materiais. A cor mostra a raridade: verde, azul, roxo, laranja e vermelho."))
 	items.append(_it("Desmontar equipamento", func(): open_dismantle(), "Transforme peças que você não usa em essências da mesma cor e fragmentos."))
 	items.append(_hdr("Materiais"))
 	for mat in ["minerio_cobre", "brasa_viva", "lingote", "essencia_verde", "essencia_azul", "essencia_roxa", "essencia_laranja", "essencia_rubra", "casca_oca", "osso_ancestral"]:
 		items.append(_it("%s x%d" % [Data.items[mat]["nome"], Game.item_count(mat)], Callable(), Data.items[mat]["desc"]))
+		_col(items[-1], _names(mat), "x%d" % Game.item_count(mat))
 	items.append(_it("Sair", func(): s.close()))
-	s.setup("Forja (%d frag.)" % Game.fragments, items, "Escolha o que melhorar.")
 	s.list_w = 230.0
+	s.setup("Forja (%d frag.)" % Game.fragments, items, "Escolha o que melhorar.")
 
 # =============================================================== CONTRATOS EM GRUPO
 func open_contracts() -> void:
@@ -1007,13 +1113,14 @@ func _fill_contracts(s: MenuScreen) -> void:
 		var ida: String = aid
 		var on: bool = aid in Game.party
 		var ok := Game.can_recruit(aid) or on
-		var r2 := _it("%s %s — %s" % ["[no grupo]" if on else "", al["nome"], al["titulo"]], func():
+		var r2 := _it("%s%s — %s" % ["[no grupo] " if on else "", al["nome"], al["titulo"]], func():
 			if not (Game.can_recruit(ida) or ida in Game.party):
 				toast("Disponível depois de um contrato com %s." % Data.allies[ida]["nome"])
 				return
 			Game.toggle_party(ida)
 			Audio.play("ui_ok")
 			_fill_contracts(s), al["desc"] + ("\n\nNo grupo: aperte de novo para dispensar." if on else ("\n\nConvocar para acompanhar você." if ok else "\n\nDisponível depois de um contrato juntos.")), ok)
+		_col(r2, ["%s — %s" % [al["nome"], al["titulo"]], al["nome"]], "grupo" if on else "")
 		r2["icon"] = Art.region("icons_grupo", int(al["icone"]) * 16, 0, 16, 16) if ResourceLoader.exists("res://assets/sprites/icons_grupo.png") else null
 		items.append(r2)
 	items.append(_it("Voltar", func(): s.close()))
@@ -1050,6 +1157,7 @@ func _acc_row(uuid: String, done: Callable) -> Dictionary:
 	var lab := "Acessório: %s" % (Data.items[acc]["nome"] if acc != "" and Data.items.has(acc) else "—")
 	var row := _it(lab, func(): _acc_menu(uuid, done), "Equipe um acessório nesta criatura (coleira, garras, guizo...). Cada peça serve a uma criatura por vez.")
 	if acc != "" and Data.items.has(acc):
+		_col(row, [lab] + _names(acc))
 		row["col"] = Game.rarity_color(acc)
 	return row
 
@@ -1142,13 +1250,15 @@ func open_journey() -> void:
 		var info := "%s\n\nGuardião: %s\nEco: %s\n\n%s" % [reg.get("nome", ""), g["nome"] if (done or open_reg) else "desconhecido", g["eco"] if done else "???",
 			"Libertado!" if done else ("Região aberta: vá até lá." if open_reg else "Ainda inalcançável (em desenvolvimento).")]
 		var row := _it(lab, Callable(), info)
+		_col(row, [reg.get("nome", g["regiao"])], "●" if done else "·")
 		row["col"] = Color(0.6, 1.0, 0.6) if done else (Color.WHITE if open_reg else Color(0.6, 0.6, 0.7))
 		items.append(row)
-	items.append(_hdr("Lembranças recuperadas (%d/%d)" % [Historia.count(), Historia.artefatos().size()]))
+	items.append(_hdr("Lembranças recuperadas (%d/%d)" % [Historia.count(), Historia.artefatos().size()], "Lembranças (%d/%d)" % [Historia.count(), Historia.artefatos().size()]))
 	items.append_array(_artefato_rows())
 	items.append(_hdr("Conquistar tudo: %d%%" % Game.conquest_pct()))
 	for p in Game.conquest_parts():
 		var row2 := _it("%s: %d/%d" % [p[0], int(p[1]), int(p[2])], Callable(), goal)
+		_col(row2, [p[0], str(p[0]).get_slice(" ", 0)], "%d/%d" % [int(p[1]), int(p[2])])
 		if int(p[1]) >= int(p[2]) and int(p[2]) > 0:
 			row2["col"] = Color(0.6, 1.0, 0.6)
 		items.append(row2)

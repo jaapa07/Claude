@@ -1,0 +1,220 @@
+# HUD enxuto — moldura fina translúcida e ícones pequenos. Desenho autoral, pixel a pixel.
+# Folhas: hud3_frame.png (moldura 9-slice 12x12, margem 4), hud3_icons.png (ícones 10x10).
+
+# moldura fina: cantos cortados, filete lilás e miolo que deixa ver o cenário
+palette hud3f
+  K = #120e1cc0
+  H = #8a80b0
+  h = #c8c0e8
+  l = #1a1626b8
+end
+pal hud3f
+frame hud3_box mirror4
+..KKKK
+.KhHHH
+KhKlll
+KHllll
+KHllll
+KHllll
+end
+sheet hud3_frame.png 12 12 1
+hud3_box
+end
+
+# ---------------------------------------------------------------- ÍCONES 10x10
+# 0 acompanhar (pata), 1 atacar (espada), 2 proteger (escudo), 3 preservar (folha),
+# 4 habilidade pronta (estrela), 5 fragmento, 6 selo, 7 tônico,
+# 8 Raiz Viva, 9 Ruptura Ígnea, 10 Olhar Velado, 11 Passo Umbral, 12 outro Eco
+palette hud3i
+  K = #120e1c
+  w = #ffffff
+  W = #c8d0e8
+  y = #ffe08a
+  Y = #e8a830
+  O = #8a5a28
+  b = #7ab0ff
+  B = #3a68c8
+  g = #8ae87a
+  G = #3a9a48
+  c = #a0ecff
+  C = #48a8e0
+  r = #ff7a70
+  R = #c83848
+  o = #ff9a3a
+  n = #a8743c
+  N = #5e3c20
+  p = #c8a0ff
+  P = #6a48b0
+end
+pal hud3i
+frame hud3_acompanhar
+..KK..KK..
+.KyyKKyyK.
+.KyyKKyyK.
+KKKyKKyKKK
+KyyKKKKyyK
+KyyKyyKyyK
+.KKyyyyKK.
+.KyyyyyyK.
+.KYYKKYYK.
+..KK..KK..
+end
+frame hud3_atacar
+.......KKK
+......KwwK
+.....KwwWK
+....KwwWK.
+.KKKwwWK..
+.KYKwWK...
+..KYKK....
+.KOKYYK...
+KOK.KKK...
+.K........
+end
+frame hud3_proteger
+KKKKKKKKKK
+KwwwbbbbbK
+KwbbyybbBK
+KwbbyybbBK
+KbyyyyyyBK
+KbbbyybBBK
+.KbbyyBBK.
+.KKbbBBKK.
+..KKBBKK..
+....KK....
+end
+frame hud3_preservar
+.....KKKKK
+...KKggggK
+..KggggwgK
+.KgggwwggK
+.KggwggGGK
+KggwgggGK.
+KgwgggGK..
+KKGGGGK...
+KnKKKK....
+KK........
+end
+frame hud3_estrela
+....KK....
+...KyyK...
+...KyyK...
+KKKyyyyKKK
+KyyywwyyyK
+.KyywwyyK.
+..KyyyyK..
+.KyyYYyyK.
+.KYYKKYYK.
+..KK..KK..
+end
+frame hud3_frag
+....KK....
+...KccK...
+..KcwwCK..
+.KcwwCCCK.
+KcwwCCCCBK
+KccCCCCBBK
+.KCCCCBBK.
+..KCCBBK..
+...KBBK...
+....KK....
+end
+frame hud3_selo
+..KKKKKK..
+.KcccccCK.
+KcwwwwwwCK
+KcwbbbbwCK
+KcwbyybwCK
+KcwbyybwCK
+KcwbbbbwCK
+KcwwwwwwCK
+.KCCCCCCK.
+..KKKKKK..
+end
+frame hud3_tonico
+...KKKK...
+...KnnK...
+...KWWK...
+..KKwWKK..
+.KrwrrrRK.
+KrwrrrrrRK
+KrwrrrrRRK
+KrrrrrRRRK
+.KRRRRRRK.
+..KKKKKK..
+end
+frame hud3_raiz
+...KKKK...
+..KggggK..
+.KgwggGGK.
+.KggggGGK.
+..KKnnKK..
+...KnNK...
+..KnnNNK..
+.KnKnNKNK.
+KnK.KNKKNK
+KK...K..KK
+end
+frame hud3_ruptura
+....K.....
+...KoK..K.
+..KooK.KoK
+..KoyoKooK
+.KooyyoooK
+KooyyyyooK
+KoyywwyyoK
+KoyywwyyRK
+.KRyyyyRK.
+..KKKKKK..
+end
+frame hud3_olhar
+..........
+...KKKK...
+.KKccccKK.
+KccwwwwccK
+KcwwPPwwcK
+KcwwPPwwcK
+KCcwwwwcCK
+.KKCCCCKK.
+...KKKK...
+..........
+end
+frame hud3_passo
+...KKKK...
+.KKppKK...
+KpppK.....
+KppK...KK.
+KppK..KpPK
+KpPPK.KPPK
+KPPPPKPPPK
+.KPPPPPPK.
+..KKPPKK..
+....KK....
+end
+frame hud3_eco
+..KKKKKK..
+.KyyyyyYK.
+KyKKKKKKYK
+KyKccccKYK
+KyKcwwcKYK
+KyKcwwcKYK
+KyKccccKYK
+KYKKKKKKYK
+.KYYYYYYK.
+..KKKKKK..
+end
+sheet hud3_icons.png 10 10 13
+hud3_acompanhar
+hud3_atacar
+hud3_proteger
+hud3_preservar
+hud3_estrela
+hud3_frag
+hud3_selo
+hud3_tonico
+hud3_raiz
+hud3_ruptura
+hud3_olhar
+hud3_passo
+hud3_eco
+end

@@ -16,6 +16,9 @@ var target := ""
 var icon: TextureRect
 var icon_panel: NinePatchRect
 var icon_lab: Label
+var name_panel: NinePatchRect   # nome do clima: só por alguns segundos, quando ele muda
+var name_t := 0.0
+const NAME_SECS := 3.0
 var shown_icon := ""
 
 func _ready() -> void:
@@ -41,19 +44,20 @@ func _ready() -> void:
 	hud_layer = CanvasLayer.new()
 	hud_layer.layer = 9
 	add_child(hud_layer)
-	icon_panel = UIKit.panel(Vector2(396, 44), Vector2(80, 20))
+	icon_panel = UIKit.thin(Vector2(456, 24), Vector2(20, 20))
 	icon_panel.visible = false
 	hud_layer.add_child(icon_panel)
 	icon = TextureRect.new()
 	icon.size = Vector2(16, 16)
-	icon.position = Vector2(3, 2)
+	icon.position = Vector2(2, 2)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon_panel.add_child(icon)
-	icon_lab = Fonts.label("", 7, Color(0.85, 0.92, 1.0))
-	icon_lab.position = Vector2(21, 6)
-	icon_lab.size = Vector2(56, 10)
-	icon_lab.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	icon_panel.add_child(icon_lab)
+	name_panel = UIKit.thin(Vector2(420, 46), Vector2(56, 16))
+	name_panel.visible = false
+	hud_layer.add_child(name_panel)
+	icon_lab = Fonts.label("", 8, Color(0.85, 0.92, 1.0))
+	icon_lab.position = Vector2(5, 4)
+	name_panel.add_child(icon_lab)
 
 # =============================================================== CONSTRUÇÃO DAS PARTÍCULAS
 func _ramp(peak := 1.0) -> Gradient:
@@ -276,15 +280,21 @@ func _process(delta: float) -> void:
 			_set_emitting(g, false)
 	var want_tone := _tone(Weather.now())
 	tint.color = tint.color.lerp(want_tone, clamp(step * 2.0, 0.0, 1.0))
+	name_t = maxf(0.0, name_t - delta)
 	_update_icon_visibility()
 
 func _update_icon(id: String) -> void:
+	var changed := id != shown_icon
 	shown_icon = id
 	if id == "":
 		return
 	var c: Dictionary = Weather.climates().get(id, {})
 	icon.texture = Art.region(str(c.get("folha", "clima_icones")), int(c.get("icone", 0)) * 16, 0, 16, 16)
 	icon_lab.text = Weather.short_name(id)
+	name_panel.size.x = icon_lab.text.length() * 8.0 + 10.0
+	name_panel.position.x = 476.0 - name_panel.size.x
+	if changed:
+		name_t = NAME_SECS
 
 func _update_icon_visibility() -> void:
 	var vis := shown_icon != "" and Game.in_game
@@ -293,3 +303,5 @@ func _update_icon_visibility() -> void:
 		var hud: Node = w.ui.hud
 		vis = not hud.hud_hidden and w.visible
 	icon_panel.visible = vis
+	name_panel.visible = vis and name_t > 0.0
+	name_panel.modulate.a = clampf(name_t / 0.4, 0.0, 1.0)

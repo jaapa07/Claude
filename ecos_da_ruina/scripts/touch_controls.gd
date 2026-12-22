@@ -28,6 +28,7 @@ const LEGEND := [
 	[4, "Estrela", "habilidade da criatura"],
 	[6, "Troca", "trocar de criatura"],
 	[8, "Tônico", "curar"],
+	[-2, "Ecos", "poder dos guardiões (depois do 1º)"],
 	[7, "Menu", "pausa, equipe, mapa, salvar"],
 ]
 var _legend: Control
@@ -55,7 +56,10 @@ const LAYOUT := [
 	[6, "swap", Vector2(426, 84), 0.85],
 	[8, "consumable", Vector2(396, 84), 0.85],
 	[7, "pause", Vector2(456, 84), 0.85],
+	[-1, "eco1", Vector2(380, 168), 0.95],     # sem coluna fixa: mostram o ícone do Eco equipado
+	[-1, "eco2", Vector2(416, 172), 0.95],
 ]
+const ECOS := {"eco1": 0, "eco2": 1}           # ação -> espaço de Eco
 
 func _ready() -> void:
 	instance = self
@@ -77,7 +81,15 @@ func _ready() -> void:
 	_root.add_child(_knob)
 	for b in LAYOUT:
 		var t := TouchScreenButton.new()
-		t.texture_normal = Art.region("touch_buttons", int(b[0]) * 28, 0, 28, 28)
+		if ECOS.has(b[1]):
+			t.texture_normal = _empty_button()
+			var ic := Sprite2D.new()
+			ic.position = Vector2(14, 14)
+			ic.scale = Vector2(1.6, 1.6)
+			t.add_child(ic)
+			t.visible = false
+		else:
+			t.texture_normal = Art.region("touch_buttons", int(b[0]) * 28, 0, 28, 28)
 		t.action = b[1]
 		t.scale = Vector2.ONE * float(b[3])
 		t.position = b[2] - Vector2(14, 14) * float(b[3])
@@ -150,6 +162,23 @@ static func nav_pos(k: int, only_ok := false) -> Vector2:
 			return [Vector2(26, 96), Vector2(26, 140), Vector2(26, 228), Vector2(26, 184)][k]
 	return NAV[k][2]
 
+## Botões de Eco: só existem com um Eco no espaço; escurecem na recarga ou sem vigor.
+func _update_ecos() -> void:
+	for i in LAYOUT.size():
+		if not ECOS.has(LAYOUT[i][1]):
+			continue
+		var slot: int = ECOS[LAYOUT[i][1]]
+		var id: String = Game.eco_slots[slot]
+		var t: TouchScreenButton = _buttons[i]
+		t.visible = id != ""
+		if id == "" or main.world == null or main.world.player == null:
+			continue
+		var p: Node = main.world.player
+		var ic: Sprite2D = t.get_child(0)
+		ic.texture = UIKit.mini_tex(int(Hud.ECO_ICON.get(id, UIKit.MI_ECO)))
+		var pronto: bool = p.eco_cd[slot] <= 0.0 and p.energy >= float(Data.skills.get(id, {}).get("custo", 0))
+		ic.modulate = Color.WHITE if pronto else Color(0.4, 0.4, 0.5)
+
 var _nav_only_ok := false
 func _place_nav(only_ok: bool) -> void:
 	_nav_only_ok = only_ok
@@ -186,13 +215,18 @@ func show_legend() -> void:
 	panel.add_child(title)
 	for i in LEGEND.size():
 		var row: Array = LEGEND[i]
-		var y := 24.0 + i * 20.0
+		var y := 23.0 + i * 18.6
 		if int(row[0]) >= 0:
 			var ic := Sprite2D.new()
 			ic.texture = Art.region("touch_buttons", int(row[0]) * 28, 0, 28, 28)
 			ic.scale = Vector2(0.65, 0.65)
 			ic.position = Vector2(26, y + 8)
 			panel.add_child(ic)
+		elif int(row[0]) == -2:
+			var ie := Sprite2D.new()
+			ie.texture = UIKit.mini_tex(int(Hud.ECO_ICON["raiz_viva"]))
+			ie.position = Vector2(26, y + 8)
+			panel.add_child(ie)
 		else:
 			var kn := Sprite2D.new()
 			kn.texture = Art.sprite_tex("touch_knob")
@@ -225,11 +259,11 @@ func _close_legend() -> void:
 func _process(_delta: float) -> void:
 	if _legend != null:
 		return
-	if enabled and main != null and Game.in_game and not Game.has_flag("viu_legenda_toque") and not main.ui.has_screen() and not main.ui.is_modal() and Game.play_time > 1.0:
+	if enabled and not Pad.active and main != null and Game.in_game and not Game.has_flag("viu_legenda_toque") and not main.ui.has_screen() and not main.ui.is_modal() and Game.play_time > 1.0:
 		show_legend()
 		return
 	var hide: bool = main == null or not Game.in_game or main.ui.has_screen() or main.ui.is_modal()
-	_nav.visible = enabled and _legend == null and main != null and (not Game.in_game or main.ui.has_screen() or main.ui.is_modal())
+	_nav.visible = enabled and not Pad.active and _legend == null and main != null and (not Game.in_game or main.ui.has_screen() or main.ui.is_modal())
 	# em falas (diálogo sem menu aberto) só o OK aparece: setas e Voltar atrapalham a leitura
 	var only_ok: bool = main != null and Game.in_game and main.ui.is_modal() and not main.ui.has_screen()
 	for b in _nav_btns:
@@ -244,13 +278,21 @@ func _process(_delta: float) -> void:
 	elif _resume_t > 0.0:
 		_resume_t -= _delta
 		hide = true
+	# com o controle na mão os botões somem da tela; voltam no primeiro toque
+	if Pad.active:
+		if was and _stick_idx != -1:
+			_release_stick()
+		_root.visible = false
+		return
 	_root.visible = enabled and not hide
+	if _root.visible:
+		_update_ecos()
 	if hide and was:
 		_release_all()
 
 func _input(event: InputEvent) -> void:
 	if _legend != null:
-		if (event is InputEventScreenTouch and not event.pressed) or (event is InputEventKey and event.pressed) or (event is InputEventMouseButton and not event.pressed):
+		if (event is InputEventScreenTouch and not event.pressed) or (event is InputEventKey and event.pressed) or (event is InputEventJoypadButton and event.pressed) or (event is InputEventMouseButton and not event.pressed):
 			_close_legend()
 		get_viewport().set_input_as_handled()
 		return
@@ -310,8 +352,9 @@ var _alive := {}
 var _press := {}      # índice -> [posição, tempo] para reconhecer toques rápidos (tocar num objeto)
 
 func _is_tap_on_button(pos: Vector2) -> bool:
-	for b in LAYOUT:
-		if pos.distance_to(b[2]) <= 16.0 * float(b[3]) * float(Game.pref("toque_tamanho")):
+	for i in LAYOUT.size():
+		var b: Array = LAYOUT[i]
+		if _buttons[i].visible and pos.distance_to(b[2]) <= 16.0 * float(b[3]) * float(Game.pref("toque_tamanho")):
 			return true
 	return false
 
