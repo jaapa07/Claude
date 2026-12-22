@@ -43,3 +43,6 @@ O progresso fica salvo só no navegador de quem joga.
 - **Leves:** sem sombras, relevo e pós-processamento.
 
 Se `assets/texturas.js` faltar, o jogo usa ruído procedural no lugar das texturas.
+
+## Mouse
+O botão **Mouse** da tela inicial alterna entre suave, normal e rápida (a sensibilidade antiga).

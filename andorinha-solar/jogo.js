@@ -2,7 +2,9 @@
 /* Regras, fases, chefes, telas e comandos. */
 const $=i=>document.getElementById(i);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
-const store={dif:1,inv:false,snd:true,gfx:'auto',luz:0,up:{},done:{},open:['recife'],best:{},endless:0,rush:0,fim:0};
+/* mouse: nome, alcance, curva (maior = mais calmo no centro), rapidez com que a nave segue */
+const MOUSE=[['suave',1,1.6,4],['normal',1.08,1.3,5],['rápida',1.36,1,7]];
+const store={mouse:1,dif:1,inv:false,snd:true,gfx:'auto',luz:0,up:{},done:{},open:['recife'],best:{},endless:0,rush:0,fim:0};
 try{Object.assign(store,JSON.parse(localStorage.getItem('andorinha2')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('andorinha2',JSON.stringify(store))}catch(e){}};
 const up=k=>store.up[k]||0,nf=n=>Math.round(n).toLocaleString('pt-BR'),Mi=id=>MISSIONS.find(m=>m.id===id);
@@ -179,7 +181,7 @@ function pause(){if(S.mode==='play'){S.mode='pause';screen('pause')}}
 /* ---------- telas ---------- */
 const star=o=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.700 6 6.300.7-4.700 4.300 1.300 6.500-5.600-3.300-5.600 3.300 1.300-6.500-4.700-4.300 6.300-.7z" fill="${o?'#ffd166':'none'}" stroke="#ffd166" stroke-width="1.500"/></svg>`;
 const B=(a,t,go,d)=>`<button data-a="${a}" ${go?'class="go"':''} ${d?'disabled':''}>${t}</button>`;
-const opts=()=>B('dif','Dificuldade: '+dif()[0])+B('inv','Eixo vertical: '+(store.inv?'invertido':'normal'))+B('snd','Som: '+(store.snd?'ligado':'desligado'))+B('gfx','Gráficos: '+{auto:'automáticos',alto:'altos',leve:'leves'}[store.gfx]);
+const opts=()=>B('dif','Dificuldade: '+dif()[0])+B('inv','Eixo vertical: '+(store.inv?'invertido':'normal'))+(touch?'':B('mou','Mouse: '+(MOUSE[store.mouse]||MOUSE[1])[0]))+B('snd','Som: '+(store.snd?'ligado':'desligado'))+B('gfx','Gráficos: '+{auto:'automáticos',alto:'altos',leve:'leves'}[store.gfx]);
 const KEYS='<div id="keys"><span><b>WASD, setas ou mouse</b> voar</span><span><b>Espaço ou clique</b> atirar</span><span><b>F</b> mira teleguiada</span><span><b>E</b> giro que rebate tiros</span><span><b>C</b> pulso solar</span><span><b>Shift</b> turbo</span><span><b>Q</b> freio</span><span><b>R</b> meia-volta no voo livre</span><span><b>P</b> pausar</span><span><b>No toque</b> arraste para voar, o tiro é automático</span></div>';
 const SC={
 title:()=>`<h1>Andorinha Solar</h1><p>O Almirante Cobre roubou a luz do arquipélago. Dez mundos, várias rotas e uma andorinha teimosa entre ele e a noite.</p>${KEYS}<div class="row">${B('map',Object.keys(store.done).length?'Continuar':'Decolar',1)}${opts()}</div>`,
@@ -199,7 +201,7 @@ function home(n){clearAll();allies.forEach(a=>a.g.removeFromParent());allies=[];
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;audio();fx('click');if(b.dataset.m){sel=b.dataset.m;return screen('map')}
  const a=b.dataset.a;if(a.startsWith('up:')){const k=a.slice(3),c=COST[up(k)];if(store.luz>=c){store.luz-=c;store.up[k]=up(k)+1;save();fx('bell')}return screen('shop')}
  ({map:()=>home('map'),title:()=>home('title'),shop:()=>home('shop'),fly:()=>begin('camp',sel),endless:()=>begin('endless','recife'),rush:()=>begin('rush'),resume(){S.mode='play';for(const k in K)K[k]=false;firing=false;touchId=null;ui()},retry:()=>begin(S.run,S.Z.id,S.cp),retry0:()=>begin('camp',S.Z.id),
- dif(){store.dif=(store.dif+1)%3;save();screen(cur)},inv(){store.inv=!store.inv;save();screen(cur)},snd(){store.snd=!store.snd;if(ac)master.gain.value=store.snd?.5:0;save();screen(cur)},gfx(){store.gfx={auto:'alto',alto:'leve',leve:'auto'}[store.gfx];Gx.nit=1;Gx.high=store.gfx!=='leve';slow=0;save();screen(cur)}})[a]?.();b.blur()});
+ dif(){store.dif=(store.dif+1)%3;save();screen(cur)},inv(){store.inv=!store.inv;save();screen(cur)},mou(){store.mouse=(store.mouse+1)%3;save();screen(cur)},snd(){store.snd=!store.snd;if(ac)master.gain.value=store.snd?.5:0;save();screen(cur)},gfx(){store.gfx={auto:'alto',alto:'leve',leve:'auto'}[store.gfx];Gx.nit=1;Gx.high=store.gfx!=='leve';slow=0;save();screen(cur)}})[a]?.();b.blur()});
 
 /* ---------- voo livre ---------- */
 function hunt(e,dt,dz){const p=e.g.position;e.v||(e.v=new T.Vector3(0,0,30));e.flee=(e.flee||0)-dt;e.next=(e.next??R(5,9))-dt;let goal=v1;/* de tempos em tempos cruza à frente do jogador, para não virar órbita */if(e.next<0){e.next=R(6,10);e.flee=R(2.4,3.600);e.fd=new T.Vector3(R(-.7,.7),R(-.1,.2),-1).normalize()}const h=e.home!=null?homes[e.home]:null;if(h&&h.hp<=0)e.home=null;
@@ -224,7 +226,7 @@ function tick(dt){S.t+=dt;U.uT.value=S.t;const on=S.mode==='play',Z=S.Z,AR=arena
   if(AR){if(ptr!=='key'){ax=clamp(tgt.x/13,-1,1);ay=clamp((tgt.y-7)/6,-1,1);if(Math.abs(ax)<.08)ax=0}
    const c=W.position,far=Math.hypot(c.x,c.z)>235;if(far){const a=Math.atan2(c.x,-c.z);if(Math.abs(a)>.35){ax=Math.sign(a);if(bigT<=0)big('Voltando à área')}}
    vel.x+=(ax*24-vel.x)*(1-Math.exp(-dt*5));vel.y+=(ay*20-vel.y)*(1-Math.exp(-dt*6));th=vel.x/24*(brake?2:1.35)*dt;if(S.uturn>0){S.uturn-=dt;th+=PI/.8*dt}pos.x*=1-dt*4;pos.y=clamp(pos.y+vel.y*dt,2,36)}
-  else{const slip=Z.veh==='raia'?4:8;if(ptr==='key'){const n=ax&&ay?.75:1;v1.set(ax*25*n,ay*20*n,0)}else v1.set(clamp((tgt.x-pos.x)*7,-32,32),clamp((tgt.y-pos.y)*7,-27,27),0);v1.x+=S.wind;
+  else{const slip=Z.veh==='raia'?4:8;if(ptr==='key'){const n=ax&&ay?.75:1;v1.set(ax*25*n,ay*20*n,0)}else{const q=ptr==='mouse'?(MOUSE[store.mouse]||MOUSE[1])[3]:7;v1.set(clamp((tgt.x-pos.x)*q,-32,32),clamp((tgt.y-pos.y)*q,-27,27),0)}v1.x+=S.wind;
    if(floorY()){const j=ptr==='key'?ay>.3:tgt.y>8.500;vel.x+=(v1.x-vel.x)*(1-Math.exp(-dt*8));if(j&&pos.y<=1.350){vel.y=17;fx('jump')}vel.y-=(j&&vel.y>0?30:46)*dt;pos.y+=vel.y*dt;if(pos.y<1.300){pos.y=1.300;vel.y=0}pos.y=Math.min(pos.y,9)}
    else{vel.lerp(v1,1-Math.exp(-dt*slip));pos.y=clamp(pos.y+vel.y*dt,1.3,14)}pos.x=clamp(pos.x+vel.x*dt,-15,15)}
   S.cd-=dt;if((K.fire||firing||touchId!==null)&&S.cd<=0){fire();S.cd=.125}if(!AR&&!floorY()&&!Z.space&&pos.y<2.3)charge(7*dt)}
@@ -297,7 +299,7 @@ const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',A
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;if((e.code==='KeyP'||e.code==='Escape')&&!e.repeat){if(S.mode==='play')pause();else if(S.mode==='pause')$('panel').querySelector('[data-a=resume]').click();return}
  if(S.mode!=='play')return;if(KEY[e.code]){K[KEY[e.code]]=true;e.preventDefault()}if(e.repeat)return;({KeyE:spin,KeyC:pulse,KeyF:lockOn,KeyR:uturn})[e.code]?.()});
 addEventListener('keyup',e=>{if(KEY[e.code])K[KEY[e.code]]=false});
-const cv=$('c'),aimAt=e=>{ptr='mouse';const x=e.clientX/innerWidth*2-1,y=1-e.clientY/innerHeight*2;tgt.set(clamp(x*20,-15,15),clamp(7+y*(store.inv?-10:10),1.3,14))};
+const cv=$('c'),aimAt=e=>{ptr='mouse';const x=e.clientX/innerWidth*2-1,y=1-e.clientY/innerHeight*2,q=MOUSE[store.mouse]||MOUSE[1],cur=(v,m)=>Math.sign(v)*Math.min(1,Math.abs(v)*q[1])**q[2]*m;tgt.set(cur(x,15),clamp(7+cur(y,7)*(store.inv?-1:1),1.3,14))};
 cv.addEventListener('pointerdown',e=>{if(S.mode!=='play')return;if(e.pointerType==='touch'){if(touchId!==null)return;touchId=e.pointerId;ptr='touch';$('pads').hidden=false;lx=e.clientX;ly=e.clientY;arena()?tgt.set(0,7):tgt.set(pos.x,pos.y)}else{if(e.button===2)lockOn();else firing=true;aimAt(e)}try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(S.mode!=='play')return;if(e.pointerType==='touch'){if(e.pointerId!==touchId)return;const k=36/Math.min(innerWidth,520);tgt.x=clamp(tgt.x+(e.clientX-lx)*k,-15,15);tgt.y=clamp(tgt.y-(e.clientY-ly)*k*(store.inv?-1:1),1.3,14);lx=e.clientX;ly=e.clientY}else aimAt(e)});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(e.pointerId===touchId){touchId=null;if(arena())tgt.set(0,7);else if(floorY())tgt.y=2}else if(e.pointerType!=='touch')firing=false});
