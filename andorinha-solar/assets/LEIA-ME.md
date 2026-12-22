@@ -8,3 +8,6 @@ Anote aqui cada arquivo:
 
 | Arquivo | Autor | Link | Licença |
 |---|---|---|---|
+| texturas/metal-*.png, rocha-*.png, coral-*.png | Pacote andorinha-base-cinematografica, enviado pelo dono do projeto | não informado | Geradas proceduralmente, segundo o GUIA-CLAUDE.md |
+
+Depois de trocar uma textura, rode `python3 ferramentas/embutir-texturas.py`.

@@ -25,9 +25,21 @@ Abra `index.html` no navegador. Não precisa instalar nada nem de internet (sem 
 ## Arquivos
 - `dados.js`: missões, falas, melhorias e músicas (o melhor lugar para criar fases)
 - `modelos.js`: naves, inimigos, cenários e chefes
+- `materiais.js`: metal, casco, rocha, coral, cristal, vidro e níveis de detalhe
 - `graficos.js`: céu, água, terreno, sombras, partículas e brilho
 - `jogo.js`: regras, telas e comandos
 - `lib/`: three.js 0.160.0 (licença MIT)
-- `assets/`: lugar para modelos, texturas e sons novos (o jogo ainda não lê esta pasta)
+- `assets/texturas.js`: as seis texturas embutidas, para abrir sem servidor. Gerado por `ferramentas/embutir-texturas.py`
+- `assets/texturas/`: PNG originais das texturas
+- `assets/modelos/` e `assets/sons/`: ainda vazias, o jogo não lê estas pastas
+- `docs/comparativo.jpg`: antes (esquerda) e depois (direita)
+- `GUIA-CLAUDE.md`: direção de arte seguida nesta versão
 
 O progresso fica salvo só no navegador de quem joga.
+
+## Gráficos
+- **Automáticos:** começa no alto; se o aparelho engasgar, reduz a resolução e só depois passa para leves.
+- **Altos:** sombras, relevo, brilho e raios de sol sempre ligados.
+- **Leves:** sem sombras, relevo e pós-processamento.
+
+Se `assets/texturas.js` faltar, o jogo usa ruído procedural no lugar das texturas.
