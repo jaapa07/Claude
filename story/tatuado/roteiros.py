@@ -134,10 +134,10 @@ tigre|Menino! _Menino!_|menino
 bento|*TIGRE!*|tigre|Tigre!|.4
 borrao|Esse já é meu! Agora, me dá os _outros_!|meu outros
 serpente|Quer fugir, guerreiro? Ou quer que ele _ache_ que você fugiu?|fugir fugiu
-bento|Véu… da *SERPENTE*!|serpente|Véu da Serpente!|1.7
+bento|Véu… da *SERPENTE*!|serpente|Véu… da Serpente!|1.7
 borrao|Cem Bentos?! Qual é o _verdadeiro_?!|qual verdadeiro
 bento|O que está te dando um *chute*.|chute||1.0
-narradora|O Barão fugiu com o Tigre. E Íris fugiu com a _culpa_.|fugiu culpa
+narradora|O Barão fugiu com o Tigre. E a Íris fugiu com a _culpa_.|fugiu culpa
 andorinha|E o seu efeito colateral, qual é?|efeito
 bento|Eu só consigo falar a verdade. E a verdade é que… eu sinto falta _dela_.|verdade falta
 serpente|E do _gato_?|gato
@@ -163,7 +163,7 @@ bento|E o seu irmão?|irmão
 iris|Se eu salvar ele desse jeito… ele vai ter _vergonha_ de mim.|salvar vergonha
 bento|Então a gente salva os *dois*. Juntos.|dois juntos
 lobo|Agora sim. Isso é uma *matilha*.|agora||.4
-bento|Uivo… do *LOBO*!|lobo|Uivo do Lobo!|1.7
+bento|Uivo… do *LOBO*!|lobo|Uivo… do Lobo!|1.7
 narradora|E, de cada pegada na neve… levantou um *lobo*.|cada neve
 rabisco|Gente, eu lembrei que eu tenho _dentista_!|gente dentista
 tigre|Eu senti falta disso. Não de _você_. Disso.|falta
@@ -179,7 +179,7 @@ bento|Eu vim buscar a sua marca.|marca
 dragao|O meu fogo é a _raiva_. Quanta raiva cabe em você, pequenino?|fogo raiva
 bento|Ele levou a minha _irmã_.|levou irmã
 dragao|É. Cabe _bastante_.|cabe bastante
-bento|Chama… do *DRAGÃO*!|dragão|Chama do Dragão!|1.8
+bento|Chama… do *DRAGÃO*!|dragão|Chama… do Dragão!|1.8
 tigre|Menino, calma! Você está queimando a _gente_!|calma gente
 iris|Bento! Olha pra mim. *Respira*.|olha respira
 dragao|Fogo sem cuidado só faz _cinza_. Lembre disso.|fogo cinza
@@ -213,7 +213,7 @@ nanquim|Eu sou velha. Não sou _lerda_.|velha
 nanquim|As seis marcas, eu te _emprestei_. A sétima… alguém te *deu*.|marcas alguém
 nanquim|O que é desenhado com amor… não *apaga*.|desenhado amor||.4
 bento|Ela só estava… de *perfil*.|perfil||.3
-bento|Asa… da *FÊNIX*!|asa|Asa da Fênix!|2.0
+bento|Asa… da *FÊNIX*!|asa|Asa… da Fênix!|2.0
 narradora|Era a fênix mais _torta_ da história. E a mais *bonita*.|história bonita
 borrao|O que é isso?! Uma _galinha_ pegando fogo?!|galinha fogo
 nina|É uma *FÊNIX*!|uma|É uma fênix!|.3
