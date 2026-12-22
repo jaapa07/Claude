@@ -21,6 +21,7 @@ No celular: lado esquerdo da tela anda, lado direito gira a câmera, dois dedos 
 - **Mar** (`web/mar.js`): a onda cresce ao entrar no raso, inclina, quebra, vira espuma e sobe pela areia. As mesmas funções existem em JavaScript e no shader, então quem nada, boia ou surfa acompanha a onda desenhada. A cor vem da absorção da luz pela profundidade, com refração, cáusticas, reflexo planar e luz atravessando a crista.
 - **Jogador e câmera** (`web/main.js`): anda, corre, pula, nada, boia e senta, com passagem suave entre poses. A câmera desvia de terreno e objetos. Dá para subir nas pedras, na passarela e no posto de guarda-vidas. Os pés deixam pegadas, que a onda apaga.
 - **Movimentos** (`web/gente.js`): passada, nado, frescobol, surfe e outros, calculados por cinemática inversa, sem captura.
+- **Pessoas** (`web/people.js`, `web/mats.js`): sombra de contato gravada em cada ponto, relevo da pele tirado da textura, cabelo de perto em cascas recortadas em fios e dobras de tecido calculadas.
 - **Paisagem** (`web/cena.js`): areia pisoteada, seca e molhada, granito e copas da mata, que de perto são feitas de ramos com folhas.
 - **Som** (`web/som.js`): todo sintetizado.
 
@@ -35,6 +36,9 @@ python build/terra.py web/data              # relevo, máscaras e posições
 python build/props.py <trabalho>            # objetos.glb, copiar para web/data
 python build/tex.py <texturas 1k> web/tex   # texturas
 python build/detalhe.py web/tex             # espuma e areia pisoteada, calculadas
+python build/gente.py <anny/data/mpfb2> <ara3d-data/assets> <trabalho>   # corpos, roupas e cabelos
+MOD=<pasta com meshoptimizer> LIB=$PWD/web/lib node build/gente.mjs <trabalho> <trabalho>
+python build/cor_cabelo.py <trabalho> web/data                           # grava gente.bin e gente.json
 ```
 
 ## Origem do material
