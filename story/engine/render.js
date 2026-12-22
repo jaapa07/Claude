@@ -18,7 +18,7 @@ const TYPES = { '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javasc
   const opt = (k, d) => a.includes(k) ? Number(a[a.indexOf(k) + 1]) : d;
   const fps = opt('--fps', 30), q = opt('--quality', 90);
   const [pagePath, frag] = a[0].split('#'); const out = a[1];
-  let at = a.includes('--at') ? a[a.indexOf('--at') + 1].split(',').map(Number) : (frag ? [0] : null);
+  let at = a.includes('--at') ? a[a.indexOf('--at') + 1].split(',').map(Number) : (frag && frag !== '#capa' && frag !== 'capa' ? [0] : null);
   const abs = path.resolve(pagePath); let root = path.dirname(abs);
   while (!fs.existsSync(path.join(root, 'engine')) && path.dirname(root) !== root) root = path.dirname(root);
   const rel = path.relative(root, abs).split(path.sep).join('/');

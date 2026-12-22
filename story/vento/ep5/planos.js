@@ -10,7 +10,7 @@ plano(I(0) - .05, (t, u, d) => { const q = ar(620), k = suave(u / d); olha(mv([4
 // 1. stone over storm
 plano(I(1), (t, u, d) => { const q = ar(560), k = u / d, a = .3 + k * .75; olha([Math.sin(a) * 48, 30 - 8 * k, Math.cos(a) * 48], [0, 4, 0], 58, .05); cena(q, S1); relampago(t, [[I(1) + .15, 160], [w('tempestade', 1), 900]]); });
 // 2. he was already there
-plano(I(2), (t, u, d) => { const q = ar(), k = suave(u / d); vilao(q, {}); ren(q, V3(-.7, .68, 15), { vassoura: 'chao' }); yuna(q, V3(1.2, .72, 15.4), {}); olha(mv([1.2, 2.6, 23], [.4, 2.4, 20.6], k), mv([0, 6, -8], [0, 7.4, -8], k), 62); cena(q, S1); relampago(t, [[w('já', 2), 200, 700]]); });
+plano(I(2), (t, u, d) => { const q = ar(), k = suave(u / d); vilao(q, {}); ren(q, V3(-.8, .68, 9.6), { vassoura: "chao" }); yuna(q, V3(1.1, .72, 9.9), {}); olha(mv([1.2, 2.4, 16.2], [.3, 2.2, 14.4], k), mv([0, 6, -8], [0, 7.4, -8], k), 62); cena(q, S1); relampago(t, [[w('já', 2), 200, 700]]); });
 plano(w('Esperando', 2, -.08), (t, u, d) => { const q = ar(), k = u / d; luz(0, 7, -2, '#a050ff', 1.4, 26); vilao(q, { olho: 1 }); olha([lerp(-5, -4, k), 1.2, 1.4], [0, 9.6, -8], 64, .07); cena(q, S1); chuva(t, 50, .4); });
 // 3-4. words
 plano(I(3) - .2, (t, u, d) => { const q = ar(), k = u / d; olha([0, 5, 8], [0, 12, -20], 60); fundoFoco(3); cena(q, S1); relampago(t, [[w('trovão', 3), 170]]); desenho(540, 800 + 790 * 1.75, lerp(1.6, 1.82, k), c => E.devorador(c, { t, boca: voz(t, 3), incl: .05 })); });
