@@ -70,16 +70,16 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Bento já estava caindo fazia nove segundos.",
+   "text": "O nosso herói estava caindo fazia nove segundos.",
    "key": {
     "nove": "red"
    },
    "must": [
-    "bento",
-    "caindo",
-    "fazia"
+    "nosso",
+    "herói",
+    "caindo"
    ],
-   "say": "Bento já estava caindo fazia nove segundos."
+   "say": "O nosso herói estava caindo fazia nove segundos."
   },
   {
    "voice": "galinha",
@@ -355,7 +355,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Então choveu cor… no mundo inteiro.",
+   "text": "Naquele dia, choveu cor no mundo inteiro.",
    "key": {
     "cor": "yellow"
    },
@@ -364,7 +364,7 @@
     "cor",
     "mundo"
    ],
-   "say": "Então choveu cor... no mundo inteiro.",
+   "say": "Naquele dia, choveu cor no mundo inteiro.",
    "pause": 0.8
   },
   {

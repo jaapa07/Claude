@@ -204,7 +204,7 @@ iris|*Bento!*||Bento!
 narradora|Sem força. Sem asas. Sem casco. Só um homem… _caindo_.|força homem
 narradora|E, na mão dele, um desenho de *caneta*.|mão caneta||.5
 galinha|_Có?_||Có?|1.0'''
-E[7]='''narradora|Bento já estava caindo fazia _nove_ segundos.|bento caindo fazia
+E[7]='''narradora|O nosso herói estava caindo fazia _nove_ segundos.|nosso herói caindo
 galinha|*Có!*||Có! Có!|.3
 bento|A galinha está _falando_?!|galinha falando
 nanquim|É uma *fênix*, seu tonto! Escuta a sua irmã!|escuta irmã
@@ -228,7 +228,7 @@ andorinha|Atrasado, Barão!|atrasado
 tartaruga|Com… *licença*.|licença|Com licença.
 dragao|Eu trouxe a *salsicha*!|salsicha||.3
 bento|As *SETE*! JUNTAS!|juntas|As sete! Juntas!|2.4
-narradora|Então choveu *cor*… no mundo inteiro.|choveu cor mundo||.8
+narradora|Naquele dia, choveu *cor* no mundo inteiro.|choveu cor mundo||.8
 nina|Você *veio*! Eu sabia que você vinha!|veio sabia
 bento|De _galinha_, mas eu vim.|galinha
 nina|Fênix!|fênix||.3
