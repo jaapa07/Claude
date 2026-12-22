@@ -64,7 +64,7 @@ def pose(t):
     bpy.context.view_layer.update();h=VA.matrix_world.translation
     el=R(30-12*fis+26*pux*(1-ease(t,6.6,7.4)*.6)+1.5*math.sin(t*2)+tr*2);L=1.55;d=Vector((math.cos(el)*.86,-.35,math.sin(el)));mid=h+d*L*.55;tip=h+d*L+Vector((.0,0,-.55*fis-.16*bump(t,3.3,5.9)-.02+.03*tr))
     for q,c in zip(vs.bezier_points,(h-d*.25,mid,tip)):q.co=c;q.handle_left_type=q.handle_right_type='AUTO'
-    comp=3.3-1.75*pux+.05*math.sin(t*2.4)+.22*fis;sw=.42*math.exp(-max(0,t-4.0)*.55)*math.sin((t-4.0)*4.2) if t>3.6 else .02*math.sin(t*2)
+    comp=3.3-1.75*pux+.05*math.sin(t*2.4)+.22*fis+.75*ease(t,5.3,5.9);sw=.42*math.exp(-max(0,t-4.0)*.55)*math.sin((t-4.0)*4.2) if t>3.6 else .02*math.sin(t*2)
     if foi:comp=1.05+.3*math.exp(-(t-com)*1.4)*math.cos((t-com)*9);sw=.7*math.exp(-(t-com)*.7)*math.sin((t-com)*5+1)
     ponta=tip+Vector((math.sin(sw)*comp,0,-math.cos(sw)*comp))
     for q,c in zip(fs.bezier_points,(tip,ponta)):q.co=c;q.handle_left_type=q.handle_right_type='VECTOR'
@@ -76,7 +76,7 @@ def pose(t):
     # salto da baleia: parábola da esquerda para a direita passando pela estrela em t=com
     u=(t-com)/1.25;sx=ST.location if not foi else pose.alvo
     if not foi:pose.alvo=ST.location.copy()
-    alvo=Vector((1.55,-.55,.05));X=alvo.x-1.45+2.7*u;Z=alvo.z-.95+2.0*u-4.3*u*u;WH.location=(X,alvo.y-.35,Z);dz=(2.0-8.6*u)/2.7;WH.rotation_euler=(R(6),-math.atan(dz),0)
+    alvo=Vector((1.55,-.55,.05));X=alvo.x-1.45+2.7*u;Z=alvo.z-.42+2.0*u-4.3*u*u;WH.location=(X,alvo.y-.35,Z);dz=(2.0-8.6*u)/2.7;WH.rotation_euler=(R(6),-math.atan(dz),0)
     WB.scale=(1.0,1,1);WJ.rotation_euler=(0,R(34*ease(t,com-.75,com-.25)*(1-ease(t,com+.0,com+.14))),0)
     for o in desc(WH):o.hide_render=not(com-1.45<t<com+1.6)
     for o,f,z in NV:o.location.z=z+.09*math.sin(t*1.2+f)
