@@ -129,22 +129,22 @@ end
 
 # ------------------------------------------------ juncos (sólido): moita alta de taboa sobre o lodo
 frame juncos
-llllKlllllKlllll
-lllKWKlllKWKlKll
-lllKWKlKlKWKKWKl
-lllKXKKWKKXKKWKl
-llKgRgKWKgRgKXKl
-llKgRgKXKgRggRgK
-lKgjRjgRgjRjgRjK
-lKgjRjgRgjRjjRgK
+....K.....K.....
+...KWK...KWK.K..
+...KWK.K.KWKKWK.
+...KXKKWKKXKKWK.
+..KgRgKWKgRgKXK.
+..KgRgKXKgRggRgK
+.KgjRjgRgjRjgRjK
+.KgjRjgRgjRjjRgK
 KgjgRgjRjgRgjRjK
 KgGgRgGRgGRgGRgK
 KjgGRGgRGgRjGRjK
 KgjgQjgQjgQjgQjK
 KjjjjjjjjjjjjjjK
-lKmmmmmmmmmmmmKl
-llKKmmmmmmmmKKll
-llllKKKKKKKKllll
+.KmmmmmmmmmmmmK.
+..KKmmmmmmmmKK..
+....KKKKKKKK....
 end
 
 # ------------------------------------------------ água funda (azul petróleo), 2 quadros
@@ -329,16 +329,16 @@ sSSSSSSspsSSSSSs
 sSsssssspsSsssss
 sSsssssspsSsssss
 sSsssssspsSssvss
-sSssssssps.sssss
+sSsssssspspsssss
 sssssssspsssssss
 pppppppppppppppp
 ssssspsssssssssp
 sSSSSpsSSSSSSSsp
-sSsssps.Sssssssp
-sSsssps.Ssssssss
+sSssspspSssssssp
+sSssspspSsssssss
 sSssspsSssssssss
-sssssps.sssssssp
-sssssps.ssssssss
+ssssspspsssssssp
+ssssspspssssssss
 pppppppppppppppp
 end
 
@@ -589,8 +589,8 @@ frame poste_lanterna
 ......KwXK......
 .....KKwXKK.....
 ....KWwwxXWK....
-lll.KXXXXXXK.lll
-llllllKKKKllllll
+....KXXXXXXK....
+......KKKK......
 end
 
 # ------------------------------------------------ porta do templo (fechada; aberta vira piso do templo)

@@ -224,9 +224,10 @@ func apply(id: String, instant: bool) -> void:
 	_update_icon_visibility()
 
 func _tone(id: String) -> Color:
+	var base := Luz.tom(Luz.mapa) if Game.in_game else Color.WHITE
 	if id == "":
-		return Color.WHITE
-	return Color(str(Weather.climates().get(id, {}).get("tom", "#ffffff")))
+		return base
+	return base * Color(str(Weather.climates().get(id, {}).get("tom", "#ffffff")))
 
 func _process(delta: float) -> void:
 	var step := delta / FADE

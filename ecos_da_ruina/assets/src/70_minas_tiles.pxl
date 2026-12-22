@@ -266,22 +266,22 @@ end
 
 # ------------------------------------------------ ruínas da pedreira antiga (blocos areia, lascados, marcas de cinzel)
 frame qfloor
-qqqqqqqVVVqqqqvV
-qQQQQQQQVVqQQQvV
-qQQvQvQQvVqQQQvV
-qQQQvQvQvVqQvQvV
-qQQQQQQQvVqQQvvV
-qQQQQQQQvVqQQQvV
-vvvvvvvvvVvvvvvV
-VVVVVVVVVVVVVVVV
-qqqqqvVqqqqqqqvV
-qQQQQvVqQQQQQQvV
-qQvQQvVqQQvQQQvV
-qQQQQvVqQQQvQQvV
-qQQQQvVvQQQQQQvV
-qQQQQvVVvQQQQQvV
-vvvvvvVVVvvvvvvV
-VVVVVVVVVVVVVVVV
+qqqqqqqvvvqqqqQv
+qQQQQQQQvvqQQQQv
+qQQQQQQQQvqQQQQv
+qQQQQQQQQvqQQQQv
+qQQQQQQQQvqQQQQv
+qQQQQQQQQvqQQQQv
+QQQQQQQQQvQQQQQv
+vvvvvvvvvvvvvvvv
+qqqqqQvqqqqqqqQv
+qQQQQQvqQQQQQQQv
+qQQQQQvqQQQQQQQv
+qQQQQQvqQQQQQQQv
+qQQQQQvQQQQQQQQv
+qQQQQQvvQQQQQQQv
+QQQQQQvvvQQQQQQv
+vvvvvvvvvvvvvvvv
 end
 
 frame qwall_front
@@ -304,22 +304,22 @@ KKKKKKKKKKKKKKKK
 end
 
 frame qwall_top
-VVVVVVVVVVVVVVVV
-VvvvvvvvvvvvvvvV
-VvQvvvvvvvvvQvvV
-VvvvvvvQvvvvvvvV
-VvvvvvvvvvvvvvvV
-VvvvvVvvvvvvvvvV
-VvvvvvvvvvvVvvvV
-VvvvvvvvvvvvvvvV
-VvQvvvvvvvvvvvvV
-VvvvvvvvvQvvvvvV
-VvvvvvvvvvvvvvvV
-VvvvvVvvvvvvvQvV
-VvvvvvvvvvvvvvvV
-VvvvQvvvvvvvvvvV
-VvvvvvvvvvvvvvvV
-VVVVVVVVVVVVVVVV
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvQvvvvvvvvvQvvv
+vvvvvvvQvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvVvvvvvvvvvv
+vvvvvvvvvvvVvvvv
+vvvvvvvvvvvvvvvv
+vvQvvvvvvvvvvvvv
+vvvvvvvvvQvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvVvvvvvvvQvv
+vvvvvvvvvvvvvvvv
+vvvvQvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
 end
 
 # ------------------------------------------------ tijolos da fundição (fuligem no alto)
@@ -343,42 +343,42 @@ KKKKKKKKKKKKKKKK
 end
 
 frame brick_top
-DDDDDDDDDDDDDDDD
-DnnnnnnnnnnnnnnD
-DnNnnnnnnnnnnnnD
-DnnnnnnnnnNnnnnD
-DnnnndnnnnnnnnnD
-DnnnnnnnnnnnnnnD
-DnnnnnnnnnnndnnD
-DnnNnnnnnnnnnnnD
-DnnnnnnnnnnnnnnD
-DnnnnnnnnNnnnnnD
-DnnnnnnnnnnnnnnD
-DnndnnnnnnnnnnnD
-DnnnnnnnnnnnNnnD
-DnnnnnnNnnnnnnnD
-DnnnnnnnnnnnnnnD
-DDDDDDDDDDDDDDDD
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnNnnnnnnnnnnnnn
+nnnnnnnnnnNnnnnn
+nnnnndnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnndnnn
+nnnNnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnNnnnnnn
+nnnnnnnnnnnnnnnn
+nnndnnnnnnnnnnnn
+nnnnnnnnnnnnNnnn
+nnnnnnnNnnnnnnnn
+nnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnn
 end
 
 # ------------------------------------------------ piso da forja: placas de ferro com rebites de cobre
 frame forge_floor
-xlllllllxlllllll
-lmmmmmmmlmmmmmmm
-lmMmmmmmlmmmmmMm
-lmmmmmmmlmmmmmmm
-lmmmmmmmlmmmmmmm
-lmmmmMmmlmmmmmmm
-lmmmmmmmlmmmMmmm
-lmmmmmmmlmmmmmmm
-xlllllllxlllllll
-lmmmmmmmlmmmmmmm
-lmmmmmmmlmMmmmmm
-lmmMmmmmlmmmmmmm
-lmmmmmmmlmmmmmmm
-lmmmmmmmlmmmmmMm
-lmmmmmMmlmmmmmmm
-lmmmmmmmlmmmmmmm
+MMMMMMMMMMMMMMMl
+Mmmmmmmmmmmmmmml
+MmMmmmmmmmmmmMml
+Mmmmmmmmmmmmmmml
+Mmmmmmmmmmmmmmml
+MmmmmMmmmmmmmmml
+MmmmmmmmmmmMmmml
+Mmmmmmmmmmmmmmml
+Mmmmmmmmmmmmmmml
+Mmmmmmmmmmmmmmml
+MmmmmmmmmmMmmmml
+MmmMmmmmmmmmmmml
+Mmmmmmmmmmmmmmml
+MmmmmmmmmmmmMmml
+MmmmmMmmmmmmmmml
+llllllllllllllll
 end
 
 # ------------------------------------------------ porta de metal (fechada / aberta)

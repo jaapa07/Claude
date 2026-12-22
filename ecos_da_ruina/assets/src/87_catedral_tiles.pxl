@@ -107,22 +107,22 @@ pppppppppppppppp
 end
 
 frame c5_wall_top
-qqqqqqqoqqqqqqqo
-qppppppoqppppppo
-qppppppoqppnpppo
-qppnpppoqppppppo
-qppppppoqppppppo
-qppppppoqppppnpo
-qppppppoqppppppo
-oooooooooooooooo
-qqqoqqqqqqqoqqqq
-pppoqppppppoqppp
-pnpoqppppppoqppp
-pppoqpppnppoqppp
-pppoqppppppoqpnp
-pppoqppppppoqppp
-pppoqppppppoqppp
-oooooooooooooooo
+pppppppppppppppp
+pppppppppppppppp
+pppopppppppppppp
+pppppppppppppppp
+ppppppppppqppppp
+pppppppppppppppp
+pppppppppppppppp
+pppppppppppppppp
+pqpppppppppppopp
+pppppppppppppppp
+pppppppppppppppp
+ppppppoppppppppp
+pppppppppppppppp
+pppppppppppppqpp
+pppppppppppppppp
+pppppppppppppppp
 end
 
 frame c5_wall_glass
@@ -146,22 +146,22 @@ end
 
 # ------------------------------------------------ 6-7 mosaico azul profundo (tesselas com grão marfim e vermelho)
 frame c5_mosaic
-pppnqqqnpppnqqqn
-pqpnqpqnpqpnqsqn
-pppnqqqnpppnqqqn
-nnnnnnnnnnnnnnnn
-qqqnpppnqqqnpppn
-qpqnpqpnqpqnpqpn
-qqqnpppnqqqnpppn
-nnnnnnnnnnnnnnnn
-pppnqqqnpppnqqqn
-pqpnqsqnpqpnqpqn
-pppnqqqnpppnqqqn
-nnnnnnnnnnnnnnnn
-qqqnpppnqqqnpppn
-qpqnpqpnqpqnprpn
-qqqnpppnqqqnpppn
-nnnnnnnnnnnnnnnn
+pppoqqqopppoqqqo
+pqpoqpqopqpoqsqo
+pppoqqqopppoqqqo
+oooooooooooooooo
+qqqopppoqqqopppo
+qpqopqpoqpqopqpo
+qqqopppoqqqopppo
+oooooooooooooooo
+pppoqqqopppoqqqo
+pqpoqsqopqpoqpqo
+pppoqqqopppoqqqo
+oooooooooooooooo
+qqqopppoqqqopppo
+qpqopqpoqpqoprpo
+qqqopppoqqqopppo
+oooooooooooooooo
 end
 
 frame c5_mosaic_edge_n over c5_mosaic

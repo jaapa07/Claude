@@ -5,36 +5,12 @@ class_name World
 const TILE := 16
 const TILE_ORDER := ".,fpT~rRhHwcxFbSDPoCgGvkeBy"
 const SOLID := "T~RhHcxFbDPoCvMLuJZXOAaI56nWUY^&*!i"
-const TILESET_PATH := "res://assets/sprites/tiles2.png"
-## Região 2 (Minas da Brasa): segunda fonte do TileSet (source id 1), ordem do contrato docs/REGIAO2_CONTRATO.md
-const TILESET_MINAS_PATH := "res://assets/sprites/tiles_minas.png"
-const MINAS_NAMES := ["mfloor0", "mfloor1", "mwall_front", "mwall_top", "rail_h", "rail_v", "lava0", "lava1", "hot_floor", "cool_floor",
-	"support", "qfloor", "qwall_front", "qwall_top", "brick_front", "brick_top", "forge_floor", "metal_door", "metal_open", "cracked",
-	"ore_rock", "coal", "grate", "stairs", "mfloor_edge_n", "copper_roof_l", "copper_roof_m", "copper_roof_r", "forge_wall",
-	"forge_window", "forge_door", "chimney"]
-const MINE_WALLS := "MJZuOXAa"
 const RAILS := "=|"
 const HEAT_TICK := 0.7
 const HEAT_DMG_HERO := 5.0
 const HEAT_DMG_CREATURE := 4.0
-const TILESET_INT_PATH := "res://assets/sprites/tiles_interior.png"
-## Região 3 (Pântano dos Sussurros): quarta fonte do TileSet (source id 3), ordem do contrato docs/REGIAO3_CONTRATO.md
-const TILESET_PANTANO_PATH := "res://assets/sprites/tiles_pantano.png"
-const PANTANO_NAMES := ["lodo0", "lodo1", "capim0", "capim1", "juncos", "agua_funda0", "agua_funda1", "agua_rasa", "passarela_h", "passarela_v",
-	"lodo_instavel", "lodo_firme", "templo_parede_frente", "templo_parede_topo", "templo_piso", "templo_alagado", "margem_n", "margem_s",
-	"margem_w", "margem_e", "ponte_espiritual", "telhado_l", "telhado_m", "telhado_r", "palafita_parede", "palafita_janela", "palafita_porta",
-	"poste_lanterna", "porta_templo", "agua_clara0", "agua_clara1", "pilar_submerso", "degraus"]
-## terra firme do pântano (margens desenhadas na água funda vizinha)
-const SWAMP_LAND := "lsn8U^&*"
 ## onde um reflexo aparece (água rasa, funda ou piso alagado)
 const WATERY := "Wt0"
-const INT_NAMES := ["wood_floor0", "wood_floor1", "wood_floor_dark", "stone_floor", "rug_center", "rug_edge_n", "rug_edge_s", "rug_edge_w", "rug_edge_e",
-	"iwall_top", "iwall_front", "iwall_window", "iwall_shelf", "iwall_painting", "door_mat", "iwall_front_dark"]
-const TILE_NAMES := ["grass0", "grass1", "grass2", "grassd0", "flowers0", "lush0", "bloom0", "path0", "path1", "pedge_n", "pedge_s", "pedge_w", "pedge_e",
-	"water0", "water1", "shore_n", "shore_s", "shore_w", "shore_e", "tree_bot0", "tree_top0", "tree_bot1", "tree_top1", "bush", "rock", "fence", "roots",
-	"rfloor0", "rfloor1", "rmoss", "rwall_front", "rwall_top", "pillar", "pillar_top", "door_closed", "door_open", "sap", "roof_l", "roof_m", "roof_r",
-	"hwall", "hwindow", "hdoor", "wood", "chasm", "chasm_lip", "bridge", "cliff_front", "cliff_top", "cave", "void"]
-const GRASSY := ".,fgGFbox"
 
 var map_id := ""
 var map: Dictionary = {}
@@ -43,9 +19,7 @@ var H := 0
 var base_tiles: Array = []
 var cur_tiles: Array = []
 var tilemap: TileMapLayer
-var detail: TileMapLayer
-var detail2: TileMapLayer
-var cover: TileMapLayer
+var terreno: Terreno         # desenho do chão em camadas (scripts/terreno.gd)
 var col_body: StaticBody2D
 var ysort: Node2D
 var fx_layer: Node2D
@@ -76,7 +50,6 @@ var active_boss: Node = null
 var encounter_active := {}
 var test_mode := false
 var historia: Historia
-var _tileset: TileSet
 var _hit_token := 0
 var _death_pending := false
 var ent_defs: Array = []
@@ -92,19 +65,13 @@ var boss_scripts := {"lenhador": "res://scripts/boss_lenhador.gd", "cervo": "res
 	"barqueiro": "res://scripts/boss_barqueiro.gd", "bruxa": "res://scripts/boss_bruxa.gd"}
 
 signal map_loaded(id: String)
+var luz: Luz                 # penumbra e halos de luz (scripts/luz.gd)
 var ambient: Node2D          # partículas de ambiente por região (scripts/ambient.gd)
 
 # =============================================================== CONSTRUÇÃO
 func _ready() -> void:
-	tilemap = TileMapLayer.new()
-	tilemap.tile_set = _make_tileset()
-	add_child(tilemap)
-	detail = TileMapLayer.new()
-	detail.tile_set = tilemap.tile_set
-	add_child(detail)
-	detail2 = TileMapLayer.new()
-	detail2.tile_set = tilemap.tile_set
-	add_child(detail2)
+	terreno = Terreno.new(self)
+	tilemap = terreno.base
 	beam_layer = Node2D.new()
 	beam_layer.z_index = 1
 	add_child(beam_layer)
@@ -115,10 +82,7 @@ func _ready() -> void:
 	ysort = Node2D.new()
 	ysort.y_sort_enabled = true
 	add_child(ysort)
-	cover = TileMapLayer.new()
-	cover.tile_set = tilemap.tile_set
-	cover.z_index = 25
-	add_child(cover)
+	terreno.criar_copas()
 	fx_layer = Node2D.new()
 	fx_layer.z_index = 50
 	add_child(fx_layer)
@@ -151,307 +115,22 @@ func _ready() -> void:
 	ambient = Ambient.new()
 	ambient.world = self
 	add_child(ambient)
+	luz = Luz.new()
+	luz.world = self
+	add_child(luz)
 	Weather.attach(self)
 	Fortaleza.attach(self)   # Região 4: chefes, feixes de luz, retorno ao Refúgio
 	Catedral.attach(self)    # Região 5: chefes, resgate de Ione, epílogo
 	historia = Historia.attach(self)   # artefatos, lembranças, cenas e o Arauto (scripts/historia.gd)
-
-func _make_tileset() -> TileSet:
-	if _tileset:
-		return _tileset
-	var ts := TileSet.new()
-	ts.tile_size = Vector2i(TILE, TILE)
-	var src := TileSetAtlasSource.new()
-	src.texture = Art.tex(TILESET_PATH)
-	src.texture_region_size = Vector2i(TILE, TILE)
-	for i in TILE_NAMES.size():
-		if TILE_NAMES[i] == "water1":
-			continue
-		var c := Vector2i(i % 16, i / 16)
-		src.create_tile(c)
-		if TILE_NAMES[i] == "water0":
-			src.set_tile_animation_frames_count(c, 2)
-			src.set_tile_animation_frame_duration(c, 0, 0.7)
-			src.set_tile_animation_frame_duration(c, 1, 0.7)
-	_sway_tiles(src, ["flowers0", "bloom0"])
-	ts.add_source(src, 0)
-	if ResourceLoader.exists(TILESET_MINAS_PATH):
-		var src2 := TileSetAtlasSource.new()
-		src2.texture = Art.tex(TILESET_MINAS_PATH)
-		src2.texture_region_size = Vector2i(TILE, TILE)
-		for i in MINAS_NAMES.size():
-			if MINAS_NAMES[i] == "lava1":
-				continue
-			var c2 := Vector2i(i % 16, i / 16)
-			src2.create_tile(c2)
-			if MINAS_NAMES[i] == "lava0":
-				src2.set_tile_animation_frames_count(c2, 2)
-				src2.set_tile_animation_frame_duration(c2, 0, 0.55)
-				src2.set_tile_animation_frame_duration(c2, 1, 0.55)
-		ts.add_source(src2, 1)
-	if ResourceLoader.exists(TILESET_INT_PATH):
-		var src3 := TileSetAtlasSource.new()
-		src3.texture = Art.tex(TILESET_INT_PATH)
-		src3.texture_region_size = Vector2i(TILE, TILE)
-		for i in INT_NAMES.size():
-			src3.create_tile(Vector2i(i % 16, i / 16))
-		ts.add_source(src3, 2)
-	if ResourceLoader.exists(TILESET_PANTANO_PATH):
-		var src4 := TileSetAtlasSource.new()
-		src4.texture = Art.tex(TILESET_PANTANO_PATH)
-		src4.texture_region_size = Vector2i(TILE, TILE)
-		for i in PANTANO_NAMES.size():
-			if PANTANO_NAMES[i] in ["agua_funda1", "agua_clara1"]:
-				continue
-			var c4 := Vector2i(i % 16, i / 16)
-			src4.create_tile(c4)
-			if PANTANO_NAMES[i] in ["agua_funda0", "agua_clara0"]:
-				src4.set_tile_animation_frames_count(c4, 2)
-				src4.set_tile_animation_frame_duration(c4, 0, 0.9)
-				src4.set_tile_animation_frame_duration(c4, 1, 0.9)
-		ts.add_source(src4, 3)
-	Fortaleza.add_source(ts)   # Região 4 (fonte 4 do TileSet)
-	Catedral.add_source(ts)    # Região 5 (fonte 5 do TileSet)
-	_tileset = ts
-	return ts
-
-## Flores que balançam ao vento: quadros desenhados à mão nas linhas 4, 8 e 12 da mesma coluna de tiles2.png
-## (base, direita, base, esquerda). Cada célula começa num instante sorteado para o campo não balançar em uníssono.
-func _sway_tiles(src: TileSetAtlasSource, names: Array) -> void:
-	if src.texture == null or src.texture.get_height() < TILE * 13:
-		return
-	for n in names:
-		var i := TILE_NAMES.find(n)
-		if i < 0:
-			continue
-		var c := Vector2i(i % 16, i / 16)
-		src.set_tile_animation_separation(c, Vector2i(0, 3))   # em células do atlas
-		src.set_tile_animation_columns(c, 1)
-		src.set_tile_animation_frames_count(c, 4)
-		for k in 4:
-			src.set_tile_animation_frame_duration(c, k, 0.55 if k % 2 == 0 else 0.4)
-		src.set_tile_animation_mode(c, TileSetAtlasSource.TILE_ANIMATION_MODE_RANDOM_START_TIMES)
-
-func _tc(name: String) -> Vector2i:
-	if Fortaleza.is_name(name): return Fortaleza.coords(name)
-	if Catedral.is_name(name): return Catedral.coords(name)
-	var i := TILE_NAMES.find(name)
-	if i < 0:
-		i = MINAS_NAMES.find(name)
-	if i < 0:
-		i = INT_NAMES.find(name)
-	if i < 0:
-		i = PANTANO_NAMES.find(name)
-	return Vector2i(i % 16, i / 16)
-
-## Fonte do atlas: 0 = floresta (tiles2.png), 1 = minas (tiles_minas.png)
-func _src(name: String) -> int:
-	if Fortaleza.is_name(name): return Fortaleza.SOURCE_ID
-	if Catedral.is_name(name): return Catedral.SOURCE_ID
-	if INT_NAMES.has(name):
-		return 2
-	if PANTANO_NAMES.has(name):
-		return 3
-	return 1 if MINAS_NAMES.has(name) else 0
 
 func _ch(x: int, y: int) -> String:
 	if x < 0 or y < 0 or x >= W or y >= H:
 		return "#"
 	return cur_tiles[y][x]
 
-func _hash(x: int, y: int) -> int:
-	return ((x * 73856093) ^ (y * 19349663)) & 0xffff
-
-## Escolhe o desenho de cada célula pela vizinhança (autotile). Retorna [chão, detalhe, detalhe2, copa acima].
-func _cell_tiles(x: int, y: int) -> Array:
-	var c := _ch(x, y)
-	var hv := _hash(x, y)
-	var g: String = ["grass0", "grass1", "grass2", "grass0"][hv % 4]
-	var out := [g, "", "", ""]
-	match c:
-		".": out[0] = g
-		",": out[0] = "grassd0"
-		"d": out[0] = "hdoor"
-		"1": out[0] = "wood_floor0" if hv % 3 else "wood_floor1"
-		"2": out[0] = "wood_floor_dark"
-		"3": out[0] = "stone_floor"
-		"7": out[0] = "door_mat"
-		"4":
-			out[0] = "rug_center"
-			if _ch(x, y - 1) != "4": out[0] = "rug_edge_n"
-			elif _ch(x, y + 1) != "4": out[0] = "rug_edge_s"
-			elif _ch(x - 1, y) != "4": out[0] = "rug_edge_w"
-			elif _ch(x + 1, y) != "4": out[0] = "rug_edge_e"
-		"5", "6":
-			var below := _ch(x, y + 1)
-			if below in ["5", "6", "v", "#"]:
-				out[0] = "iwall_top"
-			elif c == "6":
-				out[0] = "iwall_front_dark"
-			else:
-				out[0] = ["iwall_front", "iwall_front", "iwall_window", "iwall_front", "iwall_shelf", "iwall_painting"][hv % 6]
-		"f": out[0] = "flowers0"
-		"g": out[0] = "lush0"
-		"G": out[0] = "bloom0"
-		"p":
-			out[0] = "path0" if hv % 3 else "path1"
-			var e: Array = []
-			if GRASSY.contains(_ch(x, y - 1)): e.append("pedge_n")
-			if GRASSY.contains(_ch(x, y + 1)): e.append("pedge_s")
-			if GRASSY.contains(_ch(x - 1, y)): e.append("pedge_w")
-			if GRASSY.contains(_ch(x + 1, y)): e.append("pedge_e")
-			if e.size() > 0: out[1] = e[0]
-			if e.size() > 1: out[2] = e[1]
-		"~":
-			out[0] = "water0"
-			var e2: Array = []
-			if _ch(x, y - 1) != "~": e2.append("shore_n")
-			if _ch(x, y + 1) != "~": e2.append("shore_s")
-			if _ch(x - 1, y) != "~": e2.append("shore_w")
-			if _ch(x + 1, y) != "~": e2.append("shore_e")
-			if e2.size() > 0: out[1] = e2[0]
-			if e2.size() > 1: out[2] = e2[1]
-		"T":
-			out[0] = "grassd0"
-			var v := hv % 3
-			out[1] = "tree_bot1" if v == 0 else "tree_bot0"
-			out[3] = "tree_top1" if v == 0 else "tree_top0"
-		"b": out[0] = "bush"
-		"o": out[0] = "rock"
-		"F": out[0] = "fence"
-		"x":
-			out[0] = "grassd0"
-			out[1] = "roots"
-		"r": out[0] = "rfloor0" if hv % 4 else "rfloor1"
-		"y": out[0] = "rmoss"
-		"e": out[0] = "door_open"
-		"D": out[0] = "door_closed"
-		"S": out[0] = "sap"
-		"R": out[0] = "rwall_top" if _ch(x, y + 1) in ["R", "v", "#"] else "rwall_front"
-		"P":
-			out[0] = "rfloor0"
-			out[1] = "pillar"
-			out[3] = "pillar_top"
-		"H":
-			var l := _ch(x - 1, y) == "H"
-			var r := _ch(x + 1, y) == "H"
-			out[0] = "roof_m" if (l and r) else ("roof_l" if r else "roof_r")
-		"h":
-			var a := x
-			while _ch(a - 1, y) == "h": a -= 1
-			var b := x
-			while _ch(b + 1, y) == "h": b += 1
-			var mid := (a + b) / 2
-			out[0] = "hdoor" if x == mid else ("hwindow" if (x - a) % 2 == 1 else "hwall")
-		"w": out[0] = "wood"
-		"c": out[0] = "chasm" if _ch(x, y - 1) in ["c", "B"] else "chasm_lip"
-		"B": out[0] = "bridge"
-		"C": out[0] = "cliff_top" if _ch(x, y + 1) in ["C", "#"] else "cliff_front"
-		"k": out[0] = "cave"
-		"v": out[0] = "void"
-		# ---- Região 2 (Minas da Brasa)
-		"m":
-			out[0] = "mfloor_edge_n" if MINE_WALLS.contains(_ch(x, y - 1)) else ("mfloor1" if hv % 5 == 0 else "mfloor0")
-		"M": out[0] = "mwall_top" if _ch(x, y + 1) in ["M", "#"] else "mwall_front"
-		"L": out[0] = "lava0"
-		"Q": out[0] = "hot_floor"
-		"q": out[0] = "cool_floor"
-		"=": out[0] = "rail_h"
-		"|": out[0] = "rail_v"
-		"u": out[0] = "support"
-		"j": out[0] = "qfloor"
-		"J": out[0] = "qwall_top" if _ch(x, y + 1) in ["J", "#"] else "qwall_front"
-		"Z": out[0] = "brick_top" if _ch(x, y + 1) in ["Z", "#", "v"] else "brick_front"
-		"z": out[0] = "forge_floor"
-		"X": out[0] = "cracked"
-		"O": out[0] = "ore_rock"
-		"%": out[0] = "grate"
-		"<": out[0] = "stairs"
-		"I": out[0] = "metal_door"
-		"A":
-			var la := _ch(x - 1, y) == "A"
-			var ra := _ch(x + 1, y) == "A"
-			out[0] = "copper_roof_m" if (la and ra) else ("copper_roof_l" if ra else "copper_roof_r")
-		"a":
-			var a2 := x
-			while _ch(a2 - 1, y) == "a": a2 -= 1
-			var b2 := x
-			while _ch(b2 + 1, y) == "a": b2 += 1
-			var mid2 := (a2 + b2) / 2
-			if x == b2 and b2 - a2 >= 8:
-				out[0] = "chimney"
-			else:
-				out[0] = "forge_door" if x == mid2 else ("forge_window" if (x - a2) % 2 == 1 else "forge_wall")
-		# ---- Região 3 (Pântano dos Sussurros)
-		"l": out[0] = "lodo1" if hv % 4 == 0 else "lodo0"
-		"s": out[0] = "capim1" if hv % 3 == 0 else "capim0"
-		"n": out[0] = "juncos"
-		"W":
-			out[0] = "agua_clara0" if _water_clear() else "agua_funda0"
-			var e3: Array = []
-			if SWAMP_LAND.contains(_ch(x, y - 1)): e3.append("margem_n")
-			if SWAMP_LAND.contains(_ch(x, y + 1)): e3.append("margem_s")
-			if SWAMP_LAND.contains(_ch(x - 1, y)): e3.append("margem_w")
-			if SWAMP_LAND.contains(_ch(x + 1, y)): e3.append("margem_e")
-			if e3.size() > 0: out[1] = e3[0]
-			if e3.size() > 1: out[2] = e3[1]
-		"t": out[0] = "agua_rasa"
-		"+":
-			out[0] = "passarela_v" if _run_len(x, y, Vector2i(0, 1), "+") > _run_len(x, y, Vector2i(1, 0), "+") else "passarela_h"
-		"U": out[0] = "lodo_instavel"
-		"8": out[0] = "lodo_firme"
-		"Y": out[0] = "templo_parede_topo" if _ch(x, y + 1) in ["Y", "#", "v"] else "templo_parede_frente"
-		"9": out[0] = "templo_piso"
-		"0": out[0] = "templo_alagado"
-		"E": out[0] = "ponte_espiritual"
-		"^":
-			var l3 := _ch(x - 1, y) == "^"
-			var r3 := _ch(x + 1, y) == "^"
-			out[0] = "telhado_m" if (l3 and r3) else ("telhado_l" if r3 else "telhado_r")
-		"&":
-			var a3 := x
-			while _ch(a3 - 1, y) == "&": a3 -= 1
-			var b3 := x
-			while _ch(b3 + 1, y) == "&": b3 += 1
-			var mid3 := (a3 + b3) / 2
-			out[0] = "palafita_porta" if x == mid3 else ("palafita_janela" if (x - a3) % 2 == 1 else "palafita_parede")
-		"*":
-			out[0] = "capim0"
-			out[1] = "poste_lanterna"
-		"!": out[0] = "porta_templo"
-		"i":
-			out[0] = "agua_clara0" if _water_clear() else "agua_funda0"
-			out[1] = "pilar_submerso"
-		";": out[0] = "degraus"
-	if Fortaleza.CHARS.contains(c): out = Fortaleza.cell_tiles(self, x, y, c, hv)   # Região 4
-	if Catedral.CHARS.contains(c): out = Catedral.cell_tiles(self, x, y, c, hv)     # Região 5
-	return out
-
-## Comprimento da sequência do mesmo caractere passando por (x, y) na direção d (orienta as tábuas da passarela).
-func _run_len(x: int, y: int, d: Vector2i, c: String) -> int:
-	var n := 1
-	var k := 1
-	while _ch(x + d.x * k, y + d.y * k) == c and k < 12:
-		n += 1; k += 1
-	k = 1
-	while _ch(x - d.x * k, y - d.y * k) == c and k < 12:
-		n += 1; k += 1
-	return n
-
-## Depois da Bruxa Afogada a água do pântano clareia.
-func _water_clear() -> bool:
-	return str(map.get("region", "")) == "pantano" and Game.has_flag("pantano_livre")
-
-func _paint_cell(i: int, j: int) -> void:
-	var t := _cell_tiles(i, j)
-	var p := Vector2i(i, j)
-	tilemap.set_cell(p, _src(t[0]), _tc(t[0]))
-	if t[1] != "": detail.set_cell(p, _src(t[1]), _tc(t[1]))
-	else: detail.erase_cell(p)
-	if t[2] != "": detail2.set_cell(p, _src(t[2]), _tc(t[2]))
-	else: detail2.erase_cell(p)
-	if t[3] != "" and j > 0:
-		cover.set_cell(Vector2i(i, j - 1), _src(t[3]), _tc(t[3]))
+## Célula do atlas de um tile pelo nome (o desenho do mapa vive em scripts/terreno.gd).
+func _tc(name: String) -> Vector2i:
+	return Terreno.coords(name)
 
 func is_solid_char(c: String) -> bool:
 	return SOLID.contains(c) or Fortaleza.SOLID.contains(c) or Catedral.SOLID.contains(c)
@@ -461,6 +140,7 @@ func is_solid_char(c: String) -> bool:
 func load_map(id: String, spawn: String = "default", pos: Variant = null) -> void:
 	Game.save_block += 1
 	map_id = id
+	Luz.mapa = id
 	map = Data.maps[id]
 	W = int(map["w"]); H = int(map["h"])
 	Game.clear_tmp_flags()
@@ -499,7 +179,7 @@ func load_map(id: String, spawn: String = "default", pos: Variant = null) -> voi
 			lever_states[g] = (pz["start"] as Array).duplicate()
 			lever_counts[g] = 0
 	_compute_tiles()
-	_rebuild_tilemap(true)
+	terreno.rebuild()
 	_rebuild_collision()
 	Weather.enter_map(id)
 	var sp: Vector2
@@ -527,6 +207,8 @@ func load_map(id: String, spawn: String = "default", pos: Variant = null) -> voi
 	map_loaded.emit(id)
 	if ambient != null:
 		ambient.rebuild(id)
+	if luz != null:
+		luz.rebuild(id)
 	if Game.in_game and map_id == "vila_lumen" and Game.has_flag("cervo_morto") and not Game.has_flag("voltou_vila"):
 		_vila_return_scene()
 	if Game.in_game and map_id == "forja_cobre" and Game.has_flag("ferreiro_morto") and not Game.has_flag("voltou_forja"):
@@ -595,12 +277,6 @@ func _set_cur(x: int, y: int, c: String) -> void:
 	if x >= 0 and y >= 0 and x < W and y < H:
 		cur_tiles[y][x] = c
 
-func _rebuild_tilemap(_full: bool) -> void:
-	tilemap.clear(); detail.clear(); detail2.clear(); cover.clear()
-	for j in H:
-		for i in W:
-			_paint_cell(i, j)
-
 func _rebuild_collision() -> void:
 	for c in col_body.get_children():
 		c.queue_free()
@@ -635,7 +311,7 @@ func refresh_tiles() -> void:
 				if is_solid_char(before[j][i]) != is_solid_char(cur_tiles[j][i]):
 					changed_solid = true
 	if changed:
-		_rebuild_tilemap(true)
+		terreno.rebuild()
 	if changed_solid:
 		_rebuild_collision()
 
@@ -1301,7 +977,7 @@ func step_fx(pos: Vector2, _dir: Vector2) -> void:
 	var c := tile_char_at(pos)
 	var f := fx_at("passo", pos, 0.3)
 	f.z_index = 0
-	f.modulate = Color(0.75, 1.0, 0.65, 0.6) if GRASSY.contains(c) else Color(1, 1, 1, 0.7)
+	f.modulate = Color(0.75, 1.0, 0.65, 0.6) if Terreno.GRASSY.contains(c) else Color(1, 1, 1, 0.7)
 
 ## Cura: cruzes verdes subindo e um clarão verde no corpo.
 func heal_fx(n: Node2D) -> void:

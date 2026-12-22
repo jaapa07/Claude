@@ -6846,7 +6846,7 @@ func run_interface() -> void:
 
 
 # ================================================================ QA (auditoria de interface, textos e mapas)
-## Uso: -- --e2e --qa [--so-menus|--so-mapas]  (com xvfb + opengl3 para as fotos em $SHOTS_DIR ou /tmp/shots/qa_*.png).
+## Uso: -- --e2e --qa [--so-menus|--so-mapas] [--mapas=a,b|--fatia=k/n]  (com xvfb + opengl3 para as fotos em $SHOTS_DIR ou /tmp/shots/qa_*.png).
 ## Lista achados "QA:" no log; reprova só nos itens objetivos (marcador sem troca, spawn em parede, saída sem destino).
 var qa_n := 0
 var qa_hard := 0
@@ -7092,6 +7092,10 @@ func qa_map(id: String, overview: bool) -> void:
 	if overview and DisplayServer.get_name() != "headless":
 		main.ui.hud.hud_hidden = true
 		W.darkness.visible = false
+		await frames(60)
+		await advance_dialogs()
+		await frames(50)          # a faixa com o nome do mapa some
+		await shot("qa_limpo_" + id)
 		var z: float = min(480.0 / (W.W * 16.0), 270.0 / (W.H * 16.0))
 		W.camera.top_level = true
 		W.camera.limit_right = 100000; W.camera.limit_bottom = 100000; W.camera.limit_left = -100000; W.camera.limit_top = -100000
@@ -7155,6 +7159,19 @@ func run_qa() -> void:
 		qa_flags_all()
 		var ids: Array = Data.maps.keys()
 		ids.sort()
+		# --mapas=a,b só esses; --fatia=k/n divide a varredura entre processos (ex.: 0/3, 1/3, 2/3)
+		for a in args:
+			if a.begins_with("--mapas="):
+				ids = Array(a.trim_prefix("--mapas=").split(","))
+			elif a.begins_with("--fatia="):
+				var kn: PackedStringArray = a.trim_prefix("--fatia=").split("/")
+				var todos := ids
+				ids = []
+				for i in todos.size():
+					if i % int(kn[1]) == int(kn[0]):
+						ids.append(todos[i])
+		W.show_deco = DisplayServer.get_name() != "headless"     # fotos com partículas e luz, como o jogador vê
+		print("QA: %d mapas nesta varredura" % ids.size())
 		for id in ids:
 			await qa_map(id, true)
 	print("QA: total de achados = %d (objetivos: %d)" % [qa_n, qa_hard])

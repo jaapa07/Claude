@@ -50,6 +50,7 @@ palette tile
   Y = #9a8a76
   A = #6ac04c
   B = #8ad868
+  0 = #0c081c58
 end
 pal tile
 
@@ -58,9 +59,9 @@ frame grass0
 gggggggGgggggggg
 ggggggggggghgggg
 gghgggggggggggGg
-ggggggGgggggggggg
+ggggggGggggggggg
 gggggggggghggggg
-ggGgggggggggggggg
+ggGggggggggggggg
 gggggghgggggGggg
 gggggggggggggggg
 ggggGgggggggghgg
@@ -94,7 +95,7 @@ frame grass2
 gggggggggggggggg
 ggggggggggggGggg
 gggghgggggggghgg
-ggggGgggggggggggg
+ggggGggggggggggg
 gggggggggggggggg
 gggggggggghggggg
 gGgggggggggGgggg
@@ -210,7 +211,7 @@ dddDdddddddddddd
 dddddddddeDddddd
 ddddeddddddddddd
 dddddddDddddddDd
-ddDddddddddeddd
+ddDddddddddedddd
 dddddddddddddddd
 dddeddddDddddddd
 ddddddddddddDddd
@@ -414,9 +415,9 @@ tTTTTTTTTtTTTTTt
 ......NnnN......
 ......Nnnn......
 .....NNnnnN.....
-...jjNNnnNNjj...
-..jjjjjjjjjjjj..
-...jjjjjjjjjj...
+...00NNnnNN00...
+..000000000000..
+...0000000000...
 end
 frame tree_top0
 ................
@@ -450,9 +451,9 @@ ttTTTTuTTTTTTTtt
 ......NnnN......
 ......Nnnn......
 .....NNnnnN.....
-...jjNNnnNNjj...
-..jjjjjjjjjjjj..
-...jjjjjjjjjj...
+...00NNnnNN00...
+..000000000000..
+...0000000000...
 end
 frame tree_top1
 ................
@@ -473,46 +474,46 @@ frame tree_top1
 .tTTTTuTTTTTTTt.
 end
 frame bush
-gggggggggggggggg
-gggggggggggggggg
-ggggggggggggGggg
-gggggtttttgggggg
-ggggtTTuTTttgggg
-gggtTTuUuTTTtggg
-ggtTTTTuTTyTTtgg
-ggtTzTTTTTTTTtgg
-gtTTTTTTTTTuTTtg
-gtTTuTTTTTuUuTtg
-gtTuUuTTTTTuTTtg
-ggtTuTTTTTTTTtgg
-ggjttTTTTTTTttjg
-gggjjtttttttjjgg
-ggggjjjjjjjjjggg
-gggggggggggggggg
+................
+................
+................
+.....ttttt......
+....tTTuTTtt....
+...tTTuUuTTTt...
+..tTTTTuTTyTTt..
+..tTzTTTTTTTTt..
+.tTTTTTTTTTuTTt.
+.tTTuTTTTTuUuTt.
+.tTuUuTTTTTuTTt.
+..tTuTTTTTTTTt..
+..jttTTTTTTTttj.
+...00ttttttt00..
+....000000000...
+................
 end
 frame rock
-gggggggggggggggg
-gggggggggggggggg
-gggggggggggggggg
-gggggKKKKKKggggg
-ggggKrrrRRRKgggg
-gggKrrrRRRRsKggg
-ggKrrRRRRRRssKgg
-ggKrRRRRRRsssKgg
-gKRRRRRRRssssSKg
-gKRRmRRRsssssSKg
-gKsRRmmsssssSSKg
-gKssRsssssSSSSKg
-ggKSssssSSSSSKgg
-gggKKKKKKKKKKjgg
-ggggjjjjjjjjjggg
-gggggggggggggggg
+................
+................
+................
+.....KKKKKK.....
+....KrrrRRRK....
+...KrrrRRRRsK...
+..KrrRRRRRRssK..
+..KrRRRRRRsssK..
+.KRRRRRRRssssSK.
+.KRRmRRRsssssSK.
+.KsRRmmsssssSSK.
+.KssRsssssSSSSK.
+..KSssssSSSSSK..
+...KKKKKKKKKK0..
+....000000000...
+................
 end
 frame fence
-gggggggggggggggg
-gggggggggggggggg
-gKKggggKKggggKKg
-KppKggKppKggKppK
+................
+................
+.KK....KK....KK.
+KppK..KppK..KppK
 KpOKKKKpOKKKKpOK
 KoOpppKoOpppKoOK
 KoOoooKoOoooKoOK
@@ -520,29 +521,29 @@ KoOKKKKoOKKKKoOK
 KoOpppKoOpppKoOK
 KoOoooKoOoooKoOK
 KoOKKKKoOKKKKoOK
-KoOKggKoOKggKoOK
-KoOKggKoOKggKoOK
-jKKjggjKKjggjKKj
-gjjgggjjjgggjjjg
-gggggggggggggggg
+KoOK..KoOK..KoOK
+KoOK..KoOK..KoOK
+0KK0..0KK0..0KK0
+.00...000...000.
+................
 end
 frame roots
-gggKnNKggggKNnKg
-ggKnNKgggggKNnKg
-gKnNKggKKggKNnKg
-gKnNKgKnnKgKNNnK
-KnNKgKnfNnKgKNnK
+...KnNK....KNnK.
+..KnNK.....KNnK.
+.KnNK..KK..KNnK.
+.KnNK.KnnK.KNNnK
+KnNK.KnfNnK.KNnK
 KnNKKnNKKNnKKNnK
-KnNnnNKfgKNnnNnK
-gKnNNKggggKNNnKg
-gKnnNnKKKKnNnnKg
+KnNnnNKf.KNnnNnK
+.KnNNK....KNNnK.
+.KnnNnKKKKnNnnK.
 KnNKKNnnnnNKKNnK
-KnNKgKKnnKKgKNnK
-KNnKfgKnNKgfKnNK
-KnNKggKnNKggKNnK
-gKnNKKnNNnKKnNKg
-jjKnnNNKKNNnnKjj
-jjjKKKKjjKKKKjjj
+KnNK.KKnnKK.KNnK
+KNnKf.KnNK.fKnNK
+KnNK..KnNK..KNnK
+.KnNKKnNNnKKnNK.
+00KnnNNKKNNnnK00
+000KKKK00KKKK000
 end
 # ------------------------------------------------ ruína: piso, parede (face e topo), musgo, pilar, porta
 frame rfloor0
@@ -618,22 +619,22 @@ SSSSSSSSSSSSSSSS
 KKKKKKKKKKKKKKKK
 end
 frame rwall_top
-SSSSSSSSSSSSSSSS
-SPPPPPPPPPPPPPPS
-SPXPPPPPPPXPPPPS
-SPPPPPPXPPPPPPPS
-SPPPPPPPPPPPPXPS
-SPPXPPPPPPPPPPPS
-SPPPPPPPPXPPPPPS
-SPPPPPPPPPPPPPPS
-SPPPPXPPPPPPPPPS
-SPPPPPPPPPPPXPPS
-SPXPPPPPPPPPPPPS
-SPPPPPPPXPPPPPPS
-SPPPPPPPPPPPPPPS
-SPPPPPPPPPXPPPPS
-SPPXPPPPPPPPPPPS
-SSSSSSSSSSSSSSSS
+PPPPPPPPPPPPPPPP
+PPPPPPPPPPPPPPPP
+PPXPPPPPPPXPPPPP
+PPPPPPPXPPPPPPPP
+PPPPPPPPPPPPPXPP
+PPPXPPPPPPPPPPPP
+PPPPPPPPPXPPPPPP
+PPPPPPPPPPPPPPPP
+PPPPPXPPPPPPPPPP
+PPPPPPPPPPPPXPPP
+PPXPPPPPPPPPPPPP
+PPPPPPPPXPPPPPPP
+PPPPPPPPPPPPPPPP
+PPPPPPPPPPXPPPPP
+PPPXPPPPPPPPPPPP
+PPPPPPPPPPPPPPPP
 end
 frame pillar
 rrrrrrrrrrrrrrrr
@@ -926,22 +927,22 @@ XXXXXXXXXXXXXXXX
 KKKKKKKKKKKKKKKK
 end
 frame cliff_top
-XXXXXXXXXXXXXXXX
-XYYYYYYYYYYYYYYX
-XYPYYYYYYYPYYYYX
-XYYYYYYPYYYYYYYX
-XYYYYYYYYYYYYPYX
-XYYPYYYYYYYYYYYX
-XYYYYYYYYPYYYYYX
-XYYYYYYYYYYYYYYX
-XYYYYPYYYYYYYYYX
-XYYYYYYYYYYYPYYX
-XYPYYYYYYYYYYYYX
-XYYYYYYYPYYYYYYX
-XYYYYYYYYYYYYYYX
-XYYYYYYYYYPYYYYX
-XYYPYYYYYYYYYYYX
-XXXXXXXXXXXXXXXX
+YYYYYYYYYYYYYYYY
+YYYYYYYYYYYYYYYY
+YYPYYYYYYYPYYYYY
+YYYYYYYPYYYYYYYY
+YYYYYYYYYYYYYPYY
+YYYPYYYYYYYYYYYY
+YYYYYYYYYPYYYYYY
+YYYYYYYYYYYYYYYY
+YYYYYPYYYYYYYYYY
+YYYYYYYYYYYYPYYY
+YYPYYYYYYYYYYYYY
+YYYYYYYYPYYYYYYY
+YYYYYYYYYYYYYYYY
+YYYYYYYYYYPYYYYY
+YYYPYYYYYYYYYYYY
+YYYYYYYYYYYYYYYY
 end
 frame cave
 SSSSSSSSsSSSSSSS

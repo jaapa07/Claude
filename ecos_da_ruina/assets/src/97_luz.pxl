@@ -1,0 +1,45 @@
+# Halo de luz: disco em degraus com pontilhado entre um tom e outro (quadrante, espelhado nos dois eixos).
+palette luz
+  a = #ffffff70
+  b = #ffffff50
+  c = #ffffff34
+  d = #ffffff1c
+end
+pal luz
+frame luz_halo mirror4
+................................
+...........................d.d.d
+......................d.d.d.d.d.
+.....................d.d.ddddddd
+..................d.d.dddddddddd
+.................d.ddddddddddddd
+..............d.dddddddddddddddd
+.............d.ddddddddddddddddd
+............d.dddddddddddddddddd
+...........d.ddddddddddddddcdcdc
+..........d.ddddddddddddcdcdcdcd
+.........d.ddddddddddddcdccccccc
+........d.ddddddddddcdcccccccccc
+.......d.ddddddddddcdccccccccccc
+......d.ddddddddddcdcccccccccccc
+.......ddddddddddccccccccccccccc
+......ddddddddddccccccccccccbcbc
+.....ddddddddddccccccccccbcbcbcb
+....d.ddddddddccccccccccbcbbbbbb
+.....ddddddddcdccccccccbcbbbbbbb
+....ddddddddcdccccccccbbbbbbbbbb
+...d.ddddddddccccccccbbbbbbbbbbb
+..d.ddddddddccccccccbbbbbbbbbbbb
+...ddddddddccccccccbbbbbbbbbbaba
+..d.ddddddcdccccccbcbbbbbbbbabab
+...ddddddddccccccbcbbbbbbbbaaaaa
+..ddddddddccccccccbbbbbbbbaaaaaa
+.d.ddddddcdccccccbbbbbbbbaaaaaaa
+..ddddddddccccccbcbbbbbbaaaaaaaa
+.d.ddddddcdccccccbbbbbbabaaaaaaa
+..ddddddddccccccbcbbbbbbaaaaaaaa
+.d.ddddddcdccccccbbbbbbabaaaaaaa
+end
+sheet fx_halo.png 64 64 1
+luz_halo
+end
