@@ -26,7 +26,7 @@ function worn(m,o){/* o: tex, k (desgaste), sc (escala), pan (painéis), bump, c
  const id=[o.tex,o.k,o.sc,o.pan||0,o.bump,o.cry||0].join('|');m.customProgramCacheKey=()=>id;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uTx:uTex[o.tex],uOn,uQual});
  s.vertexShader='varying vec3 vWp,vNo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vNo=normal;');
- s.fragmentShader='varying vec3 vWp,vNo;uniform sampler2D uTx;uniform float uOn,uQual;float hh;\n'+NOISE+s.fragmentShader
+ s.fragmentShader='varying vec3 vWp,vNo;uniform sampler2D uTx;uniform float uOn,uQual;float hh;\nfloat hTri(vec3 p,vec3 a){return texture2D(uTx,p.zy).a*a.x+texture2D(uTx,p.xz).a*a.y+texture2D(uTx,p.xy).a*a.z;}\n'+NOISE+s.fragmentShader
  .replace('#include <color_fragment>',`#include <color_fragment>
  vec3 an=abs(vNo)+.001;an*=an*an;an/=an.x+an.y+an.z;vec3 wp=vWp*${o.sc.toFixed(3)};vec4 tx;
  if(uOn>.5&&uQual<.5)tx=texture2D(uTx,an.x>an.y&&an.x>an.z?wp.zy:an.y>an.z?wp.xz:wp.xy);
@@ -39,7 +39,7 @@ function worn(m,o){/* o: tex, k (desgaste), sc (escala), pan (painéis), bump, c
  .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
  roughnessFactor=clamp(roughnessFactor+(tx.a-.5)*${(o.cry?.5:.42).toFixed(2)}+pl*.25,.04,1.);`)
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
- if(uQual>.5){vec3 sp=-vViewPosition,sX=dFdx(sp),sY=dFdy(sp),r1=cross(sY,normal),r2=cross(normal,sX);float dt=dot(sX,r1)*faceDirection;vec2 dh=vec2(dFdx(hh),dFdy(hh))*(1.-smoothstep(18.,75.,vViewPosition.z))*smoothstep(3.,16.,vViewPosition.z+${o.tex==='metal'?'13.':'0.'});normal=normalize(abs(dt)*normal-sign(dt)*(dh.x*r1+dh.y*r2));}`)
+ if(uQual>.5){vec3 sp=-vViewPosition,sX=dFdx(sp),sY=dFdy(sp),r1=cross(sY,normal),r2=cross(normal,sX);float dt=dot(sX,r1)*faceDirection;vec2 dh=uOn>.5?vec2(hTri(wp+dFdx(wp),an)-tx.a,hTri(wp+dFdy(wp),an)-tx.a)*${o.bump.toFixed(3)}-vec2(dFdx(pl),dFdy(pl))*.02:vec2(dFdx(hh),dFdy(hh));dh*=(1.-smoothstep(18.,75.,vViewPosition.z))*smoothstep(3.,16.,vViewPosition.z+${o.tex==='metal'?'13.':'0.'});normal=normalize(abs(dt)*normal-sign(dt)*(dh.x*r1+dh.y*r2));}`)
  .replace('#include <opaque_fragment>',(o.cry?`{float fr=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2);outgoingLight+=diffuseColor.rgb*(fr*.75+smoothstep(.62,.9,tx.a)*.28);}\n`:'')+'#include <opaque_fragment>')};return m}
 const mc={};let grande=0;/* 1 ao montar cenário e chefes: placas maiores */
 function M(c,e){const k=c+(e?1:grande&&(METAL[c]||PAINT.includes(c))?'L':0);if(mc[k])return mc[k];if(e){const m=new T.MeshBasicMaterial({color:c});m.color.multiplyScalar(1.75);return mc[k]=m}
