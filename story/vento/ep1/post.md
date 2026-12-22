@@ -1,6 +1,6 @@
 # O ÚLTIMO VENTO · EP 1: O dia em que ele parou
 
-Vídeo: `ep1.mp4` (1080x1920, 30 fps) · Capa: `cover.jpg`
+Vídeo: `ep1_hd.mp4` (1080x1920, 30 fps, para postar) · Versão leve: `ep1.mp4` (menos de 10 MB) · Capa: `cover.jpg`
 
 ## YouTube Shorts
 **Título:** O vento segurava um castelo no céu. Até o dia em que ele parou | O ÚLTIMO VENTO EP 1
