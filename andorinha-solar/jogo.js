@@ -169,8 +169,8 @@ function tutTick(dt){if(!tut)return;const e=$('tut'),L=LICAO[tut.n];if(S.boss){t
  /* alvos de treino quando a lição pede e o céu está vazio */if(L.al&&(tut.s-=dt)<0&&!foes.some(f=>f.hp>0&&f.g.position.z<-20&&!f.calm)){tut.s=2.5;for(let i=0;i<3;i++)foe('top',(i-1)*5,6+i%2*2,-120-i*4,{mv:'sway'})}
  const k=clamp(L.v(dt),0,1);e.lastChild.style.transform=`scaleX(${k})`;if(k>=1){fx('certo');tut.n++;tut.w=1.1;tut.s=0;e.hidden=true}}
 /* escudo de gelo: some num golpe e volta */
-const bolha=new T.Mesh(new T.IcosahedronGeometry(3.3,1),new T.MeshBasicMaterial({color:'#bfe8ff',transparent:true,opacity:.13,blending:T.AdditiveBlending,depthWrite:false,wireframe:false}));bolha.add(new T.Mesh(bolha.geometry,new T.MeshBasicMaterial({color:'#e8f8ff',wireframe:true,transparent:true,opacity:.22,depthWrite:false})));ship.add(bolha);
-function geloTick(dt){if(!S.gelo&&S.geloT>0&&bonusA('gelo')&&(S.geloT-=dt)<=0){S.gelo=1;fx('gelo')}bolha.visible=!!S.gelo&&S.mode==='play';bolha.rotation.y+=dt*.6}
+const bolha=new T.Mesh(new T.SphereGeometry(1,40,24),new T.ShaderMaterial({uniforms:{uT:U.uT},transparent:true,depthWrite:false,vertexShader:'varying vec3 n,q,e;void main(){n=normalize(normalMatrix*normal);q=position;vec4 m=modelViewMatrix*vec4(position,1.);e=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',fragmentShader:NOISE+'uniform float uT;varying vec3 n,q,e;void main(){float f=1.-abs(dot(normalize(n),e)),g=fb(q.xy*3.+q.z*2.),r=smoothstep(.06,.0,abs(g-.5))*.5,k=pow(f,3.2)*1.1+r*pow(f,1.4)*.55,b=pow(max(0.,sin(q.x*2.+q.y*3.-uT*1.3)),24.)*.16;k=clamp(k+b,0.,.85)*smoothstep(1.,.93,f);gl_FragColor=vec4(vec3(.72,.92,1.)*(1.+r),k);}'}));bolha.scale.set(5,1.75,3.3);ship.add(bolha);
+function geloTick(dt){if(!S.gelo&&S.geloT>0&&bonusA('gelo')&&(S.geloT-=dt)<=0){S.gelo=1;fx('gelo')}bolha.visible=!!S.gelo&&S.mode==='play'}
 
 /* ---------- começo e fim de missão ---------- */
 const snap=()=>({ev:S.ev,score:S.score,kills:S.kills,bells:S.bells,luz:S.luz,lostAlly:S.lostAlly,time:S.time,rushI:S.rushI,wave:S.wave});

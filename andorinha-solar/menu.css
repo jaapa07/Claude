@@ -86,3 +86,4 @@
 .ape{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:99px;background:#04202cd0;font-weight:800;font-size:14px}.ape .ic{width:17px;height:17px}.ape.ok{background:#5fe8c8;color:#04202c}
 #rhud:has(#rtut:not([hidden])) #robj{visibility:hidden}
 @media(max-height:500px) and (orientation:landscape){.ape{top:8px;right:8px;font-size:12px;padding:3px 9px 3px 6px}#rtut,#tut{max-width:52vw}}
+#hud:has(#tut:not([hidden])) #comm{display:none}
