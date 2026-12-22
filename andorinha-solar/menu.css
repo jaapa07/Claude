@@ -91,3 +91,4 @@
 @media(max-height:350px) and (orientation:landscape){#rtut,#tut{top:82px;font-size:14px}}
 @media(max-width:430px){#panel>header{flex-wrap:wrap}#panel>header h2{flex:1 1 calc(100% - 64px)}}
 #rhud:has(#rboss:not([hidden])) #rmsg{top:max(74px,14%);bottom:auto}
+#rhud:has(#rboss:not([hidden])) #rmsg{font-size:13px;max-width:min(520px,50vw);padding:7px 14px}
