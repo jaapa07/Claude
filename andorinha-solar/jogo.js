@@ -54,6 +54,7 @@ function trailTick(dz,th){const on=S.Z.veh==='ave'&&ship.visible;for(const t of 
 /* anéis de choque */
 const rings=[...Array(10)].map(()=>{const m=new T.Mesh(new T.TorusGeometry(1,.022,6,48),new T.MeshBasicMaterial({transparent:true,blending:T.AdditiveBlending,depthWrite:false}));m.visible=false;scene.add(m);return m});
 function ring(p,to,c='#ffe2a0',d=.5){const m=rings.find(r=>!r.visible)||rings[0];m.visible=true;m.position.copy(p);m.material.color.set(c).multiplyScalar(1.8);m.userData={l:d,m:d,to}}
+const aneis=dt=>rings.forEach(r=>{if(!r.visible)return;const u=r.userData;u.l-=dt;if(u.l<=0){r.visible=false;return}const k=1-u.l/u.m;r.scale.setScalar(.5+u.to*k);r.material.opacity=1-k});
 function boom(p,s=1){const q=Math.sqrt(s);burst(p,14*s|0,FIRE,19*q,.8*q);spark(p,0,0,0,.14,9*q,'#fff0c8',0,1.9);for(let i=0;i<4;i++)spark(p,R(-3,3),R(0,5),R(-3,3),.28+s*.07,4.2*q,'#ff8a30',0,1.1);for(let i=0;i<3+3*s;i++)Gx.puff(p,R(-4,4)*q,R(1,5),R(-4,4)*q,R(.7,1.4),R(2.4,4)*q,'#4a3a3c',.5);ring(p,4+3*s);fx('boom')}
 
 /* ---------- mundo ---------- */
@@ -145,6 +146,8 @@ function rushNext(){const[w,b]=RUSH[S.rushI];foes.concat(objs).forEach(o=>drop(o
 /* ---------- regras ---------- */
 let bigT=0,talkT=0;const big=t=>{$('big').textContent=t;bigT=2.2};
 function talk(w,t){const p=WHO[w];$('face').innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true">${p[1]}</svg>`;$('who').textContent=p[0];$('say').textContent=t;$('comm').hidden=false;talkT=5}
+/* fala curta fora do HUD de voo */
+function talk0(w,t){const p=WHO[w],e=$('rfala');e.innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true">${p[1]}</svg><span><b>${p[0]}</b>${t}</span>`;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,5200)}
 function hurt(n){if(S.inv>0||S.mode!=='play'||S.boss?.dead)return;S.hp-=n*dif()[1];S.inv=1.1;S.shake=.7;S.combo=0;$('hurt').style.opacity=.75;fx('hurt');burst(pos,12,FIRE,12);
  if(S.hp<=0){S.hp=0;ship.visible=false;boom(pos,4);S.mode='dying';after(1.6,()=>end())}else if(S.hp<30)talk('tico','Escudo no fim! Pegue as sementes cor-de-rosa.')}
 function kill(e,mine=true){e.hp=0;const p=e.g.position;boom(p,e.k==='gen'?6:e.r>3?3:e.k==='ace'?3:1);e.g.removeFromParent();
@@ -188,18 +191,18 @@ title:()=>`<h1>Andorinha Solar</h1><p>O Almirante Cobre roubou a luz do arquipé
 map(){const Z=Mi(sel),d=store.done[sel]||[0,0,0],lines=MISSIONS.flatMap(a=>[...new Set(a.next.concat(a.secret))].map(id=>{const b=Mi(id),on=store.done[a.id]&&store.open.includes(id);return`<line x1="${a.at[0]}" y1="${a.at[1]}" x2="${b.at[0]}" y2="${b.at[1]}" stroke="${on?'#ffd166':'#4d8494'}" stroke-width="${on?3:2}" ${a.next.includes(id)?'':'stroke-dasharray="3 6"'} vector-effect="non-scaling-stroke"/>`})).join(''),st=Object.values(store.done).flat().reduce((a,b)=>a+b,0);
  return`<h2 class="sm">Mapa do arquipélago</h2><div id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${MISSIONS.map((m,i)=>`<button data-m="${m.id}" aria-pressed="${m.id===sel}" aria-label="${m.name}" ${store.open.includes(m.id)?'':'disabled'} style="left:${m.at[0]}%;top:${m.at[1]}%;background:linear-gradient(${m.sky[0]},${m.sky[1]} 60%,${m.gnd[1]})">${store.open.includes(m.id)?i+1:'?'}</button>`).join('')}</div>
  <div><h2 class="sm">${Z.name}</h2><p>${Z.brief}</p></div><div id="med"><span>${star(d[0])}Concluir</span><span>${star(d[1])}Derrubar ${Z.goal}</span><span>${star(d[2])}${Z.secretTxt||'Achar os 3 sinos do vento'}</span>${store.best[sel]?`<span>Recorde: ${nf(store.best[sel])}</span>`:''}</div>
- <div class="row">${B('fly','Decolar',1)}${B('shop',`Oficina (${nf(store.luz)} de luz)`)}${B('endless','Voo sem fim')}${B('rush',store.fim?'Desafio dos chefes':'Desafio dos chefes (após o final)',0,!store.fim)}${B('title','Início')}</div><p>${st} de 30 medalhas. Linhas tracejadas são rotas secretas, abertas pela terceira medalha.</p>`},
+ <div class="row">${B('fly','Decolar',1)}${sel==='recife'?B('pousa','Pousar e explorar a pé'):''}${B('shop',`Oficina (${nf(store.luz)} de luz)`)}${B('endless','Voo sem fim')}${B('rush',store.fim?'Desafio dos chefes':'Desafio dos chefes (após o final)',0,!store.fim)}${B('title','Início')}</div><p>${st} de 30 medalhas. Linhas tracejadas são rotas secretas, abertas pela terceira medalha.</p>`},
 shop:()=>`<h2 class="sm">Oficina da Dona Breu</h2><p>Você tem ${nf(store.luz)} de luz. Derrube máquinas, pegue sementes e ganhe medalhas para juntar mais.</p><ul id="shop">${UPG.map(([k,n,t])=>{const l=up(k);return`<li><div><b>${n}</b> <span class="lv">${[0,1,2].map(i=>star(i<l)).join('')}</span><br>${t}</div>${l<3?B('up:'+k,`Melhorar por ${COST[l]}`,0,store.luz<COST[l]):B('x','Completo',0,1)}</li>`}).join('')}</ul><div class="row">${B('map','Voltar ao mapa',1)}</div>`,
 pause:()=>`<h2>Pausa</h2><p>${S.run==='rush'?'Desafio dos chefes':S.run==='endless'?'Voo sem fim':S.Z.name}, ${nf(S.score)} pontos.</p>${KEYS}<div class="row">${B('resume','Continuar',1)}${B('map','Sair para o mapa')}${opts()}</div>`,
 over:()=>S.run==='endless'?`<h2>Fim do voo</h2><p>${nf(S.score)} pontos e ${S.kills} máquinas derrubadas. Recorde: ${nf(store.endless)}. Você trouxe ${S.luz>>2} de luz.</p><div class="row">${B('retry','Voar de novo',1)}${B('map','Mapa')}</div>`:`<h2>Andorinha abatida</h2><p>${S.homesLost?'As três casas caíram. ':''}${S.cp?'Você volta do último ponto de retorno.':'Você recomeça a missão.'} A oficina pode deixar a nave mais forte.</p><div class="row">${B('retry','Tentar de novo',1)}${B('shop',`Oficina (${nf(store.luz)} de luz)`)}${B('map','Mapa')}</div>`,
-result(){const r=S.res,Z=S.Z,fim=Z.id==='tempestade';return`<h2>${fim?(store.done.porto?'O sol voltou':'O farol se apagou'):'Mundo libertado'}</h2><p>${fim?(store.done.porto?'Sem armadura e sem farol, o Almirante Cobre afunda na própria sucata. As dez luzes sobem juntas, e a Andorinha volta para casa voando devagar.':'A luz voltou ao arquipélago, mas o Almirante escapou protegido pelos geradores. Dizem que eles ficam no Porto Orbital.'):`${Z.name} tem luz outra vez.`}</p><div id="med"><span>${star(r.m[0])}Concluir</span><span>${star(r.m[1])}Derrubadas: ${S.kills} de ${Z.goal}</span><span>${star(r.m[2])}${Z.secretTxt||`Sinos: ${S.bells} de 3`}</span></div><p>${nf(S.score)} pontos, mais ${r.luz} de luz.${r.opened.length?` Rota aberta: ${r.opened.join(' e ')}.`:''}${fim&&store.fim?' O Desafio dos chefes está liberado.':''}</p><div class="row">${B('map','Ver o mapa',1)}${B('shop','Oficina')}${B('retry0','Repetir missão')}</div>`},
+result(){const r=S.res,Z=S.Z,fim=Z.id==='tempestade';return`<h2>${fim?(store.done.porto?'O sol voltou':'O farol se apagou'):'Mundo libertado'}</h2><p>${fim?(store.done.porto?'Sem armadura e sem farol, o Almirante Cobre afunda na própria sucata. As dez luzes sobem juntas, e a Andorinha volta para casa voando devagar.':'A luz voltou ao arquipélago, mas o Almirante escapou protegido pelos geradores. Dizem que eles ficam no Porto Orbital.'):`${Z.name} tem luz outra vez.`}</p><div id="med"><span>${star(r.m[0])}Concluir</span><span>${star(r.m[1])}Derrubadas: ${S.kills} de ${Z.goal}</span><span>${star(r.m[2])}${Z.secretTxt||`Sinos: ${S.bells} de 3`}</span></div><p>${nf(S.score)} pontos, mais ${r.luz} de luz.${r.opened.length?` Rota aberta: ${r.opened.join(' e ')}.`:''}${fim&&store.fim?' O Desafio dos chefes está liberado.':''}</p><div class="row">${B('map','Ver o mapa',1)}${Z.id==='recife'?B('pousa','Pousar na vila'):''}${B('shop','Oficina')}${B('retry0','Repetir missão')}</div>`},
 rushwin:()=>`<h2>Todos no chão</h2><p>Nove chefes seguidos, ${nf(S.score)} pontos e 300 de luz. Recorde: ${nf(store.rush)}.</p><div class="row">${B('map','Mapa',1)}</div>`};
 let cur='title';
 function screen(n){cur=n;const p=$('panel');p.innerHTML=SC[n]();p.classList.toggle('full',n==='map'||n==='shop');p.scrollTop=0;ui()}
-function ui(){const on=S.mode==='play'||S.mode==='dying';$('panel').hidden=on;$('hud').hidden=!on;$('radar').hidden=!arena();$('pads').hidden=!(on&&(touch||ptr==='touch'));$('tU').style.visibility=arena()?'':'hidden'}
+function ui(){const on=S.mode==='play'||S.mode==='dying';$('panel').hidden=on||S.mode==='rpg';$('hud').hidden=!on;$('radar').hidden=!on||!arena();$('pads').hidden=!(on&&(touch||ptr==='touch'));$('tU').style.visibility=arena()?'':'hidden'}
 function home(n){clearAll();allies.forEach(a=>a.g.removeFromParent());allies=[];S.mode='title';if(S.Z.id!=='recife'||arena())setWorld(MISSIONS[0]);pos.set(0,5,0);vel.set(0,0,0);ship.visible=true;S.uturn=0;play(6);screen(n)}
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;audio();fx('click');if(b.dataset.m){sel=b.dataset.m;return screen('map')}
- const a=b.dataset.a;if(a.startsWith('up:')){const k=a.slice(3),c=COST[up(k)];if(store.luz>=c){store.luz-=c;store.up[k]=up(k)+1;save();fx('bell')}return screen('shop')}
+ const a=b.dataset.a;if(RP.clique(a)){b.blur();return}if(a.startsWith('up:')){const k=a.slice(3),c=COST[up(k)];if(store.luz>=c){store.luz-=c;store.up[k]=up(k)+1;save();fx('bell')}return screen('shop')}
  ({map:()=>home('map'),title:()=>home('title'),shop:()=>home('shop'),fly:()=>begin('camp',sel),endless:()=>begin('endless','recife'),rush:()=>begin('rush'),resume(){S.mode='play';for(const k in K)K[k]=false;firing=false;touchId=null;ui()},retry:()=>begin(S.run,S.Z.id,S.cp),retry0:()=>begin('camp',S.Z.id),
  dif(){store.dif=(store.dif+1)%3;save();screen(cur)},inv(){store.inv=!store.inv;save();screen(cur)},mou(){store.mouse=(store.mouse+1)%3;save();screen(cur)},snd(){store.snd=!store.snd;if(ac)master.gain.value=store.snd?.5:0;save();screen(cur)},gfx(){store.gfx={auto:'alto',alto:'leve',leve:'auto'}[store.gfx];Gx.nit=1;Gx.high=store.gfx!=='leve';slow=0;save();screen(cur)}})[a]?.();b.blur()});
 
@@ -281,7 +284,7 @@ function tick(dt){S.t+=dt;U.uT.value=S.t;const on=S.mode==='play',Z=S.Z,AR=arena
   if(!dead&&u.back){for(const e of foes)if(e.hp>0&&e.k!=='bell'&&e.g.position.distanceTo(p)<e.r+2){dmg(e,4,p);dead=true;break}}
   else if(!dead&&on&&Math.abs(p.z)<1.8){const d=Math.hypot(p.x-pos.x,p.y-pos.y);if(S.spin>0&&d<3.6){u.back=true;u.v.set(R(-6,6),R(-3,6),-110);S.score+=100;charge(5);fx('ting')}else if(d<1.35){hurt(11);dead=true}}
   if(dead)m.removeFromParent();return!dead});
- rings.forEach(r=>{if(!r.visible)return;const u=r.userData;u.l-=dt;if(u.l<=0){r.visible=false;return}const k=1-u.l/u.m;r.scale.setScalar(.5+u.to*k);r.material.opacity=1-k});
+ aneis(dt);
  /* câmera */
  S.shake=Math.max(0,S.shake-dt*1.6);const sk=calm?0:S.shake,asp=cam.aspect,A1=dt*7<1?dt*7:1;
  if(S.mode==='title'){const a=S.t*.12+.7;cam.position.set(Math.sin(a)*7,7.800,Math.cos(a)*7);cam.lookAt(pos.x,pos.y-(asp<1?3.6:2.3),0)}
@@ -308,13 +311,15 @@ const hold=(id,k)=>{$(id).addEventListener('pointerdown',()=>K[k]=true);for(cons
 for(const[i,f]of[['tS',spin],['tP',pulse],['tM',lockOn],['tU',uturn]])$(i).addEventListener('pointerdown',f);
 $('pbtn').onclick=pause;addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();ac?.suspend()}else ac?.resume()});addEventListener('resize',Gx.size);Gx.size();
 
+/* aventura a pé: ao entrar, tira da cena tudo o que é do voo */
+const RP=Aventura({Gx,S,store,save,fx,play,screen,SC,B,star,nf,ring,boom,dif,touch,home,ui,opts,calm,COST,fala:talk0,aneis,sai(){clearAll();allies.forEach(a=>a.g.removeFromParent());allies=[];decor.forEach(g=>g.removeFromParent());decor=[];W.clear();homes=[];tufos.forEach(m=>{m.removeFromParent();m.geometry.dispose();m.dispose()});tufos=[];ship.visible=false;trails.forEach(t=>t.m.visible=false);aims.forEach(m=>m.visible=false)}});
 setWorld(MISSIONS[0]);screen('title');
 /* uma nova versão da página devolve a missão em andamento */
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S.run==='camp'&&['play','pause','over'].includes(S.mode)?{id:S.Z.id}:{});
 const back=d=>{if(d?.id&&store.open.includes(d.id)){sel=d.id;screen('map')}};if(hot?.ready)hot.ready(back);else back(hot?.data);
 let prev=performance.now(),slow=0,frames=0;
-function frame(n){requestAnimationFrame(frame);const raw=Math.max(0,(n-prev)/1000),dt=Math.min(.033,raw);prev=n;if(S.mode==='play'&&store.gfx==='auto'&&Gx.high&&raw<.5){slow=raw>.03?slow+1:Math.max(0,slow-.5);if(slow>75){slow=0;if(Gx.nit>.7)Gx.nit=.66;else{Gx.high=false;big('Gráficos leves ativados')}}}
- const full=cur==='map'||cur==='shop',hid=full&&!$('panel').hidden;if(S.mode!=='pause'&&!hid)tick(dt);music();if(!hid)Gx.render()}
+function frame(n){requestAnimationFrame(frame);const raw=Math.max(0,(n-prev)/1000),dt=Math.min(.033,raw);prev=n;if((S.mode==='play'||S.mode==='rpg')&&store.gfx==='auto'&&Gx.high&&raw<.5){slow=raw>.03?slow+1:Math.max(0,slow-.5);if(slow>75){slow=0;if(Gx.nit>.7)Gx.nit=.66;else{Gx.high=false;big('Gráficos leves ativados')}}}
+ const full=cur==='map'||cur==='shop',hid=full&&!$('panel').hidden;if(S.mode==='rpg')RP.tick(dt);else if(S.mode!=='pause'&&S.mode!=='rpgm'&&!hid)tick(dt);music();if(!hid)Gx.render()}
 requestAnimationFrame(frame);
-window.andorinha={S,pos,tgt,K,tick,store,begin,Gx,W,lockOn,spin,boss,foes:()=>foes,homes:()=>homes,objs:()=>objs,waves:()=>waves,beams:()=>beams,mouse:()=>ptr='mouse'};
+window.andorinha={RP,S,pos,tgt,K,tick,store,begin,Gx,W,lockOn,spin,boss,foes:()=>foes,homes:()=>homes,objs:()=>objs,waves:()=>waves,beams:()=>beams,mouse:()=>ptr='mouse'};
 }
