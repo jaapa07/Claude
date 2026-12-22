@@ -85,8 +85,8 @@ def pose(t):
     medo=ease(t,T1-1.3,T1-.9)*(1-ease(t,T1+1.75,T1+2.0));ali=ease(t,T1+1.75,T1+2.05)*(1-ease(t,T2-.02,T2+.1));pan=ease(t,T2,T2+.12);tr=math.sin(t*58)*(medo*.8+pan)
     OB.location=(.012*tr,0,.34-.05*ali+.02*math.sin(t*3));OB.rotation_euler=(0,R(9*medo+13*pan-3*ali),R(1.5*tr));e=1+.05*medo+.1*pan-.05*ali+.05*bump(t,T1+1.8,T1+2.3);OB.scale=(1/math.sqrt(e),1/math.sqrt(e),e)
     lid=-55+0*medo;lid=lid+125*ali;pis=1 if (t%2.1)<.12 and medo<.1 and ali<.1 else 0
-    olha=-34 if medo>.3 or pan>.2 else (18*math.sin(t*1.7))
-    for y in EY:y['lid'].rotation_euler=(R(lid+(80-lid)*pis),0,0);y['pv'].rotation_euler=(R(-14*medo-26*pan),0,R(olha));y['pv'].scale=(1-.35*max(medo*.7,pan),)*3
+    olha=-21 if medo>.3 or pan>.2 else (18*math.sin(t*1.7))
+    for y in EY:y['lid'].rotation_euler=(R(lid+(80-lid)*pis),0,0);y['pv'].rotation_euler=(R(-8*medo-13*pan),0,R(olha));k_=1-.35*max(medo*.7,pan);y['pv'].scale=(k_,1,k_)
     MO.scale=(.9-.1*medo+.35*ali,1,.14+.75*medo*(.6+.4*abs(math.sin(t*30)))+1.1*pan-.05*ali)
     for s,b in zip((-1,1),BRA):b.rotation_euler=(0,R(-s*(8+92*medo+120*pan-35*ali*0)),0)
     for i_,o in enumerate(SU):u=(t*1.5+i_/3)%1;o.hide_render=mor or medo<.4;o.location=((-1,1,.6)[i_]*(.3+.3*u),-.15,.95+.35*u-.6*u*u)
