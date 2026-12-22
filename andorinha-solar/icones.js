@@ -2,6 +2,7 @@
 /* Ícones dos menus e dos botões de toque, desenhados numa grade de 24. */
 const ICO=(()=>{const f=d=>`<path d="${d}" fill="currentColor"/>`,l=(d,w=2.4)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,c=(x,y,r,w)=>w?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`;
 const I={
+moeda:c(12,12,9,2.4)+f('M12 6.500l1.700 3.500 3.800.5-2.800 2.700.7 3.800-3.400-1.800-3.400 1.800.7-3.800-2.800-2.700 3.800-.5z'),troca:l('M4 8h13M13.500 4L18 8l-4.500 4M20 16H7M10.500 12L6 16l4.500 4',2.5),
 voar:f('M2.500 11.500C7 10 9.500 7 11 3l2 6 8.500-1.500C19 10.500 16.500 12.500 14 13.500l2 7.500-3.800-3-2.700 3-.3-6.500C6.500 14.500 4 13.500 2.500 11.500z'),
 pe:c(13.5,4,2.1)+l('M8.500 10.500l4-2.500 2.500 1 1 3 3 1.500M12.500 8.500l-1.500 5 3 2.500.5 5M11 13.500l-1.500 3.500L6.500 20.500',2.5),
 oficina:f('M21.300 6.800a5.600 5.600 0 01-7.500 5.300l-7.600 7.600a2.300 2.300 0 01-3.300-3.300L10.500 9A5.600 5.600 0 0117.300 2.300L14 5.600l.8 3.600 3.600.8z'),
