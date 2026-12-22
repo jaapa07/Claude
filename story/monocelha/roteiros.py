@@ -117,7 +117,7 @@ teo|Porca engasgada, *um*. Monstro, _zero_.|porca monstro
 arvore|O amigo de vocês está no castelo. Gritando. Há _seis_ _horas_.|amigo castelo
 breno|EU QUERO A MINHA _MÃE_!|quero mãe|Eu quero a minha mãe!
 narradora|Mas, quando ninguém olhava, Breno tocou na própria testa… e sentiu um _pelinho_ crescendo.|testa crescendo'''
-E[4]='''narradora|Prisão do Castelo Liso. Nenhum _pelo_ entra. Nenhum _pelo_ sai.|prisão castelo
+E[4]='''narradora|Prisão do Castelo Liso. Nenhum _pelo_ entra… e nenhum _pelo_ sai.|prisão castelo
 breno|Moça, por favor. Me empresta uma _pinça_. É urgente!|favor urgente
 pinca|Que estranho. Nenhum prisioneiro pede _isso_.|estranho prisioneiro
 breno|É que eu tenho… *alergia*! A pelo!|alergia
@@ -133,7 +133,7 @@ breno|Porque enquanto riam de você… ninguém olhava pra _mim_.|enquanto ningu
 narradora|Todo mundo ficou em silêncio. Até o Celso. Por *três* segundos.|silêncio segundos
 celso|Eu tenho _MUITA_ coisa pra falar pra esse garoto!|coisa garoto|Eu tenho muita coisa pra falar pra esse garoto!
 teo|Agora não, *Celso*.|agora
-pinca|Que cena linda. Vou arrancar os _dois_ de uma vez!|cena arrancar
+pinca|Mas que cena linda! Vou arrancar os _dois_ de uma vez!|cena arrancar
 celso|Cuidado! As _Pinças_ _Gêmeas_!|cuidado
 teo|*Franzida!* *Desconfiada!* Ela corta tudo!|corta
 pinca|Eu já depilei _rei_, menino!|menino
