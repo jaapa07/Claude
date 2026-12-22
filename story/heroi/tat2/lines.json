@@ -158,14 +158,15 @@
   },
   {
    "voice": "bento",
-   "text": "Você é a segunda fera? Você é pequenininha.",
+   "text": "Você é a fera daqui? Mas você é pequenininha.",
    "key": {
     "pequenininha": "red"
    },
    "must": [
-    "segunda"
+    "fera",
+    "daqui"
    ],
-   "say": "Você é a segunda fera? Você é pequenininha."
+   "say": "Você é a fera daqui? Mas você é pequenininha."
   },
   {
    "voice": "andorinha",
@@ -318,23 +319,24 @@
   },
   {
    "voice": "bento",
-   "text": "Íris, quantos são?",
+   "text": "Íris, são quantos monstros?",
    "key": {},
    "must": [
-    "quantos"
+    "quantos",
+    "monstros"
    ],
-   "say": "Íris, quantos são?"
+   "say": "Íris, são quantos monstros?"
   },
   {
    "voice": "iris",
-   "text": "Uns cem.",
+   "text": "Eu acho que são cem.",
    "key": {
     "cem": "yellow"
    },
    "must": [
-    "uns"
+    "acho"
    ],
-   "say": "Uns cem.",
+   "say": "Eu acho que são cem.",
    "pause": 1.2
   },
   {

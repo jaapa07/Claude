@@ -54,7 +54,7 @@ iris|*Íris*. Caçadora de marcas. E obrigada pelo _sanduíche_.|marcas obrigada
 bento|Que sanduíche? Ei! O meu _sanduíche_!|sanduíche
 tigre|Ela levou a nossa comida. Isso é _guerra_.|comida guerra
 andorinha|Atrasados! Atrasados! Todo mundo sempre *atrasado*!|mundo
-bento|Você é a segunda fera? Você é _pequenininha_.|segunda
+bento|Você é a fera daqui? Mas você é _pequenininha_.|fera daqui
 andorinha|E você é lerdo! Quer a minha marca? Então me *alcança*!|marca
 narradora|Primeira tentativa.|tentativa||1.0
 narradora|Décima tentativa.|tentativa||1.0
@@ -68,8 +68,8 @@ bento|Asa… da *ANDORINHA*!|asa|Asa da Andorinha!|1.7
 iris|Cadê ele?|ele
 bento|Atrás de você. _Devolve_ o sanduíche.|sanduíche
 rabisco|Parados aí! Em nome do _Barão_!|parados nome
-bento|Íris, quantos são?|quantos
-iris|Uns *cem*.|uns||1.2
+bento|Íris, são quantos monstros?|quantos monstros
+iris|Eu acho que são *cem*.|acho||1.2
 bento|_Eram._|eram|Eram.|.4
 iris|Tá bom. Isso foi *legal*.|legal
 bento|Então vamos logo que falta muito e eu tô com pressa e eu não consigo _parar_ _de_ _falar_!|vamos pressa falar
