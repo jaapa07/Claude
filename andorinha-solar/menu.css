@@ -83,3 +83,6 @@
 .preco.moe,.saldo.moe{--c:#ffc23a}.saldo.moe .ic{color:#ffc23a}.tem{font-size:14px;opacity:.85}.rec.pe{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rec.pe .ic{width:18px;height:18px}
 @media(max-height:500px) and (orientation:landscape){#tut,#rtut{top:max(66px,20%);font-size:16px;padding:7px 14px 11px 8px;max-width:44vw}#rarma{font-size:12px;margin-top:3px;padding:4px 8px}}
 @media(max-width:600px){#tut,#rtut{font-size:16px;width:max-content;top:26%}}
+.ape{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 8px;border-radius:99px;background:#04202cd0;font-weight:800;font-size:14px}.ape .ic{width:17px;height:17px}.ape.ok{background:#5fe8c8;color:#04202c}
+#rhud:has(#rtut:not([hidden])) #robj{visibility:hidden}
+@media(max-height:500px) and (orientation:landscape){.ape{top:8px;right:8px;font-size:12px;padding:3px 9px 3px 6px}#rtut,#tut{max-width:52vw}}

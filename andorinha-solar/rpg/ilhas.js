@@ -124,16 +124,16 @@ Object.assign(recife,{quem:'breu',mapa:[104,146,78],areia:[226,196,142],chefeN:'
   chefe:'Quem pisou na minha areia? Vou badalar você!',dica:'Atraia a investida para um pilar. Ele fica tonto e o núcleo abre.',f2:'Chega! Vou tocar o sino até a ilha afundar!',fim:'Que silêncio bom… Eu tinha esquecido como era.',
   concha0:'O barulho do sino espalhou minhas seis conchas cantoras. Você me ajuda a achar?',concha:'Elas brilham em cor-de-rosa.',conchaF:['As seis conchas! Você achou mesmo!','Fica com as Botas de Vento do meu irmão. Dá para rolar quase sem parar.'],
   caca:['Piloto, chega mais. O Ermitão banhou três máquinas a ouro com as minhas panelas!','Um siri no bosque, um pião na beira da trilha e um guarda nas ruínas. São duros na queda.','Derrube os três e eu divido o que sobrar com você.']},gente:[['breu',7,-15,.5],['nino',-9,14,2.2],['mare',-15.5,5,1.3]]});
-Object.assign(canion,{mapa:[150,104,82],areia:[214,158,122],chefeN:'Broca-Mãe',gente:[['jaci',7,-15,.5],['nino',-14,6,1.3]],
+Object.assign(canion,{quem:'jaci',mapa:[150,104,82],areia:[214,158,122],chefeN:'Broca-Mãe',gente:[['jaci',7,-15,.5],['nino',-14,6,1.3]],
  premio:{k:'lente',n:'Lente de Cristal',x:'15% mais dano de tiro.'},bau0:{k:'cantil',n:'Cantil Grande',x:'A fruta cura muito mais.'},pena:{k:'pena',n:'Pena de Luz',x:'Uma habilidade nova, agora.'},
- bonus:['Prisma no canhão','Seus tiros carregados se abrem em três.'],
+ bonus:['Prisma no canhão','A cada quatro disparos, um se abre em três.'],
  fala:{0:['Ei, asas! Cuidado onde pisa, esse chão canta.','A Broca-Mãe desafinou nossos três cristais mestres. Sem eles o cânion inteiro vai rachar.','Bata neles até achar o tom. Os sapos de cobre jogam bomba de longe: saia do círculo.'],
   1:'Três cristais, três notas. Siga os feixes de luz na mata.',2:'Ouviu? O cânion está cantando! A Lapidação Antiga abriu. Lá, os cristais repetem uma melodia: repita também.',3:'A Broca-Mãe cava embaixo de você. Quando ela emperrar na pedra, corra para as costas dela.',
   4:['Ela parou de cavar! Escuta: o cânion está inteiro.','Tome 200 de luz, 8 peças e este prisma. Encaixei no canhão da sua nave.'],5:'O cânion canta para você, asas. Quer mexer na nave?',tres:'As três notas! A Lapidação Antiga abriu.',
   chefe:'Grrrr… quem está batucando no meu teto?',dica:'Faça a Broca-Mãe emperrar num pilar e ataque o núcleo, nas costas.',f2:'Vou furar esta ilha até o outro lado!',fim:'Tão cansada… Posso dormir num buraco pequeno?',
   concha0:'A tremedeira espalhou seis geodos raros. Se achar, traz para mim?',concha:'Eles brilham como olho de peixe.',conchaF:['Seis geodos! A Jaci vai chorar de alegria.','Ela lapidou o maior deles para a sua pistola: Lente de Cristal.'],
   caca:['Vi três máquinas douradas andando por aqui. Ouro de verdade!','Uma voa na mata, uma joga bomba perto da trilha, uma guarda a lapidação.','Derruba as três que eu troco por coisa boa.']}});
-Object.assign(dunas,{mapa:[205,160,96],areia:[232,196,136],chefeN:'Carrilhão',gente:[['ponteiro',7,-15,.5],['nino',-14,6,1.3]],
+Object.assign(dunas,{quem:'ponteiro',mapa:[205,160,96],areia:[232,196,136],chefeN:'Carrilhão',gente:[['ponteiro',7,-15,.5],['nino',-14,6,1.3]],
  premio:{k:'corda',n:'Corda Extra',x:'A Asa Solar carrega 30% mais rápido.'},bau0:{k:'luva',n:'Luva de Latão',x:'A faca alcança mais longe.'},pena:{k:'pena',n:'Pena de Luz',x:'Uma habilidade nova, agora.'},
  bonus:['Ampulheta na nave','Uma vez por voo, o tempo volta quando você cairia.'],
  fala:{0:['Você está três minutos atrasado. Ou eu, trinta anos adiantado.','O Carrilhão parou meus relógios de sol. Sem hora, a areia não sabe para onde ir.','Dê corda nos três. E repare: as sinetas protegem as outras máquinas. Derrube a sineta primeiro.'],
@@ -142,7 +142,7 @@ Object.assign(dunas,{mapa:[205,160,96],areia:[232,196,136],chefeN:'Carrilhão',g
   chefe:'Ding! Dong! A sua hora chegou, passarinho.',dica:'Desvie dos ponteiros rolando. Depois de alguns golpes ele para para dar corda.',f2:'Vou adiantar o seu fim!',fim:'Tic… tac… enfim, uma folga.',
   concha0:'O Mestre perdeu seis engrenagens na areia. Se achar, traz para mim?',concha:'Elas giram sozinhas, dá para ver de longe.',conchaF:['Seis engrenagens! O Mestre fez uma corda nova com elas.','É para as suas asas. A luz enche bem mais depressa.'],
   caca:['Três máquinas douradas passaram correndo por aqui!','Um pião nas dunas, um sapo perto da trilha, um guarda no pátio.','Derruba as três que eu troco por coisa boa.']}});
-Object.assign(gelo,{mapa:[214,228,240],areia:[186,212,230],chefeN:'Mamute de Geada',gente:[['nevasca',7,-15,.5],['nino',-14,6,1.3]],
+Object.assign(gelo,{quem:'nevasca',mapa:[214,228,240],areia:[186,212,230],chefeN:'Mamute de Geada',gente:[['nevasca',7,-15,.5],['nino',-14,6,1.3]],
  premio:{k:'eterno',n:'Cachecol Eterno',x:'Uma vez por pouso, você levanta de novo.'},bau0:{k:'manto',n:'Manto de Lã',x:'Mais 25 de vida.'},pena:{k:'pena',n:'Pena de Luz',x:'Uma habilidade nova, agora.'},
  bonus:['Escudo de gelo','Um escudo que absorve um golpe e volta depois de um tempo.'],
  fala:{0:['Entre logo, vai congelar as penas!','O Mamute de Geada apagou os braseiros da vila. Se a noite chegar assim, ninguém acorda.','Reacenda os três. Aqui os guardas andam na frente e protegem quem atira. Dê a volta neles.'],
