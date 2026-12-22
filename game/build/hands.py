@@ -10,15 +10,15 @@ if len(sys.argv)>4 and sys.argv[4]=='look':
     for m in bpy.data.materials:
         m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; k=KIND.get(m.name,dict(col=(.05,.05,.045) if m.name=='glove' else (.10,.10,.07),rough=.8,metal=0)); b.inputs['Base Color'].default_value=(*k['col'],1); b.inputs['Roughness'].default_value=k['rough']; b.inputs['Metallic'].default_value=k['metal']
     for n,g in PART:
-        if n in('drone','rotor'):
-            for o in g: o.matrix_world=Matrix.Translation((3,0,0))@o.matrix_world
-    preview([((-.02,-.36,.19),(-.005,.6,.02),24),((.55,.1,.12),(0,.08,0),40),((-.6,.15,.1),(0,.1,0),40),((3.75,1.35,.35),(3,0,0),50)],W+'/look',760,500); sys.exit()
+        off=dict(gun=(9,0,0),mag=(9,0,0),sight=(9,0,0),drone=(3,0,0),rotor=(3,0,0),kami=(4.4,0,0),heavy=(6.2,0,0),barrel=(12,0,0),ammo=(12.6,0,0),med=(13.1,0,0),nade=(13.4,0,.06)).get(n,(0,0,0))
+        for o in g: o.matrix_world=Matrix.Translation(off)@o.matrix_world
+    preview([((-.62,.05,.16),(0,.07,0),32),((4.9,1.0,.35),(4.4,0,0),50),((7.6,2.0,.5),(6.2,0,-.05),50),((12.6,-2.1,.9),(12.65,0,.3),50)],W+'/look',760,500); sys.exit()
 
 # ================= materiais procedurais assados em atlas
 TX=os.path.abspath(sys.argv[4]); sc.render.engine='CYCLES'; sc.cycles.device='CPU'; sc.cycles.samples=12; sc.render.bake.margin=6
 IM={k:bpy.data.images.load(f'{TX}/{f}') for k,f in dict(gc='denim_fabric_06__baseColor.jpg',gn='denim_fabric_06__normalOpenGL.jpg',lc='brown_leather__baseColor.jpg',ln='brown_leather__normalOpenGL.jpg').items()}
 for k in('gn','ln'): IM[k].colorspace_settings.name='Non-Color'
-OUT={}
+OUT={}; which=sys.argv[5]
 def build(m):
     n=m.name; k=KIND.get(n); m.use_nodes=True; nt=m.node_tree; N=nt.nodes; L=nt.links; N.clear(); new=N.new
     def math_(op,a,b=None,c=None):
@@ -40,7 +40,7 @@ def build(m):
         v=tc
         if st: mp=new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=st; L.new(tc,mp.inputs[0]); v=mp.outputs[0]
         L.new(v,q.inputs['Vector']); return q.outputs[0]
-    S=.25 if n in('shell','orange','red') else 1
+    S=.25 if which in('drone','props') else 1
     geo=new('ShaderNodeNewGeometry'); bv=new('ShaderNodeBevel'); bv.samples=8; bv.inputs[0].default_value=.0016/S
     dt=new('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; L.new(bv.outputs[0],dt.inputs[0]); L.new(geo.outputs['Normal'],dt.inputs[1])
     edge=math_('MULTIPLY',math_('SUBTRACT',1,dt.outputs['Value']),7)
@@ -96,9 +96,8 @@ def atlas(name,parts,res):
             else: d['L'].new(d['col'] if ps=='c' else d['orm'],d['em'].inputs[0]); d['L'].new(d['em'].outputs[0],d['o'].inputs[0])
         bpy.ops.object.bake(type='NORMAL' if ps=='n' else 'EMIT',use_clear=True); im.filepath_raw=f'{W}/{name}_{ps}.png'; im.file_format='PNG'; im.save()
     print('ATLAS',name,[sum(len(p.vertices)-2 for p in o.data.polygons) for o in obs],flush=True); return obs
-P=dict(PART); A=[]
-which=sys.argv[5]
-JOBS=dict(gun=('gun','mag','sight'),drone=('drone','rotor'),arm=None)
+P=dict(PART)
+JOBS=dict(gun=('gun','mag','sight'),shot=('sgun','spump'),drone=('drone','rotor','kami','heavy'),props=('barrel','ammo','med','nade'),arm=None)
 if which=='arm': obs=atlas('arm',[('rarm',[rh,bpy.data.objects['rsleeve']]),('larm',[lh,bpy.data.objects['lsleeve']])],RES)
 else: obs=atlas(which,[(k,P[k]) for k in JOBS[which]],RES)
 mm=bpy.data.materials.new(which)

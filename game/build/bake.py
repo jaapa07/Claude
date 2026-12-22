@@ -73,5 +73,5 @@ else:
         if mode=='sky360': bpy.data.objects.remove(bpy.data.objects['sol'])
         cam.type='PANO'; cam.panorama_type='EQUIRECTANGULAR'; co.location=(0,-.5,2.4); co.rotation_euler=(math.pi/2,0,0); r.resolution_x=2*res; r.resolution_y=res; r.image_settings.file_format='HDR'; r.filepath=W+'/'+mode+'.hdr'; sc.view_settings.view_transform='Raw'
     else:
-        cam.lens=22; co.location=(-15.5,-1.5,1.7); co.rotation_euler=(math.pi/2-.02,0,-math.pi/2+.03); r.resolution_x=res; r.resolution_y=res*9//16; r.image_settings.file_format='PNG'; r.filepath=W+'/ref.png'; sc.view_settings.view_transform='AgX'; sc.view_settings.exposure=.3
+        cam.lens=20; co.location=(8.4,-2.4,1.7) if len(sys.argv)>6 else (-15.5,-1.5,1.7); co.rotation_euler=(math.pi/2-.02,0,(math.pi/2-.35) if len(sys.argv)>6 else -math.pi/2+.03); r.resolution_x=res; r.resolution_y=res*9//16; r.image_settings.file_format='PNG'; r.filepath=W+'/ref.png'; sc.view_settings.view_transform='AgX'; sc.view_settings.exposure=.3
     bpy.ops.render.render(write_still=True)

@@ -5,7 +5,7 @@ W=os.path.abspath(sys.argv[1]); random.seed(7); R=random.uniform
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 # material: tamanho do ladrilho em metros
-TILE=dict(floor=3.2,plaster=2.6,green=2.6,brick=1.5,concrete=2.6,roof=2.0,steel=2.0,rust=1.6,cgreen=2.4,cblue=2.4,wood=1.3,plate=.9,debris=1.1,paint=2.0,rubber=1,lamp=1,paper=1)
+TILE=dict(floor=3.2,plaster=2.6,green=2.6,brick=1.5,concrete=2.6,roof=2.0,steel=2.0,rust=1.6,cgreen=2.4,cblue=2.4,wood=1.3,plate=.9,debris=1.1,paint=2.0,rubber=1,lamp=1,paper=1,sign=1,leaf=1,card=.9,red=1)
 MATS={k:bpy.data.materials.new(k) for k in TILE}
 OBJ=[]; COL=[]
 def finish(bm,mat,loc=(0,0,0),rot=(0,0,0),grain=False,bevel=0,seg=1,smooth=False,uv=True):
@@ -153,7 +153,8 @@ box('steel',(-9.5,8.18,3.72),(17,.012,.18),bevel=0)
 # escada
 for k in range(13): box('plate',(.05+k*.27,9,3.5-k*.27),(.28,1.0,.035),bevel=.004)
 for y in(8.48,9.52): box('steel',(1.7,y,1.78),(4.9,.02,.24),rot=(0,math.pi/4,0),bevel=.004); pipe('steel',[(-.9,y,4.7),(-.1,y,4.7),(3.5,y,1.05),(3.5,y,0)],.022,8)
-COL.append([1.8,9,1.6,1.8,.55,1.6,0])
+RAMP=[[-.08,3.5,3.62,0,8.45,9.55]]   # x0,x1,z0,z1,y0,y1
+COL.append([-9.05,9,3.6,9.05,.86,.02,0]); COL.append([-9.45,8.18,4.2,8.55,.03,.6,0])
 # ---- tubulação e dutos
 for k,(z,r,m) in enumerate(((5.95,.13,'rust'),(6.3,.07,'paint'),(6.5,.05,'steel'))): pipe(m,[(-18,9.6-r,z),(5+k*.3,9.6-r,z),(5+k*.3,9.6-r,.0)],r,16)
 for x in(-16,-13,-10,-7.4,-4.5,-1.5,1.5,4): box('steel',(x,9.55,6.2),(.04,.5,.9),bevel=.004)
@@ -233,13 +234,13 @@ def jersey(c,yaw,L=2.2):
     finish(bm,'concrete',c,(0,0,yaw),bevel=.022,seg=2); COL.append([c[0],c[1],.43,L/2,.22,.43,yaw])
 for a in(((-12.2,-1.4,0),1.45),((-5.2,-.6,0),1.7),((1.2,1.6,0),1.25),((8.2,-1.6,0),1.75),((-2.2,-6.2,0),.1),((8.6,2.0,0),.2)): jersey(*a)
 # ---- máquina (prensa) no lado norte-leste, painel elétrico, carretel
-k=len(OBJ); M=Matrix.Translation((5.2,7.6,0))
+k=len(OBJ); M=Matrix.Translation((6.3,7.7,0))
 for a in((0,0,.2,2.4,1.5,.4),(-.85,0,1.4,.5,1.2,2.0),(.85,0,1.4,.5,1.2,2.0),(0,0,2.55,2.3,1.3,.5),(0,-.1,.62,1.1,1.0,.45)): box('cgreen',a[:3],a[3:],bevel=.03,seg=2)
 lathe('steel',[(0,0),(.2,0),(.2,.95),(.3,.95),(.3,1.1),(0,1.1)],(0,-.1,1.25)); lathe('rust',[(0,0),(.42,0),(.42,.14),(.36,.14),(.36,.05),(.1,.05),(.1,.2),(0,.2)],(-1.1,0,2.0),(0,-math.pi/2,0),36)
 box('paint',(.85,-.63,1.5),(.34,.08,.5),bevel=.015)
 for i in range(3): lathe('rust',[(0,0),(.025,0),(.025,.03),(0,.03)],(.75+i*.1,-.67,1.62),(math.pi/2,0,0),12)
 for o in OBJ[k:]: o.matrix_world=M@o.matrix_world
-COL.append([5.2,7.6,1.4,1.2,.75,1.4,0])
+COL.append([6.3,7.7,1.4,1.2,.75,1.4,0])
 for x in(-7.6,-6.9): box('paint',(x,9.78,1.5),(.66,.4,1.7),bevel=.012); box('steel',(x+.24,9.57,1.5),(.03,.03,.14),bevel=.004); [box('paint',(x,9.572,1.0+i*.05),(.4,.012,.02),bevel=0) for i in range(5)]
 def reel(c,rot,yaw=0):
     j=len(OBJ); M=Matrix.Translation(c)@Euler((rot,0,yaw)).to_matrix().to_4x4()
@@ -283,6 +284,56 @@ for i,(x,y) in enumerate([(-15,-3),(-15,4),(-9,-3),(-9,4),(-3,-3),(-3,4),(3,-3),
 for x in(-14,-8,-2): box('paint',(x,9,3.42),(1.25,.16,.06)); lathe('lamp',[(0,-.58),(.018,-.58),(.018,.58),(0,.58)],(x,9,3.37),(0,math.pi/2,0),12)
 for a,b,s in(((-18,-5,7),(-12,-2,7.2),1.2),((-12,-2,7.2),(-6,-4,7.2),1.6),((0,3,7.2),(6,6,7.2),1.4),((6,6,7.2),(12,1,7.2),1.7),((-6,7,7.2),(0,3,7.2),1.0)):
     pipe('rubber',[(a[0]+(b[0]-a[0])*t/16,a[1]+(b[1]-a[1])*t/16,a[2]+(b[2]-a[2])*t/16-s*4*(t/16)*(1-t/16)) for t in range(17)],.018,8)
+
+# ---- detalhes: prateleiras, bancada, placas, folhas, papelão, pátio
+def rack(c,yaw,L=2.6,D=.6,H_=2.5):
+    j=len(OBJ); M=Matrix.Translation(c)@Matrix.Rotation(yaw,4,'Z')
+    for x in(-L/2,L/2):
+        for y in(-D/2,D/2): box('cblue',(x,y,H_/2),(.06,.06,H_),bevel=.004)
+        for k in range(5): box('cblue',(x,0,.25+k*.5),(.03,math.hypot(D,.45),.03),rot=(math.atan2(.45 if k%2 else -.45,D),0,0),bevel=0)
+    for z in(.2,1.0,1.8):
+        for y in(-D/2,D/2): box('paint',(0,y,z),(L,.045,.1),bevel=.004)
+        for i in range(7): box('wood',(-L/2+.2+i*(L-.4)/6,0,z+.06),(.3,D-.02,.02),grain=True,bevel=.002)
+        x=-L/2+.25
+        while x<L/2-.3:
+            w=R(.25,.5); h=R(.18,.46); k=random.random()
+            if k<.6: box('card',(x+w/2,R(-.05,.05),z+.071+h/2),(w,R(.32,.46),h),rot=(0,0,R(-.12,.12)),bevel=.006); 
+            elif k<.8: lathe(random.choice(('rust','cgreen','paint')),[(0,0),(.11,0),(.11,.24),(.1,.26),(0,.26)],(x+.14,R(-.08,.08),z+.07),n=20); w=.28
+            x+=w+R(.03,.22)
+    for o in OBJ[j:]: o.matrix_world=M@o.matrix_world
+    COL.append([c[0],c[1],H_/2,L/2,D/2+.05,H_/2,yaw])
+rack((-9,-9.45,0),0); rack((3.4+5.2,-9.5,0),0,2.4); rack((-17.55,7.2,0),math.pi/2,2.4)
+# bancada com torno e ferramentas
+j=len(OBJ); M=Matrix.Translation((-14.6,9.35,0))
+box('wood',(0,0,.86),(2.2,.75,.07),grain=True,bevel=.008); [box('steel',(x,y,.41),(.07,.07,.82),bevel=.004) for x in(-1,1) for y in(-.3,.3)]; box('wood',(0,0,.25),(2.1,.65,.03),grain=True)
+box('steel',(-.7,-.2,.99),(.16,.3,.18),bevel=.02); box('steel',(-.7,-.4,1.02),(.2,.05,.1),bevel=.008); pipe('steel',[(-.86,-.5,1.0),(-.54,-.5,1.0)],.009,8); box('cgreen',(.55,.1,.99),(.45,.24,.2),bevel=.02); pipe('steel',[(.4,.1,1.1),(.4,.1,1.16),(.7,.1,1.16),(.7,.1,1.1)],.01,8)
+for i in range(7): box('steel',(-.2+i*.1,R(-.25,0),.905),(R(.016,.03),R(.14,.26),.014),rot=(0,0,R(-.6,.6)),bevel=.003)
+for o in OBJ[j:]: o.matrix_world=M@o.matrix_world
+COL.append([-14.6,9.35,.45,1.1,.4,.45,0])
+# extintores
+for x,y,s in((-5.55,-9.6,1),(12.45,-9.6,1),(-11.55,9.6,-1)):
+    lathe('red',[(0,0),(.075,0),(.08,.02),(.08,.42),(.05,.49),(.025,.5),(.025,.55),(0,.55)],(x,y,.75),n=24); box('steel',(x,y+s*.03,1.32),(.05,.12,.04),bevel=.005); pipe('rubber',[(x,y+s*.06,1.3),(x+.09,y+s*.08,1.2),(x+.09,y+s*.03,.9)],.011,8)
+# placas: atlas de 4x2
+def sign(i,c,w,h,axis):   # axis: normal da placa
+    n=Vector(axis); u=Vector((0,0,1)).cross(n); bm=bmesh.new(); l=bm.loops.layers.uv.new('UV0'); a,b=(i%4)/4,1-(i//4+1)/2
+    P=[(-1,-1),(1,-1),(1,1),(-1,1)]; V_=[bm.verts.new(Vector(c)+u*(x*w/2)+Vector((0,0,1))*(y*h/2)+n*.012) for x,y in P]; f=bm.faces.new(V_)
+    for lp,(x,y) in zip(f.loops,P): lp[l].uv=(a+(.005+.99*(x+1)/2)/4,b+(.005+.99*(y+1)/2)/2)
+    finish(bm,'sign',uv=False)
+for a in((0,(-12,-9.44+.0,2.9),.5,.7,(0,1,0)),(1,(-7.25,9.575,1.75),.36,.36,(0,-1,0)),(2,(6,9.44,2.9),.5,.7,(0,-1,0)),(3,(-17.985,-4.6,2.5),.8,.45,(1,0,0)),(4,(-5.55,-9.95,1.75),.3,.42,(0,1,0)),(4,(12.45,-9.95,1.75),.3,.42,(0,1,0)),(5,(-17.985,1.6,3.6),3.0,1.5,(1,0,0)),(6,(17.985,-6.2,3.4),2.6,1.3,(-1,0,0)),(7,(0,-9.44,2.9),.5,.7,(0,1,0)),(7,(12,9.44,2.9),.5,.7,(0,-1,0))): sign(*a)
+# folhas secas trazidas pelo vento, mais densas perto do portão e das janelas
+for i in range(420):
+    if i<200: x=18-abs(random.gauss(0,3.4)); y=1+random.gauss(0,2.4)
+    elif i<330: x=R(-17,17); y=-9.7+abs(random.gauss(0,1.1))
+    else: x=R(-17,17); y=R(-9,9)
+    bm=bmesh.new(); w=R(.018,.035); L=w*R(1.4,2); k=R(.004,.022); Q=[bm.verts.new(v) for v in((0,-L,k*.4),(w,-.1*L,k),(0,0,0),(-w,-.1*L,k),(0,L,k*.7))]
+    bm.faces.new((Q[0],Q[1],Q[2])); bm.faces.new((Q[0],Q[2],Q[3])); bm.faces.new((Q[1],Q[4],Q[2])); bm.faces.new((Q[2],Q[4],Q[3])); finish(bm,'leaf',(x,max(-9.8,min(9.8,y)),.004),(R(-.12,.12),R(-.12,.12),R(0,6.28)))
+for c,s,r in(((13.6,-.3,.0),(.6,.45,.4),.3),((-10.6,-4.6,0),(.5,.4,.35),-.4),((-3.6,-9.3,0),(.6,.5,.45),.1),((16.9,5.2,0),(.55,.5,.4),.8)): box('card',(c[0],c[1],s[2]/2),s,rot=(0,0,r),bevel=.008); COL.append([c[0],c[1],s[2]/2,s[0]/2,s[1]/2,s[2]/2,r])
+# pátio: muro, prédio, pilha de contêineres, poste
+box('plaster',(33,0,1.3),(.3,40,2.6)); box('concrete',(33,0,2.65),(.45,40,.12)); box('brick',(41,6,5),(9,17,10)); box('concrete',(36.4,6,10.1),(.5,17.4,.4))
+for y in range(5):
+    for z in(3.2,7): box('steel',(36.47,-.5+y*3.2,z),(.06,1.7,2.1),bevel=0)
+container('cgreen',(27.5,-6.2,0),1.5); container('cblue',(27.7,-6.0,2.6),1.56); container('cblue',(25.6,8.8,0),.3); COL[-3:]=[]
+lathe('steel',[(.09,0),(.09,.4),(.06,.5),(.05,7.5),(0,7.5)],(23,5.2,0),n=16); pipe('steel',[(23,5.2,7.4),(22.6,5.2,7.7),(21.6,5.2,7.7)],.035,10)
 # ---- junta tudo e abre a UV do lightmap
 dg=bpy.context.evaluated_depsgraph_get()
 bpy.ops.object.select_all(action='SELECT'); bpy.context.view_layer.objects.active=OBJ[0]
@@ -310,6 +361,6 @@ bpy.ops.uv.pack_islands(shape_method='AABB',scale=True,rotate=True,margin_method
 bpy.ops.object.mode_set(mode='OBJECT')
 tri=sum(len(p.vertices)-2 for p in me.polygons)
 print('TRIS',tri,[l.name for l in me.uv_layers])
-json.dump(dict(col=COL,lamps=LAMPS,glass=GL),open(W+'/col.json','w'))
+json.dump(dict(col=COL,ramp=RAMP,lamps=LAMPS,glass=GL),open(W+'/col.json','w'))
 bpy.ops.wm.save_as_mainfile(filepath=W+'/level.blend')
 bpy.ops.export_scene.gltf(filepath=W+'/level.glb',export_format='GLB',use_selection=True,export_materials='EXPORT',export_yup=True)
