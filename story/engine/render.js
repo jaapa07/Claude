@@ -38,7 +38,7 @@ const TYPES = { '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javasc
   const total = await page.evaluate('window.TOTAL');
   const chunks = await page.evaluate('(window.CHUNKS || []).map(c => (c.words || []).map(w => String(w.w || w)))');
   const strip = s => s.toLowerCase().replace(/^[.,!?;:"'…]+|[.,!?;:"'…]+$/g, '');
-  const bad = chunks.filter(c => c.length && (FUNC.has(strip(c[c.length - 1])) || (c.length === 1 && PART.has(c[0].toLowerCase())))).map(c => c.join(' '));
+  const bad = chunks.filter(c => c.length && !/[.!?…]$/.test(c[c.length - 1]) && (FUNC.has(strip(c[c.length - 1])) || (c.length === 1 && PART.has(c[0].toLowerCase())))).map(c => c.join(' '));
   if (!chunks.length) console.log("CAPTION CHECK: the page has no window.CHUNKS");
   else if (bad.length && at === null && !a.includes('--force')) { console.log('CAPTION CHUNK FAIL: ' + bad.slice(0, 10).join(' | ')); process.exit(1); }
   else console.log(`caption chunks: ${chunks.length}, ${bad.length} ending on a function word${bad.length ? ': ' + bad.join(' | ') : ''}`);
