@@ -7315,6 +7315,25 @@ func run_revanche() -> void:
 	await shot("rev_salao")
 	check("Salão: um pedestal por guardião, sem ondas de inimigos comuns", ["cervo", "ferreiro", "bruxa", "cavaleiro", "rei"].all(func(i): return ent_by_id("eco_" + i) != null) and W.enemies().is_empty())
 	check("Salão: a segunda sala começa trancada", door_closed_at(18, 27) and door_closed_at(18, 14) and door_closed_at(32, 6))
+	# --fotos=cervo,rei: só fotografa essas lutas (xvfb) e termina
+	for a: String in args:
+		if a.begins_with("--fotos="):
+			W.show_deco = true
+			Game.god_mode = true
+			for id in a.trim_prefix("--fotos=").split(","):
+				await Revanche.iniciar(W, id)
+				await advance_dialogs()
+				await rev_despertar(id)
+				for k in 5:
+					await secs(1.6)
+					var alvo: Node2D = find_boss(id)
+					if alvo:
+						P.global_position = alvo.global_position + Vector2(-46, 40)
+						await frames(4)
+					await shot("luta_%s_%d" % [id, k])
+				await Revanche.sair(W)
+				await frames(20)
+			return
 	var foto := rev_foto()
 	# ---- as cinco arenas carregam limpas, com as peças da luta
 	for id in Revanche.ecos():
