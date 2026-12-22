@@ -6466,6 +6466,8 @@ func run_anim() -> void:
 			best.take_damage(99999.0, P.global_position, {"src": "heroi", "knock": 60.0})
 			for f in 20:
 				await frames(3)
+				if not is_instance_valid(best):
+					break
 				await shot_at("endie_%02d" % f, best, 120, 80)
 	if part in ["all", "fx"]:
 		W.load_map("desfiladeiro")
