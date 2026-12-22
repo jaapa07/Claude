@@ -1,0 +1,116 @@
+"""som.py EP_DIR TOTAL: narration.wav + timing.js + som.json -> mix.wav. Everything is synthesized here: wind that follows the story,
+taiko, koto and shakuhachi-like lead, string pads, brass-like swells. som.json: {"cenas":[{"at","tom"}], "vento":[[at,force]], "sfx":[...]}"""
+import json,re,sys,os,wave,subprocess
+import numpy as np
+from scipy.signal import butter,sosfilt,fftconvolve
+P,TOT=sys.argv[1],float(sys.argv[2]); SR=48000; N=int(TOT*SR); R=np.random.default_rng(3); t=np.arange(N)/SR
+T=json.loads(re.sub(r"^\s*window\.TIMING\s*=\s*|;\s*$","",open(P+'/timing.js').read().strip())); C=json.load(open(P+'/som.json'))
+nrm=lambda s:re.sub(r"[^\w]","",s.lower())
+def em(a):
+    if isinstance(a,(int,float)): return float(a)
+    m=re.match(r"([^@]+)@(\d+)\s*([+-]\s*[\d.]+)?$",a.strip()); l=T['lines'][int(m[2])]; o=float((m[3] or '0').replace(' ',''))
+    if m[1]=='ini': return l['start']+o
+    if m[1]=='fim': return l['end']+o
+    return next(w['s'] for w in l['words'] if nrm(w['w'])==nrm(m[1]))+o
+def bp(x,a,b,o=2): return sosfilt(butter(o,[a,b],'band',fs=SR,output='sos'),x)
+def lp(x,f,o=2): return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
+def poe(B,x,s,g=1.):
+    i=int(s*SR)
+    if i<0: x=x[-i:]; i=0
+    e=min(N,i+len(x))
+    if e>i: B[i:e]+=g*x[:e-i]
+n=lambda s:int(s*SR); tt=lambda s:np.arange(n(s))/SR; mid=lambda k:440*2**((k-69)/12)
+def taiko(v=1.,f=62,d=.55): x=tt(1.3); return v*(np.sin(2*np.pi*(f*x+18*(1-np.exp(-x*26))/26*2.2))*np.exp(-x/d*1.6)+.35*bp(R.standard_normal(len(x)),120,1600)*np.exp(-x*46))
+def clac(v=1.): x=tt(.16); return v*(np.sin(2*np.pi*1150*x)+.7*np.sin(2*np.pi*1730*x))*np.exp(-x*60)
+def koto(k,v=1.,d=1.4):                              # plucked string (Karplus-Strong)
+    f=mid(k); L=int(SR/f); b=R.uniform(-1,1,L); b=np.convolve(b,np.ones(3)/3,'same'); M=n(d); y=np.zeros(M+L); y[:L]=b; g=.996
+    for i in range(L,M,L): y[i:i+L]=g*.5*(y[i-L:i][:len(y[i:i+L])]+np.roll(y[i-L:i],1)[:len(y[i:i+L])])
+    return v*y[:M]*np.minimum(1,(M-np.arange(M))/n(.1))
+def flauta(k,d,v=1.,k0=None):                        # breathy bamboo flute
+    x=tt(d); f=mid(k)*(1+.006*np.sin(2*np.pi*5.1*x)*np.minimum(1,x/.5)); f=f*(2**(-(.8 if k0 is None else k-k0)/12*np.exp(-x*14))); ph=2*np.pi*np.cumsum(f)/SR; e=np.minimum(1,x/.07)*np.minimum(1,(d-x)/.18); br=bp(R.standard_normal(len(x)),mid(k)*.9,mid(k)*2.6)*.35
+    return v*e*(np.sin(ph)+.28*np.sin(2*ph)+.10*np.sin(3*ph)+br*(.5+.8*np.exp(-x*9)))
+def cordas(ks,d,v=1.,at=.8,br=1600):                 # string section: detuned saws, slow bow
+    x=tt(d); y=np.zeros(len(x))
+    for k in ks:
+        for q in (-.09,-.03,.04,.10): f=mid(k+q)*(1+.0025*np.sin(2*np.pi*(4.6+q*9)*x+q*70)); ph=np.cumsum(f)/SR+R.random(); y+=2*(ph%1)-1
+    return v*lp(y,br)*np.minimum(1,x/at)*np.minimum(1,(d-x)/min(at,d/3))/len(ks)/2
+def metal(ks,d,v=1.): x=tt(d); y=cordas(ks,d,1,.12,900+0); return v*np.tanh(y*2.2)*np.minimum(1,np.exp(-(x-.25)*.9))
+mus=np.zeros(N); ser=np.zeros(N); fx=np.zeros(N)
+cs=[(em(c['at']),c['tom']) for c in C['cenas']]+[(TOT,'fim')]
+# D minor pentatonic / in-sen colours
+ACV=[[50,57,62,65,69],[46,53,62,65,70],[53,57,60,65,72],[48,55,60,64,67]]; MEL=[(74,1.5),(77,.5),(79,1),(81,2),(79,.5),(77,.5),(74,2),(72,1),(74,1),(69,2)]
+for (a,m),(b,_) in zip(cs,cs[1:]):
+    D=b-a
+    if m=='vale':                                    # wonder: pads, flute melody, koto runs, soft drums
+        bt=60/96; k=0
+        while k*4*bt<D: poe(mus,cordas(ACV[k%4],min(4*bt+.8,D-k*4*bt+.4),.55),a+k*4*bt); [poe(mus,koto(ACV[k%4][[1,2,3,4,3,2,4,3][j]]+12,.30),a+k*4*bt+j*bt/2) for j in range(8) if k*4*bt+j*bt/2<D]; poe(mus,taiko(.35),a+k*4*bt) if k*4*bt<D else 0; k+=1
+        s=1*bt; i=0
+        while s<D-1: p,d=MEL[i%len(MEL)]; poe(mus,flauta(p,min(d*bt*1.25,D-s),.34),a+s); s+=d*bt; i+=1
+    if m=='calmo':
+        bt=60/84; s=0;i=0
+        while s<D-.3: poe(mus,koto([62,69,74,77,72,69,65,67][i%8],.42,1.8),a+s); s+=bt*(1 if i%3 else 1.5); i+=1
+        poe(mus,cordas([50,57,65],D+.4,.30,1.2,900),a)
+    if m=='silencio': pass
+    if m=='queda':                                   # dread and drive
+        x=tt(D+.5); poe(mus,.45*np.sin(2*np.pi*36.7*x)*(1+.3*np.sin(2*np.pi*.7*x))*np.minimum(1,x/1.5),a); bt=60/132; s=0;i=0
+        while s<D: poe(mus,taiko([1,.35,.5,.8,.35,.6][i%6]*.75,58 if i%3 else 50),a+s); s+=bt; i+=1
+        k=0
+        while k*3.2<D: poe(mus,cordas([[50,53,57],[49,53,58],[46,53,58],[45,52,57]][k%4],min(3.4,D-k*3.2+.3),.55,.25,1400),a+k*3.2); k+=1
+    if m=='abismo':
+        x=tt(D+1); y=sum(np.sin(2*np.pi*f*x+i)*(.6+.4*np.sin(2*np.pi*(.13+.07*i)*x)) for i,f in enumerate((36.7,55,58.3,77.8))); poe(mus,.32*y*np.minimum(1,x/.8)*np.minimum(1,(D+1-x)),a); poe(mus,cordas([62,63,69,70],D+.6,.26,1.6,2400),a); s=0
+        while s<D: poe(mus,taiko(.7,44,.9),a+s); s+=2.0
+    if m=='despertar':                               # the leaves remember: rises step by step
+        bt=60/120; s=0;i=0
+        while s<D: g=.25+.75*s/D; poe(mus,koto([62,65,69,74,77,81][i%6]+(12 if i%12>5 else 0),.42*g,1.),a+s); poe(mus,taiko(.55*g),a+s) if i%2==0 else 0; s+=bt/2; i+=1
+        x=np.linspace(0,1,n(D)); poe(mus,cordas([50,57,62,69],D,.75,D*.7,2200)*(.3+.7*x[:n(D)]),a)
+    if m=='golpe':                                   # shonen theme at full sail
+        bt=60/152; s=0;i=0; pd=[1,0,.5,.7,0,.6,.9,.5]
+        while s<D: poe(mus,taiko(.95*pd[i%8],56),a+s) if pd[i%8] else 0; poe(mus,clac(.12),a+s+bt/4); s+=bt/2; i+=1
+        k=0
+        while k*4*bt<D: q=ACV[[0,1,2,3][k%4]]; d=min(4*bt+.2,D-k*4*bt+.2); poe(mus,cordas(q,d,.85,.10,3200),a+k*4*bt); poe(mus,metal([q[0],q[1],q[2]],d,.38),a+k*4*bt); k+=1
+        s=0;i=0; HE=[(74,1),(77,1),(81,2),(79,.5),(81,.5),(84,1),(81,2),(77,1),(79,1),(74,3)]
+        while s<D-.2: p,d=HE[i%len(HE)]; poe(mus,flauta(p,min(d*bt*1.15,D-s),.42),a+s); poe(mus,cordas([p,p-12],min(d*bt*1.1,D-s),.42,.05,4200),a+s); s+=d*bt; i+=1
+    if m=='aurora':
+        poe(mus,cordas([53,60,65,69,72],D*.5+1,.62,1.2,2400),a); poe(mus,cordas([50,57,62,65,69],D*.5+1,.62,1.2,2400),a+D*.5); s=.2;i=0; bt=60/92
+        while s<D-1: p,d=[(77,2),(81,1),(84,2),(82,.5),(81,.5),(77,2),(79,2)][i%7]; poe(mus,flauta(p,min(d*bt*1.2,D-s),.36),a+s); s+=d*bt; i+=1
+        s=0;i=0
+        while s<D: poe(mus,koto([65,69,72,77,72,69][i%6]+12,.24),a+s); s+=bt/2;i+=1
+    if m=='misterio':
+        poe(mus,cordas([50,57,63],D+.3,.42,1.5,1100),a); poe(mus,cordas([75,74],D+.3,.12,2,3000),a); s=.3;i=0
+        while s<D: poe(mus,koto([74,75,69,63,62,57][i%6],.36,2.2),a+s); s+=.78; i+=1; poe(mus,taiko(.4,44,.9),a+s-.2) if i%3==0 else 0
+# room for the music
+ir=R.standard_normal(n(1.9))*np.exp(-tt(1.9)*3.0); ir=bp(ir,200,5200); ir/=np.sqrt((ir**2).sum()); mus=mus+.34*fftconvolve(mus,ir)[:N]
+# the wind itself: bands of noise whose strength is the wind of the story
+v=[(em(a),f) for a,f in C['vento']]; F=np.interp(t,[a for a,_ in v],[f for _,f in v]); q=np.interp(t,np.arange(0,TOT+2,.7),lp(R.standard_normal(int((TOT+2)/.7)+2),SR*.2)*.0+R.uniform(.45,1,len(np.arange(0,TOT+2,.7))) if 0 else R.uniform(.45,1,len(np.arange(0,TOT+2,.7)))); w=R.standard_normal(N)
+ser=.5*bp(w,140,520)*F*q+.22*bp(w,700,1700)*F**1.5*q**3+.05*bp(R.standard_normal(N),3000,7500)*F*q**2
+def efeito(k):
+    if k=='impacto': x=tt(2.6); return np.tanh(2.2*np.sin(2*np.pi*(38*x+60*(1-np.exp(-x*20))/20))*np.exp(-x*1.7)+1.3*lp(R.standard_normal(len(x)),2600)*np.exp(-x*7))
+    if k=='golpe': x=tt(.5); return bp(R.standard_normal(len(x)),500,5000)*np.sin(np.pi*np.minimum(1,x/.5))**3+.4*np.sin(2*np.pi*(900*x-700*x*x))*np.exp(-x*9)
+    if k=='rajada': x=tt(2.2); return bp(R.standard_normal(len(x)),250,2600)*np.sin(np.pi*x/2.2)**2
+    if k=='desmorona':
+        x=tt(3.6); y=lp(R.standard_normal(len(x)),220)*2.4*np.sin(np.pi*x/3.6)**.6; [y.__setitem__(slice(i,i+len(c)),y[i:i+len(c)]+c[:len(y[i:i+len(c)])]) for i,c in ((n(s),taiko(R.uniform(.3,.8),R.uniform(40,90),.3)) for s in R.uniform(0,2.4,16))]; return y
+    if k=='sino': x=tt(5.5); return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*d) for f,a,d in ((98,1,.7),(196.8,.6,.9),(262,.35,1.3),(415,.25,1.8),(610,.15,2.6)))
+    if k=='rugido': x=tt(2.4); f=58+16*np.sin(2*np.pi*2.6*x)+9*np.sin(2*np.pi*13*x); s=2*((np.cumsum(f)/SR)%1)-1; return np.tanh(3*bp(s+.5*R.standard_normal(len(x)),60,1100))*np.sin(np.pi*x/2.4)**.7*(1+.4*np.sin(2*np.pi*24*x))
+    if k=='portal': x=tt(3.2); return (np.sin(2*np.pi*(60*x+8*np.sin(2*np.pi*3*x)))+.6*np.sin(2*np.pi*(121*x+5*np.sin(2*np.pi*5*x)))+.5*bp(R.standard_normal(len(x)),300,1500))*np.sin(np.pi*x/3.2)
+    if k=='brilho': x=tt(2.4); return sum(np.sin(2*np.pi*mid(m)*x)*np.exp(-np.maximum(0,x-.09*i)*3)*(x>.09*i) for i,m in enumerate((86,89,93,98,101,105)))*.4
+    if k=='folha': x=tt(.12); return bp(R.standard_normal(len(x)),2500,8000)*np.exp(-x*40)
+    if k=='varre': x=tt(.42); return bp(R.standard_normal(len(x)),1500,6500)*np.sin(np.pi*x/.42)**2*(1+.5*np.sin(2*np.pi*40*x))
+    if k=='passos': y=np.zeros(n(2.4)); [y.__setitem__(slice(i,i+len(c)),y[i:i+len(c)]+c) for i,c in ((n(s),(lambda z:lp(R.standard_normal(len(z)),900)*np.exp(-z*38))(tt(.12))) for s in np.arange(0,2.2,.24))]; return y
+    if k=='racha': x=tt(1.1); return bp(R.standard_normal(len(x)),1800,9000)*(np.exp(-x*22)+.7*np.exp(-np.maximum(0,x-.13)*30)*(x>.13)+.5*np.exp(-np.maximum(0,x-.3)*20)*(x>.3))
+    if k=='suga': x=tt(2.6); return bp(R.standard_normal(len(x)),300,3200)*(x/2.6)**2.4
+    if k=='coracao': x=tt(.9); return np.sin(2*np.pi*46*x)*np.exp(-x*13)+.7*np.sin(2*np.pi*46*np.maximum(0,x-.27))*np.exp(-np.maximum(0,x-.27)*13)*(x>.27)
+    sys.exit('sfx? '+k)
+for c in C['sfx']: x=efeito(c['type']); poe(fx,x/np.abs(x).max(),em(c['at']),c.get('vol',.6))
+with wave.open(P+'/narration.wav') as f: assert f.getframerate()==SR,f.getframerate(); vo=np.frombuffer(f.readframes(f.getnframes()),np.int16).astype(float)/32768
+voz=np.zeros(N); voz[:min(N,len(vo))]=vo[:N]; e=np.sqrt(np.maximum(0,sosfilt(butter(1,3.5,'low',fs=SR,output='sos'),voz**2))); fala=np.clip(e/.035,0,1); fala=np.maximum(fala,np.roll(fala,-n(.12)))
+vr=np.sqrt((voz[np.abs(voz)>.01]**2).mean()); G=C.get('nivel',{}); mus/=np.sqrt((mus[mus!=0]**2).mean()); mus=np.tanh(mus*.42)/.42
+mix=voz+mus*vr*G.get('musica',.52)*(1-.62*fala)+ser/np.percentile(np.abs(ser),98)*vr*G.get('vento',.55)*(1-.45*fala)+fx*vr*G.get('fx',2.2)*(1-.30*fala); mix[-n(1.2):]*=np.linspace(1,0,n(1.2))**1.5
+mix/=max(1,np.abs(mix).max()/.97); st=np.stack([mix,mix],1); dl=n(.011); amb=(mus*vr*.13*(1-.5*fala)); st[dl:,0]+=amb[:-dl]; st[dl:,1]-=amb[:-dl]; st/=max(1,np.abs(st).max()/.98)
+raw=P+'/mix_raw.wav'
+with wave.open(raw,'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((st*32767).astype(np.int16).tobytes())
+def med(p): m=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr; return float(json.loads(m[m.rindex('{'):m.rindex('}')+1])['input_i'])
+g=-14-med(raw)
+for k in range(2):
+    if k: g+=-14-med(P+'/mix.wav')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',raw,'-af',f'volume={g:.2f}dB,alimiter=limit=0.84:level=false','-ar',str(SR),P+'/mix.wav'],check=True)
+os.remove(raw); sil=voz[np.abs(voz)<2]; print(f"mix {TOT:.2f}s {med(P+'/mix.wav'):.1f} LUFS; music under voice {20*np.log10(np.sqrt(((mus*vr*G.get('musica',.52)*(1-.62*fala))[fala>.9]**2).mean())/np.sqrt((voz[fala>.9]**2).mean())):.1f} dB")

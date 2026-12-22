@@ -10,7 +10,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const FUNC = new Set(("a an the to of at for from with by into onto under about after before until behind through and or but nor so if as than that this these those is are was were be been it its it's i i'm you you're they're he she we they me him her us them my your his our their who which what when where while because " +
   "o os as um uma uns umas de do da dos das em no na nos nas num numa pra pro pras pros para por pelo pela pelos pelas com sem e ou mas nem que se seu sua seus suas meu minha meus minhas teu tua nosso nossa ao aos à às lhe me te não já até sobre entre quando onde como porque mais muito").split(' '));
 const PART = new Set('in on up off out down back away over'.split(' '));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css' };
+const TYPES = { '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css' };
 
 (async () => {
   const a = process.argv.slice(2);

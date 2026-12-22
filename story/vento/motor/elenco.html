@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><canvas id="film" width="1800" height="1900"></canvas><script type="module">
+import * as E from './elenco.js'; const g=document.getElementById('film').getContext('2d');
+window.seek=t=>{ g.setTransform(1,0,0,1,0,0); g.fillStyle='#9cc8e0'; g.fillRect(0,0,1800,1900); const p=(x,y,s,f)=>{g.setTransform(s,0,0,s,x,y);f();}; p(330,330,.72,()=>E.busto(g,{t,v:1,boca:0,luz:'#fff0c0'})); p(930,330,.72,()=>E.busto(g,{t:t+.2,v:.15,boca:.9,grito:1,br:-1})); p(1500,330,.72,()=>E.busto(g,{t,v:.6,boca:.4,br:1,pequeno:1,suor:1}));
+p(200,1250,1.2,()=>E.costas(g,{t,v:1,vassoura:'chao'})); p(560,1250,1.2,()=>E.varre(g,{t,v:1})); p(980,1250,1.2,()=>E.corre(g,{t:t+.1})); p(1350,1250,1.2,()=>E.golpe(g,{t,k:0})); p(300,1800,1.2,()=>E.costas(g,{t,v:0,pronto:1,vassoura:'guarda'})); p(780,1800,1.2,()=>E.golpe(g,{t,k:1})); p(1400,1860,.42,()=>E.devorador(g,{t,boca:.6})); }; window.READY=true;
+</script>
