@@ -45,8 +45,8 @@ function Graficos(canvas){
   fragmentShader:HF+SKYF.replace('uCloud,uT,uDeep','uCloud,uDeep')+`uniform float uYaw,uLava,uSnow,uQual;uniform vec3 g1,g2,uFog,uL,uShip;uniform vec2 uFR;varying vec2 w;varying vec3 vp;
   void main(){float dist=length(vp-cameraPosition),near=exp(-dist*.012);float c=cos(uYaw),s=sin(uYaw);vec3 vd=normalize(vp-cameraPosition);vd=vec3(vd.x*c-vd.z*s,vd.y,vd.x*s+vd.z*c);
    float e=.35+dist*.012,h=hg(w),hx=hg(w+vec2(e,0)),hz=hg(w+vec2(0,e));vec3 n=normalize(vec3(h-hx,e,h-hz));vec3 col;
-   if(uWater>.5&&uLava<.5){vec2 q=w*.55;float t=uT*.9;vec2 r=vec2(fb(q+vec2(t,t*.4))-fb(q+vec2(t+.35,t*.4)),fb(q*1.1-vec2(t*.5,t))-fb(q*1.1-vec2(t*.5,t-.35)));n=normalize(n+vec3(r.x,0.,r.y)*(.35+near*1.5));
-    float lg=0.;if(uIlha.w>.5){/* ao longe as ondas viram média: sem manchas, com faixas largas de vento */lg=smoothstep(30.,170.,dist);vec3 nl=normalize(vec3((fb(w*vec2(.05,.16)+t*.12)-.5)*.16,1.,(fb(w*vec2(.045,.13)-t*.1+9.)-.5)*.2));n=normalize(mix(n,nl,lg*.93));}
+   if(uWater>.5&&uLava<.5){vec2 q=w*.55;float t=uT*.9;vec2 r=vec2(fb(q+vec2(t,t*.4))-fb(q+vec2(t+.35,t*.4)),fb(q*1.1-vec2(t*.5,t))-fb(q*1.1-vec2(t*.5,t-.35)));n=normalize(n+vec3(r.x,0.,r.y)*(.35+near*1.5)*(uIlha.w>.5?.42:1.));
+    float lg=0.;if(uIlha.w>.5){/* ao longe as ondas viram média: sem manchas, com faixas largas de vento */lg=smoothstep(16.,110.,dist);vec3 nl=normalize(vec3((fb(w*vec2(.05,.16)+t*.12)-.5)*.16,1.,(fb(w*vec2(.045,.13)-t*.1+9.)-.5)*.2));n=normalize(mix(n,nl,lg*.93));}
     float fr=.03+.97*pow(1.-max(dot(n,-vd),0.),5.);fr*=mix(1.,.5+.3*fb(w*vec2(.012,.045)+uT*.02),lg);vec3 rf=reflect(vd,n);rf.y=abs(rf.y);/* fundo visto por refração: bancos de areia e recife mudam com o ângulo */
     vec2 bp=w+vd.xz/max(-vd.y,.12)*2.6+n.xz*2.;float bk=0.,bt=.5,ca=0.;if(uQual>.5){bk=smoothstep(.42,.72,fb(bp*.055));bt=fb(bp*.42);ca=pow(1.-abs(ns(bp*.5+uT*.4)-ns(bp*.5-uT*.33+5.)),10.);}
     vec3 deep=mix(g1*.4,g2,clamp(h*.24+.3,0.,1.)*.55);deep=mix(deep,g2*(.75+bt*.55)+ca*.22*uL,bk*.75*near+bk*.2);col=deep*(.55+.6*max(dot(n,uDir),0.))*(.6+.4*uL);col=mix(col,skyBase(rf),clamp(fr,0.,.8));
@@ -55,7 +55,7 @@ function Graficos(canvas){
      vec2 rf2=vd.xz/max(-vd.y,.22)*.45*min(1.,near*1.4)+n.xz*.5;float fd=fundo(w+rf2),pr=max(h-fd,0.),raso=max(h-fundo(w),0.);float cs=pow(1.-abs(ns(w*.62+uT*.45)-ns(w*.62-uT*.38+5.)),9.)*smoothstep(0.,1.2,pr);
      vec3 ar=vec3(.80,.62,.40)*(.62+fb((w+rf2)*.7)*.6)*uL*(.62+cs*.7);vec3 tr=exp(-pr*vec3(.62,.17,.15));vec3 lag=mix(vec3(.02,.36,.36),vec3(.01,.15,.23),smoothstep(3.,9.,pr))*uL*.62;vec3 sob=ar*tr+lag*(1.-tr.r);
      if(lg>0.){/* reta de sol na água */float az=max(dot(normalize(vd.xz),normalize(uDir.xz)),0.);float ci=ns(w*vec2(.9,1.5)+vec2(uT*1.3,-uT*.9))*ns(w*vec2(1.7,.8)-vec2(uT,uT*.7));col+=uSun*(pow(az,90.)*(.22+smoothstep(.42,.62,ci)*1.5*exp(-dist*.004)))*lg;}
-     float pt=smoothstep(13.,5.,pr);vec3 rc=skyBase(rf);sob=mix(sob,rc,clamp(fr,0.,.75));sob+=uSun*(pow(sp,420.)*7.+pow(sp,50.)*.3);col=mix(col,sob,pt);
+     float pt=smoothstep(13.,5.,pr);vec3 rc=skyBase(rf);sob=mix(sob,mix(rc,vec3(.30,.55,.58)*uL,.35),clamp(fr,0.,.5));sob+=uSun*(pow(sp,420.)*7.+pow(sp,50.)*.3);col=mix(col,sob,pt);
      /* espuma: renda na beira e linhas que chegam com a onda */
      float rd=fb(w*1.15+vec2(uT*.07,-uT*.05)),rd2=ns(w*3.1+uT*.12);float b0=smoothstep(.34,.02,raso-rd*.22)*smoothstep(.34,.62,rd*.75+rd2*.35);float fz=fract(raso*.62+uT*.095+fb(w*.05)*.55);float li=smoothstep(.0,.05,fz)*smoothstep(.2,.05,fz)*smoothstep(3.1,.7,raso)*smoothstep(.36,.62,rd*.8+rd2*.3);
      col=mix(col,vec3(1.,.96,.9)*(.5+.5*uL),clamp(b0*.9+li*.75,0.,.92)*exp(-dist*.004));}}
