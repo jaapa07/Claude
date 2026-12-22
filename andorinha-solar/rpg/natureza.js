@@ -82,4 +82,11 @@ function solo(m){m.customProgramCacheKey=()=>'solo';m.onBeforeCompile=s=>{s.unif
  /* areia molhada: mais escura e lisa, com o limite que a onda deixou */
  float mare=-1.02+sin(uVt*.55)*.13+(ns(p*.25+uVt*.05)-.5)*.35;float mo=1.-smoothstep(mare+.12,mare+.55+n*.3,vPp.y);diffuseColor.rgb*=mix(1.,.52,mo);
  diffuseColor.rgb*=.9+.2*n;`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=mix(roughnessFactor,.16,mo*.85);').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+RELEVO.replace('clamp(length(fwidth(vPp))*.8,.012,.2)','clamp(length(fwidth(vPp))*.8,.02,.35)').replace('vec3 pn=normalize(nw-gr','gr*=1.-mo*.8;vec3 pn=normalize(nw-gr'))};return m}
-return{uV,texturas,folhagem,profund,flamboyant,coqueiro,capim,pedraGeo,mineral,solo,get tufo(){return tufo},get flor(){return flor},get palma(){return palma}}})();
+/* o que fica entre a lente e o piloto (ou o chefe) se desfaz em pontos */
+uV.uTela={value:new T.Vector2(1,1)};uV.uVe={value:new T.Vector4(0,0,0,0)};uV.uVe2={value:new T.Vector4(0,0,0,0)};
+const DIS=`{float dz=1./gl_FragCoord.w;vec2 sp=gl_FragCoord.xy/uTela.y;float k=1.-smoothstep(3.2,5.6,dz);
+ if(uVe.w>0.)k=max(k,(1.-smoothstep(uVe.w,uVe.w*1.9,length((sp-uVe.xy)*vec2(1.,.72))))*step(dz,uVe.z-1.2));
+ if(uVe2.w>0.)k=max(k,(1.-smoothstep(uVe2.w,uVe2.w*1.6,length(sp-uVe2.xy)))*step(dz,uVe2.z-4.));
+ if(k>.01){float d=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(d<k*1.02)discard;}}`;
+function desfaz(m){if(m.userData.desfaz)return;m.userData.desfaz=1;const f=m.onBeforeCompile,c=m.customProgramCacheKey.call(m);m.customProgramCacheKey=()=>'des'+c;m.onBeforeCompile=(s,r)=>{f.call(m,s,r);Object.assign(s.uniforms,{uTela:uV.uTela,uVe:uV.uVe,uVe2:uV.uVe2});s.fragmentShader='uniform vec2 uTela;uniform vec4 uVe,uVe2;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+DIS)};m.needsUpdate=true}
+return{desfaz,uV,texturas,folhagem,profund,flamboyant,coqueiro,capim,pedraGeo,mineral,solo,get tufo(){return tufo},get flor(){return flor},get palma(){return palma}}})();
