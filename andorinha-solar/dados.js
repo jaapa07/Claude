@@ -55,6 +55,8 @@ lume:['Lume, ala direita',face('#8fd3ff','<path d="M10 52q-4-40 20-42t20 42z" fi
 ferrugem:['Capitã Ferrugem',face('#3c1f2c','<path d="M6 60q4-15 24-15t24 15z" fill="#7a2a1c"/><path d="M12 52q-2-40 18-42t18 42z" fill="#d0562a"/><circle cx="30" cy="30" r="14" fill="#f0c8a8"/><path d="M14 24h32v7h-32z" fill="#4a2233"/><circle cx="23" cy="27.500" r="5" fill="#ff5a3c"/><circle cx="37" cy="27.500" r="5" fill="#ff5a3c"/><path d="M25 39h10" stroke="#5a1a14" stroke-width="2.500"/>')],
 cobre:['Almirante Cobre',face('#5b2a3e','<path d="M6 60q4-16 24-16t24 16z" fill="#8f4a22"/><circle cx="30" cy="28" r="20" fill="#c9743a"/><circle cx="30" cy="29" r="12" fill="#2a1320"/><path d="M22 27l6 3M38 27l-6 3" stroke="#ff5a3c" stroke-width="3"/><circle cx="30" cy="29" r="13" fill="none" stroke="#f0b070" stroke-width="3"/><path d="M14 11l8 6 8-10 8 10 8-6-3 12h-26z" fill="#f0b070"/>')]};
 
+/* retratos esculpidos no lugar dos desenhos, quando o arquivo existe */
+const foto=k=>window.RETRATOS&&RETRATOS[k]?`<image href="${RETRATOS[k]}" width="60" height="60"/>`:'';for(const k in WHO)WHO[k][1]=foto(k)||WHO[k][1];
 const DIF=[['calma',.6,1.5],['normal',1,1],['feroz',1.5,.68]];
 const COST=[120,260,450];
 const UPG=[['canhao','Canhão','Mais dano por tiro. No nível 3, um terceiro cano.'],['escudo','Escudo','Mais 25 de escudo por nível.'],['motor','Motor','A energia volta mais rápido.'],['mira','Mira','Mais um projétil teleguiado por nível.'],['ima','Prisma','Atrai sementes de longe e começa com mais pulsos.']];
