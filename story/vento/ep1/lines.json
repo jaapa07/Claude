@@ -1,0 +1,173 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "Em Kazemori, o vento nunca parou. Nem por um segundo.",
+   "key": {
+    "vento": "teal",
+    "segundo.": "yellow"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "f",
+   "text": "Há mil anos ele sopra, e segura um castelo inteiro no céu.",
+   "key": {
+    "castelo": "yellow",
+    "céu.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Todo mundo na vila nasce sabendo chamar o vento.",
+   "key": {
+    "vento.": "teal"
+   },
+   "pause": 0.3
+  },
+  {
+   "v": "f",
+   "text": "Todo mundo… menos o Ren.",
+   "key": {
+    "Ren.": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Eu só varro as folhas que ele derruba.",
+   "key": {
+    "folhas": "yellow"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "f",
+   "text": "Até que, numa tarde, uma folha parou no ar.",
+   "key": {
+    "parou": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E o vento morreu.",
+   "key": {
+    "morreu.": "red"
+   },
+   "pause": 1.1
+  },
+  {
+   "v": "f",
+   "text": "Lá em cima, o castelo começou a cair.",
+   "key": {
+    "cair.": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "A árvore sagrada! Tem alguma coisa lá!",
+   "key": {
+    "sagrada!": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Atrás dela, um portal fechado há mil anos estava aberto.",
+   "key": {
+    "portal": "purple",
+    "aberto.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "fx": "monstro",
+   "text": "Eu comi o vento, menino. Agora vou comer o céu.",
+   "key": {
+    "vento,": "teal",
+    "céu.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Eu não tenho poder nenhum.",
+   "key": {
+    "nenhum.": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Mas eu varri esse chão a vida inteira. Eu conheço cada folha daqui!",
+   "key": {
+    "folha": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "E as folhas lembraram do vento.",
+   "key": {
+    "folhas": "yellow",
+    "vento.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "m",
+   "text": "Volta pra casa!",
+   "key": {
+    "casa!": "teal"
+   },
+   "pause": 1.5
+  },
+  {
+   "v": "f",
+   "text": "O vento voltou. E o castelo parou, a um palmo dos telhados.",
+   "key": {
+    "voltou.": "teal",
+    "palmo": "yellow"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "f",
+   "text": "Só que agora ele soprava ao contrário. Pra dentro do portal.",
+   "key": {
+    "contrário.": "red",
+    "portal.": "purple"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "m",
+   "text": "Tem alguém me chamando lá dentro.",
+   "key": {
+    "chamando": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ele entra, ou fecha o portal? Comenta aí!",
+   "key": {
+    "entra,": "teal",
+    "fecha": "red"
+   },
+   "pause": 0.4
+  }
+ ]
+}
