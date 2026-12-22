@@ -1,0 +1,171 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O sopro do fogo",
+ "prox": "EP 4: O SOPRO DO GELO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O primeiro sopro estava dentro de um vulcão.",
+   "key": {
+    "vulcão.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Lá embaixo existia uma cidade inteira de ferreiros.",
+   "key": {
+    "ferreiros.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Mas fogo sem vento não respira. E a cidade virou cinza.",
+   "key": {
+    "vento": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Não sobrou ninguém aqui.",
+   "key": {
+    "ninguém": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "y",
+   "text": "Sobrou, sim. Olha pra trás.",
+   "key": {
+    "Olha": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Um leão de pedra, do tamanho de um castelo, abriu os olhos.",
+   "key": {
+    "castelo,": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ele era o guardião do fogo. E estava furioso.",
+   "key": {
+    "furioso.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "y",
+   "text": "Ren, ataca!",
+   "key": {
+    "ataca!": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "v": "m",
+   "text": "Espera. Ele não está com raiva. Ele está sujo.",
+   "key": {
+    "raiva.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Mil anos de cinza tinham apagado o coração dele.",
+   "key": {
+    "apagado": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Então o Ren fez a única coisa que sabia fazer. Ele varreu.",
+   "key": {
+    "varreu.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Varreu a pata. Varreu a juba. O leão levantou a garra…",
+   "key": {
+    "garra…": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "m",
+   "text": "Calma, grandão. Só falta aqui.",
+   "key": {
+    "aqui.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E o coração do leão acendeu.",
+   "key": {
+    "acendeu.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "As forjas acordaram, uma por uma. A cidade inteira voltou a brilhar.",
+   "key": {
+    "brilhar.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "y",
+   "text": "Ele te deu o sopro do fogo!",
+   "key": {
+    "sopro": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "A vassoura do Ren pegou fogo. E não queimou.",
+   "key": {
+    "queimou.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Mas lá em cima, o céu ficou branco. E começou a nevar.",
+   "key": {
+    "branco.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "v",
+   "text": "Um já foi, menino. Congela.",
+   "key": {
+    "Congela.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Você teria atacado ou varrido o leão? Comenta aí!",
+   "key": {
+    "atacado": "red",
+    "varrido": "yellow"
+   },
+   "pause": 0.4
+  }
+ ]
+}

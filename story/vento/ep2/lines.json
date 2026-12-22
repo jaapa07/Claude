@@ -1,0 +1,172 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O outro lado do vento",
+ "prox": "EP 3: O SOPRO DO FOGO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Ren pulou no portal. E caiu… pra cima!",
+   "key": {
+    "portal": "purple",
+    "cima!": "yellow"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "f",
+   "text": "Do outro lado, o mundo estava de cabeça pra baixo.",
+   "key": {
+    "cabeça": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Ilhas voando. Cachoeiras subindo. E nenhum som.",
+   "key": {
+    "subindo.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Cadê o vento?",
+   "key": {
+    "vento?": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Preso. Cada vento que o monstro comeu virou uma lanterna.",
+   "key": {
+    "lanterna.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Eram milhares. E uma delas chamava o nome dele.",
+   "key": {
+    "nome": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "y",
+   "text": "Ren! Aqui em cima!",
+   "key": {
+    "cima!": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Era a Yuna. A última guardiã do vento, presa ali há mil anos.",
+   "key": {
+    "Yuna.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "y",
+   "text": "Eu te chamei porque você escuta as folhas. Ninguém mais escuta.",
+   "key": {
+    "escuta": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Mas eu só varro o chão.",
+   "key": {
+    "varro": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "y",
+   "text": "Varrer é conversar com o vento, bobo.",
+   "key": {
+    "conversar": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ela abriu a mão, e soltou um vento bem pequeno.",
+   "key": {
+    "pequeno.": "teal"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Ele deu uma volta, e foi morar na vassoura do Ren.",
+   "key": {
+    "vassoura": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Só que as lanternas começaram a se apagar.",
+   "key": {
+    "apagar.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "v",
+   "text": "Devolve o que é meu.",
+   "key": {
+    "meu.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "y",
+   "text": "Ele achou a gente! Corre!",
+   "key": {
+    "Corre!": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "A ilha quebrou embaixo dos pés deles.",
+   "key": {
+    "quebrou": "red"
+   },
+   "pause": 0.3
+  },
+  {
+   "v": "m",
+   "text": "Segura na vassoura!",
+   "key": {
+    "vassoura!": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "E pela primeira vez na vida, o Ren voou.",
+   "key": {
+    "voou.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Agora faltam três sopros perdidos: fogo, gelo e tempestade. Qual você queria ter? Comenta aí!",
+   "key": {
+    "fogo,": "red",
+    "tempestade.": "purple"
+   },
+   "pause": 0.4
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O sopro do gelo",
+ "prox": "EP 5: A ARENA DA TEMPESTADE",
+ "lines": [
+  {
+   "v": "f",
+   "text": "No reino do gelo, até o tempo tinha parado.",
+   "key": {
+    "tempo": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "As ondas congelaram no ar. As cachoeiras viraram vidro.",
+   "key": {
+    "vidro.": "teal"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "m",
+   "text": "Yuna, a sua mão está sumindo!",
+   "key": {
+    "sumindo!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "y",
+   "text": "Eu sou feita de vento, Ren. E o vento está acabando.",
+   "key": {
+    "acabando.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Eles tinham só até o amanhecer.",
+   "key": {
+    "amanhecer.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "No meio do lago, o gelo era um espelho.",
+   "key": {
+    "espelho.": "teal"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "E o espelho mostrava o Ren sozinho, com uma vassoura quebrada.",
+   "key": {
+    "quebrada.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "v",
+   "text": "Você não é ninguém. Só um menino que varre o chão.",
+   "key": {
+    "chão.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "É. Eu sou isso mesmo.",
+   "key": {
+    "isso": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "E esse chão aqui está precisando.",
+   "key": {
+    "precisando.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ele varreu a neve. E embaixo do gelo, uma coisa enorme abriu o olho.",
+   "key": {
+    "abriu": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "y",
+   "text": "É a baleia do inverno! Ela está viva!",
+   "key": {
+    "baleia": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "O Ren encostou a vassoura de fogo no gelo, bem devagar.",
+   "key": {
+    "devagar.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Trinc. Trinc.",
+   "key": {
+    "Trinc.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "E a baleia saiu voando pelo céu.",
+   "key": {
+    "voando": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Ela cantou. E a cada nota, uma onda voltava a se mexer.",
+   "key": {
+    "mexer.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "y",
+   "text": "O sopro do gelo é seu, Ren.",
+   "key": {
+    "gelo": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Mas a mão da Yuna não voltou.",
+   "key": {
+    "voltou.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Falta só um. A gente vai conseguir.",
+   "key": {
+    "um.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Será que dá tempo? Comenta aí o que você acha!",
+   "key": {
+    "tempo?": "red"
+   },
+   "pause": 0.4
+  }
+ ]
+}

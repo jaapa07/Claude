@@ -1,0 +1,163 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "A verdade do Devorador",
+ "prox": "EP 7: O ÚLTIMO VENTO (FINAL)",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O Ren acordou no lugar onde o vento guarda as memórias.",
+   "key": {
+    "memórias.": "yellow"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "f",
+   "text": "E a memória mais velha tinha mil anos.",
+   "key": {
+    "mil": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Um templo novo. Uma árvore pequena. E dois irmãos.",
+   "key": {
+    "irmãos.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "A Yuna, que cantava pro vento. E o Kaito, que varria o chão.",
+   "key": {
+    "vento.": "teal",
+    "chão.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Ele era um varredor. Igual a mim.",
+   "key": {
+    "mim.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Um dia, o castelo começou a cair. Alguém tinha que segurar.",
+   "key": {
+    "cair.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "k",
+   "text": "Deixa comigo, Yuna. Eu aguento.",
+   "key": {
+    "aguento.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ele engoliu o vento inteiro, pra salvar a vila.",
+   "key": {
+    "vila.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E segurou o castelo sozinho. Um ano. Cem anos. Mil anos.",
+   "key": {
+    "Mil": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ninguém agradeceu. Ninguém lembrou.",
+   "key": {
+    "lembrou.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E a fome cresceu até virar monstro.",
+   "key": {
+    "monstro.": "purple"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "m",
+   "text": "Ele não é mau. Ele está cansado.",
+   "key": {
+    "cansado.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "O Ren olhou pra vassoura quebrada. Amarrou os pedaços com o lenço.",
+   "key": {
+    "lenço.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ficou torta. Ficou feia. E ficou forte.",
+   "key": {
+    "feia.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Enquanto isso, em Kazemori, o céu rasgou no meio.",
+   "key": {
+    "rasgou": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "v",
+   "text": "Hoje eu solto o castelo.",
+   "key": {
+    "solto": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Mil anos de pedra, em cima da vila inteira.",
+   "key": {
+    "vila": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Kaito! Me espera!",
+   "key": {
+    "espera!": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Dá pra perdoar o Devorador? Sim ou não? Comenta aí!",
+   "key": {
+    "perdoar": "teal"
+   },
+   "pause": 0.4
+  }
+ ]
+}

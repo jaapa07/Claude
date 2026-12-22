@@ -1,0 +1,170 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O final",
+ "prox": "OBRIGADO POR ASSISTIR",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O castelo caía. E dessa vez, não tinha vento pra segurar.",
+   "key": {
+    "vento": "teal"
+   },
+   "pause": 0.45
+  },
+  {
+   "v": "f",
+   "text": "O Devorador era maior que as montanhas.",
+   "key": {
+    "montanhas.": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "v",
+   "text": "Acabou, menino. Eu cansei.",
+   "key": {
+    "cansei.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Eu sei. Por isso eu vim ajudar.",
+   "key": {
+    "ajudar.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Fogo! Gelo! Tempestade! Os três sopros de uma vez.",
+   "key": {
+    "Tempestade!": "purple"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O castelo parou por um segundo. E voltou a cair.",
+   "key": {
+    "cair.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Eu não consigo sozinho!",
+   "key": {
+    "sozinho!": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Foi aí que ele ouviu um barulho.",
+   "key": {
+    "barulho.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Uma vassoura. Depois dez. Depois a vila inteira.",
+   "key": {
+    "vila": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Todo mundo varrendo junto. E as folhas subiram.",
+   "key": {
+    "subiram.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "m",
+   "text": "Kaito! Ninguém precisa segurar o céu sozinho!",
+   "key": {
+    "sozinho!": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Mil anos depois, alguém disse o nome dele.",
+   "key": {
+    "nome": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E a máscara caiu.",
+   "key": {
+    "caiu.": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "k",
+   "text": "Obrigado… varredor.",
+   "key": {
+    "varredor.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Ele abriu a boca, e devolveu todos os ventos do mundo.",
+   "key": {
+    "mundo.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "O castelo subiu. O céu se fechou. E a Yuna abraçou o irmão.",
+   "key": {
+    "fechou.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "y",
+   "text": "Tchau, Ren. Quando ventar, sou eu.",
+   "key": {
+    "eu.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Hoje, em Kazemori, o vento nunca para. E o Ren? Ele ainda varre as folhas.",
+   "key": {
+    "varre": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Só que agora elas respondem.",
+   "key": {
+    "respondem.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Qual episódio foi o seu favorito? Comenta aí, e me diz qual história vem agora!",
+   "key": {
+    "favorito?": "yellow"
+   },
+   "pause": 0.4
+  }
+ ]
+}

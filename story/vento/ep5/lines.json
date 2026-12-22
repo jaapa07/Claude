@@ -1,0 +1,170 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "A arena da tempestade",
+ "prox": "EP 6: A VERDADE DO DEVORADOR",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O último sopro ficava no lugar mais alto do mundo.",
+   "key": {
+    "alto": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Uma arena de pedra, em cima da tempestade.",
+   "key": {
+    "tempestade.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E o Devorador já estava lá. Esperando.",
+   "key": {
+    "Esperando.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "v",
+   "text": "Demorou, varredor. O trovão já é meu.",
+   "key": {
+    "meu.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Então eu vim buscar.",
+   "key": {
+    "buscar.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Fogo na direita!",
+   "key": {
+    "direita!": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Gelo na esquerda!",
+   "key": {
+    "esquerda!": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "A cada golpe, um pedaço da arena despencava nas nuvens.",
+   "key": {
+    "despencava": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "y",
+   "text": "Os pilares, Ren! O raio sempre cai no mais alto!",
+   "key": {
+    "alto!": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Ele subiu correndo, pilar por pilar, com o raio atrás.",
+   "key": {
+    "atrás.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Agora! Tempestade!",
+   "key": {
+    "Tempestade!": "purple"
+   },
+   "pause": 1.2
+  },
+  {
+   "v": "f",
+   "text": "A máscara do monstro rachou no meio.",
+   "key": {
+    "rachou": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E por trás dela, tinha um olho. Um olho de gente.",
+   "key": {
+    "gente.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "m",
+   "text": "Você… é uma pessoa?",
+   "key": {
+    "pessoa?": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "O Ren parou. Só um segundo.",
+   "key": {
+    "segundo.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E um segundo foi o bastante.",
+   "key": {
+    "bastante.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Crac. A vassoura se partiu em duas.",
+   "key": {
+    "duas.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "y",
+   "text": "Ren! Não!",
+   "key": {
+    "Não!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "O monstro levou a Yuna. E o Ren caiu na escuridão.",
+   "key": {
+    "escuridão.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Quem é que está atrás da máscara? Comenta o seu palpite!",
+   "key": {
+    "máscara?": "yellow"
+   },
+   "pause": 0.4
+  }
+ ]
+}

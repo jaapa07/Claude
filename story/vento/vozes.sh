@@ -1,0 +1,14 @@
+#!/bin/bash
+# vozes.sh epN: raw takes (vo/rawNN_a.wav, or a chosen retake _b, _c...) -> vo/rawNN.wav with each character's treatment, then narration, word times and mouth curve
+cd "$(dirname "$0")"; export HF_HUB_OFFLINE=1; D=$1
+python3 - $D <<'P'
+import json,sys,os,subprocess
+d=sys.argv[1]; esc=json.load(open(d+'/vo/escolha.json')) if os.path.exists(d+'/vo/escolha.json') else {}
+pit=lambda r:f'aresample=48000,asetrate={int(48000*r)},aresample=48000,atempo={1/r:.4f}'
+FX={'f':'anull','m':'anull','y':pit(1.10)+',treble=g=2,aecho=0.8:0.5:60:0.12','k':pit(.93)+',aecho=0.8:0.5:70:0.14'}
+V="[0]aresample=48000,asplit=2[a][b];[a]asetrate=48000*0.76,aresample=48000,atempo=1.16[x];[b]asetrate=48000*0.60,aresample=48000,atempo=1.47,lowpass=1400,volume=0.6[y];[x][y]amix=2:duration=longest:normalize=0,aecho=0.8:0.6:55|110:0.28|0.16,bass=g=4,alimiter=limit=0.8"
+for i,l in enumerate(json.load(open(d+'/lines.json'))['lines']):
+    a=f"{d}/vo/raw{i:02d}_{esc.get(str(i),'a')}.wav"; o=f"{d}/vo/raw{i:02d}.wav"; f=['-filter_complex',V] if l['v']=='v' else ['-af',FX[l['v']]]
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',a,*f,'-ar','24000','-ac','1',o],check=True)
+P
+(cd .. && python3 engine/voice.py vento/$D && python3 ese/v2/env.py vento/$D) 2>&1 | tail -30
