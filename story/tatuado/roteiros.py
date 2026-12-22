@@ -183,7 +183,7 @@ bento|Chama… do *DRAGÃO*!|dragão|Chama… do Dragão!|1.8
 tigre|Menino, calma! Você está queimando a _gente_!|calma gente
 iris|Bento! Olha pra mim. *Respira*.|olha respira
 dragao|Fogo sem cuidado só faz _cinza_. Lembre disso.|fogo cinza
-tigre|E cuidado com o soluço de fogo. Adeus, _sobrancelhas_.|cuidado fogo||.4
+tigre|E cuidado com o soluço. Sai fogo. Adeus, _sobrancelhas_.|cuidado fogo||.4
 narradora|Seis marcas. E a torre do Barão abriu a porta… _sozinha_.|torre porta
 iris|Isso é uma armadilha, né?|armadilha
 bento|Com *certeza*.|certeza

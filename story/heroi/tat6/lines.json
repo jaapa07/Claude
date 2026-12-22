@@ -168,7 +168,7 @@
   },
   {
    "voice": "tigre",
-   "text": "E cuidado com o soluço de fogo. Adeus, sobrancelhas.",
+   "text": "E cuidado com o soluço. Sai fogo. Adeus, sobrancelhas.",
    "key": {
     "sobrancelhas": "red"
    },
@@ -176,7 +176,7 @@
     "cuidado",
     "fogo"
    ],
-   "say": "E cuidado com o soluço de fogo. Adeus, sobrancelhas.",
+   "say": "E cuidado com o soluço. Sai fogo. Adeus, sobrancelhas.",
    "pause": 0.4
   },
   {

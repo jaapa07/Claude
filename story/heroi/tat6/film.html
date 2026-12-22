@@ -14,7 +14,7 @@ import { run } from '../runner.js';
 import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
 import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
 run({ ep: 'EP 6 · DRAGÃO', title: 'O GUERREIRO TATUADO', freezeAt: ({ L1 }) => L1(30) + 0.8, tail: 4.2, end: { big: 'CONTINUA...', sub: 'O FINAL: A SÉTIMA MARCA', sepia: false, color: '#ffc21f' }, shots: ctx => {
-  const { c, T, TK, w, L0, L1, at } = ctx; const tA = L0(6) - 0.2, G = { dragao: 1 }, g0 = L0(21) + 0.3, gs = (L1(21) + 1.2 - g0) / 6, SIX = ORDER.slice(0, 6), left = t => SIX.filter((n, i) => t < g0 + i * gs);
+  const { c, T, TK, w, L0, L1, at } = ctx; const tA = L0(6) - 0.2, G = { dragao: 1 }, g0 = L0(22) + 0.15, gs = (L1(22) + 1.0 - g0) / 6, SIX = ORDER.slice(0, 6), left = t => SIX.filter((n, i) => t < g0 + i * gs);
   const { A, S, cu, sp, bo, wide, soft, set, troop, blown, cast, card, slots, logo, flash } = kit(ctx, { tats: t => ['galinha'].concat(left(t).filter(n => n !== 'dragao' || t >= tA)), drain: t => t < L0(11) ? 0.25 : 0.76 });
   const V = 'vulcao', R = 'torre', dk = (k = 0.5) => vignette(c, k, '20,10,40');
   wide(0, V, (t, u) => { A('bento', { x: 400, y: 1700, t, s: 0.8, expr: 'tired', sweat: 1 }); A('iris', { x: 660, y: 1700, t, s: 0.8, expr: 'tired' }); }, { y: 1100, y2: 1320, z: 1.05, over: (t, u) => logo(u - 0.2, 'EP 6', 'DRAGÃO') });
