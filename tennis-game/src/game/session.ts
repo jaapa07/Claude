@@ -327,14 +327,15 @@ export class Session {
           const kind = e.kind;
           // tennis hit: sample family by shot, random variation, louder with power, quieter far from the camera
           const near = this.distGain(p);
-          const fam = kind === 'serve' || kind === 'smash' || e.power > 0.8 ? 'hit_power' : kind === 'slice' || kind === 'drop' || kind === 'lob' ? 'hit_slice' : kind === 'volley' ? 'hit_volley' : 'hit_flat';
-          const n = fam === 'hit_power' || fam === 'hit_flat' ? 4 : 3;
-          Audio.play(fam + Math.floor(Math.random() * n), { vol: near * (0.6 + 0.45 * Math.min(1, e.power)), rate: 0.96 + Math.random() * 0.08, pan });
-          if (e.perfect) Audio.play('hit_pop', { vol: near * 0.25, rate: 1.1, pan }); // sweet-spot ring
-          // serve and smash: an extra crack layered on the recorded hit
-          if (kind === 'serve') Audio.play(`serve_crack${Math.floor(Math.random() * 3)}`, { vol: near * (0.2 + 0.25 * e.power), rate: 0.96 + Math.random() * 0.08, pan });
-          if (kind === 'smash') Audio.play(`smash_crack${Math.floor(Math.random() * 2)}`, { vol: near * 0.45, rate: 0.96 + Math.random() * 0.08, pan });
-          Audio.play(['swish1', 'swish2', 'swish3'][Math.floor(Math.random() * 3)], { vol: near * 0.22, pan });
+          const pw = Math.min(1, e.power);
+          const [fam, n] = kind === 'serve' ? ['hit_serve', 3] : kind === 'smash' ? ['hit_smash', 3] : kind === 'slice' ? ['hit_slice', 3] : kind === 'drop' || kind === 'lob' ? ['hit_soft', 3]
+            : kind === 'volley' ? ['hit_volley', 3] : pw > 0.8 ? ['hit_power', 5] : ['hit_flat', 5];
+          // every player's racket has its own voice: heavy hitters sound deeper; harder shots a touch brighter
+          const who = m.players.find((q) => q.side === e.side)?.def.stats.power ?? 75;
+          const rate = (1.05 - (THREE.MathUtils.clamp(who, 40, 95) - 40) * 0.002) * (0.98 + 0.04 * pw) * (0.98 + Math.random() * 0.04);
+          Audio.vary(fam as string, n as number, { vol: near * (0.55 + 0.45 * pw), rate, pan });
+          if (e.perfect) Audio.play('hit_sweet', { vol: near * 0.4, rate, pan }); // sweet spot: the strings sing
+          Audio.play(`swing${pw > 0.8 ? 2 : pw > 0.45 ? 1 : 0}`, { vol: near * (0.12 + 0.2 * pw), rate: 0.94 + Math.random() * 0.12, pan });
           this.fx.impact(p, e.perfect);
           this.fx.trailColor.set(kind === 'slice' || kind === 'drop' ? '#59b8ff' : kind === 'lob' ? '#ffffff' : kind === 'smash' ? '#ff4d5a' : '#ffb347');
           if (e.perfect) { this.cam.addShake(0.12); this.slowmo = 0.12; }
@@ -375,7 +376,7 @@ export class Session {
           m.ball.squash = Math.min(1, e.speed / 10);
           const surf = ['hard', 'clay', 'grass', 'carpet'].includes(this.opts.venue.surface.tex) ? this.opts.venue.surface.tex : 'hard';
           const bpan = THREE.MathUtils.clamp(e.pos.x / 8, -1, 1) * m.camEnd();
-          Audio.play(`bounce_${surf}${Math.floor(Math.random() * 3)}`, { vol: this.distGain(p) * Math.min(1, 0.25 + e.speed / 14) * 0.85, rate: 0.95 + Math.random() * 0.1, pan: bpan });
+          Audio.vary(`bounce_${surf}`, 3, { vol: this.distGain(p) * Math.min(1, 0.25 + e.speed / 14) * 0.85, rate: 0.95 + Math.random() * 0.1, pan: bpan });
           this.fx.dust(p, this.opts.venue.surface.tex, Math.min(1.4, e.speed / 10));
           if (this.opts.venue.surface.tex === 'clay') this.fx.ballMark(p);
           break;

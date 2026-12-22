@@ -18,22 +18,25 @@ function smoothW(n,P,SI,SW,map,B){if(wc[n])return wc[n];const id=new Map(),of=[]
  for(let i=0;i<W.length;i++)for(const s of ['_l','_r']){const c=W[i]['clavicle'+s];if(c&&amt[i]>0){const m=c*.5*amt[i];W[i]['clavicle'+s]-=m;W[i].spine_03=(W[i].spine_03||0)+m}}
  let cur=W;for(let it=0;it<4;it++)cur=cur.map((w,i)=>{const k=amt[i]*.6;if(!k||!adj[i].size)return w;const o={};for(const q in w)o[q]=w[q]*(1-k);for(const j of adj[i])for(const q in cur[j])o[q]=(o[q]||0)+cur[j][q]*k/adj[i].size;return o});
  return wc[n]=new Map(of.map((j,i)=>[i,cur[j]]))}
+/** Fuller, stronger build than the source avatars: thickness across each bone (lengths and joints stay the game's). [side, depth] */
+const BULK={m:{pelvis:[1.1,1.17],spine_01:[1.13,1.25],spine_02:[1.14,1.24],spine_03:[1.14,1.18],neck_01:[1.2,1.16],Head:[1.065,1.03],clavicle:[1.1,1.15],upperarm:[1.34,1.34],lowerarm:[1.23,1.23],thigh:[1.22,1.22],calf:[1.19,1.19]},
+ f:{pelvis:[1.13,1.17],spine_01:[1.14,1.18],spine_02:[1.11,1.15],spine_03:[1.08,1.1],neck_01:[1.09,1.08],Head:[1.055,1.025],clavicle:[1.06,1.08],upperarm:[1.27,1.27],lowerarm:[1.18,1.18],thigh:[1.2,1.2],calf:[1.17,1.17]}};
 /** fitted part of avatar n: world-space (metres) arrays bound to game rig */
 export async function fit(n,g,re,keep=()=>true){const R=await rig(g),m=await load(n);const src={};m.skeleton.bones.forEach((b,i)=>src[b.name]=new V().setFromMatrixPosition(m.skeleton.boneInverses[i].clone().invert()).multiplyScalar(.01));
  const sp={};for(const b of m.skeleton.bones){const q=mapBone(b);if(!(q in sp)||/Finger|Bip01_([LR]_)?(Clav|Upper|Fore|Hand|Thigh|Calf|Foot|Toe|Pel|Spine|Neck|Head)/.test(b.name)&&b.name.length<22&&!b.name.match(/twist|footst/i))if(!(q in sp))sp[q]=src[b.name]}
  const M={};const frame=(d)=>{const z=new V(0,0,1);const x=d.clone().normalize();const y=new V().crossVectors(z,x).normalize();const zz=new V().crossVectors(x,y);return new THREE.Matrix4().makeBasis(x,y,zz)};
  const T=(v)=>new THREE.Matrix4().makeTranslation(v.x,v.y,v.z);
- for(const q in sp){const h=sp[q],H=R.pos[q];const s=q.slice(-2);let A=null;
+ for(const q in sp){const h=sp[q],H=R.pos[q];const s=q.slice(-2);let A=null;const [bx,bz]=BULK[g][q.replace(/_[lr]$/,'')]||[1,1];
   const nx={['clavicle'+s]:'upperarm'+s,['upperarm'+s]:'lowerarm'+s,['lowerarm'+s]:'hand'+s,['hand'+s]:'middle_01'+s,['thigh'+s]:'calf'+s,['calf'+s]:'foot'+s}[q];const fm=q.match(/^(thumb|index|middle|ring|pinky)_0(\d)(_[lr])$/);
   let t,TT,ax=1;
   if(nx){t=sp[nx].clone().sub(h);TT=R.pos[nx].clone().sub(H);ax=TT.length()/t.length();if(/^hand|clav/.test(q))ax=1}
   else if(fm){const k=+fm[2]<3?+fm[2]:2;const a=fm[1]+'_0'+k+fm[3],b=fm[1]+'_0'+(k+1)+fm[3];t=sp[b].clone().sub(sp[a]);TT=R.pos[b].clone().sub(R.pos[a]);ax=TT.length()/t.length();if(ax>1.4)ax=1.4}
   if(/thigh|calf/.test(q)){ // keep the front facing front
-   const y0=t.clone().normalize(),y1=TT.clone().normalize();const rot=new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(y0,y1));const S=new THREE.Matrix4().makeBasis(new V(1,0,0),y0.clone().multiplyScalar(0).add(new V(0,ax,0)),new V(0,0,1));A=rot.multiply(S)}
-  else if(/^clav/.test(q)){A=new THREE.Matrix4()}
-  else if(t){A=frame(TT).multiply(new THREE.Matrix4().makeScale(ax,1,1)).multiply(frame(t).invert())}
+   const y0=t.clone().normalize(),y1=TT.clone().normalize();const rot=new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(y0,y1));const S=new THREE.Matrix4().makeScale(bx,ax,bz);A=rot.multiply(S)}
+  else if(/^clav/.test(q)){A=new THREE.Matrix4().makeScale(1,1,bz)}
+  else if(t){A=frame(TT).multiply(new THREE.Matrix4().makeScale(ax,bx,bz)).multiply(frame(t).invert())}
   else if(/foot|ball/.test(q)){const a=sp['ball'+s].clone().sub(sp['foot'+s]),b=R.pos['ball'+s].clone().sub(R.pos['foot'+s]);const ang=Math.atan2(b.x,b.z)-Math.atan2(a.x,a.z);A=new THREE.Matrix4().makeRotationY(ang)}
-  else A=new THREE.Matrix4();
+  else A=new THREE.Matrix4().makeScale(bx,1,bz);
   let D=H.clone();if(/foot|ball/.test(q)){D.y=h.y;const f0=sp['foot'+s],F0=R.pos['foot'+s];M[q]=T(new V(F0.x,f0.y,F0.z)).multiply(A).multiply(T(f0.clone().negate()));continue}
   M[q]=T(D).multiply(A).multiply(T(h.clone().negate()))}
  // geometry

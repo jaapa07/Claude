@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Authored tennis sound effects (physically inspired modal synthesis), rendered to mp3.
 
-A racket hit is a short noise click (strings biting the felt), the string bed "pock"
-(a few damped modes with a small downward pitch glide), the ball's hollow body and a
-low thump, plus a faint stadium reverb. Bounces differ per surface: a dry slap on hard
+A racket hit is the felt squashed on the strings, an inharmonic string bed that relaxes
+in pitch, the hollow ball, the frame, a push of air on big hits, and echoes off the stands. Bounces differ per surface: a dry slap on hard
 courts, a muffled thud with grit on clay, a soft dull thump on grass.
 
 Run: python3 scripts/build-tennis-sfx.py   (writes public/assets/audio/*.mp3 and updates manifest.json)
@@ -64,19 +63,84 @@ def finish(x, peak=0.89):
     return x / (np.max(np.abs(x)) + 1e-9) * peak
 
 
-def racket(power=0.7, brush=0.0, f0=560.0, dry=False):
-    """power 0..1 (soft block .. serve), brush 0..1 (slice/top-spin string brush)."""
-    t = t_axis(0.42)
-    click = hp(rng.standard_normal(len(t)), 2500) * np.exp(-t / 0.0011) * (0.15 + 1.25 * power)
-    strings = (mode(t, f0, 0.030 + 0.01 * power, 1.0, glide=0.09)
-               + mode(t, f0 * 2.31, 0.018, 0.5, glide=0.06)
-               + mode(t, f0 * 3.87, 0.010, 0.28, glide=0.05))
-    shell = mode(t, 1250 + 180 * rng.random(), 0.012, 0.45)
-    thump = mode(t, 150 + 40 * power, 0.018 + 0.01 * power, 0.55 + 0.7 * power)
-    fric = onepole_lp(onepole_lp(band(rng.standard_normal(len(t)), 600, 1800), 2000), 2400) * np.exp(-t / (0.010 + 0.022 * brush)) * 0.22 * brush
-    x = click + strings * (0.8 + 0.4 * power) + shell + thump + fric
-    x *= 1 - np.exp(-t / 0.0004)  # tiny attack ramp, no digital click
-    return finish(reverb(x, mix=0.03 if dry else 0.06, decay=0.18))
+def court(x, wall=0.10, tail=0.05, decay=0.2):
+    """Stadium: a few discrete echoes off the back walls and stands, then a short diffuse tail."""
+    n = len(x) + int(0.16 * SR)
+    y = np.zeros(n)
+    y[: len(x)] = x
+    dull = onepole_lp(onepole_lp(x, 2600), 2600)
+    for ms, g in ((13, 1.0), (29, -0.7), (47, 0.55), (83, 0.35)):
+        d = int(ms * (0.94 + 0.12 * rng.random()) * SR / 1000)
+        y[d: d + len(x)] += dull * wall * g
+    return reverb(y, length=0.3, mix=tail, decay=decay)
+
+
+def level(x, loud=0.22):
+    """Same loudness for every take (RMS of the first 60 ms), peaks rounded off by a soft limiter; silence trimmed."""
+    head = x[: int(0.06 * SR)]
+    x = np.tanh(x * loud / (np.sqrt(np.mean(head ** 2)) + 1e-9))
+    end = np.nonzero(np.abs(x) > 0.002)[0][-1] + int(0.03 * SR)
+    return finish(x[: min(len(x), end)].copy(), peak=0.80)
+
+
+def jit(v, a=0.03):
+    return v * (1 + a * (2 * rng.random() - 1))
+
+
+def racket(power=0.7, brush=0.0, tone=430.0, ring=0.0, body=1.0, damp=1.0):
+    """The game's own racket: a deep, round "tock".
+
+    power  0..1 soft touch .. full swing (brighter felt bite, more frame and air)
+    brush  0..1 strings sliding over the felt (top spin, slice)
+    tone   pitch of the string bed; ring: how much it sings (sweet spot); body: frame and chest thump
+    """
+    t = t_axis(0.40)
+    noise = lambda: rng.standard_normal(len(t))
+    # 1. felt squashed on the strings: two very short bursts, 4-5 ms apart (ball lands, ball leaves)
+    leave = jit(0.0046 - 0.0012 * power, 0.1)
+    bite = band(noise(), 900, 3800 + 3200 * power)
+    contact = bite * (np.exp(-t / 0.0024) + 0.7 * np.where(t > leave, np.exp(-(t - leave) / 0.0032), 0)) * (1.3 + 3.4 * power)
+    # 2. string bed: inharmonic membrane, each mode a slightly detuned pair, pitch falling as the strings relax
+    f0 = jit(tone)
+    strings = np.zeros(len(t))
+    for ratio, amp, dec in ((1.0, 1.0, 0.026), (1.59, 0.62, 0.019), (2.14, 0.42, 0.014), (2.92, 0.26, 0.010), (4.1, 0.15, 0.007)):
+        f = jit(f0 * ratio, 0.012)
+        d = dec * damp * (1 + 2.6 * ring)
+        strings += mode(t, f, d, amp, glide=0.16 * power + 0.05, glide_t=0.006) + mode(t, f * 1.011, d * 0.8, amp * 0.5, glide=0.1, glide_t=0.006)
+    # 3. hollow ball, 4. frame, 5. low push of air on the big hits
+    ball = mode(t, jit(1080, 0.05), 0.010, 0.5 + 0.4 * power, glide=0.2, glide_t=0.003)
+    frame = mode(t, jit(168), 0.030 + 0.012 * power, (0.4 + 0.3 * power) * body, glide=0.25, glide_t=0.010)
+    push = mode(t, jit(78), 0.045, 0.4 * power ** 2 * body, glide=0.7, glide_t=0.016)
+    # 6. brushed strings: a rising-falling zip that outlasts the hit
+    env = (1 - np.exp(-t / 0.003)) * np.exp(-t / (0.012 + 0.034 * brush))
+    zipp = band(noise(), 1300, 4200) * (0.65 + 0.35 * np.sin(2 * np.pi * (260 * t - 900 * t ** 2))) * env * 1.5 * brush
+    x = contact + strings + ball + frame + push + zipp
+    x = np.tanh(x * (0.5 + 0.25 * power))  # strings bottoming out: warm grit when hit hard
+    x *= 1 - np.exp(-t / 0.00025)
+    return level(court(x, wall=0.07 + 0.09 * power, tail=0.03 + 0.03 * power))
+
+
+def sweet_spot():
+    """Layer for a perfect hit: the string bed sings two notes a fifth apart over a tight punch."""
+    t = t_axis(0.5)
+    x = np.zeros(len(t))
+    for f, a, d in ((660, 0.8, 0.10), (990, 0.6, 0.085), (1980, 0.18, 0.045)):
+        x += mode(t, jit(f, 0.004), d, a, glide=0.05, glide_t=0.008) + mode(t, f * 1.006, d, a * 0.4)
+    x += mode(t, 95, 0.05, 1.2, glide=0.8, glide_t=0.014)
+    x *= 1 - np.exp(-t / 0.0012)
+    return level(court(x, wall=0.12, tail=0.08), loud=0.22)
+
+
+def swoosh(power):
+    """Racket through the air: filtered noise that swells and drops in pitch."""
+    n = int(SR * (0.26 - 0.08 * power))
+    t = np.arange(n) / SR
+    u = t / t[-1]
+    src = rng.standard_normal(n)
+    low, high = band(src, 250, 900), onepole_lp(band(src, 700, 1800 + 900 * power), 2600)
+    env = np.sin(np.pi * u ** 0.75) ** 2.2
+    x = (low * (0.5 + 0.5 * u) + high * (1 - 0.6 * u) * (0.5 + 0.6 * power)) * env
+    return finish(x, peak=0.8)
 
 
 def bounce(surface):
@@ -105,11 +169,15 @@ def bounce(surface):
              + mode(t, 360, 0.014, 0.45)
              + band(rng.standard_normal(len(t)), 900, 2600) * np.exp(-t / 0.0025) * 0.5)
         mix = 0.1
+    # the ball itself: a hollow rubber knock, clearer on firm courts
+    knock = {'hard': 0.6, 'carpet': 0.45, 'clay': 0.3, 'grass': 0.2}[surface]
+    x += knock * (mode(t, jit(560, 0.05), 0.012, 1.0, glide=0.22, glide_t=0.004) + mode(t, jit(1120, 0.05), 0.006, 0.4, glide=0.2, glide_t=0.003))
     x *= 1 - np.exp(-t / 0.0004)
-    return finish(reverb(x, mix=mix, decay=0.32 if surface == 'carpet' else 0.16))
+    return level(reverb(x, length=0.3, mix=mix, decay=0.32 if surface == 'carpet' else 0.16), loud=0.22)
 
 
 def write_mp3(name, x):
+    x = np.concatenate([np.zeros(int(0.002 * SR)), x])  # a hair of silence: the encoder overshoots on a hard edge
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2')
     with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as f:
         tmp = f.name
@@ -118,20 +186,25 @@ def write_mp3(name, x):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-codec:a', 'libmp3lame', '-b:a', '112k', os.path.join(OUT, name + '.mp3')], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-codec:a', 'libmp3lame', '-b:a', '160k', os.path.join(OUT, name + '.mp3')], check=True)
     os.remove(tmp)
 
 
 def main():
     made = {}
-    for i in range(4):
-        made[f'hit_flat{i}'] = racket(power=0.65 + 0.1 * rng.random(), brush=0.25, f0=540 + 50 * rng.random())
-        made[f'hit_power{i}'] = racket(power=1.0, brush=0.15, f0=600 + 50 * rng.random())
+    for i in range(5):
+        made[f'hit_flat{i}'] = racket(power=0.55 + 0.12 * rng.random(), brush=0.35, tone=430)
+        made[f'hit_power{i}'] = racket(power=0.92, brush=0.22, tone=405, body=1.15)
     for i in range(3):
-        made[f'hit_slice{i}'] = racket(power=0.35, brush=0.9, f0=500 + 40 * rng.random())
-        made[f'hit_volley{i}'] = racket(power=0.45, brush=0.05, f0=620 + 60 * rng.random(), dry=True)
+        made[f'hit_serve{i}'] = racket(power=1.0, brush=0.1, tone=455, body=1.3, damp=1.1)
+        made[f'hit_smash{i}'] = racket(power=1.0, brush=0.0, tone=370, body=1.6, damp=1.15)
+        made[f'hit_soft{i}'] = racket(power=0.12, brush=0.3, tone=385, body=0.8, damp=1.2)  # drop shot, lob
+        made[f'hit_slice{i}'] = racket(power=0.32, brush=1.0, tone=400, body=0.7)
+        made[f'hit_volley{i}'] = racket(power=0.42, brush=0.0, tone=500, body=0.9, damp=0.7)
+        made[f'swing{i}'] = swoosh(0.25 + 0.35 * i)
         for s in ('hard', 'clay', 'grass', 'carpet'):
             made[f'bounce_{s}{i}'] = bounce(s)
+    made['hit_sweet'] = sweet_spot()
     for name, x in made.items():
         write_mp3(name, x)
     mpath = os.path.join(OUT, 'manifest.json')

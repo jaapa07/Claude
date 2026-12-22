@@ -80,5 +80,20 @@
  "smash_crack0": "assets/audio/smash_crack0.mp3",
  "smash_crack1": "assets/audio/smash_crack1.mp3",
  "net_tape": "assets/audio/net_tape.mp3",
- "net_post": "assets/audio/net_post.mp3"
+ "net_post": "assets/audio/net_post.mp3",
+ "hit_flat4": "assets/audio/hit_flat4.mp3",
+ "hit_power4": "assets/audio/hit_power4.mp3",
+ "hit_serve0": "assets/audio/hit_serve0.mp3",
+ "hit_smash0": "assets/audio/hit_smash0.mp3",
+ "hit_soft0": "assets/audio/hit_soft0.mp3",
+ "swing0": "assets/audio/swing0.mp3",
+ "hit_serve1": "assets/audio/hit_serve1.mp3",
+ "hit_smash1": "assets/audio/hit_smash1.mp3",
+ "hit_soft1": "assets/audio/hit_soft1.mp3",
+ "swing1": "assets/audio/swing1.mp3",
+ "hit_serve2": "assets/audio/hit_serve2.mp3",
+ "hit_smash2": "assets/audio/hit_smash2.mp3",
+ "hit_soft2": "assets/audio/hit_soft2.mp3",
+ "swing2": "assets/audio/swing2.mp3",
+ "hit_sweet": "assets/audio/hit_sweet.mp3"
 }

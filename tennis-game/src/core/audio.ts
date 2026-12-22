@@ -39,6 +39,16 @@ class AudioManager {
     return id;
   }
 
+  private lastTake = new Map<string, number>();
+  /** Plays one of the takes `name0..name(n-1)`, never the same one twice in a row. */
+  vary(name: string, n: number, opts: { vol?: number; rate?: number; pan?: number } = {}) {
+    const last = this.lastTake.get(name);
+    let i = Math.floor(Math.random() * (last === undefined ? n : n - 1));
+    if (last !== undefined && i >= last) i++;
+    this.lastTake.set(name, i);
+    return this.play(name + i, opts);
+  }
+
   music(name: string | null, fade = 800) {
     if (this.currentMusic?.name === name) return;
     if (this.currentMusic) {
