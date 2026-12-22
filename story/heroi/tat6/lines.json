@@ -1,0 +1,410 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "borrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.55
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "dragao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.7
+  },
+  "galinha": {
+   "ref": null,
+   "pitch": 1.4,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Sexta marca. Dentro do vulcão. Porque na praia não tinha.",
+   "key": {
+    "vulcão": "red"
+   },
+   "must": [
+    "marca",
+    "praia"
+   ],
+   "say": "Sexta marca. Dentro do vulcão. Porque na praia não tinha."
+  },
+  {
+   "voice": "dragao",
+   "text": "Quem ousa?! Ah, oi. Vocês trouxeram salsicha?",
+   "key": {
+    "salsicha": "yellow"
+   },
+   "must": [
+    "trouxeram",
+    "salsicha"
+   ],
+   "say": "Quem ousa? Ah, oi. Vocês trouxeram salsicha?"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu vim buscar a sua marca.",
+   "key": {},
+   "must": [
+    "marca"
+   ],
+   "say": "Eu vim buscar a sua marca."
+  },
+  {
+   "voice": "dragao",
+   "text": "O meu fogo é a raiva. Quanta raiva cabe em você, pequenino?",
+   "key": {
+    "raiva": "red"
+   },
+   "must": [
+    "fogo",
+    "raiva"
+   ],
+   "say": "O meu fogo é a raiva. Quanta raiva cabe em você, pequenino?"
+  },
+  {
+   "voice": "bento",
+   "text": "Ele levou a minha irmã.",
+   "key": {
+    "irmã": "red"
+   },
+   "must": [
+    "levou",
+    "irmã"
+   ],
+   "say": "Ele levou a minha irmã."
+  },
+  {
+   "voice": "dragao",
+   "text": "É. Cabe bastante.",
+   "key": {
+    "bastante": "red"
+   },
+   "must": [
+    "cabe",
+    "bastante"
+   ],
+   "say": "É. Cabe bastante."
+  },
+  {
+   "voice": "bento",
+   "text": "Chama… do DRAGÃO!",
+   "key": {
+    "DRAGÃO": "yellow"
+   },
+   "must": [
+    "dragão"
+   ],
+   "say": "Chama do Dragão!",
+   "pause": 1.8
+  },
+  {
+   "voice": "tigre",
+   "text": "Menino, calma! Você está queimando a gente!",
+   "key": {
+    "gente": "red"
+   },
+   "must": [
+    "calma",
+    "gente"
+   ],
+   "say": "Menino, calma! Você está queimando a gente!"
+  },
+  {
+   "voice": "iris",
+   "text": "Bento! Olha pra mim. Respira.",
+   "key": {
+    "Respira": "yellow"
+   },
+   "must": [
+    "olha",
+    "respira"
+   ],
+   "say": "Bento! Olha pra mim. Respira."
+  },
+  {
+   "voice": "dragao",
+   "text": "Fogo sem cuidado só faz cinza. Lembre disso.",
+   "key": {
+    "cinza": "red"
+   },
+   "must": [
+    "fogo",
+    "cinza"
+   ],
+   "say": "Fogo sem cuidado só faz cinza. Lembre disso."
+  },
+  {
+   "voice": "tigre",
+   "text": "E cuidado com o soluço de fogo. Adeus, sobrancelhas.",
+   "key": {
+    "sobrancelhas": "red"
+   },
+   "must": [
+    "cuidado",
+    "fogo"
+   ],
+   "say": "E cuidado com o soluço de fogo. Adeus, sobrancelhas.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Seis marcas. E a torre do Barão abriu a porta… sozinha.",
+   "key": {
+    "sozinha": "red"
+   },
+   "must": [
+    "torre",
+    "porta"
+   ],
+   "say": "Seis marcas. E a torre do Barão abriu a porta... sozinha."
+  },
+  {
+   "voice": "iris",
+   "text": "Isso é uma armadilha, né?",
+   "key": {},
+   "must": [
+    "armadilha"
+   ],
+   "say": "Isso é uma armadilha, né?"
+  },
+  {
+   "voice": "bento",
+   "text": "Com certeza.",
+   "key": {
+    "certeza": "yellow"
+   },
+   "must": [
+    "certeza"
+   ],
+   "say": "Com certeza."
+  },
+  {
+   "voice": "borrao",
+   "text": "Bem-vinda, minha coleção!",
+   "key": {
+    "coleção": "yellow"
+   },
+   "must": [
+    "minha"
+   ],
+   "say": "Bem-vinda, minha coleção!"
+  },
+  {
+   "voice": "nina",
+   "text": "Bento!",
+   "key": {
+    "Bento": "yellow"
+   },
+   "must": [],
+   "say": "Bento!"
+  },
+  {
+   "voice": "bento",
+   "text": "Nina! Eu estou aqui!",
+   "key": {
+    "aqui": "yellow"
+   },
+   "must": [
+    "aqui"
+   ],
+   "say": "Nina! Eu estou aqui!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela estava na última página. Quase sem cor.",
+   "key": {
+    "cor": "red"
+   },
+   "must": [
+    "página",
+    "cor"
+   ],
+   "say": "Ela estava na última página. Quase sem cor."
+  },
+  {
+   "voice": "borrao",
+   "text": "Uma troca. As suas seis marcas… pela menina.",
+   "key": {
+    "menina": "red"
+   },
+   "must": [
+    "troca",
+    "menina"
+   ],
+   "say": "Uma troca. As suas seis marcas... pela menina."
+  },
+  {
+   "voice": "tigre",
+   "text": "Não faz isso. Ele mente.",
+   "key": {
+    "mente": "red"
+   },
+   "must": [
+    "isso",
+    "mente"
+   ],
+   "say": "Não faz isso. Ele mente."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu sei. Mas, se existir uma chance… eu pago.",
+   "key": {
+    "pago": "yellow"
+   },
+   "must": [
+    "chance",
+    "pago"
+   ],
+   "say": "Eu sei. Mas, se existir uma chance... eu pago.",
+   "pause": 0.5
+  },
+  {
+   "voice": "tigre",
+   "text": "Foi uma honra, menino.",
+   "key": {
+    "honra": "yellow"
+   },
+   "must": [
+    "honra",
+    "menino"
+   ],
+   "say": "Foi uma honra, menino."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, uma por uma, ele entregou todas.",
+   "key": {
+    "entregou": "red"
+   },
+   "must": [
+    "uma",
+    "todas"
+   ],
+   "say": "E, uma por uma, ele entregou todas.",
+   "pause": 1.6
+  },
+  {
+   "voice": "borrao",
+   "text": "Mil e seis desenhos! Eu sou a maior obra de arte do mundo!",
+   "key": {
+    "arte": "yellow"
+   },
+   "must": [
+    "desenhos",
+    "arte"
+   ],
+   "say": "Mil e seis desenhos! Eu sou a maior obra de arte do mundo!"
+  },
+  {
+   "voice": "bento",
+   "text": "Agora solta a minha irmã.",
+   "key": {},
+   "must": [
+    "solta",
+    "irmã"
+   ],
+   "say": "Agora solta a minha irmã."
+  },
+  {
+   "voice": "borrao",
+   "text": "Ah. Isso. Eu menti.",
+   "key": {
+    "menti": "red"
+   },
+   "must": [
+    "menti"
+   ],
+   "say": "Ah. Isso. Eu menti.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele jogou Bento do alto da torre.",
+   "key": {
+    "torre": "red"
+   },
+   "must": [
+    "jogou",
+    "torre"
+   ],
+   "say": "E ele jogou Bento do alto da torre.",
+   "pause": 0.6
+  },
+  {
+   "voice": "iris",
+   "text": "Bento!",
+   "key": {
+    "Bento": "yellow"
+   },
+   "must": [],
+   "say": "Bento!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Sem força. Sem asas. Sem casco. Só um homem… caindo.",
+   "key": {
+    "caindo": "red"
+   },
+   "must": [
+    "força",
+    "homem"
+   ],
+   "say": "Sem força. Sem asas. Sem casco. Só um homem... caindo."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na mão dele, um desenho de caneta.",
+   "key": {
+    "caneta": "yellow"
+   },
+   "must": [
+    "mão",
+    "caneta"
+   ],
+   "say": "E, na mão dele, um desenho de caneta.",
+   "pause": 0.5
+  },
+  {
+   "voice": "galinha",
+   "text": "Có?",
+   "key": {
+    "Có": "red"
+   },
+   "must": [],
+   "say": "Có?",
+   "pause": 1.0
+  }
+ ]
+}

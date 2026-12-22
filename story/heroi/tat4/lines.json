@@ -1,0 +1,424 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "borrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.55
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "andorinha": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.9
+  },
+  "serpente": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Quarta marca. O pântano onde ninguém consegue mentir.",
+   "key": {
+    "mentir": "red"
+   },
+   "must": [
+    "marca",
+    "mentir"
+   ],
+   "say": "Quarta marca. O pântano onde ninguém consegue mentir."
+  },
+  {
+   "voice": "tigre",
+   "text": "Eu não tenho medo de nada. Tenho medo de pepino.",
+   "key": {
+    "pepino": "red"
+   },
+   "must": [
+    "medo",
+    "pepino"
+   ],
+   "say": "Eu não tenho medo de nada. Tenho medo de pepino.",
+   "pause": 0.3
+  },
+  {
+   "voice": "andorinha",
+   "text": "Eu já me perdi voltando pra casa!",
+   "key": {
+    "voltando": "red"
+   },
+   "must": [
+    "perdi",
+    "casa"
+   ],
+   "say": "Eu já me perdi voltando pra casa!"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu chorei no casamento de dois pombos.",
+   "key": {
+    "pombos": "red"
+   },
+   "must": [
+    "chorei",
+    "casamento"
+   ],
+   "say": "Eu chorei no casamento de dois pombos."
+  },
+  {
+   "voice": "iris",
+   "text": "Eu… vou esperar lá fora.",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "esperar",
+    "fora"
+   ],
+   "say": "Eu... vou esperar lá fora."
+  },
+  {
+   "voice": "serpente",
+   "text": "Fique, querida. Você é a mais interessante.",
+   "key": {
+    "interessante": "yellow"
+   },
+   "must": [
+    "fique",
+    "querida"
+   ],
+   "say": "Fique, querida. Você é a mais interessante."
+  },
+  {
+   "voice": "serpente",
+   "text": "Eu sou a Serpente. Eu mostro o que está escondido.",
+   "key": {
+    "Serpente": "yellow",
+    "escondido": "red"
+   },
+   "must": [
+    "mostro"
+   ],
+   "say": "Eu sou a Serpente. Eu mostro o que está escondido."
+  },
+  {
+   "voice": "serpente",
+   "text": "Uma pergunta, guerreiro. Só uma.",
+   "key": {
+    "uma": "red"
+   },
+   "must": [
+    "pergunta"
+   ],
+   "say": "Uma pergunta, guerreiro. Só uma."
+  },
+  {
+   "voice": "bento",
+   "text": "Íris… por que você está tremendo?",
+   "key": {
+    "tremendo": "red"
+   },
+   "must": [
+    "tremendo"
+   ],
+   "say": "Íris... por que você está tremendo?",
+   "pause": 0.4
+  },
+  {
+   "voice": "iris",
+   "text": "Porque eu trabalho pro Barão.",
+   "key": {
+    "Barão": "red"
+   },
+   "must": [
+    "trabalho"
+   ],
+   "say": "Porque eu trabalho pro Barão.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Nem o Tigre fez uma piada.",
+   "key": {
+    "piada": "red"
+   },
+   "must": [
+    "piada"
+   ],
+   "say": "Nem o Tigre fez uma piada.",
+   "pause": 0.3
+  },
+  {
+   "voice": "iris",
+   "text": "Ele prendeu o meu irmão num quadro. Igual à sua Nina.",
+   "key": {
+    "irmão": "yellow"
+   },
+   "must": [
+    "irmão",
+    "quadro"
+   ],
+   "say": "Ele prendeu o meu irmão num quadro. Igual à sua Nina."
+  },
+  {
+   "voice": "iris",
+   "text": "E ele disse: me traz as marcas… e eu devolvo o menino.",
+   "key": {
+    "menino": "red"
+   },
+   "must": [
+    "marcas",
+    "menino"
+   ],
+   "say": "E ele disse: me traz as marcas... e eu devolvo o menino."
+  },
+  {
+   "voice": "bento",
+   "text": "Você podia ter me contado.",
+   "key": {
+    "contado": "yellow"
+   },
+   "must": [
+    "podia",
+    "contado"
+   ],
+   "say": "Você podia ter me contado."
+  },
+  {
+   "voice": "iris",
+   "text": "Eu ia contar. Toda noite… eu ia contar.",
+   "key": {},
+   "must": [
+    "contar",
+    "noite"
+   ],
+   "say": "Eu ia contar. Toda noite... eu ia contar."
+  },
+  {
+   "voice": "borrao",
+   "text": "Que cena comovente. Eu quase borrei.",
+   "key": {
+    "comovente": "red"
+   },
+   "must": [
+    "cena",
+    "quase"
+   ],
+   "say": "Que cena comovente. Eu quase borrei."
+  },
+  {
+   "voice": "bento",
+   "text": "Você!",
+   "key": {
+    "Você": "yellow"
+   },
+   "must": [
+    "você"
+   ],
+   "say": "Você!"
+  },
+  {
+   "voice": "borrao",
+   "text": "Íris, querida. O Tigre. Agora.",
+   "key": {
+    "Tigre": "red"
+   },
+   "must": [
+    "querida",
+    "agora"
+   ],
+   "say": "Íris, querida. O Tigre. Agora."
+  },
+  {
+   "voice": "iris",
+   "text": "Me perdoa.",
+   "key": {
+    "perdoa": "red"
+   },
+   "must": [
+    "perdoa"
+   ],
+   "say": "Me perdoa.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E ela arrancou a primeira marca.",
+   "key": {
+    "marca": "red"
+   },
+   "must": [
+    "primeira",
+    "marca"
+   ],
+   "say": "E ela arrancou a primeira marca.",
+   "pause": 1.2
+  },
+  {
+   "voice": "tigre",
+   "text": "Menino! Menino!",
+   "key": {
+    "Menino": "red"
+   },
+   "must": [
+    "menino"
+   ],
+   "say": "Menino! Menino!"
+  },
+  {
+   "voice": "bento",
+   "text": "TIGRE!",
+   "key": {
+    "TIGRE": "yellow"
+   },
+   "must": [
+    "tigre"
+   ],
+   "say": "Tigre!",
+   "pause": 0.4
+  },
+  {
+   "voice": "borrao",
+   "text": "Esse já é meu! Agora, me dá os outros!",
+   "key": {
+    "outros": "red"
+   },
+   "must": [
+    "meu",
+    "outros"
+   ],
+   "say": "Esse já é meu! Agora, me dá os outros!"
+  },
+  {
+   "voice": "serpente",
+   "text": "Quer fugir, guerreiro? Ou quer que ele ache que você fugiu?",
+   "key": {
+    "ache": "red"
+   },
+   "must": [
+    "fugir",
+    "fugiu"
+   ],
+   "say": "Quer fugir, guerreiro? Ou quer que ele ache que você fugiu?"
+  },
+  {
+   "voice": "bento",
+   "text": "Véu… da SERPENTE!",
+   "key": {
+    "SERPENTE": "yellow"
+   },
+   "must": [
+    "serpente"
+   ],
+   "say": "Véu da Serpente!",
+   "pause": 1.7
+  },
+  {
+   "voice": "borrao",
+   "text": "Cem Bentos?! Qual é o verdadeiro?!",
+   "key": {
+    "verdadeiro": "red"
+   },
+   "must": [
+    "qual",
+    "verdadeiro"
+   ],
+   "say": "Cem Bentos? Qual é o verdadeiro?"
+  },
+  {
+   "voice": "bento",
+   "text": "O que está te dando um chute.",
+   "key": {
+    "chute": "yellow"
+   },
+   "must": [
+    "chute"
+   ],
+   "say": "O que está te dando um chute.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O Barão fugiu com o Tigre. E Íris fugiu com a culpa.",
+   "key": {
+    "culpa": "red"
+   },
+   "must": [
+    "fugiu",
+    "culpa"
+   ],
+   "say": "O Barão fugiu com o Tigre. E Íris fugiu com a culpa."
+  },
+  {
+   "voice": "andorinha",
+   "text": "E o seu efeito colateral, qual é?",
+   "key": {},
+   "must": [
+    "efeito"
+   ],
+   "say": "E o seu efeito colateral, qual é?"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu só consigo falar a verdade. E a verdade é que… eu sinto falta dela.",
+   "key": {
+    "dela": "red"
+   },
+   "must": [
+    "verdade",
+    "falta"
+   ],
+   "say": "Eu só consigo falar a verdade. E a verdade é que... eu sinto falta dela."
+  },
+  {
+   "voice": "serpente",
+   "text": "E do gato?",
+   "key": {
+    "gato": "red"
+   },
+   "must": [
+    "gato"
+   ],
+   "say": "E do gato?"
+  },
+  {
+   "voice": "bento",
+   "text": "Do gato… mais.",
+   "key": {
+    "mais": "yellow"
+   },
+   "must": [
+    "gato"
+   ],
+   "say": "Do gato... mais.",
+   "pause": 0.8
+  }
+ ]
+}

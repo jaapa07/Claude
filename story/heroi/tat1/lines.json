@@ -1,0 +1,485 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "borrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.55
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Este é o homem mais assustador da vila.",
+   "key": {
+    "assustador": "yellow"
+   },
+   "must": [
+    "homem",
+    "vila"
+   ],
+   "say": "Este é o homem mais assustador da vila."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele carrega pianos. Levanta carroças. E tem pavor… de agulha.",
+   "key": {
+    "pavor": "red"
+   },
+   "must": [
+    "pianos",
+    "agulha"
+   ],
+   "say": "Ele carrega pianos. Levanta carroças. E tem pavor... de agulha."
+  },
+  {
+   "voice": "bento",
+   "text": "Tira isso daqui! Tira! Tira!",
+   "key": {
+    "Tira": "red"
+   },
+   "must": [
+    "tira"
+   ],
+   "say": "Tira isso daqui! Tira! Tira!"
+  },
+  {
+   "voice": "nina",
+   "text": "Bento, é uma caneta.",
+   "key": {
+    "caneta": "yellow"
+   },
+   "must": [
+    "caneta"
+   ],
+   "say": "Bento, é uma caneta."
+  },
+  {
+   "voice": "bento",
+   "text": "Tem ponta!",
+   "key": {
+    "ponta": "red"
+   },
+   "must": [
+    "ponta"
+   ],
+   "say": "Tem ponta!",
+   "pause": 0.3
+  },
+  {
+   "voice": "nina",
+   "text": "Fica quieto. Pronto! Desenhei uma fênix na sua mão!",
+   "key": {
+    "fênix": "yellow"
+   },
+   "must": [
+    "quieto",
+    "mão"
+   ],
+   "say": "Fica quieto. Pronto! Desenhei uma fênix na sua mão!"
+  },
+  {
+   "voice": "bento",
+   "text": "Nina… isso é uma galinha.",
+   "key": {
+    "galinha": "red"
+   },
+   "must": [
+    "galinha"
+   ],
+   "say": "Nina... isso é uma galinha."
+  },
+  {
+   "voice": "nina",
+   "text": "É uma fênix! Ela só está de perfil.",
+   "key": {
+    "perfil": "yellow"
+   },
+   "must": [
+    "perfil"
+   ],
+   "say": "É uma fênix! Ela só está de perfil.",
+   "pause": 0.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquele dia, o céu da vila começou a pingar.",
+   "key": {
+    "pingar": "red"
+   },
+   "must": [
+    "dia",
+    "vila"
+   ],
+   "say": "Naquele dia, o céu da vila começou a pingar."
+  },
+  {
+   "voice": "borrao",
+   "text": "Que vila mais colorida! Eu vou querer tudo.",
+   "key": {
+    "tudo": "red"
+   },
+   "must": [
+    "vila",
+    "tudo"
+   ],
+   "say": "Que vila mais colorida! Eu vou querer tudo."
+  },
+  {
+   "voice": "bento",
+   "text": "Quem é essa… mancha?",
+   "key": {
+    "mancha": "red"
+   },
+   "must": [
+    "mancha"
+   ],
+   "say": "Quem é essa... mancha?"
+  },
+  {
+   "voice": "borrao",
+   "text": "Mancha?! Eu sou o Barão Borrão! Eu coleciono desenhos!",
+   "key": {
+    "Borrão": "yellow"
+   },
+   "must": [
+    "desenhos"
+   ],
+   "say": "Mancha? Eu sou o Barão Borrão! Eu coleciono desenhos!"
+  },
+  {
+   "voice": "borrao",
+   "text": "E olha só… uma menina que desenha.",
+   "key": {
+    "desenha": "red"
+   },
+   "must": [
+    "menina"
+   ],
+   "say": "E olha só... uma menina que desenha."
+  },
+  {
+   "voice": "nina",
+   "text": "Bento! Bento! Socorro!",
+   "key": {
+    "Bento": "yellow"
+   },
+   "must": [
+    "socorro"
+   ],
+   "say": "Bento! Bento! Socorro!"
+  },
+  {
+   "voice": "bento",
+   "text": "Solta a minha irmã!",
+   "key": {
+    "irmã": "red"
+   },
+   "must": [
+    "irmã"
+   ],
+   "say": "Solta a minha irmã!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele correu. Mas ninguém segura tinta com as mãos.",
+   "key": {
+    "tinta": "red"
+   },
+   "must": [
+    "tinta",
+    "mãos"
+   ],
+   "say": "Ele correu. Mas ninguém segura tinta com as mãos."
+  },
+  {
+   "voice": "narradora",
+   "text": "Em um minuto, levaram as cores. E levaram a Nina.",
+   "key": {
+    "Nina": "red"
+   },
+   "must": [
+    "minuto",
+    "cores"
+   ],
+   "say": "Em um minuto, levaram as cores. E levaram a Nina.",
+   "pause": 0.7
+  },
+  {
+   "voice": "nanquim",
+   "text": "Vai ficar chorando ou vai entrar?",
+   "key": {
+    "entrar": "yellow"
+   },
+   "must": [
+    "entrar"
+   ],
+   "say": "Vai ficar chorando ou vai entrar?"
+  },
+  {
+   "voice": "bento",
+   "text": "Dona Nanquim? A senhora não vende linha?",
+   "key": {
+    "linha": "red"
+   },
+   "must": [
+    "senhora",
+    "linha"
+   ],
+   "say": "Dona Nanquim? A senhora não vende linha?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Linha, botão… e poder. Senta aí.",
+   "key": {
+    "poder": "yellow"
+   },
+   "must": [
+    "botão",
+    "poder"
+   ],
+   "say": "Linha, botão... e poder. Senta aí."
+  },
+  {
+   "voice": "nanquim",
+   "text": "São sete marcas. Cada uma acorda uma fera. Com as sete, você abre a torre dele.",
+   "key": {
+    "sete": "yellow"
+   },
+   "must": [
+    "marcas",
+    "torre"
+   ],
+   "say": "São sete marcas. Cada uma acorda uma fera. Com as sete, você abre a torre dele."
+  },
+  {
+   "voice": "bento",
+   "text": "Ótimo! E como eu ganho essas marcas?",
+   "key": {},
+   "must": [
+    "marcas"
+   ],
+   "say": "Ótimo! E como eu ganho essas marcas?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Com isto aqui.",
+   "key": {
+    "isto": "yellow"
+   },
+   "must": [
+    "aqui"
+   ],
+   "say": "Com isto aqui."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era a maior agulha do mundo.",
+   "key": {
+    "agulha": "red"
+   },
+   "must": [
+    "agulha",
+    "mundo"
+   ],
+   "say": "Era a maior agulha do mundo.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele desmaiou. Três vezes.",
+   "key": {
+    "Três": "red"
+   },
+   "must": [
+    "desmaiou",
+    "vezes"
+   ],
+   "say": "Ele desmaiou. Três vezes.",
+   "pause": 0.4
+  },
+  {
+   "voice": "bento",
+   "text": "Pela Nina. Pode furar.",
+   "key": {
+    "furar": "yellow"
+   },
+   "must": [
+    "pode",
+    "furar"
+   ],
+   "say": "Pela Nina. Pode furar.",
+   "pause": 0.5
+  },
+  {
+   "voice": "tigre",
+   "text": "Quem foi que me acordou?!",
+   "key": {
+    "acordou": "yellow"
+   },
+   "must": [
+    "quem"
+   ],
+   "say": "Quem foi que me acordou?"
+  },
+  {
+   "voice": "bento",
+   "text": "O meu braço… falou.",
+   "key": {
+    "falou": "red"
+   },
+   "must": [
+    "braço"
+   ],
+   "say": "O meu braço... falou."
+  },
+  {
+   "voice": "tigre",
+   "text": "Eu sou o Tigre! Eu sou a força! E eu tô com fome!",
+   "key": {
+    "Tigre": "yellow",
+    "fome": "red"
+   },
+   "must": [
+    "força",
+    "fome"
+   ],
+   "say": "Eu sou o Tigre! Eu sou a força! E eu tô com fome!"
+  },
+  {
+   "voice": "rabisco",
+   "text": "Achamos o grandão! Pega ele!",
+   "key": {},
+   "must": [
+    "pega"
+   ],
+   "say": "Achamos o grandão! Pega ele!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Fecha a mão, menino. E bate.",
+   "key": {
+    "bate": "yellow"
+   },
+   "must": [
+    "mão"
+   ],
+   "say": "Fecha a mão, menino. E bate."
+  },
+  {
+   "voice": "bento",
+   "text": "Garra… do TIGRE!",
+   "key": {
+    "TIGRE": "yellow"
+   },
+   "must": [
+    "tigre"
+   ],
+   "say": "Garra do Tigre!",
+   "pause": 1.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Um soco. Quarenta monstros. E uma padaria a menos.",
+   "key": {
+    "padaria": "red"
+   },
+   "must": [
+    "soco",
+    "monstros"
+   ],
+   "say": "Um soco. Quarenta monstros. E uma padaria a menos."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Toda marca tem um efeito colateral. O do Tigre é…",
+   "key": {},
+   "must": [
+    "marca",
+    "efeito"
+   ],
+   "say": "Toda marca tem um efeito colateral. O do Tigre é..."
+  },
+  {
+   "voice": "bento",
+   "text": "Miau.",
+   "key": {
+    "Miau": "red"
+   },
+   "must": [],
+   "say": "Miau!",
+   "pause": 0.6
+  },
+  {
+   "voice": "tigre",
+   "text": "Que vergonha.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "vergonha"
+   ],
+   "say": "Que vergonha."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Uma já foi. Faltam seis. E você tem sete dias.",
+   "key": {
+    "seis": "yellow"
+   },
+   "must": [
+    "faltam",
+    "dias"
+   ],
+   "say": "Uma já foi. Faltam seis. E você tem sete dias."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na mão dele, esquecida… a galinha piscou.",
+   "key": {
+    "piscou": "red"
+   },
+   "must": [
+    "mão",
+    "galinha"
+   ],
+   "say": "E, na mão dele, esquecida... a galinha piscou.",
+   "pause": 0.8
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "rabiscao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.66,
+   "ex": 0.6
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "andorinha": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.9
+  },
+  "tartaruga": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.7,
+   "ex": 0.35
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Terceira marca. No vale onde nada tem pressa.",
+   "key": {
+    "vale": "yellow"
+   },
+   "must": [
+    "marca",
+    "pressa"
+   ],
+   "say": "Terceira marca. No vale onde nada tem pressa."
+  },
+  {
+   "voice": "bento",
+   "text": "Cadê a fera? Cadê? Cadê? Cadê?",
+   "key": {
+    "Cadê": "red"
+   },
+   "must": [
+    "fera"
+   ],
+   "say": "Cadê a fera? Cadê? Cadê? Cadê?"
+  },
+  {
+   "voice": "iris",
+   "text": "Você está em cima dela.",
+   "key": {
+    "dela": "red"
+   },
+   "must": [
+    "cima"
+   ],
+   "say": "Você está em cima dela.",
+   "pause": 0.4
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Bom… dia.",
+   "key": {
+    "dia": "yellow"
+   },
+   "must": [
+    "dia"
+   ],
+   "say": "Bom dia.",
+   "pause": 0.3
+  },
+  {
+   "voice": "bento",
+   "text": "A montanha falou!",
+   "key": {
+    "falou": "red"
+   },
+   "must": [
+    "montanha"
+   ],
+   "say": "A montanha falou!"
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Eu sou a Tartaruga. Quer a minha marca? Fique… parado.",
+   "key": {
+    "Tartaruga": "yellow",
+    "parado": "red"
+   },
+   "must": [
+    "marca",
+    "parado"
+   ],
+   "say": "Eu sou a Tartaruga. Quer a minha marca? Fique... parado."
+  },
+  {
+   "voice": "bento",
+   "text": "Só isso? Fácil!",
+   "key": {},
+   "must": [
+    "isso"
+   ],
+   "say": "Só isso? Fácil!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Durou quatro segundos.",
+   "key": {
+    "segundos": "red"
+   },
+   "must": [
+    "quatro",
+    "segundos"
+   ],
+   "say": "Durou quatro segundos.",
+   "pause": 0.5
+  },
+  {
+   "voice": "andorinha",
+   "text": "Parado?! Ficar parado é crime!",
+   "key": {
+    "crime": "red"
+   },
+   "must": [
+    "parado",
+    "crime"
+   ],
+   "say": "Parado? Ficar parado é crime!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Eu consigo. Eu durmo dezoito horas por dia.",
+   "key": {
+    "dezoito": "yellow"
+   },
+   "must": [
+    "durmo",
+    "horas"
+   ],
+   "say": "Eu consigo. Eu durmo dezoito horas por dia."
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Ficar parado não é dormir. É não fugir.",
+   "key": {
+    "dormir": "red",
+    "fugir": "red"
+   },
+   "must": [
+    "parado",
+    "fugir"
+   ],
+   "say": "Ficar parado não é dormir. É não fugir.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi aí que o Barão mandou o maior dos seus monstros.",
+   "key": {
+    "maior": "red"
+   },
+   "must": [
+    "maior",
+    "monstros"
+   ],
+   "say": "Foi aí que o Barão mandou o maior dos seus monstros."
+  },
+  {
+   "voice": "rabiscao",
+   "text": "Rabiscão… ESMAGAR!",
+   "key": {
+    "ESMAGAR": "red"
+   },
+   "must": [
+    "esmagar"
+   ],
+   "say": "Rabiscão! Esmagar!",
+   "pause": 0.5
+  },
+  {
+   "voice": "iris",
+   "text": "Tem uma vila lá embaixo! Tem crianças!",
+   "key": {
+    "crianças": "red"
+   },
+   "must": [
+    "vila",
+    "crianças"
+   ],
+   "say": "Tem uma vila lá embaixo! Tem crianças!"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu consigo correr. Eu tiro a gente daqui.",
+   "key": {
+    "gente": "red"
+   },
+   "must": [
+    "correr",
+    "daqui"
+   ],
+   "say": "Eu consigo correr. Eu tiro a gente daqui."
+  },
+  {
+   "voice": "iris",
+   "text": "E eles?",
+   "key": {
+    "eles": "red"
+   },
+   "must": [
+    "eles"
+   ],
+   "say": "E eles?",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E o homem mais rápido do mundo… parou.",
+   "key": {
+    "parou": "yellow"
+   },
+   "must": [
+    "homem",
+    "mundo"
+   ],
+   "say": "E o homem mais rápido do mundo... parou.",
+   "pause": 0.5
+  },
+  {
+   "voice": "bento",
+   "text": "Daqui… você não passa.",
+   "key": {
+    "passa": "red"
+   },
+   "must": [
+    "daqui",
+    "passa"
+   ],
+   "say": "Daqui... você não passa."
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Agora… você entendeu.",
+   "key": {
+    "entendeu": "yellow"
+   },
+   "must": [
+    "agora"
+   ],
+   "say": "Agora... você entendeu."
+  },
+  {
+   "voice": "bento",
+   "text": "Casco… da TARTARUGA!",
+   "key": {
+    "TARTARUGA": "yellow"
+   },
+   "must": [
+    "tartaruga"
+   ],
+   "say": "Casco da Tartaruga!",
+   "pause": 1.8
+  },
+  {
+   "voice": "rabiscao",
+   "text": "Ai! O meu dedinho!",
+   "key": {
+    "dedinho": "red"
+   },
+   "must": [
+    "meu"
+   ],
+   "say": "Ai! O meu dedinho!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O monstro bateu por uma hora. E depois sentou pra chorar.",
+   "key": {
+    "chorar": "red"
+   },
+   "must": [
+    "monstro",
+    "chorar"
+   ],
+   "say": "O monstro bateu por uma hora. E depois sentou pra chorar."
+  },
+  {
+   "voice": "iris",
+   "text": "Ele está… chorando?",
+   "key": {
+    "chorando": "red"
+   },
+   "must": [
+    "chorando"
+   ],
+   "say": "Ele está... chorando?"
+  },
+  {
+   "voice": "rabiscao",
+   "text": "Ninguém terminou de me desenhar.",
+   "key": {
+    "terminou": "red"
+   },
+   "must": [
+    "ninguém"
+   ],
+   "say": "Ninguém terminou de me desenhar."
+  },
+  {
+   "voice": "bento",
+   "text": "Vem cá. Alguém tem uma caneta?",
+   "key": {
+    "caneta": "yellow"
+   },
+   "must": [
+    "alguém",
+    "caneta"
+   ],
+   "say": "Vem cá. Alguém tem uma caneta?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Bento desenhou um sorriso. E o monstro foi embora feliz.",
+   "key": {
+    "feliz": "yellow"
+   },
+   "must": [
+    "sorriso",
+    "monstro"
+   ],
+   "say": "Bento desenhou um sorriso. E o monstro foi embora feliz.",
+   "pause": 0.4
+  },
+  {
+   "voice": "iris",
+   "text": "Você luta de um jeito estranho, sabia?",
+   "key": {
+    "estranho": "red"
+   },
+   "must": [
+    "jeito"
+   ],
+   "say": "Você luta de um jeito estranho, sabia?"
+  },
+  {
+   "voice": "bento",
+   "text": "Funcionou… não… funcionou?",
+   "key": {
+    "funcionou": "red"
+   },
+   "must": [
+    "funcionou"
+   ],
+   "say": "Funcionou... não... funcionou?"
+  },
+  {
+   "voice": "tigre",
+   "text": "Efeito colateral. Ele ficou lento.",
+   "key": {
+    "lento": "red"
+   },
+   "must": [
+    "efeito"
+   ],
+   "say": "Efeito colateral. Ele ficou lento."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Eu vou enlouquecer!",
+   "key": {
+    "enlouquecer": "red"
+   },
+   "must": [
+    "vou"
+   ],
+   "say": "Eu vou enlouquecer!"
+  },
+  {
+   "voice": "iris",
+   "text": "Bento… se alguém que você confia mentisse pra você?",
+   "key": {},
+   "must": [
+    "alguém",
+    "confia"
+   ],
+   "say": "Bento... se alguém que você confia mentisse pra você?"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu ia querer saber… o porquê.",
+   "key": {
+    "porquê": "yellow"
+   },
+   "must": [
+    "querer",
+    "saber"
+   ],
+   "say": "Eu ia querer saber... o porquê."
+  },
+  {
+   "voice": "narradora",
+   "text": "Íris quase contou a verdade. Quase.",
+   "key": {
+    "Quase": "red"
+   },
+   "must": [
+    "verdade"
+   ],
+   "say": "Íris quase contou a verdade. Quase.",
+   "pause": 0.8
+  }
+ ]
+}

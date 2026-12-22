@@ -217,7 +217,8 @@ export function person(c, ch, st) {
   c.save(); c.translate(0, neckY - R * 0.95); c.rotate(st.headTilt || 0); head(c, R, ch, Object.assign({ _body: true }, st)); c.restore();
   if (ch.scarf) { const sc = ch.scarf; c.fillStyle = sc; rrect(c, -tw * 0.85, neckY - 8, tw * 1.7, 34, 16, sc, 6); const fl = Math.sin(t * 5) * 10 + (st.wind || 0) * 60; poly(c, [[tw * 0.35, neckY + 14], [tw * 0.75, neckY + 16], [tw * 0.9 + fl, neckY + 110], [tw * 0.45 + fl, neckY + 104]], sc, 6); }
   // arms over the body
-  for (const A of [AL, AR]) { seg(c, A, 26, ch.top); blob(c, A[2][0], A[2][1], 15, 15, ch.fullHelm ? ch.top : ch.skin, 5); }
+  const aw = ch.armW || 26; for (const A of [AL, AR]) { seg(c, A, aw, ch.top); blob(c, A[2][0], A[2][1], 15 * aw / 26, 15 * aw / 26, ch.fullHelm ? ch.top : ch.skin, 5); }
+  if (ch.arms) ch.arms(c, AL, AR, st);
   if (st.hold) st.hold(c, AR[2], AL[2]);
   c.restore();
   c.restore();

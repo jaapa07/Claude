@@ -1,0 +1,427 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "borrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.55
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "andorinha": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.9
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Segunda marca. No penhasco mais alto do mundo.",
+   "key": {
+    "alto": "red"
+   },
+   "must": [
+    "marca",
+    "mundo"
+   ],
+   "say": "Segunda marca. No penhasco mais alto do mundo."
+  },
+  {
+   "voice": "bento",
+   "text": "Não tinha uma marca no térreo?",
+   "key": {
+    "térreo": "red"
+   },
+   "must": [
+    "marca"
+   ],
+   "say": "Não tinha uma marca no térreo?"
+  },
+  {
+   "voice": "tigre",
+   "text": "Deixa de ser gatinho. Sobe.",
+   "key": {
+    "Sobe": "yellow"
+   },
+   "must": [
+    "gatinho"
+   ],
+   "say": "Deixa de ser gatinho. Sobe."
+  },
+  {
+   "voice": "bento",
+   "text": "Falou o gato.",
+   "key": {
+    "gato": "red"
+   },
+   "must": [
+    "gato"
+   ],
+   "say": "Falou o gato.",
+   "pause": 0.3
+  },
+  {
+   "voice": "iris",
+   "text": "Bonito braço. Ele morde?",
+   "key": {
+    "morde": "red"
+   },
+   "must": [
+    "braço"
+   ],
+   "say": "Bonito braço. Ele morde?"
+  },
+  {
+   "voice": "bento",
+   "text": "Quem é você?",
+   "key": {},
+   "must": [
+    "quem"
+   ],
+   "say": "Quem é você?"
+  },
+  {
+   "voice": "iris",
+   "text": "Íris. Caçadora de marcas. E obrigada pelo sanduíche.",
+   "key": {
+    "Íris": "yellow",
+    "sanduíche": "red"
+   },
+   "must": [
+    "marcas",
+    "obrigada"
+   ],
+   "say": "Íris. Caçadora de marcas. E obrigada pelo sanduíche."
+  },
+  {
+   "voice": "bento",
+   "text": "Que sanduíche? Ei! O meu sanduíche!",
+   "key": {
+    "sanduíche": "red"
+   },
+   "must": [
+    "sanduíche"
+   ],
+   "say": "Que sanduíche? Ei! O meu sanduíche!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Ela levou a nossa comida. Isso é guerra.",
+   "key": {
+    "guerra": "red"
+   },
+   "must": [
+    "comida",
+    "guerra"
+   ],
+   "say": "Ela levou a nossa comida. Isso é guerra."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Atrasados! Atrasados! Todo mundo sempre atrasado!",
+   "key": {
+    "atrasado": "yellow"
+   },
+   "must": [
+    "mundo"
+   ],
+   "say": "Atrasados! Atrasados! Todo mundo sempre atrasado!"
+  },
+  {
+   "voice": "bento",
+   "text": "Você é a segunda fera? Você é pequenininha.",
+   "key": {
+    "pequenininha": "red"
+   },
+   "must": [
+    "segunda"
+   ],
+   "say": "Você é a segunda fera? Você é pequenininha."
+  },
+  {
+   "voice": "andorinha",
+   "text": "E você é lerdo! Quer a minha marca? Então me alcança!",
+   "key": {
+    "alcança": "yellow"
+   },
+   "must": [
+    "marca"
+   ],
+   "say": "E você é lerdo! Quer a minha marca? Então me alcança!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Primeira tentativa.",
+   "key": {},
+   "must": [
+    "tentativa"
+   ],
+   "say": "Primeira tentativa.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Décima tentativa.",
+   "key": {},
+   "must": [
+    "tentativa"
+   ],
+   "say": "Décima tentativa.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "A vaca também já estava cansada dele.",
+   "key": {
+    "vaca": "red"
+   },
+   "must": [
+    "vaca",
+    "cansada"
+   ],
+   "say": "A vaca também já estava cansada dele.",
+   "pause": 0.4
+  },
+  {
+   "voice": "iris",
+   "text": "Você corre olhando pro chão. Por isso que cai.",
+   "key": {
+    "chão": "red"
+   },
+   "must": [
+    "corre",
+    "cai"
+   ],
+   "say": "Você corre olhando pro chão. Por isso que cai."
+  },
+  {
+   "voice": "bento",
+   "text": "Se eu olhar pra frente, eu vejo a altura!",
+   "key": {
+    "altura": "red"
+   },
+   "must": [
+    "frente",
+    "altura"
+   ],
+   "say": "Se eu olhar pra frente, eu vejo a altura!"
+  },
+  {
+   "voice": "iris",
+   "text": "Então olha pra quem você quer salvar.",
+   "key": {
+    "salvar": "yellow"
+   },
+   "must": [
+    "quem",
+    "salvar"
+   ],
+   "say": "Então olha pra quem você quer salvar.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele pensou na Nina. E pulou.",
+   "key": {
+    "pulou": "yellow"
+   },
+   "must": [
+    "pensou"
+   ],
+   "say": "E ele pensou na Nina. E pulou.",
+   "pause": 0.9
+  },
+  {
+   "voice": "andorinha",
+   "text": "Ele pulou! Ele é maluco! Adorei! Toma a marca!",
+   "key": {
+    "Adorei": "yellow"
+   },
+   "must": [
+    "maluco",
+    "marca"
+   ],
+   "say": "Ele pulou! Ele é maluco! Adorei! Toma a marca!"
+  },
+  {
+   "voice": "bento",
+   "text": "Asa… da ANDORINHA!",
+   "key": {
+    "ANDORINHA": "yellow"
+   },
+   "must": [
+    "asa"
+   ],
+   "say": "Asa da Andorinha!",
+   "pause": 1.7
+  },
+  {
+   "voice": "iris",
+   "text": "Cadê ele?",
+   "key": {},
+   "must": [
+    "ele"
+   ],
+   "say": "Cadê ele?"
+  },
+  {
+   "voice": "bento",
+   "text": "Atrás de você. Devolve o sanduíche.",
+   "key": {
+    "Devolve": "red"
+   },
+   "must": [
+    "sanduíche"
+   ],
+   "say": "Atrás de você. Devolve o sanduíche."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Parados aí! Em nome do Barão!",
+   "key": {
+    "Barão": "red"
+   },
+   "must": [
+    "parados",
+    "nome"
+   ],
+   "say": "Parados aí! Em nome do Barão!"
+  },
+  {
+   "voice": "bento",
+   "text": "Íris, quantos são?",
+   "key": {},
+   "must": [
+    "quantos"
+   ],
+   "say": "Íris, quantos são?"
+  },
+  {
+   "voice": "iris",
+   "text": "Uns cem.",
+   "key": {
+    "cem": "yellow"
+   },
+   "must": [
+    "uns"
+   ],
+   "say": "Uns cem.",
+   "pause": 1.2
+  },
+  {
+   "voice": "bento",
+   "text": "Eram.",
+   "key": {
+    "Eram": "red"
+   },
+   "must": [
+    "eram"
+   ],
+   "say": "Eram.",
+   "pause": 0.4
+  },
+  {
+   "voice": "iris",
+   "text": "Tá bom. Isso foi legal.",
+   "key": {
+    "legal": "yellow"
+   },
+   "must": [
+    "legal"
+   ],
+   "say": "Tá bom. Isso foi legal."
+  },
+  {
+   "voice": "bento",
+   "text": "Então vamos logo que falta muito e eu tô com pressa e eu não consigo parar de falar!",
+   "key": {
+    "parar": "red",
+    "de": "red",
+    "falar": "red"
+   },
+   "must": [
+    "vamos",
+    "pressa",
+    "falar"
+   ],
+   "say": "Então vamos logo que falta muito e eu tô com pressa e eu não consigo parar de falar!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Efeito colateral. Socorro.",
+   "key": {
+    "Socorro": "red"
+   },
+   "must": [
+    "efeito"
+   ],
+   "say": "Efeito colateral. Socorro."
+  },
+  {
+   "voice": "iris",
+   "text": "Eu vou com vocês. Alguém precisa traduzir ele.",
+   "key": {
+    "traduzir": "red"
+   },
+   "must": [
+    "vocês",
+    "alguém"
+   ],
+   "say": "Eu vou com vocês. Alguém precisa traduzir ele."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, naquela noite, Íris mandou uma carta. Pro Barão.",
+   "key": {
+    "Barão": "red"
+   },
+   "must": [
+    "noite",
+    "carta"
+   ],
+   "say": "Mas, naquela noite, Íris mandou uma carta. Pro Barão."
+  },
+  {
+   "voice": "borrao",
+   "text": "Muito bem, Íris. Deixa ele juntar todas pra mim.",
+   "key": {
+    "todas": "yellow"
+   },
+   "must": [
+    "bem",
+    "todas"
+   ],
+   "say": "Muito bem, Íris. Deixa ele juntar todas pra mim.",
+   "pause": 0.6
+  }
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "andorinha": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.9
+  },
+  "tartaruga": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.7,
+   "ex": 0.35
+  },
+  "lobo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Quinta marca. Na montanha onde o frio morde.",
+   "key": {
+    "morde": "red"
+   },
+   "must": [
+    "marca",
+    "frio"
+   ],
+   "say": "Quinta marca. Na montanha onde o frio morde."
+  },
+  {
+   "voice": "bento",
+   "text": "Que silêncio. Ninguém reclamando de fome.",
+   "key": {
+    "fome": "red"
+   },
+   "must": [
+    "ninguém",
+    "fome"
+   ],
+   "say": "Que silêncio. Ninguém reclamando de fome."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Eu também sinto falta daquele gordo.",
+   "key": {
+    "gordo": "red"
+   },
+   "must": [
+    "falta"
+   ],
+   "say": "Eu também sinto falta daquele gordo."
+  },
+  {
+   "voice": "lobo",
+   "text": "Um homem sozinho na minha montanha. Que triste.",
+   "key": {
+    "triste": "red"
+   },
+   "must": [
+    "homem",
+    "montanha"
+   ],
+   "say": "Um homem sozinho na minha montanha. Que triste."
+  },
+  {
+   "voice": "bento",
+   "text": "Você é o Lobo?",
+   "key": {
+    "Lobo": "yellow"
+   },
+   "must": [
+    "você"
+   ],
+   "say": "Você é o Lobo?"
+  },
+  {
+   "voice": "lobo",
+   "text": "Eu só dou a minha marca pra quem tem matilha. Cadê a sua?",
+   "key": {
+    "matilha": "yellow"
+   },
+   "must": [
+    "marca"
+   ],
+   "say": "Eu só dou a minha marca pra quem tem matilha. Cadê a sua?"
+  },
+  {
+   "voice": "bento",
+   "text": "Uma foi sequestrada. O outro foi roubado. E a outra… roubou.",
+   "key": {
+    "roubado": "red"
+   },
+   "must": [
+    "outro",
+    "roubado"
+   ],
+   "say": "Uma foi sequestrada. O outro foi roubado. E a outra... roubou."
+  },
+  {
+   "voice": "lobo",
+   "text": "Então volta quando tiver amigos.",
+   "key": {
+    "amigos": "yellow"
+   },
+   "must": [
+    "volta",
+    "amigos"
+   ],
+   "say": "Então volta quando tiver amigos."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Surpresa! Duzentos contra um!",
+   "key": {
+    "um": "red"
+   },
+   "must": [
+    "duzentos"
+   ],
+   "say": "Surpresa! Duzentos contra um!"
+  },
+  {
+   "voice": "bento",
+   "text": "Contra quatro! Eu tenho uma ave, uma cobra e uma tartaruga!",
+   "key": {
+    "quatro": "yellow"
+   },
+   "must": [
+    "quatro",
+    "tartaruga"
+   ],
+   "say": "Contra quatro! Eu tenho uma ave, uma cobra e uma tartaruga!"
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Eu… já… vou.",
+   "key": {
+    "vou": "red"
+   },
+   "must": [
+    "vou"
+   ],
+   "say": "Eu já vou.",
+   "pause": 0.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele lutou até a neve ficar preta de tinta.",
+   "key": {
+    "preta": "red"
+   },
+   "must": [
+    "neve",
+    "tinta"
+   ],
+   "say": "Ele lutou até a neve ficar preta de tinta.",
+   "pause": 0.5
+  },
+  {
+   "voice": "bento",
+   "text": "Levanta, Bento. Levanta.",
+   "key": {
+    "Levanta": "red"
+   },
+   "must": [
+    "levanta"
+   ],
+   "say": "Levanta, Bento. Levanta.",
+   "pause": 0.4
+  },
+  {
+   "voice": "iris",
+   "text": "Ei! Rabiscos! Olhem só o que eu roubei do chefe de vocês!",
+   "key": {
+    "chefe": "red"
+   },
+   "must": [
+    "chefe",
+    "vocês"
+   ],
+   "say": "Ei! Rabiscos! Olhem só o que eu roubei do chefe de vocês!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Sentiram a minha FALTA?!",
+   "key": {
+    "FALTA": "yellow"
+   },
+   "must": [
+    "falta"
+   ],
+   "say": "Sentiram a minha falta?",
+   "pause": 1.4
+  },
+  {
+   "voice": "bento",
+   "text": "Tigre! E… Íris?",
+   "key": {
+    "Íris": "red"
+   },
+   "must": [
+    "tigre"
+   ],
+   "say": "Tigre! E... Íris?"
+  },
+  {
+   "voice": "iris",
+   "text": "Roubei de volta. Eu sou boa nisso.",
+   "key": {
+    "boa": "yellow"
+   },
+   "must": [
+    "volta",
+    "boa"
+   ],
+   "say": "Roubei de volta. Eu sou boa nisso."
+  },
+  {
+   "voice": "bento",
+   "text": "E o seu irmão?",
+   "key": {},
+   "must": [
+    "irmão"
+   ],
+   "say": "E o seu irmão?"
+  },
+  {
+   "voice": "iris",
+   "text": "Se eu salvar ele desse jeito… ele vai ter vergonha de mim.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "salvar",
+    "vergonha"
+   ],
+   "say": "Se eu salvar ele desse jeito... ele vai ter vergonha de mim."
+  },
+  {
+   "voice": "bento",
+   "text": "Então a gente salva os dois. Juntos.",
+   "key": {
+    "dois": "yellow"
+   },
+   "must": [
+    "dois",
+    "juntos"
+   ],
+   "say": "Então a gente salva os dois. Juntos."
+  },
+  {
+   "voice": "lobo",
+   "text": "Agora sim. Isso é uma matilha.",
+   "key": {
+    "matilha": "yellow"
+   },
+   "must": [
+    "agora"
+   ],
+   "say": "Agora sim. Isso é uma matilha.",
+   "pause": 0.4
+  },
+  {
+   "voice": "bento",
+   "text": "Uivo… do LOBO!",
+   "key": {
+    "LOBO": "yellow"
+   },
+   "must": [
+    "lobo"
+   ],
+   "say": "Uivo do Lobo!",
+   "pause": 1.7
+  },
+  {
+   "voice": "narradora",
+   "text": "E, de cada pegada na neve… levantou um lobo.",
+   "key": {
+    "lobo": "yellow"
+   },
+   "must": [
+    "cada",
+    "neve"
+   ],
+   "say": "E, de cada pegada na neve... levantou um lobo."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Gente, eu lembrei que eu tenho dentista!",
+   "key": {
+    "dentista": "red"
+   },
+   "must": [
+    "gente",
+    "dentista"
+   ],
+   "say": "Gente, eu lembrei que eu tenho dentista!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Eu senti falta disso. Não de você. Disso.",
+   "key": {
+    "você": "red"
+   },
+   "must": [
+    "falta"
+   ],
+   "say": "Eu senti falta disso. Não de você. Disso."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu também te amo, gato.",
+   "key": {
+    "gato": "yellow"
+   },
+   "must": [
+    "também",
+    "gato"
+   ],
+   "say": "Eu também te amo, gato."
+  },
+  {
+   "voice": "iris",
+   "text": "E o efeito colateral?",
+   "key": {},
+   "must": [
+    "efeito"
+   ],
+   "say": "E o efeito colateral?"
+  },
+  {
+   "voice": "bento",
+   "text": "Nenhum. Por quê? Auuuuu!",
+   "key": {
+    "Auuuuu": "red"
+   },
+   "must": [
+    "nenhum"
+   ],
+   "say": "Nenhum. Por quê? Auuuu!",
+   "pause": 0.4
+  },
+  {
+   "voice": "tigre",
+   "text": "Um gato. Morando com um cachorro. Que fase.",
+   "key": {
+    "cachorro": "red"
+   },
+   "must": [
+    "gato",
+    "cachorro"
+   ],
+   "say": "Um gato. Morando com um cachorro. Que fase."
+  },
+  {
+   "voice": "narradora",
+   "text": "Cinco marcas. Dois dias. E, no horizonte… o fogo do dragão.",
+   "key": {
+    "dragão": "red"
+   },
+   "must": [
+    "marcas",
+    "fogo"
+   ],
+   "say": "Cinco marcas. Dois dias. E, no horizonte... o fogo do dragão."
+  },
+  {
+   "voice": "nina",
+   "text": "Bento… vem logo. Eu estou ficando sem cor.",
+   "key": {
+    "sem": "red",
+    "cor": "red"
+   },
+   "must": [
+    "logo",
+    "cor"
+   ],
+   "say": "Bento... vem logo. Eu estou ficando sem cor.",
+   "pause": 0.8
+  }
+ ]
+}

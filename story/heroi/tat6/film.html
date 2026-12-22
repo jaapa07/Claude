@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Guerreiro Tatuado</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+run({ ep: 'EP 6 · DRAGÃO', title: 'O GUERREIRO TATUADO', freezeAt: ({ L1 }) => L1(30) + 0.8, tail: 4.2, end: { big: 'CONTINUA...', sub: 'O FINAL: A SÉTIMA MARCA', sepia: false, color: '#ffc21f' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const tA = L0(6) - 0.2, G = { dragao: 1 }, g0 = L0(21) + 0.3, gs = (L1(21) + 1.2 - g0) / 6, SIX = ORDER.slice(0, 6), left = t => SIX.filter((n, i) => t < g0 + i * gs);
+  const { A, S, cu, sp, bo, wide, soft, set, troop, blown, cast, card, slots, logo, flash } = kit(ctx, { tats: t => ['galinha'].concat(left(t).filter(n => n !== 'dragao' || t >= tA)), drain: t => t < L0(11) ? 0.25 : 0.76 });
+  const V = 'vulcao', R = 'torre', dk = (k = 0.5) => vignette(c, k, '20,10,40');
+  wide(0, V, (t, u) => { A('bento', { x: 400, y: 1700, t, s: 0.8, expr: 'tired', sweat: 1 }); A('iris', { x: 660, y: 1700, t, s: 0.8, expr: 'tired' }); }, { y: 1100, y2: 1320, z: 1.05, over: (t, u) => logo(u - 0.2, 'EP 6', 'DRAGÃO') });
+  S(1, (t, u) => { const k = w(1, 'Ah') - L0(1) - 0.1; if (u < k) { cam(c, { x: 540, y: 960, z: 1 + 0.1 * u, ...shake(t, 24) }, () => { SETS.vulcao(c, t); beast(c, 'dragao', 540, 760, 4.4, { t, talk: TK('dragao', t), mood: 'angry', fire: 1 }); }); } else { drain(0.25); cam(c, { x: 540, y: 1000, z: 1.0 }, () => { SETS.vulcao(c, t); beast(c, 'dragao', 540, 850, 3.3, { t, talk: TK('dragao', t), mood: 'happy' }); }); } });
+  cu(2, 'bento', V, { expr: 'determined', pose: 'fists' }); sp(3, 'dragao', V, { mood: 'angry', fire: 1 }); cu(4, 'bento', V, { expr: 'sad', look: [0, 0.7], b: { expr: 'angry', look: [0, 0] }, pmin: 1.2 }); sp(5, 'dragao', V, { mood: 'shock' });
+  cast(6, 'dragao'); at(w(6, 'DRAGÃO') + 0.3, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.15, ...shake(t, 34) }, () => { set(V, t); A('bento', { x: 160, y: 1720, t, expr: 'angry', yell: 1, armL: [0.6, -1.6], armR: [1.55, 0], lean: 0.15, glow: G }); flame(c, 330, 1490, u * 1.4, t, { len: 1100, up: 260, n: 44 }); }); flash(u, 0.25, '#fff0a0'); pop(c, 'FUUUSH!', u - 0.1, { y: 420, size: 220, col: '#ffb02e', life: 1.6 }); });
+  S(7, (t, u) => { cam(c, { x: 540, y: 1400, z: 1.5, ...shake(t, 16) }, () => { set(V, t); for (const [x, y, l] of [[300, 1700, 0], [760, 1700, 0]]) { c.save(); c.translate(x, y); c.rotate(-1.57 + (x < 540 ? -0.3 : 0.3)); flame(c, 0, 0, 2, t + x, { len: 620, n: 24 }); c.restore(); } A('bento', { x: 540, y: 1700, t, expr: 'angry', yell: 0.9, talk: 0.7, pose: 'flex', glow: { dragao: 1, tigre: 1 } }); }); beast(c, 'tigre', 850, 520, 1.5, { t, talk: TK('tigre', t), mood: 'shock' }); });
+  wide(8, V, (t, u) => { A('bento', { x: 380, y: 1700, t, expr: u > 1.2 ? 'sad' : 'angry', gloom: 0.6, look: [0.8, 0], glow: u > 1.6 ? {} : G }); A('iris', { x: 650, y: 1700, t, expr: 'determined', flip: true, armR: [1.5, 0], armL: [0.6, 0] }); }, { y: 1480, z: 1.9 });
+  sp(9, 'dragao', V, { mood: 'neutral', b: { mood: 'sad' } }); sp(10, 'tigre', V, { mood: 'sad', punch: false, s: 0.72, over: (t, u) => card(0, 'dragao', 9)(u - 0.1) });
+  wide(11, 'porta', (t, u) => { const k = clamp((t - w(11, 'abriu')) / 0.6); c.fillStyle = '#1d1628'; c.fillRect(390, 900, 150 * (1 - k), 425); c.fillRect(690 - 150 * (1 - k), 900, 150 * (1 - k), 425); A('bento', { x: 400, y: 1760, t, s: 0.8, expr: 'determined', look: [0.2, -1] }); A('iris', { x: 680, y: 1760, t, s: 0.8, expr: 'determined', look: [-0.2, -1] }); }, { y: 1000, y2: 1300, z: 1.1, over: (t, u) => { dk(); if (u < 2.2) slots(u, 6, 5); } });
+  cu(12, 'iris', 'porta', { expr: 'tired', look: [-0.8, 0] }); cu(13, 'bento', 'porta', { expr: 'smug', look: [0.6, 0] });
+  wide(14, R, (t, u) => borrao(c, 540, 1690, 1.15, { t, talk: TK('borrao', t), pose: 'open', tats: 6 }), { y: 1280, z: 1.25, over: () => dk() });
+  S(15, (t, u) => { soft(R, t); page(c, 540, 820, 1.4, () => A('ninaPB', { x: 0, y: 250, t, s: 1.75, expr: 'cry', open: 1, armL: [2.2, 0.3], armR: [2.2, 0.3], noShadow: true }), { rot: 0.02 * Math.sin(t * 9) }); dk(); }); cu(16, 'bento', R, { expr: 'cry', open: 1, armR: [1.5, 0], shake: 12 });
+  S(17, (t, u) => { soft(R, t); c.save(); c.globalAlpha = 1; page(c, 540, 820, 1.25 + 0.05 * u, () => { c.save(); c.globalAlpha = 1 - 0.45 * clamp(u / 2.5); A('ninaPB', { x: 0, y: 250, t, s: 1.75, expr: 'sad', noShadow: true, talk: 0 }); c.restore(); }); c.restore(); dk(0.65); });
+  bo(18, R, { pose: 'open', b: { pose: 'greed', look: [0.7, 0.4] } }); sp(19, 'tigre', R, { mood: 'angry' }); cu(20, 'bento', R, { expr: 'sad', look: [0, 0.6], b: { expr: 'determined', look: [0, 0] }, z: 2.9, over: () => dk() });
+  // the tiger says goodbye, then the six marks leave one by one
+  S(21, (t, u) => { soft(R, t); dk(0.7); cam(c, { x: 540, y: 1420, z: 2.3 }, () => A('bento', { x: 540, y: 1700, t, expr: 'sad', look: [0.7, 0], noShadow: true, glow: { tigre: 1 } })); beast(c, 'tigre', 820, 600 - 20 * u, 1.5, { t, talk: TK('tigre', t), mood: 'sad' }); });
+  S(22, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.3 }, () => { set(R, t); borrao(c, 800, 1690, 0.95, { t, talk: 0, pose: 'greed', look: [-0.9, 0], tats: 3 + Math.floor((t - g0) / gs) }); A('bento', { x: 250, y: 1720, t, expr: 'cry', armL: [1.2, 0.2], armR: [1.2, 0.2] }); SIX.forEach((n, i) => { const k = clamp((t - g0 - i * gs) / (gs * 1.5)); if (k <= 0 || k >= 1) return; beast(c, n, lerp(280, 790, ease(k)), 1470 - 420 * Math.sin(k * Math.PI), 0.5 + 0.9 * Math.sin(k * Math.PI), { t, talk: 0.6, mood: 'sad' }); }); }); dk(); }, -0.08);
+  bo(23, R, { pose: 'up', shake: 40, tats: 14, z: 1.7, b: { tats: 18, pose: 'open' }, over: (t, u) => sparkles(c, t, 540, 900, 480, 10) });
+  cu(24, 'bento', R, { expr: 'tired', gloom: 0.4, over: () => dk() }); bo(25, R, { pose: 'open', tats: 14, z: 2.0, b: { z: 2.3 }, punch: false });
+  S(26, (t, u) => { const k = ease((u - 0.9) / 1.6); set('ceu', t * 0.3); cam(c, { x: 540, y: 960, z: 1 }, () => { borrao(c, 860, 620, 0.6, { t, talk: 0, pose: 'point', tats: 14 }); A('bento', { x: lerp(620, 360, k), y: lerp(560, 1700, k * k), t, s: 1.1, rot: -k * 4, expr: 'shock', pose: 'up', noShadow: true }); }); });
+  cu(27, 'iris', R, { expr: 'cry', open: 1, yell: 1, armR: [1.6, 0], shake: 20, lines: 'rgba(255,255,255,0.5)' });
+  S(28, (t, u) => { set('ceu', t); c.save(); c.translate(540, 1080); c.rotate(0.25 * Math.sin(t * 1.4)); A('bento', { x: 0, y: 400, t, s: 2.3, expr: u > 2.6 ? 'sleep' : 'sad', armL: [2.3, 0.3], armR: [2.3, 0.3], legL: [0.4, 0.3], legR: [0.5, 0.4], noShadow: true }); c.restore(); for (const [wd, n, y] of [['força', 'tigre', 420], ['asas', 'andorinha', 420], ['casco', 'tartaruga', 420]]) { const q = t - w(28, wd); if (q > -0.05 && q < 0.75) { c.save(); c.globalAlpha = 1 - clamp(q / 0.75); beast(c, n, 540, y - q * 120, 1.7, { t, talk: 0, mood: 'sad' }); c.restore(); } } dk(0.55); });
+  S(29, (t, u) => { hand(c, t, { a: '#4a3f5a', b: '#574a68', spin: 0.15 }); dk(0.6); });
+  S(30, (t, u) => { hand(c, t, { a: '#ffc21f', b: '#ff8a1f', spin: 1.2, glow: clamp(u / 0.4), talk: TK('galinha', t) }); sparkles(c, t, 540, 900, 460, 12); pop(c, 'CÓ?', u, { x: 800, y: 480, size: 220, col: '#fff', life: 1.7 }); });
+} });
+</script></body></html>

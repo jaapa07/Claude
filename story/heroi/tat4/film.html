@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Guerreiro Tatuado</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+run({ ep: 'EP 4 · SERPENTE', title: 'O GUERREIRO TATUADO', freezeAt: ({ L1 }) => L1(31) + 0.7, tail: 4.2, end: { big: 'CONTINUA...', sub: 'MARCA 5: LOBO', sepia: false, color: '#ffc21f' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const tOut = w(19, 'arrancou'), tA = L0(24) - 0.2, G = { serpente: 1 };
+  const { A, S, cu, sp, bo, wide, soft, set, troop, blown, cast, card, slots, logo, flash } = kit(ctx, { tats: t => ['galinha', 'andorinha', 'tartaruga'].concat(t < tOut ? ['tigre'] : [], t < tA ? [] : ['serpente']) });
+  const N = 'pantano', dk = (t, k = 0.5) => vignette(c, k, '20,10,50'), nb = { over: t => dk(t) };
+  wide(0, N, (t, u) => { A('bento', { x: 330, y: 1700, t, s: 0.9, run: 6 }); A('iris', { x: 720, y: 1700, t, s: 0.9, expr: 'neutral', look: [0.6, 0.3] }); }, { y: 1150, y2: 1330, z: 1.1, over: (t, u) => { dk(t); logo(u - 0.2, 'EP 4', 'SERPENTE'); } });
+  sp(1, 'tigre', N, { mood: 'angry', punch: false }); at(w(1, 'Tenho') - 0.05, (t, u) => { soft(N, t); c.fillStyle = 'rgba(16,8,30,0.45)'; c.fillRect(0, 0, W, H); beast(c, 'tigre', 540 + 5 * Math.sin(t * 50), 700, 3.2, { t, talk: TK('tigre', t), mood: 'shock' }); c.save(); c.translate(540, 1180); c.rotate(0.3 + 0.1 * Math.sin(t * 3)); rrect(c, -210, -52, 420, 104, 52, '#4fae4a', 10); c.fillStyle = '#8fe07a'; for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(-160 + i * 54, (i % 2) * 34 - 17, 9, 0, 7); c.fill(); } c.restore(); });
+  sp(2, 'andorinha', N, { mood: 'sad', s: 0.92 }); cu(3, 'bento', N, { expr: 'cry', open: 1, pose: 'face' });
+  cu(4, 'iris', N, { expr: 'panic', sweat: 1, pose: 'shrug', ...nb });
+  S(5, (t, u) => { cam(c, { x: 540, y: 1380, z: 1.5 }, () => { set(N, t); const k = easeOut(u / 0.9); beast(c, 'serpente', 640, lerp(1900, 1250, k), 2.7, { t, talk: TK('serpente', t) }); A('iris', { x: 300, y: 1730, t, expr: 'shock', look: [0.9, -0.6] }); }); dk(t); });
+  sp(6, 'serpente', N, {}); sp(7, 'serpente', N, { b: { mood: 'happy' } });
+  cu(8, 'bento', N, { expr: 'neutral', look: [0.6, 0], b: { expr: 'sad', look: [0.6, 0] }, ...nb });
+  cu(9, 'iris', N, { expr: 'sad', look: [0, 0.8], punch: false }); at(w(9, 'BARÃO') - 0.1, (t, u) => { soft(N, t); dk(t, 0.75); cam(c, { x: 540, y: 1480, z: 3.4 + 0.1 * u }, () => A('iris', { x: 540, y: 1700, t, expr: 'cry', open: 1, noShadow: true })); });
+  S(10, (t, u) => { soft(N, t); dk(t, 0.6); beast(c, 'tigre', 540, 800, 3, { t, talk: 0, mood: 'sad' }); });
+  S(11, (t, u) => { soft('torre', t); dk(t); page(c, 340, 760, 0.95 * clamp(spring(u, 10, 7), 0, 1.1), () => A('irmaoPB', { x: 0, y: 270, t, s: 1.7, expr: 'sad', noShadow: true, talk: 0 }), { rot: -0.08 }); page(c, 760, 800, 0.95 * clamp(spring(u - (w(11, 'Igual') - L0(11)), 10, 7), 0, 1.1), () => A('ninaPB', { x: 0, y: 270, t, s: 1.7, expr: 'cry', open: 1, noShadow: true, talk: 0 }), { rot: 0.08 }); });
+  bo(12, 'torre', { pose: 'open' }); at(w(12, 'eu') - 0.05, (t, u) => { soft(N, t); dk(t); cam(c, { x: 540, y: 1470, z: 2.9 }, () => A('iris', { x: 540, y: 1700, t, expr: 'sad', pose: 'hold', noShadow: true })); });
+  cu(13, 'bento', N, { expr: 'sad', ...nb }); cu(14, 'iris', N, { expr: 'cry', open: 1, z: 2.8, ...nb });
+  wide(15, N, (t, u) => { const k = easeOut(u / 0.8); splat(c, 540, 1660, 300 * k, INK, 5); c.save(); c.beginPath(); c.rect(-400, -600, 2000, 2300); c.clip(); borrao(c, 540, lerp(2300, 1690, k), 1.05, { t, talk: TK('borrao', t), pose: 'open' }); c.restore(); }, { y: 1330, z: 1.35, shake: 26, over: t => dk(t) });
+  cu(16, 'bento', N, { expr: 'angry', shake: 20, pose: 'fists' }); bo(17, N, { pose: 'greed', look: [0.8, 0.5], z: 2.1 });
+  cu(18, 'iris', N, { expr: 'cry', open: 1, z: 3.0, look: [0, 0.5], ...nb });
+  S(19, (t, u) => { const k = clamp((t - tOut) / 0.9); cam(c, { x: 540, y: 1450, z: 1.8, ...shake(t, k > 0 ? 24 * (1 - k) : 0) }, () => { set(N, t); A('bento', { x: 330, y: 1700, t, expr: 'shock', look: [0.8, 0] }); A('iris', { x: lerp(560, 740, ease(k)), y: 1700, t, expr: 'cry', open: 1, flip: true, armR: [1.6, 0], armL: [0.6, 0] }); const x = lerp(400, 700, ease(k)), y = 1470 - 170 * Math.sin(k * 2.2); c.strokeStyle = '#ff8a1f'; c.lineWidth = 14 * (1 - k * 0.6); c.beginPath(); c.moveTo(395, 1500); c.quadraticCurveTo(500, 1300, x, y); c.stroke(); beast(c, 'tigre', x, y, 0.3 + 0.75 * k, { t, talk: k, mood: 'shock' }); }); dk(t); });
+  sp(20, 'tigre', N, { mood: 'shock', shake: 40, s: 0.8 }); cu(21, 'bento', N, { expr: 'cry', open: 1, yell: 0.8, shake: 30, armR: [1.5, 0], lines: 'rgba(255,255,255,0.6)' });
+  bo(22, N, { pose: 'up', shake: 24, expr: 'angry', tats: 8 });
+  sp(23, 'serpente', N, { mood: 'angry' }); cast(24, 'serpente');
+  const many = (t, u, n) => { const P = [[540, 1640], [230, 1660], [850, 1660], [90, 1560], [390, 1560], [690, 1560], [990, 1560], [240, 1480], [540, 1480], [840, 1480], [60, 1740], [380, 1770], [700, 1770], [1010, 1740]]; P.slice(0, n).map((p, i) => [...p, i]).sort((a, b) => a[1] - b[1]).forEach(([x, y, i]) => { c.save(); c.globalAlpha = 0.93; A('bento', { id: 'm' + i, x, y, t: t + i * 0.3, s: 0.72, expr: ['smug', 'angry', 'happy'][i % 3], pose: ['hips', 'fists', 'flex', 'shrug'][i % 4], glow: G }); c.restore(); }); };
+  at(w(24, 'SERPENTE') + 0.3, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.2, ...shake(t, 24 * Math.exp(-u)) }, () => { set(N, t); many(t, u, Math.ceil(clamp(u / 1.1) * 14)); }); c.save(); c.globalAlpha = 0.18; c.fillStyle = '#a94dff'; c.fillRect(0, 0, W, H); c.restore(); flash(u, 0.3, '#ecd4ff'); pop(c, 'PUF! PUF! PUF!', u - 0.1, { y: 430, size: 150, col: '#d8a8ff', life: 1.6 }); });
+  S(25, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.2 }, () => { set(N, t); many(t, u, 9); borrao(c, 540, 1800, 0.85, { t, talk: TK('borrao', t), expr: 'shock', look: [Math.sin(t * 7), 0] }); }); });
+  cu(26, 'bento', N, { expr: 'smug', glow: G, z: 2.9 });
+  at(L1(26) + 0.02, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.3, ...shake(t, 50 * Math.exp(-u * 1.5)) }, () => { set(N, t); borrao(c, 700 + 900 * u, 1650 - 900 * u + 400 * u * u, 0.95, { t, expr: 'shock', talk: 0.9, rot: u * 6, pose: 'up' }); A('bento', { x: 330, y: 1720, t, expr: 'angry', yell: 0.8, lean: -0.35, legR: [1.45, 0], glow: G }); smoke(c, 520, 1560, u, { n: 10 }); }); flash(u, 0.2); pop(c, 'POU!', u, { y: 440, size: 280, life: 1.2 }); });
+  wide(27, N, (t, u) => { const k = ease(u / 3); borrao(c, 700 + 80 * k, 1250 - 500 * k, 0.6, { t, talk: 0, pose: 'up' }); beast(c, 'tigre', 560 + 80 * k, 1130 - 500 * k, 0.6, { t, talk: 0.8, mood: 'sad' }); A('iris', { x: 760 + 260 * k, y: 1700, t, expr: 'cry', run: 12 }); A('bento', { x: 330, y: 1720, t, expr: 'sad', look: [0.7, -0.6] }); }, { y: 1300, z: 1.25, over: t => dk(t) });
+  sp(28, 'andorinha', N, { mood: 'neutral', punch: false, s: 0.72, over: (t, u) => card(0, 'serpente', 9)(u - 0.2) });
+  cu(29, 'bento', N, { expr: 'sad', look: [0, 0.5], glow: G, b: { expr: 'cry', open: 1 }, ...nb }); sp(30, 'serpente', N, { mood: 'happy' });
+  cu(31, 'bento', N, { expr: 'sad', b: { expr: 'cry' }, pose: 'chin', z: 2.9, ...nb });
+} });
+</script></body></html>
