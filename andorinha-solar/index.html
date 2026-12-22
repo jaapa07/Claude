@@ -2,10 +2,11 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Andorinha Solar</title>
 <meta name="claude:search" content="Jogo 3D de tiro espacial em português, com campanha de dez missões em mapa ramificado, rotas secretas e dois finais. O jogador pilota uma nave andorinha, um submarino e um veículo terrestre, em trilhos e em voo livre, com aliados, oficina de melhorias, medalhas, voo sem fim e desafio dos chefes. Visual low-poly, teclado, mouse ou toque. Rail shooter arcade, space shooter.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@500;700;900&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f3a4b">
+<link rel="stylesheet" href="assets/fontes.css">
 <style>
-:root{color-scheme:dark;--cream:#fff1d6;--ink:#0c2b3a;--coral:#ff5a3c;--teal:#25c2b5}
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:dark;--cream:#fff1d6;--ink:#0c2b3a;--coral:#ff5a3c;--teal:#25c2b5}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:#17667a;color:var(--cream);font:700 16px/1.45 "Nunito Sans",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
@@ -21,8 +22,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #panel{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:clamp(16px,4vw,44px);overflow:auto;background:linear-gradient(transparent 20%,#0c2b3ad9 85%)}
 #panel.full{background:#0f3a4b}#panel:not(.full)>:first-child{margin-top:auto}
 #panel p{margin:0;max-width:60ch;font-size:17px}
-#keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
-#keys b{color:#ffd166;font-weight:900}
 #hud{position:absolute;inset:0;pointer-events:none;padding:14px 16px;text-shadow:0 2px 0 #0c2b3a}
 #top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 #score{font:400 34px/1 "Lilita One",Impact,sans-serif;font-variant-numeric:tabular-nums}
@@ -35,31 +34,23 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #comm{position:absolute;left:16px;top:86px;display:flex;gap:10px;align-items:center;background:#0c2b3ae0;border-radius:14px;padding:8px 14px 8px 8px;max-width:min(400px,calc(100vw - 32px));font-size:15px;line-height:1.3;text-shadow:none}
 #face{flex:none;line-height:0}#comm svg{width:58px;height:58px;border-radius:9px}#comm b{display:block;color:#ffd166}
 #big{position:absolute;inset:34% 16px auto;text-align:center;font:400 clamp(30px,6vw,58px)/1 "Lilita One",Impact,sans-serif;text-shadow:0 4px 0 var(--ink)}
+#map{position:relative}#map svg{position:absolute;inset:0;width:100%;height:100%}#map .ic,#map .mst svg{position:static}#map button{position:absolute}
 #hurt{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 30px var(--coral);opacity:0}
 #pads{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,68px);gap:8px}
 #pads button{min-height:58px;padding:2px;background:#0c2b3acc;border:2px solid var(--cream);font-size:13px}
-#pbtn{pointer-events:auto;padding:8px 14px}
-@media(max-width:600px){#keys{font-size:14px}#boss{font-size:13px}#score{font-size:26px}}
+@media(max-width:600px){#boss{font-size:13px}#score{font-size:26px}}
 #info{text-align:right;font-size:14px;line-height:1.35;margin-top:6px}
 #top>div:last-child{text-align:right}
 #radar{position:absolute;inset:118px 16px auto auto;width:120px;height:120px}
-#map{position:relative;flex:none;height:clamp(230px,44vh,420px);border-radius:18px;background:radial-gradient(circle at 80% 20%,#2a7486,#0b2735 75%);width:100%}
-#map svg{position:absolute;inset:0;width:100%;height:100%}
-#map button{position:absolute;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #0c2b3a;font:400 18px "Lilita One",Impact,sans-serif;text-shadow:0 1px 3px #000}
-#map button[aria-pressed=true]{outline:4px solid #ffd166;outline-offset:2px}
-#map button:disabled{background:#1d4656!important;color:#7fa3ad;cursor:default}
-.sm{font-size:clamp(28px,5vw,42px);text-shadow:0 3px 0 var(--ink)}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-#med{display:flex;flex-wrap:wrap;gap:6px 18px}#med svg,.lv svg{width:18px;height:18px;vertical-align:-3px;margin-right:5px}
-#shop li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-bottom:2px solid #ffffff1f;padding:10px 0}#shop b{font:400 21px "Lilita One",Impact,sans-serif;color:#ffd166}
 button:disabled{opacity:.6;cursor:default}
-@media(max-width:600px){#map button{width:40px;height:40px;font-size:15px}#info{font-size:13px}#radar{width:92px;height:92px;inset:auto 14px 158px auto}#comm{top:108px}#boss{flex-basis:130px}}
+@media(max-width:600px){#info{font-size:13px}#radar{width:92px;height:92px;inset:auto 14px 158px auto}#comm{top:108px}#boss{flex-basis:130px}}
 @media(max-height:480px){h1{font-size:44px}#comm{top:64px;max-width:300px;font-size:13px}#radar{inset:90px 16px auto auto;width:84px;height:84px}}
 /* aventura a pé */
 #rhud{position:absolute;inset:0;pointer-events:none;padding:14px 16px;text-shadow:0 1px 3px #0c2b3a}
 #rt{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}#rme{width:min(330px,56vw);display:grid;grid-template-columns:64px 1fr;gap:4px 10px;align-items:center}#rcara{position:relative;width:64px;height:64px}#rcara svg{width:64px;height:64px;border-radius:50%;display:block;border:3px solid #fff1d6;box-shadow:0 2px 0 #0c2b3a,0 6px 16px #0c2b3a66;background:#e2543a}#rnv{position:absolute;right:-5px;bottom:-5px;min-width:25px;height:25px;padding:0 5px;border-radius:13px;background:#ffd166;color:var(--ink);font:400 16px/25px "Lilita One",Impact,sans-serif;text-align:center;text-shadow:none;box-shadow:0 0 0 2px var(--ink)}#rbs{display:grid;gap:5px}#rhp{height:17px;border-radius:4px 10px 10px 4px;position:relative}#rhp i,#rhp u{position:absolute;inset:0;height:100%;width:100%;transform-origin:0 0}#rhp u{background:#ffb08a}#rhp i{box-shadow:inset 0 5px 0 #ffffff38,inset 0 -3px 0 #00000022}
 #rxp{height:7px;border-width:1.500px;width:72%}#rxp i{background:#ffd166}#rbal{display:flex;gap:4px;flex-wrap:wrap;min-height:15px}#rbal i{width:7px;height:15px;border-radius:4px 4px 1px 1px;background:#0c2b3a99;transform:skewX(-10deg)}#rbal i.on{background:linear-gradient(#ffe7a0 55%,#e0963a 55%);box-shadow:0 1px 2px #0c2b3a99}#rinv{grid-column:1/3;justify-self:start;display:flex;gap:14px;margin-top:4px;padding:4px 12px 4px 8px;border-radius:14px;background:#0c2b3a99;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}#rinv span{display:inline-flex;gap:5px;align-items:center}#rinv svg{width:20px;height:20px;filter:drop-shadow(0 1px 1px #0c2b3a)}
-#rdir{display:grid;justify-items:end;gap:10px;max-width:min(320px,40vw)}#rdir p{margin:0;font-size:15px;line-height:1.3;font-weight:700;text-align:right;text-wrap:balance;background:linear-gradient(90deg,transparent,#0c2b3a99 24%);padding:6px 12px 6px 34px;border-right:4px solid #ffd166}#rpb{pointer-events:auto;padding:8px 14px}
+#rdir{display:grid;justify-items:end;gap:10px;max-width:min(320px,40vw)}#rdir p{margin:0;font-size:15px;line-height:1.3;font-weight:700;text-align:right;text-wrap:balance;background:linear-gradient(90deg,transparent,#0c2b3a99 24%);padding:6px 12px 6px 34px;border-right:4px solid #ffd166}
 #rboss{flex:0 1 380px;text-align:center}#rboss .bar i{background:var(--coral)}
 #rmira{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:radial-gradient(circle,#fff1d6 0 1.800px,transparent 2.400px);box-shadow:0 0 0 1.500px #fff1d680;transition:width .12s,height .12s,margin .12s}#rmira.on{width:46px;height:46px;margin:-23px;box-shadow:none;border-radius:0;background:linear-gradient(#ff5a3c 0 0) 0 0/12px 3px,linear-gradient(#ff5a3c 0 0) 0 0/3px 12px,linear-gradient(#ff5a3c 0 0) 100% 0/12px 3px,linear-gradient(#ff5a3c 0 0) 100% 0/3px 12px,linear-gradient(#ff5a3c 0 0) 0 100%/12px 3px,linear-gradient(#ff5a3c 0 0) 0 100%/3px 12px,linear-gradient(#ff5a3c 0 0) 100% 100%/12px 3px,linear-gradient(#ff5a3c 0 0) 100% 100%/3px 12px;background-repeat:no-repeat}
 #rseta{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;font-size:13px;white-space:nowrap}#rseta i{width:14px;height:14px;background:#ffd166;transform:rotate(45deg);border:2px solid var(--ink)}
@@ -73,25 +64,46 @@ button:disabled{opacity:.6;cursor:default}
 #rpads{position:absolute;right:14px;bottom:18px;display:grid;grid-template-columns:repeat(2,76px);gap:10px;align-items:end}#rpads button{min-height:64px;padding:2px;background:#0c2b3acc;border:2px solid var(--cream);border-radius:20px;font-size:15px;touch-action:none}#rpads .gr{background:#ff5a3ce0;color:#2a0a04}
 #rjoy{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff1d680;background:#0c2b3a44;pointer-events:none}#rjoy i{position:absolute;inset:32px;border-radius:50%;background:#fff1d6cc}
 #rveu{position:absolute;inset:0;background:#0c2b3a;opacity:0;transition:opacity .3s;pointer-events:none}
-h3{margin:6px 0 0;font:400 22px "Lilita One",Impact,sans-serif;color:#ffd166}.loja li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-bottom:2px solid #ffffff1f;padding:8px 0}.loja b{font:400 20px "Lilita One",Impact,sans-serif}.loja .row{justify-content:flex-end}
-@media(max-width:600px){#rmsg{bottom:190px;font-size:14px}#rdlg{font-size:16px}#rdlg svg{width:62px;height:62px}#rfala{top:140px;font-size:13px}#rdir p{font-size:13px}.loja li{grid-template-columns:1fr}.loja .row{justify-content:flex-start}}
-</style></head><body>
+h3{margin:6px 0 0;font:400 22px "Lilita One",Impact,sans-serif;color:#ffd166}
+@media(max-width:600px){#rmsg{bottom:190px;font-size:14px}#rdlg{font-size:16px}#rdlg svg{width:62px;height:62px}#rfala{top:140px;font-size:13px}#rdir p{font-size:13px}}
+/* recorte da câmera e barra do sistema: a cena vai até a borda, os controles não */
+#hud,#rhud{padding:max(14px,var(--st)) max(16px,var(--sr)) max(14px,var(--sb)) max(16px,var(--sl))}
+#panel{--p:clamp(16px,4vw,44px);padding:max(var(--p),var(--st)) max(var(--p),var(--sr)) max(var(--p),var(--sb)) max(var(--p),var(--sl))}
+#stats{left:max(16px,var(--sl));bottom:max(16px,var(--sb))}#comm,#rfala{left:max(16px,var(--sl))}#pads{right:max(14px,var(--sr));bottom:max(14px,var(--sb))}#radar{margin-right:var(--sr)}
+body:has(#panel:not([hidden])) :is(#rfala,#rdlg){visibility:hidden}
+/* botões da aventura em leque, ao alcance do polegar */
+#rpads{display:block;right:max(14px,var(--sr));bottom:max(14px,var(--sb));width:192px;height:178px}#rpads button{position:absolute;min-height:0;border-radius:50%;font-size:14px;padding:0}
+#rpads [data-r=faca]{right:0;bottom:0;width:88px;height:88px;font-size:17px}#rpads [data-r=tiro]{right:98px;bottom:0;width:76px;height:76px}#rpads [data-r=rola]{right:86px;bottom:82px;width:64px;height:64px}#rpads [data-r=fruta]{right:6px;bottom:98px;width:64px;height:64px}
+/* celular deitado */
+@media(max-height:500px) and (orientation:landscape){
+ /* painel do voo */
+ #score{font-size:27px}#stats{font-size:12px;width:min(190px,25vw);gap:2px}#stats .bar{height:11px}#pads{grid-template-columns:repeat(3,62px)}#pads button{min-height:52px;font-size:12.500px}#comm{top:max(60px,calc(var(--st) + 50px))}
+ /* painel da aventura: menor e fora do meio da cena */
+ #rhud{padding-top:max(10px,var(--st))}#rme{width:min(236px,30vw);grid-template-columns:50px 1fr;gap:3px 9px}#rcara,#rcara svg{width:50px;height:50px}#rnv{min-width:21px;height:21px;font-size:13px;line-height:21px}#rhp{height:13px}#rxp{height:6px}#rbal i{width:6px;height:11px}#rbal{min-height:11px}#rbs{gap:3px}#rinv{font-size:13px;gap:10px;padding:2px 10px 2px 6px;margin-top:2px}#rinv svg{width:16px;height:16px}
+ #rdir{gap:6px;max-width:30vw}#rdir p{font-size:13px;padding:4px 10px 4px 26px}#rboss{flex-basis:300px;font-size:14px}#raviso{inset:29% 24% auto;font-size:30px}#raviso.chf{inset:auto 24% 24%}
+ #ruse{top:auto;bottom:max(16px,var(--sb));min-width:150px;min-height:48px;font-size:17px;box-shadow:0 4px 0 #0c2b3a66}#rmsg{bottom:calc(max(16px,var(--sb)) + 58px);font-size:14px;padding:7px 14px;max-width:min(440px,calc(100vw - 440px))}
+ #rdlg{bottom:max(12px,var(--sb));width:min(600px,calc(100vw - 40px - var(--sl) - var(--sr)));font-size:16px;padding:9px 16px 9px 9px}#rdlg svg{width:70px;height:70px}#rfala{top:max(104px,calc(var(--st) + 104px));font-size:13px;max-width:270px}#rfala svg{width:44px;height:44px}
+}
+@media(max-width:600px){#rmsg{bottom:220px}}
+</style><link rel="stylesheet" href="menu.css"></head><body>
 <canvas id="c" aria-label="Jogo Andorinha Solar"></canvas>
 <div id="hurt"></div>
 <div id="hud" hidden>
  <div id="top"><div><div id="score">0</div><div id="combo"></div></div>
  <div id="boss" hidden><span id="bname"></span><div class="bar"><i id="bb"></i></div></div>
- <div><button id="pbtn">Pausar</button><div id="info"></div></div></div>
+ <div><button id="pbtn" class="ico" aria-label="Pausar"></button><div id="info"></div></div></div>
  <canvas id="radar" width="240" height="240" hidden></canvas>
  <div id="comm" hidden><span id="face"></span><div><b id="who"></b><span id="say"></span></div></div>
  <div id="big"></div>
  <div id="stats"><span>Escudo</span><div class="bar"><i id="sh"></i></div><span>Energia</span><div class="bar" id="en"><i id="eb"></i></div><span id="pul"></span><div class="bar" id="pr"><i id="pg"></i></div></div>
 </div>
-<div id="pads" hidden><button id="tS">Giro</button><button id="tP">Pulso</button><button id="tM">Mira</button><button id="tU">Virar</button><button id="tB">Freio</button><button id="tT">Turbo</button></div>
+<div id="pads" hidden><button id="tS" data-i="giro">Giro</button><button id="tP" data-i="pulso">Pulso</button><button id="tM" data-i="mira">Mira</button><button id="tU" data-i="virar">Virar</button><button id="tB" data-i="freio">Freio</button><button id="tT" data-i="turbo">Turbo</button></div>
 <div id="rfala" hidden></div>
 <main id="panel"><h1>Andorinha Solar</h1><p id="load">Carregando o jogo</p></main>
 <script src="lib/three.min.js"></script>
 <script src="assets/texturas.js"></script>
+<script src="icones.js"></script>
+<script src="assets/cartoes.js"></script>
 <script src="assets/retratos.js"></script>
 <script src="dados.js"></script>
 <script src="graficos.js"></script>
