@@ -35,6 +35,7 @@ def cordas(ks,d,v=1.,at=.8,br=1600):                 # string section: detuned s
         for q in (-.09,-.03,.04,.10): f=mid(k+q)*(1+.0025*np.sin(2*np.pi*(4.6+q*9)*x+q*70)); ph=np.cumsum(f)/SR+R.random(); y+=2*(ph%1)-1
     return v*lp(y,br)*np.minimum(1,x/at)*np.minimum(1,(d-x)/min(at,d/3))/len(ks)/2
 def metal(ks,d,v=1.): x=tt(d); y=cordas(ks,d,1,.12,900+0); return v*np.tanh(y*2.2)*np.minimum(1,np.exp(-(x-.25)*.9))
+def sino_f(k,v=1.): x=tt(1.8); f=mid(k); return v*(np.sin(2*np.pi*f*x)*np.exp(-x*3)+.5*np.sin(2*np.pi*f*2.76*x)*np.exp(-x*7)+.25*np.sin(2*np.pi*f*5.4*x)*np.exp(-x*14))
 mus=np.zeros(N); ser=np.zeros(N); fx=np.zeros(N)
 cs=[(em(c['at']),c['tom']) for c in C['cenas']]+[(TOT,'fim')]
 # D minor pentatonic / in-sen colours
@@ -78,6 +79,22 @@ for (a,m),(b,_) in zip(cs,cs[1:]):
     if m=='misterio':
         poe(mus,cordas([50,57,63],D+.3,.42,1.5,1100),a); poe(mus,cordas([75,74],D+.3,.12,2,3000),a); s=.3;i=0
         while s<D: poe(mus,koto([74,75,69,63,62,57][i%6],.36,2.2),a+s); s+=.78; i+=1; poe(mus,taiko(.4,44,.9),a+s-.2) if i%3==0 else 0
+    if m=='forja':                                   # the city of smiths: hammers in time, low brass
+        bt=60/104; s=0;i=0
+        while s<D: poe(mus,taiko([1,0,.5,.3,.8,0,.5,.6][i%8]*.85,54),a+s) if [1,0,1,1,1,0,1,1][i%8] else 0; poe(mus,sino_f([86,91][i//2%2],.16),a+s) if i%4==2 else 0; s+=bt/2; i+=1
+        k=0
+        while k*4*bt<D: q=ACV[[0,1,0,3][k%4]]; d=min(4*bt+.3,D-k*4*bt+.3); poe(mus,cordas(q,d,.62,.2,2000),a+k*4*bt); poe(mus,metal([q[0]-12,q[0]],d,.34),a+k*4*bt); k+=1
+        s=2*bt; i=0
+        while s<D-.4: p,d=[(74,1.5),(77,.5),(79,1),(77,1),(81,2),(79,1),(74,1)][i%7]; poe(mus,flauta(p,min(d*bt*1.2,D-s),.34),a+s); s+=d*bt; i+=1
+    if m=='gelo':                                    # glass bells over held breath
+        poe(mus,cordas([62,69,76],D+.5,.34,1.8,3200),a); poe(mus,cordas([38,45],D+.5,.34,1.5,700),a); s=.1;i=0
+        while s<D: poe(mus,sino_f([86,93,89,98,91,96,88,81][i%8],.20),a+s); s+=.42*(1 if i%3 else 2); i+=1
+    if m=='memoria':                                 # an old music box
+        bt=60/76; s=0;i=0; poe(mus,cordas([53,57,60,65],D+.5,.30,1.5,1100),a)
+        while s<D: poe(mus,sino_f([77,81,84,81,79,77,72,74,77,81,79,72][i%12],.26),a+s); poe(mus,koto([53,60,57,60][i//2%4],.24,1.8),a+s) if i%2==0 else 0; s+=bt/2*(1 if i%4 else 1.5); i+=1
+    if m=='triste':
+        x=0; poe(mus,cordas([50,57,60,65],D*.5+1,.55,1.4,1500),a); poe(mus,cordas([46,53,58,62],D*.5+1,.55,1.4,1500),a+D*.5); s=.4;i=0
+        while s<D-.8: p,d=[(77,2),(76,1),(74,2),(69,2),(72,1.5),(74,2.5)][i%6]; poe(mus,flauta(p,min(d*.8,D-s),.30),a+s); s+=d*.72; i+=1
 # room for the music
 ir=R.standard_normal(n(1.9))*np.exp(-tt(1.9)*3.0); ir=bp(ir,200,5200); ir/=np.sqrt((ir**2).sum()); mus=mus+.34*fftconvolve(mus,ir)[:N]
 # the wind itself: bands of noise whose strength is the wind of the story
@@ -99,6 +116,12 @@ def efeito(k):
     if k=='racha': x=tt(1.1); return bp(R.standard_normal(len(x)),1800,9000)*(np.exp(-x*22)+.7*np.exp(-np.maximum(0,x-.13)*30)*(x>.13)+.5*np.exp(-np.maximum(0,x-.3)*20)*(x>.3))
     if k=='suga': x=tt(2.6); return bp(R.standard_normal(len(x)),300,3200)*(x/2.6)**2.4
     if k=='coracao': x=tt(.9); return np.sin(2*np.pi*46*x)*np.exp(-x*13)+.7*np.sin(2*np.pi*46*np.maximum(0,x-.27))*np.exp(-np.maximum(0,x-.27)*13)*(x>.27)
+    if k=='bigorna': x=tt(1.6); return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*d) for f,a,d in ((1240,1,5),(2870,.7,7),(4410,.5,10),(660,.5,6)))+.6*bp(R.standard_normal(len(x)),2000,9000)*np.exp(-x*70)
+    if k=='trinc': x=tt(.9); return bp(R.standard_normal(len(x)),2600,11000)*(np.exp(-x*60)+.6*np.exp(-np.maximum(0,x-.07)*70)*(x>.07))+.5*np.sin(2*np.pi*3300*x)*np.exp(-x*18)+.3*np.sin(2*np.pi*5170*x)*np.exp(-x*24)
+    if k=='quebra': x=tt(2.4); y=bp(R.standard_normal(len(x)),1500,11000)*np.exp(-x*5); [y.__setitem__(slice(i,i+len(z)),y[i:i+len(z)]+z[:len(y[i:i+len(z)])]) for i,z in ((n(q),(lambda u,f:.5*np.sin(2*np.pi*f*u)*np.exp(-u*22))(tt(.3),R.uniform(2200,6500))) for q in R.uniform(0,1.8,26))]; return y+.8*np.sin(2*np.pi*60*x)*np.exp(-x*6)
+    if k=='trovao': x=tt(3.4); return np.tanh(2*(bp(R.standard_normal(len(x)),900,7000)*np.exp(-x*16)+lp(R.standard_normal(len(x)),240)*5*np.exp(-x*1.3)*(.6+.4*np.sin(2*np.pi*3.1*x+np.sin(9*x)))))
+    if k=='baleia': x=tt(3.6); f=170+130*np.sin(np.pi*x/3.6)**2+26*np.sin(2*np.pi*.9*x); ph=2*np.pi*np.cumsum(f)/SR; return (np.sin(ph+1.2*np.sin(ph*.5))+.5*np.sin(2.01*ph)+.25*np.sin(3.02*ph))*np.sin(np.pi*x/3.6)**.8*(1+.2*np.sin(2*np.pi*6*x))
+    if k=='fogo': x=tt(1.8); return lp(R.standard_normal(len(x)),900)*2*np.sin(np.pi*np.minimum(1,x/1.8))**.6*(.7+.3*np.sin(2*np.pi*17*x)*np.sin(2*np.pi*5*x))+.2*bp(R.standard_normal(len(x)),2500,8000)*(R.random(len(x))>.996)*8
     sys.exit('sfx? '+k)
 for c in C['sfx']: x=efeito(c['type']); poe(fx,x/np.abs(x).max(),em(c['at']),c.get('vol',.6))
 with wave.open(P+'/narration.wav') as f: assert f.getframerate()==SR,f.getframerate(); vo=np.frombuffer(f.readframes(f.getnframes()),np.int16).astype(float)/32768
