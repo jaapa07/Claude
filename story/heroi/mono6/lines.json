@@ -78,7 +78,8 @@
     "noite",
     "espelho"
    ],
-   "say": "Até que uma noite, na frente do espelho... eu puxei."
+   "say": "Até que uma noite, na frente do espelho... eu puxei.",
+   "pause": 0.7
   },
   {
    "voice": "celso",
@@ -171,7 +172,8 @@
     "Desconfiada": "yellow"
    },
    "must": [],
-   "say": "Franzida! Levantada! Desconfiada!"
+   "say": "Franzida! Levantada! Desconfiada!",
+   "pause": 0.3
   },
   {
    "voice": "liso",
@@ -313,7 +315,8 @@
     "honra",
     "testa"
    ],
-   "say": "Téo... foi uma honra morar na sua testa."
+   "say": "Téo... foi uma honra morar na sua testa.",
+   "pause": 0.6
   },
   {
    "voice": "narradora",
@@ -324,7 +327,8 @@
    "must": [
     "acabou"
    ],
-   "say": "E, num puxão só... acabou."
+   "say": "E, num puxão só... acabou.",
+   "pause": 1.6
   },
   {
    "voice": "lia",

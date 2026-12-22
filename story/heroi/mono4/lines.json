@@ -107,7 +107,8 @@
     "meio",
     "proibido"
    ],
-   "say": "E lá estava. Bem no meio das duas sobrancelhas. O fio proibido."
+   "say": "E lá estava. Bem no meio das duas sobrancelhas. O fio proibido.",
+   "pause": 0.5
   },
   {
    "voice": "pinca",
@@ -201,7 +202,8 @@
     "silêncio",
     "segundos"
    ],
-   "say": "Todo mundo ficou em silêncio. Até o Celso. Por três segundos."
+   "say": "Todo mundo ficou em silêncio. Até o Celso. Por três segundos.",
+   "pause": 0.5
   },
   {
    "voice": "celso",
@@ -260,7 +262,8 @@
    "must": [
     "corta"
    ],
-   "say": "Franzida! Desconfiada! Ela corta tudo!"
+   "say": "Franzida! Desconfiada! Ela corta tudo!",
+   "pause": 0.3
   },
   {
    "voice": "pinca",
@@ -334,7 +337,8 @@
     "DUPLA": "yellow"
    },
    "must": [],
-   "say": "Dupla!"
+   "say": "Dupla!",
+   "pause": 1.5
   },
   {
    "voice": "pinca",

@@ -147,7 +147,8 @@
    "must": [
     "passar"
    ],
-   "say": "Péssima. Pode passar."
+   "say": "Péssima. Pode passar.",
+   "pause": 0.7
   },
   {
    "voice": "lia",
@@ -275,7 +276,8 @@
     "onda",
     "grudou"
    ],
-   "say": "Franzida! Ih... a onda grudou nele!"
+   "say": "Franzida! Ih... a onda grudou nele!",
+   "pause": 0.5
   },
   {
    "voice": "cera",
@@ -352,7 +354,8 @@
    "text": "RÁ, RÁ, RÁ, RÁ, RÁ, RÁ!",
    "key": {},
    "must": [],
-   "say": "Rá, rá, rá, rá, rá, rá!"
+   "say": "Rá, rá, rá, rá, rá, rá!",
+   "pause": 1.3
   },
   {
    "voice": "celso",
@@ -386,7 +389,8 @@
     "TADA": "yellow"
    },
    "must": [],
-   "say": "Levantada!"
+   "say": "Levantada!",
+   "pause": 1.7
   },
   {
    "voice": "narradora",

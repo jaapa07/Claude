@@ -163,7 +163,8 @@
    "must": [
     "desculpa"
    ],
-   "say": "Desculpa, amiga. É só um puxãozinho."
+   "say": "Desculpa, amiga. É só um puxãozinho.",
+   "pause": 0.5
   },
   {
    "voice": "celso",
@@ -291,7 +292,8 @@
    "must": [
     "testa"
    ],
-   "say": "Franze a testa!"
+   "say": "Franze a testa!",
+   "pause": 1.6
   },
   {
    "voice": "narradora",

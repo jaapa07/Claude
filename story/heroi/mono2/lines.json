@@ -186,7 +186,8 @@
     "onda",
     "choque"
    ],
-   "say": "Franzida! Onda de choque!"
+   "say": "Franzida! Onda de choque!",
+   "pause": 0.6
   },
   {
    "voice": "celso",
@@ -197,7 +198,8 @@
    "must": [
     "voa"
    ],
-   "say": "Levantada! Você voa!"
+   "say": "Levantada! Você voa!",
+   "pause": 0.6
   },
   {
    "voice": "celso",
@@ -208,7 +210,8 @@
    "must": [
     "escudo"
    ],
-   "say": "Desconfiada! Escudo!"
+   "say": "Desconfiada! Escudo!",
+   "pause": 0.6
   },
   {
    "voice": "teo",
@@ -242,7 +245,8 @@
    "must": [
     "minutos"
    ],
-   "say": "Três minutos depois... ele espirrou."
+   "say": "Três minutos depois... ele espirrou.",
+   "pause": 1.2
   },
   {
    "voice": "breno",
@@ -356,7 +360,8 @@
     "ZIDA": "yellow"
    },
    "must": [],
-   "say": "Franzida!"
+   "say": "Franzida!",
+   "pause": 1.6
   },
   {
    "voice": "breno",

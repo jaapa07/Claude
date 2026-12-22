@@ -101,7 +101,8 @@
     "rápido",
     "perdeu"
    ],
-   "say": "Eu corto tão rápido... que você já perdeu."
+   "say": "Eu corto tão rápido... que você já perdeu.",
+   "pause": 0.3
   },
   {
    "voice": "teo",
@@ -142,7 +143,8 @@
     "TADA": "yellow"
    },
    "must": [],
-   "say": "Levantada!"
+   "say": "Levantada!",
+   "pause": 1.0
   },
   {
    "voice": "juiz",
@@ -154,7 +156,8 @@
     "parar",
     "lua"
    ],
-   "say": "O Navalha foi parar... na lua!"
+   "say": "O Navalha foi parar... na lua!",
+   "pause": 0.5
   },
   {
    "voice": "juiz",
@@ -213,7 +216,8 @@
     "funciona",
     "gente"
    ],
-   "say": "Não! Isso não funciona em gente assim!"
+   "say": "Não! Isso não funciona em gente assim!",
+   "pause": 1.0
   },
   {
    "voice": "breno",
@@ -301,7 +305,8 @@
     "ATCHIM": "yellow"
    },
    "must": [],
-   "say": "Ah, ah, ah, atchim!"
+   "say": "Ah, ah, ah, atchim!",
+   "pause": 1.8
   },
   {
    "voice": "narradora",

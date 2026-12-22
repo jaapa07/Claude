@@ -197,7 +197,8 @@
    "must": [
     "compressor"
    ],
-   "say": "Rolo compressor!"
+   "say": "Rolo compressor!",
+   "pause": 0.7
   },
   {
    "voice": "breno",
@@ -206,14 +207,16 @@
     "BRENO": "yellow"
    },
    "must": [],
-   "say": "Franzida do Breno!"
+   "say": "Franzida do Breno!",
+   "pause": 0.7
   },
   {
    "voice": "lia",
    "text": "RÁ, RÁ, RÁ, RÁ, RÁ!",
    "key": {},
    "must": [],
-   "say": "Rá, rá, rá, rá, rá, rá!"
+   "say": "Rá, rá, rá, rá, rá, rá!",
+   "pause": 0.7
   },
   {
    "voice": "pinca",
@@ -224,7 +227,8 @@
    "must": [
     "saber"
    ],
-   "say": "Quer saber? Eu me demito."
+   "say": "Quer saber? Eu me demito.",
+   "pause": 0.5
   },
   {
    "voice": "liso",
@@ -295,7 +299,8 @@
     "crianças",
     "desenharam"
    ],
-   "say": "E, uma por uma, trinta crianças desenharam... uma monocelha."
+   "say": "E, uma por uma, trinta crianças desenharam... uma monocelha.",
+   "pause": 0.4
   },
   {
    "voice": "turma",
@@ -328,7 +333,8 @@
    "must": [
     "voltou"
    ],
-   "say": "Celso voltou!"
+   "say": "Celso voltou!",
+   "pause": 0.9
   },
   {
    "voice": "teo",
@@ -351,7 +357,8 @@
    "must": [
     "final"
    ],
-   "say": "Franzida final!"
+   "say": "Franzida final!",
+   "pause": 1.9
   },
   {
    "voice": "narradora",
@@ -434,7 +441,8 @@
     "esquecido",
     "cócegas"
    ],
-   "say": "Eu tinha esquecido. Faz... cócegas."
+   "say": "Eu tinha esquecido. Faz... cócegas.",
+   "pause": 0.6
   },
   {
    "voice": "narradora",
@@ -488,7 +496,8 @@
    "text": "Rá, rá, rá, rá, rá!",
    "key": {},
    "must": [],
-   "say": "Rá, rá, rá, rá, rá!"
+   "say": "Rá, rá, rá, rá, rá!",
+   "pause": 0.6
   },
   {
    "voice": "narradora",

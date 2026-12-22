@@ -18,12 +18,12 @@ if have < need - 3: sys.exit(f"STOP: frames/ has {have} frames but the sound nee
 for crf in (22, 24, 26, 28, 30):
     subprocess.run([FF, "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(part, "frames", "f%05d.jpg"),
                     "-i", os.path.join(part, "mix.wav"), "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p",
-                    "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-maxrate", "1100k", "-bufsize", "2200k",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-maxrate", os.environ.get("MAXRATE", "1100k"), "-bufsize", "4400k" if "MAXRATE" in os.environ else "2200k",
                     "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv",
                     "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out], check=True)
     mb = os.path.getsize(out) / 1e6
-    if mb < 10: break
-subprocess.run([FF, "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(part, "frames", "f%05d.jpg"), "-i", os.path.join(part, "mix.wav"),
+    if mb < float(os.environ.get('MAXMB', 10)): break
+if not os.environ.get("NO_MASTER"): subprocess.run([FF, "-y", "-loglevel", "error", "-framerate", "30", "-i", os.path.join(part, "frames", "f%05d.jpg"), "-i", os.path.join(part, "mix.wav"),
                 "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
                 "-x264-params", "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv", "-c:a", "aac", "-b:a", "192k", "-shortest",
                 "-movflags", "+faststart", out[:-4] + "_master.mp4"], check=True)

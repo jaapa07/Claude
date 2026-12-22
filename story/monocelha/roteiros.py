@@ -6,6 +6,8 @@ V={'teo':('ref/voz1.wav',1.2,.7),'celso':('ref/voz2.wav',.86,.85),'lia':(None,1.
 CV={k:{'ref':r,'pitch':p,'ex':e} for k,(r,p,e) in V.items()}
 # voice | text (*key* = highlighted, _key_ = red) | must words | say (optional)
 E={}
+# respiro (s) depois das falas com golpe/piada
+PAUSE={1: {10: 0.5, 21: 1.6}, 2: {11: 0.6, 12: 0.6, 13: 0.6, 16: 1.2, 26: 1.6}, 3: {8: 0.7, 19: 0.5, 26: 1.3, 29: 1.7}, 4: {5: 0.5, 13: 0.5, 18: 0.3, 25: 1.5}, 5: {3: 0.3, 7: 1.0, 8: 0.5, 13: 1.0, 21: 1.8}, 6: {2: 0.7, 10: 0.3, 22: 0.6, 23: 1.6}, 7: {11: 0.7, 12: 0.7, 13: 0.7, 14: 0.5, 20: 0.4, 23: 0.9, 25: 1.9, 32: 0.6, 37: 0.6}}
 E[1]='''narradora|Esta é a história do *maior* *guerreiro* de todos os tempos.|guerreiro
 narradora|É esse aí. O do _pão_ _de_ _queijo_.|queijo
 breno|Olha lá, gente! Um _urubu_ pousou na testa dele!|testa
@@ -271,6 +273,7 @@ for n,src in E.items():
         clean=re.sub(r'[*_]','',t)
         L={'voice':v,'text':clean,'key':key,'must':must}
         L['say']=(say or clean).replace('…','...')
+        if len(lines) in PAUSE[n]: L['pause']=PAUSE[n][len(lines)]
         assert v in CV; lines.append(L)
     os.makedirs(f'mono{n}',exist_ok=True)
     used={l['voice'] for l in lines}
