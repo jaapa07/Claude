@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Galpão: teste de tiro</title>
+<meta name="claude:search" content="Protótipo de jogo de tiro em primeira pessoa (FPS) em 3D realista, em português. O jogador anda por um galpão industrial abandonado ao fim da tarde e enfrenta ondas de drones armados com uma carabina de mira red dot. Funciona com mouse e teclado ou toque, com seletor de qualidade gráfica.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f3ede2;--hot:#ff6a3d}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0b0a;color:var(--ink);font:500 18px/1.4 'Barlow Condensed','Arial Narrow',sans-serif;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ui{position:fixed;inset:0;display:grid;align-content:safe end;padding:clamp(20px,5vw,64px);background:linear-gradient(75deg,rgba(10,8,6,.88),rgba(10,8,6,.35) 48%,rgba(10,8,6,0) 75%);overflow:auto}
+.play #ui{display:none}#ui>div{max-width:430px}
+h1{font-size:clamp(40px,8vw,68px);line-height:.95;margin:0 0 10px;font-weight:700;text-wrap:balance}p{margin:0 0 18px;font-size:19px;max-width:38ch}
+button,select{font:600 20px/1 'Barlow Condensed','Arial Narrow',sans-serif;color:var(--ink);background:rgba(243,237,226,.12);border:0;min-height:44px;padding:0 14px;border-radius:3px}
+select option{color:#111;background:#fff}
+#go{background:var(--hot);color:#180700;font-size:24px;min-height:56px;padding:0 34px;cursor:pointer}#go:hover{background:#ff8258}#go:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.opt{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 14px;font-size:17px}.opt label{display:grid;gap:4px}input[type=range]{width:120px;height:44px;margin:0;accent-color:var(--hot)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0;font-size:17px}dt{font-weight:700}dd{margin:0;opacity:.85}.kt{display:none}
+@media(pointer:coarse){.kb{display:none}.kt{display:block}}
+#ld{position:fixed;inset:0;background:#0c0b0a;display:grid;place-content:center;gap:12px;text-align:center}.menu #ld,.play #ld{display:none}#ld i{display:block;width:min(320px,70vw);height:3px;background:#2b2723}#bar{display:block;height:100%;width:0;background:var(--hot)}
+#hud,#t{display:none;position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #000a}.play #hud{display:block}.play.touch #t{display:block}
+#hud .l{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,34px);width:190px}#hud .l i{display:block;height:5px;background:#0008}#hp{display:block;height:100%;background:var(--ink)}#hp.low{background:var(--hot)}
+#hud .r{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(12px,2.6vw,28px);text-align:right;font-weight:600;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}#am{font-size:58px;font-weight:700}#am.low{color:var(--hot)}#rs{opacity:.7}
+#hud .u{position:absolute;right:clamp(16px,3vw,40px);top:18px;text-align:right;font-size:19px}#hud .u b{font-size:24px}#fps{opacity:.55;font-size:15px}
+#msg{position:absolute;left:0;right:0;top:22%;text-align:center;font-size:54px;font-weight:700;opacity:0;transition:opacity .5s}#msg.on{opacity:1}
+#ch{position:absolute;left:50%;top:50%}#ch i{position:absolute;background:#fffd;box-shadow:0 0 2px #000}#ch i:nth-child(1),#ch i:nth-child(2){width:2px;height:8px;left:-1px}#ch i:nth-child(1){bottom:var(--g)}#ch i:nth-child(2){top:var(--g)}#ch i:nth-child(3),#ch i:nth-child(4){height:2px;width:8px;top:-1px}#ch i:nth-child(3){right:var(--g)}#ch i:nth-child(4){left:var(--g)}
+#hm{position:absolute;left:50%;top:50%;opacity:0;width:26px;height:26px;margin:-13px;background:linear-gradient(45deg,#0000 47%,#fff 47% 53%,#0000 53%),linear-gradient(-45deg,#0000 47%,#fff 47% 53%,#0000 53%);-webkit-mask:radial-gradient(circle,#0000 5px,#000 6px);mask:radial-gradient(circle,#0000 5px,#000 6px)}#hm.k{filter:sepia(1) saturate(20) hue-rotate(-35deg)}
+#dir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}#dir::after{content:'';position:absolute;left:-45px;top:-135px;width:90px;height:22px;border-top:5px solid var(--hot);border-radius:50%}
+#tp{position:absolute;inset:0;pointer-events:auto;touch-action:none}#t button{position:absolute;pointer-events:auto;border-radius:50%;width:62px;height:62px;padding:0;font-size:16px;background:#0006;touch-action:none}#t button.on{background:var(--hot);color:#180700}#bf{right:26px;bottom:104px;width:88px!important;height:88px!important}#ba{right:128px;bottom:118px}#br{right:118px;bottom:196px}#bj{right:36px;bottom:208px}#t #bp{left:16px;top:16px;width:auto;border-radius:3px;height:44px;padding:0 14px}
+#joy{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;background:#0004;opacity:0;display:grid;place-items:center}#joy i{width:44px;height:44px;border-radius:50%;background:#fff6}
+@media(max-height:480px){#ui{padding:16px 24px}#ui>div{max-width:520px}h1{font-size:36px;margin:0 0 4px}p{font-size:16px;line-height:1.3;max-width:56ch;margin:0 0 10px}#go{min-height:46px;font-size:21px}.opt{margin:10px 0 8px;font-size:15px}dl,.kt{font-size:15px;line-height:1.3}.touch #hud .u{right:auto;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap}.touch #hud .u br{display:none}.touch #hud .u b{margin-right:14px}.touch #hud .r{right:auto;left:250px}.touch #am{font-size:38px}#bf{bottom:34px}#ba{bottom:48px}#br{bottom:124px}#bj{bottom:138px}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head>
+<body><canvas id="c"></canvas>
+<div id="hud"><div class="l">Vida<i><b id="hp"></b></i></div><div class="r"><span id="am">30</span> <span id="rs">150</span></div><div class="u">Onda <b id="wv">1</b><br>Drones <b id="kills">0</b><br><span id="fps"></span></div><div id="ch"><i></i><i></i><i></i><i></i></div><div id="hm"></div><div id="dir"></div><div id="msg"></div></div>
+<div id="t"><div id="tp"></div><div id="joy"><i></i></div><button id="bf">Atirar</button><button id="ba">Mirar</button><button id="br">Recarga</button><button id="bj">Pular</button><button id="bp">Pausar</button></div>
+<div id="ui"><div><h1 id="ttl">Galpão</h1><p id="sub">Drones armados entram pelo portão do fundo. Use os caixotes como cobertura e acerte o olho vermelho para derrubar com um tiro.</p>
+<button id="go" disabled>Jogar</button> <span id="best"></span>
+<div class="opt"><label>Qualidade<select id="q"><option value="baixa">Baixa</option><option value="alta">Alta</option><option value="ultra">Ultra</option></select></label><label>Sensibilidade<input id="s" type="range" min=".3" max="2.5" step=".05"></label><label>Volume<input id="v" type="range" min="0" max="1" step=".05" value=".8"></label></div>
+<dl class="kb"><dt>WASD</dt><dd>andar, Shift corre, C agacha, Espaço pula</dd><dt>Mouse</dt><dd>esquerdo atira, direito mira</dd><dt>R</dt><dd>recarrega</dd><dt>P</dt><dd>pausa</dd></dl><div class="kt">Lado esquerdo da tela anda, lado direito mira. Melhor com o celular deitado.</div></div></div>
+<div id="ld"><span id="load">Carregando o galpão…</span><i><b id="bar"></b></i></div>
+<script>addEventListener('unhandledrejection',e=>{document.getElementById('load').textContent='Não consegui carregar: '+(e.reason&&e.reason.message||e.reason)})</script>
+<script type="module" src="game.js"></script></body></html>
