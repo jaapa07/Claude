@@ -55,15 +55,16 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Quinta marca. Na montanha onde o frio morde.",
+   "text": "A quinta marca ficava na montanha onde o frio morde.",
    "key": {
     "morde": "red"
    },
    "must": [
+    "quinta",
     "marca",
     "frio"
    ],
-   "say": "Quinta marca. Na montanha onde o frio morde."
+   "say": "A quinta marca ficava na montanha onde o frio morde."
   },
   {
    "voice": "bento",
@@ -102,14 +103,14 @@
   },
   {
    "voice": "bento",
-   "text": "Você é o Lobo?",
+   "text": "Então você é o Lobo?",
    "key": {
     "Lobo": "yellow"
    },
    "must": [
-    "você"
+    "lobo"
    ],
-   "say": "Você é o Lobo?"
+   "say": "Então você é o Lobo?"
   },
   {
    "voice": "lobo",
@@ -159,15 +160,17 @@
   },
   {
    "voice": "bento",
-   "text": "Contra quatro! Eu tenho uma ave, uma cobra e uma tartaruga!",
+   "text": "Contra quatro! Eu tenho um pássaro, uma cobra e uma tartaruga!",
    "key": {
     "quatro": "yellow"
    },
    "must": [
     "quatro",
+    "pássaro",
+    "cobra",
     "tartaruga"
    ],
-   "say": "Contra quatro! Eu tenho uma ave, uma cobra e uma tartaruga!"
+   "say": "Contra quatro! Eu tenho um pássaro, uma cobra e uma tartaruga!"
   },
   {
    "voice": "tartaruga",
@@ -196,14 +199,15 @@
   },
   {
    "voice": "bento",
-   "text": "Levanta, Bento. Levanta.",
+   "text": "Levanta. Pela Nina. Levanta.",
    "key": {
     "Levanta": "red"
    },
    "must": [
-    "levanta"
+    "levanta",
+    "nina"
    ],
-   "say": "Levanta, Bento. Levanta.",
+   "say": "Levanta. Pela Nina. Levanta.",
    "pause": 0.4
   },
   {
@@ -404,16 +408,16 @@
   },
   {
    "voice": "nina",
-   "text": "Bento… vem logo. Eu estou ficando sem cor.",
+   "text": "Bento… vem logo. Eu estou perdendo a minha cor.",
    "key": {
-    "sem": "red",
     "cor": "red"
    },
    "must": [
     "logo",
+    "perdendo",
     "cor"
    ],
-   "say": "Bento... vem logo. Eu estou ficando sem cor.",
+   "say": "Bento... vem logo. Eu estou perdendo a minha cor.",
    "pause": 0.8
   }
  ]

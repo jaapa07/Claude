@@ -142,19 +142,19 @@ andorinha|E o seu efeito colateral, qual é?|efeito
 bento|Eu só consigo falar a verdade. E a verdade é que… eu sinto falta _dela_.|verdade falta
 serpente|E do _gato_?|gato
 bento|Do gato… *mais*.|gato||.8'''
-E[5]='''narradora|Quinta marca. Na montanha onde o frio _morde_.|marca frio
+E[5]='''narradora|A quinta marca ficava na montanha onde o frio _morde_.|quinta marca frio
 bento|Que silêncio. Ninguém reclamando de _fome_.|ninguém fome
 andorinha|Eu também sinto falta daquele _gordo_.|falta
 lobo|Um homem sozinho na minha montanha. Que _triste_.|homem montanha
-bento|Você é o *Lobo*?|você
+bento|Então você é o *Lobo*?|lobo
 lobo|Eu só dou a minha marca pra quem tem *matilha*. Cadê a sua?|marca
 bento|Uma foi sequestrada. O outro foi _roubado_. E a outra… roubou.|outro roubado
 lobo|Então volta quando tiver *amigos*.|volta amigos
 rabisco|Surpresa! Duzentos contra _um_!|duzentos
-bento|Contra *quatro*! Eu tenho uma ave, uma cobra e uma tartaruga!|quatro tartaruga
+bento|Contra *quatro*! Eu tenho um pássaro, uma cobra e uma tartaruga!|quatro pássaro cobra tartaruga
 tartaruga|Eu… já… _vou_.|vou|Eu já vou.|.3
 narradora|Ele lutou até a neve ficar _preta_ de tinta.|neve tinta||.5
-bento|Levanta, Bento. _Levanta_.|levanta||.4
+bento|Levanta. Pela Nina. _Levanta_.|levanta nina||.4
 iris|Ei! Rabiscos! Olhem só o que eu roubei do _chefe_ de vocês!|chefe vocês
 tigre|Sentiram a minha *FALTA*?!|falta|Sentiram a minha falta?|1.4
 bento|Tigre! E… _Íris_?|tigre
@@ -172,7 +172,7 @@ iris|E o efeito colateral?|efeito
 bento|Nenhum. Por quê? _Auuuuu!_|nenhum|Nenhum. Por quê? Auuuu!|.4
 tigre|Um gato. Morando com um _cachorro_. Que fase.|gato cachorro
 narradora|Cinco marcas. Dois dias. E, no horizonte… o fogo do _dragão_.|marcas fogo
-nina|Bento… vem logo. Eu estou ficando _sem_ _cor_.|logo cor||.8'''
+nina|Bento… vem logo. Eu estou perdendo a minha _cor_.|logo perdendo cor||.8'''
 E[6]='''narradora|Sexta marca. Dentro do _vulcão_. Porque na praia não tinha.|marca praia
 dragao|Quem ousa?! Ah, oi. Vocês trouxeram *salsicha*?|trouxeram salsicha
 bento|Eu vim buscar a sua marca.|marca
