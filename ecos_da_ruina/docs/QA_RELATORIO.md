@@ -51,8 +51,8 @@ Ferramentas novas:
 | Títulos (Montar, Forja, Contratos, Bestiário, Mapa) | Cortados com "…" | baixa | corrigido (títulos curtos; contagem do bestiário no painel) |
 | Pausa, Santuário, Inventário, lojas | "Reiniciar enigmas da sala", "Reespecializar talentos (50)", "Reespecializar (50 fragmentos)", "Vida … Ataque … Redução …", "Néctar de Vínculo  — 30" cortados | baixa | corrigido (rótulos curtos, ordem dos itens mantida; detalhe no painel) |
 | Faixa com o nome do mapa | Cobria a linha "Modo: Preservar (C)" | baixa | corrigido (desce 6 px) |
-| Opções, Jornada, Inventário no toque (lista mais estreita por causa das setas) | Algumas linhas ainda saem cortadas na lista | baixa | pendente (mitigado: o texto inteiro aparece no painel ao selecionar) |
-| Fonte Press Start 2P | Maiúsculas acentuadas (Ú) desenhadas como minúsculas ("última página") | baixa | pendente (limite da fonte) |
+| Opções, Jornada, Inventário no toque (lista mais estreita por causa das setas) | Algumas linhas ainda saem cortadas na lista | baixa | corrigido (valor em coluna, rótulos curtos e linha selecionada que desliza; resta a etapa da missão no Diário) |
+| Fonte Press Start 2P | Maiúsculas acentuadas (Ú) desenhadas como minúsculas ("última página") | baixa | corrigido (fonte Ecos Pixel, `tools/gen_fonte.py`) |
 | Retratos, molduras, barra de chefe, clima | Conferidos nas fotos do `--qa` e do `--interface` | — | ok |
 
 ## 4. Mapas (45)
@@ -92,7 +92,7 @@ Ferramentas novas:
 | Botão OK das falas | Fica sobre a Espada: toques a mais depois da última fala viram ataques (o herói avança alguns passos) | baixa | pendente (escolha de layout) |
 
 ## Resumo
-29 achados: 24 corrigidos, 4 pendentes (baixa), 1 ok/informativo.
+29 achados: 26 corrigidos, 2 pendentes (baixa), 1 ok/informativo.
 
 Bateria final (um teste por vez, depois do merge de `claude/clever-brown-jt3sky`): `--e2e` 3x 465/465 (idênticas), `--unit` 68/68,
 `--regiao5` 112/112, `--regiao4` 3x 136/136 (idênticas), `--historia` 50/50, `--floresta` 67/67, `--grupo` 34/34,

@@ -30,7 +30,7 @@
 
 ## Não implementado
 - Camada espiritual (Entre-Ecos).
-- Suporte a controle, lâminas rápidas, revisão de cenas e diálogos acelerados por opção.
+- Lâminas rápidas, revisão de cenas e diálogos acelerados por opção.
 
 ## Provisório / limitações conhecidas
 - Áudio: composições escritas nota a nota e sintetizadas no próprio projeto (as trilhas dinâmicas usam síntese aditiva com reverb; as cinco originais ainda são chiptune); não é uma trilha gravada com instrumentos reais.
@@ -38,6 +38,9 @@
 - Arte autoral feita pixel a pixel em texto: coerente, mas um artista dedicado pode refinar animações (mais quadros de passo e ataque).
 - O bot vence o Cervo com facilidade usando a isca dos pilares; o equilíbrio para jogadores humanos não foi testado.
 - O idioma da interface é só português do Brasil.
+- Controle (gamepad): jogável do título ao fim (`docs/CONTROLS.md`), mas testado só com eventos simulados, não com um aparelho físico; os botões não são remapeáveis e, no iPhone, depende do suporte do Safari.
+- Listas no toque: Opções, Jornada, Inventário, Equipe e Mapa cabem inteiros; no Diário, a etapa da missão (frase longa) ainda termina em "…" e desliza quando selecionada (o texto inteiro fica no painel).
+- Ecos no toque: não há botão próprio para usar o Eco em combate (só a travessia pelo botão E); o controle e o teclado têm.
 - Região 2: a Lança de Cobre usa o sprite da espada esticado (falta um sprite `fx_lanca.png`); o ícone da lança e dos diários reusa ícones existentes.
 - Região 2: os sprites da Região 2 foram desenhados pelo artista em paralelo; durante o desenvolvimento usei cópias provisórias com o mesmo tamanho de quadro, já substituídas pelos PNGs do contrato.
 - Região 2: no teste automatizado o companheiro evoluído causa mais dano ao Ferreiro do que o herói; o equilíbrio do chefe para jogadores humanos não foi medido.

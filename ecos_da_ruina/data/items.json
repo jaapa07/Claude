@@ -87,6 +87,7 @@
  },
  "amuleto_seiva_viva": {
   "nome": "Amuleto de Seiva Viva",
+  "curto": "Am. Seiva Viva",
   "tipo": "amuleto",
   "hp": 18,
   "vigor": 1.6,
@@ -131,6 +132,7 @@
  },
  "placa_cobre": {
   "nome": "Couraça de Placas de Cobre",
+  "curto": "Couraça de Placas",
   "tipo": "protecao",
   "reducao": 0.12,
   "icone": 3,
@@ -484,6 +486,7 @@
  },
  "diario_guarnicao": {
   "nome": "Diário do Sargento Aurélio",
+  "curto": "Diário do Sargento",
   "tipo": "missao",
   "icone": 4,
   "folha": "icons_fortaleza",
@@ -604,30 +607,35 @@
  },
  "pagina_ione_1": {
   "nome": "Diário de Ione — Página 1",
+  "curto": "Diário Ione: pág. 1",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"Dia 9 na Floresta. Os guardiões estão doentes, e não é doença da terra: há correntes de metal escuro presas aos santuários. Alguém está drenando o Eco. Se você estiver lendo isto, aprendiz: confie nas criaturas antes de confiar em mim.\""
  },
  "pagina_ione_2": {
   "nome": "Diário de Ione — Página 2",
+  "curto": "Diário Ione: pág. 2",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"Perdi a expedição nas raízes. Os Corvelo escaparam, os outros... não sei. Abri uma fenda com o diapasão e vou ao norte, às Minas. O metal das correntes vem de lá. Não me siga. (Eu sei que você vai seguir.)\""
  },
  "pagina_ione_3": {
   "nome": "Diário de Ione — Página 3",
+  "curto": "Diário Ione: pág. 3",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"A pedra-eco sai da Fundição em carrinhos e segue para o sul, para os pântanos, e de lá para a Catedral. Marco os vagões com giz. Os mineiros acham que trabalham para a Forja; trabalham para a Ordem do Vazio.\""
  },
  "pagina_ione_4": {
   "nome": "Diário de Ione — Página 4",
+  "curto": "Diário Ione: pág. 4",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"O Ferreiro forjou as correntes sem saber. Agora uma delas o devora. Quebrei um elo: o metal-eco canta quando está perto de outro igual. Vou usá-lo como bússola até a Catedral. A Bruxa do Pântano foi a próxima a ser presa.\""
  },
  "pagina_ione_6": {
   "nome": "Diário de Ione — Última página",
+  "curto": "Diário Ione: última",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"O Rei dos Ecos é Ivar, o primeiro Arquivista. Ele guardou o Eco de Auralis dentro de si para que nada se perdesse — e perdeu a si mesmo. As correntes não são para poder: são para lembrar, roubando a memória dos guardiões. Vou entrar. Se eu falhar, aprendiz, devolva a ele uma memória que seja dele.\""
@@ -640,6 +648,7 @@
  },
  "pagina_ione_5": {
   "nome": "Diário de Ione — Página 5",
+  "curto": "Diário Ione: pág. 5",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"A Bruxa guardava os reflexos do pântano: cada lembrança de quem passava pela água. A corrente a afogou nas próprias memórias. Tentei puxá-la para cima e só consegui o Olhar dela emprestado por um instante — o bastante para ver a ponte nas montanhas. Sigo por ela.\""
@@ -707,6 +716,7 @@
  },
  "amuleto_convergencia": {
   "nome": "Amuleto da Convergência",
+  "curto": "Am. Convergência",
   "tipo": "amuleto",
   "hp": 40,
   "raridade": 3,
@@ -743,6 +753,7 @@
  },
  "pagina_ione_7": {
   "nome": "Diário de Ione — Página da Catedral",
+  "curto": "Diário Ione: Catedral",
   "tipo": "historia",
   "icone": 6,
   "desc": "\"O Arauto me deixou passar, partido ao meio pelo Eco que tentou carregar. Ivar está no trono. Ele me olha e não me reconhece — e eu fui aprendiz dele, antes de você ser o meu. Se eu não voltar, aprendiz: o nome dele é Ivar. Diga a ele.\""

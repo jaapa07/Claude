@@ -225,11 +225,11 @@ func _close_legend() -> void:
 func _process(_delta: float) -> void:
 	if _legend != null:
 		return
-	if enabled and main != null and Game.in_game and not Game.has_flag("viu_legenda_toque") and not main.ui.has_screen() and not main.ui.is_modal() and Game.play_time > 1.0:
+	if enabled and not Pad.active and main != null and Game.in_game and not Game.has_flag("viu_legenda_toque") and not main.ui.has_screen() and not main.ui.is_modal() and Game.play_time > 1.0:
 		show_legend()
 		return
 	var hide: bool = main == null or not Game.in_game or main.ui.has_screen() or main.ui.is_modal()
-	_nav.visible = enabled and _legend == null and main != null and (not Game.in_game or main.ui.has_screen() or main.ui.is_modal())
+	_nav.visible = enabled and not Pad.active and _legend == null and main != null and (not Game.in_game or main.ui.has_screen() or main.ui.is_modal())
 	# em falas (diálogo sem menu aberto) só o OK aparece: setas e Voltar atrapalham a leitura
 	var only_ok: bool = main != null and Game.in_game and main.ui.is_modal() and not main.ui.has_screen()
 	for b in _nav_btns:
@@ -244,13 +244,19 @@ func _process(_delta: float) -> void:
 	elif _resume_t > 0.0:
 		_resume_t -= _delta
 		hide = true
+	# com o controle na mão os botões somem da tela; voltam no primeiro toque
+	if Pad.active:
+		if was and _stick_idx != -1:
+			_release_stick()
+		_root.visible = false
+		return
 	_root.visible = enabled and not hide
 	if hide and was:
 		_release_all()
 
 func _input(event: InputEvent) -> void:
 	if _legend != null:
-		if (event is InputEventScreenTouch and not event.pressed) or (event is InputEventKey and event.pressed) or (event is InputEventMouseButton and not event.pressed):
+		if (event is InputEventScreenTouch and not event.pressed) or (event is InputEventKey and event.pressed) or (event is InputEventJoypadButton and event.pressed) or (event is InputEventMouseButton and not event.pressed):
 			_close_legend()
 		get_viewport().set_input_as_handled()
 		return

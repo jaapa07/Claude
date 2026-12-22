@@ -34,6 +34,9 @@ func _ready() -> void:
 	var touch := TouchControls.new()
 	touch.main = self
 	add_child(touch)
+	var pad := Pad.new()      # por último: vê cada evento antes de os menus o consumirem
+	add_child(pad)
+	pad.device_changed.connect(ui.device_changed)
 	show_title()
 	var args := OS.get_cmdline_user_args()
 	if "--e2e" in args or "--unit" in args:
@@ -110,6 +113,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("pause"):
 		ui.open_pause()
+	elif event.is_action_pressed("map"):
+		ui.open_pause()
+		ui.open_map()
 	elif event.is_action_pressed("inventory"):
 		ui.open_pause()
 		ui.open_team()

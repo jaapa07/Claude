@@ -121,6 +121,7 @@ func setup_input() -> void:
 	for pair in [["ui_up", KEY_W], ["ui_down", KEY_S], ["ui_left", KEY_A], ["ui_right", KEY_D], ["ui_accept", KEY_E]]:
 		var ev := InputEventKey.new(); ev.physical_keycode = pair[1]
 		InputMap.action_add_event(pair[0], ev)
+	Pad.bind_actions()
 
 func rebind(action: String, keycode: int) -> void:
 	prefs["keys"][action] = [keycode]
@@ -165,6 +166,10 @@ func text_speed() -> float:
 
 ## Vibração curta no celular (opção "Vibração"); no PC não faz nada.
 func vibrate(ms: int) -> void:
+	if Pad.active and bool(pref("vibracao")):
+		for j in Input.get_connected_joypads():
+			Input.start_joy_vibration(j, 0.35, 0.35, ms / 1000.0)
+		return
 	if not bool(pref("vibracao")) or not TouchControls.active:
 		return
 	if OS.has_feature("web") or OS.has_feature("mobile"):
@@ -1431,8 +1436,14 @@ func _moves_remapped() -> bool:
 	var kp: Dictionary = prefs.get("keys", {})
 	return kp.has("move_up") or kp.has("move_left") or kp.has("move_down") or kp.has("move_right")
 
-## Nome da tecla atual de uma ação (respeita o remapeamento feito nas Opções).
+## Os textos falam dos botões da tela (toque) — a não ser que o último aparelho usado seja o controle.
+func touch_labels() -> bool:
+	return TouchControls.active and not Pad.active
+
+## Nome da tecla atual de uma ação (respeita o remapeamento feito nas Opções) ou do botão do controle, se ele foi o último usado.
 func key_label(action: String) -> String:
+	if Pad.active:
+		return Pad.label(action)
 	var keys: Array = prefs.get("keys", {}).get(action, DEFAULT_KEYS.get(action, []))
 	if keys.is_empty():
 		return "?"
@@ -1442,7 +1453,7 @@ func key_label(action: String) -> String:
 func k(text: String) -> String:
 	if text.find("{") < 0:
 		return text
-	if TouchControls.active:
+	if touch_labels():
 		for key in KEYS_TOUCH:
 			text = text.replace("{" + key + "}", KEYS_TOUCH[key])
 		return text
@@ -1453,6 +1464,8 @@ func k(text: String) -> String:
 		var lab: String = KEYS_PC[key]
 		if MARKER_ACTIONS.has(key):
 			lab = key_label(MARKER_ACTIONS[key])
+		elif key == "andar" and Pad.active:
+			lab = "o analógico"
 		elif key == "andar" and _moves_remapped():
 			lab = key_label("move_up") + key_label("move_left") + key_label("move_down") + key_label("move_right")
 		text = text.replace(tag, lab)
