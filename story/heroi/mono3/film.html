@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monocelha</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { HAIR, GOLD, SETS, celso, fio, tweezers, bread, cera, arvore, mirrorMan, grandePinca, roller, estatua, portal, tunnel, browWave, ringBlast, debris, smoke, halftone, burst, kit } from '../monolib.js';
+run({ ep: 'EP 3 · A FLORESTA DOS BIGODES', title: 'MONOCELHA', freezeAt: ({ L1 }) => L1(36) + 0.7, tail: 4.2, end: { big: 'CONTINUA...', sub: 'EP 4: O SEGREDO DO BRENO', sepia: false, color: GOLD }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx;
+  const { A, S, cu, ce, wide, soft, set, blown, flash } = kit(ctx, {});
+  const F = 'floresta';
+  const wax = (t, x, y, s, o = {}) => cera(c, x, y, s, Object.assign({ t, talk: TK('cera', t) }, o));
+  const arv = (i, z, y, o = {}) => S(i, (t, u) => { cam(c, { x: 540, y: y - 20 * u, z: z * (1 + 0.03 * u) }, () => { set(F, t); arvore(c, 540, 1560, 1.05, { t, talk: TK('arvore', t), look: o.look || 0 }); if (o.kids) { A('teo', { x: 330, y: 1720, t, expr: o.ex || 'neutral', look: [0.6, -0.8] }); A('lia', { x: 760, y: 1720, t, expr: 'neutral', look: [-0.6, -0.8] }); } }); if (o.over) o.over(t, u); });
+  wide(0, F, (t, u) => { A('teo', { x: 420 + 40 * u, y: 1700, t, run: 9, expr: 'neutral', s: 0.8 }); A('lia', { x: 250 + 40 * u, y: 1700, t: t + 0.3, run: 9, expr: 'happy', s: 0.8 }); }, { y: 700, y2: 1330, z: 1.0, z2: 1.35, dur: 3 });
+  cu(1, 'lia', F, { expr: 'shock', look: [0.8, -0.6], pose: 'shrug' });
+  ce(2, F, { mood: 'smug', expr: 'tired', b: { mood: 'sad' } });
+  S(3, (t, u) => { cam(c, { x: 540, y: 1130, z: 2.0 }, () => { set(F, t); arvore(c, 540, 1560, 1.05, { t, wink: (u % 0.9) > 0.35 && (u % 0.9) < 0.65, look: 0 }); }); if (u > 0.3) sparkles(c, t, 720, 620, 90, 4); });
+  arv(4, 1.45, 1290, { kids: 1 });
+  cu(5, 'teo', F, { expr: 'smug', pose: 'one', cmood: 'sad', b: { look: [0, 0] } });
+  arv(6, 2.1, 1140);
+  cu(7, 'teo', F, { expr: 'happy', cmood: 'sad', pose: 'shrug' });
+  arv(8, 2.3, 1140, { over: (t, u) => { if (u < 1.4) txt(c, '...', 540, 420, 200, '#fff'); } });
+  cu(9, 'lia', F, { expr: 'happy', yell: 0.5, pose: 'hold', z: 2.3, shake: 14, sd: 0.4, over: (t, u) => { for (let i = 0; i < 26; i++) { const k = (t * 0.6 + i * 0.137) % 1; c.save(); c.translate((i * 173) % 1080 + 40 * Math.sin(t * 3 + i), -60 + k * 2050); c.rotate(t * 3 + i); blob(c, 0, 0, 22, 11, ['#66c455', '#ffb347', '#4fae4a'][i % 3], 4); c.restore(); } if (u < 1.5) pop(c, 'RÁ RÁ RÁ!', u, { y: 330, size: 150, life: 1.5 }); } });
+  ce(10, F, { mood: 'shock', expr: 'shock', shake: 12 });
+  cu(11, 'lia', F, { expr: 'sad', look: [-0.4, 0.8], b: { look: [0.3, 0.9] } });
+  wide(12, F, (t, u) => { A('lia', { x: 380, y: 1710, t, expr: 'happy', blush: 1, look: [0.7, 0] }); A('teo', { x: 680, y: 1710, t, expr: 'happy', look: [-0.7, 0] }); }, { y: 1500, z: 1.95 });
+  ce(13, F, { mood: 'neutral', expr: 'neutral', b: { mood: 'shock', expr: 'shock' }, over: (t, u) => { c.fillStyle = `rgba(255,150,20,${0.25 * clamp(u / 2)})`; c.fillRect(0, 0, W, H); } });
+  wide(14, F, (t, u) => { const k = easeOut(u / 0.8); wax(t, 540, 1690 + 700 * (1 - k), 0.95, { look: Math.sin(t * 2) }); A('teo', { x: 200, y: 1800, t, expr: 'shock', pose: 'open', s: 0.75, look: [0.8, -0.8] }); A('lia', { x: 880, y: 1800, t, expr: 'shock', pose: 'open', s: 0.75, look: [-0.8, -0.8] }); }, { y: 1400, z: 1.3, z2: 1.45, shake: 24 });
+  cu(15, 'teo', F, { expr: 'panic', pose: 'face', z: 2.6 });
+  ce(16, F, { mood: 'shock', expr: 'shock', shake: 18, lines: 'rgba(255,220,150,0.8)' });
+  const chase = (i, d) => S(i, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.55, ...shake(t, 8) }, () => { c.save(); c.translate(-((t * 700) % 1080), 0); set(F, 0); c.translate(1080, 0); set(F, 0); c.restore(); wax(t, 60 + 30 * Math.sin(t * 4), 1700, 0.62, { look: 1, talk: 0.7 }); A('teo', { x: 560, y: 1700, t, run: 17, expr: i === 17 ? 'angry' : 'shock', look: [0, -1] }); A('lia', { x: 800, y: 1710, t: t + 0.2, run: 17, expr: 'panic' }); }); flowLines(c, t, 'rgba(255,255,255,0.45)', 1); });
+  chase(17); ce(18, F, { mood: 'sad', expr: 'tired' });
+  S(19, (t, u) => { const h = u - 0.75; cam(c, { x: 540, y: 1400, z: 1.4, ...shake(t, h > 0 ? 24 * Math.exp(-h * 2) : 0) }, () => { set(F, t); wax(t, 780, 1700, 0.8, { look: -1 }); if (h > 0) { const k = clamp(h / 0.4) * 0.5; browWave(c, 250, 1450, k, 1); if (h > 0.4) { c.save(); c.translate(660, 1440); c.rotate(Math.PI / 2 + 0.2 * Math.sin(t * 20) * Math.exp(-h * 2)); celso(c, 0, 0, 120, { t, gold: 1 }); c.restore(); } } A('teo', { x: 230, y: 1710, t, expr: h > 0.7 ? 'dead' : 'angry', mono: h < 0.6 ? 'gold' : 'awake', yell: h > 0 && h < 0.5 ? 1 : 0, pose: 'fists' }); }); if (h > 0.4) pop(c, 'PLOFT', h - 0.4, { y: 480, size: 200, col: '#ffb02e', life: 1.6 }); });
+  S(20, (t, u) => { cam(c, { x: 540, y: 1330, z: 2.0 + 0.12 * u, r: 0.03 }, () => { set(F, t); wax(t, 540, 1600, 1.0, { look: 0 }); }); vignette(c, 0.6, '90,30,0'); });
+  const stuck = (t, s = 1) => { c.fillStyle = '#ffb02e'; c.strokeStyle = OL; c.lineWidth = 8; c.beginPath(); c.moveTo(330, 1740); c.bezierCurveTo(360, 1560, 430, 1580, 540, 1585 + 6 * Math.sin(t * 3)); c.bezierCurveTo(650, 1580, 720, 1560, 750, 1740); c.closePath(); c.stroke(); c.fill(); };
+  cu(21, 'teo', F, { expr: 'cry', open: 1, cmood: 'sad', z: 2.3, with: t => { stuck(t); c.fillStyle = 'rgba(255,176,46,0.92)'; c.strokeStyle = OL; c.lineWidth = 6; c.beginPath(); c.ellipse(540, 1392, 80, 22, 0, 0, 6.3); c.stroke(); c.fill(); for (const x of [490, 540, 588]) { c.beginPath(); c.ellipse(x, 1412 + 6 * Math.sin(t * 3 + x), 9, 16, 0, 0, 6.3); c.fill(); } } });
+  cu(22, 'lia', F, { expr: 'determined', shake: 10, pose: 'fists', lines: 'rgba(255,255,255,0.7)' });
+  cu(23, 'teo', F, { expr: 'determined', z: 2.3, with: t => stuck(t), b: { expr: 'smug' } });
+  cu(24, 'lia', F, { expr: 'shock', pose: 'shrug', b: { expr: 'determined' } });
+  cu(25, 'teo', F, { expr: 'smug', z: 2.4, with: t => stuck(t), b: { expr: 'happy' } });
+  // Lia's laugh becomes a superpower
+  S(26, (t, u) => { burst(c, t * 3, '#ff7aa8', '#ff9ec0', 540, 830); for (let i = 0; i < 4; i++) ringBlast(c, 540, 860, ((t * 1.3 + i / 4) % 1), '#fff', 1100); cam(c, { x: 540, y: 1520, z: 2.4, ...shake(t, 22) }, () => A('lia', { x: 540, y: 1700, t, expr: 'happy', yell: 1, pose: 'open', noShadow: true })); });
+  at(L0(26) + 0.95, (t, u) => { cam(c, { x: 540, y: 1400, z: 1.4, ...shake(t, 26) }, () => { set(F, t); for (let i = 0; i < 4; i++) ringBlast(c, 200, 1480, ((t * 1.4 + i / 4) % 1), '#fff', 900); wax(t, 760, 1700, 0.85, { look: -1, crack: clamp(u / 1.0), talk: 0.9 }); A('lia', { x: 210, y: 1700, t, expr: 'happy', yell: 1, pose: 'open' }); }); for (let i = 0; i < 5; i++) { const k = (t * 0.9 + i / 5) % 1; c.save(); c.globalAlpha = 1 - k; txt(c, 'RÁ!', 250 + k * 640, 900 - 300 * Math.sin(k * 2 + i), 90 + 80 * k, ['#fff', GOLD][i % 2]); c.restore(); } });
+  ce(27, F, { mood: 'up', expr: 'sparkle', b: { mood: 'shock', expr: 'happy' } });
+  S(28, (t, u) => { cam(c, { x: 540, y: 1340, z: 1.8, ...shake(t, 14) }, () => { set(F, t); wax(t, 540, 1620, 1.0, { crack: 1, look: Math.sin(t * 9) }); }); });
+  S(29, (t, u) => { burst(c, t * 4, '#ffb514', '#ff7a1c', 540, 820); cam(c, { x: 540, y: 1500, z: 3 + u, ...shake(t, 22) }, () => A('teo', { x: 540, y: 1700, t, expr: 'determined', cmood: 'up', mono: 'gold', yell: 0.7, noShadow: true })); });
+  at(w(29, 'TADA') + 0.2, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.3, ...shake(t, 50 * Math.exp(-u)) }, () => { set(F, t); if (u < 0.35) wax(t, 540, 1700, 0.95, { crack: 1, talk: 1 }); else { debris(c, 540, 1450, u - 0.35, { n: 60, col: ['#ffb02e', '#ffe08a', '#d97a10'], v: 1700, size: 38 }); ringBlast(c, 540, 1450, (u - 0.35) / 0.9); } A('teo', { x: 540, y: lerp(1750, 700, easeOut(u / 0.5)), t, expr: 'angry', yell: 1, mono: 'gold', armR: [2.9, 0], noShadow: true, s: 1.1 }); }); flash(u - 0.35, 0.3); if (u > 0.35) pop(c, 'CRAAASH!', u - 0.35, { y: 430, size: 200, life: 1.5 }); });
+  wide(30, F, (t, u) => { for (let i = 0; i < 24; i++) { const x = 40 + (i * 137) % 1000, y = 1560 + (i % 5) * 60; rrect(c, x - 16, y - 60, 32, 64, 8, ['#ffb02e', '#ffe08a', '#ff8fc0', '#a8e4dc'][i % 4], 5); c.fillStyle = '#fff2a0'; c.beginPath(); c.ellipse(x, y - 78, 8, 15 + 3 * Math.sin(t * 12 + i), 0, 0, 6.3); c.fill(); c.fillStyle = '#ff8a1c'; c.beginPath(); c.ellipse(x, y - 74, 4, 8, 0, 0, 6.3); c.fill(); } A('teo', { x: 400, y: 1720, t, expr: 'smug', talk: 0 }); A('lia', { x: 680, y: 1720, t, expr: 'happy', talk: 0, hold: (cc, hr) => rrect(cc, hr[0] - 10, hr[1] - 50, 20, 54, 6, '#ff8fc0', 5) }); }, { y: 1420, z: 1.35, z2: 1.6 });
+  cu(31, 'lia', F, { expr: 'sparkle', pose: 'face' });
+  ce(32, F, { mood: 'up', expr: 'happy', over: (t) => sparkles(c, t, 540, 620, 420, 10) });
+  wide(33, F, (t, u) => { A('teo', { x: 400, y: 1710, t, expr: 'happy', armR: [2.3, 0.2] }); A('lia', { x: 660, y: 1710, t, expr: 'happy', armL: [2.3, 0.2], yell: 0.4 }); }, { y: 1500, z: 1.95, over: (t, u) => { rrect(c, 130, 270, 820, 180, 36, '#1b1420', 8); txt(c, 'PORCA 1  x  0 MONSTRO', 540, 362, 72, GOLD, { stroke: 0 }); } });
+  arv(34, 1.5, 1280, { kids: 1, ex: 'shock' });
+  cu(35, 'breno', 'prisao', { expr: 'cry', open: 1, pose: 'up', shake: 10, sd: 0.3, z: 2.2, over: (t) => { c.strokeStyle = OL; for (let i = 0; i < 6; i++) { rrect(c, 60 + i * 180, -20, 44, 1960, 10, '#d8cff0', 9); } } });
+  S(36, (t, u) => { soft('prisao', t); c.fillStyle = 'rgba(30,10,60,0.45)'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: 1530, z: 2.1 }, () => A('breno', { x: 540, y: 1700, t, expr: 'sad', look: [-0.5, 0.5], noShadow: true, talk: 0 })); });
+  at(w(36, 'Breno') - 0.05, (t, u) => { soft('prisao', t); c.fillStyle = 'rgba(30,10,60,0.45)'; c.fillRect(0, 0, W, H); cam(c, { x: 540, y: 1470, z: 2.4 + 0.5 * ease(u / 4) }, () => A('breno', { x: 540, y: 1700, t, expr: u > 2.4 ? 'shock' : 'sad', look: [0, -1], armR: [0.95, -2.95], noShadow: true, talk: 0, fio2: u > 1.9 ? 1 : 0 })); if (u > 1.9) sparkles(c, t, 540, 690, 60, 3); });
+} });
+</script></body></html>

@@ -1,0 +1,478 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "cera": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.7,
+   "ex": 0.6
+  },
+  "arvore": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.72,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Para chegar ao castelo, era preciso atravessar a Floresta dos Bigodes.",
+   "key": {
+    "Floresta": "yellow",
+    "dos": "yellow",
+    "Bigodes": "yellow"
+   },
+   "must": [
+    "castelo",
+    "floresta"
+   ],
+   "say": "Para chegar ao castelo, era preciso atravessar a Floresta dos Bigodes."
+  },
+  {
+   "voice": "lia",
+   "text": "Por que as árvores têm bigode?",
+   "key": {
+    "bigode": "red"
+   },
+   "must": [
+    "árvores",
+    "bigode"
+   ],
+   "say": "Por que as árvores têm bigode?"
+  },
+  {
+   "voice": "celso",
+   "text": "E por que as de vocês não têm? Que mundo triste.",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "vocês",
+    "triste"
+   ],
+   "say": "E por que as de vocês não têm? Que mundo triste."
+  },
+  {
+   "voice": "teo",
+   "text": "Aquela ali piscou pra mim.",
+   "key": {
+    "piscou": "red"
+   },
+   "must": [
+    "piscou"
+   ],
+   "say": "Aquela ali piscou pra mim."
+  },
+  {
+   "voice": "arvore",
+   "text": "Boa tarde, jovens. Quem passa… paga com uma piada.",
+   "key": {
+    "piada": "yellow"
+   },
+   "must": [
+    "tarde",
+    "piada"
+   ],
+   "say": "Boa tarde, jovens. Quem passa... paga com uma piada."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu sei uma! O que o pente falou pro careca?",
+   "key": {
+    "pente": "yellow",
+    "careca": "red"
+   },
+   "must": [
+    "pente",
+    "careca"
+   ],
+   "say": "Eu sei uma! O que o pente falou pro careca?"
+  },
+  {
+   "voice": "arvore",
+   "text": "Não sei. O quê?",
+   "key": {},
+   "must": [
+    "sei"
+   ],
+   "say": "Não sei. O quê?"
+  },
+  {
+   "voice": "teo",
+   "text": "Nada. Eles nunca se conheceram.",
+   "key": {
+    "conheceram": "yellow"
+   },
+   "must": [
+    "nunca",
+    "conheceram"
+   ],
+   "say": "Nada. Eles nunca se conheceram."
+  },
+  {
+   "voice": "arvore",
+   "text": "Péssima. Pode passar.",
+   "key": {
+    "Péssima": "red"
+   },
+   "must": [
+    "passar"
+   ],
+   "say": "Péssima. Pode passar."
+  },
+  {
+   "voice": "lia",
+   "text": "Rá, rá, rá, rá, rá! Ai, minha barriga!",
+   "key": {},
+   "must": [
+    "barriga"
+   ],
+   "say": "Rá, rá, rá, rá, rá! Ai, minha barriga!"
+  },
+  {
+   "voice": "celso",
+   "text": "Que som foi esse?! As folhas caíram!",
+   "key": {
+    "folhas": "red"
+   },
+   "must": [
+    "som",
+    "folhas"
+   ],
+   "say": "Que som foi esse?! As folhas caíram!"
+  },
+  {
+   "voice": "lia",
+   "text": "É a minha risada. Na escola falam que parece uma porca engasgada.",
+   "key": {
+    "porca": "red"
+   },
+   "must": [
+    "risada",
+    "escola"
+   ],
+   "say": "É a minha risada. Na escola falam que parece uma porca engasgada."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu gosto dela.",
+   "key": {
+    "gosto": "yellow"
+   },
+   "must": [
+    "gosto"
+   ],
+   "say": "Eu gosto dela."
+  },
+  {
+   "voice": "celso",
+   "text": "Silêncio. Sentem esse cheiro? Cera quente.",
+   "key": {
+    "Cera": "red",
+    "quente": "red"
+   },
+   "must": [
+    "silêncio",
+    "quente"
+   ],
+   "say": "Silêncio. Sentem esse cheiro? Cera quente."
+  },
+  {
+   "voice": "cera",
+   "text": "Eu sou o Cera. Eu grudo. Eu puxo. Eu arranco.",
+   "key": {
+    "Cera": "red"
+   },
+   "must": [
+    "sou",
+    "arranco"
+   ],
+   "say": "Eu sou o Cera. Eu grudo. Eu puxo. Eu arranco."
+  },
+  {
+   "voice": "teo",
+   "text": "Que nojo! Ele tá pingando!",
+   "key": {
+    "pingando": "red"
+   },
+   "must": [
+    "nojo"
+   ],
+   "say": "Que nojo! Ele tá pingando!"
+  },
+  {
+   "voice": "celso",
+   "text": "Minha única fraqueza! Recuar! RECUAR!",
+   "key": {
+    "RECUAR": "red"
+   },
+   "must": [
+    "fraqueza",
+    "recuar"
+   ],
+   "say": "Minha única fraqueza! Recuar! Recuar!"
+  },
+  {
+   "voice": "teo",
+   "text": "Você não era o terror dos mil exércitos?!",
+   "key": {
+    "exércitos": "yellow"
+   },
+   "must": [
+    "terror",
+    "exércitos"
+   ],
+   "say": "Você não era o terror dos mil exércitos?!"
+  },
+  {
+   "voice": "celso",
+   "text": "Exércitos! Não depilação!",
+   "key": {
+    "depilação": "red"
+   },
+   "must": [
+    "exércitos"
+   ],
+   "say": "Exércitos! Não depilação!"
+  },
+  {
+   "voice": "teo",
+   "text": "Franzida! Ih… a onda grudou nele!",
+   "key": {
+    "Franzida": "yellow",
+    "grudou": "red"
+   },
+   "must": [
+    "onda",
+    "grudou"
+   ],
+   "say": "Franzida! Ih... a onda grudou nele!"
+  },
+  {
+   "voice": "cera",
+   "text": "Vai doer só um pouquinho. Pra sempre.",
+   "key": {
+    "sempre": "red"
+   },
+   "must": [
+    "doer",
+    "sempre"
+   ],
+   "say": "Vai doer só um pouquinho. Pra sempre."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu não consigo mexer a testa! Lia, corre!",
+   "key": {
+    "corre": "red"
+   },
+   "must": [
+    "testa",
+    "corre"
+   ],
+   "say": "Eu não consigo mexer a testa! Lia, corre!"
+  },
+  {
+   "voice": "lia",
+   "text": "Eu não vou te deixar aqui!",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "deixar"
+   ],
+   "say": "Eu não vou te deixar aqui!"
+  },
+  {
+   "voice": "teo",
+   "text": "Então escuta! O que a cera falou pro pelo?",
+   "key": {
+    "cera": "red",
+    "pelo": "yellow"
+   },
+   "must": [
+    "falou"
+   ],
+   "say": "Então escuta! O que a cera falou pro pelo?"
+  },
+  {
+   "voice": "lia",
+   "text": "Agora?! Tá bom! O quê?",
+   "key": {},
+   "must": [
+    "agora"
+   ],
+   "say": "Agora?! Tá bom! O quê?"
+  },
+  {
+   "voice": "teo",
+   "text": "Não é você. Sou eu que sou muito grudenta.",
+   "key": {
+    "Sou": "red",
+    "eu": "red",
+    "grudenta": "yellow"
+   },
+   "must": [
+    "sou",
+    "grudenta"
+   ],
+   "say": "Não é você. Sou eu que sou muito grudenta."
+  },
+  {
+   "voice": "lia",
+   "text": "RÁ, RÁ, RÁ, RÁ, RÁ, RÁ!",
+   "key": {},
+   "must": [],
+   "say": "Rá, rá, rá, rá, rá, rá!"
+  },
+  {
+   "voice": "celso",
+   "text": "A cera tá rachando! É a lendária Gargalhada Sísmica!",
+   "key": {
+    "rachando": "yellow",
+    "Gargalhada": "yellow",
+    "Sísmica": "yellow"
+   },
+   "must": [
+    "rachando",
+    "gargalhada"
+   ],
+   "say": "A cera tá rachando! É a lendária Gargalhada Sísmica!"
+  },
+  {
+   "voice": "cera",
+   "text": "Para! Faz cócegas! Eu tô trincando!",
+   "key": {
+    "cócegas": "red"
+   },
+   "must": [
+    "cócegas"
+   ],
+   "say": "Para! Faz cócegas! Eu tô trincando!"
+  },
+  {
+   "voice": "teo",
+   "text": "Levan… TADA!",
+   "key": {
+    "TADA": "yellow"
+   },
+   "must": [],
+   "say": "Levantada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E o monstro virou um lindo conjunto de quatrocentas velas perfumadas.",
+   "key": {
+    "velas": "red"
+   },
+   "must": [
+    "monstro",
+    "velas"
+   ],
+   "say": "E o monstro virou um lindo conjunto de quatrocentas velas perfumadas."
+  },
+  {
+   "voice": "lia",
+   "text": "A minha risada… salvou a gente?",
+   "key": {
+    "salvou": "yellow"
+   },
+   "must": [
+    "risada",
+    "salvou"
+   ],
+   "say": "A minha risada... salvou a gente?"
+  },
+  {
+   "voice": "celso",
+   "text": "Menina, neste reino você seria rainha.",
+   "key": {
+    "rainha": "yellow"
+   },
+   "must": [
+    "menina",
+    "rainha"
+   ],
+   "say": "Menina, neste reino você seria rainha."
+  },
+  {
+   "voice": "teo",
+   "text": "Porca engasgada, um. Monstro, zero.",
+   "key": {
+    "um": "yellow",
+    "zero": "red"
+   },
+   "must": [
+    "porca",
+    "monstro"
+   ],
+   "say": "Porca engasgada, um. Monstro, zero."
+  },
+  {
+   "voice": "arvore",
+   "text": "O amigo de vocês está no castelo. Gritando. Há seis horas.",
+   "key": {
+    "seis": "red",
+    "horas": "red"
+   },
+   "must": [
+    "amigo",
+    "castelo"
+   ],
+   "say": "O amigo de vocês está no castelo. Gritando. Há seis horas."
+  },
+  {
+   "voice": "breno",
+   "text": "EU QUERO A MINHA MÃE!",
+   "key": {
+    "MÃE": "red"
+   },
+   "must": [
+    "quero",
+    "mãe"
+   ],
+   "say": "Eu quero a minha mãe!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, quando ninguém olhava, Breno tocou na própria testa… e sentiu um pelinho crescendo.",
+   "key": {
+    "pelinho": "red"
+   },
+   "must": [
+    "testa",
+    "crescendo"
+   ],
+   "say": "Mas, quando ninguém olhava, Breno tocou na própria testa... e sentiu um pelinho crescendo."
+  }
+ ]
+}

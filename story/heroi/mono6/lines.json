@@ -1,0 +1,435 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.84,
+   "ex": 0.8
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "liso": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "liso",
+   "text": "Eu tinha a sua idade. E tinha uma igualzinha.",
+   "key": {
+    "igualzinha": "yellow"
+   },
+   "must": [
+    "idade"
+   ],
+   "say": "Eu tinha a sua idade. E tinha uma igualzinha."
+  },
+  {
+   "voice": "liso",
+   "text": "Riam de mim. Todo dia. Todo santo dia.",
+   "key": {
+    "Todo": "red",
+    "santo": "red",
+    "dia": "red"
+   },
+   "must": [
+    "riam",
+    "santo"
+   ],
+   "say": "Riam de mim. Todo dia. Todo santo dia."
+  },
+  {
+   "voice": "liso",
+   "text": "Até que uma noite, na frente do espelho… eu puxei.",
+   "key": {
+    "puxei": "red"
+   },
+   "must": [
+    "noite",
+    "espelho"
+   ],
+   "say": "Até que uma noite, na frente do espelho... eu puxei."
+  },
+  {
+   "voice": "celso",
+   "text": "Eu gritei. Ele não parou.",
+   "key": {
+    "parou": "red"
+   },
+   "must": [
+    "gritei",
+    "parou"
+   ],
+   "say": "Eu gritei. Ele não parou."
+  },
+  {
+   "voice": "teo",
+   "text": "Celso… você era a sobrancelha dele?",
+   "key": {
+    "dele": "red"
+   },
+   "must": [
+    "sobrancelha"
+   ],
+   "say": "Celso... você era a sobrancelha dele?"
+  },
+  {
+   "voice": "celso",
+   "text": "Eu era o melhor amigo dele.",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "melhor",
+    "amigo"
+   ],
+   "say": "Eu era o melhor amigo dele."
+  },
+  {
+   "voice": "liso",
+   "text": "Depois daquilo, nada mais doeu. Nem medo. Nem vergonha. Nem alegria.",
+   "key": {
+    "alegria": "red"
+   },
+   "must": [
+    "medo",
+    "alegria"
+   ],
+   "say": "Depois daquilo, nada mais doeu. Nem medo. Nem vergonha. Nem alegria."
+  },
+  {
+   "voice": "liso",
+   "text": "Num mundo liso, ninguém tem do que rir. Eu vou salvar todas as crianças.",
+   "key": {
+    "salvar": "yellow"
+   },
+   "must": [
+    "mundo",
+    "crianças"
+   ],
+   "say": "Num mundo liso, ninguém tem do que rir. Eu vou salvar todas as crianças."
+  },
+  {
+   "voice": "teo",
+   "text": "Isso não é salvar. É obrigar todo mundo a se esconder!",
+   "key": {
+    "esconder": "red"
+   },
+   "must": [
+    "salvar",
+    "esconder"
+   ],
+   "say": "Isso não é salvar. É obrigar todo mundo a se esconder!"
+  },
+  {
+   "voice": "liso",
+   "text": "Então venha me parar.",
+   "key": {
+    "parar": "red"
+   },
+   "must": [
+    "parar"
+   ],
+   "say": "Então venha me parar."
+  },
+  {
+   "voice": "teo",
+   "text": "Franzida! Levantada! Desconfiada!",
+   "key": {
+    "Franzida": "yellow",
+    "Levantada": "yellow",
+    "Desconfiada": "yellow"
+   },
+   "must": [],
+   "say": "Franzida! Levantada! Desconfiada!"
+  },
+  {
+   "voice": "liso",
+   "text": "Eu inventei esses golpes, menino.",
+   "key": {
+    "inventei": "red"
+   },
+   "must": [
+    "golpes",
+    "menino"
+   ],
+   "say": "Eu inventei esses golpes, menino."
+  },
+  {
+   "voice": "breno",
+   "text": "Nada pega nele! Ele é liso demais!",
+   "key": {
+    "demais": "red"
+   },
+   "must": [
+    "nada",
+    "demais"
+   ],
+   "say": "Nada pega nele! Ele é liso demais!"
+  },
+  {
+   "voice": "vo",
+   "text": "TIRA A MÃO DO MEU NETO!",
+   "key": {
+    "NETO": "yellow"
+   },
+   "must": [
+    "mão",
+    "neto"
+   ],
+   "say": "Tira a mão do meu neto!"
+  },
+  {
+   "voice": "teo",
+   "text": "Vó?!",
+   "key": {
+    "Vó": "yellow"
+   },
+   "must": [],
+   "say": "Vó?"
+  },
+  {
+   "voice": "vo",
+   "text": "Deixei o feijão no fogo. Então vai ser rápido.",
+   "key": {
+    "feijão": "red"
+   },
+   "must": [
+    "feijão",
+    "rápido"
+   ],
+   "say": "Deixei o feijão no fogo. Então vai ser rápido."
+  },
+  {
+   "voice": "lia",
+   "text": "A sua avó tá surfando num rolo de macarrão!",
+   "key": {
+    "rolo": "yellow",
+    "de": "yellow",
+    "macarrão": "yellow"
+   },
+   "must": [
+    "avó",
+    "macarrão"
+   ],
+   "say": "A sua avó tá surfando num rolo de macarrão!"
+  },
+  {
+   "voice": "liso",
+   "text": "Zuza. Ainda com esse buço ridículo.",
+   "key": {
+    "buço": "red"
+   },
+   "must": [
+    "ridículo"
+   ],
+   "say": "Zuza. Ainda com esse buço ridículo."
+  },
+  {
+   "voice": "vo",
+   "text": "Esse buço já derrubou gente maior que você!",
+   "key": {
+    "maior": "yellow"
+   },
+   "must": [
+    "derrubou",
+    "maior"
+   ],
+   "say": "Esse buço já derrubou gente maior que você!"
+  },
+  {
+   "voice": "liso",
+   "text": "Chega. Tragam a Grande Pinça.",
+   "key": {
+    "Grande": "red",
+    "Pinça": "red"
+   },
+   "must": [
+    "chega",
+    "grande"
+   ],
+   "say": "Chega. Tragam a Grande Pinça."
+  },
+  {
+   "voice": "celso",
+   "text": "Garoto, me solta! Ela vai te machucar!",
+   "key": {
+    "machucar": "red"
+   },
+   "must": [
+    "solta",
+    "machucar"
+   ],
+   "say": "Garoto, me solta! Ela vai te machucar!"
+  },
+  {
+   "voice": "teo",
+   "text": "Eu não te largo, Celso!",
+   "key": {
+    "largo": "yellow"
+   },
+   "must": [
+    "largo"
+   ],
+   "say": "Eu não te largo, Celso!"
+  },
+  {
+   "voice": "celso",
+   "text": "Téo… foi uma honra morar na sua testa.",
+   "key": {
+    "honra": "yellow"
+   },
+   "must": [
+    "honra",
+    "testa"
+   ],
+   "say": "Téo... foi uma honra morar na sua testa."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, num puxão só… acabou.",
+   "key": {
+    "acabou": "red"
+   },
+   "must": [
+    "acabou"
+   ],
+   "say": "E, num puxão só... acabou."
+  },
+  {
+   "voice": "lia",
+   "text": "Téo… a sua testa.",
+   "key": {
+    "testa": "red"
+   },
+   "must": [
+    "testa"
+   ],
+   "say": "Téo... a sua testa."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu não sinto nada. Igual ele falou.",
+   "key": {
+    "ele": "red"
+   },
+   "must": [
+    "sinto",
+    "falou"
+   ],
+   "say": "Eu não sinto nada. Igual ele falou."
+  },
+  {
+   "voice": "liso",
+   "text": "Pronto. Agora você é igual a todo mundo. De nada.",
+   "key": {
+    "De": "red",
+    "nada": "red"
+   },
+   "must": [
+    "pronto",
+    "igual"
+   ],
+   "say": "Pronto. Agora você é igual a todo mundo. De nada."
+  },
+  {
+   "voice": "vo",
+   "text": "Recuar, crianças! Todo mundo no rolo!",
+   "key": {
+    "rolo": "yellow"
+   },
+   "must": [
+    "recuar",
+    "crianças"
+   ],
+   "say": "Recuar, crianças! Todo mundo no rolo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, Téo tinha duas sobrancelhas. Normais. Do jeitinho que ele sempre pediu.",
+   "key": {
+    "pediu": "red"
+   },
+   "must": [
+    "noite",
+    "normais"
+   ],
+   "say": "Naquela noite, Téo tinha duas sobrancelhas. Normais. Do jeitinho que ele sempre pediu."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu queria tanto isso. Por que parece que falta tudo?",
+   "key": {
+    "tudo": "red"
+   },
+   "must": [
+    "queria",
+    "falta"
+   ],
+   "say": "Eu queria tanto isso. Por que parece que falta tudo?"
+  },
+  {
+   "voice": "vo",
+   "text": "Porque falta, meu filho. Mas pelo… cresce.",
+   "key": {
+    "cresce": "yellow"
+   },
+   "must": [
+    "filho",
+    "cresce"
+   ],
+   "say": "Porque falta, meu filho. Mas pelo... cresce."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no escuro, bem no meio da testa…",
+   "key": {},
+   "must": [
+    "escuro",
+    "testa"
+   ],
+   "say": "E, no escuro, bem no meio da testa..."
+  },
+  {
+   "voice": "teo",
+   "text": "Vó? Tem alguma coisa coçando.",
+   "key": {
+    "coçando": "yellow"
+   },
+   "must": [
+    "coisa"
+   ],
+   "say": "Vó? Tem alguma coisa coçando."
+  }
+ ]
+}

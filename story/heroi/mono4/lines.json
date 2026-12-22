@@ -1,0 +1,474 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "pinca": {
+   "ref": null,
+   "pitch": 0.98,
+   "ex": 0.65
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Prisão do Castelo Liso. Nenhum pelo entra. Nenhum pelo sai.",
+   "key": {
+    "pelo": "red"
+   },
+   "must": [
+    "prisão",
+    "castelo"
+   ],
+   "say": "Prisão do Castelo Liso. Nenhum pelo entra. Nenhum pelo sai."
+  },
+  {
+   "voice": "breno",
+   "text": "Moça, por favor. Me empresta uma pinça. É urgente!",
+   "key": {
+    "pinça": "red"
+   },
+   "must": [
+    "favor",
+    "urgente"
+   ],
+   "say": "Moça, por favor. Me empresta uma pinça. É urgente!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Que estranho. Nenhum prisioneiro pede isso.",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "estranho",
+    "prisioneiro"
+   ],
+   "say": "Que estranho. Nenhum prisioneiro pede isso."
+  },
+  {
+   "voice": "breno",
+   "text": "É que eu tenho… alergia! A pelo!",
+   "key": {
+    "alergia": "yellow"
+   },
+   "must": [
+    "alergia"
+   ],
+   "say": "É que eu tenho... alergia! A pelo!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Vira pra luz.",
+   "key": {
+    "luz": "red"
+   },
+   "must": [
+    "luz"
+   ],
+   "say": "Vira pra luz."
+  },
+  {
+   "voice": "narradora",
+   "text": "E lá estava. Bem no meio das duas sobrancelhas. O fio proibido.",
+   "key": {
+    "fio": "red",
+    "proibido": "red"
+   },
+   "must": [
+    "meio",
+    "proibido"
+   ],
+   "say": "E lá estava. Bem no meio das duas sobrancelhas. O fio proibido."
+  },
+  {
+   "voice": "pinca",
+   "text": "Ora, ora. Um monocelha… disfarçado.",
+   "key": {
+    "disfarçado": "red"
+   },
+   "must": [
+    "ora"
+   ],
+   "say": "Ora, ora. Um monocelha... disfarçado."
+  },
+  {
+   "voice": "teo",
+   "text": "Larga ele! …Breno?",
+   "key": {
+    "Breno": "yellow"
+   },
+   "must": [
+    "larga"
+   ],
+   "say": "Larga ele! ...Breno?"
+  },
+  {
+   "voice": "lia",
+   "text": "Breno do céu. Isso aí é o que eu tô pensando?",
+   "key": {
+    "pensando": "red"
+   },
+   "must": [
+    "céu",
+    "pensando"
+   ],
+   "say": "Breno do céu. Isso aí é o que eu tô pensando?"
+  },
+  {
+   "voice": "breno",
+   "text": "Não olha! Não olha pra mim!",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "olha"
+   ],
+   "say": "Não olha! Não olha pra mim!"
+  },
+  {
+   "voice": "breno",
+   "text": "Eu arranco toda manhã. Desde os sete anos.",
+   "key": {
+    "sete": "yellow",
+    "anos": "yellow"
+   },
+   "must": [
+    "arranco",
+    "manhã"
+   ],
+   "say": "Eu arranco toda manhã. Desde os sete anos."
+  },
+  {
+   "voice": "teo",
+   "text": "Então por que você ria de mim?",
+   "key": {
+    "ria": "red"
+   },
+   "must": [
+    "ria",
+    "mim"
+   ],
+   "say": "Então por que você ria de mim?"
+  },
+  {
+   "voice": "breno",
+   "text": "Porque enquanto riam de você… ninguém olhava pra mim.",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "enquanto",
+    "ninguém"
+   ],
+   "say": "Porque enquanto riam de você... ninguém olhava pra mim."
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo ficou em silêncio. Até o Celso. Por três segundos.",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "segundos"
+   ],
+   "say": "Todo mundo ficou em silêncio. Até o Celso. Por três segundos."
+  },
+  {
+   "voice": "celso",
+   "text": "Eu tenho MUITA coisa pra falar pra esse garoto!",
+   "key": {
+    "MUITA": "red"
+   },
+   "must": [
+    "coisa",
+    "garoto"
+   ],
+   "say": "Eu tenho muita coisa pra falar pra esse garoto!"
+  },
+  {
+   "voice": "teo",
+   "text": "Agora não, Celso.",
+   "key": {
+    "Celso": "yellow"
+   },
+   "must": [
+    "agora"
+   ],
+   "say": "Agora não, Celso."
+  },
+  {
+   "voice": "pinca",
+   "text": "Que cena linda. Vou arrancar os dois de uma vez!",
+   "key": {
+    "dois": "red"
+   },
+   "must": [
+    "cena",
+    "arrancar"
+   ],
+   "say": "Que cena linda. Vou arrancar os dois de uma vez!"
+  },
+  {
+   "voice": "celso",
+   "text": "Cuidado! As Pinças Gêmeas!",
+   "key": {
+    "Pinças": "red",
+    "Gêmeas": "red"
+   },
+   "must": [
+    "cuidado"
+   ],
+   "say": "Cuidado! As Pinças Gêmeas!"
+  },
+  {
+   "voice": "teo",
+   "text": "Franzida! Desconfiada! Ela corta tudo!",
+   "key": {
+    "Franzida": "yellow",
+    "Desconfiada": "yellow"
+   },
+   "must": [
+    "corta"
+   ],
+   "say": "Franzida! Desconfiada! Ela corta tudo!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Eu já depilei rei, menino!",
+   "key": {
+    "rei": "red"
+   },
+   "must": [
+    "menino"
+   ],
+   "say": "Eu já depilei rei, menino!"
+  },
+  {
+   "voice": "breno",
+   "text": "Téo! Ela sempre ataca pela esquerda! Eu fiquei seis horas olhando!",
+   "key": {
+    "esquerda": "yellow"
+   },
+   "must": [
+    "ataca",
+    "esquerda"
+   ],
+   "say": "Téo! Ela sempre ataca pela esquerda! Eu fiquei seis horas olhando!"
+  },
+  {
+   "voice": "teo",
+   "text": "Breno! Franze a testa!",
+   "key": {
+    "Franze": "yellow"
+   },
+   "must": [
+    "testa"
+   ],
+   "say": "Breno! Franze a testa!"
+  },
+  {
+   "voice": "breno",
+   "text": "Mas eu só tenho um fio!",
+   "key": {
+    "um": "red",
+    "fio": "red"
+   },
+   "must": [
+    "fio"
+   ],
+   "say": "Mas eu só tenho um fio!"
+  },
+  {
+   "voice": "celso",
+   "text": "Um fio basta… se for de coragem!",
+   "key": {
+    "coragem": "yellow"
+   },
+   "must": [
+    "basta",
+    "coragem"
+   ],
+   "say": "Um fio basta... se for de coragem!"
+  },
+  {
+   "voice": "teo",
+   "text": "Franzida…",
+   "key": {},
+   "must": [],
+   "say": "Franzida!"
+  },
+  {
+   "voice": "breno",
+   "text": "DUPLA!",
+   "key": {
+    "DUPLA": "yellow"
+   },
+   "must": [],
+   "say": "Dupla!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Minhas pinças! Vocês sabem quanto custa afiar isso?!",
+   "key": {
+    "afiar": "red"
+   },
+   "must": [
+    "sabem",
+    "custa"
+   ],
+   "say": "Minhas pinças! Vocês sabem quanto custa afiar isso?!"
+  },
+  {
+   "voice": "lia",
+   "text": "Manda a conta pro Imperador!",
+   "key": {
+    "Imperador": "yellow"
+   },
+   "must": [
+    "conta",
+    "imperador"
+   ],
+   "say": "Manda a conta pro Imperador!"
+  },
+  {
+   "voice": "breno",
+   "text": "Téo… desculpa. Pelo urubu.",
+   "key": {
+    "urubu": "red"
+   },
+   "must": [
+    "desculpa"
+   ],
+   "say": "Téo... desculpa. Pelo urubu."
+  },
+  {
+   "voice": "teo",
+   "text": "E pela taturana?",
+   "key": {
+    "taturana": "red"
+   },
+   "must": [
+    "taturana"
+   ],
+   "say": "E pela taturana?"
+  },
+  {
+   "voice": "breno",
+   "text": "E pela taturana.",
+   "key": {},
+   "must": [
+    "taturana"
+   ],
+   "say": "E pela taturana."
+  },
+  {
+   "voice": "teo",
+   "text": "E pelo capacho de porta?",
+   "key": {
+    "capacho": "red"
+   },
+   "must": [
+    "porta"
+   ],
+   "say": "E pelo capacho de porta?"
+  },
+  {
+   "voice": "breno",
+   "text": "Ah, esse era bom, vai.",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "bom"
+   ],
+   "say": "Ah, esse era bom, vai."
+  },
+  {
+   "voice": "celso",
+   "text": "Esse era bom.",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "bom"
+   ],
+   "say": "Esse era bom."
+  },
+  {
+   "voice": "pinca",
+   "text": "Podem rir. Mas perguntem pro Celso… de quem ele era antes.",
+   "key": {
+    "quem": "red"
+   },
+   "must": [
+    "perguntem",
+    "antes"
+   ],
+   "say": "Podem rir. Mas perguntem pro Celso... de quem ele era antes."
+  },
+  {
+   "voice": "teo",
+   "text": "Celso? Do que ela tá falando?",
+   "key": {
+    "falando": "red"
+   },
+   "must": [
+    "falando"
+   ],
+   "say": "Celso? Do que ela tá falando?"
+  },
+  {
+   "voice": "celso",
+   "text": "De nada. Vamos andando.",
+   "key": {},
+   "must": [
+    "nada",
+    "andando"
+   ],
+   "say": "De nada. Vamos andando."
+  },
+  {
+   "voice": "narradora",
+   "text": "E foi a primeira vez que Celso ficou sem resposta.",
+   "key": {
+    "sem": "red",
+    "resposta": "red"
+   },
+   "must": [
+    "primeira",
+    "resposta"
+   ],
+   "say": "E foi a primeira vez que Celso ficou sem resposta."
+  }
+ ]
+}

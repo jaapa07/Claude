@@ -1,0 +1,423 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "liso": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  },
+  "juiz": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.05,
+   "ex": 0.9
+  },
+  "navalha": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.98,
+   "ex": 0.5
+  },
+  "espelho": {
+   "ref": null,
+   "pitch": 0.78,
+   "ex": 0.35
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Só havia um jeito de chegar ao Imperador. Vencer o Grande Torneio.",
+   "key": {
+    "Grande": "yellow",
+    "Torneio": "yellow"
+   },
+   "must": [
+    "imperador",
+    "torneio"
+   ],
+   "say": "Só havia um jeito de chegar ao Imperador. Vencer o Grande Torneio."
+  },
+  {
+   "voice": "lia",
+   "text": "Três campeões que nunca perderam. E a gente nem almoçou.",
+   "key": {
+    "almoçou": "red"
+   },
+   "must": [
+    "campeões",
+    "almoçou"
+   ],
+   "say": "Três campeões que nunca perderam. E a gente nem almoçou."
+  },
+  {
+   "voice": "juiz",
+   "text": "Primeira luta! Téo… contra o Navalha!",
+   "key": {
+    "Navalha": "red"
+   },
+   "must": [
+    "primeira",
+    "luta"
+   ],
+   "say": "Primeira luta! Téo... contra o Navalha!"
+  },
+  {
+   "voice": "navalha",
+   "text": "Eu corto tão rápido… que você já perdeu.",
+   "key": {
+    "já": "red",
+    "perdeu": "red"
+   },
+   "must": [
+    "rápido",
+    "perdeu"
+   ],
+   "say": "Eu corto tão rápido... que você já perdeu."
+  },
+  {
+   "voice": "teo",
+   "text": "Cortou o quê?",
+   "key": {},
+   "must": [
+    "cortou"
+   ],
+   "say": "Cortou o quê?"
+  },
+  {
+   "voice": "celso",
+   "text": "O seu cadarço.",
+   "key": {
+    "cadarço": "red"
+   },
+   "must": [
+    "seu"
+   ],
+   "say": "O seu cadarço."
+  },
+  {
+   "voice": "teo",
+   "text": "Ah, não. Esse tênis era novo!",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "tênis",
+    "novo"
+   ],
+   "say": "Ah, não. Esse tênis era novo!"
+  },
+  {
+   "voice": "teo",
+   "text": "Levan… TADA!",
+   "key": {
+    "TADA": "yellow"
+   },
+   "must": [],
+   "say": "Levantada!"
+  },
+  {
+   "voice": "juiz",
+   "text": "O Navalha foi parar… na lua!",
+   "key": {
+    "lua": "yellow"
+   },
+   "must": [
+    "parar",
+    "lua"
+   ],
+   "say": "O Navalha foi parar... na lua!"
+  },
+  {
+   "voice": "juiz",
+   "text": "Segunda luta! O Espelho! Ele mostra o seu maior medo!",
+   "key": {
+    "Espelho": "red"
+   },
+   "must": [
+    "segunda",
+    "medo"
+   ],
+   "say": "Segunda luta! O Espelho! Ele mostra o seu maior medo!"
+  },
+  {
+   "voice": "espelho",
+   "text": "Olha bem, Téo. Está todo mundo rindo de você.",
+   "key": {
+    "rindo": "red"
+   },
+   "must": [
+    "mundo",
+    "rindo"
+   ],
+   "say": "Olha bem, Téo. Está todo mundo rindo de você."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu sei. Eu já tô acostumado.",
+   "key": {
+    "acostumado": "red"
+   },
+   "must": [
+    "acostumado"
+   ],
+   "say": "Eu sei. Eu já tô acostumado."
+  },
+  {
+   "voice": "teo",
+   "text": "Só que hoje… eu tô rindo junto.",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "hoje",
+    "junto"
+   ],
+   "say": "Só que hoje... eu tô rindo junto."
+  },
+  {
+   "voice": "espelho",
+   "text": "Não! Isso não funciona em gente assim!",
+   "key": {
+    "assim": "red"
+   },
+   "must": [
+    "funciona",
+    "gente"
+   ],
+   "say": "Não! Isso não funciona em gente assim!"
+  },
+  {
+   "voice": "breno",
+   "text": "Ele quebrou o espelho com AUTOESTIMA!",
+   "key": {
+    "AUTOESTIMA": "yellow"
+   },
+   "must": [
+    "quebrou",
+    "espelho"
+   ],
+   "say": "Ele quebrou o espelho com autoestima!"
+  },
+  {
+   "voice": "juiz",
+   "text": "Grande final! A Montanha! Quatrocentos quilos! Zero pelos!",
+   "key": {
+    "Montanha": "red"
+   },
+   "must": [
+    "final",
+    "montanha"
+   ],
+   "say": "Grande final! A Montanha! Quatrocentos quilos! Zero pelos!"
+  },
+  {
+   "voice": "teo",
+   "text": "Ele tapou o sol.",
+   "key": {
+    "sol": "red"
+   },
+   "must": [
+    "sol"
+   ],
+   "say": "Ele tapou o sol."
+  },
+  {
+   "voice": "celso",
+   "text": "Garoto. É hora do golpe proibido.",
+   "key": {
+    "proibido": "red"
+   },
+   "must": [
+    "hora",
+    "golpe"
+   ],
+   "say": "Garoto. É hora do golpe proibido."
+  },
+  {
+   "voice": "teo",
+   "text": "Qual deles?",
+   "key": {},
+   "must": [
+    "qual"
+   ],
+   "say": "Qual deles?"
+  },
+  {
+   "voice": "celso",
+   "text": "O espirro.",
+   "key": {
+    "espirro": "yellow"
+   },
+   "must": [
+    "espirro"
+   ],
+   "say": "O espirro."
+  },
+  {
+   "voice": "lia",
+   "text": "TODO MUNDO PRO CHÃO!",
+   "key": {
+    "CHÃO": "red"
+   },
+   "must": [
+    "mundo",
+    "chão"
+   ],
+   "say": "Todo mundo pro chão!"
+  },
+  {
+   "voice": "teo",
+   "text": "A… a… a… ATCHIM!",
+   "key": {
+    "ATCHIM": "yellow"
+   },
+   "must": [],
+   "say": "Ah, ah, ah, atchim!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O estádio ficava em cima de um morro. Agora fica do lado.",
+   "key": {
+    "lado": "red"
+   },
+   "must": [
+    "estádio",
+    "lado"
+   ],
+   "say": "O estádio ficava em cima de um morro. Agora fica do lado."
+  },
+  {
+   "voice": "juiz",
+   "text": "O vencedor é… o da sobrancelha!",
+   "key": {
+    "sobrancelha": "yellow"
+   },
+   "must": [
+    "vencedor",
+    "sobrancelha"
+   ],
+   "say": "O vencedor é... o da sobrancelha!"
+  },
+  {
+   "voice": "breno",
+   "text": "É meu amigo! Aquele ali é MEU AMIGO!",
+   "key": {
+    "MEU": "yellow",
+    "AMIGO": "yellow"
+   },
+   "must": [
+    "amigo"
+   ],
+   "say": "É meu amigo! Aquele ali é meu amigo!"
+  },
+  {
+   "voice": "teo",
+   "text": "Você ouviu isso, Celso? …Celso?",
+   "key": {
+    "Celso": "yellow"
+   },
+   "must": [
+    "ouviu"
+   ],
+   "say": "Você ouviu isso, Celso? ...Celso?"
+  },
+  {
+   "voice": "celso",
+   "text": "Garoto, preciso te contar uma coisa. Antes que ele conte.",
+   "key": {
+    "ele": "red"
+   },
+   "must": [
+    "contar",
+    "conte"
+   ],
+   "say": "Garoto, preciso te contar uma coisa. Antes que ele conte."
+  },
+  {
+   "voice": "liso",
+   "text": "Tarde demais… velho amigo.",
+   "key": {
+    "amigo": "red"
+   },
+   "must": [
+    "tarde",
+    "amigo"
+   ],
+   "say": "Tarde demais... velho amigo."
+  },
+  {
+   "voice": "lia",
+   "text": "É ele. O Imperador Liso.",
+   "key": {
+    "Imperador": "red",
+    "Liso": "red"
+   },
+   "must": [
+    "imperador"
+   ],
+   "say": "É ele. O Imperador Liso."
+  },
+  {
+   "voice": "liso",
+   "text": "Parabéns, Téo. Bonita sobrancelha.",
+   "key": {},
+   "must": [
+    "parabéns",
+    "sobrancelha"
+   ],
+   "say": "Parabéns, Téo. Bonita sobrancelha."
+  },
+  {
+   "voice": "liso",
+   "text": "Ela era minha.",
+   "key": {
+    "minha": "red"
+   },
+   "must": [
+    "minha"
+   ],
+   "say": "Ela era minha."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, pela primeira vez, Celso tremeu.",
+   "key": {
+    "tremeu": "red"
+   },
+   "must": [
+    "primeira",
+    "tremeu"
+   ],
+   "say": "E, pela primeira vez, Celso tremeu."
+  }
+ ]
+}

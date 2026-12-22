@@ -1,0 +1,438 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.84,
+   "ex": 0.8
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "soldado": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Esta é a história do maior guerreiro de todos os tempos.",
+   "key": {
+    "maior": "yellow",
+    "guerreiro": "yellow"
+   },
+   "must": [
+    "guerreiro"
+   ],
+   "say": "Esta é a história do maior guerreiro de todos os tempos."
+  },
+  {
+   "voice": "narradora",
+   "text": "É esse aí. O do pão de queijo.",
+   "key": {
+    "pão": "red",
+    "de": "red",
+    "queijo": "red"
+   },
+   "must": [
+    "queijo"
+   ],
+   "say": "É esse aí. O do pão de queijo."
+  },
+  {
+   "voice": "breno",
+   "text": "Olha lá, gente! Um urubu pousou na testa dele!",
+   "key": {
+    "urubu": "red"
+   },
+   "must": [
+    "testa"
+   ],
+   "say": "Olha lá, gente! Um urubu pousou na testa dele!"
+  },
+  {
+   "voice": "teo",
+   "text": "É uma sobrancelha, Breno.",
+   "key": {},
+   "must": [
+    "sobrancelha"
+   ],
+   "say": "É uma sobrancelha, Breno."
+  },
+  {
+   "voice": "breno",
+   "text": "UMA! Isso! Ele mesmo confessou!",
+   "key": {
+    "UMA": "red"
+   },
+   "must": [
+    "confessou"
+   ],
+   "say": "Uma! Isso! Ele mesmo confessou!"
+  },
+  {
+   "voice": "lia",
+   "text": "Não liga, Téo. Eu acho que ela tem personalidade.",
+   "key": {
+    "personalidade": "yellow"
+   },
+   "must": [
+    "personalidade"
+   ],
+   "say": "Não liga, Téo. Eu acho que ela tem personalidade."
+  },
+  {
+   "voice": "teo",
+   "text": "Lia, ontem uma formiga se perdeu nela.",
+   "key": {
+    "formiga": "red"
+   },
+   "must": [
+    "formiga"
+   ],
+   "say": "Lia, ontem uma formiga se perdeu nela."
+  },
+  {
+   "voice": "narradora",
+   "text": "E amanhã era o dia mais temido do ano. A foto da turma.",
+   "key": {
+    "foto": "red"
+   },
+   "must": [
+    "foto",
+    "turma"
+   ],
+   "say": "E amanhã era o dia mais temido do ano. A foto da turma."
+  },
+  {
+   "voice": "breno",
+   "text": "Vão precisar de uma câmera panorâmica!",
+   "key": {
+    "panorâmica": "yellow"
+   },
+   "must": [
+    "câmera"
+   ],
+   "say": "Vão precisar de uma câmera panorâmica!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, no banheiro, Téo tomou uma decisão.",
+   "key": {},
+   "must": [
+    "banheiro",
+    "decisão"
+   ],
+   "say": "Naquela noite, no banheiro, Téo tomou uma decisão."
+  },
+  {
+   "voice": "teo",
+   "text": "Desculpa, amiga. É só um puxãozinho.",
+   "key": {
+    "puxãozinho": "red"
+   },
+   "must": [
+    "desculpa"
+   ],
+   "say": "Desculpa, amiga. É só um puxãozinho."
+  },
+  {
+   "voice": "celso",
+   "text": "Se encostar essa pinça em mim, eu GRITO!",
+   "key": {
+    "pinça": "red"
+   },
+   "must": [
+    "encostar",
+    "grito"
+   ],
+   "say": "Se encostar essa pinça em mim, eu grito!"
+  },
+  {
+   "voice": "teo",
+   "text": "A minha sobrancelha… falou.",
+   "key": {
+    "falou": "red"
+   },
+   "must": [
+    "falou"
+   ],
+   "say": "A minha sobrancelha... falou."
+  },
+  {
+   "voice": "celso",
+   "text": "Falei! E tenho doze anos de reclamação acumulada!",
+   "key": {
+    "doze": "yellow",
+    "anos": "yellow"
+   },
+   "must": [
+    "reclamação"
+   ],
+   "say": "Falei! E tenho doze anos de reclamação acumulada!"
+  },
+  {
+   "voice": "celso",
+   "text": "Eu sou Celso! Guerreiro ancestral! Terror dos mil exércitos!",
+   "key": {
+    "Celso": "yellow"
+   },
+   "must": [
+    "guerreiro",
+    "exércitos"
+   ],
+   "say": "Eu sou Celso! Guerreiro ancestral! Terror dos mil exércitos!"
+  },
+  {
+   "voice": "teo",
+   "text": "Você é pelo.",
+   "key": {
+    "pelo": "red"
+   },
+   "must": [
+    "você"
+   ],
+   "say": "Você é pelo."
+  },
+  {
+   "voice": "celso",
+   "text": "Pelo com HISTÓRIA!",
+   "key": {
+    "HISTÓRIA": "yellow"
+   },
+   "must": [
+    "história"
+   ],
+   "say": "Pelo com história!"
+  },
+  {
+   "voice": "soldado",
+   "text": "Alvo localizado. Uma sobrancelha. Raspar.",
+   "key": {
+    "Raspar": "red"
+   },
+   "must": [
+    "alvo",
+    "sobrancelha"
+   ],
+   "say": "Alvo localizado. Uma sobrancelha. Raspar."
+  },
+  {
+   "voice": "teo",
+   "text": "Por que tem um careca saindo do meu espelho?!",
+   "key": {
+    "careca": "red"
+   },
+   "must": [
+    "careca",
+    "espelho"
+   ],
+   "say": "Por que tem um careca saindo do meu espelho?!"
+  },
+  {
+   "voice": "celso",
+   "text": "É um Soldado Liso! Rápido, garoto! Franze a testa!",
+   "key": {
+    "Liso": "red"
+   },
+   "must": [
+    "soldado",
+    "testa"
+   ],
+   "say": "É um Soldado Liso! Rápido, garoto! Franze a testa!"
+  },
+  {
+   "voice": "teo",
+   "text": "Esse é o plano?! Fazer careta?!",
+   "key": {
+    "careta": "red"
+   },
+   "must": [
+    "plano",
+    "careta"
+   ],
+   "say": "Esse é o plano?! Fazer careta?!"
+  },
+  {
+   "voice": "celso",
+   "text": "FRANZE A TESTA!",
+   "key": {
+    "TESTA": "yellow"
+   },
+   "must": [
+    "testa"
+   ],
+   "say": "Franze a testa!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E foi assim que um menino destruiu um banheiro inteiro… com a cara.",
+   "key": {
+    "cara": "yellow"
+   },
+   "must": [
+    "banheiro",
+    "cara"
+   ],
+   "say": "E foi assim que um menino destruiu um banheiro inteiro... com a cara."
+  },
+  {
+   "voice": "teo",
+   "text": "Fui eu que fiz isso?!",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "fiz"
+   ],
+   "say": "Fui eu que fiz isso?!"
+  },
+  {
+   "voice": "celso",
+   "text": "NÓS fizemos. Você só entrou com a testa.",
+   "key": {
+    "testa": "yellow"
+   },
+   "must": [
+    "fizemos",
+    "testa"
+   ],
+   "say": "Nós fizemos. Você só entrou com a testa."
+  },
+  {
+   "voice": "vo",
+   "text": "Téo! Se quebrou a pia, vai lavar louça no tanque!",
+   "key": {
+    "pia": "red"
+   },
+   "must": [
+    "quebrou",
+    "tanque"
+   ],
+   "say": "Téo! Se quebrou a pia, vai lavar louça no tanque!"
+  },
+  {
+   "voice": "teo",
+   "text": "Foi só um espirro, vó!",
+   "key": {
+    "espirro": "red"
+   },
+   "must": [
+    "espirro"
+   ],
+   "say": "Foi só um espirro, vó!"
+  },
+  {
+   "voice": "lia",
+   "text": "Téo, eu vim devolver o caderno e… tem um buraco no seu espelho.",
+   "key": {
+    "buraco": "red"
+   },
+   "must": [
+    "caderno",
+    "buraco"
+   ],
+   "say": "Téo, eu vim devolver o caderno e... tem um buraco no seu espelho."
+  },
+  {
+   "voice": "breno",
+   "text": "E eu vim tirar foto da sua cara e… o que é isso?!",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "foto",
+    "cara"
+   ],
+   "say": "E eu vim tirar foto da sua cara e... o que é isso?!"
+  },
+  {
+   "voice": "celso",
+   "text": "O portal! Segurem em alguma coisa!",
+   "key": {
+    "portal": "yellow"
+   },
+   "must": [
+    "portal"
+   ],
+   "say": "O portal! Segurem em alguma coisa!"
+  },
+  {
+   "voice": "breno",
+   "text": "Tá me puxando! Mãe! MÃE!",
+   "key": {
+    "MÃE": "red"
+   },
+   "must": [
+    "puxando"
+   ],
+   "say": "Tá me puxando! Mãe! Mãe!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Três crianças. Um espelho. E uma sobrancelha.",
+   "key": {
+    "sobrancelha": "yellow"
+   },
+   "must": [
+    "crianças",
+    "espelho"
+   ],
+   "say": "Três crianças. Um espelho. E uma sobrancelha."
+  },
+  {
+   "voice": "celso",
+   "text": "Bem-vindos… ao Reino de Fronte!",
+   "key": {
+    "Reino": "yellow",
+    "de": "yellow",
+    "Fronte": "yellow"
+   },
+   "must": [
+    "reino"
+   ],
+   "say": "Bem-vindos... ao Reino de Fronte!"
+  },
+  {
+   "voice": "teo",
+   "text": "Celso… por que tem uma estátua gigante da minha avó?",
+   "key": {
+    "avó": "red"
+   },
+   "must": [
+    "estátua",
+    "avó"
+   ],
+   "say": "Celso... por que tem uma estátua gigante da minha avó?"
+  }
+ ]
+}

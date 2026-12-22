@@ -1,0 +1,538 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.84,
+   "ex": 0.8
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "liso": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  },
+  "pinca": {
+   "ref": null,
+   "pitch": 0.98,
+   "ex": 0.65
+  },
+  "fotografo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.7
+  },
+  "fio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.5,
+   "ex": 0.85
+  },
+  "turma": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Um fio. Um único fio. Dois milímetros de altura.",
+   "key": {
+    "único": "yellow"
+   },
+   "must": [
+    "único",
+    "altura"
+   ],
+   "say": "Um fio. Um único fio. Dois milímetros de altura."
+  },
+  {
+   "voice": "fio",
+   "text": "Tamanho não é documento!",
+   "key": {
+    "documento": "red"
+   },
+   "must": [
+    "tamanho",
+    "documento"
+   ],
+   "say": "Tamanho não é documento!"
+  },
+  {
+   "voice": "teo",
+   "text": "CELSO?!",
+   "key": {
+    "CELSO": "yellow"
+   },
+   "must": [],
+   "say": "Celso?"
+  },
+  {
+   "voice": "fio",
+   "text": "A raiz ficou, garoto! A RAIZ!",
+   "key": {
+    "RAIZ": "yellow"
+   },
+   "must": [
+    "raiz"
+   ],
+   "say": "A raiz ficou, garoto! A raiz!"
+  },
+  {
+   "voice": "breno",
+   "text": "Ele voltou! Em versão econômica!",
+   "key": {
+    "econômica": "red"
+   },
+   "must": [
+    "voltou"
+   ],
+   "say": "Ele voltou! Em versão econômica!"
+  },
+  {
+   "voice": "vo",
+   "text": "Ao amanhecer, o Imperador vai apontar a Grande Pinça pro mundo de vocês.",
+   "key": {
+    "vocês": "red"
+   },
+   "must": [
+    "amanhecer",
+    "imperador"
+   ],
+   "say": "Ao amanhecer, o Imperador vai apontar a Grande Pinça pro mundo de vocês."
+  },
+  {
+   "voice": "lia",
+   "text": "Pra escola inteira?!",
+   "key": {
+    "escola": "red"
+   },
+   "must": [
+    "escola"
+   ],
+   "say": "Pra escola inteira?!"
+  },
+  {
+   "voice": "teo",
+   "text": "Então a gente vai agora.",
+   "key": {
+    "agora": "yellow"
+   },
+   "must": [
+    "agora"
+   ],
+   "say": "Então a gente vai agora."
+  },
+  {
+   "voice": "breno",
+   "text": "Contra dez mil soldados. Com um fio.",
+   "key": {
+    "um": "red",
+    "fio": "red"
+   },
+   "must": [
+    "soldados",
+    "fio"
+   ],
+   "say": "Contra dez mil soldados. Com um fio."
+  },
+  {
+   "voice": "teo",
+   "text": "Com um fio. E com vocês.",
+   "key": {
+    "vocês": "yellow"
+   },
+   "must": [
+    "vocês"
+   ],
+   "say": "Com um fio. E com vocês."
+  },
+  {
+   "voice": "narradora",
+   "text": "E aquela foi a melhor entrada da história das entradas.",
+   "key": {
+    "entradas": "yellow"
+   },
+   "must": [
+    "melhor",
+    "história"
+   ],
+   "say": "E aquela foi a melhor entrada da história das entradas."
+  },
+  {
+   "voice": "vo",
+   "text": "Rolo compressor!",
+   "key": {
+    "Rolo": "yellow"
+   },
+   "must": [
+    "compressor"
+   ],
+   "say": "Rolo compressor!"
+  },
+  {
+   "voice": "breno",
+   "text": "Franzida do BRENO!",
+   "key": {
+    "BRENO": "yellow"
+   },
+   "must": [],
+   "say": "Franzida do Breno!"
+  },
+  {
+   "voice": "lia",
+   "text": "RÁ, RÁ, RÁ, RÁ, RÁ!",
+   "key": {},
+   "must": [],
+   "say": "Rá, rá, rá, rá, rá, rá!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Quer saber? Eu me demito.",
+   "key": {
+    "demito": "red"
+   },
+   "must": [
+    "saber"
+   ],
+   "say": "Quer saber? Eu me demito."
+  },
+  {
+   "voice": "liso",
+   "text": "Você veio me enfrentar… com um FIO?",
+   "key": {
+    "FIO": "red"
+   },
+   "must": [
+    "enfrentar",
+    "fio"
+   ],
+   "say": "Você veio me enfrentar com um fio?"
+  },
+  {
+   "voice": "teo",
+   "text": "Não. Eu vim te lembrar de um amigo.",
+   "key": {
+    "lembrar": "yellow"
+   },
+   "must": [
+    "lembrar",
+    "amigo"
+   ],
+   "say": "Não. Eu vim te lembrar de um amigo."
+  },
+  {
+   "voice": "liso",
+   "text": "Disparar! Que o mundo inteiro fique liso!",
+   "key": {
+    "liso": "red"
+   },
+   "must": [
+    "disparar",
+    "mundo"
+   ],
+   "say": "Disparar! Que o mundo inteiro fique liso!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que, do outro lado do espelho, a turma inteira estava vendo.",
+   "key": {
+    "vendo": "yellow"
+   },
+   "must": [
+    "espelho",
+    "turma"
+   ],
+   "say": "Só que, do outro lado do espelho, a turma inteira estava vendo."
+  },
+  {
+   "voice": "turma",
+   "text": "O Téo tá lutando pela gente! Pega a canetinha!",
+   "key": {
+    "canetinha": "yellow"
+   },
+   "must": [
+    "lutando"
+   ],
+   "say": "O Téo tá lutando pela gente! Pega a canetinha!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, uma por uma, trinta crianças desenharam… uma monocelha.",
+   "key": {
+    "monocelha": "yellow"
+   },
+   "must": [
+    "crianças",
+    "desenharam"
+   ],
+   "say": "E, uma por uma, trinta crianças desenharam... uma monocelha."
+  },
+  {
+   "voice": "turma",
+   "text": "MONOCELHA! MONOCELHA!",
+   "key": {
+    "MONOCELHA": "yellow"
+   },
+   "must": [],
+   "say": "Monocelha! Monocelha!"
+  },
+  {
+   "voice": "fio",
+   "text": "Garoto, eu tô sentindo! Eu tô CRESCENDO!",
+   "key": {
+    "CRESCENDO": "yellow"
+   },
+   "must": [
+    "sentindo",
+    "crescendo"
+   ],
+   "say": "Garoto, eu tô sentindo! Eu tô crescendo!"
+  },
+  {
+   "voice": "celso",
+   "text": "CELSO VOLTOU!",
+   "key": {
+    "CELSO": "yellow",
+    "VOLTOU": "yellow"
+   },
+   "must": [
+    "voltou"
+   ],
+   "say": "Celso voltou!"
+  },
+  {
+   "voice": "teo",
+   "text": "Isso é por todo mundo que já chorou no banheiro da escola!",
+   "key": {
+    "banheiro": "red"
+   },
+   "must": [
+    "chorou",
+    "banheiro"
+   ],
+   "say": "Isso é por todo mundo que já chorou no banheiro da escola!"
+  },
+  {
+   "voice": "teo",
+   "text": "Franzida… FINAL!",
+   "key": {
+    "FINAL": "yellow"
+   },
+   "must": [
+    "final"
+   ],
+   "say": "Franzida final!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Caiu o exército. Caiu a torre. Caiu até quem já estava caído.",
+   "key": {
+    "já": "red",
+    "estava": "red"
+   },
+   "must": [
+    "exército",
+    "torre"
+   ],
+   "say": "Caiu o exército. Caiu a torre. Caiu até quem já estava caído."
+  },
+  {
+   "voice": "liso",
+   "text": "Acabou. Pode rir. Todo mundo ri.",
+   "key": {
+    "rir": "red"
+   },
+   "must": [
+    "acabou"
+   ],
+   "say": "Acabou. Pode rir. Todo mundo ri."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu não.",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "não"
+   ],
+   "say": "Eu não."
+  },
+  {
+   "voice": "celso",
+   "text": "Ô, Lisandro. Sobrou um lugarzinho nessa testa?",
+   "key": {
+    "lugarzinho": "yellow"
+   },
+   "must": [
+    "sobrou",
+    "testa"
+   ],
+   "say": "Ô, Lisandro. Sobrou um lugarzinho nessa testa?"
+  },
+  {
+   "voice": "liso",
+   "text": "Depois de tudo que eu fiz?",
+   "key": {
+    "fiz": "red"
+   },
+   "must": [
+    "depois",
+    "fiz"
+   ],
+   "say": "Depois de tudo que eu fiz?"
+  },
+  {
+   "voice": "celso",
+   "text": "Eu deixo um fio com você. O resto… você faz crescer.",
+   "key": {
+    "crescer": "yellow"
+   },
+   "must": [
+    "deixo",
+    "crescer"
+   ],
+   "say": "Eu deixo um fio com você. O resto... você faz crescer."
+  },
+  {
+   "voice": "liso",
+   "text": "Eu tinha esquecido. Faz… cócegas.",
+   "key": {
+    "cócegas": "yellow"
+   },
+   "must": [
+    "esquecido",
+    "cócegas"
+   ],
+   "say": "Eu tinha esquecido. Faz... cócegas."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no dia seguinte, foi o dia da foto.",
+   "key": {
+    "foto": "yellow"
+   },
+   "must": [
+    "seguinte",
+    "foto"
+   ],
+   "say": "E, no dia seguinte, foi o dia da foto."
+  },
+  {
+   "voice": "breno",
+   "text": "Ei, Téo! Olha a minha! Já cresceu três milímetros!",
+   "key": {
+    "três": "yellow",
+    "milímetros": "yellow"
+   },
+   "must": [
+    "cresceu"
+   ],
+   "say": "Ei, Téo! Olha a minha! Já cresceu três milímetros!"
+  },
+  {
+   "voice": "teo",
+   "text": "Tá linda, Breno.",
+   "key": {
+    "linda": "yellow"
+   },
+   "must": [
+    "linda"
+   ],
+   "say": "Tá linda, Breno."
+  },
+  {
+   "voice": "fotografo",
+   "text": "Atenção, turma! Todo mundo sério!",
+   "key": {
+    "sério": "red"
+   },
+   "must": [
+    "turma",
+    "sério"
+   ],
+   "say": "Atenção, turma! Todo mundo sério!"
+  },
+  {
+   "voice": "lia",
+   "text": "Rá, rá, rá, rá, rá!",
+   "key": {},
+   "must": [],
+   "say": "Rá, rá, rá, rá, rá!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E ficou a melhor foto da história daquela escola.",
+   "key": {
+    "escola": "yellow"
+   },
+   "must": [
+    "foto",
+    "escola"
+   ],
+   "say": "E ficou a melhor foto da história daquela escola."
+  },
+  {
+   "voice": "celso",
+   "text": "Garoto… aquele menino novo ali no canto. Olha a orelha dele.",
+   "key": {
+    "orelha": "red"
+   },
+   "must": [
+    "menino",
+    "orelha"
+   ],
+   "say": "Garoto... aquele menino novo ali no canto. Olha a orelha dele."
+  },
+  {
+   "voice": "teo",
+   "text": "O que que tem?",
+   "key": {},
+   "must": [
+    "tem"
+   ],
+   "say": "O que que tem?"
+  },
+  {
+   "voice": "celso",
+   "text": "Ela piscou pra mim.",
+   "key": {
+    "piscou": "red"
+   },
+   "must": [
+    "piscou"
+   ],
+   "say": "Ela piscou pra mim."
+  }
+ ]
+}

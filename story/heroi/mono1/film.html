@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Monocelha</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { HAIR, GOLD, SETS, celso, fio, tweezers, bread, cera, arvore, mirrorMan, grandePinca, roller, estatua, portal, tunnel, browWave, ringBlast, debris, smoke, halftone, burst, kit } from '../monolib.js';
+run({ ep: 'EP 1 · A FOTO DA TURMA', title: 'MONOCELHA', freezeAt: ({ L1 }) => L1(33) + 0.7, tail: 4.2, end: { big: 'CONTINUA...', sub: 'EP 2: O REINO DE FRONTE', sepia: false, color: GOLD }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx;
+  const { A, S, cu, ce, wide, soft, set, kids, troop, blown, logo, flash } = kit(ctx, { mono: t => t < L0(11) - 0.05 ? 'sleep' : 'awake' });
+  const mirrorTeo = (cc, t, o = {}) => person(cc, CAST.teo, Object.assign({ x: 540, y: 1330, s: 1.75, chibi: 1, t, expr: 'neutral', mono: 'sleep', armL: [0.2, 0.1], armR: [0.2, 0.1] }, o));
+  // 0: the fake epic opening: hero silhouette on a peak, cape in the wind
+  S(0, (t, u) => { burst(c, t, '#ff8a3c', '#ffb347', 540, 760); cam(c, { x: 540, y: lerp(1250, 1080, ease(u / 2.6)), z: lerp(1.05, 1.5, ease(u / 2.6)), ...shake(t, 3) }, () => { poly(c, [[60, 2300], [380, 1520], [470, 1470], [650, 1470], [740, 1560], [1060, 2300]], '#3a1a3a', 0); A('teo', { x: 540, y: 1480, t, s: 1.25, expr: 'determined', cape: true, pose: 'hips', mono: 'gold', noShadow: true, talk: 0 }); sparkles(c, t, 540, 1150, 330, 12); }); speedLines(c, t, 540, 800, 'rgba(255,255,255,0.7)', 60, 470); flash(u, 0.25); });
+  // 1: record scratch: he is eating cheese bread alone
+  S(1, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.35 + 0.05 * u }, () => { set('patio', t); rrect(c, 250, 1560, 580, 40, 10, '#b5764a', 8); rrect(c, 300, 1600, 40, 110, 6, '#8a5a34', 7); rrect(c, 740, 1600, 40, 110, 6, '#8a5a34', 7); A('teo', { x: 540, y: 1640, t, expr: 'happy', armR: [0.7, -2.6 + 0.25 * Math.sin(t * 9)], hold: (cc, hr) => bread(cc, hr[0], hr[1] - 6, 0.8), talk: 0.35 + 0.35 * Math.sin(t * 13) }); }); if (u < 1.1) pop(c, 'NHAC!', u - 0.1, { x: 300, y: 640, size: 150, col: '#fff', rot: -0.15 }); });
+  wide(2, 'patio', (t, u) => { kids(t, [120, 270, 860, 990], 1590, 0.8); A('teo', { x: 660, y: 1720, t, expr: 'sad', look: [-0.8, 0], hold: (cc, hr) => bread(cc, hr[0], hr[1], 0.7) }); A('breno', { x: 360, y: 1720, t, expr: 'happy', armR: [1.6, 0.05], enter: u }); }, { y: 1380, z: 1.32, z2: 1.5 });
+  at(w(2, 'urubu') - 0.05, (t, u) => { soft('patio', t); cam(c, { x: 540, y: 1470, z: 3.1 + 0.2 * u }, () => { A('teo', { x: 540, y: 1700, t, expr: 'tired', look: [0, -1], noShadow: true, talk: 0 }); const by = 1360 + 6 * Math.sin(t * 9); c.save(); c.translate(540, by); c.scale(0.5, 0.5); for (const sd of [-1, 1]) poly(c, [[0, 0], [sd * 120, -60 - 40 * Math.sin(t * 9)], [sd * 200, 10], [sd * 90, 20]], '#1f1a24', 6); blob(c, 0, 0, 50, 42, '#1f1a24'); blob(c, 0, -52, 26, 26, '#e88a8a', 5); poly(c, [[14, -56], [60, -42], [14, -38]], '#ffd23f', 5); blob(c, 6, -58, 6, 6, '#fff', 3); c.restore(); }); });
+  cu(3, 'teo', 'patio', { expr: 'tired', look: [-0.6, 0] });
+  cu(4, 'breno', 'patio', { expr: 'shock', armR: [2.6, 0.2], z: 2.3, b: { expr: 'happy', lines: 'rgba(255,255,255,0.7)' }, over: (t, u) => u < 0.9 && pop(c, 'UMA!', u, { y: 420, size: 260, col: '#ff5a4a', life: 0.9 }) });
+  wide(5, 'patio', (t, u) => { A('teo', { x: 660, y: 1710, t, expr: 'sad', look: [-0.6, 0] }); A('lia', { x: 410, y: 1710, t, expr: 'happy', look: [0.8, 0], armR: [1.35, 0.1], enter: u }); }, { y: 1500, z: 1.85, z2: 2.0 });
+  cu(6, 'teo', 'patio', { expr: 'tired', b: { over: (t, u) => { } }, with: (t, u) => { const k = (u * 0.35) % 1; c.save(); c.translate(500 + 80 * k, 1398 + Math.sin(u * 14) * 2); c.scale(0.32, 0.32); for (const x of [-26, 0, 26]) blob(c, x, 0, 18, 14, '#8a2a1a', 5); blob(c, 40, -6, 5, 5, '#fff', 3); c.restore(); } });
+  wide(7, 'sala', (t, u) => { kids(t, [200, 340, 480, 620, 760, 900], 1640, 0.75, 'happy', 1); A('teo', { x: 540, y: 1800, t, expr: 'panic', sweat: 1, talk: 0 }); }, { y: 1230, y2: 1420, z: 1.05, z2: 1.45, dur: 3.5 });
+  at(w(7, 'foto') - 0.05, (t, u) => { soft('sala', t); cam(c, { x: 540, y: 1470, z: 2.6 }, () => A('teo', { x: 540, y: 1700, t, expr: 'shock', noShadow: true, talk: 0, gloom: 0.7 })); flash(u, 0.4); pop(c, 'CLICK!', u, { y: 480, size: 210, col: '#fff' }); });
+  cu(8, 'breno', 'patio', { expr: 'happy', armL: [1.9, 1.0], armR: [1.9, 1.0], z: 2.15, b: { expr: 'smug' } });
+  // the bathroom
+  wide(9, 'banheiro', (t, u) => { A('teo', { x: 540, y: 1760, t, expr: 'sad', armR: [2.2, -0.6], hold: (cc, hr) => tweezers(cc, hr[0], hr[1], 0.42, -0.3, 0.6), talk: 0 }); }, { y: 1330, y2: 1400, z: 1.2, z2: 1.45, dur: 3.5, set: (t) => ({ inner: cc => mirrorTeo(cc, t, { expr: 'sad' }) }), over: (t) => vignette(c, 0.55, '20,20,70') });
+  cu(10, 'teo', 'banheiro', { expr: 'sad', look: [0, -0.9], z: 2.9, with: (t, u) => tweezers(c, 690, 1500 - 60 * ease(u / 1.8), 0.75, -0.75, 0.5 + 0.4 * Math.sin(t * 5)) });
+  ce(11, 'banheiro', { mood: 'angry', expr: 'shock', shake: 26, lines: 'rgba(255,240,200,0.85)', over: (t, u) => { flash(u, 0.15); } });
+  cu(12, 'teo', 'banheiro', { expr: 'shock', shake: 10, look: [0, -1], z: 2.4, b: { expr: 'dead' } });
+  ce(13, 'banheiro', { mood: 'smug', expr: 'shock', b: { mood: 'angry' } });
+  S(14, (t, u) => { burst(c, t, '#c2341f', '#e2583a', 540, 820); const k = clamp(spring(u, 10, 6), 0, 1.1); celso(c, 540, 800, 430 * k, { t, awake: true, talk: TK('celso', t), mood: 'angry', look: [0, 0.2] }); speedLines(c, t, 540, 800, 'rgba(255,230,180,0.8)', 80, 560); if (u < 1.2) pop(c, 'CELSO!', u - 0.35, { y: 1180, size: 220, life: 1.2 }); });
+  at(w(14, 'Terror') - 0.05, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.2, ...shake(t, 8) }, () => { set('fronte', t); for (let i = 0; i < 12; i++) A('soldado', { id: 'h' + i, x: 60 + i * 90, y: 1650 - (i % 3) * 60, t, s: 0.6, expr: 'shock', pose: 'up', talk: 0.6 }); }); c.fillStyle = 'rgba(90,20,10,0.35)'; c.fillRect(0, 0, W, H); celso(c, 540, 560, 470, { t, awake: true, talk: TK('celso', t), mood: 'angry', gold: 1, look: [0, 0.7] }); });
+  cu(15, 'teo', 'banheiro', { expr: 'tired', look: [0, -1], z: 2.7 });
+  ce(16, 'banheiro', { mood: 'shock', expr: 'tired', shake: 8 });
+  // the invader
+  const invade = (t, u) => ({ broken: clamp(u * 1.6), inner: null });
+  wide(17, 'banheiro', (t, u) => { const k = easeOut(clamp((u - 0.3) / 0.9)); c.save(); c.beginPath(); c.rect(-200, -200, 1500, 1200); c.clip(); A('soldado', { x: 540, y: lerp(1500, 1230, k), t, s: 1.35, talk: TK('soldado', t), armR: [2.3, 0.2], hold: (cc, hr) => tweezers(cc, hr[0], hr[1], 0.6, 0.2, 0.6 + 0.4 * Math.sin(t * 9)), noShadow: true }); c.restore(); A('teo', { x: 540, y: 1880, t, expr: 'shock', pose: 'open', talk: 0 }); }, { y: 1000, y2: 960, z: 1.25, z2: 1.45, shake: 12, set: invade });
+  cu(18, 'teo', 'banheiro', { set: { broken: 1 }, expr: 'panic', shake: 8, pose: 'up', sweat: 1, z: 2.3 });
+  ce(19, 'banheiro', { set: { broken: 1 }, mood: 'angry', expr: 'shock', shake: 8 });
+  wide(20, 'banheiro', (t, u) => { A('soldado', { x: 800, y: 1690, t, s: 1.0, flip: true, armR: [1.5, 0.1], hold: (cc, hr) => tweezers(cc, hr[0], hr[1], 0.9, 1.4, 0.6 + 0.4 * Math.sin(t * 12)), talk: 0 }); A('teo', { x: 350, y: 1700, t, expr: 'shock', look: [0.6, -0.6], pose: 'shrug' }); }, { y: 1430, z: 1.5, z2: 1.7, set: () => ({ broken: 1 }) });
+  ce(21, 'banheiro', { set: { broken: 1 }, mood: 'angry', expr: 'angry', shake: 20, power: 1, z: 4.0, lines: 'rgba(255,210,80,0.95)' });
+  // the first Franzida
+  at(L1(21) - 0.02, (t, u) => { cam(c, { x: 540, y: 1420, z: 1.5 - 0.1 * u, ...shake(t, 40 * Math.exp(-u * 1.6)) }, () => { set('banheiro', t, { broken: 1 }); A('soldado', { id: 'fly', x: 780 + u * 900, y: 1690 - u * 700, t, rot: u * 14, pose: 'up', expr: 'shock', talk: 1, noShadow: true }); debris(c, 640, 1150, u, { n: 40, col: ['#fff', '#a8e4dc', '#c8f0ea', '#ffcf5a'] }); browWave(c, 430, 1450, clamp(u / 0.9), 1); browWave(c, 430, 1450, clamp(u / 0.9 - 0.18), 1); A('teo', { x: 350, y: 1700, t, expr: 'angry', yell: 1, mono: 'gold', pose: 'fists', lean: 0.12, talk: 0 }); }); flash(u, 0.22); pop(c, 'FRANZIDA!', u - 0.05, { y: 420, size: 190, life: 1.4 }); });
+  wide(22, 'banheiro', (t, u) => { smoke(c, 540, 1500, u * 0.35, { n: 18, col: '#eef' }); for (const [x, a] of [[230, -0.5], [860, 0.6]]) { c.save(); c.translate(x, 1650); c.rotate(a); rrect(c, -90, -40, 180, 70, 20, '#fff', 8); c.restore(); } c.fillStyle = 'rgba(120,210,255,0.8)'; for (let i = 0; i < 9; i++) { const k = (t * 1.6 + i / 9) % 1; c.beginPath(); c.ellipse(230 + (i - 4) * 26 * k, 1600 - Math.sin(k * 3.14) * 330 + k * 90, 9, 16, 0, 0, TAU2); c.fill(); } A('teo', { x: 540, y: 1720, t, expr: 'dead', look: [0, 0], talk: 0 }); }, { y: 1300, z: 1.15, z2: 1.7, y2: 1480, dur: 4.5, set: () => ({ broken: 1 }) });
+  const TAU2 = Math.PI * 2;
+  cu(23, 'teo', 'banheiro', { set: { broken: 1 }, expr: 'sparkle', pose: 'face', z: 2.4 });
+  ce(24, 'banheiro', { set: { broken: 1 }, mood: 'smug', expr: 'neutral' });
+  S(25, (t, u) => { soft((cc) => { cc.fillStyle = '#ffcfa0'; cc.fillRect(-900, -900, 3000, 4000); cc.fillStyle = '#e0966a'; cc.fillRect(200, 300, 680, 1500); }, t); cam(c, { x: 540, y: 1500, z: 2.1 + 0.05 * u, ...shake(t, 6 * Math.exp(-u)) }, () => A('vo', { x: 540, y: 1700, t, expr: 'angry', armR: [2.4, 0.3], hold: (cc, hr) => { cc.save(); cc.translate(hr[0], hr[1]); cc.rotate(0.4); rrect(cc, -12, -120, 24, 130, 10, '#c9813a', 5); rrect(cc, -26, -110, 52, 90, 16, '#f0bf78', 6); cc.restore(); }, noShadow: true, vein: 1 })); });
+  cu(26, 'teo', 'banheiro', { set: { broken: 1 }, expr: 'happy', sweat: 1, z: 2.5 });
+  wide(27, 'banheiro', (t, u) => { A('teo', { x: 330, y: 1720, t, expr: 'panic', sweat: 1, look: [0.8, 0] }); A('lia', { x: lerp(1200, 690, easeOut(u / 0.5)), y: 1720, t, expr: u < 1.8 ? 'happy' : 'shock', look: [-0.5, -0.6], armR: [0.4, -1.4], hold: (cc, hr) => rrect(cc, hr[0] - 30, hr[1] - 40, 60, 76, 6, '#5aa9ff', 6), run: u < 0.5 ? 14 : 0 }); }, { y: 1300, z: 1.25, z2: 1.5, set: () => ({ broken: 1 }) });
+  cu(28, 'breno', 'banheiro', { set: { broken: 1 }, expr: 'smug', hold: (cc, hr) => rrect(cc, hr[0] - 20, hr[1] - 50, 40, 70, 8, '#22242e', 6), armR: [0.9, -2.2], z: 2.2, b: { expr: 'shock', shake: 10 } });
+  ce(29, 'banheiro', { set: { broken: 1 }, mood: 'shock', expr: 'panic', shake: 14, lines: 'rgba(255,180,80,0.9)' });
+  const fall = (t, u, who, i, z = 1) => { const a = t * 1.7 + i * 2.1, r = 230 - 20 * u; A(who, { x: 540 + Math.cos(a) * r, y: 1050 + Math.sin(a) * r, t, s: 1.0 * z, rot: Math.sin(t * 3 + i) * 0.9 + i, expr: 'panic', pose: 'up', talk: Math.max(TK(who, t), 0.5), noShadow: true }); };
+  S(30, (t, u) => { cam(c, { x: 540, y: 1100, z: 1.6, ...shake(t, 10) }, () => { set('banheiro', t, { broken: 1.3 }); flowLines(c, t, 'rgba(255,220,150,0.6)', -1); A('breno', { x: lerp(860, 560, ease(u / 2.5)), y: lerp(1500, 1080, ease(u / 2.5)), t, rot: -1.2 - 0.1 * Math.sin(t * 20), s: 1.1 - 0.12 * u, expr: 'cry', open: 1, pose: 'up', noShadow: true }); }); });
+  S(31, (t, u) => { tunnel(c, t); ['teo', 'lia', 'breno'].forEach((x, i) => fall(t, u, x, i, 1.15)); });
+  at(w(31, 'sobrancelha') - 0.05, (t, u) => { tunnel(c, t); cam(c, { x: 540, y: 1437 + 10, z: 3.9, r: Math.sin(t * 2) * 0.2 }, () => A('teo', { x: 540, y: 1700, t, expr: 'panic', cmood: 'up', noShadow: true, talk: 0 })); });
+  // arrival + the logo
+  S(32, (t, u) => { const k = ease(u / 3.4); cam(c, { x: lerp(300, 620, k), y: lerp(1000, 1130, k), z: lerp(1.5, 1.05, k) }, () => { set('fronte', t); A('teo', { x: 540, y: 1650, t, expr: 'sparkle', look: [0, -0.5], s: 0.85, talk: 0 }); A('lia', { x: 380, y: 1690, t, expr: 'sparkle', s: 0.85, look: [0.3, -0.5], pose: 'up' }); A('breno', { x: 720, y: 1690, t, expr: 'panic', s: 0.85, rot: 0 }); }); flash(u, 0.5); if (u > 0.2) logo(u - 0.2, 'EP 1', 'A FOTO DA TURMA'); });
+  S(33, (t, u) => { const k = ease((u - 0.2) / 2.6); cam(c, { x: 540, y: lerp(1500, 830, k), z: lerp(1.9, 1.35, k) }, () => { set('praca', t); A('teo', { x: 540, y: 1720, t, expr: 'shock', look: [0, -1], s: 0.8 }); }); if (u > 2.6) speedLines(c, t, 540, 760, 'rgba(255,255,255,0.75)', 70, 480); });
+} });
+</script></body></html>

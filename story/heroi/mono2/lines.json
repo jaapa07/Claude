@@ -1,0 +1,488 @@
+{
+ "engine": "chatterbox",
+ "voice": "teo",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "teo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "celso": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.86,
+   "ex": 0.85
+  },
+  "lia": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "breno": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "liso": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  },
+  "pinca": {
+   "ref": null,
+   "pitch": 0.98,
+   "ex": 0.65
+  },
+  "aldeao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.28,
+   "ex": 0.9
+  }
+ },
+ "lines": [
+  {
+   "voice": "teo",
+   "text": "É a minha avó. De espada. Montada num leão.",
+   "key": {
+    "leão": "yellow"
+   },
+   "must": [
+    "espada",
+    "leão"
+   ],
+   "say": "É a minha avó. De espada. Montada num leão."
+  },
+  {
+   "voice": "celso",
+   "text": "Zuza, a Implacável! A maior guerreira deste reino!",
+   "key": {
+    "Zuza": "yellow"
+   },
+   "must": [
+    "guerreira",
+    "reino"
+   ],
+   "say": "Zuza, a Implacável! A maior guerreira deste reino!"
+  },
+  {
+   "voice": "teo",
+   "text": "Ela faz crochê!",
+   "key": {
+    "crochê": "red"
+   },
+   "must": [
+    "crochê"
+   ],
+   "say": "Ela faz crochê!"
+  },
+  {
+   "voice": "celso",
+   "text": "Com ódio, aposto.",
+   "key": {
+    "ódio": "yellow"
+   },
+   "must": [
+    "aposto"
+   ],
+   "say": "Com ódio, aposto."
+  },
+  {
+   "voice": "narradora",
+   "text": "No Reino de Fronte, a força mora nas sobrancelhas. Quanto mais pelo, mais poder.",
+   "key": {
+    "sobrancelhas": "yellow",
+    "poder": "yellow"
+   },
+   "must": [
+    "força",
+    "poder"
+   ],
+   "say": "No Reino de Fronte, a força mora nas sobrancelhas. Quanto mais pelo, mais poder."
+  },
+  {
+   "voice": "breno",
+   "text": "Então aqui ele é, tipo… importante?",
+   "key": {
+    "importante": "red"
+   },
+   "must": [
+    "importante"
+   ],
+   "say": "Então aqui ele é, tipo... importante?"
+  },
+  {
+   "voice": "aldeao",
+   "text": "É ELE! A Monocelha Sagrada! De joelhos, povo!",
+   "key": {
+    "Monocelha": "yellow",
+    "Sagrada": "yellow"
+   },
+   "must": [
+    "joelhos"
+   ],
+   "say": "É ele! A monocelha sagrada! De joelhos, povo!"
+  },
+  {
+   "voice": "teo",
+   "text": "Gente, levanta. Que vergonha.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "vergonha"
+   ],
+   "say": "Gente, levanta. Que vergonha."
+  },
+  {
+   "voice": "lia",
+   "text": "Aproveita, Téo! Pede um lanche!",
+   "key": {
+    "lanche": "yellow"
+   },
+   "must": [
+    "lanche"
+   ],
+   "say": "Aproveita, Téo! Pede um lanche!"
+  },
+  {
+   "voice": "breno",
+   "text": "Eu comi aquele pastel estragado e tô sonhando.",
+   "key": {
+    "pastel": "red"
+   },
+   "must": [
+    "pastel",
+    "sonhando"
+   ],
+   "say": "Eu comi aquele pastel estragado e tô sonhando."
+  },
+  {
+   "voice": "celso",
+   "text": "Atenção, recruta! Primeira lição! Cada careta é um golpe!",
+   "key": {
+    "golpe": "yellow"
+   },
+   "must": [
+    "careta",
+    "golpe"
+   ],
+   "say": "Atenção, recruta! Primeira lição! Cada careta é um golpe!"
+  },
+  {
+   "voice": "celso",
+   "text": "Franzida! Onda de choque!",
+   "key": {
+    "Franzida": "yellow"
+   },
+   "must": [
+    "onda",
+    "choque"
+   ],
+   "say": "Franzida! Onda de choque!"
+  },
+  {
+   "voice": "celso",
+   "text": "Levantada! Você voa!",
+   "key": {
+    "Levantada": "yellow"
+   },
+   "must": [
+    "voa"
+   ],
+   "say": "Levantada! Você voa!"
+  },
+  {
+   "voice": "celso",
+   "text": "Desconfiada! Escudo!",
+   "key": {
+    "Desconfiada": "yellow"
+   },
+   "must": [
+    "escudo"
+   ],
+   "say": "Desconfiada! Escudo!"
+  },
+  {
+   "voice": "teo",
+   "text": "E se eu espirrar?",
+   "key": {
+    "espirrar": "red"
+   },
+   "must": [
+    "espirrar"
+   ],
+   "say": "E se eu espirrar?"
+  },
+  {
+   "voice": "celso",
+   "text": "Nunca. Espirre. Comigo armado.",
+   "key": {
+    "armado": "red"
+   },
+   "must": [
+    "nunca",
+    "armado"
+   ],
+   "say": "Nunca. Espirre. Comigo armado."
+  },
+  {
+   "voice": "narradora",
+   "text": "Três minutos depois… ele espirrou.",
+   "key": {
+    "espirrou": "red"
+   },
+   "must": [
+    "minutos"
+   ],
+   "say": "Três minutos depois... ele espirrou."
+  },
+  {
+   "voice": "breno",
+   "text": "Tinha uma montanha ali.",
+   "key": {
+    "montanha": "red"
+   },
+   "must": [
+    "montanha"
+   ],
+   "say": "Tinha uma montanha ali."
+  },
+  {
+   "voice": "teo",
+   "text": "É. Tinha.",
+   "key": {
+    "Tinha": "yellow"
+   },
+   "must": [
+    "tinha"
+   ],
+   "say": "É. Tinha."
+  },
+  {
+   "voice": "pinca",
+   "text": "Que gracinha. O recreio acabou.",
+   "key": {
+    "acabou": "red"
+   },
+   "must": [
+    "recreio",
+    "acabou"
+   ],
+   "say": "Que gracinha. O recreio acabou."
+  },
+  {
+   "voice": "celso",
+   "text": "Capitã Pinça! A mão direita do Imperador Liso!",
+   "key": {
+    "Pinça": "red"
+   },
+   "must": [
+    "capitã",
+    "imperador"
+   ],
+   "say": "Capitã Pinça! A mão direita do Imperador Liso!"
+  },
+  {
+   "voice": "pinca",
+   "text": "O Imperador quer um mundo liso. Sem pelo. Sem diferença. Todo mundo igualzinho.",
+   "key": {
+    "liso": "red"
+   },
+   "must": [
+    "mundo",
+    "diferença"
+   ],
+   "say": "O Imperador quer um mundo liso. Sem pelo. Sem diferença. Todo mundo igualzinho."
+  },
+  {
+   "voice": "lia",
+   "text": "Que mundo mais sem graça!",
+   "key": {
+    "sem": "red",
+    "graça": "red"
+   },
+   "must": [
+    "graça"
+   ],
+   "say": "Que mundo mais sem graça!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Exército! Depilem todos!",
+   "key": {
+    "Depilem": "red"
+   },
+   "must": [
+    "exército",
+    "todos"
+   ],
+   "say": "Exército! Depilem todos!"
+  },
+  {
+   "voice": "teo",
+   "text": "Celso… eles são uns duzentos.",
+   "key": {
+    "duzentos": "yellow"
+   },
+   "must": [
+    "celso"
+   ],
+   "say": "Celso... eles são uns duzentos."
+  },
+  {
+   "voice": "celso",
+   "text": "Coitados. Deviam ter trazido mais.",
+   "key": {
+    "mais": "yellow"
+   },
+   "must": [
+    "coitados",
+    "mais"
+   ],
+   "say": "Coitados. Deviam ter trazido mais."
+  },
+  {
+   "voice": "teo",
+   "text": "Fran… ZIDA!",
+   "key": {
+    "ZIDA": "yellow"
+   },
+   "must": [],
+   "say": "Franzida!"
+  },
+  {
+   "voice": "breno",
+   "text": "Ele derrubou todo mundo! Com a CARA!",
+   "key": {
+    "CARA": "yellow"
+   },
+   "must": [
+    "derrubou",
+    "cara"
+   ],
+   "say": "Ele derrubou todo mundo! Com a cara!"
+  },
+  {
+   "voice": "pinca",
+   "text": "Muito bem. Mas eu vou levar uma lembrancinha.",
+   "key": {
+    "lembrancinha": "red"
+   },
+   "must": [
+    "levar"
+   ],
+   "say": "Muito bem. Mas eu vou levar uma lembrancinha."
+  },
+  {
+   "voice": "breno",
+   "text": "Por que eu?! Eu nem gosto dele!",
+   "key": {
+    "eu": "red"
+   },
+   "must": [
+    "gosto"
+   ],
+   "say": "Por que eu?! Eu nem gosto dele!"
+  },
+  {
+   "voice": "teo",
+   "text": "Ela levou o Breno.",
+   "key": {
+    "Breno": "red"
+   },
+   "must": [
+    "levou"
+   ],
+   "say": "Ela levou o Breno."
+  },
+  {
+   "voice": "lia",
+   "text": "A gente… precisa mesmo buscar?",
+   "key": {
+    "buscar": "yellow"
+   },
+   "must": [
+    "precisa",
+    "buscar"
+   ],
+   "say": "A gente... precisa mesmo buscar?"
+  },
+  {
+   "voice": "teo",
+   "text": "Precisa.",
+   "key": {
+    "Precisa": "yellow"
+   },
+   "must": [
+    "precisa"
+   ],
+   "say": "Precisa."
+  },
+  {
+   "voice": "lia",
+   "text": "Téo, ele te chamou de urubu.",
+   "key": {
+    "urubu": "red"
+   },
+   "must": [
+    "chamou"
+   ],
+   "say": "Téo, ele te chamou de urubu."
+  },
+  {
+   "voice": "teo",
+   "text": "Eu sei. Mas ninguém merece ficar sozinho num lugar desses.",
+   "key": {
+    "sozinho": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "sozinho"
+   ],
+   "say": "Eu sei. Mas ninguém merece ficar sozinho num lugar desses."
+  },
+  {
+   "voice": "celso",
+   "text": "Garoto… que bonito. Eu me arrepiei. Literalmente.",
+   "key": {
+    "arrepiei": "yellow"
+   },
+   "must": [
+    "bonito",
+    "literalmente"
+   ],
+   "say": "Garoto... que bonito. Eu me arrepiei. Literalmente."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no castelo, alguém também sentiu um arrepio.",
+   "key": {
+    "arrepio": "red"
+   },
+   "must": [
+    "castelo",
+    "arrepio"
+   ],
+   "say": "E, no castelo, alguém também sentiu um arrepio."
+  },
+  {
+   "voice": "liso",
+   "text": "Celso. Então você voltou.",
+   "key": {
+    "Celso": "yellow"
+   },
+   "must": [
+    "voltou"
+   ],
+   "say": "Celso. Então você voltou."
+  }
+ ]
+}
