@@ -70,15 +70,16 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Ele estava caindo há nove segundos.",
+   "text": "Bento já estava caindo fazia nove segundos.",
    "key": {
     "nove": "red"
    },
    "must": [
+    "bento",
     "caindo",
-    "segundos"
+    "fazia"
    ],
-   "say": "Ele estava caindo há nove segundos."
+   "say": "Bento já estava caindo fazia nove segundos."
   },
   {
    "voice": "galinha",
@@ -189,16 +190,16 @@
   },
   {
    "voice": "narradora",
-   "text": "Era a fênix mais torta da história. E a mais bonita.",
+   "text": "Era a fênix mais feinha da história. E a mais bonita.",
    "key": {
-    "torta": "red",
+    "feinha": "red",
     "bonita": "yellow"
    },
    "must": [
-    "história",
+    "feinha",
     "bonita"
    ],
-   "say": "Era a fênix mais torta da história. E a mais bonita."
+   "say": "Era a fênix mais feinha da história. E a mais bonita."
   },
   {
    "voice": "borrao",
@@ -354,27 +355,29 @@
   },
   {
    "voice": "narradora",
-   "text": "E choveu cor… no mundo inteiro.",
+   "text": "Então choveu cor… no mundo inteiro.",
    "key": {
     "cor": "yellow"
    },
    "must": [
+    "choveu",
     "cor",
     "mundo"
    ],
-   "say": "E choveu cor... no mundo inteiro.",
+   "say": "Então choveu cor... no mundo inteiro.",
    "pause": 0.8
   },
   {
    "voice": "nina",
-   "text": "Bento! Você veio!",
+   "text": "Você veio! Eu sabia que você vinha!",
    "key": {
     "veio": "yellow"
    },
    "must": [
-    "veio"
+    "veio",
+    "sabia"
    ],
-   "say": "Bento! Você veio!"
+   "say": "Você veio! Eu sabia que você vinha!"
   },
   {
    "voice": "bento",
@@ -484,12 +487,12 @@
   },
   {
    "voice": "nina",
-   "text": "Bento, posso desenhar mais uma?",
+   "text": "Posso desenhar mais uma em você?",
    "key": {},
    "must": [
     "desenhar"
    ],
-   "say": "Bento, posso desenhar mais uma?"
+   "say": "Posso desenhar mais uma em você?"
   },
   {
    "voice": "bento",

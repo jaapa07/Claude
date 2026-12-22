@@ -204,7 +204,7 @@ iris|*Bento!*||Bento!
 narradora|Sem força. Sem asas. Sem casco. Só um homem… _caindo_.|força homem
 narradora|E, na mão dele, um desenho de *caneta*.|mão caneta||.5
 galinha|_Có?_||Có?|1.0'''
-E[7]='''narradora|Ele estava caindo há _nove_ segundos.|caindo segundos
+E[7]='''narradora|Bento já estava caindo fazia _nove_ segundos.|bento caindo fazia
 galinha|*Có!*||Có! Có!|.3
 bento|A galinha está _falando_?!|galinha falando
 nanquim|É uma *fênix*, seu tonto! Escuta a sua irmã!|escuta irmã
@@ -214,7 +214,7 @@ nanquim|As seis marcas, eu te _emprestei_. A sétima… alguém te *deu*.|marcas
 nanquim|O que é desenhado com amor… não *apaga*.|desenhado amor||.4
 bento|Ela só estava… de *perfil*.|perfil||.3
 bento|Asa… da *FÊNIX*!|asa|Asa… da Fênix!|2.0
-narradora|Era a fênix mais _torta_ da história. E a mais *bonita*.|história bonita
+narradora|Era a fênix mais _feinha_ da história. E a mais *bonita*.|feinha bonita
 borrao|O que é isso?! Uma _galinha_ pegando fogo?!|galinha fogo
 nina|É uma *FÊNIX*!|uma|É uma fênix!|.3
 iris|Eu seguro os rabiscos! *Vai*!|seguro vai
@@ -228,8 +228,8 @@ andorinha|Atrasado, Barão!|atrasado
 tartaruga|Com… *licença*.|licença|Com licença.
 dragao|Eu trouxe a *salsicha*!|salsicha||.3
 bento|As *SETE*! JUNTAS!|juntas|As sete! Juntas!|2.4
-narradora|E choveu *cor*… no mundo inteiro.|cor mundo||.8
-nina|Bento! Você *veio*!|veio
+narradora|Então choveu *cor*… no mundo inteiro.|choveu cor mundo||.8
+nina|Você *veio*! Eu sabia que você vinha!|veio sabia
 bento|De _galinha_, mas eu vim.|galinha
 nina|Fênix!|fênix||.3
 borrao|Eu só queria… que alguém me _terminasse_.|queria alguém
@@ -239,7 +239,7 @@ narradora|As cores voltaram. O irmão da Íris voltou. E o Barão virou uma manc
 borrao|Pelo menos o *tecido* é bom.|menos bom||.3
 bento|A missão acabou. Vocês estão *livres*.|livres
 tigre|Livre eu já sou. Mas aqui tem *comida*.|livre comida
-nina|Bento, posso desenhar mais uma?|desenhar
+nina|Posso desenhar mais uma em você?|desenhar
 bento|Pode. Dessa _ponta_… eu não tenho medo.|ponta medo||.5
 narradora|E nas costas da Dona Nanquim, onde ninguém nunca olhou… a *oitava* marca abriu os olhos.|costas marca olhos||1.0'''
 if __name__=='__main__':
