@@ -28,15 +28,23 @@ function tone(f: number, d: number, type: OscillatorType = 'square', v = 0.1, sl
   o.start(t); o.stop(t + d + 0.02);
 }
 
-function noise(d: number, v = 0.3, freq = 1000, delay = 0) {
-  if (!ac) return;
+function noiseBuffer(a: AudioContext) {
   if (!noiseBuf) {
-    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    noiseBuf = a.createBuffer(1, a.sampleRate, a.sampleRate);
     const ch = noiseBuf.getChannelData(0);
     for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
   }
+  return noiseBuf;
+}
+/** Contexto compartilhado com a trilha (null até o primeiro toque/tecla). */
+export const audioGraph = () => (ac ? { ac, master, noise: noiseBuffer(ac) } : null);
+// aba em segundo plano: silencia tudo
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+
+function noise(d: number, v = 0.3, freq = 1000, delay = 0) {
+  if (!ac) return;
   const t = ac.currentTime + delay;
-  const s = ac.createBufferSource(); s.buffer = noiseBuf;
+  const s = ac.createBufferSource(); s.buffer = noiseBuffer(ac);
   const f = ac.createBiquadFilter(); f.type = 'lowpass';
   f.frequency.setValueAtTime(freq, t);
   f.frequency.exponentialRampToValueAtTime(Math.max(60, freq * 0.2), t + d);

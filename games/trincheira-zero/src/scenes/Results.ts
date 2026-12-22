@@ -2,6 +2,8 @@ import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
+import { hdCam } from '../gfx/hd';
+import { music } from '../audio/music';
 import { Inp } from '../util/input';
 import { sfx } from '../audio/sfx';
 
@@ -9,7 +11,8 @@ export class Results extends Phaser.Scene {
   inp!: Inp; d: any; total = 0; ready = false;
   constructor() { super('Results'); }
   create(d: any) {
-    this.d = d; this.inp = new Inp(this); this.ready = false;
+    hdCam(this);
+    music.play('title'); this.d = d; this.inp = new Inp(this); this.ready = false;
     this.add.rectangle(0, 0, W, H, 0x0c1420).setOrigin(0);
     T(this, W / 2, 10, 'MISSAO 1 CONCLUIDA!', 0xffe040, 2).setOrigin(0.5, 0);
     const hostPts = d.hostages * 10000, timePts = d.timer * 100, noDeath = d.deaths === 0 ? 30000 : 0;
@@ -46,6 +49,7 @@ export class Results extends Phaser.Scene {
         const x = 240, y = 92;
         this.add.rectangle(x + 2, y + 2, 118, 108, 0x000000, 0.5);
         this.add.rectangle(x, y, 118, 108, 0xf4ecd8);
+        this.textures.get('postcard').setFilter(Phaser.Textures.FilterMode.LINEAR);
         this.add.image(x, y - 10, 'postcard').setDisplaySize(106, 78);
         const date = new Date().toLocaleDateString('pt-BR');
         T(this, x, y + 34, 'MANGUE DE SAL', 0x403020).setOrigin(0.5, 0);

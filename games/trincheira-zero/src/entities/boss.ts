@@ -3,6 +3,7 @@ import { Ent } from './ent';
 import { Shot } from './projectiles';
 import { GRAVITY, GROUND_Y, MAX_FALL, W } from '../config';
 import { sfx } from '../audio/sfx';
+import { music } from '../audio/music';
 
 // Chefe da Missão 1: Draga Carniceira (GDD 8 + 15.7)
 // Fase 1: dois braços-pá batem no chão (onda de choque). Braço destruído vira MARTELO.
@@ -51,9 +52,11 @@ export class Boss {
     this.m = m; this.ax = ax;
     const bx = ax + 250;
     this.hull = m.add.image(bx + 220, GROUND_Y, 'hull').setOrigin(0.5, 1).setDepth(3);
+    m.depth3.add(this.hull, 2, 10);
     this.cables = m.add.graphics().setDepth(3);
     m.banner('ALERTA! DRAGA CARNICEIRA', 0xff4040, 2600);
     sfx.alarm();
+    music.play('boss');
     m.cameras.main.shake(2400, 0.003);
     m.tweens.add({ targets: this.hull, x: bx, duration: 2500, ease: 'Sine.Out', onComplete: () => this.setup() });
   }
@@ -217,7 +220,7 @@ export class Boss {
       }
       m.time.delayedCall(1200, () => this.startPhase3());
     } else if (part.role === 'cabin') {
-      this.phase = 4; this.done = true;
+      this.phase = 4; this.done = true; music.stop();
       this.rivet?.destroy();
       for (let i = 0; i < 8; i++) m.time.delayedCall(i * 170, () => m.explode(part.x - 30 + Math.random() * 60, GROUND_Y - Math.random() * 40, 22, 0, 'p'));
       m.time.delayedCall(1000, () => m.bossDefeated());

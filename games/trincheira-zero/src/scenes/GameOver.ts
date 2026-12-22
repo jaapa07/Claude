@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
+import { hdCam } from '../gfx/hd';
+import { music } from '../audio/music';
 import { Inp } from '../util/input';
 import { sfx } from '../audio/sfx';
 
@@ -8,6 +10,8 @@ export class GameOver extends Phaser.Scene {
   inp!: Inp; score = 0; ready = false;
   constructor() { super('GameOver'); }
   create(d: any) {
+    hdCam(this);
+    music.stop();
     this.inp = new Inp(this); this.score = d.score ?? 0; this.ready = false;
     this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0);
     T(this, W / 2, 90, 'FIM DE JOGO', 0xff4040, 3).setOrigin(0.5);

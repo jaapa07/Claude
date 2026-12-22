@@ -67,6 +67,7 @@ export class Pickup extends Phaser.Physics.Arcade.Sprite {
     this.born = m.T;
     this.life = o.life ?? 0;
     if (['coin', 'medal', 'crown'].includes(kind)) m.tweens.add({ targets: this, scaleX: 0.15, yoyo: true, repeat: -1, duration: 260, ease: 'Sine.InOut' });
+    if (crate) m.depth3.add(this, 0.9, 4);
     this.nextShine = m.T + 300 + Math.random() * 900;
   }
   tick(t: number) {
@@ -173,6 +174,7 @@ export class Tatu extends Phaser.Physics.Arcade.Sprite {
     m.physics.add.existing(this);
     m.misc.add(this);
     this.setOrigin(0.5, 1).setDepth(5);
+    m.depth3.add(this, 1.2, 6);
     this.B.setSize(30, 20, false).setOffset(5, 6).setMaxVelocityY(MAX_FALL);
     this.gun = m.add.image(x, y - 19, 'tatugun').setOrigin(0.15, 0.5).setDepth(5);
     this.hint = T(m, x, y - 40, '_+Z', 0xffff60).setOrigin(0.5, 1).setDepth(9);

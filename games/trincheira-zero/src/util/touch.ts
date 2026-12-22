@@ -6,7 +6,7 @@
  */
 export const touch = {
   left: false, right: false, up: false, down: false,
-  jump: false, fire: false, bomb: false, start: false, coin: false, pause: false,
+  jump: false, fire: false, bomb: false, swap: false, start: false, coin: false, pause: false,
 };
 type Key = keyof typeof touch;
 
@@ -62,6 +62,7 @@ const CSS = `
 #tc .fire { width: 80px; height: 80px; right: 22px; bottom: 26px; background: rgba(210,60,40,.55); }
 #tc .jump { width: 68px; height: 68px; right: 112px; bottom: 16px; background: rgba(50,130,220,.55); }
 #tc .bomb { width: 58px; height: 58px; right: 46px; bottom: 118px; background: rgba(230,170,40,.55); font-size: 11px; }
+#tc .swap { width: 54px; height: 54px; right: 118px; bottom: 98px; background: rgba(130,80,210,.55); font-size: 11px; }
 #tc .pill { position: absolute; pointer-events: auto; touch-action: none; padding: 7px 12px; border-radius: 14px;
   background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.4); font-size: 11px; font-weight: bold; letter-spacing: 1px; }
 #tc .pill.on { background: rgba(255,255,255,.35); }
@@ -90,6 +91,7 @@ export function initTouch() {
       <div class="btn fire" data-k="fire">TIRO</div>
       <div class="btn jump" data-k="jump">PULO</div>
       <div class="btn bomb" data-k="bomb">GRAN</div>
+      <div class="btn swap" data-k="swap">ARMA</div>
     </div>
     <div class="pill p-coin" data-k="coin">FICHA</div>
     <div class="pill p-start" data-k="start">START</div>

@@ -2,6 +2,7 @@ import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H } from '../config';
 import { T } from '../gfx/font';
+import { hdCam } from '../gfx/hd';
 import { Inp } from '../util/input';
 import { sfx } from '../audio/sfx';
 import { loadRanking, saveRanking, qualifies } from './ranking';
@@ -12,6 +13,7 @@ export class NameEntry extends Phaser.Scene {
   inp!: Inp; score = 0; letters = [0, 0, 0]; cur = 0; slots: any[] = []; phase = 'enter';
   constructor() { super('NameEntry'); }
   create(d: any) {
+    hdCam(this);
     this.inp = new Inp(this); this.score = d.score ?? 0; this.letters = [0, 0, 0]; this.cur = 0; this.slots = [];
     this.add.rectangle(0, 0, W, H, 0x0c1420).setOrigin(0);
     if (!qualifies(this.score)) { this.showRanking(-1); return; }

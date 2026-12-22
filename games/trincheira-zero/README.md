@@ -25,6 +25,8 @@ npm run build      # gera dist/ (site estático, pronto para GitHub Pages)
 | Descer da passarela | ↓ + Z | | |
 | Entrar/sair do Tatu (ejetar) | ↓ + Z perto dele | | |
 | Ficha / começar / pausa | 5 / Enter / P | Esc = pausa | Select / Start |
+| Ligar/desligar a música | M | | |
+| Trocar de arma | Q / V (próxima), 1–4 (direto) | | LB |
 
 **Celular (toque):** os controles aparecem sozinhos em aparelhos com tela de toque.
 Analógico flutuante na metade esquerda (encoste o dedo em qualquer ponto e arraste), botões
@@ -32,10 +34,27 @@ TIRO, PULO e GRAN à direita (dá para deslizar o dedo de um para o outro), mais
 pausa (II) e tela cheia. Funciona em paisagem (recomendado) e em retrato; no celular a tela do
 jogo usa zoom fracionário para ocupar o máximo de espaço. Código em `src/util/touch.ts`.
 
+## Armas
+
+Depois do personagem vem o **Arsenal**: escolha 2 de 6 armas (a pistola é fixa). Dá para carregar até 4 e trocar a
+qualquer momento. Caixas do cenário entram no espaço livre ou, se estiver cheio, no lugar da arma em uso. Pegar duas
+caixas diferentes em até 5 s ainda funde as armas. Ao renascer, a escolha do arsenal volta com metade da munição.
+
+## Arte e som
+
+- Tudo é gerado por código; não há arquivos de imagem ou áudio.
+- A lógica usa 304×224 unidades, mas as texturas e o canvas têm o dobro da densidade (608×448).
+  `src/gfx/hd.ts` tem o pincel (volume, luz, contorno) e cuida dessa conversão.
+- `src/gfx/human.ts` monta os personagens por esqueleto, `objects.ts` desenha objetos, Tatu, chefe e
+  explosões, e `scenery.ts` pinta céu, serras, água, manguezal e solo.
+- `src/gfx/depth.ts` dá o efeito 3D: chão e água em perspectiva, linha a linha, e objetos com lateral feita de fatias.
+- `src/gfx/guns.ts` desenha as 13 armas e o martelo; na missão a arma é um sprite à parte, com recuo.
+- `src/audio/music.ts` toca a trilha original (título, missão e chefe) por sequenciador.
+
 ## O que já está implementado
 
 **Base do GDD**
-- Resolução lógica 304×224 com escala inteira, HUD completo (pontos, MUN/GRN, cronômetro,
+- Resolução lógica 304×224 (arte em 608×448), HUD completo (pontos, MUN/GRN, cronômetro,
   "INSERIR FICHA", vidas, reféns, nível, créditos).
 - 4 personagens selecionáveis (Cabo Brasa, Sargento Ônix, Tenente Jade, Recruta Pipa).
 - Faca automática, granada com arco, abaixar desvia de tiros, mira para cima e para baixo.

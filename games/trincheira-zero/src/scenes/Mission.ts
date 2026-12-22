@@ -1,9 +1,13 @@
+import { Depth, FLOOR_DEPTH, floorRate, Plane } from '../gfx/depth';
+import { hdCam, S, scrollTile, tile } from '../gfx/hd';
+import { SUN } from '../gfx/scenery';
+import { music } from '../audio/music';
 import { okKey } from '../util/touch';
 import Phaser from 'phaser';
 import { W, H, GROUND_Y, DIFFICULTY } from '../config';
 import { Inp } from '../util/input';
 import { T } from '../gfx/font';
-import { CHARS_DEF } from '../gfx/art';
+import { CHARS_DEF, heroSheet } from '../gfx/art';
 import { sfx } from '../audio/sfx';
 import { Player } from '../entities/player';
 import { Shot, Grenade, FirePatch, Puddle } from '../entities/projectiles';
@@ -25,6 +29,8 @@ export class Mission extends Phaser.Scene {
   postcard: string | null = null; postcardCombo = 0; lastSnap = 0; paused = false; continueT = -1; continues = 0;
   charIdx = 0;
 
+  loadout: string[] = []; depth3!: Depth; floor!: Plane; water!: Plane;
+  glints!: Phaser.GameObjects.TileSprite; mid2!: Phaser.GameObjects.TileSprite; grass!: Phaser.GameObjects.TileSprite; shadows!: Phaser.GameObjects.Graphics;
   player!: Player; inp!: Inp; in: any = {};
   solids!: Phaser.GameObjects.Group; platforms!: Phaser.GameObjects.Group; targets!: Phaser.GameObjects.Group;
   pBullets!: Phaser.GameObjects.Group; eBullets!: Phaser.GameObjects.Group; pickups!: Phaser.GameObjects.Group;
@@ -40,6 +46,7 @@ export class Mission extends Phaser.Scene {
 
   init(data: any) {
     this.charIdx = data?.char ?? 0;
+    this.loadout = data?.loadout ?? ['M', 'E'];
     Object.assign(this, {
       T: 0, score: 0, lives: 2, timer: 60, timerAcc: 0, combo: 0, comboLast: -9999, maxCombo: 0,
       hostagesPending: 0, hostagesFreed: 0, hostagesTotal: 0, reporterKills: 0, weather: 'clear', wind: 0, camX: 0,
@@ -54,23 +61,42 @@ export class Mission extends Phaser.Scene {
   create() {
     this.inp = new Inp(this);
     this.physics.world.setBounds(0, -400, WORLD_W, H + 600);
-    this.cameras.main.setBounds(0, 0, WORLD_W, H);
+    hdCam(this); // os limites da câmera são controlados em updateCamera()
+    music.play('mission');
 
     // parallax
     this.add.image(0, 0, 'sky').setOrigin(0).setScrollFactor(0).setDepth(-10);
-    this.clouds = this.add.tileSprite(0, 0, W, 70, 'clouds').setOrigin(0).setScrollFactor(0).setDepth(-9.5);
-    this.far = this.add.tileSprite(0, 76, W, 90, 'far').setOrigin(0).setScrollFactor(0).setDepth(-9);
-    this.waterBg = this.add.tileSprite(0, 158, W, 14, 'waterbg').setOrigin(0).setScrollFactor(0).setDepth(-8);
-    this.mid = this.add.tileSprite(0, 88, W, 110, 'mid').setOrigin(0).setScrollFactor(0).setDepth(-7);
+    this.clouds = tile(this, 0, 0, W, 128, 'clouds').setScrollFactor(0).setDepth(-9.5);
+    this.far = tile(this, 0, 60, W, 128, 'far').setScrollFactor(0).setDepth(-9);
+    // água e chão rolam linha a linha: o plano recua até o horizonte
+    this.water = new Plane(this, 'waterbg', 158, 180, 2, -8, (y) => 0.12 + ((y - 158) / 22) * 0.32, (q) => Phaser.Display.Color.GetColor(255, 214 + q * 41, 220 + q * 35));
+    this.floor = new Plane(this, 'floor', GROUND_Y - FLOOR_DEPTH, GROUND_Y, 1, -6.5, floorRate, (q) => Phaser.Display.Color.GetColor(150 + q * 105, 140 + q * 115, 190 + q * 65));
+    this.depth3 = new Depth(this);
+    this.glints = tile(this, SUN.x - 22, 159, 44, 32, 'glints').setScrollFactor(0).setDepth(-7.9).setBlendMode('ADD');
+    this.mid2 = tile(this, 0, 74, W, 128, 'mid2').setScrollFactor(0).setDepth(-7.5);
+    // o sol vaza por entre as árvores
+    this.add.image(SUN.x, SUN.y, 'glow').setScrollFactor(0).setDepth(-6).setScale(4.2).setTint(0xffa050).setAlpha(0.42).setBlendMode('ADD');
+    this.shadows = this.add.graphics().setDepth(2.5);
+    this.add.image(0, 0, 'vignette').setOrigin(0).setScrollFactor(0).setDepth(16);
+    // pólen e vagalumes
+    this.add.particles(0, 0, 'glow', {
+      x: { min: 0, max: W }, y: { min: 90, max: 190 }, lifespan: 5200, speedX: { min: -9, max: 5 }, speedY: { min: -7, max: 3 },
+      scale: { min: 0.03, max: 0.07 }, alpha: { onEmit: () => 0, onUpdate: (_p: any, _k: string, q: number) => Math.sin(q * Math.PI) * 0.8 }, tint: [0xffe890, 0xffc070, 0xd8ff90], frequency: 260, blendMode: 'ADD',
+    }).setScrollFactor(0).setDepth(7.5);
+    this.mid = tile(this, 0, 63, W, 126, 'mid').setScrollFactor(0).setDepth(-7);
 
-    this.reeds = this.add.tileSprite(0, H - 22, W, 22, 'reeds').setOrigin(0).setScrollFactor(0).setDepth(15).setAlpha(0.85);
+    this.reeds = tile(this, 0, H - 24, W, 32, 'reeds').setScrollFactor(0).setDepth(15);
+    this.grass = tile(this, 0, GROUND_Y - 6, W, 8, 'grass').setScrollFactor(0).setDepth(6.6);
     const g = () => this.add.group();
     this.solids = g(); this.platforms = g(); this.targets = g(); this.pBullets = g(); this.eBullets = g();
     this.pickups = g(); this.grenades = g(); this.misc = g(); this.hazP = g(); this.hazE = g(); this.fxPhys = g();
 
     this.levelEvents = buildLevel(this);
     this.hostagesTotal = this.targets.getChildren().filter((e: any) => e.isHostage).length;
-    this.player = new Player(this, 40, GROUND_Y - 2, CHARS_DEF[this.charIdx].key);
+    this.player = new Player(this, 40, GROUND_Y - 2, heroSheet(this, this.charIdx));
+    const post = () => { this.player.syncGun(); this.depth3.sync(this.cameras.main.scrollX); };
+    this.events.on('postupdate', post);
+    this.events.once('shutdown', () => this.events.off('postupdate', post));
 
     // colisões
     const plat = (a: any, b: any) => {
@@ -110,7 +136,7 @@ export class Mission extends Phaser.Scene {
       x: { min: 0, max: W + 80 }, y: -8, lifespan: 700, speedY: { min: 320, max: 400 }, speedX: { min: -90, max: -70 },
       quantity: 3, frequency: 20, alpha: { start: 0.7, end: 0.3 }, emitting: false,
     }).setScrollFactor(0).setDepth(18);
-    this.darkness = this.add.rectangle(0, 0, W, H, 0x101a40, 0.3).setOrigin(0).setScrollFactor(0).setDepth(17).setVisible(false);
+    this.darkness = this.add.rectangle(0, 0, W, H, 0x101a40, 0.42).setOrigin(0).setScrollFactor(0).setDepth(17).setVisible(false);
     this.flashRect = this.add.rectangle(0, 0, W, H, 0xffffff, 0).setOrigin(0).setScrollFactor(0).setDepth(40);
 
     // intro
@@ -127,28 +153,30 @@ export class Mission extends Phaser.Scene {
 
   // ------------------------------------------------------------- construção do nível
   addGround(x: number, w: number) {
-    const ts = this.add.tileSprite(x, GROUND_Y, w, H - GROUND_Y, 'ground').setOrigin(0).setDepth(1);
+    const ts = tile(this, x, GROUND_Y, w, H - GROUND_Y, 'ground').setDepth(1);
     this.physics.add.existing(ts, true);
     this.solids.add(ts);
   }
   addBlock(x: number, y: number, w: number, h: number) {
     const im = this.add.image(x, y, 'rock').setOrigin(0).setDepth(2).setDisplaySize(w, h);
+    this.depth3.add(im, 2, 10);
     this.physics.add.existing(im, true);
     this.solids.add(im);
   }
   addPlatform(x: number, y: number, w: number, hidden = false) {
-    const ts = this.add.tileSprite(x, y, w, 6, 'plank').setOrigin(0).setDepth(2);
+    const ts = tile(this, x, y, w, 6, 'plank').setDepth(2);
     this.physics.add.existing(ts, true);
     const b = ts.body as Phaser.Physics.Arcade.StaticBody;
     b.checkCollision.down = false; b.checkCollision.left = false; b.checkCollision.right = false;
+    this.depth3.add(ts, 2.4, 6, 0.3);
     if (hidden) { ts.setVisible(false); b.enable = false; this.hiddenPlatforms.push(ts); }
     else this.platforms.add(ts);
   }
   stilt(x: number, y: number) {
-    this.add.tileSprite(x, y, 4, GROUND_Y - y, 'stilt').setOrigin(0).setDepth(1);
+    this.depth3.add(tile(this, x, y, 4, GROUND_Y - y, 'stilt').setDepth(1), 2.4, 1, 0.5);
   }
   decor(x: number, key: string, frame?: string, depth = 0) {
-    this.add.image(x, GROUND_Y, key, frame).setOrigin(0.5, 1).setDepth(depth);
+    this.depth3.add(this.add.image(x, GROUND_Y, key, frame).setOrigin(0.5, 1).setDepth(depth), key === 'sign' ? 0.5 : 2, key === 'sign' ? 3 : 12);
   }
 
   // ------------------------------------------------------------- utilidades
@@ -205,6 +233,27 @@ export class Mission extends Phaser.Scene {
   muzzle(x: number, y: number, a: number) {
     const m = this.add.image(x, y, 'muzzle', Math.random() < 0.5 ? 'm0' : 'm1').setOrigin(0.1, 0.5).setRotation(a).setDepth(9);
     this.time.delayedCall(45, () => m.destroy());
+    this.glow(x, y, 0xffb050, 0.75, 90, 0.55);
+  }
+  /** Luz passageira (aditiva) que ilumina o cenário em volta. */
+  glow(x: number, y: number, color: number, scale: number, ms: number, a = 0.6) {
+    const g = this.add.image(x, y, 'glow').setDepth(7.6).setBlendMode(Phaser.BlendModes.ADD).setTint(color).setScale(scale).setAlpha(a);
+    this.tweens.add({ targets: g, alpha: 0, duration: ms, onComplete: () => g.destroy() });
+  }
+  /** Sombras projetadas no chão ou na passarela; encolhem conforme o corpo sobe. */
+  drawShadows() {
+    const g = this.shadows.clear(), plats = this.platforms.getChildren() as any[];
+    const one = (o: any, w: number) => {
+      const b = o.body; if (!b || !o.visible || o.alpha < 0.3) return;
+      let top = GROUND_Y;
+      for (const p of plats) if (p.body.top >= b.bottom - 4 && p.body.top < top && o.x > p.body.left && o.x < p.body.right) top = p.body.top;
+      const k = Math.max(0.35, 1 - (top - b.bottom) / 110);
+      g.fillStyle(0x140a28, 0.38 * k).fillEllipse(o.x, top - 0.5, w * 1.1 * k, 5 * k);
+    };
+    if (!this.player.vehicle) one(this.player, 18);
+    for (const e of this.targets.getChildren() as any[]) if ((e.usesGround || e.alwaysTick) && !e.isBoss && e.active && this.onScreen(e.x, -30)) one(e, e.isEnemy || e.isHostage ? 18 : 12);
+    for (const v of this.misc.getChildren() as any[]) if (v.active && v.body && this.onScreen(v.x, -30)) one(v, v.isVehicle ? 42 : 14);
+    for (const k of this.pickups.getChildren() as any[]) if (k.active && !k.hidden && this.onScreen(k.x, -20)) one(k, 11);
   }
   casing(x: number, y: number, dir: number) {
     if (this.fxPhys.getLength() > 50) return;
@@ -244,6 +293,7 @@ export class Mission extends Phaser.Scene {
     const sc = Math.max(0.5, r / 20);
     const fl = this.add.image(x, y, 'flash').setDepth(9).setBlendMode(Phaser.BlendModes.ADD).setScale(sc * 1.3).setAlpha(0.9);
     this.tweens.add({ targets: fl, alpha: 0, scale: sc * 1.8, duration: 160, onComplete: () => fl.destroy() });
+    this.glow(x, y, 0xff8030, sc * 3.2, 420, 0.8);
     const s = this.add.sprite(x, y - 4 * sc, 'boom').setDepth(8).setScale(sc).play('boom');
     s.once('animationcomplete', () => s.destroy());
     if (r >= 20) {
@@ -517,6 +567,7 @@ export class Mission extends Phaser.Scene {
     if (this.continueT >= 0) { this.updateContinue(dt); return; }
     if (this.in.pauseP) {
       this.paused = !this.paused;
+      music.duck(this.paused);
       if (this.paused) {
         this.physics.pause(); this.tweens.pauseAll(); this.time.paused = true;
         this.overlayTexts = [T(this, W / 2, H / 2, 'PAUSA', 0xffffff, 2).setOrigin(0.5).setScrollFactor(0).setDepth(50)];
@@ -542,11 +593,17 @@ export class Mission extends Phaser.Scene {
     this.boss?.tick(t, dt);
 
     this.updateCamera();
-    this.far.tilePositionX = this.camX * 0.15;
-    this.waterBg.tilePositionX = this.camX * 0.3 + t * 0.01;
-    this.mid.tilePositionX = this.camX * 0.45;
-    this.clouds.tilePositionX = this.camX * 0.05 + t * 0.003;
-    this.reeds.tilePositionX = this.camX * 1.3;
+    scrollTile(this.far, this.camX * 0.12);
+    this.water.scroll(this.camX, t * 0.004);
+    this.floor.scroll(this.camX);
+    scrollTile(this.glints, -t * 0.007);
+    this.glints.setAlpha(0.6 + Math.sin(t / 420) * 0.18);
+    scrollTile(this.mid2, this.camX * 0.26);
+    scrollTile(this.grass, this.camX);
+    this.drawShadows();
+    scrollTile(this.mid, this.camX * 0.45);
+    scrollTile(this.clouds, this.camX * 0.04 + t * 0.002);
+    scrollTile(this.reeds, this.camX * 1.3 + Math.sin(t / 900) * 1.5);
     for (const o of this.fxPhys.getChildren().slice() as any[]) if (o.body?.blocked.down) o.setAngularVelocity(0);
     if (t > this.nextBird) {
       this.nextBird = t + 6000 + Math.random() * 8000;
@@ -596,7 +653,7 @@ export class Mission extends Phaser.Scene {
       if (target > this.camX) this.camX += Math.max(Math.min(target - this.camX, 0.5), (target - this.camX) * 0.14);
       if (p.x - this.camX > W - 40) this.camX = Math.min(p.x - (W - 40), WORLD_W - W);
     }
-    this.cameras.main.scrollX = Math.round(this.camX);
+    this.cameras.main.scrollX = Math.round(this.camX * S) / S;
     const minX = this.camX + 8;
     let maxX = this.camX + W - 8;
     if (this.boss?.hull) maxX = Math.min(maxX, this.boss.hull.x - 80); // o casco da draga é uma parede

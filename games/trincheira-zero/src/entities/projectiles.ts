@@ -136,7 +136,7 @@ export class Grenade extends Phaser.Physics.Arcade.Image {
 
 /** Chamas no chão (lança-chamas, Brasa Contínua, Napalm): ferem inimigos. */
 export class FirePatch extends Phaser.Physics.Arcade.Sprite {
-  m: any; born: number; nextHit = 0;
+  m: any; born: number; nextHit = 0; nextGlow = 0;
   constructor(m: any, x: number, y: number) {
     super(m, x, y, 'fire', 'a');
     this.m = m;
@@ -149,6 +149,7 @@ export class FirePatch extends Phaser.Physics.Arcade.Sprite {
   }
   tick(t: number) {
     if (t - this.born > 2000) { this.destroy(); return; }
+    if (t > this.nextGlow) { this.nextGlow = t + 110; this.m.glow(this.x, this.y - 6, 0xff7020, 0.9 + Math.random() * 0.3, 200, 0.35); }
     if (t >= this.nextHit) {
       this.nextHit = t + 300;
       this.m.targets.getChildren().forEach((e: any) => {

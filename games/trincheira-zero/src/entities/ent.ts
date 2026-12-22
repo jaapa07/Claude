@@ -1,6 +1,9 @@
 import Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 
+/** Profundidade 3D por textura: [recuo, fatias]. */
+const DEPTHS: Record<string, [number, number]> = { den: [2, 10], tower: [1.6, 8], barrel: [1.1, 5], hull: [2, 10], arm: [1, 5], cauldron: [1.2, 6], cabin: [1.8, 9] };
+
 /** Base de tudo que pode levar dano (inimigos, reféns, destrutíveis, partes do chefe). */
 export class Ent extends Phaser.Physics.Arcade.Sprite {
   hp = 1; maxHp = 1; alive = true; hittable = true; usesGround = true;
@@ -15,6 +18,7 @@ export class Ent extends Phaser.Physics.Arcade.Sprite {
     m.physics.add.existing(this);
     m.targets.add(this);
     this.setOrigin(0.5, 1).setDepth(5);
+    const d = DEPTHS[tex]; if (d) m.depth3.add(this, d[0], d[1]);
   }
   get B() { return this.body as Phaser.Physics.Arcade.Body; }
   tick(_t: number, _dt: number) {}

@@ -1,17 +1,21 @@
 import Phaser from 'phaser';
 import { W, H, DIFFICULTY } from '../config';
 import { T } from '../gfx/font';
+import { hdCam } from '../gfx/hd';
+import { MAX_SLOTS } from '../entities/player';
 import { WEAPONS } from '../data/weapons';
 
 // HUD do GDD (seção 2): pontos, munição, granadas, cronômetro, vidas, reféns, créditos
 // + diferenciais: anel de fusão, medidor de Pânico, colete, repórter, biruta, barra do chefe.
 export class HUD extends Phaser.Scene {
+  slots: { x: number; icon: Phaser.GameObjects.Image; n: any }[] = [];
   m: any; shown = 0; tx: any = {}; g!: Phaser.GameObjects.Graphics; stars: Phaser.GameObjects.Image[] = [];
   crateIcon!: Phaser.GameObjects.Image; crateIcon2!: Phaser.GameObjects.Image; vest!: Phaser.GameObjects.Image; mic!: Phaser.GameObjects.Image; biruta!: Phaser.GameObjects.Image;
   constructor() { super('HUD'); }
   create() {
+    hdCam(this);
     this.m = this.scene.get('Mission');
-    this.shown = 0; this.stars = [];
+    this.shown = 0; this.stars = []; this.slots = [];
     this.g = this.add.graphics();
     const t = (k: string, x: number, y: number, c = 0xffffff, s = 1, ox = 0) => (this.tx[k] = T(this, x, y, '', c, s).setOrigin(ox, 0));
     t('score', 4, 2, 0xffffff);
@@ -21,7 +25,7 @@ export class HUD extends Phaser.Scene {
     t('weapon', 34, 13, 0xffffff);
     t('lives', 4, 29, 0x80ff80);
     t('combo', 60, 38, 0xffa040);
-    t('mic', 136, 12, 0xff80ff);
+    t('mic', 70, 29, 0xff80ff);
     t('wind', W - 16, 14, 0x90c0ff, 1, 1);
     t('level', W / 2, H - 10, 0xc0c0c0, 1, 0.5);
     t('credits', W - 4, H - 10, 0xc0c0c0, 1, 1);
@@ -29,9 +33,13 @@ export class HUD extends Phaser.Scene {
     t('boss', W / 2, 36, 0xff8060, 1, 0.5);
     this.crateIcon = this.add.image(11, 19, 'crate', 'M').setVisible(false);
     this.crateIcon2 = this.add.image(26, 19, 'crate', 'M').setVisible(false);
-    this.vest = this.add.image(120, 17, 'items', 'vest').setVisible(false);
-    this.mic = this.add.image(130, 17, 'icons', 'reporter').setVisible(false);
+    this.vest = this.add.image(48, 33, 'items', 'vest').setVisible(false);
+    this.mic = this.add.image(63, 33, 'icons', 'reporter').setVisible(false);
     this.biruta = this.add.image(W - 8, 18, 'icons', 'biruta').setVisible(false);
+    for (let i = 0; i < MAX_SLOTS; i++) {
+      const x = W / 2 + (i - (MAX_SLOTS - 1) / 2) * 34;
+      this.slots.push({ x, icon: this.add.image(x + 1, H - 22, 'gunIcon', 'pistol').setDepth(1), n: T(this, x - 15, H - 30, String(i + 1), 0xa0a0c0).setDepth(2) });
+    }
     for (let i = 0; i < 10; i++) this.stars.push(this.add.image(8 + i * 9, H - 6, 'icons', 'star').setVisible(false));
   }
   update(time: number) {
@@ -70,6 +78,18 @@ export class HUD extends Phaser.Scene {
       this.crateIcon2.setFrame(b).setVisible(true);
     } else this.crateIcon.setVisible(false);
     
+
+    // armas carregadas, com barrinha de munição
+    this.slots.forEach((s, i) => {
+      const q = p.inv[i], on = !!q && q === p.weapon;
+      s.icon.setVisible(!!q).setAlpha(on ? 1 : 0.6); s.n.setVisible(!!q).setTint(on ? 0xffe040 : 0xa0a0c0);
+      if (!q) return;
+      s.icon.setFrame(q.id);
+      this.g.fillStyle(on ? 0x503c90 : 0x140e2c, on ? 0.9 : 0.6).fillRect(s.x - 16, H - 31, 32, 18);
+      this.g.lineStyle(1, on ? 0xffe040 : 0x6a5ca0, 1).strokeRect(s.x - 16, H - 31, 32, 18);
+      const full = WEAPONS[q.id].ammo || 100, f = q.id === 'pistol' ? 1 : Math.min(1, q.ammo / full);
+      this.g.fillStyle(f < 0.25 ? 0xff4040 : 0x60e080, 1).fillRect(s.x - 15, H - 15, 30 * f, 1);
+    });
 
     // medidor de Pânico (GDD 15.3)
     const c = m.combo;

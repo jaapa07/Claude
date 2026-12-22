@@ -68,6 +68,8 @@ export function norm(s: string) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 }
 
+export const glyphRows = (ch: string) => G[ch] ?? [];
+
 export function drawGlyph(ctx: CanvasRenderingContext2D, ch: string, x: number, y: number, color: string, scale = 1) {
   const g = G[ch];
   if (!g) return;
@@ -89,7 +91,8 @@ export function createFont(scene: Phaser.Scene) {
     g.forEach((row, j) => {
       for (let k = 0; k < 5; k++) if (row[k] === '#') ctx.fillRect(ox + k, oy + j, 3, 3);
     });
-    drawGlyph(ctx, c, ox + 1, oy + 1, '#ffffff');
+    // miolo em degradê: branco no alto, mais fechado embaixo
+    g.forEach((row, j) => { ctx.fillStyle = ['#ffffff', '#ffffff', '#ffffff', '#f0f0f4', '#d8d8e4', '#c0c0d4', '#a8a8c4'][j]; for (let k = 0; k < 5; k++) if (row[k] === '#') ctx.fillRect(ox + 1 + k, oy + 1 + j, 1, 1); });
   });
   tex.refresh();
   const cfg = {
