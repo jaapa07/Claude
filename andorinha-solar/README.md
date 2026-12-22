@@ -3,7 +3,7 @@
 Jogo 3D original em português, feito para o navegador: missões de voo e uma aventura a pé em tempo real nas pousadas.
 
 ## Como jogar
-Abra `index.html` no navegador. Não precisa instalar nada nem de internet (sem rede, só muda a fonte dos títulos).
+Abra `index.html` no navegador. Não precisa instalar nada nem de internet.
 
 | Ação | Teclado e mouse | Toque |
 |---|---|---|
@@ -27,6 +27,7 @@ No mapa, escolha **Recife Aurora** e pouse na vila.
 | Rolar (esquiva) | Espaço ou Shift | Rolar |
 | Falar, acender, abrir | E | Botão na tela |
 | Comer fruta | Q | Fruta |
+| Asa Solar (golpe carregado) | X | Solar |
 | Pausar | P | Pausar |
 
 As peças achadas a pé melhoram a faca, a arma, o traje e o avião na oficina da Dona Breu.
@@ -51,6 +52,9 @@ As peças achadas a pé melhoram a faca, a arma, o traje e o avião na oficina d
 - `rpg/scene.js`: disposição da vila, do protótipo enviado pelo dono do projeto
 - `assets/modelos.js` e `assets/retratos.js`: modelos e retratos já prontos. Depois de mudar `escultura.js`, rode `node ferramentas/esculpir.js` e `node ferramentas/retratos.js` (pedem Playwright e meshoptimizer)
 - `lib/`: three.js 0.160.0 (licença MIT)
+- `assets/fontes.css`: Lilita One e Nunito Sans (licença SIL OFL 1.1)
+- `assets/cartoes.js`: imagens dos mundos, tiradas do próprio jogo
+- `menu.css` e `icones.js`: visual dos menus e ícones
 - `assets/texturas.js`: as seis texturas embutidas, para abrir sem servidor. Gerado por `ferramentas/embutir-texturas.py`
 - `assets/texturas/`: PNG originais das texturas
 - `assets/modelos/` e `assets/sons/`: ainda vazias, o jogo não lê estas pastas
