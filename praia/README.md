@@ -21,7 +21,7 @@ No celular: lado esquerdo da tela anda, lado direito gira a câmera, dois dedos 
 - **Mar** (`web/mar.js`): a onda cresce ao entrar no raso, inclina, quebra, vira espuma e sobe pela areia. As mesmas funções existem em JavaScript e no shader, então quem nada, boia ou surfa acompanha a onda desenhada. A cor vem da absorção da luz pela profundidade, com refração, cáusticas, reflexo planar e luz atravessando a crista.
 - **Jogador e câmera** (`web/main.js`): anda, corre, pula, nada, boia e senta, com passagem suave entre poses. A câmera desvia de terreno e objetos. Dá para subir nas pedras, na passarela e no posto de guarda-vidas. Os pés deixam pegadas, que a onda apaga.
 - **Movimentos** (`web/gente.js`): passada, nado, frescobol, surfe e outros, calculados por cinemática inversa, sem captura.
-- **Paisagem** (`web/cena.js`): areia seca e molhada, granito e copas da mata.
+- **Paisagem** (`web/cena.js`): areia pisoteada, seca e molhada, granito e copas da mata, que de perto são feitas de ramos com folhas.
 - **Som** (`web/som.js`): todo sintetizado.
 
 Os arquivos `render.js`, `mats.js`, `people.js` e `agua.js` vieram do parque aquático (`../parque`), com adaptações.
@@ -34,6 +34,7 @@ Os arquivos `render.js`, `mats.js`, `people.js` e `agua.js` vieram do parque aqu
 python build/terra.py web/data              # relevo, máscaras e posições
 python build/props.py <trabalho>            # objetos.glb, copiar para web/data
 python build/tex.py <texturas 1k> web/tex   # texturas
+python build/detalhe.py web/tex             # espuma e areia pisoteada, calculadas
 ```
 
 ## Origem do material
