@@ -38,7 +38,7 @@ const EXACT: Record<string, string> = {
   // ---- boot / title / errors
   'CARREGANDO': 'LOADING', 'Carregando': 'Loading', 'Carregando…': 'Loading…',
   'TOQUE PARA JOGAR': 'TAP TO PLAY', 'PRESSIONE ENTER': 'PRESS ENTER',
-  '© GOLD CIRCUIT TOUR · JOGO ORIGINAL · ASSETS CC0/CC-BY (ver Créditos)': '© GOLD CIRCUIT TOUR · ORIGINAL GAME · CC0/CC-BY ASSETS (see Credits)',
+  '© GOLD CIRCUIT TOUR · JOGO ORIGINAL · ASSETS CC0/CC-BY/MIT (ver Créditos)': '© GOLD CIRCUIT TOUR · ORIGINAL GAME · CC0/CC-BY ASSETS (see Credits)',
   'ERRO AO CARREGAR': 'LOADING ERROR', 'TENTAR DE NOVO': 'TRY AGAIN',
   'Verifique a conexão. Se repetir, feche a aba e abra o jogo de novo.': 'Check your connection. If it happens again, close the tab and open the game again.',
   'Falha de rede ao baixar os arquivos do jogo': 'Network error while downloading the game files',
@@ -137,6 +137,7 @@ const EXACT: Record<string, string> = {
   'Hoje é meu dia.': 'Today is my day.',
   'OLHOS': 'EYES', 'CASTANHO': 'BROWN', 'MEL': 'HAZEL', 'VERDE': 'GREEN', 'AZUL': 'BLUE', 'CINZA': 'GREY', 'NEGRO': 'BLACK',
   'ACESSÓRIO': 'HEADWEAR', 'COR ACESSÓRIO': 'HEADWEAR COLOUR', 'NENHUM': 'NONE', 'VISEIRA': 'VISOR', 'BONÉ': 'CAP',
+  'VISUAL': 'LOOK', 'REALISTA': 'REALISTIC', 'PERSONALIZADO': 'CUSTOM',
   'RABO DE CAVALO': 'PONYTAIL', 'SOLTO': 'LOOSE', 'TRANÇA': 'BRAID', 'COQUE ALTO': 'HIGH BUN', 'COQUE DUPLO': 'DOUBLE BUNS', 'SUPER PRESO': 'SLICKED BACK',
   'CURTO': 'SHORT', 'RASPADO': 'BUZZED', 'LONGO': 'LONG', 'CARECA': 'BALD', 'COQUE': 'BUNS',
   'AMISTOSO': 'FRIENDLY', 'Jogo único contra um rival do seu nível: dinheiro e experiência': 'A single match against a rival of your level: money and experience',

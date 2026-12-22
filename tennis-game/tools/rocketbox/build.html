@@ -1,0 +1,42 @@
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">import * as THREE from 'three';import {fit,join,bake,rig} from '/bake.js';
+const M={m002:'Male_Adult_01',m006:'Male_Adult_04',m011:'Male_Adult_06',m014:'Male_Adult_08',m017:'Male_Adult_09',m024:'Male_Adult_10',m001:'Male_Adult_11',m007:'Male_Adult_12',m019:'Male_Adult_16',m027:'Male_Adult_20',m021:'Sports_Male_01',m301:'Sports_Male_02',m300:'Sports_Male_03',m026:'Sports_Male_04'};
+const FF={f001:'Female_Adult_01',f012:'Female_Adult_12',f019:'Female_Adult_13',f006:'Female_Adult_17',f010:'Female_Party_01',f022:'Female_Party_02',f021:'Sports_Female_01',f013:'Sports_Female_02'};
+const comps=(key,N)=>{const p=new Map();const f=a=>{if(!p.has(a))p.set(a,a);while(p.get(a)!==a){p.set(a,p.get(p.get(a)));a=p.get(a)}return a};for(let t=0;t<N;t+=3){const a=f(key(t));p.set(f(key(t+1)),a);p.set(f(key(t+2)),f(key(t)))}return i=>f(key(i))};
+const pick=(O,fn)=>{const N=O.p.length/3;const c=comps(i=>O.u[2*i].toFixed(3)+','+O.u[2*i+1].toFixed(3),N);const S={};for(let i=0;i<N;i++){const s=S[c(i)]??={n:0,u0:9,u1:-9,v0:9,v1:-9,y0:9,y1:-9,x0:9,x1:-9};s.n+=1/3;const e=(k,x)=>{s[k+0]=Math.min(s[k+0],x);s[k+1]=Math.max(s[k+1],x)};e('u',O.u[2*i]);e('v',O.u[2*i+1]);e('x',O.src[3*i]);e('y',O.src[3*i+1])}
+ const o={p:[],n:[],u:[],j:[],w:[],src:[],c:[]};for(let t=0;t<N;t+=3){const cy=(O.src[3*t+1]+O.src[3*t+4]+O.src[3*t+7])/3;const cl=fn(S[c(t)],cy);if(!cl)continue;for(let i=t;i<t+3;i++){for(const [k,z] of [['p',3],['n',3],['u',2],['j',4],['w',4],['src',3]])for(let a=0;a<z;a++)o[k].push(O[k][z*i+a]);o.c.push(cl)}}return o};
+const SH={};const info={bodies:{},heads:{}};const b64=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const tris=(...L)=>L.map(([tex,O])=>({tex,u:O.u.map(x=>+x.toFixed(5)),c:O.c}));
+{ // male kit
+ const top=pick(await fit('Sports_Male_03','m',/body/),s=>s.y1<.7||s.y0<.7&&s.y1<.9?0:s.y0>1.2?'shirt':s.y0>.88&&s.x1-s.x0<.5?'arm':s.y0>.8?'shirt':0);
+ const low=pick(await fit('Sports_Male_04','m',/body/),s=>s.y0>.85?0:s.y1<.03?'shoe':s.y1<.16&&s.v0>.8?'shoe':s.y1<.16?'sock':s.y1>.9?'shorts':(s.u0>.32&&s.u1<.68)?'under':'leg');
+ for(let i=0;i<low.c.length;i++)if(low.c[i]=='under'){low.u[2*i]=.12;low.u[2*i+1]=.1;low.c[i]='shorts'}
+ const drop=(o,y0)=>{const q={};for(const k in o)q[k]=[];for(let t=0;t<o.c.length;t+=3){if(o.c[t]=='shorts'&&Math.min(o.p[3*t+1],o.p[3*t+4],o.p[3*t+7])>y0)continue;for(const [k,z] of [['p',3],['n',3],['u',2],['j',4],['w',4],['src',3],['c',1]])for(let e=t*z;e<(t+3)*z;e++)q[k].push(o[k][e])}Object.assign(o,q)};window.drop=drop;drop(low,.875);
+ // the shirt hangs outside the shorts
+ for(let i=0;i<low.c.length;i++)if(low.c[i]=='shorts'&&low.p[3*i+1]>.8){low.p[3*i]*=.95;low.p[3*i+2]=(low.p[3*i+2]+.02)*.95-.02}
+ SH.m=top; info.bodies.m={tris:tris(['m300',top],['m026',low]),glb:b64(await bake('m',[['body',join(top,low)]]))}}
+{ const top=pick(await fit('Female_Party_02','f',/body/),(s)=>s.y1<.18?0:(s.x0>.15||s.x1<-.15)&&s.n>80?'arm':s.y0>.85&&s.x1-s.x0>.3?(s.y0>.85?'shirt':0):s.x0>.45||s.x1<-.45||s.y0>1?(s.n<80&&s.y0>1?'shirt':'arm'):s.y0<.2?'leg':'shorts');
+ for(let t=0;t<top.c.length;t+=3)if(top.c[t]=='leg'&&(top.src[3*t+1]+top.src[3*t+4]+top.src[3*t+7])/3>.735)top.c[t]=top.c[t+1]=top.c[t+2]='under';
+ drop(top,.9);
+ const F=await fit('Female_Adult_12','f',/body/);
+ const shoe=pick(F,s=>s.y1<.135?'shoe':0),sock=pick(F,(s,y)=>s.y0>.1&&s.y1>.4&&s.y1<.62&&s.v0>.7&&y<.32?'legx':0);
+ for(let i=0;i<sock.c.length;i++){sock.u[2*i]=.5;sock.u[2*i+1]=.96;for(let a=0;a<3;a++)sock.p[3*i+a]+=sock.n[3*i+a]*.002}
+ SH.f=top; info.bodies.f={tris:tris(['f022',top],['f012',shoe],['f022',sock]),glb:b64(await bake('f',[['body',join(top,shoe,sock)]]))}}
+for(const [g,L] of [['m',M],['f',FF]])for(const k in L){const O=await fit(L[k],g,/head/),A=await fit(L[k],g,/opac/);
+ {const C=(await rig(g)).pos.Head;for(let i=0;i<A.p.length;i+=3){const d=[A.p[i]-C.x,A.p[i+1]-C.y-.1,A.p[i+2]-C.z];const l=Math.hypot(...d);const q=[0,1,2].map(a=>d[a]/l*.8+A.n[i+a]*.2*Math.sign(d[0]*A.n[i]+d[1]*A.n[i+1]+d[2]*A.n[i+2]));const m=Math.hypot(...q);for(let a=0;a<3;a++)A.n[i+a]=q[a]/m}}
+ { // tuck the neck/chest of the head mesh under the shirt
+  const T=SH[g],n=O.p.length/3,sv=[];const seen=new Set();for(let i=0;i<T.c.length;i++)if(T.c[i]=='shirt'&&T.p[3*i+1]>1.3){const k=[0,1,2].map(a=>T.p[3*i+a].toFixed(4)).join();if(!seen.has(k)){seen.add(k);sv.push(i)}}
+  const memo={};for(let i=0;i<n;i++){const y=O.p[3*i+1];if(y>(g=='m'?1.56:1.49))continue;const kk=[0,1,2].map(a=>O.p[3*i+a].toFixed(4)).join();let r=memo[kk];if(!r){let b=[];for(const j of sv){const d=Math.hypot(O.p[3*i]-T.p[3*j],y-T.p[3*j+1],O.p[3*i+2]-T.p[3*j+2]);b.push([d,j])}b.sort((p,q)=>p[0]-q[0]);r=[0,0,0];const [d,j]=b[0];const nn=[0,1,2].map(a=>(T.n[3*b[0][1]+a]+T.n[3*b[1][1]+a]+T.n[3*b[2][1]+a])/3);const h=[0,1,2].reduce((q,a)=>q+(O.p[3*i+a]-T.p[3*j+a])*nn[a],0);if(d<(g=='m'?.07:.12)&&h>-.008){const u=-(h+.008)*Math.min(1,Math.max(0,g=='m'?(.075-d)/.03:(.125-d)/.03));r=nn.map(x=>x*u)}memo[kk]=r}for(let a=0;a<3;a++)O.p[3*i+a]+=r[a]}}
+ // skirt under the collar: extrude the open lower rim of the neck
+ const N=O.p.length/3,key=i=>[0,1,2].map(a=>O.p[3*i+a].toFixed(4)).join();const E={};for(let t=0;t<N;t+=3)for(let q=0;q<3;q++){const a=t+q,b=t+(q+1)%3;const kk=[key(a),key(b)].sort().join('|');(E[kk]??=[]).push([a,b])}
+ const nk=g=='m'?1.56:1.52;let rim=0;const cz=-.03;for(const e of Object.values(E))if(e.length==1){const [a,b]=e[0];if(O.p[3*a+1]>nk||O.p[3*b+1]>nk)continue;rim++;
+  const put=(i,d)=>{const x=O.p[3*i],y=O.p[3*i+1],z=O.p[3*i+2];const r=Math.hypot(x,z-cz)||1;const e=d?-.004:0;O.p.push(x+x/r*e,y-(d?.05:0),z+(z-cz)/r*e);for(let a=0;a<3;a++)O.n.push(O.n[3*i+a]);O.u.push(O.u[2*i],O.u[2*i+1]);for(let a=0;a<4;a++){O.j.push(O.j[4*i+a]);O.w.push(O.w[4*i+a])}};
+  put(b,0);put(a,0);put(a,1);put(b,0);put(a,1);put(b,1)}
+ { // skin hidden by the shirt is dropped
+  const rr=g=='m'?.12:.074,yy=g=='m'?1.5:1.49;const q={p:[],n:[],u:[],j:[],w:[]};const M=O.p.length/3;for(let t=0;t<M;t+=3){const c=a=>(O.p[3*t+a]+O.p[3*t+3+a]+O.p[3*t+6+a])/3;if(g=='f'&&Math.max(O.p[3*t+1],O.p[3*t+4],O.p[3*t+7])<1.425)continue;if(c(1)<yy&&Math.hypot(c(0),c(2)+.02)>rr)continue;for(const [k,z] of [['p',3],['n',3],['u',2],['j',4],['w',4]])for(let e=t*z;e<(t+3)*z;e++)q[k].push(O[k][e])}Object.assign(O,q)}
+ // head-band radii (24 angles) on a tilted plane around the skull
+ const band=[];const N2=O.p.length/3;const R=await rig(g);const H=R.pos.Head;const y0=.155,cz2=.0;{const pts=[];const f=i=>O.p[3*i+1]-H.y-y0-(O.p[3*i+2]-H.z)*.18;for(let t=0;t<N2;t+=3)for(let e=0;e<3;e++)for(const off of [-.01,.01]){const i=t+e,j=t+(e+1)%3,A1=f(i)-off,B1=f(j)-off;if(A1*B1<0){const w=A1/(A1-B1);const x=O.p[3*i]+(O.p[3*j]-O.p[3*i])*w,z=O.p[3*i+2]+(O.p[3*j+2]-O.p[3*i+2])*w-H.z;pts.push([Math.atan2(x,z),Math.hypot(x,z)])}}
+ for(let q=0;q<36;q++){const an=q/36*Math.PI*2;let m=0;for(const [a,r] of pts){const d=Math.atan2(Math.sin(a-an),Math.cos(a-an));if(Math.abs(d)<.12)m=Math.max(m,r)}band.push(+m.toFixed(4))}
+ for(let q=0;q<36;q++)if(!band[q])band[q]=(band[(q+35)%36]+(band[(q+1)%36]||band[(q+35)%36]))/2}
+info.heads[k]={g,rim,band,top:Math.max(...O.p.filter((_,i)=>i%3==1)),hair:A.p.length/9,glb:b64(await bake(g,A.p.length?[['head',O],['hair',A]]:[['head',O]]))}}
+window.info=info;document.title='done'</script>

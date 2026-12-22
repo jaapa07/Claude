@@ -1,5 +1,6 @@
 // Career mode ("Circuito"): your own player climbs the world ranking through Challengers, GOLD tour events and
 // Grand Slams (singles and doubles), plays friendlies, trains and spends attribute points.
+import { FREE_HEADS } from '../data/heads';
 import { PLAYERS, VENUES, type PlayerDef, type VenueDef, type DifficultyId } from '../data/content';
 
 export type Category = 'future' | 'challenger' | 'gold250' | 'gold500' | 'gold1000' | 'slam';
@@ -128,7 +129,9 @@ export function rival(rank: number, salt: number): PlayerDef {
   const hatRoll = rnd();
   const hatColor = rnd() < 0.5 ? '#ffffff' : shirt;
   const styles = ['Baseliner', 'Contra-atacante', 'Sacador', 'Voleador', 'Todo-terreno', 'Batedor'];
+  const head = FREE_HEADS[body][(rank * 31 + salt * 17) % FREE_HEADS[body].length];
   return {
+    head,
     id: `g${body}${rank}_${salt}`, name: `${first} ${last}`, short: last.toUpperCase(), country: c.name, flag: c.code, flagColors: c.colors,
     style: `${pick(styles)} · nº ${rank}`, body, build: Math.floor(rnd() * 5), face: Math.floor(rnd() * 4),
     hair: pick(R_HAIR[body]), beard: body === 'm' && rnd() < 0.3, skin: skinI > 5 ? 'dark' : 'light', skinTint: R_SKINS[skinI],

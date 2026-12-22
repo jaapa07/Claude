@@ -5,6 +5,8 @@ import { Assets } from '../core/assets';
 import type { PlayerDef } from '../data/content';
 import { mirrorClip, sampleMirroredRacket, twoBoneIK, setWorldQuat, type BackhandData } from './backhand';
 import { fitClothing } from './clothfit';
+import { HEADS } from '../data/heads';
+import { headbandGeometry, makeKitMaterial } from './realbody';
 
 // ------------------------------------------------------------------ tennis outfit material
 // The base characters ship as bare bodies. The kit (shirt, shorts, socks, shoes, wrist & head bands, chest logo) is
@@ -303,17 +305,18 @@ function addRim(m: THREE.Material) {
   const sm = m as THREE.MeshStandardMaterial;
   if (!sm.isMeshStandardMaterial || sm.userData.rim) return;
   sm.userData.rim = true;
+  const k = sm.name === 'RbHair' ? '0.0' : /^(RbHead|KitBody)$/.test(sm.name) ? '0.3' : '0.9'; // photo textures need far less
   const prev = sm.onBeforeCompile.bind(sm);
   const prevKey = sm.customProgramCacheKey.bind(sm);
   sm.onBeforeCompile = (sh, r) => {
     prev(sh, r);
     sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       {
-        float rimF = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
-        totalEmissiveRadiance += vec3(0.30, 0.34, 0.42) * pow(rimF, 3.0) * 0.9;
+        float rimF = 1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);
+        totalEmissiveRadiance += vec3(0.30, 0.34, 0.42) * pow(rimF, 3.0) * ${k};
       }`);
   };
-  sm.customProgramCacheKey = () => prevKey() + '|rim';
+  sm.customProgramCacheKey = () => prevKey() + '|rim' + k;
 }
 
 // ------------------------------------------------------------------ animated athlete
@@ -329,6 +332,11 @@ const NATURAL_SPEED: Record<string, number> = { walk: 1.4, run: 4.0, sprint: 6.4
 
 const ONE_SHOT = new Set<AnimName>(['pitch', 'bb_hit', 'forehand', 'backhand', 'smash', 'volley', 'serve', 'dive', 'dive_up', 'dive_l', 'dive_up_l', 'cheer', 'frustrated', 'fist_pump', 'jump', 'land', 'pickup', 'point', 'interact', 'roll']);
 
+/** Downloads the realistic heads these players need (the nine stars are preloaded at boot). */
+export async function loadHeads(defs: Pick<PlayerDef, 'head'>[]) {
+  await Promise.all(defs.map((d) => (d.head && HEADS[d.head] ? Assets.loadGltf(`models/real/head_${d.head}.glb`).catch(() => null) : null)));
+}
+
 export class Athlete {
   static diveL: THREE.AnimationClip[] | null = null;
   root = new THREE.Group();
@@ -343,8 +351,11 @@ export class Athlete {
   bones = new Map<string, THREE.Bone>();
   bodyMat: THREE.MeshStandardMaterial | null = null;
 
-  constructor(def: Pick<PlayerDef, 'body' | 'hair' | 'beard' | 'skinTint' | 'hairColor' | 'shirt' | 'shirtAccent' | 'shorts' | 'socks' | 'shoes' | 'headband' | 'sponsor' | 'racket'> & { suit?: boolean; build?: number; face?: number; eyes?: string; hat?: 'visor' | 'cap'; hatColor?: string }, opts: { racket?: boolean; shadow?: boolean } = {}) {
-    const src = Assets.g(def.body === 'f' ? 'models/athlete_f.glb' : 'models/athlete_m.glb');
+  constructor(def: Pick<PlayerDef, 'body' | 'head' | 'tone' | 'hair' | 'beard' | 'skinTint' | 'hairColor' | 'shirt' | 'shirtAccent' | 'shorts' | 'socks' | 'shoes' | 'headband' | 'sponsor' | 'racket'> & { suit?: boolean; build?: number; face?: number; eyes?: string; hat?: 'visor' | 'cap'; hatColor?: string }, opts: { racket?: boolean; shadow?: boolean } = {}) {
+    // realistic model when the player has one and it is loaded; the classic body otherwise (officials, custom looks)
+    const headPath = def.head && HEADS[def.head] && !def.suit ? `models/real/head_${def.head}.glb` : '';
+    const real = !!headPath && Assets.gltf.has(headPath);
+    const src = Assets.g(real ? `models/real/body_${def.body}.glb` : def.body === 'f' ? 'models/athlete_f.glb' : 'models/athlete_m.glb');
     this.model = SkeletonUtils.clone(src.scene);
     this.root.add(this.model);
     this.model.traverse((o) => {
@@ -357,7 +368,11 @@ export class Athlete {
       sm.castShadow = opts.shadow !== false;
       sm.frustumCulled = false;
       const mat = sm.material as THREE.MeshStandardMaterial;
-      if (/Superhero/i.test(mat.name)) {
+      if (mat.name === 'KitBody') {
+        bodyMesh = sm;
+        this.bodyMat = makeKitMaterial(mat, def, HEADS[def.head!]);
+        sm.material = this.bodyMat;
+      } else if (/Superhero/i.test(mat.name)) {
         bodyMesh = sm;
         fitClothing(sm.geometry, def.body === 'f' ? 0.965 : 1.0);
         this.bodyMat = makeOutfitMaterial(mat, {
@@ -385,7 +400,7 @@ export class Athlete {
         sm.material = m2;
       }
     });
-    const attachHair = (path: string, mohawkCut = false) => {
+    const attachHair = (path: string, mohawkCut = false, natural = false) => {
       const hg = Assets.g(path);
       const hairScene = SkeletonUtils.clone(hg.scene);
       hairScene.traverse((o) => {
@@ -395,8 +410,19 @@ export class Athlete {
         const skel = new THREE.Skeleton(bones, hm.skeleton.boneInverses);
         const mesh = new THREE.SkinnedMesh(mohawkCut ? mohawk(hm.geometry) : hm.geometry, (hm.material as THREE.MeshStandardMaterial).clone());
         const hmat = mesh.material as THREE.MeshStandardMaterial;
-        hmat.color = new THREE.Color(def.hairColor).multiplyScalar(2.4);
-        hmat.roughness = 0.65;
+        if (!natural) {
+          hmat.color = new THREE.Color(def.hairColor).multiplyScalar(2.4);
+          hmat.roughness = 0.65;
+        } else {
+          hmat.color.setScalar(def.tone ?? 1);
+          hmat.normalScale.setScalar(0.65);
+          if (hmat.name === 'RbHair') {
+            hmat.roughness = 0.85;
+            // hair cards are lit as one volume: both faces use the same outward normal
+            hmat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', 'normal = normalize(normalize(vNormal) + vec3(0.0, 0.4, 0.75));'); };
+            hmat.customProgramCacheKey = () => 'cards';
+          }
+        }
         mesh.castShadow = true;
         mesh.frustumCulled = false;
         (bodyMesh.parent ?? this.model).add(mesh);
@@ -404,7 +430,8 @@ export class Athlete {
       });
     };
     let cut = '';
-    if (def.hair) {
+    if (real) attachHair(headPath, false, true); // head and hair of the realistic model
+    else if (def.hair) {
       const [file, c] = def.hair.split('#');
       cut = c ?? '';
       attachHair(`models/${file}.glb`); // a mohawk keeps the buzzed sides under the raised strip
@@ -429,9 +456,14 @@ export class Athlete {
       };
       const hairMat = () => new THREE.MeshStandardMaterial({ color: new THREE.Color(def.hairColor).multiplyScalar(1.1), roughness: 0.6 });
       if (cut === 'pony' || cut === 'braid' || cut === 'bun') add(cut, hairMat());
-      if (def.hat) add(def.hat, new THREE.MeshStandardMaterial({ color: def.hatColor ?? '#ffffff', roughness: 0.7, side: THREE.DoubleSide }));
+      if (real && def.headband) {
+        const hb = new THREE.Mesh(headbandGeometry(HEADS[def.head!]), new THREE.MeshStandardMaterial({ color: def.headband, roughness: 0.9 }));
+        hb.castShadow = true;
+        headBone.add(hb);
+      }
+      if (def.hat && !real) add(def.hat, new THREE.MeshStandardMaterial({ color: def.hatColor ?? '#ffffff', roughness: 0.7, side: THREE.DoubleSide }));
     }
-    if (def.beard) attachHair('models/hair_beard.glb');
+    if (def.beard && !real) attachHair('models/hair_beard.glb');
 
     this.mixer = new THREE.AnimationMixer(this.model);
     for (const clip of [...Assets.g('models/anims.glb').animations, ...Assets.extraClips]) {
@@ -450,7 +482,7 @@ export class Athlete {
     this.applyWeights();
     // body build and face shape (created players)
     const table = def.body === 'f' ? BUILDS_F : BUILDS;
-    const b: { w: number; h: number; chest: number; hips?: number } = table[def.build ?? 1] ?? table[1], f = FACES[def.face ?? 0] ?? FACES[0];
+    const b: { w: number; h: number; chest: number; hips?: number } = table[def.build ?? 1] ?? table[1], f = real ? FACES[0] : FACES[def.face ?? 0] ?? FACES[0];
     if (b !== table[1] || f !== FACES[0]) {
       this.model.scale.set(b.w, b.h, b.w);
       const chest = this.bones.get('spine_03');

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Athlete, type AnimName } from '../game/athlete';
+import { loadHeads, Athlete, type AnimName } from '../game/athlete';
 import { Assets } from '../core/assets';
 import type { PlayerDef } from '../data/content';
 
@@ -153,6 +153,7 @@ export async function renderPortraits(players: PlayerDef[]) {
   scene.add(key, rim, new THREE.AmbientLight('#ffffff', 0.25));
   const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 20);
 
+  await loadHeads(players);
   for (const p of players) {
     const a = new Athlete(p);
     scene.add(a.root);

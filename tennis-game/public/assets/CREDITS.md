@@ -7,6 +7,7 @@
 ## Personagens e animações
 - **Universal Base Characters**, **Universal Animation Library 1 e 2** por Quaternius — CC0 1.0. [quaternius.com](https://quaternius.com)
 - Espelho usado para download: github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender (mesmos arquivos CC0).
+- Rostos, corpos e roupas dos tenistas: **Microsoft Rocketbox Avatar Library**, Copyright (c) 2020 Microsoft, licença MIT (texto em assets/models/real/LICENSE.md). Adaptados ao esqueleto do jogo, com uniformes recoloridos e marcas removidas. [github.com/microsoft/Microsoft-Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)
 
 ## Cenário
 - HDRIs por Poly Haven — CC0: kloofendal_48d_partly_cloudy_puresky (Greg Zaal), qwantani_late_afternoon_puresky (Greg Zaal & Jarod Guest), kloofendal_overcast_puresky (Greg Zaal), events_hall_interior. [polyhaven.com](https://polyhaven.com)

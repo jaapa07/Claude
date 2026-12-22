@@ -9,6 +9,7 @@ const meshoptReady = import.meta.env.VITE_JSON_MODELS
   : import('three/examples/jsm/libs/meshopt_decoder.module.js').then((m) => { gltfLoader.setMeshoptDecoder(m.MeshoptDecoder); }).catch(() => {});
 const texLoader = new THREE.TextureLoader();
 import { isMobile } from './platform';
+import { PLAYERS } from '../data/content';
 
 /** Retry a download a few times (phones on mobile data drop requests: Safari reports "Load failed"). */
 async function withRetry<T>(f: () => Promise<T>, tries = 4): Promise<T> {
@@ -39,7 +40,7 @@ function slimModel(g: GLTF, athlete: boolean) {
     if (athlete && /Superhero/i.test(m.name)) { m.roughnessMap = null; m.metalnessMap = null; }
     for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'] as const) {
       const t = m[k];
-      if (t && !seen.has(t)) { seen.add(t); shrinkForMobile(t, 512); }
+      if (t && !seen.has(t)) { seen.add(t); shrinkForMobile(t, m.name === 'KitBody' ? 1024 : 512); }
     }
   });
 }
@@ -174,7 +175,7 @@ export const Assets = new AssetStore();
 
 export const CORE_ASSETS = {
   gltf: [
-    'models/athlete_m.glb', 'models/athlete_f.glb', 'models/anims.glb', 'models/crowd_m.glb', 'models/crowd_f.glb',
+    'models/athlete_m.glb', 'models/athlete_f.glb', 'models/anims.glb', 'models/real/body_m.glb', 'models/real/body_f.glb', ...PLAYERS.flatMap((p) => (p.head ? [`models/real/head_${p.head}.glb`] : [])), 'models/crowd_m.glb', 'models/crowd_f.glb',
     'models/hair_simpleparted.glb', 'models/hair_long.glb', 'models/hair_buns.glb', 'models/hair_buzzed.glb', 'models/hair_buzzedfemale.glb', 'models/hair_beard.glb',
     'models/props/racket.glb', 'models/props/ball.glb', 'models/props/net.glb', 'models/props/umpire_chair.glb', 'models/props/bench.glb',
     'models/props/potted_plant_01.glb', 'models/props/potted_plant_04.glb', 'models/props/shrub_01.glb', 'models/props/flood_lights.glb',

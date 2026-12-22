@@ -8,7 +8,7 @@ import { renderPortraits, setPortraitRenderer } from './render/portraits';
 import { Session } from './game/session';
 import { CameraDirector } from './render/camera';
 import { Venue } from './world/venue';
-import { Athlete, type AnimName } from './game/athlete';
+import { loadHeads, Athlete, type AnimName } from './game/athlete';
 import { PLAYERS, VENUES, atTime, type PlayerDef, type VenueDef, type DifficultyId } from './data/content';
 import { defaultConfig, type MatchConfig } from './game/rules';
 import * as S from './ui/screens';
@@ -51,9 +51,12 @@ function clearShowcase() {
   if (session) session.ballHidden = false;
   if (session) { for (const p of session.match.players) p.athlete.root.visible = true; session.match.ball.mesh.visible = true; }
 }
+let wanted = '';
+const loadingHeads = new Set<string>(), failedHeads = new Set<string>();
 S.MenuHooks.preview = (p, creator = false, layout) => {
   if (!session || !session.opts.demo) return;
   if (!p) {
+    wanted = '';
     clearShowcase();
     session.cam.set({ kind: 'orbit', center: new THREE.Vector3(0, 0.5, 0), radius: 26, height: 9, speed: 0.06, angle: 0.6 }, false);
     return;
@@ -61,6 +64,17 @@ S.MenuHooks.preview = (p, creator = false, layout) => {
   if (showcase?.id === p.id) return;
   const wide = window.innerWidth >= 1000 && window.innerHeight >= 600;
   if (!wide && !creator && layout !== 'menu') return; // on phones the cards fill the screen; keep the arena orbit behind them (the creator leaves room)
+  const headPath = `models/real/head_${p.head}.glb`;
+  wanted = p.id;
+  if (p.head && !Assets.gltf.has(headPath) && !loadingHeads.has(p.head) && !failedHeads.has(p.head)) {
+    loadingHeads.add(p.head);
+    void loadHeads([p]).then(() => {
+      loadingHeads.delete(p.head!);
+      if (!Assets.gltf.has(headPath)) failedHeads.add(p.head!); // offline: the classic body shows instead
+      if (wanted === p.id) S.MenuHooks.preview?.(p, creator, layout);
+    });
+  }
+  if (p.head && loadingHeads.has(p.head)) return; // keep what is on stage while the new face downloads
   clearShowcase();
   const a = new Athlete(p);
   a.root.position.copy(SHOW_AT);

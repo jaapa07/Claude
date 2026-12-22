@@ -107,7 +107,7 @@ export function titleScreen(onStart: () => void) {
     <div class="kt-stage"><img class="kt-logo" src="assets/ui/kit/logo.webp" alt="GRAND SLAM ARCADE · CIRCUITO DE OURO"/>
     <button class="kt-cta">${fxBall('kt-ball')}<span>${touch ? 'TOQUE PARA JOGAR' : 'PRESSIONE ENTER'}</span><img class="kt-arrow" src="assets/ui/kit/indicador.svg" alt=""/></button>
     <div class="kt-keys">${touch ? '' : '<b>ENTER</b> · <b>A</b> · clique'}</div></div>
-    <div class="copy">© GOLD CIRCUIT TOUR · JOGO ORIGINAL · ASSETS CC0/CC-BY (ver Créditos)</div></div>`));
+    <div class="copy">© GOLD CIRCUIT TOUR · JOGO ORIGINAL · ASSETS CC0/CC-BY/MIT (ver Créditos)</div></div>`));
   const logo = el.querySelector('.kt-logo') as HTMLElement;
   const cta = el.querySelector('.kt-cta') as HTMLElement;
   // ambient gold sparkles around the logo (stopped as soon as the screen leaves)
