@@ -113,7 +113,7 @@ export function stage(o={}){const s=new THREE.Scene();const cam=new THREE.Perspe
 // ---------- renderer + post ----------
 let R,rt,bl,mats;
 const FS='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
-export function initGL(){R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.NoToneMapping;
+export function initGL(){R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.localClippingEnabled=true;R.toneMapping=THREE.NoToneMapping;
   const HF={type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter};
   rt=new THREE.WebGLRenderTarget(W,H,{...HF,samples:4});rt.depthTexture=new THREE.DepthTexture(W,H);rt.depthTexture.type=THREE.UnsignedIntType;
   const w4=W/4,h4=H/4;bl={d:new THREE.WebGLRenderTarget(w4,h4,HF),a:new THREE.WebGLRenderTarget(w4,h4,HF),b:new THREE.WebGLRenderTarget(w4,h4,HF),c:new THREE.WebGLRenderTarget(w4/4,h4/4,HF),e:new THREE.WebGLRenderTarget(w4/4,h4/4,HF),f:new THREE.WebGLRenderTarget(w4,h4,HF),g:new THREE.WebGLRenderTarget(w4,h4,HF),r:new THREE.WebGLRenderTarget(w4/2,h4/2,HF)};
