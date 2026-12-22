@@ -27,7 +27,7 @@ func init(p_world: Node, p_kind: String, e: Dictionary) -> void:
 	super.init(p_world, p_kind, e)
 	def_arena = [int(e["x0"]), int(e["y0"]), int(e["w"]), int(e["h"])]
 	boss = true
-	bdef = Data.bosses["cervo"]
+	bdef = Revanche.bdef("cervo", self)
 	max_hp = float(bdef["hp"]); hp = max_hp
 	invulnerable = true
 	radius = 16.0
@@ -52,7 +52,7 @@ func _ai(delta: float) -> void:
 		_anim("idle")
 		return
 	_face_player()
-	bt -= delta
+	bt -= delta * float(bdef.get("ritmo", 1.0))
 	match bst:
 		B.INTRO:
 			_anim("windup")
@@ -247,6 +247,8 @@ func interrupt() -> void:
 	pass
 
 func _give_rewards(_src: String) -> void:
+	if Revanche.vitoria(self):
+		return
 	if Game.has_flag(bdef["flag_morte"]):
 		return
 	Game.set_flag(bdef["flag_morte"])            # a transformação regional começa aqui

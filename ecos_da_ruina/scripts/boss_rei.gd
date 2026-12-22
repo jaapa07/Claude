@@ -48,7 +48,7 @@ const ECHO_TINT := {"cervo": Color(0.75, 1.15, 0.75), "ferreiro": Color(1.25, 0.
 func init(p_world: Node, p_kind: String, e: Dictionary) -> void:
 	super.init(p_world, p_kind, e)
 	boss = true
-	bdef = Data.bosses["rei"]
+	bdef = Revanche.bdef("rei", self)
 	max_hp = float(bdef["hp"]); hp = max_hp
 	invulnerable = true
 	radius = 18.0
@@ -92,7 +92,7 @@ func activate() -> void:
 	Audio.play("boss_roar")
 	world.shake(3.0, 1.0)
 	world.boss_started(self)
-	world.say("Rei: \"Raiz, brasa, água, sombra... Eu guardei tudo. Por que não lembro de NADA?\"")
+	world.say("A coroa vazia se ergue e repete as vozes dos quatro guardiões." if Revanche.on() else "Rei: \"Raiz, brasa, água, sombra... Eu guardei tudo. Por que não lembro de NADA?\"")
 
 func _hero() -> Vector2:
 	return world.player.global_position
@@ -381,7 +381,7 @@ func _breath() -> void:
 	bst = B.BREATH
 	bt = float(bdef["respiro_s"])
 	world.spawn_text(global_position + Vector2(0, -80), "O Rei respira...", Color(0.85, 0.9, 1.0))
-	if Game.has_flag("ione_livre"):
+	if Game.has_flag("ione_livre") and float(bdef["cura_ione"]) > 0.0:
 		var hmax := Game.hero_max_hp()
 		Game.hero["hp"] = min(hmax, float(Game.hero["hp"]) + hmax * float(bdef["cura_ione"]))
 		Game.hero_changed.emit()
@@ -417,6 +417,13 @@ func _nearest_firm(p: Vector2) -> Vector2:
 
 # ---------------------------------------------------------------- o fim: o nome devolvido
 func _hesitate() -> void:
+	if Revanche.on():          # o eco da prova é só a coroa: não há nome a devolver, a força basta
+		_restore_floor()
+		for f in focos:
+			if is_instance_valid(f):
+				f.queue_free()
+		release()
+		return
 	bst = B.HESITATE
 	invulnerable = true
 	velocity = Vector2.ZERO
@@ -495,13 +502,13 @@ func _enter_phase(n: int) -> void:
 	Audio.play("boss_roar")
 	world.shake(3.0, 0.7)
 	if n == 2:
-		world.say("Rei: \"Não vou esquecer de novo!\" Ele sobe ao centro e acende dois focos.")
+		world.say("A coroa sobe ao centro e acende dois focos." if Revanche.on() else "Rei: \"Não vou esquecer de novo!\" Ele sobe ao centro e acende dois focos.")
 	else:
 		for f in focos:
 			if is_instance_valid(f):
 				f.queue_free()
 		focos.clear()
-		world.say("A arena se parte! Ione: \"Aguente! Eu cuido de você entre as quedas!\"")
+		world.say("A arena se parte! Fique na cruz central." if Revanche.on() else "A arena se parte! Ione: \"Aguente! Eu cuido de você entre as quedas!\"")
 
 func interrupt() -> void:
 	pass
@@ -510,6 +517,8 @@ func root(_sec: float) -> bool:
 	return false
 
 func _give_rewards(_src: String) -> void:
+	if Revanche.vitoria(self):
+		return
 	if Game.has_flag(bdef["flag_morte"]):
 		return
 	Game.set_flag("tmp_rei_ativo", false)

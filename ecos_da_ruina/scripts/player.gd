@@ -294,7 +294,9 @@ func _state_attack(delta: float) -> void:
 			_slash_done = true
 			var snap := snappedf(aim_dir.angle(), PI / 2.0)
 			var sc: float = float(atk_def["r"]) / 26.0
-			var trail = world.fx_at("slash", global_position + Vector2(0, -10) + Vector2.from_angle(snap) * 14.0, act + 0.08, snap, sc)
+			# lança em estocada: o golpe próprio, na ponta da haste; no giro (3º golpe e carregado) segue o arco da lâmina
+			var est := _estocada()
+			var trail = world.fx_at("lanca" if est else "slash", global_position + Vector2(0, -10) + Vector2.from_angle(snap) * (24.0 if est else 14.0), act + 0.08, snap, sc)
 			trail.modulate = Color(1, 1, 1, 0.55)
 		_attack_hits()
 	# buffer do próximo golpe durante a recuperação
@@ -796,6 +798,13 @@ func _footsteps() -> void:
 ## Arco do golpe (graus, relativos à mira): [início, fim, escala]
 const SWING := [[-110.0, 60.0, 1.0], [110.0, -60.0, 1.0], [-150.0, 150.0, 1.15], [-180.0, 180.0, 1.25]]
 
+## Lança de Cobre: os dois primeiros golpes do combo são estocadas (a lança avança na mira em vez de girar).
+func _estocada() -> bool:
+	return Game.equipment.get("arma", "") == "lanca_cobre" and int(atk_def.get("idx", 0)) < 2
+
+## Avanço da haste na estocada, em px: recua na preparação, dispara no golpe e volta na recuperação.
+const ESTOCADA := [-7.0, 9.0, 0.0]
+
 func _update_sword(delta: float) -> void:
 	if state != S.ATTACK:
 		_sword.visible = false
@@ -827,11 +836,23 @@ func _update_sword(delta: float) -> void:
 	_sword.visible = true
 	_sword.rotation = base + ang
 	_sword.scale = Vector2.ONE * float(sw[2])
-	if bool(Game.weapon_profile()["lanca"]):
-		_sword.scale.x *= 1.45        # lança: haste mais longa (mesmo sprite, provisório)
+	var lanca: bool = Game.equipment.get("arma", "") == "lanca_cobre"
+	_sword.texture = Art.sprite_tex("fx_lanca_arma" if lanca else "fx_sword")
+	_sword.offset = Vector2(-13, -3.5) if lanca else Vector2(-2, -3.5)
+	if not lanca and bool(Game.weapon_profile()["lanca"]):
+		_sword.scale.x *= 1.45        # lâminas longas (galhada, remo, Lâmina da Ruína): o alcance maior aparece na mão
+	var avanco := 3.0
+	if _estocada():
+		_sword.rotation = base
+		if atk_t < wind:
+			avanco += lerp(0.0, float(ESTOCADA[0]), atk_t / wind)
+		elif atk_t < wind + act:
+			avanco += lerp(float(ESTOCADA[0]), float(ESTOCADA[1]), 1.0 - pow(1.0 - (atk_t - wind) / act, 2.0))
+		else:
+			avanco += lerp(float(ESTOCADA[1]), float(ESTOCADA[2]), clamp((atk_t - wind - act) / max(rec, 0.01), 0.0, 1.0))
 	_sword.modulate.a = alpha
 	# mão: um pouco à frente do corpo; de costas a espada passa por trás
-	_sword.position = Vector2(0, -12) + aim_dir * 3.0
+	_sword.position = Vector2(0, -12) + aim_dir * avanco
 	_sword.z_index = -1 if Art.dir_name(facing) == "up" else 1
 
 func _spawn_ghost() -> void:

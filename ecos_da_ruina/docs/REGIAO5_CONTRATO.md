@@ -18,7 +18,7 @@ paleta marfim, azul profundo e vermelho de energia. Este arquivo lista os nomes 
 | `catedral_b` | 5 Sala das Âncoras, 6 Coro Velado (marca + portal, estrela 3), 7 arena do **Arauto Partido**, 8 tesouro + santuário + alavanca do elevador |
 | `rito_convergencia` | Rito da Convergência: raiz+brasa, visão+portal, os quatro Ecos, altar (Amuleto da Convergência) |
 | `catedral_c` | 9 preparação (santuário), 10 **Câmara do Eco** (Ione presa: quatro elos), 11 **trono do Rei** |
-| `salao_harmonia` | pós-jogo: três Provas da Harmonia (encontros) e o arquivo de Ivar |
+| `salao_harmonia` | pós-jogo: três Provas da Harmonia (revanche contra os cinco guardiões nas arenas originais, `scripts/revanche.gd`) e o arquivo de Ivar |
 
 Masmorra: 11 salas + Rito; atalhos: Nave ↔ Acampamento (alavanca na Nave), elevador Nave ↔ tesouro do andar das âncoras.
 

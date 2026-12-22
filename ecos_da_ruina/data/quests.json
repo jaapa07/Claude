@@ -411,15 +411,15 @@
   "ativa_se": "harmonia_aberta",
   "etapas": [
    {
-    "texto": "Vença a Prova da Floresta e das Minas no Salão da Harmonia.",
+    "texto": "Vença os ecos do Cervo de Ossos e do Ferreiro Devorador no Salão da Harmonia.",
     "flag": "prova1_ok"
    },
    {
-    "texto": "Vença a Prova do Pântano e da Fortaleza.",
+    "texto": "Vença os ecos da Bruxa Afogada e do Cavaleiro Sem Rosto.",
     "flag": "prova2_ok"
    },
    {
-    "texto": "Vença a Prova do Vazio e abra o arquivo.",
+    "texto": "Vença o eco do Rei e abra o arquivo.",
     "flag": "prova3_ok"
    }
   ]

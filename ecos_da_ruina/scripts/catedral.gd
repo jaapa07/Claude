@@ -19,7 +19,7 @@ const LIGHT_PASS := "ф"
 const WALLS := "жьм"
 const ENEMY_KINDS := ["escriba", "sentinela_prisma", "fragmento"]
 const ENT_KINDS := ["prisma", "emissor", "cristal", "ancora", "elo", "raiz", "cristal_eco", "marca", "circulo", "selo_harmonia", "adorno",
-	"cristal_ione", "nome", "eco_ione"]
+	"cristal_ione", "nome", "eco_ione", "eco_guardiao", "saida_prova"]
 const MAPS := ["acampamento_aurora", "escadaria_fragmentos", "jardim_invertido", "catedral_a", "catedral_b", "rito_convergencia",
 	"catedral_c", "salao_harmonia"]
 
@@ -160,6 +160,8 @@ static func on_map_loaded(w: Node) -> void:
 	if not Game.in_game:
 		return
 	check_bestiary()
+	if Revanche.on():      # arena em modo de prova: sem epílogo, moradores nem cenas
+		return
 	if Game.has_flag("rei_morto"):
 		_apply_epilogue_changes(w)
 		if not Game.has_flag("epilogo_visto") and not _epilogue_running:

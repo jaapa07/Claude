@@ -49,6 +49,8 @@ func _ready() -> void:
 		await run_historia()
 	elif "--clima" in args:
 		await run_clima()
+	elif "--revanche" in args:
+		await run_revanche()
 	elif "--regiao5" in args:
 		await run_regiao5()
 	elif "--regiao4" in args:
@@ -2622,6 +2624,8 @@ func run_equip() -> void:
 	await frames(4)
 	await shot("montar")
 	await close_menus()
+	await close_menus()
+	await _lanca_golpes()
 
 ## Interiores das casas e missões da vila
 func enter_house(door: Vector2i, map_id: String) -> bool:
@@ -2875,6 +2879,13 @@ func run_clima() -> void:
 	await _clima_shot("neve", "desfiladeiro", "from_vila")
 	await _clima_shot("frio", "desfiladeiro", "from_vila")
 	await _clima_shot("calor", "minas_entrada", "from_desfiladeiro")
+	# 12) Ventania: partículas próprias, na horizontal, só enquanto o clima dura
+	await _clima_shot("ventania", "ponte_espiritual", "default")
+	check("Ventania: folhas, rajadas e poeira próprias visíveis", fx.groups.has("ventania") and fx.groups["ventania"].visible and fx.groups["ventania"].get_children().filter(func(p): return p.emitting).size() == 3)
+	check("Ventania: sopro na horizontal e leve (até 60 partículas)", fx.groups["ventania"].get_children().all(func(p): return p.direction.x > 0.9 and abs(p.direction.y) < 0.1) and fx.groups["ventania"].get_children().reduce(func(n, p): return n + p.amount, 0) <= 60)
+	Weather.change_to("sol")
+	await secs(4.0)
+	check("Ventania some quando o tempo muda", not fx.groups["ventania"].visible)
 	check("Sem erros de script durante o teste de clima", true)
 
 # ================================================================ CONTRATOS EM GRUPO (dupla / trio)
@@ -6245,10 +6256,10 @@ func r5_epilogo() -> void:
 	var ok := await exit_to("salao_harmonia", 38 * 16.0 + 8.0, 8.0)
 	check("R5: o Salão da Harmonia abre as provas", ok and Game.quest_active("provas_harmonia"))
 	r4_heal()
-	await goto(tpos(19, 34), 8.0, 30.0)
-	await frames(20)
-	await r5_fight_area([], 200.0, 300.0)
-	await secs(1.0)
+	Game.behavior = "atacar"
+	for id in ["cervo", "ferreiro"]:
+		var res := await rev_vencer(id)
+		check("R5: eco vencido na arena original (%s)" % id, res == "vitoria" and Game.has_flag("rev_%s_ok" % id) and W.map_id == "salao_harmonia", res)
 	check("R5: Prova da Floresta e das Minas vencida", Game.has_flag("prova1_ok"))
 
 func r5_criaturas() -> void:
@@ -7176,3 +7187,239 @@ func run_qa() -> void:
 			await qa_map(id, true)
 	print("QA: total de achados = %d (objetivos: %d)" % [qa_n, qa_hard])
 	check("QA: sem achados objetivos (marcadores, spawns, saídas)", qa_hard == 0, str(qa_hard))
+
+## Lança de Cobre: arma e golpe próprios (estocada nos dois primeiros golpes); as outras armas seguem com a espada.
+func _lanca_golpes() -> void:
+	var antes: String = Game.equipment["arma"]
+	Game.give_item("lanca_cobre", 1)
+	Game.equip("lanca_cobre")
+	W.load_map("bosque_lanternas", "from_vila")
+	await secs(4.0)
+	for d in [Vector2.RIGHT, Vector2.DOWN]:
+		await face(d)
+		Input.action_press("attack")
+		await frames(2)
+		Input.action_release("attack")
+		var golpe := false
+		var n := 0
+		var reto := true
+		while n < 24:
+			await frames(1)
+			n += 1
+			for f in W.fx_layer.get_children():
+				if f is Fx and f.mode == "lanca":
+					if not golpe:
+						await shot_at("lanca_%s" % Art.dir_name(d), P)
+					golpe = true
+			if P.state == Player.S.ATTACK and P._sword.visible:
+				reto = reto and is_equal_approx(P._sword.rotation, P.aim_dir.angle())
+		check("Lança de Cobre: estocada reta com golpe próprio (%s)" % Art.dir_name(d), golpe and reto and P._sword.texture == Art.sprite_tex("fx_lanca_arma"))
+		await secs(0.6)
+	Game.equip(antes)
+	await face(Vector2.RIGHT)
+	await attack_tap()
+	await frames(8)
+	check("Outras armas continuam com a lâmina da espada", P._sword.texture == Art.sprite_tex("fx_sword"))
+	await secs(0.6)
+
+# ================================================================ PROVAS DA HARMONIA (--revanche): vence, perde e desiste
+const REV_ARENA := {"cervo": [24, 18], "ferreiro": [21, 17], "bruxa": [20, 17], "cavaleiro": [22, 17], "rei": [28, 21]}
+
+## Vai ao pedestal, confirma o desafio e espera a arena abrir.
+func rev_entrar(id: String) -> bool:
+	await goto(Vector2(19 * 16.0 + 8.0, P.global_position.y), 6.0, 20.0)   # sai da frente do pedestal: o caminho do bot não o contorna
+	await goto(ent_by_id("eco_" + id).global_position + Vector2(0, 26), 6.0, 30.0)
+	await shot_at("rev_pedestal_" + id, ent_by_id("eco_" + id), 160, 120, -24)
+	await use_ent("eco_" + id, Vector2(0, 24), Vector2.UP)
+	if not main.ui.has_screen():
+		print("  [info] pedestal %s sem resposta: herói em %s, pedestal em %s, aviso '%s'" % [id, str(P.global_position), str(ent_by_id("eco_" + id).global_position), W.current_prompt])
+		return false
+	await shot("rev_desafio_" + id)
+	await menu_pick("Confirmar")
+	await wait_map(str(Revanche.ecos()[id]["mapa"]))
+	if Revanche.atual != id:
+		print("  [info] prova %s não abriu: mapa %s, atual '%s', telas %s, transição %s" % [id, W.map_id, Revanche.atual, str(main.ui.stack.map(func(m): return m.title)), W.transition_busy])
+	await close_menus()
+	return Revanche.atual == id and W.map_id == str(Revanche.ecos()[id]["mapa"])
+
+func rev_despertar(id: String) -> Node:
+	if id == "rei":
+		await goto(tpos(28, 26), 6.0, 30.0)
+	await goto(tpos(REV_ARENA[id][0], REV_ARENA[id][1]), 6.0, 60.0)
+	await frames(20)
+	return find_boss(id)
+
+func rev_lutar(id: String, b: Node, timeout := 600.0) -> String:
+	match id:
+		"cervo": return await fight_cervo(b, timeout)
+		"ferreiro": return await fight_ferreiro(b, timeout)
+		"bruxa": return await fight_bruxa(b, timeout)
+	var t := 0.0
+	while t < timeout and is_instance_valid(b) and b.alive_flag:
+		if P.state == Player.S.DEAD:
+			return "morreu"
+		var before := frame_count
+		if id == "rei":
+			await r5_rei_step(b)
+		else:
+			await r4_cav_step(b)
+		if frame_count == before:
+			await frames(1)
+		t += float(frame_count - before) / 60.0
+	release_moves()
+	return _fim_luta(b, t)
+
+## Luta de verdade até vencer; cada derrota volta ao Salão (até 4 tentativas).
+func rev_vencer(id: String) -> String:
+	var res := ""
+	for i in 4:
+		if not await rev_entrar(id):
+			return "não entrou"
+		var b := await rev_despertar(id)
+		if b == null or not b.activated:
+			return "não despertou"
+		await secs(2.2)
+		await shot("rev_luta_" + id)
+		var poc := Game.item_count("pocao")
+		res = await rev_lutar(id, b)
+		release_moves()
+		print("  [info] prova %s, tentativa %d: %s, %d poções" % [id, i + 1, res, poc - Game.item_count("pocao")])
+		await wait_map("salao_harmonia", 12.0)
+		await secs(1.0)
+		if res != "morreu":
+			break
+	return res
+
+## O que a revanche nunca pode mexer: Ecos, artefatos, checkpoint e flags de história.
+func rev_foto() -> Dictionary:
+	var fl: Array = Game.flags.keys().filter(func(f): return not (str(f).begins_with("rev_") or str(f).begins_with("prova") or str(f).begins_with("visitou_") or str(f).begins_with("quest_")))
+	fl.sort()
+	return {"flags": fl, "ecos": Game.ecos.duplicate(), "slots": Game.eco_slots.duplicate(), "cp": Game.checkpoint.duplicate(true), "chests": Game.chests.size()}
+
+func run_revanche() -> void:
+	const SLOT := 4
+	await r5_setup(SLOT)
+	Game.hero["level"] = 24
+	for u in Game.team:
+		Game.individuals[u]["nivel"] = 24
+	for f in ["harmonia_aberta", "ione_livre", "rei_morto", "epilogo_visto", "chegou_aurora", "arauto_partiu", "arauto_nave_partiu"]:
+		Game.set_flag(f)
+	Game.grant_eco("harmonia")
+	Game.give_item("pocao", 60)
+	Game.checkpoint = {"map": "acampamento_aurora", "spawn": "from_harmonia", "shrine": ""}
+	r4_heal()
+	Game.behavior = "atacar"
+	W.load_map("salao_harmonia", "from_acampamento")
+	await frames(20)
+	await advance_dialogs()
+	await shot("rev_salao")
+	check("Salão: um pedestal por guardião, sem ondas de inimigos comuns", ["cervo", "ferreiro", "bruxa", "cavaleiro", "rei"].all(func(i): return ent_by_id("eco_" + i) != null) and W.enemies().is_empty())
+	check("Salão: a segunda sala começa trancada", door_closed_at(18, 27) and door_closed_at(18, 14) and door_closed_at(32, 6))
+	var foto := rev_foto()
+	# ---- as cinco arenas carregam limpas, com as peças da luta
+	for id in Revanche.ecos():
+		await Revanche.iniciar(W, id)
+		await frames(6)
+		var b := find_boss(id)
+		var tipos := {}
+		for d in W.ent_defs:
+			tipos[d["type"]] = int(tipos.get(d["type"], 0)) + 1
+		var pecas: bool = {"ferreiro": int(tipos.get("valve", 0)) == 4, "cavaleiro": int(tipos.get("balestra", 0)) == 2}.get(id, true)
+		check("Arena da prova (%s): chefe, peças da luta e portal de volta" % id, Revanche.on() and b != null and pecas and ent_by_id("rev_saida") != null, str(tipos))
+		check("Arena da prova (%s): sem saídas, santuário, baús nem moradores" % id, not tipos.keys().any(func(k): return k in ["exit", "shrine", "chest", "npc", "sign", "cristal_ione", "elo"]))
+		check("Eco mais forte que o original (%s)" % id, b != null and b.max_hp > float(Data.bosses[id]["hp"]) * 1.4 and b.shown_name.begins_with("Eco: "), str(b.max_hp) if b else "-")
+		await shot("rev_arena_" + id)
+		# salvar no meio da prova grava o Salão, nunca a arena
+		check("Salvar na prova grava o Salão (%s)" % id, W.save_now(SLOT) and Game.location["map"] == "salao_harmonia")
+		await Revanche.sair(W)
+		await frames(4)
+		check("Portal devolve ao pedestal (%s)" % id, W.map_id == "salao_harmonia" and not Revanche.on() and P.global_position.distance_to(ent_by_id("eco_" + id).global_position) < 48.0)
+	check("Data.maps intacto: a arena original não muda", (Data.maps["santuario_c"]["entities"] as Array).any(func(e): return e["type"] == "exit") and str(Data.maps["santuario_c"]["tiles"][18])[0] == "r")
+	# ---- entrada e desistência pelo caminho do jogador
+	W.load_map("salao_harmonia", "from_acampamento")   # o laço acima terminou na terceira sala, ainda trancada
+	await frames(10)
+	var frag0 := Game.fragments
+	check("Pedestal abre o desafio e leva à arena", await rev_entrar("cervo"))
+	await goto(ent_by_id("rev_saida").global_position + Vector2(20, 0), 6.0, 20.0)
+	await secs(3.0)
+	await shot_at("rev_portal", P, 160, 120)
+	await use_ent("rev_saida", Vector2(14, 0), Vector2.LEFT)
+	await wait_map("salao_harmonia")
+	check("Portal da antessala devolve ao Salão", W.map_id == "salao_harmonia" and not Revanche.on())
+	await rev_entrar("cervo")
+	var c := await rev_despertar("cervo")
+	check("O eco desperta e a porta se fecha", c != null and c.activated and door_closed_at(19, 18) and W.active_boss == c)
+	await ui_press("pause")
+	await frames(4)
+	var top: MenuScreen = main.ui._top()
+	check("Pausa: 'Desistir da prova' é o último item", top != null and str(top.items[-1]["t"]) == "Desistir da prova")
+	await shot("rev_pausa")
+	await menu_pick("Desistir")
+	await menu_pick("Confirmar")
+	await wait_map("salao_harmonia")
+	await secs(0.5)
+	check("Desistir no meio da luta: Salão, sem chefe, sem flags da arena, jogo solto", W.map_id == "salao_harmonia" and W.active_boss == null and Game.tmp_flags.is_empty() and not get_tree().paused and P.state == Player.S.FREE and not W.frozen and not main.ui.has_screen())
+	check("Desistir não custa fragmentos nem dá recompensa", Game.fragments == frag0 and not Game.has_flag("rev_cervo_ok"))
+	await ui_press("pause")
+	await frames(4)
+	check("Fora da prova o menu de pausa não tem o item", main.ui._top().items.all(func(i): return str(i.get("t", "")) != "Desistir da prova"))
+	await close_menus()
+	# ---- derrota
+	var mortes0 := int(Game.stats["mortes"])
+	await rev_entrar("ferreiro")
+	var fe := await rev_despertar("ferreiro")
+	await secs(2.2)
+	Game.hero["hp"] = 1.0
+	P.inv_timer = 0.0
+	P.take_hit(50.0, fe.global_position, {"indefensavel": true})
+	check("Derrota na prova", P.state == Player.S.DEAD)
+	await wait_map("salao_harmonia", 10.0)
+	await secs(1.0)
+	check("Derrota: volta ao pedestal de vida cheia, sem perder fragmentos", W.map_id == "salao_harmonia" and Game.fragments == frag0 and float(Game.hero["hp"]) >= Game.hero_max_hp() and P.state == Player.S.FREE and int(Game.stats["mortes"]) == mortes0 + 1)
+	check("Derrota: nada sobra da arena", not Revanche.on() and Game.tmp_flags.is_empty() and not W.frozen and Game.can_save() and W.active_boss == null)
+	check("Desistência e derrota não mexem em história, Ecos nem checkpoint", rev_foto() == foto)
+	# ---- carregar um save no meio da prova encerra o modo
+	check("Nova entrada na prova", await rev_entrar("cervo"))
+	W.save_now(SLOT)
+	main.continue_from_slot(SLOT)
+	await frames(20)
+	await advance_dialogs()
+	check("Carregar save feito na prova: acorda no Salão, fora do modo", W.map_id == "salao_harmonia" and not Revanche.on())
+	W.load_map("santuario_c", "from_b")
+	await frames(6)
+	check("A arena original segue como a história a deixou", find_boss("cervo") == null and W.ent_defs.any(func(d): return d["type"] == "exit"))
+	W.load_map("salao_harmonia", "from_acampamento")
+	await frames(10)
+	# ---- vitórias de verdade, na ordem das salas
+	Game.behavior = "atacar"
+	for id in ["cervo", "ferreiro", "bruxa", "cavaleiro", "rei"]:
+		var cfg: Dictionary = Revanche.ecos()[id]
+		var itens0 := {}
+		for k in cfg["primeira"]:
+			itens0[k] = Game.fragments if k == "fragmentos" else Game.item_count(k)
+		var res := await rev_vencer(id)
+		check("Vitória real contra o eco (%s)" % id, res == "vitoria" and Game.has_flag("rev_%s_ok" % id) and Revanche.vitorias(id) == 1, res)
+		check("Recompensa da primeira vitória (%s)" % id, cfg["primeira"].keys().all(func(k): return (Game.fragments if k == "fragmentos" else Game.item_count(k)) >= int(itens0[k]) + int(cfg["primeira"][k])))
+		check("Volta limpa ao Salão (%s)" % id, W.map_id == "salao_harmonia" and not Revanche.on() and Game.tmp_flags.is_empty() and not W.dark_on and W.active_boss == null and P.state == Player.S.FREE)
+		if id == "ferreiro":
+			check("Prova da Floresta e das Minas abre a segunda sala", Game.has_flag("prova1_ok") and not door_closed_at(18, 27))
+		elif id == "cavaleiro":
+			check("Prova do Pântano e da Fortaleza abre a terceira sala", Game.has_flag("prova2_ok") and not door_closed_at(18, 14))
+	await shot("rev_salao_vencido")
+	check("Prova do Vazio abre o arquivo", Game.has_flag("prova3_ok") and not door_closed_at(32, 6))
+	check("Os cinco vencidos: Broche dos Cinco Ecos, uma única vez", Game.item_count("broche_cinco_ecos") == 1 and Game.has_flag("rev_todos_ok"))
+	var fim := rev_foto()
+	check("As vitórias não repetem história, Ecos, artefatos nem checkpoint", fim == foto, "diferem: %s" % str(fim.keys().filter(func(k): return str(fim[k]) != str(foto[k])).map(func(k): return "%s: %s -> %s" % [k, str(foto[k]).right(300), str(fim[k]).right(300)])))
+	# ---- repetir dá a recompensa menor
+	var f1 := Game.fragments
+	await Revanche.iniciar(W, "cervo")
+	await frames(6)
+	var c2 := find_boss("cervo")
+	c2.die("heroi")
+	await wait_map("salao_harmonia", 10.0)
+	await secs(0.5)
+	check("Repetir a prova dá a recompensa de repetição, sem segundo broche", Game.fragments == f1 + int(Revanche.ecos()["cervo"]["repete"]["fragmentos"]) and Revanche.vitorias("cervo") == 2 and Game.item_count("broche_cinco_ecos") == 1)
+	W.save_now(SLOT)
+	main.continue_from_slot(SLOT)
+	await frames(20)
+	check("Save depois das provas mantém o progresso", W.map_id == "salao_harmonia" and Revanche.vitorias("cervo") == 2 and Game.has_flag("prova3_ok") and Game.item_count("broche_cinco_ecos") == 1)

@@ -141,7 +141,7 @@ func load_map(id: String, spawn: String = "default", pos: Variant = null) -> voi
 	Game.save_block += 1
 	map_id = id
 	Luz.mapa = id
-	map = Data.maps[id]
+	map = Revanche.map_for(id)      # arena em modo de prova (pós-jogo) ou o mapa original
 	W = int(map["w"]); H = int(map["h"])
 	Game.clear_tmp_flags()
 	for n in ysort.get_children():
@@ -849,7 +849,9 @@ func save_now(slot: int) -> bool:
 		return false
 	var loc := {"map": map_id, "spawn": "", "pos": [player.global_position.x, player.global_position.y]}
 	var unsafe := in_combat() or player.state in [Player.S.DEAD, Player.S.CAPTURE] or is_solid_char(tile_char_at(player.global_position)) or active_boss != null
-	if unsafe:
+	if Revanche.on():
+		loc = Revanche.retorno()
+	elif unsafe:
 		loc = _checkpoint_location()
 	Game.location = loc
 	return SaveSys.save_game(slot, loc)
@@ -1355,6 +1357,7 @@ func on_player_died() -> void:
 		return
 	_death_pending = true
 	Game.stats["mortes"] = int(Game.stats["mortes"]) + 1
+	var prova := Revanche.on()
 	frozen = true
 	await get_tree().create_timer(1.3).timeout
 	# morte junto com uma fala/menu aberto (ex.: golpe final simultâneo com a queda do chefe): o retorno ao
@@ -1364,6 +1367,9 @@ func on_player_died() -> void:
 		await get_tree().process_frame
 		guard += 1
 	await ui.fade(1.0, 0.5)
+	if prova:
+		Revanche.derrota(self)
+		return
 	var lost := int(floor(Game.fragments * 0.10))
 	Game.last_death = {"antes": Game.fragments, "perdidos": lost, "mapa": map_id}
 	Game.fragments -= lost
