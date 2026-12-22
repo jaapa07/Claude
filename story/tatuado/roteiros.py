@@ -96,7 +96,7 @@ iris|E _eles_?|eles||.6
 narradora|E o homem mais rápido do mundo… *parou*.|homem mundo||.5
 bento|Daqui… você não _passa_.|daqui passa
 tartaruga|Agora… você *entendeu*.|agora
-bento|Casco… da *TARTARUGA*!|tartaruga|Casco da Tartaruga!|1.8
+bento|Casco… da *TARTARUGA*!|tartaruga|Casco… da Tartaruga!|1.8
 rabiscao|Ai! O meu _dedinho_!|meu
 narradora|O monstro bateu por uma hora. E depois sentou pra _chorar_.|monstro chorar
 iris|Ele está… _chorando_?|chorando
