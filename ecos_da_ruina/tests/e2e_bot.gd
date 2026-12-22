@@ -2751,7 +2751,7 @@ func run_clima() -> void:
 	for k in fx.groups:
 		if fx.groups[k].visible:
 			vis += 1
-	check("Interior sem partículas de clima", vis == 0 and fx.tint.color == Color.WHITE)
+	check("Interior sem partículas de clima", vis == 0 and fx.tint.color.is_equal_approx(Luz.tom(W.map_id)))     # só a luz do ambiente, nada do clima
 	check("Interior: multiplicadores neutros", Game.weather_mult("flora") == 1.0 and Game.weather_speed_mult("pedra") == 1.0 and Game.weather_vigor_mult() == 1.0)
 	await leave_house()
 	check("Voltar à mesma zona mantém o clima", Weather.now() == before, "%s -> %s" % [before, Weather.now()])
