@@ -328,7 +328,7 @@ setWorld(MISSIONS[0]);screen('title');
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S.run==='camp'&&['play','pause','over'].includes(S.mode)?{id:S.Z.id}:{});
 const back=d=>{if(d?.id&&store.open.includes(d.id)){sel=d.id;screen('map')}};if(hot?.ready)hot.ready(back);else back(hot?.data);
 let prev=performance.now(),slow=0,frames=0;
-function frame(n){requestAnimationFrame(frame);const raw=Math.max(0,(n-prev)/1000),dt=Math.min(.033,raw);prev=n;if((S.mode==='play'||S.mode==='rpg')&&store.gfx==='auto'&&Gx.high&&raw<.5){slow=raw>.03?slow+1:Math.max(0,slow-.5);if(slow>75){slow=0;if(Gx.nit>.8)Gx.nit=.66;else{Gx.high=false;big('Gráficos leves ativados')}}}
+function frame(n){requestAnimationFrame(frame);const raw=Math.max(0,(n-prev)/1000),dt=Math.min(.033,raw);prev=n;if((S.mode==='play'||S.mode==='rpg')&&store.gfx==='auto'&&Gx.high&&raw<.5){slow=raw>.042?slow+1:Math.max(0,slow-.5);if(slow>75){slow=0;if(Gx.nit>.8)Gx.nit=.66;else{Gx.high=false;big('Gráficos leves ativados')}}}
  const full=$('panel').classList.contains('full')&&S.mode!=='pause'&&S.mode!=='rpgm',hid=full&&!$('panel').hidden;if(S.mode==='rpg')RP.tick(dt);else if(S.mode!=='pause'&&S.mode!=='rpgm'&&!hid)tick(dt);music();if(!hid)Gx.render()}
 requestAnimationFrame(frame);
 window.andorinha={RP,S,pos,tgt,K,tick,store,begin,Gx,W,lockOn,spin,boss,foes:()=>foes,homes:()=>homes,objs:()=>objs,waves:()=>waves,beams:()=>beams,mouse:()=>ptr='mouse'};

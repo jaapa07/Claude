@@ -64,4 +64,12 @@
  .segs{grid-template-columns:1fr 1fr;gap:8px 12px}.seg{padding:4px 5px 4px 13px;font-size:14px;gap:8px;border-radius:14px}#panel .seg button{min-height:36px;padding:4px 9px;font-size:13px}.cmd{font-size:13px;gap:5px 16px;margin:0}
  #panel:not(.full):not([data-t=title]){gap:11px}.metas.gr{font-size:15px;gap:4px 18px}.metas.gr svg{width:26px;height:26px}
  #pbtn,#rpb{width:42px;height:42px}}
-@media(max-height:350px) and (orientation:landscape){#panel{--p:8px}#panel.full{gap:7px}#panel button.ico{width:36px;height:36px}.ficha figure{min-height:40px}#panel[data-t=map]{gap:7px 12px}#panel nav button{min-height:34px;font-size:12px;padding:4px 8px}#panel nav .ic{display:none}.seg>span{font-size:13px}}
+@media(max-height:350px) and (orientation:landscape){#panel{--p:8px}#panel.full{gap:7px}#panel button.ico{width:36px;height:36px}.ficha figure{min-height:40px}#panel[data-t=map]{gap:7px 12px}#panel nav button{min-height:34px;font-size:12px;padding:4px 8px}#panel nav .ic{display:none}.seg>span{font-size:13px}#panel .corpo .sec{font-size:12px;gap:.3em;padding:6px}#panel .corpo .go{font-size:18px}}
+
+/* ---- aventura: minimapa, Asa Solar e cenas ---- */
+#rcanto{display:flex;gap:10px;align-items:flex-start}#rmapa{position:static;inset:auto;width:132px;height:132px;filter:drop-shadow(0 4px 10px #0007)}#rdir #robj{background:#06222ea8;border-radius:12px;border:0;padding:7px 14px}
+#rcara::before{content:'';position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#ffc93f calc(var(--e,0)*360deg),#06222e99 0)}#rcara svg{position:relative}#rcara.cheia::before,#rpads .cheia{animation:pulsa .8s infinite alternate}@keyframes pulsa{to{box-shadow:0 0 0 4px #ffc93f80,0 0 26px #ffc93f}}
+#rpads{width:264px}#rpads [data-r=solar]{right:158px;bottom:82px;width:64px;height:64px}#rpads [data-r=solar]{background:radial-gradient(circle,#06222ee6 62%,transparent 64%),conic-gradient(#ffc93f calc(var(--e,0)*360deg),#fff1d640 0);border:0;opacity:.75}#rpads [data-r=solar].cheia{background:linear-gradient(#ffe08a,#f2a13c);color:#2b1503;opacity:1}
+#raviso{top:27%}#rhud.cine>*:not(#raviso){opacity:0;pointer-events:none}#rhud.cine::before,#rhud.cine::after{content:'';position:absolute;left:0;right:0;height:11%;background:#000;animation:faixa .35s backwards}#rhud.cine::before{top:0}#rhud.cine::after{bottom:0}@keyframes faixa{from{height:0}}#rhud.cine #raviso{inset:auto 8% 17%;font-size:clamp(34px,6vw,72px)}
+@media(max-height:500px) and (orientation:landscape){#rmapa{width:88px;height:88px}#raviso{top:33%;inset-inline:26%}#rcanto{gap:8px}}
+@media(orientation:portrait) and (max-width:820px){#rmapa{width:92px;height:92px}#raviso{top:27%;font-size:30px}#panel .acao{width:100%}#panel:not(.full) .acao button{white-space:normal;gap:.4em}}
