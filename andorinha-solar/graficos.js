@@ -16,17 +16,17 @@ function Graficos(canvas){
  const hemi=new T.HemisphereLight('#fff','#456',.55),sunL=new T.DirectionalLight('#fff',3);sunL.castShadow=true;sunL.shadow.mapSize.set(1024,1024);sunL.shadow.bias=-.0006;sunL.shadow.normalBias=.05;
  Object.assign(sunL.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:140});
  const fill=new T.DirectionalLight('#bfe4ff',.7);fill.position.set(10,14,30);scene.add(hemi,sunL,sunL.target,fill);
- const U={uA:{value:new T.Color},uB:{value:new T.Color},uSun:{value:new T.Color},uDir:{value:new T.Vector3(-.2,.2,-1).normalize()},uSpace:{value:0},uCloud:{value:1},uT:{value:0},uDeep:{value:0},uYaw:{value:0},uRid:{value:0},uShift:{value:new T.Vector2},g1:{value:new T.Color},g2:{value:new T.Color},uFog:{value:new T.Color}};
+ const U={uA:{value:new T.Color},uB:{value:new T.Color},uSun:{value:new T.Color},uDir:{value:new T.Vector3(-.2,.2,-1).normalize()},uSpace:{value:0},uCloud:{value:1},uT:{value:0},uDeep:{value:0},uYaw:{value:0},uRid:{value:0},uShift:{value:new T.Vector2},g1:{value:new T.Color},g2:{value:new T.Color},uFog:{value:new T.Color},uQual};
  /* céu */
  const skyM=new T.ShaderMaterial({side:1,depthWrite:false,depthTest:false,fog:false,uniforms:U,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:NOISE+SKYF+`uniform float uYaw,uRid;uniform vec2 uShift;uniform vec3 g1,uFog;varying vec3 d;
+  fragmentShader:NOISE+SKYF+`uniform float uYaw,uRid,uQual;uniform vec2 uShift;uniform vec3 g1,uFog;varying vec3 d;
  float rid(float a,float k){float n=fb(vec2(a*k,k));if(uRid>1.5)n=n*.35+.75*abs(fract(a*k*1.7+ns(vec2(a*k*.6,2.)))-.5)*(.5+ns(vec2(floor(a*k*1.7),k)));return n;}
  void main(){vec3 v=normalize(d);float c=cos(uYaw),s=sin(uYaw);v=vec3(v.x*c-v.z*s,v.y,v.x*s+v.z*c);vec3 k=skyBase(v);float sd=dot(v,uDir);
   if(uSpace>.5){vec2 q=vec2(atan(v.x,-v.z)*3.,v.y*5.);float n=fb(q*1.3+4.),m=fb(q*2.6-n*2.);k+=mix(vec3(.5,.12,.45),vec3(.08,.35,.55),m)*pow(n,3.)*1.6;vec2 g=q*42.;float st=hs(floor(g));float r=length(fract(g)-.5);k+=step(.975,st)*smoothstep(.35,.0,r)*(1.+sin(uT*2.+st*900.)*.5)*2.;}
   else if(uCloud>0.&&v.y>.015){vec2 p=v.xz/(v.y+.12)*1.25+uT*.012;float n=fb(p+fb(p*1.7)*.7);float a=smoothstep(.47,.8,n)*smoothstep(.015,.16,v.y)*uCloud;float lit=smoothstep(.0,.35,fb(p+uDir.xz*.22)-n+.2);vec3 cl=mix(mix(uA,uB,.55)*.72,uSun*1.12,lit*.75+pow(max(sd,0.),6.)*.25);k=mix(k,cl,a*.85);}
   k+=uSun*(smoothstep(.9962,.9971,sd)*3.)*(1.-uDeep);
   /* serras ao longe, em duas camadas com paralaxe */
-  if(uRid>.5&&v.y<.3){float az=atan(v.x,-v.z);for(int i=0;i<2;i++){float fi=float(i),h=(.035+.17*rid(az+uShift.x*(1.+fi*1.6)+fi*4.,3.+fi*2.))*(1.-fi*.38);float m=smoothstep(h,h-.004,v.y);vec3 rc=mix(uFog,mix(g1,uA,.35),.2+fi*.2);rc=mix(uFog,rc,smoothstep(-.01,h,v.y));k=mix(k,rc+uSun*pow(max(sd,0.),10.)*.12,m);}}gl_FragColor=vec4(k,1.);
+  if(uRid>.5&&v.y<.3){float az=atan(v.x,-v.z);for(int i=0;i<2;i++){if(i==1&&uQual<.5)break;float fi=float(i),h=(.035+.17*rid(az+uShift.x*(1.+fi*1.6)+fi*4.,3.+fi*2.))*(1.-fi*.38);float m=smoothstep(h,h-.004,v.y);vec3 rc=mix(uFog,mix(g1,uA,.35),.2+fi*.2);rc=mix(uFog,rc,smoothstep(-.01,h,v.y));k=mix(k,rc+uSun*pow(max(sd,0.),10.)*.12,m);}}gl_FragColor=vec4(k,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   }`});
@@ -41,12 +41,12 @@ function Graficos(canvas){
   else n=(fb(w*.035)-.45)*3.6+(ns(w*.16)-.5)*.5;
   return n*uAmp*(.22+e)+(uWater>.5?0.:e*uWall)-1.2;}`;
  const gM=new T.ShaderMaterial({side:2,uniforms:V,vertexShader:HF+`uniform float uYaw;varying vec2 w;varying vec3 vp;void main(){float c=cos(uYaw),s=sin(uYaw);vec3 p=position;w=vec2(p.x*c-p.z*s,p.x*s+p.z*c)+uP;p.y=hg(w);vp=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-  fragmentShader:HF+SKYF.replace('uCloud,uT,uDeep','uCloud,uDeep')+`uniform float uYaw,uLava,uSnow;uniform vec3 g1,g2,uFog,uL,uShip;uniform vec2 uFR;varying vec2 w;varying vec3 vp;
+  fragmentShader:HF+SKYF.replace('uCloud,uT,uDeep','uCloud,uDeep')+`uniform float uYaw,uLava,uSnow,uQual;uniform vec3 g1,g2,uFog,uL,uShip;uniform vec2 uFR;varying vec2 w;varying vec3 vp;
   void main(){float dist=length(vp-cameraPosition),near=exp(-dist*.012);float c=cos(uYaw),s=sin(uYaw);vec3 vd=normalize(vp-cameraPosition);vd=vec3(vd.x*c-vd.z*s,vd.y,vd.x*s+vd.z*c);
    float e=.35+dist*.012,h=hg(w),hx=hg(w+vec2(e,0)),hz=hg(w+vec2(0,e));vec3 n=normalize(vec3(h-hx,e,h-hz));vec3 col;
    if(uWater>.5&&uLava<.5){vec2 q=w*.55;float t=uT*.9;vec2 r=vec2(fb(q+vec2(t,t*.4))-fb(q+vec2(t+.35,t*.4)),fb(q*1.1-vec2(t*.5,t))-fb(q*1.1-vec2(t*.5,t-.35)));n=normalize(n+vec3(r.x,0.,r.y)*(.35+near*1.5));
     float fr=.03+.97*pow(1.-max(dot(n,-vd),0.),5.);vec3 rf=reflect(vd,n);rf.y=abs(rf.y);/* fundo visto por refração: bancos de areia e recife mudam com o ângulo */
-    vec2 bp=w+vd.xz/max(-vd.y,.12)*2.6+n.xz*2.;float bk=smoothstep(.42,.72,fb(bp*.055)),bt=fb(bp*.42);float ca=pow(1.-abs(ns(bp*.5+uT*.4)-ns(bp*.5-uT*.33+5.)),10.);
+    vec2 bp=w+vd.xz/max(-vd.y,.12)*2.6+n.xz*2.;float bk=0.,bt=.5,ca=0.;if(uQual>.5){bk=smoothstep(.42,.72,fb(bp*.055));bt=fb(bp*.42);ca=pow(1.-abs(ns(bp*.5+uT*.4)-ns(bp*.5-uT*.33+5.)),10.);}
     vec3 deep=mix(g1*.4,g2,clamp(h*.24+.3,0.,1.)*.55);deep=mix(deep,g2*(.75+bt*.55)+ca*.22*uL,bk*.75*near+bk*.2);col=deep*(.55+.6*max(dot(n,uDir),0.))*(.6+.4*uL);col=mix(col,skyBase(rf),clamp(fr,0.,.8));
     float sp=max(dot(rf,uDir),0.);col+=uSun*(pow(sp,420.)*9.+pow(sp,50.)*.45);float foam=smoothstep(.62,.8,fb(w*.35+uT*.12))*smoothstep(.1,.9,h+1.2);col=mix(col,vec3(.95),foam*.35*near);}
    else if(uNuv>.5){float t=clamp((h+13.)/(uAmp*2.3),0.,1.),wr=fb(w*.11+uT*.03)*.6+fb(w*.34)*.4;float l=clamp(dot(n,normalize(uDir+vec3(0.,.5,0.)))*.5+.5+(wr-.45)*.7,0.,1.);col=mix(mix(g1,uA,.45)*.55,g2*uL,smoothstep(.3,.95,l*.5+t*.55));col+=uSun*pow(max(dot(vd,uDir),0.),5.)*(1.-t)*.3;}

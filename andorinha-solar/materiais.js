@@ -29,7 +29,8 @@ function worn(m,o){/* o: tex, k (desgaste), sc (escala), pan (painéis), bump, c
  s.fragmentShader='varying vec3 vWp,vNo;uniform sampler2D uTx;uniform float uOn,uQual;float hh;\n'+NOISE+s.fragmentShader
  .replace('#include <color_fragment>',`#include <color_fragment>
  vec3 an=abs(vNo)+.001;an*=an*an;an/=an.x+an.y+an.z;vec3 wp=vWp*${o.sc.toFixed(3)};vec4 tx;
- if(uOn>.5)tx=texture2D(uTx,wp.zy)*an.x+texture2D(uTx,wp.xz)*an.y+texture2D(uTx,wp.xy)*an.z;
+ if(uOn>.5&&uQual<.5)tx=texture2D(uTx,an.x>an.y&&an.x>an.z?wp.zy:an.y>an.z?wp.xz:wp.xy);
+ else if(uOn>.5)tx=texture2D(uTx,wp.zy)*an.x+texture2D(uTx,wp.xz)*an.y+texture2D(uTx,wp.xy)*an.z;
  else{vec2 q=(wp.xy+wp.zz*vec2(.7,1.1))*5.;float n=fb(q);tx=vec4(vec3(.25+n*.55),fb(q*2.7+3.));}
  diffuseColor.rgb*=mix(vec3(1.),tx.rgb*2.,${o.k.toFixed(2)});${o.tex!=='metal'&&!o.cry?'diffuseColor.rgb*=mix(.5,1.16,smoothstep(-3.,10.,vWp.y));':o.cry?'diffuseColor.rgb*=mix(.5,1.25,smoothstep(-2.,22.,vWp.y));':''}hh=tx.a*${o.bump.toFixed(3)};float pl=0.;
  ${o.pan?`if(uQual>.5){vec2 pp=an.x>an.y&&an.x>an.z?vWp.zy:an.y>an.z?vWp.zx:vWp.xy;vec2 c=pp*${o.pan.toFixed(2)}*vec2(.62,1.);${o.pan<.5?'':'c.x+=floor(c.y)*.37;'}vec2 f=.5-abs(fract(c)-.5),w=fwidth(c)*1.2+.012;float fade=1.-smoothstep(.12,.4,max(w.x,w.y));
@@ -74,6 +75,8 @@ function fuse(host,list){const by=new Map();host.updateMatrixWorld(true);const i
 /* funde tudo dentro de g; ou, com niveis, cada grupo separado para manter as articulações */
 function bake(g,niveis){if(!niveis){const l=[];g.traverse(o=>o.isMesh&&!o.userData.keep&&l.push(o));fuse(g,l);return g}
  const gs=[];g.traverse(o=>!o.isMesh&&gs.push(o));for(const h of gs){const l=h.children.filter(o=>o.isMesh&&!o.userData.keep);if(l.length>1)fuse(h,l)}return g}
+/* gráficos leves: sempre o nível simples */
+if(T){const lodUp=T.LOD.prototype.update;T.LOD.prototype.update=function(c){if(uQual.value)return lodUp.call(this,c);const l=this.levels;for(let i=0;i<l.length;i++)l[i].object.visible=i===l.length-1}}
 function drop(g){g.removeFromParent();g.traverse(o=>o.geometry?.userData.own&&!o.geometry.userData.fixo&&o.geometry.dispose())}
 /* molde com nível alto perto e baixo longe; as cópias compartilham a geometria */
 function mold(build,seed,far){const l=new T.LOD;[Ghi,Glo].forEach((q,i)=>{const g=new T.Group();G=q;rng=semente(seed);grande=far>80||far===62?1:0;build(g);grande=0;G=Ghi;rng=Math.random;bake(g);g.traverse(o=>{if(o.geometry)o.geometry.userData.fixo=1});l.addLevel(g,i*far)});return l}
