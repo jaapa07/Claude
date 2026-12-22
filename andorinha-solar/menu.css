@@ -87,3 +87,7 @@
 #rhud:has(#rtut:not([hidden])) #robj{visibility:hidden}
 @media(max-height:500px) and (orientation:landscape){.ape{top:8px;right:8px;font-size:12px;padding:3px 9px 3px 6px}#rtut,#tut{max-width:52vw}}
 #hud:has(#tut:not([hidden])) #comm{display:none}
+@media(max-height:500px) and (orientation:landscape){#rpads [data-r=troca]{right:184px;bottom:6px;width:50px;height:50px}}
+@media(max-height:350px) and (orientation:landscape){#rtut,#tut{top:82px;font-size:14px}}
+@media(max-width:430px){#panel>header{flex-wrap:wrap}#panel>header h2{flex:1 1 calc(100% - 64px)}}
+#rhud:has(#rboss:not([hidden])) #rmsg{top:max(74px,14%);bottom:auto}

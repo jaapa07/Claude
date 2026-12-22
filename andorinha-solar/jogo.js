@@ -330,7 +330,7 @@ for(const b of document.querySelectorAll('[data-i]'))b.innerHTML=ICO(b.dataset.i
 /* aventura a pé: ao entrar, tira da cena tudo o que é do voo */
 const somX=(k,o)=>{if(k==='ilha'){SOM.lugar(o);SOM.tenso(.15)}else if(k==='fala')SOM.fala(...o);else if(k==='rpg'){SOM.tenso(o.chefe?1:o.perigo?.95:.18);SOM.agua(clamp(1+(o.agua+4)/26,.12,1))}};
 const RP=Aventura({Gx,S,store,save,fx,play,screen,SC,B,star,nf,ring,boom,dif,touch,home,ui,opts,comandos,carta,topo,saldo,nivel,calm,COST,fala:talk0,sel:()=>cur==='title'?null:cur==='result'?S.Z.id:sel,som:somX,abreMundo(id){if(id&&!store.open.includes(id)){store.open.push(id);save();return Mi(id).name}},aneis,sai(){clearAll();allies.forEach(a=>a.g.removeFromParent());allies=[];decor.forEach(g=>g.removeFromParent());decor=[];W.clear();homes=[];tufos.forEach(m=>{m.removeFromParent();m.geometry.dispose();m.dispose()});tufos=[];ship.visible=false;trails.forEach(t=>t.m.visible=false);aims.forEach(m=>m.visible=false)}});
-RP1=RP;setWorld(MISSIONS[0]);screen('title');
+RP1=RP;setWorld(MISSIONS[0]);screen('title');play(6);
 /* uma nova versão da página devolve a missão em andamento */
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S.run==='camp'&&['play','pause','over'].includes(S.mode)?{id:S.Z.id}:{});
 const back=d=>{if(d?.id&&store.open.includes(d.id)){sel=d.id;screen('map')}};if(hot?.ready)hot.ready(back);else back(hot?.data);
