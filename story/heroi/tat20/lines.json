@@ -351,16 +351,16 @@
   },
   {
    "voice": "bento",
-   "text": "E se ele tiver razão? E se não precisasse doer?",
+   "text": "E se ele tiver razão? E se não tivesse que doer?",
    "key": {
     "doer": "red"
    },
    "must": [
     "razão",
-    "precisasse",
+    "tivesse",
     "doer"
    ],
-   "say": "E se ele tiver razão? E se não precisasse doer?",
+   "say": "E se ele tiver razão? E se não tivesse que doer?",
    "pause": 0.5
   },
   {

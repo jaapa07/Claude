@@ -635,7 +635,7 @@ bento|Garra… do *Tigre*!|garra tigre||1.8
 bento2|Garra do Tigre. Versão *premium*.|garra tigre versão||1.4
 narradora|E, pela primeira vez, ele perdeu. Não para um monstro. Para uma _cópia_.|primeira perdeu monstro cópia
 max|Desiste, grandão! O futuro não *dói*!|desiste futuro dói
-bento|E se ele tiver razão? E se não precisasse _doer_?|razão precisasse doer||.5
+bento|E se ele tiver razão? E se não tivesse que _doer_?|razão tivesse doer||.5
 nanquim|Pega aquela caixa ali. Eu nunca mostrei isso para ninguém.|pega caixa nunca ninguém
 narradora|Dentro da caixa, havia uma *agulha*. E, desta vez, ela estava virada para o outro lado.|caixa agulha virada lado
 nanquim|Desta vez, meu filho… quem segura é *você*.|desta filho segura||.9'''
