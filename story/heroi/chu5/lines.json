@@ -1,0 +1,417 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "ventosa": {
+   "ref": null,
+   "pitch": 0.74,
+   "ex": 0.85
+  },
+  "lixa": {
+   "ref": null,
+   "pitch": 1.0,
+   "ex": 0.45
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Quem manda no lago é a Dona Ventosa. Ela tem oito braços e nenhuma paciência.",
+   "key": {
+    "Ventosa": "yellow",
+    "paciência": "red"
+   },
+   "must": [
+    "nenhuma",
+    "paciência"
+   ],
+   "say": "Quem manda no lago é a Dona Ventosa. Ela tem oito braços e nenhuma paciência."
+  },
+  {
+   "voice": "ventosa",
+   "text": "Quem foi que jogou sabonete na minha sala?",
+   "key": {
+    "sabonete": "red"
+   },
+   "must": [
+    "sabonete",
+    "minha"
+   ],
+   "say": "Quem foi que jogou sabonete na minha sala?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi o prefeito. Toda sexta, a cidade jogava o lixo no lago. Mas era lixo perfumado.",
+   "key": {
+    "perfumado": "yellow"
+   },
+   "must": [
+    "prefeito",
+    "perfumado"
+   ],
+   "say": "Foi o prefeito. Toda sexta, a cidade jogava o lixo no lago. Mas era lixo perfumado."
+  },
+  {
+   "voice": "prefeito",
+   "text": "É um projeto ambiental! O lago está com cheiro de flor!",
+   "key": {
+    "ambiental": "yellow"
+   },
+   "must": [
+    "projeto",
+    "ambiental"
+   ],
+   "say": "É um projeto ambiental! O lago está com cheiro de flor!"
+  },
+  {
+   "voice": "ventosa",
+   "text": "Os meus peixes estão fazendo espuma!",
+   "key": {
+    "espuma": "red"
+   },
+   "must": [
+    "fazendo",
+    "espuma"
+   ],
+   "say": "Os meus peixes estão fazendo espuma!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela pegou o barco. Pegou a ponte. E pegou o prefeito.",
+   "key": {
+    "prefeito": "yellow"
+   },
+   "must": [
+    "pegou",
+    "pegou",
+    "prefeito"
+   ],
+   "say": "Ela pegou o barco. Pegou a ponte. E pegou o prefeito."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Juca! Salva a cidade! Começando por mim!",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "cidade",
+    "começando"
+   ],
+   "say": "Juca! Salva a cidade! Começando por mim!"
+  },
+  {
+   "voice": "juca",
+   "text": "Mas eu não sei nadar.",
+   "key": {
+    "nadar": "red"
+   },
+   "must": [
+    "nadar"
+   ],
+   "say": "Mas eu não sei nadar."
+  },
+  {
+   "voice": "fungo",
+   "text": "E eu não posso molhar! Eu fico todo enrugado!",
+   "key": {
+    "enrugado": "yellow"
+   },
+   "must": [
+    "molhar",
+    "enrugado"
+   ],
+   "say": "E eu não posso molhar! Eu fico todo enrugado!"
+  },
+  {
+   "voice": "bia",
+   "text": "Juca, e se você só botar o pé na água?",
+   "key": {
+    "água": "yellow"
+   },
+   "must": [
+    "botar",
+    "água"
+   ],
+   "say": "Juca, e se você só botar o pé na água?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele botou só o dedinho.",
+   "key": {
+    "dedinho": "yellow"
+   },
+   "must": [
+    "botou",
+    "dedinho"
+   ],
+   "say": "Ele botou só o dedinho.",
+   "pause": 1.5
+  },
+  {
+   "voice": "narradora",
+   "text": "O lago ficou verde. Depois, ficou roxo. Depois, ficou de uma cor que ainda não tem nome.",
+   "key": {
+    "nome": "red"
+   },
+   "must": [
+    "depois",
+    "depois"
+   ],
+   "say": "O lago ficou verde. Depois, ficou roxo. Depois, ficou de uma cor que ainda não tem nome."
+  },
+  {
+   "voice": "ventosa",
+   "text": "O que é isso? Os meus olhos! Os meus oito sovacos!",
+   "key": {
+    "sovacos": "red"
+   },
+   "must": [
+    "olhos",
+    "sovacos"
+   ],
+   "say": "O que é isso? Os meus olhos! Os meus oito sovacos!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela saiu correndo da água. Esse bicho não sabe correr. Ela inventou.",
+   "key": {
+    "inventou": "yellow"
+   },
+   "must": [
+    "correndo",
+    "inventou"
+   ],
+   "say": "Ela saiu correndo da água. Esse bicho não sabe correr. Ela inventou."
+  },
+  {
+   "voice": "ventosa",
+   "text": "Menino, eu já morei em navio afundado! E eu nunca senti uma coisa dessas!",
+   "key": {
+    "afundado": "red"
+   },
+   "must": [
+    "afundado",
+    "dessas"
+   ],
+   "say": "Menino, eu já morei em navio afundado! E eu nunca senti uma coisa dessas!"
+  },
+  {
+   "voice": "juca",
+   "text": "Desculpa, moça. Mas a senhora comeu a ponte.",
+   "key": {
+    "ponte": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "senhora"
+   ],
+   "say": "Desculpa, moça. Mas a senhora comeu a ponte."
+  },
+  {
+   "voice": "ventosa",
+   "text": "E ainda estava sem sal!",
+   "key": {
+    "sal": "red"
+   },
+   "must": [
+    "ainda",
+    "estava"
+   ],
+   "say": "E ainda estava sem sal!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Então, ela olhou para o pé. E o pé… olhou de volta.",
+   "key": {
+    "volta": "yellow"
+   },
+   "must": [
+    "olhou",
+    "olhou",
+    "volta"
+   ],
+   "say": "Então, ela olhou para o pé. E o pé... olhou de volta.",
+   "pause": 0.4
+  },
+  {
+   "voice": "fungo",
+   "text": "Oi, vizinha.",
+   "key": {
+    "vizinha": "yellow"
+   },
+   "must": [
+    "vizinha"
+   ],
+   "say": "Oi, vizinha."
+  },
+  {
+   "voice": "ventosa",
+   "text": "Chega! Eu vou morar no deserto!",
+   "key": {
+    "deserto": "red"
+   },
+   "must": [
+    "morar",
+    "deserto"
+   ],
+   "say": "Chega! Eu vou morar no deserto!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela deu três passos no sol. E virou churrasco.",
+   "key": {
+    "churrasco": "yellow"
+   },
+   "must": [
+    "passos",
+    "churrasco"
+   ],
+   "say": "Ela deu três passos no sol. E virou churrasco.",
+   "pause": 0.6
+  },
+  {
+   "voice": "velho",
+   "text": "Está meio borrachuda.",
+   "key": {
+    "borrachuda": "red"
+   },
+   "must": [
+    "meio",
+    "borrachuda"
+   ],
+   "say": "Está meio borrachuda."
+  },
+  {
+   "voice": "narradora",
+   "text": "A cidade estava salva. E, agora que estava salva… começou a reclamar.",
+   "key": {
+    "reclamar": "red"
+   },
+   "must": [
+    "começou",
+    "reclamar"
+   ],
+   "say": "A cidade estava salva. E, agora que estava salva... começou a reclamar."
+  },
+  {
+   "voice": "velho",
+   "text": "Se não tem mais monstro, para que a gente precisa desse cheiro?",
+   "key": {
+    "cheiro": "yellow"
+   },
+   "must": [
+    "monstro",
+    "precisa"
+   ],
+   "say": "Se não tem mais monstro, para que a gente precisa desse cheiro?"
+  },
+  {
+   "voice": "prefeito",
+   "text": "Votação! Quem aqui quer lavar o pé do Juca?",
+   "key": {
+    "pé": "yellow"
+   },
+   "must": [
+    "votação",
+    "lavar"
+   ],
+   "say": "Votação! Quem aqui quer lavar o pé do Juca?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Duzentas mãos subiram. Só uma menina ficou com a mão abaixada.",
+   "key": {
+    "abaixada": "yellow"
+   },
+   "must": [
+    "duzentas",
+    "abaixada"
+   ],
+   "say": "Duzentas mãos subiram. Só uma menina ficou com a mão abaixada.",
+   "pause": 0.5
+  },
+  {
+   "voice": "juca",
+   "text": "Mas eu salvei vocês.",
+   "key": {},
+   "must": [
+    "salvei",
+    "vocês"
+   ],
+   "say": "Mas eu salvei vocês."
+  },
+  {
+   "voice": "prefeito",
+   "text": "E nós somos muito gratos. De longe.",
+   "key": {
+    "longe": "red"
+   },
+   "must": [
+    "gratos",
+    "longe"
+   ],
+   "say": "E nós somos muito gratos. De longe.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, uma médica de pés bateu na porta. Com um sorriso limpo demais.",
+   "key": {
+    "médica": "yellow"
+   },
+   "must": [
+    "naquela",
+    "sorriso"
+   ],
+   "say": "Naquela noite, uma médica de pés bateu na porta. Com um sorriso limpo demais."
+  },
+  {
+   "voice": "lixa",
+   "text": "Boa noite, querido. Eu vim curar você.",
+   "key": {
+    "curar": "yellow"
+   },
+   "must": [
+    "querido",
+    "curar"
+   ],
+   "say": "Boa noite, querido. Eu vim curar você.",
+   "pause": 0.9
+  }
+ ]
+}

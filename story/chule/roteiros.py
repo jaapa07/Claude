@@ -136,7 +136,7 @@ narradora|Ele caiu duro no meio da pista. E ganhou o concurso de *dança*.
 velho|Que final! Que *entrega*!
 narradora|Foi a melhor noite da vida do Juca. Até alguém gritar lá no *lago*.
 prefeito|O lago! O lago criou _braço_!|.9'''
-E[5]='''narradora|No fundo do lago, mora a Dona *Ventosa*. Ela tem oito braços e nenhuma paciência.
+E[5]='''narradora|Quem manda no lago é a Dona *Ventosa*. Ela tem oito braços e nenhuma _paciência_.
 ventosa|Quem foi que jogou _sabonete_ na minha sala?
 narradora|Foi o prefeito. Toda sexta, a cidade jogava o lixo no lago. Mas era lixo *perfumado*.
 prefeito|É um projeto *ambiental*! O lago está com cheiro de flor!
@@ -149,7 +149,7 @@ bia|Juca, e se você só botar o pé na *água*?
 narradora|Ele botou só o *dedinho*.|1.5
 narradora|O lago ficou verde. Depois, ficou roxo. Depois, ficou de uma cor que ainda não tem _nome_.
 ventosa|O que é isso? Os meus olhos! Os meus oito _sovacos_!
-narradora|Ela saiu correndo da água. Polvo não corre. Ela *inventou*.
+narradora|Ela saiu correndo da água. Esse bicho não sabe correr. Ela *inventou*.
 ventosa|Menino, eu já morei em navio _afundado_! E eu nunca senti uma coisa dessas!
 juca|Desculpa, moça. Mas a senhora comeu a *ponte*.
 ventosa|E ainda estava sem _sal_!
@@ -160,7 +160,7 @@ narradora|Ela deu três passos no sol. E virou *churrasco*.|.6
 velho|Está meio _borrachuda_.
 narradora|A cidade estava salva. E, agora que estava salva… começou a _reclamar_.
 velho|Se não tem mais monstro, para que a gente precisa desse *cheiro*?
-prefeito|Votação! Quem quer que o Juca lave o *pé*?
+prefeito|Votação! Quem aqui quer lavar o *pé* do Juca?
 narradora|Duzentas mãos subiram. Só uma menina ficou com a mão *abaixada*.|.5
 juca|Mas eu salvei vocês.
 prefeito|E nós somos muito gratos. De _longe_.|.6
