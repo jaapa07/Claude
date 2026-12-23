@@ -1,0 +1,460 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "lobo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.5
+  },
+  "dragao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.7
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Ele já foi um rabisco sem futuro. Hoje, ele cobra para dizer que você também é.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "rabisco",
+    "futuro",
+    "cobra"
+   ],
+   "say": "Ele já foi um rabisco sem futuro. Hoje, ele cobra para dizer que você também é."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Acorda, campeão! São quatro da manhã! O seu rival já até chorou no banho!",
+   "key": {
+    "campeão": "yellow",
+    "chorou": "red"
+   },
+   "must": [
+    "acorda",
+    "quatro",
+    "manhã",
+    "banho"
+   ],
+   "say": "Acorda, campeão! São quatro da manhã! O seu rival já até chorou no banho!"
+  },
+  {
+   "voice": "bento",
+   "text": "Espera. O rabisco virou guru?",
+   "key": {
+    "guru": "yellow"
+   },
+   "must": [
+    "espera",
+    "rabisco",
+    "virou"
+   ],
+   "say": "Espera. O rabisco virou guru?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Quem sabe, faz. Quem não sabe, ensina. E quem não sabe ensinar… grita.",
+   "key": {
+    "grita": "yellow"
+   },
+   "must": [
+    "sabe",
+    "ensina",
+    "grita"
+   ],
+   "say": "Quem sabe, faz. Quem não sabe, ensina. E quem não sabe ensinar... grita."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu era só um rabisco! Mudei o meu pensamento! E hoje eu sou uma linha!",
+   "key": {
+    "pensamento": "yellow",
+    "linha": "red"
+   },
+   "must": [
+    "rabisco",
+    "mudei",
+    "pensamento",
+    "linha"
+   ],
+   "say": "Eu era só um rabisco! Mudei o meu pensamento! E hoje eu sou uma linha!"
+  },
+  {
+   "voice": "nina",
+   "text": "Mas você ainda é um rabisco.",
+   "key": {},
+   "must": [
+    "ainda",
+    "rabisco"
+   ],
+   "say": "Mas você ainda é um rabisco."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Só por fora, menina!",
+   "key": {
+    "fora": "yellow"
+   },
+   "must": [
+    "fora",
+    "menina"
+   ],
+   "say": "Só por fora, menina!"
+  },
+  {
+   "voice": "rabisco",
+   "text": "Agora repitam comigo: eu sou um tigre!",
+   "key": {
+    "tigre": "yellow"
+   },
+   "must": [
+    "agora",
+    "repitam",
+    "tigre"
+   ],
+   "say": "Agora repitam comigo: eu sou um tigre!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Não é, não. O tigre aqui sou eu.",
+   "key": {
+    "eu": "red"
+   },
+   "must": [
+    "tigre",
+    "aqui"
+   ],
+   "say": "Não é, não. O tigre aqui sou eu."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Que energia negativa! Esse tigre pensa pequeno!",
+   "key": {
+    "negativa": "red"
+   },
+   "must": [
+    "energia",
+    "negativa",
+    "tigre",
+    "pequeno"
+   ],
+   "say": "Que energia negativa! Esse tigre pensa pequeno!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Eu penso no almoço. E você está bem perto.",
+   "key": {
+    "almoço": "yellow"
+   },
+   "must": [
+    "penso",
+    "almoço",
+    "perto"
+   ],
+   "say": "Eu penso no almoço. E você está bem perto."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas o nosso herói estava sem trabalho, sem fama e sem padaria. Então, ele se inscreveu.",
+   "key": {
+    "inscreveu": "yellow"
+   },
+   "must": [
+    "herói",
+    "trabalho",
+    "fama",
+    "padaria"
+   ],
+   "say": "Mas o nosso herói estava sem trabalho, sem fama e sem padaria. Então, ele se inscreveu."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Primeira lição: pare de dormir! Segunda lição: compre a terceira!",
+   "key": {
+    "terceira": "yellow"
+   },
+   "must": [
+    "primeira",
+    "lição",
+    "dormir",
+    "compre"
+   ],
+   "say": "Primeira lição: pare de dormir! Segunda lição: compre a terceira!"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu acordei às três da manhã. Tomei banho gelado. E agradeci ao boleto.",
+   "key": {
+    "boleto": "red"
+   },
+   "must": [
+    "acordei",
+    "banho",
+    "gelado"
+   ],
+   "say": "Eu acordei às três da manhã. Tomei banho gelado. E agradeci ao boleto."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu me sinto ótimo! Eu não sinto mais as pernas!",
+   "key": {
+    "pernas": "yellow"
+   },
+   "must": [
+    "sinto",
+    "ótimo",
+    "pernas"
+   ],
+   "say": "Eu me sinto ótimo! Eu não sinto mais as pernas!"
+  },
+  {
+   "voice": "nina",
+   "text": "Ele está ficando azul.",
+   "key": {
+    "azul": "yellow"
+   },
+   "must": [
+    "ficando",
+    "azul"
+   ],
+   "say": "Ele está ficando azul."
+  },
+  {
+   "voice": "lobo",
+   "text": "Perdeu o sono, perdeu a cor e perdeu o dinheiro. Foi um sucesso.",
+   "key": {
+    "dinheiro": "red"
+   },
+   "must": [
+    "perdeu",
+    "sono",
+    "dinheiro",
+    "sucesso"
+   ],
+   "say": "Perdeu o sono, perdeu a cor e perdeu o dinheiro. Foi um sucesso."
+  },
+  {
+   "voice": "rabisco",
+   "text": "E agora, o grande teste! Andar em cima da brasa!",
+   "key": {
+    "brasa": "yellow"
+   },
+   "must": [
+    "agora",
+    "grande",
+    "teste",
+    "brasa"
+   ],
+   "say": "E agora, o grande teste! Andar em cima da brasa!"
+  },
+  {
+   "voice": "dragao",
+   "text": "Você quer que eu… capriche?",
+   "key": {
+    "capriche": "yellow"
+   },
+   "must": [
+    "você",
+    "quer"
+   ],
+   "say": "Você quer que eu... capriche?"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu acredito! Eu acredito! Ai! Ai, ai, ai!",
+   "key": {
+    "Ai": "red"
+   },
+   "must": [
+    "acredito"
+   ],
+   "say": "Eu acredito! Eu acredito! Ai! Ai, ai, ai!",
+   "pause": 0.8
+  },
+  {
+   "voice": "rabisco",
+   "text": "Se doeu, foi você que não acreditou direito!",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "doeu",
+    "acreditou",
+    "direito"
+   ],
+   "say": "Se doeu, foi você que não acreditou direito!"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Ô, rabisco. Me diz uma coisa. Quando foi que você descansou?",
+   "key": {
+    "descansou": "yellow"
+   },
+   "must": [
+    "rabisco",
+    "coisa",
+    "quando",
+    "descansou"
+   ],
+   "say": "Ô, rabisco. Me diz uma coisa. Quando foi que você descansou?"
+  },
+  {
+   "voice": "rabisco",
+   "text": "Descansar é para quem… é para quem…",
+   "key": {},
+   "must": [
+    "descansar",
+    "quem"
+   ],
+   "say": "Descansar é para quem... é para quem...",
+   "pause": 0.6
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu não durmo desde que me desenharam.",
+   "key": {
+    "desenharam": "red"
+   },
+   "must": [
+    "durmo",
+    "desde",
+    "desenharam"
+   ],
+   "say": "Eu não durmo desde que me desenharam."
+  },
+  {
+   "voice": "bento",
+   "text": "Vem cá, senta aqui. Você não precisa ser uma linha.",
+   "key": {
+    "linha": "yellow"
+   },
+   "must": [
+    "senta",
+    "aqui",
+    "precisa",
+    "linha"
+   ],
+   "say": "Vem cá, senta aqui. Você não precisa ser uma linha."
+  },
+  {
+   "voice": "rabisco",
+   "text": "E se eu for só… um rabisco?",
+   "key": {
+    "rabisco": "red"
+   },
+   "must": [
+    "só",
+    "rabisco"
+   ],
+   "say": "E se eu for só... um rabisco?"
+  },
+  {
+   "voice": "nina",
+   "text": "Rabisco é legal. Todo desenho começa assim.",
+   "key": {
+    "legal": "yellow"
+   },
+   "must": [
+    "rabisco",
+    "legal",
+    "desenho",
+    "começa"
+   ],
+   "say": "Rabisco é legal. Todo desenho começa assim."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele chorou. Chorou muito. E depois, emitiu a nota fiscal.",
+   "key": {
+    "fiscal": "yellow"
+   },
+   "must": [
+    "chorou",
+    "muito",
+    "depois",
+    "nota"
+   ],
+   "say": "Ele chorou. Chorou muito. E depois, emitiu a nota fiscal."
+  },
+  {
+   "voice": "bento",
+   "text": "E o meu dinheiro de volta?",
+   "key": {},
+   "must": [
+    "dinheiro",
+    "volta"
+   ],
+   "say": "E o meu dinheiro de volta?"
+  },
+  {
+   "voice": "rabisco",
+   "text": "O dinheiro… era a lição.",
+   "key": {
+    "lição": "red"
+   },
+   "must": [
+    "dinheiro",
+    "lição"
+   ],
+   "say": "O dinheiro... era a lição."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas o Max Decalque já tinha outro plano. Uma caçadora faminta… e um milhão de fãs.",
+   "key": {
+    "fãs": "yellow"
+   },
+   "must": [
+    "outro",
+    "plano",
+    "caçadora",
+    "milhão"
+   ],
+   "say": "Mas o Max Decalque já tinha outro plano. Uma caçadora faminta... e um milhão de fãs.",
+   "pause": 0.6
+  }
+ ]
+}

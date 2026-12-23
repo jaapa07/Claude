@@ -1,0 +1,444 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "dragao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.7
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "carimbo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "No porão da Repartição, o dragão mais temido do mundo esquentava… o café.",
+   "key": {
+    "café": "yellow"
+   },
+   "must": [
+    "porão",
+    "dragão",
+    "mundo",
+    "café"
+   ],
+   "say": "No porão da Repartição, o dragão mais temido do mundo esquentava... o café."
+  },
+  {
+   "voice": "dragao",
+   "text": "Ninguém aqui me diz obrigado. Só reclamam que está morno.",
+   "key": {
+    "morno": "red"
+   },
+   "must": [
+    "ninguém",
+    "obrigado",
+    "reclamam"
+   ],
+   "say": "Ninguém aqui me diz obrigado. Só reclamam que está morno."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Documento falso. Um gato não declarado. E uma fênix de caneta azul.",
+   "key": {
+    "fênix": "yellow"
+   },
+   "must": [
+    "documento",
+    "gato",
+    "caneta"
+   ],
+   "say": "Documento falso. Um gato não declarado. E uma fênix de caneta azul."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu só quero os meus amigos de volta!",
+   "key": {
+    "amigos": "yellow"
+   },
+   "must": [
+    "quero",
+    "amigos",
+    "volta"
+   ],
+   "say": "Eu só quero os meus amigos de volta!"
+  },
+  {
+   "voice": "carimbo",
+   "text": "E eu só quero ordem. No mundo inteiro!",
+   "key": {
+    "ordem": "red"
+   },
+   "must": [
+    "quero",
+    "ordem",
+    "mundo"
+   ],
+   "say": "E eu só quero ordem. No mundo inteiro!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Doutor Carimbo cresceu até o céu. E começou a carimbar a vila inteira.",
+   "key": {
+    "inteira": "red"
+   },
+   "must": [
+    "doutor",
+    "cresceu",
+    "vila"
+   ],
+   "say": "O Doutor Carimbo cresceu até o céu. E começou a carimbar a vila inteira."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Risada, só com autorização! Abraço, em duas vias! Sonho… negado!",
+   "key": {
+    "negado": "red"
+   },
+   "must": [
+    "risada",
+    "abraço",
+    "sonho",
+    "negado"
+   ],
+   "say": "Risada, só com autorização! Abraço, em duas vias! Sonho... negado!"
+  },
+  {
+   "voice": "nina",
+   "text": "Ele carimbou a vaca!",
+   "key": {
+    "vaca": "yellow"
+   },
+   "must": [
+    "carimbou",
+    "vaca"
+   ],
+   "say": "Ele carimbou a vaca!"
+  },
+  {
+   "voice": "coruja",
+   "text": "A vaca é a única com os documentos em dia.",
+   "key": {
+    "dia": "yellow"
+   },
+   "must": [
+    "vaca",
+    "única",
+    "documentos"
+   ],
+   "say": "A vaca é a única com os documentos em dia."
+  },
+  {
+   "voice": "bento",
+   "text": "Garra… do Tigre!",
+   "key": {
+    "Tigre": "yellow"
+   },
+   "must": [
+    "garra",
+    "tigre"
+   ],
+   "say": "Garra... do Tigre!",
+   "pause": 1.8
+  },
+  {
+   "voice": "carimbo",
+   "text": "Esse golpe não tem protocolo. Não valeu.",
+   "key": {
+    "protocolo": "red"
+   },
+   "must": [
+    "golpe",
+    "protocolo",
+    "valeu"
+   ],
+   "say": "Esse golpe não tem protocolo. Não valeu."
+  },
+  {
+   "voice": "narradora",
+   "text": "Nada funcionava. Cada soco voltava pedindo uma segunda via.",
+   "key": {
+    "via": "yellow"
+   },
+   "must": [
+    "nada",
+    "soco",
+    "segunda"
+   ],
+   "say": "Nada funcionava. Cada soco voltava pedindo uma segunda via."
+  },
+  {
+   "voice": "coruja",
+   "text": "Força não resolve. Descubram o que ele esconde na gaveta!",
+   "key": {
+    "gaveta": "red"
+   },
+   "must": [
+    "força",
+    "resolve",
+    "gaveta"
+   ],
+   "say": "Força não resolve. Descubram o que ele esconde na gaveta!"
+  },
+  {
+   "voice": "nina",
+   "text": "Achei um formulário! É bem velho. E tem uma lágrima nele.",
+   "key": {
+    "lágrima": "red"
+   },
+   "must": [
+    "achei",
+    "formulário",
+    "velho",
+    "lágrima"
+   ],
+   "say": "Achei um formulário! É bem velho. E tem uma lágrima nele."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Não mexa nisso! É pessoal!",
+   "key": {
+    "pessoal": "red"
+   },
+   "must": [
+    "mexa",
+    "pessoal"
+   ],
+   "say": "Não mexa nisso! É pessoal!"
+  },
+  {
+   "voice": "nina",
+   "text": "É um pedido… de férias.",
+   "key": {
+    "férias": "yellow"
+   },
+   "must": [
+    "pedido",
+    "férias"
+   ],
+   "say": "É um pedido... de férias."
+  },
+  {
+   "voice": "coruja",
+   "text": "De trezentos anos atrás. E nunca foi aprovado.",
+   "key": {
+    "aprovado": "red"
+   },
+   "must": [
+    "trezentos",
+    "anos",
+    "nunca"
+   ],
+   "say": "De trezentos anos atrás. E nunca foi aprovado."
+  },
+  {
+   "voice": "bento",
+   "text": "E por que não aprovaram?",
+   "key": {},
+   "must": [
+    "aprovaram"
+   ],
+   "say": "E por que não aprovaram?"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Porque falta a assinatura do responsável.",
+   "key": {
+    "responsável": "yellow"
+   },
+   "must": [
+    "falta",
+    "assinatura",
+    "responsável"
+   ],
+   "say": "Porque falta a assinatura do responsável."
+  },
+  {
+   "voice": "bento",
+   "text": "E quem é esse responsável?",
+   "key": {},
+   "must": [
+    "quem",
+    "responsável"
+   ],
+   "say": "E quem é esse responsável?",
+   "pause": 0.6
+  },
+  {
+   "voice": "carimbo",
+   "text": "O responsável… sou eu.",
+   "key": {
+    "eu": "red"
+   },
+   "must": [
+    "responsável",
+    "eu"
+   ],
+   "say": "O responsável... sou eu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Trezentos anos esperando uma resposta… que era dele.",
+   "key": {
+    "dele": "yellow"
+   },
+   "must": [
+    "anos",
+    "esperando",
+    "resposta"
+   ],
+   "say": "Trezentos anos esperando uma resposta... que era dele."
+  },
+  {
+   "voice": "nina",
+   "text": "Toma. Pode usar a minha caneta.",
+   "key": {
+    "caneta": "yellow"
+   },
+   "must": [
+    "pode",
+    "usar",
+    "caneta"
+   ],
+   "say": "Toma. Pode usar a minha caneta."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Ela é azul… Que bonito. Aqui só tinha preto.",
+   "key": {
+    "preto": "red"
+   },
+   "must": [
+    "azul",
+    "bonito",
+    "preto"
+   ],
+   "say": "Ela é azul... Que bonito. Aqui só tinha preto."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele assinou. E a Repartição inteira… respirou.",
+   "key": {
+    "respirou": "yellow"
+   },
+   "must": [
+    "assinou",
+    "repartição",
+    "respirou"
+   ],
+   "say": "Ele assinou. E a Repartição inteira... respirou."
+  },
+  {
+   "voice": "carimbo",
+   "text": "E o que se faz nas férias?",
+   "key": {},
+   "must": [
+    "faz",
+    "férias"
+   ],
+   "say": "E o que se faz nas férias?"
+  },
+  {
+   "voice": "bento",
+   "text": "Não se faz nada. E é ótimo!",
+   "key": {
+    "ótimo": "yellow"
+   },
+   "must": [
+    "faz",
+    "nada",
+    "ótimo"
+   ],
+   "say": "Não se faz nada. E é ótimo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "As feras voltaram para casa. A fila acabou. Mas o velho ficou lá. Ele já tinha amigos.",
+   "key": {
+    "amigos": "yellow"
+   },
+   "must": [
+    "feras",
+    "fila",
+    "velho",
+    "amigos"
+   ],
+   "say": "As feras voltaram para casa. A fila acabou. Mas o velho ficou lá. Ele já tinha amigos."
+  },
+  {
+   "voice": "coruja",
+   "text": "Um final feliz. Que coisa mais cafona.",
+   "key": {
+    "cafona": "red"
+   },
+   "must": [
+    "final",
+    "feliz",
+    "coisa"
+   ],
+   "say": "Um final feliz. Que coisa mais cafona."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que, na praça, abriu uma loja nova. O cartaz dizia: superpoderes… sem agulha.",
+   "key": {
+    "agulha": "red"
+   },
+   "must": [
+    "praça",
+    "loja",
+    "cartaz",
+    "agulha"
+   ],
+   "say": "Só que, na praça, abriu uma loja nova. O cartaz dizia: superpoderes... sem agulha."
+  },
+  {
+   "voice": "max",
+   "text": "Dor é coisa do passado, minha gente!",
+   "key": {
+    "passado": "yellow"
+   },
+   "must": [
+    "dor",
+    "coisa",
+    "passado"
+   ],
+   "say": "Dor é coisa do passado, minha gente!",
+   "pause": 0.7
+  }
+ ]
+}

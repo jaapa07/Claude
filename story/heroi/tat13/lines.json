@@ -1,0 +1,436 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "serpente": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "carimbo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  },
+  "atendente": {
+   "ref": null,
+   "pitch": 0.98,
+   "ex": 0.3
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "atendente",
+   "text": "Eu lamento muito. Mas, no sistema, o senhor está morto.",
+   "key": {
+    "morto": "red"
+   },
+   "must": [
+    "lamento",
+    "sistema",
+    "senhor",
+    "morto"
+   ],
+   "say": "Eu lamento muito. Mas, no sistema, o senhor está morto."
+  },
+  {
+   "voice": "bento",
+   "text": "Mas eu estou aqui, na sua frente!",
+   "key": {},
+   "must": [
+    "aqui",
+    "frente"
+   ],
+   "say": "Mas eu estou aqui, na sua frente!"
+  },
+  {
+   "voice": "atendente",
+   "text": "É o que todos dizem.",
+   "key": {
+    "dizem": "yellow"
+   },
+   "must": [
+    "todos",
+    "dizem"
+   ],
+   "say": "É o que todos dizem."
+  },
+  {
+   "voice": "atendente",
+   "text": "Para provar que está vivo, precisa cancelar o atestado de óbito.",
+   "key": {
+    "óbito": "red"
+   },
+   "must": [
+    "provar",
+    "vivo",
+    "cancelar"
+   ],
+   "say": "Para provar que está vivo, precisa cancelar o atestado de óbito."
+  },
+  {
+   "voice": "bento",
+   "text": "E quem é que pode cancelar isso?",
+   "key": {},
+   "must": [
+    "quem",
+    "pode",
+    "cancelar"
+   ],
+   "say": "E quem é que pode cancelar isso?"
+  },
+  {
+   "voice": "atendente",
+   "text": "Só o próprio falecido. Pessoalmente.",
+   "key": {
+    "Pessoalmente": "yellow"
+   },
+   "must": [
+    "próprio",
+    "falecido",
+    "pessoalmente"
+   ],
+   "say": "Só o próprio falecido. Pessoalmente."
+  },
+  {
+   "voice": "coruja",
+   "text": "É genial. Nem a morte é tão fria.",
+   "key": {
+    "fria": "red"
+   },
+   "must": [
+    "genial",
+    "morte",
+    "fria"
+   ],
+   "say": "É genial. Nem a morte é tão fria."
+  },
+  {
+   "voice": "narradora",
+   "text": "A notícia correu. E a vila inteira fez um velório. Com bolo.",
+   "key": {
+    "velório": "yellow"
+   },
+   "must": [
+    "notícia",
+    "vila",
+    "bolo"
+   ],
+   "say": "A notícia correu. E a vila inteira fez um velório. Com bolo."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Era um bom rapaz. Burro, mas bom.",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "bom",
+    "rapaz",
+    "burro"
+   ],
+   "say": "Era um bom rapaz. Burro, mas bom."
+  },
+  {
+   "voice": "bento",
+   "text": "Dona Nanquim, eu estou vivo!",
+   "key": {
+    "vivo": "red"
+   },
+   "must": [
+    "dona",
+    "vivo"
+   ],
+   "say": "Dona Nanquim, eu estou vivo!"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Fica quieto, que o bolo é de graça.",
+   "key": {
+    "graça": "yellow"
+   },
+   "must": [
+    "quieto",
+    "bolo",
+    "graça"
+   ],
+   "say": "Fica quieto, que o bolo é de graça."
+  },
+  {
+   "voice": "velho",
+   "text": "Ele morreu me devendo dinheiro.",
+   "key": {
+    "dinheiro": "yellow"
+   },
+   "must": [
+    "morreu",
+    "dinheiro"
+   ],
+   "say": "Ele morreu me devendo dinheiro."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu nem conheço o senhor!",
+   "key": {},
+   "must": [
+    "conheço",
+    "senhor"
+   ],
+   "say": "Eu nem conheço o senhor!"
+  },
+  {
+   "voice": "velho",
+   "text": "Um morto não discute.",
+   "key": {
+    "discute": "red"
+   },
+   "must": [
+    "morto",
+    "discute"
+   ],
+   "say": "Um morto não discute."
+  },
+  {
+   "voice": "narradora",
+   "text": "E quem cuidava do arquivo dos mortos? A serpente. Que só fala a verdade.",
+   "key": {
+    "serpente": "yellow"
+   },
+   "must": [
+    "arquivo",
+    "mortos",
+    "serpente",
+    "verdade"
+   ],
+   "say": "E quem cuidava do arquivo dos mortos? A serpente. Que só fala a verdade."
+  },
+  {
+   "voice": "serpente",
+   "text": "Eu vou ser sincera. Ninguém morreu. Eu apertei o botão errado.",
+   "key": {
+    "errado": "red"
+   },
+   "must": [
+    "sincera",
+    "ninguém",
+    "morreu",
+    "botão"
+   ],
+   "say": "Eu vou ser sincera. Ninguém morreu. Eu apertei o botão errado."
+  },
+  {
+   "voice": "bento",
+   "text": "Então conserta isso, serpente!",
+   "key": {},
+   "must": [
+    "conserta",
+    "serpente"
+   ],
+   "say": "Então conserta isso, serpente!"
+  },
+  {
+   "voice": "serpente",
+   "text": "Não posso. O sistema só aceita erros. O que está certo, ele recusa.",
+   "key": {
+    "erros": "red"
+   },
+   "must": [
+    "posso",
+    "sistema",
+    "erros",
+    "recusa"
+   ],
+   "say": "Não posso. O sistema só aceita erros. O que está certo, ele recusa."
+  },
+  {
+   "voice": "nina",
+   "text": "E se ele fingir que é outra pessoa?",
+   "key": {},
+   "must": [
+    "fingir",
+    "outra",
+    "pessoa"
+   ],
+   "say": "E se ele fingir que é outra pessoa?"
+  },
+  {
+   "voice": "serpente",
+   "text": "Uma ilusão, dentro da Repartição? Meu amor… aqui só tem isso.",
+   "key": {
+    "isso": "yellow"
+   },
+   "must": [
+    "ilusão",
+    "dentro",
+    "amor"
+   ],
+   "say": "Uma ilusão, dentro da Repartição? Meu amor... aqui só tem isso."
+  },
+  {
+   "voice": "bento",
+   "text": "Véu… da Serpente!",
+   "key": {
+    "Serpente": "yellow"
+   },
+   "must": [
+    "véu",
+    "serpente"
+   ],
+   "say": "Véu... da Serpente!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "E assim nasceu o senhor Otávio. Bigode, pasta e nenhuma vontade de viver.",
+   "key": {
+    "vontade": "red"
+   },
+   "must": [
+    "nasceu",
+    "senhor",
+    "bigode",
+    "vontade"
+   ],
+   "say": "E assim nasceu o senhor Otávio. Bigode, pasta e nenhuma vontade de viver."
+  },
+  {
+   "voice": "atendente",
+   "text": "Senhor Otávio! Que honra! Aceita um café?",
+   "key": {
+    "Otávio": "yellow"
+   },
+   "must": [
+    "senhor",
+    "honra",
+    "café"
+   ],
+   "say": "Senhor Otávio! Que honra! Aceita um café?"
+  },
+  {
+   "voice": "bento",
+   "text": "Vim liberar a serpente. E também o falecido.",
+   "key": {},
+   "must": [
+    "liberar",
+    "serpente",
+    "falecido"
+   ],
+   "say": "Vim liberar a serpente. E também o falecido."
+  },
+  {
+   "voice": "atendente",
+   "text": "Para o senhor, é na hora!",
+   "key": {
+    "hora": "yellow"
+   },
+   "must": [
+    "senhor",
+    "hora"
+   ],
+   "say": "Para o senhor, é na hora!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Vivo, ele não servia para nada. De gravata, virou autoridade.",
+   "key": {
+    "gravata": "yellow"
+   },
+   "must": [
+    "vivo",
+    "nada",
+    "gravata",
+    "autoridade"
+   ],
+   "say": "Vivo, ele não servia para nada. De gravata, virou autoridade."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu me sinto ofendido. E muito elegante.",
+   "key": {
+    "elegante": "yellow"
+   },
+   "must": [
+    "sinto",
+    "ofendido",
+    "elegante"
+   ],
+   "say": "Eu me sinto ofendido. E muito elegante."
+  },
+  {
+   "voice": "serpente",
+   "text": "Só falta o dragão. Ele está no porão, trabalhando de aquecedor.",
+   "key": {
+    "aquecedor": "red"
+   },
+   "must": [
+    "falta",
+    "dragão",
+    "porão"
+   ],
+   "say": "Só falta o dragão. Ele está no porão, trabalhando de aquecedor."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Senhor Otávio… que nome curioso. Esse cargo não existe.",
+   "key": {
+    "existe": "red"
+   },
+   "must": [
+    "senhor",
+    "nome",
+    "curioso",
+    "cargo"
+   ],
+   "say": "Senhor Otávio... que nome curioso. Esse cargo não existe.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E o bigode, que era ilusão… caiu.",
+   "key": {
+    "caiu": "yellow"
+   },
+   "must": [
+    "bigode",
+    "ilusão",
+    "caiu"
+   ],
+   "say": "E o bigode, que era ilusão... caiu.",
+   "pause": 0.7
+  }
+ ]
+}

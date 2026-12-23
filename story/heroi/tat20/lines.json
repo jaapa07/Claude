@@ -1,0 +1,407 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "vizinha": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.85
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  },
+  "vivi": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.5
+  },
+  "bento2": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.0,
+   "ex": 0.25
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Ele é mais forte. Ele é mais bonito. E vem com um ano de garantia.",
+   "key": {
+    "garantia": "yellow"
+   },
+   "must": [
+    "forte",
+    "bonito",
+    "ano",
+    "garantia"
+   ],
+   "say": "Ele é mais forte. Ele é mais bonito. E vem com um ano de garantia."
+  },
+  {
+   "voice": "bento2",
+   "text": "Olá. Eu sou o Bento. Só que bom.",
+   "key": {
+    "bom": "red"
+   },
+   "must": [
+    "olá",
+    "sou",
+    "bom"
+   ],
+   "say": "Olá. Eu sou o Bento. Só que bom."
+  },
+  {
+   "voice": "bento",
+   "text": "Ele tem a minha cara!",
+   "key": {},
+   "must": [
+    "tem",
+    "minha",
+    "cara"
+   ],
+   "say": "Ele tem a minha cara!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Tem, sim. Mas a dele teve orçamento.",
+   "key": {
+    "orçamento": "yellow"
+   },
+   "must": [
+    "tem",
+    "dele",
+    "orçamento"
+   ],
+   "say": "Tem, sim. Mas a dele teve orçamento."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Ele salvou a padaria! Antes de ela cair!",
+   "key": {
+    "Antes": "yellow"
+   },
+   "must": [
+    "salvou",
+    "padaria",
+    "antes"
+   ],
+   "say": "Ele salvou a padaria! Antes de ela cair!"
+  },
+  {
+   "voice": "bento2",
+   "text": "Eu só tenho avaliações de cinco estrelas. Eu mesmo as escrevi.",
+   "key": {
+    "escrevi": "yellow"
+   },
+   "must": [
+    "avaliações",
+    "cinco",
+    "estrelas",
+    "mesmo"
+   ],
+   "say": "Eu só tenho avaliações de cinco estrelas. Eu mesmo as escrevi."
+  },
+  {
+   "voice": "nina",
+   "text": "Você sabe fazer careta?",
+   "key": {
+    "careta": "yellow"
+   },
+   "must": [
+    "você",
+    "fazer",
+    "careta"
+   ],
+   "say": "Você sabe fazer careta?"
+  },
+  {
+   "voice": "bento2",
+   "text": "A careta está disponível no plano Família.",
+   "key": {
+    "Família": "red"
+   },
+   "must": [
+    "careta",
+    "plano",
+    "família"
+   ],
+   "say": "A careta está disponível no plano Família."
+  },
+  {
+   "voice": "bento",
+   "text": "Talvez ele seja melhor do que eu.",
+   "key": {},
+   "must": [
+    "talvez",
+    "melhor"
+   ],
+   "say": "Talvez ele seja melhor do que eu."
+  },
+  {
+   "voice": "tigre",
+   "text": "Ele não tem cheiro. Nunca confie em quem não tem cheiro.",
+   "key": {
+    "cheiro": "yellow"
+   },
+   "must": [
+    "cheiro",
+    "nunca",
+    "confie"
+   ],
+   "say": "Ele não tem cheiro. Nunca confie em quem não tem cheiro."
+  },
+  {
+   "voice": "bento",
+   "text": "Isso foi um elogio?",
+   "key": {},
+   "must": [
+    "isso",
+    "elogio"
+   ],
+   "say": "Isso foi um elogio?"
+  },
+  {
+   "voice": "tigre",
+   "text": "Foi um aviso. Vai tomar banho.",
+   "key": {
+    "aviso": "red"
+   },
+   "must": [
+    "aviso",
+    "tomar",
+    "banho"
+   ],
+   "say": "Foi um aviso. Vai tomar banho."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, à meia-noite, todos os adesivos da vila… piscaram.",
+   "key": {
+    "piscaram": "yellow"
+   },
+   "must": [
+    "noite",
+    "todos",
+    "adesivos",
+    "piscaram"
+   ],
+   "say": "Mas, à meia-noite, todos os adesivos da vila... piscaram."
+  },
+  {
+   "voice": "vivi",
+   "text": "Gente! É a atualização! Eu vim correndo! Eu tenho pernas agora!",
+   "key": {
+    "atualização": "yellow"
+   },
+   "must": [
+    "gente",
+    "atualização",
+    "correndo",
+    "pernas"
+   ],
+   "say": "Gente! É a atualização! Eu vim correndo! Eu tenho pernas agora!"
+  },
+  {
+   "voice": "max",
+   "text": "Meus clientes queridos! A partir de hoje, vocês são… meus!",
+   "key": {
+    "meus": "red"
+   },
+   "must": [
+    "clientes",
+    "queridos",
+    "partir",
+    "hoje"
+   ],
+   "say": "Meus clientes queridos! A partir de hoje, vocês são... meus!"
+  },
+  {
+   "voice": "velho",
+   "text": "A minha mão não me obedece mais!",
+   "key": {
+    "obedece": "yellow"
+   },
+   "must": [
+    "minha",
+    "mão",
+    "obedece"
+   ],
+   "say": "A minha mão não me obedece mais!"
+  },
+  {
+   "voice": "vizinha",
+   "text": "Eu estou sorrindo! E eu nunca sorrio!",
+   "key": {
+    "nunca": "red"
+   },
+   "must": [
+    "estou",
+    "sorrindo",
+    "nunca"
+   ],
+   "say": "Eu estou sorrindo! E eu nunca sorrio!"
+  },
+  {
+   "voice": "max",
+   "text": "Clientes felizes, para sempre! Sem o botão de sair!",
+   "key": {
+    "sair": "red"
+   },
+   "must": [
+    "clientes",
+    "felizes",
+    "sempre",
+    "sair"
+   ],
+   "say": "Clientes felizes, para sempre! Sem o botão de sair!"
+  },
+  {
+   "voice": "bento",
+   "text": "Garra… do Tigre!",
+   "key": {
+    "Tigre": "yellow"
+   },
+   "must": [
+    "garra",
+    "tigre"
+   ],
+   "say": "Garra... do Tigre!",
+   "pause": 1.8
+  },
+  {
+   "voice": "bento2",
+   "text": "Garra do Tigre. Versão premium.",
+   "key": {
+    "premium": "yellow"
+   },
+   "must": [
+    "garra",
+    "tigre",
+    "versão"
+   ],
+   "say": "Garra do Tigre. Versão premium.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E, pela primeira vez, ele perdeu. Não para um monstro. Para uma cópia.",
+   "key": {
+    "cópia": "red"
+   },
+   "must": [
+    "primeira",
+    "perdeu",
+    "monstro",
+    "cópia"
+   ],
+   "say": "E, pela primeira vez, ele perdeu. Não para um monstro. Para uma cópia."
+  },
+  {
+   "voice": "max",
+   "text": "Desiste, grandão! O futuro não dói!",
+   "key": {
+    "dói": "yellow"
+   },
+   "must": [
+    "desiste",
+    "futuro",
+    "dói"
+   ],
+   "say": "Desiste, grandão! O futuro não dói!"
+  },
+  {
+   "voice": "bento",
+   "text": "E se ele tiver razão? E se não precisasse doer?",
+   "key": {
+    "doer": "red"
+   },
+   "must": [
+    "razão",
+    "precisasse",
+    "doer"
+   ],
+   "say": "E se ele tiver razão? E se não precisasse doer?",
+   "pause": 0.5
+  },
+  {
+   "voice": "nanquim",
+   "text": "Pega aquela caixa ali. Eu nunca mostrei isso para ninguém.",
+   "key": {},
+   "must": [
+    "pega",
+    "caixa",
+    "nunca",
+    "ninguém"
+   ],
+   "say": "Pega aquela caixa ali. Eu nunca mostrei isso para ninguém."
+  },
+  {
+   "voice": "narradora",
+   "text": "Dentro da caixa, havia uma agulha. E, desta vez, ela estava virada para o outro lado.",
+   "key": {
+    "agulha": "yellow"
+   },
+   "must": [
+    "caixa",
+    "agulha",
+    "virada",
+    "lado"
+   ],
+   "say": "Dentro da caixa, havia uma agulha. E, desta vez, ela estava virada para o outro lado."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Desta vez, meu filho… quem segura é você.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "desta",
+    "filho",
+    "segura"
+   ],
+   "say": "Desta vez, meu filho... quem segura é você.",
+   "pause": 0.9
+  }
+ ]
+}

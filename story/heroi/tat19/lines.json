@@ -1,0 +1,431 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "lobo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.5
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "vizinha": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.85
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Agora, para ser salvo, basta chamar um herói pelo aplicativo.",
+   "key": {
+    "aplicativo": "yellow"
+   },
+   "must": [
+    "agora",
+    "salvo",
+    "chamar",
+    "aplicativo"
+   ],
+   "say": "Agora, para ser salvo, basta chamar um herói pelo aplicativo."
+  },
+  {
+   "voice": "velho",
+   "text": "Socorro! Eu estou caindo! Qual é o herói mais barato?",
+   "key": {
+    "barato": "yellow"
+   },
+   "must": [
+    "socorro",
+    "caindo",
+    "herói",
+    "barato"
+   ],
+   "say": "Socorro! Eu estou caindo! Qual é o herói mais barato?"
+  },
+  {
+   "voice": "bento",
+   "text": "Peguei o senhor! O senhor está bem?",
+   "key": {},
+   "must": [
+    "peguei",
+    "senhor",
+    "bem"
+   ],
+   "say": "Peguei o senhor! O senhor está bem?"
+  },
+  {
+   "voice": "velho",
+   "text": "Estou, sim. Três estrelas.",
+   "key": {
+    "Três": "yellow"
+   },
+   "must": [
+    "estou",
+    "três",
+    "estrelas"
+   ],
+   "say": "Estou, sim. Três estrelas."
+  },
+  {
+   "voice": "bento",
+   "text": "Mas eu salvei a sua vida!",
+   "key": {
+    "vida": "red"
+   },
+   "must": [
+    "salvei",
+    "vida"
+   ],
+   "say": "Mas eu salvei a sua vida!"
+  },
+  {
+   "voice": "velho",
+   "text": "Salvou. Mas não sorriu.",
+   "key": {
+    "sorriu": "red"
+   },
+   "must": [
+    "salvou",
+    "sorriu"
+   ],
+   "say": "Salvou. Mas não sorriu."
+  },
+  {
+   "voice": "coruja",
+   "text": "Eu vou ler as avaliações. Com muito prazer.",
+   "key": {
+    "prazer": "yellow"
+   },
+   "must": [
+    "ler",
+    "avaliações",
+    "prazer"
+   ],
+   "say": "Eu vou ler as avaliações. Com muito prazer."
+  },
+  {
+   "voice": "coruja",
+   "text": "Uma estrela: ele me tirou do fogo, mas eu estava com frio.",
+   "key": {
+    "frio": "yellow"
+   },
+   "must": [
+    "estrela",
+    "tirou",
+    "fogo",
+    "frio"
+   ],
+   "say": "Uma estrela: ele me tirou do fogo, mas eu estava com frio."
+  },
+  {
+   "voice": "coruja",
+   "text": "Duas estrelas: o tigre olhou feio para o meu cachorro.",
+   "key": {
+    "cachorro": "red"
+   },
+   "must": [
+    "duas",
+    "tigre",
+    "olhou",
+    "cachorro"
+   ],
+   "say": "Duas estrelas: o tigre olhou feio para o meu cachorro."
+  },
+  {
+   "voice": "tigre",
+   "text": "Aquilo era um lanche de coleira.",
+   "key": {
+    "lanche": "yellow"
+   },
+   "must": [
+    "aquilo",
+    "lanche",
+    "coleira"
+   ],
+   "say": "Aquilo era um lanche de coleira."
+  },
+  {
+   "voice": "max",
+   "text": "Nota baixa, menos trabalho! Mas você é livre! Você é o seu próprio chefe!",
+   "key": {
+    "livre": "yellow"
+   },
+   "must": [
+    "nota",
+    "trabalho",
+    "livre",
+    "chefe"
+   ],
+   "say": "Nota baixa, menos trabalho! Mas você é livre! Você é o seu próprio chefe!"
+  },
+  {
+   "voice": "bento",
+   "text": "E quem decide o meu horário?",
+   "key": {},
+   "must": [
+    "quem",
+    "decide",
+    "horário"
+   ],
+   "say": "E quem decide o meu horário?"
+  },
+  {
+   "voice": "max",
+   "text": "Quem decide sou eu!",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "quem",
+    "decide",
+    "sou"
+   ],
+   "say": "Quem decide sou eu!"
+  },
+  {
+   "voice": "bento",
+   "text": "E o meu pagamento?",
+   "key": {},
+   "must": [
+    "pagamento"
+   ],
+   "say": "E o meu pagamento?"
+  },
+  {
+   "voice": "max",
+   "text": "Também sou eu! Viu só quanta liberdade?",
+   "key": {
+    "liberdade": "yellow"
+   },
+   "must": [
+    "também",
+    "quanta",
+    "liberdade"
+   ],
+   "say": "Também sou eu! Viu só quanta liberdade?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Então ele passou a salvar pessoas com balinha, água gelada e conversa sobre o tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "salvar",
+    "pessoas",
+    "gelada",
+    "tempo"
+   ],
+   "say": "Então ele passou a salvar pessoas com balinha, água gelada e conversa sobre o tempo."
+  },
+  {
+   "voice": "bento",
+   "text": "Boa noite! A senhora está caindo há muito tempo? Aceita uma balinha?",
+   "key": {
+    "balinha": "yellow"
+   },
+   "must": [
+    "noite",
+    "senhora",
+    "caindo",
+    "tempo"
+   ],
+   "say": "Boa noite! A senhora está caindo há muito tempo? Aceita uma balinha?"
+  },
+  {
+   "voice": "vizinha",
+   "text": "Eu quero cair em silêncio!",
+   "key": {
+    "silêncio": "red"
+   },
+   "must": [
+    "quero",
+    "silêncio"
+   ],
+   "say": "Eu quero cair em silêncio!"
+  },
+  {
+   "voice": "lobo",
+   "text": "Nós já fomos uma lenda. Hoje, nós subimos uma geladeira. Pela escada.",
+   "key": {
+    "lenda": "yellow",
+    "escada": "red"
+   },
+   "must": [
+    "fomos",
+    "lenda",
+    "geladeira",
+    "escada"
+   ],
+   "say": "Nós já fomos uma lenda. Hoje, nós subimos uma geladeira. Pela escada."
+  },
+  {
+   "voice": "narradora",
+   "text": "Às três da manhã, chegou mais uma chamada. Era uma senhora. Sozinha.",
+   "key": {
+    "Sozinha": "red"
+   },
+   "must": [
+    "três",
+    "manhã",
+    "chamada",
+    "senhora"
+   ],
+   "say": "Às três da manhã, chegou mais uma chamada. Era uma senhora. Sozinha."
+  },
+  {
+   "voice": "bento",
+   "text": "Dona Nanquim? O que aconteceu?",
+   "key": {},
+   "must": [
+    "dona",
+    "aconteceu"
+   ],
+   "say": "Dona Nanquim? O que aconteceu?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Nada. É que hoje ninguém passou aqui… para reclamar comigo.",
+   "key": {
+    "reclamar": "yellow"
+   },
+   "must": [
+    "nada",
+    "hoje",
+    "ninguém",
+    "reclamar"
+   ],
+   "say": "Nada. É que hoje ninguém passou aqui... para reclamar comigo."
+  },
+  {
+   "voice": "bento",
+   "text": "E a senhora me chamou pelo aplicativo?",
+   "key": {},
+   "must": [
+    "senhora",
+    "chamou",
+    "aplicativo"
+   ],
+   "say": "E a senhora me chamou pelo aplicativo?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Era isso, ou dizer que estava com saudade. Isso saiu mais barato.",
+   "key": {
+    "saudade": "red"
+   },
+   "must": [
+    "dizer",
+    "saudade",
+    "barato"
+   ],
+   "say": "Era isso, ou dizer que estava com saudade. Isso saiu mais barato.",
+   "pause": 0.6
+  },
+  {
+   "voice": "bento",
+   "text": "Mas eu ainda tenho doze chamadas.",
+   "key": {},
+   "must": [
+    "ainda",
+    "doze",
+    "chamadas"
+   ],
+   "say": "Mas eu ainda tenho doze chamadas."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Então vai, menino. Pode ir.",
+   "key": {},
+   "must": [
+    "vai",
+    "menino",
+    "pode"
+   ],
+   "say": "Então vai, menino. Pode ir.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele desligou o aplicativo. A nota caiu para zero. E o chá estava ótimo.",
+   "key": {
+    "zero": "red"
+   },
+   "must": [
+    "desligou",
+    "nota",
+    "zero",
+    "chá"
+   ],
+   "say": "Ele desligou o aplicativo. A nota caiu para zero. E o chá estava ótimo."
+  },
+  {
+   "voice": "coruja",
+   "text": "Cinco estrelas. Mas não conta para ninguém.",
+   "key": {
+    "estrelas": "yellow"
+   },
+   "must": [
+    "cinco",
+    "estrelas",
+    "conta",
+    "ninguém"
+   ],
+   "say": "Cinco estrelas. Mas não conta para ninguém."
+  },
+  {
+   "voice": "max",
+   "text": "Nota zero? Perfeito! Chega do velho! Eu apresento… o novo Bento!",
+   "key": {
+    "novo": "red"
+   },
+   "must": [
+    "nota",
+    "perfeito",
+    "chega",
+    "velho"
+   ],
+   "say": "Nota zero? Perfeito! Chega do velho! Eu apresento... o novo Bento!",
+   "pause": 0.8
+  }
+ ]
+}

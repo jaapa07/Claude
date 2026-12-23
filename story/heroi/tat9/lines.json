@@ -1,0 +1,471 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "atendente": {
+   "ref": null,
+   "pitch": 0.98,
+   "ex": 0.3
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Repartição das Coisas Vivas. Quarenta andares e um elevador… em manutenção.",
+   "key": {
+    "manutenção": "red"
+   },
+   "must": [
+    "quarenta",
+    "elevador",
+    "manutenção"
+   ],
+   "say": "A Repartição das Coisas Vivas. Quarenta andares e um elevador... em manutenção."
+  },
+  {
+   "voice": "bento",
+   "text": "Boa tarde. Eu vim buscar seis feras mágicas.",
+   "key": {
+    "mágicas": "yellow"
+   },
+   "must": [
+    "vim",
+    "buscar",
+    "feras"
+   ],
+   "say": "Boa tarde. Eu vim buscar seis feras mágicas."
+  },
+  {
+   "voice": "atendente",
+   "text": "O senhor já pegou a senha?",
+   "key": {
+    "senha": "yellow"
+   },
+   "must": [
+    "senhor",
+    "senha"
+   ],
+   "say": "O senhor já pegou a senha?"
+  },
+  {
+   "voice": "bento",
+   "text": "Peguei, sim. É a quatro milhões e doze.",
+   "key": {
+    "doze": "red"
+   },
+   "must": [
+    "milhões",
+    "doze"
+   ],
+   "say": "Peguei, sim. É a quatro milhões e doze."
+  },
+  {
+   "voice": "coruja",
+   "text": "E eles estão no número três. Que emocionante.",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "número",
+    "três"
+   ],
+   "say": "E eles estão no número três. Que emocionante."
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela fila havia gente de barba, gente com netos… e uma padaria.",
+   "key": {
+    "padaria": "yellow"
+   },
+   "must": [
+    "fila",
+    "barba",
+    "padaria"
+   ],
+   "say": "Naquela fila havia gente de barba, gente com netos... e uma padaria."
+  },
+  {
+   "voice": "velho",
+   "text": "Eu nasci nesta fila. O meu pai tinha a senha novecentos.",
+   "key": {
+    "novecentos": "yellow"
+   },
+   "must": [
+    "nasci",
+    "fila",
+    "pai",
+    "senha"
+   ],
+   "say": "Eu nasci nesta fila. O meu pai tinha a senha novecentos."
+  },
+  {
+   "voice": "bento",
+   "text": "E o seu pai foi atendido?",
+   "key": {},
+   "must": [
+    "pai",
+    "atendido"
+   ],
+   "say": "E o seu pai foi atendido?"
+  },
+  {
+   "voice": "velho",
+   "text": "Foi, sim. Mas faltava uma cópia.",
+   "key": {
+    "cópia": "red"
+   },
+   "must": [
+    "faltava",
+    "cópia"
+   ],
+   "say": "Foi, sim. Mas faltava uma cópia."
+  },
+  {
+   "voice": "nina",
+   "text": "Que história mais triste.",
+   "key": {},
+   "must": [
+    "história",
+    "triste"
+   ],
+   "say": "Que história mais triste."
+  },
+  {
+   "voice": "velho",
+   "text": "Triste é a sua, menina. Você está atrás de mim.",
+   "key": {
+    "sua": "red"
+   },
+   "must": [
+    "triste",
+    "menina",
+    "atrás"
+   ],
+   "say": "Triste é a sua, menina. Você está atrás de mim."
+  },
+  {
+   "voice": "narradora",
+   "text": "Três horas depois, a fila andou. Mas foi engano.",
+   "key": {
+    "andou": "yellow"
+   },
+   "must": [
+    "horas",
+    "fila",
+    "engano"
+   ],
+   "say": "Três horas depois, a fila andou. Mas foi engano."
+  },
+  {
+   "voice": "iris",
+   "text": "Psiu! Eu tenho um lugar lá na frente. Custa dois sanduíches.",
+   "key": {
+    "sanduíches": "yellow"
+   },
+   "must": [
+    "lugar",
+    "frente",
+    "dois"
+   ],
+   "say": "Psiu! Eu tenho um lugar lá na frente. Custa dois sanduíches."
+  },
+  {
+   "voice": "bento",
+   "text": "Você está vendendo lugar na fila?!",
+   "key": {
+    "fila": "yellow"
+   },
+   "must": [
+    "você",
+    "lugar",
+    "fila"
+   ],
+   "say": "Você está vendendo lugar na fila?"
+  },
+  {
+   "voice": "iris",
+   "text": "Eu era espiã. Foi um passo para trás, mas aqui tem plano de saúde.",
+   "key": {
+    "saúde": "yellow"
+   },
+   "must": [
+    "espiã",
+    "passo",
+    "saúde"
+   ],
+   "say": "Eu era espiã. Foi um passo para trás, mas aqui tem plano de saúde."
+  },
+  {
+   "voice": "bento",
+   "text": "Mas isso é furar fila!",
+   "key": {
+    "furar": "red"
+   },
+   "must": [
+    "furar",
+    "fila"
+   ],
+   "say": "Mas isso é furar fila!"
+  },
+  {
+   "voice": "iris",
+   "text": "Não, querido. Isso é consultoria.",
+   "key": {
+    "consultoria": "yellow"
+   },
+   "must": [
+    "querido",
+    "consultoria"
+   ],
+   "say": "Não, querido. Isso é consultoria."
+  },
+  {
+   "voice": "narradora",
+   "text": "E no guichê número três estava ele. O tigre. De crachá.",
+   "key": {
+    "crachá": "yellow"
+   },
+   "must": [
+    "guichê",
+    "tigre",
+    "crachá"
+   ],
+   "say": "E no guichê número três estava ele. O tigre. De crachá."
+  },
+  {
+   "voice": "tigre",
+   "text": "Próximo! Diga o nome, a espécie e o motivo da mordida.",
+   "key": {
+    "mordida": "red"
+   },
+   "must": [
+    "próximo",
+    "nome",
+    "motivo"
+   ],
+   "say": "Próximo! Diga o nome, a espécie e o motivo da mordida."
+  },
+  {
+   "voice": "bento",
+   "text": "Tigre, sou eu! Eu vim te buscar!",
+   "key": {},
+   "must": [
+    "tigre",
+    "buscar"
+   ],
+   "say": "Tigre, sou eu! Eu vim te buscar!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Me tira daqui. O vale-refeição só funciona em um lugar. E esse lugar fechou.",
+   "key": {
+    "fechou": "red"
+   },
+   "must": [
+    "tira",
+    "lugar",
+    "fechou"
+   ],
+   "say": "Me tira daqui. O vale-refeição só funciona em um lugar. E esse lugar fechou."
+  },
+  {
+   "voice": "bento",
+   "text": "Moça, eu vim levar esse tigre.",
+   "key": {},
+   "must": [
+    "moça",
+    "levar",
+    "tigre"
+   ],
+   "say": "Moça, eu vim levar esse tigre."
+  },
+  {
+   "voice": "atendente",
+   "text": "Precisa provar que o tigre é seu. Ele tem o seu sobrenome?",
+   "key": {
+    "sobrenome": "yellow"
+   },
+   "must": [
+    "provar",
+    "tigre",
+    "sobrenome"
+   ],
+   "say": "Precisa provar que o tigre é seu. Ele tem o seu sobrenome?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Diz que é um gato. Gato não precisa de formulário.",
+   "key": {
+    "formulário": "yellow"
+   },
+   "must": [
+    "gato",
+    "precisa",
+    "formulário"
+   ],
+   "say": "Diz que é um gato. Gato não precisa de formulário."
+  },
+  {
+   "voice": "bento",
+   "text": "Moça, isso aí é um gato.",
+   "key": {
+    "gato": "yellow"
+   },
+   "must": [
+    "moça",
+    "gato"
+   ],
+   "say": "Moça, isso aí é um gato."
+  },
+  {
+   "voice": "atendente",
+   "text": "Esse gato tem dois metros.",
+   "key": {
+    "dois": "red"
+   },
+   "must": [
+    "gato",
+    "metros"
+   ],
+   "say": "Esse gato tem dois metros."
+  },
+  {
+   "voice": "bento",
+   "text": "É que ele come muito.",
+   "key": {},
+   "must": [
+    "come",
+    "muito"
+   ],
+   "say": "É que ele come muito."
+  },
+  {
+   "voice": "atendente",
+   "text": "Se é gato, então ele faz miau.",
+   "key": {
+    "miau": "yellow"
+   },
+   "must": [
+    "gato",
+    "miau"
+   ],
+   "say": "Se é gato, então ele faz miau."
+  },
+  {
+   "voice": "narradora",
+   "text": "O rei das feras olhou para o céu. E engoliu três mil anos de orgulho.",
+   "key": {
+    "orgulho": "red"
+   },
+   "must": [
+    "rei",
+    "feras",
+    "orgulho"
+   ],
+   "say": "O rei das feras olhou para o céu. E engoliu três mil anos de orgulho.",
+   "pause": 0.5
+  },
+  {
+   "voice": "tigre",
+   "text": "Está bem. Miau.",
+   "key": {
+    "Miau": "yellow"
+   },
+   "must": [
+    "bem",
+    "miau"
+   ],
+   "say": "Está bem. Miau.",
+   "pause": 0.5
+  },
+  {
+   "voice": "atendente",
+   "text": "Liberado! Próximo!",
+   "key": {},
+   "must": [
+    "liberado",
+    "próximo"
+   ],
+   "say": "Liberado! Próximo!"
+  },
+  {
+   "voice": "tigre",
+   "text": "Se você contar isso para alguém… eu te como.",
+   "key": {
+    "como": "red"
+   },
+   "must": [
+    "contar",
+    "alguém"
+   ],
+   "say": "Se você contar isso para alguém... eu te como."
+  },
+  {
+   "voice": "bento",
+   "text": "Um já foi. Agora faltam cinco.",
+   "key": {
+    "cinco": "yellow"
+   },
+   "must": [
+    "agora",
+    "faltam",
+    "cinco"
+   ],
+   "say": "Um já foi. Agora faltam cinco."
+  },
+  {
+   "voice": "narradora",
+   "text": "E o homem da fila? Finalmente foi chamado. Bem na hora do almoço.",
+   "key": {
+    "almoço": "red"
+   },
+   "must": [
+    "homem",
+    "fila",
+    "chamado",
+    "almoço"
+   ],
+   "say": "E o homem da fila? Finalmente foi chamado. Bem na hora do almoço.",
+   "pause": 0.6
+  }
+ ]
+}

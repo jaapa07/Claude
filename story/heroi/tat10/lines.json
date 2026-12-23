@@ -1,0 +1,432 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "andorinha": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.9
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "atendente": {
+   "ref": null,
+   "pitch": 0.98,
+   "ex": 0.3
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Para achar a andorinha, bastava ir até o guichê sete.",
+   "key": {
+    "sete": "yellow"
+   },
+   "must": [
+    "andorinha",
+    "guichê",
+    "sete"
+   ],
+   "say": "Para achar a andorinha, bastava ir até o guichê sete."
+  },
+  {
+   "voice": "atendente",
+   "text": "Aqui é o guichê sete. Mas andorinha é no guichê doze.",
+   "key": {
+    "doze": "yellow"
+   },
+   "must": [
+    "guichê",
+    "andorinha",
+    "doze"
+   ],
+   "say": "Aqui é o guichê sete. Mas andorinha é no guichê doze."
+  },
+  {
+   "voice": "atendente",
+   "text": "No doze é só pato. Andorinha é no guichê quarenta.",
+   "key": {
+    "quarenta": "red"
+   },
+   "must": [
+    "doze",
+    "andorinha",
+    "quarenta"
+   ],
+   "say": "No doze é só pato. Andorinha é no guichê quarenta."
+  },
+  {
+   "voice": "atendente",
+   "text": "O quarenta fechou. Agora tudo é no sete.",
+   "key": {
+    "sete": "yellow"
+   },
+   "must": [
+    "quarenta",
+    "fechou",
+    "sete"
+   ],
+   "say": "O quarenta fechou. Agora tudo é no sete."
+  },
+  {
+   "voice": "bento",
+   "text": "Mas eu comecei no sete!",
+   "key": {
+    "comecei": "red"
+   },
+   "must": [
+    "comecei",
+    "sete"
+   ],
+   "say": "Mas eu comecei no sete!"
+  },
+  {
+   "voice": "atendente",
+   "text": "Então o senhor já conhece o caminho.",
+   "key": {
+    "caminho": "yellow"
+   },
+   "must": [
+    "senhor",
+    "conhece",
+    "caminho"
+   ],
+   "say": "Então o senhor já conhece o caminho."
+  },
+  {
+   "voice": "coruja",
+   "text": "Que fascinante. É um círculo. Os antigos usavam isso como tortura.",
+   "key": {
+    "tortura": "red"
+   },
+   "must": [
+    "círculo",
+    "antigos",
+    "tortura"
+   ],
+   "say": "Que fascinante. É um círculo. Os antigos usavam isso como tortura."
+  },
+  {
+   "voice": "bento",
+   "text": "Vocês são todas a mesma pessoa?",
+   "key": {},
+   "must": [
+    "todas",
+    "mesma",
+    "pessoa"
+   ],
+   "say": "Vocês são todas a mesma pessoa?"
+  },
+  {
+   "voice": "atendente",
+   "text": "Não, senhor. Nós somos uma equipe.",
+   "key": {
+    "equipe": "yellow"
+   },
+   "must": [
+    "senhor",
+    "equipe"
+   ],
+   "say": "Não, senhor. Nós somos uma equipe."
+  },
+  {
+   "voice": "narradora",
+   "text": "De repente, um raio azul passou. Depois passou de novo. E de novo.",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "raio",
+    "azul",
+    "passou"
+   ],
+   "say": "De repente, um raio azul passou. Depois passou de novo. E de novo."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Oi, oi! Não posso falar! Tenho oitocentas entregas, dois prazos e uma gastrite!",
+   "key": {
+    "gastrite": "red"
+   },
+   "must": [
+    "posso",
+    "entregas",
+    "prazos"
+   ],
+   "say": "Oi, oi! Não posso falar! Tenho oitocentas entregas, dois prazos e uma gastrite!"
+  },
+  {
+   "voice": "nina",
+   "text": "Ela virou mensageira!",
+   "key": {
+    "mensageira": "yellow"
+   },
+   "must": [
+    "virou",
+    "mensageira"
+   ],
+   "say": "Ela virou mensageira!"
+  },
+  {
+   "voice": "andorinha",
+   "text": "Eles me promoveram! O trabalho dobrou e o salário é gratidão!",
+   "key": {
+    "gratidão": "yellow"
+   },
+   "must": [
+    "trabalho",
+    "salário",
+    "gratidão"
+   ],
+   "say": "Eles me promoveram! O trabalho dobrou e o salário é gratidão!"
+  },
+  {
+   "voice": "bento",
+   "text": "Vem para casa, andorinha.",
+   "key": {},
+   "must": [
+    "casa",
+    "andorinha"
+   ],
+   "say": "Vem para casa, andorinha."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Não dá! Eu sou a funcionária do mês! Eu ganhei uma caneca! Vazia!",
+   "key": {
+    "Vazia": "red"
+   },
+   "must": [
+    "funcionária",
+    "mês",
+    "caneca"
+   ],
+   "say": "Não dá! Eu sou a funcionária do mês! Eu ganhei uma caneca! Vazia!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Ela confundiu ser útil com ser usada. Acontece com os melhores.",
+   "key": {
+    "usada": "red"
+   },
+   "must": [
+    "útil",
+    "usada",
+    "melhores"
+   ],
+   "say": "Ela confundiu ser útil com ser usada. Acontece com os melhores."
+  },
+  {
+   "voice": "bento",
+   "text": "E quando foi a sua última folga?",
+   "key": {
+    "folga": "yellow"
+   },
+   "must": [
+    "quando",
+    "última",
+    "folga"
+   ],
+   "say": "E quando foi a sua última folga?"
+  },
+  {
+   "voice": "andorinha",
+   "text": "Folga? O que é uma folga?",
+   "key": {},
+   "must": [
+    "folga"
+   ],
+   "say": "Folga? O que é uma folga?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, pela primeira vez na vida, a andorinha ficou em silêncio.",
+   "key": {
+    "silêncio": "red"
+   },
+   "must": [
+    "primeira",
+    "vida",
+    "silêncio"
+   ],
+   "say": "E, pela primeira vez na vida, a andorinha ficou em silêncio.",
+   "pause": 0.7
+  },
+  {
+   "voice": "bento",
+   "text": "Moça, o que precisa para soltar ela?",
+   "key": {},
+   "must": [
+    "moça",
+    "precisa",
+    "soltar"
+   ],
+   "say": "Moça, o que precisa para soltar ela?"
+  },
+  {
+   "voice": "atendente",
+   "text": "Do formulário azul, que se pede com o amarelo. E o amarelo só sai com o azul.",
+   "key": {
+    "azul": "yellow",
+    "amarelo": "yellow"
+   },
+   "must": [
+    "formulário",
+    "azul",
+    "amarelo"
+   ],
+   "say": "Do formulário azul, que se pede com o amarelo. E o amarelo só sai com o azul."
+  },
+  {
+   "voice": "nina",
+   "text": "Moça, me empresta o seu lápis?",
+   "key": {},
+   "must": [
+    "moça",
+    "empresta",
+    "lápis"
+   ],
+   "say": "Moça, me empresta o seu lápis?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E a Nina pintou o formulário amarelo… de azul.",
+   "key": {
+    "azul": "yellow"
+   },
+   "must": [
+    "pintou",
+    "formulário",
+    "amarelo",
+    "azul"
+   ],
+   "say": "E a Nina pintou o formulário amarelo... de azul."
+  },
+  {
+   "voice": "atendente",
+   "text": "Isso aqui está muito errado.",
+   "key": {
+    "errado": "red"
+   },
+   "must": [
+    "muito",
+    "errado"
+   ],
+   "say": "Isso aqui está muito errado."
+  },
+  {
+   "voice": "nina",
+   "text": "Mas está na cor certa, no papel certo e no guichê certo.",
+   "key": {
+    "certo": "yellow"
+   },
+   "must": [
+    "cor",
+    "papel",
+    "guichê"
+   ],
+   "say": "Mas está na cor certa, no papel certo e no guichê certo."
+  },
+  {
+   "voice": "atendente",
+   "text": "São quarenta anos de serviço. E ninguém nunca pensou nisso.",
+   "key": {
+    "pensou": "red"
+   },
+   "must": [
+    "quarenta",
+    "serviço",
+    "pensou"
+   ],
+   "say": "São quarenta anos de serviço. E ninguém nunca pensou nisso."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Estou livre! E agora? Qual é a meta? Quem me avalia?",
+   "key": {
+    "livre": "yellow"
+   },
+   "must": [
+    "livre",
+    "agora",
+    "meta"
+   ],
+   "say": "Estou livre! E agora? Qual é a meta? Quem me avalia?"
+  },
+  {
+   "voice": "bento",
+   "text": "Agora você só precisa dormir.",
+   "key": {
+    "dormir": "yellow"
+   },
+   "must": [
+    "agora",
+    "precisa",
+    "dormir"
+   ],
+   "say": "Agora você só precisa dormir."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela dormiu em um segundo. Recorde da categoria.",
+   "key": {
+    "categoria": "yellow"
+   },
+   "must": [
+    "dormiu",
+    "segundo",
+    "recorde"
+   ],
+   "say": "Ela dormiu em um segundo. Recorde da categoria."
+  },
+  {
+   "voice": "coruja",
+   "text": "Que lindo. E sabe onde está a tartaruga? Numa reunião.",
+   "key": {
+    "reunião": "red"
+   },
+   "must": [
+    "lindo",
+    "tartaruga",
+    "reunião"
+   ],
+   "say": "Que lindo. E sabe onde está a tartaruga? Numa reunião."
+  },
+  {
+   "voice": "narradora",
+   "text": "Uma reunião que ia ser rapidinha. E começou faz… três anos.",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "reunião",
+    "começou",
+    "anos"
+   ],
+   "say": "Uma reunião que ia ser rapidinha. E começou faz... três anos.",
+   "pause": 0.6
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "lobo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.5
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "vizinha": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Existe um lugar onde nem os lobos têm coragem de uivar depois das dez.",
+   "key": {
+    "dez": "red"
+   },
+   "must": [
+    "lugar",
+    "lobos",
+    "coragem"
+   ],
+   "say": "Existe um lugar onde nem os lobos têm coragem de uivar depois das dez."
+  },
+  {
+   "voice": "bento",
+   "text": "Lobo! Eles te botaram de porteiro?",
+   "key": {
+    "porteiro": "yellow"
+   },
+   "must": [
+    "lobo",
+    "porteiro"
+   ],
+   "say": "Lobo! Eles te botaram de porteiro?"
+  },
+  {
+   "voice": "lobo",
+   "text": "Pior, muito pior. Eu virei o síndico.",
+   "key": {
+    "síndico": "red"
+   },
+   "must": [
+    "pior",
+    "virei"
+   ],
+   "say": "Pior, muito pior. Eu virei o síndico."
+  },
+  {
+   "voice": "lobo",
+   "text": "Eu já liderei cem lobos na neve. Aqui são doze apartamentos. E eu tenho medo.",
+   "key": {
+    "medo": "yellow"
+   },
+   "must": [
+    "lobos",
+    "neve",
+    "apartamentos",
+    "medo"
+   ],
+   "say": "Eu já liderei cem lobos na neve. Aqui são doze apartamentos. E eu tenho medo."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Seu Lobo! O vizinho de cima está respirando muito alto!",
+   "key": {
+    "respirando": "red"
+   },
+   "must": [
+    "vizinho",
+    "cima",
+    "alto"
+   ],
+   "say": "Seu Lobo! O vizinho de cima está respirando muito alto!"
+  },
+  {
+   "voice": "lobo",
+   "text": "É assim toda noite. Toda santa noite.",
+   "key": {},
+   "must": [
+    "toda",
+    "santa",
+    "noite"
+   ],
+   "say": "É assim toda noite. Toda santa noite."
+  },
+  {
+   "voice": "narradora",
+   "text": "Para levar o lobo embora, só com votação. Em plena assembleia.",
+   "key": {
+    "assembleia": "yellow"
+   },
+   "must": [
+    "levar",
+    "lobo",
+    "assembleia"
+   ],
+   "say": "Para levar o lobo embora, só com votação. Em plena assembleia."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Primeiro assunto! Quem deixou um bigode no elevador?",
+   "key": {
+    "bigode": "red"
+   },
+   "must": [
+    "primeiro",
+    "assunto",
+    "elevador"
+   ],
+   "say": "Primeiro assunto! Quem deixou um bigode no elevador?"
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu voto contra! Contra o que mesmo?",
+   "key": {},
+   "must": [
+    "voto",
+    "contra",
+    "mesmo"
+   ],
+   "say": "Eu voto contra! Contra o que mesmo?"
+  },
+  {
+   "voice": "vizinha",
+   "text": "Segundo assunto! A piscina! Quem usa não paga, e quem paga não usa!",
+   "key": {
+    "piscina": "yellow"
+   },
+   "must": [
+    "segundo",
+    "piscina",
+    "paga"
+   ],
+   "say": "Segundo assunto! A piscina! Quem usa não paga, e quem paga não usa!"
+  },
+  {
+   "voice": "bento",
+   "text": "Mas este prédio não tem piscina.",
+   "key": {},
+   "must": [
+    "prédio",
+    "piscina"
+   ],
+   "say": "Mas este prédio não tem piscina."
+  },
+  {
+   "voice": "vizinha",
+   "text": "É por isso que a taxa é extra!",
+   "key": {
+    "extra": "yellow"
+   },
+   "must": [
+    "taxa",
+    "extra"
+   ],
+   "say": "É por isso que a taxa é extra!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Eu já vi impérios caírem com mais educação.",
+   "key": {
+    "educação": "red"
+   },
+   "must": [
+    "impérios",
+    "educação"
+   ],
+   "say": "Eu já vi impérios caírem com mais educação."
+  },
+  {
+   "voice": "nina",
+   "text": "E quem é aquele moço dormindo?",
+   "key": {},
+   "must": [
+    "moço",
+    "dormindo"
+   ],
+   "say": "E quem é aquele moço dormindo?"
+  },
+  {
+   "voice": "lobo",
+   "text": "É o voto que desempata. Ele não acorda. Já faz nove anos.",
+   "key": {
+    "nove": "yellow"
+   },
+   "must": [
+    "voto",
+    "acorda",
+    "anos"
+   ],
+   "say": "É o voto que desempata. Ele não acorda. Já faz nove anos."
+  },
+  {
+   "voice": "bento",
+   "text": "Quem vota para o lobo ir embora?",
+   "key": {},
+   "must": [
+    "vota",
+    "lobo",
+    "embora"
+   ],
+   "say": "Quem vota para o lobo ir embora?"
+  },
+  {
+   "voice": "vizinha",
+   "text": "Depende! Se ele for, quem vai ouvir a gente reclamar?",
+   "key": {
+    "ouvir": "red"
+   },
+   "must": [
+    "depende",
+    "ouvir",
+    "reclamar"
+   ],
+   "say": "Depende! Se ele for, quem vai ouvir a gente reclamar?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E foi aí que ele entendeu. Eles não queriam solução. Eles queriam plateia.",
+   "key": {
+    "plateia": "yellow"
+   },
+   "must": [
+    "entendeu",
+    "solução",
+    "plateia"
+   ],
+   "say": "E foi aí que ele entendeu. Eles não queriam solução. Eles queriam plateia."
+  },
+  {
+   "voice": "bento",
+   "text": "Então eu fico no lugar dele. Eu carrego piano de madrugada.",
+   "key": {
+    "piano": "yellow"
+   },
+   "must": [
+    "fico",
+    "lugar",
+    "piano",
+    "madrugada"
+   ],
+   "say": "Então eu fico no lugar dele. Eu carrego piano de madrugada."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Um piano?! De madrugada?!",
+   "key": {
+    "madrugada": "red"
+   },
+   "must": [
+    "piano",
+    "madrugada"
+   ],
+   "say": "Um piano? De madrugada?"
+  },
+  {
+   "voice": "bento",
+   "text": "E a minha irmã está aprendendo a tocar flauta.",
+   "key": {
+    "flauta": "yellow"
+   },
+   "must": [
+    "irmã",
+    "aprendendo",
+    "flauta"
+   ],
+   "say": "E a minha irmã está aprendendo a tocar flauta."
+  },
+  {
+   "voice": "nina",
+   "text": "Eu só sei uma música! Mas eu toco ela muito!",
+   "key": {
+    "muito": "red"
+   },
+   "must": [
+    "música",
+    "toco",
+    "muito"
+   ],
+   "say": "Eu só sei uma música! Mas eu toco ela muito!"
+  },
+  {
+   "voice": "vizinha",
+   "text": "Leva! Leva o lobo, leva a cadeira e leva o síndico!",
+   "key": {
+    "síndico": "red"
+   },
+   "must": [
+    "leva",
+    "lobo",
+    "cadeira"
+   ],
+   "say": "Leva! Leva o lobo, leva a cadeira e leva o síndico!"
+  },
+  {
+   "voice": "lobo",
+   "text": "Mas eu sou o síndico.",
+   "key": {},
+   "must": [
+    "sou",
+    "síndico"
+   ],
+   "say": "Mas eu sou o síndico."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Então leva ele duas vezes!",
+   "key": {
+    "duas": "yellow"
+   },
+   "must": [
+    "leva",
+    "duas",
+    "vezes"
+   ],
+   "say": "Então leva ele duas vezes!"
+  },
+  {
+   "voice": "bento",
+   "text": "Uivo… do Lobo!",
+   "key": {
+    "Lobo": "yellow"
+   },
+   "must": [
+    "uivo",
+    "lobo"
+   ],
+   "say": "Uivo... do Lobo!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "A matilha inteira uivou. Eram dez horas… e um minuto.",
+   "key": {
+    "um": "yellow"
+   },
+   "must": [
+    "matilha",
+    "dez",
+    "minuto"
+   ],
+   "say": "A matilha inteira uivou. Eram dez horas... e um minuto."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Isso vai dar multa!",
+   "key": {
+    "multa": "red"
+   },
+   "must": [
+    "vai",
+    "multa"
+   ],
+   "say": "Isso vai dar multa!"
+  },
+  {
+   "voice": "lobo",
+   "text": "Pela primeira vez na vida… eu pago feliz.",
+   "key": {
+    "feliz": "yellow"
+   },
+   "must": [
+    "primeira",
+    "vida",
+    "pago",
+    "feliz"
+   ],
+   "say": "Pela primeira vez na vida... eu pago feliz."
+  },
+  {
+   "voice": "coruja",
+   "text": "Faltam dois. E trago uma novidade. No sistema, você morreu.",
+   "key": {
+    "morreu": "red"
+   },
+   "must": [
+    "faltam",
+    "novidade",
+    "sistema"
+   ],
+   "say": "Faltam dois. E trago uma novidade. No sistema, você morreu."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu… o quê?!",
+   "key": {},
+   "must": [
+    "quê"
+   ],
+   "say": "Eu... o quê?",
+   "pause": 0.7
+  }
+ ]
+}

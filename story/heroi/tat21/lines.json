@@ -1,0 +1,536 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "borrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.55
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "carimbo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "vizinha": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.85
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  },
+  "bento2": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.0,
+   "ex": 0.25
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O homem com mais medo de agulha do mundo… estava segurando uma. E ela tremia mais do que ele.",
+   "key": {
+    "tremia": "yellow"
+   },
+   "must": [
+    "homem",
+    "medo",
+    "agulha",
+    "tremia"
+   ],
+   "say": "O homem com mais medo de agulha do mundo... estava segurando uma. E ela tremia mais do que ele."
+  },
+  {
+   "voice": "bento",
+   "text": "Mas eu não sei fazer isso!",
+   "key": {},
+   "must": [
+    "sei",
+    "fazer"
+   ],
+   "say": "Mas eu não sei fazer isso!"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Ninguém sabe. A gente faz… e depois finge que sabia.",
+   "key": {
+    "finge": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "gente",
+    "depois",
+    "finge"
+   ],
+   "say": "Ninguém sabe. A gente faz... e depois finge que sabia."
+  },
+  {
+   "voice": "coruja",
+   "text": "O plano é este. Só uma marca de verdade derruba uma marca de mentira.",
+   "key": {
+    "verdade": "yellow"
+   },
+   "must": [
+    "plano",
+    "marca",
+    "verdade",
+    "mentira"
+   ],
+   "say": "O plano é este. Só uma marca de verdade derruba uma marca de mentira."
+  },
+  {
+   "voice": "bento",
+   "text": "E vai doer neles?",
+   "key": {},
+   "must": [
+    "vai",
+    "doer"
+   ],
+   "say": "E vai doer neles?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Vai. É assim que a gente sabe que é nosso.",
+   "key": {
+    "nosso": "yellow"
+   },
+   "must": [
+    "assim",
+    "gente",
+    "sabe",
+    "nosso"
+   ],
+   "say": "Vai. É assim que a gente sabe que é nosso."
+  },
+  {
+   "voice": "narradora",
+   "text": "A primeira foi a vizinha. Ela pediu o rosto do falecido marido.",
+   "key": {
+    "marido": "red"
+   },
+   "must": [
+    "primeira",
+    "vizinha",
+    "rosto",
+    "marido"
+   ],
+   "say": "A primeira foi a vizinha. Ela pediu o rosto do falecido marido."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Mas faz ele bem calado!",
+   "key": {
+    "calado": "yellow"
+   },
+   "must": [
+    "faz",
+    "bem",
+    "calado"
+   ],
+   "say": "Mas faz ele bem calado!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O adesivo caiu. O sorriso falso também. E ela voltou… a reclamar.",
+   "key": {
+    "reclamar": "red"
+   },
+   "must": [
+    "adesivo",
+    "sorriso",
+    "falso",
+    "reclamar"
+   ],
+   "say": "O adesivo caiu. O sorriso falso também. E ela voltou... a reclamar."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Ficou todo torto!",
+   "key": {
+    "torto": "red"
+   },
+   "must": [
+    "ficou",
+    "todo",
+    "torto"
+   ],
+   "say": "Ficou todo torto!"
+  },
+  {
+   "voice": "bento",
+   "text": "Ela está curada!",
+   "key": {
+    "curada": "yellow"
+   },
+   "must": [
+    "ela",
+    "curada"
+   ],
+   "say": "Ela está curada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Um por um, a vila inteira fez fila. Desta vez, por vontade própria.",
+   "key": {
+    "vontade": "yellow"
+   },
+   "must": [
+    "vila",
+    "fila",
+    "vontade",
+    "própria"
+   ],
+   "say": "Um por um, a vila inteira fez fila. Desta vez, por vontade própria."
+  },
+  {
+   "voice": "velho",
+   "text": "Isso aqui é uma fila? Ai, que saudade!",
+   "key": {
+    "saudade": "yellow"
+   },
+   "must": [
+    "isso",
+    "fila",
+    "saudade"
+   ],
+   "say": "Isso aqui é uma fila? Ai, que saudade!"
+  },
+  {
+   "voice": "bento2",
+   "text": "Parem. O cliente não pode sentir.",
+   "key": {
+    "sentir": "red"
+   },
+   "must": [
+    "parem",
+    "cliente",
+    "sentir"
+   ],
+   "say": "Parem. O cliente não pode sentir."
+  },
+  {
+   "voice": "bento",
+   "text": "E você? Nunca sentiu nada?",
+   "key": {},
+   "must": [
+    "você",
+    "nunca",
+    "sentiu",
+    "nada"
+   ],
+   "say": "E você? Nunca sentiu nada?"
+  },
+  {
+   "voice": "nina",
+   "text": "Me dá a sua mão. É só uma galinha.",
+   "key": {
+    "galinha": "yellow"
+   },
+   "must": [
+    "sua",
+    "mão",
+    "galinha"
+   ],
+   "say": "Me dá a sua mão. É só uma galinha.",
+   "pause": 0.6
+  },
+  {
+   "voice": "bento2",
+   "text": "Ai. Isso… doeu.",
+   "key": {
+    "doeu": "yellow"
+   },
+   "must": [
+    "isso",
+    "doeu"
+   ],
+   "say": "Ai. Isso... doeu."
+  },
+  {
+   "voice": "bento2",
+   "text": "Doeu de verdade. Que… legal.",
+   "key": {
+    "legal": "yellow"
+   },
+   "must": [
+    "doeu",
+    "verdade",
+    "legal"
+   ],
+   "say": "Doeu de verdade. Que... legal."
+  },
+  {
+   "voice": "max",
+   "text": "O meu produto está chorando! Isso não tem conserto!",
+   "key": {
+    "chorando": "red"
+   },
+   "must": [
+    "produto",
+    "chorando",
+    "conserto"
+   ],
+   "say": "O meu produto está chorando! Isso não tem conserto!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E o novo Bento puxou uma pontinha do chefe. E o chefe… descolou.",
+   "key": {
+    "descolou": "yellow"
+   },
+   "must": [
+    "novo",
+    "puxou",
+    "chefe"
+   ],
+   "say": "E o novo Bento puxou uma pontinha do chefe. E o chefe... descolou."
+  },
+  {
+   "voice": "bento",
+   "text": "Você também é um adesivo.",
+   "key": {},
+   "must": [
+    "você",
+    "também",
+    "adesivo"
+   ],
+   "say": "Você também é um adesivo."
+  },
+  {
+   "voice": "max",
+   "text": "Eu era só a embalagem. Venderam o desenho. E eu fiquei… sorrindo.",
+   "key": {
+    "embalagem": "red"
+   },
+   "must": [
+    "embalagem",
+    "venderam",
+    "desenho",
+    "fiquei"
+   ],
+   "say": "Eu era só a embalagem. Venderam o desenho. E eu fiquei... sorrindo."
+  },
+  {
+   "voice": "max",
+   "text": "Se eu parar de vender, eu fico em branco.",
+   "key": {
+    "branco": "red"
+   },
+   "must": [
+    "parar",
+    "vender",
+    "fico",
+    "branco"
+   ],
+   "say": "Se eu parar de vender, eu fico em branco."
+  },
+  {
+   "voice": "bento",
+   "text": "Em branco é bom. Dá para desenhar.",
+   "key": {
+    "desenhar": "yellow"
+   },
+   "must": [
+    "branco",
+    "bom",
+    "desenhar"
+   ],
+   "say": "Em branco é bom. Dá para desenhar."
+  },
+  {
+   "voice": "max",
+   "text": "E vai doer muito?",
+   "key": {},
+   "must": [
+    "vai",
+    "doer",
+    "muito"
+   ],
+   "say": "E vai doer muito?"
+  },
+  {
+   "voice": "bento",
+   "text": "Vai. Eu também tenho medo. Segura a minha mão.",
+   "key": {
+    "medo": "yellow"
+   },
+   "must": [
+    "também",
+    "medo",
+    "segura",
+    "mão"
+   ],
+   "say": "Vai. Eu também tenho medo. Segura a minha mão.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E o homem que não podia nem ver uma agulha… fez a sua primeira tatuagem.",
+   "key": {
+    "tatuagem": "yellow"
+   },
+   "must": [
+    "homem",
+    "podia",
+    "agulha",
+    "primeira"
+   ],
+   "say": "E o homem que não podia nem ver uma agulha... fez a sua primeira tatuagem.",
+   "pause": 0.5
+  },
+  {
+   "voice": "max",
+   "text": "Isso aqui é uma galinha?",
+   "key": {
+    "galinha": "yellow"
+   },
+   "must": [
+    "isso",
+    "aqui",
+    "galinha"
+   ],
+   "say": "Isso aqui é uma galinha?"
+  },
+  {
+   "voice": "nina",
+   "text": "Não! É uma fênix!",
+   "key": {
+    "fênix": "red"
+   },
+   "must": [
+    "fênix"
+   ],
+   "say": "Não! É uma fênix!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Ficou horrível. Ficou… perfeito.",
+   "key": {
+    "perfeito": "yellow"
+   },
+   "must": [
+    "ficou",
+    "horrível",
+    "perfeito"
+   ],
+   "say": "Ficou horrível. Ficou... perfeito."
+  },
+  {
+   "voice": "narradora",
+   "text": "A loja fechou. A padaria reabriu. E a vaca… também quis uma.",
+   "key": {},
+   "must": [
+    "loja",
+    "padaria",
+    "vaca",
+    "quis"
+   ],
+   "say": "A loja fechou. A padaria reabriu. E a vaca... também quis uma."
+  },
+  {
+   "voice": "nanquim",
+   "text": "O estúdio agora é seu. Eu vou tirar férias.",
+   "key": {
+    "seu": "yellow"
+   },
+   "must": [
+    "estúdio",
+    "agora",
+    "seu",
+    "férias"
+   ],
+   "say": "O estúdio agora é seu. Eu vou tirar férias."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Eu tenho um formulário para isso!",
+   "key": {
+    "formulário": "yellow"
+   },
+   "must": [
+    "tenho",
+    "formulário",
+    "isso"
+   ],
+   "say": "Eu tenho um formulário para isso!"
+  },
+  {
+   "voice": "bento",
+   "text": "Próximo! Quem aqui está com medo?",
+   "key": {
+    "medo": "red"
+   },
+   "must": [
+    "próximo",
+    "quem",
+    "medo"
+   ],
+   "say": "Próximo! Quem aqui está com medo?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo levantou a mão. Ele também.",
+   "key": {
+    "também": "yellow"
+   },
+   "must": [
+    "mundo",
+    "levantou",
+    "mão"
+   ],
+   "say": "Todo mundo levantou a mão. Ele também.",
+   "pause": 0.7
+  },
+  {
+   "voice": "borrao",
+   "text": "E eu? Eu vou continuar no avental?",
+   "key": {
+    "avental": "red"
+   },
+   "must": [
+    "vou",
+    "continuar",
+    "avental"
+   ],
+   "say": "E eu? Eu vou continuar no avental?",
+   "pause": 0.6
+  }
+ ]
+}

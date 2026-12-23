@@ -1,0 +1,421 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "carimbo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Anteriormente: um homem com pavor de agulha salvou o mundo. E ninguém pagou.",
+   "key": {
+    "pagou": "yellow"
+   },
+   "must": [
+    "homem",
+    "mundo",
+    "ninguém"
+   ],
+   "say": "Anteriormente: um homem com pavor de agulha salvou o mundo. E ninguém pagou."
+  },
+  {
+   "voice": "narradora",
+   "text": "E nas costas da Dona Nanquim, a oitava marca abriu os olhos.",
+   "key": {
+    "oitava": "yellow"
+   },
+   "must": [
+    "costas",
+    "marca",
+    "olhos"
+   ],
+   "say": "E nas costas da Dona Nanquim, a oitava marca abriu os olhos.",
+   "pause": 0.4
+  },
+  {
+   "voice": "coruja",
+   "text": "Finalmente! Trezentos anos olhando para um sutiã!",
+   "key": {
+    "sutiã": "red"
+   },
+   "must": [
+    "finalmente",
+    "anos"
+   ],
+   "say": "Finalmente! Trezentos anos olhando para um sutiã!"
+  },
+  {
+   "voice": "bento",
+   "text": "A senhora tem uma coruja nas costas?!",
+   "key": {
+    "coruja": "yellow"
+   },
+   "must": [
+    "senhora",
+    "coruja",
+    "costas"
+   ],
+   "say": "A senhora tem uma coruja nas costas?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Tenho. É a marca da sabedoria. Eu nunca uso.",
+   "key": {
+    "sabedoria": "yellow"
+   },
+   "must": [
+    "marca",
+    "sabedoria",
+    "nunca"
+   ],
+   "say": "Tenho. É a marca da sabedoria. Eu nunca uso."
+  },
+  {
+   "voice": "bento",
+   "text": "E por que a senhora nunca usa?",
+   "key": {},
+   "must": [
+    "senhora",
+    "usa"
+   ],
+   "say": "E por que a senhora nunca usa?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Porque eu digo a verdade. Por exemplo: esse colete, com essa barriga? Não.",
+   "key": {
+    "barriga": "red"
+   },
+   "must": [
+    "verdade",
+    "exemplo",
+    "barriga"
+   ],
+   "say": "Porque eu digo a verdade. Por exemplo: esse colete, com essa barriga? Não."
+  },
+  {
+   "voice": "bento",
+   "text": "Ela é sempre assim?",
+   "key": {},
+   "must": [
+    "sempre",
+    "assim"
+   ],
+   "say": "Ela é sempre assim?"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Não. Hoje ela acordou de bom humor.",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "hoje",
+    "acordou",
+    "humor"
+   ],
+   "say": "Não. Hoje ela acordou de bom humor."
+  },
+  {
+   "voice": "coruja",
+   "text": "Aliás, vocês leram o contrato das feras?",
+   "key": {
+    "contrato": "yellow"
+   },
+   "must": [
+    "vocês",
+    "contrato",
+    "feras"
+   ],
+   "say": "Aliás, vocês leram o contrato das feras?"
+  },
+  {
+   "voice": "bento",
+   "text": "Mas que contrato é esse?",
+   "key": {},
+   "must": [
+    "contrato"
+   ],
+   "say": "Mas que contrato é esse?"
+  },
+  {
+   "voice": "coruja",
+   "text": "O das letras miúdas. As seis feras eram alugadas. E o prazo vence hoje, às três.",
+   "key": {
+    "alugadas": "red"
+   },
+   "must": [
+    "letras",
+    "feras",
+    "prazo",
+    "hoje"
+   ],
+   "say": "O das letras miúdas. As seis feras eram alugadas. E o prazo vence hoje, às três."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eram duas e cinquenta e nove.",
+   "key": {
+    "nove": "yellow"
+   },
+   "must": [
+    "duas",
+    "cinquenta",
+    "nove"
+   ],
+   "say": "Eram duas e cinquenta e nove.",
+   "pause": 0.6
+  },
+  {
+   "voice": "carimbo",
+   "text": "Boa tarde. Sou o Doutor Carimbo, da Repartição das Coisas Vivas. Vim buscar o que é nosso.",
+   "key": {
+    "Carimbo": "yellow",
+    "nosso": "red"
+   },
+   "must": [
+    "tarde",
+    "doutor",
+    "buscar"
+   ],
+   "say": "Boa tarde. Sou o Doutor Carimbo, da Repartição das Coisas Vivas. Vim buscar o que é nosso."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu salvei o mundo com essas marcas!",
+   "key": {},
+   "must": [
+    "salvei",
+    "mundo",
+    "marcas"
+   ],
+   "say": "Eu salvei o mundo com essas marcas!"
+  },
+  {
+   "voice": "carimbo",
+   "text": "E o senhor tem a nota fiscal?",
+   "key": {
+    "nota": "yellow"
+   },
+   "must": [
+    "senhor",
+    "nota",
+    "fiscal"
+   ],
+   "say": "E o senhor tem a nota fiscal?"
+  },
+  {
+   "voice": "bento",
+   "text": "Uma nota fiscal… do mundo?!",
+   "key": {
+    "mundo": "red"
+   },
+   "must": [
+    "nota",
+    "fiscal",
+    "mundo"
+   ],
+   "say": "Uma nota fiscal... do mundo?"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Sem nota fiscal, o mundo consta como não salvo. O tigre está apreendido.",
+   "key": {
+    "apreendido": "red"
+   },
+   "must": [
+    "nota",
+    "mundo",
+    "tigre"
+   ],
+   "say": "Sem nota fiscal, o mundo consta como não salvo. O tigre está apreendido."
+  },
+  {
+   "voice": "tigre",
+   "text": "Me solta! Eu tenho direitos!",
+   "key": {
+    "direitos": "yellow"
+   },
+   "must": [
+    "solta",
+    "direitos"
+   ],
+   "say": "Me solta! Eu tenho direitos!"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Tem, sim. Estão em análise. Há seiscentos anos.",
+   "key": {
+    "anos": "red"
+   },
+   "must": [
+    "análise",
+    "anos"
+   ],
+   "say": "Tem, sim. Estão em análise. Há seiscentos anos."
+  },
+  {
+   "voice": "narradora",
+   "text": "A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só papelada.",
+   "key": {
+    "papelada": "red"
+   },
+   "must": [
+    "tartaruga",
+    "serpente",
+    "carimbo"
+   ],
+   "say": "A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só papelada."
+  },
+  {
+   "voice": "carimbo",
+   "text": "E essa galinha aí na mão?",
+   "key": {},
+   "must": [
+    "galinha",
+    "mão"
+   ],
+   "say": "E essa galinha aí na mão?"
+  },
+  {
+   "voice": "nina",
+   "text": "É uma fênix! Eu fiz de caneta!",
+   "key": {
+    "fênix": "yellow"
+   },
+   "must": [
+    "fênix",
+    "caneta"
+   ],
+   "say": "É uma fênix! Eu fiz de caneta!"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Caneta azul não é da minha seção.",
+   "key": {
+    "azul": "yellow"
+   },
+   "must": [
+    "caneta",
+    "azul",
+    "seção"
+   ],
+   "say": "Caneta azul não é da minha seção."
+  },
+  {
+   "voice": "bento",
+   "text": "E como eu pego as feras de volta?",
+   "key": {},
+   "must": [
+    "pego",
+    "feras",
+    "volta"
+   ],
+   "say": "E como eu pego as feras de volta?"
+  },
+  {
+   "voice": "carimbo",
+   "text": "É simples. Basta ir até a Repartição. E ter paciência.",
+   "key": {
+    "paciência": "red"
+   },
+   "must": [
+    "simples",
+    "repartição",
+    "paciência"
+   ],
+   "say": "É simples. Basta ir até a Repartição. E ter paciência."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele já tinha enfrentado monstros e um vilão feito de tinta. Mas nunca tinha enfrentado… um balcão.",
+   "key": {
+    "balcão": "red"
+   },
+   "must": [
+    "monstros",
+    "vilão",
+    "balcão"
+   ],
+   "say": "Ele já tinha enfrentado monstros e um vilão feito de tinta. Mas nunca tinha enfrentado... um balcão."
+  },
+  {
+   "voice": "coruja",
+   "text": "Eu vou junto. Alguém precisa rir de perto.",
+   "key": {
+    "perto": "yellow"
+   },
+   "must": [
+    "junto",
+    "rir",
+    "perto"
+   ],
+   "say": "Eu vou junto. Alguém precisa rir de perto."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Leva um casaco, um lanche… e um testamento.",
+   "key": {
+    "testamento": "yellow"
+   },
+   "must": [
+    "casaco",
+    "lanche",
+    "testamento"
+   ],
+   "say": "Leva um casaco, um lanche... e um testamento."
+  },
+  {
+   "voice": "narradora",
+   "text": "E a Repartição abriu as portas às oito em ponto. Quer dizer… às onze.",
+   "key": {
+    "onze": "red"
+   },
+   "must": [
+    "repartição",
+    "portas",
+    "onze"
+   ],
+   "say": "E a Repartição abriu as portas às oito em ponto. Quer dizer... às onze.",
+   "pause": 0.6
+  }
+ ]
+}

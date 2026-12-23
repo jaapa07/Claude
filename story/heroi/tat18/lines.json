@@ -1,0 +1,430 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "iris": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.6
+  },
+  "serpente": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "vizinha": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.85
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Íris só queria mostrar um sanduíche. E doze mil pessoas assistiram.",
+   "key": {
+    "sanduíche": "yellow"
+   },
+   "must": [
+    "queria",
+    "mostrar",
+    "pessoas",
+    "assistiram"
+   ],
+   "say": "A Íris só queria mostrar um sanduíche. E doze mil pessoas assistiram."
+  },
+  {
+   "voice": "iris",
+   "text": "Oi, gente linda! Hoje eu vou comer… um pão!",
+   "key": {
+    "pão": "yellow"
+   },
+   "must": [
+    "gente",
+    "hoje",
+    "comer",
+    "pão"
+   ],
+   "say": "Oi, gente linda! Hoje eu vou comer... um pão!"
+  },
+  {
+   "voice": "max",
+   "text": "Genial! Menina, eu vou te deixar famosa!",
+   "key": {
+    "famosa": "yellow"
+   },
+   "must": [
+    "genial",
+    "menina",
+    "famosa"
+   ],
+   "say": "Genial! Menina, eu vou te deixar famosa!"
+  },
+  {
+   "voice": "iris",
+   "text": "E ser famosa paga o aluguel?",
+   "key": {
+    "aluguel": "red"
+   },
+   "must": [
+    "famosa",
+    "paga",
+    "aluguel"
+   ],
+   "say": "E ser famosa paga o aluguel?"
+  },
+  {
+   "voice": "max",
+   "text": "Paga em carinho!",
+   "key": {
+    "carinho": "yellow"
+   },
+   "must": [
+    "paga",
+    "carinho"
+   ],
+   "say": "Paga em carinho!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Em três dias, ela tinha um milhão de fãs. E nenhum almoço quente.",
+   "key": {
+    "quente": "red"
+   },
+   "must": [
+    "dias",
+    "milhão",
+    "fãs",
+    "almoço"
+   ],
+   "say": "Em três dias, ela tinha um milhão de fãs. E nenhum almoço quente."
+  },
+  {
+   "voice": "iris",
+   "text": "Não come ainda! Tem que filmar de cima! Agora finge que está gostoso!",
+   "key": {
+    "gostoso": "yellow"
+   },
+   "must": [
+    "come",
+    "filmar",
+    "cima",
+    "finge"
+   ],
+   "say": "Não come ainda! Tem que filmar de cima! Agora finge que está gostoso!"
+  },
+  {
+   "voice": "bento",
+   "text": "Mas está gostoso mesmo.",
+   "key": {},
+   "must": [
+    "gostoso",
+    "mesmo"
+   ],
+   "say": "Mas está gostoso mesmo."
+  },
+  {
+   "voice": "iris",
+   "text": "Não parece! Mastiga mais bonito!",
+   "key": {
+    "bonito": "red"
+   },
+   "must": [
+    "parece",
+    "mastiga",
+    "bonito"
+   ],
+   "say": "Não parece! Mastiga mais bonito!"
+  },
+  {
+   "voice": "serpente",
+   "text": "Eu ofereço um filtro. Ele tira olheira, ruga… e personalidade.",
+   "key": {
+    "personalidade": "yellow"
+   },
+   "must": [
+    "ofereço",
+    "filtro",
+    "ruga",
+    "personalidade"
+   ],
+   "say": "Eu ofereço um filtro. Ele tira olheira, ruga... e personalidade."
+  },
+  {
+   "voice": "coruja",
+   "text": "Ficou linda! Eu não sei quem é, mas é linda.",
+   "key": {
+    "quem": "red"
+   },
+   "must": [
+    "ficou",
+    "linda",
+    "sei"
+   ],
+   "say": "Ficou linda! Eu não sei quem é, mas é linda."
+  },
+  {
+   "voice": "nina",
+   "text": "Moça… cadê o seu nariz?",
+   "key": {
+    "nariz": "yellow"
+   },
+   "must": [
+    "moça",
+    "cadê",
+    "nariz"
+   ],
+   "say": "Moça... cadê o seu nariz?"
+  },
+  {
+   "voice": "iris",
+   "text": "É que nariz não dá curtida.",
+   "key": {
+    "curtida": "yellow"
+   },
+   "must": [
+    "nariz",
+    "curtida"
+   ],
+   "say": "É que nariz não dá curtida."
+  },
+  {
+   "voice": "max",
+   "text": "E agora, a propaganda! Diga que você já acorda assim!",
+   "key": {
+    "assim": "yellow"
+   },
+   "must": [
+    "agora",
+    "propaganda",
+    "diga",
+    "acorda"
+   ],
+   "say": "E agora, a propaganda! Diga que você já acorda assim!"
+  },
+  {
+   "voice": "iris",
+   "text": "Gente, eu juro! Eu já acordo assim!",
+   "key": {
+    "assim": "yellow"
+   },
+   "must": [
+    "gente",
+    "juro",
+    "acordo"
+   ],
+   "say": "Gente, eu juro! Eu já acordo assim!"
+  },
+  {
+   "voice": "serpente",
+   "text": "É mentira. Ela acorda igual a um guaxinim.",
+   "key": {
+    "guaxinim": "red"
+   },
+   "must": [
+    "mentira",
+    "acorda",
+    "igual"
+   ],
+   "say": "É mentira. Ela acorda igual a um guaxinim."
+  },
+  {
+   "voice": "narradora",
+   "text": "A serpente só fala a verdade. Mas agora foi ao vivo, para um milhão de pessoas.",
+   "key": {
+    "milhão": "yellow"
+   },
+   "must": [
+    "serpente",
+    "verdade",
+    "vivo",
+    "milhão"
+   ],
+   "say": "A serpente só fala a verdade. Mas agora foi ao vivo, para um milhão de pessoas."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Ela ronca?! Eu vou deixar de seguir!",
+   "key": {
+    "ronca": "red"
+   },
+   "must": [
+    "vou",
+    "deixar",
+    "seguir"
+   ],
+   "say": "Ela ronca? Eu vou deixar de seguir!"
+  },
+  {
+   "voice": "iris",
+   "text": "Mas eles me amavam! Eu era a moça do pão!",
+   "key": {
+    "pão": "yellow"
+   },
+   "must": [
+    "eles",
+    "amavam",
+    "moça",
+    "pão"
+   ],
+   "say": "Mas eles me amavam! Eu era a moça do pão!"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Menina, eles não te amavam. Eles estavam no banheiro.",
+   "key": {
+    "banheiro": "red"
+   },
+   "must": [
+    "menina",
+    "amavam",
+    "banheiro"
+   ],
+   "say": "Menina, eles não te amavam. Eles estavam no banheiro.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Zero curtidas. Zero fãs. E, pela primeira vez em dias, um sanduíche ainda quente.",
+   "key": {
+    "quente": "yellow"
+   },
+   "must": [
+    "zero",
+    "primeira",
+    "dias",
+    "quente"
+   ],
+   "say": "Zero curtidas. Zero fãs. E, pela primeira vez em dias, um sanduíche ainda quente."
+  },
+  {
+   "voice": "bento",
+   "text": "Pode comer. Ninguém está olhando.",
+   "key": {
+    "olhando": "yellow"
+   },
+   "must": [
+    "pode",
+    "comer",
+    "ninguém",
+    "olhando"
+   ],
+   "say": "Pode comer. Ninguém está olhando.",
+   "pause": 0.6
+  },
+  {
+   "voice": "iris",
+   "text": "Nossa. Isso está muito bom.",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "nossa",
+    "muito",
+    "bom"
+   ],
+   "say": "Nossa. Isso está muito bom."
+  },
+  {
+   "voice": "iris",
+   "text": "Você vai comer o seu?",
+   "key": {
+    "seu": "red"
+   },
+   "must": [
+    "você",
+    "vai",
+    "comer"
+   ],
+   "say": "Você vai comer o seu?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Ela voltou ao normal. Que alívio. E que decepção.",
+   "key": {
+    "decepção": "red"
+   },
+   "must": [
+    "voltou",
+    "normal",
+    "alívio"
+   ],
+   "say": "Ela voltou ao normal. Que alívio. E que decepção."
+  },
+  {
+   "voice": "nina",
+   "text": "E o seu nariz voltou também!",
+   "key": {},
+   "must": [
+    "nariz",
+    "voltou",
+    "também"
+   ],
+   "say": "E o seu nariz voltou também!"
+  },
+  {
+   "voice": "max",
+   "text": "Eu perdi uma estrela. Mas eu tenho cinco mil. Para dar… e para tirar.",
+   "key": {
+    "cinco": "yellow",
+    "tirar": "red"
+   },
+   "must": [
+    "perdi",
+    "estrela",
+    "cinco",
+    "tirar"
+   ],
+   "say": "Eu perdi uma estrela. Mas eu tenho cinco mil. Para dar... e para tirar."
+  },
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, todo herói da vila acordou com uma nota. E a dele era baixa.",
+   "key": {
+    "nota": "yellow"
+   },
+   "must": [
+    "seguinte",
+    "herói",
+    "vila",
+    "nota"
+   ],
+   "say": "No dia seguinte, todo herói da vila acordou com uma nota. E a dele era baixa.",
+   "pause": 0.7
+  }
+ ]
+}

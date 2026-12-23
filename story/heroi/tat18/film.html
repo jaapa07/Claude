@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Guerreiro Tatuado</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+import { vivi, guru, setar, mesa, sticker, unicornio, carimbada, carimbao, senha, papel, estrelas, nota, live, sanduiche, caixao, bolo, gravata, bigode, kit2 } from '../tat2lib.js';
+run({ ep: 'T3 · EP 4', title: 'O GUERREIRO TATUADO', freezeAt: ({ L1 }) => L1(27) + 0.9, tail: 4.2, end: { big: 'CONTINUA...', sub: 'PRÓXIMO: CINCO ESTRELAS', sepia: false, color: '#ff8ac0' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0, tats: () => ORDER }); const { A, S, cu, sp, wide, soft, set, cast, card, logo, flash, slots } = K; const { grp, cut, owl, fera, face, gu, gu1, vv, vv1, balcao } = kit2(ctx, K);
+  const V = 'vila', J = 'loja', fA = L1(9), fB = L0(20);
+  CAST.iris.extra = (cc, r, ch, st) => { if (st.t > fA && st.t < fB) { cc.fillStyle = 'rgba(255,120,170,0.5)'; for (const sd of [-1, 1]) { cc.beginPath(); cc.ellipse(sd * r * 0.62, r * 0.42, r * 0.22, r * 0.12, 0, 0, 7); cc.fill(); star(cc, sd * r * 0.42, r * 0.05, r * 0.14, 4); } rrect(cc, -r * 0.2, -r * 1.24, r * 0.4, r * 0.24, 8, '#ff8ac0', 5); } else { cc.fillStyle = '#d99a70'; cc.strokeStyle = '#7a4030'; cc.lineWidth = r * 0.045; cc.lineCap = 'round'; cc.beginPath(); cc.moveTo(-r * 0.03, r * 0.16); cc.quadraticCurveTo(-r * 0.15, r * 0.42, 0, r * 0.44); cc.quadraticCurveTo(r * 0.12, r * 0.44, r * 0.1, r * 0.36); cc.stroke(); cc.fill(); } };
+  const lv = (n, o) => (t, u) => live(c, t, u, n, o), pao = (cc, h) => sanduiche(cc, h[0], h[1] - 10, 0.34, 0);
+  S(0, (t, u) => { cam(c, { x: 540, y: 1460, z: 2.0 + 0.04 * u }, () => { set(V, t); A('iris', { x: 540, y: 1700, t, expr: 'happy', armR: [0.9, -1.6], hold: pao, talk: 0 }); }); logo(u - 0.15, 'T3 · EP 4', 'A FAMA'); if (t > w(0, 'doze') - 0.1) live(c, t, u, '12.000'); });
+  cu(1, 'iris', V, { expr: 'happy', armL: [2.2, 0.3], over: lv('12.431'), b: { expr: 'sparkle', armR: [0.9, -1.6], hold: pao } });
+  grp(2, V, [['max', 690, { expr: 'happy', pose: 'open' }], ['iris', 370, { expr: 'shock', hold: pao, armR: [0.9, -1.6] }]], { z: 1.8, y: 1450, shake: 18 });
+  cu(3, 'iris', V, { expr: 'smug', armR: [1.0, -1.7] });
+  cu(4, 'max', V, { expr: 'happy', armL: [0.9, -2.3], armR: [0.9, -2.3], z: 2.4, over: (t) => { c.fillStyle = '#ff5a8a'; for (let i = 0; i < 7; i++) { const k = (t * 0.6 + i / 7) % 1; c.globalAlpha = 1 - k; heart(c, 180 + i * 120, 1100 - 700 * k, 46); c.globalAlpha = 1; } } });
+  S(5, (t, u) => { soft(J, t); const n = Math.floor(1e6 * ease(u / 1.8)); rrect(c, 120, 380, 840, 330, 40, '#fffef6', 13); txt(c, 'FÃS', 540, 460, 80, '#ff3a8a', { stroke: 0 }); txt(c, n.toLocaleString('pt-BR'), 540, 600, 170, INK, { stroke: 0 }); if (t > w(5, 'almoço') - 0.3) { sanduiche(c, 540, 1080, 1.5, t); for (let i = 0; i < 5; i++) { c.strokeStyle = '#bfe8ff'; c.lineWidth = 12; const x = 330 + i * 105; c.beginPath(); c.moveTo(x, 1150); c.lineTo(x, 1190 + (i % 2) * 40); c.stroke(); } txt(c, 'FRIO', 830, 930, 90, '#7ac8ff', { stroke: 14 }); } });
+  grp(6, V, [['iris', 710, { expr: 'angry', flip: true, armR: [1.9, 0.2], hold: (cc, h) => { rrect(cc, h[0] - 26, h[1] - 60, 52, 92, 10, '#1f2a4a', 6); } }], ['bento', 370, { expr: 'shock', armR: [0.6, -2.1], hold: pao }]], { z: 1.85, y: 1460, over: (t) => { c.strokeStyle = '#fff'; c.lineWidth = 9; for (const [x, y, a, b] of [[110, 400, 1, 1], [970, 400, -1, 1], [110, 1330, 1, -1], [970, 1330, -1, -1]]) { c.beginPath(); c.moveTo(x + a * 110, y); c.lineTo(x, y); c.lineTo(x, y + b * 110); c.stroke(); } } });
+  cu(7, 'bento', V, { expr: 'happy', armR: [0.6, -2.1], hold: pao });
+  cu(8, 'iris', V, { expr: 'angry', pose: 'point', vein: 1 });
+  sp(9, 'serpente', V, { mood: 'happy', over: (t, u) => { ['OLHEIRA', 'RUGA', 'PERSONALIDADE'].forEach((s, i) => { const a = w(9, ['olheira', 'ruga', 'personalidade'][i]) - 0.1; if (t < a) return; const y = 330 + i * 96; rrect(c, 270, y - 42, 540, 84, 40, i === 2 ? '#ff3a6a' : '#fff', 8); txt(c, '– ' + s, 540, y + 2, 58, i === 2 ? '#fff' : INK, { stroke: 0 }); }); } });
+  at(L1(9) - 0.02, (t, u) => { burst(c, t, '#ffc8e4', '#ffe4f2', 540, 800); cam(c, { x: 540, y: 1700 - HE(CAST.iris) + 70, z: 2.9 }, () => A('iris', { x: 540, y: 1700, t: Math.max(t, fA + 0.01), expr: 'sparkle', noShadow: true, armL: [0.8, -2.7], armR: [0.8, -2.7], talk: 0 })); sparkles(c, t, 540, 800, 480, 24); flash(u, 0.25, '#ffd0ec'); });
+  S(10, (t, u) => { burst(c, t, '#ffc8e4', '#ffe4f2', 540, 800); cam(c, { x: 640, y: 1700 - HE(CAST.iris) + 100, z: 2.5 }, () => A('iris', { x: 540, y: 1700, t, expr: 'sparkle', noShadow: true, armR: [0.8, -2.6], talk: 0 })); beast(c, 'coruja', 850, 900, 1.5, { t, talk: TK('coruja', t), look: [-0.8, -0.1], mood: t > w(10, 'Eu') ? 'sad' : 'happy' }); });
+  cu(11, 'nina', V, { expr: 'shock', armR: [1.8, 0], look: [0.4, -0.3] });
+  cu(12, 'iris', V, { expr: 'sparkle', pose: 'shrug', over: (t) => sparkles(c, t, 540, 800, 440, 12) });
+  grp(13, J, [['max', 340, { expr: 'happy', pose: 'open' }], ['iris', 710, { expr: 'sparkle', pose: 'hips' }], t => sticker(c, 'galinha', 540, 1330, 0.4, { t, lw: 14, bg: '#ffe08a' })], { z: 1.75, y: 1440 });
+  cu(14, 'iris', J, { expr: 'sparkle', armL: [0.8, -2.7], armR: [0.8, -2.7], over: lv('1.000.000') });
+  sp(15, 'serpente', J, { mood: 'neutral', over: lv('1.000.000', { mudo: 1 }) });
+  at(w(15, 'Ela') - 0.05, (t, u) => { soft('noite', t); cam(c, { x: 540, y: 1460, z: 2.6 }, () => A('iris', { x: 540, y: 1700, t: fB + t, talk: 0, expr: 'dead', noShadow: true, pose: 'up', gloom: 0.6 })); c.fillStyle = 'rgba(40,40,50,0.75)'; for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(540 + sd * 85, 880, 80, 44, sd * 0.2, 0, 7); c.fill(); } live(c, t, u, '1.000.000', { mudo: 1 }); pop(c, 'FOTO REAL', u, { y: 420, size: 120, life: 4 }); });
+  S(16, (t, u) => { soft(J, t); live(c, t, u, '1.000.000', { mudo: 1 }); const M = ['???', 'guaxinim??', 'kkkkkk', 'ELA RONCA', 'saí', 'tchau', 'cadê o pão', 'fui']; for (let i = 0; i < Math.min(8, u * 3); i++) { const y = 420 + i * 108; rrect(c, 90 + (i % 3) * 60, y, 640, 88, 36, '#fffef6', 7); blob(c, 140 + (i % 3) * 60, y + 44, 30, 30, ['#ff8ac0', '#5af0c8', '#ffd23f'][i % 3], 6); txt(c, M[i], 440 + (i % 3) * 60, y + 46, 54, INK, { stroke: 0 }); } });
+  cu(17, 'vizinha', V, { expr: 'angry', pose: 'point', shake: 18 });
+  S(18, (t, u) => { cam(c, { x: 540, y: 1470, z: 2.2 }, () => { set(J, t); A('iris', { x: 540, y: 1700, t, expr: 'cry', pose: 'face' }); }); const n = Math.max(0, Math.floor(1e6 * (1 - u / 2.5))); live(c, t, u, n.toLocaleString('pt-BR'), { mudo: 1 }); });
+  grp(19, 'estudio', [['nanquim', 700, { expr: 'tired', flip: true, armR: [1.2, 0.2] }], ['iris', 380, { expr: 'cry' }]], { z: 1.9, y: 1470 });
+  at(w(19, 'banheiro') - 0.15, (t, u) => { burst(c, t * 0.4, '#a8d8e8', '#c4e8f4', 540, 800); cam(c, { x: 540, y: 1470, z: 1.7 }, () => { rrect(c, 420, 1350, 240, 220, 20, '#fff', 10); A('velho', { x: 540, y: 1690, t, expr: 'neutral', look: [0, 0.8], armL: [0.6, -1.7], armR: [0.6, -1.7], talk: 0, noShadow: true }); rrect(c, 420, 1610, 240, 110, 50, '#fff', 10); rrect(c, 510, 1530, 60, 96, 10, '#1f2a4a', 7); }); });
+  S(20, (t, u) => { cam(c, { x: 540, y: 1470, z: 1.9 }, () => { set(V, t); A('iris', { x: 540, y: 1700, t, expr: 'sad', armL: [0.6, -1.7], armR: [0.6, -1.7], look: [0, 0.8], talk: 0 }); sanduiche(c, 540, 1590, 0.46, t, t > w(20, 'quente') - 0.4); }); live(c, t, u, '0', { mudo: 1 }); });
+  grp(21, V, [['bento', 380, { expr: 'happy', y: 1720 }], ['iris', 690, { expr: 'sad', armR: [0.7, -1.7], hold: pao, look: [-0.5, 0.2] }]], { z: 1.9, y: 1470 });
+  cu(22, 'iris', V, { expr: 'cry', armL: [0.7, -2.0], armR: [0.7, -2.0], hold: (cc, h, g) => sanduiche(cc, 0, h[1], 0.34, 0), b: { expr: 'sparkle' } });
+  grp(23, V, [['bento', 360, { expr: 'panic', armR: [0.7, -2.0], hold: pao }], ['iris', 690, { expr: 'smug', flip: true, armR: [1.5, 0.1] }]], { z: 1.95, y: 1460 });
+  sp(24, 'coruja', V, { mood: 'happy', b: { mood: 'sad' } });
+  cu(25, 'nina', V, { expr: 'happy', armR: [1.8, 0], shake: 8 });
+  cu(26, 'max', J, { expr: 'smug', pose: 'chin', z: 2.4, b: { expr: 'angry', pose: 'one' }, over: (t, u) => { if (t > w(26, 'cinco')) estrelas(c, 540, 380, t > w(26, 'tirar') - 0.1 ? Math.max(0, 5 - (t - w(26, 'tirar')) * 7) : 5, 1.2); } });
+  S(27, (t, u) => { cam(c, { x: 540, y: 1470, z: 1.95 }, () => { set(V, t); A('bento', { x: 540, y: 1700, t, expr: t > w(27, 'nota') ? 'shock' : 'happy', look: [0, -0.8], talk: 0 }); }); if (t > w(27, 'nota') - 0.2) nota(c, t - w(27, 'nota') + 0.2, 2.5, 'BENTO · "podia ser pior"', 420); });
+} });
+</script></body></html>

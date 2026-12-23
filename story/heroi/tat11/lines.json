@@ -1,0 +1,443 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "tartaruga": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.7,
+   "ex": 0.35
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "carimbo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.84,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Reunião: o lugar onde várias pessoas se juntam para marcar a próxima reunião.",
+   "key": {
+    "próxima": "red"
+   },
+   "must": [
+    "reunião",
+    "pessoas",
+    "próxima"
+   ],
+   "say": "Reunião: o lugar onde várias pessoas se juntam para marcar a próxima reunião."
+  },
+  {
+   "voice": "bento",
+   "text": "Com licença. Eu só vim buscar a tartaruga.",
+   "key": {},
+   "must": [
+    "licença",
+    "buscar",
+    "tartaruga"
+   ],
+   "say": "Com licença. Eu só vim buscar a tartaruga."
+  },
+  {
+   "voice": "carimbo",
+   "text": "Pode sentar. Isso aqui é rapidinho.",
+   "key": {
+    "rapidinho": "yellow"
+   },
+   "must": [
+    "sentar",
+    "aqui"
+   ],
+   "say": "Pode sentar. Isso aqui é rapidinho."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém que ouviu essa frase voltou a ver o sol.",
+   "key": {
+    "sol": "red"
+   },
+   "must": [
+    "ninguém",
+    "frase",
+    "sol"
+   ],
+   "say": "Ninguém que ouviu essa frase voltou a ver o sol."
+  },
+  {
+   "voice": "carimbo",
+   "text": "A pauta de hoje é definir qual é a pauta de hoje.",
+   "key": {
+    "pauta": "yellow"
+   },
+   "must": [
+    "pauta",
+    "hoje",
+    "definir"
+   ],
+   "say": "A pauta de hoje é definir qual é a pauta de hoje."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu só queria complementar a fala do colega!",
+   "key": {
+    "complementar": "yellow"
+   },
+   "must": [
+    "queria",
+    "complementar",
+    "colega"
+   ],
+   "say": "Eu só queria complementar a fala do colega!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Ele vai repetir tudo. Só que mais alto.",
+   "key": {
+    "alto": "red"
+   },
+   "must": [
+    "repetir",
+    "tudo",
+    "alto"
+   ],
+   "say": "Ele vai repetir tudo. Só que mais alto."
+  },
+  {
+   "voice": "rabisco",
+   "text": "É exatamente o que ele disse! Só que agora fui eu!",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "exatamente",
+    "disse",
+    "agora"
+   ],
+   "say": "É exatamente o que ele disse! Só que agora fui eu!"
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Eu gostaria… de… começar…",
+   "key": {
+    "começar": "yellow"
+   },
+   "must": [
+    "gostaria",
+    "começar"
+   ],
+   "say": "Eu gostaria... de... começar..."
+  },
+  {
+   "voice": "bento",
+   "text": "Desde quando ela está falando isso?",
+   "key": {},
+   "must": [
+    "quando",
+    "falando",
+    "isso"
+   ],
+   "say": "Desde quando ela está falando isso?"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Desde terça-feira. Da outra semana.",
+   "key": {
+    "terça-feira": "yellow"
+   },
+   "must": [
+    "desde",
+    "terça",
+    "semana"
+   ],
+   "say": "Desde terça-feira. Da outra semana."
+  },
+  {
+   "voice": "nina",
+   "text": "E por que tem um esqueleto na cadeira?",
+   "key": {
+    "esqueleto": "red"
+   },
+   "must": [
+    "esqueleto",
+    "cadeira"
+   ],
+   "say": "E por que tem um esqueleto na cadeira?"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Aquele é o Moacir. Ele ficou de mandar o resumo.",
+   "key": {
+    "resumo": "yellow"
+   },
+   "must": [
+    "aquele",
+    "mandar",
+    "resumo"
+   ],
+   "say": "Aquele é o Moacir. Ele ficou de mandar o resumo."
+  },
+  {
+   "voice": "bento",
+   "text": "Mas tudo isso podia ser um bilhete!",
+   "key": {
+    "bilhete": "yellow"
+   },
+   "must": [
+    "tudo",
+    "podia",
+    "bilhete"
+   ],
+   "say": "Mas tudo isso podia ser um bilhete!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Silêncio. Alguém tinha dito aquilo… em voz alta.",
+   "key": {
+    "alta": "red"
+   },
+   "must": [
+    "silêncio",
+    "alguém",
+    "voz"
+   ],
+   "say": "Silêncio. Alguém tinha dito aquilo... em voz alta.",
+   "pause": 0.6
+  },
+  {
+   "voice": "carimbo",
+   "text": "Vamos criar um comitê para avaliar essa grosseria.",
+   "key": {
+    "comitê": "yellow"
+   },
+   "must": [
+    "criar",
+    "comitê",
+    "grosseria"
+   ],
+   "say": "Vamos criar um comitê para avaliar essa grosseria."
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu posso ser o líder! Sem fazer nada, é claro!",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "posso",
+    "líder",
+    "nada"
+   ],
+   "say": "Eu posso ser o líder! Sem fazer nada, é claro!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Rapaz, só existe uma arma contra isso tudo. A sinceridade.",
+   "key": {
+    "sinceridade": "yellow"
+   },
+   "must": [
+    "arma",
+    "contra",
+    "sinceridade"
+   ],
+   "say": "Rapaz, só existe uma arma contra isso tudo. A sinceridade."
+  },
+  {
+   "voice": "bento",
+   "text": "Eu não entendi nada. E acho que ninguém aqui entendeu.",
+   "key": {
+    "entendeu": "red"
+   },
+   "must": [
+    "entendi",
+    "nada",
+    "ninguém"
+   ],
+   "say": "Eu não entendi nada. E acho que ninguém aqui entendeu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu também não entendi! Desde o começo!",
+   "key": {},
+   "must": [
+    "também",
+    "entendi",
+    "começo"
+   ],
+   "say": "Eu também não entendi! Desde o começo!"
+  },
+  {
+   "voice": "rabisco",
+   "text": "E eu nem trabalho aqui! Eu vim trocar a lâmpada!",
+   "key": {
+    "lâmpada": "yellow"
+   },
+   "must": [
+    "trabalho",
+    "trocar",
+    "lâmpada"
+   ],
+   "say": "E eu nem trabalho aqui! Eu vim trocar a lâmpada!"
+  },
+  {
+   "voice": "carimbo",
+   "text": "Ordem! Ninguém sai daqui sem definir o próximo passo!",
+   "key": {
+    "passo": "red"
+   },
+   "must": [
+    "ordem",
+    "ninguém",
+    "próximo",
+    "passo"
+   ],
+   "say": "Ordem! Ninguém sai daqui sem definir o próximo passo!"
+  },
+  {
+   "voice": "tartaruga",
+   "text": "Eu tenho… um próximo passo.",
+   "key": {
+    "passo": "yellow"
+   },
+   "must": [
+    "tenho",
+    "próximo",
+    "passo"
+   ],
+   "say": "Eu tenho... um próximo passo."
+  },
+  {
+   "voice": "narradora",
+   "text": "E a tartaruga, pela primeira vez na vida, foi rápida.",
+   "key": {
+    "rápida": "yellow"
+   },
+   "must": [
+    "tartaruga",
+    "primeira",
+    "rápida"
+   ],
+   "say": "E a tartaruga, pela primeira vez na vida, foi rápida."
+  },
+  {
+   "voice": "bento",
+   "text": "Casco… da Tartaruga!",
+   "key": {
+    "Tartaruga": "yellow"
+   },
+   "must": [
+    "casco",
+    "tartaruga"
+   ],
+   "say": "Casco... da Tartaruga!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "A mesa voou. As planilhas voaram. E o Moacir finalmente descansou.",
+   "key": {
+    "descansou": "yellow"
+   },
+   "must": [
+    "mesa",
+    "voaram",
+    "descansou"
+   ],
+   "say": "A mesa voou. As planilhas voaram. E o Moacir finalmente descansou."
+  },
+  {
+   "voice": "tartaruga",
+   "text": "A reunião… acabou. Agora vão viver.",
+   "key": {
+    "viver": "yellow"
+   },
+   "must": [
+    "reunião",
+    "acabou",
+    "viver"
+   ],
+   "say": "A reunião... acabou. Agora vão viver."
+  },
+  {
+   "voice": "coruja",
+   "text": "Foram três anos de reunião. Decidiram trocar o café.",
+   "key": {
+    "café": "red"
+   },
+   "must": [
+    "anos",
+    "reunião",
+    "café"
+   ],
+   "say": "Foram três anos de reunião. Decidiram trocar o café."
+  },
+  {
+   "voice": "bento",
+   "text": "E ficou bom, o café?",
+   "key": {},
+   "must": [
+    "ficou",
+    "bom",
+    "café"
+   ],
+   "say": "E ficou bom, o café?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Isso ficou para a próxima.",
+   "key": {
+    "próxima": "yellow"
+   },
+   "must": [
+    "ficou",
+    "próxima"
+   ],
+   "say": "Isso ficou para a próxima."
+  },
+  {
+   "voice": "narradora",
+   "text": "Faltavam três feras. E a próxima vivia num lugar sem lei e sem piedade. Um condomínio.",
+   "key": {
+    "condomínio": "red"
+   },
+   "must": [
+    "feras",
+    "lugar",
+    "piedade",
+    "condomínio"
+   ],
+   "say": "Faltavam três feras. E a próxima vivia num lugar sem lei e sem piedade. Um condomínio.",
+   "pause": 0.6
+  }
+ ]
+}

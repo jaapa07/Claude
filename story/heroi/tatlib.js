@@ -12,8 +12,9 @@ export const MARKS = {
   lobo: { n: 5, name: 'LOBO', power: 'MATILHA', side: 'uiva', col: '#6f94ff', hi: '#e6edff' },
   dragao: { n: 6, name: 'DRAGÃO', power: 'FOGO', side: 'soluço de fogo', col: '#ff3b2f', hi: '#ffd08a' },
   galinha: { n: 7, name: 'FÊNIX', power: 'AMOR', side: 'nenhum', col: '#ffc21f', hi: '#fff3b0' },
+  coruja: { n: 8, name: 'CORUJA', power: 'SABEDORIA', side: 'fala tudo na cara', col: '#17b8a6', hi: '#d8fff2' },
 };
-export const ORDER = Object.keys(MARKS);
+export const ORDER = Object.keys(MARKS).slice(0, 7);
 // ---------------- beasts: one drawing for the tattoo and for the spirit. radius ~100 ----------------
 // o: { t, talk, ink: true for the flat tattoo, glow 0..1, mood, look }
 export function beast(c, name, x, y, s, o = {}) {
@@ -49,6 +50,11 @@ export function beast(c, name, x, y, s, o = {}) {
   } else if (name === 'serpente') {
     const sw = Math.sin(t * 2.2) * 10, path = [[70 + sw, 128], [-90, 110], [-86, 62], [66, 70], [70, 22], [0, 10], [0, -40]]; const dr = (w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(...path[0]); c.bezierCurveTo(-20, 150, -140, 130, -96, 84); c.bezierCurveTo(-50, 50, 80, 100, 74, 44); c.bezierCurveTo(60, 0, 0, 40, 0, -40); c.stroke(); }; dr(46, LN); c.shadowBlur = 0; dr(32, F); c.setLineDash([4, 26]); dr(22, HI); c.setLineDash([]);
     P([[-30, -8], [-78, -46], [-62, -108], [-30, -128], [30, -128], [62, -108], [78, -46], [30, -8]], F); for (const sd of [-1, 1]) L([[sd * 54, -54], [sd * 46, -92]], HI, 8); E(0, -78, 42, 46, F); maw(-54, 18, 16, true); L([[0, -48], [0, -26 + 8 * Math.sin(t * 14)], [-8, -14 + 8 * Math.sin(t * 14)]], '#ff4d7a', 5); eyes(19, -88, 13, 14, '#c8ff5a', true);
+  } else if (name === 'coruja') {
+    for (const sd of [-1, 1]) { P([[sd * 34, -92], [sd * 92, -138], [sd * 84, -56]], F); c.save(); c.translate(sd * 84, 10); c.rotate(sd * (-0.12 + (ink ? 0 : 0.16 * Math.sin(t * 3)) - tk * 0.25)); P([[0, -46], [sd * 40, 4], [sd * 26, 72], [sd * -14, 62]], F); L([[sd * 6, -10], [sd * 18, 40]], HI, 6); c.restore(); }
+    E(0, 4, 92, 104, F); c.shadowBlur = 0; E(0, 44, 58, 56, HI, 0); for (let j = 0; j < 3; j++) for (let i = -1; i <= 1; i++) L([[i * 32 - 10 + (j % 2) * 12, 26 + j * 20], [i * 32 + (j % 2) * 12, 36 + j * 20], [i * 32 + 10 + (j % 2) * 12, 26 + j * 20]], F, 6);
+    for (const sd of [-1, 1]) { E(sd * 40, -32, 44, 44, HI, 6); for (const k of [-10, 6]) P([[sd * 26 + k, 104], [sd * 26 + k + 12, 104], [sd * 26 + k + 6, 122]], '#ffb02e', 4); } eyes(40, -32, 28, 28, '#ffc21f', false);
+    P([[-15, -20], [15, -20], [0, 12 - tk * 4]], '#ffb02e', 5); if (tk > 0.1) P([[-10, -4], [10, -4], [0, 8 + tk * 22]], '#e8862a', 5); if (!ink) { c.strokeStyle = '#ffd23f'; c.lineWidth = 6; c.beginPath(); c.arc(40, -32, 40, 0, TAU); c.stroke(); L([[78, -22], [96, 20], [84, 60]], '#ffd23f', 4); }
   } else hen(c, t, o, tk, g);
   c.restore();
 }
@@ -84,7 +90,7 @@ Object.assign(CAST, {
   borrao: { name: 'BARÃO BORRÃO', tag: '#b9a4d8' }, rabisco: { name: 'RABISCO', tag: '#d8d2c0' }, rabiscao: { name: 'RABISCÃO', tag: '#d8d2c0' },
   galinha: { name: 'GALINHA', tag: '#8aa0ff' },
 });
-for (const k of ORDER.slice(0, 6)) CAST[k] = { name: MARKS[k].name, tag: MARKS[k].col };
+for (const k of [...ORDER.slice(0, 6), 'coruja']) CAST[k] = { name: MARKS[k].name, tag: MARKS[k].col };
 export const HE = (ch, s = 1) => { const k = ch.ck ?? 1, R = lerp(62, 100, k); return (lerp(105, 44, k) * 2 + 8 + lerp(160, 72, k) + R * 0.95) * s * (ch.cs || 1); };
 // ---------------- ink creatures ----------------
 export function rabisco(c, x, y, s, o = {}) { const t = o.t || 0, id = o.id || 0, f = Math.floor(t * 9 + id), R = rng(id * 31 + 7 + (f % 3) * 101); c.save(); c.translate(x, y); c.scale(s, s); c.rotate(o.rot || 0); const hop = o.still ? 0 : Math.abs(Math.sin(t * 8 + id)) * 16; c.strokeStyle = INK; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 11;
@@ -189,7 +195,7 @@ export function kit(ctx, opt = {}) {
   // the mark card
   const card = (t0, n, len = 2.2) => { const M = MARKS[n]; return u => { const k = clamp(spring(u, 11, 7), 0, 1.1) * (1 - ease((u - len) / 0.25)); if (k <= 0.01 || u < 0) return; c.save(); c.translate(540, 430); c.scale(k, k); c.rotate(-0.025); rrect(c, -470, -190, 940, 380, 30, '#f4ead2', 11); rrect(c, -446, -166, 300, 332, 18, INK, 0); beast(c, n, -296, 14, 1.12, { t: u, talk: 0, mood: 'angry' }); txt(c, `MARCA ${M.n}`, 150, -128, 54, '#8a7a6a', { stroke: 0 }); let fs = 122; c.font = `700 ${fs}px Oswald`; fs = Math.min(fs, fs * 540 / c.measureText(M.name).width); txt(c, M.name, 150, -36, fs, M.col, { stroke: 16 }); txt(c, `PODER: ${M.power}`, 150, 62, 50, INK, { stroke: 0 }); txt(c, `efeito: ${M.side}`, 150, 124, 42, '#c2283a', { stroke: 0 }); c.restore(); }; };
   // the seven slots, shown when a mark is won
-  const slots = (u, got, now) => { const k = clamp(spring(u, 10, 7), 0, 1.08); if (k <= 0) return; c.save(); c.translate(540, 330); c.scale(k, k); ORDER.forEach((n, i) => { const x = (i - 3) * 146, on = i < got; blob(c, x, 0, 66, 66, on ? INK : 'rgba(23,18,31,0.55)', 8); if (on) { const z = i === now ? 1 + 0.12 * Math.sin(u * 8) : 1; beast(c, n, x, 4, 0.46 * z, { t: u, ink: 0, talk: 0 }); } else txt(c, String(i + 1), x, 4, 62, '#8a8296', { stroke: 0 }); }); c.restore(); };
+  const slots = (u, got, now) => { const k = clamp(spring(u, 10, 7), 0, 1.08); if (k <= 0) return; c.save(); c.translate(540, 330); c.scale(k, k); ORDER.forEach((n, i) => { const x = (i - 3) * 146, on = Array.isArray(got) ? got.includes(n) : i < got; blob(c, x, 0, 66, 66, on ? INK : 'rgba(23,18,31,0.55)', 8); if (on) { const z = (i === now || n === now) ? 1 + 0.12 * Math.sin(u * 8) : 1; beast(c, n, x, 4, 0.46 * z, { t: u, ink: 0, talk: 0 }); } else txt(c, String(i + 1), x, 4, 62, '#8a8296', { stroke: 0 }); }); c.restore(); };
   const logo = (u, ep, name) => { const k = clamp(spring(u, 11, 6), 0, 1.12) * (1 - ease((u - 3.0) / 0.35)); if (k <= 0.01) return; c.save(); c.translate(540, 440); c.scale(k, k); c.rotate(-0.03); splat(c, 0, 10, 470, INK, 8); rrect(c, -330, -196, 660, 130, 30, INK, 0); txt(c, 'O GUERREIRO', 0, -132, 112, '#f4ead2', { stroke: 0 }); txt(c, 'TATUADO', 0, 28, 218, '#ff5a3a', { stroke: 22, strokeColor: '#f4ead2' }); rrect(c, -300, 172, 600, 78, 39, '#ffc21f', 8); txt(c, `${ep} · ${name}`, 0, 213, 44, INK, { stroke: 0 }); c.restore(); };
   const flash = (u, d = 0.18, col = '#fff') => { if (u < d && u >= 0) { c.save(); c.globalAlpha = 1 - u / d; c.fillStyle = col; c.fillRect(0, 0, W, H); c.restore(); } };
   return { A, S, cu, sp, bo, ce: sp, wide, soft, set, troop, blown, cast, card, slots, logo, flash, mid };

@@ -1,0 +1,436 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "nanquim": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.7
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "rabisco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.7
+  },
+  "tigre": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.85
+  },
+  "dragao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.7
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "vizinha": {
+   "ref": null,
+   "pitch": 1.14,
+   "ex": 0.85
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Ele tinha tudo: sete feras, uma irmã e nenhuma dívida. Durou uma semana.",
+   "key": {
+    "dívida": "yellow"
+   },
+   "must": [
+    "tudo",
+    "feras",
+    "irmã",
+    "semana"
+   ],
+   "say": "Ele tinha tudo: sete feras, uma irmã e nenhuma dívida. Durou uma semana."
+  },
+  {
+   "voice": "max",
+   "text": "Olá, pessoas lindas! Eu sou o Max Decalque! Quem aqui tem medo de agulha?",
+   "key": {
+    "lindas": "yellow",
+    "agulha": "red"
+   },
+   "must": [
+    "pessoas",
+    "max",
+    "medo",
+    "agulha"
+   ],
+   "say": "Olá, pessoas lindas! Eu sou o Max Decalque! Quem aqui tem medo de agulha?"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu! Eu tenho! Eu tenho muito!",
+   "key": {
+    "muito": "red"
+   },
+   "must": [
+    "tenho",
+    "muito"
+   ],
+   "say": "Eu! Eu tenho! Eu tenho muito!"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Abaixa já essa mão.",
+   "key": {},
+   "must": [
+    "abaixa",
+    "mão"
+   ],
+   "say": "Abaixa já essa mão."
+  },
+  {
+   "voice": "max",
+   "text": "Tatuagem mágica adesiva! Cola, usa e arrasa! É só uma moedinha por mês!",
+   "key": {
+    "adesiva": "yellow"
+   },
+   "must": [
+    "tatuagem",
+    "cola",
+    "moedinha"
+   ],
+   "say": "Tatuagem mágica adesiva! Cola, usa e arrasa! É só uma moedinha por mês!"
+  },
+  {
+   "voice": "nanquim",
+   "text": "Um adesivo. Três mil anos de arte… num papel de chiclete.",
+   "key": {
+    "chiclete": "red"
+   },
+   "must": [
+    "adesivo",
+    "arte",
+    "chiclete"
+   ],
+   "say": "Um adesivo. Três mil anos de arte... num papel de chiclete."
+  },
+  {
+   "voice": "max",
+   "text": "A senhora é tradicional! Eu adoro antiguidades!",
+   "key": {
+    "adoro": "yellow"
+   },
+   "must": [
+    "senhora",
+    "tradicional",
+    "adoro"
+   ],
+   "say": "A senhora é tradicional! Eu adoro antiguidades!"
+  },
+  {
+   "voice": "coruja",
+   "text": "Ele chamou você de velha… com brilho. Eu respeito.",
+   "key": {
+    "brilho": "yellow"
+   },
+   "must": [
+    "chamou",
+    "velha",
+    "respeito"
+   ],
+   "say": "Ele chamou você de velha... com brilho. Eu respeito."
+  },
+  {
+   "voice": "narradora",
+   "text": "Em uma hora, a vila inteira tinha superpoderes. E nenhum juízo.",
+   "key": {
+    "superpoderes": "yellow"
+   },
+   "must": [
+    "hora",
+    "vila",
+    "juízo"
+   ],
+   "say": "Em uma hora, a vila inteira tinha superpoderes. E nenhum juízo."
+  },
+  {
+   "voice": "velho",
+   "text": "Olha só! Eu tenho a força de um touro!",
+   "key": {
+    "touro": "yellow"
+   },
+   "must": [
+    "olha",
+    "força",
+    "touro"
+   ],
+   "say": "Olha só! Eu tenho a força de um touro!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele foi abrir um pote de geleia. E abriu a cozinha.",
+   "key": {
+    "cozinha": "red"
+   },
+   "must": [
+    "abrir",
+    "pote",
+    "cozinha"
+   ],
+   "say": "Ele foi abrir um pote de geleia. E abriu a cozinha."
+  },
+  {
+   "voice": "vizinha",
+   "text": "Eu leio pensamentos! E não gostei de nenhum!",
+   "key": {
+    "pensamentos": "yellow",
+    "nenhum": "red"
+   },
+   "must": [
+    "leio",
+    "pensamentos",
+    "gostei"
+   ],
+   "say": "Eu leio pensamentos! E não gostei de nenhum!"
+  },
+  {
+   "voice": "rabisco",
+   "text": "Eu fico invisível! Alguém reparou?",
+   "key": {
+    "invisível": "yellow"
+   },
+   "must": [
+    "fico",
+    "invisível",
+    "alguém"
+   ],
+   "say": "Eu fico invisível! Alguém reparou?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Ninguém reparava antes também.",
+   "key": {},
+   "must": [
+    "ninguém",
+    "antes",
+    "também"
+   ],
+   "say": "Ninguém reparava antes também."
+  },
+  {
+   "voice": "nina",
+   "text": "Colaram um na vaca!",
+   "key": {
+    "vaca": "yellow"
+   },
+   "must": [
+    "colaram",
+    "vaca"
+   ],
+   "say": "Colaram um na vaca!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E a vaca voou. Com a mesma cara de sempre.",
+   "key": {
+    "cara": "red"
+   },
+   "must": [
+    "vaca",
+    "voou",
+    "cara"
+   ],
+   "say": "E a vaca voou. Com a mesma cara de sempre."
+  },
+  {
+   "voice": "bento",
+   "text": "Então… ninguém mais precisa de um herói?",
+   "key": {},
+   "must": [
+    "ninguém",
+    "precisa",
+    "herói"
+   ],
+   "say": "Então... ninguém mais precisa de um herói?"
+  },
+  {
+   "voice": "max",
+   "text": "Ninguém! Não é maravilhoso?",
+   "key": {
+    "maravilhoso": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "maravilhoso"
+   ],
+   "say": "Ninguém! Não é maravilhoso?"
+  },
+  {
+   "voice": "tigre",
+   "text": "Eu fui trocado por um adesivo.",
+   "key": {
+    "adesivo": "red"
+   },
+   "must": [
+    "trocado",
+    "adesivo"
+   ],
+   "say": "Eu fui trocado por um adesivo."
+  },
+  {
+   "voice": "dragao",
+   "text": "Eu vi um dragão de glitter. Eu vi, e eu chorei.",
+   "key": {
+    "glitter": "yellow"
+   },
+   "must": [
+    "vi",
+    "dragão",
+    "chorei"
+   ],
+   "say": "Eu vi um dragão de glitter. Eu vi, e eu chorei."
+  },
+  {
+   "voice": "nanquim",
+   "text": "Calma. Tudo que cola fácil… descola pior.",
+   "key": {
+    "descola": "red"
+   },
+   "must": [
+    "calma",
+    "cola",
+    "fácil",
+    "pior"
+   ],
+   "say": "Calma. Tudo que cola fácil... descola pior."
+  },
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, a padaria caiu. Pela terceira vez.",
+   "key": {
+    "terceira": "yellow"
+   },
+   "must": [
+    "seguinte",
+    "padaria",
+    "terceira"
+   ],
+   "say": "No dia seguinte, a padaria caiu. Pela terceira vez."
+  },
+  {
+   "voice": "vizinha",
+   "text": "O meu poder parou de funcionar!",
+   "key": {
+    "funcionar": "red"
+   },
+   "must": [
+    "poder",
+    "parou",
+    "funcionar"
+   ],
+   "say": "O meu poder parou de funcionar!"
+  },
+  {
+   "voice": "max",
+   "text": "Parou nada! Só acabou o teste grátis!",
+   "key": {
+    "grátis": "yellow"
+   },
+   "must": [
+    "parou",
+    "acabou",
+    "teste"
+   ],
+   "say": "Parou nada! Só acabou o teste grátis!"
+  },
+  {
+   "voice": "max",
+   "text": "Para continuar, assine o plano Ouro! Para sair, assine o plano Diamante!",
+   "key": {
+    "Ouro": "yellow",
+    "Diamante": "red"
+   },
+   "must": [
+    "continuar",
+    "assine",
+    "plano",
+    "diamante"
+   ],
+   "say": "Para continuar, assine o plano Ouro! Para sair, assine o plano Diamante!"
+  },
+  {
+   "voice": "nina",
+   "text": "Eu… também colei um.",
+   "key": {},
+   "must": [
+    "também",
+    "colei"
+   ],
+   "say": "Eu... também colei um."
+  },
+  {
+   "voice": "bento",
+   "text": "Nina! E o que esse aí faz?",
+   "key": {},
+   "must": [
+    "esse",
+    "faz"
+   ],
+   "say": "Nina! E o que esse aí faz?"
+  },
+  {
+   "voice": "nina",
+   "text": "Eu não sei. Eu não li. Eu só cliquei em aceito.",
+   "key": {
+    "aceito": "yellow"
+   },
+   "must": [
+    "sei",
+    "li",
+    "aceito"
+   ],
+   "say": "Eu não sei. Eu não li. Eu só cliquei em aceito."
+  },
+  {
+   "voice": "narradora",
+   "text": "E lá no rodapé, na menor letra do mundo, estava escrito: a sua sombra agora é nossa.",
+   "key": {
+    "sombra": "red"
+   },
+   "must": [
+    "letra",
+    "mundo",
+    "escrito",
+    "sombra"
+   ],
+   "say": "E lá no rodapé, na menor letra do mundo, estava escrito: a sua sombra agora é nossa.",
+   "pause": 0.8
+  }
+ ]
+}

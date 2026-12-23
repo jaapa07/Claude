@@ -20,3 +20,37 @@ arrependida, tem o irmão preso); Barão Borrão (o primeiro desenho do mundo, a
 **Pistas plantadas:** a galinha pisca no fim do ep 1; o Rabiscão só queria ser terminado (ep 3) e o Barão também (ep 7); "ela só está de perfil".
 
 **Gancho da temporada 2:** a oitava marca, nas costas da Dona Nanquim, abre os olhos.
+
+# TEMPORADA 2: A REPARTIÇÃO (tat8 a tat14)
+**Ideia:** a oitava marca acorda: é a Coruja da Sabedoria, que sabe tudo e só conta depois. Ela avisa que as tatuagens estão com o aluguel atrasado
+há três mil anos. O Doutor Carimbo confisca seis das sete e Bento precisa enfrentar o pior monstro de todos: a burocracia.
+
+| Ep | Arquivo | Título | Fera que volta |
+|---|---|---|---|
+| 1 | tat8 | A Oitava Marca | (perde seis) |
+| 2 | tat9 | A Fila | Tigre |
+| 3 | tat10 | O Guichê Errado | Andorinha |
+| 4 | tat11 | A Reunião | Tartaruga |
+| 5 | tat12 | O Condomínio | Lobo |
+| 6 | tat13 | O Falecido | Serpente |
+| 7 | tat14 | O Último Carimbo | Dragão |
+
+**Elenco novo:** Coruja; Doutor Carimbo (espera há trezentos anos a resposta do próprio pedido de férias); Atendente; Senhor da Fila; Vizinha.
+
+# TEMPORADA 3: SEM DOR (tat15 a tat21)
+**Ideia:** Max Decalque, um chefe sorridente, vende superpoderes em adesivo, por assinatura e sem agulha. Todo mundo compra. Ninguém lê os termos.
+
+| Ep | Arquivo | Título | Alvo da piada |
+|---|---|---|---|
+| 1 | tat15 | Sem Dor | teste grátis |
+| 2 | tat16 | Termos de Uso | cancelar assinatura |
+| 3 | tat17 | O Guru | coach |
+| 4 | tat18 | A Fama | filtro e curtida |
+| 5 | tat19 | Cinco Estrelas | aplicativo e avaliação |
+| 6 | tat20 | A Atualização | ser trocado pela versão nova |
+| 7 | tat21 | A Ponta | tudo que é de verdade dói um pouco |
+
+**Elenco novo:** Max Decalque (também é um adesivo); Vivi, a atendente virtual (ganha pernas); Novo Bento; Rabisco vira guru.
+**Virada final:** a agulha aponta para o outro lado: agora quem tatua é o Bento, com medo. Ele herda o estúdio.
+
+**Produção:** falas em `roteiros.py N...`, música e efeitos em `trilha.py`, desenho em `heroi/tatlib.js` + `heroi/tat2lib.js`.

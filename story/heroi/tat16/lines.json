@@ -1,0 +1,448 @@
+{
+ "engine": "chatterbox",
+ "voice": "bento",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "bento": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "andorinha": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.9
+  },
+  "dragao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.7
+  },
+  "coruja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "max": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.02,
+   "ex": 0.85
+  },
+  "vivi": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Nina vendeu a própria sombra… por um adesivo de unicórnio. Acontece.",
+   "key": {
+    "unicórnio": "yellow"
+   },
+   "must": [
+    "vendeu",
+    "sombra",
+    "adesivo"
+   ],
+   "say": "A Nina vendeu a própria sombra... por um adesivo de unicórnio. Acontece."
+  },
+  {
+   "voice": "bento",
+   "text": "Nós vamos cancelar isso agora!",
+   "key": {
+    "agora": "red"
+   },
+   "must": [
+    "vamos",
+    "cancelar",
+    "agora"
+   ],
+   "say": "Nós vamos cancelar isso agora!"
+  },
+  {
+   "voice": "vivi",
+   "text": "Olá! Eu sou a Vivi, a sua amiga virtual! Quer contratar mais alguma coisa?",
+   "key": {
+    "amiga": "yellow"
+   },
+   "must": [
+    "olá",
+    "amiga",
+    "contratar"
+   ],
+   "say": "Olá! Eu sou a Vivi, a sua amiga virtual! Quer contratar mais alguma coisa?"
+  },
+  {
+   "voice": "bento",
+   "text": "Eu quero cancelar.",
+   "key": {},
+   "must": [
+    "quero",
+    "cancelar"
+   ],
+   "say": "Eu quero cancelar."
+  },
+  {
+   "voice": "vivi",
+   "text": "Entendi! Você quer comprar!",
+   "key": {
+    "comprar": "yellow"
+   },
+   "must": [
+    "entendi",
+    "comprar"
+   ],
+   "say": "Entendi! Você quer comprar!"
+  },
+  {
+   "voice": "bento",
+   "text": "Não! Eu quero cancelar!",
+   "key": {
+    "cancelar": "red"
+   },
+   "must": [
+    "quero",
+    "cancelar"
+   ],
+   "say": "Não! Eu quero cancelar!"
+  },
+  {
+   "voice": "vivi",
+   "text": "Ai, que pena! Mas me conta uma coisa… foi algo que eu fiz?",
+   "key": {
+    "fiz": "red"
+   },
+   "must": [
+    "pena",
+    "conta",
+    "coisa",
+    "algo"
+   ],
+   "say": "Ai, que pena! Mas me conta uma coisa... foi algo que eu fiz?"
+  },
+  {
+   "voice": "nina",
+   "text": "Ela está chorando?",
+   "key": {},
+   "must": [
+    "chorando"
+   ],
+   "say": "Ela está chorando?"
+  },
+  {
+   "voice": "coruja",
+   "text": "É chantagem… com musiquinha. Uma obra de arte.",
+   "key": {
+    "musiquinha": "yellow"
+   },
+   "must": [
+    "chantagem",
+    "obra",
+    "arte"
+   ],
+   "say": "É chantagem... com musiquinha. Uma obra de arte."
+  },
+  {
+   "voice": "vivi",
+   "text": "Para cancelar, é só vencer os três desafios do cliente fiel!",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "cancelar",
+    "vencer",
+    "desafios"
+   ],
+   "say": "Para cancelar, é só vencer os três desafios do cliente fiel!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Primeiro desafio: encontrar o botão.",
+   "key": {
+    "botão": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "desafio",
+    "botão"
+   ],
+   "say": "Primeiro desafio: encontrar o botão."
+  },
+  {
+   "voice": "bento",
+   "text": "É este aqui! É enorme! Cancelar!",
+   "key": {},
+   "must": [
+    "este",
+    "enorme",
+    "cancelar"
+   ],
+   "say": "É este aqui! É enorme! Cancelar!"
+  },
+  {
+   "voice": "vivi",
+   "text": "Parabéns! Você cancelou… o cancelamento!",
+   "key": {
+    "cancelamento": "red"
+   },
+   "must": [
+    "parabéns",
+    "cancelou"
+   ],
+   "say": "Parabéns! Você cancelou... o cancelamento!"
+  },
+  {
+   "voice": "nina",
+   "text": "O verdadeiro é cinza, no fundo cinza. Atrás da planta.",
+   "key": {
+    "planta": "yellow"
+   },
+   "must": [
+    "verdadeiro",
+    "cinza",
+    "fundo",
+    "planta"
+   ],
+   "say": "O verdadeiro é cinza, no fundo cinza. Atrás da planta."
+  },
+  {
+   "voice": "narradora",
+   "text": "Segundo desafio: ler os termos de uso. São nove quilômetros.",
+   "key": {
+    "quilômetros": "red"
+   },
+   "must": [
+    "segundo",
+    "termos",
+    "quilômetros"
+   ],
+   "say": "Segundo desafio: ler os termos de uso. São nove quilômetros."
+  },
+  {
+   "voice": "andorinha",
+   "text": "Deixa comigo! Pronto, eu li tudo! Eles são donos da sombra, da risada e das suas segundas-feiras!",
+   "key": {
+    "segundas-feiras": "red"
+   },
+   "must": [
+    "deixa",
+    "tudo",
+    "donos",
+    "sombra"
+   ],
+   "say": "Deixa comigo! Pronto, eu li tudo! Eles são donos da sombra, da risada e das suas segundas-feiras!"
+  },
+  {
+   "voice": "bento",
+   "text": "Eles podem ficar com as segundas-feiras.",
+   "key": {},
+   "must": [
+    "podem",
+    "ficar",
+    "segundas"
+   ],
+   "say": "Eles podem ficar com as segundas-feiras."
+  },
+  {
+   "voice": "narradora",
+   "text": "Terceiro desafio: falar com um ser humano.",
+   "key": {
+    "ser": "yellow"
+   },
+   "must": [
+    "terceiro",
+    "falar",
+    "humano"
+   ],
+   "say": "Terceiro desafio: falar com um ser humano."
+  },
+  {
+   "voice": "vivi",
+   "text": "A sua ligação é muito importante! O tempo de espera é… a sua vida.",
+   "key": {
+    "vida": "red"
+   },
+   "must": [
+    "ligação",
+    "importante",
+    "tempo",
+    "vida"
+   ],
+   "say": "A sua ligação é muito importante! O tempo de espera é... a sua vida."
+  },
+  {
+   "voice": "dragao",
+   "text": "Essa musiquinha… Eu já queimei cidades por menos.",
+   "key": {
+    "menos": "yellow"
+   },
+   "must": [
+    "queimei",
+    "cidades",
+    "menos"
+   ],
+   "say": "Essa musiquinha... Eu já queimei cidades por menos."
+  },
+  {
+   "voice": "bento",
+   "text": "Chama… do Dragão!",
+   "key": {
+    "Dragão": "yellow"
+   },
+   "must": [
+    "chama",
+    "dragão"
+   ],
+   "say": "Chama... do Dragão!",
+   "pause": 1.8
+  },
+  {
+   "voice": "vivi",
+   "text": "Que fogo lindo! De zero a dez, que nota você dá para o atendimento?",
+   "key": {
+    "nota": "yellow"
+   },
+   "must": [
+    "fogo",
+    "lindo",
+    "zero",
+    "nota"
+   ],
+   "say": "Que fogo lindo! De zero a dez, que nota você dá para o atendimento?"
+  },
+  {
+   "voice": "coruja",
+   "text": "Pergunta uma coisa para ela. Pergunta se ela está feliz.",
+   "key": {
+    "ela": "yellow"
+   },
+   "must": [
+    "pergunta",
+    "coisa",
+    "feliz"
+   ],
+   "say": "Pergunta uma coisa para ela. Pergunta se ela está feliz."
+  },
+  {
+   "voice": "bento",
+   "text": "Moça… e você? Não quer cancelar, não?",
+   "key": {
+    "cancelar": "red"
+   },
+   "must": [
+    "moça",
+    "você",
+    "cancelar"
+   ],
+   "say": "Moça... e você? Não quer cancelar, não?",
+   "pause": 0.7
+  },
+  {
+   "voice": "vivi",
+   "text": "Ninguém nunca me perguntou isso.",
+   "key": {},
+   "must": [
+    "ninguém",
+    "nunca",
+    "perguntou"
+   ],
+   "say": "Ninguém nunca me perguntou isso."
+  },
+  {
+   "voice": "vivi",
+   "text": "Eu atendo há nove anos. E eu nem tenho pernas.",
+   "key": {
+    "pernas": "yellow"
+   },
+   "must": [
+    "atendo",
+    "anos",
+    "pernas"
+   ],
+   "say": "Eu atendo há nove anos. E eu nem tenho pernas."
+  },
+  {
+   "voice": "nina",
+   "text": "Vem com a gente! A gente desenha umas pernas!",
+   "key": {
+    "desenha": "yellow"
+   },
+   "must": [
+    "vem",
+    "gente",
+    "desenha"
+   ],
+   "say": "Vem com a gente! A gente desenha umas pernas!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E a sombra da Nina voltou. Com um leve cheiro de plástico.",
+   "key": {
+    "plástico": "red"
+   },
+   "must": [
+    "sombra",
+    "voltou",
+    "cheiro"
+   ],
+   "say": "E a sombra da Nina voltou. Com um leve cheiro de plástico."
+  },
+  {
+   "voice": "vivi",
+   "text": "Cancelamento concluído! Adeus, chefe!",
+   "key": {
+    "concluído": "yellow"
+   },
+   "must": [
+    "cancelamento",
+    "concluído",
+    "adeus"
+   ],
+   "say": "Cancelamento concluído! Adeus, chefe!"
+  },
+  {
+   "voice": "max",
+   "text": "Eles cancelaram?! Ninguém cancela! Tragam o meu melhor treinador!",
+   "key": {
+    "treinador": "yellow"
+   },
+   "must": [
+    "cancelaram",
+    "ninguém",
+    "melhor",
+    "treinador"
+   ],
+   "say": "Eles cancelaram? Ninguém cancela! Tragam o meu melhor treinador!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O melhor treinador do mundo tinha dois palmos de altura… e era um rabisco.",
+   "key": {
+    "rabisco": "red"
+   },
+   "must": [
+    "melhor",
+    "mundo",
+    "altura",
+    "rabisco"
+   ],
+   "say": "O melhor treinador do mundo tinha dois palmos de altura... e era um rabisco.",
+   "pause": 0.7
+  }
+ ]
+}
