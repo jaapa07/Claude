@@ -71,10 +71,22 @@ def main(serie, ep):
     fx = np.zeros(n + SR * 7); vol = np.ones(n); tr = 0
     def poe(t, nome, g=1):
         x = FX[nome](); x = x / max(np.abs(x).max(), 1e-6) * .32 * g; i = max(0, int(t * SR)); fx[i:i + len(x)] += x
+    fl = tm["falas"]                                   # efeitos marcados no ritmo de referência -> tempo real (inverso do warp de cenario.js)
+    def real(t0, dt):
+        t, resta = t0, dt
+        for l in fl:
+            if l["b"] <= t: continue
+            if resta <= 0: break
+            pausa = max(0, l["a"] - t)
+            if resta <= pausa: return t + resta
+            resta -= pausa; t = max(t, l["a"]); v = l.get("r", l["b"] - l["a"]) / (l["b"] - l["a"]); q = (l["b"] - t) * v
+            if resta <= q: return t + resta / v
+            resta -= q; t = l["b"]
+        return t + resta
     for c, m in zip(tm["cenas"], cenas):
         vol[int(c["a"] * SR):int(c["b"] * SR)] = m["mus"]
         if c["tr"]: poe(c["a"] - .45, "whoosh", .8)
-        for f in m["fx"]: poe(c["f"][f[1]][0] + f[2], f[0], (f[3] if len(f) > 3 else 1) * {"plim": .75, "rufar": .7, "ronco": .9, "chuva": .35, "tic": .6, "whoosh": .8}.get(f[0], 1))
+        for f in m["fx"]: poe(real(c["f"][f[1]][0], f[2]), f[0], (f[3] if len(f) > 3 else 1) * {"plim": .75, "rufar": .7, "ronco": .9, "chuva": .35, "tic": .6, "whoosh": .8}.get(f[0], 1))
     fx = fx[:n]; mv = lambda x, w: np.convolve(x[::480], np.ones(w) / w, "same").repeat(480)[:len(x)] if len(x) % 480 == 0 else np.interp(np.arange(len(x)), np.arange(0, len(x), 480), np.convolve(x[::480], np.ones(w) / w, "same"))
     mus = trilha(tot, meta["tom"], zlib.crc32(serie.encode()) % 97 + ep); mus *= .075 / np.sqrt(np.mean(mus ** 2))
     fala = mv((np.abs(v) > .01).astype(float), 30); g = mv(vol, 25) * (1 - .52 * np.clip(fala * 1.6, 0, 1)); g *= np.minimum(1, np.linspace(0, tot, n) / .3) * np.minimum(1, (tot - np.linspace(0, tot, n)) / 1.2)

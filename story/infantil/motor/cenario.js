@@ -87,13 +87,19 @@ function escuro(a){g.save();g.setTransform(S,0,0,S,0,0);g.fillStyle=`rgba(8,4,34
 // série = {id, titulo:[l1,l2], eps:[{sub, cenas:[{f:[[quem,fala,{gap,say}],...], d(k){...}, fx:[[som,linha,dt,vol]], tr:1, mus:0}]}]}
 const vinheta=on(mk(W*S,H*S),()=>{const q=g.createRadialGradient(W*S/2,H*S/2,W*S*.55,W*S/2,H*S/2,H*S*.62);q.addColorStop(0,'rgba(20,0,50,0)');q.addColorStop(1,'rgba(20,0,50,.42)');g.fillStyle=q;g.fillRect(0,0,W*S,H*S);g.globalAlpha=.12;g.fillStyle=giz;g.fillRect(0,0,W*S,H*S)});
 let EP,TM;
+// tempo real -> tempo em que as cenas foram desenhadas (cada fala tem duração real b-a e duração de referência r); desfaz() é o inverso, usado nos efeitos
+function warp(T){let d=0;for(const l of TM.falas){if(T<=l.a)break;d+=(l.r-(l.b-l.a))*Math.min(1,(T-l.a)/(l.b-l.a))}return T+d}
+// legenda: uma linha, palavra falada em amarelo
+function legenda(T){const l=TM.leg&&TM.leg.find(l=>T>=l.a&&T<l.b);if(!l)return;g.save();g.setTransform(S,0,0,S,0,0);let z=68;const f=()=>g.font=`800 ${z}px Baloo`;f();const tx=l.w.map(w=>w[0]);let w=g.measureText(tx.join(' ')).width;if(w>640){z*=640/w;f();w=g.measureText(tx.join(' ')).width}
+ const e=g.measureText(' ').width,k=.86+.14*ease((T-l.a)/.1);g.translate(W/2,1105);g.scale(k,k);g.textBaseline='middle';g.textAlign='left';g.lineJoin='round';let i=0;while(i+1<l.w.length&&T>=l.w[i+1][1])i++;
+ let x=-w/2;const xs=tx.map(t=>{const a=x;x+=g.measureText(t).width+e;return a});g.strokeStyle='#24104a';g.lineWidth=22;tx.forEach((t,j)=>g.strokeText(t,xs[j],3));tx.forEach((t,j)=>{g.fillStyle=j==i?'#ffd23a':'#fff';g.fillText(t,xs[j],0)});g.restore()}
 const chamada=(k,n,fim)=>{const t=k.E(n)-.15;if(t>0){g.save();g.setTransform(S,0,0,S,0,0);txt(fim?'FIM!':'CONTINUA...',W/2,130,fim?130:84,'ouro',{k:Math.max(.001,spring(t*1.2)),r:sin(k.T*3)*.02});g.restore()}};
 const T1=(k,y,t0=.1)=>titulo(k.t-t0,k.TT[0],k.TT[1],'Parte '+(SERIE.eps.indexOf(EP)+1)+': '+EP.sub,y);
 function falando(q,T){for(const l of TM.falas)if((l.q==q||l.q=='todos'&&q!='N')&&T>=l.a&&T<=l.b){const i=(T-l.a)*30;const e=l.env;return mix(e[Math.floor(i)]||0,e[Math.ceil(i)]||0,i%1)}return 0}
-function seek(T){let i=0;while(i+1<TM.cenas.length&&T>=TM.cenas[i+1].a)i++;const ce=TM.cenas[i],c=EP.cenas[i],k={T,t:T-ce.a,dur:ce.b-ce.a,p:clamp((T-ce.a)/(ce.b-ce.a)),L:n=>T-ce.f[n][0],E:n=>T-ce.f[n][1],tk:q=>falando(q,T),TT:SERIE.titulo,ep:EP};
+function seek(T){let i=0;while(i+1<TM.cenas.length&&T>=TM.cenas[i+1].a)i++;const ce=TM.cenas[i],c=EP.cenas[i],tw=warp(T),k={T,t:tw-warp(ce.a),dur:ce.b-ce.a,p:clamp((T-ce.a)/(ce.b-ce.a)),L:n=>tw-warp(ce.f[n][0]),E:n=>tw-warp(ce.f[n][1]),tk:q=>falando(q,T),TT:SERIE.titulo,ep:EP};
  k.b=(n,o)=>bicho(n,{t:T,talk:k.tk(n),fase:n.length*1.3+n.charCodeAt(0),...o});k.o=(q,o={})=>({t:T,talk:k.tk(q),...o});k.cam=(z0,z1,x=0,y=0,x1=x,y1=y)=>{const e=ease(k.p);cam={z:mix(z0,z1,e),x:mix(x,x1,e),y:mix(y,y1,e),r:0};lente()};k.tremor=(t,a=14)=>{if(t>0&&t<.7){cam.x+=sin(t*70)*a*(1-t/.7);cam.y+=cos(t*83)*a*(1-t/.7);lente()}};
  cam={z:1,x:0,y:0,r:0};g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;k.cam(1,1.05);c.d(k);g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;if(c.txt)c.txt(k);
  // passagem de nuvens
  for(let j=1;j<TM.cenas.length;j++)if(EP.cenas[j].tr){const q=(T-TM.cenas[j].a+.45)/.95;if(q>0&&q<1)for(let n=0;n<15;n++){const yy=(n%5)*300+40,x=mix(-700,1450,q)+(n/5|0)*190-190+hash(n)*60;tufo(x,yy,2.1,'#ecd8f2',1,14)}}
- const fim=TM.total-T;g.setTransform(1,0,0,1,0,0);g.drawImage(vinheta,0,0);if(fim<.4||T<.12){g.fillStyle=`rgba(20,8,50,${fim<.4?1-fim/.4:0})`;g.fillRect(0,0,W*S,H*S)}}
+ const fim=TM.total-T;g.setTransform(1,0,0,1,0,0);g.drawImage(vinheta,0,0);legenda(T);if(fim<.4||T<.12){g.fillStyle=`rgba(20,8,50,${fim<.4?1-fim/.4:0})`;g.fillRect(0,0,W*S,H*S)}}
 async function abrir(n,tm){EP=SERIE.eps[n];TM=tm;const f=new FontFace('Baloo','url(/motor/fontes/baloo-2-latin-800-normal.woff2)',{weight:'800'});await f.load();document.fonts.add(f)}
