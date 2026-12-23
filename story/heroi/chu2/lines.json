@@ -1,0 +1,423 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "conde": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.86,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Depois do ogro, Juca virou o herói oficial. O salário era uma medalha. De papelão.",
+   "key": {
+    "medalha": "yellow"
+   },
+   "must": [
+    "medalha",
+    "papelão"
+   ],
+   "say": "Depois do ogro, Juca virou o herói oficial. O salário era uma medalha. De papelão."
+  },
+  {
+   "voice": "prefeito",
+   "text": "E um escritório só seu! A dois quilômetros daqui!",
+   "key": {
+    "daqui": "red"
+   },
+   "must": [
+    "escritório",
+    "quilômetros"
+   ],
+   "say": "E um escritório só seu! A dois quilômetros daqui!"
+  },
+  {
+   "voice": "juca",
+   "text": "Isto aqui é um buraco.",
+   "key": {
+    "buraco": "yellow"
+   },
+   "must": [
+    "aqui",
+    "buraco"
+   ],
+   "say": "Isto aqui é um buraco."
+  },
+  {
+   "voice": "prefeito",
+   "text": "E a vista? Dá para ver o céu!",
+   "key": {
+    "céu": "yellow"
+   },
+   "must": [
+    "vista",
+    "para"
+   ],
+   "say": "E a vista? Dá para ver o céu!",
+   "pause": 0.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, chegou um visitante. Muito fino. Muito pálido.",
+   "key": {
+    "pálido": "red"
+   },
+   "must": [
+    "naquela",
+    "visitante"
+   ],
+   "say": "Naquela noite, chegou um visitante. Muito fino. Muito pálido."
+  },
+  {
+   "voice": "conde",
+   "text": "Boa noite. Eu sou o Conde Refinado. Vampiro. Mas de boa família.",
+   "key": {
+    "Refinado": "yellow"
+   },
+   "must": [
+    "refinado",
+    "família"
+   ],
+   "say": "Boa noite. Eu sou o Conde Refinado. Vampiro. Mas de boa família."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele não morde qualquer um. Ele experimenta.",
+   "key": {
+    "experimenta": "yellow"
+   },
+   "must": [
+    "qualquer",
+    "experimenta"
+   ],
+   "say": "Ele não morde qualquer um. Ele experimenta."
+  },
+  {
+   "voice": "velho",
+   "text": "Socorro! Ele me chamou de vinagre!",
+   "key": {
+    "vinagre": "red"
+   },
+   "must": [
+    "socorro",
+    "vinagre"
+   ],
+   "say": "Socorro! Ele me chamou de vinagre!"
+  },
+  {
+   "voice": "conde",
+   "text": "Safra antiga. Gosto de remédio. E muita fofoca.",
+   "key": {
+    "fofoca": "yellow"
+   },
+   "must": [
+    "remédio",
+    "fofoca"
+   ],
+   "say": "Safra antiga. Gosto de remédio. E muita fofoca."
+  },
+  {
+   "voice": "conde",
+   "text": "O prefeito? Não, obrigado. É só espuma.",
+   "key": {
+    "espuma": "red"
+   },
+   "must": [
+    "prefeito",
+    "obrigado"
+   ],
+   "say": "O prefeito? Não, obrigado. É só espuma."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Eu estou ofendido! Mas estou vivo!",
+   "key": {
+    "vivo": "yellow"
+   },
+   "must": [
+    "estou",
+    "ofendido",
+    "estou"
+   ],
+   "say": "Eu estou ofendido! Mas estou vivo!"
+  },
+  {
+   "voice": "bia",
+   "text": "Juca, esse vampiro só morde no pescoço. E vem atrás de você.",
+   "key": {
+    "pescoço": "yellow"
+   },
+   "must": [
+    "vampiro",
+    "pescoço"
+   ],
+   "say": "Juca, esse vampiro só morde no pescoço. E vem atrás de você."
+  },
+  {
+   "voice": "juca",
+   "text": "Então a gente precisa mudar o cardápio.",
+   "key": {
+    "cardápio": "yellow"
+   },
+   "must": [
+    "precisa",
+    "cardápio"
+   ],
+   "say": "Então a gente precisa mudar o cardápio."
+  },
+  {
+   "voice": "narradora",
+   "text": "O plano era simples. O Juca ia dormir… ao contrário.",
+   "key": {
+    "contrário": "yellow"
+   },
+   "must": [
+    "simples",
+    "contrário"
+   ],
+   "say": "O plano era simples. O Juca ia dormir... ao contrário."
+  },
+  {
+   "voice": "fungo",
+   "text": "Espera. Eu vou ser o pescoço? Eu nem passei creme!",
+   "key": {
+    "pescoço": "red"
+   },
+   "must": [
+    "pescoço",
+    "passei"
+   ],
+   "say": "Espera. Eu vou ser o pescoço? Eu nem passei creme!",
+   "pause": 0.4
+  },
+  {
+   "voice": "conde",
+   "text": "Ah, um jovem. Pele grossa. Aroma forte. Isto é… queijo?",
+   "key": {
+    "queijo": "yellow"
+   },
+   "must": [
+    "grossa",
+    "queijo"
+   ],
+   "say": "Ah, um jovem. Pele grossa. Aroma forte. Isto é... queijo?"
+  },
+  {
+   "voice": "fungo",
+   "text": "Da casa. Feito à mão.",
+   "key": {
+    "mão": "yellow"
+   },
+   "must": [
+    "casa",
+    "feito"
+   ],
+   "say": "Da casa. Feito à mão."
+  },
+  {
+   "voice": "conde",
+   "text": "Sinto notas de madeira. De meia molhada. E de… arrependimento.",
+   "key": {
+    "arrependimento": "red"
+   },
+   "must": [
+    "molhada",
+    "arrependimento"
+   ],
+   "say": "Sinto notas de madeira. De meia molhada. E de... arrependimento."
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele mordeu.",
+   "key": {
+    "mordeu": "yellow"
+   },
+   "must": [
+    "mordeu"
+   ],
+   "say": "E ele mordeu.",
+   "pause": 1.6
+  },
+  {
+   "voice": "conde",
+   "text": "Eu tenho oitocentos anos. Eu vi guerras. Eu vi a peste.",
+   "key": {
+    "peste": "red"
+   },
+   "must": [
+    "oitocentos",
+    "guerras"
+   ],
+   "say": "Eu tenho oitocentos anos. Eu vi guerras. Eu vi a peste."
+  },
+  {
+   "voice": "conde",
+   "text": "A peste era melhor!",
+   "key": {
+    "melhor": "yellow"
+   },
+   "must": [
+    "peste",
+    "melhor"
+   ],
+   "say": "A peste era melhor!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele tentou virar morcego. O morcego desmaiou.",
+   "key": {
+    "desmaiou": "red"
+   },
+   "must": [
+    "morcego",
+    "morcego",
+    "desmaiou"
+   ],
+   "say": "Ele tentou virar morcego. O morcego desmaiou.",
+   "pause": 0.4
+  },
+  {
+   "voice": "conde",
+   "text": "Abram a janela! Eu prefiro o sol!",
+   "key": {
+    "sol": "yellow"
+   },
+   "must": [
+    "janela",
+    "prefiro"
+   ],
+   "say": "Abram a janela! Eu prefiro o sol!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E foi assim que um vampiro pediu para ver o amanhecer.",
+   "key": {
+    "amanhecer": "yellow"
+   },
+   "must": [
+    "vampiro",
+    "amanhecer"
+   ],
+   "say": "E foi assim que um vampiro pediu para ver o amanhecer."
+  },
+  {
+   "voice": "conde",
+   "text": "Que dia… lindo.",
+   "key": {
+    "lindo": "yellow"
+   },
+   "must": [
+    "lindo"
+   ],
+   "say": "Que dia... lindo.",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele virou pó. E o pó saiu correndo.",
+   "key": {
+    "correndo": "red"
+   },
+   "must": [
+    "virou",
+    "correndo"
+   ],
+   "say": "Ele virou pó. E o pó saiu correndo."
+  },
+  {
+   "voice": "velho",
+   "text": "Ele me mordeu! E agora eu tenho uma sede horrível… de fofoca!",
+   "key": {
+    "fofoca": "yellow"
+   },
+   "must": [
+    "horrível",
+    "fofoca"
+   ],
+   "say": "Ele me mordeu! E agora eu tenho uma sede horrível... de fofoca!"
+  },
+  {
+   "voice": "bia",
+   "text": "Isso o senhor já tinha.",
+   "key": {
+    "tinha": "yellow"
+   },
+   "must": [
+    "senhor",
+    "tinha"
+   ],
+   "say": "Isso o senhor já tinha."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Para homenagear o nosso herói, uma estátua! Minha!",
+   "key": {
+    "Minha": "yellow"
+   },
+   "must": [
+    "homenagear",
+    "estátua"
+   ],
+   "say": "Para homenagear o nosso herói, uma estátua! Minha!"
+  },
+  {
+   "voice": "juca",
+   "text": "Fungo, você ouviu esse barulho?",
+   "key": {},
+   "must": [
+    "ouviu",
+    "barulho"
+   ],
+   "say": "Fungo, você ouviu esse barulho?"
+  },
+  {
+   "voice": "fungo",
+   "text": "Ouvi. Vem lá de baixo. Vem do cemitério.",
+   "key": {
+    "cemitério": "red"
+   },
+   "must": [
+    "baixo",
+    "cemitério"
+   ],
+   "say": "Ouvi. Vem lá de baixo. Vem do cemitério.",
+   "pause": 0.9
+  }
+ ]
+}
