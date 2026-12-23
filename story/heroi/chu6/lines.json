@@ -1,0 +1,452 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.75
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "lixa": {
+   "ref": null,
+   "pitch": 1.0,
+   "ex": 0.45
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.64,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Doutora Lixa tinha uma mala, um sorriso… e nenhuma sombra.",
+   "key": {
+    "Lixa": "yellow",
+    "sombra": "red"
+   },
+   "must": [
+    "sorriso",
+    "nenhuma"
+   ],
+   "say": "A Doutora Lixa tinha uma mala, um sorriso... e nenhuma sombra."
+  },
+  {
+   "voice": "lixa",
+   "text": "Em uma hora, querido, você vai ser normal.",
+   "key": {
+    "normal": "yellow"
+   },
+   "must": [
+    "querido",
+    "normal"
+   ],
+   "say": "Em uma hora, querido, você vai ser normal."
+  },
+  {
+   "voice": "juca",
+   "text": "Normal? Igual a todo mundo?",
+   "key": {},
+   "must": [
+    "normal",
+    "mundo"
+   ],
+   "say": "Normal? Igual a todo mundo?"
+  },
+  {
+   "voice": "lixa",
+   "text": "Vai ter festa. Vai ter abraço. Vai ter até sandália.",
+   "key": {
+    "sandália": "yellow"
+   },
+   "must": [
+    "abraço",
+    "sandália"
+   ],
+   "say": "Vai ter festa. Vai ter abraço. Vai ter até sandália."
+  },
+  {
+   "voice": "fungo",
+   "text": "Juca, não! Ela trouxe uma escova!",
+   "key": {
+    "escova": "red"
+   },
+   "must": [
+    "trouxe",
+    "escova"
+   ],
+   "say": "Juca, não! Ela trouxe uma escova!"
+  },
+  {
+   "voice": "juca",
+   "text": "Fungo… eu só queria que a minha avó me abraçasse sem máscara.",
+   "key": {
+    "máscara": "yellow"
+   },
+   "must": [
+    "abraçasse",
+    "máscara"
+   ],
+   "say": "Fungo... eu só queria que a minha avó me abraçasse sem máscara.",
+   "pause": 0.4
+  },
+  {
+   "voice": "fungo",
+   "text": "Então vai. Eu já morei em lugar pior. É mentira. Eu nunca morei.",
+   "key": {
+    "morei": "red"
+   },
+   "must": [
+    "morei",
+    "mentira",
+    "morei"
+   ],
+   "say": "Então vai. Eu já morei em lugar pior. É mentira. Eu nunca morei."
+  },
+  {
+   "voice": "narradora",
+   "text": "Foram sete baldes. Três escovas. E um padre.",
+   "key": {
+    "padre": "yellow"
+   },
+   "must": [
+    "baldes",
+    "escovas"
+   ],
+   "say": "Foram sete baldes. Três escovas. E um padre."
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Fungo… foi embora pelo ralo.",
+   "key": {
+    "ralo": "red"
+   },
+   "must": [
+    "fungo",
+    "embora"
+   ],
+   "say": "E o Fungo... foi embora pelo ralo.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Juca cheirou o próprio pé. Era cheiro de flor.",
+   "key": {
+    "flor": "yellow"
+   },
+   "must": [
+    "cheirou",
+    "próprio"
+   ],
+   "say": "Juca cheirou o próprio pé. Era cheiro de flor."
+  },
+  {
+   "voice": "vo",
+   "text": "Vem cá, meu filho! Nossa… que cheiro de ninguém.",
+   "key": {
+    "ninguém": "red"
+   },
+   "must": [
+    "cheiro",
+    "ninguém"
+   ],
+   "say": "Vem cá, meu filho! Nossa... que cheiro de ninguém."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Juca! Meu querido! Vem para a primeira fila!",
+   "key": {
+    "primeira": "yellow"
+   },
+   "must": [
+    "querido",
+    "primeira"
+   ],
+   "say": "Juca! Meu querido! Vem para a primeira fila!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo abraçou o Juca. Até gente que tinha votado contra.",
+   "key": {
+    "contra": "red"
+   },
+   "must": [
+    "abraçou",
+    "contra"
+   ],
+   "say": "Todo mundo abraçou o Juca. Até gente que tinha votado contra."
+  },
+  {
+   "voice": "bia",
+   "text": "E aí? Você está feliz?",
+   "key": {
+    "feliz": "yellow"
+   },
+   "must": [
+    "está",
+    "feliz"
+   ],
+   "say": "E aí? Você está feliz?"
+  },
+  {
+   "voice": "juca",
+   "text": "Estou. Eu acho. O meu pé está frio.",
+   "key": {
+    "frio": "red"
+   },
+   "must": [
+    "estou",
+    "frio"
+   ],
+   "say": "Estou. Eu acho. O meu pé está frio.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no alto da torre, a doutora acendeu uma luz vermelha.",
+   "key": {
+    "vermelha": "red"
+   },
+   "must": [
+    "acendeu",
+    "vermelha"
+   ],
+   "say": "E, no alto da torre, a doutora acendeu uma luz vermelha."
+  },
+  {
+   "voice": "lixa",
+   "text": "Majestade? O menino foi lavado. Pode vir jantar.",
+   "key": {
+    "lavado": "yellow"
+   },
+   "must": [
+    "majestade",
+    "jantar"
+   ],
+   "say": "Majestade? O menino foi lavado. Pode vir jantar."
+  },
+  {
+   "voice": "bia",
+   "text": "Ela é uma bruxa!",
+   "key": {
+    "bruxa": "red"
+   },
+   "must": [
+    "bruxa"
+   ],
+   "say": "Ela é uma bruxa!"
+  },
+  {
+   "voice": "lixa",
+   "text": "Eu sou médica! A bruxaria é só um bico!",
+   "key": {
+    "médica": "yellow"
+   },
+   "must": [
+    "médica",
+    "bruxaria"
+   ],
+   "say": "Eu sou médica! A bruxaria é só um bico!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O chão tremeu. A floresta abriu. E vieram todos.",
+   "key": {
+    "todos": "yellow"
+   },
+   "must": [
+    "floresta",
+    "vieram"
+   ],
+   "say": "O chão tremeu. A floresta abriu. E vieram todos."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ogros. Vampiros. Um bicho que era só joelho. E, na frente de todos, o rei.",
+   "key": {
+    "joelho": "red"
+   },
+   "must": [
+    "vampiros",
+    "frente"
+   ],
+   "say": "Ogros. Vampiros. Um bicho que era só joelho. E, na frente de todos, o rei."
+  },
+  {
+   "voice": "rei",
+   "text": "Eu sou o Rei dos Monstros. Por dez anos, esta cidade fedeu. Hoje, ela cheira a comida.",
+   "key": {
+    "fedeu": "red"
+   },
+   "must": [
+    "monstros",
+    "comida"
+   ],
+   "say": "Eu sou o Rei dos Monstros. Por dez anos, esta cidade fedeu. Hoje, ela cheira a comida."
+  },
+  {
+   "voice": "juca",
+   "text": "Dez anos? Mas… é a minha idade.",
+   "key": {
+    "idade": "yellow"
+   },
+   "must": [
+    "minha",
+    "idade"
+   ],
+   "say": "Dez anos? Mas... é a minha idade."
+  },
+  {
+   "voice": "bia",
+   "text": "Juca, nunca foi o prefeito. Era você. Você protegia a cidade até dormindo.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "protegia",
+    "dormindo"
+   ],
+   "say": "Juca, nunca foi o prefeito. Era você. Você protegia a cidade até dormindo."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Eu posso explicar!",
+   "key": {
+    "explicar": "red"
+   },
+   "must": [
+    "posso",
+    "explicar"
+   ],
+   "say": "Eu posso explicar!"
+  },
+  {
+   "voice": "juca",
+   "text": "Chulé… supremo!",
+   "key": {
+    "supremo": "yellow"
+   },
+   "must": [
+    "chulé",
+    "supremo"
+   ],
+   "say": "Chulé... supremo!",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Saiu um cheirinho de flor. E uma borboleta pousou.",
+   "key": {
+    "borboleta": "yellow"
+   },
+   "must": [
+    "cheirinho",
+    "borboleta"
+   ],
+   "say": "Saiu um cheirinho de flor. E uma borboleta pousou.",
+   "pause": 0.5
+  },
+  {
+   "voice": "rei",
+   "text": "Que fofo.",
+   "key": {
+    "fofo": "yellow"
+   },
+   "must": [
+    "fofo"
+   ],
+   "say": "Que fofo."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, pela primeira vez, o Juca teve que correr.",
+   "key": {
+    "correr": "red"
+   },
+   "must": [
+    "primeira",
+    "correr"
+   ],
+   "say": "E, pela primeira vez, o Juca teve que correr."
+  },
+  {
+   "voice": "rei",
+   "text": "Podem servir o jantar. Eu começo pela avó.",
+   "key": {
+    "avó": "red"
+   },
+   "must": [
+    "jantar",
+    "começo"
+   ],
+   "say": "Podem servir o jantar. Eu começo pela avó."
+  },
+  {
+   "voice": "juca",
+   "text": "A minha avó, não!",
+   "key": {
+    "não": "red"
+   },
+   "must": [
+    "minha"
+   ],
+   "say": "A minha avó, não!",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, lá embaixo, no esgoto… se ouviu uma pequena tosse.",
+   "key": {
+    "tosse": "yellow"
+   },
+   "must": [
+    "embaixo",
+    "pequena"
+   ],
+   "say": "Mas, lá embaixo, no esgoto... se ouviu uma pequena tosse."
+  },
+  {
+   "voice": "fungo",
+   "text": "Alguém aí falou… em jantar?",
+   "key": {
+    "jantar": "yellow"
+   },
+   "must": [
+    "alguém",
+    "jantar"
+   ],
+   "say": "Alguém aí falou... em jantar?",
+   "pause": 0.9
+  }
+ ]
+}

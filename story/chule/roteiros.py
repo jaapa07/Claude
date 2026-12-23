@@ -182,7 +182,7 @@ narradora|Todo mundo abraçou o Juca. Até gente que tinha votado _contra_.
 bia|E aí? Você está *feliz*?
 juca|Estou. Eu acho. O meu pé está _frio_.|.5
 narradora|E, no alto da torre, a doutora acendeu uma luz _vermelha_.
-lixa|Majestade? O pé está *limpo*. Pode vir jantar.
+lixa|Majestade? O menino foi *lavado*. Pode vir jantar.
 bia|Ela é uma _bruxa_!
 lixa|Eu sou *médica*! A bruxaria é só um bico!
 narradora|O chão tremeu. A floresta abriu. E vieram *todos*.
@@ -196,8 +196,8 @@ narradora|Saiu um cheirinho de flor. E uma *borboleta* pousou.|.5
 rei|Que *fofo*.
 narradora|E, pela primeira vez, o Juca teve que _correr_.
 rei|Podem servir o jantar. Eu começo pela _avó_.
-juca|Vó! Não!|.5
-narradora|Mas, lá embaixo, no esgoto… alguma coisa pequena *tossiu*.
+juca|A minha avó, _não_!|.5
+narradora|Mas, lá embaixo, no esgoto… se ouviu uma pequena *tosse*.
 fungo|Alguém aí falou… em *jantar*?|.9'''
 E[7]='''narradora|A cidade tinha uma hora de vida. O rei pediu *sobremesa* primeiro.
 juca|A culpa é minha. Eu só queria ser _normal_.
@@ -205,11 +205,11 @@ bia|A gente precisa do seu chulé de volta! Quanto tempo demora?
 juca|Uns dez _anos_.
 fungo|Com um bom sócio… dá para fazer em dez *minutos*!
 juca|Fungo! Você está *vivo*!
-fungo|Eu caí no esgoto. Foram as melhores *férias* da minha vida.
+fungo|Fui parar lá no esgoto. Foram as melhores *férias* da minha vida.
 fungo|Mas eu preciso de ajuda. Eu preciso de *pés*. De muitos pés.
 bia|Mas aqui só tem gente _cheirosa_.
 vo|Ah, é? Faz quarenta anos que eu escondo *isto* aqui.
-juca|Vó? A senhora _também_?
+juca|A senhora _também_, vó?
 narradora|E, um por um, todo mundo olhou para o próprio *sapato*.|.4
 velho|O meu é de _família_.
 prefeito|Eu passo perfume na *meia*. Desde criança.
