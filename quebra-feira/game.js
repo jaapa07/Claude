@@ -25,9 +25,9 @@ const FI={
  motoca:{n:'Motoca',t:'vento',hp:98,sp:1.32,dm:1.05,re:46,d:'Entregas de capacete e tênis. A maior velocidade da rua.',sn:'Entrega expressa',un:'Hora do rush',sk:'dash',uk:'flurry'},
  sereno:{n:'Sereno',t:'gelo',hp:83,sp:1,dm:0.82,re:60,d:'Vigia da madrugada. As mariposas do lampião caçam sozinhas.',sn:'Mariposa',un:'Ronda da noite',sk:'moth',uk:'moths'},
  filo:{n:'Filó',t:'vento',hp:108,sp:1.12,dm:1.08,re:54,d:'Rendeira brincalhona. Laça o rival e puxa para perto.',sn:'Laçada',un:'Toalha de festa',sk:'thread',uk:'doilies'},
- helice:{n:'Doutora Hélice',t:'fogo',hp:104,sp:.98,dm:0.93,re:52,d:'Inventora de escafandro. A hélice dá quatro pulos.',sn:'Engrenagem',un:'Chuva de peças',sk:'gear',uk:'gears'},
+ helice:{n:'Doutora Hélice',t:'fogo',hp:104,sp:.98,dm:0.93,re:52,d:'Inventora de jaleco. A hélice dá quatro pulos.',sn:'Engrenagem',un:'Chuva de peças',sk:'gear',uk:'gears'},
  cordel:{n:'Cordel',t:'vento',hp:101,sp:1.08,dm:1.02,re:58,d:'Xilogravura viva. Imprime cópias que saem correndo.',sn:'Segunda edição',un:'Tiragem completa',sk:'clone',uk:'clones'},
- poraque:{n:'Poraquê',t:'gelo',hp:99,sp:1.08,dm:0.97,re:68,d:'Mergulhador elétrico. O chicote é uma enguia.',sn:'Choque vivo',un:'Rio em curto',sk:'eel',uk:'shock'},
+ poraque:{n:'Poraquê',t:'gelo',hp:99,sp:1.08,dm:0.97,re:68,d:'Guerreiro elétrico do rio. Chama as enguias pra briga.',sn:'Choque vivo',un:'Rio em curto',sk:'eel',uk:'shock'},
  dandara:{n:'Dandara Sol',t:'fogo',hp:92,sp:1.05,dm:0.93,re:56,d:'Capoeirista que guarda o sol do meio-dia nas costas.',sn:'Bola de sol',un:'Sol a pino',sk:'sun',uk:'beam'},
  tatu:{n:'Tatu',t:'gelo',hp:104,sp:1,dm:0.92,re:50,d:'Cavador de garras enormes. Recupera vida sozinho.',sn:'Escavação',un:'Terra revirada',sk:'dash',uk:'flurry',regen:.009},
  mandacaru:{n:'Mandacaru',t:'fogo',hp:96,sp:1.02,dm:0.95,re:60,d:'Guerreira do sertão. Atira espinhos e planta cactos.',sn:'Rajada de espinhos',un:'Sertão em flor',sk:'thorn',uk:'cacti'}};
