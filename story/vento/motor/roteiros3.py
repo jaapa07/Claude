@@ -32,7 +32,7 @@ l|Davi? É *você?:teal*|.9
 f|A porta abriu sozinha. Bem *devagar.:red*|.9
 t|Não me machuca! Eu tenho medo de *fantasma!:yellow*|.5
 l|Você *é:teal* um fantasma.|.7
-t|Onde? *Onde?:red*|.7
+t|Onde? Onde ele *está?:red*|.7
 f|O nome dele é Tobias. Está no quarto treze faz quarenta *anos.:yellow*|.5
 l|Quem falou com a voz do meu *irmão?:teal*|.5
 t|Fala baixo. Foi a *Camareira.:red*|.7

@@ -48,9 +48,9 @@
   },
   {
    "v": "t",
-   "text": "Onde? Onde?",
+   "text": "Onde? Onde ele está?",
    "key": {
-    "Onde?": "red"
+    "está?": "red"
    },
    "pause": 0.7
   },
