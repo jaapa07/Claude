@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sino Fundo</title>
+<meta name="claude:search" content="Protótipo de um jogo de plataforma e exploração em 2D, do gênero metroidvania, em português. Você controla um sininho com um badalo numa vila afundada por uma represa: explora sete salas ligadas, ganha um poder que quebra paredes, descansa em bancos e enfrenta um chefe, o Sineiro. O visual lembra xilogravura de cordel, em verde-petróleo, barro e carmim.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Londrina+Solid:wght@400;900&display=swap">
+<style>
+:root { color-scheme: dark; --tinta: #0e2326; --creme: #f6ecd2; --rubro: #dd3f2b; --agua: #1f5253; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--agua); color: var(--creme); font: 500 17px/1.45 "Alegreya Sans", "Segoe UI", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+#palco { position: relative; width: min(100%, calc((100dvh - 62px) * 16 / 9)); aspect-ratio: 16 / 9; background: var(--tinta); container-type: size; overflow: hidden; flex: none; }
+canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+.tela { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2.6cqh; padding: 5cqh 6cqw; }
+h1, h2 { font-family: "Londrina Solid", "Arial Narrow", Impact, sans-serif; font-weight: 900; line-height: .92; margin: 0; }
+h1 { font-size: 23cqh; -webkit-text-stroke: 1.8cqh var(--tinta); paint-order: stroke fill; }
+h2 { font-size: 13cqh; }
+p { margin: 0; }
+#titulo { background: linear-gradient(90deg, rgb(14 35 38 / .9), rgb(14 35 38 / .62) 42%, transparent 72%); }
+#titulo p { max-width: 42cqw; font-size: max(15px, 4.4cqh); line-height: 1.3; }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; }
+button { font: 400 max(17px, 5cqh)/1 "Londrina Solid", "Arial Narrow", sans-serif; color: var(--creme); background: var(--tinta); border: 2px solid var(--creme); border-radius: 4px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+.fila button:first-child, .fila [hidden] + button { background: var(--rubro); }
+button:hover { background: var(--creme) !important; color: var(--tinta); }
+button:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 3px; }
+#pausa, #fim { background: rgb(14 35 38 / .88); }
+#fim { background: var(--creme); color: var(--tinta); }
+#fim button { border-color: var(--tinta); }
+#fim .fila button:last-child { background: transparent; color: var(--tinta); }
+#fim button:hover { background: var(--tinta) !important; color: var(--creme) !important; }
+#fim p { font-size: max(16px, 4.6cqh); }
+dl { display: flex; gap: 5cqw; margin: 0; }
+dt { font-size: max(14px, 3.6cqh); } dd { margin: 0; font: 900 11cqh/1 "Londrina Solid", sans-serif; color: #b52c1b; }
+#fala { justify-content: flex-end; align-items: center; padding: 0 0 5cqh; cursor: pointer; }
+#fala > div { width: min(84cqw, 720px); background: var(--creme); color: var(--tinta); border: 3px solid var(--tinta); border-radius: 5px; padding: 12px 18px 14px; }
+#fala-quem { font: 900 max(19px, 5.4cqh)/1.1 "Londrina Solid", sans-serif; color: #b52c1b; }
+#fala-texto { font-size: max(16px, 4.3cqh); line-height: 1.3; font-weight: 700; }
+#fala-mais { font-size: 14px; text-align: right; }
+#fala-op { display: flex; gap: 10px; } #fala-op button { margin-top: 10px; }
+footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding: 10px 16px; min-height: 62px; align-content: center; font-size: 15px; }
+kbd { font: 400 15px/1 "Londrina Solid", sans-serif; background: var(--creme); color: var(--tinta); border-radius: 3px; padding: 3px 7px; margin-right: 4px; display: inline-block; }
+#toque { display: none; }
+body:not(.joga) #toque { visibility: hidden; }
+@media (max-width: 760px) and (pointer: fine) { footer { font-size: 14px; gap: 3px 12px; } }
+@media (pointer: coarse) {
+  body { justify-content: space-around; }
+  footer { display: none; }
+  #toque { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 12px repeat(2, minmax(0, 1.25fr)); gap: 8px; width: min(100%, 620px); padding: 14px 14px max(14px, env(safe-area-inset-bottom)); touch-action: none; user-select: none; -webkit-user-select: none; }
+  #toque button { min-height: 62px; padding: 0 4px; font-size: 18px; touch-action: none; } #toque .on { background: var(--creme); color: var(--tinta); }
+  #toque .cima { grid-area: 1 / 2; } #toque .esq { grid-area: 2 / 1; } #toque .baixo { grid-area: 2 / 2; } #toque .dir { grid-area: 2 / 3; }
+  #toque .golpe { grid-area: 1 / 5; } #toque .repique { grid-area: 1 / 6; } #toque .eco { grid-area: 2 / 5; } #toque .pulo { grid-area: 2 / 6; background: var(--rubro); }
+  #toque .mapa { grid-area: 1 / 1; } #toque .pausa { grid-area: 1 / 3; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+  #palco { width: min(100%, calc(100dvh * 16 / 9)); }
+  #toque { position: fixed; inset: auto 0 0; width: 100%; grid-template-columns: repeat(3, 62px) 1fr repeat(2, 80px); }
+  #toque button { min-height: 52px; opacity: .62; }
+}
+</style>
+</head>
+<body>
+<main id="palco">
+  <canvas id="tela" width="1152" height="648" tabindex="0" aria-label="Jogo Sino Fundo"></canvas>
+  <section id="titulo" class="tela">
+    <h1>Sino Fundo</h1>
+    <p>A represa cobriu a vila, mas faltou uma badalada. Desça, sininho, e toque o sino da matriz.</p>
+    <div class="fila"><button id="continuar" hidden>Continuar</button><button id="novo">Descer</button><button class="som">Desligar o som</button></div>
+  </section>
+  <section id="fala" class="tela" hidden><div role="dialog" aria-live="polite"><div id="fala-quem"></div><div id="fala-texto"></div><div id="fala-op"></div><div id="fala-mais">Toque ou aperte X para seguir</div></div></section>
+  <section id="pausa" class="tela" hidden>
+    <h2>Pausa</h2><p id="pausa-tudo"></p>
+    <div class="fila"><button id="voltar">Voltar</button><button class="som">Desligar o som</button><button id="ver-estados">Ver os estados</button><button id="cheia">Tela cheia</button><button id="sair">Sair para o início</button></div>
+  </section>
+  <section id="fim" class="tela" hidden>
+    <h2>A última badalada</h2><p>O sino da matriz tocou três vezes. A água clareou, e a vila, enfim, descansou.</p>
+    <dl><div><dt>Tempo</dt><dd id="fim-tempo"></dd></div><div><dt>Quedas</dt><dd id="fim-quedas"></dd></div><div><dt>Percurso</dt><dd id="fim-tudo"></dd></div></dl>
+    <div class="fila"><button id="fim-seguir">Continuar explorando</button><button id="fim-novo">Descer de novo</button></div>
+  </section>
+</main>
+<div id="toque">
+  <button class="mapa" data-a="mapa">Mapa</button><button class="cima" data-a="cima" aria-label="Cima">▲</button><button class="pausa" data-a="pausa">Pausa</button>
+  <button class="esq" data-a="esq" aria-label="Esquerda">◀</button><button class="baixo" data-a="baixo" aria-label="Baixo">▼</button><button class="dir" data-a="dir" aria-label="Direita">▶</button>
+  <button class="golpe" data-a="golpe">Golpe</button><button class="repique" data-a="repique">Repique</button><button class="eco" data-a="eco">Eco</button><button class="pulo" data-a="pulo">Pular</button>
+</div>
+<footer>
+  <span><kbd>← →</kbd>andar</span><span><kbd>Z</kbd>pular</span><span><kbd>X</kbd>golpear</span><span><kbd>C</kbd>repique</span><span><kbd>V</kbd>toque: onda, segure: cura</span><span><kbd>↑</kbd>interagir</span><span><kbd>M</kbd>mapa</span><span><kbd>Esc</kbd>pausa</span><span><kbd>F</kbd>ver estados</span>
+</footer>
+<script src="js/mundo.js"></script>
+<script src="js/som.js"></script>
+<script src="js/arte.js"></script>
+<script src="js/jogo.js"></script>
+</body>
+</html>
