@@ -38,3 +38,5 @@ h1{margin:0;font:700 clamp(58px,11vw,128px)/.86 'Grenze Gotisch',Georgia,serif;c
 @media(max-width:480px){.touch .card{width:138px;font-size:15px}.touch .card strong{font-size:18px}.fighting.touch #party{max-width:290px}h1{font-size:72px}#goal{font-size:15px}#mini{width:92px;height:92px}#art{font-size:18px;padding:5px 30px}}
 @media(max-height:480px){.touch #bossbar{top:12px;left:auto;right:110px;transform:none;width:30vw}.touch #art{top:76px}#title{gap:4px}h1{font-size:60px}#place{top:30%}}
 @media(prefers-reduced-motion:reduce){#more,#swipe.go,#swipe.out{animation:none}}
+
+@media(max-width:760px){body:not(.touch) #party{bottom:auto;top:12px;gap:8px;max-width:calc(100vw - 120px)}body:not(.touch) .card{width:138px;font-size:15px;grid-template-columns:38px minmax(0,1fr) auto;column-gap:6px;padding:6px 10px 7px 6px}body:not(.touch) .card canvas{width:38px;height:38px}body:not(.touch) .card strong{font-size:18px}}

@@ -17,7 +17,9 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/data.js` | Mapas (em texto), falas, inimigos, itens, objetivos |
 | `js/chars.js` | Personagens em pixel art (`LOOKS`), poses e criaturas |
 | `js/pixel.js`, `js/tone.js` | Pintor de pixels, contorno e tons |
-| `js/art.js` | Materiais, folhagem, água, casas, objetos, pós-processamento |
+| `js/art.js` | Materiais, chão, folhagem, água, casas, objetos |
+| `js/post.js` | Atmosfera: luz dos lampiões, sombra de nuvens, névoa, aurora, foco e cor |
+| `js/marcos.js` | Moinho, drakkar, colossos, bichos, peixes e serras |
 | `js/lands.js` | Peças dos mundos nórdico e egípcio |
 | `js/world.js` | Montagem dos mapas, colisão, clima |
 | `js/arena.js` | Cenários das batalhas |

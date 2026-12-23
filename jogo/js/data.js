@@ -1,21 +1,21 @@
 // Conteúdo: mapas, falas, criaturas, itens. Dá para mudar o jogo inteiro por aqui.
 const grass = { k: 'grass', c: '#79b956', side: '#9a6b4c', walk: true }, path = { k: 'path', c: '#dfc08e', side: '#9a6b4c', walk: true };
-const st = { k: 'stone', mat: 's', c: '#6fa3c8', side: '#3f6a98', walk: true };
+const st = { k: 'stone', mat: 's', c: '#a9bcc6', side: '#5d7fa8', walk: true };
 const NAT = {
   '.': { ...grass, h: 0 }, ',': { ...path, h: 0 }, 'f': { ...grass, h: 0, flower: 1 }, 'T': { ...grass, h: 0, prop: 'tree', solid: 1, walk: false },
   'A': { ...grass, h: 1 }, 'a': { ...path, h: 1 }, 'F': { ...grass, h: 1, flower: 1 }, 't': { ...grass, h: 1, prop: 'tree', solid: 1, walk: false },
   'b': { ...grass, h: 1, prop: 'rock', solid: 1, walk: false }, '/': { ...path, h: .5, stair: 1 }, '=': { k: 'wood', c: '#b98150', side: '#7b4a30', walk: true, wood: 1, h: 0 },
 };
 const STONE = {
-  's': { ...st, h: 0 }, 'S': { ...st, c: '#86a6d8', h: 1 }, '>': { ...st, h: .5, stair: 2 }, '=': { ...st, c: '#a98fd6', h: 0 },
+  's': { ...st, h: 0 }, 'S': { ...st, c: '#c3b6da', h: 1 }, '>': { ...st, h: .5, stair: 2 }, '=': { ...st, c: '#a98fd6', h: 0 },
   'P': { ...st, h: 0, prop: 'pillar', walk: false }, 'W': { ...st, h: 0, prop: 'wall', walk: false },
 };
 const dye = (T, g, w, side) => Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.k === 'grass' ? { ...t, c: g, side } : t.k === 'path' ? { ...t, c: w, side } : { ...t }]));
 const NEVE = dye(NAT, '#ffffff', '#cdd8ec', '#7f8db0'), sand = { k: 'stone', mat: 's', c: '#f0cf94', side: '#b98a58', walk: true, h: 0 };
-const AREIA = { ...dye(NAT, '#f2cd88', '#fbe3b0', '#b5834f'), s: sand, P: { ...sand, prop: 'pillar', walk: false }, W: { ...sand, prop: 'wall', walk: false }, r: { ...sand, c: '#e0a860', rune: 1 } };
+const AREIA = { ...dye(NAT, '#f3dfb6', '#fbe9c4', '#c09468'), s: sand, P: { ...sand, prop: 'pillar', walk: false }, W: { ...sand, prop: 'wall', walk: false }, r: { ...sand, c: '#e0a860', rune: 1 } };
 export const MAPS = {
   vila: {
-    name: 'Vila do Farol', music: 'vila', sky: '#1d7f9c', hemi: ['#fff3d6', '#7a8fb8', 1.9], sun: ['#ffe0a8', 2.3], sunDir: [-9, 15, 5], sea: 1, depth: 2.6, tiles: NAT,
+    name: 'Vila do Farol', vida: { bichos: [['galinha', 7.4, 12.4], ['galinha', 6.6, 13.2], ['galinha', 5.6, 11], ['gato', 14.8, 9.6], ['gato', 8.2, 5]], borb: [[8, 15.6], [15.6, 12.4], [6, 16], [16, 15.4], [14, 4.6]], vaga: [[17, 13.8], [18.8, 11.6], [5, 14.4], [16, 16.4]], gaiv: 3, peixes: 1 }, look: { amb: '#f6e8d8', cloud: .5, shade: [.86, .92, 1.16], high: [1.05, 1.01, .93], sat: 1.05, mist: ['#ffe2bc', -1.6, -.6, .16, .8], dof: [9, 13, 6, 13, .8, .75] }, ground: { way: 'cobble', wayColor: '#e9d2ac', ks: .19, tint: ['#fff3c4', '#bfe8c0'] }, music: 'vila', sky: '#1d7f9c', hemi: ['#fff3d6', '#7a8fb8', 1.9], sun: ['#ffe0a8', 2.3], sunDir: [-9, 15, 5], sea: 1, depth: 2.6, tiles: NAT,
     rows: [
       '      tttttttttttt      ', '    ttAAAAAAAAAAAAtt    ', '   tAAAAAALAAAAAAAAAt   ', '   tAAFAAAAAAAAAAFAAt   ', '   tAAAAAAAAAAAAAAAAt   ', '   tAAAAAAAaaIABAAAAt   ',
       '   T.......//.......T   ', '  T........,,........T  ', '  .1.......,,....2....  ', '  .........,,.........  ', '  .........,,.........  ', ' f...Z.....,,.........f ',
@@ -25,11 +25,11 @@ export const MAPS = {
       1: { t: 'house', w: 4, d: 3, roof: '#c2503d', under: '.' }, 2: { t: 'house', w: 4, d: 3, roof: '#4f78b8', under: '.' }, 3: { t: 'house', w: 3, d: 2, roof: '#5a9a58', under: '.' },
       Z: { t: 'npc', who: 'zito', id: 'zito', under: '.' }, N: { t: 'npc', who: 'nino', id: 'nino', under: '.', wander: 1 }, O: { t: 'npc', who: 'tonho', id: 'tonho', under: '.' }, G: { t: 'save', under: '.' },
     },
-    air: 'petala', deco: [['well', 8.6, 14.6, 0], ['stall', 8.6, 10.4, 0], ['barrel', 3.2, 11.6, 0], ['barrel', 3.8, 11.9, 0], ['crate', 10.4, 10.5, .3, 1], ['crate', 7.6, 8.6, .2], ['barrel', 14.4, 8.4, 0], ['line', 17.5, 14.6, .2], ['post', 10.2, 13.6, 0], ['post', 13.9, 8.9, 0], ['post', 10.2, 17.4, 0], ['post', 13.8, 19, 0], ['fence', 5.2, 17.6, 0, 3], ['fence', 17.4, 17.6, 0, 3], ['boat', 15.2, 21, 1.2, 0, 0], ['boat', 7.6, 21.2, .5, 0, 0], ['crate', 13.6, 19.9, .5, 1], ['bush', 10.1, 5.6, 0], ['bush', 13.7, 6.4, 0, .6, 0], ['bush', 8.6, 8.4, 0, .7, 0]],
+    air: 'petala', deco: [['well', 8.6, 14.6, 0], ['stall', 8.6, 10.4, 0], ['barrel', 3.2, 11.6, 0], ['barrel', 3.8, 11.9, 0], ['crate', 10.4, 10.5, .3, 1], ['crate', 7.6, 8.6, .2], ['barrel', 14.4, 8.4, 0], ['line', 17.5, 14.6, .2], ['post', 10.2, 13.6, 0], ['post', 13.9, 8.9, 0], ['post', 10.2, 17.4, 0], ['post', 13.8, 19, 0], ['fence', 5.2, 17.6, 0, 3], ['fence', 17.4, 17.6, 0, 3], ['boat', 15.2, 21, 1.2, 0, 0], ['moinho', 17.4, 3.4, 0], ['lago', 17.7, 12.5, 0, 1.1], ['horta', 4.4, 9.2, 0], ['festao', 12, 14.6, 0, 3.4], ['feno', 18.6, 10.3, .4], ['festao', 12, 17.9, 0, 3.2], ['ilhota', -1.6, 17.6, 0, 1.3, 0], ['ilhota', 21.6, 20.6, 0, 1, 0], ['ilhota', 3.4, 21.6, 0, .8, 0], ['boat', 7.6, 21.2, .5, 0, 0], ['crate', 13.6, 19.9, .5, 1], ['bush', 10.1, 5.6, 0], ['bush', 13.7, 6.4, 0, .6, 0], ['bush', 8.6, 8.4, 0, .7, 0]],
     start: [11.8, 8.5], exits: [{ z0: 20.6, to: 'mundo', at: [-19.6, 11], needs: 'iara' }], entry: [12, 19.4],
   },
   mundo: {
-    name: 'Ilha de Areluz', music: 'trilha', world: 1, sky: '#a9dff0', haze: '#cfe9f2', hemi: ['#ffffff', '#8fae8a', 1.9], sun: ['#fff0cf', 2.2], sunDir: [-10, 17, 8],
+    name: 'Ilha de Areluz', vida: { bichos: [['lebre', -12, 5.4, 2], ['lebre', 5, -5.5, 2], ['lebre', -5.6, -5.4, 2], ['galinha', -19.4, 14.6]], borb: [[-16, 11.6], [-9, 4], [0, 3.6], [8, -4], [13, -9.4], [-2, .6]], gaiv: 4 }, look: { amb: '#fffaf0', cloud: .55, shade: [.88, .95, 1.14], high: [1.04, 1.01, .95], sat: 1.12, mist: ['#e4f3f8', .2, 1.5, .16, 1.4], dof: [5.4, 7.4, 16, 60, .9, .5] }, music: 'trilha', world: 1, sky: '#a9dff0', haze: '#cfe9f2', hemi: ['#ffffff', '#8fae8a', 1.9], sun: ['#fff0cf', 2.2], sunDir: [-10, 17, 8],
     roads: [[[-22, 13], [-14, 9], [-8, 1], [2, 2], [9, -6], [17, -8], [21, -14]], [[-8, 1], [-8, -6], [-4, -11], [-3, -16]], [[2, 2], [4.5, 8], [7, 15]]],
     places: [{ kind: 'vila', x: -23, z: 14.5, r: 3.1, to: 'vila', name: 'Vila do Farol' }, { kind: 'templo', x: 21.5, z: -16, r: 3.2, to: 'santuario', name: 'Santuário da Maré' },
       { kind: 'norte', x: -3, z: -17, r: 1.25, to: 'norte', name: 'Fiorde de Eira', color: '#6fdcff' }, { kind: 'sol', x: 7, z: 16, r: 1.25, to: 'sol', name: 'Vale do Sol Poente', color: '#ffb84a' }],
@@ -37,7 +37,7 @@ export const MAPS = {
     things: [{ t: 'chest', x: -9, z: 7, item: ['gelL', 1] }, { t: 'chest', x: 12, z: -1.5, item: ['gelM', 2] }, { t: 'save', x: 17, z: -11.4 }, { t: 'save', x: -5.6, z: -1.6 }, { t: 'chest', x: -1.2, z: -12.4, item: ['gelL', 1] }, { t: 'chest', x: 8.8, z: 12.6, item: ['gelM', 2] }],
   },
   santuario: {
-    name: 'Santuário da Maré', music: 'santuario', sky: '#081a3a', hemi: ['#a9c8ff', '#5b3f9c', 2], sun: ['#9fd8ff', 1.7], sunDir: [-8, 16, 6], depth: 3, tiles: STONE, biome: 'mar', air: 'bolha', arena: 'santuario', tint: '#cfe0ff', water: ['#0a2a5e', '#14508c', '#2f8fc0'], deco: [['crystal', 11.4, 16.5, 0, 3], ['crystal', 15.6, 1.5, 0, 6], ['crystal', 11.4, 1.5, 0, 8], ['coral', 6.4, 8.5, 0, '#ff8296'], ['coral', 3.4, 12.4, 0, '#ffb35c'], ['kelp', 11.4, 9.4, 0], ['kelp', 15.5, 13.5, 0], ['kelp', 19.5, 12.4, 0]],
+    name: 'Santuário da Maré', vida: { cardume: [[8, 2.2, 15.5, 2, '#ffb35c', 9], [20, 1.4, 14.6, 2, '#ff8296', 9], [13.5, 3.4, 9, 3.4, '#8fe6ff', 10]] }, look: { amb: '#c3cbe6', caustic: .5, shade: [.86, .88, 1.16], high: [1.03, 1.02, .98], sat: .92, mist: ['#1f78b4', -5, -.8, .5, 2.2], dof: [9, 13, 7, 14, .8, .7] }, music: 'santuario', sky: '#081a3a', hemi: ['#d6e2ff', '#6f5aa6', 1.8], sun: ['#ffeccf', 1.9], sunDir: [-8, 16, 6], depth: 3, tiles: STONE, biome: 'mar', air: 'bolha', arena: 'santuario', tint: '#cfe0ff', water: ['#0a2a5e', '#14508c', '#2f8fc0'], deco: [['naufragio', 6.2, 17.6, .5, 0, 0], ['ossada', 21, 17.8, -.4, 0, 0], ['crystal', 11.4, 16.5, 0, 3], ['crystal', 15.6, 1.5, 0, 6], ['crystal', 11.4, 1.5, 0, 8], ['coral', 6.4, 8.5, 0, '#ff8296'], ['coral', 3.4, 12.4, 0, '#ffb35c'], ['kelp', 11.4, 9.4, 0], ['kelp', 15.5, 13.5, 0], ['kelp', 19.5, 12.4, 0]],
     rows: [
       '          WWWWWWW          ', '          WsssssW          ', '          PsssssP          ', '          WsskssW          ', '          PsssssP          ', '          WsssssW          ', '          WWYssWW          ',
       '  WWWWWW  WWsssWW  WWWWWWW ', ' WWs$sWW  WsssssW  WSSS$SW ', ' WssqssW  PisssgW  WSSuSSW ', ' WsssssW  WsssssW  WSSSSSW ', ' Wsssmss==sssssss==>SSmSSW ', ' WsssssW  WssssgW  WSSSSSW ', ' WWWWWWW  PsssssP  WWWWWWW ', '          WsssssW          ', '          WsvssGW          ', '          WsssssW          ', '          WWsssWW          ', '            sss            ', '            sss            '],
@@ -49,7 +49,7 @@ export const MAPS = {
     exits: [{ z0: 19.3, to: 'mundo', at: [19.4, -11.6] }], entry: [13.5, 18.2],
   },
   norte: {
-    name: 'Fiorde de Eira', music: 'norte', sky: '#3f6f9f', hemi: ['#f4f7ff', '#a9b8e0', 2.35], sun: ['#fff0dc', 2.3], sunDir: [-9, 14, 6], sea: 1, depth: 2.8, tiles: NEVE, biome: 'neve', air: 'neve', arena: 'norte', water: ['#123f73', '#2f7fae', '#a9e6ee'], grade: [.97, 1, 1.05],
+    name: 'Fiorde de Eira', vida: { bichos: [['lebre', 16.4, 12.4, 2.4], ['lebre', 6, 16.6, 2], ['lebre', 16.4, 8.6, 1.6]], gaiv: 2, peixes: 1 }, look: { amb: '#a3b0d6', cloud: .25, aurora: .42, shade: [.88, .95, 1.12], high: [1.06, 1.01, .95], sat: 1, mist: ['#b9d2f4', -1.8, -.3, .3, 1.2], dof: [9, 13, 6, 13, .8, .75] }, ground: { field: 'snow', way: 'dirt', wayColor: '#b9bccb', ks: .26, tint: ['#ffffff', '#d5e4ff'] }, music: 'norte', sky: '#3f6f9f', hemi: ['#f4f7ff', '#a9b8e0', 2.35], sun: ['#fff0dc', 2.3], sunDir: [-9, 14, 6], sea: 1, depth: 2.8, tiles: NEVE, biome: 'neve', air: 'neve', arena: 'norte', water: ['#123f73', '#2f7fae', '#a9e6ee'], grade: [.97, 1, 1.05],
     rows: [
       '      tttttttttttt      ', '     ttAAAAAAAAAAtt     ', '     tAAAAAaKAAAAAt     ', '     tAAAAAaaAAAAAt     ', '     ttAAAAaaAAAAbb     ', '      tttttYaabbbb      ', '    ttAAAALaaaAAAAbt    ', '   tAAdAAAAaaaAAAAAAt   ', '   tAAAAA$AaaaAAAeAAt   ',
       '   T.......//.......T   ', '  ..1......,,....2....  ', '  .........,,.........  ', '  .........,,.........  ', '  T........,,........T  ', ' ..,,,,,,,,,,,,,,,,,,.. ', ' .....H.S..,,....d..... ', '  .........,,.........  ', '  T..G.....,,........T  ', '    TT.....,,.....TT    ', '         ..,,..         ', '           ==           ', '           ==           '],
@@ -58,11 +58,11 @@ export const MAPS = {
       d: { t: 'mon', who: 'draugr', foes: ['draugr', 'draugr'], under: '.' }, e: { t: 'mon', who: 'draugr', foes: ['draugr', 'draugr', 'gotejo'], under: 'A' }, $: { t: 'chest', item: ['gelG', 1], under: 'A' }, G: { t: 'save', under: '.' },
       1: { t: 'house', kind: 'norte', w: 5, d: 3, under: '.' }, 2: { t: 'house', kind: 'norte', w: 4, d: 3, under: '.' },
     },
-    deco: [['lobo', 8.4, 6.7, 0], ['lobo', 15.2, 8.4, 0], ['rune', 8.6, 3.2, 0, 1.9], ['rune', 15.4, 2.4, 0, 1.9], ['rune', 14.6, 11.2, 0, 1.5], ['barrel', 9.4, 12.6, 0], ['crate', 9.5, 11.5, .3], ['barrel', 16.4, 12.6, 0], ['post', 10.3, 13.5, 0], ['post', 13.8, 17.4, 0], ['fence', 17.4, 17.4, 0, 3], ['boat', 15.4, 21, 1.1, 0, 0], ['boat', 8, 21.3, .4, 0, 0], ['rock', 19.4, 16.6, 0, .7], ['rock', 3.6, 16.2, 0, .6]],
+    deco: [['lobo', 8.4, 6.7, 0], ['lobo', 15.2, 8.4, 0], ['rune', 8.6, 3.2, 0, 1.9], ['rune', 15.4, 2.4, 0, 1.9], ['rune', 14.6, 11.2, 0, 1.5], ['barrel', 9.4, 12.6, 0], ['crate', 9.5, 11.5, .3], ['barrel', 16.4, 12.6, 0], ['post', 10.3, 13.5, 0], ['post', 13.8, 17.4, 0], ['fence', 17.4, 17.4, 0, 3], ['drakkar', 6.4, 21.4, .5, 0, 0], ['fogueira', 8.3, 13.6, 0], ['secador', 17.6, 14.9, .1], ['estandarte', 10.5, 9.2, 0, '#b8443a'], ['estandarte', 13.5, 9.2, 0, '#3f6fb8'], ['floco', 16.4, 21, 0, 1.1, 0], ['floco', 19.4, 20.4, 0, .8, 0], ['floco', 1.4, 19.2, 0, 1.2, 0], ['floco', -.8, 15.6, 0, .7, 0], ['floco', 25.2, 13.6, 0, 1, 0], ['rock', 19.4, 16.6, 0, .7], ['rock', 3.6, 16.2, 0, .6]],
     exits: [{ z0: 20.6, to: 'mundo', at: [-3.4, -13.4] }], entry: [12, 19.4],
   },
   sol: {
-    name: 'Vale do Sol Poente', music: 'sol', sky: '#d98f5a', hemi: ['#fff0d2', '#c98a72', 1.8], sun: ['#ffd08a', 2.5], sunDir: [-11, 13, 5], sea: 1, depth: 2.4, tiles: AREIA, biome: 'areia', air: 'areia', arena: 'sol', water: ['#0f6a86', '#2fa6a8', '#a5ecc8'], grade: [1.05, 1, .95],
+    name: 'Vale do Sol Poente', vida: { bichos: [['ibis', 7.8, 16.2, 1], ['ibis', 8.6, 17, 1], ['gato', 6.6, 14.3], ['gato', 16.4, 10.4]], gaiv: 2, peixes: 1 }, look: { amb: '#f6e6d6', cloud: .3, shade: [.98, .9, 1.1], high: [1.04, 1.01, .92], sat: .94, mist: ['#ffdcae', -1.6, -.5, .18, .8], dof: [9, 13, 6, 13, .8, .75] }, ground: { field: 'dune', way: 'cobble', wayColor: '#ffe6b4', ks: .15, tint: ['#fff6e0', '#f6d2ae'] }, music: 'sol', sky: '#d98f5a', hemi: ['#fff0d2', '#c98a72', 1.8], sun: ['#ffd08a', 2.5], sunDir: [-11, 13, 5], sea: 1, depth: 2.4, tiles: AREIA, biome: 'areia', air: 'areia', arena: 'sol', water: ['#0f6a86', '#2fa6a8', '#a5ecc8'], grade: [1.05, 1, .95],
     rows: [
       '      WWWWWWWWWWWW      ', '      WssrssssrssW      ', '      PsssssKssssP      ', '      WssrssssrssW      ', '      PssssssssssP      ', '      WWWWWYssWWWW      ', '   T......P,,,P.....T   ', '  .........,,,........  ', ' ..m.......,,N......... ', '  T........,,........T  ',
       '  ..1......,,....2....  ', '  .........,,.........  ', '  .........,,.........  ', ' ..,,,,,,,,,,,,,,,,,,.. ', ' ....B....I,,.......... ', '  ...    ..,,.G.......  ', '  T..    f.,,...n.....  ', '  T.f...f..,,........T  ', '    TT.....,,...$.TT    ', '         ..,,..         ', '           ==           ', '           ==           '],
@@ -71,7 +71,7 @@ export const MAPS = {
       m: { t: 'mon', who: 'mumia', foes: ['mumia', 'mumia'], under: '.' }, n: { t: 'mon', who: 'escaravelho', foes: ['escaravelho', 'mumia'], under: '.' }, $: { t: 'chest', item: ['gelL', 2], under: '.' }, G: { t: 'save', under: '.' },
       1: { t: 'house', kind: 'sol', w: 4, d: 3, under: '.' }, 2: { t: 'house', kind: 'sol', w: 4, d: 3, under: '.' },
     },
-    deco: [['esfinge', 8.2, 7.4, 0], ['esfinge', 16.4, 7.4, 0], ['obelisk', 9.8, 10.4, 0, 2.6], ['obelisk', 15.6, 9.2, 0, 2.6], ['stall', 5.2, 13, 0], ['crate', 7, 13.2, .3, 1], ['barrel', 3.5, 13.3, 0], ['post', 10.3, 17.2, 0], ['post', 13.8, 17.4, 0], ['bush', 8.6, 15.4, 0, .6, 0], ['bush', 3.8, 16.2, 0, .6, 0], ['boat', 15.4, 21, 1.1, 0, 0], ['rock', 19.6, 16.6, 0, .6]],
+    deco: [['esfinge', 8.2, 7.4, 0], ['esfinge', 16.4, 7.4, 0], ['obelisk', 9.8, 10.4, 0, 2.6], ['obelisk', 15.6, 9.2, 0, 2.6], ['stall', 5.2, 13, 0], ['crate', 7, 13.2, .3, 1], ['barrel', 3.5, 13.3, 0], ['post', 10.3, 17.2, 0], ['post', 13.8, 17.4, 0], ['bush', 8.6, 15.4, 0, .6, 0], ['bush', 3.8, 16.2, 0, .6, 0], ['boat', 15.4, 21, 1.1, 0, 0], ['colosso', 18.9, 12.6, 0], ['tenda', 4.2, 9.2, 0, '#c9433a'], ['vasos', 7.7, 12.6, 0], ['vasos', 15.5, 13.4, .8], ['vasos', 4.6, 14.9, 2], ['estandarte', 10.4, 7, 0, '#2f7fa8'], ['estandarte', 13.9, 7, 0, '#c9433a'], ['rock', 19.6, 16.6, 0, .6]],
     exits: [{ z0: 20.6, to: 'mundo', at: [5.8, 12.2] }], entry: [12, 19.4],
   },
 };

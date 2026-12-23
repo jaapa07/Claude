@@ -1,7 +1,7 @@
 // Laço principal: entrada, exploração, diálogos, menus, salvamento.
 import * as THREE from 'three';
 import { personFrames, portrait } from './sprites.js';
-import { Post } from './art.js';
+import { Post, HERO } from './post.js';
 import { Field, Ent } from './world.js';
 import { Battle, stats, ARTS, IDS } from './battle.js';
 import { MAPS, MONS, ITEMS, NAMES, TALK, goal } from './data.js';
@@ -33,7 +33,7 @@ const iso = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 120), per = new THREE
 const post = new Post(R); let q = 1, slow = 0, cnt = 0;
 function size() { vw = innerWidth; vh = innerHeight; R.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.6 : 2) * q); R.setSize(vw, vh, false); post.size(); }
 /** baixa a resolução sozinho em aparelhos lentos */
-function pace(ms) { slow += ms; if (++cnt < 50) return; const a = slow / cnt; slow = cnt = 0; if (a > 30 && q > .5) { q = Math.max(.5, q - .17); size(); } } addEventListener('resize', size); size();
+function pace(ms) { slow += ms; if (++cnt < 50) return; const a = slow / cnt; slow = cnt = 0; if (a > 26 && !post.low) post.low = true; else if (a > 30 && q > .5) { q = Math.max(.5, q - .17); size(); } } addEventListener('resize', size); size();
 function fieldCam(snap) {
   if (field.def.world) {
     const d = 8.4, want = new THREE.Vector3(hero.x + Math.sin(yaw) * d, hero.y + 4.1, hero.z + Math.cos(yaw) * d); want.y = Math.max(want.y, field.height(want.x, want.z) + 1.4); snap ? camPos.copy(want) : camPos.lerp(want, .12); per.aspect = vw / vh; per.fov = vw < vh ? 58 : 42; per.position.copy(camPos); per.lookAt(hero.x, hero.y + 1.5, hero.z); per.updateProjectionMatrix(); field.bill = yaw; return per;
@@ -45,7 +45,7 @@ const fade = async on => { $('fade').classList.toggle('on', on); await wait(calm
 
 // ---------- mapa ----------
 async function enter(id, at, quiet) {
-  busy = true; if (!quiet) await fade(true); wipe(field?.scene); field = new Field(id, S); S.map = id; [S.x, S.z] = at; spawn(at); hideGone(); yaw = field.def.world ? (at[1] < -10 && at[0] < 5 ? Math.PI : at[1] > 11 && at[0] > 0 ? 0 : at[0] > 0 ? 1.1 : .05) : 0; fieldCam(true); snd.play(field.def.music); $('mini').hidden = !field.def.world; hudField(); safe = 1.5; save(); const p = $('place'); p.textContent = field.def.name; p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); mode = 'field'; await fade(false); busy = false;
+  busy = true; if (!quiet) await fade(true); wipe(field?.scene); field = new Field(id, S); S.map = id; [S.x, S.z] = at; spawn(at); hideGone(); yaw = field.def.world ? (at[1] < -10 && at[0] < 5 ? 1.75 : at[1] > 11 && at[0] > 0 ? -1.2 : at[0] > 0 ? 1.1 : .05) : 0; fieldCam(true); snd.play(field.def.music); $('mini').hidden = !field.def.world; hudField(); safe = 1.5; save(); const p = $('place'); p.textContent = field.def.name; p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); mode = 'field'; await fade(false); busy = false;
 }
 const wipe = s => s?.traverse(o => { if (o.isMesh) o.geometry.dispose(); });
 function person(who, at) { const e = new Ent({ ...at, who }); field.scene.add(e.attachSprite('p', personFrames(who), 1, field.def.tint)); field.ents.push(e); return e; }
@@ -154,10 +154,10 @@ function frame(now) {
 }
 function step(dt) {
   clock += dt; poll(); S.time += dt; let cam;
-  if (mode === 'title') { yaw += calm ? 0 : dt * .05; const t = clock * .06; per.aspect = vw / vh; per.fov = vw < vh ? 62 : 44; per.position.set(-23 + Math.sin(yaw + .6) * 11, 7.4, 14.5 + Math.cos(yaw + .6) * 11); per.lookAt(-23, vw < vh ? 1.5 : 3, 14.5); per.updateProjectionMatrix(); field.update(dt, clock, { x: -23, y: 1, z: 14 }); post.render(field.scene, per, [.8, .16, .5, .8]); return; }
+  if (mode === 'title') { yaw += calm ? 0 : dt * .05; const t = clock * .06; per.aspect = vw / vh; per.fov = vw < vh ? 62 : 44; per.position.set(-23 + Math.sin(yaw + .6) * 11, 7.4, 14.5 + Math.cos(yaw + .6) * 11); per.lookAt(-23, vw < vh ? 1.5 : 3, 14.5); per.updateProjectionMatrix(); field.update(dt, clock, { x: -23, y: 1, z: 14 }); HERO.value.set(0, -999, 0); post.render(field.scene, per, HERO.at.set(-23, 2, 14.5), clock, field.def.grade); return; }
   if (mode === 'field' && !busy) stepField(dt); else if (mode === 'talk') stepTalk(dt);
-  if (battle) { if (mode === 'battle') { if (inp.hit('m')) menu(); else battle.update(dt, inp); } else if (mode === 'cut') battle.animate(dt); cam = battle.view(vw / vh, vw < vh); post.render(battle.scene, cam, [.74, .13, .55, .75], battle.scene.userData.grade); stepNums(dt, cam); dirMsg.hidden = true; }
-  else if (field && hero) { cam = fieldCam(); field.update(mode === 'menu' ? 0 : dt, clock, hero); post.render(field.scene, cam, field.def.world ? [.8, .06, .4, .35] : [.84, .12, .5, .45], field.def.grade); stepNums(dt, cam); placeBubble(cam); const on = mode === 'field' && !busy && nearObj; dirMsg.hidden = !on; if (on) { const q = nearObj.ent || nearObj, [x, y] = project(new THREE.Vector3(q.x, q.y + 2.1, q.z), cam); dirMsg.textContent = VERB[nearObj.t]; dirMsg.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`; } if (field.mini) { const g = $('mini').getContext('2d'); g.drawImage(field.mini, 0, 0); const P = (x, z, c, r) => { const X = (x / .9 + 48) * 2, Y = (z / .9 + 48) * 2; g.fillStyle = '#132a3a'; g.beginPath(); g.arc(X, Y, r + 2, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }; for (const p of field.def.places) P(p.x, p.z, p.color || '#5fe3ee', 5); P(hero.x, hero.z, '#ff5a4a', 5); } }
+  if (battle) { if (mode === 'battle') { if (inp.hit('m')) menu(); else battle.update(dt, inp); } else if (mode === 'cut') battle.animate(dt); cam = battle.view(vw / vh, vw < vh); HERO.value.set(0, -999, 0); post.render(battle.scene, cam, HERO.at.set(cam.position.x, 1, 0), clock, battle.scene.userData.grade); stepNums(dt, cam); dirMsg.hidden = true; }
+  else if (field && hero) { cam = fieldCam(); field.update(mode === 'menu' ? 0 : dt, clock, hero); HERO.value.set(hero.x, hero.y + .95, hero.z); post.render(field.scene, cam, HERO.at.copy(HERO.value), clock, field.def.grade); stepNums(dt, cam); placeBubble(cam); const on = mode === 'field' && !busy && nearObj; dirMsg.hidden = !on; if (on) { const q = nearObj.ent || nearObj, [x, y] = project(new THREE.Vector3(q.x, q.y + 2.1, q.z), cam); dirMsg.textContent = VERB[nearObj.t]; dirMsg.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`; } if (field.mini) { const g = $('mini').getContext('2d'); g.drawImage(field.mini, 0, 0); const P = (x, z, c, r) => { const X = (x / .9 + 48) * 2, Y = (z / .9 + 48) * 2; g.fillStyle = '#132a3a'; g.beginPath(); g.arc(X, Y, r + 2, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }; for (const p of field.def.places) P(p.x, p.z, p.color || '#5fe3ee', 5); P(hero.x, hero.z, '#ff5a4a', 5); } }
   for (const k in hits) if (hits[k] > 0 && mode !== 'battle') hits[k]--;
 }
 field = new Field('mundo', S); S.flags.fim = 1; $('cont').hidden = !localStorageHas(); function localStorageHas() { try { return !!localStorage.getItem(KEY); } catch { return false; } }
