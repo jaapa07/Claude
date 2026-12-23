@@ -598,7 +598,7 @@ max|Nota baixa, menos trabalho! Mas você é *livre*! Você é o seu próprio ch
 bento|E quem decide o meu horário?|quem decide horário
 max|Quem decide sou *eu*!|quem decide sou
 bento|E o meu pagamento?|pagamento
-max|Também sou eu! Viu só quanta *liberdade*?|também quanta liberdade
+max|Também sou eu! Olha quanta *liberdade*?|também quanta liberdade
 narradora|Então ele passou a salvar pessoas com balinha, água gelada e conversa sobre o *tempo*.|salvar pessoas gelada tempo
 bento|Boa noite! A senhora está caindo há muito tempo? Aceita uma *balinha*?|noite senhora caindo tempo
 vizinha|Eu quero cair em _silêncio_!|quero silêncio
@@ -610,7 +610,7 @@ bento|E a senhora me chamou pelo aplicativo?|senhora chamou aplicativo
 nanquim|Era isso, ou dizer que estava com _saudade_. Isso saiu mais barato.|dizer saudade barato||.6
 bento|Mas eu ainda tenho doze chamadas.|ainda doze chamadas
 nanquim|Então vai, menino. Pode ir.|vai menino pode||.6
-narradora|Ele desligou o aplicativo. A nota caiu para _zero_. E o chá estava ótimo.|desligou nota zero chá
+narradora|Ele desligou o aplicativo. A nota caiu para _zero_. E eles tomaram *chá* até de manhã.|aplicativo nota chá manhã
 coruja|Cinco *estrelas*. Mas não conta para ninguém.|cinco estrelas conta ninguém
 max|Nota zero? Perfeito! Chega do velho! Eu apresento… o _novo_ Bento!|nota perfeito chega velho||.8'''
 E[20]='''narradora|Ele é mais forte. Ele é mais bonito. E vem com um ano de *garantia*.|forte bonito ano garantia

@@ -232,7 +232,7 @@
   },
   {
    "voice": "max",
-   "text": "Também sou eu! Viu só quanta liberdade?",
+   "text": "Também sou eu! Olha quanta liberdade?",
    "key": {
     "liberdade": "yellow"
    },
@@ -241,7 +241,7 @@
     "quanta",
     "liberdade"
    ],
-   "say": "Também sou eu! Viu só quanta liberdade?"
+   "say": "Também sou eu! Olha quanta liberdade?"
   },
   {
    "voice": "narradora",
@@ -386,17 +386,18 @@
   },
   {
    "voice": "narradora",
-   "text": "Ele desligou o aplicativo. A nota caiu para zero. E o chá estava ótimo.",
+   "text": "Ele desligou o aplicativo. A nota caiu para zero. E eles tomaram chá até de manhã.",
    "key": {
-    "zero": "red"
+    "zero": "red",
+    "chá": "yellow"
    },
    "must": [
-    "desligou",
+    "aplicativo",
     "nota",
-    "zero",
-    "chá"
+    "chá",
+    "manhã"
    ],
-   "say": "Ele desligou o aplicativo. A nota caiu para zero. E o chá estava ótimo."
+   "say": "Ele desligou o aplicativo. A nota caiu para zero. E eles tomaram chá até de manhã."
   },
   {
    "voice": "coruja",
