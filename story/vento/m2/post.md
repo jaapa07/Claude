@@ -10,7 +10,7 @@ No meio da ponte tinha um dragão. E uma cancela. 🐉🚧
 Pedágio: dez moedas. O Zeca só tinha uma nota de cinquenta.
 A dragona não tinha troco.
 
-Cartão? A maquininha derreteu. Todas derretem. 🔥
+Cartão? A maquininha derreteu. "Toda semana derrete uma." 🔥
 Foi aí que a mochila arrotou… 🎒
 
 🍱 MARMITA PRO REI DEMÔNIO · EP 2: O dragão do pedágio
@@ -30,7 +30,7 @@ No meio da ponte tinha um dragão. E uma cancela. 🐉🚧
 Pedágio: dez moedas. O Zeca só tinha uma nota de cinquenta.
 A dragona não tinha troco.
 
-Cartão? A maquininha derreteu. Todas derretem. 🔥
+Cartão? A maquininha derreteu. "Toda semana derrete uma." 🔥
 Foi aí que a mochila arrotou… 🎒
 
 🍱 MARMITA PRO REI DEMÔNIO · EP 2: O dragão do pedágio

@@ -15,7 +15,7 @@ E se a comida esfriar, o mundo acaba.""", 'Você aceitaria essa entrega por mil 
 Pedágio: dez moedas. O Zeca só tinha uma nota de cinquenta.
 A dragona não tinha troco.
 
-Cartão? A maquininha derreteu. Todas derretem. 🔥
+Cartão? A maquininha derreteu. "Toda semana derrete uma." 🔥
 Foi aí que a mochila arrotou… 🎒""", 'A sua mãe também manda levar o casaco?', ['🧥 SEMPRE', '🥵 ATÉ NO CALOR'], 'A floresta sem sinal 📵', 'Marca quem só sai de casa com casaco 🧥'),
 'm3': ('A floresta sem sinal', 'Eles pediram informação pra uma ÁRVORE', """Existe uma floresta de onde ninguém volta. 🌲
 Não é por causa dos monstros. É porque não pega sinal. 📵
