@@ -1,6 +1,6 @@
 // Combate lateral em tempo real, para até quatro heróis.
 import * as THREE from 'three';
-import { makeSprite, personFrames, monFrames } from './sprites.js';
+import { makeSprite, personFrames, monFrames, esvazia } from './sprites.js';
 import { glow, slashT, TIME } from './art.js';
 import { arena } from './arena.js';
 import { MONS, ITEMS, NAMES } from './data.js';
@@ -34,13 +34,20 @@ export class Battle {
     Object.assign(this, { party, items, hud, calm, boss, onEnd, bless: bless || {} }); this.scene = arena(theme);
     this.cam = new THREE.PerspectiveCamera(30, 1, .1, 80); this.units = []; this.shots = []; this.fx = []; this.stop = 0; this.shake = 0; this.combo = 0; this.comboT = 0; this.best = 0; this.T = 0; this.intro = 1.1; this.over = 0; this.zones = [];
     const team = [lead, ...IDS.filter(q => q !== lead)].filter(q => party[q]?.on), k = [1, 1, 1, 1.4, 1.75][team.length], tint = { norte: '#e9f0ff', santuario: '#d3e4ff', sol: '#fff2dc' }[theme];
-    team.forEach((id, i) => { const p = party[id], s = stats(id, p.lv), back = id === 'iara'; this.add({ id, team: 0, name: NAMES[id], spr: makeSprite(personFrames(id), 'idle', { tint }), x: back ? -6.4 : -2.9 - i * 1.15, z: [.3, -.35, .75, -.8][i], face: 1, max: s.hp, hp: Math.max(p.hp, 1), maxTp: s.tp, tp: p.tp, sp: 100, atk: s.atk, def: s.def, h: 1.85, rch: { sigrun: .6, anubis: .15 }[id] || 0, cd: .8 + i * .4 }); });
+    team.forEach((id, i) => { const p = party[id], s = stats(id, p.lv), back = id === 'iara'; this.add({ id, team: 0, name: NAMES[id], spr: makeSprite(personFrames(id), 'idle', { tint }), x: back ? -6.4 : -2.9 - i * 1.15, z: [.3, -.35, .75, -.8][i], face: 1, max: s.hp, hp: Math.max(p.hp, 1), maxTp: s.tp, tp: p.tp, sp: 100, atk: s.atk, def: s.def, h: 2, rch: { sigrun: .6, anubis: .15 }[id] || 0, cd: .8 + i * .4 }); });
     foes.forEach((id, i) => { const m = MONS[id]; this.add({ id, team: 1, m, name: m.name, spr: makeSprite(monFrames(id), 'i0', { tint }), x: 3 + i * 1.8, z: -.2 - i * .3 + (i % 2) * .7, face: -1, max: m.hp * k, hp: m.hp * k, atk: m.atk, def: m.def, h: m.h, fly: m.fly || 0, cd: .7 + i * .7 }); });
-    this.hero = this.units[0]; this.camX = 0; hud.start(this);
+    this.hero = this.units[0]; this.camX = 0; hud.start(this); this.aquece();
   }
   add(u) {
     u.fly ||= 0; Object.assign(u, { y: 0, vx: 0, vy: 0, st: 'idle', act: null, t: 0, hurt: 0, inv: 0, chain: 0, flash: 0, bob: Math.random() * 6 }); u.r = u.m?.boss ? 1.3 : .5;
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(u.r * 1.15, 18).rotateX(-Math.PI / 2 + .5), new THREE.MeshBasicMaterial({ color: '#0a1530', transparent: true, opacity: .26, depthWrite: false })); u.shadow = sh; u.spr.renderOrder = 5 + u.z; u.spr.scale.y = 1; this.scene.add(u.spr, sh); this.units.push(u);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(u.r * 1.28, 28).rotateX(-Math.PI / 2 + .5), new THREE.MeshBasicMaterial({ color: '#0a1530', transparent: true, opacity: .32, depthWrite: false })); u.shadow = sh; u.spr.renderOrder = 5 + u.z; u.spr.scale.y = 1; this.scene.add(u.spr, sh); this.units.push(u);
+  }
+  /** adianta os desenhos da luta: primeiro o básico de todos, depois os golpes de quem é comandado e os dos companheiros */
+  aquece() {
+    esvazia(); const nomes = k => { const F = ACT[k].f, o = []; for (let i = 0; i < F.length - 1; i++) { const a = F[i][1], b = F[i + 1][1]; if (a === b) o.push(a); else o.push(a, ...[1, 2, 3].map(n => `${a}>${b}:${n}`), b); } return o; }, meus = this.units.filter(u => !u.team);
+    for (const u of this.units) if (u.team) monFrames(u.id).aquece(['i0', 'i1', 'i2', 'i3', 'i4', 'i5', 'w', 's', 'h', ...(u.m.boss ? ['w2', 's2'] : [])]);
+    for (const u of meus) personFrames(u.id).aquece(['idle', ...[1, 2, 3].map(n => 'idle>idleB:' + n), 'idleB', ...Array.from({ length: 8 }, (_, i) => 'run' + i), 'hurt', 'idle~']);
+    for (const u of meus) personFrames(u.id).aquece(u.id === 'iara' && u !== this.hero ? ['cast', 'castB', 'win'] : ['a1', 'a2', 'a3', 'raio', 'lamina', 'ascenso', 'farol', 'air'].flatMap(nomes).concat('guard', 'win', 'dead'));
   }
   foes() { return this.units.filter(u => u.team && !u.dead); }
   near(u, team = 1 - u.team) { let b = null; for (const q of this.units) if (q.team === team && !q.dead && (!b || Math.abs(q.x - u.x) < Math.abs(b.x - u.x))) b = q; return b; }
@@ -69,7 +76,7 @@ export class Battle {
     const n = this.allies().find(u => u.id !== 'iara'); if (!n) return this.finish(0); this.hud.label(`${d.name} caiu! ${d === this.hero ? n.name + ' assume.' : 'Use um Gel dourado.'}`); if (d === this.hero) { this.hero = n; n.act = null; }
   }
   finish(win) { if (this.over) return; this.over = 1; this.win = win; this.endT = 0; this.stop = .35; if (win) setTimeout(() => sfx('win'), 350); else sfx('lose'); }
-  flee() { if (this.boss) return false; this.over = 1; this.fled = 1; this.endT = 1.4; return true; }
+  flee() { if (this.boss || this.over) return false; this.over = 1; this.fled = 1; this.endT = 1.4; return true; }
   use(id) {
     const it = ITEMS[id]; if (!this.items[id]) return false; this.items[id]--; sfx('heal');
     for (const u of this.units) if (!u.team) { if (u.dead && !(it.hp === 1)) continue; if (u.dead) { u.dead = 0; u.hp = 1; } if (it.hp) { const v = Math.min(u.max - u.hp, Math.round(u.max * it.hp)); u.hp += v; this.hud.num(u, v, 'heal'); } if (it.tp) { const v = Math.min(u.maxTp - u.tp, Math.round(u.maxTp * it.tp)); u.tp += v; this.hud.num(u, v + ' TP', 'tp'); } this.ring(u.x, u.y + .8, '#a7ffb0', 3); }
@@ -131,17 +138,17 @@ export class Battle {
       u.vy -= G * dt; u.y += u.vy * dt; if (u.y <= 0) { u.y = 0; u.vy = Math.max(0, u.vy); } if (u.hurt > 0 || (u.team && u.act)) u.vx *= Math.pow(.02, dt); u.x = Math.max(-LIM, Math.min(LIM, u.x + u.vx * dt));
     }
     for (const u of this.foes()) for (const q of this.foes()) if (u !== q && Math.abs(u.x - q.x) < .9) u.x += (u.x > q.x || (u.x === q.x && u.z > q.z) ? 1 : -1) * dt * .9;
-    this.shots = this.shots.filter(s => { s.life -= dt; s.o.position.x += s.dir * s.v * dt; s.o.position.y += s.vy * dt; if (s.o.position.y < .1 && s.vy) { this.spark(s.o.position.x, .2, s.color); s.life = 0; } if (!this.over) for (const q of this.units) if (q.team !== s.u.team && !q.dead && !s.seen.has(q) && Math.abs(q.x - s.o.position.x) < q.r + .45 && s.o.position.y > q.y - .3 && s.o.position.y < q.y + q.h + q.fly + .4) { s.seen.add(q); this.damage({ ...s.u, x: s.o.position.x - s.dir }, q, s.p, { kb: 2.5, art: s.art }); if (!s.blade) s.life = 0; } if (s.life <= 0) { this.scene.remove(s.o); return false; } return true; });
+    this.shots = this.shots.filter(s => { s.life -= dt; s.o.position.x += s.dir * s.v * dt; s.o.position.y += s.vy * dt; if (s.o.position.y < .1 && s.vy) { this.spark(s.o.position.x, .2, s.color); s.life = 0; } if (!this.over) for (const q of this.units) if (q.team !== s.u.team && !q.dead && !s.seen.has(q) && Math.abs(q.x - s.o.position.x) < q.r + .45 && s.o.position.y > q.y - .3 && s.o.position.y < q.y + q.h + q.fly + .4) { s.seen.add(q); this.damage({ ...s.u, x: s.o.position.x - s.dir }, q, s.p, { kb: 2.5, art: s.art }); if (!s.blade) s.life = 0; } if (s.life <= 0) { this.scene.remove(s.o); s.o.traverse(q => { q.material?.dispose(); if (q.isMesh) q.geometry.dispose(); }); return false; } return true; });
     this.zones = this.zones.filter(z => { z.t += dt; if (z.t > z.n * .16) { z.n++; const x = z.x + (Math.random() - .5) * 2.4; this.ring(x, .6, '#ff9a4d', 2.2); this.spark(x, .4, '#ffd27a', 5); if (z.n === 1) sfx('fire'); if (z.n % 2) for (const q of this.foes()) if (Math.abs(q.x - z.x) < 1.8) this.damage(z.u, q, .75, { art: 1 }); } return z.n < 7 && !this.over; });
     this.animate(dt);
   }
   sync() { for (const u of this.units) if (!u.team) { const p = this.party[u.id]; p.hp = Math.max(u.dead ? 1 : u.hp, 1); p.tp = Math.round(u.tp); } }
   animate(dt) {
     TIME.value = this.wt = (this.wt || 0) + dt; for (const a of this.scene.userData.anim) a(dt, this.wt);
-    this.fx = this.fx.filter(f => { f.t += dt; const k = f.t / f.d; if (k >= 1) { this.scene.remove(f.o); f.o.material.dispose(); return false; } f.o.material.opacity = 1 - k; if (f.grow) f.o.scale.multiplyScalar(1 + f.grow * dt); if (f.vx !== undefined) { f.o.position.x += f.vx * dt; f.o.position.y += f.vy * dt; f.vy -= 9 * dt; } return true; });
+    this.fx = this.fx.filter(f => { f.t += dt; const k = f.t / f.d; if (k >= 1) { this.scene.remove(f.o); f.o.material.dispose(); if (f.o.isMesh) f.o.geometry.dispose(); return false; } f.o.material.opacity = 1 - k; if (f.grow) f.o.scale.multiplyScalar(1 + f.grow * dt); if (f.vx !== undefined) { f.o.position.x += f.vx * dt; f.o.position.y += f.vy * dt; f.vy -= 9 * dt; } return true; });
     for (const u of this.units) {
       const s = u.spr; u.bob += dt; let k; const w = 2 + Math.sin(u.bob * 4.2) * 2, n = Math.round(w), i = (u.bob * 7 | 0) % 6;
-      if (!u.team) { if (u.dead) k = 'dead'; else if (this.over && this.win && this.endT > .3) k = 'win'; else if (u.act) k = key(u.act.f, u.t); else if (u.hurt > 0) k = 'hurt'; else if (u.guard) k = 'guard'; else if (u.cast) k = (u.bob * 5 | 0) % 2 ? 'cast' : 'castB'; else if (u.y > .05) k = u.vy > 0 ? 'jump' : 'fall'; else if (Math.abs(u.vx) > .5) k = 'run' + (u.bob * 13 | 0) % 8; else k = n === 0 ? 'idle' : n === 4 ? 'idleB' : 'idle>idleB:' + n; }
+      if (!u.team) { if (u.dead) k = 'dead'; else if (this.over && this.win && this.endT > .3) k = 'win'; else if (u.act) k = key(u.act.f, u.t); else if (u.hurt > 0) k = 'hurt'; else if (u.guard) k = 'guard'; else if (u.cast) k = (u.bob * 5 | 0) % 2 ? 'cast' : 'castB'; else if (u.y > .05) k = u.vy > 0 ? 'jump' : 'fall'; else if (Math.abs(u.vx) > .5) k = 'run' + (u.bob * 13 | 0) % 8; else k = n === 0 ? 'idle' : n === 4 ? 'idleB' : 'idle>idleB:' + n; if (k.startsWith('idle') && u.bob % 3.9 < .12) k += '~'; }
       else { const b = u.pose === 'b' ? '2' : ''; k = u.dead || u.hurt > 0 ? 'h' : u.act ? (u.act.fired ? 's' : 'w') + (u.m.boss ? b : '') : 'i' + i; }
       s.setFrame(k); s.scale.x = u.team ? -u.face : u.face; s.position.set(u.x, u.y + u.fly + (u.fly ? Math.sin(u.bob * 2) * .12 : 0), u.z); const c = u.flash > 0 ? 2.3 : u.team && u.act && !u.act.fired && (u.t * 14 | 0) % 2 ? 1.7 : 1; u.ice = Math.max(0, (u.ice || 0) - dt); s.material.color.copy(s.userData.tint).multiplyScalar(c); if (u.ice) s.material.color.multiply(ICE);
       if (u.team && u.dead) { s.material.alphaTest = .02; s.castShadow = false; s.material.opacity = Math.max(0, (s.material.opacity || 0) - dt * 1.8); u.shadow.visible = false; } u.shadow.position.set(u.x, .02, u.z - .05); u.shadow.scale.setScalar(Math.max(.4, 1 - u.y * .12)); s.visible = !(u.inv > 0 && !u.team && !u.dead && (this.T * 18 | 0) % 2);

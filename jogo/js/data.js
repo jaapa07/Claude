@@ -124,3 +124,5 @@ export const TALK = {
   chefe: [['teo', 'Ele está com a Chama no peito!'], ['iara', 'Ele se arma antes de cada golpe. Defenda, depois ataque!']],
   venceu: [['teo', 'A Chama... ela veio até a minha mão.'], ['iara', 'Você ouviu? Antes de cair, ele disse “escondam-na”.'], ['teo', 'De quem?'], ['iara', 'Vamos para casa, Téo. Agora.']],
 };
+/** humor do retrato em cada fala: n neutro, f feliz, b bravo, t triste, s susto */
+export const CLIMA = { intro: 'sb', bere0: 'snttttfb', bereFim: 'fftnf', thor0: 'ssfsfbsf', thor1: 'b', thor2: 'fs', loki0: 'f', lokiQ: 'nf', lokiOk: 'fn', lokiNao: 'b', loki1: 'n', loki2: 'f', chefe_norte: 'nb', venceu_norte: 'sfn', anubis0: 'nnsn', anubisNao: 'nb', anubisOk: 'nnb', isis0: 'ttsnf', isis1: 'f', isis2: 'f', chefe_sol: 'nb', venceu_sol: 'nfb', bere2: 'f', nino: 'bf', ninoFim: 's', tonho: 'nf', trava: 't', erro: 't', abriu: 'fs', chefe: 'sb', venceu: 'stst' };

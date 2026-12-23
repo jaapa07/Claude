@@ -1,19 +1,29 @@
-// Transforma os desenhos em planos 3D. Cada quadro só é desenhado quando aparece; guarda os 72 mais recentes de cada um.
+// Transforma os desenhos em planos 3D. Cada quadro é recortado, desenhado quando aparece (ou antes, pela fila) e guardado.
 import * as THREE from 'three';
-import { personCanvas, monCanvas, MSIZE, MPX, PXW, FW, FH, FX, FY } from './chars.js';
+import { personArt, monArt, tela, MSIZE, MPX, PXW, FW, FH, FX, FY } from './chars.js';
 export { portrait } from './chars.js';
-const cache = {};
+const cache = {}, fila = [], MAX = 150; let custo = 8, vez = 0;
 class Frames {
-  constructor(draw, w, h, x, y, px) { Object.assign(this, { draw, w, h, x, y, px }); this.m = new Map(); }
-  get(k) { let t = this.m.get(k); if (!t) { t = new THREE.CanvasTexture(this.draw(k)); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; } else this.m.delete(k); this.m.set(k, t); if (this.m.size > 72) { const [o, v] = this.m.entries().next().value; v.dispose(); this.m.delete(o); } return t; }
+  /** r = pixels do desenho por unidade de w, h, x, y */
+  constructor(draw, w, h, x, y, px, r) { Object.assign(this, { draw, w, h, x, y, px, r }); this.m = new Map(); }
+  get(k) {
+    let t = this.m.get(k); if (!t) { const a = performance.now(), q = this.draw(k); t = new THREE.CanvasTexture(tela(q)); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.userData = { x0: q.x / this.r - this.x, x1: (q.x + q.w) / this.r - this.x, y1: this.y - q.y / this.r, y0: this.y - (q.y + q.h) / this.r }; custo += (performance.now() - a - custo) * .1; } else this.m.delete(k);
+    this.m.set(k, t); if (this.m.size > MAX) { const [o, v] = this.m.entries().next().value; v.dispose(); this.m.delete(o); } return t;
+  }
+  /** põe quadros na fila para já estarem prontos quando a cena precisar */
+  aquece(ks) { for (const k of ks) if (!this.m.has(k)) fila.push([this, k]); }
 }
-export const personFrames = id => cache[id] ||= new Frames(k => personCanvas(id, k), FW, FH, FX, FY, PXW);
-export const monFrames = id => cache[id] ||= new Frames(k => monCanvas(id, k), ...MSIZE[id], MPX[id]);
+/** chamada uma vez por quadro do jogo: adianta um desenho da fila sem travar a tela */
+export function trabalha() { if (!fila.length || (custo > 9 && ++vez % 3)) return; for (let q; q = fila.shift();) if (!q[0].m.has(q[1])) { q[0].get(q[1]); return; } }
+export const esvazia = () => { fila.length = 0; };
+export const personFrames = id => cache[id] ||= new Frames(k => personArt(id, k), FW, FH, FX, FY, PXW, 1);
+export const monFrames = id => cache[id] ||= new Frames(k => monArt(id, k), ...MSIZE[id], MPX[id], MPX[id] / PXW);
 export function makeSprite(f, first, { stretch = 1, scale = 1, tint = '#ffffff' } = {}) {
-  const s = f.px * scale, g = new THREE.PlaneGeometry(f.w * s, f.h * s * stretch); g.translate((f.w / 2 - f.x) * s, (f.y - f.h / 2) * s * stretch, 0);
+  const s = f.px * scale, g = new THREE.PlaneGeometry(1, 1), p = g.attributes.position; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, f.h * s * .4, 0), Math.max(f.w, f.h) * s * .8);
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: f.get(first), color: tint, transparent: true, alphaTest: .3, side: THREE.DoubleSide })); crisp(m.material); m.castShadow = true; m.renderOrder = 3; m.userData.tint = m.material.color.clone();
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: m.material.map, alphaTest: .5, side: THREE.DoubleSide });
-  m.setFrame = k => { if (m.userData.k !== k) { m.userData.k = k; m.material.map = m.customDepthMaterial.map = f.get(k); } }; return m;
+  m.setFrame = k => { if (m.userData.k === k) return; m.userData.k = k; const t = m.material.map = m.customDepthMaterial.map = f.get(k), { x0, x1, y0, y1 } = t.userData, a = x0 * s, b = x1 * s, c = y0 * s * stretch, d = y1 * s * stretch; p.setXY(0, a, d); p.setXY(1, b, d); p.setXY(2, a, c); p.setXY(3, b, c); p.needsUpdate = true; };
+  m.setFrame(first); return m;
 }
 
 /** pixels nítidos em qualquer tamanho: só a emenda entre dois pixels é suavizada */

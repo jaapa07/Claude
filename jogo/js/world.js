@@ -16,10 +16,10 @@ export const BIOME = {
 };
 const SEA = { boat: 0, drakkar: .35, floco: 0, ilhota: 0 };
 export class Ent {
-  constructor(o) { Object.assign(this, { x: 0, y: 0, z: 0, face: 'd', flip: 1, moving: false, t: Math.random() * 9 }, o); }
-  attachSprite(kind, frames, scale = 1, tint) { this.kind = kind; return this.spr = makeSprite(frames, kind === 'mon' ? 'i0' : 'd_0', { stretch: 1.14, scale, tint }); }
+  constructor(o) { Object.assign(this, { x: 0, y: 0, z: 0, face: 'd', flip: 1, moving: false }, o); this.rel = Math.random() * 9; }
+  attachSprite(kind, frames, scale = 1, tint) { this.kind = kind; return this.spr = makeSprite(frames, kind === 'mon' ? 'i0' : 'd_0', { stretch: 1.1, scale, tint }); }
   look(dx, dy) { if (Math.abs(dx) > Math.abs(dy) * .75) { this.face = 's'; this.flip = dx > 0 ? 1 : -1; } else this.face = dy > 0 ? 'u' : 'd'; }
-  sync(dt) { this.t += dt; const s = this.spr; if (!s) return; s.position.set(this.x, this.y + (this.hop || 0), this.z); if (this.kind === 'mon') { s.setFrame('i' + (this.t * 7 | 0) % 6); s.scale.x = -this.flip; } else { s.setFrame(this.moving ? `${this.face}.${(this.t * 11 | 0) % 8}` : `${this.face}_${(this.t * 3.4 | 0) % 4}`); s.scale.x = this.face === 's' ? this.flip : 1; } }
+  sync(dt) { this.rel += dt; const s = this.spr; if (!s) return; s.position.set(this.x, this.y + (this.hop || 0), this.z); if (this.kind === 'mon') { s.setFrame('i' + (this.rel * 7 | 0) % 6); s.scale.x = -this.flip; } else { s.setFrame(this.moving ? `${this.face}.${(this.rel * 11 | 0) % 8}` : `${this.face}_${(this.rel * 5 | 0) % 6}${this.face !== 'u' && (this.rel * 5 | 0) % 18 === 14 ? '~' : ''}`); s.scale.x = this.face === 's' ? this.flip : 1; } }
 }
 const YAW = Math.PI / 4, C3 = c => new THREE.Color(c);
 export class Field {

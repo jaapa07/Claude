@@ -15,8 +15,11 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | Arquivo | Conteúdo |
 | --- | --- |
 | `js/data.js` | Mapas (em texto), falas, inimigos, itens, objetivos |
-| `js/chars.js` | Personagens em pixel art (`LOOKS`), poses e criaturas |
-| `js/pixel.js`, `js/tone.js` | Pintor de pixels, contorno e tons |
+| `js/atelie.js`, `js/tone.js` | Pintor de pixel art: volume, contorno, sombra projetada, materiais e tons |
+| `js/elenco.js` | Os personagens: corpo, rosto, cabelo, roupa e arma de cada um (`LOOKS`) |
+| `js/poses.js` | Poses, caminhada e o jeito de lutar de cada herói (`JEITO`) |
+| `js/bichos.js` | Criaturas e chefes |
+| `js/chars.js` | Quadros recortados e retratos com expressão |
 | `js/art.js` | Materiais, chão, folhagem, água, casas, objetos |
 | `js/post.js` | Atmosfera: luz dos lampiões, sombra de nuvens, névoa, aurora, foco e cor |
 | `js/marcos.js` | Moinho, drakkar, colossos, bichos, peixes e serras |
