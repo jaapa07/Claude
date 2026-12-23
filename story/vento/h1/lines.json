@@ -1,0 +1,169 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O quarto treze",
+ "prox": "EP 2: DENTRO DO ARMÁRIO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Existe uma pousada que só aparece depois das dez da noite.",
+   "key": {
+    "aparece": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "A Lia achou ela na chuva, procurando o irmão. Ele sumiu faz um ano.",
+   "key": {
+    "irmão.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "o",
+   "text": "Boa noite, Lia. A gente estava te esperando.",
+   "key": {
+    "Lia.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "l",
+   "text": "Eu não falei o meu nome.",
+   "key": {
+    "nome.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "o",
+   "text": "Quarto treze. São só três regras.",
+   "key": {
+    "treze.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "o",
+   "text": "Não abra a porta depois das dez. Não responda se te chamarem.",
+   "key": {
+    "porta": "red",
+    "responda": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "o",
+   "text": "E o café da manhã é até as nove.",
+   "key": {
+    "nove.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "l",
+   "text": "E se eu perder o café?",
+   "key": {
+    "perder": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "o",
+   "text": "Fique tranquila. Ninguém nunca chegou até o café.",
+   "key": {
+    "chegou": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "No corredor, as portas tinham marcas de unha.",
+   "key": {
+    "unha.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Do lado de dentro.",
+   "key": {
+    "dentro.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Dez horas em ponto. A luz apagou.",
+   "key": {
+    "apagou.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E alguém bateu. Três vezes.",
+   "key": {
+    "vezes.": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "e",
+   "text": "Lia? Sou eu. Abre a porta.",
+   "key": {
+    "eu.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Era a voz do irmão dela.",
+   "key": {
+    "irmão": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "l",
+   "text": "Davi?",
+   "key": {
+    "Davi?": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "e",
+   "text": "Que bom que você respondeu.",
+   "key": {
+    "respondeu.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Foi aí que ela percebeu. A batida não vinha da porta.",
+   "key": {
+    "porta.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Vinha de dentro do armário.",
+   "key": {
+    "armário.": "red"
+   },
+   "pause": 1.2
+  },
+  {
+   "v": "f",
+   "text": "Você abriria esse armário? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

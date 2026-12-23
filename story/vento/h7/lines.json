@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O check-out",
+ "prox": "ATÉ AMANHÃ, ÀS 22H",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O Tobias parou na frente dela. Tremendo. E cantou.",
+   "key": {
+    "cantou.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "v",
+   "text": "Eu conheço essa voz.",
+   "key": {
+    "voz.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "t",
+   "text": "Oi, mãe. Desculpa a demora.",
+   "key": {
+    "demora.": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "E no lugar do vazio, apareceu um rosto.",
+   "key": {
+    "rosto.": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "c",
+   "text": "Você cresceu, meu filho.",
+   "key": {
+    "cresceu,": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "o",
+   "text": "Não! Quem lembra, vai embora!",
+   "key": {
+    "Não!": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "As fotos caíram da parede. Cada hóspede lembrou do próprio nome.",
+   "key": {
+    "nome.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E a pousada começou a se engolir.",
+   "key": {
+    "engolir.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "l",
+   "text": "Tobias, vem!",
+   "key": {
+    "vem!": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Eu já morri, Lia. Só hoje que eu reparei.",
+   "key": {
+    "reparei.": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "t",
+   "text": "Vai. Enquanto tiver luz, eu tô aqui.",
+   "key": {
+    "aqui.": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "A Lia e o Davi correram. E a porta fechou atrás.",
+   "key": {
+    "atrás.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "De manhã, só tinha mato. E uma mesa com café.",
+   "key": {
+    "café.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "d",
+   "text": "Olha, Lia. A gente chegou no café.",
+   "key": {
+    "chegou": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Hoje, a Lia dorme com a luz acesa.",
+   "key": {
+    "acesa.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Toda noite, às dez, ela pisca duas vezes. É o Tobias.",
+   "key": {
+    "Tobias.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Mas ontem, ela piscou três.",
+   "key": {
+    "três.": "red"
+   },
+   "pause": 1.1
+  },
+  {
+   "v": "o",
+   "text": "Boa noite, Lia. O seu quarto está pronto.",
+   "key": {
+    "pronto.": "red"
+   },
+   "pause": 1.1
+  },
+  {
+   "v": "f",
+   "text": "Se a sua luz piscar hoje, não responda. Boa noite.",
+   "key": {},
+   "pause": 0.6
+  }
+ ]
+}

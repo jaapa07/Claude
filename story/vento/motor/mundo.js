@@ -53,7 +53,7 @@ function shader(o) { const m = new T.ShaderMaterial({ glslVersion: T.GLSL3, side
 
 // ------------------------------------------------------------------ painted surface
 export function mat(o = {}) {
-  const d = {}; if (o.tri) d.TRI = 1; if (o.pano) d.PANO = 1; if (o.gira) d.GIRA = 1; if (o.acesa) d.ACESA = 1; if (o.relva) d.RELVA = 1; if (o.musgo) d.MUSGO = 1;
+  const d = {}; if (o.tri) d.TRI = 1; if (o.pano) d.PANO = 1; if (o.gira) d.GIRA = 1; if (o.acesa) d.ACESA = 1; if (o.relva) d.RELVA = 1; if (o.musgo) d.MUSGO = 1; if (o.vaza) d.VAZA = 1;
   return shader({ defines: d, side: o.duplo || o.pano ? T.DoubleSide : T.FrontSide, uniforms: { map: { value: o.map || tex.liso }, uCor: { value: C(o.cor || '#ffffff') }, uRep: { value: o.rep ?? 1 }, uTinta: { value: o.tinta ?? 1 }, uPivo: { value: o.pivo || V3(0, 0, 0) }, uVel: { value: o.vel ?? 1 }, uAcesa: { value: o.acesa || 0 }, uRa: { value: C(o.rampa?.[0] || '#234') }, uRb: { value: C(o.rampa?.[1] || '#486') }, uRc: { value: C(o.rampa?.[2] || '#8a6') }, uRd: { value: C(o.rampa?.[3] || '#cd8') }, uVida: { value: 1 } },
     vert: `uniform vec3 uPivo; uniform float uVel; out vec3 vP,vN; out vec2 vUv; out vec3 vCor;
 #ifndef USE_COLOR
@@ -71,7 +71,11 @@ float fz=uForca*(.6+.4*sin(uVento*.7+M[3].x)); float q=uv.y; float w=sin(uVento*
 #endif
 vec4 wp=M*vec4(p,1.); vP=wp.xyz; vN=normalize(mat3(M)*n); vUv=uv; vCor=color; gl_Position=projectionMatrix*viewMatrix*wp; }`.replace('in vec3 color;', 'in vec3 color;'),
     frag: `uniform sampler2D map; uniform vec3 uCor,uRa,uRb,uRc,uRd; uniform float uRep,uTinta,uAcesa,uVida; in vec3 vP,vN; in vec2 vUv; in vec3 vCor;
-void main(){ if(uModo==1){ o0=vec4(1.); o1=vec4(0.); return; } vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;
+void main(){ if(uModo==1){
+#ifdef VAZA
+discard;
+#endif
+o0=vec4(1.); o1=vec4(0.); return; } vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n;
 #ifdef TRI
 vec3 w=pow(abs(n),vec3(4.)); w/=w.x+w.y+w.z; vec3 a=texture(map,vP.zy*uRep).rgb*w.x+texture(map,vP.xz*uRep).rgb*w.y+texture(map,vP.xy*uRep).rgb*w.z;
 #else
@@ -186,7 +190,7 @@ export function fita(pts, larg, o = {}) {
 // a flat drawn card inside the 3D world (characters, creature): a live 2D canvas, lit by the scene
 export function cartao(w, h, px, py) {
   const cv = document.createElement('canvas'); cv.width = px; cv.height = py; const t = new T.CanvasTexture(cv); t.premultiplyAlpha = false; t.generateMipmaps = true; t.anisotropy = 2; const m = shader({ side: T.DoubleSide, transparent: true, depthWrite: true, blending: T.NormalBlending, uniforms: { map: { value: t }, uTom: { value: C('#ffffff') }, uLz: { value: 0 }, uAl: { value: 1 }, uNv: { value: 1 } }, vert: `out vec2 vU; out vec3 vP; void main(){ vU=uv; vec4 w=modelMatrix*vec4(position,1.); vP=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    frag: `uniform sampler2D map; uniform vec3 uTom; uniform float uLz,uAl,uNv; in vec2 vU; in vec3 vP; void main(){ vec4 t=texture(map,vU); if(t.a<(uModo==1?.5:.02)) discard; if(uModo==1){ o0=vec4(1.); o1=vec4(0.); return; } vec3 c=t.rgb*uTom; vec3 d=uLuz-vP; float k=max(0.,1.-length(d)/uLuzR); c+=t.rgb*uLuzCor*k*k*.55; c=mix(c,ar(c,vP),uNv); o0=vec4(c,t.a*uAl); o1=vec4(.5,.5,1.,t.a); }` }); const g = new T.PlaneGeometry(w, h); g.translate(0, h / 2, 0); const k = new T.Mesh(g, m); k.frustumCulled = false; k.renderOrder = 15; k.cv = cv; k.g = cv.getContext('2d'); k.sobe = () => { t.needsUpdate = true; }; return k;
+    frag: `uniform sampler2D map; uniform vec3 uTom; uniform float uLz,uAl,uNv; in vec2 vU; in vec3 vP; void main(){ vec4 t=texture(map,vU); if(t.a<(uModo==1?.5+uLz:.02)) discard; if(uModo==1){ o0=vec4(1.); o1=vec4(0.); return; } vec3 c=t.rgb*uTom; vec3 d=uLuz-vP; float k=max(0.,1.-length(d)/uLuzR); c+=t.rgb*uLuzCor*k*k*.55; c=mix(c,ar(c,vP),uNv); o0=vec4(c,t.a*uAl); o1=vec4(.5,.5,1.,t.a); }` }); const g = new T.PlaneGeometry(w, h); g.translate(0, h / 2, 0); const k = new T.Mesh(g, m); k.frustumCulled = false; k.renderOrder = 15; k.cv = cv; k.g = cv.getContext('2d'); k.sobe = () => { t.needsUpdate = true; }; return k;
 }
 // ------------------------------------------------------------------ the picture: scene -> ink, bloom, light shafts, grade
 const RT = new T.WebGLRenderTarget(W, H, { count: 2, samples: 4, depthTexture: new T.DepthTexture(W, H, T.UnsignedIntType), minFilter: T.LinearFilter, magFilter: T.LinearFilter });

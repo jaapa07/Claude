@@ -95,6 +95,17 @@ for (a,m),(b,_) in zip(cs,cs[1:]):
     if m=='triste':
         x=0; poe(mus,cordas([50,57,60,65],D*.5+1,.55,1.4,1500),a); poe(mus,cordas([46,53,58,62],D*.5+1,.55,1.4,1500),a+D*.5); s=.4;i=0
         while s<D-.8: p,d=[(77,2),(76,1),(74,2),(69,2),(72,1.5),(74,2.5)][i%6]; poe(mus,flauta(p,min(d*.8,D-s),.30),a+s); s+=d*.72; i+=1
+    if m in('terror','medo','ninar'):                 # the inn at ten p.m.
+        x=tt(D+.6); fd=np.minimum(1,x/1.2)*np.minimum(1,(D+.6-x)/.6)
+        if m!='ninar':                               # a floor that breathes, and strings that never agree
+            y=sum(np.sin(2*np.pi*f*x+3*i+.8*np.sin(2*np.pi*.11*x+i))*(.6+.4*np.sin(2*np.pi*(.09+.05*i)*x+i)) for i,f in enumerate((32.7,34.1,49,65.9))); poe(mus,(.42 if m=='terror' else .28)*y*fd,a)
+            gl=2**(np.linspace(0,1.6 if m=='terror' else .3,len(x))/12); r=np.zeros(len(x))
+            for i,k in enumerate((74,75,80,81) if m=='terror' else (69,70,77)): r+=np.sin(2*np.pi*np.cumsum(mid(k)*gl*(1+.004*np.sin(2*np.pi*(5+.7*i)*x+i)))/SR+i)*(.5+.5*np.sin(2*np.pi*(.13+.06*i)*x+i*2))
+            poe(mus,(.10 if m=='terror' else .05)*r*fd*(.25+.75*np.linspace(0,1,len(x))**1.5),a)
+            if m=='terror': poe(mus,cordas([49,50,56],D+.5,.22,min(2.4,D/2),700)*(.3+.7*np.linspace(0,1,n(D+.5))),a)
+        else:                                        # a music box that nobody wound up
+            poe(mus,.16*np.sin(2*np.pi*36.7*x)*fd,a); s=.15;i=0
+            while s<D: p=[81,77,74,77,81,84,82,None,79,76,73,76,79,82,81,None][i%16]; p and poe(mus,sino_f(p+R.uniform(-.16,.10),.30),a+s); p and poe(mus,koto(p-12,.09,1.2),a+s); s+=.46*(1+.05*np.sin(i)); i+=1
     if m in('comico','sapeca','suspense','festa','heroi'):  # the comedy seasons
         piz=lambda k,v=1.: v*koto(k,1.,.5)*np.exp(-tt(.5)*7)*1.6
         def tuba(k,d,v=1.): x=tt(d); f=mid(k); return v*np.tanh(1.8*(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)+.15*np.sin(6*np.pi*f*x)))*np.minimum(1,x/.02)*np.minimum(1,(d-x)/.06)*np.exp(-x*2.4)
@@ -138,6 +149,8 @@ ir=R.standard_normal(n(1.9))*np.exp(-tt(1.9)*3.0); ir=bp(ir,200,5200); ir/=np.sq
 # the wind itself: bands of noise whose strength is the wind of the story
 v=[(em(a),f) for a,f in C['vento']]; F=np.interp(t,[a for a,_ in v],[f for _,f in v]); q=np.interp(t,np.arange(0,TOT+2,.7),lp(R.standard_normal(int((TOT+2)/.7)+2),SR*.2)*.0+R.uniform(.45,1,len(np.arange(0,TOT+2,.7))) if 0 else R.uniform(.45,1,len(np.arange(0,TOT+2,.7)))); w=R.standard_normal(N)
 ser=.5*bp(w,140,520)*F*q+.22*bp(w,700,1700)*F**1.5*q**3+.05*bp(R.standard_normal(N),3000,7500)*F*q**2
+if C.get('chuva'):                                   # rain outside: [[at, level]..]
+    v=[(em(a),f) for a,f in C['chuva']]; q=np.interp(t,[a for a,_ in v],[f for _,f in v]); ser=ser/max(1e-9,np.percentile(np.abs(ser),98))+q*(.55*bp(R.standard_normal(N),500,2600)+.35*bp(R.standard_normal(N),2600,8500)+1.2*bp(R.standard_normal(N),2000,9000)*(R.random(N)>.9985)*6)/.35
 def efeito(k):
     if k=='boing': x=tt(.7); return np.sin(2*np.pi*np.cumsum(170+260*np.exp(-x*3)*np.abs(np.sin(2*np.pi*7*x)))/SR)*np.exp(-x*4.5)
     if k=='plim': x=tt(.9); return .6*(np.sin(2*np.pi*1318*x)*np.exp(-x*6)+(x>.11)*np.sin(2*np.pi*1760*x)*np.exp(-np.maximum(0,x-.11)*6))
@@ -182,6 +195,20 @@ def efeito(k):
     if k=='trovao': x=tt(3.4); return np.tanh(2*(bp(R.standard_normal(len(x)),900,7000)*np.exp(-x*16)+lp(R.standard_normal(len(x)),240)*5*np.exp(-x*1.3)*(.6+.4*np.sin(2*np.pi*3.1*x+np.sin(9*x)))))
     if k=='baleia': x=tt(3.6); f=170+130*np.sin(np.pi*x/3.6)**2+26*np.sin(2*np.pi*.9*x); ph=2*np.pi*np.cumsum(f)/SR; return (np.sin(ph+1.2*np.sin(ph*.5))+.5*np.sin(2.01*ph)+.25*np.sin(3.02*ph))*np.sin(np.pi*x/3.6)**.8*(1+.2*np.sin(2*np.pi*6*x))
     if k=='fogo': x=tt(1.8); return lp(R.standard_normal(len(x)),900)*2*np.sin(np.pi*np.minimum(1,x/1.8))**.6*(.7+.3*np.sin(2*np.pi*17*x)*np.sin(2*np.pi*5*x))+.2*bp(R.standard_normal(len(x)),2500,8000)*(R.random(len(x))>.996)*8
+    if k=='batida':                                  # three slow knocks on old wood
+        y=np.zeros(n(2.4)); z=tt(.5); b=lambda v:v*(np.sin(2*np.pi*(92*z+20*(1-np.exp(-z*40))/40))*np.exp(-z*17)+.6*bp(R.standard_normal(len(z)),180,1500)*np.exp(-z*55)+.35*np.sin(2*np.pi*235*z)*np.exp(-z*28))
+        for q,v in ((0,.85),(.62,.9),(1.24,1.)): i=n(q); y[i:i+len(z)]+=b(v)
+        return y
+    if k=='range': x=tt(2.2); f=95+70*np.sin(np.pi*x/2.2)**2+18*np.sin(2*np.pi*1.7*x); p=(np.cumsum(f*(1+.25*lp(R.standard_normal(len(x)),9)*20))/SR)%1; return bp(np.exp(-p*14),420,3600)*np.sin(np.pi*x/2.2)**.6*(.55+.45*np.sin(2*np.pi*3.3*x+2*np.sin(5*x)))
+    if k=='sussurro': x=tt(1.9); e=np.abs(np.sin(2*np.pi*2.6*x+1.3*np.sin(4*x)))**1.5*np.sin(np.pi*x/1.9); return (bp(R.standard_normal(len(x)),900,2600)+.8*bp(R.standard_normal(len(x)),3800,7600)*np.abs(np.sin(2*np.pi*3.7*x)))*e
+    if k=='susto': x=tt(2.4); y=sum(2*((np.cumsum(mid(p)*(1+.012*np.sin(2*np.pi*7*x+i)))/SR+R.random())%1)-1 for i,p in enumerate((62,63,68,69,74,75,80,87))); return np.tanh(1.2*lp(y,5200))*np.minimum(1,x/.006)*np.exp(-x*2.1)+1.6*np.sin(2*np.pi*(41*x+30*(1-np.exp(-x*18))/18))*np.exp(-x*2.4)
+    if k=='tique': y=np.zeros(n(4.0)); z=tt(.06); [y.__setitem__(slice(n(i*.5),n(i*.5)+len(z)),(np.sin(2*np.pi*(2100 if i%2 else 1650)*z)+.6*bp(R.standard_normal(len(z)),1500,6000))*np.exp(-z*95)) for i in range(7)]; return y
+    if k=='gongo': x=tt(3.4); return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*d) for f,a,d in ((131,1,1.1),(262.5,.7,1.5),(311,.5,1.9),(526,.3,2.6),(792,.2,3.6)))
+    if k=='apaga': x=tt(1.3); return np.sin(2*np.pi*np.cumsum(120*np.exp(-x*2.6))/SR)*np.exp(-x*2)+.8*bp(R.standard_normal(len(x)),1800,8000)*np.exp(-x*60)
+    if k=='zumbe': x=tt(1.2); return np.sign(np.sin(2*np.pi*60*x))*.4*(R.random(len(x)//400+1).repeat(400)[:len(x)]>.55)+.2*bp(R.standard_normal(len(x)),3000,9000)*(R.random(len(x)//900+1).repeat(900)[:len(x)]>.7)
+    if k=='rodinha': x=tt(3.2); return bp(np.exp(-((np.cumsum(520+60*np.sin(2*np.pi*.9*x))/SR)%1)*9),700,4200)*np.maximum(0,np.sin(2*np.pi*.95*x))**2+.5*lp(R.standard_normal(len(x)),160)*np.sin(np.pi*x/3.2)
+    if k=='chave': y=np.zeros(n(1.1)); z=tt(.25); [y.__setitem__(slice(n(q),n(q)+len(z)),y[n(q):n(q)+len(z)]+np.sin(2*np.pi*f*z)*np.exp(-z*26)+.6*np.sin(2*np.pi*f*1.51*z)*np.exp(-z*34)) for q,f in ((0,3100),(.09,3900),(.16,2700),(.3,3500),(.44,2950))]; return y
+    if k=='unha': x=tt(1.5); return bp(R.standard_normal(len(x)),1700,5200)*(.5+.5*np.sin(2*np.pi*46*x+6*np.sin(9*x)))*np.sin(np.pi*x/1.5)**.5*(.6+.4*np.sin(2*np.pi*2.7*x))+.25*np.sin(2*np.pi*np.cumsum(2300+500*np.sin(2*np.pi*1.3*x))/SR)*np.sin(np.pi*x/1.5)
     sys.exit('sfx? '+k)
 for c in C['sfx']: x=efeito(c['type']); poe(fx,x/np.abs(x).max(),em(c['at']),c.get('vol',.6))
 with wave.open(P+'/narration.wav') as f: assert f.getframerate()==SR,f.getframerate(); vo=np.frombuffer(f.readframes(f.getnframes()),np.int16).astype(float)/32768

@@ -1,0 +1,152 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O dono da pousada",
+ "prox": "EP 7: O CHECK-OUT",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Embaixo do sorriso não tinha um rosto. Tinha outra boca.",
+   "key": {
+    "boca.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "o",
+   "text": "Toda pousada tem fome, menina. A minha come lembranças.",
+   "key": {
+    "lembranças.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "t",
+   "text": "E eu aqui preocupado com o glúten.",
+   "key": {
+    "glúten.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Eles correram pro porão. Lá, tinha um berço vazio.",
+   "key": {
+    "vazio.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E a foto de uma mulher, com um bebê no colo.",
+   "key": {
+    "bebê": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "l",
+   "text": "A Camareira foi a primeira hóspede.",
+   "key": {
+    "primeira": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ela entregou todas as lembranças, pra salvar o filho.",
+   "key": {
+    "filho.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Até esquecer o próprio rosto.",
+   "key": {
+    "rosto.": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "t",
+   "text": "Lia, essa música que você canta…",
+   "key": {
+    "canta…": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "A minha mãe cantava pra mim.",
+   "key": {
+    "mãe": "teal"
+   },
+   "pause": 1.1
+  },
+  {
+   "v": "f",
+   "text": "O bebê cresceu. Voltou pra procurar a mãe. E a pousada apagou ele também.",
+   "key": {
+    "apagou": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O Tobias passou quarenta anos se escondendo da própria mãe.",
+   "key": {
+    "mãe.": "red"
+   },
+   "pause": 1.1
+  },
+  {
+   "v": "f",
+   "text": "A porta do porão rachou.",
+   "key": {
+    "rachou.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "v",
+   "text": "Quarto treze. Hora da limpeza.",
+   "key": {
+    "limpeza.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "l",
+   "text": "Tobias, se esconde!",
+   "key": {
+    "esconde!": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "t",
+   "text": "Não. Dessa vez, não.",
+   "key": {
+    "não.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "E ele abriu a porta.",
+   "key": {
+    "porta.": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Será que ela vai lembrar dele? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

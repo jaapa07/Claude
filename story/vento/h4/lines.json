@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O corredor sem fim",
+ "prox": "EP 5: O CAFÉ DA MANHÃ",
+ "lines": [
+  {
+   "v": "f",
+   "text": "A Lia correu. Passou pelo quarto dez, pelo onze, pelo doze.",
+   "key": {
+    "doze.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Depois do doze, veio o dez de novo.",
+   "key": {
+    "novo.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Eu corro aqui faz quarenta anos. E não perdi um quilo.",
+   "key": {
+    "quilo.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "l",
+   "text": "Esse corredor não tem fim!",
+   "key": {
+    "fim!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Tem. Mas ele só acaba pra quem anda de costas.",
+   "key": {
+    "costas.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "De costas, você não vê pra onde vai.",
+   "key": {
+    "vai.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Mas vê o que vem atrás.",
+   "key": {
+    "atrás.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "A Camareira. Três metros de altura. E nenhum rosto.",
+   "key": {
+    "nenhum": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "v",
+   "text": "Quarto treze. Está na hora da limpeza.",
+   "key": {
+    "limpeza.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Não corre! Ela gosta de silêncio. Canta alguma coisa!",
+   "key": {
+    "silêncio.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "A Lia cantou a música que fazia o irmão dormir.",
+   "key": {
+    "dormir.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "E a Camareira parou.",
+   "key": {
+    "parou.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "De onde devia ter um olho, caiu uma lágrima.",
+   "key": {
+    "lágrima.": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "v",
+   "text": "Eu conheço essa música.",
+   "key": {
+    "conheço": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "As luzes piscaram. E uma porta abriu.",
+   "key": {
+    "abriu.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ela não tinha número. Tinha uma palavra: restaurante.",
+   "key": {
+    "restaurante.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Até que enfim. Tô com uma fome.",
+   "key": {
+    "fome.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Lá dentro, sentado na mesa, estava o Davi.",
+   "key": {
+    "Davi.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "E ele estava sorrindo igual na foto.",
+   "key": {
+    "sorrindo": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Você entraria? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

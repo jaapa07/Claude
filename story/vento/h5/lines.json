@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O café da manhã",
+ "prox": "EP 6: O DONO DA POUSADA",
+ "lines": [
+  {
+   "v": "f",
+   "text": "A mesa era enorme. Os hóspedes comiam em silêncio.",
+   "key": {
+    "silêncio.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E nenhum deles tinha sombra.",
+   "key": {
+    "sombra.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "l",
+   "text": "Davi! Sou eu, a Lia!",
+   "key": {
+    "Lia!": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "d",
+   "text": "Desculpa, moça. Eu te conheço?",
+   "key": {
+    "conheço?": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Cada colher daquela sopa apaga uma lembrança.",
+   "key": {
+    "lembrança.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ele já tinha tomado trezentas.",
+   "key": {
+    "trezentas.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "o",
+   "text": "Sente-se. Hoje a sopa está com gosto de infância.",
+   "key": {
+    "infância.": "purple"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Tem sem glúten?",
+   "key": {
+    "glúten?": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "o",
+   "text": "Se você não comer, ele fica. Se você comer, ficam os dois.",
+   "key": {
+    "dois.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "A Lia não comeu. Ela segurou a mão gelada do irmão.",
+   "key": {
+    "gelada": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "l",
+   "text": "Você tinha medo do escuro. Eu deixava a minha luz acesa.",
+   "key": {
+    "acesa.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "l",
+   "text": "E eu dizia: enquanto tiver luz, eu tô aqui.",
+   "key": {
+    "aqui.": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "d",
+   "text": "Enquanto tiver luz… Lia?",
+   "key": {
+    "Lia?": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Todos os hóspedes pararam de comer. Ao mesmo tempo.",
+   "key": {
+    "tempo.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "E viraram o pescoço. Mais do que um pescoço vira.",
+   "key": {
+    "vira.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "o",
+   "text": "Que pena. Eu gostava de vocês dois.",
+   "key": {
+    "dois.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E o Seu Osmar tirou o sorriso.",
+   "key": {
+    "sorriso.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Com as mãos.",
+   "key": {
+    "mãos.": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "O que tinha embaixo? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

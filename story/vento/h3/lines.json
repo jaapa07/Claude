@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "A parede de fotos",
+ "prox": "EP 4: O CORREDOR SEM FIM",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Embaixo da toalha não tinha ninguém. Só um recado: saia do quarto.",
+   "key": {
+    "saia": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Então a Lia fez a pior escolha do mundo. Foi pro corredor.",
+   "key": {
+    "corredor.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "t",
+   "text": "Eu vou atrás. Se der ruim, dá ruim em você primeiro.",
+   "key": {
+    "você": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Na parede, tinha uma foto de cada hóspede.",
+   "key": {
+    "hóspede.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Todos sorrindo. Todos olhando pra ela.",
+   "key": {
+    "ela.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "l",
+   "text": "Tobias, esse aqui é você.",
+   "key": {
+    "você.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Nossa. Eu era bonito.",
+   "key": {
+    "bonito.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Embaixo, a data de entrada. E nenhuma data de saída.",
+   "key": {
+    "saída.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Foi aí que ela achou o Davi.",
+   "key": {
+    "Davi.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "l",
+   "text": "É o meu irmão. Ele tá com o casaco que eu dei.",
+   "key": {
+    "dei.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Ela piscou. E a foto mudou.",
+   "key": {
+    "mudou.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O Davi não estava mais sorrindo. Estava gritando.",
+   "key": {
+    "gritando.": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "t",
+   "text": "Lia, tem um quadro novo aqui do lado.",
+   "key": {
+    "novo": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "A moldura estava vazia. Com o nome dela.",
+   "key": {
+    "dela.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "E lá dentro, bem devagar, começou a aparecer um rosto.",
+   "key": {
+    "rosto.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "l",
+   "text": "Tobias, quebra o quadro!",
+   "key": {
+    "quadro!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "t",
+   "text": "Eu atravesso as coisas, Lia!",
+   "key": {
+    "Lia!": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ela quebrou. E todas as fotos viraram a cabeça.",
+   "key": {
+    "cabeça.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "No fundo do corredor, alguém apagou a primeira luz.",
+   "key": {
+    "luz.": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Você olharia pra trás? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

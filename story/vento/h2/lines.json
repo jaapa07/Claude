@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "Dentro do armário",
+ "prox": "EP 3: A PAREDE DE FOTOS",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Tem alguém batendo. Do lado de dentro do armário.",
+   "key": {
+    "armário.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "l",
+   "text": "Davi? É você?",
+   "key": {
+    "você?": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "A porta abriu sozinha. Bem devagar.",
+   "key": {
+    "devagar.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "t",
+   "text": "Não me machuca! Eu tenho medo de fantasma!",
+   "key": {
+    "fantasma!": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "l",
+   "text": "Você é um fantasma.",
+   "key": {
+    "é": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Onde? Onde?",
+   "key": {
+    "Onde?": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "O nome dele é Tobias. Está no quarto treze faz quarenta anos.",
+   "key": {
+    "anos.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "l",
+   "text": "Quem falou com a voz do meu irmão?",
+   "key": {
+    "irmão?": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Fala baixo. Foi a Camareira.",
+   "key": {
+    "Camareira.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "No corredor, um carrinho de limpeza começou a ranger.",
+   "key": {
+    "ranger.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Ela passa toda noite. Se você respirar, ela escuta.",
+   "key": {
+    "respirar,": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "O carrinho foi chegando. E parou na porta deles.",
+   "key": {
+    "parou": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "A Lia prendeu a respiração. O Tobias também. Ele nem precisava.",
+   "key": {
+    "precisava.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "A maçaneta girou.",
+   "key": {
+    "girou.": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Depois, silêncio. Ela foi embora.",
+   "key": {
+    "embora.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E por baixo da porta, entrou um bilhete.",
+   "key": {
+    "bilhete.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "v",
+   "text": "Volto à meia-noite. Deixei uma toalha limpa na sua cama.",
+   "key": {
+    "cama.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "A Lia olhou pra cama. A toalha já estava lá.",
+   "key": {
+    "lá.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "E tinha alguém deitado embaixo dela.",
+   "key": {
+    "embaixo": "red"
+   },
+   "pause": 1.2
+  },
+  {
+   "v": "f",
+   "text": "Você dormia nesse quarto? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

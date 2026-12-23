@@ -1,5 +1,5 @@
 // comedia.js: what the two comedy seasons share on top of filme.js: the new cast standing in the 3D places, close-ups, manga backgrounds, comic lettering.
-import * as F0 from './filme.js'; import * as D0 from './turma.js'; import { traco, forma } from './elenco.js'; const D = { ...D0, traco, forma }; export * from './filme.js'; export { D };
+import * as F0 from './filme.js'; import * as D0 from './turma.js'; import { traco, forma, recorta, membro, mecha } from './elenco.js'; const D = { ...D0, traco, forma, recorta, membro, mecha }; export * from './filme.js'; export { D };
 const { g, ator, est, forca, retrato, clamp, lerp, suave, saiE, rnd, voz, G, texto, olha, cam, usa, fundoFoco, desenho } = F0; const S = Math.sin;
 // actors may be placed before the camera is set: turn them to it right before drawing
 export const cena = (q, foco) => { for (const k of Object.values(q.at || {})) if (k.visible) k.rotation.y = Math.atan2(cam.position.x - k.position.x, cam.position.z - k.position.z); F0.cena(q, foco); };
