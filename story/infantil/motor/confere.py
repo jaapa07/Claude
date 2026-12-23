@@ -4,7 +4,8 @@ import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ped, cl, novos = sys.argv[1:4]; ok = os.path.join(R, "build/clone/ok"); os.makedirs(ok, exist_ok=True)
-N = lambda t: re.sub(r"[^a-z0-9à-ú]", "", t.lower()); W = None; pend = []
+NUM = {"2": "dois", "3": "três", "4": "quatro", "20": "vinte"}
+N = lambda t: re.sub(r"[^a-z0-9à-ú]", "", re.sub(r"\d+", lambda m: NUM.get(m[0], m[0]), re.sub(r"\bpara o\b", "pro", re.sub(r"\bpara a\b", "pra", re.sub(r"\bpara\b(?! [oa]\b)", "pra", t.lower())))))
 for p in json.load(open(ped)):
     k = p["id"].split("-")[0]; best = None
     for f in sorted(glob.glob(f"{cl}/{k}-*.wav")):
