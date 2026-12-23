@@ -104,7 +104,7 @@ vo|Porque ele ainda me deve _dinheiro_.|.4
 narradora|O menino do chulé estava ficando *famoso*.
 fungo|Famoso até demais. Tem alguém cheirando a gente. Bem de _longe_.
 lobo|*Achei*.|.9'''
-E[4]='''narradora|O lobisomem tem o melhor *faro* do mundo. Ele sente um bife a quarenta quilômetros.
+E[4]='''narradora|O nariz do lobisomem é o melhor do mundo. Ele sente um *bife* a quarenta quilômetros.
 lobo|Hum… Duzentas pessoas. Três com medo. E uma… mas o que é _isso_?
 narradora|Isso estava se arrumando para uma *festa*.
 juca|Vó, eu estou bonito?
@@ -114,7 +114,7 @@ bia|Eu convidei porque você dança mal. E eu também danço _mal_.
 narradora|Enquanto isso, o lobisomem corria. Faltavam *trinta* quilômetros.
 lobo|Os meus olhos estão ardendo. Deve ser o *vento*.
 prefeito|Juca! Que surpresa! O seu lugar é ali. Do lado de _fora_.
-narradora|*Vinte* quilômetros. O lobisomem botou um pregador no nariz.
+narradora|*Vinte* quilômetros. O lobisomem fechou o nariz com um pregador.
 lobo|Agora sim! Agora eu *pego* ele!
 narradora|*Dez* quilômetros. O pregador derreteu.|.3
 juca|Bia, por que você não tem medo do meu *pé*?
@@ -125,7 +125,7 @@ narradora|*Um* quilômetro. Ele já não tinha mais pelo.
 lobo|Eu sou o terror da noite! Eu sou… eu sou… quem sou _eu_?
 narradora|E, às nove em ponto, a porta do baile *caiu*.|.8
 lobo|Eu vim… devorar… o dono… desse _pé_.
-juca|Sou eu. Você quer *dançar*?|.4
+juca|Esse pé é meu! Você quer *dançar*?|.4
 narradora|A música parou. E, no silêncio, o sapato do Juca… *abriu*.|.6
 lobo|Ah, _não_.
 fungo|Boa noite, meu povo! Hoje tem *show*!|1.6

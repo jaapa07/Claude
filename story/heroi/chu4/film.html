@@ -1,0 +1,63 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Chulé</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+import { kit2, papel, estrelas } from '../tat2lib.js';
+import { head as hd } from '../anime.js';
+import { flor, VD, VE, EP, setar, CEN, pezinho, bota, fedor, onda, nevoa, sola, fungo, ventosa, joelho, trator, placa, borboleta, cartao, osso, kitC } from '../chulib.js';
+run({ ep: 'EP 4 · O FARO', title: 'CHULÉ', freezeAt: ({ L1 }) => L1(31) + 0.9, tail: 4.2, end: { big: 'CONTINUA...', sub: 'PRÓXIMO: O LAGO', sepia: false, color: '#8fd03a' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash } = K; const { grp, cut, face } = kit2(ctx, K); const logo = () => {}, { fu, golpe, hit, ve, Fu, povo, horda } = kitC(ctx, K);
+  const cu = (i, who, bg, o = {}) => K.cu(i, who, bg, Object.assign({ z: who === 'ogro' || who === 'rei' ? 2.5 : ['conde', 'lixa', 'lobo', 'loboP'].includes(who) ? 2.45 : 2.5 }, o));
+  const { vila, noite, praca, pracaN, casaJ, floresta, olhos, buraco, quarto, cemiterio, escola, baile, lago, clinica, esgoto, fim } = CEN; const nu = { pe: 'nu' }, bt = { pe: 'bota' };
+  const all2 = (c, f) => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
+  const head2 = (c, who, o) => { const ch = CAST[who]; c.save(); hd(c, 100, ch, Object.assign({ talk: 0 }, o)); c.restore(); };
+  setar({ caos: 0.5 });
+  const corre = (t, km, o = {}) => { cam(c, { x: 540, y: 1330, z: 1.35 }, () => { c.save(); c.translate(-((t * 700) % 400), 0); set(floresta, t); c.restore(); A(o.p || 'lobo', Object.assign({ x: 540, y: 1690, s: 1.35, t, run: 17, expr: 'angry', talk: 0 }, o)); }); flowLines(c, t, 'rgba(255,255,255,0.45)'); rrect(c, 250, 300, 580, 190, 40, '#fffaf0', 12); txt(c, km + ' KM', 540, 400, 130, '#c8283a', { stroke: 0 }); };
+  S(0, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.3 + 0.04 * u }, () => { set(floresta, t); A('lobo', { x: 540, y: 1700, s: 1.6, t, expr: 'smug', pose: 'hips', talk: 0, look: [0.5, -0.5] }); }); logo(u - 0.15, 'EP 4', 'O FARO'); if (t > w(0, 'bife') - 0.3) { const k = clamp(spring(t - w(0, 'bife') + 0.3, 11, 7), 0, 1.1); c.save(); c.translate(540, 420); c.scale(k, k); blob(c, 0, 0, 200, 126, '#c84a3a', 14, -0.2); blob(c, 40, 10, 120, 70, '#e87a6a', 0, -0.2); blob(c, -90, -10, 42, 34, '#fff4e0', 8); txt(c, '40 km', 0, 176, 80, '#fff'); c.restore(); } });
+  cu(1, 'lobo', floresta, { expr: 'happy', look: [0, -0.7], b: { expr: 'shock' } });
+  S(2, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.8 }, () => { set(casaJ, t); A('juca', { x: 540, y: 1700, t, pe: 'tenis', expr: 'happy', talk: 0, armR: [2.5, -0.9 + 0.3 * Math.sin(t * 9)] }); poly(c, [[540, 1610], [505, 1592], [505, 1630]], '#e2483a', 5); poly(c, [[540, 1610], [575, 1592], [575, 1630]], '#e2483a', 5); }); sparkles(c, t, 540, 1000, 420, 8); });
+  const gr = { with: null }; const lac = o => Object.assign({ pe: 'tenis', with: t => { const y = 1700 - HE(CAST.juca) + 98; for (const sd of [-1, 1]) poly(c, [[540, y], [540 + sd * 32, y - 16], [540 + sd * 32, y + 18]], '#3a3aa8', 5); } }, o);
+  cu(3, 'juca', casaJ, lac({ expr: 'sparkle' }));
+  cu(4, 'vo', casaJ, { expr: 'happy', b: { expr: 'panic' } });
+  S(5, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.15 + 0.03 * u }, () => { set(baile, t); ['moca', 'moco', 'guri', 'tia'].forEach((p, i) => A(p, { x: 80 + i * 300, y: 1610 - Math.abs(Math.sin(t * 6 + i)) * 24, t, s: 0.95, expr: 'happy', talk: 0, armL: [1.8 + 0.6 * Math.sin(t * 6 + i), 0.4], armR: [1.8 - 0.6 * Math.sin(t * 6 + i), 0.4] })); A('juca', { x: 540, y: 1760, t, pe: 'tenis', expr: 'sparkle', talk: 0 }); }); });
+  grp(6, baile, [['bia', 390, { expr: 'happy', armR: [1.4, 0.2] }], ['juca', 690, { pe: 'tenis', expr: 'happy', talk: 0, armL: [1.4, 0.2] }]], { z: 2.0, y: 1500 });
+  S(7, (t, u) => corre(t, 30));
+  cu(8, 'lobo', floresta, { expr: 'cry', punch: false });
+  grp(9, baile, [['prefeito', 380, { expr: 'smug', armR: [1.6, 0.1] }], ['juca', 720, { pe: 'tenis', expr: 'sad', talk: 0 }]], { z: 1.85 });
+  S(10, (t, u) => corre(t, 20, { pregador: t > w(10, 'pregador') - 0.2 ? 1 : 0, expr: 'determined' }));
+  cu(11, 'lobo', floresta, { pregador: 1, expr: 'happy', shake: 14, pose: 'fists' });
+  S(12, (t, u) => { const d = clamp((t - w(12, 'pregador')) / 0.8); corre(t, 10, { pregador: d < 0.6 ? 1 : 0, expr: d > 0.5 ? 'shock' : 'angry' }); if (d > 0.3) { c.fillStyle = '#c86a3a'; for (let i = 0; i < 7; i++) { const q = (t * 1.5 + i / 7) % 1; c.beginPath(); c.ellipse(540 + (i - 3) * 14 - q * 120, 1020 + q * 500, 12, 20, 0, 0, 7); c.fill(); } } });
+  grp(13, noite, [['juca', 390, { pe: 'tenis', expr: 'neutral', look: [0.6, 0] }], ['bia', 690, { expr: 'happy', talk: 0 }]], { z: 2.0, y: 1500 });
+  cu(14, 'bia', noite, { expr: 'neutral', b: { expr: 'sad' }, over: (t, u) => { if (t > w(14, 'flor') - 0.3) { c.save(); c.translate(260, 520); c.scale(2.2, 2.2); c.translate(0, 40); const k = clamp(spring(t - w(14, 'flor') + 0.3, 11, 7), 0, 1.1); c.scale(k, k); for (let i = 0; i < 5; i++) blob(c, Math.cos(i * 1.257) * 26, -40 + Math.sin(i * 1.257) * 26, 20, 20, '#ff5a8a', 5); blob(c, 0, -40, 16, 16, '#ffd23f', 5); c.restore(); } if (t > w(14, 'bolo') - 0.3) { const k = clamp(spring(t - w(14, 'bolo') + 0.3, 11, 7), 0, 1.1); c.save(); c.translate(820, 600); c.scale(k, k); rrect(c, -110, -90, 220, 110, 16, '#ff9ac8', 9); poly(c, [[-110, -80], [110, -80], [110, -50], [70, -26], [30, -50], [-10, -22], [-60, -50], [-110, -26]], '#fff', 7); blob(c, 0, -112, 20, 20, '#e2483a', 6); c.restore(); } } });
+  cu(15, 'juca', noite, { pe: 'tenis', expr: 'sad' });
+  S(16, (t, u) => { cam(c, { x: 540, y: 1480, z: 1.9 + 0.06 * u }, () => { set(noite, t); A('bia', { x: 420, y: 1700, t, expr: t > w(16, 'sobrou') ? 'happy' : 'neutral', armR: [1.3, 0.2] }); A('juca', { x: 660, y: 1700, t, pe: 'tenis', expr: t > w(16, 'melhor') ? 'sparkle' : 'neutral', talk: 0, armL: [1.3, 0.2] }); if (t > w(16, 'amigo')) { c.save(); c.fillStyle = '#ff4a6a'; c.strokeStyle = OL; c.lineWidth = 8; const y = 1240 - 40 * (t - w(16, 'amigo')); heart(c, 540, y, 38); c.stroke(); c.fill(); c.restore(); } }); });
+  S(17, (t, u) => corre(t, 1, { p: 'loboP', pelado: 1, expr: 'panic' }));
+  cu(18, 'loboP', noite, { pelado: 1, expr: 'angry', b: { expr: 'panic', sweat: 1 } });
+  S(19, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.25 }, () => { set(baile, t); const k = clamp((t - w(19, 'caiu') + 0.1) / 0.3) ** 2; c.save(); c.translate(540, 1560); if (k > 0) { rrect(c, -230, -640, 460, 640, 0, '#1a1430', 12); A('loboP', { x: 0, y: -4, s: 1.35, t, pelado: 1, expr: 'dead', talk: 0, noShadow: true }); } c.scale(1, lerp(1, -0.35, k)); rrect(c, -230, -640, 460, 640, 14, '#8a4a34', 14); blob(c, 170, -320, 22, 22, '#ffd23f', 7); txt(c, 'BAILE', 0, -480, 96, '#ffd23f'); c.restore(); if (k >= 1) smoke(c, 540, 1660, t - w(19, 'caiu') - 0.2, { col: '#d8c0e0', spread: 600 }); }); if (t > w(19, 'caiu') + 0.2) pop(c, 'BLAM!', t - w(19, 'caiu') - 0.2, { y: 420, size: 220, life: 1.2 }); });
+  cu(20, 'loboP', baile, { pelado: 1, expr: 'tired', armR: [1.4, 0.2], sweat: 1, b: { expr: 'dead' } });
+  cu(21, 'juca', baile, { pe: 'tenis', expr: 'happy', armR: [1.5, 0.3] });
+  S(22, (t, u) => { all2(c, '#3a1a5a'); const k = ease((t - w(22, 'abriu') + 0.3) / 0.5); soft(baile, t); c.save(); c.translate(560, 1180); c.scale(4.2, 4.2); if (k > 0) { c.save(); c.translate(0, -30); fungo(c, 34, 22 - 40 * k, 0.28, { t, up: 1 }); c.restore(); fedor(c, t, 40, -10, k, { w: 60, h: 130, lw: 0.35, moscas: 3 }); } poly(c, [[-70, -80], [-10, -80], [4, -30], [80, -14], [84, 20], [-74, 20]], '#e2483a', 4); c.fillStyle = '#fff'; c.fillRect(-74, 18, 160, 13); c.strokeStyle = OL; c.lineWidth = 3; c.strokeRect(-74, 18, 160, 13); c.save(); c.translate(84, 16); c.rotate(-0.5 * k); poly(c, [[-80, -14], [0, -6], [2, 0], [-80, 2]], '#e2483a', 4); c.restore(); c.strokeStyle = '#fff'; c.lineWidth = 5; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-16 + i * 14, -58 + i * 14); c.lineTo(8 + i * 12, -64 + i * 16); c.stroke(); } c.restore(); vignette(c, 0.6, '30,0,40'); });
+  cu(23, 'loboP', baile, { pelado: 1, expr: 'shock' });
+  fu(24, baile, { oculos: 1, up: 1 });
+  hit(24, 0.2, baile, (t, u) => { A('loboP', { x: 690, y: 1680, s: 1.4, t, pelado: 1, expr: 'panic', pose: 'up', talk: 0 }); A('juca', { x: 240, y: 1710, t, pe: 'nu', fede: 1.5, expr: 'happy', armL: [1.8, 0.4], armR: [1.4, 0.5], talk: 0 }); }, { x: 260, oy: 1500 });
+  S(25, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.45, ...shake(t, 6) }, () => { set(baile, t); const a = t > w(25, 'pediu') - 0.2 ? 2 : t > w(25, 'latiu') - 0.3 ? 1 : 0; A('loboP', { x: 540, y: 1700, s: 1.4, t, pelado: 1, expr: ['cry', 'angry', 'sad'][a], tilt: a ? 0 : -0.4, yell: a === 1 ? 0.8 * Math.abs(Math.sin(t * 12)) : a ? 0 : 0.7, talk: 0, pose: ['up', 'open', 'hold'][a] }); }); nevoa(c, t, 0.25); const s = t > w(25, 'pediu') - 0.2 ? ['ADVOGADO!', 'pediu'] : t > w(25, 'latiu') - 0.3 ? ['AU! AU!', 'latiu'] : ['AUUUU!', 'uivou']; txt(c, s[0], 540, 420, 190, '#ffd23f'); });
+  S(26, (t, u) => { cam(c, { x: 540, y: 1540, z: 1.9 }, () => { set(baile, t); A('loboP', { x: 860, y: 1700, s: 1.1, t, pelado: 1, expr: 'sad', rot: -1.4, noShadow: true }); A('bia', { x: 190, y: 1740, t, expr: 'neutral', talk: 0, look: [0.6, 0.4] }); }); });
+  cu(27, 'bia', baile, { expr: 'tired', pose: 'shrug' });
+  S(28, (t, u) => { cam(c, { x: 540, y: 1380, z: 1.3 }, () => { set(baile, t); povo(t, 1600, { x0: 60, dx: 240, expr: 'happy', pose: 'up', s: 0.85 }); A('loboP', { x: 900, y: 1800, s: 1.2, t, pelado: 1, expr: 'dead', rot: -1.52, talk: 0, noShadow: true }); }); if (t > w(28, 'concurso') - 0.3) cartao(c, t - w(28, 'concurso') + 0.3, '1º LUGAR', 'melhor queda da noite'); });
+  cu(29, 'velho', baile, { expr: 'cry', b: { expr: 'sparkle', pose: 'hold' } });
+  S(30, (t, u) => { cam(c, { x: 540, y: 1400, z: 1.6 + 0.04 * u }, () => { set(baile, t); A('juca', { x: 400, y: 1700 - Math.abs(Math.sin(t * 6)) * 20, t, pe: 'nu', expr: 'happy', talk: 0, armL: [1.8 + 0.6 * Math.sin(t * 6), 0.4], armR: [1.8 - 0.6 * Math.sin(t * 6), 0.4] }); A('bia', { x: 690, y: 1700 - Math.abs(Math.cos(t * 6)) * 20, t, expr: 'happy', talk: 0, armL: [1.8 - 0.6 * Math.sin(t * 6), 0.4], armR: [1.8 + 0.6 * Math.sin(t * 6), 0.4] }); }); });
+  cu(31, 'prefeito', lago, { expr: 'panic', pose: 'up', shake: 16, punch: false });
+  at(w(31, 'criou') - 0.1, (t, u) => { cam(c, { x: 540, y: 1100, z: 1.05, ...shake(t, 14) }, () => { set(lago, t); const k = easeOut(u / 0.6); for (let i = 0; i < 4; i++) { const x = 170 + i * 250; for (const [lw, col] of [[104, OL], [84, '#d8508a']]) { c.strokeStyle = col; c.lineCap = 'round'; for (let j = 0; j < 12; j++) { const f = q => [x + Math.sin(q * 4 + t * 3 + i) * 70 * q, 1560 - q * (560 + (i % 2) * 160) * k]; c.lineWidth = lw * (1 - j * 0.055); c.beginPath(); c.moveTo(...f(j / 12)); c.lineTo(...f((j + 1) / 12)); c.stroke(); } } for (let j = 1; j < 11; j++) { const q = j / 11; c.fillStyle = '#ffc0d8'; c.beginPath(); c.arc(x + Math.sin(q * 4 + t * 3 + i) * 70 * q, 1560 - q * (560 + (i % 2) * 160) * k, 17 - j, 0, 7); c.fill(); } } A('prefeito', { x: 540, y: 1780 - 380 * k + 16 * Math.sin(t * 5), noShadow: true, rot: 0.12 * Math.sin(t * 4), t, expr: 'panic', pose: 'up' }); }); });
+} });
+</script></body></html>

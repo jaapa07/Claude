@@ -1,0 +1,438 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.75
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "lobo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O nariz do lobisomem é o melhor do mundo. Ele sente um bife a quarenta quilômetros.",
+   "key": {
+    "bife": "yellow"
+   },
+   "must": [
+    "lobisomem",
+    "quilômetros"
+   ],
+   "say": "O nariz do lobisomem é o melhor do mundo. Ele sente um bife a quarenta quilômetros."
+  },
+  {
+   "voice": "lobo",
+   "text": "Hum… Duzentas pessoas. Três com medo. E uma… mas o que é isso?",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "duzentas",
+    "pessoas"
+   ],
+   "say": "Hum... Duzentas pessoas. Três com medo. E uma... mas o que é isso?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Isso estava se arrumando para uma festa.",
+   "key": {
+    "festa": "yellow"
+   },
+   "must": [
+    "estava",
+    "arrumando"
+   ],
+   "say": "Isso estava se arrumando para uma festa."
+  },
+  {
+   "voice": "juca",
+   "text": "Vó, eu estou bonito?",
+   "key": {},
+   "must": [
+    "estou",
+    "bonito"
+   ],
+   "say": "Vó, eu estou bonito?"
+  },
+  {
+   "voice": "vo",
+   "text": "Está lindo! Só não levanta o pé.",
+   "key": {
+    "pé": "red"
+   },
+   "must": [
+    "lindo",
+    "levanta"
+   ],
+   "say": "Está lindo! Só não levanta o pé."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o baile da escola. A primeira vez que alguém convidava o Juca.",
+   "key": {
+    "Juca": "yellow"
+   },
+   "must": [
+    "primeira",
+    "convidava"
+   ],
+   "say": "Era o baile da escola. A primeira vez que alguém convidava o Juca."
+  },
+  {
+   "voice": "bia",
+   "text": "Eu convidei porque você dança mal. E eu também danço mal.",
+   "key": {
+    "mal": "red"
+   },
+   "must": [
+    "convidei",
+    "também"
+   ],
+   "say": "Eu convidei porque você dança mal. E eu também danço mal."
+  },
+  {
+   "voice": "narradora",
+   "text": "Enquanto isso, o lobisomem corria. Faltavam trinta quilômetros.",
+   "key": {
+    "trinta": "yellow"
+   },
+   "must": [
+    "lobisomem",
+    "quilômetros"
+   ],
+   "say": "Enquanto isso, o lobisomem corria. Faltavam trinta quilômetros."
+  },
+  {
+   "voice": "lobo",
+   "text": "Os meus olhos estão ardendo. Deve ser o vento.",
+   "key": {
+    "vento": "yellow"
+   },
+   "must": [
+    "ardendo",
+    "vento"
+   ],
+   "say": "Os meus olhos estão ardendo. Deve ser o vento."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Juca! Que surpresa! O seu lugar é ali. Do lado de fora.",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "surpresa",
+    "lugar"
+   ],
+   "say": "Juca! Que surpresa! O seu lugar é ali. Do lado de fora."
+  },
+  {
+   "voice": "narradora",
+   "text": "Vinte quilômetros. O lobisomem fechou o nariz com um pregador.",
+   "key": {
+    "Vinte": "yellow"
+   },
+   "must": [
+    "quilômetros",
+    "lobisomem"
+   ],
+   "say": "Vinte quilômetros. O lobisomem fechou o nariz com um pregador."
+  },
+  {
+   "voice": "lobo",
+   "text": "Agora sim! Agora eu pego ele!",
+   "key": {
+    "pego": "yellow"
+   },
+   "must": [
+    "agora",
+    "agora"
+   ],
+   "say": "Agora sim! Agora eu pego ele!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Dez quilômetros. O pregador derreteu.",
+   "key": {
+    "Dez": "yellow"
+   },
+   "must": [
+    "quilômetros",
+    "derreteu"
+   ],
+   "say": "Dez quilômetros. O pregador derreteu.",
+   "pause": 0.3
+  },
+  {
+   "voice": "juca",
+   "text": "Bia, por que você não tem medo do meu pé?",
+   "key": {
+    "pé": "yellow"
+   },
+   "must": [
+    "você",
+    "medo"
+   ],
+   "say": "Bia, por que você não tem medo do meu pé?"
+  },
+  {
+   "voice": "bia",
+   "text": "Porque eu não sinto cheiro. De nada. Nem de flor. Nem de bolo.",
+   "key": {
+    "flor": "yellow",
+    "bolo": "yellow"
+   },
+   "must": [
+    "porque",
+    "cheiro"
+   ],
+   "say": "Porque eu não sinto cheiro. De nada. Nem de flor. Nem de bolo."
+  },
+  {
+   "voice": "juca",
+   "text": "Isso é triste.",
+   "key": {},
+   "must": [
+    "isso",
+    "triste"
+   ],
+   "say": "Isso é triste."
+  },
+  {
+   "voice": "bia",
+   "text": "Um pouco. Mas todo mundo foge de você… e aí sobrou um melhor amigo só para mim.",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "sobrou",
+    "melhor"
+   ],
+   "say": "Um pouco. Mas todo mundo foge de você... e aí sobrou um melhor amigo só para mim.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Um quilômetro. Ele já não tinha mais pelo.",
+   "key": {
+    "Um": "yellow"
+   },
+   "must": [
+    "quilômetro",
+    "tinha"
+   ],
+   "say": "Um quilômetro. Ele já não tinha mais pelo."
+  },
+  {
+   "voice": "lobo",
+   "text": "Eu sou o terror da noite! Eu sou… eu sou… quem sou eu?",
+   "key": {
+    "eu": "red"
+   },
+   "must": [
+    "terror",
+    "noite"
+   ],
+   "say": "Eu sou o terror da noite! Eu sou... eu sou... quem sou eu?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, às nove em ponto, a porta do baile caiu.",
+   "key": {
+    "caiu": "yellow"
+   },
+   "must": [
+    "porta",
+    "baile"
+   ],
+   "say": "E, às nove em ponto, a porta do baile caiu.",
+   "pause": 0.8
+  },
+  {
+   "voice": "lobo",
+   "text": "Eu vim… devorar… o dono… desse pé.",
+   "key": {
+    "pé": "red"
+   },
+   "must": [
+    "devorar",
+    "desse"
+   ],
+   "say": "Eu vim... devorar... o dono... desse pé."
+  },
+  {
+   "voice": "juca",
+   "text": "Esse pé é meu! Você quer dançar?",
+   "key": {
+    "dançar": "yellow"
+   },
+   "must": [
+    "quer",
+    "dançar"
+   ],
+   "say": "Esse pé é meu! Você quer dançar?",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "A música parou. E, no silêncio, o sapato do Juca… abriu.",
+   "key": {
+    "abriu": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "sapato"
+   ],
+   "say": "A música parou. E, no silêncio, o sapato do Juca... abriu.",
+   "pause": 0.6
+  },
+  {
+   "voice": "lobo",
+   "text": "Ah, não.",
+   "key": {
+    "não": "red"
+   },
+   "must": [],
+   "say": "Ah, não."
+  },
+  {
+   "voice": "fungo",
+   "text": "Boa noite, meu povo! Hoje tem show!",
+   "key": {
+    "show": "yellow"
+   },
+   "must": [
+    "noite",
+    "show"
+   ],
+   "say": "Boa noite, meu povo! Hoje tem show!",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O lobisomem uivou. Depois latiu. Depois, pediu um advogado.",
+   "key": {
+    "advogado": "red"
+   },
+   "must": [
+    "lobisomem",
+    "advogado"
+   ],
+   "say": "O lobisomem uivou. Depois latiu. Depois, pediu um advogado."
+  },
+  {
+   "voice": "lobo",
+   "text": "Diz para a minha família… que eu morri lutando.",
+   "key": {
+    "lutando": "yellow"
+   },
+   "must": [
+    "família",
+    "lutando"
+   ],
+   "say": "Diz para a minha família... que eu morri lutando."
+  },
+  {
+   "voice": "bia",
+   "text": "Mas você morreu na entrada.",
+   "key": {
+    "entrada": "red"
+   },
+   "must": [
+    "morreu",
+    "entrada"
+   ],
+   "say": "Mas você morreu na entrada.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele caiu duro no meio da pista. E ganhou o concurso de dança.",
+   "key": {
+    "dança": "yellow"
+   },
+   "must": [
+    "ganhou",
+    "concurso"
+   ],
+   "say": "Ele caiu duro no meio da pista. E ganhou o concurso de dança."
+  },
+  {
+   "voice": "velho",
+   "text": "Que final! Que entrega!",
+   "key": {
+    "entrega": "yellow"
+   },
+   "must": [
+    "final",
+    "entrega"
+   ],
+   "say": "Que final! Que entrega!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi a melhor noite da vida do Juca. Até alguém gritar lá no lago.",
+   "key": {
+    "lago": "yellow"
+   },
+   "must": [
+    "alguém",
+    "gritar"
+   ],
+   "say": "Foi a melhor noite da vida do Juca. Até alguém gritar lá no lago."
+  },
+  {
+   "voice": "prefeito",
+   "text": "O lago! O lago criou braço!",
+   "key": {
+    "braço": "red"
+   },
+   "must": [
+    "criou",
+    "braço"
+   ],
+   "say": "O lago! O lago criou braço!",
+   "pause": 0.9
+  }
+ ]
+}
