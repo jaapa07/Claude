@@ -332,7 +332,7 @@ narradora|E, pela primeira vez na vida, a andorinha ficou em _silêncio_.|primei
 bento|Moça, o que precisa para soltar ela?|moça precisa soltar
 atendente|Do formulário *azul*, que se pede com o amarelo. E o *amarelo* só sai com o azul.|formulário azul amarelo
 nina|Moça, me empresta o seu lápis?|moça empresta lápis
-narradora|E a Nina pintou o formulário amarelo… de *azul*.|pintou formulário amarelo azul
+narradora|E a Nina pintou o papel amarelo… de *azul*.|pintou papel amarelo azul
 atendente|Isso aqui está muito _errado_.|muito errado
 nina|Mas está na cor certa, no papel certo e no guichê *certo*.|cor papel guichê
 atendente|São quarenta anos de serviço. E ninguém nunca _pensou_ nisso.|quarenta serviço pensou

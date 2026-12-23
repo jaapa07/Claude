@@ -312,17 +312,17 @@
   },
   {
    "voice": "narradora",
-   "text": "E a Nina pintou o formulário amarelo… de azul.",
+   "text": "E a Nina pintou o papel amarelo… de azul.",
    "key": {
     "azul": "yellow"
    },
    "must": [
     "pintou",
-    "formulário",
+    "papel",
     "amarelo",
     "azul"
    ],
-   "say": "E a Nina pintou o formulário amarelo... de azul."
+   "say": "E a Nina pintou o papel amarelo... de azul."
   },
   {
    "voice": "atendente",
