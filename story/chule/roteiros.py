@@ -44,7 +44,7 @@ narradora|Na floresta, mais olhos se abriram. E todos estavam com *fome*.|.8'''
 E[2]='''narradora|Depois do ogro, Juca virou o herói oficial. O salário era uma *medalha*. De papelão.
 prefeito|E um escritório só seu! A dois quilômetros _daqui_!
 juca|Isto aqui é um *buraco*.
-prefeito|Com vista para o *céu*!|.3
+prefeito|E a vista? Dá para ver o *céu*!|.3
 narradora|Naquela noite, chegou um visitante. Muito fino. Muito _pálido_.
 conde|Boa noite. Eu sou o Conde *Refinado*. Vampiro. Mas de boa família.
 narradora|Ele não morde qualquer um. Ele *experimenta*.
@@ -52,9 +52,9 @@ velho|Socorro! Ele me chamou de _vinagre_!
 conde|Safra antiga. Gosto de remédio. E muita *fofoca*.
 conde|O prefeito? Não, obrigado. É só _espuma_.
 prefeito|Eu estou ofendido! Mas estou *vivo*!
-bia|Juca, ele só morde *pescoço*. E vem atrás de você.
+bia|Juca, esse vampiro só morde no *pescoço*. E vem atrás de você.
 juca|Então a gente precisa mudar o *cardápio*.
-narradora|O plano era simples. Deitar na cama… ao *contrário*.
+narradora|O plano era simples. O Juca ia dormir… ao *contrário*.
 fungo|Espera. Eu vou ser o _pescoço_? Eu nem passei creme!|.4
 conde|Ah, um jovem. Pele grossa. Aroma forte. Isto é… *queijo*?
 fungo|Da casa. Feito à *mão*.

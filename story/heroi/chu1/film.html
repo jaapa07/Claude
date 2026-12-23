@@ -17,7 +17,7 @@ import { kit2, papel, estrelas } from '../tat2lib.js';
 import { head as hd } from '../anime.js';
 import { flor, VD, VE, EP, setar, CEN, pezinho, bota, fedor, onda, nevoa, sola, fungo, ventosa, joelho, trator, placa, borboleta, cartao, osso, kitC } from '../chulib.js';
 run({ ep: 'EP 1 · A BOTA', title: 'CHULÉ', freezeAt: ({ L1 }) => L1(34) + 0.9, tail: 4.2, end: { big: 'CONTINUA...', sub: 'PRÓXIMO: O CONDE', sepia: false, color: '#8fd03a' }, shots: ctx => {
-  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash } = K; const { grp, cut, face } = kit2(ctx, K); const { logo, fu, golpe, hit, ve, Fu, povo, horda } = kitC(ctx, K);
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash } = K; const { grp, cut, face } = kit2(ctx, K); const logo = () => {}, { fu, golpe, hit, ve, Fu, povo, horda } = kitC(ctx, K);
   const cu = (i, who, bg, o = {}) => K.cu(i, who, bg, Object.assign({ z: who === 'ogro' || who === 'rei' ? 2.5 : ['conde', 'lixa', 'lobo', 'loboP'].includes(who) ? 2.45 : 2.5 }, o));
   const { vila, noite, praca, pracaN, casaJ, floresta, olhos, buraco, quarto, cemiterio, escola, baile, lago, clinica, esgoto, fim } = CEN; const nu = { pe: 'nu' }, bt = { pe: 'bota' };
   const all2 = (c, f) => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
