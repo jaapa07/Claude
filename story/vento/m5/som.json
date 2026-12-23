@@ -1,0 +1,218 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "comico"
+},
+{
+"at": "ini@1",
+"tom": "suspense"
+},
+{
+"at": "ini@3",
+"tom": "comico"
+},
+{
+"at": "ini@5",
+"tom": "queda"
+},
+{
+"at": "ini@7",
+"tom": "sapeca"
+},
+{
+"at": "ini@9",
+"tom": "silencio"
+},
+{
+"at": "ini@11",
+"tom": "heroi"
+},
+{
+"at": "ini@12",
+"tom": "queda"
+},
+{
+"at": "ini@13",
+"tom": "suspense"
+},
+{
+"at": "fim@14",
+"tom": "silencio"
+},
+{
+"at": "ini@15",
+"tom": "heroi"
+},
+{
+"at": "Virou@16",
+"tom": "festa"
+},
+{
+"at": "ini@18",
+"tom": "suspense"
+},
+{
+"at": "ini@19",
+"tom": "sapeca"
+}
+],
+"vento": [
+[
+0,
+0.8
+],
+[
+"ini@1",
+1.6
+],
+[
+"ini@16",
+1
+],
+[
+"Virou@16",
+0.3
+],
+[
+"ini@18",
+0.8
+],
+[
+99,
+0.5
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.3
+},
+{
+"at": "ini@0 - 0.1",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "quarenta@1",
+"type": "sino",
+"vol": 0.4
+},
+{
+"at": "fim@3 - 0.2",
+"type": "brilho",
+"vol": 0.5
+},
+{
+"at": "pé@4 + 0.05",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "pé@4 + 0.1",
+"type": "tapa",
+"vol": 0.5
+},
+{
+"at": "ini@5 - 0.2",
+"type": "campainha",
+"vol": 0.35
+},
+{
+"at": "fumacinha@7 + 0.35",
+"type": "fumaca",
+"vol": 0.5
+},
+{
+"at": "atchim@9 + 0.25",
+"type": "fumaca",
+"vol": 0.6
+},
+{
+"at": "ini@10",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "fim@10",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "brilho@11",
+"type": "brilho",
+"vol": 0.4
+},
+{
+"at": "capa@12 + 0.2",
+"type": "fumaca",
+"vol": 0.7
+},
+{
+"at": "bebê@13 + 0.3",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "Eu@15 + 0.25",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "Não@15 + 0.25",
+"type": "impacto",
+"vol": 0.55
+},
+{
+"at": "Sou@15 + 0.25",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "fim@15 + 0.02",
+"type": "impacto",
+"vol": 0.9
+},
+{
+"at": "fim@15 + 0.05",
+"type": "fumaca",
+"vol": 0.8
+},
+{
+"at": "derreteu@16",
+"type": "varre",
+"vol": 0.4
+},
+{
+"at": "verão@16",
+"type": "fanfarra",
+"vol": 0.3
+},
+{
+"at": "sunga@16 + 0.4",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "ini@17 - 0.1",
+"type": "plim",
+"vol": 0.5
+},
+{
+"at": "castelo@18 + 0.2",
+"type": "trovao",
+"vol": 0.6
+},
+{
+"at": "ini@19",
+"type": "plim",
+"vol": 0.4
+}
+]
+}

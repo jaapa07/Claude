@@ -1,0 +1,14 @@
+// vovo.js: what the episodes of VOVO SUPREMA share: framings of the yard, the falls, the arena; the flip-flop, the crowd of ninjas
+export * from './comedia.js'; import { D, V3, g, usa, cena, olha, fundoFoco, clarao, gente, saiE, lerp, est } from './comedia.js';
+export const SER = 'VOVÓ SUPREMA', S = Math.sin;
+export const qt = (a = 'dia', b = a, k = 0) => usa('quintal', a, b, k, 320), ca = (a = 'dia', b = a, k = 0) => { const q = usa('cachoeira', a, b, k, 300); return q; }, ar = (a = 'dia', b = a, k = 0) => usa('arena', a, b, k, 420), tr = (a = 'breu', b = a, k = 0, festa) => { const q = usa('trono', a, b, k, 300); q.festa.visible = !!festa; return q; }, vl = (a = 'dia', b = a, k = 0) => { const q = usa('vale', a, b, k, 560); q.castelo.visible = false; return q; }, ru = (a = 'dia') => { const q = usa('rua', a, a, 0, 420); q.castelo.visible = false; return q; };
+export const SZ = (z, r = 26, y = 4, x = 0) => ({ c: [x, y, z], r });
+export const SQ = SZ(-4, 24), SA = SZ(-4, 28), AY = .7;
+export const fundos = { quintal: c => { const q = qt(c); olha([-1, 2.4, 4], [1.6, 3.4, -14], 56); fundoFoco(2.4); cena(q, SQ); }, casa: c => { const q = qt(c); olha([1, 2.4, 4], [-6, 3.2, -10], 54); fundoFoco(2.4); cena(q, SQ); }, cachoeira: c => { const q = ca(c); olha([-1, 2.6, 5], [1, 5, -14], 58); fundoFoco(2.4); cena(q, SZ(-8, 24)); }, arena: c => { const q = ar(c); olha([-3, 2.6, 6], [4, 7, -16], 54); fundoFoco(2.4); cena(q, SA); }, trono: (c, f) => { const q = tr(c || 'breu', c || 'breu', 0, f); olha([-1.4, 2.6, 4], [1.6, 6, -26], 58); fundoFoco(2.4); cena(q, SZ(-12, 26)); }, vale: c => { const q = vl(c); olha([-9, 25, 46], [4, 34, -60], 60); fundoFoco(2.4); cena(q, SZ(0, 60, 10)); } };
+export const atras = (n, c, esc = 0, x) => { fundos[n](c || 'dia', x); if (esc) clarao(esc, '#1a1030'); };
+export const nana = (q, x, z, o = {}, c = {}) => gente(q, V3(x, c.y || 0, z), { quem: 'nana', pose: 'cintura', ...o }, { s: .92, ...c }), teo = (q, x, z, o = {}, c = {}) => gente(q, V3(x, c.y || 0, z), { quem: 'teo', ...o }, { s: .86, ...c });
+export const ninja = (q, i, x, z, o = {}, c = {}) => gente(q, V3(x, c.y || 0, z), { quem: ['ninja', 'ninja2', 'ninja3'][i % 3], t: est.t + i * .37, ...o }, { nome: 'nj' + i, ...c });
+export const esp = (c, a, b) => { c.save(); c.translate(...b); c.rotate(.5); D.espada(c, 150); c.restore(); };
+// n ninjas in rows facing the camera
+export const bando = (q, n, z, o = {}, c = {}) => { for (let i = 0; i < n; i++) { const f = Math.floor(i / 5), m = Math.min(5, n - f * 5); ninja(q, i, (i % 5 - (m - 1) / 2) * (1.7 + f * .25) + (c.x || 0), z - f * 1.9, { pose: 'luta', nasMaos: esp, ...(typeof o === 'function' ? o(i) : o) }, c); } };
+export const chin = (c, t, s = 1, r = 0, a = 1) => { c.save(); c.rotate(r); c.scale(s, s); D.chinelo(c, { t, aura: a }); c.restore(); };

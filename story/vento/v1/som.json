@@ -1,0 +1,198 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "heroi"
+},
+{
+"at": "ini@2",
+"tom": "sapeca"
+},
+{
+"at": "ini@4",
+"tom": "suspense"
+},
+{
+"at": "ini@5",
+"tom": "comico"
+},
+{
+"at": "ini@8",
+"tom": "suspense"
+},
+{
+"at": "ini@10",
+"tom": "silencio"
+},
+{
+"at": "ini@11",
+"tom": "comico"
+},
+{
+"at": "ini@12",
+"tom": "queda"
+},
+{
+"at": "ini@13",
+"tom": "heroi"
+},
+{
+"at": "ini@14",
+"tom": "silencio"
+},
+{
+"at": "ini@15",
+"tom": "aurora"
+},
+{
+"at": "ini@16",
+"tom": "suspense"
+},
+{
+"at": "ini@17",
+"tom": "heroi"
+},
+{
+"at": "ini@18",
+"tom": "comico"
+}
+],
+"vento": [
+[
+0,
+1
+],
+[
+"ini@2",
+0.4
+],
+[
+"ini@10",
+0.05
+],
+[
+"ini@13",
+1.2
+],
+[
+"ini@14",
+0.4
+],
+[
+99,
+0.4
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.35
+},
+{
+"at": "ini@0 + 0.5",
+"type": "trovao",
+"vol": 0.4
+},
+{
+"at": "Suprema@1 + 0.4",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "ruim@2 + 0.3",
+"type": "racha",
+"vol": 0.4
+},
+{
+"at": "ini@3 - 0.1",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "ini@4 - 0.15",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "fim@5 + 0.1",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "ini@8 - 0.1",
+"type": "varre",
+"vol": 0.3
+},
+{
+"at": "Abaixou@9 + 0.45",
+"type": "racha",
+"vol": 0.4
+},
+{
+"at": "chinelo@9 + 0.3",
+"type": "brilho",
+"vol": 0.6
+},
+{
+"at": "fugiram@10 + 0.3",
+"type": "voa",
+"vol": 0.5
+},
+{
+"at": "fim@11 + 0.02",
+"type": "grilo",
+"vol": 0.35
+},
+{
+"at": "ini@13 + 0.45",
+"type": "voa",
+"vol": 0.5
+},
+{
+"at": "Acertou@13 + 0.3",
+"type": "tapa",
+"vol": 0.7
+},
+{
+"at": "trinta@13 + 0.1",
+"type": "tapa",
+"vol": 0.7
+},
+{
+"at": "trinta@13 + 0.4",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "mão@13 + 0.2",
+"type": "pop",
+"vol": 0.6
+},
+{
+"at": "ini@16 + 0.3",
+"type": "varre",
+"vol": 0.4
+},
+{
+"at": "receita@16",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "ini@17 - 0.1",
+"type": "trovao",
+"vol": 0.4
+},
+{
+"at": "ini@18",
+"type": "plim",
+"vol": 0.4
+}
+]
+}

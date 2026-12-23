@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O interfone do castelo",
+ "prox": "EP 7: O REI DEMÔNIO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O castelo do Rei Demônio. A porta mais assustadora do mundo.",
+   "key": {
+    "assustadora": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "E do lado da porta, um interfone.",
+   "key": {
+    "interfone.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "g",
+   "text": "Quem é?",
+   "key": {
+    "é?": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "É a marmita.",
+   "key": {
+    "marmita.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "g",
+   "text": "Que marmita?",
+   "key": {
+    "marmita?": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "A que pediram.",
+   "key": {
+    "pediram.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "g",
+   "text": "Quem pediu?",
+   "key": {
+    "pediu?": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "O Rei Demônio!",
+   "key": {
+    "Demônio!": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "g",
+   "text": "Qual bloco?",
+   "key": {
+    "bloco?": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Quarenta minutos depois, o portão abriu.",
+   "key": {
+    "abriu.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Tinha mil degraus. E o elevador estava em manutenção.",
+   "key": {
+    "manutenção.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "a",
+   "text": "Desde o ano trezentos.",
+   "key": {
+    "trezentos.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "h",
+   "text": "Um herói não teme uma escada!",
+   "key": {
+    "escada!": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "No degrau doze, ele pediu água.",
+   "key": {
+    "água.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Lá em cima, um exército de esqueletos esperava por eles.",
+   "key": {
+    "esqueletos": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "p",
+   "text": "Zeca, eles estão armados!",
+   "key": {
+    "armados!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "Não. Olha direito. Eles estão segurando balões.",
+   "key": {
+    "balões.": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "E a porta do trono abriu sozinha.",
+   "key": {
+    "abriu": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "d",
+   "text": "Você está atrasado.",
+   "key": {
+    "atrasado.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Por que os esqueletos têm balões? Comenta aí a sua teoria!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

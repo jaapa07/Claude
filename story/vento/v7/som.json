@@ -1,0 +1,180 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "heroi"
+},
+{
+"at": "ini@2",
+"tom": "suspense"
+},
+{
+"at": "ini@3",
+"tom": "silencio"
+},
+{
+"at": "ini@4",
+"tom": "heroi"
+},
+{
+"at": "ini@6",
+"tom": "silencio"
+},
+{
+"at": "ini@7",
+"tom": "suspense"
+},
+{
+"at": "ini@8",
+"tom": "silencio"
+},
+{
+"at": "ini@9",
+"tom": "aurora"
+},
+{
+"at": "ini@15",
+"tom": "comico"
+},
+{
+"at": "ini@17",
+"tom": "festa"
+},
+{
+"at": "ini@18",
+"tom": "festa"
+}
+],
+"vento": [
+[
+0,
+1.2
+],
+[
+"ini@3",
+0.05
+],
+[
+"ini@4",
+1.4
+],
+[
+"ini@6",
+0.6
+],
+[
+"ini@13",
+0.6
+],
+[
+"ini@16",
+0.3
+],
+[
+99,
+0.2
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.35
+},
+{
+"at": "montanha@0 + 0.3",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "fim@2",
+"type": "impacto",
+"vol": 0.4
+},
+{
+"at": "ini@4 - 0.2",
+"type": "brilho",
+"vol": 0.5
+},
+{
+"at": "Estilo@4 - 0.1",
+"type": "golpe",
+"vol": 0.4
+},
+{
+"at": "ini@5 + 0.02",
+"type": "impacto",
+"vol": 0.9
+},
+{
+"at": "ini@5 + 0.05",
+"type": "tapa",
+"vol": 0.8
+},
+{
+"at": "rachou@5 + 0.2",
+"type": "racha",
+"vol": 0.5
+},
+{
+"at": "fim@6 - 0.1",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "nunca@8",
+"type": "triste",
+"vol": 0.3
+},
+{
+"at": "ini@9",
+"type": "brilho",
+"vol": 0.35
+},
+{
+"at": "mesa@12 + 0.2",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "ini@13 + 0.4",
+"type": "varre",
+"vol": 0.4
+},
+{
+"at": "fim@14",
+"type": "brilho",
+"vol": 0.3
+},
+{
+"at": "lixo@15 + 0.35",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "levou@16 + 0.2",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "ini@17",
+"type": "aplauso",
+"vol": 0.35
+},
+{
+"at": "limpo@17 + 0.3",
+"type": "brilho",
+"vol": 0.45
+},
+{
+"at": "ini@18",
+"type": "fanfarra",
+"vol": 0.3
+}
+]
+}

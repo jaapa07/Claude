@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O chinelo",
+ "prox": "EP 2: A RECEITA ROUBADA",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Durante cinquenta anos, uma guerreira venceu todas as batalhas do mundo.",
+   "key": {
+    "todas": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Ninguém sabia o rosto dela. Só o nome: a Suprema.",
+   "key": {
+    "Suprema.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Hoje ela tem setenta e oito anos. E joelho ruim.",
+   "key": {
+    "joelho": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Téo! Vem tomar café!",
+   "key": {
+    "café!": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "t",
+   "text": "Vó, tem trinta ninjas no quintal!",
+   "key": {
+    "ninjas": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Eles limparam o pé?",
+   "key": {
+    "pé?": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "j",
+   "text": "Velha! Entregue o pergaminho secreto!",
+   "key": {
+    "secreto!": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Velha é a sua educação.",
+   "key": {
+    "Velha": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Vó, corre! Eles têm espadas!",
+   "key": {
+    "espadas!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "A vovó suspirou. Abaixou devagar. E tirou o chinelo.",
+   "key": {
+    "chinelo.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O vento parou. Os pássaros fugiram.",
+   "key": {
+    "parou.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "j",
+   "text": "É só um chinelo!",
+   "key": {
+    "chinelo!": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Não era só um chinelo.",
+   "key": {
+    "Não": "red"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Ele fez a curva. Acertou os trinta. E voltou pra mão dela.",
+   "key": {
+    "curva.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Vó… quem é você?",
+   "key": {
+    "você?": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Eu sou a sua avó. E o seu café tá esfriando.",
+   "key": {
+    "esfriando.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Mas um ninja escapou. E não levou o pergaminho. Levou a receita do bolo.",
+   "key": {
+    "bolo.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Agora é pessoal.",
+   "key": {
+    "pessoal.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "A sua avó também tem o golpe do chinelo? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

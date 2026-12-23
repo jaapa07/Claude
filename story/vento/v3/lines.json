@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O treinamento",
+ "prox": "EP 4: O GATO ESPIÃO",
+ "lines": [
+  {
+   "v": "t",
+   "text": "Vó, me ensina a lutar!",
+   "key": {
+    "lutar!": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Primeiro, você vai aprender a técnica mais difícil.",
+   "key": {
+    "difícil.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Buscar pão, e voltar com o troco certo.",
+   "key": {
+    "troco": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O Téo treinou três dias e três noites.",
+   "key": {
+    "três": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Lavou louça embaixo da cachoeira.",
+   "key": {
+    "louça": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Carregou todas as sacolas em uma viagem só.",
+   "key": {
+    "só.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "t",
+   "text": "Meus dedos!",
+   "key": {
+    "dedos!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Dedo cresce de novo.",
+   "key": {
+    "de": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "t",
+   "text": "Não cresce, vó!",
+   "key": {
+    "cresce,": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E veio a prova final. Dobrar um lençol de elástico.",
+   "key": {
+    "elástico.": "purple"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Mestres enlouqueceram tentando.",
+   "key": {
+    "enlouqueceram": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "t",
+   "text": "É impossível! Ele não tem canto!",
+   "key": {
+    "impossível!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "O canto está dentro de você.",
+   "key": {
+    "você.": "teal"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O Téo fechou os olhos. Respirou. E dobrou.",
+   "key": {
+    "dobrou.": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "A montanha aplaudiu.",
+   "key": {
+    "aplaudiu.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "c",
+   "text": "Miau. Quer dizer… parabéns. Miau.",
+   "key": {
+    "Miau.": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "t",
+   "text": "Vó, o gato falou!",
+   "key": {
+    "falou!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Que gato? Eu não tenho gato.",
+   "key": {
+    "gato.": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "O Bigode morava naquela casa há seis anos.",
+   "key": {
+    "anos.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Você sabe dobrar lençol de elástico? Seja sincero, e comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

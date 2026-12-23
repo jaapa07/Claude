@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O gato espião",
+ "prox": "EP 5: AVÓ CONTRA NETO",
+ "lines": [
+  {
+   "v": "c",
+   "text": "Tá bom, eu confesso. Eu sou um espião.",
+   "key": {
+    "espião.": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "c",
+   "text": "O Lorde Kuro me paga em sardinha.",
+   "key": {
+    "sardinha.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Você traiu a gente!",
+   "key": {
+    "traiu": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "c",
+   "text": "Eu sou um gato. O que você esperava?",
+   "key": {
+    "gato.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "O interrogatório foi cruel. A vovó ligou o aspirador.",
+   "key": {
+    "cruel.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "c",
+   "text": "Eu falo! Eu falo tudo!",
+   "key": {
+    "tudo!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "c",
+   "text": "O castelo dele fica no céu. E só entra quem vencer o torneio.",
+   "key": {
+    "torneio.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "O Torneio das Mil Lâminas. Os guerreiros mais fortes do planeta.",
+   "key": {
+    "Lâminas.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "E a vovó, com uma sacolinha.",
+   "key": {
+    "sacolinha.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "j",
+   "text": "Eu treinei quarenta anos no vulcão!",
+   "key": {
+    "vulcão!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Quarenta anos? E nunca arrumou uma namorada?",
+   "key": {
+    "namorada?": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Ele saiu chorando.",
+   "key": {
+    "chorando.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "j",
+   "text": "Eu sou invencível! Eu não sinto dor!",
+   "key": {
+    "dor!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "E a sua mãe, você ligou pra ela?",
+   "key": {
+    "ligou": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Ele desistiu também.",
+   "key": {
+    "desistiu": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ela venceu quarenta e sete lutas sentada.",
+   "key": {
+    "sentada.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "c",
+   "text": "Essa mulher é um monstro.",
+   "key": {
+    "monstro.": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "Só faltava a final. E o último adversário era o Téo.",
+   "key": {
+    "Téo.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Qual pergunta da sua família te derruba? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

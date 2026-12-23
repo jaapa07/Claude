@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "A floresta sem sinal",
+ "prox": "EP 4: O HERÓI DE VERDADE",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Existe uma floresta de onde ninguém volta.",
+   "key": {
+    "volta.": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Não é por causa dos monstros. É porque não pega sinal.",
+   "key": {
+    "não": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "a",
+   "text": "Vire à direita. Vire à esquerda. Recalculando.",
+   "key": {
+    "esquerda.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "a",
+   "text": "Boa sorte.",
+   "key": {
+    "sorte.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "m",
+   "text": "Ela me abandonou!",
+   "key": {
+    "abandonou!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "p",
+   "text": "Pergunta pra árvore.",
+   "key": {
+    "árvore.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "Árvore não fala, Pipoca.",
+   "key": {
+    "fala,": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "g",
+   "text": "Falo, sim. E você pisou no meu pé.",
+   "key": {
+    "pé.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Desculpa! A senhora sabe o caminho?",
+   "key": {
+    "caminho?": "teal"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "g",
+   "text": "Sei. Segue reto, passa a pedra, vira onde era a padaria.",
+   "key": {
+    "padaria.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Onde era?",
+   "key": {
+    "era?": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "g",
+   "text": "Fechou faz trezentos anos.",
+   "key": {
+    "Fechou": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Eles passaram pela mesma pedra onze vezes.",
+   "key": {
+    "vezes.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Na décima segunda, a pedra deu boa noite.",
+   "key": {
+    "boa": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "p",
+   "text": "Zeca, sente esse cheiro? É o cheiro da marmita.",
+   "key": {
+    "cheiro": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "E daí? Ela tá na mochila.",
+   "key": {
+    "mochila.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "p",
+   "text": "Não. O cheiro vem lá da frente.",
+   "key": {
+    "frente.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "No meio do caminho, tinha um homem brilhando. Comendo a marmita deles.",
+   "key": {
+    "marmita": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Quem é esse ladrão de marmita? Comenta aí o seu palpite!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

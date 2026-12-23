@@ -1,0 +1,158 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O herói de verdade",
+ "prox": "EP 5: A MARMITA ESFRIOU",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Esse homem brilhando é o Astolfo. O herói escolhido.",
+   "key": {
+    "Astolfo.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Ele tem espada, capa, e um vento particular no cabelo.",
+   "key": {
+    "particular": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "h",
+   "text": "Cidadão! Eu salvei esta marmita de você!",
+   "key": {
+    "salvei": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "Você comeu o bife!",
+   "key": {
+    "comeu": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "h",
+   "text": "O bife era do mal.",
+   "key": {
+    "mal.": "purple"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "h",
+   "text": "Eu vou derrotar o Rei Demônio com o poder da amizade!",
+   "key": {
+    "amizade!": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "p",
+   "text": "E cadê os seus amigos?",
+   "key": {
+    "amigos?": "teal"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "h",
+   "text": "Estão… ocupados.",
+   "key": {
+    "ocupados.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Então apareceu um monstro de pedra, do tamanho de um prédio.",
+   "key": {
+    "prédio.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "h",
+   "text": "Afastem-se! Eu preciso gritar o nome do meu golpe!",
+   "key": {
+    "gritar": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "h",
+   "text": "Lâmina Sagrada Suprema da Luz Eterna do Amanhecer Dourado da…",
+   "key": {},
+   "pause": 0.2
+  },
+  {
+   "v": "f",
+   "text": "O monstro bateu nele antes.",
+   "key": {
+    "bateu": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "m",
+   "text": "Com licença, seu monstro. O senhor já almoçou?",
+   "key": {
+    "almoçou?": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Ninguém nunca tinha perguntado.",
+   "key": {
+    "perguntado.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "O monstro ganhou a salada. E chorou de emoção.",
+   "key": {
+    "salada.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "p",
+   "text": "Finalmente alguém quis a salada.",
+   "key": {
+    "salada.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "h",
+   "text": "Impossível! Ele venceu sem gritar!",
+   "key": {
+    "gritar!": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Só que começou a nevar. E a marmita começou a esfriar.",
+   "key": {
+    "esfriar.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Qual seria o nome do seu golpe? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

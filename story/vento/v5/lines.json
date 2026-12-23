@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "Avó contra neto",
+ "prox": "EP 6: O LORDE KURO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "A final do torneio. Avó contra neto.",
+   "key": {
+    "Avó": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Eu entrei escondido, vó. Eu quero provar que eu cresci.",
+   "key": {
+    "cresci.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Cresceu mesmo. Essa calça tá curta.",
+   "key": {
+    "curta.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Vó, na frente de todo mundo, não!",
+   "key": {
+    "não!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "O Téo atacou com tudo que ele aprendeu.",
+   "key": {
+    "aprendeu.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "t",
+   "text": "Golpe das Sacolas Infinitas!",
+   "key": {
+    "Infinitas!": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "A vovó desviou tricotando.",
+   "key": {
+    "tricotando.": "purple"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "t",
+   "text": "Técnica do Lençol Fantasma!",
+   "key": {
+    "Fantasma!": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E ela sumiu embaixo do lençol.",
+   "key": {
+    "sumiu": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Pela primeira vez em cinquenta anos, alguém acertou a Suprema.",
+   "key": {
+    "acertou": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "t",
+   "text": "Vó? Vó, a senhora tá bem?",
+   "key": {
+    "bem?": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Ela estava dormindo.",
+   "key": {
+    "dormindo.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Embaixo do lençol estava tão quentinho.",
+   "key": {
+    "quentinho.": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "c",
+   "text": "O vencedor é… o menino?",
+   "key": {
+    "menino?": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "O Téo ganhou o torneio. E a vovó ganhou uma soneca.",
+   "key": {
+    "soneca.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Eu deixei ele ganhar.",
+   "key": {
+    "ganhar.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "c",
+   "text": "A senhora tava roncando.",
+   "key": {
+    "roncando.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E então o céu se abriu. E uma escada preta desceu.",
+   "key": {
+    "preta": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Quem ganha: a sua avó ou você? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

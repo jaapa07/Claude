@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O ingrediente secreto",
+ "prox": "OBRIGADO POR ASSISTIR",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Um lorde do tamanho de uma montanha. Contra uma vovó de um metro e meio.",
+   "key": {
+    "montanha.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "k",
+   "text": "Nem o seu chinelo me alcança agora!",
+   "key": {
+    "chinelo": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Téo. Segura a minha bolsa.",
+   "key": {
+    "bolsa.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O mundo inteiro fez silêncio.",
+   "key": {
+    "silêncio.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Chinelo Duplo. Estilo Domingo de Manhã!",
+   "key": {
+    "Estilo": "yellow"
+   },
+   "pause": 1.1
+  },
+  {
+   "v": "f",
+   "text": "O céu rachou no meio.",
+   "key": {
+    "rachou": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Mas o Quinho não caiu.",
+   "key": {
+    "caiu.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "k",
+   "text": "Não doeu! O que dói é outra coisa!",
+   "key": {
+    "coisa!": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "k",
+   "text": "O meu bolo nunca ficou igual ao seu! Eu segui a receita!",
+   "key": {
+    "seu!": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E a vovó entendeu.",
+   "key": {
+    "entendeu.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Menino, você comeu sozinho?",
+   "key": {
+    "sozinho?": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "k",
+   "text": "Eu… comi.",
+   "key": {
+    "comi.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Então faltou o ingrediente. Esse bolo só funciona com a mesa cheia.",
+   "key": {
+    "ingrediente.": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "O Lorde Kuro foi encolhendo. Até ficar do tamanho de um neto.",
+   "key": {
+    "encolhendo.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "k",
+   "text": "Desculpa, vó.",
+   "key": {
+    "vó.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Desculpado. Agora leva o lixo.",
+   "key": {
+    "lixo.": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "Trinta anos depois, ele levou.",
+   "key": {
+    "levou.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E até hoje, todo domingo, tem bolo. Com trinta ninjas, um gato espião, e pé limpo.",
+   "key": {
+    "limpo.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Marca a sua avó, ou alguém que faz o melhor bolo do mundo. E comenta: qual história vem agora?",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

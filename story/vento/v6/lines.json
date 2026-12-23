@@ -1,0 +1,160 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O Lorde Kuro",
+ "prox": "EP 7: O INGREDIENTE SECRETO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "No topo do céu, o Lorde Kuro esperava no escuro.",
+   "key": {
+    "Kuro": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "k",
+   "text": "Finalmente. Eu esperei trinta anos por este momento.",
+   "key": {
+    "anos": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Que escuridão é essa? Vai estragar a vista, menino.",
+   "key": {
+    "escuridão": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E ela acendeu a luz.",
+   "key": {
+    "luz.": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "k",
+   "text": "Não! A luz não! Estragou o clima!",
+   "key": {
+    "não!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Vó, a senhora conhece ele?",
+   "key": {
+    "conhece": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "A vovó olhou bem. Limpou os óculos. Olhou de novo.",
+   "key": {
+    "óculos.": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Quinho?",
+   "key": {
+    "Quinho?": "yellow"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "k",
+   "text": "O meu nome é Lorde Kuro! O Imperador das Trevas!",
+   "key": {
+    "Trevas!": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Eu troquei a sua fralda, Quinho.",
+   "key": {
+    "fralda,": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Os ninjas se olharam. Um deles anotou.",
+   "key": {
+    "anotou.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Ele foi o melhor aluno da vovó. Até o dia em que foi embora.",
+   "key": {
+    "aluno": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "k",
+   "text": "Você me expulsou!",
+   "key": {
+    "expulsou!": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Eu mandei você levar o lixo, e você nunca mais voltou!",
+   "key": {
+    "lixo,": "yellow"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "k",
+   "text": "Chega! Com a receita, eu tenho o poder supremo!",
+   "key": {
+    "supremo!": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ele comeu o bolo inteiro. E ficou do tamanho de uma montanha.",
+   "key": {
+    "montanha.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "c",
+   "text": "Isso é muito fermento.",
+   "key": {
+    "fermento.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E a vovó calçou os dois chinelos.",
+   "key": {
+    "dois": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Você já fugiu de levar o lixo? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "heroi"
+},
+{
+"at": "ini@3",
+"tom": "comico"
+},
+{
+"at": "ini@4",
+"tom": "suspense"
+},
+{
+"at": "ini@5",
+"tom": "heroi"
+},
+{
+"at": "fim@5",
+"tom": "silencio"
+},
+{
+"at": "ini@6",
+"tom": "comico"
+},
+{
+"at": "fim@6",
+"tom": "silencio"
+},
+{
+"at": "ini@7",
+"tom": "sapeca"
+},
+{
+"at": "ini@8",
+"tom": "suspense"
+},
+{
+"at": "ini@9",
+"tom": "heroi"
+},
+{
+"at": "fim@10",
+"tom": "silencio"
+},
+{
+"at": "ini@12",
+"tom": "comico"
+},
+{
+"at": "fim@12",
+"tom": "silencio"
+},
+{
+"at": "ini@13",
+"tom": "aurora"
+},
+{
+"at": "ini@15",
+"tom": "sapeca"
+},
+{
+"at": "ini@17",
+"tom": "suspense"
+},
+{
+"at": "ini@18",
+"tom": "comico"
+}
+],
+"vento": [
+[
+0,
+0.6
+],
+[
+"vento@1",
+1.3
+],
+[
+"ini@2",
+0.5
+],
+[
+"ini@17",
+1.3
+],
+[
+99,
+0.9
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.35
+},
+{
+"at": "Astolfo@0 + 0.3",
+"type": "brilho",
+"vol": 0.5
+},
+{
+"at": "espada@1",
+"type": "trinc",
+"vol": 0.4
+},
+{
+"at": "vento@1 - 0.2",
+"type": "voa",
+"vol": 0.5
+},
+{
+"at": "ini@3 - 0.2",
+"type": "impacto",
+"vol": 0.4
+},
+{
+"at": "mal@4 + 0.35",
+"type": "trovao",
+"vol": 0.4
+},
+{
+"at": "fim@4 + 0.1",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "fim@6 + 0.05",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "fim@7",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "ini@8",
+"type": "impacto",
+"vol": 0.7
+},
+{
+"at": "prédio@8 + 0.3",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "ini@10 - 0.3",
+"type": "trinc",
+"vol": 0.5
+},
+{
+"at": "bateu@11 + 0.02",
+"type": "tapa",
+"vol": 0.9
+},
+{
+"at": "bateu@11 + 0.05",
+"type": "impacto",
+"vol": 0.7
+},
+{
+"at": "bateu@11 + 1.1",
+"type": "plim",
+"vol": 0.5
+},
+{
+"at": "fim@12 + 0.1",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "salada@14",
+"type": "pop",
+"vol": 0.4
+},
+{
+"at": "chorou@14 + 0.25",
+"type": "triste",
+"vol": 0.3
+},
+{
+"at": "ini@16",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "ini@17",
+"type": "sino",
+"vol": 0.4
+},
+{
+"at": "ini@18",
+"type": "plim",
+"vol": 0.4
+}
+]
+}

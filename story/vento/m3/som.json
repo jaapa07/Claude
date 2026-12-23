@@ -1,0 +1,199 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "suspense"
+},
+{
+"at": "ini@2",
+"tom": "comico"
+},
+{
+"at": "ini@3",
+"tom": "silencio"
+},
+{
+"at": "ini@4",
+"tom": "queda"
+},
+{
+"at": "ini@5",
+"tom": "sapeca"
+},
+{
+"at": "fim@6",
+"tom": "silencio"
+},
+{
+"at": "ini@7",
+"tom": "suspense"
+},
+{
+"at": "ini@9",
+"tom": "comico"
+},
+{
+"at": "fim@11",
+"tom": "silencio"
+},
+{
+"at": "ini@12",
+"tom": "sapeca"
+},
+{
+"at": "ini@13",
+"tom": "silencio"
+},
+{
+"at": "ini@14",
+"tom": "aurora"
+},
+{
+"at": "ini@16",
+"tom": "queda"
+},
+{
+"at": "ini@17",
+"tom": "heroi"
+},
+{
+"at": "ini@18",
+"tom": "comico"
+}
+],
+"vento": [
+[
+0,
+1.1
+],
+[
+"ini@4",
+0.5
+],
+[
+"ini@14",
+0.4
+],
+[
+99,
+0.4
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.3
+},
+{
+"at": "ini@0 + 0.5",
+"type": "sino",
+"vol": 0.3
+},
+{
+"at": "ini@1",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "pega@1 + 0.2",
+"type": "buzina",
+"vol": 0.3
+},
+{
+"at": "ini@2 - 0.2",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "fim@2",
+"type": "boing",
+"vol": 0.3
+},
+{
+"at": "fim@3 + 0.05",
+"type": "disco",
+"vol": 0.6
+},
+{
+"at": "ini@5",
+"type": "pop",
+"vol": 0.4
+},
+{
+"at": "fim@6 + 0.05",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "ini@7 - 0.1",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "pé@7 + 0.3",
+"type": "tapa",
+"vol": 0.5
+},
+{
+"at": "padaria@9 + 0.2",
+"type": "pop",
+"vol": 0.4
+},
+{
+"at": "trezentos@11",
+"type": "sino",
+"vol": 0.4
+},
+{
+"at": "fim@11 + 0.1",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "ini@12",
+"type": "sineta",
+"vol": 0.4
+},
+{
+"at": "onze@12",
+"type": "sineta",
+"vol": 0.4
+},
+{
+"at": "deu@13 - 0.2",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "ini@14",
+"type": "brilho",
+"vol": 0.4
+},
+{
+"at": "fim@16 + 0.1",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "brilhando@17 + 0.3",
+"type": "brilho",
+"vol": 0.5
+},
+{
+"at": "Comendo@17 - 0.1",
+"type": "fanfarra",
+"vol": 0.3
+},
+{
+"at": "ini@18",
+"type": "plim",
+"vol": 0.4
+}
+]
+}

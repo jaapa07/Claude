@@ -1,0 +1,166 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O Rei Demônio",
+ "prox": "VEM AÍ: VOVÓ SUPREMA",
+ "lines": [
+  {
+   "v": "d",
+   "text": "Entregador. Você demorou sete dias.",
+   "key": {
+    "sete": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Senhor… foi o trânsito.",
+   "key": {
+    "trânsito.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "O Rei Demônio se levantou. O castelo inteiro tremeu.",
+   "key": {
+    "tremeu.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "h",
+   "text": "Prepare-se, monstro! Lâmina Sagrada Supre…",
+   "key": {},
+   "pause": 0.2
+  },
+  {
+   "v": "d",
+   "text": "Senta.",
+   "key": {
+    "Senta.": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "h",
+   "text": "Sim, senhor.",
+   "key": {
+    "senhor.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "O rei abriu a marmita, bem devagar.",
+   "key": {
+    "devagar.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Dentro tinha meio arroz, zero bife, e um dragão dormindo.",
+   "key": {
+    "dragão": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Eu posso explicar.",
+   "key": {
+    "explicar.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "d",
+   "text": "Isso é… farofa?",
+   "key": {
+    "farofa?": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "E uma lágrima caiu no trono.",
+   "key": {
+    "trono.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "d",
+   "text": "Hoje é o meu aniversário. Eu convidei o mundo inteiro.",
+   "key": {
+    "aniversário.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "d",
+   "text": "Todo ano eu convido. E ninguém vem.",
+   "key": {
+    "vem.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "m",
+   "text": "A gente veio.",
+   "key": {
+    "veio.": "teal"
+   },
+   "pause": 1.0
+  },
+  {
+   "v": "f",
+   "text": "Naquela noite, o Fim do Mundo teve a melhor festa da história.",
+   "key": {
+    "festa": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "A mãe do Pipoca levou bolo. E o casaco.",
+   "key": {
+    "casaco.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "h",
+   "text": "Então esses são… os meus amigos!",
+   "key": {
+    "amigos!": "teal"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "No fim, o rei deu cinco estrelas.",
+   "key": {
+    "estrelas.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "d",
+   "text": "Só não dei seis, porque faltou o guardanapo.",
+   "key": {
+    "guardanapo.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Quem você convidaria pra essa festa? Comenta aí, que a próxima temporada já está chegando!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

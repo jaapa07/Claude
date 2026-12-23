@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O dragão do pedágio",
+ "prox": "EP 3: A FLORESTA SEM SINAL",
+ "lines": [
+  {
+   "v": "f",
+   "text": "O Zeca tem uma marmita, uma bicicleta, e nenhum juízo.",
+   "key": {
+    "nenhum": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "No meio da ponte, tinha um dragão. E uma cancela.",
+   "key": {
+    "dragão.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "g",
+   "text": "Aqui é pedágio. São dez moedas.",
+   "key": {
+    "dez": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Moça, eu só tenho uma nota de cinquenta.",
+   "key": {
+    "cinquenta.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "g",
+   "text": "Eu não tenho troco.",
+   "key": {
+    "troco.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Os dois se olharam em silêncio por quatro minutos.",
+   "key": {
+    "quatro": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "m",
+   "text": "Aceita cartão?",
+   "key": {
+    "cartão?": "teal"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "g",
+   "text": "A maquininha derreteu.",
+   "key": {
+    "derreteu.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "g",
+   "text": "Todas derretem.",
+   "key": {
+    "Todas": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Foi aí que a mochila arrotou.",
+   "key": {
+    "arrotou.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "p",
+   "text": "Oi. O arroz tá ótimo.",
+   "key": {
+    "ótimo.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Tem um bicho comendo a entrega!",
+   "key": {
+    "comendo": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "g",
+   "text": "Pipoca? Meu filho! Eu te procurei a semana inteira!",
+   "key": {
+    "Pipoca?": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "p",
+   "text": "Mãe, na frente dos meus amigos, não!",
+   "key": {
+    "amigos,": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "g",
+   "text": "Você achou o meu bebê. Pode passar de graça.",
+   "key": {
+    "graça.": "teal"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "p",
+   "text": "Eu vou com ele, mãe. Ele tem farofa.",
+   "key": {
+    "farofa.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "g",
+   "text": "Então leva o casaco!",
+   "key": {
+    "casaco!": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "p",
+   "text": "Mãe, eu sou de fogo!",
+   "key": {
+    "fogo!": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E assim o Zeca ganhou um parceiro. E perdeu metade do arroz.",
+   "key": {
+    "arroz.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "A sua mãe também manda levar casaco? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

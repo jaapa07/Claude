@@ -1,0 +1,174 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "suspense"
+},
+{
+"at": "ini@1",
+"tom": "comico"
+},
+{
+"at": "ini@4",
+"tom": "suspense"
+},
+{
+"at": "ligou@4",
+"tom": "queda"
+},
+{
+"at": "ini@6",
+"tom": "suspense"
+},
+{
+"at": "ini@7",
+"tom": "heroi"
+},
+{
+"at": "ini@8",
+"tom": "silencio"
+},
+{
+"at": "ini@9",
+"tom": "heroi"
+},
+{
+"at": "ini@10",
+"tom": "comico"
+},
+{
+"at": "fim@10",
+"tom": "silencio"
+},
+{
+"at": "ini@12",
+"tom": "heroi"
+},
+{
+"at": "ini@13",
+"tom": "comico"
+},
+{
+"at": "ini@14",
+"tom": "aurora"
+},
+{
+"at": "ini@15",
+"tom": "sapeca"
+},
+{
+"at": "ini@17",
+"tom": "suspense"
+},
+{
+"at": "ini@18",
+"tom": "comico"
+}
+],
+"vento": [
+[
+0,
+0.2
+],
+[
+"ini@6",
+0.8
+],
+[
+99,
+0.6
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.3
+},
+{
+"at": "espião@0 + 0.3",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "sardinha@1",
+"type": "plim",
+"vol": 0.4
+},
+{
+"at": "fim@3",
+"type": "grilo",
+"vol": 0.35
+},
+{
+"at": "ligou@4 + 0.1",
+"type": "motor",
+"vol": 0.6
+},
+{
+"at": "ini@5 - 0.15",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "Torneio@7",
+"type": "fanfarra",
+"vol": 0.35
+},
+{
+"at": "fim@8 - 0.02",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "ini@9 - 0.2",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "namorada@10 + 0.5",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "chorando@11 + 0.2",
+"type": "triste",
+"vol": 0.4
+},
+{
+"at": "ini@12 - 0.2",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "ini@14",
+"type": "triste",
+"vol": 0.35
+},
+{
+"at": "lutas@15 + 0.1",
+"type": "aplauso",
+"vol": 0.4
+},
+{
+"at": "final@17",
+"type": "impacto",
+"vol": 0.5
+},
+{
+"at": "Téo@17 + 0.2",
+"type": "trovao",
+"vol": 0.4
+},
+{
+"at": "ini@18",
+"type": "plim",
+"vol": 0.4
+}
+]
+}

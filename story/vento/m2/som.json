@@ -1,0 +1,183 @@
+{
+"cenas": [
+{
+"at": 0,
+"tom": "sapeca"
+},
+{
+"at": "ini@1",
+"tom": "suspense"
+},
+{
+"at": "ini@2",
+"tom": "comico"
+},
+{
+"at": "ini@5",
+"tom": "suspense"
+},
+{
+"at": "ini@6",
+"tom": "comico"
+},
+{
+"at": "fim@8",
+"tom": "silencio"
+},
+{
+"at": "ini@9 + 0.6",
+"tom": "sapeca"
+},
+{
+"at": "ini@12",
+"tom": "aurora"
+},
+{
+"at": "ini@13",
+"tom": "comico"
+},
+{
+"at": "ini@18",
+"tom": "heroi"
+},
+{
+"at": "ini@19",
+"tom": "sapeca"
+}
+],
+"vento": [
+[
+0,
+0.6
+],
+[
+"ini@5",
+1.1
+],
+[
+"ini@6",
+0.5
+],
+[
+99,
+0.5
+]
+],
+"nivel": {
+"musica": 0.5,
+"vento": 0.22,
+"fx": 1.9
+},
+"sfx": [
+{
+"at": 0.1,
+"type": "fanfarra",
+"vol": 0.35
+},
+{
+"at": "marmita@0 - 0.05",
+"type": "pop",
+"vol": 0.4
+},
+{
+"at": "bicicleta@0 - 0.05",
+"type": "sineta",
+"vol": 0.4
+},
+{
+"at": "nenhum@0 - 0.05",
+"type": "buzina",
+"vol": 0.3
+},
+{
+"at": "dragão@1 + 0.35",
+"type": "impacto",
+"vol": 0.6
+},
+{
+"at": "cancela@1 + 0.3",
+"type": "boing",
+"vol": 0.5
+},
+{
+"at": "fim@4 + 0.05",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "silêncio@5 + 0.2",
+"type": "grilo",
+"vol": 0.4
+},
+{
+"at": "derreteu@7 + 0.3",
+"type": "fumaca",
+"vol": 0.6
+},
+{
+"at": "ini@8",
+"type": "triste",
+"vol": 0.3
+},
+{
+"at": "arrotou@9 + 0.2",
+"type": "arroto",
+"vol": 0.7
+},
+{
+"at": "ini@10 - 0.25",
+"type": "pop",
+"vol": 0.5
+},
+{
+"at": "ini@11 - 0.2",
+"type": "varre",
+"vol": 0.5
+},
+{
+"at": "Pipoca@12 + 0.3",
+"type": "brilho",
+"vol": 0.4
+},
+{
+"at": "fim@13",
+"type": "boing",
+"vol": 0.4
+},
+{
+"at": "graça@14 + 0.35",
+"type": "plim",
+"vol": 0.6
+},
+{
+"at": "farofa@15 + 0.3",
+"type": "brilho",
+"vol": 0.4
+},
+{
+"at": "casaco@16 - 0.2",
+"type": "varre",
+"vol": 0.4
+},
+{
+"at": "fogo@17 + 0.35",
+"type": "fumaca",
+"vol": 0.6
+},
+{
+"at": "ini@18",
+"type": "sineta",
+"vol": 0.4
+},
+{
+"at": "metade@18 + 0.3",
+"type": "triste",
+"vol": 0.4
+},
+{
+"at": "ini@19",
+"type": "plim",
+"vol": 0.4
+}
+]
+}

@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "A marmita esfriou",
+ "prox": "EP 6: O INTERFONE DO CASTELO",
+ "lines": [
+  {
+   "v": "a",
+   "text": "Atenção. A marmita está morna.",
+   "key": {
+    "morna.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "f",
+   "text": "No topo da montanha, fazia menos quarenta graus.",
+   "key": {
+    "quarenta": "teal"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Estava tão frio que a palavra do Zeca congelava no ar.",
+   "key": {
+    "congelava": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Que frio!",
+   "key": {
+    "frio!": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "E caía no pé dele.",
+   "key": {
+    "pé": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "a",
+   "text": "A marmita está fria. Fim do mundo em três minutos.",
+   "key": {
+    "fria.": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "Pipoca, esquenta ela!",
+   "key": {
+    "esquenta": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "p",
+   "text": "Eu nunca soltei fogo. Eu só solto fumacinha.",
+   "key": {
+    "fumacinha.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "Todo mundo começa pequeno. Tenta!",
+   "key": {
+    "pequeno.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "p",
+   "text": "Ah, ah, atchim!",
+   "key": {
+    "atchim!": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Saiu uma faísca. Do tamanho de um grão de arroz.",
+   "key": {
+    "faísca.": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "h",
+   "text": "Que vergonha. Eu esquento com o meu brilho!",
+   "key": {
+    "brilho!": "yellow"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Ele queimou a própria capa.",
+   "key": {
+    "capa.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "m",
+   "text": "Pipoca, lembra da sua mãe, na frente de todo mundo, te chamando de bebê.",
+   "key": {
+    "bebê.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "p",
+   "text": "Ela me chamou de quê?",
+   "key": {
+    "quê?": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "p",
+   "text": "Eu! Não! Sou! Bebê!",
+   "key": {
+    "Bebê!": "red"
+   },
+   "pause": 0.9
+  },
+  {
+   "v": "f",
+   "text": "A montanha inteira derreteu. Virou verão. Tinha gente de sunga.",
+   "key": {
+    "derreteu.": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "a",
+   "text": "Marmita quente. E levemente tostada.",
+   "key": {
+    "tostada.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "E atrás da neve, apareceu o castelo.",
+   "key": {
+    "castelo.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "O que te deixa bravo na hora? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

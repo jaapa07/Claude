@@ -1,0 +1,168 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "A receita roubada",
+ "prox": "EP 3: O TREINAMENTO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Roubaram a receita do bolo de fubá da vovó.",
+   "key": {
+    "vovó.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "t",
+   "text": "Vó, é só um bolo.",
+   "key": {
+    "bolo.": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "Foi a última vez que o Téo disse isso.",
+   "key": {
+    "disse": "red"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Essa receita tem duzentos anos. E um ingrediente secreto.",
+   "key": {
+    "secreto.": "purple"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "t",
+   "text": "E qual é?",
+   "key": {
+    "é?": "teal"
+   },
+   "pause": 0.3
+  },
+  {
+   "v": "n",
+   "text": "Se eu contar, não é secreto.",
+   "key": {
+    "secreto.": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "Então ela arrumou a mala. Um casaco, outro casaco, e mais um casaco.",
+   "key": {
+    "mala.": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "t",
+   "text": "Vó, tá quarenta graus!",
+   "key": {
+    "quarenta": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Vai que esfria.",
+   "key": {
+    "esfria.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "O rastro dos ninjas ia até o topo do penhasco mais alto do reino.",
+   "key": {
+    "alto": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "t",
+   "text": "A senhora vai escalar?",
+   "key": {
+    "escalar?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Com esse joelho? Eu vou de ônibus.",
+   "key": {
+    "ônibus.": "yellow"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "f",
+   "text": "O ônibus chegou antes dos ninjas.",
+   "key": {
+    "antes": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "j",
+   "text": "Como ela chegou primeiro?",
+   "key": {
+    "primeiro?": "red"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Idoso tem preferência.",
+   "key": {
+    "preferência.": "yellow"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Ela abriu a bolsa. Tinha bala de dezessete anos atrás.",
+   "key": {
+    "bala": "teal"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Um ninja aceitou. Está grudado no céu da boca até hoje.",
+   "key": {
+    "grudado": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "j",
+   "text": "A receita já está com o nosso mestre! O Lorde Kuro!",
+   "key": {
+    "Kuro!": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "E a vovó ficou pálida. Ela conhecia esse nome.",
+   "key": {
+    "pálida.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "O que a sua avó carrega na bolsa? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}

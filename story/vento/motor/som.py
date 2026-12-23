@@ -95,12 +95,72 @@ for (a,m),(b,_) in zip(cs,cs[1:]):
     if m=='triste':
         x=0; poe(mus,cordas([50,57,60,65],D*.5+1,.55,1.4,1500),a); poe(mus,cordas([46,53,58,62],D*.5+1,.55,1.4,1500),a+D*.5); s=.4;i=0
         while s<D-.8: p,d=[(77,2),(76,1),(74,2),(69,2),(72,1.5),(74,2.5)][i%6]; poe(mus,flauta(p,min(d*.8,D-s),.30),a+s); s+=d*.72; i+=1
+    if m in('comico','sapeca','suspense','festa','heroi'):  # the comedy seasons
+        piz=lambda k,v=1.: v*koto(k,1.,.5)*np.exp(-tt(.5)*7)*1.6
+        def tuba(k,d,v=1.): x=tt(d); f=mid(k); return v*np.tanh(1.8*(np.sin(2*np.pi*f*x)+.4*np.sin(4*np.pi*f*x)+.15*np.sin(6*np.pi*f*x)))*np.minimum(1,x/.02)*np.minimum(1,(d-x)/.06)*np.exp(-x*2.4)
+        def clar(k,d,v=1.): x=tt(d); f=mid(k)*(1+.004*np.sin(2*np.pi*5.5*x)*np.minimum(1,x/.3)); ph=2*np.pi*np.cumsum(f)/SR; return v*(np.sin(ph)+.42*np.sin(3*ph)+.2*np.sin(5*ph)+.06*np.sin(2*ph))*np.minimum(1,x/.025)*np.minimum(1,(d-x)/.05)
+        def tri(v=1.,ab=0): x=tt(.5 if ab else .12); return v*(np.sin(2*np.pi*4300*x)+.7*np.sin(2*np.pi*6870*x)+.4*np.sin(2*np.pi*9100*x))*np.exp(-x*(9 if ab else 45))
+        shk=lambda v=1.: v*bp(R.standard_normal(n(.09)),4500,11000)*np.exp(-tt(.09)*45)
+        if m=='comico':                              # tuba and pizzicato, walking on tiptoe with a big nose
+            bt=60/118; s=0;i=0; BX=[41,48,41,48,46,53,48,43]
+            while s<D: poe(mus,tuba(BX[i//2%8],.24,.42),a+s) if i%2==0 else [poe(mus,piz(k,.30),a+s) for k in ((60,65,69) if i//4%4 not in(2,3) else (62,65,70) if i//4%4==2 else (58,64,67))]; poe(mus,shk(.10),a+s); s+=bt/2; i+=1
+            s=0;i=0; ME=[(72,.5),(None,.5),(72,.25),(74,.25),(77,.5),(76,.5),(74,.5),(72,1),(69,.5),(None,.5),(70,.25),(72,.25),(74,.5),(70,.5),(67,.5),(65,1)]
+            while s<D-.15: k,d=ME[i%16]; k and poe(mus,clar(k,min(d*bt*.8,D-s),.15),a+s); s+=d*bt; i+=1
+        if m=='sapeca':                              # running gag speed
+            bt=60/164; s=0;i=0
+            while s<D: poe(mus,tuba([41,48,46,48][i//8%4] if i%4==0 else [48,53,53,55][i//8%4],.17,.40),a+s) if i%2==0 else [poe(mus,piz(k,.26),a+s) for k in [(65,69,72),(64,67,72),(65,70,74),(64,67,70)][i//8%4]]; poe(mus,shk(.12 if i%2 else .06),a+s); s+=bt/2; i+=1
+            s=0;i=0; ME=[84,83,84,81,77,81,84,86,88,86,84,82,79,82,84,79,86,85,86,82,77,82,86,89,88,86,84,82,81,79,77,None]
+            while s<D-.1: k=ME[i%32]; k and (poe(mus,.17*piz(k),a+s),poe(mus,.10*clar(k,.10),a+s)); s+=bt/2; i+=1
+        if m=='suspense':
+            bt=60/100; s=0;i=0; poe(mus,cordas([50,53,59],D+.3,.20,1.2,900),a)
+            while s<D: poe(mus,piz([38,None,41,None,43,44,43,None][i%8]+12 if [1,0,1,0,1,1,1,0][i%8] else 50,.5 if [1,0,1,0,1,1,1,0][i%8] else 0),a+s); poe(mus,clac(.10),a+s) if i%4==3 else 0; s+=bt/2; i+=1
+        if m=='heroi':                               # too much brass for the occasion
+            bt=60/126; k=0
+            while k*2*bt<D: q=[[48,52,55,60],[53,57,60,65],[55,59,62,67],[48,55,60,64]][k%4]; d=min(2*bt+.1,D-k*2*bt+.1); poe(mus,metal(q,d,.55),a+k*2*bt); poe(mus,cordas([z+12 for z in q],d,.5,.06,4200),a+k*2*bt); poe(mus,taiko(.8,58),a+k*2*bt); poe(mus,taiko(.4,72),a+k*2*bt+bt); k+=1
+            s=0;i=0; ME=[(72,.75),(72,.25),(76,1),(79,1),(84,1.5),(81,.5),(79,1),(77,.5),(79,.5),(83,.5),(84,1.5)]
+            while s<D-.15: k,d=ME[i%11]; poe(mus,metal([k],min(d*bt*.95,D-s),.5),a+s); s+=d*bt; i+=1
+        if m=='festa':                               # baiao: zabumba, triangle, accordion-like chords and a pife
+            bt=60/112; s=0;i=0
+            while s<D:
+                z=i%16
+                if z in(0,6,8,14): poe(mus,taiko(.75 if z in(0,8) else .55,58,.35),a+s)
+                if z in(3,11): poe(mus,clac(.16),a+s)
+                poe(mus,tri(.055 if i%4==2 else .025,i%4==2),a+s); s+=bt/4; i+=1
+            k=0; AC=[(53,57,60,65),(53,57,60,65),(58,62,65,70),(55,60,64,70)]
+            while k*2*bt<D:
+                for o,d in ((0,.6),(.75,.4),(1.5,.4)):
+                    if (k*2+o)*bt<D: poe(mus,cordas([z+12 for z in AC[k%4]],min(d*bt,D-(k*2+o)*bt),.5,.02,3800),a+(k*2+o)*bt)
+                k+=1
+            s=0;i=0; ME=[(77,.5),(81,.25),(84,.25),(82,.25),(84,.5),(81,.25),(77,.5),(79,.25),(81,.25),(79,.25),(77,.25),(75,.5),(77,.5),(82,.25),(86,.25),(84,.5),(82,.5),(79,.25),(82,.25),(81,.5),(79,.5),(76,.25),(72,.75)]
+            while s<D-.1: p,d=ME[i%len(ME)]; poe(mus,flauta(p,min(d*bt*1.05,D-s),.30),a+s); s+=d*bt; i+=1
 # room for the music
 ir=R.standard_normal(n(1.9))*np.exp(-tt(1.9)*3.0); ir=bp(ir,200,5200); ir/=np.sqrt((ir**2).sum()); mus=mus+.34*fftconvolve(mus,ir)[:N]
 # the wind itself: bands of noise whose strength is the wind of the story
 v=[(em(a),f) for a,f in C['vento']]; F=np.interp(t,[a for a,_ in v],[f for _,f in v]); q=np.interp(t,np.arange(0,TOT+2,.7),lp(R.standard_normal(int((TOT+2)/.7)+2),SR*.2)*.0+R.uniform(.45,1,len(np.arange(0,TOT+2,.7))) if 0 else R.uniform(.45,1,len(np.arange(0,TOT+2,.7)))); w=R.standard_normal(N)
 ser=.5*bp(w,140,520)*F*q+.22*bp(w,700,1700)*F**1.5*q**3+.05*bp(R.standard_normal(N),3000,7500)*F*q**2
 def efeito(k):
+    if k=='boing': x=tt(.7); return np.sin(2*np.pi*np.cumsum(170+260*np.exp(-x*3)*np.abs(np.sin(2*np.pi*7*x)))/SR)*np.exp(-x*4.5)
+    if k=='plim': x=tt(.9); return .6*(np.sin(2*np.pi*1318*x)*np.exp(-x*6)+(x>.11)*np.sin(2*np.pi*1760*x)*np.exp(-np.maximum(0,x-.11)*6))
+    if k=='triste':                                  # the sad trombone
+        y=np.zeros(n(2.3)); 
+        for i,(q,d) in enumerate(((58,.36),(57,.36),(56,.36),(55,1.1))): x=tt(d); f=mid(q)*(1+(.03*np.sin(2*np.pi*6*x) if i==3 else 0)); ph=np.cumsum(f)/SR; z=lp(2*(ph%1)-1,900+700*(i==3))*np.minimum(1,x/.03)*np.minimum(1,(d-x)/.08); j=n(i*.38); y[j:j+len(z)]+=z
+        return y
+    if k=='grilo': x=tt(1.8); return .30*np.sin(2*np.pi*4400*x)*(np.sin(2*np.pi*28*x)>0)*((x%.6)<.24)
+    if k=='tapa': x=tt(.35); return 1.4*bp(R.standard_normal(len(x)),700,7000)*np.exp(-x*42)+.8*np.sin(2*np.pi*190*x)*np.exp(-x*26)
+    if k=='pop': x=tt(.12); return np.sin(2*np.pi*(420*x+2600*x*x))*np.exp(-x*22)
+    if k=='dingdong': x=tt(1.7); return .6*(np.sin(2*np.pi*659*x)*np.exp(-x*3)+(x>.45)*np.sin(2*np.pi*523*x)*np.exp(-np.maximum(0,x-.45)*3))
+    if k=='campainha': x=tt(.8); return .4*np.sign(np.sin(2*np.pi*120*x))*np.minimum(1,(.8-x)/.05)*(1+.3*np.sin(2*np.pi*50*x))
+    if k=='arroto': x=tt(.9); f=95-35*x+14*np.sin(2*np.pi*31*x); return np.tanh(2.4*bp(2*((np.cumsum(f)/SR)%1)-1,90,900))*np.sin(np.pi*np.minimum(1,x/.9))**.5
+    if k=='ronco': x=tt(2.0); return bp(2*((np.cumsum(62+8*np.sin(2*np.pi*3*x))/SR)%1)-1+.7*R.standard_normal(len(x)),80,700)*np.sin(np.pi*x/2)**1.5
+    if k=='disco': x=tt(.6); return bp(R.standard_normal(len(x)),600,5000)*np.abs(np.sin(2*np.pi*(9*x-6*x*x)))*np.exp(-x*3)
+    if k=='buzina': x=tt(.6); return .5*(np.sign(np.sin(2*np.pi*392*x))+np.sign(np.sin(2*np.pi*494*x)))*np.minimum(1,x/.01)*np.minimum(1,(.6-x)/.05)*((x<.2)|(x>.28))
+    if k=='sineta': x=tt(.7); return .5*np.sin(2*np.pi*2350*x)*np.exp(-x*7)*(1+np.sign(np.sin(2*np.pi*22*x))*.6)
+    if k=='voa': x=tt(.9); return bp(R.standard_normal(len(x)),500,3500)*(.5+.5*np.sin(2*np.pi*13*x))*np.sin(np.pi*x/.9)
+    if k=='aplauso':
+        y=np.zeros(n(2.6)); [y.__setitem__(slice(i,i+len(c)),y[i:i+len(c)]+c) for i,c in ((n(s),R.uniform(.2,.6)*bp(R.standard_normal(n(.05)),800,5000)*np.exp(-tt(.05)*70)) for s in np.sort(2.4*R.beta(1.4,1.8,190)))]; return y
+    if k=='fanfarra': x=tt(1.5); return np.concatenate([metal([60,64,67],.16,1),metal([60,64,67],.16,1),metal([64,67,72],1.1,1)])
+    if k=='motor': x=tt(2.2); return np.tanh(2*lp(2*((np.cumsum(46+20*np.sin(np.pi*x/2.2))/SR)%1)-1+.3*R.standard_normal(len(x)),420))*np.sin(np.pi*x/2.2)**.5
+    if k=='fumaca': x=tt(.7); return bp(R.standard_normal(len(x)),1500,6000)*np.exp(-x*6)*.7
     if k=='impacto': x=tt(2.6); return np.tanh(2.2*np.sin(2*np.pi*(38*x+60*(1-np.exp(-x*20))/20))*np.exp(-x*1.7)+1.3*lp(R.standard_normal(len(x)),2600)*np.exp(-x*7))
     if k=='golpe': x=tt(.5); return bp(R.standard_normal(len(x)),500,5000)*np.sin(np.pi*np.minimum(1,x/.5))**3+.4*np.sin(2*np.pi*(900*x-700*x*x))*np.exp(-x*9)
     if k=='rajada': x=tt(2.2); return bp(R.standard_normal(len(x)),250,2600)*np.sin(np.pi*x/2.2)**2
