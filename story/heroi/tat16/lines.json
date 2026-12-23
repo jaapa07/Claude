@@ -76,7 +76,7 @@
   },
   {
    "voice": "vivi",
-   "text": "Olá! Eu sou a Vivi, a sua amiga virtual! Quer contratar mais alguma coisa?",
+   "text": "Olá! O meu nome é Vivi! Sou a sua amiga virtual! Quer contratar mais alguma coisa?",
    "key": {
     "amiga": "yellow"
    },
@@ -85,7 +85,7 @@
     "amiga",
     "contratar"
    ],
-   "say": "Olá! Eu sou a Vivi, a sua amiga virtual! Quer contratar mais alguma coisa?"
+   "say": "Olá! O meu nome é Vivi! Sou a sua amiga virtual! Quer contratar mais alguma coisa?"
   },
   {
    "voice": "bento",

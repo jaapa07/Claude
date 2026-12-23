@@ -496,7 +496,7 @@ nina|Eu não sei. Eu não li. Eu só cliquei em *aceito*.|sei li aceito
 narradora|E lá no rodapé, na menor letra do mundo, estava escrito: a sua _sombra_ agora é nossa.|letra mundo escrito sombra||.8'''
 E[16]='''narradora|A Nina vendeu a própria sombra… por um adesivo de *unicórnio*. Acontece.|vendeu sombra adesivo
 bento|Nós vamos cancelar isso _agora_!|vamos cancelar agora
-vivi|Olá! Eu sou a Vivi, a sua *amiga* virtual! Quer contratar mais alguma coisa?|olá amiga contratar
+vivi|Olá! O meu nome é Vivi! Sou a sua *amiga* virtual! Quer contratar mais alguma coisa?|olá amiga contratar
 bento|Eu quero cancelar.|quero cancelar
 vivi|Entendi! Você quer *comprar*!|entendi comprar
 bento|Não! Eu quero _cancelar_!|quero cancelar

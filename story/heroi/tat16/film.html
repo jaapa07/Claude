@@ -22,12 +22,12 @@ run({ ep: 'T3 · EP 2', title: 'O GUERREIRO TATUADO', freezeAt: ({ L1 }) => L1(3
   cu(1, 'bento', V, { expr: 'angry', pose: 'fists', lines: 'rgba(255,180,220,0.7)', shake: 10 });
   vv1(2, { expr: 'happy' });
   cu(3, 'bento', D, { expr: 'determined', pose: 'point' });
-  vv1(4, { expr: 'happy', open: 1, over: (t, u) => pop(c, 'COMPRAR!', t - w(4, 'comprar'), { y: 1330, size: 150, life: 2, col: '#5affc0' }) });
+  vv1(4, { expr: 'happy', open: 1, over: (t, u) => pop(c, 'COMPRAR!', t - w(4, 'comprar'), { y: 330, size: 125, life: 2, col: '#ffd23f' }) });
   cu(5, 'bento', D, { expr: 'angry', pose: 'up', shake: 26, lines: 'rgba(255,120,160,0.7)' });
   vv1(6, { expr: 'sad', open: 1 });
   grp(7, D, [vv(720, 1640, 0.72, { expr: 'sad', open: 1 }), ['nina', 380, { expr: 'sad', armR: [1.4, 0.2] }]], { z: 1.9, y: 1480 });
   sp(8, 'coruja', D, { mood: 'happy', over: (t) => { for (let i = 0; i < 5; i++) { const k = (t * 0.5 + i / 5) % 1; c.globalAlpha = 1 - k; txt(c, i % 2 ? '♪' : '♫', 160 + i * 190, 1200 - 700 * k, 120, '#ff8ad0', { stroke: 12 }); c.globalAlpha = 1; } } });
-  vv1(9, { expr: 'happy', over: (t, u) => { rrect(c, 180, 290, 720, 120, 24, '#ff5ac0', 11); txt(c, '3 DESAFIOS DO CLIENTE FIEL', 540, 354, 62, '#fff', { stroke: 10 }); } });
+  vv1(9, { expr: 'happy', over: (t, u) => { rrect(c, 180, 290, 720, 120, 24, '#ff5ac0', 11); txt(c, '3 DESAFIOS DO CLIENTE FIEL', 540, 354, 54, '#fff', { stroke: 10 }); } });
   const tela = (t, u, n) => { soft(D, t); rrect(c, 110, 330, 860, 800, 40, '#fffef6', 14); txt(c, 'DESAFIO ' + n, 540, 420, 76, '#ff3ab0', { stroke: 0 }); };
   S(10, (t, u) => { tela(t, u, 1); txt(c, 'ACHE O BOTÃO', 540, 560, 100, INK, { stroke: 0 }); for (let i = 0; i < 12; i++) { const x = 230 + (i % 4) * 206, y = 700 + Math.floor(i / 4) * 130; rrect(c, x - 88, y - 44, 176, 88, 40, ['#5af0c8', '#ffd23f', '#ff8ad0'][(i + Math.floor(t * 4)) % 3], 7); txt(c, ['COMPRAR', 'ASSINAR', 'MAIS!', 'SIM', 'CLARO', 'AMO', 'OURO', 'QUERO', 'JÁ!', 'TUDO', 'OBA', 'OK'][i], x, y + 2, 38, '#fff', { stroke: 8 }); } });
   S(11, (t, u) => { tela(t, u, 1); const p = t > L1(11) - 0.5 ? 0.9 : 1 + 0.04 * Math.sin(t * 9); c.save(); c.translate(540, 760); c.scale(p, p); rrect(c, -370, -150, 740, 300, 90, '#ff2a4a', 16); txt(c, 'CANCELAR', 0, 6, 170, '#fff', { stroke: 18 }); c.restore(); cam(c, { x: 540, y: 1520, z: 1.7 }, () => A('bento', { x: 540, y: 1860, t, expr: 'sparkle', noShadow: true, armR: [2.7, 0] })); });
