@@ -8,7 +8,11 @@ import { sfx } from './audio.js';
 
 export const IDS = ['teo', 'iara', 'sigrun', 'anubis'];
 const ST = { teo: [420, 46, 50, 6, 34, 5, 10, 2], iara: [300, 34, 80, 9, 30, 5, 7, 1.6], sigrun: [380, 42, 56, 7, 33, 5, 9, 1.8], anubis: [440, 44, 54, 6, 35, 5.2, 11, 2] };
-export const stats = (who, lv) => { const s = ST[who]; return { hp: s[0] + lv * s[1], tp: s[2] + lv * s[3], atk: s[4] + lv * s[5], def: s[6] + lv * s[7] }; };
+/** p: ficha do herói, com os reforços da forja */
+export const stats = (who, lv, p) => { const s = ST[who]; return { hp: s[0] + lv * s[1], tp: s[2] + lv * s[3], atk: s[4] + lv * s[5] + (p?.arma || 0) * 4, def: s[6] + lv * s[7] + (p?.malha || 0) * 2.5 }; };
+export const FORJA = { teo: ['Espada', 'Manto'], iara: ['Cajado', 'Vestes'], sigrun: ['Lança', 'Couraça'], anubis: ['Foice', 'Peitoral'] }, MAXFORJA = 5, custoForja = n => [120, 240, 420, 680, 1000][n];
+/** tranquilo, normal, difícil */
+export const DIF = [{ atk: .7, hp: .85, ganho: 1 }, { atk: 1, hp: 1, ganho: 1 }, { atk: 1.3, hp: 1.25, ganho: 1.25 }];
 const mv = (n, f, u, d) => ({ n: { act: 'lamina', tp: 7, key: 'Arte', ...n }, f: { act: 'raio', tp: 10, key: 'Frente + Arte', ...f }, u: { act: 'ascenso', tp: 10, key: 'Cima + Arte', ...u }, d: { act: 'farol', tp: 20, key: 'Baixo + Arte', lv: 3, ...d } });
 export const ARTS = {
   teo: mv({ name: 'Lâmina da Maré', c: '#6fe6ff', desc: 'Onda cortante que atravessa a arena.' }, { name: 'Estocada do Cais', c: '#ffe27a', desc: 'Investida com três acertos.' }, { name: 'Salto da Gaivota', c: '#ffb0d0', desc: 'Golpe ascendente que lança o inimigo.' }, { name: 'Clarão do Farol', c: '#ffe28a', desc: 'Explosão de luz em volta de Téo.' }),
@@ -30,12 +34,12 @@ const key = (F, t) => { for (let i = 0; i < F.length - 1; i++) { const [a, p] = 
 const G = 22, LIM = 9.5, ICE = new THREE.Color('#7fc8ff');
 
 export class Battle {
-  constructor({ party, lead, bless, items, foes, theme, hud, calm, boss, onEnd }) {
-    Object.assign(this, { party, items, hud, calm, boss, onEnd, bless: bless || {} }); this.scene = arena(theme);
+  constructor({ party, lead, bless, items, foes, theme, hud, calm, boss, fuga, dif = 1, onEnd }) {
+    const D = DIF[dif]; Object.assign(this, { party, items, hud, calm, boss, fuga, onEnd, bless: bless || {} }); this.scene = arena(theme);
     this.cam = new THREE.PerspectiveCamera(30, 1, .1, 80); this.units = []; this.shots = []; this.fx = []; this.stop = 0; this.shake = 0; this.combo = 0; this.comboT = 0; this.best = 0; this.T = 0; this.intro = 1.1; this.over = 0; this.zones = [];
-    const team = [lead, ...IDS.filter(q => q !== lead)].filter(q => party[q]?.on), k = [1, 1, 1, 1.4, 1.75][team.length], tint = { norte: '#e9f0ff', santuario: '#d3e4ff', sol: '#fff2dc' }[theme];
-    team.forEach((id, i) => { const p = party[id], s = stats(id, p.lv), back = id === 'iara'; this.add({ id, team: 0, name: NAMES[id], spr: makeSprite(personFrames(id), 'idle', { tint }), x: back ? -6.4 : -2.9 - i * 1.15, z: [.3, -.35, .75, -.8][i], face: 1, max: s.hp, hp: Math.max(p.hp, 1), maxTp: s.tp, tp: p.tp, sp: 100, atk: s.atk, def: s.def, h: 2, rch: { sigrun: .6, anubis: .15 }[id] || 0, cd: .8 + i * .4 }); });
-    foes.forEach((id, i) => { const m = MONS[id]; this.add({ id, team: 1, m, name: m.name, spr: makeSprite(monFrames(id), 'i0', { tint }), x: 3 + i * 1.8, z: -.2 - i * .3 + (i % 2) * .7, face: -1, max: m.hp * k, hp: m.hp * k, atk: m.atk, def: m.def, h: m.h, fly: m.fly || 0, cd: .7 + i * .7 }); });
+    const alto = innerWidth < innerHeight ? .62 : 1; /* em pé, todos começam mais perto */ const team = [lead, ...IDS.filter(q => q !== lead)].filter(q => party[q]?.on), k = [1, 1, 1, 1.4, 1.75][team.length] * D.hp, tint = { norte: '#e9f0ff', santuario: '#d3e4ff', sol: '#fff2dc' }[theme];
+    team.forEach((id, i) => { const p = party[id], s = stats(id, p.lv, p), back = id === 'iara'; this.add({ id, team: 0, name: NAMES[id], spr: makeSprite(personFrames(id), 'idle', { tint }), x: (back ? -5.2 : -2.9 - i * 1.15) * alto, z: [.3, -.35, .75, -.8][i], face: 1, max: s.hp, hp: Math.max(p.hp, 1), maxTp: s.tp, tp: p.tp, sp: 100, atk: s.atk, def: s.def, h: 2, rch: { sigrun: .6, anubis: .15 }[id] || 0, cd: .8 + i * .4 }); });
+    foes.forEach((id, i) => { const m = MONS[id]; this.add({ id, team: 1, m, name: m.name, spr: makeSprite(monFrames(id), 'i0', { tint }), x: (3 + i * 1.8) * alto + (m.boss ? 1.2 * (1 - alto) : 0), z: -.2 - i * .3 + (i % 2) * .7, face: -1, max: m.hp * k, hp: m.hp * k, atk: m.atk * D.atk, def: m.def, h: m.h, fly: m.fly || 0, cd: .7 + i * .7 }); });
     this.hero = this.units[0]; this.camX = 0; hud.start(this); this.aquece();
   }
   add(u) {
@@ -76,12 +80,14 @@ export class Battle {
     const n = this.allies().find(u => u.id !== 'iara'); if (!n) return this.finish(0); this.hud.label(`${d.name} caiu! ${d === this.hero ? n.name + ' assume.' : 'Use um Gel dourado.'}`); if (d === this.hero) { this.hero = n; n.act = null; }
   }
   finish(win) { if (this.over) return; this.over = 1; this.win = win; this.endT = 0; this.stop = .35; if (win) setTimeout(() => sfx('win'), 350); else sfx('lose'); }
-  flee() { if (this.boss || this.over) return false; this.over = 1; this.fled = 1; this.endT = 1.4; return true; }
+  flee() { if ((this.boss && !this.fuga) || this.over) return false; this.over = 1; this.fled = 1; this.endT = 1.4; return true; }
   use(id) {
-    const it = ITEMS[id]; if (!this.items[id]) return false; this.items[id]--; sfx('heal');
+    const it = ITEMS[id]; if (!this.items[id] || this.over || this.T < (this.gelT || 0) || !this.serve(id)) return false; this.gelT = this.T + .6; this.items[id]--; sfx('heal');
     for (const u of this.units) if (!u.team) { if (u.dead && !(it.hp === 1)) continue; if (u.dead) { u.dead = 0; u.hp = 1; } if (it.hp) { const v = Math.min(u.max - u.hp, Math.round(u.max * it.hp)); u.hp += v; this.hud.num(u, v, 'heal'); } if (it.tp) { const v = Math.min(u.maxTp - u.tp, Math.round(u.maxTp * it.tp)); u.tp += v; this.hud.num(u, v + ' TP', 'tp'); } this.ring(u.x, u.y + .8, '#a7ffb0', 3); }
     return true;
   }
+  /** o item faria alguma diferença agora? */
+  serve(id) { const it = ITEMS[id]; return this.units.some(u => !u.team && (u.dead ? it.hp === 1 : (it.hp && u.hp < u.max) || (it.tp && u.tp < u.maxTp))); }
   tryArt(u, k) { const a = ARTS[u.id][k]; if (a.lv && this.party[u.id].lv < a.lv) { this.hud.label(a.name + ': aprende no nível ' + a.lv); return; } if (u.tp < a.tp) { this.hud.label('TP insuficiente'); sfx('no'); return; } u.tp -= a.tp; this.hud.label(a.name); this.begin(u, a.act, a); }
   player(u, dt, inp) {
     const ground = u.y <= 0 && u.vy <= 0; if (inp.hit('a')) u.buf = ['a', .25]; if (inp.hit('b')) u.buf = ['b', .25]; if (u.buf && (u.buf[1] -= dt) < 0) u.buf = null; if (inp.hit('j') && ground && !u.act && !u.hurt) { u.vy = 8.6; sfx('jump'); }
@@ -156,7 +162,7 @@ export class Battle {
     this.shake = Math.max(0, this.shake - dt); this.hud.update(this, dt);
   }
   view(aspect, portrait) {
-    const h = this.hero, e = this.near(h, 1) || h, need = Math.max(portrait ? 6.6 : 9.5, Math.min(16, Math.abs(h.x - e.x) + (portrait ? 3.2 : 6.5))), tan = Math.tan(Math.PI / 12), dist = Math.max(this.boss ? 14.5 : 12.5, need / (2 * tan * aspect)), z = this.dist = this.dist ? this.dist + (dist - this.dist) * .05 : dist * (this.intro > .5 ? .8 : 1);
-    this.camX += (Math.max(-5, Math.min(5, (h.x + e.x) / 2)) - this.camX) * .07; const s = this.shake * .35; this.scene.fog.near = z + 5; this.scene.fog.far = z + 52; this.cam.aspect = aspect; this.cam.position.set(this.camX + (Math.random() - .5) * s, 2.5 + (portrait ? .2 : 0) + (Math.random() - .5) * s, z); this.cam.lookAt(this.cam.position.x, portrait ? 1.2 : 1.7, 0); this.cam.updateProjectionMatrix(); return this.cam;
+    const h = this.hero, e = this.near(h, 1) || h, need = Math.max(portrait ? (this.boss ? 7.8 : 7) : 9.5, Math.min(16, Math.abs(h.x - e.x) + (portrait ? (this.boss ? 5 : 3.9) : 6.5))), tan = Math.tan(Math.PI / 12), dist = Math.max(this.boss ? 14.5 : 12.5, need / (2 * tan * aspect)), z = this.dist = this.dist ? this.dist + (dist - this.dist) * .05 : dist * (this.intro > .5 ? .8 : 1);
+    this.camX += (Math.max(-5, Math.min(5, (h.x + e.x) / 2)) - this.camX) * .07; const s = this.shake * .35; this.scene.fog.near = z + 5; this.scene.fog.far = z + 52; this.cam.aspect = aspect; this.cam.position.set(this.camX + (Math.random() - .5) * s, 2.5 - (portrait ? .3 : 0) + (Math.random() - .5) * s, z); this.cam.lookAt(this.cam.position.x, portrait ? 2.5 : 1.7, 0); this.cam.updateProjectionMatrix(); return this.cam;
   }
 }

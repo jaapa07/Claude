@@ -30,6 +30,7 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/arena.js` | Cenários das batalhas |
 | `js/battle.js` | Combate, golpes (`ARTS`), companheiros e inimigos |
 | `js/feras.js`, `js/feras-folha.js` | Criaturas ilustradas: poses e folha de arte (`MONS` e `BANDOS`, em `data.js`, dizem nome, força e onde aparecem) |
+| `js/menus.js` | Abas do menu, loja e forja, missões, caçadas (`CACAS`) e tela de vitória |
 | `js/main.js` | Laço principal, entrada, menus, diálogo, salvamento |
 | `js/audio.js` | Música e efeitos |
 

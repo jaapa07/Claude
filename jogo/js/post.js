@@ -10,7 +10,7 @@ export function noiseT() {
   NT = new THREE.DataTexture(D, S, S); NT.wrapS = NT.wrapT = THREE.RepeatWrapping; NT.minFilter = THREE.LinearMipmapLinearFilter; NT.magFilter = THREE.LinearFilter; NT.generateMipmaps = true; NT.needsUpdate = true; return NT;
 }
 /** abre um buraco pontilhado no que estiver entre a câmera e o herói */
-export const VEIL = `{vec3 hv=(viewMatrix*vec4(uHero,1.)).xyz,vv=-vViewPosition;float nr=vv.z-hv.z;vec2 q=isOrthographic?vv.xy-hv.xy:(vv.xy/-vv.z-hv.xy/-hv.z)*-hv.z;q.y*=.78;float ho=smoothstep(1.45,.8,length(q))*step(1.55,nr)*.86;if(!isOrthographic)ho=max(ho,smoothstep(3.2,1.8,-vv.z));if(ho>0.){ivec2 b=ivec2(gl_FragCoord.xy)&3;int k=b.x^b.y;float th=(float(((k&1)<<3)|((b.y&1)<<2)|(k&2)|((b.y&2)>>1))+.5)/16.;if(ho>th)discard;}}`;
+export const VEIL = `{vec3 hv=(viewMatrix*vec4(uHero,1.)).xyz,vv=-vViewPosition;float nr=vv.z-hv.z;vec2 q=isOrthographic?vv.xy-hv.xy:(vv.xy/-vv.z-hv.xy/-hv.z)*-hv.z;q.y*=.78;float ho=smoothstep(1.35,1.2,length(q))*step(1.2,nr);if(!isOrthographic)ho=max(ho,smoothstep(4.3,4.1,-vv.z));if(ho>0.){float th=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*.98+.01;if(ho>th)discard;}}`;
 export function veil(s) { s.uniforms.uHero = HERO; s.fragmentShader = 'uniform vec3 uHero;\n' + s.fragmentShader.replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n' + VEIL); }
 const NL = 12, V3 = () => new THREE.Vector3(), V4 = () => new THREE.Vector4();
 export class Post {
