@@ -10,7 +10,7 @@ Tem alguém batendo do lado de dentro do armário. 🚪
 
 "Não me machuca! Eu tenho medo de fantasma!"
 "Você É um fantasma."
-"Onde? ONDE?" 👻
+"Onde? Onde ele ESTÁ?" 👻
 
 O nome dele é Tobias. Está no quarto treze faz quarenta anos.
 E ele sabe quem anda pelo corredor toda noite, empurrando um carrinho.
@@ -33,7 +33,7 @@ Tem alguém batendo do lado de dentro do armário. 🚪
 
 "Não me machuca! Eu tenho medo de fantasma!"
 "Você É um fantasma."
-"Onde? ONDE?" 👻
+"Onde? Onde ele ESTÁ?" 👻
 
 O nome dele é Tobias. Está no quarto treze faz quarenta anos.
 E ele sabe quem anda pelo corredor toda noite, empurrando um carrinho.
