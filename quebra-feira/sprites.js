@@ -95,7 +95,7 @@ function face(c,d,ouch,t){const s=d.skin,tn=tones(s);
   part(c,s,()=>{c.moveTo(-12,-12);c.quadraticCurveTo(2,-20,14,-11);c.lineTo(15,2);c.quadraticCurveTo(14,10,6,15);c.quadraticCurveTo(-4,14,-11,5);c.closePath()},{s:3});c.save();c.beginPath();c.rect(-11,-9,25,5);c.clip();c.globalAlpha=1;rc(c,tn.m,-11,-8,25,3.4);c.restore();if(d.f){rc(c,mixC(s,'#ff6a6a',.3),-3,6,4,1.6);rc(c,mixC(s,'#ff6a6a',.3),11,6,3,1.6)}rc(c,tn.d,7.2,4.5,1.6,2);
   part(c,s,oval(c,-9,3,3.4,4.5),{s:1});line(c,tn.d,1,[-10,2],[-8.5,4]);
   if(d.meia){c.save();c.beginPath();c.rect(4,-22,16,44);c.clip();part(c,d.meia,()=>{c.moveTo(-12,-12);c.quadraticCurveTo(2,-20,14,-11);c.lineTo(15,2);c.quadraticCurveTo(14,10,6,15);c.quadraticCurveTo(-4,14,-11,5);c.closePath()},{s:3});c.restore()}
-  const bl=t%200<6;for(const [x,w] of[[0,5],[9,4.5]]){if(ouch){line(c,OUT,1.8,[x,-1],[x+w,2],[x,5])}else if(bl)line(c,OUT,1.8,[x,3],[x+w,3]);else{rc(c,'#fdf8f2',x,-2,w,8);rc(c,d.eye,x+1.2,-2,w-1.6,8);rc(c,OUT,x+1.8,0,w-2.8,4);rc(c,'#ffffff',x+1,-1,1.6,2);rc(c,tones(d.eye).l,x+2,4,2,2);line(c,OUT,2,[x-1,-2],[x+w,-2.8])}}
+  const bl=t%200<6;for(const [x,w] of[[0,5],[9,4.5]]){if(ouch){line(c,OUT,1.8,[x,-1],[x+w,2],[x,5])}else if(bl)line(c,OUT,1.8,[x,3],[x+w,3]);else{rc(c,'#fdf8f2',x,-2,w,8);rc(c,d.eye,x+1.2,-2,w-1.6,8);rc(c,OUT,x+1.8,0,w-2.8,4);rc(c,tones(d.eye).d,x+1.2,-2,w-1.6,1.6);rc(c,'#ffffff',x+1,-1,1.9,2.4);if(d.f)line(c,OUT,1.5,x?[x+w-1,-2.6]:[x,-2],x?[x+w+2,-4.6]:[x-2.6,-4]);rc(c,tones(d.eye).l,x+2,4,2,2);line(c,OUT,2,[x-1,-2],[x+w,-2.8])}}
   line(c,tones(d.hair=='#d8f0f5'||d.hair=='#e9eef8'?'#6a7f9a':d.hair).d,2,[-1,-5],[5,-4]);line(c,tones(d.hair).d,2,[9,-4],[14,-6]);
   if(d.tapa){part(c,'#4a3428',()=>c.roundRect(7.5,-4,8,9,2.5),{s:2});line(c,'#4a3428',1.8,[-11,-9],[8,-2])}
   if(d.mask){part(c,d.mask,()=>{c.moveTo(-12,5);c.quadraticCurveTo(4,9,15,5);c.quadraticCurveTo(13,13,6,17);c.quadraticCurveTo(-5,16,-12,5)},{s:2})}
@@ -126,12 +126,13 @@ function legs(c,d,x,y,q,fr){const [kx,ky,ex,ey]=ik(x,y,q[0],q[1]-9,24.5,-1),b=d.
   part(c,pc,tp(c,x,y,w,kx,ky,d.baggy?w*.95:6.4));part(c,pc,tp(c,kx,ky,d.baggy?w*.95:6,ex,ey-(d.baggy?5:0),d.baggy?6.5:5));
   {const z=tones(pc);line(c,z.d,1.2,[kx-w*.7,ky-3],[kx+w*.25,ky+1]);line(c,z.d,1.1,[kx-w*.6,ky+3],[kx+w*.1,ky+5]);line(c,z.m,1.1,[lp(x,kx,.4)-w*.5,lp(y,ky,.4)],[lp(x,kx,.6)+w*.2,lp(y,ky,.6)]);line(c,z.l,1.1,[lp(x,kx,.35)+w*.55,lp(y,ky,.35)-1],[lp(x,kx,.8)+w*.55,lp(y,ky,.8)-1])}
   part(c,bc,tp(c,lp(kx,ex,.42),lp(ky,ey,.42),d.baggy?6.2:6.4,ex,ey,5.4),{s:2});part(c,bc,()=>{c.moveTo(ex-7,ey-1);c.lineTo(ex+4,ey-2);c.quadraticCurveTo(ex+16,ey+3,ex+16,ey+9);c.lineTo(ex-8,ey+9);c.closePath()},{s:2});
-  if(d.wheels)for(const q of[-4,3,10])part(c,'#fff4cf',oval(c,ex+q,ey+9,3,3),{s:1});else rc(c,tones(d.boot).k,ex-7,ey+7,22,2);line(c,d.trim,2,[lp(kx,ex,.4)-5,lp(ky,ey,.4)],[lp(kx,ex,.4)+5,lp(ky,ey,.4)+1]);
+  if(d.wheels)for(const q of[-4,3,10])part(c,'#fff4cf',oval(c,ex+q,ey+9,3,3),{s:1});else rc(c,tones(d.boot).k,ex-8,ey+6.6,24,2.6);{const z=tones(bc);line(c,z.l,1.6,[ex+3,ey],[ex+11,ey+3.4]);for(let i=0;i<2;i++)line(c,z.k,1.2,[ex+1+i*3.4,ey-1.4],[ex-1+i*3.4,ey+3]);line(c,z.k,1.2,[ex-7,ey+3],[ex-2,ey+3.4]);rc(c,d.trim,lp(kx,ex,.4)+1,lp(ky,ey,.4)-1.4,3,3)}line(c,d.trim,2,[lp(kx,ex,.4)-5,lp(ky,ey,.4)],[lp(kx,ex,.4)+5,lp(ky,ey,.4)+1]);
   if(d.pads||d.robot)part(c,d.pads,poly(c,[[kx-5,ky-6],[kx+6,ky-8],[kx+9,ky],[kx+3,ky+8],[kx-4,ky+4]]),{s:2})}
 function arm(c,d,x,y,h,fr){const b=d.bulk||1,[ex,ey,hx,hy]=ik(x,y,h[0],h[1],23,fr?1:1),dk=k=>fr?k:mixC(k,'#1b1040',.22),sk=dk(d.robot?'#6d7c84':d.skin),r=5*Math.sqrt(b)*b**.4,sl=d.sleeve&&dk(d.sleeve);
   part(c,sl||sk,tp(c,x,y,r+1.6,ex,ey,r),{s:2.4});part(c,sl||sk,tp(c,ex,ey,r,hx,hy,r-1),{s:2.4});
   {const z=tones(sl||sk);if(sl){line(c,z.d,1.1,[ex-r*.7,ey-3],[ex+r*.4,ey]);line(c,z.d,1.1,[ex-r*.6,ey+2],[ex+r*.3,ey+3])}else if(!d.robot)line(c,z.m,1.3,[lp(x,ex,.3)-r*.3,lp(y,ey,.3)+2],[lp(x,ex,.75)-r*.2,lp(y,ey,.75)+2])}
   const gx=lp(ex,hx,.4),gy=lp(ey,hy,.4);part(c,dk(d.glove),tp(c,gx,gy,r+1.2,hx,hy,r+.8),{s:2.4});part(c,dk(d.robot?'#d06a2c':d.beast?'#2a1c22':d.glove),oval(c,hx+1,hy,(d.robot?12:6.4)*(b>1.2?1.15:1),d.robot?11:6),{s:3});
+  if(!d.robot){const z=tones(dk(d.beast?'#2a1c22':d.glove)),a=Math.atan2(hy-ey,hx-ex),u=Math.cos(a),v=Math.sin(a);for(const k of[-2.6,.4,3.2])line(c,z.k,1.1,[hx+u*3-v*k,hy+v*3+u*k],[hx+u*7-v*k,hy+v*7+u*k]);line(c,z.l,1.5,[hx-u*2+v*3.6,hy-v*2-u*3.6],[hx+u*3+v*3.6,hy+v*3-u*3.6]);line(c,dk(d.trim),2.4,[gx-v*(r+1),gy+u*(r+1)],[gx+v*(r+1),gy-u*(r+1)])}
   if(d.robot){for(const k of[-4,1,6])line(c,tones('#d06a2c').k,1.4,[hx+5,hy+k-1],[hx+11,hy+k-1])}
   if(sl||d.pads)line(c,dk(d.trim),2,[gx-4,gy-4],[gx+4,gy+4]);
   if(d.pads&&fr){part(c,d.pads,()=>{c.moveTo(x-13,y+6);c.quadraticCurveTo(x-13,y-5,x+3,y-5);c.quadraticCurveTo(x+13,y-4,x+13,y+7);c.quadraticCurveTo(x,y,x-13,y+6)},{s:4});line(c,d.trim,2,[x-10,y+4],[x,y],[x+10,y+4])}
@@ -145,6 +146,7 @@ function body(c,id,p,t,o={}){const d=CH[id],B=d.bulk||1,K=1.32,b=p.by*1.2,sw=Mat
   if(d.corvo){c.save();c.translate(-36,hy-50+Math.sin(t*.08)*3);SHAPES.corvo(c,'#4a5270',14);c.restore()}
   if(d.spirit){const x=-46+Math.sin(t*.05)*5,y=hy-62+Math.sin(t*.09)*6,w=Math.sin(t*.7)*13;part(c,d.spirit,poly(c,[[x-4,y-3],[x-20,y-20-w],[x-8,y+4]]),{s:2});part(c,d.spirit,oval(c,x,y,12,8,.35),{s:3});part(c,'#e8fff0',oval(c,x+5,y+4,6,4),{s:1});part(c,d.spirit,oval(c,x+11,y-7,7,6),{s:2});line(c,'#fff0c0',2.4,[x+17,y-7],[x+32,y-9]);rc(c,OUT,x+12,y-9,2.5,3);part(c,d.spirit,poly(c,[[x+2,y-4],[x-8,y-26+w],[x+10,y-6]]),{s:2})}
   if(d.cape){const [x,y]=at(-6,-34),w=Math.sin(t*.08)*3,s=sw*16;part(c,d.cape,()=>{c.moveTo(x+12,y);c.lineTo(x-9,y+1);c.quadraticCurveTo(x-22-s,y+26,x-32-s*1.6+w,y+66-Math.abs(s)*.8);c.lineTo(x-20-s+w,y+61-Math.abs(s)*.7);c.lineTo(x-12-s+w,y+71-Math.abs(s)*.6);c.lineTo(x-1-s*.6,y+63);c.lineTo(x+10,y+68-Math.abs(s)*.3);c.closePath()},{s:6});
+    if(id!='cora'){const z=tones(d.cape);line(c,d.trim,2.2,[x-32-s*1.6+w,y+63-Math.abs(s)*.8],[x-20-s+w,y+58-Math.abs(s)*.7],[x-12-s+w,y+68-Math.abs(s)*.6],[x-1-s*.6,y+60]);for(const q of[0,8])line(c,z.d,1.8,[x-4+q,y+8],[x-13+q-s*.7,y+34],[x-19+q-s+w,y+54]);line(c,z.l,1.6,[x-9,y+6],[x-20-s*.8,y+30])}
     if(id=='cora')for(let r=0;r<3;r++)for(let i=0;i<3;i++)line(c,'#c9a070',1.8,[x-13+i*8-s*.4-r*3,y+20+r*13],[x-10+i*8-s*.4-r*3,y+25+r*13],[x-7+i*8-s*.4-r*3,y+20+r*13])}
   if(d.tail){const [x,y]=at(-8,-2);lock(c,d.tail,x,y,2.75-sw*.2,56,12,-1.7+Math.sin(t*.07)*.5,t);const a=2.75}
   if(d.coat||d.robe){const col=mixC(d.coat||d.robe,'#1b1040',.35),s=sw*11;part(c,col,()=>{c.moveTo(-11,hy-2);c.lineTo(11,hy-2);c.lineTo(12-s,hy+36);c.lineTo(-6-s,hy+32);c.lineTo(-24-s*1.3,hy+37);c.closePath()},{s:4})}
@@ -161,6 +163,7 @@ function body(c,id,p,t,o={}){const d=CH[id],B=d.bulk||1,K=1.32,b=p.by*1.2,sw=Mat
   part(c,d.top,()=>{c.moveTo(-sh+3,-36);c.quadraticCurveTo(-sh-2,-33,-sh,-24);c.quadraticCurveTo(-wa-1,-12,-wa,-5);c.lineTo(-wa-2,4);c.lineTo(wa+2,4);c.lineTo(wa,-5);c.quadraticCurveTo(wa+2,-14,sh,-23);c.quadraticCurveTo(sh+1,-33,sh-3,-36);c.quadraticCurveTo(0,-41,-sh+3,-36)},{s:5});
   const kk=tones(d.top);if(!d.bare&&!d.robot)for(const q of[[-wa+1,-8,-wa+7,-13],[-wa+1,-3,-wa+8,-7],[wa-1,-9,wa-6,-15],[wa-2,-4,wa-7,-8],[-sh+4,-27,-sh+9,-20]])line(c,kk.d,1.2,[q[0],q[1]],[q[2],q[3]]);if(d.bare&&!d.beast)line(c,kk.l,1.3,[4,-33],[10,-30],[sh-4,-31]);
   if(d.bare){line(c,kk.d,1.8,[-sh+5,-22],[0,-19],[3,-21],[sh-3,-23]);line(c,kk.d,1.5,[3,-20],[3,-3]);for(const y of[-13,-8])line(c,kk.d,1.4,[-5,y],[9,y])}
+  if(!d.robot){line(c,kk.l,2,[-sh+5,-35.4],[-3,-38]);line(c,kk.h,1,[sh-7,-35.6],[sh-2,-33]);if(!d.bare){for(let i=0;i<5;i++)rc(c,d.trim,-wa+1+i*(wa*2-3)/4,-.6-5,1.8,1.8);line(c,kk.d,1.2,[-sh+2,-16],[-wa+3,-14])}}
   if(d.beast)part(c,d.trim,poly(c,[[-6,-36],[14,-35],[12,-22],[8,-24],[5,-14],[1,-22],[-3,-20]]),{s:3});
   if(d.strap)part(c,d.strap,poly(c,[[-sh+2,-34],[-sh+9,-37],[wa,-6],[wa-6,-3]]),{s:2});
   if(d.robot){part(c,'#d8e0e0',oval(c,3,-20,11,10),{s:3});part(c,'#2c3440',oval(c,3,-20,7,6.5));line(c,'#ff6a4a',2,[3,-20],[3+5*Math.cos(t*.09-1),-20+5*Math.sin(t*.09-1)])}
@@ -171,7 +174,7 @@ function body(c,id,p,t,o={}){const d=CH[id],B=d.bulk||1,K=1.32,b=p.by*1.2,sw=Mat
   if(d.wrap)for(let i=0;i<6;i++)line(c,'#b89a68',1.8,[-13,-32+i*6],[12,-29+i*6]);if(d.spots)for(let i=0;i<9;i++)rc(c,'#5a3422',-11+(i*7)%22,-31+(i*11)%26,4,3);
   if(d.thorn){for(let i=0;i<3;i++){line(c,'#8ad070',2,[-8+i*8,-32],[-7+i*7,-6]);for(let j=0;j<3;j++)line(c,'#fff4cf',1.4,[-10+i*8,-27+j*8],[-6+i*8,-25+j*8])}}
   if(d.colar){part(c,'#f0c04a',()=>{c.moveTo(-sh+2,-36);c.quadraticCurveTo(2,-12,sh-1,-35);c.lineTo(8,-39);c.quadraticCurveTo(2,-34,-6,-39);c.closePath()},{s:3});c.strokeStyle=use(d.colar);c.lineWidth=3;c.beginPath();c.moveTo(-sh+6,-35);c.quadraticCurveTo(2,-17,sh-5,-35);c.stroke();for(let i=0;i<5;i++)rc(c,'#c84a3a',-8+i*4.4,-30+[0,3,4.4,3,0][i],2,2)}
-  part(c,'#5a3a2a',()=>c.roundRect(-wa-3,-3,wa*2+6,7,2),{s:2});for(const q of[-wa+1,-wa+6,wa-3])rc(c,'#d8a868',q,-.5,1.6,1.6);part(c,d.trim,()=>c.roundRect(0,-4,8,9,2),{s:2});
+  part(c,'#5a3a2a',()=>c.roundRect(-wa-3,-3,wa*2+6,7,2),{s:2});for(const q of[-wa+1,-wa+6,wa-3])rc(c,'#d8a868',q,-.5,1.6,1.6);part(c,d.trim,()=>c.roundRect(0,-4,8,9,2),{s:2});rc(c,tones(d.trim).k,3,-1.4,2.4,3.4);if(!d.robe&&!d.coat){part(c,'#7a5236',()=>c.roundRect(-wa-2,1,8,9,2),{s:2});rc(c,'#e8c080',-wa+1,4,2,2)}
   c.restore();
   if(d.coat||d.robe||d.sash){const s=sw*9,col=d.coat||d.robe||d.sash,w=Math.sin(t*.09)*2;
     if(d.sash)part(c,col,poly(c,[[-2,hy+3],[8,hy+3],[9-s+w,hy+30],[3-s+w,hy+26],[-3-s+w,hy+32]]),{s:3});
@@ -196,5 +199,8 @@ function render(id,p,t,o,cv,q=1){const w=SW*q|0,h=SH*q|0;if(!cv||cv.width!=w){cv
   let X0=w,X1=0,Y0=h,Y1=0;for(let i=0;i<a.length;i++){const v=a[i];if(!v)continue;const xx=i%w,yy=i/w|0;if(xx<X0)X0=xx;if(xx>X1)X1=xx;if(yy<Y0)Y0=yy;if(yy>Y1)Y1=yy;if((v>>>24)<130){a[i]=0;continue}const k=v&0xf8f8f8;let z=n.m.get(k);if(z===undefined){const r=v&255,g=v>>8&255,b=v>>16&255;let m=1e9;for(const e of n.pal){const D=(r-e[0])**2*2+(g-e[1])**2*3+(b-e[2])**2;if(D<m){m=D;z=e[3]}}n.m.set(k,z)}a[i]=z}
   const dk=v=>(255<<24|((v>>>16&255)*.2+12|0)<<16|((v>>>8&255)*.17+7|0)<<8|((v&255)*.2+13|0))>>>0;
   const ring=fn=>{const L=[];X0=Math.max(3,X0-1);X1=Math.min(w-4,X1+1);Y0=Math.max(3,Y0-1);Y1=Math.min(h-4,Y1+1);for(let y=Y0;y<=Y1;y++)for(let i=y*w+X0,e=y*w+X1;i<=e;i++)if(!a[i]){const v=a[i+1]||a[i-1]||a[i+w]||a[i-w];if(v){const c=fn(v,i%w,y);if(c)L.push(i,c)}}for(let k=0;k<L.length;k+=2)a[L[k]]=L[k+1]};
+  {const [lr,lg,lb]=hex(o.rim||'#ffe8b8'),mx=(v,r,g,b,k)=>(255<<24|((v>>>16&255)*(1-k)+b*k|0)<<16|((v>>>8&255)*(1-k)+g*k|0)<<8|((v&255)*(1-k)+r*k|0))>>>0,D=[];
+   for(let y=Math.max(3,Y0);y<=Math.min(h-4,Y1);y++)for(let i=y*w+Math.max(3,X0),e=y*w+Math.min(w-4,X1);i<=e;i++){const v=a[i];if(!v)continue;if(!a[i-w]||!a[i+1]&&!a[i-w+1])D.push(i,mx(v,lr,lg,lb,.5));else if(!a[i-2*w]||!a[i+2]&&!a[i-w+2])D.push(i,mx(v,lr,lg,lb,.22));else if(!a[i+w]||!a[i-1])D.push(i,mx(v,30,14,60,.34));else if(!a[i-2]&&!a[i+w-2])D.push(i,mx(v,40,24,80,.16))}
+   for(let k=0;k<D.length;k+=2)a[D[k]]=D[k+1]}
   ring(dk);const au=CH[id].aura;if(au){const T=tones(au),pk=x=>{const [r,g,b]=hex(x);return(255<<24|b<<16|g<<8|r)>>>0},C=[pk(T.h),pk(T.l),pk(au),pk(au),pk(T.m)];for(let k=0;k<5;k++)ring((v,x,y)=>k<2||Math.sin(x*.31/q+t*.13)+Math.sin(y*.17/q+t*.29+k)+Math.sin((x-y)*.11/q)>k*.62-.9?C[k]:0)}
   c.putImageData(im,0,0);return cv}

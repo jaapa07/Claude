@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Quebra-Feira</title>
-<meta name="claude:search" content="Quebra-Feira é um jogo de luta em plataformas para navegador, ambientado numa feira noturna. Escolha modo e cenário, encaixe caixotes de lutadores, ajudantes e temperos na sua banca e lute contra a máquina, um amigo no mesmo teclado ou três rivais. Sessenta e dois lutadores em pixel art, com deuses nórdicos e egípcios, e seis cenários em camadas. Platform fighter, arena, montagem de time em grade.">
+<meta name="claude:search" content="Quebra-Feira é um jogo de luta em plataformas para navegador, ambientado numa feira noturna. Escolha modo e cenário, encaixe caixotes de lutadores, ajudantes e temperos na sua banca e lute contra a máquina, um amigo no mesmo teclado ou três rivais. Sessenta e dois lutadores em pixel art, com deuses nórdicos e egípcios, e oito cenários em camadas. Platform fighter, arena, montagem de time em grade.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -71,15 +71,19 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 #vs{display:flex;gap:8px}#vs div{width:104px;height:92px;border-radius:10px;overflow:hidden;color:#1d1420;position:relative}#vs .fogo{background:#ff9a62}#vs .gelo{background:#a5dfe6}#vs .vento{background:#d9e58a}
 #vs img{width:100%;height:130px;object-fit:cover;object-position:50% 20%}#vs b{position:absolute;inset:auto 0 0;background:#1d1420;color:var(--ink);font-size:13px;line-height:1.2;text-align:center;padding:2px}
 #title h1{font-size:clamp(56px,12vw,132px)}
-@media(max-width:560px){#det{grid-template-columns:1fr}#vs div{width:84px;height:78px}}
+#tor{display:grid;gap:18px}#tor h3{margin:0 0 8px}.lados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.seis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.seis .chip{width:100%}
+.fim{display:grid;grid-template-columns:minmax(150px,280px) 1fr;gap:20px;align-items:center;border-radius:14px;padding:18px;color:#1d1420}.fim>img{width:100%}.fim h2,.fim p{color:#1d1420;margin:0 0 8px}.fogo.fim,.duo .fogo{background:#ff9a62}.gelo.fim,.duo .gelo{background:#a5dfe6}.vento.fim,.duo .vento{background:#d9e58a}
+.esc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:14px}.esc img,.esc .q{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:#1d6f70;box-sizing:border-box;border:3px solid transparent;font-size:34px}.esc .agora img,.esc .agora .q{border-color:#ffd061}.esc .ok{opacity:.4}
+.duo{display:flex;align-items:center;justify-content:center;gap:16px}.duo div{width:min(38%,240px);border-radius:14px;text-align:center;color:#1d1420;padding:8px}.duo img{width:100%;display:block}.duo i{font-style:normal}#ctrl ul{margin:0;padding-left:18px;line-height:1.5}
+@media(max-width:560px){.esc{grid-template-columns:repeat(4,1fr)}.fim{grid-template-columns:1fr}.fim>img{width:60%;margin:auto}#det{grid-template-columns:1fr}#vs div{width:84px;height:78px}}
 </style></head><body>
 <canvas id="game" aria-label="Arena do jogo"></canvas>
 <button id="pb">Pausar</button>
 <div id="touch"></div>
 
 <section class="scr on" id="title"><h1>Quebra-Feira</h1>
-<p>A feira fecha à meia-noite. São 62 lutadores, e quem ficar de pé leva o melhor ponto da rua.</p>
-<div class="row"><button class="go" data-go="setup">Jogar</button><button data-go="banca">Montar a banca</button><button data-go="ctrl">Controles</button><button class="snd">Som: ligado</button></div></section>
+<p>A feira fecha à meia-noite. São 62 lutadores e dois chefes para liberar, e quem ficar de pé leva o melhor ponto da rua.</p>
+<div class="row"><button class="go" data-go="setup">Jogar</button><button data-go="torneio">Torneio dos Deuses</button><button data-go="banca">Montar a banca</button><button data-go="ctrl">Controles</button><button class="snd">Som: ligado</button></div></section>
 
 <section class="scr solid" id="setup"><div class="awn"></div><div class="in">
 <div class="row sp"><h2>Escolha a briga</h2><button data-go="title">Voltar</button></div>
@@ -87,6 +91,8 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 <div><h3>Cenário</h3><div class="modes" id="mStages"></div></div>
 <div><h3>Força da máquina</h3><div class="row" id="mDiff"></div></div>
 <div class="foot"><div id="vs"></div><div class="row"><button data-go="banca">Mudar a banca</button><button class="go" id="start">Começar</button></div></div></div></section>
+
+<section class="scr solid" id="torneio"><div class="awn"></div><div class="in"><div class="row sp"><h2>Torneio dos Deuses</h2><button data-go="title">Voltar</button></div><div id="tor"></div></div></section>
 
 <section class="scr solid" id="banca"><div class="awn"></div><div class="in">
 <div class="row sp"><h2>Monte a sua banca</h2><div class="row"><button class="go" data-go="setup">Pronto</button><button data-go="title">Voltar</button></div></div>
@@ -101,10 +107,10 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 <section class="scr solid" id="ctrl"><div class="awn"></div><div class="in">
 <div class="row sp"><h2>Controles</h2><button data-go="title">Voltar</button></div>
 <div class="keys" id="keys"></div>
-<div class="cols"><div><h3>Combos</h3><p>Três golpes leves lançam o rival. Pule logo depois e continue no ar. O golpe forte quebra a defesa. Leve que acerta pode emendar em forte ou especial.</p></div>
+<div class="cols"><div><h3>Combos</h3><ul><li><b>Leve, forte:</b> estocada que joga longe.</li><li><b>Leve, leve, forte:</b> golpe final. Cada deus tem o seu; os outros usam o do tipo.</li><li><b>Leve, leve, leve, forte:</b> giro que quebra a defesa.</li><li><b>Três leves, pulo, leves no ar, forte:</b> combo aéreo que termina no chão.</li><li><b>Baixo + leve, depois forte:</b> rasteira com estocada.</li><li><b>Correr + leve:</b> investida.</li><li>Leve que acerta também emenda no especial.</li></ul></div>
 <div><h3>Triângulo da feira</h3><p>Fogo vence Gelo, Gelo vence Vento, Vento vence Fogo: 25% a mais de dano.</p></div>
 <div><h3>Sobrevivência</h3><p>Trocar de lutador apanhando custa meia barra de energia e solta um estouro que afasta todo mundo. Cair do cenário tira 35 de vida. Quem fica no banco se recupera devagar.</p></div></div></div></section>
 
 <section class="scr" id="res"><div class="in"><h1 id="rT" style="font-size:56px"></h1><div id="rS"></div><div class="row"><button class="go" id="again">Revanche</button><button data-go="setup">Trocar modo</button><button data-go="title">Início</button></div></div></section>
 <section class="scr" id="pause"><div class="in"><h2>Pausa</h2><button class="go" id="cont">Continuar</button><button id="re2">Recomeçar</button><button class="snd">Som: ligado</button><button data-go="title">Sair para o início</button></div></section>
-<script src="sprites.js"></script><script src="elenco.js"></script><script src="stages.js"></script><script src="game.js"></script></body></html>
+<script src="sprites.js"></script><script src="elenco.js"></script><script src="deuses.js"></script><script src="stages.js"></script><script src="game.js"></script></body></html>
