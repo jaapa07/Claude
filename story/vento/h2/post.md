@@ -19,8 +19,8 @@ Se você respirar, ela escuta. 🤫
 🕯️ A POUSADA DAS 22H · EP 2: Dentro do armário
 
 Você dormia nesse quarto?
-🛏️ DURMO
-🙅 NEM PAGANDO
+🛏️ DURMO SIM
+🚗 DURMO NO CARRO
 Comenta aqui! 👇
 Próximo: EP 3: A parede de fotos 🖼️
 #terror #anime #animebrasil #animacao #historiadeterror #shorts
@@ -42,8 +42,8 @@ Se você respirar, ela escuta. 🤫
 🕯️ A POUSADA DAS 22H · EP 2: Dentro do armário
 
 Você dormia nesse quarto?
-🛏️ DURMO
-🙅 NEM PAGANDO
+🛏️ DURMO SIM
+🚗 DURMO NO CARRO
 Comenta aqui! 👇
 
 Salva pra não perder o EP 3: A parede de fotos 🖼️

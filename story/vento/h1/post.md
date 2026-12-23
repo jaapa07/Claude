@@ -22,8 +22,8 @@ Dez em ponto, a luz apagou. E alguém bateu três vezes…
 🕯️ A POUSADA DAS 22H · EP 1: O quarto treze
 
 Você abriria esse armário?
-🚪 ABRO
-🏃 NUNCA
+🚪 EU ABRO
+🏃 EU JÁ FUI
 Comenta aqui! 👇
 Próximo: EP 2: Dentro do armário 👻
 #terror #anime #animebrasil #animacao #historiadeterror #shorts
@@ -48,8 +48,8 @@ Dez em ponto, a luz apagou. E alguém bateu três vezes…
 🕯️ A POUSADA DAS 22H · EP 1: O quarto treze
 
 Você abriria esse armário?
-🚪 ABRO
-🏃 NUNCA
+🚪 EU ABRO
+🏃 EU JÁ FUI
 Comenta aqui! 👇
 
 Salva pra não perder o EP 2: Dentro do armário 👻

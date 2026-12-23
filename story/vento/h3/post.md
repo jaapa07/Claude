@@ -18,7 +18,7 @@ Com o nome dela. 🕯️
 🕯️ A POUSADA DAS 22H · EP 3: A parede de fotos
 
 Você olharia pra trás?
-👀 OLHO
+👀 EU OLHO
 🏃 SÓ CORRO
 Comenta aqui! 👇
 Próximo: EP 4: O corredor sem fim 🚪
@@ -40,7 +40,7 @@ Com o nome dela. 🕯️
 🕯️ A POUSADA DAS 22H · EP 3: A parede de fotos
 
 Você olharia pra trás?
-👀 OLHO
+👀 EU OLHO
 🏃 SÓ CORRO
 Comenta aqui! 👇
 

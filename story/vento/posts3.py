@@ -15,7 +15,7 @@ São só três regras:
 "E se eu perder o café?"
 "Fique tranquila. Ninguém nunca chegou até o café."
 
-Dez em ponto, a luz apagou. E alguém bateu três vezes…""", 'Você abriria esse armário?', ['🚪 ABRO', '🏃 NUNCA'], 'Dentro do armário 👻', 'Qual regra você ia quebrar primeiro? 🕯️'),
+Dez em ponto, a luz apagou. E alguém bateu três vezes…""", 'Você abriria esse armário?', ['🚪 EU ABRO', '🏃 EU JÁ FUI'], 'Dentro do armário 👻', 'Qual regra você ia quebrar primeiro? 🕯️'),
 'h2': ('Dentro do armário', 'O fantasma do armário tem medo de FANTASMA', """Tem alguém batendo do lado de dentro do armário. 🚪
 
 "Não me machuca! Eu tenho medo de fantasma!"
@@ -24,7 +24,7 @@ Dez em ponto, a luz apagou. E alguém bateu três vezes…""", 'Você abriria es
 
 O nome dele é Tobias. Está no quarto treze faz quarenta anos.
 E ele sabe quem anda pelo corredor toda noite, empurrando um carrinho.
-Se você respirar, ela escuta. 🤫""", 'Você dormia nesse quarto?', ['🛏️ DURMO', '🙅 NEM PAGANDO'], 'A parede de fotos 🖼️', 'Prende a respiração e conta: quantos segundos você aguentou? 🤫'),
+Se você respirar, ela escuta. 🤫""", 'Você dormia nesse quarto?', ['🛏️ DURMO SIM', '🚗 DURMO NO CARRO'], 'A parede de fotos 🖼️', 'Prende a respiração e conta: quantos segundos você aguentou? 🤫'),
 'h3': ('A parede de fotos', 'Ela piscou. E a foto do irmão estava GRITANDO', """Na parede da pousada tem uma foto de cada hóspede. 🖼️
 Embaixo, a data de entrada. E nenhuma data de saída.
 
@@ -32,7 +32,7 @@ A Lia achou a foto do irmão, com o casaco que ela deu.
 Ela piscou. E a foto mudou.
 
 Do lado, tinha uma moldura nova. Vazia.
-Com o nome dela. 🕯️""", 'Você olharia pra trás?', ['👀 OLHO', '🏃 SÓ CORRO'], 'O corredor sem fim 🚪', 'Quem você levaria pra andar na sua frente nesse corredor? 😅'),
+Com o nome dela. 🕯️""", 'Você olharia pra trás?', ['👀 EU OLHO', '🏃 SÓ CORRO'], 'O corredor sem fim 🚪', 'Quem você levaria pra andar na sua frente nesse corredor? 😅'),
 'h4': ('O corredor sem fim', 'Esse corredor só acaba pra quem anda de COSTAS', """Quarto dez. Onze. Doze. E depois do doze… dez de novo. 🚪
 
 "Eu corro aqui faz quarenta anos. E não perdi um quilo." 👻
