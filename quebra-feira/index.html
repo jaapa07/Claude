@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Quebra-Feira</title>
+<meta name="claude:search" content="Quebra-Feira é um jogo de luta em plataformas para navegador, ambientado numa feira noturna. Escolha modo e cenário, encaixe caixotes de lutadores, ajudantes e temperos na sua banca e lute contra a máquina, um amigo no mesmo teclado ou três rivais. Visual de desenho em verde-petróleo, creme e tomate. Platform fighter, arena, montagem de time em grade.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c3640;--deep:#082830;--ink:#fff3d6;--red:#e2453a;--teal:#1d6f70;--gold:#ffd061}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,h3,button,.f{font-family:"Lilita One",Impact,sans-serif;font-weight:400}
+h1{font-size:clamp(48px,9vw,92px);line-height:.95;margin:0;text-shadow:0 5px 0 #082830}
+h2{font-size:32px;line-height:1.05;margin:0}h3{font-size:19px;margin:0 0 8px}
+p{margin:0}
+.scr{position:fixed;inset:0;overflow:auto;display:none;padding:20px max(4vw,16px) 28px}
+.scr.on{display:block}
+#title.on{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;background:linear-gradient(#08283000 25%,#082830e6 85%)}
+#title p{font-size:18px;max-width:34em}
+.solid{background:var(--bg)}
+.awn{position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--ink) 34px 68px)}
+.in{max-width:1180px;margin:14px auto 0;display:grid;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+button{font-size:18px;min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #082830}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #082830}
+button:focus-visible,.cell:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--red);font-size:23px;padding:10px 28px}
+button[aria-pressed=true]{background:var(--ink);color:#0c3640}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.modes button{text-align:left;display:block;padding:12px 14px}
+.modes small{display:block;font:600 14px/1.35 Nunito,sans-serif;margin-top:3px}
+#grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);aspect-ratio:5/4;background:#6b3f28;border:8px solid #8c5736;border-radius:10px;gap:4px;padding:4px;max-width:560px}
+.cell{background:#4d2b1c;border:0;border-radius:4px;box-shadow:none;padding:0;min-height:0}
+.cell.ok{background:#3f8f63}.cell.no{background:#96352c}
+.box{position:absolute;padding:2px;cursor:pointer}
+.box>div{height:100%;border-radius:6px;background:#e9b46c;box-shadow:inset 0 0 0 4px #b97a3f;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#40210f;text-align:center;line-height:1}
+.box img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.box b{font:400 clamp(13px,1.6vw,16px)/1.1 "Lilita One",sans-serif;padding:2px 4px 6px}
+.fogo>div{background:#ff9a62}.gelo>div{background:#a5dfe6}.vento>div{background:#d9e58a}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.it{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:var(--deep);border-radius:10px;padding:8px}
+.it img{width:56px;height:62px;object-fit:contain}
+.it p{font-size:14px;line-height:1.3}.it button{min-height:44px;font-size:15px;padding:4px 12px;margin-top:6px}
+.keys{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 16px;font-size:16px}
+.keys>*{padding:4px 0;border-bottom:1px solid #1d6f70}
+#msg{min-height:1.5em;color:var(--gold)}
+#res .in{max-width:640px;margin-top:12vh}
+#res.on,#pause.on{background:#082830d9}
+#pause .in{max-width:380px;margin-top:16vh}#pause button{width:100%}
+#pb{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:none;font-size:15px;min-height:44px;opacity:.85;margin-top:44px}
+#touch{position:fixed;inset:auto 0 0;height:230px;display:none;pointer-events:none}
+#touch button{position:absolute;width:62px;height:62px;border-radius:50%;padding:0;font-size:14px;pointer-events:auto;touch-action:none;opacity:.88}
+.playing #pb{display:block}.playing.tc #touch{display:block}
+</style></head><body>
+<canvas id="game" aria-label="Arena do jogo"></canvas>
+<button id="pb">Pausar</button>
+<div id="touch"></div>
+
+<section class="scr on" id="title"><h1>Quebra-Feira</h1>
+<p>A feira fecha à meia-noite. Quem ficar de pé leva o melhor ponto da rua.</p>
+<div class="row"><button class="go" data-go="setup">Jogar</button><button data-go="banca">Montar a banca</button><button data-go="ctrl">Controles</button><button class="snd">Som: ligado</button></div></section>
+
+<section class="scr solid" id="setup"><div class="awn"></div><div class="in">
+<div class="row sp"><h2>Escolha a briga</h2><button data-go="title">Voltar</button></div>
+<div><h3>Modo</h3><div class="modes" id="mModes"></div></div>
+<div><h3>Cenário</h3><div class="modes" id="mStages"></div></div>
+<div><h3>Força da máquina</h3><div class="row" id="mDiff"></div></div>
+<div class="row"><button class="go" id="start">Começar</button><button data-go="banca">Mudar a banca</button></div></div></section>
+
+<section class="scr solid" id="banca"><div class="awn"></div><div class="in">
+<div class="row sp"><h2>Monte a sua banca</h2><div class="row"><button class="go" data-go="setup">Pronto</button><button data-go="title">Voltar</button></div></div>
+<p>Escolha um caixote e toque na grade para encaixar. Toque num caixote encaixado para tirar. Tempero só vale para o lutador em que encosta.</p>
+<div class="cols"><div><div class="row" style="margin-bottom:10px" id="who"></div><div id="grid"></div><p id="msg" role="status"></p>
+<div class="row"><button id="rot">Girar</button><button id="rnd">Sortear</button><button id="clr">Esvaziar</button></div></div>
+<div><h3>Lutadores (até 3)</h3><div class="list" id="lF"></div></div></div>
+<div><h3>Ajudantes (até 3)</h3><div class="list" id="lH"></div></div>
+<div><h3>Temperos</h3><div class="list" id="lS"></div></div></div></section>
+
+<section class="scr solid" id="ctrl"><div class="awn"></div><div class="in">
+<div class="row sp"><h2>Controles</h2><button data-go="title">Voltar</button></div>
+<div class="keys" id="keys"></div>
+<div class="cols"><div><h3>Combos</h3><p>Três golpes leves lançam o rival. Pule logo depois e continue no ar. O golpe forte quebra a defesa. Leve que acerta pode emendar em forte ou especial.</p></div>
+<div><h3>Triângulo da feira</h3><p>Fogo vence Gelo, Gelo vence Vento, Vento vence Fogo: 25% a mais de dano.</p></div>
+<div><h3>Sobrevivência</h3><p>Trocar de lutador apanhando custa meia barra de energia e solta um estouro que afasta todo mundo. Cair do cenário tira 35 de vida. Quem fica no banco se recupera devagar.</p></div></div></div></section>
+
+<section class="scr" id="res"><div class="in"><h1 id="rT" style="font-size:56px"></h1><div id="rS"></div><div class="row"><button class="go" id="again">Revanche</button><button data-go="setup">Trocar modo</button><button data-go="title">Início</button></div></div></section>
+<section class="scr" id="pause"><div class="in"><h2>Pausa</h2><button class="go" id="cont">Continuar</button><button id="re2">Recomeçar</button><button class="snd">Som: ligado</button><button data-go="title">Sair para o início</button></div></section>
+<script src="game.js"></script></body></html>
