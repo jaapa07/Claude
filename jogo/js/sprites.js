@@ -18,6 +18,8 @@ class Frames {
 }
 /** chamada uma vez por quadro do jogo: adianta um desenho da fila sem travar a tela */
 export function trabalha() { if (!fila.length || (custo > 9 && ++vez % 3)) return; for (let q; q = fila.shift();) if (!q[0].m.has(q[1])) { q[0].get(q[1]); return; } }
+/** esquece os quadros de quem não está mais em cena */
+export const limpa = ficam => { for (const id in cache) if (!ficam.includes(id)) { for (const t of cache[id].m.values()) t.dispose(); cache[id].m.clear(); } for (let i = fila.length - 1; i >= 0; i--) if (!Object.entries(cache).some(([id, f]) => f === fila[i][0] && ficam.includes(id))) fila.splice(i, 1); };
 export const esvazia = () => { fila.length = 0; };
 export const personFrames = id => cache[id] ||= ilustrado(id) ? Object.assign(new Frames(k => corpo(id, k.replace('~', ''), FX, FY), FW, FH, FX, FY, PXW, razao(id)), { liso: 1 }) : new Frames(k => personArt(id, k), FW, FH, FX, FY, PXW, 1);
 export const monFrames = id => cache[id] ||= temFera(id) ? Object.assign(new Frames(k => corpoFera(id, k), ...medida(id)), { liso: 1 }) : (v => new Frames(k => monArt(v, k === 'x' ? 'h' : k), ...MSIZE[v], MPX[v], MPX[v] / PXW))(MSIZE[id] ? id : MONS[id].boss ? 'guardiao' : 'gotejo');

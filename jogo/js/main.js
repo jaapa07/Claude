@@ -1,6 +1,6 @@
 // Laço principal: entrada, exploração, diálogos, menus, salvamento.
 import * as THREE from 'three';
-import { personFrames, portrait, temCara, trabalha } from './sprites.js';
+import { personFrames, portrait, temCara, trabalha, limpa } from './sprites.js';
 import { folha, ilustrado, corpo, razao } from './estampas.js';
 import { Post, HERO } from './post.js';
 import { Field, Ent } from './world.js';
@@ -54,7 +54,8 @@ const fade = async on => { $('fade').classList.toggle('on', on); await wait(calm
 
 // ---------- mapa ----------
 async function enter(id, at, quiet) {
-  busy = true; if (!quiet) await fade(true); if (id === 'vila' && S.flags.ninguem2 && !S.flags.relume) id = 'vidro'; wipe(field?.scene); puzzle = null; field = new Field(id, S); S.map = id; const deLugar = typeof at === 'string'; if (deLugar) at = field.frente(at); else if (field.def.world || field.ground(...at) === null) at = field.solo(...at); extras(); [S.x, S.z] = at; spawn(at); hideGone(); yaw = field.def.world ? deLugar || id !== 'mundo' ? olhar(at) : (at[1] < -10 && at[0] < 5 ? 1.75 : at[1] > 11 && at[0] > 0 ? -1.2 : at[0] > 0 ? 1.1 : .05) : 0; fieldCam(true); snd.play(field.def.music); $('mini').hidden = !field.def.world; hudField(); safe = 1.5; save(); const p = $('place'); p.textContent = field.def.name; p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); mode = 'field'; await fade(false); busy = false; sinais(); for (const [m, c] of CHEGADAS) if (m === id && !S.flags['s_' + c]) { S.flags['s_' + c] = 1; await talk(c); save(); }
+  busy = true; if (!quiet) await fade(true); for (const g in DEPOIS) if (S.flags[g] && DEPOIS[g].marca) S.flags[DEPOIS[g].marca] = 1; if (id === 'vila' && S.flags.ninguem2 && !S.flags.relume) id = 'vidro'; const final = id === 'vila' && S.flags.mar && !S.flags.c8fim; if (final) S.flags.c8fim = 1; wipe(field?.scene); puzzle = null; field = new Field(id, S); S.map = id; const deLugar = typeof at === 'string'; if (deLugar) at = field.frente(at); else if (field.def.world || field.ground(...at) === null) at = field.solo(...at); extras(); [S.x, S.z] = at; spawn(at); hideGone(); faxina(); yaw = field.def.world ? deLugar || id !== 'mundo' ? olhar(at) : (at[1] < -10 && at[0] < 5 ? 1.75 : at[1] > 11 && at[0] > 0 ? -1.2 : at[0] > 0 ? 1.1 : .05) : 0; fieldCam(true); snd.play(field.def.music); $('mini').hidden = !field.def.world; hudField(); safe = 1.5; save(); const p = $('place'); p.textContent = field.def.name; p.classList.remove('show'); void p.offsetWidth; p.classList.add('show'); mode = 'field'; await fade(false); busy = false; sinais(); for (const [m, c] of CHEGADAS) if (m === id && !S.flags['s_' + c]) { S.flags['s_' + c] = 1; await talk(c); save(); }
+  if (final) { await talk('fim_geral'); save(); creditos(); }
 }
 /** câmera atrás do grupo, com o lugar de onde ele saiu às costas ou ao lado */
 function olhar([x, z]) { const p = field.def.places.reduce((a, b) => Math.hypot(b.x - x, b.z - z) < Math.hypot(a.x - x, a.z - z) ? b : a); return Math.atan2(p.x - x, p.z - z) + (p.kind === 'aldeia' ? 0 : 1.1); }
@@ -66,7 +67,10 @@ function extras() {
 }
 /** sinais de história e de missão em cima das pessoas */
 function sinais() { const e = etapa(S.flags), a = e && ALVO[e.f]; for (const o of field.objs) if (o.t === 'npc' && o.ent) { const d = daPessoa(S, DONO[o.id] || o.id); field.aviso(o.ent, a === o.id && (e.f !== 'gleipnir' || S.flags.ninhada) ? '!' : !d ? null : d[0] === 'nova' ? '!' : d[0] === 'meio' ? null : '?'); } botaoPapo(); }
-const wipe = s => s?.traverse(o => { if (o.isMesh) o.geometry.dispose(); });
+/** libera a memória de vídeo de uma cena que saiu de uso; o que for compartilhado volta sozinho quando precisar */
+const solta = t => { if (t?.isTexture && t.userData.x0 === undefined) t.dispose(); };
+const wipe = s => s?.traverse(o => { if (o.isMesh || o.isPoints) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.isLight) o.shadow?.dispose(); for (const m of [o.material, o.customDepthMaterial].flat()) if (m) { solta(m.map); solta(m.alphaMap); if (m.uniforms) for (const u of Object.values(m.uniforms)) solta(u.value); } });
+const faxina = () => limpa([...IDS, ...field.ents.flatMap(e => [e.who, e.fera])]);
 function person(who, at) { const e = new Ent({ ...at, who }); field.scene.add(e.attachSprite('p', personFrames(who), field.porte, field.def.tint)); field.ents.push(e); return e; }
 function spawn(at) { hero = person(S.lead, { x: at[0], z: at[1] }); hero.y = field.ground(...at) ?? 0; trail = []; for (const k of team()) personFrames(k).aquece(['s', 'd', 'u'].flatMap(v => [0, 1, 2, 3, 4, 5, 6, 7].map(i => `${v}.${i}`))); mates = []; for (const k of team()) if (k !== S.lead) joinMate(k); }
 function joinMate(who) { const q = field.ents.find(e => e.who === who && !mates.includes(e)), m = person(who, { x: q?.x ?? hero.x, y: q?.y ?? hero.y, z: q?.z ?? hero.z }); m.spr.visible = Math.hypot(m.x - hero.x, m.z - hero.z) > .25; mates.push(m); return m; }
@@ -190,7 +194,7 @@ async function fight(e) {
   snd.sfx('enter'); $('swipe').className = 'go'; await wait(calm ? 150 : 520); battle = new Battle({ party: S.party, items: S.items, foes: e.foes, lead: S.lead, bless: { thor: S.flags.norte, isis: S.flags.sol }, theme: field.def.arena || (field.def.world ? (c => c > .3 ? 'norte' : c < -.3 ? 'sol' : 'mundo')(field.climate(hero.x, hero.z)) : 'mundo'), hud: HUD, calm, boss: e.boss || e.fixo, fuga: e.fixo, dif: S.dif, nv: e.nv, furia: S.furia, auto: S.auto, onEnd: b => endFight(b, e, before) });
   document.body.classList.add('fighting'); snd.play(e.boss || e.fixo ? 'chefe' : 'luta'); mode = 'battle'; HUD.label(e.foes.map(f => MONS[f].name).filter((v, i, a) => a.indexOf(v) === i).join(' e ')); $('swipe').className = 'out'; autoBtn(); busy = false; for (const k in hits) hits[k] = 0;
 }
-async function leaveFight() { await fade(true); wipe(battle.scene); battle = null; document.body.classList.remove('fighting'); $('bossbar').hidden = $('combo').hidden = true; snd.play(field.def.music); safe = 2; mode = 'field'; }
+async function leaveFight() { await fade(true); wipe(battle.scene); battle = null; faxina(); document.body.classList.remove('fighting'); $('bossbar').hidden = $('combo').hidden = true; snd.play(field.def.music); safe = 2; mode = 'field'; }
 async function endFight(b, e, before) {
   mode = 'cut';
   S.furia = b.furia; if (b.fled) { await leaveFight(); await fade(false); return; }
@@ -199,16 +203,15 @@ async function endFight(b, e, before) {
   for (const f of e.foes) { if (!S.vistos[f]) avisos.push(`Nova ficha em Criaturas: ${MONS[f].name}.`); S.vistos[f] = (S.vistos[f] || 0) + 1; }
   for (const k of team()) { const p = S.party[k]; p.xp += xp; while (p.xp >= need(p.lv)) { p.xp -= need(p.lv); p.lv++; const s = stats(k, p.lv, p); p.hp = s.hp; p.tp = s.tp; ups[k] = `Subiu para o nível ${p.lv}!`; if (ARTS[k] && p.lv === 3) avisos.push(`${NAMES[k]} aprendeu ${ARTS[k].d.name}!`); if (ARTS[k]) for (const a of Object.values(ARTS2[k])) if (a.lv === p.lv) avisos.push(`${NAMES[k]} aprendeu ${a.name}! Escolha em Menu, Golpes.`); } if (!ups[k]) p.tp = Math.min(stats(k, p.lv, p).tp, p.tp + 8); }
   if (e.nv && (e.boss || Math.random() < (e.forte ? .8 : .22))) { const n = e.boss ? 4 : 1; S.vidro += n; avisos.push(`Encontrou ${n} de vidro vivo.`); } if (Math.random() < .35) { const id = Math.random() < .7 ? 'gelM' : 'gelL'; S.items[id]++; avisos.push(`Encontrou 1 ${ITEMS[id].name}.`); } if (e.gone) S.flags[e.gone] = 1; if (e.fixo && PREMIOS[e.who]) { ganha(S, PREMIOS[e.who]); avisos.push(`Prêmio: ${EQ[PREMIOS[e.who]].nome} (${efeito(EQ[PREMIOS[e.who]])}). Está na sua bolsa.`); } avisos.push(...pagaCacas(S)); if (e.fixo && vencidos(S) === 6) { S.gold += 3000; S.items.gelG += 5; avisos.push('Os seis grandes adversários caíram! Areluz te deve 3000 de ouro e 5 Géis dourados.'); }
-  panel('Vitória', vitoria({ S, team: team(), xp, gold, best: b.best, ups, avisos }), [['Continuar', async () => { shut(); await leaveFight(); if (e.spr) { field.scene.remove(e.spr); field.ents.splice(field.ents.indexOf(e), 1); } await fade(false); if (e.conj) conjunto(e); if (e.boss) await depois(e.gone); if (mode === 'field') { hudField(); sinais(); } save(); }]], null); if (Object.keys(ups).length) snd.sfx('chest');
+  panel('Vitória', vitoria({ S, team: team(), xp, gold, best: b.best, ups, avisos }), [['Continuar', async () => { shut(); busy = true; await leaveFight(); if (e.spr) { field.scene.remove(e.spr); field.ents.splice(field.ents.indexOf(e), 1); } await fade(false); busy = false; if (e.conj) conjunto(e); if (e.boss) await depois(e.gone); if (mode === 'field') { hudField(); sinais(); } save(); }]], null); if (Object.keys(ups).length) snd.sfx('chest');
 }
 
 /** cenas e consequências de vencer um chefe */
 async function depois(g) {
   const D = DEPOIS[g]; if (!D) return; for (const c of D.cenas) await talk(c);
   if (D.mimir) { while (await ask('A fonte de Mímir', 'O preço de um gole é a lembrança do rosto do seu pai.', ['Beber da fonte', 'Hesitar']) !== 0) await say([['mimir', 'Eu espero. Cabeças têm bastante tempo.']]); await talk('mimir_sim'); }
-  if (D.marca) S.flags[D.marca] = 1; if (D.final) S.flags.c8fim = 1; save(); capitulo(D.marca || g);
+  if (D.marca) S.flags[D.marca] = 1; save(); capitulo(D.marca || g);
   if (D.para) await enter(D.para, MAPS[D.para].entry); else if (D.sai) await sair();
-  if (D.final) { await talk('fim_geral'); save(); creditos(); }
 }
 function creditos() { mode = 'menu'; const c = completas(S).length, t = Object.keys(MISSOES).length; panel('Maré de Vidro', `<p class="q">Fim</p><p>O farol gira. A maré sobe e desce. Em algum lugar no fundo, o Mar de Antes está aprendendo a fazer ondas.</p><div class="faixa"><span><small>Tempo</small><b>${hora(S.time)}</b></span><span><small>Nível</small><b>${S.party.teo.lv}</b></span><span><small>Missões</small><b>${c}/${t}</b></span></div><p>Obrigado por jogar. O mundo continua aberto: há missões, caçadas e grandes adversários esperando.</p>`, [['Continuar explorando', back]], back); }
 const autoBtn = () => { const b = $('autob'); b.setAttribute('aria-pressed', !!S.auto); b.textContent = S.auto ? 'Automático' : 'Manual'; };
@@ -275,5 +278,5 @@ folha.then(() => {
 field = new Field('mundo', S); S.flags.fim = 1; 
 for (const id of IDS) { const c = tela(ilustrado(id) ? corpo(id, 'idle', 0, 0) : personArt(id, 'idle')); if (ilustrado(id)) c.style.cssText = `width:${c.width / razao(id)}px;image-rendering:auto`; $('herois').append(c); }; $('load').hidden = true; $('choices').hidden = false; botoesTitulo(); requestAnimationFrame(frame);
 window.claude?.hot?.snapshot?.(() => mode === 'title' ? null : S);
-window.jogo = { get S() { return S; }, get mode() { return mode; }, get battle() { return battle; }, get hero() { return hero; }, get field() { return field; }, enter, fight, held, press, step, recruit, setLead, get info() { return R.info.render; } };
+window.jogo = { get S() { return S; }, get mode() { return mode; }, get battle() { return battle; }, get hero() { return hero; }, get field() { return field; }, enter, fight, held, press, step, recruit, setLead, get info() { return { ...R.info.render, ...R.info.memory }; } };
 });
