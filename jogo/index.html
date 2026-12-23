@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Maré de Vidro</title>
+<meta name="claude:search" content="Jogo de RPG de ação em português, jogável no navegador, no estilo dos JRPGs clássicos de PlayStation 2. A pessoa anda por uma vila em vista diagonal, cruza um mapa-múndi 3D, resolve um enigma num santuário e luta em tempo real de lado, com combos, artes, defesa e um chefe. Personagens em pixel art sobre cenários pintados.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,500;0,800;1,900&family=Grenze+Gotisch:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="Tela do jogo"></canvas>
+<section id="title">
+  <h1>Maré de Vidro</h1>
+  <p>Quando o farol se apaga, o mar sobe.</p>
+  <p id="load">Carregando a ilha…</p>
+  <div id="choices" hidden><button id="cont" hidden>Continuar</button><button id="new">Novo jogo</button></div>
+  <div id="keys"><p class="kb"><b>WASD ou setas</b> andar · <b>J</b> atacar, falar · <b>K</b> arte · <b>L</b> defender · <b>Espaço</b> pular · <b>M</b> menu</p><p class="tc"><b>Direcional</b> para andar. <b>A</b> ataca e fala, <b>Arte</b> gasta TP e muda com a direção.</p></div>
+</section>
+<p id="goal" hidden></p><p id="place"></p><canvas id="mini" width="96" height="96" hidden></canvas>
+<button id="mbtn">Menu</button>
+<p id="hint" hidden></p>
+<div id="bubble" hidden><b id="who"></b><p id="said"></p><span id="more" hidden></span></div>
+<div id="nums" aria-hidden="true"></div><p id="art"></p><p id="combo" hidden><b></b> acertos</p>
+<div id="bossbar" hidden><b></b><span class="bar hp"><i></i></span></div><div id="party"></div>
+<p id="toast" role="status"></p>
+<div id="pad"><div id="stick"><i></i></div><button data-k="j" class="j">Pular</button><button data-k="g" class="g">Defesa</button><button data-k="b" class="b">Arte</button><button data-k="a" class="a">A</button></div>
+<div id="swipe"></div><div id="fade"></div>
+<section id="panel" role="dialog" aria-labelledby="ptitle" hidden><div><header><h2 id="ptitle"></h2><button id="close" aria-label="Fechar">×</button></header><div id="pbody"></div><div id="pacts"></div></div></section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+// Música e efeitos sintetizados na hora (WebAudio). Composições originais.
+let ac, master, music, timer, cur, step = 0, next = 0;
+export let muted = false;
+const f = n => 440 * 2 ** ((n - 69) / 12);
+const _ = 0;
+const SONGS = {
+  vila: { bpm: 96, lead: 'triangle', ch: [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]], mel: [76, _, 72, 74, 76, _, 79, _, 77, _, 76, 74, 72, _, _, _, 71, _, 72, _, 76, _, 74, 72, 74, _, _, 71, 67, _, _, _] },
+  trilha: { bpm: 118, lead: 'triangle', ch: [[50, 57, 65], [48, 55, 64], [46, 53, 62], [57, 61, 64]], mel: [74, _, 77, 81, _, 79, 77, _, 76, _, 79, 84, _, 81, 79, _, 77, _, 74, 70, _, 74, 77, _, 76, 73, 76, _, 81, _, _, _] },
+  santuario: { bpm: 72, lead: 'sine', ch: [[45, 52, 60], [44, 52, 59], [43, 50, 58], [40, 52, 56]], mel: [76, _, _, 72, _, _, 71, _, 75, _, _, 71, _, _, 68, _, 74, _, _, 70, _, 69, 67, _, 68, _, 71, _, 76, _, _, _] },
+  luta: { bpm: 156, lead: 'square', drum: 1, ch: [[45, 52, 57], [41, 48, 57], [43, 50, 59], [40, 47, 56]], mel: [69, _, 72, 76, _, 74, 72, 71, 72, _, 69, 65, _, 69, 72, _, 74, _, 71, 67, _, 71, 74, 79, 76, _, 75, 76, _, 80, 83, _] },
+  chefe: { bpm: 172, lead: 'sawtooth', drum: 1, ch: [[40, 47, 55], [41, 48, 57], [40, 47, 55], [39, 46, 54]], mel: [76, 75, 76, _, 71, _, 67, _, 77, 76, 77, _, 72, _, 69, _, 76, 75, 76, _, 79, _, 83, _, 82, _, 78, _, 75, 78, 82, _] },
+};
+export function start() {
+  if (ac) { ac.resume(); return; }
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
+  master = ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination); music = ac.createGain(); music.gain.value = .5; music.connect(master);
+  timer = setInterval(tick, 60);
+}
+export function mute(v) { muted = v; if (master) master.gain.value = v ? 0 : .5; }
+export function play(n) { if (cur !== n) { cur = n; step = 0; if (ac) next = ac.currentTime + .1; } }
+function note(n, t, d, type, g, out = music) { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = f(n); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + .015); a.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(a).connect(out); o.start(t); o.stop(t + d + .02); }
+let nb; function noise(t, d, g, hz, out = music, type = 'highpass') { if (!nb) { nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const b = nb.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; } const s = ac.createBufferSource(), a = ac.createGain(), q = ac.createBiquadFilter(); s.buffer = nb; s.loop = true; q.type = type; q.frequency.value = hz; a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(q).connect(a).connect(out); s.start(t); s.stop(t + d); }
+function tick() {
+  const s = SONGS[cur]; if (!s || document.hidden) return; const dt = 60 / s.bpm / 2;
+  if (next < ac.currentTime) next = ac.currentTime + .05;
+  while (next < ac.currentTime + .2) {
+    const i = step % 32, bar = step / 8 | 0, c = s.ch[bar % 4], m = s.mel[i], var2 = (step / 32 | 0) % 2;
+    if (m) note(m - (var2 ? 0 : 0), next, dt * 2.4, s.lead, s.lead === 'sine' || s.lead === 'triangle' ? .2 : .055);
+    if (var2 && m && i % 4 === 0) note(m - 5, next, dt * 2, 'sine', .08);
+    note(c[i % 3] + 12, next, dt * 1.5, 'triangle', .07);
+    if (i % 4 === 0) note(c[0] - 12, next, dt * 3.5, 'triangle', .24); else if (s.drum && i % 2 === 0) note(c[0] - 12, next, dt, 'triangle', .16);
+    if (s.drum) { if (i % 4 === 0) { noise(next, .09, .3, 160, music, 'lowpass'); } if (i % 8 === 4) noise(next, .13, .14, 1800); noise(next, .03, .045, 7000); }
+    step++; next += dt;
+  }
+}
+const sweep = (a, b, d, type, g) => { const t = ac.currentTime, o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + d); v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(v).connect(master); o.start(t); o.stop(t + d); };
+const seq = (ns, d, g = .16, ty = 'triangle') => ns.forEach((n, i) => note(n, ac.currentTime + i * d, d * 3, ty, g, master));
+const FX = {
+  swing: () => noise(ac.currentTime, .1, .14, 2200, master, 'bandpass'), hit: () => { noise(ac.currentTime, .12, .4, 900, master, 'lowpass'); sweep(240, 70, .12, 'square', .12); }, block: () => sweep(900, 500, .08, 'square', .08),
+  jump: () => sweep(260, 520, .14, 'triangle', .16), art: () => sweep(300, 1200, .25, 'sawtooth', .07), heal: () => seq([72, 76, 79, 84], .07), boom: () => { noise(ac.currentTime, .5, .5, 300, master, 'lowpass'); sweep(120, 35, .4, 'sine', .4); },
+  talk: () => note(79 + Math.random() * 3, ac.currentTime, .04, 'square', .02, master), ok: () => seq([76, 83], .05, .1), no: () => sweep(200, 120, .15, 'square', .08), chest: () => seq([67, 71, 74, 79, 83], .08), enter: () => { sweep(180, 1400, .4, 'sawtooth', .09); noise(ac.currentTime, .4, .16, 1500, master); },
+  win: () => seq([67, 67, 67, 72, 71, 72, 76, 79], .13, .18), fire: () => { noise(ac.currentTime, .5, .25, 700, master, 'bandpass'); seq([64, 71, 76], .09, .1); }, lose: () => seq([64, 62, 59, 52], .24), zap: () => sweep(1800, 200, .18, 'sawtooth', .08),
+};
+export function sfx(n) { if (ac && !muted) try { FX[n](); } catch { } }
