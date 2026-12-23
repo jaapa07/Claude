@@ -27,7 +27,7 @@ roda = zoom · P = painel de desempenho.
 |---|---|
 | `main.tscn` + `scripts/main.gd` | orquestra mundo, jogador, câmera, magias, HUD, sol e partículas ambientes |
 | `scripts/mundo.gd` | carrega `assets/mundo/` (GLB do cenário, alturas, vegetação em MultiMesh, colisores) |
-| `scripts/jogador.gd` | mago (CharacterBody3D): movimento, pulo, animação procedural, piscar, dano/derrota, XP/nível |
+| `scripts/jogador.gd` | mago (CharacterBody3D): movimento, pulo, esqueleto de 9 ossos animado por código (modelo `assets/kit/mago.glb`, gerado por `tools/rig_mago.py`), dano/derrota, XP/nível |
 | `scripts/magias.gd` | magias dos 4 elementos, linhagens, Tríades, escudo, mira e marcador de alvo |
 | `scripts/inimigos.gd`, `inimigo.gd`, `formas.gd` | acampamentos, comportamento e corpo das criaturas (malhas feitas em código) |
 | `scripts/som.gd` + `assets/sons/` | efeitos e as duas músicas (gerados por `../tools/gerar_sons.py`); a de combate entra sozinha |
