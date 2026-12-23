@@ -26,3 +26,5 @@ Tudo é original. Vozes: Chatterbox feminina e masculina (livres para monetizar)
 | 7 | O Último Chulé | Rei e todos os outros | o chulé coletivo; o Fungo vira nariz |
 
 **Arquivos:** `roteiros.py` (falas), `trilha.py` (música e efeitos), `../heroi/chulib.js` (desenhos e cenários), `../heroi/chuN/` (cada filme).
+
+**Abertura:** `capa.js` e `capa.sh` fazem os 3 s animados com a capa e juntam com o episódio em `chuN/chule_ep0N.mp4`. O quadro 0 já é a capa.

@@ -230,11 +230,11 @@ fungo|Eu sou um cogumelo, meu amigo. Eu consigo virar qualquer coisa. Uma _vez_.
 rei|Isto é… pão? Isto é chuva? Isto é… *flor*?
 narradora|O Rei dos Monstros chorou. E, depois, olhou para o *Juca*.
 rei|E o seu? Eu esperei a vida inteira. *Mostra*.
-juca|Tem certeza?|.4
+juca|O senhor tem certeza?|.4
 narradora|E ele tirou a *meia*.|1.8
 rei|É a pior coisa do mundo. *Obrigado*.|.7
 narradora|E o último monstro caiu. *Sorrindo*.|.5
-narradora|A cidade mudou de nome. Agora, é a Vila *Chulé*. O turismo acabou.
+narradora|A cidade trocou de *nome*. Agora, ela se chama Vila do *Chulé*. O turismo acabou.
 prefeito|Mas o aluguel está _ótimo_!
 vo|Juca! Tira o sapato! Aqui *dentro*. Comigo.|.5
 bia|E o _Fungo_?|.9

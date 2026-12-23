@@ -1,0 +1,544 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.75
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "velho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "lixa": {
+   "ref": null,
+   "pitch": 1.0,
+   "ex": 0.45
+  },
+  "rei": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.64,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A cidade tinha uma hora de vida. O rei pediu sobremesa primeiro.",
+   "key": {
+    "sobremesa": "yellow"
+   },
+   "must": [
+    "sobremesa",
+    "primeiro"
+   ],
+   "say": "A cidade tinha uma hora de vida. O rei pediu sobremesa primeiro."
+  },
+  {
+   "voice": "juca",
+   "text": "A culpa é minha. Eu só queria ser normal.",
+   "key": {
+    "normal": "red"
+   },
+   "must": [
+    "queria",
+    "normal"
+   ],
+   "say": "A culpa é minha. Eu só queria ser normal."
+  },
+  {
+   "voice": "bia",
+   "text": "A gente precisa do seu chulé de volta! Quanto tempo demora?",
+   "key": {},
+   "must": [
+    "precisa",
+    "demora"
+   ],
+   "say": "A gente precisa do seu chulé de volta! Quanto tempo demora?"
+  },
+  {
+   "voice": "juca",
+   "text": "Uns dez anos.",
+   "key": {
+    "anos": "red"
+   },
+   "must": [
+    "anos"
+   ],
+   "say": "Uns dez anos."
+  },
+  {
+   "voice": "fungo",
+   "text": "Com um bom sócio… dá para fazer em dez minutos!",
+   "key": {
+    "minutos": "yellow"
+   },
+   "must": [
+    "fazer",
+    "minutos"
+   ],
+   "say": "Com um bom sócio... dá para fazer em dez minutos!"
+  },
+  {
+   "voice": "juca",
+   "text": "Fungo! Você está vivo!",
+   "key": {
+    "vivo": "yellow"
+   },
+   "must": [
+    "fungo",
+    "vivo"
+   ],
+   "say": "Fungo! Você está vivo!"
+  },
+  {
+   "voice": "fungo",
+   "text": "Fui parar lá no esgoto. Foram as melhores férias da minha vida.",
+   "key": {
+    "férias": "yellow"
+   },
+   "must": [
+    "melhores",
+    "férias"
+   ],
+   "say": "Fui parar lá no esgoto. Foram as melhores férias da minha vida."
+  },
+  {
+   "voice": "fungo",
+   "text": "Mas eu preciso de ajuda. Eu preciso de pés. De muitos pés.",
+   "key": {
+    "pés": "yellow"
+   },
+   "must": [
+    "preciso",
+    "preciso"
+   ],
+   "say": "Mas eu preciso de ajuda. Eu preciso de pés. De muitos pés."
+  },
+  {
+   "voice": "bia",
+   "text": "Mas aqui só tem gente cheirosa.",
+   "key": {
+    "cheirosa": "red"
+   },
+   "must": [
+    "gente",
+    "cheirosa"
+   ],
+   "say": "Mas aqui só tem gente cheirosa."
+  },
+  {
+   "voice": "vo",
+   "text": "Ah, é? Faz quarenta anos que eu escondo isto aqui.",
+   "key": {
+    "isto": "yellow"
+   },
+   "must": [
+    "quarenta",
+    "escondo"
+   ],
+   "say": "Ah, é? Faz quarenta anos que eu escondo isto aqui."
+  },
+  {
+   "voice": "juca",
+   "text": "A senhora também, vó?",
+   "key": {
+    "também": "red"
+   },
+   "must": [
+    "senhora",
+    "também"
+   ],
+   "say": "A senhora também, vó?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, um por um, todo mundo olhou para o próprio sapato.",
+   "key": {
+    "sapato": "yellow"
+   },
+   "must": [
+    "próprio",
+    "sapato"
+   ],
+   "say": "E, um por um, todo mundo olhou para o próprio sapato.",
+   "pause": 0.4
+  },
+  {
+   "voice": "velho",
+   "text": "O meu é de família.",
+   "key": {
+    "família": "red"
+   },
+   "must": [
+    "família"
+   ],
+   "say": "O meu é de família."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Eu passo perfume na meia. Desde criança.",
+   "key": {
+    "meia": "yellow"
+   },
+   "must": [
+    "perfume",
+    "criança"
+   ],
+   "say": "Eu passo perfume na meia. Desde criança."
+  },
+  {
+   "voice": "narradora",
+   "text": "A Vila Cheirosa inteira tinha chulé. Foi por isso que inventaram o perfume.",
+   "key": {
+    "perfume": "yellow"
+   },
+   "must": [
+    "cheirosa",
+    "inventaram"
+   ],
+   "say": "A Vila Cheirosa inteira tinha chulé. Foi por isso que inventaram o perfume."
+  },
+  {
+   "voice": "juca",
+   "text": "E vocês trancaram o meu pé?",
+   "key": {
+    "meu": "red"
+   },
+   "must": [
+    "vocês",
+    "trancaram"
+   ],
+   "say": "E vocês trancaram o meu pé?"
+  },
+  {
+   "voice": "prefeito",
+   "text": "É que o seu era… sincero.",
+   "key": {
+    "sincero": "yellow"
+   },
+   "must": [
+    "sincero"
+   ],
+   "say": "É que o seu era... sincero.",
+   "pause": 0.4
+  },
+  {
+   "voice": "juca",
+   "text": "No três, todo mundo tira o sapato. Um… dois…",
+   "key": {
+    "sapato": "yellow"
+   },
+   "must": [
+    "mundo",
+    "sapato"
+   ],
+   "say": "No três, todo mundo tira o sapato. Um... dois..."
+  },
+  {
+   "voice": "juca",
+   "text": "Chulé… coletivo!",
+   "key": {
+    "coletivo": "yellow"
+   },
+   "must": [
+    "chulé",
+    "coletivo"
+   ],
+   "say": "Chulé... coletivo!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi horrível. Foi lindo. O céu pediu licença.",
+   "key": {
+    "lindo": "yellow"
+   },
+   "must": [
+    "horrível",
+    "licença"
+   ],
+   "say": "Foi horrível. Foi lindo. O céu pediu licença."
+  },
+  {
+   "voice": "narradora",
+   "text": "Os ogros caíram. Os vampiros viraram pó. O bicho que era só joelho… ajoelhou.",
+   "key": {
+    "ajoelhou": "yellow"
+   },
+   "must": [
+    "vampiros",
+    "ajoelhou"
+   ],
+   "say": "Os ogros caíram. Os vampiros viraram pó. O bicho que era só joelho... ajoelhou."
+  },
+  {
+   "voice": "lixa",
+   "text": "A minha pele! Eu tinha acabado de limpar!",
+   "key": {
+    "limpar": "red"
+   },
+   "must": [
+    "acabado",
+    "limpar"
+   ],
+   "say": "A minha pele! Eu tinha acabado de limpar!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Acabaram todos os monstros. Menos um.",
+   "key": {
+    "um": "yellow"
+   },
+   "must": [
+    "acabaram",
+    "monstros"
+   ],
+   "say": "Acabaram todos os monstros. Menos um.",
+   "pause": 0.4
+  },
+  {
+   "voice": "rei",
+   "text": "Muito bonito. Mas eu nasci sem nariz.",
+   "key": {
+    "nariz": "red"
+   },
+   "must": [
+    "bonito",
+    "nariz"
+   ],
+   "say": "Muito bonito. Mas eu nasci sem nariz."
+  },
+  {
+   "voice": "bia",
+   "text": "Você nunca sentiu cheiro? De nada? Eu também não.",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "cheiro",
+    "também"
+   ],
+   "say": "Você nunca sentiu cheiro? De nada? Eu também não."
+  },
+  {
+   "voice": "rei",
+   "text": "Nem de flor. Nem de bolo. As pessoas fecham os olhos e sorriem… e eu nunca soube por quê.",
+   "key": {
+    "por": "red",
+    "quê": "red"
+   },
+   "must": [
+    "pessoas",
+    "sorriem"
+   ],
+   "say": "Nem de flor. Nem de bolo. As pessoas fecham os olhos e sorriem... e eu nunca soube por quê.",
+   "pause": 0.5
+  },
+  {
+   "voice": "juca",
+   "text": "Fungo… você consegue virar um nariz?",
+   "key": {
+    "nariz": "yellow"
+   },
+   "must": [
+    "consegue",
+    "nariz"
+   ],
+   "say": "Fungo... você consegue virar um nariz?"
+  },
+  {
+   "voice": "fungo",
+   "text": "Eu sou um cogumelo, meu amigo. Eu consigo virar qualquer coisa. Uma vez.",
+   "key": {
+    "vez": "red"
+   },
+   "must": [
+    "cogumelo",
+    "qualquer"
+   ],
+   "say": "Eu sou um cogumelo, meu amigo. Eu consigo virar qualquer coisa. Uma vez.",
+   "pause": 0.8
+  },
+  {
+   "voice": "rei",
+   "text": "Isto é… pão? Isto é chuva? Isto é… flor?",
+   "key": {
+    "flor": "yellow"
+   },
+   "must": [
+    "chuva",
+    "flor"
+   ],
+   "say": "Isto é... pão? Isto é chuva? Isto é... flor?"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Rei dos Monstros chorou. E, depois, olhou para o Juca.",
+   "key": {
+    "Juca": "yellow"
+   },
+   "must": [
+    "monstros",
+    "depois"
+   ],
+   "say": "O Rei dos Monstros chorou. E, depois, olhou para o Juca."
+  },
+  {
+   "voice": "rei",
+   "text": "E o seu? Eu esperei a vida inteira. Mostra.",
+   "key": {
+    "Mostra": "yellow"
+   },
+   "must": [
+    "esperei",
+    "inteira"
+   ],
+   "say": "E o seu? Eu esperei a vida inteira. Mostra."
+  },
+  {
+   "voice": "juca",
+   "text": "O senhor tem certeza?",
+   "key": {},
+   "must": [
+    "senhor",
+    "certeza"
+   ],
+   "say": "O senhor tem certeza?",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele tirou a meia.",
+   "key": {
+    "meia": "yellow"
+   },
+   "must": [
+    "tirou",
+    "meia"
+   ],
+   "say": "E ele tirou a meia.",
+   "pause": 1.8
+  },
+  {
+   "voice": "rei",
+   "text": "É a pior coisa do mundo. Obrigado.",
+   "key": {
+    "Obrigado": "yellow"
+   },
+   "must": [
+    "mundo",
+    "obrigado"
+   ],
+   "say": "É a pior coisa do mundo. Obrigado.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "E o último monstro caiu. Sorrindo.",
+   "key": {
+    "Sorrindo": "yellow"
+   },
+   "must": [
+    "monstro",
+    "sorrindo"
+   ],
+   "say": "E o último monstro caiu. Sorrindo.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "A cidade trocou de nome. Agora, ela se chama Vila do Chulé. O turismo acabou.",
+   "key": {
+    "nome": "yellow",
+    "Chulé": "yellow"
+   },
+   "must": [
+    "turismo",
+    "acabou"
+   ],
+   "say": "A cidade trocou de nome. Agora, ela se chama Vila do Chulé. O turismo acabou."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Mas o aluguel está ótimo!",
+   "key": {
+    "ótimo": "red"
+   },
+   "must": [
+    "aluguel",
+    "ótimo"
+   ],
+   "say": "Mas o aluguel está ótimo!"
+  },
+  {
+   "voice": "vo",
+   "text": "Juca! Tira o sapato! Aqui dentro. Comigo.",
+   "key": {
+    "dentro": "yellow"
+   },
+   "must": [
+    "dentro",
+    "comigo"
+   ],
+   "say": "Juca! Tira o sapato! Aqui dentro. Comigo.",
+   "pause": 0.5
+  },
+  {
+   "voice": "bia",
+   "text": "E o Fungo?",
+   "key": {
+    "Fungo": "red"
+   },
+   "must": [
+    "fungo"
+   ],
+   "say": "E o Fungo?",
+   "pause": 0.9
+  },
+  {
+   "voice": "fungo",
+   "text": "Ei! Quem foi que mexeu no meu dedão?",
+   "key": {
+    "dedão": "yellow"
+   },
+   "must": [
+    "mexeu",
+    "dedão"
+   ],
+   "say": "Ei! Quem foi que mexeu no meu dedão?",
+   "pause": 0.8
+  }
+ ]
+}
