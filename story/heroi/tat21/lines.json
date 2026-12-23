@@ -311,16 +311,16 @@
   },
   {
    "voice": "narradora",
-   "text": "E o novo Bento puxou uma pontinha do chefe. E o chefe… descolou.",
+   "text": "E a cópia puxou uma pontinha do chefe. E o chefe… descolou.",
    "key": {
     "descolou": "yellow"
    },
    "must": [
-    "novo",
+    "cópia",
     "puxou",
     "chefe"
    ],
-   "say": "E o novo Bento puxou uma pontinha do chefe. E o chefe... descolou."
+   "say": "E a cópia puxou uma pontinha do chefe. E o chefe... descolou."
   },
   {
    "voice": "bento",

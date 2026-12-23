@@ -658,7 +658,7 @@ nina|Me dá a sua mão. É só uma *galinha*.|sua mão galinha||.6
 bento2|Ai. Isso… *doeu*.|isso doeu
 bento2|Doeu de verdade. Que… *legal*.|doeu verdade legal
 max|O meu produto está _chorando_! Isso não tem conserto!|produto chorando conserto
-narradora|E o novo Bento puxou uma pontinha do chefe. E o chefe… *descolou*.|novo puxou chefe
+narradora|E a cópia puxou uma pontinha do chefe. E o chefe… *descolou*.|cópia puxou chefe
 bento|Você também é um adesivo.|você também adesivo
 max|Eu era só a _embalagem_. Venderam o desenho. E eu fiquei… sorrindo.|embalagem venderam desenho fiquei
 max|Se eu parar de vender, eu fico em _branco_.|parar vender fico branco
