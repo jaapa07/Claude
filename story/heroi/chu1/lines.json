@@ -1,0 +1,468 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.75
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "ogro": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.68,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Esta é a Vila Cheirosa. A cidade mais perfumada do mundo.",
+   "key": {
+    "perfumada": "yellow"
+   },
+   "must": [
+    "cheirosa",
+    "perfumada"
+   ],
+   "say": "Esta é a Vila Cheirosa. A cidade mais perfumada do mundo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aqui, até o lixo usa perfume.",
+   "key": {
+    "perfume": "yellow"
+   },
+   "must": [
+    "lixo",
+    "perfume"
+   ],
+   "say": "Aqui, até o lixo usa perfume."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Cidadãos! Faz dez anos que nenhum monstro pisa aqui! E tudo isso graças a mim!",
+   "key": {
+    "monstro": "red",
+    "mim": "yellow"
+   },
+   "must": [
+    "cidadãos",
+    "monstro"
+   ],
+   "say": "Cidadãos! Faz dez anos que nenhum monstro pisa aqui! E tudo isso graças a mim!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O verdadeiro motivo mora no fim da rua. E tem dois pés.",
+   "key": {
+    "pés": "yellow"
+   },
+   "must": [
+    "verdadeiro",
+    "motivo"
+   ],
+   "say": "O verdadeiro motivo mora no fim da rua. E tem dois pés."
+  },
+  {
+   "voice": "vo",
+   "text": "Juca! Tira o sapato lá fora! A planta nova acabou de morrer!",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "acabou",
+    "morrer"
+   ],
+   "say": "Juca! Tira o sapato lá fora! A planta nova acabou de morrer!"
+  },
+  {
+   "voice": "juca",
+   "text": "Mas ela era de plástico, vó!",
+   "key": {
+    "plástico": "yellow"
+   },
+   "must": [
+    "plástico"
+   ],
+   "say": "Mas ela era de plástico, vó!"
+  },
+  {
+   "voice": "vo",
+   "text": "Eu sei! É por isso que eu estou preocupada!",
+   "key": {
+    "preocupada": "red"
+   },
+   "must": [
+    "estou",
+    "preocupada"
+   ],
+   "say": "Eu sei! É por isso que eu estou preocupada!",
+   "pause": 0.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Juca é educado, é carinhoso… e tem o pior chulé da história.",
+   "key": {
+    "chulé": "yellow"
+   },
+   "must": [
+    "carinhoso",
+    "história"
+   ],
+   "say": "Juca é educado, é carinhoso... e tem o pior chulé da história."
+  },
+  {
+   "voice": "fungo",
+   "text": "Pior, não! O mais premiado!",
+   "key": {
+    "premiado": "yellow"
+   },
+   "must": [
+    "mais",
+    "premiado"
+   ],
+   "say": "Pior, não! O mais premiado!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E este aqui é o Fungo! Ele mora no pé do Juca. Entre o dedão e o vizinho.",
+   "key": {
+    "dedão": "yellow"
+   },
+   "must": [
+    "dedão",
+    "vizinho"
+   ],
+   "say": "E este aqui é o Fungo! Ele mora no pé do Juca. Entre o dedão e o vizinho."
+  },
+  {
+   "voice": "fungo",
+   "text": "Eu não pago aluguel. Mas a vista é horrível.",
+   "key": {
+    "horrível": "red"
+   },
+   "must": [
+    "aluguel",
+    "horrível"
+   ],
+   "say": "Eu não pago aluguel. Mas a vista é horrível."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Juca, a cidade ama você. De longe. Por isso, você vai usar isto aqui.",
+   "key": {
+    "longe": "red"
+   },
+   "must": [
+    "cidade",
+    "longe"
+   ],
+   "say": "Juca, a cidade ama você. De longe. Por isso, você vai usar isto aqui."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era uma bota de ferro. Com três cadeados.",
+   "key": {
+    "ferro": "yellow"
+   },
+   "must": [
+    "ferro",
+    "cadeados"
+   ],
+   "say": "Era uma bota de ferro. Com três cadeados.",
+   "pause": 0.3
+  },
+  {
+   "voice": "juca",
+   "text": "E quando é que eu posso tirar?",
+   "key": {},
+   "must": [
+    "quando",
+    "tirar"
+   ],
+   "say": "E quando é que eu posso tirar?"
+  },
+  {
+   "voice": "prefeito",
+   "text": "Quando você mudar de cidade!",
+   "key": {
+    "cidade": "red"
+   },
+   "must": [
+    "quando",
+    "cidade"
+   ],
+   "say": "Quando você mudar de cidade!"
+  },
+  {
+   "voice": "bia",
+   "text": "Eu achei que combinou com você.",
+   "key": {},
+   "must": [
+    "achei",
+    "combinou"
+   ],
+   "say": "Eu achei que combinou com você."
+  },
+  {
+   "voice": "narradora",
+   "text": "Bia é a única amiga dele. Ela nasceu sem sentir cheiro. Que sorte.",
+   "key": {
+    "cheiro": "yellow"
+   },
+   "must": [
+    "sentir",
+    "cheiro"
+   ],
+   "say": "Bia é a única amiga dele. Ela nasceu sem sentir cheiro. Que sorte."
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela noite, pela primeira vez em dez anos, a cidade ficou sem chulé.",
+   "key": {
+    "chulé": "yellow"
+   },
+   "must": [
+    "naquela",
+    "primeira"
+   ],
+   "say": "Naquela noite, pela primeira vez em dez anos, a cidade ficou sem chulé.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "E alguma coisa, na floresta… respirou fundo.",
+   "key": {
+    "fundo": "red"
+   },
+   "must": [
+    "floresta",
+    "respirou"
+   ],
+   "say": "E alguma coisa, na floresta... respirou fundo."
+  },
+  {
+   "voice": "ogro",
+   "text": "Que cheirinho bom… de gente!",
+   "key": {
+    "gente": "yellow"
+   },
+   "must": [
+    "cheirinho",
+    "gente"
+   ],
+   "say": "Que cheirinho bom... de gente!"
+  },
+  {
+   "voice": "prefeito",
+   "text": "Um monstro! Salvem as crianças! E, antes delas, o prefeito!",
+   "key": {
+    "prefeito": "red"
+   },
+   "must": [
+    "crianças",
+    "prefeito"
+   ],
+   "say": "Um monstro! Salvem as crianças! E, antes delas, o prefeito!"
+  },
+  {
+   "voice": "ogro",
+   "text": "Eu vou comer todo mundo! Em ordem alfabética!",
+   "key": {
+    "alfabética": "yellow"
+   },
+   "must": [
+    "ordem",
+    "alfabética"
+   ],
+   "say": "Eu vou comer todo mundo! Em ordem alfabética!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O exército atacou com tudo o que tinha. Perfume.",
+   "key": {
+    "Perfume": "yellow"
+   },
+   "must": [
+    "exército",
+    "perfume"
+   ],
+   "say": "O exército atacou com tudo o que tinha. Perfume."
+  },
+  {
+   "voice": "ogro",
+   "text": "Hum… Já vem temperado!",
+   "key": {
+    "temperado": "yellow"
+   },
+   "must": [
+    "temperado"
+   ],
+   "say": "Hum... Já vem temperado!"
+  },
+  {
+   "voice": "juca",
+   "text": "Ei, feioso! Solta a minha avó!",
+   "key": {
+    "avó": "red"
+   },
+   "must": [
+    "feioso",
+    "minha"
+   ],
+   "say": "Ei, feioso! Solta a minha avó!"
+  },
+  {
+   "voice": "ogro",
+   "text": "Olha só! Um lanchinho… na embalagem!",
+   "key": {
+    "embalagem": "yellow"
+   },
+   "must": [
+    "lanchinho",
+    "embalagem"
+   ],
+   "say": "Olha só! Um lanchinho... na embalagem!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele mordeu a bota. Um cadeado. Dois cadeados. Três.",
+   "key": {
+    "Três": "red"
+   },
+   "must": [
+    "cadeado",
+    "cadeados"
+   ],
+   "say": "E ele mordeu a bota. Um cadeado. Dois cadeados. Três.",
+   "pause": 0.6
+  },
+  {
+   "voice": "fungo",
+   "text": "Bom dia, freguês.",
+   "key": {
+    "freguês": "yellow"
+   },
+   "must": [
+    "freguês"
+   ],
+   "say": "Bom dia, freguês."
+  },
+  {
+   "voice": "juca",
+   "text": "Chulé… supremo!",
+   "key": {
+    "supremo": "yellow"
+   },
+   "must": [
+    "chulé",
+    "supremo"
+   ],
+   "say": "Chulé... supremo!",
+   "pause": 1.9
+  },
+  {
+   "voice": "ogro",
+   "text": "Mamãe? Eu estou vendo uma luz.",
+   "key": {
+    "luz": "yellow"
+   },
+   "must": [
+    "estou",
+    "vendo"
+   ],
+   "say": "Mamãe? Eu estou vendo uma luz.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "O ogro caiu. As árvores também. E um passarinho que não tinha nada com isso.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "árvores",
+    "passarinho"
+   ],
+   "say": "O ogro caiu. As árvores também. E um passarinho que não tinha nada com isso."
+  },
+  {
+   "voice": "prefeito",
+   "text": "O Juca é um herói! Não, não precisa chegar perto! Parabéns!",
+   "key": {
+    "perto": "red"
+   },
+   "must": [
+    "precisa",
+    "parabéns"
+   ],
+   "say": "O Juca é um herói! Não, não precisa chegar perto! Parabéns!"
+  },
+  {
+   "voice": "bia",
+   "text": "Juca… e os outros?",
+   "key": {
+    "outros": "yellow"
+   },
+   "must": [
+    "juca",
+    "outros"
+   ],
+   "say": "Juca... e os outros?"
+  },
+  {
+   "voice": "juca",
+   "text": "Que outros?",
+   "key": {
+    "outros": "red"
+   },
+   "must": [
+    "outros"
+   ],
+   "say": "Que outros?",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Na floresta, mais olhos se abriram. E todos estavam com fome.",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "floresta",
+    "estavam"
+   ],
+   "say": "Na floresta, mais olhos se abriram. E todos estavam com fome.",
+   "pause": 0.8
+  }
+ ]
+}
