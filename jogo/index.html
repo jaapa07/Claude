@@ -20,19 +20,20 @@
   <h1>Maré de Vidro</h1>
   <p>Quando o farol se apaga, o mar sobe.</p>
   <p id="load">Carregando a ilha…</p>
-  <p id="resumo"></p><div id="choices" hidden><button id="cont" hidden>Continuar</button><button id="new">Novo jogo</button></div>
-  <div id="keys"><p class="kb"><b>WASD ou setas</b> andar · <b>J</b> atacar, falar · <b>K</b> arte · <b>L</b> defender · <b>Espaço</b> pular · <b>M</b> menu</p><p class="tc"><b>Direcional</b> para andar. O <b>botão amarelo</b> ataca e fala. <b>Arte</b> gasta TP e muda com a direção.</p></div>
+  <p id="resumo"></p><div id="choices" hidden><button id="cont" hidden>Continuar</button><button id="new">Novo jogo</button><button id="salvosb" hidden>Jogos salvos</button></div>
+  <div id="keys"><p class="kb"><b>WASD ou setas</b> andar · <b>J</b> atacar, falar · <b>K</b> arte · <b>L</b> defender e esquivar · <b>Espaço</b> pular · <b>M</b> menu</p><p class="tc"><b>Direcional</b> para andar. O <b>botão amarelo</b> ataca e fala. <b>Arte</b> gasta TP e muda com a direção.</p></div>
 <div id="herois" aria-hidden="true"></div></section>
 <p id="goal" hidden></p><p id="place"></p><canvas id="mini" width="192" height="192" hidden></canvas>
+<div id="faixas"></div><div id="escuro"></div><div id="breu" hidden></div><button id="vidas" hidden aria-label="Vida do grupo. Abrir a cozinha"></button><button id="pular">Pular cena</button>
 <button id="mbtn">Menu</button>
 <p id="hint" hidden></p>
 <div id="bubble" hidden><span id="face"></span><b id="who"></b><p id="said"></p><span id="more" hidden></span></div>
 <div id="nums" aria-hidden="true"></div><p id="art"></p><p id="combo" hidden><b></b> acertos</p>
-<div id="bossbar" hidden><b></b><span class="bar hp"><i></i></span></div><div id="party"></div><div id="rapido"></div>
+<div id="alvo" hidden><b></b><span class="bar hp"><i></i></span></div><div id="bossbar" hidden><b></b><span class="bar hp"><i></i></span></div><div id="party"></div><div id="rapido"></div>
 <p id="toast" role="status"></p>
 <div id="pad"><div id="stick"><i></i></div><button data-k="j" class="j">Pular</button><button data-k="g" class="g">Defesa</button><button data-k="b" class="b">Arte</button><button data-k="a" class="a" aria-label="Ação">A</button></div>
 <button id="papo" hidden><b>…</b><span></span></button><p id="cap"></p><div id="corte" aria-hidden="true"></div><button id="furia" data-k="s" aria-label="Golpe supremo"><i></i><span>Fúria</span></button><button id="autob" aria-pressed="false">Manual</button>
-<div id="swipe"></div><div id="fade"></div>
+<div id="clarao"></div><div id="swipe"></div><div id="fade"></div>
 <section id="panel" role="dialog" aria-labelledby="ptitle" hidden><div><span id="bandeira" aria-hidden="true"><i id="emblema"></i></span><header><h2 id="ptitle"></h2><p id="psub"></p><button id="close" aria-label="Fechar">×</button></header><div id="ptabs" role="tablist" hidden></div><div id="pbody"></div><div id="pacts"></div></div></section>
 <script type="module" src="js/main.js"></script>
 </body>

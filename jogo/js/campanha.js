@@ -10,8 +10,8 @@ Object.assign(NAMES, { gata: 'Gata cinzenta', mimir: 'Mímir', fenrir: 'Fenrir',
 const chefe = (name, arte, hp, atk, h, sup, c, mais = {}) => ({ name, arte, ...BICHO(hp, atk, 15, 1.6, 420, 420, 3.3, .75, h, 'boss', { boss: 1, sup, c, ...mais }) });
 Object.assign(MONS, {
   fornalha: chefe('Gertrudes, a Fornalha Viva', 'igneo', 7600, 78, 3.3, 'Pão Queimado', '#ff8a3c', { golpes: ['laser'] }),
-  espirito: chefe('Lume Ancião', 'lume', 4200, 70, 2.5, 'Chuva de Bolhas', '#6fd8ff', { golpes: ['laser'] }),
-  ninhada: chefe('Mãe Harpia', 'harpia', 4600, 74, 2.7, 'Vendaval', '#ffe0a0', { golpes: ['salto'], fly: .3 }),
+  espirito: chefe('Lume Ancião', 'lume', 7200, 78, 2.5, 'Chuva de Bolhas', '#6fd8ff', { golpes: ['laser'] }),
+  ninhada: chefe('Mãe Harpia', 'harpia', 7400, 82, 2.7, 'Vendaval', '#ffe0a0', { golpes: ['salto'], fly: .3 }),
   fenrir: chefe('Fenrir', 'lobo', 9000, 82, 3.1, 'Uivo do Fim', '#9fc8ff', { golpes: ['salto', 'invoca'], cria: 'lobo', cor: '#9aa6d8' }),
   filhote: chefe('Filhote de Nidhogg', 'draco', 8600, 78, 3.1, 'Choro de Gelo', '#7fd0ff', { golpes: ['salto'] }),
   garm: chefe('Garm, o Cão de Hel', 'lobisomem', 8800, 82, 3.2, 'Latido dos Mortos', '#ff8a7a', { golpes: ['salto'], cor: '#c9a0a8' }),
@@ -134,7 +134,7 @@ C('caco', {
 { const V = MAPS.vila, G = Object.fromEntries(Object.entries(V.tiles).map(([k, t]) => [k, { ...t, c: t.k === 'path' ? '#e6f6fb' : t.wood ? '#a8d4e4' : '#b4e2ee', side: '#6aa2c4', flower: 0 }])), v = { tint: '#a8e6ff' };
   C('vidro', { ...V, cidade: 1, name: 'Vila de Vidro', tiles: G, biome: 'vidro', vida: {}, air: 'cinza', music: 'mar', arena: 'vidro', sky: '#5f86a8', hemi: ['#e8f4ff', '#8aa0d0', 1.8], sun: ['#e8f0ff', 1.7], ground: { way: 'cobble', wayColor: '#dcecf4', ks: .19, tint: ['#e8faff', '#b8d8f0'] }, look: { amb: '#cfdcf0', cloud: .3, shade: [.88, .94, 1.14], high: [1.02, 1.02, 1.02], sat: .6, mist: ['#cfe8f8', -1.6, -.3, .4, .8], dof: DOF }, water: ['#8fb8d0', '#b8dcea', '#eefcff'],
     marks: { ...V.marks, B: { t: 'npc', who: 'bere', id: 'bere_v', under: 'A' }, I: { t: 'nada', under: 'A' }, Z: { t: 'npc', who: 'zito', id: 'zito_v', under: '.', ...v }, N: { t: 'npc', who: 'nino', id: 'nino_v', under: '.', ...v }, O: { t: 'npc', who: 'tonho', id: 'tonho_v', under: '.', ...v } }, exits: [{ z0: 20.6, to: 'mundo', at: [-19.6, 11] }], deco: [...(V.deco || []), ...[[5.5, 9.5], [8.5, 12.4], [16.5, 11.5], [19.5, 14.5], [6.5, 15.5], [15.5, 6.5], [10.4, 15.4]].map(([x, z], i) => ['crystal', x, z, i, undefined, 0])] }); }
-{ const V = MAPS.vila; V.cidade = 1; V.raiz = 'vila'; V.mundo = 'mundo'; V.objs = [npc('caetano', 'caetano', 10, 3, { se: 'c8fim' }), npc('fenrirgrande', 'fenrir', 16, 14, { fera: 'fenrir', k: .62, se: 'c8fim' })]; MAPS.vidro.objs = [npc('leif', 'barco', 13, 18)]; MAPS.vidro.raiz = 'vila'; MAPS.vidro.mundo = 'mundo'; }
+{ const V = MAPS.vila; V.cidade = 1; V.raiz = 'vila'; V.mundo = 'mundo'; V.objs = [npc('caetano', 'caetano', 10, 3, { se: 'c8fim' }), npc('skuld', 'skuldf', 15, 8, { se: 'c8fim' }), npc('fenrirgrande', 'fenrir', 16, 14, { fera: 'fenrir', k: .62, se: 'c8fim' })]; MAPS.vidro.objs = [npc('leif', 'barco', 13, 18)]; MAPS.vidro.raiz = 'vila'; MAPS.vidro.mundo = 'mundo'; }
 for (const k of ['norte', 'sol', 'santuario']) { MAPS[k].raiz = k; MAPS[k].mundo = 'mundo'; }
 
 // ---------- mapas-múndi ----------
@@ -242,6 +242,7 @@ export const CENAS = {
   cora: async c => { if (!c.F.c6a) { await c.fala('cora0'); c.marca('c6a'); return true; } }, cora_: c => c.fala(c.F.relume ? 'cora2' : 'cora1'),
   juca_: async c => { await c.papo('juca'); c.loja('Balcão do Juca', 'Tudo aqui caiu de algum barco. Eu só sequei.', 9999, 10); },
   bere_v: async c => { if (!c.F.c7a) { await c.fala('bere_vidro'); await c.fala('bere_provas'); c.marca('c7a'); return true; } if (c.F.pteo && c.F.psig && c.F.panu && c.F.piara && !c.F.relume) { await c.fala('bere_relume'); c.marca('relume'); await c.vai('vila', [12, 5.6]); return true; } }, bere_v_: c => c.fala('bere_provas'),
+  skuldf: async c => { await c.fala(c.S.rec.torre ? 'skuld_torre2' : 'skuld_torre'); await c.torre(); return true; },
   caetano_: c => c.fala('caetano_fim'), fenrir_: c => c.fala('fenrir_vila'), eco_thor_: c => c.fala('mar2_chega'), eco_set_: c => c.fala('mar3_chega'),
 };
 MAPS.duat1.volta = 'barca';

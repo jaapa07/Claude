@@ -512,6 +512,15 @@ bere.f O farol, a sopa e todo mundo em casa. Não preciso de mais nada. Só que 
 # caetano_fim
 caetano.f Dez anos sem limpar essa lente! Olha isso! Me passa o pano, filho.
 caetano.t Obrigado por ter ido me buscar. Não digo isso todo dia porque fico com cara de bobo.
+# skuld_torre
+skuld.f Oi! Eu vi que vocês iam me perguntar o que eu estou fazendo aqui!
+teo O que você está fazendo aqui?
+skuld.f Viu? Então. Eu olhei para depois de amanhã e tem um farol lá que não acaba. Trinta andares, e cada um com um susto.
+skuld É o Farol Sem Fim. Eu abro a porta. Vocês sobem. Se cansarem, descem com o que juntaram.
+iara.s E se a gente cair?
+skuld.f Aí vocês voltam com metade. Eu já vi. Não doeu tanto.
+# skuld_torre2
+skuld.f Vocês de novo! Eu sabia! Quer dizer, desta vez eu chutei.
 # fenrir_vila
 fenrir Disseram que aqui davam sopa.
 nino.f ELE DEIXOU EU SUBIR NAS COSTAS DELE!

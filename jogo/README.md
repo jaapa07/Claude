@@ -35,6 +35,13 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/world.js` | Montagem dos mapas, colisão, clima |
 | `js/arena.js` | Cenários das batalhas |
 | `js/battle.js` | Combate, golpes (`ARTS`), companheiros e inimigos |
+| `js/combate.js` | Fraquezas, jeito de cada inimigo, golpes em dupla, laços, missões secretas dos chefes e estrelas |
+| `js/aura.js` | Efeitos próprios de cada chefe |
+| `js/palco.js` | Roteiro das cenas: câmera, personagens andando, tremor e clarões |
+| `js/perigos.js` | A mecânica própria de cada masmorra |
+| `js/cozinha.js`, `js/titulos.js` | Receitas, ingredientes e Mestre Fubá; títulos dos heróis |
+| `js/desafio.js` | Farol Sem Fim (30 andares) e Nova Maré |
+| `js/cofre.js` | Os três jogos salvos e o código para levar a outro aparelho |
 | `js/feras.js`, `js/feras-folha.js` | Criaturas ilustradas: poses e folha de arte (`MONS` e `BANDOS`, em `data.js`, dizem nome, força e onde aparecem) |
 | `js/menus.js` | Abas do menu, loja e forja, missões, caçadas (`CACAS`) e tela de vitória |
 | `js/main.js` | Laço principal, entrada, menus, diálogo, salvamento |
@@ -53,4 +60,4 @@ A Chama do farol é a última brasa do primeiro sol. Ela não foi roubada: estav
 7. **Quatro luzes** (todos os mares): uma prova para cada herói.
 8. **O Mar de Antes**: cinco andares até o fim.
 
-São 4 mapas-múndi, 40 andares de masmorra, 23 chefes de história, 32 missões e 23 conversas do grupo. O progresso fica no `localStorage`.
+São 4 mapas-múndi, 40 andares de masmorra, 23 chefes de história, 32 missões e 23 conversas do grupo. 16 receitas, 29 títulos e 30 andares de desafio. O progresso fica no `localStorage`, em três espaços, e pode virar um código para outro aparelho.
