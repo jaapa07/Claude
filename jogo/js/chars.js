@@ -3,6 +3,7 @@ import { Tela } from './atelie.js';
 import { LOOKS, drawPerson } from './elenco.js';
 import { pose, POSES } from './poses.js';
 import { MON, Pen } from './bichos.js';
+import { ilustrado, busto } from './estampas.js';
 export { LOOKS };
 const TAU = Math.PI * 2;
 /** quadro inteiro dos personagens, pé em (FX, FY); PXW = tamanho de um pixel no mundo */
@@ -17,7 +18,7 @@ export function monArt(id, k) {
   if (H) { t.scale(-1, 1); drawPerson(t, id, 's', m ? { ...POSES.idle, hy: 3 + s, lean: .16, ry: 9 + s, wave: s * 2, ...(id === 'mumia' ? { rx: 17, ry: s, lx: 16, ly: 2 - s } : {}) } : POSES[HP[k]]); } else MON[id](new Pen(t), m ? 'i' : k, m ? s : .4);
   return t.pronto().recorte();
 }
-export function tela(r) { const c = document.createElement('canvas'); c.width = r.w; c.height = r.h; c.getContext('2d').putImageData(new ImageData(r.d, r.w, r.h), 0, 0); return c; }
+export function tela(r) { if (r.c) return r.c; const c = document.createElement('canvas'); c.width = r.w; c.height = r.h; c.getContext('2d').putImageData(new ImageData(r.d, r.w, r.h), 0, 0); return c; }
 
 /* ---------- retratos: busto grande, com humor, fala e piscada ---------- */
 const RW = 168, RH = 176, HUMOR = { neutro: {}, feliz: { happy: 1 }, bravo: { ang: 1, head: .05 }, triste: { triste: 1, head: .1 }, susto: { yell: 1, triste: 1, head: -.07 }, dor: { yell: 1, ang: 1, shut: 1, head: -.12 } };
@@ -27,4 +28,4 @@ export function retrato(id, humor = 'neutro', fala, pisca) {
   drawPerson(t, id, 's', { ax: 4, bx: -3, rx: 2, lx: 5, ...HUMOR[humor], ...(fala ? { talk: 1 } : fala === false ? { fechada: 1 } : {}), ...(pisca ? { shut: 1 } : {}) }); return t.pronto();
 }
 const guarda = {};
-export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = RW; c.height = RH; c.getContext('2d').drawImage(g, 0, 0); return c; }
+export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= ilustrado(id) ? busto(id, fala, pisca) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c; }

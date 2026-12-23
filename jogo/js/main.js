@@ -1,6 +1,7 @@
 // Laço principal: entrada, exploração, diálogos, menus, salvamento.
 import * as THREE from 'three';
 import { personFrames, portrait, trabalha } from './sprites.js';
+import { folha } from './estampas.js';
 import { Post, HERO } from './post.js';
 import { Field, Ent } from './world.js';
 import { Battle, stats, ARTS, IDS } from './battle.js';
@@ -163,7 +164,9 @@ function step(dt) {
   else if (field && hero) { cam = fieldCam(); field.update(mode === 'menu' ? 0 : dt, clock, hero); HERO.value.set(hero.x, hero.y + .95, hero.z); post.render(field.scene, cam, HERO.at.copy(HERO.value), clock, field.def.grade); stepNums(dt, cam); placeBubble(cam); const on = mode === 'field' && !busy && nearObj; dirMsg.hidden = !on; if (on) { const q = nearObj.ent || nearObj, [x, y] = project(new THREE.Vector3(q.x, q.y + 2.4, q.z), cam); dirMsg.textContent = VERB[nearObj.t]; dirMsg.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`; } if (field.mini) { const g = $('mini').getContext('2d'); g.drawImage(field.mini, 0, 0); const P = (x, z, c, r) => { const X = (x / .9 + 48) * 2, Y = (z / .9 + 48) * 2; g.fillStyle = '#132a3a'; g.beginPath(); g.arc(X, Y, r + 2, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill(); }; for (const p of field.def.places) P(p.x, p.z, p.color || '#5fe3ee', 5); P(hero.x, hero.z, '#ff5a4a', 5); } }
   for (const k in hits) if (hits[k] > 0 && mode !== 'battle') hits[k]--;
 }
+folha.then(() => {
 field = new Field('mundo', S); S.flags.fim = 1; $('cont').hidden = !localStorageHas(); function localStorageHas() { try { return !!localStorage.getItem(KEY); } catch { return false; } }
 for (const id of IDS) $('herois').append(tela(personArt(id, 'idle'))); $('load').hidden = true; $('choices').hidden = false; ($('cont').hidden ? $('new') : $('cont')).focus({ preventScroll: true }); requestAnimationFrame(frame);
 window.claude?.hot?.snapshot?.(() => mode === 'title' ? null : S);
 window.jogo = { get S() { return S; }, get mode() { return mode; }, get battle() { return battle; }, get hero() { return hero; }, get field() { return field; }, enter, fight, held, press, step, recruit, setLead, get info() { return R.info.render; } };
+});

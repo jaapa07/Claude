@@ -19,6 +19,7 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/elenco.js` | Os personagens: corpo, rosto, cabelo, roupa e arma de cada um (`LOOKS`) |
 | `js/poses.js` | Poses, caminhada e o jeito de lutar de cada herói (`JEITO`) |
 | `js/bichos.js` | Criaturas e chefes |
+| `js/estampas.js` | Moradores e deuses ilustrados: folha de arte embutida, animação dos corpos e retratos |
 | `js/chars.js` | Quadros recortados e retratos com expressão |
 | `js/art.js` | Materiais, chão, folhagem, água, casas, objetos |
 | `js/post.js` | Atmosfera: luz dos lampiões, sombra de nuvens, névoa, aurora, foco e cor |
