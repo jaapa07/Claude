@@ -4,12 +4,15 @@ const st = { k: 'stone', mat: 's', c: '#6fa3c8', side: '#3f6a98', walk: true };
 const NAT = {
   '.': { ...grass, h: 0 }, ',': { ...path, h: 0 }, 'f': { ...grass, h: 0, flower: 1 }, 'T': { ...grass, h: 0, prop: 'tree', solid: 1, walk: false },
   'A': { ...grass, h: 1 }, 'a': { ...path, h: 1 }, 'F': { ...grass, h: 1, flower: 1 }, 't': { ...grass, h: 1, prop: 'tree', solid: 1, walk: false },
-  '/': { ...path, h: .5, stair: 1 }, '=': { k: 'wood', c: '#b98150', side: '#7b4a30', walk: true, wood: 1, h: 0 },
+  'b': { ...grass, h: 1, prop: 'rock', solid: 1, walk: false }, '/': { ...path, h: .5, stair: 1 }, '=': { k: 'wood', c: '#b98150', side: '#7b4a30', walk: true, wood: 1, h: 0 },
 };
 const STONE = {
   's': { ...st, h: 0 }, 'S': { ...st, c: '#86a6d8', h: 1 }, '>': { ...st, h: .5, stair: 2 }, '=': { ...st, c: '#a98fd6', h: 0 },
   'P': { ...st, h: 0, prop: 'pillar', walk: false }, 'W': { ...st, h: 0, prop: 'wall', walk: false },
 };
+const dye = (T, g, w, side) => Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.k === 'grass' ? { ...t, c: g, side } : t.k === 'path' ? { ...t, c: w, side } : { ...t }]));
+const NEVE = dye(NAT, '#ffffff', '#cdd8ec', '#7f8db0'), sand = { k: 'stone', mat: 's', c: '#f0cf94', side: '#b98a58', walk: true, h: 0 };
+const AREIA = { ...dye(NAT, '#f2cd88', '#fbe3b0', '#b5834f'), s: sand, P: { ...sand, prop: 'pillar', walk: false }, W: { ...sand, prop: 'wall', walk: false }, r: { ...sand, c: '#e0a860', rune: 1 } };
 export const MAPS = {
   vila: {
     name: 'Vila do Farol', music: 'vila', sky: '#1d7f9c', hemi: ['#fff3d6', '#7a8fb8', 1.9], sun: ['#ffe0a8', 2.3], sunDir: [-9, 15, 5], sea: 1, depth: 2.6, tiles: NAT,
@@ -19,20 +22,22 @@ export const MAPS = {
       ' ..,,,,,,,,,,,,,,,,,,.. ', ' ....f..N..,,..G....... ', '  T....3...,,.....f..T  ', '  .........,,.O.......  ', '  T........,,........T  ', '    TT.....,,.....TT    ', '         ..,,..         ', '           ==           ', '           ==           ', '           ==           '],
     marks: {
       L: { t: 'farol', under: 'A' }, B: { t: 'npc', who: 'bere', id: 'bere', under: 'A' }, I: { t: 'npc', who: 'iara', id: 'iara', under: 'A', until: 'iara' },
-      1: { t: 'house', w: 4, d: 3, roof: '#ffffff', under: '.' }, 2: { t: 'house', w: 4, d: 3, roof: '#8fc4ff', under: '.' }, 3: { t: 'house', w: 3, d: 2, roof: '#d8f0a0', under: '.' },
+      1: { t: 'house', w: 4, d: 3, roof: '#c2503d', under: '.' }, 2: { t: 'house', w: 4, d: 3, roof: '#4f78b8', under: '.' }, 3: { t: 'house', w: 3, d: 2, roof: '#5a9a58', under: '.' },
       Z: { t: 'npc', who: 'zito', id: 'zito', under: '.' }, N: { t: 'npc', who: 'nino', id: 'nino', under: '.', wander: 1 }, O: { t: 'npc', who: 'tonho', id: 'tonho', under: '.' }, G: { t: 'save', under: '.' },
     },
-    start: [11.8, 8.5], exits: [{ z0: 20.6, to: 'mundo', at: [-21, 11.5], needs: 'iara' }], entry: [12, 19.4],
+    air: 'petala', deco: [['well', 8.6, 14.6, 0], ['stall', 8.6, 10.4, 0], ['barrel', 3.2, 11.6, 0], ['barrel', 3.8, 11.9, 0], ['crate', 10.4, 10.5, .3, 1], ['crate', 7.6, 8.6, .2], ['barrel', 14.4, 8.4, 0], ['line', 17.5, 14.6, .2], ['post', 10.2, 13.6, 0], ['post', 13.9, 8.9, 0], ['post', 10.2, 17.4, 0], ['post', 13.8, 19, 0], ['fence', 5.2, 17.6, 0, 3], ['fence', 17.4, 17.6, 0, 3], ['boat', 15.2, 21, 1.2, 0, 0], ['boat', 7.6, 21.2, .5, 0, 0], ['crate', 13.6, 19.9, .5, 1], ['bush', 10.1, 5.6, 0], ['bush', 13.7, 6.4, 0, .6, 0], ['bush', 8.6, 8.4, 0, .7, 0]],
+    start: [11.8, 8.5], exits: [{ z0: 20.6, to: 'mundo', at: [-19.6, 11], needs: 'iara' }], entry: [12, 19.4],
   },
   mundo: {
-    name: 'Ilha de Areluz', music: 'trilha', world: 1, sky: '#a9dff0', hemi: ['#ffffff', '#8fae8a', 1.9], sun: ['#fff0cf', 2.2], sunDir: [-10, 17, 8],
-    road: [[-22, 13], [-14, 9], [-8, 1], [2, 2], [9, -6], [17, -8], [21, -14]],
-    places: [{ kind: 'vila', x: -23, z: 14.5, r: 3.1, to: 'vila', name: 'Vila do Farol' }, { kind: 'templo', x: 21.5, z: -16, r: 3.2, to: 'santuario', name: 'Santuário da Maré' }],
-    mons: [[-14, 6, 'gotejo', ['gotejo', 'gotejo']], [-6, 4, 'gotejo', ['gotejo', 'gotejo']], [3, -1, 'pinca', ['pinca', 'gotejo']], [9, -3, 'gotejo', ['gotejo', 'gotejo', 'gotejo']], [15, -10, 'pinca', ['pinca', 'pinca']]].map(([x, z, who, foes]) => ({ t: 'mon', x, z, who, foes })),
-    things: [{ t: 'chest', x: -9, z: 7, item: ['gelL', 1] }, { t: 'chest', x: 12, z: -1.5, item: ['gelM', 2] }, { t: 'save', x: 17, z: -11.4 }],
+    name: 'Ilha de Areluz', music: 'trilha', world: 1, sky: '#a9dff0', haze: '#cfe9f2', hemi: ['#ffffff', '#8fae8a', 1.9], sun: ['#fff0cf', 2.2], sunDir: [-10, 17, 8],
+    roads: [[[-22, 13], [-14, 9], [-8, 1], [2, 2], [9, -6], [17, -8], [21, -14]], [[-8, 1], [-8, -6], [-4, -11], [-3, -16]], [[2, 2], [4.5, 8], [7, 15]]],
+    places: [{ kind: 'vila', x: -23, z: 14.5, r: 3.1, to: 'vila', name: 'Vila do Farol' }, { kind: 'templo', x: 21.5, z: -16, r: 3.2, to: 'santuario', name: 'Santuário da Maré' },
+      { kind: 'norte', x: -3, z: -17, r: 1.25, to: 'norte', name: 'Fiorde de Eira', color: '#6fdcff' }, { kind: 'sol', x: 7, z: 16, r: 1.25, to: 'sol', name: 'Vale do Sol Poente', color: '#ffb84a' }],
+    mons: [[-14, 6, 'gotejo', ['gotejo', 'gotejo']], [-6, 4, 'gotejo', ['gotejo', 'gotejo']], [3, -1, 'pinca', ['pinca', 'gotejo']], [9, -3, 'gotejo', ['gotejo', 'gotejo', 'gotejo']], [15, -10, 'pinca', ['pinca', 'pinca']], [-7, -8, 'draugr', ['draugr', 'gotejo']], [5, 9.5, 'escaravelho', ['escaravelho', 'gotejo']]].map(([x, z, who, foes]) => ({ t: 'mon', x, z, who, foes })),
+    things: [{ t: 'chest', x: -9, z: 7, item: ['gelL', 1] }, { t: 'chest', x: 12, z: -1.5, item: ['gelM', 2] }, { t: 'save', x: 17, z: -11.4 }, { t: 'save', x: -5.6, z: -1.6 }, { t: 'chest', x: -1.2, z: -12.4, item: ['gelL', 1] }, { t: 'chest', x: 8.8, z: 12.6, item: ['gelM', 2] }],
   },
   santuario: {
-    name: 'Santuário da Maré', music: 'santuario', sky: '#081a3a', hemi: ['#a9c8ff', '#5b3f9c', 2], sun: ['#9fd8ff', 1.7], sunDir: [-8, 16, 6], depth: 3, tiles: STONE,
+    name: 'Santuário da Maré', music: 'santuario', sky: '#081a3a', hemi: ['#a9c8ff', '#5b3f9c', 2], sun: ['#9fd8ff', 1.7], sunDir: [-8, 16, 6], depth: 3, tiles: STONE, biome: 'mar', air: 'bolha', arena: 'santuario', tint: '#cfe0ff', water: ['#0a2a5e', '#14508c', '#2f8fc0'], deco: [['crystal', 11.4, 16.5, 0, 3], ['crystal', 15.6, 1.5, 0, 6], ['crystal', 11.4, 1.5, 0, 8], ['coral', 6.4, 8.5, 0, '#ff8296'], ['coral', 3.4, 12.4, 0, '#ffb35c'], ['kelp', 11.4, 9.4, 0], ['kelp', 15.5, 13.5, 0], ['kelp', 19.5, 12.4, 0]],
     rows: [
       '          WWWWWWW          ', '          WsssssW          ', '          PsssssP          ', '          WsskssW          ', '          PsssssP          ', '          WsssssW          ', '          WWYssWW          ',
       '  WWWWWW  WWsssWW  WWWWWWW ', ' WWs$sWW  WsssssW  WSSS$SW ', ' WssqssW  PisssgW  WSSuSSW ', ' WsssssW  WsssssW  WSSSSSW ', ' Wsssmss==sssssss==>SSmSSW ', ' WsssssW  WssssgW  WSSSSSW ', ' WWWWWWW  PsssssP  WWWWWWW ', '          WsssssW          ', '          WsvssGW          ', '          WsssssW          ', '          WWsssWW          ', '            sss            ', '            sss            '],
@@ -43,23 +48,73 @@ export const MAPS = {
     },
     exits: [{ z0: 19.3, to: 'mundo', at: [19.4, -11.6] }], entry: [13.5, 18.2],
   },
+  norte: {
+    name: 'Fiorde de Eira', music: 'norte', sky: '#3f6f9f', hemi: ['#f4f7ff', '#a9b8e0', 2.35], sun: ['#fff0dc', 2.3], sunDir: [-9, 14, 6], sea: 1, depth: 2.8, tiles: NEVE, biome: 'neve', air: 'neve', arena: 'norte', water: ['#123f73', '#2f7fae', '#a9e6ee'], grade: [.97, 1, 1.05],
+    rows: [
+      '      tttttttttttt      ', '     ttAAAAAAAAAAtt     ', '     tAAAAAaKAAAAAt     ', '     tAAAAAaaAAAAAt     ', '     ttAAAAaaAAAAbb     ', '      tttttYaabbbb      ', '    ttAAAALaaaAAAAbt    ', '   tAAdAAAAaaaAAAAAAt   ', '   tAAAAA$AaaaAAAeAAt   ',
+      '   T.......//.......T   ', '  ..1......,,....2....  ', '  .........,,.........  ', '  .........,,.........  ', '  T........,,........T  ', ' ..,,,,,,,,,,,,,,,,,,.. ', ' .....H.S..,,....d..... ', '  .........,,.........  ', '  T..G.....,,........T  ', '    TT.....,,.....TT    ', '         ..,,..         ', '           ==           ', '           ==           '],
+    marks: {
+      K: { t: 'mon', who: 'jotun', boss: 1, foes: ['jotun'], gone: 'norte', under: 'a' }, Y: { t: 'gate', flag: 'vento', under: 'a' }, L: { t: 'npc', who: 'loki', id: 'loki', under: 'A' }, H: { t: 'npc', who: 'thor', id: 'thor', under: '.' }, S: { t: 'npc', who: 'sigrun', id: 'thor', under: '.', until: 'sigrun' },
+      d: { t: 'mon', who: 'draugr', foes: ['draugr', 'draugr'], under: '.' }, e: { t: 'mon', who: 'draugr', foes: ['draugr', 'draugr', 'gotejo'], under: 'A' }, $: { t: 'chest', item: ['gelG', 1], under: 'A' }, G: { t: 'save', under: '.' },
+      1: { t: 'house', kind: 'norte', w: 5, d: 3, under: '.' }, 2: { t: 'house', kind: 'norte', w: 4, d: 3, under: '.' },
+    },
+    deco: [['lobo', 8.4, 6.7, 0], ['lobo', 15.2, 8.4, 0], ['rune', 8.6, 3.2, 0, 1.9], ['rune', 15.4, 2.4, 0, 1.9], ['rune', 14.6, 11.2, 0, 1.5], ['barrel', 9.4, 12.6, 0], ['crate', 9.5, 11.5, .3], ['barrel', 16.4, 12.6, 0], ['post', 10.3, 13.5, 0], ['post', 13.8, 17.4, 0], ['fence', 17.4, 17.4, 0, 3], ['boat', 15.4, 21, 1.1, 0, 0], ['boat', 8, 21.3, .4, 0, 0], ['rock', 19.4, 16.6, 0, .7], ['rock', 3.6, 16.2, 0, .6]],
+    exits: [{ z0: 20.6, to: 'mundo', at: [-3.4, -13.4] }], entry: [12, 19.4],
+  },
+  sol: {
+    name: 'Vale do Sol Poente', music: 'sol', sky: '#d98f5a', hemi: ['#fff0d2', '#c98a72', 1.8], sun: ['#ffd08a', 2.5], sunDir: [-11, 13, 5], sea: 1, depth: 2.4, tiles: AREIA, biome: 'areia', air: 'areia', arena: 'sol', water: ['#0f6a86', '#2fa6a8', '#a5ecc8'], grade: [1.05, 1, .95],
+    rows: [
+      '      WWWWWWWWWWWW      ', '      WssrssssrssW      ', '      PsssssKssssP      ', '      WssrssssrssW      ', '      PssssssssssP      ', '      WWWWWYssWWWW      ', '   T......P,,,P.....T   ', '  .........,,,........  ', ' ..m.......,,N......... ', '  T........,,........T  ',
+      '  ..1......,,....2....  ', '  .........,,.........  ', '  .........,,.........  ', ' ..,,,,,,,,,,,,,,,,,,.. ', ' ....B....I,,.......... ', '  ...    ..,,.G.......  ', '  T..    f.,,...n.....  ', '  T.f...f..,,........T  ', '    TT.....,,...$.TT    ', '         ..,,..         ', '           ==           ', '           ==           '],
+    marks: {
+      K: { t: 'mon', who: 'apofis', boss: 1, foes: ['apofis'], gone: 'sol', under: 's' }, Y: { t: 'gate', flag: 'balanca', under: 's' }, N: { t: 'npc', who: 'anubis', id: 'anubis', under: '.', until: 'anubis' }, B: { t: 'npc', who: 'bastet', id: 'bastet', under: '.' }, I: { t: 'npc', who: 'isis', id: 'isis', under: '.' },
+      m: { t: 'mon', who: 'mumia', foes: ['mumia', 'mumia'], under: '.' }, n: { t: 'mon', who: 'escaravelho', foes: ['escaravelho', 'mumia'], under: '.' }, $: { t: 'chest', item: ['gelL', 2], under: '.' }, G: { t: 'save', under: '.' },
+      1: { t: 'house', kind: 'sol', w: 4, d: 3, under: '.' }, 2: { t: 'house', kind: 'sol', w: 4, d: 3, under: '.' },
+    },
+    deco: [['esfinge', 8.2, 7.4, 0], ['esfinge', 16.4, 7.4, 0], ['obelisk', 9.8, 10.4, 0, 2.6], ['obelisk', 15.6, 9.2, 0, 2.6], ['stall', 5.2, 13, 0], ['crate', 7, 13.2, .3, 1], ['barrel', 3.5, 13.3, 0], ['post', 10.3, 17.2, 0], ['post', 13.8, 17.4, 0], ['bush', 8.6, 15.4, 0, .6, 0], ['bush', 3.8, 16.2, 0, .6, 0], ['boat', 15.4, 21, 1.1, 0, 0], ['rock', 19.6, 16.6, 0, .6]],
+    exits: [{ z0: 20.6, to: 'mundo', at: [5.8, 12.2] }], entry: [12, 19.4],
+  },
 };
 export const MONS = {
   gotejo: { name: 'Gotejo', hp: 400, atk: 40, def: 6, spd: 2.2, xp: 24, gold: 18, reach: 1.5, wind: .55, h: 1.1, kind: 'hop' },
   pinca: { name: 'Pinçudo', hp: 620, atk: 58, def: 14, spd: 1.6, xp: 40, gold: 30, reach: 1.9, wind: .7, h: 1.2, kind: 'claw', armor: 1 },
   lume: { name: 'Lume-d’água', hp: 540, atk: 62, def: 8, spd: 1.7, xp: 46, gold: 36, reach: 6, wind: .8, h: 1.6, kind: 'zap', fly: .7 },
-  guardiao: { name: 'Guardião Abissal', hp: 5200, atk: 78, def: 16, spd: 1.7, xp: 400, gold: 500, reach: 3.2, wind: .75, h: 3.4, kind: 'boss', boss: 1 },
+  draugr: { name: 'Draugr', hp: 640, atk: 62, def: 12, spd: 1.7, xp: 52, gold: 40, reach: 2, wind: .7, h: 1.6, kind: 'claw' },
+  mumia: { name: 'Múmia', hp: 700, atk: 64, def: 10, spd: 1.4, xp: 56, gold: 44, reach: 1.7, wind: .75, h: 1.6, kind: 'claw' },
+  escaravelho: { name: 'Escaravelho Solar', hp: 520, atk: 66, def: 16, spd: 2.1, xp: 54, gold: 46, reach: 2.2, wind: .6, h: 1.2, kind: 'hop', armor: 1 },
+  jotun: { name: 'Hrym, o Gigante de Gelo', hp: 5000, atk: 74, def: 14, spd: 1.6, xp: 380, gold: 420, reach: 3.2, wind: .8, h: 3.3, kind: 'boss', boss: 1, sup: 'Avalanche', c: '#bfeaff' },
+  apofis: { name: 'Apófis, a Serpente do Caos', hp: 5800, atk: 80, def: 15, spd: 1.5, xp: 420, gold: 480, reach: 3.4, wind: .72, h: 3.4, kind: 'boss', boss: 1, sup: 'Noite Eterna', c: '#c98cff' },
+  guardiao: { name: 'Guardião Abissal', sup: 'Maré Cheia', c: '#6fd8ff', hp: 5600, atk: 82, def: 16, spd: 1.7, xp: 400, gold: 500, reach: 3.2, wind: .75, h: 3.4, kind: 'boss', boss: 1 },
 };
 export const ITEMS = {
-  gelM: { name: 'Gel de maçã', desc: 'Recupera 40% do HP de Téo e Iara.', price: 40, hp: .4 }, gelL: { name: 'Gel de laranja', desc: 'Recupera 40% do TP de Téo e Iara.', price: 60, tp: .4 }, gelG: { name: 'Gel dourado', desc: 'Recupera tudo e levanta Iara.', price: 220, hp: 1, tp: 1 },
+  gelM: { name: 'Gel de maçã', desc: 'Recupera 40% do HP do grupo.', price: 40, hp: .4 }, gelL: { name: 'Gel de laranja', desc: 'Recupera 40% do TP do grupo.', price: 60, tp: .4 }, gelG: { name: 'Gel dourado', desc: 'Recupera tudo e levanta quem caiu.', price: 220, hp: 1, tp: 1 },
 };
-export const NAMES = { teo: 'Téo', iara: 'Iara', bere: 'Dona Berê', zito: 'Zito', nino: 'Nino', tonho: 'Seu Tonho', aviso: '' };
-export const goal = f => !f.iara ? 'Fale com Dona Berê, no alto da escada' : !f.portao ? 'Siga a estrada até o Santuário da Maré e abra o portão' : !f.boss ? 'Enfrente o Guardião Abissal' : !f.fim ? 'Leve a Chama de volta para Dona Berê' : 'Capítulo 1 completo. Explore à vontade';
+export const NAMES = { teo: 'Téo', iara: 'Iara', bere: 'Dona Berê', zito: 'Zito', nino: 'Nino', tonho: 'Seu Tonho', thor: 'Thor', loki: 'Loki', sigrun: 'Sigrún', anubis: 'Anúbis', isis: 'Ísis', bastet: 'Bastet', hrym: 'Hrym', apofis: 'Apófis', aviso: '' };
+export const goal = f => !f.iara ? 'Fale com Dona Berê, no alto da escada' : !f.norte ? (!f.sigrun ? 'Cruze o portal azul, ao norte da ilha, e fale com Thor' : !f.vento ? 'Suba a escada e responda ao enigma de Loki' : 'Enfrente Hrym e recupere o martelo') : !f.sol ? (!f.anubis ? 'Cruze o portal dourado, ao sul da ilha, e fale com Anúbis' : 'Entre no templo e enfrente Apófis') : !f.portao ? 'Siga a estrada até o Santuário da Maré e abra o portão' : !f.boss ? 'Enfrente o Guardião Abissal' : !f.fim ? 'Leve as três centelhas para Dona Berê' : 'História completa. Explore à vontade';
 export const TALK = {
   intro: [['teo', 'O farol... apagou? Em cem anos isso nunca aconteceu.'], ['teo', 'Dona Berê deve estar lá em cima. É melhor eu correr.']],
-  bere0: [['bere', 'Téo! A Chama saiu voando da lanterna, como se alguém a chamasse.'], ['teo', 'Quem chama uma chama?'], ['bere', 'O Santuário da Maré. Sem a luz do farol, o mar vai subir até cobrir a vila.'], ['iara', 'Eu tenho o mapa da estrada. E um cajado. E pouca paciência.'], ['teo', 'Iara! Você vem junto?'], ['iara', 'Alguém precisa cuidar de você. Vamos pela ponte, ao sul.']],
-  bere1: [['bere', 'A ponte fica ao sul, descendo a rua. Voltem inteiros, os dois.']],
-  bereFim: [['teo', 'Dona Berê, trouxemos a Chama!'], ['bere', 'Ela está mais quente do que antes. O que vocês viram lá embaixo?'], ['iara', 'Um guardião. Ele não roubou a Chama. Estava escondendo ela de alguém.'], ['bere', 'Então o pior ainda não chegou. Mas hoje, crianças, hoje temos luz.']],
+  bere0: [['bere', 'Téo! A Chama saiu voando da lanterna, como se alguém a chamasse.'], ['teo', 'Quem chama uma chama?'], ['bere', 'Ela é a última brasa do primeiro sol. E se partiu em três centelhas.'], ['bere', 'Uma caiu no gelo dos nórdicos, outra nas areias do Egito. A terceira foi para o Santuário da Maré.'], ['bere', 'Sem a luz do farol, o mar vai subir até cobrir a vila.'], ['iara', 'Eu tenho o mapa dos portais. E um cajado. E pouca paciência.'], ['teo', 'Iara! Você vem junto?'], ['iara', 'Alguém precisa cuidar de você. Vamos pela ponte, ao sul.']],
+  bere1: [['bere', 'A ponte fica ao sul, descendo a rua. Na ilha, siga primeiro para o portal azul. Voltem inteiros!']],
+  bereFim: [['teo', 'Dona Berê, trouxemos as três centelhas!'], ['bere', 'Estão mais quentes do que antes. O que vocês viram?'], ['iara', 'Um gigante, uma serpente e um guardião. Só o guardião queria proteger a Chama.'], ['bere', 'Os nórdicos dizem que o lobo Sköll corre atrás do sol. No Egito, é Apófis quem tenta engolir a luz toda noite.'], ['bere', 'Dois povos, a mesma fome. Alguém ainda quer esta Chama. Mas hoje, crianças, hoje temos luz.']],
+  thor0: [['thor', 'Pelas barbas de Odin! Sumiu! Meu martelo sumiu DE NOVO!'], ['teo', 'De novo? Isso já aconteceu?'], ['thor', 'O gigante Thrym o roubou uma vez e só devolvia em troca da mão de Freyja. Então eu... coloquei um véu e fui no lugar da noiva.'], ['iara', 'Você se vestiu de noiva?'], ['thor', 'E comi um boi inteiro na festa! Quando trouxeram o martelo, acabou o casamento.'], ['sigrun', 'Desta vez foi Hrym. Ele pegou o martelo e uma centelha que caiu do céu.'], ['teo', 'É da nossa Chama!'], ['sigrun', 'Sou Sigrún, valquíria. Eu escolho quem merece lutar ao meu lado. Hoje, são vocês.']],
+  thor1: [['thor', 'Hrym está lá em cima, depois do portão. Loki fica rondando por ali. Não confie nele. Bem... confie um pouco.']],
+  thor2: [['thor', 'Mjölnir voltou para casa! Agora, quando vocês fecharem uma sequência, o trovão cai junto.'], ['thor', 'E sobre o véu de noiva... fica entre nós.']],
+  loki0: [['loki', 'Visitas! O ruivo barulhento lá embaixo está chorando por um martelo. Fale com ele antes.']],
+  lokiQ: [['loki', 'Este portão é meu, e ele só abre com uma boa risada.'], ['loki', 'Responda: quando Thrym quis casar com Freyja, quem foi que entrou na festa de véu e vestido?']],
+  lokiOk: [['loki', 'Há! O deus do trovão, corando debaixo do véu! E eu de dama de honra. Que dia lindo.'], ['loki', 'Podem passar. O gigante sopra gelo quando está perdendo. De nada.']],
+  lokiNao: [['loki', 'Errado! Pergunte ao Thor. E olhe bem para a cara dele quando responder.']],
+  loki1: [['loki', 'Eu não roubei nada desta vez. Está vendo? Também me surpreendo.']],
+  loki2: [['loki', 'Uma chama que nasceu do primeiro sol... Conheço um lobo que pagaria caro por ela. Brincadeira. Talvez.']],
+  chefe_norte: [['hrym', 'O inverno que não acaba está chegando. Para que serve um sol?'], ['sigrun', 'Ele levanta a clava antes de bater. Defendam e contra-ataquem!']],
+  venceu_norte: [['sigrun', 'O martelo! E a primeira centelha.'], ['thor', 'ISSO! Senti o trovão voltar daqui de baixo! Levem a minha bênção!'], ['iara', 'Uma. Faltam duas. O portal dourado fica ao sul da ilha.']],
+  anubis0: [['anubis', 'Parem. Eu sou Anúbis, guia dos mortos e guardião da balança.'], ['anubis', 'Aqui, o coração é pesado contra a pena de Maat, a deusa da verdade. Só passa quem não carrega mentira.'], ['teo', 'E quem não passa?'], ['anubis', 'Ammit devora o coração. Mas hoje ela já almoçou. Responda sem medo.']],
+  anubisNao: [['aviso', 'A balança pende para o lado do coração. A pena sobe.'], ['anubis', 'Pesado. Essa resposta não era verdade. Respire e tente outra vez.']],
+  anubisOk: [['aviso', 'A balança para no meio. O portão do templo se abre.'], ['anubis', 'Leve como a pena. Faz muito tempo que eu não via isso.'], ['anubis', 'Apófis está lá dentro, enrolada na centelha. Toda noite ela ataca a barca de Rá para engolir o sol. Vou com vocês.']],
+  isis0: [['isis', 'Vocês têm cara de quem procura algo que se partiu. Eu conheço essa dor.'], ['isis', 'Set, por inveja, cortou meu marido Osíris em catorze pedaços e espalhou tudo pelo Egito.'], ['iara', 'E o que você fez?'], ['isis', 'Procurei um por um, pelo Nilo inteiro. Juntei os pedaços, abri minhas asas e soprei vida nele.'], ['isis', 'O que se parte pode ser reunido. Levem isto e não desistam da Chama.']],
+  isis1: [['isis', 'Anúbis parece severo, mas foi ele quem me ajudou a cuidar de Osíris. Diga a verdade e ele será seu amigo.']],
+  isis2: [['isis', 'O sol vai nascer amanhã por causa de vocês. Minhas asas agora protegem o grupo: uma vez por luta, quem cair se levanta.']],
+  chefe_sol: [['apofis', 'Sssem luz, sssem dia, sssem nomes. Só o esscuro.'], ['anubis', 'Ela recua a cabeça antes do bote. Defendam nessa hora!']],
+  venceu_sol: [['anubis', 'Ela volta amanhã à noite. Ela sempre volta. Mas hoje Rá navega em paz.'], ['isis', 'E a segunda centelha é de vocês. Minhas asas vão junto.'], ['iara', 'Só falta uma, no Santuário da Maré. É seguir a estrada até o fim.']],
   bere2: [['bere', 'Olhe só esse facho. Dá para ver do outro lado do mundo.']],
   nino: [['nino', 'Quando o bicho pisca um “!”, ele vai atacar. Aí é só defender!'], ['nino', 'E golpe comum emendado em arte dá um montão de acertos.']], ninoFim: [['nino', 'Você lutou com um gigante DE VERDADE?']],
   tonho: [['tonho', 'O mar anda nervoso. Peguei três peixes e um deles pediu desculpa.'], ['tonho', 'As lanternas azuis curam e guardam o seu progresso. Use sem dó.']],

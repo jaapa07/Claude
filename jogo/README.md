@@ -1,24 +1,35 @@
 # Maré de Vidro
 
-RPG de ação 2.5D para navegador, em português. História, personagens, arte e música originais; a estrutura se inspira nos JRPGs de PlayStation 2.
-
-| Modo | Como é feito |
-|---|---|
-| Vila e santuário | câmera diagonal fixa, cenário com textura de pintura, personagens em pixel art |
-| Mapa-múndi | relevo 3D, câmera atrás do personagem, minimapa |
-| Batalha | vista lateral em tempo real, fundo em camadas |
+RPG de ação em português que roda no navegador, inspirado no jeito dos JRPGs clássicos: vilas em vista diagonal, mapa-múndi 3D e luta lateral em tempo real. Arte, música e efeitos são originais e gerados por código.
 
 ## Rodar
 
 ```bash
-cd jogo && python3 -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Abra `http://localhost:8000`. Abrir o `index.html` direto do disco não funciona, porque o navegador bloqueia módulos.
+Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 
 ## Onde mexer
 
-- `js/data.js`: mapas (desenhados em texto), falas, inimigos, itens e preços.
-- `js/sprites.js`: aparência dos personagens (`LOOKS`), poses e criaturas.
-- `js/battle.js`: golpes, inteligência dos inimigos e atributos.
-- `js/world.js`: construção dos cenários. `js/audio.js`: músicas e efeitos. `js/main.js`: laço principal, menus e salvamento.
+| Arquivo | Conteúdo |
+| --- | --- |
+| `js/data.js` | Mapas (em texto), falas, inimigos, itens, objetivos |
+| `js/chars.js` | Desenho dos personagens (`LOOKS`), poses e criaturas |
+| `js/art.js` | Materiais, folhagem, água, casas, objetos, pós-processamento |
+| `js/lands.js` | Peças dos mundos nórdico e egípcio |
+| `js/world.js` | Montagem dos mapas, colisão, clima |
+| `js/arena.js` | Cenários das batalhas |
+| `js/battle.js` | Combate, golpes (`ARTS`), companheiros e inimigos |
+| `js/main.js` | Laço principal, entrada, menus, diálogo, salvamento |
+| `js/audio.js` | Música e efeitos |
+
+## História
+
+A Chama do farol é a última brasa do primeiro sol e se partiu em três centelhas.
+
+- **Fiorde de Eira (nórdico):** Thor perdeu o martelo de novo, Loki guarda o portão com um enigma, a valquíria Sigrún entra no grupo. Chefe: Hrym.
+- **Vale do Sol Poente (egípcio):** Anúbis pesa o coração contra a pena de Maat e entra no grupo. Ísis conta a busca por Osíris, Bastet vende itens. Chefe: Apófis.
+- **Santuário da Maré:** enigma dos braseiros. Chefe: Guardião Abissal.
+
+Os três lugares ficam abertos desde o começo; o objetivo na tela sugere a ordem. O progresso fica no `localStorage`.
