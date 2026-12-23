@@ -8,29 +8,29 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- Elenco ---------- */
 const TYPE={fogo:{n:'Fogo',c:'#ff7a3d',beats:'gelo'},gelo:{n:'Gelo',c:'#6fd3e3',beats:'vento'},vento:{n:'Vento',c:'#cfe05a',beats:'fogo'}};
 const FI={
- brasa:{n:'Dona Brasa',t:'fogo',hp:96,sp:.9,dm:0.93,re:60,d:'Rainha do espetinho. Alcance longo e mão pesada.',sn:'Brasa voadora',un:'Rodízio completo',sk:'coal',uk:'fire'},
- nino:{n:'Nino Gelo',t:'gelo',hp:108,sp:1.03,dm:1.1,re:56,d:'Vende raspadinha. As bolas de gelo deixam o rival lento.',sn:'Raspadinha',un:'Granizo na feira',sk:'ice',uk:'hail'},
- pipa:{n:'Lia Pipa',t:'vento',hp:109,sp:1.2,dm:1.12,re:54,d:'Rápida e leve, com três pulos. A pipa vai e volta.',sn:'Pipa bumerangue',un:'Pé de vento',sk:'kite',uk:'wind'},
- fole:{n:'Seu Fole',t:'vento',hp:103,sp:.88,dm:0.97,re:50,d:'Sanfoneiro. O som empurra quem estiver em volta.',sn:'Acorde aberto',un:'Arrasta-pé',sk:'ring',uk:'rings'},
- ardida:{n:'Ardida',t:'fogo',hp:103,sp:1.14,dm:1.1,re:54,d:'Luta com duas colheres de pau. Avança cortando.',sn:'Passe picante',un:'Mil colheradas',sk:'dash',uk:'flurry'},
- zeca:{n:'Zeca Peixe',t:'gelo',hp:110,sp:.86,dm:1,re:56,d:'Peixeiro grandalhão. Bate com o peixe inteiro.',sn:'Peixe quicante',un:'Maré cheia',sk:'fish',uk:'wave'},
- guara:{n:'Guará',t:'vento',hp:97,sp:1.12,dm:1.01,re:50,d:'Lobo-guará de garras longas. Salta em cima do rival.',sn:'Bote',un:'Fúria do cerrado',sk:'dash',uk:'flurry'},
- iara:{n:'Iara Maré',t:'gelo',hp:90,sp:1,dm:0.96,re:62,d:'Comanda o rio com o tridente. A bolha persegue o alvo.',sn:'Bolha viva',un:'Olho-d’água',sk:'orb',uk:'geyser'},
- cora:{n:'Cora Coruja',t:'vento',hp:99,sp:1.02,dm:1.07,re:60,d:'Bruxa de três pulos. Lança penas em leque.',sn:'Leque de penas',un:'Revoada',sk:'feather',uk:'wind'},
- sucata:{n:'Sucata',t:'fogo',hp:113,sp:.84,dm:0.98,re:50,d:'Robô de panela de pressão. Dispara o próprio punho.',sn:'Punho a vapor',un:'Válvula solta',sk:'fist',uk:'beam'},
- geada:{n:'Dona Geada',t:'gelo',hp:108,sp:.92,dm:1.05,re:64,d:'Cavaleira de alabarda. O gelo brota do chão.',sn:'Fio de geada',un:'Inverno inteiro',sk:'spike',uk:'spikes'},
- breu:{n:'Breu',t:'fogo',hp:94,sp:1.08,dm:1.05,re:62,d:'Facão comprido e passo leve. Corta de longe.',sn:'Corte de brasa',un:'Noite sem lua',sk:'cres',uk:'flurry'},
- trovoada:{n:'Mestre Trovoada',t:'vento',hp:91,sp:.9,dm:0.86,re:58,d:'Batuqueiro da tempestade. Cada batida chama um raio.',sn:'Batida do céu',un:'Bateria de raios',sk:'bolt',uk:'bolts'},
- porteira:{n:'Porteira',t:'fogo',hp:113,sp:.88,dm:0.94,re:50,d:'Luta com um portão de fazenda. Avança e empurra.',sn:'Abre alas',un:'Curral fechado',sk:'dash',uk:'gates'},
- motoca:{n:'Motoca',t:'vento',hp:100,sp:1.32,dm:1.06,re:46,d:'Entregadora de patins. A mais rápida da rua.',sn:'Entrega expressa',un:'Hora do rush',sk:'dash',uk:'flurry'},
- sereno:{n:'Sereno',t:'gelo',hp:86,sp:1,dm:0.84,re:60,d:'Vigia da madrugada. As mariposas do lampião caçam sozinhas.',sn:'Mariposa',un:'Ronda da noite',sk:'moth',uk:'moths'},
- filo:{n:'Filó',t:'vento',hp:100,sp:1.12,dm:1.01,re:54,d:'Rendeira brincalhona. Laça o rival e puxa para perto.',sn:'Laçada',un:'Toalha de festa',sk:'thread',uk:'doilies'},
- helice:{n:'Doutora Hélice',t:'fogo',hp:99,sp:.98,dm:0.9,re:52,d:'Inventora de escafandro. A hélice dá quatro pulos.',sn:'Engrenagem',un:'Chuva de peças',sk:'gear',uk:'gears'},
- cordel:{n:'Cordel',t:'vento',hp:97,sp:1.08,dm:0.99,re:58,d:'Xilogravura viva. Imprime cópias que saem correndo.',sn:'Segunda edição',un:'Tiragem completa',sk:'clone',uk:'clones'},
- poraque:{n:'Poraquê',t:'gelo',hp:85,sp:1.08,dm:0.88,re:68,d:'Mergulhador elétrico. O chicote é uma enguia.',sn:'Choque vivo',un:'Rio em curto',sk:'eel',uk:'shock'},
- dandara:{n:'Dandara Sol',t:'fogo',hp:89,sp:1.05,dm:0.9,re:56,d:'Capoeirista que guarda o sol do meio-dia nas costas.',sn:'Bola de sol',un:'Sol a pino',sk:'sun',uk:'beam'},
- tatu:{n:'Tatu',t:'gelo',hp:98,sp:1,dm:0.87,re:50,d:'Cavador de garras enormes. Recupera vida sozinho.',sn:'Escavação',un:'Terra revirada',sk:'dash',uk:'flurry',regen:.009},
- mandacaru:{n:'Mandacaru',t:'fogo',hp:98,sp:1.02,dm:0.97,re:60,d:'Guerreira do sertão. Atira espinhos e planta cactos.',sn:'Rajada de espinhos',un:'Sertão em flor',sk:'thorn',uk:'cacti'}};
+ brasa:{n:'Dona Brasa',t:'fogo',hp:96,sp:.9,dm:0.94,re:60,d:'Rainha do espetinho. Alcance longo e mão pesada.',sn:'Brasa voadora',un:'Rodízio completo',sk:'coal',uk:'fire'},
+ nino:{n:'Nino Gelo',t:'gelo',hp:106,sp:1.03,dm:1.08,re:56,d:'Vende raspadinha. As bolas de gelo deixam o rival lento.',sn:'Raspadinha',un:'Granizo na feira',sk:'ice',uk:'hail'},
+ pipa:{n:'Lia Pipa',t:'vento',hp:110,sp:1.2,dm:1.13,re:54,d:'Rápida e leve, com três pulos. A pipa vai e volta.',sn:'Pipa bumerangue',un:'Pé de vento',sk:'kite',uk:'wind'},
+ fole:{n:'Seu Fole',t:'vento',hp:107,sp:.88,dm:1,re:50,d:'Sanfoneiro. O som empurra quem estiver em volta.',sn:'Acorde aberto',un:'Arrasta-pé',sk:'ring',uk:'rings'},
+ ardida:{n:'Ardida',t:'fogo',hp:99,sp:1.14,dm:1.06,re:54,d:'Luta com duas colheres de pau. Avança cortando.',sn:'Passe picante',un:'Mil colheradas',sk:'dash',uk:'flurry'},
+ zeca:{n:'Zeca Peixe',t:'gelo',hp:104,sp:.86,dm:0.95,re:56,d:'Peixeiro grandalhão. Bate com o peixe inteiro.',sn:'Peixe quicante',un:'Maré cheia',sk:'fish',uk:'wave'},
+ guara:{n:'Guará',t:'vento',hp:101,sp:1.12,dm:1.04,re:50,d:'Lobo-guará de garras longas. Salta em cima do rival.',sn:'Bote',un:'Fúria do cerrado',sk:'dash',uk:'flurry'},
+ iara:{n:'Iara Maré',t:'gelo',hp:97,sp:1,dm:1.03,re:62,d:'Comanda o rio com o tridente. A bolha persegue o alvo.',sn:'Bolha viva',un:'Olho-d’água',sk:'orb',uk:'geyser'},
+ cora:{n:'Cora Coruja',t:'vento',hp:111,sp:1.02,dm:1.19,re:60,d:'Bruxa de três pulos. Lança penas em leque.',sn:'Leque de penas',un:'Revoada',sk:'feather',uk:'wind'},
+ sucata:{n:'Sucata',t:'fogo',hp:120,sp:.84,dm:1.03,re:50,d:'Robô de panela de pressão. Dispara o próprio punho.',sn:'Punho a vapor',un:'Válvula solta',sk:'fist',uk:'beam'},
+ geada:{n:'Dona Geada',t:'gelo',hp:105,sp:.92,dm:1.01,re:64,d:'Cavaleira de alabarda. O gelo brota do chão.',sn:'Fio de geada',un:'Inverno inteiro',sk:'spike',uk:'spikes'},
+ breu:{n:'Breu',t:'fogo',hp:95,sp:1.08,dm:1.05,re:62,d:'Facão comprido e passo leve. Corta de longe.',sn:'Corte de brasa',un:'Noite sem lua',sk:'cres',uk:'flurry'},
+ trovoada:{n:'Mestre Trovoada',t:'vento',hp:109,sp:.9,dm:1.03,re:58,d:'Batuqueiro da tempestade. Cada batida chama um raio.',sn:'Batida do céu',un:'Bateria de raios',sk:'bolt',uk:'bolts'},
+ porteira:{n:'Porteira',t:'fogo',hp:114,sp:.88,dm:0.96,re:50,d:'Luta com um portão de fazenda. Avança e empurra.',sn:'Abre alas',un:'Curral fechado',sk:'dash',uk:'gates'},
+ motoca:{n:'Motoca',t:'vento',hp:94,sp:1.32,dm:1,re:46,d:'Entregadora de patins. A mais rápida da rua.',sn:'Entrega expressa',un:'Hora do rush',sk:'dash',uk:'flurry'},
+ sereno:{n:'Sereno',t:'gelo',hp:90,sp:1,dm:0.87,re:60,d:'Vigia da madrugada. As mariposas do lampião caçam sozinhas.',sn:'Mariposa',un:'Ronda da noite',sk:'moth',uk:'moths'},
+ filo:{n:'Filó',t:'vento',hp:97,sp:1.12,dm:0.99,re:54,d:'Rendeira brincalhona. Laça o rival e puxa para perto.',sn:'Laçada',un:'Toalha de festa',sk:'thread',uk:'doilies'},
+ helice:{n:'Doutora Hélice',t:'fogo',hp:101,sp:.98,dm:0.92,re:52,d:'Inventora de escafandro. A hélice dá quatro pulos.',sn:'Engrenagem',un:'Chuva de peças',sk:'gear',uk:'gears'},
+ cordel:{n:'Cordel',t:'vento',hp:94,sp:1.08,dm:0.97,re:58,d:'Xilogravura viva. Imprime cópias que saem correndo.',sn:'Segunda edição',un:'Tiragem completa',sk:'clone',uk:'clones'},
+ poraque:{n:'Poraquê',t:'gelo',hp:99,sp:1.08,dm:1,re:68,d:'Mergulhador elétrico. O chicote é uma enguia.',sn:'Choque vivo',un:'Rio em curto',sk:'eel',uk:'shock'},
+ dandara:{n:'Dandara Sol',t:'fogo',hp:107,sp:1.05,dm:1.07,re:56,d:'Capoeirista que guarda o sol do meio-dia nas costas.',sn:'Bola de sol',un:'Sol a pino',sk:'sun',uk:'beam'},
+ tatu:{n:'Tatu',t:'gelo',hp:97,sp:1,dm:0.87,re:50,d:'Cavador de garras enormes. Recupera vida sozinho.',sn:'Escavação',un:'Terra revirada',sk:'dash',uk:'flurry',regen:.009},
+ mandacaru:{n:'Mandacaru',t:'fogo',hp:95,sp:1.02,dm:0.94,re:60,d:'Guerreira do sertão. Atira espinhos e planta cactos.',sn:'Rajada de espinhos',un:'Sertão em flor',sk:'thorn',uk:'cacti'}};
 for(const id in NOVOS){const [n,t,d,sn,un,sh,sc,pt,ut,look,hp,sp,re,x]=NOVOS[id];FI[id]={n,t,d,sn,un,hp,sp,dm:1.02,re,sk:pt=='corte'&&(ut=='rajada')?'dash':'gen',uk:'gen',sh,sc,pt,ut,jp:look.jumps,...x}}
 const IDS=Object.keys(FI);
 const HE={galo:{n:'Galo Bravo',d:'Corre pela rua bicando quem encontrar.'},cafe:{n:'Café da Vó',d:'Devolve 22 de vida na hora.'},carro:{n:'Carrinho',d:'Desce a ladeira e atropela com força.'},sombra:{n:'Guarda-sol',d:'Bloqueia todo dano por 3 segundos.'}};
@@ -401,7 +401,7 @@ function camera(){let P=G.P.filter(f=>!f.out);const hum=P.filter(f=>f.ctrl!='cpu
 function txt(s,x,y,z,c='#fff3d6',al='left',o=5){g.font=z+'px "Lilita One",Impact,sans-serif';g.textAlign=al;if(o){g.lineWidth=o;g.lineJoin='round';g.strokeStyle='#082830';g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)}
 const RQ=1.5,por={},full=(id,q=2)=>por[id+q]||(por[id+q]=render(id,idle(30),30,{},null,q));
 /* recorte do rosto */
-const HEAD=id=>id=='cora'?[122,38,76]:id=='sucata'||id=='zeca'?[122,58,62]:id=='tatu'||id=='capivara'?[124,52,76]:['cartola','chef','coroa','aba'].includes(CH[id].hat)?[116,46,76]:id=='helice'||id=='cosmonina'?[116,48,74]:[120,56,64];
+const HEAD=id=>id=='cora'?[122,38,76]:id=='sucata'||id=='zeca'?[122,58,62]:id=='tatu'||id=='capivara'?[124,52,76]:['cartola','chef','coroa','aba','viajante','dupla','trono','lua2','plumas'].includes(CH[id].hat)?[116,46,76]:id=='helice'||id=='cosmonina'?[116,48,74]:[120,56,64];
 function hud(){const n=G.P.length,m=10,w=n==2?Math.min(390,W/2-54):Math.min(240,(W-m*2-24)/(W<700?2:4));
   G.P.forEach((f,i)=>{const two=n>2&&W<700,right=n==2&&i==1,x=n==2?(right?W-m-w:m):two?m+(i%2)*(w+20):m+i*(W-m*2-w)/3,y=two?12+(i>>1)*78:(n>2?12:12),s=S(f);
     g.save();g.translate(right?x+w:x,y);g.scale(right?-1:1,1);
@@ -471,8 +471,8 @@ function banca(){const d=decks[who];$('who').innerHTML=[0,1].map(i=>`<button dat
 const face=id=>{const n='c'+id;if(icon[n])return icon[n];const c=document.createElement('canvas');c.width=c.height=128;const [a,b,z]=HEAD(id);c.getContext('2d').drawImage(full(id),a*2,b*2,z*2,z*2,0,0,128,128);return icon[n]=c.toDataURL()};
 let cur=load('cur','brasa'),flt='';if(!FI[cur])cur='brasa';
 function roster(){const inD=decks[who].map(b=>crate(b.c)).filter(c=>c.k=='f').map(c=>c.id);
-  $('flt').innerHTML=[['','Todos'],...Object.keys(TYPE).map(k=>[k,TYPE[k].n])].map(([k,n])=>`<button data-f="${k}" aria-pressed="${flt==k}">${n}</button>`).join('');
-  $('lF').innerHTML=IDS.filter(i=>!flt||FI[i].t==flt).map(i=>`<button class="chip ${FI[i].t}" data-p="${i}" aria-pressed="${cur==i}" aria-label="${FI[i].n}">${inD.includes(i)?'<i></i>':''}<img alt="" src="${face(i)}"></button>`).join('');
+  $('flt').innerHTML=[['','Todos'],...Object.keys(TYPE).map(k=>[k,TYPE[k].n]),['nord','Nórdicos'],['egit','Egípcios']].map(([k,n])=>`<button data-f="${k}" aria-pressed="${flt==k}">${n}</button>`).join('');
+  $('lF').innerHTML=IDS.filter(i=>!flt||FI[i].t==flt||FI[i].o==flt).map(i=>`<button class="chip ${FI[i].t}" data-p="${i}" aria-pressed="${cur==i}" aria-label="${FI[i].n}">${inD.includes(i)?'<i></i>':''}<img alt="" src="${face(i)}"></button>`).join('');
   const d=FI[cur],bar=(n,v)=>`<span>${n}</span><b class="bar"><u style="width:${Math.round(cl(v,.08,1)*100)}%"></u></b>`,b=TYPE[d.t].beats;
   $('dN').textContent=d.n;$('dT').textContent=`${TYPE[d.t].n}, vence ${TYPE[b].n}`;$('dD').textContent=d.d;$('dG').textContent=`Especial: ${d.sn}. Super: ${d.un}.`;$('det').className=d.t;
   $('dB').innerHTML=bar('Vida',(d.hp-70)/65)+bar('Força',(d.dm-.8)/.5)+bar('Velocidade',(d.sp-.7)/.65)+bar('Alcance',(d.re-38)/34);
