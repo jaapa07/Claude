@@ -17,7 +17,14 @@ for p in sys.argv[1:]:
     a, sr = sf.read(p); g = gcd(16000, sr)
     s, _ = M.transcribe(resample_poly(a, 16000 // g, sr // g).astype(np.float32), language='pt')
     print(' '.join(x.text.strip() for x in s), flush=True)"""
-norm = lambda s: re.sub(r"[^\w ]", "", s.lower())
+U = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove".split()
+D = "x x vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split(); C = "x cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+def num(n):   # the transcriber writes numbers as digits: turn them back into words before checking
+    if n >= 10**6: return num(n // 10**6) + " milhões " + (num(n % 10**6) if n % 10**6 else "")
+    if n >= 1000: return ("" if n < 2000 else num(n // 1000) + " ") + "mil " + (num(n % 1000) if n % 1000 else "")
+    if n >= 100: return "cem" if n == 100 else C[n // 100] + (" e " + num(n % 100) if n % 100 else "")
+    return U[n] if n < 20 else D[n // 10] + (" e " + U[n % 10] if n % 10 else "")
+norm = lambda s: re.sub(r"[^\w ]", "", re.sub(r"\d+", lambda x: num(int(x[0])), re.sub(r"(?<=\d)\.(?=\d{3})", "", s.lower())))
 for i, L in enumerate(spec["lines"]):
     out = os.path.join(part, "vo", f"line{i:02d}.wav")
     if os.path.exists(out): continue
