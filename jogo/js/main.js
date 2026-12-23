@@ -1,7 +1,7 @@
 // Laço principal: entrada, exploração, diálogos, menus, salvamento.
 import * as THREE from 'three';
 import { personFrames, portrait, trabalha } from './sprites.js';
-import { folha } from './estampas.js';
+import { folha, ilustrado, corpo, razao } from './estampas.js';
 import { Post, HERO } from './post.js';
 import { Field, Ent } from './world.js';
 import { Battle, stats, ARTS, IDS } from './battle.js';
@@ -166,7 +166,7 @@ function step(dt) {
 }
 folha.then(() => {
 field = new Field('mundo', S); S.flags.fim = 1; $('cont').hidden = !localStorageHas(); function localStorageHas() { try { return !!localStorage.getItem(KEY); } catch { return false; } }
-for (const id of IDS) $('herois').append(tela(personArt(id, 'idle'))); $('load').hidden = true; $('choices').hidden = false; ($('cont').hidden ? $('new') : $('cont')).focus({ preventScroll: true }); requestAnimationFrame(frame);
+for (const id of IDS) { const c = tela(ilustrado(id) ? corpo(id, 'idle', 0, 0) : personArt(id, 'idle')); if (ilustrado(id)) c.style.cssText = `width:${c.width / razao(id)}px;image-rendering:auto`; $('herois').append(c); }; $('load').hidden = true; $('choices').hidden = false; ($('cont').hidden ? $('new') : $('cont')).focus({ preventScroll: true }); requestAnimationFrame(frame);
 window.claude?.hot?.snapshot?.(() => mode === 'title' ? null : S);
 window.jogo = { get S() { return S; }, get mode() { return mode; }, get battle() { return battle; }, get hero() { return hero; }, get field() { return field; }, enter, fight, held, press, step, recruit, setLead, get info() { return R.info.render; } };
 });

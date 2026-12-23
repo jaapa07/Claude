@@ -28,4 +28,4 @@ export function retrato(id, humor = 'neutro', fala, pisca) {
   drawPerson(t, id, 's', { ax: 4, bx: -3, rx: 2, lx: 5, ...HUMOR[humor], ...(fala ? { talk: 1 } : fala === false ? { fechada: 1 } : {}), ...(pisca ? { shut: 1 } : {}) }); return t.pronto();
 }
 const guarda = {};
-export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= ilustrado(id) ? busto(id, fala, pisca) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c; }
+export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= ilustrado(id) ? busto(id, fala, pisca, humor) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c; }
