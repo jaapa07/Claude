@@ -22,7 +22,7 @@ plano(w('dormir', 10, -.5), (t, u, d) => { atras('corredor'); desenho(540, 940, 
 plano(I(11), (t, u, d) => { const k = clamp(u / .6); ROS(t, { incl: lerp(.3, .1, k), mE: [lerp(-300, -170, k), lerp(-560, -300, k)], mD: [lerp(290, 170, k), lerp(-600, -300, k)] }, 2.0, 2380); });
 plano(I(12), (t, u, d) => ROS(t, { incl: .1, lagrima: 1 }, 2.9 + .2 * u / d, 2980 + 160 * u / d));
 plano(I(13), (t, u, d) => ROS(t, { incl: .06, lagrima: 1, rosto: .16 * suave(u / d), mE: [-40, -560], mD: [40, -560] }, 2.1, 2430));
-const PORTA = (t, k, o = {}) => { const q = co('penumbra', 'apagao', .3); q.p13.rotation.y = Math.PI / 2 - 1.5 * k; olha(o.e || [.95, 1.5, -14.6], o.a || [-1.75, 1.35, -17.6], o.f || 56); luz(-1.2, 1.4, -17.2, '#ffd070', 1.4 * k, 4); cena(q, SZ(-17, 8)); };
+const PORTA = (t, k, o = {}) => { const q = co('penumbra', 'apagao', .3); q.placa13.visible = false; q.p13.rotation.y = Math.PI / 2 - 1.5 * k; olha(o.e || [.95, 1.5, -14.6], o.a || [-1.75, 1.35, -17.6], o.f || 56); luz(-1.2, 1.4, -17.2, '#ffd070', 1.4 * k, 4); cena(q, SZ(-17, 8)); };
 plano(I(14), (t, u, d) => { const f = pisca(t, 2, -1), k = suave((t - w('porta', 14) + .1) / .9); PORTA(t, k); g.fillStyle = `rgba(4,4,16,${.6 * (1 - f)})`; g.fillRect(0, 0, 1080, 1920); escuro(.7, 480, 860, 860); });
 plano(I(15), (t, u, d) => { atras('corredor'); const k = saiE((t - w('restaurante', 15) + .3) / .35); desenho(540, 760, 1.25, c => { placaR(c, k > .1 ? 'RESTAURANTE' : ''); }, .02 * S(t * 2)); escuro(.82, 540, 780, 680); });
 plano(I(16), (t, u, d) => TOB(t, { cara: 'estrela', boca: voz(t, 16), s: 1.5, e: .4 }));
