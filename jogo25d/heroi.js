@@ -36,10 +36,19 @@ function Heroi() {
   const fitas = [fita(9, .16), fita(7, .13)];
   // cauda anelada: contas que seguem umas às outras
   const NC = 13, cauda = [], cpt = []; for (let i = 0; i < NC; i++) { const u = i / (NC - 1), r = .115 + .085 * Math.sin(Math.min(1, u * 1.15) * Math.PI * .8), k = (i >> 1) % 2 ? COR.escuro : COR.peloC; const o = peca(m => B(m, 0, 0, 0, r * 1.15, r, r, k, k)); cauda.push(o); cpt.push(new T.Vector3()) }
+  // roupas: só uma visível por vez
+  const O = [C('#b8741a'), C('#ffd65a')], A = [C('#123a86'), C('#3f8fe8')], F = [C('#3c464e'), C('#c3d0d8')], bl = (m, x, y, z, a, b, c, k, rx = 0, ry = 0, rz = 0) => m.add(geo.bloco(.12), mat4(x, y, z, rx, ry, rz, a, b, c), k[0], k[1]);
+  const traje = { farao: new T.Group(), viking: new T.Group(), sol: new T.Group() }, veste = { farao: new T.Group(), viking: new T.Group(), sol: new T.Group() };
+  traje.farao.add(peca(m => { B(m, -.05, .13, 0, .39, .3, .38, A[0], A[1]); for (let i = 0; i < 3; i++) m.add(geo.toro(.1), mat4(-.06 - i * .1, .15, 0, 0, Math.PI / 2, 0, .37 - i * .035, .33 - i * .03, .3), ...O); for (const z of [-1, 1]) for (let i = 0; i < 4; i++) bl(m, -.1, -.02 - i * .12, z * (.35 + i * .015), .3, .12, .1, i % 2 ? O : A, z * -.1); bl(m, .22, .3, 0, .12, .09, .5, O, 0, 0, -.3); m.add(geo.cone(6), mat4(.32, .45, 0, 0, 0, -.25, .06, .28, .05), ...O); m.add(geo.cil(.7, 6), mat4(.42, -.32, 0, 0, 0, .15, .05, .22, .05), ...O) }));
+  veste.farao.add(peca(m => { for (let i = 0; i < 3; i++) m.add(geo.toro(.16), mat4(.02, .83 - i * .055, 0, Math.PI / 2, 0, 0, .24 + i * .045, .24 + i * .045, .3), ...(i % 2 ? A : O)) }));
+  traje.viking.add(peca(m => { m.add(geo.cil(.3, 12), mat4(-.02, .3, 0, 0, 0, 0, .35, .3, .34), ...F); m.add(geo.toro(.13), mat4(-.01, .17, 0, Math.PI / 2, 0, 0, .35, .34, .34), ...O); bl(m, .33, .1, 0, .06, .24, .08, F); for (const z of [-1, 1]) for (let i = 0; i < 6; i++) { const u = i / 5; B(m, -.02, .24 + u * u * .36, z * (.34 + Math.sin(u * 1.5) * .22), .085 * (1.1 - u * .85), .085 * (1.1 - u * .8), .085 * (1.1 - u * .85), C('#a08a62'), C('#fff0cc')) } }));
+  veste.viking.add(peca(m => { for (let i = 0; i < 10; i++) { const a = i * .63; B(m, Math.cos(a) * .24 - .02, .84, Math.sin(a) * .26, .12, .1, .12, C('#8d8478'), C('#f0e8dc')) } m.add(geo.cil(1, 14), mat4(-.32, .56, 0, 0, 0, Math.PI / 2, .3, .06, .3), C('#8f1f24'), C('#e2483c')); B(m, -.37, .56, 0, .06, .08, .08, ...F) }));
+  traje.sol.add(peca(m => { for (let i = 0; i < 9; i++) { const a = -1.5 + i * .375 + 1.57; m.add(geo.cone(5), mat4(-.12, .1 + Math.sin(a) * .5, Math.cos(a) * .5, -a + 1.57, 0, 0, .07, i % 2 ? .22 : .36, .05), C('#ffb020').multiplyScalar(1.5), C('#fff2a8').multiplyScalar(1.9)) } m.add(geo.toro(.09), mat4(-.12, .1, 0, 0, Math.PI / 2, 0, .42), C('#ffb020').multiplyScalar(1.5), C('#ffe27a').multiplyScalar(1.7)) }, mats.luz));
+  for (const k in traje) { cab.add(traje[k]); corpo.add(veste[k]); traje[k].visible = veste[k].visible = false }
   // folha-planador
   const folha = peca(m => { const n = 10, L = 1.25; for (let i = 0; i < n; i++) for (const z of [-1, 1]) { const f = u => { const w = Math.sin(Math.pow(u, .8) * Math.PI) * .62 + .02; return [[(u - .5) * 2 * L, -Math.pow(u * 2 - 1, 2) * .3 + .1, 0], [(u - .5) * 2 * L, -Math.pow(u * 2 - 1, 2) * .3 - w * .28 + .1, z * w]] }, [a, b] = f(i / n), [c, d] = f((i + 1) / n), nn = [0, .9, z * .4]; m.tri(a, b, c, nn, COR.folhaC, COR.folha, COR.folhaC); m.tri(b, d, c, nn, COR.folha, COR.folha, COR.folhaC) } }, FIT);
   const cabo = peca(m => m.add(geo.cil(1, 5), mat4(0, -.3, 0, 0, 0, 0, .03, .7, .03), COR.folha, COR.folhaC)); folha.add(cabo); corpo.add(folha);
-  const giro = new T.Mesh(new T.RingGeometry(.75, 1.75, 40, 1, 0, 4.6), new T.ShaderMaterial({ transparent: true, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending, uniforms: { a: { value: 0 } }, vertexShader: 'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;uniform float a;void main(){float r=length(v),an=atan(v.y,v.x);if(an<0.)an+=6.2832;float k=an/4.6*smoothstep(.75,1.5,r)*smoothstep(1.75,1.6,r);gl_FragColor=vec4(vec3(1.,.72,.38)*k*a,1.);}' }));
+  const giro = new T.Mesh(new T.RingGeometry(.75, 1.75, 40, 1, 0, 4.6), new T.ShaderMaterial({ transparent: true, side: T.DoubleSide, depthWrite: false, ...Arte.ADD, uniforms: { a: { value: 0 } }, vertexShader: 'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;uniform float a;void main(){float r=length(v),an=atan(v.y,v.x);if(an<0.)an+=6.2832;float k=an/4.6*smoothstep(.75,1.5,r)*smoothstep(1.75,1.6,r);gl_FragColor=vec4(vec3(1.,.72,.38)*k*a,1.);}' }));
   giro.rotation.x = -1.35; giro.position.y = .6; raiz.add(giro);
   const grupo = new T.Group(); grupo.add(raiz, ...cauda, ...fitas.map(f => f.o));
   let fase = 0, vira = 0, esq = 1, vEsq = 0, ab = 0, pisca = 2, novo = true, chaoAnt = true; const v = new T.Vector3(), w = new T.Vector3();
@@ -49,7 +58,7 @@ function Heroi() {
   }
   // o: posição no mundo, th: direção do caminho, S: estado da simulação
   function anima(S, o, th, t, dt, extra = {}) {
-    raiz.position.copy(o); const alvo = S.dir > 0 ? 0 : Math.PI; vira += (alvo - vira) * Math.min(1, dt * 16);
+    raiz.position.copy(o); raiz.position.y -= S.afu * .42; const alvo = S.dir > 0 ? 0 : Math.PI; vira += (alvo - vira) * Math.min(1, dt * 16);
     const vx = Math.abs(S.vs), corre = Math.min(1, vx / 8), ar = !S.chao; fase += dt * (5 + vx * 1.75) * (S.chao ? 1 : .4);
     if (S.chao && !chaoAnt) { esq = .68; vEsq = 0 } if (!S.chao && chaoAnt && S.vy > 5) { esq = 1.28; vEsq = 0 } chaoAnt = S.chao;
     vEsq += ((1 - esq) * 260 - vEsq * 17) * dt; esq += vEsq * dt; esq = Math.max(.6, Math.min(1.4, esq));
@@ -73,7 +82,7 @@ function Heroi() {
     fitas.forEach((f, j) => { v.set(-.26, .87, .1 - j * .12).applyMatrix4(corpo.matrixWorld); const b2 = v.clone(); segue(f.pt, b2, .13, w, i => -2.6 - j, dt, 11 + j * 3, t); f.pt.forEach((p, i) => { const l = f.larg * (.55 + .7 * i / f.n); f.p[i * 6] = p.x; f.p[i * 6 + 1] = p.y + l / 2; f.p[i * 6 + 2] = p.z; f.p[i * 6 + 3] = p.x; f.p[i * 6 + 4] = p.y - l / 2; f.p[i * 6 + 5] = p.z }); f.g.attributes.position.needsUpdate = true });
     novo = false;
   }
-  return { grupo, anima, reinicia() { novo = true } };
+  return { roupa(n) { for (const k in traje) traje[k].visible = veste[k].visible = k === n }, grupo, anima, reinicia() { novo = true } };
 }
 window.Heroi = Heroi; window.Peca = peca; window.Bola = B;
 })();

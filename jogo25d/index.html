@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Caju e o Sol Engolido</title>
-<meta name="claude:search" content="Jogo de plataforma 2.5D em português: o quati Caju corre, plana com uma folha e gira a cauda por uma mata dourada, uma usina em preto e branco e uma cidade neon, encontrando múmias, guardas chacais, draugr, vikings e lobos de gelo, até enfrentar a máquina que engoliu o sol. Joga no celular ou no teclado. Platformer, side-scroller, jogo de aventura em 3D com caminho curvo.">
+<meta name="claude:search" content="Jogo de plataforma 2.5D em português: o quati Caju corre, plana com uma folha e gira a cauda por cinco mundos: mata dourada, deserto egípcio, usina em preto e branco, fiorde nórdico e cidade neon. Tem múmias, najas, vikings, lobos de gelo, três chefes, perseguições e roupas para liberar. Joga no celular ou no teclado. Platformer, side-scroller, jogo de aventura em 3D com caminho curvo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -20,14 +20,20 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #menu h1{font-size:clamp(46px,11vmin,92px);line-height:.86;color:var(--sol);-webkit-text-stroke:.16em var(--tinta);paint-order:stroke fill;text-shadow:0 .09em 0 var(--tinta)}
 #menu h1 span{display:block;font-size:.66em;color:var(--creme);margin-top:.12em}
 #menu p{max-width:25em;margin-top:12px;text-shadow:0 1px 3px #000}
-#fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:720px}
-#fases button{position:relative;text-align:left;padding:12px 14px;min-height:92px;border-radius:16px;overflow:hidden;box-shadow:0 5px 0 #0007;border:3px solid var(--tinta);line-height:1.05;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-shadow:0 2px 0 #0008;transition:transform .12s}
-#fases button:active{transform:translateY(4px)}
-#fases button:nth-child(1){background:radial-gradient(circle at 80% 20%,#ffe486,#d98f24 45%,#2f6a35)}
-#fases button:nth-child(2){background:radial-gradient(circle at 75% 15%,#fff,#8b9296 40%,#202426)}
-#fases button:nth-child(3){background:radial-gradient(circle at 80% 105%,#ff6a45,#1c5a6c 60%,#071620)}
-#fases button[disabled]{filter:grayscale(.7) brightness(.55);cursor:default}
-#fases small{font:900 13px Nunito,sans-serif}
+#fases{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x;scrollbar-width:none;margin:0 calc(-20px - var(--sr)) 0 calc(-20px - var(--sl));padding:4px calc(20px + var(--sr)) 8px calc(20px + var(--sl))}
+#fases::-webkit-scrollbar{display:none}
+#fases button{position:relative;flex:1 0 168px;max-width:240px;scroll-snap-align:center;text-align:left;padding:12px 14px;height:clamp(84px,21vh,150px);border-radius:16px;box-shadow:0 5px 0 #0007;border:3px solid var(--tinta);line-height:1.05;display:flex;flex-direction:column;color:#fff;text-shadow:0 2px 3px #000c;transition:transform .12s;background-size:cover;background-position:center}
+#fases button:active,#acoes button:active{transform:translateY(4px)}
+#fases .mata{background-image:linear-gradient(#0008,#0000 55%,#0009),url(capas/mata.jpg)}#fases .areias{background-image:linear-gradient(#0008,#0000 55%,#0009),url(capas/areias.jpg)}#fases .usina{background-image:linear-gradient(#0008,#0000 55%,#0009),url(capas/usina.jpg)}#fases .fiorde{background-image:linear-gradient(#0008,#0000 55%,#0009),url(capas/fiorde.jpg)}#fases .cidade{background-image:linear-gradient(#0008,#0000 55%,#0009),url(capas/cidade.jpg)}
+#fases button[disabled]{filter:grayscale(.8) brightness(.5);cursor:default}
+#fases small{font:900 13px/1.2 Nunito,sans-serif;margin-top:auto}
+.sois{display:flex;gap:4px;margin-top:6px}.sois i,#fs i{width:15px;height:15px;border-radius:50%;background:#0007;border:2px solid #fff9}.sois i.s,#fs .s i{background:var(--sol);border-color:#fff3b0;box-shadow:0 0 8px var(--sol)}
+#acoes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+#acoes button{min-height:46px;padding:0 18px;border-radius:14px;background:#2a1208d0;border:3px solid #ffffff30;font-size:18px}
+#acoes #conta{background:var(--brasa);border-color:var(--tinta)}
+#fs{display:flex;justify-content:center;gap:18px;margin:2px 0 8px;font-weight:900;font-size:13px}#fs div{opacity:.5}#fs .s{opacity:1}#fs i{display:block;width:34px;height:34px;margin:0 auto 4px;border:3px solid var(--tinta);background:#0002}#fs .s i{border-color:var(--tinta);box-shadow:none}
+#fn{background:var(--sol);border-radius:10px;padding:6px 10px;margin:8px 0;font:400 19px "Lilita One",sans-serif}
+#roupas{align-items:center;justify-content:flex-end;pointer-events:none;background:none}#roupas>div{pointer-events:auto;background:#fff3d6f2;width:min(340px,52%)}#rl button small{display:block;font:700 13px Nunito,sans-serif;opacity:.8}#rl button{padding:7px 10px}#rl button[disabled]{opacity:.45;cursor:default}
 /* placar */
 #hud{position:fixed;inset:0;pointer-events:none}
 #topo{position:absolute;top:calc(12px + var(--st));left:calc(14px + var(--sl));display:flex;gap:14px;align-items:center}
@@ -41,8 +47,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #chefe div{height:13px;border-radius:9px;background:#1a0a06;border:3px solid var(--tinta);overflow:hidden}#chefe div i{display:block;height:100%;background:linear-gradient(#ffd75a,#e2482a);transition:width .3s}
 #dica{position:absolute;left:50%;top:21%;transform:translateX(-50%);background:#2a1208d9;padding:9px 18px;border-radius:99px;text-align:center;max-width:88vw;font-size:17px;transition:opacity .3s;opacity:0}
 #dica.on{opacity:1}
-#nome{position:absolute;left:0;right:0;top:36%;text-align:center;font:400 clamp(40px,10vmin,84px) "Lilita One",sans-serif;-webkit-text-stroke:.14em var(--tinta);paint-order:stroke fill;opacity:0}
-#nome.on{animation:nm 2.8s}@keyframes nm{0%{opacity:0;transform:translateY(24px)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
+#nome{position:absolute;left:16px;right:16px;top:30%;text-align:center;line-height:1;font:400 clamp(40px,10vmin,84px) "Lilita One",sans-serif;-webkit-text-stroke:.14em var(--tinta);paint-order:stroke fill;opacity:0}
+#nome small{display:block;font:900 clamp(16px,2.6vmin,22px)/1.35 Nunito,sans-serif;-webkit-text-stroke:0;text-shadow:0 1px 4px #000,0 0 12px #000;margin-top:10px}
+#combo{position:absolute;right:calc(22px + var(--sr));top:22%;font:400 30px "Lilita One",sans-serif;color:var(--sol);-webkit-text-stroke:6px var(--tinta);paint-order:stroke fill;opacity:0}#combo.on{animation:cb 1.3s}@keyframes cb{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.2)}30%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+#nome.baixo{top:auto;bottom:max(9%,var(--sb,0px))}#nome.on{animation:nm 3.6s}@keyframes nm{0%{opacity:0;transform:translateY(24px)}15%,75%{opacity:1;transform:none}100%{opacity:0}}
 /* toque */
 #toque{display:none}.dedo #toque{display:block}
 #dir{position:absolute;pointer-events:auto;left:0;bottom:0;width:46%;height:62%}
@@ -60,25 +68,26 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cartao button.p{background:var(--brasa);color:#fff}
 .lin{display:flex;justify-content:space-between;border-bottom:2px solid #2a120822;padding:6px 2px}.lin span:last-child{font:400 20px "Lilita One",sans-serif}
 #carga{position:fixed;inset:0;display:grid;place-items:center;background:#2a1a0c;font:400 26px "Lilita One",Impact,sans-serif;color:var(--sol);transition:opacity .4s}
-@media(max-width:560px){#fases{gap:8px}#fases button{padding:10px;font-size:16px;min-height:104px}#menu{background:linear-gradient(#2a1208bb,#0000 45%,#2a1208aa)}#chefe{top:calc(66px + var(--st));width:64vw}}
-@media(max-height:430px){#fases button{min-height:66px;font-size:17px}#menu p{margin-top:6px;font-size:14px;max-width:32em}.cartao h2{font-size:26px;margin-bottom:4px}.cartao>div{padding:14px 20px}.cartao button{min-height:44px;margin-top:7px}.lin{padding:2px}}
+@media(max-width:560px){#fases button{height:128px}#roupas{align-items:flex-end;justify-content:center}#roupas>div{width:100%}#rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}#menu{background:linear-gradient(#2a1208bb,#0000 45%,#2a1208aa)}#chefe{top:calc(66px + var(--st));width:64vw}}
+@media(max-height:430px){#fases button{height:88px;font-size:17px;flex-basis:150px}#acoes{margin-bottom:8px}#acoes button{min-height:44px;font-size:16px}#rl button{padding:3px 10px;font-size:17px}#fs i{width:22px;height:22px}#fs{margin:0}#menu p{margin-top:6px;font-size:14px;max-width:32em}.cartao h2{font-size:26px;margin-bottom:4px}.cartao>div{padding:14px 20px}.cartao button{min-height:44px;margin-top:7px}.lin{padding:2px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s;transition:none!important}}
 </style></head><body>
 <canvas id="tela" aria-label="Jogo Caju e o Sol Engolido"></canvas>
 <div id="hud" hidden>
   <div id="topo"><div id="vida"></div><div class="n"><i></i><span id="nl">0</span></div><div class="n" id="ns"></div></div>
   <div id="chefe" hidden>Engole-Luz<div><i></i></div></div>
-  <div id="nome"></div><div id="dica"></div>
+  <div id="nome"><span></span><small></small></div><div id="combo"></div><div id="dica"></div>
   <div id="toque"><div id="dir"><div><i></i></div></div><div class="bt" id="br">Rabo</div><div class="bt" id="bp">Pular</div></div>
   <button id="pausa" aria-label="Pausar"></button>
 </div>
 <div id="menu" class="cam" hidden>
   <div><h1>Caju<span>e o Sol Engolido</span></h1><p>A máquina Engole-Luz comeu o sol. Caju, o quati, vai atrás dela com um lenço, uma folha e um rabo giratório.</p></div>
-  <div id="fases"></div>
+  <div><div id="acoes"><button id="conta" hidden></button><button id="vest">Roupas</button></div><div id="fases"></div></div>
 </div>
-<div id="parado" class="cam cartao" hidden><div><h2>Pausa</h2><button class="p" id="segue">Continuar</button><button id="somb">Som: ligado</button><button id="refaz">Recomeçar a fase</button><button id="sai">Escolher outra fase</button></div></div>
-<div id="final" class="cam cartao" hidden><div><h2 id="ft"></h2><div id="fl"></div><button class="p" id="prox"></button><button id="fsai">Escolher outra fase</button></div></div>
+<div id="parado" class="cam cartao" hidden><div><h2>Pausa</h2><button class="p" id="segue">Continuar</button><button id="somb">Som: ligado</button><button id="cheia" hidden>Tela cheia</button><button id="refaz">Recomeçar a fase</button><button id="sai">Escolher outra fase</button></div></div>
+<div id="final" class="cam cartao" hidden><div><h2 id="ft"></h2><div id="fs"></div><div id="fn" hidden></div><div id="fl"></div><button class="p" id="prox"></button><button id="fsai">Escolher outra fase</button></div></div>
+<div id="roupas" class="cam cartao" hidden><div><h2>Roupas</h2><p id="rt"></p><div id="rl"></div><button class="p" id="rvolta">Voltar</button></div></div>
 <div id="carga">Acendendo os vaga-lumes…</div>
 <script src="three.min.js"></script>
-<script src="sim.js"></script><script src="fases.js"></script><script src="arte.js"></script><script src="heroi.js"></script><script src="personagens.js"></script><script src="mundo.js"></script><script src="som.js"></script><script src="jogo.js"></script>
+<script src="sim.js"></script><script src="fases.js"></script><script src="arte.js"></script><script src="heroi.js"></script><script src="personagens.js"></script><script src="cenarios.js"></script><script src="chefes.js"></script><script src="mundo.js"></script><script src="som.js"></script><script src="jogo.js"></script>
 </body></html>
