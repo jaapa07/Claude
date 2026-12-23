@@ -260,16 +260,16 @@
   },
   {
    "voice": "narradora",
-   "text": "E no guichê número três estava ele. O tigre. De crachá.",
+   "text": "E atrás do balcão estava ele. O tigre. De crachá.",
    "key": {
     "crachá": "yellow"
    },
    "must": [
-    "guichê",
+    "balcão",
     "tigre",
     "crachá"
    ],
-   "say": "E no guichê número três estava ele. O tigre. De crachá."
+   "say": "E atrás do balcão estava ele. O tigre. De crachá."
   },
   {
    "voice": "tigre",
@@ -380,15 +380,15 @@
   },
   {
    "voice": "atendente",
-   "text": "Se é gato, então ele faz miau.",
+   "text": "Se é um gato… aceito. Mas ele tem que miar.",
    "key": {
-    "miau": "yellow"
+    "miar": "yellow"
    },
    "must": [
     "gato",
-    "miau"
+    "miar"
    ],
-   "say": "Se é gato, então ele faz miau."
+   "say": "Se é um gato... aceito. Mas ele tem que miar."
   },
   {
    "voice": "narradora",
@@ -406,7 +406,7 @@
   },
   {
    "voice": "tigre",
-   "text": "Está bem. Miau.",
+   "text": "Está bem, está bem. Miau… miau.",
    "key": {
     "Miau": "yellow"
    },
@@ -414,7 +414,7 @@
     "bem",
     "miau"
    ],
-   "say": "Está bem. Miau.",
+   "say": "Está bem, está bem. Miau... miau.",
    "pause": 0.5
   },
   {

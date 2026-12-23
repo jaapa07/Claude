@@ -293,7 +293,7 @@ bento|Você está vendendo lugar na *fila*?!|você lugar fila
 iris|Eu era espiã. Foi um passo para trás, mas aqui tem plano de *saúde*.|espiã passo saúde
 bento|Mas isso é _furar_ fila!|furar fila
 iris|Não, querido. Isso é *consultoria*.|querido consultoria
-narradora|E no guichê número três estava ele. O tigre. De *crachá*.|guichê tigre crachá
+narradora|E atrás do balcão estava ele. O tigre. De *crachá*.|balcão tigre crachá
 tigre|Próximo! Diga o nome, a espécie e o motivo da _mordida_.|próximo nome motivo
 bento|Tigre, sou eu! Eu vim te buscar!|tigre buscar
 tigre|Me tira daqui. O vale-refeição só funciona em um lugar. E esse lugar _fechou_.|tira lugar fechou
@@ -303,9 +303,9 @@ coruja|Diz que é um gato. Gato não precisa de *formulário*.|gato precisa form
 bento|Moça, isso aí é um *gato*.|moça gato
 atendente|Esse gato tem _dois_ metros.|gato metros
 bento|É que ele come muito.|come muito
-atendente|Se é gato, então ele faz *miau*.|gato miau
+atendente|Se é um gato… aceito. Mas ele tem que *miar*.|gato miar
 narradora|O rei das feras olhou para o céu. E engoliu três mil anos de _orgulho_.|rei feras orgulho||.5
-tigre|Está bem. *Miau*.|bem miau||.5
+tigre|Está bem, está bem. *Miau*… miau.|bem miau||.5
 atendente|Liberado! Próximo!|liberado próximo
 tigre|Se você contar isso para alguém… eu te _como_.|contar alguém
 bento|Um já foi. Agora faltam *cinco*.|agora faltam cinco
