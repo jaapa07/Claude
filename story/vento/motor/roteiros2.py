@@ -35,7 +35,7 @@ g|Eu não tenho *troco.:red*|.7
 f|Os dois se olharam em silêncio por *quatro:yellow* minutos.|.8
 m|Aceita *cartão?:teal*|.35
 g|A maquininha *derreteu.:red*|.4
-g|*Todas:red* derretem.|.7
+g|Toda semana *derrete:red* uma.|.7
 f|Foi aí que a mochila *arrotou.:purple*|.6
 p|Oi. O arroz tá *ótimo.:yellow*|.5
 m|Tem um bicho *comendo:red* a entrega!|.4

@@ -13,7 +13,7 @@ plano(I(5), (t, u, d) => tp(t, { boca: voz(t, 5), cara: 'ponto' }));
 // 6. she looks harder
 plano(I(6), (t, u, d) => { np(t, { cara: 'normal', olho: .6, br: -.3 }); });
 plano(w('Limpou', 6, -.05), (t, u, d) => { pagina(t, '#ffd0e0', '#e07ca8', 'bolas'); const a = S(t * 16) * 34; desenho(540, 900, 1.8, c => { for (const s of [-1, 1]) { D.bola(c, s * 130, 0, 110, 104, '#d8f4ff', 13); D.traco(c, [[s * 130 - 40, 30], [s * 130 + 20, -50]], 18, '#fff', 1, 1); } D.traco(c, [[-22, -10], [0, -24], [22, -10]], 15, '#1c1430', 1, 1); D.forma(c, [[60 + a, -60, 1], [220 + a, -70, 1], [230 + a, 70, 1], [150 + a, 100], [70 + a, 80, 1]], '#fff3dc', 8); for (let i = 0; i < 4; i++) D.bola(c, 100 + a + i * 32, -30 + (i % 2) * 60, 10, 10, '#ff8ab0', 0); }); });
-plano(w('Olhou', 6, -.05), (t, u, d) => { np(t, { cara: 'normal', s: 1.6 + .2 * suave(u / d), br: t > F(6) - .4 ? 1 : -.2 }); });
+plano(w('Olhou#2', 6, -.05), (t, u, d) => { np(t, { cara: 'normal', s: 1.6 + .2 * suave(u / d), br: t > F(6) - .4 ? 1 : -.2 }); });
 plano(I(7), (t, u, d) => { np(t, { boca: voz(t, 7), cara: 'normal', br: 1, brilho: 1, sorriso: 1 }); });
 plano(I(8), (t, u, d) => { const k = u / d; pagina(t, '#8c3cd8', '#1c0840', 'raios'); desenho(540, 1500, 2.6, c => D.corpo(c, { quem: 'kuro', t, pose: 'ergue', capa: '#4c1c7c', boca: voz(t, 8), cara: 'raiva', corado: 1 }), S(t * 30) * .01); linhas(t, 540, 900, 600, 50, '#e0b0ff', .6); if (t > w('Imperador', 8)) estalo(t, w('Imperador', 8), 540, 330, .7, 'DAS TREVAS!', '#d79aff'); });
 plano(I(9), (t, u, d) => { np(t, { boca: voz(t, 9), sorriso: 1, br: .5 }); });

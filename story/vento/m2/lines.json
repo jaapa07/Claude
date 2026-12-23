@@ -72,9 +72,9 @@
   },
   {
    "v": "g",
-   "text": "Todas derretem.",
+   "text": "Toda semana derrete uma.",
    "key": {
-    "Todas": "red"
+    "derrete": "red"
    },
    "pause": 0.7
   },
