@@ -130,7 +130,7 @@ f|E ele abriu a *porta.:yellow*|1.0
 f|Será que ela vai lembrar dele? Comenta aí!|.4""", 'EP 7: O CHECK-OUT'),
 'h7': ("O check-out", """
 f|O Tobias parou na frente dela. Tremendo. E *cantou.:teal*|.8
-v|Eu conheço essa *voz.:teal*|.8
+v|Eu conheço essa *música.:teal*|.8
 t|Oi, mãe. Desculpa a *demora.:teal*|1.0
 f|E no lugar do vazio, apareceu um *rosto.:yellow*|.9
 c|Você *cresceu,:teal* meu filho.|1.0

@@ -16,9 +16,9 @@
   },
   {
    "v": "v",
-   "text": "Eu conheço essa voz.",
+   "text": "Eu conheço essa música.",
    "key": {
-    "voz.": "teal"
+    "música.": "teal"
    },
    "pause": 0.8
   },
