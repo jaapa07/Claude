@@ -214,7 +214,7 @@ duck = 1 - 0.55 * np.clip(venv / 0.04, 0, 1)
 fx = np.zeros(N)
 for c in spec.get("sfx", []):
     s = int(when(c["at"]) * SR); x = make(c["type"]); x = x / (np.abs(x).max() + 1e-9)
-    e = min(N, s + len(x)); fx[s:e] += float(c.get("vol", 0.7)) * x[:e - s]
+    s = max(0, s); e = min(N, s + len(x)); fx[s:e] += float(c.get("vol", 0.7)) * x[:e - s]
 # music: a dark bed made here, never a downloaded track
 mcfg = spec.get("music", "on")
 music = np.zeros(N)

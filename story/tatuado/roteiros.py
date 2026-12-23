@@ -266,7 +266,7 @@ bento|Uma nota fiscal… do _mundo_?!|nota fiscal mundo
 carimbo|Sem nota fiscal, o mundo consta como não salvo. O tigre está _apreendido_.|nota mundo tigre
 tigre|Me solta! Eu tenho *direitos*!|solta direitos
 carimbo|Tem, sim. Estão em análise. Há seiscentos _anos_.|análise anos
-narradora|A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só _papelada_.|tartaruga serpente carimbo
+narradora|A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só um monte de _papel_.|tartaruga serpente carimbo
 carimbo|E essa galinha aí na mão?|galinha mão
 nina|É uma *fênix*! Eu fiz de caneta!|fênix caneta
 carimbo|Caneta *azul* não é da minha seção.|caneta azul seção

@@ -294,16 +294,16 @@
   },
   {
    "voice": "narradora",
-   "text": "A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só papelada.",
+   "text": "A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só um monte de papel.",
    "key": {
-    "papelada": "red"
+    "papel": "red"
    },
    "must": [
     "tartaruga",
     "serpente",
     "carimbo"
    ],
-   "say": "A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só papelada."
+   "say": "A andorinha, a tartaruga, a serpente, o lobo e o dragão. Um carimbo para cada. Sem luta, sem drama. Só um monte de papel."
   },
   {
    "voice": "carimbo",
