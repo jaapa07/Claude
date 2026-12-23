@@ -5,6 +5,8 @@
 'use strict';
 const DT = 1 / 60, R = .35, ALT = 1.35;
 const F = { correr: 8.6, grav: 40, pulo: 15.6, plana: -2.3, rabo: .34 };
+// fases escuras (L.escuro): a luz do Caju é combustível. O clarão custa um quarto dela.
+const LUZ = { max: 100, ini: 50, custo: 25, vaga: 6, gasta: 2, raio: 9.5, ponte: 8, gelo: 4, cega: 5, breu: 4 };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const frac = v => v - Math.floor(v);
 
@@ -38,7 +40,9 @@ function Fase(cfg) {
     abrigo(a, b) { L.abrigos.push({ s0: c + a, s1: c + b, y: h }) },
     bicho(tipo, ds, y = 0, amp = 2, per = 4, fase = 0) { L.inimigos.push({ tipo, s: c + ds, y: h + y, amp, per, fase }) },
     vento(a, b, y0, y1, f = 8) { L.ventos.push({ s0: c + a, s1: c + b, y0: h + y0, y1: h + y1, f }) },
-    caca(a, b, v) { L.cacas.push({ s0: c + a, s1: c + b, v }) },
+    caca(a, b, v, folga = 12) { L.cacas.push({ s0: c + a, s1: c + b, v, folga }) },
+    ponte(ds, y, w = 2.8) { return A.caixa(ds, y, w, .3, 'luz') }, // só existe depois de um clarão
+    porta(ds, alt = 6) { return A.caixa(ds, alt, .9, alt, 'porta') }, // abre com um clarão e fica aberta
     queda(ds, y, per, fase = 0) { L.quedas.push({ s: c + ds, y: h + y, y0: h, per, fase }) },
     marco(ds = 0) { L.marcos.push({ s: c + ds, y: h }) },
     zona(a, b, dist, dy = 0) { L.zonas.push({ s0: c + a, s1: c + b, dist, dy }) },
@@ -56,8 +60,11 @@ function caixaEm(b, t, S, i) {
   let s = b.s, y = b.y;
   if (b.mv) { const a = Math.sin((t / b.mv[2] + (b.mv[3] || 0)) * Math.PI * 2); s += b.mv[0] * a; y += b.mv[1] * a }
   if (b.tipo === 'cai' && S && S.cai[i] > 0) { const q = S.t - S.cai[i] - .55; if (q > 0) y -= q > 3 ? 999 : 20 * q * q }
+  if (S && (b.tipo === 'luz' ? !(S.ace[i] > t) : b.tipo === 'porta' && S.ace[i] > 0)) y -= 999;
   return [s, y];
 }
+// relógio próprio de cada inimigo: para enquanto ele está congelado e depois segue atrasado
+const tempoDe = (S, i, t) => S.gel[i] > t ? S.gel0[i] : t - S.atr[i];
 const VOA = { drone: 1, escaravelho: 1 }, DURO = { espinho: 1, anubis: 1, viking: 1 }; // DURO: não dá para pisar, só rabada
 const ARMA = { anubis: 2.8, viking: 3.6, cobra: 2.6 }; // segundos entre ataques
 function bichoEm(e, t) {
@@ -94,19 +101,20 @@ function novo(L, marco = 0) {
   const S = { L, t: 0, ev: [], pego: new Uint8Array(L.luzes.length), sem: new Uint8Array(L.sementes.length), morto: new Uint8Array(L.inimigos.length),
     cai: new Float32Array(L.caixas.length), n: 0, marco, tombos: 0, cac: -1, cs: 0, afu: 0, piso: '', cb: 0, cbt: 0, cbm: 0, hpM: 4, ima: 0, venceu: 0, boss: null,
     s: m.s, y: m.y, d: 0, vs: 0, vy: 0, dir: 1, chao: true, coy: 0, buf: 0, segura: false, plana: false, par: 0, trava: 0,
+    chama: L.escuro ? LUZ.ini : 0, lcd: 0, breu: 0, usos: 0, ace: new Float64Array(L.caixas.length), gel: new Float64Array(L.inimigos.length), gel0: new Float64Array(L.inimigos.length), atr: new Float64Array(L.inimigos.length), ceg: new Float64Array(L.farois.length),
     rabo: 0, rcd: 0, arr: 1, inv: 0, hp: 4, modo: 'n', mt: 0, mi: 0, visto: 0, sobre: -1, ig: 0 };
   if (L.chefe) S.boss = { hp: L.chefe.hp, st: 'dorme', t: 0, n: 0, alvo: 0, lado: 1, f: 1 };
   return S;
 }
 function copia(S) {
   const c = Object.assign({}, S); c.ev = [];
-  c.pego = S.pego.slice(); c.sem = S.sem.slice(); c.morto = S.morto.slice(); c.cai = S.cai.slice();
+  c.pego = S.pego.slice(); c.sem = S.sem.slice(); c.morto = S.morto.slice(); c.cai = S.cai.slice(); for (const k of ['ace', 'gel', 'gel0', 'atr', 'ceg']) c[k] = S[k].slice();
   if (S.boss) c.boss = Object.assign({}, S.boss); return c;
 }
 function volta(S, tudo) {
   const m = S.L.marcos[S.marco];
   Object.assign(S, { s: m.s, y: m.y, d: 0, vs: 0, vy: 0, chao: true, modo: 'n', inv: 1.5, visto: 0, rabo: 0, plana: false, par: 0, trava: 0, sobre: -1, cac: -1, afu: 0, cb: 0 });
-  S.cai.fill(0); if (tudo) S.hp = S.hpM; S.ev.push(['volta']);
+  S.cai.fill(0); if (S.L.escuro) { S.chama = Math.max(S.chama, LUZ.ini); S.breu = 0; S.L.luzes.forEach((l, i) => { if (S.pego[i] && l.s > m.s) { S.pego[i] = 0; S.n-- } }) } // os vaga-lumes do trecho voltam: sempre há luz para tentar de novo if (tudo) S.hp = S.hpM; S.ev.push(['volta']);
   if (S.boss && S.boss.st !== 'dorme' && S.boss.hp > 0) { S.boss.st = 'espera'; S.boss.t = -.8 }
 }
 function fere(S, de) {
@@ -116,13 +124,35 @@ function fere(S, de) {
 }
 function morre(S) { if (S.modo === 'x') return; S.modo = 'x'; S.mt = 0; S.tombos++; S.ev.push(['morre']) }
 
-function passo(S, I) { // I: {x, pulo (segurado), puloP (apertou), raboP}
+/* ---------- luz como combustível ---------- */
+function luzes(S, I, t) {
+  const L = S.L; S.lcd = Math.max(0, S.lcd - DT); S.chama = Math.max(0, S.chama - LUZ.gasta * DT);
+  const m = L.marcos[S.marco]; if (S.chama < LUZ.ini && Math.abs(m.s - S.s) < 2.6 && Math.abs(m.y - S.y) < 3) S.chama = Math.min(LUZ.ini, S.chama + 22 * DT); // o lampião do marco reabastece
+  if (I.luzP && S.lcd <= 0) { if (S.chama >= LUZ.custo) clarao(S, t); else { S.lcd = .3; S.ev.push(['semluz']) } }
+  if (S.chama > 0) { S.breu = Math.max(0, S.breu - DT * 3); return }
+  if (S.breu === 0) S.ev.push(['breu']); S.breu += DT;
+  if (S.breu > LUZ.breu && S.modo === 'n') { S.breu = 0; S.chama = LUZ.custo; S.inv = 0; fere(S, S.s + S.dir) } // devolve luz para um clarão: ninguém fica preso
+}
+function clarao(S, t) {
+  const L = S.L, y = S.y + .7; S.chama -= LUZ.custo; S.lcd = .6; S.breu = 0; S.usos++; S.ev.push(['clarao', S.s, y]);
+  const acesas = [];
+  L.caixas.forEach((b, i) => { if (b.tipo !== 'luz' && b.tipo !== 'porta') return;
+    if (Math.max(0, Math.abs(b.s - S.s) - b.w / 2) > LUZ.raio || Math.max(0, b.y - b.h - y, y - b.y) > LUZ.raio) return;
+    if (b.tipo === 'luz') { S.ace[i] = t + LUZ.ponte; acesas.push(i) } else if (!S.ace[i]) { S.ace[i] = t; S.ev.push(['porta', b.s, b.y - b.h, i]) } });
+  for (const i of acesas) L.caixas.forEach((b, j) => { if (b.tipo === 'luz' && !acesas.includes(j) && Math.abs(b.s - L.caixas[i].s) < 8 && Math.abs(b.y - L.caixas[i].y) < 4) { acesas.push(j); S.ace[j] = t + LUZ.ponte } }); // uma placa acende a vizinha
+  L.inimigos.forEach((e, i) => { if (S.morto[i]) return; const te = tempoDe(S, i, t), [es, ey] = bichoEm(e, te); if (Math.hypot(es - S.s, ey - S.y) > LUZ.raio) return; S.gel[i] = t + LUZ.gelo; S.gel0[i] = te; S.atr[i] = S.gel[i] - te; S.ev.push(['gela', es, ey]) });
+  L.farois.forEach((f, i) => { if (Math.abs(farolEm(f, t) - S.s) < LUZ.raio + 4 && Math.abs(f.y - S.y) < 9) S.ceg[i] = t + LUZ.cega });
+  if (S.cac >= 0) { S.cs -= 7; S.ev.push(['recua', S.cs]) }
+}
+
+function passo(S, I) { // I: {x, pulo (segurado), puloP (apertou), raboP, luzP}
   const L = S.L; S.t += DT; const t = S.t, tp = t - DT;
   S.inv = Math.max(0, S.inv - DT); S.rcd = Math.max(0, S.rcd - DT); S.trava = Math.max(0, S.trava - DT); S.ig = Math.max(0, S.ig - DT);
   if (S.cbt > 0 && (S.cbt -= DT) <= 0) S.cb = 0;
   S.buf = I.puloP ? .13 : Math.max(0, S.buf - DT);
   if (S.venceu) { S.venceu += DT; I = { x: 0 } }
   if (S.modo === 'x') { S.mt += DT; S.cac = -1; if (S.mt > .9) { volta(S, S.hp <= 0) } return }
+  if (L.escuro && !S.venceu) { luzes(S, I, t); if (S.modo === 'x') return }
   if (S.cac >= 0 || L.cacas.length) { persegue(S); if (S.modo === 'x') return }
   if (S.modo === 'voo') {
     const f = L.flores[S.mi]; S.mt += DT; const u = Math.min(1, S.mt / f.dur);
@@ -168,10 +198,10 @@ function passo(S, I) { // I: {x, pulo (segurado), puloP (apertou), raboP}
     if (ps <= a - R + .02 && ns > a - R) { ns = a - R; if (S.vs > 0) S.vs = 0; if (!S.chao && x > 0) S.par = 1 }
     else if (ps >= b + R - .02 && ns < b + R) { ns = b + R; if (S.vs < 0) S.vs = 0; if (!S.chao && x < 0) S.par = -1 }
   };
-  for (const g of L.chaos) if (g.s0 - 1 < ns && g.s1 + 1 > ns) { parede(g.s0, 1e9, g.pts[0], g.base); parede(-1e9, g.s1, g.pts[g.k], g.base) }
+  for (const g of L.chaos) if (g.s0 - 1 < ns && g.s1 + 1 > ns) { const pa = S.par; parede(g.s0, 1e9, g.pts[0], g.base); parede(-1e9, g.s1, g.pts[g.k], g.base); if (g.liso) S.par = pa } // liso: não dá pulo de parede
   for (let i = 0; i < L.caixas.length; i++) {
     const b = L.caixas[i]; if (b.ow || Math.abs(b.s - ns) > b.w / 2 + 8) continue;
-    const [bs, by] = caixaEm(b, t, S, i); parede(bs - b.w / 2, bs + b.w / 2, by, by - b.h);
+    const [bs, by] = caixaEm(b, t, S, i), pa = S.par; parede(bs - b.w / 2, bs + b.w / 2, by, by - b.h); if (b.tipo === 'porta') S.par = pa;
     if (S.par && x === 0) S.par = 0;
   }
   ns = Math.max(L.marcos[0].s - 3, ns);
@@ -214,20 +244,20 @@ function passo(S, I) { // I: {x, pulo (segurado), puloP (apertou), raboP}
 }
 function colhe(S) {
   const L = S.L, cy = S.y + .7, ra = S.modo === 'voo' ? 2.2 : S.ima ? 2.1 : 1.05;
-  for (let i = 0; i < L.luzes.length; i++) if (!S.pego[i]) { const l = L.luzes[i]; if (Math.abs(l.s - S.s) < ra && Math.abs(l.y - cy) < ra + .1) { S.pego[i] = 1; S.n++; S.ev.push(['luz', l.s, l.y]) } }
+  for (let i = 0; i < L.luzes.length; i++) if (!S.pego[i]) { const l = L.luzes[i]; if (Math.abs(l.s - S.s) < ra && Math.abs(l.y - cy) < ra + .1) { S.pego[i] = 1; S.n++; if (L.escuro) S.chama = Math.min(LUZ.max, S.chama + LUZ.vaga); S.ev.push(['luz', l.s, l.y]) } }
   for (let i = 0; i < L.sementes.length; i++) if (!S.sem[i]) { const l = L.sementes[i]; if (Math.abs(l.s - S.s) < 1.1 && Math.abs(l.y - cy) < 1.2) { S.sem[i] = 1; S.ev.push(['semente', l.s, l.y]) } }
 }
 function perigos(S, t) {
   const L = S.L, cy = S.y + .7;
   for (let i = 0; i < L.inimigos.length; i++) {
     if (S.morto[i]) continue; const e = L.inimigos[i]; if (Math.abs(e.s - S.s) > e.amp + 9) continue;
-    const [es, ey] = bichoEm(e, t), ds = Math.abs(es - S.s), dy = S.y - ey;
+    const te = tempoDe(S, i, t), gel = S.gel[i] > t, [es, ey] = bichoEm(e, te), ds = Math.abs(es - S.s), dy = S.y - ey;
     if (S.rabo > 0 && ds < 1.75 && Math.abs(cy - ey - .5) < 1.5) { abate(S, i, es, ey); continue }
     if (ds < .85 && dy < 1.15 && dy > -1.25) {
-      if (S.vy < 0 && dy > .3 && !DURO[e.tipo]) { abate(S, i, es, ey); S.vy = 13.5; S.arr = 1; S.chao = false; continue }
-      else fere(S, es);
+      if (S.vy < 0 && dy > .3 && (gel || !DURO[e.tipo])) { abate(S, i, es, ey); S.vy = 13.5; S.arr = 1; S.chao = false; continue }
+      else if (!gel) fere(S, es);
     }
-    if (ARMA[e.tipo]) { const g = golpeEm(e, t); if (g.r && S.rabo <= 0 && Math.abs(g.s - S.s) < g.r + .3 && Math.abs(g.y - cy) < g.r + .62) fere(S, g.s) }
+    if (ARMA[e.tipo] && !gel) { const g = golpeEm(e, te); if (g.r && S.rabo <= 0 && Math.abs(g.s - S.s) < g.r + .3 && Math.abs(g.y - cy) < g.r + .62) fere(S, g.s) }
   }
   for (const e of L.espinhos) if (S.s > e.s0 - .1 && S.s < e.s1 + .1 && S.y < e.y + .5 && S.y > e.y - 1) { if (S.inv <= 0) fere(S, S.s - S.dir * -1); }
   for (const l of L.lasers) if (Math.abs(l.s - S.s) < .42 && S.y < l.y1 && S.y + ALT > l.y0 && laserLigado(l, t)) fere(S, l.s);
@@ -235,7 +265,7 @@ function perigos(S, t) {
   for (const p of L.quedas) { if (Math.abs(p.s - S.s) > .75) continue; const [y, st] = quedaEm(p, t); if (st === 2 && y > p.y0 - .5 && y < S.y + ALT + .1 && y + 1.3 > S.y) fere(S, p.s) }
   for (const p of L.prensas) if (Math.abs(p.s - S.s) < p.w / 2 + .15 && S.y < p.y + p.abre + 2) { if (p.y + prensaEm(p, t) < S.y + ALT - .15) fere(S, p.s) }
   let luz = false;
-  for (const f of L.farois) if (Math.abs(farolEm(f, t) - S.s) < f.w && Math.abs(S.y - f.y) < 6) luz = true;
+  for (let i = 0; i < L.farois.length; i++) { const f = L.farois[i]; if (!(S.ceg[i] > t) && Math.abs(farolEm(f, t) - S.s) < f.w && Math.abs(S.y - f.y) < 6) luz = true }
   if (luz) for (const a of L.abrigos) if (S.s > a.s0 && S.s < a.s1 && S.y < a.y + 1.4) luz = false;
   if (luz) { const v = S.visto; S.visto += DT; if (v === 0) S.ev.push(['visto']); if (S.visto > .55) { fere(S, S.s + S.dir); S.visto = 0 } } else S.visto = Math.max(0, S.visto - DT * 2);
 }
@@ -244,7 +274,7 @@ function abate(S, i, s, y) { S.morto[i] = 1; S.cb++; S.cbt = 2.6; S.cbm = Math.m
 function persegue(S) {
   const L = S.L;
   if (S.cac < 0) { for (let i = 0; i < L.cacas.length; i++) { const c = L.cacas[i]; if (S.s > c.s0 && S.s < c.s0 + 3) { S.cac = i; S.cs = c.s0 - 11; S.ev.push(['caca', i]) } } return }
-  const c = L.cacas[S.cac]; S.cs += c.v * DT; if (S.s - S.cs > 12) S.cs = S.s - 12;
+  const c = L.cacas[S.cac]; S.cs += c.v * DT; if (S.s - S.cs > c.folga) S.cs = S.s - c.folga;
   if (S.s > c.s1) { S.ev.push(['cacafim', S.cs]); S.cac = -1; return }
   if (S.s - S.cs < 2.1) { S.hp--; morre(S) }
 }
@@ -280,5 +310,5 @@ function rolosEm(L, B) {
 }
 function raioEm(L, B) { const C = L.chefe, u = B.t / 2.1; return B.lado > 0 ? C.s1 - (C.s1 - C.s0) * u : C.s0 + (C.s1 - C.s0) * u }
 
-root.Sim = { DT, F, Fase, novo, copia, passo, alturaChao, caixaEm, bichoEm, penduloEm, prensaEm, farolEm, laserLigado, chuvaDe, raioEm, rolosEm, golpeEm, quedaEm, ARMA, acaso, frac, clamp };
+root.Sim = { DT, F, LUZ, tempoDe, Fase, novo, copia, passo, alturaChao, caixaEm, bichoEm, penduloEm, prensaEm, farolEm, laserLigado, chuvaDe, raioEm, rolosEm, golpeEm, quedaEm, ARMA, acaso, frac, clamp };
 })(typeof window === 'undefined' ? globalThis : window);

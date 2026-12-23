@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Caju e o Sol Engolido</title>
-<meta name="claude:search" content="Jogo de plataforma 2.5D em português: o quati Caju corre, plana com uma folha e gira a cauda por cinco mundos: mata dourada, deserto egípcio, usina em preto e branco, fiorde nórdico e cidade neon. Tem múmias, najas, vikings, lobos de gelo, três chefes, perseguições e roupas para liberar. Joga no celular ou no teclado. Platformer, side-scroller, jogo de aventura em 3D com caminho curvo.">
+<meta name="claude:search" content="Jogo de plataforma 2.5D em português: o quati Caju corre, plana com uma folha e gira a cauda por cinco mundos: mata dourada, deserto egípcio, usina em preto e branco que recupera a cor com a luz do herói, fiorde nórdico e cidade neon. Tem múmias, najas, vikings, lobos de gelo, três chefes, perseguições e roupas para liberar. Joga no celular ou no teclado. Platformer, side-scroller, jogo de aventura em 3D com caminho curvo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
 <style>
@@ -41,6 +41,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .n{font-size:25px;color:#fff;-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .n i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#fff8c8 20%,var(--sol) 60%);box-shadow:0 0 10px var(--sol)}
 .n b{width:14px;height:19px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d98a12;opacity:.3;border:2px solid var(--tinta)}.n b.s{opacity:1;background:#ffd75a}
+#chama{display:none;position:absolute;top:calc(47px + var(--st));left:calc(14px + var(--sl));width:168px;height:18px;border-radius:10px;background:#120c08d0;border:3px solid var(--tinta);box-shadow:0 0 0 2px #fff3;overflow:hidden}.escuro #chama{display:block}
+#chama i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(#fff3a8,#ffc02e 55%,#ff8a1e)}#chama::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(25% - 3px),var(--tinta) calc(25% - 3px) 25%)}
+#chama.baixa i{background:#e2482a}#chama.baixa{animation:pis .7s infinite alternate}@keyframes pis{to{box-shadow:0 0 0 3px #ff5a3c}}#chama.nega{animation:neg .35s}@keyframes neg{25%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
 #pausa{position:absolute;pointer-events:auto;top:calc(10px + var(--st));right:calc(12px + var(--sr));width:46px;height:46px;border-radius:50%;background:#2a1208b0;display:grid;place-items:center}
 #pausa::before{content:"";width:14px;height:16px;border:solid #fff;border-width:0 5px}
 #chefe{position:absolute;left:50%;top:calc(16px + var(--st));transform:translateX(-50%);width:min(38vw,380px);text-align:center;font:400 17px "Lilita One",sans-serif;text-shadow:0 2px 0 #000}
@@ -58,6 +61,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #dir i{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff3d6cc}
 .bt{position:absolute;pointer-events:auto;border-radius:50%;display:grid;place-items:center;font:400 17px "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #0008;border:3px solid #fff7}
 #bp{width:94px;height:94px;right:calc(20px + var(--sr));bottom:calc(30px + var(--sb));background:#d98f24cc}
+#bl{display:none;width:74px;height:74px;right:calc(38px + var(--sr));bottom:calc(136px + var(--sb));background:#ffc93cdd;color:var(--tinta);text-shadow:none}.escuro #bl{display:grid}#bl.off{opacity:.45}
 #br{width:76px;height:76px;right:calc(120px + var(--sr));bottom:calc(16px + var(--sb));background:#d3202ccc}
 .bt.on{filter:brightness(1.45);transform:scale(.94)}
 /* cartões */
@@ -75,9 +79,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <canvas id="tela" aria-label="Jogo Caju e o Sol Engolido"></canvas>
 <div id="hud" hidden>
   <div id="topo"><div id="vida"></div><div class="n"><i></i><span id="nl">0</span></div><div class="n" id="ns"></div></div>
+  <div id="chama" aria-label="Luz do Caju"><i></i></div>
   <div id="chefe" hidden>Engole-Luz<div><i></i></div></div>
   <div id="nome"><span></span><small></small></div><div id="combo"></div><div id="dica"></div>
-  <div id="toque"><div id="dir"><div><i></i></div></div><div class="bt" id="br">Rabo</div><div class="bt" id="bp">Pular</div></div>
+  <div id="toque"><div id="dir"><div><i></i></div></div><div class="bt" id="bl">Luz</div><div class="bt" id="br">Rabo</div><div class="bt" id="bp">Pular</div></div>
   <button id="pausa" aria-label="Pausar"></button>
 </div>
 <div id="menu" class="cam" hidden>
@@ -89,5 +94,5 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="roupas" class="cam cartao" hidden><div><h2>Roupas</h2><p id="rt"></p><div id="rl"></div><button class="p" id="rvolta">Voltar</button></div></div>
 <div id="carga">Acendendo os vaga-lumes…</div>
 <script src="three.min.js"></script>
-<script src="sim.js"></script><script src="fases.js"></script><script src="arte.js"></script><script src="heroi.js"></script><script src="personagens.js"></script><script src="cenarios.js"></script><script src="chefes.js"></script><script src="mundo.js"></script><script src="som.js"></script><script src="jogo.js"></script>
+<script src="sim.js"></script><script src="fases.js"></script><script src="arte.js"></script><script src="heroi.js"></script><script src="personagens.js"></script><script src="cenarios.js"></script><script src="chefes.js"></script><script src="mundo.js"></script><script src="tinta.js"></script><script src="som.js"></script><script src="jogo.js"></script>
 </body></html>

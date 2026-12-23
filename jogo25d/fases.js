@@ -1,4 +1,4 @@
-// As três fases. Cada chamada anda com um cursor: chao() e vao() avançam, o resto é relativo a ele.
+// As cinco fases. Cada chamada anda com um cursor: chao() e vao() avançam, o resto é relativo a ele.
 (function (root) {
 'use strict';
 const { Fase } = root.Sim;
@@ -35,25 +35,32 @@ function mata() {
   return f.L;
 }
 function usina() {
-  const f = Fase({ id: 'usina', nome: 'Usina Muda', historia: 'Aqui moem a luz roubada. Não seja visto.', curva: s => .4 * Math.sin(s / 48 + 2) + .3 * Math.sin(s / 27) });
-  f.ir(-14, 0); f.chao(14); f.marco(0); f.linha(7, .8, 4); f.bicho('draugr', 11, 0, 2.2, 5.6); f.chao(17);
-  f.sobe(1.6); f.chao(7); f.sobe(1.6); f.linha(2, .8, 4); f.chao(9);
-  f.vao(5); f.sobe(-2);
+  const f = Fase({ id: 'usina', nome: 'Usina Muda', escuro: 1, historia: 'Aqui moem a luz roubada. Devolva a cor.', curva: s => .4 * Math.sin(s / 48 + 2) + .3 * Math.sin(s / 27) });
+  f.ir(-14, 0); f.chao(14); f.marco(0); f.dica(1, 'chama'); f.linha(5, .8, 5); f.bicho('draugr', 12, 0, 2, 5.6); f.chao(17);
+  f.sobe(1.6); f.chao(7); f.sobe(1.6); f.linha(1, .8, 5); f.chao(9);
+  // primeira ponte de luz: sem clarão não há onde pisar
+  f.dica(-5, 'clarao'); f.ponte(4.2, .2, 3); f.ponte(11, 1, 3); f.ponte(17.8, .6, 3); f.linha(3.6, 1.2, 2); f.linha(10.4, 2, 2); f.linha(17.2, 1.6, 2); f.zona(-3, 26, 16.5); f.vao(24); f.sobe(1); f.marco(1.6); f.chao(6, 0, 0, { liso: 1 });
+  f.sobe(-2.6);
   // faróis: esconda-se atrás dos caixotes
   f.dica(-1, 'farol'); f.farol(14, 9, 7); f.abrigo(6, 9.4); f.abrigo(13.5, 17); f.abrigo(21, 24.4); f.linha(6.6, .8, 3, 1); f.linha(14.2, .8, 3, 1); f.linha(21.6, .8, 3, 1); f.chao(30);
   f.marco(-1.5); f.caixa(3, 1, 2.6, .45, 'metal', { mv: [0, 1.8, 4.4] }); f.caixa(8, 2.6, 2.6, .45, 'metal'); f.vao(11); f.luz(-3, 4); f.luz(-8, 3.4);
-  f.sobe(3.2); f.prensa(7, 3, 4, 3.2); f.prensa(13, 3, 4, 3.2, .45); f.linha(5, .8, 10, 1.1); f.chao(20);
+  f.sobe(3.2); f.prensa(7, 3, 4, 3.2); f.prensa(13, 3, 4, 3.2, .45); f.linha(5, .8, 10, 1.1); f.chao(20); f.dica(0, 'porta'); f.linha(1, .8, 3); f.porta(6.5); f.chao(10);
   f.semente(-1.2, -3.8); f.caixa(-.2 + 2, -4.8, 4, .5, 'metal');
   f.vao(7); f.marco(2); f.bicho('drone', 9, 0, 3, 4.4); f.linha(5, .8, 5); f.bicho('lobo', 9, 0, 3, 4.6, .5); f.chao(16);
   // poço: subir de parede em parede
-  f.caixa(-1.2, 10.5, 1.6, 7.6, 'concreto'); f.luz(.6 - 0, 2.5); f.luz(.6, 5); f.luz(.6, 7.5); f.chao(3); f.sobe(9); f.chao(10); f.linha(-8, .8, 4); f.bicho('viking', -4, 0, 1.6, 4.4);
+  f.caixa(-1.2, 10.5, 1.6, 7.6, 'concreto'); f.luz(.6 - 0, 2.5); f.luz(.6, 5); f.luz(.6, 7.5); f.chao(3); f.sobe(9); f.chao(10); f.dica(-9, 'gela'); f.linha(-8, .8, 4); f.bicho('viking', -4, 0, 1.6, 4.4);
   f.semente(-15.2, 4.6); f.mola(-8.5, 0, 21);
   f.zona(-4, 40, 16); f.farol(9, 5, 5); f.farol(24, 6, 5.6, .4);
-  f.caixa(3.5, 0, 3, .5, 'metal'); f.caixa(9, .8, 3.2, .5, 'metal'); f.abrigo(7.6, 10.4); f.caixa(14.5, 0, 3, .5, 'cai'); f.caixa(19.5, -.6, 3, .5, 'cai'); f.caixa(25, 0, 3.4, .5, 'metal'); f.arco(2, 1, 24, 1, 12); f.vao(29);
+  f.caixa(3.5, 0, 3, .5, 'metal'); f.caixa(9, .8, 3.2, .5, 'metal'); f.abrigo(7.6, 10.4); f.ponte(14.5, .2, 3); f.ponte(19.8, -.4, 3); f.caixa(25, 0, 3.4, .5, 'metal'); f.arco(2, 1, 24, 1, 12); f.vao(29);
   f.marco(2); f.pendulo(8, 8, 6.7, 1, 3); f.pendulo(13.5, 8, 6.7, 1, 3, .5); f.pendulo(19, 8, 6.7, 1, 3); f.linha(6, .8, 12, 1.2); f.chao(25);
   f.trilho(0, 1.4, 30, -9); f.caixa(-1.2, .9, 1.8, .4, 'metal'); f.zona(-2, 30, 16); for (let i = 0; i < 8; i++) f.luz(3 + i * 3.4, 1.4 - i * 1.18); f.semente(16, .9);
   f.vao(31); f.sobe(-11.5); f.marco(3); f.farol(13, 8, 6); f.abrigo(8, 11); f.abrigo(16, 19); f.linha(8.5, .8, 3, 1); f.linha(16.5, .8, 3, 1); f.chao(24);
-  f.prensa(4, 3, 4, 2.8); f.prensa(9, 3, 4, 2.8, .3); f.prensa(14, 3, 4, 2.8, .6); f.linha(3, .8, 11, 1.1); f.bicho('draugr', 18.6, 0, 1.2, 4); f.chao(32); f.fim(-10); f.chao(14);
+  // o Breu vem atrás: o clarão abre caminho e empurra a escuridão
+  f.marco(2); f.dica(3, 'breu'); f.caca(7, 100, 7, 15); f.zona(5, 100, 17, .5); f.linha(8, .8, 8, 1.3); f.chao(24);
+  f.ponte(4.2, .2, 3); f.ponte(11, 1, 3); f.ponte(17.8, .4, 3); f.linha(3.6, 1.2, 2); f.linha(10.4, 2, 2); f.linha(17.2, 1.4, 2); f.vao(24);
+  f.linha(2, .8, 7, 1.3); f.bicho('draugr', 7, 0, 2, 4.4); f.porta(16); f.chao(20, 0, 0, { liso: 1 });
+  f.arco(-.5, 1, 6, 1.7, 5); f.vao(5); f.linha(2, .8, 6, 1.3); f.prensa(12, 3, 4, 2.6); f.chao(17);
+  f.ponte(4, 1, 3); f.ponte(10.6, 2.2, 3); f.ponte(17.2, 3.2, 3); f.linha(3.4, 2, 2); f.linha(10, 3.2, 2); f.linha(16.6, 4.2, 2); f.vao(22); f.sobe(3.4); f.chao(16, 0, 0, { liso: 1 }); f.fim(-6); f.chao(16);
   return f.L;
 }
 function cidade() {

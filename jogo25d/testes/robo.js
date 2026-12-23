@@ -2,8 +2,10 @@
 // alcançáveis e que dá para vencer os chefes, usando só os controles do jogador. Roda um processo por núcleo.
 require('../sim.js'); require('../fases.js');
 const { fork } = require('child_process'), { novo, copia, passo } = Sim;
-const AC = [[1, 0, 0, 0], [1, 1, 1, 0], [1, 1, 0, 0], [1, 0, 0, 1], [0, 0, 0, 0], [-1, 1, 1, 0], [-1, 0, 0, 0], [0, 1, 1, 0], [-1, 1, 0, 0], [0, 1, 0, 0]], N = 8;
+const ES = [[1, 0, 0, 0, 1], [0, 0, 0, 0, 1]]; // nas fases escuras o robô também pode soltar o clarão
+const AC0 = [[1, 0, 0, 0], [1, 1, 1, 0], [1, 1, 0, 0], [1, 0, 0, 1], [0, 0, 0, 0], [-1, 1, 1, 0], [-1, 0, 0, 0], [0, 1, 1, 0], [-1, 1, 0, 0], [0, 1, 0, 0]], N = 8, chave = S => S.L.escuro ? [Math.floor(S.chama / 25), S.ace.reduce((a, v, i) => a + (v > S.t || v && S.L.caixas[i].tipo === 'porta' ? 1 << i % 30 : 0), 0)].join() : '';
 function busca(L, marco, alvo) {
+  const AC = L.escuro ? AC0.concat(ES) : AC0;
   const vis = new Set(), pilha = []; let best = null, nos = 0;
   const poe = n => { n.f = n.S.t + (alvo - n.S.s) / 6.8 + (4 - n.S.hp) * 3; let i = pilha.length; pilha.push(n); while (i) { const p = (i - 1) >> 1; if (pilha[p].f <= n.f) break; pilha[i] = pilha[p]; i = p } pilha[i] = n };
   const tira = () => { const r = pilha[0], u = pilha.pop(); if (pilha.length) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= pilha.length) break; if (c + 1 < pilha.length && pilha[c + 1].f < pilha[c].f) c++; if (pilha[c].f >= u.f) break; pilha[i] = pilha[c]; i = c } pilha[i] = u } return r };
@@ -12,9 +14,9 @@ function busca(L, marco, alvo) {
     const n = tira(); nos++; if (!best || n.S.s > best.S.s) best = n;
     for (const A of AC) {
       const S = copia(n.S); let ok = true;
-      for (let i = 0; i < N && ok; i++) { passo(S, { x: A[0], pulo: !!A[1], puloP: !!A[2] && i === 0, raboP: !!A[3] && i === 0 }); if (S.modo === 'x' || S.hp < 3) ok = false }
+      for (let i = 0; i < N && ok; i++) { passo(S, { x: A[0], pulo: !!A[1], puloP: !!A[2] && i === 0, raboP: !!A[3] && i === 0, luzP: !!A[4] && i === 0 }); if (S.modo === 'x' || S.hp < 3) ok = false }
       if (!ok) continue; if (S.marco > marco || S.venceu) return { S, nos };
-      const k = [Math.round(S.s * 2), Math.round(S.y * 2), Math.round(S.vs / 6), Math.round(S.vy / 6), Math.round(S.t * 2), S.modo].join();
+      const k = [Math.round(S.s * 2), Math.round(S.y * 2), Math.round(S.vs / 6), Math.round(S.vy / 6), Math.round(S.t * 2), S.modo, chave(S)].join();
       if (vis.has(k)) continue; vis.add(k); poe({ S });
     }
   }
@@ -35,11 +37,12 @@ function luta(L, marco) {
   return S.venceu ? { S, nos: S.tombos + ' tombos' } : { best: S, nos: 'hp chefe ' + S.boss.hp + ', tombos ' + S.tombos };
 }
 function buscaPonto(L, marco, i) {
+  const AC = L.escuro ? AC0.concat(ES) : AC0;
   const se = L.sementes[i], vis = new Set(); let fr = [novo(L, marco)];
   for (let g = 0; g < 170; g++) { const nx = [];
     for (const S0 of fr) for (const A of AC) { const S = copia(S0); let ok = true;
-      for (let q = 0; q < N && ok; q++) { passo(S, { x: A[0], pulo: !!A[1], puloP: !!A[2] && q === 0, raboP: !!A[3] && q === 0 }); if (S.modo === 'x') ok = false; if (S.sem[i]) return true }
-      if (!ok) continue; const k = [Math.round(S.s * 2), Math.round(S.y * 2), Math.round(S.vs / 6), Math.round(S.vy / 6), S.modo].join(); if (vis.has(k)) continue; vis.add(k); nx.push(S) }
+      for (let q = 0; q < N && ok; q++) { passo(S, { x: A[0], pulo: !!A[1], puloP: !!A[2] && q === 0, raboP: !!A[3] && q === 0, luzP: !!A[4] && q === 0 }); if (S.modo === 'x') ok = false; if (S.sem[i]) return true }
+      if (!ok) continue; const k = [Math.round(S.s * 2), Math.round(S.y * 2), Math.round(S.vs / 6), Math.round(S.vy / 6), S.modo, chave(S)].join(); if (vis.has(k)) continue; vis.add(k); nx.push(S) }
     nx.sort((a, b) => Math.hypot(a.s - se.s, a.y - se.y) - Math.hypot(b.s - se.s, b.y - se.y)); fr = nx.slice(0, 220) }
   return false;
 }
@@ -47,7 +50,7 @@ function tarefa([k, tipo, i]) {
   const L = Fases[k]();
   if (tipo === 's') { const se = L.sementes[i]; let m = 0; L.marcos.forEach((x, j) => { if (x.s < se.s - 4) m = j }); let ok = buscaPonto(L, m, i); if (!ok && m) ok = buscaPonto(L, m - 1, i); return [ok, `semente ${i} (${se.s.toFixed(1)}, ${se.y.toFixed(1)}) ${ok ? 'ok' : 'INALCANCAVEL'}`, 0] }
   const alvo = i + 1 < L.marcos.length ? L.marcos[i + 1].s : L.fim, r = L.chefe && i === L.marcos.length - 1 ? luta(L, i) : busca(L, i, alvo);
-  return r.S ? [true, `marco ${i} ok em ${r.S.t.toFixed(1)} s, vida ${r.S.hp}, ${r.nos} nos`, r.S.t] : [false, `marco ${i} (s=${L.marcos[i].s.toFixed(1)}) NAO chega em ${alvo.toFixed(1)}; parou em s=${r.best.s.toFixed(1)} y=${r.best.y.toFixed(1)}, ${r.nos} nos`, 0];
+  return r.S ? [true, `marco ${i} ok em ${r.S.t.toFixed(1)} s, vida ${r.S.hp}, ${L.escuro ? `luz ${Math.round(r.S.chama)}, ${r.S.usos} clarões, ` : ''}${r.nos} nos`, r.S.t] : [false, `marco ${i} (s=${L.marcos[i].s.toFixed(1)}) NAO chega em ${alvo.toFixed(1)}; parou em s=${r.best.s.toFixed(1)} y=${r.best.y.toFixed(1)}, ${r.nos} nos`, 0];
 }
 if (process.send) process.on('message', m => process.send([m, tarefa(m)]));
 else {
