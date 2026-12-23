@@ -5,7 +5,7 @@ import { light } from './post.js';
 import { hash, vnoise, smooth, TIME, brush, cobble, dune, snowT, dirt, groundM, rockT, slab, Foliage, treeAt, bush, leafBall, std, mesh, glow, rock, water, shoreTex, house, lighthouse, props, shaft, skyDome, plasterT, woodT } from './art.js';
 import * as Lands from './lands.js';
 import { marcos, passeio, gaivotas, borboletas, vagalumes, peixes, cardume } from './marcos.js';
-import { MAPS } from './data.js';
+import { sorteia, MAPS } from './data.js';
 export { glow };
 
 export const BIOME = {
@@ -89,7 +89,7 @@ export class Field {
       case 'house': { const X = gx + m.w / 2, Z = gz + m.d / 2, g = m.kind === 'norte' ? Lands.longhouse(m.w, m.d, gx) : m.kind === 'sol' ? Lands.adobe(m.w, m.d, gx) : house(m.w, m.d, m.roof, gx); add(g, X, Z, 0); g.userData.dress?.(this.leaf, this.flor); const s = g.userData.smoke; if (s) this.smoke(X + s[0], h + s[1], Z + s[2]); solid(gx, gz, m.w, m.d); for (const [a, b] of [[X + m.w * .2, gz + m.d + .55], [gx + m.w + .5, Z]]) this.lit(a, h + 1.05, b, '#ffae4a', 3.3, .85, .02); return; }
       case 'farol': { this.lit(gx + 1.5, h + 1.6, gz + 3.6, '#ffae4a', 3, .6, .02); add(lighthouse(), gx + 1.5, gz + 1.5); solid(gx, gz, 3, 3); for (let i = 0; i < 7; i++) { const a = i * .9 + 2.4; bush(this.leaf, gx + 1.5 + Math.cos(a) * 1.95, h, gz + 1.5 + Math.sin(a) * 1.95, .5, i); } this.anim.push((dt, T) => { const u = o.mesh.userData, on = this.st.flags.fim; u.beam.visible = !!on; u.fl.material.opacity = on ? .9 : 0; u.beam.rotation.y = T * .5; u.len.rotation.y = T; }); return; }
       case 'npc': { if (m.until && this.st.flags[m.until]) return; const e = new Ent({ ...m, x, z, y: h, home: [x, z] }); S.add(e.attachSprite('p', personFrames(m.who), 1, tn)); this.ents.push(e); o.ent = e; this.colliders.push(e); break; }
-      case 'mon': { if (this.st.flags[m.gone]) return; const e = new Ent({ ...m, x, z, y: h, home: [x, z], mon: 1 }); S.add(e.attachSprite('mon', monFrames(m.who), m.boss ? .85 : 1, tn)); this.ents.push(e); return; }
+      case 'mon': { if (this.st.flags[m.gone]) return; if (m.bando) m = { ...m, ...sorteia(m.bando) }; const e = new Ent({ ...m, x, z, y: h, home: [x, z], mon: 1 }); S.add(e.attachSprite('mon', monFrames(m.who), m.boss || m.fixo ? .85 : 1, tn)); this.ents.push(e); return; }
       case 'save': add(props.lamp()); this.lit(x, h + 1.7, z, '#5fe8e0', 3.8, .85, .03); this.colliders.push(o); this.anim.push((dt, T) => { const u = o.mesh.userData; u.fl.material.opacity = .55 + Math.sin(T * 3) * .2; u.cr.rotation.y = T; u.cr.position.y = 1.86 + Math.sin(T * 2) * .05; }); break;
       case 'chest': add(props.chest()); o.key = this.id + (gx ?? x) + '_' + (gz ?? z); if (this.st.flags[o.key]) o.mesh.userData.lid.rotation.x = -1.9; this.colliders.push(o); break;
       case 'braz': { const li = this.lit(x, h + 1.7, z, '#ff9440', 6, 0, .12); add(props.braz()); this.colliders.push(o); this.anim.push((dt, T) => { const f = o.mesh.userData.fl; f.visible = this.st.braz.includes(m.n) || !!this.st.flags.portao; li.k = f.visible ? 1.5 : 0; f.children.forEach((q, i) => { if (i < 3) { q.scale.set(1 + Math.sin(T * 9 + i * 2) * .07, 1 + Math.sin(T * 13 + i + m.n) * .13, 1); q.position.x = Math.sin(T * 7 + i) * .025; } }); }); break; }

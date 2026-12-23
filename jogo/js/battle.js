@@ -45,7 +45,7 @@ export class Battle {
   /** adianta os desenhos da luta: primeiro o básico de todos, depois os golpes de quem é comandado e os dos companheiros */
   aquece() {
     esvazia(); const nomes = k => { const F = ACT[k].f, o = []; for (let i = 0; i < F.length - 1; i++) { const a = F[i][1], b = F[i + 1][1]; if (a === b) o.push(a); else o.push(a, ...[1, 2, 3].map(n => `${a}>${b}:${n}`), b); } return o; }, meus = this.units.filter(u => !u.team);
-    for (const u of this.units) if (u.team) monFrames(u.id).aquece(['i0', 'i1', 'i2', 'i3', 'i4', 'i5', 'w', 's', 'h', ...(u.m.boss ? ['w2', 's2'] : [])]);
+    for (const u of this.units) if (u.team) monFrames(u.id).aquece(['i0', 'i1', 'i2', 'i3', 'i4', 'i5', 'w', 's', 'h', 'x', ...(u.m.boss ? ['w2', 's2'] : [])]);
     for (const u of meus) personFrames(u.id).aquece(['idle', ...[1, 2, 3].map(n => 'idle>idleB:' + n), 'idleB', ...Array.from({ length: 8 }, (_, i) => 'run' + i), 'hurt', 'idle~']);
     for (const u of meus) personFrames(u.id).aquece(u.id === 'iara' && u !== this.hero ? ['cast', 'castB', 'win'] : ['a1', 'a2', 'a3', 'raio', 'lamina', 'ascenso', 'farol', 'air'].flatMap(nomes).concat('guard', 'win', 'dead'));
   }
@@ -121,7 +121,7 @@ export class Battle {
     const strike = (r, p, o = {}) => { for (const q of this.units) if (!q.team && !q.dead) { const D = (q.x - u.x) * u.face; if (D > -(o.back || .3) && D < r && q.y < (o.high || 1.9)) this.damage(u, q, p, { kb: o.kb || 3, up: o.up }); } }; u.vx = 0; u.t = 0; this.hud.warn(u);
     if (m.kind === 'hop') u.act = { wind: m.wind, rec: .55, fire: () => { u.vy = 5; u.vx = u.face * 5.5; u.hitOnce = 0; }, tick: () => { if (!u.hitOnce && Math.abs(e.x - u.x) < .95 && Math.abs(e.y - u.y) < 1.2) { u.hitOnce = 1; this.damage(u, e, 1, { kb: 3 }); } } };
     else if (m.kind === 'claw') u.act = { wind: m.wind, rec: .5, fire: () => { u.vx = u.face * 3; sfx('swing'); strike(2.3, 1.1); } };
-    else if (m.kind === 'zap') u.act = { wind: m.wind, rec: .6, fire: () => { sfx('zap'); this.shoot(u, { v: 6.5, p: 1, color: '#d68bff', s: .9, y: .7 }); } };
+    else if (m.kind === 'zap') u.act = { wind: m.wind, rec: .6, fire: () => { sfx('zap'); this.shoot(u, { v: 6.5, p: 1, color: m.c || '#d68bff', s: .9, y: .7 }); } };
     else { const r = Math.random(), low = u.hp < u.max * .5; if (r < .5) { u.pose = 'a'; u.act = { wind: m.wind, rec: .6, fire: () => { sfx('swing'); strike(4, 1, { kb: 6 }); } }; } else if (r < .8 || !low) { u.pose = 'b'; u.act = { wind: 1, rec: .8, fire: () => { sfx('boom'); if (!this.calm) this.shake = .4; strike(2.6, 1.2, { high: 1, up: 5 }); for (const s of [-1, 1]) this.shoot({ ...u, face: s }, { u, v: 7, p: .8, color: m.c || '#ffb35c', s: 1.3, y: .4, low: 1 }); } }; } else { u.pose = 'b'; this.hud.label(m.sup); u.act = { wind: 1.2, rec: 1.2, fire: () => { sfx('fire'); for (let i = 0; i < 5; i++) this.shoot({ ...u, x: e.x - 4 + i * 2, y: 7 + i * .7, face: 1 }, { u, v: 0, vy: -7, p: .7, color: m.c, s: 1.2 }); } }; } }
   }
   update(dt, inp) {
@@ -149,7 +149,7 @@ export class Battle {
     for (const u of this.units) {
       const s = u.spr; u.bob += dt; let k; const w = 2 + Math.sin(u.bob * 4.2) * 2, n = Math.round(w), i = (u.bob * 7 | 0) % 6;
       if (!u.team) { if (u.dead) k = 'dead'; else if (this.over && this.win && this.endT > .3) k = 'win'; else if (u.act) k = key(u.act.f, u.t); else if (u.hurt > 0) k = 'hurt'; else if (u.guard) k = 'guard'; else if (u.cast) k = (u.bob * 5 | 0) % 2 ? 'cast' : 'castB'; else if (u.y > .05) k = u.vy > 0 ? 'jump' : 'fall'; else if (Math.abs(u.vx) > .5) k = 'run' + (u.bob * 13 | 0) % 8; else k = n === 0 ? 'idle' : n === 4 ? 'idleB' : 'idle>idleB:' + n; if (k.startsWith('idle') && u.bob % 3.9 < .12) k += '~'; }
-      else { const b = u.pose === 'b' ? '2' : ''; k = u.dead || u.hurt > 0 ? 'h' : u.act ? (u.act.fired ? 's' : 'w') + (u.m.boss ? b : '') : 'i' + i; }
+      else { const b = u.pose === 'b' ? '2' : ''; k = u.dead ? 'x' : u.hurt > 0 ? 'h' : u.act ? (u.act.fired ? 's' : 'w') + (u.m.boss ? b : '') : 'i' + i; }
       s.setFrame(k); s.scale.x = u.team ? -u.face : u.face; s.position.set(u.x, u.y + u.fly + (u.fly ? Math.sin(u.bob * 2) * .12 : 0), u.z); const c = u.flash > 0 ? 2.3 : u.team && u.act && !u.act.fired && (u.t * 14 | 0) % 2 ? 1.7 : 1; u.ice = Math.max(0, (u.ice || 0) - dt); s.material.color.copy(s.userData.tint).multiplyScalar(c); if (u.ice) s.material.color.multiply(ICE);
       if (u.team && u.dead) { s.material.alphaTest = .02; s.castShadow = false; s.material.opacity = Math.max(0, (s.material.opacity || 0) - dt * 1.8); u.shadow.visible = false; } u.shadow.position.set(u.x, .02, u.z - .05); u.shadow.scale.setScalar(Math.max(.4, 1 - u.y * .12)); s.visible = !(u.inv > 0 && !u.team && !u.dead && (this.T * 18 | 0) % 2);
     }

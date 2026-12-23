@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { personArt, monArt, tela, MSIZE, MPX, PXW, FW, FH, FX, FY } from './chars.js';
 import { ilustrado, corpo, razao } from './estampas.js';
+import { temFera, corpoFera, medida } from './feras.js';
+import { MONS } from './data.js';
 export { portrait } from './chars.js';
 const cache = {}, fila = [], MAX = 150; let custo = 8, vez = 0;
 class Frames {
@@ -18,7 +20,7 @@ class Frames {
 export function trabalha() { if (!fila.length || (custo > 9 && ++vez % 3)) return; for (let q; q = fila.shift();) if (!q[0].m.has(q[1])) { q[0].get(q[1]); return; } }
 export const esvazia = () => { fila.length = 0; };
 export const personFrames = id => cache[id] ||= ilustrado(id) ? Object.assign(new Frames(k => corpo(id, k.replace('~', ''), FX, FY), FW, FH, FX, FY, PXW, razao(id)), { liso: 1 }) : new Frames(k => personArt(id, k), FW, FH, FX, FY, PXW, 1);
-export const monFrames = id => cache[id] ||= new Frames(k => monArt(id, k), ...MSIZE[id], MPX[id], MPX[id] / PXW);
+export const monFrames = id => cache[id] ||= temFera(id) ? Object.assign(new Frames(k => corpoFera(id, k), ...medida(id)), { liso: 1 }) : (v => new Frames(k => monArt(v, k === 'x' ? 'h' : k), ...MSIZE[v], MPX[v], MPX[v] / PXW))(MSIZE[id] ? id : MONS[id].boss ? 'guardiao' : 'gotejo');
 export function makeSprite(f, first, { stretch = 1, scale = 1, tint = '#ffffff' } = {}) {
   const s = f.px * scale, g = new THREE.PlaneGeometry(1, 1), p = g.attributes.position; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, f.h * s * .4, 0), Math.max(f.w, f.h) * s * .8);
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: f.get(first), color: tint, transparent: true, alphaTest: .3, side: THREE.DoubleSide })); if (!f.liso) crisp(m.material); m.castShadow = true; m.renderOrder = 3; m.userData.tint = m.material.color.clone();
