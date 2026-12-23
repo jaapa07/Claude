@@ -192,7 +192,7 @@ function body(c,id,p,t,o={}){const d=CH[id],B=d.bulk||1,K=1.32,b=p.by*1.2,sw=Mat
 
 /* desenha o corpo num quadro pequeno, corta a transparência, prende à paleta e contorna */
 const SW=300,SH=250,OX=150,OY=205,NEAR={};
-function render(id,p,t,o,cv,q=1){const w=SW*q|0,h=SH*q|0;if(!cv||cv.width!=w){cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.x=cv.getContext('2d',{willReadFrequently:true})}
+function render(id,p,t,o,cv,q=1){if(RIG[id]&&IM['p_'+id].naturalWidth)return renderArte(id,p,t,o,cv,q);const w=SW*q|0,h=SH*q|0;if(!cv||cv.width!=w){cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.x=cv.getContext('2d',{willReadFrequently:true})}
   const c=cv.x;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.setTransform(q,0,0,q,OX*q,OY*q);used=new Set();body(c,id,p,t,o);
   const im=c.getImageData(0,0,w,h),a=new Uint32Array(im.data.buffer),n=NEAR[id]||(NEAR[id]={m:new Map(),pal:[],s:new Set()});
   let grew=0;for(const u of used)if(!n.s.has(u)){n.s.add(u);const [r,g,b]=hex(u);n.pal.push([r,g,b,(255<<24|b<<16|g<<8|r)>>>0]);grew=1}if(grew)n.m.clear();

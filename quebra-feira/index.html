@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0c3640;--deep:#082830;--ink:#fff3d6;--red:#e2453a;--teal:#1d6f70;--gold:#ffd061}
+:root{color-scheme:dark;--bg:#10163c;--deep:#080b24;--ink:#fff3d6;--red:#e0282e;--teal:#2348b8;--gold:#ffb62a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 h1,h2,h3,button,.f{font-family:"Lilita One",Impact,sans-serif;font-weight:400}
-h1{font-size:clamp(48px,9vw,92px);line-height:.95;margin:0;text-shadow:0 5px 0 #082830}
+h1{font-size:clamp(48px,9vw,92px);line-height:.95;margin:0;text-shadow:0 5px 0 #080b24}
 h2{font-size:32px;line-height:1.05;margin:0}h3{font-size:19px;margin:0 0 8px}
 p{margin:0}
 .scr{position:fixed;inset:0;overflow:auto;display:none;padding:20px max(4vw,16px) 28px}
 .scr.on{display:block}
-#title.on{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;background:linear-gradient(#08283000 25%,#082830e6 85%)}
+#title.on{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;background:linear-gradient(#080b2400 25%,#080b24e6 85%)}
 #title p{font-size:18px;max-width:34em}
 .solid{background:var(--bg)}
 .awn{position:absolute;inset:0 0 auto;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--ink) 34px 68px)}
 .in{max-width:1180px;margin:14px auto 0;display:grid;gap:22px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sp{justify-content:space-between}
-button{font-size:18px;min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #082830}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #082830}
+button{font-size:18px;min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:var(--teal);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 #080b24}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #080b24}
 button:focus-visible,.cell:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#logo{display:block;width:min(620px,88vw);height:auto;filter:drop-shadow(0 8px 0 #080b2499)}
 button.go{background:var(--red);font-size:23px;padding:10px 28px}
-button[aria-pressed=true]{background:var(--ink);color:#0c3640}
+button[aria-pressed=true]{background:var(--ink);color:#10163c}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .modes button{text-align:left;display:block;padding:12px 14px}
@@ -45,27 +46,27 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 .it img{width:84px;height:92px;object-fit:contain}
 .it p{font-size:14px;line-height:1.3}.it button{min-height:44px;font-size:15px;padding:4px 12px;margin-top:6px}
 .keys{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 16px;font-size:16px}
-.keys>*{padding:4px 0;border-bottom:1px solid #1d6f70}
+.keys>*{padding:4px 0;border-bottom:1px solid #2348b8}
 #msg{min-height:1.5em;color:var(--gold)}
 #res .in{max-width:640px;margin-top:12vh}
-#res.on,#pause.on{background:#082830d9}
+#res.on,#pause.on{background:#080b24d9}
 #pause .in{max-width:380px;margin-top:16vh}#pause button{width:100%}
 #pb{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:none;font-size:15px;min-height:44px;opacity:.85;margin-top:44px}
 #touch{position:fixed;inset:auto 0 0;height:230px;display:none;pointer-events:none}
 #touch button{position:absolute;width:62px;height:62px;border-radius:50%;padding:0;font-size:14px;pointer-events:auto;touch-action:none;opacity:.88}
 .playing #pb{display:block}.playing.tc #touch{display:block}
 #lF{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
-.chip{position:relative;padding:0;aspect-ratio:1;overflow:hidden;box-shadow:inset 0 0 0 3px #082830}
+.chip{position:relative;padding:0;aspect-ratio:1;overflow:hidden;box-shadow:inset 0 0 0 3px #080b24}
 .chip img{width:100%;height:100%;display:block}.chip.fogo{background:#d8643a}.chip.gelo{background:#4aa6bc}.chip.vento{background:#9cb040}
 .chip[aria-pressed=true]{box-shadow:inset 0 0 0 5px var(--ink)}.chip[aria-pressed=true] img{transform:scale(1.12)}
-.chip i{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #082830;z-index:1}
+.chip i{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid #080b24;z-index:1}
 #det{border-radius:14px;padding:16px;color:#1d1420;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 16px;align-items:center}
 #det.fogo{background:#ff9a62}#det.gelo{background:#a5dfe6}#det.vento{background:#d9e58a}
 #pv{width:100%;image-rendering:pixelated}#det p{margin-top:6px}#dT{font-weight:800}#dA{grid-column:1/-1}
 #dB{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center;margin-top:12px;font-weight:800}
 .bar{height:13px;background:#0003;border-radius:4px;overflow:hidden}.bar u{display:block;height:100%;background:#1d1420}
 #mStages{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}#mStages button{padding:0 0 12px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
-#mStages button{font-size:20px;padding-inline:0}#mStages img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#082830;margin-bottom:9px}#mStages button>small{padding-inline:14px}
+#mStages button{font-size:20px;padding-inline:0}#mStages img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#080b24;margin-bottom:9px}#mStages button>small{padding-inline:14px}
 #mStages span{padding-inline:14px}
 .foot{position:sticky;bottom:-28px;background:var(--deep);margin-inline:calc(-1*max(4vw,16px));padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 #vs{display:flex;gap:8px}#vs div{width:104px;height:92px;border-radius:10px;overflow:hidden;color:#1d1420;position:relative}#vs .fogo{background:#ff9a62}#vs .gelo{background:#a5dfe6}#vs .vento{background:#d9e58a}
@@ -73,7 +74,7 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 #title h1{font-size:clamp(56px,12vw,132px)}
 #tor{display:grid;gap:18px}#tor h3{margin:0 0 8px}.lados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.seis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.seis .chip{width:100%}
 .fim{display:grid;grid-template-columns:minmax(150px,280px) 1fr;gap:20px;align-items:center;border-radius:14px;padding:18px;color:#1d1420}.fim>img{width:100%}.fim h2,.fim p{color:#1d1420;margin:0 0 8px}.fogo.fim,.duo .fogo{background:#ff9a62}.gelo.fim,.duo .gelo{background:#a5dfe6}.vento.fim,.duo .vento{background:#d9e58a}
-.esc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:14px}.esc img,.esc .q{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:#1d6f70;box-sizing:border-box;border:3px solid transparent;font-size:34px}.esc .agora img,.esc .agora .q{border-color:#ffd061}.esc .ok{opacity:.4}
+.esc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:14px}.esc img,.esc .q{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:12px;background:#2348b8;box-sizing:border-box;border:3px solid transparent;font-size:34px}.esc .agora img,.esc .agora .q{border-color:#ffd061}.esc .ok{opacity:.4}
 .duo{display:flex;align-items:center;justify-content:center;gap:16px}.duo div{width:min(38%,240px);border-radius:14px;text-align:center;color:#1d1420;padding:8px}.duo img{width:100%;display:block}.duo i{font-style:normal}#ctrl ul{margin:0;padding-left:18px;line-height:1.5}
 @media(max-width:560px){.esc{grid-template-columns:repeat(4,1fr)}.fim{grid-template-columns:1fr}.fim>img{width:60%;margin:auto}#det{grid-template-columns:1fr}#vs div{width:84px;height:78px}}
 </style></head><body>
@@ -81,8 +82,8 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 <button id="pb">Pausar</button>
 <div id="touch"></div>
 
-<section class="scr on" id="title"><h1>Quebra-Feira</h1>
-<p>A feira fecha à meia-noite. São 62 lutadores e dois chefes para liberar, e quem ficar de pé leva o melhor ponto da rua.</p>
+<section class="scr on" id="title"><h1><img id="logo" alt="Quebra-Feira"></h1>
+<p>A feira fecha à meia-noite. São 62 lutadores, 14 arenas e dois chefes para liberar, e quem ficar de pé leva o melhor ponto da rua.</p>
 <div class="row"><button class="go" data-go="setup">Jogar</button><button data-go="torneio">Torneio dos Deuses</button><button data-go="banca">Montar a banca</button><button data-go="ctrl">Controles</button><button class="snd">Som: ligado</button></div></section>
 
 <section class="scr solid" id="setup"><div class="awn"></div><div class="in">
@@ -113,4 +114,4 @@ button[aria-pressed=true]{background:var(--ink);color:#0c3640}
 
 <section class="scr" id="res"><div class="in"><h1 id="rT" style="font-size:56px"></h1><div id="rS"></div><div class="row"><button class="go" id="again">Revanche</button><button data-go="setup">Trocar modo</button><button data-go="title">Início</button></div></div></section>
 <section class="scr" id="pause"><div class="in"><h2>Pausa</h2><button class="go" id="cont">Continuar</button><button id="re2">Recomeçar</button><button class="snd">Som: ligado</button><button data-go="title">Sair para o início</button></div></section>
-<script src="sprites.js"></script><script src="elenco.js"></script><script src="deuses.js"></script><script src="poderes.js"></script><script src="stages.js"></script><script src="game.js"></script></body></html>
+<script src="arte.js"></script><script>document.getElementById("logo").src=ARTE.logo</script><script src="sprites.js"></script><script src="elenco.js"></script><script src="deuses.js"></script><script src="poderes.js"></script><script src="stages.js"></script><script>artePronta.then(()=>{const s=document.createElement("script");s.src="game.js";document.body.append(s)})</script></body></html>
