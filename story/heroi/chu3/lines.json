@@ -1,0 +1,435 @@
+{
+ "engine": "chatterbox",
+ "voice": "juca",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "juca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.22,
+   "ex": 0.7
+  },
+  "bia": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.82,
+   "ex": 0.75
+  },
+  "fungo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.34,
+   "ex": 0.8
+  },
+  "prefeito": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.85
+  },
+  "zumbi": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.68,
+   "ex": 0.35
+  },
+  "lobo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O cemitério da Vila Cheirosa estava lotado. Naquela noite, ele esvaziou.",
+   "key": {
+    "esvaziou": "yellow"
+   },
+   "must": [
+    "cemitério",
+    "esvaziou"
+   ],
+   "say": "O cemitério da Vila Cheirosa estava lotado. Naquela noite, ele esvaziou."
+  },
+  {
+   "voice": "zumbi",
+   "text": "Cérebro… cérebro…",
+   "key": {
+    "cérebro": "yellow"
+   },
+   "must": [
+    "cérebro",
+    "cérebro"
+   ],
+   "say": "Cérebro... cérebro..."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eram duzentos zumbis. E eles foram direto para a prefeitura.",
+   "key": {
+    "prefeitura": "yellow"
+   },
+   "must": [
+    "duzentos",
+    "prefeitura"
+   ],
+   "say": "Eram duzentos zumbis. E eles foram direto para a prefeitura."
+  },
+  {
+   "voice": "zumbi",
+   "text": "Aqui não tem nada. Vamos embora.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "vamos",
+    "embora"
+   ],
+   "say": "Aqui não tem nada. Vamos embora."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Vocês viram? Eu negociei!",
+   "key": {
+    "negociei": "yellow"
+   },
+   "must": [
+    "viram",
+    "negociei"
+   ],
+   "say": "Vocês viram? Eu negociei!",
+   "pause": 0.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Então, os zumbis foram para a escola.",
+   "key": {
+    "escola": "yellow"
+   },
+   "must": [
+    "zumbis",
+    "escola"
+   ],
+   "say": "Então, os zumbis foram para a escola."
+  },
+  {
+   "voice": "bia",
+   "text": "Juca! Eles estão comendo a biblioteca!",
+   "key": {
+    "biblioteca": "red"
+   },
+   "must": [
+    "comendo",
+    "biblioteca"
+   ],
+   "say": "Juca! Eles estão comendo a biblioteca!"
+  },
+  {
+   "voice": "juca",
+   "text": "Deixa comigo. Chulé… supremo!",
+   "key": {
+    "supremo": "yellow"
+   },
+   "must": [
+    "comigo",
+    "supremo"
+   ],
+   "say": "Deixa comigo. Chulé... supremo!",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Nada. Nem uma tosse.",
+   "key": {
+    "tosse": "red"
+   },
+   "must": [
+    "nada",
+    "tosse"
+   ],
+   "say": "Nada. Nem uma tosse.",
+   "pause": 0.5
+  },
+  {
+   "voice": "zumbi",
+   "text": "Menino, a gente já morreu.",
+   "key": {
+    "morreu": "yellow"
+   },
+   "must": [
+    "menino",
+    "morreu"
+   ],
+   "say": "Menino, a gente já morreu."
+  },
+  {
+   "voice": "zumbi",
+   "text": "Eu não tenho nem nariz. Ele caiu na terça.",
+   "key": {
+    "terça": "red"
+   },
+   "must": [
+    "nariz",
+    "terça"
+   ],
+   "say": "Eu não tenho nem nariz. Ele caiu na terça."
+  },
+  {
+   "voice": "fungo",
+   "text": "Isso nunca aconteceu comigo antes! Eu juro!",
+   "key": {
+    "juro": "yellow"
+   },
+   "must": [
+    "aconteceu",
+    "comigo"
+   ],
+   "say": "Isso nunca aconteceu comigo antes! Eu juro!"
+  },
+  {
+   "voice": "juca",
+   "text": "E agora, Bia?",
+   "key": {},
+   "must": [
+    "agora"
+   ],
+   "say": "E agora, Bia?"
+  },
+  {
+   "voice": "bia",
+   "text": "Ei, moço! Por que vocês não estão descansando?",
+   "key": {
+    "descansando": "red"
+   },
+   "must": [
+    "estão",
+    "descansando"
+   ],
+   "say": "Ei, moço! Por que vocês não estão descansando?"
+  },
+  {
+   "voice": "zumbi",
+   "text": "Porque o prefeito vendeu o cemitério! Vai virar estacionamento!",
+   "key": {
+    "estacionamento": "red"
+   },
+   "must": [
+    "cemitério",
+    "estacionamento"
+   ],
+   "say": "Porque o prefeito vendeu o cemitério! Vai virar estacionamento!"
+  },
+  {
+   "voice": "prefeito",
+   "text": "Mas é um estacionamento verde!",
+   "key": {
+    "verde": "yellow"
+   },
+   "must": [
+    "estacionamento",
+    "verde"
+   ],
+   "say": "Mas é um estacionamento verde!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo olhou para o prefeito. Até um zumbi que só tinha um olho!",
+   "key": {
+    "olho": "red"
+   },
+   "must": [
+    "prefeito",
+    "tinha"
+   ],
+   "say": "Todo mundo olhou para o prefeito. Até um zumbi que só tinha um olho!",
+   "pause": 0.4
+  },
+  {
+   "voice": "zumbi",
+   "text": "A gente só queria dormir. Mas ninguém dorme com esse trator.",
+   "key": {
+    "trator": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "trator"
+   ],
+   "say": "A gente só queria dormir. Mas ninguém dorme com esse trator."
+  },
+  {
+   "voice": "juca",
+   "text": "Fungo, a gente vai trabalhar na obra.",
+   "key": {
+    "obra": "yellow"
+   },
+   "must": [
+    "gente",
+    "trabalhar"
+   ],
+   "say": "Fungo, a gente vai trabalhar na obra."
+  },
+  {
+   "voice": "narradora",
+   "text": "E Juca pisou descalço no cemitério.",
+   "key": {},
+   "must": [
+    "descalço",
+    "cemitério"
+   ],
+   "say": "E Juca pisou descalço no cemitério.",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O trator derreteu. O contrato pegou fogo. E o engenheiro virou padeiro.",
+   "key": {
+    "fogo": "red"
+   },
+   "must": [
+    "contrato",
+    "engenheiro"
+   ],
+   "say": "O trator derreteu. O contrato pegou fogo. E o engenheiro virou padeiro."
+  },
+  {
+   "voice": "prefeito",
+   "text": "Não! Agora ninguém nunca mais vai construir aqui!",
+   "key": {
+    "aqui": "red"
+   },
+   "must": [
+    "ninguém",
+    "construir"
+   ],
+   "say": "Não! Agora ninguém nunca mais vai construir aqui!"
+  },
+  {
+   "voice": "juca",
+   "text": "Essa era a ideia.",
+   "key": {
+    "ideia": "yellow"
+   },
+   "must": [
+    "essa",
+    "ideia"
+   ],
+   "say": "Essa era a ideia."
+  },
+  {
+   "voice": "zumbi",
+   "text": "Eu não sinto cheiro. Mas eu sinto uma grande paz.",
+   "key": {
+    "paz": "yellow"
+   },
+   "must": [
+    "cheiro",
+    "grande"
+   ],
+   "say": "Eu não sinto cheiro. Mas eu sinto uma grande paz."
+  },
+  {
+   "voice": "narradora",
+   "text": "Um por um, eles voltaram para a cova. E puxaram a terra… como um cobertor.",
+   "key": {
+    "cobertor": "yellow"
+   },
+   "must": [
+    "voltaram",
+    "cobertor"
+   ],
+   "say": "Um por um, eles voltaram para a cova. E puxaram a terra... como um cobertor."
+  },
+  {
+   "voice": "zumbi",
+   "text": "Boa noite, menino. Me acorda… nunca.",
+   "key": {
+    "nunca": "yellow"
+   },
+   "must": [
+    "menino",
+    "acorda"
+   ],
+   "say": "Boa noite, menino. Me acorda... nunca.",
+   "pause": 0.7
+  },
+  {
+   "voice": "vo",
+   "text": "Esse aí era o seu avô.",
+   "key": {
+    "avô": "yellow"
+   },
+   "must": [
+    "esse"
+   ],
+   "say": "Esse aí era o seu avô."
+  },
+  {
+   "voice": "juca",
+   "text": "O vovô? E por que a senhora não falou com ele?",
+   "key": {},
+   "must": [
+    "senhora",
+    "falou"
+   ],
+   "say": "O vovô? E por que a senhora não falou com ele?"
+  },
+  {
+   "voice": "vo",
+   "text": "Porque ele ainda me deve dinheiro.",
+   "key": {
+    "dinheiro": "red"
+   },
+   "must": [
+    "porque",
+    "dinheiro"
+   ],
+   "say": "Porque ele ainda me deve dinheiro.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "O menino do chulé estava ficando famoso.",
+   "key": {
+    "famoso": "yellow"
+   },
+   "must": [
+    "ficando",
+    "famoso"
+   ],
+   "say": "O menino do chulé estava ficando famoso."
+  },
+  {
+   "voice": "fungo",
+   "text": "Famoso até demais. Tem alguém cheirando a gente. Bem de longe.",
+   "key": {
+    "longe": "red"
+   },
+   "must": [
+    "alguém",
+    "cheirando"
+   ],
+   "say": "Famoso até demais. Tem alguém cheirando a gente. Bem de longe."
+  },
+  {
+   "voice": "lobo",
+   "text": "Achei.",
+   "key": {
+    "Achei": "yellow"
+   },
+   "must": [
+    "achei"
+   ],
+   "say": "Achei.",
+   "pause": 0.9
+  }
+ ]
+}

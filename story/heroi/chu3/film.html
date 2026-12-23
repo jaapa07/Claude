@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Chulé</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+import { kit2, papel, estrelas } from '../tat2lib.js';
+import { head as hd } from '../anime.js';
+import { flor, VD, VE, EP, setar, CEN, pezinho, bota, fedor, onda, nevoa, sola, fungo, ventosa, joelho, trator, placa, borboleta, cartao, osso, kitC } from '../chulib.js';
+run({ ep: 'EP 3 · OS MORTOS', title: 'CHULÉ', freezeAt: ({ L1 }) => L1(31) + 0.9, tail: 4.2, end: { big: 'CONTINUA...', sub: 'PRÓXIMO: O FARO', sepia: false, color: '#8fd03a' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash } = K; const { grp, cut, face } = kit2(ctx, K); const logo = () => {}, { fu, golpe, hit, ve, Fu, povo, horda } = kitC(ctx, K);
+  const cu = (i, who, bg, o = {}) => K.cu(i, who, bg, Object.assign({ z: who === 'ogro' || who === 'rei' ? 2.5 : ['conde', 'lixa', 'lobo', 'loboP'].includes(who) ? 2.45 : 2.5 }, o));
+  const { vila, noite, praca, pracaN, casaJ, floresta, olhos, buraco, quarto, cemiterio, escola, baile, lago, clinica, esgoto, fim } = CEN; const nu = { pe: 'nu' }, bt = { pe: 'bota' };
+  const all2 = (c, f) => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
+  const head2 = (c, who, o) => { const ch = CAST[who]; c.save(); hd(c, 100, ch, Object.assign({ talk: 0 }, o)); c.restore(); };
+  setar({ caos: 0.4 });
+  const zs = (t, n, x0, dx, y, o = {}) => { for (let i = 0; i < n; i++) A('zumbi', Object.assign({ x: x0 + i * dx, y: y + (i % 2) * 34, t, id: i, expr: ['tired', 'dead', 'neutral'][i % 3], armL: [1.4, 0.1], armR: [1.4 - 0.3 * (i % 2), 0.1], talk: TK('zumbi', t) * (i === (o.fala ?? 1) ? 1 : 0), rot: 0.06 * Math.sin(t * 3 + i) }, o)); };
+  S(0, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.25 + 0.03 * u }, () => { set(cemiterio, t); const k = easeOut((t - w(0, 'esvaziou') + 0.6) / 0.9); if (k > 0) { c.save(); c.beginPath(); c.rect(-400, 0, 2000, 1700); c.clip(); for (let i = 0; i < 4; i++) A('zumbi', { x: 180 + i * 240, y: 2050 - 380 * k, t, id: i, expr: 'tired', armL: [2.6, 0.2], armR: [2.4, 0.2], talk: 0, noShadow: true }); c.restore(); } for (let i = 0; i < 4; i++) blob(c, 180 + i * 240, 1712, 120, 30, '#3a2a24', 9); }); logo(u - 0.15, 'EP 3', 'OS MORTOS'); });
+  cu(1, 'zumbi', cemiterio, { expr: 'tired', armL: [1.4, 0.1], armR: [1.3, 0.1] });
+  wide(2, noite, (t, u) => { zs(t, 9, -60 + u * 40, 140, 1650, { fala: -1 }); placa(c, 740, 1330, 0.85, 'PREFEITURA', '→', 0.05); zs(t, 7, -120 + u * 50, 180, 1770, { fala: -1 }); }, { y: 1430, z: 1.25 });
+  S(3, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.8 }, () => { set(noite, t); A('prefeito', { x: 700, y: 1700, t, expr: 'panic', talk: 0, pose: 'face' }); A('zumbi', { x: 380, y: 1700, s: 1.1, t, expr: 'tired', armR: [1.5, 0.2] }); if (t < w(3, 'vamos')) { c.save(); c.translate(560, 1270); c.lineWidth = 16; c.strokeStyle = OL; c.fillStyle = 'rgba(190,230,255,0.45)'; c.beginPath(); c.arc(60, -40, 66, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.moveTo(12, 8); c.lineTo(-40, 66); c.stroke(); c.restore(); } }); if (t > w(3, 'nada') - 0.1 && t < w(3, 'vamos')) cartao(c, t - w(3, 'nada') + 0.1, 'CÉREBRO: 0', 'busca concluída'); });
+  cu(4, 'prefeito', noite, { expr: 'happy', pose: 'up' });
+  wide(5, noite, (t, u) => { zs(t, 9, 1150 - u * 60, -150, 1650, { fala: -1, flip: true }); placa(c, 340, 1330, 0.85, 'ESCOLA', '←', -0.05); }, { y: 1430, z: 1.25 });
+  S(6, (t, u) => { cam(c, { x: 540, y: 1400, z: 1.5, ...shake(t, 10) }, () => { set(escola, t); zs(t, 3, 560, 200, 1660, { fala: -1, armL: [0.6, -2.4], armR: [0.6, -2.4] }); for (let i = 0; i < 3; i++) { c.save(); c.translate(560 + i * 200, 1530 + (i % 2) * 34); c.rotate(0.2 * Math.sin(t * 12 + i)); rrect(c, -40, -30, 80, 60, 5, ['#e2483a', '#3a8ee8', '#ffb02e'][i], 7); c.fillStyle = '#fff'; c.fillRect(-32, 18, 64, 8); c.restore(); } A('bia', { x: 280, y: 1720, t, expr: 'panic', pose: 'up' }); }); });
+  K.cu(7, 'juca', escola, { pe: 'nu', expr: 'determined', z: 2.5, punch: false });
+  at(w(7, 'chulé') - 0.1, (t, u) => { burst(c, t * 4, VD, '#ffd23f', 540, 880); fedor(c, t, 540, 700, 1.2, { w: 620, h: 700, lw: 1.6 }); sola(c, 540, 1010, lerp(0.35, 1.5, easeOut(u / 0.3)), { t, fg: { up: 1, talk: 0.6 } }); pop(c, 'CHULÉ SUPREMO!', u, { y: 330, size: 150, life: 5, col: '#fff' }); });
+  hit(7, 0.4, escola, (t, u) => { zs(t, 4, 150, 260, 1670, { fala: -1 }); });
+  S(8, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.55 }, () => { set(escola, t); zs(t, 4, 320, 200, 1660, { fala: -1, expr: 'tired', armL: [0.2, 0.1], armR: [0.2, 0.1] }); A('juca', { x: 140, y: 1730, t, pe: 'nu', expr: 'shock', sweat: 1, talk: 0 }); }); nevoa(c, t, 0.15); if (t > w(8, 'tosse')) { c.save(); c.globalAlpha = 0.9; txt(c, '. . .', 540, 480, 200, '#fff'); c.restore(); } });
+  cu(9, 'zumbi', escola, { expr: 'tired', pose: 'shrug' });
+  cu(10, 'zumbi', escola, { expr: 'neutral', armR: [1.1, -2.2], punch: false, over: (t, u) => { if (t > w(10, 'terça') - 0.4) cartao(c, t - w(10, 'terça') + 0.4, 'PERDI UM NARIZ', 'terça, perto da padaria', { fs: 84 }); } });
+  fu(11, escola, { expr: 'sad', b: { expr: 'shock' } });
+  cu(12, 'juca', escola, { pe: 'nu', expr: 'sad', pose: 'shrug' });
+  grp(13, escola, [['bia', 350, { expr: 'determined', armR: [1.5, 0.2] }], ['zumbi', 730, { s: 1.1, expr: 'neutral', talk: 0 }]], { z: 1.8 });
+  cu(14, 'zumbi', escola, { expr: 'angry', shake: 14, punch: false });
+  at(w(14, 'estacionamento') - 0.4, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.3, ...shake(t, 6) }, () => { set(cemiterio, t); trator(c, 390, 1700, 1.0, t); placa(c, 730, 1330, 0.8, 'EM BREVE', 'VAGAS', 0.06, '#c8283a'); }); });
+  cu(15, 'prefeito', cemiterio, { expr: 'happy', pose: 'open' });
+  S(16, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.5 }, () => { set(cemiterio, t); A('juca', { x: 60, y: 1700, t, pe: 'nu', expr: 'angry', talk: 0, look: [1, 0] }); A('bia', { x: 215, y: 1720, t, expr: 'angry', talk: 0, look: [1, 0] }); A('prefeito', { x: 540, y: 1700, t, expr: 'panic', sweat: 1, talk: 0 }); zs(t, 2, 850, 170, 1690, { fala: -1, expr: 'angry', look: [-1, 0], armL: [0.6, -1.6], armR: [0.6, -1.6] }); }); if (t > w(16, 'olho') - 0.6) { const q = t - w(16, 'olho') + 0.6; const x = lerp(900, 640, easeOut(q / 0.8)); c.save(); c.translate(x, 1330); c.rotate(-q * 4 * (q < 0.8 ? 1 : 0)); blob(c, 0, 0, 44, 44, '#fff', 8); blob(c, -14, 0, 20, 20, '#c8b83a', 5); blob(c, -18, 0, 9, 9, OL, 0); c.restore(); } });
+  cu(17, 'zumbi', cemiterio, { expr: 'sad', gloom: 0.4, bags: 1 });
+  cu(18, 'juca', cemiterio, { pe: 'nu', expr: 'determined', pose: 'fists' });
+  S(19, (t, u) => { soft(cemiterio, t); c.fillStyle = 'rgba(10,20,20,0.3)'; c.fillRect(0, 0, W, H); const k = clamp((t - w(19, 'descalço') + 0.2) / 0.3) ** 2, sh = shake(t, k >= 1 ? 30 * Math.exp(-(t - w(19, 'descalço')) * 3) : 0); c.save(); c.translate(sh.sx, sh.sy); rrect(c, -100, 1300, 1300, 800, 0, '#3a4a34', 12); c.translate(0, lerp(-900, 0, k)); rrect(c, 410, -900, 270, 1980, 0, '#c98a5c', 14); rrect(c, 380, -900, 330, 1300, 0, '#2f6fd6', 14); pezinho(c, 540, 1220, 8.5, 1, '#c98a5c', 1); c.restore(); if (k >= 1) { fedor(c, t, 540, 1300, 1, { w: 560, h: 800, lw: 1.4 }); } });
+  hit(19, 0.35, cemiterio, (t, u) => { trator(c, 620, 1690, 1.0, t, ease((u - 0.3) / 1)); A('juca', { x: 200, y: 1710, t, pe: 'nu', fede: 1.5, expr: 'determined', talk: 0 }); }, { x: 250, oy: 1500 });
+  S(20, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.5 }, () => { set(cemiterio, t); trator(c, 330, 1700, 0.95, t, clamp(u / 1.1)); if (t > w(20, 'contrato') - 0.2 && t < w(20, 'engenheiro')) { c.save(); c.translate(760, 1480); rrect(c, -110, -150, 220, 300, 8, '#fffef2', 9); txt(c, 'CONTRATO', 0, -90, 46, '#c8283a', { stroke: 0 }); for (let i = 0; i < 4; i++) { c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(-80, -40 + i * 34, 160, 8); } for (let i = 0; i < 7; i++) { const h = 90 + 40 * Math.sin(t * 12 + i * 2); poly(c, [[-115 + i * 34, 156], [-95 + i * 34, 156 - h * 1.6], [-72 + i * 34, 156]], i % 2 ? '#ffb02e' : '#ff5a2a', 6); } c.restore(); } if (t > w(20, 'engenheiro') - 0.1) { A('moco', { x: 790, y: 1700, s: 1.1, t, expr: 'happy', talk: 0, pose: 'hold' }); c.save(); c.translate(790, 1700 - HE(CAST.moco, 1.1) - 100); if (t > w(20, 'padeiro') - 0.3) { for (const [a, b, r] of [[-46, -30, 44], [0, -54, 54], [46, -30, 44]]) blob(c, a, b, r, r, '#fff', 8); rrect(c, -62, -20, 124, 50, 8, '#fff', 8); } else { c.beginPath(); c.arc(0, 20, 96, Math.PI, 0); c.closePath(); c.fillStyle = '#ffc21f'; c.lineWidth = 9; c.strokeStyle = OL; c.stroke(); c.fill(); rrect(c, -116, 10, 232, 20, 10, '#ffc21f', 7); } c.restore(); } }); nevoa(c, t, 0.2); });
+  cu(21, 'prefeito', cemiterio, { expr: 'cry', shake: 12 });
+  cu(22, 'juca', cemiterio, { pe: 'nu', expr: 'smug', pose: 'hips' });
+  cu(23, 'zumbi', cemiterio, { expr: 'neutral', b: { expr: 'happy' }, over: t => { if (t > w(23, 'paz')) sparkles(c, t, 540, 800, 440, 12); } });
+  S(24, (t, u) => { cam(c, { x: 540, y: 1500, z: 1.02 + 0.03 * u }, () => { set(cemiterio, t); const k = ease((t - w(24, 'puxaram') + 0.2) / 1); for (let i = 0; i < 3; i++) { const x = 130 + i * 400, y = 1640 + (i % 2) * 70; rrect(c, x - 150, y - 90, 300, 190, 26, '#2a1f1c', 9); c.save(); c.translate(x, y - 40); c.scale(0.72, 0.72); head2(c, 'zumbi', { t, expr: k > 0.7 ? 'sleep' : 'happy' }); c.restore(); rrect(c, x - 166, y + 110 - 96 * k, 332, 30 + 96 * k, 20, '#6a8a4a', 9); for (let j = 0; j < 5; j++) flor(c, x - 120 + j * 60, y + 124 - 96 * k, 0.5, '#ff8ac0'); } }); });
+  cu(25, 'zumbi', cemiterio, { expr: 'happy', b: { expr: 'sleep' } });
+  grp(26, cemiterio, [['vo', 400, { expr: 'neutral', look: [-0.4, 0.6] }], ['juca', 690, { pe: 'nu', expr: 'neutral', talk: 0 }]], { z: 2.0, y: 1490 });
+  cu(27, 'juca', cemiterio, { pe: 'nu', expr: 'shock' });
+  cu(28, 'vo', cemiterio, { expr: 'angry', pose: 'hips' });
+  S(29, (t, u) => { cam(c, { x: 540, y: 1430, z: 1.5 }, () => { set(praca, t); povo(t, 1650, { pose: 'up', dx: 240, x0: 60, s: 0.8 }); A('juca', { x: 540, y: 1730, s: 1.15, t, pe: 'nu', expr: 'sparkle', talk: 0, pose: 'hips' }); }); cartao(c, u - 0.6, 'HERÓI 3 × 0', 'monstros: faltam muitos', { y: 400 }); });
+  fu(30, noite, { expr: 'smug', b: { expr: 'shock' } });
+  S(31, (t, u) => { soft(floresta, t); cam(c, { x: 540, y: 1330, z: 1.9 + 0.3 * u, ...shake(t, 14) }, () => A('lobo', { x: 540, y: 1700, s: 1.3, t, expr: 'angry', noShadow: true, pose: 'open' })); vignette(c, 0.75, '40,0,30'); });
+} });
+</script></body></html>

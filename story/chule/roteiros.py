@@ -88,14 +88,14 @@ juca|E agora, Bia?
 bia|Ei, moço! Por que vocês não estão _descansando_?
 zumbi|Porque o prefeito vendeu o cemitério! Vai virar _estacionamento_!
 prefeito|Mas é um estacionamento *verde*!
-narradora|Todo mundo olhou para o prefeito. Até quem não tinha mais _olho_.|.4
+narradora|Todo mundo olhou para o prefeito. Até um zumbi que só tinha um _olho_!|.4
 zumbi|A gente só queria dormir. Mas ninguém dorme com esse *trator*.
 juca|Fungo, a gente vai trabalhar na *obra*.
 narradora|E Juca pisou descalço no cemitério.|1.6
 narradora|O trator derreteu. O contrato pegou _fogo_. E o engenheiro virou padeiro.
 prefeito|Não! Agora ninguém nunca mais vai construir _aqui_!
 juca|Essa era a *ideia*.
-zumbi|Eu não sinto cheiro. Mas eu sinto… *paz*.
+zumbi|Eu não sinto cheiro. Mas eu sinto uma grande *paz*.
 narradora|Um por um, eles voltaram para a cova. E puxaram a terra… como um *cobertor*.
 zumbi|Boa noite, menino. Me acorda… *nunca*.|.7
 vo|Esse aí era o seu *avô*.
