@@ -80,8 +80,10 @@ const ST=[
  {n:'Cais dos Barcos',d:'Barcos que sobem e descem na maré',W:1800,p:()=>[{x:560,y:590,w:680,h:300,s:1},{x:170,y:560,w:300,boat:1,my:34,ph:0},{x:1330,y:560,w:300,boat:1,my:34,ph:2.5},{x:760,y:420,w:280},{x:390,y:380,w:180,mx:90,ph:1},{x:1230,y:380,w:180,mx:90,ph:4}]},
  {n:'Mata Encantada',d:'Copas altas, cipós e cachoeira',W:1700,p:()=>[{x:140,y:600,w:1420,h:300,s:1},{x:260,y:450,w:230},{x:1210,y:450,w:230},{x:660,y:430,w:380},{x:470,y:290,w:200,mx:60,ph:0},{x:1030,y:290,w:200,mx:60,ph:3.1}]},
  {n:'Avenida do Samba',d:'Carros alegóricos em movimento',W:1800,p:()=>[{x:120,y:600,w:1560,h:300,s:1},{x:300,y:440,w:260,mx:70,ph:0},{x:1240,y:440,w:260,mx:70,ph:3.1},{x:740,y:330,w:320}]},
- {n:'Sertão Estrelado',d:'Dois penhascos e pontes de corda',W:1700,p:()=>[{x:80,y:600,w:470,h:300,s:1},{x:1150,y:600,w:470,h:300,s:1},{x:590,y:560,w:520,ponte:1},{x:240,y:430,w:220},{x:1240,y:430,w:220},{x:700,y:380,w:300}]}];
-const SPAWN=[[.3,.7,.42,.58],[.2,.8,.12,.88],[.37,.63,.18,.82],[.3,.7,.42,.58],[.3,.7,.42,.58],[.25,.75,.42,.58]];
+ {n:'Sertão Estrelado',d:'Dois penhascos e pontes de corda',W:1700,p:()=>[{x:80,y:600,w:470,h:300,s:1},{x:1150,y:600,w:470,h:300,s:1},{x:590,y:560,w:520,ponte:1},{x:240,y:430,w:220},{x:1240,y:430,w:220},{x:700,y:380,w:300}]},
+ {n:'Salão da Aurora',d:'Ponte de arco-íris sob a aurora boreal',W:1700,p:()=>[{x:80,y:600,w:500,h:300,s:1},{x:1120,y:600,w:500,h:300,s:1},{x:580,y:500,w:540,iris:1},{x:230,y:430,w:230},{x:1240,y:430,w:230},{x:720,y:320,w:260,mx:90,ph:0}]},
+ {n:'Templo do Nilo',d:'Balança que sobe e desce',W:1700,p:()=>[{x:130,y:600,w:1440,h:300,s:1},{x:360,y:410,w:230,prato:1,my:70,ph:0},{x:1110,y:410,w:230,prato:1,my:70,ph:3.1416},{x:710,y:350,w:280}]}];
+const SPAWN=[[.3,.7,.42,.58],[.2,.8,.12,.88],[.37,.63,.18,.82],[.3,.7,.42,.58],[.3,.7,.42,.58],[.25,.75,.42,.58],[.2,.8,.42,.58],[.3,.7,.42,.58]];
 
 /* ---------- Estado ---------- */
 let G=null,demo=true,W=960,H=540,DPR=1,cam={x:850,y:400,z:.7},paused=false,shake=0,freeze=0,tick=0;
@@ -92,11 +94,12 @@ let decks=load('decks2',[PRE[0],PRE[1]]);if(decks.length!=2)decks=[PRE[0],PRE[1]
 decks=decks.map(d=>d.filter(b=>{const c=crate(b.c);return c.k!='f'||FI[c.id]}));
 
 function mk(i,deck,ctrl){const t=team(deck);return{i,ctrl,...t,si:0,x:0,y:0,vx:0,vy:0,w:36,h:112,face:i%2?-1:1,gr:null,st:'free',t:0,atk:null,hit:null,chain:0,stun:0,inv:90,jumps:2,upUsed:0,energy:40,gp:100,shield:0,slow:0,swapCd:0,drop:0,dash:0,dashCd:0,cmb:0,cmbD:0,maxC:0,maxD:0,dealt:0,kos:0,last:null,lastT:0,dead:0,out:false,ghost:0,flash:0,anim:R()*9,pose:null,ai:{t:0,inp:{}},prev:{}}}
+const linkP=l=>{const q=l.filter(p=>p.prato);if(q[1])q[1].par=q[0];return l};
 function newGame(mode,stage,diff){
   const s=ST[stage],n=mode=='confusao'?4:2,dk=[demo?rndDeck():decks[0],decks[1],rndDeck(),rndDeck()];
   if(mode=='duelo'||mode=='confusao')dk[1]=rndDeck();
   G={mode,stage,diff,s,pl:s.p().map(p=>({h:16,ox:p.x,oy:p.y,dx:0,dy:0,...p})),P:[],pr:[],fx:[],it:[],time:mode=='treino'?1/0:(mode=='confusao'?90:120)*60,itT:500,over:0,intro:demo?0:80,ultF:null,ultT:0};
-  for(let i=0;i<n;i++){const f=mk(i,dk[i],demo?'cpu':i==0?'p1':mode=='dois'?'p2':mode=='treino'?'saco':'cpu');place(f);G.P.push(f)}
+  linkP(G.pl);for(let i=0;i<n;i++){const f=mk(i,dk[i],demo?'cpu':i==0?'p1':mode=='dois'?'p2':mode=='treino'?'saco':'cpu');place(f);G.P.push(f)}
   cam.x=s.W/2;cam.y=420;paused=false;freeze=0;
 }
 const S=f=>f.slots[f.si],D=f=>FI[S(f).id];
@@ -449,7 +452,7 @@ function finish(){if(demo){newGame('duelo',cfg.stage,1);return}
   const P=G.P,left=f=>f.slots.reduce((a,s)=>a+Math.max(0,s.hp)/s.max,0),sc=f=>G.mode=='confusao'?f.kos*1e4+f.dealt:left(f)*1e4,o=P.slice().sort((a,b)=>sc(b)-sc(a)),tie=sc(o[0])==sc(o[1]),nm=f=>f.ctrl=='cpu'?'CPU '+f.i:'Jogador '+(f.i+1),w=o[0];
   $('rT').textContent=tie?'Empate!':w.ctrl=='cpu'?'A banca caiu':G.mode=='dois'?nm(w)+' venceu!':'O ponto é seu!';
   $('rS').innerHTML='<div class="keys" style="grid-template-columns:1fr auto auto auto"><b>Quem</b><b>Nocautes</b><b>Dano</b><b>Combo</b>'+o.map(f=>`<span>${nm(f)}, ${D(f).n}</span><span>${f.kos}</span><span>${Math.round(f.dealt)}</span><span>${f.maxC}</span>`).join('')+'</div>';show('res')}
-const thC=[];function thumbs(){let i=thC.findIndex((v,k)=>!v&&k<ST.length);if(i<0)i=thC.length;for(let k=0;k<thC.length;k++)if($('th'+k)&&thC[k])$('th'+k).src=thC[k];if(i>=ST.length)return;setTimeout(()=>{const c=document.createElement('canvas');RS=4;bgC.st=-1;c.width=480;c.height=270;const q=c.getContext('2d');q.scale(.4,.4);const cm={x:ST[i].W/2,y:400,z:.72};backdrop(q,i,1200,675,cm,ST[i].W,0,true);q.translate(600,378);q.scale(.72,.72);q.translate(-cm.x,-cm.y);for(const p of ST[i].p())platform(q,{h:16,ox:p.x,oy:p.y,...p},i,0);RS=1.5;bgC.st=-1;thC[i]=c.toDataURL('image/jpeg',.88);thumbs()},30)}
+const thC=[];function thumbs(){let i=thC.findIndex((v,k)=>!v&&k<ST.length);if(i<0)i=thC.length;for(let k=0;k<thC.length;k++)if($('th'+k)&&thC[k])$('th'+k).src=thC[k];if(i>=ST.length)return;setTimeout(()=>{const c=document.createElement('canvas');RS=4;bgC.st=-1;c.width=480;c.height=270;const q=c.getContext('2d');q.scale(.4,.4);const cm={x:ST[i].W/2,y:400,z:.72};backdrop(q,i,1200,675,cm,ST[i].W,0,true);q.translate(600,378);q.scale(.72,.72);q.translate(-cm.x,-cm.y);for(const p of linkP(ST[i].p()))platform(q,{h:16,ox:p.x,oy:p.y,...p},i,0);RS=1.5;bgC.st=-1;thC[i]=c.toDataURL('image/jpeg',.88);thumbs()},30)}
 function vsLine(){$('vs').innerHTML=decks[0].map(b=>crate(b.c)).filter(c=>c.k=='f').map(c=>`<div class="${FI[c.id].t}"><img alt="" src="${ico('f',c.id)}"><b>${FI[c.id].n}</b></div>`).join('')||'<p>Sua banca está vazia.</p>'}
 const opt=(el,arr,key)=>{const r=()=>{$(el).innerHTML=arr.map(([v,n,d])=>`<button data-v="${v}" aria-pressed="${cfg[key]==v}">${n}${d?`<small>${d}</small>`:''}</button>`).join('')};r();$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg[key]=key=='mode'?b.dataset.v:+b.dataset.v;save('cfg',cfg);r();if(key=='stage')thumbs()}};
 opt('mModes',[['duelo','Duelo','Seu time contra a máquina'],['dois','Dois jogadores','No mesmo teclado ou controles'],['confusao','Confusão','Quatro lutadores, 90 segundos'],['treino','Treino','Saco de pancada e energia livre']],'mode');
