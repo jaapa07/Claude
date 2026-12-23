@@ -14,4 +14,4 @@ for i,l in enumerate(json.load(open(d+'/lines.json'))['lines']):
     a=f"{d}/vo/raw{i:02d}_{esc.get(str(i),'a')}.wav"; o=f"{d}/vo/raw{i:02d}.wav"; f=['-filter_complex',V] if l['v']=='v' else ['-af',FX[l['v']]]
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',a,*f,'-ar','24000','-ac','1',o],check=True)
 P
-(cd .. && python3 engine/voice.py vento/$D && python3 ese/v2/env.py vento/$D) 2>&1 | tail -30
+(cd .. && python3 engine/voice.py vento/$D && (cd vento && python3 motor/alinha.py $D) && python3 ese/v2/env.py vento/$D) 2>&1 | tail -30
