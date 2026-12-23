@@ -30,7 +30,9 @@ export class Px {
   }
   put(i, c, a = 1) { if (this.clipM && !this.clipM[i]) return; const d = this.d, j = i * 4; a *= this.globalAlpha * (c.a ?? 1); if (a >= .99) { d[j] = c[0]; d[j + 1] = c[1]; d[j + 2] = c[2]; d[j + 3] = 255; } else if (d[j + 3]) for (let k = 0; k < 3; k++) d[j + k] += (c[k] - d[j + k]) * a; else if (a > .5) { d[j] = c[0]; d[j + 1] = c[1]; d[j + 2] = c[2]; d[j + 3] = 255; } }
   /** um pixel, em coordenadas locais inteiras */
-  dot(x, y, c, a) { const m = this.m, X = Math.floor(m[4] + (m[0] < 0 ? -x : x) + .01), Y = Math.floor(m[5] + y + .01); if (X >= 0 && Y >= 0 && X < this.w && Y < this.h) this.put(Y * this.w + X, rgb(c), a); }
+  dot(x, y, c, a, w = 1, h = 1) { const B = this.base || 1; this.fine(x * B, y * B, c, a, Math.max(1, Math.round(B * w)), Math.max(1, Math.round(B * h))); }
+  /** bloco w x h em pixels reais, a partir da origem atual */
+  fine(x, y, c, a, w = 1, h = 1) { const m = this.m, X0 = Math.floor(m[4] + (m[0] < 0 ? -x - w : x) + .01), Y0 = Math.floor(m[5] + y + .01), C = rgb(c); for (let Y = Y0; Y < Y0 + h; Y++) for (let X = X0; X < X0 + w; X++) if (X >= 0 && Y >= 0 && X < this.w && Y < this.h) this.put(Y * this.w + X, C, a); }
   paint(M, c) { const [a, b, e, f] = M.b, w = this.w; for (let y = b; y <= f; y++) for (let x = a; x <= e; x++) if (M[y * w + x]) this.put(y * w + x, c); }
   fill() { const F = this.fillStyle; if (typeof F !== 'string') { const s = F.s; return this.paint(this.mask(), rgb(s[Math.min(1, s.length - 1)][1])); } this.paint(this.mask(), rgb(F)); }
   fillRect(x, y, w, h) { const F = this.fillStyle; if (typeof F !== 'string') { // brilho radial: núcleo claro, miolo e halo pontilhado
@@ -45,8 +47,8 @@ export class Px {
 }
 /** forma com 4 tons (brilho, base, sombra, sombra funda) e contorno */
 export function part(g, c, path, o = {}) {
-  const w = g.w; g.beginPath(); path(g); const M = g.mask(), [a, b, e, f] = M.b, flip = g.m[0] < 0 ? -1 : 1, big = !o.soft && Math.min(e - a, f - b) > 11, line = rgb(o.lc || tone(c, -3)), C = rgb(c), S = rgb(tone(c, -1.05)), D = rgb(tone(c, -1.9)), H = rgb(tone(c, o.hi || .8)), sx = (big ? 2 : 1) * flip, sy = big ? 2 : 1;
-  if (o.line !== 0 && (M.n > 11 || o.edge)) for (let y = b; y <= f; y++) for (let x = a; x <= e; x++) { const i = y * w + x; if (!M[i] && (M[i - 1] || M[i + 1] || M[i - w] || M[i + w])) g.put(i, line); }
+  const w = g.w, Z = g.base || 1; g.beginPath(); path(g); const M = g.mask(), [a, b, e, f] = M.b, flip = g.m[0] < 0 ? -1 : 1, big = !o.soft && Math.min(e - a, f - b) > 11 * Z, line = rgb(o.lc || tone(c, -3)), C = rgb(c), S = rgb(tone(c, -1.05)), D = rgb(tone(c, -1.9)), H = rgb(tone(c, o.hi || .8)), sx = (big ? 2 : 1) * Z * flip, sy = (big ? 2 : 1) * Z;
+  if (o.line !== 0 && (M.n > 11 * Z * Z || o.edge)) for (let y = b; y <= f; y++) for (let x = a; x <= e; x++) { const i = y * w + x; if (!M[i] && (M[i - 1] || M[i + 1] || M[i - w] || M[i + w])) g.put(i, line); }
   const In = (x, y) => { const X = x - sx, Y = y + sy; return Y < g.h && X >= 0 && X < w && M[Y * w + x] && M[y * w + X] && M[Y * w + X]; }; let ni = 0; for (let y = b; y <= f; y++) for (let x = a; x <= e; x++) if (M[y * w + x] && In(x, y)) ni++; const thin = ni < M.n * .48; // peça fina: sombra só embaixo
   for (let y = b; y <= f; y++) for (let x = a; x <= e; x++) { const i = y * w + x; if (!M[i]) continue; const inn = thin ? M[i + w] && (M[i - flip] || M[i + flip]) : In(x, y); let q = C; if (!inn) q = big && !thin && !(M[i - flip] && M[i + w]) ? D : S; else if (o.hi !== 0 && (!M[i + flip] || !M[i - w]) && M.n > 14) q = H; g.put(i, q); }
   if (o.in) { g.save(); const q = g.clipM; if (q) for (let i = 0; i < M.length; i++) M[i] &= q[i]; g.clipM = M; o.in(g); g.restore(); }

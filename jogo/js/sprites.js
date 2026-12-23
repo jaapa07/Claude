@@ -1,11 +1,11 @@
-// Transforma os desenhos em planos 3D. Cada quadro só é desenhado quando aparece pela primeira vez.
+// Transforma os desenhos em planos 3D. Cada quadro só é desenhado quando aparece; guarda os 72 mais recentes de cada um.
 import * as THREE from 'three';
 import { personCanvas, monCanvas, MSIZE, MPX, PXW, FW, FH, FX, FY } from './chars.js';
 export { portrait } from './chars.js';
 const cache = {};
 class Frames {
   constructor(draw, w, h, x, y, px) { Object.assign(this, { draw, w, h, x, y, px }); this.m = new Map(); }
-  get(k) { let t = this.m.get(k); if (!t) { t = new THREE.CanvasTexture(this.draw(k)); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; this.m.set(k, t); } return t; }
+  get(k) { let t = this.m.get(k); if (!t) { t = new THREE.CanvasTexture(this.draw(k)); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; } else this.m.delete(k); this.m.set(k, t); if (this.m.size > 72) { const [o, v] = this.m.entries().next().value; v.dispose(); this.m.delete(o); } return t; }
 }
 export const personFrames = id => cache[id] ||= new Frames(k => personCanvas(id, k), FW, FH, FX, FY, PXW);
 export const monFrames = id => cache[id] ||= new Frames(k => monCanvas(id, k), ...MSIZE[id], MPX[id]);

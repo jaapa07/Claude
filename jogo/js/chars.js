@@ -45,6 +45,10 @@ const INK = '#241627', LIP = '#a04a4a';
 /** olho de anime: 3 colunas (branco por fora, íris por dentro) por 4 linhas */
 function eye(p, x, y, k, L, o) {
   const g = p.g, D = tone(L.eye, -2.2), I = L.eye, H = tone(L.eye, 1.5), n = o.n || 3, X = i => k > 0 ? x + i : x - i; // i = 0 é o lado de dentro
+  if (g.base > 1 && !o.shut) { // olho em alta: 7 colunas, de dentro para fora
+    const C = { L: INK, D, I, H, P: '#1c1430', W: '#ffffff', w: '#e4def2', S: tone(L.skin, -1.1) }, R = ['.LLLLL.', 'LLLLLLL', 'wDDDDwL', 'wDWWDwL', 'wDWPDw.', 'wIPPIw.', 'wIPPIw.', 'wIIHHw.', '.IHHI..', '..SSS..']; if (L.fem) { R[0] = '.LLLLLL'; R[2] = 'wDDDDLL'; } if (o.low) R.splice(2, 1);
+    R.forEach((q, j) => { for (let i = 0; i < (n < 3 ? 5 : 7); i++) if (q[i] !== '.') g.fine(k > 0 ? x * 2 + i : x * 2 + 1 - i, y * 2 + j, C[q[i]]); }); return;
+  }
   if (o.shut) { for (let i = 0; i < n; i++) g.dot(X(i), y + (o.happy ? (i === 1 ? 1 : 2) : i === 1 ? 3 : 2), INK); return; }
   for (let i = 0; i < n; i++) g.dot(X(i), y, INK); if (L.fem) { g.dot(X(n), y, INK); g.dot(X(n), y - 1, INK); } else g.dot(X(n - 1), y + 1, INK);
   const t = o.low ? 1 : 0; for (let r = 1; r <= 3 - t; r++) { g.dot(X(0), y + r, r === 1 ? D : r === 2 ? I : H); if (n > 1) g.dot(X(1), y + r, r === 1 ? '#ffffff' : r === 2 ? D : I); if (n > 2 && (r > 1 || L.fem)) g.dot(X(2), y + r, '#f6f3ff'); } if (!t) g.dot(X(1), y + 4, tone(L.skin, -1.3));
@@ -67,9 +71,9 @@ function crown(p, L, v, o) {
 }
 function face(p, L, v, o) {
   const s = v === 's', g = p.g; p.part(L.skin, s ? poly([-9, -8], [-9, -15, 3, -15], [12.6, -14, 12.4, -2], [12.8, 4, 10.6, 7], [8.4, 11.6, 6, 12.6], [1, 11.6, -5, 6], [-9, 2, -9, -8]) : poly([-11, -5], [-11, -15, 0, -15], [11, -15, 11, -5], [11, 4, 7, 8], [3, 12.8, 0, 12.8], [-3, 12.8, -7, 8], [-11, 4, -11, -5]), { hi: 0, soft: 1 });
-  g.save(); g.m = [Math.sign(g.m[0]), 0, 0, 1, g.m[4], g.m[5]]; const K = tone(L.skin, -1.1), y = 0, low = L.old || (L.beard && !L.fem), e = { shut: o.shut || (L.old && !o.ang), happy: o.happy, low }, B = tone(L.hair, -1.4), a = o.ang ? 1 : 0;
-  if (s) { eye(p, 0, y, -1, L, { ...e, n: 3 }); eye(p, 4, y, 1, L, { ...e, n: 2 }); for (const [x, q] of [[-2, -a], [-1, -a], [0, a * .5 | 0], [4, a * .5 | 0], [5, -a]]) g.dot(x, y - 2 + (x === 0 || x === 4 ? a : 0), B); g.dot(3, y + 3, K); if (o.yell) { for (const [x, q] of [[1, 4], [2, 4], [3, 4], [1, 5], [2, 5]]) g.dot(x, y + q, q === 4 ? '#6d2230' : LIP); } else { g.dot(2, y + 5, LIP); g.dot(3, y + 5, LIP); } if (L.fem || L.size < .9) { g.dot(-3, y + 4, '#f08c80', .5); g.dot(-2, y + 4, '#f08c80', .5); } }
-  else { eye(p, -3, y, -1, L, e); eye(p, 2, y, 1, L, e); for (const k of [0, 1]) for (const [x, q] of [[2, a], [3, 0], [4, 0]]) g.dot(k ? x : -x - 1, y - 2 + q, B); g.dot(-1, y + 4, K); if (o.yell) for (const [x, q] of [[-1, 5], [0, 5], [-1, 6], [0, 6]]) g.dot(x, y + q, q === 5 ? '#6d2230' : LIP); else { g.dot(-1, y + 6, LIP); g.dot(0, y + 6, LIP); } if (L.fem || L.size < .9) for (const x of [-5, 4]) g.dot(x, y + 5, '#f08c80', .55); }
+  g.save(); g.m = [Math.sign(g.m[0]), 0, 0, 1, Math.round(g.m[4]), Math.round(g.m[5])]; const K = tone(L.skin, -1.1), y = 0, low = L.old || (L.beard && !L.fem), e = { shut: o.shut || (L.old && !o.ang), happy: o.happy, low }, B = tone(L.hair, -1.4), a = o.ang ? 1 : 0;
+  if (s) { eye(p, 0, y, -1, L, { ...e, n: 3 }); eye(p, 4, y, 1, L, { ...e, n: 2 }); for (const [x, q] of [[-2, -a], [-1, -a], [0, a * .5 | 0], [4, a * .5 | 0], [5, -a]]) g.dot(x, y - 2 + (x === 0 || x === 4 ? a : 0), B); g.dot(3, y + 3, K); if (o.yell) { for (const [x, q] of [[1, 4], [2, 4], [3, 4], [1, 5], [2, 5]]) g.dot(x, y + q, q === 4 ? '#6d2230' : LIP); } else { g.dot(2, y + 5, LIP, 1, 1, .5); g.dot(3, y + 5, LIP, 1, 1, .5); } if (L.fem || L.size < .9) { g.dot(-3, y + 4, '#f08c80', .5); g.dot(-2, y + 4, '#f08c80', .5); } }
+  else { eye(p, -3, y, -1, L, e); eye(p, 2, y, 1, L, e); for (const k of [0, 1]) for (const [x, q] of [[2, a], [3, 0], [4, 0]]) g.dot(k ? x : -x - 1, y - 2 + q, B); g.dot(-1, y + 4, K); if (o.yell) for (const [x, q] of [[-1, 5], [0, 5], [-1, 6], [0, 6]]) g.dot(x, y + q, q === 5 ? '#6d2230' : LIP); else { g.dot(-1, y + 6, LIP, 1, 1, .5); g.dot(0, y + 6, LIP, 1, 1, .5); } if (L.fem || L.size < .9) for (const x of [-5, 4]) g.dot(x, y + 5, '#f08c80', .55); }
   g.restore();
   if (L.beard) p.part(L.hair, s ? locks([-6, 3], [[-5, 16, -1, 13], [3, 24, 6, 15], [11, 18, 11, 9.4], [12, 9, 9, 8.4]], [[4.6, 8.4], [0, 9.4, -2.4, 8]]) : locks([11, 2], [[10, 14, 6, 13], [0, 23, -6, 13], [-10, 14, -11, 2]], [[-8, 9, -4, 8.4], [0, 7.4, 4, 8.4], [8, 9, 11, 2]]), {});
 }
@@ -133,7 +137,7 @@ function weapon(p, L, h, a) {
 export const P0 = { hx: 0, hy: 0, lean: 0, head: 0, rx: 3, ry: 17, lx: 3, ly: 17, ax: 3, ay: 0, bx: -3, by: 0, w: null, wave: 0, sk: 0, ang: 0, shut: 0, yell: 0, happy: 0, toe: 0, toeb: 0 };
 const HS = .6; // tamanho da cabeça
 export function drawPerson(g, id, v, pose) {
-  const L = LOOKS[id], o = { ...P0, ...pose }, p = new Pen(g), s = v === 's', u = v === 'u', k = L.size || 1; g.save();
+  g.base = Math.max(1, Math.round(g.k)); const L = LOOKS[id], o = { ...P0, ...pose }, p = new Pen(g), s = v === 's', u = v === 'u', k = L.size || 1; g.save();
   const W = L.wide || 1, F = L.fem, LEG = 18 * k, hip = [o.hx * 1.2, (-2 * LEG - 2.2 + o.hy * 1.25)], T = (L.old ? 19 : 21) * k, le = o.lean + (L.old && s ? .12 : 0), sh = [hip[0] + Math.sin(le) * T, hip[1] - Math.cos(le) * T], hd = [Math.round(sh[0] + Math.sin(le * .7 + o.head) * 9 + (s ? 1 : 0)), Math.round(sh[1] - 11.5 + (L.old ? 1 : 0))], coat2 = tone2(L.coat);
   const at = (x, y) => { const c = Math.cos(le), q = Math.sin(le); return [hip[0] + x * c - y * q, hip[1] + x * q + y * c]; };
   const head = f => { g.save(); g.translate(...hd); g.scale(HS, HS); f(); g.restore(); };
@@ -172,11 +176,69 @@ export function drawPerson(g, id, v, pose) {
   if (L.cape) { p.part(L.cape, poly(at(-3, -T - 1.6), at(-tw - 2, -T).concat(at(-tw - 2.4 - sk * .3, -T + 7)), at(-tw * .4, -T + 10).concat(at(s ? 1.4 : 0, -T + (u ? 11 : 6))), at(tw * .6, -T + 10).concat(at(tw + 2, -T + 7)), at(tw + 1.4, -T).concat(at(3, -T - 1.6))), { in: g => { g.strokeStyle = L.trim; g.lineWidth = 1.4; g.beginPath(); g.moveTo(...at(-tw - 3 - sk * .3, -T + 6.4)); g.quadraticCurveTo(...at(-tw * .4, -T + 9.4), ...at(s ? 1.4 : 0, -T + (u ? 10.4 : 5.4))); g.quadraticCurveTo(...at(tw * .6, -T + 9.4), ...at(tw + 2.4, -T + 6.4)); g.stroke(); } }); }
   if (L.metal) for (const q of s ? [-1] : [-1, 1]) { const a = at(q * (s ? 1.6 : 8) * W, -T + 2); p.part('#b9c6dc', ell(a[0], a[1], 3.8 * W, 3.3)); p.part(L.trim, poly([a[0] - 3.6 * W, a[1] + 2], [a[0] + 3.6 * W, a[1] + 2], [a[0] + 3.2 * W, a[1] + 3.6], [a[0] - 3.2 * W, a[1] + 3.6])); }
   if (L.collar) L.collar.forEach((c, i) => p.part(c, poly(at(-7.4 * W + i * 1.8 + (s ? 2 : 0), -T + .6), at(-5, -T + 8 - i * 2.2).concat(at(s ? 1 : 0, -T + 8.4 - i * 2.2)), at(5, -T + 8 - i * 2.2).concat(at(7.4 * W - i * 1.8 - (s ? 2 : 0), -T + .6)), at(0, -T - 2)), { hi: 0, line: i ? 0 : 1 }));
+  // Acabamento artístico adicional: costuras, ferragens, bordados e insígnias
+  // desenhados por personagem para dar leitura visual própria a heróis e NPCs.
+  if (!u && !L.wrap && !L.style.includes('jackal')) {
+    const seam = (c, w, ...pts) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); pts.forEach((q, i) => { const a = at(q[0], q[1]); i ? g.lineTo(...a) : g.moveTo(...a); }); g.stroke(); };
+    const chestY = -T * .58;
+    // Painéis de tecido e costuras laterais, mantendo a silhueta original.
+    seam(tone(L.coat, -1.35), .8, [-tw * .55, -T + 5], [-tw * .48, chestY], [-hw * .7, -5]);
+    seam(tone(L.coat, 1.0), .65, [tw * .55, -T + 5], [tw * .48, chestY], [hw * .7, -5]);
+    seam(tone(L.trim, -.65), .85, [-hw + 1, -4.2], [-hw * .45, -3.5], [0, -3.1], [hw * .45, -3.5], [hw - 1, -4.2]);
+    // Pequenos pontos de costura na barra e no acabamento do casaco.
+    for (let i = 0; i < 7; i++) {
+      const x = -hw * .78 + i * hw * .26, a = at(x, -3.8);
+      g.fillStyle = tone(L.trim, -.35); g.fillRect(Math.round(a[0]), Math.round(a[1]), 1, 1);
+    }
+    // Insígnia central com metal, esmalte e brilho.
+    const badgeAt = at(s ? 1.7 : 0, chestY - 1.5);
+    g.save(); g.translate(...badgeAt);
+    const emblem = {
+      teo: '#35c9bd', iara: '#7bdcff', bere: '#f1b5d5', zito: '#e6bd68',
+      nino: '#ff9a70', sigrun: '#8ed8ff', thor: '#e85b4b', loki: '#76e69a',
+      draugr: '#83dce4', anubis: '#f4c44e', isis: '#43d5c4', bastet: '#f08ab7',
+      mumia: '#b5a57b', tonho: '#e5c77c'
+    }[id] || L.gem || L.trim;
+    p.part(tone(L.trim, -.8), poly([-3.6, -2.2], [0, -4.5], [3.6, -2.2], [3.2, 2.1], [0, 4], [-3.2, 2.1]), { line: .8, hi: .8 });
+    p.part(emblem, ell(0, -.2, 1.8, 2.1), { line: .55, hi: 1.4 });
+    p.flat('#ffffff', ell(-.65, -1.1, .55, .7), .85);
+    g.restore();
+    // Broches e rebites nos ombros.
+    for (const side of [-1, 1]) {
+      const q = at(side * (tw * .72), -T + 3.8);
+      p.part(L.metal ? '#dce8f5' : L.trim, ell(q[0], q[1], 1.7 * W, 1.5), { line: .55, hi: 1.1 });
+      p.flat('#ffffff', ell(q[0] - .45, q[1] - .45, .55, .45), .8);
+    }
+    // Acessórios exclusivos para reforçar a personalidade de cada NPC.
+    if (id === 'teo') {
+      seam('#f7df91', 1.15, [-2.8, -T + 4], [-2.1, chestY], [-3.5, -4]);
+      seam('#f7df91', 1.15, [2.8, -T + 4], [2.1, chestY], [3.5, -4]);
+    } else if (id === 'iara' || id === 'isis') {
+      seam('#ffffff', .9, [-4.5, -T + 7], [-2.2, chestY + 2], [0, -T + 8], [2.2, chestY + 2], [4.5, -T + 7]);
+      p.part(L.gem || '#7bdcff', ell(at(0, -T + 7)[0], at(0, -T + 7)[1], 1.5, 2.2), { line: .6 });
+    } else if (id === 'bere') {
+      seam('#f5d5e6', .8, [-4, -T + 8], [-2, -T + 5], [0, -T + 8], [2, -T + 5], [4, -T + 8]);
+    } else if (id === 'zito' || id === 'tonho') {
+      const pocket = at(0, -7);
+      p.part(tone(L.apron || L.shirt, -.7), poly([pocket[0] - 3.2, pocket[1] - 2], [pocket[0] + 3.2, pocket[1] - 2], [pocket[0] + 3, pocket[1] + 3], [pocket[0] - 3, pocket[1] + 3]), { line: .8 });
+      seam('#fff0cf', .65, [-2.5, -6], [0, -6.3], [2.5, -6]);
+    } else if (id === 'nino') {
+      seam('#ffe1b4', 1.5, [-4.5, -T + 3], [0, chestY], [4.2, -4]);
+    } else if (id === 'sigrun' || id === 'thor' || id === 'draugr') {
+      seam('#e2efff', 1, [-4, -T + 5], [0, chestY], [4, -T + 5]);
+      seam(tone(L.trim, .65), .8, [-3, -8], [0, -5], [3, -8]);
+    } else if (id === 'loki' || id === 'bastet' || id === 'anubis') {
+      seam(L.gem || L.trim, 1, [-4, -T + 6], [0, chestY + 1], [4, -T + 6]);
+    } else if (id === 'mumia') {
+      for (let j = 0; j < 3; j++) seam('#b6a77e', .7, [-4, -T + 5 + j * 2], [0, -T + 7 + j * 2], [4, -T + 5 + j * 2]);
+    }
+  }
   p.part(L.skin, poly(at(-1.8, -T + 1), at(2, -T + 1), [hd[0] + 2, hd[1] + 5], [hd[0] - 2, hd[1] + 5]), { hi: 0 });
   if (L.gem && !u) { const b = at(s ? 1.6 : 0, -T + 1.6).map(Math.round); g.save(); g.translate(...b); for (const [x, y] of [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]) g.dot(x, y, L.trim); g.dot(0, 0, L.gem); g.restore(); }
   const scarf = () => { if (!L.scarf) return; p.part(L.scarf, poly([sh[0] - 5.6, sh[1] - 2], [sh[0] - 5, sh[1] - 5, sh[0] + 1, sh[1] - 4], [sh[0] + 5.6, sh[1] - 4.6, sh[0] + 6, sh[1] - 1], [sh[0] + 5, sh[1] + 3, sh[0] + 1, sh[1] + 2.6], [sh[0] - 5, sh[1] + 3, sh[0] - 5.6, sh[1] - 2])); if (v === 'd') p.part(L.scarf, poly([sh[0] + 2, sh[1] + 1], [sh[0] + 5.4, sh[1] + 1], [sh[0] + 6 + o.wave * .6, sh[1] + 15], [sh[0] + 2.4 + o.wave * .6, sh[1] + 16])); if (u) tail(L.scarf, sh[0] + 3, sh[1] + 1, -6, 4, 16 + o.wave); };
   if (!u) scarf(); head(() => { if (L.style === 'jackal') jackal(p, L, v, o); else if (L.style === 'wrap') bandaged(p, L, v, o); else if (u) { p.part(L.skin, ell(0, 0, 11, 12), { hi: 0 }); hairFront(p, L, v, o); hairBack(p, L, v, o); } else { face(p, L, v, o); if (s && L.style !== 'egypt') p.part(L.skin, ell(-4.6, 1.4, 2.4, 3.4, -.2), { hi: 0, edge: 1 }); hairFront(p, L, v, o); } crown(p, L, v, o); }); if (u) scarf();
   if (s) arm(-1.6, o.rx, o.ry, 0, 1, hasW); else if (!u) { arm(7.6 * W, o.lx * .5, o.ly, 0, -1); arm(-7.6 * W, -o.rx * .5, o.ry, 0, 1, hasW); }
+
   g.restore();
 }
 
@@ -199,9 +261,9 @@ function walk(v, i, run) {
   const R = run ? 1.75 : 1, foot = p => [c(p) * 10 * R + (run ? -1 : 0), -Math.max(0, s(p)) * (run ? 12 : 6), Math.max(0, s(p)) * (run ? .9 : .45)], A = foot(-f), B = foot(-f + P);
   return { hy: (run ? 3 : 1) - Math.abs(s(f)) * (run ? 4 : 2), hx: run ? 2 : 0, ax: A[0], ay: A[1], toe: A[2], bx: B[0], by: B[1], toeb: B[2], lean: run ? .34 : .06, head: run ? -.12 : 0, rx: run ? -11 + c(f) * 4 : -c(f) * 8 + 1, ry: run ? 9 : 16, lx: c(f) * 8 * R + 2, ly: run ? 11 : 16, wave: s(f * 2) * (run ? 3 : 1.6) - (run ? 2 : 0), sk: run ? 5 : 1.4 + s(f), ang: run ? 1 : 0, w: run ? 2.75 + s(f * 2) * .06 : null };
 }
-export const FW = 210, FH = 142, FX = 86, FY = 130, PXW = .0226;
+export const FW = 420, FH = 284, FX = 172, FY = 260, PXW = .0113;
 export function personCanvas(id, k) {
-  const g = new Px(FW, FH); g.translate(FX, FY); let m, v = 's', o;
+  const g = new Px(FW, FH); g.translate(FX, FY); g.scale(2, 2); let m, v = 's', o;
   if (m = /^([dus])_(\d)$/.exec(k)) { v = m[1]; const t = Math.sin(m[2] / 4 * TAU); o = { hy: .5 + t * .7, wave: t * 1.2, ax: v === 's' ? 4 : 0, bx: v === 's' ? -3.4 : 0, rx: v === 's' ? 1 : 5, lx: v === 's' ? 4 : 5, ry: 17 + t * .6, ly: 17 + t * .6, sk: t * .4 }; }
   else if (m = /^([dus])\.(\d)$/.exec(k)) { v = m[1]; o = walk(v, +m[2]); } else if (m = /^run(\d)$/.exec(k)) o = walk('s', +m[1], 1);
   else if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) o = mix(POSES[m[1]], POSES[m[2]], m[3] / 4); else o = POSES[k] || POSES.idle;
@@ -287,8 +349,8 @@ MON.apofis = function (p, k, t) { // serpente do caos
 const HUM = { draugr: 1, mumia: 1 }, HP = { w: 'w1', s: 's1', h: 'hurt' };
 export const MSIZE = { draugr: [FW, FH, FW - FX, FY], mumia: [FW, FH, FW - FX, FY], escaravelho: [112, 84, 58, 76], jotun: [310, 250, 172, 240], apofis: [320, 270, 150, 256], gotejo: [112, 96, 50, 88], pinca: [168, 112, 92, 104], lume: [112, 124, 56, 116], guardiao: [300, 240, 160, 230] };
 /** tamanho de uma unidade do desenho no mundo; o pixel final é sempre PXW */
-export const MPX = { gotejo: .0205, pinca: .0195, lume: .0175, guardiao: .0185, draugr: .0235, mumia: .0226, escaravelho: .021, jotun: .0185, apofis: .0185 };
+export const MPX = { gotejo: .0205, pinca: .0195, lume: .0175, guardiao: .0185, draugr: .01175, mumia: .0113, escaravelho: .021, jotun: .0185, apofis: .0185 };
 export function monCanvas(id, k) {
-  const [w, h, x, y] = MSIZE[id], q = HUM[id] ? 1 : MPX[id] / PXW, g = new Px(Math.round(w * q), Math.round(h * q)), m = /^i(\d)$/.exec(k), t = m ? Math.sin(m[1] / 6 * TAU) : 0; g.translate(Math.round(x * q), Math.round(y * q)); g.scale(q, q);
+  const [w, h, x, y] = MSIZE[id], q = HUM[id] ? MPX[id] / PXW : MPX[id] / (PXW * 2), g = new Px(Math.round(w * q), Math.round(h * q)), m = /^i(\d)$/.exec(k), t = m ? Math.sin(m[1] / 6 * TAU) : 0; g.translate(Math.round(x * q), Math.round(y * q)); g.scale(q * (HUM[id] ? 2 : 1), q * (HUM[id] ? 2 : 1));
   if (HUM[id]) { g.scale(-1, 1); drawPerson(g, id, 's', m ? { ...POSES.idle, hy: 3 + t, lean: .16, ry: 9 + t, wave: t * 2, ...(id === 'mumia' ? { rx: 17, ry: t, lx: 16, ly: 2 - t } : {}) } : POSES[HP[k]]); } else MON[id](new Pen(g), m ? 'i' : k, m ? t : .4); return g.canvas();
 }
