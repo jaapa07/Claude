@@ -1,0 +1,158 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.6,
+ "titulo": "O pedido",
+ "prox": "EP 2: O DRAGÃO DO PEDÁGIO",
+ "lines": [
+  {
+   "v": "f",
+   "text": "Esse é o Zeca. O pior entregador do reino.",
+   "key": {
+    "Zeca.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Ele já entregou sopa de cabeça pra baixo.",
+   "key": {
+    "cabeça": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "f",
+   "text": "Já entregou um bolo… sentado em cima dele.",
+   "key": {
+    "sentado": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "a",
+   "text": "Novo pedido. Uma marmita. Gorjeta: mil moedas de ouro.",
+   "key": {
+    "ouro.": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "m",
+   "text": "Mil? Aceito! Aceito! Aceito!",
+   "key": {
+    "Mil?": "yellow"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "a",
+   "text": "Deseja ler o endereço?",
+   "key": {
+    "endereço?": "teal"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Ler é pra quem tem tempo!",
+   "key": {
+    "tempo!": "yellow"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "a",
+   "text": "Destino: castelo do Rei Demônio. Fim do mundo, número seis.",
+   "key": {
+    "Demônio.": "red"
+   },
+   "pause": 0.8
+  },
+  {
+   "v": "m",
+   "text": "Dá pra cancelar?",
+   "key": {
+    "cancelar?": "red"
+   },
+   "pause": 0.4
+  },
+  {
+   "v": "a",
+   "text": "Dá. A multa é a sua alma.",
+   "key": {
+    "alma.": "purple"
+   },
+   "pause": 0.6
+  },
+  {
+   "v": "m",
+   "text": "E parcela?",
+   "key": {},
+   "pause": 0.6
+  },
+  {
+   "v": "f",
+   "text": "O Zeca olhou pra marmita. A marmita estava quentinha.",
+   "key": {
+    "quentinha.": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "a",
+   "text": "Atenção. Se a comida esfriar, o cliente destrói o mundo.",
+   "key": {
+    "mundo.": "red"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "m",
+   "text": "Por causa de uma marmita?",
+   "key": {
+    "marmita?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "a",
+   "text": "Na última vez, foi por causa de um guardanapo.",
+   "key": {
+    "guardanapo.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Então ele subiu na bicicleta, respirou fundo, e pedalou como um herói.",
+   "key": {
+    "herói.": "teal"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "a",
+   "text": "Você está indo pro lado errado.",
+   "key": {
+    "errado.": "red"
+   },
+   "pause": 0.7
+  },
+  {
+   "v": "f",
+   "text": "Mas tinha alguém escondido dentro da mochila. E estava com fome.",
+   "key": {
+    "fome.": "purple"
+   },
+   "pause": 0.5
+  },
+  {
+   "v": "f",
+   "text": "Você aceitaria essa entrega por mil moedas? Comenta aí!",
+   "key": {},
+   "pause": 0.4
+  }
+ ]
+}
