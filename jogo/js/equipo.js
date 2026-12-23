@@ -44,10 +44,13 @@ if (typeof document !== 'undefined') document.documentElement.style.setProperty(
 export const peca = id => `<span class="peca" style="background-position:${POS[id][0] / 7 * 100}% ${POS[id][1] / 3 * 100}%"></span>`;
 export const ESPACOS = { arma: 'Arma', veste: 'Veste', escudo: 'Escudo' };
 /** soma do que o herói está usando */
-export function bonus(p) { const o = { atk: 0, def: 0, hp: 0, tp: 0 }; for (const t in ESPACOS) { const e = EQ[p?.[t]]; if (e) for (const k in o) o[k] += e[k]; } return o; }
-export const efeito = e => [['atk', 'Ataque'], ['def', 'Defesa'], ['hp', 'HP'], ['tp', 'TP']].filter(([k]) => e[k]).map(([k, n]) => `${n} +${e[k]}`).join(', ');
+export function bonus(p) { const o = { atk: 0, def: 0, hp: 0, tp: 0 }; for (const t in ESPACOS) { const e = EQ[p?.[t]]; if (e) for (const k in o) o[k] += val(e, k); } return o; }
+/** reforços feitos na forja (S.ref): cada ponto soma um quarto do valor da peça */
+let ref = {}; export const usaRef = o => { ref = o; }, refDe = id => ref[id] || 0, MAXREF = 10;
+export const val = (e, k) => Math.round(e[k] * (1 + refDe(e.id) * .25)), custoRef = n => ({ ouro: Math.round((n + 1) ** 1.6 * 14) * 10, vidro: 1 + (n * .8 | 0) }), nomeDe = id => EQ[id].nome + (refDe(id) ? ` +${refDe(id)}` : '');
+export const efeito = e => [['atk', 'Ataque'], ['def', 'Defesa'], ['hp', 'HP'], ['tp', 'TP']].filter(([k]) => e[k]).map(([k, n]) => `${n} +${val(e, k)}`).join(', ');
 /** valor geral de uma peça, para comparar */
-const valor = e => e ? e.atk * 1.3 + e.def + e.hp * .06 + e.tp * .07 : 0;
+const valor = e => e ? (e.atk * 1.3 + e.def + e.hp * .06 + e.tp * .07) * (1 + refDe(e.id) * .25) : 0;
 export const melhora = (p, id) => valor(EQ[id]) - valor(EQ[p[EQ[id].tipo]]);
 export const serveEm = (k, id) => !EQ[id].quem || EQ[id].quem === k;
 export const ganha = (S, id) => { S.bolsa[id] = (S.bolsa[id] || 0) + 1; };

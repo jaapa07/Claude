@@ -14,7 +14,13 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `js/data.js` | Mapas (em texto), falas, inimigos, itens, objetivos |
+| `js/data.js` | Primeiro capítulo: mapas (em texto), falas, inimigos, itens |
+| `js/campanha.js` | Capítulos 2 a 8: mundos, cidades, masmorras, chefes, etapas da história (`ETAPAS`) e o que cada pessoa faz (`CENAS`) |
+| `js/masmorra.js` | Desenha os andares: salas, corredores e enigmas a partir de uma semente fixa |
+| `js/falas.js` | Cenas da campanha e conversas do grupo, em texto corrido |
+| `js/missoes.js` | As 32 missões dos moradores, o papo de cada um e as charadas |
+| `js/pessoas.js` | Moradores feitos a partir de outro desenho, com cores trocadas |
+| `js/equipo.js`, `js/pecas-folha.js` | Armas, vestes e escudos: ficha, preço, reforço e folha de arte |
 | `js/atelie.js`, `js/tone.js` | Pintor de pixel art: volume, contorno, sombra projetada, materiais e tons |
 | `js/elenco.js` | Os personagens: corpo, rosto, cabelo, roupa e arma de cada um (`LOOKS`) |
 | `js/poses.js` | Poses, caminhada e o jeito de lutar de cada herói (`JEITO`) |
@@ -36,10 +42,15 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 
 ## História
 
-A Chama do farol é a última brasa do primeiro sol e se partiu em três centelhas.
+A Chama do farol é a última brasa do primeiro sol. Ela não foi roubada: estava escondida de um mar mais velho que tudo.
 
-- **Fiorde de Eira (nórdico):** Thor perdeu o martelo de novo, Loki guarda o portão com um enigma, a valquíria Sigrún entra no grupo. Chefe: Hrym.
-- **Vale do Sol Poente (egípcio):** Anúbis pesa o coração contra a pena de Maat e entra no grupo. Ísis conta a busca por Osíris, Bastet vende itens. Chefe: Apófis.
-- **Santuário da Maré:** enigma dos braseiros. Chefe: Guardião Abissal.
+1. **As três centelhas** (Areluz): Fiorde de Eira, Vale do Sol Poente e Santuário da Maré.
+2. **O lobo e a fita** (Midgard): a mina de Nidavellir, os três ingredientes impossíveis e Fenrir.
+3. **A árvore que adoece** (Midgard): as Nornas, as raízes de Yggdrasil, a fonte de Mímir e Helheim.
+4. **O Livro de Tot** (Kemet): o arquivo, o homem chamado Ninguém e o Passo dos Ladrões.
+5. **As doze horas** (Kemet): a barca de Rá atravessa o Duat.
+6. **O homem sem rosto** (Mar Partido): Porto Caco e a Torre de Cristal.
+7. **Quatro luzes** (todos os mares): uma prova para cada herói.
+8. **O Mar de Antes**: cinco andares até o fim.
 
-Os três lugares ficam abertos desde o começo; o objetivo na tela sugere a ordem. O progresso fica no `localStorage`.
+São 4 mapas-múndi, 40 andares de masmorra, 23 chefes de história, 32 missões e 23 conversas do grupo. O progresso fica no `localStorage`.

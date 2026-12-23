@@ -4,7 +4,7 @@ import { personArt, monArt, tela, MSIZE, MPX, PXW, FW, FH, FX, FY } from './char
 import { ilustrado, corpo, razao } from './estampas.js';
 import { temFera, corpoFera, medida } from './feras.js';
 import { MONS } from './data.js';
-export { portrait } from './chars.js';
+export { portrait, temCara } from './chars.js';
 const cache = {}, fila = [], MAX = 150; let custo = 8, vez = 0;
 class Frames {
   /** r = pixels do desenho por unidade de w, h, x, y */

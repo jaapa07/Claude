@@ -1,16 +1,16 @@
 // Conteúdo: mapas, falas, criaturas, itens. Dá para mudar o jogo inteiro por aqui.
 const grass = { k: 'grass', c: '#79b956', side: '#9a6b4c', walk: true }, path = { k: 'path', c: '#dfc08e', side: '#9a6b4c', walk: true };
 const st = { k: 'stone', mat: 's', c: '#a9bcc6', side: '#5d7fa8', walk: true };
-const NAT = {
+export const NAT = {
   '.': { ...grass, h: 0 }, ',': { ...path, h: 0 }, 'f': { ...grass, h: 0, flower: 1 }, 'T': { ...grass, h: 0, prop: 'tree', solid: 1, walk: false },
   'A': { ...grass, h: 1 }, 'a': { ...path, h: 1 }, 'F': { ...grass, h: 1, flower: 1 }, 't': { ...grass, h: 1, prop: 'tree', solid: 1, walk: false },
   'b': { ...grass, h: 1, prop: 'rock', solid: 1, walk: false }, '/': { ...path, h: .5, stair: 1 }, '=': { k: 'wood', c: '#b98150', side: '#7b4a30', walk: true, wood: 1, h: 0 },
 };
-const STONE = {
+export const STONE = {
   's': { ...st, h: 0 }, 'S': { ...st, c: '#c3b6da', h: 1 }, '>': { ...st, h: .5, stair: 2 }, '=': { ...st, c: '#a98fd6', h: 0 },
   'P': { ...st, h: 0, prop: 'pillar', walk: false }, 'W': { ...st, h: 0, prop: 'wall', walk: false },
 };
-const dye = (T, g, w, side) => Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.k === 'grass' ? { ...t, c: g, side } : t.k === 'path' ? { ...t, c: w, side } : { ...t }]));
+export const dye = (T, g, w, side) => Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.k === 'grass' ? { ...t, c: g, side } : t.k === 'path' ? { ...t, c: w, side } : { ...t }]));
 const NEVE = dye(NAT, '#ffffff', '#cdd8ec', '#7f8db0'), sand = { k: 'stone', mat: 's', c: '#f0cf94', side: '#b98a58', walk: true, h: 0 };
 const AREIA = { ...dye(NAT, '#f3dfb6', '#fbe9c4', '#c09468'), s: sand, P: { ...sand, prop: 'pillar', walk: false }, W: { ...sand, prop: 'wall', walk: false }, r: { ...sand, c: '#e0a860', rune: 1 } };
 /** onde os bichos aparecem no mapa-múndi; os seis de baixo são chefes opcionais */
@@ -79,7 +79,7 @@ export const MAPS = {
   },
 };
 /** hp, atk, def, spd, xp, gold | alcance, preparo, altura | jeito de atacar | extras */
-const BICHO = (hp, atk, def, spd, xp, gold, reach, wind, h, kind, mais) => ({ hp, atk, def, spd, xp, gold, reach, wind, h, kind, ...mais });
+export const BICHO = (hp, atk, def, spd, xp, gold, reach, wind, h, kind, mais) => ({ hp, atk, def, spd, xp, gold, reach, wind, h, kind, ...mais });
 export const MONS = {
   gotejo: { name: 'Gotejo', ...BICHO(400, 40, 6, 2.2, 24, 18, 1.5, .55, 1.1, 'hop') },
   azulim: { name: 'Gotejo Azul', ...BICHO(440, 42, 6, 2.1, 26, 20, 1.5, .55, 1.1, 'hop') },
@@ -153,7 +153,7 @@ export const TALK = {
   intro: [['teo', 'O farol... apagou? Em cem anos isso nunca aconteceu.'], ['teo', 'Dona Berê deve estar lá em cima. É melhor eu correr.']],
   bere0: [['bere', 'Téo! A Chama saiu voando da lanterna, como se alguém a chamasse.'], ['teo', 'Quem chama uma chama?'], ['bere', 'Ela é a última brasa do primeiro sol. E se partiu em três centelhas.'], ['bere', 'Uma caiu no gelo dos nórdicos, outra nas areias do Egito. A terceira foi para o Santuário da Maré.'], ['bere', 'Sem a luz do farol, o mar vai subir até cobrir a vila.'], ['iara', 'Eu tenho o mapa dos portais. E um cajado. E pouca paciência.'], ['teo', 'Iara! Você vem junto?'], ['iara', 'Alguém precisa cuidar de você. Vamos pela ponte, ao sul.']],
   bere1: [['bere', 'A ponte fica ao sul, descendo a rua. Na ilha, siga primeiro para o portal azul. Voltem inteiros!']],
-  bereFim: [['teo', 'Dona Berê, trouxemos as três centelhas!'], ['bere', 'Estão mais quentes do que antes. O que vocês viram?'], ['iara', 'Um gigante, uma serpente e um guardião. Só o guardião queria proteger a Chama.'], ['bere', 'Os nórdicos dizem que o lobo Sköll corre atrás do sol. No Egito, é Apófis quem tenta engolir a luz toda noite.'], ['bere', 'Dois povos, a mesma fome. Alguém ainda quer esta Chama. Mas hoje, crianças, hoje temos luz.']],
+  bereFim: [['teo', 'Vó Berê, trouxemos as três centelhas!'], ['bere', 'Estão mais quentes do que antes. O que vocês viram?'], ['iara', 'Um gigante, uma serpente e um guardião. Só o guardião queria proteger a Chama.'], ['bere', 'Os nórdicos dizem que o lobo Sköll corre atrás do sol. No Egito, é Apófis quem tenta engolir a luz toda noite.'], ['bere', 'Dois povos, a mesma fome. Alguém ainda quer esta Chama. Mas hoje, crianças, hoje temos luz.']],
   thor0: [['thor', 'Pelas barbas de Odin! Mjölnir sumiu DE NOVO! Este aqui é emprestado da cozinha.'], ['teo', 'De novo? Isso já aconteceu?'], ['thor', 'O gigante Thrym o roubou uma vez e só devolvia em troca da mão de Freyja. Então eu... coloquei um véu e fui no lugar da noiva.'], ['iara', 'Você se vestiu de noiva?'], ['thor', 'E comi um boi inteiro na festa! Quando trouxeram o martelo, acabou o casamento.'], ['sigrun', 'Desta vez foi Hrym. Ele pegou o martelo e uma centelha que caiu do céu.'], ['teo', 'É da nossa Chama!'], ['sigrun', 'Sou Sigrún, valquíria. Eu escolho quem merece lutar ao meu lado. Hoje, são vocês.']],
   thor1: [['thor', 'Hrym está lá em cima, depois do portão. Loki fica rondando por ali. Não confie nele. Bem... confie um pouco.']],
   thor2: [['thor', 'Mjölnir voltou para casa! Agora, quando vocês fecharem uma sequência, o trovão cai junto.'], ['thor', 'E sobre o véu de noiva... fica entre nós.']],

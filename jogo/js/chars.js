@@ -4,6 +4,8 @@ import { LOOKS, drawPerson } from './elenco.js';
 import { pose, POSES } from './poses.js';
 import { MON, Pen } from './bichos.js';
 import { ilustrado, busto } from './estampas.js';
+import { temFera, corpoFera } from './feras.js';
+import { PESSOAS } from './pessoas.js';
 export { LOOKS };
 const TAU = Math.PI * 2;
 /** quadro inteiro dos personagens, pé em (FX, FY); PXW = tamanho de um pixel no mundo */
@@ -28,4 +30,8 @@ export function retrato(id, humor = 'neutro', fala, pisca) {
   drawPerson(t, id, 's', { ax: 4, bx: -3, rx: 2, lx: 5, ...HUMOR[humor], ...(fala ? { talk: 1 } : fala === false ? { fechada: 1 } : {}), ...(pisca ? { shut: 1 } : {}) }); return t.pronto();
 }
 const guarda = {};
-export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= ilustrado(id) ? busto(id, fala, pisca, humor) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c; }
+/** criaturas que falam: [qual desenho, quanto aproximar] */
+const FALAM = { fenrir: ['fenrir', 1.5], garm: ['garm', 1.7], ammit: ['ammit', 1.5], escriba: ['escriba', 1.7], ninguem: ['ninguem1', 1.9], mar: ['mar', 1.7], prova_teo: ['prova_teo', 1.8], prova_sig: ['prova_sig', 1.8], prova_anu: ['prova_anu', 1.7], prova_iar: ['prova_iar', 1.6], fenrirzinho: ['filhote', 1.5], hrym: ['jotun', 1.8], apofis: ['apofis', 1.6] };
+export const temCara = id => !!(LOOKS[id] || PESSOAS[id] || (FALAM[id] && temFera(FALAM[id][0])));
+function bustoFera(id) { const [m, k] = FALAM[id], f = corpoFera(m, 'i0').c, c = document.createElement('canvas'); c.width = 336; c.height = 352; const g = c.getContext('2d'), z = Math.max(336 / f.width, 352 / f.height) * k * .8; g.imageSmoothingQuality = 'high'; g.drawImage(f, f.width * z > 336 ? Math.min(0, 168 - f.width * z * .42) : (336 - f.width * z) / 2, 8, f.width * z, f.height * z); return c; }
+export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= FALAM[id] ? bustoFera(id) : ilustrado(id) ? busto(id, fala, pisca, humor) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c; }
