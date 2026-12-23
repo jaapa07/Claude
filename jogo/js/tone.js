@@ -1,0 +1,5 @@
+// Tons de sombra e luz com desvio de matiz.
+export function hsl(c) { let [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, h = 0, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0; if (d) h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; }
+const memo = {};
+/** k<0 escurece puxando para o violeta; k>0 clareia puxando para o creme */
+export function tone(c, k) { const id = c + k; if (memo[id]) return memo[id]; let r; if (c[0] === '#') r = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); else { const m = c.match(/[\d.]+/g).map(Number); return memo[id] = `hsl(${m[0]} ${m[1]}% ${Math.min(96, m[2] * (k < 0 ? .75 ** -k : 1 + .25 * k)).toFixed(1)}%)`; } const q = k < 0 ? [.8 ** -k, .7 ** -k, .8 ** -k] : null; r = r.map((v, i) => Math.round(q ? v * q[i] + 9 * (i !== 1) : v + ([255, 250, 232][i] - v) * Math.min(.9, .36 * k))); return memo[id] = '#' + r.map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join(''); }

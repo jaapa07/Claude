@@ -1,19 +1,12 @@
-// Personagens desenhados em vetor, com esqueleto (IK), sombra em camadas e quadros interpolados sob demanda.
+// Personagens em pixel art: esqueleto (IK), poses interpoladas e rosto pintado à mão, pixel por pixel.
+import { hsl, tone } from './tone.js';
+import { Px, part } from './pixel.js';
+export { tone };
 const TAU = Math.PI * 2;
-function hsl(c) { let [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m, h = 0, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0; if (d) h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; }
-const memo = {};
-/** k<0 escurece puxando para o violeta; k>0 clareia puxando para o amarelo */
-export function tone(c, k) { const id = c + k; if (memo[id]) return memo[id]; let [h, s, l] = hsl(c); const to = k < 0 ? 262 : 52; let d = ((to - h + 540) % 360) - 180; h += d * Math.min(.3, Math.abs(k) * .13) * (s < .08 ? 3 : 1); l = k < 0 ? l * Math.pow(.7, -k) : l + (1 - l) * .34 * k; s = Math.min(1, k < 0 ? s * (1 - .06 * -k) + .05 : s); return memo[id] = `hsl(${h.toFixed(1)} ${(s * 100).toFixed(1)}% ${(l * 100).toFixed(1)}%)`; }
-
 export class Pen {
   constructor(g) { this.g = g; }
   /** forma com sombra, base, luz de borda e traço */
-  part(c, path, o = {}) {
-    const g = this.g, dx = o.dx ?? 1.7, dy = o.dy ?? -1.9; g.save(); g.lineJoin = g.lineCap = 'round'; g.beginPath(); path(g); g.fillStyle = tone(c, -1.05); g.fill();
-    g.save(); g.clip(); g.save(); g.translate(dx, dy); g.beginPath(); path(g); g.fillStyle = c; g.fill(); g.restore();
-    if (o.hi !== 0) { g.save(); g.beginPath(); g.rect(-200, -300, 500, 500); g.translate(-dx * .55, -dy * .6); path(g); g.closePath(); g.fillStyle = tone(c, o.hi ?? .75); g.fill('evenodd'); g.restore(); } o.in?.(g); g.restore();
-    if (o.line !== 0) { g.beginPath(); path(g); g.strokeStyle = o.lc || tone(c, -3); g.lineWidth = o.line ?? .95; g.stroke(); } g.restore();
-  }
+  part(c, path, o) { part(this.g, c, path, o); }
   flat(c, path, a = 1) { const g = this.g; g.save(); g.globalAlpha *= a; g.beginPath(); path(g); g.fillStyle = c; g.fill(); g.restore(); }
   ink(c, w, path) { const g = this.g; g.save(); g.lineCap = g.lineJoin = 'round'; g.beginPath(); path(g); g.strokeStyle = c; g.lineWidth = w; g.stroke(); g.restore(); }
   limb(c, a, j, b, w0, w1, w2, o) {
@@ -30,14 +23,14 @@ const locks = (start, tips, end) => g => { let v = start; g.moveTo(...v); for (c
 
 export const LOOKS = {
   teo: { skin: '#f2bd92', hair: '#34406f', style: 'mess', eye: '#2bb3a8', coat: '#f6b62e', trim: '#fff3cf', shirt: '#2f4a6b', pants: '#3b5a85', boots: '#8a4a30', scarf: '#1fb0a2', belt: '#6d3b2a', glove: '#8a4a30', hem: 8, hood: 1, weapon: 'sword' },
-  iara: { skin: '#c98a62', hair: '#d9532f', style: 'bun', eye: '#8a5be0', coat: '#4f56c4', trim: '#f7d27a', shirt: '#f7efff', pants: '#2e2f63', boots: '#f1eaf6', belt: '#c9883a', glove: '#f1eaf6', hem: 13, cape: '#f7efff', gem: '#5fe0ff', fem: 1, weapon: 'staff' },
+  iara: { skin: '#c98a62', hair: '#d9532f', style: 'bun', eye: '#8a5be0', coat: '#4f56c4', trim: '#f7d27a', shirt: '#f7efff', pants: '#2e2f63', boots: '#f1eaf6', belt: '#c9883a', glove: '#f1eaf6', hem: 13, cape: '#f7efff', gem: '#5fe0ff', sleeve: 1, fem: 1, weapon: 'staff' },
   bere: { skin: '#b57a55', hair: '#f3efe9', style: 'bun', eye: '#5b3a2a', coat: '#93437a', trim: '#f4cf6a', shirt: '#f6e6cf', pants: '#5b2a4e', boots: '#4a2b38', belt: '#d99a3e', hem: 27, cape: '#d9704f', gem: '#ffd35e', fem: 1, old: 1, size: .93 },
   zito: { skin: '#e0a67c', hair: '#6b3d24', style: 'cap', hat: '#2f8a62', eye: '#4a6b2a', coat: '#38916a', trim: '#f5e6b8', shirt: '#f5ecd6', pants: '#7a5638', boots: '#4a3024', belt: '#4a3024', hem: 7, apron: '#f1e3c4', beard: 1, wide: 1.14 },
   nino: { skin: '#9a5f3e', hair: '#2b2028', style: 'curl', eye: '#6b3d24', coat: '#e2583f', trim: '#ffe9c9', shirt: '#ffe9c9', pants: '#3f74a8', boots: '#3b3f55', belt: '#3f74a8', hem: 3, size: .8, brace: 1 },
   // nórdicos
   sigrun: { skin: '#f7cfae', hair: '#f3cf6e', style: 'braid', eye: '#3f8fe0', coat: '#8fa9cf', trim: '#f7d27a', shirt: '#e8eef8', pants: '#46557f', boots: '#8a6a4c', belt: '#8a4a30', glove: '#7d5b40', hem: 11, cape: '#f4f7ff', gem: '#6fc8ff', fem: 1, weapon: 'spear', acc: 'wing', metal: 1 },
-  thor: { skin: '#eeb48c', hair: '#e0692e', style: 'long', eye: '#3fa0e8', coat: '#56698f', trim: '#e8ecf6', shirt: '#39486b', pants: '#5b4638', boots: '#6d4a34', belt: '#f4c44e', glove: '#8a5638', hem: 12, cape: '#c93a3a', gem: '#8fe6ff', beard: 1, wide: 1.32, size: 1.13, metal: 1 },
-  loki: { skin: '#f1cfb4', hair: '#26222f', style: 'long', eye: '#5fd06a', coat: '#2f8a5e', trim: '#f4c44e', shirt: '#1f2f33', pants: '#25323a', boots: '#3a2f2a', belt: '#c9883a', glove: '#25323a', hem: 21, cape: '#1f5a48', gem: '#8cff9a', acc: 'horn' },
+  thor: { skin: '#eeb48c', hair: '#e0692e', style: 'long', eye: '#3fa0e8', coat: '#56698f', trim: '#e8ecf6', shirt: '#39486b', pants: '#5b4638', boots: '#6d4a34', belt: '#f4c44e', glove: '#8a5638', hem: 12, gem: '#8fe6ff', mantle: '#c93a3a', beard: 1, wide: 1.32, size: 1.13, metal: 1 },
+  loki: { skin: '#f1cfb4', hair: '#26222f', style: 'long', eye: '#5fd06a', coat: '#2f8a5e', trim: '#f4c44e', shirt: '#1f2f33', pants: '#25323a', boots: '#3a2f2a', belt: '#c9883a', glove: '#25323a', hem: 21, cape: '#1f5a48', mantle: '#1f5a48', gem: '#8cff9a', acc: 'horn' },
   draugr: { skin: '#86b7bd', hair: '#c8d6d8', style: 'long', eye: '#7df6ff', coat: '#5b5f70', trim: '#a8864e', shirt: '#3a4254', pants: '#4a4650', boots: '#4a3a34', belt: '#6d4a34', glove: '#86b7bd', hem: 9, beard: 1, wide: 1.12, weapon: 'axe', acc: 'cone', metal: 1 },
   // egípcios
   anubis: { skin: '#353a5c', hair: '#2a2e4c', style: 'jackal', eye: '#ffc93c', coat: '#353a5c', trim: '#f4c44e', shirt: '#353a5c', pants: '#353a5c', boots: '#d9a545', belt: '#f4c44e', glove: '#353a5c', hem: 13, kilt: '#fbf3e0', collar: ['#2fb3b0', '#f4c44e', '#d9503f'], weapon: 'khopesh', wide: 1.08, size: 1.06 },
@@ -48,10 +41,13 @@ export const LOOKS = {
 };
 
 /* ---------- cabeça (origem no centro) ---------- */
-function eye(p, x, y, w, h, L, o = {}) {
-  if (o.shut) { p.ink('#3a2230', 1.2, g => { g.moveTo(x - w, y + 1); g.quadraticCurveTo(x, y + (o.happy ? -2.4 : 3), x + w, y + 1); }); return; }
-  p.flat('#ffffff', ell(x, y, w, h)); const g = p.g, q = g.createLinearGradient(0, y - h, 0, y + h); q.addColorStop(0, tone(L.eye, -2.6)); q.addColorStop(.5, L.eye); q.addColorStop(1, tone(L.eye, 1.2)); p.flat(q, ell(x + (o.gx ?? .3), y + .2, w * .8, h * .96)); p.flat('#1d1426', ell(x + (o.gx ?? .3), y, w * .36, h * .5)); p.flat('#ffffff', ell(x + .9, y - h * .42, w * .36, h * .27)); p.flat('#ffffff', ell(x - .7, y + h * .45, w * .2, h * .14), .8);
-  p.ink('#3a2230', 1.35, g => { g.moveTo(x - w - .3, y - h * .35); g.quadraticCurveTo(x - .2, y - h * 1.35, x + w + .4, y - h * .3); if (L.fem) g.lineTo(x + w * (o.far ? 1.1 : 1.5), y - h * .75); });
+const INK = '#241627', LIP = '#a04a4a';
+/** olho de anime: 3 colunas (branco por fora, íris por dentro) por 4 linhas */
+function eye(p, x, y, k, L, o) {
+  const g = p.g, D = tone(L.eye, -2.2), I = L.eye, H = tone(L.eye, 1.5), n = o.n || 3, X = i => k > 0 ? x + i : x - i; // i = 0 é o lado de dentro
+  if (o.shut) { for (let i = 0; i < n; i++) g.dot(X(i), y + (o.happy ? (i === 1 ? 1 : 2) : i === 1 ? 3 : 2), INK); return; }
+  for (let i = 0; i < n; i++) g.dot(X(i), y, INK); if (L.fem) { g.dot(X(n), y, INK); g.dot(X(n), y - 1, INK); } else g.dot(X(n - 1), y + 1, INK);
+  const t = o.low ? 1 : 0; for (let r = 1; r <= 3 - t; r++) { g.dot(X(0), y + r, r === 1 ? D : r === 2 ? I : H); if (n > 1) g.dot(X(1), y + r, r === 1 ? '#ffffff' : r === 2 ? D : I); if (n > 2 && (r > 1 || L.fem)) g.dot(X(2), y + r, '#f6f3ff'); } if (!t) g.dot(X(1), y + 4, tone(L.skin, -1.3));
 }
 function jackal(p, L, v, o) {
   const s = v === 's', C = L.skin, N = '#2f62b8', w = o.wave || 0; const nemes = (path) => p.part(N, path, { in: g => { g.strokeStyle = L.trim; g.lineWidth = 2; for (let i = -6; i < 9; i++) { g.beginPath(); g.moveTo(-26, i * 5 - 4); g.quadraticCurveTo(0, i * 5 - 10, 26, i * 5 - 4); g.stroke(); } } });
@@ -70,12 +66,12 @@ function crown(p, L, v, o) {
   if (L.acc === 'ears') for (const k of s ? [.7, -.6] : [-1, 1]) p.part(L.hair, poly([k * 11, -9], [k * 13, -19, k * 11, -25], [k * 4, -20, k * 2.4, -14])), p.flat('#e88aa8', poly([k * 9.6, -13], [k * 11, -18, k * 10.4, -21.6], [k * 7, -18, k * 5.4, -14.6]), .9);
 }
 function face(p, L, v, o) {
-  const s = v === 's', f = s ? 3.6 : 0; p.part(L.skin, s ? poly([-9, -6], [-9, -14, 3, -14], [13, -13, 12.6, -1], [12.8, 4, 11, 7.2], [8, 12.6, 4.8, 13], [0, 12.6, -5, 8], [-9, 4, -9, -6]) : poly([-12, -4], [-12, -15, 0, -15], [12, -15, 12, -4], [12.2, 5, 8, 9.2], [3, 13.2, 0, 13.2], [-3, 13.2, -8, 9.2], [-12.2, 5, -12, -4]), { dx: .8, dy: -2.4, hi: .3 });
-  const y = 2.4, S = { shut: o.shut || L.old && !o.ang, happy: o.happy }; const h = L.old ? 3 : 4.2; eye(p, s ? 1.6 : -5.2, y, 2.7, h, L, { ...S, gx: s ? .6 : .2 }); eye(p, s ? 9 : 5.2, y, s ? 1.9 : 2.7, h, L, { ...S, far: s, gx: s ? .4 : -.2 });
-  const b = tone(L.hair, -1.2), an = o.ang ? 1.6 : -.4; p.ink(b, 1.25, g => { g.moveTo(f - 7.6, y - 6.4 - an * .4); g.quadraticCurveTo(f - 5, y - 8, f - 2.6, y - 6.4 + an); g.moveTo(f + (s ? 3.6 : 2.6), y - 6.4 + an); g.quadraticCurveTo(f + 5, y - 8, f + (s ? 7.4 : 7.6), y - 6.4 - an * .4); });
-  p.flat('#ff8d7a', ell(f - 7.2, 6.8, 2.2, 1.2), .38); if (!s) p.flat('#ff8d7a', ell(7.2, 6.8, 2.2, 1.2), .38); p.flat(tone(L.skin, -1), ell(f + (s ? 2.6 : .2), 5.6, .8, .55));
-  if (o.yell) p.part('#8d2f3a', ell(f + (s ? 1.6 : 0), 9.4, 2.2, 1.9), { line: .7, hi: 0 }); else p.ink('#93453f', .95, g => { g.moveTo(f + (s ? -.4 : -2), 9.1); g.quadraticCurveTo(f + (s ? 1.6 : 0), 10.2, f + (s ? 3.4 : 2), 8.9); });
-  if (L.beard) p.part(L.hair, s ? locks([-6, 3], [[-6, 15, -2, 12], [1, 20, 4, 14], [9, 18, 10.8, 9.4], [12, 9, 9, 7.4]], [[4.6, 6.4], [0, 8, -2.4, 7]]) : locks([11.8, 2], [[10, 13, 6, 12], [0, 20, -6, 12], [-10, 13, -11.8, 2]], [[-8, 8, -4, 7.2], [0, 5.4, 4, 7.2], [8, 8, 11.8, 2]]), { line: .85 });
+  const s = v === 's', g = p.g; p.part(L.skin, s ? poly([-9, -8], [-9, -15, 3, -15], [12.6, -14, 12.4, -2], [12.8, 4, 10.6, 7], [8.4, 11.6, 6, 12.6], [1, 11.6, -5, 6], [-9, 2, -9, -8]) : poly([-11, -5], [-11, -15, 0, -15], [11, -15, 11, -5], [11, 4, 7, 8], [3, 12.8, 0, 12.8], [-3, 12.8, -7, 8], [-11, 4, -11, -5]), { hi: 0, soft: 1 });
+  g.save(); g.m = [Math.sign(g.m[0]), 0, 0, 1, g.m[4], g.m[5]]; const K = tone(L.skin, -1.1), y = 0, low = L.old || (L.beard && !L.fem), e = { shut: o.shut || (L.old && !o.ang), happy: o.happy, low }, B = tone(L.hair, -1.4), a = o.ang ? 1 : 0;
+  if (s) { eye(p, 0, y, -1, L, { ...e, n: 3 }); eye(p, 4, y, 1, L, { ...e, n: 2 }); for (const [x, q] of [[-2, -a], [-1, -a], [0, a * .5 | 0], [4, a * .5 | 0], [5, -a]]) g.dot(x, y - 2 + (x === 0 || x === 4 ? a : 0), B); g.dot(3, y + 3, K); if (o.yell) { for (const [x, q] of [[1, 4], [2, 4], [3, 4], [1, 5], [2, 5]]) g.dot(x, y + q, q === 4 ? '#6d2230' : LIP); } else { g.dot(2, y + 5, LIP); g.dot(3, y + 5, LIP); } if (L.fem || L.size < .9) { g.dot(-3, y + 4, '#f08c80', .5); g.dot(-2, y + 4, '#f08c80', .5); } }
+  else { eye(p, -3, y, -1, L, e); eye(p, 2, y, 1, L, e); for (const k of [0, 1]) for (const [x, q] of [[2, a], [3, 0], [4, 0]]) g.dot(k ? x : -x - 1, y - 2 + q, B); g.dot(-1, y + 4, K); if (o.yell) for (const [x, q] of [[-1, 5], [0, 5], [-1, 6], [0, 6]]) g.dot(x, y + q, q === 5 ? '#6d2230' : LIP); else { g.dot(-1, y + 6, LIP); g.dot(0, y + 6, LIP); } if (L.fem || L.size < .9) for (const x of [-5, 4]) g.dot(x, y + 5, '#f08c80', .55); }
+  g.restore();
+  if (L.beard) p.part(L.hair, s ? locks([-6, 3], [[-5, 16, -1, 13], [3, 24, 6, 15], [11, 18, 11, 9.4], [12, 9, 9, 8.4]], [[4.6, 8.4], [0, 9.4, -2.4, 8]]) : locks([11, 2], [[10, 14, 6, 13], [0, 23, -6, 13], [-10, 14, -11, 2]], [[-8, 9, -4, 8.4], [0, 7.4, 4, 8.4], [8, 9, 11, 2]]), {});
 }
 function hairBack(p, L, v, o) {
   const w = o.wave || 0, H = L.hair;
@@ -91,7 +87,7 @@ function hairBack(p, L, v, o) {
 }
 const tone2 = c => { const [h, s, l] = hsl(c), a = s * Math.min(l * .72, 1 - l * .72), f = n => { const k = (n + h / 30) % 12; return Math.round((l * .72 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
 const u2 = v => v === 'u';
-const shine = (p, H, path) => p.ink(tone(H, 1.15), 1.5, path);
+const shine = (p, H, path) => { p.ink(tone(H, 1.3), 1.4, path); p.g.save(); p.g.translate(0, 1.7); p.ink(tone(H, .6), 1.4, path); p.g.restore(); };
 function hairFront(p, L, v, o) {
   const w = o.wave || 0, H = L.hair, s = v === 's';
   if (L.style === 'mess') {
@@ -135,48 +131,52 @@ function weapon(p, L, h, a) {
 }
 /* ---------- corpo ---------- */
 export const P0 = { hx: 0, hy: 0, lean: 0, head: 0, rx: 3, ry: 17, lx: 3, ly: 17, ax: 3, ay: 0, bx: -3, by: 0, w: null, wave: 0, sk: 0, ang: 0, shut: 0, yell: 0, happy: 0, toe: 0, toeb: 0 };
+const HS = .6; // tamanho da cabeça
 export function drawPerson(g, id, v, pose) {
-  const L = LOOKS[id], o = { ...P0, ...pose }, p = new Pen(g), s = v === 's', u = v === 'u'; g.save(); if (L.size) g.scale(L.size, L.size);
-  const W = L.wide || 1, hip = [o.hx, -29 + o.hy], T = L.old ? 19 : 20.5, le = o.lean + (L.old && s ? .12 : 0), sh = [hip[0] + Math.sin(le) * T, hip[1] - Math.cos(le) * T], hd = [sh[0] + Math.sin(le * .7 + o.head) * 13 + (s ? 1.6 : 0), sh[1] - 14.2 + (L.old ? 1 : 0)], coat2 = tone2(L.coat);
-  const at = (x, y) => { const c = Math.cos(le), q = Math.sin(le); return [hip[0] + x * c - y * q, hip[1] + x * q + y * c]; }; // tronco local (y negativo = cima)
-  if (L.wings) for (const k of s ? [1] : [-1, 1]) for (let i = 5; i >= 0; i--) { const a = sh[0] + k * (s ? -5 : 7), b = sh[1] + 6, A = 1.15 + i * .24, q = 30 - i * 2.2 + o.wave; p.part(['#2fb3b0', '#f4c44e', '#3f7fd0'][i % 3], poly([a, b], [a - (s ? 1 : -k) * Math.sin(A - .16) * q * .8, b + Math.cos(A - .16) * -q * .3 + i * 3, a - (s ? 1 : -k) * Math.sin(A) * q, b - Math.cos(A) * q * .55 + i * 5], [a - (s ? 1 : -k) * q * .4, b + 9 + i * 3, a, b + 5]), { line: .85 }); }
-  // cachecol / capa atrás
-  const tail = (c, x, y, len, wd, k = 0) => { const a = [x, y], wv = o.wave; p.part(c, g => { g.moveTo(a[0], a[1] - wd / 2); g.bezierCurveTo(a[0] - len * .35, a[1] - wd - 2 + wv, a[0] - len * .7, a[1] + 3 - wv + k, a[0] - len, a[1] - 1 + wv * 1.6 + k); g.lineTo(a[0] - len + 2, a[1] + wd + wv * 1.6 + k); g.bezierCurveTo(a[0] - len * .65, a[1] + wd + 4 - wv + k, a[0] - len * .3, a[1] + wd - 1 + wv, a[0], a[1] + wd / 2); g.closePath(); }); };
-  if (L.scarf && s) { tail(tone2(L.scarf), sh[0] - 3, sh[1] - 2, 21, 5, 5); tail(L.scarf, sh[0] - 3, sh[1] - 3, 26, 6); }
-  g.save(); g.translate(...hd); g.rotate(o.head + le * .3); if (!u) hairBack(p, L, v, o); g.restore();
+  const L = LOOKS[id], o = { ...P0, ...pose }, p = new Pen(g), s = v === 's', u = v === 'u', k = L.size || 1; g.save();
+  const W = L.wide || 1, F = L.fem, LEG = 18 * k, hip = [o.hx * 1.2, (-2 * LEG - 2.2 + o.hy * 1.25)], T = (L.old ? 19 : 21) * k, le = o.lean + (L.old && s ? .12 : 0), sh = [hip[0] + Math.sin(le) * T, hip[1] - Math.cos(le) * T], hd = [Math.round(sh[0] + Math.sin(le * .7 + o.head) * 9 + (s ? 1 : 0)), Math.round(sh[1] - 11.5 + (L.old ? 1 : 0))], coat2 = tone2(L.coat);
+  const at = (x, y) => { const c = Math.cos(le), q = Math.sin(le); return [hip[0] + x * c - y * q, hip[1] + x * q + y * c]; };
+  const head = f => { g.save(); g.translate(...hd); g.scale(HS, HS); f(); g.restore(); };
+  if (L.wings) for (const q of s ? [1] : [-1, 1]) for (let i = 6; i >= 0; i--) { const D = s ? -1 : q, a = sh[0] + D * 4, b = sh[1] + 5, A = .75 + i * .27, n = 31 - i * 2.4 + o.wave, X = D * Math.sin(A), Y = -Math.cos(A); p.part(['#2fb3b0', '#f4c44e', '#3f7fd0'][i % 3], poly([a, b], [a + X * n * .5 + Y * 3, b + Y * n * .5 - 2, a + X * n, b + Y * n], [a + X * n * .6 - Y * 2 * D, b + Y * n * .6 + 4, a, b + 4]), {}); }
+  const tail = (c, x, y, len, wd, q = 0) => { const wv = o.wave; p.part(c, g => { g.moveTo(x, y - wd / 2); g.bezierCurveTo(x - len * .35, y - wd - 2 + wv, x - len * .7, y + 3 - wv + q, x - len, y - 1 + wv * 1.6 + q); g.lineTo(x - len + 3, y + wd * .6 + wv * 1.6 + q); g.bezierCurveTo(x - len * .65, y + wd + 3 - wv + q, x - len * .3, y + wd - 1 + wv, x, y + wd / 2); g.closePath(); }); };
+  if (L.scarf && s) { tail(tone2(L.scarf), sh[0] - 2, sh[1] - 1, 22, 4, 7); tail(L.scarf, sh[0] - 2, sh[1] - 2, 29, 5, 1); }
+  // capa comprida
+  if (L.mantle && !u) { const w = (s ? 5 : 9) * W, l = 40 * k; p.part(tone2(L.mantle), s ? poly([sh[0] + 2, sh[1] - 1], [sh[0] - 6, sh[1]], [sh[0] - 11 - o.sk, sh[1] + 20, sh[0] - 13 - o.sk * 2, sh[1] + l + o.wave], [sh[0] - 5 - o.sk, sh[1] + l + 2], [sh[0] + 3 - o.sk * .4, sh[1] + l - 1], [sh[0] + 5, sh[1] + 20, sh[0] + 2, sh[1] - 1]) : poly([sh[0] - w, sh[1]], [sh[0] + w, sh[1]], [sh[0] + w + 3, sh[1] + 22, sh[0] + w + 3 + o.wave, sh[1] + l], [sh[0], sh[1] + l + 3, sh[0] - w - 3 + o.wave, sh[1] + l], [sh[0] - w - 3, sh[1] + 22, sh[0] - w, sh[1]])); }
+  if (!u) head(() => hairBack(p, L, v, o));
   // pernas
-  const leg = (fx, fy, side, c, toe) => { const h = [hip[0] + side * (s ? 1.6 : 4.6) * W, hip[1] + 1], f = [fx + (s ? 0 : side * 1.4), -3.4 + fy], [k, e] = ik(h, f, 13.2, 13.6, s ? -1 : side * .25 * (u ? 1 : 1)); p.limb(c ? tone2(L.pants) : L.pants, h, k, e, 5 * W, 4.2, 3.6); const B = c ? tone2(L.boots) : L.boots;
-    const m = [k[0] + (e[0] - k[0]) * .42, k[1] + (e[1] - k[1]) * .42]; p.limb(B, m, [(m[0] + e[0]) / 2, (m[1] + e[1]) / 2], e, 4.6, 4.3, 4); g.save(); g.translate(...e); g.rotate(toe); p.part(B, s ? poly([-4.2, -2], [4, -2.6], [10, -1.6, 9.6, 3.4], [-4.4, 3.4], [-5.4, 1, -4.2, -2]) : poly([-4.4, -3], [4.4, -3], [6, 3, 4, 4.6], [-4, 4.6], [-6, 3, -4.4, -3]), { dy: -1.4 }); p.ink(tone(L.boots, -2), .9, g => { g.moveTo(-4.2, 2); g.lineTo(s ? 9 : 4.4, 2); }); g.restore();
-    g.save(); g.translate(...m); g.rotate(Math.atan2(e[1] - k[1], e[0] - k[0]) - Math.PI / 2); p.part(c ? tone2(L.trim) : L.trim, poly([-5.4, -2], [5.4, -2], [5.2, 1.6], [-5.2, 1.6]), { line: .75 }); g.restore(); };
+  const leg = (fx, fy, side, c, toe) => { const h = [hip[0] + side * (s ? 1 : 3.4) * W, hip[1] + 1], f = [fx * 1.22 + (s ? 0 : side * 3.3), -2.6 + fy * 1.2], [K, e] = ik(h, f, LEG, LEG, s ? -1 : side * .2), B = c ? tone2(L.boots) : L.boots, Q = c ? tone2(L.pants) : L.pants, z = t => [K[0] + (e[0] - K[0]) * t, K[1] + (e[1] - K[1]) * t], m = z(.3);
+    p.limb(Q, h, K, e, (F ? 3.7 : 3.5) * W, 2.6 * W, 1.9); p.limb(B, m, z(.65), e, 2.9, s ? 2.6 : 2.3, 1.8); g.save(); g.translate(...e); g.rotate(toe); p.part(B, s ? poly([-2.6, -2], [2.4, -2], [6, -.8, 7.6, 1.2], [7.6, 2.6], [-3, 2.6]) : poly([-1.9, -2.4], [1.9, -2.4], [3.4, 1.6, 2, 3.4], [-1.4, 3.4], [-3.2, 1.6, -1.9, -2.4])); p.ink(tone(L.boots, -2.4), 1, g => { g.moveTo(s ? -2.6 : -1.6, s ? 2.2 : 3); g.lineTo(s ? 7 : 1.8, s ? 2.2 : 3); }); g.restore();
+    const n = Math.atan2(e[1] - K[1], e[0] - K[0]) - Math.PI / 2; g.save(); g.translate(...m); g.rotate(n); p.part(c ? tone2(L.trim) : L.trim, poly([-3.6, -1.2], [3.6, -1.6], [3.4, 1.2], [-3.4, .8])); g.restore(); };
   // braços
-  const arm = (off, hx, hy, far, bend, wp) => { const a = at(off, -T + 3.4), [k, h] = ik(a, [a[0] + hx, a[1] + hy], 9.6, 10, bend), C = far ? coat2 : L.coat; if (wp && !far) weapon(p, L, h, o.w); const m = [k[0] + (h[0] - k[0]) * .72, k[1] + (h[1] - k[1]) * .72];
-    p.limb(far ? tone2(L.glove || L.skin) : L.glove || L.skin, k, m, h, 3, 2.9, 2.7); p.limb(C, a, k, m, 4.6 * W, 4.2, L.fem ? 5.4 : 4.4); const n = Math.atan2(h[1] - k[1], h[0] - k[0]); g.save(); g.translate(...m); g.rotate(n); p.part(far ? tone2(L.trim) : L.trim, poly([-1.8, -(L.fem ? 5.6 : 4.7)], [1, -(L.fem ? 5.6 : 4.7)], [1, L.fem ? 5.6 : 4.7], [-1.8, L.fem ? 5.6 : 4.7]), { line: .7 }); g.restore();
-    p.part(far ? tone2(L.glove || L.skin) : L.glove || L.skin, ell(h[0], h[1], 3.4, 3.2, n), { line: .85 }); if (wp) p.ink(tone(L.glove || L.skin, -2), .7, g => { g.moveTo(h[0] - 1, h[1] - 2); g.lineTo(h[0] + 2, h[1] - 1); g.moveTo(h[0] - 1, h[1] + .6); g.lineTo(h[0] + 2, h[1] + 1); }); };
-  const hasW = L.weapon && o.w !== null;
-  if (s) arm(4.4, o.lx, o.ly, 1, 1); else if (u) { arm(-9.4 * W, -o.lx * .5, o.ly, 0, 1); arm(9.4 * W, o.rx * .5, o.ry, 0, -1, hasW); }
-  if (L.hem > 20) { } leg(o.bx, o.by, -1, s, o.toeb); leg(o.ax, o.ay, 1, 0, o.toe);
-  // saia do casaco
-  const SK = L.kilt || L.coat, hw = (s ? 7.2 : 8.4) * W, hm = L.hem, sk = o.sk, fl = hm > 20 ? 4 : hm > 10 ? 6 : 3.4, bk = at(-hw, -3), fr = at(hw, -3), hy = hip[1] + hm;
-  p.part(SK, g => { g.moveTo(...bk); g.bezierCurveTo(bk[0] - 1, bk[1] + hm * .5, bk[0] - fl - sk * .5, hy - 3, bk[0] - fl - sk, hy - Math.abs(sk) * .4); const n = 4, x0 = bk[0] - fl - sk, x1 = fr[0] + fl - sk * .4; for (let i = 1; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; g.quadraticCurveTo(x - (x1 - x0) / n / 2, hy + 2.6, x, hy); } g.bezierCurveTo(fr[0] + fl * .7, hy - 4, fr[0] + 1, fr[1] + hm * .5, fr[0], fr[1]); g.closePath(); }, { in: g => {
-    g.strokeStyle = L.trim; g.lineWidth = 2.4; g.beginPath(); g.moveTo(bk[0] - fl - sk - 2, hy - 1.6 - Math.abs(sk) * .4); g.lineTo(fr[0] + fl + 2, hy - 1.6); g.stroke(); g.strokeStyle = tone(SK, -1.7); g.lineWidth = .8; for (const i of [.22, .5, .78]) { const x = bk[0] + (fr[0] - bk[0]) * i; g.beginPath(); g.moveTo(x, hip[1] - 1); g.quadraticCurveTo(x - sk * .3, hip[1] + hm * .5, x + (i - .5) * fl * 2 - sk * .7, hy); g.stroke(); }
-    if (!u && hm > 5) { const c = (bk[0] + fr[0]) / 2 + (s ? 3.4 : 0); g.fillStyle = L.kilt ? '#2f62b8' : hm > 20 ? L.shirt : tone2(L.pants); g.beginPath(); g.moveTo(c - .6, hip[1] - 2); g.lineTo(c - 2.6 - sk * .4, hy + 4); g.lineTo(c + 3.4 - sk * .4, hy + 4); g.lineTo(c + .6, hip[1] - 2); g.fill(); g.strokeStyle = L.trim; g.lineWidth = 1.1; g.stroke(); } } });
+  const arm = (off, hx, hy, far, bend, wp) => { const a = at(off, -T + 2.6), [K, h] = ik(a, [a[0] + hx * 1.2 * k, a[1] + hy * (s ? 1.2 : 1.3) * k], 11.4 * k, 11.4 * k, bend), C = far ? coat2 : L.coat, G = far ? tone2(L.glove || L.skin) : L.glove || L.skin; if (wp && !far) { g.save(); weapon(p, L, h, o.w); g.restore(); } const z = t => [K[0] + (h[0] - K[0]) * t, K[1] + (h[1] - K[1]) * t], n = Math.atan2(h[1] - K[1], h[0] - K[0]), wd = L.sleeve ? 3.6 : 2.1;
+    p.limb(G, K, z(.5), h, 2, 1.8, 1.5); p.limb(C, a, K, z(L.glove ? .3 : .55), 2.9 * W, 2.4 * W, wd); g.save(); g.translate(...z(L.glove ? .32 : .56)); g.rotate(n); p.part(far ? tone2(L.trim) : L.trim, poly([-1.3, -wd - .6], [.9, -wd - .6], [.9, wd + .6], [-1.3, wd + .6])); g.restore(); p.part(G, ell(h[0], h[1], 2.2, 2, n), { edge: 1 }); };
+  const hasW = L.weapon && o.w !== null; if (s) arm(2.6, o.lx, o.ly, 1, 1); else if (u) { arm(-7.6 * W, -o.lx * .5, o.ly, 0, 1); arm(7.6 * W, o.rx * .5, o.ry, 0, -1, hasW); }
+  leg(o.bx, o.by, -1, s, o.toeb); leg(o.ax, o.ay, 1, 0, o.toe);
+  // saia do casaco, com pregas
+  const SK = L.kilt || L.coat, hw = (s ? 4.3 : F ? 4.9 : 5.6) * W, hm = L.hem * 1.22 * k, sk = o.sk * 1.2, fl = hm > 24 ? 4 : hm > 11 ? 4.6 : 2.4, bk = at(-hw, -3), fr = at(hw, -3), hy = hip[1] + hm, x0 = bk[0] - fl - sk, x1 = fr[0] + fl - sk * .4;
+  p.part(SK, g => { g.moveTo(...bk); g.bezierCurveTo(bk[0] - 1, bk[1] + hm * .5, x0 + sk * .5, hy - 3, x0, hy - Math.abs(sk) * .4); for (let i = 1; i <= 4; i++) { const x = x0 + (x1 - x0) * i / 4; g.quadraticCurveTo(x - (x1 - x0) / 8, hy + 2.6, x, hy); } g.bezierCurveTo(fr[0] + fl * .7, hy - 4, fr[0] + 1, fr[1] + hm * .5, fr[0], fr[1]); g.closePath(); }, { in: g => {
+    if (hm > 7) [[.2, -1.7], [.36, .7], [.5, -1.5], [.68, .7], [.82, -1.6]].forEach(([i, t]) => { const x = bk[0] + (fr[0] - bk[0]) * i; g.strokeStyle = tone(SK, t); g.lineWidth = 1; g.beginPath(); g.moveTo(x, hip[1] + 2); g.quadraticCurveTo(x - sk * .3, hip[1] + hm * .5, x + (i - .5) * fl * 2 - sk * .7, hy); g.stroke(); });
+    if (!u && hm > 5) { const c = (bk[0] + fr[0]) / 2 + (s ? 2.2 : 0); g.fillStyle = L.kilt ? '#2f62b8' : hm > 24 ? L.shirt : tone2(L.pants); g.beginPath(); g.moveTo(c - .8, hip[1] - 1); g.lineTo(c - 2 - sk * .4, hy + 4); g.lineTo(c + 2.4 - sk * .4, hy + 4); g.lineTo(c + .8, hip[1] - 1); g.fill(); g.strokeStyle = L.trim; g.lineWidth = 1; g.beginPath(); g.moveTo(c - .8, hip[1] - 1); g.lineTo(c - 2.4 - sk * .4, hy + 4); g.moveTo(c + .8, hip[1] - 1); g.lineTo(c + 2.8 - sk * .4, hy + 4); g.stroke(); }
+    g.strokeStyle = L.trim; g.lineWidth = 1.7; g.beginPath(); g.moveTo(x0 - 2, hy - .6 - Math.abs(sk) * .4); g.lineTo(x1 + 2, hy - .2); g.stroke(); } });
   // tronco
-  const tw = (s ? 7 : 9.4) * W, q = L.fem ? .84 : 1; p.part(L.coat, poly(at(-hw * q, -2), at(-tw * 1.02, -10).concat(at(-tw, -T + 3)), at(-tw * .8, -T - .6).concat(at(-3, -T - 1.4)), at(3.4, -T - 1.4), at(tw * .8, -T - .6).concat(at(tw, -T + 3)), at(tw * 1.04, -10).concat(at(hw * q, -2))), { in: g => {
-    if (u) { g.strokeStyle = tone(L.coat, -1.6); g.lineWidth = .8; g.beginPath(); g.moveTo(...at(0, -T)); g.lineTo(...at(0, -2)); g.stroke(); return; }
-    if (L.wrap) { g.strokeStyle = tone(L.coat, -1.6); g.lineWidth = 1; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(...at(-12, -T + i * 4 + (i % 2) * 3)); g.lineTo(...at(12, -T + i * 4 + 2 - (i % 2) * 3)); g.stroke(); } return; } if (L.kilt) { g.strokeStyle = tone(L.coat, 1.4); g.lineWidth = 1; const q = s ? 2 : 0; g.beginPath(); g.moveTo(...at(q, -11)); g.lineTo(...at(q, -4)); g.moveTo(...at(q - 5, -10)); g.quadraticCurveTo(...at(q - 2, -8), ...at(q, -10)); g.quadraticCurveTo(...at(q + 2, -8), ...at(q + 5, -10)); g.stroke(); return; }
-    const c = s ? 3.2 : 0; g.fillStyle = L.shirt; g.beginPath(); g.moveTo(...at(c - 4, -T - 2)); g.quadraticCurveTo(...at(c - 3.2, -9), ...at(c - 1.8, 0)); g.lineTo(...at(c + 1.8, 0)); g.quadraticCurveTo(...at(c + 3.2, -9), ...at(c + 4, -T - 2)); g.fill(); g.strokeStyle = L.trim; g.lineWidth = 1.5; g.stroke(); g.strokeStyle = tone(L.coat, -3); g.lineWidth = .5; g.stroke();
-    if (L.brace) { g.strokeStyle = L.pants; g.lineWidth = 2.6; for (const x of [-4.6, 4.6]) { g.beginPath(); g.moveTo(...at(c * .4 + x, -T)); g.lineTo(...at(c * .4 + x, 0)); g.stroke(); } } if (L.apron) { g.fillStyle = L.apron; g.beginPath(); g.moveTo(...at(c - 5, -13)); g.lineTo(...at(c + 5, -13)); g.lineTo(...at(c + 7, 2)); g.lineTo(...at(c - 7, 2)); g.fill(); g.strokeStyle = tone(L.apron, -2); g.lineWidth = .7; g.stroke(); } } });
-  if (L.apron && !u) p.part(L.apron, poly(at(-5, -2), at(8, -2), [hip[0] + 9 - sk * .4, hip[1] + 14], [hip[0] - 6 - sk * .4, hip[1] + 14]), { line: .8 });
-  p.part(L.belt, poly(at(-hw * q - .4, -4.6), at(0, -3.4).concat(at(hw * q + .4, -4.6)), at(hw * q + .6, -1.4), at(0, -.2).concat(at(-hw * q - .6, -1.4))), { line: .8 }); if (!u) { const b = at(s ? 3.2 : 0, -2.4); p.part('#f4c44e', g => g.roundRect(b[0] - 2.2, b[1] - 2, 4.4, 4, .8), { line: .7 }); if (L.weapon) { const k = at(s ? -4.6 : -7, 1.6); p.part(tone2(L.belt), g => g.roundRect(k[0] - 2.8, k[1] - 2.4, 5.8, 6, 1.4), { line: .8 }); } }
-  if (L.hood) { const a = at(-tw * .95, -T - 1), b = at(tw * .7, -T - 1); u ? p.part(coat2, poly(at(-8, -T), at(0, -T - 5).concat(at(8, -T)), at(7, -8).concat(at(0, -6)), at(-7, -8).concat(at(-8, -T)))) : p.part(coat2, poly([a[0] - 1, a[1]], [sh[0] - 7, sh[1] - 7, sh[0] - 1, sh[1] - 4], [b[0], b[1] - 2], [b[0] - 2, b[1] + 4, sh[0], sh[1] + 3], [a[0] + 1, a[1] + 5, a[0] - 1, a[1]]), { line: .8 }); }
-  if (L.cape) { p.part(L.cape, poly(at(-4, -T - 2), at(-tw - 3, -T).concat(at(-tw - 4 - sk * .3, -T + 10)), at(-tw * .4, -T + 13.6).concat(at(s ? 1.6 : 0, -T + (u ? 14 : 8))), at(tw * .6, -T + 13.6).concat(at(tw + 3, -T + 10)), at(tw + 2, -T).concat(at(4, -T - 2))), { in: g => { g.strokeStyle = L.trim; g.lineWidth = 2; g.beginPath(); g.moveTo(...at(-tw - 4 - sk * .3, -T + 9)); g.quadraticCurveTo(...at(-tw * .4, -T + 12.6), ...at(s ? 1.6 : 0, -T + (u ? 13 : 7))); g.quadraticCurveTo(...at(tw * .6, -T + 12.6), ...at(tw + 3, -T + 9)); g.stroke(); } }); if (!u) { const b = at(s ? 2.4 : 0, -T + 1.6); p.part(L.trim, ell(b[0], b[1], 3, 2.8), { line: .8 }); p.part(L.gem, ell(b[0], b[1], 1.7, 1.7), { line: .5 }); } }
-  if (L.metal) for (const k of s ? [-1] : [-1, 1]) { const a = at(k * (s ? 3 : 10) * W, -T + 2); p.part('#b9c6dc', ell(a[0], a[1], 5.6 * W, 4.8), { line: .9 }); p.part(L.trim, ell(a[0], a[1], 1.7, 1.7), { line: .6 }); }
-  if (L.collar) L.collar.forEach((c, i) => p.part(c, poly(at(-9.5 * W + i * 1.9, -T + .4), at(-6, -T + 9 - i * 2.4).concat(at(s ? 1 : 0, -T + 9.6 - i * 2.7)), at(7, -T + 9 - i * 2.4).concat(at(9.5 * W - i * 1.9, -T + .4)), at(0, -T - 3.4).concat(at(-9.5 * W + i * 1.9, -T + .4))), { line: .7 }));
-  // cabeça
-  p.part(L.skin, poly(at(-2.6, -T), at(3, -T), [hd[0] + 3, hd[1] + 9], [hd[0] - 3, hd[1] + 9]), { line: .7, hi: 0 });
-  const scarf = () => { if (!L.scarf) return; p.part(L.scarf, poly([sh[0] - 8, sh[1] - 2.6], [sh[0] - 7, sh[1] - 7, sh[0] + 1, sh[1] - 5], [sh[0] + 8, sh[1] - 6, sh[0] + 8.6, sh[1] - 1.6], [sh[0] + 7, sh[1] + 4, sh[0] + 1, sh[1] + 3.6], [sh[0] - 7, sh[1] + 4, sh[0] - 8, sh[1] - 2.6])); p.ink(tone(L.scarf, -1.8), .7, g => { g.moveTo(sh[0] - 6, sh[1] - 1); g.quadraticCurveTo(sh[0] + 1, sh[1] + 1.6, sh[0] + 7, sh[1] - 2); }); if (v === 'd') p.part(L.scarf, poly([sh[0] + 3, sh[1] + 1], [sh[0] + 8, sh[1] + 1], [sh[0] + 9 + o.wave * .6, sh[1] + 15], [sh[0] + 3.4 + o.wave * .6, sh[1] + 16])); if (u) tail(L.scarf, sh[0] + 3, sh[1] + 1, -7, 5, 14 + o.wave); };
-  if (!u) scarf(); g.save(); g.translate(...hd); g.rotate(o.head + le * .3); if (L.style === 'jackal') jackal(p, L, v, o); else if (L.style === 'wrap') bandaged(p, L, v, o); else if (u) { p.part(L.skin, ell(0, 0, 11.6, 12), { hi: 0 }); hairFront(p, L, v, o); hairBack(p, L, v, o); } else { face(p, L, v, o); if (s) p.part(L.skin, ell(-4.6, 2.4, 2.4, 3.4, -.2), { line: .8, hi: 0 }); hairFront(p, L, v, o); } crown(p, L, v, o); g.restore(); if (u) scarf();
-  if (s) arm(-3.4, o.rx, o.ry, 0, 1, hasW); else if (!u) { arm(9.4 * W, o.lx * .5, o.ly, 0, 1); arm(-9.4 * W, -o.rx * .5, o.ry, 0, -1, hasW); }
+  const tw = (s ? 4.8 : F ? 6 : 7.4) * W, ws = (s ? 3.7 : F ? 3.9 : 5) * W; p.part(L.coat, poly(at(-hw, -1), at(-ws, -6), at(-tw, -11).concat(at(-tw, -T + 2.4)), at(-tw * .9, -T).concat(at(-2, -T - 1)), at(2, -T - 1), at(tw * .9, -T).concat(at(tw, -T + 2.4)), at(tw + (s && F ? 1.4 : 0), -11).concat(at(ws, -6)), at(hw, -1)), { in: g => {
+    const l = (c, w, ...q) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); q.forEach((a, i) => i ? g.lineTo(...at(...a)) : g.moveTo(...at(...a))); g.stroke(); }; if (u) { l(tone(L.coat, -1.6), 1, [0, -T], [0, -2]); return; }
+    if (L.wrap) { for (let i = 0; i < 7; i++) l(tone(L.coat, -1.6), 1, [-9, -T + i * 3 + (i % 2) * 2], [9, -T + i * 3 + 2 - (i % 2) * 2]); return; }
+    if (L.kilt) { const q = s ? 1.6 : 0; l(tone(L.coat, 1.6), 1, [q, -12], [q, -4]); l(tone(L.coat, 1.6), 1, [q - 4, -11.5], [q - 2, -10], [q + 2, -10], [q + 4, -11.5]); l(tone(L.coat, 1.1), 1, [q - 3, -7], [q + 3, -7]); return; }
+    const c = s ? 2.2 : 0; g.fillStyle = L.shirt; g.beginPath(); g.moveTo(...at(c - 3, -T - 2)); g.lineTo(...at(c - 1.4, 0)); g.lineTo(...at(c + 1.4, 0)); g.lineTo(...at(c + 3, -T - 2)); g.fill(); l(L.trim, 1, [c - 3.2, -T - 2], [c - 1.6, 0]); l(L.trim, 1, [c + 3.2, -T - 2], [c + 1.6, 0]); l(tone(L.shirt, -1.4), 1, [c, -T], [c, -4]);
+    if (L.brace) for (const x of [-3.4, 3.4]) l(L.pants, 1.8, [c * .4 + x, -T], [c * .4 + x, 0]); if (L.apron) { g.fillStyle = L.apron; g.beginPath(); g.moveTo(...at(c - 4, -13)); g.lineTo(...at(c + 4, -13)); g.lineTo(...at(c + 5, 2)); g.lineTo(...at(c - 5, 2)); g.fill(); } } });
+  if (L.apron && !u) p.part(L.apron, poly(at(-4, -2), at(5, -2), [hip[0] + 6 - sk * .4, hip[1] + 15], [hip[0] - 5 - sk * .4, hip[1] + 15]));
+  p.part(L.belt, poly(at(-hw - .3, -4), at(hw + .3, -4), at(hw + .5, -1.4), at(-hw - .5, -1.4)), { edge: 1 }); if (!u) { const b = at(s ? 2.2 : 0, -2.6).map(Math.round); for (const [x, y, c] of [[-1, -1, '#ffe9a0'], [0, -1, '#f4c44e'], [-1, 0, '#f4c44e'], [0, 0, '#b9802a']]) { g.save(); g.translate(...b); g.dot(x, y, c); g.restore(); } if (L.weapon) { const q = at(s ? -3 : -5, 1.4); p.part(tone2(L.belt), g => g.rect(q[0] - 2, q[1] - 2, 4, 4.4), { edge: 1 }); } }
+  if (L.hood) p.part(coat2, u ? poly(at(-6, -T), at(0, -T - 4).concat(at(6, -T)), at(5, -T + 9).concat(at(0, -T + 12)), at(-5, -T + 9).concat(at(-6, -T))) : poly(at(-tw - 1, -T + 1), at(-tw, -T - 4).concat(at(0, -T - 3)), at(tw * .9, -T - 1), at(tw * .5, -T + 2), at(-tw + 1, -T + 4)));
+  if (L.mantle) { if (u) { const w = 9 * W, l = 40 * k; p.part(L.mantle, poly([sh[0] - w + 1, sh[1] - 1], [sh[0] + w - 1, sh[1] - 1], [sh[0] + w + 2, sh[1] + 22, sh[0] + w + 3 + o.wave, sh[1] + l], [sh[0], sh[1] + l + 4, sh[0] - w - 3 + o.wave, sh[1] + l], [sh[0] - w - 2, sh[1] + 22, sh[0] - w + 1, sh[1] - 1]), { in: g => { for (const i of [-5, -1, 4]) { g.strokeStyle = tone(L.mantle, -1.7); g.lineWidth = 1; g.beginPath(); g.moveTo(sh[0] + i, sh[1] + 8); g.lineTo(sh[0] + i * 1.7 + o.wave, sh[1] + l + 4); g.stroke(); } } }); } else for (const q of s ? [-1] : [-1, 1]) p.part(L.mantle, poly(at(q * 1, -T - 1), at(q * tw, -T - 1).concat(at(q * (tw + 2.4), -T + 5)), at(q * 3, -T + 3))); }
+  if (L.cape) { p.part(L.cape, poly(at(-3, -T - 1.6), at(-tw - 2, -T).concat(at(-tw - 2.4 - sk * .3, -T + 7)), at(-tw * .4, -T + 10).concat(at(s ? 1.4 : 0, -T + (u ? 11 : 6))), at(tw * .6, -T + 10).concat(at(tw + 2, -T + 7)), at(tw + 1.4, -T).concat(at(3, -T - 1.6))), { in: g => { g.strokeStyle = L.trim; g.lineWidth = 1.4; g.beginPath(); g.moveTo(...at(-tw - 3 - sk * .3, -T + 6.4)); g.quadraticCurveTo(...at(-tw * .4, -T + 9.4), ...at(s ? 1.4 : 0, -T + (u ? 10.4 : 5.4))); g.quadraticCurveTo(...at(tw * .6, -T + 9.4), ...at(tw + 2.4, -T + 6.4)); g.stroke(); } }); }
+  if (L.metal) for (const q of s ? [-1] : [-1, 1]) { const a = at(q * (s ? 1.6 : 8) * W, -T + 2); p.part('#b9c6dc', ell(a[0], a[1], 3.8 * W, 3.3)); p.part(L.trim, poly([a[0] - 3.6 * W, a[1] + 2], [a[0] + 3.6 * W, a[1] + 2], [a[0] + 3.2 * W, a[1] + 3.6], [a[0] - 3.2 * W, a[1] + 3.6])); }
+  if (L.collar) L.collar.forEach((c, i) => p.part(c, poly(at(-7.4 * W + i * 1.8 + (s ? 2 : 0), -T + .6), at(-5, -T + 8 - i * 2.2).concat(at(s ? 1 : 0, -T + 8.4 - i * 2.2)), at(5, -T + 8 - i * 2.2).concat(at(7.4 * W - i * 1.8 - (s ? 2 : 0), -T + .6)), at(0, -T - 2)), { hi: 0, line: i ? 0 : 1 }));
+  p.part(L.skin, poly(at(-1.8, -T + 1), at(2, -T + 1), [hd[0] + 2, hd[1] + 5], [hd[0] - 2, hd[1] + 5]), { hi: 0 });
+  if (L.gem && !u) { const b = at(s ? 1.6 : 0, -T + 1.6).map(Math.round); g.save(); g.translate(...b); for (const [x, y] of [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]) g.dot(x, y, L.trim); g.dot(0, 0, L.gem); g.restore(); }
+  const scarf = () => { if (!L.scarf) return; p.part(L.scarf, poly([sh[0] - 5.6, sh[1] - 2], [sh[0] - 5, sh[1] - 5, sh[0] + 1, sh[1] - 4], [sh[0] + 5.6, sh[1] - 4.6, sh[0] + 6, sh[1] - 1], [sh[0] + 5, sh[1] + 3, sh[0] + 1, sh[1] + 2.6], [sh[0] - 5, sh[1] + 3, sh[0] - 5.6, sh[1] - 2])); if (v === 'd') p.part(L.scarf, poly([sh[0] + 2, sh[1] + 1], [sh[0] + 5.4, sh[1] + 1], [sh[0] + 6 + o.wave * .6, sh[1] + 15], [sh[0] + 2.4 + o.wave * .6, sh[1] + 16])); if (u) tail(L.scarf, sh[0] + 3, sh[1] + 1, -6, 4, 16 + o.wave); };
+  if (!u) scarf(); head(() => { if (L.style === 'jackal') jackal(p, L, v, o); else if (L.style === 'wrap') bandaged(p, L, v, o); else if (u) { p.part(L.skin, ell(0, 0, 11, 12), { hi: 0 }); hairFront(p, L, v, o); hairBack(p, L, v, o); } else { face(p, L, v, o); if (s && L.style !== 'egypt') p.part(L.skin, ell(-4.6, 1.4, 2.4, 3.4, -.2), { hi: 0, edge: 1 }); hairFront(p, L, v, o); } crown(p, L, v, o); }); if (u) scarf();
+  if (s) arm(-1.6, o.rx, o.ry, 0, 1, hasW); else if (!u) { arm(7.6 * W, o.lx * .5, o.ly, 0, -1); arm(-7.6 * W, -o.rx * .5, o.ry, 0, 1, hasW); }
   g.restore();
 }
 
@@ -199,16 +199,15 @@ function walk(v, i, run) {
   const R = run ? 1.75 : 1, foot = p => [c(p) * 10 * R + (run ? -1 : 0), -Math.max(0, s(p)) * (run ? 12 : 6), Math.max(0, s(p)) * (run ? .9 : .45)], A = foot(-f), B = foot(-f + P);
   return { hy: (run ? 3 : 1) - Math.abs(s(f)) * (run ? 4 : 2), hx: run ? 2 : 0, ax: A[0], ay: A[1], toe: A[2], bx: B[0], by: B[1], toeb: B[2], lean: run ? .34 : .06, head: run ? -.12 : 0, rx: run ? -11 + c(f) * 4 : -c(f) * 8 + 1, ry: run ? 9 : 16, lx: c(f) * 8 * R + 2, ly: run ? 11 : 16, wave: s(f * 2) * (run ? 3 : 1.6) - (run ? 2 : 0), sk: run ? 5 : 1.4 + s(f), ang: run ? 1 : 0, w: run ? 2.75 + s(f * 2) * .06 : null };
 }
-export const FW = 196, FH = 132, FX = 74, FY = 122, RES = 2;
-const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+export const FW = 210, FH = 142, FX = 86, FY = 130, PXW = .0226;
 export function personCanvas(id, k) {
-  const c = canvas(FW * RES, FH * RES), g = c.getContext('2d'); g.scale(RES, RES); g.translate(FX, FY); let m, v = 's', o;
+  const g = new Px(FW, FH); g.translate(FX, FY); let m, v = 's', o;
   if (m = /^([dus])_(\d)$/.exec(k)) { v = m[1]; const t = Math.sin(m[2] / 4 * TAU); o = { hy: .5 + t * .7, wave: t * 1.2, ax: v === 's' ? 4 : 0, bx: v === 's' ? -3.4 : 0, rx: v === 's' ? 1 : 5, lx: v === 's' ? 4 : 5, ry: 17 + t * .6, ly: 17 + t * .6, sk: t * .4 }; }
   else if (m = /^([dus])\.(\d)$/.exec(k)) { v = m[1]; o = walk(v, +m[2]); } else if (m = /^run(\d)$/.exec(k)) o = walk('s', +m[1], 1);
   else if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) o = mix(POSES[m[1]], POSES[m[2]], m[3] / 4); else o = POSES[k] || POSES.idle;
-  drawPerson(g, id, v, o); return c;
+  drawPerson(g, id, v, o); return g.canvas();
 }
-export function portrait(id, size) { const c = canvas(size, size), g = c.getContext('2d'), L = LOOKS[id], k = size / 46; g.scale(k, k); if (L.style === 'jackal') g.scale(.84, .84); g.translate(L.style === 'jackal' ? 22 : 21, 84 * (L.size || 1) + (L.old ? 0 : 3) + (L.style === 'bun' ? -5 : L.style === 'jackal' ? 6 : 0)); drawPerson(g, id, 's', { ax: 4, bx: -3 }); return c; }
+export function portrait(id) { const g = new Px(34, 34), L = LOOKS[id]; g.translate(16, 20 + (L.acc === 'sun' ? 6 : L.acc === 'horn' ? 4 : L.style === 'jackal' ? 4 : L.style === 'mess' ? 3 : 0) + (36 + 21) * (L.size || 1) + (L.old ? -2 : 0) + 8); if (L.style === 'jackal') g.translate(-4, 0); drawPerson(g, id, 's', { ax: 4, bx: -3 }); return g.canvas(); }
 
 /* ---------- criaturas (olham para a esquerda) ---------- */
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -287,4 +286,9 @@ MON.apofis = function (p, k, t) { // serpente do caos
 /** inimigos humanoides reaproveitam o esqueleto dos heróis, espelhado */
 const HUM = { draugr: 1, mumia: 1 }, HP = { w: 'w1', s: 's1', h: 'hurt' };
 export const MSIZE = { draugr: [FW, FH, FW - FX, FY], mumia: [FW, FH, FW - FX, FY], escaravelho: [112, 84, 58, 76], jotun: [310, 250, 172, 240], apofis: [320, 270, 150, 256], gotejo: [112, 96, 50, 88], pinca: [168, 112, 92, 104], lume: [112, 124, 56, 116], guardiao: [300, 240, 160, 230] };
-export function monCanvas(id, k) { const [w, h, x, y] = MSIZE[id], c = canvas(w * RES, h * RES), g = c.getContext('2d'); g.scale(RES, RES); g.translate(x, y); if (HUM[id]) { g.scale(-1, 1); const q = /^i(\d)$/.exec(k), t = q ? Math.sin(q[1] / 6 * TAU) : 0; drawPerson(g, id, 's', q ? { ...POSES.idle, hy: 3 + t, lean: .16, ry: 9 + t, wave: t * 2, ...(id === 'mumia' ? { rx: 17, ry: 0 + t, lx: 16, ly: 2 - t } : {}) } : POSES[HP[k]]); return c; } const m = /^i(\d)$/.exec(k); MON[id](new Pen(g), m ? 'i' : k, m ? Math.sin(m[1] / 6 * TAU) : .4); return c; }
+/** tamanho de uma unidade do desenho no mundo; o pixel final é sempre PXW */
+export const MPX = { gotejo: .0205, pinca: .0195, lume: .0175, guardiao: .0185, draugr: .0235, mumia: .0226, escaravelho: .021, jotun: .0185, apofis: .0185 };
+export function monCanvas(id, k) {
+  const [w, h, x, y] = MSIZE[id], q = HUM[id] ? 1 : MPX[id] / PXW, g = new Px(Math.round(w * q), Math.round(h * q)), m = /^i(\d)$/.exec(k), t = m ? Math.sin(m[1] / 6 * TAU) : 0; g.translate(Math.round(x * q), Math.round(y * q)); g.scale(q, q);
+  if (HUM[id]) { g.scale(-1, 1); drawPerson(g, id, 's', m ? { ...POSES.idle, hy: 3 + t, lean: .16, ry: 9 + t, wave: t * 2, ...(id === 'mumia' ? { rx: 17, ry: t, lx: 16, ly: 2 - t } : {}) } : POSES[HP[k]]); } else MON[id](new Pen(g), m ? 'i' : k, m ? t : .4); return g.canvas();
+}

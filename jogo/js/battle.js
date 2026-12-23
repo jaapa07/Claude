@@ -34,13 +34,13 @@ export class Battle {
     Object.assign(this, { party, items, hud, calm, boss, onEnd, bless: bless || {} }); this.scene = arena(theme);
     this.cam = new THREE.PerspectiveCamera(30, 1, .1, 80); this.units = []; this.shots = []; this.fx = []; this.stop = 0; this.shake = 0; this.combo = 0; this.comboT = 0; this.best = 0; this.T = 0; this.intro = 1.1; this.over = 0; this.zones = [];
     const team = [lead, ...IDS.filter(q => q !== lead)].filter(q => party[q]?.on), k = [1, 1, 1, 1.4, 1.75][team.length], tint = { norte: '#e9f0ff', santuario: '#d3e4ff', sol: '#fff2dc' }[theme];
-    team.forEach((id, i) => { const p = party[id], s = stats(id, p.lv), back = id === 'iara'; this.add({ id, team: 0, name: NAMES[id], spr: makeSprite(personFrames(id), 'idle', { tint }), x: back ? -6.4 : -2.9 - i * 1.15, z: [.3, -.35, .75, -.8][i], face: 1, max: s.hp, hp: Math.max(p.hp, 1), maxTp: s.tp, tp: p.tp, sp: 100, atk: s.atk, def: s.def, h: 1.6, rch: { sigrun: .6, anubis: .15 }[id] || 0, cd: .8 + i * .4 }); });
+    team.forEach((id, i) => { const p = party[id], s = stats(id, p.lv), back = id === 'iara'; this.add({ id, team: 0, name: NAMES[id], spr: makeSprite(personFrames(id), 'idle', { tint }), x: back ? -6.4 : -2.9 - i * 1.15, z: [.3, -.35, .75, -.8][i], face: 1, max: s.hp, hp: Math.max(p.hp, 1), maxTp: s.tp, tp: p.tp, sp: 100, atk: s.atk, def: s.def, h: 1.85, rch: { sigrun: .6, anubis: .15 }[id] || 0, cd: .8 + i * .4 }); });
     foes.forEach((id, i) => { const m = MONS[id]; this.add({ id, team: 1, m, name: m.name, spr: makeSprite(monFrames(id), 'i0', { tint }), x: 3 + i * 1.8, z: -.2 - i * .3 + (i % 2) * .7, face: -1, max: m.hp * k, hp: m.hp * k, atk: m.atk, def: m.def, h: m.h, fly: m.fly || 0, cd: .7 + i * .7 }); });
     this.hero = this.units[0]; this.camX = 0; hud.start(this);
   }
   add(u) {
     u.fly ||= 0; Object.assign(u, { y: 0, vx: 0, vy: 0, st: 'idle', act: null, t: 0, hurt: 0, inv: 0, chain: 0, flash: 0, bob: Math.random() * 6 }); u.r = u.m?.boss ? 1.3 : .5;
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(u.r * 1.15, 18).rotateX(-Math.PI / 2 + .5), new THREE.MeshBasicMaterial({ color: '#0a1530', transparent: true, opacity: .26, depthWrite: false })); u.shadow = sh; u.spr.renderOrder = 5 + u.z; this.scene.add(u.spr, sh); this.units.push(u);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(u.r * 1.15, 18).rotateX(-Math.PI / 2 + .5), new THREE.MeshBasicMaterial({ color: '#0a1530', transparent: true, opacity: .26, depthWrite: false })); u.shadow = sh; u.spr.renderOrder = 5 + u.z; u.spr.scale.y = 1; this.scene.add(u.spr, sh); this.units.push(u);
   }
   foes() { return this.units.filter(u => u.team && !u.dead); }
   near(u, team = 1 - u.team) { let b = null; for (const q of this.units) if (q.team === team && !q.dead && (!b || Math.abs(q.x - u.x) < Math.abs(b.x - u.x))) b = q; return b; }
@@ -143,7 +143,7 @@ export class Battle {
       const s = u.spr; u.bob += dt; let k; const w = 2 + Math.sin(u.bob * 4.2) * 2, n = Math.round(w), i = (u.bob * 7 | 0) % 6;
       if (!u.team) { if (u.dead) k = 'dead'; else if (this.over && this.win && this.endT > .3) k = 'win'; else if (u.act) k = key(u.act.f, u.t); else if (u.hurt > 0) k = 'hurt'; else if (u.guard) k = 'guard'; else if (u.cast) k = (u.bob * 5 | 0) % 2 ? 'cast' : 'castB'; else if (u.y > .05) k = u.vy > 0 ? 'jump' : 'fall'; else if (Math.abs(u.vx) > .5) k = 'run' + (u.bob * 13 | 0) % 8; else k = n === 0 ? 'idle' : n === 4 ? 'idleB' : 'idle>idleB:' + n; }
       else { const b = u.pose === 'b' ? '2' : ''; k = u.dead || u.hurt > 0 ? 'h' : u.act ? (u.act.fired ? 's' : 'w') + (u.m.boss ? b : '') : 'i' + i; }
-      s.setFrame(k); s.scale.x = u.team ? -u.face : u.face; s.position.set(u.x, u.y + u.fly + (u.fly ? Math.sin(u.bob * 2) * .12 : 0), u.z); const c = u.flash > 0 ? 4 : u.team && u.act && !u.act.fired && (u.t * 14 | 0) % 2 ? 1.7 : 1; u.ice = Math.max(0, (u.ice || 0) - dt); s.material.color.copy(s.userData.tint).multiplyScalar(c); if (u.ice) s.material.color.multiply(ICE);
+      s.setFrame(k); s.scale.x = u.team ? -u.face : u.face; s.position.set(u.x, u.y + u.fly + (u.fly ? Math.sin(u.bob * 2) * .12 : 0), u.z); const c = u.flash > 0 ? 2.3 : u.team && u.act && !u.act.fired && (u.t * 14 | 0) % 2 ? 1.7 : 1; u.ice = Math.max(0, (u.ice || 0) - dt); s.material.color.copy(s.userData.tint).multiplyScalar(c); if (u.ice) s.material.color.multiply(ICE);
       if (u.team && u.dead) { s.material.alphaTest = .02; s.castShadow = false; s.material.opacity = Math.max(0, (s.material.opacity || 0) - dt * 1.8); u.shadow.visible = false; } u.shadow.position.set(u.x, .02, u.z - .05); u.shadow.scale.setScalar(Math.max(.4, 1 - u.y * .12)); s.visible = !(u.inv > 0 && !u.team && !u.dead && (this.T * 18 | 0) % 2);
     }
     this.shake = Math.max(0, this.shake - dt); this.hud.update(this, dt);
