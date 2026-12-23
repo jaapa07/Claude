@@ -13,12 +13,18 @@ Os vídeos prontos ficam em `videos/<serie>/ep1..3.mp4`; os textos de postagem, 
 
 Receita de cada episódio: gancho com um som engraçado, título, lista de absurdos, dupla com um plano, um momento em que a criança participa (contar, gritar, bater o dedinho) e "Continua..." no suspense (parte 3: "Fim!").
 
+Vozes: a narração é clonada de uma gravação com o Chatterbox Multilingual pt-BR (Resemble AI, licença MIT); os personagens usam o Kokoro.
+A legenda mostra uma frase curta por vez, com a palavra falada em amarelo. A gravação e as falas geradas não vão para o repositório.
+
 ## Como refazer
 
 ```bash
 pip install kokoro-onnx soundfile scipy        # os modelos do Kokoro vão em ../engine/models
 python3 motor/voz.py series/1-sol.js 1,2,3     # vozes e tempos (guarda cada fala pronta)
 python3 motor/som.py 1-sol 1,2,3               # música e efeitos, feitos em código
+# narração clonada (antes do voz.py), num Python 3.11 com chatterbox-tts:
+#   python motor/clone.py amostra.wav MODELOS pedidos.json clone      # gera as tomadas
+#   python3 motor/confere.py pedidos.json clone refazer.json          # escolhe a melhor de cada fala (build/clone/ok)
 node motor/render.js 1-sol 1 --at cenas /tmp/quadros   # quadros de conferência
 motor/faz.sh 1-sol 1                           # desenha e gera videos/1-sol/ep1.mp4
 ```

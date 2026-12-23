@@ -54,11 +54,19 @@ def sintetiza(txt, voz, p, vel):
     n = 240; a[:n] *= np.linspace(0, 1, n); a[-n:] *= np.linspace(1, 0, n)
     v = a[np.abs(a) > .02]; return a * (.13 / (np.sqrt(np.mean(v ** 2)) + 1e-9))
 
-def clonada(txt):
+def clonada(txt, ref):
     """narração clonada (clone.py + confere.py): build/clone/ok/<id>.wav, se existir"""
     import hashlib, soundfile as sf; f = os.path.join(R, "build", "clone", "ok", hashlib.md5(txt.encode()).hexdigest()[:12] + ".wav")
     if not os.path.exists(f): return None
     a, _ = sf.read(f); on = np.where(np.abs(a) > .02 * np.abs(a).max())[0]; a = a[max(0, on[0] - 480):on[-1] + 1900].copy()
+    h = 240; q = np.sqrt((a[:len(a) // h * h].reshape(-1, h) ** 2).mean(1)) < .012; fica = np.ones(len(a), bool); i = 0
+    while i < len(q):                                  # pausa no meio da frase: no máximo 0,45 s
+        j = i
+        while j < len(q) and q[j]: j += 1
+        if j - i > 45: fica[(i + 22) * h:(j - 23) * h] = False
+        i = max(j, i + 1)
+    a = a[fica]; f = min(1.22, len(a) / SR / ref / 1.22)   # fala arrastada: acelera até 22 % sem mudar o tom
+    if f > 1.03: a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"rubberband=tempo={f:.3f}", "-f", "f32le", "-"], input=a.astype("float32").tobytes(), capture_output=True, check=True).stdout, "float32").astype(float).copy()
     n = 240; a[:n] *= np.linspace(0, 1, n); a[-n:] *= np.linspace(1, 0, n)
     v = a[np.abs(a) > .02]; return a * (.13 / (np.sqrt(np.mean(v ** 2)) + 1e-9))
 
@@ -115,7 +123,7 @@ def main(js, n):
                 for k, v in enumerate(vs): a[k * 300:k * 300 + len(v)] += v * .62
             else: a = fala(tx, *V[q], o.get("sp", .95 if q == "N" else .97))
             ref[i, j] = len(a) / SR                    # as cenas foram marcadas no ritmo do Kokoro: o tocador converte (ver warp em cenario.js)
-            if q == "N" and (c_ := clonada(tx)) is not None: a = c_
+            if q == "N" and (c_ := clonada(tx, ref[i, j])) is not None: a = c_
             audio[i, j] = a; tempos[i, j] = palavras(a, tx, l[1])
     folga = 1.0                                        # estica só as pausas até o episódio passar de 64 s
     for _ in range(12):
