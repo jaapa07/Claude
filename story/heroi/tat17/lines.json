@@ -55,7 +55,7 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Ele já foi um rabisco sem futuro. Hoje, ele cobra para dizer que você também é.",
+   "text": "Ele já foi um rabisco sem futuro. Hoje, ele cobra caro para dizer que o rabisco é você.",
    "key": {
     "você": "yellow"
    },
@@ -64,7 +64,7 @@
     "futuro",
     "cobra"
    ],
-   "say": "Ele já foi um rabisco sem futuro. Hoje, ele cobra para dizer que você também é."
+   "say": "Ele já foi um rabisco sem futuro. Hoje, ele cobra caro para dizer que o rabisco é você."
   },
   {
    "voice": "rabisco",

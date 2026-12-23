@@ -525,7 +525,7 @@ narradora|E a sombra da Nina voltou. Com um leve cheiro de _plástico_.|sombra v
 vivi|Cancelamento *concluído*! Adeus, chefe!|cancelamento concluído adeus
 max|Eles cancelaram?! Ninguém cancela! Tragam o meu melhor *treinador*!|cancelaram ninguém melhor treinador
 narradora|O melhor treinador do mundo tinha dois palmos de altura… e era um _rabisco_.|melhor mundo altura rabisco||.7'''
-E[17]='''narradora|Ele já foi um rabisco sem futuro. Hoje, ele cobra para dizer que *você* também é.|rabisco futuro cobra
+E[17]='''narradora|Ele já foi um rabisco sem futuro. Hoje, ele cobra caro para dizer que o rabisco é *você*.|rabisco futuro cobra
 rabisco|Acorda, *campeão*! São quatro da manhã! O seu rival já até _chorou_ no banho!|acorda quatro manhã banho
 bento|Espera. O rabisco virou *guru*?|espera rabisco virou
 coruja|Quem sabe, faz. Quem não sabe, ensina. E quem não sabe ensinar… *grita*.|sabe ensina grita
