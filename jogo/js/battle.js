@@ -5,12 +5,12 @@ import { glow, slashT, TIME } from './art.js';
 import { arena } from './arena.js';
 import { MONS, ITEMS, NAMES } from './data.js';
 import { sfx } from './audio.js';
+import { EQ, bonus } from './equipo.js';
 
 export const IDS = ['teo', 'iara', 'sigrun', 'anubis'];
 const ST = { teo: [420, 46, 50, 6, 34, 5, 10, 2], iara: [300, 34, 80, 9, 30, 5, 7, 1.6], sigrun: [380, 42, 56, 7, 33, 5, 9, 1.8], anubis: [440, 44, 54, 6, 35, 5.2, 11, 2] };
-/** p: ficha do herói, com os reforços da forja */
-export const stats = (who, lv, p) => { const s = ST[who]; return { hp: s[0] + lv * s[1], tp: s[2] + lv * s[3], atk: s[4] + lv * s[5] + (p?.arma || 0) * 4, def: s[6] + lv * s[7] + (p?.malha || 0) * 2.5 }; };
-export const FORJA = { teo: ['Espada', 'Manto'], iara: ['Cajado', 'Vestes'], sigrun: ['Lança', 'Couraça'], anubis: ['Foice', 'Peitoral'] }, MAXFORJA = 5, custoForja = n => [120, 240, 420, 680, 1000][n];
+/** p: ficha do herói, com o que ele está usando */
+export const stats = (who, lv, p) => { const s = ST[who], b = bonus(p); return { hp: s[0] + lv * s[1] + b.hp, tp: s[2] + lv * s[3] + b.tp, atk: s[4] + lv * s[5] + b.atk, def: s[6] + lv * s[7] + b.def }; };
 /** tranquilo, normal, difícil */
 export const DIF = [{ atk: .7, hp: .85, ganho: 1 }, { atk: 1, hp: 1, ganho: 1 }, { atk: 1.3, hp: 1.25, ganho: 1.25 }];
 const mv = (n, f, u, d) => ({ n: { act: 'lamina', tp: 7, key: 'Arte', ...n }, f: { act: 'raio', tp: 10, key: 'Frente + Arte', ...f }, u: { act: 'ascenso', tp: 10, key: 'Cima + Arte', ...u }, d: { act: 'farol', tp: 20, key: 'Baixo + Arte', lv: 3, ...d } });
@@ -56,7 +56,7 @@ export class Battle {
   foes() { return this.units.filter(u => u.team && !u.dead); }
   near(u, team = 1 - u.team) { let b = null; for (const q of this.units) if (q.team === team && !q.dead && (!b || Math.abs(q.x - u.x) < Math.abs(b.x - u.x))) b = q; return b; }
   allies() { return this.units.filter(u => !u.team && !u.dead); }
-  begin(u, k, art) { u.act = ACT[k]; u.art = art; u.tn = art?.c; u.lift = u.shotd = 0; u.ak = k; u.t = 0; u.done = 0; u.conn = 0; if (art) { sfx('art'); this.ring(u.x, u.y + .8, u.tn); } else sfx('swing'); }
+  begin(u, k, art) { u.act = ACT[k]; u.art = art; u.tn = art?.c || EQ[this.party[u.id]?.arma]?.c; u.lift = u.shotd = 0; u.ak = k; u.t = 0; u.done = 0; u.conn = 0; if (art) { sfx('art'); this.ring(u.x, u.y + .8, u.tn); } else sfx('swing'); }
   ring(x, y, color, s = 2.4) { const g = glow(color, s, .9); g.position.set(x, y, .8); this.scene.add(g); this.fx.push({ o: g, t: 0, d: .35, grow: 3 }); }
   slash(u, big) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.5 + u.rch * 1.4, 2.5), new THREE.MeshBasicMaterial({ map: slashT(), color: u.tn || '#ffffff', transparent: true, opacity: .95, depthWrite: false, side: 2, blending: THREE.AdditiveBlending })); m.position.set(u.x + u.face * 1.05, u.y + .95, .9); m.scale.set(u.face * (big ? 1.35 : 1), big ? 1.35 : 1, 1); m.rotation.z = u.face * (u.ak === 'a2' || u.ak === 'ascenso' ? .7 : u.ak === 'a3' || u.ak === 'raio' ? 0 : -.5); this.scene.add(m); this.fx.push({ o: m, t: 0, d: .16, grow: .6 }); }
   bolt(x, y = 0, color = '#bfeaff') { const p = [], n = 11; let X = 0; for (let i = 0; i <= n; i++) { p.push(X - .09, i * .85, 0, X + .09, i * .85, 0); X += (Math.random() - .5) * .8; } const id = []; for (let i = 0; i < n; i++) id.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(id); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(3), transparent: true, side: 2, depthWrite: false, fog: false })); m.position.set(x, y, .8); this.scene.add(m); this.fx.push({ o: m, t: 0, d: .28 }); this.ring(x, y + .5, color, 3); }

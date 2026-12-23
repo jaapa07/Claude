@@ -8,13 +8,15 @@ import { Battle, stats, ARTS, IDS } from './battle.js';
 import { MAPS, MONS, ITEMS, NAMES, TALK, goal, CLIMA } from './data.js';
 import { LOOKS, personArt, tela } from './chars.js';
 import * as snd from './audio.js';
-import { need, abas, aba, loja, vitoria, icone, hora, destino, vencidos, pagaCacas, GRANDES } from './menus.js';
-import { DIF, custoForja } from './battle.js';
+import { need, abas, aba, loja, vitoria, icone, hora, destino, vencidos, pagaCacas, metade } from './menus.js';
+import { DIF } from './battle.js';
+import { EQ, ESPACOS, peca, ganha, veste, tira, otimiza, converte, PREMIOS, efeito } from './equipo.js';
+import { ENFEITES } from './pecas-folha.js';
 import { temFera, corpoFera } from './feras.js';
 
 const $ = id => document.getElementById(id), KEY = 'mare-de-vidro-1', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
 document.body.classList.toggle('touch', touch);
-const fresh = () => ({ map: 'vila', x: 11.8, z: 8.5, gold: 60, items: { gelM: 3, gelL: 1, gelG: 0 }, flags: {}, braz: [], time: 0, vistos: {}, cacas: {}, dif: 1, party: { teo: { on: 1, lv: 1, xp: 0, hp: 466, tp: 56 }, iara: { on: 0, lv: 1, xp: 0, hp: 334, tp: 89 }, sigrun: { on: 0, lv: 1, xp: 0, hp: 422, tp: 63 }, anubis: { on: 0, lv: 1, xp: 0, hp: 484, tp: 60 } }, lead: 'teo' });
+const fresh = () => ({ map: 'vila', x: 11.8, z: 8.5, gold: 60, items: { gelM: 3, gelL: 1, gelG: 0 }, flags: {}, braz: [], time: 0, vistos: {}, cacas: {}, bolsa: {}, premiado: 1, dif: 1, party: { teo: { on: 1, lv: 1, xp: 0, hp: 466, tp: 56 }, iara: { on: 0, lv: 1, xp: 0, hp: 334, tp: 89 }, sigrun: { on: 0, lv: 1, xp: 0, hp: 422, tp: 63 }, anubis: { on: 0, lv: 1, xp: 0, hp: 484, tp: 60 } }, lead: 'teo' });
 const team = () => IDS.filter(k => S.party[k].on);
 let S = fresh(), mode = 'title', field, hero, mates = [], trail = [], battle, busy = false, clock = 0, safe = 0, camPos = new THREE.Vector3(), yaw = 0, first = true;
 
@@ -87,10 +89,10 @@ async function interact(o) {
     else if (o.id === 'loki') { if (!F.sigrun) talk('loki0'); else if (F.norte) talk('loki2'); else if (F.vento) talk('loki1'); else { await talk('lokiQ'); if (await ask('Loki pergunta', 'Quem entrou na festa de Thrym vestido de noiva?', ['Freyja', 'Thor', 'Odin']) === 1) { await talk('lokiOk'); unlock('vento'); } else talk('lokiNao'); } }
     else if (o.id === 'anubis') { await talk('anubis0'); for (const [t, a, ok] of HEART) if (await ask('A balança de Maat', t, a) !== ok) { snd.sfx('no'); return talk('anubisNao'); } await talk('anubisOk'); unlock('balanca'); recruit('anubis'); }
     else if (o.id === 'isis') { if (!F.isis) { await talk('isis0'); F.isis = 1; S.items.gelG++; snd.sfx('chest'); toast('Ísis deu 1 Gel dourado'); save(); } else talk(F.sol ? 'isis2' : 'isis1'); }
-    else if (o.id === 'zito') shop('Barraca do Zito', '“Gel fresquinho! E agora também tenho uma forja. Só não misture os dois.”'); else if (o.id === 'bastet') shop('Tenda de Bastet', '“Eu enfrentei Apófis com uma faca e nove vidas. Hoje vendo gel e afio lâminas. Miau.”'); else if (o.id === 'nino') talk(F.boss ? 'ninoFim' : 'nino'); else talk(o.id);
+    else if (o.id === 'zito') shop('Barraca do Zito', 'Armas forjadas, mantos encantados e gel fresquinho para sua jornada!', 520); else if (o.id === 'bastet') shop('Tenda de Bastet', 'Enfrentei Apófis com uma faca e nove vidas. As lâminas daqui são melhores.', 9999); else if (o.id === 'nino') talk(F.boss ? 'ninoFim' : 'nino'); else talk(o.id);
   }
   if (o.t === 'save') { for (const k of team()) { const s = stats(k, S.party[k].lv, S.party[k]); S.party[k].hp = s.hp; S.party[k].tp = s.tp; } snd.sfx('heal'); save(); toast('HP e TP recuperados. Progresso salvo.'); }
-  if (o.t === 'chest') { S.flags[o.key] = 1; const [id, n] = o.item; S.items[id] += n; snd.sfx('chest'); toast(`Você achou ${ITEMS[id].name} ×${n}`); let a = 0; field.anim.push(dt => { a = Math.min(1.9, a + dt * 5); o.mesh.userData.lid.rotation.x = -a; }); save(); }
+  if (o.t === 'chest') { S.flags[o.key] = 1; const [id, n] = o.item; if (EQ[id]) ganha(S, id); else S.items[id] += n; snd.sfx('chest'); toast(EQ[id] ? `Você achou ${EQ[id].nome}! Equipe em Menu, Grupo` : `Você achou ${ITEMS[id].name} ×${n}`); let a = 0; field.anim.push(dt => { a = Math.min(1.9, a + dt * 5); o.mesh.userData.lid.rotation.x = -a; }); save(); }
   if (o.t === 'sign') talk('placa');
   if (o.t === 'braz') { snd.sfx('fire'); S.braz.push(o.n); if (S.braz.some((n, i) => n !== i)) { busy = true; await wait(600); busy = false; S.braz = []; snd.sfx('no'); await talk('erro'); } else if (S.braz.length === 3) { unlock('portao'); await talk('abriu'); } hudField(); }
 }
@@ -135,13 +137,13 @@ async function endFight(b, e, before) {
   const G = DIF[S.dif].ganho, xp = Math.round(e.foes.reduce((a, f) => a + MONS[f].xp, 0) * G), gold = Math.round(e.foes.reduce((a, f) => a + MONS[f].gold, 0) * G), ups = {}, avisos = []; S.gold += gold;
   for (const f of e.foes) { if (!S.vistos[f]) avisos.push(`Nova ficha em Criaturas: ${MONS[f].name}.`); S.vistos[f] = (S.vistos[f] || 0) + 1; }
   for (const k of team()) { const p = S.party[k]; p.xp += xp; while (p.xp >= need(p.lv)) { p.xp -= need(p.lv); p.lv++; const s = stats(k, p.lv, p); p.hp = s.hp; p.tp = s.tp; ups[k] = `Subiu para o nível ${p.lv}!`; if (ARTS[k] && p.lv === 3) avisos.push(`${NAMES[k]} aprendeu ${ARTS[k].d.name}!`); } if (!ups[k]) p.tp = Math.min(stats(k, p.lv, p).tp, p.tp + 8); }
-  if (Math.random() < .35) { const id = Math.random() < .7 ? 'gelM' : 'gelL'; S.items[id]++; avisos.push(`Encontrou 1 ${ITEMS[id].name}.`); } if (e.gone) S.flags[e.gone] = 1; avisos.push(...pagaCacas(S)); if (e.fixo && vencidos(S) === 6) { S.gold += 3000; S.items.gelG += 5; avisos.push('Os seis grandes adversários caíram! Areluz te deve 3000 de ouro e 5 Géis dourados.'); }
+  if (Math.random() < .35) { const id = Math.random() < .7 ? 'gelM' : 'gelL'; S.items[id]++; avisos.push(`Encontrou 1 ${ITEMS[id].name}.`); } if (e.gone) S.flags[e.gone] = 1; if (e.fixo && PREMIOS[e.who]) { ganha(S, PREMIOS[e.who]); avisos.push(`Prêmio: ${EQ[PREMIOS[e.who]].nome} (${efeito(EQ[PREMIOS[e.who]])}). Está na sua bolsa.`); } avisos.push(...pagaCacas(S)); if (e.fixo && vencidos(S) === 6) { S.gold += 3000; S.items.gelG += 5; avisos.push('Os seis grandes adversários caíram! Areluz te deve 3000 de ouro e 5 Géis dourados.'); }
   panel('Vitória', vitoria({ S, team: team(), xp, gold, best: b.best, ups, avisos }), [['Continuar', async () => { shut(); await leaveFight(); field.scene.remove(e.spr); field.ents.splice(field.ents.indexOf(e), 1); await fade(false); if (e.boss) await talk({ norte: 'venceu_norte', sol: 'venceu_sol' }[e.gone] || 'venceu'); hudField(); save(); }]], null); if (Object.keys(ups).length) snd.sfx('chest');
 }
 
 // ---------- painéis ----------
-let closer = null;
-function panel(title, html, acts = [], onClose, tabs = '') { const p = $('panel'); p.hidden = false; p.classList.toggle('grande', !!tabs); $('ptabs').innerHTML = tabs; $('ptabs').hidden = !tabs; $('ptitle').textContent = title; $('pbody').innerHTML = html; enfeita($('pbody')); const a = $('pacts'); a.replaceChildren(...acts.map(([t, f, off]) => { const b = document.createElement('button'); b.textContent = t; b.disabled = !!off; b.onclick = () => { snd.sfx('ok'); f(); }; return b; })); closer = onClose; $('close').hidden = !onClose; if (!tabs) (a.firstChild || $('close')).focus({ preventScroll: true }); held.clear(); }
+let closer = null; for (const k in ENFEITES) document.documentElement.style.setProperty('--e-' + k, `url(${ENFEITES[k]})`);
+function panel(title, html, acts = [], onClose, tabs = '', op = {}) { const p = $('panel'); p.hidden = false; p.classList.toggle('grande', !!tabs || !!op.loja); p.classList.toggle('loja', !!op.loja); $('psub').textContent = op.fala || ''; $('emblema').className = op.loja ? 'bolsa' : ''; $('ptabs').innerHTML = tabs; $('ptabs').hidden = !tabs; $('ptitle').textContent = title; $('pbody').innerHTML = html; enfeita($('pbody')); const a = $('pacts'); a.replaceChildren(...acts.map(([t, f, off]) => { const b = document.createElement('button'); b.textContent = t; b.disabled = !!off; b.onclick = () => { snd.sfx('ok'); f(); }; return b; })); closer = onClose; $('close').hidden = !onClose; if (!tabs && !op.loja) (a.firstChild || $('close')).focus({ preventScroll: true }); held.clear(); }
 function shut() { $('panel').hidden = true; for (const k in hits) hits[k] = 0; closer = null; document.activeElement?.blur(); }
 $('close').onclick = () => closer?.();
 const back = () => { shut(); mode = battle ? 'battle' : 'field'; };
@@ -155,26 +157,32 @@ const tela0 = { aba: 'grupo', quem: null, fera: null }; let agora = null;
 /** fora da luta: o item faria diferença? */
 const serve = id => { const i = ITEMS[id]; return battle ? battle.serve(id) : team().some(k => { const p = S.party[k], s = stats(k, p.lv, p); return (i.hp && p.hp < s.hp) || (i.tp && p.tp < s.tp); }); };
 function menu(a) {
+  if (mode !== 'menu') tela0.vaga = null;
   mode = 'menu'; agora = 'menu'; if (typeof a === 'string') tela0.aba = a; if (battle && !['itens', 'golpes', 'opcoes'].includes(tela0.aba)) tela0.aba = 'itens'; const t = team(); if (!t.includes(tela0.quem)) tela0.quem = battle ? battle.hero.id : S.lead;
-  const c = { S, team: t, aba: tela0.aba, quem: tela0.quem, fera: tela0.fera, luta: !!battle, itens: battle ? battle.items : S.items, serve, som: !snd.muted, touch };
+  const c = { S, team: t, aba: tela0.aba, quem: tela0.quem, fera: tela0.fera, vaga: tela0.vaga, luta: !!battle, itens: battle ? battle.items : S.items, serve, som: !snd.muted, touch };
   panel(battle ? 'Pausa' : 'Menu', aba(c), battle ? [['Voltar à luta', back], ...(!battle.over && (!battle.boss || battle.fuga) ? [['Fugir', () => { battle.flee(); back(); }]] : [])] : [], back, abas(c));
 }
-let venda = null; function shop(nome, fala) { venda = { nome, fala, sec: 'itens' }; verLoja(); }
-function verLoja() { mode = 'menu'; agora = 'loja'; panel(venda.nome, loja({ S, team: team(), ...venda }), [['Sair', back]], back); }
+let venda = null; function shop(nome, fala, teto) { venda = { nome, fala, teto, sec: 'itens' }; verLoja(); }
+function verLoja() { mode = 'menu'; agora = 'loja'; const f = ['arma', 'veste', 'escudo'].includes(venda.sec) && venda.teto < 999; panel(f ? 'Barraca do Ferreiro' : venda.nome, loja({ S, team: team(), ...venda }), [], back, '', { fala: venda.fala, loja: 1 }); }
+/** HP e TP não passam do máximo depois de trocar de peça */
+function ajusta() { for (const k of team()) { const p = S.party[k], s = stats(k, p.lv, p); p.hp = Math.min(p.hp, s.hp); p.tp = Math.min(p.tp, s.tp); } }
+const caixa = () => { const y = $('pbody').scrollTop; snd.sfx('chest'); save(); verLoja(); $('pbody').scrollTop = y; };
 const AC = {
-  aba(v) { tela0.fera = null; menu(v); $('pbody').scrollTop = 0; }, quem(v) { tela0.quem = v; menu(); }, fera(v) { tela0.fera = v; const y = $('pbody').scrollTop; menu(); $('pbody').scrollTop = y; },
+  aba(v) { tela0.fera = tela0.vaga = null; menu(v); $('pbody').scrollTop = 0; }, quem(v) { tela0.quem = v; menu(); }, fera(v) { tela0.fera = v; const y = $('pbody').scrollTop; menu(); $('pbody').scrollTop = y; },
   lider(v) { setLead(v); menu(); }, dif(v) { S.dif = +v; save(); menu(); }, som(v) { snd.mute(v === '0'); menu(); }, salvar() { save(); toast('Jogo salvo'); }, titulo() { save(); irTitulo(); },
   usar(v) { if (!serve(v)) return; if (battle) { battle.use(v); back(); return; } const i = ITEMS[v]; S.items[v]--; for (const k of team()) { const p = S.party[k], s = stats(k, p.lv, p); if (i.hp) p.hp = Math.min(s.hp, p.hp + s.hp * i.hp | 0); if (i.tp) p.tp = Math.min(s.tp, p.tp + s.tp * i.tp | 0); } snd.sfx('heal'); save(); menu(); },
-  sec(v) { venda.sec = v; verLoja(); }, comprar(v) { S.gold -= ITEMS[v].price; S.items[v]++; snd.sfx('chest'); save(); verLoja(); }, forjar(v) { const [k, t] = v.split(':'), p = S.party[k]; S.gold -= custoForja(p[t] || 0); p[t] = (p[t] || 0) + 1; snd.sfx('chest'); save(); verLoja(); },
+  sec(v) { venda.sec = v; venda.prova = null; verLoja(); $('pbody').scrollTop = 0; }, comprar(v) { S.gold -= ITEMS[v].price; S.items[v]++; caixa(); }, levar(v) { S.gold -= EQ[v].preco; ganha(S, v); if (EQ[v].quem) veste(S, EQ[v].quem, v); else venda.prova = v; caixa(); toast(EQ[v].quem ? `${NAMES[EQ[v].quem]} equipou ${EQ[v].nome}` : `${EQ[v].nome} é sua!`); },
+  testar(v) { if (EQ[v].quem) { veste(S, EQ[v].quem, v); caixa(); } else { venda.prova = v; verLoja(); } }, provar(v) { const [k, id] = v.split(':'); veste(S, k, id); venda.prova = null; ajusta(); caixa(); toast(`${NAMES[k]} equipou ${EQ[id].nome}`); }, vender(v) { S.gold += metade(v); if (!--S.bolsa[v]) delete S.bolsa[v]; caixa(); },
+  vaga(v) { tela0.vaga = v; menu(); $('pbody').scrollTop = 0; }, por(v) { const [k, , id] = v.split(':'); veste(S, k, id); tela0.vaga = null; ajusta(); snd.sfx('chest'); save(); menu(); }, tirar(v) { const [k, t] = v.split(':'); tira(S, k, t); ajusta(); save(); menu(); }, otimo() { otimiza(S, team()); ajusta(); snd.sfx('chest'); save(); menu(); toast('Todos com o melhor da bolsa'); },
 };
-$('panel').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const { a, v } = b.dataset; if (a !== 'usar' && a !== 'comprar' && a !== 'forjar') snd.sfx('ok'); AC[a](v); if (!$('panel').hidden) [...$('panel').querySelectorAll('[data-a]')].find(q => q.dataset.a === a && q.dataset.v === v && !q.disabled)?.focus({ preventScroll: true }); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const { a, v } = b.dataset; if (['aba', 'quem', 'fera', 'sec', 'vaga', 'dif', 'som', 'lider', 'testar'].includes(a)) snd.sfx('ok'); AC[a](v); if (!$('panel').hidden) [...$('panel').querySelectorAll('[data-a]')].find(q => q.dataset.a === a && q.dataset.v === v && !q.disabled)?.focus({ preventScroll: true }); });
 async function irTitulo() { shut(); mode = 'cut'; await fade(true); wipe(field.scene); hero = null; mates = []; S = { ...S, flags: { ...S.flags, fim: 1 } }; field = new Field('mundo', S); yaw = 0; document.body.classList.remove('playing'); $('goal').hidden = $('mini').hidden = dirMsg.hidden = true; snd.play(null); botoesTitulo(); $('title').hidden = false; mode = 'title'; await fade(false); }
 /** resumo do jogo salvo na tela de título */
 function botoesTitulo() { let d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch { } const ok = !!(d?.party && MAPS[d.map]); $('cont').hidden = !ok; $('resumo').textContent = ok ? `Jogo salvo: ${NAMES[d.lead || 'teo']}, nível ${d.party[d.lead || 'teo'].lv}, em ${MAPS[d.map].name}, ${hora(d.time || 0)} de jogo` : ''; $('new').textContent = 'Novo jogo'; delete $('new').dataset.certo; (ok ? $('cont') : $('new')).focus({ preventScroll: true }); }
 function ending() { mode = 'menu'; panel('As três centelhas', '<p>O farol voltou a girar sobre Areluz. Thor brinda no Norte, Rá navega em paz no Egito.</p><p>Mas, muito longe, um lobo levantou a cabeça e viu a luz.</p><p>Você pode continuar explorando.</p>', [['Continuar explorando', back]], back); }
 
 // ---------- início ----------
-function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.party && MAPS[d.map]) { const n = fresh(); S = { ...n, ...d, party: { ...n.party, ...d.party } }; return true; } } catch { } return false; }
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.party && MAPS[d.map]) { const n = fresh(); S = { ...n, premiado: 0, ...d, party: { ...n.party, ...d.party } }; const o = converte(S); if (o) setTimeout(() => toast(`A forja virou loja de equipamentos: ${o} de ouro devolvidos`), 1500); return true; } } catch { } return false; }
 async function begin(cont) { if (mode !== 'title') return; snd.start(); if (cont) load(); else S = fresh(); mode = 'cut'; await fade(true); $('title').hidden = true; document.body.classList.add('playing'); await enter(S.map, [S.x, S.z], true); if (!cont) talk('intro'); }
 $('new').onclick = () => { const b = $('new'); if (!$('cont').hidden && !b.dataset.certo) { b.dataset.certo = 1; b.textContent = 'Apagar o salvo e começar'; return; } begin(false); }; $('cont').onclick = () => begin(true); $('mbtn').onclick = () => { if (mode === 'field' || mode === 'battle') menu(); };
 const dirMsg = $('hint'), bA = document.querySelector('#pad .a'), botaoA = t => { if (bA.textContent !== t) { bA.textContent = t; bA.classList.toggle('longo', t.length > 1); } }; let last = performance.now();

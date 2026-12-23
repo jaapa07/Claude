@@ -1,6 +1,7 @@
 // Telas de menu: cada função devolve o HTML de uma aba; main.js cuida dos cliques (data-a) e desenha os retratos (data-cara, data-fera).
 import { MONS, ITEMS, NAMES, MAPS, BANDOS } from './data.js';
-import { ARTS, stats, FORJA, custoForja, MAXFORJA } from './battle.js';
+import { ARTS, stats } from './battle.js';
+import { EQ, ESPACOS, peca, efeito, melhora, serveEm, bonus, PREMIOS } from './equipo.js';
 export const need = lv => 40 + lv * 45;
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC = {
@@ -27,6 +28,11 @@ const qtd = (id, n) => `${n} ${n > 1 ? ITEMS[id].name.replace('Gel', 'Géis').re
 /** paga as caçadas completas e devolve os avisos */
 export function pagaCacas(S) { const o = []; CACAS.forEach(([id, n, ouro, item, q], i) => { if (!S.cacas[i] && (S.vistos[id] || 0) >= n) { S.cacas[i] = 1; S.gold += ouro; S.items[item] += q; o.push(`Caçada completa: ${MONS[id].name}. Você ganhou ${ouro} de ouro e ${qtd(item, q)}.`); } }); return o; }
 
+/** diferença entre a peça e o que o herói usa agora */
+const dif = (p, id) => { const a = EQ[id], b = EQ[p[a.tipo]] || {}; return [['atk', 'Ataque'], ['def', 'Defesa'], ['hp', 'HP'], ['tp', 'TP']].map(([k, n]) => [n, a[k] - (b[k] || 0)]).filter(q => q[1]).map(([n, v]) => `<i class="${v > 0 ? 'mais' : 'menos'}">${n} ${v > 0 ? '▲' : '▼'}${Math.abs(v)}</i>`).join(' ') || '<i>Igual ao atual</i>'; };
+const linhaPeca = (id, sub, botao) => `<div class="linha item">${peca(id)}<div><b>${EQ[id].nome}</b><p>${efeito(EQ[id])}</p><p class="dif">${sub}</p></div>${botao}</div>`;
+const preco = n => `<span class="moeda"></span>${n}`;
+
 // ---------- abas ----------
 const ONDE = { praia: 'praia', campo: 'campo', neve: 'Fiorde de Eira e neve', areia: 'Vale do Sol e dunas', ruina: 'Santuário da Maré' };
 const ondeVive = id => GRANDES[id] || { jotun: 'Fiorde de Eira', apofis: 'Vale do Sol Poente', guardiao: 'Santuário da Maré' }[id] || Object.keys(BANDOS).filter(b => BANDOS[b].some(g => g.includes(id))).map(b => ONDE[b]).join(', ');
@@ -34,8 +40,10 @@ const tecla = (k, touch) => k.split(' + ').map(p => `<kbd>${{ Frente: '→', Cim
 const IARA = [['Estilhaço', 'Atira um cristal no inimigo mais perto e recupera um pouco de TP.', 0], ['Maré Mansa', 'Cura quem estiver com menos da metade do HP.', 12], ['Chuva de Brasas', 'Faz chover fogo em cima do inimigo.', 14]];
 export function abas(c) { return (c.luta ? ['itens', 'golpes', 'opcoes'] : ['grupo', 'itens', 'golpes', 'missoes', 'feras', 'opcoes']).map(k => `<button role="tab" aria-selected="${k === c.aba}" data-a="aba" data-v="${k}">${IC[k]}<span>${{ grupo: 'Grupo', itens: 'Itens', golpes: 'Golpes', missoes: 'Missões', feras: 'Criaturas', opcoes: 'Opções' }[k]}</span></button>`).join(''); }
 const T = {
-  grupo({ S, team }) {
-    return `<div class="faixa"><span><small>Ouro</small><b>${S.gold}</b></span><span><small>Tempo</small><b>${hora(S.time)}</b></span><span><small>Lugar</small><b>${MAPS[S.map].name}</b></span></div><div class="grade">` + team.map(k => { const p = S.party[k], s = stats(k, p.lv, p); return `<article class="heroi${k === S.lead ? ' lider' : ''}"><span class="foto" data-cara="${k}"></span><div><h3>${NAMES[k]} <small>nível ${p.lv}</small></h3>${barra('hp', p.hp, s.hp, 'HP')}${barra('tp', p.tp, s.tp, 'TP')}${barra('xp', p.xp, need(p.lv), 'EXP')}</div><p class="dados"><span>Ataque <b>${Math.round(s.atk)}</b></span><span>Defesa <b>${Math.round(s.def)}</b></span><span>${FORJA[k][0]} <b>+${p.arma || 0}</b></span><span>${FORJA[k][1]} <b>+${p.malha || 0}</b></span></p>${k === S.lead ? '<em>Você comanda</em>' : ARTS[k] ? `<button data-a="lider" data-v="${k}">Comandar</button>` : '<em>Luta sozinha</em>'}</article>`; }).join('') + '</div>';
+  grupo({ S, team, vaga }) {
+    if (vaga) { const [k, t] = vaga.split(':'), p = S.party[k], L = Object.keys(S.bolsa).filter(id => EQ[id].tipo === t && serveEm(k, id)).sort((a, b) => melhora(p, b) - melhora(p, a)); return `<div class="linha">${`<span class="mini cara" data-cara="${k}"></span>`}<div><b>${ESPACOS[t]} de ${NAMES[k]}</b><p>${p[t] ? `${EQ[p[t]].nome}: ${efeito(EQ[p[t]])}` : 'Nada equipado'}</p></div>${p[t] ? `<button data-a="tirar" data-v="${vaga}">Tirar</button>` : ''}</div>` + (L.map(id => linhaPeca(id, dif(p, id), `<button data-a="por" data-v="${vaga}:${id}">Usar</button>`)).join('') || `<p class="dica">Você não tem outra peça aqui. Zito e Bastet vendem, e alguns chefes entregam as melhores.</p>`) + '<div class="trio"><button data-a="vaga" data-v="">Voltar ao grupo</button></div>'; }
+    const melhor = team.some(k => Object.keys(S.bolsa).some(id => serveEm(k, id) && melhora(S.party[k], id) > 0));
+    return `<div class="faixa"><span><small>Ouro</small><b>${S.gold}</b></span><span><small>Tempo</small><b>${hora(S.time)}</b></span><span><small>Lugar</small><b>${MAPS[S.map].name}</b></span></div>${melhor ? '<div class="trio"><button class="forte" data-a="otimo">Equipar o melhor da bolsa</button></div>' : ''}<div class="grade">` + team.map(k => { const p = S.party[k], s = stats(k, p.lv, p); return `<article class="heroi${k === S.lead ? ' lider' : ''}"><span class="foto" data-cara="${k}"></span><div><h3>${NAMES[k]} <small>nível ${p.lv}</small></h3>${barra('hp', p.hp, s.hp, 'HP')}${barra('tp', p.tp, s.tp, 'TP')}${barra('xp', p.xp, need(p.lv), 'EXP')}<p class="dados"><span>Ataque <b>${Math.round(s.atk)}</b></span><span>Defesa <b>${Math.round(s.def)}</b></span></p></div><div class="vagas">${Object.keys(ESPACOS).map(t => `<button data-a="vaga" data-v="${k}:${t}" aria-label="${ESPACOS[t]}: ${p[t] ? EQ[p[t]].nome : 'vazio'}">${p[t] ? peca(p[t]) : '<span class="peca nada"></span>'}<small>${ESPACOS[t]}</small></button>`).join('')}</div>${k === S.lead ? '<em>Você comanda</em>' : ARTS[k] ? `<button data-a="lider" data-v="${k}">Comandar</button>` : '<em>Luta sozinha</em>'}</article>`; }).join('') + '</div>';
   },
   itens({ S, itens, serve }) {
     return `<p class="dica">Os géis valem para o grupo inteiro.</p>` + Object.entries(ITEMS).map(([id, i]) => { const n = itens[id], ok = n && serve(id); return `<div class="linha">${icone(id)}<div><b>${i.name} <small>×${n}</small></b><p>${i.desc}</p>${n && !ok ? '<p class="nota">O grupo não precisa disso agora.</p>' : ''}</div><button data-a="usar" data-v="${id}" ${ok ? '' : 'disabled'}>Usar</button></div>`; }).join('') + (itens.gelM + itens.gelL + itens.gelG ? '' : '<p class="dica">Acabou tudo. Zito, na vila, e Bastet, no deserto, vendem géis.</p>');
@@ -48,7 +56,7 @@ const T = {
     const f = S.flags, at = PASSOS.findIndex(([k]) => !f[k]), v = vencidos(S);
     return `<h3>História <small>${PASSOS.filter(([k]) => f[k]).length} de ${PASSOS.length}</small></h3><ol class="passos">${PASSOS.map(([k, t], i) => f[k] || i <= at || at < 0 ? `<li class="${f[k] ? 'feito' : i === at ? 'agora' : ''}">${t}</li>` : '').join('')}${at >= 0 && PASSOS.slice(at + 1).some(([k]) => !f[k]) ? '<li class="depois">A história continua…</li>' : ''}</ol>
 <h3>Caçadas do Seu Tonho <small>${CACAS.filter((_, i) => S.cacas[i]).length} de ${CACAS.length}</small></h3><p class="dica">Vença a quantidade pedida e a recompensa vem na hora.</p><div class="grade">${CACAS.map(([id, n, o, it, q], i) => { const c = Math.min(n, S.vistos[id] || 0); return `<div class="linha caca${S.cacas[i] ? ' feito' : ''}"><span class="mini" data-fera="${id}"></span><div><b>${MONS[id].name}</b><span class="bar xp"><i style="width:${c / n * 100}%"></i></span><p>${S.cacas[i] ? 'Recompensa recebida' : `${o} de ouro e ${qtd(it, q)}`}</p></div><strong>${c}/${n}</strong></div>`; }).join('')}</div>
-<h3>Grandes adversários <small>${v} de 6</small></h3><p class="dica">Chefes opcionais, espalhados pela ilha. Os pontos roxos do mapa mostram onde estão.</p><div class="grade">${Object.entries(GRANDES).map(([id, o]) => `<div class="linha caca${f['v_' + id] ? ' feito' : ''}"><span class="mini" data-fera="${id}"></span><div><b>${MONS[id].name}</b><p>${f['v_' + id] ? 'Vencido' : 'Está ' + o}</p></div></div>`).join('')}</div>`;
+<h3>Grandes adversários <small>${v} de 6</small></h3><p class="dica">Chefes opcionais, espalhados pela ilha. Os pontos roxos do mapa mostram onde estão.</p><div class="grade">${Object.entries(GRANDES).map(([id, o]) => `<div class="linha caca${f['v_' + id] ? ' feito' : ''}"><span class="mini" data-fera="${id}"></span><div><b>${MONS[id].name}</b><p>${f['v_' + id] ? 'Vencido' : 'Está ' + o}</p><p>Prêmio: ${EQ[PREMIOS[id]].nome}</p></div></div>`).join('')}</div>`;
   },
   feras({ S, fera }) {
     const ids = Object.keys(MONS), n = ids.filter(i => S.vistos[i]).length, m = MONS[fera];
@@ -61,10 +69,15 @@ const T = {
 export const aba = c => T[c.aba](c);
 
 // ---------- loja ----------
-export function loja({ S, team, sec, fala }) {
-  const L = sec === 'forja' ? team.flatMap(k => ['arma', 'malha'].map((t, i) => { const n = S.party[k][t] || 0, max = n >= MAXFORJA, c = custoForja(n); return `<div class="linha">${icone(t)}<div><b>${FORJA[k][i]} <small>de ${NAMES[k]}, +${n}</small></b><p>${max ? 'No máximo' : i ? 'Defesa +2,5' : 'Ataque +4'}</p></div><button data-a="forjar" data-v="${k}:${t}" ${max || S.gold < c ? 'disabled' : ''}>${max ? 'Pronto' : c + ' ouro'}</button></div>`; }))
-    : Object.entries(ITEMS).map(([id, i]) => `<div class="linha">${icone(id)}<div><b>${i.name} <small>×${S.items[id]}</small></b><p>${i.desc}</p></div><button data-a="comprar" data-v="${id}" ${S.gold < i.price ? 'disabled' : ''}>${i.price} ouro</button></div>`);
-  return `<p class="dica">${fala}</p><div class="faixa"><span><small>Seu ouro</small><b>${S.gold}</b></span></div><div class="trio"><button data-a="sec" data-v="itens" aria-pressed="${sec !== 'forja'}">Géis</button><button data-a="sec" data-v="forja" aria-pressed="${sec === 'forja'}">Forja</button></div>${L.join('')}`;
+export const SECOES = { itens: 'Géis', arma: 'Armas', veste: 'Vestes', escudo: 'Escudos', vender: 'Vender' };
+export const metade = id => (EQ[id].preco || 1600) / 2 | 0;
+export function loja({ S, team, sec, prova, teto }) {
+  let L;
+  if (prova) L = [`<div class="linha item">${peca(prova)}<div><b>${EQ[prova].nome}</b><p>${efeito(EQ[prova])}</p></div></div><h3>Quem vai usar?</h3>`, ...team.map(k => `<div class="linha"><span class="mini cara" data-cara="${k}"></span><div><b>${NAMES[k]}</b><p class="dif">${dif(S.party[k], prova)}</p></div><button data-a="provar" data-v="${k}:${prova}">Equipar</button></div>`), '<div class="trio"><button data-a="sec" data-v="' + EQ[prova].tipo + '">Guardar na bolsa</button></div>'];
+  else if (sec === 'itens') L = Object.entries(ITEMS).map(([id, i]) => `<div class="linha item">${icone(id)}<div><b>${i.name} <small>×${S.items[id]}</small></b><p>${i.desc}</p></div><button data-a="comprar" data-v="${id}" ${S.gold < i.price ? 'disabled' : ''}>${preco(i.price)}</button></div>`);
+  else if (sec === 'vender') L = Object.keys(S.bolsa).map(id => linhaPeca(id, `Na bolsa: ${S.bolsa[id]}`, `<button data-a="vender" data-v="${id}">${preco(metade(id))}</button>`));
+  else L = Object.values(EQ).filter(e => e.tipo === sec && e.preco && e.preco <= teto && (!e.quem || team.includes(e.quem))).sort((a, b) => a.preco - b.preco).map(e => { const usa = team.find(k => S.party[k][sec] === e.id), n = S.bolsa[e.id] || 0; return linhaPeca(e.id, (e.quem ? `${NAMES[e.quem]}: ` + (usa ? '<i>já está usando</i>' : dif(S.party[e.quem], e.id)) : [usa ? `${NAMES[usa]} usa` : '', n ? `${n} na bolsa` : ''].filter(Boolean).join(', ') || 'Todos podem usar'), n ? `<button class="usa" data-a="testar" data-v="${e.id}">Equipar</button>` : e.quem && usa ? '<button disabled>Em uso</button>' : `<button data-a="levar" data-v="${e.id}" ${S.gold < e.preco ? 'disabled' : ''}>${preco(e.preco)}</button>`); });
+  return `<div class="faixa ouro"><span><span class="moeda"></span><b>${S.gold}</b></span></div><div class="trio secoes">${Object.entries(SECOES).map(([k, n]) => `<button data-a="sec" data-v="${k}" aria-pressed="${sec === k}">${n}</button>`).join('')}</div>${L.join('') || `<p class="dica">${sec === 'vender' ? 'Nada na bolsa para vender.' : 'Nada disso por aqui.'}</p>`}`;
 }
 
 // ---------- fim da luta ----------
