@@ -17,6 +17,13 @@ function fonte(id, p) { const M = MONS[id], k = id + p; if (feito[k]) return fei
 const proprio = id => MONS[id]?.heroi || MONS[id]?.pinta;
 /** caixa do desenho parado e tamanho de um pixel no mundo */
 export const medida = id => { if (proprio(id)) { const f = fonte(id, 'i'); return [f.c.width, f.h, 0, 0, MONS[id].h / f.h, 1]; } const [, , w, h] = FERAS.q[arte(id)].i; return [w, h, 0, 0, MONS[id].h / h, 1]; };
+/** respiro e gingado são feitos na hora de mostrar: só muda o desenho quando muda a pose */
+export const uneFera = k => k[0] === 'i' ? 'i0' : k[0];
+/** jeito de se mexer parado: a = respiro, v = pressa, onda e vo = ondulação do corpo, asa = batida */
+const ONDA = { apofis: [.045, 2, 3.4], naga: [.04, 2.2, 3.4], fantasma: [.05, 2, 3], espectro: [.045, 1.8, 3], sombrio: [.02, 1.5, 3], planta: [.05, 1.9, 2], arvore: [.02, 1.2, 1.6], chama: [.03, 5, 3.4], olho: [.02, 2, 2], draco: [.02, 2.4, 3] };
+export function jeitoFera(id) { const q = arte(id), M = MONS[id] || {}, [onda, vo, dobra] = ONDA[q] || [M.boss ? .006 : .009, 1.5, 2.2]; return MOLE.has(q) ? { a: .05, v: 7.2, onda: Math.max(onda, .014), vo: 3.6, dobra } : { a: M.boss ? .017 : .02, v: M.boss ? 2.3 : 4.3, onda, vo, dobra, asa: M.fly ? 11 : 0, vidro: M.heroi ? 1 : 0 }; }
+/** solta as figuras pintadas pelo jogo de quem saiu de cena */
+export const esqueceFeras = ficam => { for (const k in feito) if (!ficam.some(f => f && k.startsWith(f))) delete feito[k]; };
 export function corpoFera(id, k) {
   if (k[0] === '@') { const q = corpoHeroi(MONS[id].heroi, k.slice(1), 0, 0), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = q.w; c.height = q.h; g.translate(q.w, 0); g.scale(-1, 1); g.drawImage(q.c, 0, 0); espelha(c); return { c, w: q.w, h: q.h, x: -(q.w + q.x), y: q.y }; } // herói do avesso em qualquer pose
   const P = proprio(id) && fonte(id, k[0]); if (!P) id = arte(id); const Q = P ? { i: 1, w: 1, s: 1, h: 1, x: 1 } : FERAS.q[id], m = /^i(\d)$/.exec(k), t = m ? Math.sin(m[1] / 6 * TAU) : 0, a = MOLE.has(id) ? .045 : .014, p = k[0], n = p === 'x' ? (Q.x ? 'x' : Q.h ? 'h' : 'i') : Q[p] ? p : 'i';

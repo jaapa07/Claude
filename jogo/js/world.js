@@ -1,6 +1,6 @@
 // Os dois tipos de cenário: diagonal (vilas e templos) e mapa-múndi 3D.
 import * as THREE from 'three';
-import { makeSprite, personFrames, monFrames } from './sprites.js';
+import { personFrames, monFrames } from './sprites.js';
 import { light } from './post.js';
 import { hash, vnoise, smooth, TIME, tabuas, brush, cobble, dune, snowT, dirt, groundM, terraM, rockT, slab, Foliage, treeAt, bush, leafBall, std, mesh, glow, rock, water, shoreTex, house, lighthouse, props, shaft, plasterT, woodT } from './art.js';
 import { ceu, CEUS } from './ceu.js';
@@ -9,9 +9,10 @@ import { estiloDe, pisoDe, parede, piso, fundo, abismo } from './temas.js';
 import { marcos, achados, passeio, gaivotas, golfinhos, borboletas, vagalumes, peixes, cardume } from './marcos.js';
 import { sorteia, MAPS, MONS } from './data.js';
 import { PESSOAS } from './pessoas.js';
+import { Ent } from './gente.js';
 import { cond } from './missoes.js';
 import { LUGARES } from './misterios.js';
-export { glow };
+export { glow, Ent };
 /** a sombra some aos poucos na beirada do mapa de sombras, sem deixar um risco no chão nem na montanha */
 THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/return shadow;(?=\s*}\s*vec2 cubeToUV)/, 'vec2 bS=abs(shadowCoord.xy-.5);return mix(shadow,1.,smoothstep(.4,.495,max(bS.x,bS.y)));');
 /** gente de passagem, que só aparece nos encontros do mapa */
@@ -50,12 +51,6 @@ const MAIS = { barca: [['proa', 12, .3, 0, 1, 0], ['proa', 12, 25.4, 0, 0, 0], [
 const serrania = (x, z) => { const a = x * .81 + z * .59 + vnoise(x * .16 + 3, z * .16) * 5, b = z * .81 - x * .59 + vnoise(x * .16, z * .16 + 7) * 5, r = (u, v) => 1 - Math.abs(vnoise(u, v) * 2 - 1), g = r(a * .19 + 5, b * .19) ** 1.7; return 2.8 + g * 6.6 + r(b * .43, a * .4 + 8) ** 1.4 * (1 + g * 2.4) + r(a * .95 + 2, b * .9) * (.4 + g * 1.1) + (vnoise(x * 2.1, z * 2.1) - .5) * .5; };
 const TERRA = { mundo: { r1: '#d6c3ac', r2: '#746a80' }, midgard: { way: '#e6dad2', a: '#ffffff', b: '#e6efff', r1: '#b4bfd8', r2: '#5a6894', neve: 2.7, claro: 1.16, campo: snowT }, kemet: { way: '#fff4d8', a: '#fffaf0', b: '#ffeacb', r1: '#efc08c', r2: '#a4645a', neve: 99, claro: 1.06, campo: dune, pal: { dune: '#f7dcae' } }, partido: { way: '#fff8ff', a: '#ffffff', b: '#e6dcff', r1: '#dce2ff', r2: '#7f7cd0', neve: 6.5, brilho: .3, claro: 1.14 } };
 const SEA = { boat: 0, drakkar: .35, floco: 0, ilhota: 0 };
-export class Ent {
-  constructor(o) { Object.assign(this, { x: 0, y: 0, z: 0, face: 'd', flip: 1, moving: false }, o); this.rel = Math.random() * 9; }
-  attachSprite(kind, frames, scale = 1, tint) { this.kind = kind; return this.spr = makeSprite(frames, kind === 'mon' ? 'i0' : 'd_0', { stretch: 1.1, scale, tint }); }
-  look(dx, dy) { if (Math.abs(dx) > Math.abs(dy) * .75) { this.face = 's'; this.flip = dx > 0 ? 1 : -1; } else this.face = dy > 0 ? 'u' : 'd'; }
-  sync(dt) { this.rel += dt; const s = this.spr; if (!s) return; s.position.set(this.x, this.y + (this.hop || 0), this.z); if (this.pose) { s.setFrame(this.pose); s.scale.x = this.kind === 'mon' ? -this.flip : this.face === 's' ? this.flip : 1; return; } if (this.kind === 'mon') { s.setFrame('i' + (this.rel * 7 | 0) % 6); s.scale.x = -this.flip; } else { s.setFrame(this.moving ? `${this.face}.${(this.rel * 11 | 0) % 8}` : `${this.face}_${(this.rel * 5 | 0) % 6}${this.face !== 'u' && (this.rel * 5 | 0) % 18 === 14 ? '~' : ''}`); s.scale.x = this.face === 's' ? this.flip : 1; } }
-}
 const YAW = Math.PI / 4, C3 = c => new THREE.Color(c);
 export class Field {
   constructor(id, state) {
