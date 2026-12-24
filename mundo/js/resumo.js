@@ -28,7 +28,7 @@ const doPasso = (c, p) => { let t = RESUMOS[c]; for (const k in MEIO[c]) if (p >
 const conta = (n, um, dois) => `${n} ${n === 1 ? um : dois}`;
 // o que mostrar para quem volta ao jogo: { titulo, texto, agora, rodape, quem }. `quem` é o id de um rosto (js/retratos.js)
 export function resumo(jogo) {
-  const C = jogo.camp, E = jogo.E, S = C?.on ? C.S : null, n = Object.keys(E.moinhos).length, nf = E.fitas.filter(Boolean).length, tf = jogo.fitas?.pts.length || 50, nl = Object.keys(E.lugares).length, tl = LUGARES.length, r = { agora: (jogo.objetivo?.() || []).filter(Boolean).join(': '), rodape: `${n} de 6 cata-ventos · ${nf} de ${tf} fitinhas · ${nl} de ${tl} lugares`, quem: 'teo' };
+  const C = jogo.camp, E = jogo.E, S = C?.on ? C.S : null, n = Object.keys(E.moinhos).length, nf = E.fitas.filter(Boolean).length, tf = jogo.fitas?.pts.length || 50, nl = Object.keys(E.lugares).length, tl = LUGARES.length, ob = (jogo.objetivo?.() || []).filter(Boolean), r = { agora: ob.join(ob[0]?.includes(':') ? '. ' : ': '), rodape: `${n} de 6 cata-ventos · ${nf} de ${tf} fitinhas · ${nl} de ${tl} lugares`, quem: 'teo' };
   if (S && !S.fim) return { ...r, titulo: `Capítulo ${S.c + 1}: ${C.caps[S.c].nome}`, texto: doPasso(S.c, S.p), quem: Object.keys(C.passoAtual?.com || {})[0] || ROSTO[S.c] || 'teo' };
   const falta = [[tf - nf, 'fitinha', 'fitinhas'], [tl - nl, 'lugar', 'lugares'], [6 - Object.keys(E.capi).length, 'família de capivaras', 'famílias de capivaras']].filter(q => q[0] > 0).map(q => conta(...q)), lista = falta.length > 1 ? `${falta.slice(0, -1).join(', ')} e ${falta.at(-1)}` : falta[0];
   if (S) return { ...r, titulo: 'Campanha completa', texto: `${RESUMOS[8]} ${lista ? `Ainda falta achar ${lista}.` : 'E você já conhece cada canto dela.'}` };

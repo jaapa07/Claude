@@ -92,7 +92,7 @@ export class Guia {
   }
 
   // ---------- "Até aqui": o fio da história para quem volta
-  abreVolta() { const r = resumo(this.j), e = this.eVolta, i = retrato(r.quem); e.innerHTML = `<b>Até aqui</b>${i ? `<img alt="" src="${i}">` : ''}<div><h2>${esc(r.titulo)}</h2><p>${esc(r.texto)}</p><p class="agora"><em>Agora</em> ${esc(r.agora)}</p><small><span>${esc(r.rodape).split(' · ').map(q => `<i>${q}</i>`).join(' ')}</span><span class="cont">${aparelho() === 'toque' ? 'Toque para fechar' : teclas('<kbd>E</kbd> fecha')}</span></small></div>`; e.hidden = false; this.tv = 18; const p = this.j.jog.pos; this.pv = { x: p.x, z: p.z }; }
+  abreVolta() { const r = resumo(this.j), e = this.eVolta, i = retrato(r.quem); e.innerHTML = `<b>Até aqui</b>${i ? `<img alt="" src="${i}">` : ''}<div><h2>${esc(r.titulo)}</h2><p>${esc(r.texto)}</p><p class="ja"><em>Agora</em> ${esc(r.agora)}</p><small><span>${esc(r.rodape).split(' · ').map(q => `<i>${q}</i>`).join(' ')}</span><span class="cont">${aparelho() === 'toque' ? 'Toque para fechar' : teclas('<kbd>E</kbd> fecha')}</span></small></div>`; e.hidden = false; this.tv = 18; const p = this.j.jog.pos; this.pv = { x: p.x, z: p.z }; }
   fechaVolta() { this.querVolta = false; if (this.eVolta && !this.eVolta.hidden) { this.eVolta.hidden = true; this.vez = 2; } }
   passoVolta(dt, E) { const j = this.j; if (this.querVolta && !j.preso && !j.cena_ && !j.ui.fl && !$('#cartao').classList.contains('on')) { this.querVolta = false; this.abreVolta(); return; } if (this.eVolta.hidden) return; for (const a of ['age', 'pulo', 'solta', 'clique']) if (E.foi(a)) { E.apertou.delete(a); this.tv = 0; } if ((this.tv -= dt) <= 0 || dist(this.pv, j.jog.pos) > 6 || j.preso) this.fechaVolta(); }
 

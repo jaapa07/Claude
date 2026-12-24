@@ -103,7 +103,7 @@ export class Campanha {
     this.j.contaEsperas(dt); if (this.j.esperaPipa && this.j.jog.modo === 'plana') { this.j.esperaPipa = 0; this.j.ui.dica(null); }
     if (!this.on) return; const j = this.j, q = this.passoAtual; if (!q) return; this.tm += dt; q.cada?.(dt); if (j.preso || j.cena_ || j.ui.fl || this.falando) return;
     if (q.auto && !this.S.d.auto) { if (this.tm < .5) return; this.S.d.auto = 1; this.falando = 1; j.preso = true; q.auto().finally(() => { this.falando = 0; }); return; }
-    if (q.abre && !this.S.d.abriu && this.tm > .7 && !['ar', 'plana', 'escala'].includes(j.jog.modo)) { this.S.d.abriu = 1; const p0 = j.preso; j.preso = true; j.jog.vel.set(0, 0, 0); this.falando = 1; q.abre().finally(() => { this.falando = 0; if (!j.ativ.lendo) j.preso = p0; j.salva(); }); return; } if (q.feito?.() && this.tm > .4) this.avanca();
+    if (q.abre && !this.S.d.abriu && this.tm > .7 && j.guia.eVolta.hidden && !j.guia.querVolta && !['ar', 'plana', 'escala'].includes(j.jog.modo)) { this.S.d.abriu = 1; const p0 = j.preso; j.preso = true; j.jog.vel.set(0, 0, 0); this.falando = 1; q.abre().finally(() => { this.falando = 0; if (!j.ativ.lendo) j.preso = p0; j.salva(); }); return; } if (q.feito?.() && this.tm > .4) this.avanca();
     // se a jangada ficou para trás, alguém a empurra de volta para a praia
     if (this.S.c === 7 && !j.barco.dentro && this.S.p >= 2 && this.S.p <= 4) { const B = j.barco, a = j.jog.pos, d = (x, z) => Math.hypot(a.x - x, a.z - z); if (d(B.pos.x, B.pos.z) > 170) { if (d(...this.praia) < 150) B.poe(...this.praia, 2.1); else if (d(LG.torto.x, LG.torto.z) < 100) { this.junto ||= j.fauna.raso(LG.torto.x - 42, LG.torto.z - 34, .9, 1.7); B.poe(...this.junto, -2.2); } } }
     // a calmaria segura a jangada antes da hora
