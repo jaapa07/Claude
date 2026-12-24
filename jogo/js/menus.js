@@ -1,5 +1,5 @@
 // Telas de menu: cada função devolve o HTML de uma aba; main.js cuida dos cliques (data-a) e desenha os retratos (data-cara, data-fera).
-import { MONS, ITEMS, NAMES, MAPS, BANDOS } from './data.js';
+import { MONS, ITEMS, CABE, NAMES, MAPS, BANDOS } from './data.js';
 import { ETAPAS, CAPITULOS, etapa } from './campanha.js';
 import { MISSOES, abertas, completas, feito, pronta, cond } from './missoes.js';
 import { CONVERSAS } from './falas.js';
@@ -98,14 +98,15 @@ export const aba = c => T[c.aba](c);
 
 // ---------- loja ----------
 export const SECOES = { itens: 'Géis', comida: 'Ingredientes', arma: 'Armas', veste: 'Vestes', escudo: 'Escudos', forjar: 'Reforçar', vender: 'Vender' };
-export const metade = id => (EQ[id].preco || 1600) / 2 | 0;
+/** quanto a loja paga: um terço do preço */
+export const revenda = id => (EQ[id].preco || 2400) / 3 | 0;
 export function loja({ S, team, sec, prova, teto, ref }) {
   let L;
   if (prova) L = [`<div class="linha item">${peca(prova)}<div><b>${EQ[prova].nome}</b><p>${efeito(EQ[prova])}</p></div></div><h3>Quem vai usar?</h3>`, ...team.map(k => `<div class="linha"><span class="mini cara" data-cara="${k}"></span><div><b>${NAMES[k]}</b><p class="dif">${dif(S.party[k], prova)}</p></div><button data-a="provar" data-v="${k}:${prova}">Equipar</button></div>`), '<div class="trio"><button data-a="sec" data-v="' + EQ[prova].tipo + '">Guardar na bolsa</button></div>'];
-  else if (sec === 'itens') L = Object.entries(ITEMS).map(([id, i]) => `<div class="linha item">${icone(id)}<div><b>${i.name} <small>×${S.items[id]}</small></b><p>${i.desc}</p></div><button data-a="comprar" data-v="${id}" ${S.gold < i.price ? 'disabled' : ''}>${preco(i.price)}</button></div>`);
+  else if (sec === 'itens') L = Object.entries(ITEMS).map(([id, i]) => `<div class="linha item">${icone(id)}<div><b>${i.name} <small>×${S.items[id]}</small></b><p>${i.desc}</p></div><button data-a="comprar" data-v="${id}" ${S.gold < i.price || S.items[id] >= CABE[id] ? 'disabled' : ''}>${S.items[id] >= CABE[id] ? 'Mochila cheia' : preco(i.price)}</button></div>`);
   else if (sec === 'comida') L = Object.entries(ING).map(([id, g]) => { const usa = Object.values(REC).filter(r => sabe(S, r.id) && r.ing.some(([k]) => k === id)).map(r => r.nome); return `<div class="linha item">${ingr(id)}<div><b>${g.nome} <small>×${S.ing[id] || 0}</small></b><p>${usa.length ? 'Vai em: ' + usa.join(', ') : 'Nenhuma receita sua usa isto ainda.'}</p></div><button data-a="ingred" data-v="${id}" ${S.gold < g.preco || (S.ing[id] || 0) >= 20 ? 'disabled' : ''}>${preco(g.preco)}</button></div>`; });
   else if (sec === 'forjar') { const usando = team.flatMap(k => Object.keys(ESPACOS).map(t => S.party[k][t]).filter(Boolean)), ids = [...new Set([...usando, ...Object.keys(S.bolsa)])], lim = Math.min(MAXREF, ref); L = [`<p class="dica">Vidro vivo: <b>${S.vidro}</b>. Aparece em baús, em lutas e como prêmio de missões. Cada reforço soma um quarto do valor da peça.${lim < MAXREF ? ` Aqui o limite é +${lim}.` : ''}</p>`, ...ids.map(id => { const n = refDe(id), c = custoRef(n), d = team.find(k => Object.keys(ESPACOS).some(t => S.party[k][t] === id)); return linhaPeca(id, d ? `${NAMES[d]} usa` : 'Na bolsa', n >= lim ? '<button disabled>Limite</button>' : `<button data-a="forjar" data-v="${id}" ${S.gold < c.ouro || S.vidro < c.vidro ? 'disabled' : ''}>${preco(c.ouro)} <small>+ ${c.vidro} vidro</small></button>`); })]; }
-  else if (sec === 'vender') L = Object.keys(S.bolsa).map(id => linhaPeca(id, `Na bolsa: ${S.bolsa[id]}`, `<button data-a="vender" data-v="${id}">${preco(metade(id))}</button>`));
+  else if (sec === 'vender') L = Object.keys(S.bolsa).map(id => linhaPeca(id, `Na bolsa: ${S.bolsa[id]}`, `<button data-a="vender" data-v="${id}">${preco(revenda(id))}</button>`));
   else L = Object.values(EQ).filter(e => e.tipo === sec && e.preco && e.preco <= teto && (!e.quem || team.includes(e.quem))).sort((a, b) => a.preco - b.preco).map(e => { const usa = team.find(k => S.party[k][sec] === e.id), n = S.bolsa[e.id] || 0; return linhaPeca(e.id, (e.quem ? `${NAMES[e.quem]}: ` + (usa ? '<i>já está usando</i>' : dif(S.party[e.quem], e.id)) : [usa ? `${NAMES[usa]} usa` : '', n ? `${n} na bolsa` : ''].filter(Boolean).join(', ') || 'Todos podem usar'), n ? `<button class="usa" data-a="testar" data-v="${e.id}">Equipar</button>` : e.quem && usa ? '<button disabled>Em uso</button>' : `<button data-a="levar" data-v="${e.id}" ${S.gold < e.preco ? 'disabled' : ''}>${preco(e.preco)}</button>`); });
   return `<div class="faixa ouro"><span><span class="moeda"></span><b>${S.gold}</b></span></div><div class="trio secoes">${Object.entries(SECOES).filter(([k]) => k !== 'forjar' || ref).map(([k, n]) => `<button data-a="sec" data-v="${k}" aria-pressed="${sec === k}">${n}</button>`).join('')}</div>${L.join('') || `<p class="dica">${sec === 'vender' ? 'Nada na bolsa para vender.' : 'Nada disso por aqui.'}</p>`}`;
 }

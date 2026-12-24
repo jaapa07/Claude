@@ -5,14 +5,14 @@ import { folha, ilustrado, corpo, razao } from './estampas.js';
 import { Post, HERO } from './post.js';
 import { Field, Ent } from './world.js';
 import { Battle, stats, ARTS, ARTS2, IDS, escala } from './battle.js';
-import { MAPS, MONS, ITEMS, NAMES, TALK, CLIMA, BANDOS, sorteia } from './data.js';
+import { MAPS, MONS, ITEMS, CABE, NAMES, TALK, CLIMA, BANDOS, sorteia } from './data.js';
 import { ETAPAS, CAPITULOS, etapa, rumo, PORTOS, DEPOIS, ANTES, CHEGADAS, CENAS, ALVO, DONO, objetivoDe } from './campanha.js';
 import { LUGARES, ANOTA, CASOS, ENCONTROS, DEIXA, tem, podeDeduzir, resolvido } from './misterios.js';
 import { MISSOES, daPessoa, aceita, abertas, completas, papo, cond, CHARADAS } from './missoes.js';
 import { CONVERSAS } from './falas.js';
 import { personArt, tela } from './chars.js';
 import * as snd from './audio.js';
-import { need, abas, aba, loja, vitoria, icone, hora, vencidos, pagaCacas, metade } from './menus.js';
+import { need, abas, aba, loja, vitoria, icone, hora, vencidos, pagaCacas, revenda } from './menus.js';
 import { DIF } from './battle.js';
 import { EQ, ESPACOS, peca, ganha, veste, tira, otimiza, converte, PREMIOS, efeito, usaRef, custoRef, nomeDe } from './equipo.js';
 import { ENFEITES } from './pecas-folha.js';
@@ -198,7 +198,7 @@ async function agir(o) {
     else if (o.id === 'loki') { if (!F.sigrun) talk('loki0'); else if (F.norte) talk('loki2'); else if (F.vento) talk('loki1'); else { await talk('lokiQ'); if (await ask('Loki pergunta', 'Quem entrou na festa de Thrym vestido de noiva?', ['Freyja', 'Thor', 'Odin']) === 1) { await talk('lokiOk'); unlock('vento'); } else talk('lokiNao'); } }
     else if (o.id === 'anubis') { await talk('anubis0'); for (const [t, a, ok] of HEART) if (await ask('A balança de Maat', t, a) !== ok) { snd.sfx('no'); return talk('anubisNao'); } await talk('anubisOk'); unlock('balanca'); recruit('anubis'); }
     else if (o.id === 'isis') { if (!F.isis) { await talk('isis0'); F.isis = 1; S.items.gelG++; snd.sfx('chest'); toast('Ísis deu 1 Gel dourado'); save(); } else talk(F.sol ? 'isis2' : 'isis1'); }
-    else if (o.id === 'zito') shop('Barraca do Zito', 'Armas forjadas, mantos encantados e gel fresquinho para sua jornada!', 520); else if (o.id === 'bastet') shop('Tenda de Bastet', 'Enfrentei Apófis com uma faca e nove vidas. As lâminas daqui são melhores.', 9999); else if (o.id === 'nino') talk(F.boss ? 'ninoFim' : 'nino'); else talk(o.id);
+    else if (o.id === 'zito') shop('Barraca do Zito', 'Armas forjadas, mantos encantados e gel fresquinho para sua jornada!', 900); else if (o.id === 'bastet') shop('Tenda de Bastet', 'Enfrentei Apófis com uma faca e nove vidas. As lâminas daqui são melhores.', 9999); else if (o.id === 'nino') talk(F.boss ? 'ninoFim' : 'nino'); else talk(o.id);
   }
   if (o.t === 'save') { const D = field.def; if (D.raiz && D.andar !== undefined) S.pontos[D.raiz] = field.id; for (const k of team()) { const s = stats(k, S.party[k].lv, S.party[k]); S.party[k].hp = s.hp; S.party[k].tp = s.tp; } snd.sfx('heal'); save(); toast('HP e TP recuperados. Progresso salvo.'); if (D.andar !== undefined && await ask('Ponto de descanso', 'HP e TP recuperados, progresso salvo. Dá para sair agora e voltar direto para cá depois.', ['Seguir em frente', 'Sair da masmorra']) === 1) sair(); }
   if (o.t === 'chest') { S.flags[o.key] = 1; snd.sfx('chest'); if (o.chave) { unlock(o.chave); toast('Você achou a chave do portão!'); } else { const t = da(o.item); toast(EQ[o.item[0]] ? `Você achou ${t}! Equipe em Menu, Grupo` : `Você achou ${t}`); } let a = 0; field.anim.push(dt => { a = Math.min(1.9, a + dt * 5); o.mesh.userData.lid.rotation.x = -a; }); save(); }
@@ -311,8 +311,8 @@ const AC = {
   aba(v) { tela0.fera = tela0.vaga = tela0.tit = null; menu(v); $('pbody').scrollTop = 0; }, quem(v) { tela0.quem = v; menu(); }, fera(v) { tela0.fera = v; const y = $('pbody').scrollTop; menu(); $('pbody').scrollTop = y; },
   lider(v) { setLead(v); menu(); }, dif(v) { S.dif = +v; save(); menu(); }, som(v) { snd.mute(v === '0'); menu(); }, salvar() { save(); toast('Jogo salvo'); }, titulo() { save(); irTitulo(); },
   usar(v) { if (!serve(v)) return; if (battle) { battle.use(v); back(); return; } const i = ITEMS[v]; S.items[v]--; for (const k of team()) { const p = S.party[k], s = stats(k, p.lv, p); if (i.hp) p.hp = Math.min(s.hp, p.hp + s.hp * i.hp | 0); if (i.tp) p.tp = Math.min(s.tp, p.tp + s.tp * i.tp | 0); } snd.sfx('heal'); save(); menu(); },
-  sec(v) { venda.sec = v; venda.prova = null; verLoja(); $('pbody').scrollTop = 0; }, comprar(v) { S.gold -= ITEMS[v].price; S.items[v]++; caixa(); }, levar(v) { S.gold -= EQ[v].preco; ganha(S, v); if (EQ[v].quem) veste(S, EQ[v].quem, v); else venda.prova = v; caixa(); toast(EQ[v].quem ? `${NAMES[EQ[v].quem]} equipou ${EQ[v].nome}` : `${EQ[v].nome} é sua!`); },
-  testar(v) { if (EQ[v].quem) { veste(S, EQ[v].quem, v); caixa(); } else { venda.prova = v; verLoja(); } }, provar(v) { const [k, id] = v.split(':'); veste(S, k, id); venda.prova = null; ajusta(); caixa(); toast(`${NAMES[k]} equipou ${EQ[id].nome}`); }, vender(v) { S.gold += metade(v); if (!--S.bolsa[v]) delete S.bolsa[v]; caixa(); },
+  sec(v) { venda.sec = v; venda.prova = null; verLoja(); $('pbody').scrollTop = 0; }, comprar(v) { if (S.gold < ITEMS[v].price || S.items[v] >= CABE[v]) return; S.gold -= ITEMS[v].price; S.items[v]++; caixa(); }, levar(v) { S.gold -= EQ[v].preco; ganha(S, v); if (EQ[v].quem) veste(S, EQ[v].quem, v); else venda.prova = v; caixa(); toast(EQ[v].quem ? `${NAMES[EQ[v].quem]} equipou ${EQ[v].nome}` : `${EQ[v].nome} é sua!`); },
+  testar(v) { if (EQ[v].quem) { veste(S, EQ[v].quem, v); caixa(); } else { venda.prova = v; verLoja(); } }, provar(v) { const [k, id] = v.split(':'); veste(S, k, id); venda.prova = null; ajusta(); caixa(); toast(`${NAMES[k]} equipou ${EQ[id].nome}`); }, vender(v) { S.gold += revenda(v); if (!--S.bolsa[v]) delete S.bolsa[v]; caixa(); },
   forjar(v) { const n = S.ref[v] || 0, c = custoRef(n); if (S.gold < c.ouro || S.vidro < c.vidro) return; S.gold -= c.ouro; S.vidro -= c.vidro; S.ref[v] = n + 1; caixa(); toast(`${nomeDe(v)}: ${efeito(EQ[v])}`); }, alt(v) { const [k, d, n] = v.split(':'); (S.party[k].alt ||= {})[d] = +n; save(); const y = $('pbody').scrollTop; menu(); $('pbody').scrollTop = y; }, papo(v) { back(); conversa(+v); }, auto(v) { S.auto = +v; if (battle) battle.auto = S.auto; autoBtn(); save(); menu(); },
   vaga(v) { tela0.vaga = v; menu(); $('pbody').scrollTop = 0; }, por(v) { const [k, , id] = v.split(':'); veste(S, k, id); tela0.vaga = null; ajusta(); snd.sfx('chest'); save(); menu(); }, tirar(v) { const [k, t] = v.split(':'); tira(S, k, t); ajusta(); save(); menu(); }, otimo() { otimiza(S, team()); ajusta(); snd.sfx('chest'); save(); menu(); toast('Todos com o melhor da bolsa'); },
 };

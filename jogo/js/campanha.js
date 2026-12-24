@@ -12,7 +12,7 @@ Object.assign(NAMES, { sineiro: 'Sineiro', mascara: 'A Máscara', reflexo: 'Refl
 const chefe = (name, arte, hp, atk, h, sup, c, mais = {}) => ({ name, arte, ...BICHO(hp, atk, 15, 1.6, 420, 420, 3.3, .75, h, 'boss', { boss: 1, sup, c, ...mais }) });
 Object.assign(MONS, {
   fornalha: chefe('Gertrudes, a Fornalha Viva', 'igneo', 7600, 78, 3.3, 'Pão Queimado', '#ff8a3c', { golpes: ['laser'] }),
-  espirito: chefe('Lume Ancião', 'lume', 7200, 78, 2.5, 'Chuva de Bolhas', '#6fd8ff', { golpes: ['laser'] }),
+  espirito: chefe('Lume Ancião', 'lume', 7600, 92, 2.5, 'Chuva de Bolhas', '#6fd8ff', { golpes: ['laser'] }),
   ninhada: chefe('Mãe Harpia', 'harpia', 7400, 82, 2.7, 'Vendaval', '#ffe0a0', { golpes: ['salto'], fly: .3 }),
   fenrir: chefe('Fenrir', 'lobo', 9000, 82, 3.1, 'Uivo do Fim', '#9fc8ff', { golpes: ['salto', 'invoca'], cria: 'lobo', cor: '#9aa6d8' }),
   filhote: chefe('Filhote de Nidhogg', 'draco', 8600, 78, 3.1, 'Choro de Gelo', '#7fd0ff', { golpes: ['salto'] }),
@@ -32,7 +32,7 @@ Object.assign(MONS, {
   ninguem3: chefe('Ninguém, a Última Máscara', 'sacerdote', 12500, 92, 2.8, 'Esquecimento', '#d8f4ff', { golpes: ['laser', 'invoca', 'salto'], cria: 'sombra' }),
   mar: chefe('O Mar de Antes', 'sombrio', 10000, 94, 3.6, 'Antes de Tudo', '#a8b8ff', { golpes: ['laser', 'invoca'], cria: 'sombra', fase: 'mar2', cor: '#a8c4ff' }),
   mar2: chefe('O Mar que Acordou', 'serafim', 11000, 98, 3.8, 'A Primeira Onda', '#d8f8ff', { golpes: ['laser', 'salto'], cor: '#c4f0ff' }),
-  sineiro: { ...chefe('Sineiro Afogado', 'zumbi', 11800, 98, 3.2, 'A Terceira Batida', '#8fd8e8', { golpes: ['salto'], cor: '#a8d8e0' }), xp: 400, gold: 460 },
+  sineiro: { ...chefe('Sineiro Afogado', 'zumbi', 11800, 185, 3.2, 'A Terceira Batida', '#8fd8e8', { golpes: ['salto', 'invoca'], cria: 'zumbi', cor: '#a8d8e0' }), xp: 400, gold: 460 },
   reflexo1: chefe('Reflexo de Téo', 'gotejo', 8200, 80, 2.5, 'Maré ao Contrário', '#9fe6ff', { heroi: 'teo', golpes: ['salto'], spd: 2.3 }),
   aves_teo: { name: 'Téo do Avesso', heroi: 'teo', ...BICHO(3600, 78, 14, 2.4, 160, 120, 2.2, .55, 2.35, 'claw', { c: '#9fe6ff' }) },
   aves_iara: { name: 'Iara do Avesso', heroi: 'iara', ...BICHO(2900, 80, 10, 1.7, 160, 120, 6, .75, 2.25, 'zap', { c: '#ffb38a' }) },
@@ -85,7 +85,7 @@ function masmorra(id, nome, mundo, tema, bando, nv0, nv1, sem, andares, mais = {
     MAPS[m] = { ...T, ...G, name: andares.length > 1 ? `${nome}, ${i + 1}º andar` : nome, depth: 3, nv, mundo, raiz: id + '1', andar: i, de: andares.length, deco: G.deco, vida: {}, exits: [{ z0: G.fundo - .4, desce: i ? id + i : null }] };
   });
 }
-masmorra('nau', 'Naufrágio sem Nome', 'mundo', 'casco', 'nau', 8, 8, 171, [[['sala', 'colunas'], ['guarda']], [['lab', 'chefe'], ['mem'], ['sineiro', null, 'sino']]], { semNv: 1 });
+masmorra('nau', 'Naufrágio sem Nome', 'mundo', 'casco', 'nau', 8, 8, 171, [[['sala', 'colunas'], ['guarda']], [['lab', 'chefe'], ['mem'], ['sineiro', null, 'sino']]], { semNv: 1, pecas: ['marujo', 'corsario'] });
 ['O convés', 'O porão'].forEach((n, i) => { MAPS['nau' + (i + 1)].name = 'Naufrágio sem Nome: ' + n.toLowerCase(); });
 masmorra('mina', 'Mina de Nidavellir', 'midgard', 'mina', 'mina', 9, 11, 11, [[['sala', 'anel'], ['alav']], [['lab', 'ponte'], ['chave']], [['colunas', 'sala', 'chefe'], ['guarda', 'charada'], 'fornalha']], { pecas: [null, 'explorador'] });
 masmorra('lyngvi', 'Ilha de Lyngvi', 'midgard', 'ilha', 'gelo', 12, 14, 21, [[['sala', 'anel'], ['guarda']], [['ponte', 'colunas'], ['braz']], [['anel', 'sala', 'chefe'], ['alav', 'mem'], 'fenrir']], { pecas: [null, 'leao'] });
@@ -296,8 +296,8 @@ export const CENAS = {
   andarilho: async c => { if (!c.F.c2c) { await c.fala('odin0'); c.marca('c2c'); return true; } },
   andarilho_: c => c.fala(c.F.fenrir ? 'odin4' : c.F.gleipnir ? 'odin3' : c.F.fornalha ? 'odin2' : 'odin1'),
   gata: async c => { if (await pistaDe(c, 'r_gato')) return true; if (!c.F.fornalha || c.F.gato) return c.fala('gata1'); await c.fala('gata0'); if (await c.pergunta('A gata cinzenta', 'Como se escuta o passo de um gato?', ['Correndo atrás dele', 'Ficando quieto, sem pedir nada', 'Balançando um guizo']) === 1) { await c.fala('gata_ok'); c.marca('gato'); } else await c.fala('gata_no'); },
-  sindri: async c => { if (c.F.gleipnir && !c.F.roubo) { await c.fala('roubo_sindri'); return true; } const p = c.F.gato && c.F.espirito && c.F.ninhada; if (!c.F.gleipnir && p) { await c.fala('sindri2'); c.marca('gleipnir'); c.F.s_roubo0 = 1; await c.fala('roubo0'); return true; } if (!c.F.gleipnir) { await c.fala('sindri1'); if (await c.pergunta('Forja de Sindri', 'Quer reforçar o equipamento enquanto isso?', ['Ver a forja', 'Agora não']) === 0) c.loja('Forja dos irmãos', 'Reforçamos qualquer coisa. Menos paciência.', 980, 5); return true; } },
-  sindri_: c => c.loja('Forja dos irmãos', 'Fornalha nova, vida nova! O que vai ser?', 980, 5),
+  sindri: async c => { if (c.F.gleipnir && !c.F.roubo) { await c.fala('roubo_sindri'); return true; } const p = c.F.gato && c.F.espirito && c.F.ninhada; if (!c.F.gleipnir && p) { await c.fala('sindri2'); c.marca('gleipnir'); c.F.s_roubo0 = 1; await c.fala('roubo0'); return true; } if (!c.F.gleipnir) { await c.fala('sindri1'); if (await c.pergunta('Forja de Sindri', 'Quer reforçar o equipamento enquanto isso?', ['Ver a forja', 'Agora não']) === 0) c.loja('Forja dos irmãos', 'Reforçamos qualquer coisa. Menos paciência.', 1800, 5); return true; } },
+  sindri_: c => c.loja('Forja dos irmãos', 'Fornalha nova, vida nova! O que vai ser?', 1800, 5),
   tonho_: async c => { await c.fala('tonho'); if (c.F.w2) c.barco(); }, leif_: async c => { await c.papo('leif'); c.barco(); }, barco: c => c.barco(),
   urd: async c => { if (!c.F.c3a) { await c.fala('urd0'); c.marca('c3a'); } else if (!c.F.filhote) await c.fala('urd1'); else if (!c.F.c3c) { await c.fala('urd2'); c.marca('c3c'); } else if (!c.F.valvidro) await c.fala('urd3'); else if (!c.F.w3) { await c.fala('urd4'); c.marca('w3'); } else await c.fala('urd4'); return true; },
   skuld: async c => { if (!c.F.c3a || (c.F.filhote && !c.F.c3c) || (c.F.valvidro && !c.F.w3)) return CENAS.urd(c); }, skuld_: c => c.fala('urd3'), verdandi_: c => c.fala('urd1'),

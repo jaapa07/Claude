@@ -15,9 +15,9 @@ const ST = { teo: [420, 46, 50, 6, 34, 5, 10, 2], iara: [300, 34, 80, 9, 30, 5, 
 /** p: ficha do herói, com o que ele está usando */
 export const stats = (who, lv, p) => { const s = ST[who], b = bonus(p), t = efeitoTitulo(p); return { hp: Math.round((s[0] + lv * s[1] + b.hp) * (1 + (t.hp || 0))), tp: Math.round((s[2] + lv * s[3] + b.tp) * (1 + (t.tp || 0))), atk: (s[4] + lv * s[5] + b.atk) * (1 + (t.atk || 0)), def: (s[6] + lv * s[7] + b.def) * (1 + (t.def || 0)) }; };
 /** ficha de uma criatura no nível nv (sem nível, vale a ficha original) */
-export const escala = (m, nv) => !nv ? m : { ...m, hp: m.hp * (.55 + .105 * nv) * (m.boss ? 1.5 : 1.25), atk: m.atk * (.4 + .092 * nv) * (m.boss ? 2.3 : 1.7), def: m.def * (.5 + .07 * nv), xp: Math.round(m.xp * (40 + 45 * nv) / 265), gold: Math.round(m.gold * (.6 + .1 * nv)) };
-/** tranquilo, normal, difícil, lenda */
-export const DIF = [{ atk: .7, hp: .85, ganho: 1 }, { atk: 1, hp: 1, ganho: 1 }, { atk: 1.35, hp: 1.3, ganho: 1.25 }, { atk: 1.75, hp: 1.7, ganho: 1.5 }];
+export const escala = (m, nv) => !nv ? m : { ...m, hp: m.hp * (.55 + .105 * nv) * (m.boss ? 1.5 : 1.25), atk: m.atk * (m.boss ? 1.98 + .21 * nv : .68 + .1564 * nv), def: m.def * (.5 + .07 * nv), xp: Math.round(m.xp * (40 + 45 * nv) / 265), gold: Math.round(m.gold * (.6 + .1 * nv)) };
+/** tranquilo, normal, difícil, lenda; chefe = força dos chefes, que já batem pesado no normal */
+export const DIF = [{ atk: .7, chefe: .6, hp: .85, ganho: 1 }, { atk: 1, chefe: 1, hp: 1, ganho: 1 }, { atk: 1.35, chefe: 1.12, hp: 1.3, ganho: 1.25 }, { atk: 1.75, chefe: 1.25, hp: 1.55, ganho: 1.5 }];
 const mv = (n, f, u, d) => ({ n: { act: 'lamina', tp: 7, key: 'Arte', ...n }, f: { act: 'raio', tp: 10, key: 'Frente + Arte', ...f }, u: { act: 'ascenso', tp: 10, key: 'Cima + Arte', ...u }, d: { act: 'farol', tp: 20, key: 'Baixo + Arte', lv: 3, ...d } });
 export const ARTS = {
   teo: mv({ name: 'Lâmina da Maré', el: 'agua', c: '#6fe6ff', desc: 'Onda cortante que atravessa a arena.' }, { name: 'Estocada do Cais', el: 'raio', c: '#ffe27a', desc: 'Investida com três acertos.' }, { name: 'Salto da Gaivota', el: 'agua', c: '#ffb0d0', desc: 'Golpe ascendente que lança o inimigo.' }, { name: 'Clarão do Farol', el: 'luz', c: '#ffe28a', desc: 'Explosão de luz em volta de Téo.' }),
@@ -75,7 +75,7 @@ export class Battle {
     foes.forEach((id, i) => this.inimigo(id, (3 + i * 1.8 * (foes.length > 3 ? .8 : 1)) * alto + (MONS[id].boss ? 1.2 * (1 - alto) : 0), i));
     this.hero = this.units[0]; this.camX = 0; hud.start(this); this.aquece();
   }
-  inimigo(id, x, i = 0) { const m = escala(MONS[id], this.nv), F = ficha(id), chefe = m.boss || this.boss, hp = Math.round(m.hp * this.kh * (chefe ? 1 : 1.3)); this.add({ id, team: 1, m, name: m.name, spr: makeSprite(monFrames(id), 'i0', { tint: m.cor || this.tint }), x, z: -.2 - i * .3 + (i % 2) * .7, face: -1, max: hp, hp, atk: m.atk * this.D.atk * (chefe ? 1 : 1.45), def: m.def, h: m.h, fly: m.fly || 0, cd: .7 + i * .7, F, J: F.jeito, voa: F.jeito.has('voa'), esc: F.jeito.has('escudo') ? 6 : 0, tonto: 26 }); return this.units[this.units.length - 1]; }
+  inimigo(id, x, i = 0) { const m = escala(MONS[id], this.nv), F = ficha(id), chefe = m.boss || this.boss, hp = Math.round(m.hp * this.kh * (chefe ? 1 : 1.3)); this.add({ id, team: 1, m, name: m.name, spr: makeSprite(monFrames(id), 'i0', { tint: m.cor || this.tint }), x, z: -.2 - i * .3 + (i % 2) * .7, face: -1, max: hp, hp, atk: m.atk * (chefe ? this.D.chefe : this.D.atk * 1.45), def: m.def, h: m.h, fly: m.fly || 0, cd: .7 + i * .7, F, J: F.jeito, voa: F.jeito.has('voa'), esc: F.jeito.has('escudo') ? 6 : 0, tonto: 26 }); return this.units[this.units.length - 1]; }
   add(u) {
     u.fly ||= 0; Object.assign(u, { y: 0, vx: 0, vy: 0, st: 'idle', act: null, t: 0, hurt: 0, inv: 0, chain: 0, flash: 0, bob: Math.random() * 6 }); u.r = u.m?.boss ? 1.3 : .5;
     const sh = new THREE.Mesh(new THREE.CircleGeometry(u.r * 1.28, 28).rotateX(-Math.PI / 2 + .5), new THREE.MeshBasicMaterial({ color: '#0a1530', transparent: true, opacity: .32, depthWrite: false })); u.shadow = sh; u.spr.renderOrder = 5 + u.z; u.spr.scale.y = 1; this.scene.add(u.spr, sh); this.units.push(u); if (u.team && u.m.boss && temAura(u.id)) { u.aura = aura(u.id); this.scene.add(u.aura.g); }
