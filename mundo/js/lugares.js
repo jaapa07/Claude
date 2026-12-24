@@ -50,6 +50,11 @@ export const RIO = [[-512, 26, 30], [-462, 66, 13], [-395, 130, 11], [-312, 235,
 export const LAGO = { x: -742, z: -52, r: 46 };
 
 // Estradas: [x, z, altura?]. Com altura, viram rampa.
+// Calçamento da vila: praça redonda, um anel na frente dos sobrados e seis ruas. As mesmas contas valem no gerador e no sombreador.
+export const RUAS = [[0, -1, 46], [-.707, -.707, 46], [.65, -.76, 47], [-1, 0, 37], [.998, .06, 38], [.36, .933, 74]], RAIO_PRACA = 21, ANEL = 33;
+const sua = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export function calcada(x, z) { const px = x - 60, pz = z - 975, d = Math.hypot(px, pz); if (d > 80) return 0; let m = Math.max(sua(RAIO_PRACA + .6, RAIO_PRACA - .6, d), sua(2.5, 1.7, Math.abs(d - ANEL)), sua(5.6, 4.4, Math.hypot(px - 10, pz + 34))); for (const [a, b, L] of RUAS) { const t = px * a + pz * b; if (t > 0) m = Math.max(m, sua(2.6, 1.9, Math.abs(px * b - pz * a)) * sua(L, L - 7, t)); } return m; }
+
 export const ESTRADAS = [
   [[40, 955], [-20, 905], [-85, 868], [-152, 836]],
   [[60, 930], [48, 800], [10, 640], [36, 470], [20, 300], [52, 170], [60, 60]],

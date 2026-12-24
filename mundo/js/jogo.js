@@ -5,7 +5,8 @@ import { clamp, lerp, ss, dAng, sorte, amortece } from './ruido.js';
 import { regiaoEm } from './gera.js';
 import { U } from './mat.js';
 import { Geo } from './geo.js';
-import { Pessoa, ELENCO, Cachorro, fazCapivara, fazPipa, PIPAS, passaros, Fita } from './gente.js';
+import { ELENCO, Cachorro, fazCapivara, fazPipa, PIPAS, passaros, Fita } from './gente.js';
+import { Morador } from './bichos.js';
 import { Fitas, Argolas } from './efeitos.js';
 import { DECK } from './obras.js';
 import { Vida } from './vida.js';
@@ -47,13 +48,13 @@ export class Jogo {
   // ---------- moradores
   moradores() {
     const O = this.obras, T = this.ter, b = O.moinhos[0], P = { zefa: [67.5, 981, 2.6], tiao: [93.8, O.caisZ - 3, .3], nina: [b.x + b.frente.x * 9 + 2, b.z + b.frente.z * 9, Math.atan2(b.frente.x, b.frente.z)], bento: [LG.farol.x + 5, LG.farol.z + 6, .7], iris: [LG.cabana.x + 1.5, LG.cabana.z + 6.4, .2], moacir: [LG.barco.x + 11.5, LG.barco.z - 7, -1.2], dora: this.banca(), anisio: [9000, 9000, 0] };
-    this.gente = Object.entries(P).map(([id, [x, z, dir]]) => { const o = ELENCO[id], p = new Pessoa(o), y = id === 'tiao' ? Math.max(T.altura(x, z), T.altura(x, z)) : T.altura(x, z); p.g.position.set(x, y, z); p.g.rotation.y = dir; this.cena.add(p.g); return { id, nome: o.nome, p, pos: V(x, y, z), dir, d0: dir, voz: { zefa: 330, tiao: 165, nina: 560, bento: 190, iris: 270, moacir: 210, dora: 380, anisio: 170 }[id], casa: [x, z, dir] }; }); this.gId = Object.fromEntries(this.gente.map(g => [g.id, g])); for (const g of this.gente) if (g.pos.x < 5000) g.c = O.col.cil(g.pos.x, g.pos.z, .3, g.pos.y - .5, g.pos.y + 1.4);
+    this.gente = Object.entries(P).map(([id, [x, z, dir]]) => { const [nome, bicho, voz] = ELENCO[id], p = new Morador(id), y = T.altura(x, z); p.g.position.set(x, y, z); p.g.rotation.y = dir; this.cena.add(p.g); return { id, nome, bicho, p, pos: V(x, y, z), dir, d0: dir, voz, casa: [x, z, dir] }; }); this.gId = Object.fromEntries(this.gente.map(g => [g.id, g])); for (const g of this.gente) if (g.pos.x < 5000) g.c = O.col.cil(g.pos.x, g.pos.z, .36, g.pos.y - .5, g.pos.y + 1.4);
   }
   // muda alguém de lugar; sem posição, volta para casa
-  poeGente(id, x, z, dir) { const g = this.gId[id], O = this.obras, J = this.jog; if (x == null) [x, z, dir] = g.casa; let y = x > 5000 ? 0 : this.ter.altura(x, z); if (g.c) { O.col.some(g.c); g.c = null; } if (x < 5000) { for (const c of O.col.perto(x, z)) if (!c.t && c.hw * c.hd > 2 && c.y1 > y && c.y1 < Math.max(0, y) + 2.4 && J.dentro(c, x, z)) y = c.y1; g.c = O.col.cil(x, z, .3, y - .5, y + 1.4); } g.pos.set(x, y, z); g.dir = g.d0 = dir; g.p.g.position.copy(g.pos); g.p.g.rotation.set(0, dir, 0); }
+  poeGente(id, x, z, dir) { const g = this.gId[id], O = this.obras, J = this.jog; if (x == null) [x, z, dir] = g.casa; let y = x > 5000 ? 0 : this.ter.altura(x, z); if (g.c) { O.col.some(g.c); g.c = null; } if (x < 5000) { for (const c of O.col.perto(x, z)) if (!c.t && c.hw * c.hd > 2 && c.y1 > y && c.y1 < Math.max(0, y) + 2.4 && J.dentro(c, x, z)) y = c.y1; g.c = O.col.cil(x, z, .36, y - .5, y + 1.4); } g.pos.set(x, y, z); g.dir = g.d0 = dir; g.p.g.position.copy(g.pos); g.p.g.rotation.set(0, dir, 0); }
   // a vendinha da Dora: um lugar livre na beira da praça, virado para o chafariz
   banca() {
-    const O = this.obras, T = this.ter; let b = [84, 1000, 0]; busca: for (const R of [21, 24, 27, 30]) for (let k = 0; k < 40; k++) { const a = .75 + (k % 2 ? 1 : -1) * k * .05, x = 60 + Math.sin(a) * R, z = 975 + Math.cos(a) * R, q = { x, y: T.altura(x, z), z }; if (Math.abs(q.y - 5) < .4 && !O.col.tira(q, 3, 2)) { b = [x, z, a + Math.PI]; break busca; } }
+    const O = this.obras, T = this.ter; let b = [84, 1000, 0]; busca: for (const R of [18.6, 19.4, 20.4, 21.5, 24, 27]) for (let k = 0; k < 40; k++) { const a = 1.02 + (k % 2 ? 1 : -1) * k * .05, x = 60 + Math.sin(a) * R, z = 975 + Math.cos(a) * R, q = { x, y: T.altura(x, z), z }; if (Math.abs(q.y - 5) < .4 && !O.col.tira(q, 2.6, 2)) { b = [x, z, a + Math.PI]; break busca; } }
     const [x, z, d] = b, y = T.altura(x, z), g = new Geo(); for (const s of [-1, 1]) for (const f of [-1, 1]) g.cil(.05, .05, f > 0 ? 2.2 : 2.7, '#8a6242', s * 1.5, f > 0 ? 1.1 : 1.35, f * .85, 7); g.caixa(3, .08, .8, '#b98a5c', 0, .95, .75); g.caixa(2.9, .85, .08, '#27b0a6', 0, .5, 1.1); for (let i = 0; i < 10; i++) { g.em(-1.57 + i * .349, 2.46, .1, 0, .28); g.caixa(.35, .04, 2.5, i % 2 ? '#fff6ea' : '#e8468f'); g.caixa(.35, .2, .03, i % 2 ? '#fff6ea' : '#e8468f', 0, -.08, 1.25); g.sai(); } const pal = ['#ffcf33', '#ff5a3c', '#2fae72', '#f28a1c', '#e8468f', '#27c4d6']; for (let i = 0; i < 18; i++) g.bola(.075, pal[(i / 3) | 0], -1.3 + ((i / 3) | 0) * .3 + (i % 3) * .1, 1.05, .62 + (i % 2) * .16, [1, 1, 1], 8); g.torno([[0, 0], [.16, 0], [.2, .22], [.15, .3], [.1, .3], [0, .28]], '#c46a3c', 12); g.em(.95, .99, .7).torno([[0, 0], [.14, 0], [.2, .16], [.12, .3], [.13, .34], [0, .33]], '#c46a3c', 12).sai(); for (let i = 0; i < 3; i++) { g.em(-1.1 + i * .9, 2.12, 1.32, .3, 0, .785); g.caixa(.34, .34, .02, pal[i * 2]); g.sai(); } O.malha(g, x, y, z, d); O.col.caixa(x + Math.sin(d) * .85, z + Math.cos(d) * .85, 1.55, .5, d, y - .5, y + 1.05); return [x - Math.sin(d) * .1, z - Math.cos(d) * .1, d];
   }
   bichos() {
@@ -75,7 +76,7 @@ export class Jogo {
   pedidos() { const E = this.E, c = Object.keys(E.capi).length, ab = E.fase >= 3; return (this.camp.on ? [] : [[E.cafe >= 2, 'Café quente', E.cafe >= 2 ? 'Entregue para Íris' : ab ? 'Dona Zefa quer mandar um café para a serra' : 'Dona Zefa ainda está ocupada'], [E.corrida >= 1, 'Corrida de pipa', E.corridaT ? `Melhor tempo com Nina: ${E.corridaT.toFixed(1).replace('.', ',')} s` : 'Nina, na Colina, desafia quem tem pipa'], [E.farol >= 1, 'A luz do farol', E.farol ? 'Aceso. A luneta mostra fitinhas no mapa' : 'Bento, no Farol do Cabo, precisa de ajuda à noite']]).concat([[c >= 6, `Capivaras: ${c} de 6 famílias`, 'Moacir, no Barco Encalhado, está contando']]); }
   // ---------- conversas
   async conversa(g) {
-    const E = this.E, F = (l, o) => this.ui.fala(g.nome, l, o, g.voz), J = this.jog; this.preso = true; J.vel.set(0, 0, 0); g.falando = 1; J.dir = Math.atan2(g.pos.x - J.pos.x, g.pos.z - J.pos.z); const n = Object.keys(E.moinhos).length; let depois; { const c = J.cam, d = dAng(c.yaw, J.dir); c.fala = { yaw: J.dir + (d > 0 ? -1 : 1) * .95, p: V(g.pos.x, g.pos.y + 1.25, g.pos.z) }; }
+    const E = this.E, F = (l, o) => this.ui.fala(g.nome, l, o, g.voz), J = this.jog; this.preso = true; J.vel.set(0, 0, 0); g.falando = 1; J.dir = Math.atan2(g.pos.x - J.pos.x, g.pos.z - J.pos.z); const n = Object.keys(E.moinhos).length; let depois; { const c = J.cam, d = dAng(c.yaw, J.dir); c.fala = { yaw: J.dir + (d > 0 ? -1 : 1) * .95, p: V(g.pos.x, g.pos.y + g.p.rosto - .3, g.pos.z) }; }
     const r = this.camp.on ? await this.camp.conversa(g, F) : null; if (r) depois = r.depois;
     else if (g.id === 'dora') { await F([['Peixe fresco vira búzio, búzio vira o que você quiser.', 'Olha só essa armadura! Já pensou numa capa de outra cor?'][this.rod(g) % 2]]); depois = () => this.ativ.loja(); }
     else if (g.id === 'zefa') {

@@ -1,6 +1,6 @@
 // Terreno: quadtree com transição contínua (CDLOD). A altura vem de uma textura, no vértice.
 import * as THREE from 'three';
-import { N, CEL, MEIO } from './lugares.js';
+import { N, CEL, MEIO, RUAS } from './lugares.js';
 import { veste, U } from './mat.js';
 import { clamp, lerp } from './ruido.js';
 
@@ -33,8 +33,8 @@ export class Terreno {
         vec3 grn=mix(vec3(.25,.25,.265),vec3(.43,.42,.40),smoothstep(.2,.8,l)); grn=mix(grn,vec3(.29,.33,.19),smoothstep(.52,.7,l)*smoothstep(260.,80.,vW.y)*.6);
         vec3 ro=mix(grn,arn,smoothstep(.35,.6,k.b))*(.72+.56*f); ro=mix(ro,c.rgb,.12); a=mix(a,ro,rocha);
         a=mix(a,a*vec3(.62,.6,.6),smoothstep(1.1,.15,vW.y)*areia*.8); 
-        { float dp=distance(p,vec2(60.,975.))+(r2.r-.5)*9., cal=smoothstep(47.,42.,dp); if(cal>.01){ vec2 q=p*.31; vec4 b0=texture2D(uRu,q); float bx=texture2D(uRu,q+vec2(.006,0.)).b-b0.b, bz=texture2D(uRu,q+vec2(0.,.006)).b-b0.b, ju=smoothstep(.08,.38,b0.b); float tom=texture2D(uRu,floor(p*1.7)/61.).a;
-          vec3 pe=mix(vec3(.47,.38,.29),vec3(.66,.57,.45),tom)*(.82+.3*r2.g); float an=fract(dp*.085); pe=mix(pe,vec3(.55,.33,.25),smoothstep(.0,.04,an)*smoothstep(.2,.16,an)*.55); pe=mix(vec3(.30,.24,.18),pe,ju); a=mix(a,pe,cal); pedraria=cal; bPed=vec2(bx,bz); } }
+        { vec2 pv=p-vec2(60.,975.)+(r2.rg-.5)*1.1; float dp=length(pv), cal=0.; if(dp<80.){ cal=max(smoothstep(21.5,20.6,dp),max(smoothstep(2.4,1.9,abs(dp-33.)),smoothstep(5.5,4.7,distance(pv,vec2(10.,-34.))))); ${RUAS.map(([a, b, L]) => `{ float t_=dot(pv,vec2(${a.toFixed(3)},${b.toFixed(3)})); cal=max(cal,step(0.,t_)*smoothstep(2.5,2.05,abs(pv.x*${b.toFixed(3)}-pv.y*(${a.toFixed(3)})))*smoothstep(${L.toFixed(1)},${(L - 7).toFixed(1)},t_)); }`).join(' ')} } if(cal>.01){ vec2 q=p*.31; vec4 b0=texture2D(uRu,q); float bx=texture2D(uRu,q+vec2(.006,0.)).b-b0.b, bz=texture2D(uRu,q+vec2(0.,.006)).b-b0.b, ju=smoothstep(.08,.38,b0.b); float tom=texture2D(uRu,floor(p*1.7)/61.).a;
+          vec3 pe=mix(vec3(.47,.38,.29),vec3(.66,.57,.45),tom)*(.82+.3*r2.g); float an=max(smoothstep(.55,.35,abs(dp-20.1)),max(smoothstep(.5,.3,abs(dp-12.2)),smoothstep(.5,.3,abs(dp-4.3)))), ra=abs(fract(atan(pv.y,pv.x)*2.5464791)-.5)*dp; an=max(an,smoothstep(.3,.16,ra)*step(4.3,dp)*step(dp,20.1)*.8); pe=mix(pe,vec3(.60,.33,.23)*(.8+.4*tom),an*.75); pe=mix(vec3(.30,.24,.18),pe,ju); a=mix(a,pe,cal); pedraria=cal; bPed=vec2(bx,bz); } }
         diffuseColor.rgb=a;
         float lj=smoothstep(320.,30.,d); vec3 pb=vec3(0.); vec4 g1=texture2D(uRn,p*.13)-.502, g2=texture2D(uRn,p*.61)-.502; pb.xz+=(g1.rg*.55+g2.ba*.45*pt)*(1.-rocha)*(1.-areia*.65);
         pb.xz-=vec2(.888,.46)*cos(dot(p,vec2(5.6,2.9))+r2.r*9.)*.26*areia*pt*(1.-rocha);

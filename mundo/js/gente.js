@@ -9,48 +9,22 @@ const TAU = Math.PI * 2; let MP;
 let MK; const matP = () => MP ||= veste(new THREE.MeshLambertMaterial({ vertexColors: true }), { borda: .3 });
 const osso = (pai, x, y, z, g, sombra = true) => { const o = new THREE.Group(); o.position.set(x, y, z); pai.add(o); if (g) { const m = new THREE.Mesh(g.fim(), matP()); m.castShadow = sombra; m.receiveShadow = true; o.add(m); } return o; };
 
-const fino = P => P.flatMap((p, i) => { const q = P[i + 1]; if (!q) return [p]; const n = Math.max(1, Math.round(Math.abs(p[1] - q[1]) / .011)); return Array.from({ length: n }, (_, k) => [p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n]); });
+// ângulos medidos na folha de referência: perna esquerda, do contato do calcanhar até o contato seguinte (radianos)
+const ANDA = { coxa: [.54, .44, .18, -.10, -.33, -.33, .28, .60], joelho: [.20, .36, .24, .24, .38, .72, 1.12, .82], alt: [-.030, -.014, .006, -.006, -.030, -.014, .006, -.006] };
+const CORRE = { coxa: [.84, .62, .40, -.36, -.40, -.26, -.06, .56], joelho: [.62, .34, .56, .28, 1.05, 1.36, 1.52, 1.14], alt: [.010, -.030, -.078, -.026, .010, -.030, -.078, -.026] };
+const ciclo = (T, f) => { const n = T.length, i = Math.floor(f), t = f - i, g = k => T[((i + k) % n + n) % n], a = g(-1), b = g(0), c = g(1), d = g(2); return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); };
+// o jeito de andar de todo mundo: quem herda daqui traz os ossos (bacia, tronco, cabeca, om, co, qu, jo)
 export class Pessoa {
-  constructor(o) {
-    this.o = o; const r = this.g = new THREE.Group(); r.scale.setScalar(o.alt || 1); const pele = o.pele, G = () => new Geo(), bacia = this.bacia = osso(r, 0, .68, 0);
-    let g = G(); const saia = o.roupa === 'vestido';
-    g.bola(.17, o.calca, 0, .02, 0, [1.02, .72, .82]); if (saia) g.torno([[.17, .16], [.2, .02], [.30, -.26], [.35, -.42], [.33, -.43], [.0, -.2]], o.c1, 18, { cor: (k, x, y) => { if (y < -.34) k.set(o.c2); } });
-    this.quadril = osso(bacia, 0, 0, 0, g);
-    g = G(); g.torno([[0, -.02], [.165, 0], [.165, .16], [.185, .3], [.17, .39], [.09, .45], [.06, .47], [0, .48]], o.c1, 18, { cor: (k, x, y) => { if (o.listra && Math.sin(y * 48) > .2) k.set(o.c2); } });
-    if (o.roupa === 'poncho') g.torno(fino([[.05, .5], [.13, .47], [.24, .37], [.31, .22], [.345, .06], [.33, .05], [.28, .2], [.2, .34]]), o.c1, 22, { cor: (k, x, y) => { if ((y > .1 && y < .145) || (y > .19 && y < .215)) k.set(o.c2); if (y < .075) k.set('#fff6ea'); }, bal: () => 0 });
-    if (o.avental) g.em(0, 0, .02).torno([[0, -.3], [.19, -.3], [.18, .3], [0, .3]], '#fff6ea', 12).sai();
-    if (o.mochila) { g.caixa(.27, .32, .15, '#8a5a3a', 0, .24, -.24); g.caixa(.29, .1, .17, '#a9713f', 0, .39, -.24); g.caixa(.2, .13, .07, '#a9713f', 0, .18, -.34); g.em(0, .5, -.25, 0, 0, Math.PI / 2); g.cil(.055, .055, .62, '#ff5a3c'); g.cil(.057, .057, .1, '#fff6ea', 0, .12); g.cil(.057, .057, .1, '#ffcf33', 0, -.14); g.sai(); for (const s of [-1, 1]) g.viga([s * .12, .42, -.14], [s * .13, .4, .12], .022, '#6d452b', 5); }
-    this.tronco = osso(bacia, 0, .06, 0, g);
-    if (o.lenco) { g = G(); g.em(0, .455, .01).torno([[.075, -.035], [.115, -.02], [.12, .015], [.08, .04]], o.lenco, 14).sai(); osso(this.tronco, 0, 0, 0, g); }
-    // cabeça
-    g = G(); const c = this.cabeca = osso(this.tronco, 0, .5, 0); g.cil(.055, .06, .1, pele, 0, -.02, 0, 9); g.bola(.205, pele, 0, .17, 0, [1, 1.02, .97], 22); g.bola(.12, pele, 0, .09, .07, [1.1, .72, .9], 14); g.bola(.032, corL(pele).clone().multiplyScalar(.93), 0, .145, .205, [1, .85, .8], 8); for (const s of [-1, 1]) { g.bola(.045, pele, s * .2, .16, .0, [.5, 1, .8], 8); g.bola(.034, '#fffaf2', s * .078, .19, .176, [.92, 1.22, .42], 12); g.bola(.026, '#2a1a14', s * .076, .188, .187, [.9, 1.22, .42], 12); g.bola(.0085, '#ffffff', s * .076 + .008, .203, .199, [1, 1, .5], 6); g.caixa(.062, .013, .012, o.sobr || '#2a1a14', s * .08, .252, .186, s * .3, 0, s * -.12); g.bola(.032, corL('#ff6a5a').clone().lerp(corL(pele), .55), s * .125, .125, .145, [1, .6, .35], 8); }
-    g.caixa(.06, .011, .012, '#7a2f2a', 0, .088, .187);
-    const h = o.cabelo || {}, hc = h.cor || '#2a1a14';
-    if (h.tipo === 'puffs') { g.bola(.222, hc, 0, .2, -.028, [1.02, 1, .98], 18); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; g.bola(.062, hc, s * (.215 + .035 * Math.cos(a)), .31 + .075 * Math.sin(a), -.04 + .07 * Math.cos(a * 2), [1, 1, 1], 7); } for (const s of [-1, 1]) { g.bola(.1, hc, s * .225, .31, -.04, [1, 1, 1], 10); g.bola(.04, o.lenco || '#ff5a3c', s * .178, .272, -.03, [.7, 1, 1], 8); } for (let i = 0; i < 7; i++) g.bola(.042, hc, -.14 + i * .046, .325 + Math.sin(i * 2) * .008 - Math.abs(i - 3) * .008, .125 - Math.abs(i - 3) * .012, [1, .8, 1], 7); }
-    if (h.tipo === 'coque') { g.bola(.222, hc, 0, .205, -.03, [1.02, 1, .97], 18); g.bola(.1, hc, 0, .4, -.1, [1, .85, 1], 12); }
-    if (h.tipo === 'curto') g.bola(.22, hc, 0, .215, -.032, [1.02, .96, .97], 18);
-    if (h.tipo === 'longo') { g.bola(.224, hc, 0, .205, -.03, [1.03, 1, .98], 18); g.em(0, .05, -.11).torno([[.0, -.3], [.13, -.28], [.19, 0], [.2, .14], [0, .2]], hc, 14).sai(); }
-    if (h.tipo === 'cachos') { const r2 = sorte(3); g.bola(.21, hc, 0, .21, -.035, [1, 1, 1], 14); for (let i = 0; i < 38; i++) { const a = r2() * TAU, w = r2() * 1.25 - .25, q = Math.sqrt(1 - Math.min(1, w * w)), z = Math.sin(a) * q; if (z > .5 && w < .62) continue; g.bola(.066, hc, Math.cos(a) * q * .205, .21 + w * .2, z * .19 - .03, [1, 1, 1], 7); } }
-    if (o.barba) { g.bola(.13, o.barba, 0, .06, .085, [1.15, .8, .85], 12); g.caixa(.13, .03, .03, o.barba, 0, .115, .2); }
-    if (o.oculos) for (const s of [-1, 1]) { g.em(s * .078, .19, .205); g.junta(new THREE.TorusGeometry(.052, .008, 6, 18), '#3a2a22'); g.sai(); }
-    if (o.chapeu) { g.em(0, .3, -.02, 0, -.08); g.torno([[.0, .15], [.12, .145], [.165, .11], [.178, .01], [.36, -.03], [.37, -.018], [.18, .035]], o.chapeu, 22, { cor: (k, x, y, z) => { if (Math.hypot(x, z) < .182 && y > .005 && y < .05) k.set(o.fita || '#d1495b'); else k.multiplyScalar(.93 + .1 * Math.sin(Math.hypot(x, z) * 160)); } }); g.sai(); }
-    if (o.lencoCab) g.bola(.228, o.lencoCab, 0, .215, -.035, [1.02, .97, .98], 18);
-    c.add(new THREE.Mesh(g.fim(), matP())); c.children[0].castShadow = true;
-    // braços e pernas
-    this.om = [], this.co = [], this.qu = [], this.jo = [];
-    for (const s of [1, -1]) {
-      g = G(); const mg = o.roupa === 'poncho' ? o.camisa || '#fff6ea' : o.c1; g.junta(new THREE.CapsuleGeometry(.055, .17, 4, 10).translate(0, -.11, 0), mg); const om = osso(this.tronco, s * .2, .37, 0, g); this.om.push(om); g = G(); g.junta(new THREE.CapsuleGeometry(.044, .16, 4, 10).translate(0, -.1, 0), pele); g.bola(.055, pele, 0, -.235, .008, [.85, 1.05, 1], 10); g.bola(.022, pele, -s * .03, -.225, .04, [1, 1.4, 1], 6); this.co.push(osso(om, 0, -.235, 0, g));
-      g = G(); g.junta(new THREE.CapsuleGeometry(.08, .2, 4, 10).translate(0, -.14, 0), saia ? pele : o.calca); const qu = osso(bacia, s * .095, -.02, 0, g); this.qu.push(qu); g = G(); g.junta(new THREE.CapsuleGeometry(.056, .18, 4, 10).translate(0, -.12, 0), o.bermuda || saia ? pele : o.calca); const b = o.bota || '#6d452b'; g.cil(.074, .068, .13, b, 0, -.225, 0, 10); g.bola(.08, b, 0, -.3, .035, [.88, .62, 1.42], 12); g.caixa(.13, .025, .22, '#3a2a22', 0, -.34, .04); this.jo.push(osso(qu, 0, -.3, 0, g));
-    }
-    this.a = {}; this.fase = 0; this.p = {};
-  }
+  constructor() { this.a = {}; this.p = {}; this.fase = 0; }
   // suaviza cada ângulo até o alvo
   poe(k, alvo, vel, dt) { const c = this.a[k] ?? alvo; return this.a[k] = lerp(c, alvo, 1 - Math.exp(-vel * dt)); }
   anima(dt, e) { // e: { modo, vel, t, sub, olha }
-    const P = { by: 0, bx: 0, tx: 0, tz: 0, ty: 0, cx: 0, cy: 0, oEx: .06, oEz: .12, oDx: .06, oDz: .12, cE: -.18, cD: -.18, qE: 0, qD: 0, qEz: .03, qDz: .03, jE: .04, jD: .04, bz: 0 }, t = e.t, v = e.vel || 0, S = Math.sin, C = Math.cos; let k = 13;
-    if (e.modo === 'chao' && v > .3) {
-      const c = clamp((v - 2) / 5), A = lerp(.5, .98, c); this.fase += dt * lerp(5.6, 12.6, clamp(v / 8.8)); const f = this.fase, s = S(f), q = C(f); P.qE = -A * s; P.qD = A * s; P.jE = .12 + lerp(.7, 1.55, c) * Math.max(0, q); P.jD = .12 + lerp(.7, 1.55, c) * Math.max(0, -q);
-      P.oEx = A * .95 * s; P.oDx = -A * .95 * s; P.cE = P.cD = -lerp(.35, 1.35, c); P.oEz = P.oDz = .14 + .08 * c; P.by = -.02 - .05 * c + (.03 + .035 * c) * Math.abs(q); P.tx = .05 + .24 * c; P.ty = -.16 * s * (.5 + c * .6); P.bz = .04 * s; P.cx = -.14 * c; P.tz = clamp((e.curva || 0) * -.12, -.28, .28); k = 24; if (e.arma) { P.oDx = lerp(-A * .7 * s, .42 - .2 * s, c); P.cD = -.22 - .2 * c; P.oDz = .16 + .2 * c; P.oEx = lerp(A * .6 * s, -.28 + .24 * s, c); P.cE = -lerp(.35, 1.05, c); P.oEz = .12 + .1 * c; }
+    const P = { by: 0, bx: 0, tx: 0, tz: 0, ty: 0, cx: 0, cy: 0, oEx: .06, oEz: .12, oDx: .06, oDz: .12, cE: -.18, cD: -.18, qE: 0, qD: 0, qEz: .03, qDz: .03, jE: .04, jD: .04, bz: 0, pu: 0 }, t = e.t, v = e.vel || 0, S = Math.sin, C = Math.cos; let k = 13;
+    if (e.modo === 'chao' && v > .3) { // oito quadros por passada, os mesmos da folha de poses do cavaleiro
+      const c = clamp((v - 2.6) / 3.4), cc = c * c * (3 - 2 * c), pe = this.perna ?? 1; this.fase += dt * (v / lerp(1.42, 3.05, cc) / pe) * lerp(Math.PI * 1.02, Math.PI * 1.16, cc); const f = this.fase / TAU * 8, m = lerp(.72, 1, clamp(v / 2)), q = (T, d = 0) => ciclo(T, f + d), par = (A, B, d) => lerp(q(A, d) * m, q(B, d), cc), s = S(this.fase + .55);
+      P.qE = -par(ANDA.coxa, CORRE.coxa, 0); P.qD = -par(ANDA.coxa, CORRE.coxa, 4); P.jE = par(ANDA.joelho, CORRE.joelho, 0); P.jD = par(ANDA.joelho, CORRE.joelho, 4); P.by = lerp(q(ANDA.alt), q(CORRE.alt), cc); P.tx = lerp(.045, .27, cc); P.cx = lerp(-.02, -.2, cc); P.ty = -lerp(.09, .2, cc) * s; P.bz = lerp(.035, .05, cc) * s; P.tz = clamp((e.curva || 0) * -.12, -.28, .28); k = 30;
+      if (e.arma) { P.oDx = lerp(-.42 + .07 * s, -.62 + .12 * s, cc); P.cD = lerp(-1.12, -1.02, cc); P.oDz = lerp(.12, .2, cc); P.oEx = lerp(-.05 + .34 * s, -.12 + .78 * s, cc); P.cE = lerp(-.42 + .1 * s, -1.38 + .16 * s, cc); P.oEz = lerp(.13, .2, cc); P.pu = 1; }
+      else { P.oEx = lerp(.5, .95, cc) * s; P.oDx = -P.oEx; P.cE = -lerp(.3, 1.45, cc) + lerp(.16, .2, cc) * s; P.cD = -lerp(.3, 1.45, cc) - lerp(.16, .2, cc) * s; P.oEz = P.oDz = lerp(.13, .16, cc); }
     } else if (e.modo === 'chao') { P.by = S(t * 1.7) * .006; P.tx = .02 + S(t * 1.7) * .015; P.oEz = .16 + S(t * 1.7) * .02; P.oDz = P.oEz; P.cy = S(t * .37) * .3 * (S(t * .13) > 0 ? 1 : .2); k = 9; if (e.fala) { P.oDx = -.7 + S(t * 4.1) * .22; P.cD = -1.1 + S(t * 5.3) * .3; P.cx = S(t * 3.3) * .07; } if (e.acena) { P.oDx = -2.7; P.oDz = .35 + S(t * 9) * .3; P.cD = -.4; } }
     else if (e.modo === 'ar') { const s = clamp((e.vy || 0) / 7, -1, 1); P.qE = -.75 + .3 * s; P.qD = .25; P.jE = 1; P.jD = .75 - .3 * s; P.oEx = -.5 - .5 * (s < 0 ? -s : 0); P.oDx = -.3; P.oEz = P.oDz = .75 + .55 * Math.max(0, -s); P.cE = P.cD = -.5; P.tx = .12; }
     else if (e.modo === 'plana') { P.oEx = P.oDx = -2.86; P.oEz = P.oDz = .24; P.cE = P.cD = -.12; const m = e.merg || 0; P.bx = .42 + .55 * m; P.qE = .15 + S(t * 2.3) * .08; P.qD = .34 + S(t * 2.3 + 1.4) * .08; P.jE = .35 + S(t * 2.3 + .5) * .12; P.jD = .6 + S(t * 2.3 + 2) * .12; P.cx = -.5 - .3 * m; P.tx = -.08; k = 8; }
@@ -63,21 +37,15 @@ export class Pessoa {
     else if (e.modo === 'mira') { P.oEx = P.oDx = -1.75; P.oEz = P.oDz = -.16; P.cE = P.cD = -1.35; k = 12; }
     else if (e.modo === 'selfie') { P.oDx = -1.45; P.oDz = .3; P.cD = -.12; P.oEx = -2.5; P.oEz = .5; P.cE = -.5 + S(t * 6) * .15; P.cx = -.08; k = 12; }
     else if (e.modo === 'tombo') { P.by = -.36; P.tx = .75; P.qE = -1.6; P.qD = -1.1; P.jE = 1.9; P.jD = 1.8; P.oEx = P.oDx = -1.1; P.cE = P.cD = -.7; P.cx = .3; k = 18; }
-    if (e.golpe > 0 && e.modo === 'chao') { const g = e.golpe, s = g < .3 ? g / .3 : 1, c2 = g < .3 ? 0 : clamp((g - .3) / .35), q = c2 * c2 * (3 - 2 * c2); P.oDx = lerp(-1.1 - 1.3 * s, -.55, q); P.oDz = lerp(.9 * s, -.75, q); P.cD = lerp(-1, -.15, q); P.ty = lerp(-.55 * s, .6, q); P.tx = .12; k = 34; }
+    if (e.golpe > 0 && e.modo === 'chao') { const g = e.golpe, s = g < .3 ? g / .3 : 1, c2 = g < .3 ? 0 : clamp((g - .3) / .35), q = c2 * c2 * (3 - 2 * c2); P.oDx = lerp(-1.1 - 1.3 * s, -.55, q); P.oDz = lerp(.9 * s, -.75, q); P.cD = lerp(-1, -.15, q); P.ty = lerp(-.55 * s, .6, q); P.tx = .12; P.pu = 0; k = 34; }
     if (e.olha != null) P.cy = clamp(e.olha, -1, 1);
-    const p = (n, vv = k) => this.poe(n, P[n], vv, dt); this.bacia.position.y = (this.y0 ?? .68) + p('by') * (this.kb ?? 1); this.bacia.rotation.set(p('bx'), 0, p('bz')); this.tronco.rotation.set(p('tx'), p('ty'), p('tz')); this.cabeca.rotation.set(p('cx', 9), p('cy', 6), 0);
+    const p = (n, vv = k) => this.poe(n, P[n], vv, dt); this.bacia.position.y = (this.y0 ?? .68) + p('by') * (this.kb ?? 1); this.pu = p('pu', e.golpe > 0 ? 30 : 7); this.bacia.rotation.set(p('bx'), 0, p('bz')); this.tronco.rotation.set(p('tx'), p('ty'), p('tz')); this.cabeca.rotation.set(p('cx', 9), p('cy', 6), 0);
     this.om[0].rotation.set(p('oEx'), 0, p('oEz')); this.om[1].rotation.set(p('oDx'), 0, -p('oDz')); this.co[0].rotation.x = p('cE'); this.co[1].rotation.x = p('cD'); this.qu[0].rotation.set(p('qE'), 0, p('qEz')); this.qu[1].rotation.set(p('qD'), 0, -p('qDz')); this.jo[0].rotation.x = p('jE'); this.jo[1].rotation.x = p('jD');
   }
 }
-export const ELENCO = {
-  zefa: { nome: 'Dona Zefa', alt: 1.04, pele: '#9a6240', cabelo: { tipo: 'coque', cor: '#dcd6d0' }, sobr: '#cfc8c2', roupa: 'vestido', c1: '#7a4fa3', c2: '#ffcf33', calca: '#7a4fa3', avental: 1, oculos: 1, bota: '#5a3a2a' },
-  tiao: { nome: 'Seu Tião', alt: 1.2, pele: '#6d4128', cabelo: { tipo: 'curto', cor: '#3a3230' }, barba: '#b8b2ac', roupa: 'camisa', c1: '#f5f1e6', c2: '#1d6fb8', listra: 1, calca: '#3d5a73', bermuda: 1, chapeu: '#e8c987', fita: '#1d6fb8', bota: '#6d452b' },
-  nina: { nome: 'Nina', alt: .84, pele: '#d9a27a', cabelo: { tipo: 'cachos', cor: '#a8482a' }, sobr: '#7a3420', roupa: 'vestido', c1: '#27b0a6', c2: '#fff6ea', calca: '#27b0a6', bota: '#e8468f' },
-  bento: { nome: 'Bento', alt: 1.22, pele: '#c98d66', cabelo: { tipo: 'curto', cor: '#4a3024' }, barba: '#4a3024', roupa: 'camisa', c1: '#1d3f5e', c2: '#1d3f5e', calca: '#2b3f46', bota: '#2a2a2a', chapeu: '#22384a', fita: '#e2b33c' },
-  iris: { nome: 'Íris', alt: 1.16, pele: '#e0b08c', cabelo: { tipo: 'longo', cor: '#8f8a96' }, sobr: '#77727e', roupa: 'poncho', c1: '#2e7d5b', c2: '#f4c95d', camisa: '#efe3cc', calca: '#5a4a3c', bota: '#5a3a2a' },
-  anisio: { nome: 'Anísio', alt: 1.2, pele: '#c98d66', cabelo: { tipo: 'longo', cor: '#6a625c' }, sobr: '#5a524c', barba: '#6a625c', roupa: 'camisa', c1: '#8fa6a0', c2: '#5f7a78', listra: 1, calca: '#6a5a48', bermuda: 1, bota: '#6d452b' },
-  dora: { nome: 'Dora', alt: 1.1, pele: '#7a4a30', cabelo: { tipo: 'coque', cor: '#2a1a14' }, roupa: 'vestido', c1: '#e8468f', c2: '#ffcf33', calca: '#e8468f', avental: 1, lencoCab: '#27b0a6', bota: '#5a3a2a' },
-  moacir: { nome: 'Moacir', alt: 1.18, pele: '#5a3522', cabelo: { tipo: 'cachos', cor: '#1c1210' }, roupa: 'camisa', c1: '#e07a1f', c2: '#fff6ea', listra: 1, calca: '#c9b79c', bermuda: 1, oculos: 1, bota: '#6d452b' },
+export const ELENCO = { // nome, bicho e tom de voz
+  zefa: ['Dona Zefa', 'coruja', 330], tiao: ['Seu Tião', 'lontra', 165], nina: ['Nina', 'mico-leão-dourado', 560], bento: ['Bento', 'onça-pintada', 190],
+  iris: ['Íris', 'raposa-do-campo', 270], anisio: ['Anísio', 'raposa-do-campo', 170], dora: ['Dora', 'quati', 380], moacir: ['Moacir', 'bicho-preguiça', 210],
 };
 
 // Tira de pano que balança (lenço, rabiola)

@@ -1,6 +1,6 @@
 // Gera o relevo, as cores e a vegetação. Roda num Worker (gera-worker.js) ou direto, se ele não abrir.
 import { clamp, lerp, ss, sorte, ruido, fbm, crista } from './ruido.js';
-import { N, CEL, MEIO, LUGARES, ILHAS, RIO, LAGO, ESTRADAS, MOINHOS } from './lugares.js';
+import { N, CEL, MEIO, LUGARES, ILHAS, RIO, LAGO, ESTRADAS, MOINHOS, calcada } from './lugares.js';
 
 const nA = ruido(41), nB = ruido(97), nC = ruido(1311), nD = ruido(777);
 const TOPO = 146;
@@ -209,8 +209,9 @@ export function gerar(aviso = () => { }) {
       // terra das estradas e da praça
       const e = De[o] < 17 ? ss(3.6, 1.5, De[o] + 1.4 * (w - .5)) : 0;
       mix3(k, du > .5 ? [232, 214, 184] : [198, 166, 124], e * .92); g *= 1 - ss(.1, .6, e);
-      const dv = Math.hypot(x - 60, z - 975), pr = ss(46, 30, dv + 9 * (w - .5));
-      mix3(k, [214, 176, 128], pr * .85); g *= 1 - pr;
+      const dv = Math.hypot(x - 60, z - 975), pr = calcada(x, z), jd = ss(58, 40, dv + 9 * (w - .5));
+      mix3(k, [112 + 20 * w, 152 + 10 * v, 72], jd * .9); g *= 1 - jd * .3; // o vilarejo é gramado e verde
+      mix3(k, [196, 164, 122], pr * .85); g *= 1 - pr;
       // fundo do mar
       if (h < .4) { const f = ss(.4, -9, h); mix3(k, [92, 142, 132], f); g = 0; }
       const claro = .94 + .12 * w;
