@@ -1,9 +1,9 @@
 // A campanha: lugares, criaturas, etapas da história e o que cada pessoa faz. As falas ficam em falas.js e as missões em missoes.js.
 import { MAPS, MONS, BANDOS, NAMES, TALK, CLIMA, NAT, STONE, dye, BICHO } from './data.js';
 import { gera } from './masmorra.js';
-import { FALAS, CLIMAS } from './falas.js';
+import { FALAS, CLIMAS, VARIA } from './falas.js';
 import { cond } from './missoes.js';
-import { FALAS_M, CLIMAS_M, LUGARES, ONDE, CASOS, ANOTA, tem } from './misterios.js';
+import { FALAS_M, CLIMAS_M, LUGARES, ONDE, CASOS, ANOTA, provas } from './misterios.js';
 import { PESSOAS } from './pessoas.js';
 Object.assign(TALK, FALAS, FALAS_M); Object.assign(CLIMA, CLIMAS, CLIMAS_M); for (const k in PESSOAS) NAMES[k] = PESSOAS[k].nome;
 Object.assign(NAMES, { sineiro: 'Sineiro', mascara: 'A Máscara', reflexo: 'Reflexo', gata: 'Gata cinzenta', mimir: 'Mímir', fenrir: 'Fenrir', garm: 'Garm', ammit: 'Ammit', escriba: 'Escriba de Bronze', ninguem: 'Ninguém', mar: 'Mar de Antes', prova_teo: 'Armadura Vazia', prova_sig: 'Valquíria', prova_anu: 'Juiz', prova_iar: 'Voz das páginas', fenrirzinho: 'Dragãozinho' });
@@ -145,14 +145,14 @@ C('barca', {
 C('caco', {
   ...TEMAS.torre, tiles: { ...pedra('#c4ecf6', '#e2d8ff', '#6aa8cc'), '=': { k: 'wood', c: '#c49a70', side: '#7b5a44', walk: true, wood: 1, h: 0 } }, name: 'Porto Caco', mundo: 'partido', raiz: 'caco', depth: 2, sea: 1, music: 'vidro', vida: { gaiv: 2 },
   rows: planta(28, 26, [['=', 13, 2, 2, 24], ['=', 3, 11, 22, 2], ['=', 3, 6, 7, 5], ['=', 18, 5, 7, 6], ['=', 5, 13, 6, 5], ['=', 17, 13, 7, 6], ['=', 10, 2, 8, 4]], 2, ' ', null),
-  objs: [casa(4, 6, 4, 3, { roof: '#4f78b8' }), casa(20, 5, 4, 3, { roof: '#8a5ab0' }), casa(5, 14, 4, 3, { roof: '#c2503d' }), casa(19, 15, 4, 3, { roof: '#5a9a58' }), npc('cora', 'cora', 15, 4, { until: 'tabua' }), npc('ninov', 'ninov', 23, 13, { ate: 'relume' }), [{ t: 'pipa', id: 'pipa', se: 'relume' }, 23, 13], npc('juca', 'juca', 17, 14), npc('juba', 'juba', 12, 20, {}), npc('ju', 'ju', 8, 10), [{ t: 'save' }, 11, 3], npc('leif', 'barco', 15, 21), [{ t: 'chest', item: ['gelG', 2] }, 24, 12]],
+  objs: [casa(4, 6, 4, 3, { roof: '#4f78b8' }), casa(20, 5, 4, 3, { roof: '#8a5ab0' }), casa(5, 14, 4, 3, { roof: '#c2503d' }), casa(19, 15, 4, 3, { roof: '#5a9a58' }), npc('cora', 'cora', 15, 4, { until: 'tabua' }), npc('ninov', 'ninov', 23, 13, { ate: 'relume' }), [{ t: 'pipa', id: 'pipa', se: 'relume' }, 23, 13], npc('juca', 'juca', 17, 14), npc('juba', 'juba', 18, 18, {}), npc('ju', 'ju', 8, 10), [{ t: 'save' }, 11, 3], npc('leif', 'barco', 15, 21), [{ t: 'chest', item: ['gelG', 2] }, 24, 12]],
   deco: [['barrel', 9.4, 13.6, 0], ['crate', 10.4, 12.6, .3], ['crate', 17.6, 10.4, .2], ['post', 12.6, 10.6, 0], ['post', 15.4, 13.4, 0], ['line', 21, 13.8, .1], ['boat', 7, 21, .6, 0, 0], ['boat', 21.6, 21.6, 1.3, 0, 0], ['boat', 1.6, 14, 2, 0, 0], ['naufragio', 25, 24, .4, 0, 0], ['crystal', 11.4, 5.4, 0, 3, 0], ['crystal', 24.4, 9.6, 0, 6, 0]],
   exits: [{ z0: 24.7, to: 'partido', at: [0, 16.4] }], entry: [14, 22.8],
 });
 { const V = MAPS.vila, G = Object.fromEntries(Object.entries(V.tiles).map(([k, t]) => [k, { ...t, c: t.k === 'path' ? '#e6f6fb' : t.wood ? '#a8d4e4' : '#b4e2ee', side: '#6aa2c4', flower: 0 }])), v = { tint: '#a8e6ff' };
   C('vidro', { ...V, cidade: 1, name: 'Vila de Vidro', tiles: G, biome: 'vidro', vida: {}, air: 'cinza', music: 'mar', arena: 'vidro', sky: '#5f86a8', hemi: ['#e8f4ff', '#8aa0d0', 1.8], sun: ['#e8f0ff', 1.7], ground: { way: 'cobble', wayColor: '#dcecf4', ks: .19, tint: ['#e8faff', '#b8d8f0'] }, look: { amb: '#cfdcf0', cloud: .3, shade: [.88, .94, 1.14], high: [1.02, 1.02, 1.02], sat: .6, mist: ['#cfe8f8', -1.6, -.3, .4, .8], dof: DOF }, water: ['#8fb8d0', '#b8dcea', '#eefcff'],
     marks: { ...V.marks, B: { t: 'npc', who: 'bere', id: 'bere_v', under: 'A' }, I: { t: 'nada', under: 'A' }, Z: { t: 'npc', who: 'zito', id: 'zito_v', under: '.', ...v }, N: { t: 'npc', who: 'nino', id: 'nino_v', under: '.', ...v }, O: { t: 'npc', who: 'tonho', id: 'tonho_v', under: '.', ...v } }, exits: [{ z0: 20.6, to: 'mundo', at: [-19.6, 11] }], deco: [...(V.deco || []), ...[[5.5, 9.5], [8.5, 12.4], [16.5, 11.5], [19.5, 14.5], [6.5, 15.5], [15.5, 6.5], [10.4, 15.4]].map(([x, z], i) => ['crystal', x, z, i, undefined, 0])] }); }
-{ const V = MAPS.vila; V.cidade = 1; V.raiz = 'vila'; V.mundo = 'mundo'; V.objs = [npc('caetano', 'caetano', 13, 2, { se: 'c8fim' }), npc('marina', 'marina', 15, 3, { se: 'c9fim' }), npc('skuld', 'skuldf', 15, 8, { se: 'c8fim' }), npc('fenrirgrande', 'fenrir', 16, 14, { fera: 'fenrir', k: .62, se: 'c8fim' })]; MAPS.vidro.objs = [npc('leif', 'barco', 13, 18)]; MAPS.vidro.raiz = 'vila'; MAPS.vidro.mundo = 'mundo'; }
+{ const V = MAPS.vila; V.cidade = 1; V.raiz = 'vila'; V.mundo = 'mundo'; V.objs = [npc('caetano', 'caetano', 13, 2, { se: 'c8fim' }), npc('marina', 'marina', 15, 3, { se: 'c9fim' }), npc('skuld', 'skuldf', 15, 8, { se: 'c8fim' }), npc('reflexo', 'oet', 16.6, 11.4, { se: 'oet&c9fim' }), npc('fenrirgrande', 'fenrir', 16, 14, { fera: 'fenrir', k: .62, se: 'c8fim' })]; MAPS.vidro.objs = [npc('leif', 'barco', 13, 18)]; MAPS.vidro.raiz = 'vila'; MAPS.vidro.mundo = 'mundo'; }
 for (const k of ['norte', 'sol', 'santuario']) { MAPS[k].raiz = k; MAPS[k].mundo = 'mundo'; }
 
 // ---------- mapas-múndi ----------
@@ -241,13 +241,14 @@ c9fim|Volte para casa. Todos|vila|9`.split('\n').map(l => { const [f, t, m, c] =
 export const CAPITULOS = ['As três centelhas', 'O lobo e a fita', 'A árvore que adoece', 'O Livro de Tot', 'As doze horas', 'O homem sem rosto', 'Quatro luzes', 'O Mar de Antes', 'O quarto prato'];
 export const etapa = F => ETAPAS.find(e => !F[e.f]);
 /** cartas que ainda faltam, na ordem dos lugares */
-export const faltam = F => LUGARES.filter(l => ANOTA[l.id].caso === 'cartas' && !F[l.id]);
+const carta = id => /^c\d$/.test(id);
+export const faltam = F => LUGARES.filter(l => carta(l.id) && !F[l.id]);
 const semPista = F => ['p_gem', 'p_diario'].some(p => !F[p]);
 /** o mapa da etapa atual: em algumas, muda conforme o que falta achar */
 function destino(F, e, mundo) { if (e.f === 'prato' && semPista(F)) return 'nau1'; if (e.f === 'cartas') { const L = faltam(F); if (L.length) return (L.find(l => MAPS[l.m].mundo === mundo) || L[0]).m; } return e.m; }
 /** texto do objetivo, com a conta do que falta */
 export function objetivoDe(S) {
-  const F = S.flags, e = etapa(F); if (!e) return null; if (e.f === 'roubo') { const n = tem(S, 'fita'); return n < 3 ? `Descubra quem roubou a Gleipnir. Pistas: ${n} de 3` : 'Conte a Hilda quem roubou a Gleipnir'; }
+  const F = S.flags, e = etapa(F); if (!e) return null; if (e.f === 'roubo') { const n = provas(S, 'fita'); return n < 3 ? `Descubra quem roubou a Gleipnir. Pistas: ${n} de 3` : 'Conte a Hilda quem roubou a Gleipnir'; }
   if (e.f === 'prato' && semPista(F)) return 'Procure pistas no naufrágio, na praia do leste de Areluz'; if (e.f === 'cartas') { const L = faltam(F); if (L.length) return `Cartas do mar: ${6 - L.length} de 6. Falta uma ${ONDE[L[0].id]}`; } return e.t;
 }
 /** lugar do mapa-múndi atual que leva à etapa (ou ao porto, se for em outro mar) */
@@ -255,23 +256,35 @@ export function rumo(F, mundo) { const e = etapa(F); if (!e) return null; const 
 const porto = m => MAPS[m].places.find(p => PORTOS.some(q => q[0] === p.to));
 /** o que acontece ao vencer cada chefe: cenas, marcas extras e se o grupo volta para fora */
 export const DEPOIS = {
-  sino: { cenas: ['depois_sineiro'], sai: 1 }, roubo: { cenas: ['depois_reflexo'] }, elenco: { cenas: ['depois_elenco'] }, mascara: { cenas: ['depois_mascara'], faz: 'chama', para: 'vila' },
-  norte: { cenas: ['venceu_norte'] }, sol: { cenas: ['venceu_sol'] }, boss: { cenas: ['venceu'] }, fornalha: { cenas: ['depois_fornalha'], sai: 1 }, espirito: { cenas: ['depois_espirito'] }, ninhada: { cenas: ['depois_ninho'] }, fenrir: { cenas: ['depois_fenrir'], sai: 1 }, filhote: { cenas: ['depois_filhote'], mimir: 1, sai: 1 }, garm: { cenas: ['depois_garm'] }, valvidro: { cenas: ['depois_valvidro'], sai: 1 },
+  sineiro: { cenas: ['depois_sineiro'], marca: 'sino', sai: 1 }, roubo: { cenas: ['depois_reflexo'], faz: 'nomeia' }, elenco: { cenas: ['depois_elenco'], faz: 'presente' }, mascara: { cenas: ['depois_mascara'], faz: 'chama', para: 'vila' },
+  norte: { cenas: ['venceu_norte'] }, sol: { cenas: ['venceu_sol'] }, boss: { cenas: ['venceu'] }, fornalha: { cenas: ['depois_fornalha'], sai: 1 }, espirito: { cenas: ['depois_espirito'] }, ninhada: { cenas: ['depois_ninho'] }, fenrir: { cenas: ['depois_fenrir', 'fenrir1'], sai: 1 }, filhote: { cenas: ['depois_filhote'], mimir: 1, sai: 1 }, garm: { cenas: ['depois_garm'] }, valvidro: { cenas: ['depois_valvidro'], sai: 1 },
   escriba: { cenas: ['depois_escriba'] }, ninguem1: { cenas: ['depois_ninguem1'], sai: 1 }, serket: { cenas: ['depois_serket'], sai: 1 }, ammit: { cenas: ['depois_ammit'] }, apofis2: { cenas: ['depois_apofis2'], marca: 'w4', para: 'barca' }, ninguem2: { cenas: ['depois_ninguem2'], para: 'vidro' },
   prova_teo: { cenas: ['depois_pteo'], marca: 'pteo', sai: 1 }, prova_sig: { cenas: ['depois_psig'], marca: 'psig', sai: 1 }, prova_anu: { cenas: ['depois_panu'], marca: 'panu', sai: 1 }, prova_iar: { cenas: ['depois_piara'], marca: 'piara', sai: 1 }, eco: { cenas: ['depois_eco'] }, ninguem3: { cenas: ['depois_ninguem3'] }, mar: { cenas: ['depois_mar'], para: 'vila' },
 };
-export const ANTES = { sino: ['antes_sineiro'], roubo: ['antes_reflexo'], norte: ['chefe_norte'], sol: ['chefe_sol'], boss: ['chefe'], espirito: ['antes_espirito'], ninhada: ['antes_ninho'], ninguem1: ['livro', 'antes_ninguem1'], prova_teo: ['antes_pteo'], prova_sig: ['antes_psig'], prova_anu: ['antes_panu'], prova_iar: ['antes_piara'] };
-/** cenas ao entrar num lugar: [mapa, cena, condição] (cada uma toca uma vez) */
-export const CHEGADAS = [['mundo', 'sino_ouve', 'norte&sol&!sino'], ['nau1', 'nau_chega'], ['vila', 'quarto', 'c8fim&!prato'], ['palco1', 'palco_chega'], ['brisa', 'c2chega'], ['brisa', 'roubo0', 'gleipnir&!roubo'], ['mina1', 'mina_chega'], ['lyngvi1', 'lyngvi_chega'], ['urd', 'urd_chega'], ['hel1', 'hel_chega'], ['menfis', 'menfis_chega'], ['arq1', 'arq_chega'], ['passo1', 'passo_chega'], ['barca', 'barca_chega'], ['duat1', 'duat_chega'], ['caco', 'caco_chega'], ['torre1', 'torre_chega'], ['vidro', 'vidro_chega'], ['pteo1', 'pteo_chega'], ['psig1', 'psig_chega'], ['panu1', 'panu_chega'], ['piara1', 'piara_chega'], ['mar1', 'mar_chega'], ['mar2', 'mar2_chega'], ['mar3', 'mar3_chega'], ['mar4', 'mar4_chega']];
+export const ANTES = { sineiro: ['antes_sineiro'], roubo: ['antes_reflexo'], norte: ['chefe_norte'], sol: ['chefe_sol'], boss: ['chefe'], espirito: ['antes_espirito'], ninhada: ['antes_ninho'], ninguem1: ['livro', 'antes_ninguem1'], prova_teo: ['antes_pteo'], prova_sig: ['antes_psig'], prova_anu: ['antes_panu'], prova_iar: ['antes_piara'] };
+/** cenas ao entrar num lugar: [mapa, cena, condição] (cada uma toca uma vez). Se existir CENAS['chega_' + cena], ela roda logo depois */
+export const CHEGADAS = [['mundo', 'pegadas', 'iara&!norte&!sol'], ['sol', 'sol_chega', 'sigrun&!anubis'], ['mundo', 'sino_ouve', 'norte&sol&!sino'], ['mundo', 'depois_sineiro', 'sineiro&!p_sineiro'], ['nau1', 'nau_chega'], ['vila', 'quarto', 'c8fim&!prato'], ['palco1', 'palco_chega'], ['brisa', 'c2chega'], ['brisa', 'roubo0', 'gleipnir&!roubo'], ['brisa', 'carinho', 'fenrir&!relume'], ['mina1', 'mina_chega'], ['lyngvi1', 'lyngvi_chega'], ['urd', 'urd_chega'], ['urd', 'bigode', 'filhote&!c3c'], ['hel1', 'hel_chega'], ['menfis', 'menfis_chega'], ['arq1', 'arq_chega'], ['passo1', 'passo_chega'], ['barca', 'barca_chega'], ['barca', 'amanhecer', 'apofis2&!c6a'], ['duat1', 'duat_chega'], ['caco', 'caco_chega'], ['caco', 'limonada', 'c7a&!relume'], ['vila', 'vespera', 'relume&!eco'], ['torre1', 'torre_chega'], ['vidro', 'vidro_chega'], ['pteo1', 'pteo_chega'], ['psig1', 'psig_chega'], ['panu1', 'panu_chega'], ['piara1', 'piara_chega'], ['mar1', 'mar_chega'], ['mar2', 'mar2_chega'], ['mar3', 'mar3_chega'], ['mar4', 'mar4_chega']];
+/** a versão da cena que vale agora: "nome?condição" em falas.js e misterios.js */
+export function versao(S, k) { NAMES.reflexo = S.flags.oet ? 'Oét' : 'Reflexo'; let o = k; for (const [c, v] of VARIA[k] || []) if (cond(S, c)) o = v; return o; }
 /** o que cada pessoa faz na história. Devolve true se já cuidou da conversa; senão, vêm as missões e o papo.
-    c: { F, S, fala(cena), marca(flag), pergunta(titulo, texto, opções), loja(nome, fala, teto, reforço), barco() } */
+    c: { F, S, fala(cena), marca(flag), pergunta(titulo, texto, opções), loja(nome, fala, teto, reforço), barco(), ganha([[coisa, n]]), laco(quem, n), avisa(texto), cura() } */
 /** uma pessoa conta o que viu, só enquanto o roubo está em aberto e uma vez cada */
 async function pistaDe(c, p) { if (!c.F.gleipnir || c.F.roubo || c.F[p]) return; await c.fala(p); c.pista(p); return true; }
 /** a acusação, na casa de Hilda */
 async function acusa(c) {
-  if (tem(c.S, 'fita') < 3) { await c.fala('r_hilda'); return true; }
-  const Q = ['helga', 'brokk', 'leif', 'ari'], i = await c.pergunta('Quem pegou a fita?', 'Hilda junta a vila inteira em volta da fogueira. Confira o caderno antes de apontar.', ['Helga, a cozinheira', 'Brokk, o ferreiro', 'Leif, o barqueiro', 'Ari, o menino', 'Ainda não sei']);
-  if (i === 4) return true; if (i) { await c.fala('acusa_' + Q[i]); return true; } c.luta({ who: 'reflexo1', foes: ['reflexo1'], boss: 1, gone: 'roubo', nv: 13, arena: 'norte' }); return true;
+  if (provas(c.S, 'fita') < 3) { await c.fala('r_hilda'); return true; }
+  const Q = ['brokk', 'helga', 'ari', 'leif'], i = await c.pergunta('Quem pegou a fita?', 'Hilda junta a vila inteira em volta da fogueira. Confira o caderno antes de apontar.', ['Brokk, o ferreiro', 'Helga, a cozinheira', 'Ari, o menino', 'Leif, o barqueiro', 'Ainda não sei']);
+  if (i === 4) return true; if (i !== 1) { c.F.r_errou = 1; await c.fala('acusa_' + Q[i]); return true; } c.luta({ who: 'reflexo1', foes: ['reflexo1'], boss: 1, gone: 'roubo', nv: 13, arena: 'norte' }); return true;
+}
+/** o que fazer com o reflexo que ficou sem dono: ele se lembra disso no teatro do capítulo 9 */
+async function nomeia(c) {
+  const i = await c.pergunta('O reflexo sem dono', 'Ele está sem nome, sem dono e com frio. O que o Téo faz?', ['Dar um nome só dele', 'Dar a manta da mochila', 'Só pegar a fita']);
+  if (i < 2) { c.F[i ? 'manta' : 'oet'] = 1; c.avisa(i ? 'O reflexo vai se lembrar da manta' : 'Oét vai se lembrar disso'); } await c.fala(['reflexo_nome', 'reflexo_manta', 'reflexo_vai'][i]);
+  const errou = c.F.r_errou; await c.fala(errou ? 'hilda_palpite' : 'hilda_certeza'); c.ganha(errou ? [['ouro', 300]] : [['ouro', 900], ['gelG', 1], ['vidro', 3]]);
+}
+/** a última noite antes de descer: quem o Téo escolhe ganha um título e um laço mais forte */
+async function vespera(c) {
+  const Q = ['iara', 'sigrun', 'anubis'], k = Q[await c.pergunta('A última noite', 'Com quem o Téo fica um pouco?', ['Com Iara, na escada do farol', 'Com Sigrún, no terreiro', 'Com Anúbis, no cais'])]; await c.fala('vespera_' + k); c.F['vesp_' + k] = 1; c.laco(k, 25);
 }
 /** o quarto prato: quatro perguntas que juntam as pistas do jogo todo */
 async function junta(c) {
@@ -284,24 +297,31 @@ async function junta(c) {
 }
 /** as seis cartas e o nome escondido nelas */
 async function cartas(c) {
-  if (faltam(c.F).length) return c.fala('cartas_falta'); await c.fala('cartas_ok'); const L = CASOS.cartas.pistas.map((p, i) => `<br>${i + 1}. ${ANOTA[p].txt.split(/[.:?] /)[0].replace('”', '')}…`).join('');
+  if (faltam(c.F).length) return c.fala('cartas_falta'); await c.fala('cartas_ok'); const L = CASOS.cartas.pistas.filter(carta).map((p, i) => `<br>${i + 1}. ${ANOTA[p].txt.split(/[.:?] /)[0].replace('”', '')}…`).join('');
   for (;;) { const o = ['Marina', 'Morgana', 'Benedita', 'Alma'].sort(() => Math.random() - .5), k = await c.pergunta('O nome escondido', `“A primeira letra de tudo ainda é minha.”<br>${L}`, o); if (o[k] === 'Marina') break; await c.fala('cartas_no'); }
   await c.fala('nome'); c.marca('cartas');
 }
 export const CENAS = {
   tonho: async c => { if (c.F.fim && !c.F.w2) { await c.fala('c2tonho'); c.marca('w2'); return true; } },
   hilda: async c => { if (c.F.gleipnir && !c.F.roubo) return acusa(c); if (!c.F.c2b) { await c.fala('hilda0'); c.marca('c2b'); return true; } if (!c.F.c2c) { await c.fala('hilda1'); return true; } },
+  nomeia, chega_vespera: vespera,
+  chega_limonada: async c => { const i = await c.pergunta('A limonada da Cora', 'Limão demais?', ['Demais', 'Está ótima']); await c.fala(i ? 'limao_nao' : 'limao_sim'); if (i) c.F.mentiu = 1; c.cura(); c.ganha(i ? [['gelL', 2]] : [['gelG', 1], ['vidro', 4]]); },
+  // quem ganhou um nome não entra em elenco nenhum
+  antes_elenco: async (c, e) => { if (c.F.oet) e.foes = e.foes.filter(f => f !== 'aves_teo'); },
+  presente: async c => { if (c.F.oet) { c.S.secretas.aves_teo = 1; c.ganha([['vidro', 12], ['gelG', 2]]); } else if (c.F.manta) c.ganha([['gelG', 3], ['vidro', 6]]); },
+  oet: async c => { await c.fala('oet_vila'); return true; },
+  nino: async c => { if (c.F.iara && !c.F.c_homem) { await c.fala('nino_praia'); return true; } if (c.F.fim && !c.F.p_quinta && !c.F.prato) { await c.fala('nino_quinta'); return true; } },
   ari: c => pistaDe(c, 'r_ari'), brokk: c => pistaDe(c, 'r_brokk'), leif: c => pistaDe(c, 'r_leif'),
-  hilda_: c => c.fala(c.F.relume ? 'hilda4' : c.F.fenrir ? 'hilda3' : 'hilda2'),
+  hilda_: c => c.fala(c.F.mar ? 'hilda4' : c.F.fenrir ? 'hilda3' : 'hilda2'),
   andarilho: async c => { if (!c.F.c2c) { await c.fala('odin0'); c.marca('c2c'); return true; } },
   andarilho_: c => c.fala(c.F.fenrir ? 'odin4' : c.F.gleipnir ? 'odin3' : c.F.fornalha ? 'odin2' : 'odin1'),
   gata: async c => { if (await pistaDe(c, 'r_gato')) return true; if (!c.F.fornalha || c.F.gato) return c.fala('gata1'); await c.fala('gata0'); if (await c.pergunta('A gata cinzenta', 'Como se escuta o passo de um gato?', ['Correndo atrás dele', 'Ficando quieto, sem pedir nada', 'Balançando um guizo']) === 1) { await c.fala('gata_ok'); c.marca('gato'); } else await c.fala('gata_no'); },
   sindri: async c => { if (c.F.gleipnir && !c.F.roubo) { await c.fala('roubo_sindri'); return true; } const p = c.F.gato && c.F.espirito && c.F.ninhada; if (!c.F.gleipnir && p) { await c.fala('sindri2'); c.marca('gleipnir'); c.F.s_roubo0 = 1; await c.fala('roubo0'); return true; } if (!c.F.gleipnir) { await c.fala('sindri1'); if (await c.pergunta('Forja de Sindri', 'Quer reforçar o equipamento enquanto isso?', ['Ver a forja', 'Agora não']) === 0) c.loja('Forja dos irmãos', 'Reforçamos qualquer coisa. Menos paciência.', 1800, 5); return true; } },
-  sindri_: c => c.loja('Forja dos irmãos', 'Fornalha nova, vida nova! O que vai ser?', 1800, 5),
+  sindri_: async c => { if (!c.F.d_sindri3) { c.F.d_sindri3 = 1; await c.fala('sindri3'); } c.loja('Forja dos irmãos', 'Tudo que sai daqui sai quente. O que vai ser?', 1800, 5); },
   tonho_: async c => { await c.fala('tonho'); if (c.F.w2) c.barco(); }, leif_: async c => { await c.papo('leif'); c.barco(); }, barco: c => c.barco(),
   urd: async c => { if (!c.F.c3a) { await c.fala('urd0'); c.marca('c3a'); } else if (!c.F.filhote) await c.fala('urd1'); else if (!c.F.c3c) { await c.fala('urd2'); c.marca('c3c'); } else if (!c.F.valvidro) await c.fala('urd3'); else if (!c.F.w3) { await c.fala('urd4'); c.marca('w3'); } else await c.fala('urd4'); return true; },
   skuld: async c => { if (!c.F.c3a || (c.F.filhote && !c.F.c3c) || (c.F.valvidro && !c.F.w3)) return CENAS.urd(c); }, skuld_: c => c.fala('urd3'), verdandi_: c => c.fala('urd1'),
-  nefru: async c => { if (!c.F.c4b) { await c.fala('nefru0'); c.marca('c4b'); return true; } if (c.F.ninguem1 && !c.F.c4d) { await c.fala('nefru2'); c.marca('c4d'); return true; } }, nefru_: c => c.fala(c.F.c4d ? 'nefru2' : 'nefru1'),
+  nefru: async c => { if (!c.F.c4b) { await c.fala('nefru0'); c.marca('c4b'); return true; } if (c.F.ninguem1 && !c.F.c4d) { await c.fala('nefru2'); c.marca('c4d'); return true; } }, nefru_: c => c.fala(c.F.c4d ? 'nefru3' : 'nefru1'),
   sabah: async c => { if (!c.F.c4b || c.F.n_sabah || c.F.mf_nomes) return; await c.fala('n_sabah'); c.pista('n_sabah'); return true; },
   sabah_: async c => { await c.papo('sabah'); c.loja('Tenda da Sabah', 'O conselho é grátis. O resto a gente negocia.', 9999, 7); },
   rab: async c => { if (!c.F.c5a) { await c.fala('ra0'); c.marca('c5a'); return true; } }, rab_: c => c.fala(c.F.apofis2 ? 'ra2' : 'ra1'),
@@ -313,7 +333,8 @@ export const CENAS = {
   caetano: async c => { if (c.F.tabua && !c.F.cartas) { await cartas(c); return true; } },
   caetano_: c => c.fala(c.F.c9fim ? 'caetano_9' : c.F.prato ? 'caetano_8' : 'caetano_fim'),
   ninov: async c => { if (!c.F.k_pipa) { await c.fala('k_pipa'); c.pista('k_pipa'); return true; } if (!c.F.k_vidro) { await c.fala('k_vidro'); c.pista('k_vidro'); return true; } }, ninov_: c => c.fala('ninov_'),
-  pipa: async c => { await c.fala(c.F.k_pipa ? 'pipa_fim' : 'pipa_so'); },
+  // quem não conversou com o velho a tempo ainda acha o recado dele
+  pipa: async c => { if (!c.F.k_pipa || !c.F.k_vidro) { await c.fala('pipa_bilhete'); c.pista('k_pipa'); c.pista('k_vidro'); } else await c.fala('pipa_so'); },
   chama: async c => { for (;;) { const i = await c.pergunta('Ela está de costas', 'Só um nome vai fazer essa mulher se virar.', ['Cora', 'Marina', 'Mãe']); if (i === 0) { await c.fala('chama_cora'); continue; } await c.fala(i === 1 ? 'chama_marina' : 'chama_mae'); break; } await c.fala('volta'); }, fenrir_: c => c.fala('fenrir_vila'), eco_thor_: c => c.fala('mar2_chega'), eco_set_: c => c.fala('mar3_chega'),
 };
 MAPS.duat1.volta = 'barca';

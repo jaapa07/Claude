@@ -1,6 +1,102 @@
-// Falas da campanha, do capítulo 2 ao 8. Cada cena começa com "# nome"; cada linha é "quem.humor texto"
+// Falas da campanha. Cada cena começa com "# nome"; cada linha é "quem.humor texto"
 // (humor: n neutro, f feliz, b bravo, t triste, s susto; sem humor = neutro). "aviso" é o narrador.
+// "# nome?condição" é outra versão da mesma cena, para outro momento da história (a última que vale ganha).
 const TEXTO = `
+# intro
+aviso Doze anos atrás, numa noite sem lua.
+aviso Água gelada. Alguém segura o seu braço esquerdo com toda a força e grita um nome por cima das ondas.
+aviso Você nunca consegue ouvir que nome é.
+teo.s De novo esse sonho... E o braço tremendo, como sempre.
+teo.s Espera. O farol... apagou? Em cem anos isso nunca aconteceu!
+aviso Três riscos de luz saem da lanterna, cruzam o céu e somem atrás da ilha.
+aviso Lá embaixo, no cais, um homem de máscara branca vê a luz fugir. Ele ergue a mão, como quem chama. Ou como quem dá tchau.
+teo.b Ei! Quem está aí?
+aviso Téo pisca. No cais não há mais ninguém.
+teo Dona Berê deve estar lá em cima. É melhor eu correr.
+# bere0
+bere.s Téo! A Chama saltou da lanterna, como se alguém tivesse chamado por ela!
+teo.s Vó, tinha um homem de máscara no cais!
+bere No cais? Eu olhei daqui de cima a noite inteira, menino. Não tinha ninguém.
+bere.t A Chama é a última brasa do primeiro sol. Ela não quis ir com quem chamou. Partiu-se em três centelhas e fugiu.
+bere.t Uma caiu no gelo dos nórdicos, outra nas areias do Egito. A terceira foi para o Santuário da Maré.
+bere.t Sem a luz do farol, o mar vai subir até cobrir a vila.
+iara.b Eu tenho o mapa dos portais. E um cajado. E pouca paciência.
+teo.f Iara! Você vem junto?
+iara.f Alguém precisa cuidar de você. Vamos pela ponte, ao sul.
+# bere1?norte
+bere.f Uma centelha! Dá para sentir daqui, parece um forno aberto. Agora falta o portal dourado, no sul da ilha.
+bere.t Provem a sopa antes de ir. Falta alguma coisa, não falta? Limão, acho. Que bobagem. Aqui em casa ninguém gosta de limão.
+# bere1?sol&!norte
+bere.f Uma centelha! Dá para sentir daqui, parece um forno aberto. Agora falta o portal azul, no norte da ilha.
+bere.t Provem a sopa antes de ir. Falta alguma coisa, não falta? Limão, acho. Que bobagem. Aqui em casa ninguém gosta de limão.
+# bere1?norte&sol
+bere.t Três batidas de sino. Eu contei da cama. Vêm da praia do leste, e daquele lado não ancora barco nenhum.
+# bere1?sino
+bere.f A água recuou! O portão do Santuário está livre. É seguir a estrada até o fim. E levem casaco.
+# bere2?relume
+bere.f O farol está aceso e a vila está fazendo barulho. Agora vão. Quem espera, espera melhor com sopa no fogo.
+# nino_praia
+nino.s Téo! Eu vi o homem de máscara! Ele estava em pé EM CIMA da água!
+teo.s Você falou com ele?!
+nino Perguntei quem ele era. Ele disse que não era ninguém.
+nino.t Aí ficou olhando para a sua casa um tempão. Com cara de quem esqueceu a chave.
+teo Que cara? Você não disse que ele estava de máscara?
+nino.b Dava para ver pelo ombro!
+# nino_praia?fim
+nino.s Téo! Eu esqueci de contar! Na noite em que o farol apagou, eu vi um homem de máscara em pé EM CIMA da água!
+teo.s Você ESQUECEU?!
+nino Perguntei quem ele era. Ele disse que não era ninguém.
+nino.t Aí ficou olhando para a sua casa um tempão. Com cara de quem esqueceu a chave.
+teo Que cara? Ele não estava de máscara?
+nino.b Dava para ver pelo ombro!
+# nino_quinta
+nino.f Eu já sei de quem é o quarto prato da Dona Berê!
+teo.s De quem?!
+nino.f Do Seu Tonho! Ele janta lá toda quinta!
+iara E nos outros seis dias?
+nino.t ... Aí eu já não sei.
+# ninoFim?fim
+nino.f Você lutou com um gigante DE VERDADE? Que tamanho? Faz com a mão! Não, com as DUAS mãos!
+# ninoFim?relume
+nino.t Todo mundo diz que eu fiquei de vidro. Eu não lembro de nada. Só fiquei com uma cãibra no dedo de apontar.
+# ninoFim?c9fim
+nino.f A sua mãe me deu limonada. Eu bebi tudo e disse que estava ótima. Aí ela me deu MAIS.
+# pegadas
+aviso Na areia, uma fila de pegadas sai do cais e chega até a água. E continua por cima dela.
+teo.s Pegada não fica em cima da água.
+iara.s Estas ficaram. Téo... elas são de vidro.
+aviso Vem uma onda. As pegadas se quebram, uma por uma, sem fazer barulho.
+teo.b Vamos achar essa Chama antes dele.
+# chefe_norte
+hrym Um homem de máscara veio pedir esta luz. Não levou. Com ela no meu escuro, o inverno não acaba nunca.
+teo.s O homem de máscara passou por AQUI?
+sigrun.b Depois, Téo! Ele levanta a clava antes de bater! Defendam e contra-ataquem!
+# venceu_norte?sol
+sigrun.f O martelo! E a segunda centelha.
+thor.f ISSO! Senti o trovão voltar daqui de baixo! Levem a minha bênção!
+iara.f Duas. A última está no Santuário da Maré. É seguir a estrada até o fim.
+# sol_chega
+sigrun.s O chão está QUENTE. Por que o chão está quente?
+iara.f É areia, Sigrún. No sol.
+sigrun.b No Norte, o chão sabe o lugar dele.
+teo.f Quer que eu carregue você?
+sigrun.b Quero que ninguém comente isso em Valhalla.
+# venceu_sol?!norte
+anubis Ela volta amanhã à noite. Ela sempre volta. Mas hoje Rá navega em paz.
+isis.f E a primeira centelha é de vocês. Minhas asas vão junto.
+iara.b Uma. Faltam duas. O portal azul fica ao norte da ilha.
+# tonho
+tonho O mar anda nervoso. Peguei três peixes, e um deles pediu desculpa.
+tonho As lanternas azuis curam e guardam o seu progresso. Use sem dó.
+tonho.f E eu pago bem por bicho vencido! A lista de caçadas está no seu menu, em Missões.
+# tonho?w2
+tonho.f Para onde hoje, faroleiro? O barco já está com saudade de balançar.
+# tonho?relume
+tonho.f Passei esse tempo todo de vidro e nem senti. O joelho até melhorou.
+# tonho?c8fim
+tonho.f A maré voltou a puxar a rede. Hoje peguei três peixes, e os três pediram licença.
+# tonho?c9fim
+tonho.s A sua mãe me encomendou um balde de limão. Um BALDE, Téo.
 # c2tonho
 tonho.t Téo, venha ver isto. Achei à deriva, de manhã bem cedo.
 aviso Um barco inteiro, com vela e remos. Tudo virou vidro, até a espuma presa no casco.
@@ -51,6 +147,10 @@ andarilho Seis coisas impossíveis fizeram a primeira Gleipnir. Por isso não ex
 andarilho.f Já reparou que gato anda sem barulho e que montanha não tem raiz? Agora você sabe o motivo.
 # odin3
 andarilho A ilha de Lyngvi fica ao norte do lago. Vá com a fita numa mão e com a cabeça no lugar.
+# odin4?w3
+andarilho Kemet? Levem água. E nunca aceitem adivinhação de esfinge antes do almoço.
+# odin4?relume
+andarilho.f Eu sempre soube como isso ia acabar. Mentira. Eu tinha só um palpite e um olho aberto.
 # odin4
 andarilho.f Um lobo solto que decide ficar. Em todos os meus anos, essa história eu ainda não tinha ouvido.
 andarilho A grande árvore, Yggdrasil, fica a oeste. As três irmãs que cuidam dela sabem mais do que eu. E olha que eu detesto admitir isso.
@@ -85,6 +185,40 @@ sigrun.t O deus Týr. Ele perdeu a mão naquele dia. Foi ele quem me ensinou a l
 # sindri3
 sindri.f Fornalha nova, vida nova! Esta se chama Gertrudes Segunda.
 brokk.b Eu queria Matilde.
+# reflexo_nome
+teo O meu nome eu não posso dar. Mas posso arranjar um só para você. Que tal... Oét?
+reflexo.s Oét?
+teo.f É Téo, lido pelo seu lado.
+reflexo.t Oét. Oét... Este não arrebenta.
+aviso O reflexo repete o nome bem baixinho e vira água, devagar, como quem pega no sono.
+helga.b QUEM me botou no barril? E QUEM MEXEU NO MEU ENSOPADO?!
+# reflexo_manta
+teo Você está tremendo. Toma.
+aviso Téo tira a manta da mochila e põe nos ombros dele. A manta também fica do avesso.
+reflexo.t Eu devolvo.
+teo.f Não precisa.
+reflexo Eu devolvo. Coisa dos outros a gente devolve. Aprendi hoje.
+aviso O reflexo vira água, com manta e tudo.
+helga.b QUEM me botou no barril? E QUEM MEXEU NO MEU ENSOPADO?!
+# reflexo_vai
+teo.b A fita volta com a gente. E você volta para a água.
+reflexo.t Já estou voltando. Eu sempre volto.
+aviso O reflexo sorri com a boca de Téo e se desfaz.
+helga.b QUEM me botou no barril? E QUEM MEXEU NO MEU ENSOPADO?!
+# hilda_certeza
+hilda.f De primeira! Nem o meu avô, que era juiz, acertava de primeira. Isto era o prêmio de quem achasse o ladrão. É de vocês.
+# hilda_palpite
+hilda A fita voltou, e é isso que importa. Só peçam desculpa ao pessoal que vocês apontaram. Fiquem com isto, pelo trabalho.
+# carinho
+ari Moço... eu posso fazer carinho no senhor?
+anubis.b Eu sou Anúbis, guia dos mortos e guardião da balança. Não sou cachorro.
+ari.t Tá bom. Desculpa.
+aviso O menino vai embora arrastando os pés na neve. Anúbis olha para o céu. Olha para o menino. Suspira.
+anubis ... Rápido. E ninguém conta para ninguém.
+aviso A orelha esquerda de Anúbis balança sozinha.
+anubis.f Um pouco mais para trás. Isso. Aí.
+sigrun.f Bom garoto.
+anubis.b EU OUVI ISSO.
 # gata0
 gata Miau.
 teo Com licença, dona gata. A senhora poderia nos emprestar... o barulho do seu passo?
@@ -138,7 +272,8 @@ fenrir Ele já chegou às raízes da grande árvore. Se Yggdrasil virar vidro, o
 fenrir E digam ao povo do farol que aprenda a contar. Uma noite, há doze anos, um barco passou perto da minha ilha. Eram três cabeças. O seu povo só fala de duas.
 teo.t Três?
 # fenrir1
-fenrir Vão até a árvore. Eu fico aqui vigiando o mar. É a primeira vez que alguém me pede isso em vez de me prender.
+sigrun.f Você pode ficar de olho no mar por nós?
+fenrir Mil anos nesta ilha, e é a primeira vez que alguém me pede um favor. Vão até a árvore. Eu fico.
 # urd_chega
 aviso Yggdrasil. O tronco sobe até sumir nas nuvens. Mas metade das folhas não balança, e brilha como vidro.
 anubis.t No Egito, a árvore da vida guarda o nome de cada pessoa. Eu nunca tinha ouvido uma árvore gemer.
@@ -182,6 +317,23 @@ skuld.t Mas não basta. O vidro continua subindo de um lugar ainda mais fundo. D
 urd.t No reino de Hel, as almas estão ficando sem reflexo. Se os mortos param, os vivos param também.
 verdandi A descida está aberta, ao norte da árvore. Garm, o cão, vigia a porta. Não corram dele.
 iara.t Helheim... Foi para lá que a minha mestra foi.
+# bigode
+aviso Téo anda na frente, em silêncio. O grupo anda atrás, num silêncio diferente.
+sigrun Ele tinha barba. O seu pai. Aposto. Uma barba grande, com um passarinho morando dentro.
+anubis Bigode. Todo pai tem bigode. No Egito é quase lei.
+iara.f Eu sei a resposta e não vou dizer. Só digo que as orelhas são de família.
+aviso Todo mundo olha para as orelhas de Téo.
+teo.f Barba, bigode, orelhudo e com um passarinho. Se eu cruzar com um homem desses, eu corro.
+teo.t ... Obrigado.
+sigrun.b Pelo quê? O passarinho é sério.
+# urd1?c3c
+verdandi.f Eu cuido do agora. É o trabalho mais curto que existe. Pronto, acabou. Pronto, começou de novo.
+# urd3?c8fim
+skuld.f Eu também estou em Areluz! Quer dizer, vou estar. Quer dizer, já fui. Se me virem por lá, mandem um abraço para mim.
+# urd4?w3
+urd.f O que foi, já foi. Eu só rego.
+verdandi.f Hoje a água está ótima.
+skuld.f Amanhã também! Eu acho!
 # urd3
 skuld.f Eu vi uma coisa! Vocês, lá embaixo, discutindo com um cachorro enorme! Ou isso já aconteceu?
 # hel_chega
@@ -216,7 +368,7 @@ anubis.b O arquivo de Tot fica em Kemet. No Egito. Temos que chegar antes dele.
 hel.t Mais uma coisa. Falta uma página nos meus dois livros, no dos mortos e no dos vivos. Foi recortada com muito capricho. Quem estava nela deve ter ido parar num lugar que junta o que se perde.
 # urd4
 skuld.f Agora eu vejo amanhã de novo! É pouquinho, mas é um amanhã!
-urd O Livro de Tot fala de um pacto. Nós também assinamos, há muito tempo. Tivemos vergonha de contar.
+urd O Livro de Tot fala de um pacto. Nós vimos quem assinou, e ficamos caladas. Tivemos vergonha de contar.
 verdandi.t Perguntem a Tot. É melhor que ouçam de quem escreveu.
 anubis Kemet, então. Vou levar vocês para a minha casa. Usem roupa leve.
 # menfis_chega
@@ -229,6 +381,15 @@ nefru.t Um homem de máscara pediu para ver o Livro de Tot. Eu disse que não po
 teo.t Eu sei como é.
 nefru As estátuas acordaram para proteger o livro. Agora elas não deixam entrar nem quem trabalha lá! O arquivo fica a oeste.
 nefru Elas fazem perguntas. Eu respondia a todas, quando elas ainda gostavam de mim.
+# nefru3
+nefru.f Já estou na página doze! A mão dói, mas é a dor certa.
+nefru O senhor Set? Continua no Passo dos Ladrões, ao sul. Dizem que ele está fazendo plateia para si mesmo.
+# nefru3?serket
+nefru.f Página vinte e nove! Errei uma vírgula na criação do mundo. Se amanhã nascer um sol a mais, fui eu.
+# nefru3?mar
+nefru.f Página quarenta! Acabei! Agora só falta o senhor Tot corrigir. Eu já estou suando.
+# nefru3?c9fim
+nefru.f Castanhos! Os olhos da minha mãe são CASTANHOS! Acordei lembrando e corri até a casa dela, só para conferir!
 # nefru1
 nefru.t O arquivo fica a oeste, depois das palmeiras. Digam às estátuas que eu mandei lembranças.
 # arq_chega
@@ -247,13 +408,13 @@ aviso No centro do salão, um livro aberto. As letras se arrumam sozinhas na lí
 iara “No começo havia só água, sem margem e sem onda. No Norte a chamaram de Ginnungagap, o abismo. No Sul, de Nun, o oceano.”
 iara.s “São o mesmo mar. O Mar de Antes. Ele não odeia o mundo. Ele só sente falta do silêncio.”
 anubis.t Continue.
-iara “Quando o primeiro sol nasceu, os deuses do Norte e do Sul fizeram um pacto. Esconderam a última centelha dele no fundo da água, para que o Mar não a visse e continuasse dormindo.”
-teo.s A Chama. O Guardião não roubou a Chama. Ele estava escondendo.
+iara “O primeiro sol se apagou, e sobrou só uma brasa. Os deuses do Norte e do Sul fizeram um pacto: esconderam a brasa num farol pequeno, com cara de luz comum, para que o Mar não reparasse nela e continuasse dormindo.”
+teo.s A Chama. O Guardião não roubou nada. Ele estava escondendo de novo.
 sigrun.t “Escondam-na.” Foi o que ele disse.
-teo.t E eu... eu acendi o farol de novo.
-ninguem Não se culpe, faroleiro. Alguém ia acabar acendendo. Alguém sempre acende.
+teo.t E eu acendi o farol mais forte do que nunca. Dá para ver do outro lado do mundo.
+ninguem Não se culpe, faroleiro. Eu chamei a Chama, e ela se partiu em três para não vir. Vocês juntaram tudo para mim. Obrigado.
 # antes_ninguem1
-teo.b Você é o homem sem rosto!
+teo.b É você! O homem do cais!
 ninguem Eu sou Ninguém. É um nome que descansa. Entregue o livro e volte para casa enquanto há casa.
 teo.b Por que você está fazendo isso?
 ninguem Porque no silêncio ninguém se perde no mar.
@@ -309,7 +470,7 @@ ammit Coração. Coração. Cheiro de coração pesado.
 teo.s Essa é a Ammit?! Você disse que ela já tinha almoçado!
 anubis.t Isso foi há muito tempo. Ammit, sou eu.
 ammit É o seu que está pesado, Anúbis. Conte para eles.
-anubis.t ... Eu sabia do pacto. Quando vocês chegaram ao meu portão com a primeira centelha, eu já sabia o que a luz ia acordar.
+anubis.t ... Eu sabia do pacto. Quando vocês chegaram ao meu portão atrás de uma centelha, eu já sabia o que essa luz ia acordar.
 sigrun.s E não disse nada?!
 anubis.t Vi vocês responderem com a verdade na minha balança. E tive vergonha de não fazer o mesmo.
 # depois_ammit
@@ -322,19 +483,30 @@ anubis Da próxima vez, eu falo.
 aviso A décima segunda hora. No fim do rio, a serpente de sempre. Só que agora dá para ver através dela.
 set.s Ele transformou Apófis em vidro. Desse jeito ela não sente a minha lança!
 ninguem Uma noite só, que não acaba. Sem naufrágio, sem despedida. Não é tão ruim assim, é?
+aviso A máscara sorri. O queixo do homem, embaixo dela, não.
 teo.b Você não vai apagar o sol!
 ninguem Não vou apagar nada. Vou só pedir que ele fique quieto.
 # depois_apofis2
 aviso A serpente se parte em mil pedaços de luz. No horizonte, um risco dourado.
-ra.f Bom dia.
+ramenino.f Bom dia.
 isis.f Olhem para ele! É um menino!
 set.f Exibido. Todo dia a mesma coisa.
-ra.f Eu vi para onde o homem sem rosto fugiu. Do alto eu vejo tudo. É o Mar Partido, onde o mundo já quebrou uma vez.
-ra Levem um pedacinho do meu olho. Com ele, o barco de vocês enxerga o caminho mesmo na neblina.
+ramenino.f Eu vi para onde o homem sem rosto fugiu. Do alto eu vejo tudo. É o Mar Partido, onde o mundo já quebrou uma vez.
+ramenino Levem um pedacinho do meu olho. Com ele, o barco de vocês enxerga o caminho mesmo na neblina.
 set.b E, sobrinho... aparece mais.
 anubis.f Eu apareço.
 # ra2
-ra.f Está um dia lindo, não está? Fui eu que fiz!
+ramenino.f Está um dia lindo, não está? Fui eu que fiz!
+# amanhecer
+aviso A barca encosta na areia. Foram doze horas de noite, e nenhum dos quatro pregou o olho.
+ramenino Você não vai dormir?
+sigrun Valquíria não dorme em serviço. Eu vigio.
+ramenino.f Eu também! Eu vigio o dia inteiro. Quer revezar?
+sigrun.s Revezar?
+ramenino.f Você dorme, e eu fico olhando. Depois a gente troca. É assim que eu faço com a lua.
+aviso Sigrún fecha os olhos por um segundo. No segundo seguinte, já está roncando.
+iara.f Ela ronca em nórdico antigo.
+anubis.t Deixem. Acho que ninguém nunca tinha dito a ela que podia.
 # caco_chega
 aviso O Mar Partido. Pedaços de céu boiam na água como cacos de um prato. Entre eles, uma vila feita de barcos velhos.
 iara.s Reparem nas pessoas. Elas não têm reflexo.
@@ -352,6 +524,24 @@ cora Ah, e Cora nem é o meu nome. É o que estava escrito na tábua em que eu b
 aviso Ela olha para o braço esquerdo de Téo um pouco mais do que seria educado.
 # cora1
 cora A torre fica no meio de tudo, não tem como errar. Cuidado com os espelhos. Eles levam para algum lugar, mas nem sempre para onde a gente quer.
+aviso Ela volta para a rede cantarolando, bem desafinada. Téo percebe que está batendo o pé, no ritmo certo.
+# cora1?ninguem2
+cora.t Vocês desceram. Todo mundo aqui parou de remar para ver. Ninguém tinha descido daquela torre antes.
+cora E o faroleiro? ... Não precisa dizer. Eu vejo pela sua cara.
+# limonada
+cora Vocês quatro. Sentem aí. Com essa cara não se salva nem canoa.
+aviso Cora serve cinco copos de uma coisa amarela, com caquinhos de céu boiando no lugar do gelo.
+iara.s Isso é limonada? Onde a senhora arranjou limão no meio do mar?
+cora Caiu de um navio. Cem caixas. Todo mundo já enjoou, menos eu.
+cora.f Prova, menino, e me diz a verdade: limão demais?
+# limao_sim
+teo.f Demais.
+cora.f Ótimo.
+aviso Ela ri alto. Téo fica com a sensação de já ter ouvido essa piada, muito tempo atrás.
+# limao_nao
+teo Está... ótima.
+aviso Um olho de Téo se fecha sozinho. Depois o outro.
+cora.f Você mente muito mal, menino. Isso é bom. Toma mais um copo.
 # torre_chega
 aviso A Torre de Cristal. Em cada parede, centenas de reflexos. Nenhum deles se mexe junto com você.
 sigrun.b Aquele ali piscou para mim. Eu NÃO pisquei.
@@ -379,7 +569,7 @@ teo.t Nino. Seu Zito. Acordem. Por favor.
 iara.t Ali em cima! A janela do farol está acesa! É uma vela!
 # bere_vidro
 bere.t Téo? É você, meu filho? Venham para perto. Enquanto esta vela durar, o vidro não entra aqui.
-teo.t Vó Berê, eu perdi a Chama. Um homem de máscara... a Iara disse que conhece o rosto dele, mas não quer me contar.
+teo.t Vó, eu perdi a Chama. O homem de máscara levou. A Iara viu o rosto dele, e passou a viagem inteira sem conseguir me contar.
 bere.t Conte, Iara. Ele precisa ouvir.
 iara.t Era o seu pai, Téo. Era o Caetano.
 teo.s ...
@@ -448,7 +638,37 @@ nino.s ...e aí o bicho pisca e... ué? Por que está todo mundo chorando?
 bere.f Não é nada, Nino. Entrou um cisco no olho da vila inteira.
 teo Vó, eu vou descer. Vou buscar o meu pai.
 bere.t Eu sei. Leve isto. É o gorro que eu fiz para ele quando era pequeno. Se ele não lembrar de mais nada, talvez se lembre do frio que sentia nas orelhas.
-tonho.f O barco está pronto, faroleiro. Para o Mar Partido, no lugar onde a torre caiu. De lá, só dá para ir para baixo.
+tonho.f A Iara me contou da torre. O barco está pronto, faroleiro. É voltar ao Mar Partido, e de lá só dá para ir para baixo.
+# vespera
+aviso Naquela noite, a vila dorme de janela aberta, para a luz do farol entrar. O grupo não dorme.
+teo.t Amanhã a gente desce.
+# vespera_iara
+aviso Iara está na escada do farol, com o caderno fechado no colo.
+iara Anotei tudo aqui. Cada pista, cada receita, cada vez que você disse “deixa comigo”.
+teo.f E quantas foram?
+iara.f Cento e doze. Noventa deram errado.
+teo E por que você ainda vem junto?
+iara.t Porque nas outras vinte e duas eu estava lá para ver.
+aviso Os dois ficam ali, sem dizer nada, até a luz dar trinta voltas. Iara também anota isso.
+# vespera_sigrun
+aviso No terreiro, Sigrún luta com o espantalho do Zito. O espantalho está perdendo feio.
+sigrun.b Ele me olhou torto.
+teo.f Você está com medo de amanhã?
+sigrun.t Em Valhalla dizem que valquíria não sente medo. Eu sempre achei que tinha vindo com defeito.
+teo Eu tremo desde pequeno. Olha o braço.
+sigrun.f Então treme do meu lado. Dois tremendo juntos parece que é de propósito.
+# vespera_anubis
+aviso Anúbis está no cais. Do lado dele, uma caneca de chocolate que ninguém tocou.
+teo Não vai beber?
+anubis Estou esperando que alguém me ofereça. É uma regra boba, mas é minha.
+teo.f Anúbis, eu te ofereço esta caneca, que já era sua.
+anubis.f Aceito a oferenda.
+anubis.t Eu acompanhei milhões de pessoas até o fim do caminho. Nenhuma voltou para tomar chocolate comigo.
+teo Amanhã, então. Depois do almoço.
+anubis.f Vou pôr na agenda.
+# cora2?c8fim
+cora.f Olha! Eu tenho reflexo! Passei a manhã inteira fazendo careta para mim mesma.
+cora.t É engraçado. Eu achei que ia me reconhecer.
 # cora2
 cora.s A torre desabou para dentro! Agora tem um buraco no mar, e ele respira.
 cora.t Se encontrar o faroleiro... diga que Porto Caco inteira ainda deve a vida a ele.
@@ -485,6 +705,7 @@ teo.f Está. Vamos para casa, pai.
 caetano.s Téo? Você... você cresceu. Seu braço esquerdo ainda treme quando você ergue a espada.
 teo.f É, me disseram.
 aviso Na água escura, um rosto se vira na porta e sorri. Desta vez, a imagem não se desfaz.
+aviso A máscara rola para longe, no escuro, como uma moeda. Ninguém repara que ela não parou.
 iara.s Téo! O Mar! Ele está acordando!
 # antes_mar
 mar POR QUE HÁ TANTO BARULHO.
@@ -517,8 +738,10 @@ iara.f Hum... Está dizendo “até amanhã”.
 # bere_fim
 bere.f O farol, a sopa e todo mundo em casa. Não preciso de mais nada. Só que tragam o prato de volta.
 # caetano_fim
-caetano.f Dez anos sem limpar essa lente! Olha isso! Me passa o pano, filho.
-caetano.t Obrigado por ter ido me buscar. Não digo isso todo dia porque fico com cara de bobo.
+caetano Dez anos sem limpar essa lente. Me passa o pano, filho. Com a mão ocupada eu penso melhor.
+teo Pai. Naquela noite, no cais, quando a Chama fugiu... era o senhor?
+caetano.t Era a máscara. Ela mandou a minha mão chamar a luz, e a mão obedeceu. Depois, sozinha, a mão deu tchau para você.
+teo.t Eu vi.
 # skuld_torre
 skuld.f Oi! Eu vi que vocês iam me perguntar o que eu estou fazendo aqui!
 teo O que você está fazendo aqui?
@@ -537,6 +760,8 @@ const PAPOS = `
 # iara|A espada do Téo
 iara Téo, por que você segura a espada com as duas mãos?
 teo.f Porque com uma só o braço esquerdo treme. Desde pequeno.
+iara Desde aquele sonho?
+teo.t É o meu pai me segurando na água, por esse braço. Só pode ser. Acho que ficou a marca.
 iara.f Meu cajado também treme. Mas é de medo.
 teo.f O meu também. Eu só falo que é do braço.
 # sigrun|Asas
@@ -556,11 +781,11 @@ iara.t Eu não paro de pensar no que o Guardião falou. “Escondam-na.”
 teo Esconder de quem? O fundo do mar já é bem escondido.
 sigrun De alguém que mora mais fundo ainda.
 teo.s Obrigado, Sigrún. Eu não ia dormir mesmo.
-# w2|Enjoo
-teo.f Nada como o mar aberto!
-sigrun.t Eu enfrentei gigantes. Enfrentei dragões. Este barco vai me derrotar.
-anubis Olhe para o horizonte e respire. É o que eu digo às almas na travessia.
-sigrun.s Isso NÃO ajuda, Anúbis!
+# s_c2chega|Enjoo
+teo.f Nada como uma viagem de barco!
+sigrun.t Eu enfrentei gigantes. Enfrentei dragões. E fui derrotada por uma canoa.
+anubis Eu falei para olhar o horizonte e respirar. É o que eu digo às almas na travessia.
+sigrun.b Isso NÃO ajudou, Anúbis!
 # c2b|O filho de Hilda
 iara.t Ele estava com a mão erguida. Será que sabia o que ia acontecer?
 anubis Quem está de vidro não sente o tempo. Para ele, ainda é aquela noite.
@@ -587,7 +812,7 @@ iara.f Ela falou “pare de pedir desculpas”. É a cara dela! Ela dizia isso t
 teo.f E você pedia desculpas por pedir desculpas.
 iara.f Desculpa.
 sigrun.f IARA!
-# w3|Roupa leve
+# s_menfis_chega|Roupa leve
 anubis Eu avisei para usarem roupa leve.
 sigrun.b Isto É a minha armadura leve.
 teo.f Você está fervendo?
@@ -614,14 +839,14 @@ teo.f Precisa dizer?
 anubis Eu trabalho com registros. Gosto de tudo por escrito.
 iara.f Então anota aí: perdoado. Assinado, Iara.
 sigrun.f Assinado, Sigrún. Com uma ressalva sobre a cerveja que você bebeu.
-# w4|Cacos de céu
+# s_caco_chega|Cacos de céu
 iara.f Peguei um pedaço de céu! Tem uma nuvem dentro, olha!
 teo.f Guarda. No dia em que chover, a gente usa.
 # c6a|Reflexos
 sigrun.t Uma senhora me pediu para descrever o rosto dela. Faz trinta anos que ela não se vê.
 teo.t E o que você falou?
 sigrun.f Que ela tinha olhos de quem ganha discussão. Ela riu muito.
-# ninguem2|No barco, à noite
+# c7a|No barco, à noite
 teo.t Eu gritei com ele, Iara. Perguntei o que ele tinha feito com o meu pai.
 iara.t Você não sabia.
 teo.t Ele sabia. E ficou ouvindo.
@@ -642,10 +867,10 @@ anubis.f Estou me sentindo estranho. Leve. É ruim?
 iara.f Isso se chama alívio, Anúbis.
 anubis Vou precisar de um tempo para me acostumar.
 # piara|Falar alto
-sigrun.f Iara, você gritou com o oceano.
-iara.s Eu GRITEI com o OCEANO.
-teo.f E ele ouviu?
-iara.f Acho que ele levou um susto.
+sigrun.f Iara, você gritou dentro de uma biblioteca.
+iara.s Eu GRITEI dentro de uma BIBLIOTECA!
+anubis E ninguém pediu silêncio.
+iara.f Os livros bateram palma, Anúbis. PALMA.
 # relume|Antes de descer
 sigrun Se a gente não voltar...
 teo A gente volta. É a minha luz, lembra? A coragem de quem volta.
@@ -686,10 +911,42 @@ sigrun.t Era alguém segurando.
 teo.f Marina. Ma-ri-na.
 iara.f Vai gastar.
 teo.f Esse não gasta.
+# vesp_iara&c8fim|Cento e treze
+teo.f Deixa comigo!
+iara.f Cento e treze.
+teo.s Você ainda está contando?
+iara.f Vou contar até acabar o caderno. Depois eu compro outro.
+# vesp_sigrun&c8fim|De propósito
+sigrun.f Tremi a descida inteira. Você reparou?
+teo.f Não. Achei que era o chão.
+sigrun.f Viu? De propósito.
+# vesp_anubis&c8fim|Depois do almoço
+teo Já almocei. Cadê a caneca?
+anubis.f Esquentando desde as nove da manhã.
+anubis.t ... Você voltou.
+teo.f Estava na agenda, ué.
+# s_limonada|Limão
+iara.f Você fez uma careta igualzinha à da Dona Berê.
+teo Que careta?
+iara A de quem procura uma coisa na sopa e não acha.
+# s_amanhecer|O ronco
+sigrun.b Eu NÃO ronquei.
+anubis Recitou metade de uma saga.
+iara.f A metade com os dragões. Muito boa.
+# oet|Oét
+iara Você deu um nome para um reflexo.
+teo Todo mundo precisa de um.
+iara.t É. Só que tem gente por aí apagando os dos outros. Você foi e fez o contrário.
+# c_homem&!norte&!sol|Cara de quem esqueceu a chave
+iara Um homem de máscara, em pé em cima da água, olhando para a sua casa.
+teo Para a minha não, para o farol. Todo mundo olha para o farol.
+iara.t O Nino disse “para a sua casa”. Eu anotei com as palavras dele.
 `;
 const HUM = { n: 'n', f: 'f', b: 'b', t: 't', s: 's' };
 const linhas = b => { const L = [], C = []; for (const l of b) { const m = /^(\w+)(?:\.(\w))? (.+)$/.exec(l); if (!m) continue; L.push([m[1], m[3]]); C.push(HUM[m[2]] || 'n'); } return [L, C.join('')]; };
-export const FALAS = {}, CLIMAS = {}, CONVERSAS = [];
-for (const b of TEXTO.trim().split(/^# /m).slice(1)) { const [n, ...r] = b.trim().split('\n'); [FALAS[n.trim()], CLIMAS[n.trim()]] = linhas(r); }
+export const FALAS = {}, CLIMAS = {}, CONVERSAS = [], VARIA = {};
+/** lê um texto de cenas; as versões por momento ficam em VARIA: nome → [[condição, chave]] */
+export function leCenas(txt, F, C) { for (const b of txt.trim().split(/^# /m).slice(1)) { const [q, ...r] = b.trim().split('\n'), n = q.trim(), [nome, se] = n.split('?'); [F[n], C[n]] = linhas(r); if (se) (VARIA[nome] ||= []).push([se, n]); } }
+leCenas(TEXTO, FALAS, CLIMAS);
 for (const b of PAPOS.trim().split(/^# /m).slice(1)) { const [n, ...r] = b.trim().split('\n'), [se, titulo] = n.split('|'), [L, C] = linhas(r); CONVERSAS.push({ se, titulo, L, C }); }
 export { linhas };

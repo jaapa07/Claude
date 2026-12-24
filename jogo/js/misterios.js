@@ -1,5 +1,5 @@
 // Mistérios: as cenas, o caderno de pistas, as deduções e os encontros com escolha pelo mapa.
-import { linhas } from './falas.js';
+import { linhas, leCenas } from './falas.js';
 const CENAS = `
 # bere_mesa
 bere E não demorem, que a mesa fica posta. Quatro pratos, como sempre.
@@ -29,7 +29,7 @@ teo.s É a letra do meu pai!
 iara “Noite boa. Ela ri do meu enjoo e rema melhor do que eu. O menino dormiu segurando no remo.”
 sigrun E a segunda letra? É redonda, bonita.
 iara.s Não está apagada. Eu VEJO as palavras. Só que, quando chego no fim da linha, já esqueci o que estava escrito.
-teo.t Meu pai sempre disse que navegava sozinho.
+teo.t “Ela”? Meu pai sempre disse que naquele barco só ia a gente. Eu e ele.
 # antes_sineiro
 sineiro Uma batida para quem foi. Uma batida para quem ficou.
 teo.b E a terceira?
@@ -69,6 +69,10 @@ brokk.s Ladrão, EU? O embrulho é um martelo! É presente! Amanhã é aniversá
 brokk.b E vocês vão fingir surpresa, ouviram? SURPRESA!
 # r_leif
 leif Barco nenhum entrou nem saiu. Se alguém veio de fora, veio andando por cima do mar.
+# r_fio
+aviso Na rede de Leif, presa num nó, uma linha prateada, fina como cabelo. Ela brilha sozinha.
+sigrun.b A Gleipnir! Ou um pedaço dela!
+iara Ou uma linha. A gente não sabe. Vou anotar com ponto de interrogação.
 # r_hilda
 hilda Já sabem quem foi? Olhem tudo de novo: o chão perto do cais, as tinas, os bichos. E criança repara em cada coisa...
 # acusa_brokk
@@ -76,6 +80,9 @@ brokk.b Eu FIZ a fita! Por que eu ia roubar a minha própria fita?! Se bem que e
 hilda Não foi ele. Procurem melhor.
 # acusa_leif
 leif.s Eu? Eu tenho medo até de rede de pesca!
+hilda Leif não levanta da cama antes do sol. Procurem melhor.
+# acusa_leif?r_fio
+leif.s Eu?! Essa linha prateada é um cabelo da minha avó! Dá sorte na pesca! Quer dizer, dava.
 hilda Leif não levanta da cama antes do sol. Procurem melhor.
 # acusa_ari
 ari.t Se eu tivesse uma fita mágica, eu já tinha contado para todo mundo.
@@ -94,8 +101,7 @@ reflexo.t Toma a fita. Era bonita. Nunca me deram nada que não arrebentasse.
 teo.t Espera. “Quando ele apaga alguém.” Ele quem?
 reflexo O homem de máscara. Mas ele não foi o primeiro a perder o nome. A primeira deu o dela por vontade própria. É por isso que ninguém sente falta.
 iara.s “Dela”?
-aviso O reflexo sorri com a boca de Téo e vira água.
-helga.b QUEM me botou no barril? E QUEM MEXEU NO MEU ENSOPADO?!
+aviso O reflexo dá de ombros. Ele treme inteiro, como água em dia de vento.
 # t_relevo
 aviso Um relevo gasto na parede. Uma mulher segura uma lanterna sobre as ondas. De um lado dela há um homem com um olho só. Do outro, um sol com rosto.
 sigrun.s O homem é Odin! E quem é ela? Não conheço essa deusa.
@@ -104,11 +110,15 @@ anubis Não é deusa. Olhe os pés. Ela está usando chinelo.
 aviso Na janela de Dona Berê, uma caixa de costura aberta. Entre os botões há um broche de latão, muito velho, em forma de farol. Atrás, uma letra: B.
 teo É da vó. Era da avó dela. E da avó da avó.
 iara.s Téo... o papiro de Nefru. A terceira assinatura.
+# t_lampiao
+aviso No lampião da tenda de Bastet há uma letra gravada. Um B, com duas orelhas de gato.
+teo.s Um B!
+bastet O lampião é meu, a letra é minha e o bigode também. E assinar, querido, eu só assino com a unha.
 # terceira
 bere.f Olha só. Demoraram, hein?
 teo.b Vó! A senhora SABIA do pacto?
-bere.t A avó da minha avó segurou a lanterna enquanto os deuses escondiam a centelha. Chamava-se Benedita. Odin assinou com um corvo. Rá, com um sol. Ela não sabia escrever. Desenhou um farol.
-bere E ficou combinado: enquanto houver alguém da nossa família nesta ilha, alguém vai fazer companhia para o Mar.
+bere.t A avó da minha avó emprestou a lanterna para os deuses esconderem a brasa. Era o melhor lugar do mundo: luz dentro de luz. Chamava-se Benedita. Odin assinou com um corvo. Rá, com um sol. Ela não sabia escrever. Desenhou um farol.
+bere.t E ficou combinado: enquanto houver alguém da nossa família nesta ilha, alguém vai fazer companhia para o Mar.
 teo.t Por que a senhora nunca me contou?
 bere.t Fiquei com medo de você achar pesado.
 teo É pesado, vó.
@@ -121,6 +131,10 @@ sigrun Ele não teria esse cuidado com a madeira.
 aviso Atrás dos vasos, um balde de cal e um pincel. No chão, marcas redondas e pequenas, uma ao lado de cada passo.
 teo Pegadas de três pés?
 anubis.f Duas pernas e uma bengala.
+# n_mascara
+aviso Atrás de um vaso, uma máscara branca de papel, com dois furos e um elástico.
+teo.s É dele! Do homem de máscara! Ele esteve AQUI!
+anubis Ele usa elástico?
 # n_sabah
 sabah Roubar nome? Nome não se vende, querido. Já tentei.
 sabah Mas sumiu um saco de cal da minha tenda. E deixaram o dinheiro certinho no lugar. Ladrão que paga! Fiquei até emocionada.
@@ -129,6 +143,15 @@ velha.f Pois é. Me pegaram. Com oitenta e dois anos.
 teo Mas por quê, dona Merit?
 velha.t O homem de máscara andava de noite, lendo as portas em voz alta. Cada nome que ele lia, alguém acordava com um pedaço faltando. O Nefru esqueceu a cor dos olhos da mãe.
 velha.b Ora, se ele precisa LER, eu tiro o que tem para ler! Comecei pelas crianças.
+anubis.f Quatro mil anos de tribunal, e este é o crime mais honesto que eu já julguei.
+velha.f Guardei todos aqui, bordados num pano. Quando isso acabar, eu pinto de volta. Com letra mais bonita.
+# merit?n_mascara
+velha.f Pois é. Me pegaram. Com oitenta e dois anos.
+teo Mas por quê, dona Merit?
+velha.t O homem de máscara andava de noite, lendo as portas em voz alta. Cada nome que ele lia, alguém acordava com um pedaço faltando. O Nefru esqueceu a cor dos olhos da mãe.
+velha.b Ora, se ele precisa LER, eu tiro o que tem para ler! Comecei pelas crianças.
+teo E a máscara de papel, atrás do vaso?
+velha.f É do Tui. Ele brinca de homem mau. Toda vez que me assusta, ganha um biscoito.
 anubis.f Quatro mil anos de tribunal, e este é o crime mais honesto que eu já julguei.
 velha.f Guardei todos aqui, bordados num pano. Quando isso acabar, eu pinto de volta. Com letra mais bonita.
 # k_pipa
@@ -140,6 +163,18 @@ aviso Uma pipa muito velha, vermelha, quase cor-de-rosa de tanto sol. Tem um pei
 ninov.t Quando tudo virou vidro, eu estava no meio da vila, contando uma história. Fiquei parado com o dedo no ar. Um dia o vidro trincou, de velho. E não tinha mais ninguém para ouvir o final.
 teo.s Que vidro? Em que vila?
 ninov Ah. Você ainda não chegou nessa parte. Então eu falei demais.
+# k_vidro?ninguem2
+ninov.t Quando tudo virou vidro, eu estava no meio da vila, contando uma história. Fiquei parado com o dedo no ar. Um dia o vidro trincou, de velho. E não tinha mais ninguém para ouvir o final.
+teo.s O senhor viu a nossa vila? O senhor esteve LÁ?
+ninov Ah. Então você já chegou nessa parte. Que pena. Eu queria ter falado antes.
+# k_botao
+aviso No banco do velho, em cima de um paninho dobrado, um botão de latão com um farol desenhado.
+teo.s É igual aos do casaco de faroleiro.
+iara Ele era faroleiro? Ou guardou o botão de um?
+# pipa_bilhete
+aviso Uma pipa vermelha, novinha, amarrada num banco. Preso na linha há um bilhete, com letra de velho e jeito de menino.
+iara “Se vocês estão lendo isto, deu certo, e eu não aconteci. Fiquei sessenta e dois anos parado no meio de uma história, com o dedo no ar. O Peixe manda lembranças.”
+teo.s Quem escreveu isto?
 # k_barco
 aviso Um barquinho de madeira. No casco há riscos de canivete, um para cada ano. Iara conta sessenta e dois.
 iara.s E tem uma data entalhada na proa. Téo, essa data... ainda não aconteceu.
@@ -149,7 +184,8 @@ ninov.f Demorou, mas acertou. Eu sempre disse que você era lento.
 teo.t O que aconteceu com você?
 ninov.t Num amanhã que não presta, você não voltou, e o vidro ficou. Quando eu consegui sair, vim pelo mar procurar vocês. O Mar Partido embaralha os dias. Cheguei antes de tudo começar. Engraçado, não é?
 iara.t Sessenta e dois anos sozinho...
-ninov.f Sozinho não. Eu tinha o Peixe. Agora escuta: se vocês acenderem aquele farol, este velho aqui não acontece. Eu vou sumir no meio de uma frase. E não quero ninguém chorando, porque aqui o mar já é salg...
+ninov.f Sozinho não. Eu tinha o Peixe. E o seu botão, que caiu do casaco no cais, no dia em que você saiu.
+ninov Agora escuta: se vocês acenderem aquele farol, este velho aqui não acontece. Eu vou sumir no meio de uma frase. E não quero ninguém chorando, porque aqui o mar já é salg...
 ninov.f Calma. Era só um ensaio.
 teo.t Eu vou voltar, Nino. Prometo.
 ninov.f Eu sei. Hoje eu acordei com vontade de sopa.
@@ -187,6 +223,22 @@ aviso Uma garrafa batendo de leve no cais. Na rolha, riscado: 6.
 iara “A primeira letra de tudo ainda é minha. O resto o mar pode levar. Ninguém.”
 teo É a última?
 iara Parece. A rolha tem um risco embaixo do número. Como quem fecha uma conta.
+# c_rolha
+aviso Uma caixa cheia de garrafas vazias, iguais às do mar, e um saco de rolhas. Na tampa está escrito: JUBA.
+sigrun.b Achamos o carteiro!
+iara As garrafas são iguais. A letra da tampa é que não é.
+# cartas_d?c_homem&!c7a
+iara Todas estão assinadas. A gente é que leu errado.
+teo.s “Ninguém” não é falta de assinatura. É o NOME dele! O Nino contou no primeiro dia: “Ele disse que era ninguém”!
+sigrun.b O homem que quer parar o mundo joga cartas no mar?
+anubis.t Pedindo socorro. Com a mão que a máscara não vigia.
+iara.t E ele procura alguém. Uma mulher que ninguém lembra.
+# cartas_d?c7a
+iara.t Todas estão assinadas. A gente é que leu errado.
+teo.t “Ninguém” não é falta de assinatura. É ele. É o meu pai.
+sigrun.s Ele parava o mundo de dia e jogava cartas no mar de noite?
+anubis.t Pedindo socorro. Com a mão que a máscara não vigiava.
+iara.t E ele procurava alguém. Uma mulher que ninguém lembra.
 # cartas_d
 iara Todas estão assinadas. A gente é que leu errado.
 teo.s “Ninguém” não é falta de assinatura. É o NOME dele!
@@ -204,6 +256,8 @@ teo.s Pai? O que foi?
 caetano.t Eu não fui ao mar para fazer um trato, Téo. O trato veio depois. Eu saí para buscar alguém.
 teo Quem?
 caetano.t Eu não sei. Tem um buraco do tamanho de uma pessoa, e eu NÃO SEI, filho.
+teo.t Eu tenho um sonho, pai. Água gelada, e a sua mão segurando o meu braço.
+caetano.t Não era a minha mão. Eu estava no leme, do outro lado do barco. Quando cheguei em você, você já estava salvo.
 iara.t As pistas. Eu anotei tudo no caderno. Vamos sentar com a Dona Berê e juntar uma por uma.
 # prato_falta
 iara.t Falta uma coisa. Aquele barco na praia do leste, com metade do nome arrancada. A gente não olhou direito.
@@ -225,6 +279,24 @@ anubis Hel falou de um lugar que junta o que se perde. Só existe um assim.
 iara.s Porto Caco!
 # prato_no
 iara Não bate com o que está no caderno. Vamos reler.
+# nao_cartas1
+iara O Juba junta as garrafas que o mar traz, mas não escreve nenhuma. Ele disse que ainda não achou para quem.
+# nao_cartas2
+anubis Um oceano que numera as rolhas e troca de mão para escrever? Não. Isso é coisa de gente.
+# nao_nomes1
+sigrun Um espião não deixa o dinheiro da cal na tenda. Espião nenhum é tão educado.
+# nao_nomes2
+iara.f Ele bem que gostaria. Mas o Tui não alcança a placa nem em cima do camelo.
+# nao_nomes3
+teo A Sabah foi quem perdeu a cal. Ninguém rouba a si mesmo e ainda deixa o troco.
+# nao_terceira1
+iara.f Bastet assina com a unha. E nunca na vida calçou um chinelo.
+# nao_terceira2
+sigrun O Guardião é a tranca, não a assinatura. E o desenho mostra uma mulher.
+# nao_velho1
+iara O Juca mora a duas casas do velho e nunca chamou ele de pai. E a pipa, de onde veio?
+# nao_velho2
+teo Ele fala do farol como quem olhava de baixo. E que faroleiro dá o nome de Peixe a um peixe?
 # junta
 teo.s Coragem. O barco se chamava CORAGEM.
 iara.s E a outra metade da tábua...
@@ -274,6 +346,23 @@ mascara Senhoras e senhores ausentes... o elenco!
 aviso Quatro figuras sobem ao palco. Têm o rosto de vocês, do avesso.
 sigrun.b Eu NÃO fico assim com o cabelo para o outro lado!
 iara.f Fica bem, até.
+# antes_elenco?oet
+mascara Senhoras e senhores ausentes... o elenco!
+aviso Quatro figuras sobem ao palco. Têm o rosto de vocês, do avesso.
+reflexo Três.
+mascara.s Como é que é?
+reflexo.f Eu me chamo Oét. Quem tem nome escolhe o próprio papel. Hoje eu sou plateia.
+sigrun.b E os outros três são NOSSOS! Eu NÃO fico assim com o cabelo para o outro lado!
+# depois_elenco?oet
+aviso Os três reflexos se curvam. Na primeira fila, um rapaz do avesso bate palmas de pé.
+reflexo.f Ovarb! Quer dizer, bravo!
+teo.f Oét!
+reflexo Toma, faroleiro. Achei nos bastidores. Eu nunca tinha dado nada para ninguém. É bom, né?
+# depois_elenco?manta
+aviso Os reflexos se curvam para a plateia vazia. O de Téo tira uma manta dobrada de trás da cortina.
+reflexo Eu disse que devolvia.
+teo.f Era ele. O de Brisanorte.
+iara.f E errou o último golpe de propósito. E dobra manta melhor do que você.
 # depois_elenco
 aviso Os reflexos se curvam para a plateia vazia. O de Téo pisca um olho.
 teo.f Era ele. O de Brisanorte.
@@ -320,6 +409,16 @@ sigrun.t Entrou areia no meu olho.
 anubis.f Eu trouxe bastante. Pode usar.
 bere.b E vocês três aí na porta, vão comer em pé? Quinto prato, sexto, sétimo! Sentem!
 aviso Na gruta do primeiro farol, o desenho de carvão mudou. O homem tem dois braços. Os outros três são de uma mulher que ri, e do menino que ela carrega no colo.
+# oet_vila
+reflexo.f !aid moB
+teo.f Bom dia, Oét.
+reflexo.f .sogima snob oãs siriS .locarac mu ievorp uE
+iara.s Ele fez amizade com o siri?
+teo.f Fez. E provou um caracol. Não pergunta.
+# marina_fim?mentiu
+marina.f Prova a sopa e me diz a verdade: limão demais?
+teo Está... ótima.
+marina.f Você continua mentindo muito mal, menino.
 # marina_fim
 marina.f Prova a sopa e me diz a verdade: limão demais?
 teo.f Demais.
@@ -327,7 +426,7 @@ marina.f Ótimo.
 # caetano_9
 caetano.f Ela já reorganizou a cozinha inteira. Eu não acho mais nada. Nunca fui tão feliz.
 # caetano_8
-caetano.t A máscara caiu, mas eu ainda sinto o peso dela. Tomem cuidado, os três. Os quatro.
+caetano.t A máscara caiu, mas eu ainda sinto o peso dela. É como tirar uma mochila e continuar andando torto. Tomem cuidado, vocês quatro.
 `;
 /** pistas: id | caso | título | anotação da Iara */
 const PISTAS = `
@@ -340,32 +439,40 @@ p_fenrir|prato|As três cabeças|Fenrir uivou para um barco, doze anos atrás. V
 p_hel|prato|A página recortada|Falta um nome no livro de Hel, no dos mortos e no dos vivos. Essa pessoa está “num lugar que junta o que se perde”.
 p_cora|prato|A tábua de Cora|“Cora” não é o nome dela. É o que estava escrito na tábua em que ela boiava.
 p_desenho|prato|Cinco braços|No desenho de carvão da gruta, o pai do Téo tem cinco braços.
+p_quinta|prato|O palpite do Nino|“É do Seu Tonho, que janta lá toda quinta.” Mas o prato está na mesa todos os dias.
+p_sonho|prato|A mão no sonho|Alguém segurou o braço esquerdo do Téo dentro da água. O pai dele estava no leme, do outro lado do barco.
 c1|cartas|Carta 1|“Meu recado é curto: não me procure. Quem me procura me perde mais depressa.”
 c2|cartas|Carta 2|“A maré levou primeiro quem eu mais queria. Depois levou a saudade. A saudade fez mais falta.”
 c3|cartas|Carta 3|“Riscaram um nome do mundo com tanto capricho que só eu ouço o buraco.”
 c4|cartas|Carta 4|“Ilha por ilha, eu pergunto por ela. Dizem que nunca existiu. Nos dias de mar liso, eu também digo.”
 c5|cartas|Carta 5|“No fundo do baú achei um vestido. Grande demais para o menino, pequeno demais para mim. Guardei.”
 c6|cartas|Carta 6|“A primeira letra de tudo ainda é minha. O resto o mar pode levar.”
+c_homem|cartas|O homem do cais|O Nino perguntou quem ele era. A resposta: “ninguém”. Depois ficou olhando para a casa do Téo.
+c_rolha|cartas|A caixa do Juba|Garrafas vazias, iguais às do mar, e um saco de rolhas. A letra da tampa é diferente.
 r_pegada|fita|Pegadas do avesso|Saem do mar de vidro e entram na vila. O dedão está do lado errado.
 r_tina|fita|Tinas viradas|Alguém virou todas as tinas de água. Alguém que não quer reflexo por perto.
 r_gato|fita|A gata arrepiada|Desde ontem ela não chega perto da panela de ensopado.
 r_ari|fita|O que Ari viu|Brokk escondia um embrulho. E Helga, que faz tudo com a direita, mexia a panela com a esquerda.
 r_brokk|fita|O embrulho de Brokk|É um martelo, presente de aniversário para Sindri.
 r_leif|fita|O cais vazio|Nenhum barco entrou nem saiu.
+r_fio|fita|Uma linha prateada|Presa na rede do Leif. É fina como a Gleipnir. Pode ser um pedaço dela?
 t_relevo|terceira|A mulher da lanterna|Um relevo no Santuário: Odin, um sol com rosto e, no meio, uma mulher de chinelo.
 t_tot|terceira|A terceira assinatura|Nefru sabe de cor: o pacto tem o corvo de Odin, o sol de Rá e o desenho de um farol, com um B.
 t_broche|terceira|O broche de latão|Um farolzinho com a letra B. É de família.
+t_lampiao|terceira|O lampião de Bastet|Tem um B com orelhas de gato. Ela diz que só assina com a unha.
 n_porta|nomes|Portas raspadas|Os nomes foram tirados com cuidado. Começaram pelas casas com crianças.
 n_cal|nomes|O balde de cal|Do lado, pegadas de duas pernas e uma bengala.
 n_sabah|nomes|O ladrão que paga|Levaram cal da tenda de Sabah e deixaram o dinheiro certo no lugar.
+n_mascara|nomes|Máscara de papel|Branca, pequena, com um elástico. Estava escondida atrás de um vaso.
 k_pipa|velho|A pipa do velho|Vermelha, muito velha, com um peixe desenhado. Ele conhece o Téo. O Téo não conhece ele.
 k_barco|velho|Sessenta e dois riscos|Um por ano, no casco do barquinho. E uma data que ainda não aconteceu.
 k_vidro|velho|A história sem final|Ele estava no meio da vila, com o dedo no ar, quando tudo virou vidro.
+k_botao|velho|Um botão de faroleiro|De latão, com um farol. Ele guarda num paninho, como se fosse ouro.
 `;
 /** casos: id | nome | o que se quer saber | dica de onde procurar */
 export const CASOS = Object.fromEntries(`
 prato|O prato a mais|Para quem é o quarto prato na mesa de Dona Berê?|Esta resposta está espalhada pelo mundo inteiro. Preste atenção no que não encaixa.
-cartas|Cartas sem dono|Quem joga essas garrafas no mar?|São seis, numeradas na rolha. Uma em cada porto ou perto dele.
+cartas|Cartas sem dono|Quem joga essas garrafas no mar?|São seis, numeradas na rolha. Uma em cada porto ou perto dele. E o Nino viu alguém.
 fita|O roubo da Gleipnir|Quem roubou a fita?|Olhe o chão, a água e os bichos de Brisanorte. E ouça as crianças.
 nomes|Portas sem nome|Quem apaga os nomes das casas de Mênfis?|Há pistas pelas ruas de Mênfis. E a Sabah repara em tudo.
 terceira|A terceira assinatura|Quem assinou o pacto junto com os deuses?|Uma pista está no Santuário, outra com Nefru e a última em casa.
@@ -374,12 +481,12 @@ velho|O velho da pipa|Quem é o velho de Porto Caco?|Converse com ele mais de um
 export const ANOTA = {};
 for (const l of PISTAS.trim().split('\n')) { const [id, caso, titulo, txt] = l.split('|'); ANOTA[id] = { id, caso, titulo, txt }; CASOS[caso].pistas.push(id); }
 /** dedução: quantas pistas pede, o que mais precisa ter acontecido, pergunta, opções (a primeira é a certa) e com quem falar depois */
-Object.assign(CASOS.cartas, { min: 3, se: 'ninguem1', pergunta: 'Quem escreve as cartas?', ops: ['Ninguém', 'Alguém que se esqueceu de assinar', 'O Mar de Antes'], cena: 'cartas_d', premio: [['vidro', 6], ['gelG', 1]] });
+Object.assign(CASOS.cartas, { min: 3, se: 'ninguem1', pergunta: 'Quem escreve as cartas?', ops: ['Ninguém', 'Juba, que conta as ondas', 'O Mar de Antes'], cena: 'cartas_d', premio: [['vidro', 6], ['gelG', 1]] });
 Object.assign(CASOS.nomes, { min: 3, se: 'c4b', pergunta: 'Quem está apagando os nomes de Mênfis?', ops: ['Dona Merit, a senhora de bengala', 'Um espião do homem de máscara', 'Tui, de travessura', 'Sabah, para vender depois'], quem: 'velha', cena: 'merit', premio: [['ouro', 2400], ['vidro', 6]] });
-Object.assign(CASOS.terceira, { min: 3, se: 'c4d', pergunta: 'De quem é a terceira assinatura?', ops: ['Da família de Dona Berê', 'De uma deusa esquecida', 'Do Guardião do Santuário'], quem: 'bere', cena: 'terceira', premio: [['vidro', 10], ['gelG', 2]] });
+Object.assign(CASOS.terceira, { min: 3, se: 'c4d', pergunta: 'De quem é a terceira assinatura?', ops: ['Da família de Dona Berê', 'De Bastet, a senhora dos gatos', 'Do Guardião do Santuário'], quem: 'bere', cena: 'terceira', premio: [['vidro', 10], ['gelG', 2]] });
 Object.assign(CASOS.velho, { min: 3, se: 'c7a', pergunta: 'Quem é o velho da pipa?', ops: ['Nino, de um amanhã que deu errado', 'O pai de Leif e Juca', 'O primeiro faroleiro'], quem: 'ninov', cena: 'ninov', premio: [['vidro', 8], ['gelG', 2]] });
 /** cenas que deixam uma pista no caderno quando terminam */
-export const DEIXA = { bere_mesa: 'p_prato', depois_sineiro: 'p_sineiro', depois_reflexo: 'p_reflexo', depois_fenrir: 'p_fenrir', depois_valvidro: 'p_hel', cora0: 'p_cora', pteo_chega: 'p_desenho', nefru2: 't_tot' };
+export const DEIXA = { bere_mesa: 'p_prato', depois_sineiro: 'p_sineiro', reflexo_nome: 'p_reflexo', reflexo_manta: 'p_reflexo', reflexo_vai: 'p_reflexo', depois_fenrir: 'p_fenrir', depois_valvidro: 'p_hel', cora0: 'p_cora', pteo_chega: 'p_desenho', nefru2: 't_tot', nino_praia: 'c_homem', nino_quinta: 'p_quinta', quarto: 'p_sonho' };
 /** onde está cada pista: mapa | x,z ou #canto | pista | quando aparece | até quando */
 export const LUGARES = `
 vila|17.6,17|c1|iara
@@ -391,16 +498,24 @@ brisa|10.2,20.6|c3|c2b
 brisa|13.8,21.4|r_pegada|gleipnir|roubo
 brisa|19.4,12.6|r_tina|gleipnir|roubo
 urd|7.4,17.6|c4|c3a
+brisa|11.8,19|r_fio|gleipnir|roubo
 menfis|16.6,12.4|n_porta|c4b
+menfis|5.4,13.8|n_mascara|c4b
 menfis|5.6,18.4|n_cal|c4b
 menfis|12.6,20.4|c5|c4b
 caco|20.4,11.6|c6|c6a
 caco|10.4,16.6|k_barco|c6a
+caco|21.6,14.6|k_botao|c6a|relume
+caco|20,18.5|c_rolha|c6a
+sol|8.4,14.7|t_lampiao|c4d
 vila|7.6,7.9|t_broche|c4d
 `.trim().split('\n').map(l => { const [m, p, id, se, ate] = l.split('|'); return { m, ...(p[0] === '#' ? { i: +p.slice(1) } : (([x, z]) => ({ x, z }))(p.split(',').map(Number))), id, se, ate }; });
 export const ONDE = { c1: 'na praia da Vila do Farol', c2: 'no porão do naufrágio, na praia do leste de Areluz', c3: 'perto do cais de Brisanorte', c4: 'aos pés de Yggdrasil', c5: 'na margem do Nilo, em Mênfis', c6: 'no cais de Porto Caco' };
 export const tem = (S, c) => CASOS[c].pistas.filter(p => S.flags[p]).length;
-export const podeDeduzir = (S, c) => !!CASOS[c].ops && !S.flags['m_' + c] && tem(S, c) >= CASOS[c].min && !!S.flags[CASOS[c].se];
+/** só o que é pista de verdade conta para concluir: cada caso tem uma que engana */
+const ISCA = ['c_rolha', 'r_fio', 'n_mascara', 't_lampiao', 'k_botao', 'p_quinta'];
+export const provas = (S, c) => CASOS[c].pistas.filter(p => S.flags[p] && !ISCA.includes(p)).length;
+export const podeDeduzir = (S, c) => !!CASOS[c].ops && !S.flags['m_' + c] && provas(S, c) >= CASOS[c].min && !!S.flags[CASOS[c].se];
 /** casos resolvidos contam no menu */
 export const resolvido = (S, c) => c === 'prato' ? !!S.flags.c9fim : c === 'fita' ? !!S.flags.roubo : !!S.flags['mf_' + c];
 export const abertos = S => Object.keys(CASOS).filter(c => tem(S, c) > 0 || (c === 'fita' && S.flags.gleipnir && !S.flags.pulou_roubo));
@@ -419,7 +534,7 @@ iara.f Ela está olhando para mim.
 2$ ouro:-20;ing:legume:5
 3> aviso Vocês cobrem o homem com o casaco dele e seguem. Mais tarde, no fundo da mochila, aparece um gel com um bilhete: “Eu não estava dormindo.”
 3$ gelM:2;estrelas:3
-@ placas | mundo,5.6,5.4 | iara | Duas placas
+@ placas | mundo,5.6,5.4 | vento | Duas placas
 aviso Uma encruzilhada com duas placas novas. A da esquerda diz “POR AQUI”. A da direita diz “POR AQUI NÃO”.
 teo Isso é letra do Loki?
 ? Por onde? / Por aqui / Por aqui não / Arrancar as duas placas
@@ -530,4 +645,4 @@ export const ENCONTROS = LISTA.trim().split(/^@ /m).slice(1).map(b => {
   e.abre = linhas(e.abre); for (const s of e.sai) s.L = linhas(s.L); return e;
 });
 export const FALAS_M = {}, CLIMAS_M = {};
-for (const b of CENAS.trim().split(/^# /m).slice(1)) { const [n, ...r] = b.trim().split('\n'); [FALAS_M[n.trim()], CLIMAS_M[n.trim()]] = linhas(r); }
+leCenas(CENAS, FALAS_M, CLIMAS_M);
