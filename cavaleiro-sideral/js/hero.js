@@ -152,11 +152,13 @@ export class Rig {
       const v = s.speed, w = clamp(v / 2, 0, 1), r = clamp((v - 3.5) / 5, 0, 1), x = clamp((v - 10) / 8, 0, 1);
       this.phase += dt * lerp(5.2, lerp(9.4, 12.5, r), clamp(v / 9, 0, 1)) * (w > .02 ? 1 : 0) * (1 + x * .22);
       const p = this.phase, A = lerp(22, lerp(44, 54, x), r) * w, K = lerp(34, lerp(82, 98, x), r) * w;
-      const leg = (n, ph, m) => { const si = Math.sin(ph), co = Math.cos(ph); S.add('thigh' + n, -A * si - r * 9 * w); S.add('shin' + n, K * Math.max(0, Math.cos(ph - .25)) + 8 * w * r); S.add('foot' + n, -12 * w * Math.max(0, si) + 34 * w * Math.max(0, -si) * Math.max(0, .4 + co)); };
+      const sd = s.side || 0, fw = s.fwd ?? 1, tn = clamp((s.turn || 0) / 8, -1, 1) * w;
+      const leg = (n, ph, m) => { const si = Math.sin(ph), co = Math.cos(ph); S.add('thigh' + n, -A * si * fw - r * 9 * w, 0, A * .75 * si * sd); S.add('shin' + n, K * Math.max(0, Math.cos(ph - .25)) + 8 * w * r); S.add('foot' + n, -12 * w * Math.max(0, si) + 34 * w * Math.max(0, -si) * Math.max(0, .4 + co)); };
       leg('R', p); leg('L', p + Math.PI); this.legBack = w * (.35 + .4 * Math.abs(Math.sin(p)));
       const si = Math.sin(p);
       S.hipT.y = -(.010 + .016 * r) * w + Math.abs(Math.cos(p)) * lerp(.010, .034, r) * w - (1 - w) * .006 * (1 + br);
       S.add('hips', r * lerp(7, 15, x), si * 7 * w, 0); S.add('spine', r * 5 + br * (1 - w), -si * 9 * w); S.add('chest', br * 1.2 * (1 - w), -si * 7 * w); S.add('head', -r * lerp(8, 16, x) + (1 - w) * br * .8, si * 7 * w + (1 - w) * Math.sin(t * .37) * 9);
+      S.add('hips', 0, sd * 22, 0); S.add('spine', 0, tn * 9 - sd * 12, 0); S.add('chest', 0, tn * 10 - sd * 10, 0); S.add('head', 0, tn * 20, 0); // o olhar entra na curva antes do corpo
       S.add('uarmR', si * lerp(16, 34, r) * w + r * 14, 0, -r * 12); S.add('farmR', -r * 34 * w); S.add('handR', r * 46 * w);
       S.add('uarmL', -si * lerp(14, 24, r) * w + r * 4, 0, -r * 4); S.add('farmL', -r * 44 * w - w * 8, -r * 14);
     }

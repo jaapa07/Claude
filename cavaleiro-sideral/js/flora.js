@@ -43,7 +43,10 @@ export const propMat = (air, far) => toon(air, {
   color: true, side: T.DoubleSide, doubleN: true, uniforms: { uFar: { value: far } }, vpars: 'uniform float uFar;',
   vlocal: `{vec3 ip=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;transformed*=1.-smoothstep(uFar*.8,uFar,distance(cameraPosition,ip));
     float k=uv.y*uWind;transformed.x+=sin(uTime*1.3+ip.x*.3+position.y*.6)*.09*k;transformed.z+=sin(uTime*1.7+ip.z*.3+position.x*.8)*.07*k;}`,
-  frag: `float kd=vUv.x;if(kd>.5&&kd<1.5){float nn=vnoise(vL*5.5);if(nn>.42+1.1*abs(dot(N,V)))discard;alb*=.72+.6*vnoise(vL*3.1)*(.55+.45*nn*2.);}
+  fpars: `uniform vec3 uHero;`,
+  frag: `{vec3 ch=uHero+normalize(uHero-uPc)*1.1-cameraPosition,cf=vW-cameraPosition;float L=length(ch),z=dot(cf,ch)/max(L,.01),off=length(cf-ch/max(L,.01)*z);
+      float hole=L<16.?max(1.-smoothstep(1.5,2.6,length(cf)),(1.-smoothstep(1.1,2.3,off))*(1.-smoothstep(L-1.4,L-.6,z))):0.;if(hole>fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;}
+    float kd=vUv.x;if(kd>.5&&kd<1.5){float nn=vnoise(vL*5.5);if(nn>.42+1.1*abs(dot(N,V)))discard;alb*=.72+.6*vnoise(vL*3.1)*(.55+.45*nn*2.);}
     else if(kd>1.5){emi=alb*alb*(.55+.35*sin(uTime*1.3+vW.x*.7))*1.3;}else alb*=.80+.4*vnoise(vL*4.);`,
 });
 
