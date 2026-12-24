@@ -16,7 +16,7 @@ import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, 
 import { kit2, papel, estrelas } from '../tat2lib.js';
 import { head as hd } from '../anime.js';
 import { CENN, SN, VM, VD, OU, gorro, cara, meia, corrente, presente, garfo, espada, cenoura, arroz, travessa, mesa, pisca, peru, passa, uvinhas, panetone, floco, caramelo, fogo, churras, fila, verao, pingos, nuvem, estouro, kitN, fio } from '../natlib.js';
-run({ ep: 'ESPECIAL DE NATAL', title: 'NATAL A 40 GRAUS', freezeAt: ({ L1 }) => L1(49) + 1.3, tail: 4.2, end: { big: 'FELIZ NATAL', sub: ['NATAL A 40 GRAUS', 'feche a porta do congelador'], sepia: false, color: '#4ac0f0' }, shots: ctx => {
+run({ ep: 'ESPECIAL DE NATAL', title: 'NATAL A 40 GRAUS', freezeAt: ({ L1 }) => L1(49) + 1.3, tail: 5.21, end: { big: 'FELIZ NATAL', sub: ['NATAL A 40 GRAUS', 'feche a porta do congelador'], sepia: false, color: '#4ac0f0' }, shots: ctx => {
   const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash, cu } = K; const { grp, cut } = kit2(ctx, K); const { mon, olhos, golpe, hit, cena, corte } = kitN(ctx, K);
   const { sala, cozinha, lua, rua, fumaca, shopping, laranja, chuva, noiteR, gelo, casaD } = CENN; const all2 = f => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
   const FN = { pisca, peru, passa, floco, caramelo, churras, fila, verao }; const M = (n, t, x, y, s, o = {}) => FN[n](c, x, y, s, Object.assign({ t, talk: TK(n, t) }, o));

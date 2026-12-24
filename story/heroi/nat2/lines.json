@@ -119,15 +119,15 @@
   },
   {
    "voice": "caramelo",
-   "text": "Com esse sol? Até o terceiro.",
+   "text": "Com esse sol todo? Só até o terceiro quarteirão.",
    "key": {
     "terceiro": "red"
    },
    "must": [
-    "esse",
-    "terceiro"
+    "terceiro",
+    "quarteirão"
    ],
-   "say": "Com esse sol? Até o terceiro."
+   "say": "Com esse sol todo? Só até o terceiro quarteirão."
   },
   {
    "voice": "narradora",
@@ -386,7 +386,7 @@
   },
   {
    "voice": "narradora",
-   "text": "E, no último quarteirão, o céu ficou laranja.",
+   "text": "E, no último quarteirão, o céu inteiro ficou laranja.",
    "key": {
     "laranja": "yellow"
    },
@@ -394,7 +394,7 @@
     "quarteirão",
     "laranja"
    ],
-   "say": "E, no último quarteirão, o céu ficou laranja.",
+   "say": "E, no último quarteirão, o céu inteiro ficou laranja.",
    "pause": 0.4
   },
   {
