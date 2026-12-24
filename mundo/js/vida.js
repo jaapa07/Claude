@@ -60,7 +60,7 @@ export class Vida {
   // perto de um morador da história ninguém para para olhar: atrapalha a conversa
   longeDaGente(x, z, r) { return this.j.gente.every(g => g.levado || Math.hypot(g.pos.x - x, g.pos.z - z) > r); }
   passo(dt, t) {
-    this.j.palco(dt); const j = this.j, J = j.jog, p = J.pos, d0 = Math.hypot(p.x - X, p.z - Z), perto = d0 < 170; for (const v of this.povo) v.p.g.visible = perto; for (const h of this.gal) h.m.visible = d0 < 120; if (!perto) return;
+    this.j.abreRoda(dt); const j = this.j, J = j.jog, p = J.pos, d0 = Math.hypot(p.x - X, p.z - Z), perto = d0 < 170; for (const v of this.povo) v.p.g.visible = perto; for (const h of this.gal) h.m.visible = d0 < 120; if (!perto) return;
     const col = j.obras.col, chove = U.uChuva.value > .5; if (chove !== this.ch) { this.ch = chove; for (const v of this.povo) { v.alvo = null; v.t = Math.random() * 2; v.molhou = 0; } } const cf = J.cam.fala?.olho ? J.cam.fala : null;
     for (const v of this.povo) {
       const dx = p.x - v.pos.x, dz = p.z - v.pos.z, d = Math.hypot(dx, dz); let vel = 0; const sai = cf && cf.quem !== v ? this.estorva(v, cf) : null;

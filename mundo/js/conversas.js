@@ -65,7 +65,7 @@ export const CONVERSAS = {
   },
   fimFala() { const J = this.jog; if (this.falante) this.falante.p.diz = 0; this.falante = null; J.fala = false; J.livreMao = 0; if (J.cam.fala?.olho) J.cam.fala = null; if (this.desf) { this.posf.u.foco.value = 0; this.desf = 0; } },
   // a cada passo do jogo: boca de quem fala, Téo a um braço de distância, mira fora da caixa de fala e fundo desfocado
-  palco(dt) {
+  abreRoda(dt) {
     const J = this.jog, f = J.cam.fala?.olho ? J.cam.fala : null, fl = this.ui.fl, q = this.falante; LIVRA.uLiv.value.set(0, 0); if (q) { const d = !!fl && !fl.pronta; if (q.teo) J.fala = d; else q.p.diz = d ? 1 : 0; }
     if (!f && !q) return; if (fl) this.tFala = 0; else if ((this.tFala = (this.tFala || 0) + dt) > .3 && !(f && f.quem.falando)) return this.fimFala(); if (!f) return;
     if ((this.tMira = (this.tMira || 0) - dt) < 0) { this.tMira = .2; f.ny = this.miraFala(); }

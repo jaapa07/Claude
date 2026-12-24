@@ -33,7 +33,7 @@ const CONFETE = ['#ff5a3c', '#ffcf33', '#27c4d6', '#fff6ea', '#e8468f', '#6cc04a
 export const PLANOS = {
   // ---------- câmera e tempo
   // corte para uma câmera parada, que se aproxima devagar se tiver destino; sem argumento, devolve a câmera ao jogo
-  corta(q) { const b = document.body.classList; if (q) { this.close = { d: 12, ate: q.de, ...q, t: 0 }; b.add('cine'); this.ui.acao(null); } else { this.close = null; if (!this.cena_) b.remove('cine'); this.jog.cam.pos.set(0, 0, 0); } this.corte(); },
+  aproxima(q) { const b = document.body.classList; if (q) { this.close = { d: 12, ate: q.de, ...q, t: 0 }; b.add('cine'); this.ui.acao(null); } else { this.close = null; if (!this.cena_) b.remove('cine'); this.jog.cam.pos.set(0, 0, 0); } this.corte(); },
   // depois de um corte o olho se acostuma na hora
   corte() { if (this.posf) this.posf.tO = 0; },
   poeHora(h, fixa = false) { this.ceu.hora = h; this.ceu.ult = -9; this.horaFixa = fixa ? h : false; },
@@ -73,7 +73,7 @@ export const PLANOS = {
   // o nó azul que Anísio ensina na festa
   corda(id) { if (!id) { if (this.nozinho) this.nozinho.visible = false; return; } if (!this.nozinho) { const g = new Geo(), A = '#2f6fe0'; g.junta(new THREE.TorusKnotGeometry(.075, .02, 48, 6, 2, 3), A); for (const s of [-1, 1]) g.tubo([[s * .08, 0, 0], [s * .2, .03, .02], [s * .24, -.12, .03], [s * .2, -.34, .02]], [.02, .02, .02, .018], A, 6); this.nozinho = this.obras.malha(g); } this.nozinho.de = this.ator(id); this.nozinho.visible = true; },
   // tira tudo o que é de cena: poses, adereços, câmera parada, gente fora do lugar
-  limpaCena() { this.ui.legenda(''); this.atores?.clear(); this.esperas = null; this.idas = null; this.palco = null; this.lanterna(); this.corda(); if (this.oculta) { this.oculta = false; this.jog.p.g.visible = true; this.cao.g.visible = true; } if (this.close) this.corta(); this.jog.acena = false; if (this.arraial) this.desfaz(); },
+  limpaCena() { this.ui.legenda(''); this.atores?.clear(); this.esperas = null; this.idas = null; this.palco = null; this.lanterna(); this.corda(); if (this.oculta) { this.oculta = false; this.jog.p.g.visible = true; this.cao.g.visible = true; } if (this.close) this.aproxima(); this.jog.acena = false; if (this.arraial) this.desfaz(); },
   // liga e desliga as rodas conforme o que já foi solto (ou todas, para uma cena)
   ventos(todos) { MOINHOS.forEach((m, i) => { const o = this.obras.moinhos[i], u = U.uMo.value[i], on = todos || !!this.E.moinhos[m.id]; o.solto = on; o.vel = on ? 1.15 : 0; u.w = on ? 1 : 0; u.z = on ? todos ? 4000 : m.raio : 0; }); if (!todos) this.todos(); },
 
@@ -98,13 +98,13 @@ export const PLANOS = {
   local(m) { const s = S(m.ry), c = C(m.ry); return (x, y, z) => [m.x + c * x + s * z, m.y + DECK + y, m.z - s * x + c * z]; },
   async dragao(bia) {
     const m = this.obras.moinhos[5], L = this.local(m), J = this.jog, p = L(-2.3, .05, -1.9), a = L(0, 0, 2.6); J.vai(...p, Math.atan2(a[0] - p[0], a[2] - p[2])); J.modo = 'chao'; this.pose('teo', 'olhaAlto'); { const q = L(-3.4, 0, -1.6); this.poeCao(q[0], q[1], q[2], J.dir); }
-    this.corta({ de: L(-3.05, 1.05, -3.8), ate: L(-2.75, 1, -3.55), olha: L(-.5, 3.2, 1), fov: 68, baixa: .2, rp: 1.15 }); this.ruge(.5); await this.aguarda(1.4); await bia(['Então era você.', 'O rugido era o vento passando nas suas pás.']); this.corta({ de: L(-1.35, 1.35, .75), ate: L(-1.5, 1.4, .4), olha: L(-2.3, 1.55, -1.9), fov: 36, rp: 1.2 }); this.pose('teo', 'olhaAlto', .45, 99); await bia(['Vim de tão longe para lutar com um dragão.', 'E ele só precisava que alguém soltasse o freio.']); this.corta(); this.jog.cam.yaw = J.dir;
+    this.aproxima({ de: L(-3.05, 1.05, -3.8), ate: L(-2.75, 1, -3.55), olha: L(-.5, 3.2, 1), fov: 68, baixa: .2, rp: 1.15 }); this.ruge(.5); await this.aguarda(1.4); await bia(['Então era você.', 'O rugido era o vento passando nas suas pás.']); this.aproxima({ de: L(-1.35, 1.35, .75), ate: L(-1.5, 1.4, .4), olha: L(-2.3, 1.55, -1.9), fov: 36, rp: 1.2 }); this.pose('teo', 'olhaAlto', .45, 99); await bia(['Vim de tão longe para lutar com um dragão.', 'E ele só precisava que alguém soltasse o freio.']); this.aproxima(); this.jog.cam.yaw = J.dir;
   },
   ruge(g = 1) { const s = this.som; if (!s.c) return; s.tom(74, 0, 2.6, { g: .3 * g, at: .5, tipo: 'sawtooth', para: 41, rev: .5 }); s.tom(111, .1, 2.2, { g: .14 * g, at: .5, tipo: 'sawtooth', para: 62, rev: .4 }); s.sopro(0, 3.4, 260, .6, 1.1 * g, { tipo: 'lowpass', para: 90, at: .7 }); },
 
   // ---------- no alto do Pico: Íris vence o medo e a tempestade chega
   noPico() { const m = this.obras.moinhos[5], L = this.local(m), J = this.jog, a = L(1.5, 0, -3.3), b = L(3, .05, -2.45), d = Math.atan2(b[0] - a[0], b[2] - a[2]); this.poeHora(18.55, 1); this.clima.k = Math.max(this.clima.k, .6); this.clima.manda(.85, .12); m.vel = 1.6; J.vai(...b, d + Math.PI); J.modo = 'chao'; this.noAlto('iris', a[0], a[1], a[2], d); { const q = L(3.6, 0, -1.5); this.poeCao(q[0], q[1], q[2], d + 2.6); } this.closePico(1); },
-  closePico(i) { const L = this.local(this.obras.moinhos[5]); this.corta(i === 1 ? { de: L(4.5, 1.75, -6.1), ate: L(4.1, 1.7, -5.7), olha: L(1.75, 1.4, -2.6), fov: 44 } : { de: L(4.3, 1.9, -1.4), ate: L(4.1, 1.85, -1.55), olha: L(1.5, 1.42, -3.3), fov: 40 }); },
+  closePico(i) { const L = this.local(this.obras.moinhos[5]); this.aproxima(i === 1 ? { de: L(4.5, 1.75, -6.1), ate: L(4.1, 1.7, -5.7), olha: L(1.75, 1.4, -2.6), fov: 44 } : { de: L(4.3, 1.9, -1.4), ate: L(4.1, 1.85, -1.55), olha: L(1.5, 1.42, -3.3), fov: 40 }); },
   async ventania(diz) {
     const m = this.obras.moinhos[5], L = this.local(m), T = this.ter, l = LG.torto, k = this.clima, fogo = [l.x + 2, T.altura(l.x + 2, l.z - 6), l.z - 6], iris = x => diz('Íris', x, 270); this.som.toca('trovao'); k.relampago();
     await iris(['Eu disse que esperava lá embaixo. Subi. Morrendo de medo, mas subi.']); this.pose('iris', 'aponta'); await iris(['Olha o mar, Téo. É ela. A mesma de um ano atrás.']);
@@ -124,7 +124,7 @@ export const PLANOS = {
     const T = this.ter, n = T.normal(x, z), d = Math.atan2(n.x, n.z), s = [S(d), C(d)], l = [C(d), -S(d)], P = (a, b) => [x + l[0] * a + s[0] * b, z + l[1] * a + s[1] * b], R = this.reenc = { P, y: (a, b) => T.altura(...P(a, b)), d }, para = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]), i = P(-.78, 0), a = P(.78, 0), t = P(-3.4, -2.6), ti = P(-4.5, -1.7), J = this.jog;
     this.barco.passageiro = null; this.barco.poe(...praia, d + 2.6); this.poeHora(6.5, 1); this.clima.k = 0; this.clima.manda(0, 1); U.uRaio.value = 0; this.gId.anisio.levado = false; this.poeGente('iris', ...i, para(i, a)); this.poeGente('anisio', ...a, para(a, i)); this.poeGente('tiao', ...ti, para(ti, [x, z])); J.vai(t[0], T.altura(...t) + .05, t[1], para(t, [x, z])); J.modo = 'chao'; { const c = P(-2.5, -3.2); this.poeCao(c[0], T.altura(...c), c[1], para(c, [x, z])); } this.closePraia(0);
   },
-  closePraia(i) { const { P, y } = this.reenc, h = y(0, 0), q = (a, b, e) => { const r = P(a, b); return [r[0], h + e, r[1]]; }; this.corta([
+  closePraia(i) { const { P, y } = this.reenc, h = y(0, 0), q = (a, b, e) => { const r = P(a, b); return [r[0], h + e, r[1]]; }; this.aproxima([
     { de: q(.5, -4.1, 1.5), ate: q(.3, -3.6, 1.45), olha: q(0, 0, 1.12), fov: 40, d: 9, baixa: .5, rp: 1.5 },
     { de: q(.9, -3.1, 1.42), ate: q(-.7, -2.7, 1.42), olha: q(0, 0, 1.2), fov: 38, d: 7, baixa: .5, rp: 1.25 },
     { de: q(-1.2, -.4, 1.5), ate: q(-1.5, -.7, 1.5), olha: q(-3.5, -2.6, 1.15), fov: 44, d: 9, baixa: .5, rp: 1.45 }][i]); },
