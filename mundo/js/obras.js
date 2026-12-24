@@ -74,6 +74,8 @@ export class Obras {
     const jl = new THREE.InstancedMesh(new THREE.PlaneGeometry(.96, 1.1), matBrilho('#ffb347', 2.6), JAN.length); JAN.forEach((m, i) => jl.setMatrixAt(i, m)); jl.frustumCulled = false; cena.add(jl);
     // janelas de dia ficam escondidas (só o vidro escuro por baixo)
     jl.material.fragmentShader = 'uniform vec3 c; uniform float uNoite; void main(){ if(uNoite<.25) discard; gl_FragColor=vec4(c*uNoite,1.); }'; jl.material.needsUpdate = true;
+    // acendem junto com os lampiões, antes de escurecer
+    jl.material.uniforms.uNoite = U.uLampada;
   }
   malha(g, x = 0, y = 0, z = 0, ry = 0, mat = this.mat, sombra = true) { const m = new THREE.Mesh(g.fim ? g.fim() : g, mat); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = sombra; m.receiveShadow = true; this.cena.add(m); return m; }
   poste(g, x, y, z) { g.cil(.07, .1, 3.2, '#2b3f46', x, y + 1.6, z, 7); g.caixa(.36, .06, .36, '#2b3f46', x, y + 3.14, z); for (const i of [-1, 1]) for (const k of [-1, 1]) g.caixa(.035, .42, .035, '#2b3f46', x + i * .16, y + 3.36, z + k * .16); g.cil(.02, .32, .2, '#2b3f46', x, y + 3.66, z, 6); this.luzes.push([x, y + 3.35, z, y]); this.col.cil(x, z, .14, y - 1, y + 3); }
