@@ -1,0 +1,659 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "floco": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.12,
+   "ex": 0.65
+  },
+  "caramelo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.26,
+   "ex": 0.8
+  },
+  "churras": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.64,
+   "ex": 0.8
+  },
+  "fila": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.45
+  },
+  "verao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.72,
+   "ex": 0.8
+  },
+  "davi": {
+   "ref": null,
+   "pitch": 1.28,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Natal no Brasil. Quarenta graus na sombra. E não tinha sombra.",
+   "key": {
+    "sombra": "yellow"
+   },
+   "must": [
+    "quarenta",
+    "sombra",
+    "sombra"
+   ],
+   "say": "Natal no Brasil. Quarenta graus na sombra. E não tinha sombra."
+  },
+  {
+   "voice": "floco",
+   "text": "Eu sou o Floco. O último samurai de neve. E eu estou suando.",
+   "key": {
+    "neve": "yellow"
+   },
+   "must": [
+    "samurai",
+    "suando"
+   ],
+   "say": "Eu sou o Floco. O último samurai de neve. E eu estou suando."
+  },
+  {
+   "voice": "caramelo",
+   "text": "O senhor não está suando. O senhor está derretendo.",
+   "key": {
+    "derretendo": "red"
+   },
+   "must": [
+    "senhor",
+    "senhor",
+    "derretendo"
+   ],
+   "say": "O senhor não está suando. O senhor está derretendo."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Caramelo era o cachorro da rua. E o único guia disponível.",
+   "key": {
+    "guia": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "disponível"
+   ],
+   "say": "O Caramelo era o cachorro da rua. E o único guia disponível."
+  },
+  {
+   "voice": "narradora",
+   "text": "A missão era simples. Entregar um presente para o Davi. Um menino que nunca tinha visto neve.",
+   "key": {
+    "neve": "yellow"
+   },
+   "must": [
+    "entregar",
+    "presente"
+   ],
+   "say": "A missão era simples. Entregar um presente para o Davi. Um menino que nunca tinha visto neve."
+  },
+  {
+   "voice": "floco",
+   "text": "São dez quarteirões. Até onde eu chego?",
+   "key": {
+    "chego": "yellow"
+   },
+   "must": [
+    "quarteirões",
+    "chego"
+   ],
+   "say": "São dez quarteirões. Até onde eu chego?"
+  },
+  {
+   "voice": "caramelo",
+   "text": "Com esse sol? Até o terceiro.",
+   "key": {
+    "terceiro": "red"
+   },
+   "must": [
+    "esse",
+    "terceiro"
+   ],
+   "say": "Com esse sol? Até o terceiro."
+  },
+  {
+   "voice": "narradora",
+   "text": "Logo no primeiro, uma fumaça tapou a rua. Cheirava a linguiça.",
+   "key": {
+    "linguiça": "yellow"
+   },
+   "must": [
+    "cheirava",
+    "linguiça"
+   ],
+   "say": "Logo no primeiro, uma fumaça tapou a rua. Cheirava a linguiça.",
+   "pause": 0.4
+  },
+  {
+   "voice": "churras",
+   "text": "Quem ousa passar… sem trazer carvão?",
+   "key": {
+    "carvão": "red"
+   },
+   "must": [
+    "trazer",
+    "carvão"
+   ],
+   "say": "Quem ousa passar... sem trazer carvão?"
+  },
+  {
+   "voice": "caramelo",
+   "text": "É o Dragão do Churrasco! Ele está aceso desde sexta!",
+   "key": {
+    "Churrasco": "yellow"
+   },
+   "must": [
+    "dragão",
+    "churrasco"
+   ],
+   "say": "É o Dragão do Churrasco! Ele está aceso desde sexta!"
+  },
+  {
+   "voice": "churras",
+   "text": "O senhor prefere ao ponto… ou bem passado?",
+   "key": {
+    "passado": "red"
+   },
+   "must": [
+    "prefere",
+    "passado"
+   ],
+   "say": "O senhor prefere ao ponto... ou bem passado?"
+  },
+  {
+   "voice": "floco",
+   "text": "Técnica do gelo… corte da cenoura!",
+   "key": {
+    "cenoura": "yellow"
+   },
+   "must": [
+    "técnica",
+    "cenoura"
+   ],
+   "say": "Técnica do gelo... corte da cenoura!",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Sim, a espada era o nariz dele. Ninguém comentou.",
+   "key": {
+    "comentou": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "comentou"
+   ],
+   "say": "Sim, a espada era o nariz dele. Ninguém comentou."
+  },
+  {
+   "voice": "narradora",
+   "text": "O dragão apagou. E os vizinhos choraram. Ainda faltava a picanha.",
+   "key": {
+    "picanha": "yellow"
+   },
+   "must": [
+    "vizinhos",
+    "choraram"
+   ],
+   "say": "O dragão apagou. E os vizinhos choraram. Ainda faltava a picanha."
+  },
+  {
+   "voice": "caramelo",
+   "text": "Eu cuido da picanha.",
+   "key": {
+    "picanha": "yellow"
+   },
+   "must": [
+    "cuido",
+    "picanha"
+   ],
+   "say": "Eu cuido da picanha."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas o Floco já tinha perdido a barriga.",
+   "key": {},
+   "must": [
+    "perdido",
+    "barriga"
+   ],
+   "say": "Mas o Floco já tinha perdido a barriga."
+  },
+  {
+   "voice": "floco",
+   "text": "Eu estou mais magro?",
+   "key": {
+    "magro": "yellow"
+   },
+   "must": [
+    "estou",
+    "magro"
+   ],
+   "say": "Eu estou mais magro?"
+  },
+  {
+   "voice": "caramelo",
+   "text": "O senhor está mais baixo.",
+   "key": {
+    "baixo": "red"
+   },
+   "must": [
+    "senhor",
+    "baixo"
+   ],
+   "say": "O senhor está mais baixo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Depois, veio o shopping. Na véspera de Natal. E, lá dentro, morava a Fila.",
+   "key": {
+    "Fila": "yellow"
+   },
+   "must": [
+    "shopping",
+    "véspera"
+   ],
+   "say": "Depois, veio o shopping. Na véspera de Natal. E, lá dentro, morava a Fila.",
+   "pause": 0.4
+  },
+  {
+   "voice": "fila",
+   "text": "O senhor já pegou a senha?",
+   "key": {
+    "senha": "yellow"
+   },
+   "must": [
+    "senhor",
+    "senha"
+   ],
+   "say": "O senhor já pegou a senha?"
+  },
+  {
+   "voice": "narradora",
+   "text": "A Fila tinha duzentas cabeças. E nenhuma delas andava.",
+   "key": {
+    "andava": "red"
+   },
+   "must": [
+    "duzentas",
+    "nenhuma"
+   ],
+   "say": "A Fila tinha duzentas cabeças. E nenhuma delas andava."
+  },
+  {
+   "voice": "fila",
+   "text": "O seu número é nove mil. Nós estamos no quatro.",
+   "key": {
+    "quatro": "yellow"
+   },
+   "must": [
+    "estamos",
+    "quatro"
+   ],
+   "say": "O seu número é nove mil. Nós estamos no quatro."
+  },
+  {
+   "voice": "floco",
+   "text": "Eu não tenho esse tempo! Eu sou feito de água!",
+   "key": {
+    "água": "yellow"
+   },
+   "must": [
+    "tempo",
+    "feito"
+   ],
+   "say": "Eu não tenho esse tempo! Eu sou feito de água!"
+  },
+  {
+   "voice": "caramelo",
+   "text": "Deixa comigo. Gente! Abriu outro caixa!",
+   "key": {
+    "caixa": "yellow"
+   },
+   "must": [
+    "comigo",
+    "caixa"
+   ],
+   "say": "Deixa comigo. Gente! Abriu outro caixa!",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "As duzentas cabeças correram ao mesmo tempo. E a Fila deu um nó.",
+   "key": {
+    "nó": "yellow"
+   },
+   "must": [
+    "duzentas",
+    "correram"
+   ],
+   "say": "As duzentas cabeças correram ao mesmo tempo. E a Fila deu um nó."
+  },
+  {
+   "voice": "floco",
+   "text": "Técnica do gelo… nevasca preferencial!",
+   "key": {
+    "preferencial": "yellow"
+   },
+   "must": [
+    "nevasca",
+    "preferencial"
+   ],
+   "say": "Técnica do gelo... nevasca preferencial!",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Quando eles saíram, o Floco era só uma cabeça.",
+   "key": {
+    "cabeça": "red"
+   },
+   "must": [
+    "saíram",
+    "cabeça"
+   ],
+   "say": "Quando eles saíram, o Floco era só uma cabeça."
+  },
+  {
+   "voice": "caramelo",
+   "text": "Sobe aqui. Eu levo o senhor.",
+   "key": {
+    "levo": "yellow"
+   },
+   "must": [
+    "levo",
+    "senhor"
+   ],
+   "say": "Sobe aqui. Eu levo o senhor."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no último quarteirão, o céu ficou laranja.",
+   "key": {
+    "laranja": "yellow"
+   },
+   "must": [
+    "quarteirão",
+    "laranja"
+   ],
+   "say": "E, no último quarteirão, o céu ficou laranja.",
+   "pause": 0.4
+  },
+  {
+   "voice": "verao",
+   "text": "E aí, meu querido? Já passou protetor?",
+   "key": {
+    "protetor": "yellow"
+   },
+   "must": [
+    "querido",
+    "protetor"
+   ],
+   "say": "E aí, meu querido? Já passou protetor?"
+  },
+  {
+   "voice": "caramelo",
+   "text": "Ah, não. É o Verão!",
+   "key": {
+    "Verão": "red"
+   },
+   "must": [
+    "verão"
+   ],
+   "say": "Ah, não. É o Verão!"
+  },
+  {
+   "voice": "verao",
+   "text": "Natal com neve é coisa de filme. Aqui, quem manda sou eu.",
+   "key": {
+    "filme": "yellow"
+   },
+   "must": [
+    "filme",
+    "manda"
+   ],
+   "say": "Natal com neve é coisa de filme. Aqui, quem manda sou eu."
+  },
+  {
+   "voice": "floco",
+   "text": "Eu só preciso de um minuto.",
+   "key": {
+    "minuto": "yellow"
+   },
+   "must": [
+    "preciso",
+    "minuto"
+   ],
+   "say": "Eu só preciso de um minuto."
+  },
+  {
+   "voice": "verao",
+   "text": "Você não tem nem nariz.",
+   "key": {
+    "nariz": "red"
+   },
+   "must": [
+    "você",
+    "nariz"
+   ],
+   "say": "Você não tem nem nariz."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era verdade. O Caramelo tinha comido a cenoura.",
+   "key": {
+    "cenoura": "yellow"
+   },
+   "must": [
+    "caramelo",
+    "cenoura"
+   ],
+   "say": "Era verdade. O Caramelo tinha comido a cenoura."
+  },
+  {
+   "voice": "caramelo",
+   "text": "Eu como quando fico nervoso!",
+   "key": {
+    "nervoso": "red"
+   },
+   "must": [
+    "quando",
+    "nervoso"
+   ],
+   "say": "Eu como quando fico nervoso!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Então, o Floco usou a última técnica. Aquela que só dá para usar uma vez.",
+   "key": {
+    "vez": "yellow"
+   },
+   "must": [
+    "técnica",
+    "aquela"
+   ],
+   "say": "Então, o Floco usou a última técnica. Aquela que só dá para usar uma vez."
+  },
+  {
+   "voice": "floco",
+   "text": "Técnica final… chuva de verão!",
+   "key": {
+    "verão": "yellow"
+   },
+   "must": [
+    "técnica",
+    "verão"
+   ],
+   "say": "Técnica final... chuva de verão!",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele virou nuvem. A nuvem virou chuva. E o Verão… apagou.",
+   "key": {
+    "apagou": "red"
+   },
+   "must": [
+    "verão",
+    "apagou"
+   ],
+   "say": "Ele virou nuvem. A nuvem virou chuva. E o Verão... apagou."
+  },
+  {
+   "voice": "verao",
+   "text": "Justo hoje! Eu ia para a praia!",
+   "key": {
+    "praia": "yellow"
+   },
+   "must": [
+    "justo",
+    "praia"
+   ],
+   "say": "Justo hoje! Eu ia para a praia!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Caramelo chegou na porta do Davi. Sozinho. Com uma caixa molhada.",
+   "key": {
+    "molhada": "yellow"
+   },
+   "must": [
+    "caramelo",
+    "molhada"
+   ],
+   "say": "O Caramelo chegou na porta do Davi. Sozinho. Com uma caixa molhada.",
+   "pause": 0.5
+  },
+  {
+   "voice": "davi",
+   "text": "Quem foi que mandou?",
+   "key": {
+    "mandou": "yellow"
+   },
+   "must": [
+    "quem",
+    "mandou"
+   ],
+   "say": "Quem foi que mandou?"
+  },
+  {
+   "voice": "caramelo",
+   "text": "Um amigo. Ele estava com pressa.",
+   "key": {
+    "pressa": "yellow"
+   },
+   "must": [
+    "estava",
+    "pressa"
+   ],
+   "say": "Um amigo. Ele estava com pressa."
+  },
+  {
+   "voice": "narradora",
+   "text": "Dentro da caixa, tinha só um bilhete. Abra o congelador.",
+   "key": {
+    "congelador": "yellow"
+   },
+   "must": [
+    "bilhete",
+    "congelador"
+   ],
+   "say": "Dentro da caixa, tinha só um bilhete. Abra o congelador.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E lá, atrás do pote de sorvete que era feijão…",
+   "key": {
+    "feijão": "yellow"
+   },
+   "must": [
+    "sorvete",
+    "feijão"
+   ],
+   "say": "E lá, atrás do pote de sorvete que era feijão...",
+   "pause": 0.4
+  },
+  {
+   "voice": "floco",
+   "text": "Feliz Natal! Pode fechar a porta? Está calor.",
+   "key": {
+    "calor": "yellow"
+   },
+   "must": [
+    "fechar",
+    "calor"
+   ],
+   "say": "Feliz Natal! Pode fechar a porta? Está calor."
+  },
+  {
+   "voice": "davi",
+   "text": "É neve! É neve de verdade! Como você entrou aí?",
+   "key": {
+    "verdade": "yellow"
+   },
+   "must": [
+    "verdade",
+    "entrou"
+   ],
+   "say": "É neve! É neve de verdade! Como você entrou aí?"
+  },
+  {
+   "voice": "floco",
+   "text": "Um samurai… nunca explica.",
+   "key": {
+    "explica": "yellow"
+   },
+   "must": [
+    "samurai",
+    "explica"
+   ],
+   "say": "Um samurai... nunca explica.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Desde então, todo Natal, o Davi abre o congelador. E os três passam a noite juntos.",
+   "key": {
+    "juntos": "yellow"
+   },
+   "must": [
+    "congelador",
+    "juntos"
+   ],
+   "say": "Desde então, todo Natal, o Davi abre o congelador. E os três passam a noite juntos.",
+   "pause": 0.5
+  },
+  {
+   "voice": "churras",
+   "text": "Com licença. Alguém aí tem… carvão?",
+   "key": {
+    "carvão": "red"
+   },
+   "must": [
+    "licença",
+    "carvão"
+   ],
+   "say": "Com licença. Alguém aí tem... carvão?",
+   "pause": 0.6
+  }
+ ]
+}

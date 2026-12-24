@@ -1,0 +1,706 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "lila": {
+   "ref": null,
+   "pitch": 1.24,
+   "ex": 0.75
+  },
+  "noel": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.85
+  },
+  "cleide": {
+   "ref": null,
+   "pitch": 0.86,
+   "ex": 0.55
+  },
+  "pisca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.3,
+   "ex": 0.85
+  },
+  "tio": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.94,
+   "ex": 0.8
+  },
+  "tia": {
+   "ref": null,
+   "pitch": 1.06,
+   "ex": 0.8
+  },
+  "peru": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.78,
+   "ex": 0.5
+  },
+  "passa": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.64,
+   "ex": 0.7
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Na véspera de Natal, às onze da noite, o Papai Noel travou.",
+   "key": {
+    "travou": "yellow"
+   },
+   "must": [
+    "véspera",
+    "travou"
+   ],
+   "say": "Na véspera de Natal, às onze da noite, o Papai Noel travou."
+  },
+  {
+   "voice": "noel",
+   "text": "Ai! As minhas costas!",
+   "key": {
+    "costas": "red"
+   },
+   "must": [
+    "minhas",
+    "costas"
+   ],
+   "say": "Ai! As minhas costas!"
+  },
+  {
+   "voice": "cleide",
+   "text": "De novo? Eu já falei. É para levantar com o joelho!",
+   "key": {
+    "joelho": "yellow"
+   },
+   "must": [
+    "levantar",
+    "joelho"
+   ],
+   "say": "De novo? Eu já falei. É para levantar com o joelho!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele travou bem na sala da Lila. Uma menina que, todo ano, ganhava meia.",
+   "key": {
+    "meia": "yellow"
+   },
+   "must": [
+    "menina",
+    "ganhava"
+   ],
+   "say": "E ele travou bem na sala da Lila. Uma menina que, todo ano, ganhava meia."
+  },
+  {
+   "voice": "lila",
+   "text": "Papai Noel! Eu pedi uma espada! Faz dez anos que eu peço uma espada!",
+   "key": {
+    "espada": "yellow"
+   },
+   "must": [
+    "espada",
+    "espada"
+   ],
+   "say": "Papai Noel! Eu pedi uma espada! Faz dez anos que eu peço uma espada!"
+  },
+  {
+   "voice": "noel",
+   "text": "Mas meia é muito útil!",
+   "key": {
+    "útil": "red"
+   },
+   "must": [
+    "muito",
+    "útil"
+   ],
+   "say": "Mas meia é muito útil!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi aí que a mesa da ceia se mexeu.",
+   "key": {
+    "mexeu": "yellow"
+   },
+   "must": [
+    "ceia",
+    "mexeu"
+   ],
+   "say": "Foi aí que a mesa da ceia se mexeu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "noel",
+   "text": "Que horas são? Quase meia-noite? Ah, não. Eles vão acordar.",
+   "key": {
+    "acordar": "red"
+   },
+   "must": [
+    "noite",
+    "acordar"
+   ],
+   "say": "Que horas são? Quase meia-noite? Ah, não. Eles vão acordar."
+  },
+  {
+   "voice": "lila",
+   "text": "Eles quem?",
+   "key": {},
+   "must": [
+    "eles",
+    "quem"
+   ],
+   "say": "Eles quem?"
+  },
+  {
+   "voice": "cleide",
+   "text": "Tudo aquilo que vocês odeiam no Natal.",
+   "key": {
+    "odeiam": "yellow"
+   },
+   "must": [
+    "aquilo",
+    "odeiam"
+   ],
+   "say": "Tudo aquilo que vocês odeiam no Natal.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "O primeiro foi o pisca-pisca. Um ano inteiro embolado dentro de uma caixa.",
+   "key": {
+    "pisca-pisca": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "embolado"
+   ],
+   "say": "O primeiro foi o pisca-pisca. Um ano inteiro embolado dentro de uma caixa."
+  },
+  {
+   "voice": "pisca",
+   "text": "Ninguém… me… desenrola!",
+   "key": {
+    "desenrola": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "desenrola"
+   ],
+   "say": "Ninguém... me... desenrola!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele amarrou a tia. Amarrou o tio. E piscou em três velocidades.",
+   "key": {
+    "velocidades": "yellow"
+   },
+   "must": [
+    "amarrou",
+    "velocidades"
+   ],
+   "say": "Ele amarrou a tia. Amarrou o tio. E piscou em três velocidades."
+  },
+  {
+   "voice": "tio",
+   "text": "Pelo menos, a gente está bonito!",
+   "key": {
+    "bonito": "yellow"
+   },
+   "must": [
+    "gente",
+    "bonito"
+   ],
+   "say": "Pelo menos, a gente está bonito!"
+  },
+  {
+   "voice": "noel",
+   "text": "Menina, pega o meu gorro! Hoje, você é o Papai Noel!",
+   "key": {
+    "Noel": "yellow"
+   },
+   "must": [
+    "menina",
+    "papai"
+   ],
+   "say": "Menina, pega o meu gorro! Hoje, você é o Papai Noel!"
+  },
+  {
+   "voice": "lila",
+   "text": "Eu ganho uma espada?",
+   "key": {
+    "espada": "yellow"
+   },
+   "must": [
+    "ganho",
+    "espada"
+   ],
+   "say": "Eu ganho uma espada?"
+  },
+  {
+   "voice": "cleide",
+   "text": "Ganha uma meia.",
+   "key": {
+    "meia": "red"
+   },
+   "must": [
+    "ganha",
+    "meia"
+   ],
+   "say": "Ganha uma meia."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas eram dez anos de meia. Uma amarrada na outra.",
+   "key": {
+    "outra": "yellow"
+   },
+   "must": [
+    "amarrada",
+    "outra"
+   ],
+   "say": "Mas eram dez anos de meia. Uma amarrada na outra."
+  },
+  {
+   "voice": "lila",
+   "text": "Golpe… da meia dupla!",
+   "key": {
+    "dupla": "yellow"
+   },
+   "must": [
+    "golpe",
+    "dupla"
+   ],
+   "say": "Golpe... da meia dupla!",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela acertou uma lâmpada. E, quando queima uma… queimam todas.",
+   "key": {
+    "todas": "red"
+   },
+   "must": [
+    "lâmpada",
+    "queimam"
+   ],
+   "say": "Ela acertou uma lâmpada. E, quando queima uma... queimam todas.",
+   "pause": 0.6
+  },
+  {
+   "voice": "pisca",
+   "text": "Eu odeio… essa regra.",
+   "key": {
+    "regra": "yellow"
+   },
+   "must": [
+    "odeio",
+    "regra"
+   ],
+   "say": "Eu odeio... essa regra."
+  },
+  {
+   "voice": "narradora",
+   "text": "Então, a porta do forno se abriu.",
+   "key": {
+    "forno": "yellow"
+   },
+   "must": [
+    "forno",
+    "abriu"
+   ],
+   "say": "Então, a porta do forno se abriu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "peru",
+   "text": "Boa noite. Eu gostaria de falar sobre a farofa.",
+   "key": {
+    "farofa": "yellow"
+   },
+   "must": [
+    "gostaria",
+    "farofa"
+   ],
+   "say": "Boa noite. Eu gostaria de falar sobre a farofa."
+  },
+  {
+   "voice": "tia",
+   "text": "Que farofa?",
+   "key": {},
+   "must": [
+    "farofa"
+   ],
+   "say": "Que farofa?"
+  },
+  {
+   "voice": "peru",
+   "text": "A que a senhora colocou dentro de mim. Sem perguntar.",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "colocou",
+    "perguntar"
+   ],
+   "say": "A que a senhora colocou dentro de mim. Sem perguntar."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o peru. Dois metros de altura. E dourado por fora.",
+   "key": {
+    "peru": "yellow"
+   },
+   "must": [
+    "altura",
+    "dourado"
+   ],
+   "say": "Era o peru. Dois metros de altura. E dourado por fora."
+  },
+  {
+   "voice": "lila",
+   "text": "Cleide! Me joga!",
+   "key": {
+    "joga": "yellow"
+   },
+   "must": [
+    "cleide",
+    "joga"
+   ],
+   "say": "Cleide! Me joga!"
+  },
+  {
+   "voice": "cleide",
+   "text": "Isso não está no meu contrato.",
+   "key": {
+    "contrato": "red"
+   },
+   "must": [
+    "está",
+    "contrato"
+   ],
+   "say": "Isso não está no meu contrato."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas ela jogou. E a Lila subiu… até a lua.",
+   "key": {
+    "lua": "yellow"
+   },
+   "must": [
+    "jogou",
+    "subiu"
+   ],
+   "say": "Mas ela jogou. E a Lila subiu... até a lua."
+  },
+  {
+   "voice": "lila",
+   "text": "Voadora… natalina!",
+   "key": {
+    "natalina": "yellow"
+   },
+   "must": [
+    "voadora",
+    "natalina"
+   ],
+   "say": "Voadora... natalina!",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "O peru caiu na travessa. Já fatiado.",
+   "key": {
+    "fatiado": "yellow"
+   },
+   "must": [
+    "travessa",
+    "fatiado"
+   ],
+   "say": "O peru caiu na travessa. Já fatiado."
+  },
+  {
+   "voice": "tio",
+   "text": "Quem quer a coxa?",
+   "key": {
+    "coxa": "yellow"
+   },
+   "must": [
+    "quer",
+    "coxa"
+   ],
+   "say": "Quem quer a coxa?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que faltava o pior de todos. Uma bolinha escura rolou de dentro do arroz. Depois, mais mil.",
+   "key": {
+    "arroz": "yellow"
+   },
+   "must": [
+    "faltava",
+    "bolinha"
+   ],
+   "say": "Só que faltava o pior de todos. Uma bolinha escura rolou de dentro do arroz. Depois, mais mil."
+  },
+  {
+   "voice": "noel",
+   "text": "Não pode ser. É a uva-passa!",
+   "key": {
+    "uva-passa": "red"
+   },
+   "must": [
+    "pode",
+    "passa"
+   ],
+   "say": "Não pode ser. É a uva-passa!"
+  },
+  {
+   "voice": "passa",
+   "text": "Eu sou o Rei Passa! Eu estou no arroz! Eu estou na farofa! E ninguém nunca me convidou!",
+   "key": {
+    "arroz": "yellow",
+    "farofa": "yellow",
+    "convidou": "red"
+   },
+   "must": [
+    "ninguém",
+    "convidou"
+   ],
+   "say": "Eu sou o Rei Passa! Eu estou no arroz! Eu estou na farofa! E ninguém nunca me convidou!"
+  },
+  {
+   "voice": "lila",
+   "text": "Golpe da meia dupla!",
+   "key": {
+    "dupla": "yellow"
+   },
+   "must": [
+    "golpe",
+    "dupla"
+   ],
+   "say": "Golpe da meia dupla!",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "A meia grudou na passa. E não saiu mais.",
+   "key": {
+    "mais": "red"
+   },
+   "must": [
+    "grudou",
+    "passa"
+   ],
+   "say": "A meia grudou na passa. E não saiu mais.",
+   "pause": 0.5
+  },
+  {
+   "voice": "passa",
+   "text": "Todo ano é igual. Vocês me separam. E me deixam no canto do prato. Sozinho.",
+   "key": {
+    "canto": "yellow"
+   },
+   "must": [
+    "separam",
+    "sozinho"
+   ],
+   "say": "Todo ano é igual. Vocês me separam. E me deixam no canto do prato. Sozinho."
+  },
+  {
+   "voice": "narradora",
+   "text": "A Lila olhou para as meias. Ela também nunca tinha dito obrigada.",
+   "key": {
+    "obrigada": "yellow"
+   },
+   "must": [
+    "também",
+    "obrigada"
+   ],
+   "say": "A Lila olhou para as meias. Ela também nunca tinha dito obrigada.",
+   "pause": 0.5
+  },
+  {
+   "voice": "lila",
+   "text": "Você só queria que alguém gostasse de você.",
+   "key": {
+    "gostasse": "yellow"
+   },
+   "must": [
+    "alguém",
+    "gostasse"
+   ],
+   "say": "Você só queria que alguém gostasse de você."
+  },
+  {
+   "voice": "passa",
+   "text": "Mas quem é que gosta de uva-passa?",
+   "key": {
+    "uva-passa": "red"
+   },
+   "must": [
+    "gosta",
+    "passa"
+   ],
+   "say": "Mas quem é que gosta de uva-passa?",
+   "pause": 0.6
+  },
+  {
+   "voice": "vo",
+   "text": "Eu gosto.",
+   "key": {
+    "gosto": "yellow"
+   },
+   "must": [
+    "gosto"
+   ],
+   "say": "Eu gosto."
+  },
+  {
+   "voice": "narradora",
+   "text": "A sala inteira parou. E a vovó pegou um garfo.",
+   "key": {
+    "garfo": "yellow"
+   },
+   "must": [
+    "inteira",
+    "garfo"
+   ],
+   "say": "A sala inteira parou. E a vovó pegou um garfo."
+  },
+  {
+   "voice": "passa",
+   "text": "Que lindo! Espera. Para que o garfo?",
+   "key": {
+    "garfo": "red"
+   },
+   "must": [
+    "espera",
+    "garfo"
+   ],
+   "say": "Que lindo! Espera. Para que o garfo?",
+   "pause": 0.9
+  },
+  {
+   "voice": "vo",
+   "text": "Está docinho.",
+   "key": {
+    "docinho": "yellow"
+   },
+   "must": [
+    "está",
+    "docinho"
+   ],
+   "say": "Está docinho."
+  },
+  {
+   "voice": "narradora",
+   "text": "E foi assim que o maior monstro do Natal… acabou com arroz.",
+   "key": {
+    "arroz": "yellow"
+   },
+   "must": [
+    "monstro",
+    "acabou"
+   ],
+   "say": "E foi assim que o maior monstro do Natal... acabou com arroz."
+  },
+  {
+   "voice": "noel",
+   "text": "Menina, você salvou o Natal! Toma o seu presente.",
+   "key": {
+    "presente": "yellow"
+   },
+   "must": [
+    "salvou",
+    "presente"
+   ],
+   "say": "Menina, você salvou o Natal! Toma o seu presente."
+  },
+  {
+   "voice": "lila",
+   "text": "É uma meia.",
+   "key": {
+    "meia": "red"
+   },
+   "must": [
+    "meia"
+   ],
+   "say": "É uma meia.",
+   "pause": 0.5
+  },
+  {
+   "voice": "cleide",
+   "text": "Olha dentro.",
+   "key": {
+    "dentro": "yellow"
+   },
+   "must": [
+    "olha",
+    "dentro"
+   ],
+   "say": "Olha dentro.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Dentro da meia, tinha uma espada.",
+   "key": {
+    "espada": "yellow"
+   },
+   "must": [
+    "dentro",
+    "espada"
+   ],
+   "say": "Dentro da meia, tinha uma espada.",
+   "pause": 0.4
+  },
+  {
+   "voice": "lila",
+   "text": "Feliz Natal!",
+   "key": {},
+   "must": [
+    "feliz",
+    "natal"
+   ],
+   "say": "Feliz Natal!"
+  },
+  {
+   "voice": "noel",
+   "text": "Feliz Natal! Agora, alguém me ajuda a levantar?",
+   "key": {
+    "levantar": "yellow"
+   },
+   "must": [
+    "alguém",
+    "levantar"
+   ],
+   "say": "Feliz Natal! Agora, alguém me ajuda a levantar?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, lá na cozinha, alguma coisa abriu os olhos dentro do panetone.",
+   "key": {
+    "panetone": "red"
+   },
+   "must": [
+    "cozinha",
+    "panetone"
+   ],
+   "say": "E, lá na cozinha, alguma coisa abriu os olhos dentro do panetone.",
+   "pause": 0.6
+  }
+ ]
+}
