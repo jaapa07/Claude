@@ -49,10 +49,10 @@ const T = {}, cor = c => { const q = new THREE.Color(c); return new THREE.Vector
 const dado = (k, f) => () => { if (T[k]) return T[k]; const { d, w, h } = f(), t = T[k] = new THREE.DataTexture(d, w, h); t.wrapS = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }, nuvemT = dado('nuvem', nuvens), serraT = {}; for (const k of ['mundo', 'midgard', 'kemet', 'partido']) serraT[k] = dado(k, () => serras(k));
 /** cores de cada céu: alto, meio, horizonte; nuvem clara, média e sombra; serra longe, perto, luz, sombra e ponta; sol (cor, direção, tamanho) */
 export const CEUS = {
-  mundo: { alto: '#1c62cf', meio: '#5cb2f2', hor: '#d9f1fb', n1: '#fffdf4', n2: '#dfeaf8', n3: '#86a9dc', longe: '#86acdc', perto: '#54947c', luz: '#fff4da', sombra: '#6d8ecc', ponta: '#ffffff', sol: ['#fff2c4', [-.62, .34, -.7], .9975], extra: [0, 0, 1] },
-  midgard: { alto: '#2c5fc0', meio: '#86b9ee', hor: '#f2e6f0', n1: '#fff8f4', n2: '#e6e4f4', n3: '#94a2d8', longe: '#92aade', perto: '#557b9e', luz: '#fff0e6', sombra: '#6a7fc6', ponta: '#ffffff', mar: '#5f9ade', sol: ['#ffe2cc', [.55, .22, -.8], .998], extra: [1, 0, .8] },
-  kemet: { alto: '#3a8fc4', meio: '#f3c58e', hor: '#ffe9c0', n1: '#fff3d8', n2: '#ffd2a4', n3: '#d08a88', longe: '#dca684', perto: '#dda05c', luz: '#fff0c8', sombra: '#a8688c', ponta: '#fff0c0', mar: '#58b8c8', sol: ['#ffd98a', [-.35, .2, -.91], .9935], extra: [0, 0, .62] },
-  partido: { alto: '#4a4fc0', meio: '#96b4f6', hor: '#ece6ff', n1: '#ffffff', n2: '#e6dcfa', n3: '#a092dc', longe: '#aaaae8', perto: '#8ab6e2', luz: '#ffffff', sombra: '#8a7cd2', ponta: '#c8fff4', sol: ['#eef4ff', [.45, .3, -.84], .9915], extra: [.35, 1, .75] },
+  mundo: { alto: '#1c62cf', meio: '#5cb2f2', hor: '#d9f1fb', n1: '#fffdf4', n2: '#dfeaf8', n3: '#86a9dc', longe: '#86acdc', perto: '#54947c', luz: '#fff4da', sombra: '#6d8ecc', ponta: '#ffffff', sol: ['#fff2c4', [-.62, .34, -.7], .9988], extra: [0, 0, 1] },
+  midgard: { alto: '#2c5fc0', meio: '#86b9ee', hor: '#f2e6f0', n1: '#fff8f4', n2: '#e6e4f4', n3: '#94a2d8', longe: '#92aade', perto: '#557b9e', luz: '#fff0e6', sombra: '#6a7fc6', ponta: '#ffffff', mar: '#5f9ade', sol: ['#ffe2cc', [.55, .22, -.8], .9988], extra: [1, 0, .8] },
+  kemet: { alto: '#3a8fc4', meio: '#f3c58e', hor: '#ffe9c0', n1: '#fff3d8', n2: '#ffd2a4', n3: '#d08a88', longe: '#dca684', perto: '#dda05c', luz: '#fff0c8', sombra: '#a8688c', ponta: '#fff0c0', mar: '#58b8c8', sol: ['#ffd98a', [-.35, .2, -.91], .9958], extra: [0, 0, .62] },
+  partido: { alto: '#4a4fc0', meio: '#96b4f6', hor: '#dcdaff', n1: '#fbf6ff', n2: '#d6cdf6', n3: '#8a80d6', longe: '#9c9ce2', perto: '#78a8dc', luz: '#ffffff', sombra: '#8a7cd2', ponta: '#c8fff4', sol: ['#eef4ff', [.45, .3, -.84], .9915], extra: [.35, 1, .75] },
 };
 export function ceu(tipo) {
   const P = CEUS[tipo] || CEUS.mundo, sol = new THREE.Vector3(...P.sol[1]).normalize(), U = { T: TIME, C: { value: nuvemT() }, H: { value: (serraT[tipo] || serraT.mundo)() }, n: { value: noiseT() }, S: { value: new THREE.Vector4(sol.x, sol.y, sol.z, P.sol[2]) }, X: { value: new THREE.Vector3(...P.extra) } }; for (const k of ['alto', 'meio', 'hor', 'n1', 'n2', 'n3', 'longe', 'perto', 'luz', 'sombra', 'ponta']) U[k] = { value: cor(P[k]) }; U.sol = { value: cor(P.sol[0]) };
@@ -66,7 +66,7 @@ export function ceu(tipo) {
       c=mix(c,n1*1.15,smoothstep(.5,.78,fio)*.5*smoothstep(.08,.3,e));
       if(X.y>0.){float q=textureLod(n,vec2(az*.5+.13,e*.42+.2),0.).g;c+=vec3(.75,.9,1.)*(pow(q,14.)*.55+pow(q,3.)*.06)*X.y*smoothstep(.1,.3,e);}
       if(X.x>0.){float a=textureLod(n,vec2(az*1.5+T*.0016,e*.12+T*.001),0.).r,b=smoothstep(.5,.62,a)*smoothstep(.75,.6,a),g=textureLod(n,vec2(az*16.+a*2.,e*.3),0.).r;float y=e-.16-a*.16;c+=mix(vec3(.1,.85,.55),vec3(.55,.35,1.),smoothstep(0.,.24,y))*b*(.5+g*.9)*smoothstep(0.,.05,y)*smoothstep(.42,.05,y)*X.x*.9;}
-      float dis=smoothstep(S.w-.0004,S.w+.0004,s);if(X.y>0.){float q=textureLod(n,d.xy*2.4,0.).r;c=mix(c,mix(vec3(.62,.66,.95),vec3(1.25,1.28,1.35),smoothstep(.36,.6,q)),dis*.88);}else c=mix(c,sol*2.2,dis);
+      float dis=smoothstep(S.w-.0005,S.w+.0004,s);if(X.y>0.){float q=textureLod(n,d.xy*2.4,0.).r;c=mix(c,mix(vec3(.62,.66,.95),vec3(1.25,1.28,1.35),smoothstep(.36,.6,q)),dis*.88);}else c=mix(c,sol*2.2,dis);
       vec4 k=textureLod(C,vec2(az*2.+.31+T*.0011,(e-.004)/.36),0.);vec3 q=mix(nuvem(k.r*.9),mix(hor,meio,.35),.45);c=mix(c,q,k.a*.8*X.z);
       k=textureLod(C,vec2(az+T*.0018,e/.62),0.);q=nuvem(k.r);q=mix(q,hor,.5*exp(-e*14.));q+=sol*pow(s,9.)*.28*(1.-k.g*.4);c=mix(c,q,k.a*X.z);
       c+=sol*(pow(s,7.)*.16+pow(s,60.)*.35+pow(s,420.)*.5);

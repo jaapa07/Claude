@@ -12,6 +12,8 @@ import { PESSOAS } from './pessoas.js';
 import { cond } from './missoes.js';
 import { LUGARES } from './misterios.js';
 export { glow };
+/** a sombra some aos poucos na beirada do mapa de sombras, sem deixar um risco no chão nem na montanha */
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/return shadow;(?=\s*}\s*vec2 cubeToUV)/, 'vec2 bS=abs(shadowCoord.xy-.5);return mix(shadow,1.,smoothstep(.4,.495,max(bS.x,bS.y)));');
 /** gente de passagem, que só aparece nos encontros do mapa */
 Object.assign(PESSOAS, { garcom: { base: 'tonho', h: 200, nome: 'Garçom' }, menino: { base: 'nino', h: 70, nome: 'Menino' }, violinista: { base: 'iara', h: 250, s: .8, nome: 'Violinista' }, nuvenzinha: { base: 'nino', h: 300, nome: 'Vendedora de nuvens' } });
 
@@ -40,13 +42,13 @@ const MAR = { dof: [5.6, 8, 34, 110, .5, .25], cloud: .62 }, LUZ = {
   brisa: { hemi: ['#fff6ea', '#aec2ee', 1.95], sun: ['#ffe0b4', 2.7], water: ['#17609a', '#3f9fc6', '#b4f0ee'], ground: { field: 'snow', way: 'cobble', wayColor: '#dcd2cc', ks: .19, tint: ['#ffffff', '#e4eeff'] }, look: { amb: '#e8edfa', cloud: .35, aurora: .08, shade: [.88, .96, 1.12], sat: 1.06, mist: ['#d4e8fb', -1.8, -.4, .22, 1.2] } },
   vila: { look: { mist: ['#ffe2bc', -1.6, -.6, .05, .8] } }, sol: { water: ['#0a5f86', '#239fb0', '#a5f0d0'], look: { mist: ['#ffdcae', -1.6, -.5, .05, .8] } }, urd: { look: { mist: ['#d8f8dc', -1.6, -.6, .07, .8] } },
   menfis: { water: ['#0c5f80', '#2a9fae', '#9deccc'], look: { mist: ['#ffdcae', -1.6, -.5, .05, .8] } },
-  partido: { hemi: ['#fbf8ff', '#b4b4ec', 1.85], sun: ['#fff4ec', 2.4], look: { ...MAR, cloud: .4, mist: ['#eae6ff', .2, 1.8, .22, 1.4] } },
+  partido: { hemi: ['#fbf8ff', '#b4b4ec', 1.85], sun: ['#fff4ec', 2.4], look: { ...MAR, cloud: .4, mist: ['#dcdcff', .1, 1.4, .13, 1.4] } },
 };
 /** enfeites que entram por cima do mapa pronto */
 const MAIS = { barca: [['proa', 12, .3, 0, 1, 0], ['proa', 12, 25.4, 0, 0, 0], ['velame', 12, 3.6, 0, 0, 1], ['remos', 18.6, 12.4, 0, 0, 0], ['remos', 5.4, 12.4, Math.PI, 0, 0]] };
 /** relevo das montanhas: cristas entortadas, para a encosta não virar pirâmide */
 const serrania = (x, z) => { const a = x * .81 + z * .59 + vnoise(x * .16 + 3, z * .16) * 5, b = z * .81 - x * .59 + vnoise(x * .16, z * .16 + 7) * 5, r = (u, v) => 1 - Math.abs(vnoise(u, v) * 2 - 1), g = r(a * .19 + 5, b * .19) ** 1.7; return 2.8 + g * 6.6 + r(b * .43, a * .4 + 8) ** 1.4 * (1 + g * 2.4) + r(a * .95 + 2, b * .9) * (.4 + g * 1.1) + (vnoise(x * 2.1, z * 2.1) - .5) * .5; };
-const TERRA = { mundo: { r1: '#d6c3ac', r2: '#746a80' }, midgard: { way: '#e6dad2', a: '#ffffff', b: '#e6efff', r1: '#b4bfd8', r2: '#5a6894', neve: 2.7, claro: 1.16, campo: snowT }, kemet: { way: '#fff4d8', a: '#fffaf0', b: '#ffeacb', r1: '#efc08c', r2: '#a4645a', neve: 99, claro: 1.06, campo: dune, pal: { dune: '#f7dcae' } }, partido: { way: '#fff8ff', a: '#ffffff', b: '#e6dcff', r1: '#dce2ff', r2: '#7f7cd0', neve: 6.5, brilho: .3, claro: 1.22 } };
+const TERRA = { mundo: { r1: '#d6c3ac', r2: '#746a80' }, midgard: { way: '#e6dad2', a: '#ffffff', b: '#e6efff', r1: '#b4bfd8', r2: '#5a6894', neve: 2.7, claro: 1.16, campo: snowT }, kemet: { way: '#fff4d8', a: '#fffaf0', b: '#ffeacb', r1: '#efc08c', r2: '#a4645a', neve: 99, claro: 1.06, campo: dune, pal: { dune: '#f7dcae' } }, partido: { way: '#fff8ff', a: '#ffffff', b: '#e6dcff', r1: '#dce2ff', r2: '#7f7cd0', neve: 6.5, brilho: .3, claro: 1.14 } };
 const SEA = { boat: 0, drakkar: .35, floco: 0, ilhota: 0 };
 export class Ent {
   constructor(o) { Object.assign(this, { x: 0, y: 0, z: 0, face: 'd', flip: 1, moving: false }, o); this.rel = Math.random() * 9; }
@@ -59,7 +61,7 @@ export class Field {
   constructor(id, state) {
     this.id = id; this.def = { ...MAPS[id], ...LUZ[id] }; /** tamanho dos bonecos neste mapa */ this.porte = this.def.world ? .72 : .86; this.st = state; this.scene = new THREE.Scene(); this.look = this.scene.userData.look = { ...MAPS[id].look, ...LUZ[id]?.look, lights: [] }; this.ents = []; this.objs = []; this.anim = []; this.colliders = []; this.bill = YAW; this.B = BIOME[this.def.biome || 'verde'];
     const d = this.def, S = this.scene; S.background = C3(d.sky); S.fog = d.world ? new THREE.Fog((CEUS[id] || CEUS.mundo).hor, 34, 130) : null; S.add(this.hemi = new THREE.HemisphereLight(d.hemi[0], d.hemi[1], d.hemi[2]));
-    const L = this.sun = new THREE.DirectionalLight(d.sun[0], d.sun[1]); L.castShadow = true; L.shadow.mapSize.set(2048, 2048); const c = L.shadow.camera; c.left = c.bottom = -13; c.right = c.top = 13; c.near = 1; c.far = 55; L.shadow.bias = -.0009; L.shadow.normalBias = .035; L.shadow.radius = 3; S.add(L, L.target);
+    const L = this.sun = new THREE.DirectionalLight(d.sun[0], d.sun[1]); L.castShadow = true; L.shadow.mapSize.set(2048, 2048); const c = L.shadow.camera; c.left = c.bottom = -13; c.right = c.top = 13; c.near = 1; c.far = d.world ? 90 : 55; L.shadow.bias = d.world ? -.0006 : -.0009; L.shadow.normalBias = .035; L.shadow.radius = 3; S.add(L, L.target);
     this.stat = new THREE.Group(); this.leaf = new Foliage('leaf'); this.tuft = new Foliage('tuft', 1); this.flor = new Foliage('flower', 1); this.kelp = new Foliage('kelp', 1); this.rocks = new Lands.Rocks(this.B.rock); this.smokes = [];
     d.world ? this.buildWorld() : this.buildIso(); S.add(Lands.bake(this.stat), this.rocks.mesh()); for (const f of [this.leaf, this.tuft, this.flor, this.kelp]) if (f.d.p.length) S.add(f.mesh(f !== this.tuft && f !== this.flor)); this.weather(); const V = d.vida; if (V) { for (const q of V.bichos || []) passeio(this, ...q); if (V.gaiv) gaivotas(this, V.gaiv, d.world ? 7 : 4.2, d.world ? 12 : 7); if (V.borb) borboletas(this, V.borb); if (V.vaga) vagalumes(this, V.vaga); if (V.peixes) peixes(this, -d.depth * .55, [[-1.5, 13, 1.6], [6, 21.6, 1.7], [18.4, 21.4, 1.6], [25, 10, 1.6], [10.6, 22.6, 1.2]]); if (V.cardume) cardume(this.scene, this.anim, V.cardume); }
   }
@@ -221,6 +223,6 @@ export class Field {
   ground(x, z) { if (this.def.world) { const h = this.height(x, z); return h > .3 && h < 3.1 ? h : null; } const X = Math.floor(x), Z = Math.floor(z), t = this.at(X, Z); if (!t || !t.walk) return null; return t.stair === 2 ? t.h - .5 + x - X : t.stair ? t.h + .5 - (z - Z) : t.h; }
   free(x, z, y, self, r = .26) { for (const [a, b] of [[r, 0], [-r, 0], [0, r], [0, -r]]) { const h = this.ground(x + a, z + b); if (h === null || Math.abs(h - y) > .62) return false; } for (const c of this.colliders) if (c !== self) { const R = (c.r ?? .38) + .24, d = Math.hypot(c.x - x, c.z - z); if (d < R && !(self && Math.hypot(c.x - self.x, c.z - self.z) < d)) return false; } return true; }
   move(e, dx, dz) { let ok = false; if (dx && this.free(e.x + dx, e.z, e.y, e)) { e.x += dx; ok = true; } if (dz && this.free(e.x, e.z + dz, e.y, e)) { e.z += dz; ok = true; } const h = this.ground(e.x, e.z); if (h !== null) e.y += (h - e.y) * .35; return ok; }
-  update(dt, T, hero) { TIME.value = T; for (const a of this.anim) a(dt, T, hero); for (const e of this.ents) { if (e.bal) { e.bal.position.set(e.x, e.y + (e.fera ? 2.3 : 2.35 * this.porte) + Math.sin(T * 3) * .06, e.z); } e.sync(dt); if (e.spr) e.spr.rotation.y = this.bill; } const o = this.def.sunDir, q = 26 / 2048 * 8, X = Math.round(hero.x / q) * q, Z = Math.round(hero.z / q) * q; this.sun.target.position.set(X, hero.y, Z); this.sun.position.set(X + o[0], hero.y + o[1], Z + o[2]); }
+  update(dt, T, hero) { TIME.value = T; for (const a of this.anim) a(dt, T, hero); for (const e of this.ents) { if (e.bal) { e.bal.position.set(e.x, e.y + (e.fera ? 2.3 : 2.35 * this.porte) + Math.sin(T * 3) * .06, e.z); } e.sync(dt); if (e.spr) e.spr.rotation.y = this.bill; } const o = this.def.sunDir, q = 26 / 2048 * 8, X = Math.round(hero.x / q) * q, Z = Math.round(hero.z / q) * q; this.sun.target.position.set(X, hero.y, Z); const k = this.def.world ? 2.5 : 1; this.sun.position.set(X + o[0] * k, hero.y + o[1] * k, Z + o[2] * k); }
 }
 const tint = (c, k) => '#' + C3(c).multiplyScalar(k).getHexString();
