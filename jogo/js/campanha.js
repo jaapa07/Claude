@@ -45,17 +45,17 @@ Object.assign(MONS, {
   campeao: chefe('Campeão de Pedra', 'geleira', 12000, 90, 3.4, 'Queda da Geleira', '#cfeaff', { golpes: ['salto'] }),
 });
 for (const [k, v] of Object.entries({
-  nau: 'esqueleto gotejo|zumbi zumbi|azulim azulim azulim|lume gotejo|fantasma azulim|esqueleto esqueleto|pinca azulim|zumbi pinca',
-  palco: 'espectro sacerdote|gargula olho|sombra sombra sombra|valquiria espectro|cavaleiro cavaleiro|automato sonda|golem espectro|naga sacerdote|diabrete diabrete sombra',
-  gelo: 'draugr draugr|lobo lobo lobo|gelinho gelinho lobo|lobisomem lobo|troll gelinho|geleira gelinho|valquiria esqueleto|fantasma draugr',
-  mina: 'brasa brasa brasa|magma brasa|igneo brasa|goblin goblin goblin|troll goblin|esqueleto esqueleto|diabrete brasa|automato goblin',
-  raiz: 'aranha aranha aranha|planta louva|louva louva|arvore planta|draco aranha|ogro aranha|abelha abelha louva|lobisomem aranha',
-  hel: 'esqueleto esqueleto draugr|fantasma fantasma|espectro draugr|zumbi zumbi zumbi|valquiria fantasma|cavaleiro esqueleto|sombra sombra sombra',
-  duna: 'mumia mumia|escorpiao escorpiao|chama brasa|harpia harpia|ladrao ladrao|ladrao ladrao mumia|chifrudo escorpiao|diabrete chama',
-  arquivo: 'automato sonda|sonda sonda sonda|mumia mumia sonda|gargula sonda|cavaleiro cavaleiro|golem sonda|sacerdote mumia',
-  noite: 'naga naga|mumia sacerdote|espectro espectro|chifrudo chama|gargula sombra|olho sombra|diabrete diabrete|escorpiao naga',
-  vidro: 'olho olho|sonda canhao|golem sonda|draco draco|cavaleiro espectro|canhao canhao|lume lume naga|gargula olho',
-  vazio: 'sombra sombra sombra|olho espectro|sacerdote sacerdote|draco olho|golem sombra|espectro espectro sombra|gargula sacerdote|valquiria espectro',
+  nau: 'esqueleto gotejo|zumbi zumbi|azulim azulim azulim|lume gotejo|fantasma azulim|esqueleto esqueleto|pinca azulim|zumbi pinca|arqueiro zumbi|gosma gosma azulim',
+  palco: 'espectro sacerdote|gargula olho|sombra sombra sombra|valquiria espectro|cavaleiro cavaleiro|automato sonda|golem espectro|naga sacerdote|diabrete diabrete sombra|fagulha fagulha|morcego sombra morcego',
+  gelo: 'draugr draugr|lobo lobo lobo|gelinho gelinho lobo|lobisomem lobo|troll gelinho|geleira gelinho|valquiria esqueleto|fantasma draugr|nevasco lobo|nevasco nevasco|arqueiro draugr',
+  mina: 'brasa brasa brasa|magma brasa|igneo brasa|goblin goblin goblin|troll goblin|esqueleto esqueleto|diabrete brasa|automato goblin|morcego morcego morcego|prisma goblin|duende duende goblin',
+  raiz: 'aranha aranha aranha|planta louva|louva louva|arvore planta|draco aranha|ogro aranha|abelha abelha louva|lobisomem aranha|duende duende planta|gosma gosma duende|morcego aranha',
+  hel: 'esqueleto esqueleto draugr|fantasma fantasma|espectro draugr|zumbi zumbi zumbi|valquiria fantasma|cavaleiro esqueleto|sombra sombra sombra|arqueiro esqueleto|arqueiro draugr|morcego morcego fantasma',
+  duna: 'mumia mumia|escorpiao escorpiao|chama brasa|harpia harpia|ladrao ladrao|ladrao ladrao mumia|chifrudo escorpiao|diabrete chama|arqueiro mumia|fagulha chama',
+  arquivo: 'automato sonda|sonda sonda sonda|mumia mumia sonda|gargula sonda|cavaleiro cavaleiro|golem sonda|sacerdote mumia|fagulha sonda|arqueiro arqueiro mumia',
+  noite: 'naga naga|mumia sacerdote|espectro espectro|chifrudo chama|gargula sombra|olho sombra|diabrete diabrete|escorpiao naga|morcego morcego espectro|fagulha olho|arqueiro sombra',
+  vidro: 'olho olho|sonda canhao|golem sonda|draco draco|cavaleiro espectro|canhao canhao|lume lume naga|gargula olho|prisma olho|prisma prisma|fagulha fagulha lume',
+  vazio: 'sombra sombra sombra|olho espectro|sacerdote sacerdote|draco olho|golem sombra|espectro espectro sombra|gargula sacerdote|valquiria espectro|fagulha espectro|prisma sombra|morcego morcego sacerdote',
 })) BANDOS[k] = v.split('|').map(g => g.split(' '));
 
 // ---------- temas das masmorras ----------
@@ -80,22 +80,22 @@ const TESOURO = nv => [['gelM', 2], ['vidro', 1 + (nv / 12 | 0)], ['gelL', 1], [
 /** monta uma masmorra inteira: cada andar é [zonas, enigmas, chefe] */
 function masmorra(id, nome, mundo, tema, bando, nv0, nv1, sem, andares, mais = {}) {
   const T = TEMAS[tema]; andares.forEach(([zonas, enigmas, boss, extra], i) => {
-    const m = id + (i + 1), nv = Math.round(nv0 + (nv1 - nv0) * (andares.length > 1 ? i / (andares.length - 1) : 1)), t = TESOURO(nv), r = (sem * 3 + i * 5) % 6, bau = [...t.slice(r), ...t.slice(0, r)]; if (mais.pecas?.[i]) bau.unshift([mais.pecas[i], 1]);
+    const m = id + (i + 1), nv = Math.round(nv0 + (nv1 - nv0) * (andares.length > 1 ? i / (andares.length - 1) : 1)), t = TESOURO(nv), r = (sem * 3 + i * 5) % 6, bau = [...t.slice(r), ...t.slice(0, r)]; if (mais.pecas?.[i]) bau.unshift([mais.pecas[i], 1]); if (mais.morde?.includes(i + 1)) { const k = bau[0].length && mais.pecas?.[i] ? 1 : 0; bau[k] = [...bau[k], 'morde']; }
     const G = gera(m, { sem: sem * 10 + i, zonas, enigmas, bando, nv: mais.semNv ? undefined : nv, tema: T, charada: T.charada, bau, chefe: boss && (Array.isArray(boss) ? boss : [boss, null, boss]), salva: boss ? zonas.length - 2 < 0 ? 0 : zonas.length - 2 : i % 2 ? undefined : 0, sobe: i < andares.length - 1 ? id + (i + 2) : null, mais: extra });
     MAPS[m] = { ...T, ...G, name: andares.length > 1 ? `${nome}, ${i + 1}º andar` : nome, depth: 3, nv, mundo, raiz: id + '1', andar: i, de: andares.length, deco: G.deco, vida: {}, exits: [{ z0: G.fundo - .4, desce: i ? id + i : null }] };
   });
 }
 masmorra('nau', 'Naufrágio sem Nome', 'mundo', 'casco', 'nau', 8, 8, 171, [[['sala', 'colunas'], ['guarda']], [['lab', 'chefe'], ['mem'], ['sineiro', null, 'sino']]], { semNv: 1, pecas: ['marujo', 'corsario'] });
 ['O convés', 'O porão'].forEach((n, i) => { MAPS['nau' + (i + 1)].name = 'Naufrágio sem Nome: ' + n.toLowerCase(); });
-masmorra('mina', 'Mina de Nidavellir', 'midgard', 'mina', 'mina', 9, 11, 11, [[['sala', 'anel'], ['alav']], [['lab', 'ponte'], ['chave']], [['colunas', 'sala', 'chefe'], ['guarda', 'charada'], 'fornalha']], { pecas: [null, 'explorador'] });
+masmorra('mina', 'Mina de Nidavellir', 'midgard', 'mina', 'mina', 9, 11, 11, [[['sala', 'anel'], ['alav']], [['lab', 'ponte'], ['chave']], [['colunas', 'sala', 'chefe'], ['guarda', 'charada'], 'fornalha']], { pecas: [null, 'explorador'], morde: [1, 3] });
 masmorra('lyngvi', 'Ilha de Lyngvi', 'midgard', 'ilha', 'gelo', 12, 14, 21, [[['sala', 'anel'], ['guarda']], [['ponte', 'colunas'], ['braz']], [['anel', 'sala', 'chefe'], ['alav', 'mem'], 'fenrir']], { pecas: [null, 'leao'] });
-masmorra('raiz', 'Raízes de Yggdrasil', 'midgard', 'raiz', 'raiz', 15, 18, 31, [[['colunas', 'anel'], ['charada']], [['lab', 'sala', 'ponte'], ['alav', 'chave']], [['anel', 'lab'], ['espelho']], [['ponte', 'sala', 'chefe'], ['braz', 'guarda'], 'filhote']], { pecas: [null, 'yggdrasil', 'folhas'] });
-masmorra('hel', 'Salões de Hel', 'midgard', 'hel', 'hel', 18, 20, 41, [[['sala', 'colunas'], ['mem'], null, [[{ t: 'npc', who: 'alma1', id: 'alma1' }, -3, 4]]], [['lab', 'anel', 'chefe'], ['guarda', 'alav'], 'garm'], [['ponte', 'sala', 'chefe'], ['charada', 'espelho'], 'valvidro']], { pecas: ['berserker'] });
-masmorra('arq', 'Arquivo de Tot', 'kemet', 'arquivo', 'arquivo', 21, 24, 51, [[['colunas', 'sala'], ['charada']], [['lab', 'anel'], ['charada']], [['sala', 'lab', 'chefe'], ['espelho', 'mem'], 'escriba'], [['anel', 'colunas', 'chefe'], ['chave', 'alav'], 'ninguem1']], { pecas: [null, 'manto', null, 'sentinela'] });
-masmorra('passo', 'Passo dos Ladrões', 'kemet', 'passo', 'duna', 25, 26, 61, [[['ponte', 'anel', 'sala'], ['guarda', 'chave']], [['colunas', 'sala', 'chefe'], ['alav', 'guarda'], 'serket']], { pecas: ['eclipse'] });
-masmorra('duat', 'Duat', 'kemet', 'duat', 'noite', 28, 31, 71, [[['sala', 'ponte', 'anel'], ['charada', 'alav']], [['lab', 'colunas', 'chefe'], ['mem', 'braz'], 'ammit'], [['anel', 'sala', 'lab'], ['espelho', 'charada']], [['ponte', 'colunas', 'chefe'], ['guarda', 'chave'], 'apofis2']], { pecas: ['plumas', null, 'marealta'] });
+masmorra('raiz', 'Raízes de Yggdrasil', 'midgard', 'raiz', 'raiz', 15, 18, 31, [[['colunas', 'anel'], ['charada']], [['lab', 'sala', 'ponte'], ['alav', 'chave']], [['anel', 'lab'], ['espelho']], [['ponte', 'sala', 'chefe'], ['braz', 'guarda'], 'filhote']], { pecas: [null, 'yggdrasil', 'folhas'], morde: [1, 3] });
+masmorra('hel', 'Salões de Hel', 'midgard', 'hel', 'hel', 18, 20, 41, [[['sala', 'colunas'], ['mem'], null, [[{ t: 'npc', who: 'alma1', id: 'alma1' }, -3, 4]]], [['lab', 'anel', 'chefe'], ['guarda', 'alav'], 'garm'], [['ponte', 'sala', 'chefe'], ['charada', 'espelho'], 'valvidro']], { pecas: ['berserker'], morde: [2] });
+masmorra('arq', 'Arquivo de Tot', 'kemet', 'arquivo', 'arquivo', 21, 24, 51, [[['colunas', 'sala'], ['charada']], [['lab', 'anel'], ['charada']], [['sala', 'lab', 'chefe'], ['espelho', 'mem'], 'escriba'], [['anel', 'colunas', 'chefe'], ['chave', 'alav'], 'ninguem1']], { pecas: [null, 'manto', null, 'sentinela'], morde: [1, 3] });
+masmorra('passo', 'Passo dos Ladrões', 'kemet', 'passo', 'duna', 25, 26, 61, [[['ponte', 'anel', 'sala'], ['guarda', 'chave']], [['colunas', 'sala', 'chefe'], ['alav', 'guarda'], 'serket']], { pecas: ['eclipse'], morde: [2] });
+masmorra('duat', 'Duat', 'kemet', 'duat', 'noite', 28, 31, 71, [[['sala', 'ponte', 'anel'], ['charada', 'alav']], [['lab', 'colunas', 'chefe'], ['mem', 'braz'], 'ammit'], [['anel', 'sala', 'lab'], ['espelho', 'charada']], [['ponte', 'colunas', 'chefe'], ['guarda', 'chave'], 'apofis2']], { pecas: ['plumas', null, 'marealta'], morde: [1, 3] });
 ['Primeira à terceira hora', 'Quarta à sexta hora', 'Sétima à nona hora', 'Décima à décima segunda hora'].forEach((n, i) => { MAPS['duat' + (i + 1)].name = n; });
-masmorra('torre', 'Torre de Cristal', 'partido', 'torre', 'vidro', 33, 36, 81, [[['sala', 'anel'], ['espelho']], [['lab', 'ponte', 'colunas'], ['mem', 'alav']], [['anel', 'sala', 'lab'], ['espelho', 'guarda']], [['colunas', 'ponte', 'chefe'], ['charada', 'espelho'], 'ninguem2']], { pecas: [null, 'asgard'] });
+masmorra('torre', 'Torre de Cristal', 'partido', 'torre', 'vidro', 33, 36, 81, [[['sala', 'anel'], ['espelho']], [['lab', 'ponte', 'colunas'], ['mem', 'alav']], [['anel', 'sala', 'lab'], ['espelho', 'guarda']], [['colunas', 'ponte', 'chefe'], ['charada', 'espelho'], 'ninguem2']], { pecas: [null, 'asgard'], morde: [1, 3] });
 masmorra('pteo', 'Gruta do Primeiro Farol', 'mundo', 'gruta', 'ruina', 38, 39, 91, [[['sala', 'lab'], ['braz']], [['anel', 'sala', 'chefe'], ['chave', 'mem'], 'prova_teo']]);
 masmorra('psig', 'Campos de Valhalla', 'midgard', 'ilha', 'gelo', 39, 40, 101, [[['colunas', 'ponte'], ['guarda']], [['sala', 'anel', 'chefe'], ['charada', 'guarda'], 'prova_sig']]);
 masmorra('panu', 'Salão das Duas Verdades', 'kemet', 'arquivo', 'noite', 40, 41, 111, [[['lab', 'colunas'], ['charada']], [['sala', 'ponte', 'chefe'], ['charada', 'alav'], 'prova_anu']]);

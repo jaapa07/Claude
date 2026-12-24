@@ -21,6 +21,7 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/missoes.js` | As 32 missões dos moradores, o papo de cada um e as charadas |
 | `js/pessoas.js` | Moradores feitos a partir de outro desenho, com cores trocadas |
 | `js/equipo.js`, `js/pecas-folha.js` | Armas, vestes e escudos: ficha, preço, reforço e folha de arte |
+| `js/despensa-folha.js` | Desenhos dos ingredientes, géis e pratos (`desenho()`, em `menus.js`) |
 | `js/atelie.js`, `js/tone.js` | Pintor de pixel art: volume, contorno, sombra projetada, materiais e tons |
 | `js/elenco.js` | Os personagens: corpo, rosto, cabelo, roupa e arma de cada um (`LOOKS`) |
 | `js/poses.js` | Poses, caminhada e o jeito de lutar de cada herói (`JEITO`) |
@@ -48,7 +49,7 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/cozinha.js`, `js/titulos.js` | Receitas, ingredientes e Mestre Fubá; títulos dos heróis |
 | `js/desafio.js` | Farol Sem Fim (30 andares) e Nova Maré |
 | `js/cofre.js` | Os três jogos salvos e o código para levar a outro aparelho |
-| `js/feras.js`, `js/feras-folha.js` | Criaturas ilustradas: poses e folha de arte (`MONS` e `BANDOS`, em `data.js`, dizem nome, força e onde aparecem) |
+| `js/feras.js`, `js/feras-folha.js`, `js/feras-novas.js` | Criaturas ilustradas: poses e folha de arte (`MONS` e `BANDOS`, em `data.js`, dizem nome, força e onde aparecem) |
 | `js/mascara.js` | A Máscara Vazia, pintada por código |
 | `js/sprites.js`, `js/gente.js` | Bonecos na tela: quadros, respiro e balanço; e como cada um reage a quem chega perto |
 | `js/hud.js` | O que aparece por cima do jogo: ícones, avisos, objetivo, vida do grupo e cartelas |

@@ -82,11 +82,14 @@ export const MAPS = {
 export const BICHO = (hp, atk, def, spd, xp, gold, reach, wind, h, kind, mais) => ({ hp, atk, def, spd, xp, gold, reach, wind, h, kind, ...mais });
 export const MONS = {
   gotejo: { name: 'Gotejo', ...BICHO(400, 40, 6, 2.2, 24, 18, 1.5, .55, 1.1, 'hop') },
+  gosma: { name: 'Gosma Risonha', ...BICHO(420, 41, 6, 2, 25, 20, 1.5, .55, 1.25, 'hop') },
   azulim: { name: 'Gotejo Azul', ...BICHO(440, 42, 6, 2.1, 26, 20, 1.5, .55, 1.1, 'hop') },
   abelha: { name: 'Zangão', ...BICHO(360, 46, 5, 2.5, 28, 20, 2, .5, 1.1, 'claw', { fly: .6 }) },
   planta: { name: 'Boca-de-Mata', ...BICHO(520, 48, 8, .9, 32, 24, 2, .65, 1.35, 'claw') },
   javali: { name: 'Javali Bravo', ...BICHO(620, 52, 12, 2.3, 38, 26, 2.2, .7, 1.25, 'hop') },
   goblin: { name: 'Goblin Lanceiro', ...BICHO(520, 50, 8, 1.9, 36, 30, 2.2, .6, 1.5, 'claw') },
+  duende: { name: 'Duende do Brejo', ...BICHO(540, 52, 8, 2.1, 38, 32, 2.1, .55, 1.55, 'claw') },
+  morcego: { name: 'Morcego da Gruta', ...BICHO(420, 52, 6, 2.7, 38, 26, 1.9, .45, 1.2, 'claw', { fly: .8 }) },
   lobo: { name: 'Lobo Cinzento', ...BICHO(440, 50, 7, 2.6, 34, 22, 2, .5, 1.15, 'hop') },
   aranha: { name: 'Aranha Púrpura', ...BICHO(460, 52, 8, 2.3, 36, 24, 1.8, .55, 1.1, 'hop') },
   louva: { name: 'Louva-a-deus', ...BICHO(540, 56, 9, 2, 42, 28, 2.2, .55, 1.5, 'claw') },
@@ -96,11 +99,13 @@ export const MONS = {
   arvore: { name: 'Velho Carvalho', ...BICHO(900, 60, 14, 1, 62, 44, 2.2, .85, 2.1, 'claw', { armor: 1 }) },
   ogro: { name: 'Ogro do Brejo', ...BICHO(860, 64, 12, 1.4, 60, 46, 2.1, .8, 1.95, 'claw') },
   esqueleto: { name: 'Esqueleto', ...BICHO(520, 58, 9, 1.9, 46, 34, 2.2, .6, 1.55, 'claw') },
+  arqueiro: { name: 'Arqueiro de Ossos', ...BICHO(560, 64, 8, 1.5, 56, 44, 6.5, .8, 1.65, 'zap', { c: '#ffe9b8' }) },
   draugr: { name: 'Draugr', ...BICHO(640, 62, 12, 1.7, 52, 40, 2, .7, 1.65, 'claw') },
   gelinho: { name: 'Gelinho', ...BICHO(480, 56, 12, 2, 44, 32, 1.5, .6, 1.2, 'hop') },
   lobisomem: { name: 'Ulfhednar', ...BICHO(760, 66, 11, 2.3, 62, 46, 2.2, .6, 1.75, 'claw') },
   troll: { name: 'Troll de Pedra', ...BICHO(1050, 68, 18, 1.2, 74, 58, 2.2, .85, 2, 'claw', { armor: 1 }) },
   geleira: { name: 'Golem de Gelo', ...BICHO(1000, 68, 18, 1.2, 74, 58, 2.2, .85, 2, 'claw', { armor: 1 }) },
+  nevasco: { name: 'Dragãozinho de Neve', ...BICHO(760, 66, 12, 1.9, 66, 52, 6, .7, 1.6, 'zap', { fly: .35, c: '#9fe6ff' }) },
   valquiria: { name: 'Valquíria Caída', ...BICHO(780, 70, 14, 2.1, 70, 60, 2.2, .55, 1.8, 'claw') },
   fantasma: { name: 'Fantasma do Fiorde', ...BICHO(520, 62, 6, 1.6, 52, 36, 6, .8, 1.7, 'zap', { fly: .3, c: '#8fdcff' }) },
   mumia: { name: 'Múmia', ...BICHO(700, 64, 10, 1.4, 56, 44, 1.7, .75, 1.6, 'claw') },
@@ -124,6 +129,9 @@ export const MONS = {
   canhao: { name: 'Canhão Ambulante', ...BICHO(820, 74, 18, 1, 78, 64, 6.5, .95, 1.4, 'zap', { armor: 1, c: '#ffb35c' }) },
   sonda: { name: 'Sonda Dupla', ...BICHO(560, 66, 12, 1.9, 58, 46, 6, .7, 1.5, 'zap', { fly: .2, c: '#7ff0e0' }) },
   golem: { name: 'Golem Rúnico', ...BICHO(1100, 72, 20, 1.2, 84, 68, 2.2, .85, 2.1, 'claw', { armor: 1 }) },
+  fagulha: { name: 'Fagulha Viva', ...BICHO(600, 68, 8, 2, 62, 48, 6, .7, 1.6, 'zap', { fly: .5, c: '#8fb8ff' }) },
+  prisma: { name: 'Golem de Cristal', ...BICHO(1080, 72, 20, 1.2, 84, 70, 2.2, .85, 2.1, 'claw', { armor: 1 }) },
+  mimico: { name: 'Baú Mordedor', ...BICHO(1500, 74, 16, 1.7, 170, 260, 2.2, .6, 1.75, 'claw', { armor: 1 }) },
   draco: { name: 'Draco Azul', ...BICHO(860, 72, 13, 1.9, 78, 64, 2.3, .65, 1.65, 'claw') },
   jotun: { name: 'Hrym, o Gigante de Gelo', hp: 7600, atk: 86, def: 14, spd: 1.6, xp: 380, gold: 420, reach: 3.2, wind: .8, h: 3.3, kind: 'boss', boss: 1, sup: 'Avalanche', c: '#bfeaff' },
   apofis: { name: 'Apófis, a Serpente do Caos', hp: 12500, atk: 130, def: 15, spd: 1.5, xp: 420, gold: 480, reach: 3.4, wind: .72, h: 3.4, kind: 'boss', boss: 1, sup: 'Noite Eterna', c: '#c98cff', golpes: ['laser'] },
@@ -137,11 +145,11 @@ export const MONS = {
 };
 /** grupos de cada região; o mapa sorteia um para cada bicho que aparece */
 export const BANDOS = Object.fromEntries(Object.entries({
-  praia: 'gotejo gotejo|azulim gotejo|abelha abelha|planta gotejo|gotejo azulim gotejo',
-  campo: 'pinca gotejo|goblin goblin|javali abelha|louva abelha|goblin lobo|aranha aranha|ladrao goblin|arvore planta|zumbi zumbi|ogro goblin|pinca pinca',
-  neve: 'draugr draugr|lobo lobo lobo|gelinho gelinho gelinho|lobisomem lobo|troll gelinho|geleira gelinho|valquiria esqueleto|fantasma draugr|esqueleto esqueleto',
-  areia: 'mumia mumia|escorpiao escorpiao|chama brasa|mumia escorpiao|diabrete brasa|igneo brasa|chifrudo escorpiao|magma brasa|harpia harpia|ladrao mumia',
-  ruina: 'lume pinca|lume lume|naga lume|cavaleiro cavaleiro|espectro fantasma|olho sombra|sacerdote sombra|gargula sombra|automato sonda|canhao sonda|golem lume|draco draco',
+  praia: 'gotejo gotejo|azulim gotejo|abelha abelha|planta gotejo|gotejo azulim gotejo|gosma gotejo|gosma gosma',
+  campo: 'pinca gotejo|goblin goblin|javali abelha|louva abelha|goblin lobo|aranha aranha|ladrao goblin|arvore planta|zumbi zumbi|ogro goblin|pinca pinca|duende duende|duende gosma|morcego morcego',
+  neve: 'draugr draugr|lobo lobo lobo|gelinho gelinho gelinho|lobisomem lobo|troll gelinho|geleira gelinho|valquiria esqueleto|fantasma draugr|esqueleto esqueleto|nevasco gelinho|arqueiro esqueleto',
+  areia: 'mumia mumia|escorpiao escorpiao|chama brasa|mumia escorpiao|diabrete brasa|igneo brasa|chifrudo escorpiao|magma brasa|harpia harpia|ladrao mumia|arqueiro mumia',
+  ruina: 'lume pinca|lume lume|naga lume|cavaleiro cavaleiro|espectro fantasma|olho sombra|sacerdote sombra|gargula sombra|automato sonda|canhao sonda|golem lume|draco draco|morcego morcego sombra|fagulha sonda|prisma lume',
 }).map(([k, v]) => [k, v.split('|').map(g => g.split(' '))]));
 export const sorteia = b => { const g = BANDOS[b][Math.random() * BANDOS[b].length | 0]; return { who: g[0], foes: g }; };
 export const ITEMS = {

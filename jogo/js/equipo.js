@@ -1,5 +1,6 @@
 // Equipamentos: o que cada peça faz, quem usa e onde se consegue.
 import { PECAS } from './pecas-folha.js';
+import { DESPENSA } from './despensa-folha.js';
 /** nome | quem usa | espaço | bônus | preço (0 = só como prêmio) | cor do rastro */
 const L = `adaga|Adaga do Cais|teo|arma|atk:4|180|#d8c8ff
 alvorecer|Espada do Alvorecer|teo|arma|atk:9|750|#ffe9a8
@@ -40,7 +41,7 @@ for (const l of L.split('\n')) {
 }
 /** coluna e linha de cada desenho na folha */
 const POS = { alvorecer: [0, 0], marealta: [1, 0], trovao: [2, 0], cimitarra: [3, 0], adaga: [0, 1], serpente: [1, 1], lancareal: [2, 1], asgard: [3, 1], arcanista: [0, 2], varinha: [1, 2], rochedo: [2, 2], ra: [3, 2], runico: [0, 3], eclipse: [1, 3], freyja: [2, 3], dragao: [3, 3], manto: [4, 0], explorador: [5, 0], floresta: [6, 0], vazio: [7, 0], sentinela: [4, 1], cacador: [5, 1], marujo: [6, 1], corsario: [7, 1], plumas: [4, 2], folhas: [5, 2], berserker: [6, 2], astronomo: [7, 2], yggdrasil: [4, 3], leao: [5, 3], viking: [6, 3], egide: [7, 3] };
-if (typeof document !== 'undefined') document.documentElement.style.setProperty('--pecas', `url(${PECAS})`);
+if (typeof document !== 'undefined') document.documentElement.style.setProperty('--pecas', `url(${PECAS})`), document.documentElement.style.setProperty('--despensa', `url(${DESPENSA})`);
 export const peca = id => `<span class="peca" style="background-position:${POS[id][0] / 7 * 100}% ${POS[id][1] / 3 * 100}%"></span>`;
 export const ESPACOS = { arma: 'Arma', veste: 'Veste', escudo: 'Escudo' };
 /** soma do que o herói está usando */

@@ -23,7 +23,7 @@ export function gera(id, o) {
     }
     const sala = lados.map(s => { const w = 5, h = ri(4, 5), x = s ? W - 6 : 1, y = z + ri(0, q.h - h), m = Math.min(q.h - 2, Math.max(0, y - z + 1)); cava(x, y, w, h); if (!espelho) { const a = z + m, x0 = s ? q.x + q.w : 6, x1 = s ? W - 7 : q.x - 1; cava(x0, a, x1 - x0 + 1, 2); if (q.t === 'lab') { cava(s ? q.x + 12 : q.x, a, 1, 2); } if (q.t === 'ponte') { cava(s ? q.x + q.w - 3 : q.x, a, 3, 2, g[a][s ? q.x + q.w - 2 : q.x + 1] === '#' ? '=' : undefined); } } return { s, x, y, w, h, fx: s ? x + w - 1 : x, cx: x + 2, cy: y + (h >> 1) }; });
     for (const r of sala) { extras.push([r.fx + .5, r.y + r.h - .5]); deco.push([enf[ri(0, enf.length - 1)], (r.s ? r.x + .5 : r.x + 4.5), r.y + .5, R() * 6, undefined, 0]); }
-    const bau = r => { const it = baus.shift(); if (it) por('chest', r.fx, r.y, { item: it }); }, mon = (x, y, m = {}) => por('mon', x, y, { bando: o.bando, nv: o.nv, ...m }), gate = `${id}g${k}`;
+    const bau = r => { const it = baus.shift(); if (it) por('chest', r.fx, r.y, { item: it.slice(0, 2), ...(it[2] ? { morde: 1 } : {}) }); }, mon = (x, y, m = {}) => por('mon', x, y, { bando: o.bando, nv: o.nv, ...m }), gate = `${id}g${k}`;
     if (E) {
       por('gate', CX - 1, z - 2, { flag: gate, enigma: E });
       if (E === 'alav' || espelho) { sala.forEach((r, i) => { por('alav', r.fx, r.cy, { f: `${id}a${k}${i}`, abre: gate, conj: sala.map((_, j) => `${id}a${k}${j}`) }); bau(r); if (R() < .75) mon(r.cx, r.cy); }); if (espelho) sala.forEach((r, i) => { const a = [i ? q.x + q.w - 1 : q.x, z + q.h - 1], b = [i ? r.x + 1 : r.x + 3, r.y + r.h - 1], c = `${id}e${k}${i}`; por('espelho', ...a, { par: c + 'b', eu: c + 'a' }); por('espelho', ...b, { par: c + 'a', eu: c + 'b' }); }); }

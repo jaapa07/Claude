@@ -3,6 +3,14 @@ export const ELEM = { agua: ['Água', '#6fd8ff'], fogo: ['Fogo', '#ff8a3c'], gel
 /** bicho | fraco contra | resiste a | jeitos: voa, escudo, cura, investe, explode, enterra, veneno, frio */
 const L = `gotejo|raio|agua
 azulim|raio|agua
+gosma|raio|agua
+duende|fogo|agua|veneno
+morcego|luz|sombra|voa,investe
+nevasco|fogo|gelo|frio
+arqueiro|luz|sombra
+fagulha|gelo|raio|explode
+prisma|sombra|luz|escudo
+mimico|fogo|sombra|investe
 abelha|fogo||voa,veneno
 planta|fogo|agua|veneno
 javali|gelo||investe
