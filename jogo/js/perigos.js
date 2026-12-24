@@ -1,6 +1,7 @@
 // O que cada masmorra tem de só seu: lava que brota, nevasca, chão de vidro, almas, luzes de vigia, pedras rolando, escuridão, reflexos, maré e correntes.
 import * as THREE from 'three';
 import { glow } from './art.js';
+import { mancha } from './temas.js';
 import { makeSprite, personFrames } from './sprites.js';
 const TIPO = { mina1: 'lava', lyngvi1: 'vento', raiz1: 'vidro', hel1: 'almas', arq1: 'vigia', passo1: 'pedras', duat1: 'breu', torre1: 'reflexo', pteo1: 'mare', psig1: 'lancas', panu1: 'vigia', piara1: 'corrente' }, MAR = { mar1: 'breu', mar2: 'corrente', mar3: 'lancas', mar4: 'reflexo' };
 export const tipoDe = d => MAR[d.id] || TIPO[d.def.raiz] || null;
@@ -18,11 +19,11 @@ export class Perigo {
   constructor(field, c) {
     this.f = field; this.c = c; this.t = tipoDe(field); this.T = 0; this.prox = 2.5; this.L = []; this.cx = 0; this.vx = this.vz = 0; if (!this.t || !field.at) { this.t = null; return; }
     this.cel = []; for (let z = 0; z < field.H; z++) for (let x = 0; x < field.W; x++) if (field.at(x, z)?.walk) this.cel.push([x, z]); const S = field.scene;
-    if (this.t === 'vidro' || this.t === 'corrente') { this.mancha = new Map(); const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), liq = this.t === 'corrente', P = this.cel.filter(([x, z]) => liq ? (z / 4 | 0) % 2 === 0 && z < field.H - 6 : ruido(x / 3 | 0, z / 3 | 0) > .5 && z < field.H - 6), m = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: liq ? '#4fc4ff' : '#d8f6ff', transparent: true, opacity: liq ? .3 : .42, depthWrite: false }), Math.max(1, P.length)), M = new THREE.Matrix4(); m.count = P.length; P.forEach(([x, z], i) => { M.makeTranslation(x + .5, field.at(x, z).h + .035, z + .5); m.setMatrixAt(i, M); this.mancha.set(x + ',' + z, (z / 4 | 0) % 4 === 0 ? 1 : -1); }); m.castShadow = false; m.renderOrder = 1; S.add(m); if (liq) for (let i = 0; i < Math.min(26, P.length); i++) { const s = glow('#d8f6ff', .34, .8), p = P[ruido(i, 3) * P.length | 0]; S.add(s); this.L.push({ o: s, x: p[0] + .5, z: p[1] + .5, k: ruido(i, 9) * 4, d: this.mancha.get(p.join()) }); } }
+    if (this.t === 'vidro' || this.t === 'corrente') { this.mancha = new Map(); const liq = this.t === 'corrente', P = this.cel.filter(([x, z]) => liq ? (z / 4 | 0) % 2 === 0 && z < field.H - 6 : ruido(x / 3 | 0, z / 3 | 0) > .5 && z < field.H - 6), lado = (x, z) => (z / 4 | 0) % 4 === 0 ? 1 : -1; P.forEach(([x, z]) => this.mancha.set(x + ',' + z, lado(x, z))); S.add(mancha(field, P, liq, lado)); if (liq) for (let i = 0; i < Math.min(26, P.length); i++) { const s = glow('#d8f6ff', .34, .8), p = P[ruido(i, 3) * P.length | 0]; S.add(s); this.L.push({ o: s, x: p[0] + .5, z: p[1] + .5, k: ruido(i, 9) * 4, d: this.mancha.get(p.join()) }); } }
     if (this.t === 'almas') for (let i = 0; i < 7; i++) this.alma(i < 4 ? 0 : 1);
     if (this.t === 'vigia') for (let i = 0; i < 2; i++) { const o = new THREE.Group(); o.add(disco(1.15, '#ffe27a', .34), aro(1.15, '#fff3b8')); S.add(o); const p = this.cel[ruido(i, 5) * this.cel.length | 0]; this.L.push({ o, x: p[0] + .5, z: p[1] + .5, alvo: null, v: 0 }); }
     if (this.t === 'breu') { this.luz = 1; for (let i = 0; i < Math.min(16, this.cel.length / 16 | 0); i++) { const p = this.cel[(i + .5) / Math.min(16, this.cel.length / 16 | 0) * this.cel.length | 0], s = glow('#ffe9a0', .95, .95); s.position.set(p[0] + .5, field.at(...p).h + .45, p[1] + .5); S.add(s); this.L.push({ o: s, x: p[0] + .5, z: p[1] + .5, fora: 0 }); } }
-    if (this.t === 'mare') { const a = this.agua = new THREE.Mesh(new THREE.PlaneGeometry(field.W + 8, field.H + 8).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#2fa8cf', transparent: true, opacity: .42, depthWrite: false })); a.position.set(field.W / 2, -.5, field.H / 2); a.renderOrder = 2; S.add(a); }
+    if (this.t === 'mare') { const a = this.agua = new THREE.Mesh(new THREE.PlaneGeometry(260, 260).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#2fa8cf', transparent: true, opacity: .42, depthWrite: false })); a.position.set(field.W / 2, -.5, field.H / 2); a.renderOrder = 2; S.add(a); }
     if (this.t === 'reflexo') this.rastro = [];
     if (this.t === 'vento') for (let i = 0; i < 30; i++) { const s = glow('#ffffff', .22, 0); S.add(s); this.L.push({ o: s, a: ruido(i, 1) * 16, b: ruido(i, 2) * 12, y: ruido(i, 4) * 2.4 }); }
   }

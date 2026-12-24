@@ -1,10 +1,11 @@
 // Desenha os andares das masmorras a partir de uma semente: salas, corredores, enigmas, baús e criaturas.
 // O resultado é sempre o mesmo para a mesma semente, então o andar não muda entre uma visita e outra.
+import { arDe } from './temas.js';
 const dado = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const W = 29, CX = 14;
 /** o: { sem, zonas: [tipo], enigmas: [tipo], tema: { chao, borda, oco }, bando, nv, bau: [itens], chefe, salva } */
 export function gera(id, o) {
-  const R = dado(o.sem * 7919 + 13), ri = (a, b) => a + (R() * (b - a + 1) | 0), F = o.tema.chao || 's', N = o.zonas.length, zs = o.zonas.map(t => ({ t, h: { lab: 9, ponte: 9, anel: ri(8, 9), sala: ri(6, 8), colunas: ri(7, 9), chefe: 9 }[t], w: { lab: 13, ponte: 13, anel: 13, sala: ri(4, 6) * 2 + 1, colunas: 13, chefe: 13 }[t] }));
+  const ar = arDe(id, o.tema), enf = ar.enfeite || o.tema.enfeite || ['crystal'], R = dado(o.sem * 7919 + 13), ri = (a, b) => a + (R() * (b - a + 1) | 0), F = o.tema.chao || 's', N = o.zonas.length, zs = o.zonas.map(t => ({ t, h: { lab: 9, ponte: 9, anel: ri(8, 9), sala: ri(6, 8), colunas: ri(7, 9), chefe: 9 }[t], w: { lab: 13, ponte: 13, anel: 13, sala: ri(4, 6) * 2 + 1, colunas: 13, chefe: 13 }[t] }));
   const H = zs.reduce((a, z) => a + z.h, 0) + (N - 1) * 3 + 6, g = Array.from({ length: H }, () => Array(W).fill(' ')), objs = [], deco = [], extras = [], por = (t, x, z, q = {}) => objs.push([{ t, ...q }, x, z]);
   const cava = (x, z, w, h, c = F) => { for (let j = z; j < z + h; j++) for (let i = x; i < x + w; i++) if (g[j]?.[i] !== undefined) g[j][i] = c; };
   let z = H - 5; cava(CX - 1, z, 3, 5); let baus = [...(o.bau || [])];
@@ -21,7 +22,7 @@ export function gera(id, o) {
       for (let i = 0; i < 5; i++) { const a = ri(1, 11), b = ri(1, 5); if ((a + b) % 2) g[z + 1 + b][q.x + a] = F; } for (const [a, b] of [[ri(0, 2) * 2, 0], [12 - ri(0, 2) * 2, 0], [ri(0, 2) * 2, 6], [12 - ri(0, 2) * 2, 6]]) { g[z + 1 + b][q.x + a] = F; }
     }
     const sala = lados.map(s => { const w = 5, h = ri(4, 5), x = s ? W - 6 : 1, y = z + ri(0, q.h - h), m = Math.min(q.h - 2, Math.max(0, y - z + 1)); cava(x, y, w, h); if (!espelho) { const a = z + m, x0 = s ? q.x + q.w : 6, x1 = s ? W - 7 : q.x - 1; cava(x0, a, x1 - x0 + 1, 2); if (q.t === 'lab') { cava(s ? q.x + 12 : q.x, a, 1, 2); } if (q.t === 'ponte') { cava(s ? q.x + q.w - 3 : q.x, a, 3, 2, g[a][s ? q.x + q.w - 2 : q.x + 1] === '#' ? '=' : undefined); } } return { s, x, y, w, h, fx: s ? x + w - 1 : x, cx: x + 2, cy: y + (h >> 1) }; });
-    for (const r of sala) { extras.push([r.fx + .5, r.y + r.h - .5]); deco.push([o.tema.enfeite?.[ri(0, o.tema.enfeite.length - 1)] || 'crystal', (r.s ? r.x + .5 : r.x + 4.5), r.y + .5, R() * 6, undefined, 0]); }
+    for (const r of sala) { extras.push([r.fx + .5, r.y + r.h - .5]); deco.push([enf[ri(0, enf.length - 1)], (r.s ? r.x + .5 : r.x + 4.5), r.y + .5, R() * 6, undefined, 0]); }
     const bau = r => { const it = baus.shift(); if (it) por('chest', r.fx, r.y, { item: it }); }, mon = (x, y, m = {}) => por('mon', x, y, { bando: o.bando, nv: o.nv, ...m }), gate = `${id}g${k}`;
     if (E) {
       por('gate', CX - 1, z - 2, { flag: gate, enigma: E });
@@ -44,7 +45,7 @@ export function gera(id, o) {
   if (o.tema.borda) for (let y = 0; y < H - 3; y++) for (let x = 0; x < W; x++) if (g[y][x] === ' ' && viz(x, y)) borda.push([x, y]); for (const [x, y] of borda) g[y][x] = o.tema.borda;
   // nada pode nascer em cima de coluna ou parede
   for (const [, x, y] of objs) if ('PWTb#'.includes(g[y]?.[x])) g[y][x] = F; const rows = g.map(l => l.join('').replaceAll('#', ' '));
-  return { rows, objs, deco, extras, marks: {}, entry: [CX + .5, H - 2.2], topo: zs[N - 1].topo || [CX + .5, zs[N - 1].z + 6.5], fundo: H - .9 };
+  return { ...ar, rows, objs, deco, extras, marks: {}, entry: [CX + .5, H - 2.2], topo: zs[N - 1].topo || [CX + .5, zs[N - 1].z + 6.5], fundo: H - .9 };
 }
 /** caminho a pé entre dois pontos, usado nos testes (portões contam como chão) */
 export function alcanca(def, de, fechados = []) {
