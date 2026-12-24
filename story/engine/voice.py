@@ -147,11 +147,21 @@ def tail(bounds, raw, gap=0.22, most=0.9):
         k += 1
     return [*bounds[:-1], (w, off, last - off)] if last > end + 0.02 else bounds
 
+def head(bounds, raw, gap=0.22, most=0.9):
+    """the same at the start: whisper can place the first word late ("Desempregado" became "...bregado"), so walk back to a real silence"""
+    import numpy as np
+    x = np.abs(np.frombuffer(bytes(raw), np.int16).astype(np.float32)) / 32768; n = int(SR * 0.02)
+    e = [float(x[k:k + n].mean()) for k in range(0, len(x) - n, n)]; w, off, d = bounds[0]; first = off; k = min(int(off / 0.02), len(e)) - 1
+    while k >= 0 and first - (k + 1) * 0.02 < gap and off - first < most:
+        if e[k] > 0.015: first = k * 0.02
+        k -= 1
+    return [(w, first, off + d - first), *bounds[1:]] if first < off - 0.02 else bounds
+
 async def speak(i, line):
     """one line -> (pcm at 48 kHz, word boundaries relative to that pcm)"""
     text, path = line.get("say", line["text"]).strip(), os.path.join(part, "vo", f"line{i:02d}")
     if engine == "files":                                   # lines already voiced elsewhere (e.g. a cloned voice): vo/rawNN.wav
-        raw = decode(os.path.join(part, "vo", f"raw{i:02d}.wav")); return raw, tail(align(text, raw), raw)
+        raw = decode(os.path.join(part, "vo", f"raw{i:02d}.wav")); return raw, head(tail(align(text, raw), raw), raw)
     if engine == "kokoro":
         import soundfile as sf
         a, sr = kokoro().create(text, voice=line.get("voice", VOICE), speed=float(line.get("speed", SPEED)), lang=spec.get("lang", "en-us"))
