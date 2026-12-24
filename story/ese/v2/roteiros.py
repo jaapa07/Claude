@@ -97,7 +97,7 @@ f|E quanto tempo isso ia *durar?:blue*
 m|Até a primeira *chuva.:blue* O país inteiro na rua, de xampu na mão, cantando.
 f|E o meu irmão, que demora uma *hora?:red*
 m|Esse ainda tá lá *dentro.:yellow*
-f|E você? Canta no *chuveiro?:pink* Comenta aí!''',
+f|E você? Você canta no *chuveiro?:pink* Comenta aí!''',
 'fofoca':'''f|E se não existisse *fofoca?:yellow*|.35
 m|Primeira coisa: a dona Neide da janela ia perder o *emprego.:red* Trinta anos de carreira, sem uma falta.
 f|E o salão de *beleza?:pink*
