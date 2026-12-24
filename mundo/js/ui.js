@@ -14,7 +14,7 @@ export class UI {
   }
   // raiz: a aba por onde se entrou. Quem veio da pausa volta para ela; quem apertou o atalho do mapa volta para o jogo
   abre(aba = 'pausa') {
-    if (this.el.painel.hidden) this.raiz = aba; this.el.painel.hidden = false; for (const b of document.querySelectorAll('[data-aba]')) b.toggleAttribute('aria-current', b.dataset.aba === aba); for (const a of ABAS) $('#aba' + a).classList.toggle('on', a === aba); $('#aba' + aba).scrollTop = 0; this.el.ficha.hidden = true; document.exitPointerLock?.();
+    if (this.el.painel.hidden) this.raiz = aba; this.el.painel.hidden = false; for (const b of document.querySelectorAll('[data-aba]')) b.toggleAttribute('aria-current', b.dataset.aba === aba); for (const a of ABAS) $('#aba' + a).classList.toggle('on', a === aba); $('#aba' + aba).scrollTop = 0; { const n = $('#painel nav'), b = n.querySelector('[aria-current]'); n.scrollLeft = b ? Math.max(0, b.offsetLeft + b.offsetWidth + 60 - n.clientWidth) : 0; } this.el.ficha.hidden = true; document.exitPointerLock?.();
     if (aba === 'mapa') { this.nevoa(this.jogo.rev); const p = this.jogo.jog.pos; if (this.fechado !== false) { this.vista.x = p.x * .8; this.vista.z = p.z * .8; this.vista.k = Math.max(.22, Math.min(innerWidth, innerHeight) / 2600); } this.mapa(); this.fechado = false; } if (aba === 'diario') this.diario(); if (aba === 'album') this.jogo.ativ.album(); this.aoAbrir?.(aba); this.jogo.som.toca('ui');
   }
   fecha() { this.el.painel.hidden = true; this.fechado = true; this.raiz = null; this.jogo.aoFechar?.(); }

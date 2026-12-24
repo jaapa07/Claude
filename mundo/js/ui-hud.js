@@ -111,7 +111,7 @@ export const UI_HUD = {
 
   // ---------- cena, búzios, pesca e câmera
   legenda(t, pula) { const e = $('#legenda'); e.children[0].textContent = t || ''; e.classList.toggle('on', !!t); e.children[1].hidden = !pula; e.children[1].textContent = noToque() && document.body.dataset.entrada !== 'controle' ? 'Toque para adiantar' : `${tecla('E') || 'E'} para adiantar`; },
-  buzios(n, d) { const e = $('#buz'), [t, , b] = e.children, E = this.jogo?.E; b.textContent = n; e.hidden = !(n || d); if (!d) return; this.tMede = 0; t.textContent = d > 0 ? `+${d}` : `−${-d}`; t.hidden = false; this.tBuz = 1.8; bole(b, [{ transform: 'scale(1.5)', color: HIST }, { transform: 'none' }], 450); if (d > 0 && E && !E.dicas.buz) { E.dicas.buz = 1; this.dica(NOTA, 9, 1); } },
+  buzios(n, d) { const e = $('#buz'), [t, , b] = e.children, E = this.jogo?.E; b.textContent = n; e.hidden = !(n || d); if (!d) return; this.tMede = 0; t.textContent = d > 0 ? `+${d}` : `−${-d}`; t.hidden = false; this.tBuz = 1.8; bole(b, [{ transform: 'scale(1.5)', color: HIST }, { transform: 'none' }], 450); if (d > 0 && E && !E.dicas.buz) { E.dicas.buz = E.dicas.buzio = 1; this.dica(NOTA, 9, 1); } },
   exclama(on) { $('#exclama').hidden = !on; },
   pesca(x, z, tam, p, dentro) { const e = this.ps ??= [$('#pesca .z'), $('#pesca .x'), $('#pesca .p i'), $('#pesca')]; e[0].style.height = tam * 100 + '%'; e[0].style.bottom = (z - tam / 2) * 100 + '%'; e[1].style.bottom = x * 100 + '%'; e[2].style.height = p * 100 + '%'; e[3].classList.toggle('bom', dentro); },
   // a moldura mostra exatamente o que sai na foto: { x, y, w, h } em px da janela
