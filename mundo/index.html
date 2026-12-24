@@ -19,25 +19,24 @@
 <div id="hud" aria-live="off">
   <canvas id="bussola" width="920" height="96"></canvas>
   <p id="objetivo"><b></b><span></span></p>
-  <p id="conta"><i></i><b>0</b></p>
-  <p id="buz" hidden><i></i><b>0</b></p>
+  <div id="ganhos"><p id="conta"><i></i><b>0</b><span class="cinco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small hidden></small></p><p id="buz" hidden><small hidden></small><i></i><b>0</b></p></div>
   <p id="exclama" hidden>!</p>
   <div id="pesca" hidden><div class="b"><i class="z"></i><i class="x"></i></div><div class="p"><i></i></div></div>
-  <p id="relogio" hidden></p>
+  <div id="relogio" hidden><span></span><b></b></div>
   <svg id="folego" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17"/><circle cx="22" cy="22" r="17" class="v"/></svg>
-  <div id="marca" hidden><i></i><span></span></div>
+  <div id="marca" class="marca" hidden><p><b></b><span></span></p><i></i></div>
   <p id="acao" hidden><kbd>E</kbd><span></span></p>
-  <p id="dica" hidden></p>
+  <p id="dica" role="status" hidden></p>
 </div>
-<div id="visor"><b></b><span></span><i></i></div><div id="flash"></div>
+<div id="visor"><i></i><b></b><span></span><p></p><div id="zoom"><button type="button" aria-label="Aproximar">+</button><div><i></i></div><button type="button" aria-label="Afastar">−</button></div></div><div id="flash"></div>
 <figure id="polaroid" hidden><img alt=""><b></b><small></small></figure>
-<div id="lugar" role="status"><small></small><b></b></div>
+<div id="lugar" role="status"><small></small><b></b><span></span></div>
 <div id="legenda" role="status"><b></b><small></small></div>
-<div id="cartao" role="status"><small></small><b></b></div>
-<div id="cartaz" role="status" hidden><b></b><span></span></div>
+<div id="cartao" role="status"><small></small><b></b><span></span><em hidden><i></i><u></u></em></div>
+<div id="cartaz" role="status" hidden><i></i><b></b><span></span></div>
 <div id="avisos" role="status"></div>
 <div id="fala" hidden><b></b><p></p><div></div></div>
-<div id="toque"><div id="estica"><i></i></div><button data-b="menu" class="m">Menu</button><button data-b="mapa" class="mp">Mapa</button><button data-b="camera" class="m2">Câmera</button><button data-b="chama" class="m3">Assobiar</button><button data-b="vara" class="m4">Pescar</button><button data-b="golpe" class="g">Espada</button><button data-b="fareja" class="f">Farejar</button><button data-b="corre" class="c">Correr</button><button data-b="solta" class="s">Soltar</button><button data-b="age" class="e">Agir</button><button data-b="pulo" class="p">Pular</button></div>
+<div id="toque"><div id="estica"><i></i></div><button data-b="menu" class="alto m">Menu</button><button data-b="mapa" class="alto mp">Mapa</button><button data-b="camera" class="f">Câmera</button><button data-b="chama" class="a">Assobiar</button><button data-b="vara" class="v">Pescar</button><button data-b="golpe" class="g">Espada</button><button data-b="fareja" class="q">Farejar</button><button data-b="corre" class="c">Correr</button><button data-b="solta" class="s">Soltar</button><button data-b="age" class="e">Agir</button><button data-b="pulo" class="p">Pular</button></div>
 <section id="painel" hidden aria-label="Menu">
   <nav><button data-aba="mapa">Mapa</button><button data-aba="diario">Diário</button><button data-aba="album">Álbum</button><button data-aba="ajustes">Ajustes</button><button id="fechar" aria-label="Fechar">×</button></nav>
   <div id="abamapa"><canvas id="mapa"></canvas><div id="ficha" hidden></div><p id="ajudamapa">Arraste para mover, role para aproximar, clique para marcar.</p></div>
