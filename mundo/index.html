@@ -71,7 +71,7 @@
     <div class="menu"><h2>Pausa</h2><button id="continua">Continuar</button><button data-vai="mapa">Mapa</button><button data-vai="diario">Diário</button><button data-vai="album">Álbum</button><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button id="sai">Salvar e voltar ao título</button></div>
     <article id="agora"></article>
   </div>
-  <div id="abamapa"><canvas id="mapa"></canvas><div id="ficha" hidden></div><p id="ajudamapa">Arraste para mover, role para aproximar, clique para marcar.</p></div>
+  <div id="abamapa"><canvas id="mapa" aria-label="Mapa da ilha"></canvas><i id="eu" aria-hidden="true"></i><aside id="ladomapa"></aside><div id="lentemapa"><button data-z="+" aria-label="Aproximar">+</button><button data-z="-" aria-label="Afastar">−</button><button data-z="eu" aria-label="Onde estou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 1.500v5M12 17.500v5M1.500 12h5M17.500 12h5"/></svg></button><button data-z="?" aria-label="Símbolos do mapa">?</button></div><div id="ficha" hidden></div><p id="ajudamapa"></p></div>
   <div id="abadiario"></div>
   <div id="abaalbum"></div>
   <div id="abaajustes"><div class="grupos">
@@ -108,8 +108,8 @@
   <div id="abacontroles"></div>
   <div id="abacreditos"></div>
 </section>
-<section id="loja" hidden aria-label="Vendinha da Dora"><div><header><h2>Vendinha da Dora</h2><p><i></i><b class="saldo">0</b></p><button class="sai" aria-label="Fechar">×</button></header><ul></ul></div></section>
-<section id="pergaminho" hidden aria-label="Mapa do tesouro"><canvas width="420" height="420"></canvas><p></p></section>
+<section id="loja" hidden aria-label="Vendinha da Dora"><p id="provando" hidden></p><div><header><img src="img/retratos/dora.jpg" alt=""><div><h2>Vendinha da Dora</h2><q></q></div><p><i class="bz"></i><b class="saldo">0</b></p><button class="sai" aria-label="Fechar">×</button></header><div class="balcao"></div></div></section>
+<section id="pergaminho" hidden aria-label="Mapa do tesouro"><canvas width="420" height="420"></canvas><p></p><button class="sai">Guardar</button></section>
 <main id="titulo">
   <h1>Explorer</h1>
   <p class="lema">O vento foi embora da ilha. Vá buscar.</p>
