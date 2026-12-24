@@ -28,7 +28,8 @@ zito Me traga três e eu descubro se dá para fazer omelete.
 bere A sopa pede erva-da-serra, e os meus joelhos pedem para ficar em casa.
 teo.f A gente traz, vó.
 > bere Ela nasce junto da estrada que sobe para o norte e para o leste. Tem cheiro de limão com chuva.
-< bere.f Que cheiro bom! Guardei uma tigela para cada um. E uma a mais, que é costume meu.
+< bere.t Limão com chuva... Que engraçado. Esse cheiro me deu uma saudade, e eu nem sei de quê.
+bere Guardei uma tigela para cada um. E uma a mais, que é costume meu.
 teo Para quem é a outra, vó?
 bere.t Costume, menino. Só costume.
 @ hidromel | thor | norte | Hidromel para Thor | caca:lobisomem:2 | 320,gelG*1
@@ -163,17 +164,41 @@ andarilho.f Vocês chegaram longe. Só mais uma pergunta de um velho curioso.
 > andarilho Dica: eu sinto falta principalmente quando vou calcular distância.
 < andarilho.f Um olho. E faria de novo. Mas confesso que o rosto de um pai é um preço muito maior. Levem isto, vocês vão precisar.
 `;
+/* a mesma missão, contada depois que o mundo mudou: id | quando */
+const TARDE = `
+@ filhopao | mar
+hilda.f Os três barcos da costa acordaram junto com o meu filho! E acordaram com fome, os coitados.
+hilda Eu levaria pão até eles, mas o caminho continua cheio de bichos.
+> hilda Os barcos estão na costa do sul e do oeste. Devagar, que eles ainda estão bocejando.
+< hilda.f Comeram tudo? Tudo mesmo? Ai, que dia bom.
+@ naga | mar
+pescador.t A água voltou, mas a naga enorme não quer sair da margem. Acho que ficou com medo de o rio parar de novo.
+> pescador Ela fica na margem do oeste.
+< pescador.f Ela foi embora cantando, e o rio foi atrás! Hoje tem peixe para todo mundo!
+@ reflexos | relume
+cora.t A torre desabou e os nossos reflexos fugiram todos ao mesmo tempo. Uns três ainda estão perdidos pelo Mar Partido.
+> cora Procurem perto das estradas de vidro. Reflexo assustado corre em linha reta.
+< cora.f Olhe ali. A velha Ju está se penteando pela primeira vez em vinte anos. Obrigada.
+@ flores | relume
+bere.f A vila acordou, mas está tudo meio desbotado ainda. Uma flor de cada mar deixava esta mesa bonita.
+> bere Uma em cada terra: Areluz, Midgard, Kemet e o Mar Partido.
+< bere.f Que lindas. Vou deixar na janela, bem no caminho da luz.
+`;
+/** depois que a torre cai, os reflexos estão soltos no mapa do Mar Partido */
+const SOLTOS = [['partido', -8, 12.6], ['partido', 11.6, 1.6], ['partido', -11, -7]].map(([m, x, z]) => ({ m, x, z }));
 /** moradores: id | fala inicial; "cond> fala" troca a fala quando a condição vale (a última que vale ganha) */
 const GENTE = `
 @ ari
 ari.f Eu queria ser valquíria! Pode menino?
 sigrun.f Pode. Mas tem que comer verdura.
-relume> ari.f O mar voltou! Eu pulei e ele molhou! ELE MOLHOU!
+mar> ari.f O mar voltou! Eu pulei e ele molhou! ELE MOLHOU!
 @ leif
 leif O cais é meu, o barco é meu e o frio é de todos.
 fenrir> leif O lobo parou de uivar. Agora eu é que não consigo dormir, de tanto silêncio.
+mar> leif.f Hoje a onda molhou o meu pé. Eu xinguei e depois pedi desculpa.
 @ brokk
 brokk.f Quer reforçar a espada? O segredo é bater com carinho. Muito carinho. Com MUITA força.
+roubo> brokk.f O Sindri gostou do martelo! Chorou! Ele disse que era a fumaça.
 @ freyja
 freyja Metade dos guerreiros que caem vem para o meu salão. A outra metade vai para o de Odin. Os meus dançam melhor.
 @ fenrirzinho
@@ -181,23 +206,27 @@ fenrirzinho Grrrrr... prrr?
 iara.f Ele está ronronando.
 @ sabah
 sabah.f Tecido, tempero, conselho! O conselho é de graça: beba água!
-relume> sabah.f O Nilo voltou a andar! Vendi mais hoje do que na semana inteira!
+mar> sabah.f O Nilo voltou a andar! Vendi mais hoje do que na semana inteira!
 @ tui
 tui.f A minha pirâmide de areia ficou mais alta que a do faraó! Se você olhar bem de perto e ficar deitado.
 @ pescador
 pescador.t Pescar em rio de vidro é fácil. A gente vê todos os peixes. Só não pega nenhum.
-relume> pescador.f Peixe! Peixe DE VERDADE! Ele me deu uma rabada na cara! Que dia lindo!
+mar> pescador.f Peixe! Peixe DE VERDADE! Ele me deu uma rabada na cara! Que dia lindo!
 @ velha
 velha.t Eu casei nesta margem. O rio fazia tanto barulho que ninguém ouviu o “sim”. Tive que gritar.
+mar> velha.f O rio voltou a fazer barulho! Agora mesmo ninguém escuta mais nada nesta rua. Que maravilha.
+mar&mf_nomes> velha.f Já pintei a rua inteira de volta, com letra bonita. Só errei um nome. Ele gostou mais do errado.
 @ juca
 juca.f A vida aqui não é ruim. Só é sempre a mesma hora.
+mar> juca.f Hoje anoiteceu! Fazia anos que não anoitecia! Eu fiquei acordado só para ver.
 @ juba
 juba Eu conto as ondas. Hoje foram zero. Ontem foram zero. Amanhã eu acho que empata.
-relume> juba.f UMA! Eu contei UMA!
+mar> juba.f UMA! Eu contei UMA!
 @ ju
 ju.t Menina, me diga uma coisa: de que cor são os meus olhos?
 iara.f Castanhos. Com um pouquinho de verde perto do meio.
 ju.f Então eu puxei à minha mãe.
+mar> ju.f Castanhos! Com verde perto do meio! Você não mentiu nem um pouquinho, menina!
 @ gondul
 gondul.t Eu me lembro do espelho. Era tão quieto lá dentro. Quase não quis voltar.
 gondul.f Mas aí ouvi alguém gritando errado o hino de Valhalla. Só podia ser a Sigrún.
@@ -209,6 +238,9 @@ isis Eu costuro a vela toda manhã. De tarde o sol a desfaz. Eu não me importo.
 alma1 Eu não me lembro do meu nome, mas me lembro do cheiro de pão. É um bom negócio.
 @ helga
 helga.f Fui a pior cozinheira de Midgard. Aqui ninguém reclama do meu ensopado.
+gleipnir&!roubo> helga.f Até logo, até logo! Já vão chegando? Voltem nunca! Quer dizer... sempre!
+iara.s Ela está bem?
+roubo> helga.b Dormi um dia inteiro num barril de peixe. O ensopado de hoje tem gosto de vingança.
 @ zito_v
 aviso Zito está parado no meio de uma risada. Dentro do vidro, uma moeda gira no ar sem cair.
 @ nino_v
@@ -233,6 +265,11 @@ for (const b of LISTA.trim().split(/^@ /m).slice(1)) {
   if (tipo === 'prova') { const [t, ...o] = a[0].replace('?', '?|').split('|'), op = (o.join('|') || '').split('/').filter(Boolean); q.pergunta = t; q.ops = op; q.certa = +a[1]; }
   MISSOES[id] = q;
 }
+const OUTRA = {}; for (const b of TARDE.trim().split(/^@ /m).slice(1)) { const [n, ...r] = b.trim().split('\n'), [id, se] = n.split(' | '), p = { oferta: [], meio: [], fim: [] }; let em = 'oferta'; for (const l of r) { if (l[0] === '>') em = 'meio'; else if (l[0] === '<') em = 'fim'; p[em].push(l.replace(/^[><] /, '')); } OUTRA[id] = [se, { oferta: linhas(p.oferta), meio: linhas(p.meio), fim: linhas(p.fim), ...(id === 'reflexos' ? { pontos: SOLTOS } : {}) }]; }
+/** a missão do jeito que ela está agora */
+const agora = (S, q) => { if (OUTRA[q.id] && cond(S, OUTRA[q.id][0])) q = { ...q, ...OUTRA[q.id][1] }; if (q.dono !== 'cora' || !S.flags.c9fim) return q; const eu = ([L, c]) => [L.map(([w, t]) => [w === 'cora' ? 'marina' : w, t]), c]; return { ...q, oferta: eu(q.oferta), meio: eu(q.meio), fim: eu(q.fim) }; };
+/** Dona Berê é uma só, dentro e fora do vidro */
+const dele = (q, d) => q.dono === d || d === 'bere' && q.dono === 'bere_v';
 const POVO = {}; for (const b of GENTE.trim().split(/^@ /m).slice(1)) { const [id, ...r] = b.trim().split('\n'), g = [['', []]]; for (const l of r) { const m = /^([\w!&]+)> (.+)$/.exec(l); if (m) g.push([m[1], [m[2]]]); else g[g.length - 1][1].push(l); } POVO[id.trim()] = g.map(([c, l]) => [c, linhas(l)]); }
 export const papo = (S, id) => { let o = null; for (const [c, l] of POVO[id] || []) if (!c || cond(S, c)) o = l; return o; };
 /** quanto já foi feito de uma missão aceita */
@@ -240,9 +277,9 @@ export function feito(S, q) { const e = S.q[q.id]; if (!e) return 0; if (q.tipo 
 export const pronta = (S, q) => (q.tipo === 'caca' || q.tipo === 'acha' || q.tipo === 'chefe') && feito(S, q) >= q.n;
 /** o que esta pessoa tem para o grupo agora: missão para entregar, para receber, em andamento ou nova */
 export function daPessoa(S, dono) {
-  const L = Object.values(MISSOES), a = q => S.q[q.id] && !S.q[q.id].ok; let q = L.find(q => a(q) && q.tipo === 'fala' && q.alvo === dono); if (q) return ['entrega', q]; q = L.find(q => q.dono === dono && a(q) && (pronta(S, q) || q.tipo === 'prova')); if (q) return ['fim', q];
-  q = L.find(q => q.dono === dono && !S.q[q.id] && cond(S, q.se)); if (q) return ['nova', q]; q = L.find(q => q.dono === dono && a(q)); return q ? ['meio', q] : null;
+  const L = Object.values(MISSOES).map(q => agora(S, q)), a = q => S.q[q.id] && !S.q[q.id].ok; let q = L.find(q => a(q) && q.tipo === 'fala' && q.alvo === dono); if (q) return ['entrega', q]; q = L.find(q => dele(q, dono) && a(q) && (pronta(S, q) || q.tipo === 'prova')); if (q) return ['fim', q];
+  q = L.find(q => dele(q, dono) && !S.q[q.id] && cond(S, q.se)); if (q) return ['nova', q]; q = L.find(q => dele(q, dono) && a(q)); return q ? ['meio', q] : null;
 }
 export const aceita = (S, q) => { S.q[q.id] = { base: S.vistos[q.alvo] || 0 }; };
-export const abertas = S => Object.values(MISSOES).filter(q => S.q[q.id] && !S.q[q.id].ok), completas = S => Object.values(MISSOES).filter(q => S.q[q.id]?.ok);
+export const abertas = S => Object.values(MISSOES).filter(q => S.q[q.id] && !S.q[q.id].ok).map(q => agora(S, q)), completas = S => Object.values(MISSOES).filter(q => S.q[q.id]?.ok);
 export { cond };
