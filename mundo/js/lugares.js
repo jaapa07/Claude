@@ -5,6 +5,11 @@ export const REGIOES = {
   vila: 'Vila da Barra', campo: 'Campo Dourado', lencois: 'Lençóis Brancos', chapada: 'Chapada Vermelha',
   araucaria: 'Serra das Araucárias', mata: 'Mata do Sussurro', pico: 'Pico do Silêncio', mar: 'Mar aberto',
 };
+// o que se lê ao entrar em cada região
+export const FRASE_REGIAO = {
+  vila: 'Cada casa tem a cara de quem mora nela', campo: 'Capim alto, ipês e lagoas', lencois: 'Dunas brancas com água no meio', chapada: 'Paredão vermelho. Dá para escalar',
+  araucaria: 'Neblina, pinheiros e frio', mata: 'Sombra, rio e pedras que cantam', pico: 'Subida longa. Descanse nos degraus de pedra', mar: 'Longe da areia, nadar cansa',
+};
 
 // raio: até onde o vento devolvido alcança
 export const MOINHOS = [
@@ -16,32 +21,35 @@ export const MOINHOS = [
   { id: 'pico', nome: 'Cata-vento do Pico', x: -130, z: -930, raio: 1100, cor: ['#4a6cf0', '#ffffff'], desafio: null },
 ];
 
-// Lugares com nome. r: raio em que conta como descoberto; pad: terreno aplainado [raio, transição, altura?]
+// Lugares com nome. r: raio em que conta como descoberto; pad: terreno aplainado [raio, transição, altura?]; frase: o que se lê ao chegar (fraseLugar escolhe a de depois, quando a história muda o lugar)
 export const LUGARES = [
-  { id: 'vila', nome: 'Vila da Barra', x: 60, z: 975, r: 90, pad: [78, 60, 5] },
-  { id: 'colina', nome: 'Colina do Primeiro Vento', x: -170, z: 830, r: 40, pad: [15, 26] },
-  { id: 'cais', nome: 'Cais da Barra', x: 95, z: 1088, r: 34 },
-  { id: 'farol', nome: 'Farol do Cabo', x: 790, z: 985, r: 55, pad: [20, 34] },
-  { id: 'ipe', nome: 'Ipê da Encruzilhada', x: 60, z: 60, r: 45, pad: [20, 40] },
-  { id: 'ponte', nome: 'Ponte Velha', x: -303, z: 330, r: 34 },
-  { id: 'veu', nome: 'Cachoeira do Véu', x: -512, z: 26, r: 60 },
-  { id: 'espelho', nome: 'Lagoa do Espelho', x: -742, z: -52, r: 62 },
-  { id: 'mesa', nome: 'Mirante da Chapada', x: -880, z: -150, r: 45, pad: [16, 24] },
-  { id: 'equilibrio', nome: 'Pedra do Equilíbrio', x: -430, z: -330, r: 45, pad: [12, 24] },
-  { id: 'dunas', nome: 'Duna do Cata-vento', x: 900, z: 300, r: 45, pad: [15, 38, 15] },
-  { id: 'barco', nome: 'Barco Encalhado', x: 720, z: 520, r: 45, pad: [14, 26, 2.6] },
-  { id: 'cabana', nome: 'Cabana da Neblina', x: 560, z: -930, r: 45, pad: [16, 26] },
-  { id: 'serra', nome: 'Clareira das Araucárias', x: 720, z: -760, r: 40, pad: [18, 26] },
-  { id: 'ruinas', nome: 'Ruínas da Mata', x: -745, z: 765, r: 50, pad: [30, 26] },
-  { id: 'sussurro', nome: 'Cata-vento do Sussurro', x: -800, z: 700, r: 32, pad: [14, 20] },
-  { id: 'circulo', nome: 'Círculo das Pedras', x: 330, z: -120, r: 40, pad: [18, 30] },
-  { id: 'acampamento', nome: 'Acampamento do Alpinista', x: -40, z: -690, r: 36, pad: [14, 22] },
-  { id: 'cume', nome: 'Pico do Silêncio', x: -130, z: -930, r: 34, pad: [12, 16, 432] },
-  { id: 'ilhota', nome: 'Ponta da Palhoça', x: 470, z: 1380, r: 60 },
-  { id: 'torto', nome: 'Ilha do Coqueiro Torto', x: 1235, z: 1225, r: 80 },
-  { id: 'tartaruga', nome: 'Ilha das Tartarugas', x: -1190, z: 1215, r: 62 },
-  { id: 'papagaios', nome: 'Ilhéu dos Papagaios', x: 1300, z: -1230, r: 62 },
+  { id: 'vila', nome: 'Vila da Barra', x: 60, z: 975, r: 90, pad: [78, 60, 5], frase: 'Um chafariz, seis ruas e gente que sabe o nome de todo mundo.' },
+  { id: 'colina', nome: 'Colina do Primeiro Vento', x: -170, z: 830, r: 40, pad: [15, 26], frase: 'O primeiro cata-vento da ilha foi erguido aqui. Dele se vê a vila inteira.' },
+  { id: 'cais', nome: 'Cais da Barra', x: 95, z: 1088, r: 34, frase: 'Daqui saíam as jangadas. Seu Tião conhece cada nó e cada peixe.' },
+  { id: 'farol', nome: 'Farol do Cabo', x: 790, z: 985, r: 55, pad: [20, 34], frase: 'A lâmpada está apagada, mas Bento ainda limpa o vidro.' },
+  { id: 'ipe', nome: 'Ipê da Encruzilhada', x: 60, z: 60, r: 45, pad: [20, 40], frase: 'Os caminhos da ilha se cruzam debaixo desta árvore.' },
+  { id: 'ponte', nome: 'Ponte Velha', x: -303, z: 330, r: 34, frase: 'Do outro lado, a chapada fica à direita e a mata, à esquerda.' },
+  { id: 'veu', nome: 'Cachoeira do Véu', x: -512, z: 26, r: 60, frase: 'O rio inteiro cai da chapada e segue até o mar.' },
+  { id: 'espelho', nome: 'Lagoa do Espelho', x: -742, z: -52, r: 62, frase: 'Água parada no alto da pedra. O céu cabe todo nela.' },
+  { id: 'mesa', nome: 'Mirante da Chapada', x: -880, z: -150, r: 45, pad: [16, 24], frase: 'O chão vermelho acaba aqui. Depois, só ar.' },
+  { id: 'equilibrio', nome: 'Pedra do Equilíbrio', x: -430, z: -330, r: 45, pad: [12, 24], frase: 'Uma pedra em cima da outra, e ninguém segurando.' },
+  { id: 'dunas', nome: 'Duna do Cata-vento', x: 900, z: 300, r: 45, pad: [15, 38, 15], frase: 'Três sinos nas cristas em volta. A areia cobre e descobre coisas.' },
+  { id: 'barco', nome: 'Barco Encalhado', x: 720, z: 520, r: 45, pad: [14, 26, 2.6], frase: 'Estrela d’Alva, diz a popa. O mar fica longe daqui.' },
+  { id: 'cabana', nome: 'Cabana da Neblina', x: 560, z: -930, r: 45, pad: [16, 26], frase: 'A última casa antes da neblina. Íris não espera visita.' },
+  { id: 'serra', nome: 'Clareira das Araucárias', x: 720, z: -760, r: 40, pad: [18, 26], frase: 'Pinheiros altos, chão de pinhão e silêncio.' },
+  { id: 'ruinas', nome: 'Ruínas da Mata', x: -745, z: 765, r: 50, pad: [30, 26], frase: 'Quatro pedras que cantam. Quem as pôs aqui deixou a música.' },
+  { id: 'sussurro', nome: 'Cata-vento do Sussurro', x: -800, z: 700, r: 32, pad: [14, 20], frase: 'A torre quase some no meio das copas.' },
+  { id: 'circulo', nome: 'Círculo das Pedras', x: 330, z: -120, r: 40, pad: [18, 30], frase: 'Nove pedras em roda. Ninguém sabe quem dançava aqui.' },
+  { id: 'acampamento', nome: 'Acampamento do Alpinista', x: -40, z: -690, r: 36, pad: [14, 22], frase: 'Fogo aceso, duas barracas e o Pico inteiro pela frente.' },
+  { id: 'cume', nome: 'Pico do Silêncio', x: -130, z: -930, r: 34, pad: [12, 16, 432], frase: 'O ponto mais alto da ilha. Dá para ver o mar dos dois lados.' },
+  { id: 'ilhota', nome: 'Ponta da Palhoça', x: 470, z: 1380, r: 60, frase: 'Um abrigo de palha e uma fogueira, longe de tudo.' },
+  { id: 'torto', nome: 'Ilha do Coqueiro Torto', x: 1235, z: 1225, r: 80, frase: 'Um coqueiro que o vento dobrou e não quebrou.' },
+  { id: 'tartaruga', nome: 'Ilha das Tartarugas', x: -1190, z: 1215, r: 62, frase: 'Elas atravessam o mar e voltam sempre para a mesma areia.' },
+  { id: 'papagaios', nome: 'Ilhéu dos Papagaios', x: 1300, z: -1230, r: 62, frase: 'Daqui a ilha é uma sombra azul e um barulho de asas.' },
 ];
+
+const DEPOIS = { farol: E => E.farol && 'A luz voltou. Os barcos passam por aqui de novo.', colina: E => E.moinhos.colina && 'Aqui o vento voltou primeiro. Da borda se vê a vila inteira.', cabana: E => E.moinhos.araucaria && 'A última casa antes da neblina. Os pinheiros voltaram a conversar.' };
+export const fraseLugar = (l, E) => DEPOIS[l.id]?.(E) || l.frase || '';
 
 // Ilhas soltas no mar: [x, z, raio, altura do morrinho]
 export const ILHAS = [[1235, 1225, 66, 9], [-1190, 1215, 52, 6], [1300, -1230, 50, 16]];
