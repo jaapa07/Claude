@@ -115,3 +115,5 @@ export class Jogo {
   }
 }
 Object.assign(Jogo.prototype, CONVERSAS, OBJETIVOS, CENAS);
+// ligação da área gente: com a tela em pé, a lente das cenas abre
+import { emPe } from './conversas.js'; emPe(Jogo.prototype);
