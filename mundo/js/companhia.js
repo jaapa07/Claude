@@ -123,10 +123,10 @@ export class Companhia {
       else if (ny < .6 && !sob && h > 1) { s.modo = 'escala'; q.y = amortece(q.y, h - .2, 14, dt); const m = J.normalLarga(q.x, q.z), L = Math.hypot(m.x, m.z) || 1; inclina = Math.asin(clamp(m.y, 0, .9)) * .8; s.dir += dAng(s.dir, Math.atan2(-m.x, -m.z)) * (1 - Math.exp(-10 * dt)); g.userData.fora = [m.x / L * .3, m.z / L * .3]; }
       else { s.modo = 'chao'; q.y = Math.abs(q.y - h) > 1.5 ? h : amortece(q.y, h, 20, dt); } senta = J.modo === 'senta' && s.modo === 'chao' && s.par > .7;
     }
-    // golpe: quem anda junto corta logo depois de você
-    if (J.golpe > .3 && !(s.golpe > 0) && !(s.vez > 0)) s.vez = .16; if (s.vez > 0 && (s.vez -= dt) <= 0 && s.modo === 'chao') { s.golpe = .42; s.corta = .17; } if (s.golpe > 0) s.golpe -= dt; if (s.corta > 0 && (s.corta -= dt) <= 0 && s.id === 'caio') j.corta({ pos: q, dir: s.dir, sobre: null });
+    // golpe: quem anda junto bate logo depois de você, do jeito dele
+    const lu = j.golpes.imita(s, dt); lu.passo(dt);
     this.asa(dt, s.modo === 'plana'); const f = s.modo === 'escala' && g.userData.fora || [0, 0]; g.position.set(q.x + f[0], q.y, q.z + f[1]); s.incl = amortece(s.incl || 0, inclina, 10, dt); g.rotation.set(s.incl, s.dir, s.roll, 'YXZ');
-    s.p.anima(dt, { modo: senta ? 'senta' : s.modo, vel: s.modo === 'escala' ? Math.min(3, s.anda || 0) : s.vel, vy: s.vy, t: t + 2, curva: clamp(curva, -1, 1) * 2, merg: J.merg * (s.modo === 'plana' ? 1 : 0), fala: s.p.diz, vento: j.ventoEm(q.x, q.z), acena: s.acena > 0, golpe: s.golpe > 0 ? 1 - s.golpe / .42 : 0 }); if (s.acena > 0) s.acena -= dt;
+    s.p.anima(dt, { modo: senta ? 'senta' : s.modo, vel: s.modo === 'escala' ? Math.min(3, s.anda || 0) : s.vel, vy: s.vy, t: t + 2, curva: clamp(curva, -1, 1) * 2, merg: J.merg * (s.modo === 'plana' ? 1 : 0), fala: s.p.diz, vento: j.ventoEm(q.x, q.z), acena: s.acena > 0, pose: lu.pose, mag: s.vel > .5 ? 1 : 0 }); if (lu.m) g.updateMatrixWorld(true); j.golpes.depois(lu, dt); if (s.acena > 0) s.acena -= dt;
     // some quando taparia a câmera
     if (!cine) { const c = J.cam, a = c.pos, y = q.y + 1.2; let tapa = Math.hypot(a.x - q.x, a.y - y, a.z - q.z) < 1.05; const F = c.fala?.olho && c.fala.quem !== s ? c.fala : null; if (F) { F.rosto(o); const ux = o.x - F.olho.x, uz = o.z - F.olho.z, k = clamp(((q.x - F.olho.x) * ux + (q.z - F.olho.z) * uz) / (ux * ux + uz * uz || 1)); if (Math.hypot(q.x - F.olho.x - ux * k, q.z - F.olho.z - uz * k) < .7) tapa = true; } g.visible = !tapa; }
   }

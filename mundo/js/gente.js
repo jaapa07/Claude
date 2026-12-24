@@ -4,6 +4,7 @@ import { Geo, corL } from './geo.js';
 import { matObra } from './obras.js';
 import { veste, U, GLSL } from './mat.js';
 import { lerp, clamp, sorte } from './ruido.js';
+import { passada } from './jeitos.js';
 
 const TAU = Math.PI * 2; let MP;
 let MK; const matP = () => MP ||= veste(new THREE.MeshLambertMaterial({ vertexColors: true }), { borda: .3 });
@@ -28,11 +29,11 @@ export class Pessoa {
     else { P.oDx = -.7 + a * .22; P.cD = -1.1 + b * .3; P.oEx = -.25 + b * .1; P.cE = -.75 - a * .15; }
   }
   anima(dt, e) { // e: { modo, vel, t, sub, olha }; modo 'abraca': dois de frente, a uns 42 cm um do outro
-    const P = { by: 0, bx: 0, tx: 0, tz: 0, ty: 0, cx: 0, cy: 0, oEx: .06, oEz: .12, oDx: .06, oDz: .12, cE: -.18, cD: -.18, qE: 0, qD: 0, qEz: .03, qDz: .03, jE: .04, jD: .04, bz: 0, pu: 0, gi: 0 }, t = e.t, v = e.vel || 0, S = Math.sin, C = Math.cos; let k = 13;
+    const P = { by: 0, bx: 0, tx: 0, tz: 0, ty: 0, cx: 0, cy: 0, oEx: .06, oEz: .12, oDx: .06, oDz: .12, cE: -.18, cD: -.18, qE: 0, qD: 0, qEz: .03, qDz: .03, jE: .04, jD: .04, bz: 0, bg: 0, pu: 0, gi: 0 }, t = e.t, v = e.vel || 0, S = Math.sin, C = Math.cos; let k = 13;
     if (e.modo === 'chao' && v > .3) { // oito quadros por passada, os mesmos da folha de poses do cavaleiro
-      const c = clamp((v - 2.6) / 3.4), cc = c * c * (3 - 2 * c), pe = this.perna ?? 1; this.fase += dt * (v / lerp(1.42, 3.05, cc) / pe) * lerp(Math.PI * 1.02, Math.PI * 1.16, cc); const f = this.fase / TAU * 8, m = lerp(.72, 1, clamp(v / 2)), q = (T, d = 0) => ciclo(T, f + d), par = (A, B, d) => lerp(q(A, d) * m, q(B, d), cc), s = S(this.fase + .55);
+      const c = clamp((v - 2.6) / 3.4), cc = c * c * (3 - 2 * c), pe = this.perna ?? 1; this.fase += dt * (v / lerp(1.42, 3.05, cc) / pe / (this.jt ? this.jt.passada : 1)) * lerp(Math.PI * 1.02, Math.PI * 1.16, cc); const f = this.fase / TAU * 8, m = lerp(.72, 1, clamp(v / 2)), q = (T, d = 0) => ciclo(T, f + d), par = (A, B, d) => lerp(q(A, d) * m, q(B, d), cc), s = S(this.fase + .55);
       P.qE = -par(ANDA.coxa, CORRE.coxa, 0); P.qD = -par(ANDA.coxa, CORRE.coxa, 4); P.jE = par(ANDA.joelho, CORRE.joelho, 0); P.jD = par(ANDA.joelho, CORRE.joelho, 4); P.by = lerp(q(ANDA.alt), q(CORRE.alt), cc); P.tx = lerp(.045, .27, cc); P.cx = lerp(-.02, -.2, cc); P.ty = -lerp(.09, .2, cc) * s; P.bz = lerp(.035, .05, cc) * s; P.tz = clamp((e.curva || 0) * -.12, -.28, .28); k = 30;
-      if (e.arma) { P.oDx = lerp(-.42 + .07 * s, -.62 + .12 * s, cc); P.cD = lerp(-1.12, -1.02, cc); P.oDz = lerp(.12, .2, cc); P.oEx = lerp(-.05 + .34 * s, -.12 + .78 * s, cc); P.cE = lerp(-.42 + .1 * s, -1.38 + .16 * s, cc); P.oEz = lerp(.13, .2, cc); P.pu = 1; }
+      if (this.jt) passada(this.jt, P, s, cc); if (e.arma && !this.jt?.solta) { P.oDx = lerp(-.42 + .07 * s, -.62 + .12 * s, cc); P.cD = lerp(-1.12, -1.02, cc); P.oDz = lerp(.12, .2, cc); P.oEx = lerp(-.05 + .34 * s, -.12 + .78 * s, cc); P.cE = lerp(-.42 + .1 * s, -1.38 + .16 * s, cc); P.oEz = lerp(.13, .2, cc); P.pu = 1; }
       else { P.oEx = lerp(.5, .95, cc) * s; P.oDx = -P.oEx; P.cE = -lerp(.3, 1.45, cc) + lerp(.16, .2, cc) * s; P.cD = -lerp(.3, 1.45, cc) - lerp(.16, .2, cc) * s; P.oEz = P.oDz = lerp(.13, .16, cc); }
     } else if (e.modo === 'chao') { P.by = S(t * 1.7) * .006; P.tx = .02 + S(t * 1.7) * .015; P.oEz = .16 + S(t * 1.7) * .02; P.oDz = P.oEz; P.cy = S(t * .37) * .3 * (S(t * .13) > 0 ? 1 : .2); k = 9; if (e.fala) this.gestua(P, t); if (e.acena) { P.oDx = -2.7; P.oDz = .35 + S(t * 9) * .3; P.cD = -.4; } }
     else if (e.modo === 'ar') { const s = clamp((e.vy || 0) / 7, -1, 1); P.qE = -.75 + .3 * s; P.qD = .25; P.jE = 1; P.jD = .75 - .3 * s; P.oEx = -.5 - .5 * (s < 0 ? -s : 0); P.oDx = -.3; P.oEz = P.oDz = .75 + .55 * Math.max(0, -s); P.cE = P.cD = -.5; P.tx = .12; }
@@ -47,9 +48,8 @@ export class Pessoa {
     else if (e.modo === 'selfie') { P.oDx = -1.45; P.oDz = .3; P.cD = -.12; P.oEx = -2.5; P.oEz = .5; P.cE = -.5 + S(t * 6) * .15; P.cx = -.08; k = 12; }
     else if (e.modo === 'abraca') { P.tx = .13; P.by = -.01 + S(t * 1.5) * .006; P.bz = S(t * .9) * .03; P.gi = 1.3; P.oEx = -1.62; P.oDx = -1.12; P.oEz = .1; P.oDz = .16; P.cE = -.72 + S(t * 4.4) * .05; P.cD = -.78; P.cx = .1; P.cy = .5; P.tz = -.13; P.qE = -.06; P.qD = .08; k = 6; }
     else if (e.modo === 'tombo') { P.by = -.36; P.tx = .75; P.qE = -1.6; P.qD = -1.1; P.jE = 1.9; P.jD = 1.8; P.oEx = P.oDx = -1.1; P.cE = P.cD = -.7; P.cx = .3; k = 18; }
-    if (e.golpe > 0 && e.modo === 'chao') { const g = e.golpe, s = g < .3 ? g / .3 : 1, c2 = g < .3 ? 0 : clamp((g - .3) / .35), q = c2 * c2 * (3 - 2 * c2); P.oDx = lerp(-1.1 - 1.3 * s, -.55, q); P.oDz = lerp(.9 * s, -.75, q); P.cD = lerp(-1, -.15, q); P.ty = lerp(-.55 * s, .6, q); P.tx = .12; P.pu = 0; k = 34; }
     if (e.olha != null && e.modo !== 'abraca') P.cy = clamp(e.olha, -1, 1);
-    const p = (n, vv = k) => this.poe(n, P[n], vv, dt); this.bacia.position.y = (this.y0 ?? .68) + p('by') * (this.kb ?? 1); this.pu = p('pu', e.golpe > 0 ? 30 : 7); this.bacia.rotation.set(p('bx'), 0, p('bz')); this.tronco.rotation.set(p('tx'), p('ty'), p('tz')); this.cabeca.rotation.set(p('cx', 9), p('cy', 6), 0);
+    const p = (n, vv = k) => this.poe(n, P[n], vv, dt); this.bacia.position.y = (this.y0 ?? .68) + p('by') * (this.kb ?? 1); this.pu = p('pu', 7); this.bacia.rotation.set(p('bx'), p('bg'), p('bz'), 'XYZ'); this.tronco.rotation.set(p('tx'), p('ty'), p('tz')); this.cabeca.rotation.set(p('cx', 9), p('cy', 6), 0);
     const gi = p('gi'); this.om[0].rotation.set(p('oEx'), -gi, p('oEz')); this.om[1].rotation.set(p('oDx'), gi, -p('oDz')); this.co[0].rotation.x = p('cE'); this.co[1].rotation.x = p('cD'); this.qu[0].rotation.set(p('qE'), 0, p('qEz')); this.qu[1].rotation.set(p('qD'), 0, -p('qDz')); this.jo[0].rotation.x = p('jE'); this.jo[1].rotation.x = p('jD');
   }
 }

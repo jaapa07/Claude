@@ -2,12 +2,12 @@
 export const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // o que cada tecla faz, para a aba Controles: [tecla, no teclado e no controle, no toque quando é diferente]
 export const TECLAS = [
-  ['Andar e voar', [['W A S D', 'Andar, escalar e dirigir a pipa'], ['Mouse', 'Girar a câmera'], ['Zoom', 'Aproximar e afastar', ''], ['Espaço', 'Pular. No ar, abre ou fecha a pipa'], ['Shift', 'Correr. Planando, mergulha'], ['C', 'Soltar da parede ou da pipa. Guardar a vara e a câmera']]],
-  ['Fazer coisas', [['E', 'Conversar, usar e adiantar a fala'], ['Q', 'Pedir para o Caramelo farejar'], ['T', 'Golpe de espada'], ['F', 'Abrir a câmera', 'Abrir a câmera. Dentro dela aparecem Foto e Selfie'], ['V', 'Lançar a linha de pesca'], ['G', 'Assobiar para a Rapadura']]],
+  ['Andar e voar', [['W A S D', 'Andar, escalar e dirigir a pipa'], ['Mouse', 'Girar a câmera'], ['Zoom', 'Aproximar e afastar', ''], ['Espaço', 'Pular. No ar, abre ou fecha a pipa'], ['Shift', 'Correr. Planando, mergulha'], ['C', 'Rolar para escapar. Solta da parede e da pipa, e guarda a vara e a câmera']]],
+  ['Fazer coisas', [['E', 'Conversar, usar e adiantar a fala'], ['Q', 'Pedir para o Caramelo farejar'], ['T', 'Golpear, também com o clique. Vários toques emendam a sequência; segure e solte para o golpe forte', 'Golpear. Vários toques emendam a sequência; segure e solte para o golpe forte'], ['F', 'Abrir a câmera', 'Abrir a câmera. Dentro dela aparecem Foto e Selfie'], ['V', 'Lançar a linha de pesca'], ['G', 'Assobiar para a Rapadura']]],
   ['Com a câmera na mão', [['E', 'Fotografar', ''], ['Q', 'Virar para uma selfie', ''], ['W A S D', 'Para cima aproxima, para baixo afasta']]],
   ['Menus', [['M', 'Mapa', ''], ['Esc', 'Pausa', ''], ['H', 'Esconder tudo para tirar foto da tela', '']]],
 ];
-export const DEDO = { 'W A S D': 'Lado esquerdo', Mouse: 'Lado direito', 'Espaço': 'Pular', Shift: 'Correr', E: 'Agir', Q: 'Farejar', F: 'Câmera', V: 'Pescar', G: 'Assobiar', T: 'Espada', C: 'Soltar', M: 'Mapa', Esc: 'Menu', Enter: 'Toque' };
+export const DEDO = { 'W A S D': 'Lado esquerdo', Mouse: 'Lado direito', 'Espaço': 'Pular', Shift: 'Correr', E: 'Agir', Q: 'Farejar', F: 'Câmera', V: 'Pescar', G: 'Assobiar', T: 'Golpe', C: 'Rolar ou Soltar', M: 'Mapa', Esc: 'Menu', Enter: 'Toque' };
 // controle: a mesma posição tem outro nome em cada marca (números do mapeamento padrão do navegador)
 const PAD = { 'W A S D': 'Analógico esquerdo', Mouse: 'Analógico direito', 'Espaço': 0, C: 1, E: 2, Q: 3, F: 4, Shift: 5, T: 6, M: 8, Esc: 9, G: 'Direcional ↑', V: 'Direcional ↓', Zoom: 'Direcional ← →', Enter: 0, Voltar: 1, Abas: [4, 5] }, NOMES = { xbox: ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Select', 'Start'], ps: ['✕', '○', '□', '△', 'L1', 'R1', 'L2', 'R2', 'Share', 'Options'], nintendo: ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR', '−', '+'] }; let marca = 'xbox';
 export const marcaPad = id => { marca = /054c|dualsense|dualshock|playstation/i.test(id) ? 'ps' : /057e|nintendo|joy-?con|pro controller/i.test(id) ? 'nintendo' : 'xbox'; };

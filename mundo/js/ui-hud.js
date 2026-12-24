@@ -2,7 +2,7 @@
 // e a fila de mensagens (cartão de capítulo, ganho, nome de lugar e dica: uma por vez, cada uma no seu canto).
 import { LUGARES } from './lugares.js';
 import { clamp, lerp, ss, dAng } from './ruido.js';
-import { $, noToque, tecla, catavento } from './ui-base.js';
+import { $, noToque, tecla, catavento, DEDO } from './ui-base.js';
 import { svg, svgGanho, doGanho } from './icones.js';
 
 const PESO = { feito: 5, cartao: 5, cartaz: 3, lugar: 2, dica: 1 }, HIST = '#ffcf33', MINHA = '#ff5a3c', ESC = '#04252e';
@@ -14,9 +14,10 @@ const GANHOS = [[/uma vara de pesca$/, 'Vara de pesca', 'Peixe vira búzio na ba
 // que botão de toque cada tecla vira
 const BOTAO = { E: 'age', C: 'solta', Shift: 'corre', 'Espaço': 'pulo', Q: 'fareja', F: 'camera', V: 'vara', G: 'chama', T: 'golpe', M: 'mapa', Esc: 'menu' };
 // botões por situação: [rótulo, desenho]; o que não está na lista some
-const CHAO = { golpe: ['Espada', 'espada'], fareja: ['Farejar', 'pata'], corre: ['Correr', 'corre'], pulo: ['Pular', 'pulo'], camera: ['Câmera', 'camera'], chama: ['Assobiar', 'assobio'], age: ['Agir', 'mao'] };
+const ARMA = { aurora: ['Lança', 'lanca'], lis: ['Arco', 'arco'], celeste: ['Cajado', 'cajado'] };
+const CHAO = { golpe: ['Espada', 'espada'], solta: ['Rolar', 'rola'], fareja: ['Farejar', 'pata'], corre: ['Correr', 'corre'], pulo: ['Pular', 'pulo'], camera: ['Câmera', 'camera'], chama: ['Assobiar', 'assobio'], age: ['Agir', 'mao'] };
 const MODOS = {
-  chao: CHAO, ar: { ...CHAO, pulo: ['Abrir pipa', 'pipa'] }, escala: { solta: ['Soltar', 'solta'], pulo: ['Impulso', 'pulo'] }, escada: { corre: ['Correr', 'corre'], pulo: ['Soltar', 'solta'] }, nada: { corre: ['Acelerar', 'corre'], pulo: ['Subir', 'pulo'], chama: CHAO.chama, age: CHAO.age }, plana: { corre: ['Mergulhar', 'mergulha'], pulo: ['Fechar pipa', 'fecha'] },
+  chao: CHAO, ar: { ...CHAO, solta: null, pulo: ['Abrir pipa', 'pipa'] }, escala: { solta: ['Soltar', 'solta'], pulo: ['Impulso', 'pulo'] }, escada: { corre: ['Correr', 'corre'], pulo: ['Soltar', 'solta'] }, nada: { corre: ['Acelerar', 'corre'], pulo: ['Subir', 'pulo'], chama: CHAO.chama, age: CHAO.age }, plana: { corre: ['Mergulhar', 'mergulha'], pulo: ['Fechar pipa', 'fecha'] },
   barco: { corre: ['Esticar', 'vela'], age: ['Descer', 'desce'], vara: ['Pescar', 'vara'], camera: CHAO.camera }, rapa: { corre: ['Disparar', 'corre'], pulo: CHAO.pulo, age: ['Descer', 'desce'], camera: CHAO.camera },
   espera: { age: ['Fisgar', 'vara'], solta: ['Guardar', 'fecha'] }, briga: { age: ['Puxar', 'vara'], solta: ['Guardar', 'fecha'] }, foto: { age: ['Foto', 'camera'], fareja: ['Selfie', 'selfie'], solta: ['Fechar', 'fecha'] },
 };
@@ -122,10 +123,10 @@ export const UI_HUD = {
 
   // ---------- toque: só os botões que servem agora, e o de ação diz o que faz
   botoes(j) {
-    const E = j.E, J = j.jog, A = j.ativ, t = this.ac || ''; let m = A.m === 'pesca' ? A.f?.est === 'briga' ? 'briga' : 'espera' : A.m || (j.barco.dentro ? 'barco' : j.rapa.dentro ? 'rapa' : J.modo === 'ar' && J.temPipa ? 'ar' : MODOS[J.modo] && J.modo !== 'ar' ? J.modo : 'chao'); const longe = Math.hypot(j.rapa.pos.x - J.pos.x, j.rapa.pos.z - J.pos.z) > (this.kLonge ? 10 : 16); this.kLonge = longe; const k = [m, E.camera, E.rapa && longe, E.vara, t].join(); if (k === this.kb) return; this.kb = k; this.tMede = 0;
+    const E = j.E, J = j.jog, A = j.ativ, t = this.ac || ''; let m = A.m === 'pesca' ? A.f?.est === 'briga' ? 'briga' : 'espera' : A.m || (j.barco.dentro ? 'barco' : j.rapa.dentro ? 'rapa' : J.modo === 'ar' && J.temPipa ? 'ar' : MODOS[J.modo] && J.modo !== 'ar' ? J.modo : 'chao'); const longe = Math.hypot(j.rapa.pos.x - J.pos.x, j.rapa.pos.z - J.pos.z) > (this.kLonge ? 10 : 16); this.kLonge = longe; const k = [m, j.cia.eu, E.camera, E.rapa && longe, E.vara, t].join(); if (k === this.kb) return; this.kb = k; this.tMede = 0;
     const tem = { camera: E.camera, chama: E.rapa && longe, vara: E.vara }, T = document.getElementById('toque'), pe = m === 'chao' || m === 'nada' || m === 'ar'; T.dataset.modo = m; for (const b of T.querySelectorAll('[data-b]')) {
-      const n = b.dataset.b, alto = n === 'menu' || n === 'mapa', q = alto ? A.m ? null : [n === 'menu' ? 'Menu' : 'Mapa', n] : n in tem && !tem[n] ? null : MODOS[m][n]; b.hidden = !q; if (!q) { this.entrada?.seg.delete(n); continue; } let [nome, ico] = q, resto = ''; if (n === 'age' && pe && t) { const [, v, r] = /^(\S+r)\s+(.+)$/.exec(t) || [0, t, '']; nome = v; resto = r; ico = /^(Falar|Conversar)/.test(t) ? 'fala' : /^Pescar/.test(t) ? 'vara' : 'mao'; }
-      if (n === 'age') b.classList.toggle('cheio', !!(pe && t) || m === 'barco' || m === 'rapa'); b.dataset.nome = nome; const s = nome + '|' + ico + '|' + resto; if (b.dataset.s === s) continue; b.dataset.s = s; b.innerHTML = `${svg(ico)}<span>${nome}${resto ? '<small></small>' : ''}</span>`; if (resto) b.querySelector('small').textContent = resto; b.setAttribute('aria-label', n === 'age' && t ? t : nome);
+      const n = b.dataset.b, alto = n === 'menu' || n === 'mapa', q = alto ? A.m ? null : [n === 'menu' ? 'Menu' : 'Mapa', n] : n in tem && !tem[n] ? null : MODOS[m][n]; b.hidden = !q; if (!q) { this.entrada?.seg.delete(n); continue; } let [nome, ico] = n === 'golpe' && ARMA[j.cia.eu] || q, resto = ''; if (n === 'age' && pe && t) { const [, v, r] = /^(\S+r)\s+(.+)$/.exec(t) || [0, t, '']; nome = v; resto = r; ico = /^(Falar|Conversar)/.test(t) ? 'fala' : /^Pescar/.test(t) ? 'vara' : 'mao'; }
+      if (n === 'age') b.classList.toggle('cheio', !!(pe && t) || m === 'barco' || m === 'rapa'); b.dataset.nome = nome; if (n === 'golpe') DEDO.T = nome; const s = nome + '|' + ico + '|' + resto; if (b.dataset.s === s) continue; b.dataset.s = s; b.innerHTML = `${svg(ico)}<span>${nome}${resto ? '<small></small>' : ''}</span>`; if (resto) b.querySelector('small').textContent = resto; b.setAttribute('aria-label', n === 'age' && t ? t : nome);
     } this.pintaDica();
   },
 };

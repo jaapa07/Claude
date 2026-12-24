@@ -82,11 +82,13 @@ body:not(.inicio) [data-aba=creditos]:not([aria-current]),.inicio nav :is([data-
 .herois{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1em;max-width:104em}
 .herois li{position:relative;display:flex;flex-direction:column;background:var(--papel);color:#0b3440;border-radius:1.1em;overflow:hidden;box-shadow:0 .25em 0 #04252e80}
 .herois li.eu,.herois li.junto{box-shadow:0 0 0 .22em var(--sol),0 .35em 0 .22em #04252e80}
-.herois figure{margin:0;background:var(--c)}.herois img{display:block;width:100%;aspect-ratio:3/4;max-height:36vh;object-fit:cover;object-position:50% 4%}
+.herois figure{margin:0;background:var(--c)}.herois img{display:block;width:100%;aspect-ratio:3/4;max-height:32vh;object-fit:cover;object-position:50% 4%}
 .herois li>div{display:flex;flex-direction:column;flex:1;padding:.8em 1em 1em}.herois h3{font:400 1.55em/1.05 Shrikhand,Georgia,serif;margin:0;color:var(--c)}.herois small{font-weight:700;opacity:.75}.herois p{margin:.45em 0 0;line-height:1.35}
-.herois .est{font-weight:800;font-size:.95em}.herois .bt{margin-top:auto;padding-top:.8em;display:grid;gap:.45em}
+.herois dl{margin:.9em 0 0;padding-top:.7em;border-top:1px solid #0b344026;font-size:.88em;line-height:1.3;display:grid;grid-template-columns:auto 1fr;gap:.18em .6em}.herois dt{font-weight:800;color:var(--c)}.herois dd{margin:0}.herois .tr{font-weight:800;font-size:.9em}.herois .tr::before{content:'✓ '}
+.herois .est{font-weight:800;font-size:.95em}.herois .bt{padding-top:.8em;display:grid;gap:.45em}.herois .bt:empty{padding:0}
 .herois .bt button{width:100%;min-height:2.6em;border-radius:.65em;background:#0b344014;color:#0b3440;font-weight:800;padding:0 .6em}.herois .bt button:hover{background:#0b344026}.herois .bt button:first-child{background:var(--fogo);color:#fff}.herois .bt button:first-child:hover{filter:brightness(1.08)}
 @media(max-width:1100px){.herois{gap:.7em}.herois li>div{padding:.7em .75em .8em}.herois p{font-size:.94em}}
 @media(max-width:960px){.herois{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:961px){.herois li>div>p:first-of-type{min-height:4.05em}}
 @media(max-width:700px){.herois{grid-template-columns:1fr;gap:.9em}.herois li{flex-direction:row}.herois figure{flex:0 0 8.2em}.herois img{height:100%;max-height:none;aspect-ratio:auto}}
 @media(max-height:480px) and (min-width:701px){.herois{grid-template-columns:repeat(5,minmax(12em,1fr));overflow-x:auto}.herois img{aspect-ratio:4/3;object-position:50% 12%}}

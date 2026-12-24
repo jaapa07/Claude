@@ -68,6 +68,7 @@ body:has(#cartao.on) :is(#acao,#dica,#marca,.marca,#objetivo,#relogio,#exclama){
 .canhoto #toque button:not(.alto){right:auto;left:calc(var(--x)*var(--u) + max(14px,var(--sl)))}
 #toque .p{--t:90;--x:2;--y:10;background:#ffcf33f2;color:var(--fundo);box-shadow:none;font-size:calc(13.5px*var(--bt,1))}#toque .p svg{width:calc(33px*var(--bt,1));height:calc(33px*var(--bt,1))}
 #toque .c,#toque .s{--x:100;--y:0}#toque :is(.q,.v){--x:100;--y:68}#toque .g{--x:168;--y:0}#toque .f{--x:168;--y:68}#toque .a{--x:0;--y:204}
+#toque[data-modo=chao] .s{--x:68;--y:204;--t:54}
 #toque .e{--x:18;--y:112;--t:56;background:#04252e8c;color:#fff6e6d9;box-shadow:inset 0 0 0 1.5px #fff6e640}
 #toque .e.cheio{--x:0;--y:138;width:auto;min-width:calc(92px*var(--bt,1));height:calc(56px*var(--bt,1));padding:0 calc(20px*var(--bt,1)) 0 calc(15px*var(--bt,1));flex-direction:row;gap:calc(9px*var(--bt,1));background:#fff6e6f7;color:var(--fundo);box-shadow:0 2px 0 #04252e59;font-size:calc(18px*var(--bt,1));text-align:left;line-height:1.12}#toque .e small{display:block;font-size:.7em;font-weight:700;max-width:13em;overflow:hidden;text-overflow:ellipsis}
 #toque[data-modo=nada] :is(.a,.f){--y:206}#toque[data-modo=escala] .s,#toque[data-modo=plana] .c{--t:72;--y:8;--x:102}
@@ -94,7 +95,12 @@ body:has(#cartao.on) #toque{opacity:.2}
 .toque #ganhos{top:calc(12px + var(--st));right:calc(max(14px,var(--sr)) + 114px*var(--bt,1))}.toque #bussola{width:min(calc(300px*var(--h)),32vw)}.toque #objetivo{max-width:min(calc(300px*var(--h)),30vw)}.toque #avisos{top:calc(70px + 24px*(var(--h) - 1) + var(--st));right:max(14px,var(--sr));width:min(calc(300px*var(--h)),36vw)}.toque #lugar{top:24%;padding:1em 0 1.2em}.toque #lugar b{font-size:calc(38px*var(--h))}
 .toque :is(#dica,#cartaz){bottom:calc(10px + var(--sb));left:calc(50% - 92px*var(--bt,1));max-width:min(calc(360px*var(--h)),46vw)}.toque #cartaz{font-size:calc(14px*var(--h));max-width:min(calc(380px*var(--h)),48vw)}.toque:has(#pesca:not([hidden])) #dica{left:max(12px,var(--sl));transform:none;bottom:auto;top:calc(90px*var(--h) + var(--st));max-width:min(calc(300px*var(--h)),40vw);animation:none}.toque #cartao{padding:0 0 0 max(6vw,24px,var(--sl));background:linear-gradient(90deg,#04252ee6,#04252e99 45%,#04252e00 78%)}.toque #cartao b{max-width:58vw}
 .toque.visor #dica{display:none}.toque #zoom{flex-direction:column;left:calc((var(--fx) - var(--fw)/2 + var(--sl))/2);transform:translateX(-50%);top:14px}.toque #zoom>div{width:44px;height:96px;--tr:5px 100%}.toque #zoom i{left:50%;top:calc(100% - var(--z,0)*100%)}
-.toque #toque .a{--x:236;--y:0;--t:60}.toque #toque[data-modo=nada] .a{--x:100;--y:68}.toque #toque[data-modo=foto] :is(.q){--x:12;--y:112}.toque #toque[data-modo=foto] .s{--x:12;--y:186}}
+.toque #toque .a{--x:236;--y:0;--t:60}.toque #toque[data-modo=chao] .s{--x:236;--y:68;--t:60}.toque #toque[data-modo=nada] .a{--x:100;--y:68}.toque #toque[data-modo=foto] :is(.q){--x:12;--y:112}.toque #toque[data-modo=foto] .s{--x:12;--y:186}}
 /* conforto: contraste alto troca vidro por tinta */
 .contraste :is(#objetivo,#ganhos p,#relogio,.marca p,#acao,#dica,#legenda small,#toque button:not(.p):not(.cheio)){background:#021a21;box-shadow:0 0 0 2px var(--papel)}.contraste #bussola{background:#021a21}
 .calmo :is(#hud *,#toque *,#cartaz,#avisos p,#polaroid){animation:none!important}
+/* golpes seguidos no boneco de palha */
+#seguidos{position:absolute;left:50%;top:21%;margin:0;transform:translateX(-50%);color:var(--papel);font-weight:800;font-size:calc(17px*var(--h,1));text-shadow:0 2px 0 #04252e,0 0 10px #04252e99;white-space:nowrap;pointer-events:none}
+#seguidos b{display:inline-block;font-size:2.3em;line-height:1;color:#ffcf33;margin-right:.12em;vertical-align:-.12em}#seguidos.bate b{animation:seguidos .22s ease-out}
+body:has(:is(#lugar,#cartaz).on) #seguidos{opacity:0}
+@keyframes seguidos{from{transform:scale(1.55)}}

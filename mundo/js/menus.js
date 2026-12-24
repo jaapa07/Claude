@@ -6,8 +6,12 @@ import { POVO } from './vida.js';
 import { resumo } from './resumo.js';
 import { retrato } from './retratos.js';
 import { VIAJANTES, IDS } from './viajantes.js';
+import { GOLPES } from './golpes-dados.js';
 
 const C = document.body, RAIZ = document.documentElement, conta = o => Object.keys(o || {}).length, nFitas = s => (s.fitas || []).filter(Boolean).length;
+
+// os golpes de cada herói, para a aba Heróis
+const golpes = id => { const g = GOLPES[id], L = [['Sequência', g.combo.map(m => m.nome).join(', ')], ['Segurando', g.carga.nome], ['Correndo', g.corrida.nome], ['No ar', g.ar.nome]]; return `<dl>${L.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`; };
 
 // ---------- ajustes guardados
 const menosMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +21,7 @@ export const guardaOp = () => { try { localStorage.setItem('cata-vento-op', JSON
 export const conforto = () => { const tela = Math.min(1.8, Math.max(1, Math.min(innerWidth / 1920, innerHeight / 1080))); RAIZ.style.setProperty('--k', Math.min(2.4, OP.letra * tela).toFixed(3)); RAIZ.style.setProperty('--bt', OP.botao); for (const c of ['contraste', 'calmo', 'canhoto']) C.classList.toggle(c, !!OP[c]); };
 
 // ---------- carga: uma pá acende a cada oitavo e a cor da ilha se espalha a partir do cata-vento
-const SABIA = () => [`O Caramelo fareja fitinhas. ${fonte() === 'toque' ? 'Toque em' : 'Aperte'} ${tecla('Q')}.`, 'Onde os urubus rodam, o ar quente levanta a pipa.', 'A cada cinco fitinhas, mais fôlego.', 'Capivara gosta de quem chega devagar.', 'De jangada, em mar aberto, mordem outros peixes.', 'O capim cortado às vezes esconde búzios.', 'De noite, o farol pede companhia.']; let ts = 0, ns = Math.random() * 7 | 0;
+const SABIA = () => [`O Caramelo fareja fitinhas. ${fonte() === 'toque' ? 'Toque em' : 'Aperte'} ${tecla('Q')}.`, 'Onde os urubus rodam, o ar quente levanta a pipa.', 'A cada cinco fitinhas, mais fôlego.', 'Capivara gosta de quem chega devagar.', 'De jangada, em mar aberto, mordem outros peixes.', 'O capim cortado às vezes esconde búzios.', 'Segure o golpe, espere brilhar e solte.', 'Correndo e no ar, o golpe muda. Com cada herói, muda de novo.', 'De noite, o farol pede companhia.']; let ts = 0, ns = Math.random() * 9 | 0;
 const sabia = () => { const e = $('#sabia'), L = SABIA(); e.classList.remove('on'); setTimeout(() => { e.textContent = L[ns++ % L.length]; e.classList.add('on'); }, ns ? 420 : 0); };
 export const etapa = (t, k) => { if (!ts) { sabia(); ts = setInterval(sabia, 4200); } if (t) $('#etapa').textContent = t; $('#carga i').style.transform = `scaleX(${k})`; const F = $('#carregando'); F.style.setProperty('--p', Math.max(0, k - .1) ** 1.4); F.querySelectorAll('#rodona path').forEach((p, i) => p.classList.toggle('cheia', i < Math.floor(k * 8 + .01))); };
 export const fimCarga = () => { clearInterval(ts); $('#carregador').classList.add('foi'); const F = $('#carregando'), B = $('#botoes'); F.classList.add('vai'); B.classList.remove('espera'); for (const e of [$('.modos')]) e.classList.add('surge'); setTimeout(() => { F.remove(); $('.modos').classList.remove('surge'); }, 1100); };
@@ -48,7 +52,7 @@ export class Menus {
     D.innerHTML = `<header><h2>Heróis</h2><p>${fora ? 'Com quem você quer passear na ilha livre? Na campanha, quem conta a história é Téo.' : camp ? 'Na campanha, quem conta a história é Téo. Quem você já encontrou pode ir junto, um de cada vez.' : 'Troque de personagem quando quiser. Quem você já encontrou pode ir junto, um de cada vez.'}</p></header><ul class="herois">${IDS.map(id => {
       const g = VIAJANTES[id], sou = id === eu, vai = id === junto, sei = fora || C.conhece(id), c = C.casa[id].pos, d = fora ? 0 : Math.hypot(c.x - j.jog.pos.x, c.z - j.jog.pos.z), est = sou ? fora ? 'Escolha de agora' : 'Você' : vai ? 'Está com você' : fora ? '' : sei ? `Está ${g.onde}` : `Dizem que está ${g.onde}, a ${d < 1000 ? `${Math.round(d / 10) * 10}\u00a0m` : `${(d / 1000).toFixed(1).replace('.', ',')}\u00a0km`}`;
       const b = []; if (!sou && !camp) b.push(['jogar', `Jogar com ${g.nome}`]); if (!fora && !sou) b.push(vai ? ['fica', 'Dispensar'] : sei ? ['vem', 'Chamar'] : ['mapa', 'Marcar no mapa']);
-      return `<li class="${sou ? 'eu' : vai ? 'junto' : ''}" style="--c:${g.cor}"><figure><img src="img/herois/${id}.jpg" alt=""></figure><div><h3>${esc(g.nome)}</h3><small>${esc(g.arma)}</small><p>${esc(g.ajuda)}</p>${est ? `<p class="est">${esc(est)}</p>` : ''}<div class="bt">${b.map(([a, t]) => `<button data-h="${a}" data-id="${id}">${esc(t)}</button>`).join('')}</div></div></li>`;
+      return `<li class="${sou ? 'eu' : vai ? 'junto' : ''}" style="--c:${g.cor}"><figure><img src="img/herois/${id}.jpg" alt=""></figure><div><h3>${esc(g.nome)}</h3><small>${esc(g.arma)}</small><p>${esc(g.ajuda)}</p>${est ? `<p class="est">${esc(est)}</p>` : ''}<div class="bt">${b.map(([a, t]) => `<button data-h="${a}" data-id="${id}">${esc(t)}</button>`).join('')}</div>${golpes(id)}${!fora && E.treino?.[id] ? '<p class="tr">Treino feito</p>' : ''}</div></li>`;
     }).join('')}</ul>`;
     for (const b of D.querySelectorAll('[data-h]')) b.onclick = () => { const id = b.dataset.id, a = b.dataset.h, g = VIAJANTES[id]; this.som.toca('ui'); if (a === 'jogar') C.escolhe(id); if (fora) { this.herois(); this.cartoes(); return; } if (a === 'vem') C.chama(id); if (a === 'fica') C.dispensa(); if (a === 'mapa') { E.marca = { x: C.casa[id].pos.x, z: C.casa[id].pos.z }; this.ui.aviso(`Marca posta: ${g.onde.replace(/^n[oa]s? /, '')}`); } this.ui.fecha(); };
   }

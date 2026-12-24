@@ -96,16 +96,18 @@ export class Brisas {
   }
   trio(B, dt, t) {
     const j = this.j, J = j.jog, p = J.pos, n0 = B.on.filter(Boolean).length; B.pts.forEach((q, k) => {
-      const d = longe(q, p), pa = B.x[k].pa; B.gi[k] = amortece(B.gi[k], B.on[k] ? 22 : S(t * 1.3 + k * 2) * .5, B.on[k] ? 6 : 1.6, dt); pa.rotation.z += B.gi[k] * dt; if (!B.on[k] && Math.abs(p.y - q.y) < 2.6 && (d < 1.5 || J.golpe > .2 && d < 2.6)) { B.on[k] = 1; if (!n0) B.t = 6.5; const n = B.on.filter(Boolean).length; j.som.toca('argola', { i: n * 2 }); j.ef.solta(10, V(q.x, q.y + 1.05, q.z), { cor: CORES[k], k: 1.7, v: .8, t: .12, f: 3.4, vy: .8, esp: .4 }); if (n === 3) { B.p.set(B.c.x, B.c.y + 1.4, B.c.z); this.solta(B); } }
+      const d = longe(q, p), pa = B.x[k].pa; B.gi[k] = amortece(B.gi[k], B.on[k] ? 22 : S(t * 1.3 + k * 2) * .5, B.on[k] ? 6 : 1.6, dt); pa.rotation.z += B.gi[k] * dt; if (!B.on[k] && Math.abs(p.y - q.y) < 2.6 && (d < 1.5 || j.batidas.some(b => Math.hypot(b.x - q.x, b.z - q.z) < b.r + .45))) { B.on[k] = 1; if (!n0) B.t = 6.5; const n = B.on.filter(Boolean).length; j.som.toca('argola', { i: n * 2 }); j.ef.solta(10, V(q.x, q.y + 1.05, q.z), { cor: CORES[k], k: 1.7, v: .8, t: .12, f: 3.4, vy: .8, esp: .4 }); if (n === 3) { B.p.set(B.c.x, B.c.y + 1.4, B.c.z); this.solta(B); } }
     }); if (n0 && B.est !== 9 && (B.t -= dt) < 0) { B.on = [0, 0, 0]; if (longe(B.c, p) < 40) { j.som.toca('erro'); j.ui.aviso('Os três precisam girar ao mesmo tempo'); } }
   }
+  // cata-ventinhos que ainda dá para acertar de longe, com flecha ou faísca
+  alvos() { const A = []; for (const B of this.vivas || []) if (B.tipo === 'trio' && B.est !== 9 && !this.j.E.brisas[B.i]) B.pts.forEach((q, k) => { if (!B.on[k]) A.push({ x: q.x, y: q.y + 1.05, z: q.z, k: q }); }); return A; }
   folhas(B, dt, t, d, dc) {
     const j = this.j, J = j.jog, m = B.m, pos = k => V(B.pts[k].x, B.pts[k].y + .95, B.pts[k].z); B.x.forEach((q, k) => { q.sac = Math.max(0, (q.sac || 0) - dt * 2.2); q.scale.set(1 + S(t * 34) * .07 * q.sac, 1 + S(t * 27 + 1) * .2 * q.sac, 1 + S(t * 31 + 2) * .07 * q.sac); });
     if (B.est && dc > 16) { B.est = 0; } if (B.est === 0) { m.visible = true; B.p.copy(pos(B.esc)); if (dc < 5.4 && J.modo === 'chao') { B.est = 1; B.t = 0; B.n = 4 + (B.r() * 2 | 0); B.de = null; } }
     else if (B.est === 1) { // mergulha nas folhas e passa de monte em monte
       if ((B.t += dt) < .55) { B.p.copy(pos(B.esc)); B.p.y -= ease(B.t / .55) * .95; if (B.t + dt >= .55) { m.visible = false; this.estoura(B, B.esc, 5); } return; } m.visible = false; const T = Math.max(.36, .62 - (5 - B.n) * .05); if (B.de == null) { B.de = B.esc; B.esc = (B.esc + 1 + (B.r() * 2 | 0)) % 3; B.u = 0; } B.u += dt / T; const a = B.pts[B.de], b = B.pts[B.esc], k = clamp(B.u); if ((B.tr = (B.tr || 0) - dt) < 0) { B.tr = .018; j.ef.solta(1, V(lerp(a.x, b.x, k), lerp(a.y, b.y, k) + .35 + S(k * 3.14) * .35, lerp(a.z, b.z, k)), { cor: '#c8fff0', k: 2, v: .45, t: .15, f: .3, esp: .1 }); } B.p.set(b.x, b.y + .3, b.z);
       if (B.u >= 1) { B.x[B.esc].sac = 1; j.som.toca('capim'); B.de = null; if (--B.n <= 0) { B.est = 2; B.t = 0; } }
-    } else if (B.est === 2) { m.visible = false; if (J.golpe > .2 && J.golpe < .3) { let b = -1, bd = 1.7; B.pts.forEach((q, k) => { const e = Math.hypot(q.x - J.pos.x - S(J.dir) * .7, q.z - J.pos.z - C(J.dir) * .7); if (e < bd) { bd = e; b = k; } }); if (b >= 0) this.revira(B, b); } }
+    } else if (B.est === 2) { m.visible = false; if (j.batidas.length) { let b = -1, bd = 9; for (const g of j.batidas) if (g.l.dono) B.pts.forEach((q, k) => { const e = Math.hypot(q.x - g.x, q.z - g.z) - g.r; if (e < .75 && e < bd) { bd = e; b = k; } }); if (b >= 0) this.revira(B, b); } }
     else if (B.est === 3 && (B.t -= dt) < 0) { B.est = 1; B.t = .6; B.n = 4; B.de = null; }
   }
   estoura(B, k, n = 22) { const q = B.pts[k]; for (let i = 0; i < 4; i++) this.j.ef.solta(Math.ceil(n / 4), V(q.x, q.y + .3, q.z), { cor: FOLHA[i], v: .9, t: .1, f: 4, vy: 2.6, g: 6, a: 1, esp: .8 }); B.x[k].sac = 1; }

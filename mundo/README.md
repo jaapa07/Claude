@@ -19,6 +19,8 @@ Desde o primeiro minuto, na Vila da Barra: seis **favores** (pênaltis com a Lia
 
 Quatro viajantes acampam pela ilha: Aurora (lança), Lis (arco), Celeste (cajado) e Caio (espada). Quem já conversou com você pode ir junto, um de cada vez, e cada pessoa ajuda de um jeito. Na ilha livre também dá para jogar com qualquer uma delas, pela aba Heróis; a campanha é sempre a história de Téo.
 
+Cada herói se mexe e golpeia do seu jeito: Téo usa espada e escudo, Aurora mantém distância com a lança, Lis atira flechas, Celeste solta faíscas e chuva de estrelas, Caio saca a espada e corta depois. Cada um tem uma sequência, um golpe forte (segurar), um correndo, um no ar e uma esquiva. Não há inimigos: os **bonecos de palha** no portal da vila e perto de cada herói servem de treino, e 12 golpes seguidos com cada um valem búzios.
+
 ## Rodar
 
 Não tem build nem dependência para instalar. Como usa módulos, precisa de um servidor. Na pasta do `index.html`:
@@ -37,12 +39,12 @@ Depois abra `http://localhost:8000`. Precisa de WebGL 2.
 | Espaço | pular; no ar, abre ou fecha a pipa |
 | Shift | correr; planando, mergulhar; na jangada, esticar a vela |
 | E | conversar, usar, adiantar uma cena |
-| T ou clique | golpe de espada |
+| T ou clique | golpear; vários toques emendam a sequência; segurar e soltar dá o golpe forte; correndo e no ar o golpe é outro |
 | F | câmera (roda aproxima, E fotografa, Q vira selfie) |
 | V | pescar |
 | G | chamar a Rapadura |
 | Q | Caramelo fareja |
-| C | soltar da parede ou da pipa, guardar a vara ou a câmera |
+| C | rolar no chão, soltar da parede ou da pipa, guardar a vara ou a câmera |
 | M, Esc, H | mapa, pausa, esconder a tela |
 
 Também aceita toque e controle; a lista completa está em Pausa, Controles. Em Ajustes dá para mudar o tamanho da letra, o contraste, o balanço da câmera e os botões de toque.
@@ -65,6 +67,9 @@ Também aceita toque e controle; a lista completa está em Pausa, Controles. Em 
 | `js/lugares.js`, `js/gera.js` | regiões, lugares, estradas, relevo, vegetação (sempre a mesma ilha) |
 | `js/jogador.js` | movimento e câmera |
 | `js/cavaleiro.js` | o protagonista: capa, espada, escudo, brilho do metal |
+| `js/golpes.js`, `js/golpes-dados.js` | os golpes: sequência, mira, impacto e tiros; e as poses e os tempos de cada um |
+| `js/corpo.js`, `js/jeitos.js` | mãos e pés que alcançam o ponto pedido; o jeito de parar, andar, correr e frear de cada herói |
+| `js/marcas.js`, `js/treino.js` | rastros, anéis, flechas e faíscas; os bonecos de palha |
 | `js/vizinhanca.js` | os seis favores da vila: brincadeiras, roupas e páginas |
 | `js/brisas.js` | as 30 brisas perdidas, os quatro desafios e os poderes |
 | `js/herois.js`, `js/herois/` | Aurora, Lis, Celeste e Caio: corpo, arma, capa e cabelo |
