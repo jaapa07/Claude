@@ -15,6 +15,8 @@ Cada modo tem o seu salvamento.
 
 Correr, escalar, nadar e planar com a pipa; velejar de jangada; montar a Rapadura, uma capivara gigante; pescar 15 peixes; fotografar 16 bichos e 10 cartões-postais; achar 6 tesouros com mapa; voar 4 provas de pipa com medalha; juntar búzios (o capim cortado com a espada às vezes esconde alguns) e gastar na vendinha da Dora; achar 50 fitinhas.
 
+Quatro viajantes acampam pela ilha: Aurora (lança), Lis (arco), Celeste (cajado) e Caio (espada). Quem já conversou com você pode ir junto, um de cada vez, e cada pessoa ajuda de um jeito. Na ilha livre também dá para jogar com qualquer uma delas, pela aba Heróis; a campanha é sempre a história de Téo.
+
 ## Rodar
 
 Não tem build nem dependência para instalar. Como usa módulos, precisa de um servidor. Na pasta do `index.html`:
@@ -55,6 +57,8 @@ Também aceita toque e controle.
 | `js/lugares.js`, `js/gera.js` | regiões, lugares, estradas, relevo, vegetação (sempre a mesma ilha) |
 | `js/jogador.js` | movimento e câmera |
 | `js/cavaleiro.js` | o protagonista: capa, espada, escudo, brilho do metal |
+| `js/herois.js`, `js/herois/` | Aurora, Lis, Celeste e Caio: corpo, arma, capa e cabelo |
+| `js/viajantes.js`, `js/companhia.js` | onde cada herói fica, o que diz, em que ajuda, como acompanha e a troca de personagem |
 | `js/obras.js`, `js/arvores.js` | construções e plantas |
 | `js/casas.js` | as casas dos bichos, o portal e o jardim da vila |
 | `js/gente.js` | a animação de quem anda sobre duas pernas, o elenco e o Caramelo |
@@ -63,6 +67,8 @@ Também aceita toque e controle.
 | `js/som.js` | música e efeitos, gerados na hora |
 
 `js/cavaleiro-malha.js` é gerado: é o modelo `knight_warrior_3d_model.glb` limpo, com ossos e pesos calculados à parte, porque o original veio parado e em uma peça só.
+
+`js/herois/` e `img/herois/` também são gerados, por `ferramentas/herois/liga.py`, a partir de quatro modelos `.glb` que vieram parados. O arquivo `cfg.py` diz onde ficam as juntas, a arma e a capa de cada um. Cada herói só é baixado quando aparece ou quando alguém escolhe jogar com ele.
 
 `js/moradores/` e `img/moradores/` também são gerados: `ferramentas/escultor.py` e `ferramentas/moradores.py` esculpem cada animal, calculam a malha e pintam as texturas. Só são necessárias para mudar um personagem.
 

@@ -17,6 +17,6 @@ export const VIAJANTES = {
     papo: ['O capim daqui luta bem. Eu respeito.', 'Meu mestre dizia: a melhor espada é a que fica na bainha. Ele nunca viu este matagal.', 'Se eu cair no rio, foi treino.'], vem: 'Fechado. Eu corto do lado de cá, você do lado de lá.', fica: 'Volto para a ponte. Ela sente a minha falta.' },
 };
 export const IDS = Object.keys(VIAJANTES);
-const TRATO = [[/\bcavaleiro\b/g, 'cavaleira'], [/\bCavaleiro\b/g, 'Cavaleira'], [/, rapaz\b/g, ', moça'], [/, menino\b/g, ', menina'], [/\bum cavaleira\b/g, 'uma cavaleira'], [/\bo cavaleira\b/g, 'a cavaleira']];
+const TRATO = [[/\bcavaleiro\b/g, 'cavaleira'], [/\bCavaleiro\b/g, 'Cavaleira'], [/, rapaz\b/g, ', moça'], [/, menino\b/g, ', menina'], [/\bmeu filho\b/g, 'minha filha'], [/\bvocê é teimoso\b/g, 'você é teimosa'], [/\bum cavaleira\b/g, 'uma cavaleira'], [/\bo cavaleira\b/g, 'a cavaleira']];
 // o que um vizinho diria para `eu` no lugar de Téo
 export function trata(eu, txt) { if (eu === 'teo' || typeof txt !== 'string') return txt; const g = VIAJANTES[eu]; txt = txt.replace(/\bTéo\b/g, g.nome).replace(/Téo/g, g.nome); if (g.fem) for (const [a, b] of TRATO) txt = txt.replace(a, b); return txt; }
