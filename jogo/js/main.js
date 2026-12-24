@@ -13,7 +13,8 @@ import { MISSOES, daPessoa, aceita, abertas, completas, papo, cond, CHARADAS } f
 import { CONVERSAS } from './falas.js';
 import { personArt, tela } from './chars.js';
 import * as snd from './audio.js';
-import { need, abas, aba, loja, vitoria, icone, hora, vencidos, pagaCacas, metade } from './menus.js';
+import { need, abas, aba, loja, vitoria, icone, hora, vencidos, pagaCacas, metade, TITULO, abasLoja, novidades, notas } from './menus.js';
+import { toast, objetivo as mostraObjetivo, grupoFerido, convite, chama, cartela, emblema, navega } from './hud.js';
 import { DIF } from './battle.js';
 import { EQ, ESPACOS, peca, ganha, veste, tira, otimiza, converte, PREMIOS, efeito, usaRef, custoRef, nomeDe } from './equipo.js';
 import { ENFEITES } from './pecas-folha.js';
@@ -22,6 +23,7 @@ import { temFera, corpoFera } from './feras.js';
 import { SECRETAS, FEITO, cumpriu, estrelas, estreita, ELEM, par } from './combate.js';
 import { ING, REC, DISFARCE, FALA_CHEF, colhe, cozinha, panela, textoPrato } from './cozinha.js';
 import { confere, nomeTitulo } from './titulos.js';
+import { elenco, rola } from './creditos.js';
 import * as cofre from './cofre.js';
 import { Palco } from './palco.js';
 import { Perigo, DICA } from './perigos.js';
@@ -40,7 +42,7 @@ const inp = { x: 0, y: 0, hit: k => { const v = hits[k] > 0; hits[k] = 0; return
 const press = k => { held.add(k); hits[k] = 3; };
 addEventListener('keydown', e => { const k = KEYS[e.code]; if (!k || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.tagName === 'TEXTAREA') return; if (!$('panel').hidden || mode === 'title') { panelKey(e, k); return; } e.preventDefault(); if (!e.repeat) press(k); });
 addEventListener('keyup', e => held.delete(KEYS[e.code])); addEventListener('blur', () => held.clear());
-function panelKey(e, k) { const root = $('panel').hidden ? $('title') : $('panel'), b = [...root.querySelectorAll('button:not(:disabled)')], i = b.indexOf(document.activeElement); if ('lrud'.includes(k)) { e.preventDefault(); b[(i + (k === 'd' || k === 'r' ? 1 : -1) + b.length) % b.length]?.focus(); } else if (k === 'm' && !$('panel').hidden) { e.preventDefault(); closer?.(); } else if (k === 'a' && e.code !== 'Enter' && i >= 0) { e.preventDefault(); b[i].click(); } }
+function panelKey(e, k) { const root = $('panel').hidden ? $('title') : $('panel'); if ('lrud'.includes(k)) { e.preventDefault(); navega(root, k); } else if (k === 'm' && !$('panel').hidden) { e.preventDefault(); closer?.(); } else if (k === 'a' && e.code !== 'Enter' && root.contains(document.activeElement)) { e.preventDefault(); document.activeElement.click(); } }
 for (const b of document.querySelectorAll('#pad button,#furia')) { b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); press(b.dataset.k); }); for (const n of ['pointerup', 'pointercancel']) b.addEventListener(n, () => held.delete(b.dataset.k)); }
 { const s = $('stick'), n = s.firstElementChild, mv = e => { const r = s.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = -((e.clientY - r.top) / r.height * 2 - 1); const l = Math.max(1, Math.hypot(x, y)); stick.x = x / l; stick.y = y / l; n.style.transform = `translate(${stick.x * 34}px,${-stick.y * 34}px)`; }, up = () => { stick.x = stick.y = 0; n.style.transform = ''; }; s.addEventListener('pointerdown', e => { e.preventDefault(); s.setPointerCapture(e.pointerId); mv(e); }); s.addEventListener('pointermove', e => { if (s.hasPointerCapture(e.pointerId)) mv(e); }); s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up); }
 $('view').addEventListener('pointerdown', () => { if (mode === 'talk') press('a'); });
@@ -72,8 +74,8 @@ $('pular').onclick = () => { $('pular').blur(); if (mode === 'talk') pular(); };
 function fere(p, dx, dz) { if (hero.dor > clock) return; hero.dor = clock + 1.3; for (const k of team()) { const q = S.party[k]; q.hp = Math.max(1, Math.round(q.hp - stats(k, q.lv, q).hp * p * [.6, 1, 1.3, 1.6][S.dif])); } snd.sfx('hit'); clarao('#ff3a2a', .4); palco.salta(hero); const l = Math.hypot(dx, dz) || 1; for (let i = 0; i < 6; i++) field.move(hero, dx / l * .1, dz / l * .1); vidas(); }
 function curaMapa(hp, tp) { for (const k of team()) { const p = S.party[k], s = stats(k, p.lv, p); p.hp = Math.min(s.hp, Math.round(p.hp + s.hp * hp)); p.tp = Math.min(s.tp, Math.round(p.tp + s.tp * tp)); } snd.sfx('ok'); vidas(); }
 /** HP do grupo enquanto anda; some quando todos estão bem */
-function vidas() { const v = $('vidas'), t = team().map(k => { const p = S.party[k]; return [k, p.hp / stats(k, p.lv, p).hp]; }), pior = Math.min(...t.map(q => q[1])); v.hidden = mode === 'title' || !!battle || pior > .97; if (v.hidden) return; v.innerHTML = t.map(([k, h]) => `<span class="${h < .35 ? 'mal' : ''}"><small>${NAMES[k]}</small><i style="--h:${Math.round(h * 100)}%"></i></span>`).join('') + '<b>Cozinhar</b>'; }
-$('vidas').onclick = () => { if (mode === 'field' && !busy) menu('cozinha'); };
+function vidas() { const v = $('vidas'), t = team().map(k => { const p = S.party[k]; return [k, p.hp / stats(k, p.lv, p).hp]; }), pior = Math.min(...t.map(q => q[1])); v.hidden = mode === 'title' || !!battle || pior > .97; if (!v.hidden) grupoFerido(t); }
+$('vidas').onclick = () => { if (mode === 'field' && !busy) menu('cozinha'); }; $('goal').onclick = () => { if (mode === 'field' && !busy) { $('goal').blur(); menu('missoes'); } };
 const bandoDaqui = () => field.def.bando || Object.keys(BANDOS).find(b => field.def.objs?.some(([m]) => m.bando === b)) || 'ruina';
 const novoPerigo = () => { $('breu').hidden = true; const p = new Perigo(field, { hero: () => hero, fere, cura: curaMapa, toast, sfx: n => snd.sfx(n), vivo: q => q === perigo && !!hero, luta: () => fight({ ...sorteia(bandoDaqui()), nv: field.def.nv }), breu: v => { if (battle || !hero) return; const b = $('breu'), [x, y] = project(new THREE.Vector3(hero.x, hero.y + .7, hero.z), iso); b.hidden = false; b.style.setProperty('--x', x + 'px'); b.style.setProperty('--y', y + 'px'); b.style.setProperty('--r', v * Math.max(vw, vh * .8) + 'px'); } }); return p; };
 
@@ -106,7 +108,7 @@ function recruit(who) { setTimeout(titulosNovos, 2800); const p = S.party[who], 
 function setLead(who) { S.lead = who; const at = [hero.x, hero.z]; for (const e of [hero, ...mates]) { field.scene.remove(e.spr); field.ents.splice(field.ents.indexOf(e), 1); } spawn(at); save(); }
 function hideGone() { for (const o of [...field.objs]) if (o.until && S.flags[o.until]) { field.objs.splice(field.objs.indexOf(o), 1); field.scene.remove(o.ent.spr); field.ents.splice(field.ents.indexOf(o.ent), 1); field.colliders.splice(field.colliders.indexOf(o.ent), 1); } }
 function save() { S.x = hero.x; S.z = hero.z; cofre.grava(S); }
-function hudField() { $('goal').textContent = objetivo(); $('goal').hidden = mode === 'talk'; }
+function hudField() { mostraObjetivo(S, objetivo()); $('goal').hidden = mode === 'talk'; chama(Object.keys(novidades(S, team())).length); }
 const objetivo = () => { const e = objetivoDe(S); if (e) return e; const n = abertas(S).length; return n ? `História concluída. Missões em aberto: ${n}` : 'História concluída. Explore à vontade'; };
 let nearObj = null, puzzle = null;
 function stepField(dt) {
@@ -137,7 +139,7 @@ const conjunto = o => { if (o.conj.every(k => S.flags[k])) abre(o.abre); else { 
 /** o que cada cena da campanha pode fazer no jogo */
 const contexto = () => ({ S, F: S.flags, fala: talk, marca: f => { S.flags[f] = 1; snd.sfx('win'); hideGone(); extras(); save(); capitulo(f); hudField(); sinais(); setTimeout(titulosNovos, 3200); }, pergunta: ask, loja: (n, f, t, r) => shop(n, f, t, r), barco, vai: (m, at) => enter(m, at), torre: farolSemFim, pista: achou, luta: e => fight(e), papo: async id => { const p = papo(S, id); if (p) await say(...p); } });
 /** cartela de capítulo novo */
-function capitulo(f) { const a = ETAPAS.find(e => e.f === f), e = etapa(S.flags); if (!a || !e || e.c === a.c) return; const c = $('cap'); c.innerHTML = `<small>Capítulo ${e.c}</small>${CAPITULOS[e.c - 1]}`; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show'); snd.sfx('capitulo'); }
+function capitulo(f) { const a = ETAPAS.find(e => e.f === f), e = etapa(S.flags); if (!a || !e || e.c === a.c) return; cartela(e.c); snd.sfx('capitulo'); }
 async function barco() { const P = PORTOS.filter(([m, , f]) => S.flags[f] && MAPS[m].mundo !== field.def.mundo); const i = await ask('Para onde navegar?', 'O barco está pronto.', [...P.map(p => `${p[1]}: ${MAPS[p[0] === 'vila' && S.flags.ninguem2 && !S.flags.relume ? 'vidro' : p[0]].name}`), 'Ficar aqui']); if (P[i]) { snd.sfx('enter'); await enter(P[i][0], MAPS[P[i][0]].entry); } }
 /** cuida das missões desta pessoa; devolve true se houve conversa */
 async function missao(id) {
@@ -154,7 +156,7 @@ function achou(id) { if (S.flags[id]) return; S.flags[id] = 1; const c = CASOS[A
 function recolhe(o) { const i = field.objs.indexOf(o); if (i >= 0) field.objs.splice(i, 1); const c = field.colliders.indexOf(o); if (c >= 0) field.colliders.splice(c, 1); field.brilho(o.x, o.y + .5, o.z, '#ffe9a8', 1.6); field.scene.remove(...[o.mesh, o.brilho].filter(Boolean)); if (nearObj === o) nearObj = null; }
 /** a conclusão de um caso, escolhida no caderno */
 async function deduz(k) {
-  const c = CASOS[k]; back(); const o = c.ops.map((x, i) => [x, i]).sort(() => Math.random() - .5), r = await ask(c.nome, c.pergunta, [...o.map(x => x[0]), 'Pensar mais um pouco']); if (r >= o.length) return;
+  const c = CASOS[k]; back(); const o = c.ops.map((x, i) => [x, i]).sort(() => Math.random() - .5), r = await ask(c.nome, c.pergunta, [...o.map(x => x[0]), 'Pensar mais um pouco'], notas(S, k)); if (r >= o.length) return;
   if (o[r][1]) { snd.sfx('no'); return talk('prato_no'); } S.flags['m_' + k] = 1; snd.sfx('win'); save(); if (!c.quem) return conclui(k);
   const pipa = k === 'velho' && S.flags.relume; toast(pipa ? 'É isso! Volte ao banco dele, em Porto Caco' : `É isso! Agora conte para ${k === 'nomes' ? 'Dona Merit, em Mênfis' : k === 'terceira' ? 'Dona Berê, na vila' : 'ele, em Porto Caco'}`); sinais();
 }
@@ -167,7 +169,7 @@ async function encontra(o) {
 }
 /** conversas do grupo pelo caminho */
 const novaConversa = () => CONVERSAS.findIndex((c, i) => !S.skits[i] && cond(S, c.se));
-function botaoPapo() { const i = hero ? novaConversa() : -1; $('papo').hidden = i < 0; if (i >= 0) $('papo').lastElementChild.textContent = CONVERSAS[i].titulo; }
+function botaoPapo() { const i = hero ? novaConversa() : -1; convite(CONVERSAS[i]); }
 async function conversa(i = novaConversa()) { if (i < 0 || busy) return; S.skits[i] = 1; hero.moving = false; snd.cena('conversa'); await say(CONVERSAS[i].L, CONVERSAS[i].C); snd.cena(); save(); botaoPapo(); }
 $('papo').onclick = () => { if (mode === 'field') conversa(); };
 /** sequência de runas: o pedestal mostra, o grupo repete */
@@ -211,7 +213,7 @@ async function agir(o) {
 
 const HEART = [['“Você já teve vontade de desistir?”', ['Nunca, nem uma vez', 'Já, e continuei mesmo assim'], 1], ['“A Chama pertence a você?”', ['Não. Ela é de quem precisa de luz', 'Sim. Quem acha é dono'], 0], ['“Por que você luta?”', ['Para ficar famoso', 'Porque todos dizem que eu devo', 'Para o farol voltar a brilhar na minha vila'], 2]];
 function unlock(f) { S.flags[f] = 1; field.openGate(f); snd.sfx('boom'); save(); hudField(); }
-const ask = (title, text, opts) => new Promise(ok => { mode = 'menu'; panel(title, `<p class="q">${text}</p>`, opts.map((t, i) => [t, () => { shut(); mode = 'field'; ok(i); }]), null); });
+const ask = (title, text, opts, mais = '') => new Promise(ok => { mode = 'menu'; panel(title, `<p class="q">${text}</p>${mais}`, opts.map((t, i) => [t, () => { shut(); mode = 'field'; ok(i); }]), null); });
 
 // ---------- diálogo ----------
 let line = null; const WHO = { hrym: 'jotun', sineiro: 'sineiro', mascara: 'mascara', reflexo: ['reflexo', 'reflexo1'], garm: 'garm', ninguem: ['ninguem1', 'ninguem2', 'ninguem3'], mar: 'mar', fenrirzinho: 'filhote', apofis: 'apofis', gata: 'gata', ra: ['ra', 'ramenino'] };
@@ -221,9 +223,7 @@ const HUMOR = { n: 'neutro', f: 'feliz', b: 'bravo', t: 'triste', s: 'susto' };
 function cara(L, fala) { const p = clock % 3.4 < .14, k = [L.who, L.humor, fala, p].join(); if (!temCara(L.who) || k === L.cara) return; L.cara = k; $('face').replaceChildren(portrait(L.who, L.humor, fala, p)); }
 async function say(lines, clima = '', nome = '') { mode = 'talk'; palco.abre(nome, lines.length); $('goal').hidden = true; for (const m of [hero, ...mates]) m.moving = false; for (const k in hits) hits[k] = 0; for (const [i, [who, text]] of lines.entries()) { if (palco.roteiro?.[i]) $('bubble').hidden = true; await palco.fala(i, who, clima[i]); if (palco.pula) break; await new Promise(done => { line = { who, text, n: 0, done, humor: HUMOR[clima[i]] || 'neutro' }; const b = $('bubble'); b.hidden = false; b.classList.toggle('note', who === 'aviso'); $('who').textContent = NAMES[who]; $('face').replaceChildren(); b.classList.toggle('busto', temCara(who)); cara(line, false); $('who').hidden = !NAMES[who]; $('said').textContent = text; $('said').setAttribute('aria-label', text); }); if (palco.pula) break; } $('bubble').hidden = true; line = null; await palco.fecha(); trail = []; mode = 'field'; hudField(); vidas(); }
 function stepTalk(dt) { if (inp.hit('m')) return pular(); const L = line; if (!L) return; const o = L.n | 0; L.n += dt * 48; if ((L.n | 0) > o && L.n < L.text.length) snd.fala(L.who, L.text, L.n | 0, L.humor); $('said').innerHTML = ''; $('said').append(L.text.slice(0, L.n | 0)); const g = document.createElement('i'); g.textContent = L.text.slice(L.n | 0); $('said').append(g); $('more').hidden = L.n < L.text.length; cara(L, L.n < L.text.length && (L.n / 5 | 0) % 2 === 0); if (inp.hit('a') || inp.hit('j')) { if (L.n < L.text.length) L.n = L.text.length; else { snd.sfx('ok'); line = null; L.done(); } } }
-function placeBubble(cam) { const L = line; if (!L) return; const b = $('bubble'), e = falante(L.who); VIDA.quem = e; VIDA.fala = L.n < L.text.length; let x = vw / 2, y = vh * .3; if (e) [x, y] = project(new THREE.Vector3(e.x, e.y + (e.kind === 'mon' && e.spr ? Math.max(1, e.spr.geometry.attributes.position.getY(0)) : 2.15 * field.porte), e.z), cam); const w = b.offsetWidth, h = b.offsetHeight, X = Math.max(10, Math.min(vw - w - 10, x - w / 2)), Y = Math.max(54, Math.min(vh - h - 20, y - h - 14)); b.style.transform = `translate(${X}px,${Y}px)`; b.style.setProperty('--tip', Math.max(24, Math.min(w - 24, x - X)) + 'px'); }
-let tt, tz = 0; const filaT = []; /** um aviso de cada vez: o seguinte espera o anterior ser lido */
-function toast(s) { if (performance.now() < tz) { if (!filaT.includes(s) && filaT.length < 4) filaT.push(s); return; } const t = $('toast'); t.textContent = s; t.classList.add('on'); tz = performance.now() + 1500; clearTimeout(tt); tt = setTimeout(() => { tz = 0; if (filaT.length) toast(filaT.shift()); else t.classList.remove('on'); }, filaT.length ? 1600 : 2600); }
+function placeBubble(cam) { const L = line; if (!L) return; const b = $('bubble'), e = falante(L.who); VIDA.quem = e; VIDA.fala = L.n < L.text.length; let x = vw / 2, y = vh * .3; if (e) [x, y] = project(new THREE.Vector3(e.x, e.y + (e.kind === 'mon' && e.spr ? Math.max(1, e.spr.geometry.attributes.position.getY(0)) : 2.15 * field.porte), e.z), cam); const w = b.offsetWidth, h = b.offsetHeight, X = Math.max(10, Math.min(vw - w - 10, x - w / 2)), Y = Math.max(vh < 480 ? 32 : vw < 560 ? 56 : 74, Math.min(vh - h - 20, y - h - 14)); b.style.transform = `translate(${X}px,${Y}px)`; b.style.setProperty('--tip', Math.max(24, Math.min(w - 24, x - X)) + 'px'); }
 
 // ---------- batalha ----------
 const chip = (u, sabe) => sabe[u.id] && u.F.fraco ? `<em class="elem" style="--c:${ELEM[u.F.fraco][1]}">fraco: ${ELEM[u.F.fraco][0]}</em>` : '<em class="elem nada">fraco: ?</em>';
@@ -271,14 +271,14 @@ async function depois(g) {
   if (D.para) await enter(D.para, MAPS[D.para].entry); else if (D.sai) await sair();
 }
 /** o primeiro fim é de mentira: ainda há um prato sobrando na mesa */
-const creditos = n => new Promise(ok => { mode = 'menu'; const c = completas(S).length, t = Object.keys(MISSOES).length, sai = () => { back(); ok(); }; panel('Maré de Vidro', `<p class="q">Fim${n > 1 ? '. Agora sim' : ''}</p><p>${n > 1 ? 'O farol gira. A maré sobe e desce. Na mesa de Dona Berê, o quarto prato tem dona, e a sopa tem limão demais.' : 'O farol gira. A maré sobe e desce. Em algum lugar no fundo, o Mar de Antes está aprendendo a fazer ondas.'}</p><div class="faixa"><span><small>Tempo</small><b>${hora(S.time)}</b></span><span><small>Nível</small><b>${S.party.teo.lv}</b></span><span><small>Missões</small><b>${c}/${t}</b></span>${n > 1 ? `<span><small>Mistérios</small><b>${Object.keys(CASOS).filter(k => resolvido(S, k)).length}/6</b></span>` : ''}</div><p>${n > 1 ? 'Obrigado por jogar. O mundo continua aberto: há missões, mistérios, caçadas e grandes adversários esperando.' : 'Dona Berê está chamando para a mesa.'}</p>`, [[n > 1 ? 'Continuar explorando' : 'Sentar à mesa', sai]], sai); });
+const creditos = async n => { mode = 'menu'; await rola(elenco(S, n, [['Tempo de jogo', hora(S.time)], ['Nível de Téo', S.party.teo.lv], ['Missões', completas(S).length + ' de ' + Object.keys(MISSOES).length], ['Mistérios', Object.keys(CASOS).filter(k => resolvido(S, k)).length + ' de 6'], ['Criaturas', Object.keys(MONS).filter(id => S.vistos[id]).length + ' de ' + Object.keys(MONS).length]]), enfeita); await ask('Maré de Vidro', n > 1 ? 'O mundo continua aberto: há missões, mistérios, caçadas e grandes adversários esperando.' : 'Dona Berê está chamando para a mesa.', [n > 1 ? 'Continuar explorando' : 'Sentar à mesa']); };
 const autoBtn = () => { const b = $('autob'); b.setAttribute('aria-pressed', !!S.auto); b.textContent = S.auto ? 'Automático' : 'Manual'; };
 $('autob').onclick = () => { S.auto = S.auto ? 0 : 1; if (battle) battle.auto = S.auto; autoBtn(); $('autob').blur(); save(); };
 
 // ---------- painéis ----------
 let closer = null; for (const k in ENFEITES) document.documentElement.style.setProperty('--e-' + k, `url(${ENFEITES[k]})`);
-function panel(title, html, acts = [], onClose, tabs = '', op = {}) { const p = $('panel'); p.hidden = false; p.classList.toggle('grande', !!tabs || !!op.loja); p.classList.toggle('loja', !!op.loja); $('psub').textContent = op.fala || ''; $('emblema').className = op.loja ? 'bolsa' : ''; $('ptabs').innerHTML = tabs; $('ptabs').hidden = !tabs; $('ptitle').textContent = title; $('pbody').innerHTML = html; enfeita($('pbody')); const a = $('pacts'); a.replaceChildren(...acts.map(([t, f, off]) => { const b = document.createElement('button'); b.textContent = t; b.disabled = !!off; b.onclick = () => { snd.sfx('ok'); f(); }; return b; })); closer = onClose; $('close').hidden = !onClose; if (!tabs && !op.loja) (a.firstChild || $('close')).focus({ preventScroll: true }); held.clear(); }
-function shut() { $('panel').hidden = true; for (const k in hits) hits[k] = 0; closer = null; document.activeElement?.blur(); }
+function panel(title, html, acts = [], onClose, tabs = '', op = {}) { const p = $('panel'); p.hidden = false; p.classList.toggle('grande', !!tabs || !!op.loja); p.classList.toggle('loja', !!op.loja); document.body.classList.add('aberto'); $('psub').textContent = op.fala || ''; emblema(title, op); $('ptabs').innerHTML = tabs; $('ptabs').hidden = !tabs; $('ptitle').textContent = title; $('pbody').innerHTML = html; enfeita($('pbody')); const a = $('pacts'); a.replaceChildren(...acts.map(([t, f, off]) => { const b = document.createElement('button'); b.textContent = t; b.disabled = !!off; b.onclick = () => { snd.sfx('ok'); f(); }; return b; })); closer = onClose; $('close').hidden = !onClose; if (!tabs && !op.loja) (a.firstChild || $('close')).focus({ preventScroll: true }); held.clear(); }
+function shut() { $('panel').hidden = true; document.body.classList.remove('aberto'); for (const k in hits) hits[k] = 0; closer = null; document.activeElement?.blur(); }
 $('close').onclick = () => closer?.();
 let aoFechar = null; const back = () => { shut(); mode = battle ? 'battle' : 'field'; if (aoFechar && !battle) { const f = aoFechar; aoFechar = null; f(); } };
 const MINI = {};
@@ -296,10 +296,10 @@ function menu(a) {
   if (mode !== 'menu') tela0.vaga = null;
   mode = 'menu'; agora = 'menu'; if (typeof a === 'string') tela0.aba = a; if (battle && !['luta', 'itens', 'golpes', 'opcoes'].includes(tela0.aba)) tela0.aba = 'luta'; const t = team(); if (!t.includes(tela0.quem)) tela0.quem = battle ? battle.hero.id : S.lead;
   const c = { S, tit: tela0.tit, batalha: battle, team: t, aba: tela0.aba, quem: tela0.quem, fera: tela0.fera, vaga: tela0.vaga, luta: !!battle, itens: battle ? battle.items : S.items, serve, som: !snd.muted, touch };
-  panel(battle ? 'Pausa' : 'Menu', aba(c), battle ? [['Voltar à luta', back], ...(!battle.over && (!battle.boss || battle.fuga) ? [['Fugir', () => { battle.flee(); back(); }]] : [])] : [], back, abas(c));
+  panel(TITULO[c.aba][0], aba(c), battle ? [['Voltar à luta', back], ...(!battle.over && (!battle.boss || battle.fuga) ? [['Fugir', () => { battle.flee(); back(); }]] : [])] : [], back, abas(c), { fala: battle ? 'A luta espera por vocês' : TITULO[c.aba][1], icone: c.aba });
 }
 let venda = null; function shop(nome, fala, teto, ref = 0) { venda = { nome, fala, teto, ref, sec: 'itens' }; verLoja(); }
-function verLoja() { mode = 'menu'; agora = 'loja'; const f = ['arma', 'veste', 'escudo'].includes(venda.sec) && venda.teto < 999; panel(f ? 'Barraca do Ferreiro' : venda.nome, loja({ S, team: team(), ...venda }), [], back, '', { fala: venda.fala, loja: 1 }); }
+function verLoja() { mode = 'menu'; agora = 'loja'; const f = ['arma', 'veste', 'escudo'].includes(venda.sec) && venda.teto < 999; panel(f ? 'Barraca do Ferreiro' : venda.nome, loja({ S, team: team(), ...venda }), [], back, abasLoja(venda), { fala: venda.fala, loja: 1, arte: venda.sec === 'forjar' ? 'bigorna' : 'bolsa' }); }
 /** HP e TP não passam do máximo depois de trocar de peça */
 function ajusta() { for (const k of team()) { const p = S.party[k], s = stats(k, p.lv, p); p.hp = Math.min(p.hp, s.hp); p.tp = Math.min(p.tp, s.tp); } }
 const caixa = () => { const y = $('pbody').scrollTop; snd.sfx('chest'); save(); verLoja(); $('pbody').scrollTop = y; };
@@ -317,7 +317,7 @@ const AC = {
   forjar(v) { const n = S.ref[v] || 0, c = custoRef(n); if (S.gold < c.ouro || S.vidro < c.vidro) return; S.gold -= c.ouro; S.vidro -= c.vidro; S.ref[v] = n + 1; caixa(); toast(`${nomeDe(v)}: ${efeito(EQ[v])}`); }, alt(v) { const [k, d, n] = v.split(':'); (S.party[k].alt ||= {})[d] = +n; save(); const y = $('pbody').scrollTop; menu(); $('pbody').scrollTop = y; }, papo(v) { back(); conversa(+v); }, auto(v) { S.auto = +v; if (battle) battle.auto = S.auto; autoBtn(); save(); menu(); },
   vaga(v) { tela0.vaga = v; menu(); $('pbody').scrollTop = 0; }, por(v) { const [k, , id] = v.split(':'); veste(S, k, id); tela0.vaga = null; ajusta(); snd.sfx('equipa'); save(); menu(); }, tirar(v) { const [k, t] = v.split(':'); tira(S, k, t); ajusta(); save(); menu(); }, otimo() { otimiza(S, team()); ajusta(); snd.sfx('equipa'); save(); menu(); toast('Todos com o melhor da bolsa'); },
 };
-$('panel').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const { a, v } = b.dataset; if (['aba', 'quem', 'fera', 'sec', 'vaga', 'tit', 'panela', 'salvos', 'codigo', 'dif', 'som', 'lider', 'testar'].includes(a)) snd.sfx('ok'); AC[a](v); if (!$('panel').hidden) [...$('panel').querySelectorAll('[data-a]')].find(q => q.dataset.a === a && q.dataset.v === v && !q.disabled)?.focus({ preventScroll: true }); });
+$('panel').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const { a, v } = b.dataset; if (['aba', 'quem', 'fera', 'sec', 'vaga', 'tit', 'panela', 'salvos', 'codigo', 'dif', 'som', 'lider', 'testar', 'alt', 'auto', 'tirar'].includes(a)) snd.sfx('ok'); AC[a](v); if (!$('panel').hidden) [...$('panel').querySelectorAll('[data-a]')].find(q => q.dataset.a === a && q.dataset.v === v && !q.disabled)?.focus({ preventScroll: true }); });
 async function irTitulo() { shut(); mode = 'cut'; await fade(true); wipe(field.scene); hero = null; mates = []; S = { ...S, flags: { ...S.flags, fim: 1 } }; field = new Field('mundo', S); yaw = 0; document.body.classList.remove('playing'); $('goal').hidden = $('mini').hidden = dirMsg.hidden = true; snd.play(null); botoesTitulo(); $('title').hidden = false; mode = 'title'; await fade(false); }
 /** resumo do jogo salvo na tela de título */
 const resumo = d => `${NAMES[d.lead || 'teo']}, nível ${d.party[d.lead || 'teo'].lv}, em ${MAPS[d.map].name}, ${hora(d.time || 0)} de jogo${d.ciclo ? `, ${d.ciclo + 1}ª maré` : ''}`;
