@@ -62,7 +62,7 @@ m|Em doze vezes. Sem juros. E adivinha o que chegou pelo *correio.:yellow*
 f|E você? Paga no dia ou no último *minuto?:red* Comenta aí!''',
 'sogra':'''f|E se não existisse *sogra?:yellow*|.35
 m|Primeira coisa: metade das piadas do Brasil ia acabar. O tio do churrasco ia ficar em *silêncio.:red*
-f|E os *genros?:blue*
+f|E os *genros,:blue* hein?
 m|Iam fazer festa. Com bolo, balão e *discurso.:yellow* Por três dias.
 f|E *depois?:blue*
 m|Depois chegava o domingo. Meio-dia. E ninguém tinha feito a *lasanha.:red*
@@ -72,7 +72,7 @@ f|E os *palpites?:pink*
 m|O bebê espirrava, e ninguém dizia: eu avisei, faltou a *meia.:yellow*
 f|E quem ia defender a *nora?:pink*
 m|Ninguém. Sogra é a única pessoa que briga com o próprio filho pra defender *você.:green*
-f|E os *netos?:blue*
+f|E os *netinhos?:blue*
 m|Iam pedir doce antes do almoço, e ouvir uma palavra que a vovó nunca disse: *não.:red*
 f|Então a sogra faz *falta?:pink*
 m|Faz. O genro ia ser o primeiro a chorar. Abraçado no pote de sorvete. *Vazio.:blue*

@@ -25,9 +25,9 @@
   },
   {
    "v": "f",
-   "text": "E os genros?",
+   "text": "E os genros, hein?",
    "key": {
-    "genros?": "blue"
+    "genros,": "blue"
    }
   },
   {
@@ -95,9 +95,9 @@
   },
   {
    "v": "f",
-   "text": "E os netos?",
+   "text": "E os netinhos?",
    "key": {
-    "netos?": "blue"
+    "netinhos?": "blue"
    }
   },
   {
