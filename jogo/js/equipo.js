@@ -47,7 +47,7 @@ export const ESPACOS = { arma: 'Arma', veste: 'Veste', escudo: 'Escudo' };
 export function bonus(p) { const o = { atk: 0, def: 0, hp: 0, tp: 0 }; for (const t in ESPACOS) { const e = EQ[p?.[t]]; if (e) for (const k in o) o[k] += val(e, k); } return o; }
 /** reforços feitos na forja (S.ref): cada ponto soma um quarto do valor da peça */
 let ref = {}; export const usaRef = o => { ref = o; }, refDe = id => ref[id] || 0, MAXREF = 10;
-export const val = (e, k) => Math.round(e[k] * (1 + refDe(e.id) * .25)), custoRef = n => ({ ouro: Math.round((n + 1) ** 1.6 * 14) * 10, vidro: 1 + (n * .8 | 0) }), nomeDe = id => EQ[id].nome + (refDe(id) ? ` +${refDe(id)}` : '');
+export const val = (e, k) => Math.round(e[k] * (1 + refDe(e.id) * .25)), custoRef = n => ({ ouro: Math.round((n + 1) ** 1.6 * 14) * 10, vidro: 1 + (n * 1.2 | 0) }), nomeDe = id => EQ[id].nome + (refDe(id) ? ` +${refDe(id)}` : '');
 export const efeito = e => [['atk', 'Ataque'], ['def', 'Defesa'], ['hp', 'HP'], ['tp', 'TP']].filter(([k]) => e[k]).map(([k, n]) => `${n} +${val(e, k)}`).join(', ');
 /** valor geral de uma peça, para comparar */
 const valor = e => e ? (e.atk * 1.3 + e.def + e.hp * .06 + e.tp * .07) * (1 + refDe(e.id) * .25) : 0;

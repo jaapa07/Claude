@@ -76,7 +76,7 @@ const DOF = [9, 13, 7, 14, .8, .7], TEMAS = {
   fundo: { tiles: pedra('#9ec0d8', '#b8b0e0', '#4a6a9a'), biome: 'mar', music: 'santuario', arena: 'santuario', borda: 'W', sky: '#081a3a', hemi: ['#d6e2ff', '#6f5aa6', 1.8], sun: ['#ffeccf', 1.9], sunDir: [-8, 16, 6], water: ['#0a2a5e', '#14508c', '#2f8fc0'], air: 'bolha', tint: '#cfe0ff', look: { amb: '#c3cbe6', caustic: .5, shade: [.86, .88, 1.16], high: [1.03, 1.02, .98], sat: .92, mist: ['#1f78b4', -5, -.8, .5, 2.2], dof: DOF }, enfeite: ['coral', 'kelp', 'crystal'], charada: 'mar' },
   vazio: { tiles: pedra('#dfe4f4', '#f6f0ff', '#8088b4'), biome: 'vazio', music: 'mar', arena: 'vazio', sky: '#04050e', hemi: ['#f0f4ff', '#6a70a8', 1.7], sun: ['#ffffff', 1.7], sunDir: [-8, 16, 6], water: ['#04050e', '#141a38', '#7f9ae0'], air: 'estrela', monTint: '#c4d4ff', look: { amb: '#ccd4f4', shade: [.88, .92, 1.16], high: [1.02, 1.02, 1.02], sat: .8, mist: ['#2a3470', -5, -.8, .5, 2.2], dof: DOF }, ray: '#b8c8ff', enfeite: ['crystal', 'pillar', 'crystal'], charada: 'mar' },
 };
-const TESOURO = nv => [['gelM', 2], ['vidro', 1 + (nv / 12 | 0)], ['gelL', 2], ['ouro', nv * 14], ['gelG', 1], ['vidro', 1 + (nv / 10 | 0)]];
+const TESOURO = nv => [['gelM', 2], ['vidro', 1 + (nv / 12 | 0)], ['gelL', 1], ['ouro', nv * 14], ['gelG', 1], ['vidro', 1 + (nv / 10 | 0)]];
 /** monta uma masmorra inteira: cada andar é [zonas, enigmas, chefe] */
 function masmorra(id, nome, mundo, tema, bando, nv0, nv1, sem, andares, mais = {}) {
   const T = TEMAS[tema]; andares.forEach(([zonas, enigmas, boss, extra], i) => {
