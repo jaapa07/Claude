@@ -5,6 +5,7 @@ import { veste, U } from './mat.js';
 import { MOINHOS, LUGARES } from './lugares.js';
 import { matPedra, junta } from './arvores.js';
 import { sorte, lerp, ruido, clamp } from './ruido.js';
+import { Arraial, fio, FLAMULAS, RECOLHE, sombraFesta } from './arraial.js';
 import { fazCasas, fazPortal, fazBarcoCasa, fazRede, matLagoa } from './casas.js';
 
 const TAU = Math.PI * 2, L = Object.fromEntries(LUGARES.map(l => [l.id, l]));
@@ -36,23 +37,27 @@ const GLSL_MATERIAL = `{ float mt_=floor(vM.x+.001), fu=vM.x-mt_, d_=distance(vW
     float ab=mix(.13+.10*h1,.46,smoothstep(.12,1.,j.y)), lado=min(j.x,1.-j.x), pano=max(smoothstep(ab+.03,ab-.02,lado),smoothstep(.80,.83,j.y)); float dob=.80+.2*sin(lado*62.+sin(j.y*5.+s)*1.6)*(.4+.6*smoothstep(.0,.2,lado));
     vec3 cp=h2<.3?vec3(.86,.82,.72):h2<.5?vec3(.80,.52,.16):h2<.7?vec3(.30,.50,.60):h2<.85?vec3(.70,.28,.26):vec3(.46,.58,.34), sala=mix(vec3(.030,.026,.024),vec3(.12,.085,.05),smoothstep(.15,.95,f.y)*smoothstep(1.4,.1,abs(f.x-.5)*2.)); float qd=max(abs(f.x-.42-.2*h1)*1.25,abs(f.y-.62)); sala=mix(sala,vec3(.24,.17,.08),smoothstep(.15,.14,qd)); sala=mix(sala,vec3(.10,.16,.17),smoothstep(.12,.11,qd));
     c_=mix(sala,cp*dob*.62,pano); mV=mix(.55+.9*smoothstep(1.1,.0,distance(f,vec2(.5+.3*(h1-.5),.72))),.62*dob*dot(cp,vec3(.5,.4,.1))+.14,pano)*mix(1.,.5,step(.78,h1)); mP=1.; }
-  else if(mt_>=5.&&mt_<7.){ float ac=fu, lis=1.; if(mt_==6.){ float t=fu*64.; ac=fract(t); lis=mix(1.,smoothstep(0.,.09,ac)*smoothstep(1.,.91,ac),.75*smoothstep(50.,20.,d_)); c_*=.82+.36*texture2D(uRu,vec2(floor(t)*.173,.31)).a; ac+=floor(t)*.37; }
+  else if(mt_>=5.&&mt_<7.){ float ac=fu, lis=1.; if(mt_==6.){ float t=fu*64.; ac=fract(t); lis=mix(1.,smoothstep(0.,.09,ac)*smoothstep(1.,.91,ac),.75*smoothstep(50.,20.,d_)); c_*=.82+.36*texture2D(uRu,vec2(floor(t)*.173,.31)).a; ac=ac*.3+floor(t)*.37; }
     // madeira: veio comprido, manchas largas de sol e chuva
-    float n=texture2D(uRu,vec2(vM.y*.055,ac*.42)).g, n2=texture2D(uRu,vec2(vM.y*.16,ac*1.1)).a, p=smoothstep(45.,8.,d_); c_*=mix(1.,.66+.62*smoothstep(.28,.72,n),.35+.65*p)*(1.-.30*p*smoothstep(.56,.74,n2))*lis; bN+=vec3(0.,(n-.5)*.0,0.); }
+    float n=texture2D(uRu,vec2(vM.y*.055,ac*.42)).g, n2=texture2D(uRu,vec2(vM.y*.075,ac*1.1)).a, p=smoothstep(45.,8.,d_); c_*=mix(1.,.66+.62*smoothstep(.28,.72,n),.35+.65*p)*(1.-.30*p*smoothstep(.56,.74,n2))*lis; }
+  else if(mt_==9.) mB=1.;
+  else if(mt_==10.){ // vela grande do Explorer: cata-vento pintado
+    vec2 q=vec2(fu*8.-3.28,vM.y-3.75); float r=length(q), a=atan(q.y,q.x)*1.2732+8.+r*.55; c_=r<.98&&r>.16?mix(vec3(.80,.13,.025),vec3(1.,.55,.03),step(1.,mod(a,2.))):vM.y<2.62?vec3(.012,.11,.34):vec3(.96,.88,.72); }
+  else if(mt_==11.){ // casco pintado, em faixas que seguem a borda; por dentro, madeira
+    float y=fu*4.-1., d=vM.y; c_=!gl_FrontFacing?vec3(.42,.24,.12):d<.13?vec3(1.,.89,.67):d<.20?vec3(.74,.19,.02):y<.10?vec3(.20,.03,.02):y<.16?vec3(1.,.89,.67):vec3(.012,.042,.13); c_*=.80+.2*smoothstep(0.,.10,abs(fract(d/.17)-.5)*2.); c_*=.9+.2*texture2D(uRu,vec2(vW.z*.05,d*.6)).g; }
   diffuseColor.rgb=c_; mR=mt_==3.?1.:mt_>=5.&&mt_<7.?.7:.0; }`;
 // depois da luz: reflexo no vidro, lâmpada acesa dentro de casa e, na chuva, o brilho do telhado e da tábua molhada
-const GLSL_MOLHADO = `{ vec3 v_=normalize(vW-uCam), n_=normalize((vec4(normal,0.)*viewMatrix).xyz); if(mP>.5){ vec3 r_=reflect(v_,n_); float f_=.10+.62*pow(1.-max(dot(-v_,n_),0.),3.); vec3 s_=ceuCor(vec3(r_.x,abs(r_.y),r_.z)); s_=mix(s_,uSolCor*.24+uHor*.4,smoothstep(.5,.66,texture2D(uRu,r_.xz/(abs(r_.y)+.3)*.11+.2).r)*.6*(1.-uNoite)); if(r_.y<0.) s_=mix(s_,vec3(.12,.17,.07)*(uSolCor*.3+uZen*.5),smoothstep(0.,-.06,r_.y)); outgoingLight=mix(outgoingLight,s_,f_*(1.-.75*uLampada))+uSolCor*solar(vW)*pow(max(dot(r_,uSol),0.),420.)*2.; outgoingLight+=vec3(1.,.47,.13)*1.75*mV*uLampada; }
+const GLSL_MOLHADO = `if(mB>.5) outgoingLight+=diffuseColor.rgb*(.10*uSolCor*solar(vW)+vec3(1.7,1.25,.75)*uLampada); { vec3 v_=normalize(vW-uCam), n_=normalize((vec4(normal,0.)*viewMatrix).xyz); if(mP>.5){ vec3 r_=reflect(v_,n_); float f_=.10+.62*pow(1.-max(dot(-v_,n_),0.),3.); vec3 s_=ceuCor(vec3(r_.x,abs(r_.y),r_.z)); s_=mix(s_,uSolCor*.24+uHor*.4,smoothstep(.5,.66,texture2D(uRu,r_.xz/(abs(r_.y)+.3)*.11+.2).r)*.6*(1.-uNoite)); if(r_.y<0.) s_=mix(s_,vec3(.12,.17,.07)*(uSolCor*.3+uZen*.5),smoothstep(0.,-.06,r_.y)); outgoingLight=mix(outgoingLight,s_,f_*(1.-.75*uLampada))+uSolCor*solar(vW)*pow(max(dot(r_,uSol),0.),420.)*2.; outgoingLight+=vec3(1.,.47,.13)*1.75*mV*uLampada; }
   if(uMolha>.02&&mR>.0&&n_.y>.15){ float f_=(.05+.8*pow(1.-max(dot(-v_,n_),0.),4.))*uMolha*mR*smoothstep(.15,.6,n_.y); outgoingLight=mix(outgoingLight,(uHor*.8+uZen*.15)*(1.-.4*uNoite),min(f_,.7)); float d_=distance(vW,uCam); if(uChuva>.02&&d_<46.){ vec2 q_=vec2(dot(vW.xz,vec2(.8,.6)),dot(vW.xz,vec2(-.6,.8)))*5.; float h_=fract(sin(dot(floor(q_),vec2(12.9,78.2)))*437.5), p_=fract(uT*2.6+h_); vec2 e_=fract(q_)-.5; outgoingLight+=uHor*uChuva*.75*smoothstep(.30,.10,length(e_))*step(p_,.28)*step(fract(h_*7.+floor(uT*2.6+h_)*.37),.5)*smoothstep(46.,14.,d_); } } }`;
 export function matObra(o = {}) {
   return veste(new THREE.MeshLambertMaterial({ vertexColors: true, side: o.lados ? THREE.DoubleSide : THREE.FrontSide }), { vida: o.vida ? 1 : 0, balanco: o.balanco ? 1 : 0,
-    posV: `#include <begin_vertex>\n vM=uv;${o.festa ? ' if(uv.x>=7.&&uv.x<8.) transformed.y+=(uv.x-7.)*(1.-smoothstep(uv.y,uv.y+1.,uVila));' : ''}`,
-    ...o.mais, defs: `varying vec2 vM;${o.festa ? ' uniform float uVila;' : ''}` + (o.mais?.defs || ''), defsF: 'varying vec2 vM; vec3 bN=vec3(0.), mT; float mV=0., mP=0., mR=0.;' + (o.mais?.defsF || ''), brilho: GLSL_MOLHADO + (o.mais?.brilho || ''),
+    posV: `#include <begin_vertex>\n vM=uv;${o.festa ? RECOLHE : ''}`,
+    ...o.mais, defs: `varying vec2 vM;${o.festa ? ' uniform float uVila;' : ''}` + (o.mais?.defs || ''), defsF: 'varying vec2 vM; vec3 bN=vec3(0.), mT; float mV=0., mP=0., mR=0., mB=0.;' + (o.mais?.defsF || ''), brilho: GLSL_MOLHADO + (o.mais?.brilho || ''),
     frag: `{ float a=texture2D(uRu,vW.xz*.23+vW.y*.17).g, b=texture2D(uRu,vec2(vW.x+vW.z,vW.y)*.9).a; diffuseColor.rgb*=.86+.2*a+.1*b; }
       ${GLSL_MATERIAL}
       { vec3 g_=normalize(cross(dFdx(vW),dFdy(vW))), w_=g_*g_; float k_=smoothstep(34.,6.,distance(vW,uCam)); if(k_>.01){ vec4 p_=(texture2D(uRn,vW.zy*.55)-.502)*w_.x+(texture2D(uRn,vW.xz*.55)-.502)*w_.y+(texture2D(uRn,vW.xy*.55)-.502)*w_.z; bN+=(p_.r*vec3(w_.z+w_.y,0.,w_.x)+p_.g*vec3(0.,1.-w_.y,w_.y))*.5*k_*(1.-mP); } }`,
     fragN: 'normal=normalize(normal+(viewMatrix*vec4(bN,0.)).xyz);' });
 }
-const matBrilho = (cor, f = 2) => new THREE.ShaderMaterial({ uniforms: { ...U, c: { value: new THREE.Color(cor).multiplyScalar(f) } }, vertexShader: 'void main(){ vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\n p=instanceMatrix*p;\n#endif\n gl_Position=projectionMatrix*modelViewMatrix*p; }', fragmentShader: 'uniform vec3 c; uniform float uNoite; void main(){ gl_FragColor=vec4(c*mix(.12,1.,uNoite),1.); }' });
 
 // beirais: de onde pinga quando chove (clima.js). Cada um: x, y, z e o chão embaixo
 export const BEIRAIS = []; const pinga = (g, x, y, z, solo = 5) => { const p = new THREE.Vector3(x, y, z).applyMatrix4(g.m); BEIRAIS.push([p.x, p.y, p.z, solo]); };
@@ -107,10 +112,12 @@ export function fazVela(c1, c2) { const j = new Geo(), n = 14, m = 9; for (let v
 export const DECK = 19.2, EIXO = 26.5;
 export class Obras {
   constructor(cena, ter, d) {
-    this.cena = cena; this.ter = ter; this.col = new Colisoes(); this.mat = matObra(); this.matV = matObra({ balanco: 1, lados: 1 }); this.moinhos = []; this.interage = []; this.anima = []; this.luzes = []; this.jan = JAN; this.chamines = CHAMINES; this.telhado = telhado; this.empena = empena;
-    this.vila(); for (const m of MOINHOS) this.cataVento(m); this.farol(); this.ponte(); this.ruinas(); this.barco(); this.cabana(); this.equilibrio(); this.circulo(); this.acampamento(); this.naufrago(); this.mirantes();
-    this.contato();
+    this.cena = cena; this.ter = ter; this.col = new Colisoes(); this.mat = matObra(); this.matV = matObra({ balanco: 1, lados: 1 }); this.moinhos = []; this.interage = []; this.anima = []; this.luzes = []; this.jan = JAN; this.chamines = CHAMINES; this.telhado = telhado; this.empena = empena; this.uVila = { value: 0 };
+    this.fazVila(); for (const m of MOINHOS) this.cataVento(m); this.farol(); this.ponte(); this.ruinas(); this.barco(); this.cabana(); this.equilibrio(); this.circulo(); this.acampamento(); this.naufrago(); this.mirantes();
+    this.arraial = new Arraial(this); this.contato();
   }
+  // a vila conforme a história: n cata-ventos ligados, fim: a festa; ja: sem animação
+  vila(n, fim, ja) { this.arraial.muda(n, fim, ja); }
   pe(x, z, hw, hd = hw, ry = 0, f, L) { PES.push([x, z, hw, hd, ry, f, L]); }
   // sombra de contato: um degradê no chão em volta de cada construção, numa malha só, em qualquer qualidade
   contato() {
@@ -121,7 +128,7 @@ export class Obras {
   poste(g, x, y, z) { g.cil(.07, .1, 3.2, '#2b3f46', x, y + 1.6, z, 7); g.caixa(.36, .06, .36, '#2b3f46', x, y + 3.14, z); for (const i of [-1, 1]) for (const k of [-1, 1]) g.caixa(.035, .42, .035, '#2b3f46', x + i * .16, y + 3.36, z + k * .16); g.cil(.02, .32, .2, '#2b3f46', x, y + 3.66, z, 6); this.luzes.push([x, y + 3.35, z, y]); this.pe(x, z, .14, .14, 0, .5, .5); this.col.cil(x, z, .14, y - 1, y + 3); }
   cerca(g, pts) { for (let i = 0; i < pts.length - 1; i++) { const [ax, az] = pts[i], [bx, bz] = pts[i + 1], D = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(D / 1.9)); for (let k = 0; k <= n; k++) { const x = lerp(ax, bx, k / n), z = lerp(az, bz, k / n), y = this.ter.altura(x, z); g.caixa(.15, 1.15, .15, '#e9dfcf', x, y + .42, z, .3); if (k < n) { const x2 = lerp(ax, bx, (k + 1) / n), z2 = lerp(az, bz, (k + 1) / n), y2 = this.ter.altura(x2, z2); for (const h of [.4, .78]) g.viga([x, y + h, z], [x2, y2 + h, z2], .045, '#e9dfcf', 5); } } this.col.caixa((ax + bx) / 2, (az + bz) / 2, D / 2, .12, -Math.atan2(bz - az, bx - ax), this.ter.altura((ax + bx) / 2, (az + bz) / 2) - 1, this.ter.altura((ax + bx) / 2, (az + bz) / 2) + .95); } }
 
-  vila() {
+  fazVila() {
     const g = new Geo(), y = 5, X = 60, Z = 975, r = sorte(6), C = this.col;
     const cs = [['#fff3e0', '#1d6fb8'], ['#ffd166', '#c8553d'], ['#8fd3c8', '#f5f1e6'], ['#f7a072', '#2a6f77'], ['#f6f1e7', '#d1495b'], ['#a7c7e7', '#f5f1e6'], ['#ffe5b4', '#2e8b57'], ['#ef8fa3', '#fff6ea'], ['#cfe8b0', '#1f6f63'], ['#fff3e0', '#e07a1f'], ['#f4c95d', '#1d6fb8'], ['#e8e4f3', '#7a4fa3']];
     // casas em volta da praça, viradas para ela
@@ -148,8 +155,12 @@ export class Obras {
     this.barcoTiao = fazBarcoCasa(this, 104.5, this.ter.altura(104.5, zc - 9) - .05, zc - 9, -1.35, Geo); jang(86, zc + 21, -.5, '#ffd166', '#1d6fb8'); jang(150, zc + 40, 1.9, '#fff6ea', '#2e8b57'); jang(60, zc - 12, 1.2, '#fff6ea', '#e07a1f', 1);
     this.malha(g);
     for (const p of LUZ) this.luzes.push(p); // bandeirinhas
-    const f = new Geo(), pal = ['#ff5a3c', '#ffcf33', '#27b0a6', '#fff6ea', '#e8468f', '#3f7fe0', '#6cc04a'], fio = (a, b, q = 1.4) => { const n = Math.round(Math.hypot(b[0] - a[0], b[2] - a[2]) / .52); let ant; for (let i = 0; i <= n; i++) { const t = i / n, p = [lerp(a[0], b[0], t), lerp(a[1], b[1], t) - q * 4 * t * (1 - t), lerp(a[2], b[2], t)]; if (ant) { f.viga(ant, p, .012, '#fff6ea', 3); const dx = p[0] - ant[0], dz = p[2] - ant[2], D = Math.hypot(dx, dz) || 1, mx = (p[0] + ant[0]) / 2, my = (p[1] + ant[1]) / 2, mz = (p[2] + ant[2]) / 2, ux = dx / D * .17, uz = dz / D * .17, c = corL(pal[(i * 5 + (a[0] | 0)) % 7]), o = f.p.length / 3; for (const [s, v, bl] of [[-1, 0, 0], [1, 0, 0], [-1, -.44, .09], [0, -.3, .07], [1, -.44, .09]]) f.vert(mx + ux * s, my + v, mz + uz * s, -uz, .3, ux, c, .985, .985, bl); f.i.push(o, o + 2, o + 3, o, o + 3, o + 1, o + 1, o + 3, o + 4); } ant = p; } };
-    const M = [X, y + 8.4, Z]; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .2; fio(M, [X + Math.cos(a) * 19.3, y + 4.2, Z + Math.sin(a) * 19.3], .9); } for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .2; f.cil(.07, .09, 4.8, '#e9dfcf', X + Math.cos(a) * 19.3, y + 2.1, Z + Math.sin(a) * 19.3, 6); C.cil(X + Math.cos(a) * 19.3, Z + Math.sin(a) * 19.3, .12, y - 1, y + 4); } f.cil(.09, .13, 6.2, '#e9dfcf', X, y + 5.6, Z, 8); this.malha(f, 0, 0, 0, 0, this.matV);
+    // fios da praça: a lâmpada fica sempre, a bandeirinha abre conforme o vento volta. A rua do portal e o cais ganham os seus depois
+    const f = new Geo(), M = [X, y + 8.4, Z]; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .2, x = X + Math.cos(a) * 19.3, z = Z + Math.sin(a) * 19.3; fio(f, M, [x, y + 4.2, z], .9, [-1, 1, 0, 2][i % 4]); f.cil(.07, .09, 4.8, '#e9dfcf', x, y + 2.1, z, 6); C.cil(x, z, .12, y - 1, y + 4); } f.cil(.09, .13, 6.2, '#e9dfcf', X, y + 5.6, Z, 8); this.mastros = [];
+    const mastro = (x, y0, z, fase, bandeira) => { const k = f.u.length; f.cil(.045, .06, 3.9, '#e9dfcf', x, y0 + 1.75, z, 6); f.bola(.09, bandeira, x, y0 + 3.75, z, [1, 1, 1], 6); for (let i = k; i < f.u.length; i += 2) { f.u[i] = 8.975; f.u[i + 1] = fase; } this.mastros.push({ x, z, y: y0, f: fase }); return [x, y0 + 3.7, z]; };
+    { const D = [.36, .933], P = [23.6, 26.6, 29.6].map((t, i) => [-1, 1].map(s => mastro(X + D[0] * t + D[1] * 3.35 * s, y, Z + D[1] * t - D[0] * 3.35 * s, 3, FLAMULAS[(i + s + 1) % 7]))); for (const [A, B] of P) fio(f, A, B, .35, 3.02, 3.9); for (const s of [0, 1]) for (let i = 0; i < 2; i++) fio(f, P[i][s], P[i + 1][1 - s], .5, 3.02, 3.9); }
+    { const P = [-1, 1].map(s => [-6, 1.5, 9, 16.5, 24].map((q, i) => mastro(95 + s * 1.62, y0, zc + q, 4, FLAMULAS[(i * 2 + s + 1) % 7]))); for (const L of P) for (let i = 0; i < 4; i++) fio(f, L[i], L[i + 1], .55, 4.02, 3.9); fio(f, P[0][4], P[1][4], .3, 4.02, 3.9); }
+    this.malha(f, 0, 0, 0, 0, matObra({ balanco: 1, lados: 1, festa: 1, mais: { uni: { uVila: this.uVila } } })).customDepthMaterial = sombraFesta(this.uVila);
   }
 
   cataVento(m) {
@@ -204,5 +215,5 @@ export class Obras {
   mirantes() { // ipê gigante da encruzilhada
     const { x, z } = L.ipe; this.ipeGigante = { x, y: this.ter.altura(x, z), z }; this.col.cil(x, z, 1.25, this.ipeGigante.y - 2, this.ipeGigante.y + 11); const g = new Geo(); g.em(x + 6, this.ipeGigante.y, z - 7); g.cil(.1, .12, 3, '#8a6242', 0, 1.3, 0, 7);[['Vila', 0, 1, '#1d6fb8'], ['Chapada', -1, .15, '#c8553d'], ['Lençóis', 1, .3, '#1d8a8a'], ['Serra', .6, -.9, '#2e8b57']].forEach(([, dx, dz, c], i) => { g.em(0, 2.7 - i * .42, 0, Math.atan2(dx, dz) - Math.PI / 2); g.caixa(1.5, .32, .07, c, .7, 0, 0); g.caixa(.24, .24, .07, c, 1.46, 0, 0, 0, 0, .785); g.sai(); }); g.sai(); this.malha(g); this.col.cil(x + 6, z - 7, .15, this.ipeGigante.y - 1, this.ipeGigante.y + 2.8); }
 
-  passo(dt, t) { for (const f of this.anima) f(t); for (const m of this.moinhos) { m.vel = lerp(m.vel, m.solto ? 1.15 : 0, 1 - Math.exp(-dt * .5)); m.giro -= m.vel * dt; m.roda.rotation.z = m.giro + (m.solto ? 0 : Math.sin(t * .4 + m.x) * .012); m.alav.rotation.z = lerp(m.alav.rotation.z, m.solto ? -.7 : 0, 1 - Math.exp(-dt * 4)); } }
+  passo(dt, t) { this.arraial.passo(dt, t); for (const f of this.anima) f(t); for (const m of this.moinhos) { m.vel = lerp(m.vel, m.solto ? 1.15 : 0, 1 - Math.exp(-dt * .5)); m.giro -= m.vel * dt; m.roda.rotation.z = m.giro + (m.solto ? 0 : Math.sin(t * .4 + m.x) * .012); m.alav.rotation.z = lerp(m.alav.rotation.z, m.solto ? -.7 : 0, 1 - Math.exp(-dt * 4)); } }
 }
