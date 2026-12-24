@@ -125,7 +125,7 @@ export const MONS = {
   sonda: { name: 'Sonda Dupla', ...BICHO(560, 66, 12, 1.9, 58, 46, 6, .7, 1.5, 'zap', { fly: .2, c: '#7ff0e0' }) },
   golem: { name: 'Golem Rúnico', ...BICHO(1100, 72, 20, 1.2, 84, 68, 2.2, .85, 2.1, 'claw', { armor: 1 }) },
   draco: { name: 'Draco Azul', ...BICHO(860, 72, 13, 1.9, 78, 64, 2.3, .65, 1.65, 'claw') },
-  jotun: { name: 'Hrym, o Gigante de Gelo', hp: 8800, atk: 106, def: 14, spd: 1.6, xp: 380, gold: 420, reach: 3.2, wind: .8, h: 3.3, kind: 'boss', boss: 1, sup: 'Avalanche', c: '#bfeaff' },
+  jotun: { name: 'Hrym, o Gigante de Gelo', hp: 7600, atk: 86, def: 14, spd: 1.6, xp: 380, gold: 420, reach: 3.2, wind: .8, h: 3.3, kind: 'boss', boss: 1, sup: 'Avalanche', c: '#bfeaff' },
   apofis: { name: 'Apófis, a Serpente do Caos', hp: 12500, atk: 130, def: 15, spd: 1.5, xp: 420, gold: 480, reach: 3.4, wind: .72, h: 3.4, kind: 'boss', boss: 1, sup: 'Noite Eterna', c: '#c98cff', golpes: ['laser'] },
   guardiao: { name: 'Guardião Abissal', sup: 'Maré Cheia', c: '#6fd8ff', hp: 14500, atk: 220, def: 16, spd: 1.7, xp: 400, gold: 500, reach: 3.2, wind: .75, h: 3.4, kind: 'boss', boss: 1, golpes: ['laser', 'salto'] },
   rubro: { name: 'Fafnir, o Dragão Rubro', ...BICHO(6200, 82, 16, 1.5, 560, 900, 3.5, 0.8, 3.5, 'boss', { boss: 1, sup: 'Chuva de Brasas', c: '#ff8a3c' }) },
