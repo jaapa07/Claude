@@ -56,7 +56,7 @@ export function convite(c) { const b = $('papo'); b.hidden = !c; if (!c || b.dit
 /** bolinha no botão do menu e nas abas com algo a fazer */
 export function chama(n) { $('mbtn').classList.toggle('chama', n > 0); }
 /** cartela de capítulo novo */
-export function cartela(n) { const c = $('cap'); c.innerHTML = `<small>Capítulo ${n}</small><b>${CAPITULOS[n - 1]}</b>`; pisca(c, 'show'); }
+export function cartela(n) { const c = $('cap'); c.innerHTML = `<small>Capítulo ${n}</small><b>${CAPITULOS[n - 1]}</b>`; pisca(c, 'show'); c.onanimationend = e => { if (e.target === c) c.classList.remove('show'); }; }
 
 // ---------- janelas ----------
 const FIGURA = { 'Vitória': 'trofeu', 'O grupo caiu': 'caveira', 'Missão cumprida': 'missoes', 'Mistério resolvido': 'misterios', 'Jogos salvos': 'coracao', 'Código do jogo': 'chave', 'Nova Maré': 'estrela', 'Maré de Vidro': 'rosa', 'As três centelhas': 'rosa', 'Ponto de descanso': 'coracao', 'Para onde navegar?': 'barco', 'O último andar': 'trofeu', 'De volta ao chão': 'trofeu', 'Farol Sem Fim': 'luta' };

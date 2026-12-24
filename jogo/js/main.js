@@ -12,7 +12,7 @@ import { MISSOES, daPessoa, aceita, abertas, completas, papo, cond, CHARADAS } f
 import { CONVERSAS } from './falas.js';
 import { personArt, tela } from './chars.js';
 import * as snd from './audio.js';
-import { need, abas, aba, loja, vitoria, icone, hora, vencidos, pagaCacas, metade, TITULO, abasLoja, novidades } from './menus.js';
+import { need, abas, aba, loja, vitoria, icone, hora, vencidos, pagaCacas, metade, TITULO, abasLoja, novidades, notas } from './menus.js';
 import { toast, objetivo as mostraObjetivo, grupoFerido, convite, chama, cartela, emblema, navega } from './hud.js';
 import { DIF } from './battle.js';
 import { EQ, ESPACOS, peca, ganha, veste, tira, otimiza, converte, PREMIOS, efeito, usaRef, custoRef, nomeDe } from './equipo.js';
@@ -155,7 +155,7 @@ function achou(id) { if (S.flags[id]) return; S.flags[id] = 1; const c = CASOS[A
 function recolhe(o) { const i = field.objs.indexOf(o); if (i >= 0) field.objs.splice(i, 1); const c = field.colliders.indexOf(o); if (c >= 0) field.colliders.splice(c, 1); field.brilho(o.x, o.y + .5, o.z, '#ffe9a8', 1.6); field.scene.remove(...[o.mesh, o.brilho].filter(Boolean)); if (nearObj === o) nearObj = null; }
 /** a conclusão de um caso, escolhida no caderno */
 async function deduz(k) {
-  const c = CASOS[k]; back(); const o = c.ops.map((x, i) => [x, i]).sort(() => Math.random() - .5), r = await ask(c.nome, c.pergunta, [...o.map(x => x[0]), 'Pensar mais um pouco']); if (r >= o.length) return;
+  const c = CASOS[k]; back(); const o = c.ops.map((x, i) => [x, i]).sort(() => Math.random() - .5), r = await ask(c.nome, c.pergunta, [...o.map(x => x[0]), 'Pensar mais um pouco'], notas(S, k)); if (r >= o.length) return;
   if (o[r][1]) { snd.sfx('no'); return talk('prato_no'); } S.flags['m_' + k] = 1; snd.sfx('win'); save(); if (!c.quem) return conclui(k);
   const pipa = k === 'velho' && S.flags.relume; toast(pipa ? 'É isso! Volte ao banco dele, em Porto Caco' : `É isso! Agora conte para ${k === 'nomes' ? 'Dona Merit, em Mênfis' : k === 'terceira' ? 'Dona Berê, na vila' : 'ele, em Porto Caco'}`); sinais();
 }
@@ -212,7 +212,7 @@ async function agir(o) {
 
 const HEART = [['“Você já teve vontade de desistir?”', ['Nunca, nem uma vez', 'Já, e continuei mesmo assim'], 1], ['“A Chama pertence a você?”', ['Não. Ela é de quem precisa de luz', 'Sim. Quem acha é dono'], 0], ['“Por que você luta?”', ['Para ficar famoso', 'Porque todos dizem que eu devo', 'Para o farol voltar a brilhar na minha vila'], 2]];
 function unlock(f) { S.flags[f] = 1; field.openGate(f); snd.sfx('boom'); save(); hudField(); }
-const ask = (title, text, opts) => new Promise(ok => { mode = 'menu'; panel(title, `<p class="q">${text}</p>`, opts.map((t, i) => [t, () => { shut(); mode = 'field'; ok(i); }]), null); });
+const ask = (title, text, opts, mais = '') => new Promise(ok => { mode = 'menu'; panel(title, `<p class="q">${text}</p>${mais}`, opts.map((t, i) => [t, () => { shut(); mode = 'field'; ok(i); }]), null); });
 
 // ---------- diálogo ----------
 let line = null; const WHO = { hrym: 'jotun', sineiro: 'sineiro', mascara: 'mascara', reflexo: ['reflexo', 'reflexo1'], garm: 'garm', ninguem: ['ninguem1', 'ninguem2', 'ninguem3'], mar: 'mar', fenrirzinho: 'filhote', apofis: 'apofis', gata: 'gata', ra: ['ra', 'ramenino'] };
