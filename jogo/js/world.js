@@ -1,6 +1,6 @@
 // Os dois tipos de cenário: diagonal (vilas e templos) e mapa-múndi 3D.
 import * as THREE from 'three';
-import { personFrames, monFrames } from './sprites.js';
+import { makeSprite, personFrames, monFrames } from './sprites.js';
 import { light } from './post.js';
 import { hash, vnoise, smooth, TIME, tabuas, brush, cobble, dune, snowT, dirt, groundM, terraM, rockT, slab, Foliage, treeAt, bush, leafBall, std, mesh, glow, rock, water, shoreTex, house, lighthouse, props, shaft, plasterT, woodT } from './art.js';
 import { ceu, CEUS } from './ceu.js';
