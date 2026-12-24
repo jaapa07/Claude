@@ -61,7 +61,7 @@ export function cartela(n) { const c = $('cap'); c.innerHTML = `<small>Capítulo
 // ---------- janelas ----------
 const FIGURA = { 'Vitória': 'trofeu', 'O grupo caiu': 'caveira', 'Missão cumprida': 'missoes', 'Mistério resolvido': 'misterios', 'Jogos salvos': 'coracao', 'Código do jogo': 'chave', 'Nova Maré': 'estrela', 'Maré de Vidro': 'rosa', 'As três centelhas': 'rosa', 'Ponto de descanso': 'coracao', 'Para onde navegar?': 'barco', 'O último andar': 'trofeu', 'De volta ao chão': 'trofeu', 'Farol Sem Fim': 'luta' };
 /** desenho da bandeira: o da aba, o da loja ou o que combina com o título */
-export function emblema(titulo, op) { const e = $('emblema'); e.className = op.arte || ''; e.innerHTML = op.arte ? '' : IC[op.icone] || IC[FIGURA[titulo] || (/^(Andar|Colar)/.test(titulo) ? titulo[0] === 'A' ? 'luta' : 'chave' : 'balao')]; }
+export function emblema(titulo, op) { const e = $('emblema'), arte = op.arte || (titulo === 'Ponto de descanso' ? 'lampiao' : ''); e.className = arte; e.innerHTML = arte ? '' : IC[op.icone] || IC[FIGURA[titulo] || (/^(Andar|Colar)/.test(titulo) ? titulo[0] === 'A' ? 'luta' : 'chave' : 'balao')]; }
 /** setas do teclado: vai para o botão mais perto naquela direção */
 export function navega(root, k) {
   const B = [...root.querySelectorAll('button:not(:disabled),summary,textarea')].filter(b => b.offsetParent), at = document.activeElement; if (!B.includes(at)) { (B.find(b => b.getAttribute('aria-selected') === 'true') || B.find(b => b.id !== 'close') || B[0])?.focus(); return; }

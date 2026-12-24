@@ -17,7 +17,7 @@ const OLHOS = { teo: { d: [124, 102, 8, 8.5, 151, 102, 5, 8], s: [162, 108, 8, 8
 export function uneHeroi(id, k) {
   const D = H[id]; k = k.replace('~', ''); if (k[0] === '=' || k[0] === ':') return k; let m;
   if (m = /^([dus])_\d$/.exec(k)) return ':' + m[1]; if (m = /^([du])\.\d$/.exec(k)) return ':' + m[1]; if (m = /^(?:s\.|run)(\d)$/.exec(k)) return '=' + D.corre[m[1]];
-  if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) k = m[3] < 2 ? m[1] : m[2]; if (D.gira?.[k]) return '=' + (D.q[k] || k) + '@' + D.gira[k]; return '=' + (D.r[D.q[k] || k] ? D.q[k] || k : 'idle');
+  if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) k = m[3] < 2 ? m[1] : m[2]; if (m = /^([ws])([4-9])$/.exec(k)) k = m[1] + ((m[2] - 1) % 3 + 1); /* golpes especiais reaproveitam os três primeiros */ if (D.gira?.[k]) return '=' + (D.q[k] || k) + '@' + D.gira[k]; return '=' + (D.r[D.q[k] || k] ? D.q[k] || k : D.q.idle || 'idle');
 }
 export function corpoHeroi(id, k, ox, oy) {
   const D = H[id], r = razaoHeroi(id); k = uneHeroi(id, k); const anda = k[0] === ':', [nome, g0] = k.replace(/^[:=]/, '').split('@'), gira = +g0 || 0, M = gira ? 70 : 16, [sx, sy, w, h, ax] = D.r[nome], [c, g] = novo(w + M * 2, h + M, 1);
