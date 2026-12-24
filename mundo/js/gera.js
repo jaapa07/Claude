@@ -1,6 +1,6 @@
 // Gera o relevo, as cores e a vegetação. Roda num Worker (gera-worker.js) ou direto, se ele não abrir.
 import { clamp, lerp, ss, sorte, ruido, fbm, crista } from './ruido.js';
-import { N, CEL, MEIO, LUGARES, RIO, LAGO, ESTRADAS, MOINHOS } from './lugares.js';
+import { N, CEL, MEIO, LUGARES, ILHAS, RIO, LAGO, ESTRADAS, MOINHOS } from './lugares.js';
 
 const nA = ruido(41), nB = ruido(97), nC = ruido(1311), nD = ruido(777);
 const TOPO = 146;
@@ -22,11 +22,12 @@ export function bruto(x, z, m) {
   const baia = Math.hypot(x - 130, z - 1285) - 215 + 14 * nC(x / 60, z / 60);
   c = Math.min(c, baia);
   c = Math.max(c, 56 - Math.hypot(x - 470, z - 1380) + 12 * nC(x / 40, z / 40));
+  let morro = 0; for (const [ix, iz, r, a] of ILHAS) { const d = Math.hypot(x - ix, z - iz); if (d < r * 2.6) { c = Math.max(c, r - d + 13 * nC(x / 38, z / 38)); morro = a * ss(r * .72, r * .1, d + 7 * nC(x / 21, z / 21)); } }
   m.c = c; if (c < -70) { m.ar = m.ma = m.pi = m.ch = m.du = 0; return Math.max(-34, c * .085 - (c < -120 ? (-120 - c) * .1 : 0)); }
   const ond = fbm(nB, x / 210, z / 210, 4), fino = fbm(nC, x / 46, z / 46, 3), terra = ss(20, 190, c);
   let h = c < 0 ? Math.max(-34, c * .085 - (c < -120 ? (-120 - c) * .1 : 0)) : 3.4 * (1 - Math.exp(-c / 42));
   const largo = fbm(nD, x / 520 + 4, z / 520, 2);
-  h += terra * (12 + 11 * ond + 26 * largo + 1.4 * fino);
+  h += terra * (12 + 11 * ond + 26 * largo + 1.4 * fino) + morro;
   if (h < 6 && c > 60) h = lerp(h, 6 - (6 - h) * 2.1, ss(60, 200, c)); // baixadas viram lagoas
 
   // Colina da vila

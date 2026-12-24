@@ -37,8 +37,14 @@ export const LUGARES = [
   { id: 'circulo', nome: 'Círculo das Pedras', x: 330, z: -120, r: 40, pad: [18, 30] },
   { id: 'acampamento', nome: 'Acampamento do Alpinista', x: -40, z: -690, r: 36, pad: [14, 22] },
   { id: 'cume', nome: 'Pico do Silêncio', x: -130, z: -930, r: 34, pad: [12, 16, 432] },
-  { id: 'ilhota', nome: 'Ponta do Náufrago', x: 470, z: 1380, r: 60 },
+  { id: 'ilhota', nome: 'Ponta da Palhoça', x: 470, z: 1380, r: 60 },
+  { id: 'torto', nome: 'Ilha do Coqueiro Torto', x: 1235, z: 1225, r: 80 },
+  { id: 'tartaruga', nome: 'Ilha das Tartarugas', x: -1190, z: 1215, r: 62 },
+  { id: 'papagaios', nome: 'Ilhéu dos Papagaios', x: 1300, z: -1230, r: 62 },
 ];
+
+// Ilhas soltas no mar: [x, z, raio, altura do morrinho]
+export const ILHAS = [[1235, 1225, 66, 9], [-1190, 1215, 52, 6], [1300, -1230, 50, 16]];
 
 export const RIO = [[-512, 26, 30], [-462, 66, 13], [-395, 130, 11], [-312, 235, 11], [-303, 330, 11], [-322, 450, 12], [-385, 590, 13], [-405, 760, 14], [-345, 930, 17], [-300, 1090, 22], [-290, 1330, 44]];
 export const LAGO = { x: -742, z: -52, r: 46 };

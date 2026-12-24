@@ -1,18 +1,19 @@
 // Movimento: andar, correr, pular, escalar, planar, nadar e subir escadas. Também a câmera.
 import * as THREE from 'three';
 import { clamp, lerp, ss, amortece, dAng } from './ruido.js';
-import { Pessoa, BIA, Fita, fazPipa, PIPAS } from './gente.js';
+import { Fita, fazPipa, PIPAS } from './gente.js';
+import { Cavaleiro } from './cavaleiro.js';
 import { LAGO, TERMICAS, MEIO } from './lugares.js';
 
 const V = () => new THREE.Vector3(), n = V(), a = V(), b = V();
 export class Jogador {
   constructor(m) { // m: { cena, ter, obras, arv, nivelLago, ventoEm, ev }
     Object.assign(this, m); this.pos = V(); this.vel = V(); this.dir = 0; this.modo = 'ar'; this.folego = 100; this.folegoMax = 100; this.cansado = false; this.temPipa = false; this.seguro = V(); this.tCoiote = 0; this.tTrava = 0; this.roll = 0; this.merg = 0; this.impulso = 0; this.sobe = 0; this.vh = 0;
-    this.p = new Pessoa(BIA); this.cena.add(this.p.g); this.p.g.rotation.order = 'YXZ'; this.lenco = [new Fita(this.cena, 8, .1, .05, '#e8353f'), new Fita(this.cena, 6, .1, .045, '#c42732')]; this.rab = [new Fita(this.cena, 13, .19, .06, '#ff5a3c', '#ffcf33')]; this.rab.forEach(f => f.m.visible = false); this.trocaPipa(0); this.abre = 0;
+    this.p = new Cavaleiro(); this.cena.add(this.p.g); this.p.g.rotation.order = 'YXZ'; this.lenco = []; this.rab = [new Fita(this.cena, 13, .19, .06, '#ff5a3c', '#ffcf33')]; this.rab.forEach(f => f.m.visible = false); this.trocaPipa(0); this.abre = 0;
     this.cam = { yaw: Math.PI, pit: .16, d: 5.4, dAlvo: 5.4, pos: V(), foco: V(), fov: 58, treme: 0 }; this.termicas = TERMICAS.map(([x, z]) => ({ x, z, y0: Math.max(0, this.ter.altura(x, z)), topo: Math.max(0, this.ter.altura(x, z)) + 95 + (Math.abs(x * 7 + z) % 50), r: 8.5 })); this.col = [];
   }
-  trocaPipa(i) { const v = this.pipa?.visible; if (this.pipa) this.p.g.remove(this.pipa); this.pipa = fazPipa(PIPAS[i]); this.pipa.position.set(0, 1.98, .1); this.pipa.visible = !!v; this.p.g.add(this.pipa); this.corPipa = i; }
-  vai(x, y, z, dir) { this.pos.set(x, y, z); this.vel.set(0, 0, 0); if (dir != null) { this.dir = dir; this.cam.yaw = dir; } this.modo = 'ar'; this.fechaPipa(); this.cam.foco.copy(this.pos).y += 1.3; this.cam.pos.set(0, 0, 0); this.lenco.forEach(f => f.novo = true); }
+  trocaPipa(i) { const v = this.pipa?.visible; if (this.pipa) this.p.g.remove(this.pipa); this.pipa = fazPipa(PIPAS[i]); this.pipa.position.set(0, 2.3, .1); this.pipa.visible = !!v; this.p.g.add(this.pipa); this.corPipa = i; }
+  vai(x, y, z, dir) { this.pos.set(x, y, z); this.vel.set(0, 0, 0); if (dir != null) { this.dir = dir; this.cam.yaw = dir; } if (this.veic) { this.veic.dentro = false; this.veic = null; this.cam.dAlvo = 5.4; } this.pose = null; this.modo = 'ar'; this.fechaPipa(); this.cam.foco.copy(this.pos).y += 1.3; this.cam.pos.set(0, 0, 0); this.lenco.forEach(f => f.novo = true); }
   agua(x, z) { if (Math.hypot(x - LAGO.x, z - LAGO.z) < LAGO.r + 16 && this.pos.y > this.nivelLago - 8) return this.nivelLago; return 0; }
   chao(x, z, y) { let h = this.ter.altura(x, z), o = null; for (const c of this.obras.col.perto(x, z)) if (c.y1 <= y + .56 && c.y1 > h && this.dentro(c, x, z, .12)) { h = c.y1; o = c; } for (const c of this.col) if (c[5] && c[4] <= y + .6 && c[4] > h && Math.hypot(x - c[0], z - c[1]) < c[2] * .92) { h = c[4]; o = c; } this.sobre = o; return h; }
   dentro(c, x, z, f = 0) { const dx = x - c.x, dz = z - c.z; if (c.t) return dx * dx + dz * dz < (c.r + f) ** 2; const u = dx * c.c - dz * c.s, v = dx * c.s + dz * c.c; return Math.abs(u) < c.hw + f && Math.abs(v) < c.hd + f; }
@@ -27,7 +28,7 @@ export class Jogador {
   normalLarga(x, z) { const e = 1.6, T = this.ter; return n.set(T.altura(x - e, z) - T.altura(x + e, z), 2 * e, T.altura(x, z - e) - T.altura(x, z + e)).normalize(); }
 
   passo(dt, E, t) {
-    const p = this.pos, v = this.vel; this.col.length = 0; this.arv.colisores(p.x, p.z, this.col);
+    if (this.veic) { this.veic.dirige(dt, E, t, this); this.roll = 0; this.merg = 0; this.desenha(dt, t, 0, 0); return; } const p = this.pos, v = this.vel; this.col.length = 0; this.arv.colisores(p.x, p.z, this.col);
     const cy = this.cam.yaw, fx = Math.sin(cy), fz = Math.cos(cy), mag = Math.min(1, Math.hypot(E.x, E.y)); let ix = fx * E.y - fz * E.x, iz = fz * E.y + fx * E.x; const pulo = E.foi('pulo'); this.tTrava -= dt; if (this.tTrava > 0) { ix = iz = 0; }
     const w = this.agua(p.x, p.z); this.nivelAgua = w; const vento = this.vento = this.ventoEm(p.x, p.z); let curva = 0; const T = this.ter;
     if (['chao', 'senta'].includes(this.modo) && this.folego < this.folegoMax) this.folego = Math.min(this.folegoMax, this.folego + dt * (this.correndo ? 0 : 30)); if (this.cansado && this.folego > this.folegoMax * .32) this.cansado = false; this.correndo = false;
@@ -72,18 +73,18 @@ export class Jogador {
     const q = -v.y; p.y = h; v.y = 0; this.modo = 'chao'; if (q > 24) { this.tTrava = .8; this.tomba = .8; v.set(0, 0, 0); this.ev('tombo'); } else if (q > 2.5 || plan) this.ev('pousa', q); if (plan) { v.x = ix * Math.min(8.7, this.vh); v.z = iz * Math.min(8.7, this.vh); }
   }
   desenha(dt, t, mag, curva) {
-    const g = this.p.g, p = this.pos; if (this.tomba > 0) this.tomba -= dt; const modo = this.tomba > 0 ? 'tombo' : this.modo === 'escada' ? 'escala' : this.modo; let incl = 0; if (this.modo === 'escala') { this.normalLarga(p.x, p.z); incl = -(Math.acos(clamp(1 - n.y)) - Math.PI / 2) * 0 - (n.y) * .55 * 0 + Math.asin(clamp(n.y, 0, .9)) * .8; }
-    this.incl = amortece(this.incl || 0, incl, 10, dt); g.position.copy(p); if (this.modo === 'escala') { const L = Math.hypot(n.x, n.z) || 1; g.position.x += n.x / L * .3; g.position.z += n.z / L * .3; g.position.y += .05; } g.rotation.set(this.incl, this.dir, this.roll); this.p.anima(dt, { modo, vel: this.vh, vy: this.vel.y, t, curva: curva * 4, merg: this.merg, fala: this.fala });
-    if (this.pipa.visible) { const s = this.abre * this.abre * (3 - 2 * this.abre); this.pipa.scale.set(.2 + .8 * s, .2 + .8 * s, .2 + .8 * s); this.pipa.rotation.x = -.04 + this.merg * .3 + Math.sin(t * 5) * .012; this.pipa.position.y = 2.02 - this.merg * .04; this.pipa.position.z = .1 + (.42 + .55 * this.merg) * .9; }
-    g.updateMatrixWorld(); const an = a.set(.05, .46, -.1).applyMatrix4(this.p.tronco.matrixWorld), ve = this.vento * 14 + 2, wx = -this.vel.x * 3 + ve * .88, wz = -this.vel.z * 3 + ve * .42; this.lenco[0].passo(an, dt, wx, wz, t, p.y - .02); an.set(-.06, .45, -.1).applyMatrix4(this.p.tronco.matrixWorld); this.lenco[1].passo(an, dt, wx, wz, t + 3, p.y - .02);
+    const g = this.p.g, p = this.pos; if (this.tomba > 0) this.tomba -= dt; const modo = this.pose ? this.pose : this.tomba > 0 ? 'tombo' : this.modo === 'escada' ? 'escala' : this.modo; let incl = 0; if (this.modo === 'escala') { this.normalLarga(p.x, p.z); incl = -(Math.acos(clamp(1 - n.y)) - Math.PI / 2) * 0 - (n.y) * .55 * 0 + Math.asin(clamp(n.y, 0, .9)) * .8; }
+    this.incl = amortece(this.incl || 0, incl, 10, dt); g.position.copy(p); if (this.modo === 'escala') { const L = Math.hypot(n.x, n.z) || 1; g.position.x += n.x / L * .3; g.position.z += n.z / L * .3; g.position.y += .05; } g.rotation.set(this.incl, this.dir, this.roll); this.p.anima(dt, { modo, vel: this.vh, vy: this.vel.y, t, curva: curva * 4, merg: this.merg, fala: this.fala, vento: this.vento, puxa: this.puxa, acena: this.acena, livre: this.livreMao, golpe: this.golpe > 0 ? 1 - this.golpe / .42 : 0 }); if (this.golpe > 0) this.golpe -= dt;
+    if (this.pipa.visible) { const s = this.abre * this.abre * (3 - 2 * this.abre); this.pipa.scale.set(.2 + .8 * s, .2 + .8 * s, .2 + .8 * s); this.pipa.rotation.x = -.04 + this.merg * .3 + Math.sin(t * 5) * .012; this.pipa.position.y = 2.28 - this.merg * .2; this.pipa.position.z = .1 + (.42 + .55 * this.merg) * .9; }
+    g.updateMatrixWorld();
     if (this.pipa.visible) this.rab[0].passo(b.set(0, .18, -1.32).applyMatrix4(this.pipa.matrixWorld), dt, -this.vel.x * 6, -this.vel.z * 6, t);
   }
   camera(cam, dt, E, t) {
-    const c = this.cam, p = this.pos; c.yaw -= E.gx * E.sens; c.pit = clamp(c.pit + E.gy * E.sens * E.inv, -.75, 1.35); if (E.roda) c.dAlvo = clamp(c.dAlvo + E.roda * .7, 2.4, 11); const pl = this.modo === 'plana', mov = this.vh > 1.5;
+    const c = this.cam, p = this.pos; c.yaw -= E.gx * E.sens; c.pit = clamp(c.pit + E.gy * E.sens * E.inv, -.75, 1.35); if (E.roda) c.dAlvo = clamp(c.dAlvo + E.roda * .7, 2.4, 11); const pl = this.modo === 'plana', mov = this.vh > 1.5 || (this.veic && this.vel.lengthSq() > 4);
     if ((E.toque || E.ps || pl) && E.semCam > (pl ? 1.1 : 1.6) && mov && this.modo !== 'escala') c.yaw += clamp(dAng(c.yaw, this.dir), -1, 1) * dt * (pl ? 1.15 : .75); if (pl && E.semCam > 1.6) c.pit = amortece(c.pit, .26 + this.merg * .25, .8, dt);
     if (c.fala) { c.yaw += dAng(c.yaw, c.fala.yaw) * (1 - Math.exp(-3.6 * dt)); c.pit = amortece(c.pit, .1, 3, dt); }
-    const alto = this.modo === 'nada' ? 1.1 : 1.32; b.copy(p); b.y += alto + (pl ? .7 : 0); if (c.fala) b.lerp(c.fala.p, .5); if (c.pos.lengthSq() < 1) c.foco.copy(b); c.foco.x = amortece(c.foco.x, b.x, pl ? 14 : 18, dt); c.foco.z = amortece(c.foco.z, b.z, pl ? 14 : 18, dt); c.foco.y = amortece(c.foco.y, b.y, this.modo === 'chao' ? 11 : 16, dt);
-    const D = (c.fala ? 3.7 : c.dAlvo) * (pl ? 1.5 : this.modo === 'escala' ? 1.15 : 1) + (pl ? this.vh * .07 : 0), cp = Math.cos(c.pit), dx = -Math.sin(c.yaw) * cp, dy = Math.sin(c.pit), dz = -Math.cos(c.yaw) * cp; let d = D; for (let k = .5; k <= D; k += .35) { const x = c.foco.x + dx * k, y = c.foco.y + dy * k, z = c.foco.z + dz * k; let bate = y < this.ter.altura(x, z) + .28; if (!bate) for (const o of this.obras.col.perto(x, z)) if (y > o.y0 && y < o.y1 + .15 && (o.t ? o.r > .6 : o.hw > .5 && o.hd > .3) && this.dentro(o, x, z, .18)) { bate = true; break; } if (bate) { d = Math.max(.7, k - .4); break; } }
+    const alto = this.modo === 'nada' ? 1.1 : 1.45; b.copy(p); b.y += alto + (pl ? .7 : 0); if (c.fala) b.lerp(c.fala.p, .5); if (c.pos.lengthSq() < 1) c.foco.copy(b); c.foco.x = amortece(c.foco.x, b.x, pl ? 14 : 18, dt); c.foco.z = amortece(c.foco.z, b.z, pl ? 14 : 18, dt); c.foco.y = amortece(c.foco.y, b.y, this.modo === 'chao' ? 11 : 16, dt);
+    const D = (c.fala ? 3.7 : c.dAlvo) * (pl ? 1.5 : this.modo === 'escala' ? 1.15 : 1) + (pl ? this.vh * .07 : 0), cp = Math.cos(c.pit), dx = -Math.sin(c.yaw) * cp, dy = Math.sin(c.pit), dz = -Math.cos(c.yaw) * cp; let d = D; for (let k = .5; k <= D; k += .35) { const x = c.foco.x + dx * k, y = c.foco.y + dy * k, z = c.foco.z + dz * k; let bate = y < this.ter.altura(x, z) + .28; if (!bate) for (const o of this.obras.col.perto(x, z)) if (y > o.y0 && y < o.y1 + .15 && (o.t ? o.r > .6 : o.hw > .5 && o.hd > .3) && this.dentro(o, x, z, o.hw > 2 ? .6 : .18)) { bate = true; break; } if (bate) { d = Math.max(.7, k - .4); break; } }
     c.d = d < c.d ? amortece(c.d, d, 22, dt) : amortece(c.d, d, 3.4, dt); c.pos.set(c.foco.x + dx * c.d, c.foco.y + dy * c.d, c.foco.z + dz * c.d); const hh = Math.max(this.ter.altura(c.pos.x, c.pos.z) + .3, this.agua(c.pos.x, c.pos.z) + .22); if (c.pos.y < hh) c.pos.y = hh; c.treme = Math.max(0, c.treme - dt * 1.8); const s = c.treme * c.treme * .22; cam.position.copy(c.pos); cam.position.x += Math.sin(t * 47) * s; cam.position.y += Math.sin(t * 59) * s; cam.lookAt(c.foco.x, c.foco.y + (c.d < 2 ? .1 : 0), c.foco.z); if (this.roll) cam.rotateZ(this.roll * .16);
     c.fov = amortece(c.fov, 57 + (pl ? 5 + this.merg * 13 : this.correndo ? 6 : 0) + (this.impulso > 0 ? 7 : 0), 3.5, dt); if (Math.abs(cam.fov - c.fov) > .02) { cam.fov = c.fov; cam.updateProjectionMatrix(); } this.p.g.visible = c.d > .95; this.lenco.forEach(f => f.m.visible = c.d > .95);
   }

@@ -8,11 +8,11 @@ export const U = {
   uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uNevSol: { value: new THREE.Color() }, uNev: { value: .0004 }, uNevAlt: { value: 0 },
   uMo: { value: MOINHOS.map(m => new THREE.Vector4(m.x, m.z, 0, 0)) }, uCam: { value: new THREE.Vector3() },
   uSh: { value: null }, uRu: { value: null }, uRn: { value: null }, uAlt: { value: null }, uAltF: { value: null }, uCor: { value: null }, uNor: { value: null },
-  uPe: { value: new THREE.Vector3() }, uNoite: { value: 0 }, uNuv: { value: 1 }, uLua: { value: new THREE.Vector3(0, 1, 0) }, uDisco: { value: new THREE.Color(1, 1, 1) },
+  uPe: { value: new THREE.Vector3() }, uNoite: { value: 0 }, uChuva: { value: 0 }, uMolha: { value: 0 }, uArco: { value: 0 }, uRaio: { value: 0 }, uOnda: { value: .14 }, uNuv: { value: 1 }, uLua: { value: new THREE.Vector3(0, 1, 0) }, uDisco: { value: new THREE.Color(1, 1, 1) },
 };
 
 export const GLSL = /* glsl */`
-uniform float uT, uNev, uNevAlt, uNoite, uNuv; uniform vec3 uSol, uSolCor, uZen, uHor, uNevSol, uCam, uPe, uLua, uDisco;
+uniform float uT, uNev, uNevAlt, uNoite, uNuv, uChuva, uMolha, uArco, uRaio; uniform vec3 uSol, uSolCor, uZen, uHor, uNevSol, uCam, uPe, uLua, uDisco;
 uniform vec4 uMo[${MOINHOS.length}]; uniform sampler2D uSh, uRu, uRn;
 float vento(vec2 p){ float v=0.; for(int i=0;i<${MOINHOS.length};i++){ vec4 m=uMo[i]; v=max(v, m.w*smoothstep(m.z, m.z-90., distance(p,m.xy))); } return v; }
 float nuvem(vec2 p){ vec2 q=p*.00042+vec2(uT*.0035,uT*.0012); float n=texture2D(uRu,q).r*.65+texture2D(uRu,q*2.7+.3).r*.35; return 1.-.62*uNuv*smoothstep(.5,.66,n); }
@@ -60,7 +60,7 @@ export function veste(m, o = {}) {
       .replace('#include <color_fragment>', `#include <color_fragment>\n${o.some ? `{ float d_=distance(vW,uCam); if(smoothstep(${o.some[1].toFixed(1)},${o.some[0].toFixed(1)},d_)<=xadrez(gl_FragCoord.xy)) discard; }` : ''}\n${o.frag || ''}
         ${o.vida ? 'diffuseColor.rgb=mix(mix(vec3(dot(diffuseColor.rgb,vec3(.3,.55,.15))),diffuseColor.rgb,.64)*vec3(.98,.98,1.03), diffuseColor.rgb, vV);' : ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${o.folha ? 'normal=normalize(vNormal);' : ''}\n${o.fragN || ''}`)
-      .replace('#include <lights_fragment_begin>', luzes)
+      .replace('#include <lights_fragment_begin>', 'diffuseColor.rgb*=1.-.34*uMolha;\n' + luzes)
       .replace('#include <opaque_fragment>', `${o.folha ? `outgoingLight+=diffuseColor.rgb*uSolCor*solar(vW)*(.1+.55*pow(max(dot(normalize(vW-uCam),uSol),0.),3.))*${(o.folha).toFixed(2)};` : ''}
         ${o.borda ? `outgoingLight+=uSolCor*${o.borda.toFixed(2)}*pow(1.-max(dot(normalize(vNormal),normalize(vViewPosition)),0.),3.)*(.25+.75*max(dot(normalize(vW-uCam),uSol),0.));` : ''}${o.brilho || ''}\n#include <opaque_fragment>`)
       .replace('#include <fog_fragment>', 'gl_FragColor.rgb=nevoa(gl_FragColor.rgb,vW);');

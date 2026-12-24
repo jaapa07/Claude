@@ -30,13 +30,15 @@ export class Ceu {
       fragmentShader: `${GLSL} varying vec3 vD;
       float h21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5); }
       void main(){ vec3 d=normalize(vD), c=ceuCor(d); float s=dot(d,uSol);
-        c+=uDisco*(smoothstep(.99955,.9997,s)*14.+pow(max(s,0.),900.)*1.6)*(1.-uNoite);
+        c+=uDisco*(smoothstep(.99955,.9997,s)*14.+pow(max(s,0.),900.)*1.6)*(1.-uNoite)*(1.-uChuva);
         if(uNoite>.01){ vec2 q=vec2(atan(d.z,d.x)*60.,asin(clamp(d.y,-1.,1.))*95.); vec2 i=floor(q); float r=h21(i); vec2 f=fract(q)-.5-(vec2(h21(i+7.),h21(i+3.))-.5)*.7;
-          float br=step(.86,r)*smoothstep(.13,.0,length(f*vec2(max(d.y,.0)<.98?cos(asin(d.y)):1.,1.)))*(.5+.5*sin(uT*2.+r*90.)); c+=vec3(.8,.88,1.)*br*uNoite*smoothstep(.02,.25,d.y)*1.5;
-          float vl=texture2D(uRu,vec2(d.x*.6+d.y*.3,d.z*.5)).r; c+=vec3(.10,.11,.22)*uNoite*smoothstep(.4,.0,abs(d.x*.5+d.z*.8-.1))*vl;
+          float br=step(.86,r)*smoothstep(.13,.0,length(f*vec2(max(d.y,.0)<.98?cos(asin(d.y)):1.,1.)))*(.5+.5*sin(uT*2.+r*90.)); c+=vec3(.8,.88,1.)*br*(1.-uChuva)*uNoite*smoothstep(.02,.25,d.y)*1.5;
+          float vl=texture2D(uRu,vec2(d.x*.6+d.y*.3,d.z*.5)).r; c+=vec3(.10,.11,.22)*(1.-uChuva)*uNoite*smoothstep(.4,.0,abs(d.x*.5+d.z*.8-.1))*vl;
           float m=dot(d,uLua); vec3 a=normalize(cross(uLua,vec3(0,1,0))), b=cross(a,uLua); vec2 p=vec2(dot(d,a),dot(d,b))*36.; float disco=smoothstep(1.02,.97,length(p))*step(0.,m);
           c=mix(c,vec3(1.5,1.55,1.7)*(.72+.28*texture2D(uRu,p*.09+.2).g),disco*uNoite); c+=vec3(.35,.45,.8)*pow(max(m,0.),180.)*uNoite*.6; }
         if(d.y>.0){ vec2 p=d.xz/(d.y+.13)*.045+vec2(uT*.0006,0.); float n=texture2D(uRu,p*vec2(1.,2.1)).r*.6+texture2D(uRu,p*vec2(3.3,6.)+.4).g*.4; float ci=smoothstep(.52,.86,n)*smoothstep(.05,.35,d.y)*.5; c=mix(c,mix(uHor,uSolCor*.32+uZen*.4,.62)+uNevSol*pow(max(s,0.),5.)*.3,ci); }
+        if(uChuva>.01){ vec2 p=d.xz/(max(d.y,0.)+.2)*.075+uT*vec2(.0042,.0021); float n=texture2D(uRu,p).r*.6+texture2D(uRu,p*2.3+.3).g*.4; vec3 nv=mix(uHor*.42+uZen*.12,uHor*1.02,smoothstep(.34,.72,n)); c=mix(c,nv,uChuva*.92*smoothstep(-.03,.16,d.y)); c+=vec3(.62,.72,1.)*uRaio*smoothstep(.42,.72,n)*1.6; }
+        if(uArco>.01){ float an=acos(clamp(-s,-1.,1.)), k=(an-.695)/.048; if(k>0.&&k<1.){ vec3 a=clamp(vec3(1.5-abs(k*4.-3.4),1.5-abs(k*4.-2.),1.5-abs(k*4.-.7)),0.,1.); c+=a*sin(k*3.1416)*uArco*.34*smoothstep(-.05,.12,d.y); } c+=uHor*.07*uArco*smoothstep(.695,.5,an); }
         gl_FragColor=vec4(c,1.); }` });
     this.domo = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), dm); this.domo.frustumCulled = false; this.domo.renderOrder = -10; cena.add(this.domo);
     this.nuvens(q); this.sombraAlta();
@@ -67,7 +69,7 @@ export class Ceu {
       void main(){ vec4 t=texture2D(m,v); if(t.a<.01) discard; vec2 q=t.xy*2.-1.; vec3 n=normalize(R_*q.x+vec3(0,1,0)*q.y+F_*sqrt(max(0.,1.-dot(q,q)))); vec3 d=normalize(w-uCam);
         vec3 S=mix(uSol,uLua,uNoite); float l=clamp(dot(n,normalize(S+vec3(0,.25,0)))*.62+.42,0.,1.), fr=max(dot(d,S),0.);
         vec3 som=mix(uHor*.72+uZen*.18,uZen,.18), luz=uSolCor*mix(.31,.9,uNoite)+uHor*.3; vec3 c=mix(som,luz,l*l*(3.-2.*l)); c+=uNevSol*pow(fr,7.)*(1.-t.b)*.9; c=mix(c,som,.22*smoothstep(.1,-.8,q.y));
-        float dist=smoothstep(900.,4300.,vD); c=mix(c,mix(uHor,uZen,.12)+uNevSol*pow(fr,5.)*.4,dist*.72); gl_FragColor=vec4(c,t.a*smoothstep(4500.,3500.,vD)*smoothstep(160.,520.,vD)*.96); }` });
+        float dist=smoothstep(900.,4300.,vD); c=mix(c,mix(uHor,uZen,.12)+uNevSol*pow(fr,5.)*.4,dist*.72); c=mix(c,uHor*.8,uChuva*.8); gl_FragColor=vec4(c,t.a*smoothstep(4500.,3500.,vD)*smoothstep(160.,520.,vD)*.96*(1.-uChuva*.97)); }` });
     this.nuv = new THREE.Mesh(g, cm); this.nuv.frustumCulled = false; this.nuv.renderOrder = -5; this.cena.add(this.nuv);
   }
   // Para cada ponto do mapa: até que altura ele está na sombra do relevo.
@@ -86,10 +88,13 @@ export class Ceu {
     const noite = ss(18.6, 19.4, h) + ss(5.7, 4.9, h); U.uNoite.value = clamp(noite);
     U.uSol.value.copy(sd); U.uLua.value.copy(ld); U.uZen.value.copy(c(1)); U.uHor.value.copy(c(2)); const forca = f(4); U.uSolCor.value.copy(c(3)).multiplyScalar(forca); U.uDisco.value.copy(c(3)); U.uNevSol.value.copy(c(5)).multiplyScalar(1 - clamp(noite) * .85);
     U.uNev.value = .00042 + neb * .0011; U.uNevAlt.value = neb * .0042; U.uNuv.value = 1 - clamp(noite) * .6;
+    // tempestade: apaga o sol, acinzenta o céu e fecha a névoa
+    const k = this.temp || 0, cinza = (u, f, g) => { const q = u.value, l = (q.r * .3 + q.g * .59 + q.b * .11) * f; q.lerp(new THREE.Color(l * g[0], l * g[1], l * g[2]), .9 * k); };
+    const nt = clamp(noite); if (k > .001) { cinza(U.uZen, lerp(.62, 1.7, nt), [.82, 1, 1.2]); cinza(U.uHor, lerp(.4, 1.5, nt), [.86, 1, 1.1]); U.uSolCor.value.multiplyScalar(1 - lerp(.84, .35, nt) * k); U.uNevSol.value.multiplyScalar(1 - .95 * k); U.uNev.value += .0012 * k; } U.uChuva.value = k; const raio = U.uRaio.value; if (raio > .01) { U.uZen.value.addScalar(raio * .12); U.uHor.value.addScalar(raio * .16); }
     const L = noite > .5 ? ld : sd; const Ly = L.clone(); Ly.y = Math.max(Ly.y, .13); Ly.normalize(); this.L = Ly;
     // perto da troca sol/lua a luz direta apaga
     const troca = clamp(Math.abs(noite - .5) * 2); this.sol.color.copy(c(3)); this.sol.intensity = forca * ss(0, .5, troca) * ss(-.02, .1, L.y + .02);
-    this.amb.color.copy(c(6)); this.amb.groundColor.copy(c(7)); this.amb.intensity = f(8) * 1.45;
+    this.amb.color.copy(c(6)); this.amb.groundColor.copy(c(7)); this.amb.intensity = f(8) * 1.45 * (1 + lerp(.12, .9, nt) * k) + raio * 2.4; this.sol.intensity *= 1 - lerp(.88, .45, nt) * k; if (k > .001) { const l = this.amb.color.r * .3 + this.amb.color.g * .59 + this.amb.color.b * .11; this.amb.color.lerp(new THREE.Color(l * .9, l, l * 1.12), .7 * k); }
     const s = this.sol, tx = this.R * 2 / s.shadow.mapSize.x, fr = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion); fr.y = 0; fr.normalize();
     const p = foco.clone().addScaledVector(fr, this.R * .55), m = new THREE.Matrix4().lookAt(Ly, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), inv = m.clone().invert(); p.applyMatrix4(inv); p.x = Math.round(p.x / tx) * tx; p.y = Math.round(p.y / tx) * tx; p.applyMatrix4(m);
     s.target.position.copy(p); s.position.copy(p).addScaledVector(Ly, 260); s.target.updateMatrixWorld();

@@ -36,7 +36,7 @@ export class Efeitos {
   passo(dt, t, cam, noite) {
     const A = this.A.array, B = this.B.array; for (let i = 0; i < this.N; i++) { const p = this.pt[i], o = i * 4; if (p.v <= 0) { A[o + 3] = 0; continue; } p.v -= dt; p.vy -= p.g * dt; const d = Math.exp(-dt * 1.4); p.vx *= d; p.vz *= d; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const k = Math.max(0, p.v / p.v0); A[o] = p.x; A[o + 1] = p.y; A[o + 2] = p.z; A[o + 3] = p.t * (1 + (1 - k) * p.cr); B[o] = p.c.r * p.k; B[o + 1] = p.c.g * p.k; B[o + 2] = p.c.b * p.k; B[o + 3] = Math.min(1, k * 1.6) * p.a; } this.A.needsUpdate = this.B.needsUpdate = true;
     const b = this.agua.base, dq = Math.hypot(b[0] - cam.position.x, b[2] - cam.position.z); if (dq < 330 && Math.random() < dt * 26) this.solta(1, { x: b[0], y: 1.5, z: b[2] }, { esp: 13, espY: 3, f: 4, vy: 2.4, v: 2.6, t: 5, cr: 1.6, cor: '#ffffff', a: .3 });
-    if ((this.tl -= dt) < 0 && this.pts.length) { this.tl = .4; const P = this.jog.pos, L = this.focos.map(f => [Math.hypot(f[0] - P.x, f[1] - P.y, f[2] - P.z), f]).sort((a, b) => a[0] - b[0]); this.pts.forEach((l, i) => { l.position.set(L[i][1][0], L[i][1][1], L[i][1][2]); l.f = L[i][0] < 70 ? L[i][1][3] : 0; }); } this.pts.forEach((l, i) => l.intensity = (l.f || 0) * noite * 15 * (.9 + .1 * Math.sin(t * 13 + i * 4)));
+    if ((this.tl -= dt) < 0 && this.pts.length) { this.tl = .4; const P = this.jog.pos, L = this.focos.map(f => [Math.hypot(f[0] - P.x, f[1] - P.y, f[2] - P.z), f]).sort((a, b) => a[0] - b[0]); this.pts.forEach((l, i) => { l.q = L[i][1]; l.f = L[i][0] < 70 ? L[i][1][3] : 0; }); } this.pts.forEach((l, i) => { if (l.q) l.position.set(l.q[0], l.q[1], l.q[2]); l.intensity = (l.f || 0) * noite * 15 * (.9 + .1 * Math.sin(t * 13 + i * 4)); });
   }
 }
 
