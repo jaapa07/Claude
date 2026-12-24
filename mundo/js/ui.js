@@ -6,7 +6,7 @@ import { UI_FALA } from './ui-fala.js';
 import { UI_MAPA } from './ui-mapa.js';
 import { UI_DIARIO } from './ui-diario.js';
 
-const ABAS = ['pausa', 'mapa', 'diario', 'album', 'ajustes', 'controles', 'creditos'], KBD = /<kbd>([^<]+)<\/kbd>/g;
+const ABAS = ['pausa', 'mapa', 'diario', 'album', 'herois', 'ajustes', 'controles', 'creditos'], KBD = /<kbd>([^<]+)<\/kbd>/g;
 export class UI {
   constructor(d) {
     this.d = d; this.bus = $('#bussola').getContext('2d'); this.el = { obj: $('#objetivo'), conta: $('#conta b'), rel: $('#relogio'), fol: $('#folego'), arco: $('#folego .v'), marca: $('#marca'), acao: $('#acao'), dica: $('#dica'), lugar: $('#lugar'), avisos: $('#avisos'), fala: $('#fala'), painel: $('#painel'), mapa: $('#mapa'), ficha: $('#ficha') }; this.tFol = 0; this.v3 = new THREE.Vector3(); this.pintaMapa(); this.vista = { x: 0, z: 200, k: .28 };

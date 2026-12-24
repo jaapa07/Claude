@@ -1,4 +1,5 @@
 // Conversas com os moradores fora da campanha e a câmera de conversa.
+import { VIAJANTES } from './viajantes.js';
 import * as THREE from 'three';
 import { clamp, dAng, fovRet } from './ruido.js';
 import { U } from './mat.js';
@@ -39,10 +40,10 @@ export const CONVERSAS = {
   // em que ponto a história está, para quem comenta de fora
   ato() { const E = this.E; if (this.camp.on) { const S = this.camp.S; return S.fim ? 6 : S.c === 7 ? S.p >= 6 ? 5 : 4 : S.c >= 4 ? 3 : S.c >= 2 ? 2 : E.moinhos.colina ? 1 : 0; } return Object.keys(E.moinhos).length === 6 ? 7 : E.moinhos.colina ? 1 : 0; },
   // ---------- câmera de conversa
-  quem(nome) { return nome === 'Téo' ? this.eu ||= { nome, teo: 1, pos: this.jog.pos, p: this.jog.p } : this.gente.find(g => g.nome === nome) || this.vida.povo.find(v => v.nome === nome); },
+  quem(nome) { return nome === 'Téo' || nome === VIAJANTES[this.cia.eu].nome ? this.eu ||= { nome, teo: 1, pos: this.jog.pos, p: this.jog.p } : this.cia.quem(nome) || this.gente.find(g => g.nome === nome) || this.vida.povo.find(v => v.nome === nome); },
   // Dá a volta em quem fala e fica no melhor lugar: rosto livre de parede, de gente e do próprio Téo, perto de onde a câmera já estava e, se der, do lado do sol.
   filma(q) {
-    const J = this.jog, c = J.cam, T = this.ter, C = this.obras.col, corpo = q.p.g.position, rosto = o => o.set(corpo.x, corpo.y + (q.teo ? 1.63 : q.p.rosto), corpo.z), R = rosto(V()), asp = innerWidth / innerHeight, D0 = (asp < 1 ? 2.75 : 2.2) * (q.teo || q.p.rosto > 1.2 ? 1 : .84);
+    const J = this.jog, c = J.cam, T = this.ter, C = this.obras.col, corpo = q.p.g.position, rosto = o => o.set(corpo.x, corpo.y + q.p.rosto, corpo.z), R = rosto(V()), asp = innerWidth / innerHeight, D0 = (asp < 1 ? 2.75 : 2.2) * (q.teo || q.p.rosto > 1.2 ? 1 : .84);
     let ux = J.pos.x - R.x, uz = J.pos.z - R.z; const du = Math.hypot(ux, uz) || 1, perto = Math.max(du, 1.4), tx = R.x + ux / du * perto, tz = R.z + uz / du * perto, base = q.teo ? J.dir : Math.atan2(ux, uz), atual = c.yaw + Math.PI, sol = U.uSol.value, dia = .55 * (1 - U.uNoite.value) * (1 - U.uChuva.value);
     const donos = new Set(this.gente.map(g => g.c)), arv = [], outros = [...this.gente, ...this.vida.povo].filter(o => o !== q && !o.levado && Math.hypot(o.pos.x - R.x, o.pos.z - R.z) < 9); this.arv.colisores(R.x, R.z, arv);
     // distância, no chão, de um ponto ao caminho entre a câmera e o rosto

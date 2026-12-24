@@ -7,6 +7,7 @@ const RITMO = { Moacir: 25, Raimundo: 30, Tonho: 38, Nina: 58, Bel: 66, Lia: 56 
 export const UI_FALA = {
   // falas
   fala(nome, linhas, op, voz = 440) {
+    { const c = this.jogo?.cia; if (c && c.eu !== 'teo') { nome = c.trata(nome); linhas = [].concat(linhas).map(l => c.trata(l)); } }
     $('#cartao').classList.remove('on'); const c = this.el.fala, [b, , , im] = c.children, r = retrato(nome); im.onerror ||= () => { im.hidden = true; im.removeAttribute('src'); c.classList.add('sem'); };
     return new Promise(ok => {
       this.fl = { nome, linhas: [].concat(linhas), i: 0, op, ok, voz, n: 0, v: RITMO[nome] || 46 }; const novo = c.hidden ? 'entra' : b.textContent !== nome ? 'troca' : ''; c.hidden = false; b.textContent = nome; c.classList.toggle('sem', !r); c.classList.toggle('papel', PAPEL.test(nome));

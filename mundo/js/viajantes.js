@@ -1,0 +1,22 @@
+// Os heróis: quem são, onde ficam, o que dizem e em que ajudam. Só dados, para os menus, os retratos e a companhia usarem.
+// fem: como os vizinhos chamam quem está jogando. longe: a que distância do centro do lugar a pessoa fica
+export const VIAJANTES = {
+  teo: { nome: 'Téo', arma: 'Espada e escudo', cor: '#3f7f9a', em: [78.5, 1003], onde: 'no portal da vila', voz: 215, pipa: 0, ajuda: 'Conhece as estradas da ilha: correr cansa menos.',
+    papo: ['Vim atrás de um dragão. Achei uma ilha inteira.', 'O segredo da armadura é não sentar em cima do escudo.', 'O Caramelo gosta de você. Ele também gosta de graveto, mas ainda conta.'], vem: 'Vamos. O Caramelo já está na frente.', fica: 'Fico no portal, de olho no cais.' },
+  aurora: { nome: 'Aurora', fem: 1, arma: 'Lança', cor: '#b8433a', lug: 'acampamento', longe: 5, onde: 'no Acampamento do Alpinista', voz: 330, pipa: 3, ajuda: 'Escalar ao lado dela gasta metade do fôlego.',
+    oi: ['Você subiu até aqui de armadura? Então já somos duas pessoas teimosas.', 'Meu nome é Aurora. Medi este Pico com a lança: deu trezentas lanças e uma bolha no pé.', 'Se você for escalar, me chama. Eu mostro onde pôr a mão, e a subida cansa a metade.'],
+    papo: ['Escalar é simples: a pedra não sai do lugar, e você também não devia.', 'A lança? Serve de cajado, de varal e de régua. Lança mesmo, nunca precisei.', 'Lá de cima dá para ver onde o vento faz a curva.'], vem: 'Até que enfim. Eu estava conversando com a barraca.', fica: 'Volto para o acampamento. Alguém tem que vigiar o fogo.' },
+  lis: { nome: 'Lis', fem: 1, arma: 'Arco', cor: '#4f8a4a', lug: 'ruinas', longe: 8, onde: 'nas Ruínas da Mata', voz: 470, pipa: 1, ajuda: 'Avista os bichos que faltam no seu Álbum.',
+    oi: ['Shhh. Tem uma arara bem ali. Tinha. Oi.', 'Eu sou a Lis. O arco é do meu avô, mas eu só atiro em coco, e o coco quase sempre ganha.', 'Conheço os bichos daqui pelo barulho. Se eu for junto, aviso quando passar perto de um que falta no seu Álbum.'],
+    papo: ['O lobo-guará tem cara de bravo e come fruta. Igual ao meu tio.', 'Bicho não foge de quem anda devagar. Foge de quem anda de lata.', 'Já contei onze cantos diferentes hoje. Um era o Caramelo.'], vem: 'Vou na ponta do pé. Você vai fazendo esse barulho aí mesmo.', fica: 'Fico na mata. Hoje a coruja prometeu aparecer.' },
+  celeste: { nome: 'Celeste', fem: 1, arma: 'Cajado', cor: '#6a4aa0', lug: 'circulo', longe: 5, onde: 'no Círculo das Pedras', voz: 390, pipa: 5, ajuda: 'O cristal do cajado ilumina o caminho de noite.',
+    oi: ['Nove pedras. Contei quarenta vezes. Na trigésima deu dez, mas era uma capivara.', 'Celeste, prazer. Estudo o que brilha: estrela, vaga-lume e este cristal, que acende sozinho quando escurece.', 'Não sei por que ele acende. Mas, se você for andar de noite, eu ilumino o caminho.'],
+    papo: ['Magia é só uma pergunta que ainda não acharam educado responder.', 'A Íris me emprestou a luneta. Devolvi com dedo na lente. Não conta para ela.', 'As pedras cantam quando o vento passa. Eu canto junto, mas ninguém pediu.'], vem: 'Deixa eu só apagar as contas do chão. Pronto.', fica: 'Volto para as pedras. Uma delas ainda me deve explicação.' },
+  caio: { nome: 'Caio', arma: 'Espada', cor: '#41508c', lug: 'ponte', longe: 16, onde: 'na Ponte Velha', voz: 230, pipa: 4, ajuda: 'Corta capim junto com você, e aparecem mais búzios.',
+    oi: ['Pode passar. Eu estou guardando a ponte. Ninguém pediu, mas alguém tinha que começar.', 'Caio. Treinei espada dez anos e cheguei numa ilha sem ninguém para enfrentar.', 'Então agora eu enfrento o capim. Cada moita esconde um búzio ou um sapo. Quer ajuda?'],
+    papo: ['O capim daqui luta bem. Eu respeito.', 'Meu mestre dizia: a melhor espada é a que fica na bainha. Ele nunca viu este matagal.', 'Se eu cair no rio, foi treino.'], vem: 'Fechado. Eu corto do lado de cá, você do lado de lá.', fica: 'Volto para a ponte. Ela sente a minha falta.' },
+};
+export const IDS = Object.keys(VIAJANTES);
+const TRATO = [[/\bcavaleiro\b/g, 'cavaleira'], [/\bCavaleiro\b/g, 'Cavaleira'], [/, rapaz\b/g, ', moça'], [/, menino\b/g, ', menina'], [/\bum cavaleira\b/g, 'uma cavaleira'], [/\bo cavaleira\b/g, 'a cavaleira']];
+// o que um vizinho diria para `eu` no lugar de Téo
+export function trata(eu, txt) { if (eu === 'teo' || typeof txt !== 'string') return txt; const g = VIAJANTES[eu]; txt = txt.replace(/\bTéo\b/g, g.nome).replace(/Téo/g, g.nome); if (g.fem) for (const [a, b] of TRATO) txt = txt.replace(a, b); return txt; }

@@ -36,7 +36,7 @@ body:not(.inicio) [data-aba=creditos]:not([aria-current]),.inicio nav :is([data-
 #painel h2{font:400 1.6em/1.1 Shrikhand,Georgia,serif;margin:0 0 .5em}
 
 /* pausa no meio de uma conversa ou de uma cena: só o que não mexe na história */
-.so :is(#painel nav,#abapausa) :is([data-aba=mapa],[data-aba=diario],[data-aba=album],[data-vai=mapa],[data-vai=diario],[data-vai=album]),.so .sojogo{display:none}
+.so :is(#painel nav,#abapausa) :is([data-aba=mapa],[data-aba=diario],[data-aba=album],[data-aba=herois],[data-vai=mapa],[data-vai=diario],[data-vai=album],[data-vai=herois]),.so .sojogo{display:none}
 /* pausa: o mundo fica à vista, à direita */
 #painel:has(#abapausa.on){background:linear-gradient(90deg,#052a34f7 0,#052a34d9 26%,#052a3480 62%,#052a3452);grid-template-rows:minmax(0,1fr)}#painel:has(#abapausa.on) nav{display:none}
 #abapausa.on{display:flex!important;align-items:center;justify-content:space-between;gap:5vw;padding:3vh max(6vw,24px)}#abapausa .menu{display:grid;justify-items:start;gap:.2em;width:20em;flex:none;margin:auto 0}
@@ -77,3 +77,16 @@ body:not(.inicio) [data-aba=creditos]:not([aria-current]),.inicio nav :is([data-
 
 /* contraste: painéis sem transparência e textos com chão firme */
 .contraste #painel{background:#042229}.contraste #painel:has(#abapausa.on){background:linear-gradient(90deg,#042229 0,#042229f2 60%,#042229d9)}.contraste #titulo{background:linear-gradient(75deg,#042229 0,#042229f2 40%,#04222900 68%)}.contraste .extras button{background:#04191f;box-shadow:inset 0 0 0 2px #fff6e6}.contraste .lin small,.contraste .quadro small,.contraste #agora :is(dt,.salvo){opacity:1}.contraste .seg button,.contraste .lin>button{box-shadow:inset 0 0 0 2px #ffffff8c}
+/* ---------- heróis */
+#painel #abaherois{padding:1.2em max(4vw,20px) 3em}#abaherois header{max-width:46em;margin-bottom:1.3em}#abaherois header p{margin:0}
+.herois{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1em;max-width:104em}
+.herois li{position:relative;display:flex;flex-direction:column;background:var(--papel);color:#0b3440;border-radius:1.1em;overflow:hidden;box-shadow:0 .25em 0 #04252e80}
+.herois li.eu,.herois li.junto{box-shadow:0 0 0 .22em var(--sol),0 .35em 0 .22em #04252e80}
+.herois figure{margin:0;background:var(--c)}.herois img{display:block;width:100%;aspect-ratio:3/4;max-height:36vh;object-fit:cover;object-position:50% 4%}
+.herois li>div{display:flex;flex-direction:column;flex:1;padding:.8em 1em 1em}.herois h3{font:400 1.55em/1.05 Shrikhand,Georgia,serif;margin:0;color:var(--c)}.herois small{font-weight:700;opacity:.75}.herois p{margin:.45em 0 0;line-height:1.35}
+.herois .est{font-weight:800;font-size:.95em}.herois .bt{margin-top:auto;padding-top:.8em;display:grid;gap:.45em}
+.herois .bt button{width:100%;min-height:2.6em;border-radius:.65em;background:#0b344014;color:#0b3440;font-weight:800;padding:0 .6em}.herois .bt button:hover{background:#0b344026}.herois .bt button:first-child{background:var(--fogo);color:#fff}.herois .bt button:first-child:hover{filter:brightness(1.08)}
+@media(max-width:1100px){.herois{gap:.7em}.herois li>div{padding:.7em .75em .8em}.herois p{font-size:.94em}}
+@media(max-width:960px){.herois{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.herois{grid-template-columns:1fr;gap:.9em}.herois li{flex-direction:row}.herois figure{flex:0 0 8.2em}.herois img{height:100%;max-height:none;aspect-ratio:auto}}
+@media(max-height:480px) and (min-width:701px){.herois{grid-template-columns:repeat(5,minmax(12em,1fr));overflow-x:auto}.herois img{aspect-ratio:4/3;object-position:50% 12%}}

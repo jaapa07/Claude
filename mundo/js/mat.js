@@ -10,7 +10,7 @@ export const U = {
   uSh: { value: null }, uRu: { value: null }, uRn: { value: null }, uAlt: { value: null }, uAltF: { value: null }, uCor: { value: null }, uNor: { value: null },
   uPe: { value: new THREE.Vector3() }, uNoite: { value: 0 }, uChuva: { value: 0 }, uMolha: { value: 0 }, uArco: { value: 0 }, uRaio: { value: 0 }, uOnda: { value: .14 }, uNuv: { value: 1 }, uLua: { value: new THREE.Vector3(0, 1, 0) }, uDisco: { value: new THREE.Color(1, 1, 1) },
   // lampiões: força (acendem antes de escurecer), mapa de luz da vila e as duas chamas mais próximas (x, y, z, força)
-  uLampada: { value: 0 }, uLuz: { value: null }, uFogo: { value: [new THREE.Vector4(), new THREE.Vector4()] },
+  uLampada: { value: 0 }, uLuz: { value: null }, uFogo: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
   // frente de vento: centro x, z, raio, força
   uFrente: { value: new THREE.Vector4() },
 };
@@ -34,10 +34,10 @@ vec3 nevoa(vec3 c, vec3 w){ vec3 v=w-uCam; float d=length(v); vec3 dir=v/max(d,.
 `;
 // luz quente dos lampiões e das fogueiras num ponto: vale para tudo que veste o casaco, em qualquer qualidade
 const GLSL_LUZ = /* glsl */`
-uniform float uLampada; uniform sampler2D uLuz; uniform vec4 uFogo[2];
-vec3 lampioes(vec3 w, vec3 n){ vec3 s=vec3(0.); if(uLampada<.01) return s; vec2 l=(w.xz-vec2(${LUZ_VILA[0].toFixed(1)},${LUZ_VILA[1].toFixed(1)}))/${LUZ_VILA[2].toFixed(1)}+.5, b=abs(l-.5);
+uniform float uLampada; uniform sampler2D uLuz; uniform vec4 uFogo[3];
+vec3 lampioes(vec3 w, vec3 n){ vec3 s=vec3(0.); if(uLampada<.01&&uFogo[2].w<.01) return s; vec2 l=(w.xz-vec2(${LUZ_VILA[0].toFixed(1)},${LUZ_VILA[1].toFixed(1)}))/${LUZ_VILA[2].toFixed(1)}+.5, b=abs(l-.5);
   if(max(b.x,b.y)<.498){ vec4 q=texture2D(uLuz,l); if(q.a>.01){ vec3 L=vec3((q.r-.5)*32.,4.+q.b*16.-w.y,(q.g-.5)*32.); float v=max(max(-L.y-.4,(L.y-4.)*.6),0.); s=vec3(1.,.6,.28)*q.a*q.a*1.7*uLampada/(1.+.16*v*v)*(.26+.74*max(dot(n,normalize(L))*.8+.2,0.)); } }
-  for(int i=0;i<2;i++){ vec4 f=uFogo[i]; if(f.w>.01){ vec3 L=f.xyz-w; float d=dot(L,L); if(d<480.){ float k=1.-d/480.; s+=vec3(1.,.5,.17)*f.w*k*k/(1.+d*.13)*(.26+.74*max(dot(n,L)/sqrt(d+.01)*.8+.2,0.)); } } } return s; }
+  for(int i=0;i<3;i++){ vec4 f=uFogo[i]; if(f.w>.01){ vec3 L=f.xyz-w; float d=dot(L,L); if(d<480.){ float k=1.-d/480.; s+=(i<2?vec3(1.,.5,.17):vec3(.4,.72,1.))*f.w*k*k/(1.+d*.13)*(.26+.74*max(dot(n,L)/sqrt(d+.01)*.8+.2,0.)); } } } return s; }
 `;
 export const GLSL_ALT = /* glsl */`
 uniform highp sampler2D uAlt;

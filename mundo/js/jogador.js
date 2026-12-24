@@ -24,7 +24,7 @@ export class Jogador {
     for (const c of this.col) { if (p.y + .55 >= c[4] || p.y + 1.2 < c[3]) continue; const dx = p.x - c[0], dz = p.z - c[1], d = Math.hypot(dx, dz), m = c[2] + R; if (d < m && d > 1e-4) { p.x = c[0] + dx / d * m; p.z = c[1] + dz / d * m; if (c[5]) borda = Math.min(borda, c[4] - p.y); this.tiraVel(dx / d, dz / d); } } return borda;
   }
   tiraVel(nx, nz) { const d = this.vel.x * nx + this.vel.z * nz; if (d < 0) { this.vel.x -= nx * d; this.vel.z -= nz * d; } }
-  gasta(q) { this.folego = Math.max(0, this.folego - q); if (this.folego <= 0 && !this.cansado) { this.cansado = true; this.ev('cansou'); } }
+  gasta(q) { if (this.modo === 'escala') q *= this.alento ?? 1; else if (this.modo === 'chao') q *= this.alentoC ?? 1; this.folego = Math.max(0, this.folego - q); if (this.folego <= 0 && !this.cansado) { this.cansado = true; this.ev('cansou'); } }
   abrePipa() { this.modo = 'plana'; this.vh = Math.max(9, Math.hypot(this.vel.x, this.vel.z) + 2); this.vel.y = Math.max(this.vel.y, -4); this.pipa.visible = true; this.abre = 0; this.rab.forEach(f => { f.m.visible = true; f.novo = true; }); this.ev('abre'); }
   fechaPipa() { if (this.pipa?.visible) { this.pipa.visible = false; this.rab.forEach(f => f.m.visible = false); this.ev?.('fecha'); } }
   normalLarga(x, z) { const e = 1.6, T = this.ter; return n.set(T.altura(x - e, z) - T.altura(x + e, z), 2 * e, T.altura(x, z - e) - T.altura(x, z + e)).normalize(); }

@@ -67,14 +67,15 @@
 <div id="fala" hidden><b></b><p></p><div></div><img alt="" hidden></div>
 <div id="toque"><div id="estica"><i></i></div><button data-b="menu" class="alto m">Menu</button><button data-b="mapa" class="alto mp">Mapa</button><button data-b="camera" class="f">Câmera</button><button data-b="chama" class="a">Assobiar</button><button data-b="vara" class="v">Pescar</button><button data-b="golpe" class="g">Espada</button><button data-b="fareja" class="q">Farejar</button><button data-b="corre" class="c">Correr</button><button data-b="solta" class="s">Soltar</button><button data-b="age" class="e">Agir</button><button data-b="pulo" class="p">Pular</button></div>
 <section id="painel" hidden aria-label="Menu">
-  <nav><button data-aba="pausa" class="volta">Pausa</button><button data-aba="mapa">Mapa</button><button data-aba="diario">Diário</button><button data-aba="album">Álbum</button><button data-aba="ajustes">Ajustes</button><button data-aba="controles">Controles</button><button data-aba="creditos">Créditos</button><button id="fechar" aria-label="Fechar">×</button></nav>
+  <nav><button data-aba="pausa" class="volta">Pausa</button><button data-aba="mapa">Mapa</button><button data-aba="diario">Diário</button><button data-aba="album">Álbum</button><button data-aba="herois">Heróis</button><button data-aba="ajustes">Ajustes</button><button data-aba="controles">Controles</button><button data-aba="creditos">Créditos</button><button id="fechar" aria-label="Fechar">×</button></nav>
   <div id="abapausa">
-    <div class="menu"><h2>Pausa</h2><button id="continua">Continuar</button><button data-vai="mapa">Mapa</button><button data-vai="diario">Diário</button><button data-vai="album">Álbum</button><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button id="sai">Salvar e voltar ao título</button></div>
+    <div class="menu"><h2>Pausa</h2><button id="continua">Continuar</button><button data-vai="mapa">Mapa</button><button data-vai="diario">Diário</button><button data-vai="album">Álbum</button><button data-vai="herois">Heróis</button><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button id="sai">Salvar e voltar ao título</button></div>
     <article id="agora"></article>
   </div>
   <div id="abamapa"><canvas id="mapa" aria-label="Mapa da ilha"></canvas><i id="eu" aria-hidden="true"></i><aside id="ladomapa"></aside><div id="lentemapa"><button data-z="+" aria-label="Aproximar">+</button><button data-z="-" aria-label="Afastar">−</button><button data-z="eu" aria-label="Onde estou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 1.500v5M12 17.500v5M1.500 12h5M17.500 12h5"/></svg></button><button data-z="?" aria-label="Símbolos do mapa">?</button></div><div id="ficha" hidden></div><p id="ajudamapa"></p></div>
   <div id="abadiario"></div>
   <div id="abaalbum"></div>
+  <div id="abaherois"></div>
   <div id="abaajustes"><div class="grupos">
     <section><h2>Leitura e conforto</h2>
       <div class="lin"><span>Tamanho da letra</span><div class="seg" data-op="letra" role="group" aria-label="Tamanho da letra"><button data-v="1">Normal</button><button data-v="1.2">Grande</button><button data-v="1.4">Maior</button></div></div>
@@ -102,7 +103,7 @@
       <label class="lin"><span>Mostrar quadros por segundo</span><input id="verfps" type="checkbox"></label>
     </section>
     <section class="sojogo"><h2>Jogo</h2>
-      <div class="lin"><span>Ficou preso?<small>Téo volta para o portal da vila. Nada se perde.</small></span><button id="destrava">Voltar para a vila</button></div>
+      <div class="lin"><span>Ficou preso?<small>Volta para o portal da vila. Nada se perde.</small></span><button id="destrava">Voltar para a vila</button></div>
       <div class="lin"><span>Começar do zero<small></small></span><button id="zera">Apagar progresso</button></div>
     </section>
   </div></div>
@@ -121,7 +122,7 @@
         <div class="modo"><button id="camp"><b>Campanha</b><span class="cvs"></span><small>&nbsp;</small></button><button id="campnovo" class="re" hidden>Recomeçar</button></div>
         <div class="modo"><button id="livre"><b>Ilha livre</b><span class="cvs"></span><small>&nbsp;</small></button><button id="livrenovo" class="re" hidden>Recomeçar</button></div>
       </div>
-      <div class="extras"><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button data-vai="creditos">Créditos</button></div>
+      <div class="extras"><button data-vai="herois">Heróis</button><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button data-vai="creditos">Créditos</button></div>
     </div>
   </div>
 </main>
