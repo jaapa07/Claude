@@ -10,6 +10,7 @@ const PAL = [
   [4.7, '#0b1740', '#2b3a6e', '#8fb0ff', .5, '#2a3568', '#5065ac', '#2a304a', 1.25],
   [5.8, '#2a4590', '#f0a184', '#ff9a5a', 1.2, '#ff8a4a', '#7d86b8', '#5a4650', 1.0],
   [7, '#3f7fcf', '#ffd2a0', '#ffc27a', 2.6, '#ffb060', '#93b4e0', '#92765c', 1.18],
+  [8.1, '#2f78d0', '#d3e6ea', '#ffe0ac', 3.2, '#ffd592', '#9cc2ea', '#9c8462', 1.26],
   [9.5, '#2f7fd8', '#bfe2f2', '#fff0d2', 3.4, '#ffe6b0', '#9cc8f2', '#a08a66', 1.3],
   [13, '#2476d4', '#b5dff4', '#fff6e4', 3.6, '#fff0c8', '#9fcdf6', '#a48f68', 1.32],
   [16, '#2f78cc', '#cfe2e6', '#ffe6b8', 3.4, '#ffdc98', '#9cc0ea', '#a2855e', 1.28],
@@ -23,7 +24,7 @@ export class Ceu {
   constructor(cena, ren, q) {
     this.hora = 8.2; this.ren = ren; this.cena = cena;
     this.sol = new THREE.DirectionalLight(0xffffff, 3); this.sol.castShadow = true; const s = this.sol.shadow, R = this.R = q.sombraR;
-    s.mapSize.set(q.sombra, q.sombra); Object.assign(s.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 520 }); s.bias = -.0006; s.normalBias = .06; s.radius = 2.2;
+    s.mapSize.set(q.sombra, q.sombra); Object.assign(s.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 520 }); s.bias = -.0001; s.normalBias = .03; s.radius = 2.2;
     this.amb = new THREE.HemisphereLight(0xffffff, 0x888866, 1); cena.add(this.sol, this.sol.target, this.amb);
     const dm = new THREE.ShaderMaterial({ uniforms: U, side: THREE.BackSide, depthWrite: false, fog: false,
       vertexShader: `varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position*100.,1.); gl_Position=p.xyww; }`,
@@ -86,6 +87,8 @@ export class Ceu {
     const an = (h - 6) / 12 * Math.PI * .96 + .06, sd = new THREE.Vector3(Math.cos(an), Math.sin(an) * .92, -.5 * Math.abs(Math.sin(an)) - .16).normalize(); // no hemisfério sul o sol passa pelo norte
     const ln = (h + (h < 12 ? 24 : 0) - 18) / 12 * Math.PI, ld = new THREE.Vector3(Math.cos(ln) * .8, Math.sin(ln) * .8 + .22, -.45).normalize();
     const noite = ss(18.6, 19.4, h) + ss(5.7, 4.9, h); U.uNoite.value = clamp(noite);
+    // lampiões e janelas acendem com o céu ainda claro, e também na tempestade
+    U.uLampada.value = Math.max(clamp(ss(17.1, 18.2, h) + ss(6.3, 5.5, h)), .85 * ss(.35, .8, this.temp || 0));
     U.uSol.value.copy(sd); U.uLua.value.copy(ld); U.uZen.value.copy(c(1)); U.uHor.value.copy(c(2)); const forca = f(4); U.uSolCor.value.copy(c(3)).multiplyScalar(forca); U.uDisco.value.copy(c(3)); U.uNevSol.value.copy(c(5)).multiplyScalar(1 - clamp(noite) * .85);
     U.uNev.value = .00042 + neb * .0011; U.uNevAlt.value = neb * .0042; U.uNuv.value = 1 - clamp(noite) * .6;
     // tempestade: apaga o sol, acinzenta o céu e fecha a névoa
