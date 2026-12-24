@@ -1,7 +1,7 @@
 import sys; import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from glb import *; from retarget import q2m
 from collections import defaultdict
-OUT='/home/user/Claude/valdouro/assets/'
+OUT=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','assets','')
 def save(g,blob,f):
     while len(blob)%4: blob.append(0)
     g['buffers']=[{'byteLength':len(blob)}]; js=json.dumps(g,separators=(',',':')).encode(); js+=b' '*(-len(js)%4)

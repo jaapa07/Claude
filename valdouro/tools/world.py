@@ -4,7 +4,7 @@ from scipy.ndimage import gaussian_filter, zoom, distance_transform_edt, map_coo
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from PIL import Image
-OUT='/home/user/Claude/valdouro/assets/'; N=1024; SZ=1536.; C=SZ/N; rng=np.random.default_rng(7)
+OUT=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','assets',''); N=1024; SZ=1536.; C=SZ/N; rng=np.random.default_rng(7)
 ax=(np.arange(N)+.5)*C-SZ/2; X,Z=np.meshgrid(ax,ax)  # [linha=z, coluna=x]
 @njit(parallel=True,cache=True)
 def perlin(X,Z,f,P,G):
