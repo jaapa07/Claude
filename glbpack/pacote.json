@@ -1,0 +1,8554 @@
+{
+ "unidade": "metro",
+ "frente": "+Z",
+ "cima": "+Y",
+ "encaixes": {
+  "socket_hand_r": "mão direita: raquete, com a origem do objeto no meio do cabo",
+  "socket_hand_l": "mão esquerda",
+  "socket_head": "boné, viseira, gorro ou capacete",
+  "socket_board": "skate ou prancha; anda com os movimentos",
+  "socket_ball": "bola; faz o caminho dela nos chutes, golpes e defesas"
+ },
+ "personagens": [
+  {
+   "id": "fut_camisa10",
+   "titulo": "Camisa 10",
+   "esporte": "futebol",
+   "altura": 1.83,
+   "arquivo": "personagens/futebol/fut_camisa10.glb",
+   "leve": "leve/personagens/futebol/fut_camisa10.glb",
+   "sprites": "sprites/personagens/futebol/fut_camisa10.json",
+   "retrato": "sprites/retratos/fut_camisa10.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "idle_olhar",
+     "rotulo": "Parado, olhando em volta",
+     "segundos": 4.63,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.402
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      2.539
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      3.075
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.6,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      5.839
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "shot",
+     "rotulo": "Chute",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.867,
+     "ponto_contato": [
+      -0.532,
+      0.11,
+      1.302
+     ],
+     "deslocamento": [
+      0.143,
+      0,
+      2.096
+     ]
+    },
+    {
+     "nome": "shot_left",
+     "rotulo": "Chute de esquerda",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "penalty_kick",
+     "rotulo": "Cobrança de pênalti",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.633,
+     "ponto_contato": [
+      -0.868,
+      0.11,
+      1.913
+     ],
+     "deslocamento": [
+      0.087,
+      0,
+      3.03
+     ]
+    },
+    {
+     "nome": "pass_short",
+     "rotulo": "Passe curto",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.933,
+     "ponto_contato": [
+      -0.564,
+      0.11,
+      0.736
+     ],
+     "deslocamento": [
+      -0.102,
+      0,
+      1.195
+     ]
+    },
+    {
+     "nome": "pass_lob",
+     "rotulo": "Lançamento",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.711,
+      0.11,
+      1.629
+     ],
+     "deslocamento": [
+      0.332,
+      0,
+      2.206
+     ]
+    },
+    {
+     "nome": "volley",
+     "rotulo": "Voleio",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.713,
+      0.669,
+      1.089
+     ],
+     "deslocamento": [
+      0.116,
+      0,
+      1.021
+     ]
+    },
+    {
+     "nome": "bicycle_kick",
+     "rotulo": "Bicicleta",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.7,
+     "ponto_contato": [
+      -0.108,
+      1.996,
+      -0.676
+     ],
+     "direcao": [
+      0,
+      0,
+      -1
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      -0.475
+     ]
+    },
+    {
+     "nome": "header",
+     "rotulo": "Cabeceio",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.0,
+      2.062,
+      0.382
+     ]
+    },
+    {
+     "nome": "chest_control",
+     "rotulo": "Domínio no peito",
+     "segundos": 1.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "dominada": 1.133
+    },
+    {
+     "nome": "juggle",
+     "rotulo": "Embaixadinha",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "knee_juggle",
+     "rotulo": "Embaixadinha com a coxa",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "slide_tackle",
+     "rotulo": "Carrinho",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.633,
+     "ponto_contato": [
+      -0.046,
+      0.11,
+      2.755
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.469
+     ]
+    },
+    {
+     "nome": "throw_in",
+     "rotulo": "Lateral com as mãos",
+     "segundos": 1.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "solta_bola": 0.867,
+     "deslocamento": [
+      0.0,
+      0,
+      0.234
+     ]
+    },
+    {
+     "nome": "fall_hit",
+     "rotulo": "Queda na falta",
+     "segundos": 1.1,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      -0.024,
+      0,
+      0.966
+     ]
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_hips",
+     "rotulo": "Mãos na cintura",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "protest",
+     "rotulo": "Reclamar com o juiz",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_head",
+     "rotulo": "Mãos na cabeça",
+     "segundos": 2.97,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 7.0,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate",
+     "rotulo": "Comemorar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_fist",
+     "rotulo": "Comemorar com o punho",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_point_sky",
+     "rotulo": "Apontar para o céu",
+     "segundos": 2.63,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_knee_slide",
+     "rotulo": "Escorregar de joelhos",
+     "segundos": 2.77,
+     "repete": false,
+     "usa": [],
+     "desliza": [
+      0.57,
+      1.6
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.513
+     ]
+    },
+    {
+     "nome": "celebrate_flip",
+     "rotulo": "Mortal",
+     "segundos": 1.5,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      1.169,
+      0,
+      0.773
+     ]
+    },
+    {
+     "nome": "celebrate_cartwheel",
+     "rotulo": "Estrela",
+     "segundos": 1.9,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      0.037,
+      0,
+      2.401
+     ]
+    },
+    {
+     "nome": "celebrate_dance",
+     "rotulo": "Dancinha",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_trophy",
+     "rotulo": "Levantar a taça",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "fut_zagueiro",
+   "titulo": "Zagueiro",
+   "esporte": "futebol",
+   "altura": 1.8,
+   "arquivo": "personagens/futebol/fut_zagueiro.glb",
+   "leve": "leve/personagens/futebol/fut_zagueiro.glb",
+   "sprites": "sprites/personagens/futebol/fut_zagueiro.json",
+   "retrato": "sprites/retratos/fut_zagueiro.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "idle_olhar",
+     "rotulo": "Parado, olhando em volta",
+     "segundos": 4.63,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.402
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      2.539
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      3.075
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.6,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      5.839
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "shot",
+     "rotulo": "Chute",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.867,
+     "ponto_contato": [
+      -0.532,
+      0.11,
+      1.302
+     ],
+     "deslocamento": [
+      0.143,
+      0,
+      2.096
+     ]
+    },
+    {
+     "nome": "shot_left",
+     "rotulo": "Chute de esquerda",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "penalty_kick",
+     "rotulo": "Cobrança de pênalti",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.633,
+     "ponto_contato": [
+      -0.868,
+      0.11,
+      1.913
+     ],
+     "deslocamento": [
+      0.087,
+      0,
+      3.03
+     ]
+    },
+    {
+     "nome": "pass_short",
+     "rotulo": "Passe curto",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.933,
+     "ponto_contato": [
+      -0.564,
+      0.11,
+      0.736
+     ],
+     "deslocamento": [
+      -0.102,
+      0,
+      1.195
+     ]
+    },
+    {
+     "nome": "pass_lob",
+     "rotulo": "Lançamento",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.711,
+      0.11,
+      1.629
+     ],
+     "deslocamento": [
+      0.332,
+      0,
+      2.206
+     ]
+    },
+    {
+     "nome": "volley",
+     "rotulo": "Voleio",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.713,
+      0.669,
+      1.089
+     ],
+     "deslocamento": [
+      0.116,
+      0,
+      1.021
+     ]
+    },
+    {
+     "nome": "bicycle_kick",
+     "rotulo": "Bicicleta",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.7,
+     "ponto_contato": [
+      -0.108,
+      1.996,
+      -0.676
+     ],
+     "direcao": [
+      0,
+      0,
+      -1
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      -0.475
+     ]
+    },
+    {
+     "nome": "header",
+     "rotulo": "Cabeceio",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.0,
+      2.062,
+      0.382
+     ]
+    },
+    {
+     "nome": "chest_control",
+     "rotulo": "Domínio no peito",
+     "segundos": 1.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "dominada": 1.133
+    },
+    {
+     "nome": "juggle",
+     "rotulo": "Embaixadinha",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "knee_juggle",
+     "rotulo": "Embaixadinha com a coxa",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "slide_tackle",
+     "rotulo": "Carrinho",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.633,
+     "ponto_contato": [
+      -0.046,
+      0.11,
+      2.755
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.469
+     ]
+    },
+    {
+     "nome": "throw_in",
+     "rotulo": "Lateral com as mãos",
+     "segundos": 1.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "solta_bola": 0.867,
+     "deslocamento": [
+      0.0,
+      0,
+      0.234
+     ]
+    },
+    {
+     "nome": "fall_hit",
+     "rotulo": "Queda na falta",
+     "segundos": 1.1,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      -0.024,
+      0,
+      0.966
+     ]
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_hips",
+     "rotulo": "Mãos na cintura",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "protest",
+     "rotulo": "Reclamar com o juiz",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_head",
+     "rotulo": "Mãos na cabeça",
+     "segundos": 2.97,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 7.0,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate",
+     "rotulo": "Comemorar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_fist",
+     "rotulo": "Comemorar com o punho",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_point_sky",
+     "rotulo": "Apontar para o céu",
+     "segundos": 2.63,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_knee_slide",
+     "rotulo": "Escorregar de joelhos",
+     "segundos": 2.77,
+     "repete": false,
+     "usa": [],
+     "desliza": [
+      0.57,
+      1.6
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.513
+     ]
+    },
+    {
+     "nome": "celebrate_flip",
+     "rotulo": "Mortal",
+     "segundos": 1.5,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      1.169,
+      0,
+      0.773
+     ]
+    },
+    {
+     "nome": "celebrate_cartwheel",
+     "rotulo": "Estrela",
+     "segundos": 1.9,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      0.037,
+      0,
+      2.401
+     ]
+    },
+    {
+     "nome": "celebrate_dance",
+     "rotulo": "Dancinha",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_trophy",
+     "rotulo": "Levantar a taça",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "fut_volante",
+   "titulo": "Volante",
+   "esporte": "futebol",
+   "altura": 1.81,
+   "arquivo": "personagens/futebol/fut_volante.glb",
+   "leve": "leve/personagens/futebol/fut_volante.glb",
+   "sprites": "sprites/personagens/futebol/fut_volante.json",
+   "retrato": "sprites/retratos/fut_volante.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "idle_olhar",
+     "rotulo": "Parado, olhando em volta",
+     "segundos": 4.63,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.402
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      2.539
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      3.075
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.6,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      5.839
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "shot",
+     "rotulo": "Chute",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.867,
+     "ponto_contato": [
+      -0.532,
+      0.11,
+      1.302
+     ],
+     "deslocamento": [
+      0.143,
+      0,
+      2.096
+     ]
+    },
+    {
+     "nome": "shot_left",
+     "rotulo": "Chute de esquerda",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "penalty_kick",
+     "rotulo": "Cobrança de pênalti",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.633,
+     "ponto_contato": [
+      -0.868,
+      0.11,
+      1.913
+     ],
+     "deslocamento": [
+      0.087,
+      0,
+      3.03
+     ]
+    },
+    {
+     "nome": "pass_short",
+     "rotulo": "Passe curto",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.933,
+     "ponto_contato": [
+      -0.564,
+      0.11,
+      0.736
+     ],
+     "deslocamento": [
+      -0.102,
+      0,
+      1.195
+     ]
+    },
+    {
+     "nome": "pass_lob",
+     "rotulo": "Lançamento",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.711,
+      0.11,
+      1.629
+     ],
+     "deslocamento": [
+      0.332,
+      0,
+      2.206
+     ]
+    },
+    {
+     "nome": "volley",
+     "rotulo": "Voleio",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.713,
+      0.669,
+      1.089
+     ],
+     "deslocamento": [
+      0.116,
+      0,
+      1.021
+     ]
+    },
+    {
+     "nome": "bicycle_kick",
+     "rotulo": "Bicicleta",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.7,
+     "ponto_contato": [
+      -0.108,
+      1.996,
+      -0.676
+     ],
+     "direcao": [
+      0,
+      0,
+      -1
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      -0.475
+     ]
+    },
+    {
+     "nome": "header",
+     "rotulo": "Cabeceio",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.0,
+      2.062,
+      0.382
+     ]
+    },
+    {
+     "nome": "chest_control",
+     "rotulo": "Domínio no peito",
+     "segundos": 1.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "dominada": 1.133
+    },
+    {
+     "nome": "juggle",
+     "rotulo": "Embaixadinha",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "knee_juggle",
+     "rotulo": "Embaixadinha com a coxa",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "slide_tackle",
+     "rotulo": "Carrinho",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.633,
+     "ponto_contato": [
+      -0.046,
+      0.11,
+      2.755
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.469
+     ]
+    },
+    {
+     "nome": "throw_in",
+     "rotulo": "Lateral com as mãos",
+     "segundos": 1.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "solta_bola": 0.867,
+     "deslocamento": [
+      0.0,
+      0,
+      0.234
+     ]
+    },
+    {
+     "nome": "fall_hit",
+     "rotulo": "Queda na falta",
+     "segundos": 1.1,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      -0.024,
+      0,
+      0.966
+     ]
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_hips",
+     "rotulo": "Mãos na cintura",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "protest",
+     "rotulo": "Reclamar com o juiz",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_head",
+     "rotulo": "Mãos na cabeça",
+     "segundos": 2.97,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 7.0,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate",
+     "rotulo": "Comemorar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_fist",
+     "rotulo": "Comemorar com o punho",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_point_sky",
+     "rotulo": "Apontar para o céu",
+     "segundos": 2.63,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_knee_slide",
+     "rotulo": "Escorregar de joelhos",
+     "segundos": 2.77,
+     "repete": false,
+     "usa": [],
+     "desliza": [
+      0.57,
+      1.6
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.513
+     ]
+    },
+    {
+     "nome": "celebrate_flip",
+     "rotulo": "Mortal",
+     "segundos": 1.5,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      1.169,
+      0,
+      0.773
+     ]
+    },
+    {
+     "nome": "celebrate_cartwheel",
+     "rotulo": "Estrela",
+     "segundos": 1.9,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      0.037,
+      0,
+      2.401
+     ]
+    },
+    {
+     "nome": "celebrate_dance",
+     "rotulo": "Dancinha",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_trophy",
+     "rotulo": "Levantar a taça",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "fut_goleiro",
+   "titulo": "Goleiro",
+   "esporte": "futebol",
+   "altura": 1.8,
+   "arquivo": "personagens/futebol/fut_goleiro.glb",
+   "leve": "leve/personagens/futebol/fut_goleiro.glb",
+   "sprites": "sprites/personagens/futebol/fut_goleiro.json",
+   "retrato": "sprites/retratos/fut_goleiro.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "idle_olhar",
+     "rotulo": "Parado, olhando em volta",
+     "segundos": 4.63,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.402
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      2.539
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      3.075
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.6,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      5.839
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "shot",
+     "rotulo": "Chute",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.867,
+     "ponto_contato": [
+      -0.532,
+      0.11,
+      1.302
+     ],
+     "deslocamento": [
+      0.143,
+      0,
+      2.096
+     ]
+    },
+    {
+     "nome": "shot_left",
+     "rotulo": "Chute de esquerda",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "penalty_kick",
+     "rotulo": "Cobrança de pênalti",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.633,
+     "ponto_contato": [
+      -0.868,
+      0.11,
+      1.913
+     ],
+     "deslocamento": [
+      0.087,
+      0,
+      3.03
+     ]
+    },
+    {
+     "nome": "pass_short",
+     "rotulo": "Passe curto",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.933,
+     "ponto_contato": [
+      -0.564,
+      0.11,
+      0.736
+     ],
+     "deslocamento": [
+      -0.102,
+      0,
+      1.195
+     ]
+    },
+    {
+     "nome": "pass_lob",
+     "rotulo": "Lançamento",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.711,
+      0.11,
+      1.629
+     ],
+     "deslocamento": [
+      0.332,
+      0,
+      2.206
+     ]
+    },
+    {
+     "nome": "volley",
+     "rotulo": "Voleio",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.713,
+      0.669,
+      1.089
+     ],
+     "deslocamento": [
+      0.116,
+      0,
+      1.021
+     ]
+    },
+    {
+     "nome": "bicycle_kick",
+     "rotulo": "Bicicleta",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.7,
+     "ponto_contato": [
+      -0.108,
+      1.996,
+      -0.676
+     ],
+     "direcao": [
+      0,
+      0,
+      -1
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      -0.475
+     ]
+    },
+    {
+     "nome": "header",
+     "rotulo": "Cabeceio",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.0,
+      2.062,
+      0.382
+     ]
+    },
+    {
+     "nome": "chest_control",
+     "rotulo": "Domínio no peito",
+     "segundos": 1.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "dominada": 1.133
+    },
+    {
+     "nome": "juggle",
+     "rotulo": "Embaixadinha",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "knee_juggle",
+     "rotulo": "Embaixadinha com a coxa",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "slide_tackle",
+     "rotulo": "Carrinho",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.633,
+     "ponto_contato": [
+      -0.046,
+      0.11,
+      2.755
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.469
+     ]
+    },
+    {
+     "nome": "throw_in",
+     "rotulo": "Lateral com as mãos",
+     "segundos": 1.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "solta_bola": 0.867,
+     "deslocamento": [
+      0.0,
+      0,
+      0.234
+     ]
+    },
+    {
+     "nome": "fall_hit",
+     "rotulo": "Queda na falta",
+     "segundos": 1.1,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      -0.024,
+      0,
+      0.966
+     ]
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_hips",
+     "rotulo": "Mãos na cintura",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "protest",
+     "rotulo": "Reclamar com o juiz",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_head",
+     "rotulo": "Mãos na cabeça",
+     "segundos": 2.97,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 7.0,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate",
+     "rotulo": "Comemorar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_fist",
+     "rotulo": "Comemorar com o punho",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_point_sky",
+     "rotulo": "Apontar para o céu",
+     "segundos": 2.63,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_knee_slide",
+     "rotulo": "Escorregar de joelhos",
+     "segundos": 2.77,
+     "repete": false,
+     "usa": [],
+     "desliza": [
+      0.57,
+      1.6
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.513
+     ]
+    },
+    {
+     "nome": "celebrate_flip",
+     "rotulo": "Mortal",
+     "segundos": 1.5,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      1.169,
+      0,
+      0.773
+     ]
+    },
+    {
+     "nome": "celebrate_cartwheel",
+     "rotulo": "Estrela",
+     "segundos": 1.9,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      0.037,
+      0,
+      2.401
+     ]
+    },
+    {
+     "nome": "celebrate_dance",
+     "rotulo": "Dancinha",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_trophy",
+     "rotulo": "Levantar a taça",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    },
+    {
+     "nome": "gk_idle",
+     "rotulo": "Goleiro pronto",
+     "segundos": 2.37,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "gk_side_left",
+     "rotulo": "Goleiro para a esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "gk_side_right",
+     "rotulo": "Goleiro para a direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "gk_dive_left",
+     "rotulo": "Ponte à esquerda",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "ponto_contato": [
+      2.102,
+      0.873,
+      0.095
+     ],
+     "deslocamento": [
+      2.159,
+      0,
+      0.126
+     ]
+    },
+    {
+     "nome": "gk_dive_right",
+     "rotulo": "Ponte à direita",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "ponto_contato": [
+      -2.102,
+      0.873,
+      0.095
+     ],
+     "deslocamento": [
+      -2.159,
+      0,
+      0.126
+     ]
+    },
+    {
+     "nome": "gk_catch",
+     "rotulo": "Defesa no alto",
+     "segundos": 1.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.5
+    },
+    {
+     "nome": "gk_hold",
+     "rotulo": "Segurar a bola",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "gk_throw",
+     "rotulo": "Reposição com a mão",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "solta_bola": 1.4,
+     "deslocamento": [
+      -1.052,
+      0,
+      0.623
+     ]
+    },
+    {
+     "nome": "gk_drop_kick",
+     "rotulo": "Tiro de meta voador",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.867,
+     "ponto_contato": [
+      -0.532,
+      0.278,
+      1.302
+     ],
+     "solta_bola": 0.433,
+     "deslocamento": [
+      0.143,
+      0,
+      2.096
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fut_atacante",
+   "titulo": "Atacante",
+   "esporte": "futebol",
+   "altura": 1.74,
+   "arquivo": "personagens/futebol/fut_atacante.glb",
+   "leve": "leve/personagens/futebol/fut_atacante.glb",
+   "sprites": "sprites/personagens/futebol/fut_atacante.json",
+   "retrato": "sprites/retratos/fut_atacante.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.67,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "idle_olhar",
+     "rotulo": "Parado, olhando em volta",
+     "segundos": 4.47,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.23,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.295
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.906
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.83,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      3.157
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.7,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      5.379
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "shot",
+     "rotulo": "Chute",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.867,
+     "ponto_contato": [
+      -0.55,
+      0.11,
+      1.36
+     ],
+     "deslocamento": [
+      0.148,
+      0,
+      2.176
+     ]
+    },
+    {
+     "nome": "shot_left",
+     "rotulo": "Chute de esquerda",
+     "segundos": 2.37,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "penalty_kick",
+     "rotulo": "Cobrança de pênalti",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.633,
+     "ponto_contato": [
+      -0.9,
+      0.11,
+      1.998
+     ],
+     "deslocamento": [
+      0.09,
+      0,
+      3.145
+     ]
+    },
+    {
+     "nome": "pass_short",
+     "rotulo": "Passe curto",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.933,
+     "ponto_contato": [
+      -0.586,
+      0.11,
+      0.777
+     ],
+     "deslocamento": [
+      -0.106,
+      0,
+      1.24
+     ]
+    },
+    {
+     "nome": "pass_lob",
+     "rotulo": "Lançamento",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.737,
+      0.11,
+      1.702
+     ],
+     "deslocamento": [
+      0.344,
+      0,
+      2.29
+     ]
+    },
+    {
+     "nome": "volley",
+     "rotulo": "Voleio",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.9,
+     "ponto_contato": [
+      -0.731,
+      0.677,
+      1.137
+     ],
+     "deslocamento": [
+      0.121,
+      0,
+      1.06
+     ]
+    },
+    {
+     "nome": "bicycle_kick",
+     "rotulo": "Bicicleta",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.7,
+     "ponto_contato": [
+      -0.11,
+      2.056,
+      -0.695
+     ],
+     "direcao": [
+      0,
+      0,
+      -1
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      -0.49
+     ]
+    },
+    {
+     "nome": "header",
+     "rotulo": "Cabeceio",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.0,
+      2.023,
+      0.316
+     ]
+    },
+    {
+     "nome": "chest_control",
+     "rotulo": "Domínio no peito",
+     "segundos": 1.83,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "dominada": 1.133
+    },
+    {
+     "nome": "juggle",
+     "rotulo": "Embaixadinha",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "knee_juggle",
+     "rotulo": "Embaixadinha com a coxa",
+     "segundos": 2.93,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "slide_tackle",
+     "rotulo": "Carrinho",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.633,
+     "ponto_contato": [
+      -0.048,
+      0.11,
+      2.837
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.547
+     ]
+    },
+    {
+     "nome": "throw_in",
+     "rotulo": "Lateral com as mãos",
+     "segundos": 1.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "solta_bola": 0.867,
+     "deslocamento": [
+      0.0,
+      0,
+      0.241
+     ]
+    },
+    {
+     "nome": "fall_hit",
+     "rotulo": "Queda na falta",
+     "segundos": 1.1,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      -0.025,
+      0,
+      1.003
+     ]
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 2.03,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_hips",
+     "rotulo": "Mãos na cintura",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "protest",
+     "rotulo": "Reclamar com o juiz",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "hands_on_head",
+     "rotulo": "Mãos na cabeça",
+     "segundos": 2.97,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 7.0,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 5.53,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate",
+     "rotulo": "Comemorar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_fist",
+     "rotulo": "Comemorar com o punho",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_point_sky",
+     "rotulo": "Apontar para o céu",
+     "segundos": 2.63,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_knee_slide",
+     "rotulo": "Escorregar de joelhos",
+     "segundos": 2.77,
+     "repete": false,
+     "usa": [],
+     "desliza": [
+      0.57,
+      1.6
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      2.591
+     ]
+    },
+    {
+     "nome": "celebrate_flip",
+     "rotulo": "Mortal",
+     "segundos": 1.5,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      1.213,
+      0,
+      0.802
+     ]
+    },
+    {
+     "nome": "celebrate_cartwheel",
+     "rotulo": "Estrela",
+     "segundos": 1.9,
+     "repete": false,
+     "usa": [],
+     "deslocamento": [
+      0.038,
+      0,
+      2.492
+     ]
+    },
+    {
+     "nome": "celebrate_dance",
+     "rotulo": "Dancinha",
+     "segundos": 5.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "celebrate_trophy",
+     "rotulo": "Levantar a taça",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "ten_regata",
+   "titulo": "Tenista de regata",
+   "esporte": "tenis",
+   "altura": 1.81,
+   "arquivo": "personagens/tenis/ten_regata.glb",
+   "leve": "leve/personagens/tenis/ten_regata.glb",
+   "sprites": "sprites/personagens/tenis/ten_regata.json",
+   "retrato": "sprites/retratos/ten_regata.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "ready",
+     "rotulo": "Posição de espera",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "split_step",
+     "rotulo": "Saltinho de preparação",
+     "segundos": 0.57,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.402
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      2.539
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      3.075
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.6,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      5.839
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "forehand",
+     "rotulo": "Direita (forehand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      -0.988,
+      0.905,
+      0.257
+     ]
+    },
+    {
+     "nome": "backhand",
+     "rotulo": "Esquerda (backhand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      0.838,
+      0.897,
+      0.285
+     ]
+    },
+    {
+     "nome": "slice",
+     "rotulo": "Slice",
+     "segundos": 1.23,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "ponto_contato": [
+      0.799,
+      1.095,
+      0.431
+     ]
+    },
+    {
+     "nome": "volley_fh",
+     "rotulo": "Voleio de direita",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      -0.684,
+      1.408,
+      0.658
+     ]
+    },
+    {
+     "nome": "volley_bh",
+     "rotulo": "Voleio de esquerda",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      0.554,
+      1.401,
+      0.641
+     ]
+    },
+    {
+     "nome": "lunge_fh",
+     "rotulo": "Alcance de direita",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      -1.534,
+      0.755,
+      0.377
+     ]
+    },
+    {
+     "nome": "lunge_bh",
+     "rotulo": "Alcance de esquerda",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      1.337,
+      0.774,
+      0.423
+     ]
+    },
+    {
+     "nome": "bounce_ball",
+     "rotulo": "Quicar a bola",
+     "segundos": 0.9,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "serve",
+     "rotulo": "Saque",
+     "segundos": 2.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.533,
+     "solta_bola": 0.733,
+     "ponto_contato": [
+      -0.097,
+      2.647,
+      0.509
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      0.409
+     ]
+    },
+    {
+     "nome": "smash",
+     "rotulo": "Smash",
+     "segundos": 1.47,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.097,
+      2.647,
+      0.509
+     ],
+     "deslocamento": [
+      0.001,
+      0,
+      0.39
+     ]
+    },
+    {
+     "nome": "fist_pump",
+     "rotulo": "Punho cerrado",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "cheer",
+     "rotulo": "Vibrar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "frustrated",
+     "rotulo": "Frustração",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "trophy",
+     "rotulo": "Levantar o troféu",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "ten_polo",
+   "titulo": "Tenista de polo",
+   "esporte": "tenis",
+   "altura": 1.82,
+   "arquivo": "personagens/tenis/ten_polo.glb",
+   "leve": "leve/personagens/tenis/ten_polo.glb",
+   "sprites": "sprites/personagens/tenis/ten_polo.json",
+   "retrato": "sprites/retratos/ten_polo.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "ready",
+     "rotulo": "Posição de espera",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "split_step",
+     "rotulo": "Saltinho de preparação",
+     "segundos": 0.57,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.402
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      2.539
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      3.075
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.6,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      5.839
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "forehand",
+     "rotulo": "Direita (forehand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      -0.988,
+      0.905,
+      0.257
+     ]
+    },
+    {
+     "nome": "backhand",
+     "rotulo": "Esquerda (backhand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      0.838,
+      0.897,
+      0.285
+     ]
+    },
+    {
+     "nome": "slice",
+     "rotulo": "Slice",
+     "segundos": 1.23,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "ponto_contato": [
+      0.799,
+      1.095,
+      0.431
+     ]
+    },
+    {
+     "nome": "volley_fh",
+     "rotulo": "Voleio de direita",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      -0.684,
+      1.408,
+      0.658
+     ]
+    },
+    {
+     "nome": "volley_bh",
+     "rotulo": "Voleio de esquerda",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      0.554,
+      1.401,
+      0.641
+     ]
+    },
+    {
+     "nome": "lunge_fh",
+     "rotulo": "Alcance de direita",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      -1.534,
+      0.755,
+      0.377
+     ]
+    },
+    {
+     "nome": "lunge_bh",
+     "rotulo": "Alcance de esquerda",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      1.337,
+      0.774,
+      0.423
+     ]
+    },
+    {
+     "nome": "bounce_ball",
+     "rotulo": "Quicar a bola",
+     "segundos": 0.9,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "serve",
+     "rotulo": "Saque",
+     "segundos": 2.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.533,
+     "solta_bola": 0.733,
+     "ponto_contato": [
+      -0.097,
+      2.647,
+      0.509
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      0.409
+     ]
+    },
+    {
+     "nome": "smash",
+     "rotulo": "Smash",
+     "segundos": 1.47,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.097,
+      2.647,
+      0.509
+     ],
+     "deslocamento": [
+      0.001,
+      0,
+      0.39
+     ]
+    },
+    {
+     "nome": "fist_pump",
+     "rotulo": "Punho cerrado",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "cheer",
+     "rotulo": "Vibrar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "frustrated",
+     "rotulo": "Frustração",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 2.83,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "trophy",
+     "rotulo": "Levantar o troféu",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "ten_saque",
+   "titulo": "Tenista do coque",
+   "esporte": "tenis",
+   "altura": 1.75,
+   "arquivo": "personagens/tenis/ten_saque.glb",
+   "leve": "leve/personagens/tenis/ten_saque.glb",
+   "sprites": "sprites/personagens/tenis/ten_saque.json",
+   "retrato": "sprites/retratos/ten_saque.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.67,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "ready",
+     "rotulo": "Posição de espera",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "split_step",
+     "rotulo": "Saltinho de preparação",
+     "segundos": 0.57,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.23,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.295
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.906
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.83,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      3.157
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.7,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      5.379
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "forehand",
+     "rotulo": "Direita (forehand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      -1.003,
+      0.935,
+      0.267
+     ]
+    },
+    {
+     "nome": "backhand",
+     "rotulo": "Esquerda (backhand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      0.848,
+      0.926,
+      0.295
+     ]
+    },
+    {
+     "nome": "slice",
+     "rotulo": "Slice",
+     "segundos": 1.23,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "ponto_contato": [
+      0.807,
+      1.128,
+      0.449
+     ]
+    },
+    {
+     "nome": "volley_fh",
+     "rotulo": "Voleio de direita",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      -0.694,
+      1.441,
+      0.676
+     ]
+    },
+    {
+     "nome": "volley_bh",
+     "rotulo": "Voleio de esquerda",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      0.56,
+      1.433,
+      0.659
+     ]
+    },
+    {
+     "nome": "lunge_fh",
+     "rotulo": "Alcance de direita",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      -1.566,
+      0.781,
+      0.388
+     ]
+    },
+    {
+     "nome": "lunge_bh",
+     "rotulo": "Alcance de esquerda",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      1.363,
+      0.794,
+      0.434
+     ]
+    },
+    {
+     "nome": "bounce_ball",
+     "rotulo": "Quicar a bola",
+     "segundos": 0.9,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "serve",
+     "rotulo": "Saque",
+     "segundos": 2.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.533,
+     "solta_bola": 0.733,
+     "ponto_contato": [
+      -0.113,
+      2.715,
+      0.524
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      0.422
+     ]
+    },
+    {
+     "nome": "smash",
+     "rotulo": "Smash",
+     "segundos": 1.47,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.113,
+      2.715,
+      0.524
+     ],
+     "deslocamento": [
+      0.001,
+      0,
+      0.402
+     ]
+    },
+    {
+     "nome": "fist_pump",
+     "rotulo": "Punho cerrado",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "cheer",
+     "rotulo": "Vibrar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "frustrated",
+     "rotulo": "Frustração",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 5.53,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "trophy",
+     "rotulo": "Levantar o troféu",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "ten_voleio",
+   "titulo": "Tenista da viseira",
+   "esporte": "tenis",
+   "altura": 1.73,
+   "arquivo": "personagens/tenis/ten_voleio.glb",
+   "leve": "leve/personagens/tenis/ten_voleio.glb",
+   "sprites": "sprites/personagens/tenis/ten_voleio.json",
+   "retrato": "sprites/retratos/ten_voleio.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.67,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "ready",
+     "rotulo": "Posição de espera",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "split_step",
+     "rotulo": "Saltinho de preparação",
+     "segundos": 0.57,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.23,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.295
+     ]
+    },
+    {
+     "nome": "jog",
+     "rotulo": "Trote",
+     "segundos": 0.8,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      1.906
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.83,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      3.157
+     ]
+    },
+    {
+     "nome": "sprint",
+     "rotulo": "Correr no máximo",
+     "segundos": 0.7,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      5.379
+     ]
+    },
+    {
+     "nome": "strafe_left",
+     "rotulo": "Passo lateral à esquerda",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      -0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "strafe_right",
+     "rotulo": "Passo lateral à direita",
+     "segundos": 0.43,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0.0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "run_back",
+     "rotulo": "Correr de costas",
+     "segundos": 0.53,
+     "repete": true,
+     "usa": [],
+     "velocidade": [
+      0,
+      0,
+      0.0
+     ]
+    },
+    {
+     "nome": "forehand",
+     "rotulo": "Direita (forehand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      -1.003,
+      0.935,
+      0.267
+     ]
+    },
+    {
+     "nome": "backhand",
+     "rotulo": "Esquerda (backhand)",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.6,
+     "ponto_contato": [
+      0.848,
+      0.926,
+      0.295
+     ]
+    },
+    {
+     "nome": "slice",
+     "rotulo": "Slice",
+     "segundos": 1.23,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.533,
+     "ponto_contato": [
+      0.807,
+      1.128,
+      0.449
+     ]
+    },
+    {
+     "nome": "volley_fh",
+     "rotulo": "Voleio de direita",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      -0.694,
+      1.441,
+      0.676
+     ]
+    },
+    {
+     "nome": "volley_bh",
+     "rotulo": "Voleio de esquerda",
+     "segundos": 0.97,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.367,
+     "ponto_contato": [
+      0.56,
+      1.433,
+      0.659
+     ]
+    },
+    {
+     "nome": "lunge_fh",
+     "rotulo": "Alcance de direita",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      -1.566,
+      0.781,
+      0.388
+     ]
+    },
+    {
+     "nome": "lunge_bh",
+     "rotulo": "Alcance de esquerda",
+     "segundos": 1.3,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.433,
+     "ponto_contato": [
+      1.363,
+      0.794,
+      0.434
+     ]
+    },
+    {
+     "nome": "bounce_ball",
+     "rotulo": "Quicar a bola",
+     "segundos": 0.9,
+     "repete": true,
+     "usa": [
+      "ball"
+     ]
+    },
+    {
+     "nome": "serve",
+     "rotulo": "Saque",
+     "segundos": 2.57,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 1.533,
+     "solta_bola": 0.733,
+     "ponto_contato": [
+      -0.113,
+      2.715,
+      0.524
+     ],
+     "deslocamento": [
+      0.0,
+      0,
+      0.422
+     ]
+    },
+    {
+     "nome": "smash",
+     "rotulo": "Smash",
+     "segundos": 1.47,
+     "repete": false,
+     "usa": [
+      "ball"
+     ],
+     "contato": 0.733,
+     "ponto_contato": [
+      -0.113,
+      2.715,
+      0.524
+     ],
+     "deslocamento": [
+      0.001,
+      0,
+      0.402
+     ]
+    },
+    {
+     "nome": "fist_pump",
+     "rotulo": "Punho cerrado",
+     "segundos": 3.2,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "cheer",
+     "rotulo": "Vibrar",
+     "segundos": 3.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "frustrated",
+     "rotulo": "Frustração",
+     "segundos": 4.3,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "sad",
+     "rotulo": "Triste",
+     "segundos": 3.3,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "wave",
+     "rotulo": "Aceno",
+     "segundos": 5.53,
+     "repete": false,
+     "usa": []
+    },
+    {
+     "nome": "clap",
+     "rotulo": "Aplauso",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": []
+    },
+    {
+     "nome": "trophy",
+     "rotulo": "Levantar o troféu",
+     "segundos": 2.97,
+     "repete": true,
+     "usa": [
+      "ball"
+     ],
+     "trofeu": "prenda o trofeu em socket_ball"
+    }
+   ]
+  },
+  {
+   "id": "ska_afro",
+   "titulo": "Skatista black power",
+   "esporte": "skate",
+   "altura": 1.87,
+   "arquivo": "personagens/skate/ska_afro.glb",
+   "leve": "leve/personagens/skate/ska_afro.glb",
+   "sprites": "sprites/personagens/skate/ska_afro.json",
+   "retrato": "sprites/retratos/ska_afro.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.27,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.05
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.63,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.41
+     ],
+     "contato": 0.433,
+     "impulso_fim": 0.767
+    },
+    {
+     "nome": "ride",
+     "rotulo": "Andar no skate",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "crouch",
+     "rotulo": "Agachado",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "ollie",
+     "rotulo": "Ollie",
+     "segundos": 1.63,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.7,
+     "pouso": 0.967,
+     "altura": 0.54,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "kickflip",
+     "rotulo": "Kickflip",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.73,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "shove_it",
+     "rotulo": "Shove-it",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.58,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "grind_5050",
+     "rotulo": "Grind 50-50",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ],
+     "altura_trilho": 0.045
+    },
+    {
+     "nome": "manual",
+     "rotulo": "Manual",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "turn_left",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": 35.0,
+     "inclinacao": 12.5
+    },
+    {
+     "nome": "turn_right",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": -35.0,
+     "inclinacao": -12.5
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.833,
+     "pouso": 1.233,
+     "altura": 1.25,
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ],
+     "agarra": [
+      0.733,
+      0.933
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "air",
+     "rotulo": "No ar",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.467,
+     "solta": 1.267,
+     "velocidade": [
+      0,
+      0,
+      3.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.93,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "deslocamento": [
+      -0.45,
+      0,
+      2.45
+     ],
+     "contato": 0.533
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 3.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 2.13,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ska_franja",
+   "titulo": "Skatista de moletom",
+   "esporte": "skate",
+   "altura": 1.73,
+   "arquivo": "personagens/skate/ska_franja.glb",
+   "leve": "leve/personagens/skate/ska_franja.glb",
+   "sprites": "sprites/personagens/skate/ska_franja.json",
+   "retrato": "sprites/retratos/ska_franja.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.67,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      0.88
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.83,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.27
+     ]
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.63,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.5
+     ],
+     "contato": 0.433,
+     "impulso_fim": 0.767
+    },
+    {
+     "nome": "ride",
+     "rotulo": "Andar no skate",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "crouch",
+     "rotulo": "Agachado",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "ollie",
+     "rotulo": "Ollie",
+     "segundos": 1.63,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.7,
+     "pouso": 0.967,
+     "altura": 0.54,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "kickflip",
+     "rotulo": "Kickflip",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.73,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "shove_it",
+     "rotulo": "Shove-it",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.58,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "grind_5050",
+     "rotulo": "Grind 50-50",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ],
+     "altura_trilho": 0.045
+    },
+    {
+     "nome": "manual",
+     "rotulo": "Manual",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "turn_left",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": 35.0,
+     "inclinacao": 12.5
+    },
+    {
+     "nome": "turn_right",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": -35.0,
+     "inclinacao": -12.5
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.833,
+     "pouso": 1.233,
+     "altura": 1.23,
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ],
+     "agarra": [
+      0.733,
+      0.933
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "air",
+     "rotulo": "No ar",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.467,
+     "solta": 1.267,
+     "velocidade": [
+      0,
+      0,
+      3.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.93,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "deslocamento": [
+      -0.5,
+      0,
+      2.55
+     ],
+     "contato": 0.533
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 3.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 2.13,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ska_bone",
+   "titulo": "Skatista de boné",
+   "esporte": "skate",
+   "altura": 1.81,
+   "arquivo": "personagens/skate/ska_bone.glb",
+   "leve": "leve/personagens/skate/ska_bone.glb",
+   "sprites": "sprites/personagens/skate/ska_bone.json",
+   "retrato": "sprites/retratos/ska_bone.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.27,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.05
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.63,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.41
+     ],
+     "contato": 0.433,
+     "impulso_fim": 0.767
+    },
+    {
+     "nome": "ride",
+     "rotulo": "Andar no skate",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "crouch",
+     "rotulo": "Agachado",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "ollie",
+     "rotulo": "Ollie",
+     "segundos": 1.63,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.7,
+     "pouso": 0.967,
+     "altura": 0.54,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "kickflip",
+     "rotulo": "Kickflip",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.73,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "shove_it",
+     "rotulo": "Shove-it",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.58,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "grind_5050",
+     "rotulo": "Grind 50-50",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ],
+     "altura_trilho": 0.045
+    },
+    {
+     "nome": "manual",
+     "rotulo": "Manual",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "turn_left",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": 35.0,
+     "inclinacao": 12.5
+    },
+    {
+     "nome": "turn_right",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": -35.0,
+     "inclinacao": -12.5
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.833,
+     "pouso": 1.233,
+     "altura": 1.25,
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ],
+     "agarra": [
+      0.733,
+      0.933
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "air",
+     "rotulo": "No ar",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.467,
+     "solta": 1.267,
+     "velocidade": [
+      0,
+      0,
+      3.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.93,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "deslocamento": [
+      -0.45,
+      0,
+      2.45
+     ],
+     "contato": 0.533
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 3.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 2.13,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ska_rabo",
+   "titulo": "Skatista de rabo de cavalo",
+   "esporte": "skate",
+   "altura": 1.82,
+   "arquivo": "personagens/skate/ska_rabo.glb",
+   "leve": "leve/personagens/skate/ska_rabo.glb",
+   "sprites": "sprites/personagens/skate/ska_rabo.json",
+   "retrato": "sprites/retratos/ska_rabo.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.27,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.05
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.63,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.41
+     ],
+     "contato": 0.433,
+     "impulso_fim": 0.767
+    },
+    {
+     "nome": "ride",
+     "rotulo": "Andar no skate",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "crouch",
+     "rotulo": "Agachado",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "ollie",
+     "rotulo": "Ollie",
+     "segundos": 1.63,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.7,
+     "pouso": 0.967,
+     "altura": 0.54,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "kickflip",
+     "rotulo": "Kickflip",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.73,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "shove_it",
+     "rotulo": "Shove-it",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.58,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "grind_5050",
+     "rotulo": "Grind 50-50",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ],
+     "altura_trilho": 0.045
+    },
+    {
+     "nome": "manual",
+     "rotulo": "Manual",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "turn_left",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": 35.0,
+     "inclinacao": 12.5
+    },
+    {
+     "nome": "turn_right",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": -35.0,
+     "inclinacao": -12.5
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.833,
+     "pouso": 1.233,
+     "altura": 1.25,
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ],
+     "agarra": [
+      0.733,
+      0.933
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "air",
+     "rotulo": "No ar",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.467,
+     "solta": 1.267,
+     "velocidade": [
+      0,
+      0,
+      3.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.93,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "deslocamento": [
+      -0.45,
+      0,
+      2.45
+     ],
+     "contato": 0.533
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 3.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 2.13,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ska_loiro",
+   "titulo": "Skatista loiro",
+   "esporte": "skate",
+   "altura": 1.81,
+   "arquivo": "personagens/skate/ska_loiro.glb",
+   "leve": "leve/personagens/skate/ska_loiro.glb",
+   "sprites": "sprites/personagens/skate/ska_loiro.json",
+   "retrato": "sprites/retratos/ska_loiro.png",
+   "movimentos": [
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 2.73,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.27,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.05
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.63,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.42
+     ],
+     "contato": 0.433,
+     "impulso_fim": 0.767
+    },
+    {
+     "nome": "ride",
+     "rotulo": "Andar no skate",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "crouch",
+     "rotulo": "Agachado",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "ollie",
+     "rotulo": "Ollie",
+     "segundos": 1.63,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.7,
+     "pouso": 0.967,
+     "altura": 0.54,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "kickflip",
+     "rotulo": "Kickflip",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.73,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "shove_it",
+     "rotulo": "Shove-it",
+     "segundos": 1.7,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.733,
+     "pouso": 1.033,
+     "altura": 0.58,
+     "velocidade": [
+      0,
+      0,
+      4.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "grind_5050",
+     "rotulo": "Grind 50-50",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ],
+     "altura_trilho": 0.045
+    },
+    {
+     "nome": "manual",
+     "rotulo": "Manual",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      3.5
+     ]
+    },
+    {
+     "nome": "turn_left",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": 35.0,
+     "inclinacao": 12.5
+    },
+    {
+     "nome": "turn_right",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      4.5
+     ],
+     "giro": -35.0,
+     "inclinacao": -12.5
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "pop": 0.433,
+     "apice": 0.833,
+     "pouso": 1.233,
+     "altura": 1.25,
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ],
+     "agarra": [
+      0.733,
+      0.933
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "air",
+     "rotulo": "No ar",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      5.0
+     ]
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 1.97,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.467,
+     "solta": 1.267,
+     "velocidade": [
+      0,
+      0,
+      3.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.93,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "deslocamento": [
+      -0.45,
+      0,
+      2.45
+     ],
+     "contato": 0.533
+    },
+    {
+     "nome": "get_up",
+     "rotulo": "Levantar",
+     "segundos": 3.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 2.13,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nev_laranja",
+   "titulo": "Snowboarder laranja",
+   "esporte": "snow",
+   "altura": 1.83,
+   "arquivo": "personagens/snow/nev_laranja.glb",
+   "leve": "leve/personagens/snow/nev_laranja.glb",
+   "sprites": "sprites/personagens/snow/nev_laranja.json",
+   "retrato": "sprites/retratos/nev_laranja.png",
+   "movimentos": [
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "glide",
+     "rotulo": "Deslizar",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "carveLeft",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": 38.0,
+     "inclinacao": 34.0,
+     "borda": "calcanhar"
+    },
+    {
+     "nome": "carveRight",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": -38.0,
+     "inclinacao": -34.0,
+     "borda": "ponta"
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.4,
+     "solta": 1.467,
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      4.0
+     ]
+    },
+    {
+     "nome": "tuck",
+     "rotulo": "Agachado para velocidade",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      20.0
+     ]
+    },
+    {
+     "nome": "jumpCharge",
+     "rotulo": "Carregar o salto",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      12.0
+     ]
+    },
+    {
+     "nome": "takeoff",
+     "rotulo": "Decolagem",
+     "segundos": 0.8,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.333
+    },
+    {
+     "nome": "airIdle",
+     "rotulo": "No ar",
+     "segundos": 1.6,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.2
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.4,
+     "agarra": [
+      0.4,
+      0.933
+     ]
+    },
+    {
+     "nome": "spin",
+     "rotulo": "Giro",
+     "segundos": 1.2,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.6,
+     "giro": 360,
+     "meio": 0.6
+    },
+    {
+     "nome": "flip",
+     "rotulo": "Mortal",
+     "segundos": 1.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 2.0,
+     "giro": -360,
+     "meio": 0.7
+    },
+    {
+     "nome": "landSoft",
+     "rotulo": "Aterrissagem leve",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.2,
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "landHard",
+     "rotulo": "Aterrissagem pesada",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.167,
+     "mao_na_neve": [
+      0.4,
+      0.667
+     ],
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "grind",
+     "rotulo": "Corrimão",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      7.0
+     ],
+     "altura_trilho": 0.026
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.47,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.46
+     ],
+     "contato": 0.467,
+     "impulso_fim": 0.8
+    },
+    {
+     "nome": "hit",
+     "rotulo": "Trombada",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.1,
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.6,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.833
+    },
+    {
+     "nome": "recover",
+     "rotulo": "Recuperar o equilíbrio",
+     "segundos": 3.03,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "de_pe": 2.2
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "defeat",
+     "rotulo": "Derrota",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "liftIdle",
+     "rotulo": "No teleférico",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "altura_assento": 0.742,
+     "no_ar": true
+    },
+    {
+     "nome": "liftEnter",
+     "rotulo": "Sentar no teleférico",
+     "segundos": 2.9,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 1.267,
+     "sobe": 1.567,
+     "altura_assento": 0.742,
+     "altura_assento_embarque": 0.456
+    },
+    {
+     "nome": "liftExit",
+     "rotulo": "Sair do teleférico",
+     "segundos": 2.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.7,
+     "de_pe": 1.3,
+     "altura_assento": 0.742,
+     "altura_assento_desembarque": 0.497,
+     "velocidade": [
+      0,
+      0,
+      2.0
+     ]
+    },
+    {
+     "nome": "jump360",
+     "rotulo": "Salto completo 360",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 1.7,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpFlip",
+     "rotulo": "Salto completo com mortal",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 2.83,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpGrab",
+     "rotulo": "Salto completo com grab",
+     "segundos": 3.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.517,
+     "pouso": 2.1,
+     "altura": 2.2,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true,
+     "agarra": [
+      1.411,
+      1.736
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nev_violeta",
+   "titulo": "Snowboarder violeta",
+   "esporte": "snow",
+   "altura": 1.74,
+   "arquivo": "personagens/snow/nev_violeta.glb",
+   "leve": "leve/personagens/snow/nev_violeta.glb",
+   "sprites": "sprites/personagens/snow/nev_violeta.json",
+   "retrato": "sprites/retratos/nev_violeta.png",
+   "movimentos": [
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.23,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.29
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.83,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.27
+     ]
+    },
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "glide",
+     "rotulo": "Deslizar",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "carveLeft",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": 38.0,
+     "inclinacao": 34.0,
+     "borda": "calcanhar"
+    },
+    {
+     "nome": "carveRight",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": -38.0,
+     "inclinacao": -34.0,
+     "borda": "ponta"
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.4,
+     "solta": 1.467,
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      4.0
+     ]
+    },
+    {
+     "nome": "tuck",
+     "rotulo": "Agachado para velocidade",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      20.0
+     ]
+    },
+    {
+     "nome": "jumpCharge",
+     "rotulo": "Carregar o salto",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      12.0
+     ]
+    },
+    {
+     "nome": "takeoff",
+     "rotulo": "Decolagem",
+     "segundos": 0.8,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.333
+    },
+    {
+     "nome": "airIdle",
+     "rotulo": "No ar",
+     "segundos": 1.6,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.2
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.4,
+     "agarra": [
+      0.4,
+      0.933
+     ]
+    },
+    {
+     "nome": "spin",
+     "rotulo": "Giro",
+     "segundos": 1.2,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.6,
+     "giro": 360,
+     "meio": 0.6
+    },
+    {
+     "nome": "flip",
+     "rotulo": "Mortal",
+     "segundos": 1.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 2.0,
+     "giro": -360,
+     "meio": 0.7
+    },
+    {
+     "nome": "landSoft",
+     "rotulo": "Aterrissagem leve",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.2,
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "landHard",
+     "rotulo": "Aterrissagem pesada",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.167,
+     "mao_na_neve": [
+      0.4,
+      0.667
+     ],
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "grind",
+     "rotulo": "Corrimão",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      7.0
+     ],
+     "altura_trilho": 0.026
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.47,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.47
+     ],
+     "contato": 0.467,
+     "impulso_fim": 0.8
+    },
+    {
+     "nome": "hit",
+     "rotulo": "Trombada",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.1,
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.6,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.833
+    },
+    {
+     "nome": "recover",
+     "rotulo": "Recuperar o equilíbrio",
+     "segundos": 3.03,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "de_pe": 2.2
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "defeat",
+     "rotulo": "Derrota",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "liftIdle",
+     "rotulo": "No teleférico",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "altura_assento": 0.765,
+     "no_ar": true
+    },
+    {
+     "nome": "liftEnter",
+     "rotulo": "Sentar no teleférico",
+     "segundos": 2.9,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 1.267,
+     "sobe": 1.567,
+     "altura_assento": 0.765,
+     "altura_assento_embarque": 0.471
+    },
+    {
+     "nome": "liftExit",
+     "rotulo": "Sair do teleférico",
+     "segundos": 2.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.7,
+     "de_pe": 1.3,
+     "altura_assento": 0.765,
+     "altura_assento_desembarque": 0.512,
+     "velocidade": [
+      0,
+      0,
+      2.0
+     ]
+    },
+    {
+     "nome": "jump360",
+     "rotulo": "Salto completo 360",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 1.68,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpFlip",
+     "rotulo": "Salto completo com mortal",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 2.84,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpGrab",
+     "rotulo": "Salto completo com grab",
+     "segundos": 3.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.517,
+     "pouso": 2.1,
+     "altura": 2.22,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true,
+     "agarra": [
+      1.411,
+      1.736
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nev_oliva",
+   "titulo": "Snowboarder de gorro",
+   "esporte": "snow",
+   "altura": 1.82,
+   "arquivo": "personagens/snow/nev_oliva.glb",
+   "leve": "leve/personagens/snow/nev_oliva.glb",
+   "sprites": "sprites/personagens/snow/nev_oliva.json",
+   "retrato": "sprites/retratos/nev_oliva.png",
+   "movimentos": [
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "glide",
+     "rotulo": "Deslizar",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "carveLeft",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": 38.0,
+     "inclinacao": 34.0,
+     "borda": "calcanhar"
+    },
+    {
+     "nome": "carveRight",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": -38.0,
+     "inclinacao": -34.0,
+     "borda": "ponta"
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.4,
+     "solta": 1.467,
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      4.0
+     ]
+    },
+    {
+     "nome": "tuck",
+     "rotulo": "Agachado para velocidade",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      20.0
+     ]
+    },
+    {
+     "nome": "jumpCharge",
+     "rotulo": "Carregar o salto",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      12.0
+     ]
+    },
+    {
+     "nome": "takeoff",
+     "rotulo": "Decolagem",
+     "segundos": 0.8,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.333
+    },
+    {
+     "nome": "airIdle",
+     "rotulo": "No ar",
+     "segundos": 1.6,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.2
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.4,
+     "agarra": [
+      0.4,
+      0.933
+     ]
+    },
+    {
+     "nome": "spin",
+     "rotulo": "Giro",
+     "segundos": 1.2,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.6,
+     "giro": 360,
+     "meio": 0.6
+    },
+    {
+     "nome": "flip",
+     "rotulo": "Mortal",
+     "segundos": 1.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 2.0,
+     "giro": -360,
+     "meio": 0.7
+    },
+    {
+     "nome": "landSoft",
+     "rotulo": "Aterrissagem leve",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.2,
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "landHard",
+     "rotulo": "Aterrissagem pesada",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.167,
+     "mao_na_neve": [
+      0.4,
+      0.667
+     ],
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "grind",
+     "rotulo": "Corrimão",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      7.0
+     ],
+     "altura_trilho": 0.026
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.47,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.46
+     ],
+     "contato": 0.467,
+     "impulso_fim": 0.8
+    },
+    {
+     "nome": "hit",
+     "rotulo": "Trombada",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.1,
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.6,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.833
+    },
+    {
+     "nome": "recover",
+     "rotulo": "Recuperar o equilíbrio",
+     "segundos": 3.03,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "de_pe": 2.2
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "defeat",
+     "rotulo": "Derrota",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "liftIdle",
+     "rotulo": "No teleférico",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "altura_assento": 0.742,
+     "no_ar": true
+    },
+    {
+     "nome": "liftEnter",
+     "rotulo": "Sentar no teleférico",
+     "segundos": 2.9,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 1.267,
+     "sobe": 1.567,
+     "altura_assento": 0.742,
+     "altura_assento_embarque": 0.456
+    },
+    {
+     "nome": "liftExit",
+     "rotulo": "Sair do teleférico",
+     "segundos": 2.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.7,
+     "de_pe": 1.3,
+     "altura_assento": 0.742,
+     "altura_assento_desembarque": 0.497,
+     "velocidade": [
+      0,
+      0,
+      2.0
+     ]
+    },
+    {
+     "nome": "jump360",
+     "rotulo": "Salto completo 360",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 1.7,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpFlip",
+     "rotulo": "Salto completo com mortal",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 2.83,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpGrab",
+     "rotulo": "Salto completo com grab",
+     "segundos": 3.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.517,
+     "pouso": 2.1,
+     "altura": 2.2,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true,
+     "agarra": [
+      1.411,
+      1.736
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nev_corrida",
+   "titulo": "Snowboarder de corrida",
+   "esporte": "snow",
+   "altura": 1.87,
+   "arquivo": "personagens/snow/nev_corrida.glb",
+   "leve": "leve/personagens/snow/nev_corrida.glb",
+   "sprites": "sprites/personagens/snow/nev_corrida.json",
+   "retrato": "sprites/retratos/nev_corrida.png",
+   "movimentos": [
+    {
+     "nome": "walk",
+     "rotulo": "Andar",
+     "segundos": 1.07,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.4
+     ]
+    },
+    {
+     "nome": "run",
+     "rotulo": "Correr",
+     "segundos": 0.77,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      2.41
+     ]
+    },
+    {
+     "nome": "idle",
+     "rotulo": "Parado",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "glide",
+     "rotulo": "Deslizar",
+     "segundos": 3.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "carveLeft",
+     "rotulo": "Curva à esquerda",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": 38.0,
+     "inclinacao": 34.0,
+     "borda": "calcanhar"
+    },
+    {
+     "nome": "carveRight",
+     "rotulo": "Curva à direita",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "giro": -38.0,
+     "inclinacao": -34.0,
+     "borda": "ponta"
+    },
+    {
+     "nome": "brake",
+     "rotulo": "Frear",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.4,
+     "solta": 1.467,
+     "velocidade": [
+      0,
+      0,
+      11.0
+     ],
+     "velocidade_final": [
+      0,
+      0,
+      4.0
+     ]
+    },
+    {
+     "nome": "tuck",
+     "rotulo": "Agachado para velocidade",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      20.0
+     ]
+    },
+    {
+     "nome": "jumpCharge",
+     "rotulo": "Carregar o salto",
+     "segundos": 1.33,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      12.0
+     ]
+    },
+    {
+     "nome": "takeoff",
+     "rotulo": "Decolagem",
+     "segundos": 0.8,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.333
+    },
+    {
+     "nome": "airIdle",
+     "rotulo": "No ar",
+     "segundos": 1.6,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.2
+    },
+    {
+     "nome": "grab",
+     "rotulo": "Grab",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.4,
+     "agarra": [
+      0.4,
+      0.933
+     ]
+    },
+    {
+     "nome": "spin",
+     "rotulo": "Giro",
+     "segundos": 1.2,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 1.6,
+     "giro": 360,
+     "meio": 0.6
+    },
+    {
+     "nome": "flip",
+     "rotulo": "Mortal",
+     "segundos": 1.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "no_ar": true,
+     "altura_sugerida": 2.0,
+     "giro": -360,
+     "meio": 0.7
+    },
+    {
+     "nome": "landSoft",
+     "rotulo": "Aterrissagem leve",
+     "segundos": 1.37,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.2,
+     "velocidade": [
+      0,
+      0,
+      8.0
+     ]
+    },
+    {
+     "nome": "landHard",
+     "rotulo": "Aterrissagem pesada",
+     "segundos": 2.17,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.167,
+     "mao_na_neve": [
+      0.4,
+      0.667
+     ],
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "grind",
+     "rotulo": "Corrimão",
+     "segundos": 2.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      7.0
+     ],
+     "altura_trilho": 0.026
+    },
+    {
+     "nome": "push",
+     "rotulo": "Remada",
+     "segundos": 1.47,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "velocidade": [
+      0,
+      0,
+      1.46
+     ],
+     "contato": 0.467,
+     "impulso_fim": 0.8
+    },
+    {
+     "nome": "hit",
+     "rotulo": "Trombada",
+     "segundos": 1.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.1,
+     "velocidade": [
+      0,
+      0,
+      6.0
+     ]
+    },
+    {
+     "nome": "fall",
+     "rotulo": "Queda",
+     "segundos": 1.6,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.833
+    },
+    {
+     "nome": "recover",
+     "rotulo": "Recuperar o equilíbrio",
+     "segundos": 3.03,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "de_pe": 2.2
+    },
+    {
+     "nome": "victory",
+     "rotulo": "Vitória",
+     "segundos": 1.97,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "defeat",
+     "rotulo": "Derrota",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ]
+    },
+    {
+     "nome": "liftIdle",
+     "rotulo": "No teleférico",
+     "segundos": 4.0,
+     "repete": true,
+     "usa": [
+      "board"
+     ],
+     "altura_assento": 0.742,
+     "no_ar": true
+    },
+    {
+     "nome": "liftEnter",
+     "rotulo": "Sentar no teleférico",
+     "segundos": 2.9,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 1.267,
+     "sobe": 1.567,
+     "altura_assento": 0.742,
+     "altura_assento_embarque": 0.456
+    },
+    {
+     "nome": "liftExit",
+     "rotulo": "Sair do teleférico",
+     "segundos": 2.43,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "contato": 0.7,
+     "de_pe": 1.3,
+     "altura_assento": 0.742,
+     "altura_assento_desembarque": 0.497,
+     "velocidade": [
+      0,
+      0,
+      2.0
+     ]
+    },
+    {
+     "nome": "jump360",
+     "rotulo": "Salto completo 360",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 1.7,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpFlip",
+     "rotulo": "Salto completo com mortal",
+     "segundos": 3.27,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.45,
+     "pouso": 1.967,
+     "altura": 2.83,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true
+    },
+    {
+     "nome": "jumpGrab",
+     "rotulo": "Salto completo com grab",
+     "segundos": 3.4,
+     "repete": false,
+     "usa": [
+      "board"
+     ],
+     "decolagem": 0.933,
+     "apice": 1.517,
+     "pouso": 2.1,
+     "altura": 2.2,
+     "velocidade": [
+      0,
+      0,
+      10.0
+     ],
+     "salto_no_osso_root": true,
+     "agarra": [
+      1.411,
+      1.736
+     ]
+    }
+   ]
+  }
+ ],
+ "itens": [
+  {
+   "id": "apito",
+   "titulo": "Apito",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/apito.glb",
+   "leve": "leve/itens/futebol/apito.glb",
+   "foto": "sprites/itens/futebol/apito.png",
+   "medidas": [
+    0.256,
+    0.024,
+    0.131
+   ],
+   "triangulos": 7134,
+   "triangulos_leve": 7134
+  },
+  {
+   "id": "barreira_boneco",
+   "titulo": "Boneco de barreira",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/barreira_boneco.glb",
+   "leve": "leve/itens/futebol/barreira_boneco.glb",
+   "foto": "sprites/itens/futebol/barreira_boneco.png",
+   "medidas": [
+    0.623,
+    1.865,
+    0.42
+   ],
+   "triangulos": 10092,
+   "triangulos_leve": 9004
+  },
+  {
+   "id": "bola_classica",
+   "titulo": "Bola clássica",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/bola_classica.glb",
+   "leve": "leve/itens/futebol/bola_classica.glb",
+   "foto": "sprites/itens/futebol/bola_classica.png",
+   "medidas": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangulos": 6912,
+   "triangulos_leve": 6912
+  },
+  {
+   "id": "bola_moderna",
+   "titulo": "Bola moderna",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/bola_moderna.glb",
+   "leve": "leve/itens/futebol/bola_moderna.glb",
+   "foto": "sprites/itens/futebol/bola_moderna.png",
+   "medidas": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangulos": 6912,
+   "triangulos_leve": 6912
+  },
+  {
+   "id": "bola_moderna_laranja",
+   "titulo": "Bola moderna laranja",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/bola_moderna_laranja.glb",
+   "leve": "leve/itens/futebol/bola_moderna_laranja.glb",
+   "foto": "sprites/itens/futebol/bola_moderna_laranja.png",
+   "medidas": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "triangulos": 6912,
+   "triangulos_leve": 6912
+  },
+  {
+   "id": "cone",
+   "titulo": "Cone",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/cone.glb",
+   "leve": "leve/itens/futebol/cone.glb",
+   "foto": "sprites/itens/futebol/cone.png",
+   "medidas": [
+    0.2,
+    0.295,
+    0.2
+   ],
+   "triangulos": 1664,
+   "triangulos_leve": 1664
+  },
+  {
+   "id": "cones_disco",
+   "titulo": "Discos de treino",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/cones_disco.glb",
+   "leve": "leve/itens/futebol/cones_disco.glb",
+   "foto": "sprites/itens/futebol/cones_disco.png",
+   "medidas": [
+    1.155,
+    0.051,
+    0.195
+   ],
+   "triangulos": 8832,
+   "triangulos_leve": 8832
+  },
+  {
+   "id": "cones_disco_pilha",
+   "titulo": "Pilha de discos",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/cones_disco_pilha.glb",
+   "leve": "leve/itens/futebol/cones_disco_pilha.glb",
+   "foto": "sprites/itens/futebol/cones_disco_pilha.png",
+   "medidas": [
+    0.196,
+    0.377,
+    0.196
+   ],
+   "triangulos": 7022,
+   "triangulos_leve": 7022
+  },
+  {
+   "id": "escada_agilidade",
+   "titulo": "Escada de agilidade",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/escada_agilidade.glb",
+   "leve": "leve/itens/futebol/escada_agilidade.glb",
+   "foto": "sprites/itens/futebol/escada_agilidade.png",
+   "medidas": [
+    0.544,
+    0.007,
+    4.247
+   ],
+   "triangulos": 3610,
+   "triangulos_leve": 3610
+  },
+  {
+   "id": "trofeu_copa",
+   "titulo": "Taça",
+   "esporte": "futebol",
+   "arquivo": "itens/futebol/trofeu_copa.glb",
+   "leve": "leve/itens/futebol/trofeu_copa.glb",
+   "foto": "sprites/itens/futebol/trofeu_copa.png",
+   "medidas": [
+    0.426,
+    0.62,
+    0.319
+   ],
+   "triangulos": 18314,
+   "triangulos_leve": 9132
+  },
+  {
+   "id": "bola",
+   "titulo": "Bola de tênis",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/bola.glb",
+   "leve": "leve/itens/tenis/bola.glb",
+   "foto": "sprites/itens/tenis/bola.png",
+   "medidas": [
+    0.068,
+    0.068,
+    0.068
+   ],
+   "triangulos": 8256,
+   "triangulos_leve": 8256
+  },
+  {
+   "id": "bone",
+   "titulo": "Boné branco",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/bone.glb",
+   "leve": "leve/itens/tenis/bone.glb",
+   "foto": "sprites/itens/tenis/bone.png",
+   "medidas": [
+    0.177,
+    0.133,
+    0.278
+   ],
+   "triangulos": 11226,
+   "triangulos_leve": 9162
+  },
+  {
+   "id": "bone_vermelho",
+   "titulo": "Boné vermelho",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/bone_vermelho.glb",
+   "leve": "leve/itens/tenis/bone_vermelho.glb",
+   "foto": "sprites/itens/tenis/bone_vermelho.png",
+   "medidas": [
+    0.177,
+    0.133,
+    0.278
+   ],
+   "triangulos": 11226,
+   "triangulos_leve": 9162
+  },
+  {
+   "id": "cesto_bolas",
+   "titulo": "Cesto de bolas",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/cesto_bolas.glb",
+   "leve": "leve/itens/tenis/cesto_bolas.glb",
+   "foto": "sprites/itens/tenis/cesto_bolas.png",
+   "medidas": [
+    0.511,
+    0.775,
+    0.298
+   ],
+   "triangulos": 18856,
+   "triangulos_leve": 15891
+  },
+  {
+   "id": "garrafa",
+   "titulo": "Garrafa",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/garrafa.glb",
+   "leve": "leve/itens/tenis/garrafa.glb",
+   "foto": "sprites/itens/tenis/garrafa.png",
+   "medidas": [
+    0.073,
+    0.231,
+    0.073
+   ],
+   "triangulos": 8096,
+   "triangulos_leve": 8096
+  },
+  {
+   "id": "raquete_azul",
+   "titulo": "Raquete azul",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/raquete_azul.glb",
+   "leve": "leve/itens/tenis/raquete_azul.glb",
+   "foto": "sprites/itens/tenis/raquete_azul.png",
+   "medidas": [
+    0.283,
+    0.687,
+    0.034
+   ],
+   "triangulos": 18302,
+   "triangulos_leve": 12624
+  },
+  {
+   "id": "raquete_verde",
+   "titulo": "Raquete verde",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/raquete_verde.glb",
+   "leve": "leve/itens/tenis/raquete_verde.glb",
+   "foto": "sprites/itens/tenis/raquete_verde.png",
+   "medidas": [
+    0.283,
+    0.687,
+    0.034
+   ],
+   "triangulos": 18302,
+   "triangulos_leve": 12624
+  },
+  {
+   "id": "raquete_vermelha",
+   "titulo": "Raquete vermelha",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/raquete_vermelha.glb",
+   "leve": "leve/itens/tenis/raquete_vermelha.glb",
+   "foto": "sprites/itens/tenis/raquete_vermelha.png",
+   "medidas": [
+    0.283,
+    0.687,
+    0.034
+   ],
+   "triangulos": 18302,
+   "triangulos_leve": 12624
+  },
+  {
+   "id": "trofeu",
+   "titulo": "Troféu",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/trofeu.glb",
+   "leve": "leve/itens/tenis/trofeu.glb",
+   "foto": "sprites/itens/tenis/trofeu.png",
+   "medidas": [
+    0.317,
+    0.434,
+    0.207
+   ],
+   "triangulos": 23000,
+   "triangulos_leve": 10174
+  },
+  {
+   "id": "viseira",
+   "titulo": "Viseira",
+   "esporte": "tenis",
+   "arquivo": "itens/tenis/viseira.glb",
+   "leve": "leve/itens/tenis/viseira.glb",
+   "foto": "sprites/itens/tenis/viseira.png",
+   "medidas": [
+    0.176,
+    0.077,
+    0.309
+   ],
+   "triangulos": 3712,
+   "triangulos_leve": 3712
+  },
+  {
+   "id": "capacete_skate",
+   "titulo": "Capacete de skate",
+   "esporte": "skate",
+   "arquivo": "itens/skate/capacete_skate.glb",
+   "leve": "leve/itens/skate/capacete_skate.glb",
+   "foto": "sprites/itens/skate/capacete_skate.png",
+   "medidas": [
+    0.22,
+    0.278,
+    0.257
+   ],
+   "triangulos": 12898,
+   "triangulos_leve": 11340
+  },
+  {
+   "id": "capacete_skate_preto",
+   "titulo": "Capacete de skate preto",
+   "esporte": "skate",
+   "arquivo": "itens/skate/capacete_skate_preto.glb",
+   "leve": "leve/itens/skate/capacete_skate_preto.glb",
+   "foto": "sprites/itens/skate/capacete_skate_preto.png",
+   "medidas": [
+    0.22,
+    0.278,
+    0.257
+   ],
+   "triangulos": 12898,
+   "triangulos_leve": 11340
+  },
+  {
+   "id": "cone",
+   "titulo": "Cone",
+   "esporte": "skate",
+   "arquivo": "itens/skate/cone.glb",
+   "leve": "leve/itens/skate/cone.glb",
+   "foto": "sprites/itens/skate/cone.png",
+   "medidas": [
+    0.305,
+    0.45,
+    0.305
+   ],
+   "triangulos": 1664,
+   "triangulos_leve": 1664
+  },
+  {
+   "id": "joelheira",
+   "titulo": "Joelheira",
+   "esporte": "skate",
+   "arquivo": "itens/skate/joelheira.glb",
+   "leve": "leve/itens/skate/joelheira.glb",
+   "foto": "sprites/itens/skate/joelheira.png",
+   "medidas": [
+    0.16,
+    0.244,
+    0.18
+   ],
+   "triangulos": 8412,
+   "triangulos_leve": 8412
+  },
+  {
+   "id": "longboard",
+   "titulo": "Longboard",
+   "esporte": "skate",
+   "arquivo": "itens/skate/longboard.glb",
+   "leve": "leve/itens/skate/longboard.glb",
+   "foto": "sprites/itens/skate/longboard.png",
+   "medidas": [
+    0.252,
+    0.101,
+    1.028
+   ],
+   "triangulos": 3454,
+   "triangulos_leve": 3454
+  },
+  {
+   "id": "skate_1",
+   "titulo": "Skate Onda",
+   "esporte": "skate",
+   "arquivo": "itens/skate/skate_1.glb",
+   "leve": "leve/itens/skate/skate_1.glb",
+   "foto": "sprites/itens/skate/skate_1.png",
+   "medidas": [
+    0.214,
+    0.152,
+    0.809
+   ],
+   "triangulos": 14432,
+   "triangulos_leve": 12222
+  },
+  {
+   "id": "skate_2",
+   "titulo": "Skate Rua",
+   "esporte": "skate",
+   "arquivo": "itens/skate/skate_2.glb",
+   "leve": "leve/itens/skate/skate_2.glb",
+   "foto": "sprites/itens/skate/skate_2.png",
+   "medidas": [
+    0.214,
+    0.152,
+    0.809
+   ],
+   "triangulos": 14432,
+   "triangulos_leve": 12222
+  },
+  {
+   "id": "skate_3",
+   "titulo": "Skate Neon",
+   "esporte": "skate",
+   "arquivo": "itens/skate/skate_3.glb",
+   "leve": "leve/itens/skate/skate_3.glb",
+   "foto": "sprites/itens/skate/skate_3.png",
+   "medidas": [
+    0.214,
+    0.152,
+    0.809
+   ],
+   "triangulos": 14432,
+   "triangulos_leve": 12222
+  },
+  {
+   "id": "bota_snow",
+   "titulo": "Bota verde",
+   "esporte": "snow",
+   "arquivo": "itens/snow/bota_snow.glb",
+   "leve": "leve/itens/snow/bota_snow.glb",
+   "foto": "sprites/itens/snow/bota_snow.png",
+   "medidas": [
+    0.303,
+    0.323,
+    0.31
+   ],
+   "triangulos": 13998,
+   "triangulos_leve": 12056
+  },
+  {
+   "id": "bota_snow_preta",
+   "titulo": "Bota preta",
+   "esporte": "snow",
+   "arquivo": "itens/snow/bota_snow_preta.glb",
+   "leve": "leve/itens/snow/bota_snow_preta.glb",
+   "foto": "sprites/itens/snow/bota_snow_preta.png",
+   "medidas": [
+    0.303,
+    0.323,
+    0.31
+   ],
+   "triangulos": 13998,
+   "triangulos_leve": 12056
+  },
+  {
+   "id": "capacete_neve",
+   "titulo": "Capacete de neve",
+   "esporte": "snow",
+   "arquivo": "itens/snow/capacete_neve.glb",
+   "leve": "leve/itens/snow/capacete_neve.glb",
+   "foto": "sprites/itens/snow/capacete_neve.png",
+   "medidas": [
+    0.223,
+    0.283,
+    0.282
+   ],
+   "triangulos": 13858,
+   "triangulos_leve": 11748
+  },
+  {
+   "id": "capacete_neve_preto",
+   "titulo": "Capacete de neve preto",
+   "esporte": "snow",
+   "arquivo": "itens/snow/capacete_neve_preto.glb",
+   "leve": "leve/itens/snow/capacete_neve_preto.glb",
+   "foto": "sprites/itens/snow/capacete_neve_preto.png",
+   "medidas": [
+    0.223,
+    0.283,
+    0.282
+   ],
+   "triangulos": 13858,
+   "triangulos_leve": 11748
+  },
+  {
+   "id": "gorro",
+   "titulo": "Gorro",
+   "esporte": "snow",
+   "arquivo": "itens/snow/gorro.glb",
+   "leve": "leve/itens/snow/gorro.glb",
+   "foto": "sprites/itens/snow/gorro.png",
+   "medidas": [
+    0.189,
+    0.189,
+    0.222
+   ],
+   "triangulos": 7342,
+   "triangulos_leve": 7342
+  },
+  {
+   "id": "oculos_1",
+   "titulo": "Óculos azul e branco",
+   "esporte": "snow",
+   "arquivo": "itens/snow/oculos_1.glb",
+   "leve": "leve/itens/snow/oculos_1.glb",
+   "foto": "sprites/itens/snow/oculos_1.png",
+   "medidas": [
+    0.182,
+    0.098,
+    0.247
+   ],
+   "triangulos": 5104,
+   "triangulos_leve": 5104
+  },
+  {
+   "id": "oculos_2",
+   "titulo": "Óculos vermelho fogo",
+   "esporte": "snow",
+   "arquivo": "itens/snow/oculos_2.glb",
+   "leve": "leve/itens/snow/oculos_2.glb",
+   "foto": "sprites/itens/snow/oculos_2.png",
+   "medidas": [
+    0.186,
+    0.098,
+    0.243
+   ],
+   "triangulos": 5104,
+   "triangulos_leve": 5104
+  },
+  {
+   "id": "oculos_3",
+   "titulo": "Óculos roxo e branco",
+   "esporte": "snow",
+   "arquivo": "itens/snow/oculos_3.glb",
+   "leve": "leve/itens/snow/oculos_3.glb",
+   "foto": "sprites/itens/snow/oculos_3.png",
+   "medidas": [
+    0.179,
+    0.08,
+    0.222
+   ],
+   "triangulos": 5104,
+   "triangulos_leve": 5104
+  },
+  {
+   "id": "oculos_4",
+   "titulo": "Óculos verde e violeta",
+   "esporte": "snow",
+   "arquivo": "itens/snow/oculos_4.glb",
+   "leve": "leve/itens/snow/oculos_4.glb",
+   "foto": "sprites/itens/snow/oculos_4.png",
+   "medidas": [
+    0.187,
+    0.089,
+    0.241
+   ],
+   "triangulos": 5104,
+   "triangulos_leve": 5104
+  },
+  {
+   "id": "oculos_5",
+   "titulo": "Óculos âmbar",
+   "esporte": "snow",
+   "arquivo": "itens/snow/oculos_5.glb",
+   "leve": "leve/itens/snow/oculos_5.glb",
+   "foto": "sprites/itens/snow/oculos_5.png",
+   "medidas": [
+    0.182,
+    0.089,
+    0.243
+   ],
+   "triangulos": 5104,
+   "triangulos_leve": 5104
+  },
+  {
+   "id": "snowboard_1",
+   "titulo": "Prancha Geada",
+   "esporte": "snow",
+   "arquivo": "itens/snow/snowboard_1.glb",
+   "leve": "leve/itens/snow/snowboard_1.glb",
+   "foto": "sprites/itens/snow/snowboard_1.png",
+   "medidas": [
+    0.338,
+    0.304,
+    1.54
+   ],
+   "triangulos": 18908,
+   "triangulos_leve": 13737
+  },
+  {
+   "id": "snowboard_2",
+   "titulo": "Prancha Norte",
+   "esporte": "snow",
+   "arquivo": "itens/snow/snowboard_2.glb",
+   "leve": "leve/itens/snow/snowboard_2.glb",
+   "foto": "sprites/itens/snow/snowboard_2.png",
+   "medidas": [
+    0.338,
+    0.304,
+    1.54
+   ],
+   "triangulos": 18908,
+   "triangulos_leve": 13737
+  },
+  {
+   "id": "snowboard_3",
+   "titulo": "Prancha Nevasca",
+   "esporte": "snow",
+   "arquivo": "itens/snow/snowboard_3.glb",
+   "leve": "leve/itens/snow/snowboard_3.glb",
+   "foto": "sprites/itens/snow/snowboard_3.png",
+   "medidas": [
+    0.338,
+    0.304,
+    1.54
+   ],
+   "triangulos": 18908,
+   "triangulos_leve": 13737
+  },
+  {
+   "id": "snowboard_sem_fixacao",
+   "titulo": "Prancha sem fixação",
+   "esporte": "snow",
+   "arquivo": "itens/snow/snowboard_sem_fixacao.glb",
+   "leve": "leve/itens/snow/snowboard_sem_fixacao.glb",
+   "foto": "sprites/itens/snow/snowboard_sem_fixacao.png",
+   "medidas": [
+    0.293,
+    0.051,
+    1.54
+   ],
+   "triangulos": 1924,
+   "triangulos_leve": 1924
+  }
+ ],
+ "cenarios": [
+  {
+   "id": "arquibancada",
+   "titulo": "Arquibancada",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/arquibancada.glb",
+   "leve": "leve/cenarios/futebol/arquibancada.glb",
+   "foto": "sprites/cenarios/futebol/arquibancada.png",
+   "medidas": [
+    2.5,
+    0.949,
+    1.131
+   ],
+   "triangulos": 14586,
+   "triangulos_leve": 10057
+  },
+  {
+   "id": "arquibancada_grande",
+   "titulo": "Arquibancada grande",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/arquibancada_grande.glb",
+   "leve": "leve/cenarios/futebol/arquibancada_grande.glb",
+   "foto": "sprites/cenarios/futebol/arquibancada_grande.png",
+   "medidas": [
+    12.0,
+    4.874,
+    6.42
+   ],
+   "triangulos": 21002,
+   "triangulos_leve": 16317
+  },
+  {
+   "id": "banco_reservas",
+   "titulo": "Banco de reservas",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/banco_reservas.glb",
+   "leve": "leve/cenarios/futebol/banco_reservas.glb",
+   "foto": "sprites/cenarios/futebol/banco_reservas.png",
+   "medidas": [
+    2.561,
+    2.355,
+    1.787
+   ],
+   "triangulos": 18294,
+   "triangulos_leve": 11346
+  },
+  {
+   "id": "bandeirinha_escanteio",
+   "titulo": "Bandeirinha de escanteio",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/bandeirinha_escanteio.glb",
+   "leve": "leve/cenarios/futebol/bandeirinha_escanteio.glb",
+   "foto": "sprites/cenarios/futebol/bandeirinha_escanteio.png",
+   "medidas": [
+    0.522,
+    1.53,
+    0.122
+   ],
+   "triangulos": 1930,
+   "triangulos_leve": 1930
+  },
+  {
+   "id": "campo",
+   "titulo": "Campo de futebol",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/campo.glb",
+   "leve": "leve/cenarios/futebol/campo.glb",
+   "foto": "sprites/cenarios/futebol/campo.png",
+   "medidas": [
+    78.0,
+    0.08,
+    115.0
+   ],
+   "triangulos": 8592,
+   "triangulos_leve": 8592
+  },
+  {
+   "id": "gol",
+   "titulo": "Gol",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/gol.glb",
+   "leve": "leve/cenarios/futebol/gol.glb",
+   "foto": "sprites/cenarios/futebol/gol.png",
+   "medidas": [
+    8.85,
+    2.991,
+    3.515
+   ],
+   "triangulos": 16116,
+   "triangulos_leve": 9120
+  },
+  {
+   "id": "gol_mini",
+   "titulo": "Mini gol",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/gol_mini.glb",
+   "leve": "leve/cenarios/futebol/gol_mini.glb",
+   "foto": "sprites/cenarios/futebol/gol_mini.png",
+   "medidas": [
+    1.904,
+    1.245,
+    0.87
+   ],
+   "triangulos": 6704,
+   "triangulos_leve": 6704
+  },
+  {
+   "id": "placa_publicidade",
+   "titulo": "Placa de publicidade",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/placa_publicidade.glb",
+   "leve": "leve/cenarios/futebol/placa_publicidade.glb",
+   "foto": "sprites/cenarios/futebol/placa_publicidade.png",
+   "medidas": [
+    5.76,
+    0.986,
+    0.64
+   ],
+   "triangulos": 8646,
+   "triangulos_leve": 8646
+  },
+  {
+   "id": "placa_publicidade_verde",
+   "titulo": "Placa de publicidade verde",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/placa_publicidade_verde.glb",
+   "leve": "leve/cenarios/futebol/placa_publicidade_verde.glb",
+   "foto": "sprites/cenarios/futebol/placa_publicidade_verde.png",
+   "medidas": [
+    5.76,
+    0.986,
+    0.64
+   ],
+   "triangulos": 8646,
+   "triangulos_leve": 8646
+  },
+  {
+   "id": "refletor",
+   "titulo": "Refletor",
+   "esporte": "futebol",
+   "arquivo": "cenarios/futebol/refletor.glb",
+   "leve": "leve/cenarios/futebol/refletor.glb",
+   "foto": "sprites/cenarios/futebol/refletor.png",
+   "medidas": [
+    5.614,
+    30.51,
+    2.225
+   ],
+   "triangulos": 15984,
+   "triangulos_leve": 10070
+  },
+  {
+   "id": "banco",
+   "titulo": "Banco",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/banco.glb",
+   "leve": "leve/cenarios/tenis/banco.glb",
+   "foto": "sprites/cenarios/tenis/banco.png",
+   "medidas": [
+    1.8,
+    0.858,
+    0.641
+   ],
+   "triangulos": 10464,
+   "triangulos_leve": 8997
+  },
+  {
+   "id": "cadeira_juiz",
+   "titulo": "Cadeira do juiz",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/cadeira_juiz.glb",
+   "leve": "leve/cenarios/tenis/cadeira_juiz.glb",
+   "foto": "sprites/cenarios/tenis/cadeira_juiz.png",
+   "medidas": [
+    1.171,
+    3.006,
+    1.176
+   ],
+   "triangulos": 23800,
+   "triangulos_leve": 12793
+  },
+  {
+   "id": "placar",
+   "titulo": "Placar",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/placar.glb",
+   "leve": "leve/cenarios/tenis/placar.glb",
+   "foto": "sprites/cenarios/tenis/placar.png",
+   "medidas": [
+    3.044,
+    2.531,
+    1.05
+   ],
+   "triangulos": 4392,
+   "triangulos_leve": 4392
+  },
+  {
+   "id": "quadra_grama",
+   "titulo": "Quadra de grama",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/quadra_grama.glb",
+   "leve": "leve/cenarios/tenis/quadra_grama.glb",
+   "foto": "sprites/cenarios/tenis/quadra_grama.png",
+   "medidas": [
+    18.29,
+    0.054,
+    36.57
+   ],
+   "triangulos": 3164,
+   "triangulos_leve": 3164
+  },
+  {
+   "id": "quadra_rapida",
+   "titulo": "Quadra rápida",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/quadra_rapida.glb",
+   "leve": "leve/cenarios/tenis/quadra_rapida.glb",
+   "foto": "sprites/cenarios/tenis/quadra_rapida.png",
+   "medidas": [
+    18.29,
+    0.054,
+    36.57
+   ],
+   "triangulos": 1992,
+   "triangulos_leve": 1992
+  },
+  {
+   "id": "quadra_saibro",
+   "titulo": "Quadra de saibro",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/quadra_saibro.glb",
+   "leve": "leve/cenarios/tenis/quadra_saibro.glb",
+   "foto": "sprites/cenarios/tenis/quadra_saibro.png",
+   "medidas": [
+    18.29,
+    0.054,
+    36.57
+   ],
+   "triangulos": 1992,
+   "triangulos_leve": 1992
+  },
+  {
+   "id": "rede",
+   "titulo": "Rede",
+   "esporte": "tenis",
+   "arquivo": "cenarios/tenis/rede.glb",
+   "leve": "leve/cenarios/tenis/rede.glb",
+   "foto": "sprites/cenarios/tenis/rede.png",
+   "medidas": [
+    13.135,
+    1.09,
+    0.12
+   ],
+   "triangulos": 12632,
+   "triangulos_leve": 9077
+  },
+  {
+   "id": "caixote",
+   "titulo": "Caixote",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/caixote.glb",
+   "leve": "leve/cenarios/skate/caixote.glb",
+   "foto": "sprites/cenarios/skate/caixote.png",
+   "medidas": [
+    0.629,
+    0.424,
+    2.44
+   ],
+   "triangulos": 1472,
+   "triangulos_leve": 1472
+  },
+  {
+   "id": "corrimao",
+   "titulo": "Corrimão",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/corrimao.glb",
+   "leve": "leve/cenarios/skate/corrimao.glb",
+   "foto": "sprites/cenarios/skate/corrimao.png",
+   "medidas": [
+    0.22,
+    0.4,
+    3.6
+   ],
+   "triangulos": 1440,
+   "triangulos_leve": 1440
+  },
+  {
+   "id": "corrimao_escada",
+   "titulo": "Corrimão de escada",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/corrimao_escada.glb",
+   "leve": "leve/cenarios/skate/corrimao_escada.glb",
+   "foto": "sprites/cenarios/skate/corrimao_escada.png",
+   "medidas": [
+    0.2,
+    1.805,
+    3.86
+   ],
+   "triangulos": 2000,
+   "triangulos_leve": 2000
+  },
+  {
+   "id": "escada",
+   "titulo": "Escada",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/escada.glb",
+   "leve": "leve/cenarios/skate/escada.glb",
+   "foto": "sprites/cenarios/skate/escada.png",
+   "medidas": [
+    3.849,
+    1.579,
+    4.31
+   ],
+   "triangulos": 2628,
+   "triangulos_leve": 2628
+  },
+  {
+   "id": "funbox",
+   "titulo": "Funbox",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/funbox.glb",
+   "leve": "leve/cenarios/skate/funbox.glb",
+   "foto": "sprites/cenarios/skate/funbox.png",
+   "medidas": [
+    3.68,
+    1.055,
+    6.611
+   ],
+   "triangulos": 3528,
+   "triangulos_leve": 3528
+  },
+  {
+   "id": "half_pipe",
+   "titulo": "Half-pipe",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/half_pipe.glb",
+   "leve": "leve/cenarios/skate/half_pipe.glb",
+   "foto": "sprites/cenarios/skate/half_pipe.png",
+   "medidas": [
+    4.89,
+    2.895,
+    10.139
+   ],
+   "triangulos": 21248,
+   "triangulos_leve": 10796
+  },
+  {
+   "id": "piramide",
+   "titulo": "Pirâmide",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/piramide.glb",
+   "leve": "leve/cenarios/skate/piramide.glb",
+   "foto": "sprites/cenarios/skate/piramide.png",
+   "medidas": [
+    5.103,
+    0.643,
+    5.103
+   ],
+   "triangulos": 1584,
+   "triangulos_leve": 1584
+  },
+  {
+   "id": "piso_pista",
+   "titulo": "Piso da pista",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/piso_pista.glb",
+   "leve": "leve/cenarios/skate/piso_pista.glb",
+   "foto": "sprites/cenarios/skate/piso_pista.png",
+   "medidas": [
+    10.0,
+    0.15,
+    10.0
+   ],
+   "triangulos": 1056,
+   "triangulos_leve": 1056
+  },
+  {
+   "id": "pista_completa",
+   "titulo": "Pista completa",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/pista_completa.glb",
+   "leve": "leve/cenarios/skate/pista_completa.glb",
+   "foto": "sprites/cenarios/skate/pista_completa.png",
+   "medidas": [
+    22.5,
+    3.021,
+    27.5
+   ],
+   "triangulos": 79502,
+   "triangulos_leve": 52746
+  },
+  {
+   "id": "quarter_pipe",
+   "titulo": "Quarter-pipe",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/quarter_pipe.glb",
+   "leve": "leve/cenarios/skate/quarter_pipe.glb",
+   "foto": "sprites/cenarios/skate/quarter_pipe.png",
+   "medidas": [
+    2.45,
+    2.572,
+    3.353
+   ],
+   "triangulos": 9610,
+   "triangulos_leve": 8998
+  },
+  {
+   "id": "rampa_kicker",
+   "titulo": "Rampa kicker",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/rampa_kicker.glb",
+   "leve": "leve/cenarios/skate/rampa_kicker.glb",
+   "foto": "sprites/cenarios/skate/rampa_kicker.png",
+   "medidas": [
+    1.22,
+    0.467,
+    1.385
+   ],
+   "triangulos": 1644,
+   "triangulos_leve": 1644
+  },
+  {
+   "id": "rampa_manual",
+   "titulo": "Mesa de manual",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/rampa_manual.glb",
+   "leve": "leve/cenarios/skate/rampa_manual.glb",
+   "foto": "sprites/cenarios/skate/rampa_manual.png",
+   "medidas": [
+    1.529,
+    0.184,
+    3.059
+   ],
+   "triangulos": 2012,
+   "triangulos_leve": 2012
+  },
+  {
+   "id": "spine",
+   "titulo": "Spine",
+   "esporte": "skate",
+   "arquivo": "cenarios/skate/spine.glb",
+   "leve": "leve/cenarios/skate/spine.glb",
+   "foto": "sprites/cenarios/skate/spine.png",
+   "medidas": [
+    2.448,
+    1.211,
+    3.953
+   ],
+   "triangulos": 6952,
+   "triangulos_leve": 6952
+  },
+  {
+   "id": "bandeira_slalom_azul",
+   "titulo": "Porta de slalom azul",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/bandeira_slalom_azul.glb",
+   "leve": "leve/cenarios/snow/bandeira_slalom_azul.glb",
+   "foto": "sprites/cenarios/snow/bandeira_slalom_azul.png",
+   "medidas": [
+    1.194,
+    1.862,
+    0.467
+   ],
+   "triangulos": 2952,
+   "triangulos_leve": 2952
+  },
+  {
+   "id": "bandeira_slalom_vermelha",
+   "titulo": "Porta de slalom vermelha",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/bandeira_slalom_vermelha.glb",
+   "leve": "leve/cenarios/snow/bandeira_slalom_vermelha.glb",
+   "foto": "sprites/cenarios/snow/bandeira_slalom_vermelha.png",
+   "medidas": [
+    1.194,
+    1.862,
+    0.467
+   ],
+   "triangulos": 2952,
+   "triangulos_leve": 2952
+  },
+  {
+   "id": "box_neve",
+   "titulo": "Box",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/box_neve.glb",
+   "leve": "leve/cenarios/snow/box_neve.glb",
+   "foto": "sprites/cenarios/snow/box_neve.png",
+   "medidas": [
+    3.5,
+    0.509,
+    9.345
+   ],
+   "triangulos": 7443,
+   "triangulos_leve": 7443
+  },
+  {
+   "id": "cabana",
+   "titulo": "Cabana",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/cabana.glb",
+   "leve": "leve/cenarios/snow/cabana.glb",
+   "foto": "sprites/cenarios/snow/cabana.png",
+   "medidas": [
+    9.304,
+    5.676,
+    9.741
+   ],
+   "triangulos": 25374,
+   "triangulos_leve": 14298
+  },
+  {
+   "id": "kicker_neve",
+   "titulo": "Rampa de neve",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/kicker_neve.glb",
+   "leve": "leve/cenarios/snow/kicker_neve.glb",
+   "foto": "sprites/cenarios/snow/kicker_neve.png",
+   "medidas": [
+    4.514,
+    1.553,
+    6.414
+   ],
+   "triangulos": 8759,
+   "triangulos_leve": 8759
+  },
+  {
+   "id": "montanha",
+   "titulo": "Montanha",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/montanha.glb",
+   "leve": "leve/cenarios/snow/montanha.glb",
+   "foto": "sprites/cenarios/snow/montanha.png",
+   "medidas": [
+    1193.757,
+    287.617,
+    1065.268
+   ],
+   "triangulos": 24000,
+   "triangulos_leve": 12655
+  },
+  {
+   "id": "pedra_neve",
+   "titulo": "Pedra com neve",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pedra_neve.glb",
+   "leve": "leve/cenarios/snow/pedra_neve.glb",
+   "foto": "sprites/cenarios/snow/pedra_neve.png",
+   "medidas": [
+    1.881,
+    0.894,
+    2.034
+   ],
+   "triangulos": 7000,
+   "triangulos_leve": 7000
+  },
+  {
+   "id": "pinheiro_1",
+   "titulo": "Pinheiro",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pinheiro_1.glb",
+   "leve": "leve/cenarios/snow/pinheiro_1.glb",
+   "foto": "sprites/cenarios/snow/pinheiro_1.png",
+   "medidas": [
+    4.292,
+    10.236,
+    4.125
+   ],
+   "triangulos": 5704,
+   "triangulos_leve": 5704
+  },
+  {
+   "id": "pinheiro_neve_1",
+   "titulo": "Pinheiro nevado 1",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pinheiro_neve_1.glb",
+   "leve": "leve/cenarios/snow/pinheiro_neve_1.glb",
+   "foto": "sprites/cenarios/snow/pinheiro_neve_1.png",
+   "medidas": [
+    3.956,
+    9.78,
+    3.992
+   ],
+   "triangulos": 4864,
+   "triangulos_leve": 4864
+  },
+  {
+   "id": "pinheiro_neve_2",
+   "titulo": "Pinheiro nevado 2",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pinheiro_neve_2.glb",
+   "leve": "leve/cenarios/snow/pinheiro_neve_2.glb",
+   "foto": "sprites/cenarios/snow/pinheiro_neve_2.png",
+   "medidas": [
+    3.583,
+    12.481,
+    3.598
+   ],
+   "triangulos": 5344,
+   "triangulos_leve": 5344
+  },
+  {
+   "id": "pinheiro_neve_3",
+   "titulo": "Pinheiro nevado 3",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pinheiro_neve_3.glb",
+   "leve": "leve/cenarios/snow/pinheiro_neve_3.glb",
+   "foto": "sprites/cenarios/snow/pinheiro_neve_3.png",
+   "medidas": [
+    2.987,
+    6.378,
+    2.859
+   ],
+   "triangulos": 3168,
+   "triangulos_leve": 3168
+  },
+  {
+   "id": "pinheiro_neve_fundo",
+   "titulo": "Pinheiro de fundo",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pinheiro_neve_fundo.glb",
+   "leve": "leve/cenarios/snow/pinheiro_neve_fundo.glb",
+   "foto": "sprites/cenarios/snow/pinheiro_neve_fundo.png",
+   "medidas": [
+    4.241,
+    8.465,
+    4.241
+   ],
+   "triangulos": 4,
+   "triangulos_leve": 4
+  },
+  {
+   "id": "pinheiro_neve_simples",
+   "titulo": "Pinheiro nevado simples",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/pinheiro_neve_simples.glb",
+   "leve": "leve/cenarios/snow/pinheiro_neve_simples.glb",
+   "foto": "sprites/cenarios/snow/pinheiro_neve_simples.png",
+   "medidas": [
+    3.832,
+    8.792,
+    3.716
+   ],
+   "triangulos": 1224,
+   "triangulos_leve": 1224
+  },
+  {
+   "id": "piso_neve",
+   "titulo": "Piso de neve",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/piso_neve.glb",
+   "leve": "leve/cenarios/snow/piso_neve.glb",
+   "foto": "sprites/cenarios/snow/piso_neve.png",
+   "medidas": [
+    20.0,
+    0.601,
+    20.0
+   ],
+   "triangulos": 6144,
+   "triangulos_leve": 6144
+  },
+  {
+   "id": "piso_neve_fofa",
+   "titulo": "Piso de neve fofa",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/piso_neve_fofa.glb",
+   "leve": "leve/cenarios/snow/piso_neve_fofa.glb",
+   "foto": "sprites/cenarios/snow/piso_neve_fofa.png",
+   "medidas": [
+    20.0,
+    0.764,
+    20.0
+   ],
+   "triangulos": 8192,
+   "triangulos_leve": 8192
+  },
+  {
+   "id": "placa_pista_azul",
+   "titulo": "Placa de pista azul",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/placa_pista_azul.glb",
+   "leve": "leve/cenarios/snow/placa_pista_azul.glb",
+   "foto": "sprites/cenarios/snow/placa_pista_azul.png",
+   "medidas": [
+    0.697,
+    2.849,
+    0.591
+   ],
+   "triangulos": 3422,
+   "triangulos_leve": 3422
+  },
+  {
+   "id": "placa_pista_preta",
+   "titulo": "Placa de pista preta",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/placa_pista_preta.glb",
+   "leve": "leve/cenarios/snow/placa_pista_preta.glb",
+   "foto": "sprites/cenarios/snow/placa_pista_preta.png",
+   "medidas": [
+    0.697,
+    2.849,
+    0.591
+   ],
+   "triangulos": 3422,
+   "triangulos_leve": 3422
+  },
+  {
+   "id": "placa_pista_verde",
+   "titulo": "Placa de pista verde",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/placa_pista_verde.glb",
+   "leve": "leve/cenarios/snow/placa_pista_verde.glb",
+   "foto": "sprites/cenarios/snow/placa_pista_verde.png",
+   "medidas": [
+    0.697,
+    2.849,
+    0.591
+   ],
+   "triangulos": 3422,
+   "triangulos_leve": 3422
+  },
+  {
+   "id": "placa_pista_vermelha",
+   "titulo": "Placa de pista vermelha",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/placa_pista_vermelha.glb",
+   "leve": "leve/cenarios/snow/placa_pista_vermelha.glb",
+   "foto": "sprites/cenarios/snow/placa_pista_vermelha.png",
+   "medidas": [
+    0.697,
+    2.849,
+    0.591
+   ],
+   "triangulos": 3422,
+   "triangulos_leve": 3422
+  },
+  {
+   "id": "rail_neve",
+   "titulo": "Trilho",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/rail_neve.glb",
+   "leve": "leve/cenarios/snow/rail_neve.glb",
+   "foto": "sprites/cenarios/snow/rail_neve.png",
+   "medidas": [
+    3.5,
+    0.629,
+    9.45
+   ],
+   "triangulos": 5735,
+   "triangulos_leve": 5735
+  },
+  {
+   "id": "rede_protecao",
+   "titulo": "Rede de proteção",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/rede_protecao.glb",
+   "leve": "leve/cenarios/snow/rede_protecao.glb",
+   "foto": "sprites/cenarios/snow/rede_protecao.png",
+   "medidas": [
+    10.503,
+    2.032,
+    0.564
+   ],
+   "triangulos": 6384,
+   "triangulos_leve": 6384
+  },
+  {
+   "id": "teleferico_cabo",
+   "titulo": "Cabo do teleférico",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/teleferico_cabo.glb",
+   "leve": "leve/cenarios/snow/teleferico_cabo.glb",
+   "foto": "sprites/cenarios/snow/teleferico_cabo.png",
+   "medidas": [
+    0.042,
+    0.042,
+    50.0
+   ],
+   "triangulos": 656,
+   "triangulos_leve": 656
+  },
+  {
+   "id": "teleferico_cadeira",
+   "titulo": "Cadeira do teleférico",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/teleferico_cadeira.glb",
+   "leve": "leve/cenarios/snow/teleferico_cadeira.glb",
+   "foto": "sprites/cenarios/snow/teleferico_cadeira.png",
+   "medidas": [
+    2.13,
+    2.711,
+    0.904
+   ],
+   "triangulos": 11198,
+   "triangulos_leve": 9214
+  },
+  {
+   "id": "teleferico_torre",
+   "titulo": "Torre do teleférico",
+   "esporte": "snow",
+   "arquivo": "cenarios/snow/teleferico_torre.glb",
+   "leve": "leve/cenarios/snow/teleferico_torre.glb",
+   "foto": "sprites/cenarios/snow/teleferico_torre.png",
+   "medidas": [
+    5.73,
+    10.784,
+    2.974
+   ],
+   "triangulos": 16480,
+   "triangulos_leve": 11322
+  }
+ ],
+ "animacoes": [
+  {
+   "esporte": "futebol",
+   "arquivo": "animacoes/futebol.glb",
+   "movimentos": [
+    "idle",
+    "idle_olhar",
+    "walk",
+    "jog",
+    "run",
+    "sprint",
+    "strafe_left",
+    "strafe_right",
+    "run_back",
+    "shot",
+    "shot_left",
+    "penalty_kick",
+    "pass_short",
+    "pass_lob",
+    "volley",
+    "bicycle_kick",
+    "header",
+    "chest_control",
+    "juggle",
+    "knee_juggle",
+    "slide_tackle",
+    "throw_in",
+    "fall_hit",
+    "get_up",
+    "hands_on_hips",
+    "protest",
+    "hands_on_head",
+    "sad",
+    "clap",
+    "wave",
+    "celebrate",
+    "celebrate_fist",
+    "celebrate_point_sky",
+    "celebrate_knee_slide",
+    "celebrate_flip",
+    "celebrate_cartwheel",
+    "celebrate_dance",
+    "celebrate_trophy",
+    "gk_idle",
+    "gk_side_left",
+    "gk_side_right",
+    "gk_dive_left",
+    "gk_dive_right",
+    "gk_catch",
+    "gk_hold",
+    "gk_throw",
+    "gk_drop_kick"
+   ]
+  },
+  {
+   "esporte": "tenis",
+   "arquivo": "animacoes/tenis.glb",
+   "movimentos": [
+    "idle",
+    "ready",
+    "split_step",
+    "walk",
+    "jog",
+    "run",
+    "sprint",
+    "strafe_left",
+    "strafe_right",
+    "run_back",
+    "forehand",
+    "backhand",
+    "slice",
+    "volley_fh",
+    "volley_bh",
+    "lunge_fh",
+    "lunge_bh",
+    "bounce_ball",
+    "serve",
+    "smash",
+    "fist_pump",
+    "cheer",
+    "frustrated",
+    "sad",
+    "wave",
+    "clap",
+    "trophy"
+   ]
+  },
+  {
+   "esporte": "skate",
+   "arquivo": "animacoes/skate.glb",
+   "movimentos": [
+    "idle",
+    "walk",
+    "run",
+    "push",
+    "ride",
+    "crouch",
+    "ollie",
+    "kickflip",
+    "shove_it",
+    "grind_5050",
+    "manual",
+    "turn_left",
+    "turn_right",
+    "grab",
+    "air",
+    "brake",
+    "fall",
+    "get_up",
+    "victory"
+   ]
+  },
+  {
+   "esporte": "snow",
+   "arquivo": "animacoes/snow.glb",
+   "movimentos": [
+    "walk",
+    "run",
+    "idle",
+    "glide",
+    "carveLeft",
+    "carveRight",
+    "brake",
+    "tuck",
+    "jumpCharge",
+    "takeoff",
+    "airIdle",
+    "grab",
+    "spin",
+    "flip",
+    "landSoft",
+    "landHard",
+    "grind",
+    "push",
+    "hit",
+    "fall",
+    "recover",
+    "victory",
+    "defeat",
+    "liftIdle",
+    "liftEnter",
+    "liftExit",
+    "jump360",
+    "jumpFlip",
+    "jumpGrab"
+   ]
+  }
+ ]
+}
