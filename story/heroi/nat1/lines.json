@@ -157,13 +157,13 @@
   },
   {
    "voice": "lila",
-   "text": "Eles quem?",
+   "text": "Mas eles quem, Papai Noel?",
    "key": {},
    "must": [
-    "eles",
-    "quem"
+    "papai",
+    "noel"
    ],
-   "say": "Eles quem?"
+   "say": "Mas eles quem, Papai Noel?"
   },
   {
    "voice": "cleide",
@@ -200,7 +200,8 @@
     "ninguém",
     "desenrola"
    ],
-   "say": "Ninguém... me... desenrola!"
+   "say": "Ninguém... me... desenrola!",
+   "pause": 0.7
   },
   {
    "voice": "narradora",
@@ -240,15 +241,15 @@
   },
   {
    "voice": "lila",
-   "text": "Eu ganho uma espada?",
+   "text": "E eu vou ganhar uma espada?",
    "key": {
     "espada": "yellow"
    },
    "must": [
-    "ganho",
+    "ganhar",
     "espada"
    ],
-   "say": "Eu ganho uma espada?"
+   "say": "E eu vou ganhar uma espada?"
   },
   {
    "voice": "cleide",
@@ -285,7 +286,7 @@
     "dupla"
    ],
    "say": "Golpe... da meia dupla!",
-   "pause": 0.9
+   "pause": 1.5
   },
   {
    "voice": "narradora",
@@ -310,7 +311,8 @@
     "odeio",
     "regra"
    ],
-   "say": "Eu odeio... essa regra."
+   "say": "Eu odeio... essa regra.",
+   "pause": 0.8
   },
   {
    "voice": "narradora",
@@ -417,7 +419,7 @@
     "natalina"
    ],
    "say": "Voadora... natalina!",
-   "pause": 0.9
+   "pause": 1.5
   },
   {
    "voice": "narradora",
@@ -492,7 +494,7 @@
     "dupla"
    ],
    "say": "Golpe da meia dupla!",
-   "pause": 0.5
+   "pause": 1.0
   },
   {
    "voice": "narradora",
@@ -566,7 +568,8 @@
    "must": [
     "gosto"
    ],
-   "say": "Eu gosto."
+   "say": "Eu gosto.",
+   "pause": 0.9
   },
   {
    "voice": "narradora",
@@ -591,7 +594,7 @@
     "garfo"
    ],
    "say": "Que lindo! Espera. Para que o garfo?",
-   "pause": 0.9
+   "pause": 1.4
   },
   {
    "voice": "vo",
@@ -603,7 +606,8 @@
     "está",
     "docinho"
    ],
-   "say": "Está docinho."
+   "say": "Está docinho.",
+   "pause": 0.8
   },
   {
    "voice": "narradora",
@@ -665,7 +669,7 @@
     "espada"
    ],
    "say": "Dentro da meia, tinha uma espada.",
-   "pause": 0.4
+   "pause": 1.1
   },
   {
    "voice": "lila",
