@@ -1,6 +1,6 @@
 // Gera o relevo, as cores e a vegetação. Roda num Worker (gera-worker.js) ou direto, se ele não abrir.
 import { clamp, lerp, ss, sorte, ruido, fbm, crista } from './ruido.js';
-import { N, CEL, MEIO, LUGARES, ILHAS, RIO, LAGO, ESTRADAS, MOINHOS, calcada } from './lugares.js';
+import { N, CEL, MEIO, LUGARES, ILHAS, RIO, LAGO, ESTRADAS, TERMICAS, calcada } from './lugares.js';
 
 const nA = ruido(41), nB = ruido(97), nC = ruido(1311), nD = ruido(777);
 const TOPO = 146;
@@ -228,6 +228,9 @@ export function gerar(aviso = () => { }) {
   const E = { ipe: 0, cerrado: 1, araucaria: 2, coqueiro: 3, mata: 4, arbusto: 5, samambaia: 6, mandacaru: 7 };
   const longe = (x, z, folga) => { for (const l of pads) if (Math.hypot(x - l.x, z - l.z) < l.pad[0] + folga) return false; return true; };
   const passo = 7;
+  // bosques plantados à mão, nas vistas da Colina, da vila e das estradas: x, z, raio, cor do ipê (0 amarelo, 1 roxo, 2 branco)
+  const BOSQUES = [[-70, 690, 62, 0], [190, 770, 58, 1], [130, 560, 60, 0], [-120, 430, 56, 1], [160, 240, 60, 2], [-60, 150, 58, 0], [150, -40, 52, 1], [-90, -190, 60, 0], [350, 560, 64, 1], [430, 250, 56, 0], [-560, 420, 54, 0], [330, 900, 46, 0]];
+  const tomIpe = (k, u) => k === 0 ? .1 + .5 * u : k === 1 ? .63 + .22 * u : .88 + .1 * u, termica = (x, z) => TERMICAS.some(t => Math.hypot(x - t[0], z - t[1]) < 9);
   for (let z = -1500; z < 1500; z += passo) for (let x = -1500; x < 1500; x += passo) {
     const px = x + r() * passo, pz = z + r() * passo, s = r(), s2 = r(), s3 = r(), s4 = r();
     const o = (((pz + MEIO) / CEL) | 0) * N + (((px + MEIO) / CEL) | 0), h = A[o]; if (h < .9) continue;
@@ -236,17 +239,23 @@ export function gerar(aviso = () => { }) {
     const bosque = ss(-.15, .5, nB(px / 170 + 40, pz / 170)), y = alt(px, pz);
     // pedras
     const cp = .006 + .035 * ss(.82, .6, ny) + .03 * pi * ss(90, 200, h) + .02 * ch + (h < 2.4 ? .01 : 0);
+    // campo e chapada se juntam em bosques; fora deles, clareira
+    let grupo = ss(.34, .56, nB(px / 125 + 40, pz / 125)), corIpe = nB(px / 460 + 9, pz / 460); corIpe = corIpe > -.12 ? 0 : corIpe > -.5 ? 1 : 2; for (const b of BOSQUES) { const q = 1 - Math.hypot(px - b[0], pz - b[1]) / (b[2] * (1 + .35 * nC(px / 40, pz / 40))); if (q > 0) { grupo = Math.max(grupo, ss(0, .3, q)); corIpe = b[3]; } }
+    const seco = ss(.08, .38, nB(px / 70 + 7, pz / 70));
+    // blocos de arenito quebram o horizonte da chapada
+    if (ch > .6 && s2 > 1 - .05 * seco && ny > .86 && de > 12 && h > 60 && Math.hypot(px - LAGO.x, pz - LAGO.z) > LAGO.r + 22 && longe(px, pz, 34)) { ped.push(px, y - .3, pz, (s3 * 4) | 0, 2.6 + 3.2 * s4 * s4, s * 6.28, 1); continue; }
     if (de > 5 && du < .35 && ny > .45 && s2 < cp && longe(px, pz, 6)) { ped.push(px, y, pz, (s3 * 4) | 0, .5 + 3.4 * s4 ** 4 * (pi > .4 || ch > .4 ? 1.5 : 1) + .5 * s4, s * 6.28, ch > .45 ? 1 : 0); continue; }
-    if (ny < .8 || de < 4.5 || rioP < 1 || !longe(px, pz, 4)) continue;
-    let e = -1, k = 1;
+    if (ny < .8 || de < 4.5 || rioP < 1 || !longe(px, pz, 4) || termica(px, pz)) continue;
+    let e = -1, k = 1, tom = s2;
     if (du > .3) { if (du < .75 && s < .05) e = E.arbusto; }
     else if (h < 4.6 && C[o] < 130 && ma < .4 && ar < .3) { if (s < .11) e = E.coqueiro; else if (s < .14) e = E.arbusto; }
     else if (pi > .3 && h > 120) { if (h < 250 && s < .12 * bosque + .02) e = s2 < .7 ? E.araucaria : E.arbusto, k = .75; }
     else if (ma > .35) { const d = .82 * ma; e = s < d * .46 ? E.mata : s < d * .54 ? E.coqueiro : s < d * .85 ? E.samambaia : s < d ? E.arbusto : -1; }
     else if (ar > .35) { const d = ar * (.12 + .42 * bosque); e = s < d * .7 ? E.araucaria : s < d * .86 ? E.samambaia : s < d ? E.arbusto : -1; }
-    else if (ch > .4) { e = s < .02 ? E.mandacaru : s < .05 ? E.cerrado : s < .085 ? E.arbusto : -1; }
-    else { const d = .012 + .1 * bosque; e = s < d * .16 ? E.ipe : s < d * .62 ? E.cerrado : s < d ? E.arbusto : rioP < 14 && s < .2 ? (s2 < .4 ? E.coqueiro : E.samambaia) : -1; }
-    if (e >= 0) veg.push(px, y - .12, pz, e, k * (.78 + .5 * s3), s4 * 6.28, s2);
+    else if (ch > .4) { const a = .005 + .085 * seco, b = a + .012 + .055 * seco; e = s < a ? E.mandacaru : s < b ? E.cerrado : s < b + .015 + .04 * seco ? E.arbusto : -1; if (e === E.mandacaru) k = .8 + .5 * s3 * s3; }
+    else { const d = .009 + .27 * grupo; e = s < d * (.05 + .47 * grupo) ? E.ipe : s < d * .82 ? E.cerrado : s < d ? E.arbusto : rioP < 14 && s < .2 ? (s2 < .4 ? E.coqueiro : E.samambaia) : -1; }
+    if (e === E.ipe) { tom = tomIpe(corIpe, s2); k = 1 + .35 * s3 * grupo; }
+    if (e >= 0) veg.push(px, y - .12, pz, e, k * (.78 + .5 * s3), s4 * 6.28, tom);
   }
   aviso(1);
   return { alt: A, nor, cor, veg: new Float32Array(veg), ped: new Float32Array(ped), nivelLago: nivel, rio: rio.map(p => p.slice(0, 3)), estradas: est, pads: pads.map(l => [l.id, l.h]) };
