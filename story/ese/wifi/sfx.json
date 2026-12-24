@@ -1,0 +1,133 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "Silêncio@5",
+   "level": 0.1
+  },
+  {
+   "at": "barba@5",
+   "level": 0.4
+  },
+  {
+   "at": "nada@13",
+   "level": 0.6
+  },
+  {
+   "at": "horrível@15",
+   "level": 0.25
+  },
+  {
+   "at": "pegou@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "Wi-Fi@0 + 0.3",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "fio@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "macarrão@1",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "oi@3",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "senha@3",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "barba@5",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "dezenove@5",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "arrasado@7",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "família@7",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "geladeira@9",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "opinião@9",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "xampu@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "idiomas@11",
+   "type": "hit",
+   "vol": 0.4
+  },
+  {
+   "at": "nada@13",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "bem@13",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "terceiro@15",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "horrível@15",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "telhado@17",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "pegou@17",
+   "type": "hit",
+   "vol": 0.7
+  }
+ ]
+}

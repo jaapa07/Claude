@@ -1,0 +1,147 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse Wi-Fi?",
+   "key": {
+    "Wi-Fi?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a internet ia ser de cabo. Um fio pra cada celular. A sala ia virar um prato de macarrão.",
+   "key": {
+    "macarrão.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as visitas?",
+   "key": {
+    "visitas?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam ter que chegar e dizer: oi, tudo bem? Hoje a primeira frase é: qual é a senha?",
+   "key": {
+    "senha?": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o jantar em família?",
+   "key": {
+    "família?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Silêncio. Aí o pai olha pro filho e pergunta: desde quando você tem barba? Desde os dezesseis, pai. Eu tenho dezenove.",
+   "key": {
+    "barba?": "yellow",
+    "dezenove.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o vizinho?",
+   "key": {
+    "vizinho?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ficar arrasado. Três anos usando a sua internet. Ele já se sentia da família.",
+   "key": {
+    "família.": "pink"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a geladeira inteligente?",
+   "key": {
+    "inteligente?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Voltava a ser só geladeira. Gelando. Sem dar opinião.",
+   "key": {
+    "opinião.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E no banheiro?",
+   "key": {
+    "banheiro?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "As pessoas iam voltar a ler o rótulo do xampu. Em quatro idiomas.",
+   "key": {
+    "xampu.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o que quer dizer Wi-Fi?",
+   "key": {
+    "Wi-Fi?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: não quer dizer nada. Uma agência criou o nome, só porque soava bem.",
+   "key": {
+    "nada.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a gente ia conversar mais?",
+   "key": {
+    "conversar": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por dois dias. No terceiro, todo mundo já sabia tudo de todo mundo. E era horrível.",
+   "key": {
+    "horrível.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E aí?",
+   "key": {
+    "aí?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aí alguém subia no telhado, com uma antena na mão, gritando: pegou aí?",
+   "key": {
+    "pegou": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Já pediu a senha antes de dar oi? Comenta aí!",
+   "key": {
+    "oi?": "pink"
+   }
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse banho?",
+   "key": {
+    "banho?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a lotação máxima do elevador ia ser de uma pessoa.",
+   "key": {
+    "pessoa.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o ônibus, às seis da tarde?",
+   "key": {
+    "tarde?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Todo mundo ia querer a janela. Com a cabeça pra fora. Igual cachorro.",
+   "key": {
+    "cachorro.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o primeiro encontro?",
+   "key": {
+    "encontro?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ao ar livre. Contra o vento. Com três metros de distância.",
+   "key": {
+    "metros": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as ideias geniais?",
+   "key": {
+    "geniais?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabavam. A resposta perfeita pra aquela briga só aparece no chuveiro. Três dias depois.",
+   "key": {
+    "chuveiro.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os cantores?",
+   "key": {
+    "cantores?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "O Brasil ia perder milhões de artistas. Fora do box, ninguém alcança aquela nota.",
+   "key": {
+    "nota.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E brasileiro toma mesmo tanto banho?",
+   "key": {
+    "mesmo": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: a gente está entre os que mais tomam banho no mundo. E esse costume veio muito dos povos indígenas.",
+   "key": {
+    "indígenas.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os cachorros?",
+   "key": {
+    "cachorros?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam comemorar. Até sentir o cheiro do dono.",
+   "key": {
+    "dono.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quanto tempo isso ia durar?",
+   "key": {
+    "durar?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Até a primeira chuva. O país inteiro na rua, de xampu na mão, cantando.",
+   "key": {
+    "chuva.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o meu irmão, que demora uma hora?",
+   "key": {
+    "hora?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Esse ainda tá lá dentro.",
+   "key": {
+    "dentro.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Canta no chuveiro? Comenta aí!",
+   "key": {
+    "chuveiro?": "pink"
+   }
+  }
+ ]
+}

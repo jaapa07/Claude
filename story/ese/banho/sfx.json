@@ -1,0 +1,153 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.3
+  },
+  {
+   "at": "cabeça@3",
+   "level": 0.8
+  },
+  {
+   "at": "encontro@4",
+   "level": 0.35
+  },
+  {
+   "at": "vento@5",
+   "level": 0.6
+  },
+  {
+   "at": "resposta@7",
+   "level": 0.4
+  },
+  {
+   "at": "artistas@9",
+   "level": 0.8
+  },
+  {
+   "at": "indígenas@11",
+   "level": 0.5
+  },
+  {
+   "at": "comemorar@13",
+   "level": 0.7
+  },
+  {
+   "at": "cheiro@13",
+   "level": 0.2
+  },
+  {
+   "at": "chuva@15",
+   "level": 1.0
+  },
+  {
+   "at": "dentro@17",
+   "level": 0.4
+  }
+ ],
+ "sfx": [
+  {
+   "at": "banho@0 + 0.3",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "elevador@1",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "pessoa@1",
+   "type": "sting",
+   "vol": 0.6
+  },
+  {
+   "at": "janela@3",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "cachorro@3",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "vento@5",
+   "type": "whoosh",
+   "vol": 0.7
+  },
+  {
+   "at": "metros@5",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "Acabavam@7",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "chuveiro@7",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "depois@7",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "artistas@9",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "nota@9",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "mundo@11",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "indígenas@11",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "comemorar@13",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "dono@13",
+   "type": "sting",
+   "vol": 0.6
+  },
+  {
+   "at": "chuva@15",
+   "type": "whoosh",
+   "vol": 0.8
+  },
+  {
+   "at": "cantando@15",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "dentro@17",
+   "type": "thud",
+   "vol": 0.7
+  }
+ ]
+}

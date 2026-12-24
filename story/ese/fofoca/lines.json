@@ -1,0 +1,144 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse fofoca?",
+   "key": {
+    "fofoca?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a dona Neide da janela ia perder o emprego. Trinta anos de carreira, sem uma falta.",
+   "key": {
+    "emprego.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o salão de beleza?",
+   "key": {
+    "beleza?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Corta, seca, tchau. Dez minutos. E ninguém ia saber quem separou de quem.",
+   "key": {
+    "quem.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a frase: não conta pra ninguém?",
+   "key": {
+    "ninguém?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia sumir. É a frase que espalha notícia mais rápido no mundo.",
+   "key": {
+    "mundo.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os grupos de mensagem?",
+   "key": {
+    "mensagem?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Todo grupo tem outro grupo igual, só que sem uma pessoa. E se você não conhece esse outro grupo, a pessoa é você.",
+   "key": {
+    "você.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ai.",
+   "key": {
+    "Ai.": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Pois é.",
+   "key": {}
+  },
+  {
+   "v": "f",
+   "text": "E o que diz a ciência?",
+   "key": {
+    "ciência?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: um estudo mediu uns cinquenta minutos de fofoca por dia. E a maior parte nem é maldade.",
+   "key": {
+    "minutos": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os segredos?",
+   "key": {
+    "segredos?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam ficar todos guardados. Na sexta-feira, o escritório inteiro explodia.",
+   "key": {
+    "explodia.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então fofoca faz bem?",
+   "key": {
+    "bem?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Depende. Se é pela frente, é conversa. Se é por trás, é fofoca. Se é a dona Neide, é jornalismo.",
+   "key": {
+    "jornalismo.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E como ela ia voltar?",
+   "key": {
+    "voltar?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Com uma janela abrindo, bem devagar. Menina… você não sabe da maior.",
+   "key": {
+    "maior.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Sabe de alguma? Comenta aí!",
+   "key": {
+    "alguma?": "pink"
+   }
+  }
+ ]
+}

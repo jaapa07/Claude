@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse boleto?",
+   "key": {
+    "boleto?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ia sobrar dinheiro no fim do mês. E o brasileiro não ia saber o que fazer com ele.",
+   "key": {
+    "fazer": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Como assim?",
+   "key": {
+    "assim?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia achar que era erro do banco. Ia ligar pra devolver.",
+   "key": {
+    "devolver.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o dia cinco?",
+   "key": {
+    "cinco?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Virava feriado nacional. Com desfile, banda, e a família inteira chorando de emoção.",
+   "key": {
+    "chorando": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o carteiro?",
+   "key": {
+    "carteiro?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ser amado. Hoje ele toca a campainha, e a casa inteira finge que não tem ninguém.",
+   "key": {
+    "ninguém.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a gaveta das contas?",
+   "key": {
+    "contas?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia voltar a guardar talher. Depois de vinte anos.",
+   "key": {
+    "talher.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o boleto, coitado?",
+   "key": {
+    "coitado?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Desempregado. Ia bater na sua porta com uma malinha: eu só queria passar o mês com você.",
+   "key": {
+    "você.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E de onde veio o boleto?",
+   "key": {
+    "boleto?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: ele nasceu nos anos noventa. E até quem não tem conta em banco consegue pagar.",
+   "key": {
+    "noventa.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então todo mundo ia ser feliz?",
+   "key": {
+    "feliz?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Por um mês. Aí alguém ia dizer: e se a gente parcelasse a felicidade?",
+   "key": {
+    "parcelasse": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Não.",
+   "key": {
+    "Não.": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Em doze vezes. Sem juros. E adivinha o que chegou pelo correio.",
+   "key": {
+    "correio.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Paga no dia ou no último minuto? Comenta aí!",
+   "key": {
+    "minuto?": "red"
+   }
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse sogra?",
+   "key": {
+    "sogra?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: metade das piadas do Brasil ia acabar. O tio do churrasco ia ficar em silêncio.",
+   "key": {
+    "silêncio.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os genros?",
+   "key": {
+    "genros?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam fazer festa. Com bolo, balão e discurso. Por três dias.",
+   "key": {
+    "discurso.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E depois?",
+   "key": {
+    "depois?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Depois chegava o domingo. Meio-dia. E ninguém tinha feito a lasanha.",
+   "key": {
+    "lasanha.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a comidinha pra levar?",
+   "key": {
+    "levar?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabou. Nunca mais aquele pote de sorvete com feijão dentro.",
+   "key": {
+    "feijão": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os palpites?",
+   "key": {
+    "palpites?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "O bebê espirrava, e ninguém dizia: eu avisei, faltou a meia.",
+   "key": {
+    "meia.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quem ia defender a nora?",
+   "key": {
+    "nora?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ninguém. Sogra é a única pessoa que briga com o próprio filho pra defender você.",
+   "key": {
+    "você.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os netos?",
+   "key": {
+    "netos?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Iam pedir doce antes do almoço, e ouvir uma palavra que a vovó nunca disse: não.",
+   "key": {
+    "não.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a sogra faz falta?",
+   "key": {
+    "falta?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Faz. O genro ia ser o primeiro a chorar. Abraçado no pote de sorvete. Vazio.",
+   "key": {
+    "Vazio.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E aí?",
+   "key": {
+    "aí?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aí a campainha toca. É ela, com a lasanha. E a primeira frase é: você emagreceu ou tá doente?",
+   "key": {
+    "doente?": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? A sua sogra é anjo ou general? Comenta aí!",
+   "key": {
+    "general?": "yellow"
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "festa@3",
+   "level": 1.0
+  },
+  {
+   "at": "domingo@5",
+   "level": 0.2
+  },
+  {
+   "at": "Acabou@7",
+   "level": 0.35
+  },
+  {
+   "at": "defender@11",
+   "level": 0.5
+  },
+  {
+   "at": "chorar@15",
+   "level": 0.2
+  },
+  {
+   "at": "campainha@17",
+   "level": 0.7
+  }
+ ],
+ "sfx": [
+  {
+   "at": "sogra@0 + 0.3",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "metade@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "silêncio@1",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "festa@3",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "discurso@3",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "domingo@5",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "lasanha@5",
+   "type": "sting",
+   "vol": 0.6
+  },
+  {
+   "at": "Acabou@7",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "feijão@7",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "espirrava@9",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "meia@9",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "briga@11",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "você@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "doce@13",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "não@13",
+   "type": "thud",
+   "vol": 0.8
+  },
+  {
+   "at": "chorar@15",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "Vazio@15",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "campainha@17",
+   "type": "click",
+   "vol": 0.8
+  },
+  {
+   "at": "lasanha@17",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "doente@17",
+   "type": "hit",
+   "vol": 0.7
+  }
+ ]
+}

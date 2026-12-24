@@ -1,0 +1,132 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "desfile@5",
+   "level": 0.9
+  },
+  {
+   "at": "amado@7",
+   "level": 0.35
+  },
+  {
+   "at": "malinha@11",
+   "level": 0.2
+  },
+  {
+   "at": "noventa@13",
+   "level": 0.5
+  },
+  {
+   "at": "felicidade@15",
+   "level": 0.3
+  },
+  {
+   "at": "correio@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "boleto@0 + 0.3",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "sobrar@1",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "fazer@1",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "devolver@3",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "feriado@5",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "desfile@5",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "campainha@7",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "ninguém@7",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "talher@9",
+   "type": "tick",
+   "vol": 0.7
+  },
+  {
+   "at": "vinte@9",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "Desempregado@11",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "porta@11",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "você@11",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "noventa@13",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "parcelasse@15",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "Não@16",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "juros@17",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "correio@17",
+   "type": "thud",
+   "vol": 0.8
+  }
+ ]
+}

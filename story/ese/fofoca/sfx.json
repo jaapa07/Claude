@@ -1,0 +1,159 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "Corta@3",
+   "level": 0.6
+  },
+  {
+   "at": "sumir@5",
+   "level": 0.3
+  },
+  {
+   "at": "você@7",
+   "level": 0.1
+  },
+  {
+   "at": "minutos@11",
+   "level": 0.5
+  },
+  {
+   "at": "guardados@13",
+   "level": 0.2
+  },
+  {
+   "at": "explodia@13",
+   "level": 0.7
+  },
+  {
+   "at": "jornalismo@15",
+   "level": 1.0
+  },
+  {
+   "at": "janela@17",
+   "level": 0.15
+  },
+  {
+   "at": "maior@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "fofoca@0 + 0.3",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "emprego@1",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "carreira@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "Corta@3",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "seca@3",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "tchau@3",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "quem@3",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "sumir@5",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "rápido@5",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "outro@7",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "você@7 + 0.6",
+   "type": "tick",
+   "vol": 0.3
+  },
+  {
+   "at": "Pois@9",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "cinquenta@11",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "maldade@11",
+   "type": "thud",
+   "vol": 0.4
+  },
+  {
+   "at": "guardados@13",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "explodia@13",
+   "type": "hit",
+   "vol": 0.9
+  },
+  {
+   "at": "frente@15",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "trás@15",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "jornalismo@15",
+   "type": "hit",
+   "vol": 0.7
+  },
+  {
+   "at": "janela@17",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "maior@17",
+   "type": "sting",
+   "vol": 0.6
+  }
+ ]
+}
