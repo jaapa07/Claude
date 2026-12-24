@@ -11,10 +11,38 @@
 <link rel="stylesheet" href="css/hud.css">
 <link rel="stylesheet" href="css/fala.css">
 <link rel="stylesheet" href="css/livros.css">
+<link rel="stylesheet" href="css/menus.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body class="inicio">
 <canvas id="tela" aria-label="Tela do jogo"></canvas>
+<svg class="moldes" aria-hidden="true"><defs>
+  <symbol id="cv" viewBox="-104 -104 208 208"><g id="cv4"><path style="fill:var(--a)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path style="fill:var(--b)" transform="rotate(45)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path style="fill:var(--a)" transform="rotate(90)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path style="fill:var(--b)" transform="rotate(135)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/></g><use href="#cv4" transform="rotate(180)"/><circle r="13" style="fill:var(--m,#fff6e6)"/></symbol>
+  <symbol id="ilha" viewBox="-150 -50 300 100">
+    <g style="fill:var(--nuvem)"><path d="M-96-14c-6 0-8-7-2-9 0-7 9-10 13-5 4-9 18-9 21 0 7-3 13 2 11 7 5 1 5 7 0 7Z"/><path d="M34-30c-5 0-7-6-1-8 1-6 9-7 12-3 5-6 15-5 16 2 6-1 9 3 7 6 4 0 4 3 0 3Z" opacity=".8"/><path d="M-34-3c-3 0-4-4 0-5 1-4 6-4 8-1 3-4 9-3 9 1 4 0 5 5 1 5Z" opacity=".7"/><path d="M84-4c-4 0-5-5 0-6 1-5 8-5 9-1 4-3 10 0 9 3 4 0 4 4 1 4Z" opacity=".7"/></g>
+    <path style="fill:var(--longe)" d="M-150 11c14-5 24-7 36-6s14-4 26-3 20 5 30 6 12 1 18 4Z"/>
+    <path style="fill:var(--mar1)" d="M-150 10H150V50H-150Z"/>
+    <g style="stroke:var(--mar2);fill:none" stroke-width=".5" stroke-linecap="round"><path d="M-70 15h22M-34 13h9M-14 18h16M44 14h18M74 18h26M108 13h14M-100 20h14M-52 23h20M96 24h12M52 21h10"/></g>
+    <path style="fill:var(--areia)" d="M66 40c10-9 26-14 44-13s28 3 40 2V50H60Z"/><path style="fill:var(--areia)" d="M-150 27c26-4 46 0 60 7s20 12 28 16h-88Z"/>
+    <path style="fill:var(--mata)" d="M-150 33c22-3 40 1 52 7s16 7 26 10h-78Z"/>
+    <path style="fill:var(--morro1)" d="M-64 50c16-3 28-11 44-19 14-7 28-9 46-8 18 2 26 8 44 12s44 3 80-1V50Z"/>
+    <path style="fill:var(--morro2)" d="M-44 50c22-1 40-7 62-9s40 2 60 3 44-1 72-4v10Z"/>
+    <g><path style="stroke:var(--tronco)" stroke-width="1.1" d="M-8.5 33.5V27M-4.2 34V29M-22 38.5V34" fill="none"/><g style="fill:var(--ipe1)"><circle cx="-10.5" cy="25" r="3.2"/><circle cx="-7" cy="23.4" r="3.6"/><circle cx="-22" cy="32.5" r="2.6"/><circle cx="-24" cy="33.8" r="1.9"/></g><g style="fill:var(--ipe2)"><circle cx="-4.6" cy="27" r="3"/><circle cx="-1.6" cy="28.6" r="2.3"/><circle cx="-6.6" cy="29" r="2"/></g></g>
+    <g style="stroke:var(--ferro);fill:none" stroke-width=".9"><path d="M21.6 15 20.4-1M37.2 15 38.4-1M25.4 15 25-1M33.4 15 33.8-1M21.4 14 25.2 7 20.8 0M37.4 14 33.6 7 38 0" /></g>
+    <path style="fill:var(--mastro)" d="M27.4-15.5q2-2.4 3.4 0L31.2 15h-4.4ZM22.9-18.4 29-16.4v3.2L22.9-16.6Z"/>
+    <path style="fill:var(--cal1)" d="M21.4 15.4Q29.4 13.6 37.5 15.4L41.4 49Q30 52 19 49Z"/><path style="fill:var(--cal2)" d="M32 14.5q3.5.2 5.5.9L41.4 49q-4 1.5-7.6 1.8Z"/>
+    <path style="fill:var(--faixa)" d="M20.9 23.6q8.5 1.9 17.5 0l.2 1.6q-9 1.9-17.9 0ZM17-2.3h24.6v1.5Q29.3 1.8 17-.8Z"/><path style="fill:var(--ferro)" d="M17-2.3q12.3-2 24.6 0-12.3 2.2-24.6 0Z"/>
+    <g style="stroke:var(--grade);fill:none" stroke-width=".35"><path d="M17.2-2.4v-3.4M20-2.8v-3.3M23-3v-3.3M35.5-3v-3.3M38.7-2.8v-3.3M41.4-2.4v-3.4M17.2-5.8q12.2-1.4 24.2 0M17.2-4.2q12.2-1.4 24.2 0"/></g>
+    <path style="fill:var(--faixa)" d="M20.6 49V41q2.4-4.4 5 0v8.6Z"/><path style="fill:var(--mastro)" d="M21.5 49V41.4q1.6-2.8 3.2 0v8Z"/>
+    <g style="stroke:var(--capim);fill:none" stroke-width=".5" stroke-linecap="round"><path d="M-2 45l-.8-2.4M-1 45v-3M0 45l.9-2.3M9 40l-.7-2.2M10 40v-2.7M11 40l.8-2.1M48 41l-.8-2.4M49 41v-3M50 41l.9-2.3M61 45l-.7-2.2M62 45v-2.7M63 45l.8-2.1M-19 46l-.7-2.2M-18 46v-2.7M-17 46l.8-2.1M80 42l-.7-2.2M81 42v-2.7M82 42l.8-2.1M13 47l-.7-2.2M14 47v-2.7M15 47l.8-2.1"/></g>
+  </symbol>
+</defs></svg>
+<div id="carregando" aria-hidden="true">
+  <div class="cena"><svg><use href="#ilha"/></svg></div>
+  <div class="cena cor"><svg><use href="#ilha"/></svg></div>
+  <b class="brisa"></b><b class="brisa"></b><b class="brisa"></b><b class="brisa"></b><b class="brisa"></b>
+  <div class="mancal"><svg id="rodona" viewBox="-104 -104 208 208"><path transform="rotate(-90)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(-45)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(0)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(45)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(90)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(135)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(180)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><path transform="rotate(225)" d="M0 0L52-2C84-2 104 26 82 66L38 26Z"/><circle class="miolo" r="10"/></svg></div>
+</div>
 <div id="tarja" aria-hidden="true"></div>
 <div id="hud" aria-live="off">
   <canvas id="bussola" width="920" height="96"></canvas>
@@ -39,29 +67,66 @@
 <div id="fala" hidden><b></b><p></p><div></div></div>
 <div id="toque"><div id="estica"><i></i></div><button data-b="menu" class="m">Menu</button><button data-b="mapa" class="mp">Mapa</button><button data-b="camera" class="m2">Câmera</button><button data-b="chama" class="m3">Assobiar</button><button data-b="vara" class="m4">Pescar</button><button data-b="golpe" class="g">Espada</button><button data-b="fareja" class="f">Farejar</button><button data-b="corre" class="c">Correr</button><button data-b="solta" class="s">Soltar</button><button data-b="age" class="e">Agir</button><button data-b="pulo" class="p">Pular</button></div>
 <section id="painel" hidden aria-label="Menu">
-  <nav><button data-aba="mapa">Mapa</button><button data-aba="diario">Diário</button><button data-aba="album">Álbum</button><button data-aba="ajustes">Ajustes</button><button id="fechar" aria-label="Fechar">×</button></nav>
+  <nav><button data-aba="pausa" class="volta">Pausa</button><button data-aba="mapa">Mapa</button><button data-aba="diario">Diário</button><button data-aba="album">Álbum</button><button data-aba="ajustes">Ajustes</button><button data-aba="controles">Controles</button><button data-aba="creditos">Créditos</button><button id="fechar" aria-label="Fechar">×</button></nav>
+  <div id="abapausa">
+    <div class="menu"><h2>Pausa</h2><button id="continua">Continuar</button><button data-vai="mapa">Mapa</button><button data-vai="diario">Diário</button><button data-vai="album">Álbum</button><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button id="sai">Salvar e voltar ao título</button></div>
+    <article id="agora"></article>
+  </div>
   <div id="abamapa"><canvas id="mapa"></canvas><div id="ficha" hidden></div><p id="ajudamapa">Arraste para mover, role para aproximar, clique para marcar.</p></div>
   <div id="abadiario"></div>
   <div id="abaalbum"></div>
-  <div id="abaajustes">
-    <label>Qualidade<select id="qual"><option value="auto">Automática</option><option value="baixa">Baixa</option><option value="media">Média</option><option value="alta">Alta</option></select></label>
-    <label>Sensibilidade da câmera<input id="sens" type="range" min=".3" max="2.5" step=".05"></label>
-    <label>Volume geral<input id="vol" type="range" min="0" max="1" step=".05"></label>
-    <label>Volume da música<input id="volm" type="range" min="0" max="1" step=".05"></label>
-    <label class="cx"><input id="inv" type="checkbox"> Inverter câmera na vertical</label>
-    <label class="cx"><input id="verfps" type="checkbox"> Mostrar quadros por segundo</label>
-    <dl id="teclas"></dl>
-    <div class="bt"><button id="destrava">Voltar para a vila</button><button id="zera">Apagar progresso</button></div>
-  </div>
+  <div id="abaajustes"><div class="grupos">
+    <section><h2>Leitura e conforto</h2>
+      <div class="lin"><span>Tamanho da letra</span><div class="seg" data-op="letra" role="group" aria-label="Tamanho da letra"><button data-v="1">Normal</button><button data-v="1.2">Grande</button><button data-v="1.4">Maior</button></div></div>
+      <label class="lin"><span>Mais contraste<small>Fundo escuro e firme atrás dos textos</small></span><input id="contraste" type="checkbox"></label>
+      <label class="lin"><span>Menos balanço<small>Câmera parada, sem tremor nem zoom</small></span><input id="calmo" type="checkbox"></label>
+    </section>
+    <section><h2>Som</h2>
+      <label class="lin"><span>Volume geral</span><input id="vol" type="range" min="0" max="1" step=".05"><output></output></label>
+      <label class="lin"><span>Volume da música</span><input id="volm" type="range" min="0" max="1" step=".05"><output></output></label>
+    </section>
+    <section><h2>Câmera e corrida</h2>
+      <label class="lin"><span>Velocidade da câmera</span><input id="sens" type="range" min=".3" max="2.5" step=".05"><output></output></label>
+      <label class="lin"><span>Inverter a câmera na vertical</span><input id="inv" type="checkbox"></label>
+      <div class="lin"><span>Correr</span><div class="seg" data-op="alterna" role="group" aria-label="Correr"><button data-v="0">Segurar</button><button data-v="1">Apertar uma vez</button></div></div>
+      <label class="lin socontrole"><span>Controle vibra</span><input id="vibra" type="checkbox"></label>
+    </section>
+    <section class="sotoque"><h2>Botões na tela</h2>
+      <div class="lin"><span>Tamanho</span><div class="seg" data-op="botao" role="group" aria-label="Tamanho dos botões"><button data-v="0.88">Pequenos</button><button data-v="1">Normais</button><button data-v="1.18">Grandes</button></div></div>
+      <div class="lin"><span>Botões do lado</span><div class="seg" data-op="canhoto" role="group" aria-label="Lado dos botões"><button data-v="1">Esquerdo</button><button data-v="0">Direito</button></div></div>
+    </section>
+    <section><h2>Imagem</h2>
+      <div class="lin"><span>Qualidade</span><div class="seg" id="qual" data-op="qual" role="group" aria-label="Qualidade da imagem"><button data-v="auto">Automática</button><button data-v="baixa">Baixa</button><button data-v="media">Média</button><button data-v="alta">Alta</button></div></div>
+      <p id="recarrega" hidden><span>A nova qualidade vale depois de recarregar.</span><button>Salvar e recarregar</button></p>
+      <label class="lin" id="lincheia"><span>Tela cheia</span><input id="cheia" type="checkbox"></label>
+      <label class="lin"><span>Mostrar quadros por segundo</span><input id="verfps" type="checkbox"></label>
+    </section>
+    <section class="sojogo"><h2>Jogo</h2>
+      <div class="lin"><span>Ficou preso?<small>Téo volta para o portal da vila. Nada se perde.</small></span><button id="destrava">Voltar para a vila</button></div>
+      <div class="lin"><span>Começar do zero<small></small></span><button id="zera">Apagar progresso</button></div>
+    </section>
+  </div></div>
+  <div id="abacontroles"></div>
+  <div id="abacreditos"></div>
 </section>
 <section id="loja" hidden aria-label="Vendinha da Dora"><div><header><h2>Vendinha da Dora</h2><p><i></i><b class="saldo">0</b></p><button class="sai" aria-label="Fechar">×</button></header><ul></ul></div></section>
 <section id="pergaminho" hidden aria-label="Mapa do tesouro"><canvas width="420" height="420"></canvas><p></p></section>
 <main id="titulo">
   <h1>Explorer</h1>
-  <p>O vento foi embora da ilha. Vá buscar.</p>
-  <div id="carga"><i></i></div><p id="etapa">Desenhando a ilha</p>
-  <div id="botoes" hidden><div><button id="camp"><b>Campanha</b><small></small></button><button id="campnovo" class="re" hidden>Recomeçar</button></div><div><button id="livre"><b>Ilha livre</b><small></small></button><button id="livrenovo" class="re" hidden>Recomeçar</button></div></div>
+  <p class="lema">O vento foi embora da ilha. Vá buscar.</p>
+  <div class="pe">
+    <div id="carregador"><div id="carga"><i></i></div><p id="etapa">Desenhando a ilha</p><p id="sabia"></p></div>
+    <div id="botoes" class="espera">
+      <div class="modos">
+        <div class="modo"><button id="camp"><b>Campanha</b><span class="cvs"></span><small>&nbsp;</small></button><button id="campnovo" class="re" hidden>Recomeçar</button></div>
+        <div class="modo"><button id="livre"><b>Ilha livre</b><span class="cvs"></span><small>&nbsp;</small></button><button id="livrenovo" class="re" hidden>Recomeçar</button></div>
+      </div>
+      <div class="extras"><button data-vai="ajustes">Ajustes</button><button data-vai="controles">Controles</button><button data-vai="creditos">Créditos</button></div>
+    </div>
+  </div>
 </main>
+<section id="confirma" hidden role="alertdialog" aria-modal="true" aria-labelledby="ctit" aria-describedby="ctxt"><div><h2 id="ctit"></h2><p id="ctxt"></p><div class="bt"><button class="nao"></button><button class="sim"></button></div></div></section>
+<p id="ajuda" hidden></p>
 <p id="fps" hidden></p>
 <div id="preto"></div>
 <script type="module" src="js/main.js"></script>

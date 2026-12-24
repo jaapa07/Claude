@@ -1,23 +1,16 @@
-/* Base, título, carga, painel e ajustes. O resto: css/hud.css, css/fala.css, css/livros.css */
-:root{color-scheme:dark;--mar:#0a4a58;--fundo:#062f3a;--papel:#fff6e6;--sol:#ffcf33;--fogo:#ff5a3c;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+/* Base de tudo. Título, carga, pausa e ajustes: css/menus.css. O resto: css/hud.css, css/fala.css, css/livros.css */
+:root{color-scheme:dark;--mar:#0a4a58;--fundo:#062f3a;--papel:#fff6e6;--sol:#ffcf33;--fogo:#ff5a3c;--k:1;--bt:1;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:var(--mar);color:var(--papel);font:500 16px/1.45 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}p{margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* foco: só aparece para quem usa teclado ou controle; no papel, contorno coral */
+:is(button,select,input,summary,a):focus{outline:0}
+:is(button,select,input,summary,a):focus-visible,body.foco :is(button,select,input,summary,a):focus{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px #04252e}
+:is(#fala,#ficha,#loja,#confirma) :is(button,select,input):focus-visible,body.foco :is(#fala,#ficha,#loja,#confirma) :is(button,select,input):focus{outline-color:var(--fogo);box-shadow:none}
 #tela{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
 #preto{position:fixed;inset:0;background:var(--fundo);opacity:0;pointer-events:none;z-index:40}
 #tarja{position:fixed;inset:0;pointer-events:none;z-index:3}#tarja::before,#tarja::after{content:"";position:absolute;left:0;right:0;height:0;background:#04191f;transition:height .6s}#tarja::before{top:0}#tarja::after{bottom:0}.cine #tarja::before,.cine #tarja::after{height:11vh}
-#titulo{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:max(5vh,20px) max(6vw,20px) max(9vh,28px);padding-left:max(6vw,20px,var(--sl));pointer-events:none;background:linear-gradient(80deg,#04252ecc 0,#04252e66 34%,#04252e00 60%)}
-body:not(.inicio) #titulo{display:none}.semfoto #titulo{background:linear-gradient(#0d6b7a,var(--fundo))}
-h1{font:400 clamp(58px,12vw,150px)/.86 Shrikhand,Georgia,serif;margin:0 0 .16em;color:var(--papel);text-shadow:.035em .045em 0 var(--fogo),.07em .09em 0 #04252e;transform:rotate(-3deg);transform-origin:0 100%}
-#titulo>p{font-size:clamp(17px,2vw,22px);max-width:32ch;text-shadow:0 1px 8px #04252e}#titulo>#etapa{font-size:15px;margin-top:10px;min-height:1.5em}
-#carga{width:min(360px,80vw);height:8px;margin-top:22px;border-radius:9px;background:#04252e99;overflow:hidden}#carga i{display:block;height:100%;width:0;background:var(--sol);transition:width .2s}
-#botoes{display:flex;gap:14px;margin-top:22px;pointer-events:auto;flex-wrap:wrap}#botoes>div{display:grid;gap:6px;justify-items:start}#botoes button{padding:12px 26px 13px;border-radius:14px;background:var(--papel);color:var(--fundo);text-align:left}#botoes b{display:block;font-weight:800;font-size:20px}#botoes small{display:block;font-size:14px;font-weight:700}#botoes #camp{background:var(--sol)}#botoes .re{background:none;color:var(--papel);padding:6px 4px;min-height:36px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 6px #04252e}#botoes button:hover{filter:brightness(1.08)}
 @keyframes entra{from{transform:translateX(30px);opacity:0}}
-#painel{position:fixed;inset:0;z-index:15;background:var(--fundo);display:grid;grid-template-rows:auto minmax(0,1fr);padding:var(--st) var(--sr) var(--sb) var(--sl)}#painel nav{display:flex;gap:6px;padding:12px 16px}#painel nav button{background:none;font-weight:800;font-size:18px;min-height:46px;padding:0 18px;border-radius:12px}#painel nav button[aria-current]{background:var(--sol);color:var(--fundo)}#fechar{margin-left:auto;font-size:28px!important;line-height:1}
-#painel>div{display:none;position:relative;overflow:auto}#painel>div.on{display:block}
-#abaajustes{max-width:620px}#abaajustes label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;min-height:50px}#abaajustes .cx{display:flex;gap:12px}#abaajustes select{background:#ffffff1c;border:0;border-radius:10px;min-height:44px;padding:0 12px}#abaajustes option{color:#000}#abaajustes input[type=range]{width:100%;accent-color:var(--sol);height:30px}#abaajustes input[type=checkbox]{width:22px;height:22px;accent-color:var(--sol)}#teclas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:22px 0;align-items:center}#teclas dd{margin:0}.bt{display:flex;gap:10px;flex-wrap:wrap}.bt button{min-height:46px;border-radius:12px;padding:0 18px;background:#ffffff1c;font-weight:700}
 @keyframes pulo{40%{transform:scale(1.5);color:var(--sol)}}
 @keyframes revela{from{transform:translateY(60px) rotate(6deg);opacity:0}}
-@media(max-width:700px){#botoes button{padding:10px 18px}#painel nav{gap:0;padding:10px 8px}#painel nav button{padding:0 12px;font-size:16px}}
-@media(max-height:480px){h1{font-size:62px}}
+.calmo *,.calmo *::before,.calmo *::after{animation:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
