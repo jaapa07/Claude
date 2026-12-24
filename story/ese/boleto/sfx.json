@@ -39,9 +39,9 @@
  ],
  "sfx": [
   {
-   "at": "boleto@0 + 0.3",
+   "at": "boleto@0 + 0.6",
    "type": "thud",
-   "vol": 0.7
+   "vol": 0.5
   },
   {
    "at": "sobrar@1",

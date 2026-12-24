@@ -51,9 +51,9 @@
  ],
  "sfx": [
   {
-   "at": "fofoca@0 + 0.3",
+   "at": "fofoca@0 + 0.6",
    "type": "thud",
-   "vol": 0.7
+   "vol": 0.5
   },
   {
    "at": "emprego@1",

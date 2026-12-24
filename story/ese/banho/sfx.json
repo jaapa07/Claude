@@ -55,9 +55,9 @@
  ],
  "sfx": [
   {
-   "at": "banho@0 + 0.3",
+   "at": "banho@0 + 0.6",
    "type": "thud",
-   "vol": 0.7
+   "vol": 0.5
   },
   {
    "at": "elevador@1",

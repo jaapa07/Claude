@@ -137,11 +137,21 @@ def offline(text, path):
     elif platform.system() == "Darwin": subprocess.run(["say", "-f", txt, "-o", path, "--data-format=LEI16@22050"], check=True)
     else: subprocess.run(["espeak-ng", "-f", txt, "-w", path], check=True)
 
+def tail(bounds, raw, gap=0.22, most=0.9):
+    """whisper often ends the last word early ("Wi-" of "Wi-Fi"): follow the voice until a real silence of `gap` s, so no syllable is cut"""
+    import numpy as np
+    x = np.abs(np.frombuffer(bytes(raw), np.int16).astype(np.float32)) / 32768; n = int(SR * 0.02)
+    e = [float(x[k:k + n].mean()) for k in range(0, len(x) - n, n)]; w, off, d = bounds[-1]; end = off + d; last = end; k = int(end / 0.02)
+    while k < len(e) and k * 0.02 - last < gap and last - end < most:
+        if e[k] > 0.015: last = (k + 1) * 0.02
+        k += 1
+    return [*bounds[:-1], (w, off, last - off)] if last > end + 0.02 else bounds
+
 async def speak(i, line):
     """one line -> (pcm at 48 kHz, word boundaries relative to that pcm)"""
     text, path = line.get("say", line["text"]).strip(), os.path.join(part, "vo", f"line{i:02d}")
     if engine == "files":                                   # lines already voiced elsewhere (e.g. a cloned voice): vo/rawNN.wav
-        raw = decode(os.path.join(part, "vo", f"raw{i:02d}.wav")); return raw, align(text, raw)
+        raw = decode(os.path.join(part, "vo", f"raw{i:02d}.wav")); return raw, tail(align(text, raw), raw)
     if engine == "kokoro":
         import soundfile as sf
         a, sr = kokoro().create(text, voice=line.get("voice", VOICE), speed=float(line.get("speed", SPEED)), lang=spec.get("lang", "en-us"))
