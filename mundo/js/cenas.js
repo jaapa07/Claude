@@ -9,7 +9,7 @@ export const CENAS = {
   // ---------- cenas
   escuro(f) { const p = document.getElementById('preto'); this.preso = true; p.style.transition = 'opacity .35s'; p.style.opacity = 1; setTimeout(() => { f(); this.jog.cam.pos.set(0, 0, 0); this.arv.atualiza(this.jog.pos, true); setTimeout(() => { p.style.opacity = 0; this.preso = !!(this.close || this.cena_); }, 220); }, 380); },
   // planos: { d, de, ate, olha, olha2, fov, fov2, txt, ini, cada, cola, rp }; ini arruma o mundo na hora do corte, cola termina na câmera do jogo
-  cine(planos, fim) { this.cena_ = { planos, i: 0, t: 0, fim }; this.preso = true; document.body.classList.add('cine'); this.ui.acao(null); this.ui.dica(null); this.abrePlano(planos[0]); },
+  cine(planos, fim) { if (this.viz?.at) this.viz.para(); this.cena_ = { planos, i: 0, t: 0, fim }; this.preso = true; document.body.classList.add('cine'); this.ui.acao(null); this.ui.dica(null); this.abrePlano(planos[0]); },
   abrePlano(p) { p.ini?.(); this.jog.desenha(1e-3, this.t, 0, 0); this.dirige(0); this.corte(); this.ui.legenda(p.txt, this.cena_.planos.some(p => p.txt)); },
   // E ou espaço adianta para o próximo plano
   pulaCena(E) { const c = this.cena_; if (c && c.t > .5 && (E.foi('age') || E.foi('pulo') || E.foi('clique'))) c.t = 99; },
@@ -27,7 +27,7 @@ export const CENAS = {
   // Téo na borda do tablado, de frente para a vila: o primeiro voo começa com o destino à vista
   naBorda(m) { const J = this.jog, d = Math.atan2(60 - m.x, 975 - m.z), X = Math.sin(d), Z = Math.cos(d), y = m.y + DECK; J.vai(m.x + X * 3.8, y + .05, m.z + Z * 3.8, d); J.modo = 'chao'; J.cam.pit = .22; this.poeCao(m.x + X * 3.6 - Z * 1.3, y, m.z + Z * 3.6 + X * 1.3, d); },
   dicaPulo() { this.ui.dica('Corra, pule da borda e aperte <kbd>Espaço</kbd> no ar para abrir a pipa. A vila está logo à frente.', 40); this.esperaPipa = 1; },
-  viaja(id) { if (this.camp.on && this.horaFixa) { this.ui.aviso('Com esta ventania, não dá para viajar'); return; } const m = this.obras.moinhos.find(m => m.id === id); this.ui.fecha(); if (this.argolas.i >= 0) { this.argolas.para(); this.ui.relogio(null); } this.escuro(() => { this.jog.vai(m.topo.x, m.y + DECK + .1, m.topo.z, Math.atan2(-m.frente.x, -m.frente.z)); this.cao.pos.copy(this.jog.pos); }); },
+  viaja(id) { if (this.camp.on && this.horaFixa) { this.ui.aviso('Com esta ventania, não dá para viajar'); return; } const m = this.obras.moinhos.find(m => m.id === id); this.ui.fecha(); if (this.viz.at) this.viz.para('Fica para depois'); if (this.argolas.i >= 0) { this.argolas.para(); this.ui.relogio(null); } this.escuro(() => { this.jog.vai(m.topo.x, m.y + DECK + .1, m.topo.z, Math.atan2(-m.frente.x, -m.frente.z)); this.cao.pos.copy(this.jog.pos); }); },
   festa() { this.enfeitaTorres(); this.pipas = []; const r = sorte(21); for (let i = 0; i < 18; i++) { const p = fazPipa(PIPAS[i % 4]); p.visible = false; p.scale.setScalar(.75 + r() * .5); this.cena.add(p); const a = r() * 6.28, R = 12 + r() * 46; this.pipas.push({ p, x: 60 + Math.cos(a) * R, z: 965 + Math.sin(a) * R, y: 26 + r() * 34, f: r() * 9, r: i < 6 ? new Fita(this.cena, 9, .35, .08, PIPAS[i % 4][0], PIPAS[i % 4][1]) : null }); if (this.pipas[i].r) this.pipas[i].r.m.visible = false; } },
   nPipas() { const n = Object.keys(this.E.moinhos).length * 3; this.pipas.forEach((p, i) => { p.p.visible = i < n; if (p.r) p.r.m.visible = i < n; }); },
   // o final da ilha livre

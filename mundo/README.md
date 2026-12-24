@@ -15,6 +15,8 @@ Cada modo tem o seu salvamento.
 
 Correr, escalar, nadar e planar com a pipa; velejar de jangada; montar a Rapadura, uma capivara gigante; pescar 15 peixes; fotografar 16 bichos e 10 cartões-postais; achar 6 tesouros com mapa; voar 4 provas de pipa com medalha; juntar búzios (o capim cortado com a espada às vezes esconde alguns) e gastar na vendinha da Dora; achar 50 fitinhas.
 
+Desde o primeiro minuto, na Vila da Barra: seis **favores** (pênaltis com a Lia, as galinhas do Tonho, a volta na vila do Seu Raimundo, os cocos do Joca, as roupas da Dona Cida e as páginas da Bel), marcados com um "!" amarelo sobre quem pede. Os quatro primeiros são brincadeiras com medalha e dá para repetir. E 30 **brisas perdidas** na beira das estradas, cada uma com um desafio curto; juntar brisas dá pulo duplo (3), corrida mais rápida (8), pipa que abre com um empurrão para cima (15), fôlego que volta duas vezes mais depressa (22) e a Pipa dos Ventos (30).
+
 Quatro viajantes acampam pela ilha: Aurora (lança), Lis (arco), Celeste (cajado) e Caio (espada). Quem já conversou com você pode ir junto, um de cada vez, e cada pessoa ajuda de um jeito. Na ilha livre também dá para jogar com qualquer uma delas, pela aba Heróis; a campanha é sempre a história de Téo.
 
 ## Rodar
@@ -63,6 +65,8 @@ Também aceita toque e controle; a lista completa está em Pausa, Controles. Em 
 | `js/lugares.js`, `js/gera.js` | regiões, lugares, estradas, relevo, vegetação (sempre a mesma ilha) |
 | `js/jogador.js` | movimento e câmera |
 | `js/cavaleiro.js` | o protagonista: capa, espada, escudo, brilho do metal |
+| `js/vizinhanca.js` | os seis favores da vila: brincadeiras, roupas e páginas |
+| `js/brisas.js` | as 30 brisas perdidas, os quatro desafios e os poderes |
 | `js/herois.js`, `js/herois/` | Aurora, Lis, Celeste e Caio: corpo, arma, capa e cabelo |
 | `js/viajantes.js`, `js/companhia.js` | onde cada herói fica, o que diz, em que ajuda, como acompanha e a troca de personagem |
 | `js/obras.js`, `js/arvores.js` | construções e plantas |

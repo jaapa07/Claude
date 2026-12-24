@@ -30,9 +30,10 @@ export const GANHO = {
   garrafa: '<path fill="#5fbf9a" d="M16 5h8v7l5 7v13a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V19l5-7z"/><path fill="#fff6e6" d="M15 20h10v10H15z"/><path stroke="#8a5a30" stroke-width="5" d="M18 5.5h4"/>',
   pipa: '<path fill="#ffcf33" d="M20 4 32 16 20 30 8 16z"/><path fill="#ff5a3c" d="M20 4 32 16H20zM8 16h12v14z"/><path d="M20 30c4 2-1 4 3 7"/>',
   bau: '<path fill="#b9773f" d="M6 18h28v14H6z"/><path fill="#8a5a30" d="M6 18c0-7 4-10 8-10h12c4 0 8 3 8 10z"/><path fill="#ffcf33" d="M16.5 15.5h7v7h-7z"/>',
+  brisa: '<path fill="#e8fff8" d="M20 8c8 0 13 5 13 12s-5 12-13 12-13-5-13-12S12 8 20 8z"/><path d="M20 8c-1-4 5-6 7-3M10 29c-3 3-6 2-6-1"/><circle cx="15.500" cy="19" r="1.500" fill="#0b3440"/><circle cx="24.500" cy="19" r="1.500" fill="#0b3440"/>',
   peixe: '<path fill="#ff8a5a" d="M6 20c5-8 15-9 21-2l7-6v16l-7-6c-6 7-16 6-21-2z"/><circle cx="13" cy="18.5" r="1"/>',
 };
 // que desenho combina com o título do cartão
-const QUAL = [[/vara/i, 'vara'], [/câmera/i, 'camera'], [/luneta/i, 'luneta'], [/café/i, 'cafe'], [/chá|fôlego/i, 'cha'], [/garrafa/i, 'garrafa'], [/pipa/i, 'pipa'], [/tesouro/i, 'bau']];
+const QUAL = [[/vara/i, 'vara'], [/câmera/i, 'camera'], [/luneta/i, 'luneta'], [/café/i, 'cafe'], [/chá|fôlego/i, 'cha'], [/garrafa/i, 'garrafa'], [/pipa/i, 'pipa'], [/tesouro/i, 'bau'], [/brisa/i, 'brisa']];
 export const doGanho = t => QUAL.find(([r]) => r.test(t))?.[1];
 export const svgGanho = n => GANHO[n] ? `<svg viewBox="0 0 40 40" aria-hidden="true">${GANHO[n]}</svg>` : '';
