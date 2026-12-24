@@ -18,6 +18,7 @@ const proprio = id => MONS[id]?.heroi || MONS[id]?.pinta;
 /** caixa do desenho parado e tamanho de um pixel no mundo */
 export const medida = id => { if (proprio(id)) { const f = fonte(id, 'i'); return [f.c.width, f.h, 0, 0, MONS[id].h / f.h, 1]; } const [, , w, h] = FERAS.q[arte(id)].i; return [w, h, 0, 0, MONS[id].h / h, 1]; };
 export function corpoFera(id, k) {
+  if (k[0] === '@') { const q = corpoHeroi(MONS[id].heroi, k.slice(1), 0, 0), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = q.w; c.height = q.h; g.translate(q.w, 0); g.scale(-1, 1); g.drawImage(q.c, 0, 0); espelha(c); return { c, w: q.w, h: q.h, x: -(q.w + q.x), y: q.y }; } // herói do avesso em qualquer pose
   const P = proprio(id) && fonte(id, k[0]); if (!P) id = arte(id); const Q = P ? { i: 1, w: 1, s: 1, h: 1, x: 1 } : FERAS.q[id], m = /^i(\d)$/.exec(k), t = m ? Math.sin(m[1] / 6 * TAU) : 0, a = MOLE.has(id) ? .045 : .014, p = k[0], n = p === 'x' ? (Q.x ? 'x' : Q.h ? 'h' : 'i') : Q[p] ? p : 'i';
   let sx = 1, sy = 1, r = 0, dx = 0;
   if (p === 'i') { sy = 1 + a * t; sx = 1 - a * t * .7; } else if (p === 'w') { sy = 1 - a * 3; sx = 1 + a * 2; r = .07; dx = .05; } else if (p === 's' && n === 'i') { r = -.17; dx = -.08; sx = 1.04; } else if (p === 'h' && n === 'i') { r = .16; sy = .96; } else if (p === 'x' && n === 'i') { r = .3; sy = .82; }
