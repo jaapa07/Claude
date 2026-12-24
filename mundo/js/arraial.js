@@ -19,7 +19,7 @@ export function fio(f, a, b, q, fase, sobe = 0, passo = .52) {
   }
 }
 // o mesmo recolhimento, para a sombra acompanhar
-export const RECOLHE = ' if(uv.x>=7.&&uv.x<9.){ float k_=1.-smoothstep(uv.y,uv.y+.5,uVila), d_=(uv.x-(uv.x<8.?7.:8.))*4.*k_; transformed.y+=uv.x<8.?d_:-d_; }';
+export const RECOLHE = ' if(uv.x>=7.&&uv.x<9.){ float k_=1.-smoothstep(uv.y,uv.y+.5,uVila), d_=(uv.x-(uv.x<8.?7.:8.))*4.*k_; transformed.y+=uv.x<8.?d_:-d_-40.*step(.999,k_); }';
 export function sombraFesta(uVila) { const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); m.onBeforeCompile = s => { s.uniforms.uVila = uVila; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uVila;').replace('#include <begin_vertex>', '#include <begin_vertex>\n' + RECOLHE); }; return m; }
 
 // ---------- o veleiro que trouxe Téo: proa em +z, linha d'água em y = 0
