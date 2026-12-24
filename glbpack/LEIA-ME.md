@@ -52,7 +52,36 @@ As pessoas, os times e as marcas são inventados.
 
 **Snow:** `walk`, `run`, `idle`, `glide`, `carveLeft`, `carveRight`, `brake`, `tuck`, `jumpCharge`, `takeoff`, `airIdle`, `grab`, `spin`, `flip`, `landSoft`, `landHard`, `grind`, `push`, `hit`, `fall`, `recover`, `victory`, `defeat`, `liftIdle`, `liftEnter`, `liftExit`, `jump360`, `jumpFlip`, `jumpGrab`.
 
-Cada um tem o nome em português, a duração e se repete em ciclo em `pacote.json`.
+O `pacote.json` traz o nome em português de cada um, a duração e se o movimento roda em ciclo.
+
+### Rosto
+
+Todo personagem tem 7 expressões no rosto, com força de 0 a 1:
+
+| Nome | Expressão |
+|---|---|
+| `blink` | olhos fechados |
+| `smile` | sorriso |
+| `jawOpen` | boca aberta |
+| `shout` | grito |
+| `effort` | esforço |
+| `sad` | tristeza |
+| `browUp` | sobrancelhas para cima |
+
+Quase todos os movimentos já usam o rosto: os atletas piscam, fazem força no chute e no saque e sorriem na comemoração. Para escolher a expressão pelo jogo, aplique o valor depois do movimento:
+
+```js
+// three.js, a cada quadro
+mixer.update(dt);
+atleta.scene.traverse(m => { if (m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary.smile] = 0.8; });
+```
+
+```gdscript
+# Godot
+for m: MeshInstance3D in atleta.find_children("*", "MeshInstance3D"):
+	if m.find_blend_shape_by_name("smile") >= 0:
+		anim.mixer_applied.connect(func(): m.set("blend_shapes/smile", 0.8))
+```
 
 ## Itens
 

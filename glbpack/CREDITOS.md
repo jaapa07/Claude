@@ -11,7 +11,6 @@ Tudo aqui pode ser usado em jogo comercial, com duas condições: citar os autor
 "Umpire Chair", de Arman.Abgaryan (https://sketchfab.com/3d-models/47bad29b3c7f4da6824ad9f08e1d8603), CC BY 4.0, modificado
 "Traffic cone (Game ready)", de PT34 (https://sketchfab.com/3d-models/8cdac192abd044988c314eeb6377a3a0), CC BY 4.0, modificado
 "Champion Cup Trophy", de monteirohq (https://sketchfab.com/3d-models/b2819a9798354b2fb95c14cacde68db9), CC BY 4.0, modificado
-"Traffic cone (Game ready)", de PT34 (https://sketchfab.com/3d-models/traffic-cone-game-ready-8cdac192abd044988c314eeb6377a3a0), CC BY 4.0, modificado
 "Longboard", de Nikita Kravchenko (NicKravchenko) (https://sketchfab.com/3d-models/longboard-901b0f9372e043889671d4c6f6a967ac), CC BY 4.0, modificado
 "Snowboard used boot", de xavitrenchs (https://sketchfab.com/3d-models/snowboard-used-boot-a25c0e9d4d8841b08ba0e6abdcb9e91a), CC BY 4.0, modificado
 "Beanie", de oluwaphemi (https://sketchfab.com/3d-models/beanie-ff6dc83c818c4e2aa722cb89e6ada577), CC BY 4.0, modificado
@@ -40,8 +39,8 @@ Se você não usar um desses itens, pode tirar a linha dele. Alguns personagens 
 | `cenarios/snow/pedra_neve.glb` | [W041 Snowy Rock - Free version](https://sketchfab.com/3d-models/w041-snowy-rock-free-version-6d8b1911fe9b4714861966ccac355775) | bimage | escala 0,42, 17 mil para 7 mil triângulos, texturas refeitas, pichação da parte de trás removida; detalhe da Poly Haven (CC0): rock_boulder_dry |
 | `cenarios/tenis/cadeira_juiz.glb` | [Umpire Chair](https://sketchfab.com/3d-models/47bad29b3c7f4da6824ad9f08e1d8603) | Arman.Abgaryan | malha reduzida de 45 mil para 24 mil triângulos; todos os textos, marcas e patrocinadores apagados das texturas; texturas em 1K; faces viradas corrigidas; escala real, base no chão e frente em +Z |
 | `itens/futebol/cone.glb` | [Traffic cone (Game ready)](https://sketchfab.com/3d-models/8cdac192abd044988c314eeb6377a3a0) | PT34 | escala real (29,5 cm); rugosidade ajustada; texturas em 1K |
+| `itens/skate/cone.glb` | [Traffic cone (Game ready)](https://sketchfab.com/3d-models/8cdac192abd044988c314eeb6377a3a0) | PT34 | escala para 0,45 m |
 | `itens/futebol/trofeu_copa.glb` | [Champion Cup Trophy](https://sketchfab.com/3d-models/b2819a9798354b2fb95c14cacde68db9) | monteirohq | alças originais trocadas por alças próprias; metais e plaqueta refeitos com texto fictício; parafusos simplificados; escala real (62 cm); letras rasterizadas de fontes livres (SIL OFL 1.1): Oswald |
-| `itens/skate/cone.glb` | [Traffic cone (Game ready)](https://sketchfab.com/3d-models/traffic-cone-game-ready-8cdac192abd044988c314eeb6377a3a0) | PT34 | escala para 0,45 m |
 | `itens/skate/longboard.glb` | [Longboard](https://sketchfab.com/3d-models/longboard-901b0f9372e043889671d4c6f6a967ac) | Nikita Kravchenko (NicKravchenko) | escala em metros, letras da lixa apagadas, rodas em nós separados |
 | `itens/snow/bota_snow.glb` | [Snowboard used boot](https://sketchfab.com/3d-models/snowboard-used-boot-a25c0e9d4d8841b08ba0e6abdcb9e91a) | xavitrenchs | todos os logotipos e letras removidos, 211 mil para 7 mil triângulos por bota, cor e normal refeitas em 2K, par espelhado, furo da sola fechado |
 | `itens/snow/bota_snow_preta.glb` | [Snowboard used boot](https://sketchfab.com/3d-models/snowboard-used-boot-a25c0e9d4d8841b08ba0e6abdcb9e91a) | xavitrenchs | igual a bota_snow, em versão preta |

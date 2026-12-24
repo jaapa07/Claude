@@ -9,6 +9,15 @@
   "socket_board": "skate ou prancha; anda com os movimentos",
   "socket_ball": "bola; faz o caminho dela nos chutes, golpes e defesas"
  },
+ "rosto": [
+  "blink",
+  "smile",
+  "jawOpen",
+  "shout",
+  "effort",
+  "sad",
+  "browUp"
+ ],
  "personagens": [
   {
    "id": "fut_camisa10",
