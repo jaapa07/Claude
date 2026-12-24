@@ -91,6 +91,14 @@ def align(text, raw):
         audio = np.frombuffer(raw, np.int16).astype(np.float32)[::3] / 32768      # 48 kHz -> 16 kHz
         segs, _ = whisper().transcribe(audio, language=spec.get("asr_lang", "en"), word_timestamps=True, beam_size=1, initial_prompt=text)
         heard = [(w.word, w.start, w.end) for s in segs for w in s.words]
+        want = [norm(w) for w in text.split()]
+        def fit(h):                                        # share of the script's words heard with a believable length
+            blocks = difflib.SequenceMatcher(a=want, b=[norm(x[0]) for x in h], autojunk=False).get_matching_blocks()
+            return sum(h[b + n][2] - h[b + n][1] > 0.03 for _, b, size in blocks for n in range(size)) / max(1, len(want))
+        if fit(heard) < 0.8:                               # the prompt sometimes makes whisper skip a sentence: listen again without it
+            segs, _ = whisper().transcribe(audio, language=spec.get("asr_lang", "en"), word_timestamps=True)
+            again = [(w.word, w.start, w.end) for s in segs for w in s.words]
+            if fit(again) > fit(heard): heard = again
     except Exception as e:
         print("word timing fell back to an estimate:", e); return estimate(text, raw)
     sw = text.split(); times = [None] * len(sw)
