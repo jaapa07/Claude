@@ -103,7 +103,7 @@ m|Primeira coisa: a dona Neide da janela ia perder o *emprego.:red* Trinta anos 
 f|E o salão de *beleza?:pink*
 m|Corta, seca, tchau. Dez minutos. E ninguém ia saber quem separou de *quem.:yellow*
 f|E a frase: não conta pra *ninguém?:red*
-m|Ia sumir. É a frase que espalha notícia mais rápido no *mundo.:yellow*
+m|Ela ia sumir. É a frase que espalha notícia mais rápido no *mundo.:yellow*
 f|E os grupos de *mensagem?:green*
 m|Todo grupo tem outro grupo igual, só que sem uma pessoa. E se você não conhece esse outro grupo, a pessoa é *você.:red*
 f|*Ai.:pink*
