@@ -21,7 +21,7 @@ export const medida = id => { if (proprio(id)) { const f = fonte(id, 'i'); retur
 export const uneFera = k => k[0] === 'i' ? 'i0' : k[0];
 /** jeito de se mexer parado: a = respiro, v = pressa, onda e vo = ondulação do corpo, asa = batida */
 const ONDA = { apofis: [.045, 2, 3.4], naga: [.04, 2.2, 3.4], fantasma: [.05, 2, 3], espectro: [.045, 1.8, 3], sombrio: [.02, 1.5, 3], planta: [.05, 1.9, 2], arvore: [.02, 1.2, 1.6], chama: [.03, 5, 3.4], olho: [.02, 2, 2], draco: [.02, 2.4, 3] };
-export function jeitoFera(id) { const q = arte(id), M = MONS[id] || {}, [onda, vo, dobra] = ONDA[q] || [M.boss ? .006 : .009, 1.5, 2.2]; return MOLE.has(q) ? { a: .05, v: 7.2, onda: Math.max(onda, .014), vo: 3.6, dobra } : { a: M.boss ? .017 : .02, v: M.boss ? 2.3 : 4.3, onda, vo, dobra, asa: M.fly ? 11 : 0 }; }
+export function jeitoFera(id) { const q = arte(id), M = MONS[id] || {}, [onda, vo, dobra] = ONDA[q] || [M.boss ? .006 : .009, 1.5, 2.2]; return MOLE.has(q) ? { a: .05, v: 7.2, onda: Math.max(onda, .014), vo: 3.6, dobra } : { a: M.boss ? .017 : .02, v: M.boss ? 2.3 : 4.3, onda, vo, dobra, asa: M.fly ? 11 : 0, vidro: M.heroi ? 1 : 0 }; }
 /** solta as figuras pintadas pelo jogo de quem saiu de cena */
 export const esqueceFeras = ficam => { for (const k in feito) if (!ficam.some(f => f && k.startsWith(f))) delete feito[k]; };
 export function corpoFera(id, k) {
