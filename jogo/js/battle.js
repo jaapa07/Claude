@@ -66,7 +66,7 @@ Object.assign(ACT, {
 /** golpes comuns da Iara: orbes de luz, de longe */
 const orbe = (d, p, t = .1) => ({ f: [[0, 'cast'], [t, 'castB'], [d * .7, 'castB'], [d, 'idle']], d, shot: t, orbe: p }), IACT = { a1: orbe(.32, .8), a2: orbe(.32, .85), a3: orbe(.5, 1.5, .16), air: orbe(.34, .9) };
 const key = (F, t) => { for (let i = 0; i < F.length - 1; i++) { const [a, p] = F[i], [b, q] = F[i + 1]; if (t < b) { if (p === q) return p; const n = Math.min(4, Math.round((t - a) / (b - a) * 4)); return n === 0 ? p : n === 4 ? q : `${p}>${q}:${n}`; } } return F[F.length - 1][1]; };
-const G = 22, LIM = 9.5, TAN = Math.tan(Math.PI / 12), macio = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, CHAO = { mundo: '#d8c49a', norte: '#f2f6ff', sol: '#f0d8a4', mina: '#b89478', raiz: '#a8a880', hel: '#cfc6d8', duat: '#9aa0dc', vidro: '#e4f4ff', vazio: '#d4d8f0', santuario: '#a8c4dc', casco: '#c8a888', palco: '#e0b08c' }, ICE = new THREE.Color('#7fc8ff'), ROXO = new THREE.Color('#c79bff');
+const G = 22, LIM = 9.5, TAN = Math.tan(Math.PI / 12), macio = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }, CHAO = { mundo: '#d8c49a', norte: '#f2f6ff', sol: '#f0d8a4', mina: '#b89478', gruta: '#a4acc4', arquivo: '#ecc894', raiz: '#a8a880', hel: '#cfc6d8', duat: '#9aa0dc', vidro: '#e4f4ff', vazio: '#d4d8f0', santuario: '#a8c4dc', casco: '#c8a888', palco: '#e0b08c' }, ICE = new THREE.Color('#7fc8ff'), ROXO = new THREE.Color('#c79bff');
 
 export class Battle {
   constructor({ party, lead, bless, items, foes, theme, hud, calm, boss, fuga, dif = 1, nv, furia = 0, auto, lacos, prato, sabe, onEnd }) {
