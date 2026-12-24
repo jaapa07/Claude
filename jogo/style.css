@@ -1,8 +1,8 @@
 :root{--sea:#0d4a5c;--deep:#082f3f;--foam:#e9fbf4;--coat:#ffc53d;--coral:#f0634c;--safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom);--safe-l:env(safe-area-inset-left);--safe-r:env(safe-area-inset-right);color-scheme:dark}
-*{box-sizing:border-box}[hidden]{display:none!important}
+*{box-sizing:border-box;touch-action:pan-x pan-y}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--foam);font:500 17px/1.4 'Alegreya Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 p{margin:0}#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-i{font-style:normal}button{font:inherit;font-weight:800;color:var(--deep);background:var(--foam);border:0;border-radius:4px 14px 4px 14px;min-height:44px;padding:8px 18px;cursor:pointer;touch-action:manipulation}
+i{font-style:normal}button{font:inherit;font-weight:800;color:var(--deep);background:var(--foam);border:0;border-radius:4px 14px 4px 14px;min-height:44px;padding:8px 18px;cursor:pointer;touch-action:pan-x pan-y}
 button:hover{background:#fff}button:focus-visible{outline:3px solid var(--coat);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
 
 /* ---------- tela de título ---------- */
@@ -204,8 +204,12 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 /* opções, jogos salvos e código */
 .bloco{padding:11px 13px 13px;display:grid;gap:9px}.bloco h3{display:flex;align-items:center;gap:9px;margin:0!important;font-size:18px!important}.bloco h3 svg{width:18px;height:18px;color:var(--coat)}.bloco .forte{min-height:44px!important}@media(min-width:800px){.grande #pbody:has(>.bloco){grid-template-columns:1fr 1fr}.bloco{align-content:start;height:100%}.bloco.largo{grid-column:1/-1}.basico.curto{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}}
 .salvo{grid-template-columns:34px minmax(0,1fr)!important}.salvo>strong{font:700 40px/1 'Grenze Gotisch',Georgia,serif;color:var(--coat);text-align:center}.salvo .trio{margin-top:8px;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}#panel .salvo .trio button{color:#fdf3dc;background:#0a3a48;box-shadow:inset 0 0 0 1.5px #2f7d88;font-size:15px;padding:6px 8px;min-height:44px}#panel .salvo .trio [data-s=joga],#panel .salvo .trio [data-s=novo]{color:#1c1a12;background:linear-gradient(#ffd35f,#f8b32a);box-shadow:inset 0 -3px 0 #d98f17}
-textarea{width:100%;font:500 14px/1.4 ui-monospace,Menlo,monospace;color:var(--foam);background:#04222d;border:2px solid #2f97a0;border-radius:10px;padding:10px;resize:vertical;word-break:break-all;-webkit-user-select:text;user-select:text}
+textarea{width:100%;font:500 16px/1.4 ui-monospace,Menlo,monospace;color:var(--foam);background:#04222d;border:2px solid #2f97a0;border-radius:10px;padding:10px;resize:vertical;word-break:break-all;-webkit-user-select:text;user-select:text}
 
 /* fim da luta */
 .ganho p{color:#bfe3e0}.ganho b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 5px;white-space:nowrap}.ganho.subiu{border-color:var(--coat);background:linear-gradient(100deg,#0f4450,#06303c)}.ganho.subiu p{color:var(--coat);font-weight:800}.ganho.subiu .cara{box-shadow:0 0 0 2.5px var(--coat),0 0 14px rgba(255,197,61,.6)}.achados{display:grid;gap:6px}.grade.dupla{grid-template-columns:1fr 1fr;gap:7px}@media(max-width:600px){.ganho{gap:8px;padding:7px 8px}.ganho .mini{width:46px;height:46px}.ganho b{font-size:16px}.ganho small{font-size:13.5px!important}.ganho p{font-size:14px;line-height:1.15}}@media(max-width:380px){.ganho .mini{width:38px;height:38px}}@media(max-height:480px) and (min-width:600px){#panel:has(.achados)>div{width:min(860px,100%)}#pbody:has(.achados){grid-template-columns:1.35fr 1fr}#pbody:has(.achados)>.contas{grid-column:1/3}.achados{align-content:start}.achados .premio{padding:6px 11px;font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){#more,#swipe.go,#swipe.out,#panel>div,#panel .bar i,#goal.novo,#goal.novo b,#goal.novo>i,.chama::after,.cheio,#toast>div{animation:none!important}}
+/* celular em pé: nome e vida cabem no cartão, sem encostar no Menu */
+@media(max-width:480px) and (orientation:portrait){.touch .card{width:140px;padding-right:8px;column-gap:5px}.touch .card b{font-size:14px;white-space:nowrap;letter-spacing:-.01em}.touch .card strong{font-size:16px}}
+@media(max-width:385px) and (orientation:portrait){.touch .card{width:133px}}
+@media(max-height:700px) and (orientation:portrait){.touch .card small{display:none}.touch .card{row-gap:2px;padding-top:5px;padding-bottom:6px}.touch #party{gap:6px}}
