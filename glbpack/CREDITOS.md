@@ -1,6 +1,6 @@
 # Créditos e licenças
 
-Tudo aqui pode ser usado em jogo comercial, com duas condições: citar os autores dos itens CC BY e manter junto o texto da licença MIT das pessoas.
+As peças de outros autores podem ser usadas em jogo comercial, com duas condições: citar os autores dos itens CC BY e manter junto o texto da licença MIT das pessoas.
 
 ## Copie nos créditos do seu jogo
 
@@ -44,19 +44,19 @@ Se você não usar um desses itens, pode tirar a linha dele. Alguns personagens 
 | `itens/skate/longboard.glb` | [Longboard](https://sketchfab.com/3d-models/longboard-901b0f9372e043889671d4c6f6a967ac) | Nikita Kravchenko (NicKravchenko) | escala em metros, letras da lixa apagadas, rodas em nós separados |
 | `itens/snow/bota_snow.glb` | [Snowboard used boot](https://sketchfab.com/3d-models/snowboard-used-boot-a25c0e9d4d8841b08ba0e6abdcb9e91a) | xavitrenchs | todos os logotipos e letras removidos, 211 mil para 7 mil triângulos por bota, cor e normal refeitas em 2K, par espelhado, furo da sola fechado |
 | `itens/snow/bota_snow_preta.glb` | [Snowboard used boot](https://sketchfab.com/3d-models/snowboard-used-boot-a25c0e9d4d8841b08ba0e6abdcb9e91a) | xavitrenchs | igual a bota_snow, em versão preta |
-| `itens/snow/gorro.glb` | [Beanie](https://sketchfab.com/3d-models/beanie-ff6dc83c818c4e2aa722cb89e6ada577) | oluwaphemi | reduzido, texturas refeitas, novas cores, etiqueta própria |
+| `itens/snow/gorro.glb` | [Beanie](https://sketchfab.com/3d-models/beanie-ff6dc83c818c4e2aa722cb89e6ada577) | oluwaphemi | reduzido, texturas refeitas, novas cores, etiqueta própria, tamanho ajustado às cabeças do pacote |
 | `itens/snow/oculos_1.glb` | [Ski Goggles](https://sketchfab.com/3d-models/ski-goggles-1c44cdebc5d8478bab4b6c92f5d9b6ba) | marcinhojazz | um dos 5 óculos do original, separado, reduzido para 5 mil triângulos, repintado (branco e azul), emblema removido, elástico novo |
 | `itens/snow/oculos_2.glb` | [Ski Goggles](https://sketchfab.com/3d-models/ski-goggles-1c44cdebc5d8478bab4b6c92f5d9b6ba) | marcinhojazz | um dos 5 óculos do original, separado, reduzido para 5 mil triângulos, repintado (preto e fogo), emblema removido, elástico novo |
 | `itens/snow/oculos_3.glb` | [Ski Goggles](https://sketchfab.com/3d-models/ski-goggles-1c44cdebc5d8478bab4b6c92f5d9b6ba) | marcinhojazz | um dos 5 óculos do original, separado, reduzido para 5 mil triângulos, repintado (branco e roxo), emblema removido, elástico novo |
 | `itens/snow/oculos_4.glb` | [Ski Goggles](https://sketchfab.com/3d-models/ski-goggles-1c44cdebc5d8478bab4b6c92f5d9b6ba) | marcinhojazz | um dos 5 óculos do original, separado, reduzido para 5 mil triângulos, repintado (verde e violeta), emblema removido, elástico novo |
 | `itens/snow/oculos_5.glb` | [Ski Goggles](https://sketchfab.com/3d-models/ski-goggles-1c44cdebc5d8478bab4b6c92f5d9b6ba) | marcinhojazz | um dos 5 óculos do original, separado, reduzido para 5 mil triângulos, repintado (preto e âmbar), emblema removido, elástico novo |
-| `itens/tenis/bone.glb` | [Baseball Cap](https://sketchfab.com/3d-models/1c1d34d73fd94e6b9e8f82b1eb7194a0) | vanart | malha reduzida de 93 mil para 11 mil triângulos; tecido recolorido (copa branca, aba azul-marinho), sem emblema; texturas em 1K; escala real de cabeça; origem no topo da cabeça, frente em +Z |
+| `itens/tenis/bone.glb` | [Baseball Cap](https://sketchfab.com/3d-models/1c1d34d73fd94e6b9e8f82b1eb7194a0) | vanart | malha reduzida de 93 mil para 11 mil triângulos; tecido recolorido (copa branca, aba azul-marinho), sem emblema; texturas em 1K; tamanho ajustado às cabeças do pacote; origem no ponto de encaixe da cabeça, frente em +Z |
 | `itens/tenis/bone_vermelho.glb` | [Baseball Cap](https://sketchfab.com/3d-models/1c1d34d73fd94e6b9e8f82b1eb7194a0) | vanart | igual ao bone.glb, em vermelho com aba preta |
-| `itens/tenis/viseira.glb` | [White tennis cap](https://sketchfab.com/3d-models/868f6de838154a53a1201dac14f04244) | assetfactory | emblema (borboleta) apagado das texturas de cor, rugosidade e relevo; escala real de cabeça; origem no topo da cabeça, frente em +Z |
+| `itens/tenis/viseira.glb` | [White tennis cap](https://sketchfab.com/3d-models/868f6de838154a53a1201dac14f04244) | assetfactory | emblema (borboleta) apagado das texturas de cor, rugosidade e relevo; tamanho ajustado às cabeças do pacote; origem no ponto de encaixe da cabeça, frente em +Z |
 
 ## Itens e cenários feitos para este pacote
 
-Uso livre, sem citar ninguém.
+Modelados do zero. Não precisam de crédito a ninguém.
 
 | Arquivo | Como foi feito |
 |---|---|
@@ -140,7 +140,7 @@ Uso livre, sem citar ninguém.
 
 ## Pessoas
 
-Rostos e corpos partem da biblioteca Microsoft Rocketbox (licença MIT, texto em `licencas/MIT-Microsoft-Rocketbox.txt`). Uniformes, tênis, chuteiras, cabelos, acessórios e texturas foram refeitos para este pacote. O texto da licença precisa acompanhar os arquivos quando você distribuir os modelos.
+Corpo, rosto, expressões, cabelo e corte das roupas partem da biblioteca Microsoft Rocketbox (licença MIT, texto em `licencas/MIT-Microsoft-Rocketbox.txt`). Para este pacote foram feitas a pintura dos uniformes e das roupas, algumas peças de roupa, a montagem das partes, o esqueleto comum e os encaixes. O texto da licença precisa acompanhar os arquivos quando você distribuir os modelos.
 
 Origem: https://github.com/microsoft/Microsoft-Rocketbox
 

@@ -21,18 +21,18 @@ Os GLB são glTF 2.0 comuns, sem compressão especial. Foram abertos e conferido
 
 | Arquivo | Quem é | Esporte | Altura | HD | Leve |
 |---|---|---|---|---|---|
-| `futebol/fut_camisa10.glb` | Camisa 10 | Futebol | 1,83 m | 8,6 MB | 3,0 MB |
+| `futebol/fut_camisa10.glb` | Camisa 10 | Futebol | 1,83 m | 8,6 MB | 3,1 MB |
 | `futebol/fut_zagueiro.glb` | Zagueiro | Futebol | 1,80 m | 7,1 MB | 2,6 MB |
 | `futebol/fut_volante.glb` | Volante | Futebol | 1,81 m | 7,5 MB | 2,6 MB |
 | `futebol/fut_goleiro.glb` | Goleiro | Futebol | 1,80 m | 7,5 MB | 2,8 MB |
-| `futebol/fut_atacante.glb` | Atacante | Futebol | 1,74 m | 8,7 MB | 3,1 MB |
-| `tenis/ten_regata.glb` | Tenista de regata | Tênis | 1,81 m | 6,4 MB | 1,9 MB |
+| `futebol/fut_atacante.glb` | Atacante | Futebol | 1,74 m | 8,8 MB | 3,2 MB |
+| `tenis/ten_regata.glb` | Tenista de regata | Tênis | 1,81 m | 6,4 MB | 2,0 MB |
 | `tenis/ten_polo.glb` | Tenista de polo | Tênis | 1,82 m | 7,7 MB | 2,4 MB |
 | `tenis/ten_saque.glb` | Tenista do coque | Tênis | 1,75 m | 7,8 MB | 2,7 MB |
 | `tenis/ten_voleio.glb` | Tenista da viseira | Tênis | 1,73 m | 7,8 MB | 2,9 MB |
-| `skate/ska_afro.glb` | Skatista black power | Skate | 1,87 m | 8,6 MB | 2,4 MB |
-| `skate/ska_franja.glb` | Skatista de moletom | Skate | 1,73 m | 7,8 MB | 2,2 MB |
-| `skate/ska_bone.glb` | Skatista de boné | Skate | 1,81 m | 6,5 MB | 1,8 MB |
+| `skate/ska_afro.glb` | Skatista black power | Skate | 1,87 m | 8,7 MB | 2,5 MB |
+| `skate/ska_franja.glb` | Skatista de moletom | Skate | 1,73 m | 7,8 MB | 2,3 MB |
+| `skate/ska_bone.glb` | Skatista de boné | Skate | 1,81 m | 6,5 MB | 1,9 MB |
 | `skate/ska_rabo.glb` | Skatista de rabo de cavalo | Skate | 1,82 m | 6,6 MB | 1,9 MB |
 | `skate/ska_loiro.glb` | Skatista loiro | Skate | 1,81 m | 5,5 MB | 1,6 MB |
 | `snow/nev_laranja.glb` | Snowboarder laranja | Snow | 1,83 m | 9,8 MB | 3,7 MB |
@@ -122,9 +122,32 @@ Cada atleta tem cinco pontos de encaixe no esqueleto:
 | `socket_board` | skate ou prancha; acompanha as manobras, solta na queda e vai para a mão quando ele anda a pé |
 | `socket_ball` | bola; faz a trajetória do chute, do golpe ou da defesa. No movimento de levantar a taça, prenda a taça aqui |
 
-Todos os atletas usam os mesmos ossos, com nomes do Unreal. Por isso um movimento de um atleta toca em qualquer outro: o jogador de futebol pode sacar ou andar de skate. Entre atletas de alturas diferentes, o pé pode ficar 1 a 2 cm fora do chão.
+Todos os atletas usam os mesmos ossos, com nomes do Unreal. Por isso um movimento de um atleta toca em qualquer outro: o jogador de futebol pode sacar ou andar de skate. Entre atletas de alturas diferentes, o pé pode ficar 1 a 2 cm fora do chão. Num movimento emprestado, a expressão do rosto pode não vir junto; o three.js mostra um aviso no console, sem efeito no jogo.
 
 A pasta `animacoes/` tem os mesmos movimentos sem ninguém, só com os ossos: um arquivo por esporte. Serve para usar em outro personagem com esqueleto do Unreal ou para carregar os movimentos uma vez só.
+
+### Boné, viseira, gorro e capacete
+
+Prenda a peça em `socket_head`: ela já vem no lugar e no tamanho certos. Ligue também a forma `hat`, que abaixa o cabelo por baixo dela. Como os movimentos comandam o rosto, aplique o valor depois de cada quadro:
+
+```js
+// three.js
+const bone = await loader.loadAsync('glbpack/itens/tenis/bone.glb');
+atleta.scene.getObjectByName('socket_head').add(bone.scene);
+// a cada quadro, depois de mixer.update(dt):
+atleta.scene.traverse(m => { if (m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary.hat] = 1; });
+```
+
+```gdscript
+# Godot
+prender(atleta, "socket_head", load("res://glbpack/itens/tenis/bone.glb").instantiate())
+for m: MeshInstance3D in atleta.find_children("*", "MeshInstance3D"):
+	if m.find_blend_shape_by_name("hat") >= 0:
+		m.set("blend_shapes/hat", 1.0)
+		anim.mixer_applied.connect(func(): m.set("blend_shapes/hat", 1.0))
+```
+
+`ska_bone`, `ten_voleio`, `nev_oliva` e `nev_corrida` já usam boné, viseira, gorro e capacete no próprio modelo.
 
 ### Dados de cada movimento
 
@@ -255,4 +278,4 @@ func _ready() -> void:
 
 ## Licença
 
-Uso comercial liberado. Veja `CREDITOS.md`: alguns objetos pedem o nome do autor nos créditos, e o texto da licença das pessoas acompanha os modelos.
+As peças de outros autores podem ser usadas em jogo comercial, seguindo a licença de cada uma. Veja `CREDITOS.md`: alguns objetos pedem o nome do autor nos créditos, e o texto da licença das pessoas acompanha os modelos.
