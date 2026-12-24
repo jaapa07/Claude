@@ -1,6 +1,6 @@
 // Os dois tipos de cenário: diagonal (vilas e templos) e mapa-múndi 3D.
 import * as THREE from 'three';
-import { makeSprite, personFrames, monFrames } from './sprites.js';
+import { personFrames, monFrames } from './sprites.js';
 import { light } from './post.js';
 import { hash, vnoise, smooth, TIME, brush, cobble, dune, snowT, dirt, groundM, rockT, slab, Foliage, treeAt, bush, leafBall, std, mesh, glow, rock, water, shoreTex, house, lighthouse, props, shaft, skyDome, plasterT, woodT } from './art.js';
 import * as Lands from './lands.js';
@@ -8,8 +8,9 @@ import { estiloDe, pisoDe, parede, piso, fundo, abismo } from './temas.js';
 import { marcos, passeio, gaivotas, borboletas, vagalumes, peixes, cardume } from './marcos.js';
 import { sorteia, MAPS, MONS } from './data.js';
 import { PESSOAS } from './pessoas.js';
+import { Ent } from './gente.js';
 import { cond } from './missoes.js';
-export { glow };
+export { glow, Ent };
 
 export const BIOME = {
   verde: { tuft: ['#9bd45f', '#6fb54c', '#c3e070'], rock: '#a89a94', flowers: ['#ff8a78', '#ffffff', '#ffd35e', '#ffa6cc', '#a98cff'], wood: '#c98f5e', stair: '#d6cfc4', wall: '#9dc0e2' },
@@ -28,12 +29,6 @@ Object.assign(BIOME, {
   vazio: { tuft: ['#c8d0f0', '#a8b0e0', '#ffffff'], rock: '#a0a8d0', flowers: ['#ffffff', '#b8c8ff', '#e0d8ff'], wood: '#c8cce8', stair: '#eef0ff', wall: '#c4cae8', luz: '#c8d4ff' },
 });
 const SEA = { boat: 0, drakkar: .35, floco: 0, ilhota: 0 };
-export class Ent {
-  constructor(o) { Object.assign(this, { x: 0, y: 0, z: 0, face: 'd', flip: 1, moving: false }, o); this.rel = Math.random() * 9; }
-  attachSprite(kind, frames, scale = 1, tint) { this.kind = kind; return this.spr = makeSprite(frames, kind === 'mon' ? 'i0' : 'd_0', { stretch: 1.1, scale, tint }); }
-  look(dx, dy) { if (Math.abs(dx) > Math.abs(dy) * .75) { this.face = 's'; this.flip = dx > 0 ? 1 : -1; } else this.face = dy > 0 ? 'u' : 'd'; }
-  sync(dt) { this.rel += dt; const s = this.spr; if (!s) return; s.position.set(this.x, this.y + (this.hop || 0), this.z); if (this.pose) { s.setFrame(this.pose); s.scale.x = this.kind === 'mon' ? -this.flip : this.face === 's' ? this.flip : 1; return; } if (this.kind === 'mon') { s.setFrame('i' + (this.rel * 7 | 0) % 6); s.scale.x = -this.flip; } else { s.setFrame(this.moving ? `${this.face}.${(this.rel * 11 | 0) % 8}` : `${this.face}_${(this.rel * 5 | 0) % 6}${this.face !== 'u' && (this.rel * 5 | 0) % 18 === 14 ? '~' : ''}`); s.scale.x = this.face === 's' ? this.flip : 1; } }
-}
 const YAW = Math.PI / 4, C3 = c => new THREE.Color(c);
 export class Field {
   constructor(id, state) {

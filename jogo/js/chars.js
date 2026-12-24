@@ -3,7 +3,7 @@ import { Tela } from './atelie.js';
 import { LOOKS, drawPerson } from './elenco.js';
 import { pose, POSES } from './poses.js';
 import { MON, Pen } from './bichos.js';
-import { ilustrado, busto } from './estampas.js';
+import { ilustrado, busto, nomeBusto } from './estampas.js';
 import { temFera, corpoFera } from './feras.js';
 import { PESSOAS } from './pessoas.js';
 export { LOOKS };
@@ -29,9 +29,14 @@ export function retrato(id, humor = 'neutro', fala, pisca) {
   const [e, x, y] = JR[id] || [4.9, 82, 88], L = LOOKS[id], k = L.size || 1, t = new Tela(RW, RH, e), T = (L.old ? 19.4 : 21) * k; t.translate(x / e, y / e + 36 * k + 2.2 + T + 11.2 - (L.old ? 1 : 0));
   drawPerson(t, id, 's', { ax: 4, bx: -3, rx: 2, lx: 5, ...HUMOR[humor], ...(fala ? { talk: 1 } : fala === false ? { fechada: 1 } : {}), ...(pisca ? { shut: 1 } : {}) }); return t.pronto();
 }
-const guarda = {};
-/** criaturas que falam: [qual desenho, quanto aproximar] */
-const FALAM = { fenrir: ['fenrir', 1.5], garm: ['garm', 1.7], ammit: ['ammit', 1.5], escriba: ['escriba', 1.7], ninguem: ['ninguem1', 1.9], mar: ['mar', 1.7], prova_teo: ['prova_teo', 1.8], prova_sig: ['prova_sig', 1.8], prova_anu: ['prova_anu', 1.7], prova_iar: ['prova_iar', 1.6], fenrirzinho: ['filhote', 1.5], sineiro: ['sineiro', 1.7], mascara: ['mascara', 1], hrym: ['jotun', 1.8], apofis: ['apofis', 1.6] };
+/** criaturas que falam: [qual desenho, quanto aproximar, onde está o rosto, muda de pose com o humor] */
+const FALAM = { fenrir: ['fenrir', 1.5], garm: ['garm', 1.7], ammit: ['ammit', 1.5], escriba: ['escriba', 1.7], ninguem: ['ninguem1', 1.9], mar: ['mar', 1.7], prova_teo: ['prova_teo', 1.8], prova_sig: ['prova_sig', 1.8], prova_anu: ['prova_anu', 1.7], prova_iar: ['prova_iar', 1.6], fenrirzinho: ['filhote', 1.5], sineiro: ['sineiro', 1.7], mascara: ['mascara', 2.3, .47, 1], hrym: ['jotun', 1.8], apofis: ['apofis', 1.6] };
 export const temCara = id => !!(LOOKS[id] || PESSOAS[id] || (FALAM[id] && temFera(FALAM[id][0])));
-function bustoFera(id) { const [m, k] = FALAM[id], f = corpoFera(m, 'i0').c, c = document.createElement('canvas'); c.width = 336; c.height = 352; const g = c.getContext('2d'), z = Math.max(336 / f.width, 352 / f.height) * k * .8; g.imageSmoothingQuality = 'high'; g.drawImage(f, f.width * z > 336 ? Math.min(0, 168 - f.width * z * .42) : (336 - f.width * z) / 2, 8, f.width * z, f.height * z); return c; }
-export function portrait(id, humor, fala, pisca) { const k = [id, humor, fala, pisca ? 1 : 0].join(), g = guarda[k] ||= FALAM[id] ? bustoFera(id) : ilustrado(id) ? busto(id, fala, pisca, humor) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH }); const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c; }
+/** chefes falam com o corpo: mostram os dentes quando bravos e se encolhem quando feridos */
+function bustoFera(id, humor, fala) { const [m, k, cx = .42, muda] = FALAM[id], f = corpoFera(m, muda ? { bravo: 's', susto: 's', triste: 'h', dor: 'h' }[humor] || 'i0' : 'i0').c, c = document.createElement('canvas'); c.width = 336; c.height = 352; const g = c.getContext('2d'), z = Math.max(336 / f.width, 352 / f.height) * k * .8; g.imageSmoothingQuality = 'high'; if (humor === 'bravo' || humor === 'triste') { g.translate(168, 352); g.rotate(humor === 'bravo' ? -.04 : .05); if (humor === 'bravo') g.scale(1.06, 1.06); g.translate(-168, -352); } g.drawImage(f, f.width * z > 336 ? Math.min(0, 168 - f.width * z * cx) : (336 - f.width * z) / 2, 8 + (fala ? 5 : 0) + (humor === 'triste' ? 10 : 0), f.width * z, f.height * z); return c; }
+/** guarda só os retratos mais usados; quem está fora da tela é reaproveitado, sem criar outra cópia a cada sílaba */
+const guarda = new Map();
+export function portrait(id, humor, fala, pisca) {
+  const fera = FALAM[id], k = fera ? [id, humor, fala ? 1 : 0].join() : nomeBusto(id, humor, fala, pisca); let g = guarda.get(k); if (g) guarda.delete(k); else g = fera ? bustoFera(id, humor, fala) : ilustrado(id) ? busto(id, fala, pisca, humor) : tela({ d: (g => g.d)(retrato(id, humor, fala, pisca)), w: RW, h: RH });
+  guarda.set(k, g); if (guarda.size > 32) { const o = guarda.keys().next().value; guarda.delete(o); } if (!g.isConnected) return g; const c = document.createElement('canvas'); c.width = g.width; c.height = g.height; c.getContext('2d').drawImage(g, 0, 0); return c;
+}
