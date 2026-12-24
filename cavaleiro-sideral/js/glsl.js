@@ -62,7 +62,9 @@ vec3 shade(vec3 alb,vec3 N,vec3 P,float sh){
   float lit=smoothstep(-.03,.24,dot(N,S))*day*sh;
   vec3 warm=mix(vec3(1.,.52,.28),vec3(1.),smoothstep(-.02,.36,el));
   vec3 amb=mix(uNight,uDay,smoothstep(-.30,.30,el))*(.68+.32*dot(N,up));
-  return alb*(amb+uSunCol*warm*lit);
+  // luz que vaza na passagem para a sombra e rebate do chão: dão volume e cor às sombras
+  float band=lit*(1.-lit)*4.;vec3 bounce=uDay*uSunCol*max(-dot(N,up),0.)*.30*day;
+  return alb*(amb+bounce+uSunCol*(warm*lit*1.06+vec3(.20,.055,.02)*band*day));
 }
 `;
 
@@ -114,6 +116,7 @@ varying vec3 vW,vN,vL;varying vec4 vAir;varying vec2 vUv;
 varying vec3 vC;
 #endif
 ${NOISE}${AIR}${LIGHT}
+uniform vec3 uHero;
 ${o.fpars || ''}
 void main(){
   vec3 N=normalize(vN);
@@ -124,9 +127,11 @@ void main(){
   alb=vC;
   #endif
   ${o.frag || ''}
-  float sh=getShadowMask();
+  float sh=getShadowMask(),ao=1.;
+  ${o.nolife ? '' : `{vec3 hd=vW-uHero;float hv=dot(hd,up),q=dot(hd,hd)-hv*hv;ao=1.-.55*exp(-q*2.6)*smoothstep(-1.6,0.,hv)*(1.-smoothstep(.1,.5,hv));}`}
+  ${o.nolife || o.grain === false ? '' : `{float gd=1.-smoothstep(9.,34.,distance(vW,cameraPosition));if(gd>0.){vec3 gp=vW-uPc;float g1=vnoise(gp*5.5),g2=vnoise(gp*23.);alb*=1.+((g1-.5)*.20+(g2-.5)*.22)*gd;}}`}
   ${o.nolife ? '' : 'alb=faded(alb,life);emi+=waveGlow(up)*(.35+alb);'}
-  vec3 col=shade(alb,N,vW,sh)+emi;
+  vec3 col=shade(alb,N,vW,sh)*ao+emi;
   ${o.post || ''}
   col=col*vAir.a+vAir.rgb;
   gl_FragColor=vec4(col,alpha);

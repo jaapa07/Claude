@@ -43,7 +43,6 @@ export const propMat = (air, far) => toon(air, {
   color: true, side: T.DoubleSide, doubleN: true, uniforms: { uFar: { value: far } }, vpars: 'uniform float uFar;',
   vlocal: `{vec3 ip=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;transformed*=1.-smoothstep(uFar*.8,uFar,distance(cameraPosition,ip));
     float k=uv.y*uWind;transformed.x+=sin(uTime*1.3+ip.x*.3+position.y*.6)*.09*k;transformed.z+=sin(uTime*1.7+ip.z*.3+position.x*.8)*.07*k;}`,
-  fpars: `uniform vec3 uHero;`,
   frag: `{vec3 ch=uHero+normalize(uHero-uPc)*1.1-cameraPosition,cf=vW-cameraPosition;float L=length(ch),z=dot(cf,ch)/max(L,.01),off=length(cf-ch/max(L,.01)*z);
       float hole=L<16.?max(1.-smoothstep(1.5,2.6,length(cf)),(1.-smoothstep(1.1,2.3,off))*(1.-smoothstep(L-1.4,L-.6,z))):0.;if(hole>fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;}
     float kd=vUv.x;if(kd>.5&&kd<1.5){float nn=vnoise(vL*5.5);if(nn>.42+1.1*abs(dot(N,V)))discard;alb*=.72+.6*vnoise(vL*3.1)*(.55+.45*nn*2.);}
@@ -74,7 +73,8 @@ export function scatter(pl, geo, mat, n, seed, o) {
 
 // Grama: células de ~1,7 m geradas sob demanda em volta do herói
 export class Grass {
-  constructor(max = 15000, range = 36) {
+  constructor(max = 15000, range = 36, per = 7) {
+    this.den = per;
     this.max = max; this.range = range; this.last = V(9e9, 0, 0); this.cache = new Map();
     const g = this.geo = new T.InstancedBufferGeometry(), p = [], t = [], r = rng(2);
     for (let b = 0; b < 6; b++) { const a = r() * 6.283, x = (r() - .5) * .9, z = (r() - .5) * .9, h = .55 + r() * .6, w = .045 + r() * .025, lx = (r() - .5) * .5, lz = (r() - .5) * .5, c = Math.cos(a) * w, s = Math.sin(a) * w; const P = (sd, k) => { p.push(x + c * sd * (1 - k * .8) + lx * k * k, h * k, z + s * sd * (1 - k * .8) + lz * k * k); t.push(k); }; P(-1, 0); P(1, 0); P(-1, .55); P(1, 0); P(1, .55); P(-1, .55); P(-1, .55); P(1, .55); P(0, 1.15); }
@@ -85,7 +85,7 @@ export class Grass {
   mat(pl) {
     if (!this.mats.has(pl)) {
       const m = toon(pl.air, {
-        side: T.DoubleSide, uniforms: { uRange: { value: this.range }, uFl: { value: new T.Color(pl.flower || '#ffffff') }, ...(pl.uni || {}) },
+        side: T.DoubleSide, grain: false, uniforms: { uRange: { value: this.range }, uFl: { value: new T.Color(pl.flower || '#ffffff') }, ...(pl.uni || {}) },
         vpars: `attribute float k;attribute vec4 ip,iu;uniform float uRange;varying float vK,vR,vF;`,
         vlocal: `vec3 U=normalize(ip.xyz),A=normalize(cross(U,vec3(.31,.9,.27))),B=cross(U,A);float ca=cos(ip.w),sa=sin(ip.w);vec3 wp=ip.xyz+uPc;
           float ds=distance(wp,uHero);float sc=iu.x*smoothstep(.7,2.6,distance(wp,cameraPosition))*(1.-smoothstep(uRange*.62,uRange*.98,ds))*(.35+.65*lifeAt(U));vec3 q=position*vec3(sc,sc,sc);q.xz=mat2(ca,-sa,sa,ca)*q.xz;
@@ -106,7 +106,7 @@ export class Grass {
   }
   update(pl, hero) {
     if (!pl || !pl.grassAt) { this.mesh.visible = false; this.pl = null; return; }
-    if (pl !== this.pl) { this.pl = pl; this.cache.clear(); this.last.set(9e9, 0, 0); this.mesh.material = this.mat(pl); this.mesh.position.copy(pl.pos); this.mesh.visible = true; this.per = 7; }
+    if (pl !== this.pl) { this.pl = pl; this.cache.clear(); this.last.set(9e9, 0, 0); this.mesh.material = this.mat(pl); this.mesh.position.copy(pl.pos); this.mesh.visible = true; this.per = this.den; }
     if (hero.distanceToSquared(this.last) < 9) return; this.last.copy(hero);
     const d = V().subVectors(hero, pl.pos), alt = d.length() - pl.R; d.normalize(); if (alt > 60) { this.geo.instanceCount = 0; return; }
     const n = Math.round(pl.R * 1.571 / 1.7), a = this.ip.array, b = this.iu.array, o = {}; let k = 0; const cs = Math.cos(this.range / pl.R), e = V(), w = Math.ceil(this.range / 1.7 * 1.25), cells = [];

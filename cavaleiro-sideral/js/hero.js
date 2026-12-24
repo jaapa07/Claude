@@ -17,7 +17,7 @@ export async function loadCharacter(url, onTex) {
   g.setAttribute('skinIndex', new T.BufferAttribute(new Uint8Array(bin(j.bone)), 4));
   g.setAttribute('skinWeight', new T.BufferAttribute(new Uint8Array(bin(j.weight)), 4, true));
   g.setIndex(new T.BufferAttribute(new Uint16Array(bin(j.index)), 1));
-  const tex = async (f, srgb) => { const t = await new T.TextureLoader().loadAsync(url + f); t.flipY = false; t.anisotropy = 4; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; };
+  const tex = async (f, srgb) => { const t = await new T.TextureLoader().loadAsync(url + f); t.flipY = false; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; };
   const [map, det] = await Promise.all([tex('-cor.webp', true), tex('-det.webp')]);
   return { geo: g, bones: j.bones, map, det };
 }

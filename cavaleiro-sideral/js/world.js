@@ -59,12 +59,12 @@ const V_BRASA = V(-.18, .93, .30).normalize();
 
 const _c = new T.Vector3(), _e = new T.Vector3();
 export class World {
-  constructor(scene, char, emblem, sys, low) { this.sys = sys; this.low = low; this.root = this.scene = new T.Group(); scene.add(this.root); this.char = char; this.emblem = emblem; this.planets = []; this.islets = []; this.sparks = []; this.camps = []; this.stelas = []; this.spin = []; }
+  constructor(scene, char, emblem, sys, low) { this.sys = sys; this.q = low; this.low = low !== 'alta'; this.root = this.scene = new T.Group(); scene.add(this.root); this.char = char; this.emblem = emblem; this.planets = []; this.islets = []; this.sparks = []; this.camps = []; this.stelas = []; this.spin = []; }
   async build(tick) {
     const home = this.sys.id === 0, defs = home ? DEFS : makeSystem(this.sys), n = defs.length + 1;
     for (const [i, d] of defs.entries()) { await tick(`Moldando ${d.name}`, i / n); await this.planet(d, i, () => tick(`Moldando ${d.name}`, (i + .5) / n)); }
     await tick('Soltando as ilhotas', defs.length / n); await this.makeIslets(home); this.belt(home ? -1.75 : rng(this.sys.seed)() * 6, home ? 1230 : 760); if (home || this.sys.id % 3 === 0) this.whale();
-    this.grass = new Grass(this.low ? 6500 : 15000, this.low ? 26 : 36); this.root.add(this.grass.mesh); this.bodies = [...this.planets, ...this.islets];
+    this.grass = new Grass(...{ leve: [6500, 26, 7], media: [12500, 33, 9], alta: [23000, 42, 11] }[this.q]); this.root.add(this.grass.mesh); this.bodies = [...this.planets, ...this.islets];
     // rota da serpente: passa por cima de cada planeta
     const by = [...this.planets].sort((a, b) => Math.atan2(a.pos.z, a.pos.x) - Math.atan2(b.pos.z, b.pos.x)); this.route = []; by.forEach((p, i) => { const q = by[(i + 1) % by.length]; this.route.push(p.pos.clone().add(V(0, p.R + 150, 0)), p.pos.clone().lerp(q.pos, .5).add(V(0, i % 2 ? 330 : -260, 0)).multiplyScalar(1.12)); });
     this.sparks.forEach((s, i) => { s.id = this.sys.id + ':' + i; }); await tick('Acendendo as tochas', 1);

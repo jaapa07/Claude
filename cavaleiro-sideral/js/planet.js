@@ -140,10 +140,11 @@ export class Planet {
       vertexShader: `varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
       fragmentShader: `#define AIR_STEPS 4\nvarying vec3 vW;uniform float uCov;uniform vec3 uTint;${NOISE}${AIR}
         float cl(vec3 p){float t=uTime*.006;vec3 q=p*.020;q+=vec3(t,0,-t);q.y*=1.5;float w=vnoise(q*2.1+3.)*.6;return fbm(q*1.7+w)+.16*vnoise(q*11.);}
+        float fine(vec3 p){float t=uTime*.012;return .10*(vnoise(p*.16+t)-.5)+.075*(vnoise(p*.41-t)-.5)+.045*(vnoise(p*1.05)-.5);}
         void main(){vec3 p=vW-uPc,up=normalize(p),S=normalize(uSun-vW),rd=vW-cameraPosition;float dl=length(rd);rd/=dl;
-        float d=cl(p);float a=smoothstep(uCov,uCov+.11,d);if(a<.01)discard;
+        float d=cl(p)+fine(p)*(1.-smoothstep(120.,420.,dl));float a=smoothstep(uCov,uCov+.09,d);if(a<.01)discard;
         float el=dot(up,S),s=clamp((d-cl(p+S*7.))*4.+.55,0.,1.);
-        vec3 lit=mix(uAset*1.1,vec3(1.02,.98,.92),smoothstep(-.05,.4,el))*uSunCol*.52;
+        s=s*.8+.2*smoothstep(0.,.25,d-uCov);vec3 lit=mix(uAset*1.1,vec3(1.02,.98,.92),smoothstep(-.05,.4,el))*uSunCol*.52;
         vec3 col=uTint*(mix(uNight*1.5,uDay*1.15,smoothstep(-.3,.25,el))+lit*(.35+.75*s)*smoothstep(-.22,.12,el));
         col+=uAset*uSunCol*.35*pow(max(dot(rd,S),0.),10.)*(1.-a*.6);
         vec4 k=air(cameraPosition,rd,dl,uAk);col=col*k.a+k.rgb;
