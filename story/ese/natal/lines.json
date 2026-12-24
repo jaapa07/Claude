@@ -1,0 +1,148 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse Natal?",
+   "key": {
+    "Natal?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: o tio do pavê ia perder o emprego. Um ano inteiro ensaiando a mesma piada.",
+   "key": {
+    "emprego.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "É pavê, ou pra comer?",
+   "key": {
+    "comer?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Viu? Já tá fazendo falta.",
+   "key": {
+    "falta.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a uva-passa?",
+   "key": {
+    "uva-passa?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia morar na rua. Ninguém convida a uva-passa. Ela aparece no arroz, e pronto.",
+   "key": {
+    "rua.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o amigo secreto?",
+   "key": {
+    "secreto?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabava. Cada um ia ter que comprar as próprias meias.",
+   "key": {
+    "meias.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o décimo terceiro?",
+   "key": {
+    "terceiro?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: na lei, o nome dele é gratificação de Natal. Sem Natal, adeus, gratificação.",
+   "key": {
+    "Natal.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Não! Volta o Natal!",
+   "key": {
+    "Não!": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Calma. Ainda tem o Papai Noel. Ele ia virar entregador de aplicativo.",
+   "key": {
+    "Noel.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E ele ia ser bom?",
+   "key": {
+    "bom?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Nota quatro. Reclamação do cliente: entrou pela chaminé. Eu moro em apartamento.",
+   "key": {
+    "chaminé.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Pelo menos a gente ia economizar?",
+   "key": {
+    "economizar?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Dinheiro, sim. Mas sabe aquela mesa cheia, com todo mundo falando alto? Ia ficar vazia.",
+   "key": {
+    "alto?": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E aí?",
+   "key": {
+    "aí?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aí, numa noite qualquer, alguém ia acender umas luzinhas, fazer comida demais, e chamar todo mundo. E o tio ia perguntar: é pavê?",
+   "key": {
+    "luzinhas,": "yellow",
+    "pavê?": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Uva-passa no arroz, sim ou não? Comenta aí! E feliz Natal!",
+   "key": {
+    "não?": "red",
+    "Natal!": "yellow"
+   }
+  }
+ ]
+}

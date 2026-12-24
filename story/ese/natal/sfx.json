@@ -1,0 +1,154 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "falando@15",
+   "level": 0.6
+  },
+  {
+   "at": "vazia@15",
+   "level": 0.15
+  },
+  {
+   "at": "acender@17",
+   "level": 0.45
+  },
+  {
+   "at": "pavê@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "Natal@0 + 0.3",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "emprego@1",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "ensaiando@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "comer@2",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "falta@3",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "rua@5",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "aparece@5",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "pronto@5",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "Cada@7",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "meias@7",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "lei@9",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "Natal@9",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "adeus@9",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "Não@10",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "entregador@11",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "quatro@13",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "entrou@13 + 0.2",
+   "type": "thud",
+   "vol": 0.8
+  },
+  {
+   "at": "apartamento@13",
+   "type": "sting",
+   "vol": 0.45
+  },
+  {
+   "at": "falando@15",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "vazia@15",
+   "type": "thud",
+   "vol": 0.4
+  },
+  {
+   "at": "acender@17",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "luzinhas@17",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "chamar@17",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "pavê@17",
+   "type": "hit",
+   "vol": 0.7
+  }
+ ]
+}
