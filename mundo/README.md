@@ -1,6 +1,8 @@
-# Cata-Vento
+# Explorer
 
 Jogo 3D de mundo aberto que roda no navegador. Uma ilha de 3 × 3 km, sem carregamento entre regiões. O vento foi embora; Téo, um cavaleiro de passagem, e o vira-lata Caramelo religam seis cata-ventos gigantes, e cada um devolve vento e cor à sua região. Não há combate.
+
+Os moradores são animais, do tamanho do cavaleiro e com o mesmo nível de detalhe: Dona Zefa é coruja, Seu Tião é lontra, Nina é mico-leão-dourado, Bento é onça-pintada, Íris e Anísio são raposas-do-campo, Dora é quati, Moacir é bicho-preguiça. Na Vila da Barra, vários moram em casas com a própria cara: a coruja no alto da árvore, o jabuti num casco, o jacaré numa palafita sobre a lagoa.
 
 ## Modos
 
@@ -15,10 +17,10 @@ Correr, escalar, nadar e planar com a pipa; velejar de jangada; montar a Rapadur
 
 ## Rodar
 
-Não tem build nem dependência para instalar. Como usa módulos, precisa de um servidor:
+Não tem build nem dependência para instalar. Como usa módulos, precisa de um servidor. Na pasta do `index.html`:
 
 ```
-cd mundo && python3 -m http.server 8000
+python3 -m http.server 8000
 ```
 
 Depois abra `http://localhost:8000`. Precisa de WebGL 2.
@@ -53,10 +55,15 @@ Também aceita toque e controle.
 | `js/lugares.js`, `js/gera.js` | regiões, lugares, estradas, relevo, vegetação (sempre a mesma ilha) |
 | `js/jogador.js` | movimento e câmera |
 | `js/cavaleiro.js` | o protagonista: capa, espada, escudo, brilho do metal |
-| `js/obras.js`, `js/gente.js`, `js/arvores.js` | construções, personagens e plantas |
+| `js/obras.js`, `js/arvores.js` | construções e plantas |
+| `js/casas.js` | as casas dos bichos, o portal e o jardim da vila |
+| `js/gente.js` | a animação de quem anda sobre duas pernas, o elenco e o Caramelo |
+| `js/bichos.js`, `js/moradores/` | carrega e monta os 14 moradores animais |
 | `js/mat.js`, `js/ceu.js`, `js/clima.js`, `js/agua.js`, `js/pos.js` | luz, céu, tempo, água e acabamento da imagem |
 | `js/som.js` | música e efeitos, gerados na hora |
 
 `js/cavaleiro-malha.js` é gerado: é o modelo `knight_warrior_3d_model.glb` limpo, com ossos e pesos calculados à parte, porque o original veio parado e em uma peça só.
 
-O progresso fica no navegador, em `cata-vento-v1` (ilha livre), `cata-vento-campanha` e `cata-vento-fotos`.
+`js/moradores/` e `img/moradores/` também são gerados: `ferramentas/escultor.py` e `ferramentas/moradores.py` esculpem cada animal, calculam a malha e pintam as texturas. Só são necessárias para mudar um personagem.
+
+O progresso fica no navegador, em `cata-vento-v1` (ilha livre), `cata-vento-campanha` e `cata-vento-fotos`. As chaves guardam o primeiro nome do jogo de propósito: trocá-las apagaria o progresso de quem já joga.
