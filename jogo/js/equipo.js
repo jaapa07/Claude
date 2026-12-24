@@ -1,37 +1,37 @@
 // Equipamentos: o que cada peça faz, quem usa e onde se consegue.
 import { PECAS } from './pecas-folha.js';
 /** nome | quem usa | espaço | bônus | preço (0 = só como prêmio) | cor do rastro */
-const L = `adaga|Adaga do Cais|teo|arma|atk:4|160|#d8c8ff
-alvorecer|Espada do Alvorecer|teo|arma|atk:9|460|#ffe9a8
-marealta|Lâmina da Maré Alta|teo|arma|atk:15,tp:10|980|#7fd8ff
+const L = `adaga|Adaga do Cais|teo|arma|atk:4|180|#d8c8ff
+alvorecer|Espada do Alvorecer|teo|arma|atk:9|750|#ffe9a8
+marealta|Lâmina da Maré Alta|teo|arma|atk:15,tp:10|3200|#7fd8ff
 trovao|Montante do Trovão|teo|arma|atk:22,hp:40|0|#5ff0ff
-serpente|Lança da Serpente|sigrun|arma|atk:4|160|#9fc8ff
-lancareal|Lança Real|sigrun|arma|atk:9|460|#bcd4ff
-asgard|Alabarda de Asgard|sigrun|arma|atk:15,hp:40|980|#ff9a7a
+serpente|Lança da Serpente|sigrun|arma|atk:4|180|#9fc8ff
+lancareal|Lança Real|sigrun|arma|atk:9|750|#bcd4ff
+asgard|Alabarda de Asgard|sigrun|arma|atk:15,hp:40|3200|#ff9a7a
 runico|Martelo Rúnico|sigrun|arma|atk:22,def:3|0|#6fe6ff
-varinha|Varinha Estelar|iara|arma|atk:4,tp:10|160|#ffd86a
-arcanista|Cajado Arcanista|iara|arma|atk:9,tp:20|460|#7fe0ff
-freyja|Arco de Freyja|iara|arma|atk:15,tp:20|980|#a7ff9a
+varinha|Varinha Estelar|iara|arma|atk:4,tp:10|180|#ffd86a
+arcanista|Cajado Arcanista|iara|arma|atk:9,tp:20|750|#7fe0ff
+freyja|Arco de Freyja|iara|arma|atk:15,tp:20|3200|#a7ff9a
 dragao|Besta do Dragão|iara|arma|atk:22,tp:30|0|#ff7a6a
-cimitarra|Cimitarra do Nilo|anubis|arma|atk:4|160|#a7ffb8
-rochedo|Machado do Rochedo|anubis|arma|atk:9|460|#ffd06a
-eclipse|Maça do Eclipse|anubis|arma|atk:15,def:2|980|#c9a3ff
+cimitarra|Cimitarra do Nilo|anubis|arma|atk:4|180|#a7ffb8
+rochedo|Machado do Rochedo|anubis|arma|atk:9|750|#ffd06a
+eclipse|Maça do Eclipse|anubis|arma|atk:15,def:2|3200|#c9a3ff
 ra|Machado de Rá|anubis|arma|atk:22,hp:40|0|#ff8a5a
 cacador|Gibão do Caçador||veste|def:4|120
-marujo|Gibão do Marujo||veste|def:4,hp:30|180
-floresta|Manto da Floresta||veste|def:6,tp:10|280
-explorador|Capa do Explorador||veste|def:7,hp:40|340
-astronomo|Robe do Astrônomo||veste|def:7,tp:30|420
-corsario|Colete do Corsário||veste|def:8,atk:3|520
-manto|Manto da Maré||veste|def:9,tp:25|600
-folhas|Capa das Folhas||veste|def:10,hp:70|700
-sentinela|Armadura do Sentinela||veste|def:15|860
-plumas|Plumas da Valquíria||veste|def:12,tp:40|980
-berserker|Pele do Berserker||veste|def:9,atk:8|1050
+marujo|Gibão do Marujo||veste|def:4,hp:30|200
+floresta|Manto da Floresta||veste|def:6,tp:10|320
+explorador|Capa do Explorador||veste|def:7,hp:40|450
+astronomo|Robe do Astrônomo||veste|def:7,tp:30|600
+corsario|Colete do Corsário||veste|def:8,atk:3|900
+manto|Manto da Maré||veste|def:9,tp:25|1300
+folhas|Capa das Folhas||veste|def:10,hp:70|1800
+sentinela|Armadura do Sentinela||veste|def:15|2800
+plumas|Plumas da Valquíria||veste|def:12,tp:40|3000
+berserker|Pele do Berserker||veste|def:9,atk:8|3400
 vazio|Manto do Vazio||veste|def:18,tp:60,atk:4|0
-viking|Broquel do Viking||escudo|def:4|150
-yggdrasil|Escudo de Yggdrasil||escudo|def:7,hp:50|420
-leao|Escudo do Leão||escudo|def:11|720
+viking|Broquel do Viking||escudo|def:4|180
+yggdrasil|Escudo de Yggdrasil||escudo|def:7,hp:50|800
+leao|Escudo do Leão||escudo|def:11|2400
 egide|Égide do Serafim||escudo|def:16,hp:90|0`;
 export const EQ = {};
 for (const l of L.split('\n')) {
@@ -47,7 +47,7 @@ export const ESPACOS = { arma: 'Arma', veste: 'Veste', escudo: 'Escudo' };
 export function bonus(p) { const o = { atk: 0, def: 0, hp: 0, tp: 0 }; for (const t in ESPACOS) { const e = EQ[p?.[t]]; if (e) for (const k in o) o[k] += val(e, k); } return o; }
 /** reforços feitos na forja (S.ref): cada ponto soma um quarto do valor da peça */
 let ref = {}; export const usaRef = o => { ref = o; }, refDe = id => ref[id] || 0, MAXREF = 10;
-export const val = (e, k) => Math.round(e[k] * (1 + refDe(e.id) * .25)), custoRef = n => ({ ouro: Math.round((n + 1) ** 1.6 * 14) * 10, vidro: 1 + (n * .8 | 0) }), nomeDe = id => EQ[id].nome + (refDe(id) ? ` +${refDe(id)}` : '');
+export const val = (e, k) => Math.round(e[k] * (1 + refDe(e.id) * .25)), custoRef = n => ({ ouro: Math.round((n + 1) ** 1.6 * 14) * 10, vidro: 1 + (n * 1.2 | 0) }), nomeDe = id => EQ[id].nome + (refDe(id) ? ` +${refDe(id)}` : '');
 export const efeito = e => [['atk', 'Ataque'], ['def', 'Defesa'], ['hp', 'HP'], ['tp', 'TP']].filter(([k]) => e[k]).map(([k, n]) => `${n} +${val(e, k)}`).join(', ');
 /** valor geral de uma peça, para comparar */
 const valor = e => e ? (e.atk * 1.3 + e.def + e.hp * .06 + e.tp * .07) * (1 + refDe(e.id) * .25) : 0;

@@ -35,7 +35,7 @@ export function gera(id, o) {
     } else if (q.t !== 'chefe') { sala.forEach(r => { bau(r); if (R() < .8) mon(r.cx, r.cy); }); }
     if (q.t !== 'chefe' && E !== 'mem') { const y = q.t === 'lab' ? z : q.t === 'anel' ? z + 1 : z + (q.h >> 1) - (q.t === 'ponte' ? 3 : 0); mon(CX + (R() < .5 ? -1 : 1), y); if (q.t === 'anel' || q.t === 'colunas') mon(q.x + q.w - 2, z + q.h - 3); }
     if (k === N - 1) {
-      if (o.chefe) por('mon', CX, z + 2, { who: o.chefe[0], foes: o.chefe[1] || [o.chefe[0]], boss: 1, gone: o.chefe[2], nv: o.nv + 1 });
+      if (o.chefe) por('mon', CX, z + 2, { who: o.chefe[0], foes: o.chefe[1] || [o.chefe[0]], boss: 1, gone: o.chefe[2], nv: o.nv && o.nv + 1 });
       if (o.sobe) { q.topo = q.t === 'lab' ? [CX - .5, z + .5] : [CX + .5, z + 1.7]; por('passa', CX, z, { to: o.sobe }); } for (const [m, x, y] of o.mais || []) objs.push([m, CX + x, z + y]);
     }
     if (o.salva === k) por('save', CX - 2, z + q.h - 1);

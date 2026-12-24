@@ -442,7 +442,7 @@ aviso Um siri do tamanho de um gato segura uma moeda de ouro numa pinça. Com a 
 aviso Três trolls discutem em volta de uma panela vazia. Um quer assado. Outro quer cozido. O terceiro quer dormir.
 ? O que dizer a eles? / Que o melhor é ensopado / Que já está amanhecendo / Nada, e passar na ponta dos pés
 1> aviso Os trolls se entreolham. Ensopado! Ninguém tinha pensado nisso! Eles dividem os ingredientes com vocês, e só um pouco da saliva.
-1$ ing:carne:2;ing:cogu:2
+1$ ing:carne:2;ing:cogumelo:2
 2> aviso Os três olham para o céu e correm para debaixo da ponte. Deixam para trás a panela, as botas e uma bolsa.
 2$ ouro:420;vidro:1
 3> aviso O terceiro troll abre um olho.

@@ -15,7 +15,7 @@ const NEVE = dye(NAT, '#ffffff', '#cdd8ec', '#7f8db0'), sand = { k: 'stone', mat
 const AREIA = { ...dye(NAT, '#f3dfb6', '#fbe9c4', '#c09468'), s: sand, P: { ...sand, prop: 'pillar', walk: false }, W: { ...sand, prop: 'wall', walk: false }, r: { ...sand, c: '#e0a860', rune: 1 } };
 /** onde os bichos aparecem no mapa-múndi; os seis de baixo são chefes opcionais */
 const MONSMUNDO = [...Object.entries({ praia: [[-14, 6], [-10, 4], [-17, 13], [-6, 4]], campo: [[3, -1], [9, -3], [15, -10], [24, -4], [21, 4], [-14, -8]], neve: [[-7, -8], [2, -10], [-9, -16]], areia: [[5, 9.5], [10, 13], [11, 19]] }).flatMap(([bando, l]) => l.map(([x, z]) => ({ t: 'mon', x, z, bando }))),
-  ...Object.entries({ glacial: [3, -20], rubro: [13, 17], noturno: [17.5, -21.5], dourado: [29, 0], sombrio: [-19, -14], serafim: [27, 10] }).map(([who, [x, z]]) => ({ t: 'mon', x, z, who, foes: [who], fixo: 1, gone: 'v_' + who }))];
+  ...Object.entries({ glacial: [3, -20, 8], rubro: [13, 17, 8], noturno: [17.5, -21.5, 10], dourado: [29, 0, 12], sombrio: [-19, -14, 14], serafim: [27, 10, 15] }).map(([who, [x, z, nv]]) => ({ t: 'mon', x, z, nv, who, foes: [who], fixo: 1, gone: 'v_' + who }))];
 export const MAPS = {
   vila: {
     name: 'Vila do Farol', vida: { bichos: [['galinha', 7.4, 12.4], ['galinha', 6.6, 13.2], ['galinha', 5.6, 11], ['gato', 14.8, 9.6], ['gato', 8.2, 5]], borb: [[8, 15.6], [15.6, 12.4], [6, 16], [16, 15.4], [14, 4.6]], vaga: [[17, 13.8], [18.8, 11.6], [5, 14.4], [16, 16.4]], gaiv: 3, peixes: 1 }, look: { amb: '#f6e8d8', cloud: .5, shade: [.86, .92, 1.16], high: [1.05, 1.01, .93], sat: 1.05, mist: ['#ffe2bc', -1.6, -.6, .16, .8], dof: [9, 13, 6, 13, .8, .75] }, ground: { way: 'cobble', wayColor: '#e9d2ac', ks: .19, tint: ['#fff3c4', '#bfe8c0'] }, music: 'vila', sky: '#1d7f9c', hemi: ['#fff3d6', '#7a8fb8', 1.9], sun: ['#ffe0a8', 2.3], sunDir: [-9, 15, 5], sea: 1, depth: 2.6, tiles: NAT,
@@ -125,9 +125,9 @@ export const MONS = {
   sonda: { name: 'Sonda Dupla', ...BICHO(560, 66, 12, 1.9, 58, 46, 6, .7, 1.5, 'zap', { fly: .2, c: '#7ff0e0' }) },
   golem: { name: 'Golem Rúnico', ...BICHO(1100, 72, 20, 1.2, 84, 68, 2.2, .85, 2.1, 'claw', { armor: 1 }) },
   draco: { name: 'Draco Azul', ...BICHO(860, 72, 13, 1.9, 78, 64, 2.3, .65, 1.65, 'claw') },
-  jotun: { name: 'Hrym, o Gigante de Gelo', hp: 8800, atk: 92, def: 14, spd: 1.6, xp: 380, gold: 420, reach: 3.2, wind: .8, h: 3.3, kind: 'boss', boss: 1, sup: 'Avalanche', c: '#bfeaff' },
-  apofis: { name: 'Apófis, a Serpente do Caos', hp: 12500, atk: 100, def: 15, spd: 1.5, xp: 420, gold: 480, reach: 3.4, wind: .72, h: 3.4, kind: 'boss', boss: 1, sup: 'Noite Eterna', c: '#c98cff' },
-  guardiao: { name: 'Guardião Abissal', sup: 'Maré Cheia', c: '#6fd8ff', hp: 14500, atk: 108, def: 16, spd: 1.7, xp: 400, gold: 500, reach: 3.2, wind: .75, h: 3.4, kind: 'boss', boss: 1 },
+  jotun: { name: 'Hrym, o Gigante de Gelo', hp: 7600, atk: 86, def: 14, spd: 1.6, xp: 380, gold: 420, reach: 3.2, wind: .8, h: 3.3, kind: 'boss', boss: 1, sup: 'Avalanche', c: '#bfeaff' },
+  apofis: { name: 'Apófis, a Serpente do Caos', hp: 12500, atk: 130, def: 15, spd: 1.5, xp: 420, gold: 480, reach: 3.4, wind: .72, h: 3.4, kind: 'boss', boss: 1, sup: 'Noite Eterna', c: '#c98cff', golpes: ['laser'] },
+  guardiao: { name: 'Guardião Abissal', sup: 'Maré Cheia', c: '#6fd8ff', hp: 14500, atk: 220, def: 16, spd: 1.7, xp: 400, gold: 500, reach: 3.2, wind: .75, h: 3.4, kind: 'boss', boss: 1, golpes: ['laser', 'salto'] },
   rubro: { name: 'Fafnir, o Dragão Rubro', ...BICHO(6200, 82, 16, 1.5, 560, 900, 3.5, 0.8, 3.5, 'boss', { boss: 1, sup: 'Chuva de Brasas', c: '#ff8a3c' }) },
   glacial: { name: 'Nidhogg, o Dragão Glacial', ...BICHO(6200, 82, 16, 1.5, 560, 900, 3.6, 0.8, 3.1, 'boss', { boss: 1, sup: 'Nevasca', c: '#9fe6ff' }) },
   noturno: { name: 'Dragão da Meia-Noite', ...BICHO(7000, 86, 17, 1.6, 640, 1000, 3.6, 0.75, 3.1, 'boss', { boss: 1, sup: 'Eclipse', c: '#8fa0ff' }) },
@@ -147,6 +147,8 @@ export const sorteia = b => { const g = BANDOS[b][Math.random() * BANDOS[b].leng
 export const ITEMS = {
   gelM: { name: 'Gel de maçã', desc: 'Recupera 40% do HP do grupo.', price: 40, hp: .4 }, gelL: { name: 'Gel de laranja', desc: 'Recupera 40% do TP do grupo.', price: 60, tp: .4 }, gelG: { name: 'Gel dourado', desc: 'Recupera tudo e levanta quem caiu.', price: 220, hp: 1, tp: 1 },
 };
+/** quantos géis de cada tipo cabem na mochila (o que se acha ou ganha passa disso) */
+export const CABE = { gelM: 15, gelL: 15, gelG: 5 };
 export const NAMES = { teo: 'Téo', iara: 'Iara', bere: 'Dona Berê', zito: 'Zito', nino: 'Nino', tonho: 'Seu Tonho', thor: 'Thor', loki: 'Loki', sigrun: 'Sigrún', anubis: 'Anúbis', isis: 'Ísis', bastet: 'Bastet', hrym: 'Hrym', apofis: 'Apófis', aviso: '' };
 export const goal = f => !f.iara ? 'Fale com Dona Berê, no alto da escada' : !f.norte ? (!f.sigrun ? 'Cruze o portal azul, ao norte da ilha, e fale com Thor' : !f.vento ? 'Suba a escada e responda ao enigma de Loki' : 'Enfrente Hrym e recupere o martelo') : !f.sol ? (!f.anubis ? 'Cruze o portal dourado, ao sul da ilha, e fale com Anúbis' : 'Entre no templo e enfrente Apófis') : !f.portao ? 'Siga a estrada até o Santuário da Maré e abra o portão' : !f.boss ? 'Enfrente o Guardião Abissal' : !f.fim ? 'Leve as três centelhas para Dona Berê' : (n => n < 6 ? `Vença os grandes adversários da ilha: ${n} de 6` : 'Tudo vencido. Explore à vontade')(Object.keys(f).filter(k => k.startsWith('v_')).length);
 export const TALK = {
