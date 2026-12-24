@@ -5,6 +5,7 @@ import * as L from './lands.js';
 import { BIOME } from './world.js';
 import { marcos, serra, cardume, bicho, pano } from './marcos.js';
 import { light } from './post.js';
+import { beira, beirada, ZB } from './beira.js';
 import { water, shoreTex, lighthouse, house, groundM, snowT, dune, dirt } from './art.js';
 const T = {
   mundo: { b: 'verde', sky: ['#3f97e0', '#a5dcf5', '#fdf1d6'], fog: '#cfe9ee', g: ['#8fcf5c', '#5fa94c'], path: '#e2c592', hemi: ['#ffffff', '#8fae7a', 1.9], sun: ['#fff0cf', 2.3] },
@@ -27,12 +28,12 @@ export function arena(theme) {
   const leaf = new Foliage('leaf'), tuft = new Foliage('tuft', 1), flor = new Foliage('flower', 1), kelp = new Foliage('kelp', 1), rk = new L.Rocks(B.rock);
   const H = (x, z) => z > -2.6 ? 0 : (smooth(-2.6, -9, z) * 1.1 + smooth(-9, -24, z) * 3.6) * (.45 + vnoise(x * .13 + 7, z * .16) * 1.1) * (t.stone ? .12 : 1);
   const lights = [], way = [], lit = (...a) => lights.push(light(...a)), tick = [];
-  const g = new THREE.PlaneGeometry(76, 78, 114, 117).rotateX(-Math.PI / 2).translate(0, 0, 1), p = g.attributes.position, col = [], q = C(), a = C(t.g[0]), b = C(t.g[1]), d = C(t.path); for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, H(x, z)); q.copy(a).lerp(b, vnoise(x * .4, z * .4)); way.push(t.stone ? 0 : 1 - smooth(.35, 2.1, Math.abs(z - .1))); col.push(q.r, q.g, q.b); g.attributes.uv.setXY(i, x * (t.stone ? .25 : .16), z * (t.stone ? .25 : .16)); }
+  const reta = theme === 'palco' || theme === 'casco' || theme === 'duat' || theme === 'santuario', g = new THREE.PlaneGeometry(76, 38 + ZB, 114, 64).rotateX(-Math.PI / 2).translate(0, 0, (ZB - 38) / 2), p = g.attributes.position, col = [], q = C(), a = C(t.g[0]), b = C(t.g[1]), d = C(t.path); for (let i = 0; i < p.count; i++) { const x = p.getX(i); if (p.getZ(i) > ZB - .1) p.setZ(i, beirada(x, reta)); const z = p.getZ(i); p.setY(i, H(x, z)); q.copy(a).lerp(b, vnoise(x * .4, z * .4)); way.push(t.stone ? 0 : 1 - smooth(.35, 2.1, Math.abs(z - .1))); col.push(q.r, q.g, q.b); g.attributes.uv.setXY(i, x * (t.stone ? .25 : .16), z * (t.stone ? .25 : .16)); }
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); g.setAttribute('way', new THREE.Float32BufferAttribute(way, 1)); S.add(mesh(g, t.stone ? new THREE.MeshLambertMaterial({ map: t.madeira ? tabuas() : slab(), vertexColors: true }) : groundM({ norte: snowT, sol: dune }[theme]?.() || brush(), dirt(), t.path, { ks: .24, tint: { norte: ['#ffffff', '#d5e4ff'], sol: ['#fff6e0', '#f6d2ae'] }[theme] || ['#fff6d0', '#c4e8c0'] })));
-  const put = (o, x, z, s = 1, r = 0, y = 0) => { o.position.set(x, H(x, z) + y, z); o.scale.setScalar(s); o.rotation.y = r; if (o.userData.tick) tick.push(o.userData.tick); st.add(o); return o; };
+  S.add(beira(T[theme] ? theme : 'mundo', reta)); const put = (o, x, z, s = 1, r = 0, y = 0) => { o.position.set(x, H(x, z) + y, z); o.scale.setScalar(s); o.rotation.y = r; if (o.userData.tick) tick.push(o.userData.tick); st.add(o); return o; };
   const far = (o, x, y, z, k = 1) => { o.position.set(x, y, z); o.scale.setScalar(k); o.traverse(q => { q.castShadow = false; }); S.add(o); return o; }, lake = (z0, z1, y, c) => { const w = water({ shore: shoreTex(64, (u, v) => .35 + .5 * Math.abs(v - .5) * 2), box: [-60, z0, 120, z1 - z0], y, deep: c[0], mid: c[1], shallow: c[2], fog: [t.fog, 26, 75] }); w.scale.set(.7, 1, (z1 - z0) / 260); w.position.set(0, y, (z0 + z1) / 2); S.add(w); };
   if (!t.stone) {
-    for (let i = 0; i < 800; i++) { const x = hash(i, 1) * 36 - 18, z = i % 4 ? hash(i, 2) ** 1.4 * -9 + 3.6 : 3 + hash(i, 2) * 9; if (Math.abs(z - .1) < 1.25 || (theme === 'sol' && i % 5)) continue; tuft.add(x, H(x, z) - .03, z, .13 + hash(i, 3) * .22, B.tuft[i % 3]); if (i % 7 === 0) flor.add(x + .2, H(x, z) - .02, z, .16, B.flowers[i % B.flowers.length]); if (i % 23 === 0) rk.add(x, H(x, z), z, .12 + hash(i, 4) * .22, hash(i, 5)); }
+    for (let i = 0; i < 800; i++) { const x = hash(i, 1) * 36 - 18, z = i % 4 ? hash(i, 2) ** 1.4 * -7 + 3.6 : 3.1 + hash(i, 2) * (ZB - 3.2); if (Math.abs(z - .1) < 1.25 || (theme === 'sol' && i % 5)) continue; tuft.add(x, H(x, z) - .03, z, .13 + hash(i, 3) * .22, B.tuft[i % 3]); if (i % 7 === 0) flor.add(x + .2, H(x, z) - .02, z, .16, B.flowers[i % B.flowers.length]); if (i % 23 === 0) rk.add(x, H(x, z), z, .12 + hash(i, 4) * .22, hash(i, 5)); }
     for (let i = 0; i < 46; i++) { const far = i > 13, x = far ? hash(i, 6) * 54 - 27 : -19 + i * 2.9 + hash(i, 6), z = far ? -11 - hash(i, 7) * 13 : -4.8 - hash(i, 7) * 3.4, s = 1.15 + hash(i, 8) * .6; if (Math.abs(x) < 4.6 && z > -14 && theme !== 'mundo') continue; if (theme === 'mundo' && Math.abs(x - .6) < (z > -10 ? 2.9 : 5)) continue; if (theme === 'norte') L.pine(st, x, H(x, z) - .05, z, s * 1.25, i); else if (theme === 'sol') { if (i % 2) L.palm(leaf, st, x, H(x, z) - .05, z, s * 1.1, i); } else treeAt(leaf, st, x, H(x, z) - .05, z, s * 1.1, i * 3, i % 11 === 5 ? 3 : i % 3); }
     for (let i = 0; i < 16; i++) { const x = -18 + i * 2.4 + hash(i, 9), z = -2.9 - hash(i, 10) * 1.6; if (theme === 'mundo') bush(leaf, x, H(x, z), z, .5 + hash(i) * .4, i); rk.add(x + 1, H(x, z), z - .3, .3 + hash(i, 12) * .5, hash(i, 13)); }
   }
@@ -85,5 +86,5 @@ export function arena(theme) {
   }
   S.add(L.bake(st), rk.mesh()); for (const f of [leaf, tuft, flor, kelp]) if (f.d.p.length) S.add(f.mesh(f === leaf)); S.userData.anim = anim; anim.push((dt, T) => tick.forEach(f => f(T))); S.userData.look = { ...{
     mundo: { amb: '#fffaf0', cloud: .4, shade: [.9, .96, 1.12], high: [1.04, 1.01, .95], sat: 1.08, mist: ['#e4f3f0', .2, 2.4, 0, 1] }, norte: { amb: '#c3cceb', cloud: .2, aurora: .4, shade: [.88, .95, 1.14], high: [1.04, 1.01, .96], sat: 1.04 }, sol: { amb: '#fbeedd', cloud: .2, shade: [1, .9, 1.08], high: [1.04, 1.01, .92], sat: 1 }, santuario: { amb: '#cdd6ee', caustic: .55, shade: [.86, .9, 1.16], high: [1.03, 1.02, .98], sat: 1 },
-  }[theme] || t.look || {}, lights, dof: [3.4, 6, 7, 30, .85, .5] }; return S;
+  }[theme] || t.look || {}, lights, dof: [5.4, 8, 7, 30, .6, .5] }; return S;
 }
