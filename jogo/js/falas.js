@@ -135,6 +135,8 @@ fenrir Então escutem. Eu vi uma luz acesa num farol, do outro lado do mar. E vi
 fenrir O Mar de Antes. A água que já existia quando não existia nada. Ele quer que tudo volte a ficar quieto. Parado. Liso.
 iara.s A maré de vidro.
 fenrir Ele já chegou às raízes da grande árvore. Se Yggdrasil virar vidro, os nove mundos quebram com ela.
+fenrir E digam ao povo do farol que aprenda a contar. Uma noite, há doze anos, um barco passou perto da minha ilha. Eram três cabeças. O seu povo só fala de duas.
+teo.t Três?
 # fenrir1
 fenrir Vão até a árvore. Eu fico aqui vigiando o mar. É a primeira vez que alguém me pede isso em vez de me prender.
 # urd_chega
@@ -211,6 +213,7 @@ iara.f Eu estou bem. Estou bem mesmo. Faz cinco anos que eu queria ouvir isso.
 hel Antes de se quebrar, o espelho falou. Alguém está ensinando o Mar a andar. Um homem sem rosto, que se chama Ninguém.
 hel Ele procura um livro nas terras do Sul. O livro de Tot, onde está escrito como o mundo começou. E como se desfaz.
 anubis.b O arquivo de Tot fica em Kemet. No Egito. Temos que chegar antes dele.
+hel.t Mais uma coisa. Falta uma página nos meus dois livros, no dos mortos e no dos vivos. Foi recortada com muito capricho. Quem estava nela deve ter ido parar num lugar que junta o que se perde.
 # urd4
 skuld.f Agora eu vejo amanhã de novo! É pouquinho, mas é um amanhã!
 urd O Livro de Tot fala de um pacto. Nós também assinamos, há muito tempo. Tivemos vergonha de contar.
@@ -267,6 +270,7 @@ anubis.b Set. O que matou Osíris.
 nefru.t O livro... todo o livro? Bom. Eu sei de cor até a página quarenta. Vou começar a escrever hoje mesmo.
 nefru O senhor Set? Dizem que ele se esconde no Passo dos Ladrões, ao sul. Os mercadores não passam mais por lá.
 anubis.b Meu tio nunca foi bom em se esconder. Ele gosta de plateia.
+nefru Ah, senhor Anúbis! O pacto tem três assinaturas. Um corvo, um sol e um farolzinho com um B embaixo. Ninguém nunca soube de quem é.
 # passo_chega
 aviso Um desfiladeiro vermelho. O vento passa pelas pedras e faz um som de risada.
 anubis.t Quando eu era criança, ele me contava histórias. Isso é a parte que ninguém pergunta.
@@ -344,6 +348,8 @@ cora.t Houve um faroleiro. Chegou há uns dez anos. Foi ele quem me tirou da ág
 cora.t Nunca desceu. Quem desceu de lá foi Ninguém.
 iara.s Téo... talvez Ninguém tenha feito mal a ele.
 teo.b Então eu vou perguntar pessoalmente.
+cora Ah, e Cora nem é o meu nome. É o que estava escrito na tábua em que eu boiava. Gostei e fiquei com ele.
+aviso Ela olha para o braço esquerdo de Téo um pouco mais do que seria educado.
 # cora1
 cora A torre fica no meio de tudo, não tem como errar. Cuidado com os espelhos. Eles levam para algum lugar, mas nem sempre para onde a gente quer.
 # torre_chega
@@ -389,6 +395,7 @@ bere A vela ainda dura. Mas não se demorem.
 # pteo_chega
 aviso A gruta do primeiro farol. Nas paredes, desenhos de criança feitos com carvão: um menino, um homem, uma lanterna.
 teo.t Fui eu que fiz. A gente vinha aqui quando chovia.
+aviso Num deles, o homem tem cinco braços.
 # antes_pteo
 aviso No fundo da gruta, uma armadura vazia segura uma lanterna apagada. Quando ela fala, é com a voz de Téo.
 prova_teo Você acendeu o farol para salvar a vila, ou para que ele visse a luz e voltasse?
@@ -624,6 +631,9 @@ iara.f Você desenhava muito mal.
 teo.f Era arte moderna.
 iara.f O seu pai tem cinco braços nesse aqui.
 teo.f Ele carregava muita coisa!
+iara Dois são dele. Um é seu, que está no colo.
+teo.t E os outros dois?
+iara.t Não sei. Mas estão segurando você.
 # psig|Promessa
 teo.f Então a sua lança se chama Promessa por causa disso.
 sigrun.f Eu achei que você nunca ia perguntar.
@@ -641,6 +651,41 @@ sigrun Se a gente não voltar...
 teo A gente volta. É a minha luz, lembra? A coragem de quem volta.
 anubis.f Eu guiei milhões na descida. Vai ser a primeira vez que eu guio na subida.
 iara.f Então vamos. Quanto antes a gente descer, antes a gente sobe.
+# sino|Quem falta?
+iara.t “Três subiram, dois voltaram.” Você e o seu pai são dois.
+teo Meu pai sempre disse que íamos só nós.
+iara.t Ou ele sempre achou.
+# gleipnir&!roubo|Uma vila inteira de suspeitos
+sigrun.b Foi o Brokk. Olha a cara dele.
+anubis É a cara dele mesmo.
+teo.f Vamos olhar as coisas antes de olhar as caras.
+# roubo|A mão trocada
+teo.t O reflexo tinha a minha cara, Iara. Até a cicatriz do queixo. Do lado errado.
+iara.f Eu ia saber na hora.
+teo Como?
+iara.f Ele pediu desculpa. Você nunca pede.
+# c6a|Cabelo azul
+sigrun.f Já repararam? A Cora tem o cabelo da mesma cor do cabelo do Téo.
+teo Muita gente tem cabelo azul.
+sigrun Quantos você conhece?
+teo.t ... Dois.
+# mf_cartas|Assinado, Ninguém
+teo.t Ele jogava cartas no mar. Então uma parte dele queria ser achada.
+anubis Alguém que quer mesmo sumir não numera as rolhas.
+# mf_terceira|Chinelo
+sigrun.f Uma mortal de chinelo assinou com Odin e Rá.
+teo.f É bem a cara da minha família.
+# c8fim&!prato|Uma conta que não fecha
+iara Anotei tudo no caderno. Três subiram no barco. Dois voltaram. Quatro pratos, três pessoas.
+teo.t Você já sabe, não sabe?
+iara.t Eu acho. Mas quem tem que dizer é você.
+# tabua|O braço esquerdo
+teo.t Meu braço treme quando eu ergo a espada. Eu sempre achei que era medo.
+sigrun.t Era alguém segurando.
+# cartas|O nome
+teo.f Marina. Ma-ri-na.
+iara.f Vai gastar.
+teo.f Esse não gasta.
 `;
 const HUM = { n: 'n', f: 'f', b: 'b', t: 't', s: 's' };
 const linhas = b => { const L = [], C = []; for (const l of b) { const m = /^(\w+)(?:\.(\w))? (.+)$/.exec(l); if (!m) continue; L.push([m[1], m[3]]); C.push(HUM[m[2]] || 'n'); } return [L, C.join('')]; };

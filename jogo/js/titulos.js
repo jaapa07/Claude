@@ -7,6 +7,9 @@ teo|vento|Pé de Vento|Fazer 25 esquivas perfeitas|furia:.25|r:esquiva:25
 teo|panela|Lambe-Panela|Cozinhar 15 vezes|hp:.08|r:prato:15
 teo|semrosto|O Que Esqueceu um Rosto|Pagar o preço de Mímir|tp:.12|f:mimir_sim
 teo|filho|Filho de Caetano|Chamar alguém pelo nome|atk:.06,hp:.06|f:ninguem3
+teo|detetive|Detetive de Brisanorte|Descobrir quem roubou a fita|fraco:.1,atk:.03|f:roubo
+teo|herdeiro|Herdeiro do Primeiro Farol|Descobrir a terceira assinatura|hp:.06,def:.06|f:mf_terceira
+teo|quarto|Quem Põe o Quarto Prato|Juntar a família inteira|hp:.12,atk:.06|f:c9fim
 teo|farolfim|Luz do Último Andar|Chegar ao topo do Farol Sem Fim|atk:.1,def:.06|r:torre:30
 iara|ouvinte|Quem Ouve a Maré|Entrar no grupo|tp:.05|
 iara|sabida|Caçadora de Fraquezas|Acertar 60 fraquezas|fraco:.2|r:fraco:60
@@ -14,11 +17,13 @@ iara|cozinha|Tempero da Vila|Aprender 8 receitas|cura:.12|r:receitas:8
 iara|desculpa|Sem Pedir Desculpas|Ouvir o recado da mestra|cura:.2|f:valvidro
 iara|devedora|Leitora em Dia|Passar pelo Escriba de Bronze|tp:.12|f:escriba
 iara|voz|A Voz da Maré|Vencer a prova da biblioteca|cura:.15,tp:.1|f:piara
+iara|caderno|Caderno Cheio|Resolver cinco mistérios|fraco:.15,tp:.1|r:misterios:5
 iara|maestra|Mestra de Verdade|Chegar ao nível 45|atk:.08,cura:.15|n:iara:45
 sigrun|desobediente|Valquíria Desobediente|Entrar no grupo|atk:.03|
 sigrun|sequencia|Tempestade de Aço|Fazer uma sequência de 40 acertos|atk:.06|r:combo:40
 sigrun|lobo|Amiga do Lobo|Vencer Fenrir sem amarrar ninguém|hp:.08|f:fenrir
 sigrun|irma|Irmã de Voo|Libertar Göndul|def:.08|f:valvidro
+sigrun|espelho|A Que Encarou o Espelho|Vencer o próprio reflexo|atk:.08|f:elenco
 sigrun|dupla|Nunca Sozinha|Usar 20 golpes em dupla|furia:.35|r:dupla:20
 sigrun|promessa|A Que Cumpre|Vencer a prova de Valhalla|atk:.06,def:.06|f:psig
 sigrun|segredo|Olho de Corvo|Cumprir 10 missões secretas de chefes|fraco:.15,atk:.05|r:secreta:10
@@ -27,6 +32,7 @@ anubis|cao|Bom Garoto|Vencer Garm|hp:.06|f:garm
 anubis|sobrinho|Sobrinho de Set|Vencer Serket|atk:.05|f:serket
 anubis|verdade|Aquele Que Contou|Dizer a verdade diante de Ammit|def:.1|f:ammit
 anubis|leve|Coração Leve|Vencer a prova das Duas Verdades|def:.06,hp:.08|f:panu
+anubis|estrada|Conversa de Estrada|Parar em 10 encontros pelo caminho|hp:.05,tp:.1|r:encontros:10
 anubis|gourmet|Paladar de Outro Mundo|Cozinhar 40 vezes|hp:.12|r:prato:40
 anubis|juiz|Juiz dos Seis Grandes|Vencer os seis grandes adversários|atk:.08,def:.05|g:6`;
 export const TIT = {};

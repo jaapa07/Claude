@@ -77,7 +77,15 @@ mar|raio|agua
 mar2|raio|agua
 reitroll|raio|
 senhoranilo|raio|agua|veneno
-campeao|fogo|gelo|frio`;
+campeao|fogo|gelo|frio
+sineiro|luz|sombra
+reflexo1|raio|agua
+aves_teo|raio|agua
+aves_iara|gelo|fogo|cura
+aves_sigrun|sombra|gelo
+aves_anubis|luz|sombra
+mascara|luz|sombra
+mascara2|sombra|luz`;
 export const FICHA = Object.fromEntries(L.split('\n').map(l => { const [id, fraco, forte, j] = l.split('|'); return [id, { fraco, forte, jeito: new Set(j ? j.split(',') : []) }]; }));
 const NADA = { jeito: new Set() };
 export const ficha = id => FICHA[id] || NADA;
@@ -102,7 +110,7 @@ export function estreita(S, a, b, n = 1) { if (a === b) return 0; const k = par(
 /** missão secreta de cada chefe: [o que conta, quanto] */
 export const SECRETAS = {
   jotun: ['aparo', 3], apofis: ['fraco', 12], guardiao: ['dupla', 1], fornalha: ['fraco', 14], espirito: ['pe', 1], ninhada: ['esquiva', 3], fenrir: ['quebra', 2], filhote: ['semgel', 1], garm: ['aparo', 5], valvidro: ['combo', 25],
-  escriba: ['quebra', 2], ninguem1: ['esquiva', 4], serket: ['pe', 1], ammit: ['dupla', 2], apofis2: ['fraco', 25], ninguem2: ['aparo', 6], prova_teo: ['aparo', 5], prova_sig: ['esquiva', 6], prova_anu: ['semgel', 1], prova_iar: ['fraco', 20], eco: ['combo', 30], ninguem3: ['dupla', 2], mar: ['supremo', 1],
+  sineiro: ['esquiva', 2], reflexo1: ['aparo', 4], aves_teo: ['dupla', 2], mascara: ['fraco', 20], escriba: ['quebra', 2], ninguem1: ['esquiva', 4], serket: ['pe', 1], ammit: ['dupla', 2], apofis2: ['fraco', 25], ninguem2: ['aparo', 6], prova_teo: ['aparo', 5], prova_sig: ['esquiva', 6], prova_anu: ['semgel', 1], prova_iar: ['fraco', 20], eco: ['combo', 30], ninguem3: ['dupla', 2], mar: ['supremo', 1],
   rubro: ['fraco', 20], glacial: ['semgel', 1], noturno: ['esquiva', 5], dourado: ['aparo', 6], sombrio: ['quebra', 3], serafim: ['combo', 35], reitroll: ['combo', 20], senhoranilo: ['pe', 1], campeao: ['dupla', 2],
 };
 export const FEITO = { aparo: n => `Faça ${n} defesas perfeitas`, esquiva: n => `Faça ${n} esquivas perfeitas`, fraco: n => `Acerte a fraqueza ${n} vezes`, combo: n => `Faça uma sequência de ${n} acertos`, quebra: n => `Deixe o chefe atordoado ${n} vezes`, dupla: n => n > 1 ? `Use ${n} golpes em dupla` : 'Use um golpe em dupla', semgel: () => 'Vença sem usar gel', pe: () => 'Vença sem ninguém cair', supremo: () => 'Dê o último golpe com um golpe supremo' };
