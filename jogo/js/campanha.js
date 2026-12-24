@@ -85,7 +85,7 @@ function masmorra(id, nome, mundo, tema, bando, nv0, nv1, sem, andares, mais = {
     MAPS[m] = { ...T, ...G, name: andares.length > 1 ? `${nome}, ${i + 1}º andar` : nome, depth: 3, nv, mundo, raiz: id + '1', andar: i, de: andares.length, deco: G.deco, vida: {}, exits: [{ z0: G.fundo - .4, desce: i ? id + i : null }] };
   });
 }
-masmorra('nau', 'Naufrágio sem Nome', 'mundo', 'casco', 'nau', 8, 8, 171, [[['sala', 'colunas'], ['guarda']], [['lab', 'chefe'], ['mem'], 'sineiro']], { semNv: 1 });
+masmorra('nau', 'Naufrágio sem Nome', 'mundo', 'casco', 'nau', 8, 8, 171, [[['sala', 'colunas'], ['guarda']], [['lab', 'chefe'], ['mem'], ['sineiro', null, 'sino']]], { semNv: 1 });
 ['O convés', 'O porão'].forEach((n, i) => { MAPS['nau' + (i + 1)].name = 'Naufrágio sem Nome: ' + n.toLowerCase(); });
 masmorra('mina', 'Mina de Nidavellir', 'midgard', 'mina', 'mina', 9, 11, 11, [[['sala', 'anel'], ['alav']], [['lab', 'ponte'], ['chave']], [['colunas', 'sala', 'chefe'], ['guarda', 'charada'], 'fornalha']], { pecas: [null, 'explorador'] });
 masmorra('lyngvi', 'Ilha de Lyngvi', 'midgard', 'ilha', 'gelo', 12, 14, 21, [[['sala', 'anel'], ['guarda']], [['ponte', 'colunas'], ['braz']], [['anel', 'sala', 'chefe'], ['alav', 'mem'], 'fenrir']], { pecas: [null, 'leao'] });
