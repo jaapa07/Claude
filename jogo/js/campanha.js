@@ -145,7 +145,7 @@ C('barca', {
 C('caco', {
   ...TEMAS.torre, tiles: { ...pedra('#c4ecf6', '#e2d8ff', '#6aa8cc'), '=': { k: 'wood', c: '#c49a70', side: '#7b5a44', walk: true, wood: 1, h: 0 } }, name: 'Porto Caco', mundo: 'partido', raiz: 'caco', depth: 2, sea: 1, music: 'vidro', vida: { gaiv: 2 },
   rows: planta(28, 26, [['=', 13, 2, 2, 24], ['=', 3, 11, 22, 2], ['=', 3, 6, 7, 5], ['=', 18, 5, 7, 6], ['=', 5, 13, 6, 5], ['=', 17, 13, 7, 6], ['=', 10, 2, 8, 4]], 2, ' ', null),
-  objs: [casa(4, 6, 4, 3, { roof: '#4f78b8' }), casa(20, 5, 4, 3, { roof: '#8a5ab0' }), casa(5, 14, 4, 3, { roof: '#c2503d' }), casa(19, 15, 4, 3, { roof: '#5a9a58' }), npc('cora', 'cora', 15, 4, { until: 'tabua' }), npc('ninov', 'ninov', 23, 13, { ate: 'relume' }), [{ t: 'pipa', id: 'pipa', se: 'relume' }, 23, 13], npc('juca', 'juca', 17, 14), npc('juba', 'juba', 12, 20, {}), npc('ju', 'ju', 8, 10), [{ t: 'save' }, 11, 3], npc('leif', 'barco', 15, 21), [{ t: 'chest', item: ['gelG', 2] }, 24, 12]],
+  objs: [casa(4, 6, 4, 3, { roof: '#4f78b8' }), casa(20, 5, 4, 3, { roof: '#8a5ab0' }), casa(5, 14, 4, 3, { roof: '#c2503d' }), casa(19, 15, 4, 3, { roof: '#5a9a58' }), npc('cora', 'cora', 15, 4, { until: 'tabua' }), npc('ninov', 'ninov', 23, 13, { ate: 'relume' }), [{ t: 'pipa', id: 'pipa', se: 'relume' }, 23, 13], npc('juca', 'juca', 17, 14), npc('juba', 'juba', 18, 18, {}), npc('ju', 'ju', 8, 10), [{ t: 'save' }, 11, 3], npc('leif', 'barco', 15, 21), [{ t: 'chest', item: ['gelG', 2] }, 24, 12]],
   deco: [['barrel', 9.4, 13.6, 0], ['crate', 10.4, 12.6, .3], ['crate', 17.6, 10.4, .2], ['post', 12.6, 10.6, 0], ['post', 15.4, 13.4, 0], ['line', 21, 13.8, .1], ['boat', 7, 21, .6, 0, 0], ['boat', 21.6, 21.6, 1.3, 0, 0], ['boat', 1.6, 14, 2, 0, 0], ['naufragio', 25, 24, .4, 0, 0], ['crystal', 11.4, 5.4, 0, 3, 0], ['crystal', 24.4, 9.6, 0, 6, 0]],
   exits: [{ z0: 24.7, to: 'partido', at: [0, 16.4] }], entry: [14, 22.8],
 });
@@ -279,7 +279,7 @@ async function acusa(c) {
 /** o que fazer com o reflexo que ficou sem dono: ele se lembra disso no teatro do capítulo 9 */
 async function nomeia(c) {
   const i = await c.pergunta('O reflexo sem dono', 'Ele está sem nome, sem dono e com frio. O que o Téo faz?', ['Dar um nome só dele', 'Dar a manta da mochila', 'Só pegar a fita']);
-  await c.fala(['reflexo_nome', 'reflexo_manta', 'reflexo_vai'][i]); if (i < 2) { c.F[i ? 'manta' : 'oet'] = 1; c.avisa(i ? 'O reflexo vai se lembrar da manta' : 'Oét vai se lembrar disso'); }
+  if (i < 2) { c.F[i ? 'manta' : 'oet'] = 1; c.avisa(i ? 'O reflexo vai se lembrar da manta' : 'Oét vai se lembrar disso'); } await c.fala(['reflexo_nome', 'reflexo_manta', 'reflexo_vai'][i]);
   const errou = c.F.r_errou; await c.fala(errou ? 'hilda_palpite' : 'hilda_certeza'); c.ganha(errou ? [['ouro', 300]] : [['ouro', 900], ['gelG', 1], ['vidro', 3]]);
 }
 /** a última noite antes de descer: quem o Téo escolhe ganha um título e um laço mais forte */

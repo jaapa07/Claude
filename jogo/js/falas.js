@@ -937,7 +937,7 @@ iara.f A metade com os dragões. Muito boa.
 iara Você deu um nome para um reflexo.
 teo Todo mundo precisa de um.
 iara.t É. Só que tem gente por aí apagando os dos outros. Você foi e fez o contrário.
-# c_homem&!norte&!sol|Ombro de quem esqueceu a chave
+# c_homem&!norte&!sol|Cara de quem esqueceu a chave
 iara Um homem de máscara, em pé em cima da água, olhando para a sua casa.
 teo Para a minha não, para o farol. Todo mundo olha para o farol.
 iara.t O Nino disse “para a sua casa”. Eu anotei com as palavras dele.

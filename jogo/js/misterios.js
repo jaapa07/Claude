@@ -412,7 +412,7 @@ aviso Na gruta do primeiro farol, o desenho de carvão mudou. O homem tem dois b
 # oet_vila
 reflexo.f !aid moB
 teo.f Bom dia, Oét.
-reflexo.f .sogima snob oãs siriS .olucarac mu avorp uE
+reflexo.f .sogima snob oãs siriS .locarac mu ievorp uE
 iara.s Ele fez amizade com o siri?
 teo.f Fez. E provou um caracol. Não pergunta.
 # marina_fim?mentiu
@@ -486,7 +486,7 @@ Object.assign(CASOS.nomes, { min: 3, se: 'c4b', pergunta: 'Quem está apagando o
 Object.assign(CASOS.terceira, { min: 3, se: 'c4d', pergunta: 'De quem é a terceira assinatura?', ops: ['Da família de Dona Berê', 'De Bastet, a senhora dos gatos', 'Do Guardião do Santuário'], quem: 'bere', cena: 'terceira', premio: [['vidro', 10], ['gelG', 2]] });
 Object.assign(CASOS.velho, { min: 3, se: 'c7a', pergunta: 'Quem é o velho da pipa?', ops: ['Nino, de um amanhã que deu errado', 'O pai de Leif e Juca', 'O primeiro faroleiro'], quem: 'ninov', cena: 'ninov', premio: [['vidro', 8], ['gelG', 2]] });
 /** cenas que deixam uma pista no caderno quando terminam */
-export const DEIXA = { bere_mesa: 'p_prato', depois_sineiro: 'p_sineiro', depois_reflexo: 'p_reflexo', depois_fenrir: 'p_fenrir', depois_valvidro: 'p_hel', cora0: 'p_cora', pteo_chega: 'p_desenho', nefru2: 't_tot', nino_praia: 'c_homem', nino_quinta: 'p_quinta', quarto: 'p_sonho' };
+export const DEIXA = { bere_mesa: 'p_prato', depois_sineiro: 'p_sineiro', reflexo_nome: 'p_reflexo', reflexo_manta: 'p_reflexo', reflexo_vai: 'p_reflexo', depois_fenrir: 'p_fenrir', depois_valvidro: 'p_hel', cora0: 'p_cora', pteo_chega: 'p_desenho', nefru2: 't_tot', nino_praia: 'c_homem', nino_quinta: 'p_quinta', quarto: 'p_sonho' };
 /** onde está cada pista: mapa | x,z ou #canto | pista | quando aparece | até quando */
 export const LUGARES = `
 vila|17.6,17|c1|iara
@@ -498,7 +498,7 @@ brisa|10.2,20.6|c3|c2b
 brisa|13.8,21.4|r_pegada|gleipnir|roubo
 brisa|19.4,12.6|r_tina|gleipnir|roubo
 urd|7.4,17.6|c4|c3a
-brisa|17.4,20.2|r_fio|gleipnir|roubo
+brisa|11.8,19|r_fio|gleipnir|roubo
 menfis|16.6,12.4|n_porta|c4b
 menfis|5.4,13.8|n_mascara|c4b
 menfis|5.6,18.4|n_cal|c4b
@@ -506,7 +506,7 @@ menfis|12.6,20.4|c5|c4b
 caco|20.4,11.6|c6|c6a
 caco|10.4,16.6|k_barco|c6a
 caco|21.6,14.6|k_botao|c6a|relume
-caco|14.4,18.6|c_rolha|c6a
+caco|20,18.5|c_rolha|c6a
 sol|8.4,14.7|t_lampiao|c4d
 vila|7.6,7.9|t_broche|c4d
 `.trim().split('\n').map(l => { const [m, p, id, se, ate] = l.split('|'); return { m, ...(p[0] === '#' ? { i: +p.slice(1) } : (([x, z]) => ({ x, z }))(p.split(',').map(Number))), id, se, ate }; });
