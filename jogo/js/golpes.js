@@ -33,7 +33,7 @@ float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+vec2(1.,1.)),f.x),f.y);}
 float ln(float r,float m,float w){return smoothstep(w,0.,abs(r-m));}
 void main(){vec2 q=u*2.-1.;float r=length(q),a=atan(q.y,q.x),A=0.;vec3 C=c;
-if(tipo<.5){float m=mix(.12,.94,1.-pow(1.-k,3.)),w=mix(.4,.05,k),d=(r-m)/w;A=(d>0.?smoothstep(.3,0.,d):pow(smoothstep(-1.,0.,d),1.6))*(1.-k*k);C=mix(c,c2,pow(A,2.5));}
+if(tipo<.5){float m=mix(.34,.94,1.-pow(1.-k,3.)),w=mix(.2,.05,k),d=(r-m)/w;A=(d>0.?smoothstep(.3,0.,d):pow(smoothstep(-1.,0.,d),1.6))*(1.-k*k);C=mix(c,c2,pow(A,2.5));}
 else if(tipo<1.5){float t=(a+1.85)/3.7;if(t<0.||t>1.)discard;float h=1.-clamp(k*2.4,0.,1.),f=t<h?0.:pow(max(0.,1.-(t-h)*.98),.7),w=.52*pow(sin(3.1416*t),.62)*(.3+.7*f),e=(r-(.96-w))/max(w,.001);A=(e<0.||e>1.)?0.:pow(e,1.5)*f*(1.-smoothstep(.5,1.,k))*smoothstep(1.,.96,e);A*=.82+.18*sin(r*80.+a*5.);C=mix(c,c2,smoothstep(.6,.93,e));}
 else if(tipo<2.5){float w=min(1.,k*7.)*(1.-.55*k),e=abs(q.x)/max(w,.01);A=smoothstep(1.,.15,e)*(.5+.5*n2(vec2(q.x*6.+sem,u.y*3.-T*7.)))*smoothstep(1.,.5,u.y)*smoothstep(0.,.03,u.y)*(1.-smoothstep(.5,1.,k));C=mix(c,c2,smoothstep(.5,0.,e));}
 else if(tipo<3.5){float b=min(min(u.x,1.-u.x)*sem,min(u.y,1.-u.y)),l=step(.5,fract((u.x*sem-u.y)*1.6-T*1.6)),f=smoothstep(k+.015,k-.015,u.x);A=.13+.55*smoothstep(.09,.02,b)+f*(.26+.16*l);A*=smoothstep(0.,.03,b);A*=k>.8?.8+.7*step(.5,fract(T*11.)):1.;C=mix(c,c2,f*.35*l);}
