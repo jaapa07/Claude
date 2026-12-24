@@ -29,7 +29,7 @@ const NOME = id => ({ odinb: 'o andarilho', bere_v: 'Dona Berê', isisb: 'Ísis'
 const barra = (c, v, m, t) => `<div class="medida"><span>${t}</span><span class="bar ${c}"><i style="width:${Math.max(0, Math.min(100, v / m * 100))}%"></i></span><b>${Math.ceil(v)}/${m}</b></div>`;
 
 // ---------- missões ----------
-export const GRANDES = { glacial: 'na neve, ao norte da ilha', rubro: 'nas dunas, ao sul', noturno: 'na mata perto do Santuário', dourado: 'no campo do leste', sombrio: 'no bosque do noroeste', serafim: 'na costa do sudeste' };
+export const GRANDES = { glacial: 'na neve, ao norte da ilha (nível 8 ou mais)', rubro: 'nas dunas, ao sul (nível 8 ou mais)', noturno: 'na mata perto do Santuário (nível 10 ou mais)', dourado: 'no campo do leste (nível 12 ou mais)', sombrio: 'no bosque do noroeste (nível 14 ou mais)', serafim: 'na costa do sudeste (nível 17 ou mais)' };
 export const CACAS = [['gotejo', 4, 80, 'gelM', 1], ['abelha', 3, 100, 'gelM', 2], ['goblin', 3, 140, 'gelL', 1], ['lobo', 4, 180, 'gelM', 3], ['draugr', 3, 220, 'gelL', 2], ['mumia', 3, 240, 'gelL', 2], ['escorpiao', 3, 280, 'gelM', 4], ['cavaleiro', 3, 360, 'gelG', 1], ['draco', 3, 500, 'gelG', 2]];
 export const vencidos = S => Object.keys(GRANDES).filter(k => S.flags['v_' + k]).length;
 const qtd = (id, n) => `${n} ${n > 1 ? ITEMS[id].name.replace('Gel', 'Géis').replace('dourado', 'dourados') : ITEMS[id].name}`;
