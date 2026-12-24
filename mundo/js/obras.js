@@ -1,7 +1,7 @@
 // Tudo que foi construído na ilha, com as colisões.
 import * as THREE from 'three';
 import { Geo, corL } from './geo.js';
-import { veste, U } from './mat.js';
+import { veste, U, LEVE } from './mat.js';
 import { MOINHOS, LUGARES } from './lugares.js';
 import { matPedra, junta } from './arvores.js';
 import { sorte, lerp, ruido, clamp } from './ruido.js';
@@ -49,13 +49,15 @@ const GLSL_MATERIAL = `{ float mt_=floor(vM.x+.001), fu=vM.x-mt_, d_=distance(vW
 // depois da luz: reflexo no vidro, lâmpada acesa dentro de casa e, na chuva, o brilho do telhado e da tábua molhada
 const GLSL_MOLHADO = `if(mB>.5) outgoingLight+=diffuseColor.rgb*(.10*uSolCor*solar(vW)+vec3(1.7,1.25,.75)*uLampada); { vec3 v_=normalize(vW-uCam), n_=normalize((vec4(normal,0.)*viewMatrix).xyz); if(mP>.5){ vec3 r_=reflect(v_,n_); float f_=.10+.62*pow(1.-max(dot(-v_,n_),0.),3.); vec3 s_=ceuCor(vec3(r_.x,abs(r_.y),r_.z)); s_=mix(s_,uSolCor*.24+uHor*.4,smoothstep(.5,.66,texture2D(uRu,r_.xz/(abs(r_.y)+.3)*.11+.2).r)*.6*(1.-uNoite)); if(r_.y<0.) s_=mix(s_,vec3(.12,.17,.07)*(uSolCor*.3+uZen*.5),smoothstep(0.,-.06,r_.y)); outgoingLight=mix(outgoingLight,s_,f_*(1.-.75*uLampada))+uSolCor*solar(vW)*pow(max(dot(r_,uSol),0.),420.)*2.; outgoingLight+=vec3(1.,.47,.13)*1.75*mV*uLampada; }
   if(uMolha>.02&&mR>.0&&n_.y>.15){ float f_=(.05+.8*pow(1.-max(dot(-v_,n_),0.),4.))*uMolha*mR*smoothstep(.15,.6,n_.y); outgoingLight=mix(outgoingLight,(uHor*.8+uZen*.15)*(1.-.4*uNoite),min(f_,.7)); float d_=distance(vW,uCam); if(uChuva>.02&&d_<46.){ vec2 q_=vec2(dot(vW.xz,vec2(.8,.6)),dot(vW.xz,vec2(-.6,.8)))*5.; float h_=fract(sin(dot(floor(q_),vec2(12.9,78.2)))*437.5), p_=fract(uT*2.6+h_); vec2 e_=fract(q_)-.5; outgoingLight+=uHor*uChuva*.75*smoothstep(.30,.10,length(e_))*step(p_,.28)*step(fract(h_*7.+floor(uT*2.6+h_)*.37),.5)*smoothstep(46.,14.,d_); } } }`;
+// em baixa: os mesmos materiais com menos leituras de textura
+const maisLeve = s => s.replace(/ c_\*=1\.-\.13\*.*?m1\);/, '').replace(/k2=texture2D\(.*?\)\.a/, 'k2=fract(k*7.3)').replace(/ t=mix\(t,vec3\(\.52,\.50,\.40\).*?\.35\);/, '');
 export function matObra(o = {}) {
   return veste(new THREE.MeshLambertMaterial({ vertexColors: true, side: o.lados ? THREE.DoubleSide : THREE.FrontSide }), { vida: o.vida ? 1 : 0, balanco: o.balanco ? 1 : 0,
     posV: `#include <begin_vertex>\n vM=uv;${o.festa ? RECOLHE : ''}`,
     ...o.mais, defs: `varying vec2 vM;${o.festa ? ' uniform float uVila;' : ''}` + (o.mais?.defs || ''), defsF: 'varying vec2 vM; vec3 bN=vec3(0.), mT; float mV=0., mP=0., mR=0., mB=0.;' + (o.mais?.defsF || ''), brilho: GLSL_MOLHADO + (o.mais?.brilho || ''),
     frag: `{ float a=texture2D(uRu,vW.xz*.23+vW.y*.17).g, b=texture2D(uRu,vec2(vW.x+vW.z,vW.y)*.9).a; diffuseColor.rgb*=.86+.2*a+.1*b; }
-      ${GLSL_MATERIAL}
-      { vec3 g_=normalize(cross(dFdx(vW),dFdy(vW))), w_=g_*g_; float k_=smoothstep(34.,6.,distance(vW,uCam)); if(k_>.01){ vec4 p_=(texture2D(uRn,vW.zy*.55)-.502)*w_.x+(texture2D(uRn,vW.xz*.55)-.502)*w_.y+(texture2D(uRn,vW.xy*.55)-.502)*w_.z; bN+=(p_.r*vec3(w_.z+w_.y,0.,w_.x)+p_.g*vec3(0.,1.-w_.y,w_.y))*.5*k_*(1.-mP); } }`,
+      ${LEVE.on ? maisLeve(GLSL_MATERIAL) : GLSL_MATERIAL}
+      { vec3 g_=normalize(cross(dFdx(vW),dFdy(vW))), w_=g_*g_; float k_=smoothstep(34.,6.,distance(vW,uCam)); if(k_>.01){ vec4 p_=${LEVE.on ? 'texture2D(uRn,(w_.y>.5?vW.xz:w_.x>w_.z?vW.zy:vW.xy)*.55)-.502' : '(texture2D(uRn,vW.zy*.55)-.502)*w_.x+(texture2D(uRn,vW.xz*.55)-.502)*w_.y+(texture2D(uRn,vW.xy*.55)-.502)*w_.z'}; bN+=(p_.r*vec3(w_.z+w_.y,0.,w_.x)+p_.g*vec3(0.,1.-w_.y,w_.y))*.5*k_*(1.-mP); } }`,
     fragN: 'normal=normalize(normal+(viewMatrix*vec4(bN,0.)).xyz);' });
 }
 

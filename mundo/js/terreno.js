@@ -1,7 +1,7 @@
 // Terreno: quadtree com transição contínua (CDLOD). A altura vem de uma textura, no vértice.
 import * as THREE from 'three';
 import { N, CEL, MEIO, RUAS } from './lugares.js';
-import { veste, U } from './mat.js';
+import { veste, U, LEVE } from './mat.js';
 import { clamp, lerp } from './ruido.js';
 import { Neve } from './neve.js';
 
@@ -45,7 +45,7 @@ const GLSL_REFLEXO = `vec3 horizonte(vec3 R, vec3 ceu){ vec3 L=uHor*.42+uZen*.22
 
 export class Terreno {
   constructor(cena, d, q) {
-    this.neve = new Neve(cena, q);
+    LEVE.on = !q.ao; this.neve = new Neve(cena, q);
     tapete(d); this.alt = d.alt; this.nor = d.nor; this.R0 = q.terreno; this.max = 1400;
     const g = this.g = new THREE.InstancedBufferGeometry(), P = [], I = [];
     for (let j = 0; j <= Q; j++) for (let i = 0; i <= Q; i++) P.push(i, 0, j);

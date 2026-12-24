@@ -33,6 +33,7 @@ vec3 nevoa(vec3 c, vec3 w){ vec3 v=w-uCam; float d=length(v); vec3 dir=v/max(d,.
   return mix(c,f,clamp(a,0.,1.)); }
 `;
 // luz quente dos lampiões e das fogueiras num ponto: vale para tudo que veste o casaco, em qualquer qualidade
+export const LEVE = { on: false }; // qualidade baixa: terreno.js liga, e as construções leem menos texturas
 export const GLSL_LUZ = /* glsl */`
 uniform float uLampada; uniform sampler2D uLuz; uniform vec4 uFogo[2];
 vec3 lampioes(vec3 w, vec3 n){ vec3 s=vec3(0.); if(uLampada<.01) return s; vec2 l=(w.xz-vec2(${LUZ_VILA[0].toFixed(1)},${LUZ_VILA[1].toFixed(1)}))/${LUZ_VILA[2].toFixed(1)}+.5, b=abs(l-.5);
