@@ -1,5 +1,28 @@
-/* Caixa de fala */
+/* Caixa de fala: o rosto de quem fala sai por cima do papel, com a etiqueta do nome ao lado */
 body:has(#fala:not([hidden])) :is(#toque,#dica){opacity:0;visibility:hidden}
-#fala{position:fixed;left:50%;bottom:calc(5vh + var(--sb));transform:translateX(-50%);width:min(680px,94vw);z-index:12;background:var(--papel);color:#0b3440;border-radius:20px;padding:26px 28px 20px;font-size:19px;line-height:1.42;cursor:pointer}#fala>b{position:absolute;top:-20px;left:24px;background:var(--fogo);color:#fff;font:400 21px/1 Shrikhand,Georgia,serif;padding:9px 18px 10px;border-radius:12px;transform:rotate(-2deg)}#fala p{min-height:2.9em}#fala div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;min-height:20px}#fala button{background:var(--mar);color:#fff;border-radius:11px;min-height:44px;padding:0 20px;font-weight:700;font-size:17px}#fala div:not(:has(button))::after{content:"";width:0;height:0;border:8px solid transparent;border-top:11px solid var(--fogo);animation:pula .7s infinite alternate}
-@media(max-width:700px){#fala{font-size:17px;padding:24px 20px 14px}}
-@media(max-height:480px){#fala{font-size:16px;padding:20px 20px 10px}#fala p{min-height:2em}}
+/* na conversa a tela é de quem fala */
+#hud{transition:opacity .3s}body:has(#fala:not([hidden])) #hud{opacity:0}body:has(#fala:not([hidden])) #lugar{visibility:hidden}
+#fala{--r:148px;position:fixed;left:50%;bottom:calc(4vh + var(--sb));transform:translateX(-50%);width:min(780px,94vw);z-index:12;background:var(--papel);color:#0b3440;border-radius:20px;padding:28px 26px 16px calc(var(--r) + 46px);font-size:calc(19px*var(--k,1));line-height:1.42;cursor:pointer}
+#fala.sem{padding-left:30px;width:min(680px,94vw)}
+#fala>b{position:absolute;top:-20px;left:calc(var(--r) + 40px);background:var(--fogo);color:#fff;font:400 calc(21px*var(--k,1))/1 Shrikhand,Georgia,serif;padding:9px 18px 10px;border-radius:12px;transform:rotate(-2deg);white-space:nowrap}
+#fala.sem>b{left:24px}
+#fala>img{position:absolute;left:20px;bottom:18px;width:var(--r);height:var(--r);object-fit:cover;border:6px solid var(--papel);border-radius:22px;transform:rotate(-3deg);box-shadow:0 0 0 3px #0b344014,0 10px 26px #04252e55;background:var(--mar)}
+#fala p{min-height:2.84em;text-wrap:pretty}#fala p i{opacity:0;font-style:normal}
+#fala>div{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;min-height:28px}
+#fala button{background:var(--mar);color:#fff;border-radius:11px;min-height:46px;padding:0 20px;font-weight:700;font-size:calc(17px*var(--k,1));margin-top:8px}#fala button:is(:hover,:focus-visible){background:var(--fogo)}#fala button:focus-visible{outline-color:#0b3440}
+/* o convite para continuar só aparece quando a frase acaba: seta para o dedo, tecla para quem usa teclado ou controle */
+#fala>div:not(:has(button))::before{content:"";border:8px solid transparent;border-top:11px solid var(--fogo);border-bottom:0;animation:pula .7s infinite alternate}
+#fala>div:not(:has(button))::after{content:attr(data-k);box-sizing:border-box;font:800 14px/1 Figtree,sans-serif;background:#0b3440;color:var(--papel);border-radius:7px;padding:6px 9px;min-width:28px;text-align:center}
+.toque #fala>div::after,body[data-entrada=toque] #fala>div::after{display:none}
+#fala.fala>div::before,#fala.fala>div::after{opacity:0}
+/* bilhete e diário: letra de mão num papel mais velho */
+#fala.papel{background:#f1dfb6}#fala.papel p{font-style:italic}
+#fala.entra{animation:falaE .2s ease-out}#fala:is(.entra,.troca)>img{animation:falaR .24s cubic-bezier(.3,1.5,.6,1)}#fala.troca>b{animation:falaN .2s ease-out}
+#fala.fala>img{animation:falaB .34s .2s infinite alternate ease-in-out}#fala.fala:is(.entra,.troca)>img{animation:falaR .24s cubic-bezier(.3,1.5,.6,1),falaB .34s .24s infinite alternate ease-in-out}
+@keyframes falaE{from{opacity:0;transform:translate(-50%,14px)}}
+@keyframes falaR{from{transform:rotate(-9deg) scale(.86)}}
+@keyframes falaN{from{opacity:0;transform:rotate(-2deg) translateX(-14px)}}
+@keyframes falaB{to{transform:rotate(-1.6deg) translateY(-2px)}}
+.calmo #fala,.calmo #fala>img{animation:none!important}
+@media(max-width:700px){#fala{--r:104px;font-size:calc(17px*var(--k,1));padding:32px 20px 12px}#fala.sem{padding:28px 20px 12px}#fala>b{left:calc(var(--r) + 26px)}#fala>img{left:12px;bottom:calc(100% - 24px);border-width:5px}#fala button{flex:1 1 auto}}
+@media(max-height:480px){#fala{--r:104px;font-size:calc(16px*var(--k,1));padding:22px 20px 8px calc(var(--r) + 34px);bottom:calc(10px + var(--sb));width:min(700px,90vw)}#fala.sem{padding:22px 22px 8px}#fala>b{left:calc(var(--r) + 28px);font-size:calc(18px*var(--k,1));padding:7px 15px 8px;top:-18px}#fala>img{left:14px;bottom:12px;border-width:5px}#fala button{min-height:44px;margin-top:4px}#fala>div{min-height:22px}}

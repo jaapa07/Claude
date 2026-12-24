@@ -39,9 +39,11 @@ export class Morador extends Pessoa {
     if (D.olho) { const { u, m: mt } = matOlho(D.olho); this.uO = u.uO.value; this.cabeca.add(new THREE.Mesh(D.go ||= olhos(D), mt)); }
     this.fase = Math.random() * 6; this.semente = Math.random() * 100; this.pisca = 2; this.pk = 0; this.ol = [0, 0]; this.alvoO = [0, 0]; this.tO = 0; this.bo = 0; this.rv = [0, 0]; this.ra = [0, 0];
   }
+  // `diz` abre a boca de quem fala sem passar pela conversa; `pose` troca a pose de fora (por exemplo 'abraca')
   anima(dt, e) {
+    if (this.pose || (this.diz && !e.fala)) e = { ...e, modo: this.pose || e.modo, fala: e.fala || !!this.diz };
     super.anima(dt, e); const t = e.t + this.semente, S = Math.sin, v = e.vel || 0;
-    if (e.modo === 'chao' && v < .3 && !e.fala) { this.tronco.rotation.y += S(t * .43) * .03; this.bacia.rotation.z += S(t * .31) * .018; } if (e.fala) this.cabeca.rotation.z = S(t * 2.1) * .05; else this.cabeca.rotation.z = lerp(this.cabeca.rotation.z, S(t * .23) > .8 ? .1 : 0, .05);
+    if (e.modo === 'chao' && v < .3 && !e.fala) { this.tronco.rotation.y += S(t * .43) * .03; this.bacia.rotation.z += S(t * .31) * .018; } if (e.modo === 'abraca') this.cabeca.rotation.z = lerp(this.cabeca.rotation.z, -.16, .08); else if (e.fala) this.cabeca.rotation.z = lerp(this.cabeca.rotation.z, S(t * 2.1) * .05 + (this.gesto === 2 ? .13 : 0), .15); else this.cabeca.rotation.z = lerp(this.cabeca.rotation.z, S(t * .23) > .8 ? .1 : 0, .05);
     // boca, piscadas e olhar
     this.bo = amortece(this.bo, e.fala ? Math.max(0, .5 + .5 * S(t * 17) * S(t * 5.3)) * .26 + .03 : 0, 26, dt); this.mand.rotation.x = this.bo; if ((this.pisca -= dt) < 0) { this.pisca = 1.6 + Math.random() * 4; this.pk = 1; } this.pk = Math.max(0, this.pk - dt * 6.5); if ((this.tO -= dt) < 0) { this.tO = .7 + Math.random() * 2.2; this.alvoO = e.olha != null ? [(Math.random() - .5) * .08, 0] : [(Math.random() - .5) * .5, (Math.random() - .5) * .18]; } const ex = this.alvoO[0] + (e.olha != null ? clamp(e.olha - (this.a.cy || 0), -.4, .4) : 0); this.ol[0] = amortece(this.ol[0], ex, 22, dt); this.ol[1] = amortece(this.ol[1], this.alvoO[1], 22, dt); this.uO?.set(this.ol[0], this.ol[1], S(Math.min(1, this.pk) * Math.PI), this.D.olho.tam);
     // orelhas mexem de vez em quando; o rabo é uma mola

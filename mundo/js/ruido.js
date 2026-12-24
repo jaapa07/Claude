@@ -31,3 +31,5 @@ export function ruido(semente) {
 }
 export const fbm = (n, x, y, o = 4) => { let s = 0, a = .5; for (; o--;) { s += a * n(x, y); a *= .5; x = x * 2.03 + 17.1; y = y * 2.03 - 9.7; } return s; };
 export const crista = (n, x, y, o = 4) => { let s = 0, a = .5, w = 1; for (; o--;) { let v = 1 - Math.abs(n(x, y)); v *= v * w; w = clamp(v * 1.6); s += a * v; a *= .5; x = x * 2.07 + 11.3; y = y * 2.07 + 5.1; } return s; };
+// Campo de visão vertical para telas em pé: abre a lente conforme a tela estreita, para o mundo não virar uma fresta.
+export const fovRet = (f, asp, max = 1.36) => asp >= 1 ? f : 2 * Math.atan(Math.tan(f * Math.PI / 360) * lerp(1, max, clamp((1 - asp) / .54))) * 180 / Math.PI;
