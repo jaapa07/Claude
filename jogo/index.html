@@ -5,7 +5,7 @@
 <title>Maré de Vidro</title>
 <meta name="claude:search" content="Jogo de RPG de ação em português, jogável no navegador, no estilo dos JRPGs clássicos de PlayStation 2, com personagens da mitologia nórdica (Thor, Loki, a valquíria Sigrún) e egípcia (Anúbis, Ísis, Bastet, Apófis). Sprites em pixel art de anime. A pessoa anda por vilas e templos em vista diagonal, cruza um mapa-múndi 3D com portais, responde a enigmas e luta em tempo real de lado com um grupo de até quatro heróis.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,800;1,500&family=Alegreya+Sans:ital,wght@0,500;0,800;1,900&family=Grenze+Gotisch:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;0,800;1,500&family=Alegreya+Sans:ital,wght@0,500;0,800;1,900&family=Grenze+Gotisch:wght@700&display=swap">
 <meta name="theme-color" content="#082f3f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,21 +18,22 @@
 <canvas id="view" aria-label="Tela do jogo"></canvas>
 <section id="title">
   <h1>Maré de Vidro</h1>
-  <p>Quando o farol se apaga, o mar sobe.</p>
+  <p id="lema">Quando o farol se apaga, o mar sobe.</p>
   <p id="load">Carregando a ilha…</p>
-  <p id="resumo"></p><div id="choices" hidden><button id="cont" hidden>Continuar</button><button id="new">Novo jogo</button><button id="salvosb" hidden>Jogos salvos</button></div>
-  <div id="keys"><p class="kb"><b>WASD ou setas</b> andar · <b>J</b> atacar, falar · <b>K</b> arte · <b>L</b> defender e esquivar · <b>Espaço</b> pular · <b>M</b> menu</p><p class="tc"><b>Direcional</b> para andar. O <b>botão amarelo</b> ataca e fala. <b>Arte</b> gasta TP e muda com a direção.</p></div>
+  <div id="choices" hidden><button id="cont" hidden><b>Continuar</b><small id="resumo"></small></button><button id="new">Novo jogo</button><button id="salvosb" hidden>Jogos salvos</button></div>
+  <div id="keys"><p class="kb"><kbd>WASD</kbd> andar <kbd>J</kbd> atacar e falar <kbd>K</kbd> arte <kbd>L</kbd> defender <kbd>Espaço</kbd> pular <kbd>M</kbd> menu</p><p class="tc">O <b>direcional</b> anda. O <b>botão amarelo</b> fala, abre e ataca.</p></div>
 <div id="herois" aria-hidden="true"></div></section>
-<p id="goal" hidden></p><p id="place"></p><canvas id="mini" width="192" height="192" hidden></canvas>
-<div id="faixas"></div><div id="escuro"></div><div id="breu" hidden></div><button id="vidas" hidden aria-label="Vida do grupo. Abrir a cozinha"></button><button id="pular">Pular cena</button>
-<button id="mbtn">Menu</button>
+<div id="hud"><button id="goal" hidden aria-label="Objetivo. Abrir as missões"></button><button id="vidas" hidden aria-label="Vida do grupo. Abrir a cozinha"></button><button id="papo" hidden></button></div>
+<p id="place"></p><canvas id="mini" width="192" height="192" hidden></canvas>
+<div id="faixas"></div><div id="escuro"></div><div id="breu" hidden></div><button id="pular">Pular cena</button>
+<button id="mbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5C6 3.3 9.5 3.9 12 6c2.5-2.1 6-2.7 9.5-1.5V19c-3.5-1.2-7-.6-9.5 1.5C9.5 18.4 6 17.8 2.5 19zM11.2 7.4v11M12.8 7.4v11" fill-rule="evenodd"/></svg><span>Menu</span></button>
 <p id="hint" hidden></p>
 <div id="bubble" hidden><span id="face"></span><b id="who"></b><p id="said"></p><span id="more" hidden></span></div>
 <div id="nums" aria-hidden="true"></div><p id="art"></p><p id="combo" hidden><b></b> acertos</p>
 <div id="alvo" hidden><b></b><span class="bar hp"><i></i></span></div><div id="bossbar" hidden><b></b><span class="bar hp"><i></i></span></div><div id="party"></div><div id="rapido"></div>
-<p id="toast" role="status"></p>
+<div id="toast" role="status"></div>
 <div id="pad"><div id="stick"><i></i></div><button data-k="j" class="j">Pular</button><button data-k="g" class="g">Defesa</button><button data-k="b" class="b">Arte</button><button data-k="a" class="a" aria-label="Ação">A</button></div>
-<button id="papo" hidden><b>…</b><span></span></button><p id="cap"></p><div id="corte" aria-hidden="true"></div><button id="furia" data-k="s" aria-label="Golpe supremo"><i></i><span>Fúria</span></button><button id="autob" aria-pressed="false">Manual</button>
+<p id="cap"></p><div id="corte" aria-hidden="true"></div><button id="furia" data-k="s" aria-label="Golpe supremo"><i></i><span>Fúria</span></button><button id="autob" aria-pressed="false">Manual</button>
 <div id="clarao"></div><div id="swipe"></div><div id="fade"></div>
 <section id="panel" role="dialog" aria-labelledby="ptitle" hidden><div><span id="bandeira" aria-hidden="true"><i id="emblema"></i></span><header><h2 id="ptitle"></h2><p id="psub"></p><button id="close" aria-label="Fechar">×</button></header><div id="ptabs" role="tablist" hidden></div><div id="pbody"></div><div id="pacts"></div></div></section>
 <script type="module" src="js/main.js"></script>
