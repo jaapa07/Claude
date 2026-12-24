@@ -74,9 +74,10 @@ class Game {
   die() { const P = this.player; this.sound.play('boom'); P.can = false; this.film(2.6, (t, dt) => { this.fade = smooth(.6, 1.8, t); P.kneel = true; P.pose(dt, P.body, 0); P.L.copy(P.look(a)); P.camera(dt, P.body, 0); }, () => { P.kneel = false; P.can = true; P.hp = P.maxHp; this.ui.hearts(); this.foes.clear(); this.swarm.end(false); const p = P.body.islet ? this.world.planets[0] : P.body, u = p.sites.star || p.sites.castle || p.sites.land; if (this.save.launched) this.orbit(p, u); else this.place0(); this.fade = 0; this.ui.toast('O escudo trouxe você de volta.'); }); }
 
   // ---- cenas ----
-  film(dur, step, end, o = {}) { this.cine = { t: 0, dur, step, end, ...o }; this.ui.prompt(null); $('place').classList.remove('on'); $('hud').style.opacity = 0; $('skip').hidden = !o.skip; }
-  skip() { if (this.cine?.skip) this.cine.t = Math.max(this.cine.t, this.cine.dur - .01); }
-  runFilm(dt) { const k = this.cine; k.t += dt; if (k.caps) { const q = k.caps.findLast?.(x => k.t >= x[0]); this.ui.cap(q ? q[1] : ''); } k.step(Math.min(k.t, k.dur), dt); if (k.t >= k.dur) { this.cine = null; this.ui.cap(''); $('hud').style.opacity = 1; $('skip').hidden = true; this.input.flush(); k.end?.(); if (!this.cine) this.player.snapCam = true; } }
+  film(dur, step, end, o = {}) { this.cine = { t: 0, dur, step, end, ...o }; this.ui.prompt(null); $('place').classList.remove('on'); $('hud').style.opacity = 0; $('skip').hidden = true; }
+  skip() { if (this.cine?.skip && this.cine.t > 1.4) this.cine.t = Math.max(this.cine.t, this.cine.dur - .01); }
+  runFilm(dt) { const k = this.cine; k.t += dt; if (k.skip) $('skip').hidden = k.t < 1.4; // senão o mesmo toque que começou a cena a pularia
+    if (k.caps) { const q = k.caps.findLast?.(x => k.t >= x[0]); this.ui.cap(q ? q[1] : ''); } k.step(Math.min(k.t, k.dur), dt); if (k.t >= k.dur) { this.cine = null; this.ui.cap(''); $('hud').style.opacity = 1; $('skip').hidden = true; this.input.flush(); k.end?.(); if (!this.cine) this.player.snapCam = true; } }
   launch() {
     const P = this.player, w = this.world, h = w.planets[0], o = w.launch.clone(), up = o.clone().sub(h.pos).normalize(), fr = V().setFromMatrixColumn(w.castleFrame, 2), sd = V().crossVectors(up, fr), B = this.fx.beam, cam = this.cam; B.position.copy(o); B.quaternion.setFromUnitVectors(V(0, 1, 0), up); B.scale.set(3.4, 420, 3.4); B.visible = true; this.sound.play('power'); let went = false, woke = false; P.mode = 'walk'; P.vel.set(0, 0, 0); P.up.copy(up); P.face.copy(fr); P.gup.copy(up); P.atk = null; P.block = false; let D = 0;
     this.film(15.5, (t, dt) => {
@@ -126,7 +127,7 @@ class Game {
   }
   frame() {
     if (this.hold) return; const now = performance.now(); let dt = Math.min(.05, (now - this.last) / 1000); const raw = now - this.last; this.last = now; if (this.paused || this.mapOn) { const I = this.input; if (I.hit('pause')) this.paused ? this.pause(false) : this.toggleMap(false); if (I.hit('map') && this.mapOn) this.toggleMap(false); I.flush(); return; }
-    this.adapt(raw); this.step(dt); this.draw(dt);
+    this.adapt(raw); this.step(dt); this.input.flush(); this.draw(dt); // o olhar e os toques valem por um quadro só
   }
   step(dt) {
     const I = this.input, P = this.player, w = this.world; I.pad(); if (this.stop > 0) { this.stop -= dt; dt *= .12; } this.time += dt; G.uTime.value += dt; this.speedy = 0; this.fl = Math.max(0, this.fl - dt * 1.3); if (this.unveil > 0) { this.unveil -= dt; this.fade = Math.max(0, this.unveil); } else if (this.state === 'play' && !this.cine) this.fade = Math.max(0, (this.fade || 0) - dt * 1.5);
