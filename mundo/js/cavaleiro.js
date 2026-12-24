@@ -17,7 +17,7 @@ const tex = (n, srgb) => { const t = new THREE.TextureLoader().load(new URL(`../
 export class Cavaleiro {
   constructor(mat) {
     const J = D.junta, no = (pai, k, kp) => { const o = new THREE.Bone(), a = J[k], b = kp ? J[kp] : [0, 0, 0]; o.position.set(a[0] - b[0], a[1] - b[1], a[2] - b[2]); pai.add(o); return o; }, g = this.g = new THREE.Group();
-    this.bacia = no(g, 'bacia'); this.y0 = J.bacia[1]; this.kb = 1.42; this.sela = -.2; this.tronco = no(this.bacia, 'tronco', 'bacia'); this.cabeca = no(this.tronco, 'cabeca', 'tronco'); this.om = ['omE', 'omD'].map(k => no(this.tronco, k, 'tronco')); this.co = ['E', 'D'].map((k, i) => no(this.om[i], 'co' + k, 'om' + k)); this.qu = ['quE', 'quD'].map(k => no(this.bacia, k, 'bacia')); this.jo = ['E', 'D'].map((k, i) => no(this.qu[i], 'jo' + k, 'qu' + k));
+    this.bacia = no(g, 'bacia'); this.y0 = J.bacia[1]; this.kb = 1.42; this.sela = -.11; this.tronco = no(this.bacia, 'tronco', 'bacia'); this.cabeca = no(this.tronco, 'cabeca', 'tronco'); this.om = ['omE', 'omD'].map(k => no(this.tronco, k, 'tronco')); this.co = ['E', 'D'].map((k, i) => no(this.om[i], 'co' + k, 'om' + k)); this.qu = ['quE', 'quD'].map(k => no(this.bacia, k, 'bacia')); this.jo = ['E', 'D'].map((k, i) => no(this.qu[i], 'jo' + k, 'qu' + k));
     this.capa = [no(this.bacia, 'capa1', 'bacia')]; this.capa.push(no(this.capa[0], 'capa2', 'capa1')); this.capa.push(no(this.capa[1], 'capa3', 'capa2')); this.vc = [0, 0, 0]; this.ac = [0, 0, 0]; this.lc = 0; this.fase = 0; this.a = {}; this.p = {}; this.guardado = 0;
     this.espada = new THREE.Bone(); this.escudo = new THREE.Bone(); this.tronco.add(this.espada, this.escudo); g.updateMatrixWorld(true);
     // onde ficam na mão (relativo ao antebraço) e nas costas (relativo ao tronco)

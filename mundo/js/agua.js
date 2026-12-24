@@ -32,7 +32,7 @@ export class Agua {
         vec3 raso=vec3(.11,.62,.60), med=vec3(.02,.33,.46), fun=vec3(.008,.13,.26); vec3 c=mix(raso,med,smoothstep(.3,5.5,p)); c=mix(c,fun,smoothstep(4.,24.,p));
         vec3 luz=uSolCor*max(uSol.y,.12)*.27*(.35+.65*s)*(1.-uNoite*.7)+uZen*.34+uHor*.16; c*=luz*1.15;
         c+=raso*uSolCor*s*.05*pow(max(dot(-V,uSol),0.),2.)*(1.-uNoite);
-        vec3 L=mix(uSol,uLua,uNoite), Hh=normalize(L+V); float sp=pow(max(dot(N,Hh),0.),mix(520.,160.,smoothstep(40.,900.,d)));
+        vec3 L=mix(uSol,uLua,uNoite), Hh=normalize(L+V); vec2 mi=(texture2D(uRu,q*.31+vec2(t*.021,t*.013)).rg+texture2D(uRu,q*.83-vec2(t*.017,-t*.026)).gr-1.)*.62*smoothstep(150.,3.,d); float sp=pow(max(dot(normalize(N+vec3(mi.x,0.,mi.y)),Hh),0.),mix(520.,160.,smoothstep(40.,900.,d)));
         vec3 o=mix(c,ref,clamp(F,0.,1.)); o+=uSolCor*sp*s*(1.4+uNoite)*smoothstep(0.,.15,L.y);
         float e=texture2D(uRu,q*.06+n*.3).g, b=p+(e-.5)*1.1; float on1=fract(b*.42-t*.11*(.4+.6*vv)); float esp=(smoothstep(.0,.08,on1)*smoothstep(.42,.1,on1))*smoothstep(2.6,.3,p)*smoothstep(.38,.6,texture2D(uRu,q*.17+t*.012).g+.12*on1); esp=max(esp,smoothstep(.26,.02,p+(e-.5)*.5)*smoothstep(-.12,.04,p)*.8);
         ${lago ? 'esp*=.25;' : 'esp*=mix(.35,1.,smoothstep(3.,12.,texture2D(uAltF,u,5.).r<0.?20.:4.));'}
