@@ -4,7 +4,7 @@ const TEMAS = ['ruina', 'mina', 'raiz', 'hel', 'arquivo', 'noite', 'vidro', 'vaz
 const CHEFES = [['fornalha'], ['garm'], ['ammit'], ['fenrir'], ['ninguem2'], ['serafim', 'sombrio']];
 export const TOPO = 30;
 /** quem espera em cada andar */
-export function andar(n) { const nv = 46 + Math.round(n * 1.15); if (n % 5 === 0) return { who: CHEFES[n / 5 - 1][0], foes: CHEFES[n / 5 - 1], boss: 1, fuga: 0, nv, arena: ARENA[TEMAS[(n / 5) % TEMAS.length]] }; const b = TEMAS[(n * 3 + (n / 5 | 0)) % TEMAS.length], g = BANDOS[b][(n * 7) % BANDOS[b].length], h = BANDOS[b][(n * 5 + 2) % BANDOS[b].length]; return { who: g[0], foes: [...g, ...h].slice(0, n > 14 ? 4 : 3), nv, arena: ARENA[b] }; }
+export function andar(n) { const nv = 46 + Math.round(n * 1.15); if (n % 5 === 0) return { who: CHEFES[n / 5 - 1][0], foes: CHEFES[n / 5 - 1], boss: 1, fuga: 0, nv: nv - (CHEFES[n / 5 - 1].length - 1) * 10, /* dois chefes juntos já pesam bastante */ arena: ARENA[TEMAS[(n / 5) % TEMAS.length]] }; const b = TEMAS[(n * 3 + (n / 5 | 0)) % TEMAS.length], g = BANDOS[b][(n * 7) % BANDOS[b].length], h = BANDOS[b][(n * 5 + 2) % BANDOS[b].length]; return { who: g[0], foes: [...g, ...h].slice(0, n > 14 ? 4 : 3), nv, arena: ARENA[b] }; }
 export const premio = n => n % 5 ? [['ouro', 300 + n * 60]] : [['ouro', 1500 + n * 200], ['vidro', 6 + n / 5 * 2], ['gelG', 2]];
 export const descanso = n => 400 + n * 120;
 /** o que se pode levar para um jogo novo, pago com estrelas */
