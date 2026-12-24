@@ -5,7 +5,7 @@ export const ZB = 4.1; // onde o chão acaba
 const W = 1024, H = 512, U = 10, TAU = Math.PI * 2; // a pintura cobre 10 x 5 unidades
 const TI = {};
 function pinta(k, f) {
-  if (TI[k]) return TI[k]; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.lineJoin = g.lineCap = 'round'; f(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return TI[k] = t;
+  if (TI[k]) return TI[k]; for (const q in TI) { TI[q].dispose(); TI[q].image.width = 1; delete TI[q]; } /* guarda só a última */ const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.lineJoin = g.lineCap = 'round'; f(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return TI[k] = t;
 }
 /** desenha três vezes para a emenda sumir */
 const volta = (g, x, f) => { for (const d of [-W, 0, W]) { if (x + d < -260 || x + d > W + 260) continue; g.save(); g.translate(x + d, 0); f(); g.restore(); } };
