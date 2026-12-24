@@ -1,6 +1,6 @@
 # Maré de Vidro
 
-RPG de ação em português que roda no navegador, inspirado no jeito dos JRPGs clássicos: vilas em vista diagonal, mapa-múndi 3D e luta lateral em tempo real. Arte, música e efeitos são originais e gerados por código.
+RPG de ação em português que roda no navegador, inspirado no jeito dos JRPGs clássicos: vilas em vista diagonal, mapa-múndi 3D e luta lateral em tempo real. Cenários, música e efeitos são originais e gerados por código; heróis, criaturas, equipamentos e pratos vêm das folhas de desenho do dono do projeto.
 
 ## Rodar
 
