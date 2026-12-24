@@ -9,6 +9,8 @@ export async function loadWorld(on){
   Object.assign(W,{poi:j.poi,river:j.river,roads:j.roads});const N=W.n,[hp,p1,p2]=await Promise.all([pixels(hb),pixels(s1b),pixels(s2b)]);
   const h=W.h=new Float32Array(N*N);W.ao=new Uint8Array(N*N);for(let i=0;i<N*N;i++){h[i]=(hp[i*4]*256+hp[i*4+1])/65535*j.hrange+j.hmin;W.ao[i]=hp[i*4+2]}
   W.s1=p1;W.s2=p2;
+  // tira a grama de baixo dos pisos de pedra
+  for(const[id,r,dz]of[['castelo',29.6,28],['vila',7.2,0],['mirante',7,0],['farolCampo',8.3,0],['farolMata',8.3,0],['farolSerra',8.3,0],['farolCosta',8.3,0],['anfiteatro',9.6,0]]){const q=j.poi[id];if(!q)continue;const R=r+1.6;for(let z=Math.floor(((q.z+(dz||0)-R)/1536+.5)*N);z<=((q.z+(dz||0)+R)/1536+.5)*N;z++)for(let x=Math.floor(((q.x-R)/1536+.5)*N);x<=((q.x+R)/1536+.5)*N;x++){const d=Math.hypot((x+.5)/N*1536-768-q.x,(z+.5)/N*1536-768-q.z-(dz||0));const v=255*clamp((r+1.1-d)/1.5),i=(z*N+x)*4;if(v>p1[i])p1[i]=v}}
   const nr=new Uint8Array(N*N*4),c2=W.cell*2;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,gx=(h[y*N+Math.min(x+1,N-1)]-h[y*N+Math.max(x-1,0)])/c2,gz=(h[Math.min(y+1,N-1)*N+x]-h[Math.max(y-1,0)*N+x])/c2,l=1/Math.hypot(gx,1,gz);nr[i*4]=(-gx*l*.5+.5)*255;nr[i*4+1]=(l*.5+.5)*255;nr[i*4+2]=(-gz*l*.5+.5)*255;nr[i*4+3]=W.ao[i]}
   W.nr=nr;const T=(d,f,t,lin=true,mip=true)=>{const x=new THREE.DataTexture(d,N,N,f,t);x.minFilter=lin?(mip?THREE.LinearMipmapLinearFilter:THREE.LinearFilter):THREE.NearestFilter;x.magFilter=lin?THREE.LinearFilter:THREE.NearestFilter;x.generateMipmaps=lin&&mip;x.anisotropy=lin?4:1;x.needsUpdate=true;return x};
   U.uHgt.value=T(h,THREE.RedFormat,THREE.FloatType,false);U.uNrm.value=T(nr,THREE.RGBAFormat,THREE.UnsignedByteType);

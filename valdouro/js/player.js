@@ -70,7 +70,8 @@ export class Player{
     if(ctl){const can=!this.act||(this.act==='atk'&&this.h.at>(this.next||9))||(this.act==='rec'&&this.actT<.15);if(can){
         if(want('dash'))this.roll();else if(want('jump')){if(!this.tired||1)return this.jump()}
         else if(want('atk')){this.charge=0;this.hold=.0001;this.attack()}else if(want('heavy')){this.heavyGo(this.energy>=20?1:.5)}
-        else if(I.h.block&&!this.act){this.go('block');this.blockT=0;this.h.set('blockWalk',.08);this.act=null;this.h.stop(.08);return}}
+        else if(I.h.block&&(!this.act||this.act==='atk')){this.go('block');this.blockT=0;this.h.set('blockWalk',.08);this.act=null;this.h.stop(.08);return}}
+      else if(this.act==='atk'&&I.h.block&&this.clip?.hit&&(this.h.at<this.clip.hit[0]||this.h.at>this.clip.hit[1])){this.go('block');this.blockT=0;this.h.set('blockWalk',.08);this.act=null;this.charge=0;this.h.stop(.08);return}
       else if(this.act==='atk'&&this.buf==='dash'&&this.h.at>(this.clip.hit?.[1]||0)){want('dash');this.act=null;this.roll()}
       // segurar o botão carrega o golpe da fênix
       if(I.h.atk){this.hold+=dt;if(this.hold>.34&&(!this.act||this.act==='atk'&&this.h.at>(this.next||0)*.9)&&!(this.charge>0)){this.charge=.001;this.act='charge';this.actT=99;this.h.play('charge',{hold:true,fade:.12});G.au.sfx('charge')}}else{if(this.charge>0&&this.act==='charge'){this.act=null;this.heavyGo(this.charge)}this.charge=0;this.hold=0}}

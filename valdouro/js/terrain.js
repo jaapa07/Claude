@@ -22,7 +22,7 @@ export class Terrain{
  float rd=smoothstep(.18,.62,s1.r+(na.b-.5)*.5+(nb.r-.5)*.3);vec3 dr=mix(sr(.60,.46,.31),sr(.76,.62,.43),na.b);dr=mix(dr,sr(.50,.38,.27),smoothstep(.55,.8,na.g)*.5);c=mix(c,dr,rd*.92);
  float sd=1.-smoothstep(1.3,3.1,vWP.y+(nb.r-.5)*2.4);vec3 sa=mix(sr(.86,.77,.56),sr(.95,.88,.70),na.r);sa=mix(sa,sr(.66,.57,.42),1.-smoothstep(-.5,.7,vWP.y));c=mix(c,sa,sd);
  c=mix(c,rk,gRock);
- float sn=smoothstep(.35,.62,s1.b+(nb.b-.5)*.35+(r2.r-.5)*.25);sn*=smoothstep(.50,.70,sl+.02);gSnow=sn;c=mix(c,mix(sr(.86,.91,.98),sr(.97,.98,1.),na.r),sn);
+ float sn=smoothstep(.35,.62,s1.b+(nb.b-.5)*.35+(r2.r-.5)*.25);sn*=smoothstep(.50,.70,sl+.02);gSnow=sn;c=mix(c,mix(sr(.70,.79,.91),sr(.86,.90,.96),na.r*.7+nb.r*.5)*(.90+.16*r1.b),sn);
  c*=mix(vec3(.42,.46,.58),vec3(1.),smoothstep(.12,.66,gNr.a));c*=1.-.26*s2.b*(1.-gRock)*smoothstep(70.,160.,dist);
  if(vWP.y<0.)c*=mix(vec3(1.),vec3(.35,.72,.75),clamp(-vWP.y*.35,0.,1.));
  float ca=texture2D(uNoise,vWP.xz*.09+uTime*.012).g*texture2D(uNoise,vWP.xz*.07-uTime*.016).g;c+=vec3(.5,.9,.9)*smoothstep(.12,.34,ca)*.35*smoothstep(-.1,-.7,vWP.y)*smoothstep(-6.,-1.5,vWP.y);

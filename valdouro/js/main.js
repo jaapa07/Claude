@@ -13,14 +13,14 @@ G.quality=()=>{const w=CFG.q==='low'?0:CFG.q==='mid'?1:CFG.q==='high'?2:lv;setLe
 function setLevel(n){lv=n;const L=LV[n];if(gr){for(const o of gr.m){o.removeFromParent();o.geometry.dispose();o.material.dispose()}}gr=new Grass(G.scene,{grass:L.g[0],gsp:L.g[1],far:L.g[2],fsp:L.g[3],lav:L.g[4],flw:L.g[5]});if(fl){Object.assign(fl.q,L.fl);fl.last.set(1e9,0,0)}sky.range=L.sr;if(sky.sun.shadow.mapSize.x!==L.sh){sky.sun.shadow.mapSize.set(L.sh,L.sh);sky.sun.shadow.map?.dispose();sky.sun.shadow.map=null}wat.on=L.rf>0;resize()}
 function resize(){const w=innerWidth,h=innerHeight,L=LV[lv];const base=Math.min(devicePixelRatio||1,L.px*(G.touch?1.15:1.1));const cap=Math.sqrt((lv===2?3.1e6:lv===1?1.75e6:.95e6)/(w*h));G.pr=Math.min(base,cap)*res;G.vh=h;R.setPixelRatio(1);R.setSize(Math.round(w*G.pr),Math.round(h*G.pr),false);post.size(w*G.pr,h*G.pr,L.aa);if(L.rf)wat.rt.setSize(Math.max(2,w*L.rf*.6|0),Math.max(2,h*L.rf*.6|0));cam.aspect=w/h;cam.updateProjectionMatrix()}
 async function boot(){
-  const bar=$('#carga i'),tot=6.9e6;let got=0;const on=n=>{got+=n;bar.style.width=Math.min(92,got/tot*92)+'%'};const say=t=>$('#carga small').textContent=t;const nap=()=>new Promise(r=>setTimeout(r,16));
+  const bar=$('#carga i'),tot=6.35e6;let got=0;const on=n=>{got+=n;bar.style.width=Math.min(92,got/tot*92)+'%'};const say=t=>$('#carga small').textContent=t;const nap=()=>new Promise(r=>setTimeout(r,16));
   try{R=new THREE.WebGLRenderer({canvas:$('#tela'),antialias:false,powerPreference:'high-performance',stencil:false})}catch{throw new Error('este navegador não abriu o WebGL')}
   if(!R.capabilities.isWebGL2)throw new Error('este navegador não tem WebGL 2');
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.info.autoReset=false;
   await Promise.all([loadWorld(on),loadProps(on),(envTex(R),loadHero(on)),loadLife(on),document.fonts?.load('500 40px "Grenze Gotisch"').catch(()=>{})]);
   say('Erguendo o castelo');bar.style.width='94%';await nap();
   const sc=G.scene=new THREE.Scene();cam=G.cam=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.12,3200);cam.layers.enable(1);sky=G.sky=new Sky(sc);ter=new Terrain(sc);wat=new Water(sc,sky);post=new Post(R);
-  const auto=G.touch?(Math.min(screen.width,screen.height)*devicePixelRatio>1000&&(navigator.deviceMemory||4)>=6?1:0):(navigator.hardwareConcurrency||4)>=8?2:1;lv=auto;
+  const auto=G.touch?(Math.min(screen.width,screen.height)*devicePixelRatio>1000&&(navigator.deviceMemory||(/iPhone|iPad|Macintosh/.test(navigator.userAgent)?6:4))>=6?1:0):(navigator.hardwareConcurrency||4)>=8?2:1;lv=auto;
   fl=new Flora(sc,{...LV[lv].fl});await nap();await buildAll(sc,fl);fl.build();say('Acordando os moradores');bar.style.width='97%';await nap();
   load();G.fx=new FX(sc,R);G.fx.gh=(x,z,y)=>ground(x,z,y,1);G.inp=new Input($('#tela'));G.inp.touchUI($('#toque'));G.camR=new Cam(cam);G.pl=new Player(sc);G.q=new Quest();G.q.build();ui.paintMap();
   G.quality();addEventListener('resize',resize);addEventListener('orientationchange',()=>setTimeout(resize,250));
