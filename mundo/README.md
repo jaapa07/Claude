@@ -39,17 +39,23 @@ Depois abra `http://localhost:8000`. Precisa de WebGL 2.
 | G | chamar a Rapadura |
 | Q | Caramelo fareja |
 | C | soltar da parede ou da pipa, guardar a vara ou a câmera |
-| M, Esc, H | mapa, menu, esconder a tela |
+| M, Esc, H | mapa, pausa, esconder a tela |
 
-Também aceita toque e controle.
+Também aceita toque e controle; a lista completa está em Pausa, Controles. Em Ajustes dá para mudar o tamanho da letra, o contraste, o balanço da câmera e os botões de toque.
 
 ## Onde mexer
 
 | Arquivo | O que tem |
 | --- | --- |
 | `js/campanha.js` | os oito capítulos: objetivos, falas e o que muda no mundo em cada passo |
-| `js/jogo.js` | ilha livre, falas, desafios, pedidos, salvamento |
-| `js/atividades.js` | pesca, câmera, tesouros, vendinha, provas de pipa, álbum |
+| `js/cenas.js`, `js/planos.js` | cenas de cinema: planos de câmera, poses, abertura, reencontro e festa |
+| `js/jogo.js` | o que acontece a cada passo, desafios, salvamento |
+| `js/conversas.js`, `js/objetivos.js` | falas fora da campanha e câmera de conversa; objetivo do momento, rumo e pedidos |
+| `js/guia.js`, `js/resumo.js` | lições na hora certa, nome das regiões, cartão "Até aqui" |
+| `js/atividades.js`, `js/album.js`, `js/loja.js`, `js/dados.js` | pesca, câmera, tesouros e provas; álbum; vendinha; as listas de tudo isso |
+| `js/ui.js`, `js/ui-*.js`, `css/` | a interface: tela de jogo (`hud`), falas, mapa, diário |
+| `js/menus.js`, `js/foco.js`, `js/entrada.js`, `js/toque.js` | título, pausa e ajustes; menus por teclado e controle; entrada e gestos |
+| `js/icones.js`, `js/desenhos.js`, `js/silhuetas.js`, `js/mapa-pintura.js`, `js/retratos.js` | ícones, desenhos dos livros, mapa ilustrado e o rosto de cada personagem |
 | `js/jangada.js`, `js/montaria.js` | jangada e capivara |
 | `js/vida.js`, `js/fauna.js` | movimento da vila e bichos |
 | `js/lugares.js`, `js/gera.js` | regiões, lugares, estradas, relevo, vegetação (sempre a mesma ilha) |
@@ -60,6 +66,7 @@ Também aceita toque e controle.
 | `js/gente.js` | a animação de quem anda sobre duas pernas, o elenco e o Caramelo |
 | `js/bichos.js`, `js/moradores/` | carrega e monta os 14 moradores animais |
 | `js/mat.js`, `js/ceu.js`, `js/clima.js`, `js/agua.js`, `js/pos.js` | luz, céu, tempo, água e acabamento da imagem |
+| `js/luzes.js`, `js/frente.js`, `js/neve.js` | lampiões, a frente de vento de cada cata-vento e a neve do Pico |
 | `js/som.js` | música e efeitos, gerados na hora |
 
 `js/cavaleiro-malha.js` é gerado: é o modelo `knight_warrior_3d_model.glb` limpo, com ossos e pesos calculados à parte, porque o original veio parado e em uma peça só.
