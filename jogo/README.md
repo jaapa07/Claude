@@ -45,7 +45,9 @@ Abra `http://localhost:8000` nesta pasta. Não há etapa de build.
 | `js/feras.js`, `js/feras-folha.js` | Criaturas ilustradas: poses e folha de arte (`MONS` e `BANDOS`, em `data.js`, dizem nome, força e onde aparecem) |
 | `js/menus.js` | Abas do menu, loja e forja, missões, caçadas (`CACAS`) e tela de vitória |
 | `js/main.js` | Laço principal, entrada, menus, diálogo, salvamento |
-| `js/audio.js` | Música e efeitos |
+| `js/audio.js` | Som: mesa com limitador, agenda da música, efeitos, vozes, passos e som de cada lugar |
+| `js/partituras.js` | Músicas e toques curtos em texto, e qual tema toca em cada chefe (`LUTAS`) e cena (`CENAS_M`) |
+| `js/timbres.js` | Instrumentos, percussão e efeitos, calculados uma vez e tocados como amostras |
 
 ## História
 

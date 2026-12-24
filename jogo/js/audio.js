@@ -70,7 +70,7 @@ export function monta(ac, para = ac.destination) {
   const G = (v, d) => { const g = ac.createGain(); g.gain.value = v; if (d) g.connect(d); return g; }, teto = ac.createWaveShaper(), comp = ac.createDynamicsCompressor();
   { const c = new Float32Array(2049); for (let i = 0; i < 2049; i++) { const x = i / 1024 - 1, a = Math.abs(x); c[i] = Math.sign(x) * (a < .72 ? a : .72 + .24 * Math.tanh((a - .72) / .24)); } teto.curve = c; }
   comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 8; comp.attack.value = .003; comp.release.value = .18; comp.connect(teto); teto.connect(para);
-  const geral = G(1, comp), musica = G(1, geral), efeitos = G(1, geral), lugar = G(1, geral), volta = G(.9, geral), sala = ac.createConvolver(); { const E = eco(ac.sampleRate), b = ac.createBuffer(2, E[0].length, ac.sampleRate); E.forEach((c, i) => b.getChannelData(i).set(c)); sala.normalize = true; sala.buffer = b; } sala.connect(volta);
+  const geral = G(1, comp), musica = G(1, geral), efeitos = G(1, geral), lugar = G(1.8, geral), volta = G(.9, geral), sala = ac.createConvolver(); { const E = eco(ac.sampleRate), b = ac.createBuffer(2, E[0].length, ac.sampleRate); E.forEach((c, i) => b.getChannelData(i).set(c)); sala.normalize = true; sala.buffer = b; } sala.connect(volta);
   const eM = G(1, sala), eF = G(.3, sala), V = { geral, musica, efeitos, lugar, volta, vivas: [], T: null };
   const lado = (p, d) => { if (!p || !ac.createStereoPanner) return d; const n = ac.createStereoPanner(); n.pan.value = p; n.connect(d); return n; };
   /** uma nota ou batida; devolve quando termina */
@@ -119,8 +119,8 @@ export function monta(ac, para = ac.destination) {
     for (const [n, k] of Object.entries(A)) { if (n === 'soltos') continue; const gente = n === 'gente', o = ac.createBufferSource(), q = ac.createBiquadFilter(), g = G(0, lugar); o.buffer = guarda(ac, gente ? '*gente' : '*chiado', () => gente ? murmurio() : { c: chiado() }).buf; o.loop = true; q.type = n === 'vento' ? 'bandpass' : 'lowpass'; q.frequency.value = { vento: 420, mar: 500, fogo: 260, gente: 760 }[n]; q.Q.value = n === 'vento' ? 1.1 : .5; o.connect(q); q.connect(g); o.start(t, Math.random() * 2); L.fios.push({ n, k: k * forca, o, q, g, em: t }); }
   };
   V.sopra = (ate, agora = ac.currentTime) => {
-    if (!L) return; for (const c of L.fios) while (c.em < ate) { const t = Math.max(c.em, agora), r = Math.random; if (c.n === 'mar') { const d = 5 + r() * 3; c.g.gain.setTargetAtTime(c.k * (.075 + r() * .035), t, .8); c.q.frequency.setTargetAtTime(900 + r() * 500, t, .9); c.g.gain.setTargetAtTime(c.k * .02, t + 2, 1.3); c.q.frequency.setTargetAtTime(330, t + 2, 1.2); c.em = t + d; } else if (c.n === 'vento') { c.g.gain.setTargetAtTime(c.k * (.03 + r() * r() * .11), t, 1); c.q.frequency.setTargetAtTime(260 + r() * 620, t, 1.3); c.em = t + 1.2 + r() * 1.6; } else { c.g.gain.setTargetAtTime(c.k * (c.n === 'fogo' ? .1 + r() * .05 : .05 + r() * .035), t, .7); c.em = t + 1 + r(); } }
-    for (const s of L.soltos) if (s.em < ate) { V.efeito(s.n, { v: s.v * L.forca * (.5 + Math.random() * .5), r: .86 + Math.random() * .3, p: Math.random() * 1.6 - .8, t: Math.max(s.em, agora) }); s.em += s.s * (.4 + Math.random() * 1.2); }
+    if (!L) return; for (const c of L.fios) while (c.em < ate) { const t = Math.max(c.em, agora), r = Math.random; if (c.n === 'mar') { const d = 5 + r() * 3; c.g.gain.setTargetAtTime(c.k * (.075 + r() * .035), t, .8); c.q.frequency.setTargetAtTime(900 + r() * 500, t, .9); c.g.gain.setTargetAtTime(c.k * .02, t + 2, 1.3); c.q.frequency.setTargetAtTime(330, t + 2, 1.2); c.em = t + d; } else if (c.n === 'vento') { c.g.gain.setTargetAtTime(c.k * (.05 + r() * r() * .14), t, 1); c.q.frequency.setTargetAtTime(260 + r() * 620, t, 1.3); c.em = t + 1.2 + r() * 1.6; } else { c.g.gain.setTargetAtTime(c.k * (c.n === 'fogo' ? .1 + r() * .05 : .05 + r() * .035), t, .7); c.em = t + 1 + r(); } }
+    for (const s of L.soltos) if (s.em < ate) { V.efeito(s.n, { v: s.v * L.forca * (.8 + Math.random() * .6), r: .86 + Math.random() * .3, p: Math.random() * 1.6 - .8, t: Math.max(s.em, agora) }); s.em += s.s * (.4 + Math.random() * 1.2); }
   };
   return V;
 }
@@ -138,15 +138,16 @@ export function start() {
 const depois = (f, ms) => setTimeout(() => { try { f(); } catch (e) { console.error(e); } }, ms);
 if (typeof window !== 'undefined') {
   // o iPhone para o som quando o jogo sai da tela ou toca o telefone; o próximo toque traz de volta
-  for (const e of ['pointerup', 'touchend', 'keydown', 'click']) addEventListener(e, () => { if (!ac || ac.state !== 'running') start(); }, { capture: true, passive: true });
+  for (const e of ['pointerup', 'touchend', 'keydown', 'click']) addEventListener(e, () => { if (!ac || ac.state !== 'running') start(); else if (parado > 20) { /* diz que toca, mas o relógio travou */ parado = 0; ac.suspend().then(() => ac.resume()).catch(() => { }); } }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend?.(); else ac.resume()?.catch?.(() => { }); });
 }
 export function mute(v) { muted = v; try { localStorage.setItem('mare-som', v ? '0' : '1'); } catch { } if (V) V.geral.gain.setTargetAtTime(v ? 0 : 1, ac.currentTime, .03); }
-function tick() { if (!ac || muted || ac.state !== 'running' || document.hidden) return; const t = ac.currentTime; V.passo(Math.max(t + .32, ate), t); V.sopra(t + .3, t); }
+let relogio = 0, parado = 0;
+function tick() { if (!ac || muted || ac.state !== 'running' || document.hidden) return; const t = ac.currentTime; parado = t === relogio ? parado + 1 : 0; relogio = t; V.passo(Math.max(t + .32, ate), t); V.sopra(t + .3, t); }
 /** o jogo vai travar um instante (trocar de mapa): deixa a música escrita mais para a frente */
 export function folga(s = 2.5) { if (!ac || ac.state !== 'running') return; ate = ac.currentTime + s; tick(); }
 const agora = () => deCena || cur;
-function troca(n) { const a = V?.T?.M.nome; if (!V || n === onde.toca) return; if (a && !LUTA.has(a)) onde[a] = [V.ponto(), ac.currentTime]; const g = onde[n]; onde.toca = n; const luta = LUTA.has(n) || n === 'vitoria'; V.toca(n, { some: luta ? .16 : .9, de: !luta && g && ac.currentTime - g[1] < 240 && !['vitoria', 'derrota', 'tensao'].includes(n) ? g[0] : 0 }); ate = 0; V.lugar.gain.setTargetAtTime(luta ? .3 : 1, ac.currentTime, .4); }
+function troca(n) { const a = V?.T?.M.nome; if (!V || n === onde.toca) return; if (a && !LUTA.has(a)) onde[a] = [V.ponto(), ac.currentTime]; const g = onde[n]; onde.toca = n; const luta = LUTA.has(n) || n === 'vitoria'; V.toca(n, { some: luta ? .16 : .9, de: !luta && g && ac.currentTime - g[1] < 240 && !['vitoria', 'derrota', 'tensao'].includes(n) ? g[0] : 0 }); ate = 0; V.lugar.gain.setTargetAtTime(luta ? .5 : 1.8, ac.currentTime, .4); }
 /** música do lugar ou da luta; null é a tela de título */
 export function play(n) { cur = n === null ? 'titulo' : n; clearTimeout(some); if (LUTA.has(cur) || cur === 'vitoria' || cur === 'titulo') deCena = null; troca(agora()); }
 /** música de uma cena (pelo nome dela); sem nome, a cena acabou e volta a de antes */
@@ -172,7 +173,7 @@ const VOZ = { teo: 168, iara: 268, sigrun: 226, anubis: 98, bere: 192, zito: 142
 const vozDe = w => VOZ[w] || (PESSOAS[w] ? (VOZ[w] = (VOZ[PESSOAS[w].base] || 170) * (.9 + (PESSOAS[w].h % 90) / 400) / (PESSOAS[w].k || 1) ** .5) : 170), VOGAL = { a: 'a', á: 'a', â: 'a', ã: 'a', à: 'a', e: 'e', é: 'e', ê: 'e', i: 'i', í: 'i', o: 'o', ó: 'o', ô: 'o', õ: 'o', u: 'u', ú: 'u' };
 export function fala(quem, texto = '', i = 0, humor) {
   if (!ac || muted || ac.state !== 'running') return; const t = ac.currentTime; if (t - (ultimo.fala || 0) < .078) return; let k = null; for (let j = i; j < i + 4 && !k; j++) k = VOGAL[texto[j]?.toLowerCase()]; if (!k) return; ultimo.fala = t; if (quem === 'aviso' || !quem) return V.bate('*tic', PERC.relogio.f, t, .05, V.efeitos);
-  const f = vozDe(quem) * ({ feliz: 1.07, susto: 1.14, triste: .92, bravo: .96 }[humor] || 1) * (1 + Math.sin(i * .37) * .06 + (texto.slice(i, i + 12).includes('?') ? .09 : 0)), z = [75, 110, 160, 230, 320].reduce((a, b) => Math.abs(Math.log(b / f)) < Math.abs(Math.log(a / f)) ? b : a), v = humor === 'bravo' ? .1 : humor === 'triste' ? .066 : .08; V.bate(`*v${k}${z}`, () => silaba(k, z), t, v, V.efeitos, f / z); if (BICHO.has(quem)) V.bate(`*v${k}75`, () => silaba(k, 75), t + .012, v * .8, V.efeitos, f / 75 * .505);
+  const f = vozDe(quem) * ({ feliz: 1.07, susto: 1.14, triste: .92, bravo: .96 }[humor] || 1) * (1 + Math.sin(i * .37) * .06 + (texto.slice(i, i + 12).includes('?') ? .09 : 0)), z = [75, 110, 160, 230, 320].reduce((a, b) => Math.abs(Math.log(b / f)) < Math.abs(Math.log(a / f)) ? b : a), v = humor === 'bravo' ? .14 : humor === 'triste' ? .095 : .115; V.bate(`*v${k}${z}`, () => silaba(k, z), t, v, V.efeitos, f / z); if (BICHO.has(quem)) V.bate(`*v${k}75`, () => silaba(k, 75), t + .012, v * .8, V.efeitos, f / 75 * .505);
 }
 // ----- passos -----
 let pe = 0;
@@ -183,7 +184,7 @@ export function anda(h, F) { if (!ac || !h.moving) { pe = -1; return; } const k 
 let lugar0 = null;
 /** o que se ouve em cada lugar: camadas contínuas (0 a 1) e sons soltos [nome, intervalo em segundos, volume] */
 export function ouve(d) {
-  const b = d.biome, a = d.air, v = d.vida || {}, S = [], A = { soltos: S }; if (d.world) { A.vento = d.name === 'Midgard' ? .8 : .45; if (d.vidro) S.push(['tinido', 4], ['gaivota', 16, .7]); else if (d.name === 'Kemet') S.push(['passaro2', 17, .6]); else S.push(['passaro1', 7], ['passaro3', 11], ['passaro2', 13]); if (d.name === 'Midgard') S.push(['uivo', 60, .07]); return A; }
+  const b = d.biome, a = d.air, v = d.vida || {}, S = [], A = { soltos: S }; if (d.world) { A.vento = d.name === 'Midgard' ? .9 : .65; if (d.vidro) S.push(['tinido', 4], ['gaivota', 16, .7]); else if (d.name === 'Kemet') S.push(['passaro2', 17, .6]); else S.push(['passaro1', 7], ['passaro3', 11], ['passaro2', 13]); if (d.name === 'Midgard') S.push(['uivo', 60, .07]); return A; }
   if (d.sea || d.raiz === 'vila') A.mar = .9; if (a === 'neve') A.vento = 1; if (a === 'areia') A.vento = .6; if (v.gaiv) S.push(['gaivota', 13]); if (v.bichos && a !== 'neve' && b !== 'vidro') S.push(['passaro1', 9], ['passaro2', 12], ['passaro3', 14]); if (v.vaga) S.push(['grilo', 3]);
   if (d.estilo === 'gruta') { A.vento = .3; S.push(['gota', 2.6]); } else if (b === 'mina') { A.fogo = 1; S.push(['estalo', .9], ['gota', 9, .6], ['range', 17, .5]); }
   if (b === 'casco') { A.mar = .7; S.push(['range', 5], ['gota', 3.4], ['bolha', 8]); } if (b === 'mar') { A.mar = .4; S.push(['bolha', 4], ['gota', 5]); } if (b === 'raiz') { A.vento = .25; S.push(['gota', 4], ['grilo', 5], ['passaro2', 16, .5]); } if (b === 'hel') { A.vento = .8; S.push(['sino', 34, .05], ['gota', 11, .7]); } if (b === 'duat') { A.vento = .5; S.push(['gota', 6], ['tinido', 11, .8]); }
