@@ -1,0 +1,159 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse Ano-Novo?",
+   "key": {
+    "Ano-Novo?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: a dieta ia ter que começar hoje. E não na segunda, depois do dia primeiro.",
+   "key": {
+    "hoje.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E as promessas de fim de ano?",
+   "key": {
+    "ano?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Acabavam. E a academia ia perder doze meses de mensalidade, de quem foi só duas vezes.",
+   "key": {
+    "duas": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E pular as sete ondas?",
+   "key": {
+    "ondas?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ser só uma pessoa de branco, pulando no mar, numa terça-feira. E o salva-vidas preocupado.",
+   "key": {
+    "preocupado.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a cueca amarela, pra chamar dinheiro?",
+   "key": {
+    "dinheiro?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ficava na gaveta. Ela tenta há trinta anos. E o dinheiro nunca ligou de volta.",
+   "key": {
+    "volta.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a lentilha, coitada?",
+   "key": {
+    "lentilha,": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Só é convidada uma vez por ano. Igual àquele primo.",
+   "key": {
+    "primo.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E por que o ano acaba em dezembro?",
+   "key": {
+    "dezembro?": "yellow"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: a palavra dezembro vem do número dez. No calendário romano antigo, o ano começava em março.",
+   "key": {
+    "dez.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a gente ia parar de contar?",
+   "key": {
+    "contar?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Hoje ia ser o dia setecentos e quarenta mil. Do mesmo ano. E o boleto, ainda vencendo.",
+   "key": {
+    "mil.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E os fogos, à meia-noite?",
+   "key": {
+    "meia-noite?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Os cachorros iam mandar uma carta de agradecimento. Assinada com a pata.",
+   "key": {
+    "agradecimento.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Mas e a chance de recomeçar?",
+   "key": {
+    "recomeçar?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aí, numa noite qualquer, alguém ia olhar pro relógio, e contar: três, dois, um. Só pra poder tentar de novo.",
+   "key": {
+    "um.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a dieta?",
+   "key": {
+    "dieta?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Segunda-feira.",
+   "key": {}
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual promessa você nunca cumpre? Comenta aí! E feliz Ano-Novo!",
+   "key": {
+    "cumpre?": "pink",
+    "Ano-Novo!": "yellow"
+   }
+  }
+ ]
+}

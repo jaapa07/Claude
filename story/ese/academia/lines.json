@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse academia?",
+   "key": {
+    "academia?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém ia saber que você treina. Sem foto no espelho, o músculo nem cresce.",
+   "key": {
+    "cresce.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o dinheiro da mensalidade?",
+   "key": {
+    "mensalidade?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Esse ia sobrar. É o único lugar em que a gente paga doze meses, e vai três dias.",
+   "key": {
+    "dias.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quem senta no aparelho, só pra mexer no celular?",
+   "key": {
+    "celular?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia pro banco da praça. É confortável, e ninguém pergunta: falta quantas?",
+   "key": {
+    "quantas?": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o treino de perna?",
+   "key": {
+    "perna?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Continuava igual. Ninguém fazia antes, ninguém ia fazer depois.",
+   "key": {
+    "antes,": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E aquela música alta?",
+   "key": {
+    "alta?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia pra cozinha. Dona Lúcia levantando dois sacos de arroz, no ritmo, com grito no final.",
+   "key": {
+    "grito": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o que quer dizer ginástica?",
+   "key": {
+    "ginástica?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: vem do grego, e quer dizer treinar pelado. Era assim que eles faziam.",
+   "key": {
+    "pelado.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ainda bem que isso mudou!",
+   "key": {
+    "mudou!": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ainda bem. Imagina a fila do supino.",
+   "key": {
+    "supino.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então como a gente ia ficar forte?",
+   "key": {
+    "forte?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Do jeito antigo. Subindo a escada com todas as compras, numa viagem só.",
+   "key": {
+    "só.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o que ia fazer falta?",
+   "key": {
+    "falta?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aquele desconhecido, que te ajuda com o peso, e grita: é só você! Enquanto ele levanta tudo sozinho.",
+   "key": {
+    "sozinho.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Treina, ou só paga? Comenta aí!",
+   "key": {
+    "paga?": "pink"
+   }
+  }
+ ]
+}

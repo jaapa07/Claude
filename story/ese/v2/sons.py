@@ -15,12 +15,14 @@ X={
 'fofoca':("0:.7 Primeira@1:.35 Corta@3:.6 sumir@5:.3 você@7:.1 minutos@11:.5 guardados@13:.2 explodia@13:.7 jornalismo@15:1 janela@17:.15 maior@17:1",
  "fofoca@0+.6 thud .5|emprego@1 sting .5|carreira@1 tick .5|Corta@3 click .7|seca@3 whoosh .5|tchau@3 thud .5|quem@3 sting .4|sumir@5 whoosh .6|rápido@5 hit .5|outro@7 tick .5|você@7+.6 tick .3|Pois@9 thud .5|cinquenta@11 tick .6|maldade@11 thud .4|guardados@13 click .5|explodia@13 hit .9|frente@15 tick .5|trás@15 tick .5|jornalismo@15 hit .7|janela@17 whoosh .5|maior@17 sting .6")}
 def P(s): s=s.replace('+',' + '); return re.sub(r'\+ \.','+ 0.',s)
-for e,(b,s) in X.items():
-    B=[dict(at=0 if x.split(':')[0]=='0' else x.split(':')[0],level=float(x.split(':')[1])) for x in b.split()]
-    J=[dict(at=P(x.split()[0]),type=x.split()[1],vol=float(x.split()[2])) for x in s.split('|')]
-    json.dump(dict(mixkit=False,music=dict(level=-15),bed=B,sfx=J),open(f'{A}/{e}/sfx.json','w'),ensure_ascii=False,indent=1)
-    L=[l['text'].split() for l in json.load(open(f'{A}/{e}/lines.json'))['lines']]; n=lambda w:re.sub(r'[^\w-]','',w).lower()
-    for q in B+J:
-        if q['at']==0: continue
-        w,i=q['at'].split(' ')[0].split('@')
-        if n(w) not in map(n,L[int(i)]): print('MISSING',e,q['at'])
+def faz(X):
+    for e,(b,s) in X.items():
+        B=[dict(at=0 if x.split(':')[0]=='0' else x.split(':')[0],level=float(x.split(':')[1])) for x in b.split()]
+        J=[dict(at=P(x.split()[0]),type=x.split()[1],vol=float(x.split()[2])) for x in s.split('|')]
+        json.dump(dict(mixkit=False,music=dict(level=-15),bed=B,sfx=J),open(f'{A}/{e}/sfx.json','w'),ensure_ascii=False,indent=1)
+        L=[l['text'].split() for l in json.load(open(f'{A}/{e}/lines.json'))['lines']]; n=lambda w:re.sub(r'[^\w-]','',w).lower()
+        for q in B+J:
+            if q['at']==0: continue
+            w,i=q['at'].split(' ')[0].split('@')
+            if n(w) not in map(n,L[int(i)]): print('MISSING',e,q['at'])
+if __name__=='__main__': faz(X)

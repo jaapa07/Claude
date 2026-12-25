@@ -1,0 +1,149 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.4
+  },
+  {
+   "at": "sobrar@3",
+   "level": 0.6
+  },
+  {
+   "at": "banco@5",
+   "level": 0.4
+  },
+  {
+   "at": "antes@7",
+   "level": 0.2
+  },
+  {
+   "at": "cozinha@9",
+   "level": 0.9
+  },
+  {
+   "at": "grego@11",
+   "level": 0.5
+  },
+  {
+   "at": "fila@13",
+   "level": 0.2
+  },
+  {
+   "at": "escada@15",
+   "level": 0.8
+  },
+  {
+   "at": "desconhecido@17",
+   "level": 0.5
+  },
+  {
+   "at": "grita@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "academia@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "foto@1",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "cresce@1",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "sobrar@3",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "três@3",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "banco@5",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "quantas@5",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "igual@7",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "depois@7",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "sacos@9",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "grito@9",
+   "type": "hit",
+   "vol": 0.8
+  },
+  {
+   "at": "grego@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "pelado@11",
+   "type": "sting",
+   "vol": 0.7
+  },
+  {
+   "at": "fila@13",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "compras@15",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "viagem@15",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "desconhecido@17",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "você@17",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "sozinho@17",
+   "type": "thud",
+   "vol": 0.6
+  }
+ ]
+}

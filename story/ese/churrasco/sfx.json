@@ -1,0 +1,159 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.8
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.4
+  },
+  {
+   "at": "Nunca@3",
+   "level": 0.2
+  },
+  {
+   "at": "trono@5",
+   "level": 0.6
+  },
+  {
+   "at": "descoberto@7",
+   "level": 0.5
+  },
+  {
+   "at": "pão@9",
+   "level": 0.4
+  },
+  {
+   "at": "cérebro@11",
+   "level": 0.5
+  },
+  {
+   "at": "violão@13",
+   "level": 1.0
+  },
+  {
+   "at": "greve@15",
+   "level": 0.4
+  },
+  {
+   "at": "quatro@17",
+   "level": 0.4
+  },
+  {
+   "at": "coisa@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "churrasco@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "meio-dia@1",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "saindo@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "Nunca@3",
+   "type": "hit",
+   "vol": 0.7
+  },
+  {
+   "at": "quatro@3",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "trono@5",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "bombeiro@5",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "descoberto@7",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "sacos@7",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "Nenhuma@7",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "pão@9",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "ninguém@9",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "cozinhar@11",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "cérebro@11",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "terceira@13",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "violão@13",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "greve@15",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "salário@15",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "tijolos@17",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "vizinho@17",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "rápida@17",
+   "type": "hit",
+   "vol": 0.6
+  }
+ ]
+}

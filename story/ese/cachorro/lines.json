@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse cachorro?",
+   "key": {
+    "cachorro?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém ia fazer festa quando você chega em casa. E olha que você só foi até o portão.",
+   "key": {
+    "festa": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o carteiro, ia ser feliz?",
+   "key": {
+    "feliz?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia trabalhar tranquilo. E com um vazio no peito. Aquilo era o único exercício dele.",
+   "key": {
+    "exercício": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o barulho de madrugada?",
+   "key": {
+    "madrugada?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Você ia ter que levantar, e olhar. Hoje ele late, a gente grita: não é nada! E volta a dormir.",
+   "key": {
+    "nada!": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quando cai comida no chão?",
+   "key": {
+    "chão?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia ficar no chão. Hoje, ela nem chega a encostar.",
+   "key": {
+    "encostar.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E com quem a gente ia falar com voz de bebê?",
+   "key": {
+    "bebê?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Com o gerente do banco. Quem é o gerente mais lindo? Quem é?",
+   "key": {
+    "lindo?": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E há quanto tempo ele anda com a gente?",
+   "key": {
+    "gente?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: há pelo menos quinze mil anos. Foi o primeiro animal que virou nosso amigo.",
+   "key": {
+    "anos.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o gato, ia assumir o cargo?",
+   "key": {
+    "cargo?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Assumia de manhã. E pedia demissão antes do almoço.",
+   "key": {
+    "almoço.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então a casa ia ficar mais limpa?",
+   "key": {
+    "limpa?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sem pelo, sem lama, sem chinelo comido. E sem ninguém te esperando na porta.",
+   "key": {
+    "porta.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Ai, não. E agora?",
+   "key": {
+    "agora?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Agora um lobo ia chegar perto da fogueira, de mansinho. E alguém ia dizer: quem é o lobinho mais lindo?",
+   "key": {
+    "lindo?": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual é o nome do seu cachorro? Comenta aí!",
+   "key": {
+    "cachorro?": "pink"
+   }
+  }
+ ]
+}

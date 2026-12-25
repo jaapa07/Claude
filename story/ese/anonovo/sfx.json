@@ -1,0 +1,158 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.8
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "academia@3",
+   "level": 0.5
+  },
+  {
+   "at": "terça-feira@5",
+   "level": 0.35
+  },
+  {
+   "at": "Trinta@7",
+   "level": 0.2
+  },
+  {
+   "at": "Igual@9",
+   "level": 0.5
+  },
+  {
+   "at": "dezembro@11",
+   "level": 0.4
+  },
+  {
+   "at": "mil@13",
+   "level": 0.2
+  },
+  {
+   "at": "carta@15",
+   "level": 0.6
+  },
+  {
+   "at": "três@17",
+   "level": 0.5
+  },
+  {
+   "at": "Só@17",
+   "level": 1.0
+  },
+  {
+   "at": "Segunda-feira@19",
+   "level": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": "Ano-Novo@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "hoje@1",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "segunda@1",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "duas@3",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "terça-feira@5",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "salva-vidas@5",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "gaveta@7",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "dinheiro@7",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "Igual@9",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "dez@11",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "março@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "mil@13",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "boleto@13",
+   "type": "thud",
+   "vol": 0.8
+  },
+  {
+   "at": "carta@15",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "pata@15",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "três@17",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "dois@17",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "um@17",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "Só@17",
+   "type": "hit",
+   "vol": 0.8
+  },
+  {
+   "at": "Segunda-feira@19",
+   "type": "thud",
+   "vol": 0.7
+  }
+ ]
+}

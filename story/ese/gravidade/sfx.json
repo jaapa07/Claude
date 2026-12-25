@@ -1,0 +1,177 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.4
+  },
+  {
+   "at": "teto@1",
+   "level": 0.6
+  },
+  {
+   "at": "zero@3",
+   "level": 0.9
+  },
+  {
+   "at": "caçar@5",
+   "level": 0.6
+  },
+  {
+   "at": "Saturno@7",
+   "level": 0.8
+  },
+  {
+   "at": "gato@8",
+   "level": 0.4
+  },
+  {
+   "at": "não@9",
+   "level": 0.1
+  },
+  {
+   "at": "astronauta@11",
+   "level": 0.5
+  },
+  {
+   "at": "teto@13",
+   "level": 0.4
+  },
+  {
+   "at": "Lindo@15",
+   "level": 0.6
+  },
+  {
+   "at": "espirrar@15",
+   "level": 0.2
+  },
+  {
+   "at": "abraço@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "gravidade@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "manteiga@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "teto@1",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "zero@3",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "segunda-feira@3",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "caçar@5",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "canudo@5",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "sala@5",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "chute@7",
+   "type": "hit",
+   "vol": 0.7
+  },
+  {
+   "at": "Saturno@7",
+   "type": "whoosh",
+   "vol": 0.7
+  },
+  {
+   "at": "quarenta@7",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "empurra@9",
+   "type": "tick",
+   "vol": 0.6
+  },
+  {
+   "at": "não@9",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "perdido@9",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "cresce@11",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "centímetros@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "volta@11",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "teto@13",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "flutuando@15",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "espirrar@15",
+   "type": "hit",
+   "vol": 0.8
+  },
+  {
+   "at": "Lua@17",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "mar@17",
+   "type": "whoosh",
+   "vol": 0.4
+  },
+  {
+   "at": "abraço@17",
+   "type": "hit",
+   "vol": 0.5
+  }
+ ]
+}

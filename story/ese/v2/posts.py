@@ -14,9 +14,10 @@ D={
  b=['🛗 Lotação máxima do elevador: UMA pessoa.','🚌 Ônibus às 18h: todo mundo com a cabeça pra fora, igual cachorro.','💘 Primeiro encontro: ao ar livre, contra o vento, a três metros.','💡 A resposta perfeita pra briga só aparece no chuveiro. Três dias depois.','🎤 E o Brasil perdia milhões de cantores.','🌿 O nosso costume de tanto banho vem muito dos povos indígenas. É sério!'],x='Ia durar até a primeira chuva. 🌧️',p='Você canta no chuveiro?',a='🟢 DOU SHOW 🎤',c='🔴 SÓ PENSO NA VIDA 🤔',m='Marca quem demora uma hora no banho 👇',f=['Pesquisas de consumo põem o brasileiro entre os povos que mais tomam banho no mundo (cerca de 12 a 14 por semana, conforme a pesquisa).','Cronistas do século XVI registraram, com espanto, os banhos diários dos povos indígenas; historiadores apontam essa influência no costume brasileiro, junto com o clima.']),
 'fofoca':dict(ep=23,n='fofoca',yt='E se não existisse FOFOCA? A vizinha da janela ficava desempregada 😂 #shorts',d='Dona Neide da janela: trinta anos de carreira, sem uma falta. 🪟\nE se você não conhece o outro grupo… a pessoa é você. 😬',q='Sabe de alguma?',tags='e se, fofoca, vizinha, dona neide, grupo de whatsapp, salão de beleza, humor, comédia, shorts',fix='Conta uma fofoca SEM dizer o nome 🤫👇',tt='Todo grupo tem outro grupo igual, só que sem uma pessoa. Se você não conhece esse outro… 😬😂 Sabe de alguma? 👇',h='#esese #fofoca #vizinha #grupo #humor',
  b=['🪟 A dona Neide da janela perdia o emprego. Trinta anos, sem uma falta.','💇 Salão: corta, seca, tchau. Dez minutos.','🤫 “Não conta pra ninguém”: a frase que mais espalha notícia no mundo.','📱 Todo grupo tem outro igual, só que sem uma pessoa. Se você não conhece esse outro… é você.','🔬 Um estudo mediu uns 50 minutos de fofoca por dia. E a maior parte nem é maldade.'],x='Pela frente é conversa. Por trás é fofoca. Se é a dona Neide, é jornalismo. 🎙️',p='Você…',a='🟢 CONTO TUDO 📢',c='🔴 SOU UM TÚMULO 🤐',m='Marca a dona Neide do seu grupo 👇',f=['Estudo da Universidade da Califórnia em Riverside (Robbins e Karan, 2019): em média 52 minutos por dia falando de quem não está presente; cerca de três quartos disso era neutro.','A dona Neide é inventada.'])}
-for e,d in D.items():
-    g='A' if 0 else ''
-    open(f'{A}/{e}/post.md','w').write(f"""# Post: E SE… EP {d['ep']} · E se não existisse {d['n']}?
+def faz(D):
+    for e,d in D.items():
+        g='A' if 0 else ''
+        open(f'{A}/{e}/post.md','w').write(f"""# Post: E SE… EP {d['ep']} · E se não existisse {d['n']}?
 Vídeo: `{e}.mp4` (vertical 9:16) · Capa: `cover.jpg`
 
 ## YouTube Shorts
@@ -58,3 +59,4 @@ E SE NÃO EXISTISSE {d['n'].upper()}?
 ## Nota de fato (para responder comentários)
 {chr(10).join('- '+x for x in d['f'])}
 """)
+if __name__=='__main__': faz(D)

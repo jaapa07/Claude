@@ -1,0 +1,168 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "portão@1",
+   "level": 0.5
+  },
+  {
+   "at": "vazio@3",
+   "level": 0.15
+  },
+  {
+   "at": "Hoje@5",
+   "level": 0.5
+  },
+  {
+   "at": "Hoje@7",
+   "level": 0.6
+  },
+  {
+   "at": "lindo@9",
+   "level": 0.8
+  },
+  {
+   "at": "quinze@11",
+   "level": 0.5
+  },
+  {
+   "at": "demissão@13",
+   "level": 0.4
+  },
+  {
+   "at": "ninguém@15",
+   "level": 0.1
+  },
+  {
+   "at": "lobo@17",
+   "level": 0.35
+  },
+  {
+   "at": "lobinho@17",
+   "level": 1.0
+  }
+ ],
+ "sfx": [
+  {
+   "at": "cachorro@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "festa@1",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "portão@1",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "tranquilo@3",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "exercício@3",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "levantar@5",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "gente@5",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "volta@5",
+   "type": "thud",
+   "vol": 0.4
+  },
+  {
+   "at": "ficar@7",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "encostar@7",
+   "type": "whoosh",
+   "vol": 0.7
+  },
+  {
+   "at": "gerente@9",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "lindo@9",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "quinze@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "amigo@11",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "manhã@13",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "demissão@13",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "pelo@15",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "lama@15",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "chinelo@15",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "ninguém@15",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "lobo@17",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "lobinho@17",
+   "type": "hit",
+   "vol": 0.6
+  }
+ ]
+}

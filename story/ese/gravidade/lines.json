@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse gravidade?",
+   "key": {
+    "gravidade?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: o pão nunca mais ia cair com a manteiga pra baixo. Ele ia pro teto.",
+   "key": {
+    "teto.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a balança? Me diz que é verdade!",
+   "key": {
+    "balança?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Todo mundo ia pesar zero quilo. A melhor segunda-feira da história.",
+   "key": {
+    "história.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o café da manhã?",
+   "key": {
+    "manhã?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Você ia ter que caçar o café. De canudo. Pela sala.",
+   "key": {
+    "canudo.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E como ia ficar o futebol?",
+   "key": {
+    "futebol?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Um chute só, e a bola ia parar em Saturno. E o juiz ia dar quarenta anos de acréscimo.",
+   "key": {
+    "Saturno.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o gato, que derruba tudo da mesa?",
+   "key": {
+    "mesa?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ele empurra o copo, e o copo não cai. O trabalho de uma vida, perdido.",
+   "key": {
+    "cai.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o corpo da gente muda?",
+   "key": {
+    "muda?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: no espaço, o astronauta cresce. Até uns cinco centímetros. Depois, volta tudo.",
+   "key": {
+    "cresce.": "green"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então eu ia ficar mais alta?",
+   "key": {
+    "alta?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia. Mas ninguém ia ver. Você ia tá no teto.",
+   "key": {
+    "teto.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E como ia ser um beijo?",
+   "key": {
+    "beijo?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Lindo. Os dois flutuando, devagar. Até alguém espirrar.",
+   "key": {
+    "espirrar.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então ela faz falta?",
+   "key": {
+    "falta?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Muita. É ela que segura a Lua, o mar, e a gente. A gravidade é o abraço da Terra.",
+   "key": {
+    "abraço": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Ia voar, ou ia passar mal? Comenta aí!",
+   "key": {
+    "mal?": "pink"
+   }
+  }
+ ]
+}

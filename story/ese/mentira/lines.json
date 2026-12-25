@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse mentira?",
+   "key": {
+    "mentira?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém mais ia dizer, tô chegando. Ia dizer: eu ainda tô no banho.",
+   "key": {
+    "banho.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E a entrevista de emprego?",
+   "key": {
+    "emprego?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Qual é o seu maior defeito? Acordar. E por que você quer trabalhar aqui? Boleto.",
+   "key": {
+    "Boleto.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E ganhar presente de aniversário?",
+   "key": {
+    "aniversário?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Obrigado! É horrível. Vou dar pra minha tia.",
+   "key": {
+    "tia.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E aquele botão: li e concordo?",
+   "key": {
+    "concordo?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ia mudar. Não li, não vou ler, e concordo.",
+   "key": {
+    "concordo.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quando a amiga corta o cabelo?",
+   "key": {
+    "cabelo?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Ficou diferente. Diferente de bom.",
+   "key": {
+    "bom.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Mas a gente mente tanto assim?",
+   "key": {
+    "tanto": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: num estudo, seis em cada dez pessoas mentiram, numa conversa de dez minutos.",
+   "key": {
+    "mentiram,": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Seis em cada dez? Eu nunca minto!",
+   "key": {
+    "minto!": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Sete em cada dez.",
+   "key": {
+    "dez.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então o mundo ia ser melhor?",
+   "key": {
+    "melhor?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Mais honesto, sim. E com muito menos convite pra festa.",
+   "key": {
+    "festa.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E não ia sobrar nem uma mentirinha?",
+   "key": {
+    "mentirinha?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Só uma. A sua avó pergunta se a comida tá boa. Queimou tudo. E você responde: é a melhor do mundo.",
+   "key": {
+    "mundo.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual foi a sua última mentirinha? Comenta aí!",
+   "key": {
+    "mentirinha?": "pink"
+   }
+  }
+ ]
+}

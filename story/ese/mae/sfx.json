@@ -1,0 +1,172 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "radar@3",
+   "level": 0.6
+  },
+  {
+   "at": "frio@5",
+   "level": 0.3
+  },
+  {
+   "at": "livre@7",
+   "level": 0.8
+  },
+  {
+   "at": "Silêncio@9",
+   "level": 0.0
+  },
+  {
+   "at": "foi@9",
+   "level": 0.4
+  },
+  {
+   "at": "voz@11",
+   "level": 0.5
+  },
+  {
+   "at": "no@13",
+   "level": 0.15
+  },
+  {
+   "at": "Médica@15",
+   "level": 0.6
+  },
+  {
+   "at": "casaco@15",
+   "level": 0.2
+  },
+  {
+   "at": "telefone@17",
+   "level": 0.3
+  },
+  {
+   "at": "comeu@17",
+   "level": 0.8
+  }
+ ],
+ "sfx": [
+  {
+   "at": "mãe@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "nada@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "O@1",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "abre@3",
+   "type": "click",
+   "vol": 0.5
+  },
+  {
+   "at": "acha@3",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "radar@3",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "frio@5",
+   "type": "whoosh",
+   "vol": 0.5
+  },
+  {
+   "at": "ela@5",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "livre@7",
+   "type": "whoosh",
+   "vol": 0.7
+  },
+  {
+   "at": "perde@7",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "não@7",
+   "type": "thud",
+   "vol": 0.7
+  },
+  {
+   "at": "Silêncio@9",
+   "type": "hit",
+   "vol": 0.9
+  },
+  {
+   "at": "para@9",
+   "type": "thud",
+   "vol": 0.6
+  },
+  {
+   "at": "voz@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "no@13",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "televisão@13",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "Médica@15",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "detetive@15",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "Quarenta@15",
+   "type": "hit",
+   "vol": 0.5
+  },
+  {
+   "at": "casaco@15",
+   "type": "sting",
+   "vol": 0.5
+  },
+  {
+   "at": "telefone@17",
+   "type": "click",
+   "vol": 0.6
+  },
+  {
+   "at": "comeu@17",
+   "type": "hit",
+   "vol": 0.4
+  }
+ ]
+}

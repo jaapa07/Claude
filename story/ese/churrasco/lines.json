@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse churrasco?",
+   "key": {
+    "churrasco?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: o domingo ia acabar ao meio-dia. Sem ninguém dizendo: a carne já tá saindo.",
+   "key": {
+    "saindo.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E ela tava saindo mesmo?",
+   "key": {
+    "mesmo?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Nunca. Essa frase é da uma da tarde. A carne é das quatro.",
+   "key": {
+    "quatro.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o dono da churrasqueira?",
+   "key": {
+    "churrasqueira?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Perdia o trono. Ele não deixa ninguém encostar no espeto. Nem o bombeiro.",
+   "key": {
+    "trono.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E aquele primo que só traz gelo?",
+   "key": {
+    "gelo?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Esse ia ser descoberto. Quinze churrascos. Quinze sacos de gelo. Nenhuma carne.",
+   "key": {
+    "carne.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quem não come carne?",
+   "key": {
+    "carne?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Também ia sofrer. O pão de alho era só dele. E ninguém respeitava.",
+   "key": {
+    "alho": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o que a ciência diz do fogo?",
+   "key": {
+    "fogo?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: tem cientista que defende que cozinhar ajudou o nosso cérebro a crescer.",
+   "key": {
+    "cérebro": "pink"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então churrasco deixa a gente mais inteligente?",
+   "key": {
+    "inteligente?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Até a terceira hora. Depois, alguém pega o violão.",
+   "key": {
+    "violão.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o cachorro da casa?",
+   "key": {
+    "casa?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Entrava em greve. Ele trabalhava embaixo da mesa, todo domingo, sem salário.",
+   "key": {
+    "greve.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então ia ser o fim do domingo?",
+   "key": {
+    "domingo?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Até alguém juntar quatro tijolos, uma grelha e um vizinho. E dizer: é só uma carninha, coisa rápida.",
+   "key": {
+    "rápida.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Bem passada, ou mal passada? Comenta aí!",
+   "key": {
+    "passada?": "pink"
+   }
+  }
+ ]
+}

@@ -117,7 +117,7 @@ m|Depende. Se é pela frente, é conversa. Se é por trás, é fofoca. Se é a d
 f|E como ela ia *voltar?:pink*
 m|Com uma janela abrindo, bem devagar. Menina… você não sabe da *maior.:yellow*
 f|E você? Sabe de *alguma?:pink* Comenta aí!'''}
-if __name__=='__main__':
+def escreve(R,sai):
     J=[]
     for e,t in R.items():
         os.makedirs(f'{A}/{e}/vo',exist_ok=True); L=[]
@@ -130,4 +130,5 @@ if __name__=='__main__':
             L.append(d); J.append({'text':s.replace('Wi-Fi','uai-fai').replace('…',',').replace('E feliz Natal','E, feliz Natal'),'ref':f'{A}/{e}/ref_{p[0]}.wav','out':f'{A}/{e}/vo/raw{i:02d}_a.wav','ex':.6 if p[0]=='m' else .55,'cfg':.45,'temp':.75})
         json.dump({'engine':'files','asr_lang':'pt','whisper':'small','lead':.4,'refs':{'m':'ref_m.wav','f':'ref_f.wav'},'lines':L},open(f'{A}/{e}/lines.json','w'),ensure_ascii=False,indent=1)
         print(e,len(L),sum(len(l['text'].split()) for l in L))
-    json.dump(J,open(sys.argv[1],'w'),ensure_ascii=False)
+    json.dump(J,open(sai,'w'),ensure_ascii=False)
+if __name__=='__main__': escreve(R,sys.argv[1])

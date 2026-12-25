@@ -1,0 +1,157 @@
+{
+ "mixkit": false,
+ "music": {
+  "level": -15
+ },
+ "bed": [
+  {
+   "at": 0,
+   "level": 0.7
+  },
+  {
+   "at": "Primeira@1",
+   "level": 0.35
+  },
+  {
+   "at": "banho@1",
+   "level": 0.5
+  },
+  {
+   "at": "defeito@3",
+   "level": 0.1
+  },
+  {
+   "at": "Boleto@3",
+   "level": 0.5
+  },
+  {
+   "at": "Obrigado@5",
+   "level": 0.4
+  },
+  {
+   "at": "mudar@7",
+   "level": 0.4
+  },
+  {
+   "at": "diferente@9",
+   "level": 0.1
+  },
+  {
+   "at": "dez@11",
+   "level": 0.5
+  },
+  {
+   "at": "Sete@13",
+   "level": 0.0
+  },
+  {
+   "at": "convite@15",
+   "level": 0.2
+  },
+  {
+   "at": "avó@17",
+   "level": 0.3
+  },
+  {
+   "at": "melhor@17",
+   "level": 0.9
+  }
+ ],
+ "sfx": [
+  {
+   "at": "mentira@0 + 0.6",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "chegando@1",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "banho@1",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "Acordar@3",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "Boleto@3",
+   "type": "thud",
+   "vol": 0.8
+  },
+  {
+   "at": "horrível@5",
+   "type": "hit",
+   "vol": 0.7
+  },
+  {
+   "at": "tia@5",
+   "type": "sting",
+   "vol": 0.4
+  },
+  {
+   "at": "li@7",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "vou@7",
+   "type": "click",
+   "vol": 0.7
+  },
+  {
+   "at": "concordo@7",
+   "type": "hit",
+   "vol": 0.6
+  },
+  {
+   "at": "diferente@9",
+   "type": "thud",
+   "vol": 0.5
+  },
+  {
+   "at": "bom@9",
+   "type": "sting",
+   "vol": 0.6
+  },
+  {
+   "at": "seis@11",
+   "type": "tick",
+   "vol": 0.5
+  },
+  {
+   "at": "dez@11",
+   "type": "hit",
+   "vol": 0.4
+  },
+  {
+   "at": "Sete@13",
+   "type": "thud",
+   "vol": 0.9
+  },
+  {
+   "at": "honesto@15",
+   "type": "tick",
+   "vol": 0.4
+  },
+  {
+   "at": "convite@15",
+   "type": "whoosh",
+   "vol": 0.6
+  },
+  {
+   "at": "Queimou@17",
+   "type": "sting",
+   "vol": 0.6
+  },
+  {
+   "at": "melhor@17",
+   "type": "hit",
+   "vol": 0.6
+  }
+ ]
+}

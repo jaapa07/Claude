@@ -1,0 +1,146 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.4,
+ "refs": {
+  "m": "ref_m.wav",
+  "f": "ref_f.wav"
+ },
+ "lines": [
+  {
+   "v": "f",
+   "text": "E se não existisse mãe?",
+   "key": {
+    "mãe?": "yellow"
+   },
+   "pause": 0.35
+  },
+  {
+   "v": "m",
+   "text": "Primeira coisa: ninguém ia achar mais nada dentro de casa. O Brasil inteiro procurando a outra meia.",
+   "key": {
+    "nada": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Mas eu já procurei, e não tá lá!",
+   "key": {
+    "lá!": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Aí ela abre a mesma gaveta, e acha em dois segundos. Isso não é mãe. É radar.",
+   "key": {
+    "radar.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o casaco, na hora de sair?",
+   "key": {
+    "sair?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Todo mundo ia passar frio. Porque quem sente o seu frio é ela.",
+   "key": {
+    "frio.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o pote de plástico emprestado?",
+   "key": {
+    "emprestado?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Esse ia ser livre. Hoje, quem perde a tampa do pote não volta pra casa.",
+   "key": {
+    "casa.": "red"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quando ela fala o nome completo?",
+   "key": {
+    "completo?": "red"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Silêncio total. Até quem não é filho para, e pensa: o que foi que eu fiz?",
+   "key": {
+    "fiz?": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o que diz a ciência?",
+   "key": {
+    "ciência?": "blue"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Essa é de verdade: o bebê conhece a voz da mãe antes mesmo de nascer.",
+   "key": {
+    "voz": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E quando você chega tarde?",
+   "key": {
+    "tarde?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Não ia ter ninguém na sala, no escuro, fingindo que tava vendo televisão.",
+   "key": {
+    "televisão.": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "Então quem ia cuidar da gente?",
+   "key": {
+    "gente?": "green"
+   }
+  },
+  {
+   "v": "m",
+   "text": "Uma equipe. Médica, cozinheira, motorista, detetive e juíza. Quarenta pessoas. E ninguém ia lembrar do casaco.",
+   "key": {
+    "casaco.": "blue"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E o que ia fazer mais falta?",
+   "key": {
+    "falta?": "pink"
+   }
+  },
+  {
+   "v": "m",
+   "text": "O telefone tocando. E, do outro lado, aquela pergunta: você já comeu?",
+   "key": {
+    "comeu?": "yellow"
+   }
+  },
+  {
+   "v": "f",
+   "text": "E você? Qual é a frase da sua mãe? Comenta aí!",
+   "key": {
+    "mãe?": "pink"
+   }
+  }
+ ]
+}
