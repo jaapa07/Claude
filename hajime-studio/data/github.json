@@ -1,22 +1,52 @@
 {
- "generatedAt": "2026-12-20T15:17:23.549Z",
+ "generatedAt": "2026-12-24T16:34:57.046Z",
  "source": "API pública do GitHub",
  "games": {
   "hospedeiro": {
    "repoUrl": "https://github.com/jaapa07/hosped",
-   "pushedAt": "2026-12-18",
+   "pushedAt": "2026-12-21",
    "firstCommit": "2026-12-17",
-   "commitCount": 31,
+   "commitCount": 37,
    "origins": [
     {
      "label": "hosped",
      "url": "https://github.com/jaapa07/hosped",
-     "commitCount": 31,
+     "commitCount": 37,
      "firstCommit": "2026-12-17",
-     "lastCommit": "2026-12-18"
+     "lastCommit": "2026-12-21"
     }
    ],
    "commits": [
+    {
+     "sha": "3d91b64",
+     "d": "2026-12-21",
+     "s": "v10.5: nível mais lento e chefes mais difíceis"
+    },
+    {
+     "sha": "d1151d2",
+     "d": "2026-12-21",
+     "s": "v10.4: abertura mais rápida"
+    },
+    {
+     "sha": "9a1a8da",
+     "d": "2026-12-21",
+     "s": "v10.3: tela de resultado no mesmo estilo"
+    },
+    {
+     "sha": "9156c25",
+     "d": "2026-12-21",
+     "s": "v10.2: telas de dentro no mesmo estilo"
+    },
+    {
+     "sha": "1b72bab",
+     "d": "2026-12-21",
+     "s": "v10.1: menus reorganizados"
+    },
+    {
+     "sha": "fa8cc1b",
+     "d": "2026-12-21",
+     "s": "v10.0: possessão clara"
+    },
     {
      "sha": "8fa1d16",
      "d": "2026-12-18",
@@ -176,9 +206,9 @@
    "tags": [],
    "license": null,
    "languages": {
-    "JavaScript": 590107,
-    "Python": 23178,
-    "HTML": 2382
+    "JavaScript": 623496,
+    "Python": 26279,
+    "HTML": 2448
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/hosped/blob/HEAD/README.md",
@@ -1078,19 +1108,41 @@
   },
   "elemental-echo": {
    "repoUrl": "https://github.com/jaapa07/Elemental",
-   "pushedAt": "2026-12-16",
+   "pushedAt": "2026-12-21",
    "firstCommit": "2026-12-16",
-   "commitCount": 20,
+   "commitCount": 24,
    "origins": [
     {
      "label": "Claude · elemental-echo",
      "url": "https://github.com/jaapa07/Claude/tree/claude/exciting-darwin-l7buzq/elemental-echo",
-     "commitCount": 12,
+     "commitCount": 14,
      "firstCommit": "2026-12-16",
-     "lastCommit": "2026-12-16"
+     "lastCommit": "2026-12-21"
     }
    ],
    "commits": [
+    {
+     "sha": "543f61e",
+     "d": "2026-12-21",
+     "s": "Elemental Echo v2.1: arte, luz e mapa novos em Alvorada"
+    },
+    {
+     "sha": "317b6be",
+     "d": "2026-12-21",
+     "s": "Elemental Echo v2 em Godot 4: demo jogável de Alvorada"
+    },
+    {
+     "sha": "6c6b297",
+     "d": "2026-12-21",
+     "s": "Elemental Echo v2.1: arte, luz e mapa novos em Alvorada",
+     "o": "Claude · elemental-echo"
+    },
+    {
+     "sha": "208ca6b",
+     "d": "2026-12-21",
+     "s": "Elemental Echo v2 em Godot 4: código da demo de Alvorada",
+     "o": "Claude · elemental-echo"
+    },
     {
      "sha": "7d29567",
      "d": "2026-12-16",
@@ -1207,16 +1259,18 @@
    "tags": [],
    "license": null,
    "languages": {
-    "HTML": 43760184,
-    "JavaScript": 159450,
-    "Python": 12415
+    "HTML": 43765676,
+    "JavaScript": 169716,
+    "GDScript": 102134,
+    "Python": 49860,
+    "GDShader": 6372
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Elemental/blob/HEAD/LEIA-ME.md",
    "sections": [
     {
      "title": "Resumo",
-     "md": "Abra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador."
+     "md": "> **Novidade:** a v2, feita no Godot 4, está em `v2/`. É uma demo jogável da fase de Alvorada com chefe. Veja [v2/LEIA-ME.md](https://github.com/jaapa07/Elemental/blob/HEAD/v2/LEIA-ME.md) ou jogue em https://jaapa07.github.io/Elemental/v2/.\n\nAbra **Elemental-Echo.html** em um navegador moderno. O arquivo contém gráficos e código. Não requer internet, conta, instalação nem servidor. Em celulares que mostram o código ou apenas uma prévia de arquivos HTML, use um navegador que execute HTML local ou abra no computador."
     },
     {
      "title": "A primeira missão (tutorial jogável)",
@@ -1264,14 +1318,19 @@
      "name": "README",
      "path": "README.md",
      "url": "https://github.com/jaapa07/Elemental/blob/HEAD/README.md"
+    },
+    {
+     "name": "LEIA-ME",
+     "path": "v2/LEIA-ME.md",
+     "url": "https://github.com/jaapa07/Elemental/blob/HEAD/v2/LEIA-ME.md"
     }
    ]
   },
   "ronin-do-veu": {
    "repoUrl": "https://github.com/jaapa07/Ronin2d",
-   "pushedAt": "2026-12-16",
+   "pushedAt": "2026-12-23",
    "firstCommit": "2026-12-03",
-   "commitCount": 10,
+   "commitCount": 13,
    "origins": [
     {
      "label": "Claude · veil-ronin",
@@ -1282,6 +1341,21 @@
     }
    ],
    "commits": [
+    {
+     "sha": "90e7f99",
+     "d": "2026-12-23",
+     "s": "Nenhum barril perto do ponto de partida"
+    },
+    {
+     "sha": "3aa7d08",
+     "d": "2026-12-23",
+     "s": "v9: monstros restaurados e animados, golpe-assinatura dos chefes, objetivos, história, controle e código do progresso"
+    },
+    {
+     "sha": "0102bca",
+     "d": "2026-12-22",
+     "s": "Edição v8: golpes por seta, sprites de golpe, bênçãos e elites"
+    },
     {
      "sha": "46d48bf",
      "d": "2026-12-16",
@@ -1337,9 +1411,9 @@
    "tags": [],
    "license": null,
    "languages": {
-    "JavaScript": 267667,
-    "Python": 46421,
-    "HTML": 8988
+    "JavaScript": 373433,
+    "Python": 60617,
+    "HTML": 10561
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Ronin2d/blob/HEAD/README.md",
@@ -1349,6 +1423,16 @@
      "md": "Versão **totalmente 2D** (canvas 2D, pixel-art) feita com o *Game Pixel-Art Concept Pack*.\nRoda no PC e no celular. A versão 3D (v1, three.js) fica no repositório `jaapa07/fight_duel`."
     },
     {
+     "title": "Edição v9 · Monstros, chefes, objetivos e história",
+     "kind": "História",
+     "md": "**Monstros inteiros e animados.** O recorte antigo deixava as criaturas meio transparentes, algumas viradas para o lado errado, e o ogro sem o martelo. `tools/restaurar.py` recorta tudo de novo das pranchas originais. `src/monstros.js` anima cada criatura em cinco estados (parado, andando, preparando, atacando e ferido), conforme o corpo: bípede, pesado, quadrúpede, alado, gosma, serpente, chama. O kamikaze voador agora é uma lanterna assombrada com desenho próprio.\n\n**Golpe-assinatura dos chefes.** Cada chefe tem um golpe só dele, com nome, dica e aviso na tela. Sai a cada quatro ataques e sempre que o chefe muda de fase.\n\n| Chefe | Golpe | Como escapar |\n|---|---|---|\n| Kagero | Corte do Sol Poente | Pule quando a linha acender |\n| Umbra | Noite Faminta | Não pare de andar |\n| Gorramu | Martelo-meteoro | Saia da sombra e pule a onda |\n| Colosso | Avalanche | Fique no espaço sem marca |\n| Lich | Coroa de Crânios | Esquive assim que fecharem |\n| Kurogane | Mil Lâminas | Troque de vão a cada salva |\n| Asmor | Rastro Infernal | Corra para um vão do fogo |\n| Dragão Lunar | Eclipse Lunar | Entre na sombra da lua |\n| Wyvern Escarlate | Rasante Escarlate | Saia do trajeto pontilhado |\n| Mizuchi | Maré de Mizuchi | Saia das bolhas e pule a onda |\n\n**Objetivos de área.** Uma área de cada fase muda o ritmo: quebrar três selos, resistir 20 segundos ou proteger uma lanterna. Cumprir dá ouro e vida para a equipe. Se a lanterna apagar, a fase continua, sem o prêmio.\n\n**História.** As sete fases têm conversas curtas na abertura, antes do chefe e no fim (`src/historia.js`). Cada uma aparece uma vez e dá para pular com Esc ou no botão Pular. No mapa, **Rever história** repete.\n\n**Controle, vibração e progresso.** O jogo aceita controle de videogame, e as dicas trocam as teclas pelos botões. O celular e o controle vibram nos golpes fortes. Em **Configurações → Levar progresso** você copia um código e cola em outro aparelho.\n\n**Telas.** A Vila em pé ficou ampliada, com placas para os destinos fora da vista. Os retratos mostram o rosto certo dos 17 heróis, e os avisos não cobrem mais os títulos."
+    },
+    {
+     "title": "Edição v8 · Golpes, bênçãos e elites",
+     "kind": "Mecânicas",
+     "md": "**Golpes por seta.** As setas mudam o golpe, solto ou no meio do combo. Depois de um golpe por seta, o próximo Z já é o arremate. A lista completa do herói fica em **Pausa → Golpes**. Lá também dá para ligar ou desligar as setas que aparecem em volta do herói durante o combo.\n\n| Comando | Golpe |\n|---|---|\n| Z Z Z Z | Corte, retorno, estocada e o **arremate exclusivo** do herói |\n| ↑ Z | Lançador. Pule logo depois para seguir o inimigo |\n| → (toque) Z | Avanço |\n| ← Z no combo | Recuo cortante, com um instante de invencibilidade |\n| ↓ Z | Rasteira |\n| → → Z | Investida |\n| Z Z Z no ar | Combo aéreo. O terceiro golpe crava o inimigo no chão e atinge quem está perto |\n| ↑ Z / → Z / ↓ Z no ar | Lua crescente / Corte rasante / Mergulho |\n| ↑ X | Pilar do elemento (25 SP) |\n| X no ar | Rajada aérea (25 SP). Hana e Goro mantêm a cura e a fúria |\n\nA esquiva cancela a recuperação assim que o golpe passa.\n\n**Arremates.** Ren: Trilha de Brasas. Yuki: Pico de Gelo. Kuro: Bote da Víbora. Akira: Cruz Carmesim. Hotaru: Estilhaços de Neve. Nami: Maré Negra. Hayate: Roda do Vendaval. Raiden: Corrente de Raios. Hana: Flor da Aurora. Tsubaki: Almas Gêmeas. Shiro: Três Chamas. Sakura: Ciranda de Pétalas. Daichi: Fenda da Montanha. Rin: Cruz de Sangue. Jun: Dragão Ascendente. Touya: Trio Explosivo. Goro: Abalo Oni.\n\n**Sprites de golpe.** `src/golpes.js` desenha em pixel art sete formas (arco, retorno, estocada, subida, giro, queda e impacto), com 8 quadros cada. A cor e a textura mudam com o elemento: chama, caco, raio, faixa, fumaça ou brilho. `tools/exportar.py` grava as folhas em `sprites/golpes/`.\n\n**Bênçãos.** Ao limpar uma área da fase, ou a cada três ondas da Arena, a luta para e você escolhe uma entre três bênçãos. São 12, com até três níveis, e valem só até o fim da partida.\n\n**Elites.** Na última onda de cada área um inimigo comum pode ganhar um poder: Veloz, Colosso, Blindado (golpe carregado e máximo quebram o escudo mais rápido) ou Explosivo (saia de perto quando ele cair). Elites valem 50 XP e largam mais moedas e um item.\n\n**Inimigos.** Eles se revezam: um ataca por vez no Fácil, dois no Normal e três no Difícil. O contorno pisca em vermelho antes do ataque.\n\n**Cenário e tela.** Barris de pólvora explodem ao apanhar e ferem os dois lados. Avisos de missão e de nível ficam no topo, sem cobrir a luta. As barras mostram o dano recente, as bordas ficam vermelhas com vida baixa, e a primeira partida ensina os comandos um por vez."
+    },
+    {
      "title": "Controles e recursos da v3",
      "kind": "Controles",
      "md": "Abra **Ronin-do-Veu.html** com dois cliques para jogar offline. As imagens, os 47 efeitos e a trilha sonora estão incorporados. O navegador pode separar o progresso por endereço ou arquivo. Para continuar um jogo salvo no site, use o mesmo navegador e endereço de antes.\n\nO menu exibe a equipe ativa. As marcas abaixo do ouro indicam o avanço pelas áreas da fase. A barra de SP tem divisões de 25 pontos. A pausa (P ou Esc) permite reduzir os flashes, desligar o tremor de câmera e controlar o som. Use as setas e Enter ou toque na opção. A partida pausa ao perder o foco.\n\nA v3 guarda comandos durante o impacto e aceita golpes um pouco antes da janela de combo. O estado dos chefes fica restrito à tentativa atual."
@@ -1356,12 +1440,12 @@
     {
      "title": "Como jogar",
      "kind": "Como jogar",
-     "md": "| Ação | Teclado | Toque |\n|---|---|---|\n| Mover | ← → (ou A/D) | joystick esquerdo |\n| Pulo / pulo duplo | Espaço | ▲ |\n| Combo de 3 golpes | Z | Z |\n| Lançador / rasteira / aéreo | ↑+Z / ↓+Z / Z no ar | joystick + Z |\n| Especial (25 SP) | X | X |\n| Meditar (cura, 40 SP) | ↓+X | joystick ↓ + X |\n| Técnica individual (nível 3) | E | E |\n| Golpe máximo (100 SP) | C | C |\n| Esquiva (invencível) | Shift | » |\n| Esquiva perfeita (câmera lenta + contra-ataque) | Shift no último instante | » |\n| Defesa / **aparar** (devolve projéteis) | segurar ↓ (no tempo certo = aparar) | joystick ↓ |\n| Golpe carregado (2 níveis) | segurar Z e soltar | segurar Z |\n| Correr / investida | ← ← ou → → (e Z correndo) | joystick até o fim |\n| Mergulho com onda de choque | ↓+Z no ar | joystick ↓ + Z no ar |\n| Assistência do parceiro | Q no meio de um golpe | ⇄ no meio de um golpe |\n| Trocar herói (tag) | Q | ⇄ |\n| Pausa | Esc / P | II |"
+     "md": "| Ação | Teclado | Toque |\n|---|---|---|\n| Mover | ← → (ou A/D) | joystick esquerdo |\n| Pulo / pulo duplo | Espaço | ▲ |\n| Combo de 4 golpes | Z | Z |\n| Golpes por seta | ↑ ↓ → ← + Z, no chão e no ar | joystick + Z |\n| Especial (25 SP) | X | X |\n| Meditar (cura, 40 SP) | ↓+X | joystick ↓ + X |\n| Técnica individual (nível 3) | E | E |\n| Golpe máximo (100 SP) | C | C |\n| Esquiva (invencível) | Shift | » |\n| Esquiva perfeita (câmera lenta + contra-ataque) | Shift no último instante | » |\n| Defesa / **aparar** (devolve projéteis) | segurar ↓ (no tempo certo = aparar) | joystick ↓ |\n| Golpe carregado (2 níveis) | segurar Z e soltar | segurar Z |\n| Correr / investida | ← ← ou → → (e Z correndo) | joystick até o fim |\n| Mergulho com onda de choque | ↓+Z no ar | joystick ↓ + Z no ar |\n| Assistência do parceiro | Q no meio de um golpe | ⇄ no meio de um golpe |\n| Trocar herói (tag) | Q | ⇄ |\n| Pausa | Esc / P | II |\n\n**Controle de videogame** (nomes do Xbox): analógico ou direcional para mover, A pula, X ataca, Y especial, B esquiva, RB técnica, LB troca, RT golpe máximo, LT defende, Start pausa. Nos menus, A confirma e B volta."
     },
     {
      "title": "Conteúdo",
      "kind": "Mecânicas",
-     "md": "- **3 heróis com troca em tempo real**: Ren (fogo, lâmina), Yuki (gelo, magia à distância), Kuro (sombra, lâminas duplas). Cada um tem combo, lançador, golpe aéreo, especial e golpe máximo próprios (Chuva de Cometas, Zero Absoluto, Dragão Sombrio). Quem está no banco regenera vida; quem entra dá um golpe de entrada.\n- **Elementos**: fogo queima, sombra envenena, gelo congela.\n- **7 inimigos + 3 chefes**: ninja, ronin (armadura), oni vermelho (investida), oni roxo (mago), diabrete (kamikaze voador), fantasma, kitsune (teletransporte). Chefes: Kagero (investidas e corte triplo), Umbra (teleporte e pilares sombrios telegrafados), Gorramu (ondas de choque, esmagar, invoca diabretes). Todos ganham fúria abaixo de 50% de vida.\n- **Capítulo 2 — Universo do Véu** (pack Universo): fases 4–6 (Templo Dourado, Cemitério do Shogun, Céu do Dragão Lunar) com fundos de parallax próprios, **27 monstros novos** (slimes que pulam e se dividem, goblins, cogumelos-bomba, esqueletos arqueiros, zumbis, cavaleiros, fogos-fátuos, olhos arcanos, wyverns, trolls que regeneram, golens…), 3 meio-chefes e **5 chefes**: Colosso de Pedra Ancestral, Lich do Véu Eterno, Shogun Kurogane, Asmor (Demônio Alado) e o Dragão Lunar. Golpes novos de chefe: rajada de orbes, chuva de meteoros/pedras telegrafada, sopro de fogo, onda no chão, invocação.\n- **Expansão (pack de assets expandido)**: **14 heróis novos jogáveis** — Akira (fogo), Hotaru (gelo), Nami (sombra), Hayate (vento, arqueiro), Raiden (raio), Hana (luz, cura), Tsubaki (espírito), Shiro (fogo-fátuo), Sakura (pétalas), Daichi (terra), Rin (sangue), Jun (dragão), Touya (alquimia, bombas) e Goro (oni). Cada um tem kit de luta (lâmina, pesado, lutador, mago, arqueiro, bombardeiro), especial e golpe máximo próprios (chuva, onda, fera, nova) e efeito elemental (crítico, roubo de vida, atordoar, queimar, ignorar armadura…).\n- **Movimentos avançados (todos os heróis)**: defesa com escudo elemental; **aparar** no tempo certo atordoa quem está perto, dá SP, deixa o tempo lento e devolve projéteis; **esquiva perfeita** com câmera lenta; após aparar/esquivar, 1,5 s de **contra-ataque** (+50% de dano); **golpe carregado** em dois níveis que quebra armadura; **corrida** com **investida**; **mergulho** que cria onda de choque ao cair; **assistência**: um parceiro do banco entra, lança os inimigos para o alto e volta (recarga de 7 s).\n- **Dojo do Véu**: o ouro das fases fica guardado e compra melhorias permanentes para a equipe — Vigor (+8% vida), Lâmina afiada (+6% dano), Couraça (−5% dano recebido) e Espírito desperto (+10 SP no início), 5 níveis cada.\n- **Mapa do Véu**: trilha com uma bolinha por fase (cor e letra do rank conquistado, número nas liberadas, cadeado nas bloqueadas) e a Arena no fim. O fundo muda conforme a fase escolhida e um painel mostra chefe, tipos de inimigo, melhor rank/pontuação e a recompensa da fase. No celular: toque numa bolinha e toque de novo (ou em JOGAR).\n- **Desafios e heróis secretos**: o jogo começa com Ren, Yuki e Kuro; os outros 14 heróis são liberados por desafios, e mais 8 desafios dão ouro. Veja tudo (com barra de progresso) em **Desafios** no título.\n\n| Desafio | Recompensa |\n|---|---|\n| Concluir"
+     "md": "- **3 heróis com troca em tempo real**: Ren (fogo, lâmina), Yuki (gelo, magia à distância), Kuro (sombra, lâminas duplas). Cada um tem combo, lançador, golpe aéreo, especial e golpe máximo próprios (Chuva de Cometas, Zero Absoluto, Dragão Sombrio). Quem está no banco regenera vida; quem entra dá um golpe de entrada.\n- **Elementos**: fogo queima, sombra envenena, gelo congela.\n- **7 inimigos + 3 chefes**: ninja, ronin (armadura), oni vermelho (investida), oni roxo (mago), lanterna assombrada (kamikaze voadora), fantasma, kitsune (teletransporte). Chefes: Kagero (investidas e corte triplo), Umbra (teleporte e pilares sombrios telegrafados), Gorramu (ondas de choque, esmagar, invoca lanternas). Todos ganham fúria abaixo de 50% de vida.\n- **Capítulo 2 — Universo do Véu** (pack Universo): fases 4–6 (Templo Dourado, Cemitério do Shogun, Céu do Dragão Lunar) com fundos de parallax próprios, **27 monstros novos** (slimes que pulam e se dividem, goblins, cogumelos-bomba, esqueletos arqueiros, zumbis, cavaleiros, fogos-fátuos, olhos arcanos, wyverns, trolls que regeneram, golens…), 3 meio-chefes e **5 chefes**: Colosso de Pedra Ancestral, Lich do Véu Eterno, Shogun Kurogane, Asmor (Demônio Alado) e o Dragão Lunar. Golpes novos de chefe: rajada de orbes, chuva de meteoros/pedras telegrafada, sopro de fogo, onda no chão, invocação.\n- **Expansão (pack de assets expandido)**: **14 heróis novos jogáveis** — Akira (fogo), Hotaru (gelo), Nami (sombra), Hayate (vento, arqueiro), Raiden (raio), Hana (luz, cura), Tsubaki (espírito), Shiro (fogo-fátuo), Sakura (pétalas), Daichi (terra), Rin (sangue), Jun (dragão), Touya (alquimia, bombas) e Goro (oni). Cada um tem kit de luta (lâmina, pesado, lutador, mago, arqueiro, bombardeiro), especial e golpe máximo próprios (chuva, onda, fera, nova) e efeito elemental (crítico, roubo de vida, atordoar, queimar, ignorar armadura…).\n- **Movimentos avançados (todos os heróis)**: defesa com escudo elemental; **aparar** no tempo certo atordoa quem está perto, dá SP, deixa o tempo lento e devolve projéteis; **esquiva perfeita** com câmera lenta; após aparar/esquivar, 1,5 s de **contra-ataque** (+50% de dano); **golpe carregado** em dois níveis que quebra armadura; **corrida** com **investida**; **mergulho** que cria onda de choque ao cair; **assistência**: um parceiro do banco entra, lança os inimigos para o alto e volta (recarga de 7 s).\n- **Dojo do Véu**: o ouro das fases fica guardado e compra melhorias permanentes para a equipe — Vigor (+8% vida), Lâmina afiada (+6% dano), Couraça (−5% dano recebido) e Espírito desperto (+10 SP no início), 5 níveis cada.\n- **Mapa do Véu**: trilha com uma bolinha por fase (cor e letra do rank conquistado, número nas liberadas, cadeado nas bloqueadas) e a Arena no fim. O fundo muda conforme a fase escolhida e um painel mostra chefe, tipos de inimigo, melhor rank/pontuação e a recompensa da fase. No celular: toque numa bolinha e toque de novo (ou em JOGAR).\n- **Desafios e heróis secretos**: o jogo começa com Ren, Yuki e Kuro; os outros 14 heróis são liberados por desafios, e mais 9 desafios dão ouro. Veja tudo (com barra de progresso) em **Desafios** no título.\n\n| Desafio | Recompensa |\n|---|---"
     }
    ],
    "docs": [
@@ -1379,9 +1463,9 @@
   },
   "ecos-de-aurora": {
    "repoUrl": "https://github.com/jaapa07/Rpg",
-   "pushedAt": "2026-12-15",
+   "pushedAt": "2026-12-23",
    "firstCommit": "2026-12-08",
-   "commitCount": 15,
+   "commitCount": 26,
    "origins": [
     {
      "label": "Claude · jogo-ecos-de-aurora",
@@ -1392,6 +1476,61 @@
     }
    ],
    "commits": [
+    {
+     "sha": "80072ef",
+     "d": "2026-12-23",
+     "s": "Criação de personagem abre no Viajante pronto; o modo livre vira \"Montar do zero\", no fim da lista"
+    },
+    {
+     "sha": "e654a4f",
+     "d": "2026-12-23",
+     "s": "Moradores da vila viram bichos: 14 espécies com as roupas e animações do jogo"
+    },
+    {
+     "sha": "d7ac49c",
+     "d": "2026-12-23",
+     "s": "Guardiã Lanceira e Arqueira Florestal com modelos 3D texturizados"
+    },
+    {
+     "sha": "ee5c302",
+     "d": "2026-12-23",
+     "s": "Cavaleiro da Aurora e Maga Arcana com modelos 3D texturizados"
+    },
+    {
+     "sha": "c981ecc",
+     "d": "2026-12-23",
+     "s": "Viajante com modelo 3D texturizado, no esqueleto e nas animações do jogo"
+    },
+    {
+     "sha": "8f4f68b",
+     "d": "2026-12-23",
+     "s": "Cinco heróis novos em 3D anime: trajes, cabelos em mechas, rostos e seleção na criação"
+    },
+    {
+     "sha": "4347653",
+     "d": "2026-12-23",
+     "s": "Monstros: 53 famílias reesculpidas com pele contínua, pelo, escamas, asas, garras e juntas"
+    },
+    {
+     "sha": "23605c4",
+     "d": "2026-12-23",
+     "s": "README: corrige o total de itens"
+    },
+    {
+     "sha": "cb4b16d",
+     "d": "2026-12-23",
+     "s": "Equipamentos visíveis no personagem e 6 conjuntos com bônus"
+    },
+    {
+     "sha": "79ed076",
+     "d": "2026-12-23",
+     "s": "Rostos com personalidade e cores mais vivas"
+    },
+    {
+     "sha": "cc6fa20",
+     "d": "2026-12-22",
+     "s": "Visual realista: cenários, personagens e monstros refeitos"
+    },
     {
      "sha": "4ebe05a",
      "d": "2026-12-15",
@@ -1472,22 +1611,22 @@
    "tags": [],
    "license": null,
    "languages": {
-    "HTML": 3368190,
-    "JavaScript": 564706,
-    "Python": 167711,
-    "Shell": 1518
+    "HTML": 19631285,
+    "JavaScript": 656105,
+    "Python": 530910,
+    "Shell": 1983
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Rpg/blob/HEAD/README.md",
    "sections": [
     {
      "title": "Resumo",
-     "md": "RPG de ação em 3D (personagens, monstros e cenário modelados e animados no **Blender**, com visual cartoon; sprites 2D clássicos opcionais) feito com **three.js**, **100% offline** e com conteúdo original. É inspirado no gênero dos MMORPGs isométricos clássicos: você evolui o personagem, troca de classe, coleta equipamentos e cartas e caça monstros num continente enorme."
+     "md": "RPG de ação em 3D (personagens, monstros e cenário modelados e animados no **Blender**, com texturas fotográficas, dia e noite, chuva e efeitos de cinema; estilo Desenho e sprites 2D opcionais) feito com **three.js**, **100% offline** e com conteúdo original. É inspirado no gênero dos MMORPGs isométricos clássicos: você evolui o personagem, troca de classe, coleta equipamentos e cartas e caça monstros num continente enorme."
     },
     {
      "title": "O que tem",
      "kind": "Mecânicas",
-     "md": "| | |\n|---|---|\n| 🗺️ **Mundo** | Continente em grade 8×6: **5 cidades**, **43 campos** de 92–110 tiles e **13 masmorras** com 30 andares. São 78 mapas e cerca de 50 biomas (cerejeiras, jade, fiorde, recife abissal, terra dos gigantes, abismo estelar…). |\n| 👾 **Monstros** | **242 espécies** (52 famílias), **34 chefes** com ataques telegrafados e monstros **elite** com aura dourada. |\n| ⚔️ **Itens** | **1.205 itens**: 233 armas (12 tipos, incluindo soqueiras, instrumentos e grimórios; 10 materiais, versões elementais e únicas), armaduras, escudos, capas, calçados, 34 chapéus visíveis, acessórios e consumíveis. |\n| 🃏 **Essências (cartas)** | Uma por monstro (242), encaixadas em equipamentos com espaços. Há um álbum no Bestiário. |\n| 🔨 **Ferreiro** | Refino até +10 com risco de quebra, e **forja** com 241 receitas a partir de minérios. |\n| 🧙 **Classes** | Aprendiz → **14 classes** (Guardião, Arcanista, Patrulheiro, Clérigo, Ladino, Mercador, Espadachim, Invocador, **Lutador**, **Pistoleiro**, **Bárbaro**, **Herdeiro Dracônico**, **Druida** e o **Super Aprendiz**, que usa as habilidades de todas as primeiras classes e vai até classe 99) → **29 classes avançadas** (Samurai, Ninja, Xamã, Paladino, Necromante, **Sábio**, **Saqueador**, **Dançarino**, **Guerreiro Celeste**, **Médium das Almas**, **Rebelde**, **Artilheiro**, **Destruidor**, **Senhor da Guerra**, **Cavaleiro Dragão**, **Ilusionista**, **Metamorfo**, **Guardião do Bosque**…) → **29 classes Transcendentes** (Shogun, Lich, Santo, **Lenda do Gatilho**, **Titã da Fúria**, **Senhor dos Dragões**, **Mestre das Ilusões**, **Arquidruida**…), liberadas pela **Provação da Transcendência** (classe nv 50 + nível 70: 3 ondas e um Guardião). São **mais de 300 habilidades**: **invocações** (lobos, golems, dragões, almas, torres, manadas, clones), **zonas** no chão (meteoros, minas, espinhos, estandartes, portais), **raios e balas em cadeia**, **teleporte**, **transformações** (urso, felino, dragão, titã), **escudos**, **parar o tempo**, **Fúria** (mais dano com HP baixo) e **Fraqueza** (+25% de dano no alvo). Armas novas: **Pistola** e **Chicote**. |\n| 🎣 **Atividades** | **Pesca** com minijogo (26 peixes por região, até na lava, com álbum e recordes) · **coleta** de ervas e minérios nos mapas · **baús escondidos** em cada mapa (cuidado com mímicos) · **culinária** com 8 pratos de bônus · **3 missões diárias** · **Arena** com ondas infinitas, campeões e loja de medalhas · **eventos do mundo** (Slime Dourado, Chuva de Estrelas, Invasão) · **6 montarias** (até +55% de velocidade). |\n| 🌳 **Cenário** | Árvores variadas por bioma (carvalho, bétula, salgueiro, cerejeira em flor), grama, flores, samambaias, cogumelos, troncos, juncos e vitórias-régias; cidades com feira, poço, moinho de vento girando, estátua, acampamento com fogueira e placas. |\n| 📖 **História com escolhas** | *A Canção da Aurora*: 12 capítulos contados pela Cronista. Cada capítulo termina numa decisão entre **Coração** e **Ambição** que dá recompensas diferentes e libera finais distintos. O jogo tem **começo e fim de verdade**: um **prólogo em cenas** apresenta o mundo e o objetivo (reunir os **12 fragmentos da Canção**, sempre visív"
+     "md": "| | |\n|---|---|\n| 🗺️ **Mundo** | Continente em grade 8×6: **5 cidades**, **43 campos** de 92–110 tiles e **13 masmorras** com 30 andares. São 78 mapas e cerca de 50 biomas (cerejeiras, jade, fiorde, recife abissal, terra dos gigantes, abismo estelar…). |\n| 👾 **Monstros** | **242 espécies** (53 famílias esculpidas uma a uma, com pelo, escamas, penas, garras, presas e juntas que dobram), **34 chefes** com ataques telegrafados e monstros **elite** com aura dourada. |\n| ⚔️ **Itens** | **1.262 itens**: 233 armas (12 tipos, incluindo soqueiras, instrumentos e grimórios; 10 materiais, versões elementais e únicas), armaduras, escudos, capas, calçados, 34 chapéus visíveis, acessórios e consumíveis. |\n| 👕 **Equipamento visível** | Armadura (pesada, leve ou mística), calçado, escudo, capa, chapéu e arma mudam o personagem, em 3 níveis visuais conforme o material. Armas com refino +7 ou mais brilham. **6 conjuntos** (Lobo do Norte, Sentinela de Prata, Véu da Lua, Escama Rubra, Sombra da Noite e Guarda da Aurora) dão bônus com 2 e 3 peças. A ficha e a dica de cada item mostram o personagem em 3D vestindo a peça. |\n| 🃏 **Essências (cartas)** | Uma por monstro (242), encaixadas em equipamentos com espaços. Há um álbum no Bestiário. |\n| 🔨 **Ferreiro** | Refino até +10 com risco de quebra, e **forja** com 241 receitas a partir de minérios. |\n| 🧙 **Classes** | Aprendiz → **14 classes** (Guardião, Arcanista, Patrulheiro, Clérigo, Ladino, Mercador, Espadachim, Invocador, **Lutador**, **Pistoleiro**, **Bárbaro**, **Herdeiro Dracônico**, **Druida** e o **Super Aprendiz**, que usa as habilidades de todas as primeiras classes e vai até classe 99) → **29 classes avançadas** (Samurai, Ninja, Xamã, Paladino, Necromante, **Sábio**, **Saqueador**, **Dançarino**, **Guerreiro Celeste**, **Médium das Almas**, **Rebelde**, **Artilheiro**, **Destruidor**, **Senhor da Guerra**, **Cavaleiro Dragão**, **Ilusionista**, **Metamorfo**, **Guardião do Bosque**…) → **29 classes Transcendentes** (Shogun, Lich, Santo, **Lenda do Gatilho**, **Titã da Fúria**, **Senhor dos Dragões**, **Mestre das Ilusões**, **Arquidruida**…), liberadas pela **Provação da Transcendência** (classe nv 50 + nível 70: 3 ondas e um Guardião). São **mais de 300 habilidades**: **invocações** (lobos, golems, dragões, almas, torres, manadas, clones), **zonas** no chão (meteoros, minas, espinhos, estandartes, portais), **raios e balas em cadeia**, **teleporte**, **transformações** (urso, felino, dragão, titã), **escudos**, **parar o tempo**, **Fúria** (mais dano com HP baixo) e **Fraqueza** (+25% de dano no alvo). Armas novas: **Pistola** e **Chicote**. |\n| 🎣 **Atividades** | **Pesca** com minijogo (26 peixes por região, até na lava, com álbum e recordes) · **coleta** de ervas e minérios nos mapas · **baús escondidos** em cada mapa (cuidado com mímicos) · **culinária** com 8 pratos de bônus · **3 missões diárias** · **Arena** com ondas infinitas, campeões e loja de medalhas · **eventos do mundo** (Slime Dourado, Chuva de Estrelas, Invasão) · **6 montarias** (até +55% de velocidade). |\n| 🌳 **Cenário** | Árvores variadas por bioma (carvalho, bétula, salgueiro, cerejeira em flor), grama, flores, samambaias, cog"
     },
     {
      "title": "Controles",
@@ -1505,19 +1644,41 @@
   },
   "grand-slam-arcade": {
    "repoUrl": "https://github.com/jaapa07/grand_slam",
-   "pushedAt": "2026-12-14",
+   "pushedAt": "2026-12-22",
    "firstCommit": "2026-11-27",
-   "commitCount": 78,
+   "commitCount": 82,
    "origins": [
     {
      "label": "Claude · tennis-game",
      "url": "https://github.com/jaapa07/Claude/tree/claude/great-darwin-jygi9x/tennis-game",
-     "commitCount": 41,
+     "commitCount": 43,
      "firstCommit": "2026-11-27",
-     "lastCommit": "2026-12-14"
+     "lastCommit": "2026-12-22"
     }
    ],
    "commits": [
+    {
+     "sha": "e47cdfb",
+     "d": "2026-12-22",
+     "s": "Stronger athletes and new racket sounds"
+    },
+    {
+     "sha": "093ce41",
+     "d": "2026-12-22",
+     "s": "Realistic athletes: new bodies, faces, hair and kits"
+    },
+    {
+     "sha": "65fba63",
+     "d": "2026-12-22",
+     "s": "Stronger athletes and new racket sounds",
+     "o": "Claude · tennis-game"
+    },
+    {
+     "sha": "79e091f",
+     "d": "2026-12-22",
+     "s": "Realistic athletes: new bodies, faces, hair and kits",
+     "o": "Claude · tennis-game"
+    },
     {
      "sha": "405c07b",
      "d": "2026-12-14",
@@ -1936,28 +2097,17 @@
      "d": "2026-11-27",
      "s": "Add mobile version: touch controls, fullscreen landscape, PWA, lighter assets",
      "o": "Claude · tennis-game"
-    },
-    {
-     "sha": "342416b",
-     "d": "2026-11-27",
-     "s": "Polish camera, crowd, menus, results and training HUD",
-     "o": "Claude · tennis-game"
-    },
-    {
-     "sha": "1b4c080",
-     "d": "2026-11-27",
-     "s": "Add GRAND SLAM ARCADE: first playable build from the game spec",
-     "o": "Claude · tennis-game"
     }
    ],
    "tags": [],
    "license": null,
    "languages": {
-    "TypeScript": 439062,
+    "TypeScript": 457105,
     "CSS": 81181,
-    "JavaScript": 64528,
-    "HTML": 17936,
-    "Python": 7877
+    "JavaScript": 67259,
+    "HTML": 29465,
+    "Python": 18778,
+    "Shell": 849
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/grand_slam/blob/HEAD/README.md",
@@ -1997,6 +2147,11 @@
      "name": "CREDITS",
      "path": "public/assets/CREDITS.md",
      "url": "https://github.com/jaapa07/grand_slam/blob/HEAD/public/assets/CREDITS.md"
+    },
+    {
+     "name": "README",
+     "path": "tools/rocketbox/README.md",
+     "url": "https://github.com/jaapa07/grand_slam/blob/HEAD/tools/rocketbox/README.md"
     }
    ]
   },
@@ -2441,9 +2596,9 @@
   },
   "rally-pixel": {
    "repoUrl": "https://github.com/jaapa07/Tennis",
-   "pushedAt": "2026-12-13",
+   "pushedAt": "2026-12-22",
    "firstCommit": "2026-12-08",
-   "commitCount": 36,
+   "commitCount": 38,
    "origins": [
     {
      "label": "Claude · rally-pixel",
@@ -2454,6 +2609,16 @@
     }
    ],
    "commits": [
+    {
+     "sha": "8460756",
+     "d": "2026-12-22",
+     "s": "v36: elenco com animação completa e quadras redesenhadas"
+    },
+    {
+     "sha": "fc882bd",
+     "d": "2026-12-22",
+     "s": "v35: botões e painéis novos, quadras e mapa mais limpos, sons e 2 jogadores deitado"
+    },
     {
      "sha": "72f62f4",
      "d": "2026-12-13",
@@ -2639,8 +2804,9 @@
    "tags": [],
    "license": null,
    "languages": {
-    "JavaScript": 321860,
-    "HTML": 63559
+    "JavaScript": 331658,
+    "HTML": 67927,
+    "Python": 17644
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Tennis/blob/HEAD/README.md",
@@ -4783,19 +4949,84 @@
   },
   "ecos-da-ruina": {
    "repoUrl": "https://github.com/jaapa07/ecos_ruina",
-   "pushedAt": "2026-11-24",
+   "pushedAt": "2026-12-22",
    "firstCommit": "2026-11-23",
-   "commitCount": 127,
+   "commitCount": 128,
    "origins": [
     {
      "label": "Claude · ecos_da_ruina",
      "url": "https://github.com/jaapa07/Claude/tree/claude/clever-brown-jt3sky/ecos_da_ruina",
      "commitCount": 100,
      "firstCommit": "2026-11-23",
-     "lastCommit": "2026-11-24"
+     "lastCommit": "2026-12-22"
     }
    ],
    "commits": [
+    {
+     "sha": "7173bdf",
+     "d": "2026-12-22",
+     "s": "Terreno e luz refeitos, chefes redesenhados, revanche dos guardiões, HUD enxuto, controle e Ecos no toque"
+    },
+    {
+     "sha": "c901a6f",
+     "d": "2026-12-22",
+     "s": "Roteiro de fotos de animação para quando o inimigo já sumiu",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "2b226de",
+     "d": "2026-12-22",
+     "s": "Página web: versão nova e dica dos Ecos no toque",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "5855257",
+     "d": "2026-12-22",
+     "s": "Merge: HUD enxuto, listas no toque, fonte com acentos, controle; botões de Eco no toque",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "1a16df0",
+     "d": "2026-12-22",
+     "s": "Interface: HUD enxuto, listas que cabem no toque, fonte com maiúsculas acentuadas e suporte a controle",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "765d665",
+     "d": "2026-12-22",
+     "s": "Modo de fotos das lutas (--revanche --fotos=cervo,rei)",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "1a5462d",
+     "d": "2026-12-22",
+     "s": "Merge: revanche real contra os cinco guardiões, partículas da Ventania e golpe da lança",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "676d7fb",
+     "d": "2026-12-22",
+     "s": "Revanche dos cinco guardiões, partículas da Ventania e golpe da Lança de Cobre",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "7118d20",
+     "d": "2026-12-22",
+     "s": "Docs de terreno e luz; teste de clima confere o tom do ambiente",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "735cc18",
+     "d": "2026-12-22",
+     "s": "Cervo de Ossos e Rei dos Ecos redesenhados",
+     "o": "Claude · ecos_da_ruina"
+    },
+    {
+     "sha": "1737368",
+     "d": "2026-12-22",
+     "s": "Terreno refeito: franjas orgânicas entre chãos, sombras de contato, bordas de muralha, telhados inteiros, detalhes e penumbra com halos de luz",
+     "o": "Claude · ecos_da_ruina"
+    },
     {
      "sha": "803ae0b",
      "d": "2026-11-24",
@@ -5182,80 +5413,14 @@
      "d": "2026-11-23",
      "s": "Floresta completa: Rito da Seiva, segredo da parede musgosa, anel de flores, rito avançado e Grota das Raízes Antigas",
      "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "05dad38",
-     "d": "2026-11-23",
-     "s": "Santuário: descansar fecha o menu e mostra reação (escurece/clareia, brilhos de cura, faixa e texto)",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "03c4eed",
-     "d": "2026-11-23",
-     "s": "Página: versão nos arquivos para o celular não usar cache antigo",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "233fde2",
-     "d": "2026-11-23",
-     "s": "HUD: quadro sem criatura com texto alinhado e dica de captura; textos da habilidade e do modo adaptados ao toque",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "c0d82da",
-     "d": "2026-11-23",
-     "s": "Toque: setas, OK e Voltar maiores e alinhados em duas linhas",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "16a3201",
-     "d": "2026-11-23",
-     "s": "Ignora a pasta local .claude também no projeto",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "32024d4",
-     "d": "2026-11-23",
-     "s": "Toque: setas de menu à esquerda; rodapé mais curto",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "a17330a",
-     "d": "2026-11-23",
-     "s": "Título e página atualizados para as quatro regiões",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "fceea92",
-     "d": "2026-11-23",
-     "s": "Toque: tocar num objeto/NPC anda até ele e interage; setas de menu acima de todas as telas (santuário, saves, submenus); rodapé e avisos adaptados ao celular",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "4c6dde0",
-     "d": "2026-11-23",
-     "s": "Merge da Região 3 + trilhas do Pântano (exploração e chefes), Semente de Vida e Frasco de Seiva acumulam",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "0088a4b",
-     "d": "2026-11-23",
-     "s": "Merge branch 'worktree-agent-ab6847072cd992cbc' into claude/clever-brown-jt3sky",
-     "o": "Claude · ecos_da_ruina"
-    },
-    {
-     "sha": "a358602",
-     "d": "2026-11-23",
-     "s": "Toque: setas, OK e Voltar para título, saves, menus e diálogos; destaque visível no título e seta pula itens desabilitados",
-     "o": "Claude · ecos_da_ruina"
     }
    ],
    "tags": [],
    "license": null,
    "languages": {
-    "GDScript": 1069954,
-    "Python": 358638,
-    "HTML": 10149
+    "GDScript": 1165354,
+    "Python": 368024,
+    "HTML": 10210
    },
    "description": "ecos_ruina",
    "readmePath": "https://github.com/jaapa07/ecos_ruina/blob/HEAD/README.md",

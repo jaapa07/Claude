@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.0 · 2026-12-25
+- 12 jogos novos dos repositórios do GitHub: **Warrior: a Aurora partida**, **Explorer**, **Maré de Vidro**, **Cavaleiro de Valdouro**, **Cavaleiro sideral**, **God Fighters**, **RPG Arcano**, **Chibi Arena**, **Molengo**, **Trincheira Zero**, **Andorinha Solar** e **Testes 3D** (protótipo com quatro cenas 3D). O glbpack ficou de fora, como pedido, e o Mmo também, porque o repositório está vazio.
+- Textos e premissas escritos só com o que está nos README e no código de cada repositório. Capa, banner e galeria com capturas reais dos jogos rodando (computador e celular), mais artes dos repositórios. Tudo também em inglês.
+- Status padrão "Em desenvolvimento" (amarelo); Testes 3D como "Protótipo" (vermelho). RPG Arcano entra sem o botão Jogar. Chibi Arena e Molengo não têm versão publicada, então também ficam sem o botão.
+
 ## 2.6.1 · 2026-12-21
 - Kart Legends 3D ganhou o botão Jogar, com o link https://jaapa07.github.io/kart-legends-3d/ (conferido: o jogo abre e carrega sem erros).
 

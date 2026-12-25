@@ -1243,5 +1243,829 @@
    }
   ],
   "evolution": []
+ },
+ "warrior": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Capítulo 1: Auren no acampamento do Vale do Trigo",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Tela de abertura com o mapa do reino",
+   "from": "capturado rodando o jogo"
+  },
+  "logo": {
+   "w": 900,
+   "h": 750
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de abertura com o mapa do reino",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Conversa com Dona Cota no acampamento",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Auren luta com javalis perto do trigal",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Habilidade de Auren em ação",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com os botões de toque",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 1200,
+    "h": 630,
+    "kind": "arte",
+    "cap": "Logo do Warrior sobre o mapa do mundo",
+    "from": "Warrior/arte/compartilhar.jpg"
+   }
+  ],
+  "evolution": []
+ },
+ "god-fighters": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Confusão com quatro lutadores numa arena de floresta",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Menu principal com o logo e os lutadores",
+   "from": "capturado rodando o jogo"
+  },
+  "logo": {
+   "w": 900,
+   "h": 477
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Menu principal",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Duelo entre Brasa e Vó Zulmira",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Golpe especial no duelo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Confusão com Brasa, Ísis, Loki e Mestre Trovoada",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Luta no celular, na horizontal, com controles de toque",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 1200,
+    "h": 630,
+    "kind": "arte",
+    "cap": "Capa do jogo",
+    "from": "god_fighters/capa.jpg"
+   }
+  ],
+  "evolution": []
+ },
+ "trincheira-zero": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Explosão no Mangue de Sal",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Começo da Missão 1, Mangue de Sal",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Escolha do modo de jogo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Escolha do soldado",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Granada contra os inimigos no mangue",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Modo Horda no celular, na horizontal, com controles de toque",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "rpg-arcano": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Tela inicial: escolha da afinidade de origem",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "O aprendiz na praça da vila",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Escolha da afinidade de origem",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Capítulo 1, O Primeiro Círculo, na praça da vila",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Aprendiz de Fogo lança a Bola de Fogo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Aprendiz de Água lança o Jato d'Água",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "O grimório, com magias, roda dos elementos e conquistas",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 750,
+    "h": 342,
+    "kind": "tela",
+    "cap": "Tela inicial no celular, na horizontal",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "explorer": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Téo e Caramelo na Colina do Primeiro Vento",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Téo e Caramelo na Colina do Primeiro Vento",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título: Campanha ou Ilha livre",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "O chafariz da Vila da Barra",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Chegando ao Cata-vento do Sussurro, na serra",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Nadando nos Lençóis Brancos",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "O mapa ilustrado da ilha",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com botões de toque",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-7",
+    "w": 420,
+    "h": 560,
+    "kind": "arte",
+    "cap": "Téo, o cavaleiro",
+    "from": "MundoAberto/img/herois/teo.jpg"
+   }
+  ],
+  "evolution": []
+ },
+ "mare-de-vidro": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Téo luta contra um Goblin Lanceiro e um lobo",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "A vila do farol, onde a história começa",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título com os quatro heróis",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "A vila do farol vista de cima, na abertura",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Téo na vila, logo depois da abertura",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Luta lateral em tempo real",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com direcional e botões",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "cavaleiro-de-valdouro": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Golpe de espada nos campos, com a vila e a costa ao fundo",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "O cavaleiro diante de um farol apagado",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "O cavaleiro acorda ao lado de um farol, com o castelo selado ao fundo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Correndo morro abaixo rumo à costa",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "O mapa de Valdouro",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com botões de toque",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "cavaleiro-sideral": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Surfando no escudo pelo espaço",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "O cavaleiro é lançado do castelo para o espaço",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título com a escolha do herói",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Golpe de espada diante do castelo guerreiro",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "O cavaleiro ganha o Escudo estelar",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "A partida para o espaço",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com botões de toque",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 512,
+    "h": 512,
+    "kind": "arte",
+    "cap": "Ícone do jogo",
+    "from": "Cavaleiro/icones/icone-512.png"
+   }
+  ],
+  "evolution": []
+ },
+ "andorinha-solar": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "captura",
+   "cap": "Voo em trilho no Recife Aurora, com os alas e a Dona Breu no rádio",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "A nave Andorinha sobre o mar do Recife Aurora",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela inicial",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Pouso na Vila do Recife, para a aventura a pé",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Mapa do arquipélago, com as missões em rotas",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 560,
+    "h": 350,
+    "kind": "arte",
+    "cap": "Postal do Cânion de Vidro, tirado do próprio jogo",
+    "from": "andSolar/assets/cartoes.js"
+   },
+   {
+    "src": "shot-5",
+    "w": 560,
+    "h": 350,
+    "kind": "arte",
+    "cap": "Postal do Abismo Lanterna, com o submarino Raia",
+    "from": "andSolar/assets/cartoes.js"
+   },
+   {
+    "src": "shot-6",
+    "w": 1600,
+    "h": 730,
+    "kind": "tela",
+    "cap": "Jogo no celular, na horizontal",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "chibi-arena": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Tela inicial, com Brasa e a parceira Aurora",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "Brasa e Aurora na arena",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Combate nas Ilhas do Céu, com golpe de fogo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Modo Bagunça: seis chibis, todos contra todos",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Mapa da Aventura, com os seis mundos",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Coleção de heróis",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Forja, para montar um herói novo",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 1200,
+    "h": 1068,
+    "kind": "arte",
+    "cap": "Retratos dos 48 heróis",
+    "from": "Chibi2/herois/retratos.webp"
+   },
+   {
+    "src": "shot-7",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com botões de toque",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "molengo": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Tela inicial, com o time e a gata gigante",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "tela",
+   "cap": "O time diante da gata gigante",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Desenhando um corpo alto para escalar o muro",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "O traço vira massinha: corpo alto, que escala",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Desenhando um corpo redondo no meio da fase",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Corpo redondo, que rola e quebra tijolos",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Guerra de Rabisco, o modelo de batalha na mesma pasta",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Cafuné, o modelo relaxante em que o planeta é uma gata",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-7",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal, com botões na tela",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
+ },
+ "testes-3d": {
+  "credit": {},
+  "banner": {
+   "w": 1920,
+   "h": 1080,
+   "kind": "tela",
+   "cap": "Página inicial, com os quatro protótipos",
+   "from": "capturado rodando o jogo"
+  },
+  "cover": {
+   "w": 800,
+   "h": 1200,
+   "kind": "captura",
+   "cap": "Praia: caminhando na areia da enseada",
+   "from": "capturado rodando o jogo"
+  },
+  "gallery": [
+   {
+    "src": "shot-1",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Galpão: tiro em primeira pessoa",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-2",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Parque aquático: piscina, cascata e toboáguas",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-3",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Praia: vista da enseada no modo Só assistir",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-4",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Canhão: surfe em onda gigante",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-5",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Canhão: jet ski em mar aberto",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-6",
+    "w": 1600,
+    "h": 730,
+    "kind": "captura",
+    "cap": "Canhão no celular, na horizontal, com botões de toque",
+    "from": "capturado rodando o jogo"
+   }
+  ],
+  "evolution": []
  }
 }
