@@ -1,0 +1,109 @@
+# ep|titulo ; quem|fala|pausa depois
+=1|NÍVEL UM
+n|Dizem que a Torre tem sete andares. E que ninguém nunca voltou.|0.4
+s|Bem-vindo, jogador. Nível um. Vida: dez.|0.3
+brasa|Só dez? Meu cachorro tem mais que isso!|0.35
+n|Primeiro andar. Uma gosma.|0.4
+brasa|Só isso? Eu ganho dormindo.|1.3
+n|Dano no monstro: um.|0.9
+n|Dano no Brasa: nove.|0.7
+raio|Quer ajuda? Ou quer morrer sozinho?|0.35
+n|Era o Raio. Também nível um. Também sem juízo.|0.35
+raio|Ela é feita de água. E eu sou feito de trovão.|0.3
+brasa|Então eu seguro, e você frita!|3.2
+s|Monstro derrotado. Nível dois.|3.3
+brasa|Meu cachorro vai ficar orgulhoso! Como é mesmo o nome dele?|0.9
+n|Ninguém achou estranho. Ainda.|0.3
+=2|O BAÚ
++|Antes do segundo andar, eles treinaram. Cem gosmas depois: nível quatro!|1.6
+n|Segundo andar. Uma sala cheia de ouro. E um baú, bem no meio.|0.3
+raio|É armadilha.|0.25
+brasa|É presente!|1.1
+n|Era um mímico. Um baú que come gente.|0.5
+noite|Eu avisei os três últimos. Ninguém escuta o ladrão.|0.35
+n|Noite, o ladrão. Rápido, calado, e devendo dinheiro pra todo mundo.|0.35
+noite|Ele só abre a boca pra morder. É aí que a gente acerta.|0.35
+n|Só faltava alguém capaz de segurar aquela boca aberta.|0.5
+gelo|Com licença.|1.3
+n|Gelo. Nunca fala muito. Nunca precisou.|0.3
+brasa|Agora! Todo mundo na língua!|2.6
+s|Monstro derrotado. Nível cinco. Item raro encontrado.|3.3
+noite|Uma chave dourada! Vou dar pra minha irmã. Eu tenho irmã?|0.9
+n|Quatro heróis subiram a escada. Quatro lembranças ficaram pra trás.|0.3
+=3|A TEIA
++|Cada porta, uma briga. Cada briga, um nível. E o Brasa já era nível nove!|1.6
+n|Terceiro andar. Uma floresta, dentro da torre. E teia por todo lado.|0.3
+selva|Não pisa aí! Nem aí. Nem aí também.|0.35
+n|Selva. Preso de cabeça pra baixo, há três dias.|0.3
+selva|A vista é ótima.|0.6
+n|Então a dona da casa desceu. Oito patas. Oito olhos. Muita fome.|0.7
+lamina|A esquerda é minha.|0.2
+esmeralda|A direita é minha.|0.4
+n|Lâmina e Esmeralda. Irmãos. Quatro espadas, e nenhuma paciência.|0.3
+n|Cada corte, uma pata a menos. Combo de dez. Combo de vinte!|0.5
+selva|Agora é a minha vez. Raízes, subam!|2.8
+s|Monstro derrotado. Nível dez. Combo perfeito.|3.3
+lamina|Mandou bem, parceiro. Qual é o seu nome, mesmo?|0.4
+esmeralda|Para de graça. Eu sou seu irmão.|0.9
+n|Ele não tava brincando.|0.3
+=4|O GOLEM
++|Aranha, baú, esqueleto. Nível onze, quinze, dezoito! Ninguém segurava o Brasa.|1.6
+n|Quarto andar. Uma forja. E um golem do tamanho de um prédio.|0.3
+brasa|Ataque especial!|1.2
+n|Dano: zero. Zero. E zero.|0.5
+lava|Vocês batem que nem criança.|0.35
+n|Lava, o ferreiro. O mais forte da torre. E ainda no nível um.|0.3
+raio|Nível um? E como você não morreu?|0.3
+lava|Eu não subo de nível. Eu subo as armas.|0.4
+n|Três marteladas. Sete armas novas.|0.5
+s|Equipamento lendário. Ataque vezes dez.|0.3
+lava|O núcleo tá no peito. Batam juntos!|3.4
+s|Monstro derrotado. Nível vinte.|3.3
+brasa|Você recusou a experiência. Por quê?|0.4
+lava|Me diz uma coisa. Como é o rosto da sua mãe?|1.0
+n|E o Brasa não soube responder.|0.3
+=5|O REI DOS OSSOS
++|Com a espada nova, ele lutava sozinho contra dez. E ganhava. Nível vinte e oito!|1.6
+n|Quinto andar. Um cemitério de aventureiros. Armadura boa. Nível alto. E ninguém dentro.|0.4
+s|Chefe do andar. O Rei dos Ossos. Nível cinquenta.|0.9
+gelo|Eles não param de levantar.|0.35
+luz|Porque vocês só batem. Eles precisam de luz.|0.4
+n|Luz, o paladino. Fazia dez anos que ele cuidava daqueles mortos.|0.3
+raio|Quem eram eles?|0.3
+luz|Jogadores, como vocês. Cada nível que a torre dá, ela cobra uma lembrança.|0.6
+n|O cachorro. A irmã. O rosto da mãe. Tudo tinha virado número.|0.5
+luz|Eles subiram tanto, que esqueceram de voltar pra casa.|0.6
+gelo|Então vamos acabar com isso.|3.2
+s|Parabéns. Nível trinta.|3.3
+n|Pela primeira vez, ninguém comemorou.|0.5
+n|E no sexto andar, tinha um dragão.|0.3
+=6|O DRAGÃO
++|Dessa vez, ninguém quis treinar. Agora, eles sabiam o preço.|1.7
+n|Sexto andar. O dragão. Nível noventa.|0.9
+fogo|Finalmente, visita! Ele já me queimou três vezes. Adorei!|0.35
+n|Faísca, o monge. O único que ria no meio do fogo.|0.5
+n|Dez heróis atacaram. E a vida do dragão nem se mexeu.|0.5
+luz|O escudo quebrou! Não aguento outro sopro!|0.5
+s|Oferta especial. Um jogador pode receber toda a experiência. Aceita?|0.4
+raio|Brasa, não! Você vai esquecer tudo!|0.5
+brasa|Então lembra por mim.|0.7
+s|Nível trinta. Nível sessenta. Nível noventa e nove.|3.6
+n|Um golpe. Só um.|2.8
+raio|Brasa! A gente conseguiu!|0.9
+brasa|Desculpa. Eu te conheço?|1.3
+n|E ainda faltava um andar.|0.3
+=7|NÍVEL UM, DE NOVO
+n|Sétimo andar. Não tinha monstro. Só um homem, sentado, sozinho.|0.4
+s|Eu sou o Sistema. Eu fui o primeiro jogador.|0.4
+n|Nível infinito. E nenhuma lembrança. Nem o próprio nome.|0.4
+s|Eu junto as lembranças dos outros. Pra ver se alguma é minha.|0.7
+n|Ninguém podia vencer aquilo. Então, o Raio largou a espada.|0.5
+raio|Eu devolvo. Todos os meus níveis.|1.0
+raio|Brasa! Primeiro andar. Você apanhou de uma gosma!|0.5
+n|Um por um, todos devolveram. Dez heróis, no nível um. E inteiros.|0.7
+brasa|Pipoca! O meu cachorro se chama Pipoca!|0.7
+brasa|E você? Vem com a gente, até lembrar do seu nome.|0.7
+s|Acho que era Antônio.|1.6
+n|A torre abriu a porta. Lá fora, tinha sol. E um latido.|1.4
+n|Nível um, de novo. O melhor nível que existe.|6.2
+n|Só que, atrás da torre, tinha outra. Muito maior.|0.5

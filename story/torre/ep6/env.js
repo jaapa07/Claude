@@ -1,0 +1,1 @@
+window.ENV=Array(4000).fill(.6);
