@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 0.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Antes do segundo andar, eles treinaram. Cem gosmas depois: nível quatro!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Segundo andar. Uma sala cheia de ouro. E um baú, bem no meio.",
+   "pause": 0.3
+  },
+  {
+   "v": "raio",
+   "text": "É armadilha.",
+   "pause": 0.25
+  },
+  {
+   "v": "brasa",
+   "text": "É presente!",
+   "pause": 1.1
+  },
+  {
+   "v": "n",
+   "text": "Era um mímico. Um baú que come gente.",
+   "pause": 0.5
+  },
+  {
+   "v": "noite",
+   "text": "Eu avisei os três últimos. Ninguém escuta o ladrão.",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Noite, o ladrão. Rápido, calado, e devendo dinheiro pra todo mundo.",
+   "pause": 0.35
+  },
+  {
+   "v": "noite",
+   "text": "Ele só abre a boca pra morder. É aí que a gente acerta.",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Só faltava alguém capaz de segurar aquela boca aberta.",
+   "pause": 0.5
+  },
+  {
+   "v": "gelo",
+   "text": "Com licença.",
+   "pause": 1.3
+  },
+  {
+   "v": "n",
+   "text": "Gelo. Nunca fala muito. Nunca precisou.",
+   "pause": 0.3
+  },
+  {
+   "v": "brasa",
+   "text": "Agora! Todo mundo na língua!",
+   "pause": 2.6
+  },
+  {
+   "v": "s",
+   "text": "Monstro derrotado. Nível cinco. Item raro encontrado.",
+   "pause": 3.3
+  },
+  {
+   "v": "noite",
+   "text": "Uma chave dourada! Vou dar pra minha irmã. Eu tenho irmã?",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Quatro heróis subiram a escada. Quatro lembranças ficaram pra trás.",
+   "pause": 0.3
+  }
+ ]
+}
