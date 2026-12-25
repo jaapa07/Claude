@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Chibi Aura protótipos</title>
+<meta name="claude:search" content="Três protótipos jogáveis de jogo 3D com cinco lutadores chibi de cabelo espetado: luta 1 contra 1 em torneio, RPG de mundo aberto com voo e missões, e sobrevivência contra hordas. A pessoa escolhe um herói e um jogo, no teclado ou no toque. Visual de anime de batalha, com auras, raios e feixes de energia.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head>
+<body class="inicio">
+<canvas id="tela" aria-label="Jogo"></canvas>
+<main id="inicio">
+  <header><h1>Chibi Aura</h1><button class="som sec"></button></header>
+  <div class="palco"></div>
+  <section class="base">
+    <div class="quem"><div id="ficha"><h2>Volt</h2><p></p></div><div class="her" role="group" aria-label="Escolha o lutador"></div></div>
+    <div class="modos">
+      <button data-modo="arena"><img src="img/modo-arena.webp" alt=""><b>Arena</b><span>Luta 1 contra 1. Vença os outros quatro no torneio.</span></button>
+      <button data-modo="mundo"><img src="img/modo-mundo.webp" alt=""><b>Mundo aberto</b><span>Voe pela ilha, junte o grupo e enfrente o dragão.</span></button>
+      <button data-modo="horda"><img src="img/modo-horda.webp" alt=""><b>Horda</b><span>Aguente cinco minutos e monte seus poderes.</span></button>
+    </div><p id="erro" role="alert"></p>
+  </section>
+</main>
+<div id="jogo"><div id="nums" aria-hidden="true"></div><div id="hud"></div><div id="letreiro" aria-live="polite"></div><ul id="dica" hidden></ul><button id="bpausa" aria-label="Pausar"><i></i><i></i></button>
+  <div id="manche"><i></i></div>
+  <div id="botoes"><button data-tecla="soco">Soco</button><button data-tecla="tiro">Tiro</button><button data-tecla="especial">Especial</button><button data-tecla="carga">Carga</button><button data-tecla="defesa">Defesa</button><button data-tecla="dash">Dash</button><button data-tecla="pulo">Pulo</button></div>
+  <div id="fala" hidden><img alt=""><div><b></b><p></p><span>Continuar</span></div></div>
+</div>
+<div id="cartas" class="veu" role="dialog" aria-modal="true" hidden><h2></h2><div></div></div>
+<div id="painel" class="veu" role="dialog" aria-modal="true" hidden><section><img alt=""><h2></h2><p></p><ul id="ajuda" hidden></ul><div></div><button class="som sec"></button></section></div>
+<div id="carga"><b>Chibi Aura</b><div class="barra"><i></i></div><span>Chamando os lutadores</span></div>
+<script type="module" src="js/main.js"></script>
+</body></html>
