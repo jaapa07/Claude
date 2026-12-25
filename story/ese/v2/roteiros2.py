@@ -13,9 +13,9 @@ m|Ficava na gaveta. Ela tenta há trinta anos. E o dinheiro nunca ligou de *volt
 f|E a *lentilha,:green* coitada?
 m|Só é convidada uma vez por ano. Igual àquele *primo.:blue*
 f|E por que o ano acaba em *dezembro?:yellow*
-m|Essa é de verdade: dezembro vem de *dez.:red* No calendário romano antigo, o ano começava em março.
+m|Essa é de verdade: a palavra dezembro vem do número *dez.:red* No calendário romano antigo, o ano começava em março.
 f|Então a gente ia parar de *contar?:pink*
-m|Hoje ia ser o dia setecentos e quarenta *mil.:yellow* Do mesmo ano. E o boleto, ainda vencendo.
+m|Hoje ia ser o dia setecentos e quarenta *mil.:yellow* Do mesmo ano. E o boleto continua vencendo.
 f|E os fogos, à *meia-noite?:pink*
 m|Os cachorros iam mandar uma carta de *agradecimento.:green* Assinada com a pata.
 f|Mas e a chance de *recomeçar?:blue*
