@@ -125,7 +125,7 @@ m|Todo mundo ia pesar zero quilo. A melhor segunda-feira da *história.:green*
 f|E o café da *manhã?:blue*
 m|Você ia ter que caçar o café. De *canudo.:yellow* Pela sala.
 f|E como ia ficar o *futebol?:green*
-m|Um chute só, e a bola ia parar em *Saturno.:yellow* E o juiz ia dar quarenta anos de acréscimo.
+m|Com um chute só, a bola ia parar em *Saturno.:yellow* E o juiz ia dar quarenta anos de acréscimo.
 f|E o gato, que derruba tudo da *mesa?:pink*
 m|Ele empurra o copo, e o copo não *cai.:red* O trabalho de uma vida, perdido.
 f|E o corpo da gente *muda?:blue*
