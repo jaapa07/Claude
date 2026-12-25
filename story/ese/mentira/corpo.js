@@ -36,7 +36,7 @@ filme({ ep: 30, titulo: ['E SE NÃO', 'EXISTISSE MENTIRA?'], fim: { q: ['A SUA M
   W.responde(Ls(11) - 0.05, 'lab', 'dia', 0, 1.9, 0, { cara: { brow: 0.9 } });
   const dez = (t, at, n) => DZ.forEach((p, i) => { const k = clamp((t - at - i * 0.1) / 0.25); const m = i < n; nar[i].visible = m && k > 0; nar[i].scale.z = Math.max(0.01, k); poe(p, t, -0.9 + (i % 5) * 0.45, i < 5 ? 1.0 : 0.35, 0, null, m && k > 0 ? { brow: 0.9, lid: 0, look: [0, -0.4], smile: 0.3 } : { smile: 0.6 }, i < 5 ? 0 : 0.42); });
   W.corta(w('num', 11, -0.1), 'lab', 'dia', (t, u, d) => { dez(t, w('seis', 11) - 0.1, 6); if (t > w('seis', 11) - 0.15) W.num('MENTIRAM EM 10 MINUTOS', '6 DE CADA 10', '#ff8fc4', 330, 1); return W.mv(u / d, cam(5.6, 1.6, 0, 1.0, 0.8), cam(4.9, 1.5, 0, 1.0, 0.8)); });
-  W.pergunta(12, 'lab', 'dia', 0, 1.9, 0, { cara: { brow: 0.9, look: [0.8, 0.3], smile: 0.3 }, depois: t => W.num('ELA MENTE', t > w('minto', 12) ? 'DETECTADA' : '…', '#ff6a5a', 1080, t > w('Eu', 12) ? 1 : 0) });
+  W.pergunta(12, 'lab', 'dia', 0, 1.9, 0, { cara: { brow: 0.9, look: [0.8, 0.3], smile: 0.3 }, depois: t => W.num('MENTIRA', t > w('minto', 12) ? 'DETECTADA' : '…', '#ff6a5a', 1080, t > w('Eu', 12) ? 1 : 0) });
   W.responde(Ls(13) - 0.05, 'lab', 'dia', 0, 1.9, 0, { quieto: 1, dist: 0.85, cara: { lid: 0.45, brow: 0.2, smile: 0.3 } });
   // ---------- fewer parties ----------
   W.pergunta(14, 'sala', 'dia', 0, 1.9, 0, { lado: -1, cara: { smile: 0.5 } });
