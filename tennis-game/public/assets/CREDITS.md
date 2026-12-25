@@ -8,10 +8,15 @@
 - **Universal Base Characters**, **Universal Animation Library 1 e 2** por Quaternius — CC0 1.0. [quaternius.com](https://quaternius.com)
 - Espelho usado para download: github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender (mesmos arquivos CC0).
 - Rostos, corpos e roupas dos tenistas: **Microsoft Rocketbox Avatar Library**, Copyright (c) 2020 Microsoft, licença MIT (texto em assets/models/real/LICENSE.md). Adaptados ao esqueleto do jogo, com uniformes recoloridos e marcas removidas. [github.com/microsoft/Microsoft-Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)
+- Slice, voleio de esquerda, alcances, saque, quique da bola, troféu e outros gestos: pacote **glbpack** (autoria própria do dono do jogo), usando em parte Universal Animation Library (CC0) e captura de movimento da Carnegie Mellon. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 ## Cenário
+- Raquete, troféu, garrafa e cesto de bolas: pacote **glbpack** (autoria própria do dono do jogo).
+- "Umpire Chair", de Arman.Abgaryan (https://sketchfab.com/3d-models/47bad29b3c7f4da6824ad9f08e1d8603), CC BY 4.0, modificado.
+- "Baseball Cap", de vanart (https://sketchfab.com/3d-models/1c1d34d73fd94e6b9e8f82b1eb7194a0), CC BY 4.0, modificado.
+- "White tennis cap", de assetfactory (https://sketchfab.com/3d-models/868f6de838154a53a1201dac14f04244), CC BY 4.0, modificado.
 - HDRIs por Poly Haven — CC0: kloofendal_48d_partly_cloudy_puresky (Greg Zaal), qwantani_late_afternoon_puresky (Greg Zaal & Jarod Guest), kloofendal_overcast_puresky (Greg Zaal), events_hall_interior. [polyhaven.com](https://polyhaven.com)
-- Modelos por Poly Haven — CC0: potted_plant_01, potted_plant_04, shrub_01, flood_lights, plastic_crate_01, planter_box_01.
+- Modelos por Poly Haven — CC0: potted_plant_01, potted_plant_04, shrub_01, flood_lights, planter_box_01.
 - Materiais PBR por ambientCG — CC0: Grass005, Ground037, Clay005, Asphalt031, Carpet016, Concrete034, Metal032, Wood049, Fabric026, Plastic010. [ambientcg.com](https://ambientcg.com)
 
 ## Áudio

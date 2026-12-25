@@ -1,3 +1,4 @@
+import { BOUNCE } from '../data/bounce';
 import * as THREE from 'three';
 import { Athlete, type AnimName } from './athlete';
 import { Ball } from './ball';
@@ -21,6 +22,7 @@ export type MatchEvent =
   | { type: 'changeEnds' }
   | { type: 'serveReady'; side: Side; second: boolean }
   | { type: 'swing'; side: Side; anim: AnimName }
+  | { type: 'dribble'; pos: Vec3 }
   | { type: 'meter'; side: Side; value: number | null };
 
 interface Intercept { t: number; p: Vec3; bounces: number; kind: 'ground' | 'volley' | 'smash'; }
@@ -37,6 +39,9 @@ const SWING: Record<string, { impact: number; right: number; fwd: number; h: num
   forehand: { impact: 0.245, right: 0.27, fwd: 1.08, h: 0.65 },
   backhand: { impact: 0.245, right: -0.29, fwd: 0.62, h: 0.78 }, // mirrored forehand, two hands
   volley: { impact: 0.255, right: 0.38, fwd: 1.16, h: 1.3 },
+  // glbpack moves (tools/glbpack/clips.mjs), warped to the same lead times
+  slice: { impact: 0.245, right: -0.61, fwd: 0.35, h: 1.0 },
+  volley_bh: { impact: 0.255, right: -0.3, fwd: 0.62, h: 1.3 },
   smash: { impact: 0.385, right: 0.49, fwd: 0.48, h: 1.7 },
   // retarget of a motion-captured two-handed bat swing (optional asset): loaded power forehand
   bb_hit: { impact: 1.42, start: 1.08, right: 0.93, fwd: 0.08, h: 0.76 },
@@ -44,6 +49,7 @@ const SWING: Record<string, { impact: number; right: number; fwd: number; h: num
 // serve: motion-captured overhand throw when available, else the overhead sword clip
 const SERVE_CLIPS = {
   pitch: { start: 1.25, hold: 1.8, impact: 1.97, speed: 1.0, hop: 0.16 },
+  tserve: { start: 0, hold: 0.3, impact: 0.385, speed: 0.8, hop: 0.16 }, // same rhythm as the clip below
   smash: { start: 0, hold: 0.3, impact: 0.385, speed: 0.8, hop: 0.3 },
 };
 type ServeClip = keyof typeof SERVE_CLIPS;
@@ -279,6 +285,7 @@ export class Match {
       if (p.human) p.prevInput = inputs.get(p) ?? p.prevInput;
     }
     this.ball.sync(dt);
+    if (this.phase === 'preServe' && this.ball.held) this.bounceBeforeServe();
     // contact magnet: in the last instants of a swing the ball is drawn onto the racket strings
     for (const p of this.players) {
       if (p.swingT >= 0 && p.swingT < MAGNET && this.lastHitter !== p.side && this.ball.visible) {
@@ -301,6 +308,20 @@ export class Match {
     return !!i && i[key] && !p.prevInput[key];
   }
 
+  private bounceIdx = 0;
+  /** Ball path for the pre-serve bounce: down to the court and back up to the left hand. */
+  private bounceBeforeServe() {
+    const a = this.serverP.athlete, act = a.actions.get('bounce_ball'), w = act?.getEffectiveWeight() ?? 0;
+    if (!act || w < 0.5) { this.bounceIdx = 0; return; }
+    const t = act.time * 30, i = Math.min(BOUNCE.y.length - 2, Math.floor(t));
+    const y = Math.max(0.055, THREE.MathUtils.lerp(BOUNCE.y[i], BOUNCE.y[i + 1], Math.min(1, t - i)));
+    const at = a.root.localToWorld(new THREE.Vector3(BOUNCE.x, y, BOUNCE.z));
+    this.ball.mesh.position.lerp(at, Math.min(1, (w - 0.5) * 2.5));
+    const low = BOUNCE.y.indexOf(Math.min(...BOUNCE.y));
+    if (this.bounceIdx < low && i >= low) this.emit({ type: 'dribble', pos: { x: at.x, y: 0, z: at.z } });
+    this.bounceIdx = i;
+  }
+
   // ------------------------------------------------------------------ serve
   private updatePreServe(dt: number, inputs: Inputs) {
     const sv = this.serverP;
@@ -321,7 +342,9 @@ export class Match {
     const ri = inputs.get(rc) ?? null;
     if (ri) this.movePlayer(rc, ri, dt, 1);
     else rc.athlete.setLoco(0, true);
-    sv.athlete.setLoco(0, false);
+    // the server bounces the ball while getting ready
+    if (this.phaseT > 0.35 && Math.abs(i?.x ?? 0) < 0.2 && sv.athlete.actions.has('bounce_ball')) sv.athlete.play('bounce_ball', { fade: 0.25 });
+    else sv.athlete.setLoco(0, false);
     this.faceNet(sv, dt);
     this.faceNet(rc, dt);
     for (const p of this.players) if (p !== sv && p !== rc) { p.athlete.setLoco(0, true); this.faceNet(p, dt); }
@@ -416,7 +439,7 @@ export class Match {
     const err = (1 - meter) * (second ? 0.6 : 1.4) + (perfect ? 0 : 0.12) + (sv.human ? 0 : DIFFICULTY[sv.diff].error * 0.12);
     const target = { x: tx + (this.rng() - 0.5) * err * 1.6, y: 0, z: rc.end * (depth + (this.rng() - 0.35) * err * 1.8) };
     const head = sv.athlete.racketHeadWorld(new THREE.Vector3());
-    const from = { x: head.x, y: Math.max(2.35, head.y) + stat * 0.15, z: head.z };
+    const from = { x: head.x, y: Math.max(2.35, this.serveClip(sv) === 'tserve' ? 0 : head.y) + stat * 0.15, z: head.z };
     const spin = second ? 0.9 : 0.25;
     const sol = solveShot({ from, target, speed: speedKmh / 3.6, spin, minNetClear: second ? 0.35 : 0.08 });
     this.ball.set(from, sol.v, spin);
@@ -436,6 +459,8 @@ export class Match {
   private onBallHit(side: Side) {
     // the other team plans an intercept
     for (const r of this.team((1 - side) as Side)) {
+      // split step: a small hop as the opponent hits
+      if (!r.athlete.oneShot && !r.charging && !r.diving && Math.hypot(r.vel.x, r.vel.z) < 0.8) r.athlete.play('split_step', { fade: 0.08 });
       r.intercept = null;
       r.aiDecision = null;
       r.aiReact = r.human ? 0 : DIFFICULTY[r.diff].reaction * (0.7 + this.rng() * 0.6);
@@ -709,8 +734,9 @@ export class Match {
     const sp = Math.hypot(p.vel.x, p.vel.z);
     const a = p.athlete;
     p.reactLoop = null;
-    const swinging = a.oneShot && !a.oneShotDone();
-    if (a.oneShot && !swinging) a.releaseOneShot(0.22);
+    if (a.oneShotName === 'split_step' && sp > 0.8) a.releaseOneShot(0.12); // off to the ball
+    const swinging = a.oneShot && a.oneShotName !== 'split_step' && !a.oneShotDone();
+    if (a.oneShot && !swinging && (a.oneShotName !== 'split_step' || a.oneShotDone())) a.releaseOneShot(0.22);
     a.setLoco(sp, this.phase === 'rally' || this.phase === 'preServe');
     const netFacing = p.end === 1 ? Math.PI : 0;
     if (swinging) { this.faceNet(p, dt); return; }
@@ -883,20 +909,29 @@ export class Match {
     if (p.diveUp && p.diveT > T + 1.05) { p.diving = false; p.athlete.releaseOneShot(0.25); p.athlete.play('ready', { fade: 0.25 }); }
   }
 
-  private serveClip(p: PlayerCtl): ServeClip { return p.athlete.actions.has('pitch') ? 'pitch' : 'smash'; }
+  private serveClip(p: PlayerCtl): ServeClip { return p.athlete.actions.has('pitch') ? 'pitch' : p.athlete.actions.has('tserve') ? 'tserve' : 'smash'; }
 
   /** Clip lead time (start -> contact) for a swing. */
   private swingLead(anim: AnimName) { const sw = SWING[anim]; return sw ? sw.impact - (sw.start ?? 0) : 0.24; }
 
   private swingAnimFor(p: PlayerCtl, ic: Intercept): AnimName {
     if (ic.kind === 'smash') return 'smash';
-    if (ic.kind === 'volley') return 'volley';
     const fore = (ic.p.x - p.pos.x) * p.end >= -0.15;
+    if (ic.kind === 'volley') return fore || !p.athlete.actions.has('volley_bh') ? 'volley' : 'volley_bh';
     if (fore && p.athlete.actions.has('bb_hit') && ic.kind === 'ground' && ic.p.y < 1.3 && (p.human ? p.power > 0.75 && p.chargeKind === 'drive' : p.powerPick)) return 'bb_hit';
+    const shot = p.human ? p.chargeKind : p.aiDecision?.kind;
+    if (!fore && (shot === 'slice' || shot === 'drop') && p.athlete.actions.has('slice')) return 'slice';
     return fore ? 'forehand' : 'backhand';
   }
 
   private startSwing(p: PlayerCtl, anim: AnimName, lead: number, from = 0) {
+    // a ball far to the side: same timing, but the body stretches for it
+    const ic = p.intercept;
+    if (ic?.kind === 'ground' && (anim === 'forehand' || anim === 'backhand' || anim === 'slice')) {
+      const side = (ic.p.x - p.pos.x) * p.end;
+      const reach: AnimName | null = anim === 'forehand' && side > 0.95 ? 'lunge_fh' : anim !== 'forehand' && side < -0.95 ? 'lunge_bh' : null;
+      if (reach && p.athlete.actions.has(reach)) anim = reach;
+    }
     p.swingT = lead;
     p.swingAnim = anim;
     p.athlete.play(anim, { fade: from > 0 ? 0.03 : 0.06, from });

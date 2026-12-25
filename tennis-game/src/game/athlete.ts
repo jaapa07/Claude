@@ -6,7 +6,7 @@ import type { PlayerDef } from '../data/content';
 import { mirrorClip, sampleMirroredRacket, twoBoneIK, setWorldQuat, type BackhandData } from './backhand';
 import { fitClothing } from './clothfit';
 import { HEADS } from '../data/heads';
-import { headbandGeometry, makeKitMaterial } from './realbody';
+import { fitHat, headbandGeometry, makeKitMaterial, paintRacket, tuckHair } from './realbody';
 
 // ------------------------------------------------------------------ tennis outfit material
 // The base characters ship as bare bodies. The kit (shirt, shorts, socks, shoes, wrist & head bands, chest logo) is
@@ -323,14 +323,15 @@ function addRim(m: THREE.Material) {
 export type AnimName =
   | 'idle' | 'ready' | 'run' | 'sprint' | 'walk' | 'forehand' | 'backhand' | 'smash' | 'volley' | 'serve' | 'dive' | 'dive_up' | 'dive_l' | 'dive_up_l'
   | 'cheer' | 'dance' | 'upset' | 'frustrated' | 'arms_folded' | 'fist_pump' | 'jump' | 'land' | 'sit' | 'sit_talk' | 'talk'
-  | 'pickup' | 'point' | 'call' | 'interact' | 'roll' | 'pitch' | 'bb_hit' | 'bb_idle';
+  | 'pickup' | 'point' | 'call' | 'interact' | 'roll' | 'pitch' | 'bb_hit' | 'bb_idle'
+  | 'slice' | 'volley_bh' | 'lunge_fh' | 'lunge_bh' | 'tserve' | 'split_step' | 'bounce_ball' | 'trophy' | 'sad' | 'wave' | 'clap';
 
 const LOCO_CYCLE: AnimName[] = ['walk', 'run', 'sprint'];
 /** Long motion-capture clips: where the useful move ends. */
 const CLIP_END: Partial<Record<AnimName, number>> = { bb_hit: 1.9, pitch: 2.7 };
 const NATURAL_SPEED: Record<string, number> = { walk: 1.4, run: 4.0, sprint: 6.4 };
 
-const ONE_SHOT = new Set<AnimName>(['pitch', 'bb_hit', 'forehand', 'backhand', 'smash', 'volley', 'serve', 'dive', 'dive_up', 'dive_l', 'dive_up_l', 'cheer', 'frustrated', 'fist_pump', 'jump', 'land', 'pickup', 'point', 'interact', 'roll']);
+const ONE_SHOT = new Set<AnimName>(['pitch', 'bb_hit', 'forehand', 'backhand', 'smash', 'volley', 'serve', 'dive', 'dive_up', 'dive_l', 'dive_up_l', 'cheer', 'frustrated', 'fist_pump', 'jump', 'land', 'pickup', 'point', 'interact', 'roll', 'slice', 'volley_bh', 'lunge_fh', 'lunge_bh', 'tserve', 'split_step', 'wave']);
 
 /** Downloads the realistic heads these players need (the nine stars are preloaded at boot). */
 export async function loadHeads(defs: Pick<PlayerDef, 'head'>[]) {
@@ -408,7 +409,7 @@ export class Athlete {
         if (!hm.isSkinnedMesh || !bodyMesh) return;
         const bones = hm.skeleton.bones.map((b) => this.bones.get(b.name) ?? b);
         const skel = new THREE.Skeleton(bones, hm.skeleton.boneInverses);
-        const mesh = new THREE.SkinnedMesh(mohawkCut ? mohawk(hm.geometry) : hm.geometry, (hm.material as THREE.MeshStandardMaterial).clone());
+        const mesh = new THREE.SkinnedMesh(mohawkCut ? mohawk(hm.geometry) : natural && def.hat ? tuckHair(hm, def.hat) : hm.geometry, (hm.material as THREE.MeshStandardMaterial).clone());
         const hmat = mesh.material as THREE.MeshStandardMaterial;
         if (!natural) {
           hmat.color = new THREE.Color(def.hairColor).multiplyScalar(2.4);
@@ -461,12 +462,13 @@ export class Athlete {
         hb.castShadow = true;
         headBone.add(hb);
       }
-      if (def.hat && !real) add(def.hat, new THREE.MeshStandardMaterial({ color: def.hatColor ?? '#ffffff', roughness: 0.7, side: THREE.DoubleSide }));
+      if (def.hat && real) headBone.add(fitHat(def.hat, def.hatColor ?? '#ffffff'));
+      else if (def.hat) add(def.hat, new THREE.MeshStandardMaterial({ color: def.hatColor ?? '#ffffff', roughness: 0.7, side: THREE.DoubleSide }));
     }
     if (def.beard && !real) attachHair('models/hair_beard.glb');
 
     this.mixer = new THREE.AnimationMixer(this.model);
-    for (const clip of [...Assets.g('models/anims.glb').animations, ...Assets.extraClips]) {
+    for (const clip of [...Assets.g('models/anims.glb').animations, ...(Assets.gltf.get('models/tennis_clips.glb')?.animations ?? []), ...Assets.extraClips]) {
       const a = this.mixer.clipAction(clip);
       if (ONE_SHOT.has(clip.name as AnimName)) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
       a.enabled = true;
@@ -499,13 +501,9 @@ export class Athlete {
         const m = o as THREE.Mesh;
         if (m.isMesh) {
           m.castShadow = true;
-          if ((m.material as THREE.MeshStandardMaterial).name === 'frame') {
-            const mm = (m.material as THREE.MeshStandardMaterial).clone();
-            mm.color = new THREE.Color(def.racket);
-            m.material = mm;
-          }
         }
       });
+      paintRacket(r, def.racket);
       r.rotation.set(Math.PI / 2, Math.PI / 2, 0); // handle across the fist (knuckle line = hand +z), face normal = palm normal
       r.position.set(-0.02, 0.075, -0.07);
       r.scale.setScalar(1.05);
@@ -765,6 +763,7 @@ export class Athlete {
       this.tail.rotation.x = -0.25 * run + Math.sin(this.tailT * 1.7) * 0.04;
     }
     if (this.procedural) this.applyProcedural(dt, false);
+    if (this.trophy) this.updateTrophy();
     if (this.oneShotName === 'backhand' && this.oneShot) this.applyTwoHand(this.oneShot.time, this.shotW);
   }
 
@@ -873,6 +872,25 @@ export class Athlete {
     this.lookAt = save.lookAt; this.chestYaw = save.chestYaw;
     const bhAct = s.acts.find(([n]) => n === 'backhand');
     if (bhAct) this.applyTwoHand(bhAct[1], bhAct[2]);
+  }
+
+  private trophy: THREE.Object3D | null = null;
+  /** The champion lifts the cup: it rides between the two hands. */
+  liftTrophy() {
+    if (this.disposed || this.trophy) return;
+    this.trophy = Assets.g('models/props/trophy.glb').scene.clone(true);
+    this.trophy.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; });
+    this.trophy.scale.setScalar(1.15);
+    this.root.add(this.trophy);
+    if (this.racket) this.racket.visible = false;
+    this.play('trophy', { fade: 0.3 });
+  }
+  private updateTrophy() {
+    const l = this.bones.get('hand_l'), r = this.bones.get('hand_r');
+    if (!this.trophy || !l || !r) return;
+    const a = l.getWorldPosition(new THREE.Vector3()), b = r.getWorldPosition(new THREE.Vector3());
+    this.root.worldToLocal(a.add(b).multiplyScalar(0.5));
+    this.trophy.position.copy(a).add(new THREE.Vector3(0, -0.1, 0.03));
   }
 
   restoreFromReplay() {

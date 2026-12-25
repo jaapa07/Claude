@@ -207,9 +207,9 @@ function toMenu() {
   });
 }
 
-function playMatch(p1: PlayerDef, p2: PlayerDef, venue: VenueDef, cfg: MatchConfig, difficulty: DifficultyId, p2Human: boolean, subtitle: string, onEnd: (won: boolean, s: Session) => void, partners?: [PlayerDef, PlayerDef]) {
+function playMatch(p1: PlayerDef, p2: PlayerDef, venue: VenueDef, cfg: MatchConfig, difficulty: DifficultyId, p2Human: boolean, subtitle: string, onEnd: (won: boolean, s: Session) => void, partners?: [PlayerDef, PlayerDef], final = false) {
   const missing = [p1, p2, ...(partners ?? [])].filter((p) => !Portraits.has(p.id));
-  if (missing.length) { renderPortraits(missing).then(() => playMatch(p1, p2, venue, cfg, difficulty, p2Human, subtitle, onEnd, partners)); return; }
+  if (missing.length) { renderPortraits(missing).then(() => playMatch(p1, p2, venue, cfg, difficulty, p2Human, subtitle, onEnd, partners, final)); return; }
   S.vsScreen(p1, p2, venue, subtitle, () => {
     document.getElementById('fade')!.classList.add('on');
     setTimeout(() => {
@@ -217,7 +217,7 @@ function playMatch(p1: PlayerDef, p2: PlayerDef, venue: VenueDef, cfg: MatchConf
         endSession();
         mode = 'match';
         Input.twoKeyboards = p2Human;
-        session = new Session(R, { p1, p2, venue, cfg, difficulty, p2Human, intro: true, partners }, S.ui());
+        session = new Session(R, { p1, p2, venue, cfg, difficulty, p2Human, intro: true, partners, final }, S.ui());
         matchStart = performance.now();
         Audio.music(null);
         Audio.play('crowd_cheer', { vol: 0.5 });
@@ -304,7 +304,7 @@ function startArcade(me: PlayerDef) {
             ['MENU PRINCIPAL', () => { endSession(); toMenu(); }],
           ]);
         }
-      });
+      }, undefined, stageI === ladder.length - 1);
     }, () => { endSession(); toMenu(); });
   };
   run(0);
@@ -405,7 +405,7 @@ function careerEvent(c: CareerData, ev: EventDef, round: number, opps: PlayerDef
         endSession();
         C.messagePanel(champion ? `CAMPEÃO DO ${cat.label}!` : 'FIM DO TORNEIO', [`${ev.name}: ${champion ? 'título!' : names[round].toLowerCase()}`, `+${pts} pontos · +$ ${prize.toLocaleString('pt-BR')}`, `Ranking: nº ${before} → nº ${after}${after === 1 ? ' · NÚMERO 1 DO MUNDO!' : ''}`], 'CONTINUAR', () => careerHome(c), champion);
       }]]);
-    }, ev.doubles && partner && oppPartner ? [partner, oppPartner] : undefined);
+    }, ev.doubles && partner && oppPartner ? [partner, oppPartner] : undefined, round === ev.rounds - 1);
   }, () => { advanceWeek(c); careerHome(c); });
 }
 

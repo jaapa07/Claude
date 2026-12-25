@@ -175,11 +175,11 @@ export const Assets = new AssetStore();
 
 export const CORE_ASSETS = {
   gltf: [
-    'models/athlete_m.glb', 'models/athlete_f.glb', 'models/anims.glb', 'models/real/body_m.glb', 'models/real/body_f.glb', ...PLAYERS.flatMap((p) => (p.head ? [`models/real/head_${p.head}.glb`] : [])), 'models/crowd_m.glb', 'models/crowd_f.glb',
+    'models/athlete_m.glb', 'models/athlete_f.glb', 'models/anims.glb', 'models/tennis_clips.glb', 'models/real/body_m.glb', 'models/real/body_f.glb', ...PLAYERS.flatMap((p) => (p.head ? [`models/real/head_${p.head}.glb`] : [])), 'models/crowd_m.glb', 'models/crowd_f.glb',
     'models/hair_simpleparted.glb', 'models/hair_long.glb', 'models/hair_buns.glb', 'models/hair_buzzed.glb', 'models/hair_buzzedfemale.glb', 'models/hair_beard.glb',
     'models/props/racket.glb', 'models/props/ball.glb', 'models/props/net.glb', 'models/props/umpire_chair.glb', 'models/props/bench.glb',
     'models/props/potted_plant_01.glb', 'models/props/potted_plant_04.glb', 'models/props/shrub_01.glb', 'models/props/flood_lights.glb',
-    'models/props/plastic_crate_01.glb', 'models/props/planter_box_01.glb',
+    'models/props/planter_box_01.glb', 'models/props/trophy.glb', 'models/props/bottle.glb', 'models/props/ball_basket.glb', 'models/props/cap.glb', 'models/props/visor.glb',
   ],
   tex: [
     'textures/court_lines.png', 'textures/fx_dot.png', 'textures/court_zone.png', 'textures/grass_wear.png', 'textures/grass_stripes.png', 'textures/sponsor_atlas.webp',

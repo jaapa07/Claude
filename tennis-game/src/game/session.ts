@@ -19,6 +19,8 @@ export interface SessionOptions {
   p1: PlayerDef; p2: PlayerDef; venue: VenueDef; cfg: MatchConfig; difficulty: DifficultyId; p2Human: boolean; demo?: boolean; intro?: boolean;
   /** Doubles: [your partner, opponent's partner]. */
   partners?: [PlayerDef, PlayerDef];
+  /** Final of a tournament: the winner lifts the cup. */
+  final?: boolean;
 }
 
 type Flow = 'intro' | 'play' | 'afterPoint' | 'replay' | 'changeEnds' | 'matchEnd' | 'done';
@@ -135,7 +137,7 @@ export class Session {
     // racket swing arcs and footwork dust
     m.players.forEach((p, i) => {
       const a = p.athlete;
-      const swinging = !!a.oneShot && ['forehand', 'backhand', 'volley', 'smash', 'bb_hit', 'pitch'].includes(a.oneShotName ?? '') && a.oneShot.time < a.oneShot.getClip().duration * 0.75;
+      const swinging = !!a.oneShot && ['forehand', 'backhand', 'volley', 'smash', 'bb_hit', 'pitch', 'slice', 'volley_bh', 'lunge_fh', 'lunge_bh', 'tserve'].includes(a.oneShotName ?? '') && a.oneShot.time < a.oneShot.getClip().duration * 0.75;
       const grip = a.racket ? a.racket.getWorldPosition(new THREE.Vector3()) : null;
       this.fx.swingTrail(i, swinging ? a.racketHeadWorld(new THREE.Vector3()) : null, swinging ? grip : null, this.r.camera);
       const acc = a.accel.length();
@@ -263,6 +265,8 @@ export class Session {
     const l = m.players[1 - m.score.winner!];
     w.athlete.play('cheer', { fade: 0.2 });
     l.athlete.play('frustrated', { fade: 0.2 });
+    this.later(() => l.athlete.play('sad', { fade: 0.4 }), 1100);
+    this.later(() => { if (this.opts.final && !this.opts.demo) w.athlete.liftTrophy(); else w.athlete.play('wave', { fade: 0.35 }); }, this.opts.final ? 900 : 2300);
     this.cam.set({ kind: 'orbit', center: w.pos.clone().add(new THREE.Vector3(0, 1.2, 0)), radius: 4.5, height: 2.4, speed: 0.35, angle: 0 });
     this.venue.crowd.standing = 1;
     this.venue.crowd.excitement = 2;
@@ -369,6 +373,12 @@ export class Session {
           this.fx.dust(at, this.opts.venue.surface.tex, 1.6);
           this.later(() => this.fx.dust(at, this.opts.venue.surface.tex, 1.0), 90);
           this.cam.addShake(0.06);
+          break;
+        }
+        case 'dribble': {
+          const p = new THREE.Vector3(e.pos.x, 0.02, e.pos.z);
+          const surf = ['hard', 'clay', 'grass', 'carpet'].includes(this.opts.venue.surface.tex) ? this.opts.venue.surface.tex : 'hard';
+          Audio.vary(`bounce_${surf}`, 3, { vol: this.distGain(p) * 0.4, rate: 0.95 + Math.random() * 0.1 });
           break;
         }
         case 'bounce': {

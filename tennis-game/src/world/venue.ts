@@ -417,6 +417,7 @@ export class Venue {
     // --- umpire chair, benches, plants, crates
     const chair = Assets.g('models/props/umpire_chair.glb').scene.clone(true);
     chair.position.set(-BOARD_X + 1.6, 0, 0);
+    chair.rotation.y = Math.PI / 2;
     chair.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     this.group.add(chair);
     // players' benches with canopies either side of the umpire, a ball cart across the court
@@ -447,7 +448,7 @@ export class Venue {
       if (def.id === 'lawn') for (const sx of [-1, 1]) for (const z of [-15, 15]) placeProp('models/props/shrub_01.glb', sx * (BOARD_X + 2.2), z, 1.1, Math.random() * 6);
       for (const sx of [-1, 1]) placeProp('models/props/planter_box_01.glb', sx * (BOARD_X + 0.8), sx * 12.5, 0.7, Math.PI / 2);
     }
-    placeProp('models/props/plastic_crate_01.glb', BOARD_X - 0.4, -3.0, 0.35);
+    placeProp('models/props/ball_basket.glb', BOARD_X - 0.6, -3.0, 0.78, -1.2);
 
     // broadcast dressing: serve-speed and clock boards on the far wall, sponsor cube by the net, TV cameras
     const boardBox = (tex: string, x: number) => {
@@ -492,7 +493,7 @@ export class Venue {
     // --- officials & ball kids (same character models, uniform outfits)
     const official = { body: 'm' as const, hair: 'hair_simpleparted', skinTint: '#e2b48c', hairColor: '#3a2a1a', shirt: def.officialColor, shirtAccent: '#e9e4d8', shorts: def.officialPants, socks: def.officialPants, shoes: '#111111', headband: undefined, sponsor: 2, racket: '#000', suit: true };
     this.umpire = new Athlete(official, { racket: false });
-    this.umpire.root.position.set(-BOARD_X + 1.6, 2.04, 0);
+    this.umpire.root.position.set(-BOARD_X + 1.6, 1.22, 0);
     this.umpire.root.rotation.y = Math.PI / 2;
     this.umpire.root.scale.setScalar(0.95);
     this.umpire.play('sit', { fade: 0 });

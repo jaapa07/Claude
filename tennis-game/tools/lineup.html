@@ -5,9 +5,10 @@ import { Assets, CORE_ASSETS } from '/src/core/assets.ts';
 import { Athlete, loadHeads } from '/src/game/athlete.ts';
 import { PLAYERS } from '/src/data/content.ts';
 import { rival, setTour } from '/src/game/career.ts';
-await Promise.all([Assets.loadAll({ gltf: CORE_ASSETS.gltf.filter((x) => /athlete|real|anims|hair|racket/.test(x)), tex: ['textures/sponsor_atlas.webp', 'textures/fabric_normal.webp'], hdr: ['sky/harbor.jpg'] }), Assets.loadExtraClips('models/mixamo_clips.json')]);
+await Promise.all([Assets.loadAll({ gltf: CORE_ASSETS.gltf.filter((x) => /athlete|real|anims|clips|hair|racket|cap|visor|trophy/.test(x)), tex: ['textures/sponsor_atlas.webp', 'textures/fabric_normal.webp'], hdr: ['sky/harbor.jpg'] }), Assets.loadExtraClips('models/mixamo_clips.json')]);
 const q = new URLSearchParams(location.search), views = (q.get('view') || 'body').split(','), anims = (q.get('anims') || 'idle:0.3').split(',');
 let L = (q.get('ids') || PLAYERS.map((p) => p.id).join()).split(',').map((i) => PLAYERS.find((p) => p.id === i) || (/^r[mf]\d/.test(i) ? (setTour(i[1]), rival(+i.slice(2), 1)) : null) || { ...PLAYERS[i[0] === 'f' ? 7 : 0], id: i, head: i });
+const hat = q.get('hat'); if (hat) L = L.map((p) => ({ ...p, headband: undefined, hat, hatColor: q.get('hatc') || '#ffffff' }));
 await loadHeads(L);
 const cells = L.flatMap((p) => anims.flatMap((a) => views.map((v) => [p, a, v])));
 const C = +(q.get('cols') || Math.ceil(Math.sqrt(cells.length * 2))), N = Math.ceil(cells.length / C), W = innerWidth / C, H = innerHeight / N;
@@ -18,7 +19,7 @@ cells.forEach(([p, an, v], i) => {
   const s = new THREE.Scene(); s.background = new THREE.Color('#8fa2b3'); s.environment = env; s.environmentIntensity = 0.7;
   const d = new THREE.DirectionalLight('#fff4e6', 3); d.position.set(1.5, 3, 3); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); d.shadow.camera.left = d.shadow.camera.bottom = -2; d.shadow.camera.right = d.shadow.camera.top = 2; d.shadow.bias = -0.0005; d.shadow.normalBias = 0.02; s.add(d);
   const a = new Athlete(p); s.add(a.root); const hm = q.get('hair'); if (hm) a.root.traverse((o) => { if (hm === 'nohead' && o.material?.name === 'RbHead') o.visible = false; if (hm === 'plain' && o.material?.name === 'KitBody') o.material = new THREE.MeshStandardMaterial({ color: '#f80', side: 2 }); if (hm === 'noshadow') o.receiveShadow = o.castShadow = false; if (hm === 'frontkit' && o.material?.name === 'KitBody') o.material.side = 0; if (o.material?.name === 'RbHair') { if (hm === 'basic') o.material = new THREE.MeshBasicMaterial({ map: o.material.map, alphaTest: 0.4, side: 2 }); if (hm === 'nocast') o.castShadow = false; if (hm === 'norecv') o.receiveShadow = false; if (hm === 'front') o.material.side = 0; } }); a.procedural = false; const [n, t] = an.split(':');
-  a.play(n, { fade: 0 }); (a.oneShot || a.actions.get(n)).time = +(t || 0) * a.actions.get(n).getClip().duration; a.update(0); a.root.updateMatrixWorld(true);
+  a.play(n, { fade: 0 }); (a.oneShot || a.actions.get(n)).time = +(t || 0) * a.actions.get(n).getClip().duration; if (n === 'trophy') a.liftTrophy(); a.update(0); a.root.updateMatrixWorld(true);
   const cam = new THREE.PerspectiveCamera(24, W / H, 0.05, 50), h = a.bones.get('Head').getWorldPosition(new THREE.Vector3()), c = a.bones.get('pelvis').getWorldPosition(new THREE.Vector3());
   if (v === 'head') { cam.position.set(h.x + 0.35, h.y + 0.1, h.z + 1.05); cam.lookAt(h.x, h.y + 0.06, h.z); }
   else if (v === 'chest') { cam.position.set(h.x + 0.9, h.y, h.z + 1.4); cam.lookAt(h.x, h.y - 0.2, h.z); }

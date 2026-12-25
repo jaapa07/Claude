@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Assets } from '../core/assets';
+import { paintRacket } from '../game/realbody';
 
 // Court-side furniture modelled from primitives (art board: player bench with canopy, serve-speed board, ball cart).
 
@@ -59,10 +60,10 @@ export function playerBench(accent: string, bannerTex: string, seatColor = '#1f3
   const drape = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, 0.03), towel.material);
   drape.position.set(0.86, 0.95, -0.15);
   drape.rotation.x = -0.12;
-  const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.24, 12), new THREE.MeshPhysicalMaterial({ color: '#8fd3ff', transparent: true, opacity: 0.7, roughness: 0.1 }));
-  bottle.position.set(-0.05, 0.68, 0.12);
-  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.04, 8), new THREE.MeshStandardMaterial({ color: '#2a6cf0' }));
-  cap.position.set(-0.05, 0.82, 0.12);
+  const bottle = Assets.g('models/props/bottle.glb').scene.clone(true);
+  bottle.position.set(-0.05, 0.56, 0.12);
+  const bottle2 = bottle.clone(true);
+  bottle2.position.set(0.18, 0.56, 0.16); bottle2.rotation.y = 1.9;
   const cooler = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.42, 0.38), new THREE.MeshStandardMaterial({ color: '#2b55c8', roughness: 0.45 }));
   cooler.position.set(1.62, 0.27, 0.1);
   const lid = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.06, 0.4), new THREE.MeshStandardMaterial({ color: '#f2f2f2', roughness: 0.4 }));
@@ -72,10 +73,11 @@ export function playerBench(accent: string, bannerTex: string, seatColor = '#1f3
   bag.position.set(-1.0, 0.22, 0.5);
   const balls = new THREE.InstancedMesh(new THREE.SphereGeometry(0.033, 12, 8), new THREE.MeshStandardMaterial({ color: '#d9f03a', roughness: 0.8 }), 3);
   [[-0.45, 0.09, 0.62], [-0.38, 0.09, 0.66], [-0.41, 0.15, 0.64]].forEach(([x, y, z], i) => { balls.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, y, z)); });
-  g.add(towel, drape, bottle, cap, cooler, lid, bag, balls);
+  g.add(towel, drape, bottle, bottle2, cooler, lid, bag, balls);
   const racket = Assets.gltf.get('models/props/racket.glb');
   if (racket) {
     const r = racket.scene.clone(true);
+    paintRacket(r, accent);
     const s = new THREE.Box3().setFromObject(r).getSize(new THREE.Vector3());
     r.scale.setScalar(0.68 / Math.max(s.x, s.y, s.z));
     r.position.set(-0.7, 0.36, 0.45);

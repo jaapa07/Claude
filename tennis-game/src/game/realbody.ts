@@ -105,3 +105,73 @@ export function headbandGeometry(h: HeadInfo) {
   bandCache.set(h, g);
   return g;
 }
+
+// ------------------------------------------------------------------ racket, cap and visor (glbpack models)
+/** One racket model for everybody: the paint texture marks (alpha) what takes the player's colour. */
+export function paintRacket(racket: THREE.Object3D, color: string) {
+  racket.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const src = m.material as THREE.MeshStandardMaterial;
+    if (src.name === 'fita') { const c = src.clone(); c.color.set(color); m.material = c; }
+    if (src.name !== 'pintura') return;
+    const c = src.clone(), tint = { value: new THREE.Color(color) };
+    c.metalness = 0.1; c.roughness = 0.32;
+    c.onBeforeCompile = (sh) => {
+      sh.uniforms.uPaint = tint;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uPaint;')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uPaint, clamp((1.0 - sampledDiffuseColor.a) * 2.0, 0.0, 1.0)); diffuseColor.a = 1.0;');
+    };
+    c.customProgramCacheKey = () => 'racketpaint';
+    m.material = c;
+  });
+}
+
+/** Where hats sit, in head-bone space, and how much larger than the source heads ours are. */
+const HAT = { y: 0.134, z: -0.0035, sx: 1.09, sy: 1.04, sz: 1.06 };
+export function fitHat(kind: 'cap' | 'visor', color: string) {
+  const g = Assets.g(`models/props/${kind}.glb`).scene.clone(true);
+  g.position.set(0, HAT.y, HAT.z);
+  g.rotation.x = -0.0325;
+  g.scale.set(HAT.sx, HAT.sy, HAT.sz);
+  const main = new THREE.Color(color), light = main.r + main.g + main.b > 2.4;
+  g.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    m.castShadow = true;
+    const c = (m.material as THREE.MeshStandardMaterial).clone();
+    if (c.name === 'tecido_aba') { if (light) c.color.set('#1c2a4d'); else c.color.copy(main).multiplyScalar(0.55); } // brim: navy under a white cap, else a darker shade
+    else if (/^tecido/.test(c.name)) c.color.copy(main);
+    c.side = THREE.DoubleSide;
+    m.material = c;
+  });
+  return g;
+}
+
+const tucked = new WeakMap<THREE.BufferGeometry, Partial<Record<'cap' | 'visor', THREE.BufferGeometry>>>();
+/** Copy of a head or hair mesh pressed flat where the hat covers it, so nothing pokes through the fabric. */
+export function tuckHair(mesh: THREE.SkinnedMesh, kind: 'cap' | 'visor') {
+  const src = mesh.geometry, done = tucked.get(src)?.[kind];
+  if (done) return done;
+  const g = src.clone(), p = src.getAttribute('position'), out = new Float32Array(p.count * 3), v = new THREE.Vector3();
+  const i = mesh.skeleton.bones.findIndex((b) => b.name === 'Head');
+  const toHead = mesh.skeleton.boneInverses[i].clone().multiply(mesh.bindMatrix), back = toHead.clone().invert();
+  const R = [0.086 * HAT.sx, 0.104 * HAT.sy, 0.1 * HAT.sz], cz = HAT.z + 0.008;
+  for (let k = 0; k < p.count; k++) {
+    v.fromBufferAttribute(p, k).applyMatrix4(toHead);
+    const h = v.y - HAT.y - (v.z - HAT.z) * 0.03;
+    const x = v.x / R[0], z = (v.z - cz) / R[2], y = kind === 'cap' ? Math.max(0, h) / R[1] : 0;
+    const d = Math.hypot(x, y, z);
+    let s = THREE.MathUtils.smoothstep(h, -0.045, -0.012);
+    if (kind === 'visor') s *= 1 - THREE.MathUtils.smoothstep(h, 0.045, 0.075);
+    if (d > 0.93 && s > 0) {
+      const f = 1 + (0.93 / d - 1) * s;
+      v.x *= f; v.z = cz + (v.z - cz) * f;
+      if (kind === 'cap' && h > 0) v.y = HAT.y + (v.y - HAT.y) * f;
+    }
+    v.applyMatrix4(back).toArray(out, k * 3);
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(out, 3));
+  tucked.set(src, { ...tucked.get(src), [kind]: g });
+  return g;
+}
