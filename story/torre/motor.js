@@ -56,7 +56,7 @@ const clarao = (k, col = '#fff') => { if (k > 0) { c.globalAlpha = clamp(k); c.f
 
 
 let CAPT = null, CAPN = 0; // on the animated cover every title line slams in, one after another
-const letra = (txt, x, y, z, col, o = {}) => { if (CAPT !== null) { const v = (CAPT - 0.12 - 0.22 * CAPN++) / 0.2; if (v <= 0) return; o = { ...o, k: (o.k ?? 1) * (1 + 1.4 * (1 - out(v)) + 0.02 * sin(CAPT * 9)), a: (o.a ?? 1) * clamp(v * 3) }; } letra_(txt, x, y, z, col, o); };
+const letra = (txt, x, y, z, col, o = {}) => { if (CAPT !== null) { const v = (CAPT - 0.12 - 0.22 * CAPN++) / 0.2; if (v <= 0) return; o = { ...o, k: 0.88 * (o.k ?? 1) * (1 + 1.4 * (1 - out(v)) + 0.02 * sin(CAPT * 9)), a: (o.a ?? 1) * clamp(v * 3) }; } letra_(txt, x, y, z, col, o); };
 const letra_ = (s, x, y, z, col = '#fff', o = {}) => sv(() => { c.translate(x, y); if (o.rot) c.rotate(o.rot); if (o.sk) c.transform(1, 0, o.sk, 1, 0, 0); if (o.k != null) c.scale(o.k, o.k); if (o.a != null) c.globalAlpha *= o.a; c.font = `${z}px Osw`; c.textAlign = o.al || 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; if (o.max) { const w = c.measureText(s).width; if (w > o.max) c.scale(o.max / w, o.max / w); } c.lineWidth = z * (o.lw ?? 0.24); c.strokeStyle = o.bo || '#140a24'; c.strokeText(s, 0, z * 0.05); c.fillStyle = col; c.fillText(s, 0, 0); });
 // ---------- timing marks, sound cues, music sections ----------
 const nz = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');

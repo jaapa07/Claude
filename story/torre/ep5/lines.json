@@ -1,0 +1,78 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Com a espada nova, ele lutava sozinho contra dez. Depois, contra cinquenta. E nem suava! Só que, às vezes, ele esquecia o caminho de volta. Nível vinte e oito!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Quinto andar. Um cemitério de aventureiros. Armadura boa. Nível alto. E ninguém dentro.",
+   "pause": 0.4
+  },
+  {
+   "v": "s",
+   "text": "Chefe do andar. O Rei dos Ossos. Nível cinquenta.",
+   "pause": 0.9
+  },
+  {
+   "v": "gelo",
+   "text": "Eles não param de levantar.",
+   "pause": 0.35
+  },
+  {
+   "v": "luz",
+   "text": "Porque vocês só batem. Eles precisam de luz.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Luz, o paladino. Fazia dez anos que ele cuidava daqueles mortos.",
+   "pause": 0.3
+  },
+  {
+   "v": "raio",
+   "text": "Quem eram eles?",
+   "pause": 0.3
+  },
+  {
+   "v": "luz",
+   "text": "Jogadores, como vocês. Cada nível que a torre dá, ela cobra uma lembrança.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "O cachorro. A irmã. O rosto da mãe. Tudo tinha virado número.",
+   "pause": 0.5
+  },
+  {
+   "v": "luz",
+   "text": "Eles subiram tanto, que esqueceram de voltar pra casa.",
+   "pause": 0.6
+  },
+  {
+   "v": "gelo",
+   "text": "Então vamos acabar com isso.",
+   "pause": 3.2
+  },
+  {
+   "v": "s",
+   "text": "Parabéns. Nível trinta.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "Pela primeira vez, ninguém comemorou.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "E no sexto andar, tinha um dragão.",
+   "pause": 0.3
+  }
+ ]
+}
