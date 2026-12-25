@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Cada porta, uma briga. Cada briga, um nível. O braço nem doía mais. E ninguém chamava o Brasa de fraco. Nível nove!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Terceiro andar. Uma floresta, dentro da torre. E teia por todo lado.",
+   "pause": 0.3
+  },
+  {
+   "v": "selva",
+   "text": "Não pisa aí! Nem aí. Nem aí também.",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Selva. Preso de cabeça pra baixo, há três dias.",
+   "pause": 0.3
+  },
+  {
+   "v": "selva",
+   "text": "A vista é ótima.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Então a dona da casa desceu. Oito patas. Oito olhos. Muita fome.",
+   "pause": 0.7
+  },
+  {
+   "v": "lamina",
+   "text": "A esquerda é minha.",
+   "pause": 0.2
+  },
+  {
+   "v": "esmeralda",
+   "text": "A direita é minha.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Lâmina e Esmeralda. Irmãos. Quatro espadas, e nenhuma paciência.",
+   "pause": 0.3
+  },
+  {
+   "v": "n",
+   "text": "Cada corte, uma pata a menos. Combo de dez. Combo de vinte!",
+   "pause": 0.5
+  },
+  {
+   "v": "selva",
+   "text": "Agora é a minha vez. Raízes, subam!",
+   "pause": 2.8
+  },
+  {
+   "v": "s",
+   "text": "Monstro vencido. Nível dez. Combo perfeito.",
+   "pause": 3.3
+  },
+  {
+   "v": "lamina",
+   "text": "Mandou bem, parceiro. Qual é o seu nome, mesmo?",
+   "pause": 0.4
+  },
+  {
+   "v": "esmeralda",
+   "text": "Para de graça. Eu sou seu irmão.",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Ele não tava brincando.",
+   "pause": 0.3
+  }
+ ]
+}
