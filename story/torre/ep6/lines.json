@@ -1,0 +1,78 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Dessa vez, ninguém quis treinar. Agora, eles sabiam o preço. Ficaram em volta do fogo, contando histórias, pra não esquecer. O Raio contou a da gosma três vezes.",
+   "pause": 1.7
+  },
+  {
+   "v": "n",
+   "text": "Sexto andar. O dragão. Nível noventa.",
+   "pause": 0.9
+  },
+  {
+   "v": "fogo",
+   "text": "Finalmente, visita! Ele já me queimou três vezes. Adorei!",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Faísca, o monge. O único que ria no meio do fogo.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Dez heróis atacaram. E a vida do dragão nem se mexeu.",
+   "pause": 0.5
+  },
+  {
+   "v": "luz",
+   "text": "O escudo quebrou! Não aguento outro sopro!",
+   "pause": 0.5
+  },
+  {
+   "v": "s",
+   "text": "Oferta especial. Um jogador pode receber toda a experiência. Aceita?",
+   "pause": 0.4
+  },
+  {
+   "v": "raio",
+   "text": "Brasa, não! Você vai esquecer tudo!",
+   "pause": 0.5
+  },
+  {
+   "v": "brasa",
+   "text": "Então lembra por mim.",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Nível trinta. Nível sessenta. Nível noventa e nove.",
+   "pause": 3.6
+  },
+  {
+   "v": "n",
+   "text": "Um golpe. Só um.",
+   "pause": 2.8
+  },
+  {
+   "v": "raio",
+   "text": "Brasa! A gente conseguiu!",
+   "pause": 0.9
+  },
+  {
+   "v": "brasa",
+   "text": "Desculpa. Eu te conheço?",
+   "pause": 1.3
+  },
+  {
+   "v": "n",
+   "text": "E ainda faltava um andar.",
+   "pause": 0.3
+  }
+ ]
+}
