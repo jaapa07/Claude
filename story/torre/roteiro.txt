@@ -1,5 +1,6 @@
 # ep|titulo ; quem|fala|pausa depois
 =1|NÍVEL UM
++|Esse é o Brasa. Um dia, ele vai derrubar um dragão com um golpe só. Nível noventa e nove! Mas essa história começa antes. Com ele apanhando de uma gosma.|1.6
 n|Dizem que a Torre tem sete andares. E que ninguém nunca voltou.|0.4
 s|Bem-vindo, jogador. Nível um. Vida: dez.|0.3
 brasa|Só dez? Meu cachorro tem mais que isso!|0.35
@@ -10,12 +11,12 @@ n|Dano no Brasa: nove.|0.7
 raio|Quer ajuda? Ou quer morrer sozinho?|0.35
 n|Era o Raio. Também nível um. Também sem juízo.|0.35
 raio|Ela é feita de água. E eu sou feito de trovão.|0.3
-brasa|Então eu seguro, e você frita!|3.2
+brasa|Então eu seguro, e você frita!|4.0
 s|Monstro vencido. Nível dois.|3.3
 brasa|Meu cachorro vai ficar orgulhoso! Como é mesmo o nome dele?|0.9
 n|Ninguém achou estranho. Ainda.|0.3
 =2|O BAÚ
-+|Antes do segundo andar, eles treinaram. Cem gosmas depois: nível quatro!|1.6
++|O Brasa era fraco, e odiava isso. Então, ele treinou. Dez gosmas. Cinquenta gosmas. Cem gosmas! Nível quatro.|1.6
 n|Segundo andar. Uma sala cheia de ouro. E um baú, bem no meio.|0.3
 raio|É armadilha.|0.25
 brasa|É presente!|1.1
@@ -31,7 +32,7 @@ s|Monstro vencido. Nível cinco. Item raro encontrado.|3.3
 noite|Uma chave dourada! Vou dar pra minha irmã. Eu tenho irmã?|0.9
 n|Quatro heróis subiram a escada. Quatro lembranças ficaram pra trás.|0.3
 =3|A TEIA
-+|Cada porta, uma briga. Cada briga, um nível. E o Brasa já era nível nove!|1.6
++|Cada porta, uma briga. Cada briga, um nível. O braço nem doía mais. E ninguém chamava o Brasa de fraco. Nível nove!|1.6
 n|Terceiro andar. Uma floresta, dentro da torre. E teia por todo lado.|0.3
 selva|Não pisa aí! Nem aí. Nem aí também.|0.35
 n|Selva. Preso de cabeça pra baixo, há três dias.|0.3
@@ -47,7 +48,7 @@ lamina|Mandou bem, parceiro. Qual é o seu nome, mesmo?|0.4
 esmeralda|Para de graça. Eu sou seu irmão.|0.9
 n|Ele não tava brincando.|0.3
 =4|O GOLEM
-+|Aranha, baú, esqueleto. Nível onze, quinze, dezoito! Ninguém segurava o Brasa.|1.6
++|Aranha, baú, esqueleto. Nível onze, quinze, dezoito! O monstro que antes batia nele, agora fugia dele. O Brasa não era mais aquele que apanhava de gosma.|1.6
 n|Quarto andar. Uma forja. E um golem do tamanho de um prédio.|0.3
 brasa|Ataque especial!|1.2
 n|Dano: zero. Zero. E zero.|0.5
@@ -63,7 +64,7 @@ brasa|Você recusou a experiência. Por quê?|0.4
 lava|Me diz uma coisa. Como é o rosto da sua mãe?|1.0
 n|E o Brasa não soube responder.|0.3
 =5|O REI DOS OSSOS
-+|Com a espada nova, ele lutava sozinho contra dez. E ganhava. Nível vinte e oito!|1.6
++|Com a espada nova, ele lutava sozinho contra dez. Depois, contra cinquenta. E nem suava! Só que, às vezes, ele esquecia o caminho de volta. Nível vinte e oito!|1.6
 n|Quinto andar. Um cemitério de aventureiros. Armadura boa. Nível alto. E ninguém dentro.|0.4
 s|Chefe do andar. O Rei dos Ossos. Nível cinquenta.|0.9
 gelo|Eles não param de levantar.|0.35
@@ -78,7 +79,7 @@ s|Parabéns. Nível trinta.|3.3
 n|Pela primeira vez, ninguém comemorou.|0.5
 n|E no sexto andar, tinha um dragão.|0.3
 =6|O DRAGÃO
-+|Dessa vez, ninguém quis treinar. Agora, eles sabiam o preço.|1.7
++|Dessa vez, ninguém quis treinar. Agora, eles sabiam o preço. Ficaram em volta do fogo, contando histórias, pra não esquecer. O Raio contou a da gosma três vezes.|1.7
 n|Sexto andar. O dragão. Nível noventa.|0.9
 fogo|Finalmente, visita! Ele já me queimou três vezes. Adorei!|0.35
 n|Faísca, o monge. O único que ria no meio do fogo.|0.5

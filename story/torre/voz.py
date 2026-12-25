@@ -16,4 +16,4 @@ for i,(v,t,p,j) in enumerate(L):
     f+=",loudnorm=I=-18:TP=-2:LRA=7,aresample=48000"
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{src}/{ep}_{j:02d}.wav','-af',f,'-ac','1','-c:a','pcm_s16le',f'{A}/ep{ep}/vo/raw{i:02d}.wav'],check=True)
     out.append(dict(v=v,text=t,pause=float(p)))
-json.dump(dict(engine='files',asr_lang='pt',whisper='small',lead=.5 if L[0][0]=='t' else 1.7,lines=out),open(f'{A}/ep{ep}/lines.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(engine='files',asr_lang='pt',whisper='small',lead=2.5 if L[0][0]=='t' else 3.7,lines=out),open(f'{A}/ep{ep}/lines.json','w'),ensure_ascii=False,indent=1)
