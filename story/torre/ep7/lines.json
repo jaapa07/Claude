@@ -1,0 +1,78 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 3.7,
+ "lines": [
+  {
+   "v": "n",
+   "text": "Sétimo andar. Não tinha monstro. Só um homem, sentado, sozinho.",
+   "pause": 0.4
+  },
+  {
+   "v": "s",
+   "text": "Eu sou o Sistema. Eu fui o primeiro jogador.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Nível infinito. E nenhuma lembrança. Nem o próprio nome.",
+   "pause": 0.4
+  },
+  {
+   "v": "s",
+   "text": "Eu junto as lembranças dos outros. Pra ver se alguma é minha.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Ninguém podia vencer aquilo. Então, o Raio largou a espada.",
+   "pause": 0.5
+  },
+  {
+   "v": "raio",
+   "text": "Eu devolvo. Todos os meus níveis.",
+   "pause": 1.0
+  },
+  {
+   "v": "raio",
+   "text": "Brasa! Primeiro andar. Você apanhou de uma gosma!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Um por um, todos devolveram. Dez heróis, no nível um. E inteiros.",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "Pipoca! O meu cachorro se chama Pipoca!",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "E você? Vem com a gente, até lembrar do seu nome.",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Acho que era Antônio.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "A torre abriu a porta. Lá fora, tinha sol. E um latido.",
+   "pause": 1.4
+  },
+  {
+   "v": "n",
+   "text": "Nível um, de novo. O melhor nível que existe.",
+   "pause": 6.2
+  },
+  {
+   "v": "n",
+   "text": "Só que, atrás da torre, tinha outra. Muito maior.",
+   "pause": 0.5
+  }
+ ]
+}
