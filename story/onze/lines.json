@@ -1,0 +1,15 @@
+{"engine":"files","align":"asr","asr_lang":"pt","whisper":"small","lead":0.75,
+"lines":[
+{"v":"n","text":"Onze heróis. Um monstro. E ninguém conseguia vencer.","pause":0.3},
+{"v":"n","text":"O da espada de fogo foi primeiro. Sozinho, claro.","pause":0.25},
+{"v":"brasa","text":"Deixa comigo!","pause":1.55},
+{"v":"n","text":"Durou dois segundos.","pause":0.55},
+{"v":"n","text":"Depois veio o raio. Veio o gelo. Veio a noite.","pause":0.75},
+{"v":"n","text":"Um por um, todos caíram. E a cada golpe, o monstro ficava maior.","pause":0.7},
+{"v":"ouro","text":"Espera aí. Esse cabelo... é o meu cabelo!","pause":0.75},
+{"v":"n","text":"O monstro não veio de longe. Ele era feito das sombras deles.","pause":0.35},
+{"v":"n","text":"Quanto mais cada um brilhava sozinho, maior a sombra que deixava.","pause":0.5},
+{"v":"ouro","text":"Então ninguém mais luta sozinho. Todo mundo, junto!","pause":0.6},
+{"v":"n","text":"Onze luzes, lado a lado. E a luz de um apagou a sombra do outro.","pause":6.6},
+{"v":"n","text":"E o monstro? Ficou deste tamanho.","pause":0.45},
+{"v":"fogo","text":"Posso ficar com ele?","pause":0.3}]}
