@@ -2,11 +2,11 @@
  "engine": "files",
  "asr_lang": "pt",
  "whisper": "small",
- "lead": 0.5,
+ "lead": 2.5,
  "lines": [
   {
    "v": "t",
-   "text": "Antes do segundo andar, eles treinaram. Cem gosmas depois: nível quatro!",
+   "text": "O Brasa era fraco, e odiava isso. Então, ele treinou. Dez gosmas. Cinquenta gosmas. Cem gosmas! Nível quatro.",
    "pause": 1.6
   },
   {
@@ -66,7 +66,7 @@
   },
   {
    "v": "s",
-   "text": "Monstro derrotado. Nível cinco. Item raro encontrado.",
+   "text": "Monstro vencido. Nível cinco. Item raro encontrado.",
    "pause": 3.3
   },
   {
