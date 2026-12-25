@@ -95,7 +95,7 @@ def align(text, raw):
         def fit(h):                                        # share of the script's words heard with a believable length
             blocks = difflib.SequenceMatcher(a=want, b=[norm(x[0]) for x in h], autojunk=False).get_matching_blocks()
             return sum(h[b + n][2] - h[b + n][1] > 0.03 for _, b, size in blocks for n in range(size)) / max(1, len(want))
-        if fit(heard) < 0.8:                               # the prompt sometimes makes whisper skip a sentence: listen again without it
+        if fit(heard) < 0.95:                              # the prompt sometimes makes whisper skip a sentence: listen again without it
             segs, _ = whisper().transcribe(audio, language=spec.get("asr_lang", "en"), word_timestamps=True)
             again = [(w.word, w.start, w.end) for s in segs for w in s.words]
             if fit(again) > fit(heard): heard = again
