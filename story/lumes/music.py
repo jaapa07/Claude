@@ -81,10 +81,10 @@ for t in (.15,.4,.65,.9): whoosh(t-.1,.25); boom(t,.25,.5)
 boom(1.3,.9); boom(5.3,.8,2); charge(5.6,2.4,.16); 
 # lines: start, text (same as film.js) -> typing blips, one pitch per voice
 VOX={'v':38,'n':64,'d':60,'r':67,'f':57,'s':55,'o':50}
-for who,t,s,e in [('v',5.7,'A luz do sol agora é minha!',8),('n',8.1,'Só cinco lumes, juntos, podem trazer o dia de volta.',10.5),('r',12,'Vai enfrentar o Vazio sozinho?',13.4),('d',13.5,'Sozinho, não. Vem comigo!',14.8),('f',16.65,'Já tava na hora de botar fogo nisso!',18.6),('s',29.45,'Cheguei. Deixa esse comigo.',30.8),('o',33.7,'Eu já servi ao Vazio. Sei como ele cai.',36.3),('v',39.2,'Cinco faíscas... contra a noite?',40.5),('d',44.4,'Sozinho eu não consigo...',45.5),('f',45.6,'E quem disse que você tá sozinho?',47.3),('n',55,'E o dia voltou. Porque nenhum lume brilha sozinho.',57.7)]:
+for who,t,s,e in [('v',5.7,'A luz do sol agora é minha!',8),('n',8.1,'Só cinco lumes, juntos, podem trazer o dia de volta.',10.5),('r',11.8,'Vai enfrentar o Vazio sozinho?',13.4),('d',13.5,'Sozinho, não. Vem comigo!',14.8),('f',16.65,'Já tava na hora de botar fogo nisso!',18.6),('s',29.45,'Cheguei. Deixa esse comigo.',30.8),('o',33.7,'Eu já servi ao Vazio. Sei como ele cai.',36.3),('v',39.2,'Cinco faíscas... contra a noite?',40.5),('d',44.35,'Sozinho eu não consigo...',45.5),('f',45.93,'E quem disse que você tá sozinho?',47.3),('n',54.6,'E o dia voltou. Porque nenhum lume brilha sozinho.',57.7)]:
     for i in range(0,len(s),2):
         if s[i].isalpha() or s[i]==',':
-            n=int(.045*SR); k=np.arange(n)/SR; put(FX,t+.12+i/42,osc(hz(VOX[who]+(ord(s[i])%5)),n,'sq',.5)*np.exp(-k*50),.17)
+            n=int(.045*SR); k=np.arange(n)/SR; put(FX,t+.12+i/42,osc(hz(VOX[who]+(ord(s[i])%5)),n,'sq',.5)*np.exp(-k*50),.045)
 for i in range(4): slash(10.6+i*.37,.06)
 J=(69,74,78,81,86)
 zap(14.75,.5); boom(14.75,.6); up(14.95,J); boom(18.1,.9); slash(18.05,.4); charge(17.4,.65,.2); up(18.85,J)
@@ -96,7 +96,7 @@ charge(35.8,.75,.25); boom(36.55,1,1.6); up(36.75,J)
 for i,t in enumerate((41.05,41.55,42.05,42.55)): whoosh(t-.2,.35); boom(t,.4,.5); [zap,slash,slash,slash][i](t,.35)
 charge(42.9,.7,.4); boom(43.6,1.5,2.4); put(FX,43.6,nz(1.5,60,900)*np.exp(-np.arange(int(1.5*SR))/SR*3),.6)
 for i in range(16): up(46+i*.09,(74+[0,4,7,12][i%4]+i//4*2,),.08)
-boom(47.95,1.4,2); charge(47.95,1.35,.35,80); boom(48.35,.8); boom(48.6,.6); charge(49.3,.75,.5,110); boom(50.02,1.3,1.5)
+boom(47.95,1.4,2); charge(47.6,.75,.35,80); boom(48.3,.35); charge(49.45,.6,.5,110); boom(50.02,1.3,1.5)
 n=int(3.2*SR); k=np.arange(n)/SR; put(FX,50.0,(nz(3.2,80,2600)*.55+osc(82+6*np.sin(2*np.pi*17*k),n,'saw')*.4)*np.minimum(1,k*20)*(.6+.4*k/3.2)*np.clip((3.2-k)/.1,0,1),.34)
 boom(51.3,1.2,1.2); boom(52.35,1.7,2.6); put(FX,52.4,nz(2.6,40,700)*np.exp(-np.arange(int(2.6*SR))/SR*1.6),.9)
 up(54.6,(77,81,84,89),.09); up(57.8,(74,78,81,86,90),.15); up(58.35,(76,),.12)
@@ -106,6 +106,19 @@ def echo(x):
     return y
 FX=echo(FX); env=np.convolve(np.abs(FX),np.ones(2400)/2400,'same') if False else np.abs(FX)
 c=np.cumsum(np.r_[0,env]); w=4800; i=np.arange(len(FX)); a=(c[np.minimum(i+w,len(FX))]-c[np.maximum(i-w,0)])/(2*w); duck=1-.55*np.clip(a/.25,0,1)
-L=echo(L)*duck*.9+FX; R=echo(R)*duck*.9+FX; X=np.tanh(np.stack([L,R],1)[:N]*1.0); X[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
+# --- voices: take, start, semitones, extra tempo. She narrates; he plays every character, each with his own pitch
+VO=[('00_2',.45,0,1),('01_1',5.75,-4,.92),('02_0',8.1,0,1),('03_0',11.75,1.6,1),('04_0',13.52,0,1),('05_0',16.62,-1,1.03),('06_0',20.98,0,1),('07_1',29.38,-1.8,1),
+    ('08_2',33.62,-2.6,1),('09_0',36.95,0,1),('10_1',39.12,-4,1),('11_0',44.32,0,1),('12_2',45.98,-1,1.03),('13_1',48.33,0,.92),('14_1',54.55,0,1.03)]
+VB=np.zeros(len(L)); 
+for f,t,st,tm in VO:
+    k=2**(st/12); evil=st==-4
+    af=f"silenceremove=stop_periods=-1:stop_duration=0.42:stop_threshold=-34dB:stop_silence=0.3,asetrate={int(24000*k)},aresample=48000,atempo={tm/k**(.35 if evil else 1):.4f},highpass=f=75,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=90"
+    if evil: af+=",bass=g=5,aecho=.85:.7:60|110:.35|.22"
+    elif f[:2]=='13': af+=",aecho=.85:.7:90|180:.4|.25"
+    x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f'vo/t{f}.wav','-af',af,'-ac','1','-ar','48000','-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').astype(float)
+    a=np.abs(x); x=x/np.sqrt((x[a>.02]**2).mean())*.17; print(f,'%.2f -> %.2f'%(t,t+len(x)/SR)); put(VB,t,x)
+c=np.cumsum(np.r_[0,np.abs(VB)]); w=7200; av=(c[np.minimum(i+w,len(FX))]-c[np.maximum(i-w,0)])/(2*w); vd=1-.68*np.clip(av/.05,0,1); fd=1-.72*np.clip(av/.05,0,1)
+bed=np.stack([(echo(L)*duck*.9*vd+FX*fd),(echo(R)*duck*.9*vd+FX*fd)],1)[:N]; bed=np.tanh(bed); bed*=.55/np.abs(bed).max(); X=np.tanh((bed+VB[:N,None]*1.0)*1.25); X[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
+q=np.abs(VB[:N])>.02; print('voz acima da trilha: %.1f dB'%(20*np.log10(np.sqrt((VB[:N][q]**2).mean())/np.sqrt((bed[q]**2).mean()))))
 with wave.open('raw.wav','wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((X/np.abs(X).max()*.95*32767).astype('<i2').tobytes())
 subprocess.run('ffmpeg -y -loglevel error -i raw.wav -af loudnorm=I=-14:TP=-1.2:LRA=9 -ar 48000 mix.wav && rm raw.wav',shell=True,check=True)
