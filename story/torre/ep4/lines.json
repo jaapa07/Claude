@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Aranha, baú, esqueleto. Nível onze, quinze, dezoito! O monstro que antes batia nele, agora fugia dele. O Brasa não era mais aquele que apanhava de gosma.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Quarto andar. Uma forja. E um golem do tamanho de um prédio.",
+   "pause": 0.3
+  },
+  {
+   "v": "brasa",
+   "text": "Ataque especial!",
+   "pause": 1.2
+  },
+  {
+   "v": "n",
+   "text": "Dano: zero. Zero. E zero.",
+   "pause": 0.5
+  },
+  {
+   "v": "lava",
+   "text": "Vocês batem que nem criança.",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Lava, o ferreiro. O mais forte da torre. E ainda no nível um.",
+   "pause": 0.3
+  },
+  {
+   "v": "raio",
+   "text": "Nível um? E como você não morreu?",
+   "pause": 0.3
+  },
+  {
+   "v": "lava",
+   "text": "Eu não subo de nível. Eu subo as armas.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Três marteladas. Sete armas novas.",
+   "pause": 0.5
+  },
+  {
+   "v": "s",
+   "text": "Equipamento lendário. Ataque vezes dez.",
+   "pause": 0.3
+  },
+  {
+   "v": "lava",
+   "text": "O núcleo tá no peito. Batam juntos!",
+   "pause": 3.4
+  },
+  {
+   "v": "s",
+   "text": "Monstro vencido. Nível vinte.",
+   "pause": 3.3
+  },
+  {
+   "v": "brasa",
+   "text": "Você recusou a experiência. Por quê?",
+   "pause": 0.4
+  },
+  {
+   "v": "lava",
+   "text": "Me diz uma coisa. Como é o rosto da sua mãe?",
+   "pause": 1.0
+  },
+  {
+   "v": "n",
+   "text": "E o Brasa não soube responder.",
+   "pause": 0.3
+  }
+ ]
+}
