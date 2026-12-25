@@ -2,8 +2,13 @@
  "engine": "files",
  "asr_lang": "pt",
  "whisper": "small",
- "lead": 1.7,
+ "lead": 2.5,
  "lines": [
+  {
+   "v": "t",
+   "text": "Esse é o Brasa. Um dia, ele vai derrubar um dragão com um golpe só. Nível noventa e nove! Mas essa história começa antes. Com ele apanhando de uma gosma.",
+   "pause": 1.6
+  },
   {
    "v": "n",
    "text": "Dizem que a Torre tem sete andares. E que ninguém nunca voltou.",
@@ -57,11 +62,11 @@
   {
    "v": "brasa",
    "text": "Então eu seguro, e você frita!",
-   "pause": 3.2
+   "pause": 4.0
   },
   {
    "v": "s",
-   "text": "Monstro derrotado. Nível dois.",
+   "text": "Monstro vencido. Nível dois.",
    "pause": 3.3
   },
   {
