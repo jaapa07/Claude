@@ -4,7 +4,7 @@ n|Dizem que a Torre tem sete andares. E que ninguém nunca voltou.|0.4
 s|Bem-vindo, jogador. Nível um. Vida: dez.|0.3
 brasa|Só dez? Meu cachorro tem mais que isso!|0.35
 n|Primeiro andar. Uma gosma.|0.4
-brasa|Só isso? Eu ganho dormindo.|1.3
+brasa|Só isso? Essa eu ganho dormindo.|1.3
 n|Dano no monstro: um.|0.9
 n|Dano no Brasa: nove.|0.7
 raio|Quer ajuda? Ou quer morrer sozinho?|0.35

@@ -1,0 +1,78 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 1.7,
+ "lines": [
+  {
+   "v": "n",
+   "text": "Dizem que a Torre tem sete andares. E que ninguém nunca voltou.",
+   "pause": 0.4
+  },
+  {
+   "v": "s",
+   "text": "Bem-vindo, jogador. Nível um. Vida: dez.",
+   "pause": 0.3
+  },
+  {
+   "v": "brasa",
+   "text": "Só dez? Meu cachorro tem mais que isso!",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Primeiro andar. Uma gosma.",
+   "pause": 0.4
+  },
+  {
+   "v": "brasa",
+   "text": "Só isso? Essa eu ganho dormindo.",
+   "pause": 1.3
+  },
+  {
+   "v": "n",
+   "text": "Dano no monstro: um.",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Dano no Brasa: nove.",
+   "pause": 0.7
+  },
+  {
+   "v": "raio",
+   "text": "Quer ajuda? Ou quer morrer sozinho?",
+   "pause": 0.35
+  },
+  {
+   "v": "n",
+   "text": "Era o Raio. Também nível um. Também sem juízo.",
+   "pause": 0.35
+  },
+  {
+   "v": "raio",
+   "text": "Ela é feita de água. E eu sou feito de trovão.",
+   "pause": 0.3
+  },
+  {
+   "v": "brasa",
+   "text": "Então eu seguro, e você frita!",
+   "pause": 3.2
+  },
+  {
+   "v": "s",
+   "text": "Monstro derrotado. Nível dois.",
+   "pause": 3.3
+  },
+  {
+   "v": "brasa",
+   "text": "Meu cachorro vai ficar orgulhoso! Como é mesmo o nome dele?",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Ninguém achou estranho. Ainda.",
+   "pause": 0.3
+  }
+ ]
+}
