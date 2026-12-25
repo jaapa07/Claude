@@ -23,9 +23,9 @@ m|Aí, numa noite qualquer, alguém ia olhar pro relógio, e contar: três, dois
 f|E a *dieta?:red*
 m|Segunda-feira.
 f|E você? Qual promessa você nunca *cumpre?:pink* Comenta aí! E feliz *Ano-Novo!:yellow*''',
-'mae':'''f|E se não existisse *mãe?:yellow*|.35
+'mae':'''f|E se não existisse *mãe:yellow* no mundo?|.35
 m|Primeira coisa: ninguém ia achar mais *nada:red* dentro de casa. O Brasil inteiro procurando a outra meia.
-f|Mas eu já procurei, e não tá *lá!:pink*
+f|Mas eu já olhei tudo, e não tá lá *dentro!:pink*
 m|Aí ela abre a mesma gaveta, e acha em dois segundos. Isso não é mãe. É *radar.:yellow*
 f|E o casaco, na hora de *sair?:blue*
 m|Todo mundo ia passar *frio.:blue* Porque quem sente o seu frio é ela.

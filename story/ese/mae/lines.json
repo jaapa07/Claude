@@ -10,9 +10,9 @@
  "lines": [
   {
    "v": "f",
-   "text": "E se não existisse mãe?",
+   "text": "E se não existisse mãe no mundo?",
    "key": {
-    "mãe?": "yellow"
+    "mãe": "yellow"
    },
    "pause": 0.35
   },
@@ -25,9 +25,9 @@
   },
   {
    "v": "f",
-   "text": "Mas eu já procurei, e não tá lá!",
+   "text": "Mas eu já olhei tudo, e não tá lá dentro!",
    "key": {
-    "lá!": "pink"
+    "dentro!": "pink"
    }
   },
   {
