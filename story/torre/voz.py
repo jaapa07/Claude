@@ -1,7 +1,7 @@
 """voz.py EP WAV_DIR : the raw lines -> per-character pitch and colour -> epN/vo/rawNN.wav + epN/lines.json (then engine/voice.py)."""
 import sys,os,json,subprocess
 A=os.path.dirname(os.path.abspath(__file__));ep=sys.argv[1];src=sys.argv[2]
-P=dict(t=1,n=1,s=1,a=.9,brasa=1,raio=1.02,gelo=.85,noite=.92,fogo=1.08,luz=.95,lamina=1.05,esmeralda=1.03,lava=.84,selva=1.07)
+P=dict(t=1,n=1,s=1,a=.95,brasa=1,raio=1.02,gelo=.9,noite=.92,fogo=1.08,luz=1.03,lamina=1.05,esmeralda=1.03,lava=.88,selva=1.07)
 ROB="aecho=0.8:0.7:9|17:0.45|0.3,chorus=0.7:0.8:22:0.35:0.6:1.5,highpass=f=140"
 cur=None;L=[]
 for r in open(A+'/roteiro.txt'):
