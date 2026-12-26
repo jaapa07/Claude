@@ -211,7 +211,7 @@ x|Eles não desistem nunca?|0.7
 =14|NÍVEL CEM
 +|Ele já apanhou de uma gosma. Já esqueceu o nome do próprio cachorro. Já perdeu pra ele mesmo. Hoje, ele sobe a última escada. E não sobe sozinho.|1.7
 n|Andar noventa e nove. O topo do mundo.|0.4
-x|Sozinho, você não ganha de mim.|0.35
+x|Você não ganha de mim sozinho.|0.35
 brasa|Eu nunca tô sozinho.|0.5
 n|Soco contra soco. Espada contra espada.|2.6
 x|Por que você é mais forte?|0.4
