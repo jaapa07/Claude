@@ -4,18 +4,19 @@ import { FOLHAS } from './folhas.js';
 const H = {
   teo: { alt: 186, corre: ['r4', 'r3', 'r2', 'r1', 'r4', 'r3', 'r2', 'r1'], lento: ['p2', 'p6', 'p4', 'p5', 'p2', 'p6', 'p4', 'p5'], anda: { d: ['d3', 'd2', 'd4', 'd', 'm3', 'm2', 'm4', 'd'], u: ['u2', 'u5', 'u2', 'u', 'u3', 'u4', 'u3', 'u'] },
     q: { idleB: 'idle', w1: 'h1', s1: 'h4', f1: 'h5', w2: 'h6', s2: 'c4', f2: 'c5', w3: 'v3', s3: 'v4', f3: 'v6', a1: 'v1', cast: 'c2', castB: 'c3', solta: 'c5', jump: 'r2', fall: 'r1' }, cara: { triste: 'neutro' }, olhos: [[136, 125, 21, 17], [200, 125, 17, 17]], boca: [166, 80, 8] },
-  iara: { alt: 178, corre: ['p2', 'r2', 'r3', 'p1', 'p2', 'r2', 'r3', 'p1'], lento: ['p1', 'p1', 'p2', 'p3', 'p1', 'p1', 'p2', 'p3'],
+  iara: { alt: 171, corre: ['r1', 'r2', 'r5', 'r4', 'r1', 'r2', 'r5', 'r4'], lento: ['p1', 'p2', 'p4', 'p3', 'p1', 'p2', 'p4', 'p3'], anda: { d: ['d1', 'd2', 'd3', 'd4', 'd1', 'd2', 'd3', 'd4'], u: ['u2', 'u1', 'u', 'u5', 'u3', 'u4', 'u', 'u1'] },
     q: { idleB: 'idle', w3: 'w1', s3: 's1', f3: 'f1', f2: 's2', a1: 'w1', cast: 'c1', castB: 'c2' }, cara: { susto: 'dor' }, olhos: [[162, 108, 21, 21], [225, 111, 15, 20]], boca: [202, 77, 8] },
-  sigrun: { alt: 186, corre: ['p2', 'p3', 'r1', 'p1', 'p2', 'p3', 'r1', 'p1'], lento: ['p1', 'p1', 'p2', 'p3', 'p1', 'p1', 'p2', 'p3'],
-    q: { idleB: 'idle', a1: 'w1', cast: 'c1', castB: 'c2', jump: 'r1' }, cara: { triste: 'bravo' }, olhos: [[138, 125, 19, 20], [190, 125, 15, 20]], boca: [173, 85, 8] },
-  anubis: { alt: 194, corre: ['r1', 'r2', 'r3', 'r4', 'r5', 'r4', 'r3', 'r2'], q: { idleB: 'idle', a1: 'w1', jump: 'r4', fall: 'r5' }, cara: { dor: 'bravo' }, olhos: [], boca: null },
+  sigrun: { alt: 186, corre: ['r1', 'r6', 'r3', 'r2', 'r1', 'r6', 'r3', 'r2'], lento: ['p3', 'p4', 'p1', 'p5', 'p3', 'p4', 'p1', 'p5'], anda: { d: ['d1', 'd2', 'd4', 'd6', 'd1', 'd2', 'd4', 'd6'], u: ['u1', 'u2', 'u3', 'u4', 'u5', 'u4', 'u', 'u1'] },
+    q: { idleB: 'idle', a1: 'w1', cast: 'c1', castB: 'c2', jump: 'r6' }, cara: { triste: 'bravo' }, olhos: [[138, 125, 19, 20], [190, 125, 15, 20]], boca: [173, 85, 8] },
+  anubis: { alt: 194, corre: ['r2', 'r4', 'r5', 'r6', 'r2', 'r4', 'r5', 'r6'], lento: ['p6', 'p4', 'p1', 'p3', 'p6', 'p4', 'p1', 'p3'], anda: { d: ['d2', 'd3', 'd', 'd5', 'd4', 'd5', 'd', 'd3'], u: ['u2', 'u3', 'u4', 'u', 'u5', 'u5', 'u', 'u4'] },
+    q: { idleB: 'idle', a1: 'w1', jump: 'r5', fall: 'r6' }, cara: { dor: 'bravo' }, olhos: [], boca: null },
 };
 const novo = (w, h, ler) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: !!ler }); g.imageSmoothingQuality = 'high'; return [c, g]; }, TAU = Math.PI * 2;
 export const folhasProntas = typeof Image === 'undefined' ? Promise.resolve() : Promise.all(Object.entries(FOLHAS).map(([id, f]) => { const i = new Image(); i.src = f.src; return i.decode().then(() => { if (H[id]) { H[id].img = i; H[id].r = f.q; } }, () => {}); }));
 export const temFolha = id => !!H[id]?.img;
 export const razaoHeroi = id => H[id].r.d[3] / H[id].alt;
 /** olhos de cada desenho, em pixels do quadro (x, y, rx, ry): só para piscar */
-const OLHOS = { teo: { d: [87.5, 91.5, 8.5, 9, 121, 91.5, 8, 9], s: [146.5, 90, 7.5, 9], idle: [121.5, 90, 8, 9.5, 146.5, 90, 4.5, 9] }, iara: { d: [95, 88, 10.5, 11, 127, 88, 5, 11], s: [95, 88, 10.5, 11, 127, 88, 5, 11], idle: [102, 90, 10.5, 11, 136, 90, 6, 11] }, sigrun: { d: [118, 97, 11, 12, 157, 99, 6.5, 10.5], s: [118, 97, 11, 12, 157, 99, 6.5, 10.5], idle: [130, 112, 12, 14, 175, 113, 8, 13] } };
+const OLHOS = { teo: { d: [103.5, 107.5, 8.5, 9, 137, 107.5, 8, 9], s: [162.5, 106, 7.5, 9], idle: [137.5, 106, 8, 9.5, 162.5, 106, 4.5, 9] }, iara: { d: [151, 123, 10.5, 12, 193, 126, 6, 11], s: [159, 122, 10.5, 12, 196, 126, 5, 11], idle: [118, 106, 10.5, 11, 152, 106, 6, 11] }, sigrun: { d: [134, 113, 11, 12, 173, 115, 6.5, 10.5], s: [134, 113, 11, 12, 173, 115, 6.5, 10.5], idle: [146, 128, 12, 14, 191, 129, 8, 13] } };
 /** quadros que usam o mesmo desenho viram um só: respiro, passo e pulinho são feitos na hora de mostrar */
 export function uneHeroi(id, k) {
   const D = H[id], lento = D.lento && /^s\.\d~$/.test(k); k = k.replace('~', ''); if (k[0] === '=' || k[0] === ':') return k; let m;
