@@ -4,11 +4,11 @@ import { FOLHAS } from './folhas.js';
 const H = {
   teo: { alt: 186, corre: ['r4', 'r3', 'r2', 'r1', 'r4', 'r3', 'r2', 'r1'], lento: ['p2', 'p6', 'p4', 'p5', 'p2', 'p6', 'p4', 'p5'], anda: { d: ['d3', 'd2', 'd4', 'd', 'm3', 'm2', 'm4', 'd'], u: ['u2', 'u5', 'u2', 'u', 'u3', 'u4', 'u3', 'u'] },
     q: { idleB: 'idle', w1: 'h1', s1: 'h4', f1: 'h5', w2: 'h6', s2: 'c4', f2: 'c5', w3: 'v3', s3: 'v4', f3: 'v6', a1: 'v1', cast: 'c2', castB: 'c3', solta: 'c5', jump: 'r2', fall: 'r1' }, cara: { triste: 'neutro' }, olhos: [[136, 125, 21, 17], [200, 125, 17, 17]], boca: [166, 80, 8] },
-  iara: { alt: 172, corre: ['p2', 'r2', 'r3', 'p1', 'p2', 'r2', 'r3', 'p1'], lento: ['p1', 'p1', 'p2', 'p3', 'p1', 'p1', 'p2', 'p3'],
+  iara: { alt: 178, corre: ['p2', 'r2', 'r3', 'p1', 'p2', 'r2', 'r3', 'p1'], lento: ['p1', 'p1', 'p2', 'p3', 'p1', 'p1', 'p2', 'p3'],
     q: { idleB: 'idle', w3: 'w1', s3: 's1', f3: 'f1', f2: 's2', a1: 'w1', cast: 'c1', castB: 'c2' }, cara: { susto: 'dor' }, olhos: [[162, 108, 21, 21], [225, 111, 15, 20]], boca: [202, 77, 8] },
-  sigrun: { alt: 184, corre: ['p2', 'p3', 'r1', 'p1', 'p2', 'p3', 'r1', 'p1'], lento: ['p1', 'p1', 'p2', 'p3', 'p1', 'p1', 'p2', 'p3'],
+  sigrun: { alt: 186, corre: ['p2', 'p3', 'r1', 'p1', 'p2', 'p3', 'r1', 'p1'], lento: ['p1', 'p1', 'p2', 'p3', 'p1', 'p1', 'p2', 'p3'],
     q: { idleB: 'idle', a1: 'w1', cast: 'c1', castB: 'c2', jump: 'r1' }, cara: { triste: 'bravo' }, olhos: [[138, 125, 19, 20], [190, 125, 15, 20]], boca: [173, 85, 8] },
-  anubis: { alt: 204, corre: ['r1', 'r2', 'r3', 'r4', 'r5', 'r4', 'r3', 'r2'], q: { idleB: 'idle', a1: 'w1', jump: 'r4', fall: 'r5' }, cara: { dor: 'bravo' }, olhos: [], boca: null },
+  anubis: { alt: 194, corre: ['r1', 'r2', 'r3', 'r4', 'r5', 'r4', 'r3', 'r2'], q: { idleB: 'idle', a1: 'w1', jump: 'r4', fall: 'r5' }, cara: { dor: 'bravo' }, olhos: [], boca: null },
 };
 const novo = (w, h, ler) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: !!ler }); g.imageSmoothingQuality = 'high'; return [c, g]; }, TAU = Math.PI * 2;
 export const folhasProntas = typeof Image === 'undefined' ? Promise.resolve() : Promise.all(Object.entries(FOLHAS).map(([id, f]) => { const i = new Image(); i.src = f.src; return i.decode().then(() => { if (H[id]) { H[id].img = i; H[id].r = f.q; } }, () => {}); }));
@@ -19,7 +19,7 @@ const OLHOS = { teo: { d: [87.5, 91.5, 8.5, 9, 121, 91.5, 8, 9], s: [146.5, 90, 
 /** quadros que usam o mesmo desenho viram um só: respiro, passo e pulinho são feitos na hora de mostrar */
 export function uneHeroi(id, k) {
   const D = H[id], lento = D.lento && /^s\.\d~$/.test(k); k = k.replace('~', ''); if (k[0] === '=' || k[0] === ':') return k; let m;
-  if (m = /^([dus])_\d$/.exec(k)) return ':' + m[1]; if (m = /^([du])\.(\d)$/.exec(k)) return D.anda ? '=' + D.anda[m[1]][m[2]] : ':' + m[1]; if (m = /^(?:s\.|run)(\d)$/.exec(k)) return '=' + (lento ? D.lento : D.corre)[m[1]]; if (k === 'solta' && !D.q.solta) k = 'win';
+  if (m = /^([dus])_\d$/.exec(k)) return ':' + m[1]; if (m = /^([du])\.(\d)$/.exec(k)) return D.anda ? '=' + D.anda[m[1]][m[2]] : ':' + m[1]; if (m = /^(?:s\.|run)(\d)$/.exec(k)) return '=' + (lento ? D.lento : D.corre)[m[1]]; if (k === 'solta' && !D.q.solta && !D.r.solta) k = 'win';
   if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) k = m[3] < 2 ? m[1] : m[2]; if (m = /^([ws])([4-9])$/.exec(k)) k = m[1] + ((m[2] - 1) % 3 + 1); /* golpes especiais reaproveitam os três primeiros */ if (D.gira?.[k]) return '=' + (D.q[k] || k) + '@' + D.gira[k]; return '=' + (D.r[D.q[k] || k] ? D.q[k] || k : D.q.idle || 'idle');
 }
 export function corpoHeroi(id, k, ox, oy) {

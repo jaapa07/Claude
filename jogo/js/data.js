@@ -143,6 +143,9 @@ export const MONS = {
   sombrio: { name: 'Senhor do Vazio', ...BICHO(9000, 94, 18, 1.5, 900, 1600, 3.4, 0.75, 3.3, 'boss', { boss: 1, sup: 'Vazio Sem Fim', c: '#c98cff' }) },
   serafim: { name: 'Serafim de Ouro', ...BICHO(10500, 98, 20, 1.7, 1200, 2200, 3.5, 0.7, 3.5, 'boss', { boss: 1, sup: 'Juízo Final', c: '#ffe9a8' }) },
 };
+/** uma escala só para todos: na luta, herói em guarda tem uns 2 de altura; gente e monstro de duas pernas ficam iguais a ele, bicho pequeno bate na cintura e golem passa da cabeça */
+const PORTE = { 1.35: 'gotejo azulim abelha aranha gelinho brasa sombra', 1.45: 'gosma pinca morcego', 1.6: 'lobo javali planta', 1.75: 'goblin duende escorpiao canhao olho sonda', 1.95: 'louva ladrao diabrete chifrudo magma nevasco lume fagulha chama draco mimico', 2.1: 'esqueleto arqueiro mumia zumbi harpia fantasma espectro', 2.2: 'draugr valquiria cavaleiro naga sacerdote gargula', 2.35: 'lobisomem', 2.5: 'automato', 2.7: 'ogro troll geleira igneo golem prisma arvore' };
+for (const h in PORTE) for (const id of PORTE[h].split(' ')) MONS[id].h = +h;
 /** grupos de cada região; o mapa sorteia um para cada bicho que aparece */
 export const BANDOS = Object.fromEntries(Object.entries({
   praia: 'gotejo gotejo|azulim gotejo|abelha abelha|planta gotejo|gotejo azulim gotejo|gosma gotejo|gosma gosma',
