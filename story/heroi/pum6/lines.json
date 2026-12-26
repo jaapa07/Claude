@@ -1,0 +1,384 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "general": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "ninja": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.94,
+   "ex": 0.35
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Todo mundo tem medo do barulho. Mas quem entende do assunto… tem medo do silêncio.",
+   "key": {
+    "silêncio": "red"
+   },
+   "must": [
+    "assunto",
+    "silêncio"
+   ],
+   "say": "Todo mundo tem medo do barulho. Mas quem entende do assunto... tem medo do silêncio."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém viu ele entrar. Ninguém ouviu. Só a planta… morreu.",
+   "key": {
+    "morreu": "red"
+   },
+   "must": [
+    "ninguém",
+    "ninguém"
+   ],
+   "say": "Ninguém viu ele entrar. Ninguém ouviu. Só a planta... morreu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca, foi você?",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "zeca",
+    "você"
+   ],
+   "say": "Zeca, foi você?"
+  },
+  {
+   "voice": "zeca",
+   "text": "Dessa vez, não!",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "dessa"
+   ],
+   "say": "Dessa vez, não!"
+  },
+  {
+   "voice": "canario",
+   "text": "Eu não sinto nada. Mas a parede está derretendo.",
+   "key": {
+    "derretendo": "red"
+   },
+   "must": [
+    "parede",
+    "derretendo"
+   ],
+   "say": "Eu não sinto nada. Mas a parede está derretendo."
+  },
+  {
+   "voice": "ninja",
+   "text": "Eu sou o Silencioso. O último ninja do clã do disfarce.",
+   "key": {
+    "Silencioso": "red"
+   },
+   "must": [
+    "silencioso",
+    "disfarce"
+   ],
+   "say": "Eu sou o Silencioso. O último ninja do clã do disfarce."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele nunca fazia barulho. Ele só olhava para o lado. E culpava o cachorro.",
+   "key": {
+    "cachorro": "yellow"
+   },
+   "must": [
+    "culpava",
+    "cachorro"
+   ],
+   "say": "Ele nunca fazia barulho. Ele só olhava para o lado. E culpava o cachorro."
+  },
+  {
+   "voice": "zeca",
+   "text": "Luta direito! Luta com barulho!",
+   "key": {
+    "barulho": "yellow"
+   },
+   "must": [
+    "direito",
+    "barulho"
+   ],
+   "say": "Luta direito! Luta com barulho!"
+  },
+  {
+   "voice": "ninja",
+   "text": "Barulho é coisa de amador.",
+   "key": {
+    "amador": "red"
+   },
+   "must": [
+    "barulho",
+    "amador"
+   ],
+   "say": "Barulho é coisa de amador."
+  },
+  {
+   "voice": "narradora",
+   "text": "O ninja sumiu. E, de repente… o ar mudou.",
+   "key": {
+    "mudou": "red"
+   },
+   "must": [
+    "repente",
+    "mudou"
+   ],
+   "say": "O ninja sumiu. E, de repente... o ar mudou.",
+   "pause": 1.0
+  },
+  {
+   "voice": "rosa",
+   "text": "Não respirem! Veio da esquerda!",
+   "key": {
+    "esquerda": "yellow"
+   },
+   "must": [
+    "respirem",
+    "esquerda"
+   ],
+   "say": "Não respirem! Veio da esquerda!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Não! Veio do elevador!",
+   "key": {
+    "elevador": "yellow"
+   },
+   "must": [
+    "veio",
+    "elevador"
+   ],
+   "say": "Não! Veio do elevador!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele soltou no elevador. Esse homem não tinha limite.",
+   "key": {
+    "limite": "red"
+   },
+   "must": [
+    "elevador",
+    "limite"
+   ],
+   "say": "Ele soltou no elevador. Esse homem não tinha limite."
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… trovão de verão!",
+   "key": {
+    "verão": "yellow"
+   },
+   "must": [
+    "técnica",
+    "ancestral"
+   ],
+   "say": "Técnica ancestral... trovão de verão!",
+   "pause": 1.7
+  },
+  {
+   "voice": "ninja",
+   "text": "Eu ouvi você chegar. Todo mundo ouviu.",
+   "key": {
+    "Todo": "red"
+   },
+   "must": [
+    "chegar",
+    "ouviu"
+   ],
+   "say": "Eu ouvi você chegar. Todo mundo ouviu."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Zeca caiu de joelhos. E, pela primeira vez… sentiu vergonha.",
+   "key": {
+    "vergonha": "yellow"
+   },
+   "must": [
+    "primeira",
+    "vergonha"
+   ],
+   "say": "O Zeca caiu de joelhos. E, pela primeira vez... sentiu vergonha.",
+   "pause": 0.4
+  },
+  {
+   "voice": "ninja",
+   "text": "Você é uma piada. Todo mundo ri de você.",
+   "key": {
+    "você": "red"
+   },
+   "must": [
+    "piada",
+    "mundo"
+   ],
+   "say": "Você é uma piada. Todo mundo ri de você.",
+   "pause": 0.6
+  },
+  {
+   "voice": "canario",
+   "text": "Não. A gente ri com ele.",
+   "key": {
+    "com": "yellow"
+   },
+   "must": [
+    "gente"
+   ],
+   "say": "Não. A gente ri com ele.",
+   "pause": 0.4
+  },
+  {
+   "voice": "canario",
+   "text": "Você solta e culpa o cachorro. Ele solta… e pede desculpa.",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "desculpa"
+   ],
+   "say": "Você solta e culpa o cachorro. Ele solta... e pede desculpa."
+  },
+  {
+   "voice": "rosa",
+   "text": "Isso se chama caráter.",
+   "key": {
+    "caráter": "yellow"
+   },
+   "must": [
+    "chama",
+    "caráter"
+   ],
+   "say": "Isso se chama caráter."
+  },
+  {
+   "voice": "zeca",
+   "text": "Eu tenho barulho. Eu tenho cheiro. E eu tenho… amigos!",
+   "key": {
+    "amigos": "yellow"
+   },
+   "must": [
+    "barulho",
+    "amigos"
+   ],
+   "say": "Eu tenho barulho. Eu tenho cheiro. E eu tenho... amigos!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… orquestra sinfônica!",
+   "key": {
+    "sinfônica": "yellow"
+   },
+   "must": [
+    "orquestra",
+    "sinfônica"
+   ],
+   "say": "Técnica ancestral... orquestra sinfônica!",
+   "pause": 2.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Teve trompete. Teve tambor. E teve um solo de tuba.",
+   "key": {
+    "tuba": "yellow"
+   },
+   "must": [
+    "trompete",
+    "tambor"
+   ],
+   "say": "Teve trompete. Teve tambor. E teve um solo de tuba."
+  },
+  {
+   "voice": "ninja",
+   "text": "Que coisa linda. Eu nunca consegui fazer um assim.",
+   "key": {
+    "assim": "red"
+   },
+   "must": [
+    "consegui",
+    "assim"
+   ],
+   "say": "Que coisa linda. Eu nunca consegui fazer um assim."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, de tanta emoção, o ninja soltou um. Com som.",
+   "key": {
+    "som": "yellow"
+   },
+   "must": [
+    "emoção",
+    "soltou"
+   ],
+   "say": "E, de tanta emoção, o ninja soltou um. Com som.",
+   "pause": 1.2
+  },
+  {
+   "voice": "ninja",
+   "text": "Fui eu! Gente, fui eu!",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "gente"
+   ],
+   "say": "Fui eu! Gente, fui eu!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi o dia mais feliz da vida dele. E o pior dia do elevador.",
+   "key": {
+    "elevador": "yellow"
+   },
+   "must": [
+    "feliz",
+    "elevador"
+   ],
+   "say": "Foi o dia mais feliz da vida dele. E o pior dia do elevador."
+  },
+  {
+   "voice": "general",
+   "text": "Então… eu mesmo… vou ter que resolver.",
+   "key": {
+    "resolver": "red"
+   },
+   "must": [
+    "mesmo",
+    "resolver"
+   ],
+   "say": "Então... eu mesmo... vou ter que resolver.",
+   "pause": 0.6
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "general": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "repolho": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.64,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O General Silêncio tinha um jardim. E, no fundo, tinha uma coisa que ninguém regava. De medo.",
+   "key": {
+    "regava": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "ninguém"
+   ],
+   "say": "O General Silêncio tinha um jardim. E, no fundo, tinha uma coisa que ninguém regava. De medo."
+  },
+  {
+   "voice": "repolho",
+   "text": "Eu sou o Repolhão! Trezentas folhas! E nenhum amigo!",
+   "key": {
+    "Repolhão": "red"
+   },
+   "must": [
+    "repolhão",
+    "trezentas"
+   ],
+   "say": "Eu sou o Repolhão! Trezentas folhas! E nenhum amigo!"
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca! Ele está vindo para a vila!",
+   "key": {
+    "vila": "yellow"
+   },
+   "must": [
+    "vindo",
+    "vila"
+   ],
+   "say": "Zeca! Ele está vindo para a vila!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Deixa comigo. Técnica ancestral… vento norte!",
+   "key": {
+    "norte": "yellow"
+   },
+   "must": [
+    "técnica",
+    "ancestral"
+   ],
+   "say": "Deixa comigo. Técnica ancestral... vento norte!",
+   "pause": 1.6
+  },
+  {
+   "voice": "repolho",
+   "text": "Hum. Que perfume. Isso é do meu tempo.",
+   "key": {
+    "perfume": "red"
+   },
+   "must": [
+    "perfume",
+    "tempo"
+   ],
+   "say": "Hum. Que perfume. Isso é do meu tempo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Não funcionou. O Repolhão também era do ramo.",
+   "key": {
+    "ramo": "yellow"
+   },
+   "must": [
+    "funcionou",
+    "repolhão"
+   ],
+   "say": "Não funcionou. O Repolhão também era do ramo."
+  },
+  {
+   "voice": "repolho",
+   "text": "Agora, é a minha vez.",
+   "key": {
+    "minha": "red"
+   },
+   "must": [
+    "agora",
+    "minha"
+   ],
+   "say": "Agora, é a minha vez.",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O canário desmaiou antes de começar.",
+   "key": {
+    "começar": "yellow"
+   },
+   "must": [
+    "desmaiou",
+    "começar"
+   ],
+   "say": "O canário desmaiou antes de começar."
+  },
+  {
+   "voice": "canario",
+   "text": "Eu estou vendo uma luz. E ela também fede.",
+   "key": {
+    "fede": "red"
+   },
+   "must": [
+    "vendo",
+    "também"
+   ],
+   "say": "Eu estou vendo uma luz. E ela também fede."
+  },
+  {
+   "voice": "rosa",
+   "text": "Eles estão empatados! É uma guerra química!",
+   "key": {
+    "química": "yellow"
+   },
+   "must": [
+    "empatados",
+    "química"
+   ],
+   "say": "Eles estão empatados! É uma guerra química!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A tinta das casas descascou. A vaca pediu para mudar.",
+   "key": {
+    "mudar": "yellow"
+   },
+   "must": [
+    "descascou",
+    "mudar"
+   ],
+   "say": "A tinta das casas descascou. A vaca pediu para mudar."
+  },
+  {
+   "voice": "zeca",
+   "text": "Rosa! Eu estou ficando sem munição!",
+   "key": {
+    "munição": "red"
+   },
+   "must": [
+    "ficando",
+    "munição"
+   ],
+   "say": "Rosa! Eu estou ficando sem munição!"
+  },
+  {
+   "voice": "rosa",
+   "text": "Então, come alguma coisa!",
+   "key": {
+    "coisa": "yellow"
+   },
+   "must": [
+    "alguma",
+    "coisa"
+   ],
+   "say": "Então, come alguma coisa!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Zeca olhou em volta. Não tinha feijão. Não tinha ovo. Só tinha… o inimigo.",
+   "key": {
+    "inimigo": "yellow"
+   },
+   "must": [
+    "feijão",
+    "inimigo"
+   ],
+   "say": "O Zeca olhou em volta. Não tinha feijão. Não tinha ovo. Só tinha... o inimigo."
+  },
+  {
+   "voice": "repolho",
+   "text": "Por que é que você está com um garfo?",
+   "key": {
+    "garfo": "red"
+   },
+   "must": [
+    "está",
+    "garfo"
+   ],
+   "say": "Por que é que você está com um garfo?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele comeu uma folha. Depois, dez. Depois, pediu sal.",
+   "key": {
+    "sal": "yellow"
+   },
+   "must": [
+    "depois",
+    "depois"
+   ],
+   "say": "Ele comeu uma folha. Depois, dez. Depois, pediu sal."
+  },
+  {
+   "voice": "repolho",
+   "text": "Para com isso! Isso é pessoal!",
+   "key": {
+    "pessoal": "red"
+   },
+   "must": [
+    "isso",
+    "pessoal"
+   ],
+   "say": "Para com isso! Isso é pessoal!"
+  },
+  {
+   "voice": "canario",
+   "text": "Ele comeu repolho cru. Foi uma honra voar com vocês.",
+   "key": {
+    "cru": "yellow"
+   },
+   "must": [
+    "repolho",
+    "vocês"
+   ],
+   "say": "Ele comeu repolho cru. Foi uma honra voar com vocês."
+  },
+  {
+   "voice": "rosa",
+   "text": "Abram as janelas! Não! Fechem as janelas!",
+   "key": {
+    "Fechem": "red"
+   },
+   "must": [
+    "janelas",
+    "janelas"
+   ],
+   "say": "Abram as janelas! Não! Fechem as janelas!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… vulcão da horta!",
+   "key": {
+    "horta": "yellow"
+   },
+   "must": [
+    "técnica",
+    "ancestral"
+   ],
+   "say": "Técnica ancestral... vulcão da horta!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O Repolhão voou por cima do morro. Do rio. E de três feriados.",
+   "key": {
+    "feriados": "yellow"
+   },
+   "must": [
+    "repolhão",
+    "feriados"
+   ],
+   "say": "O Repolhão voou por cima do morro. Do rio. E de três feriados."
+  },
+  {
+   "voice": "repolho",
+   "text": "Eu era só uma salada!",
+   "key": {
+    "salada": "red"
+   },
+   "must": [
+    "salada"
+   ],
+   "say": "Eu era só uma salada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, onde ele caiu, nasceu uma lanchonete.",
+   "key": {
+    "lanchonete": "yellow"
+   },
+   "must": [
+    "nasceu",
+    "lanchonete"
+   ],
+   "say": "E, onde ele caiu, nasceu uma lanchonete."
+  },
+  {
+   "voice": "zeca",
+   "text": "Desculpa, gente. Foi o repolho.",
+   "key": {
+    "repolho": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "repolho"
+   ],
+   "say": "Desculpa, gente. Foi o repolho."
+  },
+  {
+   "voice": "canario",
+   "text": "Dessa vez, foi mesmo.",
+   "key": {
+    "mesmo": "yellow"
+   },
+   "must": [
+    "dessa",
+    "mesmo"
+   ],
+   "say": "Dessa vez, foi mesmo."
+  },
+  {
+   "voice": "general",
+   "text": "Ele… comeu… o meu jardim?",
+   "key": {
+    "jardim": "red"
+   },
+   "must": [
+    "comeu",
+    "jardim"
+   ],
+   "say": "Ele... comeu... o meu jardim?",
+   "pause": 0.5
+  },
+  {
+   "voice": "general",
+   "text": "Então, chamem… o Nariz.",
+   "key": {
+    "Nariz": "red"
+   },
+   "must": [
+    "chamem",
+    "nariz"
+   ],
+   "say": "Então, chamem... o Nariz."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no alto da montanha, duas narinas se abriram.",
+   "key": {
+    "abriram": "yellow"
+   },
+   "must": [
+    "montanha",
+    "abriram"
+   ],
+   "say": "E, no alto da montanha, duas narinas se abriram.",
+   "pause": 0.6
+  }
+ ]
+}

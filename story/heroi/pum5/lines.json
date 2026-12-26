@@ -1,0 +1,385 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "general": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "soldado": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.24,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "general",
+   "text": "Bem-vindos… ao castelo… do silêncio.",
+   "key": {
+    "silêncio": "red"
+   },
+   "must": [
+    "castelo",
+    "silêncio"
+   ],
+   "say": "Bem-vindos... ao castelo... do silêncio."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ali, ninguém falava. Ninguém tossia. Até o relógio pedia desculpa.",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "relógio",
+    "desculpa"
+   ],
+   "say": "Ali, ninguém falava. Ninguém tossia. Até o relógio pedia desculpa."
+  },
+  {
+   "voice": "general",
+   "text": "Eu não vou lutar com você. Eu vou… tampar você.",
+   "key": {
+    "tampar": "red"
+   },
+   "must": [
+    "lutar",
+    "tampar"
+   ],
+   "say": "Eu não vou lutar com você. Eu vou... tampar você."
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca! Cuidado! Atrás de você!",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "cuidado",
+    "atrás"
+   ],
+   "say": "Zeca! Cuidado! Atrás de você!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi rápido. Foi cruel. Foi uma rolha.",
+   "key": {
+    "rolha": "yellow"
+   },
+   "must": [
+    "rápido",
+    "rolha"
+   ],
+   "say": "Foi rápido. Foi cruel. Foi uma rolha.",
+   "pause": 0.6
+  },
+  {
+   "voice": "zeca",
+   "text": "O que foi que vocês fizeram?",
+   "key": {
+    "fizeram": "red"
+   },
+   "must": [
+    "vocês",
+    "fizeram"
+   ],
+   "say": "O que foi que vocês fizeram?"
+  },
+  {
+   "voice": "general",
+   "text": "Acabou… o barulho.",
+   "key": {
+    "barulho": "red"
+   },
+   "must": [
+    "acabou",
+    "barulho"
+   ],
+   "say": "Acabou... o barulho."
+  },
+  {
+   "voice": "narradora",
+   "text": "Passou um minuto. Passaram dois. E a barriga do Zeca começou a crescer.",
+   "key": {
+    "crescer": "yellow"
+   },
+   "must": [
+    "passaram",
+    "crescer"
+   ],
+   "say": "Passou um minuto. Passaram dois. E a barriga do Zeca começou a crescer."
+  },
+  {
+   "voice": "canario",
+   "text": "Ele está do tamanho de um sofá!",
+   "key": {
+    "sofá": "yellow"
+   },
+   "must": [
+    "tamanho",
+    "sofá"
+   ],
+   "say": "Ele está do tamanho de um sofá!"
+  },
+  {
+   "voice": "rosa",
+   "text": "Agora, ele está do tamanho da sala!",
+   "key": {
+    "sala": "yellow"
+   },
+   "must": [
+    "agora",
+    "tamanho"
+   ],
+   "say": "Agora, ele está do tamanho da sala!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Rosa… os meus pés saíram do chão.",
+   "key": {
+    "chão": "red"
+   },
+   "must": [
+    "saíram",
+    "chão"
+   ],
+   "say": "Rosa... os meus pés saíram do chão."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Zeca virou um balão. E saiu pela janela. Dando tchau.",
+   "key": {
+    "balão": "yellow"
+   },
+   "must": [
+    "janela",
+    "tchau"
+   ],
+   "say": "O Zeca virou um balão. E saiu pela janela. Dando tchau."
+  },
+  {
+   "voice": "soldado",
+   "text": "Atirar no balão? Eu não sou louco!",
+   "key": {
+    "louco": "red"
+   },
+   "must": [
+    "atirar",
+    "louco"
+   ],
+   "say": "Atirar no balão? Eu não sou louco!"
+  },
+  {
+   "voice": "rosa",
+   "text": "Canário! Você precisa tirar a rolha!",
+   "key": {
+    "rolha": "yellow"
+   },
+   "must": [
+    "canário",
+    "precisa"
+   ],
+   "say": "Canário! Você precisa tirar a rolha!"
+  },
+  {
+   "voice": "canario",
+   "text": "Eu? Eu passei a vida inteira avisando sobre esse momento.",
+   "key": {
+    "avisando": "yellow"
+   },
+   "must": [
+    "avisando",
+    "momento"
+   ],
+   "say": "Eu? Eu passei a vida inteira avisando sobre esse momento."
+  },
+  {
+   "voice": "rosa",
+   "text": "Ele é o seu melhor amigo.",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "melhor",
+    "amigo"
+   ],
+   "say": "Ele é o seu melhor amigo.",
+   "pause": 0.6
+  },
+  {
+   "voice": "canario",
+   "text": "Eu odeio quando ela tem razão.",
+   "key": {
+    "razão": "red"
+   },
+   "must": [
+    "quando",
+    "razão"
+   ],
+   "say": "Eu odeio quando ela tem razão."
+  },
+  {
+   "voice": "narradora",
+   "text": "E o canário subiu. Contra o vento. Contra o instinto. Contra a medicina.",
+   "key": {
+    "medicina": "yellow"
+   },
+   "must": [
+    "instinto",
+    "medicina"
+   ],
+   "say": "E o canário subiu. Contra o vento. Contra o instinto. Contra a medicina."
+  },
+  {
+   "voice": "zeca",
+   "text": "Amigo… foge. Isso vai ser feio.",
+   "key": {
+    "feio": "red"
+   },
+   "must": [
+    "amigo",
+    "feio"
+   ],
+   "say": "Amigo... foge. Isso vai ser feio."
+  },
+  {
+   "voice": "canario",
+   "text": "Eu nasci para sentir o gás primeiro. Hoje… eu vou sentir tudo.",
+   "key": {
+    "tudo": "yellow"
+   },
+   "must": [
+    "sentir",
+    "primeiro",
+    "sentir"
+   ],
+   "say": "Eu nasci para sentir o gás primeiro. Hoje... eu vou sentir tudo.",
+   "pause": 0.6
+  },
+  {
+   "voice": "canario",
+   "text": "Técnica ancestral… bico da coragem!",
+   "key": {
+    "coragem": "yellow"
+   },
+   "must": [
+    "ancestral",
+    "coragem"
+   ],
+   "say": "Técnica ancestral... bico da coragem!",
+   "pause": 2.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O Zeca deu nove voltas no planeta. E uma no quarteirão.",
+   "key": {
+    "quarteirão": "yellow"
+   },
+   "must": [
+    "planeta",
+    "quarteirão"
+   ],
+   "say": "O Zeca deu nove voltas no planeta. E uma no quarteirão."
+  },
+  {
+   "voice": "narradora",
+   "text": "O telhado do castelo voou. E, lá de dentro, saiu um som estranho.",
+   "key": {
+    "estranho": "yellow"
+   },
+   "must": [
+    "castelo",
+    "estranho"
+   ],
+   "say": "O telhado do castelo voou. E, lá de dentro, saiu um som estranho.",
+   "pause": 0.5
+  },
+  {
+   "voice": "soldado",
+   "text": "Gente… isso foi… muito engraçado!",
+   "key": {
+    "engraçado": "yellow"
+   },
+   "must": [
+    "muito",
+    "engraçado"
+   ],
+   "say": "Gente... isso foi... muito engraçado!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Fazia trinta anos que ninguém ria ali. E o General odiou.",
+   "key": {
+    "ria": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "general"
+   ],
+   "say": "Fazia trinta anos que ninguém ria ali. E o General odiou."
+  },
+  {
+   "voice": "canario",
+   "text": "Eu não senti nada. Eu acho que eu perdi o olfato.",
+   "key": {
+    "olfato": "red"
+   },
+   "must": [
+    "perdi",
+    "olfato"
+   ],
+   "say": "Eu não senti nada. Eu acho que eu perdi o olfato."
+  },
+  {
+   "voice": "zeca",
+   "text": "Parabéns, meu amigo!",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "parabéns",
+    "amigo"
+   ],
+   "say": "Parabéns, meu amigo!"
+  },
+  {
+   "voice": "general",
+   "text": "Agora chega. Chamem… o Silencioso.",
+   "key": {
+    "Silencioso": "red"
+   },
+   "must": [
+    "chamem",
+    "silencioso"
+   ],
+   "say": "Agora chega. Chamem... o Silencioso.",
+   "pause": 0.6
+  }
+ ]
+}

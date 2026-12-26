@@ -1,0 +1,471 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "general": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "soldado": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.24,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O General juntou todo mundo. A Moita. Os mergulhadores. Três mil soldados. Todos de pantufa.",
+   "key": {
+    "pantufa": "yellow"
+   },
+   "must": [
+    "mergulhadores",
+    "soldados"
+   ],
+   "say": "O General juntou todo mundo. A Moita. Os mergulhadores. Três mil soldados. Todos de pantufa."
+  },
+  {
+   "voice": "general",
+   "text": "Hoje… o mundo inteiro… vai ficar em silêncio.",
+   "key": {
+    "silêncio": "red"
+   },
+   "must": [
+    "inteiro",
+    "silêncio"
+   ],
+   "say": "Hoje... o mundo inteiro... vai ficar em silêncio."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele ligou a máquina. E o som do mundo… acabou.",
+   "key": {
+    "acabou": "red"
+   },
+   "must": [
+    "máquina",
+    "acabou"
+   ],
+   "say": "Ele ligou a máquina. E o som do mundo... acabou.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "O passarinho abria o bico, e nada. A criança dava risada, e nada.",
+   "key": {
+    "nada": "yellow"
+   },
+   "must": [
+    "passarinho",
+    "criança"
+   ],
+   "say": "O passarinho abria o bico, e nada. A criança dava risada, e nada."
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca! A máquina está sugando até a música!",
+   "key": {
+    "música": "red"
+   },
+   "must": [
+    "máquina",
+    "sugando"
+   ],
+   "say": "Zeca! A máquina está sugando até a música!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Então, eu vou soltar o maior de todos.",
+   "key": {
+    "maior": "yellow"
+   },
+   "must": [
+    "soltar",
+    "todos"
+   ],
+   "say": "Então, eu vou soltar o maior de todos."
+  },
+  {
+   "voice": "canario",
+   "text": "O que foi que você comeu hoje?",
+   "key": {
+    "comeu": "yellow"
+   },
+   "must": [
+    "comeu",
+    "hoje"
+   ],
+   "say": "O que foi que você comeu hoje?"
+  },
+  {
+   "voice": "zeca",
+   "text": "Feijão, repolho, ovo, batata-doce… e um pastel da rodoviária.",
+   "key": {
+    "rodoviária": "red"
+   },
+   "must": [
+    "repolho",
+    "rodoviária"
+   ],
+   "say": "Feijão, repolho, ovo, batata-doce... e um pastel da rodoviária.",
+   "pause": 0.6
+  },
+  {
+   "voice": "canario",
+   "text": "Foi um prazer conhecer a humanidade.",
+   "key": {
+    "humanidade": "yellow"
+   },
+   "must": [
+    "conhecer",
+    "humanidade"
+   ],
+   "say": "Foi um prazer conhecer a humanidade."
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… o último trovão!",
+   "key": {
+    "trovão": "yellow"
+   },
+   "must": [
+    "técnica",
+    "ancestral"
+   ],
+   "say": "Técnica ancestral... o último trovão!",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E não saiu… nada.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "saiu",
+    "nada"
+   ],
+   "say": "E não saiu... nada.",
+   "pause": 0.9
+  },
+  {
+   "voice": "zeca",
+   "text": "Eu estou vazio.",
+   "key": {
+    "vazio": "yellow"
+   },
+   "must": [
+    "estou",
+    "vazio"
+   ],
+   "say": "Eu estou vazio."
+  },
+  {
+   "voice": "general",
+   "text": "Acabou. Trinta anos… esperando… esse momento.",
+   "key": {
+    "momento": "red"
+   },
+   "must": [
+    "esperando",
+    "momento"
+   ],
+   "say": "Acabou. Trinta anos... esperando... esse momento."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas a Rosa reparou numa coisa. O General andava meio torto.",
+   "key": {
+    "torto": "yellow"
+   },
+   "must": [
+    "reparou",
+    "general"
+   ],
+   "say": "Mas a Rosa reparou numa coisa. O General andava meio torto.",
+   "pause": 0.4
+  },
+  {
+   "voice": "rosa",
+   "text": "General… faz quanto tempo?",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "general",
+    "quanto"
+   ],
+   "say": "General... faz quanto tempo?"
+  },
+  {
+   "voice": "general",
+   "text": "Do que é que a senhora está falando?",
+   "key": {
+    "falando": "red"
+   },
+   "must": [
+    "senhora",
+    "falando"
+   ],
+   "say": "Do que é que a senhora está falando?"
+  },
+  {
+   "voice": "rosa",
+   "text": "Faz quanto tempo que o senhor está segurando?",
+   "key": {
+    "segurando": "yellow"
+   },
+   "must": [
+    "senhor",
+    "segurando"
+   ],
+   "say": "Faz quanto tempo que o senhor está segurando?",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi o maior silêncio da história. E, no fundo dele… um ronco.",
+   "key": {
+    "ronco": "red"
+   },
+   "must": [
+    "silêncio",
+    "história"
+   ],
+   "say": "Foi o maior silêncio da história. E, no fundo dele... um ronco.",
+   "pause": 1.0
+  },
+  {
+   "voice": "general",
+   "text": "Foi no meu casamento. Todo mundo ia ouvir. Então… eu segurei.",
+   "key": {
+    "segurei": "red"
+   },
+   "must": [
+    "casamento",
+    "segurei"
+   ],
+   "say": "Foi no meu casamento. Todo mundo ia ouvir. Então... eu segurei.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Trinta anos. O homem estava segurando fazia trinta anos.",
+   "key": {
+    "anos": "yellow"
+   },
+   "must": [
+    "segurando",
+    "trinta"
+   ],
+   "say": "Trinta anos. O homem estava segurando fazia trinta anos."
+  },
+  {
+   "voice": "zeca",
+   "text": "General, olha para mim. Todo mundo faz.",
+   "key": {
+    "faz": "yellow"
+   },
+   "must": [
+    "general",
+    "mundo"
+   ],
+   "say": "General, olha para mim. Todo mundo faz.",
+   "pause": 0.5
+  },
+  {
+   "voice": "general",
+   "text": "Até… a rainha?",
+   "key": {
+    "rainha": "red"
+   },
+   "must": [
+    "rainha"
+   ],
+   "say": "Até... a rainha?"
+  },
+  {
+   "voice": "canario",
+   "text": "Principalmente a rainha.",
+   "key": {
+    "Principalmente": "yellow"
+   },
+   "must": [
+    "principalmente",
+    "rainha"
+   ],
+   "say": "Principalmente a rainha."
+  },
+  {
+   "voice": "zeca",
+   "text": "No três. Eu seguro a sua mão.",
+   "key": {
+    "mão": "yellow"
+   },
+   "must": [
+    "três",
+    "seguro"
+   ],
+   "say": "No três. Eu seguro a sua mão."
+  },
+  {
+   "voice": "rosa",
+   "text": "Um. Dois. Três!",
+   "key": {
+    "Três": "yellow"
+   },
+   "must": [
+    "dois",
+    "três"
+   ],
+   "say": "Um. Dois. Três!",
+   "pause": 3.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O castelo caiu. A máquina quebrou. E a lua foi um pouco para o lado.",
+   "key": {
+    "lado": "yellow"
+   },
+   "must": [
+    "máquina",
+    "quebrou"
+   ],
+   "say": "O castelo caiu. A máquina quebrou. E a lua foi um pouco para o lado."
+  },
+  {
+   "voice": "general",
+   "text": "Que… que… que alívio!",
+   "key": {
+    "alívio": "yellow"
+   },
+   "must": [
+    "alívio"
+   ],
+   "say": "Que... que... que alívio!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, com o estouro, o som do mundo voltou. Tudo de uma vez.",
+   "key": {
+    "vez": "yellow"
+   },
+   "must": [
+    "estouro",
+    "voltou"
+   ],
+   "say": "E, com o estouro, o som do mundo voltou. Tudo de uma vez."
+  },
+  {
+   "voice": "soldado",
+   "text": "Gente! O General está rindo!",
+   "key": {
+    "rindo": "yellow"
+   },
+   "must": [
+    "general",
+    "rindo"
+   ],
+   "say": "Gente! O General está rindo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A guerra acabou. E os três mil soldados jogaram fora a pantufa.",
+   "key": {
+    "pantufa": "yellow"
+   },
+   "must": [
+    "soldados",
+    "pantufa"
+   ],
+   "say": "A guerra acabou. E os três mil soldados jogaram fora a pantufa."
+  },
+  {
+   "voice": "zeca",
+   "text": "Eu passei a vida pedindo desculpa. Eu acho que não precisava.",
+   "key": {
+    "precisava": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "precisava"
+   ],
+   "say": "Eu passei a vida pedindo desculpa. Eu acho que não precisava.",
+   "pause": 0.5
+  },
+  {
+   "voice": "canario",
+   "text": "Precisava, sim.",
+   "key": {
+    "sim": "yellow"
+   },
+   "must": [
+    "precisava"
+   ],
+   "say": "Precisava, sim."
+  },
+  {
+   "voice": "narradora",
+   "text": "Hoje, o Zeca e o General são vizinhos. Bem longe de todo mundo.",
+   "key": {
+    "vizinhos": "yellow"
+   },
+   "must": [
+    "general",
+    "vizinhos"
+   ],
+   "say": "Hoje, o Zeca e o General são vizinhos. Bem longe de todo mundo.",
+   "pause": 1.0
+  },
+  {
+   "voice": "zeca",
+   "text": "Foi você?",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "você"
+   ],
+   "say": "Foi você?",
+   "pause": 0.5
+  },
+  {
+   "voice": "general",
+   "text": "Foi o cachorro.",
+   "key": {
+    "cachorro": "yellow"
+   },
+   "must": [
+    "cachorro"
+   ],
+   "say": "Foi o cachorro.",
+   "pause": 0.6
+  }
+ ]
+}

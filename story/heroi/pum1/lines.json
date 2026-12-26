@@ -1,0 +1,360 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "general": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "soldado": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.24,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Todo herói tem um poder. Um voa. O outro tem força. E o Zeca… soltava.",
+   "key": {
+    "soltava": "yellow"
+   },
+   "must": [
+    "força",
+    "soltava"
+   ],
+   "say": "Todo herói tem um poder. Um voa. O outro tem força. E o Zeca... soltava.",
+   "pause": 1.0
+  },
+  {
+   "voice": "zeca",
+   "text": "Desculpa. Foi o feijão.",
+   "key": {
+    "feijão": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "feijão"
+   ],
+   "say": "Desculpa. Foi o feijão."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Zeca morava na Vila do Feijão. Sozinho. Por motivos óbvios.",
+   "key": {
+    "óbvios": "red"
+   },
+   "must": [
+    "sozinho",
+    "motivos"
+   ],
+   "say": "O Zeca morava na Vila do Feijão. Sozinho. Por motivos óbvios."
+  },
+  {
+   "voice": "canario",
+   "text": "Boa tarde. Eu sou o canário da mina. Eu aviso quando tem gás.",
+   "key": {
+    "gás": "red"
+   },
+   "must": [
+    "canário",
+    "quando"
+   ],
+   "say": "Boa tarde. Eu sou o canário da mina. Eu aviso quando tem gás.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele desmaiava umas nove vezes por dia.",
+   "key": {
+    "dia": "yellow"
+   },
+   "must": [
+    "desmaiava",
+    "vezes"
+   ],
+   "say": "Ele desmaiava umas nove vezes por dia."
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca! A Guerrilha da Moita cercou a vila!",
+   "key": {
+    "Moita": "yellow"
+   },
+   "must": [
+    "guerrilha",
+    "cercou"
+   ],
+   "say": "Zeca! A Guerrilha da Moita cercou a vila!"
+  },
+  {
+   "voice": "soldado",
+   "text": "Ninguém se mexe! Nós somos… arbustos!",
+   "key": {
+    "arbustos": "red"
+   },
+   "must": [
+    "ninguém",
+    "arbustos"
+   ],
+   "say": "Ninguém se mexe! Nós somos... arbustos!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Eram duzentos soldados disfarçados de planta. E um deles… era só uma planta.",
+   "key": {
+    "planta": "yellow"
+   },
+   "must": [
+    "soldados",
+    "disfarçados"
+   ],
+   "say": "Eram duzentos soldados disfarçados de planta. E um deles... era só uma planta."
+  },
+  {
+   "voice": "soldado",
+   "text": "Entreguem o feijão! Todo o feijão!",
+   "key": {
+    "Todo": "red"
+   },
+   "must": [
+    "entreguem",
+    "feijão",
+    "feijão"
+   ],
+   "say": "Entreguem o feijão! Todo o feijão!"
+  },
+  {
+   "voice": "zeca",
+   "text": "O feijão… não.",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "feijão"
+   ],
+   "say": "O feijão... não."
+  },
+  {
+   "voice": "canario",
+   "text": "Ah, não. Eu conheço essa cara.",
+   "key": {
+    "cara": "yellow"
+   },
+   "must": [
+    "conheço",
+    "cara"
+   ],
+   "say": "Ah, não. Eu conheço essa cara."
+  },
+  {
+   "voice": "rosa",
+   "text": "Todo mundo para o chão!",
+   "key": {
+    "chão": "red"
+   },
+   "must": [
+    "mundo",
+    "chão"
+   ],
+   "say": "Todo mundo para o chão!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… brisa da tarde!",
+   "key": {
+    "tarde": "yellow"
+   },
+   "must": [
+    "técnica",
+    "ancestral"
+   ],
+   "say": "Técnica ancestral... brisa da tarde!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Primeiro, voaram as folhas. Depois, os galhos. Depois, a vontade de lutar.",
+   "key": {
+    "vontade": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "vontade"
+   ],
+   "say": "Primeiro, voaram as folhas. Depois, os galhos. Depois, a vontade de lutar."
+  },
+  {
+   "voice": "soldado",
+   "text": "Os meus olhos! Eu estou vendo o meu avô!",
+   "key": {
+    "avô": "red"
+   },
+   "must": [
+    "estou",
+    "vendo"
+   ],
+   "say": "Os meus olhos! Eu estou vendo o meu avô!"
+  },
+  {
+   "voice": "rosa",
+   "text": "Funcionou! Eles estão fugindo!",
+   "key": {
+    "fugindo": "yellow"
+   },
+   "must": [
+    "funcionou",
+    "fugindo"
+   ],
+   "say": "Funcionou! Eles estão fugindo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Só a planta de verdade continuou lá. Mas ela mudou de cor.",
+   "key": {
+    "cor": "red"
+   },
+   "must": [
+    "verdade",
+    "continuou"
+   ],
+   "say": "Só a planta de verdade continuou lá. Mas ela mudou de cor."
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca, você não tem um problema. Você tem uma arma.",
+   "key": {
+    "arma": "yellow"
+   },
+   "must": [
+    "problema",
+    "arma"
+   ],
+   "say": "Zeca, você não tem um problema. Você tem uma arma."
+  },
+  {
+   "voice": "zeca",
+   "text": "A minha mãe dizia que era falta de educação.",
+   "key": {
+    "educação": "red"
+   },
+   "must": [
+    "falta",
+    "educação"
+   ],
+   "say": "A minha mãe dizia que era falta de educação."
+  },
+  {
+   "voice": "canario",
+   "text": "E ela tinha razão.",
+   "key": {
+    "razão": "yellow"
+   },
+   "must": [
+    "tinha",
+    "razão"
+   ],
+   "say": "E ela tinha razão."
+  },
+  {
+   "voice": "narradora",
+   "text": "Pela primeira vez, alguém abraçou o Zeca. De máscara. Mas abraçou.",
+   "key": {
+    "abraçou": "yellow"
+   },
+   "must": [
+    "primeira",
+    "abraçou",
+    "abraçou"
+   ],
+   "say": "Pela primeira vez, alguém abraçou o Zeca. De máscara. Mas abraçou.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Longe dali, num castelo sem nenhum barulho, um homem ouviu o estrondo.",
+   "key": {
+    "estrondo": "red"
+   },
+   "must": [
+    "barulho",
+    "estrondo"
+   ],
+   "say": "Longe dali, num castelo sem nenhum barulho, um homem ouviu o estrondo."
+  },
+  {
+   "voice": "general",
+   "text": "Quem… fez… esse barulho?",
+   "key": {
+    "barulho": "red"
+   },
+   "must": [
+    "esse",
+    "barulho"
+   ],
+   "say": "Quem... fez... esse barulho?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o General Silêncio. Ele proibiu o riso. Proibiu o tambor. E usava pantufa.",
+   "key": {
+    "Silêncio": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "pantufa"
+   ],
+   "say": "Era o General Silêncio. Ele proibiu o riso. Proibiu o tambor. E usava pantufa."
+  },
+  {
+   "voice": "general",
+   "text": "Soltem… o Repolho.",
+   "key": {
+    "Repolho": "red"
+   },
+   "must": [
+    "soltem",
+    "repolho"
+   ],
+   "say": "Soltem... o Repolho."
+  },
+  {
+   "voice": "canario",
+   "text": "Alguém falou repolho? Eu vou escrever o meu testamento.",
+   "key": {
+    "testamento": "yellow"
+   },
+   "must": [
+    "escrever",
+    "testamento"
+   ],
+   "say": "Alguém falou repolho? Eu vou escrever o meu testamento.",
+   "pause": 0.6
+  }
+ ]
+}

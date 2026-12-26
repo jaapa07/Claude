@@ -1,0 +1,382 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "general": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.76,
+   "ex": 0.4
+  },
+  "nariz": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.66,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Dizem que o Nariz sente o cheiro do medo. E do que você comeu na terça.",
+   "key": {
+    "terça": "yellow"
+   },
+   "must": [
+    "cheiro",
+    "terça"
+   ],
+   "say": "Dizem que o Nariz sente o cheiro do medo. E do que você comeu na terça."
+  },
+  {
+   "voice": "nariz",
+   "text": "Macarrão. Com alho. E você não lavou a mão.",
+   "key": {
+    "mão": "red"
+   },
+   "must": [
+    "macarrão",
+    "lavou"
+   ],
+   "say": "Macarrão. Com alho. E você não lavou a mão."
+  },
+  {
+   "voice": "rosa",
+   "text": "Ele está seguindo o nosso rastro!",
+   "key": {
+    "rastro": "yellow"
+   },
+   "must": [
+    "seguindo",
+    "rastro"
+   ],
+   "say": "Ele está seguindo o nosso rastro!"
+  },
+  {
+   "voice": "canario",
+   "text": "O nosso rastro é fácil. Ele é verde.",
+   "key": {
+    "verde": "red"
+   },
+   "must": [
+    "rastro",
+    "verde"
+   ],
+   "say": "O nosso rastro é fácil. Ele é verde."
+  },
+  {
+   "voice": "zeca",
+   "text": "Então, eu vou me segurar.",
+   "key": {
+    "segurar": "yellow"
+   },
+   "must": [
+    "então",
+    "segurar"
+   ],
+   "say": "Então, eu vou me segurar."
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Zeca segurou. Por uma hora. Ficou vermelho. Ficou roxo. Ficou quadrado.",
+   "key": {
+    "quadrado": "yellow"
+   },
+   "must": [
+    "vermelho",
+    "quadrado"
+   ],
+   "say": "E o Zeca segurou. Por uma hora. Ficou vermelho. Ficou roxo. Ficou quadrado."
+  },
+  {
+   "voice": "rosa",
+   "text": "Se ele soltar, o Nariz acha a gente. Se ele segurar… ele explode!",
+   "key": {
+    "explode": "red"
+   },
+   "must": [
+    "segurar",
+    "explode"
+   ],
+   "say": "Se ele soltar, o Nariz acha a gente. Se ele segurar... ele explode!"
+  },
+  {
+   "voice": "nariz",
+   "text": "Eu sinto cheiro de… covarde.",
+   "key": {
+    "covarde": "red"
+   },
+   "must": [
+    "cheiro",
+    "covarde"
+   ],
+   "say": "Eu sinto cheiro de... covarde."
+  },
+  {
+   "voice": "zeca",
+   "text": "Eu não sou covarde! Eu sou educado!",
+   "key": {
+    "educado": "yellow"
+   },
+   "must": [
+    "covarde",
+    "educado"
+   ],
+   "say": "Eu não sou covarde! Eu sou educado!"
+  },
+  {
+   "voice": "nariz",
+   "text": "Encontrei vocês.",
+   "key": {
+    "vocês": "red"
+   },
+   "must": [
+    "encontrei",
+    "vocês"
+   ],
+   "say": "Encontrei vocês."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Nariz puxou o ar. Puxou a cerca. A carroça. E o canário.",
+   "key": {
+    "canário": "yellow"
+   },
+   "must": [
+    "carroça",
+    "canário"
+   ],
+   "say": "O Nariz puxou o ar. Puxou a cerca. A carroça. E o canário."
+  },
+  {
+   "voice": "canario",
+   "text": "Aqui dentro é úmido! E tem cabelo!",
+   "key": {
+    "cabelo": "red"
+   },
+   "must": [
+    "dentro",
+    "cabelo"
+   ],
+   "say": "Aqui dentro é úmido! E tem cabelo!"
+  },
+  {
+   "voice": "rosa",
+   "text": "Ele cheirou o canário!",
+   "key": {
+    "canário": "yellow"
+   },
+   "must": [
+    "cheirou",
+    "canário"
+   ],
+   "say": "Ele cheirou o canário!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Solta o meu amigo!",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "solta",
+    "amigo"
+   ],
+   "say": "Solta o meu amigo!"
+  },
+  {
+   "voice": "nariz",
+   "text": "E se eu não soltar? O que é que você vai fazer?",
+   "key": {
+    "fazer": "red"
+   },
+   "must": [
+    "soltar",
+    "fazer"
+   ],
+   "say": "E se eu não soltar? O que é que você vai fazer?",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi a pior pergunta da história.",
+   "key": {
+    "história": "yellow"
+   },
+   "must": [
+    "pergunta",
+    "história"
+   ],
+   "say": "Foi a pior pergunta da história."
+  },
+  {
+   "voice": "rosa",
+   "text": "Zeca! Espera ele inspirar!",
+   "key": {
+    "inspirar": "yellow"
+   },
+   "must": [
+    "espera",
+    "inspirar"
+   ],
+   "say": "Zeca! Espera ele inspirar!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Nariz encheu o peito. Devagar. Com orgulho.",
+   "key": {
+    "orgulho": "yellow"
+   },
+   "must": [
+    "devagar",
+    "orgulho"
+   ],
+   "say": "O Nariz encheu o peito. Devagar. Com orgulho."
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… correio expresso!",
+   "key": {
+    "expresso": "yellow"
+   },
+   "must": [
+    "ancestral",
+    "expresso"
+   ],
+   "say": "Técnica ancestral... correio expresso!",
+   "pause": 2.0
+  },
+  {
+   "voice": "nariz",
+   "text": "Isso é… isso é… ovo?",
+   "key": {
+    "ovo": "red"
+   },
+   "must": [
+    "isso",
+    "isso"
+   ],
+   "say": "Isso é... isso é... ovo?",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Os olhos dele lacrimejaram. E ele nem tinha olhos.",
+   "key": {
+    "olhos": "yellow"
+   },
+   "must": [
+    "olhos",
+    "lacrimejaram",
+    "olhos"
+   ],
+   "say": "Os olhos dele lacrimejaram. E ele nem tinha olhos."
+  },
+  {
+   "voice": "nariz",
+   "text": "Eu vou… eu vou… espirrar!",
+   "key": {
+    "espirrar": "red"
+   },
+   "must": [
+    "espirrar"
+   ],
+   "say": "Eu vou... eu vou... espirrar!",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O espirro jogou o canário na lua. E jogou o Nariz… no mar.",
+   "key": {
+    "mar": "yellow"
+   },
+   "must": [
+    "espirro",
+    "canário"
+   ],
+   "say": "O espirro jogou o canário na lua. E jogou o Nariz... no mar."
+  },
+  {
+   "voice": "canario",
+   "text": "Eu estou coberto de meleca. E, mesmo assim, foi o ar mais puro do dia.",
+   "key": {
+    "puro": "yellow"
+   },
+   "must": [
+    "coberto",
+    "meleca"
+   ],
+   "say": "Eu estou coberto de meleca. E, mesmo assim, foi o ar mais puro do dia."
+  },
+  {
+   "voice": "zeca",
+   "text": "Você voltou, meu amigo!",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "voltou",
+    "amigo"
+   ],
+   "say": "Você voltou, meu amigo!"
+  },
+  {
+   "voice": "canario",
+   "text": "Não me abraça.",
+   "key": {
+    "abraça": "yellow"
+   },
+   "must": [
+    "abraça"
+   ],
+   "say": "Não me abraça."
+  },
+  {
+   "voice": "narradora",
+   "text": "O General riscou mais um nome da lista. Bem devagar. Para não fazer barulho.",
+   "key": {
+    "barulho": "yellow"
+   },
+   "must": [
+    "devagar",
+    "barulho"
+   ],
+   "say": "O General riscou mais um nome da lista. Bem devagar. Para não fazer barulho."
+  },
+  {
+   "voice": "general",
+   "text": "Se por terra não funciona… então, vai ser por água.",
+   "key": {
+    "água": "red"
+   },
+   "must": [
+    "funciona",
+    "então"
+   ],
+   "say": "Se por terra não funciona... então, vai ser por água.",
+   "pause": 0.6
+  }
+ ]
+}

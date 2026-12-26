@@ -1,0 +1,382 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "zeca": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.75
+  },
+  "canario": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "rosa": {
+   "ref": null,
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "soldado": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.24,
+   "ex": 0.85
+  },
+  "lula": {
+   "ref": null,
+   "pitch": 0.7,
+   "ex": 0.7
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Para chegar no castelo, eles tinham que atravessar o Mar da Calma. O nome era mentira.",
+   "key": {
+    "mentira": "red"
+   },
+   "must": [
+    "atravessar",
+    "mentira"
+   ],
+   "say": "Para chegar no castelo, eles tinham que atravessar o Mar da Calma. O nome era mentira."
+  },
+  {
+   "voice": "rosa",
+   "text": "Regra número um. Dentro do submarino… ninguém solta nada.",
+   "key": {
+    "solta": "yellow"
+   },
+   "must": [
+    "submarino",
+    "ninguém"
+   ],
+   "say": "Regra número um. Dentro do submarino... ninguém solta nada."
+  },
+  {
+   "voice": "zeca",
+   "text": "E qual é a regra número dois?",
+   "key": {
+    "dois": "yellow"
+   },
+   "must": [
+    "regra",
+    "número"
+   ],
+   "say": "E qual é a regra número dois?"
+  },
+  {
+   "voice": "canario",
+   "text": "É a regra número um. De novo.",
+   "key": {
+    "um": "yellow"
+   },
+   "must": [
+    "regra",
+    "número"
+   ],
+   "say": "É a regra número um. De novo."
+  },
+  {
+   "voice": "narradora",
+   "text": "O submarino era pequeno. Não tinha janela. E, no almoço, teve feijoada.",
+   "key": {
+    "feijoada": "red"
+   },
+   "must": [
+    "submarino",
+    "feijoada"
+   ],
+   "say": "O submarino era pequeno. Não tinha janela. E, no almoço, teve feijoada."
+  },
+  {
+   "voice": "zeca",
+   "text": "Rosa… eu não estou me sentindo bem.",
+   "key": {
+    "bem": "yellow"
+   },
+   "must": [
+    "estou",
+    "sentindo"
+   ],
+   "say": "Rosa... eu não estou me sentindo bem."
+  },
+  {
+   "voice": "rosa",
+   "text": "Segura, Zeca! Segura!",
+   "key": {
+    "Segura": "yellow"
+   },
+   "must": [
+    "segura",
+    "segura"
+   ],
+   "say": "Segura, Zeca! Segura!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi aí que a guerrilha do mar atacou.",
+   "key": {
+    "atacou": "yellow"
+   },
+   "must": [
+    "guerrilha",
+    "atacou"
+   ],
+   "say": "Foi aí que a guerrilha do mar atacou."
+  },
+  {
+   "voice": "soldado",
+   "text": "Homens-rã! Cerquem essa lata!",
+   "key": {
+    "lata": "yellow"
+   },
+   "must": [
+    "homens",
+    "cerquem"
+   ],
+   "say": "Homens-rã! Cerquem essa lata!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Eram cem mergulhadores. E, atrás deles, uma lula com dez braços.",
+   "key": {
+    "braços": "red"
+   },
+   "must": [
+    "mergulhadores",
+    "braços"
+   ],
+   "say": "Eram cem mergulhadores. E, atrás deles, uma lula com dez braços."
+  },
+  {
+   "voice": "lula",
+   "text": "Que latinha bonitinha. Será que tem recheio?",
+   "key": {
+    "recheio": "red"
+   },
+   "must": [
+    "bonitinha",
+    "recheio"
+   ],
+   "say": "Que latinha bonitinha. Será que tem recheio?"
+  },
+  {
+   "voice": "canario",
+   "text": "Tem. E está vencido.",
+   "key": {
+    "vencido": "yellow"
+   },
+   "must": [
+    "está",
+    "vencido"
+   ],
+   "say": "Tem. E está vencido."
+  },
+  {
+   "voice": "rosa",
+   "text": "Ela está apertando o casco! A gente vai afundar!",
+   "key": {
+    "afundar": "red"
+   },
+   "must": [
+    "apertando",
+    "afundar"
+   ],
+   "say": "Ela está apertando o casco! A gente vai afundar!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Rosa… abre a escotilha.",
+   "key": {
+    "escotilha": "yellow"
+   },
+   "must": [
+    "abre",
+    "escotilha"
+   ],
+   "say": "Rosa... abre a escotilha."
+  },
+  {
+   "voice": "rosa",
+   "text": "Se eu abrir, a gente se afoga!",
+   "key": {
+    "afoga": "red"
+   },
+   "must": [
+    "gente",
+    "afoga"
+   ],
+   "say": "Se eu abrir, a gente se afoga!"
+  },
+  {
+   "voice": "canario",
+   "text": "Se você não abrir, é pior!",
+   "key": {
+    "pior": "yellow"
+   },
+   "must": [
+    "abrir",
+    "pior"
+   ],
+   "say": "Se você não abrir, é pior!"
+  },
+  {
+   "voice": "zeca",
+   "text": "Técnica ancestral… banho de espuma!",
+   "key": {
+    "espuma": "yellow"
+   },
+   "must": [
+    "técnica",
+    "ancestral"
+   ],
+   "say": "Técnica ancestral... banho de espuma!",
+   "pause": 2.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Primeiro, subiu uma bolha. Depois, mil. E o mar inteiro virou uma hidromassagem.",
+   "key": {
+    "hidromassagem": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "hidromassagem"
+   ],
+   "say": "Primeiro, subiu uma bolha. Depois, mil. E o mar inteiro virou uma hidromassagem."
+  },
+  {
+   "voice": "soldado",
+   "text": "Comandante! A água está quentinha!",
+   "key": {
+    "quentinha": "yellow"
+   },
+   "must": [
+    "comandante",
+    "quentinha"
+   ],
+   "say": "Comandante! A água está quentinha!"
+  },
+  {
+   "voice": "lula",
+   "text": "Ai, que gostoso. Mais para a esquerda.",
+   "key": {
+    "esquerda": "yellow"
+   },
+   "must": [
+    "gostoso",
+    "esquerda"
+   ],
+   "say": "Ai, que gostoso. Mais para a esquerda."
+  },
+  {
+   "voice": "narradora",
+   "text": "A lula relaxou. Soltou o submarino. E, pela primeira vez em cem anos… sorriu.",
+   "key": {
+    "sorriu": "yellow"
+   },
+   "must": [
+    "submarino",
+    "primeira"
+   ],
+   "say": "A lula relaxou. Soltou o submarino. E, pela primeira vez em cem anos... sorriu."
+  },
+  {
+   "voice": "rosa",
+   "text": "Ela não era má. Ela só estava tensa.",
+   "key": {
+    "tensa": "yellow"
+   },
+   "must": [
+    "estava",
+    "tensa"
+   ],
+   "say": "Ela não era má. Ela só estava tensa."
+  },
+  {
+   "voice": "narradora",
+   "text": "Até a primeira bolha… estourar.",
+   "key": {
+    "estourar": "red"
+   },
+   "must": [
+    "primeira",
+    "estourar"
+   ],
+   "say": "Até a primeira bolha... estourar.",
+   "pause": 0.9
+  },
+  {
+   "voice": "lula",
+   "text": "Que cheiro é esse?",
+   "key": {
+    "cheiro": "red"
+   },
+   "must": [
+    "cheiro",
+    "esse"
+   ],
+   "say": "Que cheiro é esse?",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "A lula mudou de oceano. E os mergulhadores mudaram de profissão.",
+   "key": {
+    "profissão": "yellow"
+   },
+   "must": [
+    "mergulhadores",
+    "profissão"
+   ],
+   "say": "A lula mudou de oceano. E os mergulhadores mudaram de profissão."
+  },
+  {
+   "voice": "zeca",
+   "text": "Desculpa. Foi a feijoada.",
+   "key": {
+    "feijoada": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "feijoada"
+   ],
+   "say": "Desculpa. Foi a feijoada."
+  },
+  {
+   "voice": "rosa",
+   "text": "Olhem! O castelo!",
+   "key": {
+    "castelo": "yellow"
+   },
+   "must": [
+    "olhem",
+    "castelo"
+   ],
+   "say": "Olhem! O castelo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, no portão, o General já estava esperando. Com uma rolha.",
+   "key": {
+    "rolha": "red"
+   },
+   "must": [
+    "general",
+    "esperando"
+   ],
+   "say": "Mas, no portão, o General já estava esperando. Com uma rolha.",
+   "pause": 0.6
+  }
+ ]
+}
