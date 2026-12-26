@@ -136,15 +136,15 @@
   },
   {
    "voice": "soldado",
-   "text": "Homens-rã! Cerquem essa lata!",
+   "text": "Mergulhadores! Ataquem aquela lata!",
    "key": {
     "lata": "yellow"
    },
    "must": [
-    "homens",
-    "cerquem"
+    "mergulhadores",
+    "ataquem"
    ],
-   "say": "Homens-rã! Cerquem essa lata!"
+   "say": "Mergulhadores! Ataquem aquela lata!"
   },
   {
    "voice": "narradora",

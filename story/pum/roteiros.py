@@ -99,7 +99,7 @@ narradora|O submarino era pequeno. Não tinha janela. E, no almoço, teve _feijo
 zeca|Rosa… eu não estou me sentindo *bem*.
 rosa|Segura, Zeca! *Segura*!
 narradora|Foi aí que a guerrilha do mar *atacou*.
-soldado|Homens-rã! Cerquem essa *lata*!
+soldado|Mergulhadores! Ataquem aquela *lata*!
 narradora|Eram cem mergulhadores. E, atrás deles, uma lula com dez _braços_.
 lula|Que latinha bonitinha. Será que tem _recheio_?
 canario|Tem. E está *vencido*.
