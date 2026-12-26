@@ -15,7 +15,7 @@ const vg = (a, b) => (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h)
 // ---------- helpers ----------
 const sv = f => { c.save(); f(); c.restore(); };
 const poly = (p, close = 1) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); if (close) c.closePath(); };
-const glowC = (x, y, r, col, a = 1) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); sv(() => { c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a; c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }); };
+const glowC = (x, y, r, col, a = 1) => { if (r <= 0) return; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); sv(() => { c.globalCompositeOperation = 'lighter'; c.globalAlpha *= a; c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }); };
 const CAM = { x: 540, y: 960, z: 1, r: 0, sx: 0, sy: 0 };
 const cam = (x, y, z = 1, r = 0, shake = 0, t = 0) => { const k = floor(t * 30); Object.assign(CAM, { x, y, z, r, sx: shake * (R(k) - 0.5) * 2, sy: shake * (R(k + 77) - 0.5) * 2 }); };
 const layer = (p, f) => sv(() => { const z = 1 + (CAM.z - 1) * p; c.translate(540 + CAM.sx * p, 960 + CAM.sy * p); c.rotate(CAM.r); c.scale(z, z); c.translate(-540 - (CAM.x - 540) * p, -960 - (CAM.y - 960) * p); f(); });
