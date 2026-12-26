@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Gosma de água. Gosma de fogo. Gosma com dente! Na torre nova, tudo era mais forte. O Brasa apanhava de manhã, e ganhava de tarde. Nível dez!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Andar dez. Alguém encheu a torre de mar.",
+   "pause": 0.3
+  },
+  {
+   "v": "brasa",
+   "text": "Eu não sei nadar.",
+   "pause": 0.25
+  },
+  {
+   "v": "fogo",
+   "text": "E eu apago!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Aí, o barco parou. E a água ficou escura.",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Chefe do andar. Kraken. Nível trinta.",
+   "pause": 0.7
+  },
+  {
+   "v": "raio",
+   "text": "Água? Deixa comigo!",
+   "pause": 1.3
+  },
+  {
+   "v": "n",
+   "text": "O choque pegou no monstro. E em todo mundo.",
+   "pause": 0.8
+  },
+  {
+   "v": "gelo",
+   "text": "Espera.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Em um segundo, o mar virou chão.",
+   "pause": 0.6
+  },
+  {
+   "v": "raio",
+   "text": "Gelo, meu amigo, eu te amo!",
+   "pause": 0.3
+  },
+  {
+   "v": "gelo",
+   "text": "Bate logo.",
+   "pause": 0.3
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Tempestade de Gelo!",
+   "pause": 3.6
+  },
+  {
+   "v": "s",
+   "text": "Monstro vencido. Nível quinze.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "No gelo, tinha uma pegada de cachorro. E, do lado, uma pegada de gente.",
+   "pause": 0.6
+  },
+  {
+   "v": "brasa",
+   "text": "Essa bota é igual à minha.",
+   "pause": 0.6
+  }
+ ]
+}
