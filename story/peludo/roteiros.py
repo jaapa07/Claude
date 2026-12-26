@@ -129,13 +129,13 @@ rei|Ele achou o meu retrato? Então, acabou a brincadeira. Chamem a _Madame_.
 narradora|E, longe dali, uma panela começou a *borbulhar*.|.6'''
 E[5]='''
 narradora|Existe uma dor pior que espada. Pior que fogo. Pior que _segunda-feira_.
-cera|Olá, meu bem. Prefere a cera quente… ou a *muito* quente?
+cera|Olá, querido! Você prefere a cera *quente*? Ou a cera pelando?
 nina|É a Madame _Cera_! Ela já depilou um *urso*!
 cera|E ele voltou no mês *seguinte*.
 tufo|Eu não tenho medo de *vela*.
 cera|Só vai doer um _pouquinho_.
 narradora|Era mentira. É sempre *mentira*.
-cera|Eu vou contar até três. *Um*…|1.0
+cera|Eu vou contar até três. Lá vai o *um*!|1.0
 tufo|Ai! Ai! E cadê o *três*?
 cera|O três é só para dar _esperança_.
 narradora|Lá se foi uma tira. Depois, outra. O Tufo estava virando uma *zebra*.
@@ -161,7 +161,7 @@ pulga|Gente… eu estou morando na *rua*.|.6'''
 E[6]='''
 narradora|Sem o pelo, o Tufo pesava quarenta quilos. E trinta eram de _vergonha_.
 tufo|Não olha! Eu estou só com a cueca de *domingo*!
-nina|Espera! Olha aqui! Sobrou *um*!
+nina|Espera! Olha aqui! *Sobrou* um pelo!
 narradora|No meio do peito, tinha um fio. Um só. Meio *torto*.
 tufo|Ele vai se chamar *Cláudio*.
 pulga|Eu não caibo no *Cláudio*.
@@ -184,7 +184,7 @@ secador|Está apertado! Eu estou _superaquecendo_!
 narradora|E o dragão queimou o *fusível*.
 nina|Você conseguiu! E sem nenhum *pelo*!
 tufo|Com licença. O Cláudio *ajudou*.
-narradora|A cidade aplaudiu. De olho fechado. Por *respeito*.
+narradora|A cidade aplaudiu. Todos de olhos fechados. Por *respeito*.
 pulga|Gente, olha o castelo! O que é _aquilo_?
 narradora|No alto da torre, o rei colocou a cabeleira. E a cabeleira… colocou o _rei_.|.7
 rei|Por que é que ela está me _apertando_?

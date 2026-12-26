@@ -52,16 +52,15 @@
   },
   {
    "voice": "cera",
-   "text": "Olá, meu bem. Prefere a cera quente… ou a muito quente?",
+   "text": "Olá, querido! Você prefere a cera quente? Ou a cera pelando?",
    "key": {
-    "muito": "yellow"
+    "quente": "yellow"
    },
    "must": [
     "prefere",
-    "quente",
-    "quente"
+    "pelando"
    ],
-   "say": "Olá, meu bem. Prefere a cera quente... ou a muito quente?"
+   "say": "Olá, querido! Você prefere a cera quente? Ou a cera pelando?"
   },
   {
    "voice": "nina",
@@ -126,15 +125,15 @@
   },
   {
    "voice": "cera",
-   "text": "Eu vou contar até três. Um…",
+   "text": "Eu vou contar até três. Lá vai o um!",
    "key": {
-    "Um": "yellow"
+    "um": "yellow"
    },
    "must": [
     "contar",
     "três"
    ],
-   "say": "Eu vou contar até três. Um...",
+   "say": "Eu vou contar até três. Lá vai o um!",
    "pause": 1.0
   },
   {
