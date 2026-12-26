@@ -88,7 +88,7 @@
   },
   {
    "voice": "narradora",
-   "text": "A água ficou preta. Depois, verde. Depois, pediu desculpa.",
+   "text": "A água ficou preta. Depois, verde. Depois, ela pediu desculpa.",
    "key": {
     "desculpa": "yellow"
    },
@@ -97,7 +97,7 @@
     "depois",
     "desculpa"
    ],
-   "say": "A água ficou preta. Depois, verde. Depois, pediu desculpa."
+   "say": "A água ficou preta. Depois, verde. Depois, ela pediu desculpa."
   },
   {
    "voice": "narradora",
@@ -223,7 +223,7 @@
   },
   {
    "voice": "narradora",
-   "text": "E o Ralo engoliu o guerreiro. Inteiro.",
+   "text": "E o monstro engoliu o guerreiro. Inteiro.",
    "key": {
     "Inteiro": "red"
    },
@@ -231,7 +231,7 @@
     "guerreiro",
     "inteiro"
    ],
-   "say": "E o Ralo engoliu o guerreiro. Inteiro.",
+   "say": "E o monstro engoliu o guerreiro. Inteiro.",
    "pause": 0.8
   },
   {
@@ -309,16 +309,17 @@
   },
   {
    "voice": "tufo",
-   "text": "Cócegas?",
+   "text": "Ele odeia cócegas?",
    "key": {},
    "must": [
+    "odeia",
     "cócegas"
    ],
-   "say": "Cócegas?"
+   "say": "Ele odeia cócegas?"
   },
   {
    "voice": "nina",
-   "text": "Ficar entupido!",
+   "text": "Não! Ele odeia ficar entupido!",
    "key": {
     "entupido": "red"
    },
@@ -326,7 +327,7 @@
     "ficar",
     "entupido"
    ],
-   "say": "Ficar entupido!"
+   "say": "Não! Ele odeia ficar entupido!"
   },
   {
    "voice": "tufo",
