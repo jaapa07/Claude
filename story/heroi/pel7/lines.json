@@ -1,0 +1,465 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "peruca": {
+   "ref": null,
+   "pitch": 0.66,
+   "ex": 0.65
+  },
+  "claudio": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.4
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Peruca tinha trinta metros de altura. E não tinha dono.",
+   "key": {
+    "dono": "yellow"
+   },
+   "must": [
+    "metros",
+    "altura"
+   ],
+   "say": "A Peruca tinha trinta metros de altura. E não tinha dono."
+  },
+  {
+   "voice": "peruca",
+   "text": "Eu fui puxada. Eu fui esticada. Eu fui humilhada. Agora, quem penteia sou eu.",
+   "key": {
+    "humilhada": "red",
+    "eu": "yellow"
+   },
+   "must": [
+    "esticada",
+    "humilhada"
+   ],
+   "say": "Eu fui puxada. Eu fui esticada. Eu fui humilhada. Agora, quem penteia sou eu."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela amarrou o castelo. Amarrou a ponte. Amarrou até o rio.",
+   "key": {
+    "rio": "yellow"
+   },
+   "must": [
+    "amarrou",
+    "amarrou"
+   ],
+   "say": "Ela amarrou o castelo. Amarrou a ponte. Amarrou até o rio."
+  },
+  {
+   "voice": "rei",
+   "text": "Socorro! Ela está me fazendo uma trança!",
+   "key": {
+    "trança": "red"
+   },
+   "must": [
+    "socorro",
+    "fazendo"
+   ],
+   "say": "Socorro! Ela está me fazendo uma trança!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Aquele é o meu pelo!",
+   "key": {
+    "pelo": "yellow"
+   },
+   "must": [
+    "aquele",
+    "pelo"
+   ],
+   "say": "Aquele é o meu pelo!"
+  },
+  {
+   "voice": "rei",
+   "text": "Não! Esse cabelo é meu!",
+   "key": {
+    "meu": "yellow"
+   },
+   "must": [
+    "esse",
+    "cabelo"
+   ],
+   "say": "Não! Esse cabelo é meu!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E era verdade. Há muito tempo, aquela cabeleira era do rei.",
+   "key": {
+    "rei": "yellow"
+   },
+   "must": [
+    "verdade",
+    "cabeleira"
+   ],
+   "say": "E era verdade. Há muito tempo, aquela cabeleira era do rei."
+  },
+  {
+   "voice": "rei",
+   "text": "Eu dizia que ela era feia. Eu escondia ela no chapéu.",
+   "key": {
+    "chapéu": "red"
+   },
+   "must": [
+    "escondia",
+    "chapéu"
+   ],
+   "say": "Eu dizia que ela era feia. Eu escondia ela no chapéu.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E, numa noite, o cabelo fez a mala… e foi embora.",
+   "key": {
+    "embora": "red"
+   },
+   "must": [
+    "cabelo",
+    "embora"
+   ],
+   "say": "E, numa noite, o cabelo fez a mala... e foi embora.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Andou na chuva. E encontrou um menino magrinho, com frio.",
+   "key": {
+    "frio": "yellow"
+   },
+   "must": [
+    "encontrou",
+    "magrinho"
+   ],
+   "say": "Andou na chuva. E encontrou um menino magrinho, com frio.",
+   "pause": 0.6
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu achei que eu tinha nascido assim.",
+   "key": {
+    "nascido": "yellow"
+   },
+   "must": [
+    "nascido",
+    "assim"
+   ],
+   "say": "Eu achei que eu tinha nascido assim."
+  },
+  {
+   "voice": "pulga",
+   "text": "E eu achei que era o ovo.",
+   "key": {
+    "ovo": "yellow"
+   },
+   "must": [
+    "achei"
+   ],
+   "say": "E eu achei que era o ovo."
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, ela vai esmagar a cidade!",
+   "key": {
+    "esmagar": "red"
+   },
+   "must": [
+    "esmagar",
+    "cidade"
+   ],
+   "say": "Tufo, ela vai esmagar a cidade!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Mas eu só tenho o Cláudio.",
+   "key": {
+    "Cláudio": "yellow"
+   },
+   "must": [
+    "tenho",
+    "cláudio"
+   ],
+   "say": "Mas eu só tenho o Cláudio."
+  },
+  {
+   "voice": "narradora",
+   "text": "Um fio. Contra dez milhões.",
+   "key": {
+    "milhões": "yellow"
+   },
+   "must": [
+    "contra",
+    "milhões"
+   ],
+   "say": "Um fio. Contra dez milhões."
+  },
+  {
+   "voice": "peruca",
+   "text": "Um fiozinho? Que fofo.",
+   "key": {
+    "fofo": "red"
+   },
+   "must": [
+    "fiozinho",
+    "fofo"
+   ],
+   "say": "Um fiozinho? Que fofo."
+  },
+  {
+   "voice": "tufo",
+   "text": "Cláudio… chegou a sua hora.",
+   "key": {
+    "hora": "yellow"
+   },
+   "must": [
+    "cláudio",
+    "chegou"
+   ],
+   "say": "Cláudio... chegou a sua hora."
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe final… o último fio!",
+   "key": {
+    "fio": "yellow"
+   },
+   "must": [
+    "final",
+    "último"
+   ],
+   "say": "Golpe final... o último fio!",
+   "pause": 1.5
+  },
+  {
+   "voice": "narradora",
+   "text": "O Cláudio esticou. Esticou. Deu a volta na Peruca. E fez… um laço.",
+   "key": {
+    "laço": "yellow"
+   },
+   "must": [
+    "esticou",
+    "esticou"
+   ],
+   "say": "O Cláudio esticou. Esticou. Deu a volta na Peruca. E fez... um laço.",
+   "pause": 0.5
+  },
+  {
+   "voice": "peruca",
+   "text": "Isso é… um lacinho?",
+   "key": {
+    "lacinho": "yellow"
+   },
+   "must": [
+    "isso",
+    "lacinho"
+   ],
+   "say": "Isso é... um lacinho?",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém nunca tinha enfeitado a Peruca. Só apertado.",
+   "key": {
+    "apertado": "red"
+   },
+   "must": [
+    "enfeitado",
+    "apertado"
+   ],
+   "say": "Ninguém nunca tinha enfeitado a Peruca. Só apertado.",
+   "pause": 0.4
+  },
+  {
+   "voice": "nina",
+   "text": "Majestade! É agora! Pede desculpa!",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "majestade",
+    "desculpa"
+   ],
+   "say": "Majestade! É agora! Pede desculpa!"
+  },
+  {
+   "voice": "rei",
+   "text": "Desculpa. Você nunca foi feia. Eu é que tinha medo de ser diferente.",
+   "key": {
+    "medo": "red"
+   },
+   "must": [
+    "desculpa",
+    "diferente"
+   ],
+   "say": "Desculpa. Você nunca foi feia. Eu é que tinha medo de ser diferente.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "A Peruca chorou. Chorou xampu.",
+   "key": {
+    "xampu": "yellow"
+   },
+   "must": [
+    "chorou",
+    "chorou"
+   ],
+   "say": "A Peruca chorou. Chorou xampu."
+  },
+  {
+   "voice": "tufo",
+   "text": "Pode voltar para ele. Eu aprendi a dar nó sozinho.",
+   "key": {
+    "sozinho": "yellow"
+   },
+   "must": [
+    "aprendi",
+    "sozinho"
+   ],
+   "say": "Pode voltar para ele. Eu aprendi a dar nó sozinho.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "O cabelo pensou. E fez uma coisa que ninguém esperava. Ele se dividiu.",
+   "key": {
+    "dividiu": "yellow"
+   },
+   "must": [
+    "esperava",
+    "dividiu"
+   ],
+   "say": "O cabelo pensou. E fez uma coisa que ninguém esperava. Ele se dividiu."
+  },
+  {
+   "voice": "narradora",
+   "text": "Um pouco para o Tufo. Um pouco para o rei. E um bigode para cada cidadão.",
+   "key": {
+    "cidadão": "yellow"
+   },
+   "must": [
+    "bigode",
+    "cidadão"
+   ],
+   "say": "Um pouco para o Tufo. Um pouco para o rei. E um bigode para cada cidadão."
+  },
+  {
+   "voice": "nina",
+   "text": "O meu é ruivo!",
+   "key": {
+    "ruivo": "yellow"
+   },
+   "must": [
+    "ruivo"
+   ],
+   "say": "O meu é ruivo!"
+  },
+  {
+   "voice": "rei",
+   "text": "A lei mudou! Agora, cada um usa o cabelo que quiser!",
+   "key": {
+    "quiser": "yellow"
+   },
+   "must": [
+    "cabelo",
+    "quiser"
+   ],
+   "say": "A lei mudou! Agora, cada um usa o cabelo que quiser!"
+  },
+  {
+   "voice": "pulga",
+   "text": "E eu ganhei uma cobertura!",
+   "key": {
+    "cobertura": "yellow"
+   },
+   "must": [
+    "ganhei",
+    "cobertura"
+   ],
+   "say": "E eu ganhei uma cobertura!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E foi assim que o guerreiro peludo amarrou a sua última vítima. Com um abraço.",
+   "key": {
+    "abraço": "yellow"
+   },
+   "must": [
+    "guerreiro",
+    "amarrou"
+   ],
+   "say": "E foi assim que o guerreiro peludo amarrou a sua última vítima. Com um abraço.",
+   "pause": 0.6
+  },
+  {
+   "voice": "nina",
+   "text": "E o Cláudio?",
+   "key": {
+    "Cláudio": "yellow"
+   },
+   "must": [
+    "cláudio"
+   ],
+   "say": "E o Cláudio?"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Cláudio virou prefeito.",
+   "key": {
+    "prefeito": "yellow"
+   },
+   "must": [
+    "cláudio",
+    "prefeito"
+   ],
+   "say": "O Cláudio virou prefeito.",
+   "pause": 0.5
+  },
+  {
+   "voice": "claudio",
+   "text": "Boa noite. Vamos falar de imposto.",
+   "key": {
+    "imposto": "red"
+   },
+   "must": [
+    "falar",
+    "imposto"
+   ],
+   "say": "Boa noite. Vamos falar de imposto.",
+   "pause": 0.6
+  }
+ ]
+}

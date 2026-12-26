@@ -1,0 +1,407 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "secador": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.9
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Sem o pelo, o Tufo pesava quarenta quilos. E trinta eram de vergonha.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "quarenta",
+    "vergonha"
+   ],
+   "say": "Sem o pelo, o Tufo pesava quarenta quilos. E trinta eram de vergonha."
+  },
+  {
+   "voice": "tufo",
+   "text": "Não olha! Eu estou só com a cueca de domingo!",
+   "key": {
+    "domingo": "yellow"
+   },
+   "must": [
+    "cueca",
+    "domingo"
+   ],
+   "say": "Não olha! Eu estou só com a cueca de domingo!"
+  },
+  {
+   "voice": "nina",
+   "text": "Espera! Olha aqui! Sobrou um!",
+   "key": {
+    "um": "yellow"
+   },
+   "must": [
+    "espera",
+    "sobrou"
+   ],
+   "say": "Espera! Olha aqui! Sobrou um!"
+  },
+  {
+   "voice": "narradora",
+   "text": "No meio do peito, tinha um fio. Um só. Meio torto.",
+   "key": {
+    "torto": "yellow"
+   },
+   "must": [
+    "tinha",
+    "torto"
+   ],
+   "say": "No meio do peito, tinha um fio. Um só. Meio torto."
+  },
+  {
+   "voice": "tufo",
+   "text": "Ele vai se chamar Cláudio.",
+   "key": {
+    "Cláudio": "yellow"
+   },
+   "must": [
+    "chamar",
+    "cláudio"
+   ],
+   "say": "Ele vai se chamar Cláudio."
+  },
+  {
+   "voice": "pulga",
+   "text": "Eu não caibo no Cláudio.",
+   "key": {
+    "Cláudio": "yellow"
+   },
+   "must": [
+    "caibo",
+    "cláudio"
+   ],
+   "say": "Eu não caibo no Cláudio."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, sem o guerreiro peludo, os monstros voltaram.",
+   "key": {
+    "voltaram": "red"
+   },
+   "must": [
+    "guerreiro",
+    "voltaram"
+   ],
+   "say": "E, sem o guerreiro peludo, os monstros voltaram."
+  },
+  {
+   "voice": "secador",
+   "text": "Eu sou o Dragão Secador! Eu tenho três velocidades! Fraco, forte… e divórcio!",
+   "key": {
+    "divórcio": "red"
+   },
+   "must": [
+    "velocidades",
+    "divórcio"
+   ],
+   "say": "Eu sou o Dragão Secador! Eu tenho três velocidades! Fraco, forte... e divórcio!"
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, a cidade precisa de você!",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "cidade",
+    "precisa"
+   ],
+   "say": "Tufo, a cidade precisa de você!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu não sou mais ninguém, Nina. O herói era o pelo.",
+   "key": {
+    "pelo": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "herói"
+   ],
+   "say": "Eu não sou mais ninguém, Nina. O herói era o pelo.",
+   "pause": 0.5
+  },
+  {
+   "voice": "pulga",
+   "text": "O pelo nunca soube dar nó. Quem dava o nó… era você.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "nunca",
+    "soube"
+   ],
+   "say": "O pelo nunca soube dar nó. Quem dava o nó... era você.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tufo olhou para as mãos. Fininhas. Peladas. Mas eram as mãos dele.",
+   "key": {
+    "dele": "yellow"
+   },
+   "must": [
+    "fininhas",
+    "peladas"
+   ],
+   "say": "O Tufo olhou para as mãos. Fininhas. Peladas. Mas eram as mãos dele."
+  },
+  {
+   "voice": "tufo",
+   "text": "Nina. Me empresta o seu cadarço?",
+   "key": {
+    "cadarço": "yellow"
+   },
+   "must": [
+    "empresta",
+    "cadarço"
+   ],
+   "say": "Nina. Me empresta o seu cadarço?"
+  },
+  {
+   "voice": "secador",
+   "text": "Quem é esse palito?",
+   "key": {
+    "palito": "red"
+   },
+   "must": [
+    "esse",
+    "palito"
+   ],
+   "say": "Quem é esse palito?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu sou o guerreiro… pelado.",
+   "key": {
+    "pelado": "yellow"
+   },
+   "must": [
+    "guerreiro",
+    "pelado"
+   ],
+   "say": "Eu sou o guerreiro... pelado."
+  },
+  {
+   "voice": "secador",
+   "text": "Velocidade… três!",
+   "key": {
+    "três": "red"
+   },
+   "must": [
+    "velocidade",
+    "três"
+   ],
+   "say": "Velocidade... três!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O vento levou o telhado. Levou a vaca. E levou a cueca. Por sorte, ele usava duas.",
+   "key": {
+    "duas": "yellow"
+   },
+   "must": [
+    "telhado",
+    "usava"
+   ],
+   "say": "O vento levou o telhado. Levou a vaca. E levou a cueca. Por sorte, ele usava duas."
+  },
+  {
+   "voice": "tufo",
+   "text": "A minha mãe sempre me avisou!",
+   "key": {
+    "avisou": "yellow"
+   },
+   "must": [
+    "sempre",
+    "avisou"
+   ],
+   "say": "A minha mãe sempre me avisou!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele correu em volta do dragão. Com um cadarço. E com muita fé.",
+   "key": {
+    "fé": "yellow"
+   },
+   "must": [
+    "dragão",
+    "cadarço"
+   ],
+   "say": "Ele correu em volta do dragão. Com um cadarço. E com muita fé."
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do cadarço… nó de mãe!",
+   "key": {
+    "mãe": "yellow"
+   },
+   "must": [
+    "golpe",
+    "cadarço"
+   ],
+   "say": "Golpe do cadarço... nó de mãe!",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Nó de mãe é aquele que ninguém desamarra. Nem a mãe.",
+   "key": {
+    "mãe": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "desamarra"
+   ],
+   "say": "Nó de mãe é aquele que ninguém desamarra. Nem a mãe."
+  },
+  {
+   "voice": "secador",
+   "text": "Está apertado! Eu estou superaquecendo!",
+   "key": {
+    "superaquecendo": "red"
+   },
+   "must": [
+    "apertado",
+    "superaquecendo"
+   ],
+   "say": "Está apertado! Eu estou superaquecendo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E o dragão queimou o fusível.",
+   "key": {
+    "fusível": "yellow"
+   },
+   "must": [
+    "queimou",
+    "fusível"
+   ],
+   "say": "E o dragão queimou o fusível."
+  },
+  {
+   "voice": "nina",
+   "text": "Você conseguiu! E sem nenhum pelo!",
+   "key": {
+    "pelo": "yellow"
+   },
+   "must": [
+    "conseguiu",
+    "nenhum"
+   ],
+   "say": "Você conseguiu! E sem nenhum pelo!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Com licença. O Cláudio ajudou.",
+   "key": {
+    "ajudou": "yellow"
+   },
+   "must": [
+    "licença",
+    "cláudio"
+   ],
+   "say": "Com licença. O Cláudio ajudou."
+  },
+  {
+   "voice": "narradora",
+   "text": "A cidade aplaudiu. De olho fechado. Por respeito.",
+   "key": {
+    "respeito": "yellow"
+   },
+   "must": [
+    "aplaudiu",
+    "respeito"
+   ],
+   "say": "A cidade aplaudiu. De olho fechado. Por respeito."
+  },
+  {
+   "voice": "pulga",
+   "text": "Gente, olha o castelo! O que é aquilo?",
+   "key": {
+    "aquilo": "red"
+   },
+   "must": [
+    "castelo",
+    "aquilo"
+   ],
+   "say": "Gente, olha o castelo! O que é aquilo?"
+  },
+  {
+   "voice": "narradora",
+   "text": "No alto da torre, o rei colocou a cabeleira. E a cabeleira… colocou o rei.",
+   "key": {
+    "rei": "red"
+   },
+   "must": [
+    "cabeleira",
+    "cabeleira"
+   ],
+   "say": "No alto da torre, o rei colocou a cabeleira. E a cabeleira... colocou o rei.",
+   "pause": 0.7
+  },
+  {
+   "voice": "rei",
+   "text": "Por que é que ela está me apertando?",
+   "key": {
+    "apertando": "red"
+   },
+   "must": [
+    "está",
+    "apertando"
+   ],
+   "say": "Por que é que ela está me apertando?"
+  },
+  {
+   "voice": "narradora",
+   "text": "E a peruca… abriu os olhos.",
+   "key": {
+    "olhos": "yellow"
+   },
+   "must": [
+    "peruca",
+    "olhos"
+   ],
+   "say": "E a peruca... abriu os olhos.",
+   "pause": 0.7
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "piolho": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.38,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "De manhã, o Tufo acordou com barulho de obra. Dentro da própria cabeça.",
+   "key": {
+    "obra": "yellow",
+    "cabeça": "red"
+   },
+   "must": [
+    "barulho",
+    "própria"
+   ],
+   "say": "De manhã, o Tufo acordou com barulho de obra. Dentro da própria cabeça."
+  },
+  {
+   "voice": "tufo",
+   "text": "Quem é que está usando furadeira?",
+   "key": {
+    "furadeira": "yellow"
+   },
+   "must": [
+    "usando",
+    "furadeira"
+   ],
+   "say": "Quem é que está usando furadeira?"
+  },
+  {
+   "voice": "pulga",
+   "text": "São os piolhos! Eles invadiram tudo! Abriram até uma padaria!",
+   "key": {
+    "piolhos": "red",
+    "padaria": "yellow"
+   },
+   "must": [
+    "invadiram",
+    "padaria"
+   ],
+   "say": "São os piolhos! Eles invadiram tudo! Abriram até uma padaria!"
+  },
+  {
+   "voice": "nina",
+   "text": "Fica parado, que eu vou olhar com a lupa.",
+   "key": {
+    "lupa": "yellow"
+   },
+   "must": [
+    "parado",
+    "olhar"
+   ],
+   "say": "Fica parado, que eu vou olhar com a lupa."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eram quarenta mil piolhos. Com prédio, avenida e engarrafamento.",
+   "key": {
+    "engarrafamento": "yellow"
+   },
+   "must": [
+    "quarenta",
+    "engarrafamento"
+   ],
+   "say": "Eram quarenta mil piolhos. Com prédio, avenida e engarrafamento."
+  },
+  {
+   "voice": "piolho",
+   "text": "Cidadãos! Eu sou o prefeito Piolho! E eu prometo… coceira para todos!",
+   "key": {
+    "coceira": "red"
+   },
+   "must": [
+    "cidadãos",
+    "prefeito"
+   ],
+   "say": "Cidadãos! Eu sou o prefeito Piolho! E eu prometo... coceira para todos!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Tem trânsito na minha orelha!",
+   "key": {
+    "orelha": "yellow"
+   },
+   "must": [
+    "trânsito",
+    "orelha"
+   ],
+   "say": "Tem trânsito na minha orelha!"
+  },
+  {
+   "voice": "pulga",
+   "text": "Eles aumentaram o meu aluguel! Eu moro aqui faz vinte anos!",
+   "key": {
+    "aluguel": "yellow"
+   },
+   "must": [
+    "aumentaram",
+    "aluguel"
+   ],
+   "say": "Eles aumentaram o meu aluguel! Eu moro aqui faz vinte anos!"
+  },
+  {
+   "voice": "piolho",
+   "text": "Hoje, a cabeça! Amanhã… a sobrancelha!",
+   "key": {
+    "sobrancelha": "red"
+   },
+   "must": [
+    "amanhã",
+    "sobrancelha"
+   ],
+   "say": "Hoje, a cabeça! Amanhã... a sobrancelha!"
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, amarra eles!",
+   "key": {
+    "amarra": "yellow"
+   },
+   "must": [
+    "amarra",
+    "eles"
+   ],
+   "say": "Tufo, amarra eles!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu não consigo amarrar uma coisa que eu não enxergo!",
+   "key": {
+    "enxergo": "yellow"
+   },
+   "must": [
+    "amarrar",
+    "enxergo"
+   ],
+   "say": "Eu não consigo amarrar uma coisa que eu não enxergo!"
+  },
+  {
+   "voice": "pulga",
+   "text": "Então, me dá um fio. Hoje, quem luta sou eu.",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "então",
+    "luta"
+   ],
+   "say": "Então, me dá um fio. Hoje, quem luta sou eu."
+  },
+  {
+   "voice": "narradora",
+   "text": "E a Dona Pulga, do tamanho de um grão de arroz… vestiu a capa.",
+   "key": {
+    "capa": "yellow"
+   },
+   "must": [
+    "tamanho",
+    "vestiu"
+   ],
+   "say": "E a Dona Pulga, do tamanho de um grão de arroz... vestiu a capa."
+  },
+  {
+   "voice": "pulga",
+   "text": "Golpe da pulga… salto triplo!",
+   "key": {
+    "triplo": "yellow"
+   },
+   "must": [
+    "salto",
+    "triplo"
+   ],
+   "say": "Golpe da pulga... salto triplo!",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela pulou a nuca. Desceu a costeleta. E amarrou a avenida principal.",
+   "key": {
+    "principal": "yellow"
+   },
+   "must": [
+    "costeleta",
+    "principal"
+   ],
+   "say": "Ela pulou a nuca. Desceu a costeleta. E amarrou a avenida principal."
+  },
+  {
+   "voice": "piolho",
+   "text": "Fechem as saídas! Chamem a cavalaria!",
+   "key": {
+    "cavalaria": "red"
+   },
+   "must": [
+    "chamem",
+    "cavalaria"
+   ],
+   "say": "Fechem as saídas! Chamem a cavalaria!"
+  },
+  {
+   "voice": "nina",
+   "text": "Dona Pulga! Eu conheço uma coisa pior que veneno!",
+   "key": {
+    "veneno": "red"
+   },
+   "must": [
+    "conheço",
+    "veneno"
+   ],
+   "say": "Dona Pulga! Eu conheço uma coisa pior que veneno!"
+  },
+  {
+   "voice": "pulga",
+   "text": "E o que é pior que veneno?",
+   "key": {
+    "veneno": "yellow"
+   },
+   "must": [
+    "pior",
+    "veneno"
+   ],
+   "say": "E o que é pior que veneno?"
+  },
+  {
+   "voice": "nina",
+   "text": "A burocracia.",
+   "key": {
+    "burocracia": "red"
+   },
+   "must": [
+    "burocracia"
+   ],
+   "say": "A burocracia.",
+   "pause": 0.7
+  },
+  {
+   "voice": "pulga",
+   "text": "Senhor prefeito, cadê o alvará desse prédio?",
+   "key": {
+    "alvará": "yellow"
+   },
+   "must": [
+    "prefeito",
+    "prédio"
+   ],
+   "say": "Senhor prefeito, cadê o alvará desse prédio?"
+  },
+  {
+   "voice": "piolho",
+   "text": "O alvará? Ficou… ficou na outra cabeça!",
+   "key": {
+    "outra": "red"
+   },
+   "must": [
+    "alvará",
+    "cabeça"
+   ],
+   "say": "O alvará? Ficou... ficou na outra cabeça!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Em dois minutos, os quarenta mil estavam numa fila. Amarrados pela cintura.",
+   "key": {
+    "fila": "yellow"
+   },
+   "must": [
+    "quarenta",
+    "amarrados"
+   ],
+   "say": "Em dois minutos, os quarenta mil estavam numa fila. Amarrados pela cintura."
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… varal de piolho!",
+   "key": {
+    "piolho": "yellow"
+   },
+   "must": [
+    "varal",
+    "piolho"
+   ],
+   "say": "Golpe do pelo... varal de piolho!",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Com uma sacudida, a cidade inteira voou. E pousou… na careca do rei.",
+   "key": {
+    "rei": "yellow"
+   },
+   "must": [
+    "sacudida",
+    "inteira"
+   ],
+   "say": "Com uma sacudida, a cidade inteira voou. E pousou... na careca do rei."
+  },
+  {
+   "voice": "rei",
+   "text": "Por que a minha cabeça está coçando? Eu nem tenho cabelo!",
+   "key": {
+    "coçando": "red"
+   },
+   "must": [
+    "coçando",
+    "cabelo"
+   ],
+   "say": "Por que a minha cabeça está coçando? Eu nem tenho cabelo!"
+  },
+  {
+   "voice": "piolho",
+   "text": "Que terreno plano! Vamos construir um aeroporto!",
+   "key": {
+    "plano": "yellow",
+    "aeroporto": "red"
+   },
+   "must": [
+    "construir",
+    "aeroporto"
+   ],
+   "say": "Que terreno plano! Vamos construir um aeroporto!"
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, quando foi o seu último banho?",
+   "key": {
+    "banho": "yellow"
+   },
+   "must": [
+    "quando",
+    "último"
+   ],
+   "say": "Tufo, quando foi o seu último banho?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu ainda estou juntando coragem.",
+   "key": {
+    "coragem": "yellow"
+   },
+   "must": [
+    "juntando",
+    "coragem"
+   ],
+   "say": "Eu ainda estou juntando coragem."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, no fundo do banheiro, alguma coisa estava com fome.",
+   "key": {
+    "fome": "red"
+   },
+   "must": [
+    "banheiro",
+    "estava"
+   ],
+   "say": "Mas, no fundo do banheiro, alguma coisa estava com fome.",
+   "pause": 0.6
+  }
+ ]
+}

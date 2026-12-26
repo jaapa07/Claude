@@ -1,0 +1,388 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "guarda": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.5
+  },
+  "ogro": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.64,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "No Reino Liso, ter cabelo era crime.",
+   "key": {
+    "crime": "red"
+   },
+   "must": [
+    "cabelo",
+    "crime"
+   ],
+   "say": "No Reino Liso, ter cabelo era crime."
+  },
+  {
+   "voice": "narradora",
+   "text": "Barba dava multa. Bigode dava cadeia. E sobrancelha… só com autorização.",
+   "key": {
+    "cadeia": "red",
+    "autorização": "yellow"
+   },
+   "must": [
+    "sobrancelha",
+    "autorização"
+   ],
+   "say": "Barba dava multa. Bigode dava cadeia. E sobrancelha... só com autorização."
+  },
+  {
+   "voice": "nina",
+   "text": "Bom dia! Eu vim renovar a minha sobrancelha.",
+   "key": {
+    "sobrancelha": "yellow"
+   },
+   "must": [
+    "renovar",
+    "sobrancelha"
+   ],
+   "say": "Bom dia! Eu vim renovar a minha sobrancelha."
+  },
+  {
+   "voice": "guarda",
+   "text": "A da esquerda está vencida.",
+   "key": {
+    "vencida": "red"
+   },
+   "must": [
+    "esquerda",
+    "vencida"
+   ],
+   "say": "A da esquerda está vencida."
+  },
+  {
+   "voice": "narradora",
+   "text": "Até que, um dia, uma bola de pelo entrou na cidade.",
+   "key": {
+    "pelo": "yellow"
+   },
+   "must": [
+    "entrou",
+    "cidade"
+   ],
+   "say": "Até que, um dia, uma bola de pelo entrou na cidade."
+  },
+  {
+   "voice": "nina",
+   "text": "Que tapete bonito!",
+   "key": {
+    "bonito": "yellow"
+   },
+   "must": [
+    "tapete",
+    "bonito"
+   ],
+   "say": "Que tapete bonito!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu não sou um tapete. Eu sou o Tufo. O guerreiro peludo.",
+   "key": {
+    "Tufo": "yellow"
+   },
+   "must": [
+    "guerreiro",
+    "peludo"
+   ],
+   "say": "Eu não sou um tapete. Eu sou o Tufo. O guerreiro peludo."
+  },
+  {
+   "voice": "pulga",
+   "text": "E eu sou a Dona Pulga. Eu moro no sovaco. É alugado.",
+   "key": {
+    "Pulga": "yellow"
+   },
+   "must": [
+    "sovaco",
+    "alugado"
+   ],
+   "say": "E eu sou a Dona Pulga. Eu moro no sovaco. É alugado."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, antes que a guarda chegasse, chegou coisa pior.",
+   "key": {
+    "pior": "red"
+   },
+   "must": [
+    "chegasse",
+    "chegou"
+   ],
+   "say": "Mas, antes que a guarda chegasse, chegou coisa pior."
+  },
+  {
+   "voice": "ogro",
+   "text": "Eu sou o Ogro Cobrador! Passem o dinheiro! E o lanche!",
+   "key": {
+    "lanche": "red"
+   },
+   "must": [
+    "cobrador",
+    "dinheiro"
+   ],
+   "say": "Eu sou o Ogro Cobrador! Passem o dinheiro! E o lanche!"
+  },
+  {
+   "voice": "nina",
+   "text": "Alguém faz alguma coisa!",
+   "key": {
+    "coisa": "yellow"
+   },
+   "must": [
+    "alguém",
+    "alguma"
+   ],
+   "say": "Alguém faz alguma coisa!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Pode deixar comigo. Eu só preciso me coçar.",
+   "key": {
+    "coçar": "yellow"
+   },
+   "must": [
+    "comigo",
+    "preciso"
+   ],
+   "say": "Pode deixar comigo. Eu só preciso me coçar."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele coçou a barriga. E o pelo acordou.",
+   "key": {
+    "acordou": "yellow"
+   },
+   "must": [
+    "barriga",
+    "acordou"
+   ],
+   "say": "Ele coçou a barriga. E o pelo acordou.",
+   "pause": 0.5
+  },
+  {
+   "voice": "ogro",
+   "text": "Que nojo! Isso está se mexendo?",
+   "key": {
+    "mexendo": "red"
+   },
+   "must": [
+    "está",
+    "mexendo"
+   ],
+   "say": "Que nojo! Isso está se mexendo?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… nó de marinheiro!",
+   "key": {
+    "marinheiro": "yellow"
+   },
+   "must": [
+    "golpe",
+    "marinheiro"
+   ],
+   "say": "Golpe do pelo... nó de marinheiro!",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "O pelo agarrou o ogro. Deu três voltas. E terminou com um laço.",
+   "key": {
+    "laço": "yellow"
+   },
+   "must": [
+    "agarrou",
+    "terminou"
+   ],
+   "say": "O pelo agarrou o ogro. Deu três voltas. E terminou com um laço."
+  },
+  {
+   "voice": "ogro",
+   "text": "Me solta! Isso faz cócegas!",
+   "key": {
+    "cócegas": "red"
+   },
+   "must": [
+    "solta",
+    "cócegas"
+   ],
+   "say": "Me solta! Isso faz cócegas!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Ninguém foge do meu pelo. Eu não lavo desde março.",
+   "key": {
+    "pelo": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "março"
+   ],
+   "say": "Ninguém foge do meu pelo. Eu não lavo desde março."
+  },
+  {
+   "voice": "pulga",
+   "text": "Março de que ano?",
+   "key": {
+    "ano": "yellow"
+   },
+   "must": [
+    "março"
+   ],
+   "say": "Março de que ano?",
+   "pause": 0.4
+  },
+  {
+   "voice": "ogro",
+   "text": "Eu confesso! Eu confesso tudo! Só tira isso da minha boca!",
+   "key": {
+    "tudo": "red"
+   },
+   "must": [
+    "confesso",
+    "confesso"
+   ],
+   "say": "Eu confesso! Eu confesso tudo! Só tira isso da minha boca!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A cidade inteira comemorou. Menos uma pessoa.",
+   "key": {
+    "pessoa": "yellow"
+   },
+   "must": [
+    "inteira",
+    "comemorou"
+   ],
+   "say": "A cidade inteira comemorou. Menos uma pessoa."
+  },
+  {
+   "voice": "rei",
+   "text": "Quem deixou esse tapete entrar no meu reino?",
+   "key": {
+    "tapete": "red"
+   },
+   "must": [
+    "tapete",
+    "entrar"
+   ],
+   "say": "Quem deixou esse tapete entrar no meu reino?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o Rei Liso. Careca, brilhante… e muito magoado.",
+   "key": {
+    "Liso": "yellow",
+    "magoado": "red"
+   },
+   "must": [
+    "brilhante",
+    "magoado"
+   ],
+   "say": "Era o Rei Liso. Careca, brilhante... e muito magoado."
+  },
+  {
+   "voice": "rei",
+   "text": "Tragam esse homem. E tragam a tesoura.",
+   "key": {
+    "tesoura": "red"
+   },
+   "must": [
+    "tragam",
+    "tesoura"
+   ],
+   "say": "Tragam esse homem. E tragam a tesoura."
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, é melhor você fugir!",
+   "key": {
+    "fugir": "yellow"
+   },
+   "must": [
+    "melhor",
+    "fugir"
+   ],
+   "say": "Tufo, é melhor você fugir!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Fugir? Eu acabei de achar um pente aqui dentro.",
+   "key": {
+    "pente": "yellow"
+   },
+   "must": [
+    "acabei",
+    "dentro"
+   ],
+   "say": "Fugir? Eu acabei de achar um pente aqui dentro."
+  },
+  {
+   "voice": "pulga",
+   "text": "Isso é o meu sofá!",
+   "key": {
+    "sofá": "yellow"
+   },
+   "must": [
+    "isso",
+    "sofá"
+   ],
+   "say": "Isso é o meu sofá!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na sombra, duas lâminas se abriram.",
+   "key": {
+    "abriram": "red"
+   },
+   "must": [
+    "lâminas",
+    "abriram"
+   ],
+   "say": "E, na sombra, duas lâminas se abriram.",
+   "pause": 0.6
+  }
+ ]
+}

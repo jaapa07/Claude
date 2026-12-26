@@ -1,0 +1,411 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "cera": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.7
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Existe uma dor pior que espada. Pior que fogo. Pior que segunda-feira.",
+   "key": {
+    "segunda-feira": "red"
+   },
+   "must": [
+    "espada",
+    "segunda"
+   ],
+   "say": "Existe uma dor pior que espada. Pior que fogo. Pior que segunda-feira."
+  },
+  {
+   "voice": "cera",
+   "text": "Olá, meu bem. Prefere a cera quente… ou a muito quente?",
+   "key": {
+    "muito": "yellow"
+   },
+   "must": [
+    "prefere",
+    "quente",
+    "quente"
+   ],
+   "say": "Olá, meu bem. Prefere a cera quente... ou a muito quente?"
+  },
+  {
+   "voice": "nina",
+   "text": "É a Madame Cera! Ela já depilou um urso!",
+   "key": {
+    "Cera": "red",
+    "urso": "yellow"
+   },
+   "must": [
+    "madame",
+    "depilou"
+   ],
+   "say": "É a Madame Cera! Ela já depilou um urso!"
+  },
+  {
+   "voice": "cera",
+   "text": "E ele voltou no mês seguinte.",
+   "key": {
+    "seguinte": "yellow"
+   },
+   "must": [
+    "voltou",
+    "seguinte"
+   ],
+   "say": "E ele voltou no mês seguinte."
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu não tenho medo de vela.",
+   "key": {
+    "vela": "yellow"
+   },
+   "must": [
+    "tenho",
+    "vela"
+   ],
+   "say": "Eu não tenho medo de vela."
+  },
+  {
+   "voice": "cera",
+   "text": "Só vai doer um pouquinho.",
+   "key": {
+    "pouquinho": "red"
+   },
+   "must": [
+    "doer",
+    "pouquinho"
+   ],
+   "say": "Só vai doer um pouquinho."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era mentira. É sempre mentira.",
+   "key": {
+    "mentira": "yellow"
+   },
+   "must": [
+    "mentira",
+    "mentira"
+   ],
+   "say": "Era mentira. É sempre mentira."
+  },
+  {
+   "voice": "cera",
+   "text": "Eu vou contar até três. Um…",
+   "key": {
+    "Um": "yellow"
+   },
+   "must": [
+    "contar",
+    "três"
+   ],
+   "say": "Eu vou contar até três. Um...",
+   "pause": 1.0
+  },
+  {
+   "voice": "tufo",
+   "text": "Ai! Ai! E cadê o três?",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "cadê",
+    "três"
+   ],
+   "say": "Ai! Ai! E cadê o três?"
+  },
+  {
+   "voice": "cera",
+   "text": "O três é só para dar esperança.",
+   "key": {
+    "esperança": "red"
+   },
+   "must": [
+    "para",
+    "esperança"
+   ],
+   "say": "O três é só para dar esperança."
+  },
+  {
+   "voice": "narradora",
+   "text": "Lá se foi uma tira. Depois, outra. O Tufo estava virando uma zebra.",
+   "key": {
+    "zebra": "yellow"
+   },
+   "must": [
+    "estava",
+    "virando"
+   ],
+   "say": "Lá se foi uma tira. Depois, outra. O Tufo estava virando uma zebra."
+  },
+  {
+   "voice": "pulga",
+   "text": "Arrancaram a minha garagem!",
+   "key": {
+    "garagem": "yellow"
+   },
+   "must": [
+    "arrancaram",
+    "garagem"
+   ],
+   "say": "Arrancaram a minha garagem!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… rede de pesca!",
+   "key": {
+    "pesca": "yellow"
+   },
+   "must": [
+    "golpe",
+    "pesca"
+   ],
+   "say": "Golpe do pelo... rede de pesca!",
+   "pause": 1.1
+  },
+  {
+   "voice": "cera",
+   "text": "Que delícia. Ele veio sozinho.",
+   "key": {
+    "sozinho": "red"
+   },
+   "must": [
+    "delícia",
+    "sozinho"
+   ],
+   "say": "Que delícia. Ele veio sozinho."
+  },
+  {
+   "voice": "narradora",
+   "text": "O pelo grudou na cera. E, quanto mais ele puxava, mais doía.",
+   "key": {
+    "doía": "red"
+   },
+   "must": [
+    "quanto",
+    "puxava"
+   ],
+   "say": "O pelo grudou na cera. E, quanto mais ele puxava, mais doía."
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, para de puxar! Abraça ela!",
+   "key": {
+    "Abraça": "yellow"
+   },
+   "must": [
+    "puxar",
+    "abraça"
+   ],
+   "say": "Tufo, para de puxar! Abraça ela!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Abraçar? Ela é toda melecada!",
+   "key": {
+    "melecada": "red"
+   },
+   "must": [
+    "abraçar",
+    "melecada"
+   ],
+   "say": "Abraçar? Ela é toda melecada!"
+  },
+  {
+   "voice": "nina",
+   "text": "Cera só gruda enquanto está quente!",
+   "key": {
+    "quente": "yellow"
+   },
+   "must": [
+    "enquanto",
+    "quente"
+   ],
+   "say": "Cera só gruda enquanto está quente!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E ninguém abraçava a Madame Cera… fazia muito tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "abraçava"
+   ],
+   "say": "E ninguém abraçava a Madame Cera... fazia muito tempo.",
+   "pause": 0.5
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… abraço de urso!",
+   "key": {
+    "urso": "yellow"
+   },
+   "must": [
+    "golpe",
+    "abraço"
+   ],
+   "say": "Golpe do pelo... abraço de urso!",
+   "pause": 1.3
+  },
+  {
+   "voice": "cera",
+   "text": "Ai, que quentinho. Quer dizer… que frio!",
+   "key": {
+    "frio": "red"
+   },
+   "must": [
+    "quentinho",
+    "dizer"
+   ],
+   "say": "Ai, que quentinho. Quer dizer... que frio!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela esfriou. Endureceu. E virou uma vela de dois metros. Com laço.",
+   "key": {
+    "vela": "yellow"
+   },
+   "must": [
+    "esfriou",
+    "endureceu"
+   ],
+   "say": "Ela esfriou. Endureceu. E virou uma vela de dois metros. Com laço."
+  },
+  {
+   "voice": "pulga",
+   "text": "Alguém aqui faz aniversário?",
+   "key": {
+    "aniversário": "yellow"
+   },
+   "must": [
+    "alguém",
+    "aniversário"
+   ],
+   "say": "Alguém aqui faz aniversário?"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tufo venceu. Mas ele estava cansado. Cheio de buracos. E dormiu.",
+   "key": {
+    "buracos": "red"
+   },
+   "must": [
+    "cansado",
+    "buracos"
+   ],
+   "say": "O Tufo venceu. Mas ele estava cansado. Cheio de buracos. E dormiu."
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi aí que o rei entrou. Sozinho. Com uma maquininha.",
+   "key": {
+    "maquininha": "yellow"
+   },
+   "must": [
+    "sozinho",
+    "maquininha"
+   ],
+   "say": "Foi aí que o rei entrou. Sozinho. Com uma maquininha.",
+   "pause": 0.6
+  },
+  {
+   "voice": "rei",
+   "text": "Eu só vim buscar o que é meu.",
+   "key": {
+    "meu": "red"
+   },
+   "must": [
+    "buscar"
+   ],
+   "say": "Eu só vim buscar o que é meu.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "De manhã, a Nina abriu a porta. E tinha um estranho na cama.",
+   "key": {
+    "cama": "yellow"
+   },
+   "must": [
+    "tinha",
+    "estranho"
+   ],
+   "say": "De manhã, a Nina abriu a porta. E tinha um estranho na cama."
+  },
+  {
+   "voice": "nina",
+   "text": "Quem é você? E cadê o Tufo?",
+   "key": {
+    "Tufo": "yellow"
+   },
+   "must": [
+    "cadê",
+    "tufo"
+   ],
+   "say": "Quem é você? E cadê o Tufo?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Nina… por que é que está tão frio?",
+   "key": {
+    "frio": "red"
+   },
+   "must": [
+    "está",
+    "frio"
+   ],
+   "say": "Nina... por que é que está tão frio?",
+   "pause": 0.9
+  },
+  {
+   "voice": "pulga",
+   "text": "Gente… eu estou morando na rua.",
+   "key": {
+    "rua": "yellow"
+   },
+   "must": [
+    "estou",
+    "morando"
+   ],
+   "say": "Gente... eu estou morando na rua.",
+   "pause": 0.6
+  }
+ ]
+}

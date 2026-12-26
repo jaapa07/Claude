@@ -1,0 +1,385 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "tesoura": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.26,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Rei Liso tinha um barbeiro. E ninguém sabia o que era pior. O corte… ou a conversa.",
+   "key": {
+    "barbeiro": "yellow",
+    "conversa": "red"
+   },
+   "must": [
+    "barbeiro",
+    "conversa"
+   ],
+   "say": "O Rei Liso tinha um barbeiro. E ninguém sabia o que era pior. O corte... ou a conversa."
+  },
+  {
+   "voice": "tesoura",
+   "text": "Olá, meu querido! Vai ser só as pontinhas?",
+   "key": {
+    "pontinhas": "yellow"
+   },
+   "must": [
+    "querido",
+    "pontinhas"
+   ],
+   "say": "Olá, meu querido! Vai ser só as pontinhas?"
+  },
+  {
+   "voice": "nina",
+   "text": "É o Tesourão! Ele nunca corta só as pontinhas!",
+   "key": {
+    "Tesourão": "red"
+   },
+   "must": [
+    "tesourão",
+    "pontinhas"
+   ],
+   "say": "É o Tesourão! Ele nunca corta só as pontinhas!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele tinha dois metros de lâmina. E nenhuma noção.",
+   "key": {
+    "noção": "yellow"
+   },
+   "must": [
+    "lâmina",
+    "nenhuma"
+   ],
+   "say": "Ele tinha dois metros de lâmina. E nenhuma noção."
+  },
+  {
+   "voice": "tesoura",
+   "text": "Quem foi que cortou esse cabelo da última vez? Foi um cavalo?",
+   "key": {
+    "cavalo": "red"
+   },
+   "must": [
+    "última",
+    "cavalo"
+   ],
+   "say": "Quem foi que cortou esse cabelo da última vez? Foi um cavalo?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Foi a minha mãe.",
+   "key": {
+    "mãe": "yellow"
+   },
+   "must": [
+    "minha"
+   ],
+   "say": "Foi a minha mãe."
+  },
+  {
+   "voice": "pulga",
+   "text": "Ele ofendeu a mãe. Crianças, para dentro do umbigo!",
+   "key": {
+    "umbigo": "yellow"
+   },
+   "must": [
+    "ofendeu",
+    "crianças"
+   ],
+   "say": "Ele ofendeu a mãe. Crianças, para dentro do umbigo!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… trança mortal!",
+   "key": {
+    "mortal": "yellow"
+   },
+   "must": [
+    "trança",
+    "mortal"
+   ],
+   "say": "Golpe do pelo... trança mortal!",
+   "pause": 1.1
+  },
+  {
+   "voice": "tesoura",
+   "text": "Cortei! Cortei de novo! E ainda fiz um degradê!",
+   "key": {
+    "degradê": "red"
+   },
+   "must": [
+    "cortei",
+    "cortei",
+    "degradê"
+   ],
+   "say": "Cortei! Cortei de novo! E ainda fiz um degradê!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Pela primeira vez, o pelo caiu no chão.",
+   "key": {
+    "chão": "red"
+   },
+   "must": [
+    "primeira",
+    "chão"
+   ],
+   "say": "Pela primeira vez, o pelo caiu no chão.",
+   "pause": 0.5
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo! Olha o seu braço!",
+   "key": {
+    "braço": "yellow"
+   },
+   "must": [
+    "olha",
+    "braço"
+   ],
+   "say": "Tufo! Olha o seu braço!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O braço estava liso. Fininho. Parecia um macarrão.",
+   "key": {
+    "macarrão": "red"
+   },
+   "must": [
+    "parecia",
+    "macarrão"
+   ],
+   "say": "O braço estava liso. Fininho. Parecia um macarrão."
+  },
+  {
+   "voice": "tufo",
+   "text": "Não olhem! Ele é tímido!",
+   "key": {
+    "tímido": "yellow"
+   },
+   "must": [
+    "olhem",
+    "tímido"
+   ],
+   "say": "Não olhem! Ele é tímido!"
+  },
+  {
+   "voice": "tesoura",
+   "text": "E, agora, eu vou cortar a franja!",
+   "key": {
+    "franja": "red"
+   },
+   "must": [
+    "cortar",
+    "franja"
+   ],
+   "say": "E, agora, eu vou cortar a franja!"
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo, pensa! Quando é que uma tesoura não corta?",
+   "key": {
+    "corta": "yellow"
+   },
+   "must": [
+    "quando",
+    "tesoura"
+   ],
+   "say": "Tufo, pensa! Quando é que uma tesoura não corta?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Quando ela está de férias?",
+   "key": {
+    "férias": "yellow"
+   },
+   "must": [
+    "quando",
+    "férias"
+   ],
+   "say": "Quando ela está de férias?"
+  },
+  {
+   "voice": "nina",
+   "text": "Quando ela está fechada!",
+   "key": {
+    "fechada": "red"
+   },
+   "must": [
+    "quando",
+    "fechada"
+   ],
+   "say": "Quando ela está fechada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era isso. E, para fechar uma tesoura… basta um bom elástico.",
+   "key": {
+    "elástico": "yellow"
+   },
+   "must": [
+    "tesoura",
+    "elástico"
+   ],
+   "say": "Era isso. E, para fechar uma tesoura... basta um bom elástico."
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… rabo de cavalo!",
+   "key": {
+    "cavalo": "yellow"
+   },
+   "must": [
+    "golpe",
+    "cavalo"
+   ],
+   "say": "Golpe do pelo... rabo de cavalo!",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "O pelo deu doze voltas. E a tesoura fechou. Para sempre.",
+   "key": {
+    "fechou": "red"
+   },
+   "must": [
+    "tesoura",
+    "sempre"
+   ],
+   "say": "O pelo deu doze voltas. E a tesoura fechou. Para sempre."
+  },
+  {
+   "voice": "tesoura",
+   "text": "Eu não consigo abrir! Eu não consigo nem fofocar!",
+   "key": {
+    "fofocar": "red"
+   },
+   "must": [
+    "consigo",
+    "consigo",
+    "fofocar"
+   ],
+   "say": "Eu não consigo abrir! Eu não consigo nem fofocar!"
+  },
+  {
+   "voice": "pulga",
+   "text": "Esse é o melhor dia da minha vida.",
+   "key": {
+    "melhor": "yellow"
+   },
+   "must": [
+    "melhor",
+    "minha"
+   ],
+   "say": "Esse é o melhor dia da minha vida."
+  },
+  {
+   "voice": "narradora",
+   "text": "E o pelo do braço? Cresceu de volta em cinco segundos.",
+   "key": {
+    "segundos": "yellow"
+   },
+   "must": [
+    "cresceu",
+    "segundos"
+   ],
+   "say": "E o pelo do braço? Cresceu de volta em cinco segundos."
+  },
+  {
+   "voice": "tufo",
+   "text": "É que eu como muito ovo.",
+   "key": {
+    "ovo": "yellow"
+   },
+   "must": [
+    "como",
+    "muito"
+   ],
+   "say": "É que eu como muito ovo."
+  },
+  {
+   "voice": "narradora",
+   "text": "No castelo, o rei recebeu a tesoura de volta. Com um lacinho.",
+   "key": {
+    "lacinho": "yellow"
+   },
+   "must": [
+    "tesoura",
+    "lacinho"
+   ],
+   "say": "No castelo, o rei recebeu a tesoura de volta. Com um lacinho."
+  },
+  {
+   "voice": "rei",
+   "text": "Se por fora não funciona… então, vamos atacar por dentro.",
+   "key": {
+    "dentro": "red"
+   },
+   "must": [
+    "funciona",
+    "dentro"
+   ],
+   "say": "Se por fora não funciona... então, vamos atacar por dentro."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele abriu um pote. E o pote coçava.",
+   "key": {
+    "coçava": "yellow"
+   },
+   "must": [
+    "abriu",
+    "coçava"
+   ],
+   "say": "Ele abriu um pote. E o pote coçava.",
+   "pause": 0.6
+  },
+  {
+   "voice": "pulga",
+   "text": "Tufo? Eu acho que chegaram uns vizinhos.",
+   "key": {
+    "vizinhos": "yellow"
+   },
+   "must": [
+    "chegaram",
+    "vizinhos"
+   ],
+   "say": "Tufo? Eu acho que chegaram uns vizinhos.",
+   "pause": 0.6
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tufo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.78,
+   "ex": 0.8
+  },
+  "nina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.7
+  },
+  "pulga": {
+   "ref": null,
+   "pitch": 1.42,
+   "ex": 0.75
+  },
+  "rei": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.04,
+   "ex": 0.7
+  },
+  "ralo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.62,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O primeiro banho do Tufo precisou de três mangueiras. E de um bombeiro.",
+   "key": {
+    "bombeiro": "yellow"
+   },
+   "must": [
+    "mangueiras",
+    "bombeiro"
+   ],
+   "say": "O primeiro banho do Tufo precisou de três mangueiras. E de um bombeiro."
+  },
+  {
+   "voice": "nina",
+   "text": "Fecha os olhos, que eu vou jogar o xampu!",
+   "key": {
+    "xampu": "yellow"
+   },
+   "must": [
+    "jogar",
+    "xampu"
+   ],
+   "say": "Fecha os olhos, que eu vou jogar o xampu!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Está ardendo! A água está me mordendo!",
+   "key": {
+    "mordendo": "red"
+   },
+   "must": [
+    "ardendo",
+    "mordendo"
+   ],
+   "say": "Está ardendo! A água está me mordendo!"
+  },
+  {
+   "voice": "pulga",
+   "text": "Socorro! A minha casa está alagada!",
+   "key": {
+    "alagada": "yellow"
+   },
+   "must": [
+    "socorro",
+    "alagada"
+   ],
+   "say": "Socorro! A minha casa está alagada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A água ficou preta. Depois, verde. Depois, pediu desculpa.",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "depois",
+    "depois",
+    "desculpa"
+   ],
+   "say": "A água ficou preta. Depois, verde. Depois, pediu desculpa."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, então, o ralo arrotou.",
+   "key": {
+    "arrotou": "red"
+   },
+   "must": [
+    "então",
+    "arrotou"
+   ],
+   "say": "E, então, o ralo arrotou.",
+   "pause": 0.9
+  },
+  {
+   "voice": "ralo",
+   "text": "Mais… cabelo.",
+   "key": {
+    "cabelo": "red"
+   },
+   "must": [
+    "mais",
+    "cabelo"
+   ],
+   "say": "Mais... cabelo."
+  },
+  {
+   "voice": "nina",
+   "text": "Isso foi o encanamento?",
+   "key": {
+    "encanamento": "yellow"
+   },
+   "must": [
+    "isso",
+    "encanamento"
+   ],
+   "say": "Isso foi o encanamento?"
+  },
+  {
+   "voice": "ralo",
+   "text": "Eu sou o Ralo. Eu como tudo aquilo que vocês perdem.",
+   "key": {
+    "perdem": "red"
+   },
+   "must": [
+    "aquilo",
+    "perdem"
+   ],
+   "say": "Eu sou o Ralo. Eu como tudo aquilo que vocês perdem."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era um monstro feito de cem anos de cabelo velho. Com dentes de sabonete.",
+   "key": {
+    "sabonete": "yellow"
+   },
+   "must": [
+    "monstro",
+    "sabonete"
+   ],
+   "say": "Era um monstro feito de cem anos de cabelo velho. Com dentes de sabonete."
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… nó cego!",
+   "key": {
+    "cego": "yellow"
+   },
+   "must": [
+    "golpe",
+    "cego"
+   ],
+   "say": "Golpe do pelo... nó cego!",
+   "pause": 1.1
+  },
+  {
+   "voice": "ralo",
+   "text": "Obrigado. Tem condicionador?",
+   "key": {
+    "condicionador": "red"
+   },
+   "must": [
+    "obrigado",
+    "condicionador"
+   ],
+   "say": "Obrigado. Tem condicionador?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Quanto mais o Tufo amarrava, mais o Ralo comia. Igual macarrão.",
+   "key": {
+    "macarrão": "yellow"
+   },
+   "must": [
+    "amarrava",
+    "macarrão"
+   ],
+   "say": "Quanto mais o Tufo amarrava, mais o Ralo comia. Igual macarrão."
+  },
+  {
+   "voice": "nina",
+   "text": "Ele está te puxando! Solta!",
+   "key": {
+    "Solta": "yellow"
+   },
+   "must": [
+    "puxando",
+    "solta"
+   ],
+   "say": "Ele está te puxando! Solta!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu não consigo! Está grudado em mim!",
+   "key": {
+    "grudado": "yellow"
+   },
+   "must": [
+    "consigo",
+    "grudado"
+   ],
+   "say": "Eu não consigo! Está grudado em mim!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Ralo engoliu o guerreiro. Inteiro.",
+   "key": {
+    "Inteiro": "red"
+   },
+   "must": [
+    "guerreiro",
+    "inteiro"
+   ],
+   "say": "E o Ralo engoliu o guerreiro. Inteiro.",
+   "pause": 0.8
+  },
+  {
+   "voice": "pulga",
+   "text": "E eu tinha acabado de pagar o condomínio!",
+   "key": {
+    "condomínio": "yellow"
+   },
+   "must": [
+    "acabado",
+    "condomínio"
+   ],
+   "say": "E eu tinha acabado de pagar o condomínio!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Lá dentro, era escuro. Tinha três brincos, uma dentadura… e um retrato.",
+   "key": {
+    "retrato": "yellow"
+   },
+   "must": [
+    "dentadura",
+    "retrato"
+   ],
+   "say": "Lá dentro, era escuro. Tinha três brincos, uma dentadura... e um retrato."
+  },
+  {
+   "voice": "tufo",
+   "text": "Esse aqui é o rei? Com cabelo?",
+   "key": {
+    "cabelo": "red"
+   },
+   "must": [
+    "aqui",
+    "cabelo"
+   ],
+   "say": "Esse aqui é o rei? Com cabelo?"
+  },
+  {
+   "voice": "narradora",
+   "text": "No retrato, o Rei Liso tinha a maior cabeleira do mundo. Igualzinha à do Tufo.",
+   "key": {
+    "Tufo": "yellow"
+   },
+   "must": [
+    "cabeleira",
+    "igualzinha"
+   ],
+   "say": "No retrato, o Rei Liso tinha a maior cabeleira do mundo. Igualzinha à do Tufo.",
+   "pause": 0.6
+  },
+  {
+   "voice": "tufo",
+   "text": "Que estranho. O meu pelo está tremendo.",
+   "key": {
+    "tremendo": "yellow"
+   },
+   "must": [
+    "estranho",
+    "tremendo"
+   ],
+   "say": "Que estranho. O meu pelo está tremendo."
+  },
+  {
+   "voice": "nina",
+   "text": "Tufo! O que é que um ralo mais odeia?",
+   "key": {
+    "odeia": "yellow"
+   },
+   "must": [
+    "mais",
+    "odeia"
+   ],
+   "say": "Tufo! O que é que um ralo mais odeia?"
+  },
+  {
+   "voice": "tufo",
+   "text": "Cócegas?",
+   "key": {},
+   "must": [
+    "cócegas"
+   ],
+   "say": "Cócegas?"
+  },
+  {
+   "voice": "nina",
+   "text": "Ficar entupido!",
+   "key": {
+    "entupido": "red"
+   },
+   "must": [
+    "ficar",
+    "entupido"
+   ],
+   "say": "Ficar entupido!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Golpe do pelo… bola de gato!",
+   "key": {
+    "gato": "yellow"
+   },
+   "must": [
+    "golpe",
+    "gato"
+   ],
+   "say": "Golpe do pelo... bola de gato!",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tufo inflou. O Ralo ficou roxo. E cuspiu tudo de volta.",
+   "key": {
+    "volta": "yellow"
+   },
+   "must": [
+    "inflou",
+    "cuspiu"
+   ],
+   "say": "O Tufo inflou. O Ralo ficou roxo. E cuspiu tudo de volta."
+  },
+  {
+   "voice": "ralo",
+   "text": "Eu vou virar vegetariano.",
+   "key": {
+    "vegetariano": "yellow"
+   },
+   "must": [
+    "virar",
+    "vegetariano"
+   ],
+   "say": "Eu vou virar vegetariano."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tufo saiu limpo. Cheiroso. E do tamanho de uma nuvem.",
+   "key": {
+    "nuvem": "yellow"
+   },
+   "must": [
+    "cheiroso",
+    "tamanho"
+   ],
+   "say": "O Tufo saiu limpo. Cheiroso. E do tamanho de uma nuvem."
+  },
+  {
+   "voice": "nina",
+   "text": "Você está tão fofinho!",
+   "key": {
+    "fofinho": "yellow"
+   },
+   "must": [
+    "está",
+    "fofinho"
+   ],
+   "say": "Você está tão fofinho!"
+  },
+  {
+   "voice": "tufo",
+   "text": "Eu sou uma máquina de guerra.",
+   "key": {
+    "guerra": "red"
+   },
+   "must": [
+    "máquina",
+    "guerra"
+   ],
+   "say": "Eu sou uma máquina de guerra.",
+   "pause": 0.5
+  },
+  {
+   "voice": "rei",
+   "text": "Ele achou o meu retrato? Então, acabou a brincadeira. Chamem a Madame.",
+   "key": {
+    "Madame": "red"
+   },
+   "must": [
+    "retrato",
+    "brincadeira"
+   ],
+   "say": "Ele achou o meu retrato? Então, acabou a brincadeira. Chamem a Madame."
+  },
+  {
+   "voice": "narradora",
+   "text": "E, longe dali, uma panela começou a borbulhar.",
+   "key": {
+    "borbulhar": "yellow"
+   },
+   "must": [
+    "começou",
+    "borbulhar"
+   ],
+   "say": "E, longe dali, uma panela começou a borbulhar.",
+   "pause": 0.6
+  }
+ ]
+}
