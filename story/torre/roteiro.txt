@@ -108,3 +108,109 @@ s|Acho que era Antônio.|1.6
 n|A torre abriu a porta. Lá fora, tinha sol. E um latido.|1.4
 n|Nível um, de novo. O melhor nível que existe.|6.2
 n|Só que, atrás da torre, tinha outra. Muito maior.|0.5
+# ===== TEMPORADA 2 (ep8 = T2 EP1) ; a = Antonio, x = o Noventa e Nove
+=8|LEVARAM O PIPOCA
++|Eles venceram a torre. Devolveram todos os níveis, e voltaram pra casa, no nível um. Era pra ser o fim. Só que o Pipoca latiu pra outra torre. E a outra torre latiu de volta.|1.6
+n|Essa não tinha sete andares. Tinha noventa e nove.|0.4
+a|Aquela que vocês venceram era só o tutorial.|0.35
+brasa|Tutorial? Eu quase morri no tutorial!|0.5
+n|Foi quando a porta abriu. E uma mão saiu lá de dentro.|0.6
+n|Ela não queria os heróis. Queria o cachorro.|1.7
+brasa|Ninguém mexe com o meu cachorro!|0.5
+s|Nível mínimo para entrar: dez.|0.35
+raio|A gente é nível um!|0.3
+noite|Um, vezes dez heróis. Dá dez.|0.5
+n|A porta não gostou da conta.|1.2
+brasa|Então é todo mundo junto! Golpe dos Dez!|4.2
+s|Porteiro vencido. Nível cinco.|3.3
+n|Dez heróis entraram. E a porta sumiu atrás deles.|0.5
+n|Lá no topo, alguém de olhos vermelhos fazia carinho no Pipoca.|0.5
+=9|O KRAKEN
++|Gosma de água. Gosma de fogo. Gosma com dente! Na torre nova, tudo era mais forte. O Brasa apanhava de manhã, e ganhava de tarde. Nível dez!|1.6
+n|Andar dez. Alguém encheu a torre de mar.|0.3
+brasa|Eu não sei nadar.|0.25
+fogo|E eu apago!|0.5
+n|Aí, o barco parou. E a água ficou escura.|0.7
+s|Chefe do andar. Kraken. Nível trinta.|0.7
+raio|Água? Deixa comigo!|1.3
+n|O choque pegou no monstro. E em todo mundo.|0.8
+gelo|Espera.|1.6
+n|Em um segundo, o mar virou chão.|0.6
+raio|Gelo, meu amigo, eu te amo!|0.3
+gelo|Bate logo.|0.3
+n|Golpe em dupla: Tempestade de Gelo!|3.6
+s|Monstro vencido. Nível quinze.|3.3
+n|No gelo, tinha uma pegada de cachorro. E, do lado, uma pegada de gente.|0.6
+brasa|Essa bota é igual à minha.|0.6
+=10|O VERME
++|Agora, eles treinavam em dupla. O Raio acertava, o Gelo segurava, e o Brasa terminava. E toda noite, ele guardava um pedaço de pão pro Pipoca. Nível vinte e dois!|1.6
+n|Andar trinta. Um deserto inteiro, dentro da torre.|0.3
+selva|Ninguém faz barulho.|0.4
+brasa|O quê? Não ouvi!|1.0
+n|Mas ele ouviu. Um verme do tamanho de um trem.|0.9
+n|Engoliu três heróis, de uma vez só.|0.8
+selva|Tá escuro aqui dentro.|0.3
+fogo|Deixa que eu acendo!|0.4
+lava|É isso, moleque! Fogo por dentro!|0.5
+n|Golpe em dupla: Vulcão!|3.8
+s|Monstro vencido. Nível vinte e cinco.|3.3
+selva|Olha. Alguém passou aqui antes da gente.|0.5
+n|Era um desenho na areia. Era o Brasa. Só que de olhos vermelhos.|0.7
+=11|O ESPELHO
++|O Brasa não parava de pensar naquele desenho. Então, batia mais forte. Dez por dia. Cem por dia. Mil por dia! Os monstros já corriam só de ouvir o nome dele. Nível trinta e seis!|1.6
+n|Andar cinquenta. Uma sala cheia de espelhos.|0.5
+n|Os reflexos sorriram. Os heróis, não.|0.8
+s|Vença você mesmo.|0.5
+n|Mesma força. Mesmo golpe. Mesma teimosia.|1.3
+lamina|Ele sabe tudo o que eu vou fazer!|0.3
+esmeralda|Então troca! Eu pego o seu, você pega o meu!|0.5
+n|O espelho sabia lutar contra um. Não sabia lutar contra dois.|3.8
+s|Reflexos vencidos. Nível quarenta.|3.3
+raio|Espera. Só tinha nove reflexos. Faltou um.|0.5
+n|O espelho do Brasa estava vazio.|0.9
+a|É porque o reflexo dele já saiu.|0.8
+=12|A FÊNIX
++|A espada dele já cortava pedra, ferro, e até raio. Os dez lutavam como se fossem um só. Pela primeira vez, o Brasa achou que ia ser fácil. Nível cinquenta e cinco!|1.6
+n|Andar oitenta. Neve, silêncio, e um ovo pegando fogo.|0.5
+s|Chefe do andar. Fênix. Nível setenta.|0.6
+n|Eles venceram em dez segundos.|1.8
+n|E ela levantou. Mais forte.|0.8
+n|Venceram de novo. E ela levantou de novo.|0.5
+luz|Ela volta toda vez que o sol nasce.|0.3
+noite|Então a gente apaga o sol.|0.5
+n|Golpe em dupla: Eclipse!|3.8
+s|Monstro vencido. Nível sessenta.|3.3
+n|Eles iam comemorar. Mas alguém bateu palmas.|0.8
+x|Nível sessenta. Que bonitinho.|0.6
+raio|Brasa, ele tem a sua cara.|0.7
+=13|O NOVENTA E NOVE
++|Trovão. Gelo. Fogo. Luz. Os dez atacaram de uma vez. E ele parou tudo, com um dedo só. Depois, deu um passo. E nenhum dos dez ficou de pé.|1.7
+s|Nível noventa e nove.|0.5
+x|Vocês não lembram de mim?|0.4
+x|Eu sou os níveis que vocês jogaram fora.|0.7
+n|Toda a força que eles devolveram virou alguém. Com a cara do Brasa, e nenhuma lembrança.|0.6
+brasa|Cadê o meu cachorro?|0.4
+x|Ele é a única coisa que eu lembro. Ele é meu.|0.8
+n|O Brasa perdeu. E chorou de raiva.|0.5
+lava|Levanta. Hoje, a gente te ensina.|0.4
+n|O trovão do Raio. A calma do Gelo. A sombra do Noite. Cada amigo, um golpe.|0.6
+n|Ele errou mil vezes. E acertou na mil e uma.|1.2
+s|Nova forma liberada. Forma Dez.|4.2
+brasa|Agora sim. Vamos buscar o Pipoca!|0.8
+=14|NÍVEL CEM
++|Ele já apanhou de uma gosma. Já esqueceu o nome do próprio cachorro. Já perdeu pra ele mesmo. Hoje, ele sobe a última escada. E não sobe sozinho.|1.7
+n|Andar noventa e nove. O topo do mundo.|0.4
+x|Sozinho, você não ganha de mim.|0.35
+brasa|Eu nunca tô sozinho.|0.5
+n|Soco contra soco. Espada contra espada.|2.6
+x|Por que você é mais forte?|0.4
+brasa|Porque eu lembro por quem eu luto!|0.5
+n|Golpe dos Dez.|3.8
+n|Ele caiu. E o Brasa estendeu a mão.|0.5
+brasa|Você não é meu inimigo. É a parte de mim que eu esqueci.|0.7
+x|E eu posso lembrar também?|1.4
+s|Nível cem. Nenhuma lembrança perdida.|3.4
+n|E o Pipoca ganhou todo o pão que o Brasa guardou.|1.4
+a|Gente, eu lembrei de uma coisa. Isso aqui não é uma torre.|0.5
+n|O chão tremeu. E dois olhos se abriram.|1.0
+a|É um chifre.|3.8

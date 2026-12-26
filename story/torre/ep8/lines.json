@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Eles venceram a torre. Devolveram todos os níveis, e voltaram pra casa, no nível um. Era pra ser o fim. Só que o Pipoca latiu pra outra torre. E a outra torre latiu de volta.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Essa não tinha sete andares. Tinha noventa e nove.",
+   "pause": 0.4
+  },
+  {
+   "v": "a",
+   "text": "Aquela que vocês venceram era só o tutorial.",
+   "pause": 0.35
+  },
+  {
+   "v": "brasa",
+   "text": "Tutorial? Eu quase morri no tutorial!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Foi quando a porta abriu. E uma mão saiu lá de dentro.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Ela não queria os heróis. Queria o cachorro.",
+   "pause": 1.7
+  },
+  {
+   "v": "brasa",
+   "text": "Ninguém mexe com o meu cachorro!",
+   "pause": 0.5
+  },
+  {
+   "v": "s",
+   "text": "Nível mínimo para entrar: dez.",
+   "pause": 0.35
+  },
+  {
+   "v": "raio",
+   "text": "A gente é nível um!",
+   "pause": 0.3
+  },
+  {
+   "v": "noite",
+   "text": "Um, vezes dez heróis. Dá dez.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "A porta não gostou da conta.",
+   "pause": 1.2
+  },
+  {
+   "v": "brasa",
+   "text": "Então é todo mundo junto! Golpe dos Dez!",
+   "pause": 4.2
+  },
+  {
+   "v": "s",
+   "text": "Porteiro vencido. Nível cinco.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "Dez heróis entraram. E a porta sumiu atrás deles.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Lá no topo, alguém de olhos vermelhos fazia carinho no Pipoca.",
+   "pause": 0.5
+  }
+ ]
+}
