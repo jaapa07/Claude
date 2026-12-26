@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "A espada dele já cortava pedra, ferro, e até raio. Os dez lutavam como se fossem um só. Pela primeira vez, o Brasa achou que ia ser fácil. Nível cinquenta e cinco!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Andar oitenta. Neve, silêncio, e um ovo pegando fogo.",
+   "pause": 0.5
+  },
+  {
+   "v": "s",
+   "text": "Chefe do andar. Fênix. Nível setenta.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Eles venceram em dez segundos.",
+   "pause": 1.8
+  },
+  {
+   "v": "n",
+   "text": "E ela levantou. Mais forte.",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "Venceram de novo. E ela levantou de novo.",
+   "pause": 0.5
+  },
+  {
+   "v": "luz",
+   "text": "Ela volta toda vez que o sol nasce.",
+   "pause": 0.3
+  },
+  {
+   "v": "noite",
+   "text": "Então a gente apaga o sol.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Eclipse!",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Monstro vencido. Nível sessenta.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "Eles iam comemorar. Mas alguém bateu palmas.",
+   "pause": 0.8
+  },
+  {
+   "v": "x",
+   "text": "Nível sessenta. Que bonitinho.",
+   "pause": 0.6
+  },
+  {
+   "v": "raio",
+   "text": "Brasa, ele tem a sua cara.",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "Quem é você?",
+   "pause": 0.4
+  },
+  {
+   "v": "x",
+   "text": "Eu sou o noventa e nove. E você chegou tarde.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "E, num piscar de olhos, os dez estavam no topo da torre.",
+   "pause": 1.2
+  }
+ ]
+}
