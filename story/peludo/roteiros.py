@@ -99,7 +99,7 @@ narradora|O primeiro banho do Tufo precisou de três mangueiras. E de um *bombei
 nina|Fecha os olhos, que eu vou jogar o *xampu*!
 tufo|Está ardendo! A água está me _mordendo_!
 pulga|Socorro! A minha casa está *alagada*!
-narradora|A água ficou preta. Depois, verde. Depois, pediu *desculpa*.
+narradora|A água ficou preta. Depois, verde. Depois, ela pediu *desculpa*.
 narradora|E, então, o ralo _arrotou_.|.9
 ralo|Mais… _cabelo_.
 nina|Isso foi o *encanamento*?
@@ -110,15 +110,15 @@ ralo|Obrigado. Tem _condicionador_?
 narradora|Quanto mais o Tufo amarrava, mais o Ralo comia. Igual *macarrão*.
 nina|Ele está te puxando! *Solta*!
 tufo|Eu não consigo! Está *grudado* em mim!
-narradora|E o Ralo engoliu o guerreiro. _Inteiro_.|.8
+narradora|E o monstro engoliu o guerreiro. _Inteiro_.|.8
 pulga|E eu tinha acabado de pagar o *condomínio*!
 narradora|Lá dentro, era escuro. Tinha três brincos, uma dentadura… e um *retrato*.
 tufo|Esse aqui é o rei? Com _cabelo_?
 narradora|No retrato, o Rei Liso tinha a maior cabeleira do mundo. Igualzinha à do *Tufo*.|.6
 tufo|Que estranho. O meu pelo está *tremendo*.
 nina|Tufo! O que é que um ralo mais *odeia*?
-tufo|Cócegas?
-nina|Ficar _entupido_!
+tufo|Ele odeia cócegas?
+nina|Não! Ele odeia ficar _entupido_!
 tufo|Golpe do pelo… bola de *gato*!|1.3
 narradora|O Tufo inflou. O Ralo ficou roxo. E cuspiu tudo de *volta*.
 ralo|Eu vou virar *vegetariano*.
