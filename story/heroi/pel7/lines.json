@@ -70,15 +70,15 @@
   },
   {
    "voice": "narradora",
-   "text": "Ela amarrou o castelo. Amarrou a ponte. Amarrou até o rio.",
+   "text": "Primeiro, ela amarrou o castelo. Depois, a ponte. Depois, até o rio.",
    "key": {
     "rio": "yellow"
    },
    "must": [
-    "amarrou",
-    "amarrou"
+    "primeiro",
+    "castelo"
    ],
-   "say": "Ela amarrou o castelo. Amarrou a ponte. Amarrou até o rio."
+   "say": "Primeiro, ela amarrou o castelo. Depois, a ponte. Depois, até o rio."
   },
   {
    "voice": "rei",
@@ -156,15 +156,15 @@
   },
   {
    "voice": "narradora",
-   "text": "Andou na chuva. E encontrou um menino magrinho, com frio.",
+   "text": "Andou na chuva. E encontrou um menino magrinho, tremendo de frio.",
    "key": {
     "frio": "yellow"
    },
    "must": [
     "encontrou",
-    "magrinho"
+    "tremendo"
    ],
-   "say": "Andou na chuva. E encontrou um menino magrinho, com frio.",
+   "say": "Andou na chuva. E encontrou um menino magrinho, tremendo de frio.",
    "pause": 0.6
   },
   {

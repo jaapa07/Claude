@@ -192,14 +192,14 @@ narradora|E a peruca… abriu os *olhos*.|.7'''
 E[7]='''
 narradora|A Peruca tinha trinta metros de altura. E não tinha *dono*.
 peruca|Eu fui puxada. Eu fui esticada. Eu fui _humilhada_. Agora, quem penteia sou *eu*.
-narradora|Ela amarrou o castelo. Amarrou a ponte. Amarrou até o *rio*.
+narradora|Primeiro, ela amarrou o castelo. Depois, a ponte. Depois, até o *rio*.
 rei|Socorro! Ela está me fazendo uma _trança_!
 tufo|Aquele é o meu *pelo*!
 rei|Não! Esse cabelo é *meu*!
 narradora|E era verdade. Há muito tempo, aquela cabeleira era do *rei*.
 rei|Eu dizia que ela era feia. Eu escondia ela no _chapéu_.|.4
 narradora|E, numa noite, o cabelo fez a mala… e foi _embora_.|.5
-narradora|Andou na chuva. E encontrou um menino magrinho, com *frio*.|.6
+narradora|Andou na chuva. E encontrou um menino magrinho, tremendo de *frio*.|.6
 tufo|Eu achei que eu tinha *nascido* assim.
 pulga|E eu achei que era o *ovo*.
 nina|Tufo, ela vai _esmagar_ a cidade!
