@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Guerreiro Trovoada</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+import { kit2, papel, estrelas } from '../tat2lib.js';
+import { head as hd } from '../anime.js';
+import { kitN, cara, fio, fogo, estouro, pingos, garfo } from '../natlib.js';
+import { onda, nevoa } from '../chulib.js';
+import { CQ, FP, VM, OU, AZ, G1, G2, G3, fofa, jato, trovao, zeca, canario, arbusto, repolho, nariz, lula, rolha, sub, maquina, vaca as mimosa, feijao, castelo as torreG } from '../pumlib.js';
+run({ ep: 'EP 4 · A LULA', title: 'O GUERREIRO TROVOADA', freezeAt: ({ L1 }) => L1(27) + 1.0, tail: 4.2, end: { big: 'CONTINUA', sub: ['O GUERREIRO TROVOADA', 'a lula passa bem e mandou lembranças'], sepia: false, color: '#c8f04a' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash, cu } = K; const { mon, olhos, golpe, hit, cena, corte } = kitN(ctx, K);
+  const M = (n, t, x, y, s, o = {}) => FP[n](c, x, y, s, Object.assign({ t, talk: TK(n, t) }, o)); const mola = (u, a = 11, b = 7) => clamp(spring(u, a, b), 0, 1.12); const all2 = f => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
+  const { vila, vilaG, vilaV, noite, fora, jardim, castelo, sombra, montanha, floresta, mar, casco, ceu, espaco, elevador, igreja, ruina, morro } = CQ;
+  const Z = (i, bg, o = {}) => mon(i, bg, zeca, 'zeca', Object.assign({ s: 1.75 }, o)), CA = (i, bg, o = {}) => mon(i, bg, canario, 'canario', Object.assign({ s: 2.1 }, o)), Q = (i, n, bg, o = {}) => mon(i, bg, FP[n], n, o), SO = (i, bg, o = {}) => mon(i, bg, arbusto, 'soldado', Object.assign({ s: 2.3 }, o));
+  const gente = (L, t, y, o = {}) => L.forEach((p, i) => A(p, Object.assign({ id: i, x: (o.x0 ?? 130) + i * (o.dx || 164), y: y + (i % 2) * 26, t: t + i * 0.7, talk: 0, expr: 'happy', bob: o.pula ? -30 * Math.abs(Math.sin(t * 7 + i)) : 0 }, o))); const tropa = (t, y, n, o = {}) => { for (let i = 0; i < n; i++) arbusto(c, (o.x0 ?? 100) + i * (o.dx || 180), y + (i % 2) * 40, o.s || 0.8, Object.assign({ t, id: i, expr: 'angry' }, o)); };
+  // a técnica: os olhos, a pose com o nome e, na pausa, o trovão na tela inteira
+  const tec = (i, pal, nome, bg, alvo, o = {}) => { const f = o.f || {}; olhos(L0(i) - 0.1, (t, u) => { if (o.olho) o.olho(t, u); else zeca(c, 540, 2930, 5, Object.assign({ t, expr: 'angry', iris: '#7aa81a' }, f)); }, o.a || G3);
+    at(w(i, pal) - 0.3, (t, u) => { burst(c, t * 4, o.a || G3, o.b || G2, 540, 900); speedLines(c, t, 540, 900, 'rgba(255,255,255,0.65)', 70, 440); const sh = shake(t, 12); c.save(); c.translate(sh.sx, sh.sy); if (o.pose) o.pose(t, u); else { for (const sd of [-1, 1]) jato(c, t, 540 + sd * 150, 1200, sd > 0 ? 0.5 : Math.PI - 0.5, clamp(u * 1.6) * 0.7, { n: 6 }); zeca(c, 540, 1420, 1.55 + u * 0.12, Object.assign({ t, expr: 'angry', iris: '#7aa81a', pose: 'forca', talk: TK('zeca', t), treme: 1, incha: 0.12 + 0.2 * clamp(u) }, f)); } c.restore(); pop(c, nome, u - 0.05, { y: 300, size: nome.length > 15 ? 100 : nome.length > 11 ? 122 : nome.length > 8 ? 156 : 200, col: '#fff', life: 6 }); });
+    if (alvo) at(L1(i) + 0.06, (t, u) => { const sh = shake(t, 36 * Math.exp(-u * 1.2)); c.save(); c.translate(sh.sx, sh.sy); cam(c, { x: 540, y: 1200, z: 1.1 }, () => { set(bg, t); alvo(t, u); }); speedLines(c, t, 540, 1000, 'rgba(255,255,255,0.7)', 50, 420); c.restore(); pop(c, o.som || 'PRRRRRÁ!', u, { y: 430, size: o.sz || 200, col: G2, life: 4 }); }); };
+  const puxaQ = (pal, i, t, d = 0.3) => clamp((t - w(i, pal) + 0.2) / d);
+  cena(0, mar, { y: 1050, z: 1.02 }, (t, u) => { sub(c, lerp(200, 620, clamp(u / 5)), 1000, 1, t); if (t > w(0, 'mentira') - 0.5) for (const [x, y, s] of [[170, 1500, 1], [860, 1420, -1]]) { c.save(); c.translate(x, y); c.scale(s, 1); blob(c, 0, 0, 150, 80, '#5a6a8a', 13); poly(c, [[-130, 0], [-220, -70], [-220, 70]], '#5a6a8a', 12); cara(c, 40, -14, 22, { t, expr: 'angry', gap: 32, my: 1.6, mw: 1.6, dentes: 1, talk: 0.5 }); c.restore(); } });
+  cu(1, 'rosa', casco, { expr: 'determined', pose: 'one' });
+  Z(2, casco, { expr: 'happy', pose: 'up' });
+  CA(3, casco, { expr: 'smug', punch: false });
+  cena(4, casco, { y: 1400, z: 1.2 }, (t, u) => { zeca(c, 540, 1720, 1.05, { t, expr: t > w(4, 'feijoada') - 0.3 ? 'happy' : 'neutral', pose: 'hold', talk: t > w(4, 'almoço') ? 0.5 + 0.5 * Math.sin(t * 14) : 0 }); A('rosa', { x: 220, y: 1740, s: 0.95, t, expr: 'neutral', talk: 0 }); canario(c, 880, 1740, 0.75, { t, expr: 'smug' }); if (t > w(4, 'feijoada') - 0.4) { const k = mola(t - w(4, 'feijoada') + 0.4); c.save(); c.translate(540, 1600); c.scale(k, k); poly(c, [[-190, -90], [190, -90], [150, 70], [-150, 70]], '#3a3a4a', 14); blob(c, 0, -90, 194, 44, '#4a2a1a', 13); for (let i = 0; i < 9; i++) feijao(c, -130 + i * 32, -94 + (i % 3) * 12 - 6, 17, i, '#2a1a1a'); c.restore(); } });
+  Z(5, casco, { expr: 'sad', pose: 'hold', cor: '#d8d08a', incha: 0.12, treme: 0.5, punch: false });
+  cu(6, 'rosa', casco, { expr: 'panic', pose: 'up', shake: 20 });
+  cena(7, mar, { y: 1100, z: 1.05, shake: 14, sd: 0.4 }, (t, u) => { sub(c, 540, 1000, 0.9, t); for (let i = 0; i < 6; i++) A('ra', { id: i, x: lerp(i % 2 ? 1300 : -220, 130 + i * 164, clamp(u / 1.1)), y: 1420 + (i % 3) * 110 + 14 * Math.sin(t * 3 + i), s: 0.85, t: t + i, expr: 'angry', talk: 0, noShadow: true, flip: i % 2, pose: 'point' }); });
+  cu(8, 'ra', mar, { voz: 'soldado', expr: 'angry', pose: 'point', shake: 14 });
+  cena(9, mar, { y: 1050, z: 1.03 }, (t, u) => { const q = t > w(9, 'lula') - 0.7 ? easeOut(clamp((t - w(9, 'lula') + 0.7) / 1)) : 0; lula(c, 540, 2300 - q * 900, 1.35, { t, expr: 'smug', up: 1 }); for (let i = 0; i < 7; i++) A('ra', { id: i, x: 80 + i * 155, y: 1500 + (i % 3) * 120 + 14 * Math.sin(t * 3 + i), s: 0.7, t: t + i, expr: 'angry', talk: 0, noShadow: true }); });
+  Q(10, 'lula', mar, { s: 1.35, expr: 'smug', up: 1, b: { expr: 'happy' } });
+  CA(11, casco, { expr: 'smug', punch: false });
+  cena(12, mar, { y: 1050, z: 1.08, shake: 16, sd: 0.1 }, (t, u) => { lula(c, 540, 1180, 1.1, { t, expr: 'angry' }); sub(c, 540, 1160, 0.85, t, { rot: 0.1 * Math.sin(t * 9) }); for (const sd of [-1, 1]) fio(c, Array.from({ length: 13 }, (_, i) => [540 + sd * (240 - i * 16), 1000 + i * 24 + 12 * Math.sin(i + t * 4)]), 46, '#e86aa8', 14); }, (t) => { if (TK('rosa', t) > -1) pop(c, 'CREEEC', (t - L0(12)) % 1.6, { y: 420, size: 170, life: 1.4, col: '#fff' }); });
+  Z(13, casco, { expr: 'angry', pose: 'hold', cor: '#e8804a', incha: 0.25, treme: 1.2, shake: 12 });
+  cu(14, 'rosa', casco, { expr: 'panic', pose: 'open' });
+  CA(15, casco, { expr: 'shock', up: 1, shake: 16 });
+  tec(16, 'espuma', 'BANHO DE ESPUMA!', mar, (t, u) => { sub(c, 540, 1500, 0.8, t, { aberta: 1, rot: 0.06 * Math.sin(t * 20) }); for (let i = 0; i < 60; i++) { const q = u * 1.5 - (i % 20) * 0.07; if (q > 0) { const x = 510 + Math.sin(i * 2.3) * (60 + q * 420), y = 1330 - q * 820, r = 18 + (i * 7) % 46; if (y > -400) { c.fillStyle = 'rgba(216,240,106,0.5)'; c.strokeStyle = '#f0ffb0'; c.lineWidth = 7; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(x - r * 0.35, y - r * 0.35, r * 0.18, 0, 7); c.fill(); } } } }, { a: '#1f7ab8', b: '#8ae8f0', som: 'BLUB BLUB BLUB!', sz: 124, f: { incha: 0.3 } });
+  const bolhas = (t, k, n = 50) => { for (let i = 0; i < n * k; i++) { const y = 1900 - (i * 173 + t * 330) % 2200, r = 14 + (i * 7) % 40; c.fillStyle = 'rgba(225,245,150,0.42)'; c.strokeStyle = 'rgba(245,255,200,0.95)'; c.lineWidth = 6; c.beginPath(); c.arc((i * 211) % 1300 - 100 + 20 * Math.sin(t * 2 + i), y, r, 0, 7); c.fill(); c.stroke(); } };
+  cena(17, mar, { y: 1100, z: 1.05 }, (t, u) => { const k = t < w(17, 'mil') - 0.2 ? 0.02 : t < w(17, 'inteiro') ? 0.5 : 1; bolhas(t, k, 90); if (k === 1) for (let i = 0; i < 4; i++) A('ra', { id: i, x: 170 + i * 250, y: 1560 + (i % 2) * 90, s: 0.95, t: t + i, expr: 'happy', talk: 0, noShadow: true, pose: 'up' }); });
+  cu(18, 'ra', mar, { voz: 'soldado', expr: 'sparkle', pose: 'open', over: (t) => bolhas(t, 1, 34) });
+  Q(19, 'lula', mar, { s: 1.35, expr: 'happy', over: (t) => bolhas(t, 1, 34) });
+  cena(20, mar, { y: 1080, z: 1.05 }, (t, u) => { lula(c, 540, 1440, 1.2, { t, expr: t > w(20, 'sorriu') - 0.3 ? 'happy' : 'smug' }); if (t > w(20, 'soltou') - 0.2) sub(c, 540 + (t - w(20, 'soltou')) * 120, 1600, 0.6, t); bolhas(t, 1, 30); if (t > w(20, 'sorriu') - 0.3) sparkles(c, t, 540, 900, 420, 12); });
+  cu(21, 'rosa', casco, { expr: 'happy', punch: false });
+  S(22, (t, u) => { soft(mar, t); const x = w(22, 'estourar') + 0.15, k = t < x; if (k) { const r = 230 + 14 * Math.sin(t * 5); c.fillStyle = 'rgba(216,240,106,0.5)'; c.strokeStyle = '#f0ffb0'; c.lineWidth = 16; c.beginPath(); c.ellipse(540, 900, r, r * (1 + 0.04 * Math.sin(t * 7)), 0, 0, 7); c.fill(); c.stroke(); blob(c, 450, 800, 40, 28, '#fff', 0); } else { trovao(c, t - x, 540, 950, { R: 800, d: 1.0, f: 9 }); pop(c, 'POC!', t - x, { y: 480, size: 300, col: '#fff', life: 1.4 }); } });
+  Q(23, 'lula', mar, { s: 1.35, expr: 'shock', cor: '#a8c85a', shake: 16, over: (t) => nevoa(c, t, 0.4) });
+  cena(24, mar, { y: 1080, z: 1.04 }, (t, u) => { nevoa(c, t, 0.35); const m = t > w(24, 'mergulhadores') - 0.3; lula(c, 540 + u * 420, 1400 - u * 260, 1.0, { t, expr: 'shock', cor: '#a8c85a', rot: 0.5 }); if (m) ['padeiro', 'poeta', 'dentista'].forEach((s, i) => { const x = 210 + i * 330; A('ra', { id: i, x, y: 1600, s: 1.1, t: t + i, expr: 'sad', talk: 0, noShadow: true }); rrect(c, x - 136, 1620, 272, 90, 10, '#fff6dc', 10); txt(c, 'virou ' + s, x, 1668, 42, OL, { stroke: 0 }); }); });
+  Z(25, casco, { expr: 'sad', pose: 'hold', punch: false });
+  cu(26, 'rosa', fora, { expr: 'determined', pose: 'point' });
+  cena(27, fora, { y: 1430, z: 1.35 }, (t, u) => { A('general', { x: 540, y: 1720, s: 1.45, t, expr: 'angry', talk: 0, armR: [1.35, -0.9] }); const k = t > w(27, 'rolha') - 0.5 ? mola(t - w(27, 'rolha') + 0.5) : 0; if (k) { rolha(c, 760, 1330, 0.9 * k, 0.15); sparkles(c, t, 760, 1330, 190, 9); } c.fillStyle = 'rgba(10,12,50,0.28)'; c.fillRect(-400, 0, 2000, 2400); });
+} });
+</script></body></html>
