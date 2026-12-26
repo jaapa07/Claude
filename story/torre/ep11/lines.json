@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "O Brasa não parava de pensar naquele desenho. Então, batia mais forte. Dez por dia. Cem por dia. Mil por dia! Os monstros já corriam só de ouvir o nome dele. Nível trinta e seis!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Andar cinquenta. Uma sala cheia de espelhos.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Os reflexos sorriram. Os heróis, não.",
+   "pause": 0.8
+  },
+  {
+   "v": "s",
+   "text": "Vença você mesmo.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Mesma força. Mesmo golpe. Mesma teimosia.",
+   "pause": 1.3
+  },
+  {
+   "v": "lamina",
+   "text": "Ele sabe tudo o que eu vou fazer!",
+   "pause": 0.3
+  },
+  {
+   "v": "esmeralda",
+   "text": "Então troca! Eu pego o seu, você pega o meu!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "O espelho sabia lutar contra um. Não sabia lutar contra dois.",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Reflexos vencidos. Nível quarenta.",
+   "pause": 3.3
+  },
+  {
+   "v": "raio",
+   "text": "Espera. Só tinha nove reflexos. Faltou um.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "O espelho do Brasa estava vazio.",
+   "pause": 0.9
+  },
+  {
+   "v": "a",
+   "text": "É porque o reflexo dele já saiu.",
+   "pause": 0.8
+  },
+  {
+   "v": "brasa",
+   "text": "Saiu pra onde?",
+   "pause": 0.4
+  },
+  {
+   "v": "a",
+   "text": "Pra cima. E ele levou o seu cachorro.",
+   "pause": 0.6
+  },
+  {
+   "v": "brasa",
+   "text": "Então eu vou buscar os dois!",
+   "pause": 0.8
+  }
+ ]
+}
