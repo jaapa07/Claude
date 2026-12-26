@@ -2,7 +2,8 @@
 import { FOLHAS } from './folhas.js';
 /** alt = altura no jogo; q = quadro do jogo → desenho; olhos e boca do retrato neutro contados do canto de baixo à esquerda; gira = inclinação de um quadro */
 const H = {
-  teo: { alt: 186, corre: ['r1', 'r2', 'r3', 'r4', 'r4', 'r3', 'r2', 'r1'], q: { idleB: 'idle', w1: 'idle', s1: 'a4', f1: 'a2', w2: 'a1', s2: 'a3', f2: 'a4', w3: 'a1', s3: 'e3', f3: 'e6', guard: 'a1', cast: 'c1', castB: 'c2' }, cara: { triste: 'neutro' }, olhos: [[136, 125, 21, 17], [200, 125, 17, 17]], boca: [166, 80, 8] },
+  teo: { alt: 186, corre: ['r4', 'r3', 'r2', 'r1', 'r4', 'r3', 'r2', 'r1'], lento: ['p2', 'p6', 'p4', 'p5', 'p2', 'p6', 'p4', 'p5'], anda: { d: ['d3', 'd2', 'd4', 'd', 'm3', 'm2', 'm4', 'd'], u: ['u2', 'u5', 'u2', 'u', 'u3', 'u4', 'u3', 'u'] },
+    q: { idleB: 'idle', w1: 'h1', s1: 'h4', f1: 'h5', w2: 'h6', s2: 'c4', f2: 'c5', w3: 'v3', s3: 'v4', f3: 'v6', a1: 'v1', cast: 'c2', castB: 'c3', solta: 'c5', jump: 'r2', fall: 'r1' }, cara: { triste: 'neutro' }, olhos: [[136, 125, 21, 17], [200, 125, 17, 17]], boca: [166, 80, 8] },
   iara: { alt: 180, corre: ['r1', 'r2', 'r3', 'r4', 'r4', 'r3', 'r2', 'r1'], q: { cast: 'a3', castB: 'c2', win: 'a3', guard: 'a2', w1: 'a2', s1: 'a3', f1: 'a3', w2: 'a2', s2: 'c2', f2: 'c2', w3: 'a3', s3: 'c2', f3: 'c2', jump: 'r2', fall: 'r3', hurt: 's' }, gira: { hurt: -.2 }, cara: { susto: 'dor' }, olhos: [[162, 108, 21, 21], [225, 111, 15, 20]], boca: [202, 77, 8] },
   sigrun: { alt: 192, corre: ['r1', 'r2', 'r3', 'r4', 'r4', 'r3', 'r2', 'r1'], q: { idle: 'g', idleB: 'g', w1: 'a1', s1: 'a3', f1: 'a3', w2: 'g', s2: 'a5', f2: 'a5', w3: 'a1', s3: 'a4', f3: 'a4', guard: 'g', cast: 'g', castB: 'b', win: 'g', jump: 'r4', fall: 'r3' }, cara: { triste: 'bravo' }, olhos: [[138, 125, 19, 20], [190, 125, 15, 20]], boca: [173, 85, 8] },
   anubis: { alt: 204, corre: ['r1', 'r2', 'r3', 'r4', 'r5', 'r4', 'r3', 'r2'], q: { idleB: 'idle', w1: 'b', s1: 's1', f1: 's1', w2: 'w', s2: 's1', f2: 's1', w3: 'b', s3: 'l', f3: 's1', guard: 'w', cast: 'idle', castB: 'g', win: 's', jump: 'r4', fall: 'r5', hurt: 'c' }, cara: { dor: 'bravo' }, olhos: [], boca: null },
@@ -12,11 +13,11 @@ export const folhasProntas = typeof Image === 'undefined' ? Promise.resolve() : 
 export const temFolha = id => !!H[id]?.img;
 export const razaoHeroi = id => H[id].r.d[3] / H[id].alt;
 /** olhos de cada desenho, em pixels do quadro (x, y, rx, ry): só para piscar */
-const OLHOS = { teo: { d: [124, 102, 8, 8.5, 151, 102, 5, 8], s: [162, 108, 8, 8.5], idle: [150, 101, 8.5, 8.5] }, iara: { d: [91, 99, 8.5, 9.5, 117, 99, 7, 9.5], s: [97, 98, 6.5, 8.5], idle: [129, 88, 9.5, 10.5, 151, 87, 5, 11] }, sigrun: { d: [101, 99, 9, 9.5, 127, 99, 7, 9.5], s: [85, 98, 8, 9.5], g: [139, 102, 8.5, 11, 163, 104, 6, 9] } };
+const OLHOS = { teo: { d: [87.5, 91.5, 8.5, 9, 121, 91.5, 8, 9], s: [146.5, 90, 7.5, 9], idle: [121.5, 90, 8, 9.5, 146.5, 90, 4.5, 9] }, iara: { d: [91, 99, 8.5, 9.5, 117, 99, 7, 9.5], s: [97, 98, 6.5, 8.5], idle: [129, 88, 9.5, 10.5, 151, 87, 5, 11] }, sigrun: { d: [101, 99, 9, 9.5, 127, 99, 7, 9.5], s: [85, 98, 8, 9.5], g: [139, 102, 8.5, 11, 163, 104, 6, 9] } };
 /** quadros que usam o mesmo desenho viram um só: respiro, passo e pulinho são feitos na hora de mostrar */
 export function uneHeroi(id, k) {
-  const D = H[id]; k = k.replace('~', ''); if (k[0] === '=' || k[0] === ':') return k; let m;
-  if (m = /^([dus])_\d$/.exec(k)) return ':' + m[1]; if (m = /^([du])\.\d$/.exec(k)) return ':' + m[1]; if (m = /^(?:s\.|run)(\d)$/.exec(k)) return '=' + D.corre[m[1]];
+  const D = H[id], lento = D.lento && /^s\.\d~$/.test(k); k = k.replace('~', ''); if (k[0] === '=' || k[0] === ':') return k; let m;
+  if (m = /^([dus])_\d$/.exec(k)) return ':' + m[1]; if (m = /^([du])\.(\d)$/.exec(k)) return D.anda ? '=' + D.anda[m[1]][m[2]] : ':' + m[1]; if (m = /^(?:s\.|run)(\d)$/.exec(k)) return '=' + (lento ? D.lento : D.corre)[m[1]]; if (k === 'solta' && !D.q.solta) k = 'win';
   if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) k = m[3] < 2 ? m[1] : m[2]; if (m = /^([ws])([4-9])$/.exec(k)) k = m[1] + ((m[2] - 1) % 3 + 1); /* golpes especiais reaproveitam os três primeiros */ if (D.gira?.[k]) return '=' + (D.q[k] || k) + '@' + D.gira[k]; return '=' + (D.r[D.q[k] || k] ? D.q[k] || k : D.q.idle || 'idle');
 }
 export function corpoHeroi(id, k, ox, oy) {

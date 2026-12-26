@@ -117,7 +117,7 @@ function hudField() { mostraObjetivo(S, objetivo()); $('goal').hidden = mode ===
 const objetivo = () => { const e = objetivoDe(S); if (e) return e; const n = abertas(S).length; return n ? `História concluída. Missões em aberto: ${n}` : 'História concluída. Explore à vontade'; };
 let nearObj = null, puzzle = null;
 function stepField(dt) {
-  const l = Math.min(1, Math.hypot(inp.x, inp.y)); hero.moving = l > .2; safe -= dt; snd.anda(hero, field);
+  const l = Math.min(1, Math.hypot(inp.x, inp.y)); hero.moving = l > .2; hero.lento = l < .62; for (const m of mates) m.lento = hero.lento; safe -= dt; snd.anda(hero, field);
   if (hero.moving) {
     const sx = inp.x / Math.hypot(inp.x, inp.y) * l, sy = inp.y / Math.hypot(inp.x, inp.y) * l, A = field.def.world ? yaw : Math.PI / 4, sp = (field.def.world ? 4.6 : 4.1) * dt, c = Math.cos(A), s = Math.sin(A), iy = field.def.world ? sy : sy * 1.25;
     var mvx = (sx * c - iy * s) * sp, mvz = (-sx * s - iy * c) * sp; hero.look(sx, sy); if (field.def.world) yaw -= sx * dt * 1.25; const q = trail[0]; if (!q || Math.hypot(q.x - hero.x, q.z - hero.z) > .1) { trail.unshift({ x: hero.x, y: hero.y, z: hero.z, face: hero.face, flip: hero.flip }); trail.length = Math.min(trail.length, 38); }

@@ -53,7 +53,7 @@ const agora = () => performance.now() / 1000;
 const FASE = { arma: [-3, -.05], golpe: [3.4, .07], dor: [-4.4, -.11], queda: [-3, 0], salto: [4, .03], cai: [1, .03], festa: [4.6, 0], magia: [2, -.02], guarda: [-3, -.05] };
 function categoria(k, fera) {
   let m; if (m = /^(\w+)>(\w+):(\d)$/.exec(k)) k = m[3] < 2 ? m[1] : m[2]; if (fera) return { w: 'arma', s: 'golpe', h: 'dor', x: 'queda' }[k[0]] || ''; if (/^[dus][._]|^run|^idle/.test(k)) return '';
-  return /^w\d/.test(k) ? 'arma' : /^[sfae]\d/.test(k) ? 'golpe' : { hurt: 'dor', dead: 'queda', jump: 'salto', fall: 'cai', win: 'festa', cast: 'magia', castB: 'magia', guard: 'guarda' }[k] || '';
+  return /^w\d/.test(k) ? 'arma' : /^[sfae]\d/.test(k) ? 'golpe' : { hurt: 'dor', dead: 'queda', jump: 'salto', fall: 'cai', win: 'festa', cast: 'magia', castB: 'magia', guard: 'guarda', solta: 'golpe' }[k] || '';
 }
 /** troca de quadro: dá o impulso que liga uma pose à outra */
 function muda(V, a, k) {

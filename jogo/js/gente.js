@@ -38,7 +38,7 @@ export class Ent {
     this.chao.position.y = .035 - hop; this.chao.material.opacity = .62 / (1 + hop * 2.4); const [face, flip] = this.espia || [this.face, this.flip], vira = this.kind === 'mon' ? -this.flip : face === 's' ? flip : 1; s.scale.x = vira;
     if (this.alerta) { const t = this.rel - this.viu, k = t < .12 ? t / .12 : 1; if (t > .95) { s.remove(this.alerta); this.alerta.material.dispose(); this.alerta = null; } else { this.alerta.scale.set(.62 * k, .62 * (t < .2 ? 1.25 : 1) * k, 1); this.alerta.position.y = this.topo + .34 - hop * .5 + (t < .2 ? .1 : 0); } }
     if (this.pose) { s.setFrame(this.pose); return; } if (this.kind === 'mon') { s.setFrame('i0'); return; }
-    const n = (this.rel * 11 | 0) % 8; s.setFrame(this.moving ? `${this.face}.${n}` : face + '_0'); if (this.moving && !this.home && n % 4 === 1 && n !== this.pe) poeira(s); this.pe = this.moving ? n : -1; for (const p of PO) if (p.dono === s) p.passa(dt);
+    const n = (this.rel * 11 | 0) % 8; s.setFrame(this.moving ? `${this.face}.${n}${this.face === 's' && (this.lento || VIDA.cena) ? '~' : ''}` : face + '_0'); if (this.moving && !this.home && n % 4 === 1 && n !== this.pe) poeira(s); this.pe = this.moving ? n : -1; for (const p of PO) if (p.dono === s) p.passa(dt);
   }
 }
 let balao; /** exclamação que salta em cima do bicho */

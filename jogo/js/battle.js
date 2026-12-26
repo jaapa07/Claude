@@ -49,16 +49,16 @@ const ACT = {
   lamina: { f: [[0, 'idle'], [.08, 'w2'], [.14, 'w2'], [.2, 's2'], [.34, 's2'], [.5, 'f2']], d: .5, shot: .17, art: 1 },
   raio: { f: [[0, 'idle'], [.08, 'w3'], [.11, 'w3'], [.16, 's3'], [.42, 's3'], [.62, 'f3']], d: .62, h: [.14, .24, .36].map((t, i) => ({ t, x: 2.1, p: .85, kb: i === 2 ? 6 : 0, art: 1 })), mv: [.11, .36, 12], art: 1 },
   ascenso: { f: [[0, 'idle'], [.08, 'w2'], [.13, 's2'], [.4, 's2'], [.52, 'jump'], [.75, 'fall']], d: .75, h: [{ t: .11, x: 1.7, p: 1, up: 7, art: 1 }, { t: .26, x: 1.8, y: 3.2, p: 1.1, up: 4, art: 1 }], vy: [.1, 8.2], art: 1 },
-  farol: { f: [[0, 'idle'], [.1, 'cast'], [.22, 'castB'], [.34, 'cast'], [.42, 'castB'], [.5, 'win'], [.95, 'win']], d: .95, h: [{ t: .45, x: 3.3, back: 3.3, y: 4, p: 2.3, up: 5, kb: 5, art: 1, boom: 1 }], armor: 1, art: 1 },
+  farol: { f: [[0, 'idle'], [.1, 'cast'], [.22, 'castB'], [.34, 'cast'], [.42, 'castB'], [.5, 'solta'], [.95, 'solta']], d: .95, h: [{ t: .45, x: 3.3, back: 3.3, y: 4, p: 2.3, up: 5, kb: 5, art: 1, boom: 1 }], armor: 1, art: 1 },
 };
 Object.assign(ACT, {
   tripla: { f: [[0, 'idle'], [.08, 'w2'], [.12, 'w2'], [.18, 's2'], [.26, 'w1'], [.31, 's1'], [.4, 'w3'], [.46, 's3'], [.6, 's3'], [.76, 'f3']], d: .76, shot: .16, tiros: [.16, .29, .44], art: 1 },
   turb: { f: [[0, 'idle'], [.08, 'w3'], [.12, 's3'], [.24, 's1'], [.36, 's2'], [.48, 's3'], [.74, 's3'], [.92, 'f3']], d: .92, h: [.14, .26, .38, .5, .64].map((t, i) => ({ t, x: 2.2, p: .82, kb: i === 4 ? 7 : 0, art: 1 })), mv: [.1, .66, 11], art: 1 },
   queda: { f: [[0, 'idle'], [.08, 'w2'], [.13, 's2'], [.34, 'jump'], [.6, 'fall'], [.72, 's3'], [1, 's3'], [1.1, 'f3']], d: 1.1, h: [{ t: .11, x: 1.8, p: .9, up: 8, art: 1 }, { t: .8, x: 3.2, back: 3.2, y: 4, p: 2.2, up: 4, kb: 5, art: 1, boom: 1 }], vy: [.1, 8.4], art: 1 },
-  ruina: { f: [[0, 'idle'], [.1, 'cast'], [.24, 'castB'], [.4, 'win'], [.6, 'castB'], [.75, 'win'], [.95, 'castB'], [1.1, 'win'], [1.45, 'win']], d: 1.45, h: [.4, .72, 1.05].map((t, i) => ({ t, x: 3.6 + i * .4, back: 3.6 + i * .4, y: 4.5, p: 1.25, up: 3, kb: i === 2 ? 6 : 0, art: 1, boom: 1 })), armor: 1, art: 1 },
-  supremo: { f: [[0, 'cast'], [.5, 'castB'], [.8, 'cast'], [1, 'win'], [2.5, 'win']], d: 2.5, h: Array.from({ length: 10 }, (_, i) => ({ t: .85 + i * .13, x: 20, back: 20, y: 9, p: i === 9 ? 2.6 : .72, up: i === 9 ? 6 : 0, kb: i === 9 ? 6 : 0, art: 1, boom: i % 3 === 0 })), armor: 1, art: 1 },
+  ruina: { f: [[0, 'idle'], [.1, 'cast'], [.24, 'castB'], [.4, 'solta'], [.6, 'castB'], [.75, 'solta'], [.95, 'castB'], [1.1, 'solta'], [1.45, 'solta']], d: 1.45, h: [.4, .72, 1.05].map((t, i) => ({ t, x: 3.6 + i * .4, back: 3.6 + i * .4, y: 4.5, p: 1.25, up: 3, kb: i === 2 ? 6 : 0, art: 1, boom: 1 })), armor: 1, art: 1 },
+  supremo: { f: [[0, 'cast'], [.5, 'castB'], [.8, 'cast'], [1, 'solta'], [2.5, 'solta']], d: 2.5, h: Array.from({ length: 10 }, (_, i) => ({ t: .85 + i * .13, x: 20, back: 20, y: 9, p: i === 9 ? 2.6 : .72, up: i === 9 ? 6 : 0, kb: i === 9 ? 6 : 0, art: 1, boom: i % 3 === 0 })), armor: 1, art: 1 },
 });
-const reza = (d, magia) => ({ f: [[0, 'idle'], [.1, 'cast'], [.25, 'castB'], [.4, 'cast'], [d * .55, 'castB'], [d * .7, 'win'], [d, 'win']], d, magia, art: 1 });
+const reza = (d, magia) => ({ f: [[0, 'idle'], [.1, 'cast'], [.25, 'castB'], [.4, 'cast'], [d * .55, 'castB'], [d * .7, 'solta'], [d, 'solta']], d, magia, art: 1 });
 Object.assign(ACT, {
   dupla: { f: [[0, 'idle'], [.15, 'w1'], [.3, 's1'], [.5, 'w2'], [.65, 's2'], [.9, 'w3'], [1.05, 's3'], [1.5, 's3'], [1.8, 'win']], d: 1.8, h: Array.from({ length: 7 }, (_, i) => ({ t: .4 + i * .15, x: 20, back: 20, y: 9, p: i === 6 ? 1.7 : .55, up: i === 6 ? 6 : 0, kb: i === 6 ? 6 : 0, art: 1, boom: i % 3 === 0 })), armor: 1, art: 1 },
   cristal: reza(.62, [.3]), brasas: reza(.85, [.5]), mare: reza(.95, [.6]), trovoada: reza(1, [.6]), aurora: reza(.85, [.35, .5, .65]), sol: reza(1.15, [.7]), cheia: reza(1.25, [.8]), diluvio: reza(1.5, [.5, .68, .86, 1.04, 1.22]),
