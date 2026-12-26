@@ -88,7 +88,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Foi rápido. Foi cruel. Foi uma rolha.",
+   "text": "Foi rápido. Foi cruel. E foi com uma rolha.",
    "key": {
     "rolha": "yellow"
    },
@@ -96,7 +96,7 @@
     "rápido",
     "rolha"
    ],
-   "say": "Foi rápido. Foi cruel. Foi uma rolha.",
+   "say": "Foi rápido. Foi cruel. E foi com uma rolha.",
    "pause": 0.6
   },
   {
@@ -197,15 +197,15 @@
   },
   {
    "voice": "rosa",
-   "text": "Canário! Você precisa tirar a rolha!",
+   "text": "Canário! Alguém precisa destampar o Zeca!",
    "key": {
-    "rolha": "yellow"
+    "destampar": "yellow"
    },
    "must": [
-    "canário",
-    "precisa"
+    "precisa",
+    "destampar"
    ],
-   "say": "Canário! Você precisa tirar a rolha!"
+   "say": "Canário! Alguém precisa destampar o Zeca!"
   },
   {
    "voice": "canario",

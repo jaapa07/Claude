@@ -124,7 +124,7 @@ general|Bem-vindos… ao castelo… do _silêncio_.
 narradora|Ali, ninguém falava. Ninguém tossia. Até o relógio pedia *desculpa*.
 general|Eu não vou lutar com você. Eu vou… _tampar_ você.
 rosa|Zeca! Cuidado! Atrás de *você*!
-narradora|Foi rápido. Foi cruel. Foi uma *rolha*.|.6
+narradora|Foi rápido. Foi cruel. E foi com uma *rolha*.|.6
 zeca|O que foi que vocês _fizeram_?
 general|Acabou… o _barulho_.
 narradora|Passou um minuto. Passaram dois. E a barriga do Zeca começou a *crescer*.
@@ -133,7 +133,7 @@ rosa|Agora, ele está do tamanho da *sala*!
 zeca|Rosa… os meus pés saíram do _chão_.
 narradora|O Zeca virou um *balão*. E saiu pela janela. Dando tchau.
 soldado|Atirar no balão? Eu não sou _louco_!
-rosa|Canário! Você precisa tirar a *rolha*!
+rosa|Canário! Alguém precisa *destampar* o Zeca!
 canario|Eu? Eu passei a vida inteira *avisando* sobre esse momento.
 rosa|Ele é o seu melhor *amigo*.|.6
 canario|Eu odeio quando ela tem _razão_.
