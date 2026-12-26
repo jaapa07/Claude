@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Trovão. Gelo. Fogo. Luz. Os dez atacaram de uma vez. E ele parou tudo, com um dedo só. Depois, deu um passo. E nenhum dos dez ficou de pé.",
+   "pause": 1.7
+  },
+  {
+   "v": "s",
+   "text": "Nível noventa e nove.",
+   "pause": 0.5
+  },
+  {
+   "v": "x",
+   "text": "Vocês não lembram de mim?",
+   "pause": 0.4
+  },
+  {
+   "v": "x",
+   "text": "Eu sou os níveis que vocês jogaram fora.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Toda a força que eles devolveram virou alguém. Com a cara do Brasa, e nenhuma lembrança.",
+   "pause": 0.6
+  },
+  {
+   "v": "brasa",
+   "text": "Cadê o meu cachorro?",
+   "pause": 0.4
+  },
+  {
+   "v": "x",
+   "text": "Ele é a única coisa que eu lembro. Ele é meu.",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "O Brasa perdeu. E chorou de raiva.",
+   "pause": 0.5
+  },
+  {
+   "v": "lava",
+   "text": "Levanta. Hoje, a gente te ensina.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "O trovão do Raio. A calma do Gelo. A sombra do Noite. Cada amigo, um golpe.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Ele errou mil vezes. E acertou na mil e uma.",
+   "pause": 1.2
+  },
+  {
+   "v": "s",
+   "text": "Nova forma liberada. Forma Dez.",
+   "pause": 4.2
+  },
+  {
+   "v": "brasa",
+   "text": "Agora sim. Vamos buscar o Pipoca!",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "Lá em cima, o Pipoca levantou a orelha.",
+   "pause": 0.7
+  },
+  {
+   "v": "x",
+   "text": "Eles não desistem nunca?",
+   "pause": 0.7
+  }
+ ]
+}
