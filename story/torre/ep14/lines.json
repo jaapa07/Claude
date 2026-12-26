@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Ele já apanhou de uma gosma. Já esqueceu o nome do próprio cachorro. Já perdeu pra ele mesmo. Hoje, ele sobe a última escada. E não sobe sozinho.",
+   "pause": 1.7
+  },
+  {
+   "v": "n",
+   "text": "Andar noventa e nove. O topo do mundo.",
+   "pause": 0.4
+  },
+  {
+   "v": "x",
+   "text": "Você não ganha de mim sozinho.",
+   "pause": 0.35
+  },
+  {
+   "v": "brasa",
+   "text": "Eu nunca tô sozinho.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Soco contra soco. Espada contra espada.",
+   "pause": 2.6
+  },
+  {
+   "v": "x",
+   "text": "Por que você é mais forte?",
+   "pause": 0.4
+  },
+  {
+   "v": "brasa",
+   "text": "Porque eu lembro por quem eu luto!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Golpe dos Dez.",
+   "pause": 3.8
+  },
+  {
+   "v": "n",
+   "text": "Ele caiu. E o Brasa estendeu a mão.",
+   "pause": 0.5
+  },
+  {
+   "v": "brasa",
+   "text": "Você não é meu inimigo. É a parte de mim que eu esqueci.",
+   "pause": 0.7
+  },
+  {
+   "v": "x",
+   "text": "E eu posso lembrar também?",
+   "pause": 1.4
+  },
+  {
+   "v": "s",
+   "text": "Nível cem. Nenhuma lembrança perdida.",
+   "pause": 3.4
+  },
+  {
+   "v": "n",
+   "text": "E o Pipoca ganhou todo o pão que o Brasa guardou.",
+   "pause": 1.4
+  },
+  {
+   "v": "a",
+   "text": "Gente, eu lembrei de uma coisa. Isso aqui não é uma torre.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "O chão tremeu. E dois olhos se abriram.",
+   "pause": 1.0
+  },
+  {
+   "v": "a",
+   "text": "É um chifre.",
+   "pause": 3.8
+  }
+ ]
+}
