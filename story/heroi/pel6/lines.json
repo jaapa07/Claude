@@ -64,15 +64,15 @@
   },
   {
    "voice": "nina",
-   "text": "Espera! Olha aqui! Sobrou um!",
+   "text": "Espera! Olha aqui! Sobrou um pelo!",
    "key": {
-    "um": "yellow"
+    "Sobrou": "yellow"
    },
    "must": [
     "espera",
     "sobrou"
    ],
-   "say": "Espera! Olha aqui! Sobrou um!"
+   "say": "Espera! Olha aqui! Sobrou um pelo!"
   },
   {
    "voice": "narradora",
@@ -343,15 +343,15 @@
   },
   {
    "voice": "narradora",
-   "text": "A cidade aplaudiu. De olho fechado. Por respeito.",
+   "text": "A cidade aplaudiu. Todos de olhos fechados. Por respeito.",
    "key": {
     "respeito": "yellow"
    },
    "must": [
-    "aplaudiu",
+    "fechados",
     "respeito"
    ],
-   "say": "A cidade aplaudiu. De olho fechado. Por respeito."
+   "say": "A cidade aplaudiu. Todos de olhos fechados. Por respeito."
   },
   {
    "voice": "pulga",
