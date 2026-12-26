@@ -63,6 +63,12 @@ function caixaEm(b, t, S, i) {
   if (S && (b.tipo === 'luz' ? !(S.ace[i] > t) : b.tipo === 'porta' && S.ace[i] > 0)) y -= 999;
   return [s, y];
 }
+// chão mais próximo de s e nível da água: mínimo e média com o mesmo raio, então a água nunca passa do chão
+const altMed = (L, s) => { let b = 1e9, y = 0; for (const g of L.chaos) { const q = s < g.s0 ? g.s0 - s : s > g.s1 ? s - g.s1 : 0; if (q < b) { b = q; y = alturaChao(g, clamp(s, g.s0, g.s1)) } } return y };
+function aguaEm(L, s) {
+  if (!L.nivel) { const n = Math.ceil((L.fim + 500) / 2), bs = Array.from({ length: n + 1 }, (_, i) => { let y = 1e9; for (let q = -19; q <= 19; q += 1.9) y = Math.min(y, altMed(L, i * 2 - 250 + q)); return y - 7.6 }); L.nivel = bs.map((_, i) => { let a = 0; for (let j = -9; j <= 9; j++) a += bs[clamp(i + j, 0, n)]; return a / 19 }) }
+  return L.nivel[clamp(Math.round((s + 250) / 2), 0, L.nivel.length - 1)];
+}
 // relógio próprio de cada inimigo: para enquanto ele está congelado e depois segue atrasado
 const tempoDe = (S, i, t) => S.gel[i] > t ? S.gel0[i] : t - S.atr[i];
 const VOA = { drone: 1, escaravelho: 1 }, DURO = { espinho: 1, anubis: 1, viking: 1 }; // DURO: não dá para pisar, só rabada
@@ -111,10 +117,12 @@ function copia(S) {
   c.pego = S.pego.slice(); c.sem = S.sem.slice(); c.morto = S.morto.slice(); c.cai = S.cai.slice(); for (const k of ['ace', 'gel', 'gel0', 'atr', 'ceg']) c[k] = S[k].slice();
   if (S.boss) c.boss = Object.assign({}, S.boss); return c;
 }
+// volta ao marco. Nas fases escuras os vaga-lumes do trecho voltam junto: sempre há luz para tentar de novo.
 function volta(S, tudo) {
   const m = S.L.marcos[S.marco];
   Object.assign(S, { s: m.s, y: m.y, d: 0, vs: 0, vy: 0, chao: true, modo: 'n', inv: 1.5, visto: 0, rabo: 0, plana: false, par: 0, trava: 0, sobre: -1, cac: -1, afu: 0, cb: 0 });
-  S.cai.fill(0); if (S.L.escuro) { S.chama = Math.max(S.chama, LUZ.ini); S.breu = 0; S.L.luzes.forEach((l, i) => { if (S.pego[i] && l.s > m.s) { S.pego[i] = 0; S.n-- } }) } // os vaga-lumes do trecho voltam: sempre há luz para tentar de novo if (tudo) S.hp = S.hpM; S.ev.push(['volta']);
+  S.cai.fill(0); if (S.L.escuro) { S.chama = Math.max(S.chama, LUZ.ini); S.breu = 0; S.L.luzes.forEach((l, i) => { if (S.pego[i] && l.s > m.s) { S.pego[i] = 0; S.n-- } }) }
+  if (tudo) S.hp = S.hpM; S.ev.push(['volta']);
   if (S.boss && S.boss.st !== 'dorme' && S.boss.hp > 0) { S.boss.st = 'espera'; S.boss.t = -.8 }
 }
 function fere(S, de) {
@@ -238,7 +246,8 @@ function passo(S, I) { // I: {x, pulo (segurado), puloP (apertou), raboP, luzP}
   colhe(S); perigos(S, t); if (S.boss) chefe(S);
   if (S.modo === 'n') {
     let piso = -1e9; for (const g of L.chaos) if (g.s0 - 14 < S.s && g.s1 + 14 > S.s) piso = Math.max(piso, Math.min(g.pts[0], g.pts[g.k]));
-    if (S.y < (piso < -1e8 ? -20 : piso) - 11) { S.hp--; morre(S) }
+    if (S.y < aguaEm(L, S.s) - 1 || S.y < (piso < -1e8 ? -20 : piso) - 11) { // caiu na água: não dá para planar por baixo do mundo
+      S.hp--; morre(S) }
     if (!S.venceu && L.fim && S.s > L.fim && (!S.boss || S.boss.hp <= 0)) { S.venceu = DT; S.ev.push(['fim']) }
   }
 }
@@ -310,5 +319,5 @@ function rolosEm(L, B) {
 }
 function raioEm(L, B) { const C = L.chefe, u = B.t / 2.1; return B.lado > 0 ? C.s1 - (C.s1 - C.s0) * u : C.s0 + (C.s1 - C.s0) * u }
 
-root.Sim = { DT, F, LUZ, tempoDe, Fase, novo, copia, passo, alturaChao, caixaEm, bichoEm, penduloEm, prensaEm, farolEm, laserLigado, chuvaDe, raioEm, rolosEm, golpeEm, quedaEm, ARMA, acaso, frac, clamp };
+root.Sim = { DT, F, LUZ, tempoDe, altMed, aguaEm, Fase, novo, copia, passo, alturaChao, caixaEm, bichoEm, penduloEm, prensaEm, farolEm, laserLigado, chuvaDe, raioEm, rolosEm, golpeEm, quedaEm, ARMA, acaso, frac, clamp };
 })(typeof window === 'undefined' ? globalThis : window);

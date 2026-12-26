@@ -27,6 +27,6 @@ Sem luz nenhuma, o Breu tira um coração a cada 4 segundos. Os números ficam e
 
 ## Testes
 
-`node testes/robo.js` prova que cada fase tem solução, que as sementes escondidas são alcançáveis e que os chefes podem ser vencidos. Para testar uma só, passe o número dela, de `0` a `4`. Rode depois de mexer em `sim.js` ou `fases.js`.
+`node testes/robo.js` prova que cada fase tem solução, que as sementes escondidas são alcançáveis, que os chefes podem ser vencidos e que toda queda devolve o Caju ao marco com vida. Para testar uma só, passe o número dela, de `0` a `4`. Rode depois de mexer em `sim.js` ou `fases.js`.
 
 Para jogar localmente, sirva a pasta por HTTP, por exemplo com `npx serve jogo25d`.

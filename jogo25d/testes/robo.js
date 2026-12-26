@@ -1,5 +1,5 @@
 // Uso: node testes/robo.js [fase 0-4]. Prova que cada trecho entre marcos tem solução, que as sementes são
-// alcançáveis e que dá para vencer os chefes, usando só os controles do jogador. Roda um processo por núcleo.
+// alcançáveis, que dá para vencer os chefes e que cair num buraco nunca prende o Caju, usando só os controles do jogador. Roda um processo por núcleo.
 require('../sim.js'); require('../fases.js');
 const { fork } = require('child_process'), { novo, copia, passo } = Sim;
 const ES = [[1, 0, 0, 0, 1], [0, 0, 0, 0, 1]]; // nas fases escuras o robô também pode soltar o clarão
@@ -46,8 +46,20 @@ function buscaPonto(L, marco, i) {
     nx.sort((a, b) => Math.hypot(a.s - se.s, a.y - se.y) - Math.hypot(b.s - se.s, b.y - se.y)); fr = nx.slice(0, 220) }
   return false;
 }
+// Cair com um coração só, em cada ponto de cada buraco, parado, planando e andando: o Caju tem que voltar logo, com a vida cheia.
+function quedas(L) {
+  let n = 0; const vao = s => !L.chaos.some(g => s > g.s0 - .3 && s < g.s1 + .3);
+  for (let s = 1; s < L.fim; s += 1) { if (!vao(s)) continue; let m = 0; L.marcos.forEach((q, j) => { if (q.s < s) m = j });
+    for (const [x, pulo] of [[0, false], [0, true], [1, true], [-1, true]]) { const S = novo(L, m); Object.assign(S, { s, y: Sim.altMed(L, s) - 2, hp: 1, chao: false }); n++; let fora = 0, resta = 1;
+      for (let q = 0; q < 60 * 12; q++) { passo(S, { x, pulo }); const onde = `s=${s} x=${x} pulo=${pulo} t=${S.t.toFixed(1)}`;
+        fora = S.modo === 'x' || S.y < Sim.aguaEm(L, S.s) ? fora + Sim.DT : 0; if (fora > 1.6) return [false, `queda: sumiu por mais de 1,6 s em ${onde}`];
+        if (S.modo === 'n' && S.hp < 1) return [false, `queda: voltou sem vida em ${onde}`];
+        if (S.ev.some(e => e[0] === 'volta')) { const certo = resta > 0 ? resta : S.hpM; if (S.hp !== certo) return [false, `queda: vida ${S.hp} em vez de ${certo} em ${onde}`]; break }
+        if (S.chao) break; S.ev = []; resta = S.hp } } }
+  return [true, `quedas: ${n} ok`, 0];
+}
 function tarefa([k, tipo, i]) {
-  const L = Fases[k]();
+  const L = Fases[k](); if (tipo === 'q') return quedas(L);
   if (tipo === 's') { const se = L.sementes[i]; let m = 0; L.marcos.forEach((x, j) => { if (x.s < se.s - 4) m = j }); let ok = buscaPonto(L, m, i); if (!ok && m) ok = buscaPonto(L, m - 1, i); return [ok, `semente ${i} (${se.s.toFixed(1)}, ${se.y.toFixed(1)}) ${ok ? 'ok' : 'INALCANCAVEL'}`, 0] }
   const alvo = i + 1 < L.marcos.length ? L.marcos[i + 1].s : L.fim, r = L.chefe && i === L.marcos.length - 1 ? luta(L, i) : busca(L, i, alvo);
   return r.S ? [true, `marco ${i} ok em ${r.S.t.toFixed(1)} s, vida ${r.S.hp}, ${L.escuro ? `luz ${Math.round(r.S.chama)}, ${r.S.usos} clarões, ` : ''}${r.nos} nos`, r.S.t] : [false, `marco ${i} (s=${L.marcos[i].s.toFixed(1)}) NAO chega em ${alvo.toFixed(1)}; parou em s=${r.best.s.toFixed(1)} y=${r.best.y.toFixed(1)}, ${r.nos} nos`, 0];
@@ -55,6 +67,6 @@ function tarefa([k, tipo, i]) {
 if (process.send) process.on('message', m => process.send([m, tarefa(m)]));
 else {
   const fila = [], res = {}; Fases.forEach((f, k) => { if (process.argv[2] && +process.argv[2] !== k) return; const L = f(); res[k] = [];
-    console.log(`${L.nome}: ${Math.round(L.fim)} m, ${L.luzes.length} luzes, ${L.inimigos.length} inimigos, ${L.marcos.length} marcos`); L.marcos.forEach((_, i) => fila.push([k, 'm', i])); L.sementes.forEach((_, i) => fila.push([k, 's', i])) });
+    console.log(`${L.nome}: ${Math.round(L.fim)} m, ${L.luzes.length} luzes, ${L.inimigos.length} inimigos, ${L.marcos.length} marcos`); L.marcos.forEach((_, i) => fila.push([k, 'm', i])); L.sementes.forEach((_, i) => fila.push([k, 's', i])); fila.push([k, 'q', 0]) });
   let falta = fila.length, falhas = 0; for (let w = 0; w < Math.min(4, require('os').cpus().length); w++) { const p = fork(__filename); const vai = () => fila.length ? p.send(fila.shift()) : p.kill(); p.on('message', ([m, r]) => { res[m[0]].push(r); if (!r[0]) { falhas++; console.log(Fases[m[0]]().nome, r[1]) } if (process.argv[2]) console.log(r[1]); if (!--falta) { for (const k in res) console.log(`${Fases[k]().nome}: ${res[k].filter(x => x[0]).length}/${res[k].length} ok, melhor tempo ~${res[k].reduce((a, b) => a + b[2], 0).toFixed(0)} s`); process.exitCode = falhas ? 1 : 0 } vai() }); vai() }
 }

@@ -192,7 +192,7 @@ function Mundo(L, leve) {
 
   /* ---- cenário de cada mundo ---- */
   const chaoEm = s => { for (const g of L.chaos) if (s >= g.s0 && s <= g.s1) return S_.alturaChao(g, s); return null };
-  const altMed = s => { let b = 1e9, y = 0; for (const g of L.chaos) { const q = s < g.s0 ? g.s0 - s : s > g.s1 ? s - g.s1 : 0; if (q < b) { b = q; y = S_.alturaChao(g, S_.clamp(s, g.s0, g.s1)) } } return y };
+  const altMed = s => S_.altMed(L, s);
   const ini = -45, fimS = L.fim + 70, qd = leve ? .6 : 1;
   const gira = [];
   if (L.id === 'mata') {
@@ -248,9 +248,9 @@ function Mundo(L, leve) {
   if (L.chefe) Chefe(KIT);
 
   /* ---- água ---- */
-  { const pt = [], inc = [], ix = [], ni = Math.ceil((fimS + 60 - ini + 60) / 2), ds2 = [-48, -30, -18, -10, -5, 0, 5, 10, 16, 24], bruto = s => { let y = 1e9; for (let q = -19; q <= 19; q += 1.9) y = Math.min(y, altMed(s + q)); return y - 7.6 }, bs = Array.from({ length: ni + 1 }, (_, i) => bruto(ini - 60 + i * 2)), ys = bs.map((_, i) => { let a = 0, n = 0; for (let j = -9; j <= 9; j++) { a += bs[S_.clamp(i + j, 0, ni)]; n++ } return a / n }); // mínimo e média com o mesmo raio: a água nunca passa do chão
+  { const pt = [], inc = [], ix = [], ni = Math.ceil((fimS + 60 - ini + 60) / 2), ds2 = [-48, -30, -18, -10, -5, 0, 5, 10, 16, 24], ys = Array.from({ length: ni + 1 }, (_, i) => S_.aguaEm(L, ini - 60 + i * 2));
     for (let i = 0; i <= ni; i++) for (let j = 0; j < ds2.length; j++) { const p = P(ini - 60 + i * 2, ys[i], ds2[j]); pt.push(p.x, p.y, p.z); inc.push(Math.abs((ys[i + 1] || ys[i]) - (ys[i - 1] || ys[i])) / 4); if (i && j) { const a = (i - 1) * ds2.length + j - 1, b = a + ds2.length; ix.push(a, a + 1, b, b, a + 1, b + 1) } }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pt, 3)); g.setAttribute('inc', new T.Float32BufferAttribute(inc, 1)); g.setIndex(ix); const m = Arte.agua(tema.agua); m.side = T.DoubleSide; const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = -1; grupo.add(o); grupo.userData.agua = s => ys[S_.clamp(Math.round((s - ini + 60) / 2), 0, ni)] }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pt, 3)); g.setAttribute('inc', new T.Float32BufferAttribute(inc, 1)); g.setIndex(ix); const m = Arte.agua(tema.agua); m.side = T.DoubleSide; const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = -1; grupo.add(o); grupo.userData.agua = s => S_.aguaEm(L, s) }
 
   /* ---- junta tudo ---- */
   for (const k in ped) { const [, tp] = k.split('|'), m = ped[k]; if (!m.p.length) continue; const sb = tp.endsWith('+'), o = m.malha(mats[tp.replace('+', '')], sb); if (tp === 'luz') o.receiveShadow = false; grupo.add(o) }
