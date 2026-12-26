@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Agora, eles treinavam em dupla. O Raio acertava, o Gelo segurava, e o Brasa terminava. E toda noite, ele guardava um pedaço de pão pro Pipoca. Nível vinte e dois!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Andar trinta. Um deserto inteiro, dentro da torre.",
+   "pause": 0.3
+  },
+  {
+   "v": "selva",
+   "text": "Ninguém faz barulho.",
+   "pause": 0.4
+  },
+  {
+   "v": "brasa",
+   "text": "Fala mais alto! Não ouvi nada!",
+   "pause": 1.0
+  },
+  {
+   "v": "n",
+   "text": "Mas ele ouviu. Um verme do tamanho de um trem.",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Engoliu três heróis, de uma vez só.",
+   "pause": 0.8
+  },
+  {
+   "v": "selva",
+   "text": "Tá escuro aqui dentro.",
+   "pause": 0.3
+  },
+  {
+   "v": "fogo",
+   "text": "Calma! Eu acendo uma luz!",
+   "pause": 0.4
+  },
+  {
+   "v": "lava",
+   "text": "É isso, moleque! Fogo por dentro!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Vulcão!",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Monstro vencido. Nível vinte e cinco.",
+   "pause": 3.3
+  },
+  {
+   "v": "selva",
+   "text": "Olha. Alguém passou aqui antes da gente.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Era um desenho na areia. Era o Brasa. Só que de olhos vermelhos.",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "Mas eu nunca pisei aqui.",
+   "pause": 0.5
+  },
+  {
+   "v": "noite",
+   "text": "Então alguém pisou com a sua cara.",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "E, lá no alto da torre, um cachorro latiu três vezes.",
+   "pause": 1.6
+  }
+ ]
+}

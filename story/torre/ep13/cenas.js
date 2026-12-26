@@ -22,6 +22,8 @@ cue(F, 'explosao', 1); cue(F, 'levelup', 1); [0.3, 0.6, 0.9].forEach(x => cue(F 
 { const X = w('Forma', 10, 0); cue(X, 'levelup', 0.9); mus(a(10) - 0.1, 'vitoria'); cena(X + 0.9, (t, u) => { cam(540, 1000, 1.2); cenario(t, 'noitefora'); world(() => forma(540, 1640, 1050, t)); letra('FORMA DEZ', 540, 760 + 0 * u, 220, '#fff', { a: 0 }); vinheta(0.3); });
 ficha(b(10) + 0.35, { skin: 'dez', nv: [60, 85], atq: [5000, 9500], def: [2900, 6000], vida: [8200, 15000], hab: ['FORMA DEZ', 'um golpe de cada amigo'], rot: 'NOVA FORMA', forca: 1 }); }
 { const T = a(11) - 0.12; mus(T, 'epico'); busto('dez', T, { cor2: '#3a0a5a', h: 2000 }); const P = w('Vamos', 11, -0.12); cue(P, 'fogo', 0.8); plano(P, st, { z: [1.0, 1.12], f: t => { D10.slice(1).forEach((n, i) => heroi(n, POS[9][i][0], POS[9][i][1] - 60, 320, t, { aura: 0.7, ph: i })); forma(540, 1690, 520, t); }, vin: 0.3 }); }
-segue(b(11) + 0.6, 'O ÚLTIMO ANDAR:', 'NÍVEL CEM', 1);
+{ const T = a(12) - 0.12, L = w('levantou', 12); mus(T, 'misterio'); cue(L, 'ponto', 0.7); cue(b(12) + 0.1, 'latido', 0.7); plano(T, st, { z: [1.2, 1.45], cy: 1250, f: t => { pipoca(540, 1640, 640, t, { sobe: 60 * max(0, sin((t - L) * 9)) * (t > L && t < L + 0.35 ? 1 : 0) }); if (t > L) letra('!', 800, 960, 260, '#ffc85a', { k: back((t - L) / 0.2), rot: 0.12 }); } }); }
+{ const T = a(13) - 0.12; mus(T, 'tensao'); busto('sombra', T, { set: st }); }
+segue(b(13) + 0.6, 'O ÚLTIMO ANDAR:', 'NÍVEL CEM', 1);
 const capa = t => { cam(540, 960, 1.02); cenario(t, st); world(() => { V9(560, 1420, 1020, t, { aura: 1 }); forma(540, 1740, 560, t, { costas: 1 }); }); vinheta(0.4); titulo(6, 'O NOVENTA E NOVE', 1800, 180); };
 comeca(capa);

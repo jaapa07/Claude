@@ -146,16 +146,19 @@ brasa|Essa bota é igual à minha.|0.6
 +|Agora, eles treinavam em dupla. O Raio acertava, o Gelo segurava, e o Brasa terminava. E toda noite, ele guardava um pedaço de pão pro Pipoca. Nível vinte e dois!|1.6
 n|Andar trinta. Um deserto inteiro, dentro da torre.|0.3
 selva|Ninguém faz barulho.|0.4
-brasa|O quê? Não ouvi!|1.0
+brasa|Fala mais alto! Não ouvi nada!|1.0
 n|Mas ele ouviu. Um verme do tamanho de um trem.|0.9
 n|Engoliu três heróis, de uma vez só.|0.8
 selva|Tá escuro aqui dentro.|0.3
-fogo|Deixa que eu acendo!|0.4
+fogo|Calma! Eu acendo uma luz!|0.4
 lava|É isso, moleque! Fogo por dentro!|0.5
 n|Golpe em dupla: Vulcão!|3.8
 s|Monstro vencido. Nível vinte e cinco.|3.3
 selva|Olha. Alguém passou aqui antes da gente.|0.5
 n|Era um desenho na areia. Era o Brasa. Só que de olhos vermelhos.|0.7
+brasa|Mas eu nunca pisei aqui.|0.5
+noite|Então alguém pisou com a sua cara.|0.5
+n|E, lá no alto da torre, um cachorro latiu três vezes.|1.6
 =11|O ESPELHO
 +|O Brasa não parava de pensar naquele desenho. Então, batia mais forte. Dez por dia. Cem por dia. Mil por dia! Os monstros já corriam só de ouvir o nome dele. Nível trinta e seis!|1.6
 n|Andar cinquenta. Uma sala cheia de espelhos.|0.5
@@ -169,6 +172,9 @@ s|Reflexos vencidos. Nível quarenta.|3.3
 raio|Espera. Só tinha nove reflexos. Faltou um.|0.5
 n|O espelho do Brasa estava vazio.|0.9
 a|É porque o reflexo dele já saiu.|0.8
+brasa|Saiu pra onde?|0.4
+a|Pra cima. E ele levou o seu cachorro.|0.6
+brasa|Então eu vou buscar os dois!|0.8
 =12|A FÊNIX
 +|A espada dele já cortava pedra, ferro, e até raio. Os dez lutavam como se fossem um só. Pela primeira vez, o Brasa achou que ia ser fácil. Nível cinquenta e cinco!|1.6
 n|Andar oitenta. Neve, silêncio, e um ovo pegando fogo.|0.5
@@ -183,6 +189,9 @@ s|Monstro vencido. Nível sessenta.|3.3
 n|Eles iam comemorar. Mas alguém bateu palmas.|0.8
 x|Nível sessenta. Que bonitinho.|0.6
 raio|Brasa, ele tem a sua cara.|0.7
+brasa|Quem é você?|0.4
+x|Eu sou o noventa e nove. E você chegou tarde.|0.7
+n|E, num piscar de olhos, os dez estavam no topo da torre.|1.2
 =13|O NOVENTA E NOVE
 +|Trovão. Gelo. Fogo. Luz. Os dez atacaram de uma vez. E ele parou tudo, com um dedo só. Depois, deu um passo. E nenhum dos dez ficou de pé.|1.7
 s|Nível noventa e nove.|0.5
@@ -197,6 +206,8 @@ n|O trovão do Raio. A calma do Gelo. A sombra do Noite. Cada amigo, um golpe.|0
 n|Ele errou mil vezes. E acertou na mil e uma.|1.2
 s|Nova forma liberada. Forma Dez.|4.2
 brasa|Agora sim. Vamos buscar o Pipoca!|0.8
+n|Lá em cima, o Pipoca levantou a orelha.|0.7
+x|Eles não desistem nunca?|0.7
 =14|NÍVEL CEM
 +|Ele já apanhou de uma gosma. Já esqueceu o nome do próprio cachorro. Já perdeu pra ele mesmo. Hoje, ele sobe a última escada. E não sobe sozinho.|1.7
 n|Andar noventa e nove. O topo do mundo.|0.4
