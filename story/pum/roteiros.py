@@ -201,10 +201,10 @@ narradora|Trinta anos. O homem estava segurando fazia trinta *anos*.
 zeca|General, olha para mim. Todo mundo *faz*.|.5
 general|Até… a _rainha_?
 canario|*Principalmente* a rainha.
-zeca|No três. Eu seguro a sua *mão*.
+zeca|A gente solta no três. Eu vou segurar a sua *mão*.
 rosa|Um. Dois. *Três*!|3.0
 narradora|O castelo caiu. A máquina quebrou. E a lua foi um pouco para o *lado*.
-general|Que… que… que *alívio*!
+general|Minha nossa! Mas que *alívio*!
 narradora|E, com o estouro, o som do mundo voltou. Tudo de uma *vez*.
 soldado|Gente! O General está *rindo*!
 narradora|A guerra acabou. E os três mil soldados jogaram fora a *pantufa*.

@@ -324,15 +324,15 @@
   },
   {
    "voice": "zeca",
-   "text": "No três. Eu seguro a sua mão.",
+   "text": "A gente solta no três. Eu vou segurar a sua mão.",
    "key": {
     "mão": "yellow"
    },
    "must": [
-    "três",
-    "seguro"
+    "solta",
+    "segurar"
    ],
-   "say": "No três. Eu seguro a sua mão."
+   "say": "A gente solta no três. Eu vou segurar a sua mão."
   },
   {
    "voice": "rosa",
@@ -361,14 +361,15 @@
   },
   {
    "voice": "general",
-   "text": "Que… que… que alívio!",
+   "text": "Minha nossa! Mas que alívio!",
    "key": {
     "alívio": "yellow"
    },
    "must": [
+    "nossa",
     "alívio"
    ],
-   "say": "Que... que... que alívio!"
+   "say": "Minha nossa! Mas que alívio!"
   },
   {
    "voice": "narradora",
