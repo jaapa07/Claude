@@ -12,16 +12,17 @@ O perfil agora e mais amplo: economia, as noticias mais comentadas dos
 ultimos 2 dias e tecnologia em geral. IA, ETL e integracao continuam, mas
 em pouca quantidade.
 
-Sao 10 posts por dia:
+Sao 6 posts por dia:
 
 - **2 de economia:** abertura do dia e fechamento.
-- **3 de noticias que bombaram:** o assunto mais comentado das ultimas 48
-  horas, no Brasil e no mundo (08h, 10h e 17h).
+- **1 de noticia que bombou:** o assunto mais comentado das ultimas 48
+  horas no Brasil (10h).
 - **1 de IA** (so um por dia).
 - **1 engracado sobre a vida** (ver "Posts engracados").
-- **1 de criacao de conteudo digital** (ver "Criacao de conteudo").
-- **1 viral da semana** (ver "Viral da semana").
 - **1 achado do GitHub** (ver "Achado do GitHub").
+
+As secoes "Em alta", "Criacao de conteudo" e "Viral da semana" ficam como
+referencia, sem horario proprio.
 
 As secoes de vida de dev, negocios, conexao e opiniao impopular continuam
 na pauta como referencia de assunto, mas nao tem mais horario proprio.
@@ -29,15 +30,11 @@ na pauta como referencia de assunto, mas nao tem mais horario proprio.
 | Execucao | Tipo de post                                                            |
 |----------|-------------------------------------------------------------------------|
 | 07h      | **Economia, abertura:** o que mexe com o dia (dolar, juros, agenda, Focus, dado que sai hoje) |
-| 08h      | **Em alta agora:** o assunto que esta bombando nesta manha (ver "Em alta") |
 | 10h      | **Bombou no Brasil:** a noticia brasileira mais comentada das ultimas 48h |
 | 12h      | **Engracado sobre a vida:** humor do dia a dia de adulto (ver "Posts engracados") |
 | 13h      | **Achado do GitHub:** um repositorio que vale salvar, classico ou em alta no dia (ver "Achado do GitHub") |
 | 14h      | **IA:** a novidade de IA mais relevante, so uma por dia (ver "Novidades de IA") |
-| 17h      | **Em alta da tarde:** outro assunto que bombou hoje, diferente dos anteriores |
 | 20h      | **Economia, fechamento:** dolar, Ibovespa, Copom, IPCA, PIB ou o dado do dia (ver "Economia do Brasil") |
-| 21h      | **Criacao de conteudo:** dica pratica ou opiniao sobre criar conteudo digital (ver "Criacao de conteudo") |
-| 22h      | **Viral da semana:** um post, video ou trend que viralizou nos ultimos 7 dias, por que funcionou e como adaptar (ver "Viral da semana") |
 
 Sem fios semanais por enquanto: todo horario publica um post unico.
 
