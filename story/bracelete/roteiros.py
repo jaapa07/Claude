@@ -204,7 +204,7 @@ narradora|E, em cima da cama, no escuro, ficou uma galinha de crochê. _Sozinha_
 E[8]='''
 narradora|No domingo, a cidade acordou limpa. Limpa _demais_.
 narradora|Sem foto na parede. Sem nome na praça. Sem receita de *bolo*.
-narradora|Os velhinhos ficavam na janela. E ninguém _acenava_.|.5
+narradora|Os avós esperavam na janela. E ninguém _acenava_.|.5
 davi|Mãe, de quem é essa cadeira *vazia*?
 mae|Eu não sei, filho. Acho que ela sempre foi _vazia_.|1.0
 marina|Davi, olha para mim! A sua avó se chamava *Carmem*!
@@ -287,7 +287,7 @@ davi|Eu posso ficar mais um *pouquinho*?
 vo|Para o café, pode. Para sempre, _não_.|1.2
 genoveva|Eu não estou chorando. Eu só *encolhi* na lavagem.|.6
 narradora|E ela colocou a coroa nele. Era de crochê. Rosa. Com *pompom*.|1.8
-narradora|As fotos voltaram. Os nomes voltaram. E os velhinhos da janela… ganharam *visita*.|.6
+narradora|As fotos voltaram. Os nomes voltaram. E os avós da janela… ganharam *visita*.|.6
 narradora|E o rei Davi fez só uma *lei*.
 davi|Todo mundo tem que ligar para a *avó*!|.6
 narradora|Na segunda-feira, ele foi para a escola. De coroa e de *bracelete*.|.6

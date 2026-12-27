@@ -400,15 +400,16 @@
   },
   {
    "voice": "narradora",
-   "text": "As fotos voltaram. Os nomes voltaram. E os velhinhos da janela… ganharam visita.",
+   "text": "As fotos voltaram. Os nomes voltaram. E os avós da janela… ganharam visita.",
    "key": {
     "visita": "yellow"
    },
    "must": [
-    "velhinhos",
+    "voltaram",
+    "voltaram",
     "ganharam"
    ],
-   "say": "As fotos voltaram. Os nomes voltaram. E os velhinhos da janela... ganharam visita.",
+   "say": "As fotos voltaram. Os nomes voltaram. E os avós da janela... ganharam visita.",
    "pause": 0.6
   },
   {

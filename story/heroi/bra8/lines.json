@@ -64,15 +64,15 @@
   },
   {
    "voice": "narradora",
-   "text": "Os velhinhos ficavam na janela. E ninguém acenava.",
+   "text": "Os avós esperavam na janela. E ninguém acenava.",
    "key": {
     "acenava": "red"
    },
    "must": [
-    "velhinhos",
+    "esperavam",
     "acenava"
    ],
-   "say": "Os velhinhos ficavam na janela. E ninguém acenava.",
+   "say": "Os avós esperavam na janela. E ninguém acenava.",
    "pause": 0.5
   },
   {
