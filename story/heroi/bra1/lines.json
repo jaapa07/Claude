@@ -71,15 +71,15 @@
   },
   {
    "voice": "vo",
-   "text": "Leva o casaco. Come mais um pouquinho. E tira essa mão do nariz.",
+   "text": "Leva o casaco, menino! Come mais um pouquinho. E tira essa mão do nariz.",
    "key": {
     "nariz": "red"
    },
    "must": [
-    "casaco",
+    "menino",
     "pouquinho"
    ],
-   "say": "Leva o casaco. Come mais um pouquinho. E tira essa mão do nariz."
+   "say": "Leva o casaco, menino! Come mais um pouquinho. E tira essa mão do nariz."
   },
   {
    "voice": "narradora",

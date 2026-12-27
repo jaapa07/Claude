@@ -8,7 +8,7 @@ E={}
 E[1]='''
 narradora|Esta é a história de um menino que virou *rei*. Por causa de uma _galinha_.|.6
 narradora|A vovó Carmem cuidava do Davi. E dizia "eu te amo" do jeito *dela*.
-vo|Leva o casaco. Come mais um pouquinho. E tira essa mão do _nariz_.
+vo|Leva o casaco, menino! Come mais um pouquinho. E tira essa mão do _nariz_.
 narradora|Um dia, a cadeira dela ficou *vazia*.|1.3
 narradora|Os primos herdaram televisão, bicicleta e dinheiro. O Davi herdou uma *caixinha*.
 davi|Isso é uma _galinha_?
