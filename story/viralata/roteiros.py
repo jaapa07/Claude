@@ -221,7 +221,7 @@ tomas|Helena… isso é uma _batata_.
 helena|É uma batata com *saudade*!
 narradora|Até a Valentina ajudou. Ela emprestou o *motorista*.
 enrico|Tomás! Eu vi o seu cachorro! Ele está na porta da *escola*!
-tomas|Por que é que você está me *ajudando*?
+tomas|Por que você está me *ajudando*?
 enrico|Porque eu tenho três piscinas. E ninguém para nadar _comigo_.|1.2
 narradora|O Farofa estava lá. Na chuva. Na mesma *calçada*.|1.0
 tomas|Farofa! Me desculpa! Você tinha *razão*!|1.0

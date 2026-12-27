@@ -277,7 +277,7 @@
   },
   {
    "voice": "tomas",
-   "text": "Por que é que você está me ajudando?",
+   "text": "Por que você está me ajudando?",
    "key": {
     "ajudando": "yellow"
    },
@@ -285,7 +285,7 @@
     "está",
     "ajudando"
    ],
-   "say": "Por que é que você está me ajudando?"
+   "say": "Por que você está me ajudando?"
   },
   {
    "voice": "enrico",
