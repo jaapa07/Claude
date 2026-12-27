@@ -246,12 +246,12 @@ helena|Sempre foi *você*, Tomás.|.9
 narradora|Ela mostrou a escola. Mostrou a festa. Mostrou o lixo da *pizzaria*.|.6
 tomas|Regra número três. Todo mundo é ruim *antes*.|1.2
 narradora|Toda vez que o cachorro falava… era a boca dele que se _mexia_.|1.2
-tomas|Então, eu estou ficando _maluco_?
+tomas|Quer dizer que eu estou ficando _maluco_?
 helena|Não. Você só não acreditava em você. Então, colocou a sua voz em quem *acreditava*.|1.4
 tomas|Então, aquelas regras… eram todas *minhas*?|1.0
 narradora|O cachorro lambeu o nariz dele. Essa ideia, sim, foi do *cachorro*.|1.0
 mae|Filho, a sola do sapato abriu de _novo_.
-tomas|Deixa aberta, mãe. Ele tem muita coisa para *dizer*.|1.0
+tomas|Deixa assim, mãe. Ele tem muita coisa para *dizer*.|1.0
 narradora|Só tinha um problema. O dono do festival era o _Falcão_.
 falcao|Que pena, garoto. O seu nome não está na _lista_.|.8
 enrico|O nome dele, não. Mas o *meu* está.|.7'''

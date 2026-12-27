@@ -261,7 +261,7 @@
   },
   {
    "voice": "tomas",
-   "text": "Então, eu estou ficando maluco?",
+   "text": "Quer dizer que eu estou ficando maluco?",
    "key": {
     "maluco": "red"
    },
@@ -269,7 +269,7 @@
     "ficando",
     "maluco"
    ],
-   "say": "Então, eu estou ficando maluco?"
+   "say": "Quer dizer que eu estou ficando maluco?"
   },
   {
    "voice": "helena",
@@ -324,15 +324,15 @@
   },
   {
    "voice": "tomas",
-   "text": "Deixa aberta, mãe. Ele tem muita coisa para dizer.",
+   "text": "Deixa assim, mãe. Ele tem muita coisa para dizer.",
    "key": {
     "dizer": "yellow"
    },
    "must": [
-    "aberta",
+    "coisa",
     "dizer"
    ],
-   "say": "Deixa aberta, mãe. Ele tem muita coisa para dizer.",
+   "say": "Deixa assim, mãe. Ele tem muita coisa para dizer.",
    "pause": 1.0
   },
   {
