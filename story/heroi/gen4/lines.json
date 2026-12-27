@@ -255,15 +255,15 @@
   },
   {
    "voice": "pacoca",
-   "text": "Bem-vinda ao mundo.",
+   "text": "Seja bem-vinda, menina. O mundo cheira assim.",
    "key": {
-    "mundo": "yellow"
+    "assim": "yellow"
    },
    "must": [
-    "vinda",
-    "mundo"
+    "menina",
+    "cheira"
    ],
-   "say": "Bem-vinda ao mundo."
+   "say": "Seja bem-vinda, menina. O mundo cheira assim."
   },
   {
    "voice": "narradora",

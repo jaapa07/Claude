@@ -106,7 +106,7 @@ beto|Por todo mundo que já riu de *mim*!|3.2
 narradora|Acendeu o corredor. Acendeu a sala. Acendeu o hospital *inteiro*.
 norma|Nasceu! É uma *menina*!
 narradora|E, quando ela respirou pela primeira vez… bom. Ela _chorou_ muito.
-pacoca|Bem-vinda ao *mundo*.
+pacoca|Seja bem-vinda, menina. O mundo cheira *assim*.
 narradora|Depois, acendeu a rua. Acendeu o bairro. E, no fim, a *cidade* toda.
 diretor|O elevador abriu! Eu estou *livre*!
 valtinho|Beto… você salvou a minha *irmã*.
