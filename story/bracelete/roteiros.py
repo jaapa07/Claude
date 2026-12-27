@@ -187,15 +187,15 @@ narradora|No sábado, ele ficou uma hora na frente do *espelho*.
 genoveva|Você prometeu, *menino*.
 davi|É só uma noite. Ela nem vai _saber_.|.9
 narradora|E o Davi tirou o _bracelete_.|1.8
-narradora|A galinha parou de sorrir. Virou só *lã*.|.7
+narradora|A galinha parou de sorrir. Agora era só um novelo de *lã*.|.7
 narradora|A festa era incrível. Todo mundo dançou com ele. E ninguém *riu*.
 davi|Hoje é o melhor dia da minha *vida*!
-alan|Viu só? Você não precisa dessas coisas _velhas_.
+alan|Está vendo? Você não precisa dessas coisas _velhas_.
 marina|Davi! Cadê o bracelete da sua *avó*?
-davi|Que _avó_?|1.8
+davi|Avó? Mas que _avó_?|1.8
 narradora|A música parou. E o Alan _sorriu_.
 alan|Pronto. Só faltava você _esquecer_.|.8
-narradora|O cabelo perfeito caiu. O rosto perfeito caiu. E sobrou só _giz_.
+narradora|O cabelo perfeito caiu. O rosto perfeito caiu. Só sobrou poeira de _giz_.
 apagador|Obrigado pela _festa_.|.7
 narradora|Ele roubou o chinelo. Os óculos. A dentadura. E a *colher*.
 marina|Davi, foge! O que você está fazendo aí _parado_?

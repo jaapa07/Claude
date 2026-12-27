@@ -186,15 +186,15 @@
   },
   {
    "voice": "narradora",
-   "text": "A galinha parou de sorrir. Virou só lã.",
+   "text": "A galinha parou de sorrir. Agora era só um novelo de lã.",
    "key": {
     "lã": "yellow"
    },
    "must": [
     "galinha",
-    "sorrir"
+    "novelo"
    ],
-   "say": "A galinha parou de sorrir. Virou só lã.",
+   "say": "A galinha parou de sorrir. Agora era só um novelo de lã.",
    "pause": 0.7
   },
   {
@@ -223,7 +223,7 @@
   },
   {
    "voice": "alan",
-   "text": "Viu só? Você não precisa dessas coisas velhas.",
+   "text": "Está vendo? Você não precisa dessas coisas velhas.",
    "key": {
     "velhas": "red"
    },
@@ -231,7 +231,7 @@
     "precisa",
     "velhas"
    ],
-   "say": "Viu só? Você não precisa dessas coisas velhas."
+   "say": "Está vendo? Você não precisa dessas coisas velhas."
   },
   {
    "voice": "marina",
@@ -247,12 +247,12 @@
   },
   {
    "voice": "davi",
-   "text": "Que avó?",
+   "text": "Avó? Mas que avó?",
    "key": {
     "avó": "red"
    },
    "must": [],
-   "say": "Que avó?",
+   "say": "Avó? Mas que avó?",
    "pause": 1.8
   },
   {
@@ -282,7 +282,7 @@
   },
   {
    "voice": "narradora",
-   "text": "O cabelo perfeito caiu. O rosto perfeito caiu. E sobrou só giz.",
+   "text": "O cabelo perfeito caiu. O rosto perfeito caiu. Só sobrou poeira de giz.",
    "key": {
     "giz": "red"
    },
@@ -290,7 +290,7 @@
     "perfeito",
     "perfeito"
    ],
-   "say": "O cabelo perfeito caiu. O rosto perfeito caiu. E sobrou só giz."
+   "say": "O cabelo perfeito caiu. O rosto perfeito caiu. Só sobrou poeira de giz."
   },
   {
    "voice": "apagador",
