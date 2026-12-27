@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "O Rei Gosma virou professor. Cada soco que o Brasa dava, voltava em dobro. Ele caía. Levantava. Caía de novo. E aprendeu a lutar sem raiva. Nível trezentos e oitenta!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Aí, o Gigante dormiu. E puxou todo mundo pro sonho dele.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "O Raio acordou rico. O Gelo acordou na praia. E o Brasa acordou em casa.",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "Mãe?",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "Tinha pão quente. Tinha o Pipoca. E não tinha monstro nenhum.",
+   "pause": 0.6
+  },
+  {
+   "v": "s",
+   "text": "Fique. Descanse. Você já venceu.",
+   "pause": 0.6
+  },
+  {
+   "v": "luz",
+   "text": "Brasa! Isso não é real!",
+   "pause": 0.4
+  },
+  {
+   "v": "brasa",
+   "text": "Eu sei. Só mais um minuto.",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "Só que o Pipoca do sonho não latia. E o Pipoca de verdade nunca fica quieto.",
+   "pause": 0.6
+  },
+  {
+   "v": "brasa",
+   "text": "Você não é o meu cachorro.",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Pesadelo. Nível quatrocentos.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Sol de Trovão!",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Pesadelo vencido. Nível quatrocentos e vinte.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "Eles acordaram. Mas uma pergunta ficou.",
+   "pause": 0.5
+  },
+  {
+   "v": "raio",
+   "text": "Gente, desde quando o Sistema pede pra gente parar?",
+   "pause": 0.8
+  }
+ ]
+}
