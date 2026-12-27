@@ -265,15 +265,15 @@
   },
   {
    "voice": "manuela",
-   "text": "Você é um craque! Por que é que você fica no gol?",
+   "text": "Você joga demais! Por que você fica no gol?",
    "key": {
     "gol": "red"
    },
    "must": [
-    "craque",
+    "demais",
     "fica"
    ],
-   "say": "Você é um craque! Por que é que você fica no gol?"
+   "say": "Você joga demais! Por que você fica no gol?"
   },
   {
    "voice": "grilo",

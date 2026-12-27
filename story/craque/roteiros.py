@@ -25,7 +25,7 @@ narradora|Quando a rua dormia, ele saía escondido. Com uma bola de *meia*.
 narradora|Ele driblou o portão. Driblou o varal. E driblou a *cabra*.|1.4
 manuela|Eu não acredito no que eu estou _vendo_!
 grilo|Manuela! Por favor, não conta para *ninguém*!
-manuela|Você é um craque! Por que é que você fica no _gol_?
+manuela|Você joga demais! Por que você fica no _gol_?
 grilo|Porque ninguém nunca me *perguntou*.|.9
 narradora|No dia seguinte, faltava um minuto. O jogo estava cinco a _cinco_.
 jorjao|Grilo! Defende essa bola e não inventa _nada_!
