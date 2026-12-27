@@ -164,15 +164,15 @@
   },
   {
    "voice": "locutor",
-   "text": "Ao vivo, para o país inteiro! Tomás, o fenômeno!",
+   "text": "Ao vivo, para o país inteiro! Com vocês, o Tomás Silva!",
    "key": {
-    "fenômeno": "yellow"
+    "Tomás": "yellow"
    },
    "must": [
     "inteiro",
-    "fenômeno"
+    "silva"
    ],
-   "say": "Ao vivo, para o país inteiro! Tomás, o fenômeno!"
+   "say": "Ao vivo, para o país inteiro! Com vocês, o Tomás Silva!"
   },
   {
    "voice": "narradora",
@@ -189,7 +189,7 @@
   },
   {
    "voice": "tomas",
-   "text": "A minha mãe costura tão mal… que a linha pediu demissão!",
+   "text": "Sabe a minha mãe? Ela costura tão mal… que a linha pediu demissão!",
    "key": {
     "demissão": "red"
    },
@@ -197,7 +197,7 @@
     "costura",
     "demissão"
    ],
-   "say": "A minha mãe costura tão mal... que a linha pediu demissão!",
+   "say": "Sabe a minha mãe? Ela costura tão mal... que a linha pediu demissão!",
    "pause": 1.1
   },
   {

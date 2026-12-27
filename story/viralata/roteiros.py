@@ -185,9 +185,9 @@ falcao|É disso que o povo _ri_, garoto.
 farofa|Regra número seis. Nunca ria de quem te deu *colo*.|.7
 tomas|Você é só um cachorro! O que é que você entende de _televisão_?|1.1
 narradora|O Farofa não respondeu. Foi a primeira vez que ele ficou *quieto*.|1.0
-locutor|Ao vivo, para o país inteiro! Tomás, o *fenômeno*!
+locutor|Ao vivo, para o país inteiro! Com vocês, o *Tomás* Silva!
 narradora|Na primeira fila, estava a mãe dele. De vestido novo. Costurado por *ela*.|.8
-tomas|A minha mãe costura tão mal… que a linha pediu _demissão_!|1.1
+tomas|Sabe a minha mãe? Ela costura tão mal… que a linha pediu _demissão_!|1.1
 narradora|A plateia riu. Riu muito. E ele _continuou_.
 tomas|Ela cola sapato de madrugada! Parece até uma _assombração_!|1.1
 narradora|Todo mundo estava rindo. Menos uma *pessoa*.|1.2
