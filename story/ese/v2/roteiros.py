@@ -121,7 +121,7 @@ def escreve(R,sai):
     J=[]
     for e,t in R.items():
         os.makedirs(f'{A}/{e}/vo',exist_ok=True); L=[]
-        for r in ('m','f'): shutil.copy(f'{A}/cafe/ref_{r}.wav',f'{A}/{e}/ref_{r}.wav')
+        for r in ('m','f'): shutil.copy(f'{A}/v2/ref_{r}.wav',f'{A}/{e}/ref_{r}.wav')
         for i,x in enumerate(t.strip().split('\n')):
             p=x.split('|'); key={}
             def k(m): key[m[1]]=m[2]; return m[1]
