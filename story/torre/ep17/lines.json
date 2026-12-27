@@ -1,0 +1,83 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Eles caíram por três dias. Dava tempo de treinar. Soco caindo. Chute caindo. Espada caindo. Até o Pipoca aprendeu a morder no ar. Nível duzentos e cinquenta!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "No fundo da barriga, tinha um mar verde. E o mar tinha olhos.",
+   "pause": 0.8
+  },
+  {
+   "v": "s",
+   "text": "Rei Gosma. Nível trezentos.",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "Gosma? Eu comecei a vida batendo em gosma!",
+   "pause": 0.5
+  },
+  {
+   "v": "r",
+   "text": "Eu lembro. Era o meu primo.",
+   "pause": 1.0
+  },
+  {
+   "v": "n",
+   "text": "A espada passou direto por ele. O fogo também. Ele só ria.",
+   "pause": 1.2
+  },
+  {
+   "v": "gelo",
+   "text": "Ele não tem osso. Não tem o que quebrar.",
+   "pause": 0.3
+  },
+  {
+   "v": "noite",
+   "text": "Então a gente faz ele ter.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Noite Congelada!",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Rei Gosma vencido. Nível trezentos e vinte.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "O Brasa levantou a espada. E guardou.",
+   "pause": 0.5
+  },
+  {
+   "v": "brasa",
+   "text": "Quer vir com a gente?",
+   "pause": 0.5
+  },
+  {
+   "v": "r",
+   "text": "Sério? Ninguém nunca me chamou pra nada!",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "O Pipoca lambeu o Rei Gosma. Estava decidido.",
+   "pause": 0.6
+  },
+  {
+   "v": "r",
+   "text": "Cuidado lá em cima. Alguém prendeu o coração dele.",
+   "pause": 0.7
+  }
+ ]
+}
