@@ -271,7 +271,7 @@ tomas|Mãe, a senhora nem usa *maquiagem*!
 mae|É cola, filho! É _cola_!|1.4
 narradora|E o teatro explodiu de *rir*.|.6
 tomas|Já me chamaram de _vira-lata_. E eu fui descobrir o que é isso.
-tomas|Vira-lata é o cachorro que ninguém comprou. Mas que alguém *escolheu*.|1.4
+tomas|Cachorro vira-lata ninguém comprou. Mas alguém *escolheu*.|1.4
 narradora|A Helena chorou. A diretora chorou. E nem era *sexta-feira*.
 diretora|Hoje, eu vou rir até as _quatro_!
 tomas|Então, se alguém rir do seu sapato, da sua casa ou do seu *jeito*…

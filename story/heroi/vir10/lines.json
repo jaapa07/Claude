@@ -242,7 +242,7 @@
   },
   {
    "voice": "tomas",
-   "text": "Vira-lata é o cachorro que ninguém comprou. Mas que alguém escolheu.",
+   "text": "Cachorro vira-lata ninguém comprou. Mas alguém escolheu.",
    "key": {
     "escolheu": "yellow"
    },
@@ -250,7 +250,7 @@
     "cachorro",
     "escolheu"
    ],
-   "say": "Vira-lata é o cachorro que ninguém comprou. Mas que alguém escolheu.",
+   "say": "Cachorro vira-lata ninguém comprou. Mas alguém escolheu.",
    "pause": 1.4
   },
   {
