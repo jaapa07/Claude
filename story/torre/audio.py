@@ -116,6 +116,7 @@ def porta(): n=L(1.6);t=np.arange(n)/SR;f=70+30*np.sin(2*np.pi*.7*t);return filt
 S=dict(entra=lambda:np.pad(whoosh(.4),(0,L(1.2)))+np.pad(impacto()*.7,(L(.2),0))[:L(.4)+L(1.2)],andar=lambda:arp([50,57,62],.12,1.4),gosma=boing,salto=lambda:whoosh(.35),impacto=impacto,whoosh=lambda:whoosh(.6),raio=trovao,riser=lambda:riser(1.1),explosao=explosao,levelup=lambda:arp([74,78,81,86,90,93],.07,.9),
  memoria=lambda:arp([93,88,86,81,77,74,69],.11,.9)*.8,coracao=coracao,card=impacto,painel=lambda:arp([81,88],.06,.3)*.7,moeda=lambda:arp([95,100,95,102],.05,.35),passo=impacto,abre=lambda:porta()[:L(.5)]+impacto_pad(L(.5)),rugido=lambda:rugido(1.5),mordida=lambda:osso()+impacto_pad(L(.5))*.6,gelo=gelo,item=lambda:arp([79,83,86,91],.08,1.0),ponto=lambda:pop(520),
  teia=lambda:sweep(1500,350,L(1.0))*np.linspace(.3,1,L(1.0))*.25,lamina=lam,tremor=tremor,folha=lambda:filt(nz(L(.6)),1200,7000)*ad(L(.6),.02,.16),pedra=lambda:filt(nz(L(.7)),60,1200)*ad(L(.7),.001,.12)*1.8,ping=lambda:martelo()*.6,martelo=martelo,luz=lambda:arp([74,81,86,90],.02,1.8),sino=lambda:bell(62,3),osso=osso,fogo=lambda:fogo(.9),vento=lambda:filt(nz(L(2)),200,900)*np.sin(np.pi*np.linspace(0,1,L(2))),
+ erro=lambda:np.sign(np.sin(2*np.pi*np.cumsum(np.repeat(rng.choice([110,220,165,880,440,55],12),L(.05)))/SR))*.22*np.linspace(1,.2,12*L(.05)),pop=lambda:pop(520),boing=boing,riso=lambda:arp([81,86,83,88,86,93],.09,.5),
  espada=martelo,sobe=lambda:arp([69,74,78,81,86],.05,.6),latido=latido,porta=porta)
 for t,k,g,p in J['cues']: fx.add(t,S[k](),g,p)
 # --- mix: reverb, ducking, loudness

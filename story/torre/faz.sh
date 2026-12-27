@@ -2,7 +2,7 @@
 # faz.sh EP step : som (narration, timing, score) | video (frames, mp4, cover)
 # PY = a python with faster-whisper + numpy; WAV = folder of the raw lines (EP_NN.wav); TMP = scratch folder
 set -e; A=$(cd "$(dirname "$0")" && pwd); E=$1; D=$A/ep$E; export HF_HUB_OFFLINE=1; cd $A/..
-NOME=a-torre-ep$E; [ $E -lt 8 ] || NOME=a-torre-t2-ep$((E-7)) # ep8..14 = season 2
+NOME=a-torre-t2-ep$((E-7)); [ $E -lt 15 ] || NOME=a-torre-t3-ep$((E-14)) # ep8..14 = season 2, ep15..21 = season 3
 if [ $2 = som ]; then
   python3 torre/voz.py $E $WAV; $PY engine/voice.py $D > $TMP/voice$E.log 2>&1; $PY ese/v2/env.py $D
   NODE_PATH=$(npm root -g) node torre/sons.js $E; $PY torre/audio.py $D

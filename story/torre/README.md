@@ -24,3 +24,17 @@ Saída: `epN/a-torre-t2-ep1.mp4` … `ep7.mp4`. As páginas carregam `t2.js` dep
 | 5 | A Fênix | 40 → 60 | Fênix |
 | 6 | O Noventa e Nove | 60 → 85 | luta perdida e Forma Dez |
 | 7 | Nível Cem | 85 → 100 | o Noventa e Nove |
+
+## Temporada 3 (`ep15` a `ep21`)
+
+As torres eram os chifres de um gigante, e ele acordou. Os dez atravessam o corpo dele, quebram o limite do nível 100, perdem tudo e vencem sem número nenhum. Os cenários, o Gigante, os chefes e o Sistema com rosto estão em `t3.js`, carregado depois de `t2.js`.
+
+| Ep | Pasta | Título | Chefe | Nível |
+|---|---|---|---|---|
+| 1 | `ep15` | O Gigante Acordou | Pulga gigante | 100 → 150 |
+| 2 | `ep16` | A Boca | Rei Cárie | 150 → 220 |
+| 3 | `ep17` | A Barriga | Rei Gosma (entra no grupo) | 220 → 320 |
+| 4 | `ep18` | O Sonho | Pesadelo | 320 → 420 |
+| 5 | `ep19` | O Coração | Guardião do Coração | 420 → 550 |
+| 6 | `ep20` | Nível Zero | O Sistema tira todos os níveis | 550 → 0 |
+| 7 | `ep21` | Sem Limite | O Sistema | sem número |

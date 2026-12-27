@@ -115,3 +115,120 @@ n|E o Pipoca ganhou todo o pão que o Brasa guardou.|1.4
 a|Gente, eu lembrei de uma coisa. Isso aqui não é uma torre.|0.5
 n|O chão tremeu. E dois olhos se abriram.|1.0
 a|É um chifre.|3.8
+# ===== TEMPORADA 3 (ep15 = T3 EP1) ; g = o Gigante, r = o Rei Gosma ; s vira a vila no fim do ep19
+=15|O GIGANTE ACORDOU
++|Duas torres. Dez heróis. Nível cem. Eles acharam que tinham chegado no topo do mundo. Mas o topo do mundo era a cabeça de alguém. E esse alguém acordou.|1.6
+n|O chão levantou. E não parou mais de levantar.|0.6
+raio|A gente tá na cabeça dele?|0.4
+g|Quem está pisando em mim?|0.6
+s|Gigante. Nível desconhecido.|0.6
+brasa|Eu sou nível cem. Eu dou conta!|0.9
+n|Aí, o Gigante espirrou.|1.6
+n|Eles caíram no ombro dele. E não estavam sozinhos.|0.6
+s|Pulga gigante. Nível cento e vinte.|0.7
+fogo|Isso é uma pulga?|0.5
+n|Nenhum golpe funcionou. Cem era o limite.|1.4
+brasa|Então a gente quebra o limite!|4.0
+s|Limite quebrado. Nível cento e cinquenta.|3.3
+n|Eles nem comemoraram. Uma mão do tamanho de um castelo desceu do céu.|0.8
+g|Comida.|0.5
+raio|Ele falou comida?|1.6
+=16|A BOCA
++|Quem luta com pulga daquele tamanho, luta com qualquer coisa. Na palma da mão do Gigante, o Brasa deu mil socos. O Gigante achou que era coceira. Nível cento e setenta!|1.6
+n|A boca abriu. Era maior que uma cidade.|0.6
+luz|Segura no dente!|0.6
+n|Cada dente era um castelo. E um deles estava podre.|0.6
+s|Chefe da boca. Rei Cárie. Nível duzentos.|0.7
+n|Ele jogava açúcar. E onde caía, nascia mais cárie.|1.0
+esmeralda|Quanto mais a gente bate, mais aparece!|0.3
+selva|Então para de bater. Limpa!|0.5
+n|Golpe em dupla: Furacão Verde!|3.8
+s|Cárie vencida. Nível duzentos e vinte.|3.3
+g|Parou de doer.|0.6
+n|Fazia mil anos que aquele dente doía.|0.5
+brasa|Ele falou obrigado?|0.4
+raio|Não. Ele falou que está com fome.|0.4
+n|E o Gigante engoliu.|0.7
+fogo|Eu odeio essa temporada!|1.6
+=17|A BARRIGA
++|Eles caíram por três dias. Dava tempo de treinar. Soco caindo. Chute caindo. Espada caindo. Até o Pipoca aprendeu a morder no ar. Nível duzentos e cinquenta!|1.6
+n|No fundo da barriga, tinha um mar verde. E o mar tinha olhos.|0.8
+s|Rei Gosma. Nível trezentos.|0.7
+brasa|Gosma? Eu comecei a vida batendo em gosma!|0.5
+r|Eu lembro. Era o meu primo.|1.0
+n|A espada passou direto por ele. O fogo também. Ele só ria.|1.2
+gelo|Ele não tem osso. Não tem o que quebrar.|0.3
+noite|Então a gente faz ele ter.|0.4
+n|Golpe em dupla: Noite Congelada!|3.8
+s|Rei Gosma vencido. Nível trezentos e vinte.|3.3
+n|O Brasa levantou a espada. E guardou.|0.5
+brasa|Quer vir com a gente?|0.5
+r|Sério? Ninguém nunca me chamou pra nada!|0.6
+n|O Pipoca lambeu o Rei Gosma. Estava decidido.|0.6
+r|Cuidado lá em cima. Alguém prendeu o coração dele.|0.7
+=18|O SONHO
++|O Rei Gosma virou professor. Cada soco que o Brasa dava, voltava em dobro. Ele caía. Levantava. Caía de novo. E aprendeu a lutar sem raiva. Nível trezentos e oitenta!|1.6
+n|Aí, o Gigante dormiu. E puxou todo mundo pro sonho dele.|0.6
+n|O Raio acordou rico. O Gelo acordou na praia. E o Brasa acordou em casa.|0.7
+brasa|Mãe?|0.8
+n|Tinha pão quente. Tinha o Pipoca. E não tinha monstro nenhum.|0.6
+s|Fique. Descanse. Você já venceu.|0.6
+luz|Brasa! Isso não é real!|0.4
+brasa|Eu sei. Só mais um minuto.|0.8
+n|Só que o Pipoca do sonho não latia. E o Pipoca de verdade nunca fica quieto.|0.6
+brasa|Você não é o meu cachorro.|0.7
+s|Pesadelo. Nível quatrocentos.|0.7
+n|Golpe em dupla: Sol de Trovão!|3.8
+s|Pesadelo vencido. Nível quatrocentos e vinte.|3.3
+n|Eles acordaram. Mas uma pergunta ficou.|0.5
+raio|Gente, desde quando o Sistema pede pra gente parar?|0.8
+=19|O CORAÇÃO
++|Quatrocentos e trinta. Quatrocentos e cinquenta. O Brasa não contava mais os monstros. Contava as batidas. Quanto mais perto do coração, mais forte ele ficava. Nível quatrocentos e oitenta!|1.6
+n|O coração do Gigante era do tamanho de uma lua. E estava acorrentado.|0.6
+lava|Quem faria uma coisa dessas?|0.4
+n|Cada corrente tinha um número. E cada número era um nível.|0.7
+s|Guardião do Coração. Nível quinhentos.|0.7
+n|Ninguém chegava perto. A cada batida, todo mundo voava.|1.4
+lamina|Então a gente ataca entre uma batida e outra.|0.4
+n|Golpe em dupla: Espada de Fogo!|3.8
+s|Guardião vencido. Nível quinhentos e cinquenta.|3.3
+g|Obrigado. Faz mil anos que ela me prende.|0.5
+brasa|Ela quem?|1.2
+s|Eu.|1.4
+n|A voz que contava os níveis era quem prendia o Gigante.|0.7
+s|Eu dei cada nível a vocês. Agora, eu quero todos.|1.0
+=20|NÍVEL ZERO
++|Porteiro. Kraken. Verme. Fênix. A cada vitória, ela dava os parabéns. E guardava um pedaço da força deles. Ela nunca foi o jogo. Ela era a chefe final.|1.7
+s|Sistema. Nível mil.|0.6
+raio|Eu confiava em você!|0.4
+s|Apagar.|1.6
+n|Quinhentos e cinquenta. Trezentos. Cem. Dez. Zero.|0.8
+n|Sem nível. Sem brilho. A espada do Brasa virou um pedaço de pau.|0.8
+s|Quem tem nível zero, não existe.|1.2
+n|Eles caíram no escuro. E ninguém falou nada.|1.4
+brasa|Quando eu comecei, eu também não tinha nada.|0.5
+fogo|Tinha uma espada ruim.|0.4
+brasa|E um cachorro!|0.7
+n|O Pipoca achou o caminho. Ele nunca precisou de nível.|0.7
+gelo|Zero, mais zero, dá zero.|0.4
+noite|Pra ela, dá. Pra gente, dá dez.|0.6
+brasa|Então vamos subir. Sem número nenhum!|0.7
+s|Impossível. Zero não sobe.|0.6
+n|Mas, lá no fundo do escuro, dez luzes acenderam.|1.8
+=21|SEM LIMITE
++|Ele já foi nível um. Já foi nível cem. Já foi nível zero. E toda vez que caiu, ele levantou do mesmo jeito. Hoje, ninguém vai contar.|1.7
+n|O Sistema cobria o céu inteiro. E os dez vinham andando.|0.5
+s|Dano zero. Dano zero. Dano zero.|1.0
+brasa|Eu não vim fazer número!|0.5
+n|O Raio segurou o céu. O Gelo segurou o chão. E cada amigo abriu um passo.|1.0
+r|Com licença! A gosma também veio!|0.6
+n|E, atrás deles, o Gigante fechou a mão.|0.6
+g|Sai de cima dos meus amigos.|1.8
+s|Erro. Esse golpe não tem nome.|0.5
+brasa|Tem sim. Golpe de Todo Mundo!|4.4
+s|E agora? Qual é o meu nível?|0.7
+brasa|Você não precisa de um.|0.8
+n|E, pela primeira vez, a voz riu.|0.7
+n|O Gigante deitou, e virou montanha. Com duas torres, um rio, e cheiro de pão quente.|0.9
+n|Aí, uma mensagem apareceu no céu.|0.8
+s|Novo jogador conectado.|4.0
