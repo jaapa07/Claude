@@ -198,7 +198,7 @@ narradora|E o Fedorão foi ficando pequeno, bem pequeno. No fim, ele coube dentr
 fedorao|Eu posso morar no *laboratório*?
 narradora|Hoje, ele acende a escola inteira. De graça. E quem limpa os banheiros é o Doutor _Cifrão_.
 narradora|O Beto ganhou uma medalha. E um convite para estudar onde os *gênios* estudam.
-beto|Eu só vou se a minha amiga Duda for *junto*.
+beto|Sem a minha amiga Duda, eu não vou para lugar *nenhum*.
 duda|Gente, olha só! O meu nariz *desentupiu*!|1.2
 duda|Nossa! Beto… era isso o tempo _todo_?
 beto|O ano *inteiro*.|.5

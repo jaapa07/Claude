@@ -369,15 +369,15 @@
   },
   {
    "voice": "beto",
-   "text": "Eu só vou se a minha amiga Duda for junto.",
+   "text": "Sem a minha amiga Duda, eu não vou para lugar nenhum.",
    "key": {
-    "junto": "yellow"
+    "nenhum": "yellow"
    },
    "must": [
-    "amiga",
-    "junto"
+    "lugar",
+    "nenhum"
    ],
-   "say": "Eu só vou se a minha amiga Duda for junto."
+   "say": "Sem a minha amiga Duda, eu não vou para lugar nenhum."
   },
   {
    "voice": "duda",
