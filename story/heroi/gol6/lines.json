@@ -350,7 +350,7 @@
   },
   {
    "voice": "narradora",
-   "text": "O Grilo voltou para casa. De ônibus. E de muleta.",
+   "text": "E o Grilo voltou para casa. De ônibus. E de muleta.",
    "key": {
     "muleta": "red"
    },
@@ -358,7 +358,7 @@
     "ônibus",
     "muleta"
    ],
-   "say": "O Grilo voltou para casa. De ônibus. E de muleta.",
+   "say": "E o Grilo voltou para casa. De ônibus. E de muleta.",
    "pause": 1.1
   }
  ]

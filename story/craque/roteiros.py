@@ -171,7 +171,7 @@ narradora|O boneco dele entrou em promoção. Leve três e pague _um_.|.6
 manuela|Eu trouxe a sua mochila. Ela está maior do que *você*.
 grilo|Ela sempre _foi_.|.9
 narradora|E a semana que vem, finalmente, *chegou*.|.7
-narradora|O Grilo voltou para casa. De ônibus. E de _muleta_.|1.1'''
+narradora|E o Grilo voltou para casa. De ônibus. E de _muleta_.|1.1'''
 E[7]='''
 narradora|Só uma pessoa esperava por ele na rodoviária. A *cabra*.|.7
 narradora|Ela lembrava dele. Fez carinho. E comeu a _muleta_.
