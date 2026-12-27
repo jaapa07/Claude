@@ -6,7 +6,7 @@ const TAU = Math.PI * 2;
 export const VM = '#e2333f', VD = '#1f9d5a', OU = '#ffd23f';
 const all = (c, f) => { c.fillStyle = f; c.fillRect(-1200, -1200, 3500, 4400); };
 const G = (c, y0, y1, ...s) => { const g = c.createLinearGradient(0, y0, 0, y1); s.forEach(([p, col]) => g.addColorStop(p, col)); return g; };
-const fio = (c, pts, lw, col, ol = 12) => { for (const [w, k] of [[lw + ol, OL], [lw, col]]) { if (!w || (ol === 0 && k === OL)) continue; c.strokeStyle = k; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); } };
+const fio = (c, pts, lw, col, ol = 12) => { for (const [w, k] of ol ? [[lw + ol, OL], [lw, col]] : [[lw, col]]) { if (!w) continue; c.strokeStyle = k; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); } };
 const nz = (c, r, col, k = 1) => { blob(c, 0, r * 0.4, r * 0.15 * k, r * 0.12 * k, col, 5); c.fillStyle = 'rgba(255,255,255,0.55)'; c.beginPath(); c.arc(-r * 0.05 * k, r * 0.36, r * 0.035 * k, 0, TAU); c.fill(); };
 export const gorro = (c, r, t = 0) => { const b = Math.sin(t * 5) * r * 0.08; c.beginPath(); c.moveTo(-r * 1.05, -r * 0.5); c.quadraticCurveTo(-r * 0.8, -r * 1.75, r * 0.25, -r * 1.7); c.quadraticCurveTo(r * 1.0, -r * 1.6, r * 1.35, -r * 0.75 + b); c.quadraticCurveTo(r * 1.0, -r * 1.05, r * 0.95, -r * 0.5); c.closePath(); c.lineWidth = 7; c.strokeStyle = OL; c.stroke(); c.fillStyle = VM; c.fill(); rrect(c, -r * 1.16, -r * 0.68, r * 2.32, r * 0.34, r * 0.17, '#fff', 7); blob(c, r * 1.36, -r * 0.66 + b, r * 0.22, r * 0.22, '#fff', 7); };
 // ---------------- rosto dos monstros ----------------
