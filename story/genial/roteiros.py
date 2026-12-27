@@ -187,19 +187,19 @@ duda|Você deixou o Beto levar a *culpa*? O ano inteiro?
 valtinho|Eu fiquei com medo de vocês rirem de _mim_.
 norma|Já que hoje é o dia da verdade… aquele barulho do giz nunca foi o *giz*.
 diretor|E a sirene do recreio… sou *eu*.|.5
-pacoca|A minha roda range. Mas nem sempre é a *roda*.
+pacoca|A minha roda faz barulho. Mas nem todo barulho é da *roda*.
 narradora|Um por um, todo mundo levantou a *mão*. Quatrocentas crianças. Nove professores. E um hamster.
 beto|Espera! Ele é feito de vergonha! Se ninguém tiver vergonha… a conta *fecha*!
 duda|Escola! Todo mundo junto! Quando chegar no *três*!
 norma|Um. Dois. *Três*!|3.4
 fedorao|Não! Por que é que vocês estão… _rindo_?
 narradora|Estavam rindo, sim. Mas, dessa vez, ninguém ria do Beto. Todo mundo ria *com* ele.
-narradora|E o Fedorão foi ficando pequeno. Pequeno. Até caber num *pote*.
+narradora|E o Fedorão foi ficando pequeno, bem pequeno. No fim, ele coube dentro de um *pote*.
 fedorao|Eu posso morar no *laboratório*?
-narradora|Hoje, ele acende a escola inteira. De graça. E o Doutor Cifrão limpa os _banheiros_.
+narradora|Hoje, ele acende a escola inteira. De graça. E quem limpa os banheiros é o Doutor _Cifrão_.
 narradora|O Beto ganhou uma medalha. E um convite para estudar onde os *gênios* estudam.
-beto|Eu só vou se a Duda for *junto*.
-duda|Olha! O meu nariz… *desentupiu*!|1.2
+beto|Eu só vou se a minha amiga Duda for *junto*.
+duda|Gente, olha só! O meu nariz *desentupiu*!|1.2
 duda|Nossa! Beto… era isso o tempo _todo_?
 beto|O ano *inteiro*.|.5
 duda|Eu sento do seu lado mesmo *assim*.|.7

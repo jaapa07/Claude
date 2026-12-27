@@ -236,15 +236,15 @@
   },
   {
    "voice": "pacoca",
-   "text": "A minha roda range. Mas nem sempre é a roda.",
+   "text": "A minha roda faz barulho. Mas nem todo barulho é da roda.",
    "key": {
     "roda": "yellow"
    },
    "must": [
-    "range",
-    "sempre"
+    "barulho",
+    "barulho"
    ],
-   "say": "A minha roda range. Mas nem sempre é a roda."
+   "say": "A minha roda faz barulho. Mas nem todo barulho é da roda."
   },
   {
    "voice": "narradora",
@@ -321,7 +321,7 @@
   },
   {
    "voice": "narradora",
-   "text": "E o Fedorão foi ficando pequeno. Pequeno. Até caber num pote.",
+   "text": "E o Fedorão foi ficando pequeno, bem pequeno. No fim, ele coube dentro de um pote.",
    "key": {
     "pote": "yellow"
    },
@@ -329,7 +329,7 @@
     "pequeno",
     "pequeno"
    ],
-   "say": "E o Fedorão foi ficando pequeno. Pequeno. Até caber num pote."
+   "say": "E o Fedorão foi ficando pequeno, bem pequeno. No fim, ele coube dentro de um pote."
   },
   {
    "voice": "fedorao",
@@ -345,15 +345,15 @@
   },
   {
    "voice": "narradora",
-   "text": "Hoje, ele acende a escola inteira. De graça. E o Doutor Cifrão limpa os banheiros.",
+   "text": "Hoje, ele acende a escola inteira. De graça. E quem limpa os banheiros é o Doutor Cifrão.",
    "key": {
-    "banheiros": "red"
+    "Cifrão": "red"
    },
    "must": [
     "inteira",
     "banheiros"
    ],
-   "say": "Hoje, ele acende a escola inteira. De graça. E o Doutor Cifrão limpa os banheiros."
+   "say": "Hoje, ele acende a escola inteira. De graça. E quem limpa os banheiros é o Doutor Cifrão."
   },
   {
    "voice": "narradora",
@@ -369,19 +369,19 @@
   },
   {
    "voice": "beto",
-   "text": "Eu só vou se a Duda for junto.",
+   "text": "Eu só vou se a minha amiga Duda for junto.",
    "key": {
     "junto": "yellow"
    },
    "must": [
-    "duda",
+    "amiga",
     "junto"
    ],
-   "say": "Eu só vou se a Duda for junto."
+   "say": "Eu só vou se a minha amiga Duda for junto."
   },
   {
    "voice": "duda",
-   "text": "Olha! O meu nariz… desentupiu!",
+   "text": "Gente, olha só! O meu nariz desentupiu!",
    "key": {
     "desentupiu": "yellow"
    },
@@ -389,7 +389,7 @@
     "nariz",
     "desentupiu"
    ],
-   "say": "Olha! O meu nariz... desentupiu!",
+   "say": "Gente, olha só! O meu nariz desentupiu!",
    "pause": 1.2
   },
   {
