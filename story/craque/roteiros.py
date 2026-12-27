@@ -176,7 +176,7 @@ E[7]='''
 narradora|Só uma pessoa esperava por ele na rodoviária. A *cabra*.|.7
 narradora|Ela lembrava dele. Fez carinho. E comeu a _muleta_.
 grilo|Ei! Eu estava usando *isso*!
-narradora|Os dias passaram. E o Grilo não saía do _quarto_.
+narradora|Os dias passaram. E nada do menino sair do _quarto_.
 manuela|Eu trouxe comida, um gibi e uma *fofoca*.
 grilo|Eu não quero _nada_.
 manuela|Nem a fofoca? Então, o caso é _grave_.|.7
@@ -272,8 +272,8 @@ narradora|O estádio ficou em silêncio. Ninguém deu nem um *passo*.
 jorjao|Grilo… vai para o *gol*.|1.1
 narradora|Era a mesma frase de sempre. Só que, agora, era um *pedido*.|.6
 grilo|Pode deixar. Esse lugar eu *conheço*.|.6
-narradora|Ele calçou as luvas velhas. E, na arquibancada, o pai dele *levantou*.|1.0
-brutamonte|Um goleiro desse tamanho? Eu acerto de olho _fechado_!
+narradora|Ele calçou as luvas do pai. E, na arquibancada, o pai dele *levantou*.|1.0
+brutamonte|Um goleiro desse tamanho? Eu acerto até *dormindo*!
 pai|Não olha para a bola, filho. Olha para o _medo_.
 narradora|O Grilo olhou. E, lá no fundo do gigante, tinha um menino. Com medo de _errar_.|.9
 grilo|Você também não pode errar *nunca*, não é?|.7
@@ -289,7 +289,7 @@ brutamonte|Ei, inseto. Você me ensina esse *pulo*?
 grilo|Ensino. Mas, primeiro, você *abaixa*.|.6
 narradora|Ele foi eleito o melhor do mundo. Subiu no palco. E sumiu atrás da *taça*.|.8
 grilo|Essa taça não é minha. Pai… vem *cá*.|1.0
-narradora|E, vinte anos depois, o estádio inteiro aplaudiu o *goleiro*.|1.4
+narradora|E, vinte anos depois, o estádio inteiro aplaudiu aquele *goleiro*.|1.4
 narradora|Aí, a cabra comeu a _taça_.|.9
 narradora|Meses depois, no campinho, uma menina bem pequena ficou por _último_.
 grilo|Ei! Em que posição você quer *jogar*?|.8

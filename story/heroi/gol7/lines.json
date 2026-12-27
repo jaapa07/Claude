@@ -72,7 +72,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Os dias passaram. E o Grilo não saía do quarto.",
+   "text": "Os dias passaram. E nada do menino sair do quarto.",
    "key": {
     "quarto": "red"
    },
@@ -80,7 +80,7 @@
     "passaram",
     "quarto"
    ],
-   "say": "Os dias passaram. E o Grilo não saía do quarto."
+   "say": "Os dias passaram. E nada do menino sair do quarto."
   },
   {
    "voice": "manuela",

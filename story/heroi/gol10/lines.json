@@ -246,7 +246,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Ele calçou as luvas velhas. E, na arquibancada, o pai dele levantou.",
+   "text": "Ele calçou as luvas do pai. E, na arquibancada, o pai dele levantou.",
    "key": {
     "levantou": "yellow"
    },
@@ -254,20 +254,20 @@
     "arquibancada",
     "levantou"
    ],
-   "say": "Ele calçou as luvas velhas. E, na arquibancada, o pai dele levantou.",
+   "say": "Ele calçou as luvas do pai. E, na arquibancada, o pai dele levantou.",
    "pause": 1.0
   },
   {
    "voice": "brutamonte",
-   "text": "Um goleiro desse tamanho? Eu acerto de olho fechado!",
+   "text": "Um goleiro desse tamanho? Eu acerto até dormindo!",
    "key": {
-    "fechado": "red"
+    "dormindo": "yellow"
    },
    "must": [
     "tamanho",
-    "fechado"
+    "dormindo"
    ],
-   "say": "Um goleiro desse tamanho? Eu acerto de olho fechado!"
+   "say": "Um goleiro desse tamanho? Eu acerto até dormindo!"
   },
   {
    "voice": "pai",
@@ -464,7 +464,7 @@
   },
   {
    "voice": "narradora",
-   "text": "E, vinte anos depois, o estádio inteiro aplaudiu o goleiro.",
+   "text": "E, vinte anos depois, o estádio inteiro aplaudiu aquele goleiro.",
    "key": {
     "goleiro": "yellow"
    },
@@ -472,7 +472,7 @@
     "aplaudiu",
     "goleiro"
    ],
-   "say": "E, vinte anos depois, o estádio inteiro aplaudiu o goleiro.",
+   "say": "E, vinte anos depois, o estádio inteiro aplaudiu aquele goleiro.",
    "pause": 1.4
   },
   {
