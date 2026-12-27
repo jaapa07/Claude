@@ -1,0 +1,528 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "murilo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.06,
+   "ex": 0.75
+  },
+  "professor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  },
+  "apagador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Apagador estava no chão. Pequeno. Tremendo. E o cofre só precisava do casaco.",
+   "key": {
+    "casaco": "yellow"
+   },
+   "must": [
+    "tremendo",
+    "precisava"
+   ],
+   "say": "O Apagador estava no chão. Pequeno. Tremendo. E o cofre só precisava do casaco."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Encaixa, Davi! Você vai ser rei!",
+   "key": {
+    "rei": "yellow"
+   },
+   "must": [
+    "encaixa",
+    "você"
+   ],
+   "say": "Encaixa, Davi! Você vai ser rei!"
+  },
+  {
+   "voice": "murilo",
+   "text": "Vai logo! Ele quase apagou todo mundo!",
+   "key": {
+    "mundo": "red"
+   },
+   "must": [
+    "apagou",
+    "mundo"
+   ],
+   "say": "Vai logo! Ele quase apagou todo mundo!"
+  },
+  {
+   "voice": "davi",
+   "text": "Por que é que você apaga as pessoas?",
+   "key": {
+    "pessoas": "yellow"
+   },
+   "must": [
+    "apaga",
+    "pessoas"
+   ],
+   "say": "Por que é que você apaga as pessoas?"
+  },
+  {
+   "voice": "apagador",
+   "text": "Porque ninguém lembra de mim.",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "lembra"
+   ],
+   "say": "Porque ninguém lembra de mim.",
+   "pause": 0.8
+  },
+  {
+   "voice": "apagador",
+   "text": "Eu já fui a lembrança de alguém. Hoje, eu não sei nem o meu nome.",
+   "key": {
+    "nome": "red"
+   },
+   "must": [
+    "lembrança",
+    "alguém"
+   ],
+   "say": "Eu já fui a lembrança de alguém. Hoje, eu não sei nem o meu nome.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "O Davi olhou para o cofre. Olhou para o casaco. E lembrou de uma voz.",
+   "key": {
+    "voz": "yellow"
+   },
+   "must": [
+    "casaco",
+    "lembrou"
+   ],
+   "say": "O Davi olhou para o cofre. Olhou para o casaco. E lembrou de uma voz."
+  },
+  {
+   "voice": "vo",
+   "text": "Leva o casaco.",
+   "key": {
+    "casaco": "yellow"
+   },
+   "must": [
+    "leva",
+    "casaco"
+   ],
+   "say": "Leva o casaco.",
+   "pause": 1.1
+  },
+  {
+   "voice": "davi",
+   "text": "Toma. Pode ficar com ele.",
+   "key": {
+    "ele": "yellow"
+   },
+   "must": [
+    "pode",
+    "ficar"
+   ],
+   "say": "Toma. Pode ficar com ele.",
+   "pause": 1.4
+  },
+  {
+   "voice": "murilo",
+   "text": "Você ficou maluco?",
+   "key": {
+    "maluco": "red"
+   },
+   "must": [
+    "ficou",
+    "maluco"
+   ],
+   "say": "Você ficou maluco?"
+  },
+  {
+   "voice": "apagador",
+   "text": "Uma das mangas é torta.",
+   "key": {
+    "torta": "yellow"
+   },
+   "must": [
+    "mangas",
+    "torta"
+   ],
+   "say": "Uma das mangas é torta."
+  },
+  {
+   "voice": "davi",
+   "text": "Essa fui eu que fiz.",
+   "key": {
+    "fiz": "yellow"
+   },
+   "must": [
+    "essa"
+   ],
+   "say": "Essa fui eu que fiz.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "O Apagador vestiu o casaco. E, pela primeira vez em cem anos, ficou quentinho.",
+   "key": {
+    "quentinho": "yellow"
+   },
+   "must": [
+    "primeira",
+    "quentinho"
+   ],
+   "say": "O Apagador vestiu o casaco. E, pela primeira vez em cem anos, ficou quentinho.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O giz foi caindo. E, lá dentro, tinha só uma lembrança pequenininha.",
+   "key": {
+    "pequenininha": "yellow"
+   },
+   "must": [
+    "lembrança",
+    "pequenininha"
+   ],
+   "say": "O giz foi caindo. E, lá dentro, tinha só uma lembrança pequenininha."
+  },
+  {
+   "voice": "davi",
+   "text": "Você vai se chamar Fubá.",
+   "key": {
+    "Fubá": "yellow"
+   },
+   "must": [
+    "chamar",
+    "fubá"
+   ],
+   "say": "Você vai se chamar Fubá.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, sem ninguém encostar nele… o cofre abriu.",
+   "key": {
+    "abriu": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "encostar"
+   ],
+   "say": "Aí, sem ninguém encostar nele... o cofre abriu.",
+   "pause": 2.2
+  },
+  {
+   "voice": "genoveva",
+   "text": "Nunca foi sobre juntar os cinco artefatos. Era sobre dar o último.",
+   "key": {
+    "último": "yellow"
+   },
+   "must": [
+    "artefatos",
+    "último"
+   ],
+   "say": "Nunca foi sobre juntar os cinco artefatos. Era sobre dar o último.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Dentro do cofre não tinha ouro. Tinha uma cozinha, um rádio e cheiro de café.",
+   "key": {
+    "café": "yellow"
+   },
+   "must": [
+    "cozinha",
+    "cheiro"
+   ],
+   "say": "Dentro do cofre não tinha ouro. Tinha uma cozinha, um rádio e cheiro de café.",
+   "pause": 0.8
+  },
+  {
+   "voice": "vo",
+   "text": "Você está magrinho.",
+   "key": {
+    "magrinho": "yellow"
+   },
+   "must": [
+    "está",
+    "magrinho"
+   ],
+   "say": "Você está magrinho.",
+   "pause": 1.3
+  },
+  {
+   "voice": "davi",
+   "text": "Vovó! É a senhora!",
+   "key": {
+    "senhora": "yellow"
+   },
+   "must": [
+    "vovó",
+    "senhora"
+   ],
+   "say": "Vovó! É a senhora!",
+   "pause": 0.9
+  },
+  {
+   "voice": "davi",
+   "text": "Eu tirei o bracelete. Eu esqueci a senhora.",
+   "key": {
+    "esqueci": "red"
+   },
+   "must": [
+    "bracelete",
+    "senhora"
+   ],
+   "say": "Eu tirei o bracelete. Eu esqueci a senhora."
+  },
+  {
+   "voice": "vo",
+   "text": "E depois voltou. É só isso que importa.",
+   "key": {
+    "importa": "yellow"
+   },
+   "must": [
+    "voltou",
+    "importa"
+   ],
+   "say": "E depois voltou. É só isso que importa.",
+   "pause": 0.8
+  },
+  {
+   "voice": "vo",
+   "text": "Eu não deixei uma galinha feia para você. Eu deixei coragem.",
+   "key": {
+    "coragem": "yellow"
+   },
+   "must": [
+    "galinha",
+    "coragem"
+   ],
+   "say": "Eu não deixei uma galinha feia para você. Eu deixei coragem.",
+   "pause": 0.8
+  },
+  {
+   "voice": "vo",
+   "text": "Quem aguenta que riam de uma galinha… aguenta ser rei.",
+   "key": {
+    "rei": "yellow"
+   },
+   "must": [
+    "aguenta",
+    "galinha",
+    "aguenta"
+   ],
+   "say": "Quem aguenta que riam de uma galinha... aguenta ser rei.",
+   "pause": 1.0
+  },
+  {
+   "voice": "davi",
+   "text": "Eu posso ficar mais um pouquinho?",
+   "key": {
+    "pouquinho": "yellow"
+   },
+   "must": [
+    "ficar",
+    "pouquinho"
+   ],
+   "say": "Eu posso ficar mais um pouquinho?"
+  },
+  {
+   "voice": "vo",
+   "text": "Para o café, pode. Para sempre, não.",
+   "key": {
+    "não": "red"
+   },
+   "must": [
+    "para",
+    "para",
+    "sempre"
+   ],
+   "say": "Para o café, pode. Para sempre, não.",
+   "pause": 1.2
+  },
+  {
+   "voice": "genoveva",
+   "text": "Eu não estou chorando. Eu só encolhi na lavagem.",
+   "key": {
+    "encolhi": "yellow"
+   },
+   "must": [
+    "chorando",
+    "lavagem"
+   ],
+   "say": "Eu não estou chorando. Eu só encolhi na lavagem.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E ela colocou a coroa nele. Era de crochê. Rosa. Com pompom.",
+   "key": {
+    "pompom": "yellow"
+   },
+   "must": [
+    "colocou",
+    "pompom"
+   ],
+   "say": "E ela colocou a coroa nele. Era de crochê. Rosa. Com pompom.",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "As fotos voltaram. Os nomes voltaram. E os velhinhos da janela… ganharam visita.",
+   "key": {
+    "visita": "yellow"
+   },
+   "must": [
+    "velhinhos",
+    "ganharam"
+   ],
+   "say": "As fotos voltaram. Os nomes voltaram. E os velhinhos da janela... ganharam visita.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E o rei Davi fez só uma lei.",
+   "key": {
+    "lei": "yellow"
+   },
+   "must": [
+    "davi"
+   ],
+   "say": "E o rei Davi fez só uma lei."
+  },
+  {
+   "voice": "davi",
+   "text": "Todo mundo tem que ligar para a avó!",
+   "key": {
+    "avó": "yellow"
+   },
+   "must": [
+    "mundo",
+    "ligar"
+   ],
+   "say": "Todo mundo tem que ligar para a avó!",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Na segunda-feira, ele foi para a escola. De coroa e de bracelete.",
+   "key": {
+    "bracelete": "yellow"
+   },
+   "must": [
+    "segunda",
+    "bracelete"
+   ],
+   "say": "Na segunda-feira, ele foi para a escola. De coroa e de bracelete.",
+   "pause": 0.6
+  },
+  {
+   "voice": "professor",
+   "text": "Davi, essa coroa fez a matrícula?",
+   "key": {
+    "matrícula": "yellow"
+   },
+   "must": [
+    "coroa",
+    "matrícula"
+   ],
+   "say": "Davi, essa coroa fez a matrícula?"
+  },
+  {
+   "voice": "murilo",
+   "text": "Essa galinha é ridícula.",
+   "key": {
+    "ridícula": "red"
+   },
+   "must": [
+    "galinha",
+    "ridícula"
+   ],
+   "say": "Essa galinha é ridícula.",
+   "pause": 0.8
+  },
+  {
+   "voice": "murilo",
+   "text": "Faz uma para mim?",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "para"
+   ],
+   "say": "Faz uma para mim?",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na hora de sair, um vento frio bateu na janela.",
+   "key": {
+    "janela": "yellow"
+   },
+   "must": [
+    "bateu",
+    "janela"
+   ],
+   "say": "E, na hora de sair, um vento frio bateu na janela.",
+   "pause": 0.6
+  },
+  {
+   "voice": "vo",
+   "text": "Davi… leva o casaco.",
+   "key": {
+    "casaco": "yellow"
+   },
+   "must": [
+    "leva",
+    "casaco"
+   ],
+   "say": "Davi... leva o casaco.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Na cadeira vazia, tinha um casaco azul. Com as duas mangas.",
+   "key": {
+    "mangas": "yellow"
+   },
+   "must": [
+    "cadeira",
+    "mangas"
+   ],
+   "say": "Na cadeira vazia, tinha um casaco azul. Com as duas mangas.",
+   "pause": 1.4
+  }
+ ]
+}

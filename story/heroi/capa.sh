@@ -1,5 +1,5 @@
 # capa.sh pasta_da_serie prefixo N : abertura de 3 s (capa animada) + episódio -> heroi/<prefixo>N/<série>_ep0N.mp4
-set -eo pipefail; cd "$(dirname "$0")/.."; s=$1; e=$2$3; n=$3; D=heroi/$e; C=$D/capa; F=$D/${s}_ep0$n.mp4; mkdir -p $C
+set -eo pipefail; cd "$(dirname "$0")/.."; s=$1; e=$2$3; n=$3; D=heroi/$e; C=$D/capa; F=$D/${s}_ep$(printf %02d $n).mp4; mkdir -p $C
 { sed '/<script src="timing.js">/d;/<script type="module">/,$d;s#\.\./\.\./engine#../../../engine#g' $D/film.html; echo "<script type=\"module\">import { capa } from '../../../$s/capa.js'; capa($n);</script></body></html>"; } > $C/film.html
 if [ "$SO_CAPA" = 1 ]; then rm -rf $C/st; node engine/render.js $C/film.html $C/st --at ${T:-0,1.3,2.6} | tail -1; exit; fi
 if [ ! -f $C/capa.mp4 ] || [ ! -f $C/mix.wav ] || [ $s/capa.js -nt $C/capa.mp4 ]; then rm -rf $C/frames

@@ -1,0 +1,359 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "apagador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  },
+  "alan": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O nome dele era Alan. Cabelo perfeito, tênis caro e convite para todo mundo.",
+   "key": {
+    "mundo": "yellow"
+   },
+   "must": [
+    "perfeito",
+    "convite"
+   ],
+   "say": "O nome dele era Alan. Cabelo perfeito, tênis caro e convite para todo mundo."
+  },
+  {
+   "voice": "alan",
+   "text": "Sábado tem festa na minha casa. E você vai ser o rei da festa.",
+   "key": {
+    "rei": "yellow"
+   },
+   "must": [
+    "sábado",
+    "festa",
+    "festa"
+   ],
+   "say": "Sábado tem festa na minha casa. E você vai ser o rei da festa."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu? O rei da festa?",
+   "key": {
+    "festa": "yellow"
+   },
+   "must": [
+    "festa"
+   ],
+   "say": "Eu? O rei da festa?"
+  },
+  {
+   "voice": "alan",
+   "text": "Claro. Só não leva essa galinha. Vão rir de você.",
+   "key": {
+    "rir": "red"
+   },
+   "must": [
+    "claro",
+    "galinha"
+   ],
+   "say": "Claro. Só não leva essa galinha. Vão rir de você."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Eu não fui com a cara dele.",
+   "key": {
+    "dele": "yellow"
+   },
+   "must": [
+    "cara",
+    "dele"
+   ],
+   "say": "Eu não fui com a cara dele."
+  },
+  {
+   "voice": "davi",
+   "text": "Você não vai com a cara de ninguém.",
+   "key": {
+    "ninguém": "yellow"
+   },
+   "must": [
+    "cara",
+    "ninguém"
+   ],
+   "say": "Você não vai com a cara de ninguém."
+  },
+  {
+   "voice": "marina",
+   "text": "Davi, olha para o chão! Ele não tem sombra!",
+   "key": {
+    "sombra": "red"
+   },
+   "must": [
+    "chão",
+    "sombra"
+   ],
+   "say": "Davi, olha para o chão! Ele não tem sombra!"
+  },
+  {
+   "voice": "davi",
+   "text": "Eu já salvei um reino inteiro! E ainda me chamam de galinheiro!",
+   "key": {
+    "galinheiro": "red"
+   },
+   "must": [
+    "inteiro",
+    "galinheiro"
+   ],
+   "say": "Eu já salvei um reino inteiro! E ainda me chamam de galinheiro!"
+  },
+  {
+   "voice": "narradora",
+   "text": "No sábado, ele ficou uma hora na frente do espelho.",
+   "key": {
+    "espelho": "yellow"
+   },
+   "must": [
+    "frente",
+    "espelho"
+   ],
+   "say": "No sábado, ele ficou uma hora na frente do espelho."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Você prometeu, menino.",
+   "key": {
+    "menino": "yellow"
+   },
+   "must": [
+    "prometeu",
+    "menino"
+   ],
+   "say": "Você prometeu, menino."
+  },
+  {
+   "voice": "davi",
+   "text": "É só uma noite. Ela nem vai saber.",
+   "key": {
+    "saber": "red"
+   },
+   "must": [
+    "noite",
+    "saber"
+   ],
+   "say": "É só uma noite. Ela nem vai saber.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Davi tirou o bracelete.",
+   "key": {
+    "bracelete": "red"
+   },
+   "must": [
+    "tirou",
+    "bracelete"
+   ],
+   "say": "E o Davi tirou o bracelete.",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A galinha parou de sorrir. Virou só lã.",
+   "key": {
+    "lã": "yellow"
+   },
+   "must": [
+    "galinha",
+    "sorrir"
+   ],
+   "say": "A galinha parou de sorrir. Virou só lã.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "A festa era incrível. Todo mundo dançou com ele. E ninguém riu.",
+   "key": {
+    "riu": "yellow"
+   },
+   "must": [
+    "incrível",
+    "ninguém"
+   ],
+   "say": "A festa era incrível. Todo mundo dançou com ele. E ninguém riu."
+  },
+  {
+   "voice": "davi",
+   "text": "Hoje é o melhor dia da minha vida!",
+   "key": {
+    "vida": "yellow"
+   },
+   "must": [
+    "melhor",
+    "minha"
+   ],
+   "say": "Hoje é o melhor dia da minha vida!"
+  },
+  {
+   "voice": "alan",
+   "text": "Viu só? Você não precisa dessas coisas velhas.",
+   "key": {
+    "velhas": "red"
+   },
+   "must": [
+    "precisa",
+    "velhas"
+   ],
+   "say": "Viu só? Você não precisa dessas coisas velhas."
+  },
+  {
+   "voice": "marina",
+   "text": "Davi! Cadê o bracelete da sua avó?",
+   "key": {
+    "avó": "yellow"
+   },
+   "must": [
+    "cadê",
+    "bracelete"
+   ],
+   "say": "Davi! Cadê o bracelete da sua avó?"
+  },
+  {
+   "voice": "davi",
+   "text": "Que avó?",
+   "key": {
+    "avó": "red"
+   },
+   "must": [],
+   "say": "Que avó?",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A música parou. E o Alan sorriu.",
+   "key": {
+    "sorriu": "red"
+   },
+   "must": [
+    "música",
+    "sorriu"
+   ],
+   "say": "A música parou. E o Alan sorriu."
+  },
+  {
+   "voice": "alan",
+   "text": "Pronto. Só faltava você esquecer.",
+   "key": {
+    "esquecer": "red"
+   },
+   "must": [
+    "faltava",
+    "esquecer"
+   ],
+   "say": "Pronto. Só faltava você esquecer.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "O cabelo perfeito caiu. O rosto perfeito caiu. E sobrou só giz.",
+   "key": {
+    "giz": "red"
+   },
+   "must": [
+    "perfeito",
+    "perfeito"
+   ],
+   "say": "O cabelo perfeito caiu. O rosto perfeito caiu. E sobrou só giz."
+  },
+  {
+   "voice": "apagador",
+   "text": "Obrigado pela festa.",
+   "key": {
+    "festa": "red"
+   },
+   "must": [
+    "obrigado",
+    "festa"
+   ],
+   "say": "Obrigado pela festa.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele roubou o chinelo. Os óculos. A dentadura. E a colher.",
+   "key": {
+    "colher": "yellow"
+   },
+   "must": [
+    "chinelo",
+    "dentadura"
+   ],
+   "say": "Ele roubou o chinelo. Os óculos. A dentadura. E a colher."
+  },
+  {
+   "voice": "marina",
+   "text": "Davi, foge! O que você está fazendo aí parado?",
+   "key": {
+    "parado": "red"
+   },
+   "must": [
+    "fazendo",
+    "parado"
+   ],
+   "say": "Davi, foge! O que você está fazendo aí parado?"
+  },
+  {
+   "voice": "davi",
+   "text": "Desculpa… quem é você?",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "você"
+   ],
+   "say": "Desculpa... quem é você?",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E, em cima da cama, no escuro, ficou uma galinha de crochê. Sozinha.",
+   "key": {
+    "Sozinha": "red"
+   },
+   "must": [
+    "galinha",
+    "sozinha"
+   ],
+   "say": "E, em cima da cama, no escuro, ficou uma galinha de crochê. Sozinha.",
+   "pause": 1.0
+  }
+ ]
+}

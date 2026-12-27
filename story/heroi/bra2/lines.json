@@ -1,0 +1,374 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "apagador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Davi levou a galinha para o banheiro. Era uma conversa particular.",
+   "key": {
+    "particular": "yellow"
+   },
+   "must": [
+    "conversa",
+    "particular"
+   ],
+   "say": "O Davi levou a galinha para o banheiro. Era uma conversa particular."
+  },
+  {
+   "voice": "davi",
+   "text": "Você está viva?",
+   "key": {
+    "viva": "red"
+   },
+   "must": [
+    "está",
+    "viva"
+   ],
+   "say": "Você está viva?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Eu sou a Genoveva. Conselheira real. E esse banheiro está um nojo.",
+   "key": {
+    "nojo": "red"
+   },
+   "must": [
+    "conselheira",
+    "banheiro"
+   ],
+   "say": "Eu sou a Genoveva. Conselheira real. E esse banheiro está um nojo."
+  },
+  {
+   "voice": "davi",
+   "text": "A minha avó não era rainha. Ela vendia pamonha!",
+   "key": {
+    "pamonha": "yellow"
+   },
+   "must": [
+    "vendia",
+    "pamonha"
+   ],
+   "say": "A minha avó não era rainha. Ela vendia pamonha!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Rainha também paga boleto, querido.",
+   "key": {
+    "boleto": "yellow"
+   },
+   "must": [
+    "boleto",
+    "querido"
+   ],
+   "say": "Rainha também paga boleto, querido."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Vai até o guarda-roupa dela. E empurra os casacos.",
+   "key": {
+    "casacos": "yellow"
+   },
+   "must": [
+    "empurra",
+    "casacos"
+   ],
+   "say": "Vai até o guarda-roupa dela. E empurra os casacos."
+  },
+  {
+   "voice": "narradora",
+   "text": "Atrás dos casacos tinha mais casacos. E mais casacos. E, no fim… uma porta.",
+   "key": {
+    "porta": "yellow"
+   },
+   "must": [
+    "casacos",
+    "casacos",
+    "casacos"
+   ],
+   "say": "Atrás dos casacos tinha mais casacos. E mais casacos. E, no fim... uma porta.",
+   "pause": 0.9
+  },
+  {
+   "voice": "davi",
+   "text": "Que lugar é este?",
+   "key": {
+    "este": "yellow"
+   },
+   "must": [
+    "lugar",
+    "este"
+   ],
+   "say": "Que lugar é este?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "O Reino da Vovó. Aqui, as montanhas são de lã. E ninguém passa fome.",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "montanhas",
+    "ninguém"
+   ],
+   "say": "O Reino da Vovó. Aqui, as montanhas são de lã. E ninguém passa fome."
+  },
+  {
+   "voice": "narradora",
+   "text": "Os rios eram de café com leite. E o mosquito era de crochê. Mas picava.",
+   "key": {
+    "picava": "red"
+   },
+   "must": [
+    "mosquito",
+    "picava"
+   ],
+   "say": "Os rios eram de café com leite. E o mosquito era de crochê. Mas picava."
+  },
+  {
+   "voice": "narradora",
+   "text": "No alto do castelo, tinha um cofre do tamanho de uma casa.",
+   "key": {
+    "casa": "yellow"
+   },
+   "must": [
+    "castelo",
+    "tamanho"
+   ],
+   "say": "No alto do castelo, tinha um cofre do tamanho de uma casa."
+  },
+  {
+   "voice": "davi",
+   "text": "O que é que tem lá dentro?",
+   "key": {
+    "dentro": "yellow"
+   },
+   "must": [
+    "dentro"
+   ],
+   "say": "O que é que tem lá dentro?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "O poder máximo. E a coroa do próximo rei.",
+   "key": {
+    "rei": "yellow"
+   },
+   "must": [
+    "máximo",
+    "próximo"
+   ],
+   "say": "O poder máximo. E a coroa do próximo rei."
+  },
+  {
+   "voice": "narradora",
+   "text": "O cofre tinha cinco buracos. Cada um com um formato.",
+   "key": {
+    "formato": "yellow"
+   },
+   "must": [
+    "buracos",
+    "formato"
+   ],
+   "say": "O cofre tinha cinco buracos. Cada um com um formato."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Um chinelo. Uns óculos. Uma dentadura. Uma colher de pau. E um casaco.",
+   "key": {
+    "casaco": "yellow"
+   },
+   "must": [
+    "chinelo",
+    "dentadura"
+   ],
+   "say": "Um chinelo. Uns óculos. Uma dentadura. Uma colher de pau. E um casaco."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu vou ter que salvar o reino com uma dentadura?",
+   "key": {
+    "dentadura": "red"
+   },
+   "must": [
+    "salvar",
+    "dentadura"
+   ],
+   "say": "Eu vou ter que salvar o reino com uma dentadura?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Com respeito, menino. Com respeito.",
+   "key": {
+    "respeito": "yellow"
+   },
+   "must": [
+    "respeito",
+    "respeito"
+   ],
+   "say": "Com respeito, menino. Com respeito."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, o céu ficou branco. E uma parte do reino… sumiu.",
+   "key": {
+    "sumiu": "red"
+   },
+   "must": [
+    "branco",
+    "sumiu"
+   ],
+   "say": "Aí, o céu ficou branco. E uma parte do reino... sumiu.",
+   "pause": 1.0
+  },
+  {
+   "voice": "davi",
+   "text": "O que foi isso?",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "isso"
+   ],
+   "say": "O que foi isso?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Foi o Apagador. Ele come lembrança. Quem ninguém lembra… desaparece.",
+   "key": {
+    "Apagador": "red",
+    "desaparece": "yellow"
+   },
+   "must": [
+    "lembrança",
+    "desaparece"
+   ],
+   "say": "Foi o Apagador. Ele come lembrança. Quem ninguém lembra... desaparece."
+  },
+  {
+   "voice": "apagador",
+   "text": "Um menino? A Carmem mandou um menino?",
+   "key": {
+    "menino": "red"
+   },
+   "must": [
+    "menino",
+    "mandou",
+    "menino"
+   ],
+   "say": "Um menino? A Carmem mandou um menino?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele era feito de pó de giz. E da tristeza de quem foi esquecido.",
+   "key": {
+    "esquecido": "red"
+   },
+   "must": [
+    "tristeza",
+    "esquecido"
+   ],
+   "say": "Ele era feito de pó de giz. E da tristeza de quem foi esquecido."
+  },
+  {
+   "voice": "apagador",
+   "text": "Eu vou apagar a sua avó. Pedacinho por pedacinho.",
+   "key": {
+    "pedacinho": "red"
+   },
+   "must": [
+    "pedacinho",
+    "pedacinho"
+   ],
+   "say": "Eu vou apagar a sua avó. Pedacinho por pedacinho."
+  },
+  {
+   "voice": "davi",
+   "text": "Ninguém apaga a minha avó!",
+   "key": {
+    "avó": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "minha"
+   ],
+   "say": "Ninguém apaga a minha avó!",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi uma frase linda. Pena que a voz dele desafinou.",
+   "key": {
+    "desafinou": "yellow"
+   },
+   "must": [
+    "linda",
+    "desafinou"
+   ],
+   "say": "Foi uma frase linda. Pena que a voz dele desafinou."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Corre, meu rei! Corre!",
+   "key": {
+    "Corre": "yellow"
+   },
+   "must": [
+    "corre",
+    "corre"
+   ],
+   "say": "Corre, meu rei! Corre!",
+   "pause": 0.8
+  },
+  {
+   "voice": "davi",
+   "text": "Por onde a gente começa?",
+   "key": {
+    "começa": "yellow"
+   },
+   "must": [
+    "gente",
+    "começa"
+   ],
+   "say": "Por onde a gente começa?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Pelo mais perigoso. O chinelo.",
+   "key": {
+    "chinelo": "red"
+   },
+   "must": [
+    "perigoso",
+    "chinelo"
+   ],
+   "say": "Pelo mais perigoso. O chinelo.",
+   "pause": 0.6
+  }
+ ]
+}

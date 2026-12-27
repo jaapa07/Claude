@@ -1,0 +1,384 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "professor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  },
+  "apagador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  },
+  "jacare": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.66,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O terceiro artefato estava no fundo de um copo. Um copo do tamanho de um lago.",
+   "key": {
+    "lago": "yellow"
+   },
+   "must": [
+    "terceiro",
+    "artefato"
+   ],
+   "say": "O terceiro artefato estava no fundo de um copo. Um copo do tamanho de um lago."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu não vou pôr a mão nessa dentadura!",
+   "key": {
+    "dentadura": "red"
+   },
+   "must": [
+    "nessa",
+    "dentadura"
+   ],
+   "say": "Eu não vou pôr a mão nessa dentadura!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "A sua avó punha na boca, querido.",
+   "key": {
+    "boca": "yellow"
+   },
+   "must": [
+    "punha",
+    "querido"
+   ],
+   "say": "A sua avó punha na boca, querido."
+  },
+  {
+   "voice": "marina",
+   "text": "Eu vim ajudar! Eu trouxe boia, lanterna e sanduíche!",
+   "key": {
+    "sanduíche": "yellow"
+   },
+   "must": [
+    "lanterna",
+    "sanduíche"
+   ],
+   "say": "Eu vim ajudar! Eu trouxe boia, lanterna e sanduíche!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A Marina descobriu tudo. Ela anota a vida dos outros num caderno.",
+   "key": {
+    "caderno": "yellow"
+   },
+   "must": [
+    "descobriu",
+    "caderno"
+   ],
+   "say": "A Marina descobriu tudo. Ela anota a vida dos outros num caderno."
+  },
+  {
+   "voice": "jacare",
+   "text": "Quem está fazendo barulho no meu lago?",
+   "key": {
+    "lago": "red"
+   },
+   "must": [
+    "fazendo",
+    "barulho"
+   ],
+   "say": "Quem está fazendo barulho no meu lago?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era um jacaré enorme. Feroz. E completamente banguela.",
+   "key": {
+    "banguela": "yellow"
+   },
+   "must": [
+    "completamente",
+    "banguela"
+   ],
+   "say": "Era um jacaré enorme. Feroz. E completamente banguela.",
+   "pause": 0.7
+  },
+  {
+   "voice": "jacare",
+   "text": "Eu vou morder vocês!",
+   "key": {
+    "morder": "red"
+   },
+   "must": [
+    "morder",
+    "vocês"
+   ],
+   "say": "Eu vou morder vocês!"
+  },
+  {
+   "voice": "marina",
+   "text": "Vai morder com que dente?",
+   "key": {
+    "dente": "yellow"
+   },
+   "must": [
+    "morder",
+    "dente"
+   ],
+   "say": "Vai morder com que dente?"
+  },
+  {
+   "voice": "jacare",
+   "text": "Nossa. Isso foi cruel.",
+   "key": {
+    "cruel": "red"
+   },
+   "must": [
+    "nossa",
+    "cruel"
+   ],
+   "say": "Nossa. Isso foi cruel."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele abocanhou o Davi mesmo assim. Foi molhado. Foi morno. Foi horrível.",
+   "key": {
+    "horrível": "red"
+   },
+   "must": [
+    "abocanhou",
+    "horrível"
+   ],
+   "say": "Ele abocanhou o Davi mesmo assim. Foi molhado. Foi morno. Foi horrível.",
+   "pause": 1.2
+  },
+  {
+   "voice": "davi",
+   "text": "Socorro! Isso é só gengiva!",
+   "key": {
+    "gengiva": "red"
+   },
+   "must": [
+    "socorro",
+    "gengiva"
+   ],
+   "say": "Socorro! Isso é só gengiva!"
+  },
+  {
+   "voice": "jacare",
+   "text": "A dentadura é minha! Faz dez anos que eu só tomo sopa!",
+   "key": {
+    "sopa": "yellow"
+   },
+   "must": [
+    "dentadura",
+    "minha"
+   ],
+   "say": "A dentadura é minha! Faz dez anos que eu só tomo sopa!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Davi podia usar o chinelo. Mas ele lembrou da cozinha da avó.",
+   "key": {
+    "avó": "yellow"
+   },
+   "must": [
+    "lembrou",
+    "cozinha"
+   ],
+   "say": "O Davi podia usar o chinelo. Mas ele lembrou da cozinha da avó."
+  },
+  {
+   "voice": "vo",
+   "text": "Bicho bravo, quase sempre, é bicho com fome.",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "sempre",
+    "bicho"
+   ],
+   "say": "Bicho bravo, quase sempre, é bicho com fome.",
+   "pause": 0.6
+  },
+  {
+   "voice": "davi",
+   "text": "Do que é que você sente saudade?",
+   "key": {
+    "saudade": "yellow"
+   },
+   "must": [
+    "sente",
+    "saudade"
+   ],
+   "say": "Do que é que você sente saudade?"
+  },
+  {
+   "voice": "jacare",
+   "text": "De mastigar. E de ter alguém na mesa comigo.",
+   "key": {
+    "comigo": "yellow"
+   },
+   "must": [
+    "mastigar",
+    "comigo"
+   ],
+   "say": "De mastigar. E de ter alguém na mesa comigo.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A Marina cortou o sanduíche em mil pedacinhos bem pequenos.",
+   "key": {
+    "pequenos": "yellow"
+   },
+   "must": [
+    "sanduíche",
+    "pedacinhos"
+   ],
+   "say": "A Marina cortou o sanduíche em mil pedacinhos bem pequenos."
+  },
+  {
+   "voice": "jacare",
+   "text": "Ninguém nunca cortou mortadela para mim.",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "mortadela"
+   ],
+   "say": "Ninguém nunca cortou mortadela para mim.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele chorou tanto que o lago transbordou.",
+   "key": {
+    "transbordou": "yellow"
+   },
+   "must": [
+    "chorou",
+    "transbordou"
+   ],
+   "say": "Ele chorou tanto que o lago transbordou."
+  },
+  {
+   "voice": "jacare",
+   "text": "Pode levar a dentadura. Mas vem me visitar no domingo.",
+   "key": {
+    "domingo": "yellow"
+   },
+   "must": [
+    "dentadura",
+    "domingo"
+   ],
+   "say": "Pode levar a dentadura. Mas vem me visitar no domingo."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu prometo. E eu cumpro promessa!",
+   "key": {
+    "promessa": "yellow"
+   },
+   "must": [
+    "prometo",
+    "promessa"
+   ],
+   "say": "Eu prometo. E eu cumpro promessa!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Terceiro artefato: a Dentadura que Morde Mentira!",
+   "key": {
+    "Mentira": "red"
+   },
+   "must": [
+    "artefato",
+    "dentadura"
+   ],
+   "say": "Terceiro artefato: a Dentadura que Morde Mentira!",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles testaram na escola. O professor disse que adorava dar aula.",
+   "key": {
+    "aula": "yellow"
+   },
+   "must": [
+    "testaram",
+    "professor"
+   ],
+   "say": "Eles testaram na escola. O professor disse que adorava dar aula.",
+   "pause": 1.0
+  },
+  {
+   "voice": "professor",
+   "text": "Ai! Está bem! Eu queria ser cantor!",
+   "key": {
+    "cantor": "yellow"
+   },
+   "must": [
+    "queria",
+    "cantor"
+   ],
+   "say": "Ai! Está bem! Eu queria ser cantor!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Já eram três artefatos. E o Apagador estava contando nos dedos.",
+   "key": {
+    "dedos": "red"
+   },
+   "must": [
+    "artefatos",
+    "contando"
+   ],
+   "say": "Já eram três artefatos. E o Apagador estava contando nos dedos."
+  },
+  {
+   "voice": "apagador",
+   "text": "Ele não larga o bracelete por medo. Mas vai largar por vergonha.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "bracelete",
+    "vergonha"
+   ],
+   "say": "Ele não larga o bracelete por medo. Mas vai largar por vergonha.",
+   "pause": 0.7
+  }
+ ]
+}

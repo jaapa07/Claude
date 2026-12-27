@@ -1,0 +1,371 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "alan": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.5
+  },
+  "geladeira": {
+   "ref": null,
+   "pitch": 0.64,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Toda avó tem uma geladeira. E, no fundo dela, mora o mal.",
+   "key": {
+    "mal": "red"
+   },
+   "must": [
+    "geladeira",
+    "fundo"
+   ],
+   "say": "Toda avó tem uma geladeira. E, no fundo dela, mora o mal."
+  },
+  {
+   "voice": "genoveva",
+   "text": "O quarto artefato está ali. Dentro do pote de sorvete.",
+   "key": {
+    "sorvete": "yellow"
+   },
+   "must": [
+    "artefato",
+    "sorvete"
+   ],
+   "say": "O quarto artefato está ali. Dentro do pote de sorvete."
+  },
+  {
+   "voice": "davi",
+   "text": "Que maravilha! Eu adoro sorvete!",
+   "key": {
+    "sorvete": "yellow"
+   },
+   "must": [
+    "maravilha",
+    "sorvete"
+   ],
+   "say": "Que maravilha! Eu adoro sorvete!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele abriu. Era feijão. Congelado. Do século passado.",
+   "key": {
+    "feijão": "red",
+    "passado": "yellow"
+   },
+   "must": [
+    "congelado",
+    "passado"
+   ],
+   "say": "Ele abriu. Era feijão. Congelado. Do século passado.",
+   "pause": 1.0
+  },
+  {
+   "voice": "davi",
+   "text": "Essa é a maior traição do mundo!",
+   "key": {
+    "traição": "red"
+   },
+   "must": [
+    "traição",
+    "mundo"
+   ],
+   "say": "Essa é a maior traição do mundo!"
+  },
+  {
+   "voice": "geladeira",
+   "text": "Quem deixou a minha porta aberta?",
+   "key": {
+    "aberta": "red"
+   },
+   "must": [
+    "deixou",
+    "aberta"
+   ],
+   "say": "Quem deixou a minha porta aberta?"
+  },
+  {
+   "voice": "narradora",
+   "text": "A Geladeira Assombrada acordou. Com dente de gelo e bafo de cebola.",
+   "key": {
+    "cebola": "yellow"
+   },
+   "must": [
+    "geladeira",
+    "assombrada"
+   ],
+   "say": "A Geladeira Assombrada acordou. Com dente de gelo e bafo de cebola."
+  },
+  {
+   "voice": "geladeira",
+   "text": "Você está gastando energia!",
+   "key": {
+    "energia": "red"
+   },
+   "must": [
+    "gastando",
+    "energia"
+   ],
+   "say": "Você está gastando energia!",
+   "pause": 1.8
+  },
+  {
+   "voice": "marina",
+   "text": "Ela congelou o Davi!",
+   "key": {
+    "Davi": "red"
+   },
+   "must": [
+    "congelou",
+    "davi"
+   ],
+   "say": "Ela congelou o Davi!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele virou picolé de menino. Só a galinha ficou para fora.",
+   "key": {
+    "fora": "yellow"
+   },
+   "must": [
+    "menino",
+    "galinha"
+   ],
+   "say": "Ele virou picolé de menino. Só a galinha ficou para fora."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Marina! Pega a colher!",
+   "key": {
+    "colher": "yellow"
+   },
+   "must": [
+    "marina",
+    "colher"
+   ],
+   "say": "Marina! Pega a colher!"
+  },
+  {
+   "voice": "marina",
+   "text": "Ela está presa no feijão!",
+   "key": {
+    "feijão": "red"
+   },
+   "must": [
+    "presa",
+    "feijão"
+   ],
+   "say": "Ela está presa no feijão!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Então, fala a frase mais poderosa do reino!",
+   "key": {
+    "reino": "yellow"
+   },
+   "must": [
+    "poderosa",
+    "reino"
+   ],
+   "say": "Então, fala a frase mais poderosa do reino!"
+  },
+  {
+   "voice": "marina",
+   "text": "Come mais um pouquinho!",
+   "key": {
+    "pouquinho": "yellow"
+   },
+   "must": [
+    "mais",
+    "pouquinho"
+   ],
+   "say": "Come mais um pouquinho!",
+   "pause": 1.5
+  },
+  {
+   "voice": "narradora",
+   "text": "O gelo tremeu. E uma voz fraquinha veio lá de dentro.",
+   "key": {
+    "dentro": "yellow"
+   },
+   "must": [
+    "fraquinha",
+    "dentro"
+   ],
+   "say": "O gelo tremeu. E uma voz fraquinha veio lá de dentro."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu já estou cheio!",
+   "key": {
+    "cheio": "red"
+   },
+   "must": [
+    "estou",
+    "cheio"
+   ],
+   "say": "Eu já estou cheio!"
+  },
+  {
+   "voice": "vo",
+   "text": "Você está magrinho. Come mais um pouquinho.",
+   "key": {
+    "pouquinho": "yellow"
+   },
+   "must": [
+    "magrinho",
+    "pouquinho"
+   ],
+   "say": "Você está magrinho. Come mais um pouquinho.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Arroz. Feijão. Bife. Lasanha. E, do lado da lasanha… outra lasanha.",
+   "key": {
+    "lasanha": "yellow"
+   },
+   "must": [
+    "lasanha",
+    "lasanha"
+   ],
+   "say": "Arroz. Feijão. Bife. Lasanha. E, do lado da lasanha... outra lasanha."
+  },
+  {
+   "voice": "narradora",
+   "text": "A cada garfada, o braço dele crescia.",
+   "key": {
+    "crescia": "yellow"
+   },
+   "must": [
+    "garfada",
+    "crescia"
+   ],
+   "say": "A cada garfada, o braço dele crescia.",
+   "pause": 1.6
+  },
+  {
+   "voice": "davi",
+   "text": "Agora, eu quero a sobremesa!",
+   "key": {
+    "sobremesa": "red"
+   },
+   "must": [
+    "quero",
+    "sobremesa"
+   ],
+   "say": "Agora, eu quero a sobremesa!",
+   "pause": 2.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele levantou a geladeira com uma mão só. E, com carinho, fechou a porta.",
+   "key": {
+    "porta": "yellow"
+   },
+   "must": [
+    "levantou",
+    "geladeira"
+   ],
+   "say": "Ele levantou a geladeira com uma mão só. E, com carinho, fechou a porta."
+  },
+  {
+   "voice": "geladeira",
+   "text": "Obrigada. Eu estava com tanto frio.",
+   "key": {
+    "frio": "yellow"
+   },
+   "must": [
+    "obrigada",
+    "estava"
+   ],
+   "say": "Obrigada. Eu estava com tanto frio.",
+   "pause": 0.7
+  },
+  {
+   "voice": "genoveva",
+   "text": "Quarto artefato: a Colher que Alimenta o Mundo!",
+   "key": {
+    "Mundo": "yellow"
+   },
+   "must": [
+    "artefato",
+    "alimenta"
+   ],
+   "say": "Quarto artefato: a Colher que Alimenta o Mundo!",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Só faltava um. Mas, na escola, tinha um aluno novo.",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "faltava",
+    "escola"
+   ],
+   "say": "Só faltava um. Mas, na escola, tinha um aluno novo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Bonito. Educado. E sem nenhuma sombra.",
+   "key": {
+    "sombra": "red"
+   },
+   "must": [
+    "educado",
+    "nenhuma"
+   ],
+   "say": "Bonito. Educado. E sem nenhuma sombra.",
+   "pause": 0.7
+  },
+  {
+   "voice": "alan",
+   "text": "Oi, Davi. Eu gostei de você. Só não gostei da galinha.",
+   "key": {
+    "galinha": "red"
+   },
+   "must": [
+    "gostei",
+    "gostei",
+    "galinha"
+   ],
+   "say": "Oi, Davi. Eu gostei de você. Só não gostei da galinha.",
+   "pause": 0.7
+  }
+ ]
+}

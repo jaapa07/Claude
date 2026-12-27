@@ -1,0 +1,375 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "murilo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.06,
+   "ex": 0.75
+  },
+  "barata": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.74,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O primeiro artefato ficava no lugar mais nojento do reino. Debaixo da pia.",
+   "key": {
+    "pia": "red"
+   },
+   "must": [
+    "primeiro",
+    "artefato"
+   ],
+   "say": "O primeiro artefato ficava no lugar mais nojento do reino. Debaixo da pia."
+  },
+  {
+   "voice": "davi",
+   "text": "Por que é que guardaram o chinelo aqui?",
+   "key": {
+    "aqui": "yellow"
+   },
+   "must": [
+    "guardaram",
+    "chinelo"
+   ],
+   "say": "Por que é que guardaram o chinelo aqui?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Ninguém guardou. Ele foi sequestrado.",
+   "key": {
+    "sequestrado": "red"
+   },
+   "must": [
+    "guardou",
+    "sequestrado"
+   ],
+   "say": "Ninguém guardou. Ele foi sequestrado."
+  },
+  {
+   "voice": "barata",
+   "text": "Quem entra no meu palácio?",
+   "key": {
+    "palácio": "red"
+   },
+   "must": [
+    "entra",
+    "palácio"
+   ],
+   "say": "Quem entra no meu palácio?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o Barão das Baratas. Dois metros de altura. E de bigode.",
+   "key": {
+    "bigode": "yellow"
+   },
+   "must": [
+    "baratas",
+    "bigode"
+   ],
+   "say": "Era o Barão das Baratas. Dois metros de altura. E de bigode."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu vim buscar o chinelo da minha avó!",
+   "key": {
+    "avó": "yellow"
+   },
+   "must": [
+    "buscar",
+    "chinelo"
+   ],
+   "say": "Eu vim buscar o chinelo da minha avó!"
+  },
+  {
+   "voice": "barata",
+   "text": "Esse chinelo matou a minha família inteira! Oitocentas primas!",
+   "key": {
+    "primas": "red"
+   },
+   "must": [
+    "inteira",
+    "oitocentas"
+   ],
+   "say": "Esse chinelo matou a minha família inteira! Oitocentas primas!"
+  },
+  {
+   "voice": "davi",
+   "text": "Puxa… eu sinto muito.",
+   "key": {
+    "muito": "yellow"
+   },
+   "must": [
+    "sinto",
+    "muito"
+   ],
+   "say": "Puxa... eu sinto muito."
+  },
+  {
+   "voice": "barata",
+   "text": "Obrigado. Eram todas chatas. Mas o chinelo é meu!",
+   "key": {
+    "meu": "red"
+   },
+   "must": [
+    "obrigado",
+    "chinelo"
+   ],
+   "say": "Obrigado. Eram todas chatas. Mas o chinelo é meu!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O barão abriu as asas. Barata que voa. O pior pesadelo do Brasil.",
+   "key": {
+    "Brasil": "yellow"
+   },
+   "must": [
+    "pesadelo",
+    "brasil"
+   ],
+   "say": "O barão abriu as asas. Barata que voa. O pior pesadelo do Brasil.",
+   "pause": 1.8
+  },
+  {
+   "voice": "davi",
+   "text": "Ela voa! Socorro! Ela voa!",
+   "key": {
+    "voa": "red"
+   },
+   "must": [
+    "socorro"
+   ],
+   "say": "Ela voa! Socorro! Ela voa!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Davi correu. A galinha correu. E ela nem tem perna.",
+   "key": {
+    "perna": "yellow"
+   },
+   "must": [
+    "correu",
+    "galinha",
+    "correu"
+   ],
+   "say": "O Davi correu. A galinha correu. E ela nem tem perna."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Usa o bracelete! Fala com voz de vó!",
+   "key": {
+    "vó": "yellow"
+   },
+   "must": [
+    "bracelete",
+    "fala"
+   ],
+   "say": "Usa o bracelete! Fala com voz de vó!"
+  },
+  {
+   "voice": "davi",
+   "text": "Eu não sei fazer voz de vó!",
+   "key": {
+    "vó": "red"
+   },
+   "must": [
+    "fazer"
+   ],
+   "say": "Eu não sei fazer voz de vó!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Então, lembra do dia em que você quebrou o vaso.",
+   "key": {
+    "vaso": "yellow"
+   },
+   "must": [
+    "lembra",
+    "quebrou"
+   ],
+   "say": "Então, lembra do dia em que você quebrou o vaso.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o vaso preferido dela. Ele tinha seis anos.",
+   "key": {
+    "anos": "yellow"
+   },
+   "must": [
+    "preferido",
+    "tinha"
+   ],
+   "say": "Era o vaso preferido dela. Ele tinha seis anos."
+  },
+  {
+   "voice": "vo",
+   "text": "Vem cá, Davi. Eu vou contar até três.",
+   "key": {
+    "três": "red"
+   },
+   "must": [
+    "contar",
+    "três"
+   ],
+   "say": "Vem cá, Davi. Eu vou contar até três.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele fechou os olhos e esperou a bronca. Mas, no três… ela deu um abraço.",
+   "key": {
+    "abraço": "yellow"
+   },
+   "must": [
+    "esperou",
+    "abraço"
+   ],
+   "say": "Ele fechou os olhos e esperou a bronca. Mas, no três... ela deu um abraço.",
+   "pause": 1.0
+  },
+  {
+   "voice": "davi",
+   "text": "Barão… eu vou contar até três.",
+   "key": {
+    "três": "red"
+   },
+   "must": [
+    "barão",
+    "contar"
+   ],
+   "say": "Barão... eu vou contar até três."
+  },
+  {
+   "voice": "barata",
+   "text": "Você não teria coragem!",
+   "key": {
+    "coragem": "red"
+   },
+   "must": [
+    "teria",
+    "coragem"
+   ],
+   "say": "Você não teria coragem!"
+  },
+  {
+   "voice": "davi",
+   "text": "Um. Dois. Três!",
+   "key": {
+    "Três": "red"
+   },
+   "must": [
+    "dois",
+    "três"
+   ],
+   "say": "Um. Dois. Três!",
+   "pause": 2.6
+  },
+  {
+   "voice": "barata",
+   "text": "Chinelo que faz curva é trapaça!",
+   "key": {
+    "trapaça": "red"
+   },
+   "must": [
+    "chinelo",
+    "trapaça"
+   ],
+   "say": "Chinelo que faz curva é trapaça!",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "O barão se rendeu. E pediu desculpa para a pia.",
+   "key": {
+    "pia": "yellow"
+   },
+   "must": [
+    "rendeu",
+    "desculpa"
+   ],
+   "say": "O barão se rendeu. E pediu desculpa para a pia."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Primeiro artefato: o Chinelo que Nunca Erra!",
+   "key": {
+    "Erra": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "artefato"
+   ],
+   "say": "Primeiro artefato: o Chinelo que Nunca Erra!",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Na segunda-feira, alguém jogou uma bolinha de papel no Davi.",
+   "key": {
+    "Davi": "yellow"
+   },
+   "must": [
+    "segunda",
+    "bolinha"
+   ],
+   "say": "Na segunda-feira, alguém jogou uma bolinha de papel no Davi.",
+   "pause": 1.0
+  },
+  {
+   "voice": "murilo",
+   "text": "Ai! De onde veio esse chinelo?",
+   "key": {
+    "chinelo": "red"
+   },
+   "must": [
+    "esse",
+    "chinelo"
+   ],
+   "say": "Ai! De onde veio esse chinelo?",
+   "pause": 0.6
+  },
+  {
+   "voice": "davi",
+   "text": "Cuidado. Ele faz curva.",
+   "key": {
+    "curva": "yellow"
+   },
+   "must": [
+    "cuidado",
+    "curva"
+   ],
+   "say": "Cuidado. Ele faz curva.",
+   "pause": 0.6
+  }
+ ]
+}

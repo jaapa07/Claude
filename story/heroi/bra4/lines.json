@@ -1,0 +1,376 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "murilo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.06,
+   "ex": 0.75
+  },
+  "espelho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.84,
+   "ex": 0.65
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O segundo artefato mostrava a verdade. Por isso, ninguém queria achar.",
+   "key": {
+    "verdade": "yellow"
+   },
+   "must": [
+    "artefato",
+    "mostrava"
+   ],
+   "say": "O segundo artefato mostrava a verdade. Por isso, ninguém queria achar."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele ficava na Floresta dos Espelhos.",
+   "key": {
+    "Espelhos": "yellow"
+   },
+   "must": [
+    "floresta",
+    "espelhos"
+   ],
+   "say": "Ele ficava na Floresta dos Espelhos."
+  },
+  {
+   "voice": "espelho",
+   "text": "Que menino lindo! Que músculos! Que cabelo!",
+   "key": {
+    "cabelo": "yellow"
+   },
+   "must": [
+    "músculos",
+    "cabelo"
+   ],
+   "say": "Que menino lindo! Que músculos! Que cabelo!"
+  },
+  {
+   "voice": "davi",
+   "text": "Gostei muito dele.",
+   "key": {
+    "dele": "yellow"
+   },
+   "must": [
+    "gostei",
+    "muito"
+   ],
+   "say": "Gostei muito dele."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Ele mente. Ontem, ele me chamou de magra.",
+   "key": {
+    "magra": "yellow"
+   },
+   "must": [
+    "chamou",
+    "magra"
+   ],
+   "say": "Ele mente. Ontem, ele me chamou de magra."
+  },
+  {
+   "voice": "espelho",
+   "text": "Fica aqui comigo. Ninguém nunca mais vai rir de você.",
+   "key": {
+    "rir": "red"
+   },
+   "must": [
+    "comigo",
+    "ninguém"
+   ],
+   "say": "Fica aqui comigo. Ninguém nunca mais vai rir de você.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "No espelho, o Davi era alto, forte e popular. E não tinha bracelete.",
+   "key": {
+    "bracelete": "red"
+   },
+   "must": [
+    "popular",
+    "bracelete"
+   ],
+   "say": "No espelho, o Davi era alto, forte e popular. E não tinha bracelete."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu posso ser… assim?",
+   "key": {
+    "assim": "yellow"
+   },
+   "must": [
+    "posso",
+    "assim"
+   ],
+   "say": "Eu posso ser... assim?"
+  },
+  {
+   "voice": "espelho",
+   "text": "Pode. É só tirar a galinha.",
+   "key": {
+    "tirar": "red"
+   },
+   "must": [
+    "tirar",
+    "galinha"
+   ],
+   "say": "Pode. É só tirar a galinha.",
+   "pause": 0.8
+  },
+  {
+   "voice": "genoveva",
+   "text": "Davi! O que a sua avó dizia quando você não achava as coisas?",
+   "key": {
+    "coisas": "yellow"
+   },
+   "must": [
+    "achava",
+    "coisas"
+   ],
+   "say": "Davi! O que a sua avó dizia quando você não achava as coisas?"
+  },
+  {
+   "voice": "davi",
+   "text": "Se eu for aí e achar…",
+   "key": {
+    "achar": "yellow"
+   },
+   "must": [
+    "achar"
+   ],
+   "say": "Se eu for aí e achar..."
+  },
+  {
+   "voice": "vo",
+   "text": "Você vai ver!",
+   "key": {
+    "ver": "red"
+   },
+   "must": [
+    "você"
+   ],
+   "say": "Você vai ver!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele viu. Os espelhos racharam. E, atrás do último, estavam os óculos.",
+   "key": {
+    "óculos": "yellow"
+   },
+   "must": [
+    "espelhos",
+    "racharam"
+   ],
+   "say": "E ele viu. Os espelhos racharam. E, atrás do último, estavam os óculos."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Segundo artefato: os Óculos que Acham Tudo!",
+   "key": {
+    "Tudo": "yellow"
+   },
+   "must": [
+    "segundo",
+    "artefato"
+   ],
+   "say": "Segundo artefato: os Óculos que Acham Tudo!",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Com eles, o Davi viu a verdade da escola inteira.",
+   "key": {
+    "inteira": "yellow"
+   },
+   "must": [
+    "verdade",
+    "inteira"
+   ],
+   "say": "Com eles, o Davi viu a verdade da escola inteira."
+  },
+  {
+   "voice": "narradora",
+   "text": "O professor usava peruca. O porteiro dançava balé. E a coxinha não tinha frango.",
+   "key": {
+    "peruca": "red",
+    "frango": "yellow"
+   },
+   "must": [
+    "professor",
+    "porteiro"
+   ],
+   "say": "O professor usava peruca. O porteiro dançava balé. E a coxinha não tinha frango."
+  },
+  {
+   "voice": "marina",
+   "text": "E eu? O que é que você vê em mim?",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "você"
+   ],
+   "say": "E eu? O que é que você vê em mim?"
+  },
+  {
+   "voice": "davi",
+   "text": "Que você também acha a galinha bonita.",
+   "key": {
+    "bonita": "yellow"
+   },
+   "must": [
+    "galinha",
+    "bonita"
+   ],
+   "say": "Que você também acha a galinha bonita."
+  },
+  {
+   "voice": "marina",
+   "text": "Desliga esse negócio agora!",
+   "key": {
+    "agora": "red"
+   },
+   "must": [
+    "desliga",
+    "negócio"
+   ],
+   "say": "Desliga esse negócio agora!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E aí, ele olhou para o Murilo.",
+   "key": {
+    "Murilo": "yellow"
+   },
+   "must": [
+    "olhou",
+    "murilo"
+   ],
+   "say": "E aí, ele olhou para o Murilo.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "O Murilo chorava no banheiro toda terça-feira. Abraçado num chapéu.",
+   "key": {
+    "chapéu": "yellow"
+   },
+   "must": [
+    "banheiro",
+    "abraçado"
+   ],
+   "say": "O Murilo chorava no banheiro toda terça-feira. Abraçado num chapéu."
+  },
+  {
+   "voice": "davi",
+   "text": "De quem é esse chapéu?",
+   "key": {
+    "chapéu": "yellow"
+   },
+   "must": [
+    "esse",
+    "chapéu"
+   ],
+   "say": "De quem é esse chapéu?"
+  },
+  {
+   "voice": "murilo",
+   "text": "Era do meu avô. E não é da sua conta!",
+   "key": {
+    "conta": "red"
+   },
+   "must": [
+    "conta"
+   ],
+   "say": "Era do meu avô. E não é da sua conta!",
+   "pause": 0.6
+  },
+  {
+   "voice": "davi",
+   "text": "Eu não vou contar para ninguém.",
+   "key": {
+    "ninguém": "yellow"
+   },
+   "must": [
+    "contar",
+    "ninguém"
+   ],
+   "say": "Eu não vou contar para ninguém."
+  },
+  {
+   "voice": "murilo",
+   "text": "Por que não? Eu sempre ri de você.",
+   "key": {
+    "ri": "red"
+   },
+   "must": [
+    "sempre",
+    "você"
+   ],
+   "say": "Por que não? Eu sempre ri de você."
+  },
+  {
+   "voice": "davi",
+   "text": "Porque eu sei como isso dói.",
+   "key": {
+    "dói": "yellow"
+   },
+   "must": [
+    "porque",
+    "isso"
+   ],
+   "say": "Porque eu sei como isso dói.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Em casa, ele olhou o retrato da avó. O rosto dela estava apagando.",
+   "key": {
+    "apagando": "red"
+   },
+   "must": [
+    "retrato",
+    "apagando"
+   ],
+   "say": "Em casa, ele olhou o retrato da avó. O rosto dela estava apagando.",
+   "pause": 0.8
+  }
+ ]
+}

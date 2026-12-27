@@ -1,0 +1,389 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "murilo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.06,
+   "ex": 0.75
+  },
+  "apagador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Apagador já tinha apagado quase tudo. E estava na porta do cofre.",
+   "key": {
+    "cofre": "yellow"
+   },
+   "must": [
+    "apagador",
+    "apagado"
+   ],
+   "say": "O Apagador já tinha apagado quase tudo. E estava na porta do cofre."
+  },
+  {
+   "voice": "apagador",
+   "text": "Quatro artefatos! Só falta o casaco!",
+   "key": {
+    "casaco": "red"
+   },
+   "must": [
+    "artefatos",
+    "casaco"
+   ],
+   "say": "Quatro artefatos! Só falta o casaco!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Ele nunca vai achar. O casaco não está no reino.",
+   "key": {
+    "reino": "yellow"
+   },
+   "must": [
+    "casaco",
+    "reino"
+   ],
+   "say": "Ele nunca vai achar. O casaco não está no reino."
+  },
+  {
+   "voice": "davi",
+   "text": "Então, onde é que ele está?",
+   "key": {
+    "está": "yellow"
+   },
+   "must": [
+    "então",
+    "está"
+   ],
+   "say": "Então, onde é que ele está?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Na gaveta da sua avó.",
+   "key": {
+    "avó": "yellow"
+   },
+   "must": [
+    "gaveta"
+   ],
+   "say": "Na gaveta da sua avó.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Estava embrulhado para presente. Era azul. Era lindo. E só tinha uma manga.",
+   "key": {
+    "manga": "yellow"
+   },
+   "must": [
+    "embrulhado",
+    "presente"
+   ],
+   "say": "Estava embrulhado para presente. Era azul. Era lindo. E só tinha uma manga.",
+   "pause": 0.9
+  },
+  {
+   "voice": "davi",
+   "text": "Por que é que falta uma manga?",
+   "key": {
+    "manga": "yellow"
+   },
+   "must": [
+    "falta",
+    "manga"
+   ],
+   "say": "Por que é que falta uma manga?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Porque ela não teve tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "porque",
+    "tempo"
+   ],
+   "say": "Porque ela não teve tempo.",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Tinha um bilhete. Para o aniversário do Davi. Para ele não passar frio.",
+   "key": {
+    "frio": "yellow"
+   },
+   "must": [
+    "bilhete",
+    "aniversário"
+   ],
+   "say": "Tinha um bilhete. Para o aniversário do Davi. Para ele não passar frio.",
+   "pause": 1.0
+  },
+  {
+   "voice": "davi",
+   "text": "Mas eu não sei fazer crochê!",
+   "key": {
+    "crochê": "red"
+   },
+   "must": [
+    "fazer",
+    "crochê"
+   ],
+   "say": "Mas eu não sei fazer crochê!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Ninguém sabe. Até fazer.",
+   "key": {
+    "fazer": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "fazer"
+   ],
+   "say": "Ninguém sabe. Até fazer."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele errou o primeiro ponto. Errou o segundo. E furou o dedo.",
+   "key": {
+    "dedo": "red"
+   },
+   "must": [
+    "primeiro",
+    "segundo"
+   ],
+   "say": "Ele errou o primeiro ponto. Errou o segundo. E furou o dedo."
+  },
+  {
+   "voice": "murilo",
+   "text": "Eu seguro a lã. Mas, se alguém perguntar, eu nego.",
+   "key": {
+    "nego": "red"
+   },
+   "must": [
+    "alguém",
+    "perguntar"
+   ],
+   "say": "Eu seguro a lã. Mas, se alguém perguntar, eu nego."
+  },
+  {
+   "voice": "marina",
+   "text": "Eu leio as instruções. Passo um: não chorar.",
+   "key": {
+    "chorar": "red"
+   },
+   "must": [
+    "instruções",
+    "chorar"
+   ],
+   "say": "Eu leio as instruções. Passo um: não chorar."
+  },
+  {
+   "voice": "davi",
+   "text": "Esse eu já errei.",
+   "key": {
+    "errei": "red"
+   },
+   "must": [
+    "esse",
+    "errei"
+   ],
+   "say": "Esse eu já errei.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles trabalharam a noite toda. A manga ficou torta, curta e de outra cor.",
+   "key": {
+    "cor": "yellow"
+   },
+   "must": [
+    "trabalharam",
+    "outra"
+   ],
+   "say": "Eles trabalharam a noite toda. A manga ficou torta, curta e de outra cor."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Ficou horrível. Ela ia amar.",
+   "key": {
+    "amar": "yellow"
+   },
+   "must": [
+    "ficou",
+    "horrível"
+   ],
+   "say": "Ficou horrível. Ela ia amar.",
+   "pause": 1.0
+  },
+  {
+   "voice": "genoveva",
+   "text": "Quinto artefato: o Casaco que Abraça!",
+   "key": {
+    "Abraça": "yellow"
+   },
+   "must": [
+    "artefato",
+    "abraça"
+   ],
+   "say": "Quinto artefato: o Casaco que Abraça!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E os três entraram no guarda-roupa. Para a última batalha.",
+   "key": {
+    "batalha": "red"
+   },
+   "must": [
+    "entraram",
+    "batalha"
+   ],
+   "say": "E os três entraram no guarda-roupa. Para a última batalha."
+  },
+  {
+   "voice": "apagador",
+   "text": "Três crianças e uma galinha?",
+   "key": {
+    "galinha": "red"
+   },
+   "must": [
+    "crianças",
+    "galinha"
+   ],
+   "say": "Três crianças e uma galinha?"
+  },
+  {
+   "voice": "murilo",
+   "text": "Ei, pó de arroz! Pensa rápido!",
+   "key": {
+    "rápido": "red"
+   },
+   "must": [
+    "pensa",
+    "rápido"
+   ],
+   "say": "Ei, pó de arroz! Pensa rápido!",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "O Murilo jogou a bola mais pesada do ginásio. Dessa vez, do lado certo.",
+   "key": {
+    "certo": "yellow"
+   },
+   "must": [
+    "pesada",
+    "ginásio"
+   ],
+   "say": "O Murilo jogou a bola mais pesada do ginásio. Dessa vez, do lado certo.",
+   "pause": 1.4
+  },
+  {
+   "voice": "marina",
+   "text": "Ele soltou os artefatos!",
+   "key": {
+    "artefatos": "yellow"
+   },
+   "must": [
+    "soltou",
+    "artefatos"
+   ],
+   "say": "Ele soltou os artefatos!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Davi pegou o chinelo. Os óculos. A dentadura. E a colher.",
+   "key": {
+    "colher": "yellow"
+   },
+   "must": [
+    "chinelo",
+    "dentadura"
+   ],
+   "say": "O Davi pegou o chinelo. Os óculos. A dentadura. E a colher."
+  },
+  {
+   "voice": "davi",
+   "text": "Vovó… essa é por você!",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "essa",
+    "você"
+   ],
+   "say": "Vovó... essa é por você!",
+   "pause": 2.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi a maior chinelada da história do universo.",
+   "key": {
+    "universo": "yellow"
+   },
+   "must": [
+    "chinelada",
+    "universo"
+   ],
+   "say": "Foi a maior chinelada da história do universo.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O Davi correu até o cofre. Encaixou quatro artefatos. Só faltava o casaco.",
+   "key": {
+    "casaco": "yellow"
+   },
+   "must": [
+    "encaixou",
+    "artefatos"
+   ],
+   "say": "O Davi correu até o cofre. Encaixou quatro artefatos. Só faltava o casaco.",
+   "pause": 0.6
+  },
+  {
+   "voice": "apagador",
+   "text": "Espera, menino. Eu estou com frio.",
+   "key": {
+    "frio": "red"
+   },
+   "must": [
+    "espera",
+    "menino"
+   ],
+   "say": "Espera, menino. Eu estou com frio.",
+   "pause": 1.0
+  }
+ ]
+}

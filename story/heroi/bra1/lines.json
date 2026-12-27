@@ -1,0 +1,392 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.6
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "murilo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.06,
+   "ex": 0.75
+  },
+  "professor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Esta é a história de um menino que virou rei. Por causa de uma galinha.",
+   "key": {
+    "rei": "yellow",
+    "galinha": "red"
+   },
+   "must": [
+    "história",
+    "galinha"
+   ],
+   "say": "Esta é a história de um menino que virou rei. Por causa de uma galinha.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "A vovó Carmem cuidava do Davi. E dizia \"eu te amo\" do jeito dela.",
+   "key": {
+    "dela": "yellow"
+   },
+   "must": [
+    "carmem",
+    "cuidava"
+   ],
+   "say": "A vovó Carmem cuidava do Davi. E dizia \"eu te amo\" do jeito dela."
+  },
+  {
+   "voice": "vo",
+   "text": "Leva o casaco. Come mais um pouquinho. E tira essa mão do nariz.",
+   "key": {
+    "nariz": "red"
+   },
+   "must": [
+    "casaco",
+    "pouquinho"
+   ],
+   "say": "Leva o casaco. Come mais um pouquinho. E tira essa mão do nariz."
+  },
+  {
+   "voice": "narradora",
+   "text": "Um dia, a cadeira dela ficou vazia.",
+   "key": {
+    "vazia": "yellow"
+   },
+   "must": [
+    "cadeira",
+    "vazia"
+   ],
+   "say": "Um dia, a cadeira dela ficou vazia.",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Os primos herdaram televisão, bicicleta e dinheiro. O Davi herdou uma caixinha.",
+   "key": {
+    "caixinha": "yellow"
+   },
+   "must": [
+    "televisão",
+    "bicicleta"
+   ],
+   "say": "Os primos herdaram televisão, bicicleta e dinheiro. O Davi herdou uma caixinha."
+  },
+  {
+   "voice": "davi",
+   "text": "Isso é uma galinha?",
+   "key": {
+    "galinha": "red"
+   },
+   "must": [
+    "isso",
+    "galinha"
+   ],
+   "say": "Isso é uma galinha?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era um bracelete de crochê. Rosa. Com pompom, guizo e uma galinha sorrindo.",
+   "key": {
+    "sorrindo": "yellow"
+   },
+   "must": [
+    "bracelete",
+    "sorrindo"
+   ],
+   "say": "Era um bracelete de crochê. Rosa. Com pompom, guizo e uma galinha sorrindo."
+  },
+  {
+   "voice": "vo",
+   "text": "Davi, meu amor. Use todo dia. Toda hora. E nunca, nunca tire.",
+   "key": {
+    "tire": "red"
+   },
+   "must": [
+    "nunca",
+    "nunca"
+   ],
+   "say": "Davi, meu amor. Use todo dia. Toda hora. E nunca, nunca tire."
+  },
+  {
+   "voice": "vo",
+   "text": "É feio? É. Mas feio mesmo é sair sem casaco.",
+   "key": {
+    "casaco": "yellow"
+   },
+   "must": [
+    "mesmo",
+    "casaco"
+   ],
+   "say": "É feio? É. Mas feio mesmo é sair sem casaco."
+  },
+  {
+   "voice": "davi",
+   "text": "Eu prometo, vovó.",
+   "key": {
+    "vovó": "yellow"
+   },
+   "must": [
+    "prometo",
+    "vovó"
+   ],
+   "say": "Eu prometo, vovó.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Prometer em casa foi fácil. Só que, na segunda-feira, tinha escola.",
+   "key": {
+    "escola": "red"
+   },
+   "must": [
+    "prometer",
+    "segunda"
+   ],
+   "say": "Prometer em casa foi fácil. Só que, na segunda-feira, tinha escola."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele escondeu o braço na mochila. No boné. Dentro de um pão.",
+   "key": {
+    "pão": "yellow"
+   },
+   "must": [
+    "escondeu",
+    "mochila"
+   ],
+   "say": "Ele escondeu o braço na mochila. No boné. Dentro de um pão."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas o guizo tocava toda vez que ele respirava.",
+   "key": {
+    "respirava": "yellow"
+   },
+   "must": [
+    "tocava",
+    "respirava"
+   ],
+   "say": "Mas o guizo tocava toda vez que ele respirava.",
+   "pause": 1.0
+  },
+  {
+   "voice": "murilo",
+   "text": "Gente! O Davi está usando uma galinha!",
+   "key": {
+    "galinha": "red"
+   },
+   "must": [
+    "usando",
+    "galinha"
+   ],
+   "say": "Gente! O Davi está usando uma galinha!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A escola inteira riu. O professor riu. Até o bebedouro riu.",
+   "key": {
+    "bebedouro": "yellow"
+   },
+   "must": [
+    "professor",
+    "bebedouro"
+   ],
+   "say": "A escola inteira riu. O professor riu. Até o bebedouro riu."
+  },
+  {
+   "voice": "murilo",
+   "text": "Ei, rei do galinheiro! Bota um ovo!",
+   "key": {
+    "ovo": "red"
+   },
+   "must": [
+    "galinheiro",
+    "bota"
+   ],
+   "say": "Ei, rei do galinheiro! Bota um ovo!"
+  },
+  {
+   "voice": "professor",
+   "text": "Silêncio! Davi, essa galinha fez a matrícula?",
+   "key": {
+    "matrícula": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "matrícula"
+   ],
+   "say": "Silêncio! Davi, essa galinha fez a matrícula?"
+  },
+  {
+   "voice": "marina",
+   "text": "Eu achei lindo!",
+   "key": {
+    "lindo": "yellow"
+   },
+   "must": [
+    "achei",
+    "lindo"
+   ],
+   "say": "Eu achei lindo!"
+  },
+  {
+   "voice": "davi",
+   "text": "Você está falando sério?",
+   "key": {
+    "sério": "yellow"
+   },
+   "must": [
+    "falando",
+    "sério"
+   ],
+   "say": "Você está falando sério?"
+  },
+  {
+   "voice": "marina",
+   "text": "Não. É horrível. Mas foi feito com amor.",
+   "key": {
+    "amor": "yellow"
+   },
+   "must": [
+    "horrível",
+    "feito"
+   ],
+   "say": "Não. É horrível. Mas foi feito com amor.",
+   "pause": 0.5
+  },
+  {
+   "voice": "davi",
+   "text": "Ela pediu para eu nunca tirar. E eu prometi.",
+   "key": {
+    "prometi": "yellow"
+   },
+   "must": [
+    "tirar",
+    "prometi"
+   ],
+   "say": "Ela pediu para eu nunca tirar. E eu prometi."
+  },
+  {
+   "voice": "narradora",
+   "text": "No recreio, o Murilo pegou a bola mais pesada do ginásio.",
+   "key": {
+    "ginásio": "red"
+   },
+   "must": [
+    "recreio",
+    "ginásio"
+   ],
+   "say": "No recreio, o Murilo pegou a bola mais pesada do ginásio."
+  },
+  {
+   "voice": "murilo",
+   "text": "Galinha voa? Vamos descobrir!",
+   "key": {
+    "descobrir": "red"
+   },
+   "must": [
+    "galinha",
+    "descobrir"
+   ],
+   "say": "Galinha voa? Vamos descobrir!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A bola virou um novelo de lã.",
+   "key": {
+    "lã": "yellow"
+   },
+   "must": [
+    "virou",
+    "novelo"
+   ],
+   "say": "A bola virou um novelo de lã.",
+   "pause": 0.7
+  },
+  {
+   "voice": "davi",
+   "text": "Eu não fiz nada!",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "nada"
+   ],
+   "say": "Eu não fiz nada!"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Claro que não. Quem fez fui eu.",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "claro",
+    "quem"
+   ],
+   "say": "Claro que não. Quem fez fui eu.",
+   "pause": 0.7
+  },
+  {
+   "voice": "davi",
+   "text": "A galinha falou?",
+   "key": {
+    "falou": "red"
+   },
+   "must": [
+    "galinha",
+    "falou"
+   ],
+   "say": "A galinha falou?"
+  },
+  {
+   "voice": "genoveva",
+   "text": "Falei. E fecha essa boca, menino. A sua avó era uma rainha.",
+   "key": {
+    "rainha": "yellow"
+   },
+   "must": [
+    "menino",
+    "rainha"
+   ],
+   "say": "Falei. E fecha essa boca, menino. A sua avó era uma rainha.",
+   "pause": 0.6
+  }
+ ]
+}

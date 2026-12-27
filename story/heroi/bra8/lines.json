@@ -1,0 +1,375 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "davi": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "genoveva": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.36,
+   "ex": 0.6
+  },
+  "marina": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "murilo": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.06,
+   "ex": 0.75
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "No domingo, a cidade acordou limpa. Limpa demais.",
+   "key": {
+    "demais": "red"
+   },
+   "must": [
+    "domingo",
+    "acordou"
+   ],
+   "say": "No domingo, a cidade acordou limpa. Limpa demais."
+  },
+  {
+   "voice": "narradora",
+   "text": "Sem foto na parede. Sem nome na praça. Sem receita de bolo.",
+   "key": {
+    "bolo": "yellow"
+   },
+   "must": [
+    "parede",
+    "receita"
+   ],
+   "say": "Sem foto na parede. Sem nome na praça. Sem receita de bolo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Os velhinhos ficavam na janela. E ninguém acenava.",
+   "key": {
+    "acenava": "red"
+   },
+   "must": [
+    "velhinhos",
+    "acenava"
+   ],
+   "say": "Os velhinhos ficavam na janela. E ninguém acenava.",
+   "pause": 0.5
+  },
+  {
+   "voice": "davi",
+   "text": "Mãe, de quem é essa cadeira vazia?",
+   "key": {
+    "vazia": "yellow"
+   },
+   "must": [
+    "cadeira",
+    "vazia"
+   ],
+   "say": "Mãe, de quem é essa cadeira vazia?"
+  },
+  {
+   "voice": "mae",
+   "text": "Eu não sei, filho. Acho que ela sempre foi vazia.",
+   "key": {
+    "vazia": "red"
+   },
+   "must": [
+    "sempre",
+    "vazia"
+   ],
+   "say": "Eu não sei, filho. Acho que ela sempre foi vazia.",
+   "pause": 1.0
+  },
+  {
+   "voice": "marina",
+   "text": "Davi, olha para mim! A sua avó se chamava Carmem!",
+   "key": {
+    "Carmem": "yellow"
+   },
+   "must": [
+    "chamava",
+    "carmem"
+   ],
+   "say": "Davi, olha para mim! A sua avó se chamava Carmem!"
+  },
+  {
+   "voice": "davi",
+   "text": "Desculpa. Eu não conheço nenhuma Carmem.",
+   "key": {
+    "Carmem": "red"
+   },
+   "must": [
+    "desculpa",
+    "nenhuma"
+   ],
+   "say": "Desculpa. Eu não conheço nenhuma Carmem.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Só a Marina lembrava. Porque ela anotava tudo no caderno.",
+   "key": {
+    "caderno": "yellow"
+   },
+   "must": [
+    "lembrava",
+    "caderno"
+   ],
+   "say": "Só a Marina lembrava. Porque ela anotava tudo no caderno."
+  },
+  {
+   "voice": "marina",
+   "text": "Dia doze: a avó do Davi me deu bolo. Dia treze: mais bolo. Dia quatorze: dor de barriga.",
+   "key": {
+    "barriga": "yellow"
+   },
+   "must": [
+    "quatorze",
+    "barriga"
+   ],
+   "say": "Dia doze: a avó do Davi me deu bolo. Dia treze: mais bolo. Dia quatorze: dor de barriga."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só faltava o bracelete. Mas ele não estava mais na cama.",
+   "key": {
+    "cama": "yellow"
+   },
+   "must": [
+    "faltava",
+    "bracelete"
+   ],
+   "say": "Só faltava o bracelete. Mas ele não estava mais na cama."
+  },
+  {
+   "voice": "narradora",
+   "text": "Estava com o Murilo.",
+   "key": {
+    "Murilo": "red"
+   },
+   "must": [
+    "estava",
+    "murilo"
+   ],
+   "say": "Estava com o Murilo.",
+   "pause": 0.8
+  },
+  {
+   "voice": "marina",
+   "text": "Você roubou a galinha?",
+   "key": {
+    "roubou": "red"
+   },
+   "must": [
+    "roubou",
+    "galinha"
+   ],
+   "say": "Você roubou a galinha?"
+  },
+  {
+   "voice": "murilo",
+   "text": "Eu achei no lixo. E não consegui deixar ela lá.",
+   "key": {
+    "lá": "yellow"
+   },
+   "must": [
+    "consegui",
+    "deixar"
+   ],
+   "say": "Eu achei no lixo. E não consegui deixar ela lá."
+  },
+  {
+   "voice": "marina",
+   "text": "Mas logo você?",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "logo",
+    "você"
+   ],
+   "say": "Mas logo você?"
+  },
+  {
+   "voice": "murilo",
+   "text": "O meu avô me deu um chapéu ridículo. Eu nunca usei perto dele. E, depois… não deu mais tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "ridículo",
+    "depois"
+   ],
+   "say": "O meu avô me deu um chapéu ridículo. Eu nunca usei perto dele. E, depois... não deu mais tempo.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Os dois correram. E colocaram o bracelete no braço do Davi.",
+   "key": {
+    "Davi": "yellow"
+   },
+   "must": [
+    "colocaram",
+    "bracelete"
+   ],
+   "say": "Os dois correram. E colocaram o bracelete no braço do Davi.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "E não aconteceu… nada.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "aconteceu",
+    "nada"
+   ],
+   "say": "E não aconteceu... nada."
+  },
+  {
+   "voice": "murilo",
+   "text": "Essa galinha está quebrada!",
+   "key": {
+    "quebrada": "red"
+   },
+   "must": [
+    "galinha",
+    "quebrada"
+   ],
+   "say": "Essa galinha está quebrada!"
+  },
+  {
+   "voice": "marina",
+   "text": "Não está. Quem tem que lembrar é ele.",
+   "key": {
+    "ele": "yellow"
+   },
+   "must": [
+    "quem",
+    "lembrar"
+   ],
+   "say": "Não está. Quem tem que lembrar é ele."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, a Marina tirou da mochila a última arma.",
+   "key": {
+    "arma": "yellow"
+   },
+   "must": [
+    "mochila",
+    "última"
+   ],
+   "say": "Aí, a Marina tirou da mochila a última arma."
+  },
+  {
+   "voice": "marina",
+   "text": "Bolo de fubá. Do dia doze.",
+   "key": {
+    "doze": "yellow"
+   },
+   "must": [
+    "fubá",
+    "doze"
+   ],
+   "say": "Bolo de fubá. Do dia doze."
+  },
+  {
+   "voice": "murilo",
+   "text": "Isso aí tem três semanas!",
+   "key": {
+    "semanas": "red"
+   },
+   "must": [
+    "três",
+    "semanas"
+   ],
+   "say": "Isso aí tem três semanas!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Davi deu uma mordida. E a cozinha inteira voltou. O rádio. O café. A risada.",
+   "key": {
+    "risada": "yellow"
+   },
+   "must": [
+    "cozinha",
+    "inteira"
+   ],
+   "say": "O Davi deu uma mordida. E a cozinha inteira voltou. O rádio. O café. A risada.",
+   "pause": 1.6
+  },
+  {
+   "voice": "davi",
+   "text": "Vovó… Carmem.",
+   "key": {
+    "Carmem": "yellow"
+   },
+   "must": [
+    "vovó",
+    "carmem"
+   ],
+   "say": "Vovó... Carmem.",
+   "pause": 1.4
+  },
+  {
+   "voice": "genoveva",
+   "text": "Até que enfim! Eu dormi de mau jeito!",
+   "key": {
+    "jeito": "yellow"
+   },
+   "must": [
+    "dormi",
+    "jeito"
+   ],
+   "say": "Até que enfim! Eu dormi de mau jeito!"
+  },
+  {
+   "voice": "davi",
+   "text": "Me desculpa, Genoveva. Eu quebrei a promessa.",
+   "key": {
+    "promessa": "red"
+   },
+   "must": [
+    "genoveva",
+    "promessa"
+   ],
+   "say": "Me desculpa, Genoveva. Eu quebrei a promessa."
+  },
+  {
+   "voice": "genoveva",
+   "text": "Promessa é igual crochê, menino. Errou o ponto, faz de novo.",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "promessa",
+    "menino"
+   ],
+   "say": "Promessa é igual crochê, menino. Errou o ponto, faz de novo.",
+   "pause": 1.0
+  }
+ ]
+}
