@@ -272,7 +272,7 @@ murilo|Você ficou _maluco_?
 apagador|Uma das mangas é *torta*.
 davi|Essa fui eu que *fiz*.|.9
 narradora|O Apagador vestiu o casaco. E, pela primeira vez em cem anos, ficou *quentinho*.|1.0
-narradora|O giz foi caindo. E, lá dentro, tinha só uma lembrança *pequenininha*.
+narradora|O giz foi caindo. E, lá dentro, tinha só uma lembrança bem *pequena*.
 davi|Você vai se chamar *Fubá*.|.8
 narradora|Aí, sem ninguém encostar nele… o cofre *abriu*.|2.2
 genoveva|Nunca foi sobre juntar os cinco artefatos. Era sobre dar o *último*.|.9

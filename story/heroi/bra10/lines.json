@@ -206,15 +206,15 @@
   },
   {
    "voice": "narradora",
-   "text": "O giz foi caindo. E, lá dentro, tinha só uma lembrança pequenininha.",
+   "text": "O giz foi caindo. E, lá dentro, tinha só uma lembrança bem pequena.",
    "key": {
-    "pequenininha": "yellow"
+    "pequena": "yellow"
    },
    "must": [
     "lembrança",
-    "pequenininha"
+    "pequena"
    ],
-   "say": "O giz foi caindo. E, lá dentro, tinha só uma lembrança pequenininha."
+   "say": "O giz foi caindo. E, lá dentro, tinha só uma lembrança bem pequena."
   },
   {
    "voice": "davi",
