@@ -30,7 +30,7 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "O Davi levou a galinha para o banheiro. Era uma conversa particular.",
+   "text": "O menino levou a galinha para o banheiro. Era uma conversa particular.",
    "key": {
     "particular": "yellow"
    },
@@ -38,7 +38,7 @@
     "conversa",
     "particular"
    ],
-   "say": "O Davi levou a galinha para o banheiro. Era uma conversa particular."
+   "say": "O menino levou a galinha para o banheiro. Era uma conversa particular."
   },
   {
    "voice": "davi",
@@ -285,7 +285,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Ele era feito de pó de giz. E da tristeza de quem foi esquecido.",
+   "text": "Ele era feito de poeira de giz. E da tristeza de quem foi esquecido.",
    "key": {
     "esquecido": "red"
    },
@@ -293,7 +293,7 @@
     "tristeza",
     "esquecido"
    ],
-   "say": "Ele era feito de pó de giz. E da tristeza de quem foi esquecido."
+   "say": "Ele era feito de poeira de giz. E da tristeza de quem foi esquecido."
   },
   {
    "voice": "apagador",

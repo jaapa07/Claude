@@ -56,7 +56,7 @@ narradora|Aí, o céu ficou branco. E uma parte do reino… _sumiu_.|1.0
 davi|O que foi _isso_?
 genoveva|Foi o _Apagador_. Ele come lembrança. Quem ninguém lembra… *desaparece*.
 apagador|Um menino? A Carmem mandou um _menino_?
-narradora|Ele era feito de pó de giz. E da tristeza de quem foi _esquecido_.
+narradora|Ele era feito de poeira de giz. E da tristeza de quem foi _esquecido_.
 apagador|Eu vou apagar a sua avó. Pedacinho por _pedacinho_.
 davi|Ninguém apaga a minha *avó*!|1.0
 narradora|Foi uma frase linda. Pena que a voz dele *desafinou*.
