@@ -45,7 +45,7 @@
  "lines": [
   {
    "voice": "tomas",
-   "text": "Socorro! O cachorro fala! O cachorro fala!",
+   "text": "Gente do céu! O cachorro fala! O cachorro fala!",
    "key": {
     "fala": "red"
    },
@@ -53,7 +53,7 @@
     "cachorro",
     "cachorro"
    ],
-   "say": "Socorro! O cachorro fala! O cachorro fala!"
+   "say": "Gente do céu! O cachorro fala! O cachorro fala!"
   },
   {
    "voice": "farofa",

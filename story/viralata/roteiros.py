@@ -33,7 +33,7 @@ farofa|Nasceu, sim. E esse pão está _duro_.|1.0
 tomas|Você… você _falou_?
 farofa|Falei. Agora, fecha essa boca. A sua e a do *sapato*.|.6'''
 E[2]='''
-tomas|Socorro! O cachorro fala! O cachorro _fala_!
+tomas|Gente do céu! O cachorro fala! O cachorro _fala_!
 farofa|Grita mais alto. O outro bairro ainda não *ouviu*.
 narradora|O Tomás levou o cachorro para casa. Deu banho, deu comida e deu um *nome*.
 tomas|Você vai se chamar *Farofa*.
