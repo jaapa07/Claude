@@ -17,12 +17,12 @@ narradora|O Beto tinha dez anos, nota dez em tudo, e um intestino com opinião *
 beto|Professora, eu posso ir ao *banheiro*?
 norma|Beto, você pode ir para _casa_.
 narradora|Ninguém sentava perto dele. Tinha a fileira um, a fileira dois… e a zona de _evacuação_.
-narradora|Só uma pessoa sentava do lado. A *Duda*.
-duda|Oi! Eu tenho o nariz entupido desde o *berçário*.|.4
+narradora|Só uma pessoa sentava ao lado dele. Era a menina *Duda*.
+duda|Oi! O meu nariz é entupido desde o dia em que eu *nasci*!|.4
 beto|Você não sente *nada*?
 duda|Eu sinto *amizade*.|.5
 pacoca|E eu sinto _tudo_.
-narradora|Aquele era o Paçoca, o hamster da turma. Ele corria na roda, e ninguém sabia o *motivo*.
+narradora|Aquele era o Paçoca, o hamster da turma. Ele corria na roda, e ninguém sabia o *motivo*.||Aquele era o Paçoca, o rámister da turma. Ele corria na roda, e ninguém sabia o motivo.
 pacoca|Eu corro para longe. A roda é que não *ajuda*.
 narradora|No recreio, o Valtinho pegou o *microfone* da escola.
 valtinho|Atenção, escola! O Beto vai fazer uma apresentação! De _gás_!

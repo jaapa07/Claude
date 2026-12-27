@@ -177,27 +177,27 @@
   },
   {
    "voice": "narradora",
-   "text": "Só uma pessoa sentava do lado. A Duda.",
+   "text": "Só uma pessoa sentava ao lado dele. Era a menina Duda.",
    "key": {
     "Duda": "yellow"
    },
    "must": [
-    "pessoa",
-    "sentava"
+    "sentava",
+    "menina"
    ],
-   "say": "Só uma pessoa sentava do lado. A Duda."
+   "say": "Só uma pessoa sentava ao lado dele. Era a menina Duda."
   },
   {
    "voice": "duda",
-   "text": "Oi! Eu tenho o nariz entupido desde o berçário.",
+   "text": "Oi! O meu nariz é entupido desde o dia em que eu nasci!",
    "key": {
-    "berçário": "yellow"
+    "nasci": "yellow"
    },
    "must": [
     "entupido",
-    "berçário"
+    "nasci"
    ],
-   "say": "Oi! Eu tenho o nariz entupido desde o berçário.",
+   "say": "Oi! O meu nariz é entupido desde o dia em que eu nasci!",
    "pause": 0.4
   },
   {
@@ -247,7 +247,7 @@
     "hamster",
     "ninguém"
    ],
-   "say": "Aquele era o Paçoca, o hamster da turma. Ele corria na roda, e ninguém sabia o motivo."
+   "say": "Aquele era o Paçoca, o rámister da turma. Ele corria na roda, e ninguém sabia o motivo."
   },
   {
    "voice": "pacoca",
