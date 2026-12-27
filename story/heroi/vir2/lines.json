@@ -1,0 +1,389 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "valentina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "diretora": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "tomas",
+   "text": "Socorro! O cachorro fala! O cachorro fala!",
+   "key": {
+    "fala": "red"
+   },
+   "must": [
+    "cachorro",
+    "cachorro"
+   ],
+   "say": "Socorro! O cachorro fala! O cachorro fala!"
+  },
+  {
+   "voice": "farofa",
+   "text": "Grita mais alto. O outro bairro ainda não ouviu.",
+   "key": {
+    "ouviu": "yellow"
+   },
+   "must": [
+    "bairro",
+    "ouviu"
+   ],
+   "say": "Grita mais alto. O outro bairro ainda não ouviu."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás levou o cachorro para casa. Deu banho, deu comida e deu um nome.",
+   "key": {
+    "nome": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "comida"
+   ],
+   "say": "O Tomás levou o cachorro para casa. Deu banho, deu comida e deu um nome."
+  },
+  {
+   "voice": "tomas",
+   "text": "Você vai se chamar Farofa.",
+   "key": {
+    "Farofa": "yellow"
+   },
+   "must": [
+    "chamar",
+    "farofa"
+   ],
+   "say": "Você vai se chamar Farofa."
+  },
+  {
+   "voice": "farofa",
+   "text": "Eu tinha pensado em Alexandre.",
+   "key": {
+    "Alexandre": "yellow"
+   },
+   "must": [
+    "pensado",
+    "alexandre"
+   ],
+   "say": "Eu tinha pensado em Alexandre."
+  },
+  {
+   "voice": "narradora",
+   "text": "A casa tinha um cômodo só. A sala era o quarto. E o quarto era a cozinha.",
+   "key": {
+    "cozinha": "yellow"
+   },
+   "must": [
+    "quarto",
+    "quarto",
+    "cozinha"
+   ],
+   "say": "A casa tinha um cômodo só. A sala era o quarto. E o quarto era a cozinha."
+  },
+  {
+   "voice": "mae",
+   "text": "Filho, de onde veio esse cachorro?",
+   "key": {
+    "cachorro": "yellow"
+   },
+   "must": [
+    "filho",
+    "cachorro"
+   ],
+   "say": "Filho, de onde veio esse cachorro?"
+  },
+  {
+   "voice": "tomas",
+   "text": "Mãe, ele fala! Fala, Farofa! Fala!",
+   "key": {
+    "Fala": "red"
+   },
+   "must": [
+    "fala",
+    "farofa",
+    "fala"
+   ],
+   "say": "Mãe, ele fala! Fala, Farofa! Fala!"
+  },
+  {
+   "voice": "farofa",
+   "text": "Au! Au! Au!",
+   "key": {},
+   "must": [],
+   "say": "Au! Au! Au!",
+   "pause": 0.8
+  },
+  {
+   "voice": "mae",
+   "text": "Que bonitinho. Agora, vai dormir, filho.",
+   "key": {
+    "dormir": "yellow"
+   },
+   "must": [
+    "bonitinho",
+    "dormir"
+   ],
+   "say": "Que bonitinho. Agora, vai dormir, filho."
+  },
+  {
+   "voice": "narradora",
+   "text": "A mãe dele costurava até as duas da manhã. E colava o sapato até as três.",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "costurava",
+    "sapato"
+   ],
+   "say": "A mãe dele costurava até as duas da manhã. E colava o sapato até as três."
+  },
+  {
+   "voice": "farofa",
+   "text": "Menino, eu tenho um faro especial. Eu farejo o futuro.",
+   "key": {
+    "futuro": "yellow"
+   },
+   "must": [
+    "especial",
+    "futuro"
+   ],
+   "say": "Menino, eu tenho um faro especial. Eu farejo o futuro."
+  },
+  {
+   "voice": "tomas",
+   "text": "E o meu futuro tem cheiro de quê?",
+   "key": {
+    "quê": "yellow"
+   },
+   "must": [
+    "futuro",
+    "cheiro"
+   ],
+   "say": "E o meu futuro tem cheiro de quê?"
+  },
+  {
+   "voice": "farofa",
+   "text": "O seu futuro cheira a pastel.",
+   "key": {
+    "pastel": "yellow"
+   },
+   "must": [
+    "cheira",
+    "pastel"
+   ],
+   "say": "O seu futuro cheira a pastel.",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu vou vender pastel?",
+   "key": {
+    "pastel": "yellow"
+   },
+   "must": [
+    "vender",
+    "pastel"
+   ],
+   "say": "Eu vou vender pastel?"
+  },
+  {
+   "voice": "farofa",
+   "text": "Não sei. O faro é bom, mas não vem com legenda.",
+   "key": {
+    "legenda": "red"
+   },
+   "must": [
+    "faro",
+    "legenda"
+   ],
+   "say": "Não sei. O faro é bom, mas não vem com legenda."
+  },
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, a aula era sobre as férias.",
+   "key": {
+    "férias": "yellow"
+   },
+   "must": [
+    "seguinte",
+    "férias"
+   ],
+   "say": "No dia seguinte, a aula era sobre as férias."
+  },
+  {
+   "voice": "valentina",
+   "text": "Eu fui para Paris. Achei pequeno.",
+   "key": {
+    "pequeno": "red"
+   },
+   "must": [
+    "achei",
+    "pequeno"
+   ],
+   "say": "Eu fui para Paris. Achei pequeno."
+  },
+  {
+   "voice": "enrico",
+   "text": "Eu fui esquiar na Suíça. O meu pai comprou a montanha.",
+   "key": {
+    "montanha": "yellow"
+   },
+   "must": [
+    "comprou",
+    "montanha"
+   ],
+   "say": "Eu fui esquiar na Suíça. O meu pai comprou a montanha."
+  },
+  {
+   "voice": "diretora",
+   "text": "E você, Tomás? Para onde você foi?",
+   "key": {
+    "foi": "yellow"
+   },
+   "must": [
+    "você",
+    "tomás",
+    "você"
+   ],
+   "say": "E você, Tomás? Para onde você foi?",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele travou. E o Farofa apareceu na janela.",
+   "key": {
+    "janela": "red"
+   },
+   "must": [
+    "apareceu",
+    "janela"
+   ],
+   "say": "Ele travou. E o Farofa apareceu na janela."
+  },
+  {
+   "voice": "farofa",
+   "text": "Regra número um. Quem conta a piada primeiro é o dono dela.",
+   "key": {
+    "dono": "yellow"
+   },
+   "must": [
+    "número",
+    "primeiro"
+   ],
+   "say": "Regra número um. Quem conta a piada primeiro é o dono dela.",
+   "pause": 0.7
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu fui para a fila do posto. Quatorze dias, com tudo incluso!",
+   "key": {
+    "posto": "yellow"
+   },
+   "must": [
+    "quatorze",
+    "incluso"
+   ],
+   "say": "Eu fui para a fila do posto. Quatorze dias, com tudo incluso!",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "Tinha vista para a parede. E, no último dia… eu fui atendido!",
+   "key": {
+    "atendido": "yellow"
+   },
+   "must": [
+    "último",
+    "atendido"
+   ],
+   "say": "Tinha vista para a parede. E, no último dia... eu fui atendido!",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "A Helena riu. O zelador riu. E até a Valentina riu, escondida.",
+   "key": {
+    "escondida": "yellow"
+   },
+   "must": [
+    "valentina",
+    "escondida"
+   ],
+   "say": "A Helena riu. O zelador riu. E até a Valentina riu, escondida."
+  },
+  {
+   "voice": "enrico",
+   "text": "Vocês estão rindo dele!",
+   "key": {
+    "dele": "red"
+   },
+   "must": [
+    "estão",
+    "rindo"
+   ],
+   "say": "Vocês estão rindo dele!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Não. Dessa vez, eles estão rindo comigo.",
+   "key": {
+    "comigo": "yellow"
+   },
+   "must": [
+    "rindo",
+    "comigo"
+   ],
+   "say": "Não. Dessa vez, eles estão rindo comigo.",
+   "pause": 0.8
+  },
+  {
+   "voice": "farofa",
+   "text": "Olha aí o cheiro. É pastel.",
+   "key": {
+    "pastel": "yellow"
+   },
+   "must": [
+    "cheiro",
+    "pastel"
+   ],
+   "say": "Olha aí o cheiro. É pastel.",
+   "pause": 0.6
+  }
+ ]
+}

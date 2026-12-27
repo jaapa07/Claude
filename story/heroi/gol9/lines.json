@@ -1,0 +1,376 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "pai": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.5
+  },
+  "locutor": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9
+  },
+  "brutamonte": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Copa do Planeta tinha trinta e duas seleções. E uma cabra.",
+   "key": {
+    "cabra": "yellow"
+   },
+   "must": [
+    "planeta",
+    "seleções"
+   ],
+   "say": "A Copa do Planeta tinha trinta e duas seleções. E uma cabra."
+  },
+  {
+   "voice": "locutor",
+   "text": "Começa a copa! É a Goiabânia contra a gelada Gelândia!",
+   "key": {
+    "Gelândia": "red"
+   },
+   "must": [
+    "goiabânia",
+    "gelândia"
+   ],
+   "say": "Começa a copa! É a Goiabânia contra a gelada Gelândia!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O campo era de gelo. O Grilo escorregou. E gostou.",
+   "key": {
+    "gostou": "yellow"
+   },
+   "must": [
+    "escorregou",
+    "gostou"
+   ],
+   "say": "O campo era de gelo. O Grilo escorregou. E gostou."
+  },
+  {
+   "voice": "grilo",
+   "text": "Drible do picolé fujão!",
+   "key": {
+    "fujão": "yellow"
+   },
+   "must": [
+    "drible",
+    "picolé"
+   ],
+   "say": "Drible do picolé fujão!",
+   "pause": 1.6
+  },
+  {
+   "voice": "locutor",
+   "text": "Ele está patinando! Três a zero para a Goiabânia!",
+   "key": {
+    "Goiabânia": "yellow"
+   },
+   "must": [
+    "patinando",
+    "goiabânia"
+   ],
+   "say": "Ele está patinando! Três a zero para a Goiabânia!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Depois, veio a Robolândia. Onze robôs. E nenhum sorriso.",
+   "key": {
+    "sorriso": "yellow"
+   },
+   "must": [
+    "robolândia",
+    "sorriso"
+   ],
+   "say": "Depois, veio a Robolândia. Onze robôs. E nenhum sorriso."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles calculavam todos os dribles. Menos um que ainda não existia.",
+   "key": {
+    "existia": "yellow"
+   },
+   "must": [
+    "calculavam",
+    "existia"
+   ],
+   "say": "Eles calculavam todos os dribles. Menos um que ainda não existia."
+  },
+  {
+   "voice": "grilo",
+   "text": "Drible do… eu não pensei num nome!",
+   "key": {
+    "nome": "yellow"
+   },
+   "must": [
+    "drible",
+    "pensei"
+   ],
+   "say": "Drible do... eu não pensei num nome!",
+   "pause": 1.6
+  },
+  {
+   "voice": "locutor",
+   "text": "Deu erro no sistema! O zagueiro pegou fogo!",
+   "key": {
+    "fogo": "red"
+   },
+   "must": [
+    "sistema",
+    "zagueiro"
+   ],
+   "say": "Deu erro no sistema! O zagueiro pegou fogo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Na semifinal, a seleção da Vampirânia. Eles só jogavam de noite.",
+   "key": {
+    "Vampirânia": "red"
+   },
+   "must": [
+    "semifinal",
+    "vampirânia"
+   ],
+   "say": "Na semifinal, a seleção da Vampirânia. Eles só jogavam de noite."
+  },
+  {
+   "voice": "grilo",
+   "text": "Seu juiz! Acende o refletor!",
+   "key": {
+    "refletor": "yellow"
+   },
+   "must": [
+    "acende",
+    "refletor"
+   ],
+   "say": "Seu juiz! Acende o refletor!",
+   "pause": 1.4
+  },
+  {
+   "voice": "locutor",
+   "text": "Viraram pó! A Goiabânia está na final!",
+   "key": {
+    "final": "red"
+   },
+   "must": [
+    "viraram",
+    "goiabânia"
+   ],
+   "say": "Viraram pó! A Goiabânia está na final!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O país inteiro parou. Até quem não gosta de futebol fingiu que entendia.",
+   "key": {
+    "entendia": "yellow"
+   },
+   "must": [
+    "futebol",
+    "entendia"
+   ],
+   "say": "O país inteiro parou. Até quem não gosta de futebol fingiu que entendia."
+  },
+  {
+   "voice": "manuela",
+   "text": "Eu já sei quem é o adversário. É melhor você sentar.",
+   "key": {
+    "sentar": "yellow"
+   },
+   "must": [
+    "adversário",
+    "sentar"
+   ],
+   "say": "Eu já sei quem é o adversário. É melhor você sentar."
+  },
+  {
+   "voice": "grilo",
+   "text": "Eu já estou sentado?",
+   "key": {
+    "sentado": "red"
+   },
+   "must": [
+    "estou",
+    "sentado"
+   ],
+   "say": "Eu já estou sentado?"
+  },
+  {
+   "voice": "manuela",
+   "text": "Desculpa. Eu não tinha percebido.",
+   "key": {
+    "percebido": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "percebido"
+   ],
+   "say": "Desculpa. Eu não tinha percebido."
+  },
+  {
+   "voice": "narradora",
+   "text": "Era a Gigantônia. A mesma que ganhou do pai dele. E o capitão era o Brutamonte.",
+   "key": {
+    "Brutamonte": "red"
+   },
+   "must": [
+    "gigantônia",
+    "brutamonte"
+   ],
+   "say": "Era a Gigantônia. A mesma que ganhou do pai dele. E o capitão era o Brutamonte.",
+   "pause": 0.7
+  },
+  {
+   "voice": "brutamonte",
+   "text": "O inseto voltou. Que bom. Eu gosto de pisar duas vezes.",
+   "key": {
+    "vezes": "red"
+   },
+   "must": [
+    "inseto",
+    "voltou"
+   ],
+   "say": "O inseto voltou. Que bom. Eu gosto de pisar duas vezes."
+  },
+  {
+   "voice": "grilo",
+   "text": "Eu não tenho medo de você!",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "tenho",
+    "você"
+   ],
+   "say": "Eu não tenho medo de você!"
+  },
+  {
+   "voice": "brutamonte",
+   "text": "O seu joelho está tremendo.",
+   "key": {
+    "tremendo": "red"
+   },
+   "must": [
+    "joelho",
+    "tremendo"
+   ],
+   "say": "O seu joelho está tremendo."
+  },
+  {
+   "voice": "grilo",
+   "text": "Ele não está tremendo. Ele está dançando.",
+   "key": {
+    "dançando": "yellow"
+   },
+   "must": [
+    "tremendo",
+    "dançando"
+   ],
+   "say": "Ele não está tremendo. Ele está dançando.",
+   "pause": 0.7
+  },
+  {
+   "voice": "pai",
+   "text": "Filho… eu estou na porta do estádio. E eu não consigo entrar.",
+   "key": {
+    "entrar": "red"
+   },
+   "must": [
+    "estádio",
+    "consigo"
+   ],
+   "say": "Filho... eu estou na porta do estádio. E eu não consigo entrar.",
+   "pause": 0.8
+  },
+  {
+   "voice": "grilo",
+   "text": "Pai, eu tenho orgulho das suas vinte e nove defesas.",
+   "key": {
+    "defesas": "yellow"
+   },
+   "must": [
+    "orgulho",
+    "defesas"
+   ],
+   "say": "Pai, eu tenho orgulho das suas vinte e nove defesas."
+  },
+  {
+   "voice": "pai",
+   "text": "E do número trinta?",
+   "key": {
+    "trinta": "red"
+   },
+   "must": [
+    "número",
+    "trinta"
+   ],
+   "say": "E do número trinta?",
+   "pause": 0.6
+  },
+  {
+   "voice": "grilo",
+   "text": "Dele também. Foi ele que trouxe o senhor para casa.",
+   "key": {
+    "casa": "yellow"
+   },
+   "must": [
+    "trouxe",
+    "senhor"
+   ],
+   "say": "Dele também. Foi ele que trouxe o senhor para casa.",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "E, depois de vinte anos, o pipoqueiro atravessou o portão.",
+   "key": {
+    "portão": "yellow"
+   },
+   "must": [
+    "pipoqueiro",
+    "atravessou"
+   ],
+   "say": "E, depois de vinte anos, o pipoqueiro atravessou o portão.",
+   "pause": 1.1
+  },
+  {
+   "voice": "locutor",
+   "text": "Atenção, planeta! Vai começar a grande final!",
+   "key": {
+    "final": "red"
+   },
+   "must": [
+    "planeta",
+    "começar"
+   ],
+   "say": "Atenção, planeta! Vai começar a grande final!",
+   "pause": 0.8
+  }
+ ]
+}

@@ -1,0 +1,530 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "jorjao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.75
+  },
+  "pai": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.5
+  },
+  "treinador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.6
+  },
+  "locutor": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9
+  },
+  "brutamonte": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "locutor",
+   "text": "Boa noite, planeta! É Goiabânia contra Gigantônia! A final do século!",
+   "key": {
+    "século": "red"
+   },
+   "must": [
+    "goiabânia",
+    "gigantônia"
+   ],
+   "say": "Boa noite, planeta! É Goiabânia contra Gigantônia! A final do século!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A Gigantônia entrou em campo. E o campo afundou.",
+   "key": {
+    "afundou": "yellow"
+   },
+   "must": [
+    "gigantônia",
+    "afundou"
+   ],
+   "say": "A Gigantônia entrou em campo. E o campo afundou.",
+   "pause": 0.8
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Primeiro, eu faço um gol. Depois, eu faço um suco de inseto.",
+   "key": {
+    "inseto": "red"
+   },
+   "must": [
+    "primeiro",
+    "inseto"
+   ],
+   "say": "Primeiro, eu faço um gol. Depois, eu faço um suco de inseto."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aos dez minutos, o Brutamonte chutou. A rede foi parar no estacionamento.",
+   "key": {
+    "estacionamento": "yellow"
+   },
+   "must": [
+    "brutamonte",
+    "estacionamento"
+   ],
+   "say": "Aos dez minutos, o Brutamonte chutou. A rede foi parar no estacionamento.",
+   "pause": 0.8
+  },
+  {
+   "voice": "treinador",
+   "text": "Grilo! Larga essa água! Você vai entrar!",
+   "key": {
+    "entrar": "yellow"
+   },
+   "must": [
+    "larga",
+    "entrar"
+   ],
+   "say": "Grilo! Larga essa água! Você vai entrar!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Caneta sem tampa! Elástico de cueca! Pedalada de triciclo!",
+   "key": {
+    "triciclo": "yellow"
+   },
+   "must": [
+    "pedalada",
+    "triciclo"
+   ],
+   "say": "Caneta sem tampa! Elástico de cueca! Pedalada de triciclo!",
+   "pause": 2.2
+  },
+  {
+   "voice": "locutor",
+   "text": "Passou por um, por dois, por todo mundo! A Goiabânia empatou!",
+   "key": {
+    "empatou": "yellow"
+   },
+   "must": [
+    "goiabânia",
+    "empatou"
+   ],
+   "say": "Passou por um, por dois, por todo mundo! A Goiabânia empatou!"
+  },
+  {
+   "voice": "jorjao",
+   "text": "Esse é o meu amigo! Fui eu que descobri! Mais ou menos!",
+   "key": {
+    "menos": "yellow"
+   },
+   "must": [
+    "descobri",
+    "menos"
+   ],
+   "say": "Esse é o meu amigo! Fui eu que descobri! Mais ou menos!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Um a um. Faltava um minuto. E o Brutamonte partiu com a bola.",
+   "key": {
+    "bola": "red"
+   },
+   "must": [
+    "faltava",
+    "brutamonte"
+   ],
+   "say": "Um a um. Faltava um minuto. E o Brutamonte partiu com a bola."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Jorjão se jogou na frente dele. Com o corpo inteiro. E não levantou.",
+   "key": {
+    "levantou": "red"
+   },
+   "must": [
+    "inteiro",
+    "levantou"
+   ],
+   "say": "O Jorjão se jogou na frente dele. Com o corpo inteiro. E não levantou.",
+   "pause": 1.1
+  },
+  {
+   "voice": "locutor",
+   "text": "O goleiro se machucou! E é pênalti para a Gigantônia!",
+   "key": {
+    "pênalti": "red"
+   },
+   "must": [
+    "machucou",
+    "gigantônia"
+   ],
+   "say": "O goleiro se machucou! E é pênalti para a Gigantônia!",
+   "pause": 0.6
+  },
+  {
+   "voice": "treinador",
+   "text": "Acabaram as substituições. Quem é que vai para o gol?",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "acabaram",
+    "substituições"
+   ],
+   "say": "Acabaram as substituições. Quem é que vai para o gol?",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O estádio ficou em silêncio. Ninguém deu nem um passo.",
+   "key": {
+    "passo": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "ninguém"
+   ],
+   "say": "O estádio ficou em silêncio. Ninguém deu nem um passo."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Grilo… vai para o gol.",
+   "key": {
+    "gol": "yellow"
+   },
+   "must": [
+    "grilo",
+    "para"
+   ],
+   "say": "Grilo... vai para o gol.",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Era a mesma frase de sempre. Só que, agora, era um pedido.",
+   "key": {
+    "pedido": "yellow"
+   },
+   "must": [
+    "sempre",
+    "pedido"
+   ],
+   "say": "Era a mesma frase de sempre. Só que, agora, era um pedido.",
+   "pause": 0.6
+  },
+  {
+   "voice": "grilo",
+   "text": "Pode deixar. Esse lugar eu conheço.",
+   "key": {
+    "conheço": "yellow"
+   },
+   "must": [
+    "deixar",
+    "conheço"
+   ],
+   "say": "Pode deixar. Esse lugar eu conheço.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele calçou as luvas velhas. E, na arquibancada, o pai dele levantou.",
+   "key": {
+    "levantou": "yellow"
+   },
+   "must": [
+    "arquibancada",
+    "levantou"
+   ],
+   "say": "Ele calçou as luvas velhas. E, na arquibancada, o pai dele levantou.",
+   "pause": 1.0
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Um goleiro desse tamanho? Eu acerto de olho fechado!",
+   "key": {
+    "fechado": "red"
+   },
+   "must": [
+    "tamanho",
+    "fechado"
+   ],
+   "say": "Um goleiro desse tamanho? Eu acerto de olho fechado!"
+  },
+  {
+   "voice": "pai",
+   "text": "Não olha para a bola, filho. Olha para o medo.",
+   "key": {
+    "medo": "red"
+   },
+   "must": [
+    "filho",
+    "medo"
+   ],
+   "say": "Não olha para a bola, filho. Olha para o medo."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Grilo olhou. E, lá no fundo do gigante, tinha um menino. Com medo de errar.",
+   "key": {
+    "errar": "red"
+   },
+   "must": [
+    "gigante",
+    "menino"
+   ],
+   "say": "O Grilo olhou. E, lá no fundo do gigante, tinha um menino. Com medo de errar.",
+   "pause": 0.9
+  },
+  {
+   "voice": "grilo",
+   "text": "Você também não pode errar nunca, não é?",
+   "key": {
+    "nunca": "yellow"
+   },
+   "must": [
+    "também",
+    "nunca"
+   ],
+   "say": "Você também não pode errar nunca, não é?",
+   "pause": 0.7
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Cala essa boca!",
+   "key": {
+    "boca": "red"
+   },
+   "must": [
+    "essa",
+    "boca"
+   ],
+   "say": "Cala essa boca!",
+   "pause": 2.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi a defesa número trinta da família.",
+   "key": {
+    "trinta": "yellow"
+   },
+   "must": [
+    "trinta",
+    "família"
+   ],
+   "say": "Foi a defesa número trinta da família.",
+   "pause": 1.3
+  },
+  {
+   "voice": "locutor",
+   "text": "Defendeu! O pequenininho defendeu!",
+   "key": {
+    "defendeu": "red"
+   },
+   "must": [
+    "pequenininho",
+    "defendeu"
+   ],
+   "say": "Defendeu! O pequenininho defendeu!"
+  },
+  {
+   "voice": "jorjao",
+   "text": "Volta para o gol! Não! Espera! Corre! Corre!",
+   "key": {
+    "Corre": "yellow"
+   },
+   "must": [
+    "espera",
+    "corre",
+    "corre"
+   ],
+   "say": "Volta para o gol! Não! Espera! Corre! Corre!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele correu. Igual à primeira vez. Do gol até o outro gol.",
+   "key": {
+    "gol": "yellow"
+   },
+   "must": [
+    "correu",
+    "primeira"
+   ],
+   "say": "E ele correu. Igual à primeira vez. Do gol até o outro gol.",
+   "pause": 0.8
+  },
+  {
+   "voice": "grilo",
+   "text": "Salto do Grilo!",
+   "key": {
+    "Grilo": "yellow"
+   },
+   "must": [
+    "salto",
+    "grilo"
+   ],
+   "say": "Salto do Grilo!",
+   "pause": 3.2
+  },
+  {
+   "voice": "locutor",
+   "text": "A Goiabânia é campeã do planeta! Campeã do planeta!",
+   "key": {
+    "Campeã": "red"
+   },
+   "must": [
+    "goiabânia",
+    "planeta",
+    "planeta"
+   ],
+   "say": "A Goiabânia é campeã do planeta! Campeã do planeta!",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E oitenta mil pessoas ficaram em silêncio. Só para ouvir.",
+   "key": {
+    "ouvir": "yellow"
+   },
+   "must": [
+    "ficaram",
+    "silêncio"
+   ],
+   "say": "E oitenta mil pessoas ficaram em silêncio. Só para ouvir.",
+   "pause": 2.2
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Ei, inseto. Você me ensina esse pulo?",
+   "key": {
+    "pulo": "yellow"
+   },
+   "must": [
+    "inseto",
+    "ensina"
+   ],
+   "say": "Ei, inseto. Você me ensina esse pulo?"
+  },
+  {
+   "voice": "grilo",
+   "text": "Ensino. Mas, primeiro, você abaixa.",
+   "key": {
+    "abaixa": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "abaixa"
+   ],
+   "say": "Ensino. Mas, primeiro, você abaixa.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele foi eleito o melhor do mundo. Subiu no palco. E sumiu atrás da taça.",
+   "key": {
+    "taça": "yellow"
+   },
+   "must": [
+    "eleito",
+    "melhor"
+   ],
+   "say": "Ele foi eleito o melhor do mundo. Subiu no palco. E sumiu atrás da taça.",
+   "pause": 0.8
+  },
+  {
+   "voice": "grilo",
+   "text": "Essa taça não é minha. Pai… vem cá.",
+   "key": {
+    "cá": "yellow"
+   },
+   "must": [
+    "taça",
+    "minha"
+   ],
+   "say": "Essa taça não é minha. Pai... vem cá.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E, vinte anos depois, o estádio inteiro aplaudiu o goleiro.",
+   "key": {
+    "goleiro": "yellow"
+   },
+   "must": [
+    "aplaudiu",
+    "goleiro"
+   ],
+   "say": "E, vinte anos depois, o estádio inteiro aplaudiu o goleiro.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, a cabra comeu a taça.",
+   "key": {
+    "taça": "red"
+   },
+   "must": [
+    "cabra",
+    "comeu"
+   ],
+   "say": "Aí, a cabra comeu a taça.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Meses depois, no campinho, uma menina bem pequena ficou por último.",
+   "key": {
+    "último": "red"
+   },
+   "must": [
+    "campinho",
+    "pequena"
+   ],
+   "say": "Meses depois, no campinho, uma menina bem pequena ficou por último."
+  },
+  {
+   "voice": "grilo",
+   "text": "Ei! Em que posição você quer jogar?",
+   "key": {
+    "jogar": "yellow"
+   },
+   "must": [
+    "posição",
+    "jogar"
+   ],
+   "say": "Ei! Em que posição você quer jogar?",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém nunca tinha perguntado.",
+   "key": {
+    "perguntado": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "perguntado"
+   ],
+   "say": "Ninguém nunca tinha perguntado.",
+   "pause": 1.5
+  }
+ ]
+}

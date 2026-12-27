@@ -1,0 +1,373 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "jorjao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.75
+  },
+  "olga": {
+   "ref": null,
+   "pitch": 0.74,
+   "ex": 0.65
+  },
+  "treinador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.6
+  },
+  "locutor": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Grilo virou jogador do Trovão. Posição: banco.",
+   "key": {
+    "banco": "red"
+   },
+   "must": [
+    "jogador",
+    "posição"
+   ],
+   "say": "O Grilo virou jogador do Trovão. Posição: banco."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele sentava, e os pés não chegavam no chão.",
+   "key": {
+    "chão": "yellow"
+   },
+   "must": [
+    "sentava",
+    "chegavam"
+   ],
+   "say": "Ele sentava, e os pés não chegavam no chão."
+  },
+  {
+   "voice": "treinador",
+   "text": "Grilo, a sua função é muito importante. Segura a água.",
+   "key": {
+    "água": "yellow"
+   },
+   "must": [
+    "importante",
+    "segura"
+   ],
+   "say": "Grilo, a sua função é muito importante. Segura a água."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele segurou a água. Segurou as toalhas. E segurou o choro.",
+   "key": {
+    "choro": "red"
+   },
+   "must": [
+    "segurou",
+    "toalhas",
+    "segurou"
+   ],
+   "say": "Ele segurou a água. Segurou as toalhas. E segurou o choro.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "E adivinha quem era o atacante titular.",
+   "key": {
+    "titular": "yellow"
+   },
+   "must": [
+    "adivinha",
+    "atacante"
+   ],
+   "say": "E adivinha quem era o atacante titular."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Olha só quem veio me servir água!",
+   "key": {
+    "água": "yellow"
+   },
+   "must": [
+    "servir",
+    "água"
+   ],
+   "say": "Olha só quem veio me servir água!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Pode beber. Eu quase não cuspi.",
+   "key": {
+    "cuspi": "red"
+   },
+   "must": [
+    "quase",
+    "cuspi"
+   ],
+   "say": "Pode beber. Eu quase não cuspi."
+  },
+  {
+   "voice": "narradora",
+   "text": "Chegou o dia da final. E o estádio estava lotado.",
+   "key": {
+    "lotado": "yellow"
+   },
+   "must": [
+    "estádio",
+    "lotado"
+   ],
+   "say": "Chegou o dia da final. E o estádio estava lotado."
+  },
+  {
+   "voice": "locutor",
+   "text": "Boa tarde, amigos da bola! O Trovão está perdendo de dois a zero!",
+   "key": {
+    "zero": "red"
+   },
+   "must": [
+    "trovão",
+    "perdendo"
+   ],
+   "say": "Boa tarde, amigos da bola! O Trovão está perdendo de dois a zero!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Do lado de fora, o pai dele ouvia tudo no radinho.",
+   "key": {
+    "radinho": "yellow"
+   },
+   "must": [
+    "ouvia",
+    "radinho"
+   ],
+   "say": "Do lado de fora, o pai dele ouvia tudo no radinho."
+  },
+  {
+   "voice": "treinador",
+   "text": "Quem é que pode entrar? Os outros três comeram a maionese!",
+   "key": {
+    "maionese": "red"
+   },
+   "must": [
+    "comeram",
+    "maionese"
+   ],
+   "say": "Quem é que pode entrar? Os outros três comeram a maionese!"
+  },
+  {
+   "voice": "olga",
+   "text": "Coloca o menino!",
+   "key": {
+    "menino": "yellow"
+   },
+   "must": [
+    "coloca",
+    "menino"
+   ],
+   "say": "Coloca o menino!"
+  },
+  {
+   "voice": "treinador",
+   "text": "Mas ele é goleiro!",
+   "key": {
+    "goleiro": "red"
+   },
+   "must": [
+    "goleiro"
+   ],
+   "say": "Mas ele é goleiro!"
+  },
+  {
+   "voice": "olga",
+   "text": "E você é treinador. Está todo mundo no lugar errado!",
+   "key": {
+    "errado": "red"
+   },
+   "must": [
+    "treinador",
+    "errado"
+   ],
+   "say": "E você é treinador. Está todo mundo no lugar errado!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Faltavam cinco minutos. A placa subiu. Número doze.",
+   "key": {
+    "doze": "yellow"
+   },
+   "must": [
+    "faltavam",
+    "minutos"
+   ],
+   "say": "Faltavam cinco minutos. A placa subiu. Número doze.",
+   "pause": 0.9
+  },
+  {
+   "voice": "locutor",
+   "text": "Entrou alguém! Mas eu não estou vendo ninguém!",
+   "key": {
+    "ninguém": "red"
+   },
+   "must": [
+    "alguém",
+    "ninguém"
+   ],
+   "say": "Entrou alguém! Mas eu não estou vendo ninguém!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O zagueiro também não viu. E esse foi o problema.",
+   "key": {
+    "problema": "red"
+   },
+   "must": [
+    "zagueiro",
+    "problema"
+   ],
+   "say": "O zagueiro também não viu. E esse foi o problema."
+  },
+  {
+   "voice": "grilo",
+   "text": "Caneta sem tampa!",
+   "key": {
+    "tampa": "yellow"
+   },
+   "must": [
+    "caneta",
+    "tampa"
+   ],
+   "say": "Caneta sem tampa!",
+   "pause": 1.6
+  },
+  {
+   "voice": "grilo",
+   "text": "Chute do boleto vencido!",
+   "key": {
+    "vencido": "red"
+   },
+   "must": [
+    "boleto",
+    "vencido"
+   ],
+   "say": "Chute do boleto vencido!",
+   "pause": 2.0
+  },
+  {
+   "voice": "locutor",
+   "text": "Ninguém consegue escapar desse chute!",
+   "key": {
+    "chute": "red"
+   },
+   "must": [
+    "consegue",
+    "escapar"
+   ],
+   "say": "Ninguém consegue escapar desse chute!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Um gol. Dois gols. E, no último segundo, ele olhou para o Jorjão.",
+   "key": {
+    "Jorjão": "yellow"
+   },
+   "must": [
+    "segundo",
+    "jorjão"
+   ],
+   "say": "Um gol. Dois gols. E, no último segundo, ele olhou para o Jorjão."
+  },
+  {
+   "voice": "grilo",
+   "text": "Jorjão! Essa é toda sua!",
+   "key": {
+    "sua": "yellow"
+   },
+   "must": [
+    "jorjão",
+    "toda"
+   ],
+   "say": "Jorjão! Essa é toda sua!",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O Jorjão fez o gol do título. E não soube o que dizer.",
+   "key": {
+    "dizer": "yellow"
+   },
+   "must": [
+    "jorjão",
+    "título"
+   ],
+   "say": "O Jorjão fez o gol do título. E não soube o que dizer."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Por que é que você passou a bola para mim?",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "passou",
+    "para"
+   ],
+   "say": "Por que é que você passou a bola para mim?"
+  },
+  {
+   "voice": "grilo",
+   "text": "Porque é muito ruim ficar por último.",
+   "key": {
+    "último": "yellow"
+   },
+   "must": [
+    "porque",
+    "último"
+   ],
+   "say": "Porque é muito ruim ficar por último.",
+   "pause": 0.9
+  },
+  {
+   "voice": "locutor",
+   "text": "Que jogador é esse? Alguém me diz o nome dele!",
+   "key": {
+    "nome": "yellow"
+   },
+   "must": [
+    "jogador",
+    "alguém"
+   ],
+   "say": "Que jogador é esse? Alguém me diz o nome dele!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O estádio fez silêncio. E, lá no meio, um grilo cantou.",
+   "key": {
+    "cantou": "yellow"
+   },
+   "must": [
+    "estádio",
+    "silêncio"
+   ],
+   "say": "O estádio fez silêncio. E, lá no meio, um grilo cantou.",
+   "pause": 1.8
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "pai": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.5
+  },
+  "olga": {
+   "ref": null,
+   "pitch": 0.74,
+   "ex": 0.65
+  },
+  "locutor": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9
+  },
+  "brutamonte": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Na segunda-feira, o Grilo saiu no jornal. Em tamanho real.",
+   "key": {
+    "real": "yellow"
+   },
+   "must": [
+    "segunda",
+    "tamanho"
+   ],
+   "say": "Na segunda-feira, o Grilo saiu no jornal. Em tamanho real."
+  },
+  {
+   "voice": "narradora",
+   "text": "Sobrou espaço para a previsão do tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "espaço",
+    "previsão"
+   ],
+   "say": "Sobrou espaço para a previsão do tempo."
+  },
+  {
+   "voice": "manuela",
+   "text": "Grilo! O seu vídeo tem cem milhões de visualizações!",
+   "key": {
+    "visualizações": "yellow"
+   },
+   "must": [
+    "milhões",
+    "visualizações"
+   ],
+   "say": "Grilo! O seu vídeo tem cem milhões de visualizações!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Cem milhões? Eu não conheço nem vinte pessoas!",
+   "key": {
+    "vinte": "yellow"
+   },
+   "must": [
+    "conheço",
+    "pessoas"
+   ],
+   "say": "Cem milhões? Eu não conheço nem vinte pessoas!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Vieram propostas do mundo inteiro. Uma delas veio de helicóptero.",
+   "key": {
+    "helicóptero": "yellow"
+   },
+   "must": [
+    "propostas",
+    "helicóptero"
+   ],
+   "say": "Vieram propostas do mundo inteiro. Uma delas veio de helicóptero."
+  },
+  {
+   "voice": "olga",
+   "text": "É o Atlético Cofrinho. O time mais rico do planeta.",
+   "key": {
+    "planeta": "red"
+   },
+   "must": [
+    "atlético",
+    "cofrinho"
+   ],
+   "say": "É o Atlético Cofrinho. O time mais rico do planeta."
+  },
+  {
+   "voice": "grilo",
+   "text": "E esse time fica onde?",
+   "key": {
+    "onde": "yellow"
+   },
+   "must": [
+    "fica",
+    "onde"
+   ],
+   "say": "E esse time fica onde?"
+  },
+  {
+   "voice": "olga",
+   "text": "Longe, menino. Do outro lado do mar.",
+   "key": {
+    "mar": "red"
+   },
+   "must": [
+    "menino",
+    "outro"
+   ],
+   "say": "Longe, menino. Do outro lado do mar.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "O pai não disse nada. Só mexeu a pipoca mais devagar.",
+   "key": {
+    "devagar": "yellow"
+   },
+   "must": [
+    "pipoca",
+    "devagar"
+   ],
+   "say": "O pai não disse nada. Só mexeu a pipoca mais devagar."
+  },
+  {
+   "voice": "pai",
+   "text": "Vai, filho. O campinho ficou pequeno para você.",
+   "key": {
+    "pequeno": "yellow"
+   },
+   "must": [
+    "campinho",
+    "pequeno"
+   ],
+   "say": "Vai, filho. O campinho ficou pequeno para você."
+  },
+  {
+   "voice": "grilo",
+   "text": "Pai, tudo ficou pequeno. Menos eu.",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "pequeno",
+    "menos"
+   ],
+   "say": "Pai, tudo ficou pequeno. Menos eu."
+  },
+  {
+   "voice": "pai",
+   "text": "Leva este embrulho. E abre só quando precisar.",
+   "key": {
+    "precisar": "red"
+   },
+   "must": [
+    "embrulho",
+    "precisar"
+   ],
+   "say": "Leva este embrulho. E abre só quando precisar.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele guardou no fundo da mala. E esqueceu.",
+   "key": {
+    "esqueceu": "yellow"
+   },
+   "must": [
+    "guardou",
+    "esqueceu"
+   ],
+   "say": "Ele guardou no fundo da mala. E esqueceu."
+  },
+  {
+   "voice": "narradora",
+   "text": "No time novo, o vestiário tinha banheira, sauna e garçom.",
+   "key": {
+    "garçom": "yellow"
+   },
+   "must": [
+    "vestiário",
+    "banheira"
+   ],
+   "say": "No time novo, o vestiário tinha banheira, sauna e garçom."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só não tinha chuteira do tamanho dele. Compraram numa loja de bebê.",
+   "key": {
+    "bebê": "yellow"
+   },
+   "must": [
+    "chuteira",
+    "compraram"
+   ],
+   "say": "Só não tinha chuteira do tamanho dele. Compraram numa loja de bebê."
+  },
+  {
+   "voice": "locutor",
+   "text": "Começa o jogo! E o Grilo já está com a bola!",
+   "key": {
+    "bola": "red"
+   },
+   "must": [
+    "começa",
+    "grilo"
+   ],
+   "say": "Começa o jogo! E o Grilo já está com a bola!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Drible do sabonete molhado!",
+   "key": {
+    "molhado": "yellow"
+   },
+   "must": [
+    "sabonete",
+    "molhado"
+   ],
+   "say": "Drible do sabonete molhado!",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O zagueiro tentou segurar. E foi parar no estacionamento.",
+   "key": {
+    "estacionamento": "yellow"
+   },
+   "must": [
+    "zagueiro",
+    "estacionamento"
+   ],
+   "say": "O zagueiro tentou segurar. E foi parar no estacionamento."
+  },
+  {
+   "voice": "grilo",
+   "text": "Chapéu de festa! Com bolo!",
+   "key": {
+    "bolo": "yellow"
+   },
+   "must": [
+    "chapéu",
+    "festa"
+   ],
+   "say": "Chapéu de festa! Com bolo!",
+   "pause": 1.6
+  },
+  {
+   "voice": "locutor",
+   "text": "É um! É dois! É três! Gente, eu parei de contar!",
+   "key": {
+    "contar": "yellow"
+   },
+   "must": [
+    "parei",
+    "contar"
+   ],
+   "say": "É um! É dois! É três! Gente, eu parei de contar!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Foram cinquenta gols em trinta jogos. Um deles foi de bumbum.",
+   "key": {
+    "bumbum": "yellow"
+   },
+   "must": [
+    "cinquenta",
+    "bumbum"
+   ],
+   "say": "Foram cinquenta gols em trinta jogos. Um deles foi de bumbum.",
+   "pause": 0.6
+  },
+  {
+   "voice": "grilo",
+   "text": "Esse foi sem querer.",
+   "key": {
+    "querer": "red"
+   },
+   "must": [
+    "esse",
+    "querer"
+   ],
+   "say": "Esse foi sem querer."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele virou figurinha, boneco e sabor de sorvete.",
+   "key": {
+    "sorvete": "yellow"
+   },
+   "must": [
+    "figurinha",
+    "sorvete"
+   ],
+   "say": "Ele virou figurinha, boneco e sabor de sorvete."
+  },
+  {
+   "voice": "manuela",
+   "text": "Grilo, quando é que você volta para casa?",
+   "key": {
+    "casa": "yellow"
+   },
+   "must": [
+    "quando",
+    "volta"
+   ],
+   "say": "Grilo, quando é que você volta para casa?"
+  },
+  {
+   "voice": "grilo",
+   "text": "Semana que vem. Eu prometo.",
+   "key": {
+    "prometo": "yellow"
+   },
+   "must": [
+    "semana",
+    "prometo"
+   ],
+   "say": "Semana que vem. Eu prometo.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele falou isso durante um ano inteiro.",
+   "key": {
+    "inteiro": "red"
+   },
+   "must": [
+    "durante",
+    "inteiro"
+   ],
+   "say": "Ele falou isso durante um ano inteiro.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "E, do outro lado do campo, alguém muito grande começou a rir.",
+   "key": {
+    "rir": "red"
+   },
+   "must": [
+    "grande",
+    "começou"
+   ],
+   "say": "E, do outro lado do campo, alguém muito grande começou a rir."
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Então, esse é o inseto? Eu vou pisar.",
+   "key": {
+    "pisar": "red"
+   },
+   "must": [
+    "inseto",
+    "pisar"
+   ],
+   "say": "Então, esse é o inseto? Eu vou pisar.",
+   "pause": 0.8
+  }
+ ]
+}

@@ -1,0 +1,383 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "antenor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O palco ficava nos fundos de uma pizzaria. Entre o forno e o banheiro.",
+   "key": {
+    "banheiro": "red"
+   },
+   "must": [
+    "pizzaria",
+    "banheiro"
+   ],
+   "say": "O palco ficava nos fundos de uma pizzaria. Entre o forno e o banheiro."
+  },
+  {
+   "voice": "farofa",
+   "text": "Está sentindo? É o cheiro do futuro.",
+   "key": {
+    "futuro": "yellow"
+   },
+   "must": [
+    "sentindo",
+    "futuro"
+   ],
+   "say": "Está sentindo? É o cheiro do futuro."
+  },
+  {
+   "voice": "tomas",
+   "text": "Isso é cheiro de esgoto!",
+   "key": {
+    "esgoto": "red"
+   },
+   "must": [
+    "cheiro",
+    "esgoto"
+   ],
+   "say": "Isso é cheiro de esgoto!"
+  },
+  {
+   "voice": "farofa",
+   "text": "O futuro passa por lá.",
+   "key": {
+    "lá": "yellow"
+   },
+   "must": [
+    "futuro",
+    "passa"
+   ],
+   "say": "O futuro passa por lá."
+  },
+  {
+   "voice": "antenor",
+   "text": "Boa noite! Hoje o microfone está aberto! Quem tem coragem?",
+   "key": {
+    "coragem": "yellow"
+   },
+   "must": [
+    "microfone",
+    "coragem"
+   ],
+   "say": "Boa noite! Hoje o microfone está aberto! Quem tem coragem?"
+  },
+  {
+   "voice": "narradora",
+   "text": "De dia, o seu Antenor era o porteiro da escola. De noite, ele era apresentador.",
+   "key": {
+    "apresentador": "yellow"
+   },
+   "must": [
+    "porteiro",
+    "apresentador"
+   ],
+   "say": "De dia, o seu Antenor era o porteiro da escola. De noite, ele era apresentador."
+  },
+  {
+   "voice": "antenor",
+   "text": "Com vocês… o menino do sapato colorido!",
+   "key": {
+    "colorido": "yellow"
+   },
+   "must": [
+    "sapato",
+    "colorido"
+   ],
+   "say": "Com vocês... o menino do sapato colorido!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Tinha nove pessoas na plateia. Três estavam dormindo.",
+   "key": {
+    "dormindo": "red"
+   },
+   "must": [
+    "estavam",
+    "dormindo"
+   ],
+   "say": "Tinha nove pessoas na plateia. Três estavam dormindo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Oi. Oi, gente. Vocês já viram um… pombo?",
+   "key": {
+    "pombo": "yellow"
+   },
+   "must": [
+    "viram",
+    "pombo"
+   ],
+   "say": "Oi. Oi, gente. Vocês já viram um... pombo?",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Silêncio. Uma azeitona caiu no chão.",
+   "key": {
+    "chão": "red"
+   },
+   "must": [
+    "silêncio",
+    "azeitona"
+   ],
+   "say": "Silêncio. Uma azeitona caiu no chão.",
+   "pause": 1.2
+  },
+  {
+   "voice": "tomas",
+   "text": "Então. O pombo… ele tem… asa.",
+   "key": {
+    "asa": "red"
+   },
+   "must": [
+    "então",
+    "pombo"
+   ],
+   "say": "Então. O pombo... ele tem... asa.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Um homem pediu a conta. Ele tinha acabado de chegar.",
+   "key": {
+    "chegar": "yellow"
+   },
+   "must": [
+    "acabado",
+    "chegar"
+   ],
+   "say": "Um homem pediu a conta. Ele tinha acabado de chegar."
+  },
+  {
+   "voice": "tomas",
+   "text": "Por que é que o pombo… desculpa, eu esqueci a piada.",
+   "key": {
+    "piada": "red"
+   },
+   "must": [
+    "desculpa",
+    "esqueci"
+   ],
+   "say": "Por que é que o pombo... desculpa, eu esqueci a piada.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Só uma pessoa riu a noite toda. Mas era da mesa do lado.",
+   "key": {
+    "lado": "yellow"
+   },
+   "must": [
+    "pessoa",
+    "noite"
+   ],
+   "say": "Só uma pessoa riu a noite toda. Mas era da mesa do lado."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele saiu correndo pela porta dos fundos. E chorou do lado do lixo.",
+   "key": {
+    "lixo": "red"
+   },
+   "must": [
+    "correndo",
+    "chorou"
+   ],
+   "say": "Ele saiu correndo pela porta dos fundos. E chorou do lado do lixo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Foi a pior noite da minha vida!",
+   "key": {
+    "vida": "yellow"
+   },
+   "must": [
+    "noite",
+    "minha"
+   ],
+   "say": "Foi a pior noite da minha vida!"
+  },
+  {
+   "voice": "farofa",
+   "text": "Foi mesmo. Eu quase virei gato.",
+   "key": {
+    "gato": "red"
+   },
+   "must": [
+    "quase",
+    "virei"
+   ],
+   "say": "Foi mesmo. Eu quase virei gato.",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "Era para você dizer que foi bom!",
+   "key": {
+    "bom": "yellow"
+   },
+   "must": [
+    "você",
+    "dizer"
+   ],
+   "say": "Era para você dizer que foi bom!"
+  },
+  {
+   "voice": "farofa",
+   "text": "Regra número três. Todo mundo é ruim antes.",
+   "key": {
+    "antes": "yellow"
+   },
+   "must": [
+    "número",
+    "antes"
+   ],
+   "say": "Regra número três. Todo mundo é ruim antes.",
+   "pause": 0.8
+  },
+  {
+   "voice": "farofa",
+   "text": "Você falou de pombo. Cadê a sua vida?",
+   "key": {
+    "sua": "yellow"
+   },
+   "must": [
+    "falou",
+    "pombo"
+   ],
+   "say": "Você falou de pombo. Cadê a sua vida?"
+  },
+  {
+   "voice": "tomas",
+   "text": "A minha vida não tem graça.",
+   "key": {
+    "graça": "red"
+   },
+   "must": [
+    "minha",
+    "graça"
+   ],
+   "say": "A minha vida não tem graça."
+  },
+  {
+   "voice": "farofa",
+   "text": "Ontem, você tomou banho de caneca cantando ópera.",
+   "key": {
+    "ópera": "yellow"
+   },
+   "must": [
+    "caneca",
+    "cantando"
+   ],
+   "say": "Ontem, você tomou banho de caneca cantando ópera.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Nessa hora, o seu Antenor apareceu. Com um pedaço de pizza.",
+   "key": {
+    "pizza": "yellow"
+   },
+   "must": [
+    "antenor",
+    "apareceu"
+   ],
+   "say": "Nessa hora, o seu Antenor apareceu. Com um pedaço de pizza."
+  },
+  {
+   "voice": "antenor",
+   "text": "Eu já vi mil pessoas naquele palco. Só sete voltaram.",
+   "key": {
+    "voltaram": "yellow"
+   },
+   "must": [
+    "naquele",
+    "voltaram"
+   ],
+   "say": "Eu já vi mil pessoas naquele palco. Só sete voltaram."
+  },
+  {
+   "voice": "tomas",
+   "text": "E o que aconteceu com as sete?",
+   "key": {
+    "sete": "yellow"
+   },
+   "must": [
+    "aconteceu",
+    "sete"
+   ],
+   "say": "E o que aconteceu com as sete?"
+  },
+  {
+   "voice": "antenor",
+   "text": "As sete ficaram boas.",
+   "key": {
+    "boas": "yellow"
+   },
+   "must": [
+    "ficaram",
+    "boas"
+   ],
+   "say": "As sete ficaram boas.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás pegou um caderno. E escreveu tudo o que já tinha doído.",
+   "key": {
+    "doído": "red"
+   },
+   "must": [
+    "caderno",
+    "escreveu"
+   ],
+   "say": "O Tomás pegou um caderno. E escreveu tudo o que já tinha doído.",
+   "pause": 0.7
+  },
+  {
+   "voice": "enrico",
+   "text": "Olha o que eu filmei. Vamos ver quem é que ri agora.",
+   "key": {
+    "agora": "yellow"
+   },
+   "must": [
+    "filmei",
+    "agora"
+   ],
+   "say": "Olha o que eu filmei. Vamos ver quem é que ri agora.",
+   "pause": 0.6
+  }
+ ]
+}

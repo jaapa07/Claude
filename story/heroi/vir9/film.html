@@ -1,0 +1,75 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vira-Lata</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { burst, heart, HE, kit } from '../tatlib.js';
+import { kitN, estouro } from '../natlib.js';
+import { VM, OU, AZ, CO, CL, MAR, BR, VE, VC, ajusta, sapato, microfone, pedestal, pao, pastel, camarao, celular, cola, caderno, coleira, costura, carro, helicoptero, pizza, lixeira, holofote, chuva, hahaha as risos, farofa, farofaL, pombo, cavalo, fio, cara, luzR, cachos, gibi } from '../virlib.js';
+run({ ep: 'EP 9 · A VOZ', title: 'VIRA-LATA', freezeAt: ({ L1 }) => L1(25) + 0.4, tail: 3.6, end: { big: 'CONTINUA…', sub: ['VIRA-LATA · EP 9', 'mostra o seu nome, Enrico'], sepia: false, color: '#ffc531' }, shots: ctx => {
+  { const at0 = ctx.at; ctx = Object.assign({}, ctx, { at: (t0, f) => at0(t0, (t, u) => { VE.chuva = 0; c0.save(); f(t, u); c0.restore(); if (VE.chuva) chuva(c0, t, 0.75); gibi(c0); }) }); } const c0 = ctx.c;
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash, cu } = K; const { mon, olhos, golpe, hit, cena, corte } = kitN(ctx, K);
+  const mola = (u, a = 11, b = 7) => clamp(spring(u, a, b), 0, 1.12), all2 = f => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
+  const com = (f, o) => (x, t) => { ajusta(Object.assign({ noite: 0, chuva: 0, luz: 1, vazio: 0, placa: '' }, o)); f(x, t); };
+  const colegio = com(VC.colegio), corr = com(VC.corredor), sala = com(VC.sala), rua = com(VC.rua), ruaN = com(VC.rua, { noite: 1 }), ruaC = com(VC.rua, { chuva: 1 }), ruaNC = com(VC.rua, { noite: 1, chuva: 1 }), casa = com(VC.casa), casaN = com(VC.casa, { noite: 1 }), casaE = com(VC.casa, { noite: 1, luz: 0 }), festa = com(VC.mansao), piz = com(VC.pizzaria), salao = com(VC.salao, { vazio: 1 }), salaoC = com(VC.salao), beco = com(VC.beco), tv = com(VC.tv), cam1 = com(VC.camarim), teatro = com(VC.teatro), polt = com(VC.poltronas), praca = com(VC.praca), posto = com(VC.posto), sol = com(VC.sol), quaE = com(VC.mansaoIn), quaX = com(VC.mansaoIn, { luz: 0 }), barraca = com(VC.barraca);
+  const FA = (i, bg, o = {}) => mon(i, bg, farofa, 'farofa', Object.assign({ s: 2.15, py: 440, semSombra: 1 }, o));
+  const F = (x, y, s, t, o = {}) => farofa(c, x, y, s, Object.assign({ t, talk: TK('farofa', t) }, o));
+  // mão com microfone, ao lado do rosto
+  const mic = { armR: [1.05, -1.75], hold: (cc, r) => microfone(cc, r[0] + 4, r[1] - 26, 0.62, -0.25) };
+  const LA = ['a0', 'a1', 'a2', 'a3', 'a4', 'a5'], LG = ['g0', 'g1', 'g2', 'g3', 'g4', 'g5'];
+  const gente = (L, t, y, o = {}) => { const n = o.n || 6; for (let i = 0; i < n; i++) A(L[(i + (o.de || 0)) % L.length], Object.assign({ id: i, x: (o.x0 ?? 90) + i * (o.dx || 180), y: y + (i % 2) * 34, t: t + i * 0.7, s: 1.1, talk: 0, expr: 'happy', bob: o.pula ? -34 * Math.abs(Math.sin(t * 7 + i)) : 0 }, o, { n: undefined })); };
+  // plateia de frente, em três fileiras; plat(t, {expr}) rindo se ri = 1
+  const plat = (L, t, o = {}) => { for (let r = 0; r < 3; r++) gente(L, t + r, 1400 + r * 190, Object.assign({ x0: 40 - (r % 2) * 90, dx: 205, de: r * 2, s: 1.02 + r * 0.16, noShadow: true, talk: o.ri ? 0.5 + 0.5 * Math.sin(t * 13 + r) : 0, pula: o.ri }, o)); };
+  // nucas da plateia, vistas do fundo
+  const nucas = (t, o = {}) => { for (let i = 0; i < 9; i++) { const x = -20 + i * 138, y = (o.y ?? 1880) - (i % 2) * 40 - (o.ri ? 26 * Math.abs(Math.sin(t * 9 + i)) : 0); blob(c, x, y, 84, 92, ['#1c1024', '#2a1630', '#241228'][i % 3], 0); if (o.palma) for (const sd of [-1, 1]) blob(c, x + sd * (14 + 22 * Math.abs(Math.sin(t * 16 + i))), y - 150, 20, 34, '#1c1024', 0, sd * 0.2); } };
+  const costas = (x, y, s, L, o = {}) => { c.save(); c.translate(x, y); c.scale(s, s); cachos(c, L, '#1c1024', 0); c.restore(); };
+  const cara1 = (t, u, who, bg, o) => { soft(bg, t); A(who, Object.assign({ x: 540, y: 1800, s: 2.6, t, noShadow: true }, o)); };
+  // legenda em cartaz: palavra grande que pula
+  const placa = (s, u, o = {}) => { const k = mola(u); if (k <= 0) return; c.save(); c.translate(o.x ?? 540, o.y ?? 420); c.rotate(o.rot ?? -0.04); c.scale(k, k); const z = o.z || 110; c.font = `700 ${z}px Oswald`; const l = Math.max(...String(s).split('|').map(a => c.measureText(a).width)) + 80, L = String(s).split('|'); rrect(c, -l / 2, -z * 0.72 * L.length, l, z * 1.44 * L.length, 24, o.bg || '#fff8ec', 13); L.forEach((a, i) => txt(c, a, 0, (i - (L.length - 1) / 2) * z * 1.25, z, o.col || '#c8302f', { stroke: 0 })); c.restore(); };
+  const reg = (n, s, u) => { const k = mola(u); if (k <= 0) return; c.save(); c.translate(540, 370); c.scale(k, k); c.rotate(-0.03); rrect(c, -440, -120, 880, 250, 30, '#1fa39a', 14); rrect(c, -170, -170, 340, 84, 40, OU, 11); txt(c, `REGRA ${n}`, 0, -126, 62, OL, { stroke: 0 }); const L = s.split('|'), z = Math.min(92, 1360 / Math.max(...L.map(a => a.length)) * 1.05); L.forEach((a, i) => txt(c, a, 0, (L.length > 1 ? -22 : 24) + i * z * 1.02, z, '#fff', { stroke: 12 })); c.restore(); };
+  const par = (i, bg, a, oa, b, ob, v = {}, over) => cena(i, bg, Object.assign({ y: 1330, z: 1.17 }, v), (t, u) => { A(a, Object.assign({ x: 305, y: 1735, s: 1.72, t }, oa)); if (b === 'farofa') F(790, 1735, 1.35, t, ob); else A(b, Object.assign({ x: 778, y: 1735, s: 1.72, t }, ob)); }, over);
+  const SAP = (t, x, y, s, o = {}) => sapato(c, x, y, s, Object.assign({ t }, o));
+  const ohh = (s, u, o = {}) => pop(c, s, u, Object.assign({ y: 420, size: 170, life: 2.4 }, o));
+  const maos = (x, y, s, colada) => { c.save(); c.translate(x, y); c.scale(s, s); for (const sd of [-1, 1]) { c.save(); c.translate(sd * 200, 0); c.scale(sd, 1); c.rotate(0.12); fio(c, [[-90, 110], [-170, 20], [-178, -40]], 56, '#a8683e', 15); rrect(c, -110, -40, 220, 230, 80, '#a8683e', 15); fio(c, [[0, 170], [0, 420]], 150, '#e8784a', 15); for (let i = 0; i < 4; i++) { const a = -84 + i * 56, h = [190, 225, 215, 165][i]; fio(c, [[a, 0], [a + (i - 1.5) * 8, -h]], 46, '#a8683e', 14); } c.fillStyle = '#a8683e'; c.beginPath(); c.roundRect(-104, -30, 208, 110, 40); c.fill(); for (let i = 0; i < 9; i++) blob(c, -84 + (i % 4) * 56, -40 - (i * 43) % 130, 6, 6, '#c8302f', 0); fio(c, [[-70, 60], [0, 86], [70, 50]], 6, '#80481f', 0); if (colada) for (const [i, h] of [[0, 190], [1, 225], [3, 165]]) blob(c, -84 + i * 56 + (i - 1.5) * 8, -h, 25, 18, '#fff', 6); c.restore(); } c.restore(); };
+  // o vídeo da Helena: moldura de celular com a cena dentro
+  const video = (t, f, o = {}) => { burst(c, t * 0.08, '#201a48', '#2c2460', 540, 900); c.save(); c.translate(540, 730); c.scale(o.z || 1, o.z || 1); rrect(c, -400, -610, 800, 1190, 60, '#23232f', 18); c.beginPath(); c.roundRect(-368, -580, 736, 1130, 34); c.save(); c.clip(); c.translate(-540, -960 + (o.dy || 0)); f(); if (VE.chuva) { chuva(c, t, 0.75); VE.chuva = 0; } c.restore(); blob(c, -320, -430, 16, 16, Math.sin(t * 6) > 0 ? '#ff3a3a' : '#7a1a1a', 0); txt(c, o.r || 'REC', -235, -428, 44, '#fff', { stroke: 8 }); c.restore(); };
+  // o menino falando com a voz do cachorro
+  const fala = (t, i) => { for (const x of T.lines[i].words) if (t >= x.s && t <= x.e) return 0.3 + 0.7 * Math.abs(Math.sin((t - x.s) * 16)); return 0; };
+  cena(0, casa, { y: 1330, z: 1.22 }, (t, u) => { F(540, 1720, 1.75, t, { expr: 'happy', talk: t > w(0, 'latia') - 0.2 ? Math.abs(Math.sin(t * 9)) : 0 }); if (t < w(0, 'latia') - 0.2) A('tomasC', { x: 230, y: 1740, s: 1.4, t, expr: 'sad', look: [1, 0] }); }, t => { if (t > w(0, 'latia') - 0.1) ohh('AU!', (t - w(0, 'latia') + 0.1) % 0.6, { y: 420, size: 200, life: 0.6 }); });
+  par(1, casa, 'tomasC', { expr: 'determined', pose: 'one', look: [1, 0] }, 'farofa', { expr: 'neutral' });
+  FA(2, casa, { expr: 'happy', punch: false, over: t => { const n = Math.min(3, 1 + Math.floor((t - L0(2)) / 0.37)); placa(String(n), (t - L0(2)) % 0.37 + 0.05, { y: 330, z: 170 }); } });
+  cu(3, 'tomasC', casa, { expr: 'dead', pose: 'shrug', punch: false });
+  S(4, (t, u) => { const b = t > w(4, 'biscoito') - 0.2, d = t > w(4, 'inglês') - 0.5; cam(c, { x: 540, y: 1330, z: 1.17 }, () => { set(casa, t); F(720, 1735, 1.5, t, { expr: d ? 'smug' : b ? 'happy' : 'happy', oculos: d ? 1 : 0, tilt: b ? 0 : 0.1 * Math.sin(t * 20) }); A('tomasC', { x: 280, y: 1735, s: 1.6, t, expr: d ? 'determined' : 'happy', pose: 'point' }); if (b && !d) for (let i = 0; i < 5; i++) blob(c, 480 + i * 34, 1500 - (i % 2) * 26, 25, 23, '#d89a4a', 8); }); if (d) placa('THE BOOK|IS ON THE BONE', t - w(4, 'inglês') + 0.5, { y: 400, z: 100, bg: '#1f5a4a', col: '#eafff0' }); });
+  cu(5, 'antenor', casa, { expr: 'happy', pose: 'open', b: { expr: 'happy', pose: 'one', over: t => placa('FESTIVAL DO RISO', t - w(5, 'festival', 0) + 0.1, { y: 300, z: 110, bg: OU }) } });
+  cu(6, 'tomasC', casa, { expr: 'sad', look: [0, 1], b: { expr: 'sad', gloom: 0.5 } });
+  cu(7, 'helena', casa, { expr: 'determined', armR: [1.0, -1.7], hold: (cc, r) => celular(cc, r[0] + 6, r[1] - 26, 0.17), punch: false });
+  S(8, (t, u) => { video(t, () => { soft(t > w(8, 'primeiro') - 0.3 ? colegio : corr, t); A('tomas', { x: 540, y: 1500, s: 2.0, t, expr: 'smug', pose: 'open', noShadow: true }); }); });
+  cu(9, 'helena', casa, { expr: 'neutral', pose: 'point', b: { expr: 'smug' }, pmin: 1.8 });
+  const cenaChuva = (t, o, z = 1.0) => cam(c, { x: 540, y: 1330 - 60 / z, z: 1.02 * z }, () => { set(ruaC, t); A('tomas', Object.assign({ x: 380, y: 1640, s: 1.55, t, expr: 'sad', talk: 0, look: [1, 0.3] }, o)); farofa(c, 740, 1640, 1.05, { t, coleira: 0, molhado: 1, expr: 'happy', talk: 0 }); pao(c, 540, 1560, 0.5, 0.9); });
+  S(10, (t, u) => { video(t, () => cenaChuva(t, {}), { r: 'DIA 1' }); });
+  S(11, (t, u) => { video(t, () => cenaChuva(t, { talk: fala(t, 11), expr: 'smug' }, 1 + 0.2 * clamp(u / 3)), { r: 'DIA 1', z: 1 }); const q = t - L1(11); if (q > 0) { flash(q, 0.25); } });
+  S(12, (t, u) => { const k = t > w(12, 'minha') - 0.4; soft(casa, t); if (k) speedLines(c, t, 540, 800, 'rgba(255,255,255,0.5)', 60, 420); cam(c, { x: 540, y: 960, z: 1 + 0.12 * clamp(u / 3) + (k ? 0.12 : 0), ...shake(t, k ? 14 * Math.exp(-(t - w(12, 'minha') + 0.4) * 2) : 0) }, () => A('tomasC', { x: 540, y: 1760, s: 2.4, t, expr: k ? 'shock' : 'neutral', noShadow: true, pose: k ? 'face' : 'idle' })); });
+  cu(13, 'helena', casa, { expr: 'happy', open: 1, pose: 'hold', punch: false });
+  S(14, (t, u) => { const b = t > w(14, 'festa') - 0.4, d = t > w(14, 'lixo') - 0.4; video(t, () => { cam(c, { x: 540, y: 1270, z: 1.02 }, () => { set(d ? beco : b ? festa : sala, t); if (d) lixeira(c, 760, 1640, 0.9); A('tomas', { x: 400, y: 1640, s: 1.5, t, talk: Math.abs(Math.sin(t * 9)) * 0.9, expr: d ? 'cry' : 'smug', open: 1, look: [1, 0] }); farofa(c, d ? 640 : 740, 1650, 1.0, { t, expr: 'happy', talk: 0 }); }); }, { r: d ? 'DIA 4' : b ? 'DIA 3' : 'DIA 2' }); });
+  S(15, (t, u) => { video(t, () => cam(c, { x: 480, y: 1270, z: 1.25 }, () => { set(beco, t); A('tomas', { x: 420, y: 1640, s: 1.6, t, talk: fala(t, 15), expr: 'sad', look: [1, 0] }); farofa(c, 760, 1650, 1.0, { t, expr: 'neutral', talk: 0 }); }), { r: 'DIA 4' }); });
+  S(16, (t, u) => { const k = t > w(16, 'boca') - 0.3; video(t, () => cam(c, { x: 540, y: k ? 1370 : 1270, z: k ? 1.0 : 1.02 }, () => { if (!k) { set(corr, t); farofa(c, 540, 1660, 1.7, { t, expr: 'happy', talk: 0 }); } else { set(corr, t); A('tomas', { x: 540, y: 2130, s: 3.6, t, talk: 0.2 + 0.8 * Math.abs(Math.sin(t * 9)), expr: 'smug', noShadow: true }); } }), { r: k ? 'DIA 5' : 'DIA 5' }); });
+  cu(17, 'tomasC', casa, { expr: 'panic', pose: 'face', punch: false });
+  cu(18, 'helena', casa, { expr: 'smug', b: { expr: 'happy', pose: 'hold' }, pose: 'shrug' });
+  S(19, (t, u) => { burst(c, t * 0.12, '#1fa39a', '#3ab8ae', 540, 900); A('tomasC', { x: 540, y: 1740, s: 2.0, t, expr: t > w(19, 'minhas') - 0.3 ? 'sparkle' : 'neutral', noShadow: true, pose: 'hold' }); ['CONTA PRIMEIRO', 'FAZ VIRAR DANÇA', 'É RUIM ANTES', 'ESCOLHE DO QUÊ', 'UM ROSTO QUE AMA', 'QUEM TE DEU COLO'].forEach((s, i) => placa(`${i + 1}. ${s}`, u - 0.2 - i * 0.3, { x: i % 2 ? 790 : 290, y: 330 + Math.floor(i / 2) * 150, z: 52, rot: i % 2 ? 0.04 : -0.04, bg: i % 2 ? OU : '#fff8ec' })); });
+  cena(20, casa, { y: 1330, z: 1.35 }, (t, u) => { const k = t > w(20, 'lambeu') - 0.2; A('tomasC', { x: 400, y: 1720, s: 1.8, t, expr: k ? 'happy' : 'neutral', look: [1, 0] }); F(k ? 660 : 760, k ? 1640 : 1720, 1.25, t, { expr: 'happy', tilt: -0.25 }); if (k) { fio(c, [[590, 1370], [500, 1325 + 14 * Math.sin(t * 12)], [440, 1318 + 20 * Math.sin(t * 12)]], 30, '#ff7a8a', 11); for (let i = 0; i < 4; i++) blob(c, 430 + i * 16, 1280 - i * 30, 7, 10, '#a8dcff', 4); } });
+  cu(21, 'mae', casa, { expr: 'neutral', pose: 'hold', punch: false, over: t => SAP(t, 840, 1200, 1.2, { boca: 0.7 + 0.2 * Math.sin(t * 5), rot: -0.15 }) });
+  cu(22, 'tomasC', casa, { expr: 'smug', b: { expr: 'happy', pose: 'hips' } });
+  S(23, (t, u) => { const k = t > w(23, 'falcão') - 0.4; cam(c, { x: 540, y: 1330, z: 1.17 }, () => { set(teatro, t); if (!k) { A('tomas', { x: 305, y: 1735, s: 1.7, t, expr: 'determined' }); A('helena', { x: 778, y: 1735, s: 1.7, t, expr: 'happy' }); } else A('falcao', { x: 540, y: 1735, s: 1.75, t, expr: 'smug', pose: 'hips' }); }); if (k) ohh('ELE?!', t - w(23, 'falcão') + 0.2, { x: 800, y: 480, size: 170 }); });
+  cu(24, 'falcao', teatro, { expr: 'smug', pose: 'hold', hold: (cc, r, l) => { const x = (r[0] + l[0]) / 2; rrect(cc, x - 60, r[1] - 100, 120, 140, 6, '#fff8ec', 8); txt(cc, 'LISTA', x, r[1] - 66, 36, VM, { stroke: 0 }); for (let i = 0; i < 3; i++) fio(cc, [[x - 42, r[1] - 34 + i * 22], [x + 42, r[1] - 34 + i * 22]], 5, '#b8b0a8', 0); }, b: { expr: 'smug' } });
+  cu(25, 'enrico', teatro, { expr: 'determined', pose: 'hips', lines: 'rgba(255,240,160,0.5)', b: { expr: 'smug', pose: 'one' }, pmin: 1.4 });
+} });
+</script></body></html>

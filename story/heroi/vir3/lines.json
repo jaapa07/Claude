@@ -1,0 +1,393 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "valentina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "helena": {
+   "ref": null,
+   "pitch": 1.1,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Enrico convidou a escola inteira para a festa dele. Até o Tomás.",
+   "key": {
+    "Tomás": "yellow"
+   },
+   "must": [
+    "convidou",
+    "inteira"
+   ],
+   "say": "O Enrico convidou a escola inteira para a festa dele. Até o Tomás."
+  },
+  {
+   "voice": "enrico",
+   "text": "Pode vir. Vai ser muito engraçado.",
+   "key": {
+    "engraçado": "red"
+   },
+   "must": [
+    "muito",
+    "engraçado"
+   ],
+   "say": "Pode vir. Vai ser muito engraçado."
+  },
+  {
+   "voice": "farofa",
+   "text": "Isso cheira a armadilha. E a camarão.",
+   "key": {
+    "armadilha": "red"
+   },
+   "must": [
+    "armadilha",
+    "camarão"
+   ],
+   "say": "Isso cheira a armadilha. E a camarão."
+  },
+  {
+   "voice": "narradora",
+   "text": "A casa tinha três piscinas. Uma para nadar, uma para olhar e uma para o cavalo.",
+   "key": {
+    "cavalo": "yellow"
+   },
+   "must": [
+    "piscinas",
+    "cavalo"
+   ],
+   "say": "A casa tinha três piscinas. Uma para nadar, uma para olhar e uma para o cavalo."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás mal entrou. E alguém colocou uma bandeja na mão dele.",
+   "key": {
+    "bandeja": "yellow"
+   },
+   "must": [
+    "colocou",
+    "bandeja"
+   ],
+   "say": "O Tomás mal entrou. E alguém colocou uma bandeja na mão dele."
+  },
+  {
+   "voice": "valentina",
+   "text": "Garçom! Eu quero um suco sem suco.",
+   "key": {
+    "suco": "red"
+   },
+   "must": [
+    "garçom",
+    "quero"
+   ],
+   "say": "Garçom! Eu quero um suco sem suco."
+  },
+  {
+   "voice": "tomas",
+   "text": "Mas eu sou convidado!",
+   "key": {
+    "convidado": "yellow"
+   },
+   "must": [
+    "convidado"
+   ],
+   "say": "Mas eu sou convidado!"
+  },
+  {
+   "voice": "enrico",
+   "text": "Com esse sapato? Você é convidado a servir!",
+   "key": {
+    "servir": "red"
+   },
+   "must": [
+    "convidado",
+    "servir"
+   ],
+   "say": "Com esse sapato? Você é convidado a servir!",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo pegou o celular. Era a hora dele chorar.",
+   "key": {
+    "chorar": "red"
+   },
+   "must": [
+    "celular",
+    "chorar"
+   ],
+   "say": "Todo mundo pegou o celular. Era a hora dele chorar.",
+   "pause": 0.7
+  },
+  {
+   "voice": "farofa",
+   "text": "Regra número dois. Tropeçou? Faz virar dança.",
+   "key": {
+    "dança": "yellow"
+   },
+   "must": [
+    "número",
+    "tropeçou"
+   ],
+   "say": "Regra número dois. Tropeçou? Faz virar dança."
+  },
+  {
+   "voice": "tomas",
+   "text": "Boa noite, senhoras e senhores! Eu serei o pior garçom da vida de vocês!",
+   "key": {
+    "vocês": "yellow"
+   },
+   "must": [
+    "senhoras",
+    "senhores"
+   ],
+   "say": "Boa noite, senhoras e senhores! Eu serei o pior garçom da vida de vocês!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele serviu água no chapéu. E serviu camarão no bolso.",
+   "key": {
+    "bolso": "yellow"
+   },
+   "must": [
+    "serviu",
+    "serviu",
+    "camarão"
+   ],
+   "say": "Ele serviu água no chapéu. E serviu camarão no bolso."
+  },
+  {
+   "voice": "tomas",
+   "text": "O senhor pediu gelo? Tem um aqui na minha meia!",
+   "key": {
+    "meia": "yellow"
+   },
+   "must": [
+    "senhor",
+    "minha"
+   ],
+   "say": "O senhor pediu gelo? Tem um aqui na minha meia!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Uma tia riu. Um tio engasgou. E o cavalo saiu da piscina para assistir.",
+   "key": {
+    "assistir": "yellow"
+   },
+   "must": [
+    "engasgou",
+    "assistir"
+   ],
+   "say": "Uma tia riu. Um tio engasgou. E o cavalo saiu da piscina para assistir."
+  },
+  {
+   "voice": "helena",
+   "text": "Moço! O meu prato veio vazio!",
+   "key": {
+    "vazio": "red"
+   },
+   "must": [
+    "prato",
+    "vazio"
+   ],
+   "say": "Moço! O meu prato veio vazio!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Isso é comida chique, senhora. Quanto mais caro, menos vem!",
+   "key": {
+    "vem": "yellow"
+   },
+   "must": [
+    "senhora",
+    "quanto"
+   ],
+   "say": "Isso é comida chique, senhora. Quanto mais caro, menos vem!",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "A festa inteira batia palma. Ninguém olhava mais para o Enrico.",
+   "key": {
+    "Enrico": "red"
+   },
+   "must": [
+    "inteira",
+    "ninguém"
+   ],
+   "say": "A festa inteira batia palma. Ninguém olhava mais para o Enrico."
+  },
+  {
+   "voice": "enrico",
+   "text": "Essa festa é minha!",
+   "key": {
+    "minha": "red"
+   },
+   "must": [
+    "festa",
+    "minha"
+   ],
+   "say": "Essa festa é minha!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele correu para empurrar o Tomás. Mas o Farofa tinha deixado um presente no chão.",
+   "key": {
+    "presente": "yellow"
+   },
+   "must": [
+    "empurrar",
+    "presente"
+   ],
+   "say": "Ele correu para empurrar o Tomás. Mas o Farofa tinha deixado um presente no chão.",
+   "pause": 1.8
+  },
+  {
+   "voice": "enrico",
+   "text": "Que nojo! Isso aqui é cocô?",
+   "key": {
+    "cocô": "red"
+   },
+   "must": [
+    "aqui",
+    "cocô"
+   ],
+   "say": "Que nojo! Isso aqui é cocô?"
+  },
+  {
+   "voice": "farofa",
+   "text": "É arte moderna.",
+   "key": {
+    "moderna": "yellow"
+   },
+   "must": [
+    "arte",
+    "moderna"
+   ],
+   "say": "É arte moderna.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "No fim da noite, o pai do Enrico quis pagar o garçom.",
+   "key": {
+    "pagar": "yellow"
+   },
+   "must": [
+    "enrico",
+    "garçom"
+   ],
+   "say": "No fim da noite, o pai do Enrico quis pagar o garçom."
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu não sou garçom, senhor. Eu sou convidado.",
+   "key": {
+    "convidado": "yellow"
+   },
+   "must": [
+    "senhor",
+    "convidado"
+   ],
+   "say": "Eu não sou garçom, senhor. Eu sou convidado.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele levou um camarão no guardanapo. Para a mãe.",
+   "key": {
+    "mãe": "yellow"
+   },
+   "must": [
+    "camarão",
+    "guardanapo"
+   ],
+   "say": "E ele levou um camarão no guardanapo. Para a mãe.",
+   "pause": 0.7
+  },
+  {
+   "voice": "mae",
+   "text": "Filho, isso é um camarão! E como foi a festa?",
+   "key": {
+    "camarão": "yellow"
+   },
+   "must": [
+    "camarão",
+    "festa"
+   ],
+   "say": "Filho, isso é um camarão! E como foi a festa?"
+  },
+  {
+   "voice": "tomas",
+   "text": "Foi boa, mãe. Eles riram.",
+   "key": {
+    "riram": "yellow"
+   },
+   "must": [
+    "eles",
+    "riram"
+   ],
+   "say": "Foi boa, mãe. Eles riram.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela não perguntou do quê. Mas, naquela noite, usou o dobro da cola.",
+   "key": {
+    "cola": "yellow"
+   },
+   "must": [
+    "perguntou",
+    "naquela"
+   ],
+   "say": "Ela não perguntou do quê. Mas, naquela noite, usou o dobro da cola.",
+   "pause": 0.7
+  },
+  {
+   "voice": "farofa",
+   "text": "Amanhã, às oito da noite. Eu farejei um palco.",
+   "key": {
+    "palco": "yellow"
+   },
+   "must": [
+    "amanhã",
+    "farejei"
+   ],
+   "say": "Amanhã, às oito da noite. Eu farejei um palco.",
+   "pause": 0.6
+  }
+ ]
+}

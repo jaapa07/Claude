@@ -1,0 +1,368 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "valentina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "helena": {
+   "ref": null,
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "diretora": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Este é o Tomás. Hoje, ele entra na escola mais chique do país. De cara no chão.",
+   "key": {
+    "cara": "red"
+   },
+   "must": [
+    "escola",
+    "chique"
+   ],
+   "say": "Este é o Tomás. Hoje, ele entra na escola mais chique do país. De cara no chão.",
+   "pause": 0.6
+  },
+  {
+   "voice": "tomas",
+   "text": "Foi de propósito! É assim que entra gente importante!",
+   "key": {
+    "importante": "yellow"
+   },
+   "must": [
+    "propósito",
+    "importante"
+   ],
+   "say": "Foi de propósito! É assim que entra gente importante!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás ganhou uma bolsa no Colégio Monte Dourado. Lá, até o lixo tinha motorista.",
+   "key": {
+    "motorista": "yellow"
+   },
+   "must": [
+    "dourado",
+    "motorista"
+   ],
+   "say": "O Tomás ganhou uma bolsa no Colégio Monte Dourado. Lá, até o lixo tinha motorista."
+  },
+  {
+   "voice": "narradora",
+   "text": "O uniforme era emprestado. Cabiam dois meninos lá dentro.",
+   "key": {
+    "dentro": "yellow"
+   },
+   "must": [
+    "uniforme",
+    "emprestado"
+   ],
+   "say": "O uniforme era emprestado. Cabiam dois meninos lá dentro."
+  },
+  {
+   "voice": "narradora",
+   "text": "E os sapatos vieram de uma doação. Um vermelho. E um azul.",
+   "key": {
+    "azul": "yellow"
+   },
+   "must": [
+    "sapatos",
+    "vermelho"
+   ],
+   "say": "E os sapatos vieram de uma doação. Um vermelho. E um azul."
+  },
+  {
+   "voice": "enrico",
+   "text": "Olha só! O sapato dele veio com defeito!",
+   "key": {
+    "defeito": "red"
+   },
+   "must": [
+    "sapato",
+    "defeito"
+   ],
+   "say": "Olha só! O sapato dele veio com defeito!"
+  },
+  {
+   "voice": "valentina",
+   "text": "Querido, o circo fica na outra rua.",
+   "key": {
+    "outra": "yellow"
+   },
+   "must": [
+    "querido",
+    "outra"
+   ],
+   "say": "Querido, o circo fica na outra rua."
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo riu. E, bem nessa hora, a sola do sapato vermelho… abriu.",
+   "key": {
+    "abriu": "yellow"
+   },
+   "must": [
+    "sapato",
+    "vermelho"
+   ],
+   "say": "Todo mundo riu. E, bem nessa hora, a sola do sapato vermelho... abriu.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Ficou igualzinha a uma boca.",
+   "key": {
+    "boca": "red"
+   },
+   "must": [
+    "ficou",
+    "igualzinha"
+   ],
+   "say": "Ficou igualzinha a uma boca."
+  },
+  {
+   "voice": "tomas",
+   "text": "Gente… o meu sapato está com fome.",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "gente",
+    "sapato"
+   ],
+   "say": "Gente... o meu sapato está com fome.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém riu. Só uma menina, lá no fundo, quase riu.",
+   "key": {
+    "quase": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "menina"
+   ],
+   "say": "Ninguém riu. Só uma menina, lá no fundo, quase riu."
+  },
+  {
+   "voice": "helena",
+   "text": "Desculpa! É que ele tem mais dente que o meu tio!",
+   "key": {
+    "tio": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "dente"
+   ],
+   "say": "Desculpa! É que ele tem mais dente que o meu tio!"
+  },
+  {
+   "voice": "diretora",
+   "text": "Silêncio! Aqui, nós rimos só na sexta-feira. Das três às três e quinze.",
+   "key": {
+    "quinze": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "quinze"
+   ],
+   "say": "Silêncio! Aqui, nós rimos só na sexta-feira. Das três às três e quinze."
+  },
+  {
+   "voice": "enrico",
+   "text": "Qual é o seu sobrenome, vira-lata?",
+   "key": {
+    "vira-lata": "red"
+   },
+   "must": [
+    "sobrenome",
+    "lata"
+   ],
+   "say": "Qual é o seu sobrenome, vira-lata?"
+  },
+  {
+   "voice": "tomas",
+   "text": "É Silva. E qual é o seu?",
+   "key": {
+    "seu": "yellow"
+   },
+   "must": [
+    "silva",
+    "qual"
+   ],
+   "say": "É Silva. E qual é o seu?"
+  },
+  {
+   "voice": "enrico",
+   "text": "Eu tenho quatro sobrenomes!",
+   "key": {
+    "quatro": "yellow"
+   },
+   "must": [
+    "quatro",
+    "sobrenomes"
+   ],
+   "say": "Eu tenho quatro sobrenomes!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Puxa. Quatro… e nenhum deles é educado?",
+   "key": {
+    "educado": "red"
+   },
+   "must": [
+    "nenhum",
+    "educado"
+   ],
+   "say": "Puxa. Quatro... e nenhum deles é educado?",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi a melhor resposta do dia. E custou o lanche dele.",
+   "key": {
+    "lanche": "red"
+   },
+   "must": [
+    "resposta",
+    "lanche"
+   ],
+   "say": "Foi a melhor resposta do dia. E custou o lanche dele."
+  },
+  {
+   "voice": "narradora",
+   "text": "Na saída, todo mundo foi embora de carro. Um menino foi de helicóptero.",
+   "key": {
+    "helicóptero": "yellow"
+   },
+   "must": [
+    "menino",
+    "helicóptero"
+   ],
+   "say": "Na saída, todo mundo foi embora de carro. Um menino foi de helicóptero."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás foi a pé. Na chuva. Com o sapato de boca aberta.",
+   "key": {
+    "aberta": "red"
+   },
+   "must": [
+    "sapato",
+    "aberta"
+   ],
+   "say": "O Tomás foi a pé. Na chuva. Com o sapato de boca aberta.",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "Pode rir, sapato. Mas ri direito.",
+   "key": {
+    "direito": "yellow"
+   },
+   "must": [
+    "sapato",
+    "direito"
+   ],
+   "say": "Pode rir, sapato. Mas ri direito.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele sentou na calçada. E dividiu o último pedaço de pão com um cachorro caramelo.",
+   "key": {
+    "caramelo": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "caramelo"
+   ],
+   "say": "Ele sentou na calçada. E dividiu o último pedaço de pão com um cachorro caramelo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu acho que eu não nasci para isso.",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "nasci",
+    "isso"
+   ],
+   "say": "Eu acho que eu não nasci para isso.",
+   "pause": 1.0
+  },
+  {
+   "voice": "farofa",
+   "text": "Nasceu, sim. E esse pão está duro.",
+   "key": {
+    "duro": "red"
+   },
+   "must": [
+    "nasceu",
+    "duro"
+   ],
+   "say": "Nasceu, sim. E esse pão está duro.",
+   "pause": 1.0
+  },
+  {
+   "voice": "tomas",
+   "text": "Você… você falou?",
+   "key": {
+    "falou": "red"
+   },
+   "must": [
+    "você",
+    "falou"
+   ],
+   "say": "Você... você falou?"
+  },
+  {
+   "voice": "farofa",
+   "text": "Falei. Agora, fecha essa boca. A sua e a do sapato.",
+   "key": {
+    "sapato": "yellow"
+   },
+   "must": [
+    "fecha",
+    "sapato"
+   ],
+   "say": "Falei. Agora, fecha essa boca. A sua e a do sapato.",
+   "pause": 0.6
+  }
+ ]
+}

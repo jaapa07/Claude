@@ -1,0 +1,366 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "antenor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "falcao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A pizzaria tinha nove cadeiras. E trezentas pessoas.",
+   "key": {
+    "pessoas": "yellow"
+   },
+   "must": [
+    "cadeiras",
+    "trezentas"
+   ],
+   "say": "A pizzaria tinha nove cadeiras. E trezentas pessoas."
+  },
+  {
+   "voice": "antenor",
+   "text": "Tem gente sentada no forno! Está desligado. Eu acho.",
+   "key": {
+    "forno": "red"
+   },
+   "must": [
+    "sentada",
+    "desligado"
+   ],
+   "say": "Tem gente sentada no forno! Está desligado. Eu acho."
+  },
+  {
+   "voice": "tomas",
+   "text": "Farofa, eu vou desmaiar.",
+   "key": {
+    "desmaiar": "red"
+   },
+   "must": [
+    "farofa",
+    "desmaiar"
+   ],
+   "say": "Farofa, eu vou desmaiar."
+  },
+  {
+   "voice": "farofa",
+   "text": "Regra número cinco. Acha um rosto que você ama. E conta para ele.",
+   "key": {
+    "ama": "yellow"
+   },
+   "must": [
+    "número",
+    "conta"
+   ],
+   "say": "Regra número cinco. Acha um rosto que você ama. E conta para ele."
+  },
+  {
+   "voice": "narradora",
+   "text": "Lá no fundo, em pé, de avental… estava a mãe dele.",
+   "key": {
+    "mãe": "yellow"
+   },
+   "must": [
+    "avental",
+    "estava"
+   ],
+   "say": "Lá no fundo, em pé, de avental... estava a mãe dele.",
+   "pause": 0.9
+  },
+  {
+   "voice": "tomas",
+   "text": "Boa noite! Eu sou o Tomás. E estes são os meus sapatos!",
+   "key": {
+    "sapatos": "yellow"
+   },
+   "must": [
+    "estes",
+    "sapatos"
+   ],
+   "say": "Boa noite! Eu sou o Tomás. E estes são os meus sapatos!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Um é vermelho, o outro é azul. Eles não se falam desde a doação!",
+   "key": {
+    "doação": "red"
+   },
+   "must": [
+    "vermelho",
+    "doação"
+   ],
+   "say": "Um é vermelho, o outro é azul. Eles não se falam desde a doação!",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "A primeira risada veio lá do fundo. E era da mãe.",
+   "key": {
+    "mãe": "yellow"
+   },
+   "must": [
+    "primeira",
+    "risada"
+   ],
+   "say": "A primeira risada veio lá do fundo. E era da mãe."
+  },
+  {
+   "voice": "tomas",
+   "text": "Na minha escola, um menino tem três piscinas. E toma banho de perfume!",
+   "key": {
+    "perfume": "red"
+   },
+   "must": [
+    "piscinas",
+    "perfume"
+   ],
+   "say": "Na minha escola, um menino tem três piscinas. E toma banho de perfume!",
+   "pause": 1.0
+  },
+  {
+   "voice": "tomas",
+   "text": "Ele me perguntou quantos banheiros eu tenho. Eu falei: depende. Quantas barrigas você tem?",
+   "key": {
+    "barrigas": "red"
+   },
+   "must": [
+    "perguntou",
+    "banheiros"
+   ],
+   "say": "Ele me perguntou quantos banheiros eu tenho. Eu falei: depende. Quantas barrigas você tem?",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O povo chorava de rir. Um homem riu tanto que perdeu a sobrancelha.",
+   "key": {
+    "sobrancelha": "red"
+   },
+   "must": [
+    "chorava",
+    "sobrancelha"
+   ],
+   "say": "O povo chorava de rir. Um homem riu tanto que perdeu a sobrancelha."
+  },
+  {
+   "voice": "tomas",
+   "text": "E, se alguém aí riu do meu sapato… pode rir! Mas ri direito!",
+   "key": {
+    "direito": "yellow"
+   },
+   "must": [
+    "sapato",
+    "direito"
+   ],
+   "say": "E, se alguém aí riu do meu sapato... pode rir! Mas ri direito!",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "O sapato abriu a boca. E a pizzaria veio abaixo.",
+   "key": {
+    "abaixo": "red"
+   },
+   "must": [
+    "pizzaria",
+    "abaixo"
+   ],
+   "say": "O sapato abriu a boca. E a pizzaria veio abaixo.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Foram dez minutos de palmas. Quem contou foi o Farofa.",
+   "key": {
+    "Farofa": "yellow"
+   },
+   "must": [
+    "minutos",
+    "farofa"
+   ],
+   "say": "Foram dez minutos de palmas. Quem contou foi o Farofa."
+  },
+  {
+   "voice": "mae",
+   "text": "Esse menino aí… é o meu filho.",
+   "key": {
+    "meu": "yellow"
+   },
+   "must": [
+    "menino",
+    "filho"
+   ],
+   "say": "Esse menino aí... é o meu filho.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Na saída, tinha um homem de óculos escuros. De noite.",
+   "key": {
+    "noite": "red"
+   },
+   "must": [
+    "óculos",
+    "escuros"
+   ],
+   "say": "Na saída, tinha um homem de óculos escuros. De noite."
+  },
+  {
+   "voice": "falcao",
+   "text": "Eu sou o Falcão. Eu fabrico estrelas.",
+   "key": {
+    "estrelas": "yellow"
+   },
+   "must": [
+    "fabrico",
+    "estrelas"
+   ],
+   "say": "Eu sou o Falcão. Eu fabrico estrelas."
+  },
+  {
+   "voice": "falcao",
+   "text": "Programa de televisão. Contrato. E sapato novo.",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "televisão",
+    "contrato"
+   ],
+   "say": "Programa de televisão. Contrato. E sapato novo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Um sapato novo?",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "sapato",
+    "novo"
+   ],
+   "say": "Um sapato novo?"
+  },
+  {
+   "voice": "falcao",
+   "text": "Só tem um detalhe. O cachorro não combina.",
+   "key": {
+    "combina": "red"
+   },
+   "must": [
+    "cachorro",
+    "combina"
+   ],
+   "say": "Só tem um detalhe. O cachorro não combina.",
+   "pause": 0.8
+  },
+  {
+   "voice": "farofa",
+   "text": "Esse homem não tem cheiro de nada. Isso é grave.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "cheiro",
+    "grave"
+   ],
+   "say": "Esse homem não tem cheiro de nada. Isso é grave."
+  },
+  {
+   "voice": "tomas",
+   "text": "Farofa, é a televisão!",
+   "key": {
+    "televisão": "yellow"
+   },
+   "must": [
+    "farofa",
+    "televisão"
+   ],
+   "say": "Farofa, é a televisão!"
+  },
+  {
+   "voice": "farofa",
+   "text": "Eu sei. E eu não estou sentindo cheiro de pastel.",
+   "key": {
+    "pastel": "yellow"
+   },
+   "must": [
+    "sentindo",
+    "pastel"
+   ],
+   "say": "Eu sei. E eu não estou sentindo cheiro de pastel.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás olhou para a mãe. Olhou para as mãos dela.",
+   "key": {
+    "dela": "yellow"
+   },
+   "must": [
+    "olhou",
+    "olhou"
+   ],
+   "say": "O Tomás olhou para a mãe. Olhou para as mãos dela.",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "Com esse dinheiro, ela nunca mais vai colar sapato.",
+   "key": {
+    "sapato": "red"
+   },
+   "must": [
+    "dinheiro",
+    "sapato"
+   ],
+   "say": "Com esse dinheiro, ela nunca mais vai colar sapato.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele assinou. Sem ler a última página.",
+   "key": {
+    "página": "red"
+   },
+   "must": [
+    "assinou",
+    "página"
+   ],
+   "say": "E ele assinou. Sem ler a última página.",
+   "pause": 0.7
+  }
+ ]
+}

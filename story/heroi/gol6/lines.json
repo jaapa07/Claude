@@ -1,0 +1,365 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "locutor": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9
+  },
+  "brutamonte": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  },
+  "doutora": {
+   "ref": null,
+   "pitch": 1.0,
+   "ex": 0.45
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O nome dele era Brutamonte. Ele não entrava em campo. Ele estacionava.",
+   "key": {
+    "estacionava": "yellow"
+   },
+   "must": [
+    "brutamonte",
+    "estacionava"
+   ],
+   "say": "O nome dele era Brutamonte. Ele não entrava em campo. Ele estacionava."
+  },
+  {
+   "voice": "narradora",
+   "text": "No café da manhã, ele comia doze ovos. Junto com a galinha.",
+   "key": {
+    "galinha": "red"
+   },
+   "must": [
+    "junto",
+    "galinha"
+   ],
+   "say": "No café da manhã, ele comia doze ovos. Junto com a galinha."
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Inseto a gente não marca. Inseto a gente pisa.",
+   "key": {
+    "pisa": "red"
+   },
+   "must": [
+    "inseto",
+    "inseto"
+   ],
+   "say": "Inseto a gente não marca. Inseto a gente pisa."
+  },
+  {
+   "voice": "grilo",
+   "text": "Calma! Você abaixa, ou eu subo numa escada?",
+   "key": {
+    "escada": "yellow"
+   },
+   "must": [
+    "abaixa",
+    "escada"
+   ],
+   "say": "Calma! Você abaixa, ou eu subo numa escada?"
+  },
+  {
+   "voice": "locutor",
+   "text": "Final do campeonato! O Grilo contra o Brutamonte!",
+   "key": {
+    "Brutamonte": "red"
+   },
+   "must": [
+    "campeonato",
+    "brutamonte"
+   ],
+   "say": "Final do campeonato! O Grilo contra o Brutamonte!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Grilo passou por baixo dele. Uma vez. Duas vezes. Nove vezes.",
+   "key": {
+    "Nove": "yellow"
+   },
+   "must": [
+    "passou",
+    "vezes",
+    "vezes"
+   ],
+   "say": "O Grilo passou por baixo dele. Uma vez. Duas vezes. Nove vezes."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Brutamonte começou a ficar tonto.",
+   "key": {
+    "tonto": "yellow"
+   },
+   "must": [
+    "brutamonte",
+    "começou"
+   ],
+   "say": "O Brutamonte começou a ficar tonto."
+  },
+  {
+   "voice": "locutor",
+   "text": "Gente do céu! O gigante caiu sentado!",
+   "key": {
+    "sentado": "red"
+   },
+   "must": [
+    "gigante",
+    "sentado"
+   ],
+   "say": "Gente do céu! O gigante caiu sentado!",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O estádio inteiro riu. E esse foi o erro.",
+   "key": {
+    "erro": "red"
+   },
+   "must": [
+    "estádio",
+    "inteiro"
+   ],
+   "say": "O estádio inteiro riu. E esse foi o erro."
+  },
+  {
+   "voice": "grilo",
+   "text": "Quer um banquinho, gigante?",
+   "key": {
+    "gigante": "yellow"
+   },
+   "must": [
+    "banquinho",
+    "gigante"
+   ],
+   "say": "Quer um banquinho, gigante?"
+  },
+  {
+   "voice": "manuela",
+   "text": "Grilo, passa a bola! Você está sozinho!",
+   "key": {
+    "sozinho": "yellow"
+   },
+   "must": [
+    "passa",
+    "sozinho"
+   ],
+   "say": "Grilo, passa a bola! Você está sozinho!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Eu não preciso de ninguém!",
+   "key": {
+    "ninguém": "red"
+   },
+   "must": [
+    "preciso",
+    "ninguém"
+   ],
+   "say": "Eu não preciso de ninguém!",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele nunca tinha falado uma coisa dessas.",
+   "key": {
+    "dessas": "red"
+   },
+   "must": [
+    "falado",
+    "dessas"
+   ],
+   "say": "Ele nunca tinha falado uma coisa dessas."
+  },
+  {
+   "voice": "narradora",
+   "text": "Faltava um minuto. Era só tocar para o lado. Mas ele quis se mostrar.",
+   "key": {
+    "mostrar": "yellow"
+   },
+   "must": [
+    "faltava",
+    "mostrar"
+   ],
+   "say": "Faltava um minuto. Era só tocar para o lado. Mas ele quis se mostrar."
+  },
+  {
+   "voice": "grilo",
+   "text": "Salto do Grilo! Só que duplo!",
+   "key": {
+    "duplo": "yellow"
+   },
+   "must": [
+    "grilo",
+    "duplo"
+   ],
+   "say": "Salto do Grilo! Só que duplo!",
+   "pause": 0.8
+  },
+  {
+   "voice": "brutamonte",
+   "text": "Peguei você, inseto.",
+   "key": {
+    "inseto": "red"
+   },
+   "must": [
+    "peguei",
+    "inseto"
+   ],
+   "say": "Peguei você, inseto.",
+   "pause": 2.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O estádio fez silêncio. Mas, dessa vez, não tinha grilo nenhum.",
+   "key": {
+    "nenhum": "yellow"
+   },
+   "must": [
+    "estádio",
+    "silêncio"
+   ],
+   "say": "O estádio fez silêncio. Mas, dessa vez, não tinha grilo nenhum.",
+   "pause": 1.6
+  },
+  {
+   "voice": "locutor",
+   "text": "Gente… ele não está levantando.",
+   "key": {
+    "levantando": "red"
+   },
+   "must": [
+    "gente",
+    "levantando"
+   ],
+   "say": "Gente... ele não está levantando.",
+   "pause": 1.0
+  },
+  {
+   "voice": "grilo",
+   "text": "Doutora, quando é que eu volto a jogar?",
+   "key": {
+    "jogar": "yellow"
+   },
+   "must": [
+    "doutora",
+    "quando"
+   ],
+   "say": "Doutora, quando é que eu volto a jogar?"
+  },
+  {
+   "voice": "doutora",
+   "text": "Miguel… talvez você não volte.",
+   "key": {
+    "volte": "red"
+   },
+   "must": [
+    "miguel",
+    "talvez"
+   ],
+   "say": "Miguel... talvez você não volte.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, o time mandou flores. E uma carta de demissão.",
+   "key": {
+    "demissão": "red"
+   },
+   "must": [
+    "seguinte",
+    "demissão"
+   ],
+   "say": "No dia seguinte, o time mandou flores. E uma carta de demissão."
+  },
+  {
+   "voice": "narradora",
+   "text": "O boneco dele entrou em promoção. Leve três e pague um.",
+   "key": {
+    "um": "red"
+   },
+   "must": [
+    "entrou",
+    "promoção"
+   ],
+   "say": "O boneco dele entrou em promoção. Leve três e pague um.",
+   "pause": 0.6
+  },
+  {
+   "voice": "manuela",
+   "text": "Eu trouxe a sua mochila. Ela está maior do que você.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "trouxe",
+    "mochila"
+   ],
+   "say": "Eu trouxe a sua mochila. Ela está maior do que você."
+  },
+  {
+   "voice": "grilo",
+   "text": "Ela sempre foi.",
+   "key": {
+    "foi": "red"
+   },
+   "must": [
+    "sempre"
+   ],
+   "say": "Ela sempre foi.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "E a semana que vem, finalmente, chegou.",
+   "key": {
+    "chegou": "yellow"
+   },
+   "must": [
+    "finalmente",
+    "chegou"
+   ],
+   "say": "E a semana que vem, finalmente, chegou.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "O Grilo voltou para casa. De ônibus. E de muleta.",
+   "key": {
+    "muleta": "red"
+   },
+   "must": [
+    "ônibus",
+    "muleta"
+   ],
+   "say": "O Grilo voltou para casa. De ônibus. E de muleta.",
+   "pause": 1.1
+  }
+ ]
+}

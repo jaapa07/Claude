@@ -1,0 +1,391 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "valentina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "helena": {
+   "ref": null,
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "diretora": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.55
+  },
+  "antenor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Na sexta-feira, o Tomás acordou famoso. Do pior jeito possível.",
+   "key": {
+    "famoso": "yellow",
+    "possível": "red"
+   },
+   "must": [
+    "acordou",
+    "possível"
+   ],
+   "say": "Na sexta-feira, o Tomás acordou famoso. Do pior jeito possível."
+  },
+  {
+   "voice": "narradora",
+   "text": "O vídeo do pombo tinha dois milhões de visualizações. E uma musiquinha.",
+   "key": {
+    "musiquinha": "yellow"
+   },
+   "must": [
+    "visualizações",
+    "musiquinha"
+   ],
+   "say": "O vídeo do pombo tinha dois milhões de visualizações. E uma musiquinha."
+  },
+  {
+   "voice": "valentina",
+   "text": "Olha lá! É o menino do pombo!",
+   "key": {
+    "pombo": "red"
+   },
+   "must": [
+    "menino",
+    "pombo"
+   ],
+   "say": "Olha lá! É o menino do pombo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Fizeram a camiseta do pombo. A dança do pombo. Um pombo de verdade pediu desculpa.",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "camiseta",
+    "desculpa"
+   ],
+   "say": "Fizeram a camiseta do pombo. A dança do pombo. Um pombo de verdade pediu desculpa."
+  },
+  {
+   "voice": "enrico",
+   "text": "Faz o pombo para a gente, vira-lata!",
+   "key": {
+    "vira-lata": "red"
+   },
+   "must": [
+    "pombo",
+    "gente"
+   ],
+   "say": "Faz o pombo para a gente, vira-lata!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A escola inteira cantou. Até a estátua do fundador.",
+   "key": {
+    "fundador": "yellow"
+   },
+   "must": [
+    "estátua",
+    "fundador"
+   ],
+   "say": "A escola inteira cantou. Até a estátua do fundador.",
+   "pause": 0.6
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu não volto mais para aquela escola!",
+   "key": {
+    "escola": "red"
+   },
+   "must": [
+    "aquela",
+    "escola"
+   ],
+   "say": "Eu não volto mais para aquela escola!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele se escondeu debaixo da cama. Mas a cama era o sofá. Metade dele ficou para fora.",
+   "key": {
+    "sofá": "yellow"
+   },
+   "must": [
+    "escondeu",
+    "debaixo"
+   ],
+   "say": "Ele se escondeu debaixo da cama. Mas a cama era o sofá. Metade dele ficou para fora."
+  },
+  {
+   "voice": "mae",
+   "text": "Filho, a sua perna está aparecendo.",
+   "key": {
+    "aparecendo": "yellow"
+   },
+   "must": [
+    "perna",
+    "aparecendo"
+   ],
+   "say": "Filho, a sua perna está aparecendo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Mãe, está todo mundo rindo de mim.",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "mundo",
+    "rindo"
+   ],
+   "say": "Mãe, está todo mundo rindo de mim.",
+   "pause": 0.7
+  },
+  {
+   "voice": "mae",
+   "text": "Sabe o que eu faço quando a linha embola?",
+   "key": {
+    "embola": "yellow"
+   },
+   "must": [
+    "quando",
+    "embola"
+   ],
+   "say": "Sabe o que eu faço quando a linha embola?"
+  },
+  {
+   "voice": "tomas",
+   "text": "A senhora joga fora?",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "senhora",
+    "fora"
+   ],
+   "say": "A senhora joga fora?"
+  },
+  {
+   "voice": "mae",
+   "text": "Não. Eu puxo a ponta certa. E ela vira roupa.",
+   "key": {
+    "roupa": "yellow"
+   },
+   "must": [
+    "certa",
+    "roupa"
+   ],
+   "say": "Não. Eu puxo a ponta certa. E ela vira roupa.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "De madrugada, ele ouviu um barulho. Era ela. Colando o sapato de novo.",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "madrugada",
+    "colando"
+   ],
+   "say": "De madrugada, ele ouviu um barulho. Era ela. Colando o sapato de novo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Os dedos dela tinham cola. E um monte de furinho de agulha.",
+   "key": {
+    "agulha": "red"
+   },
+   "must": [
+    "furinho",
+    "agulha"
+   ],
+   "say": "Os dedos dela tinham cola. E um monte de furinho de agulha.",
+   "pause": 1.0
+  },
+  {
+   "voice": "tomas",
+   "text": "Farofa… qual é a ponta certa?",
+   "key": {
+    "certa": "yellow"
+   },
+   "must": [
+    "farofa",
+    "certa"
+   ],
+   "say": "Farofa... qual é a ponta certa?"
+  },
+  {
+   "voice": "farofa",
+   "text": "Regra número quatro. Se eles vão rir, você escolhe do quê.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "quatro",
+    "escolhe"
+   ],
+   "say": "Regra número quatro. Se eles vão rir, você escolhe do quê.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, ele entrou na escola. Vestido de pombo.",
+   "key": {
+    "pombo": "yellow"
+   },
+   "must": [
+    "seguinte",
+    "vestido"
+   ],
+   "say": "No dia seguinte, ele entrou na escola. Vestido de pombo.",
+   "pause": 1.6
+  },
+  {
+   "voice": "diretora",
+   "text": "Tomás! Que falta de postura é essa?",
+   "key": {
+    "postura": "red"
+   },
+   "must": [
+    "falta",
+    "postura"
+   ],
+   "say": "Tomás! Que falta de postura é essa?"
+  },
+  {
+   "voice": "tomas",
+   "text": "Desculpa, diretora! É que eu durmo no fio!",
+   "key": {
+    "fio": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "diretora"
+   ],
+   "say": "Desculpa, diretora! É que eu durmo no fio!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Bom dia, meus fãs! Autógrafo, só com milho!",
+   "key": {
+    "milho": "yellow"
+   },
+   "must": [
+    "autógrafo",
+    "milho"
+   ],
+   "say": "Bom dia, meus fãs! Autógrafo, só com milho!",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A escola caiu na gargalhada. Mas, agora, quem mandava na piada era ele.",
+   "key": {
+    "ele": "yellow"
+   },
+   "must": [
+    "gargalhada",
+    "mandava"
+   ],
+   "say": "A escola caiu na gargalhada. Mas, agora, quem mandava na piada era ele."
+  },
+  {
+   "voice": "enrico",
+   "text": "Para! Não é para gostar dele!",
+   "key": {
+    "gostar": "red"
+   },
+   "must": [
+    "gostar",
+    "dele"
+   ],
+   "say": "Para! Não é para gostar dele!"
+  },
+  {
+   "voice": "helena",
+   "text": "Faz mais uma! Eu estou filmando!",
+   "key": {
+    "filmando": "yellow"
+   },
+   "must": [
+    "estou",
+    "filmando"
+   ],
+   "say": "Faz mais uma! Eu estou filmando!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O segundo vídeo teve vinte milhões. E um título novo.",
+   "key": {
+    "novo": "yellow"
+   },
+   "must": [
+    "segundo",
+    "milhões"
+   ],
+   "say": "O segundo vídeo teve vinte milhões. E um título novo."
+  },
+  {
+   "voice": "narradora",
+   "text": "O menino que riu primeiro.",
+   "key": {
+    "primeiro": "yellow"
+   },
+   "must": [
+    "menino",
+    "primeiro"
+   ],
+   "say": "O menino que riu primeiro.",
+   "pause": 0.8
+  },
+  {
+   "voice": "antenor",
+   "text": "Tomás! Tem fila na porta da pizzaria! Dobrando a esquina!",
+   "key": {
+    "esquina": "yellow"
+   },
+   "must": [
+    "pizzaria",
+    "dobrando"
+   ],
+   "say": "Tomás! Tem fila na porta da pizzaria! Dobrando a esquina!",
+   "pause": 0.6
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "olga": {
+   "ref": null,
+   "pitch": 0.74,
+   "ex": 0.65
+  },
+  "treinador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A Dona Olga tinha setenta anos, um apito e nenhuma paciência.",
+   "key": {
+    "paciência": "red"
+   },
+   "must": [
+    "nenhuma",
+    "paciência"
+   ],
+   "say": "A Dona Olga tinha setenta anos, um apito e nenhuma paciência."
+  },
+  {
+   "voice": "olga",
+   "text": "Menino! Quem foi que te colocou no gol?",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "menino",
+    "colocou"
+   ],
+   "say": "Menino! Quem foi que te colocou no gol?"
+  },
+  {
+   "voice": "grilo",
+   "text": "Foi todo mundo.",
+   "key": {
+    "mundo": "yellow"
+   },
+   "must": [
+    "todo",
+    "mundo"
+   ],
+   "say": "Foi todo mundo."
+  },
+  {
+   "voice": "olga",
+   "text": "Então, todo mundo é burro!",
+   "key": {
+    "burro": "red"
+   },
+   "must": [
+    "mundo",
+    "burro"
+   ],
+   "say": "Então, todo mundo é burro!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela já tinha descoberto nove craques. E demitido dez.",
+   "key": {
+    "dez": "red"
+   },
+   "must": [
+    "descoberto",
+    "demitido"
+   ],
+   "say": "Ela já tinha descoberto nove craques. E demitido dez."
+  },
+  {
+   "voice": "olga",
+   "text": "Amanhã, sete da manhã, tem peneira no Clube Trovão.",
+   "key": {
+    "Trovão": "yellow"
+   },
+   "must": [
+    "peneira",
+    "trovão"
+   ],
+   "say": "Amanhã, sete da manhã, tem peneira no Clube Trovão."
+  },
+  {
+   "voice": "grilo",
+   "text": "E eu vou jogar no ataque?",
+   "key": {
+    "ataque": "yellow"
+   },
+   "must": [
+    "jogar",
+    "ataque"
+   ],
+   "say": "E eu vou jogar no ataque?"
+  },
+  {
+   "voice": "olga",
+   "text": "Você vai jogar onde couber. E você cabe em qualquer lugar.",
+   "key": {
+    "lugar": "yellow"
+   },
+   "must": [
+    "couber",
+    "qualquer"
+   ],
+   "say": "Você vai jogar onde couber. E você cabe em qualquer lugar."
+  },
+  {
+   "voice": "narradora",
+   "text": "Na peneira, tinha duzentos meninos. Todos de chuteira nova.",
+   "key": {
+    "nova": "yellow"
+   },
+   "must": [
+    "duzentos",
+    "chuteira"
+   ],
+   "say": "Na peneira, tinha duzentos meninos. Todos de chuteira nova."
+  },
+  {
+   "voice": "narradora",
+   "text": "A chuteira dele era do primo. Três números maior. Com jornal dentro.",
+   "key": {
+    "jornal": "yellow"
+   },
+   "must": [
+    "chuteira",
+    "números"
+   ],
+   "say": "A chuteira dele era do primo. Três números maior. Com jornal dentro."
+  },
+  {
+   "voice": "treinador",
+   "text": "Um metro e dez? Isso é um jogador ou um chaveiro?",
+   "key": {
+    "chaveiro": "red"
+   },
+   "must": [
+    "jogador",
+    "chaveiro"
+   ],
+   "say": "Um metro e dez? Isso é um jogador ou um chaveiro?"
+  },
+  {
+   "voice": "grilo",
+   "text": "Depende. O senhor perdeu a chave?",
+   "key": {
+    "chave": "yellow"
+   },
+   "must": [
+    "depende",
+    "perdeu"
+   ],
+   "say": "Depende. O senhor perdeu a chave?"
+  },
+  {
+   "voice": "treinador",
+   "text": "Que engraçadinho. Vai para o gol.",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "engraçadinho",
+    "para"
+   ],
+   "say": "Que engraçadinho. Vai para o gol.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "De novo. O destino dele tinha trave.",
+   "key": {
+    "trave": "yellow"
+   },
+   "must": [
+    "destino",
+    "trave"
+   ],
+   "say": "De novo. O destino dele tinha trave."
+  },
+  {
+   "voice": "manuela",
+   "text": "Grilo! Se a bola não vem, vai buscar a bola!",
+   "key": {
+    "bola": "yellow"
+   },
+   "must": [
+    "grilo",
+    "buscar"
+   ],
+   "say": "Grilo! Se a bola não vem, vai buscar a bola!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele defendeu com a mão. Com o pé. E com a cara.",
+   "key": {
+    "cara": "red"
+   },
+   "must": [
+    "defendeu",
+    "cara"
+   ],
+   "say": "Ele defendeu com a mão. Com o pé. E com a cara.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, ele jogou a bola para o alto. E saiu correndo atrás.",
+   "key": {
+    "atrás": "yellow"
+   },
+   "must": [
+    "correndo",
+    "atrás"
+   ],
+   "say": "Aí, ele jogou a bola para o alto. E saiu correndo atrás."
+  },
+  {
+   "voice": "treinador",
+   "text": "Goleiro não pode passar do meio do campo!",
+   "key": {
+    "campo": "red"
+   },
+   "must": [
+    "goleiro",
+    "passar"
+   ],
+   "say": "Goleiro não pode passar do meio do campo!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Elástico de cueca!",
+   "key": {
+    "cueca": "yellow"
+   },
+   "must": [
+    "elástico",
+    "cueca"
+   ],
+   "say": "Elástico de cueca!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Três meninos caíram. Um deles chamou a mãe.",
+   "key": {
+    "mãe": "red"
+   },
+   "must": [
+    "meninos",
+    "chamou"
+   ],
+   "say": "Três meninos caíram. Um deles chamou a mãe."
+  },
+  {
+   "voice": "grilo",
+   "text": "Pedalada de triciclo!",
+   "key": {
+    "triciclo": "yellow"
+   },
+   "must": [
+    "pedalada",
+    "triciclo"
+   ],
+   "say": "Pedalada de triciclo!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A chuteira saiu voando e entrou no gol. E a bola entrou atrás.",
+   "key": {
+    "atrás": "yellow"
+   },
+   "must": [
+    "chuteira",
+    "entrou",
+    "entrou"
+   ],
+   "say": "A chuteira saiu voando e entrou no gol. E a bola entrou atrás.",
+   "pause": 1.0
+  },
+  {
+   "voice": "treinador",
+   "text": "E agora? Valeu a bola ou a chuteira?",
+   "key": {
+    "chuteira": "red"
+   },
+   "must": [
+    "valeu",
+    "chuteira"
+   ],
+   "say": "E agora? Valeu a bola ou a chuteira?"
+  },
+  {
+   "voice": "olga",
+   "text": "Valeu o menino.",
+   "key": {
+    "menino": "yellow"
+   },
+   "must": [
+    "valeu",
+    "menino"
+   ],
+   "say": "Valeu o menino.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele passou. E ganhou a camisa número doze.",
+   "key": {
+    "doze": "yellow"
+   },
+   "must": [
+    "camisa",
+    "número"
+   ],
+   "say": "Ele passou. E ganhou a camisa número doze."
+  },
+  {
+   "voice": "treinador",
+   "text": "Goleiro reserva. É pegar ou largar.",
+   "key": {
+    "largar": "red"
+   },
+   "must": [
+    "goleiro",
+    "reserva"
+   ],
+   "say": "Goleiro reserva. É pegar ou largar."
+  },
+  {
+   "voice": "grilo",
+   "text": "Eu pego. Goleiro pega tudo.",
+   "key": {
+    "tudo": "yellow"
+   },
+   "must": [
+    "goleiro",
+    "tudo"
+   ],
+   "say": "Eu pego. Goleiro pega tudo.",
+   "pause": 0.8
+  }
+ ]
+}

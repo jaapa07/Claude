@@ -1,0 +1,367 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "jorjao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.75
+  },
+  "pai": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.5
+  },
+  "olga": {
+   "ref": null,
+   "pitch": 0.74,
+   "ex": 0.65
+  },
+  "treinador": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.94,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O joelho dele estava fraco. Então, o Grilo começou do começo.",
+   "key": {
+    "começo": "yellow"
+   },
+   "must": [
+    "começou",
+    "começo"
+   ],
+   "say": "O joelho dele estava fraco. Então, o Grilo começou do começo."
+  },
+  {
+   "voice": "pai",
+   "text": "Aula um. Goleiro não olha para a bola. Goleiro olha para o medo do outro.",
+   "key": {
+    "medo": "red"
+   },
+   "must": [
+    "goleiro",
+    "goleiro"
+   ],
+   "say": "Aula um. Goleiro não olha para a bola. Goleiro olha para o medo do outro."
+  },
+  {
+   "voice": "grilo",
+   "text": "E se o outro não tiver medo?",
+   "key": {
+    "medo": "yellow"
+   },
+   "must": [
+    "outro",
+    "tiver"
+   ],
+   "say": "E se o outro não tiver medo?"
+  },
+  {
+   "voice": "pai",
+   "text": "Todo mundo tem, filho. Alguns só são mais altos.",
+   "key": {
+    "altos": "yellow"
+   },
+   "must": [
+    "alguns",
+    "altos"
+   ],
+   "say": "Todo mundo tem, filho. Alguns só são mais altos."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles treinaram na chuva. Treinaram na lama. E treinaram na feira, com melancia.",
+   "key": {
+    "melancia": "yellow"
+   },
+   "must": [
+    "treinaram",
+    "treinaram",
+    "treinaram"
+   ],
+   "say": "Eles treinaram na chuva. Treinaram na lama. E treinaram na feira, com melancia.",
+   "pause": 1.0
+  },
+  {
+   "voice": "olga",
+   "text": "Vocês chamam isso de treino?",
+   "key": {
+    "treino": "red"
+   },
+   "must": [
+    "chamam",
+    "treino"
+   ],
+   "say": "Vocês chamam isso de treino?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Era a Dona Olga. Com o mesmo apito. E um trator.",
+   "key": {
+    "trator": "yellow"
+   },
+   "must": [
+    "apito",
+    "trator"
+   ],
+   "say": "Era a Dona Olga. Com o mesmo apito. E um trator."
+  },
+  {
+   "voice": "narradora",
+   "text": "E ela não veio sozinha.",
+   "key": {
+    "sozinha": "yellow"
+   },
+   "must": [
+    "veio",
+    "sozinha"
+   ],
+   "say": "E ela não veio sozinha.",
+   "pause": 0.6
+  },
+  {
+   "voice": "jorjao",
+   "text": "Oi, Grilo. Eu vim devolver um passe.",
+   "key": {
+    "passe": "yellow"
+   },
+   "must": [
+    "devolver",
+    "passe"
+   ],
+   "say": "Oi, Grilo. Eu vim devolver um passe."
+  },
+  {
+   "voice": "grilo",
+   "text": "Jorjão! Você ainda é atacante?",
+   "key": {
+    "atacante": "yellow"
+   },
+   "must": [
+    "jorjão",
+    "atacante"
+   ],
+   "say": "Jorjão! Você ainda é atacante?"
+  },
+  {
+   "voice": "jorjao",
+   "text": "Não. Eu descobri que eu sou bom em ocupar espaço.",
+   "key": {
+    "espaço": "yellow"
+   },
+   "must": [
+    "descobri",
+    "espaço"
+   ],
+   "say": "Não. Eu descobri que eu sou bom em ocupar espaço."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Jorjão tinha virado goleiro. O destino também sabe fazer piada.",
+   "key": {
+    "piada": "yellow"
+   },
+   "must": [
+    "goleiro",
+    "destino"
+   ],
+   "say": "O Jorjão tinha virado goleiro. O destino também sabe fazer piada."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Me ensina? Você foi o melhor goleiro que eu já humilhei.",
+   "key": {
+    "humilhei": "red"
+   },
+   "must": [
+    "goleiro",
+    "humilhei"
+   ],
+   "say": "Me ensina? Você foi o melhor goleiro que eu já humilhei."
+  },
+  {
+   "voice": "grilo",
+   "text": "Esse foi o pedido de desculpa mais feio que eu já ouvi.",
+   "key": {
+    "ouvi": "yellow"
+   },
+   "must": [
+    "pedido",
+    "desculpa"
+   ],
+   "say": "Esse foi o pedido de desculpa mais feio que eu já ouvi.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E todo mundo treinou junto. Até a cabra.",
+   "key": {
+    "cabra": "yellow"
+   },
+   "must": [
+    "treinou",
+    "cabra"
+   ],
+   "say": "E todo mundo treinou junto. Até a cabra."
+  },
+  {
+   "voice": "manuela",
+   "text": "Ela pode jogar. Eu li o regulamento!",
+   "key": {
+    "regulamento": "yellow"
+   },
+   "must": [
+    "jogar",
+    "regulamento"
+   ],
+   "say": "Ela pode jogar. Eu li o regulamento!"
+  },
+  {
+   "voice": "narradora",
+   "text": "No quinto mês, o Grilo correu. No sexto mês… ele voou.",
+   "key": {
+    "voou": "yellow"
+   },
+   "must": [
+    "quinto",
+    "correu"
+   ],
+   "say": "No quinto mês, o Grilo correu. No sexto mês... ele voou.",
+   "pause": 1.4
+  },
+  {
+   "voice": "grilo",
+   "text": "Drible da roupa no varal!",
+   "key": {
+    "varal": "yellow"
+   },
+   "must": [
+    "drible",
+    "varal"
+   ],
+   "say": "Drible da roupa no varal!",
+   "pause": 2.0
+  },
+  {
+   "voice": "olga",
+   "text": "Agora, sim. Eu vou ligar para a seleção.",
+   "key": {
+    "seleção": "yellow"
+   },
+   "must": [
+    "ligar",
+    "seleção"
+   ],
+   "say": "Agora, sim. Eu vou ligar para a seleção."
+  },
+  {
+   "voice": "narradora",
+   "text": "O técnico atendeu. Ouviu o nome. E começou a rir.",
+   "key": {
+    "rir": "red"
+   },
+   "must": [
+    "atendeu",
+    "começou"
+   ],
+   "say": "O técnico atendeu. Ouviu o nome. E começou a rir."
+  },
+  {
+   "voice": "treinador",
+   "text": "O Grilo? Aquele chaveiro de joelho quebrado?",
+   "key": {
+    "quebrado": "red"
+   },
+   "must": [
+    "chaveiro",
+    "quebrado"
+   ],
+   "say": "O Grilo? Aquele chaveiro de joelho quebrado?"
+  },
+  {
+   "voice": "olga",
+   "text": "Ele mesmo! Se ele jogar mal, eu como o meu apito!",
+   "key": {
+    "apito": "red"
+   },
+   "must": [
+    "jogar",
+    "apito"
+   ],
+   "say": "Ele mesmo! Se ele jogar mal, eu como o meu apito!"
+  },
+  {
+   "voice": "treinador",
+   "text": "Só tem uma vaga. É no banco. Camisa doze.",
+   "key": {
+    "doze": "yellow"
+   },
+   "must": [
+    "banco",
+    "camisa"
+   ],
+   "say": "Só tem uma vaga. É no banco. Camisa doze."
+  },
+  {
+   "voice": "grilo",
+   "text": "Eu aceito! Eu já conheço o banco!",
+   "key": {
+    "banco": "yellow"
+   },
+   "must": [
+    "aceito",
+    "conheço"
+   ],
+   "say": "Eu aceito! Eu já conheço o banco!"
+  },
+  {
+   "voice": "pai",
+   "text": "Filho, eu não entro num estádio faz vinte anos.",
+   "key": {
+    "anos": "red"
+   },
+   "must": [
+    "estádio",
+    "vinte"
+   ],
+   "say": "Filho, eu não entro num estádio faz vinte anos.",
+   "pause": 0.7
+  },
+  {
+   "voice": "grilo",
+   "text": "Então, está na hora de entrar pela porta da frente.",
+   "key": {
+    "frente": "yellow"
+   },
+   "must": [
+    "entrar",
+    "frente"
+   ],
+   "say": "Então, está na hora de entrar pela porta da frente.",
+   "pause": 1.0
+  }
+ ]
+}

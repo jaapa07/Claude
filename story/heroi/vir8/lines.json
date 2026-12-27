@@ -1,0 +1,365 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "helena": {
+   "ref": null,
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "falcao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Às três da manhã, não tinha barulho de cola na casa.",
+   "key": {
+    "cola": "yellow"
+   },
+   "must": [
+    "tinha",
+    "barulho"
+   ],
+   "say": "Às três da manhã, não tinha barulho de cola na casa.",
+   "pause": 0.7
+  },
+  {
+   "voice": "tomas",
+   "text": "Mãe… a senhora está acordada?",
+   "key": {
+    "acordada": "yellow"
+   },
+   "must": [
+    "senhora",
+    "acordada"
+   ],
+   "say": "Mãe... a senhora está acordada?"
+  },
+  {
+   "voice": "mae",
+   "text": "Estou acordada, filho.",
+   "key": {},
+   "must": [
+    "acordada",
+    "filho"
+   ],
+   "say": "Estou acordada, filho.",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu fiz todo mundo rir da senhora.",
+   "key": {
+    "senhora": "red"
+   },
+   "must": [
+    "mundo",
+    "senhora"
+   ],
+   "say": "Eu fiz todo mundo rir da senhora."
+  },
+  {
+   "voice": "mae",
+   "text": "Fez. E sabe o que doeu? É que a piada nem era sua.",
+   "key": {
+    "sua": "yellow"
+   },
+   "must": [
+    "doeu",
+    "piada"
+   ],
+   "say": "Fez. E sabe o que doeu? É que a piada nem era sua.",
+   "pause": 1.2
+  },
+  {
+   "voice": "tomas",
+   "text": "Por favor, me perdoa.",
+   "key": {
+    "perdoa": "yellow"
+   },
+   "must": [
+    "favor",
+    "perdoa"
+   ],
+   "say": "Por favor, me perdoa."
+  },
+  {
+   "voice": "mae",
+   "text": "Eu já perdoei. Mas você vai lavar a louça até os quarenta anos.",
+   "key": {
+    "anos": "yellow"
+   },
+   "must": [
+    "perdoei",
+    "quarenta"
+   ],
+   "say": "Eu já perdoei. Mas você vai lavar a louça até os quarenta anos.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "De manhã, ele devolveu o sapato, o contrato e o dente.",
+   "key": {
+    "dente": "yellow"
+   },
+   "must": [
+    "devolveu",
+    "contrato"
+   ],
+   "say": "De manhã, ele devolveu o sapato, o contrato e o dente."
+  },
+  {
+   "voice": "falcao",
+   "text": "Se você sair por essa porta, nunca mais vai ser ninguém!",
+   "key": {
+    "ninguém": "red"
+   },
+   "must": [
+    "nunca",
+    "ninguém"
+   ],
+   "say": "Se você sair por essa porta, nunca mais vai ser ninguém!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu já fui ninguém. A comida era melhor.",
+   "key": {
+    "melhor": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "melhor"
+   ],
+   "say": "Eu já fui ninguém. A comida era melhor.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele foi procurar o Farofa.",
+   "key": {
+    "Farofa": "yellow"
+   },
+   "must": [
+    "procurar",
+    "farofa"
+   ],
+   "say": "E ele foi procurar o Farofa."
+  },
+  {
+   "voice": "narradora",
+   "text": "Procurou na praça, no mercado e na fila do posto.",
+   "key": {
+    "posto": "yellow"
+   },
+   "must": [
+    "procurou",
+    "mercado"
+   ],
+   "say": "Procurou na praça, no mercado e na fila do posto."
+  },
+  {
+   "voice": "tomas",
+   "text": "Vocês viram um cachorro caramelo? Ele é muito mal-educado!",
+   "key": {
+    "mal-educado": "red"
+   },
+   "must": [
+    "cachorro",
+    "caramelo"
+   ],
+   "say": "Vocês viram um cachorro caramelo? Ele é muito mal-educado!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Apareceram quarenta e dois cachorros caramelos. Nenhum deles falava.",
+   "key": {
+    "falava": "red"
+   },
+   "must": [
+    "apareceram",
+    "caramelos"
+   ],
+   "say": "Apareceram quarenta e dois cachorros caramelos. Nenhum deles falava.",
+   "pause": 0.9
+  },
+  {
+   "voice": "helena",
+   "text": "Eu fiz um cartaz! Eu desenhei o Farofa!",
+   "key": {
+    "Farofa": "yellow"
+   },
+   "must": [
+    "desenhei",
+    "farofa"
+   ],
+   "say": "Eu fiz um cartaz! Eu desenhei o Farofa!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Helena… isso é uma batata.",
+   "key": {
+    "batata": "red"
+   },
+   "must": [
+    "helena",
+    "batata"
+   ],
+   "say": "Helena... isso é uma batata."
+  },
+  {
+   "voice": "helena",
+   "text": "É uma batata com saudade!",
+   "key": {
+    "saudade": "yellow"
+   },
+   "must": [
+    "batata",
+    "saudade"
+   ],
+   "say": "É uma batata com saudade!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Até a Valentina ajudou. Ela emprestou o motorista.",
+   "key": {
+    "motorista": "yellow"
+   },
+   "must": [
+    "emprestou",
+    "motorista"
+   ],
+   "say": "Até a Valentina ajudou. Ela emprestou o motorista."
+  },
+  {
+   "voice": "enrico",
+   "text": "Tomás! Eu vi o seu cachorro! Ele está na porta da escola!",
+   "key": {
+    "escola": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "escola"
+   ],
+   "say": "Tomás! Eu vi o seu cachorro! Ele está na porta da escola!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Por que é que você está me ajudando?",
+   "key": {
+    "ajudando": "yellow"
+   },
+   "must": [
+    "está",
+    "ajudando"
+   ],
+   "say": "Por que é que você está me ajudando?"
+  },
+  {
+   "voice": "enrico",
+   "text": "Porque eu tenho três piscinas. E ninguém para nadar comigo.",
+   "key": {
+    "comigo": "red"
+   },
+   "must": [
+    "piscinas",
+    "ninguém"
+   ],
+   "say": "Porque eu tenho três piscinas. E ninguém para nadar comigo.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O Farofa estava lá. Na chuva. Na mesma calçada.",
+   "key": {
+    "calçada": "yellow"
+   },
+   "must": [
+    "estava",
+    "calçada"
+   ],
+   "say": "O Farofa estava lá. Na chuva. Na mesma calçada.",
+   "pause": 1.0
+  },
+  {
+   "voice": "tomas",
+   "text": "Farofa! Me desculpa! Você tinha razão!",
+   "key": {
+    "razão": "yellow"
+   },
+   "must": [
+    "farofa",
+    "desculpa"
+   ],
+   "say": "Farofa! Me desculpa! Você tinha razão!",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O cachorro olhou para ele. Abanou o rabo. Abriu a boca. E falou…",
+   "key": {
+    "falou": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "abanou"
+   ],
+   "say": "O cachorro olhou para ele. Abanou o rabo. Abriu a boca. E falou...",
+   "pause": 0.9
+  },
+  {
+   "voice": "farofa",
+   "text": "Au! Au! Au!",
+   "key": {},
+   "must": [],
+   "say": "Au! Au! Au!",
+   "pause": 1.5
+  },
+  {
+   "voice": "tomas",
+   "text": "Fala comigo, Farofa. Por favor… fala comigo.",
+   "key": {
+    "fala": "red"
+   },
+   "must": [
+    "comigo",
+    "farofa",
+    "comigo"
+   ],
+   "say": "Fala comigo, Farofa. Por favor... fala comigo.",
+   "pause": 1.3
+  }
+ ]
+}

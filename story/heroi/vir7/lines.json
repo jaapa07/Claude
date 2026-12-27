@@ -1,0 +1,368 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "falcao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  },
+  "locutor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.88,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O sapato novo brilhava tanto que dava para se ver nele. Mas ele não se reconhecia.",
+   "key": {
+    "reconhecia": "red"
+   },
+   "must": [
+    "brilhava",
+    "reconhecia"
+   ],
+   "say": "O sapato novo brilhava tanto que dava para se ver nele. Mas ele não se reconhecia."
+  },
+  {
+   "voice": "falcao",
+   "text": "Cabelo novo. Roupa nova. E dente novo.",
+   "key": {
+    "dente": "yellow"
+   },
+   "must": [
+    "cabelo",
+    "dente"
+   ],
+   "say": "Cabelo novo. Roupa nova. E dente novo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Mas esse dente já era meu!",
+   "key": {
+    "meu": "yellow"
+   },
+   "must": [
+    "esse",
+    "dente"
+   ],
+   "say": "Mas esse dente já era meu!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ensinaram ele a andar, a sorrir e a nunca mais falar em pastel.",
+   "key": {
+    "pastel": "red"
+   },
+   "must": [
+    "ensinaram",
+    "pastel"
+   ],
+   "say": "Ensinaram ele a andar, a sorrir e a nunca mais falar em pastel."
+  },
+  {
+   "voice": "falcao",
+   "text": "E aqui estão as suas piadas.",
+   "key": {
+    "piadas": "yellow"
+   },
+   "must": [
+    "estão",
+    "piadas"
+   ],
+   "say": "E aqui estão as suas piadas."
+  },
+  {
+   "voice": "tomas",
+   "text": "Mas essas piadas são sobre gente como a minha mãe.",
+   "key": {
+    "mãe": "red"
+   },
+   "must": [
+    "piadas",
+    "minha"
+   ],
+   "say": "Mas essas piadas são sobre gente como a minha mãe.",
+   "pause": 0.8
+  },
+  {
+   "voice": "falcao",
+   "text": "É disso que o povo ri, garoto.",
+   "key": {
+    "ri": "red"
+   },
+   "must": [
+    "disso",
+    "garoto"
+   ],
+   "say": "É disso que o povo ri, garoto."
+  },
+  {
+   "voice": "farofa",
+   "text": "Regra número seis. Nunca ria de quem te deu colo.",
+   "key": {
+    "colo": "yellow"
+   },
+   "must": [
+    "número",
+    "nunca"
+   ],
+   "say": "Regra número seis. Nunca ria de quem te deu colo.",
+   "pause": 0.7
+  },
+  {
+   "voice": "tomas",
+   "text": "Você é só um cachorro! O que é que você entende de televisão?",
+   "key": {
+    "televisão": "red"
+   },
+   "must": [
+    "cachorro",
+    "televisão"
+   ],
+   "say": "Você é só um cachorro! O que é que você entende de televisão?",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "O Farofa não respondeu. Foi a primeira vez que ele ficou quieto.",
+   "key": {
+    "quieto": "yellow"
+   },
+   "must": [
+    "respondeu",
+    "primeira"
+   ],
+   "say": "O Farofa não respondeu. Foi a primeira vez que ele ficou quieto.",
+   "pause": 1.0
+  },
+  {
+   "voice": "locutor",
+   "text": "Ao vivo, para o país inteiro! Tomás, o fenômeno!",
+   "key": {
+    "fenômeno": "yellow"
+   },
+   "must": [
+    "inteiro",
+    "fenômeno"
+   ],
+   "say": "Ao vivo, para o país inteiro! Tomás, o fenômeno!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Na primeira fila, estava a mãe dele. De vestido novo. Costurado por ela.",
+   "key": {
+    "ela": "yellow"
+   },
+   "must": [
+    "primeira",
+    "costurado"
+   ],
+   "say": "Na primeira fila, estava a mãe dele. De vestido novo. Costurado por ela.",
+   "pause": 0.8
+  },
+  {
+   "voice": "tomas",
+   "text": "A minha mãe costura tão mal… que a linha pediu demissão!",
+   "key": {
+    "demissão": "red"
+   },
+   "must": [
+    "costura",
+    "demissão"
+   ],
+   "say": "A minha mãe costura tão mal... que a linha pediu demissão!",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "A plateia riu. Riu muito. E ele continuou.",
+   "key": {
+    "continuou": "red"
+   },
+   "must": [
+    "plateia",
+    "continuou"
+   ],
+   "say": "A plateia riu. Riu muito. E ele continuou."
+  },
+  {
+   "voice": "tomas",
+   "text": "Ela cola sapato de madrugada! Parece até uma assombração!",
+   "key": {
+    "assombração": "red"
+   },
+   "must": [
+    "madrugada",
+    "assombração"
+   ],
+   "say": "Ela cola sapato de madrugada! Parece até uma assombração!",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo estava rindo. Menos uma pessoa.",
+   "key": {
+    "pessoa": "yellow"
+   },
+   "must": [
+    "estava",
+    "pessoa"
+   ],
+   "say": "Todo mundo estava rindo. Menos uma pessoa.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "A mãe dele levantou. Ajeitou o vestido. E saiu, bem devagar.",
+   "key": {
+    "devagar": "red"
+   },
+   "must": [
+    "levantou",
+    "devagar"
+   ],
+   "say": "A mãe dele levantou. Ajeitou o vestido. E saiu, bem devagar.",
+   "pause": 1.5
+  },
+  {
+   "voice": "tomas",
+   "text": "Mãe? Mãe, é só uma piada!",
+   "key": {
+    "piada": "red"
+   },
+   "must": [
+    "piada"
+   ],
+   "say": "Mãe? Mãe, é só uma piada!",
+   "pause": 1.0
+  },
+  {
+   "voice": "falcao",
+   "text": "Continua, garoto! A audiência está subindo!",
+   "key": {
+    "subindo": "red"
+   },
+   "must": [
+    "continua",
+    "audiência"
+   ],
+   "say": "Continua, garoto! A audiência está subindo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Em casa, o Enrico assistia sozinho. E desligou a televisão.",
+   "key": {
+    "televisão": "yellow"
+   },
+   "must": [
+    "desligou",
+    "televisão"
+   ],
+   "say": "Em casa, o Enrico assistia sozinho. E desligou a televisão."
+  },
+  {
+   "voice": "enrico",
+   "text": "Ele ficou igualzinho a mim.",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "ficou",
+    "igualzinho"
+   ],
+   "say": "Ele ficou igualzinho a mim.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O Tomás olhou para baixo. E não reconheceu os próprios pés.",
+   "key": {
+    "pés": "red"
+   },
+   "must": [
+    "reconheceu",
+    "próprios"
+   ],
+   "say": "O Tomás olhou para baixo. E não reconheceu os próprios pés.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele correu até a rua. Mas ela já tinha ido embora.",
+   "key": {
+    "embora": "red"
+   },
+   "must": [
+    "correu",
+    "embora"
+   ],
+   "say": "Ele correu até a rua. Mas ela já tinha ido embora."
+  },
+  {
+   "voice": "tomas",
+   "text": "Farofa! Farofa, me ajuda!",
+   "key": {
+    "ajuda": "yellow"
+   },
+   "must": [
+    "farofa",
+    "farofa"
+   ],
+   "say": "Farofa! Farofa, me ajuda!",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas, na porta, só tinha uma coleira.",
+   "key": {
+    "coleira": "red"
+   },
+   "must": [
+    "tinha",
+    "coleira"
+   ],
+   "say": "Mas, na porta, só tinha uma coleira.",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "E, no lixo do estúdio… um sapato vermelho. De boca fechada.",
+   "key": {
+    "fechada": "red"
+   },
+   "must": [
+    "vermelho",
+    "fechada"
+   ],
+   "say": "E, no lixo do estúdio... um sapato vermelho. De boca fechada.",
+   "pause": 1.0
+  }
+ ]
+}

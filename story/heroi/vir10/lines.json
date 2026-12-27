@@ -1,0 +1,486 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "valentina": {
+   "ref": null,
+   "pitch": 1.2,
+   "ex": 0.6
+  },
+  "diretora": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.55
+  },
+  "antenor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "falcao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O maior teatro da cidade. Duas mil pessoas. E um menino de sapato trocado.",
+   "key": {
+    "trocado": "yellow"
+   },
+   "must": [
+    "pessoas",
+    "trocado"
+   ],
+   "say": "O maior teatro da cidade. Duas mil pessoas. E um menino de sapato trocado."
+  },
+  {
+   "voice": "enrico",
+   "text": "Boa noite. Eu tenho quatro sobrenomes. E nenhuma piada.",
+   "key": {
+    "piada": "red"
+   },
+   "must": [
+    "sobrenomes",
+    "nenhuma"
+   ],
+   "say": "Boa noite. Eu tenho quatro sobrenomes. E nenhuma piada."
+  },
+  {
+   "voice": "enrico",
+   "text": "Por isso, eu dou a minha vez para o meu amigo.",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "minha",
+    "amigo"
+   ],
+   "say": "Por isso, eu dou a minha vez para o meu amigo.",
+   "pause": 1.0
+  },
+  {
+   "voice": "falcao",
+   "text": "Isso é contra as regras!",
+   "key": {
+    "regras": "red"
+   },
+   "must": [
+    "contra",
+    "regras"
+   ],
+   "say": "Isso é contra as regras!"
+  },
+  {
+   "voice": "antenor",
+   "text": "Eu sou porteiro há trinta anos! E esta porta está aberta!",
+   "key": {
+    "aberta": "yellow"
+   },
+   "must": [
+    "porteiro",
+    "aberta"
+   ],
+   "say": "Eu sou porteiro há trinta anos! E esta porta está aberta!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Boa noite. Eu sou o Tomás Silva. E eu vim pedir desculpa.",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "pedir",
+    "desculpa"
+   ],
+   "say": "Boa noite. Eu sou o Tomás Silva. E eu vim pedir desculpa.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O teatro inteiro ficou em silêncio. Até o pombo.",
+   "key": {
+    "pombo": "yellow"
+   },
+   "must": [
+    "inteiro",
+    "silêncio"
+   ],
+   "say": "O teatro inteiro ficou em silêncio. Até o pombo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu contei uma piada sobre a minha mãe. E ela era mentira.",
+   "key": {
+    "mentira": "red"
+   },
+   "must": [
+    "contei",
+    "mentira"
+   ],
+   "say": "Eu contei uma piada sobre a minha mãe. E ela era mentira."
+  },
+  {
+   "voice": "tomas",
+   "text": "A verdade é que ela costura tão bem… que costurou um filho inteiro.",
+   "key": {
+    "inteiro": "yellow"
+   },
+   "must": [
+    "costurou",
+    "inteiro"
+   ],
+   "say": "A verdade é que ela costura tão bem... que costurou um filho inteiro.",
+   "pause": 1.3
+  },
+  {
+   "voice": "tomas",
+   "text": "Sozinha. De madrugada. Com o que sobrava.",
+   "key": {
+    "sobrava": "yellow"
+   },
+   "must": [
+    "madrugada",
+    "sobrava"
+   ],
+   "say": "Sozinha. De madrugada. Com o que sobrava.",
+   "pause": 1.4
+  },
+  {
+   "voice": "mae",
+   "text": "Esse menino borrou a minha maquiagem!",
+   "key": {
+    "maquiagem": "red"
+   },
+   "must": [
+    "borrou",
+    "maquiagem"
+   ],
+   "say": "Esse menino borrou a minha maquiagem!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Mãe, a senhora nem usa maquiagem!",
+   "key": {
+    "maquiagem": "yellow"
+   },
+   "must": [
+    "senhora",
+    "maquiagem"
+   ],
+   "say": "Mãe, a senhora nem usa maquiagem!"
+  },
+  {
+   "voice": "mae",
+   "text": "É cola, filho! É cola!",
+   "key": {
+    "cola": "red"
+   },
+   "must": [
+    "cola",
+    "filho",
+    "cola"
+   ],
+   "say": "É cola, filho! É cola!",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "E o teatro explodiu de rir.",
+   "key": {
+    "rir": "yellow"
+   },
+   "must": [
+    "teatro",
+    "explodiu"
+   ],
+   "say": "E o teatro explodiu de rir.",
+   "pause": 0.6
+  },
+  {
+   "voice": "tomas",
+   "text": "Já me chamaram de vira-lata. E eu fui descobrir o que é isso.",
+   "key": {
+    "vira-lata": "red"
+   },
+   "must": [
+    "chamaram",
+    "descobrir"
+   ],
+   "say": "Já me chamaram de vira-lata. E eu fui descobrir o que é isso."
+  },
+  {
+   "voice": "tomas",
+   "text": "Vira-lata é o cachorro que ninguém comprou. Mas que alguém escolheu.",
+   "key": {
+    "escolheu": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "escolheu"
+   ],
+   "say": "Vira-lata é o cachorro que ninguém comprou. Mas que alguém escolheu.",
+   "pause": 1.4
+  },
+  {
+   "voice": "narradora",
+   "text": "A Helena chorou. A diretora chorou. E nem era sexta-feira.",
+   "key": {
+    "sexta-feira": "yellow"
+   },
+   "must": [
+    "chorou",
+    "diretora",
+    "chorou"
+   ],
+   "say": "A Helena chorou. A diretora chorou. E nem era sexta-feira."
+  },
+  {
+   "voice": "diretora",
+   "text": "Hoje, eu vou rir até as quatro!",
+   "key": {
+    "quatro": "red"
+   },
+   "must": [
+    "hoje",
+    "quatro"
+   ],
+   "say": "Hoje, eu vou rir até as quatro!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Então, se alguém rir do seu sapato, da sua casa ou do seu jeito…",
+   "key": {
+    "jeito": "yellow"
+   },
+   "must": [
+    "alguém",
+    "sapato"
+   ],
+   "say": "Então, se alguém rir do seu sapato, da sua casa ou do seu jeito..."
+  },
+  {
+   "voice": "tomas",
+   "text": "Levanta essa cabeça. E fala bem alto comigo!",
+   "key": {
+    "comigo": "yellow"
+   },
+   "must": [
+    "levanta",
+    "comigo"
+   ],
+   "say": "Levanta essa cabeça. E fala bem alto comigo!",
+   "pause": 0.7
+  },
+  {
+   "voice": "tomas",
+   "text": "Pode rir! Mas ri direito!",
+   "key": {
+    "direito": "yellow"
+   },
+   "must": [
+    "pode",
+    "direito"
+   ],
+   "say": "Pode rir! Mas ri direito!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Duas mil pessoas ficaram de pé. E cada uma tirou um sapato.",
+   "key": {
+    "sapato": "yellow"
+   },
+   "must": [
+    "pessoas",
+    "ficaram"
+   ],
+   "say": "Duas mil pessoas ficaram de pé. E cada uma tirou um sapato.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Elas trocaram com quem estava do lado. Um vermelho. Um azul.",
+   "key": {
+    "azul": "yellow"
+   },
+   "must": [
+    "trocaram",
+    "vermelho"
+   ],
+   "say": "Elas trocaram com quem estava do lado. Um vermelho. Um azul.",
+   "pause": 1.0
+  },
+  {
+   "voice": "valentina",
+   "text": "Eu troquei o meu por um chinelo! Eu nunca fui tão feliz!",
+   "key": {
+    "feliz": "yellow"
+   },
+   "must": [
+    "troquei",
+    "chinelo"
+   ],
+   "say": "Eu troquei o meu por um chinelo! Eu nunca fui tão feliz!"
+  },
+  {
+   "voice": "falcao",
+   "text": "Garoto! Eu pago o dobro!",
+   "key": {
+    "dobro": "red"
+   },
+   "must": [
+    "garoto",
+    "dobro"
+   ],
+   "say": "Garoto! Eu pago o dobro!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Obrigado. Mas o senhor não tem cheiro de nada.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "obrigado",
+    "cheiro"
+   ],
+   "say": "Obrigado. Mas o senhor não tem cheiro de nada.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Anos depois, ele abriu um teatro só dele. Criança não paga. Cachorro também não.",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "criança",
+    "cachorro"
+   ],
+   "say": "Anos depois, ele abriu um teatro só dele. Criança não paga. Cachorro também não."
+  },
+  {
+   "voice": "narradora",
+   "text": "Na porta, tem uma estátua. De um sapato de boca aberta.",
+   "key": {
+    "aberta": "yellow"
+   },
+   "must": [
+    "estátua",
+    "aberta"
+   ],
+   "say": "Na porta, tem uma estátua. De um sapato de boca aberta.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "E, do outro lado da rua… uma barraca de pastel.",
+   "key": {
+    "pastel": "yellow"
+   },
+   "must": [
+    "barraca",
+    "pastel"
+   ],
+   "say": "E, do outro lado da rua... uma barraca de pastel.",
+   "pause": 1.5
+  },
+  {
+   "voice": "tomas",
+   "text": "Farofa… você estava certo.",
+   "key": {
+    "certo": "yellow"
+   },
+   "must": [
+    "farofa",
+    "estava"
+   ],
+   "say": "Farofa... você estava certo.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "A mãe dele nunca mais precisou colar sapato. Só colava quando dava saudade.",
+   "key": {
+    "saudade": "yellow"
+   },
+   "must": [
+    "precisou",
+    "saudade"
+   ],
+   "say": "A mãe dele nunca mais precisou colar sapato. Só colava quando dava saudade.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Farofa ficou velhinho, do lado do palco. Sem nunca mais dizer nada.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "farofa",
+    "velhinho"
+   ],
+   "say": "E o Farofa ficou velhinho, do lado do palco. Sem nunca mais dizer nada.",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "Porque todo mundo sabe que cachorro não fala.",
+   "key": {
+    "fala": "red"
+   },
+   "must": [
+    "porque",
+    "cachorro"
+   ],
+   "say": "Porque todo mundo sabe que cachorro não fala.",
+   "pause": 1.6
+  },
+  {
+   "voice": "farofa",
+   "text": "Ele acreditou mesmo nisso.",
+   "key": {
+    "nisso": "yellow"
+   },
+   "must": [
+    "acreditou",
+    "nisso"
+   ],
+   "say": "Ele acreditou mesmo nisso.",
+   "pause": 1.8
+  }
+ ]
+}

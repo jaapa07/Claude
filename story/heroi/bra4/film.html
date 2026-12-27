@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>O Bracelete da Vovó</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+import { kit2, papel, estrelas } from '../tat2lib.js';
+import { head as hd } from '../anime.js';
+import { kitN, cara, fio, fogo, estouro, pingos, garfo } from '../natlib.js';
+import { onda, nevoa } from '../chulib.js';
+import { RS, RC, VI, OU, AZ, CR, VM, GZ, BE, ajB, BG, ponto, pompom, guizo, genoveva, bracelete, pulso, artefato, chinelo, oculos, dentadura, colher, casaco, coroa, novelo, bola, caixa, bilhete, chapeu, cadeira, retrato, bolo, prato, caderno, cofre, apagador, fuba, barata, espelho, jacare, geladeira, chuvaGiz } from '../bralib.js';
+
+run({ ep: 'EP 4 · OS ÓCULOS', title: 'O BRACELETE DA VOVÓ', freezeAt: ({ L1 }) => L1(26) + 0.6, tail: 3.6, end: { big: 'CONTINUA…', sub: ['O BRACELETE DA VOVÓ · EP 4', 'a coxinha não quis dar entrevista'], sepia: false, color: '#e0457a' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash, cu } = K; const { mon, olhos, golpe, hit, cena, corte } = kitN(ctx, K);
+  const mola = (u, a = 11, b = 7) => clamp(spring(u, a, b), 0, 1.12), all2 = f => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
+  const com = (f, o) => (x, t) => { ajB(o); f(x, t); };
+  const coz = com(BG.cozinha), cozV = com(BG.cozinha, { vazio: 1 }), cozS = com(BG.cozinha, { cad: 0 }), qua = com(BG.quarto), quaA = com(BG.quarto, { porta: 1 }), quaP = com(BG.quarto, { porta: 1, casacos: 0.05, sai: 1 }), reino = com(BG.reino), sal = n => com(BG.cofre, { n }), salA = com(BG.cofre, { n: 5, k: 1 }), pia = com(BG.pia), flo = com(BG.espelhos), lago = com(BG.lago), noite = com(BG.noite), cor = com(BG.corredor), corRi = com(BG.corredor, { ri: 1 }), aula = com(BG.sala), quad = com(BG.quadra), ban = com(BG.banheiro), meu = com(BG.meuquarto), fes = com(BG.festa), rua = com(BG.rua), ruaB = com(BG.rua, { vazio: 1 });
+  const GV = (i, bg, o = {}) => mon(i, bg, genoveva, 'genoveva', Object.assign({ s: 2.5, py: 520 }, o)), AP = (i, bg, o = {}) => mon(i, bg, apagador, 'apagador', Object.assign({ s: 1.2, py: 660 }, o)), BT = (i, bg, o = {}) => mon(i, bg, barata, 'barata', Object.assign({ s: 1.15, py: 620 }, o)), ES = (i, bg, o = {}) => mon(i, bg, espelho, 'espelho', Object.assign({ s: 1.3, py: 700 }, o)), JC = (i, bg, o = {}) => mon(i, bg, jacare, 'jacare', Object.assign({ s: 1.45, py: 440 }, o)), GL = (i, bg, o = {}) => mon(i, bg, geladeira, 'geladeira', Object.assign({ s: 1.35, py: 700 }, o));
+  const KS = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6'], gente = (t, y, o = {}) => { const n = o.n || 6; for (let i = 0; i < n; i++) A(KS[(i + (o.de || 0)) % 6], Object.assign({ id: i, x: (o.x0 ?? 90) + i * (o.dx || 180), y: y + (i % 2) * 34, t: t + i * 0.7, s: 1.15, talk: 0, expr: 'happy', bob: o.pula ? -34 * Math.abs(Math.sin(t * 7 + i)) : 0 }, o)); };
+  const hahaha = (t, n = 7, col = '#fff') => { for (let i = 0; i < n; i++) { const q = (t * 0.45 + i / n) % 1; c.globalAlpha = clamp((1 - q) * 3); txt(c, i % 2 ? 'HÁ!' : 'HÁ HÁ', 140 + (i * 283) % 820, 980 - q * 760, 90 + (i % 3) * 26, i % 3 ? col : OU, { stroke: 22 }); c.globalAlpha = 1; } };
+  // lembrança: borda de luz quente com pontos de crochê
+  const mem = t => { const g = c.createRadialGradient(540, 880, 380, 540, 880, 1150); g.addColorStop(0, 'rgba(255,236,190,0)'); g.addColorStop(1, 'rgba(255,190,150,0.95)'); c.fillStyle = g; c.fillRect(0, 0, W, H); for (let i = 0; i < 12; i++) { const q = (t * 0.16 + i / 12) % 1; c.globalAlpha = Math.sin(q * Math.PI) * 0.8; blob(c, (i * 197) % 1080, 1800 - 1700 * q, 9, 9, '#fff6c8', 0); } c.globalAlpha = 1; };
+  // os cinco encaixes, no alto
+  const cinco = (u, n) => { const k = mola(u); if (k <= 0) return; c.save(); c.translate(540, 250); c.scale(k, k); fio(c, [[-430, 0], [-215, 26], [0, 34], [215, 26], [430, 0]], 26, RS, 12); for (let i = 0; i < 5; i++) { const x = -430 + i * 215, y = 34 - Math.abs(i - 2) * 16, on = i < n, z = i === n - 1 ? 1 + 0.1 * Math.sin(u * 8) : 1; blob(c, x, y, 88 * z, 88 * z, on ? '#fff2b0' : '#5a2a58', 13); c.save(); if (!on) c.globalAlpha = 0.25; artefato(c, i, x, y, 0.36 * z, 0); c.restore(); } c.restore(); };
+  // artefato conquistado (linha i, artefato n de 1 a 5)
+  const ganho = (i, n, col = ['#d8307a', '#ff9ac8']) => S(i, (t, u) => { burst(c, t * 0.7, ...col); sparkles(c, t, 540, 850, 480, 16); const k = mola(u - 0.1); c.save(); c.translate(540, 860 + 14 * Math.sin(t * 3)); c.scale(k, k); c.rotate(0.06 * Math.sin(t * 2)); artefato(c, n - 1, 0, 0, [1.9, 2.1, 1.9, 1.9, 2.1][n - 1], t, { cheia: 1, luz: 1 }); c.restore(); genoveva(c, 200, 1500, 1.0, { t, talk: TK('genoveva', t), expr: 'happy', up: 1 }); A('davi', { x: 880, y: 1690, s: 1.45, t, expr: 'sparkle', pose: 'up', noShadow: true, talk: 0 }); cinco(u - 0.4, n); });
+  // ela lembra: a vó fala por cima do quarto dela
+  const vo = (i, o = {}) => cu(i, 'vo', o.bg || cozS, Object.assign({ expr: 'happy', punch: false, over: mem }, o));
+  const balao = (x, y, s, f, k = 1) => { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(s * k, s * k); blob(c, 0, 0, 230, 190, '#fff', 14); blob(c, -130, 210, 36, 32, '#fff', 11); blob(c, -190, 280, 20, 18, '#fff', 9); f(); c.restore(); };
+  const confete = t => { for (let i = 0; i < 26; i++) { const q = (t * 0.4 + ((i * 7) % 26) / 26) % 1; c.save(); c.translate(((i * 11) % 26) / 26 * 1080 + 20, -40 + 1960 * q); c.rotate(q * 9 + i); rrect(c, -14, -8, 28, 16, 3, [RS, OU, '#5ac8c0', VI][i % 4], 5); c.restore(); } };
+  const SER = 'O BRACELETE DA VOVÓ';
+  const amor = (x, y, r, col = RS) => { c.fillStyle = OL; heart(c, x, y - r * 0.02, r * 1.16); c.fillStyle = col; heart(c, x, y, r); c.fillStyle = 'rgba(255,255,255,0.5)'; c.beginPath(); c.ellipse(x - r * 0.45, y - r * 0.4, r * 0.18, r * 0.12, -0.6, 0, 7); c.fill(); };
+  const raioX = t => { c.fillStyle = 'rgba(255,240,140,0.16)'; c.fillRect(0, 0, W, H); for (let i = 0; i < 3; i++) { const q = (t * 0.5 + i / 3) % 1; c.globalAlpha = 1 - q; c.lineWidth = 12; c.strokeStyle = '#ffe85a'; c.beginPath(); c.arc(540, 850, 200 + 800 * q, 0, 7); c.stroke(); c.globalAlpha = 1; } };
+  // o Davi alto e popular, sem bracelete, dentro do espelho
+  const alto = (t, x = 0, y = -30, s = 1.5) => { CAST.davi.ck = 0.55; A('davi', { x, y, s, t, expr: 'smug', pose: 'flex', sem: 1, noShadow: true, talk: 0 }); CAST.davi.ck = 1; };
+  S(0, (t, u) => { const k = t > w(0, 'ninguém') - 0.3; burst(c, t * 0.2, '#1a2a6a', '#5a4ab8'); if (!k) { oculos(c, 540, 850 + 14 * Math.sin(t * 2), 1.9 * mola(u), { luz: 1 }); sparkles(c, t, 540, 850, 500, 16); } else { oculos(c, 540, 500, 1.1, { luz: 1 }); gente(t, 1600, { s: 1.3, expr: 'panic', pose: 'guard', x0: 60, dx: 195 }); pop(c, 'EU NÃO!', t - w(0, 'ninguém') + 0.3, { y: 850, size: 170, col: '#fff', life: 4 }); } });
+  cena(1, flo, { y: 1080, z: 1.0 }, (t, u) => { A('davi', { x: 420, y: 1760, s: 1.5, t, expr: 'shock', talk: 0, look: [0, -1] }); genoveva(c, 700, 1740, 0.95, { t, pes: 1 }); });
+  ES(2, flo, { expr: 'neutral', b: { expr: 'happy' } });
+  cu(3, 'davi', flo, { expr: 'sparkle', pose: 'hips', punch: false });
+  GV(4, flo, { expr: 'angry', punch: false });
+  ES(5, flo, { expr: 'happy', b: { expr: 'neutral', dark: 0.25 } });
+  S(6, (t, u) => { cam(c, { x: 540, y: 1000, z: 1.0 + 0.04 * u }, () => { set(flo, t); espelho(c, 640, 1560, 1.35, { t, dentro: () => alto(t) }); A('davi', { x: 190, y: 1780, s: 1.4, t, expr: 'sparkle', talk: 0 }); }); if (t > w(6, 'popular') - 0.2) for (let i = 0; i < 3; i++) amor(480 + i * 160, 420 - 20 * Math.sin(t * 4 + i), 46); });
+  cu(7, 'davi', flo, { expr: 'sad', pose: 'chin', punch: false });
+  S(8, (t, u) => { cam(c, { x: 540, y: 1000, z: 1.05 + 0.08 * u }, () => { set(flo, t); espelho(c, 540, 1500, 1.35, { t, talk: TK('espelho', t), expr: 'neutral' }); }); c.fillStyle = 'rgba(40,0,60,0.35)'; c.fillRect(0, 0, W, H); if (t > w(8, 'tirar') - 0.5) bracelete(c, 850, 1400, 0.6, t, { g: { expr: 'shock' }, rot: 0.2 * Math.sin(t * 12) }); });
+  GV(9, flo, { expr: 'angry', shake: 16 });
+  S(10, (t, u) => { burst(c, t * 0.2, '#3a2a7a', '#7a5ac8'); A('davi', { x: 540, y: 1740, s: 2.4, t, expr: 'determined', noShadow: true, pose: 'chin', talk: TK('davi', t) }); });
+  S(11, (t, u) => { burst(c, t * 2, '#a81a5a', '#ff8ac0'); speedLines(c, t, 540, 780, 'rgba(255,255,255,0.7)', 70, 420); const sh = shake(t, 20); A('vo', { x: 540 + sh.sx, y: 1760 + sh.sy, s: 2.7, t, expr: 'angry', noShadow: true, pose: 'point', talk: TK('vo', t) }); });
+  hit(L1(11) + 0.15, flo, (t, u) => { espelho(c, 540, 1560, 1.3, { t, expr: 'panic', talk: 0.9, racha: 1 }); const R = rng(5); for (let i = 0; i < 18; i++) { const a = R() * 6.28, v = 300 + R() * 700; c.save(); c.translate(540 + Math.cos(a) * v * u, 900 + Math.sin(a) * v * u + 300 * u * u); c.rotate(t * 5 + i); poly(c, [[-40, 30], [0, -50], [36, 24]], '#c8f0ff', 9); c.restore(); } }, { som: 'CRÁÁÁS!', col: '#c8f0ff', y: 1050, z: 1.05 });
+  S(12, (t, u) => { const k = t > w(12, 'óculos') - 0.6; cam(c, { x: 540, y: 1100, z: k ? 1.15 : 1.05 }, () => { set(flo, t); if (!k) { for (const x of [250, 830]) espelho(c, x, 1500, 0.9, { t, racha: 1, expr: 'dead' }); } else { const g = c.createRadialGradient(540, 960, 40, 540, 960, 560); g.addColorStop(0, 'rgba(255,250,170,0.95)'); g.addColorStop(1, 'rgba(255,250,170,0)'); c.fillStyle = g; c.fillRect(-100, 300, 1300, 1300); oculos(c, 540, 960 + 14 * Math.sin(t * 3), 1.6, { luz: 1 }); } A('davi', { x: 540, y: 1790, s: 1.3, t, expr: k ? 'sparkle' : 'determined', talk: 0, pose: k ? 'up' : 'hips' }); }); });
+  ganho(13, 2, ['#a81a5a', '#ff8ac0']);
+  S(14, (t, u) => { cam(c, { x: 540, y: 1250, z: 1.15 }, () => { set(cor, t); gente(t, 1540, { s: 1.05 }); A('davi', { x: 540, y: 1780, s: 1.9, t, expr: 'smug', talk: 0, oculos: 1, luz: 1, pose: 'hips' }); }); raioX(t); });
+  S(15, (t, u) => { const f = t < w(15, 'porteiro') - 0.4 ? 0 : t < w(15, 'coxinha') - 0.4 ? 1 : 2; if (f === 0) { soft(aula, t); A('professor', { x: 540, y: 1740, s: 2.4, t, expr: 'shock', careca: 0, voa: clamp((t - w(15, 'peruca') + 0.2) * 3, 0, 0.8), noShadow: true, talk: 0, pose: 'up' }); } if (f === 1) { burst(c, t * 0.4, '#d85aa0', '#ffc0e0'); c.save(); c.translate(540, 1560 - 160 * Math.abs(Math.sin(t * 3))); c.rotate(0.12 * Math.sin(t * 3)); A('porteiro', { x: 0, y: 160, s: 2.0, t, expr: 'happy', armL: [2.7, -0.4], armR: [2.7, -0.4], legL: [0.9, -0.6], noShadow: true, talk: 0 }); c.restore(); for (let i = 0; i < 4; i++) txt(c, '♪', 160 + i * 250, 420 + 60 * Math.sin(t * 4 + i), 130, '#fff', { stroke: 18 }); } if (f === 2) { burst(c, t * 0.2, '#b8660a', '#ffcf7a'); c.save(); c.translate(540, 860); c.scale(1.7, 1.7); c.beginPath(); c.moveTo(0, -240); c.bezierCurveTo(50, -110, 170, -60, 160, 60); c.bezierCurveTo(150, 190, -150, 190, -160, 60); c.bezierCurveTo(-170, -60, -50, -110, 0, -240); c.closePath(); c.lineWidth = 26; c.strokeStyle = OL; c.stroke(); c.fillStyle = '#d8862a'; c.fill(); blob(c, 0, 50, 104, 88, '#fff4d0', 11); cara(c, 0, 40, 24, { t, talk: 0.4, expr: 'panic', gap: 36, my: 1.6 }); c.restore(); pop(c, 'FRANGO: 0%', t - w(15, 'frango') + 0.4, { y: 330, size: 118, col: VM, life: 5 }); } raioX(t); });
+  cu(16, 'marina', cor, { expr: 'smug', pose: 'hips', punch: false });
+  S(17, (t, u) => { const k = t > w(17, 'galinha') - 0.4; soft(cor, t); A('davi', { x: k ? 330 : 540, y: 1740, s: k ? 1.9 : 2.4, t, expr: 'smug', oculos: 1, luz: 1, noShadow: true, talk: TK('davi', t), pose: 'chin' }); if (k) { A('marina', { x: 820, y: 1760, s: 1.7, t, expr: 'shock', noShadow: true, talk: 0 }); balao(780, 520, 1.05, () => { bracelete(c, 0, 20, 0.36, t, { g: { expr: 'happy' } }); amor(-140, -70, 36); amor(140, -70, 36); }, mola(t - w(17, 'galinha') + 0.4)); } });
+  cu(18, 'marina', cor, { expr: 'angry', pose: 'point', shake: 18, punch: false, lines: 'rgba(255,255,255,0.5)' });
+  S(19, (t, u) => { const q = ease(clamp(u / 1.5)); soft(cor, t); A('murilo', { x: 540, y: 1740, s: 2.0 + 0.4 * q, t, expr: 'angry', pose: 'hips', noShadow: true, talk: 0 }); raioX(t); vignette(c, 0.5); });
+  S(20, (t, u) => { cam(c, { x: 540, y: 1300, z: 1.25 + 0.05 * u }, () => { set(ban, t); A('murilo', { x: 540, y: 1720, s: 1.8, t, expr: 'cry', talk: 0, armL: [0.9, 1.2], armR: [0.9, 1.2] }); if (t > w(20, 'abraçado') - 0.2) chapeu(c, 540, 1560, 0.95, t); }); c.fillStyle = 'rgba(30,40,100,0.35)'; c.fillRect(0, 0, W, H); raioX(t); });
+  cu(21, 'davi', ban, { expr: 'sad', oculos: 1, pose: 'hold', punch: false });
+  S(22, (t, u) => { const k = t > w(22, 'conta') - 0.9; soft(ban, t); A('murilo', { x: 540, y: 1740, s: 2.4, t, expr: k ? 'angry' : 'sad', noShadow: true, talk: TK('murilo', t), pose: 'hold' }); chapeu(c, 540, 1560, 1.0, t); });
+  cu(23, 'davi', ban, { expr: 'neutral', punch: false });
+  cu(24, 'murilo', ban, { expr: 'sad', pose: 'shrug', punch: false });
+  S(25, (t, u) => { cam(c, { x: 540, y: 1330, z: 1.3 + 0.04 * u }, () => { set(ban, t); A('davi', { x: 350, y: 1720, s: 1.6, t, expr: 'happy', talk: TK('davi', t), armR: [1.4, 0.1], armL: [0.2, 0.2] }); A('murilo', { x: 730, y: 1720, s: 1.6, t, expr: 'cry', talk: 0, pose: 'hold' }); chapeu(c, 730, 1590, 0.7, t); }); });
+  S(26, (t, u) => { const q = clamp((t - w(26, 'apagando') + 0.7) / 2.2); cam(c, { x: 540, y: 960, z: 1.0 + 0.05 * u }, () => { set(meu, t); c.fillStyle = 'rgba(10,14,50,0.35)'; c.fillRect(-300, -300, 1700, 2600); retrato(c, 540, 760, 1.6, t, q * 0.85, () => A('vo', { x: 0, y: 410, s: 1.7, t, expr: 'happy', noShadow: true, talk: 0 })); A('davi', { x: 540, y: 1800, s: 1.3, t, expr: q > 0.2 ? 'shock' : 'happy', talk: 0, noShadow: true }); }); if (q > 0) chuvaGiz(c, t, 24, q); });
+} });
+</script></body></html>

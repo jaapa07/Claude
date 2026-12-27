@@ -1,0 +1,371 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "jorjao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.75
+  },
+  "pai": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.5
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Um goleiro do tamanho de um pinguim estava correndo com a bola.",
+   "key": {
+    "bola": "yellow"
+   },
+   "must": [
+    "pinguim",
+    "correndo"
+   ],
+   "say": "Um goleiro do tamanho de um pinguim estava correndo com a bola."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Alguém segura esse menino!",
+   "key": {
+    "menino": "red"
+   },
+   "must": [
+    "segura",
+    "menino"
+   ],
+   "say": "Alguém segura esse menino!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O primeiro veio de carrinho. Ele passou por cima.",
+   "key": {
+    "cima": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "carrinho"
+   ],
+   "say": "O primeiro veio de carrinho. Ele passou por cima."
+  },
+  {
+   "voice": "narradora",
+   "text": "O segundo abriu as pernas. Foi um erro clássico.",
+   "key": {
+    "clássico": "red"
+   },
+   "must": [
+    "segundo",
+    "clássico"
+   ],
+   "say": "O segundo abriu as pernas. Foi um erro clássico."
+  },
+  {
+   "voice": "grilo",
+   "text": "Caneta sem tampa!",
+   "key": {
+    "tampa": "yellow"
+   },
+   "must": [
+    "caneta",
+    "tampa"
+   ],
+   "say": "Caneta sem tampa!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "O terceiro era o Jorjão. Ele era tão grande que tinha clima próprio.",
+   "key": {
+    "clima": "yellow"
+   },
+   "must": [
+    "terceiro",
+    "próprio"
+   ],
+   "say": "O terceiro era o Jorjão. Ele era tão grande que tinha clima próprio."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Por aqui, você não passa!",
+   "key": {
+    "passa": "red"
+   },
+   "must": [
+    "você",
+    "passa"
+   ],
+   "say": "Por aqui, você não passa!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Chapéu de festa!",
+   "key": {
+    "festa": "yellow"
+   },
+   "must": [
+    "chapéu",
+    "festa"
+   ],
+   "say": "Chapéu de festa!",
+   "pause": 1.8
+  },
+  {
+   "voice": "narradora",
+   "text": "A bola passou por cima. E o Grilo passou por baixo.",
+   "key": {
+    "baixo": "yellow"
+   },
+   "must": [
+    "passou",
+    "passou"
+   ],
+   "say": "A bola passou por cima. E o Grilo passou por baixo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só faltava o goleiro do outro time. Que era a cabra.",
+   "key": {
+    "cabra": "yellow"
+   },
+   "must": [
+    "faltava",
+    "goleiro"
+   ],
+   "say": "Só faltava o goleiro do outro time. Que era a cabra."
+  },
+  {
+   "voice": "manuela",
+   "text": "Cuidado! Ela nunca levou um gol na vida!",
+   "key": {
+    "vida": "red"
+   },
+   "must": [
+    "cuidado",
+    "levou"
+   ],
+   "say": "Cuidado! Ela nunca levou um gol na vida!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Os dois se olharam. A cabra mastigou. O Grilo piscou.",
+   "key": {
+    "piscou": "yellow"
+   },
+   "must": [
+    "olharam",
+    "mastigou"
+   ],
+   "say": "Os dois se olharam. A cabra mastigou. O Grilo piscou.",
+   "pause": 0.6
+  },
+  {
+   "voice": "grilo",
+   "text": "Salto do Grilo!",
+   "key": {
+    "Grilo": "yellow"
+   },
+   "must": [
+    "salto",
+    "grilo"
+   ],
+   "say": "Salto do Grilo!",
+   "pause": 2.6
+  },
+  {
+   "voice": "narradora",
+   "text": "A bola entrou no ângulo. E, no campinho, ninguém disse nada.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "campinho",
+    "ninguém"
+   ],
+   "say": "A bola entrou no ângulo. E, no campinho, ninguém disse nada.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi tanto silêncio que dava para ouvir um bichinho cantando.",
+   "key": {
+    "cantando": "yellow"
+   },
+   "must": [
+    "bichinho",
+    "cantando"
+   ],
+   "say": "Foi tanto silêncio que dava para ouvir um bichinho cantando.",
+   "pause": 1.8
+  },
+  {
+   "voice": "grilo",
+   "text": "Escutou? Esse sou eu.",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "escutou",
+    "esse"
+   ],
+   "say": "Escutou? Esse sou eu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "E assim nasceu a comemoração mais silenciosa do mundo.",
+   "key": {
+    "mundo": "yellow"
+   },
+   "must": [
+    "comemoração",
+    "silenciosa"
+   ],
+   "say": "E assim nasceu a comemoração mais silenciosa do mundo."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Foi sorte! Amanhã, você volta para o gol!",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "amanhã",
+    "volta"
+   ],
+   "say": "Foi sorte! Amanhã, você volta para o gol!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Mas eu fiz o gol da vitória!",
+   "key": {
+    "vitória": "yellow"
+   },
+   "must": [
+    "vitória"
+   ],
+   "say": "Mas eu fiz o gol da vitória!"
+  },
+  {
+   "voice": "jorjao",
+   "text": "Regra é regra! Pequeno fica no gol!",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "regra",
+    "pequeno"
+   ],
+   "say": "Regra é regra! Pequeno fica no gol!",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele voltou para casa chutando uma pedrinha.",
+   "key": {
+    "pedrinha": "yellow"
+   },
+   "must": [
+    "chutando",
+    "pedrinha"
+   ],
+   "say": "Ele voltou para casa chutando uma pedrinha."
+  },
+  {
+   "voice": "pai",
+   "text": "E aí, filho? Como é que foi o jogo?",
+   "key": {
+    "jogo": "yellow"
+   },
+   "must": [
+    "filho",
+    "jogo"
+   ],
+   "say": "E aí, filho? Como é que foi o jogo?"
+  },
+  {
+   "voice": "narradora",
+   "text": "O pai dele vendia pipoca na porta do estádio. Do lado de fora.",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "pipoca",
+    "estádio"
+   ],
+   "say": "O pai dele vendia pipoca na porta do estádio. Do lado de fora."
+  },
+  {
+   "voice": "grilo",
+   "text": "Pai, o senhor já jogou bola?",
+   "key": {
+    "bola": "yellow"
+   },
+   "must": [
+    "senhor",
+    "jogou"
+   ],
+   "say": "Pai, o senhor já jogou bola?"
+  },
+  {
+   "voice": "pai",
+   "text": "Eu? Nunca. Come a sua pipoca.",
+   "key": {
+    "pipoca": "yellow"
+   },
+   "must": [
+    "nunca",
+    "pipoca"
+   ],
+   "say": "Eu? Nunca. Come a sua pipoca.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Era mentira. Atrás da pipoqueira, tinha um par de luvas.",
+   "key": {
+    "luvas": "yellow"
+   },
+   "must": [
+    "mentira",
+    "pipoqueira"
+   ],
+   "say": "Era mentira. Atrás da pipoqueira, tinha um par de luvas.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "E, do outro lado da rua, uma senhora de binóculo anotava tudo.",
+   "key": {
+    "tudo": "yellow"
+   },
+   "must": [
+    "binóculo",
+    "anotava"
+   ],
+   "say": "E, do outro lado da rua, uma senhora de binóculo anotava tudo.",
+   "pause": 0.8
+  }
+ ]
+}

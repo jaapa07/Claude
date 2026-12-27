@@ -1,0 +1,375 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "pai": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.5
+  },
+  "locutor": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Só uma pessoa esperava por ele na rodoviária. A cabra.",
+   "key": {
+    "cabra": "yellow"
+   },
+   "must": [
+    "esperava",
+    "rodoviária"
+   ],
+   "say": "Só uma pessoa esperava por ele na rodoviária. A cabra.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela lembrava dele. Fez carinho. E comeu a muleta.",
+   "key": {
+    "muleta": "red"
+   },
+   "must": [
+    "lembrava",
+    "carinho"
+   ],
+   "say": "Ela lembrava dele. Fez carinho. E comeu a muleta."
+  },
+  {
+   "voice": "grilo",
+   "text": "Ei! Eu estava usando isso!",
+   "key": {
+    "isso": "yellow"
+   },
+   "must": [
+    "estava",
+    "usando"
+   ],
+   "say": "Ei! Eu estava usando isso!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Os dias passaram. E o Grilo não saía do quarto.",
+   "key": {
+    "quarto": "red"
+   },
+   "must": [
+    "passaram",
+    "quarto"
+   ],
+   "say": "Os dias passaram. E o Grilo não saía do quarto."
+  },
+  {
+   "voice": "manuela",
+   "text": "Eu trouxe comida, um gibi e uma fofoca.",
+   "key": {
+    "fofoca": "yellow"
+   },
+   "must": [
+    "comida",
+    "fofoca"
+   ],
+   "say": "Eu trouxe comida, um gibi e uma fofoca."
+  },
+  {
+   "voice": "grilo",
+   "text": "Eu não quero nada.",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "quero",
+    "nada"
+   ],
+   "say": "Eu não quero nada."
+  },
+  {
+   "voice": "manuela",
+   "text": "Nem a fofoca? Então, o caso é grave.",
+   "key": {
+    "grave": "red"
+   },
+   "must": [
+    "fofoca",
+    "grave"
+   ],
+   "say": "Nem a fofoca? Então, o caso é grave.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Uma noite, ele ouviu um barulho no quintal.",
+   "key": {
+    "quintal": "yellow"
+   },
+   "must": [
+    "barulho",
+    "quintal"
+   ],
+   "say": "Uma noite, ele ouviu um barulho no quintal.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o pai. Sozinho. Jogando a bola na parede. E defendendo.",
+   "key": {
+    "defendendo": "yellow"
+   },
+   "must": [
+    "jogando",
+    "defendendo"
+   ],
+   "say": "Era o pai. Sozinho. Jogando a bola na parede. E defendendo.",
+   "pause": 1.0
+  },
+  {
+   "voice": "grilo",
+   "text": "Pai… o senhor é goleiro?",
+   "key": {
+    "goleiro": "yellow"
+   },
+   "must": [
+    "senhor",
+    "goleiro"
+   ],
+   "say": "Pai... o senhor é goleiro?"
+  },
+  {
+   "voice": "pai",
+   "text": "Eu fui, filho. Faz muito tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "muito",
+    "tempo"
+   ],
+   "say": "Eu fui, filho. Faz muito tempo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele tinha jogado pela seleção. Na final da copa.",
+   "key": {
+    "copa": "yellow"
+   },
+   "must": [
+    "jogado",
+    "seleção"
+   ],
+   "say": "Ele tinha jogado pela seleção. Na final da copa."
+  },
+  {
+   "voice": "pai",
+   "text": "Eu defendi vinte e nove chutes. O número trinta… passou.",
+   "key": {
+    "passou": "red"
+   },
+   "must": [
+    "defendi",
+    "passou"
+   ],
+   "say": "Eu defendi vinte e nove chutes. O número trinta... passou.",
+   "pause": 1.1
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém lembrou dos vinte e nove. Só do número trinta.",
+   "key": {
+    "trinta": "red"
+   },
+   "must": [
+    "ninguém",
+    "lembrou"
+   ],
+   "say": "Ninguém lembrou dos vinte e nove. Só do número trinta.",
+   "pause": 0.8
+  },
+  {
+   "voice": "pai",
+   "text": "Me chamaram de frangueiro. E eu fui vender pipoca do lado de fora.",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "chamaram",
+    "frangueiro"
+   ],
+   "say": "Me chamaram de frangueiro. E eu fui vender pipoca do lado de fora."
+  },
+  {
+   "voice": "grilo",
+   "text": "Por que é que o senhor nunca me contou?",
+   "key": {
+    "contou": "yellow"
+   },
+   "must": [
+    "senhor",
+    "contou"
+   ],
+   "say": "Por que é que o senhor nunca me contou?"
+  },
+  {
+   "voice": "pai",
+   "text": "Porque, toda noite, eu via você treinar escondido. E você era tão feliz.",
+   "key": {
+    "feliz": "yellow"
+   },
+   "must": [
+    "treinar",
+    "escondido"
+   ],
+   "say": "Porque, toda noite, eu via você treinar escondido. E você era tão feliz.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "O portão aberto. A roupa no varal. A luz do quintal. Era o pai que deixava tudo pronto.",
+   "key": {
+    "pronto": "yellow"
+   },
+   "must": [
+    "quintal",
+    "deixava"
+   ],
+   "say": "O portão aberto. A roupa no varal. A luz do quintal. Era o pai que deixava tudo pronto.",
+   "pause": 1.2
+  },
+  {
+   "voice": "grilo",
+   "text": "O senhor… estava lá?",
+   "key": {
+    "lá": "yellow"
+   },
+   "must": [
+    "senhor",
+    "estava"
+   ],
+   "say": "O senhor... estava lá?"
+  },
+  {
+   "voice": "pai",
+   "text": "Todas as noites.",
+   "key": {
+    "noites": "yellow"
+   },
+   "must": [
+    "todas",
+    "noites"
+   ],
+   "say": "Todas as noites.",
+   "pause": 1.3
+  },
+  {
+   "voice": "narradora",
+   "text": "O Grilo abriu o embrulho de jornal. Era um par de luvas velhas.",
+   "key": {
+    "luvas": "yellow"
+   },
+   "must": [
+    "embrulho",
+    "velhas"
+   ],
+   "say": "O Grilo abriu o embrulho de jornal. Era um par de luvas velhas.",
+   "pause": 0.8
+  },
+  {
+   "voice": "grilo",
+   "text": "Mas eu não quero voltar para o gol.",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "quero",
+    "voltar"
+   ],
+   "say": "Mas eu não quero voltar para o gol."
+  },
+  {
+   "voice": "pai",
+   "text": "O gol não é castigo, filho. É o único lugar de onde a gente vê o campo inteiro.",
+   "key": {
+    "inteiro": "yellow"
+   },
+   "must": [
+    "castigo",
+    "inteiro"
+   ],
+   "say": "O gol não é castigo, filho. É o único lugar de onde a gente vê o campo inteiro.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele colocou as luvas. Ficaram enormes.",
+   "key": {
+    "enormes": "yellow"
+   },
+   "must": [
+    "ficaram",
+    "enormes"
+   ],
+   "say": "Ele colocou as luvas. Ficaram enormes.",
+   "pause": 0.6
+  },
+  {
+   "voice": "pai",
+   "text": "Vamos treinar. Só que, desta vez, de luz acesa.",
+   "key": {
+    "acesa": "yellow"
+   },
+   "must": [
+    "treinar",
+    "acesa"
+   ],
+   "say": "Vamos treinar. Só que, desta vez, de luz acesa.",
+   "pause": 0.9
+  },
+  {
+   "voice": "locutor",
+   "text": "Atenção, Goiabânia! Faltam seis meses para a Copa do Planeta!",
+   "key": {
+    "Planeta": "yellow"
+   },
+   "must": [
+    "goiabânia",
+    "planeta"
+   ],
+   "say": "Atenção, Goiabânia! Faltam seis meses para a Copa do Planeta!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Seis meses? Eu só preciso de cinco.",
+   "key": {
+    "cinco": "yellow"
+   },
+   "must": [
+    "preciso",
+    "cinco"
+   ],
+   "say": "Seis meses? Eu só preciso de cinco.",
+   "pause": 0.8
+  }
+ ]
+}

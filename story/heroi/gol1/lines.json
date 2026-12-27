@@ -1,0 +1,354 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "grilo": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "manuela": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "jorjao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.1,
+   "ex": 0.75
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Este é o maior craque do planeta. Ele está ali. Não. Mais para baixo.",
+   "key": {
+    "baixo": "red"
+   },
+   "must": [
+    "craque",
+    "planeta"
+   ],
+   "say": "Este é o maior craque do planeta. Ele está ali. Não. Mais para baixo.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "O nome dele era Miguel. Mas todo mundo chamava de Grilo.",
+   "key": {
+    "Grilo": "yellow"
+   },
+   "must": [
+    "miguel",
+    "chamava"
+   ],
+   "say": "O nome dele era Miguel. Mas todo mundo chamava de Grilo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele tinha doze anos. E o tamanho de uma mochila.",
+   "key": {
+    "mochila": "yellow"
+   },
+   "must": [
+    "tamanho",
+    "mochila"
+   ],
+   "say": "Ele tinha doze anos. E o tamanho de uma mochila."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Vamos escolher os times! Eu quero o Pedro!",
+   "key": {
+    "Pedro": "yellow"
+   },
+   "must": [
+    "escolher",
+    "pedro"
+   ],
+   "say": "Vamos escolher os times! Eu quero o Pedro!"
+  },
+  {
+   "voice": "manuela",
+   "text": "E eu quero a cabra!",
+   "key": {
+    "cabra": "yellow"
+   },
+   "must": [
+    "quero",
+    "cabra"
+   ],
+   "say": "E eu quero a cabra!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Escolheram todo mundo. Escolheram até o poste.",
+   "key": {
+    "poste": "yellow"
+   },
+   "must": [
+    "escolheram",
+    "escolheram"
+   ],
+   "say": "Escolheram todo mundo. Escolheram até o poste."
+  },
+  {
+   "voice": "grilo",
+   "text": "E eu? Eu jogo no ataque!",
+   "key": {
+    "ataque": "yellow"
+   },
+   "must": [
+    "jogo",
+    "ataque"
+   ],
+   "say": "E eu? Eu jogo no ataque!"
+  },
+  {
+   "voice": "jorjao",
+   "text": "No ataque? Você cabe dentro da minha chuteira!",
+   "key": {
+    "chuteira": "red"
+   },
+   "must": [
+    "dentro",
+    "chuteira"
+   ],
+   "say": "No ataque? Você cabe dentro da minha chuteira!"
+  },
+  {
+   "voice": "jorjao",
+   "text": "Grilo, vai para o gol!",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "grilo",
+    "para"
+   ],
+   "say": "Grilo, vai para o gol!",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "Era sempre assim. O gol era onde eles colocavam quem não servia.",
+   "key": {
+    "servia": "red"
+   },
+   "must": [
+    "colocavam",
+    "servia"
+   ],
+   "say": "Era sempre assim. O gol era onde eles colocavam quem não servia."
+  },
+  {
+   "voice": "narradora",
+   "text": "A trave tinha dois metros. Ele tinha um metro e dez. Faltava muito Grilo.",
+   "key": {
+    "Grilo": "yellow"
+   },
+   "must": [
+    "metros",
+    "faltava"
+   ],
+   "say": "A trave tinha dois metros. Ele tinha um metro e dez. Faltava muito Grilo."
+  },
+  {
+   "voice": "grilo",
+   "text": "Pelo menos, aqui tem sombra.",
+   "key": {
+    "sombra": "yellow"
+   },
+   "must": [
+    "menos",
+    "sombra"
+   ],
+   "say": "Pelo menos, aqui tem sombra."
+  },
+  {
+   "voice": "narradora",
+   "text": "No primeiro chute, a bola entrou. E o Grilo entrou junto.",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "entrou",
+    "entrou"
+   ],
+   "say": "No primeiro chute, a bola entrou. E o Grilo entrou junto.",
+   "pause": 1.4
+  },
+  {
+   "voice": "jorjao",
+   "text": "Frangueiro! O Grilo é um frangueiro!",
+   "key": {
+    "frangueiro": "red"
+   },
+   "must": [
+    "frangueiro",
+    "frangueiro"
+   ],
+   "say": "Frangueiro! O Grilo é um frangueiro!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que ninguém sabia o que ele fazia de noite.",
+   "key": {
+    "noite": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "noite"
+   ],
+   "say": "Só que ninguém sabia o que ele fazia de noite.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Quando a rua dormia, ele saía escondido. Com uma bola de meia.",
+   "key": {
+    "meia": "yellow"
+   },
+   "must": [
+    "dormia",
+    "escondido"
+   ],
+   "say": "Quando a rua dormia, ele saía escondido. Com uma bola de meia."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele driblou o portão. Driblou o varal. E driblou a cabra.",
+   "key": {
+    "cabra": "yellow"
+   },
+   "must": [
+    "driblou",
+    "driblou",
+    "driblou"
+   ],
+   "say": "Ele driblou o portão. Driblou o varal. E driblou a cabra.",
+   "pause": 1.4
+  },
+  {
+   "voice": "manuela",
+   "text": "Eu não acredito no que eu estou vendo!",
+   "key": {
+    "vendo": "red"
+   },
+   "must": [
+    "acredito",
+    "vendo"
+   ],
+   "say": "Eu não acredito no que eu estou vendo!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Manuela! Por favor, não conta para ninguém!",
+   "key": {
+    "ninguém": "yellow"
+   },
+   "must": [
+    "manuela",
+    "ninguém"
+   ],
+   "say": "Manuela! Por favor, não conta para ninguém!"
+  },
+  {
+   "voice": "manuela",
+   "text": "Você é um craque! Por que é que você fica no gol?",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "craque",
+    "fica"
+   ],
+   "say": "Você é um craque! Por que é que você fica no gol?"
+  },
+  {
+   "voice": "grilo",
+   "text": "Porque ninguém nunca me perguntou.",
+   "key": {
+    "perguntou": "yellow"
+   },
+   "must": [
+    "ninguém",
+    "perguntou"
+   ],
+   "say": "Porque ninguém nunca me perguntou.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, faltava um minuto. O jogo estava cinco a cinco.",
+   "key": {
+    "cinco": "red"
+   },
+   "must": [
+    "seguinte",
+    "faltava"
+   ],
+   "say": "No dia seguinte, faltava um minuto. O jogo estava cinco a cinco."
+  },
+  {
+   "voice": "jorjao",
+   "text": "Grilo! Defende essa bola e não inventa nada!",
+   "key": {
+    "nada": "red"
+   },
+   "must": [
+    "defende",
+    "inventa"
+   ],
+   "say": "Grilo! Defende essa bola e não inventa nada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A bola veio. Ele matou no peito. E, pela primeira vez, não devolveu.",
+   "key": {
+    "devolveu": "red"
+   },
+   "must": [
+    "primeira",
+    "devolveu"
+   ],
+   "say": "A bola veio. Ele matou no peito. E, pela primeira vez, não devolveu.",
+   "pause": 0.8
+  },
+  {
+   "voice": "jorjao",
+   "text": "Volta! Volta para o gol!",
+   "key": {
+    "gol": "red"
+   },
+   "must": [
+    "volta",
+    "volta"
+   ],
+   "say": "Volta! Volta para o gol!"
+  },
+  {
+   "voice": "grilo",
+   "text": "Já que ninguém perguntou… eu vou mostrar.",
+   "key": {
+    "mostrar": "yellow"
+   },
+   "must": [
+    "perguntou",
+    "mostrar"
+   ],
+   "say": "Já que ninguém perguntou... eu vou mostrar.",
+   "pause": 0.8
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "tomas": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.2,
+   "ex": 0.75
+  },
+  "farofa": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.65
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 1.02,
+   "ex": 0.5
+  },
+  "enrico": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.14,
+   "ex": 0.7
+  },
+  "helena": {
+   "ref": null,
+   "pitch": 1.1,
+   "ex": 0.8
+  },
+  "antenor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.76,
+   "ex": 0.65
+  },
+  "falcao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Fazia uma semana que o Farofa não falava. Ele só latia.",
+   "key": {
+    "latia": "red"
+   },
+   "must": [
+    "farofa",
+    "falava"
+   ],
+   "say": "Fazia uma semana que o Farofa não falava. Ele só latia."
+  },
+  {
+   "voice": "tomas",
+   "text": "Qual é a regra número sete? Late uma vez para sim e duas para não!",
+   "key": {
+    "não": "yellow"
+   },
+   "must": [
+    "regra",
+    "número"
+   ],
+   "say": "Qual é a regra número sete? Late uma vez para sim e duas para não!"
+  },
+  {
+   "voice": "farofa",
+   "text": "Au! Au! Au!",
+   "key": {},
+   "must": [],
+   "say": "Au! Au! Au!",
+   "pause": 0.7
+  },
+  {
+   "voice": "tomas",
+   "text": "Três? O que é que quer dizer três?",
+   "key": {
+    "três": "red"
+   },
+   "must": [
+    "dizer",
+    "três"
+   ],
+   "say": "Três? O que é que quer dizer três?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele tentou de tudo. Cócegas, biscoito e curso de inglês.",
+   "key": {
+    "inglês": "yellow"
+   },
+   "must": [
+    "cócegas",
+    "biscoito"
+   ],
+   "say": "Ele tentou de tudo. Cócegas, biscoito e curso de inglês."
+  },
+  {
+   "voice": "antenor",
+   "text": "Menino, sábado é o Festival do Riso! No maior teatro da cidade!",
+   "key": {
+    "cidade": "yellow"
+   },
+   "must": [
+    "festival",
+    "cidade"
+   ],
+   "say": "Menino, sábado é o Festival do Riso! No maior teatro da cidade!"
+  },
+  {
+   "voice": "tomas",
+   "text": "Eu não posso ir. Sem o Farofa, eu não sei ser engraçado.",
+   "key": {
+    "engraçado": "red"
+   },
+   "must": [
+    "farofa",
+    "engraçado"
+   ],
+   "say": "Eu não posso ir. Sem o Farofa, eu não sei ser engraçado.",
+   "pause": 0.9
+  },
+  {
+   "voice": "helena",
+   "text": "Tomás, eu preciso mostrar uma coisa para você.",
+   "key": {
+    "coisa": "yellow"
+   },
+   "must": [
+    "preciso",
+    "mostrar"
+   ],
+   "say": "Tomás, eu preciso mostrar uma coisa para você.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "A Helena tinha filmado tudo. Desde o primeiro dia.",
+   "key": {
+    "dia": "yellow"
+   },
+   "must": [
+    "filmado",
+    "primeiro"
+   ],
+   "say": "A Helena tinha filmado tudo. Desde o primeiro dia."
+  },
+  {
+   "voice": "helena",
+   "text": "Olha só este vídeo. É o dia da chuva.",
+   "key": {
+    "chuva": "yellow"
+   },
+   "must": [
+    "vídeo",
+    "chuva"
+   ],
+   "say": "Olha só este vídeo. É o dia da chuva.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "No vídeo, tinha um menino, um cachorro e um pedaço de pão.",
+   "key": {
+    "pão": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "pedaço"
+   ],
+   "say": "No vídeo, tinha um menino, um cachorro e um pedaço de pão.",
+   "pause": 0.7
+  },
+  {
+   "voice": "tomas",
+   "text": "Nasceu, sim. E esse pão está duro.",
+   "key": {
+    "duro": "red"
+   },
+   "must": [
+    "nasceu",
+    "duro"
+   ],
+   "say": "Nasceu, sim. E esse pão está duro.",
+   "pause": 1.6
+  },
+  {
+   "voice": "tomas",
+   "text": "Espera. Essa voz… é a minha voz.",
+   "key": {
+    "minha": "yellow"
+   },
+   "must": [
+    "espera",
+    "minha"
+   ],
+   "say": "Espera. Essa voz... é a minha voz.",
+   "pause": 1.3
+  },
+  {
+   "voice": "helena",
+   "text": "Sempre foi você, Tomás.",
+   "key": {
+    "você": "yellow"
+   },
+   "must": [
+    "sempre",
+    "tomás"
+   ],
+   "say": "Sempre foi você, Tomás.",
+   "pause": 0.9
+  },
+  {
+   "voice": "narradora",
+   "text": "Ela mostrou a escola. Mostrou a festa. Mostrou o lixo da pizzaria.",
+   "key": {
+    "pizzaria": "yellow"
+   },
+   "must": [
+    "mostrou",
+    "mostrou",
+    "pizzaria"
+   ],
+   "say": "Ela mostrou a escola. Mostrou a festa. Mostrou o lixo da pizzaria.",
+   "pause": 0.6
+  },
+  {
+   "voice": "tomas",
+   "text": "Regra número três. Todo mundo é ruim antes.",
+   "key": {
+    "antes": "yellow"
+   },
+   "must": [
+    "número",
+    "antes"
+   ],
+   "say": "Regra número três. Todo mundo é ruim antes.",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Toda vez que o cachorro falava… era a boca dele que se mexia.",
+   "key": {
+    "mexia": "red"
+   },
+   "must": [
+    "cachorro",
+    "falava"
+   ],
+   "say": "Toda vez que o cachorro falava... era a boca dele que se mexia.",
+   "pause": 1.2
+  },
+  {
+   "voice": "tomas",
+   "text": "Então, eu estou ficando maluco?",
+   "key": {
+    "maluco": "red"
+   },
+   "must": [
+    "ficando",
+    "maluco"
+   ],
+   "say": "Então, eu estou ficando maluco?"
+  },
+  {
+   "voice": "helena",
+   "text": "Não. Você só não acreditava em você. Então, colocou a sua voz em quem acreditava.",
+   "key": {
+    "acreditava": "yellow"
+   },
+   "must": [
+    "acreditava",
+    "acreditava"
+   ],
+   "say": "Não. Você só não acreditava em você. Então, colocou a sua voz em quem acreditava.",
+   "pause": 1.4
+  },
+  {
+   "voice": "tomas",
+   "text": "Então, aquelas regras… eram todas minhas?",
+   "key": {
+    "minhas": "yellow"
+   },
+   "must": [
+    "aquelas",
+    "minhas"
+   ],
+   "say": "Então, aquelas regras... eram todas minhas?",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O cachorro lambeu o nariz dele. Essa ideia, sim, foi do cachorro.",
+   "key": {
+    "cachorro": "yellow"
+   },
+   "must": [
+    "cachorro",
+    "cachorro"
+   ],
+   "say": "O cachorro lambeu o nariz dele. Essa ideia, sim, foi do cachorro.",
+   "pause": 1.0
+  },
+  {
+   "voice": "mae",
+   "text": "Filho, a sola do sapato abriu de novo.",
+   "key": {
+    "novo": "red"
+   },
+   "must": [
+    "sapato",
+    "abriu"
+   ],
+   "say": "Filho, a sola do sapato abriu de novo."
+  },
+  {
+   "voice": "tomas",
+   "text": "Deixa aberta, mãe. Ele tem muita coisa para dizer.",
+   "key": {
+    "dizer": "yellow"
+   },
+   "must": [
+    "aberta",
+    "dizer"
+   ],
+   "say": "Deixa aberta, mãe. Ele tem muita coisa para dizer.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Só tinha um problema. O dono do festival era o Falcão.",
+   "key": {
+    "Falcão": "red"
+   },
+   "must": [
+    "problema",
+    "festival"
+   ],
+   "say": "Só tinha um problema. O dono do festival era o Falcão."
+  },
+  {
+   "voice": "falcao",
+   "text": "Que pena, garoto. O seu nome não está na lista.",
+   "key": {
+    "lista": "red"
+   },
+   "must": [
+    "garoto",
+    "lista"
+   ],
+   "say": "Que pena, garoto. O seu nome não está na lista.",
+   "pause": 0.8
+  },
+  {
+   "voice": "enrico",
+   "text": "O nome dele, não. Mas o meu está.",
+   "key": {
+    "meu": "yellow"
+   },
+   "must": [
+    "dele",
+    "está"
+   ],
+   "say": "O nome dele, não. Mas o meu está.",
+   "pause": 0.7
+  }
+ ]
+}
