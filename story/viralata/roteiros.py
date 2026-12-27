@@ -145,7 +145,7 @@ narradora|A escola caiu na gargalhada. Mas, agora, quem mandava na piada era *el
 enrico|Para! Não é para _gostar_ dele!
 helena|Faz mais uma! Eu estou *filmando*!
 narradora|O segundo vídeo teve vinte milhões. E um título *novo*.
-narradora|O menino que riu *primeiro*.|.8
+narradora|Ele virou o menino que riu *primeiro*.|.8
 antenor|Tomás! Tem fila na porta da pizzaria! Dobrando a *esquina*!|.6'''
 E[6]='''
 narradora|A pizzaria tinha nove cadeiras. E trezentas *pessoas*.

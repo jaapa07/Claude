@@ -363,7 +363,7 @@
   },
   {
    "voice": "narradora",
-   "text": "O menino que riu primeiro.",
+   "text": "Ele virou o menino que riu primeiro.",
    "key": {
     "primeiro": "yellow"
    },
@@ -371,7 +371,7 @@
     "menino",
     "primeiro"
    ],
-   "say": "O menino que riu primeiro.",
+   "say": "Ele virou o menino que riu primeiro.",
    "pause": 0.8
   },
   {
