@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Ele já foi nível um. Já foi nível cem. Já foi nível zero. E toda vez que caiu, ele levantou do mesmo jeito. Hoje, ninguém vai contar.",
+   "pause": 1.7
+  },
+  {
+   "v": "n",
+   "text": "O Sistema cobria o céu inteiro. E os dez vinham andando.",
+   "pause": 0.5
+  },
+  {
+   "v": "s",
+   "text": "Dano zero. Dano zero. Dano zero.",
+   "pause": 1.0
+  },
+  {
+   "v": "brasa",
+   "text": "Eu não vim fazer número!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "O Raio segurou o céu. O Gelo segurou o chão. E cada amigo abriu um passo.",
+   "pause": 1.0
+  },
+  {
+   "v": "r",
+   "text": "Com licença! A gosma também veio!",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "E, atrás deles, o Gigante fechou a mão.",
+   "pause": 0.6
+  },
+  {
+   "v": "g",
+   "text": "Sai de cima dos meus amigos.",
+   "pause": 1.8
+  },
+  {
+   "v": "s",
+   "text": "Erro. Esse golpe não tem nome.",
+   "pause": 0.5
+  },
+  {
+   "v": "brasa",
+   "text": "Tem sim. Golpe de Todo Mundo!",
+   "pause": 4.4
+  },
+  {
+   "v": "s",
+   "text": "E agora? Qual é o meu nível?",
+   "pause": 0.7
+  },
+  {
+   "v": "brasa",
+   "text": "Você não precisa de um.",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "E, pela primeira vez, a voz riu.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "O Gigante deitou, e virou montanha. Com duas torres, um rio, e cheiro de pão quente.",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Aí, uma mensagem apareceu no céu.",
+   "pause": 0.8
+  },
+  {
+   "v": "s",
+   "text": "Novo jogador conectado.",
+   "pause": 4.0
+  }
+ ]
+}
