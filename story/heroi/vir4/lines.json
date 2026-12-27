@@ -157,7 +157,7 @@
   },
   {
    "voice": "tomas",
-   "text": "Então. O pombo… ele tem… asa.",
+   "text": "Então. O pombo… tem… asa.",
    "key": {
     "asa": "red"
    },
@@ -165,7 +165,7 @@
     "então",
     "pombo"
    ],
-   "say": "Então. O pombo... ele tem... asa.",
+   "say": "Então. O pombo... tem... asa.",
    "pause": 1.4
   },
   {

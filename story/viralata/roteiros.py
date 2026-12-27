@@ -101,7 +101,7 @@ antenor|Com vocês… o menino do sapato *colorido*!
 narradora|Tinha nove pessoas na plateia. Três estavam _dormindo_.
 tomas|Oi. Oi, gente. Vocês já viram um… *pombo*?|1.6
 narradora|Silêncio. Uma azeitona caiu no _chão_.|1.2
-tomas|Então. O pombo… ele tem… _asa_.|1.4
+tomas|Então. O pombo… tem… _asa_.|1.4
 narradora|Um homem pediu a conta. Ele tinha acabado de *chegar*.
 tomas|Por que é que o pombo… desculpa, eu esqueci a _piada_.|1.0
 narradora|Só uma pessoa riu a noite toda. Mas era da mesa do *lado*.
