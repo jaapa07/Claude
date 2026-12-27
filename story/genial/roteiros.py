@@ -62,12 +62,12 @@ beto|Eu apresento… a Turbo Pum *Três Mil*!
 pacoca|Três mil? E o que foi que aconteceu com as *outras*?|.5
 duda|A gente não fala sobre _isso_.|.6'''
 E[3]='''
-narradora|A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão… e o *Beto*.
+narradora|A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão… e tinha também o *Beto*.
 diretor|Bem-vindos! Este ano, temos doze vulcões! E uma coisa com um _penico_.
 narradora|O Valtinho chegou antes de todo mundo. E trocou o feijão do Beto… por _pimenta_.
 valtinho|Hoje, o peidão vai pegar _fogo_.
 beto|Boa tarde. O meu nome é Beto. E eu transformo vergonha em *energia*.
-narradora|Ninguém bateu palma. Uma avó _tossiu_.
+narradora|Ninguém bateu palma. Lá no fundo, uma avó _tossiu_.
 duda|Come o feijão, Beto! A plateia está *esperando*!
 beto|Esse feijão está meio… está muito… está _quente_!|.6
 pacoca|Eu vou me esconder dentro do *vulcão*.
@@ -83,7 +83,7 @@ duda|Espera! Alguém trocou o feijão! Isso aqui é _pimenta_!
 narradora|Mas ninguém escutou. Ninguém escuta quem senta do lado do _peidão_.
 beto|Acabou, Duda. Eu nunca mais vou soltar *nenhum*.
 duda|Beto, isso é impossível. Eu perguntei para a minha *médica*.
-narradora|Ele guardou o caderno. Guardou a máquina. E só comeu alface por uma *semana*.
+narradora|Ele guardou o caderno. Guardou a máquina. E passou uma semana inteira comendo *alface*.
 pacoca|Uma semana de ar puro. Eu até _chorei_.
 narradora|Só que, na sexta-feira, às oito da noite, a cidade inteira fez um *barulho*.|.8
 narradora|Era o barulho de tudo… _desligando_.|1.0

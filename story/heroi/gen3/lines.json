@@ -45,17 +45,15 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão… e o Beto.",
+   "text": "A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão… e tinha também o Beto.",
    "key": {
     "Beto": "yellow"
    },
    "must": [
     "ciências",
-    "vulcão",
-    "vulcão",
-    "vulcão"
+    "também"
    ],
-   "say": "A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão... e o Beto."
+   "say": "A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão... e tinha também o Beto."
   },
   {
    "voice": "diretor",
@@ -107,7 +105,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Ninguém bateu palma. Uma avó tossiu.",
+   "text": "Ninguém bateu palma. Lá no fundo, uma avó tossiu.",
    "key": {
     "tossiu": "red"
    },
@@ -115,7 +113,7 @@
     "ninguém",
     "tossiu"
    ],
-   "say": "Ninguém bateu palma. Uma avó tossiu."
+   "say": "Ninguém bateu palma. Lá no fundo, uma avó tossiu."
   },
   {
    "voice": "duda",
@@ -302,15 +300,15 @@
   },
   {
    "voice": "narradora",
-   "text": "Ele guardou o caderno. Guardou a máquina. E só comeu alface por uma semana.",
+   "text": "Ele guardou o caderno. Guardou a máquina. E passou uma semana inteira comendo alface.",
    "key": {
-    "semana": "yellow"
+    "alface": "yellow"
    },
    "must": [
-    "guardou",
-    "máquina"
+    "inteira",
+    "comendo"
    ],
-   "say": "Ele guardou o caderno. Guardou a máquina. E só comeu alface por uma semana."
+   "say": "Ele guardou o caderno. Guardou a máquina. E passou uma semana inteira comendo alface."
   },
   {
    "voice": "pacoca",
