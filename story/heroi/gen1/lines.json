@@ -1,0 +1,376 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "norma": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Toda sala de aula tem um silêncio sagrado. O silêncio da prova de matemática.",
+   "key": {
+    "sagrado": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "silêncio",
+    "matemática"
+   ],
+   "say": "Toda sala de aula tem um silêncio sagrado. O silêncio da prova de matemática.",
+   "pause": 1.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo olhou para o Beto.",
+   "key": {
+    "Beto": "red"
+   },
+   "must": [
+    "mundo",
+    "olhou"
+   ],
+   "say": "Todo mundo olhou para o Beto."
+  },
+  {
+   "voice": "beto",
+   "text": "Dessa vez, não fui eu! Foi a cadeira!",
+   "key": {
+    "cadeira": "yellow"
+   },
+   "must": [
+    "dessa",
+    "cadeira"
+   ],
+   "say": "Dessa vez, não fui eu! Foi a cadeira!"
+  },
+  {
+   "voice": "valtinho",
+   "text": "Foi o Beto! O Beto é um peidão!",
+   "key": {
+    "peidão": "red"
+   },
+   "must": [
+    "beto",
+    "beto",
+    "peidão"
+   ],
+   "say": "Foi o Beto! O Beto é um peidão!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A turma inteira riu. Até o retrato na parede riu.",
+   "key": {
+    "parede": "yellow"
+   },
+   "must": [
+    "inteira",
+    "retrato"
+   ],
+   "say": "A turma inteira riu. Até o retrato na parede riu."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Peidão! Peidão! Peidão!",
+   "key": {
+    "Peidão": "red"
+   },
+   "must": [
+    "peidão",
+    "peidão",
+    "peidão"
+   ],
+   "say": "Peidão! Peidão! Peidão!"
+  },
+  {
+   "voice": "norma",
+   "text": "Silêncio! Abram as janelas. E, depois, abram o telhado.",
+   "key": {
+    "telhado": "red"
+   },
+   "must": [
+    "silêncio",
+    "telhado"
+   ],
+   "say": "Silêncio! Abram as janelas. E, depois, abram o telhado."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Beto tinha dez anos, nota dez em tudo, e um intestino com opinião própria.",
+   "key": {
+    "própria": "yellow"
+   },
+   "must": [
+    "intestino",
+    "própria"
+   ],
+   "say": "O Beto tinha dez anos, nota dez em tudo, e um intestino com opinião própria."
+  },
+  {
+   "voice": "beto",
+   "text": "Professora, eu posso ir ao banheiro?",
+   "key": {
+    "banheiro": "yellow"
+   },
+   "must": [
+    "professora",
+    "banheiro"
+   ],
+   "say": "Professora, eu posso ir ao banheiro?"
+  },
+  {
+   "voice": "norma",
+   "text": "Beto, você pode ir para casa.",
+   "key": {
+    "casa": "red"
+   },
+   "must": [
+    "para",
+    "casa"
+   ],
+   "say": "Beto, você pode ir para casa."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém sentava perto dele. Tinha a fileira um, a fileira dois… e a zona de evacuação.",
+   "key": {
+    "evacuação": "red"
+   },
+   "must": [
+    "fileira",
+    "fileira",
+    "evacuação"
+   ],
+   "say": "Ninguém sentava perto dele. Tinha a fileira um, a fileira dois... e a zona de evacuação."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só uma pessoa sentava do lado. A Duda.",
+   "key": {
+    "Duda": "yellow"
+   },
+   "must": [
+    "pessoa",
+    "sentava"
+   ],
+   "say": "Só uma pessoa sentava do lado. A Duda."
+  },
+  {
+   "voice": "duda",
+   "text": "Oi! Eu tenho o nariz entupido desde o berçário.",
+   "key": {
+    "berçário": "yellow"
+   },
+   "must": [
+    "entupido",
+    "berçário"
+   ],
+   "say": "Oi! Eu tenho o nariz entupido desde o berçário.",
+   "pause": 0.4
+  },
+  {
+   "voice": "beto",
+   "text": "Você não sente nada?",
+   "key": {
+    "nada": "yellow"
+   },
+   "must": [
+    "sente",
+    "nada"
+   ],
+   "say": "Você não sente nada?"
+  },
+  {
+   "voice": "duda",
+   "text": "Eu sinto amizade.",
+   "key": {
+    "amizade": "yellow"
+   },
+   "must": [
+    "sinto",
+    "amizade"
+   ],
+   "say": "Eu sinto amizade.",
+   "pause": 0.5
+  },
+  {
+   "voice": "pacoca",
+   "text": "E eu sinto tudo.",
+   "key": {
+    "tudo": "red"
+   },
+   "must": [
+    "sinto",
+    "tudo"
+   ],
+   "say": "E eu sinto tudo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Aquele era o Paçoca, o hamster da turma. Ele corria na roda, e ninguém sabia o motivo.",
+   "key": {
+    "motivo": "yellow"
+   },
+   "must": [
+    "hamster",
+    "ninguém"
+   ],
+   "say": "Aquele era o Paçoca, o hamster da turma. Ele corria na roda, e ninguém sabia o motivo."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Eu corro para longe. A roda é que não ajuda.",
+   "key": {
+    "ajuda": "yellow"
+   },
+   "must": [
+    "longe",
+    "ajuda"
+   ],
+   "say": "Eu corro para longe. A roda é que não ajuda."
+  },
+  {
+   "voice": "narradora",
+   "text": "No recreio, o Valtinho pegou o microfone da escola.",
+   "key": {
+    "microfone": "yellow"
+   },
+   "must": [
+    "valtinho",
+    "microfone"
+   ],
+   "say": "No recreio, o Valtinho pegou o microfone da escola."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Atenção, escola! O Beto vai fazer uma apresentação! De gás!",
+   "key": {
+    "gás": "red"
+   },
+   "must": [
+    "atenção",
+    "apresentação"
+   ],
+   "say": "Atenção, escola! O Beto vai fazer uma apresentação! De gás!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Quatrocentas crianças taparam o nariz. Ao mesmo tempo.",
+   "key": {
+    "tempo": "yellow"
+   },
+   "must": [
+    "quatrocentas",
+    "crianças"
+   ],
+   "say": "Quatrocentas crianças taparam o nariz. Ao mesmo tempo."
+  },
+  {
+   "voice": "beto",
+   "text": "Eu queria ser invisível.",
+   "key": {
+    "invisível": "red"
+   },
+   "must": [
+    "queria",
+    "invisível"
+   ],
+   "say": "Eu queria ser invisível."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Invisível não resolve, amigo. O problema é o cheiro.",
+   "key": {
+    "cheiro": "red"
+   },
+   "must": [
+    "invisível",
+    "problema"
+   ],
+   "say": "Invisível não resolve, amigo. O problema é o cheiro."
+  },
+  {
+   "voice": "narradora",
+   "text": "Naquela tarde, o Beto ficou sozinho na sala. E soltou um. Bem triste.",
+   "key": {
+    "triste": "yellow"
+   },
+   "must": [
+    "naquela",
+    "sozinho"
+   ],
+   "say": "Naquela tarde, o Beto ficou sozinho na sala. E soltou um. Bem triste.",
+   "pause": 1.5
+  },
+  {
+   "voice": "narradora",
+   "text": "E a lâmpada queimada, lá no teto… acendeu.",
+   "key": {
+    "acendeu": "yellow"
+   },
+   "must": [
+    "queimada",
+    "acendeu"
+   ],
+   "say": "E a lâmpada queimada, lá no teto... acendeu.",
+   "pause": 1.0
+  },
+  {
+   "voice": "beto",
+   "text": "Paçoca… você viu isso?",
+   "key": {
+    "viu": "yellow"
+   },
+   "must": [
+    "paçoca",
+    "isso"
+   ],
+   "say": "Paçoca... você viu isso?"
+  },
+  {
+   "voice": "pacoca",
+   "text": "Eu vi. E, infelizmente, eu também senti.",
+   "key": {
+    "senti": "red"
+   },
+   "must": [
+    "infelizmente",
+    "também"
+   ],
+   "say": "Eu vi. E, infelizmente, eu também senti.",
+   "pause": 0.6
+  }
+ ]
+}

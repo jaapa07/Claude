@@ -1,0 +1,472 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "norma": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.55
+  },
+  "diretor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "fedorao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "O Fedorão cobriu o sol. Os passarinhos voltaram a pé. E as flores pediram demissão.",
+   "key": {
+    "demissão": "red"
+   },
+   "must": [
+    "passarinhos",
+    "demissão"
+   ],
+   "say": "O Fedorão cobriu o sol. Os passarinhos voltaram a pé. E as flores pediram demissão."
+  },
+  {
+   "voice": "fedorao",
+   "text": "Respirem! Respirem bem fundo!",
+   "key": {
+    "fundo": "red"
+   },
+   "must": [
+    "respirem",
+    "respirem"
+   ],
+   "say": "Respirem! Respirem bem fundo!"
+  },
+  {
+   "voice": "beto",
+   "text": "Turbo Pum Três Mil! Força total!",
+   "key": {
+    "total": "yellow"
+   },
+   "must": [
+    "força",
+    "total"
+   ],
+   "say": "Turbo Pum Três Mil! Força total!",
+   "pause": 2.0
+  },
+  {
+   "voice": "narradora",
+   "text": "O Fedorão engoliu tudo. E ficou maior.",
+   "key": {
+    "maior": "red"
+   },
+   "must": [
+    "fedorão",
+    "engoliu"
+   ],
+   "say": "O Fedorão engoliu tudo. E ficou maior."
+  },
+  {
+   "voice": "fedorao",
+   "text": "Obrigado. Eu estava com fome.",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "obrigado",
+    "estava"
+   ],
+   "say": "Obrigado. Eu estava com fome."
+  },
+  {
+   "voice": "beto",
+   "text": "A culpa é minha. Eu sou só um peidão.",
+   "key": {
+    "peidão": "red"
+   },
+   "must": [
+    "minha",
+    "peidão"
+   ],
+   "say": "A culpa é minha. Eu sou só um peidão."
+  },
+  {
+   "voice": "narradora",
+   "text": "A escola inteira estava escondida no ginásio. Em silêncio. O mesmo silêncio da prova.",
+   "key": {
+    "ginásio": "yellow"
+   },
+   "must": [
+    "escondida",
+    "silêncio",
+    "silêncio"
+   ],
+   "say": "A escola inteira estava escondida no ginásio. Em silêncio. O mesmo silêncio da prova.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "E, naquele silêncio sagrado… alguém soltou um.",
+   "key": {
+    "soltou": "yellow"
+   },
+   "must": [
+    "silêncio",
+    "sagrado"
+   ],
+   "say": "E, naquele silêncio sagrado... alguém soltou um.",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Todo mundo procurou o Beto. Mas o Beto estava lá fora.",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "procurou",
+    "estava"
+   ],
+   "say": "Todo mundo procurou o Beto. Mas o Beto estava lá fora.",
+   "pause": 0.9
+  },
+  {
+   "voice": "valtinho",
+   "text": "Gente… fui eu.",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "gente"
+   ],
+   "say": "Gente... fui eu."
+  },
+  {
+   "voice": "valtinho",
+   "text": "E, naquele dia da prova… também fui eu.",
+   "key": {
+    "eu": "red"
+   },
+   "must": [
+    "naquele",
+    "também"
+   ],
+   "say": "E, naquele dia da prova... também fui eu.",
+   "pause": 0.7
+  },
+  {
+   "voice": "duda",
+   "text": "Você deixou o Beto levar a culpa? O ano inteiro?",
+   "key": {
+    "culpa": "yellow"
+   },
+   "must": [
+    "deixou",
+    "inteiro"
+   ],
+   "say": "Você deixou o Beto levar a culpa? O ano inteiro?"
+  },
+  {
+   "voice": "valtinho",
+   "text": "Eu fiquei com medo de vocês rirem de mim.",
+   "key": {
+    "mim": "red"
+   },
+   "must": [
+    "fiquei",
+    "rirem"
+   ],
+   "say": "Eu fiquei com medo de vocês rirem de mim."
+  },
+  {
+   "voice": "norma",
+   "text": "Já que hoje é o dia da verdade… aquele barulho do giz nunca foi o giz.",
+   "key": {
+    "giz": "yellow"
+   },
+   "must": [
+    "verdade",
+    "barulho"
+   ],
+   "say": "Já que hoje é o dia da verdade... aquele barulho do giz nunca foi o giz."
+  },
+  {
+   "voice": "diretor",
+   "text": "E a sirene do recreio… sou eu.",
+   "key": {
+    "eu": "yellow"
+   },
+   "must": [
+    "sirene",
+    "recreio"
+   ],
+   "say": "E a sirene do recreio... sou eu.",
+   "pause": 0.5
+  },
+  {
+   "voice": "pacoca",
+   "text": "A minha roda range. Mas nem sempre é a roda.",
+   "key": {
+    "roda": "yellow"
+   },
+   "must": [
+    "range",
+    "sempre"
+   ],
+   "say": "A minha roda range. Mas nem sempre é a roda."
+  },
+  {
+   "voice": "narradora",
+   "text": "Um por um, todo mundo levantou a mão. Quatrocentas crianças. Nove professores. E um hamster.",
+   "key": {
+    "mão": "yellow"
+   },
+   "must": [
+    "quatrocentas",
+    "professores"
+   ],
+   "say": "Um por um, todo mundo levantou a mão. Quatrocentas crianças. Nove professores. E um hamster."
+  },
+  {
+   "voice": "beto",
+   "text": "Espera! Ele é feito de vergonha! Se ninguém tiver vergonha… a conta fecha!",
+   "key": {
+    "fecha": "yellow"
+   },
+   "must": [
+    "vergonha",
+    "vergonha"
+   ],
+   "say": "Espera! Ele é feito de vergonha! Se ninguém tiver vergonha... a conta fecha!"
+  },
+  {
+   "voice": "duda",
+   "text": "Escola! Todo mundo junto! Quando chegar no três!",
+   "key": {
+    "três": "yellow"
+   },
+   "must": [
+    "quando",
+    "chegar"
+   ],
+   "say": "Escola! Todo mundo junto! Quando chegar no três!"
+  },
+  {
+   "voice": "norma",
+   "text": "Um. Dois. Três!",
+   "key": {
+    "Três": "yellow"
+   },
+   "must": [
+    "dois",
+    "três"
+   ],
+   "say": "Um. Dois. Três!",
+   "pause": 3.4
+  },
+  {
+   "voice": "fedorao",
+   "text": "Não! Por que é que vocês estão… rindo?",
+   "key": {
+    "rindo": "red"
+   },
+   "must": [
+    "estão",
+    "rindo"
+   ],
+   "say": "Não! Por que é que vocês estão... rindo?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Estavam rindo, sim. Mas, dessa vez, ninguém ria do Beto. Todo mundo ria com ele.",
+   "key": {
+    "com": "yellow"
+   },
+   "must": [
+    "estavam",
+    "ninguém"
+   ],
+   "say": "Estavam rindo, sim. Mas, dessa vez, ninguém ria do Beto. Todo mundo ria com ele."
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Fedorão foi ficando pequeno. Pequeno. Até caber num pote.",
+   "key": {
+    "pote": "yellow"
+   },
+   "must": [
+    "pequeno",
+    "pequeno"
+   ],
+   "say": "E o Fedorão foi ficando pequeno. Pequeno. Até caber num pote."
+  },
+  {
+   "voice": "fedorao",
+   "text": "Eu posso morar no laboratório?",
+   "key": {
+    "laboratório": "yellow"
+   },
+   "must": [
+    "morar",
+    "laboratório"
+   ],
+   "say": "Eu posso morar no laboratório?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Hoje, ele acende a escola inteira. De graça. E o Doutor Cifrão limpa os banheiros.",
+   "key": {
+    "banheiros": "red"
+   },
+   "must": [
+    "inteira",
+    "banheiros"
+   ],
+   "say": "Hoje, ele acende a escola inteira. De graça. E o Doutor Cifrão limpa os banheiros."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Beto ganhou uma medalha. E um convite para estudar onde os gênios estudam.",
+   "key": {
+    "gênios": "yellow"
+   },
+   "must": [
+    "estudar",
+    "estudam"
+   ],
+   "say": "O Beto ganhou uma medalha. E um convite para estudar onde os gênios estudam."
+  },
+  {
+   "voice": "beto",
+   "text": "Eu só vou se a Duda for junto.",
+   "key": {
+    "junto": "yellow"
+   },
+   "must": [
+    "duda",
+    "junto"
+   ],
+   "say": "Eu só vou se a Duda for junto."
+  },
+  {
+   "voice": "duda",
+   "text": "Olha! O meu nariz… desentupiu!",
+   "key": {
+    "desentupiu": "yellow"
+   },
+   "must": [
+    "nariz",
+    "desentupiu"
+   ],
+   "say": "Olha! O meu nariz... desentupiu!",
+   "pause": 1.2
+  },
+  {
+   "voice": "duda",
+   "text": "Nossa! Beto… era isso o tempo todo?",
+   "key": {
+    "todo": "red"
+   },
+   "must": [
+    "nossa",
+    "tempo"
+   ],
+   "say": "Nossa! Beto... era isso o tempo todo?"
+  },
+  {
+   "voice": "beto",
+   "text": "O ano inteiro.",
+   "key": {
+    "inteiro": "yellow"
+   },
+   "must": [
+    "inteiro"
+   ],
+   "say": "O ano inteiro.",
+   "pause": 0.5
+  },
+  {
+   "voice": "duda",
+   "text": "Eu sento do seu lado mesmo assim.",
+   "key": {
+    "assim": "yellow"
+   },
+   "must": [
+    "mesmo",
+    "assim"
+   ],
+   "say": "Eu sento do seu lado mesmo assim.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "E, na segunda-feira, teve prova de matemática. Aquele silêncio sagrado.",
+   "key": {
+    "sagrado": "yellow"
+   },
+   "must": [
+    "matemática",
+    "silêncio"
+   ],
+   "say": "E, na segunda-feira, teve prova de matemática. Aquele silêncio sagrado.",
+   "pause": 1.7
+  },
+  {
+   "voice": "norma",
+   "text": "Muito bem. Quem é que foi?",
+   "key": {
+    "foi": "yellow"
+   },
+   "must": [
+    "muito",
+    "quem"
+   ],
+   "say": "Muito bem. Quem é que foi?",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E a turma inteira… levantou a mão.",
+   "key": {
+    "mão": "yellow"
+   },
+   "must": [
+    "inteira",
+    "levantou"
+   ],
+   "say": "E a turma inteira... levantou a mão.",
+   "pause": 0.7
+  }
+ ]
+}

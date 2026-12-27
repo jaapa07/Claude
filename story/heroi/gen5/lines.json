@@ -1,0 +1,358 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "cifrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Em um dia, o Beto ficou famoso. Teve entrevista, camiseta e boneco que apita.",
+   "key": {
+    "famoso": "yellow"
+   },
+   "must": [
+    "entrevista",
+    "camiseta"
+   ],
+   "say": "Em um dia, o Beto ficou famoso. Teve entrevista, camiseta e boneco que apita."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Eu sempre acreditei nele! Eu sou o melhor amigo!",
+   "key": {
+    "amigo": "yellow"
+   },
+   "must": [
+    "acreditei",
+    "melhor"
+   ],
+   "say": "Eu sempre acreditei nele! Eu sou o melhor amigo!"
+  },
+  {
+   "voice": "duda",
+   "text": "Você trocou o feijão dele por pimenta!",
+   "key": {
+    "pimenta": "red"
+   },
+   "must": [
+    "feijão",
+    "pimenta"
+   ],
+   "say": "Você trocou o feijão dele por pimenta!"
+  },
+  {
+   "voice": "valtinho",
+   "text": "Era só um tempero.",
+   "key": {
+    "tempero": "yellow"
+   },
+   "must": [
+    "tempero"
+   ],
+   "say": "Era só um tempero."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Boa tarde, campeão. Eu sou o Doutor Cifrão. Eu compro coisas.",
+   "key": {
+    "Cifrão": "yellow"
+   },
+   "must": [
+    "campeão",
+    "coisas"
+   ],
+   "say": "Boa tarde, campeão. Eu sou o Doutor Cifrão. Eu compro coisas."
+  },
+  {
+   "voice": "beto",
+   "text": "Que tipo de coisa?",
+   "key": {
+    "coisa": "yellow"
+   },
+   "must": [
+    "tipo",
+    "coisa"
+   ],
+   "say": "Que tipo de coisa?"
+  },
+  {
+   "voice": "cifrao",
+   "text": "Tudo o que tem preço. E, principalmente… o que ainda não tem.",
+   "key": {
+    "tem": "red"
+   },
+   "must": [
+    "principalmente",
+    "ainda"
+   ],
+   "say": "Tudo o que tem preço. E, principalmente... o que ainda não tem."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele abriu uma mala. Dentro, tinha um contrato de novecentas páginas.",
+   "key": {
+    "páginas": "yellow"
+   },
+   "must": [
+    "contrato",
+    "novecentas"
+   ],
+   "say": "Ele abriu uma mala. Dentro, tinha um contrato de novecentas páginas."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Eu li a letra miúda. Aqui diz que a sua barriga pertence à empresa.",
+   "key": {
+    "empresa": "red"
+   },
+   "must": [
+    "pertence",
+    "empresa"
+   ],
+   "say": "Eu li a letra miúda. Aqui diz que a sua barriga pertence à empresa."
+  },
+  {
+   "voice": "beto",
+   "text": "Mas aqui diz que eu ganho uma piscina.",
+   "key": {
+    "piscina": "yellow"
+   },
+   "must": [
+    "ganho",
+    "piscina"
+   ],
+   "say": "Mas aqui diz que eu ganho uma piscina."
+  },
+  {
+   "voice": "duda",
+   "text": "Beto, não assina! Ele não quer você. Ele quer o gás!",
+   "key": {
+    "gás": "red"
+   },
+   "must": [
+    "assina",
+    "quer",
+    "quer"
+   ],
+   "say": "Beto, não assina! Ele não quer você. Ele quer o gás!"
+  },
+  {
+   "voice": "beto",
+   "text": "Você está com inveja. Todo mundo me adora agora.",
+   "key": {
+    "adora": "yellow"
+   },
+   "must": [
+    "inveja",
+    "agora"
+   ],
+   "say": "Você está com inveja. Todo mundo me adora agora."
+  },
+  {
+   "voice": "narradora",
+   "text": "A Duda não falou nada. E olha que ela fala até dormindo.",
+   "key": {
+    "dormindo": "red"
+   },
+   "must": [
+    "falou",
+    "dormindo"
+   ],
+   "say": "A Duda não falou nada. E olha que ela fala até dormindo.",
+   "pause": 0.7
+  },
+  {
+   "voice": "narradora",
+   "text": "E o Beto… assinou.",
+   "key": {
+    "assinou": "red"
+   },
+   "must": [
+    "beto",
+    "assinou"
+   ],
+   "say": "E o Beto... assinou."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ganhou terno. Ganhou motorista. E ganhou um assessor só para pedir desculpa por ele.",
+   "key": {
+    "desculpa": "yellow"
+   },
+   "must": [
+    "motorista",
+    "desculpa"
+   ],
+   "say": "Ganhou terno. Ganhou motorista. E ganhou um assessor só para pedir desculpa por ele."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Senhoras e senhores… Pum Premium! Em lata! Por apenas cem reais!",
+   "key": {
+    "Premium": "yellow"
+   },
+   "must": [
+    "senhoras",
+    "senhores"
+   ],
+   "say": "Senhoras e senhores... Pum Premium! Em lata! Por apenas cem reais!"
+  },
+  {
+   "voice": "narradora",
+   "text": "As pessoas compravam, abriam… e desmaiavam com elegância.",
+   "key": {
+    "elegância": "yellow"
+   },
+   "must": [
+    "desmaiavam",
+    "elegância"
+   ],
+   "say": "As pessoas compravam, abriam... e desmaiavam com elegância."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Tem sabor campo. Tem sabor praia. E tem sabor reunião de família.",
+   "key": {
+    "família": "red"
+   },
+   "must": [
+    "reunião",
+    "família"
+   ],
+   "say": "Tem sabor campo. Tem sabor praia. E tem sabor reunião de família."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que uma lata por dia era pouco. O Doutor Cifrão queria um milhão.",
+   "key": {
+    "milhão": "red"
+   },
+   "must": [
+    "queria",
+    "milhão"
+   ],
+   "say": "Só que uma lata por dia era pouco. O Doutor Cifrão queria um milhão."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Beto, venha conhecer a sua nova sala.",
+   "key": {
+    "sala": "yellow"
+   },
+   "must": [
+    "venha",
+    "conhecer"
+   ],
+   "say": "Beto, venha conhecer a sua nova sala."
+  },
+  {
+   "voice": "narradora",
+   "text": "A sala não tinha janela. Tinha uma cadeira, um cano… e uma montanha de feijão.",
+   "key": {
+    "feijão": "yellow"
+   },
+   "must": [
+    "cadeira",
+    "montanha"
+   ],
+   "say": "A sala não tinha janela. Tinha uma cadeira, um cano... e uma montanha de feijão."
+  },
+  {
+   "voice": "beto",
+   "text": "E a minha piscina?",
+   "key": {
+    "piscina": "yellow"
+   },
+   "must": [
+    "minha",
+    "piscina"
+   ],
+   "say": "E a minha piscina?"
+  },
+  {
+   "voice": "cifrao",
+   "text": "Também é de feijão.",
+   "key": {
+    "feijão": "red"
+   },
+   "must": [
+    "também",
+    "feijão"
+   ],
+   "say": "Também é de feijão.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "A porta fechou. E a maçaneta só existia do lado de fora.",
+   "key": {
+    "fora": "red"
+   },
+   "must": [
+    "maçaneta",
+    "existia"
+   ],
+   "say": "A porta fechou. E a maçaneta só existia do lado de fora.",
+   "pause": 0.9
+  },
+  {
+   "voice": "beto",
+   "text": "Duda… você tinha razão.",
+   "key": {
+    "razão": "yellow"
+   },
+   "must": [
+    "tinha",
+    "razão"
+   ],
+   "say": "Duda... você tinha razão."
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas a cadeira do lado estava vazia.",
+   "key": {
+    "vazia": "red"
+   },
+   "must": [
+    "cadeira",
+    "estava"
+   ],
+   "say": "Mas a cadeira do lado estava vazia.",
+   "pause": 0.8
+  }
+ ]
+}

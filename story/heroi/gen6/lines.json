@@ -1,0 +1,378 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "cifrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  },
+  "fedorao": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.8
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "No café da manhã, feijão. No almoço, feijão. E a sobremesa… era feijão com chantilly.",
+   "key": {
+    "chantilly": "red"
+   },
+   "must": [
+    "sobremesa",
+    "chantilly"
+   ],
+   "say": "No café da manhã, feijão. No almoço, feijão. E a sobremesa... era feijão com chantilly."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Mais rápido! Eu já vendi dez mil latas!",
+   "key": {
+    "latas": "yellow"
+   },
+   "must": [
+    "rápido",
+    "latas"
+   ],
+   "say": "Mais rápido! Eu já vendi dez mil latas!"
+  },
+  {
+   "voice": "beto",
+   "text": "Eu quero ir para casa.",
+   "key": {
+    "casa": "yellow"
+   },
+   "must": [
+    "quero",
+    "casa"
+   ],
+   "say": "Eu quero ir para casa."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Casa? Isso está na página oitocentos. Você não leu?",
+   "key": {
+    "leu": "red"
+   },
+   "must": [
+    "página",
+    "oitocentos"
+   ],
+   "say": "Casa? Isso está na página oitocentos. Você não leu?"
+  },
+  {
+   "voice": "narradora",
+   "text": "Do lado de fora, a Duda olhava a fábrica. Com raiva. E com saudade.",
+   "key": {
+    "saudade": "yellow"
+   },
+   "must": [
+    "fábrica",
+    "saudade"
+   ],
+   "say": "Do lado de fora, a Duda olhava a fábrica. Com raiva. E com saudade."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Ele foi um bobo. Mas ele é o nosso bobo.",
+   "key": {
+    "nosso": "yellow"
+   },
+   "must": [
+    "bobo",
+    "nosso",
+    "bobo"
+   ],
+   "say": "Ele foi um bobo. Mas ele é o nosso bobo."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Eu quero ajudar. Eu conheço todas as portas que não pode abrir.",
+   "key": {
+    "abrir": "yellow"
+   },
+   "must": [
+    "conheço",
+    "portas"
+   ],
+   "say": "Eu quero ajudar. Eu conheço todas as portas que não pode abrir."
+  },
+  {
+   "voice": "duda",
+   "text": "Você? O campeão mundial de maldade?",
+   "key": {
+    "maldade": "red"
+   },
+   "must": [
+    "mundial",
+    "maldade"
+   ],
+   "say": "Você? O campeão mundial de maldade?"
+  },
+  {
+   "voice": "valtinho",
+   "text": "Ele acendeu a luz para a minha irmã nascer.",
+   "key": {
+    "irmã": "yellow"
+   },
+   "must": [
+    "acendeu",
+    "nascer"
+   ],
+   "say": "Ele acendeu a luz para a minha irmã nascer.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles entraram pelo cano. De verdade. Era um cano muito feio.",
+   "key": {
+    "feio": "red"
+   },
+   "must": [
+    "entraram",
+    "verdade"
+   ],
+   "say": "Eles entraram pelo cano. De verdade. Era um cano muito feio."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Menina do nariz entupido, me leva no colo.",
+   "key": {
+    "colo": "yellow"
+   },
+   "must": [
+    "menina",
+    "entupido"
+   ],
+   "say": "Menina do nariz entupido, me leva no colo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Lá dentro, tinha um tanque do tamanho de um prédio. Com um mês inteiro de gás preso.",
+   "key": {
+    "preso": "red"
+   },
+   "must": [
+    "tamanho",
+    "inteiro"
+   ],
+   "say": "Lá dentro, tinha um tanque do tamanho de um prédio. Com um mês inteiro de gás preso."
+  },
+  {
+   "voice": "duda",
+   "text": "Beto! A gente veio te buscar!",
+   "key": {
+    "buscar": "yellow"
+   },
+   "must": [
+    "gente",
+    "buscar"
+   ],
+   "say": "Beto! A gente veio te buscar!"
+  },
+  {
+   "voice": "beto",
+   "text": "Duda! Me desculpa! Eu fui um peidão!",
+   "key": {
+    "peidão": "red"
+   },
+   "must": [
+    "desculpa",
+    "peidão"
+   ],
+   "say": "Duda! Me desculpa! Eu fui um peidão!"
+  },
+  {
+   "voice": "duda",
+   "text": "Isso você sempre foi. O problema foi ficar metido.",
+   "key": {
+    "metido": "red"
+   },
+   "must": [
+    "problema",
+    "metido"
+   ],
+   "say": "Isso você sempre foi. O problema foi ficar metido.",
+   "pause": 0.5
+  },
+  {
+   "voice": "cifrao",
+   "text": "Ninguém sai daqui! Esse gás é meu!",
+   "key": {
+    "meu": "red"
+   },
+   "must": [
+    "ninguém",
+    "daqui"
+   ],
+   "say": "Ninguém sai daqui! Esse gás é meu!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele puxou a alavanca errada. E o tanque começou a tremer.",
+   "key": {
+    "tremer": "red"
+   },
+   "must": [
+    "alavanca",
+    "começou"
+   ],
+   "say": "Ele puxou a alavanca errada. E o tanque começou a tremer.",
+   "pause": 1.0
+  },
+  {
+   "voice": "beto",
+   "text": "A pressão passou do limite! Eu fiz a conta! Isso vai explodir!",
+   "key": {
+    "explodir": "red"
+   },
+   "must": [
+    "pressão",
+    "explodir"
+   ],
+   "say": "A pressão passou do limite! Eu fiz a conta! Isso vai explodir!",
+   "pause": 2.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas o gás não foi embora. Ele se juntou. Abriu os olhos. E ficou de pé.",
+   "key": {
+    "pé": "yellow"
+   },
+   "must": [
+    "embora",
+    "juntou"
+   ],
+   "say": "Mas o gás não foi embora. Ele se juntou. Abriu os olhos. E ficou de pé.",
+   "pause": 0.6
+  },
+  {
+   "voice": "fedorao",
+   "text": "Eu sou… o Fedorão!",
+   "key": {
+    "Fedorão": "red"
+   },
+   "must": [
+    "fedorão"
+   ],
+   "say": "Eu sou... o Fedorão!"
+  },
+  {
+   "voice": "pacoca",
+   "text": "Eu quero a minha roda de volta.",
+   "key": {
+    "roda": "yellow"
+   },
+   "must": [
+    "minha",
+    "volta"
+   ],
+   "say": "Eu quero a minha roda de volta."
+  },
+  {
+   "voice": "fedorao",
+   "text": "Um mês preso numa lata! Agora, quem fica presa… é a cidade!",
+   "key": {
+    "cidade": "red"
+   },
+   "must": [
+    "presa",
+    "cidade"
+   ],
+   "say": "Um mês preso numa lata! Agora, quem fica presa... é a cidade!"
+  },
+  {
+   "voice": "cifrao",
+   "text": "Calma! A gente pode assinar um contrato!",
+   "key": {
+    "contrato": "yellow"
+   },
+   "must": [
+    "assinar",
+    "contrato"
+   ],
+   "say": "Calma! A gente pode assinar um contrato!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Fedorão comeu o contrato. As novecentas páginas. E arrotou a multa.",
+   "key": {
+    "multa": "red"
+   },
+   "must": [
+    "contrato",
+    "novecentas"
+   ],
+   "say": "O Fedorão comeu o contrato. As novecentas páginas. E arrotou a multa.",
+   "pause": 0.8
+  },
+  {
+   "voice": "beto",
+   "text": "Ele é feito de tudo o que eu segurei. Toda a minha vergonha.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "segurei",
+    "vergonha"
+   ],
+   "say": "Ele é feito de tudo o que eu segurei. Toda a minha vergonha."
+  },
+  {
+   "voice": "duda",
+   "text": "Então, como é que a gente vence isso?",
+   "key": {
+    "vence": "yellow"
+   },
+   "must": [
+    "gente",
+    "vence"
+   ],
+   "say": "Então, como é que a gente vence isso?"
+  },
+  {
+   "voice": "beto",
+   "text": "Eu não sei. Pela primeira vez… a conta não fecha.",
+   "key": {
+    "fecha": "yellow"
+   },
+   "must": [
+    "primeira",
+    "fecha"
+   ],
+   "say": "Eu não sei. Pela primeira vez... a conta não fecha.",
+   "pause": 0.6
+  }
+ ]
+}

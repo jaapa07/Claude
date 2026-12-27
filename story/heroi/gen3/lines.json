@@ -1,0 +1,367 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "norma": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.55
+  },
+  "diretor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão… e o Beto.",
+   "key": {
+    "Beto": "yellow"
+   },
+   "must": [
+    "ciências",
+    "vulcão",
+    "vulcão",
+    "vulcão"
+   ],
+   "say": "A feira de ciências tinha um vulcão, outro vulcão, mais um vulcão... e o Beto."
+  },
+  {
+   "voice": "diretor",
+   "text": "Bem-vindos! Este ano, temos doze vulcões! E uma coisa com um penico.",
+   "key": {
+    "penico": "red"
+   },
+   "must": [
+    "vulcões",
+    "penico"
+   ],
+   "say": "Bem-vindos! Este ano, temos doze vulcões! E uma coisa com um penico."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Valtinho chegou antes de todo mundo. E trocou o feijão do Beto… por pimenta.",
+   "key": {
+    "pimenta": "red"
+   },
+   "must": [
+    "valtinho",
+    "pimenta"
+   ],
+   "say": "O Valtinho chegou antes de todo mundo. E trocou o feijão do Beto... por pimenta."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Hoje, o peidão vai pegar fogo.",
+   "key": {
+    "fogo": "red"
+   },
+   "must": [
+    "peidão",
+    "pegar"
+   ],
+   "say": "Hoje, o peidão vai pegar fogo."
+  },
+  {
+   "voice": "beto",
+   "text": "Boa tarde. O meu nome é Beto. E eu transformo vergonha em energia.",
+   "key": {
+    "energia": "yellow"
+   },
+   "must": [
+    "transformo",
+    "vergonha"
+   ],
+   "say": "Boa tarde. O meu nome é Beto. E eu transformo vergonha em energia."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém bateu palma. Uma avó tossiu.",
+   "key": {
+    "tossiu": "red"
+   },
+   "must": [
+    "ninguém",
+    "tossiu"
+   ],
+   "say": "Ninguém bateu palma. Uma avó tossiu."
+  },
+  {
+   "voice": "duda",
+   "text": "Come o feijão, Beto! A plateia está esperando!",
+   "key": {
+    "esperando": "yellow"
+   },
+   "must": [
+    "plateia",
+    "esperando"
+   ],
+   "say": "Come o feijão, Beto! A plateia está esperando!"
+  },
+  {
+   "voice": "beto",
+   "text": "Esse feijão está meio… está muito… está quente!",
+   "key": {
+    "quente": "red"
+   },
+   "must": [
+    "feijão",
+    "quente"
+   ],
+   "say": "Esse feijão está meio... está muito... está quente!",
+   "pause": 0.6
+  },
+  {
+   "voice": "pacoca",
+   "text": "Eu vou me esconder dentro do vulcão.",
+   "key": {
+    "vulcão": "yellow"
+   },
+   "must": [
+    "esconder",
+    "vulcão"
+   ],
+   "say": "Eu vou me esconder dentro do vulcão."
+  },
+  {
+   "voice": "narradora",
+   "text": "A barriga do Beto fez um barulho que não existe em nenhum idioma.",
+   "key": {
+    "idioma": "yellow"
+   },
+   "must": [
+    "barriga",
+    "barulho"
+   ],
+   "say": "A barriga do Beto fez um barulho que não existe em nenhum idioma.",
+   "pause": 1.2
+  },
+  {
+   "voice": "beto",
+   "text": "Todo mundo para trás!",
+   "key": {
+    "trás": "red"
+   },
+   "must": [
+    "mundo",
+    "trás"
+   ],
+   "say": "Todo mundo para trás!",
+   "pause": 3.0
+  },
+  {
+   "voice": "narradora",
+   "text": "A máquina voou. Os doze vulcões entraram em erupção. E o prefeito perdeu a peruca.",
+   "key": {
+    "peruca": "yellow"
+   },
+   "must": [
+    "entraram",
+    "prefeito"
+   ],
+   "say": "A máquina voou. Os doze vulcões entraram em erupção. E o prefeito perdeu a peruca."
+  },
+  {
+   "voice": "diretor",
+   "text": "O meu ginásio!",
+   "key": {
+    "ginásio": "red"
+   },
+   "must": [
+    "ginásio"
+   ],
+   "say": "O meu ginásio!"
+  },
+  {
+   "voice": "valtinho",
+   "text": "Viram só? Ele é um perigo! Ele é um peidão!",
+   "key": {
+    "peidão": "red"
+   },
+   "must": [
+    "perigo",
+    "peidão"
+   ],
+   "say": "Viram só? Ele é um perigo! Ele é um peidão!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E a escola inteira repetiu. Peidão. Peidão. Peidão.",
+   "key": {
+    "Peidão": "red"
+   },
+   "must": [
+    "inteira",
+    "repetiu"
+   ],
+   "say": "E a escola inteira repetiu. Peidão. Peidão. Peidão."
+  },
+  {
+   "voice": "norma",
+   "text": "Beto… vai para a diretoria.",
+   "key": {
+    "diretoria": "red"
+   },
+   "must": [
+    "para",
+    "diretoria"
+   ],
+   "say": "Beto... vai para a diretoria."
+  },
+  {
+   "voice": "beto",
+   "text": "Eu só queria mostrar uma coisa boa.",
+   "key": {
+    "boa": "yellow"
+   },
+   "must": [
+    "queria",
+    "mostrar"
+   ],
+   "say": "Eu só queria mostrar uma coisa boa.",
+   "pause": 0.5
+  },
+  {
+   "voice": "duda",
+   "text": "Espera! Alguém trocou o feijão! Isso aqui é pimenta!",
+   "key": {
+    "pimenta": "red"
+   },
+   "must": [
+    "feijão",
+    "pimenta"
+   ],
+   "say": "Espera! Alguém trocou o feijão! Isso aqui é pimenta!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Mas ninguém escutou. Ninguém escuta quem senta do lado do peidão.",
+   "key": {
+    "peidão": "red"
+   },
+   "must": [
+    "escutou",
+    "ninguém"
+   ],
+   "say": "Mas ninguém escutou. Ninguém escuta quem senta do lado do peidão."
+  },
+  {
+   "voice": "beto",
+   "text": "Acabou, Duda. Eu nunca mais vou soltar nenhum.",
+   "key": {
+    "nenhum": "yellow"
+   },
+   "must": [
+    "soltar",
+    "nenhum"
+   ],
+   "say": "Acabou, Duda. Eu nunca mais vou soltar nenhum."
+  },
+  {
+   "voice": "duda",
+   "text": "Beto, isso é impossível. Eu perguntei para a minha médica.",
+   "key": {
+    "médica": "yellow"
+   },
+   "must": [
+    "impossível",
+    "perguntei"
+   ],
+   "say": "Beto, isso é impossível. Eu perguntei para a minha médica."
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele guardou o caderno. Guardou a máquina. E só comeu alface por uma semana.",
+   "key": {
+    "semana": "yellow"
+   },
+   "must": [
+    "guardou",
+    "máquina"
+   ],
+   "say": "Ele guardou o caderno. Guardou a máquina. E só comeu alface por uma semana."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Uma semana de ar puro. Eu até chorei.",
+   "key": {
+    "chorei": "red"
+   },
+   "must": [
+    "semana",
+    "chorei"
+   ],
+   "say": "Uma semana de ar puro. Eu até chorei."
+  },
+  {
+   "voice": "narradora",
+   "text": "Só que, na sexta-feira, às oito da noite, a cidade inteira fez um barulho.",
+   "key": {
+    "barulho": "yellow"
+   },
+   "must": [
+    "inteira",
+    "barulho"
+   ],
+   "say": "Só que, na sexta-feira, às oito da noite, a cidade inteira fez um barulho.",
+   "pause": 0.8
+  },
+  {
+   "voice": "narradora",
+   "text": "Era o barulho de tudo… desligando.",
+   "key": {
+    "desligando": "red"
+   },
+   "must": [
+    "barulho",
+    "desligando"
+   ],
+   "say": "Era o barulho de tudo... desligando.",
+   "pause": 1.0
+  },
+  {
+   "voice": "duda",
+   "text": "Beto… você está com fome?",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "está",
+    "fome"
+   ],
+   "say": "Beto... você está com fome?",
+   "pause": 0.6
+  }
+ ]
+}

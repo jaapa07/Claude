@@ -1,0 +1,380 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "norma": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.55
+  },
+  "diretor": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.6
+  },
+  "cifrao": {
+   "ref": "ref/voz1.wav",
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "A cidade estava sem luz. Sem elevador. Sem televisão. E, pior… sem internet.",
+   "key": {
+    "internet": "yellow"
+   },
+   "must": [
+    "televisão",
+    "internet"
+   ],
+   "say": "A cidade estava sem luz. Sem elevador. Sem televisão. E, pior... sem internet."
+  },
+  {
+   "voice": "diretor",
+   "text": "Socorro! Eu estou preso no elevador! Com a minha sogra!",
+   "key": {
+    "sogra": "red"
+   },
+   "must": [
+    "socorro",
+    "elevador"
+   ],
+   "say": "Socorro! Eu estou preso no elevador! Com a minha sogra!"
+  },
+  {
+   "voice": "narradora",
+   "text": "No hospital, o gerador tossiu. Tossiu de novo. E apagou.",
+   "key": {
+    "apagou": "red"
+   },
+   "must": [
+    "hospital",
+    "gerador"
+   ],
+   "say": "No hospital, o gerador tossiu. Tossiu de novo. E apagou."
+  },
+  {
+   "voice": "norma",
+   "text": "Tem um bebê nascendo lá dentro! No escuro!",
+   "key": {
+    "escuro": "red"
+   },
+   "must": [
+    "nascendo",
+    "escuro"
+   ],
+   "say": "Tem um bebê nascendo lá dentro! No escuro!"
+  },
+  {
+   "voice": "narradora",
+   "text": "O Valtinho estava na porta. O bebê era a irmãzinha dele.",
+   "key": {
+    "dele": "yellow"
+   },
+   "must": [
+    "valtinho",
+    "irmãzinha"
+   ],
+   "say": "O Valtinho estava na porta. O bebê era a irmãzinha dele."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Alguém ajuda a minha mãe!",
+   "key": {
+    "mãe": "red"
+   },
+   "must": [
+    "alguém",
+    "minha"
+   ],
+   "say": "Alguém ajuda a minha mãe!",
+   "pause": 0.5
+  },
+  {
+   "voice": "duda",
+   "text": "Beto! Só você consegue acender esse hospital!",
+   "key": {
+    "hospital": "yellow"
+   },
+   "must": [
+    "consegue",
+    "hospital"
+   ],
+   "say": "Beto! Só você consegue acender esse hospital!"
+  },
+  {
+   "voice": "beto",
+   "text": "Eu não consigo. Eu comi alface a semana inteira.",
+   "key": {
+    "inteira": "red"
+   },
+   "must": [
+    "consigo",
+    "inteira"
+   ],
+   "say": "Eu não consigo. Eu comi alface a semana inteira."
+  },
+  {
+   "voice": "duda",
+   "text": "Então, come! Come tudo!",
+   "key": {
+    "tudo": "yellow"
+   },
+   "must": [
+    "então",
+    "tudo"
+   ],
+   "say": "Então, come! Come tudo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "A rua inteira abriu a geladeira. Veio feijão. Veio ovo. Veio uma maionese de domingo.",
+   "key": {
+    "domingo": "red"
+   },
+   "must": [
+    "geladeira",
+    "maionese"
+   ],
+   "say": "A rua inteira abriu a geladeira. Veio feijão. Veio ovo. Veio uma maionese de domingo."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Domingo de que mês?",
+   "key": {
+    "mês": "yellow"
+   },
+   "must": [
+    "domingo"
+   ],
+   "say": "Domingo de que mês?"
+  },
+  {
+   "voice": "beto",
+   "text": "Liga a mangueira. Bota o capacete. E, Duda… tira todo mundo de perto.",
+   "key": {
+    "perto": "red"
+   },
+   "must": [
+    "mangueira",
+    "capacete"
+   ],
+   "say": "Liga a mangueira. Bota o capacete. E, Duda... tira todo mundo de perto."
+  },
+  {
+   "voice": "duda",
+   "text": "Turbo Pum Três Mil… ligada!",
+   "key": {
+    "ligada": "yellow"
+   },
+   "must": [
+    "turbo",
+    "ligada"
+   ],
+   "say": "Turbo Pum Três Mil... ligada!"
+  },
+  {
+   "voice": "beto",
+   "text": "Por todo mundo que já riu de mim!",
+   "key": {
+    "mim": "yellow"
+   },
+   "must": [
+    "todo",
+    "mundo"
+   ],
+   "say": "Por todo mundo que já riu de mim!",
+   "pause": 3.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Acendeu o corredor. Acendeu a sala. Acendeu o hospital inteiro.",
+   "key": {
+    "inteiro": "yellow"
+   },
+   "must": [
+    "corredor",
+    "hospital"
+   ],
+   "say": "Acendeu o corredor. Acendeu a sala. Acendeu o hospital inteiro."
+  },
+  {
+   "voice": "norma",
+   "text": "Nasceu! É uma menina!",
+   "key": {
+    "menina": "yellow"
+   },
+   "must": [
+    "nasceu",
+    "menina"
+   ],
+   "say": "Nasceu! É uma menina!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, quando ela respirou pela primeira vez… bom. Ela chorou muito.",
+   "key": {
+    "chorou": "red"
+   },
+   "must": [
+    "respirou",
+    "primeira"
+   ],
+   "say": "E, quando ela respirou pela primeira vez... bom. Ela chorou muito."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Bem-vinda ao mundo.",
+   "key": {
+    "mundo": "yellow"
+   },
+   "must": [
+    "vinda",
+    "mundo"
+   ],
+   "say": "Bem-vinda ao mundo."
+  },
+  {
+   "voice": "narradora",
+   "text": "Depois, acendeu a rua. Acendeu o bairro. E, no fim, a cidade toda.",
+   "key": {
+    "cidade": "yellow"
+   },
+   "must": [
+    "acendeu",
+    "acendeu"
+   ],
+   "say": "Depois, acendeu a rua. Acendeu o bairro. E, no fim, a cidade toda."
+  },
+  {
+   "voice": "diretor",
+   "text": "O elevador abriu! Eu estou livre!",
+   "key": {
+    "livre": "yellow"
+   },
+   "must": [
+    "elevador",
+    "livre"
+   ],
+   "say": "O elevador abriu! Eu estou livre!"
+  },
+  {
+   "voice": "valtinho",
+   "text": "Beto… você salvou a minha irmã.",
+   "key": {
+    "irmã": "yellow"
+   },
+   "must": [
+    "salvou",
+    "minha"
+   ],
+   "say": "Beto... você salvou a minha irmã."
+  },
+  {
+   "voice": "beto",
+   "text": "E como é que ela vai se chamar?",
+   "key": {
+    "chamar": "yellow"
+   },
+   "must": [
+    "como",
+    "chamar"
+   ],
+   "say": "E como é que ela vai se chamar?"
+  },
+  {
+   "voice": "valtinho",
+   "text": "A minha mãe escolheu… Luz.",
+   "key": {
+    "Luz": "yellow"
+   },
+   "must": [
+    "minha",
+    "escolheu"
+   ],
+   "say": "A minha mãe escolheu... Luz.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "E a cidade inteira gritou a mesma palavra. Só que, agora, com carinho.",
+   "key": {
+    "carinho": "yellow"
+   },
+   "must": [
+    "palavra",
+    "carinho"
+   ],
+   "say": "E a cidade inteira gritou a mesma palavra. Só que, agora, com carinho."
+  },
+  {
+   "voice": "valtinho",
+   "text": "Peidão! Peidão! Peidão!",
+   "key": {
+    "Peidão": "yellow"
+   },
+   "must": [
+    "peidão",
+    "peidão",
+    "peidão"
+   ],
+   "say": "Peidão! Peidão! Peidão!"
+  },
+  {
+   "voice": "narradora",
+   "text": "E, dentro de um carro muito comprido, um homem de gravata sorriu. Com dente de ouro.",
+   "key": {
+    "ouro": "red"
+   },
+   "must": [
+    "comprido",
+    "gravata"
+   ],
+   "say": "E, dentro de um carro muito comprido, um homem de gravata sorriu. Com dente de ouro."
+  },
+  {
+   "voice": "cifrao",
+   "text": "Esse menino não é um menino. É um cofre.",
+   "key": {
+    "cofre": "red"
+   },
+   "must": [
+    "menino",
+    "menino"
+   ],
+   "say": "Esse menino não é um menino. É um cofre.",
+   "pause": 0.6
+  }
+ ]
+}

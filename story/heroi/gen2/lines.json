@@ -1,0 +1,371 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "beto": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.22,
+   "ex": 0.75
+  },
+  "duda": {
+   "ref": null,
+   "pitch": 1.16,
+   "ex": 0.75
+  },
+  "valtinho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.08,
+   "ex": 0.75
+  },
+  "pacoca": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.38,
+   "ex": 0.55
+  },
+  "norma": {
+   "ref": null,
+   "pitch": 0.8,
+   "ex": 0.55
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "No dia seguinte, o Beto chegou na escola com um segredo. E com dois pratos de feijão na barriga.",
+   "key": {
+    "feijão": "yellow"
+   },
+   "must": [
+    "seguinte",
+    "barriga"
+   ],
+   "say": "No dia seguinte, o Beto chegou na escola com um segredo. E com dois pratos de feijão na barriga."
+  },
+  {
+   "voice": "beto",
+   "text": "Duda, eu preciso te mostrar uma coisa.",
+   "key": {
+    "coisa": "yellow"
+   },
+   "must": [
+    "preciso",
+    "mostrar"
+   ],
+   "say": "Duda, eu preciso te mostrar uma coisa."
+  },
+  {
+   "voice": "duda",
+   "text": "Se for uma lagartixa, eu já vi.",
+   "key": {
+    "vi": "yellow"
+   },
+   "must": [
+    "lagartixa"
+   ],
+   "say": "Se for uma lagartixa, eu já vi."
+  },
+  {
+   "voice": "narradora",
+   "text": "Os dois se trancaram no laboratório. O Paçoca foi junto. Contra a vontade.",
+   "key": {
+    "laboratório": "yellow"
+   },
+   "must": [
+    "trancaram",
+    "laboratório"
+   ],
+   "say": "Os dois se trancaram no laboratório. O Paçoca foi junto. Contra a vontade."
+  },
+  {
+   "voice": "beto",
+   "text": "Segura esta lâmpada. E não faz pergunta.",
+   "key": {
+    "pergunta": "yellow"
+   },
+   "must": [
+    "lâmpada",
+    "pergunta"
+   ],
+   "say": "Segura esta lâmpada. E não faz pergunta.",
+   "pause": 1.6
+  },
+  {
+   "voice": "duda",
+   "text": "Beto! Você é uma tomada!",
+   "key": {
+    "tomada": "red"
+   },
+   "must": [
+    "você",
+    "tomada"
+   ],
+   "say": "Beto! Você é uma tomada!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles testaram tudo. O feijão acendia uma lâmpada. O ovo ligava o ventilador.",
+   "key": {
+    "ventilador": "yellow"
+   },
+   "must": [
+    "testaram",
+    "ventilador"
+   ],
+   "say": "Eles testaram tudo. O feijão acendia uma lâmpada. O ovo ligava o ventilador."
+  },
+  {
+   "voice": "duda",
+   "text": "E o que é que o repolho liga?",
+   "key": {
+    "liga": "yellow"
+   },
+   "must": [
+    "repolho",
+    "liga"
+   ],
+   "say": "E o que é que o repolho liga?",
+   "pause": 1.6
+  },
+  {
+   "voice": "narradora",
+   "text": "O repolho ligou o alarme de incêndio.",
+   "key": {
+    "incêndio": "red"
+   },
+   "must": [
+    "repolho",
+    "incêndio"
+   ],
+   "say": "O repolho ligou o alarme de incêndio."
+  },
+  {
+   "voice": "pacoca",
+   "text": "Eu sou pequeno, gente. O meu pulmão é do tamanho de uma ervilha.",
+   "key": {
+    "ervilha": "red"
+   },
+   "must": [
+    "tamanho",
+    "ervilha"
+   ],
+   "say": "Eu sou pequeno, gente. O meu pulmão é do tamanho de uma ervilha."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Beto anotou tudo no caderno. Conta, desenho, seta, mais conta.",
+   "key": {
+    "caderno": "yellow"
+   },
+   "must": [
+    "caderno",
+    "desenho"
+   ],
+   "say": "O Beto anotou tudo no caderno. Conta, desenho, seta, mais conta."
+  },
+  {
+   "voice": "duda",
+   "text": "Você fez isso tudo de cabeça?",
+   "key": {
+    "cabeça": "yellow"
+   },
+   "must": [
+    "tudo",
+    "cabeça"
+   ],
+   "say": "Você fez isso tudo de cabeça?"
+  },
+  {
+   "voice": "beto",
+   "text": "É só a força do gás, vezes o tempo, dividido pela vergonha.",
+   "key": {
+    "vergonha": "red"
+   },
+   "must": [
+    "dividido",
+    "vergonha"
+   ],
+   "say": "É só a força do gás, vezes o tempo, dividido pela vergonha."
+  },
+  {
+   "voice": "narradora",
+   "text": "Foi aí que a Duda entendeu. O gás era comum. Genial… era o menino.",
+   "key": {
+    "menino": "yellow"
+   },
+   "must": [
+    "entendeu",
+    "menino"
+   ],
+   "say": "Foi aí que a Duda entendeu. O gás era comum. Genial... era o menino.",
+   "pause": 0.5
+  },
+  {
+   "voice": "norma",
+   "text": "O que é que está acontecendo aqui?",
+   "key": {
+    "aqui": "red"
+   },
+   "must": [
+    "acontecendo",
+    "aqui"
+   ],
+   "say": "O que é que está acontecendo aqui?"
+  },
+  {
+   "voice": "beto",
+   "text": "Nada, professora! É um trabalho sobre… o vento!",
+   "key": {
+    "vento": "yellow"
+   },
+   "must": [
+    "professora",
+    "trabalho"
+   ],
+   "say": "Nada, professora! É um trabalho sobre... o vento!"
+  },
+  {
+   "voice": "norma",
+   "text": "Ótimo. Então, você vai apresentar na feira de ciências.",
+   "key": {
+    "ciências": "yellow"
+   },
+   "must": [
+    "apresentar",
+    "ciências"
+   ],
+   "say": "Ótimo. Então, você vai apresentar na feira de ciências."
+  },
+  {
+   "voice": "beto",
+   "text": "Na frente da escola inteira?",
+   "key": {
+    "inteira": "red"
+   },
+   "must": [
+    "escola",
+    "inteira"
+   ],
+   "say": "Na frente da escola inteira?"
+  },
+  {
+   "voice": "norma",
+   "text": "E do prefeito. E da televisão.",
+   "key": {
+    "televisão": "yellow"
+   },
+   "must": [
+    "prefeito",
+    "televisão"
+   ],
+   "say": "E do prefeito. E da televisão."
+  },
+  {
+   "voice": "narradora",
+   "text": "O Valtinho estava atrás da porta. E ele escutou… tudo.",
+   "key": {
+    "tudo": "red"
+   },
+   "must": [
+    "valtinho",
+    "escutou"
+   ],
+   "say": "O Valtinho estava atrás da porta. E ele escutou... tudo."
+  },
+  {
+   "voice": "valtinho",
+   "text": "O peidão vai aparecer na televisão? Ah, eu não perco isso.",
+   "key": {
+    "perco": "red"
+   },
+   "must": [
+    "aparecer",
+    "televisão"
+   ],
+   "say": "O peidão vai aparecer na televisão? Ah, eu não perco isso."
+  },
+  {
+   "voice": "duda",
+   "text": "Beto, a gente precisa construir uma máquina.",
+   "key": {
+    "máquina": "yellow"
+   },
+   "must": [
+    "construir",
+    "máquina"
+   ],
+   "say": "Beto, a gente precisa construir uma máquina."
+  },
+  {
+   "voice": "beto",
+   "text": "Eu já desenhei. Vai precisar de um capacete, uma mangueira… e um penico.",
+   "key": {
+    "penico": "yellow"
+   },
+   "must": [
+    "capacete",
+    "mangueira"
+   ],
+   "say": "Eu já desenhei. Vai precisar de um capacete, uma mangueira... e um penico."
+  },
+  {
+   "voice": "narradora",
+   "text": "Eles trabalharam a noite toda. E, às seis da manhã, ela ficou pronta.",
+   "key": {
+    "pronta": "yellow"
+   },
+   "must": [
+    "trabalharam",
+    "pronta"
+   ],
+   "say": "Eles trabalharam a noite toda. E, às seis da manhã, ela ficou pronta."
+  },
+  {
+   "voice": "beto",
+   "text": "Eu apresento… a Turbo Pum Três Mil!",
+   "key": {
+    "Três": "yellow",
+    "Mil": "yellow"
+   },
+   "must": [
+    "apresento",
+    "turbo"
+   ],
+   "say": "Eu apresento... a Turbo Pum Três Mil!"
+  },
+  {
+   "voice": "pacoca",
+   "text": "Três mil? E o que foi que aconteceu com as outras?",
+   "key": {
+    "outras": "yellow"
+   },
+   "must": [
+    "aconteceu",
+    "outras"
+   ],
+   "say": "Três mil? E o que foi que aconteceu com as outras?",
+   "pause": 0.5
+  },
+  {
+   "voice": "duda",
+   "text": "A gente não fala sobre isso.",
+   "key": {
+    "isso": "red"
+   },
+   "must": [
+    "gente",
+    "sobre"
+   ],
+   "say": "A gente não fala sobre isso.",
+   "pause": 0.6
+  }
+ ]
+}

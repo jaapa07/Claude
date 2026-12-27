@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Peidão Genial</title>
+<script type="importmap">{"imports": {"three": "../../engine/vendor/three.module.js"}}</script>
+<style>
+@font-face { font-family: 'Oswald'; font-weight: 700; src: url('../../engine/vendor/fonts/oswald-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../../engine/vendor/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style>
+<script src="timing.js"></script>
+</head><body>
+<canvas id="film" width="1080" height="1920"></canvas>
+<script type="module">
+import { run } from '../runner.js';
+import { W, H, OL, CAST, clamp, lerp, ease, easeOut, spring, person, cam, shake, rng, speedLines, flowLines, vignette, sparkles, pop, txt, rrect, poly, blob, star } from '../anime.js';
+import { INK, MARKS, ORDER, SETS, beast, rabisco, borrao, heart, needle, drain, claws, dome, inkRain, splat, page, smoke, debris, ringBlast, halftone, burst, piano, vaca, hand, wolf, flame, dash, HE, kit } from '../tatlib.js';
+import { kit2, papel, estrelas } from '../tat2lib.js';
+import { head as hd } from '../anime.js';
+import { kitN, cara, fio, fogo, estouro, pingos, garfo } from '../natlib.js';
+import { onda, nevoa } from '../chulib.js';
+import { VM, OU, AZ, EL, GE, ajusta, raio, lampada, carteira, vulcao, lata, pote, microfone, caderno, megaf, turbo, pacoca, roda, fedorao, CG, fofa, feijao, trovao, G1, G2, G3 } from '../genlib.js';
+import { jato, repolho } from '../pumlib.js';
+
+run({ ep: 'EP 1 · A PROVA', title: 'PEIDÃO GENIAL', freezeAt: ({ L1 }) => L1(26) + 0.4, tail: 3.6, end: { big: 'CONTINUA…', sub: ['PEIDÃO GENIAL · EP 1', 'a lâmpada passa bem'], sepia: false, color: '#ffd23f' }, shots: ctx => {
+  const { c, T, TK, w, L0, L1, at } = ctx; const K = kit(ctx, { drain: () => 0 }); const { A, S, wide, soft, set, flash, cu } = K; const { mon, olhos, golpe, hit, cena, corte } = kitN(ctx, K);
+  const mola = (u, a = 11, b = 7) => clamp(spring(u, a, b), 0, 1.12), all2 = f => { c.fillStyle = f; c.fillRect(0, 0, W, H); };
+  const com = (f, o) => (x, t) => { ajusta(Object.assign({ luz: 1, lamp: 0, caos: 0, press: 0.4, lousa: ['7 × 8 = ?', 'PROVA'], noite: 0, ri: 0 }, o)); f(x, t); };
+  const sala = com(CG.sala), salaRi = com(CG.sala, { ri: 1 }), escuro = com(CG.salaT), acesa = com(CG.salaT, { lamp: 1 }), lab = com(CG.lab), labN = com(CG.lab, { noite: 1 }), patio = com(CG.patio), gin = com(CG.ginasio), ginX = com(CG.ginasio, { caos: 1 }), cid0 = com(CG.cidade, { luz: 0 }), cid1 = com(CG.cidade), hos0 = com(CG.hospital, { luz: 0 }), hos1 = com(CG.hospital), qua0 = com(CG.quarto, { luz: 0 }), qua1 = com(CG.quarto), elev0 = com(CG.elev, { luz: 0 }), elev1 = com(CG.elev), tanque = com(CG.tanque, { press: 0.8 }), { rua, palco, escrit, fabrica, cela, verde, banheiro, sol } = CG;
+  const PA = (i, bg, o = {}) => mon(i, bg, pacoca, 'pacoca', Object.assign({ s: 2.35 }, o)), FE = (i, bg, o = {}) => mon(i, bg, fedorao, 'fedorao', Object.assign({ s: 1.12, py: 560 }, o));
+  const ergue = who => { const ch = CAST[who]; return (ch.ck ?? 1) < 0.9 ? { armR: [2.6, 0.1] } : { armR: [1.7, 0.4], hold: cc => { fio(cc, [[56, -146], [104, -176], [132, -250], [134, -352]], 24, ch.top, 9); blob(cc, 134, -366, 21, 21, ch.skin, 6); } }; };
+  const mesa1 = (who, x, y, s, t, o = {}) => { if (o.cad !== 0) rrect(c, x - 62 * s, y - 190 * s, 124 * s, 150 * s, 12, '#c8803a', 9); A(who, Object.assign({ id: x, x, y, s, t, talk: 0, noShadow: true }, o, o.mao ? ergue(who) : {})); carteira(c, x, y + 12, s * 1.02, { papel: o.papel ?? 1 }); };
+  const KS = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6'], gente = (t, y, o = {}) => { const n = o.n || 6; for (let i = 0; i < n; i++) A(KS[(i + (o.de || 0)) % 6], Object.assign({ id: i, x: (o.x0 ?? 90) + i * (o.dx || 180), y: y + (i % 2) * 34, t: t + i * 0.7, s: 1.15, talk: 0, expr: 'happy', bob: o.pula ? -34 * Math.abs(Math.sin(t * 7 + i)) : 0 }, o)); };
+  // risada escrita voando
+  const hahaha = (t, n = 7, col = '#fff') => { for (let i = 0; i < n; i++) { const q = (t * 0.45 + i / n) % 1; c.globalAlpha = clamp((1 - q) * 3); txt(c, i % 2 ? 'HÁ!' : 'HÁ HÁ', 140 + (i * 283) % 820, 980 - q * 760, 90 + (i % 3) * 26, i % 3 ? col : OU, { stroke: 22 }); c.globalAlpha = 1; } };
+  const puff = (t, u, x, y, o = {}) => { if (u < 0) return; for (let i = 0; i < 6; i++) { const q = clamp(u * 0.8 - i * 0.08); if (q <= 0) continue; fofa(c, x + (i % 2 ? 1 : -1) * 90 * q * (1 + i * 0.3), y - 170 * q - i * 22 * q, (30 + 74 * q) * (o.s || 1), { t, id: i, a: 1 - q * q }); } };
+  // máquina com o Beto pronto para soltar
+  const pronto = (t, k, on, o = {}) => { turbo(c, o.x ?? 700, 1700, 1.05, t, { on, carga: k }); fio(c, [[(o.x ?? 700) - 40, 1350], [520, 1240], [380, 1170]], 24, '#e8903a', 11); A('beto', Object.assign({ x: 380, y: 1720, s: 1.7, t, capacete: 1, luz: on ? 1 : k * 0.4, talk: 0, expr: 'determined', pose: 'fists' }, o)); };
+  // o estouro: carga, nuvem e raios
+  const estoura = (time, bg, alvo, o = {}) => at(time, (t, u) => { const sh = shake(t, 46 * Math.exp(-u * 0.9)); c.save(); c.translate(sh.sx, sh.sy); cam(c, { x: 540, y: 1250, z: 1.12 }, () => { set(bg, t); alvo(t, u); }); speedLines(c, t, 540, 1000, 'rgba(255,255,255,0.7)', 50, 420); if (o.raio !== 0) for (let i = 0; i < 4; i++) { const a = i * 1.57 + t; raio(c, 540, 1050, 540 + Math.cos(a) * 760, 1050 + Math.sin(a) * 900, t + i); } c.restore(); pop(c, o.som || 'PRRRRRÁ!', u, { y: 420, size: o.sz || 176, col: G2, life: 4 }); if (u < 0.12) { c.fillStyle = `rgba(255,255,255,${1 - u * 8})`; c.fillRect(0, 0, W, H); } });
+  const FIN = (n, nome) => ({ ep: `EP ${n} · ${nome}`, title: 'PEIDÃO GENIAL' });
+  const fila = (t, o = {}) => { KS.slice(0, 3).forEach((k, i) => mesa1(k, 190 + i * 350, 1480, 1.0, t + i, o)); mesa1('beto', 540, 1730, 1.35, t, Object.assign({}, o, o.b)); mesa1('k4', 130, 1760, 1.25, t + 2, o); mesa1('valtinho', 950, 1760, 1.2, t + 3, o); };
+  cena(0, sala, { y: 1200, z: 1.02 }, (t, u) => fila(t, { expr: 'neutral', look: [0, 0.8] }), t => { if (t > L0(0) + 1.6 && t < L1(0) - 0.4) txt(c, 'shhh…', 540, 420, 130, '#fff', { stroke: 24 }); });
+  at(L1(0) + 0.25, (t, u) => { cam(c, { x: 540, y: 1560, z: 1.75, ...shake(t, 14 * Math.exp(-u * 2)) }, () => { set(sala, t); puff(t, u, 540, 1560, { s: 1.5 }); mesa1('beto', 540, 1730, 1.5, t, { expr: 'shock' }); }); pop(c, 'prrrt!', u, { y: 300, size: 210, col: G2, life: 2 }); });
+  cena(1, sala, { y: 1330, z: 1.15 }, (t, u) => fila(t, { expr: 'shock', look: [0, 0], b: { expr: 'panic', sweat: 1, blush: 1 } }), (t, u) => { if (t > w(1, 'beto') - 0.2) { for (const [x, y, r] of [[190, 760, 0.8], [890, 760, 2.4], [130, 1330, -0.3]]) { c.save(); c.translate(x, y); c.rotate(r); const k = mola(t - w(1, 'beto') + 0.2); poly(c, [[0, -24 * k], [120 * k, -24 * k], [120 * k, -60 * k], [200 * k, 0], [120 * k, 60 * k], [120 * k, 24 * k], [0, 24 * k]], VM, 11); c.restore(); } } });
+  cu(2, 'beto', sala, { expr: 'panic', pose: 'open', sweat: 1, shake: 8 });
+  cu(3, 'valtinho', sala, { expr: 'smug', pose: 'point', b: { expr: 'happy' } });
+  S(4, (t, u) => { const k = t > w(4, 'retrato') - 0.3; if (!k) cam(c, { x: 540, y: 1330, z: 1.15 }, () => { set(salaRi, t); fila(t, { expr: 'happy', talk: 0.5 + 0.5 * Math.sin(t * 13), b: { expr: 'sad', talk: 0 } }); }); else cam(c, { x: 1010, y: 620, z: 2.6 }, () => set(salaRi, t)); hahaha(t, k ? 4 : 8); });
+  S(5, (t, u) => { burst(c, t, '#c8282a', '#ff6a4a'); A('valtinho', { x: 540, y: 1750, s: 2.6, t, expr: 'happy', pose: 'up', noShadow: true, bob: -40 * Math.abs(Math.sin(t * 8)) }); [0, 1, 2].forEach(i => pop(c, 'PEIDÃO!', u - i * 0.62, { x: [330, 750, 540][i], y: [330, 520, 740][i], size: 150, col: ['#fff', OU, G2][i], rot: [-0.12, 0.1, -0.04][i], life: 4 })); });
+  cu(6, 'norma', sala, { expr: 'angry', pose: 'point', shake: 10, b: { expr: 'panic', pose: 'face' } });
+  S(7, (t, u) => { burst(c, t * 0.3, '#2a6ac8', '#5a9af0'); A('beto', { x: 540, y: 1720, s: 2.5, t, expr: t > w(7, 'intestino') - 0.2 ? 'panic' : 'happy', talk: 0, noShadow: true, pose: t > w(7, 'intestino') - 0.2 ? 'hold' : 'hips' }); const p = [['10 ANOS', 'dez', 300, 380, '#fff'], ['NOTA 10', 'nota', 780, 520, OU], ['1 INTESTINO', 'intestino', 540, 300, G2]]; p.forEach(([s, k, x, y, col], i) => { if (i === 2 || t < w(7, 'intestino') - 0.3) pop(c, s, t - w(7, k) + 0.2, { x, y, size: 150, col, rot: i % 2 ? 0.08 : -0.08, life: 6 }); }); if (t > w(7, 'opinião') - 0.2) pop(c, 'grrl!', t - w(7, 'opinião') + 0.2, { x: 800, y: 1240, size: 130, col: G2, life: 3 }); });
+  cu(8, 'beto', sala, { expr: 'panic', pose: 'one', sweat: 1, punch: false });
+  cu(9, 'norma', sala, { expr: 'smug', pose: 'point', punch: false });
+  cena(10, sala, { y: 1360, z: 1.0 }, (t, u) => { for (let i = 0; i < 4; i++) mesa1(KS[i], 130 + i * 270, 1420, 0.85, t + i, { expr: 'neutral' }); for (let i = 0; i < 4; i++) mesa1(KS[(i + 2) % 6], 130 + i * 270, 1590, 0.95, t + i, { expr: 'panic', tapa: 1 }); if (t > w(10, 'zona') - 0.3) { const k = mola(t - w(10, 'zona') + 0.3); for (let i = 0; i < 9; i++) poly(c, [[-60 + i * 140, 1650], [10 + i * 140, 1650], [-20 + i * 140, 1690], [-90 + i * 140, 1690]], i % 2 ? OL : OU, 7); mesa1('beto', 540, 1900, 1.25, t, { expr: 'sad' }); } }, t => { if (t > w(10, 'evacuação') - 0.5) pop(c, '☢ EVACUAÇÃO ☢', t - w(10, 'evacuação') + 0.5, { y: 380, size: 118, col: OU, life: 4 }); });
+  cena(11, sala, { y: 1420, z: 1.3 }, (t, u) => { mesa1('beto', 350, 1730, 1.4, t, { expr: 'neutral', look: [0.8, 0] }); const q = easeOut(clamp((t - w(11, 'duda') + 0.8) / 0.7)); c.save(); c.translate(500 * (1 - q), 0); mesa1('duda', 760, 1730, 1.4, t, { expr: 'sparkle' }); c.restore(); }, t => { if (t > w(11, 'duda') - 0.1) sparkles(c, t, 740, 900, 300, 9); });
+  cu(12, 'duda', sala, { expr: 'happy', pose: 'one' });
+  cu(13, 'beto', sala, { expr: 'shock', punch: false });
+  cu(14, 'duda', sala, { expr: 'sparkle', pose: 'hold', punch: false, over: t => { for (let i = 0; i < 7; i++) { const q = (t * 0.5 + i / 7) % 1; c.fillStyle = '#ff6a9a'; c.strokeStyle = OL; c.lineWidth = 9; heart(c, 140 + (i * 263) % 820, 1000 - q * 800, 40 + (i % 3) * 12); c.stroke(); c.fill(); } } });
+  PA(15, sala, { expr: 'dead', pregador: 1, dark: 0.2, punch: false });
+  S(16, (t, u) => { soft(sala, t); roda(c, 540, 1480, 2.0, t, { v: 7 }); });
+  PA(17, sala, { expr: 'sad', b: { expr: 'smug' } });
+  cena(18, patio, { y: 1400, z: 1.2 }, (t, u) => { gente(t, 1500, { s: 0.9 }); A('valtinho', { x: 540, y: 1740, s: 1.7, t, expr: 'smug', talk: 0, armR: [1.0, -2.3], hold: (cc, r) => microfone(cc, r[0], r[1] - 10, 0.55, 0.2) }); });
+  cu(19, 'valtinho', patio, { expr: 'smug', armR: [0.9, -2.35], hold: (cc, r) => microfone(cc, r[0], r[1] - 8, 0.4, 0.2), shake: 8, b: { expr: 'happy' }, over: t => { for (let i = 0; i < 3; i++) { const q = (t * 1.1 + i / 3) % 1; c.strokeStyle = `rgba(255,255,255,${0.8 * (1 - q)})`; c.lineWidth = 16; c.beginPath(); c.arc(700, 1080, 120 + 520 * q, -1.2, 0.6); c.stroke(); } } });
+  cena(20, patio, { y: 1400, z: 1.0 }, (t, u) => { const k = t > w(20, 'taparam') - 0.2; for (let r = 0; r < 4; r++) gente(t + r, 1420 + r * 130, { s: 0.8 + r * 0.1, de: r, x0: 40 + (r % 2) * 80, n: 6, tapa: k ? 1 : 0, expr: k ? 'panic' : 'neutral' }); }, t => { if (t > w(20, 'taparam') - 0.2) pop(c, 'CLIC!', t - w(20, 'taparam') + 0.2, { y: 380, size: 230, life: 3 }); });
+  cu(21, 'beto', patio, { expr: 'cry', pose: 'hold', dark: 0.25, punch: false });
+  PA(22, patio, { expr: 'smug' });
+  cena(23, escuro, { y: 1330, z: 1.12 }, (t, u) => { for (const x of [150, 930]) carteira(c, x, 1520, 1.2); puff(t, t - L1(23) - 0.2, 540, 1580, { s: 1.2 }); mesa1('beto', 540, 1730, 1.45, t, { expr: 'sad', gloom: 0.6, look: [0, 1] }); }, t => { if (t > L1(23) + 0.2) pop(c, 'prrr…', t - L1(23) - 0.2, { y: 520, size: 170, col: G2, life: 2 }); });
+  S(24, (t, u) => { const k = t > w(24, 'acendeu') - 0.15, z = k ? 1.0 : 1.7; cam(c, { x: 540, y: k ? 1000 : 380, z: z + 0.05 * u, ...shake(t, k ? 16 * Math.exp(-(t - w(24, 'acendeu')) * 2) : 0) }, () => { set(k ? acesa : escuro, t); if (k) { mesa1('beto', 540, 1730, 1.45, t, { expr: 'shock', look: [0, -1] }); raio(c, 480, 280, 330, 480, t); raio(c, 600, 280, 760, 500, t + 1); } }); if (k) flash(t - w(24, 'acendeu') + 0.15, 0.3, '#fff6b0'); });
+  cu(25, 'beto', acesa, { expr: 'shock', pose: 'one', punch: false, b: { expr: 'sparkle' } });
+  PA(26, acesa, { expr: 'shock', b: { expr: 'dead' } });
+} });
+</script></body></html>
