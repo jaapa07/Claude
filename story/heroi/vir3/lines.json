@@ -215,7 +215,7 @@
   },
   {
    "voice": "helena",
-   "text": "Moço! O meu prato veio vazio!",
+   "text": "Moço! O meu prato está vazio!",
    "key": {
     "vazio": "red"
    },
@@ -223,7 +223,7 @@
     "prato",
     "vazio"
    ],
-   "say": "Moço! O meu prato veio vazio!"
+   "say": "Moço! O meu prato está vazio!"
   },
   {
    "voice": "tomas",

@@ -76,7 +76,7 @@ tomas|Boa noite, senhoras e senhores! Eu serei o pior garçom da vida de *vocês
 narradora|Ele serviu água no chapéu. E serviu camarão no *bolso*.
 tomas|O senhor pediu gelo? Tem um aqui na minha *meia*!
 narradora|Uma tia riu. Um tio engasgou. E o cavalo saiu da piscina para *assistir*.
-helena|Moço! O meu prato veio _vazio_!
+helena|Moço! O meu prato está _vazio_!
 tomas|Isso é comida chique, senhora. Quanto mais caro, menos *vem*!|.9
 narradora|A festa inteira batia palma. Ninguém olhava mais para o _Enrico_.
 enrico|Essa festa é _minha_!
