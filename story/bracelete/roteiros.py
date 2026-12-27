@@ -163,14 +163,14 @@ marina|Ela está presa no _feijão_!
 genoveva|Então, fala a frase mais poderosa do *reino*!
 marina|Come mais um *pouquinho*!|1.5
 narradora|O gelo tremeu. E uma voz fraquinha veio lá de *dentro*.
-davi|Eu já estou _cheio_!
+davi|Não cabe mais nada! Eu estou _cheio_!
 vo|Você está magrinho. Come mais um *pouquinho*.|.6
 narradora|Arroz. Feijão. Bife. Lasanha. E, do lado da lasanha… outra *lasanha*.
 narradora|A cada garfada, o braço dele *crescia*.|1.6
 davi|Agora, eu quero a _sobremesa_!|2.4
 narradora|Ele levantou a geladeira com uma mão só. E, com carinho, fechou a *porta*.
 geladeira|Obrigada. Eu estava com tanto *frio*.|.7
-genoveva|Quarto artefato: a Colher que Alimenta o *Mundo*!|.5
+genoveva|Quarto artefato: a Colher de Pau que Alimenta o *Mundo*!|.5
 narradora|Só faltava um. Mas, na escola, tinha um aluno *novo*.
 narradora|Bonito. Educado. E sem nenhuma _sombra_.|.7
 alan|Oi, Davi. Eu gostei de você. Só não gostei da _galinha_.|.7'''
