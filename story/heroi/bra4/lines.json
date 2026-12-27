@@ -118,7 +118,7 @@
   },
   {
    "voice": "narradora",
-   "text": "No espelho, o Davi era alto, forte e popular. E não tinha bracelete.",
+   "text": "No espelho, o Davi era alto, forte e popular. E não usava nenhum bracelete.",
    "key": {
     "bracelete": "red"
    },
@@ -126,7 +126,7 @@
     "popular",
     "bracelete"
    ],
-   "say": "No espelho, o Davi era alto, forte e popular. E não tinha bracelete."
+   "say": "No espelho, o Davi era alto, forte e popular. E não usava nenhum bracelete."
   },
   {
    "voice": "davi",

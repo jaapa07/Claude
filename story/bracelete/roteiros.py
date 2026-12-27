@@ -98,7 +98,7 @@ espelho|Que menino lindo! Que músculos! Que *cabelo*!
 davi|Gostei muito *dele*.
 genoveva|Ele mente. Ontem, ele me chamou de *magra*.
 espelho|Fica aqui comigo. Ninguém nunca mais vai _rir_ de você.|.6
-narradora|No espelho, o Davi era alto, forte e popular. E não tinha _bracelete_.
+narradora|No espelho, o Davi era alto, forte e popular. E não usava nenhum _bracelete_.
 davi|Eu posso ser… *assim*?
 espelho|Pode. É só _tirar_ a galinha.|.8
 genoveva|Davi! O que a sua avó dizia quando você não achava as *coisas*?
