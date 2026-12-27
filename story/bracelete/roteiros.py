@@ -35,7 +35,7 @@ genoveva|Claro que não. Quem fez fui *eu*.|.7
 davi|A galinha _falou_?
 genoveva|Falei. E fecha essa boca, menino. A sua avó era uma *rainha*.|.6'''
 E[2]='''
-narradora|O Davi levou a galinha para o banheiro. Era uma conversa *particular*.
+narradora|O menino levou a galinha para o banheiro. Era uma conversa *particular*.
 davi|Você está _viva_?
 genoveva|Eu sou a Genoveva. Conselheira real. E esse banheiro está um _nojo_.
 davi|A minha avó não era rainha. Ela vendia *pamonha*!
