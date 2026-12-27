@@ -63,7 +63,7 @@ run({ ep: 'EP 1 · A PROVA', title: 'PEIDÃO GENIAL', freezeAt: ({ L1 }) => L1(2
   cu(21, 'beto', patio, { expr: 'cry', pose: 'hold', dark: 0.25, punch: false });
   PA(22, patio, { expr: 'smug' });
   cena(23, escuro, { y: 1330, z: 1.12 }, (t, u) => { for (const x of [150, 930]) carteira(c, x, 1520, 1.2); puff(t, t - L1(23) - 0.2, 540, 1580, { s: 1.2 }); mesa1('beto', 540, 1730, 1.45, t, { expr: 'sad', gloom: 0.6, look: [0, 1] }); }, t => { if (t > L1(23) + 0.2) pop(c, 'prrr…', t - L1(23) - 0.2, { y: 520, size: 170, col: G2, life: 2 }); });
-  S(24, (t, u) => { const k = t > w(24, 'acendeu') - 0.15, z = k ? 1.0 : 1.7; cam(c, { x: 540, y: k ? 1000 : 380, z: z + 0.05 * u, ...shake(t, k ? 16 * Math.exp(-(t - w(24, 'acendeu')) * 2) : 0) }, () => { set(k ? acesa : escuro, t); if (k) { mesa1('beto', 540, 1730, 1.45, t, { expr: 'shock', look: [0, -1] }); raio(c, 480, 280, 330, 480, t); raio(c, 600, 280, 760, 500, t + 1); } }); if (k) flash(t - w(24, 'acendeu') + 0.15, 0.3, '#fff6b0'); });
+  S(24, (t, u) => { const k = t > w(24, 'acendeu') - 0.15, z = k ? 0.93 : 1.7; cam(c, { x: 540, y: k ? 880 : 380, z: z + 0.05 * u, ...shake(t, k ? 16 * Math.exp(-(t - w(24, 'acendeu')) * 2) : 0) }, () => { set(k ? acesa : escuro, t); if (k) { mesa1('beto', 540, 1730, 1.45, t, { expr: 'shock', look: [0, -1] }); raio(c, 480, 280, 330, 480, t); raio(c, 600, 280, 760, 500, t + 1); } }); if (k) flash(t - w(24, 'acendeu') + 0.15, 0.3, '#fff6b0'); });
   cu(25, 'beto', acesa, { expr: 'shock', pose: 'one', punch: false, b: { expr: 'sparkle' } });
   PA(26, acesa, { expr: 'shock', b: { expr: 'dead' } });
 } });
