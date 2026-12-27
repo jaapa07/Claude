@@ -72,12 +72,12 @@ narradora|Era o Barão das Baratas. Dois metros de altura. E de *bigode*.
 davi|Eu vim buscar o chinelo da minha *avó*!
 barata|Esse chinelo matou a minha família inteira! Oitocentas _primas_!
 davi|Puxa… eu sinto *muito*.
-barata|Obrigado. Eram todas chatas. Mas o chinelo é _meu_!
+barata|Obrigado. Eram todas chatas. Mas esse chinelo agora é _meu_!
 narradora|O barão abriu as asas. Barata que voa. O pior pesadelo do *Brasil*.|1.8
 davi|Ela voa! Socorro! Ela _voa_!
 narradora|O Davi correu. A galinha correu. E ela nem tem *perna*.
 genoveva|Usa o bracelete! Fala com voz de *vó*!
-davi|Eu não sei fazer voz de _vó_!
+davi|Mas eu não sei falar igual a uma _vó_!
 genoveva|Então, lembra do dia em que você quebrou o *vaso*.|.7
 narradora|Era o vaso preferido dela. Ele tinha seis *anos*.
 vo|Vem cá, Davi. Eu vou contar até _três_.|.6
@@ -85,7 +85,7 @@ narradora|Ele fechou os olhos e esperou a bronca. Mas, no três… ela deu um *a
 davi|Barão… eu vou contar até _três_.
 barata|Você não teria _coragem_!
 davi|Um. Dois. _Três_!|2.6
-barata|Chinelo que faz curva é _trapaça_!|1.4
+barata|Isso é _trapaça_! O chinelo fez uma curva!|1.4
 narradora|O barão se rendeu. E pediu desculpa para a *pia*.
 genoveva|Primeiro artefato: o Chinelo que Nunca *Erra*!|.5
 narradora|Na segunda-feira, alguém jogou uma bolinha de papel no *Davi*.|1.0

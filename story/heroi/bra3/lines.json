@@ -136,7 +136,7 @@
   },
   {
    "voice": "barata",
-   "text": "Obrigado. Eram todas chatas. Mas o chinelo é meu!",
+   "text": "Obrigado. Eram todas chatas. Mas esse chinelo agora é meu!",
    "key": {
     "meu": "red"
    },
@@ -144,7 +144,7 @@
     "obrigado",
     "chinelo"
    ],
-   "say": "Obrigado. Eram todas chatas. Mas o chinelo é meu!"
+   "say": "Obrigado. Eram todas chatas. Mas esse chinelo agora é meu!"
   },
   {
    "voice": "narradora",
@@ -197,14 +197,15 @@
   },
   {
    "voice": "davi",
-   "text": "Eu não sei fazer voz de vó!",
+   "text": "Mas eu não sei falar igual a uma vó!",
    "key": {
     "vó": "red"
    },
    "must": [
-    "fazer"
+    "falar",
+    "igual"
    ],
-   "say": "Eu não sei fazer voz de vó!"
+   "say": "Mas eu não sei falar igual a uma vó!"
   },
   {
    "voice": "genoveva",
@@ -296,15 +297,15 @@
   },
   {
    "voice": "barata",
-   "text": "Chinelo que faz curva é trapaça!",
+   "text": "Isso é trapaça! O chinelo fez uma curva!",
    "key": {
     "trapaça": "red"
    },
    "must": [
-    "chinelo",
-    "trapaça"
+    "trapaça",
+    "chinelo"
    ],
-   "say": "Chinelo que faz curva é trapaça!",
+   "say": "Isso é trapaça! O chinelo fez uma curva!",
    "pause": 1.4
   },
   {
