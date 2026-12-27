@@ -230,11 +230,11 @@ genoveva|Até que enfim! Eu dormi de mau *jeito*!
 davi|Me desculpa, Genoveva. Eu quebrei a _promessa_.
 genoveva|Promessa é igual crochê, menino. Errou o ponto, faz de *novo*.|1.0'''
 E[9]='''
-narradora|O Apagador já tinha apagado quase tudo. E estava na porta do *cofre*.
+narradora|O Apagador já tinha apagado quase tudo. Só faltava arrombar o *cofre*.
 apagador|Quatro artefatos! Só falta o _casaco_!
 genoveva|Ele nunca vai achar. O casaco não está no *reino*.
-davi|Então, onde é que ele *está*?
-genoveva|Na gaveta da sua *avó*.|.8
+davi|E onde foi que ela *guardou*?
+genoveva|Dentro da gaveta da sua *avó*.|.8
 narradora|Estava embrulhado para presente. Era azul. Era lindo. E só tinha uma *manga*.|.9
 davi|Por que é que falta uma *manga*?
 genoveva|Porque ela não teve *tempo*.|1.3
@@ -250,7 +250,7 @@ genoveva|Ficou horrível. Ela ia *amar*.|1.0
 genoveva|Quinto artefato: o Casaco que *Abraça*!
 narradora|E os três entraram no guarda-roupa. Para a última _batalha_.
 apagador|Três crianças e uma _galinha_?
-murilo|Ei, pó de arroz! Pensa _rápido_!|.8
+murilo|Ei, monte de pó! Pensa _rápido_!|.8
 narradora|O Murilo jogou a bola mais pesada do ginásio. Dessa vez, do lado *certo*.|1.4
 marina|Ele soltou os *artefatos*!
 narradora|O Davi pegou o chinelo. Os óculos. A dentadura. E a *colher*.

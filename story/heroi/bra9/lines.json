@@ -40,15 +40,15 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "O Apagador já tinha apagado quase tudo. E estava na porta do cofre.",
+   "text": "O Apagador já tinha apagado quase tudo. Só faltava arrombar o cofre.",
    "key": {
     "cofre": "yellow"
    },
    "must": [
     "apagador",
-    "apagado"
+    "arrombar"
    ],
-   "say": "O Apagador já tinha apagado quase tudo. E estava na porta do cofre."
+   "say": "O Apagador já tinha apagado quase tudo. Só faltava arrombar o cofre."
   },
   {
    "voice": "apagador",
@@ -76,26 +76,27 @@
   },
   {
    "voice": "davi",
-   "text": "Então, onde é que ele está?",
+   "text": "E onde foi que ela guardou?",
    "key": {
-    "está": "yellow"
+    "guardou": "yellow"
    },
    "must": [
-    "então",
-    "está"
+    "onde",
+    "guardou"
    ],
-   "say": "Então, onde é que ele está?"
+   "say": "E onde foi que ela guardou?"
   },
   {
    "voice": "genoveva",
-   "text": "Na gaveta da sua avó.",
+   "text": "Dentro da gaveta da sua avó.",
    "key": {
     "avó": "yellow"
    },
    "must": [
+    "dentro",
     "gaveta"
    ],
-   "say": "Na gaveta da sua avó.",
+   "say": "Dentro da gaveta da sua avó.",
    "pause": 0.8
   },
   {
@@ -285,7 +286,7 @@
   },
   {
    "voice": "murilo",
-   "text": "Ei, pó de arroz! Pensa rápido!",
+   "text": "Ei, monte de pó! Pensa rápido!",
    "key": {
     "rápido": "red"
    },
@@ -293,7 +294,7 @@
     "pensa",
     "rápido"
    ],
-   "say": "Ei, pó de arroz! Pensa rápido!",
+   "say": "Ei, monte de pó! Pensa rápido!",
    "pause": 0.8
   },
   {
