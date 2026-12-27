@@ -1,6 +1,6 @@
 # A Torre
 
-Série de RPG em 7 episódios verticais (1080x1920), com 10 heróis em recorte animado e narração em Chatterbox.
+Série de RPG em episódios verticais (1080x1920), 7 por temporada (a temporada 1 foi retirada; está só no histórico do git), com 10 heróis em recorte animado e narração em Chatterbox.
 
 - `roteiro.txt`: falas de todos os episódios (`personagem|texto|pausa`; `+` é o treino de abertura)
 - `motor.js`: heróis, cenários, monstros, painéis de RPG e ferramentas de luta; `epN/cenas.js`: as cenas de cada episódio
