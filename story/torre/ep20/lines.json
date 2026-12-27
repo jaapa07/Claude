@@ -1,0 +1,93 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Porteiro. Kraken. Verme. Fênix. A cada vitória, ela dava os parabéns. E guardava um pedaço da força deles. Ela nunca foi o jogo. Ela era a chefe final.",
+   "pause": 1.7
+  },
+  {
+   "v": "s",
+   "text": "Sistema. Nível mil.",
+   "pause": 0.6
+  },
+  {
+   "v": "raio",
+   "text": "Eu confiava em você!",
+   "pause": 0.4
+  },
+  {
+   "v": "s",
+   "text": "Apagar.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Quinhentos e cinquenta. Trezentos. Cem. Dez. Zero.",
+   "pause": 0.8
+  },
+  {
+   "v": "n",
+   "text": "Sem nível. Sem brilho. A espada do Brasa virou um pedaço de pau.",
+   "pause": 0.8
+  },
+  {
+   "v": "s",
+   "text": "Quem tem nível zero, não existe.",
+   "pause": 1.2
+  },
+  {
+   "v": "n",
+   "text": "Eles caíram no escuro. E ninguém falou nada.",
+   "pause": 1.4
+  },
+  {
+   "v": "brasa",
+   "text": "Quando eu comecei, eu também não tinha nada.",
+   "pause": 0.5
+  },
+  {
+   "v": "fogo",
+   "text": "Tinha uma espada ruim.",
+   "pause": 0.4
+  },
+  {
+   "v": "brasa",
+   "text": "E um cachorro!",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "O Pipoca achou o caminho. Ele nunca precisou de nível.",
+   "pause": 0.7
+  },
+  {
+   "v": "gelo",
+   "text": "Zero, mais zero, dá zero.",
+   "pause": 0.4
+  },
+  {
+   "v": "noite",
+   "text": "Pra ela, dá. Pra gente, dá dez.",
+   "pause": 0.6
+  },
+  {
+   "v": "brasa",
+   "text": "Então vamos subir. Sem número nenhum!",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Impossível. Zero não sobe.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Mas, lá no fundo do escuro, dez luzes acenderam.",
+   "pause": 1.8
+  }
+ ]
+}
