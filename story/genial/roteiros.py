@@ -158,7 +158,7 @@ pacoca|Menina do nariz entupido, me leva no *colo*.
 narradora|Lá dentro, tinha um tanque do tamanho de um prédio. Com um mês inteiro de gás _preso_.
 duda|Beto! A gente veio te *buscar*!
 beto|Duda! Me desculpa! Eu fui um _peidão_!
-duda|Isso você sempre foi. O problema foi ficar _metido_.|.5
+duda|Isso você sempre foi. O problema é que você ficou muito _metido_.|.5
 cifrao|Ninguém sai daqui! Esse gás é _meu_!
 narradora|Ele puxou a alavanca errada. E o tanque começou a _tremer_.|1.0
 beto|A pressão passou do limite! Eu fiz a conta! Isso vai _explodir_!|2.8

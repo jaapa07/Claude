@@ -215,7 +215,7 @@
   },
   {
    "voice": "duda",
-   "text": "Isso você sempre foi. O problema foi ficar metido.",
+   "text": "Isso você sempre foi. O problema é que você ficou muito metido.",
    "key": {
     "metido": "red"
    },
@@ -223,7 +223,7 @@
     "problema",
     "metido"
    ],
-   "say": "Isso você sempre foi. O problema foi ficar metido.",
+   "say": "Isso você sempre foi. O problema é que você ficou muito metido.",
    "pause": 0.5
   },
   {
