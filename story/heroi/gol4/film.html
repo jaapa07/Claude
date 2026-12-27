@@ -71,7 +71,7 @@ run({ ep: 'EP 4 · O BANCO', title: 'GRILO, O CRAQUE', freezeAt: ({ L1 }) => L1(
   cu(11, 'olga', est, { expr: 'determined', pose: 'point', shake: 16, punch: false });
   cu(12, 'treinador', est, { expr: 'shock', pose: 'open', shake: 10, punch: false });
   cu(13, 'olga', est, { expr: 'angry', pose: 'hips', b: { expr: 'smug', pose: 'shrug' } });
-  S(14, (t, u) => { burst(c, 0.3, '#1a2a5a', '#3a5ab0'); const k = easeOut(clamp((t - w(14, 'placa') + 0.3) / 0.6)); A('treinador', { x: 540, y: 1900, s: 2.4, t, expr: 'panic', talk: 0, noShadow: true, pose: 'up' }); c.save(); c.translate(540, lerp(1300, 700, k)); rrect(c, -260, -210, 520, 420, 26, '#14141e', 18); txt(c, '9', -120, 10, 280, VER, { stroke: 0 }); txt(c, '12', 116, 10, 280, VE, { stroke: 0 }); c.restore(); pl(['TROVÃO', 0, 2, 'RAIO'], "85'"); });
+  S(14, (t, u) => { burst(c, 0.3, '#1a2a5a', '#3a5ab0'); const k = easeOut(clamp((t - w(14, 'placa') + 0.3) / 0.6)); A('treinador', { x: 540, y: 1900, s: 2.4, t, expr: 'panic', talk: 0, noShadow: true, pose: 'up' }); c.save(); c.translate(540, lerp(1300, 700, k)); rrect(c, -260, -210, 520, 420, 26, '#14141e', 18); txt(c, '8', -120, 10, 280, VER, { stroke: 0 }); txt(c, '12', 116, 10, 280, VE, { stroke: 0 }); c.restore(); pl(['TROVÃO', 0, 2, 'RAIO'], "85'"); });
   LOC(15, { expr: 'shock', pose: 'shrug', b: { armR: [1.7, 1.8], armL: [1.7, 1.8] } });
   cena(16, est, { y: 1420, z: 1.35 }, (t, u) => { A('az0', { x: 560, y: 1700, s: 2.1, t, expr: 'neutral', talk: 0, tilt: 0.25 * Math.sin(t * 3), armR: [1.7, 1.7] }); corre('griloT', t, { x: 210 + 190 * u, y: 1760, s: 1.35 }); });
   golpe(17, 'CANETA SEM TAMPA!', LN.caneta('griloT'), { a: AZU, b: '#8ad4ff', size: 122 });
