@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Quem luta com pulga daquele tamanho, luta com qualquer coisa. Na palma da mão do Gigante, o Brasa deu mil socos. O Gigante achou que era coceira. Nível cento e setenta!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "A boca abriu. Era maior que uma cidade.",
+   "pause": 0.6
+  },
+  {
+   "v": "luz",
+   "text": "Segura no dente!",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Cada dente era um castelo. E um deles estava podre.",
+   "pause": 0.6
+  },
+  {
+   "v": "s",
+   "text": "Chefe da boca. Rei Cárie. Nível duzentos.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Ele jogava açúcar. E onde caía, nascia mais cárie.",
+   "pause": 1.0
+  },
+  {
+   "v": "esmeralda",
+   "text": "Quanto mais a gente bate, mais aparece!",
+   "pause": 0.3
+  },
+  {
+   "v": "selva",
+   "text": "Então para de bater. Limpa!",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Furacão Verde!",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Cárie vencida. Nível duzentos e vinte.",
+   "pause": 3.3
+  },
+  {
+   "v": "g",
+   "text": "Parou de doer.",
+   "pause": 0.6
+  },
+  {
+   "v": "n",
+   "text": "Fazia mil anos que aquele dente doía.",
+   "pause": 0.5
+  },
+  {
+   "v": "brasa",
+   "text": "Ele falou obrigado?",
+   "pause": 0.4
+  },
+  {
+   "v": "raio",
+   "text": "Não. Ele falou que está com fome.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "E o Gigante engoliu.",
+   "pause": 0.7
+  },
+  {
+   "v": "fogo",
+   "text": "Eu odeio essa temporada!",
+   "pause": 1.6
+  }
+ ]
+}
