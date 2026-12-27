@@ -1,0 +1,78 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Quatrocentos e trinta. Quatrocentos e cinquenta. O Brasa não contava mais os monstros. Contava as batidas. Quanto mais perto do coração, mais forte ele ficava. Nível quatrocentos e oitenta!",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "O coração do Gigante era do tamanho de uma lua. E estava acorrentado.",
+   "pause": 0.6
+  },
+  {
+   "v": "lava",
+   "text": "Quem faria uma coisa dessas?",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Cada corrente tinha um número. E cada número era um nível.",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Guardião do Coração. Nível quinhentos.",
+   "pause": 0.7
+  },
+  {
+   "v": "n",
+   "text": "Ninguém chegava perto. A cada batida, todo mundo voava.",
+   "pause": 1.4
+  },
+  {
+   "v": "lamina",
+   "text": "Então a gente ataca entre uma batida e outra.",
+   "pause": 0.4
+  },
+  {
+   "v": "n",
+   "text": "Golpe em dupla: Espada de Fogo!",
+   "pause": 3.8
+  },
+  {
+   "v": "s",
+   "text": "Guardião vencido. Nível quinhentos e cinquenta.",
+   "pause": 3.3
+  },
+  {
+   "v": "g",
+   "text": "Obrigado. Faz mil anos que ela me prende.",
+   "pause": 0.5
+  },
+  {
+   "v": "brasa",
+   "text": "Ela quem?",
+   "pause": 1.2
+  },
+  {
+   "v": "s",
+   "text": "Eu.",
+   "pause": 1.4
+  },
+  {
+   "v": "n",
+   "text": "A voz que contava os níveis era quem prendia o Gigante.",
+   "pause": 0.7
+  },
+  {
+   "v": "s",
+   "text": "Eu dei cada nível a vocês. Agora, eu quero todos.",
+   "pause": 1.0
+  }
+ ]
+}
