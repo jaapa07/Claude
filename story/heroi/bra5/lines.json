@@ -184,7 +184,7 @@
   },
   {
    "voice": "davi",
-   "text": "Socorro! Isso é só gengiva!",
+   "text": "Socorro! Aqui dentro só tem gengiva!",
    "key": {
     "gengiva": "red"
    },
@@ -192,7 +192,7 @@
     "socorro",
     "gengiva"
    ],
-   "say": "Socorro! Isso é só gengiva!"
+   "say": "Socorro! Aqui dentro só tem gengiva!"
   },
   {
    "voice": "jacare",
@@ -319,15 +319,15 @@
   },
   {
    "voice": "genoveva",
-   "text": "Terceiro artefato: a Dentadura que Morde Mentira!",
+   "text": "Terceiro artefato: a Dentadura que Morde quem Mente!",
    "key": {
-    "Mentira": "red"
+    "Mente": "red"
    },
    "must": [
     "artefato",
     "dentadura"
    ],
-   "say": "Terceiro artefato: a Dentadura que Morde Mentira!",
+   "say": "Terceiro artefato: a Dentadura que Morde quem Mente!",
    "pause": 0.5
   },
   {
@@ -345,15 +345,15 @@
   },
   {
    "voice": "professor",
-   "text": "Ai! Está bem! Eu queria ser cantor!",
+   "text": "Ai! Está bem! O meu sonho era ser cantor!",
    "key": {
     "cantor": "yellow"
    },
    "must": [
-    "queria",
+    "sonho",
     "cantor"
    ],
-   "say": "Ai! Está bem! Eu queria ser cantor!"
+   "say": "Ai! Está bem! O meu sonho era ser cantor!"
   },
   {
    "voice": "narradora",

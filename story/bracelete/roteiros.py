@@ -131,7 +131,7 @@ jacare|Eu vou _morder_ vocês!
 marina|Vai morder com que *dente*?
 jacare|Nossa. Isso foi _cruel_.
 narradora|Ele abocanhou o Davi mesmo assim. Foi molhado. Foi morno. Foi _horrível_.|1.2
-davi|Socorro! Isso é só _gengiva_!
+davi|Socorro! Aqui dentro só tem _gengiva_!
 jacare|A dentadura é minha! Faz dez anos que eu só tomo *sopa*!
 narradora|O Davi podia usar o chinelo. Mas ele lembrou da cozinha da *avó*.
 vo|Bicho bravo, quase sempre, é bicho com *fome*.|.6
@@ -142,9 +142,9 @@ jacare|Ninguém nunca cortou mortadela para *mim*.|.7
 narradora|Ele chorou tanto que o lago *transbordou*.
 jacare|Pode levar a dentadura. Mas vem me visitar no *domingo*.
 davi|Eu prometo. E eu cumpro *promessa*!
-genoveva|Terceiro artefato: a Dentadura que Morde _Mentira_!|.5
+genoveva|Terceiro artefato: a Dentadura que Morde quem _Mente_!|.5
 narradora|Eles testaram na escola. O professor disse que adorava dar *aula*.|1.0
-professor|Ai! Está bem! Eu queria ser *cantor*!
+professor|Ai! Está bem! O meu sonho era ser *cantor*!
 narradora|Já eram três artefatos. E o Apagador estava contando nos _dedos_.
 apagador|Ele não larga o bracelete por medo. Mas vai largar por _vergonha_.|.7'''
 E[6]='''
