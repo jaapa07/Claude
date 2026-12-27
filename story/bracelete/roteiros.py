@@ -282,7 +282,7 @@ davi|Vovó! É a *senhora*!|.9
 davi|Eu tirei o bracelete. Eu _esqueci_ a senhora.
 vo|E depois voltou. É só isso que *importa*.|.8
 vo|Eu não deixei uma galinha feia para você. Eu deixei *coragem*.|.8
-vo|Quem aguenta que riam de uma galinha… aguenta ser *rei*.|1.0
+vo|Quem não tem vergonha de uma galinha… já pode ser *rei*.|1.0
 davi|Eu posso ficar mais um *pouquinho*?
 vo|Para o café, pode. Para sempre, _não_.|1.2
 genoveva|Eu não estou chorando. Eu só *encolhi* na lavagem.|.6
@@ -290,7 +290,7 @@ narradora|E ela colocou a coroa nele. Era de crochê. Rosa. Com *pompom*.|1.8
 narradora|As fotos voltaram. Os nomes voltaram. E os avós da janela… ganharam *visita*.|.6
 narradora|E o rei Davi fez só uma *lei*.
 davi|Todo mundo tem que ligar para a *avó*!|.6
-narradora|Na segunda-feira, ele foi para a escola. De coroa e de *bracelete*.|.6
+narradora|Na segunda-feira, ele foi para a escola. Com a coroa e com o *bracelete*.|.6
 professor|Davi, essa coroa fez a *matrícula*?
 murilo|Essa galinha é _ridícula_.|.8
 murilo|Faz uma para *mim*?|.9

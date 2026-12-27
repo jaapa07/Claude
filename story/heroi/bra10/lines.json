@@ -334,16 +334,15 @@
   },
   {
    "voice": "vo",
-   "text": "Quem aguenta que riam de uma galinha… aguenta ser rei.",
+   "text": "Quem não tem vergonha de uma galinha… já pode ser rei.",
    "key": {
     "rei": "yellow"
    },
    "must": [
-    "aguenta",
-    "galinha",
-    "aguenta"
+    "vergonha",
+    "galinha"
    ],
-   "say": "Quem aguenta que riam de uma galinha... aguenta ser rei.",
+   "say": "Quem não tem vergonha de uma galinha... já pode ser rei.",
    "pause": 1.0
   },
   {
@@ -438,7 +437,7 @@
   },
   {
    "voice": "narradora",
-   "text": "Na segunda-feira, ele foi para a escola. De coroa e de bracelete.",
+   "text": "Na segunda-feira, ele foi para a escola. Com a coroa e com o bracelete.",
    "key": {
     "bracelete": "yellow"
    },
@@ -446,7 +445,7 @@
     "segunda",
     "bracelete"
    ],
-   "say": "Na segunda-feira, ele foi para a escola. De coroa e de bracelete.",
+   "say": "Na segunda-feira, ele foi para a escola. Com a coroa e com o bracelete.",
    "pause": 0.6
   },
   {
