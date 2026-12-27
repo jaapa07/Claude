@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "asr_lang": "pt",
+ "whisper": "small",
+ "lead": 2.5,
+ "lines": [
+  {
+   "v": "t",
+   "text": "Duas torres. Dez heróis. Nível cem. Eles acharam que tinham chegado no topo do mundo. Mas o topo do mundo era a cabeça de alguém. E esse alguém acordou.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "O chão levantou. E não parou mais de levantar.",
+   "pause": 0.6
+  },
+  {
+   "v": "raio",
+   "text": "A gente tá na cabeça dele?",
+   "pause": 0.4
+  },
+  {
+   "v": "g",
+   "text": "Quem está pisando em mim?",
+   "pause": 0.6
+  },
+  {
+   "v": "s",
+   "text": "Gigante. Nível desconhecido.",
+   "pause": 0.6
+  },
+  {
+   "v": "brasa",
+   "text": "Eu sou nível cem. Eu dou conta!",
+   "pause": 0.9
+  },
+  {
+   "v": "n",
+   "text": "Aí, o Gigante espirrou.",
+   "pause": 1.6
+  },
+  {
+   "v": "n",
+   "text": "Eles caíram no ombro dele. E não estavam sozinhos.",
+   "pause": 0.6
+  },
+  {
+   "v": "s",
+   "text": "Pulga gigante. Nível cento e vinte.",
+   "pause": 0.7
+  },
+  {
+   "v": "fogo",
+   "text": "Isso é uma pulga?",
+   "pause": 0.5
+  },
+  {
+   "v": "n",
+   "text": "Nenhum golpe funcionou. Cem era o limite.",
+   "pause": 1.4
+  },
+  {
+   "v": "brasa",
+   "text": "Então a gente quebra o limite!",
+   "pause": 4.0
+  },
+  {
+   "v": "s",
+   "text": "Limite quebrado. Nível cento e cinquenta.",
+   "pause": 3.3
+  },
+  {
+   "v": "n",
+   "text": "Eles nem comemoraram. Uma mão do tamanho de um castelo desceu do céu.",
+   "pause": 0.8
+  },
+  {
+   "v": "g",
+   "text": "Comida.",
+   "pause": 0.5
+  },
+  {
+   "v": "raio",
+   "text": "Ele falou comida?",
+   "pause": 1.6
+  }
+ ]
+}
