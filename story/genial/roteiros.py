@@ -117,7 +117,7 @@ valtinho|Peidão! Peidão! *Peidão*!
 narradora|E, dentro de um carro muito comprido, um homem de gravata sorriu. Com dente de _ouro_.
 cifrao|Esse menino não é um menino. É um _cofre_.|.6'''
 E[5]='''
-narradora|Em um dia, o Beto ficou *famoso*. Teve entrevista, camiseta e boneco que apita.
+narradora|Em um dia só, o Beto já era *famoso*. Teve entrevista, camiseta e boneco que apita.
 valtinho|Eu sempre acreditei nele! Eu sou o melhor *amigo*!
 duda|Você trocou o feijão dele por _pimenta_!
 valtinho|Era só um *tempero*.
@@ -132,10 +132,10 @@ beto|Você está com inveja. Todo mundo me *adora* agora.
 narradora|A Duda não falou nada. E olha que ela fala até _dormindo_.|.7
 narradora|E o Beto… _assinou_.
 narradora|Ganhou terno. Ganhou motorista. E ganhou um assessor só para pedir *desculpa* por ele.
-cifrao|Senhoras e senhores… Pum *Premium*! Em lata! Por apenas cem reais!
+cifrao|Senhoras e senhores, chegou o novo pum em lata! O nome dele é Pum *Premium*! Só cem reais!
 narradora|As pessoas compravam, abriam… e desmaiavam com *elegância*.
 cifrao|Tem sabor campo. Tem sabor praia. E tem sabor reunião de _família_.
-narradora|Só que uma lata por dia era pouco. O Doutor Cifrão queria um _milhão_.
+narradora|Só que vender uma latinha por dia era pouco. O Doutor Cifrão queria um _milhão_.
 cifrao|Beto, venha conhecer a sua nova *sala*.
 narradora|A sala não tinha janela. Tinha uma cadeira, um cano… e uma montanha de *feijão*.
 beto|E a minha *piscina*?

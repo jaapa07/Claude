@@ -40,7 +40,7 @@
  "lines": [
   {
    "voice": "narradora",
-   "text": "Em um dia, o Beto ficou famoso. Teve entrevista, camiseta e boneco que apita.",
+   "text": "Em um dia só, o Beto já era famoso. Teve entrevista, camiseta e boneco que apita.",
    "key": {
     "famoso": "yellow"
    },
@@ -48,7 +48,7 @@
     "entrevista",
     "camiseta"
    ],
-   "say": "Em um dia, o Beto ficou famoso. Teve entrevista, camiseta e boneco que apita."
+   "say": "Em um dia só, o Beto já era famoso. Teve entrevista, camiseta e boneco que apita."
   },
   {
    "voice": "valtinho",
@@ -221,7 +221,7 @@
   },
   {
    "voice": "cifrao",
-   "text": "Senhoras e senhores… Pum Premium! Em lata! Por apenas cem reais!",
+   "text": "Senhoras e senhores, chegou o novo pum em lata! O nome dele é Pum Premium! Só cem reais!",
    "key": {
     "Premium": "yellow"
    },
@@ -229,7 +229,7 @@
     "senhoras",
     "senhores"
    ],
-   "say": "Senhoras e senhores... Pum Premium! Em lata! Por apenas cem reais!"
+   "say": "Senhoras e senhores, chegou o novo pum em lata! O nome dele é Pum Premium! Só cem reais!"
   },
   {
    "voice": "narradora",
@@ -257,15 +257,15 @@
   },
   {
    "voice": "narradora",
-   "text": "Só que uma lata por dia era pouco. O Doutor Cifrão queria um milhão.",
+   "text": "Só que vender uma latinha por dia era pouco. O Doutor Cifrão queria um milhão.",
    "key": {
     "milhão": "red"
    },
    "must": [
-    "queria",
+    "latinha",
     "milhão"
    ],
-   "say": "Só que uma lata por dia era pouco. O Doutor Cifrão queria um milhão."
+   "say": "Só que vender uma latinha por dia era pouco. O Doutor Cifrão queria um milhão."
   },
   {
    "voice": "cifrao",
