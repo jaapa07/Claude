@@ -192,7 +192,7 @@
   },
   {
    "voice": "jorjao",
-   "text": "Me ensina? Você foi o melhor goleiro que eu já humilhei.",
+   "text": "Grilo, você me ensina? Você foi o melhor goleiro que eu já humilhei.",
    "key": {
     "humilhei": "red"
    },
@@ -200,7 +200,7 @@
     "goleiro",
     "humilhei"
    ],
-   "say": "Me ensina? Você foi o melhor goleiro que eu já humilhei."
+   "say": "Grilo, você me ensina? Você foi o melhor goleiro que eu já humilhei."
   },
   {
    "voice": "grilo",

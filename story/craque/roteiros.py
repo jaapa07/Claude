@@ -213,7 +213,7 @@ jorjao|Oi, Grilo. Eu vim devolver um *passe*.
 grilo|Jorjão! Você ainda é *atacante*?
 jorjao|Não. Eu descobri que eu sou bom em ocupar *espaço*.
 narradora|O Jorjão tinha virado goleiro. O destino também sabe fazer *piada*.
-jorjao|Me ensina? Você foi o melhor goleiro que eu já _humilhei_.
+jorjao|Grilo, você me ensina? Você foi o melhor goleiro que eu já _humilhei_.
 grilo|Esse foi o pedido de desculpa mais feio que eu já *ouvi*.|.6
 narradora|E todo mundo treinou junto. Até a *cabra*.
 manuela|Ela pode jogar. Eu li o *regulamento*!
