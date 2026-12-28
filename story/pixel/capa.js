@@ -1,0 +1,10 @@
+// capa.js: abertura de 3 s = tela de título. O quadro 0 já é a capa; o START é apertado aos 1,2 s
+import { LW, LH, g, R, D, T, clamp, eo, coracao, brilhos, boom, pessoa, batata, torradeira, fundo, chao, raios, liga, mostra } from './pixlib.js';
+const NOME = ['', 'APERTE START'], n = +new URLSearchParams(location.search).get('n') || 1; liga(document.getElementById('film').getContext('2d')); window.TOTAL = 3; window.CHUNKS = [];
+window.seek = t => { const h = t - 1.2, on = h > 0, pq = on ? Math.exp(-h * 5) : 0; g.setTransform(1, 0, 0, 1, 0, 0); if (on) raios(t * 1.2, '#13857f', '#2fe0c8', 108, 190); else { fundo(t + 3, t * 40, 'tarde'); R(g, 0, 236, LW, 66, '#2f7a48'); } chao(t * (on ? 0 : 60), [], 'tarde', 300);
+  D(g, 0, 0, LW, 150, '#1a1040', .5); torradeira(160, 302, 2.3, { t, furia: 1, talk: .5 + .5 * Math.sin(t * 10), flash: on && h < .2 ? '#fff' : undefined }); batata(196, 330, 2, { t, dir: -1, ex: 'susto' });
+  pessoa('bito', 70, 322 - (on ? 40 * Math.sin(clamp(h / .8) * 3.14) : 0), 5, { t, ex: 'bravo', capa: '#e2333f', placa: 1, aR: on ? 2.3 : 1.9, placaR: on ? .5 : .2, pulo: on && h < .8 ? 1 : 0 }); brilhos(g, t, 108, 100, 100, 12);
+  if (on) boom(g, 108, 190, h, 150, 34); const y = Math.round(2 * Math.sin(t * 5)); T('SÓ UMA', 108, 52 + y, 3.6, '#fff', { g: 2 }); T('VIDA', 96, 88 + y, 4.6, '#ff4668', { g: 2 }); coracao(g, 176, 92 + y, 1, on && h > .5 && (t * 6) % 1 < .4 ? 0 : 1, 4); T(`FASE ${n} · ${NOME[n]}`, 108, 138, 1, '#ffd23e');
+  if (!on ? (t * 2.6) % 1 < .7 : (t * 12) % 1 < .5) T('> START <', 108, 344, 2, on ? '#ffd23e' : '#fff'); if (on && h < .1) R(g, 0, 0, LW, LH, '#fff');
+  const f = clamp((t - 2.45) / .5); if (f) for (let j = 0; j < 16; j++) for (let i = 0; i < 9; i++) { const z = clamp((f - ((i * 5 + j * 3) % 9) / 18) / .5) * 24; if (z >= 1) R(g, i * 24 + 12 - z / 2, j * 24 + 12 - z / 2, z, z, '#0c0824'); } if (f > .6) T('', 0, 0); mostra(8 * pq * Math.sin(t * 61), 8 * pq * Math.cos(t * 53)); };
+await document.fonts.load('40px "Press Start 2P"'); await document.fonts.ready; window.seek(0); window.READY = true;

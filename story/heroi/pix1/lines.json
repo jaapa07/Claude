@@ -1,0 +1,396 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "bito": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "lila": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.75
+  },
+  "brilho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.9
+  },
+  "sistema": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.3
+  },
+  "torradeira": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "narradora",
+   "text": "Este menino só tem uma vida. E ele acabou de perder.",
+   "key": {
+    "vida": "red",
+    "perder": "red"
+   },
+   "must": [
+    "acabou",
+    "perder"
+   ],
+   "say": "Este menino só tem uma vida. E ele acabou de perder.",
+   "pause": 0.6
+  },
+  {
+   "voice": "narradora",
+   "text": "Vamos voltar dois minutos.",
+   "key": {
+    "minutos": "yellow"
+   },
+   "must": [
+    "voltar",
+    "minutos"
+   ],
+   "say": "Vamos voltar dois minutos.",
+   "pause": 0.5
+  },
+  {
+   "voice": "narradora",
+   "text": "O Bito era figurante de videogame. O trabalho dele era dizer uma frase.",
+   "key": {
+    "videogame": "yellow",
+    "frase": "yellow"
+   },
+   "must": [
+    "figurante",
+    "videogame"
+   ],
+   "say": "O Bito era figurante de videogame. O trabalho dele era dizer uma frase."
+  },
+  {
+   "voice": "bito",
+   "text": "Bem-vindo à vila!",
+   "key": {
+    "vila": "yellow"
+   },
+   "must": [
+    "vindo",
+    "vila"
+   ],
+   "say": "Bem-vindo à vila!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele já tinha dito isso nove mil vezes. Para a mesma batata.",
+   "key": {
+    "batata": "yellow"
+   },
+   "must": [
+    "mesma",
+    "batata"
+   ],
+   "say": "Ele já tinha dito isso nove mil vezes. Para a mesma batata.",
+   "pause": 0.5
+  },
+  {
+   "voice": "lila",
+   "text": "Bito, você nunca quis dizer outra coisa?",
+   "key": {
+    "coisa": "yellow"
+   },
+   "must": [
+    "outra",
+    "coisa"
+   ],
+   "say": "Bito, você nunca quis dizer outra coisa?"
+  },
+  {
+   "voice": "bito",
+   "text": "Eu quero. Mas eu só tenho esse botão.",
+   "key": {
+    "botão": "yellow"
+   },
+   "must": [
+    "tenho",
+    "botão"
+   ],
+   "say": "Eu quero. Mas eu só tenho esse botão.",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Aí, chegou o herói. Espada de ouro, capa vermelha e cem vidas.",
+   "key": {
+    "vidas": "yellow"
+   },
+   "must": [
+    "espada",
+    "vermelha"
+   ],
+   "say": "Aí, chegou o herói. Espada de ouro, capa vermelha e cem vidas."
+  },
+  {
+   "voice": "brilho",
+   "text": "Saiam da frente, figurantes! Eu vou salvar o mundo!",
+   "key": {
+    "mundo": "yellow"
+   },
+   "must": [
+    "figurantes",
+    "salvar"
+   ],
+   "say": "Saiam da frente, figurantes! Eu vou salvar o mundo!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele deu três passos. E caiu no primeiro buraco.",
+   "key": {
+    "buraco": "red"
+   },
+   "must": [
+    "primeiro",
+    "buraco"
+   ],
+   "say": "Ele deu três passos. E caiu no primeiro buraco.",
+   "pause": 1.0
+  },
+  {
+   "voice": "narradora",
+   "text": "Cem vezes.",
+   "key": {
+    "vezes": "red"
+   },
+   "must": [
+    "vezes"
+   ],
+   "say": "Cem vezes.",
+   "pause": 2.2
+  },
+  {
+   "voice": "narradora",
+   "text": "O céu ficou vermelho. E apareceu um aviso.",
+   "key": {
+    "vermelho": "red"
+   },
+   "must": [
+    "vermelho",
+    "apareceu"
+   ],
+   "say": "O céu ficou vermelho. E apareceu um aviso."
+  },
+  {
+   "voice": "sistema",
+   "text": "O herói acabou. Se ninguém jogar, este mundo será desligado.",
+   "key": {
+    "desligado": "red"
+   },
+   "must": [
+    "ninguém",
+    "desligado"
+   ],
+   "say": "O herói acabou. Se ninguém jogar, este mundo será desligado.",
+   "pause": 0.6
+  },
+  {
+   "voice": "lila",
+   "text": "Alguém precisa apertar o botão!",
+   "key": {
+    "botão": "yellow"
+   },
+   "must": [
+    "precisa",
+    "apertar"
+   ],
+   "say": "Alguém precisa apertar o botão!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ninguém se mexeu. O herói tinha cem vidas. Figurante só tem uma.",
+   "key": {
+    "uma": "red"
+   },
+   "must": [
+    "ninguém",
+    "figurante"
+   ],
+   "say": "Ninguém se mexeu. O herói tinha cem vidas. Figurante só tem uma.",
+   "pause": 0.6
+  },
+  {
+   "voice": "bito",
+   "text": "Bem-vindo... à minha vez.",
+   "key": {
+    "vez": "yellow"
+   },
+   "must": [
+    "vindo",
+    "minha"
+   ],
+   "say": "Bem-vindo... à minha vez.",
+   "pause": 2.2
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele correu. Pulou o primeiro buraco. E pisou em uma batata.",
+   "key": {
+    "batata": "yellow"
+   },
+   "must": [
+    "primeiro",
+    "batata"
+   ],
+   "say": "Ele correu. Pulou o primeiro buraco. E pisou em uma batata.",
+   "pause": 0.4
+  },
+  {
+   "voice": "bito",
+   "text": "Desculpa! Foi sem querer!",
+   "key": {
+    "querer": "yellow"
+   },
+   "must": [
+    "desculpa",
+    "querer"
+   ],
+   "say": "Desculpa! Foi sem querer!"
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele derrotou vinte batatas. E pediu desculpa para todas.",
+   "key": {
+    "todas": "yellow"
+   },
+   "must": [
+    "derrotou",
+    "desculpa"
+   ],
+   "say": "Ele derrotou vinte batatas. E pediu desculpa para todas."
+  },
+  {
+   "voice": "narradora",
+   "text": "Até que o chão tremeu. Era o chefão da primeira fase.",
+   "key": {
+    "fase": "red"
+   },
+   "must": [
+    "chefão",
+    "primeira"
+   ],
+   "say": "Até que o chão tremeu. Era o chefão da primeira fase.",
+   "pause": 0.9
+  },
+  {
+   "voice": "torradeira",
+   "text": "Um figurante? Eu como heróis no café da manhã!",
+   "key": {
+    "manhã": "red"
+   },
+   "must": [
+    "figurante",
+    "heróis"
+   ],
+   "say": "Um figurante? Eu como heróis no café da manhã!"
+  },
+  {
+   "voice": "bito",
+   "text": "Então, hoje, a senhora vai ficar com fome!",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "senhora",
+    "ficar"
+   ],
+   "say": "Então, hoje, a senhora vai ficar com fome!",
+   "pause": 0.4
+  },
+  {
+   "voice": "narradora",
+   "text": "Ele pulou por cima do fogo. Faltava só mais um pulo. E o pé dele escorregou.",
+   "key": {
+    "escorregou": "red"
+   },
+   "must": [
+    "faltava",
+    "escorregou"
+   ],
+   "say": "Ele pulou por cima do fogo. Faltava só mais um pulo. E o pé dele escorregou.",
+   "pause": 1.8
+  },
+  {
+   "voice": "sistema",
+   "text": "Fim de jogo. Para continuar, pague com uma lembrança.",
+   "key": {
+    "lembrança": "yellow"
+   },
+   "must": [
+    "continuar",
+    "lembrança"
+   ],
+   "say": "Fim de jogo. Para continuar, pague com uma lembrança.",
+   "pause": 0.4
+  },
+  {
+   "voice": "bito",
+   "text": "Pode ser qualquer uma! Eu preciso voltar!",
+   "key": {
+    "voltar": "yellow"
+   },
+   "must": [
+    "qualquer",
+    "preciso"
+   ],
+   "say": "Pode ser qualquer uma! Eu preciso voltar!",
+   "pause": 1.2
+  },
+  {
+   "voice": "narradora",
+   "text": "E ele voltou. Venceu a torradeira. E a irmã dele veio correndo.",
+   "key": {
+    "correndo": "yellow"
+   },
+   "must": [
+    "torradeira",
+    "correndo"
+   ],
+   "say": "E ele voltou. Venceu a torradeira. E a irmã dele veio correndo."
+  },
+  {
+   "voice": "lila",
+   "text": "Bito! Você conseguiu!",
+   "key": {
+    "conseguiu": "yellow"
+   },
+   "must": [
+    "você",
+    "conseguiu"
+   ],
+   "say": "Bito! Você conseguiu!",
+   "pause": 0.5
+  },
+  {
+   "voice": "bito",
+   "text": "Obrigado, moça. A gente se conhece?",
+   "key": {
+    "conhece": "red"
+   },
+   "must": [
+    "obrigado",
+    "conhece"
+   ],
+   "say": "Obrigado, moça. A gente se conhece?",
+   "pause": 1.6
+  }
+ ]
+}
