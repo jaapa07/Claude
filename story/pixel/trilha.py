@@ -11,4 +11,4 @@ for n in M:
     json.dump([{'at':ck(p.split()[0]),'mood':p.split()[1]} for p in M[n].split('|')],open(f'pix{n}/music.json','w'),ensure_ascii=False)
     fx=[{'at':0,'type':'file:fx/music.wav','vol':.5}]
     for p in X[n].split('|'): a,t,v=p.split(); assert t in FX,p; fx.append({'at':ck(a),'type':f'file:fx/{t}.wav','vol':float(v)*.7})
-    json.dump({'mixkit':False,'roomtone':False,'music':'off','bed':[],'sfx':fx},open(f'pix{n}/sfx.json','w'),ensure_ascii=False)
+    json.dump({'mixkit':False,'roomtone':False,'music':'off','bed':[{'at':0,'level':0}],'sfx':fx},open(f'pix{n}/sfx.json','w'),ensure_ascii=False)

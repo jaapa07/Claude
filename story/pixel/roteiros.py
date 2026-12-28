@@ -9,7 +9,7 @@ E={}
 E[1]='''
 narradora|Este menino só tem uma _vida_. E ele acabou de _perder_.|.6
 narradora|Vamos voltar dois *minutos*.|.5
-narradora|O Bito era figurante de *videogame*. O trabalho dele era dizer uma *frase*.
+narradora|O Bito era figurante de *videogame*. O trabalho dele era dizer uma *frase*.||O Bíto era figurante de videogame. O trabalho dele era dizer uma frase.
 bito|Bem-vindo à *vila*!
 narradora|Ele já tinha dito isso nove mil vezes. Para a mesma *batata*.|.5
 lila|Bito, você nunca quis dizer outra *coisa*?
