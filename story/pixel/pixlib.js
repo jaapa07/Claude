@@ -41,6 +41,11 @@ const GENTE = {
   brilho: { pele: '#f0b080', ps: '#c8824e', cab: '#ffe25a', cs: '#d8a01e', roupa: '#ffcf3a', rs: '#c98a16', calca: '#c98a16', pe: '#8a5a1a' },
   ferreiro: { pele: '#8a5434', ps: '#6a3c24', cab: '#30243a', cs: '#1e1628', roupa: '#8a4a2a', rs: '#66331c', calca: '#4a4a5e', pe: '#2a2436' },
   velha: { pele: '#e8b088', ps: '#c08860', cab: '#e6e2f0', cs: '#b0a8c4', roupa: '#9a4ad0', rs: '#6e2fa0', calca: '#9a4ad0', pe: '#30243a' },
+  grilo: { pele: '#c8814e', ps: '#a35f38', cab: '#3a2420', cs: '#241412', roupa: '#ff6a90', rs: '#d0406a', calca: '#2f9a4a', pe: '#1a1030', num: '12' },
+  giga: { pele: '#e0a070', ps: '#b87848', cab: '#5a3a2a', cs: '#40261a', roupa: '#6a3ad0', rs: '#4a2498', calca: '#1e1638', pe: '#ffd23e', num: '4' },
+  giga2: { pele: '#7a4a2e', ps: '#5a3420', cab: '#1e1420', cs: '#120c16', roupa: '#6a3ad0', rs: '#4a2498', calca: '#1e1638', pe: '#ffd23e', num: '5' },
+  giga3: { pele: '#f0b890', ps: '#c88a60', cab: '#e8a03a', cs: '#c07a1e', roupa: '#6a3ad0', rs: '#4a2498', calca: '#1e1638', pe: '#ffd23e', num: '3' },
+  bruta: { pele: '#c08858', ps: '#96643c', cab: '#2a1a1a', cs: '#180e10', roupa: '#ffb03a', rs: '#d07a1a', calca: '#1e1638', pe: '#1a1030', num: '1' },
   guarda: { pele: '#b8784a', ps: '#925a34', cab: '#8a94a8', cs: '#646e84', roupa: '#5a6ad8', rs: '#3f4cb0', calca: '#3a3f7a', pe: '#30243a' },
 };
 export const olho = (c, x, y, s, ex, d) => { const w = 2.1 * s, h = 4 * s; if (ex === 'blink' || ex === 'feliz') { if (ex === 'feliz') { R(c, x - 1.4 * s, y, 2.8 * s, .9 * s, OUT); R(c, x - 1.9 * s, y + .6 * s, .9 * s, .9 * s, OUT); R(c, x + 1 * s, y + .6 * s, .9 * s, .9 * s, OUT); } else R(c, x - 1.4 * s, y + .5 * s, 2.8 * s, .8 * s, OUT); return; }
@@ -52,7 +57,7 @@ export const pessoa = (who, x, y, s, o = {}) => { const G = GENTE[who], t = o.t 
   cont(c => { const u = v => v * s, H = -bob;
     if (o.vento) { const V = o.vento, a = Math.sin(t * 13) * 1.6, b = Math.sin(t * 13 - 1.4) * 2.2; P(c, [[u(-4), u(-12.5) + H], [u(3), u(-12.5) + H], [u(-2), u(-2.5)], [u(-10 * V), u(-1 + b)], [u(-17 * V), u(-3 + b)], [u(-11 * V), u(-7 + a)]], o.capa || '#e2333f'); P(c, [[u(-3), u(-8) + H], [u(-2), u(-2.5)], [u(-10 * V), u(-1 + b)], [u(-17 * V), u(-3 + b)]], '#a81c30'); } else if (o.capa || who === 'brilho') { const w = Math.sin(t * 9) * 1.2; P(c, [[u(-4), u(-12) + H], [u(4), u(-12) + H], [u(7 + w), u(-1.5)], [u(-8 + w), u(-1.5)]], who === 'brilho' ? '#e2333f' : (o.capa || '#e2333f')); P(c, [[u(1), u(-12) + H], [u(4), u(-12) + H], [u(7 + w), u(-1.5)], [u(3 + w), u(-1.5)]], '#a81c30'); }
     // pernas
-    const lg = o.pulo ? [[-3, -3], [2, -1]] : [[-3 + an * 2, -Math.max(0, an) * 2], [2 - an * 2, -Math.max(0, -an) * 2]];
+    const lg = o.pernas ? o.pernas : o.pulo ? [[-3, -3], [2, -1]] : [[-3 + an * 2, -Math.max(0, an) * 2], [2 - an * 2, -Math.max(0, -an) * 2]];
     for (const [i, [lx, ly]] of lg.entries()) { R(c, u(lx - 1), u(-5 + ly * .5), u(3), u(4), who === 'lila' || who === 'velha' ? G.pele : G.calca); R(c, u(lx - 1.2), u(-1.8 + ly), u(4), u(1.8), G.pe); }
     // braço de trás
     const arm = (sd, a) => { const X = sd * 4.6, Y = -11, hx = X + Math.sin(a) * 6 * sd, hy = Y + Math.cos(a) * 6; L(c, u(X), u(Y) + H, u(hx), u(hy) + H, u(2.6), sd > 0 ? G.rs : G.roupa); R(c, u(hx - 1.4), u(hy - 1) + H, u(2.8), u(2.8), G.pele); return [hx, hy]; };
@@ -64,6 +69,7 @@ export const pessoa = (who, x, y, s, o = {}) => { const G = GENTE[who], t = o.t 
       if (who === 'bito') { E(c, 0, u(-8.6) + H, u(2.2), u(2.2), '#fff'); E(c, 0, u(-8.6) + H, u(1.5), u(1.5), '#e2333f'); R(c, u(-1), u(-9.6) + H, u(.8), u(.8), '#ff9aa8'); }
       if (who === 'brilho') { R(c, u(-3), u(-11) + H, u(2), u(5), '#fff2a8'); R(c, u(-5), u(-6) + H, u(10), u(1.4), '#8a5a1a'); R(c, u(-1), u(-6.2) + H, u(2), u(1.8), '#fff'); }
       if (who === 'ferreiro') { R(c, u(-3), u(-11) + H, u(6), u(7), '#c9b08a'); } if (who === 'guarda') { R(c, u(-1), u(-12) + H, u(2), u(8), '#ffd23e'); } }
+    if (G.num) { const F = { 0: '757', 1: '262', 2: '6c3', 3: '717', 4: '571', 5: '747' }, dg = { 1: ['010', '110', '010', '010', '111'], 2: ['110', '001', '010', '100', '111'], 3: ['110', '001', '010', '001', '110'], 4: ['101', '101', '111', '001', '001'], 5: ['111', '100', '110', '001', '110'] }, k = Math.max(1, .8 * s), n = G.num.length, x0 = -(n * 4 - 1) * k / 2; [...G.num].forEach((d, i) => dg[d].forEach((l, j) => [...l].forEach((b, m) => b === '1' && R(c, x0 + (i * 4 + m) * k, u(-11.2) + H + j * k, k, k, '#fff')))); }
     arm(-1, aL); if (!o.placa) { const [hx, hy] = arm(1, aR); if (o.espada) { c.save(); c.translate(r(u(hx)), r(u(hy) + H)); R(c, u(-2.5), u(-2), u(5), u(1.4), '#c98a16'); R(c, u(-1), u(-15), u(2), u(13), '#e8f4ff'); R(c, u(.2), u(-15), u(.8), u(13), '#9ab8d8'); c.restore(); } }
     // cabeça
     const hy = -19.5; const ey = u(hy + .8) + H; if (who === 'lila') for (const sd of [-1, 1]) { E(c, u(sd * 8.6), u(hy - 3.5) + H, u(4), u(4), G.cab); E(c, u(sd * 8.6 + .8), u(hy - 2.4) + H, u(3), u(2.6), G.cs); R(c, u(sd * 6.4 - .7), u(hy - 4) + H, u(1.6), u(2.2), '#e8357a'); }
@@ -76,6 +82,10 @@ export const pessoa = (who, x, y, s, o = {}) => { const G = GENTE[who], t = o.t 
     if (who === 'brilho') { P(c, [[u(-9), u(hy - 3) + H], [u(-8), u(hy - 8) + H], [u(-3), u(hy - 10) + H], [u(4), u(hy - 9.4) + H], [u(9), u(hy - 12.5) + H], [u(12), u(hy - 9) + H], [u(9), u(hy - 5) + H], [u(3), u(hy - 3.6) + H]], G.cab); P(c, [[u(1), u(hy - 5.4) + H], [u(8), u(hy - 7) + H], [u(12), u(hy - 9) + H], [u(9), u(hy - 5) + H], [u(3), u(hy - 3.6) + H]], G.cs); E(c, 0, u(hy + 6.6) + H, u(4.6), u(3), G.pele); R(c, u(-.5), u(hy + 7.6) + H, u(1), u(1), G.ps); }
     if (who === 'ferreiro') { E(c, 0, u(hy + 3.6) + H, u(7.6), u(5.4), G.cab, -.1, 1); } if (who === 'velha') { E(c, 0, u(hy - 9) + H, u(3.6), u(3), G.cab); }
     if (who === 'guarda') { E(c, 0, u(hy - 1) + H, u(9.4), u(8.2), G.cab, -1, -.2); R(c, u(-9.6), u(hy - 3.2) + H, u(19.2), u(1.6), G.cs); R(c, u(-.8), u(hy - 12) + H, u(1.6), u(4), '#e2333f'); }
+    if (who === 'grilo') { const q = Math.sin(t * 11) * .7; for (const sd of [-1, 1]) { L(c, u(sd * 3), u(hy - 7) + H, u(sd * 5.5 + q), u(hy - 13) + H, Math.max(1, .9 * s), G.cs); E(c, u(sd * 5.5 + q), u(hy - 13.6) + H, u(1.9), u(1.9), '#5ad04a'); } P(c, [[u(-8), u(hy - 5) + H], [u(-7), u(hy - 9.6) + H], [u(-3), u(hy - 7.4) + H], [u(0), u(hy - 11) + H], [u(3), u(hy - 7.4) + H], [u(7), u(hy - 9.6) + H], [u(8), u(hy - 5) + H]], G.cab); }
+    if (o.costas) { E(c, 0, u(hy) + H, u(8.6), u(7.2), G.cab, -1, .72); E(c, u(3), u(hy) + H, u(5.4), u(6.6), G.cs, -.6, .66); }
+    if (who === 'grilo') { R(c, u(-8.8), u(hy - 3.8) + H, u(17.6), u(1.9), '#38c95a'); if (o.costas) { L(c, u(1), u(hy - 2.8) + H, u(5 + Math.sin(t * 9)), u(hy + 3) + H, Math.max(1, 1.5 * s), '#38c95a'); } }
+    if (who === 'bruta') { R(c, u(-6), u(hy - 3.2) + H, u(12), u(1.7), G.cs); } if (o.costas) return;
     // rosto
     const lk = (o.olha || 0) * .9; for (const sd of [-1, 1]) { olho(c, u(sd * 3.3 + lk), ey, s, exo, sd); if (ex === 'bravo') P(c, [[u(sd * 5.6 + lk), ey - u(4.2)], [u(sd * 5.6 + lk), ey - u(3)], [u(sd * 1.2 + lk), ey - u(1.7)], [u(sd * 1.2 + lk), ey - u(2.9)]], G.cs); if (ex === 'triste' || ex === 'susto') P(c, [[u(sd * 5.8 + lk), ey - u(2.6)], [u(sd * 5.8 + lk), ey - u(1.6)], [u(sd * 1.6 + lk), ey - u(3.4)], [u(sd * 1.6 + lk), ey - u(4.4)]], G.cs); if (who === 'velha') { R(c, u(sd * 3.3 - 2.4), ey - u(2.4), u(4.8), Math.max(1, u(.5)), '#ffd23e'); } }
     if (s >= 2) for (const sd of [-1, 1]) R(c, u(sd * 5.7 - 1.1), u(hy + 3.4) + H, u(2.2), u(1), '#f08a78');
