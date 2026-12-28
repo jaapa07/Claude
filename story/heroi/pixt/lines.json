@@ -1,0 +1,68 @@
+{
+ "engine": "chatterbox",
+ "voice": "narradora",
+ "speed": 1.1,
+ "lang": "pt-br",
+ "align": "estimate",
+ "ov_seed": 7,
+ "cb_voices": {
+  "narradora": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5
+  },
+  "bito": {
+   "ref": "ref/voz2.wav",
+   "pitch": 1.25,
+   "ex": 0.75
+  },
+  "lila": {
+   "ref": null,
+   "pitch": 1.18,
+   "ex": 0.75
+  },
+  "brilho": {
+   "ref": "ref/voz1.wav",
+   "pitch": 1.0,
+   "ex": 0.9
+  },
+  "sistema": {
+   "ref": null,
+   "pitch": 0.76,
+   "ex": 0.3
+  },
+  "torradeira": {
+   "ref": "ref/voz2.wav",
+   "pitch": 0.6,
+   "ex": 0.85
+  }
+ },
+ "lines": [
+  {
+   "voice": "torradeira",
+   "text": "Um figurante? Eu como heróis no café da manhã!",
+   "key": {
+    "manhã": "red"
+   },
+   "must": [
+    "figurante",
+    "heróis"
+   ],
+   "say": "Um figurante? Eu como heróis no café da manhã!",
+   "pause": 0.12
+  },
+  {
+   "voice": "bito",
+   "text": "Então, hoje, a senhora vai ficar com fome!",
+   "key": {
+    "fome": "yellow"
+   },
+   "must": [
+    "senhora",
+    "ficar"
+   ],
+   "say": "Então, hoje, a senhora vai ficar com fome!",
+   "pause": 0.1
+  }
+ ]
+}

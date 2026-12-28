@@ -55,7 +55,7 @@ out=np.zeros(N); pts=sorted((when(c["at"]),c["mood"]) for c in cues)+[(TOTAL,"")
 for (a,m),(b,_) in zip(pts,pts[1:]):
     if m!='silence' and b>a: nota(out,a,trecho(m,a,b))
 d=np.ones(N)
-for l in T["lines"]: d[int(max(0,l["start"]-.1)*SR):int(min(TOTAL,l["end"]+.12)*SR)]=.42
+for l in T["lines"]: d[int(max(0,l["start"]-.1)*SR):int(min(TOTAL,l["end"]+.12)*SR)]=float(os.environ.get('DUCK','.42'))
 w=int(.12*SR); c=np.cumsum(np.concatenate([np.full(w//2,d[0]),d,np.full(w-w//2,d[-1])])); out*=(c[w:]-c[:-w])[:N]/w
 def grava(nm,x,pk=.8):
     x=x/max(1e-6,np.abs(x).max())*pk; os.makedirs(part+"/fx",exist_ok=True)
