@@ -86,6 +86,7 @@ function renderSetup() {
     </div>
     <div class="row" style="margin-top:10px"><button class="${st.zero ? 'alt' : ''}" data-act="careerPick">Escolher qualquer clube</button><button class="${st.zero ? '' : 'alt'}" data-act="career0">Carreira do zero (técnico desconhecido)</button></div>
     <div class="row" style="margin-top:10px"><span style="color:#cfe9d6">Estilo:</span><button class="${st.easy ? 'alt' : ''}" data-act="setEasy" data-on="0">Completo (você cuida de tudo)</button><button class="${st.easy ? '' : 'alt'}" data-act="setEasy" data-on="1">Tranquilo (assistentes cuidam do dia a dia)</button></div>
+    <div class="row" style="margin-top:10px"><span style="color:#cfe9d6">Nomes:</span><label class="btnlike alt">Importar pacote de nomes<input type="file" accept=".json,application/json,text/plain" data-chg="packFile" hidden></label>${savedPack() ? `<span class="small" style="color:#9fc7ab">pacote "${esc(savedPack().nome || 'pacote')}" aplicado</span>` : ''}</div>
     ${st.zero ? `<p style="color:#cfe9d6">Você é um técnico desconhecido (★). Só clubes pequenos responderam. Escolha uma proposta e construa seu nome até os gigantes da Europa ligarem.</p>` : ''}
     <div class="clubpick">${(st.zero ? st.zero.map(id => S.clubs[id]) : clubs).map(c => `<button data-act="pickClub" data-id="${c.id}" class="${st.club === c.id ? 'on' : ''}">${crestSVG(c, 30)}<span><b>${esc(c.name)}</b><br><span class="stars">${stars(c.rep)}</span> <span class="small" style="color:#9fc7ab">${esc(c.city)}${st.zero ? ' · ' + esc(S.countries[c.country].name) + ' · ' + esc(S.comps[c.leagueId].name) : ''}</span></span></button>`).join('')}</div>
     <div class="row" style="margin-top:14px;justify-content:space-between"><button class="alt" data-act="title">Voltar</button>
@@ -387,22 +388,49 @@ V.system = () => `<div class="grid"><section class="card"><h2>1. Salvar no naveg
    <h3 style="margin-top:12px">Importar</h3>${importBox(false)}
    <p class="small mute">5. <b>Backup de emergência:</b> o último código gerado também fica guardado neste aparelho e aparece no botão acima.</p></section>
   ${editorCard()}
-  <section class="card"><h2>Sobre</h2><p class="small">Prancheta é um jogo original. Todos os clubes, competições e jogadores são fictícios, gerados por procedimento; nomes, escudos e uniformes só lembram cores e cidades reais.</p><button class="warn" data-act="title">Voltar ao menu inicial</button></section></div>`;
+  <section class="card"><h2>Sobre</h2><p class="small">Prancheta é um jogo original. Todos os clubes, competições e jogadores são fictícios, gerados por procedimento; nomes, escudos e uniformes só lembram cores e cidades reais. Nomes trocados no Editor ou por pacote ficam só no seu aparelho.</p><button class="warn" data-act="title">Voltar ao menu inicial</button></section></div>`;
 
 // ---------- Editor de clubes ----------
 function editorCard() {
   const E = UI.ed = UI.ed || { co: UC().country, id: UC().id };
   const c = S.clubs[E.id] || UC();
   const clubs = Object.values(S.clubs).filter(x => x.country === E.co).sort((a, b) => a.name.localeCompare(b.name));
-  return `<section class="card"><h2>Editor de clubes</h2><p class="small mute">Renomeie qualquer clube e troque cores e uniforme do seu jeito.</p>
+  const co = S.countries[E.co]; const pk = savedPack();
+  return `<section class="card"><h2>Editor de nomes</h2><p class="small mute">Renomeie clubes, ligas e jogadores do seu jeito, como num "patch". As mudanças ficam <b>só no seu save e neste aparelho</b>.</p>
    <div class="row"><select data-chg="edCo">${Object.values(S.countries).map(co => `<option value="${co.id}" ${co.id === E.co ? 'selected' : ''}>${esc(co.name)}</option>`).join('')}</select>
    <select data-chg="edClub">${clubs.map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>
    <div class="row" style="margin-top:10px;align-items:center">${crestSVG(c, 48)}<div style="flex:1;display:grid;gap:6px">
-    <label class="small">Nome <input id="edName" value="${esc(c.name)}" maxlength="40" style="width:100%"></label>
+    <div class="row"><label class="small" style="flex:2">Nome <input id="edName" value="${esc(c.name)}" maxlength="40" style="width:100%"></label>
+    <label class="small" style="flex:1">Cidade <input id="edCity" value="${esc(c.city)}" maxlength="30" style="width:100%"></label></div>
     <div class="row"><label class="small">Sigla <input id="edShort" value="${esc(c.short)}" maxlength="3" size="4"></label>
     <label class="small">Cor 1 <input type="color" id="edC1" value="${c.c1}"></label><label class="small">Cor 2 <input type="color" id="edC2" value="${c.c2}"></label>
     <label class="small">Uniforme <select id="edPat">${PATTERNS.map(p => `<option ${p === c.pattern ? 'selected' : ''}>${p}</option>`).join('')}</select></label></div></div></div>
-   <button class="pri" data-act="edSave" style="margin-top:8px">Salvar clube</button></section>`;
+   <div class="row" style="margin-top:8px"><button class="pri" data-act="edSave">Salvar clube</button><button data-act="edSquad">✏️ Editar elenco (${c.squad.filter(id => S.players[id] && !S.players[id].youth && S.players[id].clubId === c.id).length})</button><button data-act="edLeagues">Nomes das ligas de ${esc(co.name)}</button></div>
+   <h3 style="margin-top:14px">Pacote de nomes (arquivo)</h3>
+   <p class="small mute">Baixe o modelo, troque os nomes num editor de texto (ou peça para alguém montar) e importe de volta. Cada jogador é uma linha: <code>POS; Nome; idade; força</code>.</p>
+   <div class="row"><button data-act="packDl" data-co="${E.co}">Baixar modelo · ${esc(co.name)}</button><button data-act="packDl" data-co="">Baixar modelo · mundo todo</button>
+    <label class="btnlike">Importar pacote<input type="file" accept=".json,application/json,text/plain" data-chg="packFile" hidden></label></div>
+   ${pk ? `<p class="small" style="margin-top:8px">Pacote guardado neste aparelho: <b>${esc(pk.nome || 'pacote')}</b> (${pk.clubes.length} clubes). Ele é aplicado sozinho em cada <b>Novo jogo</b>. <button class="sm" data-act="packApply">Aplicar de novo neste save</button> <button class="sm warn" data-act="packDrop">Esquecer pacote</button></p>` : ''}</section>`;
+}
+function squadEditModal(cid) {
+  const c = S.clubs[cid];
+  openModal(`<h2>Elenco · ${esc(c.name)}</h2><p class="small mute">Uma linha por jogador: <code>POS; Nome; idade; força</code>. Posições: GOL, ZAG, LAT, VOL, MEI, PON, ATA. Pode colar uma lista nova: cada linha substitui um jogador da mesma posição, e linhas a mais viram jogadores novos. Ninguém é removido.</p>
+   <textarea id="sqtxt" rows="16" style="width:100%;font-family:monospace;font-size:13px">${esc(squadText(c))}</textarea>
+   <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="alt" data-act="close">Cancelar</button><button class="pri" data-act="edSquadSave" data-id="${c.id}">Salvar elenco</button></div>`);
+}
+function leaguesEditModal(coId) {
+  const co = S.countries[coId];
+  openModal(`<h2>Ligas · ${esc(co.name)}</h2>${co.leagues.map((l, i) => `<label class="small" style="display:block;margin:6px 0">Divisão ${i + 1} <input data-lg="${l}" value="${esc(S.comps[l].name)}" maxlength="40" style="width:100%"></label>`).join('')}
+   <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="alt" data-act="close">Cancelar</button><button class="pri" data-act="edLeaguesSave">Salvar</button></div>`);
+}
+function playerEditModal(id) {
+  const p = S.players[id];
+  openModal(`<h2>Editar jogador</h2><div style="display:grid;gap:8px">
+   <label class="small">Nome <input id="peN" value="${esc(p.n)}" maxlength="32" style="width:100%"></label>
+   <div class="row"><label class="small">Posição <select id="peP">${POS_LIST.map(x => `<option value="${x}" ${x === p.pos ? 'selected' : ''}>${x} · ${POS_NAME[x]}</option>`).join('')}</select></label>
+   <label class="small">Idade <input id="peA" type="number" min="15" max="45" value="${p.age}" style="width:70px"></label>
+   <label class="small">Força <input id="peF" type="number" min="20" max="99" value="${ovr(p)}" style="width:70px"></label></div></div>
+   <div class="row" style="margin-top:10px;justify-content:flex-end"><button class="alt" data-act="player" data-id="${p.id}">Cancelar</button><button class="pri" data-act="pEditSave" data-id="${p.id}">Salvar</button></div>`);
 }
 
 // ---------- Ficha do jogador ----------
@@ -428,7 +456,7 @@ function playerModal(id) {
   openModal(`<div class="row" style="align-items:flex-start;gap:14px"><canvas class="portrait" data-portrait="${p.id}"></canvas><div style="flex:1"><h2 style="margin:0">${esc(p.n)} ${posTag(p)}</h2>
    <div class="small mute">${p.age} anos · ${esc(POS_NAME[p.pos])}${p.alt ? ' / ' + POS_NAME[p.alt[0]] : ''} · ${c ? clubLink(c, 16) : 'sem clube'} ${pTags(p)}</div>
    <div class="row" style="margin-top:6px">${ovrBadge(p, true)}${!kn && ovrRange(p) ? '<span class="small mute" style="max-width:170px">Estimativa dos olheiros. Mande observar para ver a força exata.</span>' : ''}<span class="chip">Potencial <span class="stars">${potTxt(p)}</span></span><span class="chip">Valor ${money(valueOf(p))}</span><span class="chip">${esc(PERSONAS[p.pers][0])}</span></div></div>
-   <button class="sm" data-act="close" aria-label="Fechar">✕</button></div>
+   <button class="sm" data-act="pEdit" data-id="${p.id}" title="Editar nome, posição, idade e força">✏️</button><button class="sm" data-act="close" aria-label="Fechar">✕</button></div>
    <div class="g2" style="margin-top:12px"><div>${attrs}</div><div><dl class="kv">
    <dt>Personalidade</dt><dd>${esc(PERSONAS[p.pers][1])}</dd>
    <dt>Agente</dt><dd>${esc(agentOf(p).n)} <span class="small mute">(relação ${Math.round(agentOf(p).rel)})</span></dd>
@@ -717,7 +745,7 @@ V.assist = () => {
 };
 const ACT = {
   go: d => go(d.v), close: () => closeModal(), title: () => renderTitle(),
-  newgame: () => { const seed = (Date.now() % 1e9) | 0; buildWorld(seed); UI.setup = { seed, country: 'BRA', tier: 0, club: null, name: 'Professor' }; renderSetup(); },
+  newgame: () => { const seed = (Date.now() % 1e9) | 0; buildWorld(seed); const pk = savedPack(); let pr = null; if (pk) { try { pr = applyPack(pk); } catch (e) { } } UI.setup = { seed, country: 'BRA', tier: 0, club: null, name: 'Professor' }; renderSetup(); if (pr) toast('Pacote de nomes aplicado: ' + packSummary(pr)); },
   pickClub: d => { UI.setup.name = $('#mgr').value; UI.setup.club = +d.id; renderSetup(); },
   start: () => { const nm = ($('#mgr').value || 'Professor').trim().slice(0, 24); newGame(UI.setup.seed, UI.setup.club, nm); assistInit(); if (UI.setup.easy) for (const k of ASSIST_KEYS) { S.assist[k] = true; runAssist(k); } if (UI.setup.zero) { S.user.rep = 8; S.user.zero = true; mail('Primeira chance', `Ninguém conhecia ${nm}, mas o ${UC().name} apostou em você. Faça um bom trabalho: os clubes maiores vão começar a ligar.`, 'info'); } UI.view = 'office'; renderGame(); toast('Boa sorte, ' + nm + '!'); },
   load: async d => { try { const ok = await loadGame(+d.slot); if (!ok) return toast('Save vazio.'); UI.view = 'office'; UI.match = null; renderGame(); toast('Jogo carregado.'); } catch (e) { toast('Não foi possível carregar: ' + e.message); } },
@@ -744,7 +772,16 @@ const ACT = {
   jobsearch: () => { S.user.searchS = S.season; S.user.searchW = S.week; const n0 = S.inbox.filter(m => m.kind === 'job' && !m.done).length; jobOffers(false, true); const n = S.inbox.filter(m => m.kind === 'job' && !m.done).length - n0; toast(n ? `Seu empresário conseguiu ${n} proposta(s). Veja a caixa de entrada.` : 'Nenhum clube respondeu agora. Tente daqui a algumas semanas.'); renderGame(); },
   resign: () => openModal(`<h2>Pedir demissão?</h2><p>Você deixa o ${esc(UC().name)} agora e fica sem clube até aceitar uma proposta. Sua reputação cai um pouco.</p><div class="row"><button class="warn" data-act="resignOk">Sim, pedir demissão</button><button data-act="close">Cancelar</button></div>`),
   resignOk: () => { closeModal(); S.user.rep = clamp(S.user.rep + 5, 0, 100); fireUser(true); go('office'); },
-  edSave: () => { const c = S.clubs[UI.ed.id]; const nm = $('#edName').value.trim(); if (nm.length < 2) return toast('Nome muito curto.'); c.name = nm.slice(0, 40); c.short = ($('#edShort').value.trim().toUpperCase() || c.short).slice(0, 3); c.c1 = $('#edC1').value; c.c2 = $('#edC2').value; c.pattern = $('#edPat').value; renderGame(); toast('Clube atualizado.'); },
+  edSquad: () => squadEditModal(UI.ed.id),
+  edSquadSave: d => { const c = S.clubs[+d.id]; const r = applySquadList(c, parseSquadText($('#sqtxt').value)); LVL_CACHE = {}; closeModal(); renderGame(); toast(`${r.n} jogadores atualizados${r.add ? ', ' + r.add + ' novos' : ''}.`); },
+  edLeagues: () => leaguesEditModal(UI.ed.co),
+  edLeaguesSave: () => { document.querySelectorAll('#mbox [data-lg]').forEach(i => { const v = i.value.trim(); if (v.length >= 2) S.comps[i.dataset.lg].name = v.slice(0, 40); }); closeModal(); renderGame(); toast('Ligas renomeadas.'); },
+  pEdit: d => playerEditModal(+d.id),
+  pEditSave: d => { const p = S.players[+d.id]; const nm = $('#peN').value.trim(); if (nm.length < 2) return toast('Nome muito curto.'); editPlayer(p, { nome: nm, pos: $('#peP').value, idade: $('#peA').value, forca: $('#peF').value }); LVL_CACHE = {}; renderGame(); playerModal(p.id); toast('Jogador atualizado.'); },
+  packDl: d => { const nm = downloadPack(d.co || null); toast('Modelo baixado: ' + nm); },
+  packApply: () => { const pk = savedPack(); if (!pk) return; const r = applyPack(pk); renderGame(); toast(packSummary(r)); },
+  packDrop: () => { dropPack(); renderView(); toast('Pacote removido deste aparelho. Os nomes já aplicados no save continuam.'); },
+  edSave: () => { const c = S.clubs[UI.ed.id]; const nm = $('#edName').value.trim(); if (nm.length < 2) return toast('Nome muito curto.'); c.name = nm.slice(0, 40); c.city = ($('#edCity').value.trim() || c.city).slice(0, 30); c.short = ($('#edShort').value.trim().toUpperCase() || c.short).slice(0, 3); c.c1 = $('#edC1').value; c.c2 = $('#edC2').value; c.pattern = $('#edPat').value; renderGame(); toast('Clube atualizado.'); },
   ffmenu: () => ffMenu(),
   trip: d => { const r = startScoutTrip(d.r); if (r === true) { toast('Olheiros a caminho!'); renderTop(); renderView(); } else toast(r); },
   signPros: d => { const r = signProspect(+d.id); if (r === true) { toast('Promessa contratada para a base!'); renderTop(); renderView(); } else toast(r); },
@@ -834,6 +871,7 @@ const CHG = {
   plan: el => { S.train.plan[+el.dataset.i] = el.value; }, int: el => { S.train.int = +el.value; },
   focus: el => { S.players[el.dataset.id].focus = el.value || null; renderView(); },
   price: el => { const c = UC(); c.price = +el.value; $('#pval').textContent = 'R$ ' + c.price; const nx = nextUserMatches(4).find(f => isUserClub(f.h)); if (nx && $('#pexp')) { const e = attendanceFor(c, S.clubs[nx.a], S.comps[nx.cid].type !== 'league'); $('#pexp').textContent = fmtInt(e); $('#pinc').textContent = money(e * c.price); } },
+  packFile: async el => { const f = el.files && el.files[0]; if (!f) return; try { const pk = parsePack(await f.text()); const r = applyPack(pk); const kept = storePack(pk); if (S.user) renderGame(); else renderSetup(); toast(packSummary(r) + (kept ? '' : ' (pacote grande demais para guardar)')); } catch (e) { toast(e.message || 'Pacote inválido.'); } el.value = ''; },
   edCo: el => { UI.ed.co = el.value; UI.ed.id = Object.values(S.clubs).find(x => x.country === el.value).id; renderView(); },
   edClub: el => { UI.ed.id = +el.value; renderView(); },
   assist: el => { assistInit(); const k = el.dataset.k; S.assist[k] = el.checked; const n = el.checked ? runAssist(k) : 0; renderGame(); toast(el.checked ? `${ASSIST[k].n} ligado${n ? `: ${n} ação(ões) agora` : ''}.` : `${ASSIST[k].n} desligado.`); },
