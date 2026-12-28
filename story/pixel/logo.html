@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><canvas id="film" width="1080" height="1920"></canvas><script type="module">
+// logo do Bito: tudo desenhado em 216x216 e ampliado sem suavizar
+import { g, R, E, P, OUT, cont, pessoa, liga } from './pixlib.js';
+liga(document.getElementById('film').getContext('2d')); const PI = Math.PI, N = 216;
+const LET = { B: ['11110', '11011', '11011', '11110', '11011', '11011', '11110'], I: ['1111', '0110', '0110', '0110', '0110', '0110', '1111'], T: ['111111', '001100', '001100', '001100', '001100', '001100', '001100'], O: ['01110', '11011', '11011', '11011', '11011', '11011', '01110'] };
+const palavra = (cx, y0, k, inclina) => { const W = 'BITO'.split('').reduce((a, l) => a + LET[l][0].length + 1, -1) * k, bl = []; let x = cx - W / 2; [...'BITO'].forEach((l, i) => { const dy = Math.round(Math.abs(i - 1.5) * inclina); LET[l].forEach((r, j) => [...r].forEach((b, m) => b === '1' && bl.push([Math.round(x + m * k), y0 + dy + j * k, j]))); x += (LET[l][0].length + 1) * k; });
+  for (const [X, Y] of bl) R(g, X - 4, Y - 4, k + 8, k + 13, OUT);                       // contorno grosso + base
+  R(g, cx - W / 2, y0 + 6, W, 7 * k - 6, OUT);
+  for (const [X, Y] of bl) R(g, X, Y + 5, k, k, '#c23a1e');                               // volume
+  for (const [X, Y, j] of bl) { R(g, X, Y, k, k, j < 3 ? '#ffe25a' : j < 5 ? '#ffc22e' : '#ff9a1e'); }
+  const tem = new Set(bl.map(([X, Y]) => X + ',' + Y)); for (const [X, Y] of bl) { if (!tem.has(X + ',' + (Y - k))) R(g, X, Y, k, 2, '#fffbe0'); } };
+window.desenha = (fundo) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height);
+  if (fundo) { R(g, 0, 0, N, N, '#4a26b0'); for (let i = 0; i < 20; i += 2) { const a = i / 20 * 2 * PI + .16, w = 2 * PI / 20; P(g, [[108, 92], [108 + 220 * Math.cos(a), 92 + 220 * Math.sin(a)], [108 + 220 * Math.cos(a + w), 92 + 220 * Math.sin(a + w)]], '#5f38d0'); } E(g, 108, 92, 74, 74, '#7a54ec'); }
+  g.save(); g.beginPath(); g.rect(0, 0, N, 150); g.clip(); pessoa('bito', 108, 192, 5.6, { t: .5, ex: 'normal', sorri: 1, talk: 0, aL: 2.3, aR: 2.3, capa: 1 }); g.restore();
+  palavra(108, 132, 6, 2); };
+window.exporta = (esc, corte) => { const c = document.createElement('canvas'); c.width = c.height = N * esc; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(g.canvas, 0, 0, N, N, 0, 0, N * esc, N * esc); if (corte) { x.globalCompositeOperation = 'destination-in'; x.beginPath(); x.arc(N * esc / 2, N * esc / 2, N * esc / 2, 0, 7); x.fill(); } return c.toDataURL('image/png'); };
+window.READY = true;
+</script>
