@@ -1696,5 +1696,12 @@
   ["loc", "E a borracha quer apagar ele!", ["borracha", "apagar"]],
   ["loc", "Ele desenhou uma porta?", ["porta"]],
   ["loc", "Gênio!", ["gênio"]]
+ ],
+ "p02_tigre": [
+  ["loc", "A borracha voltou!", ["borracha"]],
+  ["loc", "Só que agora ele desenhou um tigre!", ["tigre"]],
+  ["loc", "Sai do papel!", ["papel"]],
+  ["loc", "Pega ela!", ["pega"]],
+  ["loc", "Olha ela! Virou uma borrachinha!", ["virou", "borrachinha"]]
  ]
 }
