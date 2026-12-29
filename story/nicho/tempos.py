@@ -3,7 +3,7 @@ import sys, json, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 from som import *
 # respiro (s) antes de cada fala; None = fala que a trilha posiciona sozinha
 RESP = {'e01_mes': [.35, 'c', .45, .55, .75, .35, .75, .15, .8, .5, .8, .75, 1.0, .35, .55, 1.0, .75, .75, .95, 1.1, .55, .7],
-        'e02_role': [.35, 'c', .25, .3, .35, .35, .75, .35, .75, .5, 2.0, .4, .7, .45, .6, .3, .7, .35, .45, 1.6, .75, None, None]}
+        'e02_role': [.35, 'c', .25, .3, .35, .35, .75, .35, .75, .5, 2.3, .4, .7, .45, .6, .3, .7, .35, .45, 1.6, .75, None, None]}
 FIM = {'e01_mes': 1.5, 'e02_role': 1.5}; PAUSA = .12
 def calcula(ID):
     M = Mesa(ID, 1.); S = []; E = []; t = 0.

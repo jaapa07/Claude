@@ -4,7 +4,7 @@ import { S, E, DUR } from './tempos.js'; import { legendas, confete } from '../e
 await fontes('Lilita', 'Baloo');
 const P = palco({ fundo: ['#22b7ff', '#7fe0ff', '#e6fbff'], nevoa: ['#bff0ff', 40, 95], sol: '#fff4d8', solI: 2.9, dir: [5, 11, 7], area: 11, hemi: 1.2, chao: '#8fd8ff', amb: '#c8f0ff', exp: .95 }), { sc } = P;
 // ---------- marcos do mês
-const CAPA = 3, CHOVE = S[1] + .75, PART = E[1] - .5, G1 = S[3] - .06, M1 = S[5] + .08, M2 = S[5] + .72, M3 = S[5] + 1.5, PM = E[6] - .15, G2 = S[9] - .06, NOTA = S[10] + .8, G3 = E[11] - .75, PARA = S[12] - .05, GOLPE = E[13] - .1, SAI = E[14] - .75, G4 = S[16] + .5, TAPA = S[17] - .3, C2 = E[18] + .1, CHEG = S[20] + .1, C3 = S[21] - .12;
+const CAPA = 3, CHOVE = S[1] + .75, PART = E[1] - .5, G1 = S[3] - .06, M1 = S[5] + .3, M2 = S[5] + .95, M3 = S[5] + 1.75, PM = E[6] - .15, G2 = S[9] - .06, NOTA = S[10] + .8, G3 = E[11] - .75, PARA = S[12] - .05, GOLPE = E[13] - .1, SAI = E[14] - .75, G4 = S[16] + .5, TAPA = S[17] - .3, C2 = E[18] + .1, CHEG = S[20] + .1, C3 = S[21] - .12;
 const VEL = 7, NP = 240, DT = new Float32Array(Math.ceil(DUR * NP) + 9); { let d = 0; for (let i = 0; i < DT.length; i++) { const t = i / NP; let v = 0; if (t < CAPA) v = 6; else if (t < C2) { v = VEL * ss(PART, PART + .5, t); if (t > PARA - .4) v = VEL * (1 - ss(PARA - .4, PARA + .2, t)) + VEL * ss(SAI, SAI + .5, t); if (t > G4 + .4) v = VEL * (1 - ss(G4 + .35, G4 + .8, t)); } else v = 4.2 * (1 - ss(CHEG + 1.2, CHEG + 2.0, t)); DT[i] = d; d += v / NP; } }
 const dist = t => { const k = clamp(t, 0, DUR) * NP, i = Math.floor(k); return lerp(DT[i], DT[i + 1], k - i); };
 // ---------- pista que se repete a cada 36 m
