@@ -1,0 +1,7 @@
+# monta.sh ID [--nq] : 3 processos de quadros + trilha + mux -> nicho/ID/ID.mp4  (--nq = reaproveita os quadros)
+cd "$(dirname "$0")/../.."; S=${S:?pasta de rascunho com fw/bin/python}; I=$1; F=$S/fr/$I; mkdir -p "$F"; t0=$(date +%s)
+if [ "$2" != "--nq" ]; then for k in 0 100 200; do node engine/render.js nicho/$I.html $F --from $k --to $((k+100)) --force --quality 94 > $S/fr/$I.$k.log 2>&1 & done; fi
+$S/fw/bin/python nicho/trilhas.py $I; wait; n=$(ls $F | grep -c '^f.*jpg'); [ "$n" = 300 ] || { echo "QUADROS: $n"; tail -3 $S/fr/$I.*.log; exit 1; }
+G=$(ffmpeg -hide_banner -i nicho/$I/trilha.wav -af ebur128 -f null - 2>&1 | grep "I:" | tail -1 | awk '{print -14-$2}')
+ffmpeg -v error -y -framerate 30 -i $F/f%05d.jpg -i nicho/$I/trilha.wav -vf "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p" -af "volume=${G}dB,alimiter=limit=0.84:level=false,aresample=48000" -c:v libx264 -preset medium -crf 18 -maxrate 9000k -bufsize 18000k -x264-params "colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv" -c:a aac -b:a 192k -ac 2 -t 10 -movflags +faststart nicho/$I/$I.mp4
+echo "$I $(( $(date +%s)-t0 ))s $(ffprobe -v error -select_streams v -show_entries stream=width,height,nb_frames -show_entries format=duration,size -of csv=p=0 nicho/$I/$I.mp4 | tr '\n' ' ')"; ffmpeg -hide_banner -i nicho/$I/$I.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2 | tr '\n' ' '; echo

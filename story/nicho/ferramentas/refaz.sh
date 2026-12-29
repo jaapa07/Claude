@@ -1,0 +1,2 @@
+# refaz.sh ID de ate : refaz só um trecho de quadros e monta de novo
+cd "$(dirname "$0")/../.."; S=${S:?pasta de rascunho com fw/bin/python}; n=$(( ($3-$2+2)/3 )); for k in 0 1 2; do a=$(($2+k*n)); b=$((a+n)); [ $b -gt $3 ] && b=$3; [ $a -lt $b ] && node engine/render.js nicho/$1.html $S/fr/$1 --from $a --to $b --force --quality 94 > $S/fr/$1.r$k.log 2>&1 & done; wait; bash nicho/ferramentas/monta.sh $1 --nq
