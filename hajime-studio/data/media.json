@@ -5,15 +5,15 @@
    "w": 1920,
    "h": 1080,
    "kind": "captura",
-   "cap": "Vila do Compasso à beira-mar",
-   "from": "capturado rodando dist/ do repositório atlas_v2"
+   "cap": "Tomo na Praça das Pipas, com a cidade suspensa e balões ao fundo",
+   "from": "capturado rodando o jogo"
   },
   "cover": {
    "w": 800,
    "h": 1200,
-   "kind": "arte",
-   "cap": "Ilustração da vila",
-   "from": "atlas_v2/dist/vila.webp"
+   "kind": "captura",
+   "cap": "Tomo no Cais do Compasso, com o castelo ao fundo",
+   "from": "capturado rodando o jogo"
   },
   "logo": {
    "w": 900,
@@ -22,51 +22,59 @@
   "gallery": [
    {
     "src": "shot-1",
-    "w": 1600,
-    "h": 900,
-    "kind": "arte",
-    "cap": "Ilustração da vila",
-    "from": "atlas_v2/dist/vila.webp"
+    "w": 1344,
+    "h": 756,
+    "kind": "tela",
+    "cap": "Tela de título de Atlas das Dobras",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-2",
-    "w": 1280,
-    "h": 720,
-    "kind": "tela",
-    "cap": "Abertura: o castelo de papel",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Batalha no livro pop-up: Tomo salta sobre a Água-Viva de Seda, com a parceira Maré",
     "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-3",
-    "w": 1280,
-    "h": 720,
-    "kind": "tela",
-    "cap": "Livro do Atlas",
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Estação de Cristal, com o trem na neve ao fundo",
     "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-4",
-    "w": 1280,
-    "h": 720,
+    "w": 1344,
+    "h": 756,
     "kind": "captura",
-    "cap": "Diálogo na praia",
+    "cap": "Palco Principal do teatro, sob o holofote",
     "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-5",
-    "w": 1600,
-    "h": 900,
-    "kind": "arte",
-    "cap": "Os oito mundos do Atlas",
-    "from": "atlas_v2/assets/plates/sky.webp"
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Lagoa das Vitórias-Régias, no bosque das lanternas",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-6",
-    "w": 1254,
-    "h": 1254,
-    "kind": "arte",
-    "cap": "Parceiros e criaturas",
-    "from": "atlas_v2/assets/plates/leap.webp"
+    "w": 1344,
+    "h": 756,
+    "kind": "captura",
+    "cap": "Oásis Parado, no deserto da torre do relógio",
+    "from": "capturado rodando o jogo"
+   },
+   {
+    "src": "shot-7",
+    "w": 1500,
+    "h": 684,
+    "kind": "captura",
+    "cap": "Jogo no celular, na horizontal: analógico e botões A/B/X/Y no Oásis Parado, com o parceiro raposa",
+    "from": "capturado rodando o jogo"
    }
   ],
   "evolution": []
@@ -290,64 +298,64 @@
    "w": 1920,
    "h": 1080,
    "kind": "captura",
-   "cap": "Floresta das Cerejeiras",
-   "from": "Rpg/docs/img/cenario-3d.jpg"
+   "cap": "Combate contra uma Gota de Magma nas Terras Vulcânicas, entre rios de lava",
+   "from": "capturado rodando o jogo"
   },
   "cover": {
    "w": 800,
    "h": 1200,
    "kind": "captura",
-   "cap": "Heróis na vila",
-   "from": "Rpg/docs/img/herois-3d.jpg"
+   "cap": "Combate contra uma Cobra Verde no Bosque Outonal",
+   "from": "capturado rodando o jogo"
   },
   "gallery": [
    {
     "src": "shot-1",
-    "w": 1100,
-    "h": 618,
+    "w": 1344,
+    "h": 756,
     "kind": "tela",
-    "cap": "Tela de título",
-    "from": "Rpg/docs/img/titulo.jpg"
+    "cap": "Tela de título: Ecos de Aurora, A Canção da Aurora",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-2",
-    "w": 1280,
-    "h": 640,
+    "w": 1344,
+    "h": 756,
     "kind": "captura",
-    "cap": "Monstros",
-    "from": "Rpg/docs/img/monstros-3d.jpg"
+    "cap": "Vila Aurora, com a fonte, a Curandeira Mel, o Guarda-Volumes Tobias e o Guia dos Portais",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-3",
-    "w": 1100,
-    "h": 618,
+    "w": 1344,
+    "h": 756,
     "kind": "captura",
-    "cap": "Combate no deserto",
-    "from": "Rpg/docs/img/combate.jpg"
+    "cap": "Morcegos Cristal na Caverna de Cristal 1F",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-4",
-    "w": 1100,
-    "h": 618,
+    "w": 1344,
+    "h": 756,
     "kind": "captura",
-    "cap": "Masmorra",
-    "from": "Rpg/docs/img/masmorra.jpg"
+    "cap": "Planta Carnívora no Vale dos Cogumelos Gigantes",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-5",
-    "w": 960,
-    "h": 540,
+    "w": 1344,
+    "h": 756,
     "kind": "captura",
-    "cap": "Montaria",
-    "from": "Rpg/docs/img/montaria.jpg"
+    "cap": "Floresta das Cerejeiras, com uma Mariposa de Sakura",
+    "from": "capturado rodando o jogo"
    },
    {
     "src": "shot-6",
-    "w": 863,
-    "h": 360,
+    "w": 1500,
+    "h": 683,
     "kind": "captura",
-    "cap": "No celular",
-    "from": "Rpg/docs/img/celular.jpg"
+    "cap": "Jogo no celular, na horizontal: joystick e botões de toque nos Campos Dourados",
+    "from": "capturado rodando o jogo"
    }
   ],
   "evolution": []

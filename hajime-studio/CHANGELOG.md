@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.8.2 · 2026-12-29
+- Imagens novas do **Ecos de Aurora** e do **Atlas das Dobras**, capturadas da versão atual de cada jogo rodando: regiões diferentes, combate e tela no celular. O Atlas mantém o logo do repositório.
+
 ## 2.8.1 · 2026-12-29
 - Snowboard Legends 3D ganhou o botão Jogar, com a versão para navegador em https://jaapa07.github.io/Snowboard_legends/ (conferido: abre, mostra a escolha de idioma e chega à tela de participantes). Plataformas: Navegador e PC.
 - Atlas das Dobras e Kart Legends 3D entraram em "Prontos para jogar", junto com o Warrior.
