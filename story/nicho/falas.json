@@ -1690,5 +1690,11 @@
   ["loc", "Como administrador!", ["administrador"]],
   ["loc", "E quem é o um por cento? O avô! Ele não tem celular!", ["celular"]],
   ["loc", "Marca a tia do bom dia no teu grupo!", ["Marca"]]
+ ],
+ "p01_palito": [
+  ["loc", "O palito fugiu do caderno!", ["palito", "caderno"]],
+  ["loc", "E a borracha quer apagar ele!", ["borracha", "apagar"]],
+  ["loc", "Ele desenhou uma porta?", ["porta"]],
+  ["loc", "Gênio!", ["gênio"]]
  ]
 }
