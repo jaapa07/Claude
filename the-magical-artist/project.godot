@@ -1,0 +1,52 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="The Magical Artist"
+config/description="Parte 1: Floresta dos Primeiros Traços"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+boot_splash/bg_color=Color(0.055, 0.06, 0.13, 1)
+boot_splash/show_image=false
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[layer_names]
+
+3d_physics/layer_1="mundo"
+3d_physics/layer_2="jogador"
+3d_physics/layer_3="inimigos"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_s3tc_bptc=true
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.93, 0.88, 0.78, 1)
+
+[shader_globals]
+
+ink_tex={
+"type": "sampler2D",
+"value": "res://assets/environments/tinta.png"
+}
+world_front={
+"type": "float",
+"value": 100000.0
+}
+aura={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+vento={
+"type": "float",
+"value": 1.0
+}

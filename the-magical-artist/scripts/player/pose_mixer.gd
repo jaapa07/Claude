@@ -1,0 +1,143 @@
+class_name PoseMixer
+extends RefCounted
+## Mistura os movimentos osso a osso. Toda troca é inercial: a pose de partida vira um desvio
+## que some aos poucos, então nada dá tranco, mesmo interrompendo um golpe no meio.
+## Dois canais: `base` (corpo inteiro) e `cima` (gestos que podem acontecer enquanto ele corre).
+
+const FPS := 30.0
+const V_ANDAR := 1.25
+const V_CORRER := 5.0
+static var _guardados := {}
+
+class Canal:
+	var nome := ""
+	var clip: Dictionary = {}
+	var t := 0.0
+	var vel := 1.0
+	var acabou := false
+	var fade_t := 1.0
+	var fade_d := 0.15
+	var desvio: Array[Quaternion] = []
+	var desvio_h := Vector3.ZERO
+	var pose: Array[Quaternion] = []
+	var quadril := Vector3.ZERO
+
+var skel: Skeleton3D
+var clips: Dictionary
+var ossos: PackedInt32Array
+var base := Canal.new()
+var cima := Canal.new()
+var peso_cima := 0.0
+var alvo_cima := 0.0
+var corpo_inteiro := 0.0          # 1 = o gesto também manda nas pernas (parado)
+var alvo_corpo := 0.0
+var vel_chao := 0.0               # usado quando o canal base está em "loco"
+var extra := {}                   # osso -> Quaternion aplicado por cima (mira, olhar, inclinação)
+var _masc: PackedFloat32Array
+var _i_quadril := -1
+var _rest_quadril := Vector3.ZERO
+var _fase := 0.0
+var _t_parado := 0.0
+var _ta: Array[Quaternion] = []
+var _tb: Array[Quaternion] = []
+
+func _init(s: Skeleton3D, ap: AnimationPlayer, chave: String) -> void:
+	skel = s
+	if not _guardados.has(chave): _guardados[chave] = _extrai(ap)
+	var g: Dictionary = _guardados[chave]
+	clips = g.clips; ossos = g.ossos
+	_masc.resize(ossos.size())
+	for i in ossos.size():
+		var n := skel.get_bone_name(ossos[i]); var m := 1.0
+		if n == "hips": _i_quadril = i; m = 0.0; _rest_quadril = skel.get_bone_rest(ossos[i]).origin
+		elif n == "spine": m = 0.65
+		elif n == "chest": m = 0.92
+		elif n.begins_with("leg") or n.begins_with("shin") or n.begins_with("foot") or n.begins_with("toe") or n.begins_with("flap"): m = 0.0
+		_masc[i] = m
+	for c: Canal in [base, cima]:
+		for v: Array[Quaternion] in [c.pose, c.desvio]: v.resize(ossos.size()); v.fill(Quaternion.IDENTITY)
+	for v: Array[Quaternion] in [_ta, _tb]: v.resize(ossos.size()); v.fill(Quaternion.IDENTITY)
+
+func _extrai(ap: AnimationPlayer) -> Dictionary:
+	var out := {}; var idx := PackedInt32Array(); var ordem := {}
+	for nome in ap.get_animation_list():
+		var a := ap.get_animation(nome); var n := int(round(a.length * FPS)) + 1; var c := {"dur": a.length, "n": n, "rot": [], "h": PackedVector3Array()}; var rot := {}
+		for tr in a.get_track_count():
+			var b := skel.find_bone(String(a.track_get_path(tr).get_concatenated_subnames()))
+			if b < 0: continue
+			if a.track_get_type(tr) == Animation.TYPE_ROTATION_3D:
+				var q: Array[Quaternion] = []; q.resize(n)
+				for i in n: q[i] = a.rotation_track_interpolate(tr, minf(i / FPS, a.length))
+				rot[b] = q
+				if not ordem.has(b): ordem[b] = idx.size(); idx.append(b)
+			elif a.track_get_type(tr) == Animation.TYPE_POSITION_3D and skel.get_bone_name(b) == "hips":
+				var h := PackedVector3Array(); h.resize(n)
+				for i in n: h[i] = a.position_track_interpolate(tr, minf(i / FPS, a.length))
+				c.h = h
+		c.rot = rot; out[String(nome).get_slice("/", String(nome).get_slice_count("/") - 1)] = c
+	for nome in out:
+		var l: Array = []
+		for b in idx:
+			if out[nome].rot.has(b): l.append(out[nome].rot[b])
+			else: var q: Array[Quaternion] = []; q.resize(out[nome].n); q.fill(Quaternion.IDENTITY); l.append(q)
+		out[nome].rot = l; out[nome].ciclo = nome in ["parado", "andar", "correr", "cair", "guiar", "escudo", "comandar", "falar", "ajoelhado", "pinta_pronto"]
+	return {"clips": out, "ossos": idx}
+
+func duracao(nome: String) -> float: return clips[nome].dur if clips.has(nome) else 0.0
+
+## Troca o movimento de um canal.
+func tocar(c: Canal, nome: String, fade := 0.15, vel := 1.0, ini := 0.0) -> void:
+	c.nome = nome; c.clip = clips.get(nome, {}); c.t = ini; c.vel = vel; c.acabou = false; c.fade_t = 0.0; c.fade_d = maxf(fade, 0.001)
+	var h := _amostra(c, _ta)
+	for i in ossos.size(): c.desvio[i] = (c.pose[i] * _ta[i].inverse()).normalized()
+	c.desvio_h = c.quadril - h
+
+func _um(clip: Dictionary, t: float, out: Array[Quaternion]) -> Vector3:
+	var f := t * FPS; var n: int = clip.n
+	if clip.ciclo: f = fposmod(f, n - 1.0)
+	else: f = clampf(f, 0.0, n - 1.0)
+	var i := mini(int(f), n - 2); var u := f - i; var rot: Array = clip.rot
+	for b in out.size(): var q: Array = rot[b]; out[b] = (q[i] as Quaternion).slerp(q[i + 1], u)
+	var h: PackedVector3Array = clip.h
+	return h[i].lerp(h[i + 1], u) if h.size() == n else _rest_quadril
+
+func _amostra(c: Canal, out: Array[Quaternion]) -> Vector3:
+	if c.nome != "loco": return _um(c.clip, c.t, out)
+	var v := vel_chao
+	if v < 0.04: return _um(clips.parado, _t_parado, out)
+	var k: float; var a: String; var b: String
+	if v < V_ANDAR: k = v / V_ANDAR; a = "parado"; b = "andar"
+	else: k = clampf((-2.617 + sqrt(6.849 + 4.5348 * (v - V_ANDAR))) / 2.2674, 0.0, 1.0); a = "andar"; b = "correr"
+	var ha := _um(clips[a], _t_parado if a == "parado" else _fase * float(clips[a].dur), out)
+	if k > 0.995 and b == "correr": return _um(clips.correr, _fase * float(clips.correr.dur), out)
+	var hb := _um(clips[b], _fase * float(clips[b].dur), _tb)
+	for i in out.size(): out[i] = out[i].slerp(_tb[i], k)
+	return ha.lerp(hb, k)
+
+func _avanca(c: Canal, dt: float) -> void:
+	c.t += dt * c.vel; c.fade_t = minf(c.fade_t + dt / c.fade_d, 1.0)
+	if c.nome == "loco":
+		_t_parado += dt; var v := vel_chao; var cad := 1.034
+		if v > V_ANDAR: var k := clampf((-2.617 + sqrt(6.849 + 4.5348 * (v - V_ANDAR))) / 2.2674, 0.0, 1.0); cad = lerpf(1.034, 1.6667, k) * maxf(v / V_CORRER, 1.0)
+		_fase = fposmod(_fase + cad * dt, 1.0)
+	elif not c.clip.is_empty() and not c.clip.ciclo and c.t >= float(c.clip.dur): c.acabou = true
+	c.quadril = _amostra(c, _ta)
+	var x := c.fade_t; var w := 1.0 - x * x * x * (x * (x * 6.0 - 15.0) + 10.0)
+	if w > 0.001:
+		for i in ossos.size(): c.pose[i] = Quaternion.IDENTITY.slerp(c.desvio[i], w) * _ta[i]
+		c.quadril += c.desvio_h * w
+	else:
+		for i in ossos.size(): c.pose[i] = _ta[i]
+
+func atualiza(dt: float) -> void:
+	_avanca(base, dt)
+	peso_cima = move_toward(peso_cima, alvo_cima, dt * (9.0 if alvo_cima > peso_cima else 5.0)); corpo_inteiro = move_toward(corpo_inteiro, alvo_corpo, dt * 7.0)
+	var com_gesto := peso_cima > 0.001 and cima.nome != ""
+	if cima.nome != "": _avanca(cima, dt)
+	var wp := peso_cima * peso_cima * (3.0 - 2.0 * peso_cima)
+	for i in ossos.size():
+		var q := base.pose[i]
+		if com_gesto: q = q.slerp(cima.pose[i], wp * maxf(_masc[i], corpo_inteiro))
+		if extra.has(ossos[i]): q = (extra[ossos[i]] as Quaternion) * q
+		skel.set_bone_pose_rotation(ossos[i], q)
+	if _i_quadril >= 0: skel.set_bone_pose_position(ossos[_i_quadril], base.quadril.lerp(cima.quadril, wp * corpo_inteiro) if com_gesto else base.quadril)

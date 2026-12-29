@@ -1,0 +1,46 @@
+shader_type spatial;
+render_mode unshaded, cull_front, shadows_disabled;
+// Contorno de pincel: o modelo inflado e visto por dentro. A espessura varia como traço à mão.
+#include "res://assets/shaders/ink.gdshaderinc"
+
+uniform sampler2D tex : source_color, filter_linear_mipmap, hint_default_black;
+uniform float largura = 2.4;
+uniform vec4 cor : source_color = vec4(0.03, 0.035, 0.10, 1.0);
+uniform float cor_da_peca = 0.22;
+uniform float chato : hint_range(0.0, 1.0) = 0.0;
+uniform float some : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 pivo = vec3(0.0);
+uniform bool do_mundo = false;
+uniform vec4 portal = vec4(0.0);
+
+varying vec3 v_wp;
+
+void vertex() {
+	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 f = INV_VIEW_MATRIX[2].xyz;
+	w -= f * dot(w - pivo, f) * chato * 0.985;
+	v_wp = w;
+	vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w, 1.0);
+	vec3 nv = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * NORMAL;
+	vec2 d = normalize((PROJECTION_MATRIX * vec4(nv, 0.0)).xy + vec2(1e-5));
+	float n = textureLod(ink_tex, w.xy * 0.23 + w.z * 0.1, 0.0).r;
+	float px = largura * mix(0.12, 1.0, COLOR.g) * (0.62 + 0.76 * n) * clamp(15.0 / clip.w, 0.35, 1.6) * VIEWPORT_SIZE.y / 1080.0;
+	clip.xy += d / VIEWPORT_SIZE * 2.0 * px * clip.w;
+	vec4 tras = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w - f * (0.012 + chato * 0.05), 1.0);
+	clip.z = tras.z / tras.w * clip.w;            // recua só na profundidade, para não cobrir o modelo
+	POSITION = clip;
+}
+
+void fragment() {
+	if (dot(portal.xyz, portal.xyz) > 0.5 && dot(v_wp, portal.xyz) < portal.w) discard;
+	if (some > 0.001) {
+		float n = texture(ink_tex, v_wp.xy * 0.35).r * 0.6 + texture(ink_tex, v_wp.xy * 0.9).a * 0.4;
+		if (n < some * 1.08 - 0.04) discard;
+	}
+	vec3 c = mix(cor.rgb, texture(tex, UV).rgb * 0.35, cor_da_peca);
+	if (do_mundo) {
+		float b;
+		c = mix(vec3(0.30, 0.27, 0.32), c, cor_do_mundo(v_wp, b));
+	}
+	ALBEDO = c;
+}
