@@ -1,5 +1,5 @@
 # ver.sh id tempos [colunas] [largura] : folha de quadros de um piloto
-cd "$(dirname "$0")/../.."; S=${S:?pasta de rascunho com fw/bin/python}; D=$S/st_$1; rm -rf -- "${D:?}"; node engine/render.js nicho/$1.html $D --at $2 --quality 92 | grep -v CAPTION
+cd /home/user/Claude/story; S=/tmp/claude-0/s/148882327810/scratchpad; D=$S/st_$1; rm -rf "/tmp/claude-0/s/148882327810/scratchpad/st_$1"; bash $S/voz.sh para; node engine/render.js nicho/$1.html $D --at $2 --quality 92 | grep -v CAPTION; bash $S/voz.sh segue
 python3 - $D ${3:-5} ${4:-380} <<'P'
 import sys,glob
 from PIL import Image
