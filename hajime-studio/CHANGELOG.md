@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.1 · 2026-12-29
+- Snowboard Legends 3D ganhou o botão Jogar, com a versão para navegador em https://jaapa07.github.io/Snowboard_legends/ (conferido: abre, mostra a escolha de idioma e chega à tela de participantes). Plataformas: Navegador e PC.
+- Atlas das Dobras e Kart Legends 3D entraram em "Prontos para jogar", junto com o Warrior.
+
 ## 2.8.0 · 2026-12-29
 - Nova vitrine **Prontos para jogar**: faixa logo abaixo do destaque na página inicial e aba no menu Jogos (`#prontos`). Mostra só os jogos marcados com `"top": true` em `data/games.json` (ou na caixa "Mostrar em Prontos para jogar" da página de edição), e só se tiverem o botão Jogar. Começa com o Warrior.
 - Explorer, Cavaleiro sideral, Cavaleiro de Valdouro e Andorinha Solar passaram para **Protótipos** (status "Protótipo", vermelho), junto com o Testes 3D. Saem do destaque e das faixas de jogos da página inicial e continuam com o botão Jogar.
