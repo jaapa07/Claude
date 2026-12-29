@@ -62,7 +62,7 @@ func _pose(_dt: float) -> void: pass
 
 func recebe(dano: float, dir: Vector3, forca: float) -> void:
 	if _morto or rendido: return
-	vida -= dano; _flash = 1.0; vel += dir * forca * firme; _apanhou(dano)
+	vida -= dano; _flash = 1.0 if firme > 0.0 else 0.42; vel += dir * forca * firme; _apanhou(dano)
 	if vida <= 0.0: _vencido()
 
 func _vencido() -> void: morre()

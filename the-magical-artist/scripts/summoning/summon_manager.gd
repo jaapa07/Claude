@@ -1,4 +1,72 @@
 class_name SummonManager
 extends Node3D
-func protege(_d: float, _de: Vector3) -> bool: return false
-func pede(_i: int) -> void: pass
+## Chama as páginas do livro: confere tinta, descanso e limite, faz o desenho voar da página e cuida de quem está em cena.
+
+signal invocou(pagina: String)
+signal mudou
+const MAX := 3
+const IA := {"onca": "res://scripts/summoning/jaguar_summon.gd", "arma": "res://scripts/summoning/weapon_summon.gd", "defensor": "res://scripts/summoning/defense_summon.gd", "golem": "res://scripts/summoning/golem_summon.gd", "mancha": "res://scripts/summoning/swarm_summon.gd", "olho": "res://scripts/summoning/swarm_summon.gd"}
+const AVISOS := {"descanso": "A página ainda está secando", "tinta": "Falta tinta", "ativa": "Este desenho já está em cena"}
+var ativos: Array[SummonAI] = []
+var descanso := CooldownManager.new()
+var livre_de_custo := false                    # cenas da história
+var _chamando := {}
+static var _fichas := {}
+
+func _ready() -> void: Game.invocacoes = self
+
+static func ficha(pagina: String) -> SummonData:
+	if not _fichas.has(pagina): var a := "res://data/summons/%s.tres" % pagina; _fichas[pagina] = load(a) if ResourceLoader.exists(a) else null
+	return _fichas[pagina]
+
+func atalho(i: int) -> String: var l: Array = Game.dados.atalhos; return l[i] if i < l.size() else ""
+func ativa(pagina: String) -> SummonAI:
+	for a in ativos:
+		if a.pagina == pagina: return a
+	return null
+
+## Vazio = pode chamar; senão, o motivo.
+func impede(pagina: String) -> String:
+	var f := ficha(pagina)
+	if f == null or not Game.tem(pagina): return "pagina"
+	if ativa(pagina) or _chamando.has(pagina): return "ativa"
+	if not descanso.pronto(pagina): return "descanso"
+	if not livre_de_custo and not Game.jogador.tinta.tem(f.custo): return "tinta"
+	return ""
+
+func pede(i: int) -> void: if atalho(i) != "": invoca(atalho(i))
+
+func _espera(seg: float) -> void: await get_tree().create_timer(seg, false).timeout
+
+func invoca(pagina: String, onde: Variant = null) -> bool:
+	var m := impede(pagina)
+	if m != "": Game.aviso.emit(AVISOS.get(m, "")); Sound.toca("nega", -6.0); return false
+	var f := ficha(pagina); var j := Game.jogador; var c := j.corpo; _chamando[pagina] = true; descanso.comeca(pagina, f.descanso)
+	if not livre_de_custo: j.tinta.gasta(f.custo)
+	if ativos.size() >= MAX: ativos[0].some()
+	c.alvo_livro = 1.0; c.livro.folheia(pagina, 3, 0.24); c.livro.alvo_luz = 1.0; c.gesto("invocar", 0.06, 1.4); Sound.toca("livro"); mudou.emit()
+	await _espera(0.22)
+	if not is_inside_tree(): return false
+	c.livro.esvazia(1.0); var l := j.lado; var p: Vector3 = onde if onde != null else j.global_position + Vector3(l * (1.9 if f.tipo != "defensor" else 0.0), 0, 0.1 if f.tipo != "defensor" else -0.6)
+	if j.limite.x > -1e8: p.x = clampf(p.x, j.limite.x + 0.6, j.limite.y - 0.6)
+	if not Game.nivel.buraco_em(p.x).is_empty(): p.x = j.global_position.x
+	p.y = Game.nivel.altura(p.x); var d := FlyingDrawing.new(pagina, f.desenho); add_child(d); Sound.toca("traco"); await d.voa(c.livro.centro(), func() -> Vector3: return p + Vector3(0, f.desenho * 0.55, 0), 0.42, Vector3(0, 0.55, 0.25))
+	if not is_inside_tree(): return false
+	d.vira_volume(); _chamando.erase(pagina); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = f; s.position = p; add_child(s); ativos.append(s); s.acabou.connect(_saiu)
+	Game.combate.fx.clarao(p + Vector3(0, f.desenho * 0.5, 0.3), f.desenho * 1.7, 0.3, 1.1, 1.2); Game.combate.fx.respingo(p + Vector3(0, 0.4, 0), Vector3.UP, 5.0, 22, InkFx.AZUL, 0.16, 0.8); Game.combate.fx.onda(p, 1.4 + f.desenho * 0.6); Sound.toca("invoca"); invocou.emit(pagina); mudou.emit()
+	await _espera(0.2)
+	if is_inside_tree() and _chamando.is_empty() and not (j.especial and is_instance_valid(j.especial)) and not Game.cena: c.alvo_livro = 0.0; c.livro.alvo_luz = 0.0; if c.mix.cima.nome == "invocar": c.solta_gesto()
+	return true
+
+func _saiu(s: SummonAI) -> void: ativos.erase(s); mudou.emit()
+
+func limpa() -> void:
+	for s: SummonAI in ativos.duplicate(): s.some()
+
+## O Defensor (ou outro escudo) segura o golpe?
+func protege(dano: float, de: Vector3) -> bool:
+	for a in ativos:
+		if a.absorve(dano, de): return true
+	return false
+
+func _process(dt: float) -> void: descanso.passa(dt)

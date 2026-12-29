@@ -7,7 +7,7 @@ signal aviso(texto: String)
 
 const NOVO := {
 	"parte": 1, "missao": 0, "passo": 0, "vida_max": 100.0, "tinta_max": 100.0,
-	"paginas": [], "imagens": {}, "artefatos": [], "salvos": [], "vestigios": [], "memorias": [], "feitas": [], "arma": "",
+	"paginas": [], "imagens": {}, "artefatos": [], "salvos": [], "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false,
 }
 
 var dados: Dictionary = NOVO.duplicate(true)
@@ -45,6 +45,7 @@ func tem(pagina: String) -> bool: return pagina in dados.paginas
 func ganha_pagina(nome: String) -> void:
 	if tem(nome): return
 	dados.paginas.append(nome)
+	if SummonManager.ficha(nome) and dados.atalhos.size() < 4 and nome not in dados.atalhos: dados.atalhos.append(nome)
 	pagina_ganha.emit(nome)
 	mudou.emit()
 
