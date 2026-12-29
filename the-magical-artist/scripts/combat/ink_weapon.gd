@@ -16,7 +16,7 @@ func _init(t := "lanca") -> void:
 	tipo = t; var d: Dictionary = TIPOS[t]; var o: Node3D = (load(d.glb) as PackedScene).instantiate(); add_child(o)
 	for m in InkMaterials.malhas(o):
 		m.extra_cull_margin = 1.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load(d.tex) if m.mesh.surface_get_material(s).resource_name == "tinta" else preload("res://assets/weapons/armas_cor.png")); mt.set_shader_parameter("solto", 0.03); m.set_surface_override_material(s, mt); mats.append(mt)
+		for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load(d.tex) if m.mesh.surface_get_material(s).resource_name == "tinta" else preload("res://assets/weapons/armas_cor.png")); mt.set_shader_parameter("solto", 0.03); mt.set_shader_parameter("energia", 1.5); m.set_surface_override_material(s, mt); mats.append(mt)
 
 func _ready() -> void: rastro = InkTrail.new().estilo("luz"); rastro.vida = 0.30; add_child(rastro)
 

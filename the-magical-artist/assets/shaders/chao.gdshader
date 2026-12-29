@@ -7,6 +7,7 @@ varying vec3 v_wp;
 varying vec3 v_no;
 varying vec4 v_c;
 varying float v_tom;
+varying float v_cor;
 
 void vertex() {
 	v_wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -34,9 +35,10 @@ void fragment() {
 	c = mix(c, c * vec3(0.40, 0.32, 0.52), clamp(traco, 0.0, 1.0) * 0.55);
 	float borda, cor = cor_do_mundo(v_wp, borda);
 	if (cor < 0.999) c = mix(a_lapis(c, p * 0.30, (1.0 - v_c.r) * 0.8 + clamp(traco, 0.0, 1.0) * 0.8), c, cor);
+	v_cor = cor;
 	float ne = ar(v_wp), e = escuro();
 	ALBEDO = c * pow((1.0 - ne) * e, 2.2);
-	EMISSION = nevoa.rgb * pow(ne * e, 2.2) + vec3(0.10, 0.34, 1.0) * borda * 0.9;
+	EMISSION = mix(PAPEL, nevoa.rgb, cor) * pow(ne * e, 2.2) + vec3(0.10, 0.34, 1.0) * borda * 0.55;
 	ROUGHNESS = 1.0;
 }
 
@@ -44,7 +46,7 @@ void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
 		float n = texture(ink_tex, v_wp.xz * 0.21).a - 0.5;
 		float k = (dot(NORMAL, LIGHT) * 0.5 + 0.5) * mix(0.40, 1.0, clamp(ATTENUATION, 0.0, 1.0)) - (1.0 - v_c.r) * 0.62 + n * 0.08;
-		DIFFUSE_LIGHT += mix(sombra_cor.rgb * mix(0.66, 1.0, smoothstep(0.10, 0.36, k)), vec3(1.0), smoothstep(0.50, 0.56, k)) * LIGHT_COLOR / PI;
+		DIFFUSE_LIGHT += mix(mix(vec3(0.63, 0.60, 0.63), sombra_cor.rgb, v_cor) * mix(0.66, 1.0, smoothstep(0.10, 0.36, k)), vec3(1.0), smoothstep(0.50, 0.56, k)) * LIGHT_COLOR / PI;
 	} else {
 		DIFFUSE_LIGHT += ATTENUATION * LIGHT_COLOR / PI;
 	}

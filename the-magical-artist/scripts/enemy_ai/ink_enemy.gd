@@ -1,0 +1,102 @@
+class_name InkEnemy
+extends Node3D
+## Base dos monstros de tinta: vida, empurrão, chão, clarão ao apanhar, nascer e se desfazer.
+## Hostil tem borda violeta e veios vermelhos; quando a imagem vira do Sakray, a tinta volta a ser azul.
+
+signal morreu
+const HOSTIL := {"cor": Color("7a30ff"), "borda": Color("9440ff"), "veio": Color("ff4a6e"), "plano": Color("3a1068"), "fundo": Color("0d0618")}
+const AMIGO := {"cor": Color("2a6cff"), "borda": Color("2154ff"), "veio": Color("6be1ff"), "plano": Color("0d166b"), "fundo": Color("05071d")}
+
+var tipo := ""
+var ficha: EnemyData
+var vida := 30.0
+var vida_max := 30.0
+var raio := 0.45
+var alto := 1.0
+var escala := 1.0
+var hostil := true
+var alvejavel := true
+var vel := Vector3.ZERO
+var arena := Vector2(-INF, INF)
+var nasce_t := 0.0
+var estado := ""
+var t := 0.0
+var lado := -1.0
+var firme := 1.0                               # quanto resiste ao empurrão (chefes = 0)
+var modelo: Node3D
+var mats: Array[ShaderMaterial] = []
+var _flash := 0.0
+var _some := 1.0
+var _morto := false
+var rendido := false                           # vencido, mas ainda em cena (chefes)
+var yaw := 0.0
+var tres_quartos := false                      # mostra a cara para a câmera
+
+func _ready() -> void:
+	ficha = load("res://data/enemies/%s.tres" % tipo); vida_max = ficha.vida * (escala if escala < 1.0 else 1.0); vida = vida_max; escala *= ficha.escala; raio = ficha.raio * escala / ficha.escala; alto = ficha.alto * escala / ficha.escala
+	_corpo(); cores(HOSTIL if hostil else AMIGO); param("some", 1.0); muda("nasce")
+
+func _carrega(tex := true) -> void:
+	modelo = (load("res://assets/creatures/%s.glb" % tipo) as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * escala
+	for m in InkMaterials.malhas(modelo):
+		m.extra_cull_margin = 3.0
+		for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load("res://assets/creatures/%s_cor.png" % tipo) if tex else null, 2.2); m.set_surface_override_material(s, mt); mats.append(mt)
+
+func cores(c: Dictionary) -> void:
+	for k: String in c: param(k, c[k])
+
+func param(nome: StringName, v: Variant) -> void:
+	for m in mats: InkMaterials.ajusta(m, nome, v)
+
+func vivo() -> bool: return not _morto and not rendido and is_inside_tree()
+func centro() -> Vector3: return global_position + Vector3(0, alto * 0.55, 0)
+func muda(e: String) -> void: estado = e; t = 0.0; _entra(e)
+func chao() -> float: return Game.nivel.altura(global_position.x)
+func ate_jogador() -> Vector3: return Game.jogador.global_position - global_position
+
+func _corpo() -> void: _carrega()
+func _entra(_e: String) -> void: pass
+func _ia(_dt: float) -> void: pass
+func _apanhou(_dano: float) -> void: pass
+func _pose(_dt: float) -> void: pass
+
+func recebe(dano: float, dir: Vector3, forca: float) -> void:
+	if _morto or rendido: return
+	vida -= dano; _flash = 1.0; vel += dir * forca * firme; _apanhou(dano)
+	if vida <= 0.0: _vencido()
+
+func _vencido() -> void: morre()
+
+func morre() -> void:
+	_morto = true; estado = "morto"; t = 0.0; Game.combate.tira(self); Sound.toca("desfaz"); var j := Game.jogador
+	Game.combate.fx.respingo(centro(), Vector3.UP, 5.5, 26, InkFx.SOMBRA, 0.17, 0.8); Game.combate.fx.mancha(Vector3(global_position.x, chao(), global_position.z), 1.6 + alto, InkFx.SOMBRA, 3.5)
+	if hostil:
+		Game.combate.fx.flui(centro(), func() -> Vector3: return j.corpo.mao("L"), 3 + int(ficha.tinta / 14.0), 0.8); j.tinta.soma(ficha.tinta); j.soma_brilho(ficha.brilho); Game.combate.venceu.emit(self)
+	morreu.emit()
+
+func _process(dt: float) -> void:
+	t += dt; _flash = maxf(_flash - dt * 7.0, 0.0); param("flash", _flash * 0.85)
+	if _morto:
+		_some = minf(_some + dt * 1.9, 1.0); param("some", _some); vel = vel.move_toward(Vector3.ZERO, dt * 8.0); global_position += vel * dt; _pose(dt)
+		if _some >= 1.0: queue_free()
+		return
+	if estado == "nasce":
+		if t >= nasce_t:
+			if _some == 1.0: Game.combate.fx.mancha(Vector3(global_position.x, chao(), global_position.z), 2.2 * alto, InkFx.SOMBRA if hostil else InkFx.AZUL, 2.5); Game.combate.fx.respingo(global_position, Vector3.UP, 4.5, 18, InkFx.SOMBRA if hostil else InkFx.AZUL, 0.14, 0.7, 0.5); Sound.toca("nasce", -4.0)
+			_some = maxf(_some - dt * 1.8, 0.0); param("some", _some)
+			if _some <= 0.0: muda("espera")
+	else: _ia(dt)
+	global_position += vel * dt
+	if arena.x > -1e8 and not is_inf(arena.x): global_position.x = clampf(global_position.x, arena.x + raio, arena.y - raio)
+	global_position.z = clampf(global_position.z, -2.7, 2.5)
+	for o in Game.combate.inimigos:                                                  # não ficam uns dentro dos outros
+		if o == self or not o.vivo(): continue
+		var d := global_position - o.global_position; d.y = 0.0; var m := (raio + o.raio) * 0.9; var l := d.length()
+		if l < m and l > 0.001: global_position += d / l * (m - l) * minf(dt * 6.0, 1.0) * (1.0 if firme > 0.0 else 0.0)
+	_pose(dt)
+
+func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:
+	var d := p - global_position
+	if absf(d.x) > 0.05: lado = signf(d.x)
+	var a := atan2(d.x, d.z); if tres_quartos: a = deg_to_rad(48.0) * lado
+	yaw = lerp_angle(yaw, a, 1.0 - exp(-dt * rap)); rotation.y = yaw

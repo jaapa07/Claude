@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Mancha Viva"
+vida = 30.0
+dano = 8.0
+velocidade = 2.6
+raio = 0.42
+alto = 0.95
+escala = 0.95
+tinta = 9.0
+brilho = 7.0
+imagens = 6
+pagina = "mancha_viva"

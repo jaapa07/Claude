@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from malha import curva, ruido
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); PG = os.path.join(RAIZ, 'assets', 'parchment'); VX = os.path.join(RAIZ, 'assets', 'vfx')
-PAGINAS = ['onca', 'espada', 'escudo', 'lanca', 'defensor', 'lobo', 'dragao', 'fenix', 'serpente', 'sabre', 'aranha', 'escudo2']          # a ordem é o número da página
+PAGINAS = ['onca', 'espada', 'escudo', 'lanca', 'defensor', 'lobo', 'dragao', 'fenix', 'serpente', 'golem', 'mancha_viva', 'olho']          # a ordem é o número da página
 
 
 def traco(d, pts, larg, c=255, n=26, ini=.25, fim=.10):

@@ -1,0 +1,94 @@
+class_name CombatManager
+extends Node3D
+## Tudo que acerta e é acertado: armas, golpes dos monstros, orbes, escolha de alvo e efeitos de impacto.
+
+signal venceu(e: InkEnemy)
+const TIPOS := {"mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
+var inimigos: Array[InkEnemy] = []
+var fx := InkFx.new()
+var orbes: Array[InkOrb] = []
+var sem_mouse := false                         # testes automáticos
+
+func _ready() -> void:
+	add_child(fx)
+	Game.combate = self
+
+func cria(tipo: String, p: Vector3, opcoes := {}) -> InkEnemy:
+	var e: InkEnemy = load(TIPOS[tipo]).new()
+	e.tipo = tipo
+	for k: String in opcoes: e.set(k, opcoes[k])
+	add_child(e); e.global_position = p; inimigos.append(e)
+	return e
+
+func tira(e: InkEnemy) -> void: inimigos.erase(e)
+
+func limpa() -> void:
+	for e: InkEnemy in inimigos.duplicate(): e.queue_free()
+	inimigos.clear()
+	for o: InkOrb in orbes.duplicate(): o.queue_free()
+	orbes.clear()
+
+func vivos() -> int: return inimigos.filter(func(e: InkEnemy) -> bool: return e.vivo()).size()
+
+# ---------------------------------------------------------------- alvos
+## O melhor alvo: perto, e de preferência na frente.
+func alvo_de(p: Vector3, lado: float, alcance: float) -> InkEnemy:
+	var melhor: InkEnemy = null; var nota := 1e9
+	for e in inimigos:
+		if not e.vivo() or not e.alvejavel: continue
+		var d := e.centro() - p; d.y *= 0.5; var l := maxf(d.length() - e.raio, 0.0)
+		if l > alcance: continue
+		if d.x * lado < -0.2: l = l * 1.8 + 1.0
+		if l < nota: nota = l; melhor = e
+	return melhor
+
+func perto_de(p: Vector3, r: float) -> InkEnemy:
+	for e in inimigos:
+		if e.vivo() and e.alvejavel and e.centro().distance_to(p) < r + e.raio: return e
+	return null
+
+func pontos_de_alvo(p: Vector3, alcance: float) -> Array:
+	var l: Array = []
+	for e in inimigos:
+		if e.vivo() and e.alvejavel and e.centro().distance_to(p) < alcance: l.append(e.centro())
+	return l
+
+# ---------------------------------------------------------------- golpes do lado do Sakray
+## Um trecho de lâmina passa pelos inimigos. `ja` guarda quem já levou este golpe.
+func arma_toca(a: Vector3, b: Vector3, r: float, dano: float, forca: float, ja: Dictionary, de: Vector3) -> int:
+	var n := 0
+	for e: InkEnemy in inimigos.duplicate():
+		if ja.has(e) or not e.vivo(): continue
+		var p := e.global_position; var q := Geometry3D.get_closest_points_between_segments(a, b, p + Vector3(0, e.raio, 0), p + Vector3(0, maxf(e.alto - e.raio, e.raio + 0.01), 0)); var d := q[0].distance_to(q[1])
+		if d > r + e.raio: continue
+		ja[e] = true; n += 1; acerta(e, dano, forca, q[0].lerp(q[1], 0.5), de)
+	for o: InkOrb in orbes.duplicate():
+		if o.hostil and Geometry3D.get_closest_point_to_segment(o.global_position, a, b).distance_to(o.global_position) < r + 0.45: o.rebate(de)
+	return n
+
+func acerta(e: InkEnemy, dano: float, forca: float, onde: Vector3, de: Vector3) -> void:
+	var dir := e.centro() - de; dir.y = 0.0; dir = dir.normalized() if dir.length() > 0.01 else Vector3.RIGHT
+	onde.z += 0.35; e.recebe(dano, dir, forca); fx.clarao(onde, 1.1 + forca * 0.12, 0.15, 1.1, 1.3); fx.respingo(onde, dir + Vector3(0, 0.35, 0.2), 4.0 + forca * 0.6, 12 + int(forca), InkFx.SOMBRA if e.hostil else InkFx.AZUL, 0.12)
+	Game.congela(0.035 + 0.008 * forca); Game.cam.treme(0.12 + 0.045 * forca); Sound.toca("impacto", 0.0, randf_range(0.92, 1.1)); Game.jogador.tinta.soma(1.6); Game.jogador.soma_brilho(2.6 + forca * 0.3)
+
+## Dano em área (portais, golens, explosões do lado do Sakray).
+func explode(p: Vector3, r: float, dano: float, forca: float) -> void:
+	fx.respingo(p, Vector3.UP, 6.0, 20, InkFx.AZUL, 0.15); fx.clarao(p, r * 1.6, 0.22, 1.2); Game.cam.treme(0.3)
+	for e: InkEnemy in inimigos.duplicate():
+		if e.vivo() and e.centro().distance_to(p) < r + e.raio: acerta(e, dano, forca, e.centro().lerp(p, 0.4), p - Vector3(Game.jogador.lado, 0, 0))
+
+## A arma girando devolve os orbes que tocarem o disco.
+func rebate(p: Vector3, r: float, de: Vector3) -> void:
+	for o: InkOrb in orbes.duplicate():
+		if o.hostil and o.global_position.distance_to(p) < r: o.rebate(de); Game.jogador.soma_brilho(8.0); Game.jogador.tinta.soma(5.0)
+
+# ---------------------------------------------------------------- golpes dos monstros
+## Golpe em arco: acerta se o Sakray estiver a menos de `r` do ponto. Devolve o resultado da defesa.
+func golpe_em(p: Vector3, r: float, dano: float, de: Vector3) -> String:
+	var j := Game.jogador; var c := j.global_position; var q := Geometry3D.get_closest_point_to_segment(p, c + Vector3(0, 0.25, 0), c + Vector3(0, 1.35, 0))
+	if q.distance_to(p) > r + 0.25: return "longe"
+	return j.recebe(dano, de)
+
+func atira(de: Vector3, para: Vector3, dano: float, vel := 7.0, dono_: InkEnemy = null) -> InkOrb:
+	var o := InkOrb.new(); add_child(o); o.global_position = de; o.vel = (para - de).normalized() * vel; o.dano = dano; o.autor = dono_; orbes.append(o)
+	return o

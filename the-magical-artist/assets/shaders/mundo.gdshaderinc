@@ -18,4 +18,4 @@ float ar(vec3 w) {
 	f = max(f, (1.0 - smoothstep(0.0, nevoa_alc.w, w.y - nevoa_alc.z)) * smoothstep(nevoa_alc.x * 0.45, nevoa_alc.x, w.z) * 0.6);
 	return f * nevoa.a;
 }
-float escuro() { return 1.0 - penumbra * 0.62; }
+float escuro() { return 1.0 - penumbra * 0.52; }

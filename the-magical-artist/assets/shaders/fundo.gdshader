@@ -31,5 +31,5 @@ void fragment() {
 		c = mix(mix(pp, vec3(0.42, 0.38, 0.44), smoothstep(0.62, 0.8, h) * smoothstep(0.22, 0.05, l) * 0.7), c, cor);
 	}
 	c += vec3(0.10, 0.34, 1.0) * bd * 0.35;
-	ALBEDO = c * pow(1.0 - penumbra * 0.60, 2.2);
+	ALBEDO = c * pow(1.0 - penumbra * 0.50, 2.2);
 }

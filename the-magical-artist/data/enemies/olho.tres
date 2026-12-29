@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Olho da Tinta"
+vida = 26.0
+dano = 9.0
+velocidade = 2.2
+raio = 0.55
+alto = 1.15
+escala = 1.0
+tinta = 12.0
+brilho = 9.0
+imagens = 6
+pagina = "olho"

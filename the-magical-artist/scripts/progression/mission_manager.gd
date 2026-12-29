@@ -1,0 +1,2 @@
+class_name MissionManager
+extends Node
