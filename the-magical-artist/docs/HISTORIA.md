@@ -51,21 +51,36 @@ O Apagador é o espelho de Sakray. Os dois perderam quem amavam. Um decidiu apag
 
 **No jogo**, sete anos depois:
 1. **A volta.** A vila é papel e lápis; só em volta de Sakray existe cor. A Tinta: "Faz sete anos que você não volta." "Não tem ninguém para me esperar." "Tem, sim. Olhe de perto."
-2. **Lia.** Uma menina apagada no meio de um desenho no chão. Ele a pinta de volta. Para ela passou um segundo. Ela viu a sombra: "Ela estava chorando."
+2. **Solveig.** Uma menina apagada no meio de um desenho no chão. Ele a pinta de volta. Para ela passou um segundo. Ela viu a sombra: "Ela estava chorando."
 3. **A praça.** Ele pinta a primeira arma no papiro, a **Lança de Tinta**, e a cor inunda a vila.
-4. **Dona Cema.** Manchas Vivas cercam a vendedora de tintas apagada. Ele vence, salva, e ela enche a pena dele de tinta.
+4. **Leif.** Manchas Vivas cercam o vendedor de papiros e mapas, apagado. Ele vence, salva, e Leif enche a pena dele de tinta.
 5. **A casa azul.** Na porta dos pais há só duas marcas na parede. Ele pinta uma vez, duas, e nada acontece. "Quem é apagado espera, Sakray. Quem morre, vai."
 6. **A fera da floresta.** Uma **Onça de Tinta gigante**, dominada pela Sombra. Ele vence e captura a imagem. A lembrança: foi a mãe dele quem pintou a onça, para cuidar do filho. Ela é a primeira amiga.
 7. **O Portão da Onça.** O papiro em branco esperava essa imagem. Ele pinta, o portão abre.
 8. **O rio de tinta.** Primeiro vestígio, uma folha da mãe: "O mestre não veio hoje. Deixou um bilhete: cor é só um jeito bonito de mentir."
-9. **Seu Bento.** O velho guarda da ruína, apagado na frente do Portão da Espada. Ele ensina que as armas do livro são muitas, e o livro mostra o **Portal das Luzes**.
-10. **O Golem.** Atrás de Sakray está Tomé, um menino apagado. O golem ergue os braços. Sakray não corre: fica na frente, como os pais ficaram. O **Defensor** desperta. "O último traço deles ficou em você."
+9. **Sten.** O velho guardião da ruína, apagado na frente do Portão da Espada. Ele ensina que as armas do livro são muitas, e o livro mostra o **Portal das Luzes**.
+10. **O Golem.** Atrás de Sakray está Aidan, um menino apagado. O golem ergue os braços. Sakray não corre: fica na frente, como os pais ficaram. O **Defensor** desperta. "O último traço deles ficou em você."
 11. **A imagem do Golem.** A lembrança: as crianças da vila o fizeram de barro e tinta para vigiar a noite.
 12. **O Azul Primeiro**, o primeiro artefato.
 13. **A voz.** A parede da ruína escurece: uma sombra enorme, dois olhos vermelhos. "Você tem a mão dela." "Quem é você?" "Traga as outras cores e eu conto." Pela primeira vez, a Tinta não responde quando Sakray pergunta. Continua na Parte 2.
 
-## Moradores
-- **Lia**, 7 anos: desenha no chão, repara em tudo, faz a pergunta que os adultos evitam.
-- **Dona Cema**: vende tinta, fala muito para não chorar.
-- **Seu Bento**: guardava a ruína; conheceu os pais de Sakray quando eram aprendizes.
-- **Tomé**: menino calado, abraçado a uma onça de madeira.
+## Elenco
+Os desenhos são do autor. Os nomes são nórdicos e celtas e ficam só em `data/elenco.json`; no código cada um é chamado pelo papel.
+
+**Parte 1**
+- **Solveig** (`menina`, "força do sol"), 7 anos: desenha no chão, repara em tudo, faz a pergunta que os adultos evitam. É a primeira cor que volta ao mundo.
+- **Leif** (`mapeiro`, "herança"): vende papiros e mapas, fala muito para não chorar. Vai cruzar o caminho de Sakray em todos os mundos.
+- **Sten** (`guardiao`, "pedra"): guardava a ruína; conheceu os pais de Sakray quando eram aprendizes.
+- **Aidan** (`menino`, "pequeno fogo"): calado, de braços cruzados, abraçado a uma onça de madeira quando ninguém olha.
+
+**Companheiros dos próximos mundos** (segunda folha do autor; no começo Sakray está sozinho)
+| Quem | Nome | Significado |
+|---|---|---|
+| guerreira da katana, máscara e olhos violeta | **Sigrid** | vitoriosa |
+| garoto de cabelo branco e óculos de proteção | **Dylan** | filho do mar |
+| raposa do leque | **Freya** | beleza e magia |
+| monge das manoplas e do colar de contas | **Bjorn** | urso |
+| bruxa do chapéu grande e orbe | **Morgana** | a feiticeira das lendas |
+| garoto lobo | **Gunnar** | guerreiro |
+| feiticeira dos chifres e do cajado | **Astrid** | elegante e atemporal |
+| garota do canhão de tinta | **Brigid** | a exaltada |
