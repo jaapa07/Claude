@@ -23,4 +23,4 @@ func luz(v: float, seg := 0.8) -> void:
 	for l in _claros: tw.tween_property(l, "light_energy", 0.55 * v, seg)
 
 func acompanha(_cam: Camera3D, _foco: Vector3, _dt: float) -> void:
-	var n := ar_cor.srgb_to_linear(); RenderingServer.global_shader_parameter_set("nevoa", Vector4(n.r, n.g, n.b, 0.18)); RenderingServer.global_shader_parameter_set("sombra_cor", Vector4(0.22, 0.17, 0.42, 1)); RenderingServer.global_shader_parameter_set("nevoa_alc", Vector4(-3.0, -11.0, 0.0, 0.01))
+	var n := ar_cor.srgb_to_linear(); RenderingServer.global_shader_parameter_set("nevoa", Vector4(n.r, n.g, n.b, 0.18)); RenderingServer.global_shader_parameter_set("sombra_cor", Vector4(0.22, 0.17, 0.42, 1)); RenderingServer.global_shader_parameter_set("nevoa_alc", Vector4(-3.0, -11.0, 0.0, 0.01)); RenderingServer.global_shader_parameter_set("rendilhado", 0.0)

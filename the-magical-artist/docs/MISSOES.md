@@ -1,0 +1,134 @@
+# Como escrever uma missão
+
+Uma missão é uma lista de passos em `data/missoes/<mundo>.json`. O jogo lê o arquivo e executa um passo depois do outro. Missão nova não pede código. Só uma cena que não se repete vira um arquivo em `scripts/story/`.
+
+Quem executa: `scripts/progression/mission_manager.gd`. Cada missão é um ponto de salvamento: ao começar, o jogo salva, enche a vida e devolve 40 de tinta.
+
+## O arquivo
+
+| Campo | O que é |
+|---|---|
+| `mundo`, `parte`, `titulo` | nome da fase em `data/fases/`, número da parte e título |
+| `prologo` | painéis da abertura |
+| `portoes` | `[marco, desenho]`: portões de papiro que já nascem fechados |
+| `gente` | quem está no caminho: `quem`, `x`, `z`, `lado`, `giz` (desenho no chão) |
+| `folhas` | vestígios soltos na fase: `id`, `x`, `z`, `alto` |
+| `quedas` | o que a Tinta diz quando o Sakray cai em luta (uma por vez) |
+| `missoes` | lista de `{id, titulo, inicio: {x}, passos: [...]}` |
+
+`x` é a posição ao longo do caminho, em metros. `z` é a profundidade: negativo vai para o fundo. A altura do chão é calculada pelo jogo.
+
+## Nomes
+
+Nenhum nome de personagem fica escrito em fala ou em código. Use o papel entre chaves: `{menina}`, `{mapeiro}`, `{guardiao}`, `{menino}`, `{heroi}`. O nome de verdade mora em `data/elenco.json`; trocar lá troca no jogo inteiro.
+
+## Os rostos presos
+
+Todos, menos o Sakray, começam como sombra. O estado de cada um fica salvo em `rostos`.
+
+| Estado | Aparência | Nome na fala | Passo que leva até ele |
+|---|---|---|---|
+| 0 | corpo em cacos, fendas violeta e vermelhas | ??? | começo do jogo |
+| 1 | cacos presos por linhas azuis, rosto oco, já fala | ??? | `pintar_pessoa` |
+| 2 | a pessoa inteira | o nome de verdade | `rostos`, depois da captura do monstro que a guarda |
+
+Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` e o `menino`. Antes do estado 2 ninguém pode dizer o nome da pessoa, nem ela mesma. O conferidor (abaixo) acusa quando uma fala quebra essa regra.
+
+## Passos em que o jogador joga
+
+| Passo | Campos |
+|---|---|
+| `ir` | `x`; `raio` (0.5); `perto: true` se passar do ponto não vale |
+| `luta` | `arena: [x1, x2]`, `ondas: [[[monstro, x, z], ...], ...]`; `dist` da câmera, `musica`, `depois` (música seguinte), `volta_x` (onde recomeça) |
+| `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
+| `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz |
+
+Quem cai em luta volta com a vida cheia e repete a mesma luta.
+
+## Passos de cena
+
+| Passo | Campos |
+|---|---|
+| `fala` | `quem`, `texto`; `cara` (`grito`, `fechado`) |
+| `voz` | `quem`, `texto`: fala no alto da tela, sem parar o jogador |
+| `camera` | `de`, `para` (`[x, altura, z]`), `seg`, `fov`; `espera: false` segue sem esperar; `volta: true` devolve ao jogo |
+| `pintar_pessoa` | `quem`; `lado_dele` (-1 ou 1) |
+| `papiro` | `desenho`, `tam`, `pos`, `giro`, `dist`; `arma` ou `pagina` que sai dele |
+| `portao` | `marco`: pinta o portão e o abre |
+| `captura` | `antes` (falas): desenha o chefe vencido no livro |
+| `rostos` | `pessoas: [{quem, falas}]`, `antes`, `depois`; `lado` (para onde a luz sai); `perto: true` acontece na frente do Sakray |
+| `memoria` | `paineis`, `resumo` (vai para o diário), `depois` |
+| `vestigio` | `id`, `titulo`, `texto`, `nota`, `depois` |
+| `cena` | `nome` do arquivo em `scripts/story/` e os campos que ela pede |
+
+`falas` são sempre listas de `[quem, texto]` ou `[quem, texto, cara]`.
+
+## Passos rápidos
+
+| Passo | Campos |
+|---|---|
+| `cor` | `ate` (até que x o mundo ganha cor), `seg`, `aura` (raio de cor em volta do Sakray), `espera` |
+| `objetivo` | `texto` (vazio apaga) |
+| `lugar` | `nome`, `linha`: nome do lugar pintado na tela |
+| `musica` | `nome` (`exploracao`, `combate`, `chefe`, `triste` ou vazio), `seg` |
+| `interior` | `peca`, `meio`, `x`, `z`, `z0`, `z1`, `dist`, `cam`; `sai: true` volta para fora |
+| `pagina` | `nome`; `mostra: false` ganha sem o cartão |
+| `ganha` | `que` (`tinta`, `vida`, `especial`, `cura`), `quanto` |
+| `gente` | põe alguém no caminho no meio da missão |
+| `muro` | `x`: até onde o Sakray pode ir (sem `x`, livre) |
+| `espera`, `salvar`, `fim` | `seg`; os outros não têm campos |
+
+## Exemplo
+
+```json
+{"id": "ponte", "titulo": "A ponte quebrada", "inicio": {"x": 40.0}, "passos": [
+	{"tipo": "objetivo", "texto": "Atravesse a ponte"},
+	{"tipo": "ir", "x": 48.0},
+	{"tipo": "luta", "arena": [44.0, 58.0], "ondas": [[["mancha_viva", 52.0]], [["olho", 55.0], ["mancha_viva", 50.0]]]},
+	{"tipo": "fala", "quem": "tinta", "texto": "Alguém passou por aqui antes de nós."},
+	{"tipo": "cor", "ate": 60.0}
+]}
+```
+
+## Conferir antes de jogar
+
+```bash
+python3 tools/testes/confere_dados.py
+```
+
+Aponta papel que não existe, nome dito antes da hora, fala longa demais, imagem ou som que falta.
+
+## O robô que joga
+
+Joga sozinho, sem tela, e imprime cada passo. Termina com um resumo; se travar, sai com erro.
+
+```bash
+godot --headless --path . --fixed-fps 60 -- --robo
+```
+
+| Opção | O que faz |
+|---|---|
+| `--missao=5` | começa na missão 5 (a primeira é 0) |
+| `--ate=rio` | para quando a missão `rio` termina |
+| `--continua` | escolhe "Continuar" no menu (testa o jogo salvo) |
+| `--cai` | perde a primeira luta de propósito e confere se ela recomeça com vida cheia |
+| `--pula` | aperta "Pular" em toda cena |
+| `--dedos` | joga só com toques na tela e acusa toque que vire outro comando |
+
+Fotos de um momento exato (precisa de tela; em servidor, use `xvfb-run`):
+
+```bash
+godot --path . --fixed-fps 60 -- --robo --missao=5 --fotos=/tmp/fotos --passos=onca:7@4.2+8.2,onca:5@3
+```
+
+`onca:7@4.2` é a missão `onca`, passo 7, 4,2 segundos depois de ele começar. `--telas=livro0,livro1,livro2,pausa,jogo` fotografa o livro e a pausa.
+
+## Outras opções do jogo
+
+Valem na linha de comando (`-- --nome`) e no endereço da página (`?nome`).
+
+| Opção | O que faz |
+|---|---|
+| `missao=N` | começa direto em uma missão, com o que já teria ganho |
+| `toque` | mostra os botões de toque no computador |
+| `area=e,t,d,b` | simula a área segura do celular (esquerda, topo, direita, base) |

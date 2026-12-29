@@ -4,6 +4,7 @@ shader_type canvas_item;
 uniform sampler2D ordem : filter_linear;
 uniform float estado = 2.0;
 uniform float cacos = 6.5;
+uniform float semente = 0.0;               // cada pessoa quebra de um jeito
 const vec3 ROXO = vec3(0.42, 0.12, 1.0);
 const vec3 SANGUE = vec3(1.0, 0.06, 0.20);
 const vec3 AZUL = vec3(0.10, 0.46, 1.0);
@@ -15,7 +16,7 @@ void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	if (estado < 1.995) {
 		float s = estado < 1.0 ? mix(1.0, 0.45, estado) : mix(0.45, 0.0, estado - 1.0), voz = clamp(estado, 0.0, 1.0), volta = clamp(estado - 1.0, 0.0, 1.0);
-		vec2 g = UV * cacos, ip = floor(g), fp = fract(g), perto = vec2(0.0), id = vec2(0.0); float d1 = 9.0, fenda = 9.0;             // em que caco este ponto está, e a que distância da fenda
+		vec2 g = UV * cacos + semente * vec2(7.31, 3.77), ip = floor(g), fp = fract(g), perto = vec2(0.0), id = vec2(0.0); float d1 = 9.0, fenda = 9.0;             // em que caco este ponto está, e a que distância da fenda
 		for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 o = vec2(float(x), float(y)), r = o + dado(ip + o) - fp; float d = dot(r, r); if (d < d1) { d1 = d; perto = r; id = ip + o; } }
 		for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec2 o = vec2(float(x), float(y)), r = o + dado(ip + o) - fp, q = r - perto; if (dot(q, q) > 0.0001) fenda = min(fenda, dot(0.5 * (perto + r), normalize(q))); }
 		vec2 sorte = dado(id + 11.0); float solto = step(0.80, sorte.x);

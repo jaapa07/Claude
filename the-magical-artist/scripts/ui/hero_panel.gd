@@ -22,6 +22,7 @@ func _process(dt: float) -> void:
 	var c := "grito" if j.estado == PlayerController.DANO else ("fechado" if j.estado == PlayerController.VENCIDO else "")
 	if c != _cara or _rosto.texture == null: _cara = c; _rosto.texture = Cast.retrato("heroi", c)
 	var at: Array = Game.invocacoes.ativos if Game.invocacoes else []
+	for v: SummonSlot in _vagas: v.visible = not Game.dados.paginas.is_empty()
 	for i in 3: (_vagas[i] as SummonSlot).quem = at[i] if i < at.size() and is_instance_valid(at[i]) else null
 
 class SummonSlot extends Control:

@@ -24,7 +24,7 @@ func _comandos() -> void:
 	var l := [["mover", "Andar", "polegar esquerdo"], ["atacar", "Atacar (segure: guiar a arma)", "espada"], ["defender", "Defender (na hora certa: aparar)", "escudo"], ["pular", "Pular", "seta para cima"], ["esquivar", "Esquivar", "setas de lado"], ["pagina", "Chamar uma página", "toque na carta"], ["livro", "Abrir o livro", "livro"], ["especial", "Portal das Luzes, com o círculo cheio", "sol"]]
 	var ic := {"mover": "mao", "atacar": "espada", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol"}
 	for i in l.size():
-		var yy := y + 56 + i * 50; add_child(UiKit.figura(UiKit.icone(ic[l[i][0]]), Rect2(x + 14, yy + 1, 34, 34), Color("2450b8"))); var a := UiKit.rotulo(l[i][1], 22, UiKit.TINTA, "interface"); a.position = Vector2(x + 62, yy - 2); add_child(a); var b := UiKit.rotulo(l[i][2] if Game.toque else Game.tecla(l[i][0]), 18, UiKit.CINZA, "interface"); b.position = Vector2(x + 62, yy + 22); add_child(b)
+		var yy := y + 56 + i * 50; add_child(UiKit.figura(UiKit.icone(ic[l[i][0]]), Rect2(x + 14, yy + 1, 34, 34), Color("2450b8"))); var a := UiKit.rotulo(l[i][1], 22, UiKit.TINTA, "interface"); a.position = Vector2(x + 62, yy - 2); add_child(a); var b := UiKit.rotulo(l[i][2] if Game.toque else Game.tecla(l[i][0]), 20, UiKit.CINZA, "interface"); b.position = Vector2(x + 62, yy + 21); add_child(b)
 
 func _input(e: InputEvent) -> void:
 	if visible and e.is_action_pressed("pausa"): get_viewport().set_input_as_handled(); fecha()

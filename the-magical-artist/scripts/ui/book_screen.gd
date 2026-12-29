@@ -40,8 +40,9 @@ func _limpa(c: Control) -> void:
 	for n in c.get_children(): c.remove_child(n); n.queue_free()
 
 func _txt(pai: Control, s: String, p: Vector2, tam: int, cor: Color, fonte := "historia", larg := 0.0, centro := false) -> Label:
-	var l := UiKit.rotulo(s, tam, cor, fonte); l.position = p; pai.add_child(l)
-	if larg > 0.0: l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.size.x = larg
+	var l := UiKit.rotulo(s, tam, cor, fonte)
+	if larg > 0.0: l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = larg          # antes de entrar na tela: depois disso a largura mínima já ficou guardada
+	l.position = p; pai.add_child(l)
 	if centro: l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
@@ -65,17 +66,22 @@ func _paginas(esc: Color) -> void:
 		var r := Rect2(66 + (k % 3) * 140, 108 + (k / 3) * 206, 118, 162); var p: String = ORDEM[k]
 		if Game.tem(p): var c := PageCard.new(r.size); c.pagina = p; c.position = r.position; c.marcada = k == _i; _esq.add_child(c); _cartas.append(c)
 		else:
-			_esq.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color(0.86, 0.82, 0.74, 0.9))); _esq.add_child(UiKit.figura(UiKit.tx("enso_fino.png"), Rect2(r.position + Vector2(24, 26), Vector2(70, 70)), Color(UiKit.CINZA, 0.6))); var falta := _imagens(p); if falta != "": _txt(_esq, falta, r.position + Vector2(0, 108), 20, UiKit.CINZA, "interface", 118, true)
+			_esq.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color(0.86, 0.82, 0.74, 0.9))); _vulto(_esq, p, Rect2(r.position + Vector2(10, 16), Vector2(98, 92)), 0.16); var falta := _imagens(p); _txt(_esq, falta if falta != "" else "?", r.position + Vector2(0, 114), 25, UiKit.CINZA, "interface", 118, true)
 			if k == _i: var m := ReferenceRect.new(); m.border_color = UiKit.OURO; m.border_width = 4; m.editor_only = false; m.position = r.position - Vector2(4, 4); m.size = r.size + Vector2(8, 8); m.mouse_filter = Control.MOUSE_FILTER_IGNORE; _esq.add_child(m)
 		_areas.append([_esq, r, _escolhe.bind(k)])
 	var pg := escolhida(); var fi := SummonManager.ficha(pg)
-	if not Game.tem(pg): _txt(_dir, "Página em branco", Vector2(36, 60), 40, UiKit.CINZA, "titulo", 430, true); _txt(_dir, _imagens(pg, true), Vector2(50, 230), 28, UiKit.CINZA, "historia", 400, true); return
+	if not Game.tem(pg): _txt(_dir, "Página em branco", Vector2(36, 60), 40, UiKit.CINZA, "titulo", 430, true); _vulto(_dir, pg, Rect2(76, 128, 348, 214), 0.15); _txt(_dir, _imagens(pg, true), Vector2(50, 366), 28, UiKit.CINZA, "historia", 400, true); return
 	var t: Texture2D = load("res://assets/parchment/%s.png" % pg); var h := 176.0; var w := minf(h * t.get_width() / float(t.get_height()), 330.0); h = w * t.get_height() / float(t.get_width()); _dir.add_child(UiKit.figura(t, Rect2(250 - w / 2, 34 + (176 - h) / 2, w, h))); _txt(_dir, fi.titulo, Vector2(36, 212), 44, esc, "titulo", 430, true); _txt(_dir, fi.descricao, Vector2(52, 276), 25, esc, "historia", 400, true)
 	var k0 := [["gota", str(int(fi.custo)), "tinta"], ["sol", "%d s" % int(fi.duracao), "em cena"], ["livro", "%d s" % int(fi.descanso), "descanso"]]
-	for k in 3: var x := 56 + k * 136; _dir.add_child(UiKit.figura(UiKit.icone(k0[k][0]), Rect2(x, 372, 34, 34), Color("2450b8"))); _txt(_dir, k0[k][1], Vector2(x + 38, 366), 27, esc, "interface"); _txt(_dir, k0[k][2], Vector2(x + 38, 392), 18, UiKit.CINZA, "interface")
+	for k in 3: var x := 56 + k * 136; _dir.add_child(UiKit.figura(UiKit.icone(k0[k][0]), Rect2(x, 372, 34, 34), Color("2450b8"))); _txt(_dir, k0[k][1], Vector2(x + 38, 362), 27, esc, "interface"); _txt(_dir, k0[k][2], Vector2(x + 38, 390), 21, UiKit.CINZA, "interface")
 	_botao(_dir, "Chamar", Rect2(50, 428, 196, 72), Color("1d47b8"), _chama)
 	for k in 4: var ja: bool = Game.invocacoes.atalho(k) == pg; _botao(_dir, str(k + 1), Rect2(258 + k * 52, 436, 50, 56), Color("b8862a") if ja else UiKit.CINZA, _guarda.bind(k))
-	_txt(_dir, "guardar no atalho", Vector2(262, 494), 18, UiKit.CINZA, "interface")
+	_txt(_dir, "guardar no atalho", Vector2(258, 494), 22, UiKit.CINZA, "interface", 208, true)
+
+## O desenho que ainda falta, só como marca no papel.
+func _vulto(pai: Control, p: String, r: Rect2, forca: float) -> void:
+	var t: Texture2D = load("res://assets/parchment/%s.png" % p); if t == null: return
+	var k := minf(r.size.x / t.get_width(), r.size.y / t.get_height()); var s := t.get_size() * k; pai.add_child(UiKit.figura(t, Rect2(r.get_center() - s / 2, s), Color(UiKit.TINTA, forca)))
 
 func _imagens(p: String, longo := false) -> String:
 	var a := "res://data/enemies/%s.tres" % p
@@ -91,7 +97,7 @@ func _rostos(esc: Color) -> void:
 		var q: String = l[k]; var e := Cast.estado(q); var pai := _esq if k < 6 else _dir; var i := k % 6; var r := Rect2((60 if pai == _esq else 42) + (i % 3) * 140, 112 + (i / 3) * 206, 126, 142); pai.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color.WHITE if e == 2 else Color(0.60, 0.58, 0.62) if e == 1 else Color(0.44, 0.43, 0.50)))
 		if e == 2: pai.add_child(UiKit.figura(UiKit.tx("respingo.png"), Rect2(r.position + Vector2(-2, -6), Vector2(130, 130)), Color(Cast.cor(q), 0.55)))
 		var t := Cast.retrato(q)
-		if t: var f := UiKit.figura(t, Rect2(r.position + Vector2(-3, 6), Vector2(132, 132))); f.material = UiKit.retrato_mat(e); pai.add_child(f)
+		if t: var f := UiKit.figura(t, Rect2(r.position + Vector2(-3, 6), Vector2(132, 132))); f.material = UiKit.retrato_mat(e, q); pai.add_child(f)
 		else: _txt(pai, "?", r.position + Vector2(0, 26), 72, Color(UiKit.PAPEL, 0.30), "titulo", 126, true)
 		_txt(pai, Cast.nome(q), r.position + Vector2(-6, 144), 25, esc if e == 2 else UiKit.CINZA, "titulo", 138, true)
 

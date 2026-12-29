@@ -29,19 +29,32 @@ func solta() -> void:
 	for k: int in _dedos: _larga(_dedos[k])
 	_dedos.clear(); Game.toque_dir = Vector2.ZERO
 
+## Começou uma cena com o dedo na tela: os botões se soltam, mas o polegar do direcional fica guardado e volta a valer quando ela acaba.
+func _descansa() -> void:
+	for k: int in _dedos.keys():
+		if _dedos[k].tipo == "dir": _dedos[k].parado = true; Game.toque_dir = Vector2.ZERO
+		else: _larga(_dedos[k]); _dedos.erase(k)
+
+func _notification(o_que: int) -> void: if o_que == NOTIFICATION_APPLICATION_FOCUS_OUT or o_que == NOTIFICATION_WM_WINDOW_FOCUS_OUT: solta()
+
 func _larga(d: Dictionary) -> void:
 	if d.tipo == "botao" and d.acao not in ["livro", "pausa"]: Input.action_release(d.acao)
 	elif d.tipo == "pagina": Input.action_release("pagina_%d" % (d.i + 1))
 	elif d.tipo == "dir": Game.toque_dir = Vector2.ZERO; _ponta = _base
 
 func _input(e: InputEvent) -> void:
-	if not _ativo(): return
+	if not Game.toque or not is_visible_in_tree(): return
+	var vale := _ativo()
 	if e is InputEventScreenTouch:
-		if e.pressed:
-			if _comeca(e.index, e.position): get_viewport().set_input_as_handled()
-		elif _dedos.has(e.index): _larga(_dedos[e.index]); _dedos.erase(e.index); get_viewport().set_input_as_handled()
-	elif e is InputEventScreenDrag and _dedos.has(e.index): _move(_dedos[e.index], e.position); get_viewport().set_input_as_handled()
-	elif e is InputEventMouse and e.device == InputEvent.DEVICE_ID_EMULATION: get_viewport().set_input_as_handled()
+		if e.pressed and vale and _comeca(e.index, e.position): get_viewport().set_input_as_handled()
+		elif not e.pressed and _dedos.has(e.index):
+			_larga(_dedos[e.index]); _dedos.erase(e.index)
+			if vale: get_viewport().set_input_as_handled()
+	elif e is InputEventScreenDrag:
+		if not _dedos.has(e.index) and vale: _direcional(e.index, e.position - e.relative)                   # o dedo já estava na tela quando a cena acabou
+		if _dedos.has(e.index):
+			_dedos[e.index].p = e.position
+			if vale: _move(_dedos[e.index], e.position); get_viewport().set_input_as_handled()
 
 func _comeca(i: int, p: Vector2) -> bool:
 	for k in cartas.size():
@@ -57,10 +70,12 @@ func _comeca(i: int, p: Vector2) -> bool:
 		elif melhor == "pausa": pediu_pausa.emit()
 		else: Input.action_press(melhor)
 		return true
-	if p.x < size.x * 0.48 and p.y > size.y * 0.22:
-		for k: int in _dedos: if _dedos[k].tipo == "dir": return false
-		_base = Vector2(clampf(p.x, margem.x + 70, size.x), clampf(p.y, 120, size.y - margem.w - 60)); _ponta = p; _dedos[i] = {"tipo": "dir"}; _move(_dedos[i], p); return true
-	return false
+	return _direcional(i, p)
+
+func _direcional(i: int, p: Vector2) -> bool:
+	if p.x > size.x * 0.48 or p.y < size.y * 0.22: return false
+	for k: int in _dedos: if _dedos[k].tipo == "dir": return false
+	_base = Vector2(clampf(p.x, margem.x + 70, size.x), clampf(p.y, 120, size.y - margem.w - 60)); _ponta = p; _dedos[i] = {"tipo": "dir", "p": p, "parado": false}; _move(_dedos[i], p); return true
 
 func _move(d: Dictionary, p: Vector2) -> void:
 	if d.tipo != "dir": return
@@ -75,7 +90,10 @@ func _especial() -> bool: return Game.dados.especial and Game.jogador != null an
 
 func _process(dt: float) -> void:
 	visible = Game.toque
-	if not _dedos.is_empty() and not _ativo(): solta()
+	if not _ativo(): _descansa()
+	else:
+		for k: int in _dedos:
+			if _dedos[k].get("parado", false): _dedos[k].parado = false; _move(_dedos[k], _dedos[k].p)
 	modulate.a = move_toward(modulate.a, 1.0 if _ativo() else 0.0, minf(dt / maxf(Engine.time_scale, 0.05), 0.05) * 6.0)
 	if modulate.a <= 0.0 or not visible: return
 	_t += dt; var mexe := false
