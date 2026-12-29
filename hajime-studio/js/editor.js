@@ -27,7 +27,7 @@ function repoInfo() {
 }
 
 // Mostra o que mudou entre o arquivo publicado e o rascunho.
-const LABEL = { title: 'nome', tagline: 'frase', description: 'descrição', genre: 'gênero', kind: 'tipo', status: 'status', statusColor: 'cor do status', missing: 'o que falta', playHidden: 'esconder botão Jogar', repoHidden: 'esconder código no GitHub', consultOnly: 'só para consultar (sem botões)', platforms: 'plataformas', collections: 'coleções', play: 'link Jogar', version: 'versão', updated: 'atualizado em', tech: 'tecnologias' };
+const LABEL = { title: 'nome', tagline: 'frase', description: 'descrição', genre: 'gênero', kind: 'tipo', status: 'status', statusColor: 'cor do status', missing: 'o que falta', top: 'Prontos para jogar', playHidden: 'esconder botão Jogar', repoHidden: 'esconder código no GitHub', consultOnly: 'só para consultar (sem botões)', platforms: 'plataformas', collections: 'coleções', play: 'link Jogar', version: 'versão', updated: 'atualizado em', tech: 'tecnologias' };
 const show = (v) => (v === true ? 'sim' : v === false ? 'não' : v === null || v === undefined || v === '' ? '(vazio)' : Array.isArray(v) ? v.join(', ') || '(vazio)' : String(v));
 function diff(base, cur) {
   const byId = Object.fromEntries(base.map((g) => [g.id, g]));
@@ -137,6 +137,7 @@ async function mount(root) {
       <fieldset class="ed-fs"><legend>Coleções</legend>${Object.entries(COLLECTIONS).map(([k, c]) => `<label class="ed-ck"><input type="checkbox" data-arr="collections" value="${k}" ${(g.collections || []).includes(k) ? 'checked' : ''}>${esc(c.title)}</label>`).join('')}</fieldset>
       <div id="ed-mob">${mobileCheck(g)}</div>
       <fieldset class="ed-fs"><legend>Links no site</legend>
+        <label class="ed-ck"><input type="checkbox" data-top ${g.top ? 'checked' : ''}>${icon('gamepad')}Mostrar em "Prontos para jogar" (precisa do link Jogar)</label>
         <label class="ed-ck"><input type="checkbox" data-flag="playHidden" ${g.playHidden ? '' : 'checked'}>${icon('play')}Mostrar botão Jogar</label>
         <label class="ed-ck"><input type="checkbox" data-flag="repoHidden" ${g.repoHidden ? '' : 'checked'}>${icon('github')}Mostrar links do código no GitHub</label>
         <label class="ed-ck"><input type="checkbox" data-flag="consultOnly" ${g.consultOnly ? '' : 'checked'}>${icon('sliders')}Mostrar botões na página do jogo (desmarcado: só para consultar)</label>
@@ -203,6 +204,8 @@ async function mount(root) {
       } else g[k] = v;
     } else if (el.dataset.color !== undefined) {
       g.statusColor = el.value;
+    } else if (el.hasAttribute('data-top')) {
+      if (el.checked) g.top = true; else delete g.top;
     } else if (el.dataset.flag) {
       if (el.checked) delete g[el.dataset.flag]; else g[el.dataset.flag] = true;
     } else if (el.dataset.arr) {

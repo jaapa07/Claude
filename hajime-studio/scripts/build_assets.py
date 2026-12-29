@@ -55,15 +55,6 @@ SOURCES = {
             S('live/trincheira-zero/m2.png', 'tela', 'Escolha do soldado', 'capturado rodando o jogo'),
             S('live/trincheira-zero/g3.png', 'captura', 'Granada contra os inimigos no mangue', 'capturado rodando o jogo'),
             S('live/trincheira-zero/mob.png', 'captura', 'Modo Horda no celular, na horizontal, com controles de toque', 'capturado rodando o jogo')]),
- 'rpg-arcano': dict(
-   banner=S('live/rpg-arcano/t0.png', 'tela', 'Tela inicial: escolha da afinidade de origem', 'capturado rodando o jogo'),
-   cover=S('live/rpg-arcano/g1.png', 'captura', 'O aprendiz na praça da vila', 'capturado rodando o jogo'), focus=0.42,
-   gallery=[S('live/rpg-arcano/t0.png', 'tela', 'Escolha da afinidade de origem', 'capturado rodando o jogo'),
-            S('live/rpg-arcano/g1.png', 'captura', 'Capítulo 1, O Primeiro Círculo, na praça da vila', 'capturado rodando o jogo'),
-            S('live/rpg-arcano/g2.png', 'captura', 'Aprendiz de Fogo lança a Bola de Fogo', 'capturado rodando o jogo'),
-            S('live/rpg-arcano/g3.png', 'captura', "Aprendiz de Água lança o Jato d'Água", 'capturado rodando o jogo'),
-            S('live/rpg-arcano/m1.png', 'tela', 'O grimório, com magias, roda dos elementos e conquistas', 'capturado rodando o jogo'),
-            S('live/rpg-arcano/mob.png', 'tela', 'Tela inicial no celular, na horizontal', 'capturado rodando o jogo')]),
  'explorer': dict(
    banner=S('live/explorer/g2.png', 'captura', 'Téo e Caramelo na Colina do Primeiro Vento', 'capturado rodando o jogo'),
    cover=S('live/explorer/g2.png', 'captura', 'Téo e Caramelo na Colina do Primeiro Vento', 'capturado rodando o jogo'), focus=0.47,

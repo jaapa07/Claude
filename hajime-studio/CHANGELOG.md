@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0 · 2026-12-29
+- Nova vitrine **Prontos para jogar**: faixa logo abaixo do destaque na página inicial e aba no menu Jogos (`#prontos`). Mostra só os jogos marcados com `"top": true` em `data/games.json` (ou na caixa "Mostrar em Prontos para jogar" da página de edição), e só se tiverem o botão Jogar. Começa com o Warrior.
+- Explorer, Cavaleiro sideral, Cavaleiro de Valdouro e Andorinha Solar passaram para **Protótipos** (status "Protótipo", vermelho), junto com o Testes 3D. Saem do destaque e das faixas de jogos da página inicial e continuam com o botão Jogar.
+- O RPG Arcano saiu do site.
+
 ## 2.7.0 · 2026-12-25
 - 12 jogos novos dos repositórios do GitHub: **Warrior: a Aurora partida**, **Explorer**, **Maré de Vidro**, **Cavaleiro de Valdouro**, **Cavaleiro sideral**, **God Fighters**, **RPG Arcano**, **Chibi Arena**, **Molengo**, **Trincheira Zero**, **Andorinha Solar** e **Testes 3D** (protótipo com quatro cenas 3D). O glbpack ficou de fora, como pedido, e o Mmo também, porque o repositório está vazio.
 - Textos e premissas escritos só com o que está nos README e no código de cada repositório. Capa, banner e galeria com capturas reais dos jogos rodando (computador e celular), mais artes dos repositórios. Tudo também em inglês.

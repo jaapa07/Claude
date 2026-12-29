@@ -33,6 +33,7 @@ export function home() {
       <button class="ibtn" type="button" data-hero="1" aria-label="${L('Próximo destaque', 'Next featured game')}">${icon('chev-r')}</button></div></section>`;
 
   const playable = DB.games.filter((g) => g.play).sort(byUpdated);
+  const tops = DB.games.filter((g) => g.top).sort(byUpdated);
   const recent = [...DB.games].sort(byUpdated).slice(0, 10);
   const g = (name) => main().filter((x) => x.genre === name).sort(byUpdated);
   const rpg = [...g('RPG'), ...g('Plataforma'), ...g('Party')];
@@ -45,6 +46,7 @@ export function home() {
   const posts = timeline().slice(0, 4);
   const studio = DB.studio;
   return { html: `<div class="view"><h1 class="sr">${esc(studio.name || 'HAJIME GAME STUDIO')}: ${L('jogos independentes', 'independent games')}</h1>${hero}
+    ${tops.length ? rail(L('Prontos para jogar', 'Ready to play'), L('Os jogos mais completos do estúdio, escolhidos pelo criador. Abrem em nova aba.', "The studio's most complete games, picked by the creator. They open in a new tab."), tops.map((x) => card(x)), { more: '#prontos', moreLabel: L('Ver os prontos', 'See them all') }) : ''}
     ${ebookBand()}
     ${rail(L('Jogue agora, de graça', 'Play now, for free'), L('Versões para jogar no navegador. Abrem em nova aba.', 'Versions you can play in the browser. They open in a new tab.'), playable.map((x) => card(x)), { more: '#jogar', moreLabel: L('Todos os jogáveis', 'All playable games') })}
     ${rail(L('Atualizados recentemente', 'Recently updated'), L('Pela data da última alteração registrada no catálogo.', 'By the date of the last change recorded in the catalog.'), recent.map((x) => card(x)), { more: '#jogos', moreLabel: L('Ver catálogo', 'See the catalog') })}
@@ -59,7 +61,7 @@ export function home() {
     ${estr ? `<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>${L('Estratégia', 'Strategy')}</h2><p>${L('Decisões no lugar dos reflexos.', 'Decisions instead of reflexes.')}</p></div></div>${spot(estr)}</div></section>` : ''}
     ${rail(L('Jogos para celular', 'Mobile games'), L('Têm controles de toque segundo a documentação de cada jogo.', "They have touch controls, according to each game's documentation."), mobile.map((x) => card(x)), { more: '#como-jogar-no-celular', moreLabel: L('Como jogar no celular', 'How to play on mobile') })}
     <section class="sec reveal"><div class="wrap"><div class="sec-h"><div><h2>${L('Coleções', 'Collections')}</h2><p>${L('Agrupadas pelo que os jogos têm em comum.', 'Grouped by what the games have in common.')}</p></div></div><div class="tiles">${cols}</div></div></section>
-    <section class="sec band reveal"><div class="wrap"><div class="sec-h"><div><h2>${L('Experiências e protótipos', 'Experiments and prototypes')}</h2><p>${L('Testes técnicos que ficaram nas branches do repositório.', 'Technical tests that stayed in branches of the repository.')}</p></div><a class="more" href="#prototipos">${L('Ver protótipos', 'See prototypes')}${icon('chev-r')}</a></div><div class="tiles">${protos().map((x) => tile(x, x.tagline)).join('')}</div></div></section>
+    <section class="sec band reveal"><div class="wrap"><div class="sec-h"><div><h2>${L('Experiências e protótipos', 'Experiments and prototypes')}</h2><p>${L('Testes técnicos e experimentos. Alguns dá para jogar, mas não são jogos completos.', "Technical tests and experiments. Some can be played, but they aren't complete games.")}</p></div><a class="more" href="#prototipos">${L('Ver protótipos', 'See prototypes')}${icon('chev-r')}</a></div><div class="tiles">${protos().map((x) => tile(x, x.tagline)).join('')}</div></div></section>
     <section class="sec reveal"><div class="wrap"><div class="sec-h"><div><h2>${L('Diário de desenvolvimento', 'Development log')}</h2><p>${L('O que mudou nos jogos, tirado do histórico real dos repositórios.', "What changed in the games, taken from the repositories' real history. Commit messages are shown as written, not translated.")}</p></div><a class="more" href="#devlog">${L('Abrir o devlog', 'Open the devlog')}${icon('chev-r')}</a></div>
       <div class="feed">${posts.map(postHtml).join('')}</div></div></section>
     <section class="sec band reveal"><div class="wrap about-h">
@@ -102,13 +104,14 @@ function mountHero(root) {
 const PRESETS = {
   jogos: { title: L('Todos os jogos', 'All games'), text: L('Jogos e protótipos do estúdio. Combine os filtros à vontade.', 'Games and prototypes from the studio. Mix the filters as you like.') },
   jogar: { title: L('Jogar agora', 'Play now'), text: L('Jogos com versão para jogar no navegador. Os que não estão finalizados podem mudar ou ter falhas.', "Games with a version you can play in the browser. The ones that aren't finished may change or have bugs."), f: { online: true } },
+  prontos: { title: L('Prontos para jogar', 'Ready to play'), text: L('Os jogos mais completos do estúdio, escolhidos pelo criador. Ainda podem receber atualizações.', "The studio's most complete games, picked by the creator. They may still get updates."), f: { top: true } },
   'em-desenvolvimento': { title: L('Em desenvolvimento', 'In development'), text: L('Jogos com status em andamento (amarelo).', 'Games with an in-progress status (yellow).'), f: { color: 'amarelo' } },
   prototipos: { title: L('Protótipos', 'Prototypes'), text: L('Experimentos técnicos que deram origem a outros projetos ou testaram ideias.', 'Technical experiments that led to other projects or tested ideas.'), f: { kind: 'prototipo' } },
   celular: { title: L('Jogos para celular', 'Mobile games'), text: L('Segundo os READMEs, estes jogos têm controles de toque.', 'According to their READMEs, these games have touch controls.'), f: { plat: ['Celular'] } },
   favoritos: { title: L('Favoritos', 'Favorites'), text: L('Os jogos que você marcou com o coração. Ficam salvos só neste navegador.', 'The games you marked with the heart. They are saved only in this browser.'), f: { fav: true } },
 };
 
-function defaultFilters() { return { q: '', genre: [], plat: [], tech: [], status: [], kind: '', online: false, fav: false, recent: 0, sort: 'recentes' }; }
+function defaultFilters() { return { q: '', genre: [], plat: [], tech: [], status: [], kind: '', top: false, online: false, fav: false, recent: 0, sort: 'recentes' }; }
 let F = defaultFilters();
 
 export function catalog(route) {
@@ -150,7 +153,7 @@ function applyFilters(list) {
     (!F.plat.length || F.plat.every((p) => g.platforms.includes(p))) &&
     (!F.tech.length || F.tech.every((t) => g.tech.includes(t))) &&
     (!F.status.length || F.status.includes(g.status)) &&
-    (!F.kind || g.kind === F.kind) && (!F.online || g.play) && (!F.fav || favs.includes(g.id)) &&
+    (!F.kind || g.kind === F.kind) && (!F.online || g.play) && (!F.top || g.top) && (!F.fav || favs.includes(g.id)) &&
     (!F.col || g.collections.includes(F.col)) && (!F.color || g.statusColor === F.color) &&
     (!F.recent || daysBetween(g.updated, now) <= F.recent) &&
     (!q || q.split(/\s+/).map(stem).every((w) => g.haystack.includes(w))));

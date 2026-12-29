@@ -8,13 +8,13 @@ import { L, EN, setLang, tPlatform } from './i18n.js';
 
 const ROUTES = {
   inicio: V.home, jogos: () => V.catalog('jogos'), jogar: () => V.catalog('jogar'), 'em-desenvolvimento': () => V.catalog('em-desenvolvimento'),
-  prototipos: () => V.catalog('prototipos'), celular: () => V.catalog('celular'), favoritos: () => V.catalog('favoritos'),
+  prototipos: () => V.catalog('prototipos'), prontos: () => V.catalog('prontos'), celular: () => V.catalog('celular'), favoritos: () => V.catalog('favoritos'),
   desenvolvimento: V.dev, devlog: V.devlog, atualizacoes: V.devlog, sobre: V.about, biblioteca: V.library, comparar: V.compare, ebook: V.ebook, editar: editor, 'como-jogar-no-celular': V.mobileHowTo,
 };
 const NAV_OF = (r) => (DB.byId[r] ? 'jogos' : r.startsWith('genero-') || r.startsWith('colecao-') ? 'jogos' : r === 'atualizacoes' ? 'devlog' : r);
 const TITLES = EN
-  ? { inicio: '', jogos: 'All games', jogar: 'Play now', 'em-desenvolvimento': 'In development', prototipos: 'Prototypes', desenvolvimento: 'How the games are made', devlog: 'Development diary', sobre: 'About the studio', biblioteca: 'My library', comparar: 'Compare games', favoritos: 'Favorites', celular: 'Mobile games' }
-  : { inicio: '', jogos: 'Todos os jogos', jogar: 'Jogar agora', 'em-desenvolvimento': 'Em desenvolvimento', prototipos: 'Protótipos', desenvolvimento: 'Como os jogos são feitos', devlog: 'Diário de desenvolvimento', sobre: 'Sobre o estúdio', biblioteca: 'Minha biblioteca', comparar: 'Comparar jogos', favoritos: 'Favoritos', celular: 'Jogos para celular' };
+  ? { inicio: '', jogos: 'All games', jogar: 'Play now', prontos: 'Ready to play', 'em-desenvolvimento': 'In development', prototipos: 'Prototypes', desenvolvimento: 'How the games are made', devlog: 'Development diary', sobre: 'About the studio', biblioteca: 'My library', comparar: 'Compare games', favoritos: 'Favorites', celular: 'Mobile games' }
+  : { inicio: '', jogos: 'Todos os jogos', jogar: 'Jogar agora', prontos: 'Prontos para jogar', 'em-desenvolvimento': 'Em desenvolvimento', prototipos: 'Protótipos', desenvolvimento: 'Como os jogos são feitos', devlog: 'Diário de desenvolvimento', sobre: 'Sobre o estúdio', biblioteca: 'Minha biblioteca', comparar: 'Comparar jogos', favoritos: 'Favoritos', celular: 'Jogos para celular' };
 
 let lastRoute = null;
 let firstRoute = true;

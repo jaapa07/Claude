@@ -1,7 +1,1669 @@
 {
- "generatedAt": "2026-12-24T16:34:57.046Z",
+ "generatedAt": "2026-12-28T20:06:50.212Z",
  "source": "API pública do GitHub",
  "games": {
+  "warrior": {
+   "repoUrl": "https://github.com/jaapa07/Warrior",
+   "pushedAt": "2026-12-28",
+   "firstCommit": "2026-12-24",
+   "commitCount": 180,
+   "origins": [
+    {
+     "label": "Warrior",
+     "url": "https://github.com/jaapa07/Warrior",
+     "commitCount": 100,
+     "firstCommit": "2026-12-25",
+     "lastCommit": "2026-12-28"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "a24e082",
+     "d": "2026-12-28",
+     "s": "Oito formas evoluídas do Auren com corpo e rosto próprios"
+    },
+    {
+     "sha": "4562d1b",
+     "d": "2026-12-28",
+     "s": "Formas evoluídas do Arqueiro e do Clérigo; terceiro braço removido das poses normais dos dois"
+    },
+    {
+     "sha": "f54e91f",
+     "d": "2026-12-28",
+     "s": "Formas evoluídas do Guerreiro, do Paladino e do Mago com corpo próprio; martelo do Paladino não entorta mais"
+    },
+    {
+     "sha": "4dbf2cf",
+     "d": "2026-12-28",
+     "s": "Duelo 1x1: rounds mais longos e quem luta de longe perde a vantagem de fugir"
+    },
+    {
+     "sha": "d47a840",
+     "d": "2026-12-28",
+     "s": "Missões das oito classes de Auren, formas evoluídas e Jogo+"
+    },
+    {
+     "sha": "ecd5536",
+     "d": "2026-12-28",
+     "s": "Jogo+ e ajuste fino do duelo 1x1"
+    },
+    {
+     "sha": "9251595",
+     "d": "2026-12-28",
+     "s": "Os 22 lutadores do 1x1 com a arte das folhas do usuário: golpes em sequência, poderes pintados e queda em três tempos"
+    },
+    {
+     "sha": "691c54c",
+     "d": "2026-12-28",
+     "s": "Missões de classe: chefe nasce sempre, duelo do sino mais justo, fogo de perto"
+    },
+    {
+     "sha": "209ce09",
+     "d": "2026-12-28",
+     "s": "Merge branch 'main' into classes"
+    },
+    {
+     "sha": "ddf3e23",
+     "d": "2026-12-28",
+     "s": "Lutadores do 1x1 com a arte das folhas do usuário (parte)"
+    },
+    {
+     "sha": "bcd2acd",
+     "d": "2026-12-28",
+     "s": "Capítulo 11: Breu, a terra que vive no escuro, e a Mariposa-Mãe (oito missões)"
+    },
+    {
+     "sha": "97006de",
+     "d": "2026-12-28",
+     "s": "Missões de classe: palcos em lugar aberto, sem bichos por perto"
+    },
+    {
+     "sha": "8d01ca6",
+     "d": "2026-12-28",
+     "s": "Capítulo 11: volta o desenho das pedras de runas e dos anéis de uso, piscar mais fácil de seguir e grito na escada bem enquadrado"
+    },
+    {
+     "sha": "1b32a83",
+     "d": "2026-12-28",
+     "s": "Missões de classe: mais etapas, inglês completo, crônica, quem é quem e emblema"
+    },
+    {
+     "sha": "ddb11f9",
+     "d": "2026-12-28",
+     "s": "Capítulo 11 inteiro em inglês"
+    },
+    {
+     "sha": "495021b",
+     "d": "2026-12-28",
+     "s": "Capítulo 11: toques de sino, a casa de Edran arrumada de memória, o grito de Brynja e a Mãe levada até os ovos"
+    },
+    {
+     "sha": "4d97fdc",
+     "d": "2026-12-28",
+     "s": "Quatro chefes escondidos: Casco-Velho, Touro de Bronze, Lacraia de Brasa e Mamute de Vidro"
+    },
+    {
+     "sha": "42c3fdc",
+     "d": "2026-12-27",
+     "s": "Capítulo 11: luz do ninho e do jantar, azul que some de verdade, chefe mais longa e cenas sem anéis no chão"
+    },
+    {
+     "sha": "318e57f",
+     "d": "2026-12-27",
+     "s": "Capítulo 11: Noa e Otília com arte própria, falas que mudam com as escolhas, quem é quem e emblema"
+    },
+    {
+     "sha": "74550c5",
+     "d": "2026-12-27",
+     "s": "Oito missões de classe do Auren: etapas e história"
+    },
+    {
+     "sha": "1dea231",
+     "d": "2026-12-27",
+     "s": "Capítulo 11: as oito missões de Breu, etapas e minijogos novos, chefe que se acalma no escuro"
+    },
+    {
+     "sha": "e8fa421",
+     "d": "2026-12-27",
+     "s": "Classes do Auren: base da forma evoluída e das missões por classe"
+    },
+    {
+     "sha": "2b3ad15",
+     "d": "2026-12-27",
+     "s": "Capítulo 11: cenários de Breu e do ninho, com porta, mapa e pedra; mariposa com asas de ossos"
+    },
+    {
+     "sha": "ac71b13",
+     "d": "2026-12-27",
+     "s": "Capítulo 10: a música das missões volta a trocar e o nome do cervo funciona nos dois idiomas"
+    },
+    {
+     "sha": "3ea6efb",
+     "d": "2026-12-27",
+     "s": "O cervo pintado entra como montaria e o capítulo 10 ganha tradução em inglês"
+    },
+    {
+     "sha": "d2e2cbe",
+     "d": "2026-12-27",
+     "s": "Junta o capítulo 10 (A carta de Breu) e a montaria"
+    },
+    {
+     "sha": "0c09c16",
+     "d": "2026-12-27",
+     "s": "As oito classes de Auren na campanha: corpo, golpes, rostos no menu, troca grátis para quem já tinha caminho e equilíbrio"
+    },
+    {
+     "sha": "d68915c",
+     "d": "2026-12-27",
+     "s": "Capítulo 10: ajustes dos testes, placa de Breu, guardas do posto e montagem"
+    },
+    {
+     "sha": "0df1d49",
+     "d": "2026-12-27",
+     "s": "Segurar E pula a conversa; grupo caído recomeça a missão; Berserker e Monge prontos (desligados)"
+    },
+    {
+     "sha": "8fe525d",
+     "d": "2026-12-27",
+     "s": "Capítulo 10: A carta de Breu, com oito missões, moradores e quem é quem"
+    },
+    {
+     "sha": "c733ced",
+     "d": "2026-12-27",
+     "s": "Capítulo 10: etapas e minijogos novos (vigia, mariposas, cervo, porteiras, sinos, carta de furinhos e mapa raspado)"
+    },
+    {
+     "sha": "d357551",
+     "d": "2026-12-27",
+     "s": "Montaria: o cervo que corre fora de luta, com botão próprio"
+    },
+    {
+     "sha": "8dff868",
+     "d": "2026-12-27",
+     "s": "PC: tecla E pula a conversa e aparece no botão Pular"
+    },
+    {
+     "sha": "85d6e6f",
+     "d": "2026-12-27",
+     "s": "Clérigo e Assassino: corpo, corrida e golpes (ainda desligados)"
+    },
+    {
+     "sha": "1475b0c",
+     "d": "2026-12-27",
+     "s": "Duelos na campanha: 14 desafiantes da Roda, dificuldade pelo nível, botão de defesa e inglês"
+    },
+    {
+     "sha": "e93d2ba",
+     "d": "2026-12-27",
+     "s": "Duelo ao vivo 2x2: cada pessoa com um parceiro"
+    },
+    {
+     "sha": "0fa3c93",
+     "d": "2026-12-27",
+     "s": "Duelo ao vivo: posições e relógio mais iguais, retrato certo no supremo"
+    },
+    {
+     "sha": "5544f14",
+     "d": "2026-12-27",
+     "s": "Conserta o Mago correndo no duelo"
+    },
+    {
+     "sha": "887fa2c",
+     "d": "2026-12-27",
+     "s": "Duelo ao vivo: sala por código, ligação direta entre os dois celulares"
+    },
+    {
+     "sha": "0528ebd",
+     "d": "2026-12-27",
+     "s": "Duelo: botao de defender"
+    },
+    {
+     "sha": "cabecc0",
+     "d": "2026-12-27",
+     "s": "Duelo por codigo de oito letras, criado antes da luta"
+    },
+    {
+     "sha": "d336810",
+     "d": "2026-12-27",
+     "s": "Duelo: retrato certo na campanha"
+    },
+    {
+     "sha": "b86f078",
+     "d": "2026-12-27",
+     "s": "Merge branch 'main' into classes"
+    },
+    {
+     "sha": "2a62eaa",
+     "d": "2026-12-27",
+     "s": "Duelo 1x1 e 2x2 com 35 lutadores e desafio por link"
+    },
+    {
+     "sha": "4e5c1a5",
+     "d": "2026-12-27",
+     "s": "Duelo: 35 lutadores, poderes pintados e duelos na campanha (em teste)"
+    },
+    {
+     "sha": "cf2a5ff",
+     "d": "2026-12-27",
+     "s": "Duelo 1x1 por link e Auren Arqueiro"
+    },
+    {
+     "sha": "26f1908",
+     "d": "2026-12-27",
+     "s": "Auren Paladino: folha própria com corrida em camadas"
+    },
+    {
+     "sha": "c033047",
+     "d": "2026-12-27",
+     "s": "Volta o ícone do escudo com o leão"
+    },
+    {
+     "sha": "fa656e9",
+     "d": "2026-12-27",
+     "s": "Ícone novo da tela inicial: Auren com a espada diante da aurora"
+    },
+    {
+     "sha": "08afa96",
+     "d": "2026-12-27",
+     "s": "Classes do Auren: peças dos golpes, equilíbrio e textos em inglês"
+    },
+    {
+     "sha": "95742b4",
+     "d": "2026-12-27",
+     "s": "Classes: oito jeitos de lutar para Auren (sem os desenhos)"
+    },
+    {
+     "sha": "92652f5",
+     "d": "2026-12-27",
+     "s": "Moedas: treino do grupo, rodada, encomenda, materiais e troca de bônus"
+    },
+    {
+     "sha": "e30f516",
+     "d": "2026-12-27",
+     "s": "Golpes carregados com aviso, totens de salvar, nivel 100, talentos novos, caminhos de classe, amizade com golpe de dupla e escolhas na vila"
+    },
+    {
+     "sha": "0f35f36",
+     "d": "2026-12-26",
+     "s": "Escadas: o herói acompanha os degraus e o corrimão; escada das Ruínas e patamar do farol abertos"
+    },
+    {
+     "sha": "cc38f61",
+     "d": "2026-12-26",
+     "s": "Mundo 50% maior e combate com ritmo, guarda, golpe certeiro e contra-ataque"
+    },
+    {
+     "sha": "c6116f6",
+     "d": "2026-12-26",
+     "s": "Avisos de progresso pequenos e um por vez; faixa grande só na abertura de capítulo"
+    },
+    {
+     "sha": "6e3deb2",
+     "d": "2026-12-26",
+     "s": "O jogo inteiro também em inglês, com escolha de idioma na abertura e nos ajustes"
+    },
+    {
+     "sha": "a118805",
+     "d": "2026-12-26",
+     "s": "O cinto agora leva 20 poções"
+    },
+    {
+     "sha": "3ad7621",
+     "d": "2026-12-26",
+     "s": "Quatro bichos novos no Vale (gralha, espantalho, trol e ursa), que dá para acalmar sem matar, e avisos menores no celular"
+    },
+    {
+     "sha": "bdaf2ca",
+     "d": "2026-12-26",
+     "s": "Emblemas: 40 medalhas de monstros e 8 de feitos, para trocar por força ou equipamento"
+    },
+    {
+     "sha": "001b29a",
+     "d": "2026-12-25",
+     "s": "Vila não pisca mais por um quadro quando uma obra fica pronta"
+    },
+    {
+     "sha": "e7cf4bc",
+     "d": "2026-12-25",
+     "s": "Acampamento do Vale vira vila: seis obras, moradores, visitas e defesa"
+    },
+    {
+     "sha": "7d6d396",
+     "d": "2026-12-25",
+     "s": "Explica no README como a publicação acontece"
+    },
+    {
+     "sha": "2b29930",
+     "d": "2026-12-25",
+     "s": "Menos equipamento caindo: 5% nos monstros comuns e 70% nos de elite"
+    },
+    {
+     "sha": "014dfe8",
+     "d": "2026-12-25",
+     "s": "Analógico não fica mais preso quando o celular perde a saída do dedo"
+    },
+    {
+     "sha": "3560543",
+     "d": "2026-12-25",
+     "s": "Lamparina: pegadas que só a luz mostra e moradores possuídos para descobrir"
+    },
+    {
+     "sha": "9c00e31",
+     "d": "2026-12-25",
+     "s": "Ilva, Dona Cota, Nina, Filó, Zeca e Seu Bento com poses de andar, lutar, trabalhar e ter medo"
+    },
+    {
+     "sha": "0eb0301",
+     "d": "2026-12-25",
+     "s": "Guardas em pose de ataque e quinze moradores novos: trabalham, correm e conversam"
+    },
+    {
+     "sha": "53a6a44",
+     "d": "2026-12-25",
+     "s": "Abertura diferente: descobrir quem é a sombra na fila e recuperar o nome roubado letra por letra"
+    },
+    {
+     "sha": "47a6af0",
+     "d": "2026-12-25",
+     "s": "História clara do começo ao fim, guardas que lutam, moradores com vida e o menu Quem é quem"
+    },
+    {
+     "sha": "10c709e",
+     "d": "2026-12-25",
+     "s": "Três saves separados na tela inicial"
+    },
+    {
+     "sha": "78c6987",
+     "d": "2026-12-25",
+     "s": "Arte nova na história: rei de barba branca, Salustro lendo, leão de mármore rachado, Violeta e oito objetos"
+    },
+    {
+     "sha": "2e23eee",
+     "d": "2026-12-25",
+     "s": "Efeitos sonoros novos: gravações reais em camadas, passos por tipo de chão, vozes dos monstros e ambientes"
+    },
+    {
+     "sha": "174f310",
+     "d": "2026-12-25",
+     "s": "Animação por esqueleto: heróis, monstros, chefes e moradores se movem de verdade"
+    },
+    {
+     "sha": "0311c4b",
+     "d": "2026-12-25",
+     "s": "Ataque na tecla F, movimento com embalo, virada suave e câmera que olha adiante"
+    },
+    {
+     "sha": "e1c0fa5",
+     "d": "2026-12-25",
+     "s": "Prévia de compartilhamento aponta para o endereço da Vercel"
+    },
+    {
+     "sha": "ba00a7a",
+     "d": "2026-12-25",
+     "s": "Configura a Vercel para servir o jogo pronto, sem montagem"
+    },
+    {
+     "sha": "b2b8037",
+     "d": "2026-12-25",
+     "s": "Quem descansa sobe de nível junto; duelos de Brynja mais justos e o grupo volta se ela perder"
+    },
+    {
+     "sha": "e947577",
+     "d": "2026-12-25",
+     "s": "Vicente sai da frente do Cassiano; missão legível no celular deitado e estreito"
+    },
+    {
+     "sha": "f0490ec",
+     "d": "2026-12-25",
+     "s": "Rei Leôncio menos punitivo para quem chega com equipamento antigo"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "JavaScript": 214121,
+    "HTML": 3586,
+    "Python": 2308
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/Warrior/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "<p align=\"center\"></p>\n\n\nRPG de mundo aberto pintado à mão, em português, que roda direto no navegador do celular ou do computador.\n\nAuren, capitão da guarda de Valdoro, anda por oito lugares para juntar os pedaços da Aurora, a luz que guardava o reino. No caminho aceita pedidos, caça monstros procurados, encontra companheiros, acha equipamento e sobe de nível."
+    },
+    {
+     "title": "Jogar",
+     "kind": "Como jogar",
+     "md": "**https://jaapa07.github.io/Warrior/**\n\nAbre no navegador do celular ou do computador, sem instalar nada. No celular, use \"Adicionar à Tela de Início\" para jogar em tela cheia, com ícone próprio.\n\nPara abrir uma cópia no seu computador:\n\n```\npython3 -m http.server 8080\n```\n\nDepois abra `http://localhost:8080`.\n\n| | Celular | Teclado |\n|---|---|---|\n| Andar | arraste no lado esquerdo | W A S D ou setas |\n| Atacar | botão da espada | F ou mouse |\n| Esquivar | botão da bota | Espaço |\n| Habilidades | três botões redondos | 1, 2, 3 |\n| Supremo | botão grande quando brilhar | R |\n| Poção | frasco | Q |\n| Falar, abrir, colher | botão que aparece perto | E |\n| Trocar de herói | retrato pequeno | Tab, Z, X, C |\n\nO progresso fica salvo no próprio aparelho, em até 3 saves separados. Em Ajustes há um código para levar o jogo a outro aparelho."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/Warrior/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "explorer": {
+   "repoUrl": "https://github.com/jaapa07/MundoAberto",
+   "pushedAt": "2026-12-24",
+   "firstCommit": "2026-12-24",
+   "commitCount": 6,
+   "origins": [
+    {
+     "label": "MundoAberto",
+     "url": "https://github.com/jaapa07/MundoAberto",
+     "commitCount": 6,
+     "firstCommit": "2026-12-24",
+     "lastCommit": "2026-12-24"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "fa224e0",
+     "d": "2026-12-24",
+     "s": "Cada herói com seus próprios golpes e seu jeito de se mexer"
+    },
+    {
+     "sha": "11704e3",
+     "d": "2026-12-24",
+     "s": "Explorer: favores da vila e brisas perdidas, para ter o que fazer desde o primeiro minuto"
+    },
+    {
+     "sha": "6a6b7a7",
+     "d": "2026-12-24",
+     "s": "Quatro heróis novos para ir junto ou jogar, vila que se enfeita com a história, chuva, cachoeira e casas com material"
+    },
+    {
+     "sha": "5a80ac8",
+     "d": "2026-12-24",
+     "s": "Ícone do Explorer para a tela inicial do celular"
+    },
+    {
+     "sha": "bbbd9de",
+     "d": "2026-12-24",
+     "s": "Menus, história e luz: pausa, ajustes, mapa ilustrado, diário, conversas com rosto, abertura e final novos, vila iluminada"
+    },
+    {
+     "sha": "1459d41",
+     "d": "2026-12-24",
+     "s": "Explorer: mundo aberto 3D no navegador"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "Python": 125418,
+    "JavaScript": 54196,
+    "HTML": 15111
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/MundoAberto/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Jogo 3D de mundo aberto que roda no navegador. Uma ilha de 3 × 3 km, sem carregamento entre regiões. O vento foi embora; Téo, um cavaleiro de passagem, e o vira-lata Caramelo religam seis cata-ventos gigantes, e cada um devolve vento e cor à sua região. Não há combate.\n\nOs moradores são animais, do tamanho do cavaleiro e com o mesmo nível de detalhe: Dona Zefa é coruja, Seu Tião é lontra, Nina é mico-leão-dourado, Bento é onça-pintada, Íris e Anísio são raposas-do-campo, Dora é quati, Moacir é bicho-preguiça. Na Vila da Barra, vários moram em casas com a própria cara: a coruja no alto da árvore, o jabuti num casco, o jacaré numa palafita sobre a lagoa."
+    },
+    {
+     "title": "Modos",
+     "kind": "Mecânicas",
+     "md": "- **Campanha**: oito capítulos, com começo, meio e fim. Cada capítulo alcançado pode ser rejogado pelo Diário.\n- **Ilha livre**: tudo aberto, na ordem que quiser.\n\nCada modo tem o seu salvamento."
+    },
+    {
+     "title": "Controles",
+     "kind": "Controles",
+     "md": "| Tecla | Ação |\n| --- | --- |\n| W A S D, mouse | andar e olhar |\n| Espaço | pular; no ar, abre ou fecha a pipa |\n| Shift | correr; planando, mergulhar; na jangada, esticar a vela |\n| E | conversar, usar, adiantar uma cena |\n| T ou clique | golpear; vários toques emendam a sequência; segurar e soltar dá o golpe forte; correndo e no ar o golpe é outro |\n| F | câmera (roda aproxima, E fotografa, Q vira selfie) |\n| V | pescar |\n| G | chamar a Rapadura |\n| Q | Caramelo fareja |\n| C | rolar no chão, soltar da parede ou da pipa, guardar a vara ou a câmera |\n| M, Esc, H | mapa, pausa, esconder a tela |\n\nTambém aceita toque e controle; a lista completa está em Pausa, Controles. Em Ajustes dá para mudar o tamanho da letra, o contraste, o balanço da câmera e os botões de toque."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/MundoAberto/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "mare-de-vidro": {
+   "repoUrl": "https://github.com/jaapa07/destiny",
+   "pushedAt": "2026-12-26",
+   "firstCommit": "2026-12-23",
+   "commitCount": 16,
+   "origins": [
+    {
+     "label": "destiny",
+     "url": "https://github.com/jaapa07/destiny",
+     "commitCount": 16,
+     "firstCommit": "2026-12-23",
+     "lastCommit": "2026-12-26"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "c85ebf9",
+     "d": "2026-12-26",
+     "s": "Iara, Sigrún e Anúbis andando e correndo com desenhos novos"
+    },
+    {
+     "sha": "d47588e",
+     "d": "2026-12-26",
+     "s": "Golpes novos e tamanhos padronizados"
+    },
+    {
+     "sha": "d7a5d3c",
+     "d": "2026-12-26",
+     "s": "Iara, Sigrún e Anúbis com desenhos novos"
+    },
+    {
+     "sha": "4d79dd2",
+     "d": "2026-12-26",
+     "s": "Téo com desenhos novos: corrida, caminhada, três golpes, magia, defesa e queda"
+    },
+    {
+     "sha": "eb5cc07",
+     "d": "2026-12-24",
+     "s": "Celular em pé: trava o zoom da página e fecha a faixa preta embaixo do cenário"
+    },
+    {
+     "sha": "a3df054",
+     "d": "2026-12-24",
+     "s": "Capítulo 9, mistérios, visual novo e os desenhos de pratos, itens e criaturas"
+    },
+    {
+     "sha": "d2e87d2",
+     "d": "2026-12-23",
+     "s": "Deixa as lutas mais desafiadoras e dá vida às cenas e masmorras"
+    },
+    {
+     "sha": "328b272",
+     "d": "2026-12-23",
+     "s": "Transforma o jogo numa campanha de oito capítulos"
+    },
+    {
+     "sha": "9b1706e",
+     "d": "2026-12-23",
+     "s": "Refaz os menus, ajusta a câmera do celular e inclui forja, caçadas e dificuldade"
+    },
+    {
+     "sha": "f921ac6",
+     "d": "2026-12-23",
+     "s": "Descreve os arquivos das criaturas no README"
+    },
+    {
+     "sha": "b20c1f3",
+     "d": "2026-12-23",
+     "s": "Troca os 9 inimigos por arte ilustrada e inclui 44 criaturas novas"
+    },
+    {
+     "sha": "23988b6",
+     "d": "2026-12-23",
+     "s": "Iara, Sigrún e Anúbis com arte ilustrada"
+    },
+    {
+     "sha": "1d24e2e",
+     "d": "2026-12-23",
+     "s": "Téo com arte ilustrada: mapa, luta e retratos com expressões"
+    },
+    {
+     "sha": "12ee994",
+     "d": "2026-12-23",
+     "s": "Moradores e deuses com arte ilustrada, no mapa e nos retratos"
+    },
+    {
+     "sha": "ffa6960",
+     "d": "2026-12-23",
+     "s": "Redesenha todos os personagens, com retratos que mudam de expressão"
+    },
+    {
+     "sha": "cffd013",
+     "d": "2026-12-23",
+     "s": "Maré de Vidro: RPG de ação no navegador"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "HTML": 12492334,
+    "JavaScript": 145061
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/destiny/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "RPG de ação em português que roda no navegador, inspirado no jeito dos JRPGs clássicos: vilas em vista diagonal, mapa-múndi 3D e luta lateral em tempo real. Cenários, música e efeitos são originais e gerados por código; heróis, criaturas, equipamentos e pratos vêm das folhas de desenho do dono do projeto."
+    },
+    {
+     "title": "Jogar",
+     "kind": "Como jogar",
+     "md": "Baixe `JOGAR.html` e abra com dois cliques. É o jogo inteiro em um arquivo só, gerado a partir do código abaixo."
+    },
+    {
+     "title": "História",
+     "kind": "História",
+     "md": "A Chama do farol é a última brasa do primeiro sol. Ela não foi roubada: estava escondida de um mar mais velho que tudo.\n\n1. **As três centelhas** (Areluz): Fiorde de Eira, Vale do Sol Poente e Santuário da Maré.\n2. **O lobo e a fita** (Midgard): a mina de Nidavellir, os três ingredientes impossíveis e Fenrir.\n3. **A árvore que adoece** (Midgard): as Nornas, as raízes de Yggdrasil, a fonte de Mímir e Helheim.\n4. **O Livro de Tot** (Kemet): o arquivo, o homem chamado Ninguém e o Passo dos Ladrões.\n5. **As doze horas** (Kemet): a barca de Rá atravessa o Duat.\n6. **O homem sem rosto** (Mar Partido): Porto Caco e a Torre de Cristal.\n7. **Quatro luzes** (todos os mares): uma prova para cada herói.\n8. **O Mar de Antes**: cinco andares até o que parece ser o fim.\n9. **O quarto prato**: um naufrágio, um teatro e quem estava por trás da máscara.\n\nSão 4 mapas-múndi, 40 andares de masmorra, 23 chefes de história, 32 missões e 23 conversas do grupo. 16 receitas, 29 títulos e 30 andares de desafio. O progresso fica no `localStorage`, em três espaços, e pode virar um código para outro aparelho."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/destiny/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "cavaleiro-de-valdouro": {
+   "repoUrl": "https://github.com/jaapa07/knightZ",
+   "pushedAt": "2026-12-24",
+   "firstCommit": "2026-12-24",
+   "commitCount": 90,
+   "origins": [
+    {
+     "label": "knightZ",
+     "url": "https://github.com/jaapa07/knightZ",
+     "commitCount": 85,
+     "firstCommit": "2026-12-24",
+     "lastCommit": "2026-12-24"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "2bbfd15",
+     "d": "2026-12-24",
+     "s": "Golpes: sequência de cinco, especiais, cortes no ar e golpe supremo por personagem"
+    },
+    {
+     "sha": "65101b8",
+     "d": "2026-12-24",
+     "s": "Botões do celular: conversar pelo toque, inclusive montado, e só os botões que servem na hora"
+    },
+    {
+     "sha": "bd80607",
+     "d": "2026-12-24",
+     "s": "Celular: a página não amplia mais ao tocar rápido ou com dois dedos"
+    },
+    {
+     "sha": "6b71f9b",
+     "d": "2026-12-24",
+     "s": "Quatro companheiros entram na equipe: Dandara, Yara, Selene e Téo"
+    },
+    {
+     "sha": "43c3bb9",
+     "d": "2026-12-24",
+     "s": "Enxame de melhorias: santuários, bichos, lugares, inimigos, combate, equipe, céu, terreno, interface, som e história"
+    },
+    {
+     "sha": "316eed9",
+     "d": "2026-12-24",
+     "s": "Álbum mostra só as fotos que ficaram guardadas"
+    },
+    {
+     "sha": "177c9e8",
+     "d": "2026-12-24",
+     "s": "Junta a interface final e põe teto no álbum de fotos"
+    },
+    {
+     "sha": "596f017",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/interface' into juncao"
+    },
+    {
+     "sha": "18dd466",
+     "d": "2026-12-24",
+     "s": "Lições do começo contam o que a pessoa já faz sozinha e só aparecem quando os avisos saíram da tela"
+    },
+    {
+     "sha": "d0a8f9c",
+     "d": "2026-12-24",
+     "s": "Progresso do jogo tem prioridade sobre o álbum quando falta espaço"
+    },
+    {
+     "sha": "9498a09",
+     "d": "2026-12-24",
+     "s": "LEIA-ME e descrição com o conteúdo novo"
+    },
+    {
+     "sha": "7659d20",
+     "d": "2026-12-24",
+     "s": "Interface: telas de 640 px deitadas, nomes de região sem cruzar ícones e controles alinhados"
+    },
+    {
+     "sha": "b9c1540",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/historia' into juncao"
+    },
+    {
+     "sha": "c9ff748",
+     "d": "2026-12-24",
+     "s": "Gorgo com um pouco menos de vida"
+    },
+    {
+     "sha": "c4b8f15",
+     "d": "2026-12-24",
+     "s": "História: resgate não trava quando a emboscada fica para trás e fala de Brasa ajustada às memórias"
+    },
+    {
+     "sha": "5c35445",
+     "d": "2026-12-24",
+     "s": "Interface: mapa que arruma ícones e nomes por escala, golpes em lista, HUD sem sobreposição em telas baixas e modo foto que devolve a câmera"
+    },
+    {
+     "sha": "38b90cc",
+     "d": "2026-12-24",
+     "s": "História: memórias da Fênix, epílogo com a festa da vila e novidades na loja de Centelha"
+    },
+    {
+     "sha": "709add3",
+     "d": "2026-12-24",
+     "s": "Câmera: não entra mais em colunas, abre espaço sozinha quando espremida; altar dos faróis entre duas colunas"
+    },
+    {
+     "sha": "3ace6ec",
+     "d": "2026-12-24",
+     "s": "Encaixes entre as frentes: chama menor nos lampiões, tiro que acerta companheiro e tela de controles com os golpes novos"
+    },
+    {
+     "sha": "107af19",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/interface' into juncao"
+    },
+    {
+     "sha": "796e105",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/historia' into juncao"
+    },
+    {
+     "sha": "8f1da44",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/som' into juncao"
+    },
+    {
+     "sha": "8663524",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/equipe' into juncao"
+    },
+    {
+     "sha": "7973a45",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/combate' into juncao"
+    },
+    {
+     "sha": "84d99e3",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/inimigos' into juncao"
+    },
+    {
+     "sha": "e5f1bf1",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/santuarios' into juncao"
+    },
+    {
+     "sha": "5b4db51",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/fauna' into juncao"
+    },
+    {
+     "sha": "b9348b4",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/lugares' into juncao"
+    },
+    {
+     "sha": "8ee1402",
+     "d": "2026-12-24",
+     "s": "Merge branch 'enxame/ceu' into juncao"
+    },
+    {
+     "sha": "365fc20",
+     "d": "2026-12-24",
+     "s": "historia: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "d8e49bf",
+     "d": "2026-12-24",
+     "s": "som: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "ad18491",
+     "d": "2026-12-24",
+     "s": "interface: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "1356ad6",
+     "d": "2026-12-24",
+     "s": "ceu: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "57be057",
+     "d": "2026-12-24",
+     "s": "lugares: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "a165947",
+     "d": "2026-12-24",
+     "s": "equipe: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "ae5dd32",
+     "d": "2026-12-24",
+     "s": "santuarios: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "15728ba",
+     "d": "2026-12-24",
+     "s": "fauna: trabalho em andamento (parado pelo limite de uso)"
+    },
+    {
+     "sha": "ff87374",
+     "d": "2026-12-24",
+     "s": "Rotina dos moradores, fogueira na vila e falas por hora, clima e progresso"
+    },
+    {
+     "sha": "f02751f",
+     "d": "2026-12-24",
+     "s": "Poças menores, com reflexo escuro debaixo das copas"
+    },
+    {
+     "sha": "0b27642",
+     "d": "2026-12-24",
+     "s": "Areia lisa de perto e folhas no ar mais visíveis"
+    },
+    {
+     "sha": "703fae6",
+     "d": "2026-12-24",
+     "s": "Guia de personagens: bichos com animações próprias"
+    },
+    {
+     "sha": "7b16a0d",
+     "d": "2026-12-24",
+     "s": "Acampamentos só em chão plano e fora da estrada"
+    },
+    {
+     "sha": "2e00f45",
+     "d": "2026-12-24",
+     "s": "Câmera: desviar de coluna não entorta mais a corrida"
+    },
+    {
+     "sha": "4bef35b",
+     "d": "2026-12-24",
+     "s": "Equipe: companheiro parado sai da frente da câmera"
+    },
+    {
+     "sha": "0a7cb5c",
+     "d": "2026-12-24",
+     "s": "Cogumelos da mata em violeta para não confundir com os da missão"
+    },
+    {
+     "sha": "0d3474b",
+     "d": "2026-12-24",
+     "s": "Câmera e golpes: ajustes depois dos testes com guardiões e colunas"
+    },
+    {
+     "sha": "825128d",
+     "d": "2026-12-24",
+     "s": "Santuários: contas por quadro sem criar objetos"
+    },
+    {
+     "sha": "b03aab9",
+     "d": "2026-12-24",
+     "s": "Flecha acerta de verdade, rasgante derrubado pelo vento e piso da torre que segura quem sobe"
+    },
+    {
+     "sha": "e7f10c7",
+     "d": "2026-12-24",
+     "s": "Chuva com risco inteiro em qualquer resolução e brasas redondas quando lentas"
+    },
+    {
+     "sha": "99de8f3",
+     "d": "2026-12-24",
+     "s": "Equipe: material preparado antes de aparecer, dica de troca e cenas sem companheiros na frente"
+    },
+    {
+     "sha": "7148dce",
+     "d": "2026-12-24",
+     "s": "Aurora em cortinas, arco-íris à frente das nuvens, espuma com relevo e crepúsculo mais claro"
+    },
+    {
+     "sha": "a3f4438",
+     "d": "2026-12-24",
+     "s": "Santuários: inscrição do lago no cais, recomeço seguro das pedras e ícones do mapa"
+    },
+    {
+     "sha": "d25fad2",
+     "d": "2026-12-24",
+     "s": "Lugares: pousos com ícone no mapa, placas legíveis de quem chega e ajustes no porto"
+    },
+    {
+     "sha": "6d223e2",
+     "d": "2026-12-24",
+     "s": "Equipe: muralha com escudos de luz, tiros que acertam companheiros e trocas mais seguras"
+    },
+    {
+     "sha": "3705836",
+     "d": "2026-12-24",
+     "s": "Fauna: libélulas visíveis sobre a água e orelhas da raposa branca"
+    },
+    {
+     "sha": "0cf19a4",
+     "d": "2026-12-24",
+     "s": "Capim de pluma em fios, pedrinhas claras e cogumelos que brilham à noite"
+    },
+    {
+     "sha": "2450093",
+     "d": "2026-12-24",
+     "s": "Relevo se ajusta antes de trocar de malha e copas distantes mantêm o volume"
+    },
+    {
+     "sha": "99818f2",
+     "d": "2026-12-24",
+     "s": "Guia e ferramenta para personagens novos: esqueleto automático para bonecos parados"
+    },
+    {
+     "sha": "0e749ec",
+     "d": "2026-12-24",
+     "s": "Lugares: Porto das Redes, Campo dos Juramentos, pousos de viajante, placas nas encruzilhadas e detalhes da vila"
+    },
+    {
+     "sha": "becd3ab",
+     "d": "2026-12-24",
+     "s": "Partículas com risco e brilho em estrela, fogo novo com brasas, rajadas de vento à vista"
+    },
+    {
+     "sha": "0b9168c",
+     "d": "2026-12-24",
+     "s": "Fauna: pombos maiores nos caminhos, pés no piso de pedra da vila e aves mais legíveis"
+    },
+    {
+     "sha": "1db6f98",
+     "d": "2026-12-24",
+     "s": "Chão em três tamanhos de peça e árvore numa malha só: metade das chamadas de desenho"
+    },
+    {
+     "sha": "30734be",
+     "d": "2026-12-24",
+     "s": "Palheiro: espantalho com rosto de coruja no lugar do rezador"
+    },
+    {
+     "sha": "ffd2c3f",
+     "d": "2026-12-24",
+     "s": "Imagem: feixes de luz pelo mapa de sombras, foco leve em cenas e conversas, tom por hora"
+    },
+    {
+     "sha": "df1564c",
+     "d": "2026-12-24",
+     "s": "Escarlate não some mais quando a investida vem logo depois de um golpe comum"
+    },
+    {
+     "sha": "97ba528",
+     "d": "2026-12-24",
+     "s": "Flora miúda por região, folhas no ar, copas com luz atravessando e troca de detalhe sem salto"
+    },
+    {
+     "sha": "2fc0944",
+     "d": "2026-12-24",
+     "s": "Fauna: caderno de bichos, raposa que caça, bando em V no nascer e no pôr do sol e pouso das gaivotas na areia"
+    },
+    {
+     "sha": "79fe606",
+     "d": "2026-12-24",
+     "s": "Fenda com borda limpa e flecheiro que pula da torre quando acuado"
+    },
+    {
+     "sha": "4ccf7fe",
+     "d": "2026-12-24",
+     "s": "Santuário do Sol e Santuário das Pedras"
+    },
+    {
+     "sha": "0261f93",
+     "d": "2026-12-24",
+     "s": "Água nova: ondas que quebram, espuma na beira e nas pedras, correnteza, cáusticas e areia molhada"
+    },
+    {
+     "sha": "b62e40f",
+     "d": "2026-12-24",
+     "s": "Lugares: Velha Rubra, a árvore com casa no alto, rede de dormir e ninho"
+    },
+    {
+     "sha": "badfe42",
+     "d": "2026-12-24",
+     "s": "Combate: contra-ataque, golpe final, corte correndo e da esquiva"
+    },
+    {
+     "sha": "d3e493d",
+     "d": "2026-12-24",
+     "s": "Base da equipe: registro, companheiros, troca de personagem e poderes por personagem"
+    },
+    {
+     "sha": "2930189",
+     "d": "2026-12-24",
+     "s": "Quatro inimigos novos, turno de ataque em grupo, oito acampamentos e a fenda noturna (primeira versão)"
+    },
+    {
+     "sha": "c02c05d",
+     "d": "2026-12-24",
+     "s": "Santuário do Espelho d'Água e Santuário dos Ventos"
+    },
+    {
+     "sha": "7f72168",
+     "d": "2026-12-24",
+     "s": "Bichos do reino: cervos, raposas, coelhos, bandos de aves, sapos, peixes, borboletas, libélulas e vaga-lumes"
+    },
+    {
+     "sha": "cfcd7c6",
+     "d": "2026-12-24",
+     "s": "Nuvens mais macias, sem listras"
+    },
+    {
+     "sha": "d88f01e",
+     "d": "2026-12-24",
+     "s": "Lugares: Cachoeira do Véu e Torre da Vigia Caída com ponte de corda"
+    },
+    {
+     "sha": "6dcffc6",
+     "d": "2026-12-24",
+     "s": "Céu novo: nuvens com volume e luz calculadas aos poucos, lua com fases, Via Láctea, constelações e crepúsculo"
+    },
+    {
+     "sha": "e03cc95",
+     "d": "2026-12-24",
+     "s": "Santuário das Brasas e a base comum dos santuários"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "Python": 146179,
+    "JavaScript": 13548,
+    "HTML": 7137,
+    "CSS": 687
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/knightZ/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Jogo de mundo aberto em 3D para navegador, no computador e no celular. O herói é o modelo `knight_warrior_3d_model.glb`, que ganhou esqueleto, animações e capa com física."
+    },
+    {
+     "title": "História",
+     "kind": "História",
+     "md": "Os quatro faróis de Valdouro se apagaram e um selo fechou o castelo. Vença o guardião de cada farol, acenda a chama, ganhe um poder da Fênix, quebre o selo e derrote o Rei Oco. Depois do final o mundo continua aberto."
+    },
+    {
+     "title": "O que tem",
+     "kind": "Mecânicas",
+     "md": "**Mundo**\n\n- Campos, Mata Rubra, Serra Alva, mesetas, lavanda e costa, com dia, noite, fases da lua e clima (chuva, temporal, neblina, neve, areia)\n- Lugares para descobrir: Cachoeira do Véu, Torre da Vigia Caída, Velha Rubra, Campo dos Juramentos, Porto das Redes e cinco pousos de viajante\n- Cinco santuários com enigmas e bênçãos permanentes\n- Bichos que pastam, caçam e fogem, com um caderno de doze espécies\n\n**Luta**\n\n- Quatro guardiões de farol e o Rei Oco\n- Sequência de cinco golpes. Segurar no 2º, 3º, 4º ou 5º toque troca por um especial: Ascendente, Rajada, Ciclone ou Cruz da Fênix\n- Cortes no ar, empurrão de escudo e um golpe supremo para cada um dos cinco personagens, com a barra da Fênix cheia\n- Contra-ataque, golpe final, corte correndo, salto na parede e rolamento na queda\n- Inimigos com pontos fracos próprios, oito acampamentos e a fenda noturna\n- Quatro poderes da Fênix: Vendaval, Ímpeto, Geada e Clarão\n\n**História**\n\n- Vila com rotina: os moradores trabalham, se abrigam da chuva e se reúnem na fogueira\n- Dez pedidos, doze Memórias da Fênix e um epílogo com escolhas\n- Cinco Provas da Fênix com medalhas, capas para tingir, penas e baús\n\n**Extras**\n\n- Modo foto, mapa com zoom e marcador, jornada e opções de acessibilidade\n- Música que muda com a região e com o perigo"
+    },
+    {
+     "title": "Controles",
+     "kind": "Controles",
+     "md": "| Ação | Teclado e mouse |\n| --- | --- |\n| Andar / olhar | W A S D / mouse |\n| Correr, esquivar | Shift |\n| Pular, abrir as asas | Espaço (de novo no ar) |\n| Atacar / carregar | clique / segurar |\n| Especiais | tocar em sequência e segurar no 2º, 3º, 4º ou 5º toque |\n| Empurrão | bloquear e clicar |\n| Golpe supremo | barra da Fênix cheia, segurar até o segundo brilho e soltar |\n| Bloquear, aparar | botão direito |\n| Travar mira | Q |\n| Interagir | E |\n| Chamar o cavalo | F |\n| Poção | R |\n| Poderes da Fênix | 1 a 4 |\n| Trocar de personagem (com equipe) | T |\n| Modo foto | C |\n| Mapa / pausa | M / Esc |\n\nNo celular aparecem só os botões que servem na hora:\n\n- o botão grande ataca e, perto de alguém ou de algo, conversa, abre e pega;\n- escudo e esquiva surgem perto de inimigos, e a poção com a vida baixa;\n- levar o direcional até a borda corre, tocar no inimigo trava a mira e tocar no mapinha abre o mapa;\n- o botão de poder usa o último escolhido, e segurar mostra os outros.\n\nEm Opções, \"Botões na tela\" volta a mostrar todos. Controle de videogame também funciona."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/knightZ/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "cavaleiro-sideral": {
+   "repoUrl": "https://github.com/jaapa07/Cavaleiro",
+   "pushedAt": "2026-12-24",
+   "firstCommit": "2026-12-24",
+   "commitCount": 8,
+   "origins": [
+    {
+     "label": "Cavaleiro",
+     "url": "https://github.com/jaapa07/Cavaleiro",
+     "commitCount": 8,
+     "firstCommit": "2026-12-24",
+     "lastCommit": "2026-12-24"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "8d3ebfd",
+     "d": "2026-12-24",
+     "s": "Golpes e movimentos novos, falas e diário da história"
+    },
+    {
+     "sha": "2f4b882",
+     "d": "2026-12-24",
+     "s": "Ícone do jogo para a tela inicial"
+    },
+    {
+     "sha": "cdd6aab",
+     "d": "2026-12-24",
+     "s": "Quatro personagens novos, escolha de herói e companheiros"
+    },
+    {
+     "sha": "02affb8",
+     "d": "2026-12-24",
+     "s": "Ajusta o README para o novo repositório"
+    },
+    {
+     "sha": "004f49b",
+     "d": "2026-12-24",
+     "s": "Melhora os gráficos"
+    },
+    {
+     "sha": "67c99d8",
+     "d": "2026-12-24",
+     "s": "Melhora o andar de lado e na diagonal"
+    },
+    {
+     "sha": "69373dd",
+     "d": "2026-12-24",
+     "s": "Corrige câmera que girava sozinha e toque que pulava o lançamento"
+    },
+    {
+     "sha": "322c2b5",
+     "d": "2026-12-24",
+     "s": "Add Cavaleiro sideral, jogo 3D de mundo aberto no espaço"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "JavaScript": 62889,
+    "Python": 25819,
+    "HTML": 5081
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/Cavaleiro/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Jogo 3D de mundo aberto no navegador. Um cavaleiro é enviado do castelo guerreiro para o espaço, acorda com poderes, surfa no próprio escudo entre planetas redondos e reacende estrelas caídas numa galáxia com 48 sistemas e 190 mundos."
+    },
+    {
+     "title": "Controles",
+     "kind": "Controles",
+     "md": "| Tecla | Ação |\n|---|---|\n| W A S D, mouse | andar ou guiar o escudo, olhar |\n| Shift | correr, acelerar |\n| Espaço | saltar; segurar para planar; subir em voo |\n| C | descer em voo |\n| Clique ou J | golpear |\n| Botão direito ou K | defender |\n| F | subir ou descer do escudo |\n| E | agir |\n| Q, R | passo de luz, forma solar (depois de ganhar) |\n| M, Esc | mapa, pausa |\n\nCelular e controle também funcionam."
+    },
+    {
+     "title": "Golpes",
+     "kind": "Mecânicas",
+     "md": "| Golpe | Teclado e mouse | Toque |\n|---|---|---|\n| Sequência de cinco | clique 5x | Golpe 5x |\n| Esquiva | Q com direção | Esquiva |\n| Defesa perfeita | defender no instante do golpe | Defesa |\n| Golpe carregado | segurar o clique e soltar | segurar Golpe |\n| Levantada | defender e golpear | Defesa, depois Golpe |\n| Investida | golpear correndo ou saindo da esquiva | igual |\n| Giro no ar | golpear no salto | igual |\n| Salto na parede | saltar encostando em parede ou coluna | igual |\n| Parafuso | Q para o lado, voando | Esquiva |\n\nFalas, diário e lições ficam em `js/historia.js`."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/Cavaleiro/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "god-fighters": {
+   "repoUrl": "https://github.com/jaapa07/god_fighters",
+   "pushedAt": "2026-12-23",
+   "firstCommit": "2026-12-23",
+   "commitCount": 7,
+   "origins": [
+    {
+     "label": "god_fighters",
+     "url": "https://github.com/jaapa07/god_fighters",
+     "commitCount": 7,
+     "firstCommit": "2026-12-23",
+     "lastCommit": "2026-12-23"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "e00b19e",
+     "d": "2026-12-23",
+     "s": "Correções do QA: dados salvos, supers e equilíbrio"
+    },
+    {
+     "sha": "873f2ed",
+     "d": "2026-12-23",
+     "s": "Volta do Eclipse: segunda campanha"
+    },
+    {
+     "sha": "c8bf77c",
+     "d": "2026-12-23",
+     "s": "Menus com novo acabamento e avisos de combo"
+    },
+    {
+     "sha": "94660fd",
+     "d": "2026-12-23",
+     "s": "Câmera mais afastada, com controle em Ajustes"
+    },
+    {
+     "sha": "b44a65e",
+     "d": "2026-12-23",
+     "s": "Mais conteúdo: ajudantes, técnicas, trajes, poses, itens, climas e eventos"
+    },
+    {
+     "sha": "6def1f6",
+     "d": "2026-12-23",
+     "s": "Lutador não nasce mais quicando no toldo; missão de combo das Docas mais justa"
+    },
+    {
+     "sha": "87bb423",
+     "d": "2026-12-23",
+     "s": "God Fighters: campanha, conquistas, loja, menus novos e modo celular"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "HTML": 9241
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/god_fighters/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "<p align=\"center\"></p>\n\nJogo de luta em plataformas, feito em JavaScript puro. Abre no navegador do computador e do celular.\n\n**Jogar:** https://jaapa07.github.io/god_fighters/"
+    },
+    {
+     "title": "O que tem",
+     "kind": "Mecânicas",
+     "md": "- 72 lutadores em pixel art: 62 liberados desde o começo, 8 da campanha e 2 chefes do torneio\n- 14 arenas, cada uma com plataformas próprias\n- Campanha com 56 missões, três estrelas em cada uma, portões e um chefe por arena\n- Volta do Eclipse: uma segunda campanha com mais 56 missões, regras novas, chefes com poderes extras e prêmios próprios\n- Loja de fichas com lutadores, ajudantes, temperos e trajes\n- 20 ajudantes, 18 técnicas, golpe em dupla e 9 itens de arena\n- 5 trajes extras para cada lutador\n- Climas (noite, chuva, neve, névoa, fim de tarde) e um evento próprio em cada arena\n- 49 conquistas\n- Torneio dos Deuses, duelo, dois jogadores, confusão e treino\n- Teclado, controle ou toque na tela"
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/god_fighters/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "chibi-arena": {
+   "repoUrl": "https://github.com/jaapa07/Chibi2",
+   "pushedAt": "2026-12-23",
+   "firstCommit": "2026-12-23",
+   "commitCount": 7,
+   "origins": [
+    {
+     "label": "Chibi2",
+     "url": "https://github.com/jaapa07/Chibi2",
+     "commitCount": 7,
+     "firstCommit": "2026-12-23",
+     "lastCommit": "2026-12-23"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "98841f3",
+     "d": "2026-12-23",
+     "s": "Desafios: 24 provas com medalhas, Pesadelo, inimigos com poderes e onda dos chefes"
+    },
+    {
+     "sha": "96bc860",
+     "d": "2026-12-23",
+     "s": "Combate com combo, esquiva e impacto; objetos na arena; menus com imagens"
+    },
+    {
+     "sha": "a2bb614",
+     "d": "2026-12-23",
+     "s": "Chibi Arena completo: 48 heróis, Forja, 6 mundos, 30 fases e 8 modos"
+    },
+    {
+     "sha": "ddcec67",
+     "d": "2026-12-23",
+     "s": "48 heróis, criaturas e sistema de peças"
+    },
+    {
+     "sha": "ea0c02d",
+     "d": "2026-12-23",
+     "s": "Chibi Arena: primeira versão jogável"
+    },
+    {
+     "sha": "fac6dd8",
+     "d": "2026-12-23",
+     "s": "Seis heróis chibi 3D com esqueleto, expressões, animações e vitrine"
+    },
+    {
+     "sha": "03d7edb",
+     "d": "2026-12-23",
+     "s": "Protótipo Chibis na mesa: chibis 3D personalizáveis com expressões"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "JavaScript": 58044,
+    "CSS": 14462,
+    "HTML": 11270
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/Chibi2/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Jogo de luta em arena 3D, feito em three.js, com heróis chibi montados por código (sem modelos prontos).\n\n**A ideia:** você absorve o golpe do inimigo na hora certa e ele se funde com o seu. A forma do golpe vem do herói e o efeito vem do que foi absorvido: 12 formas × 11 elementos = 132 fusões, mais as duplas."
+    },
+    {
+     "title": "O que tem",
+     "kind": "Mecânicas",
+     "md": "- 48 heróis, e uma Forja para montar outros (até 8 salvos) escolhendo golpe, elemento, cabelo, chapéu, roupa e cores\n- Aventura com 6 mundos, 30 fases e 6 chefes; cada mundo tem seu perigo (vento, veneno, lava, gelo, choque, feixe)\n- 8 modos extras: Torre sem fim, Bagunça, Torneio, Sumô, Chuva de moedas, Resistência, Fila de chefes e Desafio do dia\n- 12 Supremas, 16 melhorias de partida, parceiro que luta junto, baús, níveis, missões do dia e conquistas\n- Combo de três golpes, esquiva com câmera lenta e objetos para usar na luta: caixas, barris, blocos de gelo, molas e portais\n- 24 provas com herói e regra fixos, valendo bronze, prata ou ouro\n- Pesadelo: as 30 fases com inimigos mais fortes e poderes especiais (blindado, explosivo, veloz, vampiro, divisível, fantasma)\n- Teclado e mouse ou toque"
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/Chibi2/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "molengo": {
+   "repoUrl": "https://github.com/jaapa07/Chibi1",
+   "pushedAt": "2026-12-23",
+   "firstCommit": "2026-12-23",
+   "commitCount": 2,
+   "origins": [
+    {
+     "label": "Chibi1",
+     "url": "https://github.com/jaapa07/Chibi1",
+     "commitCount": 2,
+     "firstCommit": "2026-12-23",
+     "lastCommit": "2026-12-23"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "a6c6a01",
+     "d": "2026-12-23",
+     "s": "Dois novos modelos: Guerra de Rabisco (batalha) e Cafuné (relaxante)"
+    },
+    {
+     "sha": "bdd1a53",
+     "d": "2026-12-23",
+     "s": "Molengo: jogo 3D chibi toon em que o desenho vira o corpo do herói"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "JavaScript": 104000,
+    "HTML": 19941
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/Chibi1/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Jogo 3D chibi toon de navegador. **Gênero: plataforma de desenho com evolução.** Você desenha o corpo do herói, o traço infla em massinha e a forma vira a física."
+    },
+    {
+     "title": "Controles",
+     "kind": "Controles",
+     "md": "Setas ou A/D andam, espaço pula, arrastar desenha, 1 a 6 trocam de herói, R volta à bandeira, P pausa, M tira o som. No celular há botões na tela."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/Chibi1/blob/HEAD/README.md"
+    }
+   ]
+  },
+  "trincheira-zero": {
+   "repoUrl": "https://github.com/jaapa07/Trincheira",
+   "pushedAt": "2026-12-22",
+   "firstCommit": "2026-12-22",
+   "commitCount": 5,
+   "origins": [
+    {
+     "label": "Trincheira",
+     "url": "https://github.com/jaapa07/Trincheira",
+     "commitCount": 5,
+     "firstCommit": "2026-12-22",
+     "lastCommit": "2026-12-22"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "47728d9",
+     "d": "2026-12-22",
+     "s": "Campo giratório: trecho de teste que alterna entre 2D e 3D"
+    },
+    {
+     "sha": "8cdd083",
+     "d": "2026-12-22",
+     "s": "Oficina de armas: 12 pecas visiveis, 5 niveis de potencia e campo de testes"
+    },
+    {
+     "sha": "0799c2a",
+     "d": "2026-12-22",
+     "s": "Tiro na diagonal, cartas, horda, desafio do dia, carreira e poderes por heroi"
+    },
+    {
+     "sha": "f159417",
+     "d": "2026-12-22",
+     "s": "Novo visual com o kit: personagens, armas, cenário, HUD e efeitos"
+    },
+    {
+     "sha": "31bc391",
+     "d": "2026-12-22",
+     "s": "Trincheira Zero: protótipo jogável da Missão 1"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "HTML": 4132490,
+    "TypeScript": 371519,
+    "Python": 24828
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/Trincheira/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Run-and-gun 2D de fliperama construído a partir do [`GDD.md`](https://github.com/jaapa07/Trincheira/blob/HEAD/GDD.md). Esta versão cobre a\n**Missão 1, \"Mangue de Sal\"**, do começo ao chefe, já com vários diferenciais da seção 15.\nO visual usa um kit conceitual próprio (gerado por IA), recortado e animado por código; a fonte, a\nmúsica e os efeitos sonoros também são gerados por código.\n\n**Jogue agora:** https://jaapa07.github.io/Trincheira/"
+    },
+    {
+     "title": "Jogar sem instalar",
+     "kind": "Como jogar",
+     "md": "Baixe o arquivo `JOGAR.html` e abra no navegador. É o jogo inteiro em um arquivo só, e funciona sem internet."
+    },
+    {
+     "title": "Controles",
+     "kind": "Controles",
+     "md": "| Ação | Teclado | Alternativa | Gamepad |\n|---|---|---|---|\n| Mover / mirar | Setas | WASD | D-pad / analógico |\n| Pular | Z | K / Espaço | A |\n| Atirar (segure para rajada) | X | J | X / B |\n| Granada / canhão do Tatu | C | L | Y / RB |\n| Descer da passarela | ↓ + Z | | |\n| Entrar/sair do Tatu (ejetar) | ↓ + Z perto dele | | |\n| Ficha / começar / pausa | 5 / Enter / P | Esc = pausa | Select / Start |\n| Ligar/desligar a música | M | | |\n| Atirar na diagonal | ↑ + ← ou → | W + A ou D | direcional na diagonal |\n| Mirar sem andar | Shift (segurar) | | LT |\n| Trocar de arma | Q / V (próxima), 1–4 (direto) | | LB |\n\n**Celular (toque):** os controles aparecem sozinhos em aparelhos com tela de toque.\nAnalógico flutuante na metade esquerda (encoste o dedo em qualquer ponto e arraste), botões\nTIRO, PULO e GRAN à direita (dá para deslizar o dedo de um para o outro), mais FICHA, START,\npausa (II) e tela cheia. Funciona em paisagem (recomendado) e em retrato; no celular a tela do\njogo usa zoom fracionário para ocupar o máximo de espaço. Código em `src/util/touch.ts`."
+    }
+   ],
+   "docs": [
+    {
+     "name": "GDD",
+     "path": "GDD.md",
+     "url": "https://github.com/jaapa07/Trincheira/blob/HEAD/GDD.md"
+    },
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/Trincheira/blob/HEAD/README.md"
+    },
+    {
+     "name": "LEIA-ME",
+     "path": "tools/kit-visual/LEIA-ME.md",
+     "url": "https://github.com/jaapa07/Trincheira/blob/HEAD/tools/kit-visual/LEIA-ME.md"
+    }
+   ]
+  },
+  "andorinha-solar": {
+   "repoUrl": "https://github.com/jaapa07/andSolar",
+   "pushedAt": "2026-12-22",
+   "firstCommit": "2026-12-22",
+   "commitCount": 7,
+   "origins": [
+    {
+     "label": "andSolar",
+     "url": "https://github.com/jaapa07/andSolar",
+     "commitCount": 7,
+     "firstCommit": "2026-12-22",
+     "lastCommit": "2026-12-22"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "c43c4cd",
+     "d": "2026-12-22",
+     "s": "Quatro ilhas a pé, habilidades, armas ligadas ao voo, começo guiado, chefes novos e som refeito"
+    },
+    {
+     "sha": "9403685",
+     "d": "2026-12-22",
+     "s": "Menus novos, celular deitado, imagem mais realista, sol mais fraco e aventura com Asa Solar, minimapa e caçada"
+    },
+    {
+     "sha": "fef8979",
+     "d": "2026-12-22",
+     "s": "Aventura a pé no Recife Aurora: personagens animais, combate em tempo real e cenário realista"
+    },
+    {
+     "sha": "d68929f",
+     "d": "2026-12-22",
+     "s": "Andorinha Solar: mouse mais calmo e opção de sensibilidade"
+    },
+    {
+     "sha": "1eb3255",
+     "d": "2026-12-22",
+     "s": "Andorinha Solar: modo leve mais rápido com os novos gráficos"
+    },
+    {
+     "sha": "eb4e503",
+     "d": "2026-12-22",
+     "s": "Andorinha Solar: upgrade visual de cenários, naves, inimigos e chefes"
+    },
+    {
+     "sha": "05bb9f6",
+     "d": "2026-12-22",
+     "s": "Andorinha Solar: campanha completa e novo motor gráfico"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "HTML": 15034,
+    "JavaScript": 3526,
+    "Python": 809
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/andSolar/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Jogo 3D original em português, feito para o navegador: missões de voo e uma aventura a pé em tempo real nas pousadas."
+    },
+    {
+     "title": "Como jogar",
+     "kind": "Como jogar",
+     "md": "Abra `index.html` no navegador. Não precisa instalar nada nem de internet.\n\n| Ação | Teclado e mouse | Toque |\n|---|---|---|\n| Voar | WASD, setas ou mouse | Arrastar |\n| Atirar | Espaço ou clique | Automático ao arrastar |\n| Mira teleguiada | F ou botão direito | Mira |\n| Giro que rebate tiros | E | Giro |\n| Pulso solar | C | Pulso |\n| Turbo / freio | Shift / Q | Turbo / Freio |\n| Meia-volta (voo livre) | R | Virar |\n| Pausar | P | Pausar |"
+    },
+    {
+     "title": "Conteúdo",
+     "kind": "Mecânicas",
+     "md": "- Aventura a pé em quatro ilhas, cada uma com vila, três faróis, ruínas, chefe, quatro baús, seis colecionáveis, três inimigos dourados e cerca de 90 moedas\n- Começo guiado, no voo e a pé, com um comando por vez\n- Campanha de 10 missões em mapa ramificado, com rotas secretas e dois finais\n- Trilho, voo livre 360°, submarino e veículo terrestre\n- 9 chefes, 2 aliados, 30 medalhas e oficina com 5 melhorias\n- Voo sem fim e Desafio dos chefes"
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/andSolar/blob/HEAD/README.md"
+    },
+    {
+     "name": "LEIA-ME",
+     "path": "assets/LEIA-ME.md",
+     "url": "https://github.com/jaapa07/andSolar/blob/HEAD/assets/LEIA-ME.md"
+    }
+   ]
+  },
+  "testes-3d": {
+   "repoUrl": "https://github.com/jaapa07/testes3D",
+   "pushedAt": "2026-12-22",
+   "firstCommit": "2026-12-22",
+   "commitCount": 5,
+   "origins": [
+    {
+     "label": "testes3D",
+     "url": "https://github.com/jaapa07/testes3D",
+     "commitCount": 5,
+     "firstCommit": "2026-12-22",
+     "lastCommit": "2026-12-22"
+    }
+   ],
+   "commits": [
+    {
+     "sha": "d6a201f",
+     "d": "2026-12-22",
+     "s": "Galpão: inimigos agora são soldados a pé no lugar dos drones"
+    },
+    {
+     "sha": "b86714c",
+     "d": "2026-12-22",
+     "s": "Merge branch 'main' of https://github.com/jaapa07/testes3d"
+    },
+    {
+     "sha": "e3d9201",
+     "d": "2026-12-22",
+     "s": "Ajuste geral: rostos vivos, pessoas novas e mata cerrada no parque, galpão mais nítido"
+    },
+    {
+     "sha": "d97e3fe",
+     "d": "2026-12-22",
+     "s": "Canhão: surfe em onda gigante e jet ski em mar aberto"
+    },
+    {
+     "sha": "569b036",
+     "d": "2026-12-22",
+     "s": "Três protótipos 3D: galpão, parque aquático e praia"
+    }
+   ],
+   "tags": [],
+   "license": null,
+   "languages": {
+    "JavaScript": 1373692,
+    "Python": 173135,
+    "HTML": 151894,
+    "Shell": 825
+   },
+   "description": null,
+   "readmePath": "https://github.com/jaapa07/testes3D/blob/HEAD/README.md",
+   "sections": [
+    {
+     "title": "Resumo",
+     "md": "Quatro protótipos 3D realistas que rodam direto no navegador (WebGL2), sem etapa de build. Os três primeiros usam three.js; o Canhão é WebGL2 puro.\n\n| Pasta | O que é |\n|---|---|\n| [`galpao/`](https://github.com/jaapa07/testes3D/blob/HEAD/galpao) | Jogo de tiro em primeira pessoa contra ondas de soldados fictícios |\n| [`parque/`](https://github.com/jaapa07/testes3D/blob/HEAD/parque) | Passeio por um parque aquático cheio de banhistas |\n| [`praia/`](https://github.com/jaapa07/testes3D/blob/HEAD/praia) | Praia no estilo de Santa Catarina, em terceira pessoa |\n| [`canhao/`](https://github.com/jaapa07/testes3D/blob/HEAD/canhao) | Surfe em onda gigante e jet ski em mar aberto |\n\nEm cada pasta, `web/` é o jogo pronto e `build/` são os scripts que geram os modelos, a luz e as texturas. O Canhão não tem `build/`: é um único arquivo HTML."
+    }
+   ],
+   "docs": [
+    {
+     "name": "README",
+     "path": "README.md",
+     "url": "https://github.com/jaapa07/testes3D/blob/HEAD/README.md"
+    },
+    {
+     "name": "README",
+     "path": "canhao/README.md",
+     "url": "https://github.com/jaapa07/testes3D/blob/HEAD/canhao/README.md"
+    },
+    {
+     "name": "README",
+     "path": "galpao/README.md",
+     "url": "https://github.com/jaapa07/testes3D/blob/HEAD/galpao/README.md"
+    },
+    {
+     "name": "README",
+     "path": "parque/README.md",
+     "url": "https://github.com/jaapa07/testes3D/blob/HEAD/parque/README.md"
+    },
+    {
+     "name": "README",
+     "path": "praia/README.md",
+     "url": "https://github.com/jaapa07/testes3D/blob/HEAD/praia/README.md"
+    }
+   ]
+  },
   "hospedeiro": {
    "repoUrl": "https://github.com/jaapa07/hosped",
    "pushedAt": "2026-12-21",
@@ -268,9 +1930,9 @@
   },
   "atlas-das-dobras": {
    "repoUrl": "https://github.com/jaapa07/atlas_v2",
-   "pushedAt": "2026-12-16",
+   "pushedAt": "2026-12-28",
    "firstCommit": "2026-12-01",
-   "commitCount": 104,
+   "commitCount": 120,
    "origins": [
     {
      "label": "atlas",
@@ -288,6 +1950,86 @@
     }
    ],
    "commits": [
+    {
+     "sha": "1858e8c",
+     "d": "2026-12-28",
+     "s": "Versão final do visual novo"
+    },
+    {
+     "sha": "28a87f2",
+     "d": "2026-12-28",
+     "s": "Fotos dos 122 lugares e porta que se vê abrir"
+    },
+    {
+     "sha": "3795a66",
+     "d": "2026-12-28",
+     "s": "Luminárias deixam de cobrir o que está pintado nas paredes"
+    },
+    {
+     "sha": "122569d",
+     "d": "2026-12-28",
+     "s": "Faixas da batalha, companheiro no painel, aviso de girar o aparelho, setas nas listas e nomes dos botões no toque"
+    },
+    {
+     "sha": "d6a7f8b",
+     "d": "2026-12-28",
+     "s": "Contorno de nanquim nas figuras claras e andar de boneco de papel"
+    },
+    {
+     "sha": "907bab8",
+     "d": "2026-12-28",
+     "s": "Fichário, menus e batalha com a arte do jogo"
+    },
+    {
+     "sha": "6de87a5",
+     "d": "2026-12-28",
+     "s": "Loading on demand, a real page turn, and painted bosses in action"
+    },
+    {
+     "sha": "10cba4e",
+     "d": "2026-12-28",
+     "s": "Figuras pintadas em alta e vivas, retratos novos, subtítulos dos chefes e inglês completo"
+    },
+    {
+     "sha": "8e37ab8",
+     "d": "2026-12-28",
+     "s": "Efeitos de batalha e plateia das margens em papel pintado"
+    },
+    {
+     "sha": "c074955",
+     "d": "2026-12-28",
+     "s": "Bichinhos, velas, folhas soltas, bordas e abismos pintados em papel"
+    },
+    {
+     "sha": "f21b29b",
+     "d": "2026-12-28",
+     "s": "Casas, castelo, serra e degraus agora são cenas pintadas em papel recortado"
+    },
+    {
+     "sha": "c454da0",
+     "d": "2026-12-28",
+     "s": "Casas, castelo, móveis, grandes peças de fora e degraus pintados em papel recortado"
+    },
+    {
+     "sha": "7a593d3",
+     "d": "2026-12-28",
+     "s": "Objetos repintados: baú, marcador, placas, estrela, monumento, mapa, arcos e escadas em papel recortado"
+    },
+    {
+     "sha": "1d7ea7a",
+     "d": "2026-12-28",
+     "s": "Palco das batalhas revisto, esqueletos de papel, título e abertura sem a mesa de madeira"
+    },
+    {
+     "sha": "9561edb",
+     "d": "2026-12-28",
+     "s": "Paredes, objetos e inimigos pintados; livro aberto como palco das batalhas"
+    },
+    {
+     "sha": "e05efc1",
+     "d": "2026-12-28",
+     "s": "Paisagens pintadas em alta, pisos novos e relevo de papel (fontes)"
+    },
     {
      "sha": "a52b8c7",
      "d": "2026-12-16",
@@ -668,111 +2410,15 @@
      "d": "2026-12-03",
      "s": "Inglês completo: itens, inimigos, parceiros, técnicas, emblemas e missões (bloco E, 421 textos)",
      "o": "atlas"
-    },
-    {
-     "sha": "4626c69",
-     "d": "2026-12-03",
-     "s": "Inglês: castelo, casas, Serra, memórias da Rosinha, dicas, tutoriais e créditos (bloco D, 361 textos)",
-     "o": "atlas"
-    },
-    {
-     "sha": "ccfdbdf",
-     "d": "2026-12-03",
-     "s": "Inglês: capítulos 6–8 traduzidos (bloco C, 144 textos)",
-     "o": "atlas"
-    },
-    {
-     "sha": "9633de7",
-     "d": "2026-12-03",
-     "s": "Inglês: bloco de interface traduzido (258 textos); junção 'e'/'and' localizada no cartão de Selo",
-     "o": "atlas"
-    },
-    {
-     "sha": "abc18e3",
-     "d": "2026-12-03",
-     "s": "i18n: comentário sem a palavra proibida pela validação de conteúdo",
-     "o": "atlas"
-    },
-    {
-     "sha": "421088b",
-     "d": "2026-12-03",
-     "s": "Inglês: glossário (843 nomes e termos), tradução de textos junto a ícones, plural de Folhas sem sufixo",
-     "o": "atlas"
-    },
-    {
-     "sha": "14b1198",
-     "d": "2026-12-03",
-     "s": "Itens do chão param de girar; base da tradução (Português/English)",
-     "o": "atlas"
-    },
-    {
-     "sha": "fc8eb99",
-     "d": "2026-12-03",
-     "s": "Correções do vídeo/print do celular: menu de Técnicas cortado, código de ícone aparecendo como texto, Tomo escondido atrás dos botões",
-     "o": "atlas"
-    },
-    {
-     "sha": "8659ff1",
-     "d": "2026-12-03",
-     "s": "Celular: leque de cartas da batalha sempre dentro da tela; listas dos menus roláveis com o dedo",
-     "o": "atlas"
-    },
-    {
-     "sha": "7ab6534",
-     "d": "2026-12-02",
-     "s": "Caça a bugs: estrelas inalcançáveis, travamento na escadinha da Serra, service worker com arte antiga e outros",
-     "o": "atlas"
-    },
-    {
-     "sha": "b3d2e7e",
-     "d": "2026-12-02",
-     "s": "QA: tendas deixam de ser revistáveis (a do Oásis é a porta da Torre do Cuco); resultados do QA no PROGRESS",
-     "o": "atlas"
-    },
-    {
-     "sha": "5200609",
-     "d": "2026-12-02",
-     "s": "Correções do QA: cenário de batalha do deserto dava erro (relógio de sol sem parte 'main'); objetos e árvores dentro de saídas deixam de ser interativos",
-     "o": "atlas"
-    },
-    {
-     "sha": "e2c8d23",
-     "d": "2026-12-02",
-     "s": "PROGRESS: jogo mais longo e interativo (revistar, estrelas, Serra, missões)",
-     "o": "atlas"
-    },
-    {
-     "sha": "2e5a6e4",
-     "d": "2026-12-02",
-     "s": "Pulo mais justo: tolerância de 0,12 s ao sair da beirada (coyote time) e vão do Paredão de 1,2 para 0,9",
-     "o": "atlas"
-    },
-    {
-     "sha": "5bbcb26",
-     "d": "2026-12-02",
-     "s": "Mundo mais interativo: objetos revistáveis, Estrelas de Papel, Serra das Dobras com o Mago Jabuti e novas missões na vila",
-     "o": "atlas"
-    },
-    {
-     "sha": "c58ba7d",
-     "d": "2026-12-02",
-     "s": "Missões nas casas: a receita na chaminé e o baú do capitão; itens para pegar dentro das casas",
-     "o": "atlas"
-    },
-    {
-     "sha": "a88ac95",
-     "d": "2026-12-01",
-     "s": "Entrar nas casas (Dona Biscoita e Seu Gaspar, interiores 3D) e bater nas árvores com o Carimbo",
-     "o": "atlas"
     }
    ],
    "tags": [],
    "license": null,
    "languages": {
-    "TypeScript": 1544797,
-    "CSS": 47757,
-    "JavaScript": 14958,
-    "HTML": 1510
+    "TypeScript": 1563055,
+    "Python": 860471,
+    "JavaScript": 23439,
+    "HTML": 3344
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/atlas_v2/blob/HEAD/README.md",
@@ -1328,9 +2974,9 @@
   },
   "ronin-do-veu": {
    "repoUrl": "https://github.com/jaapa07/Ronin2d",
-   "pushedAt": "2026-12-23",
+   "pushedAt": "2026-12-28",
    "firstCommit": "2026-12-03",
-   "commitCount": 13,
+   "commitCount": 22,
    "origins": [
     {
      "label": "Claude · veil-ronin",
@@ -1341,6 +2987,51 @@
     }
    ],
    "commits": [
+    {
+     "sha": "ff531c8",
+     "d": "2026-12-28",
+     "s": "v10: Capítulo 3 inteiro mesmo onde o navegador não deixa ler pixels"
+    },
+    {
+     "sha": "6e7e183",
+     "d": "2026-12-28",
+     "s": "v10: fluidez em aparelhos lentos, Arena atualizada, teste sorteado e README"
+    },
+    {
+     "sha": "3f6cf68",
+     "d": "2026-12-28",
+     "s": "v10: trilha nova — nove faixas, instrumentos novos e música que reage à luta"
+    },
+    {
+     "sha": "4b3d62c",
+     "d": "2026-12-28",
+     "s": "v10: instalar no aparelho, jogar sem internet e ajustar os botões de toque"
+    },
+    {
+     "sha": "40af52b",
+     "d": "2026-12-28",
+     "s": "v10: entrada de chefe, golpe final, placar com marcas e trajes"
+    },
+    {
+     "sha": "7225198",
+     "d": "2026-12-28",
+     "s": "v10: Sala de Treino com 112 provas, demonstração e faixas"
+    },
+    {
+     "sha": "e409162",
+     "d": "2026-12-28",
+     "s": "v10: Torre do Véu, um modo de subida com 25 andares"
+    },
+    {
+     "sha": "79a59e2",
+     "d": "2026-12-28",
+     "s": "v10: Capítulo 3, \"O Rosto do Véu\""
+    },
+    {
+     "sha": "3dc74ac",
+     "d": "2026-12-28",
+     "s": "Combate: reações entre elementos, estilo e truques dos monstros"
+    },
     {
      "sha": "90e7f99",
      "d": "2026-12-23",
@@ -1411,9 +3102,9 @@
    "tags": [],
    "license": null,
    "languages": {
-    "JavaScript": 373433,
-    "Python": 60617,
-    "HTML": 10561
+    "JavaScript": 542473,
+    "Python": 226050,
+    "HTML": 12266
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/Ronin2d/blob/HEAD/README.md",
@@ -1644,19 +3335,30 @@
   },
   "grand-slam-arcade": {
    "repoUrl": "https://github.com/jaapa07/grand_slam",
-   "pushedAt": "2026-12-22",
+   "pushedAt": "2026-12-25",
    "firstCommit": "2026-11-27",
-   "commitCount": 82,
+   "commitCount": 84,
    "origins": [
     {
      "label": "Claude · tennis-game",
      "url": "https://github.com/jaapa07/Claude/tree/claude/great-darwin-jygi9x/tennis-game",
-     "commitCount": 43,
+     "commitCount": 44,
      "firstCommit": "2026-11-27",
-     "lastCommit": "2026-12-22"
+     "lastCommit": "2026-12-25"
     }
    ],
    "commits": [
+    {
+     "sha": "aedcbcd",
+     "d": "2026-12-25",
+     "s": "Tennis pack: new racket, trophy, umpire chair, caps and moves"
+    },
+    {
+     "sha": "4e4b0d5",
+     "d": "2026-12-25",
+     "s": "Tennis pack: new racket, trophy, umpire chair, caps and moves",
+     "o": "Claude · tennis-game"
+    },
     {
      "sha": "e47cdfb",
      "d": "2026-12-22",
@@ -2085,27 +3787,15 @@
      "d": "2026-11-27",
      "s": "Better animation, receiving and visuals",
      "o": "Claude · tennis-game"
-    },
-    {
-     "sha": "52d2aa2",
-     "d": "2026-11-27",
-     "s": "Sandbox-safe model loading for the published mobile build",
-     "o": "Claude · tennis-game"
-    },
-    {
-     "sha": "ac7cecd",
-     "d": "2026-11-27",
-     "s": "Add mobile version: touch controls, fullscreen landscape, PWA, lighter assets",
-     "o": "Claude · tennis-game"
     }
    ],
    "tags": [],
    "license": null,
    "languages": {
-    "TypeScript": 457105,
+    "TypeScript": 465624,
+    "JavaScript": 81548,
     "CSS": 81181,
-    "JavaScript": 67259,
-    "HTML": 29465,
+    "HTML": 29653,
     "Python": 18778,
     "Shell": 849
    },
@@ -2846,9 +4536,9 @@
   },
   "kart-legends-3d": {
    "repoUrl": "https://github.com/jaapa07/kart-legends-3d",
-   "pushedAt": "2026-12-12",
+   "pushedAt": "2026-12-28",
    "firstCommit": "2026-11-24",
-   "commitCount": 101,
+   "commitCount": 107,
    "origins": [
     {
      "label": "Claude · kart-legends-3d",
@@ -2859,6 +4549,36 @@
     }
    ],
    "commits": [
+    {
+     "sha": "5aaed7e",
+     "d": "2026-12-28",
+     "s": "1x1 Online: duelo ao vivo contra um amigo, cada um no seu aparelho"
+    },
+    {
+     "sha": "a1a6a05",
+     "d": "2026-12-28",
+     "s": "Modo Duelo: você contra um robô, com minijogos e corridas 1x1 alternados"
+    },
+    {
+     "sha": "3f59ca6",
+     "d": "2026-12-28",
+     "s": "Modelos comprimidos na versão final e configuração do Vercel"
+    },
+    {
+     "sha": "373dc4d",
+     "d": "2026-12-28",
+     "s": "Testes da abertura em duas partes e documentação"
+    },
+    {
+     "sha": "db5ed57",
+     "d": "2026-12-28",
+     "s": "Abertura rápida e pistas mais leves"
+    },
+    {
+     "sha": "af40c13",
+     "d": "2026-12-28",
+     "s": "Corrige bugs de carregamento, itens, recordes e memória; apresentação da pista"
+    },
     {
      "sha": "5965fdf",
      "d": "2026-12-12",
@@ -3301,49 +5021,13 @@
      "d": "2026-11-25",
      "s": "Character seat fit: Lumi antenna and scarf, Zera pack and scarf, Boro boiler, Kora and Runi capes",
      "o": "Claude · kart-legends-3d"
-    },
-    {
-     "sha": "f76acd2",
-     "d": "2026-11-25",
-     "s": "Character seat fit: Tuca tail hugs the back, snowboards ride higher, scarf tails lifted",
-     "o": "Claude · kart-legends-3d"
-    },
-    {
-     "sha": "4fe9b19",
-     "d": "2026-11-25",
-     "s": "Add e2e frame-step hook for deterministic animation captures",
-     "o": "Claude · kart-legends-3d"
-    },
-    {
-     "sha": "6f3b48a",
-     "d": "2026-11-25",
-     "s": "WIP: seat-check QA tool and first accessory clearance fixes (lumi, mavi, nilo, runi, sora, zera)",
-     "o": "Claude · kart-legends-3d"
-    },
-    {
-     "sha": "dc37f91",
-     "d": "2026-11-25",
-     "s": "Start screen: glow-only Iniciar pulse; e2e drift retry restarts cleanly",
-     "o": "Claude · kart-legends-3d"
-    },
-    {
-     "sha": "38dc4a3",
-     "d": "2026-11-25",
-     "s": "Kart Legends 3D: animated start screen",
-     "o": "Claude · kart-legends-3d"
-    },
-    {
-     "sha": "fcd56c2",
-     "d": "2026-11-25",
-     "s": "Kart Legends 3D: hard cap of 8 racers per race",
-     "o": "Claude · kart-legends-3d"
     }
    ],
    "tags": [],
    "license": null,
    "languages": {
-    "TypeScript": 2429392,
-    "CSS": 76409,
+    "TypeScript": 2649241,
+    "CSS": 83238,
     "HTML": 823,
     "JavaScript": 714
    },
@@ -3352,12 +5036,12 @@
    "sections": [
     {
      "title": "Resumo",
-     "md": "Jogo original de corrida de kart arcade 3D para navegador (desktop), em português do Brasil e em inglês\n(o idioma é escolhido na tela inicial; veja [Idioma](#idioma)).\nReact + TypeScript + Vite + Zustand, Three.js / React Three Fiber / Drei, física Rapier (`@react-three/rapier`),\nWeb Audio API. Catorze pilotos, oito karts, doze pistas em três copas, sete adversários com IA, oito itens,\ndrift com três níveis de miniturbo, quatro modos de jogo e progressão salva no navegador.\n\n> **Estado da entrega: PARCIAL** segundo os critérios da seção 27 da especificação. O jogo roda, é jogável do\n> começo ao fim e os testes passam, mas há requisitos que não foram atendidos ao pé da letra (assets modelados\n> por script e não por artistas em ferramenta 3D, sem medição de FPS em GPU real, entre outros).\n> O detalhe está em [`QA_REPORT.md`](https://github.com/jaapa07/kart-legends-3d/blob/HEAD/QA_REPORT.md), seção \"O que falta\"."
+     "md": "Jogo original de corrida de kart arcade 3D para navegador (desktop), em português do Brasil e em inglês\n(o idioma é escolhido na tela inicial; veja [Idioma](#idioma)).\nReact + TypeScript + Vite + Zustand, Three.js / React Three Fiber / Drei, física Rapier (`@react-three/rapier`),\nWeb Audio API. Catorze pilotos, oito karts, doze pistas em três copas, sete adversários com IA, oito itens,\ndrift com três níveis de miniturbo, seis modos de jogo e progressão salva no navegador.\n\n> **Estado da entrega: PARCIAL** segundo os critérios da seção 27 da especificação. O jogo roda, é jogável do\n> começo ao fim e os testes passam, mas há requisitos que não foram atendidos ao pé da letra (assets modelados\n> por script e não por artistas em ferramenta 3D, sem medição de FPS em GPU real, entre outros).\n> O detalhe está em [`QA_REPORT.md`](https://github.com/jaapa07/kart-legends-3d/blob/HEAD/QA_REPORT.md), seção \"O que falta\"."
     },
     {
      "title": "Instalação e execução",
      "kind": "Como jogar",
-     "md": "Requisitos: Node.js 22+ e npm. Não há chaves, contas nem serviços externos: tudo roda localmente.\n\n```bash\nnpm install\n```\n\n```bash\nnpm run dev\n```\n\nAbra o endereço mostrado (padrão `http://localhost:5173`). Para jogar a build de produção:\n\n```bash\nnpm run build\n```\n\n```bash\nnpm run preview\n```\n\n(`http://localhost:4173`). A pasta `dist/` gerada pelo build é a versão jogável: pode ser servida por qualquer\nservidor de arquivos estáticos."
+     "md": "Requisitos: Node.js 22+ e npm. Não há chaves, contas nem serviços externos: tudo roda localmente.\n\n```bash\nnpm install\n```\n\n```bash\nnpm run dev\n```\n\nAbra o endereço mostrado (padrão `http://localhost:5173`). Para jogar a build de produção:\n\n```bash\nnpm run build\n```\n\n```bash\nnpm run preview\n```\n\n(`http://localhost:4173`). A pasta `dist/` gerada pelo build é a versão jogável: pode ser servida por qualquer\nservidor de arquivos estáticos. No Vercel basta importar o repositório: `vercel.json` já traz o cache dos arquivos e\ndesliga a publicação do ramo `gh-pages`. Os modelos 3D de `dist/` saem comprimidos (`packModels`, em `vite.config.ts`)."
     },
     {
      "title": "Controles",
@@ -3367,7 +5051,7 @@
     {
      "title": "Modos",
      "kind": "Mecânicas",
-     "md": "- **Corrida Rápida** — escolha pista e dificuldade, 8 pilotos na pista (você e 7 adversários sorteados entre os outros 13), 3 voltas.\n- **Campeonato** — as 4 pistas de uma copa com pontuação acumulada e troféu.\n- **Contrarrelógio** — sozinho, sem itens, em busca do melhor tempo.\n- **Treino** — pista livre, sem adversários; sai pelo menu de pausa."
+     "md": "- **Corrida Rápida** — escolha pista e dificuldade, 8 pilotos na pista (você e 7 adversários sorteados entre os outros 13), 3 voltas.\n- **Campeonato** — as 4 pistas de uma copa com pontuação acumulada e troféu.\n- **Contrarrelógio** — sozinho, sem itens, em busca do melhor tempo.\n- **Duelo** — você contra um robô: minijogos da Batalha e corridas de 2 voltas se alternam, com rival, jogos e pistas\n  sorteados; vence quem ganhar 3 rodadas (`src/app/duel.ts`).\n- **1x1 Online** (menu principal) — o mesmo Duelo contra um amigo, cada um no seu aparelho. Um cria a sala e manda o link\n  ou o código; o outro entra. A ligação é direta (WebRTC); o serviço gratuito do PeerJS só apresenta os aparelhos, e\n  por isso um lado pode descobrir o IP do outro. O aparelho de quem criou a sala roda a partida de verdade; o do\n  convidado prevê o próprio kart e é corrigido 20 vezes por segundo (`src/game/online/`, `src/app/onlineStore.ts`).\n  Ao mudar mensagens ou regras, aumente `PROTOCOL` em `src/app/onlineRoom.ts`.\n- **Treino** — pista livre, sem adversários; sai pelo menu de pausa."
     },
     {
      "title": "Comandos",
@@ -3405,19 +5089,41 @@
   },
   "prancheta": {
    "repoUrl": "https://github.com/jaapa07/f_manager",
-   "pushedAt": "2026-12-12",
+   "pushedAt": "2026-12-28",
    "firstCommit": "2026-12-09",
-   "commitCount": 29,
+   "commitCount": 33,
    "origins": [
     {
      "label": "Claude · jogo-futebol-manager",
      "url": "https://github.com/jaapa07/Claude/tree/claude/ecstatic-hamilton-mhv1m7/jogo-futebol-manager",
-     "commitCount": 16,
+     "commitCount": 18,
      "firstCommit": "2026-12-09",
-     "lastCommit": "2026-12-12"
+     "lastCommit": "2026-12-28"
     }
    ],
    "commits": [
+    {
+     "sha": "9b8e5a9",
+     "d": "2026-12-28",
+     "s": "Botão de pacote legível"
+    },
+    {
+     "sha": "24e7679",
+     "d": "2026-12-28",
+     "s": "Editor de nomes e pacote de nomes local"
+    },
+    {
+     "sha": "0de5935",
+     "d": "2026-12-28",
+     "s": "Botão de pacote legível na tela de novo jogo",
+     "o": "Claude · jogo-futebol-manager"
+    },
+    {
+     "sha": "c891587",
+     "d": "2026-12-28",
+     "s": "Editor de nomes: jogadores, ligas, cidade e pacote de nomes local",
+     "o": "Claude · jogo-futebol-manager"
+    },
     {
      "sha": "2898342",
      "d": "2026-12-12",
@@ -3583,8 +5289,8 @@
    "tags": [],
    "license": null,
    "languages": {
-    "JavaScript": 233806,
-    "HTML": 18402
+    "JavaScript": 241423,
+    "HTML": 18439
    },
    "description": null,
    "readmePath": "https://github.com/jaapa07/f_manager/blob/HEAD/README.md",
@@ -4390,11 +6096,51 @@
   },
   "pingo": {
    "repoUrl": "https://github.com/jaapa07/Pingo",
-   "pushedAt": "2026-11-28",
+   "pushedAt": "2026-12-28",
    "firstCommit": "2026-11-19",
-   "commitCount": 289,
+   "commitCount": 297,
    "origins": [],
    "commits": [
+    {
+     "sha": "c51629f",
+     "d": "2026-12-28",
+     "s": "Versão 1.4.0: cenário v2 (mapas redesenhados, tempo e vida no mapa) e novidades para o itch.io"
+    },
+    {
+     "sha": "329d3cd",
+     "d": "2026-12-28",
+     "s": "Testes dos pacotes acompanham a tela nova de colar código e o Posto novo; fotos do teste offline"
+    },
+    {
+     "sha": "7b4ea2c",
+     "d": "2026-12-28",
+     "s": "B4: terreiro de São João; flores em manchas; praças sem ilhotas de grama"
+    },
+    {
+     "sha": "73f642f",
+     "d": "2026-12-28",
+     "s": "Cenário v2: mapas repintados e tempo/escuro sem canvas"
+    },
+    {
+     "sha": "494b6c2",
+     "d": "2026-12-28",
+     "s": "Integração do cenário v2: saves antigos, traduções, documentos e verificações"
+    },
+    {
+     "sha": "c615978",
+     "d": "2026-12-28",
+     "s": "Paredões orgânicos, grutas com cristais e cogumelos que brilham, recife com naufrágio"
+    },
+    {
+     "sha": "c6ff0d6",
+     "d": "2026-12-28",
+     "s": "Tempo e vida no mapa: chuva, sol, neblina, neve, nuvens; bichinhos; lava que brilha no escuro"
+    },
+    {
+     "sha": "aa02491",
+     "d": "2026-12-28",
+     "s": "Cenário v2 (em andamento): chão orgânico, vilas compostas, ginásios e serviços por região"
+    },
     {
      "sha": "f8b3cbd",
      "d": "2026-11-28",
@@ -4754,46 +6500,6 @@
      "sha": "659bc59",
      "d": "2026-11-21",
      "s": "Divulgação: scripts para gravar e montar trechos de gameplay"
-    },
-    {
-     "sha": "78860ce",
-     "d": "2026-11-21",
-     "s": "Ponto de salvamento: scripts de gravação dos trechos (em andamento)"
-    },
-    {
-     "sha": "601066f",
-     "d": "2026-11-21",
-     "s": "Kit de divulgação: posts, roteiros, textos de loja e imagens"
-    },
-    {
-     "sha": "ffcd92e",
-     "d": "2026-11-21",
-     "s": "Demo gratuita e pacotes do itch.io (build:demo, build:itch, build:itch:completo)"
-    },
-    {
-     "sha": "b7a1e58",
-     "d": "2026-11-21",
-     "s": "Ponto de salvamento: demo em andamento (desligada no build normal)"
-    },
-    {
-     "sha": "8333cfa",
-     "d": "2026-11-21",
-     "s": "Textos prontos para a página do itch.io"
-    },
-    {
-     "sha": "269df5c",
-     "d": "2026-11-21",
-     "s": "Ponto de salvamento: modo demo em andamento (desligado no build normal)"
-    },
-    {
-     "sha": "2d60c74",
-     "d": "2026-11-21",
-     "s": "QA final com o mapa B aberto: iPhone offline, fim de jogo com Mata e Brasa, fluxos e diário"
-    },
-    {
-     "sha": "d2afe1c",
-     "d": "2026-11-21",
-     "s": "Versão para PC 1.1.1 (colar código do save no app de PC)"
     }
    ],
    "tags": [
@@ -4808,7 +6514,7 @@
    ],
    "license": null,
    "languages": {
-    "TypeScript": 5288731,
+    "TypeScript": 5586271,
     "JavaScript": 768036,
     "CSS": 19143,
     "Shell": 8465,

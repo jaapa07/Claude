@@ -94,6 +94,8 @@ export async function load() {
       story: str(g.story, 6000).trim(),
       storyTitle: g.storyTitle === 'Premissa' ? L('Premissa', 'Premise') : L('História', 'Story'),
       playHidden: g.playHidden === true,
+      // top: entra na vitrine "Prontos para jogar" (só se tiver link Jogar visível)
+      top: g.top === true && !!(g.play && g.playHidden !== true),
       // consultOnly: a página do jogo fica só para consulta, sem botões de ação
       consultOnly: g.consultOnly === true,
       scene: typeof g.scene === 'string' && LOCAL_PLAY.test(g.scene) ? g.scene : null, repoUrl, repoName: str(repo.name, 80), collections: arr(g.collections),

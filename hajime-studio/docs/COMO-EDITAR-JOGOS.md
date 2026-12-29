@@ -41,6 +41,7 @@ A Vercel publica sozinha em 1 a 2 minutos. Se você errar uma vírgula ou aspas,
 | `platforms` | Onde roda: `Navegador`, `Celular`, `PC` | `["Navegador","Celular"]` |
 | `collections` | Coleções da página inicial: `raquete`, `pixel-art`, `navegador-3d`, `godot`, `captura`, `futebol`, `celular` | `["raquete","celular"]` |
 | `play` | Link do botão "Jogar". Use `null` se não houver. Protótipos publicados no próprio site usam a pasta, como `prototipos/night-shift/` | `"https://jaapa07.github.io/Pingpong/"` |
+| `top` | `true` põe o jogo na vitrine **Prontos para jogar** (início do site e aba `#prontos`). Só aparece se o jogo tiver o botão Jogar | `true` |
 | `playHidden` | `true` esconde o botão Jogar sem apagar o link | `true` |
 | `story` | Texto da seção História (Markdown). Se existir, substitui o trecho tirado do repositório | `"Em Pindorama..."` |
 | `storyTitle` | Título dessa seção. Sem ele, aparece "História". Use "Premissa" em jogos sem enredo (esporte, corrida) | `"Premissa"` |
