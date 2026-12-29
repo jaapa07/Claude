@@ -1,335 +1,933 @@
 {
-"vozes": {
-"loc": {
-"ref": "voz1.wav",
-"pitch": 0.96,
-"ex": 0.9,
-"tempo": 1.14
-},
-"nar": {
-"ref": null,
-"pitch": 0.92,
-"ex": 0.5,
-"tempo": 1.1
-},
-"ancora": {
-"ref": null,
-"pitch": 1.0,
-"ex": 0.6,
-"tempo": 1.14
-},
-"det": {
-"ref": "voz2.wav",
-"pitch": 0.8,
-"ex": 0.45,
-"tempo": 1.08
-},
-"guarda": {
-"ref": "voz2.wav",
-"pitch": 0.95,
-"ex": 0.6,
-"tempo": 1.1
-}
-},
-"n01_gp": [
-[
-"loc",
-"Duzentos e oitenta por hora na rua de casa!",
-[
-"oitenta",
-"rua"
-]
-],
-[
-"loc",
-"Bandeira amarela! É o caminhão do gás!",
-[
-"bandeira",
-"gás"
-]
-],
-[
-"loc",
-"E o caramelo passa todo mundo! Assumiu a ponta!",
-[
-"caramelo",
-"ponta"
-]
-]
-],
-"n02_iago": [
-[
-"nar",
-"O Iago só tem uma missão: trabalhar oito horas.",
-[
-"missão",
-"oito"
-]
-],
-[
-"nar",
-"Tentativa três mil: descobriu o cafezinho.",
-[
-"cafezinho"
-]
-],
-[
-"nar",
-"Tentativa dez mil: descobriu o banheiro.",
-[
-"banheiro"
-]
-],
-[
-"nar",
-"E nunca mais voltou.",
-[
-"voltou"
-]
-]
-],
-"n03_jogo": [
-[
-"loc",
-"Só um por cento chega no fim do mês!",
-[
-"mês"
-]
-],
-[
-"loc",
-"Não! Nesse não! Nesse não!",
-[
-"não"
-]
-],
-[
-"loc",
-"Parcelou em doze vezes!",
-[
-"doze"
-]
-],
-[
-"loc",
-"O chefão é o aluguel!",
-[
-"aluguel"
-]
-]
-],
-"n04_domino": [
-[
-"nar",
-"Oi, sumida.",
-[
-"sumida"
-]
-],
-[
-"nar",
-"Vamos marcar?",
-[
-"marcar"
-]
-],
-[
-"nar",
-"Só um açaí.",
-[
-"açaí"
-]
-],
-[
-"nar",
-"Minha mãe te adorou.",
-[
-"mãe"
-]
-],
-[
-"nar",
-"Financiamento aprovado.",
-[
-"aprovado"
-]
-],
-[
-"nar",
-"São gêmeos.",
-[
-"gêmeos"
-]
-]
-],
-"n05_cabe": [
-[
-"loc",
-"Quantos primos cabem num carro popular?",
-[
-"primos"
-]
-],
-[
-"loc",
-"Nove! Dez! Onze!",
-[
-"onze"
-]
-],
-[
-"loc",
-"Mas no banco da frente ninguém encosta!",
-[
-"frente"
-]
-],
-[
-"loc",
-"Esse é o lugar da vó!",
-[
-"lugar"
-]
-]
-],
-"n06_assunto": [
-[
-"det",
-"Vinte e duas e quarenta e sete. O assunto morreu.",
-[
-"assunto"
-]
-],
-[
-"det",
-"Três suspeitos. Ninguém respondeu nada.",
-[
-"suspeitos"
-]
-],
-[
-"det",
-"Foi o joinha.",
-[
-"joinha"
-]
-],
-[
-"det",
-"É sempre o joinha.",
-[
-"joinha"
-]
-]
-],
-"n07_tatica": [
-[
-"loc",
-"Ele finge que vai no banheiro, e corta pra cozinha!",
-[
-"banheiro",
-"cozinha"
-]
-],
-[
-"loc",
-"Passou pelo bêbado! Tá na porta!",
-[
-"porta"
-]
-],
-[
-"loc",
-"Não! Esqueceu o celular!",
-[
-"celular"
-]
-]
-],
-"n08_bolsa": [
-[
-"ancora",
-"O ficante abriu em alta depois do bom dia.",
-[
-"alta"
-]
-],
-[
-"ancora",
-"Visualizou e não respondeu. Despencou!",
-[
-"respondeu"
-]
-],
-[
-"ancora",
-"Ele mandou: dormi. E ela comprou tudo de novo.",
-[
-"dormi",
-"comprou"
-]
-]
-],
-"n09_solar": [
-[
-"nar",
-"Todo grupo de amigos é um sistema solar.",
-[
-"solar"
-]
-],
-[
-"nar",
-"Saturno ganhou um anel e sumiu.",
-[
-"anel"
-]
-],
-[
-"nar",
-"O cometa passa a cada dois anos e fala: vamos marcar!",
-[
-"cometa",
-"marcar"
-]
-],
-[
-"nar",
-"E o buraco negro te deve cinquenta.",
-[
-"buraco"
-]
-]
-],
-"n10_raiox": [
-[
-"guarda",
-"De quem é essa mochila?",
-[
-"mochila"
-]
-],
-[
-"guarda",
-"Marmita. Crachá. Remédio pra coluna.",
-[
-"marmita",
-"coluna"
-]
-],
-[
-"guarda",
-"Vinte e sete anos.",
-[
-"anos"
-]
-],
-[
-"guarda",
-"Coluna de sessenta!",
-[
-"sessenta"
-]
-]
-]
+ "vozes": {
+  "loc": {
+   "ref": "voz1.wav",
+   "pitch": 0.96,
+   "ex": 0.9,
+   "tempo": 1.14
+  },
+  "nar": {
+   "ref": null,
+   "pitch": 0.92,
+   "ex": 0.5,
+   "tempo": 1.1
+  },
+  "ancora": {
+   "ref": null,
+   "pitch": 1.0,
+   "ex": 0.6,
+   "tempo": 1.14
+  },
+  "det": {
+   "ref": "voz2.wav",
+   "pitch": 0.8,
+   "ex": 0.45,
+   "tempo": 1.08
+  },
+  "guarda": {
+   "ref": "voz2.wav",
+   "pitch": 0.95,
+   "ex": 0.6,
+   "tempo": 1.1
+  },
+  "cordel": {
+   "ref": "voz1.wav",
+   "pitch": 0.93,
+   "ex": 0.75,
+   "tempo": 1.08
+  },
+  "caixa": {
+   "ref": null,
+   "pitch": 0.97,
+   "ex": 0.3,
+   "tempo": 1.12
+  },
+  "metro": {
+   "ref": null,
+   "pitch": 1.0,
+   "ex": 0.35,
+   "tempo": 1.1
+  },
+  "tia": {
+   "ref": null,
+   "pitch": 1.1,
+   "ex": 0.9,
+   "tempo": 1.16
+  },
+  "tia2": {
+   "ref": null,
+   "pitch": 0.86,
+   "ex": 0.9,
+   "tempo": 1.1
+  },
+  "doc": {
+   "ref": "voz2.wav",
+   "pitch": 0.9,
+   "ex": 0.45,
+   "tempo": 1.1
+  },
+  "radio": {
+   "ref": "voz2.wav",
+   "pitch": 1.0,
+   "ex": 0.75,
+   "tempo": 1.2
+  },
+  "hq": {
+   "ref": "voz1.wav",
+   "pitch": 0.9,
+   "ex": 0.95,
+   "tempo": 1.16
+  },
+  "monstro": {
+   "ref": "voz2.wav",
+   "pitch": 0.74,
+   "ex": 0.5,
+   "tempo": 1.0
+  },
+  "brinq": {
+   "ref": null,
+   "pitch": 1.22,
+   "ex": 0.7,
+   "tempo": 1.16
+  },
+  "mae": {
+   "ref": null,
+   "pitch": 0.84,
+   "ex": 0.6,
+   "tempo": 1.04
+  }
+ },
+ "n01_gp": [
+  [
+   "loc",
+   "Duzentos e oitenta por hora na rua de casa!",
+   [
+    "oitenta",
+    "rua"
+   ]
+  ],
+  [
+   "loc",
+   "Bandeira amarela! É o caminhão do gás!",
+   [
+    "bandeira",
+    "gás"
+   ]
+  ],
+  [
+   "loc",
+   "E o caramelo passa todo mundo! Assumiu a ponta!",
+   [
+    "caramelo",
+    "ponta"
+   ]
+  ]
+ ],
+ "n02_iago": [
+  [
+   "nar",
+   "O Iago só tem uma missão: trabalhar oito horas.",
+   [
+    "missão",
+    "oito"
+   ]
+  ],
+  [
+   "nar",
+   "Tentativa três mil: descobriu o cafezinho.",
+   [
+    "cafezinho"
+   ]
+  ],
+  [
+   "nar",
+   "Tentativa dez mil: descobriu o banheiro.",
+   [
+    "banheiro"
+   ]
+  ],
+  [
+   "nar",
+   "E nunca mais voltou.",
+   [
+    "voltou"
+   ]
+  ]
+ ],
+ "n03_jogo": [
+  [
+   "loc",
+   "Só um por cento chega no fim do mês!",
+   [
+    "mês"
+   ]
+  ],
+  [
+   "loc",
+   "Não! Nesse não! Nesse não!",
+   [
+    "não"
+   ]
+  ],
+  [
+   "loc",
+   "Parcelou em doze vezes!",
+   [
+    "doze"
+   ]
+  ],
+  [
+   "loc",
+   "O chefão é o aluguel!",
+   [
+    "aluguel"
+   ]
+  ]
+ ],
+ "n04_domino": [
+  [
+   "nar",
+   "Oi, sumida.",
+   [
+    "sumida"
+   ]
+  ],
+  [
+   "nar",
+   "Vamos marcar?",
+   [
+    "marcar"
+   ]
+  ],
+  [
+   "nar",
+   "Só um açaí.",
+   [
+    "açaí"
+   ]
+  ],
+  [
+   "nar",
+   "Minha mãe te adorou.",
+   [
+    "mãe"
+   ]
+  ],
+  [
+   "nar",
+   "Financiamento aprovado.",
+   [
+    "aprovado"
+   ]
+  ],
+  [
+   "nar",
+   "São gêmeos.",
+   [
+    "gêmeos"
+   ]
+  ]
+ ],
+ "n05_cabe": [
+  [
+   "loc",
+   "Quantos primos cabem num carro popular?",
+   [
+    "primos"
+   ]
+  ],
+  [
+   "loc",
+   "Nove! Dez! Onze!",
+   [
+    "onze"
+   ]
+  ],
+  [
+   "loc",
+   "Mas no banco da frente ninguém encosta!",
+   [
+    "frente"
+   ]
+  ],
+  [
+   "loc",
+   "Esse é o lugar da vó!",
+   [
+    "lugar"
+   ]
+  ]
+ ],
+ "n06_assunto": [
+  [
+   "det",
+   "Vinte e duas e quarenta e sete. O assunto morreu.",
+   [
+    "assunto"
+   ]
+  ],
+  [
+   "det",
+   "Três suspeitos. Ninguém respondeu nada.",
+   [
+    "suspeitos"
+   ]
+  ],
+  [
+   "det",
+   "Foi o joinha.",
+   [
+    "joinha"
+   ]
+  ],
+  [
+   "det",
+   "É sempre o joinha.",
+   [
+    "joinha"
+   ]
+  ]
+ ],
+ "n07_tatica": [
+  [
+   "loc",
+   "Ele finge que vai no banheiro, e corta pra cozinha!",
+   [
+    "banheiro",
+    "cozinha"
+   ]
+  ],
+  [
+   "loc",
+   "Passou pelo bêbado! Tá na porta!",
+   [
+    "porta"
+   ]
+  ],
+  [
+   "loc",
+   "Não! Esqueceu o celular!",
+   [
+    "celular"
+   ]
+  ]
+ ],
+ "n08_bolsa": [
+  [
+   "ancora",
+   "O ficante abriu em alta depois do bom dia.",
+   [
+    "alta"
+   ]
+  ],
+  [
+   "ancora",
+   "Visualizou e não respondeu. Despencou!",
+   [
+    "respondeu"
+   ]
+  ],
+  [
+   "ancora",
+   "Ele mandou: dormi. E ela comprou tudo de novo.",
+   [
+    "dormi",
+    "comprou"
+   ]
+  ]
+ ],
+ "n09_solar": [
+  [
+   "nar",
+   "Todo grupo de amigos é um sistema solar.",
+   [
+    "solar"
+   ]
+  ],
+  [
+   "nar",
+   "Saturno ganhou um anel e sumiu.",
+   [
+    "anel"
+   ]
+  ],
+  [
+   "nar",
+   "O cometa passa a cada dois anos e fala: vamos marcar!",
+   [
+    "cometa",
+    "marcar"
+   ]
+  ],
+  [
+   "nar",
+   "E o buraco negro te deve cinquenta.",
+   [
+    "buraco"
+   ]
+  ]
+ ],
+ "n10_raiox": [
+  [
+   "guarda",
+   "De quem é essa mochila?",
+   [
+    "mochila"
+   ]
+  ],
+  [
+   "guarda",
+   "Marmita. Crachá. Remédio pra coluna.",
+   [
+    "marmita",
+    "coluna"
+   ]
+  ],
+  [
+   "guarda",
+   "Vinte e sete anos.",
+   [
+    "anos"
+   ]
+  ],
+  [
+   "guarda",
+   "Coluna de sessenta!",
+   [
+    "sessenta"
+   ]
+  ]
+ ],
+ "n17_placa": [
+  [
+   "nar",
+   "Esse é o Jorge. Ele cai há vinte anos.",
+   [
+    "jorge",
+    "anos"
+   ]
+  ],
+  [
+   "nar",
+   "Um dia, ele cansou.",
+   [
+    "cansou"
+   ]
+  ],
+  [
+   "nar",
+   "Aí conheceu a moça do banheiro.",
+   [
+    "banheiro"
+   ]
+  ],
+  [
+   "nar",
+   "E caiu de novo.",
+   [
+    "caiu"
+   ]
+  ]
+ ],
+ "n12_nota": [
+  [
+   "caixa",
+   "Só uma cerveja: uma. A última: sete.",
+   [
+    "sete"
+   ]
+  ],
+  [
+   "caixa",
+   "Mensagem pro ex: uma.",
+   [
+    "mensagem"
+   ]
+  ],
+  [
+   "caixa",
+   "Dignidade: em falta.",
+   [
+    "dignidade"
+   ]
+  ],
+  [
+   "caixa",
+   "CPF na nota?",
+   [
+    "nota"
+   ]
+  ]
+ ],
+ "n18_joao": [
+  [
+   "nar",
+   "João comprou sessenta melancias.",
+   [
+    "melancias"
+   ]
+  ],
+  [
+   "nar",
+   "Ninguém perguntou por quê.",
+   [
+    "perguntou"
+   ]
+  ],
+  [
+   "nar",
+   "Deu catorze pra Maria. Ela não pediu.",
+   [
+    "maria",
+    "pediu"
+   ]
+  ],
+  [
+   "nar",
+   "Quantas sobraram?",
+   [
+    "quantas"
+   ]
+  ]
+ ],
+ "n14_metro": [
+  [
+   "metro",
+   "Próxima estação: boleto. Acesso a todas as linhas.",
+   [
+    "boleto",
+    "linhas"
+   ]
+  ],
+  [
+   "metro",
+   "Casa própria: em obras.",
+   [
+    "obras"
+   ]
+  ],
+  [
+   "metro",
+   "Aposentadoria mudou de endereço. De novo.",
+   [
+    "aposentadoria"
+   ]
+  ]
+ ],
+ "n28_radio": [
+  [
+   "radio",
+   "Atenção! A mãe tá no elevador!",
+   [
+    "elevador"
+   ]
+  ],
+  [
+   "loc",
+   "E a louça?",
+   [
+    "louça"
+   ]
+  ],
+  [
+   "radio",
+   "Esconde no forno! Esconde no forno!",
+   [
+    "forno"
+   ]
+  ],
+  [
+   "mae",
+   "Hum, que casa cheirosa!",
+   [
+    "casa"
+   ]
+  ]
+ ],
+ "n11_cordel": [
+  [
+   "cordel",
+   "Zé largou tudo na vida pra caçar um bom sinal:",
+   [
+    "sinal"
+   ]
+  ],
+  [
+   "cordel",
+   "subiu no burro, no galo, no coqueiro e no varal.",
+   [
+    "burro",
+    "varal"
+   ]
+  ],
+  [
+   "cordel",
+   "Quando pegou um risquinho, era a tia:",
+   [
+    "tia"
+   ]
+  ],
+  [
+   "tia",
+   "Bom dia, pessoal!",
+   [
+    "bom dia"
+   ]
+  ]
+ ],
+ "n13_eletro": [
+  [
+   "loc",
+   "Pênalti no último minuto!",
+   [
+    "minuto"
+   ]
+  ],
+  [
+   "loc",
+   "Na trave!",
+   [
+    "trave"
+   ]
+  ],
+  [
+   "loc",
+   "Voltou, e é gol!",
+   [
+    "gol"
+   ]
+  ],
+  [
+   "loc",
+   "Era amistoso.",
+   [
+    "amistoso"
+   ]
+  ]
+ ],
+ "n20_gambi": [
+  [
+   "doc",
+   "O carregador só funciona a trinta e sete graus.",
+   [
+    "carregador",
+    "graus"
+   ]
+  ],
+  [
+   "doc",
+   "Estrutura: um livro, uma caneca e fé.",
+   [
+    "livro",
+    "fé"
+   ]
+  ],
+  [
+   "doc",
+   "Não respira perto.",
+   [
+    "perto"
+   ]
+  ]
+ ],
+ "n30_farma": [
+  [
+   "ancora",
+   "Vou fazer uma praça.",
+   [
+    "praça"
+   ]
+  ],
+  [
+   "det",
+   "Farmácia.",
+   [
+    "farm"
+   ]
+  ],
+  [
+   "ancora",
+   "Uma escola?",
+   [
+    "escola"
+   ]
+  ],
+  [
+   "det",
+   "Outra farmácia.",
+   [
+    "farm"
+   ]
+  ],
+  [
+   "ancora",
+   "Um parque!",
+   [
+    "parque"
+   ]
+  ],
+  [
+   "det",
+   "Farmácia, com estacionamento.",
+   [
+    "farm"
+   ]
+  ]
+ ],
+ "n22_duelo": [
+  [
+   "tia",
+   "Eu pago!",
+   [
+    "pago"
+   ]
+  ],
+  [
+   "tia2",
+   "Jamais!",
+   [
+    "jamais"
+   ]
+  ],
+  [
+   "guarda",
+   "Já tá pago.",
+   [
+    "pago"
+   ]
+  ],
+  [
+   "nar",
+   "Ele fingiu que foi no banheiro.",
+   [
+    "banheiro"
+   ]
+  ]
+ ],
+ "n21_poder": [
+  [
+   "hq",
+   "Homem-Fila! Ele sempre escolhe a fila errada!",
+   [
+    "fila",
+    "errada"
+   ]
+  ],
+  [
+   "hq",
+   "A bobina acaba. O sistema cai.",
+   [
+    "sistema"
+   ]
+  ],
+  [
+   "hq",
+   "E o vilão, logo atrás, preso pra sempre!",
+   [
+    "preso"
+   ]
+  ]
+ ],
+ "n19_virtual": [
+  [
+   "brinq",
+   "Seu adulto está com sono.",
+   [
+    "sono"
+   ]
+  ],
+  [
+   "brinq",
+   "Café! Café! Café!",
+   [
+    "café"
+   ]
+  ],
+  [
+   "brinq",
+   "Chegou um boleto.",
+   [
+    "boleto"
+   ]
+  ],
+  [
+   "brinq",
+   "Morreu. Tentar de novo na segunda?",
+   [
+    "segunda"
+   ]
+  ]
+ ],
+ "n16_audio": [
+  [
+   "tia",
+   "Então, menina, deixa eu te contar do começo.",
+   [
+    "começo"
+   ]
+  ],
+  [
+   "tia",
+   "Aí ela falou pra outra, que é prima daquela, que namorou aquele, lembra?",
+   [
+    "prima",
+    "lembra"
+   ]
+  ],
+  [
+   "tia",
+   "Ah, depois eu te ligo.",
+   [
+    "ligo"
+   ]
+  ]
+ ],
+ "n27_cerebro": [
+  [
+   "ancora",
+   "Iniciando sono.",
+   [
+    "sono"
+   ]
+  ],
+  [
+   "ancora",
+   "Deseja lembrar daquela vergonha de dois mil e catorze?",
+   [
+    "vergonha"
+   ]
+  ],
+  [
+   "ancora",
+   "Sim, ou sim?",
+   [
+    "sim"
+   ]
+  ],
+  [
+   "ancora",
+   "Bom dia.",
+   [
+    "bom dia"
+   ]
+  ]
+ ],
+ "n24_porco": [
+  [
+   "nar",
+   "O lobo derrubou a casa de palha. E a de madeira.",
+   [
+    "lobo",
+    "madeira"
+   ]
+  ],
+  [
+   "nar",
+   "Na casa de tijolo, o porquinho mostrou o financiamento.",
+   [
+    "financiamento"
+   ]
+  ],
+  [
+   "nar",
+   "O lobo chorou. E foi embora.",
+   [
+    "embora"
+   ]
+  ]
+ ],
+ "n25_bolsa": [
+  [
+   "doc",
+   "Estamos descendo na bolsa da mãe.",
+   [
+    "bolsa"
+   ]
+  ],
+  [
+   "doc",
+   "Quatrocentos metros: uma bala de dois mil e nove.",
+   [
+    "bala"
+   ]
+  ],
+  [
+   "doc",
+   "E no fundo, a chave que ela jura que perdeu.",
+   [
+    "chave"
+   ]
+  ]
+ ],
+ "n29_bicho": [
+  [
+   "doc",
+   "A vontade de ir pra academia nasce no domingo à noite.",
+   [
+    "academia",
+    "domingo"
+   ]
+  ],
+  [
+   "doc",
+   "Vive em média dezenove horas.",
+   [
+    "horas"
+   ]
+  ],
+  [
+   "doc",
+   "Predador natural: o sofá.",
+   [
+    "predador",
+    "sofá"
+   ]
+  ]
+ ],
+ "n26_chao": [
+  [
+   "mae",
+   "Acabei de passar pano.",
+   [
+    "pano"
+   ]
+  ],
+  [
+   "mae",
+   "Ai de quem pisar.",
+   [
+    "pisar"
+   ]
+  ],
+  [
+   "tia",
+   "Ô, meu amorzinho!",
+   [
+    "amorzinho"
+   ]
+  ]
+ ],
+ "n23_1759": [
+  [
+   "det",
+   "Sexta-feira. Dezessete e cinquenta e nove.",
+   [
+    "sexta"
+   ]
+  ],
+  [
+   "monstro",
+   "Tá aí?",
+   [
+    "aí"
+   ]
+  ],
+  [
+   "monstro",
+   "É rapidinho.",
+   [
+    "rapidinho"
+   ]
+  ]
+ ]
 }
