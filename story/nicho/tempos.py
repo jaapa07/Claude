@@ -19,7 +19,7 @@ def calcula(ID):
             s = 3.12 if r == 'c' else t + r + (x if t > 3 else 0); S.append(round(s, 3)); E.append(round(s + d, 3)); t = s + d
         return S, E, round(t + FIM, 2)
     S, E, T_ = monta(0.); n = sum(r not in (None, 'c') for r in R) - 1
-    if T_ < MIN and ID in RESP and len(ID) and ID[0] in 'tj': S, E, T_ = monta((MIN - T_) / n)   # folga repartida quando o episódio fica curto
+    if T_ < MIN and ID[0] in 'tj': S, E, T_ = monta((MIN - T_) / n)   # folga repartida quando o episódio fica curto
     return S, E, T_, F
 if __name__ == '__main__':
     ID = sys.argv[1]; S, E, D, F = calcula(ID); json.dump({'S': S, 'E': E, 'DUR': D}, open(f'{AQ}/{ID}/tempos.json', 'w')); open(f'{AQ}/{ID}/tempos.js', 'w').write(f'export const S = {S}, E = {E}, DUR = {D}, F = {json.dumps([[f[0], f[1]] for f in F], ensure_ascii=False)};\n'); print(ID, D, 's'); [print(i, a, b, F[i][1]) for i, (a, b) in enumerate(zip(S, E))]
