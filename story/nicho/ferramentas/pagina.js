@@ -1,0 +1,10 @@
+// pagina.js som ID            -> grava nicho/ID/som.json (marcos de som da cena)
+// pagina.js png ID t alt arq  -> grava um PNG (com transparência) do quadro t, recortado em 1080 x alt
+const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
+const R = path.resolve(__dirname, '../..'), [modo, id, t, alt, arq] = process.argv.slice(2), TP = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
+(async () => { const srv = http.createServer((q, r) => fs.readFile(path.join(R, decodeURIComponent(q.url.split('?')[0])), (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TP[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(e ? '' : d); })); await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }), er = []; p.on('pageerror', e => er.push(String(e))); p.on('console', m => m.type() === 'error' && er.push(m.text())); await p.goto(`http://127.0.0.1:${srv.address().port}/nicho/${id}.html`);
+  try { await p.waitForFunction('window.READY === true', null, { timeout: 120000 }); } catch (e) { console.log('ERRO', er.slice(0, 3).join(' | ')); process.exit(1); }
+  if (modo === 'som') { const s = await p.evaluate('window.SOM'); fs.writeFileSync(`${R}/nicho/${id}/som.json`, JSON.stringify(s)); console.log(id, 'marcos', s.fx.length, 'faixas', s.mus.length); }
+  else { const d = await p.evaluate(([t, h]) => { window.seek(t); const c = document.createElement('canvas'); c.width = 1080; c.height = h; c.getContext('2d').drawImage(document.getElementById('film'), 0, 0); return c.toDataURL('image/png'); }, [+t, +alt]); fs.writeFileSync(arq, Buffer.from(d.split(',')[1], 'base64')); console.log(arq); }
+  if (er.length) console.log('ERROS', er.slice(0, 3).join(' | ')); await b.close(); srv.close(); })();
