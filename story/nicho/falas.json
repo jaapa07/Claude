@@ -95,6 +95,30 @@
    "pitch": 0.84,
    "ex": 0.6,
    "tempo": 1.04
+  },
+  "primo": {
+   "ref": "voz2.wav",
+   "pitch": 1.04,
+   "ex": 0.8,
+   "tempo": 1.14
+  },
+  "eu": {
+   "ref": "voz2.wav",
+   "pitch": 1.14,
+   "ex": 0.8,
+   "tempo": 1.14
+  },
+  "bebado": {
+   "ref": "voz2.wav",
+   "pitch": 0.84,
+   "ex": 1.0,
+   "tempo": 0.98
+  },
+  "vo": {
+   "ref": null,
+   "pitch": 0.9,
+   "ex": 0.7,
+   "tempo": 1.0
   }
  },
  "n01_gp": [
@@ -927,6 +951,342 @@
    "É rapidinho.",
    [
     "rapidinho"
+   ]
+  ]
+ ],
+ "e01_mes": [
+  [
+   "loc",
+   "Só um por cento chega no fim do mês!",
+   [
+    "mês"
+   ]
+  ],
+  [
+   "loc",
+   "Dia cinco. Caiu o salário! Ele tá se achando o dono do mundo.",
+   [
+    "salário",
+    "mundo"
+   ]
+  ],
+  [
+   "loc",
+   "Primeira fase: marmita, ou delivery? É só ir na marmita!",
+   [
+    "marmita"
+   ]
+  ],
+  [
+   "loc",
+   "Delivery! O frete foi mais caro que o lanche!",
+   [
+    "frete",
+    "lanche"
+   ]
+  ],
+  [
+   "loc",
+   "Fase dois: desvia dos pedidos!",
+   [
+    "pedidos"
+   ]
+  ],
+  [
+   "loc",
+   "Olha a rifa! Vaquinha! Chá revelação! Ele nem conhece a grávida!",
+   [
+    "vaquinha",
+    "grávida"
+   ]
+  ],
+  [
+   "primo",
+   "Primo! Me empresta cinquentinha? Sexta eu te pago!",
+   [
+    "empresta",
+    "sexta"
+   ]
+  ],
+  [
+   "loc",
+   "Sexta de que ano, ele não falou.",
+   [
+    "ano"
+   ]
+  ],
+  [
+   "loc",
+   "Guardar, ou doze vezes sem juros?",
+   [
+    "juros"
+   ]
+  ],
+  [
+   "loc",
+   "Parcelou um tênis de corrida! Ele nem corre!",
+   [
+    "tênis",
+    "corre"
+   ]
+  ],
+  [
+   "loc",
+   "Espera! Achou vinte reais no bolso da calça! Modo rico ativado!",
+   [
+    "bolso",
+    "rico"
+   ]
+  ],
+  [
+   "loc",
+   "E comemorou gastando oitenta.",
+   [
+    "oitenta"
+   ]
+  ],
+  [
+   "loc",
+   "O chefão é o aluguel!",
+   [
+    "aluguel"
+   ]
+  ],
+  [
+   "eu",
+   "Moço, cai amanhã!",
+   [
+    "amanhã"
+   ]
+  ],
+  [
+   "loc",
+   "Usou o golpe proibido! E funcionou!",
+   [
+    "golpe",
+    "funcionou"
+   ]
+  ],
+  [
+   "loc",
+   "Dia vinte e nove! Falta um dia! É só dormir!",
+   [
+    "dormir"
+   ]
+  ],
+  [
+   "loc",
+   "Não! Só uma cerveja, não!",
+   [
+    "cerveja"
+   ]
+  ],
+  [
+   "loc",
+   "Nunca é só uma.",
+   [
+    "nunca"
+   ]
+  ],
+  [
+   "loc",
+   "Mas então, quem é o um por cento?",
+   [
+    "quem"
+   ]
+  ],
+  [
+   "vo",
+   "Eu guardo desde março, meu filho.",
+   [
+    "março"
+   ]
+  ],
+  [
+   "loc",
+   "É a avó! E ainda sobrou dinheiro!",
+   [
+    "troco"
+   ]
+  ],
+  [
+   "loc",
+   "E o teu salário, acaba em que dia? Comenta aí!",
+   [
+    "salário",
+    "comenta"
+   ]
+  ]
+ ],
+ "e02_role": [
+  [
+   "loc",
+   "Como sair do rolê sem dar tchau!",
+   [
+    "tchau"
+   ]
+  ],
+  [
+   "loc",
+   "Três da manhã. O nosso camisa dez só quer a cama dele.",
+   [
+    "manhã",
+    "cama"
+   ]
+  ],
+  [
+   "loc",
+   "Do outro lado, a defesa mais grudenta do Brasil!",
+   [
+    "defesa",
+    "brasil"
+   ]
+  ],
+  [
+   "loc",
+   "A do bolo: ninguém sai sem levar um pedaço.",
+   [
+    "bolo",
+    "pedaço"
+   ]
+  ],
+  [
+   "loc",
+   "O do violão: só mais uma, desde as onze.",
+   [
+    "violão",
+    "onze"
+   ]
+  ],
+  [
+   "loc",
+   "E o bêbado, que te ama.",
+   [
+    "ama"
+   ]
+  ],
+  [
+   "loc",
+   "Começou! Ele finge que vai no banheiro, e corta pra cozinha!",
+   [
+    "banheiro",
+    "cozinha"
+   ]
+  ],
+  [
+   "loc",
+   "Passou pelo bêbado! Tá na porta!",
+   [
+    "porta"
+   ]
+  ],
+  [
+   "loc",
+   "Não! Esqueceu o celular!",
+   [
+    "celular"
+   ]
+  ],
+  [
+   "loc",
+   "Vai ter que voltar. Ninguém volta dali.",
+   [
+    "voltar"
+   ]
+  ],
+  [
+   "loc",
+   "Segundo tempo! Ele vem rastejando atrás do sofá!",
+   [
+    "sofá"
+   ]
+  ],
+  [
+   "loc",
+   "Pegou o celular! Dois por cento de bateria!",
+   [
+    "bateria"
+   ]
+  ],
+  [
+   "bebado",
+   "Meu irmão! Eu te amo!",
+   [
+    "amo"
+   ]
+  ],
+  [
+   "loc",
+   "Falta! Abraço por trás! Isso é pra cartão!",
+   [
+    "falta",
+    "cartão"
+   ]
+  ],
+  [
+   "loc",
+   "O juiz chamou o vídeo! Olha lá: ele deu tchau à uma da manhã!",
+   [
+    "tchau"
+   ]
+  ],
+  [
+   "loc",
+   "E ficou mais duas horas!",
+   [
+    "horas"
+   ]
+  ],
+  [
+   "loc",
+   "Última chance! É a jogada mais velha do mundo!",
+   [
+    "jogada",
+    "mundo"
+   ]
+  ],
+  [
+   "eu",
+   "Gente, meu carro chegou!",
+   [
+    "carro"
+   ]
+  ],
+  [
+   "loc",
+   "Abriu a defesa! Vai sair! Vai sair! Saiu!",
+   [
+    "defesa",
+    "sair"
+   ]
+  ],
+  [
+   "loc",
+   "Só tem um problema: a festa era na casa dele.",
+   [
+    "festa",
+    "casa"
+   ]
+  ],
+  [
+   "loc",
+   "E tu, qual é a tua tática pra ir embora?",
+   [
+    "tática"
+   ]
+  ],
+  [
+   "tia",
+   "Já vai?",
+   [
+    "vai"
+   ]
+  ],
+  [
+   "tia2",
+   "Mas já? Tá cedo!",
+   [
+    "cedo"
    ]
   ]
  ]

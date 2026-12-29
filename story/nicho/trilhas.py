@@ -512,5 +512,69 @@ def n28_radio():
     M.put(clangue(900, .3), 7.72, .35); s = .64; t = T(s); M.put(filt(qua(620 + 260 * np.sign(np.sin(tau * 6 * t)), t), 300, 3200) * .22, TR, .4); M.put(bum(.6), TR, .9); M.mus(metal([38, 44, 50], .6, 1800), TR, .6)
     [M.mus(metal(a, .22, 3200), TC + b, .45) for a, b in (([62, 66, 69], 0), ([62, 66, 69], .18), ([67, 71, 74], .36), ([69, 73, 76], .54), ([74, 78, 81], .8))]; [M.mus(bumbo(.2), TC + b, .8) for b in (0, .36, .8)]
     M.voz(0, .14, max=1.95, v=1.1); M.voz(1, T1 + .06, max=.7, v=1.15); M.voz(2, T2 + .06, max=2.7, v=1.12); M.voz(3, 6.36, max=1.42, v=1.15); M.fecha(mus=-21.5, fx=-21.5, abaixa=.7)
+# ---------- episódios completos: tempos vindos de tempos.json (os mesmos da cena)
+def tempos(ID): import json; j = json.load(open(f'{AQ}/{ID}/tempos.json')); return j['S'], j['E'], j['DUR']
+def joguinho(M, t0, t1, tr=0, v=1., mudo=(), nivel=2):   # laço de fliperama a 128 BPM; nível 0 só marimba, 1 com baixo, 2 completo
+    q = 60 / 128 / 4
+    for i in range(int((t1 - t0) / q)):
+        t = t0 + i * q; k = i % 16; c = (i // 16) % 8; r = [36, 43, 45, 41, 36, 43, 41, 43][c] + tr; ch = [[72, 76, 79], [71, 74, 79], [72, 76, 81], [72, 77, 81], [72, 76, 79], [74, 79, 83], [72, 77, 81], [71, 74, 79]][c]
+        if any(0 <= t - g < .3 for g in mudo): continue
+        if nivel > 1: k % 4 == 0 and (M.mus(bumbo(), t, .66 * v), M.pulso(t)); k in (4, 12) and M.mus(palma(), t, .42 * v)
+        if nivel: k % 2 and M.mus(ganza(), t, .13 * v, .3); k in (0, 3, 6, 8, 11, 14) and M.mus(baixo(r, q * 1.6), t, .42 * v)
+        k in (0, 2, 3, 6, 8, 10, 11, 14) and M.mus(marimba(ch[(k * 5 + c) % 3] + tr + (12 if k in (6, 14) else 0), .3), t, .3 * v, .3 * (-1) ** k, .1)
+def dinheiro(M, t, n): [M.put(filt(ru(.09 * SR), 2500, 9000) * np.exp(-T(.09) * 45), t + .02 + k * .03, .22, rng.random() * 1.2 - .6) for k in range(n)]
+def fanfarra(M, t, v=.45): [M.mus(metal(a, .22, 3200), t + b, v) for a, b in (([60, 64, 67], 0), ([60, 64, 67], .16), ([65, 69, 72], .32), ([67, 71, 74], .48), ([72, 76, 79], .72))]; [M.mus(bumbo(.2), t + b, .8) for b in (0, .32, .72)]
+def e01_mes():
+    S, E, D = tempos('e01_mes'); M = Mesa('e01_mes', D, sala=.6); CH, PA0 = S[1] + .75, E[1] - .5; G1, G2, G3, G4 = S[3] - .06, S[9] - .06, E[11] - .75, S[16] + .5; M1, M2, M3 = S[5] + .08, S[5] + .72, S[5] + 1.5; PM, NO, PA, GO, SA, TA = E[6] - .15, S[10] + .8, S[12] - .05, E[13] - .1, E[14] - .75, S[17] - .3; C2 = E[18] + .1; CG = S[20] + .1; C3 = S[21] - .12; MU = [G1, G2, G3]
+    joguinho(M, 0, 2.9, 0, 1.05); M.put(baque(48, .4), .02, .6); [M.put(baque(48, .4), i * .55, .45) for i in range(1, 6)]; M.put(estalo(700), 2.42, .5); M.put(plim((79, 84, 91)), 2.44, .5); M.put(vento(.4, 500, 3000), 2.75, .5)
+    joguinho(M, 3.0, PA0, 0, .85, nivel=0); [M.put(tom(300 + 14 * i, .09), CH + i * .065, .3, .3 * (-1) ** i) for i in range(20)]; M.put(caixareg(), CH - .1, .35)
+    joguinho(M, PA0, S[4] - .1, 0, 1., MU); joguinho(M, S[4] - .1, S[8] - .1, 0, 1., MU); joguinho(M, S[8] - .1, NO, 2, 1., MU); joguinho(M, NO, G3, 5, 1.1, MU); joguinho(M, G3 + .35, PA - .3, 0, .9)
+    for g, n in ((G1, 4), (G2, 12), (G3, 3)): M.put(errado(.42), g, .32); M.put(escorrega(900, 240, .4), g + .02, .22); M.put(vento(.5, 700, 3000, .4), g, .4); dinheiro(M, g, n); M.put(caixareg(), g + .1, .16)
+    for i, g in enumerate((M1, M2, M3)): M.put(vento(.5, 250, 1500, .8), g - .4, .6, .4 * (-1) ** i); M.put(baque(95 - 8 * i, .3), g, 1.0); M.put(mola(210 + 40 * i, .35), g + .03, .3); dinheiro(M, g, 4)
+    M.put(assobio(76, .12), S[6] - .3, .3, .4); M.put(assobio(83, .22, 78), S[6] - .14, .3, .4); M.put(vento(.3, 900, 3200), PM, .5, .3); M.put(estalo(900), PM + .28, .4); [M.put(tom(190, .08), E[6] + .2 + i * .1, .3 - .02 * i, .4) for i in range(10)]
+    [M.put(baque(70, .15), G2 + .25 + i * .24, .4, .2 * (-1) ** i) for i in range(int((NO - G2 - .4) / .24))]
+    M.put(plim((84, 88, 91, 96), .06, .7), NO, .7, rev=.1); M.put(plim((79, 84, 88, 91, 96), .09, .6), E[10] - 1.2, .45)
+    for i in range(int((SA - PA + .2) / .17)):   # chefão
+        t = PA - .2 + i * .17
+        if S[13] - .15 < t < GO + .15: continue
+        z = t > GO; M.mus(metal([[33, 33, 34, 33, 36, 33, 34, 31][i % 8] + (12 if not z else 8)], .19, 1500), t, .5 if not z else .25, 0, .1); i % 2 == 0 and M.mus(tom(78, .4), t, .75, .3 * (-1) ** (i // 2)); i % 4 == 0 and M.mus(baque(55, .4), t, .8)
+    [M.put(baque(48, .4), PA - 1.5 + i * .34, .4 + .1 * i) for i in range(4)]; M.put(bum(1.2), PA, .8); M.put(arranhao(.28), S[13] - .25, .4)
+    [M.mus(corda(m, .5, .99), S[13] + i * .2, .22, .2) for i, m in enumerate((64, 63, 62, 61, 60, 59))]; M.put(sobe(.5), GO - .35, .4); M.put(bum(1.1), GO + .15, .9); M.put(clangue(520, .7), GO + .16, .4); [M.put(cuica(520 - 60 * i, 380 - 40 * i, .25), GO + .55 + i * .28, .3) for i in range(4)]
+    M.put(escorrega(1300, 200, 1.0), E[14] - .95, .3); M.put(bum(1.), E[14] + .1, .5); joguinho(M, SA + .3, G4, 2, 1.05); [M.put(tecla(), S[15] + .1 + i * .06, .3) for i in range(8)]; M.put(sino(84, 1.), S[15] + .6, .3)
+    M.put(arranhao(.34), G4, .6); M.put(errado(.6), G4, .4); M.put(escorrega(900, 180, .6), G4 + .05, .3); dinheiro(M, G4, 12); [M.put(coracao(), G4 + .75 + i * .55, .7) for i in range(max(1, int((TA - G4 - .8) / .55)))]
+    M.put(vento(.4, 250, 1700, .8), TA - .34, .8); M.put(baque(110, .3), TA, 1.); M.put(palma(), TA, .6); M.put(escorrega(500, 1500, .2), TA, .25); M.put(splat(), TA + .19, 1., rev=.1); M.put(baque(70, .4), TA + .19, .8); M.mus(trombone([58, 57, 56, 55], .2), E[17] + .05, .5, 0, .15); M.put(estalo(700), TA + .74, .3)
+    [M.mus(tom(80, .35), S[18] + i * .3, .5) for i in range(int((E[18] - S[18]) / .3) + 1)]; M.put(sobe(.8), C2 - .8, .35)
+    M.put(plim((84, 88, 91, 96), .06, .8), C2, .6, rev=.15); M.mus(coro([60, 64, 67, 72], 1.1, 'a', .08), C2, .5, 0, .3); q = .19
+    for i in range(int((CG - C2) / q)): t = C2 + i * q; M.mus(caixinha([72, 76, 79, 76, 74, 77, 81, 77][i % 8], .5), t, .3, .2); i % 2 == 0 and M.mus(baixao([48, 43][(i // 4) % 2], .3), t, .4); i % 2 and M.mus(ganza(), t, .16)
+    fanfarra(M, CG, .5); M.put(torcida(2.6, 'e', 30, 1.1, (120, 320)), CG, .4, rev=.2); M.put(bum(.8), CG, .6); [M.put(plim((88, 91, 96)), CG + .3 + i * .35, .22) for i in range(3)]; M.put(caixareg(), E[20] - .4, .35)
+    joguinho(M, C3 + .1, D - .55, 0, .95); M.put(estalo(700), E[21] - .85, .4); M.mus(metal([60, 64, 67, 72], .5, 3000), D - .55, .5); M.mus(bumbo(), D - .55, .8)
+    [M.voz(i, S[i], pausa=.12) for i in range(22)]; M.fecha(mus=-21.5, abaixa=.72)
+def e02_role():
+    S, E, D = tempos('e02_role'); M = Mesa('e02_role', D, sala=.8); q = .125; JG, BE, PO, CO = S[6] + .1, S[7], S[8] - .12, S[8] + .85; OL, ST, PE, AB, FA, VA = E[9] - .15, S[10] - .1, S[11] + .1, S[12] - .45, S[13] - .06, S[14] + 1.05; UL, GR, CR, GO, FO = S[16] - .15, S[17] - .1, S[18] - .05, E[18] - .32, S[19] - .5
+    AC = [[57, 60, 64, 67], [57, 62, 65, 69], [56, 59, 62, 68], [57, 60, 64, 69]]; MEL = (81, 0, 0, 84, 0, 83, 0, 81, 0, 0, 76, 0, 77, 0, 76, 0, 74, 0, 0, 77, 0, 76, 0, 74, 0, 0, 69, 0, 72, 0, 74, 0, 76, 0, 0, 80, 0, 83, 0, 86, 0, 84, 83, 0, 81, 0, 0, 0)
+    def roda(a, b, v=1., mel=1, bat=1):   # samba com cavaquinho
+        n = int((b - a) / q); bat and samba(M, a, a + n * q, q, .95 * v)
+        for i in range(n): t = a + i * q; k = i % 16; c = (i // 16) % 4; r = [45, 50, 40, 45][c]; k in (0, 3, 6, 8, 11, 14) and M.mus(acorde([m + 12 for m in AC[c]], .16, .955, 7000, .005), t, .34 * v, -.35); k in (0, 6, 8, 14) and M.mus(baixo(r if k in (0, 8) else r - 5, .2), t, .42 * v); m = MEL[i % 48]; mel and m and M.mus(assobio(m, .16), t, .09 * v, .25, .15)
+    roda(0, 2.9, 1.05); M.put(torcida(3., 'e', 30, 1.1, (120, 300)), 0, .35); M.put(apito(.34), .02, .28, rev=.2); M.put(vento(.4, 500, 3000), 2.72, .5)
+    for i, m in enumerate((69, 72, 76, 74, 72, 71, 69, 68)): M.mus(corda(m, .9, .993, 3000), 3.1 + i * .38, .3, .15, .2)
+    M.put(escorrega(340, 210, .9), S[1] + .4, .12); M.put(burburinho(S[2] - 3.1, 22), 3.1, .22); roda(S[2] - .2, JG - .6, .7, 0)
+    for i in (3, 4, 5): M.put(vento(.3, 500, 2600), S[i] - .3, .5); M.put(baque(80, .3), S[i] - .1, .9); M.put(clangue(560, .4), S[i] - .1, .22); [M.put(tecla(), S[i] + .1 + k * .07, .22) for k in range(8)]
+    [M.mus(corda(m, .3, .99), S[4] + .3 + i * .16, .3, -.3) for i, m in enumerate((64, 67, 69, 67, 64, 62, 64, 69))]; M.put(cuica(300, 420, .4), S[5] + .2, .3)
+    M.put(apito(.5), JG - .5, .32, rev=.25); roda(JG, PO, 1.05); u = PO - JG + .2; M.put(torcida(u, 'o', 30, 1.25, (110, 260)) * np.interp(np.arange(int(u * SR)) / SR, [0, u * .5, u], [.35, .5, 1]), JG, .32); [M.put(vento(.42, 500, 2100), JG + .3 + i * .7, .45, .5 - .3 * i) for i in range(int(u / .7))]; M.put(cuica(300, 620, .3), BE + .15, .4); M.put(cuica(560, 330, .4), BE + .5, .4, .2); M.put(sobe(1.2), PO - 1.2, .35)
+    M.put(arranhao(.34), PO, .7); M.put(torcida(1.5, 'u', 34, .78, (150, 330)), PO + .02, .5, rev=.2); M.put(bum(1.), PO, .7); [M.put(bip(92, .07), CO + .02 + i * .14, .2, .3) for i in range(8)]; [M.mus(tom(70, .3), S[9] + i * .35, .45) for i in range(int((E[9] - S[9]) / .35))]; M.mus(tapete([45, 51, 57], max(.8, OL - S[9]), 800, .1), S[9], .3)
+    for i in range(5): M.put(cuica(260 + 50 * i, 520 + 40 * i, .24), OL + .1 + i * .09, .32, [-.6, .3, .6, -.2, 0][i]); M.put(estalo(500 + 90 * i), OL + .2 + i * .11, .35)
+    M.put(metal([57, 63, 69, 75], .7), OL, .45, rev=.3); M.voz(21, OL + .28, v=.95, rev=.12); M.voz(22, OL + .4 + E[21], v=.95, rev=.12, max=1.25)
+    M.put(apito(.4), ST, .28, rev=.25)
+    for i in range(int((PE - ST) / .22)): t = ST + .1 + i * .22; M.mus(baixao([45, 0, 48, 45, 0, 51, 50, 0][i % 8] or 33, .25), t, .5); i % 2 and M.mus(prato(60), t, .16); i % 4 == 2 and M.mus(estalo(1200), t, .4); M.put(filt(ru(.16 * SR), 900, 3500) * np.hanning(int(.16 * SR)), t, .08, .3 * (-1) ** i)   # pé ante pé
+    M.put(plim((79, 84, 88)), PE + .1, .5); [M.put(bip(80, .1), E[11] - .7 + i * .22, .25) for i in range(3)]; M.put(vento(.4, 300, 1800, .8), AB + .1, .6, -.4); M.put(baque(70, .35), AB + .5, 1.); M.put(mola(170, .5), AB + .52, .35); [M.mus(corda(m, .9, .994, 2600), S[12] - .1 + i * .2, .3) for i, m in enumerate((60, 64, 67, 72, 76, 72, 67))]
+    [M.put(apito(d), a, .26, rev=.25) for a, d in ((FA - .05, .14), (FA + .13, .14), (FA + .3, .45))]; M.put(torcida(1.8, 'u', 28, .9, (150, 360)), FA, .3); [M.mus(tom(82, .35), FA + .5 + i * .45, .5) for i in range(int((VA - FA - .5) / .45))]
+    M.put(ruido(2400, .3, 1500), VA, .3); M.put(tecla(), VA, .5); [M.put(tecla(), VA + .3 + i * .16, .12) for i in range(int((UL - VA - .3) / .16))]; [M.put(estalo(1500 if i % 2 else 1100), S[15] + i * .06, .22) for i in range(int((E[15] - S[15]) / .06))]; M.mus(tapete([50, 57, 62], UL - VA, 700, .1), VA, .22); M.put(torcida(1.5, 'a', 26, .85, (130, 320)), E[15] - .5, .3)
+    [M.mus(surdo(60, .4), UL + i * .42 * (1 - i * .02), .5 + .05 * i) for i in range(int((GR - UL) / .4))]; M.mus(tapete([45, 52, 57, 60], GR - UL, 900, .5), UL, .35); M.put(sobe(1.1), GR - 1.1, .35); [M.put(coracao(), UL + .3 + i * .8, .6) for i in range(int((GR - UL) / .8))]
+    M.put(bip(88, .12), GR + .02, .25); M.put(filt(qua(415, T(.14)) + qua(523, T(.14)), hi=2600) * .5, E[17] - .1, .4, .5); M.put(filt(qua(415, T(.25)) + qua(523, T(.25)), hi=2600) * .5, E[17] + .1, .4, .5)
+    samba(M, CR, GO, .1, 1.15); u = GO - CR; M.put(torcida(u, 'o', 32, 1.4, (120, 300)), CR, .38); [M.mus(tom(90 + 8 * i, .25), CR + i * .1, .4) for i in range(int(u / .1))]
+    M.put(bum(1.1), GO, .9); M.put(torcida(2.2, 'e', 40, 1.1, (130, 360)), GO, .75, rev=.3); fanfarra(M, GO + .05, .5); M.put(apito(.7), GO + .1, .2, rev=.25)
+    M.put(arranhao(.4), S[19] + .85, .5); [M.put(prato(90), FO + .3 + i * .21, .05) for i in range(6)]; M.mus(trombone([64, 63, 62, 57], .2), E[19] - .1, .5, 0, .2); M.put(torcida(1.3, 'a', 30, .8, (150, 380)), E[19], .35)
+    roda(S[20] - .1, D - .3, .95); M.put(cuica(300, 620, .3), S[20] + 1., .35)
+    [M.voz(i, S[i], pausa=.12) for i in range(21)]; M.fecha(mus=-20.5, abaixa=.68)
 if __name__ == '__main__':
     for i in sys.argv[1:]: globals()[i]()
