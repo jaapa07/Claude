@@ -83,10 +83,14 @@ class Peca:
         f.append(mido.Message('note_off', channel=0, note=0, velocity=0, time=480 * 8)); m.save(arq)
 
     def toca(self, voltas=3, sala=0.72, eco=0.55, ganho=0.42):
-        """Toca e devolve só a volta do meio: o rabo do eco do fim cai no começo e o laço não tem emenda."""
+        """Toca a peça `voltas` vezes seguidas; `laco` depois corta a volta do meio."""
         with tempfile.TemporaryDirectory() as d:
             self.grava_mid(d + '/a.mid', voltas); fluid(d + '/a.mid', d + '/a.wav', sala, eco, ganho); x, _ = sf.read(d + '/a.wav', always_2d=True)
-        tam = round(self.n * self.tempos * 60 / self.bpm * TAXA); return x[tam:tam * 2].copy() if voltas > 1 else x
+        return x
+
+    def laco(self, x, cola=0.012):
+        """A volta do meio: o eco do fim já cai no começo. A primeira fatia nasce da continuação do fim, então não há estalo na emenda."""
+        tam = round(self.n * self.tempos * 60 / self.bpm * TAXA); y = x[tam:tam * 2].copy(); f = int(cola * TAXA); w = np.linspace(0, 1, f)[:, None]; y[:f] = x[tam * 2:tam * 2 + f] * (1 - w) + y[:f] * w; return y
 
 
 def fluid(mid, wav, sala=0.72, eco=0.55, ganho=0.42):

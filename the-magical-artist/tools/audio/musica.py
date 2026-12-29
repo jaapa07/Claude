@@ -13,6 +13,8 @@ TEMA = 'A4:1.5 D5:.5 F5:1 E5:1 | D5:1.5 C5:.5 A4:2 | G4:1.5 C5:.5 E5:1 D5:1 | C5
 # acordes do tema: baixo e abertura
 ACORDES = [('D2', 'A2 D3 F3 C4 E4'), ('Bb1', 'F2 Bb2 D3 A3 D4'), ('F2', 'C3 F3 A3 C4 G4'), ('E2', 'C3 G3 C4 D4 G4'), ('G2', 'D3 G3 Bb3 D4 F4'), ('F2', 'D3 A3 D4 F4 A4'), ('Bb1', 'F2 D3 F3 A3 D4'), ('A1', 'E2 A2 D3 E3 A3')]
 FIM_A = ('A1', 'E2 A2 C#3 E3 A3')
+# as mesmas harmonias para notas longas, sem segundas menores contra a melodia
+LONGOS = [('D2', 'A2 D3 F3 A3 D4'), ('Bb1', 'F2 D3 F3 A3 D4'), ('F2', 'C3 F3 A3 C4 G4'), ('E2', 'C3 G3 C4 E4 G4'), ('G2', 'D3 G3 Bb3 D4 F4'), ('F2', 'D3 A3 D4 F4 A4'), ('Bb1', 'F2 D3 F3 A3 D4'), ('A1', 'E2 A2 D3 E3 A3')]
 
 
 def dedilha(p, canal, compasso, acorde, desenho, vel=52, cada=0.5):
@@ -26,39 +28,46 @@ def dedilha(p, canal, compasso, acorde, desenho, vel=52, cada=0.5):
 def acorde(p, canal, compasso, ac, dur=4, vel=60, de=0, com_baixo=False, t=0.0): p.poe(canal, (compasso - 1) * 4 + t, dur, ([ac[0]] if com_baixo else []) + ac[1].split()[de:], vel, 0.98)
 
 
+def tapete(p, canal, compasso, i, vel, de=1):
+    """As cordas do compasso `i` do tema; no último, a quarta suspensa resolve no meio."""
+    if i < 7: acorde(p, canal, compasso, LONGOS[i], 4, vel, de)
+    else: acorde(p, canal, compasso, LONGOS[7], 2, vel, de); acorde(p, canal, compasso, FIM_A, 2, vel - 4, de, t=2)
+
+
 def exploracao():
     p = Peca(80, 32, 3)
     p.canal('piano', 'piano', 104, 58, 55); p.canal('mao', 'piano', 88, 52, 55); p.canal('flauta', 'flauta', 96, 74, 70); p.canal('cordas', 'cordas', 74, 64, 70); p.canal('violino', 'cordas2', 78, 44, 70); p.canal('cello', 'violoncelo', 84, 82, 60)
     p.canal('harpa', 'harpa', 84, 90, 60); p.canal('koto', 'koto', 92, 40, 55); p.canal('shaku', 'shakuhachi', 88, 76, 80); p.canal('taiko', 'taiko', 74, 64, 60); p.canal('baixo', 'pizz', 86, 60, 40)
     # A: o piano sozinho, a vila em silêncio
     p.linha('piano', 1, TEMA, 74, acento=5)
-    for i in range(8): dedilha(p, 'mao', 1 + i, ACORDES[i], '02132431' if i % 2 == 0 else '02143241', 44)
-    p.poe('mao', 30, 2, ['C#3', 'E3'], 42)
-    for i in range(4, 8): acorde(p, 'cordas', 1 + i, ACORDES[i], 4, 46, 1)
+    for i in range(8): dedilha(p, 'mao', 1 + i, ACORDES[i], '02132431' if i % 2 == 0 else ('02143241' if i < 7 else '0214....'), 44)
+    dedilha(p, 'mao', 8, FIM_A, '....3241', 44)
+    for i in range(4, 8): tapete(p, 'cordas', 1 + i, i, 46)
     p.onda('cordas', 11, [(16, 40), (24, 92), (31.8, 70)])
     # B: a flauta conta para onde ele vai
-    B = [('Bb1', 'F2 D3 F3 Bb3 D4'), ('C2', 'G2 E3 G3 C4 E4'), ('D2', 'A2 F3 A3 C4 F4'), ('A1', 'E2 C3 G3 A3 E4'), ('Bb1', 'F2 D3 A3 Bb3 F4'), ('A1', 'F2 C3 F3 A3 C4'), ('G1', 'D2 Bb2 F3 G3 D4'), ('A1', 'E2 D3 E3 A3 D4')]
+    B = [('Bb1', 'F2 D3 F3 Bb3 D4'), ('C2', 'G2 E3 G3 C4 E4'), ('D2', 'A2 F3 A3 C4 F4'), ('A1', 'E2 C3 G3 A3 E4'), ('Bb1', 'F2 D3 F3 D4 F4'), ('A1', 'F2 C3 F3 A3 C4'), ('G1', 'D2 Bb2 F3 G3 D4'), ('A1', 'E2 D3 E3 A3 D4')]
     p.linha('flauta', 9, 'F5:2 D5:1 F5:1 | G5:2 E5:1 G5:1 | A5:3 G5:.5 F5:.5 | E5:2 C5:1 E5:1 | D5:1 F5:1 Bb5:1.5 A5:.5 | A5:2 F5:1 C5:1 | D5:1 G5:1 F5:1 D5:1 | E5:2.5 D5:.5 C#5:1', 78, 0.99)
     p.onda('flauta', 11, [(32, 78), (42, 112), (48, 88), (53, 118), (64, 74)])
     for i in range(8):
-        dedilha(p, 'mao', 9 + i, B[i], '02143234', 46); acorde(p, 'cordas', 9 + i, B[i], 4, 50, 1); p.poe('baixo', (8 + i) * 4, 1, B[i][0], 60); p.poe('baixo', (8 + i) * 4 + 2.5, 0.5, B[i][0], 46)
-        if i % 2: p.poe('harpa', (8 + i) * 4 + 3, 1, [nota(B[i][1].split()[k]) + 12 for k in (2, 3, 4)], 46)
+        dedilha(p, 'mao', 9 + i, B[i], '02143234' if i < 7 else '021432..', 46); acorde(p, 'cordas', 9 + i, B[i], 4 if i < 7 else 3, 50, 1); p.poe('baixo', (8 + i) * 4, 1, B[i][0], 60); p.poe('baixo', (8 + i) * 4 + 2.5, 0.5, B[i][0], 46)
+        if i % 2: p.poe('harpa', (8 + i) * 4 + 3, 1, [nota(B[i][1].split()[k]) + 12 for k in (2, 3, 4)] if i < 7 else ['E4', 'A4', 'C#5'], 46)
+    p.poe('cordas', 63, 1, ['E2', 'C#3', 'E3', 'A3'], 46); p.poe('mao', 63, 1, ['C#3', 'E3'], 40)
     p.onda('cordas', 11, [(32, 70), (44, 100), (54, 108), (63.8, 66)])
     # C: koto e shakuhachi, a escala antiga da vila (D Eb G A Bb)
     p.linha('shaku', 17, 'A5:3 Bb5:.5 A5:.5 | G5:2 Eb5:1 G5:1 | A5:1.5 G5:.5 D5:2 | -:4 | G5:2 A5:1 Bb5:1 | A5:1.5 G5:.5 Eb5:2 | D5:4 | -:4', 74, 1.0)
     p.onda('shaku', 11, [(64, 60), (67, 112), (72, 80), (78, 104), (80, 50), (81, 70), (86, 116), (90, 78), (95, 30)])
     k1 = 'D4:.5 A4:.5 D5:.5 Eb5:.5 D5:.5 A4:.5 G4:.5 A4:.5'; k2 = 'D4:.5 G4:.5 Bb4:.5 Eb5:.5 D5:.5 Bb4:.5 A4:.5 G4:.5'; k3 = 'D4:.5 A4:.5 D5:1 A4:.25 Bb4:.25 D5:.5 Eb5:.5 G5:.5'; k4 = 'A5:1 G5:.5 Eb5:.5 D5:1 A4:1'
     p.linha('koto', 17, ' | '.join([k1, k2, k1, k3, k2, k2, k1, k4]), 70, 1.3, acento=10)
-    CC = [('D2', 'A2 D3 A3 D4'), ('D2', 'Bb2 Eb3 G3 Bb3'), ('D2', 'A2 D3 A3 D4'), ('D2', 'A2 D3 A3 D4'), ('D2', 'G2 D3 G3 Bb3'), ('D2', 'Bb2 Eb3 G3 Bb3'), ('D2', 'A2 D3 A3 D4'), ('A1', 'E2 A2 D3 E3')]
+    CC = [('D2', 'A2 D3 A3 D4'), ('C2', 'G2 Eb3 G3 Bb3'), ('D2', 'A2 D3 A3 D4'), ('D2', 'A2 D3 A3 D4'), ('D2', 'G2 D3 G3 Bb3'), ('C2', 'G2 Eb3 G3 Bb3'), ('D2', 'A2 D3 A3 D4'), ('A1', 'E2 A2 D3 E3')]
     for i in range(8): acorde(p, 'cordas', 17 + i, CC[i], 4, 42, 0, True); p.poe('taiko', (16 + i) * 4, 1, 'D2', 50); p.poe('taiko', (16 + i) * 4 + 2.5, 0.5, 'A2', 34)
     p.onda('cordas', 11, [(64, 60), (76, 74), (88, 84), (95.8, 96)]); p.linha('harpa', 24, 'E3:.25 A3:.25 D4:.25 E4:.25 A4:.25 D5:.25 E5:.25 A5:.25 -:2', 52, 2.0); p.poe('piano', 94, 2, ['E5', 'A4'], 50)
     # A de novo: todo mundo junto
     p.linha('flauta', 25, TEMA, 84, 0.99, 1); p.linha('violino', 25, TEMA, 76, 0.99); p.linha('piano', 25, TEMA, 62, acento=4)
-    p.linha('cello', 25, 'F3:2 E3:2 | D3:3 C3:1 | C3:2 A3:2 | G3:2 E3:2 | D3:2 Bb3:2 | A3:3 G3:1 | F3:2 D3:2 | E3:2 C#3:2', 78, 1.0)
-    for i in range(8): dedilha(p, 'harpa', 25 + i, ACORDES[i], '02143542', 54); acorde(p, 'cordas', 25 + i, ACORDES[i], 4, 56, 0); p.poe('baixo', (24 + i) * 4, 1, ACORDES[i][0], 72); p.poe('baixo', (24 + i) * 4 + 2, 1, ACORDES[i][0], 56); p.poe('taiko', (24 + i) * 4, 1, 'D2', 56); p.poe('taiko', (24 + i) * 4 + 1.5, 0.5, 'A2', 34); p.poe('taiko', (24 + i) * 4 + 3, 0.5, 'D2', 42)
+    p.linha('cello', 25, 'D3:2 A3:2 | D4:3 C4:1 | A3:2 C4:2 | G3:2 E3:2 | Bb3:2 D4:2 | A3:3 G3:1 | F3:2 D3:2 | E3:2 C#3:2', 78, 1.0)
+    for i in range(8): dedilha(p, 'harpa', 25 + i, ACORDES[i] if i < 7 else FIM_A, '02143542', 54); tapete(p, 'cordas', 25 + i, i, 56, 0); p.poe('baixo', (24 + i) * 4, 1, ACORDES[i][0], 72); p.poe('baixo', (24 + i) * 4 + 2, 1, ACORDES[i][0], 56); p.poe('taiko', (24 + i) * 4, 1, 'D2', 56); p.poe('taiko', (24 + i) * 4 + 1.5, 0.5, 'A2', 34); p.poe('taiko', (24 + i) * 4 + 3, 0.5, 'D2', 42)
     p.onda('violino', 11, [(96, 66), (110, 104), (118, 122), (127.5, 58)]); p.onda('flauta', 11, [(96, 84), (116, 122), (127.5, 66)]); p.onda('cordas', 11, [(96, 88), (116, 112), (127.8, 40)]); p.onda('cello', 11, [(96, 90), (116, 118), (127.8, 60)])
     p.pedal('piano', 1, 32); p.pedal('mao', 1, 32); p.pedal('harpa', 1, 32)
-    x = p.toca(sala=0.78, eco=0.62); return prateleira(prateleira(filtra(x, 'highpass', 32), 6500, 2.0), 160, -1.0, False), -18.5
+    x = p.toca(sala=0.78, eco=0.62); return p.laco(prateleira(prateleira(filtra(x, 'highpass', 32), 6500, 2.0), 160, -1.0, False)), -18.5
 
 
 def triste():
@@ -66,9 +75,9 @@ def triste():
     H = [('D2', 'A2 F3 A3 E4'), ('C#2', 'A2 F3 A3 E4'), ('C2', 'A2 F3 A3 D4'), ('B1', 'G2 D3 G3 B3'), ('Bb1', 'F2 D3 A3 D4'), ('A1', 'F2 C3 F3 A3'), ('G1', 'D2 Bb2 F3 A3'), ('A1', 'E2 C#3 G3 A3')]
     p.linha('piano', 1, '-:.5 A4:1 D5:.5 E5:2 | F5:1.5 E5:.5 C#5:2 | A4:1.5 D5:.5 G5:1 F5:1 | E5:1.5 D5:.5 B4:2 | A4:1 D5:1 F5:2 | E5:1.5 C5:.5 A4:2 | Bb4:1 A4:1 G4:1 F4:1 | E4:1 G4:1 A4:1 C#5:1', 66, 1.02)
     p.linha('piano', 9, TEMA.replace('D5:1.5 E5:.5 C#5:2', 'E5:3 -:1'), 72, 1.02)
-    for i in range(8): dedilha(p, 'mao', 1 + i, H[i], '0231.23.', 40); dedilha(p, 'mao', 9 + i, ACORDES[i], '02314232', 46); acorde(p, 'cordas', 9 + i, ACORDES[i], 4, 48, 1)
+    for i in range(8): dedilha(p, 'mao', 1 + i, H[i], '0231.23.', 40); dedilha(p, 'mao', 9 + i, ACORDES[i], '02314232', 46); acorde(p, 'cordas', 9 + i, LONGOS[i], 4, 48, 1)
     p.linha('cello', 13, 'D3:2 Bb3:2 | A3:3 G3:1 | F3:2 D3:2 | E3:4', 62, 1.0); p.onda('cordas', 11, [(32, 30), (44, 82), (54, 104), (63.8, 24)]); p.onda('cello', 11, [(48, 50), (54, 110), (63.8, 30)]); p.pedal('piano', 1, 16); p.pedal('mao', 1, 16)
-    x = p.toca(sala=0.86, eco=0.75); return prateleira(filtra(x, 'highpass', 30), 7000, 1.0), -21.0
+    x = p.toca(sala=0.86, eco=0.75); return p.laco(prateleira(filtra(x, 'highpass', 30), 7000, 1.0)), -21.0
 
 
 # golpes de percussão: letra -> (nota, força)
@@ -93,18 +102,17 @@ def combate():
     M = 'A3:1.5 D4:.5 F4:2 | E4:1 D4:1 C4:1 A3:1 | Bb3:1.5 D4:.5 F4:2 | G4:1 F4:1 E4:1 C4:1 | D4:1.5 F4:.5 A4:2 | Bb4:1 A4:1 G4:1 F4:1 | Eb4:2 G4:1 Bb4:1 | A4:3 -:1'
     p.linha('trompa', 9, M, 100, 0.95, acento=8); p.linha('metais', 9, M, 70, 0.9, -1); p.grade('taiko', 9, G1 + G2, TAIKO, 108, vezes=4); p.grade('bat', 9, 'C...............' + '................' * 3, BAT, 108, vezes=2)
     for i, a in enumerate(['D4 F4 A4', 'C4 E4 A4', 'D4 F4 Bb4', 'E4 G4 C5', 'D4 F4 A4', 'D4 G4 Bb4', 'Eb4 G4 Bb4', 'C#4 E4 A4']): p.poe('coro', (8 + i) * 4, 4, a.split(), 62, 0.97)
-    p.linha('sham', 9, ' | '.join(['-:4', '-:2 A4:.25 Bb4:.25 A4:.5 G4:.5 E4:.5', '-:4', '-:2 C5:.25 D5:.25 C5:.5 Bb4:.5 G4:.5', '-:4', '-:2 D5:.25 Eb5:.25 D5:.5 Bb4:.5 G4:.5', RC, 'A4:.5 A4:.5 Bb4:.5 A4:.5 G4:.5 E4:.5 A4:1']), 84, 0.9)
+    p.linha('sham', 9, ' | '.join(['-:4', '-:2 A4:.25 Bb4:.25 A4:.5 G4:.5 E4:.5', '-:4', '-:2 C5:.25 D5:.25 C5:.5 Bb4:.5 G4:.5', '-:4', '-:2 D5:.25 Eb5:.25 D5:.5 Bb4:.5 G4:.5', RC.replace('A4:1', 'G4:1'), 'A4:.5 A4:.5 Bb4:.5 A4:.5 G4:.5 E4:.5 A4:1']), 84, 0.9)
     # 17 a 24: o tema, correndo
     p.linha('tromp', 17, TEMA, 92, 0.94, acento=8); p.linha('viol', 17, TEMA, 98, 0.96, 1); p.linha('trompa', 17, 'F4:4 | D4:4 | C4:4 | E4:4 | D4:4 | F4:4 | D4:4 | E4:2 C#4:2', 88, 0.97)
-    for i in range(8): r = nota(ACORDES[i][0]); ost(17 + i, r if r > 30 else r + 12, 82) if False else None
-    for i, r in enumerate(['D2', 'Bb1', 'F2', 'E2', 'G1', 'F2', 'Bb1', 'A1']): ost(17 + i, r, 84); p.poe('coro', (16 + i) * 4, 4, [nota(k) + 12 for k in ACORDES[i][1].split()[1:4]], 66, 0.97)
-    p.grade('taiko', 17, G2 + G3, TAIKO, 112, vezes=4); p.grade('bat', 17, 'C.......s.......' + 'c.......s...s.ss', BAT, 108, vezes=4)
+    for i, r in enumerate(['D2', 'Bb1', 'F2', 'E2', 'G1', 'F2', 'Bb1', 'A1']): ost(17 + i, r, 84); p.poe('coro', (16 + i) * 4, 4 if i < 7 else 2, ['D4 F4 A4', 'D4 F4 A4', 'C4 F4 A4', 'C4 E4 G4', 'D4 F4 G4', 'D4 F4 A4', 'D4 F4 A4', 'D4 E4 A4'][i].split(), 66, 0.97)
+    p.poe('coro', 94, 2, ['C#4', 'E4', 'A4'], 66, 0.97); p.grade('taiko', 17, G2 + G3, TAIKO, 112, vezes=4); p.grade('bat', 17, 'C.......s.......' + 'c.......s...s.ss', BAT, 108, vezes=4)
     # 25 a 28: só tambores e o grito da shakuhachi
     p.linha('shaku', 25, 'A5:2 Bb5:1 A5:1 | G5:1 Eb5:1 D5:2 | D5:.5 Eb5:.5 G5:.5 A5:.5 Bb5:1 A5:1 | D6:3.5 -:.5', 104, 1.0); p.grade('taiko', 25, 'X..x..o.X...o.o.' + 'X..x..o.XoxoXoxo' + 'X..x..o.X...o.o.' + 'XxoxXxoxXXooXXXX', TAIKO, 112); p.grade('taiko2', 25, '....x.x.....x.x.' * 3 + '................', TAIKO, 92); p.poe('ost', 96, 16, ['D2', 'D3', 'A2'], 58, 1.0); p.grade('bat', 25, 'C...............', BAT, 112)
     # 29 a 32: sobe até virar a volta
     for i, (r, a) in enumerate([('Bb1', 'D4 F4 Bb4'), ('C2', 'E4 G4 C5'), ('C#2', 'E4 G4 Bb4'), ('A1', 'E4 G4 C#5')]): ost(29 + i, r, 84 + i * 5); p.poe('metais', (28 + i) * 4, 3.4, a.split(), 74 + i * 9, 0.96); p.poe('viol', (28 + i) * 4, 4, [nota(k) + 12 for k in a.split()], 74 + i * 9, 0.98); p.poe('coro', (28 + i) * 4, 4, a.split(), 72 + i * 8, 0.98)
     p.grade('taiko', 29, G2 + G2 + G3 + 'XoxoXoxoXXooXXXX', TAIKO, 114); p.grade('timp', 31, 'aaaaaaaaaaaaaaaa' * 2, {'a': ('A2', 0.72)}, 84); p.onda('timp', 11, [(120, 40), (127.6, 127)]); p.grade('bat', 32, '........ssssSSSS', BAT, 96); p.onda('viol', 11, [(112, 84), (127.5, 127)])
-    x = p.toca(sala=0.55, eco=0.42, ganho=0.34); x = prateleira(prateleira(filtra(x, 'highpass', 34), 5200, 2.5), 110, 1.5, False); return aperta(x / np.abs(x).max(), 0.40, 2.6), -15.0
+    x = p.toca(sala=0.55, eco=0.42, ganho=0.34); x = prateleira(prateleira(filtra(x, 'highpass', 34), 5200, 2.5), 110, 1.5, False); return p.laco(aperta(x / np.abs(x).max(), 0.40, 2.6)), -15.0
 
 
 def chefe():
@@ -128,27 +136,28 @@ def chefe():
     p.grade('taiko', 5, P1 + P2, TAIKO, 118, vezes=4); p.grade('bat', 5, 'C...............' + '................' * 3, BAT, 112, vezes=2)
     # 13 a 20: o tema escurecido, nos metais
     T2 = 'A4:1.5 D5:.5 F5:1 E5:1 | D5:1.5 Bb4:.5 F4:2 | G4:1.5 Bb4:.5 D5:1 C5:1 | Bb4:1.5 A4:.5 E4:2 | A4:1.5 D5:.5 F5:1 G5:1 | Ab5:2 G5:.5 F5:.5 Eb5:1 | D5:1 Bb4:.5 G4:.5 D5:1 E5:1 | E5:2 C#5:2'
-    D2 = [('D2', 'D4 F4 A4'), ('Bb1', 'D4 F4 Bb4'), ('G1', 'D4 G4 Bb4'), ('A1', 'C#4 E4 A4'), ('F2', 'D4 F4 A4'), ('Eb2', 'Eb4 G4 Bb4'), ('G1', 'D4 G4 Bb4'), ('A1', 'C#4 E4 A4')]
+    D2 = [('D2', 'D4 F4 A4'), ('Bb1', 'D4 F4 Bb4'), ('G1', 'D4 G4 Bb4'), ('A1', 'C#4 E4 G4'), ('F2', 'D4 F4 A4'), ('Eb2', 'Eb4 Ab4 C5'), ('G1', 'D4 G4 Bb4'), ('A1', 'C#4 E4 A4')]
+    def abre(canal, c, a, vel): p.poe(canal, (c - 1) * 4, 2 if 'Ab4' in a else 4, a.split(), vel, 0.98); p.poe(canal, (c - 1) * 4 + 2, 2, ['Eb4', 'G4', 'Bb4'], vel, 0.98) if 'Ab4' in a else None
     p.linha('tromp', 13, T2, 100, 0.95, acento=8); p.linha('trompa', 13, T2, 104, 0.95, -1, acento=8)
     for i, (r, a) in enumerate(D2):
-        riff(13 + i, r, 90); p.poe('coro', (12 + i) * 4, 4, a.split(), 82, 0.98); l = [nota(k) + 12 for k in a.split()]
-        for k in range(16): p.poe('viol', (12 + i) * 4 + k * 0.25, 0.22, l[[0, 1, 2, 1][k % 4]], 74 + (10 if k % 4 == 0 else 0), 0.8)
+        riff(13 + i, r, 90); abre('coro', 13 + i, a, 82); l = [nota(k) + 12 for k in a.split()]
+        for k in range(16): p.poe('viol', (12 + i) * 4 + k * 0.25, 0.22, (l if k < 8 or 'Ab4' not in a else [nota(q) + 12 for q in ('Eb4', 'G4', 'Bb4')])[[0, 1, 2, 1][k % 4]], 74 + (10 if k % 4 == 0 else 0), 0.8)
     p.grade('taiko', 13, P2, TAIKO, 118, vezes=8); p.grade('bat', 13, 'C.......S.......' + 'c.......S...S.SS', BAT, 108, vezes=4)
     # 21 a 28: por baixo da fera ainda mora quem cuidava da vila
-    p.linha('piano', 21, '-:1 A4:1.5 D5:.5 F5:1 | E5:2 D5:1 C5:1 | A4:3 -:1 | -:4 | -:1 A4:1.5 D5:.5 G5:1 | F5:2 E5:1 D5:1 | E5:4 | -:4', 82, 1.05); p.linha('shaku', 24, 'A5:1.5 Bb5:.5 A5:2', 84, 1.0); p.linha('shaku', 28, 'D5:1 Eb5:1 G5:1 A5:1', 92, 1.0)
+    p.linha('piano', 21, '-:1 A4:1.5 D5:.5 F5:1 | E5:2 D5:1 C5:1 | A4:3 -:1 | -:4 | -:1 A4:1.5 D5:.5 G5:1 | F5:2 E5:1 D5:1 | E5:4 | -:4', 82, 1.05); p.linha('shaku', 24, 'A5:1.5 Bb5:.5 A5:2', 84, 1.0); p.linha('shaku', 28, 'C#5:1 E5:1 G5:1 Bb5:1', 92, 1.0)
     for i, (r, a) in enumerate([('D2', 'A2 F3 A3 D4'), ('D2', 'A2 F3 A3 D4'), ('Bb1', 'F2 D3 F3 Bb3'), ('Bb1', 'F2 D3 F3 Bb3'), ('G1', 'D2 Bb2 G3 Bb3'), ('G1', 'D2 Bb2 G3 Bb3'), ('A1', 'E2 A2 D3 E3'), ('A1', 'E2 A2 C#3 E3')]):
-        dedilha(p, 'piano', 21 + i, (r, a), '0.2.3.2.', 50); p.poe('trem', (20 + i) * 4, 4, [nota(r) + 12, nota(r) + 19], 56, 1.0); p.poe('vozes', (20 + i) * 4, 4, [nota(k) + 12 for k in a.split()[1:4]], 52, 0.99); p.grade('taiko', 21 + i, 'X..x........X..x' if i < 6 else ('X..x..X...X.X.X.' if i == 6 else 'XoxoXoxoXXooXXXX'), TAIKO, 86 + i * 4)
+        dedilha(p, 'piano', 21 + i, (r, a), '0.2.3.2.', 50); p.poe('trem', (20 + i) * 4, 4, [nota(r) + 12, nota(r) + 19], 56, 1.0); p.poe('vozes', (20 + i) * 4, 4, ['F4 A4 D5', 'F4 A4 D5', 'D4 F4', 'D4 F4', 'Bb3 D4 G4', 'Bb3 D4 G4', 'D4 E4', 'C#4 E4'][i].split(), 52, 0.99); p.grade('taiko', 21 + i, 'X..x........X..x' if i < 6 else ('X..x..X...X.X.X.' if i == 6 else 'XoxoXoxoXXooXXXX'), TAIKO, 86 + i * 4)
     p.pedal('piano', 21, 28); p.onda('trem', 11, [(80, 50), (100, 80), (111.6, 127)]); p.grade('timp', 28, 'aaaaaaaaaaaaaaaa', {'a': ('A2', 0.8)}, 90); p.onda('timp', 11, [(108, 40), (111.7, 127), (112, 127)])
     # 29 a 36: tudo de uma vez
-    p.linha('tromp', 29, T2, 108, 0.95, acento=8); p.linha('viol', 29, T2, 104, 0.97, 1); p.linha('vozes', 29, T2, 108, 0.98); p.linha('trompa', 29, 'F4:4 | D4:4 | Bb3:4 | C#4:4 | F4:4 | G4:4 | D4:4 | E4:2 C#4:2', 96, 0.98)
-    for i, (r, a) in enumerate(D2): riff(29 + i, r, 94); p.poe('coro', (28 + i) * 4, 4, a.split(), 94, 0.98); p.poe('orgao', (28 + i) * 4, 4, [nota(k) for k in a.split()] + [nota(r)], 84, 0.98)
+    p.linha('tromp', 29, T2, 108, 0.95, acento=8); p.linha('viol', 29, T2, 104, 0.97, 1); p.linha('vozes', 29, T2, 108, 0.98); p.linha('trompa', 29, 'F4:4 | D4:4 | Bb3:4 | C#4:4 | F4:4 | Ab4:2 G4:2 | D4:4 | E4:2 C#4:2', 96, 0.98)
+    for i, (r, a) in enumerate(D2): riff(29 + i, r, 94); abre('coro', 29 + i, a, 94); abre('orgao', 29 + i, a, 84); p.poe('orgao', (28 + i) * 4, 4, r, 84, 0.98)
     p.grade('taiko', 29, P2, TAIKO, 122, vezes=8); p.grade('bat', 29, 'C.......S.......' + 'c.......S.......' + 'c.......S.......' + 'c.......S...SSSS', BAT, 114, vezes=2)
-    x = p.toca(sala=0.62, eco=0.5, ganho=0.30); x = prateleira(prateleira(filtra(x, 'highpass', 32), 5000, 2.5), 100, 1.5, False); return aperta(x / np.abs(x).max(), 0.38, 2.8), -14.5
+    x = p.toca(sala=0.62, eco=0.5, ganho=0.30); x = prateleira(prateleira(filtra(x, 'highpass', 32), 5000, 2.5), 100, 1.5, False); return p.laco(aperta(x / np.abs(x).max(), 0.38, 2.8)), -14.5
 
 
 if __name__ == '__main__':
     todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0)}; total = 0
     for n in sys.argv[1:] or todas:
-        x, alvo = todas[n][0](); x = x * 10 ** ((alvo - volume(x)) / 20); pico = np.abs(x).max(); x = teto(x); t = grava('musica/' + n, x, todas[n][1]); total += t
-        print('%-11s %5.1f s  %4.0f KB  %5.1f LUFS  pico %.2f  emenda %.4f' % (n, len(x) / TAXA, t / 1024, volume(x), pico, np.abs(x[0] - x[-1]).max()), flush=True)
+        x, alvo = todas[n][0](); x = x * 10 ** ((alvo - volume(x)) / 20); pico = np.abs(x).max(); x = teto(x); passo = np.abs(np.diff(x[:400], axis=0)).max(); t = grava('musica/' + n, x, todas[n][1]); total += t
+        print('%-11s %5.1f s  %4.0f KB  %5.1f LUFS  pico %.2f  emenda %.4f (passo normal ali: %.4f)' % (n, len(x) / TAXA, t / 1024, volume(x), pico, np.abs(x[0] - x[-1]).max(), passo), flush=True)
     print('total %.2f MB' % (total / 1048576))

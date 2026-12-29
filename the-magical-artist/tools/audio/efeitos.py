@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Todos os efeitos do jogo, feitos de ruído, gotas, vidro e pedra. O que tem nota toca na escala da música (ré, fá, sol, lá, dó).
+
+python3 tools/audio/efeitos.py [nome ...]
+"""
+import sys
+import numpy as np
+from numba import njit
+from som import *
+
+R = np.random.default_rng(20)
+
+
+# ---------------------------------------------------------------- matéria-prima
+def tempo(seg): return np.arange(int(seg * TAXA)) / TAXA
+def branco(seg): return R.normal(0, 1, int(seg * TAXA)) * 0.35
+def marrom(seg): x = signal.lfilter([1], [1, -0.995], R.normal(0, 1, int(seg * TAXA))); return x / (np.abs(x).max() + 1e-9)
+
+
+def curva(seg, pontos, forma=1.0):
+    """Envelope por pontos [(tempo, valor)]; `forma` > 1 deixa as quedas mais secas."""
+    t = tempo(seg); a = np.interp(t, [p[0] for p in pontos], [p[1] for p in pontos]); return a ** forma
+
+
+def cai(seg, meia, ataque=0.002): t = tempo(seg); return np.minimum(t / ataque, 1.0) * np.exp(-t / meia)
+
+
+@njit(cache=False)
+def _svf(x, f, q, modo):
+    y = np.empty(len(x)); lo = 0.0; ba = 0.0
+    for i in range(len(x)):
+        g = 2.0 * np.sin(np.pi * min(f[i], 9500.0) / 44100.0)
+        for _ in range(2): hi = x[i] - lo - ba / q; ba += g * 0.5 * hi * 1.0; lo += g * 0.5 * ba
+        y[i] = ba if modo == 0 else (lo if modo == 1 else hi)
+    return y
+
+
+def varre(x, f, q=2.0, modo='banda'):
+    """Filtro que anda: `f` é uma curva de frequências (mesmo tamanho de x) ou um número."""
+    f = np.full(len(x), float(f)) if np.isscalar(f) else np.asarray(f, float); return _svf(x.astype(float), f, q, {'banda': 0, 'baixa': 1, 'alta': 2}[modo])
+
+
+def seno(f, seg=None, fase=0.0):
+    """Seno com frequência fixa ou em curva."""
+    if np.isscalar(f): return np.sin(2 * np.pi * f * tempo(seg) + fase)
+    return np.sin(2 * np.pi * np.cumsum(f) / TAXA + fase)
+
+
+def desliza(seg, f0, f1, forma=1.0): u = np.linspace(0, 1, int(seg * TAXA)) ** forma; return f0 * (f1 / f0) ** u
+
+
+def soma(seg, camadas):
+    """[(som, quando, ganho)] em um som só."""
+    y = np.zeros(int(seg * TAXA))
+    for x, t0, g in camadas: i = int(t0 * TAXA); n = min(len(x), len(y) - i); y[i:i + n] += x[:n] * g if n > 0 else 0
+    return y
+
+
+def eco(x, seg=0.8, mistura=0.25, escuro=3500, rabo=True):
+    """Sala pequena: convolução com ruído que se apaga."""
+    h = branco(seg) * np.exp(-tempo(seg) / (seg / 5.5)); h = filtra(h, 'lowpass', escuro); h = filtra(h, 'highpass', 180); h /= np.sqrt((h ** 2).sum()); y = signal.fftconvolve(x, h); y = y if rabo else y[:len(x)]
+    y *= mistura; y[:len(x)] += x; return y
+
+
+def modal(seg, freqs, meias, ganhos): t = tempo(seg); return sum(g * np.sin(2 * np.pi * f * t + i) * np.exp(-t / m) for i, (f, m, g) in enumerate(zip(freqs, meias, ganhos))) * np.minimum(t / 0.0008, 1)
+
+
+def gota(f=900.0, seg=0.09, sobe=1.6): """Uma bolha que estoura na tinta."""; t = tempo(seg); return seno(f * (1 + (sobe - 1) * (t / seg) ** 1.5)) * np.exp(-t / (seg * 0.28)) * np.minimum(t / 0.0015, 1)
+
+
+def gotas(seg, n, f0, f1, dens=lambda u: u, tam=(0.03, 0.10), sobe=(1.3, 2.2)):
+    """Muitas bolhas: `dens` diz onde cada uma cai (0 a 1), as frequências vão de f0 a f1."""
+    y = np.zeros(int(seg * TAXA) + 8000)
+    for u in np.sort(R.random(n)):
+        k = float(np.clip(dens(u), 0, 1)); d = R.uniform(*tam); g = gota(f0 * (f1 / f0) ** k * R.uniform(0.75, 1.35), d, R.uniform(*sobe)) * R.uniform(0.35, 1.0); i = int(k * (seg - d) * TAXA); y[i:i + len(g)] += g
+    return y[:int(seg * TAXA)]
+
+
+def caco(): """Um estilhaço de porcelana."""; f = R.uniform(1900, 5200); k = R.integers(3, 6); return modal(R.uniform(0.05, 0.28), [f * r for r in (1, 1.47, 2.09, 2.76, 3.4)[:k]], R.uniform(0.010, 0.060, k), [1, .6, .45, .3, .2][:k])
+
+
+def pedras(seg, n, meia=0.22):
+    y = np.zeros(int(seg * TAXA) + 9000)
+    for _ in range(n): f = R.uniform(260, 1500); g = modal(0.07, [f, f * 1.6, f * 2.7], [0.012, 0.008, 0.005], [1, .6, .5]) * R.uniform(0.2, 1); i = int(min(R.exponential(meia), seg - 0.08) * TAXA); y[i:i + len(g)] += g
+    return y[:int(seg * TAXA)]
+
+
+def sopro(seg, f0, f1, f2=None, q=1.6, pico=0.4, forma=1.6):
+    """Um objeto que corta o ar: ruído com o filtro andando e o volume em sino."""
+    f = np.concatenate([desliza(seg * pico, f0, f1), desliza(seg - seg * pico + 1e-3, f1, f2 or f0)])[:int(seg * TAXA)]; f = np.pad(f, (0, max(int(seg * TAXA) - len(f), 0)), mode='edge'); return varre(branco(seg), f, q) * curva(seg, [(0, 0), (seg * pico, 1), (seg, 0)], forma)
+
+
+def baque(f0, f1, seg, meia, sujo=2.2): """Pancada grave que também se ouve no alto-falante do celular."""; return np.tanh(seno(desliza(seg, f0, f1, 0.45)) * cai(seg, meia) * sujo) / np.tanh(sujo)
+
+
+def cerdas(seg, f0=1800, f1=4800, grao=180, curva_=None):
+    """Cerdas do pincel arrastando no papel."""
+    r = np.interp(tempo(seg), np.linspace(0, seg, max(int(seg * grao), 4)), R.uniform(0.15, 1, max(int(seg * grao), 4))); x = varre(branco(seg), desliza(seg, f0, f1), 1.1) * r; return x * (curva_ if curva_ is not None else curva(seg, [(0, 0), (seg * .18, 1), (seg * .7, .7), (seg, 0)]))
+
+
+def garganta(seg, tom, aspereza=30.0, chiado=0.35, bocas=((420, 5, 1.0), (930, 6, .7), (1900, 5, .35))):
+    """Voz de bicho: dente de serra tremido passando por três bocas."""
+    n = int(seg * TAXA); jit = np.interp(np.arange(n), np.linspace(0, n, int(seg * 90) + 2), R.normal(1, 0.06, int(seg * 90) + 2)); f = np.asarray(tom) * jit; fase = np.cumsum(f) / TAXA; s = 2 * (fase % 1) - 1; s += 0.6 * (2 * ((fase * 0.5) % 1) - 1); am = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * np.cumsum(aspereza * jit) / TAXA)) * R.uniform(0.6, 1, n).mean(); am = filtra(am, 'lowpass', 140)
+    x = s * am + chiado * branco(seg) * 2.2; return np.tanh(sum(varre(x, fr, q) * g for fr, q, g in bocas) * 1.4)
+
+
+# ---------------------------------------------------------------- os efeitos: nome -> (som, volume no trecho mais forte em dB)
+def pulo(): return soma(.30, [(sopro(.26, 420, 1500, 900, 1.3, .35), 0, 1), (gota(520, .10, 1.9), .01, .25)]), -21
+def pouso(): return soma(.30, [(baque(150, 62, .22, .05), 0, .8), (varre(branco(.16), 900, 1.0, 'baixa') * cai(.16, .035), 0, .7), (pedras(.2, 6, .05), .01, .10)]), -19
+def esquiva(): return soma(.46, [(sopro(.34, 700, 3600, 1000, 1.8, .36, 1.8), 0, 1.2), (gotas(.36, 10, 1500, 2600), .06, .12)]), -18
+def mergulho(): return soma(.56, [(sopro(.50, 2600, 900, 380, 1.6, .72, 1.3), 0, 1.2), (seno(desliza(.45, 700, 180)) * curva(.45, [(0, 0), (.35, .5), (.45, 0)]), 0, .25)]), -18
+def dano(): return soma(.50, [(baque(210, 70, .26, .07, 3), 0, .8), (varre(branco(.12), 1700, .9) * cai(.12, .022), 0, 1.0), (seno(desliza(.40, 392, 233)) * cai(.40, .10), .02, .30), (gotas(.4, 9, 700, 300), .05, .30)]), -15
+def corte(): return soma(.42, [(sopro(.26, 900, 4600, 1500, 2.4, .42, 2.0), 0, 1.3), (modal(.30, [2350, 3520, 5290], [.05, .035, .02], [1, .6, .3]), .07, .07), (gotas(.28, 8, 1400, 700), .12, .16)]), -17
+def estocada(): return soma(.46, [(sopro(.22, 1300, 5600, 2200, 2.8, .30, 1.8), 0, 1.3), (baque(230, 90, .16, .04), .06, .45), (modal(.34, [1760, 2640, 4400], [.09, .05, .03], [1, .5, .3]), .07, .10), (gotas(.3, 8, 1200, 600), .14, .16)]), -16
+def gira(): s = .62; return soma(s, [(varre(branco(s), 1500 + 900 * np.sin(2 * np.pi * 11 * tempo(s)), 1.8) * (0.55 + 0.45 * np.sin(2 * np.pi * 11 * tempo(s))) * curva(s, [(0, 0), (.08, 1), (.40, .8), (s, 0)]), 0, 1.2), (seno(294, s) * curva(s, [(0, 0), (.1, 1), (s, 0)]), 0, .10)]), -20
+def guia(): s = .85; v = 1 + 0.006 * np.sin(2 * np.pi * 6 * tempo(s)); e = curva(s, [(0, 0), (.12, 1), (.5, .7), (s, 0)]); return eco(soma(s, [(seno(293.7 * v) * e, 0, .5), (seno(440 * v) * e, .03, .35), (seno(587.3 * v) * e, .06, .22), (varre(branco(s), desliza(s, 900, 3200), 4) * e, 0, .30)]), .7, .3), -24
+def impacto(): return soma(.42, [(baque(190, 58, .22, .055, 3), 0, .85), (varre(branco(.10), 2300, .8) * cai(.10, .018, .0006), 0, 1.4), (gotas(.32, 16, 1300, 420, lambda u: u ** 1.8), .015, .38), (modal(.12, [1320, 2130, 3400], [.018, .012, .008], [1, .7, .5]), 0, .30)]), -14
+def bloqueio(): return eco(soma(.42, [(modal(.36, [415, 905, 1490, 2230, 3350], [.10, .075, .05, .035, .02], [1, .8, .6, .45, .3]), 0, .5), (varre(branco(.05), 3000, .8) * cai(.05, .008, .0005), 0, 1.0), (baque(170, 80, .14, .04), 0, .45), (gotas(.25, 6, 900, 600), .04, .16)]), .5, .18), -15
+def aparada(): return eco(soma(1.0, [(modal(1.0, [1174.7, 1760, 2349, 3520, 4699, 7040], [.34, .28, .22, .15, .10, .06], [1, .8, .7, .5, .35, .2]), 0, .42), (varre(branco(.04), 5200, .8) * cai(.04, .007, .0004), 0, 1.2), (baque(240, 60, .30, .09, 3), 0, .55), (sopro(.40, 1800, 6500, 4000, 2, .25), 0, .5)]), .9, .28), -13
+def cheio(): return eco(soma(1.2, [(modal(.9, [f, f * 2.0, f * 3.01], [.32, .16, .08], [1, .35, .15]), i * .075, .5) for i, f in enumerate((587.3, 880, 1174.7, 1396.9))] + [(sopro(.7, 2500, 7500, 6000, 2.5, .7), 0, .22)]), .9, .3), -18
+
+
+def portal():
+    s = 2.1; c = gm([('vozes', 0, 1.7, n, 92) for n in ('D4', 'A4', 'D5', 'F5')] + [('pad', 0, 1.8, n, 84) for n in ('D3', 'A3', 'E5')], s); return soma(s, [(c * curva(s, [(0, .2), (.5, 1), (1.4, .8), (s, 0)]), 0, 1.6), (baque(130, 34, .7, .22, 3), 0, .75), (sopro(1.3, 300, 5200, 2600, 1.6, .55), 0, 1.0), (gotas(1.3, 26, 1500, 5200, tam=(.02, .06)), .15, .12)]), -14
+
+
+def nasce(): return soma(.85, [(gotas(.75, 34, 240, 1100, lambda u: u ** .8), 0, .55), (varre(marrom(.7), desliza(.7, 180, 900), 2.0) * curva(.7, [(0, 0), (.45, 1), (.7, 0)]), 0, .9), (sopro(.35, 500, 1800, 900), .40, .35)]), -19
+def desfaz(): return eco(soma(.95, [(gotas(.85, 36, 1500, 260, lambda u: u ** 1.3), 0, .5), (varre(branco(.8), desliza(.8, 3800, 260), 1.2) * curva(.8, [(0, 0), (.05, 1), (.3, .5), (.8, 0)]), 0, .75), (seno(desliza(.6, 420, 90)) * cai(.6, .18), 0, .30)]), .6, .2), -17
+def rosna(): s = 1.05; return garganta(s, curva(s, [(0, 58), (.3, 74), (.7, 66), (s, 50)]), 27, .28) * curva(s, [(0, 0), (.14, .9), (.65, 1), (s, 0)]), -17
+
+
+def ruge():
+    s = 1.9; tom = curva(s, [(0, 82), (.22, 158), (.75, 132), (1.3, 88), (s, 60)]); x = garganta(s, tom, 34, .55, ((520, 4, 1.0), (1080, 5, .85), (2350, 4, .5))) * curva(s, [(0, 0), (.10, .9), (.5, 1), (1.2, .6), (s, 0)])
+    return eco(soma(s, [(x, 0, 1), (baque(110, 42, .8, .30, 3), .05, .5), (varre(branco(s), curva(s, [(0, 700), (.3, 2600), (s, 600)]), 1.0) * curva(s, [(0, 0), (.2, .7), (s, 0)]), 0, .4)]), 1.4, .32, 2600), -12
+
+
+def galope(): return soma(.62, [(soma(.2, [(baque(150, 58, .16, .040, 3), 0, .9), (varre(branco(.08), 1100, .8, 'baixa') * cai(.08, .018), 0, .7), (pedras(.15, 5, .03), 0, .14)]), t, g) for t, g in ((0, 1), (.105, .75), (.255, .95), (.36, .7))]), -17
+def bote(): s = .55; return soma(.62, [(garganta(s, curva(s, [(0, 90), (.18, 170), (s, 90)]), 38, .5) * curva(s, [(0, 0), (.08, 1), (.3, .6), (s, 0)]), 0, .8), (sopro(.42, 500, 2600, 700, 1.4, .45), .04, 1.0)]), -16
+def mira(): s = .85; f = desliza(s, 330, 1174.7, 1.4); am = 0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(desliza(s, 7, 26)) / TAXA); return soma(s, [(seno(f) * am * curva(s, [(0, 0), (.7, 1), (s, 0)]), 0, .5), (seno(f * 1.5) * am * curva(s, [(0, 0), (.75, 1), (s, 0)]), 0, .22), (varre(branco(s), f * 3, 5) * curva(s, [(0, 0), (.75, 1), (s, 0)]), 0, .6)]), -21
+def orbe(): return soma(.46, [(seno(desliza(.26, 1050, 240, .7)) * cai(.26, .09), 0, .7), (gotas(.3, 8, 900, 380), .03, .4), (sopro(.32, 2400, 1200, 500, 1.6, .2), 0, .9)]), -17
+def golem(): s = 1.5; atrito = varre(marrom(s), 320 + 180 * np.sin(2 * np.pi * 2.1 * tempo(s)), 1.2) * (0.5 + 0.5 * np.abs(filtra(R.normal(0, 1, int(s * TAXA)), 'lowpass', 16) * 22).clip(0, 1)); return eco(soma(s, [(garganta(s, curva(s, [(0, 44), (.4, 58), (1.0, 50), (s, 38)]), 17, .20, ((210, 4, 1.0), (460, 5, .7), (980, 5, .3))) * curva(s, [(0, 0), (.25, 1), (.9, .8), (s, 0)]), 0, .9), (atrito * curva(s, [(0, 0), (.2, 1), (1.1, .7), (s, 0)]), 0, 1.6), (pedras(s, 26, .5), 0, .18)]), 1.0, .22, 2000), -14
+def passo_golem(): return eco(soma(.62, [(baque(120, 36, .42, .10, 3.2), 0, 1), (varre(marrom(.3), 700, .9, 'baixa') * cai(.3, .07), 0, 1.0), (pedras(.4, 14, .08), .01, .22)]), .7, .2, 1800), -14
+
+
+def pancada():
+    return eco(soma(1.3, [(baque(150, 30, 1.0, .24, 3.6), 0, 1), (varre(branco(.5), desliza(.5, 3200, 260), .8, 'baixa') * cai(.5, .09, .0008), 0, 1.5), (pedras(1.2, 46, .22), .02, .30), (gotas(.8, 18, 700, 240), .05, .25)]), 1.5, .30, 2400), -10
+
+
+def folheada(seg=.22, f=3200): return cerdas(seg, f * .7, f * 1.5, 260, curva(seg, [(0, 0), (seg * .3, 1), (seg, 0)], 1.4))
+def livro(): c = gm([('harpa', .10, 1.2, 'D5', 60), ('harpa', .17, 1.2, 'A5', 58), ('celesta', .26, 1.2, 'E6', 50)], 1.4); return soma(1.4, [(baque(140, 80, .12, .03), 0, .35)] + [(folheada(.16 + .02 * i, 2500 + 350 * i), .03 + .085 * i, .9 - .07 * i) for i in range(5)] + [(c, 0, 1.5)]), -19
+def papel(): s = .62; g = np.interp(tempo(s), np.linspace(0, s, 90), R.uniform(0, 1, 90) ** 2.2); return soma(.75, [(varre(branco(s), 3600, .9) * g * curva(s, [(0, .2), (.10, 1), (.4, .7), (s, 0)]), 0, 1.4), (sopro(.5, 700, 1700, 900), 0, .45), (baque(180, 110, .08, .02), .56, .3)]), -20
+def traco(): s = .50; return soma(.58, [(cerdas(s, 1500, 4200, 210), 0, 1.4), (sopro(s, 500, 1300, 700, 1.2, .5), 0, .5), (gotas(.4, 7, 900, 1500), .10, .16)]), -21
+def pena(): s = .26; return cerdas(s, 2600, 5600, 330, curva(s, [(0, 0), (.03, 1), (.11, .35), (.14, .9), (s, 0)])), -23
+def pincelada(): s = .80; return eco(soma(.9, [(cerdas(s, 700, 2600, 150, curva(s, [(0, 0), (.16, 1), (.5, .8), (s, 0)])), 0, 1.6), (sopro(s, 260, 900, 420, 1.0, .4), 0, 1.0), (gotas(.6, 14, 700, 1700), .22, .20)]), .7, .18), -18
+def completo(): return gm([('harpa', i * .07, 1.4, n, 92) for i, n in enumerate(('D5', 'F5', 'A5', 'D6'))] + [('celesta', .24, 1.4, 'A6', 74), ('celesta', .32, 1.4, 'D7', 66), ('sino', .28, 1.2, 'D6', 40)], 1.9, .7, .6) * curva(1.9, [(0, 1), (1.3, 1), (1.9, 0)]), -17
+
+
+def captura():
+    c = gm([('vozes', 0, 1.2, n, 90) for n in ('D4', 'A4', 'D5')] + [('harpa', 0, 1.2, n, 90) for n in ('D4', 'A4', 'E5', 'A5')], 1.3)[::-1]                 # tudo volta para dentro da página
+    f = gm([('celesta', 0, 1.2, n, 88) for n in ('D6', 'A6')] + [('harpa', 0, 1.3, n, 88) for n in ('D5', 'A5', 'D6')], 1.4); return soma(2.7, [(c, 0, 1.5), (sopro(1.35, 500, 5200, 6500, 1.8, .92, 1.2), 0, .9), (gotas(1.2, 34, 500, 2600, lambda u: u ** .7), .05, .22), (f, 1.27, 1.5), (baque(170, 60, .3, .08), 1.27, .45)]), -14
+
+
+def invoca():
+    c = gm([('koto', i * .045, 1.4, n, 96) for i, n in enumerate(('D4', 'A4', 'D5', 'G5', 'A5', 'D6'))] + [('vozes', .34, 1.0, n, 78) for n in ('D4', 'A4', 'F5')] + [('taiko', .34, .8, 'D2', 112)], 1.9); return soma(1.9, [(c * curva(1.9, [(0, 1), (1.2, 1), (1.9, 0)]), 0, 1.5), (sopro(.42, 400, 3800, 5000, 1.6, .85, 1.3), 0, 1.1), (baque(160, 44, .5, .14, 3), .34, .8), (gotas(.7, 18, 600, 1800), .34, .22)]), -13
+
+
+def defensor():
+    s = 3.4; c = gm([('coro', .10, 2.6, n, 112) for n in ('D3', 'A3', 'D4', 'F4', 'A4')] + [('metais', .30, 1.6, n, 84) for n in ('D2', 'A2', 'D3')] + [('taiko', t, .8, 'D2', v) for t, v in ((0, 120), (.18, 88), (.34, 124))] + [('orgao', .3, 2.2, 'D2', 74)], s, .8, .6); return eco(soma(s, [(c * curva(s, [(0, .8), (.5, 1), (2.2, .9), (s, 0)]), 0, 1.7), (baque(120, 28, 1.4, .42, 3.4), .34, 1), (sopro(1.6, 160, 1600, 500, 1.0, .35), .1, 1.3), (gotas(1.8, 40, 300, 3000), .3, .18)]), 1.2, .15), -10
+
+
+def nega(): return soma(.36, [(baque(190, 120, .12, .035, 1.6), 0, .8), (baque(165, 104, .16, .045, 1.6), .13, .9), (cerdas(.1, 900, 700), .13, .3)]), -20
+def letra(): return soma(.045, [(varre(branco(.030), 2300, 2.2) * cai(.030, .006, .001), 0, 1), (seno(740, .035) * cai(.035, .008, .001), 0, .35)]), -24
+def vira(): return soma(.42, [(folheada(.24, 2700), 0, 1.3), (folheada(.14, 3900), .13, .6), (baque(200, 130, .06, .015), .23, .18)]), -22
+def voz(): return eco(soma(.50, [(gota(587, .14, 1.35), 0, .8), (gota(880, .16, 1.30), .10, .8), (gota(1174, .10, 1.2), .20, .25)]), .8, .35), -20
+
+
+def conquista():
+    s = 3.2; gl = ('D4', 'F4', 'G4', 'A4', 'C5', 'D5', 'F5', 'G5', 'A5', 'C6', 'D6'); c = gm([('harpa', i * .036, 1.6, n, 78 + i * 2) for i, n in enumerate(gl)] + [('cordas', .36, 2.0, n, 88) for n in ('D3', 'A3', 'D4', 'F4', 'A4')] + [('trompa', .36, 1.7, n, 76) for n in ('D3', 'A3')] + [('celesta', .42 + i * .11, 1.5, n, 80) for i, n in enumerate(('A5', 'D6', 'E6', 'A6'))] + [('taiko', .36, .8, 'D2', 84)], s, .75, .6)
+    return soma(s, [(c * curva(s, [(0, 1), (2.2, 1), (s, 0)]), 0, 1), (sopro(.9, 3000, 7000, 5000, 2, .4), .30, .10)]), -15
+
+
+def coracao(): return soma(1.15, [(baque(98, 46, .28, .075, 3.0), 0, 1), (baque(84, 42, .34, .090, 3.0), .27, .8), (varre(branco(.1), 300, .8, 'baixa') * cai(.1, .03), 0, .4)]), -14
+def ronrona(): s = 2.6; t = tempo(s); sopro_ = 0.55 + 0.45 * np.sin(2 * np.pi * .85 * t - 1.2); am = np.maximum(np.sin(2 * np.pi * np.cumsum(25 + 3 * sopro_) / TAXA), 0) ** 1.5; return soma(s, [((varre(branco(s), 240 + 120 * sopro_, 1.4) * 1.4 + .6 * seno(62 + 10 * sopro_) + .3 * varre(branco(s), 900, 2)) * am * sopro_ * curva(s, [(0, 0), (.3, 1), (2.1, 1), (s, 0)]), 0, 1)]), -19
+def escorre(): s = 2.3; return eco(soma(s, [(gotas(s, 46, 1500, 330, lambda u: u ** 1.15, (.05, .16)), 0, .5), (varre(branco(s), 1300 + 500 * np.sin(2 * np.pi * 3.1 * tempo(s)) + 300 * np.sin(2 * np.pi * 7.3 * tempo(s)), 3) * curva(s, [(0, 0), (.3, .8), (1.5, .4), (s, 0)]), 0, .35)]), 1.0, .3), -20
+def lanterna(): c = gm([('celesta', .32, 1.6, 'D6', 70), ('celesta', .46, 1.6, 'A6', 56), ('harpa', .32, 1.6, 'D5', 60)], 2.1); return soma(2.1, [(varre(marrom(.9), curva(.9, [(0, 200), (.12, 1500), (.9, 500)]), .8, 'baixa') * curva(.9, [(0, 0), (.07, 1), (.35, .4), (.9, 0)]), .05, 1.6), (varre(branco(.05), 4200, 1) * cai(.05, .010), 0, .5), (c, 0, 1.8)]), -19
+def porta(): s = .62; return eco(soma(.95, [(varre(marrom(s), curva(s, [(0, 420), (.4, 760), (s, 500)]), 1.1) * np.interp(tempo(s), np.linspace(0, s, 60), R.uniform(.35, 1, 60)) * curva(s, [(0, 0), (.06, 1), (.5, .8), (s, 0)]), 0, 1.8), (cerdas(s, 900, 1300, 90), 0, .4), (modal(.16, [330, 610, 1040, 1720], [.030, .022, .014, .008], [1, .8, .5, .3]), .61, .8), (baque(140, 80, .1, .03), .61, .5)]), .5, .18), -17
+def vento(): s = 3.4; f = 520 + 260 * np.sin(2 * np.pi * .42 * tempo(s) - 1) + 130 * np.sin(2 * np.pi * 1.3 * tempo(s)); return soma(s, [(varre(branco(s), f, 4.5) * curva(s, [(0, 0), (1.1, 1), (2.2, .75), (s, 0)]), 0, 1.4), (varre(branco(s), f * 2.3, 7) * curva(s, [(0, 0), (1.4, 1), (s, 0)]), 0, .5), (varre(marrom(s), 200, .8, 'baixa') * curva(s, [(0, 0), (1.2, 1), (s, 0)]), 0, .4)]), -20
+
+
+def sombra():
+    s = 4.0; c = gm([('coro', 0, 3.2, n, 96) for n in ('D2', 'Eb2', 'A2')] + [('tremolo', .2, 3.0, n, 70) for n in ('D2', 'Ab2')], s, .9, .7) * curva(s, [(0, 0), (1.2, 1), (2.6, .9), (s, 0)]); suss = sum(varre(branco(s), fr, 8) * g for fr, g in ((900, 1), (1500, .7), (2700, .4))) * np.interp(tempo(s), np.linspace(0, s, 34), R.uniform(0, 1, 34) ** 1.6) * curva(s, [(0, 0), (.9, 1), (2.8, .8), (s, 0)])
+    return eco(soma(s, [(c, 0, 1.8), (suss[::-1], 0, .55), (np.tanh(seno(desliza(s, 52, 44)) * 1.8) * curva(s, [(0, 0), (1.0, 1), (s, 0)]), 0, .35)]), 1.8, .35, 2400), -15
+
+
+def fio(): s = 1.5; t = tempo(s); y = sum(seno(desliza(s, f, f * 2.0, .8)) * g for f, g in ((587.3, .5), (880, .4), (1174.7, .3))) * curva(s, [(0, 0), (.35, 1), (1.0, .7), (s, 0)]) * (0.75 + 0.25 * np.sin(2 * np.pi * 9 * t)); return eco(soma(s, [(y, 0, .6), (soma(s, [(modal(.3, [f, f * 2.01], [.08, .04], [1, .4]), k, .5) for k, f in zip(np.sort(R.uniform(.1, 1.2, 14)), R.choice([1760, 2093, 2349, 2794, 3520, 4186], 14))]), 0, .30), (varre(branco(s), desliza(s, 2500, 7000), 3) * curva(s, [(0, 0), (.6, 1), (s, 0)]), 0, .25)]), 1.1, .4), -20
+
+
+def junta():
+    """Porcelana que se junta: um estilhaço de trás para a frente, cada caco chegando mais perto do outro, até o encaixe."""
+    s = 1.75; q = np.zeros(int(s * TAXA) + 20000)
+    for _ in range(58): k = min(R.exponential(.42), s - .3); g = caco() * R.uniform(.25, 1) * np.exp(-k * .8); i = int(k * TAXA); q[i:i + len(g)] += g
+    q = eco(q[:int(s * TAXA)], .6, .35, 7000, False)[::-1]; fim = gm([('celesta', 0, 1.0, 'D6', 78), ('celesta', .05, 1.0, 'A6', 64), ('sino', .02, .8, 'D6', 34)], 1.1)
+    return soma(2.9, [(q, .05, 1.0), (sopro(1.7, 1500, 6500, 7500, 2.2, .96, 1.6), .05, .35), (modal(.14, [1480, 2620, 4100, 5900], [.022, .015, .010, .006], [1, .8, .6, .4]), 1.80, .9), (fim, 1.82, 1.7)]), -16
+
+
+def _forte(x): n = int(.05 * TAXA); return np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same')).max()
+
+
+def no_celular(x, folga=7.0):
+    """O alto-falante do celular não toca graves. Aos sons que só têm grave, soma os harmônicos deles: o ouvido completa o resto."""
+    alto = _forte(filtra(x, 'highpass', 350)); alvo = _forte(x) * 10 ** (-folga / 20)
+    if alto >= alvo: return x
+    g = filtra(x, 'lowpass', 280); g = g / (np.abs(g).max() + 1e-9); h = np.tanh(g * 5) + 0.6 * np.abs(np.tanh(g * 3)); h = filtra(filtra(h, 'highpass', 330), 'lowpass', 1500); return x + h * (alvo - alto) / max(_forte(h), 1e-9)
+
+
+def pronto(x, alvo):
+    """Tira o grave que não se ouve, nivela pelo trecho mais forte (50 ms) e segura os picos."""
+    x = no_celular(filtra(x, 'highpass', 34)); n = int(.05 * TAXA); e = np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same')); x = x * 10 ** ((alvo + 3.5) / 20) / max(e.max(), 1e-6); x = teto(x, .94); vivos = np.nonzero(np.abs(x) > 10 ** (-62 / 20))[0]; x = x[:min(vivos[-1] + int(.02 * TAXA), len(x))] if len(vivos) else x; f = min(int(.012 * TAXA), len(x) // 3); x[-f:] *= np.linspace(1, 0, f); return x
+
+
+NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'pronto', 'no_celular', '_forte', '_svf')]
+
+if __name__ == '__main__':
+    total = 0
+    for n in sys.argv[1:] or NOMES:
+        R = np.random.default_rng(sum(map(ord, n)) * 7919); x, alvo = globals()[n](); x = pronto(x, alvo); t = grava('sfx/' + n, x, 2.0); total += t; print('%-12s %.2f s %5.1f KB pico %.2f' % (n, len(x) / TAXA, t / 1024, np.abs(x).max()), flush=True)
+    print('%d efeitos, %.2f MB' % (len(sys.argv[1:] or NOMES), total / 1048576))
