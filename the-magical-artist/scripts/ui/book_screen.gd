@@ -1,6 +1,6 @@
 class_name BookScreen
 extends Control
-## O livro aberto (Q): escolhe a página, vê o que ela faz, chama ou guarda em um atalho. O mundo quase para enquanto ele está aberto.
+## O livro aberto (Q): páginas para chamar ou guardar em um atalho, os rostos de quem está preso e o diário. O mundo quase para enquanto ele está aberto.
 
 const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]
 const FOLHA := Vector2(520, 560)
@@ -11,7 +11,7 @@ var _esq := Control.new()
 var _dir := Control.new()
 var _cartas: Array[PageCard] = []
 var _i := 0
-var _aba := 0                                  # 0 páginas, 1 diário
+var _aba := 0                                  # 0 páginas, 1 rostos, 2 diário
 var _areas: Array = []                         # [retângulo, ação]
 var _tw: Tween
 
@@ -22,7 +22,7 @@ func _init() -> void:
 	var s := ColorRect.new(); s.color = Color(0.25, 0.13, 0.07, 0.55); s.position = Vector2(FOLHA.x + 6, 14); s.size = Vector2(9, FOLHA.y - 28); s.mouse_filter = Control.MOUSE_FILTER_IGNORE; _livro.add_child(s); _livro.add_child(_esq); _livro.add_child(_dir); _dir.position.x = FOLHA.x + 24; _esq.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dir.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func abre() -> void:
-	if aberto or Game.cena or Game.dados.paginas.is_empty() and Game.dados.salvos.is_empty(): return
+	if aberto or Game.cena or Game.dados.paginas.is_empty() and Game.dados.rostos.is_empty(): return
 	aberto = true; Game.menu = true; Game.muda_tempo(0.08); visible = true; _aba = 0; Sound.toca("livro"); var j := Game.jogador.corpo; j.alvo_livro = 1.0; j.livro.alvo_luz = 0.8
 	_i = maxi(ORDEM.find(Game.dados.atalhos[0]) if not Game.dados.atalhos.is_empty() else 0, 0); _monta(); var e := minf(1.0, minf((size.x - margem.x - margem.z - 40) / (_livro.size.x + 90), (size.y - margem.y - margem.w) / (FOLHA.y + 40))); _livro.position = Vector2((size.x - _livro.size.x) / 2, (size.y - FOLHA.y) / 2 - 6); modulate.a = 0.0; _livro.scale = Vector2(e * 0.35, e); if _tw: _tw.kill()
 	_tw = _tween().set_parallel(); _tw.tween_property(self, "modulate:a", 1.0, 0.14); _tw.tween_property(_livro, "scale", Vector2.ONE * e, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -50,10 +50,13 @@ func _botao(pai: Control, s: String, r: Rect2, cor: Color, acao: Callable) -> vo
 
 func _monta() -> void:
 	_limpa(_esq); _limpa(_dir); _cartas.clear(); _areas.clear(); var esc := UiKit.TINTA
-	for k in 2: var r := Rect2(52 + k * 190, 34, 176, 54); var on := _aba == k; if on: _esq.add_child(UiKit.figura(UiKit.tx("placa_b.png"), r, UiKit.VERMELHO))
-	for k in 2: var r := Rect2(52 + k * 190, 34, 176, 54); var l := _txt(_esq, ["Páginas", "Diário"][k], r.position + Vector2(0, 4), 30, UiKit.PAPEL if _aba == k else UiKit.CINZA, "titulo"); l.size = Vector2(164, 44); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _areas.append([_esq, r, _muda_aba.bind(k)])
-	if _aba == 0: _paginas(esc)
-	else: _diario(esc)
+	for k in 3:
+		var r := Rect2(48 + k * 146, 32, 142, 58); if _aba == k: _esq.add_child(UiKit.figura(UiKit.tx("placa_b.png"), r, UiKit.VERMELHO))
+		var l := _txt(_esq, ["Páginas", "Rostos", "Diário"][k], r.position + Vector2(0, 6), 30, UiKit.PAPEL if _aba == k else UiKit.CINZA, "titulo"); l.size = Vector2(134, 44); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _areas.append([_esq, r, _muda_aba.bind(k)])
+	match _aba:
+		0: _paginas(esc)
+		1: _rostos(esc)
+		2: _diario(esc)
 
 func _muda_aba(k: int) -> void: if k != _aba: _aba = k; Sound.toca("vira", -6.0); _monta()
 
@@ -81,18 +84,27 @@ func _imagens(p: String, longo := false) -> String:
 	if f.imagens <= 0: return "A imagem de um chefe vem de uma vez, quando ele é vencido." if longo else ""
 	var n := int(Game.dados.imagens.get(p, 0)); return ("%s: %d de %d imagens.\nVença mais para completar o desenho." % [f.nome, n, f.imagens]) if longo else "%d/%d" % [n, f.imagens]
 
+## Quem a Sombra levou: silhueta, silhueta com a cor da roupa (já tem voz) ou a pessoa inteira.
+func _rostos(esc: Color) -> void:
+	var l := Cast.presos(); var livres := l.filter(func(k: String) -> bool: return Cast.estado(k) >= 2).size(); _txt(_dir, "%d de %d rostos voltaram" % [livres, l.size()], Vector2(36, 42), 30, Color("8c2f22"), "titulo", 430, true)
+	for k in l.size():
+		var q: String = l[k]; var e := Cast.estado(q); var pai := _esq if k < 6 else _dir; var i := k % 6; var r := Rect2((60 if pai == _esq else 42) + (i % 3) * 140, 112 + (i / 3) * 206, 126, 142); pai.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color.WHITE if e == 2 else Color(0.60, 0.58, 0.62) if e == 1 else Color(0.44, 0.43, 0.50)))
+		if e == 2: pai.add_child(UiKit.figura(UiKit.tx("respingo.png"), Rect2(r.position + Vector2(-2, -6), Vector2(130, 130)), Color(Cast.cor(q), 0.55)))
+		var t := Cast.retrato(q)
+		if t: var f := UiKit.figura(t, Rect2(r.position + Vector2(-3, 6), Vector2(132, 132))); f.material = UiKit.retrato_mat(e); pai.add_child(f)
+		else: _txt(pai, "?", r.position + Vector2(0, 26), 72, Color(UiKit.PAPEL, 0.30), "titulo", 126, true)
+		_txt(pai, Cast.nome(q), r.position + Vector2(-6, 144), 25, esc if e == 2 else UiKit.CINZA, "titulo", 138, true)
+
 func _diario(esc: Color) -> void:
-	_txt(_esq, "Quem voltou a ter cor", Vector2(62, 104), 27, Color("8c2f22"), "titulo"); var l := ["menina", "mapeiro", "guardiao", "menino"]
-	for k in 4:
-		var ok: bool = l[k] in Game.dados.salvos; var x := 58 + k * 104; _esq.add_child(UiKit.figura(UiKit.tx("botao.png"), Rect2(x, 146, 98, 98), Color("cfe3ff") if ok else Color(0.72, 0.68, 0.62, 0.6)))
-		if ok: _esq.add_child(UiKit.figura(Cast.retrato(l[k]), Rect2(x, 142, 98, 98)))
-		_txt(_esq, Cast.nome(l[k]) if ok else "...", Vector2(x - 8, 244), 21, esc if ok else UiKit.CINZA, "interface", 114, true)
-	_txt(_esq, "Artefatos", Vector2(62, 290), 27, Color("8c2f22"), "titulo")
+	_txt(_esq, "Artefatos", Vector2(62, 108), 30, Color("8c2f22"), "titulo")
 	for k in 5:
-		var ok: bool = k < Game.dados.artefatos.size(); _esq.add_child(UiKit.figura(UiKit.icone("gota"), Rect2(66 + k * 78, 328, 56, 56), [Color("2060ff"), UiKit.VERMELHO, UiKit.OURO, Color("2f9e6a"), Color("8a4be0")][k] if ok else Color(0.55, 0.52, 0.48, 0.45)))
-	_txt(_esq, "Azul Primeiro" if not Game.dados.artefatos.is_empty() else "Cinco cores, em cinco mundos.", Vector2(62, 392), 23, esc, "historia"); _txt(_dir, "Vestígios e lembranças", Vector2(40, 40), 32, Color("8c2f22"), "titulo", 430, true); var y := 100.0; var todos: Array = Game.dados.vestigios.map(Game.missoes.texto_do_vestigio) + Game.dados.memorias
-	if todos.is_empty(): _txt(_dir, "Nada escrito ainda. Olhe em volta: as folhas dela ficaram pelo caminho.", Vector2(56, 220), 25, UiKit.CINZA, "historia", 390, true)
-	for v: String in todos: var t := _txt(_dir, Cast.texto(v), Vector2(56, y), 22, esc, "historia", 392); y += UiKit.fonte("historia").get_multiline_string_size(t.text, HORIZONTAL_ALIGNMENT_LEFT, 392, 22).y + 18
+		var ok: bool = k < Game.dados.artefatos.size(); _esq.add_child(UiKit.figura(UiKit.icone("gota"), Rect2(66 + k * 78, 152, 56, 56), [Color("2060ff"), UiKit.VERMELHO, UiKit.OURO, Color("2f9e6a"), Color("8a4be0")][k] if ok else Color(0.55, 0.52, 0.48, 0.45)))
+	_txt(_esq, "Azul Primeiro" if not Game.dados.artefatos.is_empty() else "Cinco cores, em cinco mundos.", Vector2(62, 214), 24, esc, "historia"); _lista(_esq, "Vestígios", Vector2(62, 268), Game.dados.vestigios.map(Game.missoes.texto_do_vestigio), "As folhas dela ficaram pelo caminho. Olhe em volta.", esc); _lista(_dir, "Lembranças", Vector2(46, 40), Game.dados.memorias, "Cada imagem capturada guarda uma lembrança.", esc)
+
+func _lista(pai: Control, titulo: String, p: Vector2, l: Array, vazio: String, esc: Color) -> void:
+	_txt(pai, titulo, p, 30, Color("8c2f22"), "titulo"); var y := p.y + 50
+	if l.is_empty(): _txt(pai, vazio, Vector2(p.x, y), 24, UiKit.CINZA, "historia", 396)
+	for v: String in l: var t := _txt(pai, Cast.texto(v), Vector2(p.x, y), 24, esc, "historia", 396); y += UiKit.fonte("historia").get_multiline_string_size(t.text, HORIZONTAL_ALIGNMENT_LEFT, 396, 24).y + 20
 
 func _escolhe(k: int) -> void:
 	if k == _i and Game.tem(escolhida()) and Game.toque: return
@@ -123,6 +135,10 @@ func _input(e: InputEvent) -> void:
 	elif e is InputEventMouseButton:
 		if e.pressed and e.button_index == MOUSE_BUTTON_LEFT and e.device != InputEvent.DEVICE_ID_EMULATION: _toca(e.position)
 	elif e.is_action_pressed("livro") or e.is_action_pressed("pausa"): fecha()
+	elif e.is_action_pressed("esquivar"): _muda_aba((_aba + 1) % 3)
+	elif _aba != 0:
+		if e.is_action_pressed("direita"): _muda_aba(mini(_aba + 1, 2))
+		elif e.is_action_pressed("esquerda"): _muda_aba(_aba - 1)
 	elif e.is_action_pressed("direita"): _escolhe((_i + 1) % ORDEM.size())
 	elif e.is_action_pressed("esquerda"): _escolhe((_i + ORDEM.size() - 1) % ORDEM.size())
 	elif e.is_action_pressed("frente") or e.is_action_pressed("fundo"): _escolhe((_i + 3) % ORDEM.size())

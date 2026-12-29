@@ -1,5 +1,5 @@
 extends StoryScene
-## O despertar do Defensor: o golem ergue os braços sobre o menino apagado e o Sakray fica na frente, como os pais ficaram.
+## O despertar do Defensor: o golem ergue os braços sobre a sombra do menino e o Sakray fica na frente, como os pais ficaram.
 
 func _cena(p: Dictionary) -> void:
 	var g := m.chefe_e as GolemBoss; var v: Villager = m.gente[p.quem]; g.espera_cena = true; Game.combate.limpa_orbes(); Sound.musica("", 0.6); Game.invocacoes.limpa(); hud.jogo.visible = false; await hud.pincel.cobre(0.5)

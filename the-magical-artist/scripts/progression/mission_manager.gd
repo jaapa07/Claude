@@ -7,7 +7,7 @@ signal passo(missao: String, n: int, tipo: String)
 signal missao_feita(id: String)
 signal acabou
 
-const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "memoria", "vestigio", "cena", "retrato"]
+const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "vestigio", "cena"]
 const JOGO := ["ir", "luta", "chefe", "dica", "livre"]
 const ARENA_FOLGA := 0.6
 var roteiro := {}
@@ -47,7 +47,8 @@ func simula(n: int) -> Dictionary:
 		d.feitas.append(lista()[i].id)
 		for p: Dictionary in lista()[i].passos:
 			match p.tipo:
-				"pintar_pessoa": d.salvos.append(p.quem)
+				"pintar_pessoa": d.rostos[p.quem] = maxi(int(d.rostos.get(p.quem, 0)), 1)
+				"rostos": for q: Dictionary in p.pessoas: d.rostos[q.quem] = 2
 				"papiro": d.arma = p.get("arma", d.arma)
 				"pagina": d.paginas.append(p.nome)
 				"chefe":
@@ -78,7 +79,7 @@ func prepara(n: int) -> void:
 		for p: Array in roteiro.get("portoes", []): _poe_portao(p[0], p[1])
 		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
-	for k: String in gente: if k in Game.dados.salvos: (gente[k] as Villager).ja_pintado()
+	for k: String in gente: (gente[k] as Villager).poe_estado(Game.rosto(k))
 	for k: String in folhas.keys(): if k in Game.dados.vestigios: (folhas[k] as Node).queue_free(); folhas.erase(k)
 	frente = -100.0; _poe_cor(-100.0); Game.jogador.aura = 3.2; _muro = INF
 	for i in n:
@@ -103,7 +104,7 @@ func roda(n: int) -> void:
 			Game.dados.passo = i; var p: Dictionary = mi.passos[i]; passo.emit(mi.id, i, p.tipo); await _passo(p)
 		if mi.id not in Game.dados.feitas: Game.dados.feitas.append(mi.id)
 		missao_feita.emit(mi.id); n += 1
-	acabou.emit()
+	Game.hud.acaba_pressa(); acabou.emit()
 
 func cena_unica(nome: String, p: Dictionary) -> void:
 	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); await c.roda(self, p); _vivas.erase(c)
@@ -133,7 +134,7 @@ func _passo(p: Dictionary) -> void:
 		"pagina": Game.ganha_pagina(p.nome); if p.get("mostra", true): await _em_quadro(Game.hud.conquista.pagina.bind(p.nome))
 		"ganha": _ganha(p)
 		"salvar": if SaveManager.salva(Game.dados): Game.hud.salvou()
-		"captura", "memoria", "vestigio": await cena_unica({"captura": "capture", "memoria": "memory", "vestigio": "vestige"}[p.tipo], p)
+		"captura", "rostos", "memoria", "vestigio": await cena_unica({"captura": "capture", "rostos": "faces", "memoria": "memory", "vestigio": "vestige"}[p.tipo], p)
 		"cena": await cena_unica(p.nome, p)
 		"livre", "fim": pass
 		_: push_error("passo desconhecido: " + str(p.tipo))
@@ -148,12 +149,13 @@ func sai_cena(seg := 1.0) -> void:
 	_em_cena = false; Game.hud.cala()
 	for v: Villager in gente.values(): v.fala(false)
 	Game.cam.volta(seg); await espera(minf(seg, 0.35)); if Game.jogador.estado == PlayerController.CENA: Game.jogador.sai_da_cena()
+	Game.hud.acaba_pressa()
 
 func diz(quem: String, texto: String, cara := "") -> void:
 	for k: String in gente: (gente[k] as Villager).fala(k == quem)
 	var j := Game.jogador
 	if quem == "heroi": j.corpo.rosto({"grito": "grito", "fechado": "fechado"}.get(cara, "normal"))
-	if gente.has(quem) and not (gente[quem] as Villager).apagado and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
+	if gente.has(quem) and (gente[quem] as Villager).estado > 0 and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
 	await Game.hud.fala(quem, texto, cara)
 	if gente.has(quem): (gente[quem] as Villager).fala(false)
 
@@ -200,19 +202,17 @@ func _poe_gente(p: Dictionary) -> Villager:
 	var v := Villager.new(p.quem); Game.combate.get_parent().add_child(v); var x: float = p.x; v.poe(Vector3(x, mundo.altura(x), p.get("z", -0.9)), p.get("lado", -1.0)); gente[p.quem] = v
 	if p.get("giz", false):                                                               # o desenho que ela fazia no chão
 		var g := StoryScene.quadro(UiKit.painel("giz"), Vector2(1.7, 1.7), 0.96); mundo.add_child(g); g.position = Vector3(x - 0.95, mundo.altura(x) + 0.035, float(p.z) + 0.85); g.rotation = Vector3(-PI / 2, 0.22, 0)
-	if p.quem in Game.dados.salvos: v.ja_pintado()
-	return v
+	v.poe_estado(Game.rosto(p.quem)); return v
 
 func _poe_folha(f: Dictionary) -> void:
 	var n := LooseSheet.new(); mundo.add_child(n); n.position = Vector3(f.x, mundo.altura(f.x) + float(f.alto), f.z); folhas[f.id] = n
 
+## A sombra de alguém ganha voz e um pouco de cor. O rosto e o nome continuam presos.
 func _pintar_pessoa(p: Dictionary) -> void:
 	var v: Villager = gente[p.quem]; var j := Game.jogador; var l := signf(j.global_position.x - v.global_position.x); if l == 0.0: l = -1.0
 	if p.has("lado_dele"): l = p.lado_dele
 	var lugar := v.global_position + Vector3(l * 1.55, 0, 0.75); lugar.y = Game.nivel.altura(lugar.x); Game.hud.cala(); conversa(v.centro() + Vector3(0, 0.15, 0), lugar + Vector3(0, 0.95, 0), 1.3, 3.5, 0.25, l * 0.7); await j.vai_para(lugar, 2.4); j.vira(v.global_position); await espera(0.25)
-	rito.sozinho = Game.auto; await rito.pinta(p.get("livro", "olho"), func(u: float) -> void: v.cor_de(u * 0.82), func(i: int) -> Vector3: return v.global_position + Vector3([0.1, -0.12, 0.08, -0.05, 0.0][i % 5], v.alto * [0.85, 0.6, 0.45, 0.25, 0.7][i % 5], 0.12)); rito.guarda(); Sound.toca("completo"); Game.combate.fx.clarao(v.centro() + Vector3(0, 0, 0.4), v.alto * 1.9, 0.5, 0.9, 1.2); Game.combate.fx.respingo(v.centro(), Vector3.UP, 4.4, 24, InkFx.AZUL, 0.10, 0.9); j.corpo.base("loco", 0.3); v.lado = l; await v.pinta(0.7)
-	if p.quem not in Game.dados.salvos: Game.dados.salvos.append(p.quem)
-	Game.mudou.emit()
+	rito.sozinho = Game.auto; await rito.pinta(p.get("livro", "olho"), func(u: float) -> void: v.cor_de(u * 0.86), func(i: int) -> Vector3: return v.global_position + Vector3([0.1, -0.12, 0.08, -0.05, 0.0][i % 5], v.alto * [0.85, 0.6, 0.45, 0.25, 0.7][i % 5], 0.12)); rito.guarda(); Sound.toca("completo"); Game.combate.fx.clarao(v.centro() + Vector3(0, 0, 0.4), v.alto * 1.9, 0.5, 0.9, 1.2); Game.combate.fx.respingo(v.centro(), Vector3.UP, 4.4, 24, InkFx.AZUL, 0.10, 0.9); j.corpo.base("loco", 0.3); v.lado = l; await v.volta_voz(0.7); Game.poe_rosto(p.quem, 1)
 
 # ---------------------------------------------------------------- papiros e portões
 func _papiro(p: Dictionary) -> void:

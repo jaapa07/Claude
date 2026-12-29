@@ -7,7 +7,7 @@ signal aviso(texto: String)
 
 const NOVO := {
 	"parte": 1, "missao": 0, "passo": 0, "vida_max": 100.0, "tinta_max": 100.0,
-	"paginas": [], "imagens": {}, "artefatos": [], "salvos": [], "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false,
+	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false,
 	"tempo": 0.0, "quedas": 0,
 }
 const OPCOES := "user://opcoes.json"
@@ -94,6 +94,10 @@ func larga() -> void:
 	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
 func tem(pagina: String) -> bool: return pagina in dados.paginas
+
+## Quanto de uma pessoa já voltou: 0 só a sombra, 1 a voz, 2 o rosto e o nome.
+func rosto(papel: String) -> int: return int(dados.rostos.get(papel, 0))
+func poe_rosto(papel: String, n: int) -> void: if n > rosto(papel): dados.rostos[papel] = n; mudou.emit()
 
 func ganha_pagina(nome: String) -> void:
 	if tem(nome): return

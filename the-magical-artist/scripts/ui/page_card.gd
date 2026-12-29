@@ -35,7 +35,7 @@ func _draw() -> void:
 	var falta := inv.descanso.fracao(pagina); var ativa := inv.ativa(pagina); var sem := not inv.livre_de_custo and Game.jogador != null and not Game.jogador.tinta.tem(fi.custo)
 	if ativa == null and falta > 0.0:
 		var y := h * falta; var pts := PackedVector2Array([Vector2.ZERO, Vector2(w, 0)])
-		for i in range(8, -1, -1): pts.append(Vector2(w * i / 8.0, clampf(y + 3.0 * e * sin(i * 1.9 + _t * 2.2), 0.0, h)))
+		for i in range(8, -1, -1): pts.append(Vector2(w * i / 8.0, clampf(y + 3.0 * e * sin(i * 1.9 + _t * 2.2), 1.5, h)))
 		draw_colored_polygon(pts, Color(UiKit.TINTA, 0.76)); var s := str(ceili(inv.descanso.falta(pagina))); var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e)); draw_string_outline(f, Vector2((w - m.x) / 2, h * 0.50), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), int(8 * e), Color(UiKit.TINTA, 0.9)); draw_string(f, Vector2((w - m.x) / 2, h * 0.50), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), UiKit.PAPEL)
 	elif sem and ativa == null: draw_rect(r, Color(UiKit.TINTA, 0.42))
 	if ativa:

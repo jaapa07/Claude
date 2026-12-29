@@ -1,9 +1,17 @@
 {
 	"heroi": {"nome": "Sakray", "titulo": "O desenhista", "cor": "2f6fe4", "retrato": "heroi", "voz": 1.0},
 	"tinta": {"nome": "Tinta", "titulo": "A voz do livro", "cor": "1e8fe0", "retrato": "tinta", "voz": 1.35},
-	"menina": {"nome": "Solveig", "titulo": "A menina que desenha no chão", "cor": "d2453a", "retrato": "menina", "modelo": "menina", "antigo": "lia", "voz": 1.6},
-	"mapeiro": {"nome": "Leif", "titulo": "Vendedor de papiros e mapas", "cor": "3a63b8", "retrato": "mapeiro", "modelo": "mapeiro", "antigo": "cema", "voz": 1.15},
-	"guardiao": {"nome": "Sten", "titulo": "Guardião da ruína", "cor": "8a6a2f", "retrato": "guardiao", "modelo": "guardiao", "antigo": "bento", "voz": 0.72},
-	"menino": {"nome": "Aidan", "titulo": "O menino da onça de madeira", "cor": "1f8f8a", "retrato": "menino", "modelo": "menino", "antigo": "tome", "voz": 1.45},
-	"sombra": {"nome": "???", "titulo": "", "cor": "8f1420", "retrato": "sombra", "voz": 0.5}
+	"sombra": {"nome": "???", "titulo": "", "cor": "8f1420", "retrato": "sombra", "voz": 0.5},
+	"menina": {"nome": "Solveig", "titulo": "A menina que desenha no chão", "cor": "d2453a", "retrato": "menina", "modelo": "menina", "voz": 1.6, "preso": true},
+	"mapeiro": {"nome": "Leif", "titulo": "Vendedor de papiros e mapas", "cor": "3a63b8", "retrato": "mapeiro", "modelo": "mapeiro", "voz": 1.15, "preso": true},
+	"guardiao": {"nome": "Sten", "titulo": "Guardião da ruína", "cor": "8a6a2f", "retrato": "guardiao", "modelo": "guardiao", "voz": 0.72, "preso": true},
+	"menino": {"nome": "Aidan", "titulo": "O menino da onça de madeira", "cor": "1f8f8a", "retrato": "menino", "modelo": "menino", "voz": 1.45, "preso": true},
+	"sigrid": {"nome": "Sigrid", "titulo": "A espada mascarada", "cor": "7a5cd6", "retrato": "sigrid", "voz": 1.2, "preso": true, "mundo": 2},
+	"dylan": {"nome": "Dylan", "titulo": "O garoto que ouve o mar", "cor": "3f9ad0", "retrato": "dylan", "voz": 1.3, "preso": true, "mundo": 2},
+	"freya": {"nome": "Freya", "titulo": "A raposa do leque", "cor": "d9732f", "retrato": "freya", "voz": 1.3, "preso": true, "mundo": 3},
+	"bjorn": {"nome": "Bjorn", "titulo": "O monge das manoplas", "cor": "a8702c", "retrato": "bjorn", "voz": 0.7, "preso": true, "mundo": 3},
+	"morgana": {"nome": "Morgana", "titulo": "A bruxa do orbe", "cor": "7b3fb0", "retrato": "morgana", "voz": 1.1, "preso": true, "mundo": 4},
+	"gunnar": {"nome": "Gunnar", "titulo": "O garoto lobo", "cor": "6a7486", "retrato": "gunnar", "voz": 1.1, "preso": true, "mundo": 4},
+	"astrid": {"nome": "Astrid", "titulo": "A feiticeira dos chifres", "cor": "2f9e8a", "retrato": "astrid", "voz": 1.15, "preso": true, "mundo": 5},
+	"brigid": {"nome": "Brigid", "titulo": "A garota do canhão de tinta", "cor": "cf4a6a", "retrato": "brigid", "voz": 1.4, "preso": true, "mundo": 5}
 }

@@ -8,6 +8,7 @@ var _faixas := {}
 var _musica: Array[AudioStreamPlayer] = []
 var _m := 0
 var tocando := ""
+var mudo := false                              # uma cena está sendo pulada
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -21,6 +22,7 @@ func _som(nome: String) -> AudioStream:
 	return _faixas[nome]
 
 func toca(nome: String, db := 0.0, tom := 1.0) -> void:
+	if mudo: return
 	var s := _som("sfx/" + nome)
 	if s == null: return
 	var p := _vozes[_i]; _i = (_i + 1) % _vozes.size(); p.stream = s; p.volume_db = db; p.pitch_scale = tom; p.play()

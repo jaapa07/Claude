@@ -14,7 +14,14 @@ def grava(nome, im):
 
 def busto(nome, arq, caixa):
     """Recorta a cabeça e os ombros e deixa a base se desfazer em pincelada."""
-    im = Image.open(arq).convert('RGBA'); im = im.crop(caixa); im = im.resize((T, round(T * im.height / im.width)), Image.LANCZOS); grava(nome, desfaz(im))
+    im = descasca(Image.open(arq).convert('RGBA')); im = im.crop(caixa); im = im.resize((T, round(T * im.height / im.width)), Image.LANCZOS); grava(nome, desfaz(im))
+
+def descasca(im, voltas=5):
+    """Tira a beirada branca de adesivo: come só os pixels claros que encostam no vazio, até chegar ao traço escuro."""
+    a = np.asarray(im).astype(float); al = a[..., 3] / 255; lum = a[..., :3].max(2) / 255
+    for _ in range(voltas): fora = al < .5; beira = nd.binary_dilation(fora) & ~fora & (lum > .42); al = np.where(beira, 0, al)
+    al = np.where(nd.binary_dilation(al < .5) & (lum > .42), 0, al); firme = nd.binary_erosion(al > .9, iterations=2); i = nd.distance_transform_edt(~firme, return_distances=False, return_indices=True)
+    perto = (al > 0) & ~firme & (lum > .30); cor = np.where(perto[..., None], a[..., :3][i[0], i[1]], a[..., :3]); return Image.fromarray(np.dstack([cor, nd.gaussian_filter(al, .55) * 255]).round().clip(0, 255).astype(np.uint8), 'RGBA')
 
 def desfaz(im):
     a = np.asarray(im).astype(float); h, w = a.shape[:2]; X, Y = np.meshgrid(np.arange(w), np.arange(h)); n = ruido(h, w, h * .5, 7, 3) * .6 + ruido(h, w, h * .4, 22, 4) * .4

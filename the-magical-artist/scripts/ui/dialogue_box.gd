@@ -24,7 +24,7 @@ var margem := Vector4(20, 14, 20, 14)
 func _init() -> void:
 	UiKit.cheio(self); visible = false; _caixa.size = TAM; _caixa.pivot_offset = TAM * Vector2(0.5, 1.0); _caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_caixa)
 	_caixa.add_child(UiKit.figura(UiKit.tx("placa.png"), Rect2(-34, 10, TAM.x + 90, TAM.y + 26), Color(UiKit.TINTA, 0.55))); _caixa.add_child(UiKit.figura(UiKit.tx("papel_fala.webp"), Rect2(Vector2.ZERO, TAM)))
-	_rosto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; _rosto.size = Vector2(300, 300); _rosto.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rosto.pivot_offset = Vector2(150, 300); _caixa.add_child(_rosto)
+	_rosto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; _rosto.size = Vector2(300, 300); _rosto.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rosto.pivot_offset = Vector2(150, 300); _rosto.material = UiKit.retrato_mat(); _caixa.add_child(_rosto)
 	_placa.texture = UiKit.tx("placa_b.png"); _placa.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; _placa.mouse_filter = Control.MOUSE_FILTER_IGNORE; _placa.rotation = deg_to_rad(-1.6); _caixa.add_child(_placa)
 	_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo"); _placa.add_child(_nome); _texto = UiKit.rotulo("", 32, UiKit.TINTA, "historia"); _texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _texto.add_theme_constant_override("line_spacing", 3); _texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; _caixa.add_child(_texto)
 	_gota = UiKit.figura(UiKit.icone("gota"), Rect2(TAM.x - 70, TAM.y - 62, 36, 36), UiKit.AZUL); _caixa.add_child(_gota)
@@ -33,13 +33,24 @@ func aberta() -> bool: return _aberta
 
 ## Mostra uma fala e espera o jogador avançar.
 func fala(quem: String, texto: String, cara := "") -> void:
-	var novo := quem != _quem or not _aberta; _quem = quem; _monta(quem, cara); _texto.text = Cast.texto(texto); _texto.visible_characters = 0; _n = 0.0; _pausa = 0.0; _escreve = true; _tom = Cast.ficha(quem).get("voz", 1.0)
-	if not _aberta: _abre()
-	elif novo: _troca_rosto()
-	await avancou
+	var novo := quem != _quem or not _aberta; _quem = quem; _monta(quem, cara); _tom = Cast.ficha(quem).get("voz", 1.0)
+	for s in _folhas(Cast.texto(texto)):
+		_texto.text = s; _texto.visible_characters = 0; _n = 0.0; _pausa = 0.0; _escreve = true
+		if not _aberta: _abre()
+		elif novo: _troca_rosto()
+		novo = false; await avancou
+
+## Uma fala que passa de três linhas vira duas folhas, cortadas em fim de frase.
+func _folhas(s: String) -> PackedStringArray:
+	var f := UiKit.fonte("historia"); var l := PackedStringArray(); var atual := ""; var frases := s.replace("? ", "?|").replace("! ", "!|").replace(". ", ".|").split("|")
+	for q in frases:
+		var junto := (atual + " " + q).strip_edges(); var linhas := roundi(f.get_multiline_string_size(junto, HORIZONTAL_ALIGNMENT_LEFT, _texto.size.x, 32).y / f.get_height(32))
+		if atual != "" and linhas > 3: l.append(atual); atual = q
+		else: atual = junto
+	l.append(atual); return l
 
 func _monta(quem: String, cara: String) -> void:
-	var esq := quem == "heroi"; var t := Cast.retrato(quem, cara); _rosto.texture = t; _rosto.position = Vector2(-26 if esq else TAM.x - 268, TAM.y - 304); _rosto.flip_h = false; _nome.text = Cast.nome(quem); var w := maxf(UiKit.fonte("titulo").get_string_size(_nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 92, 190); _placa.size = Vector2(w, 62); _placa.modulate = Color.WHITE; _placa.self_modulate = Cast.cor(quem); _placa.position = Vector2(262 if esq else 40, -31); _nome.position = Vector2(30, 4)
+	var esq := quem == "heroi"; var t := Cast.retrato(quem, cara); _rosto.texture = t; _rosto.position = Vector2(-26 if esq else TAM.x - 268, TAM.y - 304); (_rosto.material as ShaderMaterial).set_shader_parameter("estado", float(Cast.estado(quem))); _nome.text = Cast.nome(quem); var w := maxf(UiKit.fonte("titulo").get_string_size(_nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 92, 190); _placa.size = Vector2(w, 62); _placa.modulate = Color.WHITE; _placa.self_modulate = Cast.cor(quem); _placa.position = Vector2(262 if esq else 40, -31); _nome.position = Vector2(30, 4)
 	_texto.position = Vector2(282 if esq else 56, 30); _texto.size = Vector2(TAM.x - 282 - 66, TAM.y - 52); _gota.position.x = TAM.x - 74 if esq else TAM.x - 322
 
 func _abre() -> void:

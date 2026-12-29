@@ -22,6 +22,9 @@ static func _acha(a: String) -> Resource:
 
 static func shader(nome: String) -> ShaderMaterial: var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/%s.gdshader" % nome); return m
 
+## Material dos retratos: quem está preso aparece como sombra (parâmetro "estado").
+static func retrato_mat(estado := 2.0) -> ShaderMaterial: var m := shader("ui_rosto"); m.set_shader_parameter("ordem", tx("transicao.png")); m.set_shader_parameter("estado", estado); return m
+
 ## Texto solto. `beira` desenha tinta em volta das letras, para ler sobre qualquer fundo.
 static func rotulo(texto: String, tam := 26, cor := PAPEL, fonte_ := "interface", beira := 0) -> Label:
 	var l := Label.new(); l.text = texto; l.add_theme_font_override("font", fonte(fonte_)); l.add_theme_font_size_override("font_size", tam); l.add_theme_color_override("font_color", cor); l.mouse_filter = Control.MOUSE_FILTER_IGNORE

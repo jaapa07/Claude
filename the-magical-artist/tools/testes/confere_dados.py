@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Confere os dados da história sem abrir o jogo: python3 tools/testes/confere_dados.py
+
+1. Nenhum nome de personagem escrito em script nem em missão (os nomes moram só em data/elenco.json).
+2. Ninguém é chamado pelo nome antes de o rosto voltar.
+3. Todo papel, página, pintura, retrato, cena, monstro, som e música citados existem.
+4. Nenhuma fala passa de três linhas da caixa de diálogo.
+"""
+import glob, json, os, re, sys
+
+RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+os.chdir(RAIZ)
+ruins, avisos = [], []
+elenco = json.load(open('data/elenco.json'))
+presos = [k for k, v in elenco.items() if v.get('preso')]
+nomes = {v['nome']: k for k, v in elenco.items() if v['nome'] != '???'}
+scripts = {p: open(p).read() for p in glob.glob('scripts/**/*.gd', recursive=True)}
+missoes = {p: open(p).read() for p in glob.glob('data/missoes/*.json')}
+
+# 1. nomes soltos
+for p, s in {**scripts, **missoes}.items():
+    for nome, papel in nomes.items():
+        if papel in ('heroi', 'tinta'):      # o herói e a Tinta podem ser citados em comentário; em texto de tela, só por {papel}
+            alvo = s if p.endswith('.json') else '\n'.join(re.findall(r'"[^"\n]*"', s))
+            if papel == 'tinta': continue    # tinta também é a tinta da pena
+        else: alvo = s
+        if re.search(r'(?<![\w/])%s(?!\w)' % re.escape(nome), alvo): ruins.append('nome escrito fora do elenco: %s em %s' % (nome, p))
+
+# 2 e 3. percorre as missões na ordem
+def textos(x):
+    """Todas as falas de um pedaço de missão: (quem, texto)."""
+    if isinstance(x, dict):
+        if isinstance(x.get('texto'), str): yield x.get('quem', ''), x['texto']
+        for k, v in x.items():
+            if k != 'texto': yield from textos(v)
+    elif isinstance(x, list):
+        if len(x) in (2, 3) and all(isinstance(q, str) for q in x) and x[0] in elenco: yield x[0], x[1]
+        else:
+            for v in x: yield from textos(v)
+    elif isinstance(x, str) and ' ' in x: yield '', x
+
+def existe(rel, oque):
+    if not os.path.exists(rel): ruins.append('%s não existe: %s' % (oque, rel))
+
+try:
+    from PIL import ImageFont
+    fonte = ImageFont.truetype(glob.glob('assets/fonts/*istoria*.ttf')[0] if glob.glob('assets/fonts/*istoria*.ttf') else sorted(glob.glob('assets/fonts/*.ttf'))[0], 32)
+except Exception: fonte = None
+
+for p, s in missoes.items():
+    r = json.loads(s); livres = set(); vistos = set()
+    def confere(pedaco, onde):
+        for quem, t in textos(pedaco):
+            for papel in re.findall(r'\{(\w+)\}', t):
+                if papel not in elenco: ruins.append('%s: papel desconhecido {%s}' % (onde, papel))
+                elif papel in presos and papel not in livres: ruins.append('%s: {%s} é chamado pelo nome antes de o rosto voltar: %s' % (onde, papel, t[:60]))
+            if quem and quem not in elenco: ruins.append('%s: quem é "%s"?' % (onde, quem))
+    confere(r.get('prologo', []), 'prólogo'); confere(r.get('quedas', []), 'quedas')
+    for q in r.get('prologo', []): existe('assets/story/%s.webp' % q['pintura'], 'pintura')
+    for g in r.get('gente', []):
+        if g['quem'] not in elenco: ruins.append('gente: "%s" não está no elenco' % g['quem'])
+    for m in r['missoes']:
+        for i, q in enumerate(m['passos']):
+            onde = '%s %d (%s)' % (m['id'], i, q['tipo'])
+            if q['tipo'] == 'pintar_pessoa': vistos.add(q['quem'])
+            if q['tipo'] == 'rostos':
+                confere(q.get('antes', []), onde)
+                for g in q['pessoas']:
+                    if g['quem'] not in vistos: avisos.append('%s: o rosto de "%s" volta antes da voz' % (onde, g['quem']))
+                    livres.add(g['quem']); confere(g['falas'], onde)
+                confere(q.get('depois', []), onde)
+            else: confere(q, onde)
+            for a, pasta in (('desenho', 'assets/parchment/%s.png'), ('nome_pagina', 'data/summons/%s.tres')):
+                if a in q: existe(pasta % q[a], a)
+            if q['tipo'] == 'pagina': existe('data/summons/%s.tres' % q['nome'], 'página')
+            if q['tipo'] == 'cena': existe('scripts/story/%s.gd' % q['nome'], 'cena')
+            if q['tipo'] == 'chefe': existe('data/enemies/%s.tres' % q['quem'], 'chefe')
+            for onda in q.get('ondas', []):
+                for e in onda: existe('data/enemies/%s.tres' % e[0], 'monstro')
+            for lista in ('paineis', 'fim', 'lembranca'):
+                for v in (q.get(lista) or []) + [x for c in q.get('cenas', []) for x in c.get(lista, [])]:
+                    if isinstance(v, dict) and 'pintura' in v: existe('assets/story/%s.webp' % v['pintura'], 'pintura')
+            if fonte and q['tipo'] == 'fala':
+                larg = 1040 - 282 - 66; linhas, atual = 1, ''
+                for w in re.sub(r'\{(\w+)\}', lambda k: elenco.get(k[1], {}).get('nome', k[1]), q['texto']).split():
+                    junto = (atual + ' ' + w).strip()
+                    if fonte.getlength(junto) > larg: linhas += 1; atual = w
+                    else: atual = junto
+                if linhas > 3: avisos.append('%s: fala de %d linhas vira duas folhas' % (onde, linhas))
+            if q['tipo'] == 'musica' and q['nome'] and os.path.isdir('audio/musica'): existe('audio/musica/%s.ogg' % q['nome'], 'música')
+    faltam = [g['quem'] for g in r.get('gente', []) if g['quem'] not in livres]
+    if faltam: ruins.append('%s: terminam sem rosto: %s' % (p, ', '.join(faltam)))
+
+for k in elenco:
+    if k != 'sombra' and not os.path.exists('assets/ui/retratos/%s.webp' % elenco[k].get('retrato', k)): avisos.append('retrato ainda não existe: ' + k)
+
+# sons citados no código
+sons = set()
+for p, s in scripts.items(): sons |= set(re.findall(r'Sound\.toca\("(\w+)"', s)) | {x for q in re.findall(r'Sound\.toca\(([^)]*\bif\b[^)]*)\)', s) for x in re.findall(r'"(\w+)"', q)}
+musicas = {x for s in scripts.values() for x in re.findall(r'Sound\.musica\("(\w+)"', s)}
+if os.path.isdir('audio/sfx'):
+    for n in sorted(sons): existe('audio/sfx/%s.ogg' % n, 'som')
+    for f in glob.glob('audio/sfx/*.ogg'):
+        n = os.path.basename(f)[:-4]
+        if n not in sons and not any('"%s"' % n in s for s in scripts.values()): avisos.append('som sem uso: ' + n)
+    for n in sorted(musicas): existe('audio/musica/%s.ogg' % n, 'música')
+else: avisos.append('ainda não há áudio; o código pede: %s | músicas: %s' % (' '.join(sorted(sons)), ' '.join(sorted(musicas))))
+
+for a in avisos: print('aviso  ', a)
+for a in ruins: print('DEFEITO', a)
+print('dados conferidos: %d defeito(s), %d aviso(s)' % (len(ruins), len(avisos)))
+sys.exit(1 if ruins else 0)
