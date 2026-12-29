@@ -50,3 +50,19 @@ vento={
 "type": "float",
 "value": 1.0
 }
+nevoa={
+"type": "vec4",
+"value": Vector4(0.86, 0.56, 0.62, 0.55)
+}
+nevoa_alc={
+"type": "vec4",
+"value": Vector4(-7, -34, 0, 2.5)
+}
+penumbra={
+"type": "float",
+"value": 0.0
+}
+sombra_cor={
+"type": "vec4",
+"value": Vector4(0.52, 0.46, 0.74, 1)
+}

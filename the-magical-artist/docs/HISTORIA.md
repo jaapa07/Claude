@@ -1,43 +1,71 @@
 # The Magical Artist: história
 
-Registro do que o autor definiu. As partes marcadas com *(proposta)* são sugestões de construção, abertas a mudança.
+O que está em **O que o autor definiu** é a base e não muda sem ele pedir. O restante é a construção em cima dessa base, aberta a mudança.
 
-## Premissa
-- **Sakray** é o escolhido da tinta. O monstro supremo matou a mãe e o pai dele.
-- No início ele está sozinho e precisa lidar com essa dor. Companheiros podem aparecer mais adiante.
-- Ele carrega os papiros, as penas e o livro. O poder começa fraco e cresce ao longo da jornada.
-- Para destruir o mal deste mundo, ele segue os vestígios, encontra os artefatos e junta poder suficiente.
+## O que o autor definiu
+- **Sakray** é o escolhido da tinta. Um monstro matou a mãe e o pai dele. No início ele está sozinho e precisa lidar com essa dor.
+- Ele carrega os papiros, as penas e o livro. O poder começa fraco, contra monstros fracos, e evolui. A defesa evolui até o guardião gigante no estilo Susanoo (o **Defensor**).
+- Para ter poder de destruir o mal deste mundo ele segue vestígios e junta **artefatos**.
+- O mal do mundo raciocina como uma pessoa, na linha de um vampiro, e controla vários mundos. Sakray vence todos até chegar nele.
+- **No começo ele é só uma sombra.** Sakray não sabe quem é; descobre aos poucos, com os artefatos e as fases.
+- Ao vencer monstros e chefes, Sakray pega a **imagem** deles e passa a controlá-los pela tinta (venceu um tigre gigante, consegue desenhar um tigre).
+- Ele destrói os monstros da Sombra e **salva as pessoas**.
+- A história valoriza a **amizade**: aliados, monstros aliados, montarias. As amizades nascem no caminho.
+- A **Tinta fala com ele** e explica que a caminhada será longa.
+- A história precisa ser muito boa e **reveladora conforme ele avança**.
 
-## Temas
-- **A dor e a superação:** ele perdeu os pais e aprende a transformar essa dor em força.
-- **A amizade:** pelo caminho ele conquista companheiros, forma um time e ganha monstros aliados e montarias.
-- **A Tinta fala com ele.** No começo, sozinho, é a voz da Tinta que explica que a caminhada será longa e o guia. No jogo, ela escreve letras luminosas no ar a partir do livro. *(a forma visual é proposta)*
-- As amizades surgem durante a jornada, não no início.
-- A **Onça de Tinta** é a primeira amiga dele: começa como invocação e, mais adiante, vira montaria. *(proposta)*
+## O segredo do mundo
+Este mundo foi pintado com tinta viva. Alguém está apagando a pintura.
 
-## O vilão: o Apagador
-- Tem o raciocínio de uma pessoa: elegante, calmo e calculista, na linha de um vampiro.
-- Controla vários mundos, cada um governado por um servo poderoso.
-- Sakray precisa vencer todos os mundos até chegar nele.
+- Quem é **apagado** não morre: fica preso no papel, em branco, parado no mesmo gesto. Sakray consegue pintar a pessoa de volta.
+- Quem é **morto** não volta. *"Quem é apagado espera. Quem morre, vai."*
+- Os monstros são rascunhos que a Sombra arranca do papel. Alguns nasceram dela; outros eram guardiões que ela esvaziou.
+- A Sombra se alimenta de cor. Quanto mais cor toma, mais parece gente.
 
-## Estrutura
-1. Cada **portão** é um papiro gigante. Sakray refaz a pintura com a pena e a passagem se abre.
-2. Cada **mundo** está sob o controle de um servo do Apagador. Vencer o servo desfaz esse domínio e a cor volta. *(proposta)*
-3. Cada mundo guarda **vestígios** dos pais de Sakray e um **artefato**. *(proposta)*
+## A captura conta a história
+Quando Sakray captura a imagem de um chefe, ele vê a **lembrança** de quem aquilo era antes. Cada página nova do livro é um poder e também uma pista.
 
-## Evolução do poder
-| Etapa | Ataque | Defesa |
+- **Chefes** dão a página de uma vez. **Monstros comuns** completam o desenho aos poucos.
+- A versão desenhada é menor, custa tinta e dura pouco, como toda invocação.
+- Monstro sem alma vira desenho. Fera dominada é **libertada** e vira amiga.
+
+## O que se descobre, e quando
+| Artefato | O que se revela da Sombra | O que Sakray descobre |
 |---|---|---|
-| Início | Riscos de tinta da pena | Traço de proteção, pequeno e breve |
-| Primeiras páginas | Lança de Tinta e Onça de Tinta, guiadas pela mente | Costelas do guardião *(proposta)* |
-| Fim da Parte 1 | Espada de Tinta | O **Defensor** desperta: o guardião gigante, no estilo Susanoo |
-| Partes seguintes | Lobo, Dragão, Fênix | Defensor com armadura completa *(proposta)* |
+| 1. Azul Primeiro (Parte 1) | **a voz**: educada, sem pressa | as pessoas podem voltar; os pais, não |
+| 2. | **a mão**: a letra dela está nas margens do livro da mãe | os servos dela já foram artistas que desistiram da própria dor |
+| 3. | **o nome**: o Apagador | ele foi o Primeiro Artista, mestre dos pais de Sakray |
+| 4. | **o passado**: tentou pintar de volta alguém que perdeu e só conseguiu uma folha em branco | a voz da Tinta já foi a tinta dele |
+| 5. | **o rosto** | por que os pais morreram: a mãe conseguiu o que ele nunca conseguiu |
+| Final | **o motivo**: ele deixou Sakray crescer porque precisa das cores que Sakray está juntando | a escolha: usar as cores para trazer os pais ou devolver as cores ao mundo |
 
-## Parte 1
-1. **Prólogo:** a noite em que o Apagador matou os pais de Sakray. Ele fala, escolhe as palavras e vai embora sem pressa.
-2. **Vila dos Ilustradores:** a vila reconhece em Sakray o escolhido e entrega a ele o livro e a pena.
-3. **Portão da Onça:** a primeira pintura. Os monstros ainda são fracos: Manchas Vivas.
-4. **Rio de tinta:** o primeiro vestígio dos pais.
-5. **Portão da Espada:** os Olhos da Tinta e, na ruína, o Golem de Tinta.
-6. **O despertar:** encurralado, Sakray deixa a dor sair e o Defensor nasce.
-7. **Primeiro artefato** e a visita do Apagador, que fala com ele de igual para igual. Continua na Parte 2.
+O Apagador é o espelho de Sakray. Os dois perderam quem amavam. Um decidiu apagar a dor; o outro aprende a carregar.
+
+## Parte 1: A Vila em Branco
+**Prólogo**, em painéis pintados:
+1. "Dizem que este mundo foi pintado. Cada telhado, cada ipê, cada estrela."
+2. Os pais pintam lanternas. A mãe ensina: "Desenho bom é o que protege alguém."
+3. Na noite em que ele fez dez anos, uma **sombra** parou na porta. Por onde ela olhava, a cor sumia.
+4. Os pais ficaram na porta para ele ter tempo de correr. Ele correu.
+5. Sobrou o livro dela. E, dentro do livro, uma voz.
+
+**No jogo**, sete anos depois:
+1. **A volta.** A vila é papel e lápis; só em volta de Sakray existe cor. A Tinta: "Faz sete anos que você não volta." "Não tem ninguém para me esperar." "Tem, sim. Olhe de perto."
+2. **Lia.** Uma menina apagada no meio de um desenho no chão. Ele a pinta de volta. Para ela passou um segundo. Ela viu a sombra: "Ela estava chorando."
+3. **A praça.** Ele pinta a primeira arma no papiro, a **Lança de Tinta**, e a cor inunda a vila.
+4. **Dona Cema.** Manchas Vivas cercam a vendedora de tintas apagada. Ele vence, salva, e ela enche a pena dele de tinta.
+5. **A casa azul.** Na porta dos pais há só duas marcas na parede. Ele pinta uma vez, duas, e nada acontece. "Quem é apagado espera, Sakray. Quem morre, vai."
+6. **A fera da floresta.** Uma **Onça de Tinta gigante**, dominada pela Sombra. Ele vence e captura a imagem. A lembrança: foi a mãe dele quem pintou a onça, para cuidar do filho. Ela é a primeira amiga.
+7. **O Portão da Onça.** O papiro em branco esperava essa imagem. Ele pinta, o portão abre.
+8. **O rio de tinta.** Primeiro vestígio, uma folha da mãe: "O mestre não veio hoje. Deixou um bilhete: cor é só um jeito bonito de mentir."
+9. **Seu Bento.** O velho guarda da ruína, apagado na frente do Portão da Espada. Ele ensina que as armas do livro são muitas, e o livro mostra o **Portal das Luzes**.
+10. **O Golem.** Atrás de Sakray está Tomé, um menino apagado. O golem ergue os braços. Sakray não corre: fica na frente, como os pais ficaram. O **Defensor** desperta. "O último traço deles ficou em você."
+11. **A imagem do Golem.** A lembrança: as crianças da vila o fizeram de barro e tinta para vigiar a noite.
+12. **O Azul Primeiro**, o primeiro artefato.
+13. **A voz.** A parede da ruína escurece: uma sombra enorme, dois olhos vermelhos. "Você tem a mão dela." "Quem é você?" "Traga as outras cores e eu conto." Pela primeira vez, a Tinta não responde quando Sakray pergunta. Continua na Parte 2.
+
+## Moradores
+- **Lia**, 7 anos: desenha no chão, repara em tudo, faz a pergunta que os adultos evitam.
+- **Dona Cema**: vende tinta, fala muito para não chorar.
+- **Seu Bento**: guardava a ruína; conheceu os pais de Sakray quando eram aprendizes.
+- **Tomé**: menino calado, abraçado a uma onça de madeira.

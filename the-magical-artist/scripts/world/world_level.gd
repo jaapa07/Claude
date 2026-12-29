@@ -1,0 +1,288 @@
+class_name WorldLevel
+extends Node3D
+## Monta uma fase a partir de data/fases/<nome>.json: chão, peças, folhagem, rio, colisores, fundo pintado e luzes.
+
+const RAMPAS := ["8e2f6b", "e0568f", "ffc3d9", "a85a1e", "f2b02c", "ffef9e", "2b5a5c", "5f9a55", "b4d272", "23485a", "3f7d62", "93c47a", "3a2f66", "7a63a8", "d0aedb",
+	"8a86b8", "e6dcef", "ffffff", "05060f", "12267a", "3d8cff", "7a4a32", "c98f45", "f5d98f", "123a46", "2f6f5c", "86b86a", "3f6a2e", "86ab42", "dfe486"]
+const BLOCO := 16.0
+
+var dados := {}
+var limites := Vector2.ZERO
+var marcos := {}
+var pecas := {}                       # nome -> [nós]
+var sol: DirectionalLight3D
+var zona := -1
+var _perfil := PackedVector2Array()
+var _buracos: Array = []
+var _mat_folhas: ShaderMaterial
+var _mat_fundo: ShaderMaterial
+var _mat_petalas: ShaderMaterial
+var _fundo: MeshInstance3D
+var _castelo: MeshInstance3D
+var _bruma: Array[MeshInstance3D] = []
+var _ar := {}
+var _passa := 1.0
+var tem_fundo := true
+
+static func shader(nome: String) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://assets/shaders/%s.gdshader" % nome)
+	return m
+
+func monta(nome: String) -> void:
+	dados = JSON.parse_string(FileAccess.get_file_as_string("res://data/fases/%s.json" % nome))
+	limites = Vector2(dados.limites[0], dados.limites[1])
+	for p in dados.perfil: _perfil.append(Vector2(p[0], p[1]))
+	_buracos = dados.buracos
+	for k in dados.marcos: marcos[k] = Vector3(dados.marcos[k][0], dados.marcos[k][1], dados.marcos[k][2])
+	_luz()
+	_chao(nome)
+	_pecas()
+	_folhas()
+	_colisores()
+	_agua()
+	_longe()
+
+func altura(x: float) -> float:
+	for i in range(1, _perfil.size()):
+		if x <= _perfil[i].x:
+			var a := _perfil[i - 1]; var b := _perfil[i]
+			return b.y if b.x - a.x < 0.001 else lerpf(a.y, b.y, clampf((x - a.x) / (b.x - a.x), 0, 1))
+	return _perfil[-1].y
+
+func buraco_em(x: float) -> Array:
+	for b in _buracos:
+		if x > b[0] and x < b[1]: return b
+	return []
+
+func _luz() -> void:
+	sol = DirectionalLight3D.new()
+	sol.rotation_degrees = Vector3(-47, 36, 0)
+	sol.shadow_enabled = true
+	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sol.directional_shadow_max_distance = 44.0
+	sol.shadow_bias = 0.06
+	sol.shadow_normal_bias = 1.2
+	add_child(sol)
+
+func _chao(nome: String) -> void:
+	var m := shader("chao")
+	m.set_shader_parameter("camadas", load("res://assets/environments/camadas.png"))
+	for i in int(dados.chao):
+		var n: Node = load("%schao_%s_%02d.glb" % [WorldKit.PASTA, nome, i]).instantiate()
+		var mi: MeshInstance3D = n.find_children("*", "MeshInstance3D", true, false)[0]
+		var novo := MeshInstance3D.new()
+		novo.mesh = mi.mesh
+		novo.material_override = m
+		novo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(novo)
+		n.free()
+
+func _pecas() -> void:
+	var halos: Array = []
+	for p in dados.pecas:
+		if not WorldKit.existe(p[0]): continue
+		var mi := WorldKit.peca(p[0])
+		add_child(mi)
+		mi.position = Vector3(p[1], p[2], p[3])
+		mi.rotation_degrees.y = p[4]
+		mi.scale = Vector3.ONE * p[5]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if p[3] > -13.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if not pecas.has(p[0]): pecas[p[0]] = []
+		pecas[p[0]].append(mi)
+		for l in WorldKit.luzes(p[0]):
+			halos.append([mi.transform * Vector3(l[0], l[1], l[2]), float(l[3]) * p[5]])
+	_halos(halos)
+
+func _halos(lista: Array) -> void:
+	if lista.is_empty(): return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = QuadMesh.new()
+	mm.instance_count = lista.size()
+	for i in lista.size():
+		mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * lista[i][1] * 2.0), lista[i][0]))
+	var no := MultiMeshInstance3D.new()
+	no.multimesh = mm
+	no.material_override = shader("halos")
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(no)
+
+func _folhas() -> void:
+	_mat_folhas = shader("folhas")
+	_mat_folhas.set_shader_parameter("folhas", load("res://assets/environments/folhas.png"))
+	var r := PackedColorArray()
+	for h in RAMPAS: r.append(Color(h))
+	_mat_folhas.set_shader_parameter("rampas", r)
+	_mat_folhas.set_shader_parameter("sol_dir", sol.global_basis.z)
+	var quad := QuadMesh.new()
+	var f: Array = dados.folhas
+	var i := 0
+	while i < f.size():
+		var bloco := floorf(f[i][0] / 100.0 / BLOCO)
+		var j := i
+		while j < f.size() and floorf(f[j][0] / 100.0 / BLOCO) == bloco: j += 1
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = quad
+		mm.instance_count = j - i
+		for k in range(i, j):
+			var v: Array = f[k]
+			var ficha := int(v[7]) / 100
+			var b: Basis
+			if v[6] < -90 * 100: b = Basis(Vector3.UP, v[5] / 100.0) * Basis(Vector3.RIGHT, -PI / 2)
+			else: b = Basis(Vector3.UP, v[6] / 100.0) * Basis(Vector3.BACK, v[5] / 100.0)
+			b = b * Basis.from_scale(Vector3(v[3] / 100.0, v[4] / 100.0, 1.0))
+			var o := Vector3(v[0], v[1], v[2]) / 100.0
+			if ficha > 3 and ficha != 10: o += b.y * 0.48                        # capim e moitas nascem do chão
+			mm.set_instance_transform(k - i, Transform3D(b, o))
+			mm.set_instance_color(k - i, Color(v[10] / 200.0 + 0.5, v[11] / 200.0 + 0.5, v[12] / 200.0 + 0.5, v[13] / 100.0))
+			mm.set_instance_custom_data(k - i, Color(ficha / 16.0, v[8] / 1000.0, v[9] / 100.0, v[14] / 100.0))
+		var no := MultiMeshInstance3D.new()
+		no.multimesh = mm
+		no.material_override = _mat_folhas
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(no)
+		i = j
+
+func _colisores() -> void:
+	var c := StaticBody3D.new()
+	c.collision_layer = 1
+	add_child(c)
+	for i in range(1, _perfil.size()):
+		var a := _perfil[i - 1]; var b := _perfil[i]
+		if b.x - a.x < 0.001: continue
+		var trechos: Array = [[a.x, b.x]]
+		for bu in _buracos:
+			var novo: Array = []
+			for t in trechos:
+				if bu[0] > t[0] and bu[0] < t[1] or bu[1] > t[0] and bu[1] < t[1] or (t[0] >= bu[0] and t[1] <= bu[1]):
+					if t[0] < bu[0]: novo.append([t[0], bu[0]])
+					if t[1] > bu[1]: novo.append([bu[1], t[1]])
+				else: novo.append(t)
+			trechos = novo
+		for t in trechos:
+			var ya := lerpf(a.y, b.y, (t[0] - a.x) / (b.x - a.x)); var yb := lerpf(a.y, b.y, (t[1] - a.x) / (b.x - a.x))
+			var s := ConvexPolygonShape3D.new()
+			var pts := PackedVector3Array()
+			for z in [-7.0, 7.0]:
+				for q in [Vector2(t[0], ya), Vector2(t[1], yb), Vector2(t[0], minf(ya, yb) - 6.0), Vector2(t[1], minf(ya, yb) - 6.0)]: pts.append(Vector3(q.x, q.y, z))
+			s.points = pts
+			var cs := CollisionShape3D.new()
+			cs.shape = s
+			c.add_child(cs)
+	for k in dados.colisores:
+		var cs := CollisionShape3D.new()
+		var s := BoxShape3D.new()
+		s.size = Vector3(k[3], k[4], k[5])
+		cs.shape = s
+		cs.position = Vector3(k[0], k[1], k[2])
+		c.add_child(cs)
+
+func _agua() -> void:
+	for b in _buracos:
+		if b[3] != "rio": continue
+		var p := PlaneMesh.new()
+		p.size = Vector2(b[1] - b[0] + 5.0, 60)
+		p.subdivide_width = 12; p.subdivide_depth = 40
+		var mi := MeshInstance3D.new()
+		mi.mesh = p
+		mi.position = Vector3((b[0] + b[1]) / 2.0, altura(b[0]) - 1.15, -16)
+		var m := shader("rio")
+		m.set_shader_parameter("margens", Vector2(b[0] + 0.25, b[1] - 0.25))
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+
+func _longe() -> void:
+	if dados.zonas.is_empty(): return
+	_fundo = MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(2, 2)
+	_fundo.mesh = q
+	_fundo.extra_cull_margin = 10000.0
+	_fundo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mat_fundo = shader("fundo")
+	_mat_fundo.render_priority = -100
+	_fundo.material_override = _mat_fundo
+	add_child(_fundo)
+	for i in 3:
+		var b := MeshInstance3D.new()
+		var qb := QuadMesh.new()
+		qb.size = Vector2(130, [7.0, 11.0, 15.0][i])
+		b.mesh = qb
+		var m := shader("bruma")
+		m.set_shader_parameter("semente", i * 0.37)
+		m.set_shader_parameter("forca", [0.42, 0.55, 0.70][i])
+		b.material_override = m
+		b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(b)
+		_bruma.append(b)
+	if marcos.has("castelo"):                                                # o destino, sempre à vista na bruma
+		_castelo = WorldKit.peca("castelo")
+		_castelo.scale = Vector3.ONE * 0.42
+		_castelo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_castelo)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	var qp := QuadMesh.new()
+	qp.size = Vector2(0.15, 0.15)
+	mm.mesh = qp
+	mm.instance_count = 130
+	var g := RandomNumberGenerator.new(); g.seed = 5
+	for i in mm.instance_count:
+		mm.set_instance_transform(i, Transform3D.IDENTITY)
+		mm.set_instance_custom_data(i, Color(g.randf(), g.randf(), g.randf(), g.randf()))
+	var no := MultiMeshInstance3D.new()
+	no.multimesh = mm
+	no.extra_cull_margin = 10000.0
+	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mat_petalas = shader("petalas")
+	no.material_override = _mat_petalas
+	add_child(no)
+
+func zona_em(x: float) -> int:
+	for i in dados.zonas.size():
+		if x < dados.zonas[i].x[1]: return i
+	return dados.zonas.size() - 1
+
+static func _pintura(nome: String) -> Texture2D:
+	var c := "res://assets/environments/fundos/%s.webp" % nome
+	return load(c if ResourceLoader.exists(c) else "res://assets/environments/fundos/bg_vila.webp")
+
+## Chamado a cada quadro pela câmera: troca o fundo, a cor do ar e acompanha o olhar.
+func acompanha(cam: Camera3D, foco: Vector3, dt: float) -> void:
+	if _fundo == null: return
+	var z := zona_em(foco.x)
+	if z != zona:
+		var nova: Dictionary = dados.zonas[z]
+		if zona < 0:
+			_mat_fundo.set_shader_parameter("a", _pintura(nova.fundo)); _mat_fundo.set_shader_parameter("b", _pintura(nova.fundo)); _passa = 1.0; _aplica_ar(nova, 1.0)
+		elif dados.zonas[zona].fundo != nova.fundo:
+			_mat_fundo.set_shader_parameter("a", _pintura(dados.zonas[zona].fundo)); _mat_fundo.set_shader_parameter("b", _pintura(nova.fundo)); _passa = 0.0
+		zona = z
+	_passa = minf(_passa + dt / 2.6, 1.0)
+	_mat_fundo.set_shader_parameter("passa", _passa)
+	_mat_fundo.set_shader_parameter("desliza", Vector2(foco.x, altura(foco.x)))
+	_aplica_ar(dados.zonas[z], 1.0 - exp(-dt * 1.4))
+	var b := cam.global_basis; var dist := cam.far * 0.93; var alt := tan(deg_to_rad(cam.fov) * 0.5) * dist * 1.25
+	_fundo.global_transform = Transform3D(Basis(b.x * alt * 2.4, b.y * alt, b.z), cam.global_position - b.z * dist)
+	for i in 3: _bruma[i].global_position = Vector3(foco.x, altura(foco.x) + [1.4, 3.2, 5.0][i], [-12.4, -20.0, -31.0][i])
+	if _castelo:
+		_castelo.visible = foco.x < 140.0
+		_castelo.global_position = Vector3(foco.x + 6.0 + (marcos.castelo.x - foco.x) * 0.135, altura(foco.x) + 6.2, -60.0)
+	_mat_petalas.set_shader_parameter("centro", foco + Vector3(0, 3.4, -2.0))
+
+func _aplica_ar(z: Dictionary, k: float) -> void:
+	var alvo := {n = Vector4(z.nevoa[0], z.nevoa[1], z.nevoa[2], z.nevoa[3]), s = Vector4(z.sombra[0], z.sombra[1], z.sombra[2], 1), c = Color(z.sol[0], z.sol[1], z.sol[2])}
+	if _ar.is_empty(): _ar = alvo
+	_ar.n = _ar.n.lerp(alvo.n, k); _ar.s = _ar.s.lerp(alvo.s, k); _ar.c = _ar.c.lerp(alvo.c, k)
+	var n := Color(_ar.n.x, _ar.n.y, _ar.n.z).srgb_to_linear(); var s := Color(_ar.s.x, _ar.s.y, _ar.s.z).srgb_to_linear()
+	RenderingServer.global_shader_parameter_set("nevoa", Vector4(n.r, n.g, n.b, _ar.n.w))
+	RenderingServer.global_shader_parameter_set("sombra_cor", Vector4(s.r, s.g, s.b, 1))
+	RenderingServer.global_shader_parameter_set("nevoa_alc", Vector4(-8.5, -36.0, 0.0, 0.01))
+	sol.light_color = _ar.c
+	_mat_folhas.set_shader_parameter("sol_cor", Vector3(_ar.c.r, _ar.c.g, _ar.c.b))

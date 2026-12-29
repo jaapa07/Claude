@@ -21,7 +21,7 @@ var _lancou := false
 var _fechou := false
 
 func comeca(h: HeroBody, dir: Vector3, busca := Callable()) -> void:
-	corpo = h; frente = dir.normalized(); alvos = busca; global_position = h.global_position
+	corpo = h; frente = dir.normalized(); alvos = busca; global_position = h.global_position; t = 0.0
 	h.livro.tamanho = 1.5; h.alvo_livro = 1.0; h.livro_solto = _lugar_livro(); h.livro.folheia("lanca", 7, 1.0); h.livro.alvo_luz = 1.3; h.livro.alto = 2.0; h.gesto("despertar", 0.12, 1.25); h.mix.alvo_corpo = 1.0
 	_coluna = MeshInstance3D.new(); _coluna.mesh = BookBody.cone(0.5, 1.5, 9.0); _coluna.material_override = BookBody._mat("res://assets/shaders/facho.gdshader"); _coluna.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_coluna); _coluna.position = Vector3(0, 0.02, -0.75); _coluna.material_override.set_shader_parameter("riscos", 7.0); _coluna.material_override.set_shader_parameter("comprido", 0.35)
 
