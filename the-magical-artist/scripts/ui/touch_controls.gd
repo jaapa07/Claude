@@ -1,0 +1,102 @@
+class_name TouchControls
+extends Control
+## Comandos na tela: o polegar esquerdo cria o direcional onde tocar; os botões ficam em leque no polegar direito.
+
+const RAIO := 96.0
+var margem := Vector4(20, 14, 20, 14)
+var cartas: Array[PageCard] = []               # as páginas do canto também são botões
+var _dedos := {}                               # dedo -> {tipo, ...}
+var _bot := {}                                 # ação -> {c, r, icone, forca}
+var _base := Vector2.ZERO
+var _ponta := Vector2.ZERO
+var _anda := 0.0
+var destaque := ""                             # botão que a dica está ensinando
+var _t := 0.0
+signal pediu_livro
+signal pediu_pausa
+
+func _init() -> void: UiKit.cheio(self)
+
+func arruma() -> void:
+	var b := Vector2(size.x - margem.z, size.y - margem.w); var d := Vector2(size.x - margem.z, margem.y)
+	_bot = {"atacar": {"c": b + Vector2(-100, -106), "r": 80.0, "icone": "espada"}, "pular": {"c": b + Vector2(-266, -78), "r": 61.0, "icone": "pulo"}, "esquivar": {"c": b + Vector2(-236, -218), "r": 57.0, "icone": "esquiva"}, "defender": {"c": b + Vector2(-86, -270), "r": 60.0, "icone": "escudo"}, "especial": {"c": b + Vector2(-398, -112), "r": 58.0, "icone": "sol"}, "pausa": {"c": d + Vector2(-40, 40), "r": 38.0, "icone": "pausa"}, "livro": {"c": d + Vector2(-40, 130), "r": 42.0, "icone": "livro"}}
+	for a: String in _bot: _bot[a]["p"] = 0.0
+	_base = Vector2(margem.x + 150, size.y - margem.w - 150); _ponta = _base
+
+func _ativo() -> bool: return Game.toque and is_visible_in_tree() and not Game.cena and not Game.menu and not get_tree().paused
+
+func solta() -> void:
+	for k: int in _dedos: _larga(_dedos[k])
+	_dedos.clear(); Game.toque_dir = Vector2.ZERO
+
+func _larga(d: Dictionary) -> void:
+	if d.tipo == "botao" and d.acao not in ["livro", "pausa"]: Input.action_release(d.acao)
+	elif d.tipo == "pagina": Input.action_release("pagina_%d" % (d.i + 1))
+	elif d.tipo == "dir": Game.toque_dir = Vector2.ZERO; _ponta = _base
+
+func _input(e: InputEvent) -> void:
+	if not _ativo(): return
+	if e is InputEventScreenTouch:
+		if e.pressed:
+			if _comeca(e.index, e.position): get_viewport().set_input_as_handled()
+		elif _dedos.has(e.index): _larga(_dedos[e.index]); _dedos.erase(e.index); get_viewport().set_input_as_handled()
+	elif e is InputEventScreenDrag and _dedos.has(e.index): _move(_dedos[e.index], e.position); get_viewport().set_input_as_handled()
+	elif e is InputEventMouse and e.device == InputEvent.DEVICE_ID_EMULATION: get_viewport().set_input_as_handled()
+
+func _comeca(i: int, p: Vector2) -> bool:
+	for k in cartas.size():
+		if cartas[k].visible and cartas[k].get_global_rect().grow(6).has_point(p): _dedos[i] = {"tipo": "pagina", "i": k}; Input.action_press("pagina_%d" % (k + 1)); return true
+	var melhor := ""; var nota := 1e9
+	for a: String in _bot:
+		if a == "especial" and not _especial(): continue
+		var d := (p - (_bot[a].c as Vector2)).length() / float(_bot[a].r)
+		if d < 1.35 and d < nota: nota = d; melhor = a
+	if melhor != "":
+		_bot[melhor].p = 1.0; _dedos[i] = {"tipo": "botao", "acao": melhor}
+		if melhor == "livro": pediu_livro.emit()
+		elif melhor == "pausa": pediu_pausa.emit()
+		else: Input.action_press(melhor)
+		return true
+	if p.x < size.x * 0.48 and p.y > size.y * 0.22:
+		for k: int in _dedos: if _dedos[k].tipo == "dir": return false
+		_base = Vector2(clampf(p.x, margem.x + 70, size.x), clampf(p.y, 120, size.y - margem.w - 60)); _ponta = p; _dedos[i] = {"tipo": "dir"}; _move(_dedos[i], p); return true
+	return false
+
+func _move(d: Dictionary, p: Vector2) -> void:
+	if d.tipo != "dir": return
+	var v := p - _base
+	if v.length() > RAIO * 1.25: _base = p - v.normalized() * RAIO * 1.25; v = p - _base                      # o centro segue o polegar
+	_ponta = _base + v.limit_length(RAIO); v = (v / RAIO).limit_length(1.0); if absf(v.y) < 0.34: v.y = 0.0
+	if v.length() < 0.20: v = Vector2.ZERO
+	elif absf(v.x) > 0.24: v.x = signf(v.x) * maxf(absf(v.x), 0.72)
+	Game.toque_dir = v.limit_length(1.0)
+
+func _especial() -> bool: return Game.dados.especial and Game.jogador != null and Game.jogador.brilho >= 100.0
+
+func _process(dt: float) -> void:
+	visible = Game.toque
+	if not _dedos.is_empty() and not _ativo(): solta()
+	modulate.a = move_toward(modulate.a, 1.0 if _ativo() else 0.0, minf(dt / maxf(Engine.time_scale, 0.05), 0.05) * 6.0)
+	if modulate.a <= 0.0 or not visible: return
+	_t += dt; var mexe := false
+	for k: int in _dedos: if _dedos[k].tipo == "dir": mexe = true
+	_anda = move_toward(_anda, 1.0 if mexe else 0.0, dt * 7.0)
+	if not mexe and _anda <= 0.0: _base = Vector2(margem.x + 150, size.y - margem.w - 150); _ponta = _base
+	for a: String in _bot:
+		var segura := false
+		for k: int in _dedos: if _dedos[k].tipo == "botao" and _dedos[k].acao == a: segura = true
+		_bot[a].p = 1.0 if segura else move_toward(float(_bot[a].p), 0.0, dt * 6.0)
+	queue_redraw()
+
+func _draw() -> void:
+	var enso := UiKit.tx("enso_fino.png"); var bola := UiKit.tx("botao.png"); var al := 0.34 + 0.46 * _anda; var r := RAIO * 1.28
+	draw_circle(_base, RAIO, Color(UiKit.TINTA, 0.16 + 0.10 * _anda)); draw_texture_rect(enso, Rect2(_base - Vector2.ONE * r, Vector2.ONE * r * 2), false, Color(0.96, 0.93, 0.85, al)); draw_texture_rect(bola, Rect2(_ponta - Vector2.ONE * 46, Vector2.ONE * 92), false, Color(0.96, 0.93, 0.85, al + 0.10)); draw_texture_rect(bola, Rect2(_ponta - Vector2.ONE * 38, Vector2.ONE * 76), false, Color(UiKit.NOITE, al + 0.10))
+	for a: String in _bot:
+		var b: Dictionary = _bot[a]; var c: Vector2 = b.c; var rr: float = float(b.r) * (1.0 - 0.08 * float(b.p)); var cor := UiKit.NOITE; var alfa := 0.62
+		if a == "especial":
+			if not _especial(): continue
+			cor = Color("c98a1c"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
+		elif a == "atacar": cor = Color("16308c"); alfa = 0.78
+		elif a in ["pausa", "livro"]: alfa = 0.72
+		if a == destaque: draw_arc(c, rr + 10 + 7 * sin(_t * 6.0), 0, TAU, 48, Color("ffe08a"), 7.0, true)
+		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68); draw_texture_rect(UiKit.icone(b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))

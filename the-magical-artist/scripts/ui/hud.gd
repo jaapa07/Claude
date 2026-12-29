@@ -1,2 +1,155 @@
 class_name Hud
 extends CanvasLayer
+## A interface inteira: o que aparece no jogo e as telas da história. As missões só falam com esta classe.
+
+const ICONES := {"mover": "mao", "atacar": "espada", "segurar": "espada", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol", "ir": "seta"}
+var area := Control.new()
+var jogo := Control.new()
+var heroi := HeroPanel.new()
+var cartas: Array[PageCard] = []
+var voz := VoiceBox.new()
+var fala_ := DialogueBox.new()
+var toque := TouchControls.new()
+var livro := BookScreen.new()
+var conquista := RevealCard.new()
+var historia := StoryPanel.new()
+var pincel := InkWipe.new()
+var pausa := PauseMenu.new()
+var menu := TitleMenu.new()
+var fim := EndScreen.new()
+var _obj := Control.new()
+var _obj_tx: Label
+var _obj_f: TextureRect
+var _chefe := Control.new()
+var _chefe_nome: Label
+var _chefe_vida: BrushBar
+var _chefe_e: InkEnemy
+var _aviso: Label
+var _aviso_tw: Tween
+var _dica := Control.new()
+var _dica_acao := ""
+var _dica_tw: Tween
+var _faixas: Array[ColorRect] = []
+var _rito := Control.new()
+var _rito_n := Vector2i.ZERO
+var _seta: TextureRect
+var _parado := 0.0
+var _salvo: Control
+var _lugar := Control.new()
+var _t := 0.0
+var em_jogo := false                           # barras e botões à mostra
+var m := Vector4(20, 14, 20, 14)
+
+func _init() -> void: layer = 5
+
+func _ready() -> void:
+	Game.hud = self; add_child(UiKit.cheio(area)); area.add_child(UiKit.cheio(jogo)); jogo.modulate.a = 0.0; jogo.add_child(heroi)
+	for i in 4: var c := PageCard.new(); c.numero = i + 1; jogo.add_child(c); cartas.append(c)
+	_obj_f = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.74)); _obj.add_child(_obj_f); _obj_tx = UiKit.rotulo("", 25, UiKit.PAPEL, "interface"); _obj.add_child(_obj_tx); _obj.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_obj); _obj.visible = false
+	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta)
+	for i in 2: var f := ColorRect.new(); f.color = UiKit.TINTA; f.mouse_filter = Control.MOUSE_FILTER_IGNORE; f.size.y = 0.0; area.add_child(f); _faixas.append(f)
+	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
+	for c: Control in [voz, fala_, livro, conquista, menu, historia, fim, pincel, pausa]: area.add_child(c)
+	toque.cartas = cartas; toque.pediu_livro.connect(func() -> void: livro.abre()); toque.pediu_pausa.connect(pede_pausa); Game.aviso.connect(aviso); Game.mudou.connect(_cartas); get_viewport().size_changed.connect(_arruma); process_mode = Node.PROCESS_MODE_ALWAYS
+	for c: Node in [jogo, voz, fala_, toque, livro, conquista, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
+	_arruma.call_deferred()
+
+# ---------------------------------------------------------------- medidas
+func _arruma() -> void:
+	var s := area.size; if s.x < 10.0: return
+	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, conquista, historia, pausa, menu, fim]: c.set("margem", m)
+	heroi.position = Vector2(m.x, m.y); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
+	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
+	voz.position.y = m.y; _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 74); _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
+
+func _cartas() -> void:
+	for i in 4: var p := Game.invocacoes.atalho(i) if Game.invocacoes else ""; if cartas[i].pagina != p: cartas[i].pagina = p
+	for c in cartas: c.visible = not Game.dados.atalhos.is_empty()
+
+# ---------------------------------------------------------------- quadro a quadro
+func _process(dt: float) -> void:
+	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05); _t += dt; var joga := em_jogo and not Game.cena and not Game.menu
+	jogo.modulate.a = move_toward(jogo.modulate.a, 1.0 if joga else 0.0, dt * 5.0); jogo.visible = jogo.modulate.a > 0.0; toque.visible = Game.toque and em_jogo
+	var alto := area.size.y * 0.062 if em_jogo and Game.cena and not historia.visible else 0.0
+	for i in 2: _faixas[i].size.y = move_toward(_faixas[i].size.y, alto, dt * 170.0)
+	_faixas[1].position.y = area.size.y - _faixas[1].size.y
+	if _chefe.visible:
+		if is_instance_valid(_chefe_e): _chefe_vida.poe((_chefe_e.vida if not _chefe_e.rendido else 0.0) / maxf(_chefe_e.vida_max, 1.0))
+		else: _chefe.visible = false
+	var j := Game.jogador; _parado = _parado + dt if joga and j and j.velocity.length() < 0.4 and Game.missoes and Game.missoes.alvo_x != INF and Game.combate.vivos() == 0 else 0.0
+	_seta.modulate.a = move_toward(_seta.modulate.a, (0.55 + 0.45 * sin(_t * 5.0)) if _parado > 4.0 else 0.0, dt * 3.0); if j and Game.missoes and Game.missoes.alvo_x != INF: _seta.flip_h = Game.missoes.alvo_x < j.global_position.x
+	if _dica_acao != "": _confere_dica()
+	if _rito_n.y > 0: _rito.queue_redraw()
+
+func _unhandled_input(e: InputEvent) -> void:
+	if fala_.aberta():
+		if e is InputEventMouseButton and e.device == InputEvent.DEVICE_ID_EMULATION: return
+		if (e is InputEventScreenTouch and e.pressed) or e.is_action_pressed("atacar") or e.is_action_pressed("usar") or e.is_action_pressed("pular"): get_viewport().set_input_as_handled(); fala_.avanca()
+	elif e.is_action_pressed("livro") and em_jogo and not Game.cena and not get_tree().paused: get_viewport().set_input_as_handled(); livro.abre()
+	if e.is_action_pressed("pausa") and em_jogo and not pausa.visible: get_viewport().set_input_as_handled(); pede_pausa()
+
+func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not pincel.coberta: toque.solta(); pausa.abre()
+
+# ---------------------------------------------------------------- objetivo, avisos e dicas
+func objetivo(s: String) -> void:
+	s = Cast.texto(s); if s == "": _obj.visible = false; return
+	if s == _obj_tx.text and _obj.visible: return
+	_obj_tx.text = s; _obj.visible = true; _objetivo_lugar(); _obj.modulate.a = 0.0; var tw := create_tween().set_parallel(); tw.tween_property(_obj, "modulate:a", 1.0, 0.5); tw.tween_property(_obj, "position:y", _obj.position.y, 0.5).from(_obj.position.y - 24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); Sound.toca("pena", -12.0)
+
+func _objetivo_lugar() -> void: var w := UiKit.fonte("interface").get_string_size(_obj_tx.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 25).x; var esq := m.x + 460.0; var dir_ := area.size.x - m.z - (92.0 if Game.toque else 0.0) - (400.0 if not Game.dados.atalhos.is_empty() else 20.0); _obj_f.size = Vector2(w + 96, 54); _obj_tx.position = Vector2(34, 10); _obj.position = Vector2(clampf(area.size.x / 2 - (w + 80) / 2, esq, maxf(dir_ - w - 80, esq)), m.y + 2)
+
+func aviso(s: String) -> void:
+	if s.begins_with("traco:"): var p := s.substr(6).split("/"); _rito_n = Vector2i(int(p[0]), int(p[1])) if p.size() == 2 else Vector2i.ZERO; _rito.queue_redraw(); return
+	if s == "especial": dica("especial", "O Portal das Luzes está pronto"); return
+	if s == "": return
+	_aviso.text = Cast.texto(s); _aviso.size = Vector2(area.size.x, 40); _aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _aviso.position = Vector2(0, area.size.y - m.w - 150); if _aviso_tw: _aviso_tw.kill()
+	_aviso_tw = create_tween(); _aviso_tw.tween_property(_aviso, "modulate:a", 1.0, 0.12); _aviso_tw.tween_interval(1.5); _aviso_tw.tween_property(_aviso, "modulate:a", 0.0, 0.5)
+
+## Ensina um comando: ícone, tecla e uma frase. Some quando o jogador faz.
+func dica(acao: String, texto: String) -> void:
+	for c in _dica.get_children(): _dica.remove_child(c); c.queue_free()
+	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; var y := area.size.y - m.w - (92 if not _chefe.visible else 176)
+	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); _dica.add_child(UiKit.figura(UiKit.icone(ICONES.get(acao, "gota")), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
+	if k != "": _dica.add_child(UiKit.figura(UiKit.tx("placa_b.png"), Rect2(x + 78, y + 17, w1 + 4, 42), UiKit.TINTA)); var a := UiKit.rotulo(k, 24, UiKit.PAPEL); a.position = Vector2(x + 96, y + 21); _dica.add_child(a)
+	var b := UiKit.rotulo(texto, 27, UiKit.TINTA); b.position = Vector2(x + 90 + w1, y + 19); _dica.add_child(b); _dica_acao = acao; toque.destaque = {"segurar": "atacar"}.get(acao, acao); if _dica_tw: _dica_tw.kill()
+	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25); _dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
+
+func tira_dica() -> void:
+	if _dica_acao == "": return
+	_dica_acao = ""; toque.destaque = ""; if _dica_tw: _dica_tw.kill()
+	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 0.0, 0.3)
+
+func _confere_dica() -> void:
+	var a := _dica_acao; var fez := false
+	match a:
+		"mover": fez = Game.direcao().length() > 0.3
+		"segurar": fez = Game.jogador and Game.jogador.arma.estado == MindWeapon.GUIA
+		"pagina": fez = Game.invocacoes and not Game.invocacoes.ativos.is_empty()
+		"livro": fez = livro.aberto
+		_: fez = InputMap.has_action(a) and Input.is_action_just_pressed(a)
+	if not fez: return
+	_dica_acao = "" ; toque.destaque = ""; if _dica_tw: _dica_tw.kill()
+	_dica_tw = create_tween(); _dica_tw.tween_interval(0.6); _dica_tw.tween_property(_dica, "modulate:a", 0.0, 0.3)
+
+func _pinta_rito() -> void:
+	if _rito_n.y <= 0: return
+	var s := area.size; var c := Vector2(s.x / 2, s.y - m.w - 58); var t := "Toque para pincelar" if Game.toque else "Clique para pincelar"; var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x; _rito.draw_texture_rect(UiKit.tx("placa.png"), Rect2(c.x - 270, c.y - 62, 560, 112), false, Color(UiKit.TINTA, 0.80)); _rito.draw_string(f, Vector2(c.x - w / 2, c.y - 12), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(UiKit.PAPEL, 0.75 + 0.25 * sin(_t * 5.0)))
+	for i in _rito_n.y: var p := Vector2(c.x + (i - (_rito_n.y - 1) / 2.0) * 44 - 15, c.y + 2); var ja := i < _rito_n.x - 1; _rito.draw_texture_rect(UiKit.icone("gota"), Rect2(p, Vector2(30, 30)).grow(3.0 + 3.0 * sin(_t * 6.0) if i == _rito_n.x - 1 else 0.0), false, Color("58b6ff") if ja else (UiKit.PAPEL if i == _rito_n.x - 1 else Color(UiKit.PAPEL, 0.35)))
+
+## Nome do lugar, pintado no meio da tela.
+func lugar(nome: String, linha := "") -> void:
+	for c in _lugar.get_children(): c.queue_free()
+	var s := area.size; var f := UiKit.fonte("titulo"); var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 84).x; var y := s.y * 0.30; var b := UiKit.figura(UiKit.tx("placa.png"), Rect2(s.x / 2 - w / 2 - 90, y - 26, w + 210, 190), Color(UiKit.TINTA, 0.80)); b.pivot_offset = Vector2(0, 90); b.scale.x = 0.0; _lugar.add_child(b); var a := UiKit.rotulo(nome, 84, UiKit.PAPEL, "titulo"); a.position = Vector2(s.x / 2 - w / 2, y - 6); a.modulate.a = 0.0; _lugar.add_child(a); var c := UiKit.rotulo(linha, 28, UiKit.CLARO, "historia"); c.size.x = s.x; c.position = Vector2(0, y + 104); c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.modulate.a = 0.0; _lugar.add_child(c); _lugar.modulate.a = 1.0
+	Sound.toca("pincelada"); var tw := create_tween().set_parallel(); tw.tween_property(b, "scale:x", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); tw.tween_property(a, "modulate:a", 1.0, 0.5).set_delay(0.30); tw.tween_property(c, "modulate:a", 1.0, 0.5).set_delay(0.65); tw.chain().tween_interval(1.9); tw.chain().tween_property(_lugar, "modulate:a", 0.0, 0.7)
+
+func chefe(e: InkEnemy) -> void:
+	_chefe_e = e; _chefe.visible = e != null
+	if e: _chefe_nome.text = e.ficha.nome; _chefe_vida.poe(0.0, true); _chefe_vida.poe(1.0)
+
+func salvou() -> void:
+	if _salvo: _salvo.queue_free()
+	_salvo = Control.new(); area.add_child(_salvo); _salvo.mouse_filter = Control.MOUSE_FILTER_IGNORE; var g := UiKit.figura(UiKit.icone("gota"), Rect2(0, 0, 30, 30), UiKit.CLARO); _salvo.add_child(g); var l := UiKit.rotulo("Salvo", 22, UiKit.PAPEL, "interface", 8); l.position = Vector2(34, 0); _salvo.add_child(l); _salvo.position = Vector2(m.x + 8, area.size.y - m.w - 34); _salvo.modulate.a = 0.0; var n := _salvo; var tw := create_tween(); tw.tween_property(n, "modulate:a", 0.9, 0.3); tw.tween_interval(1.2); tw.tween_property(n, "modulate:a", 0.0, 0.5)
+
+# ---------------------------------------------------------------- história
+func fala(quem: String, texto: String, cara := "") -> void: voz.limpa(); await fala_.fala(quem, texto, cara)
+func cala() -> void: fala_.fecha()

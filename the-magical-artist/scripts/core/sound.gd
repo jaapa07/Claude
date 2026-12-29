@@ -30,4 +30,5 @@ func musica(nome: String, seg := 1.6, db := -7.0) -> void:
 	tocando = nome; var velha := _musica[_m]; _m = 1 - _m; var nova := _musica[_m]; var tw := create_tween().set_parallel()
 	tw.tween_property(velha, "volume_db", -60.0, seg); tw.chain().tween_callback(velha.stop)
 	var s := _som("musica/" + nome) if nome != "" else null
+	if s is AudioStreamOggVorbis: (s as AudioStreamOggVorbis).loop = true
 	if s: nova.stream = s; nova.volume_db = -34.0; nova.play(); create_tween().tween_property(nova, "volume_db", db, seg * 0.8)

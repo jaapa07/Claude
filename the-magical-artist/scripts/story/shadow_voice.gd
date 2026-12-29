@@ -1,0 +1,10 @@
+extends StoryScene
+## A parede escurece: uma sombra enorme, dois olhos vermelhos, uma voz sem pressa. Ninguém diz quem é.
+
+func _cena(p: Dictionary) -> void:
+	hud.cala(); var o := m.sala.origem; Sound.musica("", 0.5); Sound.toca("vento"); m.sala.luz(0.12, 1.4); anima(penumbra, 0.0, 1.0, 1.4); await espera(1.1); var s := MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(7.6, 5.4); s.mesh = q; var mt := UiKit.shader("ui_sombra"); mt.set_shader_parameter("forma", UiKit.painel("sombra_parede")); s.material_override = mt; s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; m.sala.add_child(s); s.position = o + Vector3(3.4, 2.62, -5.55); var olha := s.global_position + Vector3(0, 0.7, 0)
+	cam.cena(o + Vector3(6.4, 1.05, 3.9), o + Vector3(4.6, 2.05, -5.0), 2.6, 46.0); Sound.toca("sombra"); await j.vai_para(o + Vector3(6.3, 0, -0.2), 1.6); j.vira(olha); j.corpo.olhar = olha; anima(func(v: float) -> void: mt.set_shader_parameter("nasce", v), 0.0, 1.0, 2.6); await espera(2.2); Sound.toca("coracao"); anima(func(v: float) -> void: mt.set_shader_parameter("olhos", v), 0.0, 1.0, 0.7); cam.treme(0.25); await espera(1.3)
+	await falas(p.voz); hud.cala(); j.corpo.rosto("grito"); j.corpo.base("escudo", 0.2); await falas(p.grita); hud.cala(); j.corpo.rosto("normal"); await falas(p.oferta); hud.cala(); anima(func(v: float) -> void: mt.set_shader_parameter("olhos", v), 1.0, 0.0, 0.5); await espera(0.5); anima(func(v: float) -> void: mt.set_shader_parameter("nasce", v), 1.0, 0.0, 1.6); Sound.toca("vento", -4.0, 1.2); await espera(1.4); s.queue_free(); m.sala.luz(0.8, 1.6); anima(penumbra, 1.0, 0.0, 1.4); j.corpo.base("loco", 0.4); await espera(1.0)
+	j.olha_para = deg_to_rad(18.0); j.corpo.olhar = Vector3.INF; m.conversa(j.centro(), j.centro() + Vector3(0.5, 0.2, 0), 1.6, 3.4, 0.15, 0.7); j.corpo.alvo_livro = 1.0; await espera(1.0); await falas(p.livro); hud.cala(); await espera(0.8); hud.historia.abre(false)
+	for f: Dictionary in p.fim: await hud.historia.mostra(f.pintura, f.falas, f)
+	j.corpo.alvo_livro = 0.0

@@ -55,7 +55,7 @@ func _ready() -> void:
 	Game.jogador = self
 
 func centro() -> Vector3: return global_position + Vector3(0, 0.85, 0)
-func livre() -> bool: return estado == LIVRE and not Game.cena
+func livre() -> bool: return estado == LIVRE and not Game.cena and not Game.menu
 
 ## Põe o Sakray em um lugar, sem rastro do caminho.
 func aparece(p: Vector3, l := 1.0) -> void:
@@ -207,7 +207,7 @@ func usa_especial() -> void:
 	RenderingServer.global_shader_parameter_set("penumbra", 0.0)
 	var tw := create_tween(); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 0.0, 1.0, 0.4); tw.tween_interval(1.9); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 1.0, 0.0, 0.6)
 	await get_tree().create_timer(2.75, false).timeout
-	if estado == CENA and especial: sai_da_cena(); inv = 0.6
+	if estado == CENA and especial and not (Game.missoes and Game.missoes.em_cena()): sai_da_cena(); inv = 0.6
 
 func _anima(dt: float, quer: Vector2) -> void:
 	var v := Vector2(velocity.x, velocity.z).length(); var mx := corpo.mix; mx.vel_chao = v if is_on_floor() else mx.vel_chao

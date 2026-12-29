@@ -8,7 +8,9 @@ signal aviso(texto: String)
 const NOVO := {
 	"parte": 1, "missao": 0, "passo": 0, "vida_max": 100.0, "tinta_max": 100.0,
 	"paginas": [], "imagens": {}, "artefatos": [], "salvos": [], "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false,
+	"tempo": 0.0, "quedas": 0,
 }
+const OPCOES := "user://opcoes.json"
 
 var dados: Dictionary = NOVO.duplicate(true)
 var jogador: PlayerController
@@ -19,18 +21,65 @@ var invocacoes: SummonManager
 var missoes: MissionManager
 var hud: Hud
 var cena := false                              # a história está no comando: ninguém ataca
+var menu := false                              # o livro aberto está no comando
 var toque := false                             # celular ou tablet
+var toque_dir := Vector2.ZERO                  # direcional na tela
+var tempo := 1.0                               # velocidade do mundo (o livro aberto quase para tudo)
+var auto := false                              # robô de teste: as falas avançam sozinhas
+var continuar := false                         # o menu pediu o jogo salvo
+var opcoes := {"musica": 0.8, "efeitos": 0.9}
 var _congela := 0.0
+var _fixo := false                             # toque escolhido por argumento: não troca sozinho
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	toque = DisplayServer.is_touchscreen_available()
+	toque = DisplayServer.is_touchscreen_available() and (OS.has_feature("mobile") or OS.has_feature("web_ios") or OS.has_feature("web_android") or not OS.has_feature("web"))
+	if pedido("toque"): toque = true; _fixo = true
 	_acoes()
+	_le_opcoes()
 
 func _process(dt: float) -> void:
 	if _congela > 0.0:                         # parada curtinha no impacto dos golpes
 		_congela -= dt / maxf(Engine.time_scale, 0.001)
-		if _congela <= 0.0: Engine.time_scale = 1.0
+		if _congela <= 0.0: Engine.time_scale = tempo
+	elif missoes and not get_tree().paused: dados.tempo = float(dados.tempo) + dt / maxf(Engine.time_scale, 0.001)
+
+## Algo foi pedido na linha de comando (--nome), no ambiente ou no endereço da página (?nome).
+func pedido(nome: String) -> bool: return valor(nome) != ""
+
+func valor(nome: String) -> String:
+	for a in OS.get_cmdline_user_args():
+		if a == "--" + nome: return "1"
+		if a.begins_with("--%s=" % nome): return a.get_slice("=", 1)
+	if OS.has_feature("web"):
+		var v: Variant = JavaScriptBridge.eval("(new URLSearchParams(location.search)).has('%s')?((new URLSearchParams(location.search)).get('%s')||'1'):''" % [nome, nome])
+		return str(v) if v != null else ""
+	return OS.get_environment("JOGO_" + nome.to_upper())
+
+## Quem toca na tela ganha os botões; quem mexe no mouse ou no teclado volta ao modo de mesa.
+func _input(e: InputEvent) -> void:
+	if _fixo: return
+	if e is InputEventScreenTouch and not toque: toque = true; mudou.emit()
+	elif toque and (e is InputEventKey or (e is InputEventMouseButton and e.device != InputEvent.DEVICE_ID_EMULATION and not DisplayServer.is_touchscreen_available())): toque = false; toque_dir = Vector2.ZERO; mudou.emit()
+
+func muda_tempo(v: float) -> void:
+	tempo = v
+	if _congela <= 0.0: Engine.time_scale = v
+
+func _le_opcoes() -> void:
+	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(OPCOES)) if FileAccess.file_exists(OPCOES) else null
+	if j is Dictionary:
+		for k: String in opcoes:
+			if typeof(j.get(k)) == typeof(opcoes[k]): opcoes[k] = j[k]
+	aplica_opcoes.call_deferred()
+
+func aplica_opcoes(guarda := false) -> void:
+	for p: Array in [["Musica", "musica"], ["Efeitos", "efeitos"]]:
+		var i := AudioServer.get_bus_index(p[0])
+		if i >= 0: AudioServer.set_bus_volume_db(i, linear_to_db(maxf(opcoes[p[1]], 0.0001))); AudioServer.set_bus_mute(i, opcoes[p[1]] < 0.02)
+	if guarda:
+		var f := FileAccess.open(OPCOES, FileAccess.WRITE)
+		if f: f.store_string(JSON.stringify(opcoes)); f.close()
 
 ## O tempo quase para por um instante (impacto, aparada perfeita).
 func congela(seg: float, escala := 0.06) -> void:
@@ -39,6 +88,10 @@ func congela(seg: float, escala := 0.06) -> void:
 	Engine.time_scale = escala
 
 func novo_jogo() -> void: dados = NOVO.duplicate(true)
+
+## A cena vai ser remontada: ninguém fica apontando para quem já saiu.
+func larga() -> void:
+	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
 func tem(pagina: String) -> bool: return pagina in dados.paginas
 
@@ -75,4 +128,9 @@ func _acoes() -> void:
 		var c := InputEventMouseButton.new(); c.button_index = par[1]; InputMap.action_add_event(par[0], c)
 
 ## Direção pedida (x = lado, y = profundidade), de -1 a 1.
-func direcao() -> Vector2: return Input.get_vector("esquerda", "direita", "fundo", "frente")
+func direcao() -> Vector2: return toque_dir if toque_dir != Vector2.ZERO else Input.get_vector("esquerda", "direita", "fundo", "frente")
+
+## Como se pede uma ação: a tecla no computador, o nome do botão na tela do celular.
+func tecla(acao: String) -> String:
+	const TECLAS := {"mover": "A / D", "pular": "Espaço", "esquivar": "Shift", "atacar": "clique ou J", "defender": "botão direito ou K", "especial": "R", "livro": "Q", "pagina": "1 a 4", "usar": "E"}
+	return "" if toque else TECLAS.get(acao, "")

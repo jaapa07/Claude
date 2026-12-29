@@ -1,2 +1,316 @@
 class_name MissionManager
 extends Node
+## Toca a história: lê data/missoes/<mundo>.json e executa os passos um a um. Cada missão é um ponto de salvamento.
+## Uma missão nova não pede código; cenas únicas ficam em scripts/story/ e entram pelo passo "cena".
+
+signal passo(missao: String, n: int, tipo: String)
+signal missao_feita(id: String)
+signal acabou
+
+const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "memoria", "vestigio", "cena", "retrato"]
+const JOGO := ["ir", "luta", "chefe", "dica", "livre"]
+const ARENA_FOLGA := 0.6
+var roteiro := {}
+var atual := -1
+var mundo: WorldLevel
+var sala: RoomLevel
+var gente := {}                                # papel -> Villager
+var portoes := {}                              # marco -> {papiro, corpo}
+var chefe_e: InkEnemy                          # o último chefe vencido, à espera da captura
+var alvo_x := INF                              # para onde a história quer que ele vá (seta e robô)
+var frente := -100.0                           # até onde o mundo tem cor
+var em_luta := false
+var rito := PaintRitual.new()
+var _muro := INF
+var _em_cena := false
+var _tw_cor: Tween
+var _pedras: Array[MeshInstance3D] = []
+var _t := 0.0
+var _volta_da_sala := {}
+var _vivas: Array[StoryScene] = []             # cenas em andamento (sem isto a memória delas some no meio)
+var folhas := {}                               # vestígios espalhados: id -> nó
+
+func _ready() -> void: Game.missoes = self; add_child(rito)
+
+func carrega(nome: String) -> void:
+	roteiro = JSON.parse_string(FileAccess.get_file_as_string("res://data/missoes/%s.json" % nome)); Game.combate.venceu.connect(_conta_imagem)
+
+func lista() -> Array: return roteiro.missoes
+func em_cena() -> bool: return _em_cena
+func espera(seg: float) -> void: await get_tree().create_timer(seg * (0.25 if Game.auto else 1.0), false).timeout
+
+# ---------------------------------------------------------------- começo e continuação
+## Os dados de quem jogou até o começo da missão `n` sem tropeçar (testes que começam no meio).
+func simula(n: int) -> Dictionary:
+	var d: Dictionary = Game.NOVO.duplicate(true); d.missao = n; var chefe := ""
+	for i in n:
+		d.feitas.append(lista()[i].id)
+		for p: Dictionary in lista()[i].passos:
+			match p.tipo:
+				"pintar_pessoa": d.salvos.append(p.quem)
+				"papiro": d.arma = p.get("arma", d.arma)
+				"pagina": d.paginas.append(p.nome)
+				"chefe":
+					chefe = p.quem
+					for c: Dictionary in p.get("cenas", []): if c.nome == "defender": d.paginas.append("defensor")
+				"captura": d.paginas.append(chefe)
+				"memoria": if p.has("resumo"): d.memorias.append(p.resumo)
+				"vestigio": d.vestigios.append(p.id)
+				"ganha": if p.que == "tinta": d.tinta_max += float(p.quanto)
+				"cena":
+					if p.nome == "light_lesson": d.especial = true
+					elif p.nome == "blue_house": d.vida_max += 20.0
+	d.atalhos = (d.paginas as Array).slice(0, 4); return d
+
+## O texto de um vestígio guardado no diário.
+func texto_do_vestigio(id: String) -> String:
+	for mi: Dictionary in lista():
+		for p: Dictionary in mi.passos: if p.tipo == "vestigio" and p.id == id: return p.texto
+	return id
+
+## Deixa o mundo como estava no começo da missão `n` e a coloca para andar.
+func comeca(n: int) -> void:
+	n = clampi(n, 0, lista().size() - 1); prepara(n); roda(n)
+
+func prepara(n: int) -> void:
+	if _pedras.is_empty():                                                                # a mobília da história entra uma vez só
+		_pedras_do_rio()
+		for p: Array in roteiro.get("portoes", []): _poe_portao(p[0], p[1])
+		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
+		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
+	for k: String in gente: if k in Game.dados.salvos: (gente[k] as Villager).ja_pintado()
+	for k: String in folhas.keys(): if k in Game.dados.vestigios: (folhas[k] as Node).queue_free(); folhas.erase(k)
+	frente = -100.0; _poe_cor(-100.0); Game.jogador.aura = 3.2; _muro = INF
+	for i in n:
+		for p: Dictionary in lista()[i].passos: _refaz(p)
+	var j := Game.jogador; var ini: Dictionary = lista()[n].get("inicio", {}); var x: float = ini.get("x", -11.0); j.arma.equipa(Game.dados.arma); j.vida = Game.dados.vida_max; j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = Game.dados.tinta_max * 0.8; j.aparece(Vector3(x, mundo.altura(x) + 0.05, ini.get("z", 0.0)), ini.get("lado", 1.0)); _limites(); Game.cam.salta(); Game.mudou.emit()
+
+## O que um passo já cumprido deixou no mundo.
+func _refaz(p: Dictionary) -> void:
+	match p.tipo:
+		"cor": frente = p.ate; _poe_cor(frente); if p.has("aura"): Game.jogador.aura = p.aura
+		"portao": _abre_portao(p.marco, true)
+		"muro": _muro = p.get("x", INF)
+
+func roda(n: int) -> void:
+	while n < lista().size():
+		atual = n; var mi: Dictionary = lista()[n]; Game.dados.missao = n
+		if n > 0:                                                                            # ponto de salvamento: ele também recupera o fôlego
+			Game.jogador.cura(999.0); Game.jogador.tinta.soma(40.0)
+			if SaveManager.salva(Game.dados): Game.hud.salvou()
+		for i in (mi.passos as Array).size():
+			if not is_inside_tree(): return
+			Game.dados.passo = i; var p: Dictionary = mi.passos[i]; passo.emit(mi.id, i, p.tipo); await _passo(p)
+		if mi.id not in Game.dados.feitas: Game.dados.feitas.append(mi.id)
+		missao_feita.emit(mi.id); n += 1
+	acabou.emit()
+
+func cena_unica(nome: String, p: Dictionary) -> void:
+	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); await c.roda(self, p); _vivas.erase(c)
+
+func _passo(p: Dictionary) -> void:
+	if p.tipo in CENA and not _em_cena: entra_cena()
+	elif p.tipo in JOGO and _em_cena: await sai_cena()
+	match p.tipo:
+		"cor": pinta_mundo(p.ate, p.get("seg", 3.0), p.get("aura", 0.0)); if p.get("espera", false): await espera(p.get("seg", 3.0))
+		"objetivo": Game.hud.objetivo(p.texto)
+		"lugar": Game.hud.lugar(p.nome, p.get("linha", ""))
+		"ir": await _ir(p)
+		"fala": await diz(p.quem, p.texto, p.get("cara", ""))
+		"voz": Game.hud.voz.fala(p.quem, p.texto, p.get("seg", 0.0))
+		"dica": Game.hud.dica(p.acao, p.texto)
+		"camera": await _camera(p)
+		"espera": await espera(p.seg)
+		"gente": _poe_gente(p)
+		"pintar_pessoa": await _pintar_pessoa(p)
+		"papiro": await _papiro(p)
+		"portao": await _portao(p)
+		"luta": await _luta(p)
+		"chefe": await _chefe(p)
+		"interior": await _interior(p)
+		"muro": _muro = p.get("x", INF); _limites()
+		"musica": Sound.musica(p.nome, p.get("seg", 1.6))
+		"pagina": Game.ganha_pagina(p.nome); if p.get("mostra", true): await _em_quadro(Game.hud.conquista.pagina.bind(p.nome))
+		"ganha": _ganha(p)
+		"salvar": if SaveManager.salva(Game.dados): Game.hud.salvou()
+		"captura", "memoria", "vestigio": await cena_unica({"captura": "capture", "memoria": "memory", "vestigio": "vestige"}[p.tipo], p)
+		"cena": await cena_unica(p.nome, p)
+		"livre", "fim": pass
+		_: push_error("passo desconhecido: " + str(p.tipo))
+
+# ---------------------------------------------------------------- entrar e sair de cena
+func entra_cena() -> void:
+	if _em_cena: return
+	_em_cena = true; Game.jogador.entra_em_cena(); Game.hud.toque.solta(); Game.hud.tira_dica()
+
+func sai_cena(seg := 1.0) -> void:
+	if not _em_cena: return
+	_em_cena = false; Game.hud.cala()
+	for v: Villager in gente.values(): v.fala(false)
+	Game.cam.volta(seg); await espera(minf(seg, 0.35)); if Game.jogador.estado == PlayerController.CENA: Game.jogador.sai_da_cena()
+
+func diz(quem: String, texto: String, cara := "") -> void:
+	for k: String in gente: (gente[k] as Villager).fala(k == quem)
+	var j := Game.jogador
+	if quem == "heroi": j.corpo.rosto({"grito": "grito", "fechado": "fechado"}.get(cara, "normal"))
+	if gente.has(quem) and not (gente[quem] as Villager).apagado and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
+	await Game.hud.fala(quem, texto, cara)
+	if gente.has(quem): (gente[quem] as Villager).fala(false)
+
+## Uma tela por cima do jogo (página, carta, artefato): ninguém ataca enquanto ela está aberta.
+func _em_quadro(c: Callable) -> void:
+	var antes := _em_cena; if not antes: entra_cena()
+	Game.hud.cala(); await c.call(); if not antes: await sai_cena(0.6)
+
+# ---------------------------------------------------------------- lugar e limites
+func _limites() -> void:
+	var j := Game.jogador; var n := Game.nivel
+	if sala: j.limite = Vector2(sala.limites.x + 0.8, sala.limites.y - 0.8); return
+	j.limite = Vector2(n.limites.x + 5.0, minf(n.limites.y - 3.0, _muro)); Game.cam.limites = Vector2(n.limites.x + 9.0, n.limites.y - 8.0)
+
+func _ir(p: Dictionary) -> void:
+	var j := Game.jogador; alvo_x = float(p.x) + (sala.origem.x if sala else 0.0); var r: float = p.get("raio", 0.5); var perto: bool = p.get("perto", false)
+	while is_inside_tree():
+		var falta := alvo_x - j.global_position.x                                     # passar do ponto também vale, a não ser que seja "perto"
+		if (absf(falta) if perto else falta) <= r and j.is_on_floor() and j.estado == PlayerController.LIVRE: break
+		await get_tree().physics_frame
+	alvo_x = INF
+
+func pinta_mundo(ate: float, seg := 3.0, aura := 0.0) -> void:
+	if _tw_cor: _tw_cor.kill()
+	var de := frente if frente > -50.0 else Game.jogador.global_position.x - 8.0; if ate < de: de = frente
+	frente = ate; _tw_cor = create_tween().set_parallel(); _tw_cor.tween_method(_poe_cor, de, minf(ate, 260.0), maxf(seg, 0.05)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT); _tw_cor.chain().tween_callback(_poe_cor.bind(ate))
+	if aura > 0.0: _tw_cor.tween_property(Game.jogador, "aura", aura, maxf(seg, 0.05))
+
+func _poe_cor(x: float) -> void: RenderingServer.global_shader_parameter_set("world_front", x)
+
+func _camera(p: Dictionary) -> void:
+	if p.get("volta", false): Game.cam.volta(p.get("seg", 1.0)); await espera(p.get("seg", 1.0)); return
+	var o := sala.origem if sala else Vector3.ZERO; var de := Vector3(p.de[0], p.de[1], p.de[2]) + o; var para := Vector3(p.para[0], p.para[1], p.para[2]) + o
+	if p.get("solo", true) and not sala: de.y += mundo.altura(de.x); para.y += mundo.altura(para.x)
+	Game.cam.cena(de, para, p.get("seg", 1.2), p.get("fov", 38.0)); if p.get("espera", true): await espera(p.get("seg", 1.2) + p.get("para_ver", 0.0))
+
+## Enquadra duas pessoas conversando. `lado_cam` inclina a câmera para um dos lados.
+func conversa(a: Vector3, b: Vector3, seg := 1.2, perto := 4.4, sobe := 0.35, lado_cam := 0.0) -> void:
+	var m := (a + b) / 2.0; var d := maxf(perto, a.distance_to(b) * 1.15 + 2.6); var k := maxf(1.0, 1.5 / (Game.hud.area.size.x / maxf(Game.hud.area.size.y, 1.0))); m.y -= 0.24; Game.cam.cena(m + Vector3(lado_cam, sobe, d * k), m + Vector3(0, 0, 0), seg, 34.0)
+
+# ---------------------------------------------------------------- gente
+func _poe_gente(p: Dictionary) -> Villager:
+	if gente.has(p.quem): return gente[p.quem]
+	var v := Villager.new(p.quem); Game.combate.get_parent().add_child(v); var x: float = p.x; v.poe(Vector3(x, mundo.altura(x), p.get("z", -0.9)), p.get("lado", -1.0)); gente[p.quem] = v
+	if p.get("giz", false):                                                               # o desenho que ela fazia no chão
+		var g := StoryScene.quadro(UiKit.painel("giz"), Vector2(1.7, 1.7), 0.96); mundo.add_child(g); g.position = Vector3(x - 0.95, mundo.altura(x) + 0.035, float(p.z) + 0.85); g.rotation = Vector3(-PI / 2, 0.22, 0)
+	if p.quem in Game.dados.salvos: v.ja_pintado()
+	return v
+
+func _poe_folha(f: Dictionary) -> void:
+	var n := LooseSheet.new(); mundo.add_child(n); n.position = Vector3(f.x, mundo.altura(f.x) + float(f.alto), f.z); folhas[f.id] = n
+
+func _pintar_pessoa(p: Dictionary) -> void:
+	var v: Villager = gente[p.quem]; var j := Game.jogador; var l := signf(j.global_position.x - v.global_position.x); if l == 0.0: l = -1.0
+	if p.has("lado_dele"): l = p.lado_dele
+	var lugar := v.global_position + Vector3(l * 1.55, 0, 0.75); lugar.y = Game.nivel.altura(lugar.x); Game.hud.cala(); conversa(v.centro() + Vector3(0, 0.15, 0), lugar + Vector3(0, 0.95, 0), 1.3, 3.5, 0.25, l * 0.7); await j.vai_para(lugar, 2.4); j.vira(v.global_position); await espera(0.25)
+	rito.sozinho = Game.auto; await rito.pinta(p.get("livro", "olho"), func(u: float) -> void: v.cor_de(u * 0.82), func(i: int) -> Vector3: return v.global_position + Vector3([0.1, -0.12, 0.08, -0.05, 0.0][i % 5], v.alto * [0.85, 0.6, 0.45, 0.25, 0.7][i % 5], 0.12)); rito.guarda(); Sound.toca("completo"); Game.combate.fx.clarao(v.centro() + Vector3(0, 0, 0.4), v.alto * 1.9, 0.5, 0.9, 1.2); Game.combate.fx.respingo(v.centro(), Vector3.UP, 4.4, 24, InkFx.AZUL, 0.10, 0.9); j.corpo.base("loco", 0.3); v.lado = l; await v.pinta(0.7)
+	if p.quem not in Game.dados.salvos: Game.dados.salvos.append(p.quem)
+	Game.mudou.emit()
+
+# ---------------------------------------------------------------- papiros e portões
+func _papiro(p: Dictionary) -> void:
+	var s := PaintScroll.new(Vector2(p.tam[0], p.tam[1]), p.desenho); mundo.add_child(s); s.position = Vector3(p.pos[0], p.pos[1], p.pos[2]); s.rotation.y = deg_to_rad(p.get("giro", 0.0)); s._y = p.pos[1]; var j := Game.jogador; Game.hud.cala(); rito.sozinho = Game.auto; await rito.no_papiro(s, p.get("dist", 1.7)); rito.guarda()
+	if p.has("arma"): Game.dados.arma = p.arma
+	var d := await s.solta_desenho(func() -> Vector3: return j.global_position + Vector3(1.5, 1.7, 0.4), 0.95); if p.has("arma"): j.arma.equipa(p.arma)
+	d.vira_volume(); Sound.toca("invoca"); Game.combate.fx.onda(j.global_position, 3.0); Game.combate.fx.clarao(j.global_position + Vector3(1.5, 1.7, 0.6), 2.6, 0.4, 1.1, 1.3); Game.cam.treme(0.3); s.enrola(); get_tree().create_timer(1.4, false).timeout.connect(s.queue_free); await espera(0.7)
+	if p.has("pagina"): Game.ganha_pagina(p.pagina)
+
+func _poe_portao(marco: String, desenho: String) -> void:
+	var m: Vector3 = mundo.marcos[marco]; var s := PaintScroll.new(Vector2(4.7, 4.6), desenho); s.flutua = false; mundo.add_child(s); s.position = m + Vector3(0, 5.35, 0); s.rotation.y = deg_to_rad(-56.0); s._abre(1.0); var c := StaticBody3D.new(); c.collision_layer = 1; var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(6.4, 7.0, 0.35); cs.shape = b; c.add_child(cs); mundo.add_child(c); c.position = m + Vector3(0, 3.4, 0); c.rotation.y = deg_to_rad(-56.0); portoes[marco] = {"papiro": s, "corpo": c}
+
+func _abre_portao(marco: String, ja := false) -> void:
+	if not portoes.has(marco): return
+	var p: Dictionary = portoes[marco]; portoes.erase(marco); (p.corpo as Node).queue_free(); var s: PaintScroll = p.papiro
+	if ja: s._abre(0.0); s.pinta_ate(1.1)
+	else: await s.enrola(1.1)
+
+func _portao(p: Dictionary) -> void:
+	var s: PaintScroll = portoes[p.marco].papiro; var j := Game.jogador; Game.hud.cala(); rito.sozinho = Game.auto; await rito.no_papiro(s, 2.4); rito.guarda(); var alem := s.global_position + Vector3(5.5, -3.2, 0.2); var d := await s.solta_desenho(func() -> Vector3: return alem, 1.0, Vector3(0, 0.6, 0.5), 2.6); d.vira_volume(0.4); Sound.toca("portal"); Game.cam.treme(0.8); Game.combate.fx.clarao(s.centro(), 7.0, 0.6, 1.0, 1.2); Game.combate.fx.onda(Vector3(s.global_position.x, mundo.altura(s.global_position.x), 0.2), 5.0, Color("5fa8ff"), 0.9, 0.2); await _abre_portao(p.marco); Game.combate.fx.respingo(alem, Vector3.UP, 5.0, 26, InkFx.AZUL, 0.16, 0.9); await espera(0.3); j.olha_para = null
+
+# ---------------------------------------------------------------- lutas
+func _arena(a: Vector2, dist: float) -> void:
+	em_luta = true; Game.jogador.limite = a; Game.cam.luta = {"a": a.x, "b": a.y, "dist": dist}
+
+func _fim_arena(p: Dictionary) -> void:
+	em_luta = false; Game.cam.luta = {}; _limites(); Game.hud.chefe(null); if p.get("depois", "exploracao") != "": Sound.musica(p.get("depois", "exploracao"), 2.4)
+
+func _luta(p: Dictionary) -> void:
+	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador
+	while is_inside_tree():
+		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true
+		for onda: Array in p.ondas:
+			var atraso := 0.0
+			for q: Array in onda: var x: float = clampf(float(q[1]), a.x + 1.0, a.y - 1.0); Game.combate.cria(q[0], Vector3(x, Game.nivel.altura(x), q[2] if q.size() > 2 else 0.0), {"arena": a, "nasce_t": atraso}); atraso += 0.28
+			while is_inside_tree() and Game.combate.vivos() > 0 and j.estado != PlayerController.VENCIDO: await get_tree().process_frame
+			if j.estado == PlayerController.VENCIDO: ok = false; break
+			await espera(0.5)
+		if ok: break
+		await _caiu(a, p)
+	if j.estado == PlayerController.VENCIDO: j.levanta()
+	Game.combate.limpa(); _fim_arena(p)
+
+func _chefe(p: Dictionary) -> void:
+	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; var feitas := {}
+	while is_inside_tree():
+		_arena(a, p.get("dist", 13.0)); var x: float = p.x; var e := Game.combate.cria(p.quem, Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a}); chefe_e = e
+		if p.has("entrada") and not feitas.has("entrada"): feitas["entrada"] = true; await cena_unica("entrance", p); await sai_cena(0.8)
+		Sound.musica(p.get("musica", "chefe"), 0.6); Game.hud.chefe(e)
+		while is_inside_tree() and not e.rendido and j.estado != PlayerController.VENCIDO:
+			await get_tree().process_frame
+			for c: Dictionary in p.get("cenas", []):
+				if not feitas.has(c.nome) and is_instance_valid(e) and not e.rendido and e.estado != "nasce" and e.vida <= e.vida_max * float(c.vida) and j.estado != PlayerController.VENCIDO: feitas[c.nome] = true; await cena_unica(c.nome, c); await sai_cena(0.7)
+		if e.rendido: break
+		await _caiu(a, p)
+	if j.estado == PlayerController.VENCIDO: j.levanta()
+	Game.hud.chefe(null); em_luta = false; Game.cam.luta = {}; Sound.musica("", 1.6); Game.combate.limpa_orbes(); Game.invocacoes.limpa(); await espera(0.9); _limites()
+
+## Caiu: a tinta o refaz e a luta recomeça, com vida cheia.
+func _caiu(a: Vector2, p: Dictionary) -> void:
+	Game.dados.quedas = int(Game.dados.quedas) + 1; Sound.musica("", 0.8); await espera(1.3); Game.hud.voz.limpa(); await Game.hud.pincel.cobre(0.8); Game.combate.limpa(); Game.invocacoes.limpa(); Game.invocacoes.descanso.zera(); Game.hud.chefe(null); var j := Game.jogador; var x: float = clampf(p.get("volta_x", a.x + 1.6), a.x, a.y); j.levanta(); j.tinta.valor = maxf(j.tinta.valor, j.tinta.maximo * 0.7); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0)); Game.cam.salta(); await espera(0.3); await Game.hud.pincel.lava(0.8); var l: Array = roteiro.get("quedas", ["De novo."]); Game.hud.voz.fala("tinta", l[(int(Game.dados.quedas) - 1) % l.size()])
+
+## Monstros comuns: cada vitória é um traço do desenho deles no livro.
+func _conta_imagem(e: InkEnemy) -> void:
+	if e.ficha.imagens <= 0 or e.ficha.pagina == "" or Game.tem(e.ficha.pagina) or e.get("pequena") == true: return
+	var n := int(Game.dados.imagens.get(e.tipo, 0)) + 1; Game.dados.imagens[e.tipo] = n
+	if n < e.ficha.imagens: Game.aviso.emit("%s: %d de %d imagens" % [e.ficha.nome, n, e.ficha.imagens]); return
+	Game.ganha_pagina(e.ficha.pagina); Sound.toca("completo"); Game.aviso.emit("Página completa: " + UiKit.titulo_da(e.ficha.pagina))
+
+func _ganha(p: Dictionary) -> void:
+	var j := Game.jogador
+	match p.que:
+		"tinta": Game.dados.tinta_max += float(p.quanto); j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = j.tinta.maximo; Game.aviso.emit("Tinta máxima +%d" % int(p.quanto)); Sound.toca("cheio")
+		"vida": Game.dados.vida_max += float(p.quanto); j.cura(999.0); Game.aviso.emit("Vida máxima +%d" % int(p.quanto)); Sound.toca("cheio")
+		"especial": Game.dados.especial = true; j.brilho = 100.0; Sound.toca("cheio"); Game.mudou.emit()
+		"cura": j.cura(999.0); j.tinta.valor = j.tinta.maximo
+	Game.mudou.emit()
+
+# ---------------------------------------------------------------- interiores
+func _interior(p: Dictionary) -> void:
+	var j := Game.jogador; Game.hud.cala(); if not _em_cena: entra_cena()
+	Sound.toca("porta"); await Game.hud.pincel.cobre(0.7)
+	if p.get("sai", false):
+		sala.queue_free(); sala = null; mundo.visible = true; mundo.process_mode = Node.PROCESS_MODE_INHERIT; Game.nivel = mundo; j.faixa = PlayerController.FAIXA; var v := _volta_da_sala; Game.cam.dist = v.dist; Game.cam.altura = v.altura; Game.cam.incl = v.incl; _poe_cor(frente); RenderingServer.set_default_clear_color(v.fundo); j.aparece(v.onde, -1.0 if p.get("vira", false) else 1.0)
+		for g: Villager in gente.values(): g.visible = true
+	else:
+		_volta_da_sala = {"onde": Vector3(j.global_position.x, mundo.altura(j.global_position.x) + 0.05, 0.4), "dist": Game.cam.dist, "altura": Game.cam.altura, "incl": Game.cam.incl, "fundo": RenderingServer.get_default_clear_color()}; sala = RoomLevel.new(); Game.combate.get_parent().add_child(sala); sala.sala(p.peca, Vector3(p.get("longe", 600.0), 0, 0), p.meio); mundo.visible = false; mundo.process_mode = Node.PROCESS_MODE_DISABLED; Game.nivel = sala; RenderingServer.set_default_clear_color(Color("0b0a16")); j.faixa = Vector2(p.get("z0", -1.6), p.get("z1", 1.6)); j.aparece(sala.origem + Vector3(p.x, 0.05, p.get("z", 0.6)), p.get("lado", 1.0)); Game.cam.dist = p.get("dist", 7.4); Game.cam.altura = p.get("altura", 1.45); Game.cam.incl = p.get("incl", 6.0); var w: float = p.get("cam", 1.6); Game.cam.limites = Vector2(sala.origem.x - w, sala.origem.x + w); _poe_cor(10000.0 if p.get("cor", false) else -100.0)
+		for g: Villager in gente.values(): g.visible = false
+	_limites(); Game.cam.volta(0.0); Game.cam.salta(); await espera(0.35); await Game.hud.pincel.lava(0.8)
+
+# ---------------------------------------------------------------- rio
+func _pedras_do_rio() -> void:
+	var c := StaticBody3D.new(); c.collision_layer = 1; mundo.add_child(c)
+	for k: String in mundo.marcos:
+		if not k.begins_with("pedra_"): continue
+		var p := WorldKit.peca("pedra_tinta"); mundo.add_child(p); p.position = mundo.marcos[k]; _pedras.append(p); var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(2.5, 0.6, 1.8); cs.shape = b; cs.position = mundo.marcos[k] + Vector3(0, -0.2, 0); c.add_child(cs)
+	c.collision_layer = 1
+
+func _process(dt: float) -> void:
+	_t += dt; var j := Game.jogador
+	for i in _pedras.size(): var p := _pedras[i]; var em: bool = j != null and absf(j.global_position.x - p.position.x) < 1.3 and j.is_on_floor(); p.rotation.z = lerpf(p.rotation.z, 0.012 * sin(_t * 1.1 + i) + (0.02 * clampf(p.position.x - j.global_position.x, -1, 1) if em else 0.0), minf(dt * 5.0, 1.0))

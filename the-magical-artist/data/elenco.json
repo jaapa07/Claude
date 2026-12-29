@@ -1,0 +1,9 @@
+{
+	"heroi": {"nome": "Sakray", "titulo": "O desenhista", "cor": "2f6fe4", "retrato": "heroi", "voz": 1.0},
+	"tinta": {"nome": "Tinta", "titulo": "A voz do livro", "cor": "1e8fe0", "retrato": "tinta", "voz": 1.35},
+	"menina": {"nome": "Solveig", "titulo": "A menina que desenha no chão", "cor": "d2453a", "retrato": "menina", "modelo": "menina", "antigo": "lia", "voz": 1.6},
+	"mapeiro": {"nome": "Leif", "titulo": "Vendedor de papiros e mapas", "cor": "3a63b8", "retrato": "mapeiro", "modelo": "mapeiro", "antigo": "cema", "voz": 1.15},
+	"guardiao": {"nome": "Sten", "titulo": "Guardião da ruína", "cor": "8a6a2f", "retrato": "guardiao", "modelo": "guardiao", "antigo": "bento", "voz": 0.72},
+	"menino": {"nome": "Aidan", "titulo": "O menino da onça de madeira", "cor": "1f8f8a", "retrato": "menino", "modelo": "menino", "antigo": "tome", "voz": 1.45},
+	"sombra": {"nome": "???", "titulo": "", "cor": "8f1420", "retrato": "sombra", "voz": 0.5}
+}

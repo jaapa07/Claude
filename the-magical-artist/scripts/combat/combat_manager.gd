@@ -24,7 +24,9 @@ func tira(e: InkEnemy) -> void: inimigos.erase(e)
 
 func limpa() -> void:
 	for e: InkEnemy in inimigos.duplicate(): e.queue_free()
-	inimigos.clear()
+	inimigos.clear(); limpa_orbes()
+
+func limpa_orbes() -> void:
 	for o: InkOrb in orbes.duplicate(): o.queue_free()
 	orbes.clear()
 

@@ -22,6 +22,7 @@ var nasce_t := 0.0
 var estado := ""
 var t := 0.0
 var lado := -1.0
+var segura := false                            # a história pede que ele espere (entrada do chefe)
 var firme := 1.0                               # quanto resiste ao empurrão (chefes = 0)
 var modelo: Node3D
 var mats: Array[ShaderMaterial] = []
@@ -85,7 +86,7 @@ func _process(dt: float) -> void:
 			if _some == 1.0: Game.combate.fx.mancha(Vector3(global_position.x, chao(), global_position.z), 2.2 * alto, InkFx.SOMBRA if hostil else InkFx.AZUL, 2.5); Game.combate.fx.respingo(global_position, Vector3.UP, 4.5, 18, InkFx.SOMBRA if hostil else InkFx.AZUL, 0.14, 0.7, 0.5); Sound.toca("nasce", -4.0)
 			_some = maxf(_some - dt * 1.8, 0.0); param("some", _some)
 			if _some <= 0.0: muda("espera")
-	else: _ia(dt)
+	elif not segura: _ia(dt)
 	global_position += vel * dt
 	if arena.x > -1e8 and not is_inf(arena.x): global_position.x = clampf(global_position.x, arena.x + raio, arena.y - raio)
 	global_position.z = clampf(global_position.z, -2.7, 2.5)
