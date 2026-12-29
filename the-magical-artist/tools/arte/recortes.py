@@ -8,7 +8,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(AQUI, '..
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 
 
-def recorta(arq, sat=.17, luz=.60, liso=.030, faixa=0, corta=None, vao=26, cx=None, entra=.12):
+def recorta(arq, sat=.17, luz=.60, liso=.030, faixa=0, corta=None, vao=26, cx=None, entra=.12, branco=None):
     """O fundo é o que é liso, claro e quase sem cor e encosta na borda, mais os vãos parecidos com ele entre os galhos. A borda sai por mistura entre a cor
     do fundo e a da folha ali do lado. `faixa`: some aos poucos embaixo (camadas distantes). `corta`: tira tudo abaixo dessa altura (0..1). `cx`: só esta faixa em x."""
     im = np.asarray(Image.open(arq).convert('RGB')).astype(float) / 255
@@ -17,6 +17,7 @@ def recorta(arq, sat=.17, luz=.60, liso=.030, faixa=0, corta=None, vao=26, cx=No
     dp = np.sqrt(np.maximum(sum(g(im[..., i]**2, 1.3) - g(im[..., i], 1.3)**2 for i in range(3)), 0)); cand = (g(s, .8) < sat) & (g(v, .8) > luz) & (dp < liso)
     l, n = nd.label(cand); bd = [l[0], l[: int(H * .9), 0], l[: int(H * .9), -1]] + ([] if faixa else [l[-1]]); fora = np.isin(l, np.setdiff1d(np.unique(np.concatenate(bd)), 0))
     m = im[fora].mean(0); dv = im[fora].std(0) + .02; par = (np.abs((np.stack([g(im[..., i], 1.) for i in range(3)], -1) - m) / dv) < 3.2).all(-1); l, n = nd.label(cand & par & ~fora); t = np.bincount(l.ravel()); t[0] = 0; fora |= (t > vao)[l]
+    if branco: l, n = nd.label((g(im.min(-1), .7) > branco) & (dp < liso * 1.6)); t = np.bincount(l.ravel()); t[0] = 0; fora |= (t > 60)[l]                                      # nuvens que a pintura inventou
     fora = nd.binary_dilation(fora, iterations=1) & (dp < liso * 3.2) | fora
     med = lambda k, q: np.stack([g(im[..., i] * k, q) for i in range(3)], -1) / np.maximum(g(k.astype(float), q), 1e-5)[..., None]
     for q in (5., 9.):                                                                                      # entra pelos vãos estreitos, onde a cor ainda é a do fundo ali do lado
@@ -37,7 +38,7 @@ if __name__ == '__main__':
     for n in sys.argv[1:] or list(L):
         q = L[n]
         if not os.path.exists(os.path.join(DE, q['de'] + '.png')): print('falta a pintura', q['de']); continue
-        c, a, pe = recorta(os.path.join(DE, q['de'] + '.png'), **{k: q[k] for k in ('sat', 'luz', 'liso', 'faixa', 'corta', 'vao', 'cx', 'entra') if k in q})
+        c, a, pe = recorta(os.path.join(DE, q['de'] + '.png'), **{k: q[k] for k in ('sat', 'luz', 'liso', 'faixa', 'corta', 'vao', 'cx', 'entra', 'branco') if k in q})
         if q.get('espelha'): c, a, pe = c[:, ::-1], a[:, ::-1], 1 - pe
-        im = Image.fromarray((np.dstack([c, a]) * 255).round().astype('u1')); m = q.get('lado', 1024); im.thumbnail((m, m), Image.LANCZOS); im.save(os.path.join(PARA, n + '.webp'), quality=88, alpha_quality=95, method=6, exact=True); D[n] = dict(prop=round(a.shape[1] / a.shape[0], 4), pe=round(pe, 4), alt=q['alt'], tipo=q.get('tipo', 'arvore')); print(n, im.size, D[n])
+        im = Image.fromarray((np.dstack([c, a]) * 255).round().astype('u1')); m = q.get('lado', 1024); im.thumbnail((m, m), Image.LANCZOS); im.save(os.path.join(PARA, n + '.webp'), quality=88, alpha_quality=95, method=6, exact=True); D[n] = dict(prop=round(a.shape[1] / a.shape[0], 4), pe=round(pe, 4), alt=q['alt'], tipo=q.get('tipo', 'arvore'), **({'afunda': q['afunda']} if 'afunda' in q else {})); print(n, im.size, D[n])
     json.dump(D, open(arq, 'w'), separators=(',', ':'))

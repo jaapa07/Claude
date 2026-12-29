@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>The Magical Artist</title>
+<meta name="claude:search" content="Jogo de aventura e ação em 3D com visual de anime pintado a tinta, jogável no navegador e no celular. A pessoa controla Sakray, que abre um livro mágico, pinta criaturas e armas e devolve a cor a uma vila japonesa apagada. RPG de ação lateral, 2.5D, Parte 1.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#120c26;color:#fff6e2;overflow:hidden;font:17px/1.45 ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:block;outline:none;touch-action:none;background:#120c26}
+#capa{position:fixed;inset:0;background:#120c26 url(capa.jpg) 50% 40%/cover;display:grid;align-content:end;justify-items:center;gap:14px;padding:24px 20px max(28px,env(safe-area-inset-bottom));transition:opacity .6s}
+#capa::before{content:"";position:absolute;inset:0;background:linear-gradient(#120c2600 30%,#120c26d9 78%,#120c26)}
+#capa>*{position:relative}
+#capa img{width:min(620px,86vw);height:auto;filter:drop-shadow(0 4px 22px #0009)}
+#capa p{margin:0;text-align:center;max-width:34ch}
+button{font:600 20px/1 inherit;font-family:inherit;color:#fff;background:#2356e8;border:2px solid #8fc4ff;border-radius:999px;min-height:58px;padding:0 44px;cursor:pointer;box-shadow:0 0 34px #2f7bff99}
+button:disabled{background:#2a2150;border-color:#5b4f8c;color:#d8cff0;box-shadow:none;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#barra{width:min(360px,80vw);height:8px;border-radius:8px;background:#ffffff2b;overflow:hidden}
+#barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7bff,#9fe0ff)}
+#ajuda{font-size:15px;color:#d9d0ee}
+.some{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<main id="capa">
+  <img src="titulo.webp" alt="The Magical Artist" width="1240" height="420">
+  <p id="ajuda"></p>
+  <div id="barra" role="progressbar" aria-label="Carregando"><i></i></div>
+  <button id="jogar" disabled>Carregando</button>
+</main>
+<script src="index.js"></script>
+<script>
+{
+  const CFG = /*CFG*/{};
+  const $ = i => document.getElementById(i), tela = $('canvas'), capa = $('capa'), botao = $('jogar'), ajuda = $('ajuda');
+  const toque = 'ontouchstart' in window && Math.min(screen.width, screen.height) < 1100;
+  const NIVEIS = toque ? [720, 600, 500, 420] : [1080, 900, 720, 600]; let nivel = 0, deitado = false, aberto = false;
+
+  // A tela do jogo é sempre deitada: com o celular em pé, ela gira 90 graus e o toque acompanha.
+  function mede() {
+    const w = innerWidth, h = innerHeight; deitado = toque && h > w * 1.05;
+    const L = deitado ? h : w, A = deitado ? w : h, alvo = Math.min(A * Math.min(devicePixelRatio || 1, 2), NIVEIS[nivel]), k = alvo / A;
+    tela.style.width = L + 'px'; tela.style.height = A + 'px'; tela.style.transform = 'translate(-50%,-50%)' + (deitado ? ' rotate(90deg)' : '');
+    const cw = Math.round(L * k), ch = Math.round(A * k); if (tela.width !== cw || tela.height !== ch) { tela.width = cw; tela.height = ch; }
+    ajuda.textContent = toque ? (deitado ? 'Vire o celular de lado para jogar.' : 'Toque nos botões da tela para jogar.') : 'A e D andam, espaço pula, Shift desvia, J ou clique ataca, Q abre o livro.';
+  }
+  window.posicaoNaTela = (e, r) => deitado ? [(e.clientY - r.y) * tela.width / r.height, (r.right - e.clientX) * tela.height / r.width] : [(e.clientX - r.x) * tela.width / r.width, (e.clientY - r.y) * tela.height / r.height];
+  addEventListener('resize', mede); addEventListener('orientationchange', () => setTimeout(mede, 250)); mede();
+
+  // Baixa os arquivos do jogo já na capa, com o andamento de verdade.
+  const total = CFG.arquivos.reduce((s, a) => s + a.bytes, 0); let lidos = 0;
+  const anda = () => { const p = Math.min(lidos / total, 1); $('barra').firstElementChild.style.width = p * 100 + '%'; if (!aberto && p < 1) botao.textContent = 'Carregando ' + Math.floor(p * 100) + '%'; };
+  async function baixa(a) {
+    for (let vez = 0; ; vez++) {
+      let meu = 0;
+      try {
+        const r = await fetch(a.nome); if (!r.ok) throw Error(a.nome + ' ' + r.status);
+        const rd = r.body.getReader(), partes = [];
+        for (;;) { const { done, value } = await rd.read(); if (done) break; partes.push(value); meu += value.length; lidos += value.length; anda(); }
+        return new Blob(partes).slice(a.corta || 0);
+      } catch (e) { lidos -= meu; if (vez > 2) throw e; await new Promise(r => setTimeout(r, 900 * (vez + 1))); }
+    }
+  }
+  const pronto = (async () => {
+    const b = await Promise.all(CFG.arquivos.map(baixa)); const junta = t => new Blob(CFG.arquivos.flatMap((a, i) => a.de === t ? [b[i]] : []), { type: t === 'motor' ? 'application/wasm' : 'application/octet-stream' });
+    return { motor: junta('motor'), dados: junta('dados') };
+  })();
+  pronto.then(() => { botao.disabled = false; botao.textContent = 'Jogar'; $('barra').style.visibility = 'hidden'; }, e => { botao.textContent = 'Não carregou'; ajuda.textContent = 'A conexão falhou no meio. Recarregue a página para tentar de novo.'; console.error(e); });
+
+  botao.addEventListener('click', async () => {
+    if (aberto) return; aberto = true; botao.disabled = true; botao.textContent = 'Abrindo o livro';
+    const p = await pronto, F = window.fetch.bind(window);
+    window.fetch = async (u, o) => { const n = String(u.url || u); return n.endsWith('index.pck') ? new Response(p.dados) : n.endsWith('index.wasm') ? new Response(p.motor, { headers: { 'Content-Type': 'application/wasm' } }) : F(u, o); };
+    const jogo = new Engine({ args: [], canvas: tela, canvasResizePolicy: 0, ensureCrossOriginIsolationHeaders: false, executable: 'index', experimentalVK: false, fileSizes: { 'index.pck': p.dados.size, 'index.wasm': p.motor.size }, focusCanvas: true, gdextensionLibs: [], onPrint: (...t) => console.log(...t), onPrintError: (...t) => console.warn(...t) });
+    try { await jogo.startGame({ onProgress() {} }); window.fetch = F; mede(); tela.focus(); capa.classList.add('some'); setTimeout(() => capa.remove(), 700); vigia(); }
+    catch (e) { console.error(e); botao.textContent = 'Não abriu'; ajuda.textContent = 'Este navegador não conseguiu abrir o jogo em 3D (WebGL 2).'; }
+  });
+
+  // Se o aparelho não acompanha, diminui a resolução aos poucos em vez de travar.
+  function vigia() {
+    let n = 0, t0 = performance.now() + 9000, ruins = 0;
+    const passo = t => {
+      requestAnimationFrame(passo); if (document.hidden || t < t0) { n = 0; if (document.hidden) t0 = t + 1500; return; }
+      if (++n === 1) { t0 = t; passo.ini = t; } const d = t - passo.ini;
+      if (d > 3000) { const fps = n * 1000 / d; ruins = fps < (toque ? 40 : 45) ? ruins + 1 : 0; if (ruins > 1 && nivel < NIVEIS.length - 1) { nivel++; ruins = 0; mede(); } n = 0; }
+    };
+    requestAnimationFrame(passo);
+  }
+}
+</script>
+</body>
+</html>

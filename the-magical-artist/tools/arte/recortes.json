@@ -1,9 +1,9 @@
 {
  "rosa_a": {"de": "ar_rosa_1", "alt": 9},
- "ouro_a": {"de": "ar_ouro_1", "alt": 10},
- "pinho_a": {"de": "ar_pinho_1", "alt": 9},
+ "ouro_a": {"de": "ar_ouro_1", "alt": 10, "afunda": 0.06},
+ "pinho_a": {"de": "ar_pinho_1", "alt": 9, "branco": 0.88, "afunda": 0.085},
  "bambu_a": {"de": "ar_bambu_1", "alt": 8},
- "bordo_a": {"de": "ar_bordo_1", "alt": 10},
+ "bordo_a": {"de": "ar_bordo_1", "alt": 10, "afunda": 0.045},
  "flor_a": {"de": "mt_flor_1", "alt": 1.2, "tipo": "moita", "lado": 640},
  "mato_a": {"de": "mt_mato_1", "alt": 1.1, "tipo": "moita", "lado": 768},
  "galho_a": {"de": "mt_galho_1", "alt": 2.2, "tipo": "galho", "lado": 900},

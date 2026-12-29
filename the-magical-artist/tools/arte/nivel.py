@@ -6,8 +6,8 @@ from malha import Malha, grava_glb, faces_grade
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(AQUI, '..', '..'); PECAS = os.path.join(RAIZ, 'assets/environments/pecas')
 suave = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 COPAS = json.load(open(os.path.join(RAIZ, 'data/copas.json')))
-PROP = {k: v['prop'] for k, v in json.load(open(os.path.join(RAIZ, 'data/recortes.json'))).items()}
-VARIAS = {t: [k for k in PROP if k.rsplit('_', 1)[0] == t] or [k for k in PROP if k[:2] != 'h_'][:1] for t in ('rosa', 'ouro', 'pinho', 'bambu', 'bordo', 'flor', 'mato', 'galho')}
+REC = json.load(open(os.path.join(RAIZ, 'data/recortes.json'))); PROP = {k: v['prop'] for k, v in REC.items()}
+VARIAS = {t: [k for k in PROP if k.rsplit('_', 1)[0] == t] for t in ('rosa', 'ouro', 'pinho', 'bambu', 'bordo', 'flor', 'mato', 'galho')}; VARIAS['mato'] = VARIAS['mato'] or VARIAS['flor']
 # pegada de cada peça no chão (largura, fundo) para a sombra de contato e para o capim não nascer dentro
 PE = dict(casa_a=(5.2, 5.6), casa_b=(5.8, 5.8), casa_c=(4.9, 4.8), casa_d=(4.0, 4.2), barril=(.9, .8), vaso=(.7, .7), lenha=(2.5, .9), cerca_bambu=(2.6, .3), bandeira=(.5, .5), poco=(2.2, 1.8), torre=(3.4, 3.4), castelo=(15, 13), torre_canto=(6.6, 6.2), muralha=(8, 3), pagode=(5.8, 5.8), poste=(.5, .5), varal=(4, .5), cerca=(2.6, .3), banca=(2.7, 1.5), pote=(.8, .8), caixote=(.9, .9), rolos=(1.3, .7), rocha_a=(3.2, 1.9), rocha_b=(3.2, 1.9), rocha_c=(1.4, .9), coluna_a=(1.4, 1.4), coluna_b=(2.4, 1.6), arco=(4.6, 1.2), parede_ruina=(5.8, 1.4), monumento=(3.2, 3.2), onca_pedra=(2.6, 2.0), lanterna_pedra=(.9, .9), portico=(0, 0), ponte=(0, 0), laje=(4.4, 4.2))
 RAMPA = dict(rosa=0, amarelo=1, capim=2, moita=3, urze=4, branco=5, tinta=6, seco=7, pinho=8, bambu=9)
@@ -22,7 +22,7 @@ def ruido2(x, z, esc=1., sem=0):
 
 class Fase:
     def __init__(s, nome, perfil, x0, x1):
-        s.nome, s.x0, s.x1 = nome, x0, x1; s.perfil = np.array(perfil, float); s.buracos, s.pecas, s.folhas, s.cartoes, s.colisores, s.luzes, s.marcos, s.zonas = [], [], [], [], [], [], {}, []; s.g = np.random.default_rng(7); s.relevo = lambda x, z: 0 * x; s.mascaras = None; s.troncos = []
+        s.nome, s.x0, s.x1 = nome, x0, x1; s.perfil = np.array(perfil, float); s.buracos, s.pecas, s.folhas, s.cartoes, s.colisores, s.luzes, s.marcos, s.zonas = [], [], [], [], [], [], {}, []; s.raios = []; s.g = np.random.default_rng(7); s.relevo = lambda x, z: 0 * x; s.mascaras = None; s.troncos = []
     def cam(s, x): return np.interp(x, s.perfil[:, 0] + np.arange(len(s.perfil)) * 1e-6, s.perfil[:, 1])                    # altura do caminho
     def cam_suave(s, x):
         """O mesmo caminho sem degraus: é o que vale longe da faixa por onde se anda."""
@@ -37,7 +37,8 @@ class Fase:
         if nome in COPAS: s.copa(nome, x, y, z, yaw, esc)
         if marca: s.marcos[marca] = [x, y, z, yaw]
     # ---- pinturas em cartão (árvores, moitas, horizontes): [nome, x, y, z, altura, espelho, tom, vento, modo]  modo 1 = horizonte, 2 = só sombra
-    def cartao(s, nome, x, z, alt, esp=0, tom=.5, vento=.6, modo=0, y=None, afunda=.03):
+    def cartao(s, nome, x, z, alt, esp=0, tom=.5, vento=.6, modo=0, y=None, afunda=None):
+        afunda = REC[nome].get('afunda', .03) if afunda is None else afunda
         s.cartoes.append([nome, round(float(x), 2), round(float(s.alt(x, z)) - afunda * alt if y is None else y, 3), round(float(z), 2), round(float(alt), 2), esp or int(s.g.choice([-1, 1])), round(float(tom), 2), vento, modo])
     def arvore(s, tipo, x, z, alt, esp=0, tom=None, petalas=None):
         """Árvore pintada, com a sombra do tronco e as pétalas que já caíram."""
@@ -98,7 +99,7 @@ class Fase:
         s.n_chao = k
 
     def grava(s):
-        s.folhas.sort(key=lambda f: f[0]); F = [[int(round(v * 100)) for v in f] for f in s.folhas]; d = dict(nome=s.nome, limites=[s.x0, s.x1], perfil=[[round(float(a), 3), round(float(b), 3)] for a, b in s.perfil], buracos=[list(b) for b in s.buracos], chao=s.n_chao, pecas=s.pecas, colisores=s.colisores, marcos={k: [round(float(q), 3) for q in v] for k, v in s.marcos.items()}, zonas=s.zonas, cartoes=s.cartoes, folhas=F); os.makedirs(os.path.join(RAIZ, 'data/fases'), exist_ok=True); json.dump(d, open(os.path.join(RAIZ, f'data/fases/{s.nome}.json'), 'w'), separators=(',', ':')); print(s.nome, 'peças', len(s.pecas), 'cartões', len(s.cartoes), 'folhas', len(F), 'chão', s.n_chao)
+        s.folhas.sort(key=lambda f: f[0]); F = [[int(round(v * 100)) for v in f] for f in s.folhas]; d = dict(nome=s.nome, limites=[s.x0, s.x1], perfil=[[round(float(a), 3), round(float(b), 3)] for a, b in s.perfil], buracos=[list(b) for b in s.buracos], chao=s.n_chao, pecas=s.pecas, colisores=s.colisores, marcos={k: [round(float(q), 3) for q in v] for k, v in s.marcos.items()}, zonas=s.zonas, cartoes=s.cartoes, raios=s.raios, folhas=F); os.makedirs(os.path.join(RAIZ, 'data/fases'), exist_ok=True); json.dump(d, open(os.path.join(RAIZ, f'data/fases/{s.nome}.json'), 'w'), separators=(',', ':')); print(s.nome, 'peças', len(s.pecas), 'cartões', len(s.cartoes), 'folhas', len(F), 'chão', s.n_chao)
 
 
 # ================================================================ Mundo 1: vila, floresta, serra, muralha e castelo
@@ -170,7 +171,10 @@ def mundo1():
             x += cada
     moitas(-18, 44, -5.6, -3.7, 3.4, ['flor', 'mato', 'mato'], (.8, 1.25)); moitas(-18, 44, -12, -8.5, 3.0, ['flor', 'mato'], (1.1, 1.7)); moitas(44, 101, -5.8, -3.6, 2.8, ['mato', 'flor', 'mato'], (.9, 1.5)); moitas(44, 101, -13, -7., 2.6, ['mato', 'flor'], (1.2, 2.)); moitas(101, 139, -4.6, -3.4, 5.5, ['mato'], (.8, 1.2)); moitas(163, 204, -9, -4.6, 6., ['mato', 'flor'], (.9, 1.4))
     moitas(-17, 44, 5.5, 6.3, 5.2, ['mato', 'flor', 'mato'], (.75, 1.1), (.30, .42)); moitas(44, 81, 5.5, 6.4, 4.0, ['mato', 'mato', 'flor'], (.9, 1.35), (.26, .40)); moitas(97, 103, 5.5, 6.2, 3., ['mato'], (.9, 1.3), (.26, .40)); moitas(164, 203, 5.6, 6.4, 7., ['mato'], (.8, 1.2), (.26, .38))
-    for x, e, y in ((-13.2, 1, 3.1), (1.4, -1, 3.2), (17.0, 1, 3.15), (30.6, -1, 3.2), (44.6, 1, 3.1), (56.4, -1, 3.45), (68.0, 1, 3.5), (100.2, -1, 3.1)): C(VARIAS['galho'][0], x, 4.7, 2.1, e, .40, 1.2, y=float(f.alt(x, 0)) + y)
+    for x, e, y in ((-13.2, 1, 3.1), (1.4, -1, 3.2), (17.0, 1, 3.15), (30.6, -1, 3.2), (44.6, 1, 3.1), (56.4, -1, 3.45), (68.0, 1, 3.5), (100.2, -1, 3.1)): VARIAS['galho'] and C(VARIAS['galho'][0], x, 4.7, 2.1, e, .40, 1.2, y=float(f.alt(x, 0)) + y)
+    # ---- raios de sol entre as copas
+    for x0, x1, cada, forca in ((-17, 44, 4.6, .15), (45, 101, 2.5, .23), (164, 203, 7., .13)):
+        for x in np.arange(x0, x1, cada): z = f.g.uniform(-7.5, -2.4); f.raios.append([round(float(v), 2) for v in (x + f.g.uniform(-1, 1), f.alt(x, 0) + 3.4, z, f.g.uniform(1.1, 3.0), f.g.uniform(8.5, 11), forca * f.g.uniform(.6, 1.25))])
     f.zonas = [dict(nome='Vila em Branco', x=[-18, 45], fundo='bg_vila', nevoa=[.97, .70, .62, .80], sombra=[.55, .48, .74], sol=[1, .95, .88], alcance=[-9, -38], bruma=.8, copas=.80, cam=[12., 4.6, 2.0]), dict(nome='Floresta dos Ipês', x=[45, 101], fundo='bg_floresta', nevoa=[1., .80, .64, .80], sombra=[.58, .48, .68], sol=[1, .95, .86], alcance=[-7.6, -29], bruma=.9, copas=1., cam=[12.2, 4.4, 2.1]), dict(nome='Serra do Vento', x=[101, 139], fundo='bg_serra', nevoa=[.74, .66, .88, .9], sombra=[.48, .49, .78], sol=[.98, .93, .95], alcance=[-8, -40], bruma=1., copas=.15, cam=[13., 4.8, 2.3]), dict(nome='Muralha', x=[139, 163], fundo='bg_castelo', nevoa=[.66, .56, .78, .85], sombra=[.46, .45, .76], sol=[.98, .90, .92], alcance=[-12, -48], bruma=.8, copas=.20, cam=[12.6, 3.6, 2.3]), dict(nome='Pátio do Castelo', x=[163, 204], fundo='bg_castelo', nevoa=[.60, .50, .74, .80], sombra=[.45, .43, .74], sol=[.98, .90, .92], alcance=[-24, -92], bruma=.34, copas=.35, cam=[14., 1.6, 3.0])]
     f.chao(); f.grava()
 

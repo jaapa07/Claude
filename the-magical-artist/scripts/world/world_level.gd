@@ -41,6 +41,7 @@ func monta(nome: String) -> void:
 	_pecas()
 	_folhas()
 	_recortes()
+	_raios()
 	_colisores()
 	_agua()
 	_longe()
@@ -186,6 +187,36 @@ func _recortes() -> void:
 		no.extra_cull_margin = 9.0
 		var tipo := int(k.get_slice("|", 2))
 		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if tipo == 2 else (GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tipo == 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+		add_child(no)
+
+## Raios de sol: [x, y, z, largura, comprimento, força].
+func _raios() -> void:
+	var lista: Array = dados.get("raios", [])
+	if lista.is_empty(): return
+	var q := QuadMesh.new()
+	var grupos := {}
+	for r in lista:
+		var k := floori(r[0] / 40.0)
+		if not grupos.has(k): grupos[k] = []
+		grupos[k].append(r)
+	var m := shader("raio")
+	m.render_priority = 2
+	for k: int in grupos:
+		var l: Array = grupos[k]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = q
+		mm.instance_count = l.size()
+		for i in l.size():
+			var r: Array = l[i]
+			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(r[3], r[4], 1.0)), Vector3(r[0], r[1], r[2])))
+			mm.set_instance_custom_data(i, Color(fposmod(r[0] * 0.61 + r[2] * 0.37, 1.0), r[5], 0.0, 0.0))
+		var no := MultiMeshInstance3D.new()
+		no.multimesh = mm
+		no.material_override = m
+		no.extra_cull_margin = 6.0
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(no)
 
 func _colisores() -> void:
