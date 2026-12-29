@@ -28,7 +28,7 @@ ESQ = dict(
 
 
 def denso(nome):
-    K = PECAS[nome]; d = np.load(os.path.join(VOL, nome + '.npz')); V, F, _, _ = limpa(d['V'].astype(float), d['F'].astype(np.int64)); esc = K['alt'] / np.ptp(V[:, 1]); g = np.radians(K['giro']); G = np.array([[np.cos(g), 0, np.sin(g)], [0, 1, 0], [-np.sin(g), 0, np.cos(g)]]); return (V - [0, V[:, 1].min(), 0]) @ G.T * esc
+    K = PECAS[nome]; d = np.load(os.path.join(VOL, K.get('vol', nome) + '.npz')); V, F, _, _ = limpa(d['V'].astype(float), d['F'].astype(np.int64)); esc = K['alt'] / np.ptp(V[:, 1]); g = np.radians(K['giro']); G = np.array([[np.cos(g), 0, np.sin(g)], [0, 1, 0], [-np.sin(g), 0, np.cos(g)]]); return (V - [0, V[:, 1].min(), 0]) @ G.T * esc
 
 def pele(nome, p, f):
     E = ESQ[nome]; pos = {n: np.array(q, float) for n, _, q in E['j']}; pai = {n: a for n, a, _ in E['j']}; filhos = {n: [m for m in pos if pai[m] == n] for n in pos}; V = denso(nome); g = PECAS[nome]['alt'] / 96; lo = V.min(0) - 3 * g; n = np.ceil((V.max(0) + 3 * g - lo) / g).astype(int) + 1; S = np.zeros(n, bool); S[tuple(np.round((V - lo) / g).astype(int).T)] = True

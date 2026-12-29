@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled;
 // Contorno de pincel: o modelo inflado e visto por dentro. A espessura varia como traço à mão.
 #include "res://assets/shaders/ink.gdshaderinc"
+#include "res://assets/shaders/quebra.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_linear_mipmap, hint_default_black;
 uniform float largura = 2.4;
@@ -14,12 +15,13 @@ uniform bool do_mundo = false;
 uniform vec4 portal = vec4(0.0);
 
 varying vec3 v_wp;
+varying float v_alt;
 
 void vertex() {
-	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 w = (MODEL_MATRIX * vec4(sombra > 0.001 || sem_rosto > 0.001 ? pedaco(VERTEX, COLOR.b, COLOR.a, UV2.y, TIME) : VERTEX, 1.0)).xyz;
 	vec3 f = INV_VIEW_MATRIX[2].xyz;
 	w -= f * dot(w - pivo, f) * chato * 0.985;
-	v_wp = w;
+	v_wp = w; v_alt = w.y - MODEL_MATRIX[3].y;
 	vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w, 1.0);
 	vec3 nv = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * NORMAL;
 	vec2 d = normalize((PROJECTION_MATRIX * vec4(nv, 0.0)).xy + vec2(1e-5));
@@ -38,6 +40,14 @@ void fragment() {
 		if (n < some * 1.08 - 0.04) discard;
 	}
 	vec3 c = mix(cor.rgb, texture(tex, UV).rgb * 0.35, cor_da_peca);
+	if (sombra > 0.001 || sem_rosto > 0.001) {
+		float f1 = texture(ink_tex, v_wp.xy * 0.55 + vec2(TIME * 0.015, -TIME * 0.05)).r, f2 = texture(ink_tex, v_wp.xy * 1.4 + vec2(-TIME * 0.02, -TIME * 0.09)).a;
+		if (sombra > 0.6 && f1 * 0.7 + f2 * 0.3 + v_alt * 3.4 < smoothstep(0.6, 1.0, sombra) * 0.60) discard;
+		float k = smoothstep(0.0, 0.4, max(sombra, sem_rosto)), dentro = smoothstep(0.20, 0.62, abs(dot(normalize(NORMAL), VIEW)));      // o que se vê pelos buracos é o oco da pessoa
+		vec3 luz = cor_da_fenda(f1, TIME);
+		vec3 oco = mix(vec3(0.010, 0.006, 0.030), mix(luz, ROXO, sem_rosto * 0.6) * 0.50, smoothstep(0.50, 0.86, f1 * 0.6 + f2 * 0.4));
+		c = mix(c, mix(mix(vec3(0.05, 0.10, 0.60), ROXO * 0.62, smoothstep(0.5, 0.9, sombra)) * (0.55 + f1), oco, dentro), k);
+	}
 	if (do_mundo) {
 		float b;
 		c = mix(vec3(0.30, 0.27, 0.32), c, cor_do_mundo(v_wp, b));

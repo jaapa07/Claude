@@ -17,6 +17,7 @@ var _buracos: Array = []
 var _mat_folhas: ShaderMaterial
 var _mat_fundo: ShaderMaterial
 var _mat_petalas: ShaderMaterial
+var _mat_recortes := {}
 var _fundo: MeshInstance3D
 var _castelo: MeshInstance3D
 var _bruma: Array[MeshInstance3D] = []
@@ -39,6 +40,7 @@ func monta(nome: String) -> void:
 	_chao(nome)
 	_pecas()
 	_folhas()
+	_recortes()
 	_colisores()
 	_agua()
 	_longe()
@@ -82,7 +84,7 @@ func _pecas() -> void:
 	var halos: Array = []
 	for p in dados.pecas:
 		if not WorldKit.existe(p[0]): continue
-		var mi := WorldKit.peca(p[0])
+		var mi := WorldKit.peca(p[0], pecas.get(p[0], []).size())
 		add_child(mi)
 		mi.position = Vector3(p[1], p[2], p[3])
 		mi.rotation_degrees.y = p[4]
@@ -146,6 +148,45 @@ func _folhas() -> void:
 		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(no)
 		i = j
+
+## Árvores, moitas e horizontes pintados (tools/arte/recortes.py): cartões que olham para a câmera, agrupados por pintura.
+## Cada um: [nome, x, y, z, altura, espelho (1 ou -1), tom, vento, modo], com modo 0 = normal, 1 = horizonte (não gira), 2 = só a sombra.
+func _recortes() -> void:
+	var lista: Array = dados.get("cartoes", [])
+	if lista.is_empty(): return
+	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/recortes.json"))
+	var grupos := {}
+	for c in lista:
+		if not info.has(c[0]): continue
+		var k := "%s|%d|%d" % [c[0], floori(c[1] / 40.0), int(c[8]) if c[8] == 2 else (3 if c[3] < -15.0 else 0)]
+		if not grupos.has(k): grupos[k] = []
+		grupos[k].append(c)
+	var q := QuadMesh.new()
+	q.center_offset = Vector3(0, 0.5, 0)
+	q.subdivide_depth = 5; q.subdivide_width = 2
+	for k: String in grupos:
+		var l: Array = grupos[k]; var nome: String = l[0][0]; var d: Dictionary = info[nome]
+		if not _mat_recortes.has(nome):
+			var m := shader("recorte")
+			m.set_shader_parameter("pintura", load("res://assets/environments/recortes/%s.webp" % nome))
+			m.set_shader_parameter("pe", d.pe)
+			_mat_recortes[nome] = m
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = q
+		mm.instance_count = l.size()
+		for i in l.size():
+			var c: Array = l[i]
+			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(c[4] * d.prop * c[5], c[4], 1.0)), Vector3(c[1], c[2], c[3])))
+			mm.set_instance_custom_data(i, Color(fposmod(c[1] * 0.37 + c[3] * 0.73, 1.0), c[6], c[7], 1.0 if c[8] == 1 else 0.0))
+		var no := MultiMeshInstance3D.new()
+		no.multimesh = mm
+		no.material_override = _mat_recortes[nome]
+		no.extra_cull_margin = 9.0
+		var tipo := int(k.get_slice("|", 2))
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if tipo == 2 else (GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tipo == 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+		add_child(no)
 
 func _colisores() -> void:
 	var c := StaticBody3D.new()
@@ -277,13 +318,15 @@ func acompanha(cam: Camera3D, foco: Vector3, dt: float) -> void:
 	_mat_petalas.set_shader_parameter("centro", foco + Vector3(0, 3.4, -2.0))
 
 func _aplica_ar(z: Dictionary, k: float) -> void:
-	var alvo := {n = Vector4(z.nevoa[0], z.nevoa[1], z.nevoa[2], z.nevoa[3]), s = Vector4(z.sombra[0], z.sombra[1], z.sombra[2], 1), a = Vector3(z.alcance[0], z.alcance[1], z.bruma), c = Color(z.sol[0], z.sol[1], z.sol[2])}
+	var alvo := {n = Vector4(z.nevoa[0], z.nevoa[1], z.nevoa[2], z.nevoa[3]), s = Vector4(z.sombra[0], z.sombra[1], z.sombra[2], 1), a = Vector4(z.alcance[0], z.alcance[1], z.bruma, z.get("copas", 0.0)), c = Color(z.sol[0], z.sol[1], z.sol[2])}
 	if _ar.is_empty(): _ar = alvo
 	_ar.n = _ar.n.lerp(alvo.n, k); _ar.s = _ar.s.lerp(alvo.s, k); _ar.c = _ar.c.lerp(alvo.c, k); _ar.a = _ar.a.lerp(alvo.a, k)
 	var n := Color(_ar.n.x, _ar.n.y, _ar.n.z).srgb_to_linear(); var s := Color(_ar.s.x, _ar.s.y, _ar.s.z).srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("nevoa", Vector4(n.r, n.g, n.b, _ar.n.w))
 	RenderingServer.global_shader_parameter_set("sombra_cor", Vector4(s.r, s.g, s.b, 1))
 	RenderingServer.global_shader_parameter_set("nevoa_alc", Vector4(_ar.a.x, _ar.a.y, 0.0, 0.01))
+	RenderingServer.global_shader_parameter_set("rendilhado", _ar.a.w)
 	for i in 3: _bruma[i].material_override.set_shader_parameter("forca", [0.42, 0.55, 0.70][i] * _ar.a.z)
 	sol.light_color = _ar.c
 	_mat_folhas.set_shader_parameter("sol_cor", Vector3(_ar.c.r, _ar.c.g, _ar.c.b))
+	for m: ShaderMaterial in _mat_recortes.values(): m.set_shader_parameter("sol_cor", Vector3(_ar.c.r, _ar.c.g, _ar.c.b))

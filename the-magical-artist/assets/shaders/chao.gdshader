@@ -46,7 +46,7 @@ void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
 		float n = texture(ink_tex, v_wp.xz * 0.21).a - 0.5;
 		float k = (dot(NORMAL, LIGHT) * 0.5 + 0.5) * mix(0.40, 1.0, clamp(ATTENUATION, 0.0, 1.0)) - (1.0 - v_c.r) * 0.62 + n * 0.08;
-		DIFFUSE_LIGHT += mix(mix(vec3(0.63, 0.60, 0.63), sombra_cor.rgb, v_cor) * mix(0.66, 1.0, smoothstep(0.10, 0.36, k)), vec3(1.0), smoothstep(0.50, 0.56, k)) * LIGHT_COLOR / PI;
+		DIFFUSE_LIGHT += mix(mix(vec3(0.63, 0.60, 0.63), sombra_cor.rgb, v_cor) * mix(0.66, 1.0, smoothstep(0.10, 0.36, k)), vec3(1.0), smoothstep(0.50, 0.56, k) * sol_filtrado(v_wp, 1.0)) * LIGHT_COLOR / PI;
 	} else {
 		DIFFUSE_LIGHT += ATTENUATION * LIGHT_COLOR / PI;
 	}

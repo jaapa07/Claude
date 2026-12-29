@@ -17,7 +17,7 @@ void vertex() {
 	vec2 q = UV * 0.984 + 0.008;
 	v_uv = (vec2(mod(ficha, 4.0), floor(ficha / 4.0)) + q) / 4.0;
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	bool haste = ficha > 3.5 && ficha != 10.0 && ficha < 12.0;
+	bool haste = ficha > 3.5 && ficha != 10.0 && (ficha < 12.0 || ficha == 14.0);
 	v_wp = balanca(w, INSTANCE_CUSTOM.w * (haste ? (1.0 - UV.y) * 1.3 : 0.55));
 	v_n = vec4(COLOR.rgb * 2.0 - 1.0, COLOR.a);
 	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(v_wp, 1.0);
@@ -35,7 +35,7 @@ void fragment() {
 	c = mix(c, e * 0.32, smoothstep(0.16, 0.05, t.r) * 0.75);
 	c = mix(c, vec3(1.0, 0.95, 0.84) * (0.45 + 0.6 * t.r), step(0.3, t.g) * step(t.g, 0.8));
 	c = mix(c, mix(vec3(0.07, 0.05, 0.15), vec3(0.75, 0.80, 1.0), t.r * t.r), step(0.8, t.g));
-	c *= mix(sombra_cor.rgb * 1.12, sol_cor, smoothstep(0.26, 0.52, v));
+	c *= mix(sombra_cor.rgb * 1.12, sol_cor, smoothstep(0.26, 0.52, v) * mix(1.0, sol_filtrado(v_wp, 1.0), 0.8));
 	float borda, cor = cor_do_mundo(v_wp, borda);
 	if (cor < 0.999) c = mix(mix(vec3(0.42, 0.39, 0.45), PAPEL * 0.99, smoothstep(0.14, 0.34, t.r - (1.0 - v_n.w) * 0.1)), c, cor);
 	float ne = ar(v_wp), es = escuro();

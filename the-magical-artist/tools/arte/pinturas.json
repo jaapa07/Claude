@@ -1,0 +1,83 @@
+{
+ "casa_a": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Old japanese cottage, thick layered straw thatch roof with moss, wooden veranda, glowing paper windows, red curtain, weathered wood grain, wild flowers and grass"
+ },
+ "casa_b": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Two storey japanese wooden inn, deep blue ceramic tiled roofs, red balcony railing, glowing paper windows, hanging lanterns, weathered dark timber, ivy, flower pots"
+ },
+ "casa_c": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Japanese market shop with open front, deep blue ceramic tiled roof, red striped awning, shelves full of paper scrolls, ink jars on the counter, dark timber"
+ },
+ "casa_d": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Old japanese storehouse with white plaster walls, dark blue tiled roof, blue tile lattice at the base, heavy wooden door, small barred window, stone foundation, ivy"
+ },
+ "torre": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Tall fantasy tower shaped like a giant calligraphy paintbrush, red lacquered wood, gold rings, round windows, dark blue ink tip, stone base with moss"
+ },
+ "castelo": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Majestic japanese castle keep, white plaster walls, dark blue tiled curved roofs with gold ornaments, massive mossy stone base, dark wood"
+ },
+ "torre_canto": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Japanese castle corner watchtower, white plaster walls, dark blue tiled curved roofs with gold ornaments, massive mossy stone base, dark wood"
+ },
+ "pagode": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Five storey red japanese pagoda, vermilion wood beams, dark blue tiled curved roofs, golden spire, white walls, stone base"
+ },
+ "pedras": {
+  "pecas": [
+   "rocha_a",
+   "rocha_b",
+   "rocha_c",
+   "coluna_b"
+  ],
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Mossy boulders and broken ancient stone column ruins, lichen, cracks, small ferns, violet shadows, grass"
+ },
+ "ruinas": {
+  "pecas": [
+   "coluna_a",
+   "arco",
+   "parede_ruina",
+   "altar"
+  ],
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Ancient overgrown stone ruins, column, broken arch, crumbling wall, round altar, moss, ivy, blue ink stains, violet shadows"
+ },
+ "estatuas": {
+  "pecas": [
+   "monumento",
+   "onca_pedra",
+   "lanterna_pedra",
+   "poco"
+  ],
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Weathered stone statues with moss, stone eagle, stone guardian jaguar, japanese stone lantern, old stone well with tiled roof"
+ },
+ "coisas_a": {
+  "pecas": [
+   "barril",
+   "vaso",
+   "lenha",
+   "caixote"
+  ],
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Village props, wooden barrel with ladle, glazed blue ceramic pot, stacked firewood, wooden crate with paper scrolls, detailed wood grain"
+ },
+ "coisas_b": {
+  "pecas": [
+   "pote",
+   "rolos",
+   "banca",
+   "poste"
+  ],
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Village props, ceramic ink jar with brushes, pile of blue and cream paper scrolls, market stall with red cloth awning, red lamp post with paper lantern"
+ },
+ "coisas_c": {
+  "pecas": [
+   "cerca",
+   "cerca_bambu",
+   "ponte",
+   "varal"
+  ],
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Weathered wooden fence, bamboo fence tied with rope, red arched japanese bridge, wooden drying posts, detailed wood grain, moss"
+ },
+ "portico": {
+  "texto": "anime film background art, detailed gouache painting, rich brushwork, golden hour light. Giant japanese torii gate, red lacquered wood pillars, blue top beam, gold rings, stone feet, hanging paper lanterns, weathered paint"
+ }
+}

@@ -4,10 +4,21 @@ global uniform sampler2D ink_tex : repeat_enable, filter_linear_mipmap;
 global uniform float world_front;   // até este x o mundo já tem cor
 global uniform vec4 aura;           // xyz = centro, w = raio da cor em volta do Sakray
 
+global uniform sampler2D luz_folhas : repeat_enable, filter_linear_mipmap;
+global uniform float rendilhado;    // quanto as copas filtram o sol nesta região (0 = céu aberto)
+
 const vec3 PAPEL = vec3(0.93, 0.87, 0.745);
 const vec3 TINTA = vec3(0.045, 0.05, 0.13);
 
 float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+
+// Sol que passa entre as folhas, descendo na direção da luz: 1 = sol, 0 = sombra de folha. No chão as manchas se alongam para ler bem na câmera baixa.
+float sol_filtrado(vec3 wp, float deitado) {
+	vec2 v = vec2(sin(TIME * 0.31 + wp.x * 0.05), cos(TIME * 0.23)) * 0.05;
+	vec2 p = deitado > 0.6 ? vec2(wp.x - 0.549 * wp.y, (wp.z - 0.755 * wp.y) * 0.42) : vec2(wp.x - 0.727 * wp.z, wp.y - 1.324 * wp.z + 3.0);
+	float a = texture(luz_folhas, (p + v) * 0.105).r, b = texture(luz_folhas, (p - v * 1.6) * 0.041 + 0.37).r;
+	return 1.0 - rendilhado * (1.0 - smoothstep(0.12, 0.78, a * 0.68 + b * 0.46));
+}
 
 // 1 = com cor, 0 = apagado. A borda acompanha uma mancha de pincel.
 float cor_do_mundo(vec3 wp, out float borda) {

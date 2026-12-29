@@ -5,6 +5,7 @@ const PASTA := "res://assets/environments/pecas/"
 static var _malhas := {}
 static var _mats := {}
 static var _luzes := {}
+static var _pinturas := {}
 
 static func material(quadro := false) -> ShaderMaterial:
 	if not _mats.has(quadro):
@@ -43,8 +44,32 @@ static func luzes(nome: String) -> Array:
 	if _luzes.is_empty(): _luzes = JSON.parse_string(FileAccess.get_file_as_string("res://data/luzes.json"))
 	return _luzes.get(nome, [])
 
-static func peca(nome: String) -> MeshInstance3D:
+## `variante` escolhe entre as pinturas da peça (a mesma casa com outra cara).
+static func peca(nome: String, variante := 0) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = nome
 	mi.mesh = malha(nome)
+	var m := pintado(nome, variante)
+	if m: mi.set_surface_override_material(0, m)
 	return mi
+
+## Material com a pintura projetada de data/pintura.json (feita por tools/arte/pincel.py).
+static func pintado(nome: String, variante := 0) -> ShaderMaterial:
+	if _pinturas.is_empty():
+		_pinturas = JSON.parse_string(FileAccess.get_file_as_string("res://data/pintura.json")) if FileAccess.file_exists("res://data/pintura.json") else {"-": []}
+	var l: Array = _pinturas.get(nome, [])
+	if l.is_empty(): return null
+	var p: Dictionary = l[variante % l.size()]
+	if not p.has("mat"):
+		var m: ShaderMaterial = material().duplicate()
+		var v: Array = p.m; var aj := PackedVector3Array()
+		for i in 21: aj.append(Vector3(p.aj[i * 3], p.aj[i * 3 + 1], p.aj[i * 3 + 2]))
+		m.set_shader_parameter("tem_pintura", true)
+		m.set_shader_parameter("pintura", load("res://assets/environments/pintados/%s.webp" % p.arq))
+		m.set_shader_parameter("proj_u", Vector4(v[0], v[1], v[2], v[3]))
+		m.set_shader_parameter("proj_v", Vector4(v[4], v[5], v[6], v[7]))
+		m.set_shader_parameter("proj_z", Vector4(v[8], v[9], v[10], v[11]))
+		m.set_shader_parameter("proj_d", Vector3(p.d[0], p.d[1], p.d[2]))
+		m.set_shader_parameter("ajuste", aj)
+		p.mat = m
+	return p.mat

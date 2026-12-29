@@ -97,6 +97,56 @@ def telhado(p, w, d, sobe, y0, mat='papiro', fil=6, larg=.85, sem=1, cx=0., cz=0
         for e, s in ((q[0], -1), (q[-1], 1)): p.bola('ouro', e + [s * .29, .02, 0], .085, 9, 7); [p.tub('ouro', [e + [s * -.10 - s * .03, 0, 0], e + [s * -.10 + s * .03, 0, 0]], .180, 12, frente=(0, 1, 0))]
         for k in np.linspace(-.32, .32, 3): p.tub('pano', [(k * w + cx - .05, y, cz), (k * w + cx + .05, y, cz)], .176, 12, frente=(0, 1, 0))
 
+def _aguas(w, d, sobe, y0, cx, cz, bico): return lambda t, x, s: np.stack([x + cx, y0 + sobe * np.maximum(1 - t, 0)**1.22 + bico * np.abs(2 * x / w)**3 * (.35 + .65 * t), s * t * d / 2 + cz], -1)
+
+def rolo(p, w, y, cz=0., cx=0., bico=.24, r=.165):
+    """A assinatura da vila: a cumeeira é um papiro enrolado, com ponteiras de laca e ouro."""
+    x = np.linspace(-w / 2 - .28, w / 2 + .28, 9); q = np.stack([x + cx, y + bico * .35 * np.abs(2 * x / w)**3, 0 * x + cz], -1); p.tub('papel', q, r, 14, frente=(0, 1, 0)); p.tub('laca', [q[0] - [.24, -.02, 0], q[0]], [r * .36, r * .45], 8, frente=(0, 1, 0)); p.tub('laca', [q[-1], q[-1] + [.24, .02, 0]], [r * .45, r * .36], 8, frente=(0, 1, 0))
+    for e, s in ((q[0], -1), (q[-1], 1)): p.bola('ouro', e + [s * .29, .02, 0], r * .52, 9, 7); p.tub('ouro', [e + [s * -.13, 0, 0], e + [s * -.07, 0, 0]], r * 1.09, 14, frente=(0, 1, 0))
+    for k in np.linspace(-.32, .32, 3): p.tub('pano', [(k * w + cx - .05, y, cz), (k * w + cx + .05, y, cz)], r * 1.07, 14, frente=(0, 1, 0))
+
+def palha(p, w, d, sobe, y0, sem=1, cx=0., cz=0., bico=.20, grossa=.30, mat='papiro', com_rolo=True):
+    """Telhado de palha: casca grossa, beiral arredondado e aparado à mão."""
+    r = R_(sem); base = _aguas(w, d, sobe, y0, cx, cz, bico); nx, nt = 22, 12; X = np.linspace(-w / 2, w / 2, nx); fr = r.normal(0, .022, (2, nx)); on = r.normal(0, .012, (2, nt, nx))
+    for q, s in enumerate((1, -1)):
+        a, b = np.meshgrid(X, np.linspace(0, 1, nt)); g = grossa * (.55 + .45 * b); P = base(b + fr[q][None] * b / d * 2, a, s) + np.stack([0 * a, g + on[q], s * g * .35], -1); I = base(b, a, s); ae = .62 + .38 * np.clip(b * 3, 0, 1)
+        p.grade(mat, P, np.stack([a, b * np.hypot(d / 2, sobe)], -1), orienta=(P - np.array([0, .6, s * .3])).reshape(-1, 3), ao=ae.ravel())
+        m = np.stack([P[-1], P[-1] * .55 + I[-1] * .45 + np.array([0, -.02, s * .05]), I[-1] - [0, .03, s * .03]]); p.grade(mat, m, np.stack([np.tile(X, (3, 1)), np.repeat([[0.], [.16], [.32]], nx, 1)], -1), orienta=(m - np.array([0, 0, s * .5])).reshape(-1, 3), ao=np.repeat([.9, .72, .52], nx))
+        F = I - [0, .03, 0]; p.grade('madeira', F, np.stack([b * d / 2, a], -1), orienta=(F + [0, .5, 0]).reshape(-1, 3), ao=.62)
+        for x in np.linspace(-w / 2 + .15, w / 2 - .15, max(5, int(w / .55))): c = base(np.linspace(.50, .985, 4), np.full(4, x), s) - [0, .085, 0]; p.tub('madeira', c, .042, 6, quina=4, traco=.7)
+        for x in (-w / 2, w / 2): k = 0 if x < 0 else -1; T = np.stack([P[:, k], I[:, k]]); p.grade(mat, T, np.stack([np.tile(np.linspace(0, d / 2, nt), (2, 1)), np.repeat([[0.], [.3]], nt, 1)], -1), orienta=(T - [np.sign(x) * .5, 0, 0]).reshape(-1, 3), ao=.74)
+    for k in np.linspace(-.44, .44, 6):                                                              # amarras de bambu que prendem a palha
+        for s in (1, -1): c = base(np.array([.02, .10, .19, .27]), np.full(4, k * w), s) + [0, grossa * .72, s * .06]; p.tub('tatame', c, .030, 6, traco=.6)
+    for t in (.12, .24): [p.tub('tatame', base(np.full(7, t), np.linspace(-w / 2 + .1, w / 2 - .1, 7), s) + [0, grossa * .74, s * .07], .026, 6, traco=.5) for s in (1, -1)]
+    if com_rolo: rolo(p, w, y0 + sobe + grossa * .62 + .10, cz, cx, bico)
+
+def telhas(p, w, d, sobe, y0, cx=0., cz=0., bico=.22, passo=.30, com_rolo=True, lados=(1, -1), t0=0.):
+    """Telhado de telha azul: canais, meias-canas em relevo e a ponta redonda de cada fileira no beiral."""
+    base = _aguas(w, d, sobe, y0, cx, cz, bico); n = max(6, int(round(w / passo))); X = np.linspace(-w / 2, w / 2, n + 1)
+    for s in lados:
+        a, b = np.meshgrid(np.linspace(-w / 2, w / 2, 13), np.linspace(t0, 1, 7)); P = base(b, a, s) + [0, .05, 0]; p.grade('telha', P, np.stack([a, b * np.hypot(d / 2, sobe)], -1), orienta=(P - [0, 1, s * .3]).reshape(-1, 3), ao=.70)
+        for x in X: c = base(np.linspace(t0, 1.0, 5), np.full(5, x), s) + [0, .085, 0]; p.tub('telha', c, .070, 7, traco=.55, frente=(1, 0, 0)); e = c[-1]; p.tub('telha', [e, e + [0, -.01, s * .035]], .088, 9, traco=.8, frente=(1, 0, 0))
+        a, b = np.meshgrid(np.linspace(-w / 2, w / 2, 13), [0, 1.]); F = base(0 * a + 1, a, s) + np.stack([0 * a, .05 - .15 * b, 0 * a - s * .01], -1); p.grade('madeira', F, np.stack([a, b * .15], -1), orienta=(F - [0, 0, s * .5]).reshape(-1, 3), ao=.75); a, b = np.meshgrid(np.linspace(-w / 2, w / 2, 9), np.linspace(t0, 1, 5)); F = base(b, a, s) - [0, .08, 0]; p.grade('madeira', F, np.stack([b * d / 2, a], -1), orienta=(F + [0, .5, 0]).reshape(-1, 3), ao=.60)
+        for x in np.linspace(-w / 2 + .15, w / 2 - .15, max(5, int(w / .5))): c = base(np.linspace(max(t0, .5), .985, 4), np.full(4, x), s) - [0, .13, 0]; p.tub('madeira', c, .042, 6, quina=4, traco=.7)
+        for x in (-w / 2, w / 2): c = base(np.linspace(t0, 1, 7), np.full(7, x), s) + [0, .13, 0]; p.tub('telha', c, .095, 8, frente=(1, 0, 0)); p.bola('ouro', c[-1] + [0, .02, s * .04], .085, 8, 6)
+    if com_rolo: p.bloco('telha', (cx, y0 + sobe + .10, cz), (w + .1, .24, .34), ch=.2); rolo(p, w, y0 + sobe + .36, cz, cx, bico, .15)
+
+def varanda(p, w, z0, prof=.95, y=.36, h=2.3, colunas=(-1, -.36, .36, 1), corrimao=()):
+    """Engawa: tábuas corridas na frente da casa, pés de madeira sobre pedras e colunas que seguram o beiral."""
+    n = max(3, int(prof / .2))
+    for i in range(n): p.bloco('madeira', (0, y - .03, z0 + prof * (i + .5) / n), (w, .06, prof / n - .014), ch=.08, traco=.6)
+    p.bloco('madeira', (0, y - .12, z0 + prof - .05), (w + .04, .13, .10))
+    for x in np.linspace(-w / 2 + .12, w / 2 - .12, 5): p.bloco('madeira', (x, (y - .1) / 2 + .02, z0 + prof - .10), (.10, y - .1, .10)); pedra_solta(p, 'pedra', (x, .03, z0 + prof - .10), (.16, .09, .15), int(abs(x) * 10) + 3, 7, 6)
+    for k in colunas: x = k * (w / 2 - .10); p.bloco('madeira', (x, y + h / 2, z0 + prof - .10), (.12, h, .12)); p.bloco('madeira', (x, y + h - .10, z0 + prof - .10), (.52, .10, .10), traco=.7)
+    if colunas: p.bloco('madeira', (0, y + h, z0 + prof - .10), (w + .3, .14, .13))
+    for a, b in corrimao: [p.bloco('madeira', ((a + b) / 2, y + q, z0 + prof - .10), (abs(b - a), .06, .06), traco=.7) for q in (.34, .62)]; [p.bloco('madeira', (x, y + .33, z0 + prof - .10), (.06, .66, .06), traco=.6) for x in np.linspace(a, b, max(3, int(abs(b - a) / .35)))]
+
+def fieira(p, c, n=6, mat='laca', comp=1.0, sem=1):
+    """Frutas ou papéis secando em cordões no beiral."""
+    r = R_(sem); c = np.asarray(c, float); p.tub('casca', [c, c - [0, comp, 0]], .010, 5, traco=.3); [p.bola(mat, c - [r.uniform(-.02, .02), comp * (i + 1) / n, 0], (.062, .072, .062), 8, 6, traco=.6) for i in range(n)]
+
+def escada(p, x, z0, y, larg=1.3, n=2, fundo=.34, mat='pedra'): [p.bloco(mat, (x, y * (i + .5) / (n + 1) - .02, z0 + fundo * (n - i - .5)), (larg, y / (n + 1) + .06, fundo + .06), ch=.2) for i in range(n)]
+
 def janela(p, c, w, h, n=(0, 0, 1), cols=3, lins=3, redonda=False):
     n = np.asarray(n, float); u = np.cross([0, 1, 0], n); R = np.stack([u, [0, 1, 0], n], 1); c = np.asarray(c, float); X = lambda x, y, z: R @ np.array([x, y, z]) + c
     if redonda:
@@ -132,25 +182,44 @@ def noren(p, c, w, h, n=3, mat='pano'):
 
 
 # ================================================================ casas
-def casa_a():
-    p = Peca(); w, d, h = 4.4, 3.4, 2.35; p.bloco('pedra', (0, .17, 0), (w + .7, .42, d + .7), ch=.2); corpo_casa(p, w, d, .36, h, (-.75, .75)); oitao(p, w, d, .36 + h, 1.35); telhado(p, w + 1.3, d + 1.7, 1.55, .36 + h - .20, sem=1)
-    janela(p, (-1.48, 1.62, d / 2), 1.0, 1.05); janela(p, (1.48, 1.62, d / 2), .98, .98, redonda=True); p.parede('papel', (-.66, .40, d / 2 + .02), (1.32, 0, 0), (0, 1.95, 0), 2, 3); [p.bloco('madeira', (x, 1.38, d / 2 + .05), (.045, 1.96, .05)) for x in (-.64, 0, .64)]; [p.bloco('madeira', (0, y, d / 2 + .05), (1.3, .04, .04), traco=.5) for y in (.75, 1.15, 1.55, 1.95)]
-    noren(p, (0, 2.42, d / 2 + .20), 1.5, .72); p.lanterna((-2.35, 2.12, d / 2 + .52)); p.lanterna((2.35, 2.12, d / 2 + .52)); p.quadro(3, np.array([.0, 1.55, d / 2 + .9]) * [0, 0, 0] + [-2.9, 1.45, d / 2 + .34], .62, .86, rot(0, 20, 0)); [p.bloco('pedra', (0, .06 + .0 * k, d / 2 + .55 + .0 * k), (1.6, .20, .5), ch=.25) for k in range(1)]; return p
-def casa_b():                                                                                       # ateliê de dois andares, com sacada e pinturas secando
-    p = Peca(); w, d, h = 5.0, 3.8, 2.5; p.bloco('pedra', (0, .20, 0), (w + .7, .48, d + .7), ch=.2); corpo_casa(p, w, d, .42, h, (-1.6, 0, 1.6)); janela(p, (-.8, 1.62, d / 2), 1.3, 1.15, cols=4); janela(p, (.8, 1.62, d / 2), 1.3, 1.15, cols=4); p.parede('papel', (-2.42, .46, d / 2 + .02), (.74, 0, 0), (0, 2.0, 0), 2, 3); noren(p, (-2.05, 2.55, d / 2 + .16), .95, .62, 2); p.quadro(1, (2.05, 1.62, d / 2 + .14), .66, .92)
-    y1 = .42 + h; telhado(p, w + 1.2, d + 1.9, .55, y1 - .22, sem=5, fil=3, rolo=False, bico=.18); w2, d2, h2 = 3.7, 2.7, 2.0; yb = y1 + .20
-    p.bloco('madeira', (0, yb + .02, .35), (w2 + .9, .14, d2 + 1.4)); [p.bloco('madeira', (x, yb + .42, d2 / 2 + .92), (.09, .78, .09)) for x in np.linspace(-w2 / 2 - .35, w2 / 2 + .35, 6)]; [p.bloco('laca', (0, yb + y, d2 / 2 + .92), (w2 + .9, .08, .09)) for y in (.42, .80)]
-    g = Peca(); corpo_casa(g, w2, d2, yb + .08, h2, (-.6, .6)); oitao(g, w2, d2, yb + .08 + h2, 1.25); telhado(g, w2 + 1.3, d2 + 1.7, 1.45, yb + .08 + h2 - .2, 'papiro_azul', sem=9); janela(g, (0, yb + 1.15, d2 / 2), 1.0, 1.0, redonda=True); janela(g, (-1.25, yb + 1.1, d2 / 2), .7, 1.0, cols=2); janela(g, (1.25, yb + 1.1, d2 / 2), .7, 1.0, cols=2)
-    for q in range(len(g.M.p)): p.M.soma(g.M.p[q], g.M.f[q] - (0 if q == 0 else sum(len(k) for k in g.M.p[:q])), g.M.uv[q], ao=g.M.c[q][:, 0], traco=g.M.c[q][:, 1], livre=g.M.c[q][:, 2], N=g.M.n[q]); p.M.c[-1][:, 3] = g.M.c[q][:, 3]
-    [p.lanterna((x, y1 - .42, d / 2 + .72)) for x in (-2.6, -.0, 2.6)]; p.quadro(6, (-1.15, yb + .05, d2 / 2 + 1.0), .60, .80, liv=.6); p.quadro(7, (1.15, yb + .05, d2 / 2 + 1.0), .60, .80, liv=.6); return p
-def casa_c():                                                                                       # loja de tintas, frente aberta
-    p = Peca(); w, d, h = 4.0, 3.0, 2.3; p.bloco('pedra', (0, .15, 0), (w + .6, .36, d + .8), ch=.2); y = .32
-    p.parede('reboco', (w / 2, y, -d / 2), (-w, 0, 0), (0, h, 0), 6, 5); p.parede('reboco', (-w / 2, y, -d / 2), (0, 0, d), (0, h, 0), 5, 5); p.parede('reboco', (w / 2, y, d / 2), (0, 0, -d), (0, h, 0), 5, 5); p.parede('madeira', (-w / 2, y, -d / 2 + .05), (w, 0, 0), (0, h, 0), 6, 4); [p.parede('madeira', o, u, (0, h, 0), 4, 4) for o, u in (((-w / 2 + .05, y, d / 2), (0, 0, -d)), ((w / 2 - .05, y, -d / 2), (0, 0, d)))]
-    [p.bloco('madeira', (x, y + h / 2, z), (.17, h, .17)) for x in (-w / 2, w / 2) for z in (-d / 2, d / 2)]; p.bloco('madeira', (0, y + h - .1, d / 2), (w + .3, .2, .17)); oitao(p, w, d, y + h, 1.1); telhado(p, w + 1.2, d + 1.6, 1.30, y + h - .2, 'papiro_azul', sem=3)
-    p.bloco('madeira', (0, .98, d / 2 - .15), (w - .4, .10, .75)); p.bloco('laca', (0, .66, d / 2 + .12), (w - .5, .62, .08)); r = R_(4)
-    for i, x in enumerate(np.linspace(-1.55, 1.55, 8)): a = r.uniform(.10, .15); p.tub(('cera', 'laca', 'papiro_azul')[i % 3], [(x, 1.03, d / 2 - .12), (x, 1.03 + a, d / 2 - .12), (x, 1.03 + a * 1.9, d / 2 - .12), (x, 1.03 + a * 2.2, d / 2 - .12)], [a * .8, a, a * .7, a * .45], 9, frente=(1, 0, 0)); p.tub('tinta', [(x, 1.03 + a * 2.2, d / 2 - .12), (x, 1.05 + a * 2.2, d / 2 - .12)], a * .40, 8, frente=(1, 0, 0))
-    for k in range(2): p.bloco('madeira', (0, 1.45 + k * .52, -d / 2 + .28), (w - .4, .05, .38)); [p.tub(('papel', 'papiro')[j % 2], [(x - .16, 1.56 + k * .52 + (j % 3 == 1) * .0, -d / 2 + .28), (x + .16, 1.56 + k * .52, -d / 2 + .28)], .075, 8, frente=(0, 1, 0)) for j, x in enumerate(np.linspace(-1.5, 1.5, 8))]
-    p.lanterna((0, 2.0, d / 2 - .4), .20); p.quadro(8, (-1.35, 2.02, d / 2 + .35), .55, .78); p.quadro(2, (1.35, 2.02, d / 2 + .35), .55, .78); return p
+def junta_peca(p, g):
+    k0 = 0
+    for q in range(len(g.M.p)): p.M.soma(g.M.p[q], g.M.f[q] - k0, g.M.uv[q], ao=g.M.c[q][:, 0], traco=g.M.c[q][:, 1], livre=g.M.c[q][:, 2], N=g.M.n[q]); p.M.c[-1][:, 3] = g.M.c[q][:, 3]; k0 += len(g.M.p[q])
+    p.L += g.L
+
+def casa_a():                                                                                       # casa de palha com varanda
+    p = Peca(); w, d, h = 4.4, 3.0, 2.35; zf = d / 2; p.bloco('pedra', (0, .13, -.02), (w + .5, .30, d + .4), ch=.2); corpo_casa(p, w, d, .30, h, (-.78, .78)); oitao(p, w, d, .30 + h, 1.5); palha(p, w + 1.5, d + 2.5, 1.72, .30 + h - .34, 1)
+    varanda(p, w + .5, zf, 1.0, .34, 2.05, (-1, 1), ((-2.40, -.95),)); escada(p, .15, zf + 1.0, .34, 1.35, 2, .30)
+    janela(p, (-1.50, 1.62, zf), 1.02, 1.05); janela(p, (1.50, 1.62, zf), 1.0, 1.0, redonda=True); p.parede('papel', (-.68, .38, zf + .02), (1.36, 0, 0), (0, 1.92, 0), 2, 3); [p.bloco('madeira', (x, 1.34, zf + .05), (.05, 1.94, .05)) for x in (-.66, 0, .66)]; [p.bloco('madeira', (0, y, zf + .05), (1.34, .035, .035), traco=.5) for y in (.75, 1.15, 1.55, 1.95)]; [p.bloco('madeira', (x, 1.34, zf + .045), (.026, 1.9, .03), traco=.4) for x in (-.33, .33)]
+    noren(p, (0, 2.34, zf + .16), 1.5, .62, 4); p.lanterna((-1.05, 1.98, zf + .82), .19, .12); p.lanterna((2.28, 1.98, zf + .82), .16, .12); p.quadro(3, (.98, 1.62, zf + .13), .40, .72, vara=True); [fieira(p, (x, 2.22, zf + .86), 6, 'laca', .78 + .1 * (i % 2), i) for i, x in enumerate((-2.02, -1.84, -1.66))]
+    p.tub('cera', [(1.62, .34, zf + .42), (1.62, .50, zf + .42), (1.62, .72, zf + .42), (1.62, .80, zf + .42)], [.12, .19, .17, .11], 12, frente=(1, 0, 0)); p.bloco('madeira', (-1.65, .52, zf + .45), (.82, .07, .36)); [p.bloco('madeira', (x, .43, zf + .45), (.07, .16, .30)) for x in (-1.95, -1.35)]; return p
+def casa_b():                                                                                       # casa azul: ateliê de dois andares, sacada e pinturas secando
+    p = Peca(); w, d, h = 5.0, 3.4, 2.45; zf = d / 2; p.bloco('pedra', (0, .16, 0), (w + .6, .36, d + .5), ch=.2); corpo_casa(p, w, d, .36, h, (-1.62, 0, 1.62)); varanda(p, w + .4, zf, 1.0, .40, 2.1, (-1, -.33, .33, 1), ((.85, 2.55),)); escada(p, -1.9, zf + 1.0, .40, 1.2, 2, .30)
+    janela(p, (-.80, 1.62, zf), 1.3, 1.15, cols=4); janela(p, (.80, 1.62, zf), 1.3, 1.15, cols=4); p.parede('papel', (-2.42, .44, zf + .02), (.74, 0, 0), (0, 1.95, 0), 2, 3); [p.bloco('madeira', (x, 1.42, zf + .05), (.045, 1.95, .05)) for x in (-2.40, -2.05, -1.70)]; [p.bloco('madeira', (-2.05, y, zf + .05), (.72, .035, .035), traco=.5) for y in (.85, 1.25, 1.65, 2.05)]; noren(p, (-2.05, 2.42, zf + .15), .95, .55, 2); p.quadro(1, (2.08, 1.62, zf + .13), .60, .86)
+    y1 = .36 + h; telhas(p, w + 1.2, d + 2.5, .62, y1 - .26, bico=.16, com_rolo=False); w2, d2, h2 = 3.7, 2.5, 2.0; yb = y1 + .24; zs = d2 / 2 + 1.02
+    p.bloco('madeira', (0, yb + .02, .40), (w2 + .9, .14, d2 + 1.35)); [p.bloco('madeira', (x, yb + .42, zs), (.09, .80, .09)) for x in np.linspace(-w2 / 2 - .38, w2 / 2 + .38, 6)]; [p.bloco('laca', (0, yb + y, zs), (w2 + .95, .08, .09)) for y in (.42, .82)]; [p.bloco('laca', (x, yb + .25, zs), (.035, .34, .04), traco=.4) for x in np.linspace(-w2 / 2 - .2, w2 / 2 + .2, 17)]; [p.bloco('laca', (s_ * (w2 / 2 + .42), yb + y, zs - .5), (.08, .08, 1.0)) for s_ in (-1, 1) for y in (.42, .82)]
+    g = Peca(); corpo_casa(g, w2, d2, yb + .08, h2, (-.62, .62)); oitao(g, w2, d2, yb + .08 + h2, 1.35); telhas(g, w2 + 1.4, d2 + 2.0, 1.50, yb + .08 + h2 - .26); janela(g, (0, yb + 1.15, d2 / 2), 1.0, 1.0, redonda=True); janela(g, (-1.25, yb + 1.1, d2 / 2), .72, 1.0, cols=2, lins=4); janela(g, (1.25, yb + 1.1, d2 / 2), .72, 1.0, cols=2, lins=4); [g.bloco('madeira', (s_ * (w2 / 2 + .30), yb + 1.12, zs - .06), (.10, 2.1, .10)) for s_ in (-1, 1)]; junta_peca(p, g)
+    [p.lanterna((x, y1 - .62, zf + 1.02), .17, .10) for x in (-2.62, -.02, 2.62)]; p.quadro(6, (-1.15, yb + .02, zs + .10), .62, .84, liv=.6); p.quadro(7, (1.15, yb + .02, zs + .10), .62, .84, liv=.6); return p
+def casa_c():                                                                                       # loja de tintas, papiros e mapas: frente aberta
+    p = Peca(); w, d, h = 4.2, 2.8, 2.35; zf = d / 2; p.bloco('pedra', (0, .13, 0), (w + .5, .30, d + .6), ch=.2); y = .27
+    p.parede('reboco', (w / 2, y, -zf), (-w, 0, 0), (0, h, 0), 6, 5); p.parede('reboco', (-w / 2, y, -zf), (0, 0, d), (0, h, 0), 5, 5); p.parede('reboco', (w / 2, y, zf), (0, 0, -d), (0, h, 0), 5, 5); p.parede('madeira', (-w / 2, y, -zf + .05), (w, 0, 0), (0, h, 0), 6, 4); [p.parede('madeira', o, u, (0, h, 0), 4, 4) for o, u in (((-w / 2 + .05, y, zf), (0, 0, -d)), ((w / 2 - .05, y, -zf), (0, 0, d)))]
+    [p.bloco('madeira', (x, y + h / 2, z), (.18, h, .18)) for x in (-w / 2, w / 2) for z in (-zf, zf)]; p.bloco('madeira', (0, y + h - .1, zf), (w + .3, .2, .17)); oitao(p, w, d, y + h, 1.25); telhas(p, w + 1.2, d + 2.1, 1.45, y + h - .26)
+    q = np.linspace(-1, 1, 2); u, v = np.meshgrid(np.linspace(0, 1, 15), np.linspace(0, 1, 6)); T = np.stack([(u - .5) * (w + .5), y + 2.16 - .50 * v - .10 * v * v + .025 * np.sin(u * 44) * v, zf + .06 + 1.30 * v], -1); [p.grade('pano', T + [0, .010 * s_, 0], np.stack([u * 3.2, v * 1.2], -1), orienta=(T - [0, s_ * .5, 0]).reshape(-1, 3), liv=(v * .22).ravel()) for s_ in (1, -1)]; [p.bloco('tatame', (s_ * (w / 2 + .12), y + .78, zf + 1.28), (.07, 1.62, .07)) for s_ in q]
+    p.bloco('madeira', (0, .96, zf + .10), (w - .3, .09, .92)); p.bloco('laca', (0, .60, zf + .50), (w - .42, .66, .08)); [p.bloco('ouro', (x, .60, zf + .545), (.30, .30, .02), rot(0, 0, 45), traco=.4) for x in (-1.35, 0, 1.35)]; r = R_(4)
+    for i, x in enumerate(np.linspace(-1.75, 1.75, 9)): a = r.uniform(.10, .15); p.tub(('cera', 'laca', 'papiro_azul')[i % 3], [(x, 1.0, zf + .22), (x, 1.0 + a, zf + .22), (x, 1.0 + a * 1.9, zf + .22), (x, 1.0 + a * 2.2, zf + .22)], [a * .8, a, a * .7, a * .45], 10, frente=(1, 0, 0)); p.tub('tinta', [(x, 1.0 + a * 2.2, zf + .22), (x, 1.02 + a * 2.2, zf + .22)], a * .40, 8, frente=(1, 0, 0))
+    for i, x in enumerate(np.linspace(-1.55, 1.55, 6)): p.tub(('papel', 'papiro')[i % 2], [(x - .2, 1.07, zf - .12), (x + .2, 1.07, zf - .06)], .062, 9, frente=(0, 1, 0))
+    for k in range(3): p.bloco('madeira', (0, 1.30 + k * .44, -zf + .28), (w - .4, .05, .40)); [p.tub(('papel', 'papiro', 'papiro_azul')[(j + k) % 3], [(x, 1.42 + k * .44, -zf + .12), (x, 1.42 + k * .44, -zf + .50)], .082, 9, frente=(1, 0, 0)) for j, x in enumerate(np.linspace(-1.7, 1.7, 15)) if r.random() < .86]
+    p.lanterna((-.95, 1.98, zf + .05), .19, .10); p.lanterna((.95, 1.98, zf + .05), .19, .10); p.quadro(8, (-1.72, 1.70, zf + .12), .50, .74); p.quadro(2, (1.72, 1.70, zf + .12), .50, .74); escada(p, 0, zf + .55, .27, 1.6, 1, .3); return p
+def casa_d():                                                                                       # armazém branco (kura): parede caiada, saia de treliça e telha
+    p = Peca(); w, d, h = 3.4, 3.0, 4.1; zf = d / 2; p.bloco('pedra', (0, .25, 0), (w + .4, .56, d + .4), ch=.18)
+    for o, u in (((-w / 2, .5, zf), (w, 0, 0)), ((w / 2, .5, -zf), (-w, 0, 0)), ((w / 2, .5, zf), (0, 0, -d)), ((-w / 2, .5, -zf), (0, 0, d))): p.parede('caiada', o, u, (0, h, 0), 8, 8)
+    for ax in range(4):
+        r = rot(0, 90 * ax, 0); a, b = (w, d) if ax % 2 == 0 else (d, w); p.bloco('telha', r @ np.array([0, 1.15, b / 2 + .02]), (a + .06, 1.3, .05), r)
+        for k in np.linspace(-a / 2, a / 2, 9): p.bloco('caiada', r @ np.array([k, 1.15, b / 2 + .055]), (.045, 1.3, .04), r, traco=.5)
+        for k in np.linspace(.52, 1.78, 5): p.bloco('caiada', r @ np.array([0, k, b / 2 + .055]), (a, .045, .04), r, traco=.5)
+        p.bloco('madeira', r @ np.array([0, .5 + h - .10, b / 2 + .03]), (a + .12, .20, .10), r); p.bloco('caiada', r @ np.array([0, 3.0, b / 2 + .05]), (a + .08, .10, .12), r)
+    oitao(p, w, d, .5 + h, 1.15, 'caiada'); telhas(p, w + 1.0, d + 1.7, 1.35, .5 + h - .24); p.bloco('caiada', (0, 1.62, zf + .10), (1.5, 2.25, .14)); p.bloco('madeira', (0, 1.55, zf + .16), (1.18, 2.02, .08)); [p.bloco('ouro', (x, 1.55, zf + .21), (.09, .22, .04)) for x in (-.14, .14)]; [p.bloco('madeira', (x, 1.55, zf + .20), (.045, 2.0, .03), traco=.5) for x in (-.55, 0, .55)]
+    p.parede('janela', (-.36, 3.30, zf + .03), (.72, 0, 0), (0, .62, 0), 1, 1); p.L.append([0, 3.6, zf + .3, .9]); [p.bloco('madeira', (x, 3.61, zf + .06), (.05, .64, .05), traco=.5) for x in np.linspace(-.36, .36, 6)]; [p.bloco('caiada', (0, y, zf + .07), (.92, .09, .12)) for y in (3.26, 3.96)]; escada(p, 0, zf + .2, .5, 1.5, 2, .30); p.lanterna((1.05, 2.45, zf + .42), .17, .3); p.bloco('madeira', (1.05, 2.98, zf + .22), (.06, .06, .5)); return p
 
 def torre():                                                                                        # torre do pincel: a vila inteira se orienta por ela
     p = Peca(); y = np.array([0, .5, 1.1, 1.25]); p.tub('pedra', np.stack([0 * y, y, 0 * y], -1), [1.75, 1.60, 1.50, 1.42], 18, frente=(1, 0, 0)); y = np.linspace(1.2, 6.4, 9); R = np.interp(y, [1.2, 2.4, 4.6, 6.4], [1.02, 1.16, 1.08, .90]); p.tub('laca', np.stack([0 * y, y, 0 * y], -1), R, 18, frente=(1, 0, 0))
@@ -249,6 +318,25 @@ def banca():
 def pote(): p = Peca(); y = np.array([0, .08, .32, .58, .70, .78]); p.tub('cera', np.stack([0 * y, y, 0 * y], -1), [.22, .31, .37, .27, .17, .21], 14, frente=(1, 0, 0)); p.tub('tinta', [(0, .775, 0), (0, .79, 0)], .17, 12, frente=(1, 0, 0)); p.tub('pano', [(0, .60, 0), (0, .68, 0)], [.27, .20], 14, frente=(1, 0, 0)); [p.tub('laca', [(x, .5, z), (x * 2.2, 1.18 + a, z * 2.2)], [.022, .016], 6, frente=(0, 0, 1)) for x, z, a in ((.05, .02, .1), (-.06, .03, .02), (.01, -.06, .16))]; [p.tub('tinta', [(x * 2.2, 1.18 + a, z * 2.2), (x * 2.35, 1.26 + a, z * 2.35), (x * 2.6, 1.42 + a, z * 2.6)], [.020, .034, .003], 7) for x, z, a in ((.05, .02, .1), (-.06, .03, .02), (.01, -.06, .16))]; return p
 def caixote(): p = Peca(); p.bloco('madeira', (0, .33, 0), (.74, .62, .74)); [p.bloco('madeira', (x, .33, z), (.10, .68, .10)) for x in (-.36, .36) for z in (-.36, .36)]; [p.bloco('madeira', (0, y, z), (.80, .09, .09)) for y in (.06, .61) for z in (-.36, .36)]; r = R_(8); [p.tub(('papel', 'papiro')[i % 2], [(-.34 + r.uniform(-.1, .1), .72 + (i // 3) * .12, -.22 + (i % 3) * .2), (.36 + r.uniform(-.1, .1), .72 + (i // 3) * .12, -.22 + (i % 3) * .2 + r.uniform(-.05, .05))], .068, 9, frente=(0, 1, 0)) for i in range(5)]; return p
 def rolos(): p = Peca(); r = R_(12); [p.tub(('papel', 'papiro', 'papiro_azul')[i % 3], [(x - .55 + r.uniform(-.1, .1), y, z), (x + .55 + r.uniform(-.1, .1), y, z + r.uniform(-.12, .12))], .10, 10, frente=(0, 1, 0)) for i, (x, y, z) in enumerate(((0, .10, -.2), (0, .10, .02), (0, .10, .24), (.05, .28, -.09), (-.04, .28, .13), (0, .46, .02)))]; return p
+def barril():
+    p = Peca(); y = np.array([0, .22, .45, .68, .90]); p.tub('madeira', np.stack([0 * y, y, 0 * y], -1), [.30, .345, .36, .345, .30], 16, frente=(1, 0, 0)); [p.tub('tatame', [(0, k - .03, 0), (0, k + .03, 0)], r + .012, 16, False, frente=(1, 0, 0)) for k, r in ((.14, .335), (.45, .362), (.76, .335))]; p.tub('tinta', [(0, .84, 0), (0, .87, 0)], .27, 14, frente=(1, 0, 0)); p.tub('madeira', [(-.10, .92, .05), (.42, 1.02, .16)], .020, 6, frente=(0, 1, 0)); p.tub('madeira', [(-.10, .84, .05), (-.10, .98, .05)], .075, 9, frente=(1, 0, 0)); return p
+def vaso(): p = Peca(); y = np.array([0, .06, .26, .44, .50]); p.tub('cera', np.stack([0 * y, y, 0 * y], -1), [.17, .22, .29, .27, .31], 14, frente=(1, 0, 0)); p.tub('terra', [(0, .47, 0), (0, .485, 0)], .26, 12, frente=(1, 0, 0)); return p
+def lenha():
+    p = Peca(); r = R_(3); [p.bloco('madeira', (x, .55, .0), (.08, 1.15, .62)) for x in (-1.02, 1.02)]; p.bloco('madeira', (0, .06, 0), (2.1, .08, .6))
+    for k in range(5):
+        for i in range(9 - k % 2): x = -.88 + i * .22 + (k % 2) * .11; a = r.uniform(.088, .112); p.tub('casca', [(x + r.uniform(-.01, .01), .20 + k * .185, -.34 + r.uniform(-.04, .04)), (x, .20 + k * .185, .34 + r.uniform(-.05, .05))], a, 9, frente=(1, 0, 0), pontas=False); z = .345 + r.uniform(-.03, .05); p.tub('tatame', [(x, .20 + k * .185, z - .02), (x, .20 + k * .185, z)], a * .96, 9, frente=(1, 0, 0), traco=.7)
+    p.bloco('madeira', (0, 1.17, .02), (2.5, .06, .92), rot(7, 0, 0)); return p
+def lanterna_pedra():                                                                               # toro: lanterna de jardim
+    p = Peca(); p.tub('ruina', [(0, 0, 0), (0, .20, 0)], [.42, .38], 6, frente=(1, 0, 0)); p.tub('ruina', [(0, .20, 0), (0, .55, 0), (0, .95, 0)], [.17, .145, .17], 10, frente=(1, 0, 0)); p.tub('ruina', [(0, .93, 0), (0, 1.06, 0)], [.24, .36], 6, frente=(1, 0, 0)); p.bloco('janela', (0, 1.24, 0), (.30, .32, .30), ch=.05, traco=.3); p.L.append([0, 1.24, .25, .95])
+    [p.bloco('ruina', (x, 1.24, z), (.09, .36, .09), ch=.15) for x in (-.18, .18) for z in (-.18, .18)]; [p.bloco('ruina', (0, y, 0), (.46, .06, .46), ch=.15) for y in (1.08, 1.41)]; a = np.linspace(0, 1, 5); p.tub('ruina', np.stack([0 * a, 1.42 + .34 * a**.8, 0 * a], -1), .54 * (1 - a)**.75 + .07, 6, frente=(1, 0, 0)); [p.bola('ruina', (.50 * np.cos(k), 1.47, .50 * np.sin(k)), .06, 7, 5) for k in np.arange(6) * np.pi / 3 + np.pi / 2]; p.tub('ruina', [(0, 1.74, 0), (0, 1.80, 0), (0, 1.88, 0), (0, 1.97, 0)], [.10, .13, .11, .01], 10, frente=(1, 0, 0)); return p
+def cerca_bambu():
+    p = Peca(); r = R_(5); [p.tub('tatame', [(x, 0, r.uniform(-.015, .015)), (x + r.uniform(-.015, .015), 1.02 + r.uniform(-.05, .06), 0)], .040, 7, frente=(1, 0, 0), traco=.7) for x in np.linspace(-1.2, 1.2, 21)]; [p.tub('tatame', [(-1.32, y, z), (1.32, y + r.uniform(-.02, .02), z)], .034, 7, frente=(0, 1, 0)) for y in (.28, .80) for z in (.065, -.065)]; [p.tub('casca', [(x, y - .05, 0), (x, y + .05, 0)], .10, 7, frente=(1, 0, 0), traco=.5) for x in (-1.2, -.4, .4, 1.2) for y in (.28, .80)]; return p
+def bandeira():                                                                                     # nobori: estandarte alto com um desenho do autor
+    p = Peca(); p.bloco('pedra', (0, .10, 0), (.40, .24, .40), ch=.3); p.tub('tatame', [(0, .1, 0), (0, 4.6, 0)], [.050, .036], 8, frente=(1, 0, 0)); p.tub('tatame', [(-.06, 4.40, .03), (.98, 4.40, .03)], .026, 6, frente=(0, 1, 0)); p.bola('ouro', (0, 4.66, 0), .075, 9, 7); u, v = np.meshgrid(np.linspace(0, 1, 5), np.linspace(0, 1, 13)); P = np.stack([.05 + u * .84, 4.36 - 3.2 * v, .05 + .06 * np.sin(v * 7 + u) * v], -1)
+    for z in (1, -1): p.grade('pano' if z > 0 else 'pano', P + [0, 0, .006 * z], np.stack([u * .8, v * 3.], -1), orienta=(P - [0, 0, z * .5]).reshape(-1, 3), liv=(v * .5 + u * .2).ravel(), traco=.7)
+    p.quadro(5, (.47, 3.25, .13), .60, .84, liv=.35, vara=False); return p
+def poco():                                                                                         # poço da praça, com telhadinho
+    p = Peca(); a = np.arange(12) * np.pi / 6; [p.bloco('pedra', (.72 * np.cos(k + (j % 2) * .26), .15 + .28 * j, .72 * np.sin(k + (j % 2) * .26)), (.40, .27, .26), rot(0, 90 - np.degrees(k + (j % 2) * .26), 0), ch=.2) for j in range(3) for k in a]; p.tub('tinta', [(0, .62, 0), (0, .64, 0)], .60, 16, frente=(1, 0, 0)); [p.bloco('madeira', (x, 1.35, 0), (.14, 2.7, .14)) for x in (-1.0, 1.0)]; p.bloco('madeira', (0, 2.30, 0), (2.2, .12, .12)); p.tub('madeira', [(-.25, 2.12, 0), (.25, 2.12, 0)], .13, 10, frente=(0, 1, 0)); p.tub('casca', [(.05, 2.10, .12), (.05, 1.25, .10)], .014, 5); p.tub('madeira', [(.05, 1.0, .10), (.05, 1.26, .10)], [.12, .15], 10, frente=(1, 0, 0)); telhas(p, 2.8, 1.9, .62, 2.55, bico=.12, passo=.26); return p
 def portico():                                                                                      # moldura do portão; o papiro é do jogo. Plano XY, frente +Z
     p = Peca(); L, H = 3.05, 5.7
     for s in (-1, 1): p.bloco('pedra', (s * L, .35, 0), (.95, .72, .95), ch=.18); p.bloco('pedra', (s * L, .80, 0), (.74, .22, .74), ch=.25); y = np.array([.85, 1.6, 4.6, H + .3]); p.tub('laca', np.stack([0 * y + s * L, y, 0 * y], -1), [.27, .25, .235, .23], 14, frente=(1, 0, 0)); [p.tub('ouro', [(s * L, k - .06, 0), (s * L, k + .06, 0)], .285, 14, frente=(1, 0, 0)) for k in (1.05, 5.3)]; p.lanterna((s * (L + .62), 4.15, .1), .24, .5); p.bloco('madeira', (s * (L + .35), 5.0, .1), (.8, .09, .10))
@@ -369,7 +457,7 @@ def interior_salao():
     [p.bloco('ruina', (9.6, .16 + .28 * k, -3.6), (3.6 - .8 * k, .30, 2.6 - .6 * k), ch=.12) for k in range(3)]; p.tub('laca', [(9.6, .85, -3.6), (9.6, 1.15, -3.6), (9.6, 1.45, -3.6)], [.36, .26, .46], 12, frente=(1, 0, 0)); p.tub('ouro', [(9.6, 1.43, -3.6), (9.6, 1.52, -3.6)], .50, 12, frente=(1, 0, 0)); [p.quadro(k, (x, 1.75, z + .60), 1.0, 1.4, liv=.2) for x, k in ((-7.8, 6), (7.8, 7))]; return p
 
 SOLTAS = ('pedra_tinta',)
-TODAS = ['castelo', 'torre_canto', 'muralha', 'pagode', 'casa_a', 'casa_b', 'casa_c', 'torre', 'poste', 'varal', 'cerca', 'banca', 'pote', 'caixote', 'rolos', 'portico', 'pedra_tinta', 'ponte', 'rocha_a', 'rocha_b', 'rocha_c', 'coluna_a', 'coluna_b', 'arco', 'parede_ruina', 'altar', 'laje', 'ipe_a', 'ipe_b', 'ipe_c', 'pinheiro_a', 'pinheiro_b', 'bambu', 'interior_casa', 'interior_salao']
+TODAS = ['castelo', 'torre_canto', 'muralha', 'pagode', 'casa_a', 'casa_b', 'casa_c', 'casa_d', 'torre', 'poste', 'varal', 'cerca', 'banca', 'pote', 'caixote', 'rolos', 'barril', 'vaso', 'lenha', 'lanterna_pedra', 'cerca_bambu', 'bandeira', 'poco', 'portico', 'pedra_tinta', 'ponte', 'rocha_a', 'rocha_b', 'rocha_c', 'coluna_a', 'coluna_b', 'arco', 'parede_ruina', 'altar', 'laje', 'ipe_a', 'ipe_b', 'ipe_c', 'pinheiro_a', 'pinheiro_b', 'bambu', 'interior_casa', 'interior_salao']
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or TODAS: t0 = time.time(); globals()[n]().grava(n, n not in SOLTAS)

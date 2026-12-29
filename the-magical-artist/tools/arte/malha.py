@@ -324,6 +324,7 @@ def grava_glb(arq, superficies, ossos=None, anims=None, nome='Modelo'):
                   NORMAL=dado(g['n'].astype('<f4'), 'VEC3', 5126, 34962),
                   TEXCOORD_0=dado(g['uv'].astype('<f4'), 'VEC2', 5126, 34962),
                   COLOR_0=dado(np.round(g['c'] * 255).astype('u1'), 'VEC4', 5121, 34962, 'cor'))
+        if getattr(m, 'uv2', None) is not None: at['TEXCOORD_1'] = dado(np.asarray(m.uv2).astype('<f4'), 'VEC2', 5126, 34962)
         if ossos:
             at['JOINTS_0'] = dado(g['j'].astype('<u2'), 'VEC4', 5123, 34962)
             at['WEIGHTS_0'] = dado(g['w'].astype('<f4'), 'VEC4', 5126, 34962)

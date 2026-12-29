@@ -44,6 +44,14 @@ ink_tex={
 "type": "sampler2D",
 "value": "res://assets/environments/tinta.png"
 }
+luz_folhas={
+"type": "sampler2D",
+"value": "res://assets/environments/luz_folhas.png"
+}
+rendilhado={
+"type": "float",
+"value": 0.0
+}
 world_front={
 "type": "float",
 "value": 100000.0

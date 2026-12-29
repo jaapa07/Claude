@@ -40,7 +40,7 @@ func onda(p: Vector3, raio := 2.0, cor := Color("4a90ff"), dur := 0.55, grosso :
 	var s := _plano("anel", p, raio * 2.2, dur); s.set_shader_parameter("cor", cor); s.set_shader_parameter("grosso", grosso)
 
 func mancha(p: Vector3, tam := 1.4, cores: Array = AZUL, dur := 4.0) -> void:
-	var s := _plano("mancha_chao", p, tam, dur); s.set_shader_parameter("folhas", load("res://assets/environments/folhas.png")); s.set_shader_parameter("ficha", float(12 + randi() % 4)); s.set_shader_parameter("nucleo", cores[0]); s.set_shader_parameter("borda", cores[1])
+	var s := _plano("mancha_chao", p, tam, dur); s.set_shader_parameter("folhas", load("res://assets/environments/folhas.png")); s.set_shader_parameter("ficha", float([12, 13, 15].pick_random())); s.set_shader_parameter("nucleo", cores[0]); s.set_shader_parameter("borda", cores[1])
 
 ## Fitas de tinta que saem de um ponto e voam até outro (o livro, a pena, uma pessoa apagada).
 func flui(de: Vector3, ate: Callable, n := 4, seg := 0.7, estilo := "tinta", larg := 0.10, espalha := 0.9) -> void:

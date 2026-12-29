@@ -2,26 +2,29 @@ class_name CameraRig
 extends Node3D
 ## Câmera lateral pintada: acompanha o Sakray, abre nas lutas e se move como cinema nas cenas da história.
 
-const FOV := 38.0
+const FOV := 34.0
 var cam := Camera3D.new()
 var alvo: Node3D
-var dist := 10.6
-var incl := 8.5                                # graus para baixo
-var altura := 1.62
+var pos: PostFx                                # desfoque de fundo, brilho e cor
+var dist := 12.0
+var incl := 4.6                                # graus para baixo
+var altura := 2.0
 var giro := 0.0
 var limites := Vector2(-INF, INF)              # até onde o centro da imagem vai
 var foco := Vector3.ZERO
 var luta := {}                                 # {a, b}: arena; a câmera enquadra a luta
-var _d := 10.6
+var _d := 12.0
 var _g := 0.0
-var _i := 8.5
-var _a := 1.62
+var _i := 4.6
+var _a := 2.0
 var _olha_x := 0.0
 var _treme := 0.0
 var _t := 0.0
 var _cena := 0.0                               # 0 = jogo, 1 = cena
 var _cena_t := Transform3D.IDENTITY
 var _cena_fov := FOV
+var _cena_foco := 8.0                          # distância do assunto da cena
+var _foco_d := 12.0
 var _tw: Tween
 
 func _ready() -> void:
@@ -30,11 +33,20 @@ func _ready() -> void:
 	cam.far = 170.0
 	cam.near = 0.15
 	cam.current = true
+	pos = PostFx.new(cam)
+	add_child(pos)
 
 func treme(v: float) -> void: _treme = maxf(_treme, v)
 
+## Cada região tem o seu enquadramento: a vila de perto, o castelo de longe e de baixo.
+func _regiao(k: float) -> void:
+	if Game.nivel == null or Game.nivel.dados.get("zonas", []).is_empty(): return
+	var c: Array = Game.nivel.dados.zonas[Game.nivel.zona_em(foco.x)].get("cam", [])
+	if c.size() == 3: dist = lerpf(dist, c[0], k); incl = lerpf(incl, c[1], k); altura = lerpf(altura, c[2], k)
+
 func salta() -> void:
 	if alvo: foco = _onde(alvo.global_position)
+	_regiao(1.0)
 	_d = dist; _g = giro; _i = incl; _a = altura
 	_poe(0.0)
 
@@ -43,6 +55,8 @@ func _onde(p: Vector3) -> Vector3: return Vector3(clampf(p.x, limites.x, limites
 ## Leva a câmera para um enquadramento de cena.
 func cena(de: Vector3, para: Vector3, seg := 1.2, fov := FOV) -> void:
 	var novo := Transform3D(Basis.looking_at(para - de), de)
+	_cena_foco = de.distance_to(para)
+	if seg <= 0.0: _foco_d = _cena_foco
 	if _tw: _tw.kill()
 	_tw = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if _cena <= 0.0 or seg <= 0.0:
@@ -74,6 +88,7 @@ func _process(dt: float) -> void:
 	var tam := get_viewport().get_visible_rect().size
 	quer *= clampf(1.55 / maxf(tam.x / maxf(tam.y, 1.0), 0.4), 1.0, 1.9)                       # telas estreitas recuam
 	var k := 1.0 - exp(-dt * 2.2)
+	_regiao(1.0 - exp(-dt * 0.9))
 	_d = lerpf(_d, quer, k); _g = lerpf(_g, giro, k); _i = lerpf(_i, incl, k); _a = lerpf(_a, altura, k)
 	_olha_x = lerpf(_olha_x, lado * 1.25, 1.0 - exp(-dt * 1.6))
 	var f := _onde(p + Vector3(_olha_x, 0, 0))
@@ -95,6 +110,12 @@ func _poe(dt: float) -> void:
 		t = t * Transform3D(Basis.from_euler(Vector3(sin(_t * 61.0), sin(_t * 53.0 + 1.0), sin(_t * 47.0 + 2.0)) * q * 0.05), Vector3(sin(_t * 57.0), cos(_t * 63.0), 0) * q)
 	cam.global_transform = t
 	cam.fov = fov
+	var f := lerpf(_d, _cena_foco, _cena)
+	if alvo:                                                                                    # quem importa nunca sai do foco
+		var h := alvo.global_position + Vector3(0, 1.2, 0); var hd := -(t.affine_inverse() * h).z
+		if hd > 0.3 and hd < f - 1.0 and cam.is_position_in_frustum(h): f = hd + 1.0
+	_foco_d = lerpf(_foco_d, f, 1.0 - exp(-dt * 5.0)) if dt > 0.0 else f
+	if pos: pos.foco(_foco_d)
 	if Game.nivel: Game.nivel.acompanha(cam, foco, dt)
 
 ## Ponto do plano do jogador sob o cursor.

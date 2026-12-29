@@ -154,7 +154,7 @@ def faz(nome, guarda=True):
     return r
 
 def exporta(nome, r, pasta, ossos=None, pesos=None, anims=None):
-    os.makedirs(pasta, exist_ok=True); Image.fromarray(r['img'], 'RGBA').save(os.path.join(pasta, nome + '_cor.png'), optimize=True); M = Malha(ossos); M.soma(r['p'], r['f'], r['uv'], pesos, ao=r['ao'], traco=np.clip(1 - .45 * r['solto'], .3, 1), livre=r['solto'], N=r['n']); grava_glb(os.path.join(pasta, nome + '.glb'), [('tinta', M)], ossos, anims, nome=nome)
+    os.makedirs(pasta, exist_ok=True); Image.fromarray(r['img'], 'RGBA').save(os.path.join(pasta, nome + '_cor.png'), optimize=True); M = Malha(ossos); M.soma(r['p'], r['f'], r['uv'], pesos, ao=r['ao'], traco=r['traco'] if 'traco' in r else np.clip(1 - .45 * r['solto'], .3, 1), livre=r['solto'], N=r['n']); M.c[-1][:, 3] = r.get('caco', 1.); M.uv2 = r.get('uv2'); grava_glb(os.path.join(pasta, nome + '.glb'), [('tinta', M)], ossos, anims, nome=nome)
 
 
 if __name__ == '__main__':
