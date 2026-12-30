@@ -12,7 +12,7 @@ const PINTURAS := ["res://assets/environments/veios.png", "res://assets/environm
 static var _guarda := {}                       # caminho ou chave -> recurso: enquanto alguém segura, o motor não joga fora o que preparou
 static var _prontos := {}                      # o que já foi desenhado: quem muda de capítulo só prepara o que falta
 ## Efeitos que só existem de um capítulo em diante.
-const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2}
+const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2, "porta": 8, "sombra": 8, "tela_sombras": 8, "chuva_tinta": 8}
 
 static func shader(nome: String) -> Shader:
 	var a := SOMBREADORES + nome + ".gdshader"
