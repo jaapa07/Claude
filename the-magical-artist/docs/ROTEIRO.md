@@ -1,20 +1,22 @@
-# Roteiro das 30 horas
+# Roteiro da campanha
 
-**Conta o final do jogo.** É uma proposta para o autor aprovar, mudar ou cortar. O capítulo 1 já se joga; os outros 65 estão escritos aqui e ainda não foram construídos.
+**Conta o final do jogo.** É uma proposta para o autor aprovar, mudar ou cortar. O capítulo 1 já se joga; os outros 53 estão escritos aqui e ainda não foram construídos.
 
 ## A conta
 
-| Mundo | Capítulos | Tempo |
-|---|---|---|
-| 1. Floresta dos Primeiros Traços | 1 a 11 | 5 h |
-| 2. Deserto dos Papiros | 12 a 22 | 5 h 08 |
-| 3. Reino das Ilustrações Congeladas | 23 a 33 | 5 h 08 |
-| 4. Abismo da Tinta Negra | 34 a 44 | 5 h 08 |
-| 5. Arquipélago dos Mundos Flutuantes | 45 a 55 | 5 h 08 |
-| 6. Reino Apagado | 56 a 66 | 5 h 08 |
-| **Missão principal** | **66** | **30 h 40** |
+A campanha principal fica em **24 h 11, com teto de 25 h**. As missões extras levam quem faz tudo a cerca de **34 h**, dentro da meta de 30 a 35 h.
 
-O capítulo 1 tem cerca de 20 minutos. Cada um dos outros mira 28: 8 explorando e pintando, 8 de luta, 6 no desafio novo daquele capítulo, 4 de história e 2 de segredos. As missões extras ficam fora da conta.
+| Mundo | Capítulos | Campanha | Extras | Tempo das extras |
+|---|---|---|---|---|
+| 1. Floresta dos Primeiros Traços | 1 a 9 | 3 h 56 | 5 | 1 h 36 |
+| 2. Deserto dos Papiros | 10 a 18 | 4 h 03 | 5 | 1 h 36 |
+| 3. Reino das Ilustrações Congeladas | 19 a 27 | 4 h 03 | 5 | 1 h 36 |
+| 4. Abismo da Tinta Negra | 28 a 36 | 4 h 03 | 5 | 1 h 36 |
+| 5. Arquipélago dos Mundos Flutuantes | 37 a 45 | 4 h 03 | 5 | 1 h 36 |
+| 6. Reino Apagado | 46 a 54 | 4 h 03 | 5 | 1 h 36 |
+| **Total** | **54** | **24 h 11** | **30** | **9 h 36** |
+
+O capítulo 1 tem cerca de 20 minutos. Cada um dos outros mira 27: 8 explorando e pintando, 8 de luta, 6 no desafio novo daquele capítulo, 4 de história e 1 de segredos. Em cada mundo há duas extras longas (27 min) e três curtas (14 min). São metas: o tempo de verdade se mede jogando, capítulo por capítulo.
 
 ## O que vale em todos os mundos
 - **Nada aparece pronto.** Tudo o que Sakray usa nasce de um traço dele.
@@ -82,7 +84,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 ## Mundo 1: Floresta dos Primeiros Traços
 
-- **Lugares:** a vila, a mata, o rio do moinho, a serra, o templo dos mil portões, a muralha, o castelo do vale.
+- **Lugares:** a vila, a mata, a serra, a muralha, o castelo do vale.
 - **Servo da Sombra:** o **Mascareiro**, que esculpe máscaras sorridentes para quem ficou sem rosto.
 - **Rostos que voltam:** Solveig, Leif, Sten e Aidan; no fim, a vila inteira.
 - **Primeira cor:** o **Azul Primeiro**, da noite, da água e da memória.
@@ -97,21 +99,17 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 **3. Rastro de lobo.** Sombras de gente somem na neblina da mata. Quem as leva é um lobo, e ele está escondendo cada uma dos monstros. *Novo:* seguir pegadas que só aparecem depois de pintadas. *Ganha:* Lobo Ilustrado.
 
-**4. O moinho que mói cor.** No rio, um moinho transforma casas em pó colorido e manda tudo para a Sombra. Sakray entra pelas engrenagens. *Novo:* máquinas em movimento, com peças para pintar na hora certa.
+**4. A festa das máscaras.** Na vila vizinha todos sorriem o tempo inteiro e ninguém quer tirar a máscara. O dono da festa é muito gentil e oferece uma a Sakray: "Esta esquece por você." *Novo:* inimigos que copiam os golpes do jogador. *Ganha:* Máscara Risonha, uma isca.
 
-**5. A festa das máscaras.** Na vila vizinha todos sorriem o tempo inteiro e ninguém quer tirar a máscara. O dono da festa é muito gentil e oferece uma a Sakray: "Esta esquece por você." *Novo:* inimigos que copiam os golpes do jogador. *Ganha:* Máscara Risonha, uma isca.
+**5. O mapa que o Leif errou.** O mundo mudou de lugar e o mapa não serve mais. Leif entrega a pena: o que Sakray risca no papel aparece na montanha. Quando alguém pergunta quem comprava os mapas dele, Leif muda de assunto. *Novo:* desenhar no mapa pontes e trilhas que passam a existir.
 
-**6. O mapa que o Leif errou.** O mundo mudou de lugar e o mapa não serve mais. Leif entrega a pena: o que Sakray risca no papel aparece na montanha. Quando alguém pergunta quem comprava os mapas dele, Leif muda de assunto. *Novo:* desenhar no mapa pontes e trilhas que passam a existir.
+**6. Nas costas da Onça.** A Sombra apaga a mata de uma vez, e só a Onça corre mais que o branco. Aidan vai na garupa e ri pela primeira vez. *Novo:* cavalgar em velocidade, pintando os saltos do caminho. *Ganha:* a Onça como montaria.
 
-**7. O templo dos mil portões.** Uma escadaria de portões vermelhos que nunca chega ao topo. Nas plaquinhas de pedido há uma com a letra da mãe: "Obrigada por ele ter começado." *Novo:* labirinto em que cada portão pintado muda para onde o próximo leva.
+**7. O cerco da muralha.** Sten abre a velha muralha para o povo entrar e a segura com o Golem do lado. *Novo:* batalha grande, com três portões para cuidar e ordens para as páginas.
 
-**8. Nas costas da Onça.** A Sombra apaga a mata de uma vez, e só a Onça corre mais que o branco. Aidan vai na garupa e ri pela primeira vez. *Novo:* cavalgar em velocidade, pintando os saltos do caminho. *Ganha:* a Onça como montaria.
+**8. O castelo do vale.** Cada andar é um palco, e cada peça conta um pedaço da vida do Mascareiro: um artista que fazia rir, uma estrada na chuva, uma carroça vazia. *Novo:* subir um castelo por dentro, com portas de correr, telhados e lutas no tatame.
 
-**9. O cerco da muralha.** Sten abre a velha muralha para o povo entrar e a segura com o Golem do lado. *Novo:* batalha grande, com três portões para cuidar e ordens para as páginas.
-
-**10. O castelo do vale.** Cada andar é um palco, e cada peça conta um pedaço da vida do Mascareiro: um artista que fazia rir, uma estrada na chuva, uma carroça vazia. *Novo:* subir um castelo por dentro, com portas de correr, telhados e lutas no tatame.
-
-**11. O Mestre das Máscaras.** Ele troca de máscara e a luta muda: riso, fúria, choro. Quando a última cai, ele não lembra de quem sentia falta. Sakray devolve a lembrança, e a vila inteira recupera o rosto. Na despedida, Solveig dá a ele o giz dela. *Novo:* chefe com três jeitos de lutar. *Ganha:* a passagem para o mundo seguinte.
+**9. O Mestre das Máscaras.** Ele troca de máscara e a luta muda: riso, fúria, choro. Quando a última cai, ele não lembra de quem sentia falta. Sakray devolve a lembrança, e a vila inteira recupera o rosto. Na despedida, Solveig dá a ele o giz dela. *Novo:* chefe com três jeitos de lutar. *Ganha:* a passagem para o mundo seguinte.
 
 > **A Sombra:** "Você tirou a máscara dele. Ele estava feliz."
 > **Sakray:** "Ele estava vazio."
@@ -121,36 +119,32 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 ## Mundo 2: Deserto dos Papiros
 
-- **Lugares:** as dunas, o oásis, o mercado dos nomes, o poço, o navio enterrado, a biblioteca de areia, o ateliê antigo, o porto.
+- **Lugares:** as dunas, o oásis, o navio enterrado, a biblioteca de areia, o ateliê antigo, o porto.
 - **Servo da Sombra:** o **Guardião Rasgado**, feito dos papiros da biblioteca que jurou proteger.
 - **Rostos que voltam:** Dylan e Sigrid; no fim, o povo do porto.
 - **Primeira cor:** o **Ouro Primeiro**, da luz e dos nomes.
 - **O que a Sombra mostra:** a mão. A letra dela está nas margens do livro da mãe.
 - **Defensor:** ganha braços e uma espada.
-- **Montaria:** a Arraia das dunas.
-- **Páginas:** Arraia, Miragem, Escorpião, Arco Ilustrado, Muralha de Papiro, Âncora.
+- **Montaria:** a Arraia das dunas (missão extra).
+- **Páginas:** Escorpião, Arco Ilustrado, Âncora, Muralha de Papiro; Arraia e Miragem nas extras.
 
-**12. Mar de areia.** Um deserto de luz cinza, com navios de pé nas dunas. A tinta seca no sol e volta na sombra. *Novo:* atravessar de sombra em sombra, pintando as próprias.
+**10. Mar de areia.** Um deserto de luz cinza, com navios de pé nas dunas. A tinta seca no sol e volta na sombra. *Novo:* atravessar de sombra em sombra, pintando as próprias.
 
-**13. O garoto que ouve o mar.** Dylan está em cacos, com uma concha no ouvido. Jura que há ondas embaixo da areia, e tem razão. *Novo:* abrir a areia com o pincel e mergulhar nela.
+**11. O garoto que ouve o mar.** Dylan está em cacos, com uma concha no ouvido. Jura que há ondas embaixo da areia, e tem razão. *Novo:* abrir a areia com o pincel e mergulhar nela.
 
-**14. A espada mascarada.** Sigrid, sem rosto atrás da máscara, desafia Sakray ao pôr do sol: "Onde você passa, ela vem atrás." Ele perde, e ela o deixa ir. *Novo:* duelo de um golpe só, em que vence quem sabe esperar.
+**12. A espada mascarada.** Sigrid, sem rosto atrás da máscara, desafia Sakray ao pôr do sol: "Onde você passa, ela vem atrás." Ele perde, e ela o deixa ir. *Novo:* duelo de um golpe só, em que vence quem sabe esperar.
 
-**15. A Arraia das dunas.** Uma criatura de papiro presa em arpões. Livre, ela leva todos através da tempestade. *Novo:* montaria que nada e salta na areia. *Ganha:* Arraia.
+**13. O Escorpião de Nanquim.** O veneno dele borra o livro: Sakray chama a Onça e sai um escudo. Ele guarda o rosto de Dylan. *Novo:* lutar com as páginas embaralhadas. *Ganha:* Escorpião.
 
-**16. O mercado dos nomes.** Aqui as pessoas vendem o próprio nome para parar de sofrer. Leif tem uma banca. Alguém vendeu a palavra "mãe". *Novo:* negociar, e abrir portas escrevendo o nome certo. *Ganha:* Miragem.
+**14. O navio enterrado.** Uma tripulação espera a maré há cem anos embaixo da duna. O Capitão guarda o rosto de Sigrid, e desta vez ela luta ao lado de Sakray. *Novo:* arco e flecha no escuro do porão. *Ganha:* Arco Ilustrado e Âncora.
 
-**17. O Escorpião de Nanquim.** O veneno dele borra o livro: Sakray chama a Onça e sai um escudo. Ele guarda o rosto de Dylan. *Novo:* lutar com as páginas embaralhadas. *Ganha:* Escorpião.
+**15. A biblioteca de areia.** Torres de papiro que se enrolam e desenrolam. Nas margens dos livros está a mesma letra do bilhete do rio: "Bom traço. Mais coragem na curva." *Novo:* andar por dentro dos rolos enquanto eles mudam de forma. *Ganha:* Muralha de Papiro.
 
-**18. O navio enterrado.** Uma tripulação espera a maré há cem anos embaixo da duna. O Capitão guarda o rosto de Sigrid, e desta vez ela luta ao lado de Sakray. *Novo:* arco e flecha no escuro do porão. *Ganha:* Arco Ilustrado e Âncora.
+**16. A aprendiz.** O jogador é a mãe de Sakray, jovem, no ateliê do mestre. Ele corrige o traço dela com carinho, e o jogo só mostra a mão dele. *Novo:* outra personagem, outro pincel, outro jeito de lutar.
 
-**19. A biblioteca de areia.** Torres de papiro que se enrolam e desenrolam. Nas margens dos livros está a mesma letra do bilhete do rio: "Bom traço. Mais coragem na curva." *Novo:* andar por dentro dos rolos enquanto eles mudam de forma. *Ganha:* Muralha de Papiro.
+**17. O Guardião Rasgado.** Era a escriba que anotava o nome de quem o mar levava, até o dia em que precisou escrever o do filho. Rasgou a página, e depois todas as outras. *Novo:* chefe que se refaz com papel; a luta termina costurando a folha.
 
-**20. A aprendiz.** O jogador é a mãe de Sakray, jovem, no ateliê do mestre. Ele corrige o traço dela com carinho, e o jogo só mostra a mão dele. *Novo:* outra personagem, outro pincel, outro jeito de lutar.
-
-**21. O Guardião Rasgado.** Era a escriba que anotava o nome de quem o mar levava, até o dia em que precisou escrever o do filho. Rasgou a página, e depois todas as outras. *Novo:* chefe que se refaz com papel; a luta termina costurando a folha.
-
-**22. O mar volta.** O Ouro encontra o Azul e as dunas viram ondas. Os navios partem juntos enquanto a Sombra apaga a água atrás deles. *Novo:* batalha no convés, de navio em navio. *Ganha:* Ouro Primeiro.
+**18. O mar volta.** O Ouro encontra o Azul e as dunas viram ondas. Os navios partem juntos enquanto a Sombra apaga a água atrás deles. *Novo:* batalha no convés, de navio em navio. *Ganha:* Ouro Primeiro.
 
 > Naquela noite, com o livro aberto, uma letra conhecida escreve sozinha na página de Sakray:
 > *"Bom traço. Mais coragem na curva."*
@@ -159,36 +153,32 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 ## Mundo 3: Reino das Ilustrações Congeladas
 
-- **Lugares:** o porto de gelo, a vila dos telhados de neve, o mosteiro, a encosta, a planície branca, a cidade dos momentos, o vulcão, o castelo de espelhos.
+- **Lugares:** o porto de gelo, a vila dos telhados de neve, o mosteiro, a planície branca, a cidade dos momentos, o castelo de espelhos.
 - **Servo da Sombra:** o **Escultor**, que congela cada pessoa no instante mais feliz dela.
 - **Rostos que voltam:** Freya e Bjorn; no fim, a cidade inteira.
 - **Primeira cor:** o **Vermelho Primeiro**, do calor e da coragem.
 - **O que a Sombra mostra:** o nome. Ela é **o Apagador**, o Primeiro Artista, mestre dos pais de Sakray.
 - **Defensor:** veste a armadura e passa a andar.
-- **Montaria:** o Urso das Neves.
-- **Páginas:** Raposa, Sino de Bronze, Urso, Fênix de Papel, Espadas Flutuantes, Armadura.
+- **Montaria:** o Urso das Neves (missão extra).
+- **Páginas:** Raposa, Sino de Bronze, Espadas Flutuantes, Armadura; Urso e Fênix de Papel nas extras.
 
-**23. O porto de gelo.** Ondas paradas no ar e gente parada no aceno. *Novo:* frio que gasta a vida, fogueiras pintadas e ondas congeladas para escalar.
+**19. O porto de gelo.** Ondas paradas no ar e gente parada no aceno. *Novo:* frio que gasta a vida, fogueiras pintadas e ondas congeladas para escalar.
 
-**24. A raposa que rouba cores.** Freya leva o livro e foge pelos telhados em nove cópias. *Novo:* perseguição só com o pincel, até achar a cópia verdadeira. *Ganha:* Raposa, que engana os monstros.
+**20. A raposa que rouba cores.** Freya leva o livro e foge pelos telhados em nove cópias. *Novo:* perseguição só com o pincel, até achar a cópia verdadeira. *Ganha:* Raposa, que engana os monstros.
 
-**25. O mosteiro do silêncio.** Mil degraus, um sino e Bjorn, que não fala há nove anos e ensina lutando. *Novo:* golpes pesados e som que quebra gelo. *Ganha:* Sino de Bronze.
+**21. O mosteiro do silêncio.** Mil degraus, um sino e Bjorn, que não fala há nove anos e ensina lutando. *Novo:* golpes pesados e som que quebra gelo. *Ganha:* Sino de Bronze.
 
-**26. A avalanche.** O sino acordou a montanha. *Novo:* descer a encosta surfando no próprio escudo, pintando as rampas. *Ganha:* o Urso como montaria.
+**22. A Fera Sem Rosto.** Ela apaga o cenário enquanto luta, e o chão some embaixo dos pés. Guarda o rosto de Freya. *Novo:* redesenhar o chão no meio da luta.
 
-**27. A Fera Sem Rosto.** Ela apaga o cenário enquanto luta, e o chão some embaixo dos pés. Guarda o rosto de Freya. *Novo:* redesenhar o chão no meio da luta.
+**23. A cidade dos momentos.** Todos estão parados no melhor dia da vida. Uma avó abraça o neto, que no mundo de fora já se foi. Acordar essa mulher é certo? *Novo:* entrar nas cenas paradas e mudar um detalhe; o jogador decide quem acorda primeiro.
 
-**28. A cidade dos momentos.** Todos estão parados no melhor dia da vida. Uma avó abraça o neto, que no mundo de fora já se foi. Acordar essa mulher é certo? *Novo:* entrar nas cenas paradas e mudar um detalhe; o jogador decide quem acorda primeiro.
+**24. O recibo.** Leif reconhece a letra das margens. Um senhor educado comprou dele o mapa da vila, sete anos atrás, e assinou: *o Apagador*. Sakray vai embora sem ele. *Novo:* um capítulo sozinho, em que cada golpe em dupla falha por falta do outro.
 
-**29. O recibo.** Leif reconhece a letra das margens. Um senhor educado comprou dele o mapa da vila, sete anos atrás, e assinou: *o Apagador*. Sakray vai embora sem ele. *Novo:* um capítulo sozinho, em que cada golpe em dupla falha por falta do outro.
+**25. O castelo de espelhos.** Um castelo japonês todo de gelo. O Reflexo usa os golpes que o jogador mais usa, e guarda o rosto de Bjorn. *Novo:* vencer a si mesmo mudando de hábito. *Ganha:* Espadas Flutuantes.
 
-**30. Coração de brasa.** Embaixo do gelo, um vulcão quase apagado e a Fênix que o mantém aceso com as próprias penas. *Novo:* carregar uma chama sem deixá-la morrer. *Ganha:* Fênix de Papel.
+**26. O Escultor.** Ele esculpiu o último sorriso da esposa e decidiu que o mundo pararia ali. *Novo:* chefe que para o tempo; a luta acontece entre um instante e outro. *Ganha:* Armadura.
 
-**31. O castelo de espelhos.** Um castelo japonês todo de gelo. O Reflexo usa os golpes que o jogador mais usa, e guarda o rosto de Bjorn. *Novo:* vencer a si mesmo mudando de hábito. *Ganha:* Espadas Flutuantes.
-
-**32. O Escultor.** Ele esculpiu o último sorriso da esposa e decidiu que o mundo pararia ali. *Novo:* chefe que para o tempo; a luta acontece entre um instante e outro. *Ganha:* Armadura.
-
-**33. Degelo.** O Vermelho devolve o calor, e a cidade termina o aceno que começou anos antes. A avó se despede direito. Leif espera no porto. "Você desenhou um mapa", diz Sakray. "Quem abriu a porta foi ele." *Novo:* a fuga do gelo que se parte, com os quatro companheiros. *Ganha:* Vermelho Primeiro.
+**27. Degelo.** O Vermelho devolve o calor, e a cidade termina o aceno que começou anos antes. A avó se despede direito. Leif espera no porto. "Você desenhou um mapa", diz Sakray. "Quem abriu a porta foi ele." *Novo:* a fuga do gelo que se parte, com os quatro companheiros. *Ganha:* Vermelho Primeiro.
 
 > **Sakray:** "Apagador."
 > **A Sombra:** "Então você já sabe como me chamam. Eu sei o seu nome desde antes de você nascer."
@@ -207,27 +197,23 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 - **Montaria:** a Carpa-lanterna.
 - **Páginas:** Matilha, Barco de Papel, Carpa-lanterna, Serpente Ilustrada, Polvo de Nanquim, Barreira.
 
-**34. A queda.** Escuro completo. Cada traço de Sakray acende por alguns segundos e mostra o que há em volta. *Novo:* desenhar para enxergar.
+**28. A queda.** Escuro completo. Cada traço de Sakray acende por alguns segundos e mostra o que há em volta, inclusive para quem o caça: Gunnar, o garoto lobo, que sentiu no livro o cheiro do lobo dele, o mesmo da neblina do primeiro mundo. *Novo:* desenhar para enxergar e parar de desenhar para se esconder. *Ganha:* o Lobo vira Matilha.
 
-**35. O garoto lobo.** Alguma coisa caça Sakray. É Gunnar, que sentiu no livro o cheiro do lobo dele, o mesmo da neblina do primeiro mundo. *Novo:* esconder-se e fugir, sem luta. *Ganha:* o Lobo vira Matilha.
+**29. A bruxa do orbe.** Morgana mostra o caminho em troca de uma lembrança de verdade. O jogador escolhe qual entregar, e ela some do diário. *Novo:* ver no orbe o passado de cada lugar.
 
-**36. A bruxa do orbe.** Morgana mostra o caminho em troca de uma lembrança de verdade. O jogador escolhe qual entregar, e ela some do diário. *Novo:* ver no orbe o passado de cada lugar.
+**30. Barco de papel.** Um mar sem margem, um barco dobrado e uma carpa que puxa a lanterna. *Novo:* navegar, pescar luzes afundadas e apagar a sua quando algo passa embaixo. *Ganha:* Barco de Papel e Carpa-lanterna.
 
-**37. Barco de papel.** Um mar sem margem, um barco dobrado e uma carpa que puxa a lanterna. *Novo:* navegar, pescar luzes afundadas e apagar a sua quando algo passa embaixo. *Ganha:* Barco de Papel e Carpa-lanterna.
+**31. A Serpente de Tinta.** O que passava embaixo sobe. Ela guarda o rosto de Gunnar. *Novo:* luta em cima do barco, contra um chefe que vai de um lado ao outro do horizonte. *Ganha:* Serpente Ilustrada.
 
-**38. A Serpente de Tinta.** O que passava embaixo sobe. Ela guarda o rosto de Gunnar. *Novo:* luta em cima do barco, contra um chefe que vai de um lado ao outro do horizonte. *Ganha:* Serpente Ilustrada.
+**32. O castelo de cabeça para baixo.** Um castelo pendurado no teto do abismo e, agarrado nele, um polvo que escreve mentiras com oito penas. Guarda o rosto de Morgana. *Novo:* andar pelo teto; cada porta vira o mundo. *Ganha:* Polvo de Nanquim.
 
-**39. O castelo de cabeça para baixo.** Um castelo pendurado no teto do abismo e, agarrado nele, um polvo que escreve mentiras com oito penas. Guarda o rosto de Morgana. *Novo:* andar pelo teto; cada porta vira o mundo. *Ganha:* Polvo de Nanquim.
+**33. O ateliê do mestre.** Nenhuma luta. Milhares de desenhos da mesma menina, um sol de giz no chão e, no cavalete, uma folha em branco do tamanho de uma criança. *Novo:* investigar, pondo os desenhos na ordem em que ele errou.
 
-**40. O ateliê do mestre.** Nenhuma luta. Milhares de desenhos da mesma menina, um sol de giz no chão e, no cavalete, uma folha em branco do tamanho de uma criança. *Novo:* investigar, pondo os desenhos na ordem em que ele errou.
+**34. O livro fechado.** A Tinta saiu daquele tinteiro. Ela jura que não sabia, e Sakray fecha o livro. *Novo:* um capítulo sem páginas, sem a voz e sem o Defensor; só o pincel e os amigos.
 
-**41. O livro fechado.** A Tinta saiu daquele tinteiro. Ela jura que não sabia, e Sakray fecha o livro. *Novo:* um capítulo sem páginas, sem a voz e sem o Defensor; só o pincel e os amigos.
+**35. O que a Tinta lembra.** O jogador é a Tinta, uma gota que atravessa as páginas do livro por dentro. As criaturas que Sakray libertou a ajudam a voltar. *Novo:* fases em 2D, desenhadas no papel. *Ganha:* Barreira, e a voz de volta.
 
-**42. O que a Tinta lembra.** O jogador é a Tinta, uma gota que atravessa as páginas do livro por dentro. As criaturas que Sakray libertou a ajudam a voltar. *Novo:* fases em 2D, desenhadas no papel. *Ganha:* Barreira, e a voz de volta.
-
-**43. A Cantora do Fundo.** Cantava para a irmã dormir. A irmã não acordou, e desde então ela canta para o mundo. *Novo:* chefe em que os golpes seguem a música.
-
-**44. A linha no escuro.** O Negro Primeiro é a linha que segura todos os desenhos. Sakray risca uma escada até o céu e o povo do abismo sobe por ela. *Novo:* subida com o mar crescendo atrás. *Ganha:* Negro Primeiro.
+**36. A Cantora do Fundo.** Cantava para a irmã dormir. A irmã não acordou, e desde então ela canta para o mundo. Quando ela se cala, o mar sobe: Sakray risca uma escada até o céu com o Negro Primeiro, a linha que segura todos os desenhos, e o povo do abismo sobe por ela. *Novo:* chefe em que os golpes seguem a música, e uma subida com o mar atrás. *Ganha:* Negro Primeiro.
 
 > **A Sombra:** "Quem fala com você dentro do livro?"
 > É a primeira vez que ela faz uma pergunta sem saber a resposta.
@@ -245,27 +231,23 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 - **Montaria:** o Dragão Ilustrado.
 - **Páginas:** Pipa, Canhão de Tinta, Jardim, Dragão Ilustrado, Águia Espectral, Mil Grous.
 
-**45. Acima das nuvens.** Ilhas presas por fios, carpas de pano e vento para todo lado. *Novo:* planar com um guarda-chuva de papel em correntes de ar pintadas. *Ganha:* Pipa.
+**37. Acima das nuvens.** Ilhas presas por fios, carpas de pano e vento para todo lado. *Novo:* planar com um guarda-chuva de papel em correntes de ar pintadas. *Ganha:* Pipa.
 
-**46. A garota do canhão.** Brigid conserta a ilha dela atirando tinta nas rachaduras, e a ilha está caindo. *Novo:* ser lançado de canhão e consertar em plena queda. *Ganha:* Canhão de Tinta.
+**38. A garota do canhão.** Brigid conserta a ilha dela atirando tinta nas rachaduras, e a ilha está caindo. *Novo:* ser lançado de canhão e consertar em plena queda. *Ganha:* Canhão de Tinta.
 
-**47. O festival das pipas.** Um dia de corrida, guerra de pipas e comida na brasa, com todos os amigos juntos. É o descanso antes da pior parte. *Novo:* os jogos do festival.
+**39. O festival das pipas.** Um dia de corrida, guerra de pipas e comida na brasa, com todos os amigos juntos. É o descanso antes da pior parte. *Novo:* os jogos do festival.
 
-**48. A ilha que dorme.** A ilha de Astrid é uma tartaruga, e ela acorda com dor. O rosto de Astrid está com ela. *Novo:* acalmar um chefe do tamanho de uma montanha; Azul com Ouro vira verde, e o verde faz crescer. *Ganha:* Jardim, que cura.
+**40. A ilha que dorme.** A ilha de Astrid é uma tartaruga, e ela acorda com dor. O rosto de Astrid está com ela. *Novo:* acalmar um chefe do tamanho de uma montanha; Azul com Ouro vira verde, e o verde faz crescer. *Ganha:* Jardim, que cura.
 
-**49. O ninho do dragão.** Um dragão ferido que não confia em ninguém. *Novo:* cuidar dele durante o capítulo inteiro e voar pela primeira vez no fim. *Ganha:* Dragão Ilustrado.
+**41. O ninho do dragão.** Um dragão ferido que não confia em ninguém. Sakray cuida dele enquanto a frota de papel do Rei do Origami vai cobrindo o sol, e o primeiro voo dos dois já é a batalha. *Novo:* cuidar de uma criatura e depois lutar voando nas costas dela. *Ganha:* Dragão Ilustrado.
 
-**50. Guerra no céu.** A frota de papel do Rei do Origami cobre o sol. *Novo:* combate voando, nas costas do dragão.
+**42. A Águia de Mil Cartas.** Um pássaro feito das cartas que as pessoas escreveram para quem já se foi. Guarda o rosto de Brigid. Uma das cartas é do Sakray de dez anos. *Novo:* vencer o chefe soltando e lendo carta por carta. *Ganha:* Águia Espectral.
 
-**51. A Águia de Mil Cartas.** Um pássaro feito das cartas que as pessoas escreveram para quem já se foi. Guarda o rosto de Brigid. Uma das cartas é do Sakray de dez anos. *Novo:* vencer o chefe soltando e lendo carta por carta. *Ganha:* Águia Espectral.
+**43. O Rei do Origami.** O castelo dele se dobra: salas viram paredes, escadas, garras. No centro está quem dobrou 999 grous por alguém que estava doente. Faltou um. *Novo:* dobrar o cenário com o pincel, contra um chefe que faz do próprio corpo uma arma; o último golpe é dobrar o milésimo grou. *Ganha:* Mil Grous.
 
-**52. O castelo que se dobra.** As salas viram paredes, escadas, garras. *Novo:* dobrar o cenário com o pincel para abrir caminho.
+**44. O Branco Primeiro.** No papel ainda sem traço aparece o rosto do Apagador, e aparece uma mulher pintando uma criança. *Novo:* o jogador refaz essa lembrança com a mão e dá o último traço de Sakray. *Ganha:* Branco Primeiro.
 
-**53. O Rei do Origami.** Ele dobrou 999 grous por alguém que estava doente. Faltou um. *Novo:* chefe que transforma o próprio corpo em armas; o último golpe é dobrar o milésimo grou. *Ganha:* Mil Grous.
-
-**54. O Branco Primeiro.** No papel ainda sem traço aparece o rosto do Apagador, e aparece uma mulher pintando uma criança. *Novo:* o jogador refaz essa lembrança com a mão e dá o último traço de Sakray. *Ganha:* Branco Primeiro.
-
-**55. A porta.** O Apagador vem buscar as cores. Um por um, os amigos ficam na porta para dar tempo a Sakray, como os pais ficaram. Ele não corre, e perde assim mesmo. *Novo:* uma luta que não se vence, em que cada segundo de pé salva mais gente.
+**45. A porta.** O Apagador vem buscar as cores. Um por um, os amigos ficam na porta para dar tempo a Sakray, como os pais ficaram. Ele não corre, e perde assim mesmo. *Novo:* uma luta que não se vence, em que cada segundo de pé salva mais gente.
 
 > **Sakray:** "Eu sou um desenho?"
 > **A Tinta:** "Desenho bom é o que protege alguém. Você sabe quem disse isso."
@@ -281,31 +263,27 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 - **Defensor:** gigante e com rosto, o dos pais.
 - **Páginas:** a Página em Branco, a última do livro.
 
-**56. Folha em branco.** Sem cenário, sem amigos, sem cores. Sobrou o giz de Solveig. *Novo:* desenhar o próprio chão para poder andar.
+**46. Folha em branco.** Sem cenário, sem amigos, sem cores. Sobrou o giz de Solveig. *Novo:* desenhar o próprio chão para poder andar.
 
-**57. A cor dele.** A vila está apagada de novo, no lugar em que o jogo começou. O primeiro traço colorido não sai de nenhum artefato: sai de Sakray. *Novo:* refazer o capítulo 1 com tudo o que o jogador aprendeu.
+**47. A cor dele.** A vila está apagada de novo, no lugar em que o jogo começou. O primeiro traço colorido não sai de nenhum artefato: sai de Sakray. *Novo:* refazer o capítulo 1 com tudo o que o jogador aprendeu.
 
-**58. O mar sem ondas.** O Apagador deu a cada amigo um sonho sem dor. No de Dylan não há tempestade; no de Sigrid não há ninguém para enfrentar. *Novo:* acordar alguém usando o que o jogador viveu com ele.
+**48. Os sonhos sem dor.** O Apagador deu a cada amigo um sonho perfeito. No de Dylan não há tempestade; no de Sigrid não há ninguém para enfrentar. Freya engana o próprio sonho, e Bjorn, que quase não fala, acorda gritando o nome de todos. *Novo:* acordar alguém usando o que o jogador viveu com ele, e controlar os amigos na luta.
 
-**59. A neve que não derrete.** Freya engana o próprio sonho. Bjorn, que quase não fala, acorda gritando o nome de todos. *Novo:* controlar os amigos na luta.
+**49. O céu preso.** Morgana guardou o que Sakray entregou a ela no abismo, e Gunnar encontra pelo cheiro: o jogador joga o momento que tinha sumido do diário. Astrid solta as ilhas, e Brigid aponta para o castelo branco o maior canhão que já existiu. *Novo:* uma ilha inteira vira projétil, com todos em cima.
 
-**60. A lembrança devolvida.** Morgana guardou o que Sakray entregou a ela no abismo, e Gunnar encontra pelo cheiro. *Novo:* jogar o momento que tinha sumido do diário.
+**50. A estrada dos rascunhos.** Os desenhos que falharam, todos da mesma menina, juntos em uma criatura que só quer ser terminada. *Novo:* chefe que se vence completando os traços que faltam.
 
-**61. O céu preso.** Astrid solta as ilhas e Brigid aponta para o castelo branco o maior canhão que já existiu. *Novo:* uma ilha inteira vira projétil, com todos em cima.
+**51. A marcha das páginas.** Chegam os povos dos cinco mundos, as criaturas do livro e os cinco artistas que serviam à Sombra. Do outro lado, a Mão Branca. *Novo:* controlar o Defensor gigante.
 
-**62. A estrada dos rascunhos.** Os desenhos que falharam, todos da mesma menina, juntos em uma criatura que só quer ser terminada. *Novo:* chefe que se vence completando os traços que faltam.
+**52. A noite da porta.** O jogador é o Apagador, sete anos antes, andando até a casa azul. Dá para ir devagar. Não dá para parar. *Novo:* o prólogo visto pelo outro lado.
 
-**63. A marcha das páginas.** Chegam os povos dos cinco mundos, as criaturas do livro e os cinco artistas que serviam à Sombra. Do outro lado, a Mão Branca. *Novo:* controlar o Defensor gigante.
+**53. O Apagador.** Primeiro a sombra, depois o mestre, por fim a borracha, que apaga o próprio jogo: a barra de vida, os botões, as páginas. *Novo:* lutar com o que sobrou na tela, enquanto cada amigo desenha de volta um pedaço dela.
 
-**64. A noite da porta.** O jogador é o Apagador, sete anos antes, andando até a casa azul. Dá para ir devagar. Não dá para parar. *Novo:* o prólogo visto pelo outro lado.
-
-**65. O Apagador.** Primeiro a sombra, depois o mestre, por fim a borracha, que apaga o próprio jogo: a barra de vida, os botões, as páginas. *Novo:* lutar com o que sobrou na tela, enquanto cada amigo desenha de volta um pedaço dela.
-
-**66. Liv.** A Tinta diz o nome dela, e ele escuta pela primeira vez. "Eu não sou quem o senhor perdeu. Eu sou quem chegou." O rosto dele é o último a voltar.
+**54. Liv.** A Tinta diz o nome dela, e ele escuta pela primeira vez. "Eu não sou quem o senhor perdeu. Eu sou quem chegou." O rosto dele é o último a voltar.
 
 **A escolha.** Com as cinco cores na mão, o jogador decide o que pintar primeiro: os pais ou o mundo. Se tentar os pais, eles aparecem por um instante, e a mão da mãe leva a dele de volta para o mundo. Se escolher o mundo, eles aparecem nele, nas lanternas e no riso de que o Sten lembrava. Os dois caminhos salvam todos; o que muda é a despedida.
 
-**O último desenho.** Sobra um fio de cada cor e uma página em branco. O jogador desenha Liv, e a voz que o acompanhou por 30 horas ganha um rosto.
+**O último desenho.** Sobra um fio de cada cor e uma página em branco. O jogador desenha Liv, e a voz que o acompanhou o jogo inteiro ganha um rosto.
 
 **Epílogo.** A vila à noite, cheia de gente e de lanternas. Na parede da casa azul, ao lado das duas marcas, há uma terceira.
 
@@ -322,19 +300,62 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 | 5 | Ilha-tartaruga, Águia de Mil Cartas | Rei do Origami |
 | 6 | Os Rascunhos, a Mão Branca | o Apagador |
 
-## Lugar das missões extras
-Cada mundo deixa um gancho aberto para as missões do autor: as casas da vila (1), os nomes vendidos no mercado (2), os momentos congelados que sobraram (3), as luzes no fundo do mar (4), as ilhas soltas (5) e os rascunhos que ainda querem ser terminados (6).
+## As missões extras
+Nenhuma é obrigatória para entender ou terminar a história. Todas dão alguma coisa que se usa: página, montaria, pena, ou alguém novo morando na vila. **O autor pode trocar qualquer uma por uma dele**, mantendo a mais longa em torno de 27 minutos. As longas estão em negrito.
+
+### Mundo 1
+- **O moinho que mói cor.** No rio, um moinho transforma casas em pó colorido. Máquinas em movimento, com peças para pintar na hora certa. *Ganha:* uma pena e o moleiro na vila.
+- **O templo dos mil portões.** Uma escadaria que nunca chega ao topo; cada portão pintado muda para onde o próximo leva. Lá em cima há uma plaquinha com a letra da mãe: "Obrigada por ele ter começado." *Ganha:* uma pena.
+- *O sol de giz.* Solveig quer pintar um sol em cada casa que voltou. O jogador desenha, e os desenhos ficam.
+- *O turno do Sten.* Uma noite de guarda na muralha, com a história do riso que ele não esquece.
+- *O barquinho do Aidan.* Descer o rio num barco que o jogador desenhou, com o Aidan dando ordens.
+
+### Mundo 2
+- **A Arraia das dunas.** Uma criatura de papiro presa em arpões. Livre, ela nada e salta na areia. *Ganha:* Arraia, a montaria.
+- **O mercado dos nomes.** Gente que vendeu o próprio nome para parar de sofrer. Alguém vendeu a palavra "mãe". Negociar, e abrir portas escrevendo o nome certo. *Ganha:* Miragem.
+- *A concha do Dylan.* Achar embaixo da areia os cinco sons do mar de que ele se lembra.
+- *Três duelos ao pôr do sol.* Quem Sigrid venceu quer revanche, e ela pede um padrinho.
+- *O livro sem fim.* Na biblioteca, uma história parou no meio. O jogador pinta o final.
+
+### Mundo 3
+- **A avalanche.** O sino acordou a montanha: descer a encosta surfando no escudo, pintando as rampas. *Ganha:* o Urso, a montaria.
+- **Coração de brasa.** Embaixo do gelo, um vulcão quase apagado. Levar uma chama até o fundo sem deixá-la morrer. *Ganha:* Fênix de Papel.
+- *Nove caudas.* Freya escondeu nove coisas roubadas e quer devolver sem ser vista.
+- *O que o Bjorn não diz.* Subir de novo os mil degraus com ele, em silêncio, até o lugar de que ele não fala.
+- *A última cena.* Sobrou uma casa congelada na cidade. Descobrir quem falta nela.
+
+### Mundo 4
+- **As luzes do fundo.** Cada luz afundada é uma pessoa que o mar levou. Mergulhar com a Carpa e trazer todas. *Ganha:* uma pena e os afogados na vila.
+- **O navio que canta.** Um navio com a voz da Cantora presa no casco. Entrar, seguir a música e soltar cada nota. *Ganha:* a Serpente Ilustrada aprende um golpe novo.
+- *A lebre do Gunnar.* Uma caçada em que ninguém quer pegar a caça.
+- *O chá da Morgana.* Três visitas, três lembranças emprestadas, e ela devolve uma dela.
+- *As mentiras do polvo.* Oito penas escreveram oito mentiras no castelo. Achar a única verdade.
+
+### Mundo 5
+- **A corrida das nuvens.** O circuito do festival, agora de dragão e contra a Brigid no canhão. *Ganha:* uma pena.
+- **A ilha que ninguém dobrou.** A oficina do Rei do Origami antes de tudo, com o quarto da pessoa por quem ele dobrava. *Ganha:* os Mil Grous aprendem a curar.
+- *O jardim nas costas.* Plantar com Astrid na tartaruga, com verde pintado pelo jogador.
+- *Cartas atrasadas.* Entregar cinco cartas da Águia a quem ainda está vivo.
+- *O maior canhão.* Brigid precisa de testes, e o projétil é Sakray.
+
+### Mundo 6
+Abrem depois que os amigos acordam e continuam abertas depois do final.
+- **Os servos se despedem.** Os cinco artistas que serviam à Sombra terminam juntos a obra que cada um tinha largado. *Ganha:* a Obra-prima de uma página à escolha.
+- **O rascunho que quis ficar.** Um dos desenhos falhados não quer ser terminado: quer morar na vila. *Ganha:* um morador muito estranho.
+- *A casa azul.* Arrumar a casa dos pais, objeto por objeto, cada um com uma lembrança.
+- *A ceia.* Buscar um ingrediente em cada mundo para a mesa com todos.
+- *A página de todos.* Cada amigo dá um traço, e o jogador fecha o desenho.
 
 ## O que falta construir
-Motor de missões, livro, invocações, captura, rostos, pintura com o dedo, salvamento e toque no celular já funcionam e servem para todos os mundos. Baús, fechaduras e níveis das páginas entram ainda na Parte 1. Cada capítulo novo pede:
+Motor de missões, livro, invocações, captura, rostos, pintura com o dedo, salvamento e toque no celular já funcionam e servem para todos os mundos. Baús, fechaduras e níveis das páginas já estão na Parte 1. Cada capítulo novo pede:
 
-| | Mundo 1 (faltam 10 capítulos) | Cada um dos mundos 2 a 6 |
+| | Mundo 1 (faltam 8 capítulos) | Cada um dos mundos 2 a 6 |
 |---|---|---|
-| Lugares novos | 5; vila, mata, serra e muralha são reaproveitadas | 7 ou 8 |
+| Lugares novos | 3; vila, mata, serra e muralha são reaproveitadas | 6 ou 7 |
 | Monstros comuns novos | 3 | 4 ou 5 |
 | Chefes novos | 1 | 3 |
 | Personagens novos | o Mascareiro | 2 companheiros e 1 servo |
-| Páginas novas | 3 | 6 |
+| Páginas novas | 3 | 3 a 6, mais as das extras |
 | Músicas novas | 2 | 3 |
 
 **Ordem:** um capítulo por vez, cada um jogável antes de começar o seguinte. O mundo 1 vem primeiro porque aproveita quase tudo o que já existe.

@@ -1,14 +1,15 @@
 # Tamanho do jogo e como ele cresce
 
-Meta do autor: **mais de 30 horas só de missão principal**, fora as missões extras.
+Meta do autor: **campanha de no máximo 25 horas** e, com as missões extras, **30 a 35 horas**.
 
 ## Conta
 | | Por mundo | Jogo todo (6 mundos) |
 |---|---|---|
-| Capítulos | 11, de cerca de 28 minutos | 66 |
-| Lugares | 7 ou 8 (vila, interiores, floresta, serra, muralha, castelo...) | cerca de 45 |
+| Capítulos da campanha | 9, de cerca de 27 minutos | 54 (24 h 11) |
+| Missões extras | 2 longas e 3 curtas | 30 (9 h 36) |
+| Lugares | 6 ou 7 na campanha, mais os das extras longas | cerca de 45 |
 | Chefes | 2 do meio e 1 servo da Sombra | 18, contando o Apagador |
-| Páginas novas no livro | 6 (11 no primeiro) | cerca de 40 |
+| Páginas novas no livro | até 6 (11 no primeiro) | cerca de 40 |
 | Primeiras Cores | 1 | 5 e a escolha final |
 
 O capítulo a capítulo está em `ROTEIRO.md`.
