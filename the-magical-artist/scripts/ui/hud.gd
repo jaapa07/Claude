@@ -79,7 +79,7 @@ func _arruma() -> void:
 	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, folha, conquista, escolha, historia, pausa, menu, fim, pular]: c.set("margem", m)
 	heroi.position = Vector2(m.x, m.y); traco.position = Vector2(m.x + 14, m.y + 172); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
 	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
-	voz.position.y = m.y; tinteiro.position = Vector2(m.x + 462, m.y + 26); vigia.position = Vector2(s.x / 2 - NightClock.TAM.x / 2, s.y - m.w - NightClock.TAM.y - 4); _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
+	tinteiro.position = Vector2(m.x + 462, m.y + 26); vigia.position = Vector2(s.x / 2 - NightClock.TAM.x / 2, s.y - m.w - NightClock.TAM.y - 4); _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
 
 var _era_toque := false
 func _cartas() -> void:
@@ -124,7 +124,24 @@ func objetivo(s: String) -> void:
 	if s == _obj_tx.text and _obj.visible: return
 	_obj_tx.text = s; _obj.visible = true; _objetivo_lugar(); _obj.modulate.a = 0.0; var tw := create_tween().set_parallel(); tw.tween_property(_obj, "modulate:a", 1.0, 0.5); tw.tween_property(_obj, "position:y", _obj.position.y, 0.5).from(_obj.position.y - 24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); Sound.toca("pena", -12.0)
 
-func _objetivo_lugar() -> void: var w := UiKit.fonte("interface").get_string_size(_obj_tx.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 25).x; var esq := m.x + 460.0; var dir_ := area.size.x - m.z - (92.0 if Game.toque else 0.0) - (400.0 if not Game.dados.atalhos.is_empty() else 20.0); _obj_f.size = Vector2(w + 96, 54); _obj_tx.position = Vector2(34, 10); _obj.position = Vector2(clampf(area.size.x / 2 - (w + 80) / 2, esq, maxf(dir_ - w - 80, esq)), m.y + 2)
+## O objetivo fica no alto, entre o painel do Sakray e as cartas. Se não couber ali, desce para baixo das cartas.
+func _objetivo_lugar() -> void:
+	var w := UiKit.fonte("interface").get_string_size(_obj_tx.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 25).x; var vao := _vao(); _obj_f.size = Vector2(w + 96, 54); _obj_tx.position = Vector2(34, 10); _obj_baixo = w + 96 > vao.y - vao.x
+	_obj.position = Vector2(maxf(vao.w - w - 96, m.x), m.y + EMBAIXO) if _obj_baixo else Vector2(clampf(area.size.x / 2 - (w + 80) / 2, vao.x, vao.y - w - 96), m.y + 2)
+
+const EMBAIXO := 124.0                         # logo abaixo das cartas
+var _obj_baixo := false
+## O que sobra livre no alto: na linha do objetivo (x a y) e na linha das vagas de invocação (z a w é onde termina a direita).
+func _vao() -> Vector4:
+	var d := Game.dados; var dir_ := area.size.x - m.z - (92.0 if Game.toque else 0.0); var ate := dir_ - (376.0 if not d.atalhos.is_empty() else 20.0)
+	var esq: float = m.x + (322.0 if not d.paginas.is_empty() else 126.0) + 56.0 * d.tracos.size(); var gota: bool = "azul" in d.tinteiros and not Game.toque      # no computador o tinteiro mora ao lado da vida
+	return Vector4(m.x + (530.0 if gota else 460.0), ate, maxf(esq, m.x + 530.0) if gota else esq, dir_)
+
+## Onde cabe uma fala deste tamanho sem cobrir o painel, as cartas nem o objetivo.
+func lugar_da_voz(w: float) -> Vector2:
+	var v := _vao(); var meio := (area.size.x - w) / 2
+	if w <= v.y - v.z - 16.0: return Vector2(clampf(meio, v.z + 8.0, v.y - w - 8.0), m.y + 74)
+	return Vector2(meio, m.y + EMBAIXO + (66.0 if _obj.visible and _obj_baixo else 34.0))
 
 func aviso(s: String) -> void:
 	if s.begins_with("traco:") or s.begins_with("toque:"): _rito_guia = s.begins_with("traco:"); var p := s.substr(6).split("/"); _rito_n = Vector2i(int(p[0]), int(p[1])) if p.size() == 2 else Vector2i.ZERO; _rito.queue_redraw(); return

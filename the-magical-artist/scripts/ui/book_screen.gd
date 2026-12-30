@@ -269,7 +269,8 @@ func _input(e: InputEvent) -> void:
 		elif e.is_action_pressed("esquerda") or e.is_action_pressed("fundo"): _escolhe(ORDEM.find(pode[(i + pode.size() - 1) % pode.size()]))
 		elif e.is_action_pressed("usar") or e.is_action_pressed("atacar") or e.is_action_pressed("pular"): _termina()
 		elif e.is_action_pressed("livro") or e.is_action_pressed("pausa") or e.is_action_pressed("esquivar"): _guarda_a_pena()
-	elif e.is_action_pressed("livro") or e.is_action_pressed("pausa"): fecha()
+	elif e.is_action_pressed("livro") or e.is_action_pressed("pausa"):
+		fecha(); if e.is_action_pressed("livro"): Game.jogador.retoque.fechou_o_livro()
 	elif e.is_action_pressed("esquivar"): _muda_aba(_vizinha(1, true))
 	elif _aba == 3 and (e.is_action_pressed("frente") or e.is_action_pressed("fundo")): _tr = posmod(_tr + (1 if e.is_action_pressed("frente") else -1), 9); Sound.toca("vira", -8.0, 1.15); _monta()
 	elif _aba != 0:

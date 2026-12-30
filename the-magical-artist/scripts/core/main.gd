@@ -10,6 +10,7 @@ var cam: CameraRig
 
 func _ready() -> void:
 	Game.larga(); RenderingServer.global_shader_parameter_set("world_front", -100.0); RenderingServer.global_shader_parameter_set("penumbra", 0.0); RenderingServer.set_default_clear_color(Color("efe2c8")); var robo := Game.pedido("robo"); Game.auto = robo
+	if not Game.continuar and not Game.do_zero: SaveManager.usa_o_principal()                  # de volta ao menu: o jogo guardado é o principal
 	hud = Hud.new(); add_child(hud); hud.pincel.ja(true); hud.pausa.pediu.connect(_saiu); await get_tree().process_frame; await get_tree().process_frame; _monta()
 	if robo: add_child(load("res://scripts/progression/playtest_bot.gd").new())
 	var pulo := Game.valor("missao") if Game.pedido("missao") else "0" if Game.pedido("capitulo") else ""                                                         # testes: começa direto em uma missão
@@ -37,8 +38,17 @@ func _abertura() -> void:
 	var id: String = await hud.menu.escolheu; await hud.pincel.cobre(0.8); hud.menu.fecha(0.0)
 	if id == "segue": _carrega(); Chapters.avanca(Game.dados); SaveManager.salva(Game.dados); _remonta(true)
 	elif id == "continuar": _carrega(); await _joga()
+	elif id.begins_with("capitulo:"): _capitulo_solto(int(id.get_slice(":", 1)), id.ends_with(":segue"))
 	elif missoes.capitulo > 1: Game.novo_jogo(); Game.do_zero = true; _remonta(false)
 	else: Game.novo_jogo(); await _prologo(); await _joga()
+
+## Começou pela tela de capítulos: o capítulo n com o que ele teria na mão, guardado à parte. Sem jogo guardado ainda, este passa a ser o principal.
+func _capitulo_solto(n: int, segue: bool) -> void:
+	if SaveManager.existe_o_principal() or segue: SaveManager.usa(n)
+	if segue: _remonta(true); return
+	SaveManager.apaga()
+	if n == 1: Game.novo_jogo(); Game.do_zero = true; _remonta(false); return
+	Game.dados = missoes.simula(0, n); SaveManager.salva(Game.dados); _remonta(true)
 
 func _carrega() -> void: Game.dados = SaveManager.carrega(Game.NOVO)
 

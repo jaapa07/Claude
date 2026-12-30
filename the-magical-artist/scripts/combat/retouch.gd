@@ -34,6 +34,8 @@ func freio() -> float: return anda if fazendo else 1.0
 func fracao() -> float: return clampf((minf(_segura, float(c.espera)) + _t) / (float(c.espera) + float(c.seg)), 0.0, 1.0) if _segura >= 0.0 and not _negou and pode() or fazendo else 0.0
 
 func aperta() -> void: _segura = 0.0; _negou = false; _toque = true; _folga = 0.0
+## O aperto que fechou o livro: soltar não abre de novo, e continuar segurando é pedir o retoque.
+func fechou_o_livro() -> void: aperta(); _toque = false
 ## Soltou o botão. Verdadeiro se foi só um toque: aí é o livro que abre.
 func solta() -> bool:
 	var toque := _segura >= 0.0 and _toque and not fazendo and not _negou; _segura = -1.0; if fazendo: para()
@@ -75,7 +77,9 @@ func _larga(folga := 0.0) -> void:
 	para()
 	if _segura >= 0.0: _segura = 0.0; _negou = false; _folga = folga
 
-func _ferido() -> void: if fazendo: _larga()
+func _ferido() -> void:
+	_toque = false                                                                            # apanhou com o dedo no botão: não era só um toque, soltar agora não pode abrir o livro no meio do golpe
+	if fazendo: _larga()
 
 func _fim(inteiro: bool) -> void:
 	fazendo = false; _t = 0.0; _negou = true; _vulto.desfaz(0.42 if inteiro else 0.16); _fita.some(0.4 if inteiro else 0.2); _pincel.vai_embora(); Game.hud.heroi.vida.marca = 0.0

@@ -54,14 +54,18 @@ func carrega(n: int) -> void:
 func lista() -> Array: return roteiro.missoes
 func em_cena() -> bool: return _em_cena
 func no_escuro() -> bool: return sala == null or sala.escuridao > 0.5                 # vale a regra da luz? Um cômodo com a luz acesa é seguro.
-func espera(seg: float) -> void: await get_tree().create_timer(seg * (0.25 if Game.auto else 1.0), false).timeout
+signal nunca                                   # quem saiu para o menu no meio de uma espera não continua: a história morre com a cena
+func espera(seg: float) -> void:
+	if not is_inside_tree(): await nunca
+	await get_tree().create_timer(seg * (0.25 if Game.auto else 1.0), false).timeout
 
 # ---------------------------------------------------------------- começo e continuação
 ## Os dados de quem jogou até o começo da missão `n` sem tropeçar (testes que começam no meio).
-func simula(n: int) -> Dictionary:
+func simula(n: int, cap := capitulo) -> Dictionary:
 	var d: Dictionary = Game.NOVO.duplicate(true); var chefe := ""; var feitas: Array = []
-	for k in range(1, capitulo): feitas.append_array(Chapters.le(k).missoes)
-	d.capitulo = capitulo; d.missao = mini(n, lista().size() - 1); d.livre = n >= lista().size(); feitas.append_array(lista().slice(0, n))
+	var deste: Array = Chapters.le(cap).missoes
+	for k in range(1, cap): feitas.append_array(Chapters.le(k).missoes)
+	d.capitulo = cap; d.missao = mini(n, deste.size() - 1); d.livre = n >= deste.size(); feitas.append_array(deste.slice(0, n))
 	for mi: Dictionary in feitas:
 		d.feitas.append(mi.id)
 		for p: Dictionary in mi.passos:

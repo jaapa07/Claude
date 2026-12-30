@@ -178,3 +178,10 @@ Valem na linha de comando (`-- --nome`) e no endereço da página (`?nome`).
 | `missao=N` | começa direto em uma missão, com o que já teria ganho |
 | `toque` | mostra os botões de toque no computador |
 | `area=e,t,d,b` | simula a área segura do celular (esquerda, topo, direita, base) |
+
+## Tela de capítulos
+No menu, "Capítulos" abre um livro (`scripts/ui/chapter_book.gd`) com uma folha por capítulo que existir em `data/missoes`; de três em diante aparece "Virar a folha". A pintura vem do campo `capa` do arquivo do capítulo (padrão: `vila`).
+- Começar por ali monta o que o jogador teria na mão naquele ponto (`MissionManager.simula(0, capítulo)`); o capítulo 1 abre no prólogo.
+- O jogo guardado não é tocado: cada capítulo dali tem o seu arquivo (`user://capitulo_N.json`), com "Continuar" e "Do começo". Sem nenhum jogo guardado, o que se começa ali passa a ser o principal.
+- Uma luta só de breus não derrota ninguém, porque o breu não ataca. Ponha ao menos um monstro que bate em cada onda; a única exceção de propósito é a despedida na casa sem janelas.
+- Teste: `--robo --criterios=res://tools/testes/capitulos.gd` (também confere se objetivo, fala, cartas e painel não se cobrem; use `--toque` e outros tamanhos de janela).

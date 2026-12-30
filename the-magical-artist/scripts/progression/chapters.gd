@@ -12,6 +12,8 @@ static func le(n: int) -> Dictionary:
 	return _lidos[n]
 
 static func fase(n: int) -> String: return le(n).get("fase", le(n).get("mundo", "mundo1"))
+## A pintura que representa o capítulo na tela de escolha.
+static func capa(n: int) -> String: return le(n).get("capa", "vila")
 static func titulo(n: int) -> String: return le(n).get("titulo", "")
 
 ## Os que vieram antes no mesmo cenário: o que eles pintaram, abriram e devolveram continua lá.

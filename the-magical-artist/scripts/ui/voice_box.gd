@@ -10,6 +10,7 @@ var _rosto: TextureRect
 var _texto: Label
 var _nome: Label
 var _tw: Tween
+var _larg := 0.0
 
 func _init() -> void:
 	UiKit.cheio(self); add_child(_no); _no.mouse_filter = Control.MOUSE_FILTER_IGNORE; _no.modulate.a = 0.0; _no.visible = false; _fundo = UiKit.figura(UiKit.tx("placa.png"), Rect2(0, 0, 700, 96), Color(UiKit.NOITE, 0.90)); _no.add_child(_fundo); _rosto = UiKit.figura(null, Rect2(-10, -16, 112, 112)); _rosto.material = UiKit.retrato_mat(); _no.add_child(_rosto)
@@ -28,6 +29,7 @@ func ocupada() -> bool: return _resta > 0.0 or not _fila.is_empty()
 func _process(dt: float) -> void:
 	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05)
 	if _resta > 0.0:
+		if not (_tw and _tw.is_running()): _no.position = _no.position.lerp(Game.hud.lugar_da_voz(_larg), 1.0 - exp(-dt * 10.0))      # o objetivo mudou de linha enquanto ela falava
 		_resta -= dt
 		if _resta <= 0.0: _tw = _novo(); _tw.tween_property(_no, "modulate:a", 0.0, 0.25); _tw.tween_callback(func() -> void: _no.visible = false)
 		return
@@ -42,4 +44,4 @@ func _novo() -> Tween:
 func _mostra(quem: String, texto: String) -> void:
 	var f := UiKit.fonte("historia"); var larg := minf(f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 6, minf(660, size.x * 0.46)); var alt := f.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, larg, 26).y; var w := larg + 104 + 86; var h := maxf(alt + 44, 88)
 	_rosto.texture = Cast.retrato(quem); (_rosto.material as ShaderMaterial).set_shader_parameter("estado", float(Cast.estado(quem))); (_rosto.material as ShaderMaterial).set_shader_parameter("semente", UiKit.semente(quem)); _nome.text = Cast.nome(quem); _nome.add_theme_color_override("font_color", Cast.cor(quem).lightened(0.55)); _nome.position = Vector2(104, 6); _texto.text = texto; _texto.position = Vector2(104, 30); _texto.size = Vector2(larg + 4, alt); _fundo.size = Vector2(w, h); _fundo.position = Vector2.ZERO; _rosto.position = Vector2(-14, h / 2 - 60)
-	_no.position = Vector2((size.x - w) / 2, position.y + 66); _no.visible = true; Sound.toca("voz", -8.0, Cast.ficha(quem).get("voz", 1.0)); _tw = _novo().set_parallel(); _tw.tween_property(_no, "modulate:a", 1.0, 0.22); _tw.tween_property(_no, "position:y", position.y + 74, 0.28).from(position.y + 56)
+	_larg = w; var o := Game.hud.lugar_da_voz(w); _no.position = o; _no.visible = true; Sound.toca("voz", -8.0, Cast.ficha(quem).get("voz", 1.0)); _tw = _novo().set_parallel(); _tw.tween_property(_no, "modulate:a", 1.0, 0.22); _tw.tween_property(_no, "position:y", o.y, 0.28).from(o.y - 18)

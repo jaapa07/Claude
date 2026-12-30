@@ -100,7 +100,8 @@ func defesa(p: Dictionary) -> void:
 	while is_inside_tree():
 		m._arena(a, p.get("dist", 12.8)); Sound.musica(p.get("musica", "noite_luta"), 0.8); var perdeu := ""
 		while is_inside_tree() and perdeu == "":
-			await get_tree().process_frame; if m._pintando or get_tree().paused: continue
+			await get_tree().process_frame; if not is_inside_tree(): await m.nunca
+			if m._pintando or get_tree().paused: continue
 			var dt := get_process_delta_time(); var vivos := Game.combate.vivos(); var vazio := vivos == 0 and (i > 0 or t >= float(ondas[0].em)); var alvo: float = float(ondas[i].em) if i < ondas.size() else seg
 			t = minf(t + dt * (float(v.dispara) if vazio and alvo - t > 1.4 else 1.0), alvo if vazio else seg); _gasta(dt, p.get("dura", v.dura)); _ajuda(dt)
 			if i < ondas.size() and t >= float(ondas[i].em) and (vivos <= int(ondas[i].get("sobra", 2))):

@@ -35,9 +35,9 @@ func _process(dt: float) -> void:
 func poe_vizinho() -> void:
 	var po := _quadro("po", UiKit.tx("respingo.png"), Vector2(2.7, 1.5), Vector3(0, 0.52, -0.98), Color(0.42, 0.38, 0.50, 0.80)); po.rotation.x = -PI / 2
 	_quadro("retrato", UiKit.painel("retrato_vizinho"), Vector2(0.74, 0.98), Vector3(6.1, 1.75, -3.17), Color(1, 1, 1, 1))
-	for q: Array in [[0.62, 0], [0.74, 0], [0.85, 0], [0.95, 0], [1.03, 0], [1.0, 1], [1.12, 1], [1.22, 1]]:
+	for q: Array in [[0.62, 0], [0.74, 0], [0.85, 0], [0.95, 0], [1.03, 0], [1.0, 1], [1.12, 2], [1.23, 3]]:
 		if q[1] == 0: _quadro("nome%d" % _nos.size(), UiKit.tx("respingo.png"), Vector2(0.34, 0.07), Vector3(-2.75, float(q[0]), -2.18), Color(0.30, 0.24, 0.34, 0.85))
-		else: _nos["nome%d" % _nos.size()] = _letra("{heroi}", Vector3(-2.02, float(q[0]), -2.18), Color("8c1f14"))
+		else: _nome("nome%d" % _nos.size(), str(q[1]), 0.19, Vector3(-1.98, float(q[0]), -2.18), Color("9c1c12"))
 	var lua := _quadro("lua", UiKit.painel("vila_lua"), Vector2(0.96, 1.18), Vector3(-0.70, 1.78, -3.19), Color(1, 1, 1, 0)); var ml: StandardMaterial3D = lua.material_override; ml.uv1_scale = Vector3(0.24, 0.52, 1); ml.uv1_offset = Vector3(0.725, 0.0, 0)
 	for q: Array in [["v0", -0.5, 0, 0.07, 1.25], ["v1", 0.5, 0, 0.07, 1.25], ["v2", 0, 0, 0.04, 1.18], ["h0", 0, -0.60, 1.07, 0.07], ["h1", 0, 0.60, 1.07, 0.07], ["h2", 0, 0.08, 0.96, 0.04]]: _quadro(q[0], null, Vector2(q[3], q[4]), Vector3(-0.70 + float(q[1]), 1.78 + float(q[2]), -3.17), Color(0.10, 0.12, 0.34, 0.0))
 	poe_breu(-5.2, -0.5)
@@ -45,8 +45,11 @@ func poe_vizinho() -> void:
 func _quadro(id: String, tx: Texture2D, tam: Vector2, p: Vector3, cor: Color) -> MeshInstance3D:
 	var o := StoryScene.quadro(tx, tam); add_child(o); o.position = p; (o.material_override as StandardMaterial3D).albedo_color = cor; o.set_meta("cor", cor); _nos[id] = o; return o
 
-func _letra(texto: String, p: Vector3, cor: Color) -> Label3D:
-	var l := Label3D.new(); l.text = Cast.texto(texto); l.font = UiKit.fonte("historia"); l.font_size = 64; l.pixel_size = 0.0017; l.modulate = cor; l.outline_size = 0; l.double_sided = false; add_child(l); l.position = p; l.set_meta("cor", cor); return l
+## O nome dele riscado na madeira (tools/ui/nomes_riscados.py). `u` diz quanto já foi escrito, da esquerda para a direita.
+func _nome(id: String, qual: String, alto: float, p: Vector3, cor: Color, u := 1.0) -> void:
+	var tx := UiKit.painel("nome_" + qual); var larg := alto * tx.get_width() / tx.get_height(); u = maxf(u, 0.01)
+	if not _nos.has(id): _quadro(id, tx, Vector2(1, alto), p, cor)
+	var q: MeshInstance3D = _nos[id]; q.scale.x = larg * u; q.position.x = p.x - larg * (1.0 - u) / 2.0; (q.material_override as StandardMaterial3D).uv1_scale.x = u
 
 ## O desenho e a letra não passam pelo shader da noite: aqui eles seguem a mesma conta da luz.
 func _physics_process(dt: float) -> void:
@@ -101,7 +104,7 @@ func _leva(u: float, p: Dictionary, o: Vector3) -> void:
 	NightLight.poe(self, o + Vector3(0, 0, 0.5), 2.6 + 0.8 * u)
 	if p.id == "mesa": _nos.po.set_meta("cor", Color(0.42, 0.38, 0.50, 0.80 * (1.0 - u)))
 	if p.id == "janela": for k: String in ["lua", "v0", "v1", "v2", "h0", "h1", "h2"]: var c: Color = _nos[k].get_meta("cor"); c.a = clampf(u * 3.0 - (0.0 if k in ["v0", "v1", "h0", "h1"] else 1.0 if k == "v2" else 1.7), 0.0, 1.0); _nos[k].set_meta("cor", c)
-	if p.id == "alturas" and u > 0.97 and not _nos.has("hoje"): _nos["hoje"] = _letra("{heroi}, hoje", o + Vector3(0.46, 0.60, -0.02) - position, Color("1f49d8"))
+	if p.id == "alturas" and u > 0.6: _nome("hoje", "hoje", 0.21, o + Vector3(0.62, 0.60, -0.02) - position, Color("1f49d8"), (u - 0.6) / 0.4)
 
 ## Uma lanterninha de papel pintada fica onde ele pintou: aquele canto não escurece mais.
 func _vela(p: Dictionary) -> void:

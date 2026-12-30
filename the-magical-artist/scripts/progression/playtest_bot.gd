@@ -396,7 +396,7 @@ func _tem_chao(p: Vector3) -> bool:
 
 func _luta_(dt: float) -> void:
 	var j := Game.jogador; var c := Game.combate; var p := j.global_position; var e := c.alvo_de(p, j.lado, 60.0)
-	if Game.pedido("cai") and _quedas == 0 and not (e and e.tipo == "ladrao"):           # de propósito: apanha sem se defender (o ladrão não bate)
+	if Game.pedido("cai") and _quedas == 0 and c.inimigos.any(func(q: InkEnemy) -> bool: return q.vivo() and q.tipo not in ["ladrao", "breu"]):           # de propósito: apanha sem se defender (o ladrão e o breu não batem: desses ele cuida)
 		j.vida = minf(j.vida, 5.0); _anda(signf(e.global_position.x - p.x) if e and absf(e.global_position.x - p.x) > 1.0 else 0.0); return
 	if _de_noite(p, true): return
 	if e == null: _anda(0); return
