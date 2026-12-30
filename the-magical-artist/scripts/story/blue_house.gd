@@ -14,4 +14,9 @@ func _cena(p: Dictionary) -> void:
 
 ## Pinta por cima das marcas; a tinta não segura e desce pela parede.
 func _tenta(n: int, forca: float) -> void:
-	m.rito.sozinho = Game.auto; mat.set_shader_parameter("escorre", 0.0); await m.rito.pinta("defensor", func(u: float) -> void: mat.set_shader_parameter("tinta", u * forca), func(i: int) -> Vector3: return marcas.global_position + Vector3([-0.4, 0.45, 0.0][i % 3], [0.35, 0.2, -0.2][i % 3], 0.1), n); await espera(0.45); Sound.toca("escorre"); anima(func(v: float) -> void: mat.set_shader_parameter("escorre", v), 0.0, 1.0, 1.7); j.corpo.base("pinta_pronto", 0.3); await espera(1.7); mat.set_shader_parameter("tinta", 0.0)
+	var t: Array = []                                                                   # uma pincelada por pessoa; na segunda vez, mais uma por cima das duas
+	for l: Array in [[-0.98, 0.20, 1.0], [0.18, 1.02, 1.0], [-1.0, 1.0, -1.0]].slice(0, n):
+		var q := PackedVector2Array()
+		for i in 41: var u := i / 40.0; q.append(Vector2(lerpf(l[0], l[1], u), (-0.72 + 1.45 * sin(PI * u)) if l[2] > 0.0 else 0.05 + 0.34 * sin(TAU * 1.5 * u)))
+		t.append(q)
+	m.rito.sozinho = Game.auto; m.rito.calado = true; mat.set_shader_parameter("escorre", 0.0); await m.rito.conduz("defensor", marcas, t, func(u: float) -> void: mat.set_shader_parameter("tinta", u * forca), 0.85); m.rito.calado = false; m.rito.larga_pincel(); await espera(0.45); Sound.toca("escorre"); anima(func(v: float) -> void: mat.set_shader_parameter("escorre", v), 0.0, 1.0, 1.7); j.corpo.base("pinta_pronto", 0.3); await espera(1.7); mat.set_shader_parameter("tinta", 0.0)

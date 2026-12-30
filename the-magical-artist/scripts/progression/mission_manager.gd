@@ -226,7 +226,7 @@ func _pintar_pessoa(p: Dictionary) -> void:
 	var v: Villager = gente[p.quem]; var j := Game.jogador; var l := signf(j.global_position.x - v.global_position.x); if l == 0.0: l = -1.0
 	if p.has("lado_dele"): l = p.lado_dele
 	var lugar := v.global_position + Vector3(l * 1.55, 0, 0.75); lugar.y = Game.nivel.altura(lugar.x); Game.hud.cala(); conversa(v.centro() + Vector3(0, 0.15, 0), lugar + Vector3(0, 0.95, 0), 1.3, 3.5, 0.25, l * 0.7); await j.vai_para(lugar, 2.4); j.vira(v.global_position); await espera(0.25)
-	rito.sozinho = Game.auto; await rito.pinta(p.get("livro", "olho"), func(u: float) -> void: v.cor_de(u * 0.86), func(i: int) -> Vector3: return v.global_position + Vector3([0.1, -0.12, 0.08, -0.05, 0.0][i % 5], v.alto * [0.85, 0.6, 0.45, 0.25, 0.7][i % 5], 0.12)); rito.guarda(); Sound.toca("completo"); Game.combate.fx.clarao(v.centro() + Vector3(0, 0, 0.4), v.alto * 1.9, 0.5, 0.9, 1.2); Game.combate.fx.respingo(v.centro(), Vector3.UP, 4.4, 24, InkFx.AZUL, 0.10, 0.9); j.corpo.base("loco", 0.3); v.lado = l; await v.volta_voz(0.7); Game.poe_rosto(p.quem, 1)
+	rito.sozinho = Game.auto; await rito.na_pessoa(v, v.alto, func(u: float) -> void: v.cor_de(u * 0.86)); rito.guarda(); Sound.toca("completo"); Game.combate.fx.clarao(v.centro() + Vector3(0, 0, 0.4), v.alto * 1.9, 0.5, 0.9, 1.2); Game.combate.fx.respingo(v.centro(), Vector3.UP, 4.4, 24, InkFx.AZUL, 0.10, 0.9); j.corpo.base("loco", 0.3); v.lado = l; await v.volta_voz(0.7); Game.poe_rosto(p.quem, 1)
 
 # ---------------------------------------------------------------- papiros e portões
 func _papiro(p: Dictionary) -> void:
@@ -272,7 +272,9 @@ func _abre_portao(marco: String, ja := false) -> void:
 	else: await s.enrola(1.1)
 
 func _portao(p: Dictionary) -> void:
-	var s: PaintScroll = portoes[p.marco].papiro; var j := Game.jogador; Game.hud.cala(); rito.sozinho = Game.auto; await rito.no_papiro(s, 2.4); rito.guarda(); var alem := s.global_position + Vector3(5.5, -3.2, 0.2); var d := await s.solta_desenho(func() -> Vector3: return alem, 1.0, Vector3(0, 0.6, 0.5), 2.6); d.vira_volume(0.4); Sound.toca("portal"); Game.cam.treme(0.8); Game.combate.fx.clarao(s.centro(), 7.0, 0.6, 1.0, 1.2); Game.combate.fx.onda(Vector3(s.global_position.x, mundo.altura(s.global_position.x), 0.2), 5.0, Color("5fa8ff"), 0.9, 0.2); await _abre_portao(p.marco); Game.combate.fx.respingo(alem, Vector3.UP, 5.0, 26, InkFx.AZUL, 0.16, 0.9); await espera(0.3); j.olha_para = null
+	var s: PaintScroll = portoes[p.marco].papiro; var j := Game.jogador; Game.hud.cala(); rito.sozinho = Game.auto; await rito.no_papiro(s, 2.4); rito.guarda(); var alem := s.global_position + Vector3(5.5, -3.2, 0.2); var d := await s.solta_desenho(func() -> Vector3: return alem, 1.0, Vector3(0, 0.6, 0.5), 2.6); d.vira_volume(0.4); Sound.toca("portal"); Game.cam.treme(0.8); Game.combate.fx.clarao(s.centro(), 7.0, 0.6, 1.0, 1.2); Game.combate.fx.onda(Vector3(s.global_position.x, mundo.altura(s.global_position.x), 0.2), 5.0, Color("5fa8ff"), 0.9, 0.2); await _abre_portao(p.marco); Game.combate.fx.respingo(alem, Vector3.UP, 5.0, 26, InkFx.AZUL, 0.16, 0.9); await espera(0.3)
+	if not s.nome in Game.dados.paginas: rito.clareia(); j.vira(alem); await rito.para_o_livro(s.nome, alem)               # o que ele pintou agora também mora no livro
+	j.olha_para = null
 
 # ---------------------------------------------------------------- lutas
 func _arena(a: Vector2, dist: float) -> void:

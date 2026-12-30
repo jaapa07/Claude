@@ -10,6 +10,8 @@ const ESPERA := 1.5                             # se ninguém tocar, a mão cont
 const NOTAS := [1.0, 1.125, 1.26, 1.5, 1.68, 2.0]
 static var _linhas := {}
 var sozinho := false
+var calado := false                           # cenas tristes: sem elogio e sem nota
+var cores: Array = []                         # cor e luz da guia, quando o fundo pede outras
 var _tracos: Array[InkTrail] = []
 var _pediu := false
 var _ativa := false
@@ -32,7 +34,8 @@ static func linhas(nome: String) -> Array:
 ## Devolve a firmeza média da mão, de 0 a 1.
 func conduz(livro: String, plano: Node3D, tracos: Array, leva: Callable, escala := 1.0, fica := false) -> float:
 	var c := Game.jogador.corpo; c.mix.alvo_corpo = 0.0; c.alvo_livro = 1.0; c.livro.folheia(livro, 3, 0.7); c.livro.esvazia(1.0 if livro == "" else 0.0); c.livro.alvo_luz = 0.45; c.alvo_pena = 1.0; c.base("pinta_pronto", 0.35); c.pincel_meio = _meio(plano, tracos); Sound.toca("livro"); await _espera(0.35)
-	var g := BrushGesture.new(); g.sozinho = sozinho; g.escala = escala; g.larg = 0.34 * escala; plano.add_child(g); _gesto = g; g.position.z = 0.03 * escala; var b := GreatBrush.new(); b.esc = 1.25 * escala; add_child(b); _pincel = b; b.surge(c.ponta_da_pena()); b.normal = plano.global_basis.z.normalized(); Sound.toca("nasce", -6.0, 1.3)
+	var g := BrushGesture.new(); g.sozinho = sozinho; g.escala = escala; g.larg = 0.34 * escala; plano.add_child(g); _gesto = g; if cores.size() == 2: g.cores(cores[0], cores[1])
+	g.position.z = 0.03 * escala; var b := GreatBrush.new(); b.esc = 1.25 * escala; add_child(b); _pincel = b; b.surge(c.ponta_da_pena()); b.normal = plano.global_basis.z.normalized(); Sound.toca("nasce", -6.0, 1.3)
 	Game.combate.fx.respingo(c.ponta_da_pena(), Vector3.UP, 2.6, 16, InkFx.AZUL, 0.07, 0.5); var soma := 0.0; var n := tracos.size(); var f: InkTrail = null; var gota := 0.0; var som := 0.0; var fio := 0.0; var est := {"u": 0.0}
 	g.andou.connect(func(k: int, u: float) -> void: est.u = u; leva.call((k + u) / n)); g.fez.connect(func(_k: int, nota: float) -> void: est.nota = nota)
 	for i in n:
@@ -45,7 +48,7 @@ func conduz(livro: String, plano: Node3D, tracos: Array, leva: Callable, escala 
 				if gota <= 0.0: gota = 0.07; Game.combate.fx.respingo(g.ponta + b.normal * 0.05, b.normal * 0.7 - g.rumo + Vector3.UP * 0.5, 1.6 + v * 0.35, 5, InkFx.AZUL, 0.055 * escala, 0.45, 0.6)
 				if som <= 0.0: som = 0.17; Sound.toca("pena", -7.0 + minf(v, 5.0) * 0.8, randf_range(0.92, 1.12) + v * 0.03)
 				if fio <= 0.0: fio = 0.10; Game.combate.fx.flui(c.ponta_da_pena(), func() -> Vector3: return b._p + b.normal * 0.15 if is_instance_valid(b) else c.ponta_da_pena(), 1, 0.30, "luz", 0.030, 0.22)
-		b.toca = false; soma += float(est.nota); Sound.toca("nota", -1.0, NOTAS[i % NOTAS.size()]); Game.combate.fx.clarao(g.ponta + b.normal * 0.1, 1.5 * escala, 0.28, 1.1, 1.2); Game.combate.fx.respingo(g.ponta, b.normal + Vector3.UP * 0.6, 3.6, 18, InkFx.AZUL, 0.09 * escala, 0.7); Game.cam.treme(0.16); c.livro.alvo_luz = 0.45 + 0.12 * (i + 1); _elogia(float(est.nota), g.ponta)
+		b.toca = false; soma += float(est.nota); Sound.toca("nota", -1.0 if not calado else -14.0, NOTAS[i % NOTAS.size()] if not calado else 0.6); Game.combate.fx.clarao(g.ponta + b.normal * 0.1, 1.5 * escala, 0.28, 1.1, 1.2); Game.combate.fx.respingo(g.ponta, b.normal + Vector3.UP * 0.6, 3.6, 18, InkFx.AZUL, 0.09 * escala, 0.7); Game.cam.treme(0.16); c.livro.alvo_luz = 0.45 + 0.12 * (i + 1); _elogia(float(est.nota), g.ponta)
 	Game.aviso.emit("traco:"); _gesto = null; g.queue_free(); return soma / maxf(n, 1)
 
 func _meio(plano: Node3D, tracos: Array) -> Vector3:
@@ -55,7 +58,7 @@ func _meio(plano: Node3D, tracos: Array) -> Vector3:
 	return plano.global_transform * Vector3((a.x + b.x) / 2.0, (a.y + b.y) / 2.0, 0.0)
 
 func _elogia(nota: float, p: Vector3) -> void:
-	if sozinho or Game.hud == null or not "palavras" in Game.hud: return
+	if sozinho or calado or Game.hud == null or not "palavras" in Game.hud: return
 	Game.hud.palavras.diz("Traço perfeito!" if nota > 0.86 else ("Traço firme" if nota > 0.6 else "Traço feito"), p + Vector3(0, 0.25, 0.1), Color("8fe6ff") if nota > 0.86 else Color("dfeaff"), 46 if nota > 0.86 else 36)
 
 ## A mão desce, o pincel grande se desfaz e os traços soltos somem.
@@ -87,6 +90,22 @@ func no_papiro(p: PaintScroll, dist := 2.2, lado_cam := 1.0, recuo := 0.0) -> fl
 	if tracos.is_empty(): await pinta(p.nome, p.pinta_ate, func(i: int) -> Vector3: return p.ponto([0.25, 0.7, 0.45, 0.3, 0.6][i % 5], [0.3, 0.25, 0.55, 0.75, 0.8][i % 5]))
 	else: nota = await conduz(p.nome, p, tracos, p.pinta_ate, clampf(esc, 0.7, 1.6))
 	p.pinta_ate(1.1); larga_pincel(); var tw := create_tween(); tw.tween_method(func(v: float) -> void: p.mat.set_shader_parameter("acende", v), 0.0, 1.0, 0.45); Sound.toca("completo"); Game.combate.fx.clarao(p.centro() + fr * 0.3, alto * 1.6, 0.55, 1.0, 1.3); Game.combate.fx.respingo(p.centro(), fr + Vector3.UP * 0.4, 5.0, 26, InkFx.AZUL, 0.12, 0.8); await _espera(0.5); p.flutua = solto; return nota
+
+## Pinta uma pessoa apagada: a tinta sobe dos pés, acende o peito e chega à boca. A câmera já deve estar no lugar.
+func na_pessoa(v: Node3D, alto: float, leva: Callable) -> float:
+	var o := v.global_position; var n := Game.cam.cam.global_position - o; n.y = 0.0; n = n.normalized(); var plano := Node3D.new(); add_child(plano); plano.global_transform = Transform3D(Basis.looking_at(-n), o + n * 0.45); var a := alto
+	var corpo := PackedVector2Array(); var peito := PackedVector2Array(); var voz := PackedVector2Array()
+	for i in 41: var u := i / 40.0; corpo.append(Vector2(-0.27 * cos(TAU * 1.05 * u) * (1.0 - 0.45 * u), lerpf(0.03, 0.47, u)) * a)
+	for i in 49: var u := i / 48.0; var g := PI * 1.1 - TAU * 1.55 * u; peito.append((Vector2(0.0, 0.55) + Vector2(cos(g), sin(g)) * lerpf(0.20, 0.03, u)) * a)
+	for i in 33: var u := i / 32.0; voz.append(Vector2(0.0, 0.56).bezier_interpolate(Vector2(-0.24, 0.62), Vector2(-0.10, 0.82), Vector2(0.17, 0.80), u) * a)
+	cores = [Color(0.45, 0.86, 1.0), Color(1.0, 1.0, 1.0)]; var nota := await conduz("", plano, [corpo, peito, voz], leva, clampf(alto / 2.3, 0.45, 0.85)); cores = []; plano.queue_free(); return nota
+
+## Um desenho solto no mundo entra no livro: agora é uma página, e ele pode refazê-lo quando quiser.
+func para_o_livro(nome: String, de: Vector3, altura := 1.8) -> void:
+	var c := Game.jogador.corpo; var fx := Game.combate.fx; c.mix.alvo_corpo = 0.0; c.alvo_livro = 1.0; c.livro.folheia(nome, 4, 0.7); c.livro.esvazia(1.0); c.livro.alvo_luz = 0.8; c.base("pinta_pronto", 0.3); Sound.toca("livro")
+	var d := FlyingDrawing.new(nome, altura); get_parent().add_child(d); d.global_position = de; d.mat.set_shader_parameter("acende", 0.75); var o := Game.jogador.global_position; Game.cam.cena(o + Vector3(1.7, 1.5, 5.0), o + Vector3(0.95, 1.15, 0.0), 0.9, 36.0); await _espera(0.55)
+	d.fim_esc = 0.09; Sound.toca("traco"); await d.voa(de, func() -> Vector3: return c.livro.centro() + Vector3(0.0, 0.10, 0.05), 0.95, Vector3(0, 0.8, 0.9), 1.0); d.fim(); Sound.toca("captura"); c.livro.alvo_luz = 1.9; var b := c.livro.centro() + Vector3(0, 0.15, 0.1); fx.clarao(b, 2.6, 0.5, 1.2, 1.4); fx.respingo(b, Vector3.UP, 3.6, 20, InkFx.AZUL, 0.07, 0.7); Game.cam.treme(0.2)
+	var tw := create_tween(); tw.tween_method(func(v: float) -> void: c.livro.esvazia(v), 1.0, 0.0, 0.5); await _espera(1.0); c.livro.alvo_luz = 0.0; c.alvo_livro = 0.0
 
 ## A penumbra do rito vai embora.
 func clareia(seg := 0.8) -> void:

@@ -11,6 +11,7 @@ var _de := Vector3.ZERO
 var _ate: Callable
 var _arco := Vector3.ZERO
 var _ini := 0.2
+var fim_esc := 1.0                            # tamanho na chegada
 
 func _init(nome: String, altura := 1.6) -> void:
 	var tx: Texture2D = load("res://assets/parchment/%s.png" % nome); tam = Vector2(altura * tx.get_width() / float(tx.get_height()), altura)
@@ -34,7 +35,7 @@ func fim() -> void:
 
 func _poe(u: float) -> void:
 	var fim_: Vector3 = _ate.call(); var e := u * u * (3.0 - 2.0 * u); var meio := _de.lerp(fim_, 0.45) + _arco * 2.0; var p := _de.lerp(meio, e).lerp(meio.lerp(fim_, e), e); global_position = p
-	scale = Vector3.ONE * lerpf(_ini, 1.0, e); rotation = Vector3(-0.9 * (1.0 - e), 0.25 * sin(e * 6.0), 0.35 * sin(e * PI)); mat.set_shader_parameter("acende", 0.75 - 0.6 * e); mat.set_shader_parameter("ondula", 0.045 * minf(tam.x, tam.y) * (1.0 - e * 0.7))
+	scale = Vector3.ONE * lerpf(_ini, fim_esc, e); rotation = Vector3(-0.9 * (1.0 - e), 0.25 * sin(e * 6.0), 0.35 * sin(e * PI)); mat.set_shader_parameter("acende", 0.75 - 0.6 * e); mat.set_shader_parameter("ondula", 0.045 * minf(tam.x, tam.y) * (1.0 - e * 0.7))
 	for i in _fitas.size(): var a := e * 9.0 + i * TAU / 3.0; _fitas[i].ponto(p + Vector3(cos(a) * tam.x * 0.45, sin(a) * tam.y * 0.45, 0.05 * sin(a)) * scale.y, minf(0.075 * tam.y, 0.15) * sin(PI * clampf(u * 0.92 + 0.06, 0, 1)), 1.0)
 
 func _process(dt: float) -> void:
