@@ -13,6 +13,10 @@ Quem refizer uma peça com cenario.py, mata.py, muralha.py ou castelo.py precisa
 casa_a=5500 casa_b=9000 casa_c=5500 casa_d=5000 castelo=9000 pagode=8000 torre_canto=5500 portal_cerco=5000 monumento=6000
 cedro_a=5000 cedro_b=4000 toca=10000 cedro_oco=7000 onca_pedra=3500 poco=3500
 --sombra characters/sakray/sakray=2600 characters/moradores/{menina,menino,guardiao,mapeiro}=1800
+
+python leve.py --lod --de=pasta_do_lod_tira characters/sakray/sakray [...]      (precisa de: pip install meshoptimizer)
+
+Grava <modelo>.lod: listas menores de triângulos sobre os mesmos pontos, para quando o personagem está longe (scripts/core/lod_import.gd).
 --de=pasta lê os originais de outro lugar.
 """
 import json, struct, sys, os
@@ -124,7 +128,36 @@ def sombra(arq, alvo):
     open(os.path.join(raiz, arq + '_sombra.glb'), 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(arq, len(tri), '->', len(f), 'pontos', len(pos), '->', len(v), (28 + len(t) + len(buf)) // 1024, 'KB')
 
 
+def lod(arq, de, partes=(0.55, 0.34, 0.2)):
+    """O erro de cada versão (em metros) vai junto: o Godot só a usa quando ele é menor que um ponto da tela."""
+    import ctypes as C, meshoptimizer as mo
+    from meshoptimizer._loader import lib
+    P, z = C.c_void_p, C.c_size_t; lib.meshopt_simplifyWithAttributes.argtypes = [P, P, z, P, z, z, P, z, P, z, P, z, C.c_float, C.c_uint, P]; lib.meshopt_simplifyWithAttributes.restype = z      # o pacote do pip declara estes tipos errado
+    d = open(os.path.join(de, os.path.basename(arq) + '.malha'), 'rb').read(); o = 0
+
+    def i32():
+        nonlocal o; v = struct.unpack_from('<I', d, o)[0]; o += 4; return v
+
+    def vet(t, n, k):
+        nonlocal o; v = np.frombuffer(d, t, n * k, o).reshape(n, k).copy(); o += v.nbytes; return v
+    out = bytearray(); tot = [0] * (len(partes) + 1)
+    for _ in range(i32()):
+        ns = i32(); out += struct.pack('<I', ns)
+        for _ in range(ns):
+            nv, ni = i32(), i32(); p, n, uv, ix = vet('<f4', nv, 3), vet('<f4', nv, 3), vet('<f4', nv, 2), vet('<u4', ni, 1).ravel(); at = np.ascontiguousarray(np.concatenate([n, uv * 8], 1).astype(np.float32)); esc = mo.simplify_scale(p); L = []; tot[0] += ni // 3
+            for q, r in enumerate(partes):
+                x = np.zeros(ni, np.uint32); e = np.zeros(1, np.float32); c = mo.simplify_with_attributes(x, ix, p, at, np.array([0.25, 0.25, 0.25, 0.25, 0.25], np.float32), target_index_count=int(ni * r) // 3 * 3, target_error=1.0, result_error=e); x = x[:c]
+                if e[0] * esc > 0.06: continue                                           # nunca seria usada
+                y = np.zeros(c, np.uint32); mo.optimize_vertex_cache(y, x, c, nv); e1 = np.zeros(1, np.float32); L.append((float(e[0]) * esc, y)); tot[q + 1] += c // 3
+            out += struct.pack('<II', nv, len(L))
+            for e, y in L: out += struct.pack('<fI', e, len(y)) + y.tobytes()
+            print('  ', arq, ni // 3, [(len(y) // 3, round(e * 1000, 2)) for e, y in L], 'mm')
+    open(os.path.join(PASTA, '../../', arq + '.lod'), 'wb').write(out); print(arq, tot)
+
+
 if __name__ == '__main__':
     de = next((x[5:] for x in sys.argv if x.startswith('--de=')), PASTA)
     for x in sys.argv[1:]:
-        if not x.startswith('--'): sombra(x.split('=')[0], int(x.split('=')[1])) if '--sombra' in sys.argv else leve(x.split('=')[0], int(x.split('=')[1]), de)
+        if x.startswith('--'): continue
+        if '--lod' in sys.argv: lod(x, de)
+        else: sombra(x.split('=')[0], int(x.split('=')[1])) if '--sombra' in sys.argv else leve(x.split('=')[0], int(x.split('=')[1]), de)
