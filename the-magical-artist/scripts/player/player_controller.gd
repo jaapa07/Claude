@@ -198,6 +198,7 @@ func _por_um_fio(de: Vector3) -> void:
 
 func _perde(d: float) -> void:
 	vida = maxf(vida - d * (1.0 - Game.folga), 0.0); feriu.emit(); Game.mudou.emit()
+	if Game.hud and Game.hud.livro.aberto: Game.hud.livro.fecha()                             # com o livro aberto ele não se mexe: um golpe devolve o comando
 	if vida <= 0.0 and estado != VENCIDO:
 		estado = VENCIDO; _t = 0.0; ag.solta(); corpo.base("cair_vencido", 0.1); corpo.rosto("fechado"); caiu.emit()
 
