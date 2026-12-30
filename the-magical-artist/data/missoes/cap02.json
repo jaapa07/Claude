@@ -109,7 +109,7 @@
 	{"tipo": "lampada", "que": "acende", "ids": ["praca_2", "praca_1", "praca_3"]},
 	{"tipo": "defesa", "arena": [2.2, 26.6], "dist": 12.8, "postes": ["praca_1", "praca_2", "praca_3"], "seg": 150, "dura": 70, "musica": "noite_luta", "depois": "noite", "volta_x": 14.0, "objetivo": "Defenda a praça", "ajudas": [{"quem": "guardiao", "que": "segura"}, {"quem": "menina", "que": "gotas"}], "ondas": [{"em": 1.5, "quem": [["mancha_viva", 25.4, 0.3], ["respingo", 24.6, -0.6], ["mancha_viva", 3.2, 0.2]], "sobra": 2, "voz": ["mapeiro", "Dois pela loja! Ou três! Eu conto mal com medo!"]}, {"em": 24, "quem": [["olho", 25.6, -0.3], ["respingo", 4.0, 0.5], ["respingo", 3.2, -0.5]], "sobra": 2, "voz": ["mapeiro", "Um olho! Só um! Esse eu contei direito!"]}, {"em": 46, "quem": [["mancha_viva", 3.4, 0.4], ["mancha_viva", 4.4, -0.6], ["olho", 2.8, 0.1]], "sobra": 2, "voz": ["guardiao", "Pela ponte! Este lado é meu, você fica com o resto!"]}, {"em": 70, "quem": [["olho", 25.8, 0.3], ["olho", 3.0, -0.3], ["mancha_viva", 24.4, 0.5]], "sobra": 2, "voz": ["mapeiro", "Dos dois lados! Quatro! Não, espera, dois são sombra de um!"]}, {"em": 96, "quem": [["caco", 25.0, 0.0], ["respingo", 3.4, 0.5], ["mancha_viva", 4.0, -0.4]], "sobra": 2, "voz": ["menina", "Aquele é de pedra! Pedra também tem medo de luz?"]}, {"em": 122, "quem": [["olho", 3.0, 0.3], ["mancha_viva", 25.6, 0.4], ["mancha_viva", 24.6, -0.5], ["olho", 26.0, -0.2]], "sobra": 2, "voz": ["mapeiro", "Todos! Vêm todos! Eu desisto de contar!"]}], "avisos": [{"seg": 36, "quem": "tinta", "texto": "A luz gasta. Reavive antes que ela se apague."}, {"apagada": "praca_1", "seg": 8, "quem": "guardiao", "texto": "Escureceu aqui! {heroi}, a lanterna!"}, {"apagada": "praca_3", "seg": 8, "quem": "mapeiro", "texto": "Apagou a minha! A minha! Eu gostava dela!"}, {"onda": 5, "quem": "menino", "texto": "Eu já volto."}]},
 	{"tipo": "voz", "quem": "mapeiro", "texto": "Foram embora? Foram! Doze! Eu contei doze!"},
-	{"tipo": "muda", "cobre": false, "gente": [["menino", 23.6, -3.6, -1, 3.55]]},
+	{"tipo": "muda", "cobre": false, "gente": [["menino", 23.6, -3.6, -1, -12.0]]},
 	{"tipo": "ir", "x": 14.4, "raio": 1.4, "perto": true},
 	{"tipo": "camera", "de": [14.0, 1.5, 5.0], "para": [15.2, 1.15, -1.6], "seg": 1.0, "fov": 40},
 	{"tipo": "fala", "quem": "menina", "texto": "{menino}, você viu o... {menino}?"},
@@ -118,7 +118,7 @@
 	{"tipo": "fala", "quem": "mapeiro", "texto": "Mas daqui até lá não tem uma lanterna acesa."},
 	{"tipo": "fala", "quem": "heroi", "texto": "Tem a minha voz. Fiquem na luz. Eu trago ele."}
 ]},
-{"id": "chama", "titulo": "A última chama da rua", "inicio": {"x": 20.0, "noite": 1.0, "gente": [["menina", 12.7, -1.6, 1], ["guardiao", 10.6, -1.2, 1], ["mapeiro", 16.4, -1.5, 1], ["menino", 23.6, -3.6, -1, 3.55]], "lampadas": {"praca_1": "acesa", "praca_2": "acesa", "praca_3": "acesa"}}, "passos": [
+{"id": "chama", "titulo": "A última chama da rua", "inicio": {"x": 20.0, "noite": 1.0, "gente": [["menina", 12.7, -1.6, 1], ["guardiao", 10.6, -1.2, 1], ["mapeiro", 16.4, -1.5, 1], ["menino", 23.6, -3.6, -1, -12.0]], "lampadas": {"praca_1": "acesa", "praca_2": "acesa", "praca_3": "acesa"}}, "passos": [
 	{"tipo": "objetivo", "texto": "Procure {menino} no caminho da casa azul"},
 	{"tipo": "voz", "quem": "heroi", "texto": "{menino}! ... {menino}!"},
 	{"tipo": "ir", "x": 24.0},
@@ -142,7 +142,7 @@
 	{"tipo": "luta", "arena": [27.0, 42.0], "musica": "noite_luta", "depois": "noite", "volta_x": 31.0, "ondas": [[["mancha_viva", 38.4, 0.3], ["mancha_viva", 29.0, -0.4]], [["mancha_viva", 40.0, -0.5], ["respingo", 28.4, 0.5], ["mancha_viva", 39.0, 0.6]]]},
 	{"tipo": "voz", "quem": "tinta", "texto": "Viu? Ela prende quem chega perto. Guie a arma e a luz vai na frente."}
 ]},
-{"id": "rastro_menino", "titulo": "Pés pequenos", "inicio": {"x": 33.6, "noite": 1.0, "gente": [["menina", 12.7, -1.6, 1], ["guardiao", 10.6, -1.2, 1], ["mapeiro", 16.4, -1.5, 1], ["menino", 23.6, -3.6, -1, 3.55]], "lampadas": {"praca_1": "acesa", "praca_2": "acesa"}}, "passos": [
+{"id": "rastro_menino", "titulo": "Pés pequenos", "inicio": {"x": 33.6, "noite": 1.0, "gente": [["menina", 12.7, -1.6, 1], ["guardiao", 10.6, -1.2, 1], ["mapeiro", 16.4, -1.5, 1], ["menino", 23.6, -3.6, -1, -12.0]], "lampadas": {"praca_1": "acesa", "praca_2": "acesa"}}, "passos": [
 	{"tipo": "objetivo", "texto": "Procure na casa azul"},
 	{"tipo": "ir", "x": 35.8, "raio": 0.9, "perto": true},
 	{"tipo": "interior", "peca": "interior_casa", "meio": 6.0, "x": -4.0, "z": 1.0, "z0": -1.0, "z1": 1.7, "dist": 6.6, "cam": 1.4},
@@ -163,6 +163,7 @@
 	{"tipo": "voz", "quem": "menino", "texto": "Quarenta e um, quarenta e dois... Fala baixo, {heroi}, eu me perco!", "ja": true},
 	{"tipo": "voz", "quem": "heroi", "texto": "De onde veio isso?"},
 	{"tipo": "voz", "quem": "tinta", "texto": "De cima."},
+	{"tipo": "muda", "cobre": false, "gente": [["menino", 23.6, -3.6, -1, 3.55]]},
 	{"tipo": "objetivo", "texto": "Suba até o telhado da loja"},
 	{"tipo": "ir", "x": 17.6, "raio": 1.0, "perto": true},
 	{"tipo": "lacuna", "id": "telha_1"},
@@ -206,7 +207,7 @@
 	{"tipo": "voz", "quem": "heroi", "texto": "Tem pegadas saindo da mesa."},
 	{"tipo": "rastro", "cor": "c9b8ff", "raio": 1.3, "calma": 0.9, "pontos": [[1.3, 0.5], [1.9, 1.0], [2.5, 0.4], [3.1, 0.9], [3.7, 0.6]], "falas": {"2": ["heroi", "São quatro pares. Levantaram todos juntos."], "4": ["heroi", "Uma das pequenas ia no meio."]}},
 	{"tipo": "voz", "quem": "heroi", "texto": "E acabam aqui. Longe da porta."},
-	{"tipo": "camera", "de": [702.2, 2.6, 5.4], "para": [702.8, 0.1, 0.4], "seg": 1.0, "fov": 40},
+	{"tipo": "camera", "de": [2.2, 2.6, 5.4], "para": [2.8, 0.1, 0.4], "seg": 1.0, "fov": 40},
 	{"tipo": "fala", "quem": "tinta", "texto": "Eles não saíram, {heroi}."},
 	{"tipo": "objetivo", "texto": "Encurrale o breu"},
 	{"tipo": "voz", "quem": "tinta", "texto": "O breu voltou para perto do poste. Vá devagar."},
