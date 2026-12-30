@@ -70,7 +70,7 @@ static func ocupado() -> bool: return is_instance_valid(_atual) and _atual.is_in
 func aquece(_cam: Camera3D, capitulo := 1) -> void:
 	if DisplayServer.get_name() == "headless": queue_free(); return
 	_atual = self; _js("window.jogoAquecido=false"); (Engine.get_main_loop() as SceneTree).current_scene.add_child(self); _prepara(capitulo)
-	for k in 3: await get_tree().process_frame
+	for k in 3: await _quadro()
 
 ## Com a tela coberta: o que falta vai depressa. `quanto` (opcional) recebe de 0 a 1.
 static func termina(quanto := Callable()) -> void:
@@ -86,7 +86,7 @@ static func _js(c: String) -> void:
 
 func _prepara(capitulo: int) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS; position = Vector3(0, -600, 0); var t0 := Time.get_ticks_msec()
-	var v := SubViewport.new(); v.size = Vector2i(16, 16); v.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(v)      # uma telinha que ninguém vê, no mesmo mundo e sob o mesmo sol
+	var v := SubViewport.new(); v.size = Vector2i(128, 128); v.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(v)      # uma telinha que ninguém vê, no mesmo mundo e sob o mesmo sol
 	var cam := Camera3D.new(); cam.cull_mask = CAMADA; v.add_child(cam); cam.global_position = position + Vector3(0, 0, 2.4)
 	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "escudo2", "defensor", "respingo", "ladrao", "coracao", "gota", "pena"]: usa[p] = true
 	var l := {}; var cl := CanvasLayer.new(); v.add_child(cl)                     # chave -> o que fazer
@@ -114,8 +114,10 @@ func _prepara(capitulo: int) -> void:
 	while i < chaves.size():
 		for q in mini(POR_QUADRO if _pressa.is_valid() else 1, chaves.size() - i): l[chaves[i]].call(); _prontos[chaves[i]] = true; i += 1
 		if _pressa.is_valid(): _pressa.call(float(i) / chaves.size())
-		await get_tree().process_frame
-	for k in 6: await get_tree().process_frame
+		await _quadro()
+		if not is_inside_tree(): return            # escolheu outro capítulo no meio: a próxima cena continua daqui
+	for k in 6: await _quadro()
+	if not is_inside_tree(): return
 	print("efeitos prontos: %d em %d ms" % [chaves.size(), Time.get_ticks_msec() - t0]); get_tree().current_scene.add_child(WarmMusic.new(musicas.filter(func(k: String) -> bool: return not _prontos.has("musica " + k)))); _js("window.jogoAquecido=true"); queue_free()
 
 ## No navegador o som é decodificado inteiro na primeira vez que toca: melhor agora do que no meio do golpe.
@@ -134,8 +136,11 @@ func _efeito(cl: CanvasLayer, a: String) -> void:
 
 static func pronto() -> void: _js("window.jogoPronto&&window.jogoPronto(1)")
 
+## Espera um quadro mesmo que a cena já tenha sido desmontada.
+static func _quadro() -> void: await (Engine.get_main_loop() as SceneTree).process_frame
+
 func _some(n: Node, quadros := 3) -> void:
-	for k in quadros: await get_tree().process_frame
+	for k in quadros: await _quadro()
 	if is_instance_valid(n): n.queue_free()
 
 static var _malha: ArrayMesh
@@ -160,7 +165,7 @@ func _figura(k: int) -> void:
 	if k == 2: var r := Label3D.new(); r.text = "Aa"; r.font = UiKit.fonte("titulo"); r.font_size = 42; r.outline_size = 14; r.no_depth_test = true; r.billboard = BaseMaterial3D.BILLBOARD_ENABLED; r.layers = CAMADA; n = r
 	else: var s := Sprite3D.new(); s.texture = UiKit.tx("risco.png"); s.shaded = false; s.no_depth_test = true; s.pixel_size = 0.0004; s.billboard = BaseMaterial3D.BILLBOARD_ENABLED if k else BaseMaterial3D.BILLBOARD_DISABLED; s.layers = CAMADA; n = s
 	add_child(n); _guarda["figura%d" % k] = n
-	for q in 3: await get_tree().process_frame
+	for q in 3: await _quadro()
 	remove_child(n)                                # fica guardada, fora da cena
 
 func _simples_um(m: Material) -> void: _guarda[m] = m; _placa(m, false)

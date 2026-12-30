@@ -16,7 +16,10 @@ static func le(n: int) -> Dictionary:
 static func fase(n: int) -> String: return le(n).get("fase", le(n).get("mundo", "mundo1"))
 ## A pintura que representa o capítulo na tela de escolha.
 static func capa(n: int) -> String: return le(n).get("capa", "vila")
-static func titulo(n: int) -> String: return le(n).get("titulo", "")
+## Quem dá nome ao capítulo aparece pelo nome de verdade, mesmo que o jogador ainda não o tenha libertado.
+static func titulo(n: int) -> String:
+	var t: String = le(n).get("titulo", ""); for k: String in Cast.todos(): t = t.replace("{%s}" % k, Cast.ficha(k).get("nome", k))
+	return t
 
 ## Os que vieram antes no mesmo cenário: o que eles pintaram, abriram e devolveram continua lá.
 static func antes_no_lugar(n: int) -> Array: return range(1, n).filter(func(k: int) -> bool: return fase(k) == fase(n)).map(le)

@@ -30,9 +30,9 @@ func _init(cam: Camera3D) -> void:
 
 ## 0 = desligado, 1 = só cor e vinheta, 2 = completo.
 func nivel(n: int) -> void:
-	fundo.visible = n > 1
+	fundo.visible = n > 1 and grau < 2
 	tela.visible = n > 0
-	(tela.material as ShaderMaterial).shader = load("res://assets/shaders/pos_final.gdshader" if n > 1 else "res://assets/shaders/pos_leve.gdshader")
+	(tela.material as ShaderMaterial).shader = load("res://assets/shaders/%s.gdshader" % ("pos_leve" if n <= 1 else "pos_medio" if grau >= 2 else "pos_final"))
 
 # ---- se o aparelho não acompanha, tira primeiro o que menos se nota (só no jogo exportado; na página, a resolução também baixa sozinha)
 var grau := 0
@@ -63,6 +63,7 @@ func _ready() -> void:
 ## 1 = sem alisar bordas e sombra menor; 2 = sem desfoque de lente (o brilho dos poderes fica); 3 = sem o brilho e com malhas mais simples ao longe
 func _aplica() -> void:
 	if grau >= 1: get_viewport().msaa_3d = Viewport.MSAA_DISABLED; RenderingServer.directional_shadow_atlas_set_size(1024, true)
+	if grau == 2 and tela.visible: nivel(2)
 	if grau >= 2: fundo.visible = false; if Game.nivel and Game.nivel.sol: Game.nivel.sol.directional_shadow_max_distance = 30.0      # a sombra do que está longe quase não se vê
 	if grau >= 3: nivel(1); get_viewport().mesh_lod_threshold = 6.0
 

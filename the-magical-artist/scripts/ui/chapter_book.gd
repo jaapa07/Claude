@@ -44,6 +44,7 @@ func _vira() -> void: _par = (_par + 1) % ceili(quantos() / 2.0); _i = 0; Sound.
 
 func _folha(n: int, o: Vector2) -> void:
 	var a := UiKit.rotulo("Capítulo %d" % n, 27, Color("8c2f22"), "titulo"); a.position = o + Vector2(44, 26); _livro.add_child(a); var t := UiKit.rotulo(Chapters.titulo(n), 42, UiKit.TINTA, "titulo"); t.position = o + Vector2(44, 56); _livro.add_child(t)
+	var larga := t.get_minimum_size().x; if larga > 416.0: t.add_theme_font_size_override("font_size", int(42.0 * 416.0 / larga)); t.position.y += 42.0 * (1.0 - 416.0 / larga) * 0.6
 	var m := UiKit.figura(UiKit.painel(Chapters.capa(n)), Rect2(o + Vector2(46, 122), Vector2(416, 236))); m.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; _livro.add_child(m); var b := ReferenceRect.new(); b.border_color = Color(UiKit.TINTA, 0.8); b.border_width = 3.0; b.editor_only = false; b.position = m.position; b.size = m.size; b.mouse_filter = Control.MOUSE_FILTER_IGNORE; _livro.add_child(b)
 	var d := SaveManager.espia(n); var onde := "Desde a primeira página."
 	if not d.is_empty(): var mi: Array = Chapters.le(int(d.capitulo)).missoes; onde = ("Terminado." if d.livre else "Parou em: %s." % mi[clampi(int(d.missao), 0, mi.size() - 1)].titulo) if int(d.capitulo) == n else "Já está no capítulo %d." % int(d.capitulo)
