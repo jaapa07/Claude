@@ -55,7 +55,7 @@ def guarda(pasta, nome, cor, prof, linhas):
 
 
 # ================================================================ peças do cenário
-ESC = {0: .62, 1: .75, 3: .85, 4: .85, 6: .30, 7: .30, 9: .6, 17: 1., 18: 1.}                          # metros -> textura, igual ao mundo.gdshader
+ESC = {0: .62, 1: .75, 3: .85, 4: .85, 6: .20, 7: .20, 9: .6, 17: 1., 18: 1., 21: .42}                          # metros -> textura, igual ao mundo.gdshader
 SOL = np.array([.401, .731, .552])
 _cam = {}
 def _camadas():
@@ -116,17 +116,19 @@ def prepara(nome, pasta, nomes=None, **k):
     """Escreve a foto (base, profundidade, traço) que o pintor vai usar."""
     f = fotos(nomes or [nome], **k); guarda(pasta, nome, f['cor'], np.where(f['z'] > 0, .12 + .88 * f['z'], 0), traco(f['z'], f['nn'], f['M'] < .5, f['ch'])); print(nome, f['w'], f['h'], flush=True)
 
-def aplica(nome, pasta, sementes, nomes=None, firme=.0, **k):
+def aplica(nome, pasta, sementes, nomes=None, firme=.0, so=None, **k):
     """Leva as pinturas escolhidas para o jogo: cor + profundidade no alfa, matriz de projeção e o acerto de cor das faces que a vista não pega."""
     nomes = nomes or [nome]; f = fotos(nomes, **k); os.makedirs(PINTADOS, exist_ok=True); D = json.load(open(DADOS)) if os.path.exists(DADOS) else {}
-    for n in nomes: D[n] = []
+    for n in nomes: D.pop(n, None)
+    for n in so or nomes: D[n] = []
     for s in sementes:
         im = np.asarray(Image.open(os.path.join(pasta, 'saida', f'{s}.png')).convert('RGB').resize((f['w'], f['h']), Image.LANCZOS)).astype(float) / 255; M = f['M'] > .98
         if firme: b = lambda a: np.stack([nd.gaussian_filter(np.where(M, a[..., c], 0), 22) / np.maximum(nd.gaussian_filter(M.astype(float), 22), 1e-3) for c in range(3)], -1); im = np.clip(im + (b(f['cor']) - b(im)) * firme, 0, 1)         # puxa as cores grandes de volta para as da peça
         i = nd.distance_transform_edt(~M, return_distances=False, return_indices=True); im = im[i[0], i[1]]; a = np.where(M, f['z'], 0)[i[0], i[1]]; a = np.where(nd.binary_dilation(M, iterations=3), a, 0); arq = s; Image.fromarray(np.dstack([(im * 255).round(), 24 + 231 * np.clip(a, 0, 1)]).astype('u1')).save(os.path.join(PINTADOS, arq + '.webp'), quality=90, alpha_quality=100, exact=True, method=6)
         for q, (n, (vi, A)) in enumerate(zip(nomes, f['vs'])):
-            rx, ry, rw, rh = quadro_de(nomes, f['w'], f['h'])[q]; g = np.s_[ry:ry + rh, rx:rx + rw]; aj = np.ones((21, 3))
-            for c in range(21):
+            if so and n not in so: continue                                              # a pintura fugiu do modelo nesta peça
+            rx, ry, rw, rh = quadro_de(nomes, f['w'], f['h'])[q]; g = np.s_[ry:ry + rh, rx:rx + rw]; aj = np.ones((24, 3))
+            for c in range(24):
                 m = (f['ch'][g] == c) & M[g]
                 if m.sum() > 60: aj[c] = np.clip(lin(im[g][m]).mean(0) / np.maximum(lin(f['bruto'][g][m]).mean(0), .004), .45, 2.2)
             D[n].append(dict(arq=arq, m=np.round(A[:3], 6).ravel().tolist(), d=np.round(vi.d, 4).tolist(), aj=np.round(aj, 3).ravel().tolist()))
@@ -137,4 +139,4 @@ if __name__ == '__main__':
     for n in sys.argv[2:] or list(L):
         q = L[n]; k = {a: q[a] for a in ('giro', 'sobe', 'tam') if a in q}
         if sys.argv[1] == 'foto': prepara(n, P, q.get('pecas'), **k)
-        elif q.get('usa'): aplica(n, P, q['usa'], q.get('pecas'), q.get('firme', 0.), **k)
+        elif q.get('usa'): aplica(n, P, q['usa'], q.get('pecas'), q.get('firme', 0.), q.get('so'), **k)

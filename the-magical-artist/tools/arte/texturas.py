@@ -108,7 +108,7 @@ def tudo(p=None):
     x = (np.arange(N) + .5) / N; col = np.abs(((x * 8) % 1) - .5) * 2; lin = (x[:, None] * 5 + 0) % 1; canal = np.broadcast_to(col[None], (N, N)); t = suave(.05, .95, 1 - canal) * .72 + .28 * np.broadcast_to(lin, (N, N)); borda = 1 - suave(.0, .10, np.broadcast_to(lin, (N, N)) - .02 * (1 - canal)); c = mix(mix(h('141a3a'), h('2f4274'), suave(.05, .6, t)), h('7f9ac6'), suave(.72, 1., t) * .75); c = mix(c, h('0c1028'), borda * .8); c = mix(c, h('3f7f86'), suave(.6, .8, nz(120, 71)) * .30); T['telha'] = pintura(c, np.pi / 2, [(2600, 14, 4, .45), (5200, 8, 2, .55)], 71, .035)
     c = mix(h('dfd3c6'), h('fffaf0'), nz(150, 73)); c = mix(c, h('b9a9b4'), suave(.64, .84, nz(90, 74)) * .45); T['caiada'] = pintura(c, np.pi / 2 + (nz(160, 75) - .5), [(1500, 30, 8, .32), (2400, 13, 3, .35)], 73, .018)
     a = riscos([h('8a8446'), h('b5ab62'), h('d3c983'), h('ece3a8')], 81, False, 7, .5, 1.5, 34, 2.4); T['tatame'] = a * (.90 + .16 * (np.abs(((np.arange(N) + .5) / N * 40 % 1) - .5) * 2)[None, :, None])
-    for k in ('rocha', 'ruina', 'pedra'): T[k] = pintada(k) if pintada(k) is not None else T[k]                              # as pintadas por cima do relevo, quando existem
+    for k, r in (('rocha', 'rocha'), ('ruina', 'ruina'), ('muro', 'pedra')): T[k] = pintada(k) if pintada(k) is not None else T[r]                              # as pintadas por cima do relevo, quando existem
     return T
 
 if __name__ == '__main__':

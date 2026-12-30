@@ -16,7 +16,7 @@ uniform vec4 proj_u;
 uniform vec4 proj_v;
 uniform vec4 proj_z;
 uniform vec3 proj_d = vec3(0.0, 0.0, 1.0);
-uniform vec3 ajuste[21];
+uniform vec3 ajuste[24];
 varying vec3 v_q;
 varying float v_vira;
 varying float v_pint;
@@ -53,7 +53,7 @@ void fragment() {
 		c = texture(quadros, UV).rgb;
 	} else {
 		int k = int(v_camada * 255.0 / 12.0);
-		float esc = k == 0 ? 0.62 : (k == 1 ? 0.75 : (k == 3 || k == 4 ? 0.85 : (k == 6 || k == 7 ? 0.30 : (k == 9 ? 0.6 : (k == 17 || k == 18 ? 1.0 : 0.5)))));
+		float esc = k == 0 ? 0.62 : (k == 1 ? 0.75 : (k == 3 || k == 4 ? 0.85 : (k == 6 || k == 7 ? 0.20 : (k == 9 ? 0.6 : (k == 21 ? 0.42 : (k == 17 || k == 18 ? 1.0 : 0.5))))));
 		c = texture(camadas, vec3(UV * esc, float(k))).rgb;
 		v_luz = k == 16 || k == 17 ? 1.0 : (k == 12 ? 0.35 : 0.0);
 		if (k == 16) { c *= 0.86 + 0.20 * texture(ink_tex, UV * 0.35).r; }

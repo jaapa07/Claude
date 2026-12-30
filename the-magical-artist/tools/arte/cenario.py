@@ -6,7 +6,7 @@ import json, os, sys, time
 import numpy as np
 from malha import Malha, caixa, tubo, elipsoide, faces_grade, grava_glb, rot, curva, uni
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'); PASTA = os.path.join(RAIZ, 'assets', 'environments', 'pecas')
-CAMADAS = ['pedra', 'madeira', 'reboco', 'papiro', 'papiro_azul', 'pano', 'rocha', 'ruina', 'casca', 'laca', 'ouro', 'papel', 'tinta', 'terra', 'grama', 'cera', 'janela', 'lanterna', 'telha', 'caiada', 'tatame']      # janela e lanterna têm luz própria
+CAMADAS = ['pedra', 'madeira', 'reboco', 'papiro', 'papiro_azul', 'pano', 'rocha', 'ruina', 'casca', 'laca', 'ouro', 'papel', 'tinta', 'terra', 'grama', 'cera', 'janela', 'lanterna', 'telha', 'caiada', 'tatame', 'muro']      # janela e lanterna têm luz própria
 R_ = np.random.default_rng
 
 
@@ -231,7 +231,7 @@ def torre():                                                                    
 
 
 # ================================================================ castelo, torre de vigia, muralha e pagode
-def base_pedra(p, w, d, h, abre=.30, y0=0., mat='pedra', n=7):
+def base_pedra(p, w, d, h, abre=.30, y0=0., mat='muro', n=7):
     """Base de pedra com as faces curvas (ishigaki)."""
     v = np.linspace(0, 1, n); e = abre * h * (1 - v)**1.8
     for ax, s_ in ((0, 1), (0, -1), (1, 1), (1, -1)):
@@ -287,10 +287,10 @@ def torre_canto():
     p = Peca(); base_pedra(p, 4.8, 4.4, 2.6, .38); andar(p, 4.2, 3.8, 2.3, 2.6, 3); saia(p, 3.3, 2.9, 1.60, 1.15, 4.6, canto=.6); empena(p, (0, 5.0, 2.25), 2.0, 1.1, 1.4); andar(p, 3.2, 2.8, 1.9, 5.6, 2); saia(p, 2.5, 1.9, 1.45, .95, 7.2, canto=.7); cumeeira(p, 2.7, 2.2, .45, 8.05, 1.15, enfeite=.8); return p
 def muralha():                                                                                      # trecho de 8 m
     p = Peca(); v = np.linspace(0, 1, 5); x = np.linspace(-4, 4, 11); X, V = np.meshgrid(x, v); e = .9 * (1 - V)**1.8
-    for s_ in (1, -1): P = np.stack([X, 2.3 * V, s_ * (.62 + e)], -1); p.grade('pedra', P, np.stack([X * .55, -P[..., 1] * .55], -1), orienta=(P * [1, 1, .6]).reshape(-1, 3)); p.parede('caiada', (-4 if s_ > 0 else 4, 2.3, .34 * s_), (8 * s_, 0, 0), (0, 1.35, 0), 8, 3); [p.bloco('madeira', (a, 3.05, s_ * .36), (.20, .42, .06), traco=.6) for a in (-3, -1, 1, 3)]; p.bloco('madeira', (0, 2.42, s_ * .36), (8, .22, .10)); t = np.linspace(0, 1, 5); X2, T = np.meshgrid(x, t); P = np.stack([X2, 4.15 - .62 * T**.8, s_ * T * .95], -1); p.grade('telha', P, np.stack([X2, T * 1.1], -1), orienta=(P - [0, 1, 0]).reshape(-1, 3)); F = np.stack([P[-1], P[-1] - [0, .12, 0]]); p.grade('madeira', F, np.stack([np.tile(x, (2, 1)), [[0.] * 11, [.12] * 11]], -1), orienta=(F - [0, 0, s_ * .5]).reshape(-1, 3))
+    for s_ in (1, -1): P = np.stack([X, 2.3 * V, s_ * (.62 + e)], -1); p.grade('muro', P, np.stack([X * .55, -P[..., 1] * .55], -1), orienta=(P * [1, 1, .6]).reshape(-1, 3)); p.parede('caiada', (-4 if s_ > 0 else 4, 2.3, .34 * s_), (8 * s_, 0, 0), (0, 1.35, 0), 8, 3); [p.bloco('madeira', (a, 3.05, s_ * .36), (.20, .42, .06), traco=.6) for a in (-3, -1, 1, 3)]; p.bloco('madeira', (0, 2.42, s_ * .36), (8, .22, .10)); t = np.linspace(0, 1, 5); X2, T = np.meshgrid(x, t); P = np.stack([X2, 4.15 - .62 * T**.8, s_ * T * .95], -1); p.grade('telha', P, np.stack([X2, T * 1.1], -1), orienta=(P - [0, 1, 0]).reshape(-1, 3)); F = np.stack([P[-1], P[-1] - [0, .12, 0]]); p.grade('madeira', F, np.stack([np.tile(x, (2, 1)), [[0.] * 11, [.12] * 11]], -1), orienta=(F - [0, 0, s_ * .5]).reshape(-1, 3))
     p.bloco('pedra', (0, 2.27, 0), (8, .12, 1.3), ch=.2); p.tub('telha', [(-4, 4.22, 0), (4, 4.22, 0)], .15, 8, frente=(0, 1, 0))
     for s_ in (1, -1):                                                                              # pontas fechadas, para os trechos que ficam de lado
-        T, V2 = np.meshgrid(np.linspace(-1, 1, 5), v); P = np.stack([0 * T + 4 * s_, 2.3 * V2, T * (.62 + .9 * (1 - V2)**1.8)], -1); p.grade('pedra', P, np.stack([P[..., 2] * .55, -P[..., 1] * .55], -1), orienta=(P * [1, 0, 0]).reshape(-1, 3)); p.parede('caiada', (4 * s_, 2.3, .34 * s_), (0, 0, -.68 * s_), (0, 1.35, 0), 2, 3); T, V2 = np.meshgrid(np.linspace(-1, 1, 5), np.linspace(0, 1, 3)); P = np.stack([0 * T + 4 * s_, 3.5 + V2 * (.62 * (1 - np.abs(T)**.8)), T * .95], -1); p.grade('madeira', P, np.stack([P[..., 2], -P[..., 1]], -1), orienta=(P * [1, 0, 0]).reshape(-1, 3))
+        T, V2 = np.meshgrid(np.linspace(-1, 1, 5), v); P = np.stack([0 * T + 4 * s_, 2.3 * V2, T * (.62 + .9 * (1 - V2)**1.8)], -1); p.grade('muro', P, np.stack([P[..., 2] * .55, -P[..., 1] * .55], -1), orienta=(P * [1, 0, 0]).reshape(-1, 3)); p.parede('caiada', (4 * s_, 2.3, .34 * s_), (0, 0, -.68 * s_), (0, 1.35, 0), 2, 3); T, V2 = np.meshgrid(np.linspace(-1, 1, 5), np.linspace(0, 1, 3)); P = np.stack([0 * T + 4 * s_, 3.5 + V2 * (.62 * (1 - np.abs(T)**.8)), T * .95], -1); p.grade('madeira', P, np.stack([P[..., 2], -P[..., 1]], -1), orienta=(P * [1, 0, 0]).reshape(-1, 3))
     return p
 def pagode():
     p = Peca(); base_pedra(p, 5.2, 5.2, 1.0, .3); y = 1.0
@@ -376,7 +376,7 @@ def parede_ruina():
     pedra_solta(p, 'ruina', (2.7, .22, .8), (.4, .3, .36), 41, 9); pedra_solta(p, 'ruina', (1.6, .18, .95), (.32, .25, .3), 43, 9); return p
 def altar():
     p = Peca(); [p.tub('ruina', [(0, a, 0), (0, b, 0)], r, 8, frente=(1, 0, 0)) for a, b, r in ((0, .32, 2.2), (.30, .62, 1.65), (.60, .92, 1.1))]; p.tub('laca', [(0, .9, 0), (0, 1.25, 0), (0, 1.55, 0)], [.42, .30, .52], 12, frente=(1, 0, 0)); p.tub('ouro', [(0, 1.53, 0), (0, 1.63, 0)], .56, 12, frente=(1, 0, 0)); a = np.linspace(0, 2 * np.pi, 9)[:-1]; [p.bloco('tinta', (1.93 * np.cos(k), .325, 1.93 * np.sin(k)), (.30, .02, .12), rot(0, -np.degrees(k), 0), traco=0) for k in a]; return p
-def laje(): p = Peca(); g = R_(4); [p.bloco('ruina', (x + g.uniform(-.03, .03), -.10 + g.uniform(-.03, .03), z), (1.42, .30, 1.30), rot(g.uniform(-1.5, 1.5), g.uniform(-3, 3), g.uniform(-1.5, 1.5)), ch=.12) for x in (-1.5, 0, 1.5) for z in (-1.4, 0, 1.4)]; return p
+def laje(): p = Peca(); g = R_(4); [p.bloco('pedra', (x + g.uniform(-.03, .03), -.10 + g.uniform(-.03, .03), z), (1.42, .30, 1.30), rot(g.uniform(-1.5, 1.5), g.uniform(-3, 3), g.uniform(-1.5, 1.5)), ch=.12) for x in (-1.5, 0, 1.5) for z in (-1.4, 0, 1.4)]; return p
 
 
 # ================================================================ ipê: tronco com galhos; as copas (flores) são colocadas pelo jogo nas pontas

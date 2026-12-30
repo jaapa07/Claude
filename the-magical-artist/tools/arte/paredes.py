@@ -42,7 +42,7 @@ def muro(sem):
     b, k, d = celulas(34, sem, (1., 1.28), 46); g = np.random.default_rng(sem); r = np.sqrt(N * N / 34); al = suave(0, 46, b); h = al**.6 * (.75 + .25 * g.random(34)[k]) + g.uniform(-.12, .12, 34)[k] * d[..., 0] / r; hs = nd.gaussian_filter(h, 2., mode='wrap'); gy, gx = np.gradient(hs * 95); n = uni(np.stack([-gx, gy, np.ones_like(gx)], -1)); l = np.clip((n @ uni(np.array([.55, .75, .55]))) * .5 + .5, 0, 1)
     tons = np.array([hexa(c) for c in ('8f86a3', 'a497ad', 'b5a3ae', '7d7898', '9c98aa', 'a08c9f')])[g.integers(0, 6, 34)]; c = tons[k] * (.60 + .55 * suave(.25, .95, l))[..., None] + (R(120, sem + 2)[..., None] - .5) * .10; c = mix(c, hexa('5f8a5a') * (.7 + .7 * R(24, sem + 5, 2))[..., None], suave(.60, .72, R(230, sem + 6) + .16 * (1 - suave(4, 26, b))) * .8); c = mix(c, hexa('2a2545'), (1 - suave(3, 13, b)) * .85); return c, .15 + .85 * h, ((b > 7) & (b < 10)).astype(float)
 
-PAREDES = dict(rocha=lambda: rocha(21, ('80749a', 'd6c2c9', '3b3361'), '7f9f55'), ruina=lambda: rocha(33, ('6a7498', 'b9c0d2', '30335c'), '56907c'), pedra=lambda: muro(5))
+PAREDES = dict(rocha=lambda: rocha(21, ('80749a', 'd6c2c9', '3b3361'), '7f9f55'), ruina=lambda: rocha(33, ('6a7498', 'b9c0d2', '30335c'), '56907c'), muro=lambda: muro(5))
 if __name__ == '__main__':
     if sys.argv[1] == 'foto':
         for n, f in PAREDES.items(): c, h, b = f(); guarda(sys.argv[2], 'tex_' + n, c, .25 + .7 * (h - h.min()) / np.ptp(h), b > .5); print('tex_' + n, flush=True)

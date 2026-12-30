@@ -63,7 +63,7 @@ static func pintado(nome: String, variante := 0) -> ShaderMaterial:
 	if not p.has("mat"):
 		var m: ShaderMaterial = material().duplicate()
 		var v: Array = p.m; var aj := PackedVector3Array()
-		for i in 21: aj.append(Vector3(p.aj[i * 3], p.aj[i * 3 + 1], p.aj[i * 3 + 2]))
+		for i in 24: aj.append(Vector3(p.aj[i * 3], p.aj[i * 3 + 1], p.aj[i * 3 + 2]) if i * 3 + 2 < p.aj.size() else Vector3.ONE)
 		m.set_shader_parameter("tem_pintura", true)
 		m.set_shader_parameter("pintura", load("res://assets/environments/pintados/%s.webp" % p.arq))
 		m.set_shader_parameter("proj_u", Vector4(v[0], v[1], v[2], v[3]))
