@@ -78,7 +78,21 @@ func _aplica() -> void:
 	RenderingServer.directional_shadow_atlas_set_size(1024 if grau >= 1 and not lindo else 2048, true)
 	if tela.visible: nivel(1 if grau >= 3 else 2)
 	if Game.nivel and Game.nivel.sol: Game.nivel.sol.directional_shadow_max_distance = 30.0 if grau >= 2 and not lindo else 44.0      # a sombra do que está longe quase não se vê
-	v.mesh_lod_threshold = 6.0 if grau >= 3 else 1.0
+	v.mesh_lod_threshold = 2.5 if grau >= 3 else 1.0
+	if Game.nivel: alivia(Game.nivel.pecas, grau >= 2 and not lindo)
+
+## Casas e muros grandes: quem faz a sombra é uma cópia bem simples, e o que está lá no fundo usa menos pontos. De frente nada muda.
+static func alivia(pecas: Dictionary, sim: bool) -> void:
+	for k: String in pecas:
+		for mi: Node in pecas[k]:
+			if not mi is MeshInstance3D or mi.mesh == null or not mi.mesh is ArrayMesh or (mi.mesh as ArrayMesh).surface_get_array_index_len(0) < 4500: continue
+			if mi.position.z < -30.0: mi.lod_bias = 0.3 if sim else 1.0; continue
+			var s: MeshInstance3D = mi.get_node_or_null("SombraLeve")
+			if sim and s == null and mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+				if _escuro == null: _escuro = StandardMaterial3D.new(); _escuro.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				s = MeshInstance3D.new(); s.name = "SombraLeve"; s.mesh = mi.mesh; s.material_override = _escuro; s.lod_bias = 0.04; s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY; mi.add_child(s); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif not sim and s: mi.remove_child(s); s.queue_free(); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+static var _escuro: StandardMaterial3D
 var _msaa := Viewport.MSAA_DISABLED
 
 ## Distância do que está nítido; perto e longe amolecem na mesma proporção, como numa lente.

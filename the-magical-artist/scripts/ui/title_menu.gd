@@ -21,7 +21,7 @@ func abre() -> void:
 	var it: Array = []; if segue: it.append({"id": "segue", "texto": "Capítulo %d" % (cap + 1)})
 	if SaveManager.existe(): it.append({"id": "continuar", "texto": "Explorar a vila" if segue else "Continuar"})
 	it.append({"id": "novo", "texto": "Novo jogo"}); it.append({"id": "capitulos", "texto": "Capítulos"}); it.append({"id": "opcoes", "texto": "Opções"}); var al := 70 if cheio else 76; _menu = BrushMenu.new(it, 380, al, 42 if cheio else 44); _menu.position = Vector2(x + 16, size.y - margem.w - al * it.size() - (4 if cheio else 14)); add_child(_menu); _menu.escolheu.connect(_toca)
-	_op = BrushMenu.new(BrushMenu.ajustes() + [{"id": "volta", "texto": "Voltar"}], 560, 70, 42); _op.position = Vector2(x + 16, size.y - margem.w - 70 * 5 - 4); _op.visible = false; add_child(_op); _op.escolheu.connect(func(_i: String) -> void: _op.visible = false; _menu.visible = true); _op.ajustou.connect(func(id: String, v: float) -> void: Game.opcoes[id] = v; Game.aplica_opcoes(true))
+	_op = BrushMenu.new(BrushMenu.ajustes() + [{"id": "volta", "texto": "Voltar"}], 560, 67, 40); _op.position = Vector2(x + 16, size.y - margem.w - 67 * 5 - 2); _op.visible = false; add_child(_op); _op.escolheu.connect(func(_i: String) -> void: _op.visible = false; _menu.visible = true); _op.ajustou.connect(func(id: String, v: float) -> void: Game.opcoes[id] = v; Game.aplica_opcoes(true))
 	_caps.margem = margem; add_child(_caps)
 	if not _caps.voltou.is_connected(_fechou_caps): _caps.voltou.connect(_fechou_caps); _caps.escolheu.connect(func(n: int, continua: bool) -> void: escolheu.emit("capitulo:%d%s" % [n, ":segue" if continua else ""]))
 

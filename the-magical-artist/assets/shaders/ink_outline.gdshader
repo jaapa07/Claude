@@ -28,6 +28,7 @@ void vertex() {
 	vec2 d = normalize((PROJECTION_MATRIX * vec4(nv, 0.0)).xy + vec2(1e-5));
 	float n = textureLod(ink_tex, w.xy * 0.23 + w.z * 0.1, 0.0).r;
 	float px = largura * mix(0.12, 1.0, COLOR.g) * (0.62 + 0.76 * n) * clamp(15.0 / clip.w, 0.35, 1.6) * VIEWPORT_SIZE.y / 1080.0;
+	px = max(px, min(px * clamp(2160.0 / VIEWPORT_SIZE.y - 1.0, 1.0, 2.6), 1.0));            // em tela pequena o traço fino não some entre os pixels
 	clip.xy += d / VIEWPORT_SIZE * 2.0 * px * clip.w;
 	vec4 tras = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w - f * (0.012 + chato * 0.05), 1.0);
 	clip.z = tras.z / tras.w * clip.w;            // recua só na profundidade, para não cobrir o modelo

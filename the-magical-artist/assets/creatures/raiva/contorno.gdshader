@@ -12,6 +12,7 @@ void vertex() {
 	vec3 f = INV_VIEW_MATRIX[2].xyz, w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; v_h = (w.y - pivo.y) / alto; w = no_mundo(w, COLOR.b, TIME, f); v_wp = w; v_dir = INV_VIEW_MATRIX[0].xyz;
 	vec4 clip = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w, 1.0); vec3 nv = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * NORMAL; vec2 d = normalize((PROJECTION_MATRIX * vec4(nv, 0.0)).xy + vec2(1e-5));
 	float n = textureLod(ink_tex, w.xy * 0.23 + w.z * 0.1, 0.0).r, px = largura * mix(0.12, 1.0, COLOR.g) * (0.62 + 0.76 * n) * clamp(15.0 / clip.w, 0.35, 1.6) * VIEWPORT_SIZE.y / 1080.0 * (1.0 - derrete);
+	px = max(px, min(px * clamp(2160.0 / VIEWPORT_SIZE.y - 1.0, 1.0, 2.6), 1.0));            // em tela pequena o traço fino não some entre os pixels
 	clip.xy += d / VIEWPORT_SIZE * 2.0 * px * clip.w; vec4 tras = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w - f * (0.012 + (1.0 - volume) * 0.05), 1.0); clip.z = tras.z / tras.w * clip.w; POSITION = clip;
 }
 void fragment() {
