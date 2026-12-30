@@ -210,6 +210,51 @@ def porta(): s = .62; return eco(soma(.95, [(varre(marrom(s), curva(s, [(0, 420)
 def vento(): s = 3.4; f = 520 + 260 * np.sin(2 * np.pi * .42 * tempo(s) - 1) + 130 * np.sin(2 * np.pi * 1.3 * tempo(s)); return soma(s, [(varre(branco(s), f, 4.5) * curva(s, [(0, 0), (1.1, 1), (2.2, .75), (s, 0)]), 0, 1.4), (varre(branco(s), f * 2.3, 7) * curva(s, [(0, 0), (1.4, 1), (s, 0)]), 0, .5), (varre(marrom(s), 200, .8, 'baixa') * curva(s, [(0, 0), (1.2, 1), (s, 0)]), 0, .4)]), -20
 
 
+# ---------------------------------------------------------------- fechaduras de tinta e baús
+def rasgo(seg, f0, f1, n=70, forca=2.4):
+    """Papel que se rasga: muitos estalinhos seguidos, cada vez mais agudos."""
+    g = np.interp(tempo(seg), np.linspace(0, seg, n), R.uniform(0, 1, n) ** forca); return varre(branco(seg), desliza(seg, f0, f1, .7), .8) * (.18 + g)
+
+
+def lacre(): return soma(.95, [(rasgo(.10, 2400, 3200, 12), 0, .7), (rasgo(.46, 1700, 5200, 60) * curva(.46, [(0, .3), (.30, 1), (.46, 0)]), .13, 1.5), (sopro(.30, 900, 2600, 1500, 1.4, .5), .40, .5), (gotas(.4, 9, 800, 2000), .46, .22), (baque(210, 120, .07, .016), .56, .25)]), -18
+
+
+def cipo():
+    """Fibra que range, estala e solta as folhas."""
+    s = 1.25; y = np.zeros(int(s * TAXA) + 9000)
+    for k in (.10, .24, .33, .46, .52, .60): f = R.uniform(240, 520); g = modal(.09, [f, f * 1.9, f * 3.2], [.020, .010, .006], [1, .7, .5]) + varre(branco(.09), 1900, .8) * cai(.09, .008, .0004) * 2.0; i = int(k * TAXA); y[i:i + len(g)] += g * R.uniform(.5, 1)
+    tom = desliza(.55, 118, 205, .8); fibra = varre(np.sign(np.sin(2 * np.pi * np.cumsum(tom * np.interp(tempo(.55), np.linspace(0, .55, 40), R.normal(1, .10, 40))) / TAXA)) * .5, 900, 3.0) * curva(.55, [(0, 0), (.1, .6), (.45, 1), (.55, 0)])
+    return soma(s, [(fibra, .02, .45), (rasgo(.55, 900, 2600, 50, 2.0) * curva(.55, [(0, .2), (.4, 1), (.55, 0)]), .06, 1.1), (y[:int(s * TAXA)], 0, .8), (cerdas(.60, 2300, 5200, 300, curva(.60, [(0, 0), (.12, 1), (.6, 0)])), .58, .55)]), -17
+
+
+def laje():
+    """Pedra pesada: raspa no batente, sobe e assenta."""
+    s = 1.75; g = np.interp(tempo(s), np.linspace(0, s, 80), R.uniform(.3, 1, 80)); a = curva(s, [(0, 0), (.10, 1), (1.45, .85), (s, 0)])
+    return eco(soma(2.5, [(varre(marrom(s), curva(s, [(0, 260), (.8, 420), (s, 330)]), 1.0) * g * a, 0, 2.2), (varre(branco(s), curva(s, [(0, 900), (1.0, 1500), (s, 1100)]), 1.3) * g ** 3 * a, 0, .75), (np.tanh(seno(desliza(s, 46, 58)) * 1.8) * a * .6, 0, .6), (pedras(1.3, 34, .5), .15, .5), (baque(120, 40, .45, .11, 3.2), 1.72, 1.0), (pedras(.6, 22, .16), 1.74, .8), (varre(branco(.25), 700, .7, 'baixa') * cai(.25, .06), 1.72, .8)]), .9, .22, 2400), -14
+
+
+def destranca():
+    """Alguém do lado de dentro: a trava de madeira corre, bate, e a porta cede."""
+    trava = varre(marrom(.30), curva(.30, [(0, 700), (.25, 1100), (.30, 900)]), 1.2) * np.interp(tempo(.30), np.linspace(0, .30, 26), R.uniform(.3, 1, 26)) * curva(.30, [(0, 0), (.05, 1), (.30, .5)]); bate = modal(.16, [285, 540, 910, 1500], [.034, .022, .014, .008], [1, .8, .5, .3])
+    tom = desliza(.55, 230, 340, .6); range_ = varre(2 * ((np.cumsum(tom * np.interp(tempo(.55), np.linspace(0, .55, 60), R.normal(1, .05, 60))) / TAXA) % 1) - 1, 1250, 4.0) * curva(.55, [(0, 0), (.15, .8), (.35, .4), (.45, .7), (.55, 0)])
+    return eco(soma(1.55, [(gotas(.35, 8, 500, 1300), 0, .35), (trava, .26, 1.6), (bate, .56, 1.0), (baque(150, 84, .10, .03), .56, .6), (range_, .78, .22), (baque(110, 70, .12, .04), 1.30, .35)]), .5, .18), -16
+
+
+def tampa(): return eco(soma(1.05, [(modal(.12, [360, 700, 1180], [.030, .018, .010], [1, .6, .4]), 0, .55), (rasgo(.40, 1300, 3400, 34, 1.6) * curva(.40, [(0, 0), (.14, 1), (.40, 0)]), .04, .85), (sopro(.50, 260, 1100, 700, 1.3, .55), .06, .9), (gotas(.5, 12, 700, 2400, lambda u: u ** .8), .34, .20), (modal(.10, [240, 470], [.028, .016], [1, .5]), .52, .35)]), .5, .16), -18
+
+
+def premio():
+    """O traço se fecha e vira coisa: uma gota que sobe, o arpejo e o brilho."""
+    c = gm([('harpa', .16 + i * .05, 1.3, n, 92) for i, n in enumerate(('D5', 'F5', 'A5', 'C6', 'D6'))] + [('celesta', .42, 1.2, n, 78) for n in ('A6', 'D7')] + [('cordas', .30, 1.0, n, 60) for n in ('D4', 'A4', 'F5')] + [('sino', .42, 1.2, 'D6', 44)], 2.0, .7, .6)
+    return soma(2.0, [(c * curva(2.0, [(0, 1), (1.4, 1), (2.0, 0)]), 0, 1.5), (gota(420, .22, 2.6), 0, .9), (gotas(.5, 16, 600, 3000), .06, .22), (sopro(.34, 700, 4200, 5200, 1.8, .85, 1.3), .08, .5), (baque(150, 60, .22, .06), .42, .35)]), -15
+
+
+def obra():
+    """Uma página sobe de nível: a luz corre pelos traços e o desenho respira."""
+    s = 2.9; gl = ('A4', 'D5', 'F5', 'A5', 'C6', 'D6', 'F6', 'A6'); c = gm([('harpa', i * .055, 1.7, n, 80 + i * 2) for i, n in enumerate(gl)] + [('vozes', .44, 1.9, n, 86) for n in ('D4', 'A4', 'D5', 'F5')] + [('cordas', .44, 1.9, n, 78) for n in ('D3', 'A3', 'F4')] + [('celesta', .50 + i * .10, 1.5, n, 82) for i, n in enumerate(('D6', 'A6', 'D7'))] + [('taiko', .44, .8, 'D2', 78)], s, .8, .6)
+    return soma(s, [(c * curva(s, [(0, 1), (2.0, 1), (s, 0)]), 0, 1.4), (sopro(.48, 600, 5200, 7000, 1.9, .9, 1.2), 0, .7), (gotas(.9, 22, 900, 3600), .44, .16), (baque(140, 48, .4, .10, 2.6), .44, .55)]), -14
+
+
 def sombra():
     s = 4.0; c = gm([('coro', 0, 3.2, n, 96) for n in ('D2', 'Eb2', 'A2')] + [('tremolo', .2, 3.0, n, 70) for n in ('D2', 'Ab2')], s, .9, .7) * curva(s, [(0, 0), (1.2, 1), (2.6, .9), (s, 0)]); suss = sum(varre(branco(s), fr, 8) * g for fr, g in ((900, 1), (1500, .7), (2700, .4))) * np.interp(tempo(s), np.linspace(0, s, 34), R.uniform(0, 1, 34) ** 1.6) * curva(s, [(0, 0), (.9, 1), (2.8, .8), (s, 0)])
     return eco(soma(s, [(c, 0, 1.8), (suss[::-1], 0, .55), (np.tanh(seno(desliza(s, 52, 44)) * 1.8) * curva(s, [(0, 0), (1.0, 1), (s, 0)]), 0, .35)]), 1.8, .35, 2400), -15
@@ -241,7 +286,7 @@ def pronto(x, alvo):
     x = no_celular(filtra(x, 'highpass', 34)); n = int(.05 * TAXA); e = np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same')); x = x * 10 ** ((alvo + 3.5) / 20) / max(e.max(), 1e-6); x = teto(x, .94); vivos = np.nonzero(np.abs(x) > 10 ** (-62 / 20))[0]; x = x[:min(vivos[-1] + int(.02 * TAXA), len(x))] if len(vivos) else x; f = min(int(.012 * TAXA), len(x) // 3); x[-f:] *= np.linspace(1, 0, f); return x
 
 
-NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'pronto', 'no_celular', '_forte', '_svf')]
+NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'rasgo', 'pronto', 'no_celular', '_forte', '_svf')]
 
 if __name__ == '__main__':
     total = 0

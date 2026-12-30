@@ -3,6 +3,7 @@ extends Control
 ## Uma página do livro em miniatura: desenho, custo em tinta, descanso e tempo em cena.
 
 const TAM := Vector2(84, 115.5)
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]        # as colunas de assets/ui/niveis.webp
 var pagina := "": set = _troca
 var numero := 0                                # tecla de atalho
 var marcada := false
@@ -32,7 +33,7 @@ func _draw() -> void:
 	draw_rect(Rect2(3 * e, 4 * e, w, h), Color(0.03, 0.03, 0.08, 0.35))
 	if pagina == "" or _folha == null:
 		draw_rect(r, Color(UiKit.TINTA, 0.34)); draw_rect(r.grow(-3 * e), Color(UiKit.PAPEL, 0.20), false, 1.6 * e); _numero(e, f); return
-	draw_texture_rect_region(_folha.atlas, r, _folha.region); draw_rect(r, UiKit.TINTA, false, 2.4 * e)
+	draw_texture_rect_region(_folha.atlas, r, _folha.region); _nivel(r); draw_rect(r, UiKit.TINTA, false, 2.4 * e)
 	var inv := Game.invocacoes; var fi := SummonManager.ficha(pagina)
 	if inv == null or fi == null: return
 	var falta := inv.descanso.fracao(pagina); var ativa := inv.ativa(pagina); var sem := not inv.livre_de_custo and Game.jogador != null and not Game.jogador.tinta.tem(fi.custo)
@@ -49,6 +50,11 @@ func _draw() -> void:
 	if _serve: _alvo(r, e)
 	if marcada: draw_rect(r.grow(4 * e), UiKit.OURO, false, 4 * e)
 	_numero(e, f)
+
+## Tinta Viva: veios de luz correm no desenho. Obra-prima: traços e moldura de ouro.
+func _nivel(r: Rect2) -> void:
+	var n := Game.grau(pagina) if Game.tem(pagina) else 1; var i := ORDEM.find(pagina); if n < 2 or i < 0: return
+	var t := UiKit.tx("niveis.webp"); if t: draw_texture_rect_region(t, r, Rect2(i * 192, (n - 2) * 264, 192, 264), Color(1, 1, 1, 0.80 + 0.20 * sin(_t * 2.6 + i)))
 
 ## Esta página pega em cheio alguém que está ali: moldura dourada e um alvo no canto.
 func _alvo(r: Rect2, e: float) -> void:

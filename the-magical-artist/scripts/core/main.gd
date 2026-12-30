@@ -14,11 +14,12 @@ func _ready() -> void:
 	if robo: add_child(load("res://scripts/progression/playtest_bot.gd").new())
 	var pulo := Game.valor("missao")                                                         # testes: começa direto em uma missão
 	if Game.continuar: Game.continuar = false; _carrega(); await _joga(); return
+	if Game.pedido("livre"): Game.dados = missoes.simula(missoes.lista().size()); await _joga(); return      # testes: depois do fim, com tudo por abrir
 	if pulo != "": Game.dados = missoes.simula(int(pulo)); await _joga(); return
 	await _abertura()
 
 func _monta() -> void:
-	mundo = WorldLevel.new(); add_child(mundo); mundo.monta("mundo1"); Game.nivel = mundo; var c := CombatManager.new(); add_child(c); c.sem_mouse = Game.auto; hud.traco.liga(c.traco); add_child(SummonManager.new()); heroi = PlayerController.new(); add_child(heroi); cam = CameraRig.new(); add_child(cam); cam.alvo = heroi; Game.cam = cam; missoes = MissionManager.new(); add_child(missoes); missoes.mundo = mundo; missoes.carrega("mundo1"); missoes.acabou.connect(_fim)
+	mundo = WorldLevel.new(); add_child(mundo); mundo.monta("mundo1"); Game.nivel = mundo; var c := CombatManager.new(); add_child(c); c.sem_mouse = Game.auto; hud.traco.liga(c.traco); add_child(SummonManager.new()); heroi = PlayerController.new(); add_child(heroi); cam = CameraRig.new(); add_child(cam); cam.alvo = heroi; Game.cam = cam; missoes = MissionManager.new(); add_child(missoes); missoes.mundo = mundo; missoes.carrega("mundo1"); missoes.acabou.connect(_fim); missoes.explorou.connect(_fim)
 
 func _espera(seg: float) -> void: await get_tree().create_timer(seg * (0.1 if Game.auto else 1.0), true, false, true).timeout
 
@@ -39,10 +40,10 @@ func _prologo() -> void:
 # ---------------------------------------------------------------- jogo
 func _joga() -> void:
 	if not hud.pincel.coberta: await hud.pincel.cobre(0.6)
-	hud.menu.visible = false; heroi.sai_da_cena(); cam.volta(0.0); hud.em_jogo = true; hud._arruma(); Sound.musica("exploracao", 2.5); missoes.comeca(int(Game.dados.missao)); await _espera(0.4); hud.pincel.lava(1.1)
+	hud.menu.visible = false; heroi.sai_da_cena(); cam.volta(0.0); hud.em_jogo = true; hud._arruma(); Sound.musica("exploracao", 2.5); (missoes.explora if Game.dados.livre else missoes.comeca.bind(int(Game.dados.missao))).call(); await _espera(0.4); hud.pincel.lava(1.1)
 
 func _fim() -> void:
-	hud.em_jogo = false; Game.dados.passo = 0; SaveManager.salva(Game.dados); hud.historia.cala(); await hud.fim.mostra(); await hud.pincel.cobre(0.8); _remonta(false)
+	hud.em_jogo = false; Game.dados.passo = 0; Game.dados.livre = true; SaveManager.salva(Game.dados); hud.historia.cala(); var id: String = await hud.fim.mostra(); await hud.pincel.cobre(0.8); _remonta(id == "explora")      # quem deixou baús para trás pode voltar
 
 func _saiu(o_que: String) -> void: await hud.pincel.cobre(0.6); _remonta(o_que == "ponto" and SaveManager.existe())
 

@@ -3,7 +3,7 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "volta", "retoque", "tracos", "fraquezas", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
+const ITENS := ["combo", "esquiva", "volta", "retoque", "tracos", "fraquezas", "pincelada", "quebra", "gotas", "respingos", "fechaduras", "lacunas"]
 var pasta := ""
 var _vantagens := [1.0, 1.0]                         # vantagem e desvantagem de verdade; nos outros testes elas valem 1, para os números saírem limpos
 
@@ -26,7 +26,7 @@ func _foto(nome: String) -> void:
 
 ## Um monstro que não morre nem ataca, para apanhar à vontade.
 func _boneco(tipo: String, x := 1.7, z := 0.0) -> InkEnemy:
-	var e := c.cria(tipo, Vector3(base.x + x, base.y, z), {"arena": arena}); await _seg(1.1); e.vida_max = 99999.0; e.vida = 99999.0; e.segura = true; e.muda("espera"); return e
+	var e := c.cria(tipo, Vector3(base.x + x, base.y, z), {"arena": arena}); await _seg(1.1); e.vida_max = 99999.0; e.vida = 99999.0; e.segura = true; e.muda("espera"); e.vel = Vector3.ZERO; e.global_position = Vector3(base.x + x, e.global_position.y if tipo == "olho" else base.y, z); return e      # ele pode ter começado um bote enquanto nascia
 
 # ---------------------------------------------------------------- 1. Traço Vivo
 func _t_combo() -> void:
@@ -419,6 +419,37 @@ func _salta(x: float, z: float, de := 0.0) -> float:
 		if perto and pulos > 0 and j.is_on_floor() and no_ar > 0.4: break
 	for q in ["direita", "esquerda", "frente", "fundo", "pular"]: Input.action_release(q)
 	await _seg(0.15); return j.global_position.y - Game.nivel.altura(j.global_position.x)
+
+func _t_fechaduras() -> void:
+	var m := Game.missoes; var h := Game.hud; if m.fechaduras().is_empty(): print("  fechaduras: nenhuma nesta fase"); return
+	var antes := Game.dados; Game.dados = Game.dados.duplicate(true); var d := Game.dados; d.paginas = ["espada"]; d.atalhos = ["espada"]; for k in ["fechaduras", "vistas", "encontros"]: d[k] = []
+	d.imagens = {}; d.niveis = {}; d.penas = 0; d.ensinos = Game.ajuste.ensina.keys(); var r: Array[String] = []; var f := await _na_fechadura("cipo_azul")
+	# o desenho que falta: sem nome, com nome, com nível; anotada uma vez só
+	var a := h._falta_tx; await _evento("usar"); await _seg(0.2); var quieto := not Game.cena and h.oferta == ""; await _foto("baus_falta"); d.encontros.append("onca"); await _seg(0.2); var b := h._falta_tx; f.nivel = 2; d.paginas.append("onca"); await _seg(0.2); var e := h._falta_tx; f.nivel = 1; await _seg(0.2); var abre := h.oferta; await _foto("baus_abrir"); m.em_luta = true; await _seg(0.2); var na_luta := h.oferta + h._falta_tx; m.em_luta = false
+	await _na_fechadura("rabisco_mata", 1.4); await _na_fechadura("cipo_azul"); _nota(a == "Falta: ???" and quieto and b == "Falta: Onça de Tinta" and e == "Falta: Onça de Tinta em Tinta Viva" and abre == "Abrir" and na_luta == "" and d.vistas == ["cipo_azul", "rabisco_mata"], "Fechaduras, o convite", "%s | %s | %s | %s | na luta: '%s' | anotadas %s" % [a, b, e, abre, na_luta, d.vistas])
+	# a página que chega lembra o que ficou para trás
+	d.paginas.erase("onca"); m._lembrete = ""; Game.ganha_pagina("onca"); var l := m._lembrete; m._lembrete = ""; _nota("Baú na casa azul" in l, "Fechaduras, o lembrete", l)
+	# os prêmios
+	var v0: float = d.vida_max; var t0: float = d.tinta_max; var ali := j.global_position + Vector3(0, 1, 0); await m._da_premio("gota", ali); await m._da_premio("coracao", ali); await m._da_premio("pena", ali); r = ["tinta %d para %d" % [t0, d.tinta_max], "vida %d para %d" % [v0, d.vida_max], "níveis %s, penas %d" % [d.niveis, d.penas]]
+	_nota(d.tinta_max == t0 + 10 and d.vida_max == v0 + 10 and d.niveis == {"onca": 2} and d.penas == 0 and not h.livro.aberto and not Game.menu, "Baús, os prêmios", "; ".join(r))
+	# abrir de verdade, com o jogador pulando a cena no começo: quem escolhe o prêmio é ele
+	Game.auto = false; var s := 0.0; _evento("usar"); await _seg(1.2); h.pula_cena()
+	while not h._escolhendo and s < 14.0: await _quadro(); s += 1.0 / 60.0
+	await _seg(1.4); var livre := not h.pressa and not Game.auto and h._escolhendo and Engine.time_scale == 1.0; await _foto("baus_escolha"); m.rito.sozinho = true; await _evento("direita"); await _seg(0.4); await _foto("baus_escolha_2"); await _evento("atacar"); await _real(0.7); await _foto("baus_pinta"); s = 0.0
+	while not (h.livro.aberto and h.livro._pena) and s < 12.0: await _quadro(); s += 1.0 / 60.0
+	await _real(0.6); await _foto("baus_pena"); var no_livro := h.livro.aberto and h.livro._pena; _aperta_livro(true); await _real(0.1); _aperta_livro(false); await _seg(1.4); _nota(livre and no_livro and d.penas == 1 and not h.livro.aberto and not Game.cena and f.feita and "cipo_azul" in d.fechaduras and "cipo_azul" not in d.vistas, "Baú aberto de verdade", "pulou a cena e mesmo assim escolheu: %s; a pena abriu o livro: %s; guardou: %d pena" % [livre, no_livro, d.penas])
+	# a pena guardada, usada pelo livro
+	h.livro.abre(); await _real(0.4); await _foto("baus_livro"); h.livro._escolhe(BookScreen.ORDEM.find("onca")); await _real(0.1); var pouco := not Game.pode_subir("onca") and Game.pode_subir("espada"); d.penas = 2; h.livro._monta(); for q: Array in h.livro._areas.duplicate(): if q[0] == h.livro._dir and (q[1] as Rect2).position.x > 380.0 and (q[1] as Rect2).position.y < 40.0: (q[2] as Callable).call(); break
+	await _real(0.2); var modo: bool = h.livro._pena; await _foto("baus_pena_2"); h.livro._termina(); s = 0.0; await _real(0.7); await _foto("baus_termina_0"); h.folha.dedo._so = 9.0; await _real(0.9); await _foto("baus_termina_1")
+	while h.folha.visible and s < 12.0: await _quadro(); s += 1.0 / 60.0; if absf(s - 1.0) < 0.009: await _foto("baus_termina_2")
+	await _real(0.4); await _foto("baus_livro_3"); _nota(pouco and modo and d.niveis == {"onca": 3} and d.penas == 0 and h.livro.aberto, "A pena guardada", "com 1 pena a Obra-prima não vem, com 2 vem: %s; o livro volta a abrir: %s" % [d.niveis, h.livro.aberto]); h.livro._muda_aba(4); await _real(0.2); await _foto("baus_lacres"); h.livro.fecha(); await _real(0.3); Game.auto = true; m.rito.sozinho = true
+	# o jogo salvo, novo e antigo
+	var velho := d.duplicate(true); for k in ["fechaduras", "vistas", "niveis", "penas", "encontros", "livre"]: velho.erase(k)
+	SaveManager.salva(d); var n := SaveManager.carrega(Game.NOVO); SaveManager.salva(velho); var q2 := SaveManager.carrega(Game.NOVO); Game.dados = n; var grau := Game.grau("onca"); Game.dados = q2; var g2 := Game.grau("onca"); SaveManager.apaga(); _nota(n.fechaduras == d.fechaduras and n.vistas == d.vistas and grau == 3 and n.penas == 0 and q2.fechaduras == [] and q2.niveis == {} and g2 == 1 and q2.paginas == d.paginas, "Jogo salvo", "novo: onça no nível %d; antigo, sem essas chaves: nível %d e %d páginas" % [grau, g2, q2.paginas.size()])
+	Game.dados = antes; Game.mudou.emit(); j.limite = arena; j.aparece(base, 1.0); await _seg(0.5)
+
+## Põe o Sakray na frente de uma fechadura.
+func _na_fechadura(id: String, dx := -1.5) -> Node3D: var f: Node3D = Game.missoes.fechaduras()[id]; var x := f.global_position.x + dx; j.limite = Vector2(-999, 999); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0.0), 1.0); await _seg(0.5); return f
 
 func _t_lacunas() -> void:
 	var m := Game.missoes; var r: Array[String] = []; var ok := true; var lim := j.limite; j.limite = Vector2(-29, 200); m.rito.sozinho = true; var auto := Game.auto; Game.auto = true; var d := Game.dados; d.lacunas = []; d.gotas = []; c.gotas.refaz(); m.em_luta = false; Game.cam.luta = {}; Game.cam.limites = Vector2(-25, 196)

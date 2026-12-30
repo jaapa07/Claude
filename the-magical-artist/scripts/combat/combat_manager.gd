@@ -24,7 +24,7 @@ func cria(tipo: String, p: Vector3, opcoes := {}) -> InkEnemy:
 	var e: InkEnemy = load(TIPOS[tipo]).new()
 	e.tipo = tipo
 	for k: String in opcoes: e.set(k, opcoes[k])
-	add_child(e); e.global_position = p; inimigos.append(e)
+	add_child(e); e.global_position = p; inimigos.append(e); if e.ficha.pagina != "" and e.ficha.pagina not in Game.dados.encontros: Game.dados.encontros.append(e.ficha.pagina)
 	return e
 
 func tira(e: InkEnemy) -> void: inimigos.erase(e)

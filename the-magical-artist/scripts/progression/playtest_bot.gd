@@ -1,9 +1,10 @@
 class_name PlaytestBot
 extends Node
 ## Robô de teste: joga a Parte 1 do menu ao fim usando só as ações do jogador e imprime cada passo.
-## godot --headless --path . --fixed-fps 60 -- --robo [--missao=N] [--ate=id] [--continua] [--cai] [--pula] [--dedos] [--ritmo]
+## godot --headless --path . --fixed-fps 60 -- --robo [--missao=N] [--ate=id] [--continua] [--cai] [--pula] [--dedos] [--ritmo] [--baus] [--premio=N]
 ## --cai: perde de propósito a primeira luta. --pula: aperta "Pular" em toda cena. --continua: escolhe "Continuar" no menu.
-## Aceita todo convite de pintar que aparece no caminho, menos com --pula.
+## Aceita todo convite de pintar ou abrir que aparece no caminho, menos com --pula. --premio=0, 1 ou 2: o contorno que ele escolhe em todo baú (com --dedos, um de cada vez).
+## --baus: no fim escolhe "Continuar explorando", abre o que ficou para trás e sai pela porta do castelo. --livre: começa já nessa parte.
 ## --dedos: joga só com toques na tela (direcional, botões, cartas, falas e pinceladas) e acusa toque que vire outro comando.
 ## --ritmo: joga no passo de uma pessoa (lê as falas, pinta com a mão) e conta quanto tempo fica sem fazer nada com as mãos.
 ## Fotos (com tela): --fotos=pasta --passos=menina:7@1.5+3,onca:6@2  (missão:passo@segundos depois do começo do passo; "menu" e "fim" também valem)
@@ -50,12 +51,14 @@ var _quebrou := 0
 var _gotas := 0
 var _agiram := {}                              # traço -> vezes em que fez alguma coisa
 var _acabou := false
+var _abertas: Array[String] = []               # "fechadura:prêmio"
+var _escolheu_em := -1.0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Game.pedido("criterios"): set_physics_process(false); RenderingServer.render_loop_enabled = false; add_child(load(Game.valor("criterios") if Game.valor("criterios").ends_with(".gd") else "res://tools/testes/criterios.gd").new()); return
-	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.acabou.connect(func() -> void: _acabou = true; diz("FIM DA PARTE 1"); await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0))
-	Game.combate.tracos.ganhou.connect(func(id: String) -> void: _mao("escolha"); diz("  traço: %s" % InkTraits.ficha(id).nome)); Game.combate.tracos.agiu.connect(func(id: String) -> void: _agiram[id] = int(_agiram.get(id, 0)) + 1); Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and not s.begins_with("toque") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
+	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.abriu.connect(_abriu); m.explorou.connect(_fim_da_volta); m.acabou.connect(_fim_da_parte)
+	Game.combate.tracos.ganhou.connect(func(id: String) -> void: _mao("escolha"); diz("  traço: %s" % InkTraits.ficha(id).nome)); Game.combate.tracos.agiu.connect(func(id: String) -> void: _agiram[id] = int(_agiram.get(id, 0)) + 1); Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and not s.begins_with("toque") and not s.begins_with("premio") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
 	if Game.pedido("limite"): _limite = float(Game.valor("limite"))
 	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); _ritmo = Game.pedido("ritmo"); if _pula or _dedos or _ritmo: Game.auto = false
 	m.rito.pincelada.connect(func(_n: int) -> void: _mao("pincelada"))
@@ -65,6 +68,16 @@ func _ready() -> void:
 		for p in Game.valor("passos").split(",", false): var q := p.split("@"); _fotos[q[0]] = Array(q[1].split("+")).map(func(v: String) -> float: return float(v)); _faltam += q[1].split("+").size()
 		_marca_fotos("menu")
 		if Game.pedido("telas"): _faltam += 1000; _telas(Game.valor("telas").split(","))
+
+func _abriu(id: String, p: String) -> void: _t_passo = 0.0; _abertas.append("%s:%s" % [id, p]); _mao("baú"); diz("  abriu %s: %s" % [id, p])
+
+func _fim_da_parte() -> void:
+	_acabou = true; diz("FIM DA PARTE 1"); if Game.pedido("baus") and not Game.missoes.para_abrir().is_empty(): _volta_aos_baus(); return
+	await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0)
+
+func _fim_da_volta() -> void:
+	_acabou = true; diz("EXPLORAÇÃO FEITA: %d de %d abertas" % [Game.dados.fechaduras.size(), Game.missoes.fechaduras().size()]); if not Game.missoes.para_abrir().is_empty(): diz("DEFEITO: sobrou fechadura que ele já sabia abrir")
+	await get_tree().create_timer(1.5, true, false, true).timeout; _fecha(0)
 
 ## Depois de uma queda ele precisa voltar inteiro, no mesmo passo da história.
 func _caiu() -> void:
@@ -114,6 +127,7 @@ func _fecha(cod: int) -> void:
 	if _pula: print("cenas puladas: %d" % _cenas_puladas)
 	if _ritmo: _conta_ritmo()
 	print("pelo caminho: %d coisas quebradas, %d gotas de cor (%d douradas), %d tufos cortados, %d desenhos: %s" % [_quebrou, _gotas, d.douradas, Game.combate.capim.cortados if Game.combate and Game.combate.capim else 0, d.lacunas.size(), d.lacunas])
+	print("fechaduras: %d de %d | %s | vistas e fechadas: %s | níveis: %s | penas guardadas: %d" % [d.fechaduras.size(), Game.missoes.fechaduras().size() if Game.missoes else 0, _abertas, d.vistas, d.niveis, d.penas])
 	print("traços: %s | agiram: %s | manchas estouradas: %d" % [d.tracos, _agiram, Game.combate.tracos.estouros if Game.combate else 0])
 	if Game.combate and Game.combate.fraquezas: print("golpes em cheio: %d | mal arranhou: %d" % [Game.combate.fraquezas.cheios, Game.combate.fraquezas.arranhoes])
 	print("traço vivo: x%d no melhor momento | esquivas por um fio: %d | retoques: %d" % [Game.combate.traco.melhor if Game.combate else 0, _por_um_fio, Game.jogador.retoque.vezes if Game.jogador else 0]); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
@@ -171,12 +185,45 @@ func _pincela(dt: float) -> bool:
 		if _s_folha < 0.0: _s_folha = 0.0; _dedo(13, f.guia(0.0), true); return true
 		_s_folha = minf(_s_folha + dt * 0.30, 1.0); _arrasta(13, f.guia(_s_folha)); _mao("folha"); return true
 	if _s_folha >= 0.0: _dedo(13, f.guia(_s_folha), false); _s_folha = -1.0
+	if _na_pena(dt) or _no_bau(): return true
 	var g: Node3D = Game.missoes.rito.get("_gesto")
 	if g == null or g.sozinho or not g._ativo:
 		if _s_traco >= 0.0 and g != null: _dedo(13, _na_guia(g, g._total), false)
 		_s_traco = -1.0; return g != null
 	if _s_traco < 0.0: _s_traco = 0.0; _dedo(13, _na_guia(g, 0.0), true); return true
 	_s_traco = minf(_s_traco + dt * 2.6 * g.escala, g._total); _arrasta(13, _na_guia(g, _s_traco)); _mao("traço"); return true
+
+## A folha que a pena termina: o dedo passa por cima do desenho.
+var _s_pena := -1.0
+func _na_pena(dt: float) -> bool:
+	var h := Game.hud; var f: FingerPaint = h.folha.dedo
+	if h.livro.aberto and h.livro._pena:                                                 # escolhe uma página qualquer e manda terminar
+		_espera_ui += dt; if _espera_ui < 0.9: return true
+		_espera_ui = 0.0; if not _dedos: _evento("usar"); return true
+		for a: Array in h.livro._areas: if (a[2] as Callable).get_method() == "_termina": _tapa((a[0] as Control).get_global_transform() * (a[1] as Rect2).get_center())
+		return true
+	if f.ativo and h.folha.visible:
+		if _s_pena < 0.0: _s_pena = 0.0; _dedo(13, f.guia(0.0), true); return true
+		_s_pena = minf(_s_pena + dt * 0.42, 1.0); _arrasta(13, f.guia(_s_pena)); _mao("pena"); return true
+	if _s_pena >= 0.0: _dedo(13, f.guia(_s_pena), false); _s_pena = -1.0
+	return h.folha.visible
+
+## Os três contornos do baú: cada vez ele toca em um diferente.
+func _no_bau() -> bool:
+	if not Game.hud._escolhendo: _escolheu_em = -1.0; return false
+	if _escolheu_em < 0.0: _escolheu_em = _t
+	if _t - _escolheu_em < 0.8: return true
+	_escolheu_em = _t; var f: Node3D = null
+	for q: Node3D in Game.missoes.fechaduras().values(): if q.get("_pronto"): f = q
+	if f == null: return true
+	var l: Array = f._ops; var k := int(Game.valor("premio")) if Game.pedido("premio") else _abertas.size() % l.size(); _tapa(f.get_viewport().get_camera_3d().unproject_position(l[k].global_position)); _mao("contorno"); return true
+
+## O fim da Parte 1 com baús para trás: "Continuar explorando" é a primeira opção. A cena é montada de novo e outro robô assume.
+func _volta_aos_baus() -> void:
+	var h := Game.hud; while not h.fim.visible or h.fim._menu == null or not h.fim._menu.ativo: await get_tree().process_frame
+	await get_tree().create_timer(0.5, true, false, true).timeout; diz("vai explorar o que ficou para trás: %s" % [Game.missoes.para_abrir().map(func(f: Node3D) -> String: return f.id)])
+	if _dedos: _tapa(h.fim._menu.get_global_transform() * h.fim._menu._retangulo(0).get_center())
+	else: for v in [true, false]: var e := InputEventAction.new(); e.action = "usar"; e.pressed = v; Input.parse_input_event(e)
 
 func _arrasta(i: int, p: Vector2) -> void: var e := InputEventScreenDrag.new(); e.index = i; e.position = get_tree().root.get_final_transform() * p; e.relative = Vector2(6, 0); Input.parse_input_event(e)
 
@@ -253,7 +300,7 @@ func _le_historia(dt: float) -> void:
 func _convite() -> bool:
 	if _pula or Game.hud.oferta == "" or Game.pedido("telas"): return false
 	var k := roundi(Game.jogador.global_position.x / 4.0); if int(_teima.get(k, 0)) > 3: return false
-	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + 1; if _teima[k] == 4: diz("DEFEITO: apertou Pintar e nada aconteceu")
+	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + 1; if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
 	return true
 
 ## Ferido e com o monstro longe: segura o livro até ficar inteiro.
@@ -270,6 +317,7 @@ func _segue(dt: float) -> void:
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
 	var x := Game.missoes.alvo_x; var p := j.global_position
 	if x == INF: _anda(0); return
+	if Game.missoes.explorando and absf(x - p.x) < 0.8 and x < float(Game.missoes.roteiro.depois.porta): _anda(0, -1.0); return      # a laje fica no fundo: chega perto dela
 	var d := x - p.x; var s := signf(d); _anda(s if absf(d) > 0.25 else 0.0, -signf(p.z) if absf(p.z) > 0.35 else 0.0)
 	if not j.is_on_floor(): _parado = 0.0; return
 	if _quebra(j, p, s): return

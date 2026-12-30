@@ -132,7 +132,7 @@ for k, v in mons.items():
     pede(set(v['teme'] + v['aguenta']) <= set(golpes) | paginas, 'fraquezas: "%s" fala de golpe ou página que não existe' % k); pede(not set(v['teme']) & set(v['aguenta']), 'fraquezas: "%s" teme e aguenta a mesma coisa' % k); pede(len(v['teme']) >= 2 and v['aguenta'], 'fraquezas: "%s" precisa temer dois golpes e aguentar um' % k)
 certos = [v for v in mons.values() if 'como' not in v]
 for r in ['corte', 'ponta'] + sorted(paginas): pede(any(r in v['teme'] for v in certos) and any(r in v['aguenta'] for v in certos), 'fraquezas: "%s" precisa vencer um monstro e sofrer com outro' % r)
-pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"', s)}
+pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"|ajuste\.ensina\.(?!has\b)(\w+)', s) for x in x if x} | {'bau', 'lacre_bau', 'lacre_portao', 'lacre_porta'}      # as últimas nascem de f.que
 for k in sorted(pedidos | set(d['ensina'])):
     t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)
     if t is None: continue
@@ -184,5 +184,17 @@ for p in glob.glob('data/brindes/*.json'):
         if 'voz' in q and (q['voz'][0] not in elenco or len(q['voz'][1]) > 90): ruins.append('%s: voz de "%s" comprida ou de alguém que não existe' % (p, k))
 for a in avisos: print('aviso  ', a)
 for a in ruins: print('DEFEITO', a)
+# ---- fechaduras (data/fases), prêmios dos baús e níveis das páginas
+PAGINAS = {'onca', 'golem', 'mancha_viva', 'olho', 'espada', 'defensor'}; fa = json.load(open('data/fases/mundo1.json')); fe = fa.get('fechaduras', []); ids = [f['id'] for f in fe]; lug = json.load(open('data/missoes/mundo1.json'))['lugares']
+pede(len(ids) == len(set(ids)), 'fechadura com id repetido'); pede(sobe([l[0] for l in lug]), 'lugares fora de ordem')
+for f in fe:
+    o = 'fechadura %s: ' % f['id']; pede(f['abre'] in PAGINAS | {'pincel', 'lanca'}, o + 'página que não existe: ' + f['abre']); pede(f.get('que', 'bau') in d['fechaduras']['nomes'], o + 'tipo desconhecido'); pede(1 <= f.get('nivel', 1) <= 3, o + 'nível'); pede(fa['limites'][0] < f['x'] < fa['limites'][1] and f['x'] >= lug[0][0], o + 'fora do mundo ou sem nome de lugar')
+    pr = f.get('premios', []); pede(f.get('que', 'bau') != 'bau' or len(pr) == 3 and len(set(pr)) == 3, o + 'todo baú tem três prêmios diferentes')
+    for q in pr: pede(q in d['baus'], o + 'prêmio desconhecido: ' + q); pede(os.path.exists('assets/parchment/%s.png' % q), o + 'sem desenho: ' + q)
+for k, q in d['baus'].items():
+    pede(all(q.get(c) for c in ('nome', 'linha', 'aviso')), 'baú %s: falta texto' % k)
+    for c in ('tinta', 'vida'): pede(c not in q or '+%d' % q[c] in q['aviso'] and '+%d' % q[c] in q['linha'], 'baú %s: o texto não diz o número certo' % k)
+pede(len(d['niveis']['nomes']) == 4 and len(d['niveis']['ganha']) == 4, 'níveis: três nomes e três textos')
+if os.path.exists('data/niveis.json'): pede(json.load(open('data/niveis.json'))['nomes'] == d['niveis']['nomes'][1:], 'níveis: nomes diferentes em niveis.json e diversao.json')
 print('dados conferidos: %d defeito(s), %d aviso(s)' % (len(ruins), len(avisos)))
 sys.exit(1 if ruins else 0)

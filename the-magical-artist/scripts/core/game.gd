@@ -10,6 +10,8 @@ const NOVO := {
 	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false, "ensinos": [],
 	"tracos": [], "sorte": 0,                                                                 # os traços guardados e a semente das ofertas
 	"gotas": [], "quebrados": [], "quebras": 0, "douradas": 0, "lacunas": [],                # o que já apanhou, quebrou e pintou pelo caminho
+	"fechaduras": [], "vistas": [], "niveis": {}, "penas": 0, "encontros": [],                # o que abriu, o que viu fechado, o nível de cada página, penas guardadas e os monstros que já encontrou
+	"livre": false,                                                                           # terminou a Parte 1 e está andando pelo que ficou para trás
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair
 }
 const OPCOES := "user://opcoes.json"
@@ -100,7 +102,23 @@ func novo_jogo() -> void: dados = NOVO.duplicate(true)
 func larga() -> void:
 	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; folga = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
-func tem(pagina: String) -> bool: return pagina in dados.paginas
+## Tem a página. A lança não é página, é a arma dele: vale desde que nasceu.
+func tem(pagina: String) -> bool: return pagina in dados.paginas or pagina == "lanca" and dados.arma != ""
+
+## O nível de uma página: 1 Esboço, 2 Tinta Viva, 3 Obra-prima.
+func grau(pagina: String) -> int: return clampi(int(dados.niveis.get(pagina, 1)), 1, 3)
+func nome_do_grau(n: int) -> String: return ajuste.niveis.nomes[clampi(n, 1, 3)]
+func podem_subir() -> Array: return (dados.paginas as Array).filter(func(p: String) -> bool: return SummonManager.ficha(p) != null and pode_subir(p))
+func pode_subir(p: String) -> bool: return tem(p) and grau(p) < 3 and int(dados.penas) >= penas_para(grau(p) + 1)
+
+## Quantas penas custa chegar a um nível (data/niveis.json, "penas").
+var _penas: Array = []
+func penas_para(n: int) -> int:
+	if _penas.is_empty(): var a := "res://data/niveis.json"; _penas = JSON.parse_string(FileAccess.get_file_as_string(a)).penas if FileAccess.file_exists(a) else [0, 1, 2]
+	return int(_penas[clampi(n, 1, 3) - 1])
+
+## Já esteve na frente deste monstro ou já tem a página: o nome dele pode aparecer.
+func conhece(pagina: String) -> bool: return tem(pagina) or pagina in dados.encontros or int(dados.imagens.get(pagina, 0)) > 0
 
 ## A Tinta explica uma novidade na primeira vez em que ela acontece, sem parar o jogo.
 func ensina(o_que: String) -> void:

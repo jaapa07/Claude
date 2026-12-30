@@ -125,10 +125,12 @@ func _draw() -> void:
 		if a == "especial":
 			cor = Color("c98a1c"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
 		elif a == "usar":
-			cor = Color("1e6fd0"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
+			cor = Color("1e6fd0") if Game.hud.oferta_de == "" else UiKit.PAPEL; alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
 		elif a == "atacar": cor = Color("16308c"); alfa = 0.78
 		elif a in ["pausa", "livro"]: alfa = 0.72
 		var enche: float = Game.jogador.retoque.fracao() if a == "livro" and Game.jogador else 0.0
 		if enche > 0.0: draw_arc(c, rr + 15, 0, TAU, 48, Color(UiKit.TINTA, 0.55), 15.0, true); draw_arc(c, rr + 15, -PI / 2, -PI / 2 + TAU * enche, 48, Color("8fe6ff"), 10.0, true)
 		if a == destaque: draw_arc(c, rr + 10 + 7 * sin(_t * 6.0), 0, TAU, 48, Color("ffe08a"), 7.0, true)
-		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68); draw_texture_rect(UiKit.icone(Hud.icone_de(a) if a == "atacar" else b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))
+		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68)
+		if a == "usar" and Game.hud.oferta_de != "": var t: Texture2D = load("res://assets/parchment/%s.png" % Game.hud.oferta_de); var k := rr * 1.52 / maxf(t.get_width(), t.get_height()); draw_texture_rect(t, Rect2(c - t.get_size() * k / 2.0, t.get_size() * k), false); continue
+		draw_texture_rect(UiKit.icone(Hud.icone_de(a) if a == "atacar" else b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))

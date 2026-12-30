@@ -155,7 +155,18 @@ def icones():
         linha(d, arco(176, 322, 250, -92, 14, 80), 96, .04); linha(d, arco(150, 344, 158, -84, 6, 60), 34, .06); d.ellipse([430, 418, 466, 454], fill=255); d.ellipse([392, 466, 414, 488], fill=255)
     def devolve(d, im):                                                                          # o tiro bate no círculo de tinta e volta
         linha(d, arco(60, 256, 236, -58, 58, 60), 52, .15); linha(d, [(330, 372), (452, 446)], 26, .1); d.ellipse([356, 214, 436, 294], fill=255); linha(d, [(330, 196), (462, 92)], 34, .4); d.polygon([(486, 70), (474, 176), (392, 84)], fill=255)
-    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel, lanca=lanca, corte=corte, devolve=devolve).items()): icone(n, f, 7 + i * 5, .9)
+    def pena(d, im):                                                                             # a pena que termina um desenho
+        e = np.array([(96, 446), (150, 372), (236, 262), (330, 164), (430, 74)], float); s = np.linspace(0, 1, 60); x = np.interp(s, np.linspace(0, 1, 5), e[:, 0]); y = np.interp(s, np.linspace(0, 1, 5), e[:, 1]); dx, dy = np.gradient(x), np.gradient(y); n = np.hypot(dx, dy); w = 96 * np.clip((s - .20) / .80, 0, 1) ** .45 * np.clip((1.03 - s) / .42, 0, 1) ** .55
+        d.polygon([(x[i] - dy[i] / n[i] * w[i], y[i] + dx[i] / n[i] * w[i]) for i in range(60)] + [(x[i] + dy[i] / n[i] * w[i] * .72, y[i] - dx[i] / n[i] * w[i] * .72) for i in range(59, -1, -1)], fill=255); linha(d, [(x[i], y[i]) for i in range(8, 54)], 13, .3, 0)
+        for i, l in ((24, 1), (36, 1), (30, -1), (44, -1)): v = np.array([dy[i], -dx[i]]) / n[i] * -l; u = np.array([dx[i], dy[i]]) / n[i]; p = np.array([x[i], y[i]]); linha(d, [tuple(p + v * 16), tuple(p + v * 128 + u * 74)], 12, .3, 0)
+        linha(d, [(x[i], y[i]) for i in range(0, 20)], 24, .5)
+    def bau(d, im):
+        t = [tuple(p) for p in arco(256, 214, 196, 180, 360, 50, 128)]; d.polygon([(60, 226)] + t + [(452, 226)], fill=255); d.rectangle([60, 246, 452, 430], fill=255); d.rectangle([212, 196, 300, 318], fill=0); d.polygon([(256, 206), (290, 262), (256, 308), (222, 262)], fill=255); [linha(d, [(x_, 252), (x_, 424)], 16, .8, 0) for x_ in (128, 384)]; [linha(d, [(x_, 218), (x_, 130)], 16, .8, 0) for x_ in (128, 384)]
+    def portao(d, im):                                                                           # a laje de pedra entre dois pilares
+        d.rectangle([52, 96, 124, 440], fill=255); d.rectangle([388, 96, 460, 440], fill=255); d.polygon([(30, 100), (52, 56), (460, 56), (482, 100)], fill=255); d.rectangle([146, 124, 366, 440], fill=255); linha(d, [(146, 232), (366, 232)], 14, .9, 0); linha(d, [(146, 338), (366, 338)], 14, .9, 0); linha(d, [(256, 130), (256, 226)], 12, .9, 0); linha(d, [(214, 238), (214, 332)], 12, .9, 0)
+    def porta(d, im):                                                                            # a trava passada do lado de dentro
+        d.rectangle([116, 60, 396, 446], fill=255); [linha(d, [(x_, 72), (x_, 436)], 12, .9, 0) for x_ in (186, 256, 326)]; d.rectangle([82, 226, 430, 286], fill=0); d.rectangle([90, 236, 422, 276], fill=255); d.ellipse([352, 318, 380, 346], fill=0)
+    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel, lanca=lanca, corte=corte, devolve=devolve, pena=pena, bau=bau, portao=portao, porta=porta).items()): icone(n, f, 7 + i * 5, .9)
     respingo('icones/mancha.png', 112, 41, 15)
 
 # ---------------------------------------------------------------- símbolos dos traços (data/tracos.json): um desenho por traço, com a mesma mão dos ícones
@@ -199,5 +210,25 @@ def pincel_grande(tam=320, k=4):
     forma(cerda, (34, 62, 196, 255)); forma([(.02, .004), (.12, .022), (.24, .030), (.34, .016)], (22, 32, 118, 255), 0, .018); forma([(.10, .004), (.18, .010), (.27, .010), (.33, .003)], (130, 214, 255, 255), 0, -.026)
     im = im.resize((tam, tam), Image.LANCZOS); im.save(os.path.join(SAIDA, 'icones', 'pincel_grande.png')); print('pincel_grande', im.size)
 
+def pena_grande(tam=360, k=4):
+    """A pena que segue o dedo na tela dos níveis: a ponta fica no canto de baixo à esquerda. Branca e dourada, com a beira de tinta."""
+    q = tam * k; im = Image.new('RGBA', (q, q), (0, 0, 0, 0)); d = ImageDraw.Draw(im); g = np.random.default_rng(12); s = np.linspace(0, 1, 240)
+    x = np.interp(s, [0, .25, .55, .8, 1], [.045, .20, .44, .68, .93]); y = np.interp(s, [0, .25, .55, .8, 1], [.965, .70, .42, .21, .06]); x, y = nd.gaussian_filter1d(x, 22, mode='nearest'), nd.gaussian_filter1d(y, 22, mode='nearest'); x[0], y[0] = .045, .965; dx, dy = np.gradient(x), np.gradient(y); n = np.hypot(dx, dy); tx, ty = dx / n, dy / n
+    w = .155 * np.clip((s - .24) / .76, 0, 1) ** .42 * np.clip((1.02 - s) / .45, 0, 1) ** .55
+    def barba(lado, cor, larg, fora=0.0, claro=None):                                             # a lâmina da pena, com os dentes e as falhas de uma pena de verdade
+        pts = []; dente = nd.gaussian_filter1d(g.normal(0, 1, 240), 2.0) * .010
+        for i in range(56, 240): f = larg * w[i] + dente[i] * lado * (0 if fora else 1) + fora; pts.append(((x[i] - ty[i] * f * lado + tx[i] * f * .55) * q, (y[i] + tx[i] * f * lado + ty[i] * f * .55) * q))
+        d.polygon([(x[i] * q, y[i] * q) for i in range(56, 240)] + pts[::-1], fill=cor)
+        if claro:
+            for i in range(66, 226, 5): f = larg * w[i]; a = np.array([x[i], y[i]]); v = np.array([-ty[i] * lado + tx[i] * .55, tx[i] * lado + ty[i] * .55]); d.line([tuple((a + v * f * .10) * q), tuple((a + v * f * g.uniform(.72, .95)) * q)], fill=claro, width=int(.0042 * q))
+    tinta, ouro = (18, 20, 52, 255), (232, 170, 58, 255)
+    for lado, larg in ((1, 1.0), (-1, .74)): barba(lado, tinta, larg, .016)
+    def cano(i0, i1, a, b, cor): t = np.linspace(a, b, i1 - i0); d.polygon([((x[i] - ty[i] * r) * q, (y[i] + tx[i] * r) * q) for i, r in zip(range(i0, i1), t)] + [((x[i] + ty[i] * r) * q, (y[i] - tx[i] * r) * q) for i, r in reversed(list(zip(range(i0, i1), t)))], fill=cor)
+    cano(0, 42, .006, .034, tinta); cano(40, 78, .034, .024, tinta)
+    barba(1, (250, 243, 226, 255), 1.0, 0, (214, 196, 160, 255)); barba(-1, (255, 226, 150, 255), .74, 0, (226, 170, 74, 255))
+    for i, lado in ((120, 1), (168, 1), (140, -1), (196, -1)): a = np.array([x[i], y[i]]); v = np.array([-ty[i] * lado + tx[i] * .55, tx[i] * lado + ty[i] * .55]); d.polygon([tuple((a + v * .02) * q), tuple((a + v * .30 + np.array([tx[i], ty[i]]) * .012) * q), tuple((a + v * .30 - np.array([tx[i], ty[i]]) * .012) * q)], fill=(0, 0, 0, 0))
+    d.line([(a * q, b * q) for a, b in zip(x[26:], y[26:])], fill=ouro, width=int(.018 * q), joint='curve'); d.line([(a * q, b * q) for a, b in zip(x[60:200], y[60:200])], fill=(255, 240, 190, 255), width=int(.006 * q), joint='curve')
+    cano(38, 62, .017, .012, ouro); cano(3, 40, .001, .022, (34, 78, 214, 255)); cano(12, 34, .001, .008, (140, 216, 255, 255)); im = im.resize((tam, tam), Image.LANCZOS); im.save(os.path.join(SAIDA, 'icones', 'pena_grande.png')); print('pena_grande', im.size)
+
 if __name__ == '__main__':
-    barras(); risco(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); carimbo(); transicao(); icones(); tracos(); pincel_grande()
+    barras(); risco(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); carimbo(); transicao(); icones(); tracos(); pincel_grande(); pena_grande()

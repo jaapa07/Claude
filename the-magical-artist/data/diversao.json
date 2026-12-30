@@ -28,7 +28,31 @@
 	"pincelada": {"dano": 6.0, "alcance": 1.35, "dur": 0.30, "rastro": 0.30},
 	"gotas": {"tinta": 2.0, "tinta_solta": 3.0, "tinta_grupo": 6.0, "seguida": 1.5, "dourada": 5.0, "escala": [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]},
 	"potes": {"chance": 0.05, "garantido": 12, "capim": 0.10},
+	"baus": {
+		"gota": {"nome": "Gota", "linha": "+10 de tinta", "tinta": 10, "aviso": "Tinta máxima +10"},
+		"coracao": {"nome": "Coração", "linha": "+10 de vida", "vida": 10, "aviso": "Vida máxima +10"},
+		"pena": {"nome": "Pena", "linha": "evolui uma página", "penas": 1, "aviso": "Uma pena"},
+		"gotas": {"nome": "Punhado", "linha": "gotas de cor", "gotas": 14, "aviso": "Um punhado de gotas"},
+		"especial": {"nome": "Sol", "linha": "enche a luz", "brilho": 100, "aviso": "O Portal das Luzes está pronto"}
+	},
+	"niveis": {
+		"nomes": ["", "Esboço", "Tinta Viva", "Obra-prima"],
+		"ganha": ["", "", "Veios de luz: fica mais tempo em cena e aprende um segundo golpe.", "Traços de ouro: cresce e abre as fechaduras grandes."]
+	},
+	"fechaduras": {
+		"nomes": {"bau": "Baú", "portao": "Portão", "porta": "Porta"},
+		"abre": "Abrir", "falta": "Falta: %s", "desconhecida": "???",
+		"lembra": "%s: agora você tem com o que abrir. Está no livro.",
+		"lembra_mais": "%s e mais %d: agora você tem com o que abrir. Está no livro."
+	},
 	"ensina": {
+		"bau": "Baú de tinta está sempre vazio. Termine o traço, e o que você pintar lá dentro é seu.",
+		"lacre_bau": "Este lacre tem dono. Quando o desenho dele for seu, ele abre. Anotei no livro.",
+		"lacre_portao": "Fechado com tinta, abre com tinta. Falta conhecer o desenho. Anotei no livro.",
+		"lacre_porta": "Trancada por dentro. Alguém teria de passar por baixo. Anotei no livro.",
+		"pena": "Cada pena termina um desenho. Qual você quer ver respirar?",
+		"pena_guardada": "Guarde essa pena. Ela espera o seu primeiro desenho.",
+		"pena_falta": "Uma Obra-prima pede duas penas. Guarde esta até a próxima.",
 		"combo": "Misture os golpes. Enquanto o traço estiver vivo, eu rendo mais.",
 		"esquiva": "Por um fio! Saia bem na hora do golpe e o meu pote enche.",
 		"retoque": "Segure o livro. A tinta que luta também fecha ferida.",

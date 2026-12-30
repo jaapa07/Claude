@@ -23,6 +23,7 @@ var pular := SkipButton.new()
 var veu := InkWipe.new()                       # cortina de quem pula uma cena
 var quase := AlmostCard.new()                  # o quanto faltava, quando ele cai
 var escolha := TraitOffer.new()                # os três papiros
+var folha := PagePainting.new()                # a pena termina um desenho
 var pressa := false
 var _obj := Control.new()
 var _obj_tx: Label
@@ -39,7 +40,12 @@ var _dica_tw: Tween
 var _faixas: Array[ColorRect] = []
 var _rito := Control.new()
 var oferta := ""                               # o que o botão "usar" faz agora
+var oferta_de := ""                            # a página que faz isso (vazio = o pincel)
+var _falta := Control.new()                    # a fechadura que ele ainda não sabe abrir
+var _falta_tx := ""
+var _falta_a := 0.0
 var _rito_n := Vector2i.ZERO
+var _escolhendo := false                       # três contornos no ar: o jogador diz qual vai pintar
 var _rito_guia := false                        # o traço é conduzido com a mão (senão, um toque por pincelada)
 var _rito_a := 1.0
 var _seta: TextureRect
@@ -58,17 +64,17 @@ func _ready() -> void:
 	_obj_f = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.74)); _obj.add_child(_obj_f); _obj_tx = UiKit.rotulo("", 25, UiKit.PAPEL, "interface"); _obj.add_child(_obj_tx); _obj.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_obj); _obj.visible = false
 	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta)
 	for i in 2: var f := ColorRect.new(); f.color = UiKit.TINTA; f.mouse_filter = Control.MOUSE_FILTER_IGNORE; f.size.y = 0.0; area.add_child(f); _faixas.append(f)
-	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
-	for c: Control in [voz, fala_, livro, conquista, escolha, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
+	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); jogo.add_child(_falta); _falta.mouse_filter = Control.MOUSE_FILTER_IGNORE; _falta.modulate.a = 0.0; area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
+	for c: Control in [voz, fala_, livro, folha, conquista, escolha, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
 	pular.pediu.connect(pula_cena)
 	toque.cartas = cartas; toque.apertou_livro.connect(func() -> void: Game.jogador.retoque.aperta()); toque.soltou_livro.connect(_solta_livro); toque.pediu_pausa.connect(pede_pausa); Game.aviso.connect(aviso); Game.mudou.connect(_cartas); get_viewport().size_changed.connect(_arruma); process_mode = Node.PROCESS_MODE_ALWAYS
-	for c: Node in [jogo, voz, fala_, toque, livro, conquista, escolha, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
+	for c: Node in [jogo, voz, fala_, toque, livro, folha, conquista, escolha, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_arruma.call_deferred()
 
 # ---------------------------------------------------------------- medidas
 func _arruma() -> void:
 	var s := area.size; if s.x < 10.0: return
-	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, conquista, escolha, historia, pausa, menu, fim, pular]: c.set("margem", m)
+	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, folha, conquista, escolha, historia, pausa, menu, fim, pular]: c.set("margem", m)
 	heroi.position = Vector2(m.x, m.y); traco.position = Vector2(m.x + 14, m.y + 172); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
 	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
 	voz.position.y = m.y; _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
@@ -82,7 +88,7 @@ func _cartas() -> void:
 # ---------------------------------------------------------------- quadro a quadro
 func _process(dt: float) -> void:
 	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05); _t += dt; var joga := em_jogo and not Game.cena and not Game.menu
-	pular.mostra(em_jogo and not pressa and not Game.auto and Game.missoes != null and Game.missoes.em_cena() and not pincel.coberta and not conquista.visible and not escolha.visible)
+	pular.mostra(em_jogo and not pressa and not Game.auto and Game.missoes != null and Game.missoes.em_cena() and not pincel.coberta and not conquista.visible and not escolha.visible and not livro.aberto and not folha.visible and not _escolhendo)
 	jogo.modulate.a = move_toward(jogo.modulate.a, 1.0 if joga else 0.0, dt * 5.0); jogo.visible = jogo.modulate.a > 0.0; toque.visible = Game.toque and em_jogo
 	var alto := area.size.y * 0.062 if em_jogo and Game.cena and not historia.visible else 0.0
 	for i in 2: _faixas[i].size.y = move_toward(_faixas[i].size.y, alto, dt * 170.0)
@@ -94,7 +100,8 @@ func _process(dt: float) -> void:
 	var j := Game.jogador; _parado = _parado + dt if joga and j and j.velocity.length() < 0.4 and Game.missoes and Game.missoes.alvo_x != INF and Game.combate.vivos() == 0 else 0.0
 	_seta.modulate.a = move_toward(_seta.modulate.a, (0.55 + 0.45 * sin(_t * 5.0)) if _parado > 4.0 else 0.0, dt * 3.0); if j and Game.missoes and Game.missoes.alvo_x != INF: _seta.flip_h = Game.missoes.alvo_x < j.global_position.x
 	if _dica_acao != "": _confere_dica()
-	if _rito_n.y > 0: _rito.queue_redraw()
+	_falta_a = move_toward(_falta_a, 1.0 if _falta_tx != "" else 0.0, dt * 5.0); _falta.modulate.a = _falta_a; _falta.position.y = lerpf(18.0, 0.0, _falta_a) - (88.0 if _dica.modulate.a > 0.1 else 0.0)
+	if _rito_n.y > 0 or _escolhendo: _rito.queue_redraw()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if fala_.aberta():
@@ -107,7 +114,7 @@ func _unhandled_input(e: InputEvent) -> void:
 ## Toque curto abre o livro; segurar é o retoque, e aí soltar não abre nada.
 func _solta_livro(foi_o_dedo: bool) -> void: if Game.jogador and Game.jogador.retoque.solta() and foi_o_dedo and em_jogo and not Game.cena and not get_tree().paused: livro.abre()
 
-func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not escolha.visible and not pincel.coberta: toque.solta(); pausa.abre()
+func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not escolha.visible and not folha.visible and not pincel.coberta: toque.solta(); pausa.abre()
 
 # ---------------------------------------------------------------- objetivo, avisos e dicas
 func objetivo(s: String) -> void:
@@ -119,16 +126,18 @@ func _objetivo_lugar() -> void: var w := UiKit.fonte("interface").get_string_siz
 
 func aviso(s: String) -> void:
 	if s.begins_with("traco:") or s.begins_with("toque:"): _rito_guia = s.begins_with("traco:"); var p := s.substr(6).split("/"); _rito_n = Vector2i(int(p[0]), int(p[1])) if p.size() == 2 else Vector2i.ZERO; _rito.queue_redraw(); return
+	if s.begins_with("premio:"): _escolhe_premio(s != "premio:"); return
 	if s == "especial": dica("especial", "O Portal das Luzes está pronto"); return
 	if s == "": return
 	_aviso.text = Cast.texto(s); _aviso.size = Vector2(area.size.x, 40); _aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _aviso.position = Vector2(0, area.size.y - m.w - 150); if _aviso_tw: _aviso_tw.kill()
 	_aviso_tw = create_tween(); _aviso_tw.tween_property(_aviso, "modulate:a", 1.0, 0.12); _aviso_tw.tween_interval(1.5); _aviso_tw.tween_property(_aviso, "modulate:a", 0.0, 0.5)
 
 ## Ensina um comando: ícone, tecla e uma frase. Some quando o jogador faz.
-func dica(acao: String, texto: String) -> void:
+func dica(acao: String, texto: String, pagina := "") -> void:
 	for c in _dica.get_children(): _dica.remove_child(c); c.queue_free()
 	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; var y := area.size.y - m.w - (92 if not _chefe.visible else 176)
-	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); _dica.add_child(UiKit.figura(UiKit.icone(icone_de(acao)), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
+	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); if pagina != "": _dica.add_child(desenho(pagina, Rect2(x + 18, y + 8, 62, 60)))
+	else: _dica.add_child(UiKit.figura(UiKit.icone(icone_de(acao)), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
 	if k != "": _dica.add_child(UiKit.figura(UiKit.tx("placa_b.png"), Rect2(x + 78, y + 17, w1 + 4, 42), UiKit.TINTA)); var a := UiKit.rotulo(k, 24, UiKit.PAPEL); a.position = Vector2(x + 96, y + 21); _dica.add_child(a)
 	var b := UiKit.rotulo(texto, 27, UiKit.TINTA); b.position = Vector2(x + 90 + w1, y + 19); _dica.add_child(b); _dica_acao = acao; toque.destaque = {"segurar": "atacar", "retocar": "livro"}.get(acao, acao); if _dica_tw: _dica_tw.kill()
 	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25); _dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
@@ -140,10 +149,21 @@ static func icone_de(acao: String) -> String:
 	return ICONES.get(acao, "gota")
 
 ## Um convite que só vale aqui, perto de uma coisa do mundo. Texto vazio tira.
-func oferece(texto: String) -> void:
-	if texto == oferta: return
-	oferta = texto; if texto != "": dica("usar", texto)
+func oferece(texto: String, pagina := "") -> void:
+	if texto == oferta and pagina == oferta_de: return
+	oferta = texto; oferta_de = pagina; if texto != "": dica("usar", texto, pagina)
 	elif _dica_acao == "usar": tira_dica()
+
+## Fechado, e ainda sem o desenho que abre: mostra a sombra dele, apagada. Texto vazio tira.
+func falta(texto: String, pagina := "") -> void:
+	if texto == _falta_tx: return
+	_falta_tx = texto; if texto == "": return
+	for c in _falta.get_children(): _falta.remove_child(c); c.queue_free()
+	var w := UiKit.fonte("interface").get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 136.0; var x := (area.size.x - w) / 2.0; var y := area.size.y - m.w - 92.0; _falta.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76), Color(0.74, 0.72, 0.76, 0.92))); _falta.add_child(desenho(pagina, Rect2(x + 20, y + 8, 62, 60), Color(UiKit.TINTA, 0.62) if not Game.conhece(pagina) else Color(0.6, 0.6, 0.7, 0.85))); var l := UiKit.rotulo(texto, 27, Color(UiKit.TINTA, 0.78)); l.position = Vector2(x + 96, y + 19); _falta.add_child(l)
+
+## O desenho de uma página dentro de um retângulo. `cor` escura deixa só a silhueta.
+static func desenho(pagina: String, r: Rect2, cor := Color.WHITE) -> Control:
+	var t: Texture2D = load("res://assets/parchment/%s.png" % pagina) if ResourceLoader.exists("res://assets/parchment/%s.png" % pagina) else UiKit.icone("pincel"); var k := minf(r.size.x / t.get_width(), r.size.y / t.get_height()); var s := t.get_size() * k; return UiKit.figura(t, Rect2(r.get_center() - s / 2.0, s), cor)
 
 func tira_dica() -> void:
 	if _dica_acao == "": return
@@ -163,10 +183,22 @@ func _confere_dica() -> void:
 	_dica_acao = "" ; toque.destaque = ""; if _dica_tw: _dica_tw.kill()
 	_dica_tw = create_tween(); _dica_tw.tween_interval(0.6); _dica_tw.tween_property(_dica, "modulate:a", 0.0, 0.3)
 
+## Quem pulou a cena também escolhe: a pressa acaba aqui.
+func _escolhe_premio(sim: bool) -> void:
+	_escolhendo = sim; _rito.queue_redraw(); if sim and pressa: acaba_pressa(); Game.missoes.rito.sozinho = false
+
 func _pinta_rito() -> void:
+	if _escolhendo: _rito.modulate.a = 1.0; _placa_do_rito(_pede_escolha(), 84.0); return
 	if _rito_n.y <= 0: return
-	var s := area.size; var c := Vector2(s.x / 2, s.y - m.w - 58); var t := _pede_traco(); var g: Node = Game.missoes.rito.get("_gesto") if Game.missoes else null; _rito_a = lerpf(_rito_a, 0.30 if g and g.get("tocando") else 1.0, 0.12); _rito.modulate.a = _rito_a; var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x; _rito.draw_texture_rect(UiKit.tx("placa.png"), Rect2(c.x - maxf(w / 2 + 90, 270), c.y - 62, maxf(w + 190, 560), 112), false, Color(UiKit.TINTA, 0.80)); _rito.draw_string(f, Vector2(c.x - w / 2, c.y - 12), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(UiKit.PAPEL, 0.75 + 0.25 * sin(_t * 5.0)))
+	var g: Node = Game.missoes.rito.get("_gesto") if Game.missoes else null; _rito_a = lerpf(_rito_a, 0.30 if g and g.get("tocando") else 1.0, 0.12); _rito.modulate.a = _rito_a; var c := _placa_do_rito(_pede_traco(), 112.0)
 	for i in _rito_n.y: var p := Vector2(c.x + (i - (_rito_n.y - 1) / 2.0) * 44 - 15, c.y + 2); var ja := i < _rito_n.x - 1; _rito.draw_texture_rect(UiKit.icone("gota"), Rect2(p, Vector2(30, 30)).grow(3.0 + 3.0 * sin(_t * 6.0) if i == _rito_n.x - 1 else 0.0), false, Color("58b6ff") if ja else (UiKit.PAPEL if i == _rito_n.x - 1 else Color(UiKit.PAPEL, 0.35)))
+
+## A placa do pé da tela com o que ele precisa fazer. Devolve o meio dela.
+func _placa_do_rito(t: String, alto: float) -> Vector2:
+	var c := Vector2(area.size.x / 2, area.size.y - m.w - 58); var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x; var y := c.y - 62 + (112.0 - alto) * 0.7; _rito.draw_texture_rect(UiKit.tx("placa.png"), Rect2(c.x - maxf(w / 2 + 90, 270), y, maxf(w + 190, 560), alto), false, Color(UiKit.TINTA, 0.80))
+	_rito.draw_string(f, Vector2(c.x - w / 2, y + 50.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(UiKit.PAPEL, 0.75 + 0.25 * sin(_t * 5.0))); return c
+
+func _pede_escolha() -> String: return "Toque em um desenho e pinte" if Game.toque else "Escolha um desenho e pinte"
 
 func _pede_traco() -> String:
 	if not _rito_guia: return "Toque para pincelar" if Game.toque else "Clique para pincelar"

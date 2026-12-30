@@ -13,6 +13,12 @@ var quanto := 0.0                               # 0 a 1
 var tinta: ImageTexture
 var cores: Array = []                           # os pingos levam as cores da pintura
 var margem := Vector4(20, 14, 20, 14)
+var area := Rect2()                             # o pedaço da tela que é o papel (vazio = a tela inteira)
+var basta := BASTA
+var raio := 0.185                               # do pincel, em alturas do papel
+var ferramenta := "pincel_grande"               # o que segue o dedo
+var pede := "pinte"
+var som := "completo"
 var _m := PackedByteArray()
 var _img: Image
 var _n := 0
@@ -36,16 +42,18 @@ func _init() -> void:
 	UiKit.cheio(self); mouse_filter = Control.MOUSE_FILTER_IGNORE; _m.resize(W * H); _img = Image.create_from_data(W, H, false, Image.FORMAT_L8, _m); tinta = ImageTexture.create_from_image(_img)
 
 ## Folha nova. `mostra`: a primeira vez, o pincel dá uma pincelada sozinho para ensinar.
-func comeca(tintas: Array, mostra := false) -> void:
-	_m.fill(0); _n = 0; quanto = 0.0; _mudou = true; cores = tintas.map(func(c: String) -> Color: return Color(c)); ativo = true; visible = true; _toques = 0; _s = 0.0; _parado = 0.0; _nota = 0; _v = Vector2.ZERO; _so = 0.55 if mostra else 0.0; _p = guia(0.0); _ensina = 0.0; _tira_dica()
+func comeca(tintas: Array, mostra := false, sozinho := false) -> void:
+	_m.fill(0); _n = 0; quanto = 0.0; _mudou = true; cores = tintas.map(func(c: String) -> Color: return Color(c)); ativo = true; visible = true; _toques = 0; _s = 0.0; _parado = 0.0; _nota = 0; _v = Vector2.ZERO; _so = 9.0 if sozinho else 0.55 if mostra else 0.0; _p = guia(0.0); _ensina = 0.0; _tira_dica()
 	if mostra: _poe_dica()
 
 func acaba() -> void: ativo = false; _tira_dica()
 
+func _papel() -> Rect2: return area if area.size.x > 1.0 else Rect2(Vector2.ZERO, size)
+
 ## O caminho de quem pinta tudo: três passadas, de lado a lado.
 func guia(s: float) -> Vector2:
 	s = clampf(s, 0.0, 1.0) * 3.0; var i := mini(int(s), 2); var u := s - i; var a: float = [0.27, 0.54, 0.76][i]; var b: float = [0.36, 0.60, 0.80][i]
-	return size * Vector2(lerpf(0.10, 0.90, u) if i % 2 == 0 else lerpf(0.90, 0.10, u), lerpf(a, b, u) + 0.05 * sin(u * 9.0))
+	var c := _papel(); var q := Vector2(lerpf(0.10, 0.90, u) if i % 2 == 0 else lerpf(0.90, 0.10, u), lerpf(a, b, u) + 0.05 * sin(u * 9.0)); return c.position + c.size * (q if c.size.x > c.size.y * 0.8 else Vector2(q.y, q.x))
 
 # ---------------------------------------------------------------- a mão
 func _input(e: InputEvent) -> void:
@@ -73,8 +81,8 @@ func _vai(q: Vector2) -> void: _px += q.distance_to(_p); _passa(_p, q); _v = _v.
 
 ## Risca de `a` até `b`: guarda no mapa e solta pingos.
 func _passa(a: Vector2, b: Vector2) -> void:
-	if size.y < 2.0: return
-	var r := size.y * 0.185; var e := Vector2(W, H) / size; var x0 := clampi(int((minf(a.x, b.x) - r) * e.x), 0, W - 1); var x1 := clampi(int((maxf(a.x, b.x) + r) * e.x) + 1, 0, W - 1); var y0 := clampi(int((minf(a.y, b.y) - r) * e.y), 0, H - 1); var y1 := clampi(int((maxf(a.y, b.y) + r) * e.y) + 1, 0, H - 1); var d := b - a; var l := maxf(d.length_squared(), 0.001)
+	var c := _papel(); if c.size.y < 2.0: return
+	a -= c.position; b -= c.position; var r := c.size.y * raio; var e := Vector2(W, H) / c.size; var x0 := clampi(int((minf(a.x, b.x) - r) * e.x), 0, W - 1); var x1 := clampi(int((maxf(a.x, b.x) + r) * e.x) + 1, 0, W - 1); var y0 := clampi(int((minf(a.y, b.y) - r) * e.y), 0, H - 1); var y1 := clampi(int((maxf(a.y, b.y) + r) * e.y) + 1, 0, H - 1); var d := b - a; var l := maxf(d.length_squared(), 0.001)
 	for y in range(y0, y1 + 1):
 		for x in range(x0, x1 + 1):
 			var q := Vector2((x + 0.5) / e.x, (y + 0.5) / e.y); var k := q.distance_to(a + d * clampf((q - a).dot(d) / l, 0.0, 1.0)) / r
@@ -84,8 +92,8 @@ func _passa(a: Vector2, b: Vector2) -> void:
 				if _m[i] < 128 and v >= 128: _n += 1
 				_m[i] = v
 	_mudou = true; quanto = float(_n) / (W * H); var passos := int(d.length() / 46.0) + int(randf() < d.length() / 46.0 - int(d.length() / 46.0))
-	for i in mini(passos, 4): _pinga(a.lerp(b, randf()), d.normalized())
-	while _nota < NOTAS.size() and quanto > BASTA * (_nota + 1) / float(NOTAS.size()): Sound.toca("nota", -9.0, 0.75 * pow(2.0, NOTAS[_nota] / 12.0)); _nota += 1       # a folha se enche e a nota sobe
+	for i in mini(passos, 4): _pinga(c.position + a.lerp(b, randf()), d.normalized())
+	while _nota < NOTAS.size() and quanto > basta * (_nota + 1) / float(NOTAS.size()): Sound.toca("nota", -9.0, 0.75 * pow(2.0, NOTAS[_nota] / 12.0)); _nota += 1       # a folha se enche e a nota sobe
 
 func _pinga(q: Vector2, d: Vector2) -> void:
 	if _pingos.size() > 46: return
@@ -93,7 +101,7 @@ func _pinga(q: Vector2, d: Vector2) -> void:
 
 # ---------------------------------------------------------------- ensinar e ajudar
 func _poe_dica() -> void:
-	_tira_dica(); var t := "Passe o dedo e pinte" if Game.toque else ("Segure o direcional e pinte" if Game.controle else "Segure o botão do mouse e pinte"); var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 150.0
+	_tira_dica(); var t := ("Passe o dedo e " if Game.toque else ("Segure o direcional e " if Game.controle else "Segure o botão do mouse e ")) + pede; var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 150.0
 	_dica = Control.new(); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_dica); var x := size.x / 2.0 - w / 2.0; var y := margem.y + 18.0; _dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 84))); _dica.add_child(UiKit.figura(UiKit.icone("mao" if Game.toque else "pincel"), Rect2(x + 28, y + 16, 52, 52), Color("2450b8"))); var l := UiKit.rotulo(t, 34, UiKit.TINTA, "titulo"); l.position = Vector2(x + 98, y + 18); _dica.add_child(l)
 	_dica.modulate.a = 0.0; create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(_dica, "modulate:a", 1.0, 0.25)
 
@@ -111,7 +119,7 @@ func _process(dt: float) -> void:
 			_so -= dt; _s = minf(_s + dt * 0.62, 1.0); var q := guia(_s); _passa(_p, q); _v = _v.lerp(q - _p, 0.4); _p = q
 		_som -= dt; if _v.length() > 5.0 and _som <= 0.0: _som = 0.24; Sound.toca("pena", -10.0 + minf(_v.length() * 0.06, 5.0), randf_range(0.85, 1.15))
 		_v = _v.lerp(Vector2.ZERO, minf(dt * 6.0, 1.0))
-		if quanto >= BASTA or _s >= 1.0: acaba(); Sound.toca("completo", -5.0); pronto.emit()
+		if quanto >= basta or _s >= 1.0: acaba(); Sound.toca(som, -5.0); pronto.emit()
 	if _mudou: _mudou = false; _img.set_data(W, H, false, Image.FORMAT_L8, _m); tinta.update(_img)
 	for i in range(_pingos.size() - 1, -1, -1):
 		var g := _pingos[i]; g.t += dt; g.v.y += 900.0 * dt; g.p += g.v * dt; if g.t > 0.7: _pingos.remove_at(i)
@@ -120,6 +128,6 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	for g in _pingos: draw_circle(g.p, float(g.r) * (1.0 - smoothstep(0.35, 0.7, float(g.t))), g.c)
 	if _alfa <= 0.0: return
-	var tam := size.y * 0.30; var gira := clampf(_v.x * 0.012, -0.5, 0.5); var tx := UiKit.icone("pincel_grande")          # a ponta do pincel fica em cima do dedo
+	var tam := size.y * 0.30; var gira := clampf(_v.x * 0.012, -0.5, 0.5); var tx := UiKit.icone(ferramenta)               # a ponta do pincel fica em cima do dedo
 	if tx == null: return
 	draw_set_transform(_p, gira, Vector2.ONE); draw_texture_rect(tx, Rect2(Vector2(-0.06, -0.97) * tam, Vector2.ONE * tam), false, Color(1, 1, 1, _alfa)); draw_set_transform(Vector2.ZERO)

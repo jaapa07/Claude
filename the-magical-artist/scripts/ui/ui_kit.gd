@@ -43,7 +43,7 @@ static func cheio(c: Control) -> Control: c.set_anchors_preset(Control.PRESET_FU
 static func folha(pagina: String) -> AtlasTexture:
 	var i := BookBody.indice(pagina); var a := AtlasTexture.new(); a.atlas = preload("res://assets/parchment/paginas.png"); a.region = Rect2((i % 4) * 256, (i / 4) * 352, 256, 352) if i >= 0 else Rect2(0, 0, 1, 1); return a
 
-static func titulo_da(pagina: String) -> String: var f := SummonManager.ficha(pagina); return f.titulo if f else pagina.capitalize()
+static func titulo_da(pagina: String) -> String: var f := SummonManager.ficha(pagina); return f.titulo if f else "Lança de Tinta" if pagina == "lanca" else pagina.capitalize()
 
 ## Margens que o recorte da câmera e os cantos do celular tomam: esquerda, topo, direita, base, em pontos da interface.
 static func margens(tela: Vector2) -> Vector4:

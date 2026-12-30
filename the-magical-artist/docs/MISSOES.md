@@ -127,6 +127,9 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--cai` | perde a primeira luta de propósito e confere se ela recomeça com vida cheia |
 | `--pula` | aperta "Pular" em toda cena |
 | `--dedos` | joga só com toques na tela e acusa toque que vire outro comando |
+| `--baus` | no fim escolhe "Continuar explorando", abre o que ficou para trás e sai pela porta do castelo |
+| `--livre` | começa já nessa parte, depois do fim |
+| `--premio=2` | o contorno que ele escolhe em todo baú (0, 1 ou 2); com `--dedos` ele varia sozinho |
 | `--ritmo` | joga no passo de uma pessoa (lê, pinta com a mão) e mede quanto tempo as mãos ficam paradas |
 | `--parado` | junto de `--ritmo`: ninguém encosta nas folhas da história (elas precisam se pintar sozinhas) |
 | `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |

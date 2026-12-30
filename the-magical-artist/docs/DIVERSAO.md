@@ -178,6 +178,26 @@ As lanternas do pátio usam `na_luta` e `prende`. Se ele cai, elas se apagam e v
 
 O pé da página do livro mostra quantas gotas, douradas e desenhos ele já juntou.
 
+## Fechaduras, baús e penas (`fechaduras`, `baus`, `niveis`)
+
+A lista das fechaduras está na fase (`data/fases/mundo1.json`, "fechaduras"); a cena é `scripts/world/ink_lock.gd`. De perto aparece "Abrir" com o desenho da página que abre. Sem a página aparece "Falta: ???" (ou o nome, se ele já encontrou o monstro), e a fechadura fica anotada na aba Lacres do livro. Quando a página chega, a Tinta lembra. Não há convite no meio de luta.
+
+Todo baú mostra três contornos; o jogador escolhe um e pinta. Quem pula a cena também escolhe.
+
+| Prêmio em `baus` | O que faz |
+| --- | --- |
+| `gota` | `tinta`: soma na tinta máxima e enche |
+| `coracao` | `vida`: soma na vida máxima e cura |
+| `pena` | `penas`: Tinta Viva custa 1, Obra-prima custa 2 (`data/niveis.json`) |
+| `gotas` | `gotas`: quantas gotas de cor saltam |
+| `especial` | enche o círculo da luz |
+
+`nome` e `linha` são o rótulo embaixo do contorno; `aviso` é a frase depois. O número nos textos precisa ser o mesmo dos dados.
+
+`niveis` tem o nome e a frase de cada nível; a força está em `data/niveis.json`. Com uma pena, o livro pergunta qual desenho ela termina, e o dedo completa os traços. A pena guardada fica no canto da página, fora das lutas.
+
+No fim da Parte 1, se ficou algo fechado, o menu oferece "Continuar explorando". Os textos dessa parte estão em `data/missoes/mundo1.json`, "depois"; os nomes dos lugares, em "lugares".
+
 ## Explicações (`ensina`)
 
 A Tinta fala cada uma destas frases uma vez por jogo salvo, na primeira vez em que a novidade acontece.
