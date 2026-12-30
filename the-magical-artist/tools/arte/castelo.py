@@ -221,9 +221,19 @@ def folha_final():
         [B(p, 'ouro', (2.18 + 1.12 * np.cos(q), 2.0 + 1.12 * np.sin(q), f * .10), (.34, .07, .03), rot(0, 0, np.degrees(q)), traco=.5) for q in np.linspace(np.pi / 2 + .2, 3 * np.pi / 2 - .2, 7)]
     return p
 
+def cs_mil():
+    """A parede dos rostos guardados (capítulo 9): uma máscara lisa para cada pessoa, e uma lanterna de chão embaixo de cada grupo. 12 m."""
+    p = Festa(); a, b = -6, 6; g = R_(31); tatame(p, a, b); casca(p, a, b); caiada(p, a, b, 0, H, 'laca'); postes(p, (-5.9, 0, 5.9)); faixa(p, a, b, .1); faixa(p, a, b, 1.05, e=.10)
+    for i in range(12):
+        for j in range(4):
+            x = -5.45 + .97 * i + .3 * (j % 2); abs(x) > .34 and abs(x) < 5.6 and p.mascara(LISA if g.random() < .8 else int(g.choice([OKAME, RAPOSA, RISONHA])), (x, 1.62 + .66 * j, Z0 + .09), .56, rot(0, 0, g.uniform(-5, 5)))
+    [andon(p, x, -3.4, .95) for x in (-3.0, 3.0)]; [p.lanterna((x, 3.1, -2.2), .24, .8) for x in (-3, 3)]; return p
+
 def cs_vao():
-    """O escuro entre dois telhados: tinta parada no fundo, 18 x 16 m, com o topo em y = 0."""
-    p = Festa(); p.parede('tinta', (-9, -16, 0), (18, 0, 0), (0, 16, 0), 4, 4, traco=0); return p
+    """O escuro entre dois telhados: tinta parada no fundo, 18 x 16 m, com cristas de onda em y = 0: um corte reto parecia fim de cenário."""
+    p = Festa()
+    for z, d, f in ((0, 0, 0), (1.1, -.9, 2.)): x = np.linspace(-9, 9, 73); topo = d + .26 * np.sin(x * 1.1 + f) + .17 * np.sin(x * 2.7 + 1 + f) + .55 * np.exp(-((np.mod(x + f, 4.6) - 2.3) / .5)**2); P = np.stack([np.stack([x, k * topo + (1 - k) * (-16.), 0 * x + z], -1) for k in (0, .5, 1)]); p.grade('tinta', P, P[..., :2], orienta=[0, 0, 1], traco=.6)
+    return p
 
 # ================================================================ pátio
 def cs_fachada():
@@ -239,7 +249,7 @@ def cs_fachada():
         t = np.linspace(0, 1, 6); W2 = W + 2.4; X, T = np.meshgrid(np.linspace(-W2 / 2, W2 / 2, 15), t); P = np.stack([X * (.86 + .14 * T), y + hh + 1.15 - 1.15 * T**.75 + .75 * np.abs(2 * X / W2)**5 * T, z - .9 + 2.5 * T], -1); p.grade('telha', P, np.stack([X, T * 2.7], -1), orienta=(P - [0, 1, .5]).reshape(-1, 3)); [p.tub('telha', P[:, k] + [0, .05, 0], .07, 5, traco=.4, frente=(1, 0, 0)) for k in range(15)]; E = np.stack([P[-1], P[-1] - [0, .2, .05]]); p.grade('caiada', E, np.stack([np.tile(X[-1], (2, 1)), np.repeat([[0.], [.2]], 15, 1)], -1), orienta=(E - [0, 0, 1.]).reshape(-1, 3)); [p.bola('ouro', P[-1, k] + [0, .1, 0], .19, 8, 6) for k in (0, -1)]; y += hh + 1.0
     cumeeira(p, 6.6, 3.0, .7, y - .1, 1.7, enfeite=1.5); return p
 
-PECAS = ['cs_genkan', 'cs_plateia', 'cs_palco', 'cs_escada', 'cs_ponta', 'cs_portas', 'cs_portas_b', 'cs_camarim', 'cs_beiral', 'cs_beiral_b', 'cs_quina', 'cs_chuva', 'cs_roda', 'guarda_chuva', 'cs_oficina', 'cs_quarto', 'cs_final', 'folha_final', 'cs_vao', 'cs_fachada']; SOLTAS = ('cs_escada', 'cs_ponta', 'cs_beiral', 'cs_beiral_b', 'cs_quina', 'guarda_chuva', 'folha_final', 'cs_vao')
+PECAS = ['cs_genkan', 'cs_plateia', 'cs_palco', 'cs_escada', 'cs_ponta', 'cs_portas', 'cs_portas_b', 'cs_camarim', 'cs_beiral', 'cs_beiral_b', 'cs_quina', 'cs_chuva', 'cs_roda', 'guarda_chuva', 'cs_oficina', 'cs_quarto', 'cs_final', 'folha_final', 'cs_vao', 'cs_mil', 'cs_fachada']; SOLTAS = ('cs_escada', 'cs_ponta', 'cs_beiral', 'cs_beiral_b', 'cs_quina', 'guarda_chuva', 'folha_final', 'cs_vao')
 if __name__ == '__main__':
     L = {}
     for n in sys.argv[1:] or PECAS: t0 = time.time(); p = globals()[n](); L[n] = p.L; p.grava(n, n not in SOLTAS, .9); print(n, sum(len(f) for f in p.M.f) + sum(len(f) for f in p.Q.f), 'triângulos', f'{time.time() - t0:.1f}s', flush=True)
