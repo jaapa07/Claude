@@ -34,7 +34,9 @@ var _ondas: Array = []                         # [nó, x, sentido, já acertou]
 var _gesto := ""
 var _olha := Vector3.INF
 
-static func faz_corpo(h: String) -> Node3D: return load(MODELO).new(h)
+static func faz_corpo(h: String, eco := false) -> Node3D:
+	if not eco or not MODELO.ends_with("mask_master_body.gd"): return load(MODELO).new(h)
+	var c: Node3D = load(MODELO).new(h, true); c.call("param", &"vulto", 0.85); c.call("param_rosto", &"vulto", 0.5); return c      # a cópia do modelo definitivo é só o vulto e a máscara
 static func toca_em(c: Node3D, nome: String, mistura := 0.2, vel_ := 1.0) -> void:
 	if c.has_method("toca"): c.call("toca", nome, mistura, vel_)
 	elif c.get("ap") and (c.get("ap") as AnimationPlayer).has_animation(nome): (c.get("ap") as AnimationPlayer).play(nome, mistura, vel_)
@@ -164,7 +166,7 @@ func _anel(p: Vector3) -> void:
 func _salta(p: Vector3) -> void:
 	if t < 0.62: _alvo = clampf(p.x, arena.x + 1.4, arena.y - 1.4)
 	if t > 0.62 and not _marca.has("a"): _marca.a = true; Game.combate.fx.onda(Vector3(_alvo, Game.nivel.altura(_alvo) + 0.06, 0), 1.7, Color("ff4a30"), 0.55, 0.28); Sound.toca("mira", -3.0, 0.6)
-	var u := clampf((t - 0.36) / 0.76, 0.0, 1.0); global_position.x = lerpf(_de, _alvo, smoothstep(0.0, 1.0, u)); _alto = 3.0 * sin(u * PI)
+	var u := clampf((t - 0.36) / 0.76, 0.0, 1.0); global_position.x = lerpf(_de, _alvo, smoothstep(0.0, 1.0, u)); _alto = 1.2 * sin(u * PI)
 	if t > 0.85 and not _marca.has("g"): _marca.g = true; gesto("cima", 0.1, 1.6)
 	if t > 1.12 and not _bateu: _bateu = true; Sound.toca("pancada", 1.0, 0.6); Game.cam.treme(0.9); Game.congela(0.05); RagePool.onda(global_position, 2.6, 0.45); Game.combate.golpe_em(global_position + Vector3(0, 0.5, 0), 1.5, ficha.dano * 1.1, global_position + Vector3(0, 0, -1)); _poca(global_position + Vector3(1.6 * lado, 0, 0.3))
 	if t > 2.3: muda("espera")

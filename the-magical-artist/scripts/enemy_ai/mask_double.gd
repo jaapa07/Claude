@@ -8,7 +8,7 @@ var em_cena := false
 var corpo: Node3D
 var _quando := 0.0
 
-func _corpo() -> void: firme = 0.0; corpo = MaskMasterEnemy.faz_corpo("riso"); add_child(corpo); _esconde()
+func _corpo() -> void: firme = 0.0; corpo = MaskMasterEnemy.faz_corpo("riso", true); add_child(corpo); _esconde()
 func cores(_c: Dictionary) -> void: pass
 func param(n: StringName, v: Variant) -> void: if corpo and n in [&"flash"]: corpo.call("param", n, v)
 func ocupa() -> bool: return false
