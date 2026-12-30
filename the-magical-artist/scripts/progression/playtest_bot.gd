@@ -365,6 +365,7 @@ func _segue(dt: float) -> void:
 	if Game.missoes.montado:
 		_anda(0); if Game.missoes.pede_salto: _aperta("pular", 4)
 		if Game.missoes.pede_golpe: _aperta("atacar", 4)
+		if Game.missoes.pede_giro: _aperta("esquivar", 4)
 		return
 	if Game.missoes.fareja and Game.invocacoes.impede("lobo") == "" and Game.invocacoes.ativa("lobo") == null and "lobo" in Game.dados.atalhos: _aperta("pagina_%d" % (Game.dados.atalhos.find("lobo") + 1)); return
 	if _de_noite(Game.jogador.global_position, false): return

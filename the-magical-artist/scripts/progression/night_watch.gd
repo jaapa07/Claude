@@ -7,7 +7,7 @@ signal passou(e: InkEnemy)                     # um golpe atravessou um vulto
 signal onda(n: int)
 var v: Dictionary = Game.ajuste.noite
 var ativa: bool:                               # já é noite: a regra da luz vale
-	get: return m.mundo != null and m.mundo.hora > 0.5
+	get: return m.mundo != null and m.mundo.hora > 0.5 and m.mundo.festa == null      # na festa há lanterna em todo canto
 var defendendo := false
 var postes: Array = []                         # as lanternas desta defesa, da esquerda para a direita
 var t := 0.0                                   # quanto da noite já passou nesta defesa

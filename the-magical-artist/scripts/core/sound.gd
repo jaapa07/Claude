@@ -39,3 +39,6 @@ func musica(nome: String, seg := 1.6, db := -7.0) -> void:
 	var s := _som("musica/" + nome) if nome != "" else null
 	if s is AudioStreamOggVorbis: (s as AudioStreamOggVorbis).loop = true
 	if s: nova.stream = s; nova.volume_db = -34.0; nova.play(); create_tween().tween_property(nova, "volume_db", db, seg * 0.8)
+
+## Em que segundo está a música.
+func agora() -> float: return _musica[_m].get_playback_position() + AudioServer.get_time_since_last_mix()

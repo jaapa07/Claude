@@ -313,6 +313,8 @@ def galo():
 
 def folhas(): s = .55; g = np.interp(tempo(s), np.linspace(0, s, 70), R.uniform(0, 1, 70) ** 1.8); return soma(.62, [(varre(branco(s), 4200, .8) * g * curva(s, [(0, 0), (.06, 1), (.35, .7), (s, 0)]), 0, 1.3), (cerdas(.40, 2100, 4800, 330), .02, .7), (sopro(.45, 700, 1900, 800, 1.3, .35), 0, .5)]), -21      # folhas secas que alguém afasta com a mão
 
+def tambor(): return eco(soma(.95, [(baque(128, 58, .80, .20, 3.0), 0, 1), (modal(.5, [92, 147, 211], [.22, .12, .07], [1, .5, .3]), 0, .7), (varre(branco(.09), 1500, .9) * cai(.09, .02), 0, .5)]), .9, .25, 2000), -13      # o tambor da festa
+
 SAI = {'apagao': 'sopro'}                                                                      # "sopro" já é uma ferramenta deste arquivo
 NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'rasgo', 'pronto', 'no_celular', '_forte', '_svf')]
 

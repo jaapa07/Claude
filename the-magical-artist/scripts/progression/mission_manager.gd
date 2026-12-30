@@ -17,11 +17,13 @@ var capitulo := 1
 var noite := NightWatch.new()                  # a luz segura: lanternas, defesa e o que muda na luta depois que escurece
 var pegadas := Footprints.new()                # rastros na neblina: pegadas que se pintam
 var bichos := Troupe.new()                    # o lobo e as sombras de gente
+var festa := Party.new()                       # quem está na festa das máscaras, e o tambor
 var quieto := false                            # agora o certo é ficar parado (o robô obedece)
 var sustos := 0                                # quantas vezes ele assustou o lobo
 var montado := false                           # vai em cima do lobo: só salta e morde
 var pede_salto := false                        # a hora certa, para o robô
 var pede_golpe := false
+var pede_giro := false
 var fareja := false                            # há alguém escondido por perto: vale chamar o Lobo
 var atual := -1
 var mundo: WorldLevel
@@ -52,7 +54,7 @@ var segredos: NightSigns                       # desenhos que só a luz mostra
 var _lembrete := ""                            # a página nova abre algo que ficou para trás: a Tinta conta quando ele puder andar
 var explorando := false
 
-func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); Game.pagina_ganha.connect(_tem_com_que)
+func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); Game.pagina_ganha.connect(_tem_com_que)
 
 func carrega(n: int) -> void:
 	capitulo = n; roteiro = Chapters.le(n).duplicate(); brindes = Chapters.brindes(n); Game.combate.venceu.connect(_conta_imagem)
@@ -135,7 +137,7 @@ func prepara(n: int) -> void:
 	for i in n:
 		for p: Dictionary in lista()[i].passos: _refaz(p)
 	for g: Array in ini.get("gente", []): _muda_gente(g)
-	quieto = false; fareja = false; montado = false; bichos.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
+	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
 	var j := Game.jogador; var x: float = ini.get("x", -11.0); j.arma.equipa(Game.dados.arma); j.vida = Game.dados.vida_max; j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = Game.dados.tinta_max * 0.8; j.aparece(Vector3(x, mundo.altura(x) + 0.05, ini.get("z", 0.0)), ini.get("lado", 1.0)); _limites(); Game.cam.salta(); Game.mudou.emit()
 
@@ -209,6 +211,7 @@ func _passo(p: Dictionary) -> void:
 		"lobo": await bichos.passo_lobo(p)
 		"vulto": await bichos.passo_vulto(p)
 		"vultos": bichos.poe_vultos(p.l)
+		"festa": await festa.passo(p)
 		"neblina": mundo.neblina(p.k, p.get("seg", 0.0)); if p.get("espera", false): await espera(p.seg)
 		"clareia": pegadas.clareia(bichos.ponto(p.x, p.get("z", 0.0)), p.get("raio", 5.0))
 		"som": Sound.toca(p.nome, p.get("db", 0.0), p.get("tom", 1.0))
@@ -508,6 +511,7 @@ func _luta(p: Dictionary) -> void:
 		for onda: Array in p.ondas:
 			var atraso := 0.0
 			for q: Array in onda: var x: float = clampf(float(q[1]), a.x + 1.0, a.y - 1.0); Game.combate.cria(q[0], Vector3(x, Game.nivel.altura(x), q[2] if q.size() > 2 else 0.0), {"arena": a, "nasce_t": atraso}); atraso += 0.28
+			if p.has("roda"): await _danca_antes(p)
 			while is_inside_tree() and Game.combate.vivos() > 0 and j.estado != PlayerController.VENCIDO: await get_tree().process_frame
 			if j.estado == PlayerController.VENCIDO: ok = false; conta.x += onda.size() - mini(Game.combate.vivos(), onda.size()); quem = onda[-1][0]; break
 			conta.x += onda.size()
@@ -518,6 +522,10 @@ func _luta(p: Dictionary) -> void:
 	if j.estado == PlayerController.VENCIDO: j.levanta()
 	if p.get("lobo", false) and is_instance_valid(bichos.lobo): bichos.lobo.luta_junto(false)
 	Game.combate.limpa(); _fim_arena(p)
+
+## Os Imitadores entram dançando em volta da roda; as lanternas trocam de cor e só então a luta começa. roda: [x, raio x, raio z, segundos]
+func _danca_antes(p: Dictionary) -> void:
+	var r: Array = p.roda; await espera(0.9); MimicEnemy.todos_na_roda(bichos.ponto(r[0]), r[1], r[2]); await espera(r[3]); MimicEnemy.todos_lutam()
 
 func _chefe(p: Dictionary) -> void:
 	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; var feitas := {}; Game.folga = 0.0
