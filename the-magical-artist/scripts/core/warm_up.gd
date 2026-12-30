@@ -190,7 +190,7 @@ class WarmMusic extends Node:
 	var _fila: Array = []
 	var _folga := 0.6
 
-	static func quais(usa: Dictionary) -> Array: return (["combate", "exploracao", "triste"] + ["chefe", "cacada", "danca", "festa", "festa_longe", "mata", "matilha", "noite", "noite_luta", "toca"].filter(func(k: String) -> bool: return usa.has(k))) if OS.has_feature("web") else []
+	static func quais(usa: Dictionary) -> Array: return [] if Sound._pagina else (["combate", "exploracao", "triste"] + ["chefe", "cacada", "danca", "festa", "festa_longe", "mata", "matilha", "noite", "noite_luta", "toca"].filter(func(k: String) -> bool: return usa.has(k))) if OS.has_feature("web") else []
 	func _init(fila: Array) -> void: process_mode = Node.PROCESS_MODE_ALWAYS; _fila = fila
 
 	func _process(dt: float) -> void:

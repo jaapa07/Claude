@@ -1,8 +1,8 @@
 """Transforma a exportação web do Godot na página do jogo.
-uso: python3 monta.py <pasta exportada (index.*)> <pasta de saída> <pasta com capa.jpg, capa-alta.jpg e titulo.webp>
+uso: python3 monta.py <pasta exportada (index.*)> <pasta de saída> <pasta com capa.jpg, capa-alta.jpg e titulo.webp> [pasta exportada do celular] (celular.py)
 O motor vai comprimido (35 MB viram 8). Os dados se dividem por partes.json (feito por partes.py): o que todos os capítulos usam, o que só
 alguns usam e as músicas. Cada pacote vai em pedaços pequenos, com a impressão digital no nome: o que não mudou não se baixa de novo."""
-import hashlib, json, os, shutil, struct, sys, zlib
+import glob, hashlib, json, os, re, shutil, struct, subprocess, sys, zlib
 E, S = sys.argv[1], sys.argv[2]; os.makedirs(S, exist_ok=True); AQUI = os.path.dirname(os.path.abspath(__file__)); LIM = 5 * 2**20
 le = lambda n: open(os.path.join(E, n), 'rb').read()
 
@@ -32,14 +32,28 @@ def fecha(cab, l):
 
 for f in os.listdir(S):
     if f.endswith('.wasm'): os.remove(os.path.join(S, f))
-partes = json.load(open(os.path.join(AQUI, 'partes.json'))); m = le('index.wasm'); c = zlib.compressobj(9, zlib.DEFLATED, -15); guarda('motor', c.compress(m) + c.flush()); d = le('index.pck'); grupos = {}
-for a in abre(d): n = a[0].rstrip(b'\0').decode().replace('res://', '', 1); grupos.setdefault(partes.get(n, 'comum'), []).append(a)
-tam = {}
-for g in sorted(grupos): x = fecha(d[:96], grupos[g]); tam[g] = len(x); guarda(g, x)
+partes = json.load(open(os.path.join(AQUI, 'partes.json'))); m = le('index.wasm'); c = zlib.compressobj(9, zlib.DEFLATED, -15); guarda('motor', c.compress(m) + c.flush()); motor = lista[:]
+MUSICA = re.compile(r'(audio/musica/|\.godot/imported/(' + '|'.join(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(AQUI, '../../audio/musica/*.ogg'))) + r')\.ogg-)')      # as músicas vão soltas, para o navegador tocar
+def pacotes(d):
+    global lista
+    lista = motor[:]; grupos, tam = {}, {}
+    for a in abre(d):
+        n = a[0].rstrip(b'\0').decode().replace('res://', '', 1)
+        if not MUSICA.match(n): grupos.setdefault(partes.get(n, 'comum'), []).append(a)
+    for g in sorted(grupos): x = fecha(d[:96], grupos[g]); tam[g] = len(x); guarda(g, x)
+    return lista, tam
+musicas = {}
+for f in sorted(glob.glob(os.path.join(AQUI, '../../audio/musica/*.ogg'))):
+    h = hashlib.sha256(open(f, 'rb').read()).hexdigest()[:8]; n = os.path.basename(f)[:-4]; musicas[n] = f'm-{n}-{h}.mp3'; t = os.path.join(S, musicas[n])
+    if not os.path.exists(t): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-c:a', 'libmp3lame', '-b:a', '112k', '-map_metadata', '-1', t], check=True)
+cel = None
+if len(sys.argv) > 4: d = open(os.path.join(sys.argv[4], 'index.pck'), 'rb').read(); l, t = pacotes(d); cel = dict(arquivos=l, dados=t['comum'])
+lista, tam = pacotes(le('index.pck'))
 js = le('index.js').decode(); a = js.index('computePosition:function(evt,rect){'); b = js.index('}', a) + 1; open(os.path.join(S, 'index.js'), 'w').write(js[:a] + 'computePosition:function(evt,rect){return window.posicaoNaTela(evt,rect)}' + js[b:])
 shutil.copy(os.path.join(E, 'index.audio.worklet.js'), S)
 for n in ('capa.jpg', 'capa-alta.jpg', 'titulo.webp'): shutil.copy(os.path.join(sys.argv[3], n), S)
-if os.path.exists(os.path.join(AQUI, 'ritmo.js')): shutil.copy(os.path.join(AQUI, 'ritmo.js'), S)
-open(os.path.join(S, 'index.html'), 'w').write(open(os.path.join(AQUI, 'pagina.html')).read().replace('/*CFG*/{}', json.dumps(dict(arquivos=lista, motor=len(m), dados=tam['comum']))))
-mb = lambda gs: round(sum(x['bytes'] for x in lista if x['de'] in gs) / 1e6, 1); caps = sorted({c for g in tam if g.startswith('c') and g[1:].isdigit() for c in g[1:]})
+for n in ('ritmo.js', 'leve.js'): shutil.copy(os.path.join(AQUI, n), S)
+open(os.path.join(S, 'index.html'), 'w').write(open(os.path.join(AQUI, 'pagina.html')).read().replace('/*CFG*/{}', json.dumps(dict(arquivos=lista, motor=len(m), dados=tam['comum'], musicas=musicas, **(dict(celular=cel) if cel else {})))))
+mb = lambda gs, lista=lista: round(sum(x['bytes'] for x in lista if x['de'] in gs) / 1e6, 1); caps = sorted({c for g in tam if g.startswith('c') and g[1:].isdigit() for c in g[1:]})
 print({g: round(t / 1e6, 1) for g, t in tam.items()}); print('para abrir:', {c: mb(['motor', 'comum'] + [g for g in tam if g[1:].isdigit() and c in g[1:]]) for c in caps}, 'total', mb(list(tam) + ['motor']), 'MB')
+if cel: print('celular:', {c: mb(['motor', 'comum'] + [g for g in tam if g[1:].isdigit() and c in g[1:]], cel['arquivos']) for c in caps})

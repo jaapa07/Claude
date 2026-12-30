@@ -35,12 +35,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </main>
 <script src="index.js"></script>
 <script src="ritmo.js"></script>
+<script src="leve.js"></script>
 <script>
 {
   const CFG = /*CFG*/{};
   const $ = i => document.getElementById(i), tela = $('canvas'), capa = $('capa'), botao = $('jogar'), ajuda = $('ajuda');
   const toque = 'ontouchstart' in window && Math.min(screen.width, screen.height) < 1100;
-  const NIVEIS = toque ? [780, 600, 500, 420] : [1080, 900, 720, 600]; let nivel = 0, visual = 0; try { nivel = Math.min(+localStorage.getItem('tma_nivel') || 0, 2); } catch (e) {} let deitado = false, aberto = false;
+  if (toque && CFG.celular) Object.assign(CFG, CFG.celular);               // no celular, as mesmas pinturas com menos pontos
+  window.tmaMusicas = CFG.musicas;
+  const NIVEIS = toque ? [780, 600, 500, 420] : [1080, 900, 720, 600]; let nivel = 0, visual = 0; try { nivel = Math.min(+localStorage.getItem('tma_nivel') || 0, 2); } catch (e) {}
+  // Se o aparelho derrubou a página no meio do jogo, ela volta mais leve.
+  let caiu = false; const vivo = v => { try { v ? localStorage.setItem('tma_vivo', '1') : localStorage.removeItem('tma_vivo'); } catch (e) {} }; try { caiu = !!localStorage.getItem('tma_vivo'); vivo(false); if (caiu) nivel = Math.min(nivel + 1, 2); } catch (e) {}
+  let deitado = false, aberto = false, jogando = false;
 
   // A tela do jogo é sempre deitada: com o celular em pé, ela gira 90 graus e o toque acompanha.
   function mede() {
@@ -48,17 +54,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     const L = deitado ? h : w, A = deitado ? w : h, alvo = Math.min(A * Math.min(devicePixelRatio || 1, 2), NIVEIS[nivel]), k = alvo / A;
     tela.style.width = L + 'px'; tela.style.height = A + 'px'; tela.style.transform = 'translate(-50%,-50%)' + (deitado ? ' rotate(90deg)' : '');
     const cw = Math.round(L * k), ch = Math.round(A * k); if (tela.width !== cw || tela.height !== ch) { tela.width = cw; tela.height = ch; }
-    ajuda.textContent = toque ? (deitado ? 'Vire o celular de lado para jogar.' : 'Toque nos botões da tela para jogar.') : 'A e D andam, espaço pula, Shift desvia, J ou clique ataca, Q abre o livro.';
+    ajuda.textContent = caiu ? 'Da última vez o aparelho fechou o jogo. Agora ele abre mais leve.' : toque ? (deitado ? 'Vire o celular de lado para jogar.' : 'Toque nos botões da tela para jogar.') : 'A e D andam, espaço pula, Shift desvia, J ou clique ataca, Q abre o livro.';
   }
   window.tmaVisual = v => { if (v === visual) return; visual = v; nivel = v ? 3 - v : toque ? 1 : 0; mede(); };      // o jogador escolheu nas opções
   window.posicaoNaTela = (e, r) => deitado ? [(e.clientY - r.y) * tela.width / r.height, (r.right - e.clientX) * tela.height / r.width] : [(e.clientX - r.x) * tela.width / r.width, (e.clientY - r.y) * tela.height / r.height];
+  tela.addEventListener('webglcontextlost', () => { if (!aberto) return; vivo(true); const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:20;background:#0b1020ee;color:#fff;font:18px/1.5 sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px'; d.innerHTML = 'O aparelho ficou sem memória para o jogo.<br>O que já estava salvo continua salvo.<button style="font:600 18px sans-serif;padding:12px 28px;border-radius:12px;border:0;background:#2a7fff;color:#fff">Abrir de novo, mais leve</button>'; d.querySelector('button').onclick = () => { jogando = false; vivo(true); location.reload(); }; document.body.append(d); });
+  document.addEventListener('visibilitychange', () => { if (jogando) vivo(!document.hidden); }); addEventListener('pagehide', () => { if (jogando) vivo(false); });
   addEventListener('resize', mede); addEventListener('orientationchange', () => setTimeout(mede, 250)); mede();
 
   // Baixa primeiro o que o capítulo escolhido usa; o resto chega por trás, com o jogo aberto. O que já veio fica guardado no aparelho.
   const DE = {}; for (const a of CFG.arquivos) (DE[a.de] ||= []).push(a); for (const g in DE) { DE[g].bytes = DE[g].reduce((s, a) => s + a.bytes, 0); DE[g].lidos = 0; }
   const doCap = n => Object.keys(DE).filter(g => /^c\d+$/.test(g) && g.slice(1).includes(String(n))), soma = (gs, k) => gs.reduce((s, g) => s + DE[g][k], 0);
   let cap = 1; try { cap = Math.max(1, +localStorage.getItem('tma_cap') || 1); } catch (e) {}
-  const abrir = ['motor', 'comum', ...doCap(cap)]; let fila = [...new Set([...abrir, 'musica', ...doCap(cap + 1), 'musicab', ...Object.keys(DE)])], jogo = null, ativos = 0, falhou = false; const prontos = {}, noJogo = {}, espera = {};
+  const abrir = ['motor', 'comum', ...doCap(cap)]; let fila = [...new Set([...abrir, ...doCap(cap + 1), 'resto', ...(toque ? [] : Object.keys(DE))])].filter(g => DE[g]), jogo = null, ativos = 0, falhou = false; const prontos = {}, noJogo = {}, espera = {};
   const traco = $('barra').firstElementChild, anda = () => { const p = Math.min(soma(abrir, 'lidos') / soma(abrir, 'bytes'), 1); traco.style.width = p * 100 + '%'; if (!aberto && !falhou && p < 1) botao.textContent = 'Carregando ' + Math.floor(p * 100) + '%'; };
   const guardado = self.caches ? caches.open('tma').catch(() => null) : Promise.resolve(null);
   guardado.then(async b => { if (!b) return; const vale = new Set(CFG.arquivos.map(a => new URL(a.nome, location.href).href)); for (const r of await b.keys()) if (!vale.has(r.url)) b.delete(r); }).catch(() => {}); try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {}
@@ -89,13 +97,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   pronto.then(() => { botao.disabled = false; botao.textContent = 'Jogar'; $('barra').style.visibility = 'hidden'; }, e => { botao.textContent = 'Não carregou'; ajuda.textContent = 'A conexão falhou no meio. Recarregue a página: o que já veio está guardado.'; });
 
   botao.addEventListener('click', async () => {
-    if (aberto) return; aberto = true; botao.disabled = true; botao.textContent = 'Abrindo o livro';
+    if (aberto) return; try { window.tmaMusica.abre(); } catch (e) {} aberto = true; botao.disabled = true; botao.textContent = 'Abrindo o livro';
     await pronto; const F = window.fetch.bind(window);
     window.fetch = async (u, o) => { const n = String(u.url || u); return n.endsWith('index.pck') ? new Response(prontos.comum) : n.endsWith('index.wasm') ? new Response(prontos.motor.stream().pipeThrough(new DecompressionStream('deflate-raw')), { headers: { 'Content-Type': 'application/wasm' } }) : F(u, o); };
     const ritmo = window.ritmo({ tela, mede, niveis: { quantos: NIVEIS.length, qual: () => nivel, fixo: () => visual > 0, muda: n => { if (visual) return; nivel = n; mede(); try { localStorage.setItem('tma_nivel', n); } catch (e) {} } }, toque });
     const motor = new Engine({ args: [], canvas: tela, canvasResizePolicy: 0, ensureCrossOriginIsolationHeaders: false, executable: 'index', experimentalVK: false, fileSizes: { 'index.pck': CFG.dados, 'index.wasm': CFG.motor }, focusCanvas: true, gdextensionLibs: [], onPrint: (...t) => console.log(...t), onPrintError: (...t) => console.warn(...t) });
     let abriu, passo = performance.now(); const pronta = new Promise(r => { abriu = r; }); window.jogoPronto = u => { passo = performance.now(); if (u >= 1) return abriu(); botao.textContent = 'Preparando as tintas ' + Math.floor(u * 100) + '%'; };      // a capa só sai quando os efeitos já foram desenhados uma vez
-    try { await motor.init('index'); jogo = motor; for (const g of Object.keys(prontos)) await poe(g); await motor.startGame({ onProgress() {} }); prontos.comum = prontos.motor = true; mede(); const parado = setInterval(() => { if (performance.now() - passo > 20000) abriu(); }, 1000); await pronta; clearInterval(parado); window.fetch = F; mede(); tela.focus(); capa.classList.add('some'); setTimeout(() => capa.remove(), 700); ritmo.comeca(); }
+    try { await motor.init('index'); jogo = motor; for (const g of Object.keys(prontos)) await poe(g); await motor.startGame({ onProgress() {} }); prontos.comum = prontos.motor = true; mede(); const parado = setInterval(() => { if (performance.now() - passo > 20000) abriu(); }, 1000); await pronta; clearInterval(parado); window.fetch = F; mede(); tela.focus(); capa.classList.add('some'); setTimeout(() => capa.remove(), 700); ritmo.comeca(); jogando = true; vivo(true); }
     catch (e) { console.error(e); botao.textContent = 'Não abriu'; ajuda.textContent = 'Este navegador não conseguiu abrir o jogo em 3D (WebGL 2).'; }
   });
 }

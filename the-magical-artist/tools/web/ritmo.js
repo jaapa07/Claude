@@ -3,12 +3,12 @@
 // e, quando a capa sair:  ritmo.comeca();
 window.ritmo = ({ tela, mede, niveis, toque }) => {
   const quadro = window.requestAnimationFrame.bind(window), ver = /fps/.test(location.hash), agora = () => performance.now();
-  let teto = false, ultimo = 0, valendo = 0, n = 0, soma = 0, ruins = 0, trabalho = 0, antes = 0, efeitos = 0, pinturas = 0, placar = null; const piores = []; let linhas = 0;
+  let teto = !!toque, ultimo = 0, valendo = 0, n = 0, soma = 0, ruins = 0, trabalho = 0, antes = 0, efeitos = 0, pinturas = 0, placar = null; const piores = []; let linhas = 0;
   // Conta o que foi preparado em cada quadro: é o que mais trava um celular.
   if (ver) { const P = WebGL2RenderingContext.prototype, conta = (k, f) => { const o = P[k]; P[k] = function (...a) { f(); return o.apply(this, a); }; }; conta('linkProgram', () => efeitos++); conta('texImage2D', () => pinturas++); conta('compressedTexImage2D', () => pinturas++); }
 
   window.requestAnimationFrame = f => quadro(function vez(t) {
-    if (teto && t - ultimo < 26) return quadro(vez);                        // um quadro sim, outro não
+    if (t - ultimo < (teto ? 26 : 12)) return quadro(vez);                  // celular: 30 quadros firmes, para não esquentar nem gastar bateria; PC: telas de 120 e 144 não trabalham em dobro
     const vao = ultimo ? t - ultimo : 0; ultimo = t; if (valendo && !document.hidden) olha(t, vao);
     efeitos = pinturas = 0; const a = agora(); f(t); trabalho = agora() - a; antes = efeitos * 1000 + pinturas; window.jogoAntes = window.jogoAgora;
   });
