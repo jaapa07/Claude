@@ -1,10 +1,10 @@
 class_name WarmUp
 extends Node3D
-## Esquenta os pincéis: enquanto a tela está coberta, cada efeito, bicho e arma é desenhado uma vez, bem pequeno, na frente da câmera.
+## Esquenta os pincéis: no menu e com a tela coberta, cada efeito, bicho e arma é desenhado uma vez em uma telinha escondida.
 ## Sem isso o celular só prepara um efeito quando ele aparece, no meio do golpe, e o jogo trava. O que já foi preparado fica guardado até o jogo fechar.
 
 const SOMBREADORES := "res://assets/shaders/"
-const POR_QUADRO := 3
+const POR_QUADRO := 4                          # com a tela coberta; no menu é um só
 const LOTES := ["mundo", "ink_outline", "chao", "recorte"]      # os que o cenário desenha em lote, além dos que usam INSTANCE_CUSTOM
 const CAMADA := 1 << 19                       # só o que está sendo esquentado aparece, para cada quadro custar pouco
 ## Texturas que só entram em cena junto com um poder.
@@ -21,6 +21,7 @@ static func shader(nome: String) -> Shader:
 
 static func _nomes(pasta: String, fim: String) -> Array:
 	var l := {}
+	if not DirAccess.dir_exists_absolute(pasta): return []                                   # o pacote deste capítulo ainda não chegou
 	for f in DirAccess.get_files_at(pasta):
 		var n := f.trim_suffix(".remap").trim_suffix(".import")
 		if n.ends_with(fim): l[pasta + n] = true
@@ -61,11 +62,34 @@ static func _gente(n: int) -> Array:
 	for a: String in _nomes("res://assets/environments/fundos/", ".webp"): if usa.has(a.get_file().get_basename()) or usa.has(a.get_file().get_basename().trim_prefix("bg_")): l.append(a)
 	return l
 
-func aquece(cam: Camera3D, capitulo := 1) -> void:
+static var _atual: WarmUp                      # quem está preparando agora
+static var _pressa := Callable()               # alguém espera com a tela coberta: recebe de 0 a 1
+static func ocupado() -> bool: return is_instance_valid(_atual) and _atual.is_inside_tree()
+
+## Começa a preparar por trás, um efeito por quadro, enquanto ele está no menu ou no prólogo. Quem vai jogar chama antes `await WarmUp.termina(...)`.
+func aquece(_cam: Camera3D, capitulo := 1) -> void:
 	if DisplayServer.get_name() == "headless": queue_free(); return
-	cam.add_child(self); var ve := cam.cull_mask; cam.cull_mask = CAMADA; position = Vector3(0, 0, -2.4); var t0 := Time.get_ticks_msec()
+	_atual = self; _js("window.jogoAquecido=false"); (Engine.get_main_loop() as SceneTree).current_scene.add_child(self); _prepara(capitulo)
+	for k in 3: await get_tree().process_frame
+
+## Com a tela coberta: o que falta vai depressa. `quanto` (opcional) recebe de 0 a 1.
+static func termina(quanto := Callable()) -> void:
+	_pressa = quanto if quanto.is_valid() else func(_u: float) -> void: pass
+	if ocupado():
+		var tela := (Engine.get_main_loop() as SceneTree).root; tela.disable_3d = true                # atrás da tinta ninguém vê o mundo: o aparelho fica só para isto
+		while ocupado(): await (Engine.get_main_loop() as SceneTree).process_frame
+		tela.disable_3d = false
+	_pressa = Callable()
+
+static func _js(c: String) -> void:
+	if OS.has_feature("web"): JavaScriptBridge.eval(c)
+
+func _prepara(capitulo: int) -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS; position = Vector3(0, -600, 0); var t0 := Time.get_ticks_msec()
+	var v := SubViewport.new(); v.size = Vector2i(16, 16); v.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(v)      # uma telinha que ninguém vê, no mesmo mundo e sob o mesmo sol
+	var cam := Camera3D.new(); cam.cull_mask = CAMADA; v.add_child(cam); cam.global_position = position + Vector3(0, 0, 2.4)
 	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "escudo2", "defensor", "respingo", "ladrao", "coracao", "gota", "pena"]: usa[p] = true
-	var l := {}; var cl := CanvasLayer.new(); cl.layer = -20; add_child(cl)                     # chave -> o que fazer
+	var l := {}; var cl := CanvasLayer.new(); v.add_child(cl)                     # chave -> o que fazer
 	for a: String in _nomes(SOMBREADORES, ".gdshader"):
 		var n := a.get_file().get_basename()
 		if int(DESDE.get(n, 1)) > capitulo or n.begins_with("pos_"): continue
@@ -88,10 +112,11 @@ func aquece(cam: Camera3D, capitulo := 1) -> void:
 	for k: String in _prontos: l.erase(k)
 	var chaves := l.keys(); i = 0
 	while i < chaves.size():
-		for q in mini(POR_QUADRO, chaves.size() - i): l[chaves[i]].call(); _prontos[chaves[i]] = true; i += 1
-		_avisa(float(i) / chaves.size()); await get_tree().process_frame
+		for q in mini(POR_QUADRO if _pressa.is_valid() else 1, chaves.size() - i): l[chaves[i]].call(); _prontos[chaves[i]] = true; i += 1
+		if _pressa.is_valid(): _pressa.call(float(i) / chaves.size())
+		await get_tree().process_frame
 	for k in 6: await get_tree().process_frame
-	cam.cull_mask = ve; print("efeitos prontos: %d em %d ms" % [chaves.size(), Time.get_ticks_msec() - t0]); get_tree().current_scene.add_child(WarmMusic.new(musicas.filter(func(k: String) -> bool: return not _prontos.has("musica " + k)))); queue_free()
+	print("efeitos prontos: %d em %d ms" % [chaves.size(), Time.get_ticks_msec() - t0]); get_tree().current_scene.add_child(WarmMusic.new(musicas.filter(func(k: String) -> bool: return not _prontos.has("musica " + k)))); _js("window.jogoAquecido=true"); queue_free()
 
 ## No navegador o som é decodificado inteiro na primeira vez que toca: melhor agora do que no meio do golpe.
 static func _ouve(nome: String) -> void:
@@ -107,10 +132,7 @@ func _efeito(cl: CanvasLayer, a: String) -> void:
 	if s.get_mode() == Shader.MODE_CANVAS_ITEM: _quadrinho(cl, m)
 	else: _placa(m, s.code.contains("INSTANCE_CUSTOM") or a.get_file().get_basename() in LOTES)
 
-static func pronto() -> void:
-	if OS.has_feature("web"): JavaScriptBridge.eval("window.jogoPronto&&window.jogoPronto(1)")
-func _avisa(u: float) -> void:
-	if OS.has_feature("web"): JavaScriptBridge.eval("window.jogoPronto&&window.jogoPronto(%.2f)" % (u * 0.99))
+static func pronto() -> void: _js("window.jogoPronto&&window.jogoPronto(1)")
 
 func _some(n: Node, quadros := 3) -> void:
 	for k in quadros: await get_tree().process_frame

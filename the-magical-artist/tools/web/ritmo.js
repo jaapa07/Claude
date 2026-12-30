@@ -14,7 +14,7 @@ window.ritmo = ({ tela, mede, niveis, toque }) => {
   });
 
   function olha(t, vao) {
-    if (t < valendo || vao > 3000) { n = soma = 0; return; }
+    if (t < valendo || vao > 3000 || window.jogoAquecido === false) { n = soma = 0; return; }      // no menu, enquanto prepara os efeitos, não vale medir
     if (ver && vao > 90) anota(vao);
     n++; soma += Math.min(vao, 60);                                         // uma travada sozinha não conta como aparelho fraco
     if (soma < 2000) return;

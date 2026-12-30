@@ -61,6 +61,7 @@ func _prologo() -> void:
 # ---------------------------------------------------------------- jogo
 func _joga() -> void:
 	if not hud.pincel.coberta: await hud.pincel.cobre(0.6)
+	await WarmUp.termina(func(u: float) -> void: hud.pincel.diz("Preparando as tintas… %d%%" % int(u * 100.0)))
 	hud.menu.visible = false; heroi.sai_da_cena(); cam.volta(0.0); hud.em_jogo = true; hud._arruma(); Sound.musica("exploracao", 2.5); (missoes.explora if Game.dados.livre else missoes.comeca.bind(int(Game.dados.missao))).call(); await _espera(0.4); hud.pincel.lava(1.1)
 
 func _fim() -> void:

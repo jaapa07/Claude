@@ -43,7 +43,7 @@ var _ruins := 0
 func _process(_dt: float) -> void:
 	if grau >= 3 or not OS.has_feature("template"): return
 	var t := Time.get_ticks_msec()
-	if _desde == 0 or not DisplayServer.window_is_focused(): _desde = t + 3000; _quadros = 0; return      # espera a cena assentar
+	if _desde == 0 or not DisplayServer.window_is_focused() or WarmUp.ocupado(): _desde = t + 3000; _quadros = 0; return      # espera a cena assentar
 	if t < _desde: return
 	_quadros += 1
 	if t - _desde < 1800: return
