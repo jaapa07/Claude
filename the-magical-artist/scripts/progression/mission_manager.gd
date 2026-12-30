@@ -530,6 +530,8 @@ func _portao(p: Dictionary) -> void:
 # ---------------------------------------------------------------- lutas
 func _arena(a: Vector2, dist: float) -> void:
 	em_luta = true; Game.jogador.limite = a; Game.cam.luta = {"a": a.x, "b": a.y, "dist": dist}
+	for e: InkEnemy in Game.combate.inimigos.duplicate():                                       # sobra de uma luta que já fechou (a mancha que se partiu no fim) não prende esta aqui
+		if e.hostil and e.vivo() and not e.espera_cena and e.arena != a and (e.global_position.x < a.x - 4.0 or e.global_position.x > a.y + 4.0): Game.combate.tira(e); e.queue_free()
 
 func _fim_arena(p: Dictionary) -> void:
 	em_luta = false; Game.cam.luta = {}; _limites(); Game.hud.chefe(null); if p.get("depois", "exploracao") != "": Sound.musica(p.get("depois", "exploracao"), 2.4)

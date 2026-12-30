@@ -13,7 +13,7 @@
 5. **Segundo ato: a estrada na chuva.** Chove tinta no palco. Sakray pinta guarda-chuvas para passar. Na peça, o artista segura o guarda-chuva torto, cobrindo o vazio do lado dele. {menina} está na primeira fila, onde o Contrarregra a sentou. Primeira luta com ele.
 6. **Terceiro ato: a carroça vazia.** A oficina, a carroça, o banquinho. {menina} mede: é do tamanho dela. Sakray pinta quem falta, e a peça anda até o fim: ninguém roubou a lembrança dele. **Ele pediu para esquecer**, e quem aceitou foi a única que ficou até o fim na plateia: a Sombra. O Contrarregra vem tirar a menina de papel de cena, e Sakray a defende. Na porta do último andar, uma voz ensaia. "Tem alguém na primeira fila?" "Tem", diz {menina}.
 
-O Contrarregra é a parte do Mascareiro que tira do palco tudo o que dói. No teatro japonês o contrarregra veste preto e todos combinam de não ver. Ninguém explica isso de uma vez: aparece no que ele leva e no que ele deixa.
+O Contrarregra é a parte do Mascareiro que tira do palco tudo o que dói. No teatro japonês o contrarregra veste preto e todos combinam de não ver. Ninguém explica isso de uma vez: aparece no que ele leva e no que ele deixa. No fim ele levanta o próprio véu e a cara está em branco: o jogador pinta um rosto nele, e só então ele agradece à plateia e some.
 
 **Não se diz:** o nome da menina de papel, o nome antigo dele, o que aconteceu na estrada. Isso é do capítulo 9, e quem entrega a lembrança é Sakray, com a mascarazinha que encontrou na carroça.
 

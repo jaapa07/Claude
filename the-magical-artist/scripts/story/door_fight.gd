@@ -48,7 +48,7 @@ func _uma(l: Dictionary, n: int) -> bool:
 		if m._pintando or m.get_tree().paused or not m.is_inside_tree(): continue
 		var dt := m.get_process_delta_time(); _pausa -= dt; _saidas(dt); _avisa(); _recolhe(); var vivos := Game.combate.vivos()
 		if j.estado == PlayerController.VENCIDO: return false
-		if not _fila.is_empty() and _pausa <= 0.0 and vivos + _saindo.size() < MAX: _solta(_fila.pop_front()); _pausa = float(l.get("ritmo", 1.5))
+		if not _fila.is_empty() and _pausa <= 0.0 and vivos + _saindo.size() < MAX: _solta(_fila.pop_front()); _pausa = float(l.get("ritmo", 1.5)); vivos = Game.combate.vivos()   # quem acabou de sair já conta: sem isto a luta fechava com o último de pé
 		for q in portas: if q.feita and _volta > 0.0 and q.recarga <= 0.0: q.apaga(); q.mostra()                         # ele apaga o que o Sakray pintou, e a porta volta a esperar
 		if chefe and is_instance_valid(chefe):
 			if chefe.rendido: break

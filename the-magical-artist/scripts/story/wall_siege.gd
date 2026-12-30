@@ -75,7 +75,7 @@ func _uma(l: Dictionary) -> String:
 		await m.get_tree().process_frame
 		if m._pintando or m.get_tree().paused or not m.is_inside_tree(): continue
 		var dt := m.get_process_delta_time(); _pausa -= dt; var vivos := Game.combate.vivos()
-		if not _fila.is_empty() and _pausa <= 0.0 and vivos < mini(int(p.get("max", MAX)), MAX): _solta(_fila.pop_front()); _pausa = float(l.get("ritmo", 1.6))
+		if not _fila.is_empty() and _pausa <= 0.0 and vivos < mini(int(p.get("max", MAX)), MAX): _solta(_fila.pop_front()); _pausa = float(l.get("ritmo", 1.6)); vivos = Game.combate.vivos()
 		_pocas(dt); _avisa(); _recolhe()
 		var no_chao := gs.filter(func(g: WallGate) -> bool: return g.caido).size()
 		if no_chao == 0: _chao_t = 0.0
