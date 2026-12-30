@@ -18,6 +18,7 @@ var skel: Skeleton3D
 var mats: Array[ShaderMaterial] = []
 var mascara: MeshInstance3D
 var mat_masc: ShaderMaterial
+static var _cenas := {}                        # sem isto o arquivo era lido de novo a cada pessoa
 var racha := 0.0                               # a que se vê; corre até `_racha`
 var _racha := 0.0
 var _voa := -1.0
@@ -28,7 +29,8 @@ var _aviso_q := 0.0
 
 ## `sombra_`: em vez de roupa, a silhueta quebrada das sombras de gente. `masc`: 0 a 4 (MASCARAS), ou -1 sem máscara.
 func _init(quem := "festeira", masc := -1, roupa := 0, pele := 0, sombra_ := false) -> void:
-	qual = quem; modelo = (load(PASTA + quem + ".glb") as PackedScene).instantiate(); add_child(modelo); var mapa: Texture2D = load(PASTA + quem + "_mapa.png")
+	if not _cenas.has(quem): _cenas[quem] = load(PASTA + quem + ".glb")
+	qual = quem; modelo = (_cenas[quem] as PackedScene).instantiate(); add_child(modelo); var mapa: Texture2D = null if sombra_ else load(PASTA + quem + "_mapa.png")
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 1.5
 		for s in m.mesh.get_surface_count():
