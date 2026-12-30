@@ -22,11 +22,11 @@ float sol_filtrado(vec3 wp, float deitado) {
 
 // 1 = com cor, 0 = apagado. A borda acompanha uma mancha de pincel.
 float cor_do_mundo(vec3 wp, out float borda) {
-	float n = texture(ink_tex, wp.xz * 0.045 + wp.y * 0.03).r + 0.45 * texture(ink_tex, wp.xy * 0.13).a;
-	float d = wp.x - world_front + (n - 0.7) * 9.0;
+	float n = texture(ink_tex, wp.xz * 0.045 + wp.y * 0.03).r + 0.16 * texture(ink_tex, wp.xy * vec2(0.13, 0.09)).a + 0.10 * texture(ink_tex, wp.xy * 0.31).r + 0.08;
+	float d = wp.x - world_front + wp.y * 0.34 - wp.z * 0.10 + (n - 0.7) * 6.5;                  // a cor sobe pelas paredes
 	float a = distance(wp, aura.xyz) - aura.w + (n - 0.7) * 2.2;
 	float k = min(d, aura.w > 0.01 ? a : 1000.0);
-	borda = (1.0 - smoothstep(0.0, 0.55, abs(k))) * step(k, 0.6);
+	borda = (1.0 - smoothstep(0.0, 0.34, abs(k))) * step(k, 0.36);
 	return 1.0 - smoothstep(-0.25, 0.25, k);
 }
 

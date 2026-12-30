@@ -45,12 +45,14 @@ func invoca(pagina: String, onde: Variant = null) -> bool:
 	if not livre_de_custo: j.tinta.gasta(f.custo)
 	if ativos.size() >= MAX: ativos[0].some()
 	c.alvo_livro = 1.0; c.livro.folheia(pagina, 3, 0.24); c.livro.alvo_luz = 1.0; c.gesto("invocar", 0.06, 1.4); Sound.toca("livro"); mudou.emit()
-	await _espera(0.22)
+	await _espera(0.18)
 	if not is_inside_tree(): return false
 	c.livro.esvazia(1.0); var l := j.lado; var p: Vector3 = onde if onde != null else j.global_position + Vector3(l * (1.9 if f.tipo != "defensor" else 0.0), 0, 0.1 if f.tipo != "defensor" else -0.6)
 	if j.limite.x > -1e8: p.x = clampf(p.x, j.limite.x + 0.6, j.limite.y - 0.6)
 	if not Game.nivel.buraco_em(p.x).is_empty(): p.x = j.global_position.x
-	p.y = Game.nivel.altura(p.x); var d := FlyingDrawing.new(pagina, f.desenho); add_child(d); Sound.toca("traco"); await d.voa(c.livro.centro(), func() -> Vector3: return p + Vector3(0, f.desenho * 0.55, 0), 0.42, Vector3(0, 0.55, 0.25))
+	p.y = Game.nivel.altura(p.x); var meio := p + Vector3(0, f.desenho * 0.55, 0); var d: FlyingDrawing; Sound.toca("traco")
+	if AirPainting.sabe(pagina): var ar := AirPainting.new(); add_child(ar); d = await ar.pinta(pagina, meio, f.desenho, func() -> Vector3: return c.livro.centro(), 0.46, l < 0.0)      # o pincel grande desenha no ar, traço por traço
+	else: d = FlyingDrawing.new(pagina, f.desenho); add_child(d); await d.voa(c.livro.centro(), func() -> Vector3: return meio, 0.42, Vector3(0, 0.55, 0.25))
 	if not is_inside_tree(): return false
 	d.vira_volume(); _chamando.erase(pagina); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = f; s.position = p; add_child(s); ativos.append(s); s.acabou.connect(_saiu)
 	Game.combate.fx.clarao(p + Vector3(0, f.desenho * 0.5, 0.3), f.desenho * 1.7, 0.3, 1.1, 1.2); Game.combate.fx.respingo(p + Vector3(0, 0.4, 0), Vector3.UP, 5.0, 22, InkFx.AZUL, 0.16, 0.8); Game.combate.fx.onda(p, 1.4 + f.desenho * 0.6); Sound.toca("invoca"); invocou.emit(pagina); mudou.emit()

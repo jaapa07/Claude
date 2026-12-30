@@ -10,6 +10,7 @@ var dados := {}
 var limites := Vector2.ZERO
 var marcos := {}
 var pecas := {}                       # nome -> [nós]
+var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar no mundo
 var sol: DirectionalLight3D
 var zona := -1
 var _perfil := PackedVector2Array()
@@ -45,6 +46,7 @@ func monta(nome: String) -> void:
 	_colisores()
 	_agua()
 	_longe()
+	for l: Dictionary in dados.get("lacunas", []): var g := PaintGap.new(l); lacunas[g.id] = g; add_child(g)
 
 func altura(x: float) -> float:
 	for i in range(1, _perfil.size()):
@@ -256,13 +258,13 @@ func _colisores() -> void:
 
 func _agua() -> void:
 	for b in _buracos:
-		if b[3] != "rio": continue
+		if b[3] != "rio" and b[3] != "canal": continue
 		var p := PlaneMesh.new()
 		p.size = Vector2(b[1] - b[0] + 5.0, 60)
 		p.subdivide_width = 12; p.subdivide_depth = 40
 		var mi := MeshInstance3D.new()
 		mi.mesh = p
-		mi.position = Vector3((b[0] + b[1]) / 2.0, altura(b[0]) - 1.15, -16)
+		mi.position = Vector3((b[0] + b[1]) / 2.0, altura(b[0]) - (1.15 if b[3] == "rio" else 0.92), -16)
 		var m := shader("rio")
 		m.set_shader_parameter("margens", Vector2(b[0] + 0.25, b[1] - 0.25))
 		mi.material_override = m

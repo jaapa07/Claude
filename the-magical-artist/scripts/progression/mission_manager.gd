@@ -226,9 +226,12 @@ func _pintar_pessoa(p: Dictionary) -> void:
 # ---------------------------------------------------------------- papiros e portões
 func _papiro(p: Dictionary) -> void:
 	var s := PaintScroll.new(Vector2(p.tam[0], p.tam[1]), p.desenho); mundo.add_child(s); s.position = Vector3(p.pos[0], p.pos[1], p.pos[2]); s.rotation.y = deg_to_rad(p.get("giro", 0.0)); s._y = p.pos[1]; var j := Game.jogador; Game.hud.cala(); rito.sozinho = Game.auto; await rito.no_papiro(s, p.get("dist", 1.7)); rito.guarda()
-	if p.has("arma"): Game.dados.arma = p.arma
-	var d := await s.solta_desenho(func() -> Vector3: return j.global_position + Vector3(1.5, 1.7, 0.4), 0.95); if p.has("arma"): j.arma.equipa(p.arma)
-	d.vira_volume(); Sound.toca("invoca"); Game.combate.fx.onda(j.global_position, 3.0); Game.combate.fx.clarao(j.global_position + Vector3(1.5, 1.7, 0.6), 2.6, 0.4, 1.1, 1.3); Game.cam.treme(0.3); s.enrola(); get_tree().create_timer(1.4, false).timeout.connect(s.queue_free); await espera(0.7)
+	if p.has("arma"):                                                                         # a arma sai do papel, dá a volta nele e finca no chão: a cor do mundo volta a partir dali
+		Game.dados.arma = p.arma; var b := WeaponBirth.new(); mundo.add_child(b); if p.has("cor"): b.fincou.connect(func(_o: Vector3) -> void: pinta_mundo(p.cor, 2.6, p.get("aura", 3.8)); rito.clareia(1.2))
+		await b.nasce(s, p.arma, p.get("titulo", ""), p.get("linha", "")); s.enrola()
+	else:
+		var d := await s.solta_desenho(func() -> Vector3: return j.global_position + Vector3(1.5, 1.7, 0.4), 0.95); d.vira_volume(); Sound.toca("invoca"); Game.combate.fx.onda(j.global_position, 3.0); Game.combate.fx.clarao(j.global_position + Vector3(1.5, 1.7, 0.6), 2.6, 0.4, 1.1, 1.3); Game.cam.treme(0.3); s.enrola(); await espera(0.7)
+	rito.clareia(); get_tree().create_timer(1.4, false).timeout.connect(s.queue_free)
 	if p.has("pagina"): Game.ganha_pagina(p.pagina)
 
 func _poe_portao(marco: String, desenho: String) -> void:

@@ -17,6 +17,7 @@ var mat := ShaderMaterial.new()
 var desvanece := 0.0                     # 0..1, some o traço inteiro (pinturas)
 var _some_vel := 0.0
 var afila := 0.12                        # metros até a ponta afinar
+var entra := 0.10                        # metros até o começo ganhar largura (fitas largas pedem mais)
 
 func _init() -> void:
 	mat.shader = preload("res://assets/shaders/brush.gdshader"); mesh = _im; material_override = mat; top_level = true; cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; extra_cull_margin = 50.0
@@ -74,7 +75,7 @@ func _process(dt: float) -> void:
 			var l := _lado[i].lerp(_lado[i + 1], u)
 			if l.length_squared() < 1e-6: l = dir.cross(olho - p)
 			l = l.normalized(); var comp := lerpf(_comp[i], _comp[i + 1], u); var idade := clampf((_agora - lerpf(_t[i], _t[i + 1], u)) / vida, 0.0, 1.0) if vida > 0.0 else 0.0
-			var ate := (_comp[n - 1] - comp); var ini := comp - _comp[0]; var w := lerpf(_w[i], _w[i + 1], u) * 0.5 * smoothstep(0.0, 0.10, ini + 0.02) * (smoothstep(-0.02, afila, ate) * 0.85 + 0.15)
+			var ate := (_comp[n - 1] - comp); var ini := comp - _comp[0]; var w := lerpf(_w[i], _w[i + 1], u) * 0.5 * smoothstep(0.0, entra, ini + 0.02) * (smoothstep(-0.02, afila, ate) * 0.85 + 0.15)
 			if vida > 0.0: w *= 1.0 - idade * idade * 0.85
 			_im.surface_set_color(Color(maxf(idade, desvanece), lerpf(_q[i], _q[i + 1], u), clampf(ate / minf(total, 0.8), 0.0, 1.0))); _im.surface_set_uv(Vector2(comp, 0.0)); _im.surface_add_vertex(p - l * w)
 			_im.surface_set_color(Color(maxf(idade, desvanece), lerpf(_q[i], _q[i + 1], u), clampf(ate / minf(total, 0.8), 0.0, 1.0))); _im.surface_set_uv(Vector2(comp, 1.0)); _im.surface_add_vertex(p + l * w)

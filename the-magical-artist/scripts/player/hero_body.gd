@@ -18,6 +18,8 @@ var alvo_livro := 0.0:
 	set(v): alvo_livro = v; if livro: livro.alvo = v
 var livro_solto := Vector3.INF           # posição livre do livro (golpe especial); INF = sobre a palma
 var olhar := Vector3.INF               # ponto do mundo para onde a cabeça se vira
+var pincel := Vector3.INF              # ponto do mundo que a mão direita persegue enquanto ele pinta
+var pincel_meio := Vector3.INF         # centro da pintura: o braço exagera o caminho em volta dele, como um maestro
 var _molas: Array[SpringChain] = []
 var _corpo: Array = []
 var _mat_rosto: ShaderMaterial
@@ -28,8 +30,14 @@ var _h_r := -1
 var _h_l := -1
 var _ossos_olhar := PackedInt32Array()
 var _q_olhar := Vector2.ZERO
+var _braco := PackedInt32Array()       # braço, antebraço e mão da direita
+var _tronco := PackedInt32Array()
+var _w_pincel := 0.0
+var _p_pincel := Vector3.ZERO
+var _v_pincel := Vector3.ZERO
 var _pisca := 2.0
 var _rosto := "normal"
+var _sopro := Vector3.ZERO             # rajada que passa pelo cabelo e pela capa
 var _livro_v := Vector3.ZERO
 var _livro_p := Vector3.INF
 var _tempo := 0.0
@@ -50,6 +58,7 @@ func _ready() -> void:
 	_enc_pena = Transform3D(Basis(Quaternion(e.pena.quat[0], e.pena.quat[1], e.pena.quat[2], e.pena.quat[3])), Vector3(e.pena.pos[0], e.pena.pos[1], e.pena.pos[2]))
 	_palma_l = Vector3(e.palma_L.pos[0], e.palma_L.pos[1], e.palma_L.pos[2]); _palma_r = Vector3(e.palma_R.pos[0], e.palma_R.pos[1], e.palma_R.pos[2])
 	_h_r = skel.find_bone("hand_R"); _h_l = skel.find_bone("hand_L"); _ossos_olhar = [skel.find_bone("neck"), skel.find_bone("head")]
+	_braco = [skel.find_bone("arm_R"), skel.find_bone("fore_R"), _h_r]; _tronco = [skel.find_bone("spine"), skel.find_bone("chest")]
 	var tx: Texture2D = load("res://assets/weapons/objetos_cor.png")
 	pena = _objeto("res://assets/weapons/pena.glb", tx); livro = BookBody.new(); add_child(livro); livro.top_level = true
 
@@ -82,6 +91,9 @@ func ponta_da_pena() -> Vector3: return skel.global_transform * (skel.get_bone_g
 
 func osso(nome: String) -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone(nome)).origin
 
+## Uma rajada de vento (impactos, portais).
+func sopra(v: Vector3) -> void: _sopro = v
+
 func reinicia_molas() -> void:
 	for m in _molas: m.reinicia()
 	_livro_p = Vector3.INF
@@ -90,10 +102,10 @@ func reinicia_molas() -> void:
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.05)
 	if dt <= 0.0: return
-	_tempo += dt; _olha(dt); mix.atualiza(dt)
+	_tempo += dt; _olha(dt); _inclina(dt); mix.atualiza(dt); _pincela()
 	var mundo := skel.global_transform; var esc := PackedVector3Array(); var rs := PackedFloat32Array()
 	for c: Array in _corpo: esc.append(mundo * (skel.get_bone_global_pose(c[0]) * (c[1] as Vector3))); rs.append(float(c[2]) * global_transform.basis.get_scale().x)
-	var v := vento * (0.7 + 0.3 * sin(_tempo * 2.1) + 0.2 * sin(_tempo * 5.3)); var n := 2 if dt > 0.024 else 1
+	_sopro = _sopro.lerp(Vector3.ZERO, 1.0 - exp(-dt * 2.6)); var v := _sopro + vento * (0.7 + 0.3 * sin(_tempo * 2.1) + 0.2 * sin(_tempo * 5.3)); var n := 2 if dt > 0.024 else 1
 	for i in n:
 		for m in _molas: m.passo(dt / n, mundo, v, esc, rs)
 	_piscar(dt); _pena_e_livro(dt)
@@ -104,6 +116,36 @@ func _olha(dt: float) -> void:
 		var l := global_transform.affine_inverse() * olhar - Vector3(0, 1.45, 0); alvo = Vector2(clampf(atan2(l.x, maxf(l.z, 0.05)), -1.0, 1.0), clampf(-atan2(l.y, Vector2(l.x, l.z).length()), -0.6, 0.5))
 	_q_olhar = _q_olhar.lerp(alvo, 1.0 - exp(-dt * 7.0))
 	for i in 2: mix.extra[_ossos_olhar[i]] = Quaternion.from_euler(Vector3(_q_olhar.y, _q_olhar.x, 0) * (0.4 if i == 0 else 0.55))
+
+# ---------------------------------------------------------------- o braço que pinta: o corpo se vira, o ombro aponta e a pena mira onde a tinta corre
+func _inclina(dt: float) -> void:
+	_w_pincel = move_toward(_w_pincel, 1.0 if pincel.is_finite() else 0.0, dt * 3.0)
+	if _w_pincel <= 0.0:
+		for b in _tronco: mix.extra.erase(b)
+		_v_pincel = Vector3.ZERO; return
+	if pincel.is_finite():
+		if _w_pincel < 0.05 and _v_pincel == Vector3.ZERO: _p_pincel = pincel
+		var k := 2 if dt > 0.02 else 1
+		for i in k: _v_pincel += ((pincel - _p_pincel) * 150.0 - _v_pincel * 19.0) * dt / k; _p_pincel += _v_pincel * dt / k
+	var l := global_transform.affine_inverse() * _largo(1.7) - Vector3(0, 1.05, 0); var w := _w_pincel * _w_pincel * (3.0 - 2.0 * _w_pincel); var y := clampf(atan2(l.x, maxf(l.z, 0.4)), -0.8, 0.8); var x := clampf(-atan2(l.y, Vector2(l.x, l.z).length()), -0.8, 0.5)
+	mix.extra[_tronco[0]] = Quaternion.from_euler(Vector3(x * 0.20, y * 0.28, -y * 0.16) * w); mix.extra[_tronco[1]] = Quaternion.from_euler(Vector3(x * 0.26, y * 0.34, -y * 0.12) * w)
+
+func _largo(ganho: float) -> Vector3: return pincel_meio + (_p_pincel - pincel_meio) * ganho if pincel_meio.is_finite() else _p_pincel
+
+func _gira(osso_: int, de: Vector3, para: Vector3, peso := 1.0, maximo := PI) -> void:
+	if de.length_squared() < 1e-8 or para.length_squared() < 1e-8: return
+	var a := de.normalized(); var b := para.normalized(); if a.dot(b) > 0.99999 or a.dot(b) < -0.999: return
+	var q := Quaternion(a, b); q = Quaternion.IDENTITY.slerp(q, minf(peso, maximo / maxf(q.get_angle(), 0.001)))
+	var g := skel.get_bone_global_pose(osso_).basis.get_rotation_quaternion(); var pai := skel.get_bone_global_pose(skel.get_bone_parent(osso_)).basis.get_rotation_quaternion(); skel.set_bone_pose_rotation(osso_, (pai.inverse() * q * g).normalized())
+
+func _pincela() -> void:
+	if _w_pincel <= 0.0: return
+	var w := _w_pincel * _w_pincel * (3.0 - 2.0 * _w_pincel); var inv := skel.global_transform.affine_inverse(); var alvo := inv * _p_pincel; var longe := inv * _largo(2.3)
+	var a := skel.get_bone_global_pose(_braco[0]).origin; var b := skel.get_bone_global_pose(_braco[1]).origin; var c := skel.get_bone_global_pose(_braco[2]).origin; var l1 := a.distance_to(b); var l2 := b.distance_to(c)
+	var dir := (longe - a).normalized(); var m := c.lerp(a + dir * (l1 + l2) * (0.84 + 0.12 * clampf(dir.y + 0.2, -0.5, 1.0)), w); var d := clampf(a.distance_to(m), absf(l1 - l2) + 0.01, l1 + l2 - 0.002); var u := (m - a).normalized(); m = a + u * d
+	var cosa := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0); var polo := (b - a).normalized().lerp(Vector3(-0.75, -1.0, -0.25).normalized(), w); polo = (polo - u * polo.dot(u)).normalized(); var cot := a + u * l1 * cosa + polo * l1 * sqrt(1.0 - cosa * cosa)
+	_gira(_braco[0], b - a, cot - a); b = skel.get_bone_global_pose(_braco[1]).origin; c = skel.get_bone_global_pose(_braco[2]).origin; _gira(_braco[1], c - b, m - b)
+	var h := skel.get_bone_global_pose(_braco[2]); _gira(_braco[2], h.basis * _enc_pena.origin, alvo - h.origin, w * 0.9, 1.1)
 
 func _piscar(dt: float) -> void:
 	_pisca -= dt

@@ -56,6 +56,8 @@ func esboca(v: float) -> void: mat.set_shader_parameter("esboco", v)
 
 ## Um ponto do papel, em metros do mundo (u, v de 0 a 1 dentro do desenho).
 func ponto(u: float, v: float) -> Vector3: var x := lerpf(area.x, area.z, u); var y := lerpf(area.y, area.w, v); return global_transform * Vector3((x - 0.5) * tam.x, -y * tam.y, 0.04)
+## O mesmo ponto no plano do papiro (x, y locais, em metros).
+func local(u: float, v: float) -> Vector2: return Vector2((lerpf(area.x, area.z, u) - 0.5) * tam.x, -lerpf(area.y, area.w, v) * tam.y)
 func centro() -> Vector3: return ponto(0.5, 0.5)
 func altura_desenho() -> float: return (area.w - area.y) * tam.y
 
