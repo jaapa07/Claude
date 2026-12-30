@@ -40,6 +40,8 @@ def mata():
     P('toca', 134.0, -7.4, 0, 1., marca='toca'); f.marcos['porta_toca'] = [134.0, 5.0, -2.5, 0]
     for n, x, z, y_, e in (('cedro_b', 119.4, -7.8, 60, 1.1), ('cedro_a', 124.6, -9.8, 0, 1.1), ('cedro_a', 144.4, -9.0, 40, 1.1), ('cedro_b', 149.8, -7.0, 10, 1.1), ('cedro_a', 128.0, -18., 80, 1.1), ('cedro_a', 140.4, -18.5, 10, 1.15), ('cedro_a', 153.6, -11.5, 160, 1.1)): cedro(n, x, z, y_, e)
     for n, x, z, y_, e in (('rocha_a', 118.4, -4.6, 0, 1.05), ('rocha_b', 122.6, -5.4, 40, 1.1), ('rocha_c', 121.6, 4.2, 0, 1.2), ('raizes_chao', 126.0, -3.4, 0, 1.3), ('rocha_a', 142.2, -5.2, 130, 1.1), ('rocha_c', 141.4, 4.4, 30, 1.2), ('tronco_caido', 128.4, 4.8, 4, .9), ('lanterna_pedra', 147.0, -3.8, 0, 1.15)): P(n, x, z, y_, e)
+    # ---- baús que cada poder abre (scripts/world/ink_lock.gd); o do Olho e o da mancha pedem que ele olhe com calma
+    f.fechaduras = [dict(id=i, que='bau', abre=a, x=x, z=-2.1, yaw=yw, premios=['gota', 'coracao', 'pena'], **k) for i, a, x, yw, k in (('selo_beira', 'pincel', -8.6, 6, dict(selo='selo_circulo')), ('cipo_cedros', 'onca', 28.2, -6, {}), ('rabisco_clareira', 'olho', 74.6, 0, {}), ('tranca_toca', 'mancha_viva', 127.6, 0, {}), ('selo_fim', 'pincel', 146.2, 4, dict(selo='selo_circulo')))]
     # ---- marcos sem peça
     for k, x, z in (('inicio', 2., .3), ('lanterna_rasgada', 6., -2.5), ('neblina', 17., 0.), ('pegada_1', 21., .4), ('luta_1', 33., 0.), ('rastros', 38.5, .2), ('encruzilhada', 60., 0.), ('emboscada', 72., 0.), ('salto', 95.4, 0.), ('riacho', 107.3, 0.), ('luta_toca', 132., 0.), ('fim', 147., 0.)): f.marcos[k] = [x, float(f.cam(x)), z, 0]
     f.lampadas = [dict(id='beira', x=6.0, z=-2.5)]
