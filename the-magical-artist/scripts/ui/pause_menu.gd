@@ -12,7 +12,7 @@ func abre() -> void:
 	if visible: return
 	for c in get_children(): remove_child(c); c.queue_free()
 	get_tree().paused = true; visible = true; var f := ColorRect.new(); f.color = Color(0.03, 0.035, 0.09, 0.74); UiKit.cheio(f); add_child(f); f.mouse_filter = Control.MOUSE_FILTER_STOP; add_child(UiKit.figura(UiKit.tx("respingo.png"), Rect2(margem.x - 190, -210, 640, 640), Color(UiKit.TINTA, 0.85)))
-	var t := UiKit.rotulo("Pausa", 78, UiKit.PAPEL, "titulo"); t.position = Vector2(margem.x + 60, margem.y + 40); add_child(t); _menu = BrushMenu.new([{"id": "continua", "texto": "Continuar"}, {"id": "ponto", "texto": "Voltar ao último ponto"}, {"id": "musica", "texto": "Música", "valor": Game.opcoes.musica}, {"id": "efeitos", "texto": "Efeitos", "valor": Game.opcoes.efeitos}, {"id": "menu", "texto": "Sair para o início"}], 560, 82, 40); _menu.position = Vector2(margem.x + 70, 190); add_child(_menu)
+	var t := UiKit.rotulo("Pausa", 78, UiKit.PAPEL, "titulo"); t.position = Vector2(margem.x + 60, margem.y + 40); add_child(t); _menu = BrushMenu.new([{"id": "continua", "texto": "Continuar"}, {"id": "ponto", "texto": "Voltar ao último ponto"}] + BrushMenu.ajustes() + [{"id": "menu", "texto": "Sair para o início"}], 560, 70, 38); _menu.position = Vector2(margem.x + 70, 166); add_child(_menu)
 	_menu.escolheu.connect(_escolheu); _menu.ajustou.connect(func(id: String, v: float) -> void: Game.opcoes[id] = v; Game.aplica_opcoes(true)); _comandos(); Sound.toca("papel", -4.0); modulate.a = 0.0; create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(self, "modulate:a", 1.0, 0.15)
 
 func fecha() -> void: if visible: visible = false; get_tree().paused = false

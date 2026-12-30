@@ -94,6 +94,7 @@ func _leva(alvo: Vector2) -> void:
 	var ini := _i; var h0 := w.hs[_i]; var sobe: float = float(MapWork.LADEIRA[w.que]) * MapWork.COL; var livre: bool = w.d.get("livre", false)
 	for c in range(_i + 1, k + 1):
 		var x := w.de + c * MapWork.COL; var u := float(c) / n; var y := lerpf(h0, alvo.y, float(c - ini) / (k - ini)); y = clampf(y, w.hs[c - 1] - sobe, w.hs[c - 1] + sobe)
+		if Game.suave(): y = lerpf(y, w.guia(u), 0.40 * (1.0 - smoothstep(0.8, 2.2, absf(y - w.guia(u))))); y = clampf(y, w.hs[c - 1] - sobe, w.hs[c - 1] + sobe)      # a mão treme, a tinta endireita
 		if not livre: y = clampf(y, w.yb - sobe * (n - c), w.yb + sobe * (n - c))
 		if w.que == "escada": y = maxf(y, Game.nivel.terreno(minf(x, w.ate - 0.05)))
 		if livre: y = clampf(y, w.reta(u) - 1.6, w.reta(u) + 3.2)
@@ -101,7 +102,7 @@ func _leva(alvo: Vector2) -> void:
 		w.hs[c] = y; _i = c; _quieto = 0.0; _confere_gotas(x, y)
 
 func _no_borrao(x: float, y: float) -> bool:
-	for b: Array in w.d.get("borroes", []): if Vector2(x - lerpf(w.de, w.ate, b[0]), y - w.reta(b[0]) - float(b[1])).length() < float(b[2]): return true
+	for b: Array in w.d.get("borroes", []): if Vector2(x - lerpf(w.de, w.ate, b[0]), y - w.reta(b[0]) - float(b[1])).length() < float(b[2]) * (0.78 if Game.suave() else 1.0): return true
 	return false
 
 func _emperra(x: float, y: float) -> void:
@@ -111,7 +112,7 @@ func _emperra(x: float, y: float) -> void:
 func _confere_gotas(x: float, y: float) -> void:
 	var l: Array = w.d.get("gotas", [])
 	for q in l.size():
-		var g := gota(q); if pegas[q] or absf(g.x - x) > MapWork.COL or absf(g.y - y) > 0.62: continue
+		var g := gota(q); if pegas[q] or absf(g.x - x) > MapWork.COL or absf(g.y - y) > (1.05 if Game.suave() else 0.62): continue
 		pegas[q] = true; Sound.toca("pingo", 0.0, PaintGap.ESCALA[pegas.count(true) % 7]); _pinga(na_folha(g.x, g.y), 9, AZUL)
 func gota(q: int) -> Vector2: var u: float = w.d.gotas[q]; return Vector2(lerpf(w.de, w.ate, u), w.guia(u))
 
@@ -136,7 +137,7 @@ func _aqui(p: Vector2) -> Vector2: return get_global_transform().affine_inverse(
 
 func _pega(i: int, p: Vector2) -> void:
 	var q := na_folha(w.de + _i * MapWork.COL, w.hs[_i]); _tira_dica()
-	if _aqui(p).distance_to(q) > PEGA and _aqui(p).x > q.x: _brilha = 0.6; _quieto = 4.0; _toques += 1; _ajuda = _ajuda or _toques >= 3; return      # longe da ponta: ela pisca e chama
+	if _aqui(p).distance_to(q) > PEGA * (1.8 if Game.suave() else 1.0) and _aqui(p).x > q.x: _brilha = 0.6; _quieto = 4.0; _toques += 1; _ajuda = _ajuda or _toques >= 3; return      # longe da ponta: ela pisca e chama
 	_t_dedo = 0.0; _px = 0.0; _ultimo = Vector2.INF; _dedo = i; _fila.append(p)
 
 func _larga() -> void:

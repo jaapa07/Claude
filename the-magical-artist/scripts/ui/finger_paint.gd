@@ -48,6 +48,7 @@ func comeca(tintas: Array, mostra := false, sozinho := false) -> void:
 
 func acaba() -> void: ativo = false; _tira_dica()
 
+func _basta() -> float: return basta * (0.74 if Game.suave() else 1.0)
 func _papel() -> Rect2: return area if area.size.x > 1.0 else Rect2(Vector2.ZERO, size)
 
 ## O caminho de quem pinta tudo: três passadas, de lado a lado.
@@ -82,7 +83,7 @@ func _vai(q: Vector2) -> void: _px += q.distance_to(_p); _passa(_p, q); _v = _v.
 ## Risca de `a` até `b`: guarda no mapa e solta pingos.
 func _passa(a: Vector2, b: Vector2) -> void:
 	var c := _papel(); if c.size.y < 2.0: return
-	a -= c.position; b -= c.position; var r := c.size.y * raio; var e := Vector2(W, H) / c.size; var x0 := clampi(int((minf(a.x, b.x) - r) * e.x), 0, W - 1); var x1 := clampi(int((maxf(a.x, b.x) + r) * e.x) + 1, 0, W - 1); var y0 := clampi(int((minf(a.y, b.y) - r) * e.y), 0, H - 1); var y1 := clampi(int((maxf(a.y, b.y) + r) * e.y) + 1, 0, H - 1); var d := b - a; var l := maxf(d.length_squared(), 0.001)
+	a -= c.position; b -= c.position; var r := c.size.y * raio * (1.3 if Game.suave() else 1.0); var e := Vector2(W, H) / c.size; var x0 := clampi(int((minf(a.x, b.x) - r) * e.x), 0, W - 1); var x1 := clampi(int((maxf(a.x, b.x) + r) * e.x) + 1, 0, W - 1); var y0 := clampi(int((minf(a.y, b.y) - r) * e.y), 0, H - 1); var y1 := clampi(int((maxf(a.y, b.y) + r) * e.y) + 1, 0, H - 1); var d := b - a; var l := maxf(d.length_squared(), 0.001)
 	for y in range(y0, y1 + 1):
 		for x in range(x0, x1 + 1):
 			var q := Vector2((x + 0.5) / e.x, (y + 0.5) / e.y); var k := q.distance_to(a + d * clampf((q - a).dot(d) / l, 0.0, 1.0)) / r
@@ -93,7 +94,7 @@ func _passa(a: Vector2, b: Vector2) -> void:
 				_m[i] = v
 	_mudou = true; quanto = float(_n) / (W * H); var passos := int(d.length() / 46.0) + int(randf() < d.length() / 46.0 - int(d.length() / 46.0))
 	for i in mini(passos, 4): _pinga(c.position + a.lerp(b, randf()), d.normalized())
-	while _nota < NOTAS.size() and quanto > basta * (_nota + 1) / float(NOTAS.size()): Sound.toca("nota", -9.0, 0.75 * pow(2.0, NOTAS[_nota] / 12.0)); _nota += 1       # a folha se enche e a nota sobe
+	while _nota < NOTAS.size() and quanto > _basta() * (_nota + 1) / float(NOTAS.size()): Sound.toca("nota", -9.0, 0.75 * pow(2.0, NOTAS[_nota] / 12.0)); _nota += 1       # a folha se enche e a nota sobe
 
 func _pinga(q: Vector2, d: Vector2) -> void:
 	if _pingos.size() > 46: return
@@ -119,7 +120,7 @@ func _process(dt: float) -> void:
 			_so -= dt; _s = minf(_s + dt * 0.62, 1.0); var q := guia(_s); _passa(_p, q); _v = _v.lerp(q - _p, 0.4); _p = q
 		_som -= dt; if _v.length() > 5.0 and _som <= 0.0: _som = 0.24; Sound.toca("pena", -10.0 + minf(_v.length() * 0.06, 5.0), randf_range(0.85, 1.15))
 		_v = _v.lerp(Vector2.ZERO, minf(dt * 6.0, 1.0))
-		if quanto >= basta or _s >= 1.0: acaba(); Sound.toca(som, -5.0); pronto.emit()
+		if quanto >= _basta() or _s >= 1.0: acaba(); Sound.toca(som, -5.0); pronto.emit()
 	if _mudou: _mudou = false; _img.set_data(W, H, false, Image.FORMAT_L8, _m); tinta.update(_img)
 	for i in range(_pingos.size() - 1, -1, -1):
 		var g := _pingos[i]; g.t += dt; g.v.y += 900.0 * dt; g.p += g.v * dt; if g.t > 0.7: _pingos.remove_at(i)

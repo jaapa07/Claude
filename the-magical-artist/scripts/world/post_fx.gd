@@ -41,7 +41,7 @@ var _quadros := 0
 var _ruins := 0
 
 func _process(_dt: float) -> void:
-	if grau >= 3 or not OS.has_feature("template"): return
+	if fixo > 0 or grau >= 3 or not OS.has_feature("template"): return
 	var t := Time.get_ticks_msec()
 	if _desde == 0 or not DisplayServer.window_is_focused() or WarmUp.ocupado(): _desde = t + 3000; _quadros = 0; return      # espera a cena assentar
 	if t < _desde: return
@@ -53,19 +53,33 @@ func _process(_dt: float) -> void:
 	_aplica(); var c := ConfigFile.new(); c.set_value("tela", "grau", mini(grau, 2)); c.save("user://aparelho.cfg")      # na próxima vez já começa leve
 
 func _ready() -> void:
+	_msaa = get_viewport().msaa_3d
 	if not OS.has_feature("template"): return
 	if OS.has_feature("web") and DisplayServer.is_touchscreen_available(): get_viewport().msaa_3d = Viewport.MSAA_2X; RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW)      # tela pequena: a diferença quase não se vê
 	var c := ConfigFile.new()
 	if c.load("user://aparelho.cfg") == OK: grau = int(c.get_value("tela", "grau", 0))
 	if OS.has_feature("web") and DisplayServer.is_touchscreen_available(): grau = maxi(grau, 2)      # no celular já começa leve, em vez de travar primeiro e baixar depois
-	if grau > 0: _aplica()
+	_auto = grau; escolhe()
+
+var fixo := 0                                  # o que o jogador escolheu nas opções: 0 automático, 1 leve, 2 equilibrado, 3 bonito
+var _auto := 0
+static func celular() -> bool: return OS.has_feature("web") and DisplayServer.is_touchscreen_available()
+
+## O jogador escolheu o visual: vale na hora e não muda mais sozinho. A página cuida da resolução.
+func escolhe() -> void:
+	if fixo == 0: _auto = grau
+	fixo = int(Game.opcoes.visual); grau = _auto if fixo == 0 else [3, 2, 2][fixo - 1] if celular() else [2, 1, 0][fixo - 1]; _aplica()
+	if OS.has_feature("web"): JavaScriptBridge.eval("window.tmaVisual && window.tmaVisual(%d)" % fixo)
 
 ## 1 = sem alisar bordas e sombra menor; 2 = sem desfoque de lente (o brilho dos poderes fica); 3 = sem o brilho e com malhas mais simples ao longe
 func _aplica() -> void:
-	if grau >= 1: get_viewport().msaa_3d = Viewport.MSAA_DISABLED; RenderingServer.directional_shadow_atlas_set_size(1024, true)
-	if grau == 2 and tela.visible: nivel(2)
-	if grau >= 2: fundo.visible = false; if Game.nivel and Game.nivel.sol: Game.nivel.sol.directional_shadow_max_distance = 30.0      # a sombra do que está longe quase não se vê
-	if grau >= 3: nivel(1); get_viewport().mesh_lod_threshold = 6.0
+	var lindo := fixo == 3 and celular(); var v := get_viewport()                            # no celular, "bonito" devolve as bordas lisas e a sombra inteira
+	v.msaa_3d = Viewport.MSAA_2X if lindo or grau == 0 and celular() else Viewport.MSAA_DISABLED if grau >= 1 else _msaa
+	RenderingServer.directional_shadow_atlas_set_size(1024 if grau >= 1 and not lindo else 2048, true)
+	if tela.visible: nivel(1 if grau >= 3 else 2)
+	if Game.nivel and Game.nivel.sol: Game.nivel.sol.directional_shadow_max_distance = 30.0 if grau >= 2 and not lindo else 44.0      # a sombra do que está longe quase não se vê
+	v.mesh_lod_threshold = 6.0 if grau >= 3 else 1.0
+var _msaa := Viewport.MSAA_DISABLED
 
 ## Distância do que está nítido; perto e longe amolecem na mesma proporção, como numa lente.
 func foco(d: float) -> void:

@@ -20,7 +20,7 @@ window.ritmo = ({ tela, mede, niveis, toque }) => {
     if (soma < 2000) return;
     const fps = n * 1000 / soma, meta = teto ? 26.5 : 52; n = soma = 0; ruins = fps < meta && (teto || Math.abs(fps - 30) > .8) ? ruins + 1 : 0;      // 30 cravado sem o teto é o aparelho economizando bateria
     if (ruins > 1) {
-      ruins = 0; const q = niveis.qual(), ultima = q >= niveis.quantos - 1; valendo = t + 1500;
+      ruins = 0; const q = niveis.qual(), ultima = (niveis.fixo && niveis.fixo()) || q >= niveis.quantos - 1; valendo = t + 1500;
       if (!teto && (fps < 40 || ultima || q > 0)) teto = true; else if (!ultima) niveis.muda(q + 1);
     }
     if (placar) mostra(fps);

@@ -28,6 +28,8 @@ var _t_dedo := 0.0
 var _toques := 0
 var _ajuda := false                            # quem só toca, sem arrastar, também consegue pintar
 var _erro := 0.0
+var _preso := 0.0
+var _antes := 0.0
 var _medidas := 0
 var _cometa := 0.0
 var _fita := MeshInstance3D.new()
@@ -42,7 +44,7 @@ func cores(c: Color, l: Color) -> void: _mat.set_shader_parameter("cor", c); _ma
 ## Deixa um traço pronto e mostra a guia. O pincel já pode ir até o começo.
 func prepara(pts: PackedVector2Array) -> void:
 	_p = pts; _s = PackedFloat32Array([0.0]); for i in range(1, pts.size()): _s.append(_s[i - 1] + pts[i - 1].distance_to(pts[i]))
-	_total = maxf(_s[_s.size() - 1], 0.01); _quer = 0.0; _feito = 0.0; _toques = 0; _ajuda = false; _erro = 0.0; _medidas = 0; _cometa = 0.0; vel = 0.0; _ultimo = Vector2.INF; _monta(); _onde()
+	_total = maxf(_s[_s.size() - 1], 0.01); _quer = 0.0; _feito = 0.0; _toques = 0; _ajuda = false; _preso = 0.0; _antes = 0.0; _erro = 0.0; _medidas = 0; _cometa = 0.0; vel = 0.0; _ultimo = Vector2.INF; _monta(); _onde()
 	for q: Array in [["total", _total], ["feito", 0.0], ["larg", larg], ["cometa", 0.0], ["anel", 1.0]]: _mat.set_shader_parameter(q[0], q[1])
 	_fita.visible = true; create_tween().tween_method(func(v: float) -> void: _mat.set_shader_parameter("mostra", v), 0.0, 1.0, 0.22)
 
@@ -92,7 +94,7 @@ func _pega(i: int, p: Vector2) -> void: _dedo = i; _px = 0.0; _t_dedo = 0.0; _ul
 func _larga() -> void:
 	_dedo = -2; _ultimo = Vector2.INF
 	if _px < 22.0 and _t_dedo < 0.35: _toques += 1; if _toques >= 2: _ajuda = true
-	if _quer > _total * 0.88: _quer = _total                                                     # faltava um dedinho
+	if _quer > _total * (0.70 if Game.suave() else 0.88): _quer = _total                                                     # faltava um dedinho
 
 func _no_plano(q: Vector2) -> Vector2:
 	var cam := get_viewport().get_camera_3d(); if cam == null: return Vector2.INF
@@ -100,10 +102,10 @@ func _no_plano(q: Vector2) -> Vector2:
 	if absf(d.z) < 1e-4: return Vector2.INF
 	var p := o - d * (o.z / d.z); return Vector2(p.x, p.y)
 
-## Quanto o dedo pode passar longe do traço: 13% da altura da tela, em metros do desenho.
+## Quanto o dedo pode passar longe do traço: 13% da altura da tela (22% com o pincel suave), em metros do desenho.
 func _folga() -> float:
 	var cam := get_viewport().get_camera_3d(); if cam == null: return 0.4 * escala
-	var c := global_transform * Vector3(em(_quer).x, em(_quer).y, 0.0); var px := cam.unproject_position(c).distance_to(cam.unproject_position(c + cam.global_basis.y)); return 0.135 * get_viewport().get_visible_rect().size.y / maxf(px, 1.0)
+	var c := global_transform * Vector3(em(_quer).x, em(_quer).y, 0.0); var px := cam.unproject_position(c).distance_to(cam.unproject_position(c + cam.global_basis.y)); return (0.22 if Game.suave() else 0.135) * get_viewport().get_visible_rect().size.y / maxf(px, 1.0)
 
 func _segue(q: Vector2, folga: float) -> void:
 	var l := _no_plano(q); if l == Vector2.INF: return
@@ -114,18 +116,26 @@ func _segue(q: Vector2, folga: float) -> void:
 		a += passo
 	if melhor < folga: _quer = onde; _erro += melhor; _medidas += 1; tocando = true
 
+## Pincel suave: o dedo pode riscar em qualquer canto da tela, sem tapar o desenho. Vale o quanto ele andou no sentido do traço.
+func _de_longe(a: Vector2, b: Vector2) -> void:
+	var p := _no_plano(a); var q := _no_plano(b); if p == Vector2.INF or q == Vector2.INF: return
+	var d := q - p; var k := d.dot(_tan(_quer)); if k > d.length() * 0.3: _quer = minf(_quer + k * 1.1, _total); tocando = true
+
 func _process(dt: float) -> void:
 	if not _fita.visible and not _ativo: return
-	dt = minf(dt, 0.05); _t_dedo += dt; var folga := _folga() if _ativo else 1.0; tocando = tocando and _dedo != -2
+	dt = minf(dt, 0.05); _t_dedo += dt; var folga := _folga() if _ativo else 1.0; var suave := Game.suave(); tocando = tocando and _dedo != -2
 	if _ativo:
 		if sozinho: _quer = minf(_quer + dt * 4.6 * escala, _total)
 		elif _ajuda: _quer = minf(_quer + dt * 2.6 * escala, _total)
 		for q in _fila:
+			var ia := _quer; var de := _ultimo
 			if _ultimo != Vector2.INF:                                                      # um risco rápido chega em poucos pontos: preenche o meio
 				var n := clampi(int(_ultimo.distance_to(q) / 26.0), 0, 24)
 				for i in n: _segue(_ultimo.lerp(q, float(i + 1) / (n + 1)), folga)
 			_segue(q, folga); _ultimo = q
-		_fila.clear()
+			if suave and _quer - ia < 0.001 * escala and de != Vector2.INF: _de_longe(de, q)
+		_fila.clear(); if suave and not sozinho and _quer > _total * 0.92: _quer = _total
+		_preso = 0.0 if _dedo == -2 or _quer > _antes else _preso + dt; _antes = _quer; if suave and _preso > 2.5: _ajuda = true      # o dedo está ali e a tinta não anda: ela termina sozinha
 		if _dedo != -1 and not sozinho:                                                   # teclado e controle: apontar no sentido do traço, ou segurar um botão
 			var d := Game.direcao() * Vector2(1, -1); var k := 0.0
 			if d.length() > 0.3: var a := d.normalized().dot(_tan(_quer)); k = 0.45 + 0.55 * a if a > 0.2 else 0.0

@@ -4,7 +4,7 @@ extends Control
 
 signal escolheu(id: String)
 signal ajustou(id: String, valor: float)
-var itens: Array = []                          # {id, texto, valor?}
+var itens: Array = []                          # {id, texto, valor? (barra) ou escolhas? e qual? (lista de nomes)}
 var alt := 74.0
 var larg := 520.0
 var ativo := true
@@ -13,14 +13,20 @@ var cor := UiKit.PAPEL
 var _i := 0
 var _nos: Array[Label] = []
 var _barras := {}
+var _qual := {}                                # a escolha escrita à direita
 var _faixa := UiKit.figura(null, Rect2())
 var _y := 0.0
+
+## As linhas de ajuste, iguais no início e na pausa.
+static func ajustes() -> Array:
+	return [{"id": "musica", "texto": "Música", "valor": Game.opcoes.musica}, {"id": "efeitos", "texto": "Efeitos", "valor": Game.opcoes.efeitos}, {"id": "visual", "texto": "Visual", "escolhas": ["Automático", "Leve", "Equilibrado", "Bonito"], "qual": int(Game.opcoes.visual)}, {"id": "pincel", "texto": "Pincel", "escolhas": ["Firme", "Suave"], "qual": int(Game.suave())}]
 
 func _init(lista: Array, l := 520.0, a := 74.0, t := 42) -> void:
 	itens = lista; larg = l; alt = a; letra = t; mouse_filter = Control.MOUSE_FILTER_IGNORE; size = Vector2(larg, alt * itens.size()); process_mode = Node.PROCESS_MODE_ALWAYS; _faixa.texture = UiKit.tx("faixa.png"); _faixa.size = Vector2(larg + 60, alt * 1.08); _faixa.modulate = Color("1f4fd0"); add_child(_faixa)
 	for i in itens.size():
 		var n := UiKit.rotulo(itens[i].texto, letra, cor, "titulo", 10); n.position = Vector2(28, i * alt + (alt - letra * 1.45) / 2); add_child(n); _nos.append(n)
 		if itens[i].has("valor"): var b := BrushBar.new(Vector2(larg * 0.42, 28), Color("173fc4"), Color("4fb4ff"), "barra_fina.png"); b.position = Vector2(larg * 0.52, i * alt + alt / 2 - 14); b.poe(itens[i].valor, true); add_child(b); _barras[i] = b
+		elif itens[i].has("escolhas"): var e := UiKit.rotulo("", letra, Color("8fd0ff"), "titulo", 10); e.position = Vector2(larg * 0.52, n.position.y); add_child(e); _qual[i] = e; _escreve(i)
 	_y = 0.0; _marca(0, true)
 
 func _marca(i: int, calado := false) -> void:
@@ -36,8 +42,12 @@ func _em(p: Vector2) -> int:
 
 func _muda(i: int, v: float) -> void: itens[i].valor = clampf(v, 0.0, 1.0); (_barras[i] as BrushBar).poe(itens[i].valor, true); ajustou.emit(itens[i].id, itens[i].valor); Sound.toca("vira", -6.0)
 
+func _escreve(i: int) -> void: (_qual[i] as Label).text = str(itens[i].escolhas[int(itens[i].qual)])
+func _troca(i: int, d: int) -> void: itens[i].qual = posmod(int(itens[i].qual) + d, (itens[i].escolhas as Array).size()); _escreve(i); ajustou.emit(itens[i].id, float(itens[i].qual)); Sound.toca("vira", -6.0)
+
 func _aperta(i: int, p := Vector2.INF) -> void:
 	_marca(i)
+	if itens[i].has("escolhas"): _troca(i, 1); return
 	if itens[i].has("valor"):
 		if p.is_finite(): var q := get_global_transform().affine_inverse() * p; _muda(i, snappedf((q.x - larg * 0.52) / (larg * 0.42), 0.1))
 		else: _muda(i, 0.0 if float(itens[i].valor) >= 0.99 else float(itens[i].valor) + 0.1)
@@ -55,6 +65,7 @@ func _input(e: InputEvent) -> void:
 	elif e.is_action_pressed("frente"): get_viewport().set_input_as_handled(); _marca((_i + 1) % itens.size())
 	elif e.is_action_pressed("fundo"): get_viewport().set_input_as_handled(); _marca((_i + itens.size() - 1) % itens.size())
 	elif itens[_i].has("valor") and (e.is_action_pressed("direita") or e.is_action_pressed("esquerda")): get_viewport().set_input_as_handled(); _muda(_i, float(itens[_i].valor) + (0.1 if e.is_action_pressed("direita") else -0.1))
+	elif itens[_i].has("escolhas") and (e.is_action_pressed("direita") or e.is_action_pressed("esquerda")): get_viewport().set_input_as_handled(); _troca(_i, 1 if e.is_action_pressed("direita") else -1)
 	elif e.is_action_pressed("usar") or e.is_action_pressed("pular"): get_viewport().set_input_as_handled(); _aperta(_i)
 
 func _process(dt: float) -> void:

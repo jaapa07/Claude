@@ -36,7 +36,7 @@ var tempo := 1.0                               # velocidade do mundo (o livro ab
 var auto := false                              # robô de teste: as falas avançam sozinhas
 var continuar := false                         # o menu pediu o jogo salvo
 var do_zero := false                           # o menu pediu um jogo novo em outro cenário: monta de novo e começa pelo prólogo
-var opcoes := {"musica": 0.8, "efeitos": 0.9}
+var opcoes := {"musica": 0.8, "efeitos": 0.9, "visual": 0.0, "pincel": -1.0}      # visual: 0 automático, 1 leve, 2 equilibrado, 3 bonito; pincel: 1 suave, 0 firme, -1 conforme o aparelho
 var molhado := 0.0                             # segundos que o pincel ainda fica molhado no Azul
 var folga := 0.0                               # parte do dano que não pega nele, depois de cair na mesma luta
 var _congela := 0.0
@@ -87,10 +87,14 @@ func _le_opcoes() -> void:
 			if typeof(j.get(k)) == typeof(opcoes[k]): opcoes[k] = j[k]
 	aplica_opcoes.call_deferred()
 
+## O pincel perdoa mais: sempre no celular, e em qualquer aparelho se o jogador pedir.
+func suave() -> bool: return float(opcoes.pincel) > 0.5 or float(opcoes.pincel) < 0.0 and toque
+
 func aplica_opcoes(guarda := false) -> void:
 	for p: Array in [["Musica", "musica"], ["Efeitos", "efeitos"]]:
 		var i := AudioServer.get_bus_index(p[0])
 		if i >= 0: AudioServer.set_bus_volume_db(i, linear_to_db(maxf(opcoes[p[1]], 0.0001))); AudioServer.set_bus_mute(i, opcoes[p[1]] < 0.02)
+	if cam and cam.pos: cam.pos.escolhe()
 	if guarda:
 		var f := FileAccess.open(OPCOES, FileAccess.WRITE)
 		if f: f.store_string(JSON.stringify(opcoes)); f.close()
