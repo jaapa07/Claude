@@ -10,10 +10,9 @@ const CAMADA := 1 << 19                       # só o que está sendo esquentado
 ## Texturas que só entram em cena junto com um poder.
 const PINTURAS := ["res://assets/environments/veios.png", "res://assets/environments/folhas.png", "res://assets/weapons/objetos_cor.png", "res://assets/weapons/armas_cor.png", "res://assets/vfx/selo.png", "res://assets/vfx/letras.png"]
 static var _guarda := {}                       # caminho ou chave -> recurso: enquanto alguém segura, o motor não joga fora o que preparou
-static var _feito := false
-
-var _passo := 0
-var _total := 1
+static var _prontos := {}                      # o que já foi desenhado: quem muda de capítulo só prepara o que falta
+## Efeitos que só existem de um capítulo em diante.
+const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2}
 
 static func shader(nome: String) -> Shader:
 	var a := SOMBREADORES + nome + ".gdshader"
@@ -34,43 +33,79 @@ func _segura(a: String) -> Resource:
 ## Os materiais simples das cenas: cada combinação é um efeito diferente para o aparelho.
 static func _simples() -> Array:
 	var l: Array = []
-	for k: Array in [[1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0], [1, 1, 0, 1, 0, 0], [0, 1, 1, 0, 0, 0], [0, 1, 1, 0, 1, 0], [1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 2], [1, 1, 0, 0, 0, 3]]:
-		var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.cull_mode = BaseMaterial3D.CULL_DISABLED if k[5] != 2 else BaseMaterial3D.CULL_BACK; m.vertex_color_use_as_albedo = k[0] == 1
-		if k[1]: m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		if k[3]: m.no_depth_test = true
-		if k[4]: m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		if k[5] == 1: m.disable_fog = true
-		if k[5] == 3: m.vertex_color_is_srgb = true
+	for k: String in ["c", "", "cb", "b", "ct", "t", "ctz", "cn", "n", "nb", "tp", "cs"]:                                             # c: cor nos vértices; b: some de costas; t: deixa ver através; z: na frente de tudo; n: sem névoa; p: brilho que olha para a câmera; s: cor da pintura
+		var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.vertex_color_use_as_albedo = "c" in k; m.no_depth_test = "z" in k; m.disable_fog = "n" in k; m.vertex_color_is_srgb = "s" in k
+		if "b" not in k: m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		if "t" in k: m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		if "p" in k: m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD; m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 		l.append(m)
 	return l
 
-func aquece(cam: Camera3D) -> void:
-	if _feito or DisplayServer.get_name() == "headless": queue_free(); return
-	_feito = true; cam.add_child(self); var ve := cam.cull_mask; cam.cull_mask = CAMADA; position = Vector3(0, 0, -2.4); var t0 := Time.get_ticks_msec()
-	var tarefas: Array[Callable] = []; var espaco: Array = []; var tela: Array = []
+## Os materiais que vêm dentro dos arquivos 3D nunca aparecem (o jogo troca pelos dele), mas o motor os prepara ao abrir cada arquivo: basta guardar um de cada.
+static func _dos_arquivos() -> void:
+	for c in 2: for q in 2: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = c == 1; m.cull_mode = BaseMaterial3D.CULL_DISABLED if q else BaseMaterial3D.CULL_BACK; _guarda["arquivo%d%d" % [c, q]] = m
+
+## Os nomes escritos nos capítulos até o n: páginas, bichos e pinturas que este jogador pode encontrar. Os arquivos dos seguintes podem nem ter chegado.
+static func _nomes_do_capitulo(n: int) -> Dictionary:
+	var l := {}; var r := RegEx.create_from_string("[a-z_0-9]+")
+	for k in range(1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
+	return l
+
+## Quem mora neste capítulo (e nos anteriores do mesmo lugar) e os fundos pintados do cenário. As pinturas deles são as maiores do jogo.
+static func _gente(n: int) -> Array:
+	var t := JSON.stringify(Chapters.le(n)) + JSON.stringify(Chapters.antes_no_lugar(n)) + JSON.stringify(Chapters.brindes(n)) + FileAccess.get_file_as_string("res://data/fases/%s.json" % Chapters.fase(n)); var usa := {}; var l: Array = []
+	for m in RegEx.create_from_string("[a-z_0-9]+").search_all(t): usa[m.get_string()] = true; usa[Cast.modelo(m.get_string())] = true
+	for p: String in ["moradores", "mascareiro", "festa"]:
+		for a: String in _nomes("res://assets/characters/%s/" % p, ".glb") + _nomes("res://assets/characters/%s/" % p, ".png") + _nomes("res://assets/characters/%s/" % p, ".webp"):
+			if usa.has(a.get_file().get_basename().trim_suffix("_cor").trim_suffix("_mapa")) or p == "mascareiro" and n == 4 or p == "festa" and Chapters.fase(n) == "festa": l.append(a)
+	for a: String in _nomes("res://assets/environments/fundos/", ".webp"): if usa.has(a.get_file().get_basename()) or usa.has(a.get_file().get_basename().trim_prefix("bg_")): l.append(a)
+	return l
+
+func aquece(cam: Camera3D, capitulo := 1) -> void:
+	if DisplayServer.get_name() == "headless": queue_free(); return
+	cam.add_child(self); var ve := cam.cull_mask; cam.cull_mask = CAMADA; position = Vector3(0, 0, -2.4); var t0 := Time.get_ticks_msec()
+	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "escudo2", "defensor", "respingo", "ladrao", "coracao", "gota", "pena"]: usa[p] = true
+	var l := {}; var cl := CanvasLayer.new(); cl.layer = -20; add_child(cl)                     # chave -> o que fazer
 	for a: String in _nomes(SOMBREADORES, ".gdshader"):
-		var s := _segura(a) as Shader; if s == null: continue
-		(tela if s.get_mode() == Shader.MODE_CANVAS_ITEM else espaco).append(s)
-	for s: Shader in espaco:
-		if not s.resource_path.contains("pos_fundo"): var m := ShaderMaterial.new(); m.shader = s; tarefas.append(_placa.bind(m, s.code.contains("INSTANCE_CUSTOM") or s.resource_path.get_file().get_basename() in LOTES))
-	for m: Material in _simples(): _guarda[m] = m; tarefas.append(_placa.bind(m, false))
-	var cl := CanvasLayer.new(); cl.layer = -20; add_child(cl)
-	for s: Shader in tela:
-		if not s.resource_path.contains("pos_"): tarefas.append(_quadrinho.bind(cl, s))
-	for d: Dictionary in InkWeapon.TIPOS.values(): tarefas.append(_modelo.bind(d.glb, d.tex))
-	for a: String in _nomes("res://assets/creatures/", ".glb"): tarefas.append(_modelo.bind(a, a.replace(".glb", "_cor.png")))
-	for a: String in PINTURAS + _nomes("res://assets/parchment/", ".png"): tarefas.append(_pintura.bind(cl, a))
-	for a: String in SummonManager.IA.values() + CombatManager.TIPOS.values(): tarefas.append(_segura.bind(a))
-	for a: String in _nomes("res://audio/sfx/", ".ogg"): tarefas.append(Sound._som.bind("sfx/" + a.get_file().get_basename()))
-	_total = tarefas.size(); var i := 0
-	while i < _total:
-		var q := 0
-		while i < _total and q < POR_QUADRO: tarefas[i].call(); i += 1; q += 1
-		_avisa(float(i) / _total); await get_tree().process_frame
-		if not is_inside_tree(): return
+		var n := a.get_file().get_basename()
+		if int(DESDE.get(n, 1)) > capitulo or n.begins_with("pos_"): continue
+		l[a] = _efeito.bind(cl, a)
+	var i := 0; _dos_arquivos()
+	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
+	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
+	for a: String in _nomes("res://assets/creatures/", ".glb"): if usa.has(a.get_file().get_basename()): l[a] = _modelo.bind(a, a.replace(".glb", "_cor.png"))
+	for a: String in PINTURAS + _nomes("res://assets/ui/", ".png") + _nomes("res://assets/ui/", ".webp") + _nomes("res://assets/ui/icones/", ".png") + _nomes("res://assets/ui/tracos/", ".png"): l[a] = _pintura.bind(cl, a)
+	for a: String in _nomes("res://assets/ui/retratos/", ".webp") + _nomes("res://assets/ui/veios/", ".png"):
+		var n := a.get_file().get_basename(); if usa.has(n) or usa.has(n.get_slice("_", 0)) and capitulo > 1 or n.begins_with("heroi"): l[a] = _pintura.bind(cl, a)
+	for a: String in _nomes("res://assets/parchment/", ".png"): if usa.has(a.get_file().get_basename().trim_prefix("ordem_")): l[a] = _pintura.bind(cl, a)
+	for k: String in SummonManager.IA: if k == "arma" or k == "mancha" or usa.has(k): l[SummonManager.IA[k]] = _segura.bind(SummonManager.IA[k])
+	for k: String in CombatManager.TIPOS: if usa.has(k): l[CombatManager.TIPOS[k]] = _segura.bind(CombatManager.TIPOS[k])
+	for a: String in _nomes("res://audio/sfx/", ".ogg"): l[a] = _ouve.bind("sfx/" + a.get_file().get_basename())
+	for k in 3: l["figura%d" % k] = _figura.bind(k)
+	for a: String in _gente(capitulo): l[a] = _traz.bind(cl, a)
+	for a: String in _nomes("res://scripts/story/", ".gd") + _nomes("res://scripts/story/", ".gdc"): if usa.has(a.get_file().get_basename()): l[a] = _segura.bind(a.replace(".gdc", ".gd"))
+	var musicas := WarmMusic.quais(usa); for k: String in musicas: if ResourceLoader.exists("res://audio/musica/%s.ogg" % k): l["musica " + k] = _ouve.bind("musica/" + k)
+	for k: String in _prontos: l.erase(k)
+	var chaves := l.keys(); i = 0
+	while i < chaves.size():
+		for q in mini(POR_QUADRO, chaves.size() - i): l[chaves[i]].call(); _prontos[chaves[i]] = true; i += 1
+		_avisa(float(i) / chaves.size()); await get_tree().process_frame
 	for k in 6: await get_tree().process_frame
-	cam.cull_mask = ve
-	print("efeitos prontos: %d em %d ms" % [_total, Time.get_ticks_msec() - t0]); queue_free()
+	cam.cull_mask = ve; print("efeitos prontos: %d em %d ms" % [chaves.size(), Time.get_ticks_msec() - t0]); get_tree().current_scene.add_child(WarmMusic.new(musicas.filter(func(k: String) -> bool: return not _prontos.has("musica " + k)))); queue_free()
+
+## No navegador o som é decodificado inteiro na primeira vez que toca: melhor agora do que no meio do golpe.
+static func _ouve(nome: String) -> void:
+	var s := Sound._som(nome)
+	if s and OS.has_feature("web") and not AudioServer.is_stream_registered_as_sample(s): AudioServer.register_stream_as_sample(s)
+
+func _traz(cl: CanvasLayer, a: String) -> void:
+	if a.ends_with(".glb"): _segura(a)
+	else: _pintura(cl, a)
+
+func _efeito(cl: CanvasLayer, a: String) -> void:
+	var s := _segura(a) as Shader; var m := ShaderMaterial.new(); m.shader = s
+	if s.get_mode() == Shader.MODE_CANVAS_ITEM: _quadrinho(cl, m)
+	else: _placa(m, s.code.contains("INSTANCE_CUSTOM") or a.get_file().get_basename() in LOTES)
 
 static func pronto() -> void:
 	if OS.has_feature("web"): JavaScriptBridge.eval("window.jogoPronto&&window.jogoPronto(1)")
@@ -97,8 +132,18 @@ func _placa(m: Material, lote: bool) -> void:
 	for i in 2: mm.set_instance_transform(i, Transform3D.IDENTITY); mm.set_instance_color(i, Color.WHITE); mm.set_instance_custom_data(i, Color(0, 0, 0, 0))
 	var b := MultiMeshInstance3D.new(); b.multimesh = mm; b.material_override = m; b.extra_cull_margin = 8.0; b.layers = CAMADA; n.add_child(b)
 
-func _quadrinho(cl: CanvasLayer, s: Shader) -> void:
-	var r := ColorRect.new(); r.size = Vector2(3, 3); var m := ShaderMaterial.new(); m.shader = s; r.material = m; cl.add_child(r); _some(r)
+## Os riscos do golpe, a gota da mancha e o letreiro das fechaduras: figuras soltas, sempre na frente de tudo.
+func _figura(k: int) -> void:
+	var n: Node3D
+	if k == 2: var r := Label3D.new(); r.text = "Aa"; r.font = UiKit.fonte("titulo"); r.font_size = 42; r.outline_size = 14; r.no_depth_test = true; r.billboard = BaseMaterial3D.BILLBOARD_ENABLED; r.layers = CAMADA; n = r
+	else: var s := Sprite3D.new(); s.texture = UiKit.tx("risco.png"); s.shaded = false; s.no_depth_test = true; s.pixel_size = 0.0004; s.billboard = BaseMaterial3D.BILLBOARD_ENABLED if k else BaseMaterial3D.BILLBOARD_DISABLED; s.layers = CAMADA; n = s
+	add_child(n); _guarda["figura%d" % k] = n
+	for q in 3: await get_tree().process_frame
+	remove_child(n)                                # fica guardada, fora da cena
+
+func _simples_um(m: Material) -> void: _guarda[m] = m; _placa(m, false)
+func _quadrinho(cl: CanvasLayer, m: Material) -> void:
+	var r := ColorRect.new(); r.size = Vector2(3, 3); r.material = m; cl.add_child(r); _some(r)
 
 func _pintura(cl: CanvasLayer, a: String) -> void:
 	var t := _segura(a) as Texture2D; if t == null: return
@@ -110,3 +155,20 @@ func _modelo(a: String, cor: String) -> void:
 	var o: Node3D = c.instantiate(); add_child(o); o.scale = Vector3.ONE * 0.02; var t := _segura(cor) as Texture2D
 	for m in InkMaterials.malhas(o): m.material_override = InkMaterials.vivo(t); m.extra_cull_margin = 8.0; m.layers = CAMADA
 	_some(o)
+
+## As músicas chegam por último e decodificar uma leva uns 200 ms: cada uma é preparada com a tela coberta ou numa cena parada, antes de a luta pedir.
+class WarmMusic extends Node:
+	var _fila: Array = []
+	var _folga := 0.6
+
+	static func quais(usa: Dictionary) -> Array: return (["combate", "exploracao", "triste"] + ["chefe", "cacada", "danca", "festa", "festa_longe", "mata", "matilha", "noite", "noite_luta", "toca"].filter(func(k: String) -> bool: return usa.has(k))) if OS.has_feature("web") else []
+	func _init(fila: Array) -> void: process_mode = Node.PROCESS_MODE_ALWAYS; _fila = fila
+
+	func _process(dt: float) -> void:
+		if _fila.is_empty(): queue_free(); return
+		var calmo := Game.hud == null or Game.hud.pincel.coberta or Game.cena or Game.menu or get_tree().paused or (Game.combate != null and Game.combate.inimigos.is_empty())
+		_folga = _folga - dt if calmo else 0.6
+		if _folga > 0.0: return
+		_folga = 0.6; var k: String = _fila.pop_front()
+		if not ResourceLoader.exists("res://audio/musica/%s.ogg" % k): _fila.append(k); return
+		WarmUp._ouve("musica/" + k)

@@ -56,13 +56,15 @@ func _ready() -> void:
 	if not OS.has_feature("template"): return
 	if OS.has_feature("web") and DisplayServer.is_touchscreen_available(): get_viewport().msaa_3d = Viewport.MSAA_2X; RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW)      # tela pequena: a diferença quase não se vê
 	var c := ConfigFile.new()
-	if c.load("user://aparelho.cfg") == OK: grau = int(c.get_value("tela", "grau", 0)); _aplica()
+	if c.load("user://aparelho.cfg") == OK: grau = int(c.get_value("tela", "grau", 0))
+	if OS.has_feature("web") and DisplayServer.is_touchscreen_available(): grau = maxi(grau, 2)      # no celular já começa leve, em vez de travar primeiro e baixar depois
+	if grau > 0: _aplica()
 
-## 1 = sem alisar bordas e sombra menor; 2 = sem desfoque de lente; 3 = malhas mais simples ao longe
+## 1 = sem alisar bordas e sombra menor; 2 = sem desfoque de lente (o brilho dos poderes fica); 3 = sem o brilho e com malhas mais simples ao longe
 func _aplica() -> void:
 	if grau >= 1: get_viewport().msaa_3d = Viewport.MSAA_DISABLED; RenderingServer.directional_shadow_atlas_set_size(1024, true)
-	if grau >= 2: nivel(1)
-	if grau >= 3: get_viewport().mesh_lod_threshold = 6.0
+	if grau >= 2: fundo.visible = false; if Game.nivel and Game.nivel.sol: Game.nivel.sol.directional_shadow_max_distance = 30.0      # a sombra do que está longe quase não se vê
+	if grau >= 3: nivel(1); get_viewport().mesh_lod_threshold = 6.0
 
 ## Distância do que está nítido; perto e longe amolecem na mesma proporção, como numa lente.
 func foco(d: float) -> void:
