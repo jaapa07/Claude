@@ -3,6 +3,7 @@ extends InkEnemy
 ## A Onça gigante da floresta: ronda, dá golpes de garra, salta por cima e atravessa a clareira correndo.
 ## Com pouca vida ela ruge e a Sombra manda Manchas. Vencida, não some: cai, à espera do desenho.
 
+const ATRAS := 0.45                             # fica um pouco atrás do Sakray na profundidade, para não tapar ele
 var corpo: JaguarBody
 var fase := 1
 var _bateu := false
@@ -23,7 +24,7 @@ func _entra(e: String) -> void:
 		"espera": corpo.toca("parada", 0.2); _folego = randf_range(0.55, 1.1) * (0.7 if fase > 1 else 1.0)
 		"ronda": corpo.toca("corre", 0.2, 0.55)
 		"avisa_corre": corpo.toca("ruge", 0.12, 1.7, true); Sound.toca("ruge", -4.0, 1.25)
-		"corre": corpo.toca("corre", 0.1, 1.15); _alvo = Vector3(arena.y - 1.2 if Game.jogador.global_position.x > global_position.x else arena.x + 1.2, 0, Game.jogador.global_position.z); Sound.toca("galope")
+		"corre": corpo.toca("corre", 0.1, 1.15); _alvo = Vector3(arena.y - 1.2 if Game.jogador.global_position.x > global_position.x else arena.x + 1.2, 0, Game.jogador.global_position.z - ATRAS); Sound.toca("galope")
 		"golpe": corpo.toca("golpe", 0.08, 0.72, true); Sound.toca("rosna")
 		"salto": corpo.toca("salto", 0.08, 0.60, true); _de = global_position; Sound.toca("rosna", 0.0, 0.85)
 		"ruge": corpo.toca("ruge", 0.1, 0.9, true); Sound.toca("ruge"); Game.cam.treme(0.8); vel = Vector3.ZERO
@@ -47,17 +48,17 @@ func _ia(dt: float) -> void:
 				if l > 4.6 and l < 9.0 and randf() < 0.35: muda("ronda")
 				else: _escolhe()
 		"ronda":
-			vira_para(j.global_position, dt, 5.0); vel.x = move_toward(vel.x, signf(d.x) * 3.4, dt * 12.0); vel.z = move_toward(vel.z, clampf(d.z, -1.5, 1.5), dt * 6.0)
+			vira_para(j.global_position, dt, 5.0); vel.x = move_toward(vel.x, signf(d.x) * 3.4, dt * 12.0); vel.z = move_toward(vel.z, clampf(d.z - ATRAS, -1.5, 1.5), dt * 6.0)
 			if l < 3.0 or t > 1.4: muda("golpe" if l < 3.4 else "salto")
 		"golpe":
-			vira_para(j.global_position, dt, 9.0 if t < 0.22 else 1.0); vel.x = move_toward(vel.x, signf(d.x) * (4.2 if t > 0.12 and t < 0.42 else 0.0), dt * 40.0); vel.z = clampf(d.z, -1.0, 1.0); param("energia", 1.0 + 2.5 * smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(0.3, 0.45, t)))
+			vira_para(j.global_position, dt, 9.0 if t < 0.22 else 1.0); vel.x = move_toward(vel.x, signf(d.x) * (4.2 if t > 0.12 and t < 0.42 else 0.0), dt * 40.0); vel.z = clampf(d.z - ATRAS, -1.0, 1.0); param("energia", 1.0 + 2.5 * smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(0.3, 0.45, t)))
 			if t > 0.27 and t < 0.44 and not _bateu: _garra(global_position + Vector3(lado * 1.9, 0.75, 0), 1.0, ficha.dano)
 			if t > 0.80 / pr: muda("espera" if randf() < 0.55 or l > 3.4 else "golpe")
 		"salto":
 			var ini := 0.44; var fim := 0.92
 			if t < ini: vira_para(j.global_position, dt, 9.0); vel = vel.move_toward(Vector3.ZERO, dt * 30.0); _alvo = j.global_position + Vector3(j.velocity.x * 0.22, 0, 0); param("energia", 1.0 + 3.0 * t / ini); _de = global_position
 			elif t < fim:
-				var u := (t - ini) / (fim - ini); var p := _de.lerp(Vector3(_alvo.x - lado * 0.7, 0, clampf(_alvo.z, -2, 2)), u); global_position = Vector3(p.x, chao() + sin(PI * u) * 2.3, p.z)
+				var u := (t - ini) / (fim - ini); var p := _de.lerp(Vector3(_alvo.x - lado * 0.7, 0, clampf(_alvo.z - ATRAS, -2, 2)), u); global_position = Vector3(p.x, chao() + sin(PI * u) * 2.3, p.z)
 				if u > 0.6 and not _bateu: _garra(global_position + Vector3(lado * 1.2, 0.5, 0), 1.05, ficha.dano + 4.0)
 			else:
 				if vel != Vector3.ZERO or t - dt < fim: vel = Vector3.ZERO; param("energia", 1.0); Game.cam.treme(0.55); Game.combate.fx.onda(Vector3(global_position.x, chao(), global_position.z), 3.0, Color("a34bff")); Game.combate.fx.respingo(global_position + Vector3(lado, 0.1, 0), Vector3.UP, 5.0, 18, InkFx.SOMBRA, 0.14); Sound.toca("pancada")

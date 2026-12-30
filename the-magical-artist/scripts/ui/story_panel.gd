@@ -43,7 +43,9 @@ func mostra(pintura: String, falas: Array, opcoes := {}) -> void:
 	if pulou: return
 	var velha := _figs[_i]; _i = 1 - _i; var f := _figs[_i]; f.texture = UiKit.painel(pintura); move_child(f, 1); f.visible = true; var m := f.material as ShaderMaterial; var j: Array = opcoes.get("janela", [0.0, 0.0, 1.0, 1.0]); _janela = _enquadra(Vector4(j[0], j[1], j[2], j[3]), f.texture); var a: Array = opcoes.get("anda", [0.0, 0.0, 0.05]); _anda = Vector3(a[0], a[1], a[2]); _t = 0.0
 	m.set_shader_parameter("sepia", opcoes.get("sepia", 0.0)); m.set_shader_parameter("some", 0.0); m.set_shader_parameter("pinta", 0.0); m.set_shader_parameter("janela", _janela); Sound.toca("pincelada", -4.0, randf_range(0.92, 1.05)); var tw := _tween(); tw.tween_method(func(v: float) -> void: m.set_shader_parameter("pinta", v), 0.0, 1.0, float(opcoes.get("seg", 1.5)) * (0.1 if Game.auto else 1.0))
+	_faixa.visible = false; _texto.text = ""; _quem.text = ""; _gota.visible = false                      # a fala e o desenho de antes saem com a pintura de antes
 	if opcoes.has("desenho"): _poe_desenho(opcoes.desenho, opcoes.get("onde", [0.5, 0.42, 0.5]))
+	elif _desenho.modulate.a > 0.0: _tween().tween_property(_desenho, "modulate:a", 0.0, 0.3)
 	await _espera(float(opcoes.get("seg", 1.5)) * 0.72)
 	if opcoes.has("some"): _tween().tween_method(func(v: float) -> void: m.set_shader_parameter("some", v), 0.0, float(opcoes.some), 3.4)
 	for t: Variant in falas:

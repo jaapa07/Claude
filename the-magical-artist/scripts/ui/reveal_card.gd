@@ -40,7 +40,7 @@ func pagina(nome: String, chamada := "Página nova") -> void:
 	var b := UiKit.rotulo(fi.titulo if fi else nome, 58, UiKit.PAPEL, "titulo"); b.position = Vector2(x, c.y - 128); _peca.add_child(b); _sobe(b, Vector2(30, 0), 0.33); var l := UiKit.figura(UiKit.tx("sublinha.png"), Rect2(x, c.y - 44, minf(larg, 420), 20), UiKit.VERMELHO); _peca.add_child(l); _sobe(l, Vector2(30, 0), 0.40)
 	if fi:
 		var d := UiKit.rotulo(fi.descricao, 28, UiKit.PAPEL, "historia"); d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; d.position = Vector2(x, c.y - 14); d.size = Vector2(larg, 110); _peca.add_child(d); _sobe(d, Vector2(30, 0), 0.48)
-		var k := UiKit.rotulo("Tinta %d    Dura %d s    Descansa %d s" % [int(fi.custo), int(fi.duracao), int(fi.descanso)], 24, UiKit.CLARO); k.position = Vector2(x, c.y + 112); _peca.add_child(k); _sobe(k, Vector2(30, 0), 0.56)
+		var k := UiKit.rotulo("Tinta %d    Dura %d s    Descansa %d s" % [int(fi.custo), int(fi.duracao), int(fi.descanso)], 24, UiKit.CLARO); k.position = Vector2(x, maxf(c.y + 112, c.y + 8 + UiKit.fonte("historia").get_multiline_string_size(fi.descricao, HORIZONTAL_ALIGNMENT_LEFT, larg, 28).y)); _peca.add_child(k); _sobe(k, Vector2(30, 0), 0.56)
 	_rodape(); await _fecha()
 
 ## Uma folha escrita à mão: vestígios da mãe.

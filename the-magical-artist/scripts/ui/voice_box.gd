@@ -15,7 +15,11 @@ func _init() -> void:
 	UiKit.cheio(self); add_child(_no); _no.mouse_filter = Control.MOUSE_FILTER_IGNORE; _no.modulate.a = 0.0; _no.visible = false; _fundo = UiKit.figura(UiKit.tx("placa.png"), Rect2(0, 0, 700, 96), Color(UiKit.NOITE, 0.90)); _no.add_child(_fundo); _rosto = UiKit.figura(null, Rect2(-10, -16, 112, 112)); _rosto.material = UiKit.retrato_mat(); _no.add_child(_rosto)
 	_nome = UiKit.rotulo("", 20, UiKit.CLARO, "titulo"); _no.add_child(_nome); _texto = UiKit.rotulo("", 26, UiKit.PAPEL, "historia"); _texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _texto.add_theme_constant_override("line_spacing", 0); _no.add_child(_texto)
 
-func fala(quem: String, texto: String, seg := 0.0) -> void: _fila.append([quem, Cast.texto(texto), seg])
+func fala(quem: String, texto: String, seg := 0.0) -> void: _fila.append([quem, Cast.texto(texto), seg]); _resta = minf(_resta, 1.8)     # a fala nova é sobre o lugar de agora: a anterior abrevia
+## Uma cena vai começar: fica só a última fala, por pouco tempo, sem disputar com o diálogo.
+func encurta() -> void:
+	if _fila.is_empty(): _resta = minf(_resta, 2.4)
+	else: _fila = [_fila.back()]; _resta = minf(_resta, 0.05)
 func limpa() -> void: _fila.clear(); _resta = minf(_resta, 0.1)
 func ocupada() -> bool: return _resta > 0.0 or not _fila.is_empty()
 

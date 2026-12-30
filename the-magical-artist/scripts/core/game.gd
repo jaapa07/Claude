@@ -28,6 +28,7 @@ var tempo := 1.0                               # velocidade do mundo (o livro ab
 var auto := false                              # robô de teste: as falas avançam sozinhas
 var continuar := false                         # o menu pediu o jogo salvo
 var opcoes := {"musica": 0.8, "efeitos": 0.9}
+var folga := 0.0                               # parte do dano que não pega nele, depois de cair na mesma luta
 var _congela := 0.0
 var _fixo := false                             # toque escolhido por argumento: não troca sozinho
 
@@ -91,7 +92,7 @@ func novo_jogo() -> void: dados = NOVO.duplicate(true)
 
 ## A cena vai ser remontada: ninguém fica apontando para quem já saiu.
 func larga() -> void:
-	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
+	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; folga = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
 func tem(pagina: String) -> bool: return pagina in dados.paginas
 

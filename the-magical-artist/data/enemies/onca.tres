@@ -6,7 +6,7 @@
 script = ExtResource("1")
 nome = "Onça de Tinta"
 vida = 480.0
-dano = 14.0
+dano = 12.0
 velocidade = 7.6
 raio = 0.85
 alto = 2.2

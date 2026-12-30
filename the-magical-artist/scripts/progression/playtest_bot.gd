@@ -34,7 +34,7 @@ var _errados := 0
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Game.pedido("criterios"): set_physics_process(false); RenderingServer.render_loop_enabled = false; add_child(load(Game.valor("criterios") if Game.valor("criterios").ends_with(".gd") else "res://tools/testes/criterios.gd").new()); return
-	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.acabou.connect(func() -> void: diz("FIM DA PARTE 1"); await get_tree().create_timer(2.0, true, false, true).timeout; _fecha(0))
+	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.acabou.connect(func() -> void: diz("FIM DA PARTE 1"); await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0))
 	Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
 	if Game.pedido("limite"): _limite = float(Game.valor("limite"))
 	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); if _pula or _dedos: Game.auto = false

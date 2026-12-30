@@ -24,6 +24,7 @@ var aura := 3.2                                # raio da cor em volta dele
 var faixa := FAIXA
 var limite := Vector2(-INF, INF)               # paredes invisíveis da arena
 var especial: LightArsenal
+var _tw_esp: Tween
 var inv := 0.0
 var _coyote := 0.0
 var _fila_pulo := 0.0
@@ -178,7 +179,7 @@ func recebe(dano: float, de: Vector3) -> String:
 	return "feriu"
 
 func _perde(d: float) -> void:
-	vida = maxf(vida - d, 0.0); feriu.emit(); Game.mudou.emit()
+	vida = maxf(vida - d * (1.0 - Game.folga), 0.0); feriu.emit(); Game.mudou.emit()
 	if vida <= 0.0 and estado != VENCIDO:
 		estado = VENCIDO; _t = 0.0; arma.solta(); corpo.base("cair_vencido", 0.1); corpo.rosto("fechado"); caiu.emit()
 
@@ -203,6 +204,12 @@ func _process(dt: float) -> void:
 			if Input.is_action_just_pressed("pagina_%d" % (i + 1)): Game.invocacoes.pede(i)
 	_pisca = maxf(_pisca - dt, 0.0); corpo.visible = _pisca <= 0.0 or fmod(_pisca, 0.14) > 0.05 or Game.cena
 
+## Uma cena da história interrompe o especial, se ele ainda estiver aberto.
+func recolhe_especial() -> void:
+	if especial == null or not is_instance_valid(especial): return
+	especial.recolhe(); especial = null
+	if _tw_esp and _tw_esp.is_valid(): _tw_esp.kill(); RenderingServer.global_shader_parameter_set("penumbra", 0.0)
+
 func usa_especial() -> void:
 	if brilho < 100.0 or not is_on_floor() or (especial and is_instance_valid(especial)): return
 	brilho = 0.0; Game.mudou.emit(); entra_em_cena(); inv = 3.4; velocity = Vector3.ZERO
@@ -213,7 +220,7 @@ func usa_especial() -> void:
 	especial.acertou.connect(func(p: Vector3, _tipo: String) -> void: Game.combate.explode(p, 1.5, 22.0, 5.0); Sound.toca("impacto", -4.0))
 	especial.comeca(corpo, Vector3(lado, 0, 0), func() -> Array: return Game.combate.pontos_de_alvo(global_position, 15.0))
 	RenderingServer.global_shader_parameter_set("penumbra", 0.0)
-	var tw := create_tween(); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 0.0, 1.0, 0.4); tw.tween_interval(1.9); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 1.0, 0.0, 0.6)
+	var tw := create_tween(); _tw_esp = tw; tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 0.0, 1.0, 0.4); tw.tween_interval(1.9); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 1.0, 0.0, 0.6)
 	await get_tree().create_timer(2.75, false).timeout
 	if estado == CENA and especial and not (Game.missoes and Game.missoes.em_cena()): sai_da_cena(); inv = 0.6
 

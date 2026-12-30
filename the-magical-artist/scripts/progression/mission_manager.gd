@@ -142,7 +142,7 @@ func _passo(p: Dictionary) -> void:
 # ---------------------------------------------------------------- entrar e sair de cena
 func entra_cena() -> void:
 	if _em_cena: return
-	_em_cena = true; Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.limpa()
+	_em_cena = true; Game.jogador.recolhe_especial(); Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.encurta()
 	if Game.combate.vivos() == 0: Game.invocacoes.limpa()                                  # sem luta, os desenhos voltam para o livro
 
 func sai_cena(seg := 1.0) -> void:
@@ -243,7 +243,7 @@ func _fim_arena(p: Dictionary) -> void:
 	em_luta = false; Game.cam.luta = {}; _limites(); Game.hud.chefe(null); if p.get("depois", "exploracao") != "": Sound.musica(p.get("depois", "exploracao"), 2.4)
 
 func _luta(p: Dictionary) -> void:
-	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador
+	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; Game.folga = 0.0
 	while is_inside_tree():
 		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true
 		for onda: Array in p.ondas:
@@ -258,11 +258,11 @@ func _luta(p: Dictionary) -> void:
 	Game.combate.limpa(); _fim_arena(p)
 
 func _chefe(p: Dictionary) -> void:
-	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; var feitas := {}
+	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; var feitas := {}; Game.folga = 0.0
 	while is_inside_tree():
 		_arena(a, p.get("dist", 13.0)); var x: float = p.x; var e := Game.combate.cria(p.quem, Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a}); chefe_e = e
 		if p.has("entrada") and not feitas.has("entrada"): feitas["entrada"] = true; await cena_unica("entrance", p); await sai_cena(0.8)
-		Sound.musica(p.get("musica", "chefe"), 0.6); Game.hud.chefe(e)
+		Sound.musica(p.get("musica", "chefe"), 0.6); Game.hud.chefe(e); if p.has("objetivo"): Game.hud.objetivo(p.objetivo)
 		while is_inside_tree() and not e.rendido and j.estado != PlayerController.VENCIDO:
 			await get_tree().process_frame
 			for c: Dictionary in p.get("cenas", []):
@@ -274,6 +274,7 @@ func _chefe(p: Dictionary) -> void:
 
 ## Caiu: a tinta o refaz e a luta recomeça, com vida cheia.
 func _caiu(a: Vector2, p: Dictionary) -> void:
+	Game.folga = minf(Game.folga + 0.15, 0.45)                                             # quem cai volta um pouco mais resistente nessa luta, sem alarde
 	Game.dados.quedas = int(Game.dados.quedas) + 1; Sound.musica("", 0.8); await espera(1.3); Game.hud.voz.limpa(); await Game.hud.pincel.cobre(0.8); Game.combate.limpa(); Game.invocacoes.limpa(); Game.invocacoes.descanso.zera(); Game.hud.chefe(null); var j := Game.jogador; var x: float = clampf(p.get("volta_x", a.x + 1.6), a.x, a.y); j.levanta(); j.tinta.valor = maxf(j.tinta.valor, j.tinta.maximo * 0.7); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0)); Game.cam.salta(); await espera(0.3); await Game.hud.pincel.lava(0.8); var l: Array = roteiro.get("quedas", ["De novo."]); Game.hud.voz.fala("tinta", l[(int(Game.dados.quedas) - 1) % l.size()])
 
 ## Monstros comuns: cada vitória é um traço do desenho deles no livro.

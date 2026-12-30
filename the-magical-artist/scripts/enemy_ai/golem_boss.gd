@@ -2,6 +2,7 @@ class_name GolemBoss
 extends InkEnemy
 ## O Golem do castelo: pesado e lento. O golpe de punho rasga o chão, o rodopio limpa em volta, e na segunda metade chovem gotas de tinta.
 
+const ATRAS := 0.9                              # fica atrás do Sakray na profundidade, para não tapar ele
 var ap: AnimationPlayer
 var skel: Skeleton3D
 var _bateu := false
@@ -38,7 +39,7 @@ func _ia(dt: float) -> void:
 	if estado not in ["esmaga", "varre"] or t < 0.5: vira_para(j.global_position, dt, 4.0)
 	match estado:
 		"espera":
-			vel = vel.move_toward(Vector3.ZERO, dt * 9.0)
+			vel = vel.move_toward(Vector3(0, 0, clampf((d.z - ATRAS) * 2.0, -1.4, 1.4)), dt * 9.0)
 			if espera_cena or Game.cena: return
 			if fase == 1 and vida < vida_max * 0.55: fase = 2; muda("chuva"); return
 			if t > _folego:
@@ -47,7 +48,7 @@ func _ia(dt: float) -> void:
 				elif fase > 1 and _seq % 4 == 0: muda("chuva")
 				else: muda("varre" if l < 2.6 and randf() < 0.55 else "esmaga")
 		"anda":
-			vel = vel.move_toward(Vector3(d.x, 0, d.z).normalized() * ficha.velocidade * 1.6 * pr, dt * 5.0)
+			vel = vel.move_toward(Vector3(d.x, 0, d.z - ATRAS).normalized() * ficha.velocidade * 1.6 * pr, dt * 5.0)
 			if fmod(t, 0.56) < dt: Game.cam.treme(0.16); Sound.toca("passo_golem", -4.0)
 			if l < 3.1: muda("varre" if randf() < 0.45 else "esmaga")
 			elif t > 2.6: muda("esmaga" if l < 6.5 else "espera")
@@ -60,7 +61,7 @@ func _ia(dt: float) -> void:
 				for s: float in ([lado] if fase == 1 else [lado, -lado]): _ondas.append({"x": p.x, "s": s, "n": 0, "t": 0.0})
 			if t > 1.9 / pr: muda("espera")
 		"varre":
-			vel = vel.move_toward(Vector3(lado * 1.6, 0, clampf(d.z, -0.8, 0.8)) if t > 0.4 and t < 0.8 else Vector3.ZERO, dt * 12.0); param("energia", 1.0 + 2.2 * smoothstep(0.1, 0.6, t) * float(t < 0.84))
+			vel = vel.move_toward(Vector3(lado * 1.6, 0, clampf(d.z - ATRAS, -0.8, 0.8)) if t > 0.4 and t < 0.8 else Vector3.ZERO, dt * 12.0); param("energia", 1.0 + 2.2 * smoothstep(0.1, 0.6, t) * float(t < 0.84))
 			if t > 0.62 and t < 0.86 and not _bateu:
 				var r := Game.combate.golpe_em(global_position + Vector3(lado * 1.7 * escala, 0.95, 0.4), 1.45, ficha.dano, global_position)
 				if r != "longe": _bateu = true

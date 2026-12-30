@@ -49,6 +49,15 @@ func _process(dt: float) -> void:
 	if t > 3.6 and corpo.livro.tamanho > 1.0: corpo.livro.tamanho = 1.0; corpo.livro.alto = 1.0; corpo.livro_solto = Vector3.INF
 	if t > 3.7 and guarda <= 0.0 and armas.all(func(d: Dictionary) -> bool: return d.fim): acabou.emit(); queue_free()
 
+## Uma cena da história começou no meio: os portais se fecham já e o livro volta ao tamanho dele.
+func recolhe() -> void:
+	set_process(false); guarda = 0.0; _coluna.visible = false; corpo.livro.tamanho = 1.0; corpo.livro.alto = 1.0; corpo.livro.alvo_luz = 0.0; corpo.alvo_livro = 0.0; corpo.livro_solto = Vector3.INF
+	if _seloz and is_instance_valid(_seloz): _seloz.fecha(0.25)
+	for p: Variant in portais: if is_instance_valid(p): (p as LightPortal).fecha(0.25)
+	for d: Dictionary in armas: if not d.fim: d.fim = true; _desfaz(d.arma)
+	for e in escudos: _desfaz(e)
+	await get_tree().create_timer(0.8, false).timeout; queue_free()
+
 func _mira() -> void:
 	var l: Array = alvos.call() if alvos.is_valid() else []; guarda = 6.0
 	for d: Dictionary in armas:

@@ -1,7 +1,7 @@
 extends Node
 ## Mede, dentro do jogo, os critérios da seção 18 do GDD (o dragão não existe na Parte 1).
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios --missao=8
-## Com tela, fotografa a página virando volume: ... -- --robo --criterios --missao=8 --fotos=pasta
+## Com tela, fotografa a página virando volume (--fotos=pasta) e conta o que a placa de vídeo desenha.
 
 const TODAS := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]
 var j: PlayerController
@@ -28,7 +28,9 @@ func _limpa() -> void:
 func _roda() -> void:
 	while Game.hud == null or not Game.hud.em_jogo or Game.cena or Game.missoes == null or Game.missoes.alvo_x == INF: await _quadro()
 	j = Game.jogador; c = Game.combate; inv = Game.invocacoes; Game.dados.paginas = TODAS.duplicate(); Game.dados.atalhos = TODAS.slice(0, 4); Game.dados.especial = true; Game.mudou.emit(); base = j.global_position; arena = Vector2(base.x - 7.0, base.x + 7.0); j.limite = arena; await _seg(1.0)
-	if DisplayServer.get_name() != "headless": await _retratos(); get_tree().quit(0); return
+	if DisplayServer.get_name() != "headless":
+		if Game.valor("fotos") != "": await _retratos()
+		await _desenho(); get_tree().quit(0); return
 	await _escolhe(); await _duracao(); await _onca(); await _escudo(); await _responde(); await _peso()
 	print("CRITERIOS: %d falha(s)" % falhas); get_tree().quit(mini(falhas, 1))
 
@@ -115,6 +117,17 @@ func _censo(n: Node = get_tree().root, d := {}) -> Dictionary:
 	var s: Script = n.get_script(); var k := (s.resource_path.get_file() if s else n.get_class()) + " em " + (n.get_parent().name if n.get_parent() else &""); d[k] = int(d.get(k, 0)) + 1
 	for f in n.get_children(): _censo(f, d)
 	return d
+
+## 9, com tela: quanto a placa de vídeo desenha por quadro, parado e na luta cheia.
+func _desenho() -> void:
+	await _limpa(); await _conta("sem luta"); inv.livre_de_custo = true
+	for p in ["onca", "golem", "olho"]: inv.invoca(p); await _seg(0.6)
+	for i in 10: c.cria("mancha_viva" if i % 3 else "olho", Vector3(base.x - 6.0 + i * 1.3, base.y, -2.0 + (i % 4)), {"arena": arena})
+	await _seg(1.2); await _conta("3 invocações e 10 monstros"); j.brilho = 100.0; j.usa_especial(); await _seg(1.6); j.inv = 2.0; await _conta("e o Portal das Luzes"); inv.livre_de_custo = false
+
+func _conta(nome: String) -> void:
+	RenderingServer.render_loop_enabled = true; for i in 3: await RenderingServer.frame_post_draw
+	print("DESENHO %-28s %4d chamadas, %4d mil triângulos, %4d MB de vídeo" % [nome, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0]); RenderingServer.render_loop_enabled = false
 
 ## 2 e 3. A ilustração sai do papiro e ganha volume.
 func _retratos() -> void:

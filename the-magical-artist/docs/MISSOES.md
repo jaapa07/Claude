@@ -40,7 +40,7 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 |---|---|
 | `ir` | `x`; `raio` (0.5); `perto: true` se passar do ponto não vale |
 | `luta` | `arena: [x1, x2]`, `ondas: [[[monstro, x, z], ...], ...]`; `dist` da câmera, `musica`, `depois` (música seguinte), `volta_x` (onde recomeça) |
-| `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
+| `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `objetivo` (texto durante a luta); `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
 | `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz |
 
 Quem cai em luta volta com a vida cheia e repete a mesma luta.
@@ -114,6 +114,7 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--cai` | perde a primeira luta de propósito e confere se ela recomeça com vida cheia |
 | `--pula` | aperta "Pular" em toda cena |
 | `--dedos` | joga só com toques na tela e acusa toque que vire outro comando |
+| `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |
 
 Fotos de um momento exato (precisa de tela; em servidor, use `xvfb-run`):
 
