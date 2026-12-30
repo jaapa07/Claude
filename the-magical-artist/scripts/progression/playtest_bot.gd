@@ -30,12 +30,15 @@ var _na_tela := {}                             # comando -> dedo que o segura
 var _soltos := {}                              # acabou de soltar: o jogo só fica sabendo no próximo quadro
 var _toques := 0
 var _errados := 0
+var _perigos := 0
+var _em_perigo := false
+var _por_um_fio := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Game.pedido("criterios"): set_physics_process(false); RenderingServer.render_loop_enabled = false; add_child(load(Game.valor("criterios") if Game.valor("criterios").ends_with(".gd") else "res://tools/testes/criterios.gd").new()); return
 	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.acabou.connect(func() -> void: diz("FIM DA PARTE 1"); await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0))
-	Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
+	Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
 	if Game.pedido("limite"): _limite = float(Game.valor("limite"))
 	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); if _pula or _dedos: Game.auto = false
 	_pasta = Game.valor("fotos")
@@ -89,7 +92,7 @@ func _fecha(cod: int) -> void:
 	for a: String in _toque: _solta(a)
 	var d := Game.dados; if _dedos: print("toques na tela: %d | toques que viraram outro comando: %d" % [_toques, _errados])
 	if _pula: print("cenas puladas: %d" % _cenas_puladas)
-	print("traço vivo: x%d no melhor momento" % (Game.combate.traco.melhor if Game.combate else 0)); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
+	print("traço vivo: x%d no melhor momento | esquivas por um fio: %d" % [Game.combate.traco.melhor if Game.combate else 0, _por_um_fio]); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
 
 # ---------------------------------------------------------------- dedos do robô
 func _aperta(a: String, quadros := 3) -> void:
@@ -191,6 +194,9 @@ func _luta_(dt: float) -> void:
 	if e == null: _anda(0); return
 	var d := e.global_position - p; var l := absf(d.x) - e.raio; var perigo := e.estado in ["golpe", "salto", "avisa_corre", "corre", "esmaga", "varre", "arma", "bote", "mira"] and l < 4.2
 	for o in c.orbes: if o.hostil and o.global_position.distance_to(j.centro()) < 2.6: perigo = true
+	if perigo and not _em_perigo: _perigos += 1
+	_em_perigo = perigo
+	if perigo and _perigos % 4 == 0: _segura("defender", false); _aperta("esquivar"); return      # às vezes ele prefere esquivar
 	_segura("defender", perigo); if perigo: _anda(0); return
 	if j.brilho >= 100.0 and l < 9.0 and j.is_on_floor(): if not _toque.has("especial") and float(_pausa.get("especial", 0.0)) <= 0.0: _especiais += 1; _aperta("especial")
 	if _toque.has("especial"): return

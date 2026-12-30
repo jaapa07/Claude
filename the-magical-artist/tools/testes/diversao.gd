@@ -3,7 +3,7 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo"]
+const ITENS := ["combo", "esquiva"]
 var pasta := ""
 
 func _roda() -> void:
@@ -57,3 +57,43 @@ func _t_combo() -> void:
 		for k in 4:
 			t.quebra(); await _seg(1.2); e.global_position = Vector3(base.x + 1.8, base.y, 0.0); j.aparece(base, 1.0); t.pontos = float(Game.ajuste.combo.niveis[k]); t._confere(); Input.action_press("atacar"); await _seg(0.12); Input.action_release("atacar"); await _seg(0.26); await _foto("combo_x%d" % (k + 1))
 		t._cansou = 0.8; t.resta = 1.3; await _seg(0.3); await _foto("combo_varie"); await _limpa()
+
+# ---------------------------------------------------------------- 2. esquiva perfeita
+## O golpe está a um triz de chegar? (o reflexo de quem joga bem)
+func _a_um_triz(e: InkEnemy) -> bool:
+	for o in c.orbes: if o.hostil and o.global_position.distance_to(j.centro()) < 1.5: return true
+	if not is_instance_valid(e) or not e.vivo(): return false
+	var l := absf(e.global_position.x - j.global_position.x)
+	match e.tipo + ":" + e.estado:
+		"mancha_viva:bote": return l < e.raio + 1.1
+		"onca:golpe": return e.t > 0.20 and e.t < 0.36
+		"onca:salto": return e.t > 0.68 and e.t < 0.84
+		"onca:corre": return l < 3.0
+		"golem:esmaga": return e.t > 0.84 and e.t < 0.92
+		"golem:varre": return e.t > 0.55 and e.t < 0.75
+	return false
+
+func _t_esquiva() -> void:
+	var a: Dictionary = Game.ajuste.esquiva; var conta := [0]; var soma := func(_de: Vector3) -> void: conta[0] += 1
+	j.por_um_fio.connect(soma); j.tinta.valor = 20.0; j.brilho = 10.0; var t := c.traco; t.quebra(); var v := j.vida; await _evento("esquivar"); await _seg(0.05); var ti := j.tinta.valor; var br := j.brilho
+	for i in 5: j.recebe(12.0, j.centro() + Vector3(1.0, 0, 0)); await _quadro()
+	var lento := Engine.time_scale; var vulto := j.vulto.visible; var ok: bool = conta[0] == 1 and absf(j.tinta.valor - ti - float(a.tinta)) < 1.5 and absf(j.brilho - br - float(a.brilho)) < 0.5 and j.vida == v and lento < 0.5 and vulto and t.pontos > 0.0; var n := 0
+	while Engine.time_scale < 1.0 and n < 120: await _quadro(); n += 1
+	await _seg(1.2); ok = ok and not j.vulto.visible and n < 40
+	_nota(ok, "esquiva perfeita, a regra", "cinco toques do mesmo golpe comemoram %d vez; tinta +%.0f, brilho +%.0f, vida igual: %s; mundo a %.0f%% por %d quadros; silhueta apareceu e sumiu: %s" % [conta[0], j.tinta.valor - ti, j.brilho - br, j.vida == v, lento * 100.0, n, vulto and not j.vulto.visible])
+	conta[0] = 0; await _evento("esquivar"); await _seg(0.28); j.recebe(0.0, j.centro() + Vector3(1.0, 0, 0)); await _seg(0.8); _nota(conta[0] == 0, "esquiva fora da hora", "comemorou %d vez" % conta[0]); j.inv = 0.0
+	for tipo: String in ["mancha_viva", "olho", "onca", "golem"]:
+		await _limpa(); conta[0] = 0; var ferido := [0]; var fere := func() -> void: ferido[0] += 1
+		j.feriu.connect(fere); var e := c.cria(tipo, Vector3(base.x + 4.0, base.y, 0.0), {"arena": arena}); e.vida_max = 99999.0; e.vida = 99999.0; var s := 0.0
+		while s < 25.0:
+			await _quadro(); s += 1.0 / 60.0; j.vida = 100.0
+			if is_instance_valid(e) and j.estado == PlayerController.LIVRE:
+				if _a_um_triz(e): await _evento("esquivar")
+				elif absf(j.global_position.x - base.x) > 3.0: j.aparece(base, signf(e.global_position.x - base.x))
+		j.feriu.disconnect(fere); _nota(conta[0] >= 3 and conta[0] >= ferido[0] * 2, "esquiva contra " + tipo, "em 25 s: %d por um fio, %d feridas" % [conta[0], ferido[0]])
+	j.por_um_fio.disconnect(soma); await _limpa()
+	if pasta != "":
+		var e := await _boneco("mancha_viva", 1.6); Game.hud.palavras.limpa(); await _evento("esquivar"); await _seg(0.06); j.recebe(8.0, e.centro()); for i in 6: await _quadro()
+		await _foto("esquiva_1"); for i in 12: await _quadro()
+		await _foto("esquiva_2"); for i in 14: await _quadro()
+		await _foto("esquiva_3"); await _limpa()

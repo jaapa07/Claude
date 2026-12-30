@@ -31,6 +31,18 @@ A pincelada embaixo da barra de tinta. Cada golpe tem um tipo: `corte1`, `corte2
 
 Só apertar atacar chega ao x3 e cansa. Misturar pulo, guarda na hora certa, arma guiada e páginas leva ao x4. Ser ferido acaba com o traço; aparar e defender, não.
 
+## Esquiva perfeita (`esquiva`)
+
+Esquivar bem na hora do golpe: o mundo quase para, uma silhueta de tinta leva o golpe no lugar do Sakray, a tinta volta e o golpe conta para o Traço Vivo. Comemora uma vez por esquiva.
+
+| valor | o que faz |
+|---|---|
+| `janela` | segundos do começo da esquiva em que ela vale |
+| `tinta`, `brilho` | quanto ele ganha |
+| `lento`, `ritmo` | quanto dura e quão devagar fica o mundo |
+| `folego` | segundos sem poder ser ferido depois |
+| `palavra` | o que aparece pintado sobre ele |
+
 ## Explicações (`ensina`)
 
 A Tinta fala cada uma destas frases uma vez por jogo salvo, na primeira vez em que a novidade acontece.

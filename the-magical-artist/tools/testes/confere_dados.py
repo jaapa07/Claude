@@ -116,6 +116,7 @@ cb = d['combo']
 for k in ('niveis', 'nomes', 'tinta', 'brilho', 'rastro', 'claro', 'volume'): pede(len(cb[k]) == 4, 'combo.%s precisa de quatro valores, um por nível' % k)
 pede(cb['niveis'][0] == 0 and sobe(cb['niveis']), 'combo.niveis começa em 0 e sobe'); pede(sobe(cb['escala']), 'combo.escala sobe'); pede(all(x % 12 in (0, 3, 5, 7, 10) for x in cb['escala']), 'combo.escala sai da pentatônica de ré menor')
 pede(0.5 < cb['tempo'] <= cb['tempo_toque'] < 8, 'combo.tempo'); pede(sobe(cb['tinta'], False) and sobe(cb['brilho'], False), 'combo: nível maior não pode render menos')
+eq = d['esquiva']; pede(0.1 <= eq['janela'] <= 0.42, 'esquiva.janela'); pede(0 < eq['ritmo'] < 1 and eq['lento'] < 1, 'esquiva: câmera lenta'); pede(len(eq['palavra']) <= 16, 'esquiva.palavra comprida')
 pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"', s)}
 for k in sorted(pedidos | set(d['ensina'])):
     t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)

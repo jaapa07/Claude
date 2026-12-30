@@ -7,6 +7,7 @@ var area := Control.new()
 var jogo := Control.new()
 var heroi := HeroPanel.new()
 var traco := ComboStroke.new()
+var palavras := BrushWords.new()
 var cartas: Array[PageCard] = []
 var voz := VoiceBox.new()
 var fala_ := DialogueBox.new()
@@ -47,7 +48,7 @@ var m := Vector4(20, 14, 20, 14)
 func _init() -> void: layer = 5
 
 func _ready() -> void:
-	Game.hud = self; add_child(UiKit.cheio(area)); area.add_child(UiKit.cheio(jogo)); jogo.modulate.a = 0.0; jogo.add_child(heroi); jogo.add_child(traco)
+	Game.hud = self; add_child(UiKit.cheio(area)); area.add_child(UiKit.cheio(jogo)); jogo.modulate.a = 0.0; jogo.add_child(palavras); jogo.add_child(heroi); jogo.add_child(traco)
 	for i in 4: var c := PageCard.new(); c.numero = i + 1; jogo.add_child(c); cartas.append(c)
 	_obj_f = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.74)); _obj.add_child(_obj_f); _obj_tx = UiKit.rotulo("", 25, UiKit.PAPEL, "interface"); _obj.add_child(_obj_tx); _obj.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_obj); _obj.visible = false
 	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta)

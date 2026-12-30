@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 signal feriu
 signal caiu
+signal por_um_fio(de: Vector3)                 # esquivou bem na hora do golpe
 
 enum {LIVRE, ESQUIVA, DANO, CENA, VENCIDO}
 const CORRE := 5.4
@@ -40,6 +41,8 @@ var _vai_vel := 1.6
 var _yaw := 1.2
 var _pisca := 0.0
 var olha_para: Variant = null                  # ângulo fixo durante cenas
+var _perfeita := false                         # esta esquiva já foi comemorada
+var vulto: InkGhost                            # a silhueta que fica para trás
 var _sai := 0.0                                # quanto um corpo grande o empurra neste passo
 
 func _ready() -> void:
@@ -52,6 +55,7 @@ func _ready() -> void:
 	corpo.base("loco", 0.01)
 	arma.dono = self
 	add_child(arma)
+	vulto = InkGhost.new(); add_child(vulto)
 	tinta = InkResource.new(Game.dados.tinta_max)
 	vida = Game.dados.vida_max
 	Game.jogador = self
@@ -149,7 +153,7 @@ func _resgata() -> void:
 	Game.combate.fx.respingo(global_position + Vector3(0, 0.6, 0), Vector3.UP, 4.0, 20, InkFx.AZUL, 0.14)
 
 func _esquiva(quer: Vector2) -> void:
-	estado = ESQUIVA; _t = 0.0; _pausa_esq = 0.62; inv = maxf(inv, 0.30); arma.solta()
+	estado = ESQUIVA; _t = 0.0; _perfeita = false; _pausa_esq = 0.62; inv = maxf(inv, 0.30); arma.solta()
 	var d := Vector3(quer.x, 0, quer.y); if d.length() < 0.2: d = Vector3(lado, 0, 0)
 	_esq = d.normalized() * 8.2; if absf(d.x) > 0.1: lado = signf(d.x)
 	if velocity.y < 0.0: velocity.y = 0.0
@@ -160,7 +164,7 @@ func _esquiva(quer: Vector2) -> void:
 func recebe(dano: float, de: Vector3) -> String:
 	if estado == CENA or estado == VENCIDO or Game.cena: return "nada"
 	if inv > 0.0:
-		if estado == ESQUIVA and _t < 0.26: tinta.soma(5.0); soma_brilho(4.0)
+		if estado == ESQUIVA and not _perfeita and _t < float(Game.ajuste.esquiva.janela): _por_um_fio(de)
 		return "nada"
 	if Game.invocacoes and Game.invocacoes.protege(dano, de): return "defendeu"
 	if especial and is_instance_valid(especial) and (especial.guarda > 0.0 or especial.t < 3.0): Game.combate.fx.clarao(centro() + Vector3(signf(de.x - global_position.x) * 0.9, 0.3, 0.3), 1.6); Sound.toca("bloqueio"); return "defendeu"
@@ -177,6 +181,13 @@ func recebe(dano: float, de: Vector3) -> String:
 	Game.combate.traco.quebra(); Game.congela(0.08); Game.cam.treme(0.6); Game.combate.fx.respingo(centro(), Vector3(d, 0.6, 0.3), 5.0, 18, InkFx.SOMBRA, 0.13); Sound.toca("dano")
 	_perde(dano)
 	return "feriu"
+
+## Esquiva perfeita: o mundo quase para, a silhueta leva o golpe no lugar dele e a tinta volta. Uma por esquiva.
+func _por_um_fio(de: Vector3) -> void:
+	var e: Dictionary = Game.ajuste.esquiva; _perfeita = true; inv = maxf(inv, e.folego); _pausa_esq = minf(_pausa_esq, 0.30); tinta.soma(e.tinta); soma_brilho(e.brilho); vulto.deixa(corpo, 0.10, 0.62)
+	var p := centro(); var d := Vector3(signf(global_position.x - de.x), 0.5, 0.2); var fx := Game.combate.fx; fx.clarao(p + Vector3(0, 0.1, 0.4), 3.4, 0.34, 1.25, 1.5); fx.onda(global_position, 2.6, Color("7fd8ff"), 0.5, 0.14); fx.respingo(p, d, 4.5, 20, InkFx.AZUL, 0.13, 0.7); fx.flui(p, func() -> Vector3: return corpo.mao("L"), 4, 0.6, "luz", 0.08, 0.7)
+	Sound.toca("perfeita"); Game.congela(e.lento, e.ritmo); Game.cam.treme(0.22); Game.combate.traco.conta("esquiva"); if Game.hud: Game.hud.palavras.diz(e.palavra, p + Vector3(0, 1.1, 0), Color("8fe6ff"), 54)
+	Game.ensina("esquiva"); por_um_fio.emit(de)
 
 func _perde(d: float) -> void:
 	vida = maxf(vida - d * (1.0 - Game.folga), 0.0); feriu.emit(); Game.mudou.emit()
