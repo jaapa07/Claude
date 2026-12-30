@@ -75,6 +75,7 @@
 	{"tipo": "voz", "quem": "tinta", "texto": "Manchas Vivas. Rascunhos que a Sombra arrancou do papel."},
 	{"tipo": "dica", "acao": "segurar", "texto": "Segure para guiar a lança com a mente"},
 	{"tipo": "luta", "arena": [8.6, 21.6], "ondas": [[["mancha_viva", 19.6, 0.6], ["mancha_viva", 10.2, -0.6]]]},
+	{"tipo": "tracos", "vez": 1, "padrao": "ponta_molhada", "antes": [["tinta", "Viu como a lança saiu? Não foi a minha mão. Foi a sua."]], "linha": "Três jeitos de riscar. Eu só consigo guardar um."},
 	{"tipo": "ir", "x": 17.6}
 ]},
 
@@ -140,6 +141,7 @@
 		{"pintura": "vila_lua", "sepia": 0.55, "anda": [0.05, 0.0, 0.08], "falas": ["A onça deitou na soleira da casa azul e esperou o menino voltar.", "Esperou sete anos."]}],
 		"depois": [["heroi", "Foi a minha mãe quem pintou você."]]},
 	{"tipo": "cena", "nome": "friend", "falas": [["heroi", "Desculpe a demora."], ["tinta", "Ela não é uma arma, {heroi}. É uma amiga que sabe morder."], ["heroi", "Então vamos os dois."]]},
+	{"tipo": "tracos", "vez": 2, "padrao": "garra_funda", "linha": "Ela deixou mais do que a imagem. Escolha o que fica."},
 	{"tipo": "cor", "ate": 78.0, "seg": 3.0, "aura": 4.8},
 	{"tipo": "musica", "nome": "exploracao", "seg": 2.5}
 ]},
@@ -236,7 +238,8 @@
 	{"tipo": "fala", "quem": "heroi", "texto": "Então eu volto."},
 	{"tipo": "rostos", "lado": -1, "pessoas": [
 		{"quem": "guardiao", "falas": [["guardiao", "{guardiao}. Era assim que ela gritava lá de baixo."], ["guardiao", "“{guardiao}, abre logo, que a gente está atrasado!”"]]}]},
-	{"tipo": "cor", "ate": 10000.0, "seg": 3.4, "aura": 7.0}
+	{"tipo": "cor", "ate": 10000.0, "seg": 3.4, "aura": 7.0},
+	{"tipo": "tracos", "vez": 3, "padrao": "corte_que_volta", "linha": "Barro guarda marca de dedo. Qual delas é a sua?"}
 ]},
 
 {"id": "azul", "titulo": "O Azul Primeiro", "inicio": {"x": 177.0}, "passos": [

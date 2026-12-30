@@ -3,12 +3,12 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "volta", "retoque", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
+const ITENS := ["combo", "esquiva", "volta", "retoque", "tracos", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
 var pasta := ""
 
 func _roda() -> void:
 	while Game.hud == null or not Game.hud.em_jogo or Game.cena or Game.missoes == null or Game.missoes.alvo_x == INF: await _quadro()
-	j = Game.jogador; c = Game.combate; inv = Game.invocacoes; Game.dados.paginas = TODAS.duplicate(); Game.dados.atalhos = TODAS.slice(0, 4); Game.dados.especial = true; Game.dados.ensinos = Game.ajuste.ensina.keys(); Game.mudou.emit(); base = j.global_position; arena = Vector2(base.x - 7.0, base.x + 7.0); j.limite = arena; await _seg(1.0)
+	j = Game.jogador; c = Game.combate; inv = Game.invocacoes; Game.dados.paginas = TODAS.duplicate(); Game.dados.atalhos = TODAS.slice(0, 4); Game.dados.especial = true; Game.dados.ensinos = Game.ajuste.ensina.keys(); Game.mudou.emit(); base = j.global_position; Game.missoes.alvo_x = 9999.0; arena = Vector2(base.x - 7.0, base.x + 7.0); j.limite = arena; await _seg(1.0)      # a missão não anda enquanto se mede
 	pasta = Game.valor("fotos") if DisplayServer.get_name() != "headless" else ""; if pasta != "": DirAccess.make_dir_recursive_absolute(pasta)
 	for i: String in (Game.valor("so").split(",") if Game.pedido("so") else PackedStringArray(ITENS)):
 		if i == "lacunas" and Game.missoes.atual != 11: print("  lacunas: rode com --missao=11 (o caminho inteiro livre)"); continue
@@ -123,7 +123,8 @@ func _t_volta() -> void:
 func _tecla(v: bool) -> InputEventKey: var t := InputEventKey.new(); t.keycode = KEY_H; t.physical_keycode = KEY_H; t.pressed = v; return t
 
 # ---------------------------------------------------------------- retoque: a mesma tinta que cura
-func _aperta_livro(v: bool) -> void: var a := InputEventAction.new(); a.action = "livro"; a.pressed = v; Input.parse_input_event(a)
+## Com a tecla de verdade: uma ação inventada soltaria a direção que ele segura.
+func _aperta_livro(v: bool) -> void: var a := InputEventKey.new(); a.keycode = KEY_Q; a.physical_keycode = KEY_Q; a.pressed = v; Input.parse_input_event(a)
 
 func _t_retoque() -> void:
 	var r := j.retoque; var liv := Game.hud.livro; var ok := true; var d: Array[String] = []; var ens: Array = Game.dados.ensinos.duplicate(); Game.dados.vida_max = 100.0; j.tinta.maximo = 100.0; Game.dados.ensinos.erase("retoque"); await _limpa(); await _seg(0.6)
@@ -131,10 +132,16 @@ func _t_retoque() -> void:
 	j.vida = 45.0; await _seg(0.2); var ensinou: bool = "retoque" in Game.dados.ensinos and Game.hud._dica_acao == "retocar"; j.vida = 60.0; j.tinta.valor = 90.0; var x0 := j.global_position.x; _aperta_livro(true); Input.action_press("direita"); var s := 0.0; var f_max := 0.0
 	while j.vida <= 60.0 and s < 3.0: await _quadro(); s += 1.0 / 60.0; f_max = maxf(f_max, r.fracao())
 	Input.action_release("direita"); var gastou := 90.0 - j.tinta.valor; _aperta_livro(false); await _seg(0.3); var andou := absf(j.global_position.x - x0)
-	d.append("ensina na metade: %s; segurar cura %.0f em %.2f s, gasta %.0f, anel até %.2f, andou %.2f m" % [ensinou, j.vida - 60.0, s, gastou, f_max, andou]); ok = ok and ensinou and is_equal_approx(j.vida, 88.0) and s > 0.8 and s < 1.1 and gastou > 24.0 and f_max > 0.9 and andou < 0.9 and not liv.aberto and not r.fazendo
+	d.append("ensina na metade: %s; segurar cura %.0f em %.2f s, gasta %.0f, anel até %.2f, andou %.2f m" % [ensinou, j.vida - 60.0, s, gastou, f_max, andou]); ok = ok and ensinou and is_equal_approx(j.vida, 88.0) and s > 0.8 and s < 1.1 and gastou > 24.0 and f_max > 0.9 and andou < 1.6 and not liv.aberto and not r.fazendo
 	j.vida = 30.0; j.tinta.valor = 95.0; _aperta_livro(true); await _seg(2.3); _aperta_livro(false); await _seg(0.3); d.append("segurando 2,3 s: vida 30 → %.0f" % j.vida); ok = ok and is_equal_approx(j.vida, 86.0)
-	j.vida = 60.0; j.tinta.valor = 90.0; j.inv = 0.0; _aperta_livro(true); await _seg(0.6); var fazia := r.fazendo; j.recebe(8.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.8); _aperta_livro(false); d.append("ferido no meio: vida %.0f, tinta %.0f" % [j.vida, j.tinta.valor]); ok = ok and fazia and is_equal_approx(j.vida, 52.0) and j.tinta.valor >= 89.0 and not r.fazendo; await _seg(0.9)
+	j.vida = 60.0; j.tinta.valor = 90.0; j.inv = 0.0; _aperta_livro(true); await _seg(0.6); var fazia := r.fazendo; j.recebe(8.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.05); var parou := not r.fazendo and is_equal_approx(j.vida, 52.0) and j.tinta.valor > 85.0; s = 0.0
+	while j.vida < 60.0 and s < 3.0: await _quadro(); s += 1.0 / 60.0
+	_aperta_livro(false); await _seg(0.3); d.append("ferido no meio: %s; continua segurando e em %.2f s está com %.0f" % ["para sem gastar" if parou else "NÃO parou", s, j.vida]); ok = ok and fazia and parou and is_equal_approx(j.vida, 80.0) and s < 2.0
+	j.vida = 60.0; j.tinta.valor = 90.0; j.inv = 0.0; _aperta_livro(true); await _seg(0.6); j.recebe(8.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.08); _aperta_livro(false); await _seg(0.5); d.append("ferido e solta: %s" % ("nada abre" if not liv.aberto and not r.fazendo else "ABRIU")); ok = ok and not liv.aberto and not r.fazendo and is_equal_approx(j.vida, 52.0)
 	j.vida = 60.0; j.tinta.valor = 90.0; _aperta_livro(true); await _seg(0.5); fazia = r.fazendo; Input.action_press("esquivar"); await _seg(0.05); Input.action_release("esquivar"); var fugiu := j.estado == PlayerController.ESQUIVA and not r.fazendo; _aperta_livro(false); await _seg(0.7); d.append("a esquiva %s dele" % ("sai" if fugiu else "NÃO sai")); ok = ok and fazia and fugiu
+	j.vida = 60.0; j.tinta.valor = 90.0; _aperta_livro(true); await _seg(0.5); fazia = r.fazendo; Input.action_press("esquivar"); await _seg(0.05); Input.action_release("esquivar"); parou = not r.fazendo; s = 0.0
+	while j.vida <= 60.0 and s < 4.0: await _quadro(); s += 1.0 / 60.0
+	_aperta_livro(false); await _seg(0.3); d.append("esquivou sem soltar o livro: %s e em %.2f s está com %.0f" % ["para" if parou else "NÃO parou", s, j.vida]); ok = ok and fazia and parou and is_equal_approx(j.vida, 88.0) and s < 2.6
 	j.vida = 60.0; j.tinta.valor = 12.0; _aperta_livro(true); await _seg(0.5); fazia = r.fazendo; _aperta_livro(false); await _seg(0.1); d.append("sem tinta: %s" % ("nada" if not fazia and not liv.aberto else "DEU ALGO")); ok = ok and not fazia and not liv.aberto and is_equal_approx(j.vida, 60.0)
 	j.vida = 100.0; j.tinta.valor = 90.0; _aperta_livro(true); await _seg(0.4); abriu = liv.aberto; _aperta_livro(false); await _seg(0.1); ok = ok and abriu and liv.aberto; liv.fecha(); d.append("inteiro, segurar %s o livro" % ("abre" if abriu else "NÃO abre")); await _seg(0.4)
 	_nota(ok, "retoque", "; ".join(d))
@@ -146,6 +153,112 @@ func _t_retoque() -> void:
 				await _foto("retoque_%s_%d" % ["d" if l > 0 else "e", k]); k += 1
 			await _seg(0.6)
 	Game.dados.ensinos = ens; j.vida = Game.dados.vida_max; await _limpa()
+
+# ---------------------------------------------------------------- traços: três papiros, um fica
+## Fica com estes traços e mais nenhum.
+func _com(l: Array) -> void: Game.dados.tracos = l; c.tracos.aplica(); c.tracos.estouros = 0
+
+## Três golpes seguidos; devolve [[instante, golpe, vida que tirou], ...].
+func _tres(e: InkEnemy, espera := 1.6) -> Array:
+	var l: Array = []; var antes := e.vida; var s := 0.0; var k := 0; var chega := false
+	while s < 1.5 + espera:
+		chega = chega or (j.arma._n == 2 and j.arma.estado in [MindWeapon.TRACA, MindWeapon.GOLPE]); if not chega and k % 14 == 0: Input.action_press("atacar")
+		elif k % 14 == 3 or chega: Input.action_release("atacar")
+		k += 1; await _quadro(); s += 1.0 / 60.0; j.inv = 1.0; if is_instance_valid(e) and e.vida < antes - 0.01: l.append([snappedf(s, 0.01), snappedf(antes - e.vida, 0.1)]); antes = e.vida
+	Input.action_release("atacar"); return l
+
+func _t_tracos() -> void:
+	var tr := c.tracos; var meus: Array = Game.dados.tracos; var ens: Array = Game.dados.ensinos; var pags: Array = Game.dados.paginas; var sorte: int = Game.dados.sorte
+	# a oferta: nunca três da mesma etiqueta, nada que ele ainda não possa usar, e um que combine a partir da segunda
+	var ruins := 0; var combinam := 0; var segundas := 0; var vistos := {}; var iguais := 0
+	for s in 600:
+		Game.dados.sorte = s + 1; Game.dados.tracos = []; Game.dados.paginas = []; Game.dados.ensinos = [] if s % 2 == 0 else ["retoque"]
+		for vez in 3:
+			if vez == 1: Game.dados.paginas = ["onca"]
+			var l := InkTraits.sorteia(); var et := {}; if l != InkTraits.sorteia(): iguais += 1
+			for id in l:
+				et[InkTraits.ficha(id).etiquetas[0]] = true; vistos[id] = true; if InkTraits.tem(id) or not InkTraits.pode_vir(id): ruins += 1
+			if l.size() != 3 or et.size() < 2 or l[0] == l[1] or l[1] == l[2] or l[0] == l[2]: ruins += 1
+			if vez > 0: segundas += 1; combinam += int(l.any(func(q: String) -> bool: return InkTraits.combina(q)))
+			Game.dados.tracos.append(l[(s + vez) % 3])
+	Game.dados.sorte = sorte; Game.dados.ensinos = ens; Game.dados.paginas = pags; _nota(ruins == 0 and iguais == 0 and vistos.size() == 9 and combinam >= segundas * 0.98, "traços, a oferta", "1800 ofertas: %d ruins, %d que mudaram ao repetir, %d dos 9 apareceram, %d%% das segundas e terceiras têm um que combina" % [ruins, iguais, vistos.size(), combinam * 100 / segundas])
+	# Corte que Volta
+	await _limpa(); _com([]); var e := await _boneco("golem", 2.6); e.firme = 1.0; var l0 := await _tres(e); await _limpa(); _com(["corte_que_volta"]); e = await _boneco("golem", 2.6); e.firme = 1.0; var l1 := await _tres(e)
+	var atraso := float(l1[3][0]) - float(l1[2][0]) if l1.size() == 4 else -1.0; _nota(l0.size() == 3 and l1.size() == 4 and atraso > 0.42 and atraso < 0.72 and l1[3][1] >= 15.0, "Corte que Volta", "sem ele %s; com ele %s: volta %.2f s depois" % [l0, l1, atraso])
+	# Ponta Molhada, sozinha e com uma lâmina
+	var n5: Array = []
+	for com: Array in [["ponta_molhada"], ["ponta_molhada", "corte_que_volta"]]:
+		await _limpa(); _com(com); e = await _boneco("golem", 2.4); e.firme = 1.0; var golpes := 0; while tr.estouros == 0 and golpes < 12: tr.t += 1.0; c.acerta(e, 10.0, 2.0, e.centro(), j.centro(), false, "corte1"); golpes += 1; await _seg(0.1)
+		var v := e.vida; await _seg(0.4); n5.append([golpes, snappedf(v - e.vida, 1.0)])
+	await _limpa(); _com(["ponta_molhada"]); e = await _boneco("golem", 2.4); c.acerta(e, 10.0, 2.0, e.centro(), j.centro(), false, "corte1"); await _seg(0.3); var tinha := tr.manchas(e); await _seg(float(InkTraits.livro.manchas.dura) + 0.4); _nota(n5[0][0] == 5 and n5[1][0] == 4 and n5[0][1] == 26.0 and tinha == 1 and tr.manchas(e) == 0, "Ponta Molhada", "estoura no golpe %d (−%.0f de vida); com uma lâmina, no %d; sem sujar de novo, a mancha seca" % [n5[0][0], n5[0][1], n5[1][0]])
+	# Espelho
+	await _limpa(); _com(["espelho"]); e = await _boneco("mancha_viva", 2.6); var v0 := e.vida; j.inv = 0.0; Input.action_press("defender"); await _seg(0.1); var q := j.recebe(5.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.1); Input.action_release("defender"); await _seg(0.4); var lev := v0 - e.vida; _com(["espelho", "ponta_molhada"]); await _seg(0.6); j.inv = 0.0; e.global_position = Vector3(base.x + 2.4, base.y, 0); e.vel = Vector3.ZERO; Input.action_press("defender"); await _seg(0.1); j.recebe(5.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.1); Input.action_release("defender"); await _seg(0.2)
+	_nota(q == "aparou" and absf(lev - 18.0) < 0.5 and tr.manchas(e) == 2, "Espelho", "%s: a onda tirou %.0f de quem estava a 2,6 m; com uma mancha, suja %d" % [q, lev, tr.manchas(e)])
+	# Rascunho
+	await _limpa(); _com(["rascunho", "garra_funda"]); inv.livre_de_custo = true; inv.descanso.comeca("golem", 40.0); inv.descanso.comeca("onca", 12.0); e = await _boneco("mancha_viva", 1.6); v0 = e.vida; await _evento("esquivar"); await _seg(0.05); j.recebe(12.0, e.centro()); await _seg(0.4); var cedo := v0 - e.vida; e.global_position = Vector3(base.x + 1.0, base.y, 0.0); e.vel = Vector3.ZERO; await _seg(1.0)
+	_nota(cedo == 0.0 and absf(v0 - e.vida - 20.0) < 0.5 and tr.manchas(e) == 2 and inv.descanso.pronto("golem") and not inv.descanso.pronto("onca"), "Rascunho", "estoura depois da esquiva: −%.0f de vida, %d manchas; com uma invocação, a página que mais ia demorar secou: %s" % [v0 - e.vida, tr.manchas(e), inv.descanso.pronto("golem")])
+	# Garra Funda
+	await _limpa(); _com(["garra_funda"]); e = await _boneco("golem", 3.0); var d1 := [0.0, 0.0]; for k in 2: v0 = e.vida; tr.t += 1.0; c.acerta(e, 10.0, 1.0, e.centro(), j.centro(), true, "onca"); d1[k] = v0 - e.vida; await _seg(0.3)
+	_nota(is_equal_approx(d1[0] * 2.0, d1[1]) and tr.manchas(e) == 2, "Garra Funda", "a onça tira %.0f do limpo e %.0f do manchado; manchas: %d" % [d1[0], d1[1], tr.manchas(e)])
+	# Tinta Fiel
+	await _limpa(); _com([]); inv.livre_de_custo = false; var tempos: Array = []; var volta: Array = []
+	for com: Array in [[], ["tinta_fiel"]]:
+		await _limpa(); _com(com); j.tinta.valor = 60.0; inv.invoca("espada"); var s := 0.0; while inv.ativa("espada") == null and s < 3.0: await _quadro(); s += 1.0 / 60.0
+		s = 0.0; j.tinta.valor = 20.0; while inv.ativa("espada") != null and s < 30.0: j.tinta.valor = 20.0; await _quadro(); s += 1.0 / 60.0
+		await _seg(0.1); tempos.append(snappedf(s, 0.1)); volta.append(snappedf(j.tinta.valor - 20.0, 0.1))
+	var fe := SummonManager.ficha("espada"); _nota(absf(tempos[1] / tempos[0] - 1.4) < 0.05 and volta[1] - volta[0] > fe.custo * 0.5 - 2.0, "Tinta Fiel", "a espada fica %.1f s em vez de %.1f s e devolve %.0f de tinta (custa %.0f)" % [tempos[1], tempos[0], volta[1] - volta[0], fe.custo])
+	# Passo de Nanquim
+	await _limpa(); var alto: Array = []
+	for com: Array in [[], ["passo_de_nanquim"], ["passo_de_nanquim", "ponta_molhada"]]:
+		await _limpa(); _com(com); e = await _boneco("mancha_viva", 0.6); e.global_position.x = base.x; var topo := 0.0; Input.action_press("pular")
+		for k in 90:
+			if k == 14 or k == 34: Input.action_release("pular")
+			if k == 24: Input.action_press("pular")
+			await _quadro(); topo = maxf(topo, j.global_position.y - base.y); e.vel = Vector3.ZERO; if k > 24 and alto.size() == 2: v0 = maxf(v0, 0.0)
+		alto.append([snappedf(topo, 0.01), tr.manchas(e)])
+	_nota(alto[1][0] > alto[0][0] + 0.8 and alto[1][1] == 0 and alto[2][1] >= 1, "Passo de Nanquim", "pulo simples %.2f m, com o segundo %.2f m; com uma mancha, a poça suja quem está embaixo: %d" % [alto[0][0], alto[1][0], alto[2][1]])
+	# Vento da Página
+	var chega: Array = []
+	for com: Array in [[], ["vento_da_pagina", "espelho"]]:
+		await _limpa(); _com(com); e = await _boneco("olho", 6.0); e.vel = Vector3.ZERO; v0 = e.vida; Input.action_press("pular"); await _seg(0.25); Input.action_release("pular"); await _evento("atacar"); await _seg(0.10); var inv0 := j.inv; await _seg(0.5); chega.append([snappedf(j.global_position.x - base.x, 0.1), v0 - e.vida, inv0 > 0.2]); await _seg(0.5)
+	_nota(chega[1][0] > chega[0][0] + 2.0 and chega[1][1] > 0.0 and chega[1][2] and not chega[0][2], "Vento da Página", "o golpe no ar o leva a %.1f m (sem ele, %.1f m) e tira %.0f de vida; com uma defesa, ninguém o fere no caminho: %s" % [chega[1][0], chega[0][0], chega[1][1], chega[1][2]])
+	# Contorno Vivo
+	var ret: Array = []
+	for com: Array in [[], ["contorno_vivo"], ["contorno_vivo", "corte_que_volta"]]:
+		await _limpa(); _com(com); j.vida = 50.0; j.tinta.valor = 90.0; var x0 := j.global_position.x; _aperta_livro(true); Input.action_press("direita"); var s := 0.0; while j.vida <= 50.0 and s < 3.0: await _quadro(); s += 1.0 / 60.0
+		Input.action_release("direita"); var gasto := 90.0 - j.tinta.valor; _aperta_livro(false); await _seg(0.2); e = await _boneco("golem", 3.0); v0 = e.vida; c.acerta(e, 10.0, 1.0, e.centro(), j.centro(), false, "corte1"); ret.append([snappedf(j.global_position.x - x0, 0.1), snappedf(gasto, 1.0), v0 - e.vida])
+	_nota(ret[0][0] < 1.6 and ret[1][0] > 3.0 and ret[1][1] < ret[0][1] * 0.62 and is_equal_approx(ret[2][2], ret[1][2] * 1.5), "Contorno Vivo", "retocando ele anda %.1f m (sem ele, %.1f) e gasta %.0f (sem ele, %.0f); com uma lâmina, o golpe seguinte tira %.0f em vez de %.0f" % [ret[1][0], ret[0][0], ret[1][1], ret[0][1], ret[2][2], ret[1][2]])
+	if pasta != "": await _fotos_dos_tracos()
+	_com(meus); await _limpa()
+
+func _real(s: float) -> void: await get_tree().create_timer(s, true, false, true).timeout
+
+func _fotos_dos_tracos() -> void:
+	var esc := Game.hud.escolha; var auto := Game.auto; Game.auto = false; var ofertas: Array = [[["corte_que_volta", "ponta_molhada", "espelho"], []], [["passo_de_nanquim", "garra_funda", "contorno_vivo"], ["ponta_molhada"]], [["vento_da_pagina", "tinta_fiel", "rascunho"], ["ponta_molhada", "garra_funda"]]]
+	for k in 3:
+		await _limpa(); _com(ofertas[k][1]); var l: Array[String] = []; l.assign(ofertas[k][0]); Game.cena = true; Game.muda_tempo(0.06); esc.oferece(l, ["Três jeitos de riscar. Eu só consigo guardar um.", "Ela deixou mais do que a imagem. Escolha o que fica.", "Barro guarda marca de dedo. Qual delas é a sua?"][k])
+		if k == 0: await _real(0.42); await _foto("oferta_0_abre"); await _real(1.1)
+		else: await _real(1.6)
+		esc._marca(k, true); await _real(0.4); await _foto("oferta_%d" % k); esc._pega(k); await _real(0.12); await _foto("oferta_%d_carimbo" % k); await _real(0.16); await _foto("oferta_%d_apaga" % k); await _real(1.8); Game.muda_tempo(1.0); Game.cena = false; _com(ofertas[k][1] + [l[k]]); await _seg(0.4); await _foto("oferta_%d_selo" % k)
+	Game.auto = auto; Game.dados.tracos = ["ponta_molhada", "garra_funda", "rascunho"]
+	for k in 2: Game.hud.livro.abre(); Game.hud.livro._muda_aba(3); Game.hud.livro._tr = [0, 5][k]; Game.hud.livro._monta(); await _real(0.6); await _foto("livro_tracos_%d" % k); Game.hud.livro.fecha(); await _real(0.4)
+	# cada um agindo
+	await _limpa(); _com(["corte_que_volta", "ponta_molhada"]); var e := await _boneco("mancha_viva", 2.2); var viu := 0; var s := 0.0; var k0 := 0; var chega := false; var t0 := -1.0
+	while s < 4.0 and viu < 5:
+		chega = chega or (j.arma._n == 2 and j.arma.estado in [MindWeapon.TRACA, MindWeapon.GOLPE]); if not chega and k0 % 14 == 0: Input.action_press("atacar")
+		elif k0 % 14 == 3 or chega: Input.action_release("atacar")
+		k0 += 1; await _quadro(); s += 1.0 / 60.0; j.inv = 1.0; if chega and t0 < 0.0: t0 = s
+		if t0 >= 0.0 and s - t0 > [0.40, 0.58, 0.74, 0.82, 0.92][viu]: await _foto("eco_%d" % viu); viu += 1
+	await _limpa(); _com(["ponta_molhada"]); e = await _boneco("mancha_viva", 1.8)
+	for n in 5: c.traco.quebra(); c.tracos.t += 1.0; c.acerta(e, 10.0, 1.0, e.centro(), j.centro(), false, "corte1"); await _seg(0.30); if n in [1, 3]: await _foto("manchas_%d" % (n + 1))
+	await _limpa(); e = await _boneco("mancha_viva", 1.8); for n in 5: c.tracos.t += 1.0; c.tracos.mancha(e, 1, "x")
+	await _seg(0.14); await _foto("manchas_estouro_0"); await _seg(0.10); await _foto("manchas_estouro_1")
+	await _limpa(); _com(["espelho", "ponta_molhada"]); e = await _boneco("mancha_viva", 2.0); var e2 := await _boneco("mancha_viva", -2.2); j.inv = 0.0; Input.action_press("defender"); await _seg(0.1); j.recebe(5.0, j.centro() + Vector3(1, 0, 0)); Input.action_release("defender"); await _seg(0.08); await _foto("espelho_0"); await _seg(0.12); await _foto("espelho_1")
+	await _limpa(); _com(["rascunho"]); e = await _boneco("mancha_viva", 1.6); await _evento("esquivar"); await _seg(0.05); j.recebe(8.0, e.centro()); await _seg(0.75); await _foto("rascunho_0"); await _seg(0.16); await _foto("rascunho_1"); await _seg(0.10); await _foto("rascunho_2")
+	await _limpa(); _com(["passo_de_nanquim", "ponta_molhada"]); e = await _boneco("mancha_viva", 0.8); Input.action_press("pular"); await _seg(0.24); Input.action_release("pular"); await _seg(0.1); Input.action_press("pular"); await _seg(0.07); await _foto("passo_0"); await _seg(0.12); await _foto("passo_1"); Input.action_release("pular"); await _seg(0.14); await _foto("passo_2"); await _seg(1.0)
+	await _limpa(); _com(["vento_da_pagina"]); e = await _boneco("olho", 6.0); e.vel = Vector3.ZERO; Input.action_press("pular"); await _seg(0.25); Input.action_release("pular"); await _evento("atacar"); await _seg(0.04); await _foto("vento_0"); await _seg(0.08); await _foto("vento_1"); await _seg(0.12); await _foto("vento_2"); await _seg(0.8)
+	await _limpa(); _com(["garra_funda"]); e = await _boneco("golem", 3.4); inv.livre_de_custo = true; inv.invoca("onca"); s = 0.0; while c.tracos.manchas(e) < 2 and s < 6.0: await _quadro(); s += 1.0 / 60.0
+	await _seg(0.1); await _foto("garra_0"); inv.livre_de_custo = false
 
 # ---------------------------------------------------------------- 3. a pincelada de antes da arma
 ## Vasos e caixotes de mentira em volta dele: [peça, x a partir da base, z, giro, escala, altura].

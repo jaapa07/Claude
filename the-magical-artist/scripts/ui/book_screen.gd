@@ -1,9 +1,10 @@
 class_name BookScreen
 extends Control
-## O livro aberto (Q): páginas para chamar ou guardar em um atalho, os rostos de quem está preso e o diário. O mundo quase para enquanto ele está aberto.
+## O livro aberto (Q): páginas para chamar ou guardar em um atalho, os traços que ele escolheu, os rostos de quem está preso e o diário. O mundo quase para enquanto ele está aberto.
 
 const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]
 const FOLHA := Vector2(520, 560)
+const ABAS := [[0, "Páginas"], [3, "Traços"], [1, "Rostos"], [2, "Diário"]]
 var aberto := false
 var margem := Vector4(20, 14, 20, 14)
 var _livro := Control.new()
@@ -11,7 +12,8 @@ var _esq := Control.new()
 var _dir := Control.new()
 var _cartas: Array[PageCard] = []
 var _i := 0
-var _aba := 0                                  # 0 páginas, 1 rostos, 2 diário
+var _aba := 0                                  # 0 páginas, 1 rostos, 2 diário, 3 traços
+var _tr := 0                                   # o traço aberto na folha da direita
 var _areas: Array = []                         # [retângulo, ação]
 var _tw: Tween
 
@@ -51,15 +53,20 @@ func _botao(pai: Control, s: String, r: Rect2, cor: Color, acao: Callable) -> vo
 
 func _monta() -> void:
 	_limpa(_esq); _limpa(_dir); _cartas.clear(); _areas.clear(); var esc := UiKit.TINTA
-	for k in 3:
-		var r := Rect2(48 + k * 146, 32, 142, 58); if _aba == k: _esq.add_child(UiKit.figura(UiKit.tx("placa_b.png"), r, UiKit.VERMELHO))
-		var l := _txt(_esq, ["Páginas", "Rostos", "Diário"][k], r.position + Vector2(0, 6), 30, UiKit.PAPEL if _aba == k else UiKit.CINZA, "titulo"); l.size = Vector2(134, 44); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _areas.append([_esq, r, _muda_aba.bind(k)])
+	for i in 4:
+		var k: int = ABAS[i][0]; var r := Rect2(38 + i * 114, 32, 112, 58); if _aba == k: _esq.add_child(UiKit.figura(UiKit.tx("placa_b.png"), r, UiKit.VERMELHO))
+		var l := _txt(_esq, ABAS[i][1], r.position + Vector2(0, 8), 27, UiKit.PAPEL if _aba == k else UiKit.CINZA, "titulo"); l.size = Vector2(105, 42); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _areas.append([_esq, r, _muda_aba.bind(k)])
 	match _aba:
 		0: _paginas(esc)
 		1: _rostos(esc)
 		2: _diario(esc)
+		3: _tracos(esc)
 
 func _muda_aba(k: int) -> void: if k != _aba: _aba = k; Sound.toca("vira", -6.0); _monta()
+
+## A aba ao lado, na ordem em que aparecem no alto da folha.
+func _vizinha(passo: int, volta := false) -> int:
+	var i := ABAS.find(ABAS.filter(func(a: Array) -> bool: return a[0] == _aba)[0]) + passo; return ABAS[posmod(i, ABAS.size()) if volta else clampi(i, 0, ABAS.size() - 1)][0]
 
 func _paginas(esc: Color) -> void:
 	for k in ORDEM.size():
@@ -77,6 +84,18 @@ func _paginas(esc: Color) -> void:
 	_botao(_dir, "Chamar", Rect2(50, 428, 196, 72), Color("1d47b8"), _chama)
 	for k in 4: var ja: bool = Game.invocacoes.atalho(k) == pg; _botao(_dir, str(k + 1), Rect2(258 + k * 52, 436, 50, 56), Color("b8862a") if ja else UiKit.CINZA, _guarda.bind(k))
 	_txt(_dir, "guardar no atalho", Vector2(258, 494), 22, UiKit.CINZA, "interface", 208, true)
+
+## Os traços que ele escolheu, em selos. Os que ainda não vieram são só a marca no papel.
+func _tracos(esc: Color) -> void:
+	var l: Array = InkTraits.livro.tracos.keys(); var meus: Array = Game.dados.tracos; l = meus + l.filter(func(q: String) -> bool: return q not in meus); _tr = clampi(_tr, 0, l.size() - 1)
+	for k in l.size():
+		var r := Rect2(66 + (k % 3) * 140, 104 + (k / 3) * 142, 118, 118); var tem := InkTraits.tem(l[k])
+		if k == _tr: _esq.add_child(UiKit.figura(UiKit.tx("selo.png"), r.grow(11), Color("e0a32e")))
+		if tem: _esq.add_child(TraitOffer.selo(l[k], r))
+		else: _esq.add_child(UiKit.figura(UiKit.tx("selo.png"), r, Color(UiKit.TINTA, 0.14))); _txt(_esq, "?", r.position + Vector2(0, 26), 48, Color(UiKit.TINTA, 0.30), "titulo", r.size.x, true)
+		_areas.append([_esq, r, func() -> void: _tr = k; Sound.toca("vira", -8.0, 1.15); _monta()])
+	if InkTraits.tem(l[_tr]): var c := TraitOffer.carta(l[_tr]); c.position = Vector2(72, 40); c.rotation = deg_to_rad(1.2); _dir.add_child(c)
+	else: _txt(_dir, "Um traço que ainda não é seu", Vector2(36, 120), 34, UiKit.CINZA, "titulo", 430, true); _txt(_dir, "Depois das grandes lutas, a Tinta oferece três. Ela só consegue guardar um de cada vez.", Vector2(60, 214), 27, esc, "historia", 380, true)
 
 ## O que ele já juntou pelo caminho, no pé da página: gotas de cor, douradas e desenhos feitos no mundo.
 func _contador(esc: Color) -> void:
@@ -146,10 +165,11 @@ func _input(e: InputEvent) -> void:
 	elif e is InputEventMouseButton:
 		if e.pressed and e.button_index == MOUSE_BUTTON_LEFT and e.device != InputEvent.DEVICE_ID_EMULATION: _toca(e.position)
 	elif e.is_action_pressed("livro") or e.is_action_pressed("pausa"): fecha()
-	elif e.is_action_pressed("esquivar"): _muda_aba((_aba + 1) % 3)
+	elif e.is_action_pressed("esquivar"): _muda_aba(_vizinha(1, true))
+	elif _aba == 3 and (e.is_action_pressed("frente") or e.is_action_pressed("fundo")): _tr = posmod(_tr + (1 if e.is_action_pressed("frente") else -1), 9); Sound.toca("vira", -8.0, 1.15); _monta()
 	elif _aba != 0:
-		if e.is_action_pressed("direita"): _muda_aba(mini(_aba + 1, 2))
-		elif e.is_action_pressed("esquerda"): _muda_aba(_aba - 1)
+		if e.is_action_pressed("direita"): _muda_aba(_vizinha(1))
+		elif e.is_action_pressed("esquerda"): _muda_aba(_vizinha(-1))
 	elif e.is_action_pressed("direita"): _escolhe((_i + 1) % ORDEM.size())
 	elif e.is_action_pressed("esquerda"): _escolhe((_i + ORDEM.size() - 1) % ORDEM.size())
 	elif e.is_action_pressed("frente") or e.is_action_pressed("fundo"): _escolhe((_i + 3) % ORDEM.size())

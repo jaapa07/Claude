@@ -48,13 +48,14 @@ var _s_traco := -1.0                           # metros do traço em que a mão 
 var _teima := {}                               # vaso -> golpes que o robô já deu nele
 var _quebrou := 0
 var _gotas := 0
+var _agiram := {}                              # traço -> vezes em que fez alguma coisa
 var _acabou := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if Game.pedido("criterios"): set_physics_process(false); RenderingServer.render_loop_enabled = false; add_child(load(Game.valor("criterios") if Game.valor("criterios").ends_with(".gd") else "res://tools/testes/criterios.gd").new()); return
 	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.acabou.connect(func() -> void: _acabou = true; diz("FIM DA PARTE 1"); await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0))
-	Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and not s.begins_with("toque") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
+	Game.combate.tracos.ganhou.connect(func(id: String) -> void: _mao("escolha"); diz("  traço: %s" % InkTraits.ficha(id).nome)); Game.combate.tracos.agiu.connect(func(id: String) -> void: _agiram[id] = int(_agiram.get(id, 0)) + 1); Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and not s.begins_with("toque") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
 	if Game.pedido("limite"): _limite = float(Game.valor("limite"))
 	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); _ritmo = Game.pedido("ritmo"); if _pula or _dedos or _ritmo: Game.auto = false
 	m.rito.pincelada.connect(func(_n: int) -> void: _mao("pincelada"))
@@ -113,6 +114,7 @@ func _fecha(cod: int) -> void:
 	if _pula: print("cenas puladas: %d" % _cenas_puladas)
 	if _ritmo: _conta_ritmo()
 	print("pelo caminho: %d coisas quebradas, %d gotas de cor (%d douradas), %d tufos cortados, %d desenhos: %s" % [_quebrou, _gotas, d.douradas, Game.combate.capim.cortados if Game.combate and Game.combate.capim else 0, d.lacunas.size(), d.lacunas])
+	print("traços: %s | agiram: %s | manchas estouradas: %d" % [d.tracos, _agiram, Game.combate.tracos.estouros if Game.combate else 0])
 	print("traço vivo: x%d no melhor momento | esquivas por um fio: %d | retoques: %d" % [Game.combate.traco.melhor if Game.combate else 0, _por_um_fio, Game.jogador.retoque.vezes if Game.jogador else 0]); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
 
 # ---------------------------------------------------------------- ritmo: quanto tempo as mãos ficam paradas
@@ -147,13 +149,14 @@ func _segura(a: String, sim: bool) -> void:
 
 func _poe(a: String) -> void:
 	if _dedos: var n := 1 + ["atacar", "pular", "esquivar", "defender", "especial"].find(a) if not a.begins_with("pagina") else 6 + int(a.right(1)); n = 11 if a == "usar" else 14 if a == "livro" else n; _na_tela[a] = n; _dedo(n, _lugar_de(a), true)
-	elif a == "livro": _tecla(a, true)                                                      # o livro escuta o aperto e o soltar, não o estado
+	elif a == "livro": _tecla(true)                                                      # o livro escuta o aperto e o soltar, não o estado
 	else: Input.action_press(a)
 
-func _tecla(a: String, v: bool) -> void: var e := InputEventAction.new(); e.action = a; e.pressed = v; Input.parse_input_event(e)
+## A tecla do livro de verdade (uma ação inventada soltaria a direção que ele segura).
+func _tecla(v: bool) -> void: var e := InputEventKey.new(); e.keycode = KEY_Q; e.physical_keycode = KEY_Q; e.pressed = v; Input.parse_input_event(e)
 
 func _solta(a: String) -> void:
-	if not _dedos and a == "livro": _tecla(a, false)
+	if not _dedos and a == "livro": _tecla(false)
 	elif not _dedos: Input.action_release(a)
 	elif _na_tela.has(a): _dedo(_na_tela[a], _lugar_de(a), false); _na_tela.erase(a); _soltos[a] = true
 
@@ -201,6 +204,7 @@ func _toca_na_tela() -> void:
 	var h := Game.hud; var s := h.area.size
 	if h.menu.visible and h.menu._menu.ativo: var i := 1 if not Game.pedido("continua") and SaveManager.existe() else 0; _tapa(h.menu._menu.get_global_transform() * h.menu._menu._retangulo(i).get_center())
 	elif h.fim.visible or h.menu.visible: return
+	elif h.escolha.visible: _tapa(h.escolha._cartas[Game.dados.tracos.size() % h.escolha._cartas.size()].get_global_rect().get_center())      # o primeiro toque levanta o papiro, o segundo fica com ele
 	else: _tapa(s * Vector2(0.5, 0.45))
 
 func _anda(x: float, z := 0.0) -> void:
@@ -232,16 +236,16 @@ func _physics_process(dt: float) -> void:
 		if _descanso_ui == 1.0: _evento("usar")
 		return
 	if _t_passo > _limite: diz("TRAVADO: vivos %d, alvo %.1f, cena %s, estado %d" % [Game.combate.vivos(), Game.missoes.alvo_x, Game.cena, Game.jogador.estado]); _fecha(1); return
-	if Game.cena or not hud.em_jogo or Game.jogador.estado == PlayerController.VENCIDO: _anda(0); _segura("defender", false); _segura("atacar", false); return
+	if Game.cena or not hud.em_jogo or Game.jogador.estado == PlayerController.VENCIDO: _anda(0); _segura("defender", false); _segura("atacar", false); _segura("livro", false); return
 	if Game.missoes.em_luta: _luta_(dt)
 	else: _segue(dt)
 
 ## No modo de fotos as falas correm no tempo de quem lê.
 func _le_historia(dt: float) -> void:
-	var h := Game.hud; var pronto := (h.fala_.aberta() and not h.fala_._escreve) or (h.conquista.visible and h.conquista._pronto) or (h.historia.visible and h.historia._gota.visible)
+	var h := Game.hud; var pronto := (h.fala_.aberta() and not h.fala_._escreve) or (h.conquista.visible and h.conquista._pronto) or (h.historia.visible and h.historia._gota.visible) or h.escolha.pronto
 	if _dedos: pronto = pronto or h.fala_.aberta() or Game.missoes.rito._ativa                     # sem esperar o texto: o primeiro toque completa, o segundo avança
 	var pinta: bool = Game.missoes.rito._ativa and not _dedos; if pinta: pronto = true
-	_espera_ui = _espera_ui + dt if pronto else 0.0; var letras := float(h.fala_._texto.text.length() if h.fala_.aberta() else h.historia._texto.text.length()); var le := 0.35 + letras * 0.037 if _ritmo and not h.conquista.visible else 1.6
+	_espera_ui = _espera_ui + dt if pronto else 0.0; var letras := float(h.fala_._texto.text.length() if h.fala_.aberta() else h.historia._texto.text.length()); var le := 7.0 if h.escolha.pronto and _ritmo else 0.35 + letras * 0.037 if _ritmo and not h.conquista.visible else 1.6
 	if _espera_ui > (0.4 if _dedos or pinta else le): _espera_ui = 0.0; _evento("usar")
 
 ## Um desenho opcional ao alcance: aperta "Pintar".
@@ -252,9 +256,12 @@ func _convite() -> bool:
 	return true
 
 ## Ferido e com o monstro longe: segura o livro até ficar inteiro.
+var _em_vao := 0.0                             # segundos segurando o livro sem nada acontecer
 func _retoca(j: PlayerController, longe: bool) -> bool:
 	var r := j.retoque; var quer: bool = longe and j.is_on_floor() and r.pode() and j.vida < Game.dados.vida_max * (0.95 if r.fazendo else 0.55)
 	_segura("livro", quer); if quer: _anda(0); _mao("retoque")
+	_em_vao = _em_vao + get_physics_process_delta_time() if quer and not r.fazendo else 0.0
+	if _em_vao > 1.8: _em_vao = 0.0; _segura("livro", false); diz("DEFEITO: segurou o livro e o retoque não veio")
 	return quer
 
 func _segue(dt: float) -> void:

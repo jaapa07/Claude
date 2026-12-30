@@ -8,6 +8,7 @@ signal aviso(texto: String)
 const NOVO := {
 	"parte": 1, "missao": 0, "passo": 0, "vida_max": 100.0, "tinta_max": 100.0,
 	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false, "ensinos": [],
+	"tracos": [], "sorte": 0,                                                                 # os traços guardados e a semente das ofertas
 	"gotas": [], "quebrados": [], "quebras": 0, "douradas": 0, "lacunas": [],                # o que já apanhou, quebrou e pintou pelo caminho
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair
 }

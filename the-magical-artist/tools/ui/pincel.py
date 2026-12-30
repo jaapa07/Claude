@@ -85,6 +85,12 @@ def respingo(nome, tam, semente, raios=26):
     for _ in range(46): a0 = g.random() * 6.283; d = g.uniform(.52, .97); s = g.gamma(1.6, .011) + .005; m = np.maximum(m, 1 - liso(s * .85, s * 1.1, np.hypot(X - np.cos(a0) * d, Y - np.sin(a0) * d)))
     a = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((tam, tam), Image.LANCZOS)) / 255.; grava(nome, branco(a))
 
+def carimbo(nome='selo.png', tam=224, semente=23):
+    """O selo dos traços: quadrado de pedra com um filete por dentro, gasto nas beiras como carimbo de verdade."""
+    q = tam * 2; Y, X = np.mgrid[0:q, 0:q] / (q - 1) * 2 - 1; r = .30; torto = (ruido(q, q, 46, 46, semente) - .5) * .050 + (ruido(q, q, 13, 13, semente + 1) - .5) * .026; lado = lambda m: np.hypot(np.maximum(np.abs(X) - m + r, 0), np.maximum(np.abs(Y) - m + r, 0)) - r + torto
+    fora = 1 - liso(-.012, .012, lado(.90)); d = lado(.74); filete = liso(.010, .026, np.abs(d)); m = fora * (.0 + 1.0 * filete); gasto = ruido(q, q, 7, 7, semente + 2) * .55 + ruido(q, q, 30, 30, semente + 3) * .45; m *= 1 - liso(.70, .78, gasto + .16 * liso(.45, 1.0, np.maximum(np.abs(X), np.abs(Y)))) * .92
+    a = np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).resize((tam, tam), Image.LANCZOS)) / 255.; grava(nome, branco(a))
+
 # ---------------------------------------------------------------- transição: ordem em que o pincel cobre a tela
 def transicao():
     w, h = 640, 360; ordem = np.full((h, w), 1.0); n = 6; g = np.random.default_rng(4)
@@ -95,10 +101,10 @@ def transicao():
     ordem = nd.gaussian_filter(ordem, .7); ordem = (ordem - ordem.min()) / np.ptp(ordem); Image.fromarray((ordem * 255).round().astype(np.uint8), 'L').save(os.path.join(SAIDA, 'transicao.png')); print('transicao.png')
 
 # ---------------------------------------------------------------- ícones: desenhados grandes, com o contorno tremido do pincel
-def icone(nome, desenha, semente=1, treme=1.0):
+def icone(nome, desenha, semente=1, treme=1.0, tam=112, pasta='icones'):
     q = 512; im = Image.new('L', (q, q), 0); d = ImageDraw.Draw(im); desenha(d, im); a = np.asarray(im).astype(float) / 255
     dx = (ruido(q, q, 40, 40, semente) - .5) * 15 * treme + (ruido(q, q, 13, 13, semente + 1) - .5) * 6 * treme; dy = (ruido(q, q, 40, 40, semente + 2) - .5) * 15 * treme + (ruido(q, q, 13, 13, semente + 3) - .5) * 6 * treme
-    Y, X = np.mgrid[0:q, 0:q].astype(float); a = nd.map_coordinates(a, [Y + dy, X + dx], order=1, mode='constant'); a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((112, 112), Image.LANCZOS)) / 255.; grava('icones/%s.png' % nome, branco(a))
+    Y, X = np.mgrid[0:q, 0:q].astype(float); a = nd.map_coordinates(a, [Y + dy, X + dx], order=1, mode='constant'); a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((tam, tam), Image.LANCZOS)) / 255.; grava('%s/%s.png' % (pasta, nome), branco(a))
 
 def linha(d, pts, larg, fino=.25, cor=255):
     """Traço que engrossa no meio e afina nas pontas."""
@@ -141,6 +147,33 @@ def icones():
         linha(d, [(446, 62), (276, 236)], 40, .55); d.polygon([(300, 176), (338, 214), (258, 300), (212, 256)], fill=255); d.polygon([(200, 268), (246, 312), (196, 372), (84, 432), (132, 322)], fill=255); linha(d, [(196, 292), (150, 366)], 14, .3, 0); linha(d, [(196, 452), (300, 424), (404, 452)], 30, .25)
     def cadeado(d, im): linha(d, arco(256, 214, 92, 180, 360), 44, .9); d.rectangle([120, 220, 392, 430], fill=255); d.ellipse([226, 282, 286, 342], fill=0); d.rectangle([244, 320, 268, 384], fill=0)
     for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel, lanca=lanca).items()): icone(n, f, 7 + i * 5, .9)
+    respingo('icones/mancha.png', 112, 41, 15)
+
+# ---------------------------------------------------------------- símbolos dos traços (data/tracos.json): um desenho por traço, com a mesma mão dos ícones
+def tracos():
+    os.makedirs(os.path.join(SAIDA, 'tracos'), exist_ok=True)
+    def gotinha(d, x, y, r): d.polygon([(x, y - r * 1.9)] + [tuple(p) for p in arco(x, y, r, -28, 208)], fill=255)
+    def corte_que_volta(d, im):                                                                  # o corte e o eco dele, voltando pelo mesmo caminho
+        linha(d, arco(210, 300, 226, -78, 24, 60), 64, .08); linha(d, arco(196, 306, 128, 28, -92, 60), 34, .2); d.polygon([(196, 118), (196, 238), (108, 178)], fill=255); d.ellipse([414, 402, 446, 434], fill=255); d.ellipse([376, 448, 398, 470], fill=255)
+    def ponta_molhada(d, im):                                                                    # a ponta da lança escorrendo
+        linha(d, [(256, 30), (256, 190)], 34, .8); d.polygon([(256, 396), (164, 236), (206, 160), (306, 160), (348, 236)], fill=255); linha(d, [(256, 206), (256, 346)], 16, .3, 0); linha(d, [(176, 160), (336, 160)], 32, .5); gotinha(d, 256, 456, 27); gotinha(d, 146, 372, 23); gotinha(d, 366, 372, 23)
+    def espelho(d, im):                                                                          # o escudo e a onda que ele solta
+        t = [(256, 118), (352, 152), (344, 266), (256, 376), (168, 266), (160, 152)]; d.polygon(t, fill=255); linha(d, [(256, 160), (256, 322)], 16, .6, 0)
+        for r, w in ((176, 30), (232, 22)): linha(d, arco(256, 246, r, -52, 52), w, .15); linha(d, arco(256, 246, r, 128, 232), w, .15)
+    def rascunho(d, im):                                                                         # ele já saiu dali; ficou o rascunho
+        def gente(x, y, w, cor=255): d.ellipse([x + 26 - 36, y - 128 - 36, x + 26 + 36, y - 128 + 36], fill=cor); linha(d, [(x + 14, y - 84), (x - 14, y + 40)], w * 1.35, .8, cor); linha(d, [(x + 12, y - 60), (x + 84, y - 18)], w * .8, .5, cor); linha(d, [(x + 6, y - 60), (x - 72, y - 24)], w * .8, .5, cor); linha(d, [(x - 12, y + 34), (x + 62, y + 96), (x + 54, y + 180)], w, .5, cor); linha(d, [(x - 14, y + 34), (x - 44, y + 110), (x - 108, y + 160)], w, .5, cor)
+        gente(366, 236, 50); a = im.copy(); d.rectangle([0, 0, 512, 512], fill=0); gente(140, 250, 62); so = np.asarray(im).astype(float) / 255; borda = so * (nd.uniform_filter((nd.binary_erosion(so > .5, iterations=13)).astype(float), 3) < .5); Y, X = np.mgrid[0:512, 0:512]; borda *= ((X + Y) % 96 < 70); im.paste(Image.fromarray((np.maximum(borda, np.asarray(a) / 255.) * 255).astype(np.uint8)))
+    def garra_funda(d, im):                                                                      # três riscos de garra que escorrem tinta
+        [linha(d, [(250 + k * 112, 52 + abs(k - 1) * 26), (214 + k * 108, 236), (92 + k * 104, 432 - k * 14)], 74, .06) for k in range(3)]; gotinha(d, 214, 470, 22); gotinha(d, 330, 452, 17); d.ellipse([438, 372, 466, 400], fill=255)
+    def tinta_fiel(d, im):                                                                       # a tinta que dá a volta e retorna
+        linha(d, arco(256, 262, 188, -42, 250, 90), 42, .3); d.polygon([(446, 196), (340, 156), (428, 72)], fill=255); d.polygon([(256, 146)] + [tuple(p) for p in arco(256, 296, 74, -28, 208)], fill=255); linha(d, arco(256, 296, 44, 100, 170), 14, .2, 0)
+    def passo_de_nanquim(d, im):                                                                 # duas subidas e a poça no ar
+        linha(d, [(140, 214), (256, 76), (372, 214)], 50, .35); linha(d, [(162, 336), (256, 222), (350, 336)], 42, .35); d.polygon([tuple(p) for p in arco(256, 418, 176, 0, 360, 60, 34)], fill=255); d.ellipse([60, 362, 92, 394], fill=255); d.ellipse([418, 352, 458, 392], fill=255); gotinha(d, 210, 486, 15); gotinha(d, 322, 482, 12)
+    def vento_da_pagina(d, im):                                                                  # o vento carrega a lâmina
+        d.polygon([(486, 236), (366, 176), (306, 236), (366, 296)], fill=255); linha(d, [(44, 236), (330, 236)], 34, .3); linha(d, np.r_[[(70, 156), (250, 156)], arco(262, 112, 46, 90, -170, 30)], 30, .25); linha(d, np.r_[[(96, 318), (276, 318)], arco(286, 366, 48, -90, 170, 30)], 30, .25); linha(d, [(36, 398), (176, 398)], 24, .2)
+    def contorno_vivo(d, im):                                                                    # o coração refeito por um contorno que ainda não fechou
+        t = np.linspace(.35, 2 * np.pi - .5, 130); c = lambda k, a: (256 + k * 16 * np.sin(a) ** 3, 246 - k * (13 * np.cos(a) - 5 * np.cos(2 * a) - 2 * np.cos(3 * a) - np.cos(4 * a))); d.polygon([c(7.2, a) for a in np.linspace(0, 2 * np.pi, 120)], fill=255); linha(d, [c(13.4, a) for a in t], 34, .35); d.ellipse([276, 58, 306, 88], fill=255)
+    for i, (n, f) in enumerate(dict(corte_que_volta=corte_que_volta, ponta_molhada=ponta_molhada, espelho=espelho, rascunho=rascunho, garra_funda=garra_funda, tinta_fiel=tinta_fiel, passo_de_nanquim=passo_de_nanquim, vento_da_pagina=vento_da_pagina, contorno_vivo=contorno_vivo).items()): icone(n, f, 207 + i * 5, .8, 192, 'tracos')
 
 def pincel_grande(tam=320, k=4):
     """O pincel que segue o dedo: cabo de laca, anel de ouro e a ponta molhada de tinta, no canto de baixo à esquerda."""
@@ -158,4 +191,4 @@ def pincel_grande(tam=320, k=4):
     im = im.resize((tam, tam), Image.LANCZOS); im.save(os.path.join(SAIDA, 'icones', 'pincel_grande.png')); print('pincel_grande', im.size)
 
 if __name__ == '__main__':
-    barras(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); transicao(); icones(); pincel_grande()
+    barras(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); carimbo(); transicao(); icones(); tracos(); pincel_grande()

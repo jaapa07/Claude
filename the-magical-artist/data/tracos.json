@@ -1,0 +1,22 @@
+{
+	"nota": "Os traços: a Tinta oferece três e o jogador fica com um. A primeira etiqueta é a principal. `precisa`: o que ele já tem de ter (pagina, retoque). `liga`: o que muda quando ele já tem outro traço com aquela etiqueta. O significado dos valores está em docs/DIVERSAO.md.",
+	"etiquetas": {
+		"lamina": {"nome": "Lâmina", "cor": "#2a5fe0", "icone": "lanca"},
+		"defesa": {"nome": "Defesa", "cor": "#b5721a", "icone": "escudo"},
+		"invocacao": {"nome": "Invocação", "cor": "#7c3fd0", "icone": "livro"},
+		"mancha": {"nome": "Mancha", "cor": "#1c2c74", "icone": "mancha"},
+		"movimento": {"nome": "Movimento", "cor": "#1b8069", "icone": "esquiva"}
+	},
+	"manchas": {"limite": 5, "dura": 7.0, "descansa": 0.18, "raio": 2.7, "dano": 26.0, "forca": 5.0},
+	"tracos": {
+		"corte_que_volta": {"nome": "Corte que Volta", "etiquetas": ["lamina"], "texto": "O terceiro golpe se repete sozinho, meio segundo depois.", "liga": {"com": "mancha", "texto": "o golpe que volta mancha em dobro"}, "espera": 0.42, "dano": 0.85, "dica": ["atacar", "Três golpes seguidos: o terceiro volta"]},
+		"ponta_molhada": {"nome": "Ponta Molhada", "etiquetas": ["mancha"], "texto": "Os seus golpes mancham. Na quinta mancha, tudo estoura.", "liga": {"com": "lamina", "texto": "bastam quatro manchas"}, "limite": 4, "dica": ["atacar", "Suje cinco vezes o mesmo inimigo"]},
+		"espelho": {"nome": "Espelho", "etiquetas": ["defesa"], "texto": "Aparar na hora certa solta uma onda de tinta em volta.", "liga": {"com": "mancha", "texto": "a onda também mancha"}, "raio": 3.8, "dano": 18.0, "forca": 7.0, "dica": ["defender", "Defenda bem na hora do golpe"]},
+		"rascunho": {"nome": "Rascunho", "etiquetas": ["movimento", "mancha"], "texto": "A esquiva por um fio deixa um rascunho seu, que estoura.", "liga": {"com": "invocacao", "texto": "o estouro seca uma página"}, "espera": 0.75, "raio": 3.0, "dano": 20.0, "manchas": 2, "dica": ["esquivar", "Esquive no último instante"]},
+		"garra_funda": {"nome": "Garra Funda", "etiquetas": ["invocacao", "mancha"], "precisa": "pagina", "texto": "As páginas mancham e batem o dobro em quem está manchado.", "liga": {"com": "mancha", "texto": "elas mancham em dobro"}, "dano": 2.0, "dica": ["pagina", "Chame um desenho e bata junto"]},
+		"tinta_fiel": {"nome": "Tinta Fiel", "etiquetas": ["invocacao"], "precisa": "pagina", "texto": "A página fica mais tempo e, ao sair, devolve metade da tinta.", "liga": {"com": "movimento", "texto": "esquivar por um fio a segura mais"}, "devolve": 0.5, "tempo": 1.4, "soma": 2.5, "dica": ["pagina", "Chame um desenho do livro"]},
+		"passo_de_nanquim": {"nome": "Passo de Nanquim", "etiquetas": ["movimento"], "texto": "Um segundo pulo, no ar, em cima de uma poça de tinta.", "liga": {"com": "mancha", "texto": "a poça suja quem está embaixo"}, "pulo": 7.8, "raio": 1.9, "dica": ["pular", "No ar, pule de novo"]},
+		"vento_da_pagina": {"nome": "Vento da Página", "etiquetas": ["lamina", "movimento"], "texto": "No ar, o golpe leva você até o inimigo.", "liga": {"com": "defesa", "texto": "ninguém fere você no caminho"}, "alcance": 8.0, "vel": 24.0, "dur": 0.32, "dica": ["atacar", "No ar, ataque: o golpe leva você"]},
+		"contorno_vivo": {"nome": "Contorno Vivo", "etiquetas": ["defesa"], "precisa": "retoque", "texto": "O retoque funciona andando e gasta quase a metade.", "liga": {"com": "lamina", "texto": "retocado, você bate mais forte"}, "anda": 0.62, "custo": 0.55, "brasa": 6.0, "dano": 1.5, "dica": ["retocar", "Segure e continue andando"]}
+	}
+}

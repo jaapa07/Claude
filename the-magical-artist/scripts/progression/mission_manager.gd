@@ -23,6 +23,7 @@ var em_luta := false
 var rito := PaintRitual.new()
 var _muro := INF
 var _em_cena := false
+var _dica_do_traco: Array = []                 # o comando do traço novo, para mostrar quando a cena acabar
 var _tw_cor: Tween
 var _pedras: Array[MeshInstance3D] = []
 var _t := 0.0
@@ -54,6 +55,7 @@ func simula(n: int) -> Dictionary:
 				"rostos": for q: Dictionary in p.pessoas: d.rostos[q.quem] = 2
 				"papiro": d.arma = p.get("arma", d.arma)
 				"pagina": d.paginas.append(p.nome)
+				"tracos": if d.tracos.size() < int(p.vez): d.tracos.append(p.padrao)
 				"chefe":
 					chefe = p.quem
 					for c: Dictionary in p.get("cenas", []): if c.nome == "defender": d.paginas.append("defensor")
@@ -150,6 +152,7 @@ func _passo(p: Dictionary) -> void:
 		"pagina": Game.ganha_pagina(p.nome); if p.get("mostra", true): await _em_quadro(Game.hud.conquista.pagina.bind(p.nome))
 		"ganha": _ganha(p)
 		"salvar": if SaveManager.salva(Game.dados): Game.hud.salvou()
+		"tracos": Game.hud.acaba_pressa(); await _tracos(p)
 		"captura", "rostos", "memoria", "painel", "vestigio": await cena_unica({"captura": "capture", "rostos": "faces", "memoria": "memory", "painel": "memory", "vestigio": "vestige"}[p.tipo], p)
 		"cena": await cena_unica(p.nome, p)
 		"livre", "fim": pass
@@ -166,7 +169,7 @@ func sai_cena(seg := 1.0) -> void:
 	_em_cena = false; Game.hud.cala()
 	for v: Villager in gente.values(): v.fala(false)
 	Game.cam.volta(seg); await espera(minf(seg, 0.35)); if Game.jogador.estado == PlayerController.CENA: Game.jogador.sai_da_cena()
-	Game.hud.acaba_pressa()
+	Game.hud.acaba_pressa(); if not _dica_do_traco.is_empty(): Game.hud.dica.callv(_dica_do_traco); _dica_do_traco = []
 
 func diz(quem: String, texto: String, cara := "") -> void:
 	for k: String in gente: (gente[k] as Villager).fala(k == quem)
@@ -175,6 +178,15 @@ func diz(quem: String, texto: String, cara := "") -> void:
 	if gente.has(quem) and (gente[quem] as Villager).estado > 0 and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
 	await Game.hud.fala(quem, texto, cara)
 	if gente.has(quem): (gente[quem] as Villager).fala(false)
+
+## A Tinta oferece três papiros e o Sakray fica com um. O mundo quase para enquanto ele escolhe; o que aprendeu a fazer aparece como dica assim que ele puder andar.
+func _tracos(p: Dictionary) -> void:
+	if Game.dados.tracos.size() >= int(p.vez): return                                     # recomeçou a missão depois de já ter escolhido
+	var l := InkTraits.sorteia(); if l.is_empty(): return
+	var antes := _em_cena; if not antes: entra_cena()
+	for f: Array in p.get("antes", []): await diz(f[0], f[1])
+	Game.hud.cala(); Game.muda_tempo(0.06); var id: String = await Game.hud.escolha.oferece(l, p.get("linha", "")); Game.muda_tempo(1.0); Game.combate.tracos.ganha(id); _dica_do_traco = InkTraits.ficha(id).get("dica", [])
+	if not antes: await sai_cena(0.6)
 
 ## Uma tela por cima do jogo (página, carta, artefato): ninguém ataca enquanto ela está aberta.
 func _em_quadro(c: Callable) -> void:

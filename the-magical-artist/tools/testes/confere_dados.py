@@ -5,7 +5,7 @@
 2. Ninguém é chamado pelo nome antes de o rosto voltar.
 3. Todo papel, página, pintura, retrato, cena, monstro, som e música citados existem.
 4. Nenhuma fala passa de três linhas da caixa de diálogo.
-5. Os valores da luta (data/diversao.json) têm o formato que o código espera.
+5. Os valores da luta (data/diversao.json) e os traços (data/tracos.json) têm o formato que o código espera.
 6. As gotas, os vasos e os caixotes (data/brindes) estão em lugares possíveis e não se repetem.
 """
 import glob, json, os, re, sys
@@ -121,6 +121,8 @@ eq = d['esquiva']; pede(0.1 <= eq['janela'] <= 0.42, 'esquiva.janela'); pede(0 <
 pi = d['pincelada']; pede(1.0 <= pi['alcance'] <= 1.6 and 0.2 <= pi['dur'] <= 0.5 and 0 < pi['dano'] < 9, 'pincelada: curta, rápida e mais fraca que a lança')
 go = d['gotas']; pede(sobe(go['escala']) and all(x % 12 in (0, 3, 5, 7, 10) and x <= 24 for x in go['escala']), 'gotas.escala sobe pela pentatônica'); pede(0 < go['tinta'] <= 5 and 0 < go['tinta_solta'] <= 6 and go['dourada'] > 0, 'gotas: tinta')
 po = d['potes']; pede(0 < po['chance'] <= 0.15 and 5 <= po['garantido'] <= 20 and 0 <= po['capim'] <= 0.3, 'potes')
+vo = d['volta']; pede(vo['cai'] + vo['cobre'] + vo['mostra'] + vo['lava'] <= 2.0, 'volta: quem cai precisa jogar de novo em até 2 s'); pede(0.3 <= vo['surdo'] <= vo['cai'] + vo['cobre'] + vo['mostra'], 'volta.surdo'); pede(0.6 <= vo['resto'] <= 2.5, 'volta.resto: tempo de ler')
+re_ = d['retoque']; pede(0.12 <= re_['espera'] <= 0.35 and 0.5 <= re_['seg'] <= 1.5, 'retoque: tempos'); pede(10 <= re_['cura'] <= 45 and 10 <= re_['custo'] <= 60, 'retoque: custo e cura'); pede(0.2 <= re_['ensina'] <= 0.8, 'retoque.ensina')
 pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"', s)}
 for k in sorted(pedidos | set(d['ensina'])):
     t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)
@@ -128,6 +130,22 @@ for k in sorted(pedidos | set(d['ensina'])):
     pede(len(t) <= 110, 'explicação "%s" comprida (%d letras)' % (k, len(t)))
     for papel in re.findall(r'\{(\w+)\}', t): pede(papel in elenco and papel not in presos, 'explicação "%s" chama {%s}' % (k, papel))
     for nome in nomes: pede(nome == 'Tinta' or not re.search(r'(?<!\w)%s(?!\w)' % re.escape(nome), t), 'explicação "%s" tem nome solto' % k)
+
+tj = json.load(open('data/tracos.json')); etq, trs = tj['etiquetas'], tj['tracos']
+def quer(ok, oque):
+    if not ok: ruins.append('tracos.json: ' + oque)
+quer(len(trs) >= 9, 'menos de nove traços'); quer(all(sum(v['etiquetas'][0] == e for v in trs.values()) >= 1 for e in etq), 'toda etiqueta precisa de um traço')
+for k, v in etq.items(): quer(len(v['nome']) <= 12 and re.fullmatch('#[0-9a-f]{6}', v['cor']), 'etiqueta "%s"' % k); quer(os.path.exists('assets/ui/icones/%s.png' % v['icone']), 'etiqueta "%s" sem ícone' % k)
+acoes = set(re.findall(r'"(\w+)": "', re.search(r'const ICONES := \{(.*?)\}', scripts['scripts/ui/hud.gd']).group(1))) | {'atacar', 'segurar'}
+for k, v in trs.items():
+    quer(v['etiquetas'] and all(e in etq for e in v['etiquetas']), '"%s" com etiqueta desconhecida' % k); quer(v['liga']['com'] in etq, '"%s" combina com etiqueta desconhecida' % k); quer(os.path.exists('assets/ui/tracos/%s.png' % k), '"%s" sem desenho' % k)
+    quer(len(v['nome']) <= 18, 'nome comprido: ' + v['nome']); quer(len(v['texto']) <= 64, '"%s": texto de %d letras não cabe no papiro' % (k, len(v['texto']))); quer(len(v['liga']['texto']) <= 36, '"%s": combinação de %d letras não cabe' % (k, len(v['liga']['texto'])))
+    quer(v['dica'][0] in acoes and len(v['dica'][1]) <= 44, '"%s": dica' % k); quer(v.get('precisa', '') in ('', 'pagina', 'retoque'), '"%s" precisa de algo que o código não conhece' % k); quer('"%s"' % k in scripts['scripts/combat/ink_traits.gd'], '"%s" não faz nada' % k)
+    outros = [q for q, w in trs.items() if q != k and v['liga']['com'] in w['etiquetas']]; quer(outros, '"%s" não tem com quem combinar' % k)
+mc = tj['manchas']; quer(3 <= mc['limite'] <= 8 and mc['dura'] >= 3 and 1 <= trs['ponta_molhada']['limite'] < mc['limite'], 'manchas')
+for p, s in missoes.items():
+    ped = [q for mi in json.loads(s)['missoes'] for q in mi['passos'] if q['tipo'] == 'tracos']; quer([q['vez'] for q in ped] == list(range(1, len(ped) + 1)), '%s: as ofertas precisam contar 1, 2, 3 (campo vez)' % p); quer(all(q['padrao'] in trs for q in ped) and len({q['padrao'] for q in ped}) == len(ped), '%s: padrao das ofertas' % p)
+    for q in ped: quer(len(q.get('linha', '')) <= 70, '%s: linha da oferta %d comprida' % (p, q['vez']))
 
 # 6. o que dá para apanhar e quebrar
 pecas = set(re.findall(r'^\t"(\w+)": \{"r"', scripts['scripts/fun/breakables.gd'], re.M))

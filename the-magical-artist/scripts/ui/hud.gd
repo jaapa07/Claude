@@ -22,6 +22,7 @@ var fim := EndScreen.new()
 var pular := SkipButton.new()
 var veu := InkWipe.new()                       # cortina de quem pula uma cena
 var quase := AlmostCard.new()                  # o quanto faltava, quando ele cai
+var escolha := TraitOffer.new()                # os três papiros
 var pressa := false
 var _obj := Control.new()
 var _obj_tx: Label
@@ -58,16 +59,16 @@ func _ready() -> void:
 	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta)
 	for i in 2: var f := ColorRect.new(); f.color = UiKit.TINTA; f.mouse_filter = Control.MOUSE_FILTER_IGNORE; f.size.y = 0.0; area.add_child(f); _faixas.append(f)
 	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
-	for c: Control in [voz, fala_, livro, conquista, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
+	for c: Control in [voz, fala_, livro, conquista, escolha, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
 	pular.pediu.connect(pula_cena)
 	toque.cartas = cartas; toque.apertou_livro.connect(func() -> void: Game.jogador.retoque.aperta()); toque.soltou_livro.connect(_solta_livro); toque.pediu_pausa.connect(pede_pausa); Game.aviso.connect(aviso); Game.mudou.connect(_cartas); get_viewport().size_changed.connect(_arruma); process_mode = Node.PROCESS_MODE_ALWAYS
-	for c: Node in [jogo, voz, fala_, toque, livro, conquista, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
+	for c: Node in [jogo, voz, fala_, toque, livro, conquista, escolha, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_arruma.call_deferred()
 
 # ---------------------------------------------------------------- medidas
 func _arruma() -> void:
 	var s := area.size; if s.x < 10.0: return
-	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, conquista, historia, pausa, menu, fim, pular]: c.set("margem", m)
+	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, conquista, escolha, historia, pausa, menu, fim, pular]: c.set("margem", m)
 	heroi.position = Vector2(m.x, m.y); traco.position = Vector2(m.x + 14, m.y + 172); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
 	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
 	voz.position.y = m.y; _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
@@ -79,7 +80,7 @@ func _cartas() -> void:
 # ---------------------------------------------------------------- quadro a quadro
 func _process(dt: float) -> void:
 	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05); _t += dt; var joga := em_jogo and not Game.cena and not Game.menu
-	pular.mostra(em_jogo and not pressa and not Game.auto and Game.missoes != null and Game.missoes.em_cena() and not pincel.coberta and not conquista.visible)
+	pular.mostra(em_jogo and not pressa and not Game.auto and Game.missoes != null and Game.missoes.em_cena() and not pincel.coberta and not conquista.visible and not escolha.visible)
 	jogo.modulate.a = move_toward(jogo.modulate.a, 1.0 if joga else 0.0, dt * 5.0); jogo.visible = jogo.modulate.a > 0.0; toque.visible = Game.toque and em_jogo
 	var alto := area.size.y * 0.062 if em_jogo and Game.cena and not historia.visible else 0.0
 	for i in 2: _faixas[i].size.y = move_toward(_faixas[i].size.y, alto, dt * 170.0)
@@ -104,7 +105,7 @@ func _unhandled_input(e: InputEvent) -> void:
 ## Toque curto abre o livro; segurar é o retoque, e aí soltar não abre nada.
 func _solta_livro(foi_o_dedo: bool) -> void: if Game.jogador and Game.jogador.retoque.solta() and foi_o_dedo and em_jogo and not Game.cena and not get_tree().paused: livro.abre()
 
-func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not pincel.coberta: toque.solta(); pausa.abre()
+func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not escolha.visible and not pincel.coberta: toque.solta(); pausa.abre()
 
 # ---------------------------------------------------------------- objetivo, avisos e dicas
 func objetivo(s: String) -> void:

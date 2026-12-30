@@ -57,7 +57,7 @@ Quem cai volta a jogar em cerca de um segundo e meio, com a vida cheia, sem menu
 
 ## Retoque (`retoque`)
 
-A mesma tinta que luta também cura. Segurar o livro (Q; no celular, o botão do livro, com um anel que enche): o Sakray vira desenho a lápis e o pincel grande dá voltas nele, enchendo o contorno de tinta dos pés à cabeça. Ele fica parado e pode ser ferido: um golpe, uma esquiva ou qualquer outro comando interrompe, e aí a tinta não se gasta. Continuando a segurar, começa outro. Toque curto abre o livro; com a vida cheia, segurar também abre. A Tinta ensina uma vez, quando a vida cai da metade.
+A mesma tinta que luta também cura. Segurar o livro (Q; no celular, o botão do livro, com um anel que enche): o Sakray vira desenho a lápis e o pincel grande dá voltas nele, enchendo o contorno de tinta dos pés à cabeça. Ele fica parado e pode ser ferido: um golpe, uma esquiva ou qualquer outro comando interrompe, e aí a tinta não se gasta. Quem continua segurando não precisa apertar de novo: assim que ele fica livre, recomeça. Terminado um retoque, continuando a segurar começa outro. Toque curto abre o livro; com a vida cheia, segurar também abre. A Tinta ensina uma vez, quando a vida cai da metade.
 
 | valor | o que faz |
 |---|---|
@@ -65,6 +65,37 @@ A mesma tinta que luta também cura. Segurar o livro (Q; no celular, o botão do
 | `seg` | segundos de cada retoque |
 | `custo`, `cura` | tinta que gasta e vida que volta |
 | `ensina` | parte da vida abaixo da qual a dica aparece pela primeira vez |
+
+## Três traços (`data/tracos.json`)
+
+Em três momentos da Parte 1 (depois da primeira luta com a lança, da Onça e do Golem) a Tinta oferece três papiros e o jogador fica com um. Um traço não soma porcentagem: ele muda o que um golpe, uma esquiva ou uma página faz. No celular o primeiro toque levanta o papiro e o segundo escolhe, para ninguém ficar com um sem querer.
+
+- A oferta nunca traz três da mesma etiqueta, nem algo que ainda não dá para usar (`precisa`), e a partir da segunda sempre inclui um que combine com o que ele já tem.
+- O sorteio fica no jogo salvo (`sorte`): fechar e abrir não troca os papiros. O que sobrou pode voltar em outra oferta.
+- Os escolhidos ficam em selos vermelhos ao lado da vida (o selo salta quando o traço age) e na aba "Traços" do livro.
+
+| campo | o que é |
+|---|---|
+| `etiquetas` | a primeira é a principal; as outras também servem para combinar |
+| `texto`, `liga.texto` | o que ele faz (até 64 letras) e o que muda com outro traço da etiqueta `liga.com` (até 36) |
+| `dica` | comando e frase que aparecem quando a cena acaba |
+| `precisa` | `pagina` (só depois da primeira página) ou `retoque` (só depois de aprender) |
+
+| traço | valores |
+|---|---|
+| Corte que Volta | `espera` até a repetição, `dano` em relação ao golpe |
+| Ponta Molhada | `limite` de manchas quando combina com uma lâmina |
+| Espelho | `raio`, `dano`, `forca` da onda |
+| Rascunho | `espera` até estourar, `raio`, `dano`, `manchas` |
+| Garra Funda | `dano`: quantas vezes mais em quem está manchado |
+| Tinta Fiel | `devolve` (parte do custo), `tempo` (quantas vezes mais em cena), `soma` (segundos por esquiva) |
+| Passo de Nanquim | `pulo` (força do segundo pulo), `raio` da poça |
+| Vento da Página | `alcance`, `vel`, `dur` do voo até o inimigo |
+| Contorno Vivo | `anda` (parte da velocidade), `custo` (parte da tinta), `brasa` (segundos) e `dano` do golpe retocado |
+
+`manchas`: `limite` para estourar, `dura` até secar, `descansa` (o mesmo golpe não mancha duas vezes), `raio`, `dano` e `forca` do estouro.
+
+Para criar um traço: uma entrada em `data/tracos.json`, um desenho em `tools/ui/pincel.py` (`tracos`) e o efeito em `scripts/combat/ink_traits.gd`. O que um traço faz sozinho não conta como golpe misturado no Traço Vivo.
 
 ## Pincelada (`pincelada`)
 
