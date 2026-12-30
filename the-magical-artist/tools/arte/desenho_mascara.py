@@ -63,7 +63,7 @@ def desenha():
 def corpo():
     TAM = .92; S = 512; C, br, m = rosto(S); i = nd.distance_transform_edt(m < .98, return_distances=False, return_indices=True); C, br = C[i[0], i[1]], br[i[0], i[1]]; Image.fromarray((np.dstack([C, (24 + br * 231) / 255]) * 255).round().astype('u1'), 'RGBA').save(os.path.join(RAIZ, 'assets', 'creatures', 'mascara_cor.png'), optimize=True)
     from festeiros import borda, dentro
-    P = CONT[::3]; B = borda(P, .04); xs = np.linspace(.09, .91, 26); cor = np.stack([xs, [corte(v) for v in xs]], 1); pts = [B, cor[dentro(cor, P)]]; g = np.stack(np.meshgrid(np.arange(.02, 1, .030), np.arange(.02, 1, .030)), -1).reshape(-1, 2); g = g[dentro(g, P)]; dd = np.minimum(cKDTree(pts[0]).query(g)[0], cKDTree(pts[1]).query(g)[0]); pts.append(g[dd > .022]); p = np.vstack(pts); f = Delaunay(p).simplices; f = f[dentro(p[f].mean(1), P)]; a = p[f]; f = np.where(((a[:, 1, 0] - a[:, 0, 0]) * (a[:, 2, 1] - a[:, 0, 1]) - (a[:, 1, 1] - a[:, 0, 1]) * (a[:, 2, 0] - a[:, 0, 0]) > 0)[:, None], f[:, ::-1], f)
+    P = CONT[::3]; B = borda(P, .04); xs = np.linspace(.09, .91, 22); cor = np.stack([xs, [corte(v) for v in xs]], 1); pts = [B, cor[dentro(cor, P)]]; g = np.stack(np.meshgrid(np.arange(.02, 1, .037), np.arange(.02, 1, .037)), -1).reshape(-1, 2); g = g[dentro(g, P)]; dd = np.minimum(cKDTree(pts[0]).query(g)[0], cKDTree(pts[1]).query(g)[0]); pts.append(g[dd > .022]); p = np.vstack(pts); f = Delaunay(p).simplices; f = f[dentro(p[f].mean(1), P)]; a = p[f]; f = np.where(((a[:, 1, 0] - a[:, 0, 0]) * (a[:, 2, 1] - a[:, 0, 1]) - (a[:, 1, 1] - a[:, 0, 1]) * (a[:, 2, 0] - a[:, 0, 0]) > 0)[:, None], f[:, ::-1], f)
     d = cKDTree(borda(P, .01)).query(p)[0]; x, y = p[:, 0] - .5, p[:, 1] - .5; e = lambda cx, cy, sx, sy: np.exp(-((x - cx) / sx)**2 - ((y - cy) / sy)**2); lin = np.array([corte(v) for v in p[:, 0]]) - p[:, 1]
     z = .34 * (1 - (1 - np.clip(d / .46, 0, 1))**2.3) - .50 * x**2 + .10 * e(0, -.01, .055, .10) - .035 * (e(-.20, -.12, .13, .06) + e(.20, -.12, .13, .06)) + .05 * (e(-.29, .02, .10, .08) + e(.29, .02, .10, .08)) + .035 * (e(-.18, -.27, .13, .05) + e(.18, -.27, .13, .05)) - .045 * np.exp(-(lin / .055)**2) * (np.abs(x) < .36) + .035 * e(0, .38, .12, .06)
     q = np.stack([(p[:, 0] - .5) * TAM, (.5 - p[:, 1]) * TAM, z * TAM], 1); O = [('raiz', None, (0, 0, 0)), ('queixo', 'raiz', (0, (.5 - .50) * TAM, .02))]; M = Malha(O); c = p[f].mean(1); baixo = c[:, 1] > np.array([corte(v) for v in c[:, 0]]); baixo &= (c[:, 0] > .09) & (c[:, 0] < .91)
@@ -84,7 +84,7 @@ def imitador():
         for cor, e in (((178, 70, 255, 255), 1.9), ((22, 6, 44, 255), 1.)):
             for i in range(len(P) - 1): d.line([P[i], P[i + 1]], fill=cor, width=int(l * e * (1 - .5 * i / len(P)))) if e > 1 else None
         for i in range(len(P) - 1): d.line([P[i], P[i + 1]], fill=(22, 6, 44, 255), width=int(l * (1 - .5 * i / len(P))))
-    o = o.crop(o.getbbox()); o.thumbnail((400, 400), Image.LANCZOS); return o
+    o = o.crop(o.getbbox()); o.thumbnail((300, 300), Image.LANCZOS); return o
 
 
 if __name__ == '__main__':

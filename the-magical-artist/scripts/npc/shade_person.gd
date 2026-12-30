@@ -4,7 +4,7 @@ extends Node3D
 
 const CORPO := {"adulto": "festeiro", "adulta": "festeira", "idoso": "festeiro", "crianca": "festeira"}
 const ALTO := {"adulto": 0.98, "adulta": 0.94, "idoso": 0.90, "crianca": 0.68}
-const CLIPE := {"de_pe": "parado", "sentada": "sentada", "dormindo": "dormindo", "andando": "anda", "na_boca": "dormindo", "ajoelhada": "ajoelhada", "danca": "danca_a"}
+const CLIPE := {"de_pe": "parado", "sentada": "sentada", "dormindo": "dormindo", "andando": "anda", "na_boca": "sentada", "ajoelhada": "ajoelhada", "danca": "danca_a"}
 const POSES := ["de_pe", "sentada", "dormindo", "andando", "na_boca", "ajoelhada", "danca"]
 var idade := "adulto"
 var lado := 1.0
@@ -27,8 +27,8 @@ func _ready() -> void: pose(_pose, 0.0)
 ## "de_pe", "sentada" (no chão, abraçando os joelhos), "dormindo" (de lado, encolhida), "ajoelhada", "andando", "danca" ou "na_boca".
 func pose(nome: String, seg := 0.5) -> void:
 	_pose = nome; modelo.toca(CLIPE.get(nome, "parado"), seg, 0.8 if nome == "andando" else 0.92 + 0.05 * fmod(_fase, 3.0)); if seg <= 0.0: modelo.ap.seek(fmod(_fase, modelo.ap.current_animation_length), true)
-	modelo.position = Vector3(0, -0.10, 0) if nome == "na_boca" else Vector3.ZERO
-	for m in mats: InkMaterials.ajusta(m, "fumaca", 0.0 if nome in ["sentada", "dormindo", "ajoelhada"] else 1.0)
+	modelo.position = Vector3(0, 0.29, 0.03) if nome == "na_boca" else Vector3.ZERO
+	for m in mats: InkMaterials.ajusta(m, "fumaca", 0.0 if nome in ["sentada", "dormindo", "ajoelhada", "na_boca"] else 1.0)
 
 ## Anda devagar até o ponto. Volta quando chega.
 func vai_para(p: Vector3, vel := 0.9) -> void:
