@@ -22,6 +22,15 @@ func _som(nome: String) -> AudioStream:
 	if not _faixas.has(nome): var a := PASTA + nome + ".ogg"; _faixas[nome] = load(a) if ResourceLoader.exists(a) else null
 	return _faixas[nome]
 
+## No navegador as músicas chegam depois do resto: a que falta entra assim que chegar.
+var _falta := ""
+var _quando := 0.0
+func _process(dt: float) -> void:
+	if not OS.has_feature("web"): return
+	_quando += dt; if _quando < 1.0: return
+	_quando = 0.0; Packs._abre(); if _falta == "" or not Packs.tem("res://audio/musica/%s.ogg" % _falta): return
+	var n := _falta; _falta = ""; if tocando == n: tocando = ""; musica(n, 1.6, _db)
+
 func toca(nome: String, db := 0.0, tom := 1.0) -> void:
 	if mudo: return
 	var s := _som("sfx/" + nome)
@@ -36,7 +45,7 @@ func musica(nome: String, seg := 1.6, db := -7.0) -> void:
 	_db = db
 	tocando = nome; var velha := _musica[_m]; _m = 1 - _m; var nova := _musica[_m]; var tw := create_tween().set_parallel()
 	tw.tween_property(velha, "volume_db", -60.0, seg); tw.chain().tween_callback(velha.stop)
-	var s := _som("musica/" + nome) if nome != "" else null
+	_falta = nome if nome != "" and not Packs.tem("res://audio/musica/%s.ogg" % nome) else ""; var s := _som("musica/" + nome) if nome != "" and _falta == "" else null
 	if s is AudioStreamOggVorbis: (s as AudioStreamOggVorbis).loop = true
 	if s: nova.stream = s; nova.volume_db = -34.0; nova.play(); create_tween().tween_property(nova, "volume_db", db, seg * 0.8)
 
