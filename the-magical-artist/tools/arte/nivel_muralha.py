@@ -24,7 +24,7 @@ def muralha():
     for x, z, y_, e in ((30.2, -6.6, 10, 1.02), (52., -10.4, 4, 1.0), (89.6, -8.6, -8, 1.06)): P('torre_canto', x, z, y_, e)
     for n, x, z, y_, e in (('casa_d', 40.6, -14.6, 6, 1.1), ('casa_a', 58.0, -15.4, -4, 1.15), ('casa_b', 73.0, -14.8, 5, 1.12), ('casa_c', 82.6, -15.6, -8, 1.1)): P(n, x, z, y_, e)
     for i, x in enumerate(PORTOES): P('lanterna_pedra', x - 5.4, -3.0, 0, 1.2); P('bandeira', x + 5.3, -3.0, 0, 1.1)
-    for n, x, z, y_, e in (('caixote', 37.0, -3.3, 12, 1.), ('barril', 38.0, -3.5, 0, 1.05), ('barril', 53.4, -3.3, 0, 1.05), ('lenha', 67.2, -3.4, 4, 1.), ('caixote', 69.2, -3.3, -10, 1.), ('barril', 83.4, -3.4, 0, 1.05), ('caixote', 84.6, -3.2, 20, 1.)): P(n, x, z, y_, e)
+    for n, x, z, y_, e in (('caixote', 37.0, -3.3, 12, 1.), ('barril', 38.0, -3.5, 0, 1.05), ('barril', 53.4, -3.3, 0, 1.05), ('lenha', 65.8, -3.6, 4, 1.), ('caixote', 72.2, -3.4, -10, 1.), ('barril', 83.4, -3.4, 0, 1.05), ('caixote', 84.6, -3.2, 20, 1.)): P(n, x, z, y_, e)
     # ---- 3. a escadaria e a ronda, com o vale lá embaixo
     P('escadaria', 88., 0., 0, 1., y=1.)
     for x in np.arange(104, 153, 4.): P('parapeito', x, 3.45, 0, 1., y=7.2); P('parapeito', x, -3.55, 180, 1., y=7.2)
