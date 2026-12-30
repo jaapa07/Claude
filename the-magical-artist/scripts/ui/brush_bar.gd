@@ -17,6 +17,8 @@ func _init(tam: Vector2, a: Color, b: Color, tx := "barra.png") -> void:
 	add_child(UiKit.figura(UiKit.tx(tx), Rect2(-tam.y * 0.20, -tam.y * 0.20, tam.x + tam.y * 0.55, tam.y * 1.40), Color(UiKit.TINTA, 0.86)))
 	var c := UiKit.figura(UiKit.tx(tx), Rect2(Vector2.ZERO, tam)); c.material = _mat; _mat.set_shader_parameter("cor_a", a); _mat.set_shader_parameter("cor_b", b); add_child(c); add_child(_risco); _risco.size = Vector2(8, tam.y + 12.0); _risco.visible = false
 
+func cores(a: Color, b: Color) -> void: _mat.set_shader_parameter("cor_a", a); _mat.set_shader_parameter("cor_b", b)
+
 func poe(v: float, ja := false) -> void:
 	v = clampf(v, 0.0, 1.0)
 	if ja: _v = v; _mostra = v; _atras = v; return

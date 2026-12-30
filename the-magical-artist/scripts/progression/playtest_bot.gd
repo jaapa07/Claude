@@ -444,7 +444,7 @@ func _no_cerco(j: PlayerController) -> bool:
 		var q: WallGate = h.cerco.portoes[i]; if q.caido or h.cerco.quer != null and q != h.cerco.quer: continue
 		if not l.any(func(a: SummonAI) -> bool: return a.ordem == "comigo"): break
 		if h.cerco.quer == q or q.cerca < 2.0 and absf(q.global_position.x - j.global_position.x) > 7.0 and not inv.ativos.any(func(a: SummonAI) -> bool: return a.portao == q):
-			_ordens += 1; _mandou = 3.0; if _dedos: _tapa(h.cerco.global_position + SiegePanel.CELA * Vector2(i + 0.5, 0.45))
+			_ordens += 1; _mandou = 3.0; if _dedos: _tapa(h.cerco.global_position + h.cerco.scale * SiegePanel.CELA * Vector2(i + 0.5, 0.45))
 			else: h.cerco.toca(i)
 			break
 	return false

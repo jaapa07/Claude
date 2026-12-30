@@ -1592,19 +1592,19 @@
      "gente": [
       [
        "guardiao",
-       2.4,
-       -0.2,
-       -1
+       1.4,
+       -0.3,
+       1
       ]
      ],
      "cam": [
       [
-       1.2,
+       1.7,
        1.6,
        5.0
       ],
       [
-       1.4,
+       1.9,
        1.1,
        -0.2
       ]
@@ -2541,6 +2541,10 @@
      "vida": 100,
      "dano": 0.55,
      "dist": 14.2,
+     "solto": [
+      "mapeiro",
+      "Esse aí é gente! Passa pela portinha!"
+     ],
      "objetivo": "Não deixe os portões caírem",
      "avisos": [
       {
@@ -2969,6 +2973,10 @@
      "vida": 100,
      "dano": 0.6,
      "dist": 14.2,
+     "solto": [
+      "mapeiro",
+      "Mais um! {menino}, abre a portinha!"
+     ],
      "objetivo": "Segure a muralha até o sol nascer",
      "avisos": [
       {

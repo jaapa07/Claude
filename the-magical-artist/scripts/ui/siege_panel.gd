@@ -22,7 +22,7 @@ func _process(dt: float) -> void:
 	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05); _t += dt; modulate.a = move_toward(modulate.a, 1.0 if aberta else 0.0, dt * 3.0); visible = modulate.a > 0.0
 	if visible: queue_redraw()
 
-func em(p: Vector2) -> int: var l := p - global_position; return int(l.x / CELA.x) if aberta and is_visible_in_tree() and not Game.cena and Rect2(Vector2(0, -6), size + Vector2(0, 12)).has_point(l) else -1
+func em(p: Vector2) -> int: var l := (p - global_position) / scale; return int(l.x / CELA.x) if aberta and is_visible_in_tree() and not Game.cena and Rect2(Vector2(0, -6), size + Vector2(0, 12)).has_point(l) else -1
 
 func _input(e: InputEvent) -> void:
 	if not aberta or Game.cena or Game.menu or get_tree().paused: return

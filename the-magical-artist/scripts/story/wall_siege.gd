@@ -34,7 +34,7 @@ func _cena(passo: Dictionary) -> void:
 		if not m.is_inside_tree(): return
 		if perdeu == "": leva += 1; continue
 		falhas += 1; await _de_novo(perdeu, levas.size())
-	c.cerco.clear(); m.cerco = null; hud.cerco.fecha(); hud.chefe(null); if j.estado == PlayerController.VENCIDO: j.levanta()
+	_recolhe(true); c.cerco.clear(); m.cerco = null; hud.cerco.fecha(); hud.chefe(null); if j.estado == PlayerController.VENCIDO: j.levanta()
 	while m._pintando and m.is_inside_tree(): await m.get_tree().process_frame
 	Game.dados.marcas.erase(m._chave_da_luta()); _seca(); Game.combate.limpa_orbes(); Game.invocacoes.maximo = SummonManager.MAX
 	for g in gs:
@@ -59,6 +59,8 @@ static func segura() -> void:
 	for k: String in Cast.todos(): var r := Cast.retrato(k); if r: _seguro.append(r)
 	for t: String in ["combate", "noite_luta", "chefe", "exploracao", "triste", "cerco"]: _pega("res://audio/musica/%s.ogg" % t)
 	for t: String in ["res://scripts/enemy_ai/calligrapher_enemy.gd", "res://scripts/enemy_ai/rage_pool.gd", "res://data/enemies/caligrafo.tres", "res://assets/creatures/caligrafo.glb", "res://assets/creatures/caligrafo_cor.png", "res://assets/creatures/raiva/poca.gdshader"]: _pega(t)
+	for t: String in ["res://assets/characters/festa/festeira.glb", "res://assets/characters/festa/festeira_mapa.png", "res://assets/characters/festa/mascaras.glb", "res://assets/environments/mascaras.webp", "res://assets/environments/pecas/lanterna_mao.glb", "res://assets/environments/pecas/lanterna_papel.glb"]: _pega(t)                    # o corpo e a máscara do Imitador, e a Lanterna
+	PaintRitual.linhas("golem")
 static func _pega(a: String) -> void: if ResourceLoader.exists(a): _seguro.append(load(a))
 
 func _golem() -> void: var g: WallGate = m.mundo.portoes["portao_%d" % int(p.golem)]; Game.invocacoes.planta("golem", Vector3(g.global_position.x + 2.6, 0, -1.4), g)
@@ -111,7 +113,11 @@ func _foge(l: Dictionary) -> void:
 	var f: Array = l.get("fugiu", []); await falas(f); await m.sai_cena(0.6); _fugindo = false
 
 ## Um golem vencido é chefe em outros capítulos e fica no chão; aqui ele se desfaz, para não atravancar o portão.
-func _recolhe() -> void:
+func _recolhe(todos := false) -> void:
+	for n: Node in m.get_tree().get_nodes_in_group("libertos"):                              # quem estava dentro do Imitador entra pela portinha
+		if n.get("_vai") or not todos and float(n.get("t")) < 4.5: continue
+		n.call("vai_embora"); Game.combate.fx.clarao((n as Node3D).global_position + Vector3(0, 0.8, 0.3), 1.8, 0.5, 0.7, 1.0)
+		if p.has("solto") and not _ditos.has("solto"): _ditos["solto"] = true; hud.voz.fala(p.solto[0], p.solto[1])
 	for e: InkEnemy in Game.combate.inimigos.duplicate():
 		if e.tipo != "golem" or not e.rendido or e.t < 1.6: continue
 		Game.combate.fx.respingo(e.centro(), Vector3.UP, 5.0, 26, InkFx.SOMBRA, 0.2, 0.9); Sound.toca("desfaz", -4.0, 0.7); Game.combate.tira(e); if is_instance_valid(e): e.queue_free()

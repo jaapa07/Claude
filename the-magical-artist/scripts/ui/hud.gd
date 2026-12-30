@@ -83,7 +83,9 @@ func _arruma() -> void:
 	tinteiro.position = Vector2(m.x + 462, m.y + 26); vigia.position = Vector2(s.x / 2 - NightClock.TAM.x / 2, s.y - m.w - NightClock.TAM.y - 4); poe_cerco(); _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
 
 ## A faixa dos portões fica no pé da tela, entre os dois polegares.
-func poe_cerco() -> void: cerco.position = Vector2(clampf(area.size.x / 2 - cerco.size.x / 2, m.x + 290.0 if Game.toque else 0.0, area.size.x - m.z - 480.0 - cerco.size.x if Game.toque else 9999.0), area.size.y - m.w - SiegePanel.CELA.y - (90 if _chefe.visible else 6))
+func poe_cerco() -> void:
+	var e := 0.74 if _chefe.visible else 1.0; cerco.scale = Vector2.ONE * e; var w := cerco.size.x * e                  # com um chefe em cena ela encolhe e sobe, para não tapar a luta
+	cerco.position = Vector2(clampf(area.size.x / 2 - w / 2, m.x + 290.0 if Game.toque else 0.0, area.size.x - m.z - 480.0 - w if Game.toque else 9999.0), area.size.y - m.w - SiegePanel.CELA.y * e - (84 if _chefe.visible else 6))
 
 var _era_toque := false
 func _cartas() -> void:
@@ -244,7 +246,7 @@ func _lugar_desce() -> float: return maxf(0.0, lugar_da_voz(850.0).y + voz.posit
 ## `melhor`: o quanto dele já caiu na melhor tentativa. Fica um risco na barra, e passar dele vira festa.
 func chefe(e: InkEnemy, melhor := 0.0) -> void:
 	_chefe_e = e; _chefe.visible = e != null; poe_cerco(); _chefe_vida.marca = 1.0 - melhor if melhor > 0.0 else 0.0
-	if e: _chefe_nome.text = e.ficha.nome; _chefe_vida.poe(0.0, true); _chefe_vida.poe(1.0)
+	if e: _chefe_vida.cores(Color("8a1408") if e.tipo == "caligrafo" else Color("5a1596"), Color("ff5a26") if e.tipo == "caligrafo" else Color("d646ff")); _chefe_nome.text = e.ficha.nome; _chefe_vida.poe(0.0, true); _chefe_vida.poe(1.0)
 
 func salvou() -> void:
 	if _salvo: _salvo.queue_free()
