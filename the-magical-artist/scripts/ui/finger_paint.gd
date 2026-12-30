@@ -48,7 +48,7 @@ func comeca(tintas: Array, mostra := false, sozinho := false) -> void:
 
 func acaba() -> void: ativo = false; _tira_dica()
 
-func _basta() -> float: return basta * (0.74 if Game.suave() else 1.0)
+func _basta() -> float: return basta * Game.mao(0.74, 1.0, 1.2)
 func _papel() -> Rect2: return area if area.size.x > 1.0 else Rect2(Vector2.ZERO, size)
 
 ## O caminho de quem pinta tudo: três passadas, de lado a lado.
@@ -83,7 +83,7 @@ func _vai(q: Vector2) -> void: _px += q.distance_to(_p); _passa(_p, q); _v = _v.
 ## Risca de `a` até `b`: guarda no mapa e solta pingos.
 func _passa(a: Vector2, b: Vector2) -> void:
 	var c := _papel(); if c.size.y < 2.0: return
-	a -= c.position; b -= c.position; var r := c.size.y * raio * (1.3 if Game.suave() else 1.0); var e := Vector2(W, H) / c.size; var x0 := clampi(int((minf(a.x, b.x) - r) * e.x), 0, W - 1); var x1 := clampi(int((maxf(a.x, b.x) + r) * e.x) + 1, 0, W - 1); var y0 := clampi(int((minf(a.y, b.y) - r) * e.y), 0, H - 1); var y1 := clampi(int((maxf(a.y, b.y) + r) * e.y) + 1, 0, H - 1); var d := b - a; var l := maxf(d.length_squared(), 0.001)
+	a -= c.position; b -= c.position; var r := c.size.y * raio * Game.mao(1.3, 1.0, 0.85); var e := Vector2(W, H) / c.size; var x0 := clampi(int((minf(a.x, b.x) - r) * e.x), 0, W - 1); var x1 := clampi(int((maxf(a.x, b.x) + r) * e.x) + 1, 0, W - 1); var y0 := clampi(int((minf(a.y, b.y) - r) * e.y), 0, H - 1); var y1 := clampi(int((maxf(a.y, b.y) + r) * e.y) + 1, 0, H - 1); var d := b - a; var l := maxf(d.length_squared(), 0.001)
 	for y in range(y0, y1 + 1):
 		for x in range(x0, x1 + 1):
 			var q := Vector2((x + 0.5) / e.x, (y + 0.5) / e.y); var k := q.distance_to(a + d * clampf((q - a).dot(d) / l, 0.0, 1.0)) / r

@@ -112,7 +112,7 @@ func _emperra(x: float, y: float) -> void:
 func _confere_gotas(x: float, y: float) -> void:
 	var l: Array = w.d.get("gotas", [])
 	for q in l.size():
-		var g := gota(q); if pegas[q] or absf(g.x - x) > MapWork.COL or absf(g.y - y) > (1.05 if Game.suave() else 0.62): continue
+		var g := gota(q); if pegas[q] or absf(g.x - x) > MapWork.COL or absf(g.y - y) > Game.mao(1.05, 0.62, 0.46): continue
 		pegas[q] = true; Sound.toca("pingo", 0.0, PaintGap.ESCALA[pegas.count(true) % 7]); _pinga(na_folha(g.x, g.y), 9, AZUL)
 func gota(q: int) -> Vector2: var u: float = w.d.gotas[q]; return Vector2(lerpf(w.de, w.ate, u), w.guia(u))
 
@@ -137,7 +137,7 @@ func _aqui(p: Vector2) -> Vector2: return get_global_transform().affine_inverse(
 
 func _pega(i: int, p: Vector2) -> void:
 	var q := na_folha(w.de + _i * MapWork.COL, w.hs[_i]); _tira_dica()
-	if _aqui(p).distance_to(q) > PEGA * (1.8 if Game.suave() else 1.0) and _aqui(p).x > q.x: _brilha = 0.6; _quieto = 4.0; _toques += 1; _ajuda = _ajuda or _toques >= 3; return      # longe da ponta: ela pisca e chama
+	if _aqui(p).distance_to(q) > PEGA * Game.mao(1.8, 1.0, 0.7) and _aqui(p).x > q.x: _brilha = 0.6; _quieto = 4.0; _toques += 1; _ajuda = _ajuda or _toques >= 3; return      # longe da ponta: ela pisca e chama
 	_t_dedo = 0.0; _px = 0.0; _ultimo = Vector2.INF; _dedo = i; _fila.append(p)
 
 func _larga() -> void:

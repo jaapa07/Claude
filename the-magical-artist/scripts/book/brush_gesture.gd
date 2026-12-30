@@ -94,7 +94,7 @@ func _pega(i: int, p: Vector2) -> void: _dedo = i; _px = 0.0; _t_dedo = 0.0; _ul
 func _larga() -> void:
 	_dedo = -2; _ultimo = Vector2.INF
 	if _px < 22.0 and _t_dedo < 0.35: _toques += 1; if _toques >= 2: _ajuda = true
-	if _quer > _total * (0.70 if Game.suave() else 0.88): _quer = _total                                                     # faltava um dedinho
+	if _quer > _total * Game.mao(0.70, 0.88, 0.96): _quer = _total                                                     # faltava um dedinho
 
 func _no_plano(q: Vector2) -> Vector2:
 	var cam := get_viewport().get_camera_3d(); if cam == null: return Vector2.INF
@@ -102,10 +102,10 @@ func _no_plano(q: Vector2) -> Vector2:
 	if absf(d.z) < 1e-4: return Vector2.INF
 	var p := o - d * (o.z / d.z); return Vector2(p.x, p.y)
 
-## Quanto o dedo pode passar longe do traço: 13% da altura da tela (22% com o pincel suave), em metros do desenho.
+## Quanto o dedo pode passar longe do traço: 13% da altura da tela (22% com o pincel suave, 8% com o mouse), em metros do desenho.
 func _folga() -> float:
 	var cam := get_viewport().get_camera_3d(); if cam == null: return 0.4 * escala
-	var c := global_transform * Vector3(em(_quer).x, em(_quer).y, 0.0); var px := cam.unproject_position(c).distance_to(cam.unproject_position(c + cam.global_basis.y)); return (0.22 if Game.suave() else 0.135) * get_viewport().get_visible_rect().size.y / maxf(px, 1.0)
+	var c := global_transform * Vector3(em(_quer).x, em(_quer).y, 0.0); var px := cam.unproject_position(c).distance_to(cam.unproject_position(c + cam.global_basis.y)); return Game.mao(0.22, 0.135, 0.08) * get_viewport().get_visible_rect().size.y / maxf(px, 1.0)
 
 func _segue(q: Vector2, folga: float) -> void:
 	var l := _no_plano(q); if l == Vector2.INF: return
