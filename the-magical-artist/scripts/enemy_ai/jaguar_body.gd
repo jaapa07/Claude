@@ -14,6 +14,7 @@ func _init(escala := 1.0) -> void:
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 3.0
 		for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load("res://assets/creatures/onca_cor.png"), 2.2); mt.set_shader_parameter("solto", 0.05); m.set_surface_override_material(s, mt); mats.append(mt)
+	ShadowKit.bicho(modelo, "res://assets/creatures/onca", mats[-1])
 
 func toca(nome: String, fade := 0.14, vel := 1.0, de_novo := false) -> void:
 	if ap.current_animation == nome and not de_novo: ap.speed_scale = vel; return

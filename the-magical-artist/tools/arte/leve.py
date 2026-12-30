@@ -12,7 +12,8 @@ Grava <modelo>_sombra.glb: um corpo simples no mesmo esqueleto, que só serve pa
 Quem refizer uma peça com cenario.py, mata.py, muralha.py ou castelo.py precisa passar de novo por aqui. Números usados:
 casa_a=5500 casa_b=9000 casa_c=5500 casa_d=5000 castelo=9000 pagode=8000 torre_canto=5500 portal_cerco=5000 monumento=6000
 cedro_a=5000 cedro_b=4000 toca=10000 cedro_oco=7000 onca_pedra=3500 poco=3500
---sombra characters/sakray/sakray=2600 characters/moradores/{menina,menino,guardiao,mapeiro}=1800
+--sombra characters/sakray/sakray=2600 characters/moradores/{menina,menino,guardiao,mapeiro}=1800 characters/festa/{festeira,festeiro}=1100
+creatures/onca=1800 creatures/lobo=1600 creatures/golem=1400 creatures/caligrafo=1500 creatures/marionete=1000 creatures/contrarregra=1200 creatures/uivo=1400 creatures/mancha_viva=700 creatures/olho=800
 
 python leve.py --lod --de=pasta_do_lod_tira characters/sakray/sakray [...]      (precisa de: pip install meshoptimizer)
 
@@ -108,6 +109,7 @@ def sombra(arq, alvo):
     """Corpo só de sombra: posição, normal e os ossos do ponto antigo mais perto."""
     from scipy.spatial import cKDTree
     raiz = os.path.join(PASTA, '../../'); j, B, P = le(os.path.join(raiz, arq + '.glb')); b = 0; pos, tri, jo, pe = [], [], [], []
+    if not j.get('skins'): cena([arq], alvo, os.path.join(raiz, arq + '_sombra.glb'), raiz); return
     for A, t, _ in P: pos.append(A['POSITION']); tri.append(t + b); jo.append(A['JOINTS_0']); pe.append(A['WEIGHTS_0']); b += len(A['POSITION'])
     pos, tri, jo, pe = np.concatenate(pos), np.concatenate(tri), np.concatenate(jo), np.concatenate(pe); v, f = simplifica(pos, tri, alvo)
     n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
@@ -126,6 +128,24 @@ def sombra(arq, alvo):
     while len(buf) % 4: buf.append(0)
     j['buffers'] = [{'byteLength': len(buf)}]; t = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode(); t += b' ' * (-len(t) % 4)
     open(os.path.join(raiz, arq + '_sombra.glb'), 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(arq, len(tri), '->', len(f), 'pontos', len(pos), '->', len(v), (28 + len(t) + len(buf)) // 1024, 'KB')
+
+
+def cena(nomes, alvo, sai, de=PASTA):
+    """Sombra de quem não tem ossos: só a posição dos pontos, uma malha por peça."""
+    buf = bytearray(); views, accs, ms, tot = [], [], [], [0, 0]
+
+    def poe(z, tipo, ct, a, extra):
+        while len(buf) % 4: buf.append(0)
+        views.append({'buffer': 0, 'byteOffset': len(buf), 'byteLength': z.nbytes, 'target': a}); buf.extend(z.tobytes()); accs.append({'bufferView': len(views) - 1, 'componentType': ct, 'count': len(z), 'type': tipo, **extra}); return len(accs) - 1
+    for nome in nomes:
+        P = le(os.path.join(de, nome + '.glb'))[2]; b = 0; pos, tri = [], []
+        for A, t, _ in P: pos.append(A['POSITION']); tri.append(t + b); b += len(A['POSITION'])
+        pos, tri = np.concatenate(pos), np.concatenate(tri); v, f = simplifica(pos, tri, alvo); v = v.astype(np.float32); tot[0] += len(tri); tot[1] += len(f)
+        ms.append({'name': os.path.basename(nome), 'primitives': [{'attributes': {'POSITION': poe(v, 'VEC3', 5126, 34962, {'min': v.min(0).tolist(), 'max': v.max(0).tolist()})}, 'indices': poe(f.reshape(-1, 1).astype(np.uint16), 'SCALAR', 5123, 34963, {})}]})
+    while len(buf) % 4: buf.append(0)
+    j = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(ms)))}], 'nodes': [{'name': m['name'], 'mesh': k} for k, m in enumerate(ms)], 'meshes': ms, 'bufferViews': views, 'accessors': accs, 'buffers': [{'byteLength': len(buf)}]}
+    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4)
+    open(sai, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(os.path.basename(sai), len(ms), 'peças', tot[0], '->', tot[1], (28 + len(t) + len(buf)) // 1024, 'KB')
 
 
 def lod(arq, de, partes=(0.55, 0.34, 0.2)):

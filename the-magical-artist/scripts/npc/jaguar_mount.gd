@@ -39,7 +39,7 @@ static func dados() -> Dictionary:
 func _init() -> void:
 	name = "montaria"; corpo = JaguarBody.new(TAM); add_child(corpo); var s := corpo.skel; var ap := corpo.ap; ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	_i_col = s.find_bone("spine"); _i_quad = s.find_bone("hips"); _i_peito = s.find_bone("chest"); _poe_clipes(ap, s, dados().onca, ["galope", "passo"]); corpo.toca("parada", 0.0); ap.advance(0.0)
-	for m in InkMaterials.malhas(corpo.modelo): _sem_pingo(m)
+	for m in InkMaterials.malhas(corpo.modelo): if m.material_override == null: _sem_pingo(m)      # a que só faz sombra fica de fora
 
 ## O pingo solto no cotovelo dela parece uma pata perdida quando o braço dobra no galope: aqui ele fica de fora.
 static func _sem_pingo(m: MeshInstance3D) -> void:

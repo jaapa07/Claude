@@ -38,6 +38,8 @@ func _init(escala := 1.0) -> void:
 			else: mt = InkMaterials.vivo(load(arq.replace(".glb", "_cor.png")), 2.4); mt.set_shader_parameter("solto", 0.05)
 			if n.begins_with("pata"): _pedacos.append([mt, int(n.substr(4))])
 			m.set_surface_override_material(s, mt); mats.append(mt)
+	for m in InkMaterials.malhas(modelo): var mt: ShaderMaterial = m.get_surface_override_material(0); if mt.shader != TRACO and not _pedacos.any(func(p: Array) -> bool: return p[0] == mt): ShadowKit.bicho(modelo, arq.trim_suffix(".glb"), mt); break      # a que some por último
+
 	if _lobo: pose = WolfPose.new(); skel.add_child(pose)
 
 ## Toca um movimento. Com a pata em rascunho, parado, andar e correr viram a versão manca.

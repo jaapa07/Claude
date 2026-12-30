@@ -18,6 +18,7 @@ static func malhas(n: Node) -> Array[MeshInstance3D]:
 
 ## Ajusta um parâmetro no material e no contorno dele.
 static func ajusta(m: Material, nome: StringName, v: Variant) -> void:
+	if nome == &"some" and m and m.has_meta(&"sombra"): var s: Variant = m.get_meta(&"sombra"); if is_instance_valid(s): s.visible = float(v) < 0.5      # ShadowKit.bicho
 	while m is ShaderMaterial: m.set_shader_parameter(nome, v); m = m.next_pass
 
 ## Tinta viva (armas, invocações e monstros): corpo quase preto, borda elétrica e veios acesos.

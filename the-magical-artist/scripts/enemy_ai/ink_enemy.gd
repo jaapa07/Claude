@@ -44,6 +44,7 @@ func _carrega(tex := true) -> void:
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 3.0
 		for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load("res://assets/creatures/%s_cor.png" % qual) if tex else null, 2.2); m.set_surface_override_material(s, mt); mats.append(mt)
+	ShadowKit.bicho(modelo, "res://assets/creatures/" + qual, mats[-1])
 
 func cores(c: Dictionary) -> void:
 	for k: String in c: param(k, c[k])

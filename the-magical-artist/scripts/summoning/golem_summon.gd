@@ -12,6 +12,7 @@ func _corpo() -> void:
 	for m in InkMaterials.malhas(o):
 		m.extra_cull_margin = 3.0
 		for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load("res://assets/creatures/golem_cor.png"), 2.2); mt.set_shader_parameter("solto", 0.05); m.set_surface_override_material(s, mt); mats.append(mt)
+	ShadowKit.bicho(o, "res://assets/creatures/golem", mats[-1])
 	cores(InkEnemy.AMIGO); ap.play("desperta"); ap.speed_scale = 2.4; muda("nasce"); Sound.toca("golem", -4.0, 1.2)
 
 func centro() -> Vector3: return global_position + Vector3(0, 1.8 * ficha.escala, 0)

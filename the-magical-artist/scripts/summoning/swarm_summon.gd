@@ -12,6 +12,7 @@ func _corpo() -> void:
 		for m in InkMaterials.malhas(o):
 			m.extra_cull_margin = 2.0
 			for s in m.mesh.get_surface_count(): var mt := InkMaterials.vivo(load("res://assets/creatures/%s_cor.png" % arq), 2.2); m.set_surface_override_material(s, mt); mats.append(mt)
+		ShadowKit.bicho(o, "res://assets/creatures/" + arq, mats[-1])
 		_bichos.append({"no": o, "de": o.global_position, "ate": o.global_position, "t": 9.0, "espera": 0.25 * i, "bateu": true})
 	cores(InkEnemy.AMIGO)
 

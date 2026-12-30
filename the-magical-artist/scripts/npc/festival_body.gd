@@ -38,6 +38,7 @@ func _init(quem := "festeira", masc := -1, roupa := 0, pele := 0, sombra_ := fal
 				mt = ShaderMaterial.new(); mt.shader = load("res://assets/shaders/festeiro.gdshader"); mt.set_shader_parameter("tex", mapa); var r: Array = ROUPAS[roupa % ROUPAS.size()]; mt.set_shader_parameter("pano", Color(r[0])); mt.set_shader_parameter("estampa", Color(r[1])); mt.set_shader_parameter("pele", Color(PELES[pele % PELES.size()]))
 				var o := ShaderMaterial.new(); o.shader = preload("res://assets/shaders/ink_outline.gdshader"); o.set_shader_parameter("largura", 2.0); o.set_shader_parameter("cor", Color("120a26")); o.set_shader_parameter("cor_da_peca", 0.0); mt.next_pass = o
 			m.set_surface_override_material(s, mt); mats.append(mt)
+	ShadowKit.bicho(modelo, PASTA + quem, mats[-1])
 	ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.2
 	for n: String in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in CICLOS else Animation.LOOP_NONE
 	if masc >= 0: _poe_mascara(masc)

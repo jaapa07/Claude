@@ -28,6 +28,7 @@ func _corpo() -> void:
 			var mb := m.mesh.surface_get_material(s)
 			if mb and mb.resource_name == "olhos": _olhos = ShaderMaterial.new(); _olhos.shader = preload("res://assets/shaders/lobo_traco.gdshader"); _olhos.set_shader_parameter("olho", 1.0); _olhos.set_shader_parameter("veio", Color("ff5a4a")); m.set_surface_override_material(s, _olhos)
 			else: var mt := InkMaterials.vivo(load("res://assets/creatures/uivo_cor.png"), 2.0); m.set_surface_override_material(s, mt); mats.append(mt)
+	ShadowKit.bicho(modelo, "res://assets/creatures/uivo", mats[-1])
 	_anima("ronda", 0.0)
 
 func _anima(n: String, fade := 0.14, vel_ := 1.0) -> void:

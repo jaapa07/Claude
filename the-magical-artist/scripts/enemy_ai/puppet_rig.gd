@@ -21,6 +21,7 @@ func _init(dono: Node3D, arq: String, pecas: Array, escala := 1.0) -> void:
 	var m: Node3D = (load("res://assets/creatures/%s.glb" % arq) as PackedScene).instantiate(); dono.add_child(m); m.scale = Vector3.ONE * escala; skel = m.find_children("*", "Skeleton3D", true, false)[0]; ordem = pecas
 	for mi in InkMaterials.malhas(m):
 		mi.extra_cull_margin = 6.0; var mt := ShaderMaterial.new(); mt.shader = load("res://assets/creatures/raiva/corpo.gdshader"); mt.set_shader_parameter("tex", load("res://assets/creatures/palco_cor.png")); var o := ShaderMaterial.new(); o.shader = load("res://assets/creatures/raiva/contorno.gdshader"); mt.next_pass = o; mi.material_override = mt; mats.append(mt)
+	ShadowKit.bicho(m, "res://assets/creatures/" + arq, mats[-1])
 	for p: Array in ordem: var i := skel.find_bone(p[0]); ids[p[0]] = i; rest[p[0]] = skel.get_bone_global_rest(i).origin; alvo[p[0]] = Vector3.ZERO; giro[p[0]] = Vector3.ZERO
 
 func param(n: StringName, v: Variant) -> void: for m in mats: InkMaterials.ajusta(m, n, v)

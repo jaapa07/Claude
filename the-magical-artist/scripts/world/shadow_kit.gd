@@ -76,6 +76,13 @@ static func corpo(modelo: Node3D, arq: String) -> MeshInstance3D:
 		var f := arq + "_sombra.glb"; _corpos[arq] = null
 		if ResourceLoader.exists(f): var o: Node = (load(f) as PackedScene).instantiate(); var q: MeshInstance3D = InkMaterials.malhas(o)[0]; _corpos[arq] = [q.mesh, q.skin]; o.free()
 	var sk := modelo.find_children("*", "Skeleton3D", true, false)
-	if _corpos[arq] == null or sk.is_empty(): return null
+	if _corpos[arq] == null: return null
 	for m in InkMaterials.malhas(modelo): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var s := MeshInstance3D.new(); s.mesh = _corpos[arq][0]; s.skin = _corpos[arq][1]; _so_sombra(s); s.extra_cull_margin = 2.0; sk[0].add_child(s); s.skeleton = NodePath(".."); return s
+	var s := MeshInstance3D.new(); s.mesh = _corpos[arq][0]; _so_sombra(s); s.extra_cull_margin = 2.0
+	if sk.is_empty(): InkMaterials.malhas(modelo)[0].add_child(s)                                 # sem ossos: vai presa na própria malha
+	else: s.skin = _corpos[arq][1]; sk[0].add_child(s); s.skeleton = NodePath("..")
+	return s
+
+## A mesma coisa para quem nasce e se desfaz em tinta: a sombra acompanha o "some" de `mt` (InkMaterials.ajusta).
+static func bicho(modelo: Node3D, arq: String, mt: Material) -> void:
+	var s := corpo(modelo, arq); if s and mt: mt.set_meta(&"sombra", s)

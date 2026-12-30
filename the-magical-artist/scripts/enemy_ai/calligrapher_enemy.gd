@@ -31,6 +31,7 @@ func _corpo() -> void:
 	modelo = (load("res://assets/creatures/caligrafo.glb") as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * escala; firme = 0.25; _some = 0.0
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 3.0; var mt := ShaderMaterial.new(); mt.shader = preload("res://assets/creatures/raiva/corpo.gdshader"); mt.set_shader_parameter("tex", load("res://assets/creatures/caligrafo_cor.png")); var o := ShaderMaterial.new(); o.shader = preload("res://assets/creatures/raiva/contorno.gdshader"); mt.next_pass = o; m.material_override = mt; mats.append(mt)
+	ShadowKit.bicho(modelo, "res://assets/creatures/caligrafo", mats[-1])
 	ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.2
 	for n in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["parado", "anda", "corre"] else Animation.LOOP_NONE
 	for k in 2: _riscos.append(_tinta_no_chao())
