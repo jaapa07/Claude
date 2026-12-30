@@ -46,13 +46,15 @@ class Seal extends Control:
 	func _process(dt: float) -> void: salta = maxf(salta - dt / maxf(Engine.time_scale, 0.05) * 1.7, 0.0); _p.scale = Vector2.ONE * (1.0 + 0.42 * salta * salta); _luz.modulate.a = 0.95 * salta; _p.modulate = Color(0.86, 0.86, 0.9).lerp(Color(1.25, 1.2, 1.1), salta)
 
 class SummonSlot extends Control:
+	static var CHEIA: ShaderMaterial = _faz()                                              # a mesma nas três: saem juntas
 	var quem: SummonAI = null
 	var _a := 0.0
+	static func _faz() -> ShaderMaterial: var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/vaga.gdshader"); return m
 	func _init() -> void: size = Vector2(54, 54); mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _process(_dt: float) -> void: queue_redraw()
 	func _draw() -> void:
 		var c := size / 2.0; var ha := quem != null and is_instance_valid(quem); _a = lerpf(_a, 1.0 if ha else 0.0, 0.2)
 		if not ha and _a < 0.01: draw_texture_rect(UiKit.tx("vaga.png"), Rect2(Vector2.ZERO, size), false); return      # vazia: as três saem juntas
-		draw_circle(c, 25, Color(UiKit.TINTA, 0.42 + 0.4 * _a)); draw_arc(c, 24, 0, TAU, 40, Color(UiKit.PAPEL, 0.30 if not ha else 0.15), 2.0, true)
-		if not ha: return
-		var f := UiKit.folha(quem.pagina); draw_circle(c, 21, Color("efe2c4")); draw_texture_rect_region(f.atlas, Rect2(c - Vector2(20, 17), Vector2(40, 34)), Rect2(f.region.position + Vector2(20, 44), Vector2(216, 184))); draw_arc(c, 24, -PI / 2, -PI / 2 + TAU * clampf(quem.resta / maxf(quem.ficha.duracao, 0.1), 0, 1), 40, Color("5cc4ff"), 5.0, true)
+		material = CHEIA if ha else null
+		if ha: var f := UiKit.folha(quem.pagina); var k := Vector2(216.0 / 40.0, 184.0 / 34.0); draw_texture_rect_region(f.atlas, Rect2(Vector2.ZERO, size), Rect2(f.region.position + Vector2(20, 44) - (c - Vector2(20, 17)) * k, size * k), Color(clampf(quem.resta / maxf(quem.ficha.duracao, 0.1), 0, 1), _a, 0.0)); return
+		draw_circle(c, 25, Color(UiKit.TINTA, 0.42 + 0.4 * _a)); draw_arc(c, 24, 0, TAU, 40, Color(UiKit.PAPEL, 0.30), 2.0, true)

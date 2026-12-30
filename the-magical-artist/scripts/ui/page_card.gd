@@ -13,6 +13,13 @@ var _antes := true
 var _t := 0.0
 var _serve := false                            # tem por perto um monstro que teme esta página
 var _olha := 0.0
+var fileira: Control = null                    # quem pinta esta página junto com as vizinhas
+var _fi: SummonData
+var _ativa: SummonAI
+var _falta := 0.0
+var _sem := false                              # falta tinta para chamar
+const CAMADAS := 12
+const COR_DA_ORDEM := {"comigo": Color("2f6fe4"), "guarda": Color("b8791a"), "caca": Color("b8322a")}
 
 func _init(tam := TAM) -> void: size = tam; custom_minimum_size = tam; mouse_filter = Control.MOUSE_FILTER_IGNORE; pivot_offset = tam / 2.0
 
@@ -26,48 +33,87 @@ func _process(dt: float) -> void:
 		if ok and not _antes: _pulso = 1.0
 		_antes = ok; _olha -= dt
 		if _olha <= 0.0: _olha = 0.2; _serve = numero > 0 and ok and Game.invocacoes.impede(pagina) == "" and Weakness.serve(pagina)
-	queue_redraw()
+	if fileira == null: queue_redraw()
+	elif fileira.cartas[0] == self: fileira.queue_redraw()
 
 func _draw() -> void:
-	var w := size.x; var h := size.y; var r := Rect2(Vector2.ZERO, size); var e := w / 84.0; var f := UiKit.fonte("interface")
-	draw_rect(Rect2(3 * e, 4 * e, w, h), Color(0.03, 0.03, 0.08, 0.35))
-	if pagina == "" or _folha == null:
-		draw_rect(r, Color(UiKit.TINTA, 0.34)); draw_rect(r.grow(-3 * e), Color(UiKit.PAPEL, 0.20), false, 1.6 * e); _numero(e, f); return
-	draw_texture_rect_region(_folha.atlas, r, _folha.region); _nivel(r); draw_rect(r, UiKit.TINTA, false, 2.4 * e)
-	var inv := Game.invocacoes; var fi := SummonManager.ficha(pagina)
-	if inv == null or fi == null: return
-	var falta := inv.descanso.fracao(pagina); var ativa := inv.ativa(pagina); var sem := not inv.livre_de_custo and Game.jogador != null and not Game.jogador.tinta.tem(fi.custo)
-	if ativa == null and falta > 0.0:
-		var y := h * falta; var pts := PackedVector2Array([Vector2.ZERO, Vector2(w, 0)])
-		for i in range(8, -1, -1): pts.append(Vector2(w * i / 8.0, clampf(y + 3.0 * e * sin(i * 1.9 + _t * 2.2), 1.5, h)))
-		draw_colored_polygon(pts, Color(UiKit.TINTA, 0.76)); var s := str(ceili(inv.descanso.falta(pagina))) if inv.descanso.falta(pagina) < 100.0 else "?"# a que está perdida na história não tem hora para voltar
-		var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e)); draw_string_outline(f, Vector2((w - m.x) / 2, h * 0.50), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), int(8 * e), Color(UiKit.TINTA, 0.9)); draw_string(f, Vector2((w - m.x) / 2, h * 0.50), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), UiKit.PAPEL)
-	elif sem and ativa == null: draw_rect(r, Color(UiKit.TINTA, 0.42))
-	if ativa and inv.ordens: _ordem(ativa, e, f)
-	if ativa:
-		var k := clampf(ativa.resta / maxf(ativa.ficha.duracao, 0.1), 0.0, 1.0); draw_rect(r.grow(1.5 * e), Color("4fb0ff"), false, 4.0 * e); draw_rect(Rect2(4 * e, h - 12 * e, w - 8 * e, 8 * e), Color(UiKit.TINTA, 0.85)); draw_rect(Rect2(5 * e, h - 11 * e, (w - 10 * e) * k, 6 * e), Color("6cc8ff"))
-	else:                                                                                            # custo
-		var g := Rect2(w - 37 * e, h - 41 * e, 40 * e, 40 * e); draw_texture_rect(UiKit.icone("gota"), g.grow(3 * e), false, UiKit.TINTA); draw_texture_rect(UiKit.icone("gota"), g, false, Color("e0483c") if sem else Color("2f8bff")); var c := str(int(fi.custo)); var m := f.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); draw_string_outline(f, Vector2(g.get_center().x - m.x / 2, h - 11 * e), c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), int(6 * e), UiKit.TINTA); draw_string(f, Vector2(g.get_center().x - m.x / 2, h - 11 * e), c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), Color.WHITE)
-	if _pulso > 0.0: draw_rect(r.grow(7.0 * e * (1.0 - _pulso)), Color(0.55, 0.85, 1.0, _pulso), false, 3.0 * e)
-	if _serve: _alvo(r, e)
-	if marcada: draw_rect(r.grow(4 * e), UiKit.OURO, false, 4 * e)
-	_numero(e, f)
+	if fileira: return
+	for c in CAMADAS: pinta(self, c)
 
-## O que esta página está fazendo agora: um toque nela troca.
-func _ordem(a: SummonAI, e: float, f: Font) -> void:
-	var s: String = "fica" if a.fica else {"comigo": "comigo", "guarda": "guarda", "caca": "caça"}[a.ordem]; var c: Color = {"comigo": Color("2f6fe4"), "guarda": Color("b8791a"), "caca": Color("b8322a")}[a.ordem]; var y := size.y - 46 * e
-	draw_rect(Rect2(-4 * e, y, size.x + 8 * e, 31 * e), UiKit.TINTA); draw_rect(Rect2(-2 * e, y + 2 * e, size.x + 4 * e, 27 * e), c); var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(23 * e)); draw_string(f, Vector2((size.x - m.x) / 2, y + 23 * e), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(23 * e), UiKit.PAPEL)
+## Uma camada de cada vez: quem pinta várias páginas passa a mesma camada em todas, e o que tem a mesma textura vai junto (Row).
+func pinta(q: CanvasItem, c: int) -> void:
+	if c == 0: _prepara()
+	var w := size.x; var h := size.y; var r := Rect2(Vector2.ZERO, size); var e := w / 84.0
+	if _folha == null or pagina == "":
+		if c == 0: q.draw_rect(Rect2(3 * e, 4 * e, w, h), Color(0.03, 0.03, 0.08, 0.35)); q.draw_rect(r, Color(UiKit.TINTA, 0.34)); q.draw_rect(r.grow(-3 * e), Color(UiKit.PAPEL, 0.20), false, 1.6 * e)
+		elif c == 11: _numero(q, e)
+		return
+	match c:
+		0: q.draw_rect(Rect2(3 * e, 4 * e, w, h), Color(0.03, 0.03, 0.08, 0.35))
+		1: q.draw_texture_rect_region(_folha.atlas, r, _folha.region)
+		2: _nivel(q, r)
+		3:
+			q.draw_rect(r, UiKit.TINTA, false, 2.4 * e)
+			if _fi and _ativa == null and _falta <= 0.0 and _sem: q.draw_rect(r, Color(UiKit.TINTA, 0.42))
+		4: if _fi and _ativa == null and _falta > 0.0: _cobre(q, e)                             # descanso: a tinta sobe com ondas
+		5: if _fi: _molduras(q, r, e)
+		6: if _fi and _ativa == null: var g := Rect2(w - 37 * e, h - 41 * e, 40 * e, 40 * e); q.draw_texture_rect(UiKit.icone("gota"), g.grow(3 * e), false, UiKit.TINTA); q.draw_texture_rect(UiKit.icone("gota"), g, false, Color("e0483c") if _sem else Color("2f8bff"))
+		7, 8: if _fi and _ativa == null: _custo(q, e, c == 7)
+		9: if _fi: _escritas(q, e)
+		10: if _fi and _serve: _alvo(q, e)
+		11: if _fi: _numero(q, e)
+
+func _prepara() -> void:
+	var inv := Game.invocacoes; _fi = SummonManager.ficha(pagina) if pagina != "" and inv else null
+	if _fi == null: return
+	_falta = inv.descanso.fracao(pagina); _ativa = inv.ativa(pagina); _sem = not inv.livre_de_custo and Game.jogador != null and not Game.jogador.tinta.tem(_fi.custo)
+
+func _cobre(q: CanvasItem, e: float) -> void:
+	var w := size.x; var h := size.y; var y := h * _falta; var cor := PackedColorArray([Color(UiKit.TINTA, 0.76)]); var de := Vector2.ZERO
+	for i in 9:
+		var ate := Vector2(w * i / 8.0, clampf(y + 3.0 * e * sin(i * 1.9 + _t * 2.2), 1.5, h))
+		if i > 0: q.draw_primitive(PackedVector2Array([Vector2(de.x, 0), Vector2(ate.x, 0), ate, de]), cor, PackedVector2Array())
+		de = ate
+
+func _molduras(q: CanvasItem, r: Rect2, e: float) -> void:
+	var w := size.x; var h := size.y
+	if _ativa:
+		if Game.invocacoes.ordens: var y := h - 46 * e; q.draw_rect(Rect2(-4 * e, y, w + 8 * e, 31 * e), UiKit.TINTA); q.draw_rect(Rect2(-2 * e, y + 2 * e, w + 4 * e, 27 * e), COR_DA_ORDEM[_ativa.ordem])
+		var k := clampf(_ativa.resta / maxf(_ativa.ficha.duracao, 0.1), 0.0, 1.0); q.draw_rect(r.grow(1.5 * e), Color("4fb0ff"), false, 4.0 * e); q.draw_rect(Rect2(4 * e, h - 12 * e, w - 8 * e, 8 * e), Color(UiKit.TINTA, 0.85)); q.draw_rect(Rect2(5 * e, h - 11 * e, (w - 10 * e) * k, 6 * e), Color("6cc8ff"))
+	if _pulso > 0.0: q.draw_rect(r.grow(7.0 * e * (1.0 - _pulso)), Color(0.55, 0.85, 1.0, _pulso), false, 3.0 * e)
+	if _serve: var b := 0.5 + 0.5 * sin(_t * 5.0); q.draw_rect(r.grow((3.0 + 2.0 * b) * e), UiKit.TINTA, false, 9.0 * e); q.draw_rect(r.grow((3.0 + 2.0 * b) * e), Color(Weakness.CHEIO.lightened(0.25 * b), 1.0), false, 5.5 * e)        # moldura dourada de quem pega em cheio
+	if marcada: q.draw_rect(r.grow(4 * e), UiKit.OURO, false, 4 * e)
+
+func _custo(q: CanvasItem, e: float, contorno: bool) -> void:
+	var f := UiKit.fonte("interface"); var c := str(int(_fi.custo)); var m := f.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); var p := Vector2(size.x - 17 * e - m.x / 2, size.y - 11 * e)
+	if contorno: q.draw_string_outline(f, p, c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), int(6 * e), UiKit.TINTA)
+	else: q.draw_string(f, p, c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), Color.WHITE)
+
+## Os segundos que faltam para voltar, ou o que esta página está fazendo agora: um toque nela troca.
+func _escritas(q: CanvasItem, e: float) -> void:
+	var f := UiKit.fonte("interface"); var w := size.x; var h := size.y
+	if _ativa == null and _falta > 0.0:
+		var d := Game.invocacoes.descanso.falta(pagina); var s := str(ceili(d)) if d < 100.0 else "?"          # a que está perdida na história não tem hora para voltar
+		var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e)); var p := Vector2((w - m.x) / 2, h * 0.50); q.draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), int(8 * e), Color(UiKit.TINTA, 0.9)); q.draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), UiKit.PAPEL)
+	if _ativa and Game.invocacoes.ordens:
+		var s: String = "fica" if _ativa.fica else {"comigo": "comigo", "guarda": "guarda", "caca": "caça"}[_ativa.ordem]; var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(23 * e)); q.draw_string(f, Vector2((w - m.x) / 2, h - 23 * e), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(23 * e), UiKit.PAPEL)
 
 ## Tinta Viva: veios de luz correm no desenho. Obra-prima: traços e moldura de ouro.
-func _nivel(r: Rect2) -> void:
+func _nivel(q: CanvasItem, r: Rect2) -> void:
 	var n := Game.grau(pagina) if Game.tem(pagina) else 1; var i := ORDEM.find(pagina); if n < 2 or i < 0: return
-	var t := UiKit.tx("niveis.webp"); if t: draw_texture_rect_region(t, r, Rect2(i * 192, (n - 2) * 264, 192, 264), Color(1, 1, 1, 0.80 + 0.20 * sin(_t * 2.6 + i)))
+	var t := UiKit.tx("niveis.webp"); if t: q.draw_texture_rect_region(t, r, Rect2(i * 192, (n - 2) * 264, 192, 264), Color(1, 1, 1, 0.80 + 0.20 * sin(_t * 2.6 + i)))
 
-## Esta página pega em cheio alguém que está ali: moldura dourada e um alvo no canto.
-func _alvo(r: Rect2, e: float) -> void:
-	var b := 0.5 + 0.5 * sin(_t * 5.0); draw_rect(r.grow((3.0 + 2.0 * b) * e), UiKit.TINTA, false, 9.0 * e); draw_rect(r.grow((3.0 + 2.0 * b) * e), Color(Weakness.CHEIO.lightened(0.25 * b), 1.0), false, 5.5 * e)
-	var o := Vector2(size.x - 6 * e, 8 * e); draw_circle(o, 19 * e, UiKit.TINTA); draw_circle(o, 16.5 * e, Weakness.CHEIO.lightened(0.25 * b)); draw_arc(o, 10.0 * e, 0.0, TAU, 28, Color("7a3000"), 3.2 * e, true); draw_circle(o, 4.2 * e, Color("7a3000"))
+## Esta página pega em cheio alguém que está ali: um alvo no canto.
+func _alvo(q: CanvasItem, e: float) -> void:
+	var b := 0.5 + 0.5 * sin(_t * 5.0); var o := Vector2(size.x - 6 * e, 8 * e); q.draw_circle(o, 19 * e, UiKit.TINTA); q.draw_circle(o, 16.5 * e, Weakness.CHEIO.lightened(0.25 * b)); q.draw_arc(o, 10.0 * e, 0.0, TAU, 28, Color("7a3000"), 3.2 * e, true); q.draw_circle(o, 4.2 * e, Color("7a3000"))
 
-func _numero(e: float, f: Font) -> void:
+func _numero(q: CanvasItem, e: float) -> void:
 	if numero <= 0 or Game.toque: return
-	draw_circle(Vector2(12, 12) * e, 14 * e, UiKit.TINTA); var s := str(numero); var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); draw_string(f, Vector2(12 * e - m.x / 2, 19 * e), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), UiKit.PAPEL)
+	var f := UiKit.fonte("interface"); q.draw_circle(Vector2(12, 12) * e, 14 * e, UiKit.TINTA); var s := str(numero); var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); q.draw_string(f, Vector2(12 * e - m.x / 2, 19 * e), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), UiKit.PAPEL)
+
+## As quatro páginas do canto pintadas por um só: 24 chamadas viram 7.
+class Row extends Control:
+	var cartas: Array[PageCard] = []
+	func _init(l: Array[PageCard]) -> void: cartas = l; mouse_filter = Control.MOUSE_FILTER_IGNORE; for c in l: c.fileira = self
+	func _draw() -> void:
+		for k in PageCard.CAMADAS: for c in cartas: if c.visible: draw_set_transform(c.position); c.pinta(self, k)
