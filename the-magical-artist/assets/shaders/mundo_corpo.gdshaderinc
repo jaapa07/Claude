@@ -77,13 +77,13 @@ void fragment() {
 	}
 	v_cor = cor;
 	float f = ar(v_wp), e = escuro();
-	float acesa = v_luz * cor;
-	c = mix(noturno(c, v_wp, 0.9), c * mix(1.0, 1.25, noite), acesa);
+	float acesa = v_luz * cor, lz = luz_se_noite(v_wp);
+	c = mix(noturno_com(c, lz, 0.9), c * mix(1.0, 1.25, noite), acesa);
 	ALBEDO = c * pow((1.0 - f) * e, 2.2) * (1.0 - acesa);
 	vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	float fr = 1.0 - max(dot(NORMAL, VIEW), 0.0);
 	vec3 fio = c * vec3(1.0, 0.72, 0.52) * smoothstep(0.62, 0.86, fr) * smoothstep(0.1, 0.8, dot(NORMAL, up)) * 0.22 * cor;
-	EMISSION = noturno(mix(PAPEL, nevoa.rgb, cor), v_wp, 0.55) * pow(f * e, 2.2) + (c * acesa * 1.02 + fio) * pow((1.0 - f) * mix(e, 1.0, acesa * 0.5), 2.2)
+	EMISSION = (f > 0.0005 ? noturno_com(mix(PAPEL, nevoa.rgb, cor), lz, 0.55) * pow(f * e, 2.2) : vec3(0.0)) + (c * acesa * 1.02 + fio) * pow((1.0 - f) * mix(e, 1.0, acesa * 0.5), 2.2)
 		+ vec3(0.10, 0.34, 1.0) * borda * 0.6;
 	ROUGHNESS = 1.0;
 	if (neblina.x > 0.001) {

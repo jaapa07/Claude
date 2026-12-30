@@ -53,10 +53,10 @@ void fragment() {
 	float borda, cor = cor_do_mundo(v_wp, borda);
 	if (cor < 0.999) c = mix(a_lapis(c, p * 0.30, (1.0 - v_c.r) * 0.8 + clamp(traco, 0.0, 1.0) * 0.8), c, cor);
 	v_cor = cor;
-	float ne = ar(v_wp), e = escuro();
-	c = noturno(c, v_wp, 1.0);
+	float ne = ar(v_wp), e = escuro(), lz = luz_se_noite(v_wp);
+	c = noturno_com(c, lz, 1.0);
 	ALBEDO = c * pow((1.0 - ne) * e, 2.2);
-	EMISSION = noturno(mix(PAPEL, nevoa.rgb, cor), v_wp, 0.55) * pow(ne * e, 2.2) + vec3(0.10, 0.34, 1.0) * borda * 0.55;
+	EMISSION = (ne > 0.0005 ? noturno_com(mix(PAPEL, nevoa.rgb, cor), lz, 0.55) * pow(ne * e, 2.2) : vec3(0.0)) + vec3(0.10, 0.34, 1.0) * borda * 0.55;
 	ROUGHNESS = 1.0;
 	if (neblina.x > 0.001) {
 		float nd = neblina_d(v_wp), nk = neblina_k(nd);
