@@ -58,3 +58,29 @@ vec3 a_lapis(vec3 c, vec2 uv, float sombra) {
 	float traco = smoothstep(1.0 - t, 1.12 - t, h);
 	return mix(PAPEL * (0.94 + 0.08 * texture(ink_tex, uv * 0.7).b), vec3(0.34, 0.31, 0.36), traco * 0.62);
 }
+
+// ---- a neblina branca do capítulo 3: mundo por pintar (scripts/world/fog_light.gd). Com força 0 nada disto é calculado.
+global uniform vec4 neblina;        // força, x onde começa, x onde termina, quantas aberturas
+global uniform mat4 neblina_a;      // até oito aberturas: cada coluna é xyz + raio
+global uniform mat4 neblina_b;
+global uniform mat4 neblina_c;      // coluna 0 = Sakray; as outras, seis trechos do caminho já andado (de, até)
+
+float _abre(vec4 q, vec3 wp) { vec3 v = (wp - q.xyz) * vec3(1.0, 0.8, 0.8); v.z *= v.z > 0.0 ? 0.45 : 1.0; return length(v) - q.w; }
+float _trecho(vec2 t, vec3 wp) { vec2 q = vec2(max(t.x - wp.x, wp.x - t.y), (-wp.z - 4.2) * 0.8); return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0); }
+// Metros para dentro da neblina: negativo = lugar aberto.
+float neblina_d(vec3 wp) {
+	float d = min((wp.x - neblina.y) * 0.45, (neblina.z - wp.x) * 0.45);
+	if (neblina_c[0].w > 0.05) d = min(d, _abre(neblina_c[0], wp));
+	int n = int(neblina.w + 0.5);
+	for (int i = 0; i < n; i++) d = min(d, _abre(i < 4 ? neblina_a[i] : neblina_b[i - 4], wp));
+	for (int i = 1; i < 4; i++) d = min(d, min(_trecho(neblina_c[i].xy, wp), _trecho(neblina_c[i].zw, wp)));
+	return d + (texture(ink_tex, wp.xy * 0.055 + vec2(wp.z * 0.045 + TIME * 0.006, 0.0)).r - 0.5) * 3.4;
+}
+// Quanto a neblina cobre: 0 = nada, 1 = tudo.
+float neblina_k(float d) { return smoothstep(-0.7, 1.5, d) * neblina.x; }
+// A cor da neblina ali, com o traço de tinta que ainda se vê (0..1): perto ele é firme, longe some no branco.
+vec3 na_neblina(vec3 wp, float d, float traco) {
+	float n = texture(ink_tex, vec2(wp.x * 0.030 - TIME * 0.007, wp.y * 0.075 + wp.z * 0.02)).r * 0.6 + texture(ink_tex, wp.xy * 0.13 + wp.z * 0.03).r * 0.4;
+	vec3 b = mix(vec3(0.56, 0.65, 0.74), vec3(0.80, 0.835, 0.86), smoothstep(0.26, 0.62, n));
+	return mix(b, vec3(0.045, 0.060, 0.155), traco * mix(0.86, 0.07, smoothstep(0.0, 15.0, d)));
+}

@@ -58,6 +58,10 @@ void fragment() {
 	ALBEDO = c * pow((1.0 - ne) * e, 2.2);
 	EMISSION = noturno(mix(PAPEL, nevoa.rgb, cor), v_wp, 0.55) * pow(ne * e, 2.2) + vec3(0.10, 0.34, 1.0) * borda * 0.55;
 	ROUGHNESS = 1.0;
+	if (neblina.x > 0.001) {
+		float nd = neblina_d(v_wp), nk = neblina_k(nd);
+		if (nk > 0.001) { float tr = clamp(max(clamp(traco, 0.0, 1.0) * 0.8, smoothstep(0.075, 0.02, lum(c)) * 0.5) + smoothstep(0.02, 0.07, fwidth(lum(c))) * 0.25, 0.0, 1.0); ALBEDO *= 1.0 - nk; EMISSION = mix(EMISSION, na_neblina(v_wp, nd, tr), nk); }
+	}
 }
 
 void light() {

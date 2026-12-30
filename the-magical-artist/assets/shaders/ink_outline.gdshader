@@ -52,6 +52,7 @@ void fragment() {
 	if (do_mundo) {
 		float b;
 		c = mix(vec3(0.30, 0.27, 0.32), c, cor_do_mundo(v_wp, b));
+		if (neblina.x > 0.001) { float nd = neblina_d(v_wp), nk = neblina_k(nd); if (nk > 0.001) c = mix(c, na_neblina(v_wp, nd, 1.0), nk); }
 	}
 	ALBEDO = c;
 }

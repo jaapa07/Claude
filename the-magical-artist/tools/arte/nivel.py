@@ -7,7 +7,7 @@ from chao_pintado import v_de
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(AQUI, '..', '..'); PECAS = os.path.join(RAIZ, 'assets/environments/pecas')
 suave = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 REC = json.load(open(os.path.join(RAIZ, 'data/recortes.json'))); PROP = {k: v['prop'] for k, v in REC.items()}
-VARIAS = {t: [k for k in PROP if k.rsplit('_', 1)[0] == t] for t in ('rosa', 'ouro', 'pinho', 'bambu', 'bordo', 'flor', 'mato', 'galho')}; VARIAS['mato'] = VARIAS['mato'] or VARIAS['flor']
+VARIAS = {t: [k for k in PROP if k.rsplit('_', 1)[0] == t] for t in ('rosa', 'ouro', 'pinho', 'bambu', 'bordo', 'flor', 'mato', 'galho', 'cedro', 'feto')}; VARIAS['mato'] = VARIAS['mato'] or VARIAS['flor']
 # pegada de cada peça no chão (largura, fundo) para a sombra de contato e para o capim não nascer dentro
 PE = dict(casa_a=(5.2, 5.6), casa_b=(5.8, 5.8), casa_c=(4.9, 4.8), casa_d=(4.0, 4.2), barril=(.9, .8), vaso=(.7, .7), lenha=(2.5, .9), cerca_bambu=(2.6, .3), bandeira=(.5, .5), poco=(2.2, 1.8), torre=(3.4, 3.4), castelo=(15, 13), torre_canto=(6.6, 6.2), muralha=(8, 3), pagode=(5.8, 5.8), poste=(.5, .5), varal=(4, .5), cerca=(2.6, .3), banca=(2.7, 1.5), pote=(.8, .8), caixote=(.9, .9), rolos=(1.3, .7), rocha_a=(3.2, 1.9), rocha_b=(3.2, 1.9), rocha_c=(1.4, .9), coluna_a=(1.4, 1.4), coluna_b=(2.4, 1.6), arco=(4.6, 1.2), parede_ruina=(5.8, 1.4), monumento=(3.2, 3.2), onca_pedra=(2.6, 2.0), lanterna_pedra=(.9, .9), portico=(0, 0), ponte=(0, 0), laje=(4.4, 4.2))
 RAMPA = dict(rosa=0, amarelo=1, capim=2, moita=3, urze=4, branco=5, tinta=6, seco=7, pinho=8, bambu=9)
@@ -85,7 +85,7 @@ class Fase:
         s.n_chao = k
 
     def grava(s):
-        s.folhas.sort(key=lambda f: f[0]); F = [[int(round(v * 100)) for v in f] for f in s.folhas]; d = dict(nome=s.nome, lacunas=s.lacunas, fechaduras=s.fechaduras, lampadas=s.lampadas, limites=[s.x0, s.x1], perfil=[[round(float(a), 3), round(float(b), 3)] for a, b in s.perfil], buracos=[list(b) for b in s.buracos], chao=s.n_chao, pecas=s.pecas, colisores=s.colisores, marcos={k: [round(float(q), 3) for q in v] for k, v in s.marcos.items()}, zonas=s.zonas, cartoes=s.cartoes, raios=s.raios, folhas=F); os.makedirs(os.path.join(RAIZ, 'data/fases'), exist_ok=True); json.dump(d, open(os.path.join(RAIZ, f'data/fases/{s.nome}.json'), 'w'), separators=(',', ':')); print(s.nome, 'peças', len(s.pecas), 'cartões', len(s.cartoes), 'folhas', len(F), 'chão', s.n_chao)
+        s.folhas.sort(key=lambda f: f[0]); F = [[int(round(v * 100)) for v in f] for f in s.folhas]; d = dict(nome=s.nome, lacunas=s.lacunas, fechaduras=s.fechaduras, lampadas=s.lampadas, limites=[s.x0, s.x1], perfil=[[round(float(a), 3), round(float(b), 3)] for a, b in s.perfil], buracos=[list(b) for b in s.buracos], chao=s.n_chao, pecas=s.pecas, colisores=s.colisores, marcos={k: [round(float(q), 3) for q in v] for k, v in s.marcos.items()}, zonas=s.zonas, cartoes=s.cartoes, raios=s.raios, folhas=F, **{k: getattr(s, k) for k in ('neblina', 'faixas') if hasattr(s, k)}); os.makedirs(os.path.join(RAIZ, 'data/fases'), exist_ok=True); json.dump(d, open(os.path.join(RAIZ, f'data/fases/{s.nome}.json'), 'w'), separators=(',', ':')); print(s.nome, 'peças', len(s.pecas), 'cartões', len(s.cartoes), 'folhas', len(F), 'chão', s.n_chao)
 
 
 # ================================================================ Mundo 1: vila, floresta, serra, muralha e castelo

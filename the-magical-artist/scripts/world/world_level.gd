@@ -53,6 +53,7 @@ func monta(nome: String) -> void:
 	for l: Dictionary in dados.get("lacunas", []): var g := PaintGap.new(l); lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("lampadas", []): var q := NightLamp.new(l); lampadas[q.id] = q; add_child(q)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
+	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))
 
 func altura(x: float) -> float:
 	for i in range(1, _perfil.size()):
@@ -84,7 +85,26 @@ func poe_lua(olho: Vector3, p: Vector3, r: float) -> void:
 var _lua := Vector4(0.62, 0.17, 0.060, 0.0)
 ## 0 = no escuro, 1 = dentro da luz de uma lanterna.
 func luz_em(p: Vector3) -> float: return NightLight.em(p)
-func _exit_tree() -> void: NightLight.limpa(); RenderingServer.global_shader_parameter_set("noite", 0.0)
+func _exit_tree() -> void:
+	NightLight.limpa(); RenderingServer.global_shader_parameter_set("noite", 0.0)
+	if dados.has("neblina"): FogLight.limpa()
+
+## A neblina branca do capítulo 3, "mundo por pintar" (só em fases com "neblina" no arquivo): 1 = fechada, 0 = nenhuma. Quem abre pedaços dela é FogLight.
+var bruma_k := 0.0
+var vista := 4.0                                                          # até onde ele enxerga dentro dela, em metros
+var _tw_neblina: Tween
+func neblina(k: float, seg := 0.0) -> void:
+	if not dados.has("neblina"): return
+	if _tw_neblina: _tw_neblina.kill()
+	if seg <= 0.0: _poe_neblina(k); return
+	_tw_neblina = create_tween(); _tw_neblina.tween_method(_poe_neblina, bruma_k, k, seg).set_trans(Tween.TRANS_SINE)
+## Um lugar que ele abriu para sempre (uma pegada pintada, um fio amarrado): a neblina recua em `seg` segundos.
+func abre_neblina(p: Vector3, raio := 3.4, seg := 0.9) -> void:
+	if not dados.has("neblina"): return
+	var n := Node3D.new(); add_child(n); n.position = p; n.tree_exiting.connect(func() -> void: FogLight.tira(n))
+	if seg <= 0.0: FogLight.abre(n, p, raio); return
+	create_tween().tween_method(func(u: float) -> void: FogLight.abre(n, p, raio * u), 0.05, 1.0, seg).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+func _poe_neblina(k: float) -> void: bruma_k = k; FogLight.lugar.x = k; FogLight._manda()
 
 func buraco_em(x: float) -> Array:
 	for b in _buracos:
@@ -365,6 +385,7 @@ static func _pintura(nome: String) -> Texture2D:
 
 ## Chamado a cada quadro pela câmera: troca o fundo, a cor do ar e acompanha o olhar.
 func acompanha(cam: Camera3D, foco: Vector3, dt: float) -> void:
+	if bruma_k > 0.0: FogLight.segue(Game.jogador.global_position if Game.jogador else foco, vista)
 	if _fundo == null: return
 	var z := zona_em(foco.x)
 	if z != zona:

@@ -15,4 +15,5 @@ void fragment() {
 	ALBEDO = mix(PAPEL, mix(nevoa.rgb, vec3(1.0, 0.92, 0.88), 0.35 * smoothstep(0.55, 0.8, n)), cor) * pow(escuro(), 2.2);
 	ALBEDO = noturno(ALBEDO, vec3(1e4), 0.6);
 	ALPHA = a * forca * smoothstep(0.0, 0.16, v_u.y) * smoothstep(1.0, 0.78, v_u.y);
+	if (neblina.x > 0.001) { float nk = neblina_k(min((v_wp.x - neblina.y) * 0.45, (neblina.z - v_wp.x) * 0.45)); ALBEDO = mix(ALBEDO, vec3(0.74, 0.80, 0.86), nk); }
 }

@@ -16,5 +16,5 @@ void vertex() {
 void fragment() {
 	float d = length(v_u), a = pow(max(1.0 - d, 0.0), 2.2), bd;
 	float t = 0.86 + 0.14 * sin(TIME * 2.1 + v_c.x * 3.0) * sin(TIME * 3.7 + v_c.z);
-	ALBEDO = forca * cor * a * t * 0.62 * max(cor_do_mundo(v_c, bd), sempre) * (1.0 - ar(v_c)) * mix(1.0, 1.7, noite);
+	ALBEDO = forca * cor * a * t * 0.62 * max(cor_do_mundo(v_c, bd), sempre) * (1.0 - ar(v_c)) * mix(1.0, 1.7, noite) * (neblina.x > 0.001 ? 1.0 - 0.75 * neblina_k(neblina_d(v_c)) : 1.0);
 }

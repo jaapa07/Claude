@@ -22,5 +22,6 @@ void fragment() {
 	a *= v_k.y * (0.75 + 0.25 * sin(TIME * 0.5 + v_k.x * 40.0)) * rendilhado * escuro() * (1.0 - noite);
 	float bd, cor = cor_do_mundo(v_wp, bd);
 	a *= cor * smoothstep(3.0, 6.0, distance(v_wp, CAMERA_POSITION_WORLD));
+	if (neblina.x > 0.001) a *= 1.0 - neblina_k(neblina_d(v_wp));
 	ALBEDO = sol_cor * vec3(1.0, 0.86, 0.62) * a;
 }

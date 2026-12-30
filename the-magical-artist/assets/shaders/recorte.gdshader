@@ -38,4 +38,8 @@ void fragment() {
 	c = pow(pow(max(c, vec3(0.0)), vec3(1.0 / 2.2)) * (1.0 - ne) * es + pow(mix(PAPEL, nevoa.rgb, cor), vec3(1.0 / 2.2)) * ne * es, vec3(2.2));
 	c = noturno(c * mix(1.0, smoothstep(0.45, 0.98, t.a), noite), v_wp, 0.80);
 	ALBEDO = c + vec3(0.10, 0.34, 1.0) * bd * 0.5;
+	if (neblina.x > 0.001) {
+		float nd = neblina_d(v_wp), nk = neblina_k(nd);
+		if (nk > 0.001) { float be = smoothstep(0.98, 0.72, textureLod(pintura, u, 2.5).a); ALBEDO = mix(ALBEDO, na_neblina(v_wp, nd, max(be, smoothstep(0.10, 0.015, lum(t.rgb)) * 0.55)), nk); }
+	}
 }

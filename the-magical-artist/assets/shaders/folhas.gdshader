@@ -42,4 +42,5 @@ void fragment() {
 	c = pow(pow(max(c, vec3(0.0)), vec3(1.0 / 2.2)) * (1.0 - ne) * es + pow(mix(PAPEL, nevoa.rgb, cor), vec3(1.0 / 2.2)) * ne * es, vec3(2.2));
 	c = noturno(c, v_wp, 0.80);
 	ALBEDO = c + vec3(0.10, 0.34, 1.0) * borda * 0.5;
+	if (neblina.x > 0.001) { float nd = neblina_d(v_wp), nk = neblina_k(nd); if (nk > 0.001) ALBEDO = mix(ALBEDO, na_neblina(v_wp, nd, smoothstep(0.30, 0.10, t.r) * 0.7), nk); }
 }

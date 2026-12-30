@@ -4,7 +4,7 @@ extends Node3D
 ## Vem da lista "lacunas" da fase (tools/arte/nivel.py). Antes da pintura é um esboço a lápis no ar.
 
 signal pronta(id: String)
-const PECAS := {"ponte": "ponte", "degrau": "pedra_tinta", "lanterna": "lanterna_pedra"}
+const PECAS := {"tronco": "tronco_ponte", "ponte": "ponte", "degrau": "pedra_tinta", "lanterna": "lanterna_pedra"}
 const ESCALA := [1.0, 1.125, 1.25, 1.5, 1.667, 2.0, 2.25]
 var id := ""
 var que := "ponte"
@@ -24,6 +24,7 @@ func _init(dados: Dictionary) -> void:
 	d = dados; id = d.get("id", ""); que = d.get("que", "ponte"); esc = float(d.get("esc", 1.0)); name = "lacuna_" + id
 
 func _ready() -> void:
+	if que == "tronco": _tronco_de_pe(); return
 	position = Vector3(d.x, _chao(d.x) + float(d.get("y", 0.0)), d.get("z", 0.0)); rotation_degrees.y = d.get("yaw", 0.0)
 	_mi = MeshInstance3D.new(); _mi.mesh = WorldKit.malha(PECAS[que]); _mi.scale = Vector3.ONE * esc; _mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_mi)
 	var base := WorldKit.pintado(PECAS[que]); if base == null: base = WorldKit.material()
@@ -41,18 +42,21 @@ static func _caixa(c: StaticBody3D, p: Vector3, t: Vector3, giro := 0.0) -> void
 ## Dá para pintar daqui?
 func perto(p: Vector3) -> bool:
 	if feita: return false
+	if que == "tronco": return absf(p.y - global_position.y - 0.3) < 1.6 and p.x > d.de - 3.6 and p.x < d.de + 0.6
 	if que == "ponte": return absf(p.y - global_position.y) < 1.6 and p.x > d.de - 1.7 and p.x < d.ate + 1.7
 	return absf(p.x - global_position.x) < 3.0 and absf(p.y - global_position.y) < 3.4
 
 ## Já estava pintada (jogo salvo).
 func ja() -> void:
 	if feita: return
+	if que == "tronco": _tomba(1.0); _tronco_firme(); return
 	_frente = Vector2(1.5, 1.5); _alvo = _frente; _firma()
 
 # ---------------------------------------------------------------- a pintura
 ## Ele vai até a beira, a câmera se abre, o jogador conduz as pinceladas e a peça passa a existir. Devolve a firmeza da mão, de 0 a 1.
 func pinta(rito: PaintRitual) -> float:
 	if feita: return 1.0
+	if que == "tronco": return await _pinta_tronco(rito)
 	var j := Game.jogador; var c := j.corpo; var s := -1.0 if j.global_position.x < global_position.x else 1.0; var o := global_position; var lugar: Vector3; var tracos: Array = []; var plano := Node3D.new(); add_child(plano); _poe("sentido", -s)
 	match que:
 		"ponte":
@@ -83,7 +87,7 @@ func pinta(rito: PaintRitual) -> float:
 	c.gesto("comandar", 0.2); await _espera(0.75); c.solta_gesto(); Game.cam.volta(1.2); pronta.emit(id); return nota
 
 func _process(dt: float) -> void:
-	if feita: return
+	if feita or que == "tronco": return
 	for i in 2:
 		if _solta[i] > 0.5: _frente[i] = minf(_frente[i] + dt * 2.3, 1.5)
 		else: _frente[i] = maxf(_frente[i], _alvo[i])
@@ -125,3 +129,39 @@ func _firma() -> void:
 				create_tween().tween_method(func(v: float) -> void: mh.set_shader_parameter("sempre", v), 0.0, 1.35, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _piso(x: float) -> float: var t := clampf(x / (2.8 * esc), -1.0, 1.0); return (0.55 * (1.0 - t * t) + 0.05) * esc * smoothstep(2.8 * esc + 0.55, 2.8 * esc, absf(x))
+
+# ---------------------------------------------------------------- o cedro morto do riacho (capítulo 3): um traço por cima da água, e ele tomba e vira ponte
+const COMPRIDO := 9.4
+var _queda := 0.0                               # 0 = de pé, 1 = deitado
+func _tronco_de_pe() -> void:
+	position = Vector3(d.x, _chao(d.x), d.get("z", 0.0) - 0.8); _mi = WorldKit.peca("tronco_ponte"); add_child(_mi); _mi.scale = Vector3(1, 1, 1.45) * esc; _tomba(0.0)
+	_muro = StaticBody3D.new(); _muro.collision_layer = 1; add_child(_muro); _caixa(_muro, Vector3((d.de + d.ate) / 2.0 - d.x, 3.5, 0.8), Vector3(d.ate - d.de + 0.3, 9.0, 16.0)); _caixa(_muro, Vector3(0, 2, 0), Vector3(1.3, 4.0, 1.5))
+
+func _tomba(u: float) -> void:
+	_queda = u; var a := (1.0 - u) * PI * 0.5; _mi.rotation = Vector3(0, 0, a + 0.025 * sin(a * 2.0)); _mi.position = Vector3(0, lerpf(0.55, -0.24, u) * esc, 0)
+
+func _pinta_tronco(rito: PaintRitual) -> float:
+	var j := Game.jogador; var o := global_position; var plano := Node3D.new(); add_child(plano); plano.position = Vector3(0, 0, 1.6); Game.cam.cena(o + Vector3(3.6, 3.0, 13.4), o + Vector3(3.6, 1.9, 0), 1.2, 38.0)
+	var l := PackedVector2Array(); for i in 49: var t := i / 48.0; l.append(Vector2(lerpf(0.9, 8.9, t), 0.75 + 1.5 * sin(PI * t) * (1.0 - 0.35 * t)) * esc)
+	var lugar := Vector3(d.de - 1.9, 0, 0.9); lugar.y = _chao(lugar.x); await j.vai_para(lugar, 3.0); j.vira(o + Vector3(6, 0.6, 1.2)); var estalo := [0.0]
+	var nota := await rito.conduz("", plano, [l], func(u: float) -> void:
+		if u - estalo[0] > 0.18: estalo[0] = u; Sound.toca("quebra_madeira", -12.0, 0.7 + 0.3 * u); Game.cam.treme(0.08); Game.combate.fx.respingo(o + Vector3(0.2, 0.4, 0.8), Vector3.UP, 1.8, 5, [Color("5a3a4a"), Color("8a6a54"), Color("3a2a48")], 0.07, 0.7)
+		_tomba(maxf(_queda, 0.16 * u * u)), 1.1)
+	rito.larga_pincel(); var tw := create_tween(); tw.tween_method(_tomba, _queda, 1.0, 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); await tw.finished
+	Sound.toca("quebra_madeira", 0.0, 0.6); Game.cam.treme(0.8); var fx := Game.combate.fx; var ponta := o + Vector3(8.6 * esc, 0.2, 1.0)
+	for p: Vector3 in [ponta, o + Vector3(1.2, 0.2, 1.0)]: fx.onda(p, 2.2, Color("dfe8f2"), 0.7, 0.14); fx.respingo(p, Vector3(0.2, 1, 0.4), 5.0, 18, [Color("5f9a55"), Color("8a6a54"), Color("dfe8f2")], 0.12, 0.9)
+	fx.respingo(o + Vector3(4.6, -0.7, 1.4), Vector3.UP, 6.0, 24, InkFx.AZUL, 0.14, 0.9, 0.5); tw = create_tween(); tw.tween_property(_mi, "rotation:z", 0.035, 0.12); tw.tween_property(_mi, "rotation:z", 0.0, 0.16)
+	_tronco_firme(); rito.guarda(); plano.queue_free()
+	if d.has("cor") and Game.missoes: Game.missoes.pinta_mundo(d.cor, d.get("seg", 2.6), d.get("aura", 0.0))
+	await _espera(0.9); Game.cam.volta(1.2); pronta.emit(id); return nota
+
+func _tronco_firme() -> void:
+	feita = true; if _muro: _muro.queue_free(); _muro = null
+	var c := StaticBody3D.new(); c.collision_layer = 1; add_child(c); var L := COMPRIDO * esc; var y := 0.40 * esc
+	for q: Array in [[-1.5, 0.0, 0.0, y], [0.0, L - 0.4, y, y - 0.10], [L - 0.4, L + 1.0, y - 0.10, 0.0]]:                    # sobe, atravessa e desce sem degrau
+		var s := ConvexPolygonShape3D.new(); var pts := PackedVector3Array(); for z: float in [-1.15, 1.35]: pts.append_array([Vector3(q[0], q[2], z), Vector3(q[1], q[3], z), Vector3(q[0], q[2] - 0.5, z), Vector3(q[1], q[3] - 0.5, z)])
+		s.points = pts; var cs := CollisionShape3D.new(); cs.shape = s; c.add_child(cs)
+	var a: float = d.de - d.x; var b: float = d.ate - d.x
+	for z: float in [-1.0, 1.0]:                                                                   # ninguém escorrega para os lados, e as pontas conduzem quem vem torto
+		var zz := 0.1 + z * 1.25; _caixa(c, Vector3((a + b) / 2.0, 1.2, zz), Vector3(b - a + 0.2, 3.0, 0.12))
+		_caixa(c, Vector3(a - 0.66, 1.2, zz + 0.62 * z), Vector3(1.9, 3.0, 0.12), deg_to_rad(45.0) * -z); _caixa(c, Vector3(b + 0.66, 1.2, zz + 0.62 * z), Vector3(1.9, 3.0, 0.12), deg_to_rad(45.0) * z)

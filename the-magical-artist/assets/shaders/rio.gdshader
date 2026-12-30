@@ -26,4 +26,5 @@ void fragment() {
 	float bd, cor = cor_do_mundo(v_wp, bd);
 	c = mix(mix(PAPEL * 0.92, vec3(0.40, 0.38, 0.46), veio * 0.7 + margem * 0.3), c, cor);
 	ALBEDO = mix(mix(c, c * vec3(0.55, 0.62, 0.85), noite), noturno(nevoa.rgb, v_wp, 0.5), ar(v_wp) * 0.55);
+	if (neblina.x > 0.001) { float nd = neblina_d(v_wp), nk = neblina_k(nd); if (nk > 0.001) ALBEDO = mix(ALBEDO, na_neblina(v_wp, nd, veio * 0.6 + fio), nk); }
 }

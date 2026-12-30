@@ -85,6 +85,10 @@ void fragment() {
 	EMISSION = noturno(mix(PAPEL, nevoa.rgb, cor), v_wp, 0.55) * pow(f * e, 2.2) + (c * acesa * 1.02 + fio) * pow((1.0 - f) * mix(e, 1.0, acesa * 0.5), 2.2)
 		+ vec3(0.10, 0.34, 1.0) * borda * 0.6;
 	ROUGHNESS = 1.0;
+	if (neblina.x > 0.001) {
+		float nd = neblina_d(v_wp), nk = neblina_k(nd);
+		if (nk > 0.001) { float tr = max(smoothstep(0.62, 0.90, fr) * 0.55, smoothstep(0.055, 0.012, lum(c)) * 0.42); tr = max(tr, smoothstep(0.40, 0.16, v_ao) * 0.80); ALBEDO *= 1.0 - nk; EMISSION = mix(EMISSION, na_neblina(v_wp, nd, tr), nk); }
+	}
 #ifdef LACUNA
 	float g = texture(ink_tex, v_wp.xy * 0.55 + v_wp.z * 0.2).a, d = v_d + (g - 0.5) * 0.05;
 	float fresca = 1.0 - smoothstep(0.02, 0.30, d), tem = step(0.0, d);
