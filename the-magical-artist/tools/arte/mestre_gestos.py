@@ -52,7 +52,7 @@ def _ciclo(E, dur, v, apoio, passada, forma):
     def pes():
         for L, d, l in (('R', 0., -1), ('L', .5, 1)): g = (f + d) % 1; m.pe(L, l * forma['larg'], np.where(g <= apoio, z0 + inc * g, esp(np.maximum(g, apoio))), giro=l * forma['ponta'], calc=C(g), alt=np.maximum(H(g), 0))
     return m, f, pes
-VEL = dict(anda_riso=1.05, anda_furia=.66, anda_choro=.40)                     # metros por segundo, com ele em tamanho de gente
+VEL = dict(anda_riso=1.05, anda_furia=.66, anda_choro=.40, anda_gente=1.3 / 1.06)                     # metros por segundo, com ele em tamanho de gente
 def anda_riso(E):
     """Passo de quem dança: calcanhar alto, ombros que respondem ao quadril."""
     m, f, pes = _ciclo(E, 30 / FPS, 1.05, .56, .30, F_(1.9, 1.0, .085, 20)); c = lambda k, d: np.cos(2 * np.pi * k * (f - d)); m.quadril(x=.024 * c(1, .28), y=-.060 + .024 * c(2, .32), incl=2, giro=-9 * c(1, 0), tomba=-5 * c(1, .16)); m.tronco(incl=3 + 2 * c(2, .05), giro=16 * c(1, .02), tomba=6 * c(1, .16), atraso=2); m.olha(incl=5 + 2 * c(2, .1), tomba=-8 * c(1, .2))
@@ -173,7 +173,19 @@ def gente(E):
     for L, l in (('R', -1), ('L', 1)): m.alvo(L, np.array(D(l, .11, 1.17, .34)) + np.stack([0 * r, .008 * r + p((0, 0), (2.2, 0), (3.6, -.05), (5.2, -.05), (6.5, 0)), 0 * r], 1), D(l, -.2, -.1, 1), D(l, -.1, .95, -.1))
     m.maos([(0, CONCHA), (1.8, (24, 26, 30, 30, 16, 10, 12)), (3.6, SOLTA), (5.4, SOLTA)], [(0, CONCHA), (1.4, (20, 24, 28, 28, 14, 10, 10)), (3.6, SOLTA), (5.4, SOLTA)]); return m.fim()
 
-FAZ = dict(parado_riso=parado_riso, parado_furia=parado_furia, parado_choro=parado_choro, anda_riso=anda_riso, anda_furia=anda_furia, anda_choro=anda_choro, nasce=nasce, troca_furia=lambda E: troca(E, 'riso', 'furia'), troca_choro=lambda E: troca(E, 'furia', 'choro'), dano=dano, tonto=tonto, salta=salta, joga=joga, engana=engana, gargalha=gargalha, golpe=golpe, cima=cima, urra=urra, chama=chama, chovendo=chovendo, baixa=baixa, varre=varre, cai=cai, gente=gente)
+RETO = [((.235, .93, .10), (.05, -1, .22), (-.85, 0, -.45)), ((.245, .92, .08), (.05, -1, .22), (-.85, 0, -.45))]                     # os braços de quem não carrega mais nada
+def parado_gente(E):
+    """De pé, leve. Não é soldado: os ombros ainda são de quem andou muito, mas a cabeça está no lugar e olha em volta, sem pressa."""
+    m = G(E, 6., True); r = m.onda(1, 0, 2); a = m.onda(1); g = m.k((0, 0), (1.2, 0), (2.0, 13), (3.1, 12), (4.0, -8), (5.0, -7), (6., 0)); m.pose(x=.018 * a, y=-.028 + .006 * r, incl=0, tomba=-1.6 * a, R=(.110, .00, 16), L=(.125, .08, 14)); m.tronco(incl=4 - 1.8 * r, tomba=2.2 * a, giro=.2 * g, atraso=3); m.olha(incl=3 - r, giro=g, tomba=2 + .18 * g)
+    for L, (p, d, n) in (('R', RETO[0]), ('L', RETO[1])): l = 1 if L == 'L' else -1; m.alvo(L, np.array(D(l, *p)) + np.stack([.006 * a, .008 * r, .010 * m.onda(1, .15)], 1), D(l, *d), D(l, *n))
+    m.maos([SOLTA], [SOLTA]); return m.fim()
+def anda_gente(E):
+    """O passo de quem sabe para onde vai: tronco ereto, braços soltos."""
+    m, f, pes = _ciclo(E, 32 / FPS, VEL['anda_gente'], .58, .36, F_(1.2, .85, .080, 10)); c = lambda k, d: np.cos(2 * np.pi * k * (f - d)); m.quadril(x=.016 * c(1, .30), y=-.062 + .018 * c(2, .32), incl=3, giro=-7 * c(1, 0), tomba=-3 * c(1, .16)); m.tronco(incl=5 + 1.2 * c(2, .05), giro=9 * c(1, .03), tomba=2.5 * c(1, .16), atraso=2); m.olha(incl=3 + 1.2 * c(2, .1), tomba=1.5 * c(1, .2))
+    for L, (p, d, n), a in (('R', RETO[0], -1), ('L', RETO[1], 1)): l = 1 if L == 'L' else -1; b = a * c(1, .04); m.alvo(L, np.array(D(l, *p)) + np.stack([0 * f, .030 * b**2 + .02 * np.maximum(b, 0), .185 * b], 1), D(l, *d) + np.stack([0 * f, 0 * f, .55 * b], 1), D(l, *n))
+    m.maos([SOLTA], [SOLTA]); pes(); return m.fim()
+
+FAZ = dict(parado_riso=parado_riso, parado_furia=parado_furia, parado_choro=parado_choro, anda_riso=anda_riso, anda_furia=anda_furia, anda_choro=anda_choro, nasce=nasce, troca_furia=lambda E: troca(E, 'riso', 'furia'), troca_choro=lambda E: troca(E, 'furia', 'choro'), dano=dano, tonto=tonto, salta=salta, joga=joga, engana=engana, gargalha=gargalha, golpe=golpe, cima=cima, urra=urra, chama=chama, chovendo=chovendo, baixa=baixa, varre=varre, cai=cai, gente=gente, parado_gente=parado_gente, anda_gente=anda_gente)
 def todos(so=None):
     import mestre as a
     E = esqueleto(a.OSSOS, a.a.MAO); o = {}

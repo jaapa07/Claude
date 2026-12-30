@@ -14,6 +14,7 @@ casa_a=5500 casa_b=9000 casa_c=5500 casa_d=5000 castelo=9000 pagode=8000 torre_c
 cedro_a=5000 cedro_b=4000 toca=10000 cedro_oco=7000 onca_pedra=3500 poco=3500
 --sombra characters/sakray/sakray=2600 characters/moradores/{menina,menino,guardiao,mapeiro}=1800 characters/festa/{festeira,festeiro}=1100
 creatures/onca=1800 creatures/lobo=1600 creatures/golem=1400 creatures/caligrafo=1500 creatures/marionete=1000 creatures/contrarregra=1200 creatures/uivo=1400 creatures/mancha_viva=700 creatures/olho=800
+--sombra --so=corpo,sombra,gente characters/mestre/mestre=1800      (--so: só estas superfícies; as que aparecem e somem ficam de fora)
 
 python leve.py --lod --de=pasta_do_lod_tira characters/sakray/sakray [...]      (precisa de: pip install meshoptimizer)
 
@@ -105,11 +106,12 @@ def leve(nome, alvo, de=PASTA):
     open(os.path.join(PASTA, nome + '.glb'), 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(nome, len(tri), '->', len(I), 'pontos', len(pos), '->', len(M['POSITION']))
 
 
-def sombra(arq, alvo):
+def sombra(arq, alvo, so=None):
     """Corpo só de sombra: posição, normal e os ossos do ponto antigo mais perto."""
     from scipy.spatial import cKDTree
     raiz = os.path.join(PASTA, '../../'); j, B, P = le(os.path.join(raiz, arq + '.glb')); b = 0; pos, tri, jo, pe = [], [], [], []
     if not j.get('skins'): cena([arq], alvo, os.path.join(raiz, arq + '_sombra.glb'), raiz); return
+    if so: P = [q for q in P if j['materials'][q[2]['material']]['name'] in so]
     for A, t, _ in P: pos.append(A['POSITION']); tri.append(t + b); jo.append(A['JOINTS_0']); pe.append(A['WEIGHTS_0']); b += len(A['POSITION'])
     pos, tri, jo, pe = np.concatenate(pos), np.concatenate(tri), np.concatenate(jo), np.concatenate(pe); v, f = simplifica(pos, tri, alvo)
     n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
@@ -176,8 +178,8 @@ def lod(arq, de, partes=(0.55, 0.34, 0.2)):
 
 
 if __name__ == '__main__':
-    de = next((x[5:] for x in sys.argv if x.startswith('--de=')), PASTA)
+    de = next((x[5:] for x in sys.argv if x.startswith('--de=')), PASTA); so = next((x[5:].split(',') for x in sys.argv if x.startswith('--so=')), None)
     for x in sys.argv[1:]:
         if x.startswith('--'): continue
         if '--lod' in sys.argv: lod(x, de)
-        else: sombra(x.split('=')[0], int(x.split('=')[1])) if '--sombra' in sys.argv else leve(x.split('=')[0], int(x.split('=')[1]), de)
+        else: sombra(x.split('=')[0], int(x.split('=')[1]), so) if '--sombra' in sys.argv else leve(x.split('=')[0], int(x.split('=')[1]), de)

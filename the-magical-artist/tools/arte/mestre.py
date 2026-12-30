@@ -1,5 +1,5 @@
 """O Mestre das Máscaras: o Mascareiro crescido para a luta (capítulo 9). Mesmo corpo, mesmo desenho, com menos triângulos, mais o que nasce nele:
-o leque de fitas com máscaras (sempre), as mãos de cerda (fúria), os fios de tinta do chapéu e das mangas (choro) e, no fim, o rosto de uma pessoa.
+o leque de fitas com máscaras (sempre), as mãos de cerda (fúria), os fios de tinta do chapéu e das mangas (choro) e, no fim, a cabeça de uma pessoa, com a máscara que é só dela (mestre_rosto.py).
 Cada parte é uma superfície do mesmo arquivo; o jogo mostra a que precisa. Na cor, o alfa guarda as linhas das dobras (corpo) e o caminho da rachadura (máscaras).
 uso: DESENHO=<pasta com fin_b.npy e m_2_<cara>.npy> python3 mestre.py [--sem-anim]"""
 import os, sys
@@ -157,9 +157,9 @@ def faz(anim=True):
     for p in leve: n = len(p['Q']); o = ao[i:i + n] * .75 + .25; i += n; poe(S['chapeu' if p['dono'] in ('chapeu', 'aba') else 'sombra' if p['dono'] == 'cabeca' else 'corpo'], p, np.minimum(np.asarray(p['ao']), o) if not p['dono'].startswith(('m_', 'dedo', 'palma', 'polegar')) else 1.)
     vu = Malha(OSSOS); [poe(vu, afina(p, VULTO)) for p in cheio if chave(p['dono']) in VULTO and p['dono'] not in ('avental_v',)]
     le, ce, fi, ge = leque(pos), cerdas(pos), fios(pos), __import__('mestre_rosto').malha(OSSOS, M)
-    for m, v in ((le, .85), (ce, 0.), (fi, 0.), (ge, 0.)):
+    for m, v in ((le, .85), (ce, 0.), (fi, 0.), *((m, 0.) for m in ge.values())):
         for i, c in enumerate(m.c): c[:, 3] = .12 if m is le and i in so_mascara else v
-    sup = [('corpo', S['corpo']), ('sombra', S['sombra']), ('chapeu', S['chapeu']), ('leque', le), ('furia', ce), ('choro', fi), ('gente', ge), ('vulto', vu)]; print({n: sum(len(f) for f in m.f) for n, m in sup})
+    sup = [('corpo', S['corpo']), ('sombra', S['sombra']), ('chapeu', S['chapeu']), ('leque', le), ('furia', ce), ('choro', fi), ('gente', ge['gente']), ('vulto', vu)] + [(n, ge[n]) for n in ('face', 'queixo', 'torvald', 'meia')]; print({n: sum(len(f) for f in m.f) for n, m in sup})
     import mestre_rosto; mestre_rosto.textura(os.path.join(SAI, 'gente_cor.png'))
     ms = [(c, mascara_partida(c, pos)) for c in CARAS]; grava_glb(os.path.join(SAI, 'mascaras.glb'), ms, nome='mascaras'); an = None
     if anim: import mestre_gestos as g; an = g.todos()

@@ -4,13 +4,14 @@ extends Node3D
 ## Riso é roxo e abre o leque de máscaras; fúria é a mesma tinta vermelha do berserker e faz das mãos dois pincéis; choro é azul-noite e escorre.
 
 const PASTA := "res://assets/characters/mestre/"
-const PECAS := ["corpo", "sombra", "chapeu", "leque", "furia", "choro", "gente", "vulto"]
+const PECAS := ["corpo", "sombra", "chapeu", "leque", "furia", "choro", "gente", "vulto", "face", "queixo", "torvald", "meia"]
+const CABECA := ["gente", "face", "queixo", "torvald", "meia"]      # cabelo e orelhas; o rosto; o que a meia máscara deixa ver; as duas máscaras que são só dele
 const HUMOR := ["riso", "furia", "choro"]
 const CORES := {"riso": ["0b061c", "3b2479", "a06bff", "8a55f0"], "furia": ["12060a", "5a0d14", "dc1f12", "b0180c"], "choro": ["040818", "122a5c", "5aa6ff", "4a94f0"]}      # fundo, plano, borda, veio
 const TAM := 1.5                               # tamanho de chefe
 const GENTE := 1.06                            # e quando volta a ser só ele
 const LEQUE := [-98.0, -60.0, -21.0, 21.0, 60.0, 98.0]
-const CICLOS := ["parado_riso", "parado_furia", "parado_choro", "anda_riso", "anda_furia", "anda_choro", "chovendo", "gente"]
+const CICLOS := ["parado_riso", "parado_furia", "parado_choro", "anda_riso", "anda_furia", "anda_choro", "chovendo", "gente", "parado_gente", "anda_gente"]
 const JEITO := {"riso": {"abre": 1.0, "deita": 8.0, "curva": 4.0, "bate": 5.0, "ritmo": 2.6}, "furia": {"abre": 0.62, "deita": -14.0, "curva": 13.0, "bate": 2.2, "ritmo": 4.6}, "choro": {"abre": 1.12, "deita": -16.0, "curva": 15.0, "bate": 3.0, "ritmo": 1.1}}
 
 var humor := "riso"
@@ -22,6 +23,7 @@ var peca := {}                                 # nome -> MeshInstance3D
 var mats: Array[ShaderMaterial] = []
 var mat: ShaderMaterial
 var mat_gente: ShaderMaterial                  # o rosto de verdade
+var propria := "torvald"                      # sem as máscaras da luta: "torvald" (inteira), "torvald_meia" ou "sem" (o rosto)
 var alivio := 0.0                              # 0 = cansado, 1 = aliviado; a cena pode mandar nele (alivia)
 var olhar := Vector2.ZERO
 var _pisca := 2.0
@@ -51,8 +53,8 @@ func _init(humor_ := "riso", eco_ := false) -> void:
 		for i in PECAS.size(): var a := ArrayMesh.new(); a.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mi.mesh.surface_get_arrays(i)); _malhas.append(a)
 	for i in PECAS.size():
 		var n := MeshInstance3D.new(); n.name = PECAS[i]; n.mesh = _malhas[i]; n.skin = mi.skin; n.extra_cull_margin = 3.0; n.material_override = mat; skel.add_child(n); n.skeleton = NodePath(".."); peca[PECAS[i]] = n
-	mat_gente = ShaderMaterial.new(); mat_gente.shader = load(PASTA + "gente.gdshader"); mat_gente.set_shader_parameter("tex", load(PASTA + "gente_cor.png")); var og := ShaderMaterial.new(); og.shader = load(PASTA + "contorno.gdshader"); og.set_shader_parameter("largura", 1.9); og.set_shader_parameter("gente", 1.0); mat_gente.next_pass = og; peca.gente.material_override = mat_gente
-	mi.queue_free(); mi.visible = false; mats = [mat]
+	mat_gente = ShaderMaterial.new(); mat_gente.shader = load(PASTA + "gente.gdshader"); mat_gente.set_shader_parameter("tex", load(PASTA + "gente_cor.png")); var og := ShaderMaterial.new(); og.shader = load(PASTA + "contorno.gdshader"); og.set_shader_parameter("largura", 1.9); og.set_shader_parameter("gente", 1.0); mat_gente.next_pass = og; for q: String in CABECA: peca[q].material_override = mat_gente
+	mi.visible = false; mats = [mat]
 	ap = modelo.find_children("*", "AnimationPlayer", true, false).pop_front()
 	if ap:
 		ap.playback_default_blend_time = 0.2
@@ -60,6 +62,8 @@ func _init(humor_ := "riso", eco_ := false) -> void:
 	face = BoneAttachment3D.new(); face.bone_name = "rosto"; skel.add_child(face); var l := mascaras()
 	for i in 3:
 		var n := MeshInstance3D.new(); n.mesh = l[i]; n.extra_cull_margin = 4.0; var m := ShaderMaterial.new(); m.shader = load(PASTA + "rosto.gdshader"); m.set_shader_parameter("tex", tex); m.set_shader_parameter("borda", Color(CORES[HUMOR[i]][2])); n.material_override = m; face.add_child(n); n.scale = Vector3.ONE * 1.30; mascara[HUMOR[i]] = n
+	ShadowKit.bicho(modelo, PASTA + "mestre", mat); mi.queue_free(); for q: String in ["chapeu", "leque", "furia"]: peca[q].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON      # o corpo simples não tem o que aparece e some
+	if ap: ap.mixer_applied.connect(_ergue)
 	for k in skel.get_bone_count(): _os[skel.get_bone_name(k)] = k; _de_rest[skel.get_bone_name(k)] = skel.get_bone_rest(k)
 	_j = (JEITO[humor_] as Dictionary).duplicate(); veste(humor_)
 
@@ -79,7 +83,9 @@ static func cores(h: String) -> PackedColorArray: return PackedColorArray(CORES[
 ## Já naquele humor, sem passagem.
 func veste(h: String) -> void:
 	humor = h; param("velho", cores(h)); param("novo", cores(h)); param("troca", 1.0); _j = (JEITO[h] as Dictionary).duplicate(); cerda = 1.0 if h == "furia" else 0.0; veu = 1.0 if h == "choro" else 0.0; poe_mascara(h); _mostra()
-func poe_mascara(h: String) -> void:            # "" = só a sombra
+## "" = tira a da luta. "torvald", "torvald_meia" e "sem" escolhem o que ele usa quando é só ele (depois de gente()).
+func poe_mascara(h: String) -> void:
+	if h in ["torvald", "torvald_meia", "sem"]: propria = h; h = ""; _mostra()
 	for k: String in mascara: if not _cai.has(k): mascara[k].visible = k == h
 ## A tinta do humor novo desce do rosto até os pés em `seg` segundos.
 func vira(h: String, seg := 0.7) -> void:
@@ -93,9 +99,9 @@ func parte(h: String) -> void:
 func _mostra() -> void:
 	if eco: for k: String in peca: peca[k].visible = k == "vulto"
 	if eco: return
-	peca.vulto.visible = false; peca.gente.visible = peca.gente.visible and peca.gente.has_meta("fim"); peca.furia.visible = cerda > 0.02; peca.choro.visible = veu > 0.02; peca.leque.visible = leque > 0.02 and not peca.gente.has_meta("fim")
+	peca.vulto.visible = false; var so: bool = peca.gente.has_meta("fim"); peca.gente.visible = so; peca.face.visible = so and propria == "sem"; peca.queixo.visible = so and propria == "torvald_meia"; peca.torvald.visible = so and propria == "torvald"; peca.meia.visible = so and propria == "torvald_meia"; peca.furia.visible = cerda > 0.02; peca.choro.visible = veu > 0.02; peca.leque.visible = leque > 0.02 and not peca.gente.has_meta("fim")
 
-## Só a pessoa: sem chapéu, com o rosto dela. Com `escorre`, a tinta e o tamanho de chefe também vão embora.
+## Só a pessoa: sem chapéu, com a máscara que é dela (`propria`). Com `escorre`, a tinta e o tamanho de chefe também vão embora.
 func gente(escorre := true) -> void:
 	if escorre and not peca.gente.has_meta("fim"):
 		poe_mascara(""); var tw := create_tween().set_parallel(); tw.tween_method(func(v: float) -> void: param("gente", v), 0.0, 1.0, 1.8); tw.tween_property(self, "veu", 0.0, 0.8); tw.tween_property(self, "cerda", 0.0, 0.8); tw.tween_property(self, "scale", Vector3.ONE * GENTE, 1.6).set_trans(Tween.TRANS_SINE)
@@ -119,10 +125,14 @@ func triangulos() -> int:
 
 ## O rosto solta: sobrancelhas, cantos da boca, olhos marejados.
 func alivia(seg := 2.5) -> void: create_tween().tween_property(self, "alivio", 1.0, seg).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+## Com a máscara, quem conta o alívio é a cabeça: o queixo sobe e ela tomba um pouco. Entra por cima do movimento.
+func _ergue() -> void:
+	if alivio > 0.0: var i: int = _os["head"]; skel.set_bone_pose_rotation(i, skel.get_bone_pose_rotation(i) * Quaternion.from_euler(Vector3(-0.13, 0.0, 0.10) * alivio))
 ## Pisca devagar, como quem está com sono há anos, e às vezes duas vezes seguidas.
 func _rosto_vivo(dt: float) -> void:
 	_pisca -= dt; if _pisca < -0.42: _pisca = randf_range(1.8, 4.2) if randf() > 0.25 else 0.10
 	var f := smoothstep(0.0, -0.13, _pisca) * (1.0 - smoothstep(-0.20, -0.42, _pisca)); mat_gente.set_shader_parameter("abre", (0.90 + 0.05 * sin(_t * 0.7)) * (1.0 - f)); mat_gente.set_shader_parameter("alivio", alivio); mat_gente.set_shader_parameter("mareja", alivio)
+	var b := face.global_basis.orthonormalized(); mat_gente.set_shader_parameter("cab_x", b.x); mat_gente.set_shader_parameter("cab_y", b.y); mat_gente.set_shader_parameter("cab_z", b.z)
 	mat_gente.set_shader_parameter("olhar", olhar + Vector2(0.06 * signf(sin(_t * 1.3)), 0.04 * signf(sin(_t * 0.9))))
 
 func _gira(n: String, e: Vector3) -> void: skel.set_bone_pose_rotation(_os[n], (_de_rest[n] as Transform3D).basis.get_rotation_quaternion() * Quaternion.from_euler(e * PI / 180.0))
