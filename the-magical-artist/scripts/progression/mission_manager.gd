@@ -22,6 +22,9 @@ var festa := Party.new()                       # quem está na festa das máscar
 var quieto := false                            # agora o certo é ficar parado (o robô obedece)
 var sustos := 0                                # quantas vezes ele assustou o lobo
 var portas: StoryScene                         # a luta das portas de correr em andamento (scripts/story/door_fight.gd), para o robô
+var guia := Vector3.INF                        # no meio de uma luta, o lugar aonde vale a pena ir (uma poça, quem precisa de abrigo): o robô obedece
+var chuva: RainSheet                           # a chuva e o guarda-chuva que a luta do capítulo 9 deixa para a cena seguinte
+var guarda_chuva: InkUmbrella
 var convite_extra := ""                         # o que o botão "usar" oferece numa brincadeira (abrir uma porta)
 var cerco: StoryScene                          # o cerco em andamento (scripts/story/wall_siege.gd), para o robô
 var montado := false                           # vai em cima do lobo: só salta e morde
@@ -262,6 +265,7 @@ func _muda_gente(g: Array) -> void:
 func _muda(p: Dictionary) -> void:
 	var cobre: bool = p.get("cobre", true); var j := Game.jogador; if cobre: await Game.hud.pincel.cobre(p.get("seg", 0.5))
 	for g: Array in p.get("gente", []): _muda_gente(g)
+	if p.has("muro"): _muro = p.muro; _atras = p.get("atras", -INF); _limites()                     # os muros andam junto, com a tela coberta
 	if p.has("x"): j.aparece(Vector3(p.x, mundo.altura(p.x) + 0.05, p.get("z", 0.4)), p.get("lado", 1.0)); Game.cam.salta()
 	if p.has("noite"): noite.anoitece(p.noite)
 	if p.has("vultos"): bichos.prepara(p)

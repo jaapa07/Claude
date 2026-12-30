@@ -28,12 +28,12 @@ func prepara(ini: Dictionary) -> void:
 	var f := m.mundo.festa; f.cor(FestLights.LARANJA, 0.0, Color("ff6a4a")); f.forca(1.0, 0.0); f.sorri(0.0, 0.0); f.danca(1.0, 0.0)
 	for p: Dictionary in ini.get("festa", []): passo(p)
 
-## [nome, corpo, máscara, roupa, gesto, x, z, giro]. O corpo "dono" é quem faz as máscaras (scripts/npc/mask_maker.gd).
+## [nome, corpo, máscara, roupa, gesto, x, z, giro, rosto (0 a 3: ver FestivalBody.ganha_rosto; -1: tomado pela tinta)]. O corpo "dono" é quem faz as máscaras (scripts/npc/mask_maker.gd).
 func poe(q: Array) -> Node3D:
 	if quem(q[0]): gente[q[0]].queue_free()
 	var c: Node3D = load("res://scripts/npc/mask_maker.gd").new() if q[1] == "dono" and ResourceLoader.exists("res://scripts/npc/mask_maker.gd") else FestivalBody.new("festeiro" if q[1] == "dono" else q[1], 3 if q[1] == "dono" else int(q[2]), int(q[3]), int(q[3]))
 	Game.nivel.add_child(c); c.global_position = m.bichos.ponto(q[5], q[6]); c.rotation.y = deg_to_rad(q[7] if q.size() > 7 else 0.0); gente[q[0]] = c
-	if c is FestivalBody: c.tinta(0.0)
+	if c is FestivalBody: c.tinta(1.0 if q.size() > 8 and int(q[8]) == -1 else 0.0); if q.size() > 8 and int(q[8]) >= 0: c.ganha_rosto(int(q[8]))
 	c.toca(q[4]); return c
 
 func passo(p: Dictionary) -> void:

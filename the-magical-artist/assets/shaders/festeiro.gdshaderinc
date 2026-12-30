@@ -5,6 +5,9 @@ uniform sampler2D tex : filter_linear_mipmap, hint_default_white;
 uniform vec3 pele : source_color = vec3(0.93, 0.78, 0.68);
 uniform vec3 cabelo : source_color = vec3(0.10, 0.085, 0.13);
 uniform float some : hint_range(0.0, 1.0) = 0.0;
+#ifdef POVO
+uniform float tinta_povo : hint_range(0.0, 1.0) = 1.0;      // 0 = livres da tinta (o fim do capítulo 9)
+#endif
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 const vec3 VIOLETA = vec3(0.30, 0.055, 1.0);
 

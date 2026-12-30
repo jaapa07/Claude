@@ -75,6 +75,17 @@ func avisa(sim: bool) -> void: _aviso_q = 1.0 if sim else 0.0
 func quebra(n: int) -> void: _racha = float(n)
 ## A máscara se solta em cacos.
 func parte() -> void: _voa = 0.0; _racha = 3.0; racha = 3.0
+## Quem se livrou da máscara ganha o próprio rosto (capítulo 9): 0 pai, 1 mulher, 2 homem, 3 menina.
+var _cara: MeshInstance3D
+static var _mat_cara: StandardMaterial3D
+func ganha_rosto(k: int) -> void:
+	if _cara == null: var pr := BoneAttachment3D.new(); pr.bone_name = "rosto"; skel.add_child(pr); _cara = MeshInstance3D.new(); pr.add_child(_cara)
+	if _mat_cara == null: _mat_cara = StandardMaterial3D.new(); _mat_cara.albedo_texture = load(PASTA + "rostos.webp"); _mat_cara.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; _mat_cara.roughness = 1.0; _mat_cara.specular_mode = BaseMaterial3D.SPECULAR_DISABLED; _mat_cara.render_priority = 1
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var o := Vector2(k % 2, k / 2) * 0.5
+	for i in 6: for n in 6: for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]: var u := (Vector2(i, n) + q) / 6.0; st.set_uv(o + u * 0.5); st.set_normal(Vector3((u.x - 0.5) * 0.9, 0.1, 1).normalized()); st.add_vertex(Vector3((u.x - 0.5) * CARA.x, (0.5 - u.y) * CARA.y, -2.6 * pow((u.x - 0.5) * CARA.x, 2.0) - 1200.0 * pow((u.x - 0.5) * CARA.x, 4.0) - 0.9 * pow((u.y - 0.5) * CARA.y, 2.0)))
+	if k == 0: for mt in mats: mt.set_shader_parameter("cabelo", Color("3d3230"))
+	_cara.mesh = st.commit(); _cara.material_override = _mat_cara; _cara.position = Vector3(0.016 if qual == "festeiro" else 0.0, -0.004, 0.008); _cara.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _cara.extra_cull_margin = 1.0
+const CARA := Vector2(0.205, 0.205)
 func rosto() -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("rosto")).origin
 func mao(l := "R") -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("hand_" + l)).origin
 

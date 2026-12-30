@@ -141,14 +141,16 @@ func _chao(nome: String) -> void:
 	var m := shader("chao")
 	m.set_shader_parameter("camadas", load("res://assets/environments/camadas.png"))
 	m.set_shader_parameter("faixas", load("res://assets/environments/faixas.webp"))
-	for i in int(dados.chao):
-		var n: Node = load("%schao_%s_%02d.glb" % [WorldKit.PASTA, nome, i]).instantiate()
+	var l: Array = []; for i in int(dados.chao): l.append(["%schao_%s_%02d.glb" % [WorldKit.PASTA, nome, i], 0.0])
+	if dados.has("chao_de"): for i: float in dados.chao_de.ladrilhos: l.append(["%schao_%s_%02d.glb" % [WorldKit.PASTA, dados.chao_de.fase, int(i)], float(dados.chao_de.dx)])      # um pedaço de outra fase, trazido para cá (a praça da festa no capítulo 9)
+	for q: Array in l:
+		var n: Node = load(q[0]).instantiate()
 		var mi: MeshInstance3D = n.find_children("*", "MeshInstance3D", true, false)[0]
 		var novo := MeshInstance3D.new()
 		novo.mesh = mi.mesh
 		novo.material_override = m
 		novo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(novo)
+		add_child(novo); novo.position.x = q[1]
 		n.free()
 
 func _portao(g: WallGate) -> void:

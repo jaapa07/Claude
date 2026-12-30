@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Reflexo do Mestre"
+vida = 10.0
+dano = 17.0
+velocidade = 1.0
+raio = 0.6
+alto = 2.2
+escala = 1.0
+tinta = 0.0
+brilho = 0.0
+imagens = 0
+pagina = ""

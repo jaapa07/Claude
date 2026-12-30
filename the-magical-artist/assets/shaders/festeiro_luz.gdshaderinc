@@ -3,7 +3,7 @@ void fragment() {
 	float corte = 1.0;
 	if (some > 0.001) { corte = texture(ink_tex, v_wp.xy * 0.35).r * 0.6 + texture(ink_tex, v_wp.xy * 0.9).a * 0.4 - some * 1.08 + 0.04; if (corte < 0.0) discard; }
 #ifdef POVO
-	vec3 pano = v_pano, estampa = v_estampa; float tinta = 1.0;
+	vec3 pano = v_pano, estampa = v_estampa; float tinta = tinta_povo;
 #endif
 	float fr = 1.0 - max(dot(NORMAL, VIEW), 0.0); vec3 luz; vec3 c = veste(UV, v_wp, v_alto, pano, estampa, tinta, fr, luz);
 	c = mix(TINTA, c, smoothstep(0.0, 0.10, corte));

@@ -130,6 +130,11 @@ O lobo, as sombras e as páginas de papel vivem em `scripts/story/troupe.gd` (`m
 | `ink_rain` | atravessar a chuva pintando guarda-chuvas: `de`, `ate`, `pontos`, `dura`, `monstros: {"1": [[tipo, x, z]]}`, `falas` |
 | `roof_chase` | correr atrás do Contrarregra: `de`, `ate`, `frente`, `falas: [[x, quem, texto]]` |
 | `hang`, `grin_gate`, `snatch`, `stage_exit`, `last_bow` | cenas do capítulo 8 (`hang` pendura a máscara, o cartaz e as marionetes) |
+| `mask_fight` | a luta com o Mestre, uma máscara por vez: `humor` (riso, furia, choro), `arena`, `x`, `vida`, `duplos`, `almofada`, `lugares`, `ajudantes`, `falas` (o que cada momento da luta diz) |
+| `mask_crack` | seguir a rachadura da máscara vencida: `humor`, `x`, `vira` (a máscara de baixo; vazio = gente), `antes`, `tracos`, `depois`, `sai` |
+| `stage_cue` | pegar a deixa: `id`, `x`, `z`, `deixas` [[ação, fala, [quem, resposta]]], `erra`. A tela sempre diz a tecla ou o botão, sem pressa |
+| `rain_road` | a estrada da lembrança, em pedaços: `modo` tira_mestre, comeca, pocas, cansa, senta, acaba |
+| `faces_fly`, `free_faces`, `chalk_gift`, `gold_page` | cenas do capítulo 9 |
 
 E `{"tipo": "cena", "nome": "wanted_poster"}` é o retrato falado: uma fala por traço, `que` `monstro` ou `amigo`.
 
@@ -228,3 +233,10 @@ No menu, "Capítulos" abre um livro (`scripts/ui/chapter_book.gd`) com uma folha
 - Teste: `--robo --criterios=res://tools/testes/capitulos.gd` (também confere se objetivo, fala, cartas e painel não se cobrem; use `--toque` e outros tamanhos de janela).
 
 **O branco que vem de trás (capítulo 6).** No passo `cor`, `ate` acima de 5000 inverte a frente: tem cor só depois de `ate - 10000`. O valor desconta a altura do chão: `10000 + x - 0,34 * y`.
+
+## O que o capítulo 9 acrescentou
+- `muda` aceita `muro` e `atras`: os limites andam junto com ele, com a tela coberta. Sem isso, o muro antigo empurra o Sakray de volta.
+- Na festa, o nono valor de cada pessoa é o rosto (0 pai, 1 mulher, 2 homem, 3 menina; -1 = ainda tomada pela tinta).
+- Na fase, `chao_de: {fase, ladrilhos, dx}` reaproveita o chão pintado de outra fase, deslocado.
+- No fim, `acima` e `grande` trocam o "Continua no Capítulo N" da última tela.
+- `m.guia` diz ao robô para onde ir no meio de uma luta (poça, abrigo).

@@ -391,6 +391,7 @@ func _segue(dt: float) -> void:
 	if _de_noite(Game.jogador.global_position, false): return
 	if _convite(): return
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
+	if Game.missoes.pede_salto and j.is_on_floor(): _anda(0); _aperta("pular", 4); return
 	var x := Game.missoes.alvo_x; var p := j.global_position
 	if x == INF: _anda(0); return
 	if Game.missoes.explorando and absf(x - p.x) < 0.8 and x < float(Game.missoes.roteiro.depois.porta): _anda(0, -1.0); return      # a laje fica no fundo: chega perto dela
@@ -477,6 +478,11 @@ func _luta_(dt: float) -> void:
 	if perigo and _perigos % 4 == 0: _segura("defender", false); _aperta("esquivar"); return      # às vezes ele prefere esquivar
 	_segura("defender", perigo); if perigo: _segura("livro", false); _anda(0); return
 	if _convite() or _retoca(j, l > 3.6 and not perigo): return
+	if Game.missoes.pede_salto: _aperta("pular", 20)
+	if Game.missoes.guia != Vector3.INF:                                                 # a poça para repintar, ou quem está na chuva
+		var g := Game.missoes.guia - p; _anda(signf(g.x) if absf(g.x) > 0.9 or signf(g.x) != j.lado and absf(g.x) > 0.2 else 0.0, signf(g.z) if absf(g.z) > 0.6 else 0.0)
+		if Game.missoes.pede_golpe and absf(g.x) < 1.6 and not _toque.has("atacar") and float(_pausa.get("atacar", 0.0)) <= 0.0: _aperta("atacar", 3); _pausa["atacar"] = 0.24
+		return
 	if j.brilho >= 100.0 and l < 9.0 and j.is_on_floor(): if not _toque.has("especial") and float(_pausa.get("especial", 0.0)) <= 0.0: _especiais += 1; _aperta("especial")
 	if _toque.has("especial"): return
 	var qual := -1; var nota := -9

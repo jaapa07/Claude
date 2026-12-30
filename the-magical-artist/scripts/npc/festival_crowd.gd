@@ -85,6 +85,9 @@ func para(seg := 0.6) -> void: _quer = 0.0; _vel = 1.0 / maxf(seg, 0.05)
 func volta_a_dancar(seg := 0.6) -> void: _quer = 1.0; _vel = 1.0 / maxf(seg, 0.05)
 var _vel := 1.6
 func some(seg := 1.0) -> void: _some_quer = 1.0; await get_tree().create_timer(seg, false).timeout
+## Só as máscaras se desfazem: as pessoas ficam, com a cor delas.
+func sem_mascara(seg := 1.4) -> void: create_tween().tween_method(func(v: float) -> void: _limpa = v, 0.0, 1.0, seg)
+var _limpa := 0.0
 func aparece() -> void: visible = true; _some_quer = 0.0
 func quantos() -> int: return _gente.size()
 
@@ -92,6 +95,8 @@ func _process(dt: float) -> void:
 	DrumBeat.passa(dt); danca = move_toward(danca, _quer, dt * _vel); if _some != _some_quer: _some = move_toward(_some, _some_quer, dt); visible = _some < 0.999
 	if _gira != 0.0: _anda_a_roda()
 	for m in _mats: m.set_shader_parameter("fase", DrumBeat.fase); m.set_shader_parameter("danca", danca); m.set_shader_parameter("some", _some)
+	if _limpa > 0.0: for i in range(1, _mats.size(), 2): _mats[i].set_shader_parameter("some", maxf(_some, _limpa))
+	if _limpa > 0.0: for i in range(0, _mats.size(), 2): _mats[i].set_shader_parameter("tinta_povo", 1.0 - _limpa)
 
 ## Cada um caminha pela roda, sempre virado para o meio.
 func _anda_a_roda() -> void:
