@@ -148,6 +148,13 @@ for p in glob.glob('data/brindes/*.json'):
         chave = (c[1], c[2], c[5] if len(c) > 5 else 0)
         if chave in lugares: ruins.append('%s: duas coisas no mesmo lugar: %s' % (p, chave))
         lugares.add(chave)
+    vaos = {l['id']: l for l in fase.get('lacunas', [])}
+    for i, c in enumerate(b['coisas']):
+        for l in vaos.values():
+            if l['que'] == 'degrau' and l['y'] < 2.3 and abs(c[1] - l['x']) < 1.6 and abs(c[2] - l['z']) < 1.2 or l['que'] == 'lanterna' and abs(c[1] - l['x']) < 0.7 and abs(c[2] - l['z']) < 0.8: ruins.append('%s: %s %d dentro de "%s"' % (p, c[0], i, l['id']))
+    for k, q in b.get('lacunas', {}).items():
+        if k not in vaos: ruins.append('%s: não há lacuna "%s" na fase' % (p, k))
+        if 'voz' in q and (q['voz'][0] not in elenco or len(q['voz'][1]) > 90): ruins.append('%s: voz de "%s" comprida ou de alguém que não existe' % (p, k))
 for a in avisos: print('aviso  ', a)
 for a in ruins: print('DEFEITO', a)
 print('dados conferidos: %d defeito(s), %d aviso(s)' % (len(ruins), len(avisos)))

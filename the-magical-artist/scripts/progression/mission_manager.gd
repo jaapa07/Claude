@@ -7,8 +7,8 @@ signal passo(missao: String, n: int, tipo: String)
 signal missao_feita(id: String)
 signal acabou
 
-const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "vestigio", "cena"]
-const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao"]
+const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena"]
+const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra"]
 const ARENA_FOLGA := 0.6
 var roteiro := {}
 var atual := -1
@@ -29,6 +29,8 @@ var _t := 0.0
 var _volta_da_sala := {}
 var _vivas: Array[StoryScene] = []             # cenas em andamento (sem isto a memória delas some no meio)
 var folhas := {}                               # vestígios espalhados: id -> nó
+var _acesas: Array[String] = []                 # lacunas pintadas no meio desta luta
+var _pintando := false                          # uma lacuna está sendo pintada: a história espera
 var brindes := {}                              # gotas, vasos e caixotes do caminho (data/brindes)
 
 func _ready() -> void: Game.missoes = self; add_child(rito)
@@ -98,6 +100,10 @@ func _refaz(p: Dictionary) -> void:
 		"muro": _muro = p.get("x", INF)
 		"papiro": if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", 3.8)
 		"lacuna": if _lacunas().has(p.id): _lacunas()[p.id].ja()
+		"quebra": Game.combate.coisas.tira(p.grupo)
+		"cena":
+			if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", Game.jogador.aura)
+			if p.nome == "chalk_sun": load("res://scripts/story/chalk_sun.gd").ja(self, p)
 
 func roda(n: int) -> void:
 	while n < lista().size():
@@ -116,6 +122,7 @@ func cena_unica(nome: String, p: Dictionary) -> void:
 	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); await c.roda(self, p); _vivas.erase(c)
 
 func _passo(p: Dictionary) -> void:
+	while _pintando and is_inside_tree(): await get_tree().process_frame                  # ninguém interrompe um desenho no meio
 	if p.tipo in CENA and not _em_cena: entra_cena()
 	elif p.tipo in JOGO and _em_cena: await sai_cena()
 	match p.tipo:
@@ -134,6 +141,7 @@ func _passo(p: Dictionary) -> void:
 		"portao": Game.hud.acaba_pressa(); await _portao(p)
 		"lacuna": await _lacuna(p)
 		"perseguicao": await _perseguicao(p)
+		"quebra": await _quebra(p)
 		"luta": await _luta(p)
 		"chefe": await _chefe(p)
 		"interior": await _interior(p)
@@ -142,7 +150,7 @@ func _passo(p: Dictionary) -> void:
 		"pagina": Game.ganha_pagina(p.nome); if p.get("mostra", true): await _em_quadro(Game.hud.conquista.pagina.bind(p.nome))
 		"ganha": _ganha(p)
 		"salvar": if SaveManager.salva(Game.dados): Game.hud.salvou()
-		"captura", "rostos", "memoria", "vestigio": await cena_unica({"captura": "capture", "rostos": "faces", "memoria": "memory", "vestigio": "vestige"}[p.tipo], p)
+		"captura", "rostos", "memoria", "painel", "vestigio": await cena_unica({"captura": "capture", "rostos": "faces", "memoria": "memory", "painel": "memory", "vestigio": "vestige"}[p.tipo], p)
 		"cena": await cena_unica(p.nome, p)
 		"livre", "fim": pass
 		_: push_error("passo desconhecido: " + str(p.tipo))
@@ -251,15 +259,42 @@ func _lacuna(p: Dictionary) -> void:
 	await _pinta_lacuna(g)
 
 func _pinta_lacuna(g: Node3D) -> void:
-	Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto; await g.pinta(rito); if g.id not in Game.dados.lacunas: Game.dados.lacunas.append(g.id)
-	await sai_cena(0.8)
+	var luta := em_luta; _pintando = true; Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto
+	if luta: _para_tudo(true)                                                              # no meio da luta, o mundo espera a pincelada
+	await g.pinta(rito); if g.id not in Game.dados.lacunas: Game.dados.lacunas.append(g.id)
+	if luta: _para_tudo(false); _acesas.append(g.id)
+	_premia(g); await sai_cena(0.5 if luta else 0.8); _pintando = false
+
+## Um degrau se pinta de mais longe: quem está em cima do anterior não precisa ir até a beirada.
+func _alcanca(g: Node3D, p: Vector3) -> bool: return g.perto(p) or g.que == "degrau" and absf(p.x - g.global_position.x) < 4.1 and absf(p.y - g.global_position.y) < 3.4
+
+func _para_tudo(sim: bool) -> void:
+	var c := Game.combate; if sim: c.limpa_orbes()
+	for e: Node in c.inimigos + Game.invocacoes.ativos: e.process_mode = Node.PROCESS_MODE_DISABLED if sim else Node.PROCESS_MODE_INHERIT
+
+## O que cada lacuna dá está em data/brindes, "lacunas": vida (máxima), cura, tinta, cheio, gotas, voz, prende (segundos em que o chefe olha a luz).
+func _premia(g: Node3D) -> void:
+	var q: Dictionary = brindes.get("lacunas", {}).get(g.id, {}); var j := Game.jogador; if q.is_empty(): return
+	if q.has("vida"): Game.dados.vida_max = float(Game.dados.vida_max) + float(q.vida); Game.aviso.emit("Vida máxima +%d" % int(q.vida))
+	j.cura(999.0 if q.get("cheio", false) else float(q.get("cura", 0.0))); j.tinta.soma(999.0 if q.get("cheio", false) else float(q.get("tinta", 0.0))); if int(q.get("gotas", 0)) > 0: Game.combate.gotas.solta(g.global_position + Vector3(0, 1.4, 0.7), int(q.gotas))
+	var voz := Game.hud.voz
+	if q.has("voz") and em_luta: voz.ja(q.voz[0], q.voz[1])
+	elif q.has("voz") and not q.get("na_luta", false) and (g.que == "lanterna" or not voz.ocupada()): voz.fala(q.voz[0], q.voz[1])
+	if em_luta and q.has("prende") and chefe_e is GolemBoss: chefe_e.olha_luz(g.global_position, q.prende)
+	Game.mudou.emit()
+
+## A luta recomeçou: as lanternas acesas nela se apagam, para valerem outra vez.
+func _apaga_acesas() -> void:
+	for id: String in _acesas:
+		var v: Node3D = _lacunas()[id]; var g := PaintGap.new(v.d); mundo.lacunas[id] = g; v.queue_free(); mundo.add_child(g); Game.dados.lacunas.erase(id)
+	_acesas.clear()
 
 ## As outras estão pelo caminho: de perto aparece o convite, e só pinta quem quiser.
 func _confere_lacunas() -> void:
 	var j := Game.jogador; if j == null or mundo == null: return
 	var g: Node3D = null
-	if not _em_cena and not em_luta and sala == null and j.livre() and j.is_on_floor():
-		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and q.perto(j.global_position): g = q; break
+	if not _em_cena and sala == null and j.livre() and j.is_on_floor() and not (em_luta and is_instance_valid(chefe_e) and chefe_e.rendido):
+		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and _alcanca(q, j.global_position) and (not em_luta or brindes.get("lacunas", {}).get(q.id, {}).get("na_luta", false)): g = q; break
 	Game.hud.oferece("Pintar" if g else ""); if g and Input.is_action_just_pressed("usar"): _pinta_lacuna(g)
 
 func _poe_portao(marco: String, desenho: String) -> void:
@@ -304,14 +339,17 @@ func _chefe(p: Dictionary) -> void:
 		_arena(a, p.get("dist", 13.0)); var x: float = p.x; var e := Game.combate.cria(p.quem, Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a}); chefe_e = e
 		if p.has("entrada") and not feitas.has("entrada"): feitas["entrada"] = true; await cena_unica("entrance", p); await sai_cena(0.8)
 		Sound.musica(p.get("musica", "chefe"), 0.6); Game.hud.chefe(e); if p.has("objetivo"): Game.hud.objetivo(p.objetivo)
+		var t0 := _t
 		while is_inside_tree() and not e.rendido and j.estado != PlayerController.VENCIDO:
 			await get_tree().process_frame
+			for q: Dictionary in p.get("avisos", []): if not feitas.has(q.texto) and _t - t0 > float(q.seg) and not _em_cena: feitas[q.texto] = true; if q.get("ate", "") not in Game.dados.lacunas: Game.hud.voz.ja(q.quem, q.texto)
 			for c: Dictionary in p.get("cenas", []):
 				if not feitas.has(c.nome) and is_instance_valid(e) and not e.rendido and e.estado != "nasce" and e.vida <= e.vida_max * float(c.vida) and j.estado != PlayerController.VENCIDO: feitas[c.nome] = true; await cena_unica(c.nome, c); await sai_cena(0.7)
+		while _pintando and is_inside_tree(): await get_tree().process_frame
 		if e.rendido: break
-		await _caiu(a, p)
+		await _caiu(a, p); _apaga_acesas()
 	if j.estado == PlayerController.VENCIDO: j.levanta()
-	Game.hud.chefe(null); em_luta = false; Game.cam.luta = {}; Sound.musica("", 1.6); Game.combate.limpa_orbes(); Game.invocacoes.limpa(); await espera(0.9); _limites()
+	_acesas.clear(); Game.hud.chefe(null); em_luta = false; Game.cam.luta = {}; Sound.musica("", 1.6); Game.combate.limpa_orbes(); Game.invocacoes.limpa(); await espera(0.9); _limites()
 
 ## Um respingo fugiu com alguma coisa: ele provoca, corre e cansa. Três toques e devolve.
 func _perseguicao(p: Dictionary) -> void:
@@ -319,6 +357,16 @@ func _perseguicao(p: Dictionary) -> void:
 	var e := Game.combate.cria("ladrao", Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a, "rota": p.rota, "toques": int(p.get("toques", 3))})
 	while is_inside_tree() and is_instance_valid(e) and e.vivo(): await get_tree().physics_frame
 	await espera(0.9); Game.combate.limpa(); _fim_arena(p)
+
+## Uma pilha no caminho: ele precisa quebrar tudo para seguir.
+func _quebra(p: Dictionary) -> void:
+	var c := Game.combate.coisas; c.destrava(p.grupo); var falta := c.do_grupo(p.grupo); var j := Game.jogador; var dica := false
+	while is_inside_tree() and not falta.is_empty():
+		alvo_x = falta[0].p.x; if not dica and p.has("dica") and absf(j.global_position.x - alvo_x) < 3.2: dica = true; Game.hud.dica("atacar", p.dica)
+		await get_tree().physics_frame; falta = c.do_grupo(p.grupo)
+	alvo_x = INF; if dica: Game.hud.tira_dica()
+	var s := 0.0; await espera(0.5)
+	while is_inside_tree() and Game.hud.voz.ocupada() and s < 3.6: await get_tree().process_frame; s += get_process_delta_time()     # deixa a fala dele terminar
 
 ## Caiu: a tinta o refaz e a luta recomeça, com vida cheia.
 func _caiu(a: Vector2, p: Dictionary) -> void:

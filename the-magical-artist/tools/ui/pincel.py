@@ -4,6 +4,7 @@ import os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
+from scipy.interpolate import PchipInterpolator
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SAIDA = sys.argv[1] if __name__ == '__main__' and len(sys.argv) > 1 else os.path.join(RAIZ, 'assets', 'ui')
@@ -138,5 +139,20 @@ def icones():
     def cadeado(d, im): linha(d, arco(256, 214, 92, 180, 360), 44, .9); d.rectangle([120, 220, 392, 430], fill=255); d.ellipse([226, 282, 286, 342], fill=0); d.rectangle([244, 320, 268, 384], fill=0)
     for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel).items()): icone(n, f, 7 + i * 5, .9)
 
+def pincel_grande(tam=320, k=4):
+    """O pincel que segue o dedo: cabo de laca, anel de ouro e a ponta molhada de tinta, no canto de baixo à esquerda."""
+    q = tam * k; im = Image.new('RGBA', (q, q), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ponta = np.array([.045, .965]); topo = np.array([.955, .055]); e = (topo - ponta) / np.linalg.norm(topo - ponta); n = np.array([-e[1], e[0]]); L = np.linalg.norm(topo - ponta)
+    def forma(perfil, cor, fora=0.0, lado=0.0, junto=1.0):
+        s_, w_ = zip(*perfil); x = np.linspace(s_[0], s_[-1], 40); perfil = list(zip(x, np.maximum(PchipInterpolator(s_, w_)(x), 1e-4)))      # curva, não quina
+        esq = [ponta + e * L * s + n * (lado + w * junto + (fora if w > 0 else 0)) for s, w in perfil]; dr = [ponta + e * L * s + n * (lado - w * junto - (fora if w > 0 else 0)) for s, w in perfil]
+        d.polygon([tuple(p * q) for p in esq + dr[::-1]], fill=cor)
+    ink, cabo, ouro = (16, 20, 58, 255), [(.40, .030), (.44, .034), (.90, .024), (.97, .018), (1.0, .010)], [(.355, .038), (.40, .040), (.425, .036)]
+    cerda = [(0.0, 0.0), (.05, .016), (.12, .040), (.20, .058), (.28, .060), (.36, .040)]
+    for pf in (cerda, ouro, cabo): forma(pf, ink, .013)
+    forma(cabo, (168, 32, 38, 255)); forma(cabo, (222, 84, 66, 255), 0, -.010, .30); forma(cabo, (104, 14, 30, 255), 0, .017, .32); forma([(.93, .022), (.955, .020)], (240, 190, 84, 255))
+    forma(ouro, (236, 182, 74, 255)); forma(ouro, (255, 232, 158, 255), 0, -.012, .26)
+    forma(cerda, (34, 62, 196, 255)); forma([(.02, .004), (.12, .022), (.24, .030), (.34, .016)], (22, 32, 118, 255), 0, .018); forma([(.10, .004), (.18, .010), (.27, .010), (.33, .003)], (130, 214, 255, 255), 0, -.026)
+    im = im.resize((tam, tam), Image.LANCZOS); im.save(os.path.join(SAIDA, 'icones', 'pincel_grande.png')); print('pincel_grande', im.size)
+
 if __name__ == '__main__':
-    barras(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); transicao(); icones()
+    barras(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); transicao(); icones(); pincel_grande()

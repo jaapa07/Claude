@@ -21,6 +21,7 @@ var _t := PackedFloat32Array()
 var _cor := PackedColorArray()
 var _chave := PackedInt32Array()                # grupo * 100 + lugar; -1 nas soltas
 var _ouro := PackedByteArray()
+var _raras := {}                                # lugar das douradas que ficam no caminho
 var _faltam := {}                               # grupo -> quantas ainda estão lá
 var _vizinhas := PackedInt32Array()
 var _ronda := 0.0
@@ -30,12 +31,12 @@ var _ultima := -9.0
 func _init() -> void:
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; mm.mesh = QuadMesh.new(); multimesh = mm; material_override = UiKit.shader("ui_gota"); cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; custom_aabb = AABB(Vector3(-100, -20, -20), Vector3(900, 60, 40))
 
-## Cada grupo: {id, n, de: [x, y, z], ate: [x, y, z], arco, onda}. O y é contado do chão.
+## Cada grupo: {id, n, de: [x, y, z], ate: [x, y, z], arco, onda, ouro}. O y é contado do chão; `ouro` faz dele gotas douradas.
 func poe(grupos: Array) -> void:
 	for g: Dictionary in grupos:
 		for k in int(g.n):
 			var u := float(k) / maxf(float(g.n) - 1.0, 1.0); var x := lerpf(g.de[0], g.ate[0], u); var y := lerpf(g.de[1], g.ate[1], u) + float(g.get("arco", 0.0)) * 4.0 * u * (1.0 - u); var z := lerpf(g.de[2], g.ate[2], u) + float(g.get("onda", 0.0)) * sin(u * TAU)
-			_casa.append(Vector3(x, Game.nivel.altura(x) + y, z)); _chave.append(int(g.id) * 100 + k); _cor.append(CORES[(int(g.id) + k) % CORES.size()])
+			_casa.append(Vector3(x, Game.nivel.altura(x) + y, z)); _chave.append(int(g.id) * 100 + k); _cor.append(OURO if g.get("ouro", false) else CORES[(int(g.id) + k) % CORES.size()]); if g.get("ouro", false): _raras[_casa.size() - 1] = true
 	fixas = _casa.size()
 	for i in SOLTAS: _casa.append(Vector3.ZERO); _chave.append(-1); _cor.append(CORES[0])
 	var n := _casa.size(); _p = _casa.duplicate(); _v.resize(n); _est.resize(n); _t.resize(n); _ouro.resize(n); multimesh.instance_count = n; refaz()
@@ -45,9 +46,9 @@ func refaz() -> void:
 	var ja := {}; _faltam.clear(); seguidas = 0
 	for q: Variant in Game.dados.gotas: ja[int(q)] = true
 	for i in _est.size():
-		var tem := i < fixas and not ja.has(_chave[i]); _est[i] = PARADA if tem else FORA; _p[i] = _casa[i]; _ouro[i] = 0
+		var tem := i < fixas and not ja.has(_chave[i]); _est[i] = PARADA if tem else FORA; _p[i] = _casa[i]; _ouro[i] = int(_raras.has(i))
 		if tem: _faltam[_chave[i] / 100] = int(_faltam.get(_chave[i] / 100, 0)) + 1
-		multimesh.set_instance_color(i, _cor[i]); multimesh.set_instance_custom_data(i, Color(randf(), 1.0 if tem else 0.0, 0.0, 0.0)); _move(i)
+		multimesh.set_instance_color(i, _cor[i]); multimesh.set_instance_custom_data(i, Color(randf(), 1.0 if tem else 0.0, float(_ouro[i]), 0.0)); _move(i)
 	_ronda = 0.0
 
 func _move(i: int, tam := 1.0) -> void: multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * (TAM * tam * (1.5 if _ouro[i] else 1.0) if _est[i] != FORA else 0.0)), _p[i]))
@@ -92,7 +93,9 @@ func _chama(i: int, c: Vector3) -> void: _est[i] = VEM; _t[i] = 0.0; _v[i] = (_p
 
 func _pega(i: int) -> void:
 	var j := Game.jogador; var cor := _cor[i]; var p := _p[i]; _est[i] = FORA; _move(i); seguidas = seguidas + 1 if _agora - _ultima < float(v.seguida) else 0; _ultima = _agora
-	if _ouro[i]: _dourada(p); return
+	if _ouro[i]:
+		if i < fixas: Game.dados.gotas.append(_chave[i])
+		_dourada(p); return
 	var e: Array = v.escala; _nota(float(e[mini(seguidas, e.size() - 1)])); Game.combate.fx.respingo(p, Vector3.UP, 2.6, 7, [cor.darkened(0.45), cor], 0.075, 0.4); j.tinta.soma(float(v.tinta if i < fixas else v.tinta_solta)); pegou.emit(seguidas, false)
 	if i >= fixas: return
 	Game.dados.gotas.append(_chave[i]); var g := _chave[i] / 100; _faltam[g] = int(_faltam[g]) - 1

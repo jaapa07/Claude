@@ -10,11 +10,11 @@
 "folhas": [{"id": "rio", "x": 89.3, "z": -0.35, "alto": 1.25}],
 "quedas": ["Respira. Eu segurei o seu contorno.", "Ninguém acerta o traço de primeira. De novo.", "Enquanto eu tiver uma gota, você levanta.", "Errar também é desenhar. Outra vez."],
 "prologo": [
-	{"pintura": "vila", "anda": [0.03, 0.0, 0.10], "falas": ["Dizem que este mundo foi pintado.", "Cada telhado. Cada ipê. Cada estrela."]},
-	{"pintura": "familia", "anda": [0.0, 0.0, 0.10], "falas": ["Na nossa casa, toda noite alguém pintava uma lanterna.", "“Desenho bom”, dizia a minha mãe, “é o que protege alguém.”"]},
-	{"pintura": "sombra", "anda": [0.0, -0.02, 0.16], "some": 0.62, "falas": ["Na noite em que fiz dez anos, uma sombra parou na nossa porta.", "Por onde ela olhava, a cor ia embora."]},
-	{"pintura": "despedida", "anda": [0.02, 0.0, 0.08], "falas": ["Eles ficaram na porta para eu ter tempo de correr.", "Eu corri."]},
-	{"pintura": "livro", "anda": [0.0, 0.02, 0.10], "falas": ["Sobrou o livro dela.", ["tinta", "“Respira”, disse uma voz lá de dentro. “Eu ainda estou aqui.”"]]}
+	{"pintura": "vila", "mao": true, "tintas": ["#1e3c62", "#355a7d", "#e7b984", "#f2b45a", "#8f5a3f"], "anda": [0.03, 0.0, 0.10], "falas": ["Dizem que este mundo foi pintado.", "Cada telhado. Cada ipê. Cada estrela."]},
+	{"pintura": "familia", "mao": true, "tintas": ["#3e5f86", "#ab8769", "#f0a24a", "#91684b", "#6fb0cf"], "anda": [0.0, 0.0, 0.10], "falas": ["Na nossa casa, toda noite alguém pintava uma lanterna.", "“Desenho bom”, dizia a minha mãe, “é o que protege alguém.”"]},
+	{"pintura": "sombra", "mao": true, "tintas": ["#2a221d", "#6e5848", "#c89f75", "#18120f"], "anda": [0.0, -0.02, 0.16], "some": 0.62, "falas": ["Na noite em que fiz dez anos, uma sombra parou na nossa porta.", "Por onde ela olhava, a cor ia embora."]},
+	{"pintura": "despedida", "mao": true, "tintas": ["#2a4058", "#4e677c", "#39526a", "#ad9880"], "anda": [0.02, 0.0, 0.08], "falas": ["Eles ficaram na porta para eu ter tempo de correr.", "Eu corri."]},
+	{"pintura": "livro", "mao": true, "tintas": ["#3f9fd0", "#669dae", "#35546d", "#826954"], "anda": [0.0, 0.02, 0.10], "falas": ["Sobrou o livro dela.", ["tinta", "“Respira”, disse uma voz lá de dentro. “Eu ainda estou aqui.”"]]}
 ],
 "missoes": [
 
@@ -51,10 +51,10 @@
 	{"tipo": "pintar_pessoa", "quem": "menina"},
 	{"tipo": "fala", "quem": "menina", "texto": "...e aqui em cima vai o sol! Ué. Por que o seu cabelo tem cor e a minha rua não tem?"},
 	{"tipo": "fala", "quem": "menina", "texto": "Passou uma sombra enorme. Ela olhou para a gente, e ficou tudo branco."},
-	{"tipo": "fala", "quem": "menina", "texto": "Sabe o que é esquisito? Ela estava chorando."},
+	{"tipo": "cena", "nome": "chalk_sun", "quem": "menina", "cor": 8.5, "aura": 3.4, "pede": [["menina", "Aí o meu giz acabou. Termina o sol para mim?"]], "depois": [["menina", "Ficou torto. É o sol mais bonito que eu já vi."]]},
+	{"tipo": "fala", "quem": "menina", "texto": "Sabe o que é esquisito? A sombra estava chorando."},
 	{"tipo": "fala", "quem": "tinta", "texto": "E levou o rosto e o nome dela. Estão presos do outro lado."},
-	{"tipo": "fala", "quem": "menina", "texto": "Então vai lá buscar! Eu espero. Eu sei esperar."},
-	{"tipo": "cor", "ate": 8.5, "seg": 2.4, "aura": 3.4}
+	{"tipo": "fala", "quem": "menina", "texto": "Então vai lá buscar! Eu espero. Eu sei esperar."}
 ]},
 
 {"id": "praca", "titulo": "A Lança de Tinta", "inicio": {"x": 8.0}, "passos": [
@@ -89,10 +89,12 @@
 	{"tipo": "pintar_pessoa", "quem": "mapeiro"},
 	{"tipo": "fala", "quem": "mapeiro", "texto": "Três moedas o papiro, cinco o mapa, conselho de graça, porque ninguém nunca comp... Ué. Cadê a rua cheia?"},
 	{"tipo": "fala", "quem": "heroi", "texto": "Faz sete anos."},
-	{"tipo": "fala", "quem": "mapeiro", "texto": "Muito prazer, eu sou o... o... Que engraçado. Sei de cor todos os caminhos do mundo, menos o meu nome."},
+	{"tipo": "fala", "quem": "mapeiro", "texto": "Muito prazer, eu sou o... o... Sei de cor todos os caminhos do mundo, menos o meu nome."},
+	{"tipo": "painel", "musica": "exploracao", "paineis": [
+		{"pintura": "mapa", "mao": true, "tintas": ["#d8402f", "#2f5fa8", "#7d57b8", "#e8a52c", "#3f8a3c"], "anda": [0.0, 0.0, 0.04], "falas": [["mapeiro", "O meu mapa apagou. Passe a mão nele, vá. Não custa nada."], ["mapeiro", "Só um caminho voltou. Floresta, serra, muralha, castelo."], ["mapeiro", "Parece até de propósito."]]}
+	]},
 	{"tipo": "fala", "quem": "mapeiro", "texto": "Esse tinteiro é meu? Fique com ele. Pena vazia não salva ninguém."},
 	{"tipo": "ganha", "que": "tinta", "quanto": 20},
-	{"tipo": "fala", "quem": "mapeiro", "texto": "E olhe este mapa: só um caminho não apagou. Floresta, serra, muralha, castelo. Parece até que alguém deixou de propósito."},
 	{"tipo": "cor", "ate": 45.0, "seg": 3.0, "aura": 4.2},
 	{"tipo": "voz", "quem": "mapeiro", "texto": "Eu falo muito quando fico nervoso. Se eu parar, eu choro."},
 	{"tipo": "voz", "quem": "heroi", "texto": "Pode falar. Eu estava com saudade de barulho."}
@@ -100,6 +102,9 @@
 
 {"id": "casa_azul", "titulo": "A casa azul", "inicio": {"x": 27.5}, "passos": [
 	{"tipo": "objetivo", "texto": "A casa azul"},
+	{"tipo": "ir", "x": 33.4},
+	{"tipo": "voz", "quem": "heroi", "ja": true, "texto": "Fui eu que tapei a porta. No dia seguinte, sem olhar para dentro."},
+	{"tipo": "quebra", "grupo": "porta", "dica": "Abrir a passagem"},
 	{"tipo": "ir", "x": 35.8, "raio": 0.9, "perto": true},
 	{"tipo": "camera", "de": [34.6, 1.9, 6.4], "para": [36.2, 1.7, -5.0], "seg": 1.4, "fov": 40},
 	{"tipo": "fala", "quem": "tinta", "texto": "Você não precisa entrar."},
@@ -208,7 +213,7 @@
 	{"tipo": "ir", "x": 166.4},
 	{"tipo": "voz", "quem": "tinta", "texto": "Ali, atrás da coluna. É a sombra dele."},
 	{"tipo": "ir", "x": 171.6},
-	{"tipo": "chefe", "quem": "golem", "objetivo": "Proteja o menino", "x": 183.0, "arena": [168.0, 198.5], "volta_x": 174.5,
+	{"tipo": "chefe", "quem": "golem", "objetivo": "Proteja o menino", "avisos": [{"seg": 7.0, "quem": "tinta", "ate": "lanterna_patio_1", "texto": "As lanternas do pátio estão apagadas. Chegue perto de uma e pinte!"}], "x": 183.0, "arena": [168.0, 198.5], "volta_x": 174.5,
 		"entrada": [["tinta", "O rosto do menino está dentro dele. O do velho também."], ["heroi", "Fique atrás de mim."], ["tinta", "Ele é só uma sombra. Não consegue ouvir."], ["heroi", "Não importa. Eu consigo."]],
 		"cenas": [{"nome": "defender", "vida": 0.40, "quem": "menino",
 			"antes": [["tinta", "Ele vai derrubar tudo. {heroi}, sai daí!"], ["heroi", "O menino está atrás de mim."], ["tinta", "Você não aguenta esse golpe! Corre!"]],

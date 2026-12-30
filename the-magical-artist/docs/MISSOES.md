@@ -43,11 +43,12 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 | `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `objetivo` (texto durante a luta); `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
 | `perseguicao` | `arena`, `x`, `z`, `rota` (os x entre os quais ele corre), `toques` (3): um respingo foge com alguma coisa e devolve quando é alcançado |
 | `lacuna` | `id`, `voz: [quem, texto]`: espera ele chegar à falha do mundo (lista `lacunas` da fase) e a pinta com o dedo |
+| `quebra` | `grupo` (peças de `data/brindes` com esse grupo), `dica`: só segue depois que ele quebrar tudo |
 | `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz |
 
 Quem cai em luta volta com a vida cheia e repete a mesma luta.
 
-As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de uma, a tela oferece "Pintar". As já pintadas ficam salvas em `lacunas`.
+As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de uma, a tela oferece "Pintar". As já pintadas ficam salvas em `lacunas`; o prêmio de cada uma está em `data/brindes`. Enquanto ele pinta, a história espera.
 
 **Ritmo.** Entre uma coisa e outra para as mãos fazerem (bater, quebrar, pular, pintar, pegar) não passe de 20 segundos. O robô mede: `--ritmo` joga no passo de uma pessoa e lista os maiores intervalos.
 
@@ -64,10 +65,15 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 | `captura` | `antes` (falas): desenha o chefe vencido no livro |
 | `rostos` | `pessoas: [{quem, falas}]`, `antes`, `depois`; `lado` (para onde a luz sai); `perto: true` acontece na frente do Sakray |
 | `memoria` | `paineis`, `resumo` (vai para o diário), `depois` |
+| `painel` | `paineis`, `musica`: uma pintura no meio da missão que não é lembrança (o mapa do vendedor) |
 | `vestigio` | `id`, `titulo`, `texto`, `nota`, `depois` |
 | `cena` | `nome` do arquivo em `scripts/story/` e os campos que ela pede |
 
 `falas` são sempre listas de `[quem, texto]` ou `[quem, texto, cara]`.
+
+**Painéis pintados pelo jogador.** Em `paineis` e no `prologo`, `"mao": true` entrega a folha só com o lápis: a pintura aparece por onde o dedo passa. `"tintas"` são as cores que respingam. Quem não encosta na tela não fica preso: depois de alguns segundos o pincel pinta sozinho.
+
+**Cenas próprias que já existem**: `chalk_sun` (ele termina o sol de giz de uma pessoa, e a cor corre dali; campos `quem`, `cor`, `aura`, `pede`, `depois`), `blue_house`, `entrance`, `friend`, `light_lesson`, `defender`, `first_blue`, `shadow_voice`.
 
 ## Passos rápidos
 
@@ -121,6 +127,7 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--pula` | aperta "Pular" em toda cena |
 | `--dedos` | joga só com toques na tela e acusa toque que vire outro comando |
 | `--ritmo` | joga no passo de uma pessoa (lê, pinta com a mão) e mede quanto tempo as mãos ficam paradas |
+| `--parado` | junto de `--ritmo`: ninguém encosta nas folhas da história (elas precisam se pintar sozinhas) |
 | `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |
 
 Fotos de um momento exato (precisa de tela; em servidor, use `xvfb-run`):

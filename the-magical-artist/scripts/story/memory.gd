@@ -1,5 +1,5 @@
 extends StoryScene
-## Lembranças: quem aquilo era antes de a Sombra escrever por cima. Painéis pintados, com a música triste.
+## Painéis pintados no meio da missão. "memoria": quem aquilo era antes de a Sombra escrever por cima, com a música triste. "painel": qualquer outra pintura (o mapa).
 
 func _cena(p: Dictionary) -> void:
 	hud.cala(); Sound.musica(p.get("musica", "triste"), 1.2); hud.historia.abre(false)

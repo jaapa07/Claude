@@ -81,8 +81,23 @@ As do caminho vêm sozinhas quando ele passa perto; apanhadas em seguida, sobem 
 
 Os lugares ficam em `data/brindes/<mundo>.json`:
 
-- `gotas`: grupos `{"id", "n", "de": [x, y, z], "ate": [x, y, z], "arco", "onda"}`. O `y` é contado do chão; `arco` é a altura do meio; `onda` faz a fila serpentear. O `id` fica no jogo salvo: não troque o número de um grupo que já existe.
-- `coisas`: `[peça, x, z, giro, escala, altura]`. A altura serve para empilhar. Os vasos do cenário que estão perto do caminho também quebram, sem precisar entrar na lista.
+- `gotas`: grupos `{"id", "n", "de": [x, y, z], "ate": [x, y, z], "arco", "onda", "ouro"}`. O `y` é contado do chão; `arco` é a altura do meio; `onda` faz a fila serpentear; `ouro: true` faz do grupo gotas douradas à vista, para prêmios difíceis de alcançar. O `id` fica no jogo salvo: não troque o número de um grupo que já existe.
+- `coisas`: `[peça, x, z, giro, escala, altura, grupo]`. A altura serve para empilhar. Com `grupo`, a peça só quebra quando a história pede (passo `quebra`) e aguenta dois golpes. O jogo salvo guarda o que quebrou pela posição na lista: **peça nova entra no fim**. Os vasos do cenário que estão perto do caminho também quebram, sem precisar entrar na lista.
+- `lacunas`: o prêmio de cada desenho opcional do mundo (lista `lacunas` da fase).
+
+| prêmio | o que faz |
+|---|---|
+| `vida` | aumenta a vida máxima |
+| `cura`, `tinta` | devolve esse tanto |
+| `cheio` | enche vida e tinta |
+| `gotas` | quantas gotas saltam dali |
+| `voz` | `[quem, texto]`: uma fala curta, sem parar o jogo |
+| `na_luta` | pode ser pintada no meio da luta: tudo congela até a pincelada acabar |
+| `prende` | segundos em que o Golem larga o golpe e olha a luz |
+
+As lanternas do pátio usam `na_luta` e `prende`. Se ele cai, elas se apagam e valem de novo.
+
+O pé da página do livro mostra quantas gotas, douradas e desenhos ele já juntou.
 
 ## Explicações (`ensina`)
 

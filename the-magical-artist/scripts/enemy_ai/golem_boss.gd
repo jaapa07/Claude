@@ -12,6 +12,8 @@ var fase := 1
 var espera_cena := false                       # a história segura o golpe (despertar do Defensor)
 var _ondas: Array = []
 var _chuva := 0
+var _luz := Vector3.ZERO
+var _luz_seg := 3.2
 
 func _corpo() -> void:
 	_carrega(); ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.2; firme = 0.0; tres_quartos = true
@@ -31,12 +33,16 @@ func _entra(e: String) -> void:
 		"varre": toca("varre", 0.15); Sound.toca("golem", -2.0, 1.15)
 		"chuva": toca("desperta", 0.2, 1.4); _chuva = 0; Sound.toca("golem", 0.0, 0.8)
 		"tonto": toca("atordoado", 0.2); param("energia", 0.5); Sound.toca("golem", -6.0, 0.7)
+		"luz": toca("parado", 0.35, 0.6); param("energia", 0.3); Sound.toca("golem", -7.0, 0.62)
 		"caido": toca("atordoado", 0.4); alvejavel = false; vel = Vector3.ZERO
 		"ergue": toca("esmaga", 0.3, 0.42)
 
+## Uma lanterna se acendeu: ele larga o golpe e olha. Foi feito para vigiar a noite.
+func olha_luz(p: Vector3, seg := 3.2) -> void: if vivo() and estado not in ["nasce", "caido", "ergue"]: _ondas.clear(); _luz = p; _luz_seg = seg; muda("luz")
+
 func _ia(dt: float) -> void:
 	var j := Game.jogador; var d := ate_jogador(); var l := Vector2(d.x, d.z).length(); var pr := 1.0 if fase == 1 else 1.15
-	if estado not in ["esmaga", "varre"] or t < 0.5: vira_para(j.global_position, dt, 4.0)
+	if estado not in ["esmaga", "varre", "luz"] or t < 0.5 and estado != "luz": vira_para(j.global_position, dt, 4.0)
 	match estado:
 		"espera":
 			vel = vel.move_toward(Vector3(0, 0, clampf((d.z - ATRAS) * 2.0, -1.4, 1.4)), dt * 9.0)
@@ -75,6 +81,9 @@ func _ia(dt: float) -> void:
 		"tonto":
 			vel = vel.move_toward(Vector3.ZERO, dt * 9.0)
 			if t > 2.6: param("energia", 1.0); muda("espera")
+		"luz":
+			vira_para(_luz, dt, 3.0); vel = vel.move_toward(Vector3.ZERO, dt * 9.0)
+			if t > _luz_seg: param("energia", 1.0); muda("espera")
 		"ergue": vel = Vector3.ZERO
 		"caido": vel = Vector3.ZERO
 	_passa_ondas(dt)

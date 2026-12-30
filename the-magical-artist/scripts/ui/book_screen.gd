@@ -69,7 +69,7 @@ func _paginas(esc: Color) -> void:
 			_esq.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color(0.86, 0.82, 0.74, 0.9))); _vulto(_esq, p, Rect2(r.position + Vector2(10, 16), Vector2(98, 92)), 0.16); var falta := _imagens(p); _txt(_esq, falta if falta != "" else "?", r.position + Vector2(0, 114), 25, UiKit.CINZA, "interface", 118, true)
 			if k == _i: var m := ReferenceRect.new(); m.border_color = UiKit.OURO; m.border_width = 4; m.editor_only = false; m.position = r.position - Vector2(4, 4); m.size = r.size + Vector2(8, 8); m.mouse_filter = Control.MOUSE_FILTER_IGNORE; _esq.add_child(m)
 		_areas.append([_esq, r, _escolhe.bind(k)])
-	var pg := escolhida(); var fi := SummonManager.ficha(pg)
+	_contador(esc); var pg := escolhida(); var fi := SummonManager.ficha(pg)
 	if not Game.tem(pg): _txt(_dir, "Página em branco", Vector2(36, 60), 40, UiKit.CINZA, "titulo", 430, true); _vulto(_dir, pg, Rect2(76, 128, 348, 214), 0.15); _txt(_dir, _imagens(pg, true), Vector2(50, 366), 28, UiKit.CINZA, "historia", 400, true); return
 	var t: Texture2D = load("res://assets/parchment/%s.png" % pg); var h := 156.0; var w := minf(h * t.get_width() / float(t.get_height()), 330.0); h = w * t.get_height() / float(t.get_width()); _dir.add_child(UiKit.figura(t, Rect2(250 - w / 2, 32 + (156 - h) / 2, w, h))); _txt(_dir, fi.titulo, Vector2(36, 188), 42, esc, "titulo", 430, true); var d := _txt(_dir, fi.descricao, Vector2(46, 246), 24, esc, "historia", 412, true); d.add_theme_constant_override("line_spacing", -5)
 	var k0 := [["gota", str(int(fi.custo)), "tinta"], ["sol", "%d s" % int(fi.duracao), "em cena"], ["livro", "%d s" % int(fi.descanso), "descanso"]]
@@ -77,6 +77,11 @@ func _paginas(esc: Color) -> void:
 	_botao(_dir, "Chamar", Rect2(50, 428, 196, 72), Color("1d47b8"), _chama)
 	for k in 4: var ja: bool = Game.invocacoes.atalho(k) == pg; _botao(_dir, str(k + 1), Rect2(258 + k * 52, 436, 50, 56), Color("b8862a") if ja else UiKit.CINZA, _guarda.bind(k))
 	_txt(_dir, "guardar no atalho", Vector2(258, 494), 22, UiKit.CINZA, "interface", 208, true)
+
+## O que ele já juntou pelo caminho, no pé da página: gotas de cor, douradas e desenhos feitos no mundo.
+func _contador(esc: Color) -> void:
+	var d := Game.dados; var g := Game.combate.gotas; var l: Dictionary = Game.nivel.lacunas if Game.nivel else {}; var q: Array = [["gota", Color("e0357c"), "%d/%d" % [mini(d.gotas.size(), g.fixas), g.fixas] if g else str(d.gotas.size())], ["gota", Color("d99a12"), str(int(d.douradas))], ["pincel", Color("2450b8"), "%d/%d" % [d.lacunas.size(), l.size()]]]
+	for k in 3: var x := 66.0 + k * 140.0; _esq.add_child(UiKit.figura(UiKit.icone(q[k][0]), Rect2(x, 496, 30, 30), q[k][1])); _txt(_esq, q[k][2], Vector2(x + 34, 492), 24, esc if k < 2 or l.size() > 0 else UiKit.CINZA, "interface")
 
 ## O desenho que ainda falta, só como marca no papel.
 func _vulto(pai: Control, p: String, r: Rect2, forca: float) -> void:

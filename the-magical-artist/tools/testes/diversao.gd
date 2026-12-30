@@ -3,14 +3,16 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "pincelada", "quebra", "gotas", "respingos"]
+const ITENS := ["combo", "esquiva", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
 var pasta := ""
 
 func _roda() -> void:
 	while Game.hud == null or not Game.hud.em_jogo or Game.cena or Game.missoes == null or Game.missoes.alvo_x == INF: await _quadro()
 	j = Game.jogador; c = Game.combate; inv = Game.invocacoes; Game.dados.paginas = TODAS.duplicate(); Game.dados.atalhos = TODAS.slice(0, 4); Game.dados.especial = true; Game.dados.ensinos = Game.ajuste.ensina.keys(); Game.mudou.emit(); base = j.global_position; arena = Vector2(base.x - 7.0, base.x + 7.0); j.limite = arena; await _seg(1.0)
 	pasta = Game.valor("fotos") if DisplayServer.get_name() != "headless" else ""; if pasta != "": DirAccess.make_dir_recursive_absolute(pasta)
-	for i: String in (Game.valor("so").split(",") if Game.pedido("so") else PackedStringArray(ITENS)): await _limpa(); await call("_t_" + i)
+	for i: String in (Game.valor("so").split(",") if Game.pedido("so") else PackedStringArray(ITENS)):
+		if i == "lacunas" and Game.missoes.atual != 11: print("  lacunas: rode com --missao=11 (o caminho inteiro livre)"); continue
+		await _limpa(); await call("_t_" + i)
 	print("DIVERSAO: %d falha(s)" % falhas); get_tree().quit(mini(falhas, 1))
 
 func _foto(nome: String) -> void:
@@ -188,3 +190,54 @@ func _t_respingos() -> void:
 		await _seg(0.35); await _foto("respingos_0"); await _seg(0.8); await _foto("respingos_1"); await _seg(0.4); await _foto("respingos_2")
 		for k in 6: await _evento("atacar"); await _seg(0.12); await _foto("respingos_%d" % (3 + k)); await _seg(0.22)
 		j.arma.arma = a; await _limpa()
+
+# ---------------------------------------------------------------- 7. lacunas: o que ele pinta pelo caminho
+## Oferece o botão, aceita e espera a peça existir. Devolve o texto que apareceu.
+func _pinta(id: String) -> String:
+	var g: PaintGap = Game.nivel.lacunas[id]; var s := 0.0
+	while Game.hud.oferta == "" and s < 2.0: await _quadro(); s += 1.0 / 60.0
+	var o := Game.hud.oferta; if o == "" or g.feita: return "sem convite"
+	await _evento("usar"); s = 0.0
+	while (not g.feita or Game.cena) and s < 14.0: await _quadro(); s += 1.0 / 60.0
+	return o if g.feita else "não pintou"
+
+## Corre e pula até `x`; se esbarrar em um degrau do chão, pula de novo. Devolve quanto ele ficou acima do caminho.
+func _salta(x: float, z: float, de := 0.0) -> float:
+	var l := "direita" if x > j.global_position.x else "esquerda"; var s := 0.0; var no_ar := 1.0; var pulos := 0; Input.action_press(l)
+	while s < 5.0:
+		await _quadro(); s += 1.0 / 60.0; no_ar += 1.0 / 60.0; var p := j.global_position; for q in ["frente", "fundo"]: Input.action_release(q)
+		if absf(p.z - z) > 0.3: Input.action_press("frente" if p.z < z else "fundo")
+		var perto := absf(p.x - x) < 0.45
+		if (j.is_on_floor() or pulos == 0) and no_ar > 0.35 and (absf(p.x - x) < absf(de) and pulos == 0 or pulos in [1, 2] and not perto and absf(j.velocity.x) < 0.5): pulos += 1; no_ar = 0.0; Input.action_press("pular")
+		elif no_ar > 0.3: Input.action_release("pular")
+		if perto: Input.action_release(l)
+		else: Input.action_press(l)
+		if perto and pulos > 0 and j.is_on_floor() and no_ar > 0.4: break
+	for q in ["direita", "esquerda", "frente", "fundo", "pular"]: Input.action_release(q)
+	await _seg(0.15); return j.global_position.y - Game.nivel.altura(j.global_position.x)
+
+func _t_lacunas() -> void:
+	var m := Game.missoes; var r: Array[String] = []; var ok := true; var lim := j.limite; j.limite = Vector2(-29, 200); m.rito.sozinho = true; var auto := Game.auto; Game.auto = true; var d := Game.dados; d.lacunas = []; d.gotas = []; c.gotas.refaz(); m.em_luta = false; Game.cam.luta = {}; Game.cam.limites = Vector2(-25, 196)
+	# a escada da vila e o caminho por cima do abismo
+	for l: Array in [["vila", 27.4, ["degrau_vila_1", "degrau_vila_2"], 1], ["serra", 119.0, ["degrau_serra_1", "degrau_serra_2", "degrau_serra_3"], 2]]:
+		var ouro := int(d.douradas); var alturas: Array[String] = []; j.aparece(Vector3(l[1], Game.nivel.altura(l[1]) + 0.05, -1.2), 1.0); Game.cam.salta(); await _seg(0.4)
+		for id: String in l[2]:
+			var g: PaintGap = Game.nivel.lacunas[id]; var s := 0.0
+			while absf(g.global_position.x - j.global_position.x) > 3.9 and s < 3.0: Input.action_press("direita"); await _quadro(); s += 1.0 / 60.0
+			Input.action_release("direita"); await _seg(0.2); var o := await _pinta(id); await _foto("lacuna_%s_pintada" % id)
+			if o != "Pintar": alturas.append("%s: %s" % [id, o]); ok = false; continue
+			var h := await _salta(g.global_position.x, g.global_position.z, 2.8); alturas.append("%.1f" % h); ok = ok and h > float(g.d.y) - 0.45; await _foto("lacuna_%s_em_cima" % id)
+		if l[0] == "vila": await _salta(37.0, -1.9, 2.4)
+		else: await _salta(132.4, -1.2, 2.3)
+		await _seg(1.4); r.append("%s: subiu %s m, %d dourada(s)" % [l[0], " / ".join(alturas), int(d.douradas) - ouro]); ok = ok and int(d.douradas) - ouro == l[3]
+	# a lanterna da mata
+	var vmax: float = d.vida_max; j.aparece(Vector3(68.0, Game.nivel.altura(68.0) + 0.05, 0.0), 1.0); j.vida = 20.0; await _seg(0.4); var o := await _pinta("lanterna_mata"); r.append("lanterna: %s, vida máxima +%d, vida %d de %d" % [o, int(d.vida_max - vmax), int(j.vida), int(d.vida_max)]); ok = ok and d.vida_max - vmax == 5.0 and j.vida >= d.vida_max - 0.5; await _foto("lacuna_mata")
+	# as do pátio, no meio da luta com o golem
+	j.aparece(Vector3(174.6, Game.nivel.altura(174.6) + 0.05, 0.0), 1.0); await _seg(0.4); r.append("no pátio, sem luta: %s" % ("convida" if Game.hud.oferta != "" else "não convida")); m._arena(Vector2(168, 198.5), 13.0); var e := c.cria("golem", Vector3(180.0, Game.nivel.altura(180.0), 0.0), {"arena": Vector2(168, 198.5)}) as GolemBoss; m.chefe_e = e; while e.estado == "nasce": await _quadro()
+	while e.estado not in ["anda", "esmaga", "varre"]: await _quadro()
+	var antes := e.estado; j.vida = 50.0; await _evento("usar"); await _seg(0.3); var parado := e.t; await _seg(0.6); var parou := is_equal_approx(e.t, parado); await _foto("lacuna_patio_meio"); var g: PaintGap = Game.nivel.lacunas.lanterna_patio_1; var s := 0.0
+	while (not g.feita or Game.cena) and s < 14.0: await _quadro(); s += 1.0 / 60.0
+	var preso := e.estado; var seg := 0.0; await _foto("lacuna_patio_luz"); while e.estado == "luz" and seg < 9.0: await _quadro(); seg += 1.0 / 60.0
+	r.append("golem em %s: %s enquanto se pinta, depois %s por %.1f s; vida 50 -> %d" % [antes, "parado" if parou else "ANDANDO", preso, seg, int(j.vida)]); ok = ok and parou and preso == "luz" and seg > 2.0 and j.vida >= 79.0
+	m._apaga_acesas(); await _seg(0.2); var v: PaintGap = Game.nivel.lacunas.lanterna_patio_1; r.append("recomeçou a luta: %s" % ("apagada de novo" if not v.feita and "lanterna_patio_1" not in d.lacunas else "SEGUE ACESA")); ok = ok and not v.feita
+	_nota(ok, "lacunas", "; ".join(r)); await _limpa(); m.chefe_e = null; m.em_luta = false; Game.auto = auto; m.rito.sozinho = false; j.limite = lim; j.aparece(base, 1.0); Game.cam.salta(); await _seg(0.3)

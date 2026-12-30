@@ -17,18 +17,18 @@ var lista: Array[Dictionary] = []
 var _voando: Array[Dictionary] = []
 static var _moldes := {}
 
-## Cada item: [peça, x, z, giro, escala, altura do chão].
+## Cada item: [peça, x, z, giro, escala, altura do chão, grupo]. Quem é de um grupo só quebra depois que a história pede (passo "quebra").
 func poe(itens: Array, nivel: WorldLevel) -> void:
 	for k in itens.size():
 		var q: Array = itens[k]; var no := WorldKit.peca(q[0], k); add_child(no); var y: float = q[5] if q.size() > 5 else 0.0
-		no.position = Vector3(q[1], nivel.altura(q[1]) + y, q[2]); no.rotation_degrees.y = q[3]; no.scale = Vector3.ONE * float(q[4]); no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON; no.visibility_range_end = 46.0; _guarda("b%d" % k, q[0], no, float(q[4]), true)
+		no.position = Vector3(q[1], nivel.altura(q[1]) + y, q[2]); no.rotation_degrees.y = q[3]; no.scale = Vector3.ONE * float(q[4]); no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON; no.visibility_range_end = 46.0; _guarda("b%d" % k, q[0], no, float(q[4]), true, q[6] if q.size() > 6 else "")
 	for tipo: String in TIPOS:                                                               # os que já enfeitam o caminho
 		for no: MeshInstance3D in nivel.pecas.get(tipo, []):
 			if no.position.z > -4.4 and no.position.z < 2.9: _guarda("c%s%d" % [tipo, roundi(no.position.x * 10.0)], tipo, no, no.scale.x, false)
 	refaz()
 
-func _guarda(id: String, tipo: String, no: MeshInstance3D, esc: float, meu: bool) -> void:
-	var f: Dictionary = TIPOS[tipo]; var d := {"id": id, "tipo": tipo, "no": no, "p": no.position, "r": float(f.r) * esc, "alto": float(f.alto) * esc, "vivo": true, "cs": null, "caindo": false, "vy": 0.0}
+func _guarda(id: String, tipo: String, no: MeshInstance3D, esc: float, meu: bool, grupo := "") -> void:
+	var f: Dictionary = TIPOS[tipo]; var d := {"id": id, "tipo": tipo, "no": no, "p": no.position, "r": float(f.r) * esc, "alto": float(f.alto) * esc, "vivo": true, "cs": null, "caindo": false, "vy": 0.0, "grupo": grupo, "trava": grupo != "", "golpes": 2 if grupo != "" else 1}
 	if meu and f.get("firme", false):
 		var c := StaticBody3D.new(); c.collision_layer = 1; c.collision_mask = 0; var cs := CollisionShape3D.new(); var b := CylinderShape3D.new(); b.radius = d.r * 0.92; b.height = d.alto; cs.shape = b; cs.position.y = d.alto / 2.0; c.add_child(cs); add_child(c); c.position = no.position; d.cs = cs
 	lista.append(d)
@@ -38,13 +38,20 @@ func refaz() -> void:
 	for q: Dictionary in _voando: q.no.queue_free()
 	_voando.clear()
 
+## Os que a história guarda: soltos, podem ser quebrados.
+func do_grupo(grupo: String) -> Array[Dictionary]: return lista.filter(func(d: Dictionary) -> bool: return d.grupo == grupo and d.vivo)
+func destrava(grupo: String) -> void: for d: Dictionary in lista: if d.grupo == grupo: d.trava = false
+## A história já passou por aqui: some sem alarde.
+func tira(grupo: String) -> void:
+	for d: Dictionary in do_grupo(grupo): d.vivo = false; d.no.visible = false; if d.cs: d.cs.disabled = true
+
 func inteiros(de: float, ate: float) -> int: return lista.filter(func(d: Dictionary) -> bool: return d.vivo and d.p.x > de and d.p.x < ate).size()
 
 ## O mais perto dele, para a mão achar o alvo.
 func perto(p: Vector3, lado: float, alcance: float) -> Dictionary:
 	var melhor := {}; var nota := alcance
 	for d: Dictionary in lista:
-		if not d.vivo or absf(d.no.position.x - p.x) > alcance + 1.0: continue
+		if not d.vivo or d.trava or absf(d.no.position.x - p.x) > alcance + 1.0: continue
 		var q: Vector3 = d.no.position - p; if q.y > 1.6: continue
 		q.y = 0.0; var l := q.length() - float(d.r); if q.x * lado < -0.25: l += 1.2
 		if l < nota: nota = l; melhor = d
@@ -54,7 +61,7 @@ func perto(p: Vector3, lado: float, alcance: float) -> Dictionary:
 func toca(a: Vector3, b: Vector3, r: float, de: Vector3) -> int:
 	var n := 0; var x0 := minf(a.x, b.x) - r - 0.6; var x1 := maxf(a.x, b.x) + r + 0.6
 	for d: Dictionary in lista:
-		if not d.vivo or d.no.position.x < x0 or d.no.position.x > x1: continue
+		if not d.vivo or d.trava or d.no.position.x < x0 or d.no.position.x > x1: continue
 		var p: Vector3 = d.no.position * FUNDO; var q := Geometry3D.get_closest_points_between_segments(a * FUNDO, b * FUNDO, p + Vector3(0, d.r * 0.5, 0), p + Vector3(0, maxf(d.alto - d.r * 0.5, d.r * 0.6), 0))
 		if q[0].distance_to(q[1]) < r + float(d.r): quebra(d, de); n += 1
 	return n
@@ -62,11 +69,12 @@ func toca(a: Vector3, b: Vector3, r: float, de: Vector3) -> int:
 ## Explosões e pancadas de monstro.
 func estoura(p: Vector3, r: float) -> int:
 	var n := 0
-	for d: Dictionary in lista: if d.vivo and absf(d.no.position.x - p.x) < r + 1.0 and (d.no.position + Vector3(0, float(d.alto) * 0.5, 0)).distance_to(p) < r + float(d.r): quebra(d, p, false); n += 1
+	for d: Dictionary in lista: if d.vivo and not d.trava and absf(d.no.position.x - p.x) < r + 1.0 and (d.no.position + Vector3(0, float(d.alto) * 0.5, 0)).distance_to(p) < r + float(d.r): quebra(d, p, false); n += 1
 	return n
 
 func quebra(d: Dictionary, de: Vector3, dele := true) -> void:
 	if not d.vivo: return
+	d.golpes -= 1; if d.golpes > 0: _racha(d, de); return
 	d.vivo = false; var f: Dictionary = TIPOS[d.tipo]; var no: MeshInstance3D = d.no; var p := no.position; var meio := p + Vector3(0, float(d.alto) * 0.5, 0); no.visible = false; if d.cs: d.cs.set_deferred("disabled", true)
 	var dir := p - de; dir.y = 0.0; dir = dir.normalized() if dir.length() > 0.05 else Vector3.RIGHT; Game.dados.quebrados.append(d.id); Game.dados.quebras = int(Game.dados.quebras) + 1
 	_parte(d, dir); var fx := Game.combate.fx; var cor := Game.missoes == null or p.x < Game.missoes.frente or p.distance_to(Game.jogador.global_position) < Game.jogador.aura
@@ -76,6 +84,12 @@ func quebra(d: Dictionary, de: Vector3, dele := true) -> void:
 	for o: Dictionary in lista:                                                              # quem estava em cima cai, e quebra ao chegar no chão
 		if o.vivo and o.no.position.y > p.y + float(d.alto) * 0.7 and Vector2(o.no.position.x - p.x, o.no.position.z - p.z).length() < float(d.r) + float(o.r) * 0.6: o.caindo = true; o.vy = 1.0; if o.cs: o.cs.set_deferred("disabled", true)
 	quebrou.emit(d.tipo)
+
+## Pregado pela história: o primeiro golpe só sacode e levanta o pó de anos.
+func _racha(d: Dictionary, de: Vector3) -> void:
+	var f: Dictionary = TIPOS[d.tipo]; var no: MeshInstance3D = d.no; var s := signf(no.position.x - de.x); var tw := create_tween(); Sound.toca(f.som, -9.0, 1.45); Game.congela(0.03); Game.cam.treme(0.12)
+	Game.combate.fx.respingo(no.position + Vector3(0, float(d.alto) * 0.6, 0.3), Vector3.UP, 2.6, 10, f.po, 0.07, 0.6)
+	for k in 4: tw.tween_property(no, "rotation:z", -s * [0.10, -0.06, 0.03, 0.0][k], 0.055)
 
 ## Sempre sai alguma coisa: gotas de cor e, uma vez em vinte, a dourada. A primeira dourada chega no máximo no 12º.
 func _brinde(d: Dictionary, meio: Vector3, dir: Vector3) -> void:
