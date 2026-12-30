@@ -3,7 +3,7 @@ extends HandGame
 
 const JANELA := 0.17
 func _cena(p: Dictionary) -> void:
-	var t: Array = p.tambor; var c := m.bichos.ponto(t[0], t[2]) + Vector3(0, t[1], 0); var antes := m.festa.por_seg; m.festa.por_seg = 0.0; await comeca(m.bichos.ponto(p.x, p.z), c); cam.cena(c + Vector3(-0.2, -0.35, 9.2), c + Vector3(-0.2, -1.0, 0), 1.0, 38.0); hud.dica("atacar", "Bater quando o anel fechar")
+	var t: Array = p.tambor; var c := m.bichos.ponto(t[0], t[2]) + Vector3(0, t[1], 0); var antes := m.festa.por_seg; m.festa.por_seg = 0.0; await comeca(m.bichos.ponto(p.x, p.z), c); cam.cena(c + Vector3(-0.2, 0.35, 9.2), c + Vector3(-0.2, -0.25, 0), 1.0, 38.0); hud.dica("atacar", "Bater quando o anel fechar")
 	var b := WorldKit.peca("baquetas"); Game.nivel.add_child(b); b.global_position = j.corpo.ponta_da_pena(); b.scale = Vector3.ONE * 0.2; var pronto := c + Vector3(0, 0.1, 1.1); var tw := b.create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); tw.tween_property(b, "global_position", pronto, 0.7); tw.tween_property(b, "scale", Vector3.ONE * 1.6, 0.7); Sound.toca("invoca", -5.0); fx.respingo(b.global_position, Vector3.UP, 3.0, 14, InkFx.AZUL, 0.07, 0.5); await espera(0.9)
 	var anel := RingTime.new(0.85); Game.nivel.add_child(anel); anel.global_position = c + Vector3(0, 0, 0.35); var bons := 0; var seguidos := 0; var fora := 0; var passo_: float = 1.0 / float(p.por_seg)
 	for i in int(p.n):
