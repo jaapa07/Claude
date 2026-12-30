@@ -11,6 +11,20 @@
 	"esquiva": {"janela": 0.26, "tinta": 16.0, "brilho": 14.0, "lento": 0.30, "ritmo": 0.20, "folego": 0.55, "palavra": "por um fio!"},
 	"volta": {"cai": 0.34, "cobre": 0.28, "mostra": 0.68, "lava": 0.30, "resto": 1.3, "surdo": 0.50},
 	"retoque": {"espera": 0.20, "seg": 0.75, "custo": 30.0, "cura": 28.0, "ensina": 0.5},
+	"fraquezas": {
+		"vantagem": 1.6, "desvantagem": 0.7, "avisa": 2.6, "ensina_apos": 4,
+		"golpes": {
+			"corte": {"nome": "corte", "icone": "corte", "vale": ["corte1", "corte2", "giro"]},
+			"ponta": {"nome": "ponta", "icone": "lanca", "vale": ["estocada", "volta"]},
+			"devolve": {"nome": "devolver", "icone": "devolve", "vale": ["devolvido"]}
+		},
+		"monstros": {
+			"mancha_viva": {"jeito": "rápida", "teme": ["corte", "onca", "golem"], "aguenta": ["ponta", "espada", "olho"]},
+			"olho": {"jeito": "de longe", "teme": ["devolve", "onca", "mancha_viva"], "aguenta": ["defensor", "golem"]},
+			"golem": {"jeito": "pesado", "teme": ["ponta", "espada", "defensor", "olho"], "aguenta": ["corte", "onca", "mancha_viva"]},
+			"caco": {"como": "golem"}
+		}
+	},
 	"pincelada": {"dano": 6.0, "alcance": 1.35, "dur": 0.30, "rastro": 0.30},
 	"gotas": {"tinta": 2.0, "tinta_solta": 3.0, "tinta_grupo": 6.0, "seguida": 1.5, "dourada": 5.0, "escala": [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]},
 	"potes": {"chance": 0.05, "garantido": 12, "capim": 0.10},
@@ -19,6 +33,7 @@
 		"esquiva": "Por um fio! Saia bem na hora do golpe e o meu pote enche.",
 		"retoque": "Segure o livro. A tinta que luta também fecha ferida.",
 		"mancha": "Cinco manchas, e a tinta estoura sozinha.",
+		"fraqueza": "Cada monstro teme um golpe e aguenta outro. Eu anoto na página dele.",
 		"dourada": "Uma gota dourada! O pote ficou maior."
 	}
 }

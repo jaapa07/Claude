@@ -215,7 +215,7 @@
 	{"tipo": "ir", "x": 166.4},
 	{"tipo": "voz", "quem": "tinta", "texto": "Ali, atrás da coluna. É a sombra dele."},
 	{"tipo": "ir", "x": 171.6},
-	{"tipo": "chefe", "quem": "golem", "objetivo": "Proteja o menino", "avisos": [{"seg": 7.0, "quem": "tinta", "ate": "lanterna_patio_1", "texto": "As lanternas do pátio estão apagadas. Chegue perto de uma e pinte!"}], "x": 183.0, "arena": [168.0, 198.5], "volta_x": 174.5,
+	{"tipo": "chefe", "quem": "golem", "objetivo": "Proteja o menino", "avisos": [{"seg": 7.0, "quem": "tinta", "ate": "lanterna_patio_1", "texto": "As lanternas do pátio estão apagadas. Chegue perto de uma e pinte!"}, {"seg": 15.0, "quem": "tinta", "texto": "Corte não entra em barro. A ponta entra. A espada também."}], "x": 183.0, "arena": [168.0, 198.5], "volta_x": 174.5,
 		"entrada": [["tinta", "O rosto do menino está dentro dele. O do velho também."], ["heroi", "Fique atrás de mim."], ["tinta", "Ele é só uma sombra. Não consegue ouvir."], ["heroi", "Não importa. Eu consigo."]],
 		"cenas": [{"nome": "defender", "vida": 0.40, "quem": "menino",
 			"antes": [["tinta", "Ele vai derrubar tudo. {heroi}, sai daí!"], ["heroi", "O menino está atrás de mim."], ["tinta", "Você não aguenta esse golpe! Corre!"]],
@@ -243,6 +243,9 @@
 ]},
 
 {"id": "azul", "titulo": "O Azul Primeiro", "inicio": {"x": 177.0}, "passos": [
+	{"tipo": "voz", "quem": "tinta", "texto": "Os cacos dele ainda obedecem à Sombra. E ela não quer você lá dentro."},
+	{"tipo": "objetivo", "texto": "Abra caminho até o castelo"},
+	{"tipo": "luta", "arena": [176.2, 190.4], "volta_x": 177.8, "dist": 11.2, "ondas": [[["mancha_viva", 181.6, 0.6], ["respingo", 183.4, -0.5], ["mancha_viva", 184.6, -0.9], ["respingo", 186.0, 0.5]], [["caco", 183.4, 0.0], ["olho", 186.4, -0.6], ["mancha_viva", 178.6, 0.7]]]},
 	{"tipo": "musica", "nome": "exploracao"},
 	{"tipo": "objetivo", "texto": "Entre no castelo"},
 	{"tipo": "ir", "x": 182.8, "raio": 0.9, "perto": true},

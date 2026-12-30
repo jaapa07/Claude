@@ -13,6 +13,7 @@ const PULO := 8.4
 const SOBE := 20.0
 const DESCE := 31.0
 const FAIXA := Vector2(-2.7, 2.5)              # profundidade por onde se anda
+const PARADO := 48.0                           # graus que ele vira para o lado quando está parado: daí ainda se vê o rosto
 
 var corpo := HeroBody.new()
 var arma := MindWeapon.new()
@@ -69,7 +70,7 @@ func livre() -> bool: return estado == LIVRE and not Game.cena and not Game.menu
 
 ## Põe o Sakray em um lugar, sem rastro do caminho.
 func aparece(p: Vector3, l := 1.0) -> void:
-	global_position = p; velocity = Vector3.ZERO; lado = l; _seguro = p; _yaw = deg_to_rad(64.0) * l; corpo.rotation.y = _yaw
+	global_position = p; velocity = Vector3.ZERO; lado = l; _seguro = p; _yaw = deg_to_rad(PARADO) * l; corpo.rotation.y = _yaw
 	reset_physics_interpolation(); corpo.reinicia_molas(); arma.reinicia(); pincel.reinicia()
 
 # ---------------------------------------------------------------- cenas
@@ -255,7 +256,7 @@ func _anima(dt: float, quer: Vector2) -> void:
 			if _pouso <= 0.0 or v > 0.8: corpo.base("loco", 0.10)
 		elif velocity.y < -1.0 and _coyote <= 0.0: corpo.base("cair", 0.18)
 	if estado == LIVRE: mx.alvo_corpo = 1.0 if v < 0.4 and is_on_floor() and mx.alvo_cima > 0.5 else 0.0
-	var yaw := deg_to_rad(64.0) * lado
+	var yaw := deg_to_rad(PARADO) * lado
 	if olha_para != null: yaw = olha_para
 	elif v > 0.4 and estado != DANO and (absf(quer.x) + absf(quer.y) > 0.1 or estado == ESQUIVA):
 		yaw = atan2(velocity.x, velocity.z)

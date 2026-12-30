@@ -10,6 +10,8 @@ var _folha: AtlasTexture
 var _pulso := 0.0
 var _antes := true
 var _t := 0.0
+var _serve := false                            # tem por perto um monstro que teme esta página
+var _olha := 0.0
 
 func _init(tam := TAM) -> void: size = tam; custom_minimum_size = tam; mouse_filter = Control.MOUSE_FILTER_IGNORE; pivot_offset = tam / 2.0
 
@@ -21,7 +23,8 @@ func _process(dt: float) -> void:
 	if pagina != "" and Game.invocacoes:
 		var ok := Game.invocacoes.descanso.pronto(pagina)
 		if ok and not _antes: _pulso = 1.0
-		_antes = ok
+		_antes = ok; _olha -= dt
+		if _olha <= 0.0: _olha = 0.2; _serve = numero > 0 and ok and Game.invocacoes.impede(pagina) == "" and Weakness.serve(pagina)
 	queue_redraw()
 
 func _draw() -> void:
@@ -43,8 +46,14 @@ func _draw() -> void:
 	else:                                                                                            # custo
 		var g := Rect2(w - 37 * e, h - 41 * e, 40 * e, 40 * e); draw_texture_rect(UiKit.icone("gota"), g.grow(3 * e), false, UiKit.TINTA); draw_texture_rect(UiKit.icone("gota"), g, false, Color("e0483c") if sem else Color("2f8bff")); var c := str(int(fi.custo)); var m := f.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); draw_string_outline(f, Vector2(g.get_center().x - m.x / 2, h - 11 * e), c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), int(6 * e), UiKit.TINTA); draw_string(f, Vector2(g.get_center().x - m.x / 2, h - 11 * e), c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), Color.WHITE)
 	if _pulso > 0.0: draw_rect(r.grow(7.0 * e * (1.0 - _pulso)), Color(0.55, 0.85, 1.0, _pulso), false, 3.0 * e)
+	if _serve: _alvo(r, e)
 	if marcada: draw_rect(r.grow(4 * e), UiKit.OURO, false, 4 * e)
 	_numero(e, f)
+
+## Esta página pega em cheio alguém que está ali: moldura dourada e um alvo no canto.
+func _alvo(r: Rect2, e: float) -> void:
+	var b := 0.5 + 0.5 * sin(_t * 5.0); draw_rect(r.grow((3.0 + 2.0 * b) * e), UiKit.TINTA, false, 9.0 * e); draw_rect(r.grow((3.0 + 2.0 * b) * e), Color(Weakness.CHEIO.lightened(0.25 * b), 1.0), false, 5.5 * e)
+	var o := Vector2(size.x - 6 * e, 8 * e); draw_circle(o, 19 * e, UiKit.TINTA); draw_circle(o, 16.5 * e, Weakness.CHEIO.lightened(0.25 * b)); draw_arc(o, 10.0 * e, 0.0, TAU, 28, Color("7a3000"), 3.2 * e, true); draw_circle(o, 4.2 * e, Color("7a3000"))
 
 func _numero(e: float, f: Font) -> void:
 	if numero <= 0 or Game.toque: return

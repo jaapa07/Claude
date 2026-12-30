@@ -3,12 +3,13 @@ extends Node3D
 ## Tudo que acerta e é acertado: armas, golpes dos monstros, orbes, escolha de alvo e efeitos de impacto.
 
 signal venceu(e: InkEnemy)
-const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
+const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
 var inimigos: Array[InkEnemy] = []
 var fx := InkFx.new()
 var orbes: Array[InkOrb] = []
 var traco: LiveStroke                          # a sequência de golpes misturados
 var tracos: InkTraits                          # os traços que ele escolheu guardar (data/tracos.json)
+var fraquezas: Weakness                        # o golpe que cada monstro teme e o que ele aguenta
 var sem_mouse := false                         # testes automáticos
 var coisas: Breakables                         # vasos, barris e caixotes do caminho
 var capim: GrassCutter
@@ -17,7 +18,7 @@ var gotas: ColorDrops
 func _ready() -> void:
 	add_child(fx)
 	Game.combate = self
-	traco = LiveStroke.new(); add_child(traco); tracos = InkTraits.new(); add_child(tracos)
+	traco = LiveStroke.new(); add_child(traco); tracos = InkTraits.new(); add_child(tracos); fraquezas = Weakness.new(); add_child(fraquezas)
 
 func cria(tipo: String, p: Vector3, opcoes := {}) -> InkEnemy:
 	var e: InkEnemy = load(TIPOS[tipo]).new()
@@ -80,9 +81,10 @@ func arma_toca(a: Vector3, b: Vector3, r: float, dano: float, forca: float, ja: 
 ## `sozinho`: o golpe é de uma invocação. Ela não para o tempo, senão o Sakray perderia quadros de resposta por golpes que não são dele.
 func acerta(e: InkEnemy, dano: float, forca: float, onde: Vector3, de: Vector3, sozinho := false, golpe := "") -> void:
 	var dir := e.centro() - de; dir.y = 0.0; dir = dir.normalized() if dir.length() > 0.01 else Vector3.RIGHT
-	onde.z += 0.35; dano = tracos.dano(e, dano, golpe); e.recebe(dano, dir, forca); tracos.acertou(e, golpe); fx.clarao(onde, 1.1 + forca * 0.12, 0.15, 1.1, 1.3); fx.respingo(onde, dir + Vector3(0, 0.35, 0.2), 4.0 + forca * 0.6, 12 + int(forca), e.tinta(), 0.12)
-	if not sozinho: Game.congela(0.035 + 0.008 * forca)
-	Game.cam.treme((0.12 + 0.045 * forca) * (0.45 if sozinho else 1.0)); Sound.toca("impacto", -5.0 if sozinho else 0.0, randf_range(0.92, 1.1)); traco.conta(golpe if golpe not in InkTraits.ECOS else ""); Game.jogador.tinta.soma(1.6 * traco.vale("tinta")); Game.jogador.soma_brilho((2.6 + forca * 0.3) * traco.vale("brilho"))
+	var q := Weakness.quanto(e.tipo, golpe); onde.z += 0.35; dano = tracos.dano(e, dano * Weakness.vale(q), golpe); e.recebe(dano, dir, forca); tracos.acertou(e, golpe); fx.clarao(onde, (1.1 + forca * 0.12) * (0.6 if q < 0 else 1.0), 0.15, 1.1, 1.3); fx.respingo(onde, dir + Vector3(0, 0.35, 0.2), 4.0 + forca * 0.6, (12 + int(forca)) / (3 if q < 0 else 1), e.tinta(), 0.12)
+	if q != 0: fraquezas.marca(e, q, onde, dir, sozinho)
+	if not sozinho: Game.congela(0.035 + 0.008 * forca + (0.03 if q > 0 else 0.0))
+	Game.cam.treme((0.12 + 0.045 * forca) * (0.45 if sozinho else 1.0)); Sound.toca("impacto", (-5.0 if sozinho else 0.0) - (7.0 if q < 0 else 0.0), randf_range(0.92, 1.1)); traco.conta(golpe if golpe not in InkTraits.ECOS else ""); Game.jogador.tinta.soma(1.6 * traco.vale("tinta")); Game.jogador.soma_brilho((2.6 + forca * 0.3) * traco.vale("brilho"))
 
 ## Dano em área (portais, golens, explosões do lado do Sakray).
 func explode(p: Vector3, r: float, dano: float, forca: float, golpe := "") -> void:

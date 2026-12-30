@@ -9,6 +9,7 @@ var _bateu := false
 var _seq := 0
 var _folego := 1.0
 var fase := 1
+var menor := false                             # um caco dele (shard_enemy.gd): sem segunda metade, sem espinhos no chão e com menos alcance
 var espera_cena := false                       # a história segura o golpe (despertar do Defensor)
 var _ondas: Array = []
 var _chuva := 0
@@ -21,6 +22,9 @@ func _corpo() -> void:
 	param("solto", 0.05); ap.play("parado")
 
 func toca(nome: String, fade := 0.2, vel_ := 1.0) -> void: ap.stop(true); ap.play(nome, fade); ap.speed_scale = vel_
+func _k() -> float: return 0.6 if menor else 1.0
+func _voz(db := 0.0, tom := 1.0) -> void: Sound.toca("golem", db - (7.0 if menor else 0.0), tom * (1.45 if menor else 1.0))
+func _atras() -> float: return ATRAS * (0.35 if menor else 1.0)
 func mao(l := "L") -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("hand_" + l)).origin
 
 func _entra(e: String) -> void:
@@ -29,10 +33,10 @@ func _entra(e: String) -> void:
 		"nasce": toca("desperta", 0.05)
 		"espera": toca("parado"); _folego = randf_range(0.5, 1.0) * (0.75 if fase > 1 else 1.0)
 		"anda": toca("anda", 0.25, 1.25)
-		"esmaga": toca("esmaga", 0.15, 1.0 if fase == 1 else 1.15); Sound.toca("golem")
-		"varre": toca("varre", 0.15); Sound.toca("golem", -2.0, 1.15)
+		"esmaga": toca("esmaga", 0.15, 1.0 if fase == 1 else 1.15); _voz()
+		"varre": toca("varre", 0.15); _voz(-2.0, 1.15)
 		"chuva": toca("desperta", 0.2, 1.4); _chuva = 0; Sound.toca("golem", 0.0, 0.8)
-		"tonto": toca("atordoado", 0.2); param("energia", 0.5); Sound.toca("golem", -6.0, 0.7)
+		"tonto": toca("atordoado", 0.2); param("energia", 0.5); _voz(-6.0, 0.7)
 		"luz": toca("parado", 0.35, 0.6); param("energia", 0.3); Sound.toca("golem", -7.0, 0.62)
 		"caido": toca("atordoado", 0.4); alvejavel = false; vel = Vector3.ZERO
 		"ergue": toca("esmaga", 0.3, 0.42)
@@ -45,31 +49,31 @@ func _ia(dt: float) -> void:
 	if estado not in ["esmaga", "varre", "luz"] or t < 0.5 and estado != "luz": vira_para(j.global_position, dt, 4.0)
 	match estado:
 		"espera":
-			vel = vel.move_toward(Vector3(0, 0, clampf((d.z - ATRAS) * 2.0, -1.4, 1.4)), dt * 9.0)
+			vel = vel.move_toward(Vector3(0, 0, clampf((d.z - _atras()) * 2.0, -1.4, 1.4)), dt * 9.0)
 			if espera_cena or Game.cena: return
-			if fase == 1 and vida < vida_max * 0.55: fase = 2; muda("chuva"); return
+			if fase == 1 and not menor and vida < vida_max * 0.55: fase = 2; muda("chuva"); return
 			if t > _folego:
 				_seq += 1
-				if l > 3.7 and _seq % 4 != 0: muda("anda")
+				if l > 3.7 * _k() and _seq % 4 != 0: muda("anda")
 				elif fase > 1 and _seq % 4 == 0: muda("chuva")
-				else: muda("varre" if l < 2.6 and randf() < 0.55 else "esmaga")
+				else: muda("varre" if l < 2.6 * _k() and randf() < 0.55 else "esmaga")
 		"anda":
-			vel = vel.move_toward(Vector3(d.x, 0, d.z - ATRAS).normalized() * ficha.velocidade * 1.6 * pr, dt * 5.0)
-			if fmod(t, 0.56) < dt: Game.cam.treme(0.16); Sound.toca("passo_golem", -4.0)
-			if l < 3.1: muda("varre" if randf() < 0.45 else "esmaga")
+			vel = vel.move_toward(Vector3(d.x, 0, d.z - _atras()).normalized() * ficha.velocidade * 1.6 * pr, dt * 5.0)
+			if fmod(t, 0.56) < dt: Game.cam.treme(0.05 if menor else 0.16); Sound.toca("passo_golem", -13.0 if menor else -4.0, 1.3 if menor else 1.0)
+			if l < 3.1 * _k(): muda("varre" if randf() < 0.45 else "esmaga")
 			elif t > 2.6: muda("esmaga" if l < 6.5 else "espera")
 		"esmaga":
 			var bate := 0.95 / pr; vel = vel.move_toward(Vector3.ZERO, dt * 9.0); param("energia", 1.0 + 2.6 * smoothstep(0.2, bate, t) * float(t < bate))
 			if t >= bate and not _bateu:
-				_bateu = true; var p := Vector3(global_position.x + lado * 2.2 * escala, chao(), global_position.z + 0.5); Game.cam.treme(1.0); Game.congela(0.06); Sound.toca("pancada"); Game.combate.fx.respingo(p + Vector3(0, 0.2, 0), Vector3.UP, 7.0, 26, InkFx.SOMBRA, 0.2, 0.8); Game.combate.fx.onda(p, 3.4, Color("a34bff"), 0.6); Game.combate.fx.mancha(p, 3.6, InkFx.SOMBRA, 3.0)
-				var r := Game.combate.golpe_em(p + Vector3(0, 0.6, 0), 1.35, ficha.dano + 6.0, global_position)
+				_bateu = true; var p := Vector3(global_position.x + lado * 2.2 * escala, chao(), global_position.z + 0.5); Game.cam.treme(0.4 if menor else 1.0); Game.congela(0.06 * _k()); Sound.toca("pancada", -5.0 if menor else 0.0, 1.25 if menor else 1.0); Game.combate.fx.respingo(p + Vector3(0, 0.2, 0), Vector3.UP, 7.0, 26, InkFx.SOMBRA, 0.2, 0.8); Game.combate.fx.onda(p, 3.4 * _k(), Color("a34bff"), 0.6); Game.combate.fx.mancha(p, 3.6 * _k(), InkFx.SOMBRA, 3.0)
+				var r := Game.combate.golpe_em(p + Vector3(0, 0.6, 0), 1.35 * _k(), ficha.dano + 6.0 * _k(), global_position)
 				if r == "aparou": muda("tonto"); return
-				for s: float in ([lado] if fase == 1 else [lado, -lado]): _ondas.append({"x": p.x, "s": s, "n": 0, "t": 0.0})
+				for s: float in ([] if menor else [lado] if fase == 1 else [lado, -lado]): _ondas.append({"x": p.x, "s": s, "n": 0, "t": 0.0})
 			if t > 1.9 / pr: muda("espera")
 		"varre":
-			vel = vel.move_toward(Vector3(lado * 1.6, 0, clampf(d.z - ATRAS, -0.8, 0.8)) if t > 0.4 and t < 0.8 else Vector3.ZERO, dt * 12.0); param("energia", 1.0 + 2.2 * smoothstep(0.1, 0.6, t) * float(t < 0.84))
+			vel = vel.move_toward(Vector3(lado * 1.6, 0, clampf(d.z - _atras(), -0.8, 0.8)) if t > 0.4 and t < 0.8 else Vector3.ZERO, dt * 12.0); param("energia", 1.0 + 2.2 * smoothstep(0.1, 0.6, t) * float(t < 0.84))
 			if t > 0.62 and t < 0.86 and not _bateu:
-				var r := Game.combate.golpe_em(global_position + Vector3(lado * 1.7 * escala, 0.95, 0.4), 1.45, ficha.dano, global_position)
+				var r := Game.combate.golpe_em(global_position + Vector3(lado * 1.7 * escala, 0.95 * _k(), 0.4 * _k()), 1.45 * _k(), ficha.dano, global_position)
 				if r != "longe": _bateu = true
 				if r == "aparou": muda("tonto"); return
 			if t > 1.45: muda("espera")

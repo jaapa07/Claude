@@ -77,13 +77,33 @@ func _paginas(esc: Color) -> void:
 			if k == _i: var m := ReferenceRect.new(); m.border_color = UiKit.OURO; m.border_width = 4; m.editor_only = false; m.position = r.position - Vector2(4, 4); m.size = r.size + Vector2(8, 8); m.mouse_filter = Control.MOUSE_FILTER_IGNORE; _esq.add_child(m)
 		_areas.append([_esq, r, _escolhe.bind(k)])
 	_contador(esc); var pg := escolhida(); var fi := SummonManager.ficha(pg)
-	if not Game.tem(pg): _txt(_dir, "Página em branco", Vector2(36, 60), 40, UiKit.CINZA, "titulo", 430, true); _vulto(_dir, pg, Rect2(76, 128, 348, 214), 0.15); _txt(_dir, _imagens(pg, true), Vector2(50, 366), 28, UiKit.CINZA, "historia", 400, true); return
-	var t: Texture2D = load("res://assets/parchment/%s.png" % pg); var h := 156.0; var w := minf(h * t.get_width() / float(t.get_height()), 330.0); h = w * t.get_height() / float(t.get_width()); _dir.add_child(UiKit.figura(t, Rect2(250 - w / 2, 32 + (156 - h) / 2, w, h))); _txt(_dir, fi.titulo, Vector2(36, 188), 42, esc, "titulo", 430, true); var d := _txt(_dir, fi.descricao, Vector2(46, 246), 24, esc, "historia", 412, true); d.add_theme_constant_override("line_spacing", -5)
+	if not Game.tem(pg):
+		_txt(_dir, "Página em branco", Vector2(36, 40), 38, UiKit.CINZA, "titulo", 430, true); _vulto(_dir, pg, Rect2(86, 96, 328, 190), 0.15); _txt(_dir, _imagens(pg, true), Vector2(31, 292), 23, UiKit.CINZA, "historia", 438, true)
+		if _conhece(pg): _sinais("Teme", _uteis(Weakness.ficha(pg).get("teme", [])), Vector2(44, 374), UiKit.VERMELHO, 46.0, true); _sinais("Aguenta", _uteis(Weakness.ficha(pg).get("aguenta", [])), Vector2(44, 454), UiKit.CINZA, 40.0, true)
+		return
+	var t: Texture2D = load("res://assets/parchment/%s.png" % pg); var h := 126.0; var w := minf(h * t.get_width() / float(t.get_height()), 330.0); h = w * t.get_height() / float(t.get_width()); _dir.add_child(UiKit.figura(t, Rect2(250 - w / 2, 26 + (126 - h) / 2, w, h))); _txt(_dir, fi.titulo, Vector2(36, 148), 42, esc, "titulo", 430, true); var d := _txt(_dir, fi.descricao, Vector2(46, 204), 24, esc, "historia", 412, true); d.add_theme_constant_override("line_spacing", -5)
+	var x0 := _sinais("Vence", Weakness.vence(pg), Vector2(50, 306), Color("8c5a10")); _sinais("Teme", _uteis(Weakness.ficha(pg).get("teme", [])), Vector2(x0 + 14.0, 306), UiKit.VERMELHO)
 	var k0 := [["gota", str(int(fi.custo)), "tinta"], ["sol", "%d s" % int(fi.duracao), "em cena"], ["livro", "%d s" % int(fi.descanso), "descanso"]]
 	for k in 3: var x := 56 + k * 136; _dir.add_child(UiKit.figura(UiKit.icone(k0[k][0]), Rect2(x, 372, 34, 34), Color("2450b8"))); _txt(_dir, k0[k][1], Vector2(x + 38, 362), 27, esc, "interface"); _txt(_dir, k0[k][2], Vector2(x + 38, 390), 21, UiKit.CINZA, "interface")
 	_botao(_dir, "Chamar", Rect2(50, 428, 196, 72), Color("1d47b8"), _chama)
 	for k in 4: var ja: bool = Game.invocacoes.atalho(k) == pg; _botao(_dir, str(k + 1), Rect2(258 + k * 52, 436, 50, 56), Color("b8862a") if ja else UiKit.CINZA, _guarda.bind(k))
 	_txt(_dir, "guardar no atalho", Vector2(258, 494), 22, UiKit.CINZA, "interface", 208, true)
+
+## Uma linha de símbolos: quem esta página vence, o golpe que o monstro teme e o que ele aguenta. Devolve onde ela acaba.
+func _sinais(nome: String, l: Array, p: Vector2, cor: Color, tam := 38.0, legenda := false) -> float:
+	if l.is_empty(): return p.x
+	_txt(_dir, nome, p + Vector2(0, tam / 2.0 - 21.0), 27, cor, "titulo"); var x := p.x + (118.0 if legenda else UiKit.fonte("titulo").get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 10.0); var golpes: Dictionary = Weakness.tabela().golpes
+	for q: String in l:
+		var r := Rect2(x, p.y, tam, tam)
+		if golpes.has(q): _dir.add_child(UiKit.figura(UiKit.icone(golpes[q].icone), r, UiKit.TINTA))
+		else: _vulto(_dir, q, r, 0.92)
+		if legenda: _txt(_dir, golpes[q].nome if golpes.has(q) else UiKit.titulo_da(q).get_slice(" ", 0), Vector2(x + tam / 2.0 - 47.0, p.y + tam - 5.0), 20, UiKit.CINZA, "interface", 94.0, true)
+		x += 96.0 if legenda else tam + 6.0
+	return x
+
+## Só o que ele já tem na mão: os golpes da lança e as páginas que ganhou.
+func _uteis(l: Array) -> Array: return l.filter(func(q: String) -> bool: return Weakness.tabela().golpes.has(q) or Game.tem(q))
+func _conhece(tipo: String) -> bool: return int(Game.dados.imagens.get(tipo, 0)) > 0 or Game.combate.inimigos.any(func(e: InkEnemy) -> bool: return e.tipo == tipo)
 
 ## Os traços que ele escolheu, em selos. Os que ainda não vieram são só a marca no papel.
 func _tracos(esc: Color) -> void:

@@ -289,10 +289,10 @@ func _premia(g: Node3D) -> void:
 	var q: Dictionary = brindes.get("lacunas", {}).get(g.id, {}); var j := Game.jogador; if q.is_empty(): return
 	if q.has("vida"): Game.dados.vida_max = float(Game.dados.vida_max) + float(q.vida); Game.aviso.emit("Vida máxima +%d" % int(q.vida))
 	j.cura(999.0 if q.get("cheio", false) else float(q.get("cura", 0.0))); j.tinta.soma(999.0 if q.get("cheio", false) else float(q.get("tinta", 0.0))); if int(q.get("gotas", 0)) > 0: Game.combate.gotas.solta(g.global_position + Vector3(0, 1.4, 0.7), int(q.gotas))
-	var voz := Game.hud.voz
-	if q.has("voz") and em_luta: voz.ja(q.voz[0], q.voz[1])
-	elif q.has("voz") and not q.get("na_luta", false) and (g.que == "lanterna" or not voz.ocupada()): voz.fala(q.voz[0], q.voz[1])
-	if em_luta and q.has("prende") and chefe_e is GolemBoss: chefe_e.olha_luz(g.global_position, q.prende)
+	var voz := Game.hud.voz; var olham := Game.combate.inimigos.filter(func(e: InkEnemy) -> bool: return e is GolemBoss and e.vivo()) if em_luta and q.has("prende") else []
+	for e: GolemBoss in olham: e.olha_luz(g.global_position, q.prende)                     # o golem e os cacos dele foram feitos para vigiar a noite
+	if q.has("voz") and em_luta and (not q.has("prende") or not olham.is_empty()): voz.ja(q.voz[0], q.voz[1])
+	elif q.has("voz") and not em_luta and not q.get("na_luta", false) and (g.que == "lanterna" or not voz.ocupada()): voz.fala(q.voz[0], q.voz[1])
 	Game.mudou.emit()
 
 ## A luta recomeçou: as lanternas acesas nela se apagam, para valerem outra vez.

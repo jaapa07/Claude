@@ -123,6 +123,15 @@ go = d['gotas']; pede(sobe(go['escala']) and all(x % 12 in (0, 3, 5, 7, 10) and 
 po = d['potes']; pede(0 < po['chance'] <= 0.15 and 5 <= po['garantido'] <= 20 and 0 <= po['capim'] <= 0.3, 'potes')
 vo = d['volta']; pede(vo['cai'] + vo['cobre'] + vo['mostra'] + vo['lava'] <= 2.0, 'volta: quem cai precisa jogar de novo em até 2 s'); pede(0.3 <= vo['surdo'] <= vo['cai'] + vo['cobre'] + vo['mostra'], 'volta.surdo'); pede(0.6 <= vo['resto'] <= 2.5, 'volta.resto: tempo de ler')
 re_ = d['retoque']; pede(0.12 <= re_['espera'] <= 0.35 and 0.5 <= re_['seg'] <= 1.5, 'retoque: tempos'); pede(10 <= re_['cura'] <= 45 and 10 <= re_['custo'] <= 60, 'retoque: custo e cura'); pede(0.2 <= re_['ensina'] <= 0.8, 'retoque.ensina')
+fq = d['fraquezas']; golpes, mons = fq['golpes'], fq['monstros']; paginas = {os.path.basename(p)[:-5] for p in glob.glob('data/summons/*.tres')}; conta = set(re.findall(r'"(\w+)"', re.search(r'const DA_ARMA := \[(.*?)\]', scripts['scripts/combat/ink_traits.gd']).group(1))) | {'volta', 'devolvido', 'especial'}
+pede(1.3 <= fq['vantagem'] <= 2.0 and 0.5 <= fq['desvantagem'] <= 0.85, 'fraquezas: a diferença precisa ser sentida sem travar a luta')
+for k, v in golpes.items(): pede(os.path.exists('assets/ui/icones/%s.png' % v['icone']), 'fraquezas: golpe "%s" sem ícone' % k); pede(set(v['vale']) <= conta, 'fraquezas: "%s" fala de um golpe que não existe' % k); pede(len(v['nome']) <= 9, 'fraquezas: nome "%s" não cabe no livro' % v['nome'])
+for k, v in mons.items():
+    pede(os.path.exists('data/enemies/%s.tres' % k), 'fraquezas: monstro "%s" não existe' % k)
+    if 'como' in v: pede(v['como'] in mons, 'fraquezas: "%s" copia quem não existe' % k); continue
+    pede(set(v['teme'] + v['aguenta']) <= set(golpes) | paginas, 'fraquezas: "%s" fala de golpe ou página que não existe' % k); pede(not set(v['teme']) & set(v['aguenta']), 'fraquezas: "%s" teme e aguenta a mesma coisa' % k); pede(len(v['teme']) >= 2 and v['aguenta'], 'fraquezas: "%s" precisa temer dois golpes e aguentar um' % k)
+certos = [v for v in mons.values() if 'como' not in v]
+for r in ['corte', 'ponta'] + sorted(paginas): pede(any(r in v['teme'] for v in certos) and any(r in v['aguenta'] for v in certos), 'fraquezas: "%s" precisa vencer um monstro e sofrer com outro' % r)
 pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"', s)}
 for k in sorted(pedidos | set(d['ensina'])):
     t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)

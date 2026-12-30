@@ -115,6 +115,7 @@ func _fecha(cod: int) -> void:
 	if _ritmo: _conta_ritmo()
 	print("pelo caminho: %d coisas quebradas, %d gotas de cor (%d douradas), %d tufos cortados, %d desenhos: %s" % [_quebrou, _gotas, d.douradas, Game.combate.capim.cortados if Game.combate and Game.combate.capim else 0, d.lacunas.size(), d.lacunas])
 	print("traços: %s | agiram: %s | manchas estouradas: %d" % [d.tracos, _agiram, Game.combate.tracos.estouros if Game.combate else 0])
+	if Game.combate and Game.combate.fraquezas: print("golpes em cheio: %d | mal arranhou: %d" % [Game.combate.fraquezas.cheios, Game.combate.fraquezas.arranhoes])
 	print("traço vivo: x%d no melhor momento | esquivas por um fio: %d | retoques: %d" % [Game.combate.traco.melhor if Game.combate else 0, _por_um_fio, Game.jogador.retoque.vezes if Game.jogador else 0]); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
 
 # ---------------------------------------------------------------- ritmo: quanto tempo as mãos ficam paradas
@@ -301,9 +302,11 @@ func _luta_(dt: float) -> void:
 	if _convite() or _retoca(j, l > 3.6 and not perigo): return
 	if j.brilho >= 100.0 and l < 9.0 and j.is_on_floor(): if not _toque.has("especial") and float(_pausa.get("especial", 0.0)) <= 0.0: _especiais += 1; _aperta("especial")
 	if _toque.has("especial"): return
-	for i in 4:
-		var pg := Game.invocacoes.atalho(i)
-		if pg != "" and Game.invocacoes.impede(pg) == "" and _t_passo > 1.5: _aperta("pagina_%d" % (i + 1)); break
+	var qual := -1; var nota := -9
+	for i in 4:                                                                          # entre as páginas prontas, a que o monstro mais teme
+		var pg := Game.invocacoes.atalho(i); if pg == "" or Game.invocacoes.impede(pg) != "" or _t_passo <= 1.5: continue
+		var v := Weakness.quanto(e.tipo, pg); if v > nota: nota = v; qual = i
+	if qual >= 0: _aperta("pagina_%d" % (qual + 1))
 	if l > 2.3: _anda(signf(d.x), signf(d.z) if absf(d.z) > 0.6 else 0.0)
 	else:
 		_anda(0.0 if signf(d.x) == j.lado else signf(d.x), signf(d.z) if absf(d.z) > 0.6 else 0.0)

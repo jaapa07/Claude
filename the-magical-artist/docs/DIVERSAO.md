@@ -97,6 +97,31 @@ Em três momentos da Parte 1 (depois da primeira luta com a lança, da Onça e d
 
 Para criar um traço: uma entrada em `data/tracos.json`, um desenho em `tools/ui/pincel.py` (`tracos`) e o efeito em `scripts/combat/ink_traits.gd`. O que um traço faz sozinho não conta como golpe misturado no Traço Vivo.
 
+## Fraquezas (`fraquezas`)
+
+Cada monstro tem um jeito, e com ele um golpe que dói mais e outro que mal arranha. Não existe resposta que sirva para todos.
+
+| | teme | aguenta |
+|---|---|---|
+| **Mancha Viva** (rápida) | corte largo, Onça, Golem | ponta da lança, Espada, Olho Vigia |
+| **Olho da Tinta** (de longe) | o próprio tiro devolvido, Onça, Manchas | Defensor, Golem |
+| **Golem** e **Caco** (pesados) | ponta da lança, Espada, Defensor, Olho Vigia | corte largo, Onça, Manchas |
+
+- **Em cheio:** um risco dourado atravessa o monstro, com som cheio, mais tinta e uma parada de golpe um pouco maior. **Mal arranhou:** risquinho cinza, som seco e quase nada de tinta.
+- A carta da página que pega em cheio alguém que está perto ganha moldura dourada e um alvo no canto.
+- No livro, a página mostra quem ela vence e a do monstro mostra o que ele teme e aguenta (só com o que o jogador já tem). A Tinta explica uma vez.
+- Respingos, a Onça gigante, a arma guiada e o Portal das Luzes ficam fora da conta.
+
+| valor | o que faz |
+|---|---|
+| `vantagem`, `desvantagem` | quantas vezes o dano |
+| `avisa` | segundos entre uma palavra pintada e a próxima do mesmo tipo |
+| `ensina_apos` | quantos golpes marcados até a Tinta explicar |
+| `golpes` | o símbolo, o nome no livro e quais golpes contam (`corte1`, `corte2`, `giro`, `estocada`, `volta`, `devolvido`) |
+| `monstros` | `teme` e `aguenta`: um golpe da lista de cima ou o nome de uma página; `como` copia de outro monstro |
+
+O **Caco do Golem** (`data/enemies/caco.tres`) é um pedaço do Golem que ainda obedece à Sombra: pesado como ele, sem a segunda metade da luta e sem os espinhos no chão. Aparece na luta do portão do castelo, junto de um Olho e de Manchas, onde o jogador usa a página do Golem e o terceiro traço pela primeira vez.
+
 ## Pincelada (`pincelada`)
 
 O golpe do próprio pincel, enquanto não existe arma nenhuma: dois arcos curtos de tinta. Quebra o que está no caminho, corta capim e estoura respingos. Assim que a primeira arma nasce do papiro, "atacar" passa a ser ela.

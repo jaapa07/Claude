@@ -44,6 +44,11 @@ def barras():
     grava('placa_b.png', branco(traco(640, 128, 52, .42, .06, .20, .05, .08)))
     grava('sublinha.png', branco(traco(640, 30, 71, .62, .05, .30, .22, .20)))
 
+def risco(w=640, h=80, semente=64):
+    """O golpe em cheio (scripts/combat/weakness.gd): a mesma pincelada, apertada nas duas pontas, com as cerdas abrindo no fim."""
+    a = traco(w, h, semente, .74, .02, .30, .03, .02); Y, X = np.mgrid[0:h, 0:w].astype(float); u = X / (w - 1); meia = np.clip(np.sin(np.pi * u ** .62) ** .75, .03, 1)
+    y = (h - 1) / 2 + (Y - (h - 1) / 2 - 3 * np.sin(u * 3.2)) / (meia * .90); a = nd.map_coordinates(a, [y, X], order=1, mode='constant'); grava('risco.png', branco(a))
+
 def fita_menu():
     """A pincelada larga atrás da opção escolhida do menu."""
     grava('faixa.png', branco(traco(1024, 120, 90, .50, .04, .34, .04, .06)))
@@ -146,7 +151,11 @@ def icones():
     def pincel(d, im):
         linha(d, [(446, 62), (276, 236)], 40, .55); d.polygon([(300, 176), (338, 214), (258, 300), (212, 256)], fill=255); d.polygon([(200, 268), (246, 312), (196, 372), (84, 432), (132, 322)], fill=255); linha(d, [(196, 292), (150, 366)], 14, .3, 0); linha(d, [(196, 452), (300, 424), (404, 452)], 30, .25)
     def cadeado(d, im): linha(d, arco(256, 214, 92, 180, 360), 44, .9); d.rectangle([120, 220, 392, 430], fill=255); d.ellipse([226, 282, 286, 342], fill=0); d.rectangle([244, 320, 268, 384], fill=0)
-    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel, lanca=lanca).items()): icone(n, f, 7 + i * 5, .9)
+    def corte(d, im):                                                                            # o corte largo: uma meia-lua que varre
+        linha(d, arco(176, 322, 250, -92, 14, 80), 96, .04); linha(d, arco(150, 344, 158, -84, 6, 60), 34, .06); d.ellipse([430, 418, 466, 454], fill=255); d.ellipse([392, 466, 414, 488], fill=255)
+    def devolve(d, im):                                                                          # o tiro bate no círculo de tinta e volta
+        linha(d, arco(60, 256, 236, -58, 58, 60), 52, .15); linha(d, [(330, 372), (452, 446)], 26, .1); d.ellipse([356, 214, 436, 294], fill=255); linha(d, [(330, 196), (462, 92)], 34, .4); d.polygon([(486, 70), (474, 176), (392, 84)], fill=255)
+    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel, lanca=lanca, corte=corte, devolve=devolve).items()): icone(n, f, 7 + i * 5, .9)
     respingo('icones/mancha.png', 112, 41, 15)
 
 # ---------------------------------------------------------------- símbolos dos traços (data/tracos.json): um desenho por traço, com a mesma mão dos ícones
@@ -191,4 +200,4 @@ def pincel_grande(tam=320, k=4):
     im = im.resize((tam, tam), Image.LANCZOS); im.save(os.path.join(SAIDA, 'icones', 'pincel_grande.png')); print('pincel_grande', im.size)
 
 if __name__ == '__main__':
-    barras(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); carimbo(); transicao(); icones(); tracos(); pincel_grande()
+    barras(); risco(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); carimbo(); transicao(); icones(); tracos(); pincel_grande()

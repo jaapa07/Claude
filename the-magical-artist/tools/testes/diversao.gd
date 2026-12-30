@@ -3,17 +3,21 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "volta", "retoque", "tracos", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
+const ITENS := ["combo", "esquiva", "volta", "retoque", "tracos", "fraquezas", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
 var pasta := ""
+var _vantagens := [1.0, 1.0]                         # vantagem e desvantagem de verdade; nos outros testes elas valem 1, para os números saírem limpos
 
 func _roda() -> void:
 	while Game.hud == null or not Game.hud.em_jogo or Game.cena or Game.missoes == null or Game.missoes.alvo_x == INF: await _quadro()
 	j = Game.jogador; c = Game.combate; inv = Game.invocacoes; Game.dados.paginas = TODAS.duplicate(); Game.dados.atalhos = TODAS.slice(0, 4); Game.dados.especial = true; Game.dados.ensinos = Game.ajuste.ensina.keys(); Game.mudou.emit(); base = j.global_position; Game.missoes.alvo_x = 9999.0; arena = Vector2(base.x - 7.0, base.x + 7.0); j.limite = arena; await _seg(1.0)      # a missão não anda enquanto se mede
+	_vantagens = [Game.ajuste.fraquezas.vantagem, Game.ajuste.fraquezas.desvantagem]; _pesa(false)
 	pasta = Game.valor("fotos") if DisplayServer.get_name() != "headless" else ""; if pasta != "": DirAccess.make_dir_recursive_absolute(pasta)
 	for i: String in (Game.valor("so").split(",") if Game.pedido("so") else PackedStringArray(ITENS)):
 		if i == "lacunas" and Game.missoes.atual != 11: print("  lacunas: rode com --missao=11 (o caminho inteiro livre)"); continue
 		await _limpa(); await call("_t_" + i)
 	print("DIVERSAO: %d falha(s)" % falhas); get_tree().quit(mini(falhas, 1))
+
+func _pesa(sim: bool) -> void: Game.ajuste.fraquezas.vantagem = _vantagens[0] if sim else 1.0; Game.ajuste.fraquezas.desvantagem = _vantagens[1] if sim else 1.0
 
 func _foto(nome: String) -> void:
 	if pasta == "": return
@@ -259,6 +263,46 @@ func _fotos_dos_tracos() -> void:
 	await _limpa(); _com(["vento_da_pagina"]); e = await _boneco("olho", 6.0); e.vel = Vector3.ZERO; Input.action_press("pular"); await _seg(0.25); Input.action_release("pular"); await _evento("atacar"); await _seg(0.04); await _foto("vento_0"); await _seg(0.08); await _foto("vento_1"); await _seg(0.12); await _foto("vento_2"); await _seg(0.8)
 	await _limpa(); _com(["garra_funda"]); e = await _boneco("golem", 3.4); inv.livre_de_custo = true; inv.invoca("onca"); s = 0.0; while c.tracos.manchas(e) < 2 and s < 6.0: await _quadro(); s += 1.0 / 60.0
 	await _seg(0.1); await _foto("garra_0"); inv.livre_de_custo = false
+
+# ---------------------------------------------------------------- fraquezas: o golpe que cada um teme e o que ele aguenta
+func _t_fraquezas() -> void:
+	var fr := c.fraquezas; _pesa(true); _com([]); var d: Array[String] = []; var ok := true
+	for tipo: String in ["mancha_viva", "olho", "golem", "caco"]:                              # todos os golpes da tabela, um a um
+		await _limpa(); var e := await _boneco(tipo, 3.0); var l := {}
+		for g: String in ["corte1", "corte2", "giro", "estocada", "volta", "guiada", "devolvido", "especial", "onca", "espada", "defensor", "golem", "mancha_viva", "olho"]:
+			var v := e.vida; var n0 := fr.cheios - fr.arranhoes; c.acerta(e, 10.0, 0.5, e.centro(), j.centro(), true, g); var q := (v - e.vida) / 10.0; var marcou := fr.cheios - fr.arranhoes - n0
+			l[g] = snappedf(q, 0.1); ok = ok and is_equal_approx(q, Weakness.vale(Weakness.quanto(tipo, g))) and marcou == Weakness.quanto(tipo, g); e.vel = Vector3.ZERO; await _seg(0.05)
+		var mais := l.keys().filter(func(g: String) -> bool: return l[g] > 1.0); var menos := l.keys().filter(func(g: String) -> bool: return l[g] < 1.0); d.append("%s teme %s e aguenta %s" % [tipo, mais, menos]); ok = ok and not mais.is_empty() and not menos.is_empty()
+	_nota(ok, "fraquezas, a tabela", "; ".join(d)); await _limpa(); d.clear()
+	var m := await _boneco("mancha_viva", 1.8); var a := await _tres(m, 0.5); await _limpa(); var g1 := await _boneco("golem", 3.2); var b := await _tres(g1, 0.5); var va: Array = a.map(func(x: Array) -> float: return x[1]); var vb: Array = b.map(func(x: Array) -> float: return x[1])
+	d.append("os três golpes tiram %s da Mancha e %s do Golem" % [va, vb]); ok = va == [16.0, 16.0, 14.0] and vb == [7.0, 7.0, 32.0]
+	await _limpa(); var o := await _boneco("olho", 3.4); o.vida = 60.0; j.inv = 0.0; Input.action_press("defender"); await _seg(0.4); var orbe := c.atira(o.centro() + Vector3(-0.8, 0, 0), j.centro(), 9.0, 7.0, o); var s := 0.0
+	while o.vida >= 60.0 and s < 4.0: await _quadro(); s += 1.0 / 60.0
+	Input.action_release("defender"); d.append("o tiro devolvido tira %.0f do Olho" % (60.0 - o.vida)); ok = ok and o.vida < 60.0 and (60.0 - o.vida) > 15.0
+	var cartas := Game.hud.cartas; await _limpa(); inv.descanso.zera(); j.tinta.valor = 100.0; o = await _boneco("olho", 5.0); await _seg(0.4); var acesas := range(4).filter(func(k: int) -> bool: return cartas[k]._serve).map(func(k: int) -> String: return cartas[k].pagina); await _limpa(); await _seg(0.4)
+	var apagou := not cartas.any(func(q: PageCard) -> bool: return q._serve); d.append("com um Olho por perto brilham as cartas %s; sem ninguém, nenhuma: %s" % [acesas, apagou]); ok = ok and "onca" in acesas and "defensor" not in acesas and "golem" not in acesas and apagou
+	var k := c.cria("caco", Vector3(base.x + 2.0, base.y, 0.0), {"arena": arena}); await _seg(1.0); var venceu := [false]; var f := func(e: InkEnemy) -> void: venceu[0] = venceu[0] or e.tipo == "caco"
+	c.venceu.connect(f); for q in 12: if is_instance_valid(k) and k.vivo(): c.acerta(k, 10.0, 1.0, k.centro(), j.centro(), true, "espada"); await _seg(0.1)
+	await _seg(1.2); c.venceu.disconnect(f); d.append("o caco cai e some: %s" % (venceu[0] and not is_instance_valid(k))); ok = ok and venceu[0] and not is_instance_valid(k)
+	_nota(ok, "fraquezas, na luta", "; ".join(d)); await _limpa()
+	if pasta != "": await _fotos_das_fraquezas()
+	_pesa(false); await _limpa()
+
+func _fotos_das_fraquezas() -> void:
+	for q: Array in [["mancha_viva", 1.8, 0, "corte_na_mancha"], ["mancha_viva", 1.8, 2, "ponta_na_mancha"], ["golem", 3.2, 0, "corte_no_golem"], ["golem", 3.2, 2, "ponta_no_golem"], ["caco", 2.2, 0, "corte_no_caco"], ["caco", 2.2, 2, "ponta_no_caco"]]:
+		await _limpa(); c.fraquezas._falou.clear(); var e := await _boneco(q[0], q[1]); var v := e.vida; var n := 0; var k := 0; var s := 0.0
+		while n <= int(q[2]) and s < 4.0:
+			if k % 14 == 0: Input.action_press("atacar")
+			elif k % 14 == 3: Input.action_release("atacar")
+			k += 1; await _quadro(); s += 1.0 / 60.0; j.inv = 1.0
+			if e.vida < v - 0.1: v = e.vida; n += 1; if n <= int(q[2]): c.fraquezas._falou.clear()
+		Input.action_release("atacar"); for f in 3: await _seg([0.02, 0.06, 0.10][f]); await _foto("%s_%d" % [q[3], f])
+	await _limpa(); c.fraquezas._falou.clear(); inv.descanso.zera(); j.tinta.valor = 100.0; var o := await _boneco("olho", 3.6); await _seg(0.5); await _foto("carta_brilha"); inv.livre_de_custo = true; inv.invoca("onca"); var v0 := o.vida; var t := 0.0
+	while o.vida >= v0 and t < 6.0: await _quadro(); t += 1.0 / 60.0
+	await _seg(0.05); await _foto("onca_no_olho"); inv.livre_de_custo = false; await _limpa()
+	var liv := Game.hud.livro; var pag: Array = Game.dados.paginas; Game.dados.imagens = {"mancha_viva": 4, "olho": 2}
+	for k in 6: Game.dados.paginas = pag.filter(func(p: String) -> bool: return p not in ["mancha_viva", "olho"]) if k in [4, 5] else pag; liv.abre(); liv._i = k; liv._monta(); await _real(0.5); await _foto("livro_%s" % BookScreen.ORDEM[k]); liv.fecha(); await _real(0.3)
+	Game.dados.paginas = pag
 
 # ---------------------------------------------------------------- 3. a pincelada de antes da arma
 ## Vasos e caixotes de mentira em volta dele: [peça, x a partir da base, z, giro, escala, altura].

@@ -73,7 +73,9 @@ func _arruma() -> void:
 	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
 	voz.position.y = m.y; _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
 
+var _era_toque := false
 func _cartas() -> void:
+	if _era_toque != Game.toque: _era_toque = Game.toque; _arruma()                          # do teclado para os dedos: as cartas dão lugar aos botões
 	for i in 4: var p := Game.invocacoes.atalho(i) if Game.invocacoes else ""; if cartas[i].pagina != p: cartas[i].pagina = p
 	for c in cartas: c.visible = not Game.dados.atalhos.is_empty()
 
