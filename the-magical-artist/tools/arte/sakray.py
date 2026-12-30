@@ -396,7 +396,7 @@ def monta(cor_limpa=True):
         H.soma(o + (k.reshape(-1, 3) @ np.stack([d, n, z])) * KM, faces_grade(2, 29), aj('luva', np.full((58, 2), .95)), f'fore_{s}', orienta=o - d * .05, ao=.45, traco=0)
     sup.append(('maos', H)); os.makedirs(SAIDA, exist_ok=True)
     if cor_limpa: cor = Image.blend(cor, cor.filter(ImageFilter.MedianFilter(5)), .7)
-    cor.save(os.path.join(SAIDA, 'sakray_cor.png'), optimize=True); fr = Image.new('RGB', (2048, 512))
+    cor.save('/tmp/_sakray_base.png'); fr = Image.new('RGB', (2048, 512))
     for i, m in enumerate(('normal', 'fechado', 'grito')):
         t = Tela(512, 512, (0, 0, 0, 255), ss=3); rosto(t, m, so); fr.paste(t.final().convert('RGB'), (i * 512, 0))
     A.salva('/tmp/_luva.png'); fr.paste(Image.open('/tmp/_luva.png').convert('RGB'), (1536, 0)); fr.save(os.path.join(SAIDA, 'sakray_rosto.png'), optimize=True); os.remove('/tmp/_luva.png')
@@ -420,3 +420,5 @@ if __name__ == '__main__':
     if '--parado' not in sys.argv:
         from animar import movimentos; an = movimentos(OSSOS, MAO)
     grava_glb(os.path.join(SAIDA, 'sakray.glb'), sup, OSSOS, an, 'Sakray')
+    if '--pintura' in sys.argv or not os.path.exists(os.path.join(SAIDA, 'sakray_mapa.png')):      # a pintura só muda quando se pede (uns 2 min): luz do luz.py + realce do realca.py
+        import realca; realca.sakray('/tmp/_sakray_base.png', SAIDA)

@@ -30,6 +30,8 @@ var _palma_l := Vector3.ZERO
 var _palma_r := Vector3.ZERO
 var _h_r := -1
 var _h_l := -1
+var _h_c := -1
+var _mat_corpo: ShaderMaterial
 var _ossos_olhar := PackedInt32Array()
 var _q_olhar := Vector2.ZERO
 var _braco := PackedInt32Array()       # braço, antebraço e mão da direita
@@ -47,11 +49,12 @@ var _tempo := 0.0
 func _ready() -> void:
 	var o: Node3D = MODELO.instantiate(); add_child(o); skel = o.find_children("*", "Skeleton3D", true, false)[0]; var ap: AnimationPlayer = o.find_children("*", "AnimationPlayer", true, false)[0]
 	mix = PoseMixer.new(skel, ap, "sakray"); ap.queue_free(); mix.tocar(mix.base, "loco", 0.001)
-	var cor: Texture2D = load("res://assets/characters/sakray/sakray_cor.png"); var ros: Texture2D = load("res://assets/characters/sakray/sakray_rosto.png")
+	var cor: Texture2D = load("res://assets/characters/sakray/sakray_cor.png"); var ros: Texture2D = load("res://assets/characters/sakray/sakray_rosto.png"); _h_c = skel.find_bone("head")
 	for m in InkMaterials.malhas(o):
 		m.extra_cull_margin = 2.0
 		for s in m.mesh.get_surface_count():
-			var nome := m.mesh.surface_get_material(s).resource_name; var mt := InkMaterials.toon(cor if nome == "corpo" else ros); m.set_surface_override_material(s, mt); mats.append(mt)
+			var nome := m.mesh.surface_get_material(s).resource_name; var mt := InkMaterials.toon(cor if nome == "corpo" else ros, 1.6); m.set_surface_override_material(s, mt); mats.append(mt); (mt.next_pass as ShaderMaterial).set_shader_parameter("cor_da_peca", 0.5)
+			if nome == "corpo": _mat_corpo = mt; mt.set_shader_parameter("mapa", load("res://assets/characters/sakray/sakray_mapa.png"))
 			if nome == "rosto": _mat_rosto = mt
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_molas.json"))
 	for c: Dictionary in d.cadeias: _molas.append(SpringChain.new(skel, c.ossos, c.pontas, c.rigidez, c.arrasto, c.gravidade, c.raio))
@@ -121,11 +124,14 @@ func _process(dt: float) -> void:
 	for i in n:
 		for m in _molas: m.passo(dt / n, mundo, v, esc, rs)
 	_piscar(dt); _pena_e_livro(dt)
+	var cb := mundo * (skel.get_bone_global_pose(_h_c) * Vector3(-0.012, 0.165, -0.006)); _mat_corpo.set_shader_parameter("cabeca", Vector4(cb.x, cb.y, cb.z, 0.15 * global_transform.basis.get_scale().x))      # o anel de luz do cabelo
 
 func _olha(dt: float) -> void:
 	var alvo := Vector2.ZERO
 	if olhar.is_finite():
 		var l := global_transform.affine_inverse() * olhar - Vector3(0, 1.45, 0); alvo = Vector2(clampf(atan2(l.x, maxf(l.z, 0.05)), -1.0, 1.0), clampf(-atan2(l.y, Vector2(l.x, l.z).length()), -0.6, 0.5))
+	else:                                                                    # sem alvo, o rosto busca um pouco a câmera, para se ver o olho dele mesmo de lado
+		var g := wrapf(global_rotation.y, -PI, PI); alvo.x = -signf(g) * clampf((absf(g) - 0.55) * 0.55, 0.0, 0.34) * smoothstep(2.4, 1.7, absf(g))
 	_q_olhar = _q_olhar.lerp(alvo, 1.0 - exp(-dt * 7.0))
 	for i in 2: mix.extra[_ossos_olhar[i]] = Quaternion.from_euler(Vector3(_q_olhar.y, _q_olhar.x, 0) * (0.4 if i == 0 else 0.55))
 

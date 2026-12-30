@@ -18,12 +18,19 @@ uniform float some : hint_range(0.0, 1.0) = 0.0;          // 1 = desfeito em tin
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 pivo = vec3(0.0);
 uniform vec2 uv_off = vec2(0.0);
+uniform sampler2D mapa : filter_linear_mipmap, hint_default_black;            // r = metal, g = cabelo, b = mecha (tools/arte/realca.py)
+uniform vec3 recorte_cor : source_color = vec3(1.0, 0.74, 0.44);
+uniform float recorte : hint_range(0.0, 2.0) = 0.85;      // o sol baixo, por trás, acende a beirada do personagem e o separa do fundo
+uniform vec4 cabeca = vec4(0.0);                           // centro da cabeça no mundo e raio (w = 0: sem anel de luz no cabelo)
+global uniform float penumbra;
 
 varying float v_ao;
 varying float v_quente;
 varying vec3 v_wp;
 varying float v_alt;
 varying vec2 v_fenda;
+varying vec3 v_mapa;
+varying float v_anel;
 
 void vertex() {
 	vec3 vt = VERTEX;
@@ -63,22 +70,46 @@ void fragment() {
 		fenda = cor_da_fenda(f1, TIME) * (risco * 1.30 + exp(-d / 0.0060) * 0.22) * k * mix(0.50, 1.0, smoothstep(0.45, 0.95, sombra)) * (0.75 + 0.35 * sin(TIME * 2.1 + v_wp.y * 5.0));
 	}
 	v_quente = smoothstep(0.04, 0.22, c.r - c.b);
+	v_mapa = texture(mapa, UV + uv_off).rgb;
 	ALBEDO = mix(c.rgb, vec3(1.0), flash);
 	float fr = 1.0 - max(dot(NORMAL, VIEW), 0.0);
 	vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	vec3 costas = (VIEW_MATRIX * vec4(-0.70, 0.42, -0.58, 0.0)).xyz;                         // de onde vem a luz de recorte: o poente, atrás e à esquerda
+	float longe = smoothstep(5.0, 12.0, -VERTEX.z);                                                                           // de longe o recorte alarga, para continuar a ter corpo na tela
+	float beira = smoothstep(0.48 - 0.07 * longe, 0.60 - 0.07 * longe, fr + 0.10 * (v_mapa.b - 0.5)) * smoothstep(0.16, 0.48, dot(NORMAL, costas)) * (1.0 + 0.25 * longe) * (1.0 - 0.45 * v_mapa.g);
+	vec3 cor_beira = mix(recorte_cor, vec3(0.42, 0.72, 1.0), v_mapa.g);                                                       // no cabelo o recorte é azul-claro; no resto, quente
 	EMISSION = rim.rgb * rim.a * smoothstep(0.58, 0.74, fr) * smoothstep(-0.2, 0.6, dot(NORMAL, up)) * (1.0 - desenho) * mix(vec3(1.0), c.rgb, 0.5)
+		+ cor_beira * (0.10 + 0.90 * pow(c.rgb, vec3(0.6))) * beira * recorte * (1.0 - 0.65 * penumbra) * (1.0 - desenho) * (1.0 - sombra) * mix(0.55, 1.0, v_ao)
 		+ brilho.rgb * brilho.a + vec3(flash)
 		+ fenda + mix(vec3(0.10, 0.22, 1.0), ROXO, smoothstep(0.5, 0.9, sombra)) * sombra * smoothstep(0.55, 0.95, fr) * 0.55;
 	ROUGHNESS = 1.0;
+	v_anel = 0.0;
+	if (cabeca.w > 0.0 && v_mapa.g > 0.01) {                                                  // o cabelo é iluminado como uma massa só: sombra limpa e um anel de luz recortado pelas mechas
+		vec3 r = v_wp - cabeca.xyz;
+		float perto = smoothstep(cabeca.w * 1.75, cabeca.w * 1.05, length(r)), alto = normalize(r).y + (v_mapa.b - 0.5) * 0.24;
+		v_anel = perto * v_mapa.g * smoothstep(0.20, 0.25, alto) * smoothstep(0.50, 0.44, alto) * smoothstep(0.30, 0.55, dot(NORMAL, VIEW)) * smoothstep(0.36, 0.48, v_mapa.b);
+		NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(normalize(r), 0.0)).xyz, 0.62 * perto * v_mapa.g));
+	}
 }
 
 void light() {
 	float k = dot(NORMAL, LIGHT) * 0.5 + 0.5;
 	if (LIGHT_IS_DIRECTIONAL) {
+		vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+		float alto = dot(NORMAL, up), sol = mix(1.0, sol_filtrado(v_wp, 0.0), 0.55);
 		k = k * mix(0.45, 1.0, clamp(ATTENUATION, 0.0, 1.0)) - (1.0 - v_ao) * 0.30;
-		float l = smoothstep(limiar - 0.025, limiar + 0.025, k) * mix(1.0, sol_filtrado(v_wp, 0.0), 0.55);
+		float l = smoothstep(limiar - 0.025, limiar + 0.025, k) * sol;
 		float h = mix(1.0, smoothstep(0.35, 0.6, texture(ink_tex, v_wp.xy * 0.6).g), hachura * (1.0 - l));
-		DIFFUSE_LIGHT += mix(mix(shade, shade_quente, v_quente) * mix(0.82, 1.0, h), vec3(1.0), l) * LIGHT_COLOR / PI;
+		vec3 s = mix(shade, shade_quente, v_quente) * mix(vec3(1.10, 0.95, 0.90), vec3(0.96, 1.02, 1.10), alto * 0.5 + 0.5);      // na sombra, o chão devolve calor e o céu devolve azul
+		s *= mix(0.84, 1.0, smoothstep(limiar - 0.30, limiar - 0.22, k));                                                       // terceiro tom: o fundo da sombra
+		vec3 d = mix(s * mix(0.82, 1.0, h), vec3(1.0), l);
+		float fio = exp(-pow((k - limiar + 0.012) / 0.034, 2.0)) * sol;                                                         // a beirada da sombra esquenta: luz que entra na pele e no pano
+		d *= mix(vec3(1.0), mix(vec3(0.94, 0.90, 1.04), vec3(1.10, 0.82, 0.76), v_quente), fio * 0.7);
+		DIFFUSE_LIGHT += d * LIGHT_COLOR / PI;
+		vec3 meio = normalize(LIGHT + VIEW);
+		float faixa = cabeca.w > 0.0 ? v_anel : v_mapa.g * smoothstep(0.155, 0.095, abs(alto + (v_mapa.b - 0.5) * 0.42 - dot(meio, up))) * smoothstep(0.30, 0.62, dot(NORMAL, VIEW)) * smoothstep(0.42, 0.62, v_mapa.b + 0.16);
+		float metal = smoothstep(0.905, 0.945, dot(NORMAL, meio)) + 0.45 * smoothstep(0.55, 0.62, alto) * smoothstep(0.86, 0.78, alto);
+		SPECULAR_LIGHT += (faixa * (ALBEDO * 1.35 + vec3(0.06, 0.16, 0.24)) + metal * v_mapa.r * (ALBEDO * 1.25 + vec3(0.12, 0.08, 0.02))) * mix(0.22, 1.0, l) * LIGHT_COLOR / PI;
 	} else {
 		DIFFUSE_LIGHT += smoothstep(0.35, 0.75, k) * ATTENUATION * LIGHT_COLOR / PI;
 	}

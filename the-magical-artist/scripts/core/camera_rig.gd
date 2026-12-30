@@ -86,7 +86,7 @@ func _process(dt: float) -> void:
 	var quer := dist
 	if not luta.is_empty(): quer = maxf(dist, luta.get("dist", 12.0)); lado = 0.0
 	var tam := get_viewport().get_visible_rect().size
-	quer *= clampf(1.55 / maxf(tam.x / maxf(tam.y, 1.0), 0.4), 1.0, 1.9)                       # telas estreitas recuam
+	var asp := maxf(tam.x / maxf(tam.y, 1.0), 0.4); quer *= clampf(1.55 / asp, 1.0, 1.9) * clampf(1.78 / asp, 0.90 if luta.is_empty() else 0.96, 1.0)      # telas estreitas recuam; o celular deitado, que é bem largo, chega mais perto
 	var k := 1.0 - exp(-dt * 2.2)
 	_regiao(1.0 - exp(-dt * 0.9))
 	_d = lerpf(_d, quer, k); _g = lerpf(_g, giro, k); _i = lerpf(_i, incl, k); _a = lerpf(_a, altura, k)
