@@ -25,6 +25,7 @@ var _folego := 1.2
 var _yaw := 0.0
 var _incl := 0.0                               # quanto ele se debruça
 var _queda := 0.0                              # 1 = caído no chão
+var quieto := false                             # parado de verdade, para o Sakray pintar nele
 var _sem_capuz := 0.0
 var _gira := 0.0
 var guia := 0.0                                # na corrida ele vai este tanto à frente do Sakray
@@ -126,13 +127,13 @@ func _process(dt: float) -> void:
 	else: t += dt; _flash = maxf(_flash - dt * 7.0, 0.0); _queda = minf(_queda + dt * 3.0, 1.0) if estado == "caido" else maxf(_queda - dt * 1.2, 0.0)
 	if estado != "caido": _queda = maxf(_queda - dt * 1.6, 0.0)
 	_baixo = lerpf(_baixo, baixo, 1.0 - exp(-dt * 2.0)); _curva = lerpf(_curva, reverencia, 1.0 - exp(-dt * 3.0))
-	corpo = corpo.lerp(Vector3(quer.x, 0, quer.z), 1.0 - exp(-dt * (2.6 if estado != "bate" else 4.2))); corpo.y = Game.nivel.altura(corpo.x) + NO_ALTO * (1.0 - _queda) - 1.05 * _queda + (4.6 * pow(1.0 - clampf((t - nasce_t) / 0.7, 0.0, 1.0), 2.0) if estado == "nasce" else 0.0) + sobe - 1.5 * _baixo * (1.0 - _queda) + 0.06 * sin(Time.get_ticks_msec() * 0.0016)
+	corpo = corpo.lerp(Vector3(quer.x, 0, quer.z), 1.0 - exp(-dt * (2.6 if estado != "bate" else 4.2))); corpo.y = Game.nivel.altura(corpo.x) + NO_ALTO * (1.0 - _queda) - 1.05 * _queda + (4.6 * pow(1.0 - clampf((t - nasce_t) / 0.7, 0.0, 1.0), 2.0) if estado == "nasce" else 0.0) + sobe - 1.5 * _baixo * (1.0 - _queda) + (0.0 if quieto else 0.06 * sin(Time.get_ticks_msec() * 0.0016))
 	rig.param("pivo", Vector3(corpo.x, corpo.y, corpo.z)); rig.param("flash", _flash * 0.85); rig.param("energia", 2.6 if estado in ["bate", "varre"] and not alvejavel else 1.0); _articula(dt)
 
 func _ombro(l: String) -> Vector3: return corpo + Vector3(0.36 if l == "L" else -0.36, 2.08, 0.0)
 ## Tudo é contado no mundo e depois trazido para o nó: ele nunca gira.
 func _articula(dt: float) -> void:
-	var s := Time.get_ticks_msec() * 0.001; var inv := global_transform.affine_inverse(); var j := Game.jogador; var olha := clampf((j.global_position.x - corpo.x) * 12.0, -48.0, 48.0) if j else 0.0; _yaw = lerpf(_yaw, olha, 1.0 - exp(-dt * 3.0)); _incl = lerpf(_incl, 20.0 if estado in ["bate", "varre"] else 58.0 * _queda, 1.0 - exp(-dt * 4.0))
+	var s := 0.0 if quieto else Time.get_ticks_msec() * 0.001; var inv := global_transform.affine_inverse(); var j := Game.jogador; var olha := clampf((j.global_position.x - corpo.x) * 12.0, -48.0, 48.0) if j else 0.0; _yaw = lerpf(_yaw, olha, 1.0 - exp(-dt * 3.0)); _incl = lerpf(_incl, 20.0 if estado in ["bate", "varre"] else 58.0 * _queda, 1.0 - exp(-dt * 4.0))
 	rig.poe({"tronco": Vector3(8 + _incl * 0.6 + 55.0 * _curva, _yaw * 0.4 + _gira, 3 * sin(s * 0.9)), "cabeca": Vector3(10 + _incl * 0.3 + 4 * sin(s * 1.3), _yaw * 0.5, 8 * sin(s * 0.7)), "veu": Vector3(-150.0 * _sem_capuz, 0, 0), "barra": Vector3(-_incl * 0.5 + 4 * sin(s * 1.1), 0, 5 * sin(s * 0.8)), "dedos_L": Vector3(-14 + 8 * sin(s * 2.0), 0, 0), "dedos_R": Vector3(-14 + 8 * sin(s * 2.0 + 1.0), 0, 0)})
 	rig.raiz = Transform3D(Basis(), inv * corpo)
 	for l: String in ["L", "R"]:

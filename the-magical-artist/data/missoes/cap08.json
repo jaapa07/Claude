@@ -315,13 +315,8 @@
       ],
       [
        "fala",
-       "heroi",
-       "E esse buraco do lado dele?"
-      ],
-      [
-       "fala",
        "menina",
-       "Recortaram. Com tesoura, bem devagar. Alguém tirou uma pessoa daí."
+       "Do lado dele tinha alguém. Recortaram com tesoura, bem devagar."
       ],
       [
        "brilha",
@@ -1936,8 +1931,8 @@
       ],
       [
        "estrada",
-       1.4,
-       3.0
+       1.0,
+       2.0
       ],
       [
        "fala",
@@ -2573,12 +2568,58 @@
       ],
       [
        "espera",
-       1.4
+       1.2
       ],
       [
        "fala",
        "menina",
-       "Ela foi embora da cena. Ninguém recortou. Só... não está mais."
+       "Ela sumiu. Pinta de novo!"
+      ],
+      [
+       "poe",
+       "v",
+       "menina",
+       0.42,
+       0.86,
+       {
+        "buraco": true,
+        "some": true,
+        "y": 0.26
+       }
+      ],
+      [
+       "pinta",
+       "v",
+       [
+        [
+         "heroi",
+         "Volta, volta..."
+        ],
+        [
+         "heroi",
+         "A tinta não segura."
+        ]
+       ]
+      ],
+      [
+       "som",
+       "desfaz",
+       -4,
+       0.7
+      ],
+      [
+       "some",
+       "v",
+       1.0
+      ],
+      [
+       "espera",
+       0.7
+      ],
+      [
+       "fala",
+       "menina",
+       "Ninguém recortou. Ela só... não está mais."
       ],
       [
        "some",
@@ -2646,13 +2687,8 @@
       ],
       [
        "fala",
-       "heroi",
-       "E o moço de preto..."
-      ],
-      [
-       "fala",
        "menina",
-       "É o pedaço dele que tira do palco o que dói."
+       "O moço de preto é o pedaço dele que tira do palco o que dói."
       ],
       [
        "some",
@@ -2799,7 +2835,18 @@
       ],
       [
        "menina",
-       "Tem sim. Só está em branco."
+       "Tem sim. Só está em branco. Pinta."
+      ]
+     ],
+     "rosto": [
+      [
+       "menina",
+       "Olho fechado. Para ele descansar."
+      ],
+      null,
+      [
+       "menina",
+       "E um sorriso pequeno. Ele é tímido."
       ]
      ],
      "entrega": [
