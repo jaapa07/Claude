@@ -195,12 +195,23 @@ func _pincela(dt: float) -> bool:
 		_s_folha = minf(_s_folha + dt * 0.30, 1.0); _arrasta(13, f.guia(_s_folha)); _mao("folha"); return true
 	if _s_folha >= 0.0: _dedo(13, f.guia(_s_folha), false); _s_folha = -1.0
 	if _na_pena(dt) or _no_bau(): return true
+	if _no_mapa(dt): return true
 	var g: Node3D = Game.missoes.rito.get("_gesto")
 	if g == null or g.sozinho or not g._ativo:
 		if _s_traco >= 0.0: _dedo(13, _na_guia(g, g._total) if g != null else get_viewport().get_visible_rect().get_center(), false)
 		_s_traco = -1.0; return g != null
 	if _s_traco < 0.0: _s_traco = 0.0; _dedo(13, _na_guia(g, 0.0), true); return true
 	_s_traco = minf(_s_traco + dt * 2.6 * g.escala, g._total); _arrasta(13, _na_guia(g, _s_traco)); _mao("traço"); return true
+
+## O mapa da serra: o dedo encosta na bolinha azul e vai riscando até a dourada.
+var _s_mapa := -1.0
+func _no_mapa(dt: float) -> bool:
+	var f := MapSheet.viva
+	if not is_instance_valid(f) or not f.ativo or f.sozinho:
+		if _s_mapa >= 0.0: _dedo(14, get_viewport().get_visible_rect().size * Vector2(0.5, 0.8), false); _s_mapa = -1.0
+		return false
+	if _s_mapa < 0.0: _s_mapa = 0.0; _dedo(14, f.guia_tela(0.0), true); return true
+	_s_mapa = minf(_s_mapa + dt * 2.9 / maxf(f.w.ate - f.w.de, 1.0), 1.06); _arrasta(14, f.guia_tela(_s_mapa)); _mao("mapa"); return true
 
 ## A folha que a pena termina: o dedo passa por cima do desenho.
 var _s_pena := -1.0

@@ -100,15 +100,31 @@ func olha(p: Vector3) -> void: _olha = p
 func centro() -> Vector3: return global_position + Vector3(0, alto * 0.6, 0)
 func cabeca() -> Vector3: return global_position + Vector3(0, alto * 0.86, 0)
 
-func poe(p: Vector3, l := -1.0) -> void: global_position = p; lado = l; _yaw = deg_to_rad(38.0) * l; rotation.y = _yaw
+## Vai com o Sakray, `atras` metros atrás dele (0 = para de seguir). Nas lutas, fica onde está.
+var _atras := 0.0
+var _passo := 0.0
+func segue(atras: float) -> void: _atras = atras
+## Anda sozinho até `x`.
+var _vai_x := INF
+func vai(x: float) -> void: _vai_x = x
+
+func _anda(dt: float) -> void:
+	var j := Game.jogador; if j == null or Game.missoes == null: return
+	var x := _vai_x if _vai_x != INF else j.global_position.x - _atras * j.lado if _atras > 0.0 and not Game.missoes.em_luta and not Game.cena else global_position.x
+	if _vai_x == INF: x = minf(x, maxf(j.global_position.x - 0.9, global_position.x))               # nunca passa na frente: é ele quem conhece o chão
+	var d := x - global_position.x; if absf(d) < (0.08 if _vai_x != INF or _passo > 0.0 else 1.0): _vai_x = INF; _passo = 0.0; modelo.rotation.z = lerpf(modelo.rotation.z, 0.0, 0.2); modelo.position.y = lerpf(modelo.position.y, 0.0, 0.2); return
+	var v := clampf(absf(d) * 1.6, 1.4, 5.6); _passo += dt * (5.0 + v * 1.7); global_position.x += signf(d) * minf(v * dt, absf(d)); global_position.y = lerpf(global_position.y, Game.nivel.altura(global_position.x), minf(dt * 14.0, 1.0)); lado = signf(d); _olha = null; modelo.rotation.z = 0.085 * sin(_passo); modelo.position.y = 0.07 * absf(sin(_passo))
+
+func poe(p: Vector3, l := -1.0) -> void: _vai_x = INF; global_position = p; lado = l; _yaw = deg_to_rad(38.0) * l; rotation.y = _yaw
 
 func _process(dt: float) -> void:
 	_t += dt
 	if _feliz > 0.0: _feliz -= dt; if _feliz <= 0.0: _clip = ""; toca("fala" if _falando else "parado")
 	if estado == 0: return
-	var quer := deg_to_rad(38.0) * lado
+	if _atras > 0.0 or _vai_x != INF or _passo > 0.0: _anda(dt)
+	var quer := deg_to_rad(38.0 if _passo <= 0.0 else 68.0) * lado
 	if _olha != null: var d: Vector3 = _olha - global_position; quer = clampf(atan2(d.x, d.z), -1.15, 1.15)
-	elif Game.jogador and absf(Game.jogador.global_position.x - global_position.x) < 6.0: quer = deg_to_rad(44.0) * signf(Game.jogador.global_position.x - global_position.x)
+	elif _passo <= 0.0 and Game.jogador and absf(Game.jogador.global_position.x - global_position.x) < 6.0: quer = deg_to_rad(44.0) * signf(Game.jogador.global_position.x - global_position.x)
 	_yaw = lerp_angle(_yaw, quer, 1.0 - exp(-dt * 4.0)); rotation.y = _yaw
 	_anel()
 

@@ -59,7 +59,7 @@ func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); a
 func carrega(n: int) -> void:
 	capitulo = n; roteiro = Chapters.le(n).duplicate(); brindes = Chapters.brindes(n); Game.combate.venceu.connect(_conta_imagem)
 	for a: Dictionary in Chapters.antes_no_lugar(n): for k: String in ["lugares", "quedas", "depois", "prologo"]: if not roteiro.has(k) and a.has(k): roteiro[k] = a[k]
-	for l: Dictionary in roteiro.get("lacunas", []): var g := PaintGap.new(l); mundo.lacunas[g.id] = g; mundo.add_child(g); g.visible = false      # as que só existem neste capítulo aparecem quando a história pede
+	for l: Dictionary in roteiro.get("lacunas", []): var g: Node3D = MapWork.new(l) if l.que in MapWork.QUE else PaintGap.new(l); mundo.lacunas[g.id] = g; mundo.add_child(g); g.visible = false      # as que só existem neste capítulo aparecem quando a história pede
 	for l: Dictionary in roteiro.get("lampadas", []): var q := NightLamp.new(l); mundo.lampadas[q.id] = q; mundo.add_child(q)
 
 func lista() -> Array: return roteiro.missoes
@@ -133,12 +133,15 @@ func prepara(n: int) -> void:
 	frente = -100.0; _poe_cor(-100.0); Game.jogador.aura = 3.2; _muro = INF
 	var ini: Dictionary = lista()[n].get("inicio", {}) if n < lista().size() else roteiro.get("depois", {})
 	for r: Dictionary in Chapters.antes_no_lugar(capitulo): for mi: Dictionary in r.missoes: for p: Dictionary in mi.passos: _refaz(p)
-	_muro = INF; if capitulo > 1: for g: Dictionary in roteiro.get("gente", []): _muda_gente([g.quem, g.x, g.z, g.lado, g.get("y", 0.0)])
+	_muro = INF; _atras = -INF; if capitulo > 1: for g: Dictionary in roteiro.get("gente", []): _muda_gente([g.quem, g.x, g.z, g.lado, g.get("y", 0.0)])
 	for i in n:
 		for p: Dictionary in lista()[i].passos: _refaz(p)
 	for g: Array in ini.get("gente", []): _muda_gente(g)
+	for k: String in gente: (gente[k] as Villager).segue(0.0)
+	for p: Dictionary in ini.get("segue", []): _segue(p)
 	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
+	_atras = ini.get("atras", -INF); for k: String in ini.get("caiu", []): (mundo.lacunas[k] as MapWork).some()
 	var j := Game.jogador; var x: float = ini.get("x", -11.0); j.arma.equipa(Game.dados.arma); j.vida = Game.dados.vida_max; j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = Game.dados.tinta_max * 0.8; j.aparece(Vector3(x, mundo.altura(x) + 0.05, ini.get("z", 0.0)), ini.get("lado", 1.0)); _limites(); Game.cam.salta(); Game.mudou.emit()
 
 ## O que um passo já cumprido deixou no mundo.
@@ -218,6 +221,7 @@ func _passo(p: Dictionary) -> void:
 		"jogo": await joga(p.nome, p)
 		"breu_preso": casa_escura.tira_breu()
 		"muda": await _muda(p)
+		"segue": _segue(p)
 		"uivo": Sound.toca("uivo", -3.0)
 		"chefe": await _chefe(p)
 		"interior": await _interior(p)
@@ -231,6 +235,10 @@ func _passo(p: Dictionary) -> void:
 		"cena": await cena_unica(p.nome, p)
 		"livre", "fim": pass
 		_: push_error("passo desconhecido: " + str(p.tipo))
+
+## Quem vai junto: {quem: papel, a: metros atrás (0 = fica)} ou {quem, vai: x}, para andar até um lugar.
+func _segue(p: Dictionary) -> void:
+	var v: Villager = gente[p.quem]; v.segue(p.get("a", 0.0)); if p.has("vai"): v.vai(p.vai)
 
 ## Uma pessoa troca de lugar: [quem, x, z, lado, altura]. O passo "muda" cobre a tela enquanto isso; `x` e `lado` levam o Sakray junto.
 func _muda_gente(g: Array) -> void:
@@ -290,7 +298,11 @@ func _em_quadro(c: Callable) -> void:
 func _limites() -> void:
 	var j := Game.jogador; var n := Game.nivel
 	if sala: j.limite = Vector2(sala.limites.x + 0.8, sala.limites.y - 0.8); return
-	j.limite = Vector2(n.limites.x + 5.0, minf(n.limites.y - 3.0, _muro)); Game.cam.limites = Vector2(n.limites.x + 9.0, n.limites.y - 8.0)
+	j.limite = Vector2(maxf(n.limites.x + 5.0, _atras), minf(n.limites.y - 3.0, _muro)); Game.cam.limites = Vector2(n.limites.x + 9.0, n.limites.y - 8.0)
+
+## O caminho para trás deixou de existir: ele não volta para antes de `x`.
+var _atras := -INF
+func _muro_atras(x: float) -> void: _atras = x; _limites()
 
 func _ir(p: Dictionary) -> void:
 	var j := Game.jogador; alvo_x = float(p.x) + (sala.origem.x if sala else 0.0); var r: float = p.get("raio", 0.5); var perto: bool = p.get("perto", false); sobe = p.get("alto", 0.0)

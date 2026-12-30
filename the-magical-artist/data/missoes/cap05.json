@@ -1,0 +1,2729 @@
+{
+ "mundo": "cap05",
+ "fase": "serra",
+ "parte": 5,
+ "forca": {
+  "vida": 2.5,
+  "dano": 1.45,
+  "brilho": 0.45
+ },
+ "titulo": "O Mapa que o {mapeiro} Errou",
+ "capa": "serra",
+ "gente": [
+  {
+   "quem": "mapeiro",
+   "x": 14.6,
+   "z": -1.2,
+   "lado": 1
+  },
+  {
+   "quem": "menino",
+   "x": -60.0,
+   "z": -1.0,
+   "lado": 1
+  }
+ ],
+ "lugares": [
+  [
+   -40,
+   "no pé da serra"
+  ],
+  [
+   39,
+   "nos socalcos"
+  ],
+  [
+   59,
+   "no santuário dos ventos"
+  ],
+  [
+   89,
+   "na subida das pedras"
+  ],
+  [
+   107,
+   "na agulha"
+  ],
+  [
+   132,
+   "no Passo da Coruja"
+  ],
+  [
+   154,
+   "fora do mapa"
+  ],
+  [
+   182,
+   "no alto da serra"
+  ]
+ ],
+ "quedas": [
+  "Respira. Eu segurei o seu contorno.",
+  "Cair da montanha não vale. Cair nela, vale.",
+  "Enquanto eu tiver uma gota, você levanta.",
+  "Errou o caminho? O {mapeiro} também. Outra vez."
+ ],
+ "jeitos": {
+  "reta": [
+   [
+    "mapeiro",
+    "Reta! Chata, mas honesta."
+   ],
+   [
+    "tinta",
+    "Régua nenhuma faria melhor. Nem pior."
+   ],
+   [
+    "menino",
+    "Parece uma mesa."
+   ]
+  ],
+  "arco": [
+   [
+    "mapeiro",
+    "Isso não é ponte, é gato se espreguiçando!"
+   ],
+   [
+    "tinta",
+    "Subiu, desceu. Você desenha igual você pula."
+   ],
+   [
+    "menino",
+    "Tem barriga para cima."
+   ]
+  ],
+  "rede": [
+   [
+    "mapeiro",
+    "Uma rede! Se cansar, a gente deita."
+   ],
+   [
+    "tinta",
+    "Ela afunda no meio. Combina com a gente."
+   ],
+   [
+    "menino",
+    "Dá para escorregar."
+   ]
+  ],
+  "cobra": [
+   [
+    "mapeiro",
+    "Isso é uma ponte ou uma cobra?"
+   ],
+   [
+    "tinta",
+    "Você soluçou enquanto riscava?"
+   ],
+   [
+    "menino",
+    "Eu gostei dessa. Ela balança."
+   ]
+  ]
+ },
+ "fim": {
+  "frase": "Lá embaixo, a mata inteira ficou da cor do papel."
+ },
+ "depois": {
+  "x": 184.0,
+  "lado": 1,
+  "porta": 188.0,
+  "objetivo": "Volte ao que ficou fechado (%d)",
+  "acabou": "Desça a serra",
+  "sair": "Seguir viagem",
+  "voz": [
+   "tinta",
+   "Antes de descer: lá em cima tem um baú que só o mapa alcança."
+  ],
+  "voz_fim": [
+   "tinta",
+   "Não sobrou nada fechado por aqui."
+  ]
+ },
+ "missoes": [
+  {
+   "id": "a_montanha_andou",
+   "titulo": "A montanha que andou",
+   "inicio": {
+    "x": -8.0,
+    "lado": 1,
+    "noite": 0.0,
+    "gente": [
+     [
+      "mapeiro",
+      14.6,
+      -1.2,
+      1
+     ],
+     [
+      "menino",
+      -60.0,
+      -1.0,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "O Pé da Serra",
+     "linha": "onde todas as placas têm certeza"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Siga as marcas da carroça"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Duas rodas, uma delas torta. É a carroça dele."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "E o banquinho vai em cima, vazio."
+    },
+    {
+     "tipo": "ir",
+     "x": 3.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Castelo para a direita. Castelo para a esquerda. Castelo para cima?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Eu gosto desta placa. Ela admite."
+    },
+    {
+     "tipo": "ir",
+     "x": 7.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Não! Esse não! Esse é edição limitada!",
+     "ja": true
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Eu conheço esse grito."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Ajude {mapeiro}"
+    },
+    {
+     "tipo": "ir",
+     "x": 10.6
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      8.0,
+      27.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        18.0,
+        0.4
+       ],
+       [
+        "respingo",
+        20.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        22.0,
+        0.3
+       ]
+      ],
+      [
+       [
+        "olho",
+        23.0,
+        -0.6
+       ],
+       [
+        "respingo",
+        10.0,
+        0.5
+       ],
+       [
+        "respingo",
+        24.0,
+        0.4
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "O mapa do litoral! Ele está comendo o mapa do litoral!",
+     "ja": true
+    },
+    {
+     "tipo": "perseguicao",
+     "arena": [
+      8.0,
+      27.4
+     ],
+     "x": 20.0,
+     "z": 0.2,
+     "rota": [
+      10.0,
+      26.0,
+      13.0,
+      24.0,
+      11.0,
+      25.0
+     ],
+     "toques": 4,
+     "musica": "combate",
+     "depois": "exploracao"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "A tinta do litoral! Ela caiu toda! Apanhe antes que o mar seque!",
+     "ja": true
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Apanhe a tinta do mapa"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 2,
+     "n": 8,
+     "falas": {
+      "3": [
+       "tinta",
+       "Azul de mar. Até que ele tem bom gosto."
+      ],
+      "6": [
+       "mapeiro",
+       "Falta a baía! Não esqueça a baía!"
+      ]
+     }
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Fale com {mapeiro}"
+    },
+    {
+     "tipo": "ir",
+     "x": 13.2,
+     "perto": true,
+     "raio": 0.7
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      14.0,
+      1.5,
+      5.0
+     ],
+     "para": [
+      14.0,
+      1.05,
+      -0.6
+     ],
+     "seg": 1.1,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "{heroi}! Você salvou o litoral! Um pouco mastigado, mas o mar já era azul mesmo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "O que o senhor faz aqui?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Procuro a estrada. Eu a deixei bem aqui."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Vinte anos vendendo mapa desta serra. Hoje cedo ela estava virada para o outro lado."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "A montanha mudou de lugar."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Não muda! Eu teria que desenhar tudo de novo!"
+    },
+    {
+     "tipo": "som",
+     "nome": "golem",
+     "db": -6,
+     "tom": 0.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.7
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Ela ouviu. Pode mudar, minha senhora. Fique à vontade."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vá até o fim da estrada"
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 1.5
+    },
+    {
+     "tipo": "ir",
+     "x": 17.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Tem mais deles! Esse aí está com a tampa da minha caneta!",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      12.0,
+      27.4
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        22.4,
+        0.4
+       ],
+       [
+        "respingo",
+        24.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        25.6,
+        0.2
+       ],
+       [
+        "respingo",
+        13.6,
+        0.4
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate"
+    },
+    {
+     "tipo": "ir",
+     "x": 24.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Aqui tem uma ponte. Ponte do Compadre, doze tábuas, uma solta."
+    },
+    {
+     "tipo": "ir",
+     "x": 27.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "vai": 26.1
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      29.2,
+      2.4,
+      10.0
+     ],
+     "para": [
+      30.0,
+      0.5,
+      0.0
+     ],
+     "seg": 1.4,
+     "fov": 40,
+     "para_ver": 0.4
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Aqui tinha uma ponte."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Todas as tábuas soltas. É pior do que eu lembrava."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Me empresta o mapa. E a sua pena."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "A pena? Foi com ela que eu risquei a serra inteira. Na minha mão ela só faz papel."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Na mão dele, papel costuma obedecer."
+    },
+    {
+     "tipo": "som",
+     "nome": "pena",
+     "db": 0,
+     "tom": 1.0
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Risque uma ponte no mapa"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "ponte_1"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Apareceu! Eu risquei essa ponte vinte anos e ela nunca apareceu!"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Atravesse a sua ponte"
+    },
+    {
+     "tipo": "ir",
+     "x": 34.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Não olhe para baixo. Eu olhei. Não olhe."
+    },
+    {
+     "tipo": "ir",
+     "x": 41.6
+    }
+   ]
+  },
+  {
+   "id": "o_cesto_espirrou",
+   "titulo": "O cesto que espirrou",
+   "inicio": {
+    "x": 41.0,
+    "lado": 1,
+    "gente": [
+     [
+      "mapeiro",
+      39.6,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      -60.0,
+      -1.0,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "mapeiro",
+      "a": 1.5
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "Os Socalcos",
+     "linha": "degraus de um gigante que desistiu"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Continue subindo"
+    },
+    {
+     "tipo": "ir",
+     "x": 43.6
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      40.0,
+      57.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        49.0,
+        0.3
+       ],
+       [
+        "olho",
+        53.0,
+        -0.5
+       ]
+      ],
+      [
+       [
+        "respingo",
+        42.0,
+        0.4
+       ],
+       [
+        "mancha_viva",
+        51.0,
+        -0.4
+       ],
+       [
+        "respingo",
+        54.0,
+        0.5
+       ],
+       [
+        "olho",
+        55.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "uivo",
+        55.4,
+        -0.4
+       ],
+       [
+        "mancha_viva",
+        42.0,
+        0.3
+       ],
+       [
+        "caco",
+        53.0,
+        0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate"
+    },
+    {
+     "tipo": "ir",
+     "x": 45.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "A estrada virou parede."
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "No mapa ela é uma linha reta! Olhe! Retinha!"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Vista de cima, parede também é."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Risque uma escada no mapa"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "escada_1",
+     "voz": [
+      "tinta",
+      "Degrau por degrau. Quem tem pressa ganha ladeira."
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba"
+    },
+    {
+     "tipo": "ir",
+     "x": 57.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Setenta anos de pernas. Quarenta degraus. Estou devendo."
+    },
+    {
+     "tipo": "ir",
+     "x": 61.4
+    },
+    {
+     "tipo": "som",
+     "nome": "sopro",
+     "db": -4,
+     "tom": 1.5
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      61.2,
+      1.5,
+      5.2
+     ],
+     "para": [
+      61.0,
+      1.0,
+      -0.4
+     ],
+     "seg": 1.0,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "O seu cesto espirrou."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Cesto não espirra."
+    },
+    {
+     "tipo": "som",
+     "nome": "sopro",
+     "db": -4,
+     "tom": 1.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Este espirra."
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "menino",
+       59.7,
+       0.5,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "som",
+     "nome": "papel",
+     "db": 0,
+     "tom": 1.0
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      60.6,
+      1.3,
+      4.4
+     ],
+     "para": [
+      60.4,
+      0.85,
+      0.0
+     ],
+     "seg": 0.9,
+     "fov": 34
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Oi."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "{menino}! Você veio dentro do cesto? Desde a vila?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Tinha biscoito."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Era a minha comida de três dias!"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Era boa."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "A {menina} sabe onde você está?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Deixei um desenho."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Bilhete ilustrado. Este menino vai longe."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Ele não pode descer sozinho. Ele vem com a gente, e perto de mim."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Eu gosto de mapa."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Finalmente, um cliente!"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Tem um atrás de você."
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      59.6,
+      70.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        66.0,
+        0.4
+       ],
+       [
+        "respingo",
+        67.4,
+        -0.5
+       ],
+       [
+        "caco",
+        68.6,
+        0.2
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate"
+    },
+    {
+     "tipo": "ir",
+     "x": 62.4,
+     "perto": true,
+     "raio": 1.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      61.6,
+      1.4,
+      5.0
+     ],
+     "para": [
+      61.4,
+      0.95,
+      -0.2
+     ],
+     "seg": 0.9,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Quem comprava?"
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.9
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Quem comprava o quê?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Os seus mapas."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Olha! Uma cabra!"
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Não tem cabra nenhuma."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Eram muito rápidas, as daqui."
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 1.5
+    }
+   ]
+  },
+  {
+   "id": "pedras_no_telhado",
+   "titulo": "Pedras no telhado",
+   "inicio": {
+    "x": 61.4,
+    "lado": 1,
+    "gente": [
+     [
+      "mapeiro",
+      60.0,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      59.6,
+      0.6,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "mapeiro",
+      "a": 1.5
+     },
+     {
+      "quem": "menino",
+      "a": 2.6
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "O Santuário dos Ventos",
+     "linha": "quem passa deixa uma pergunta no sino"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Atravesse o santuário"
+    },
+    {
+     "tipo": "ir",
+     "x": 66.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "O que é isso?",
+     "ja": true
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Sino de vento. Ele toca quando alguém pensa em você."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Está tocando muito."
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Por que parou?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "O vento também perdeu o caminho. Está no mapa? Então dê um a ele."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Risque o caminho do vento"
+    },
+    {
+     "tipo": "ir",
+     "x": 72.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wind_song",
+     "x": 73.4,
+     "voltas": [
+      {
+       "de": 65.0,
+       "ate": 81.0,
+       "a": 2.4,
+       "b": 2.4,
+       "guia": [
+        [
+         0.25,
+         0.7
+        ],
+        [
+         0.5,
+         -0.3
+        ],
+        [
+         0.75,
+         0.7
+        ]
+       ],
+       "gotas": [
+        0.12,
+        0.25,
+        0.5,
+        0.75,
+        0.88
+       ],
+       "fala": [
+        "menino",
+        "Tocou! Faz mais alto!"
+       ]
+      },
+      {
+       "de": 65.0,
+       "ate": 81.0,
+       "a": 1.6,
+       "b": 4.4,
+       "guia": [
+        [
+         0.18,
+         1.3
+        ],
+        [
+         0.4,
+         -0.7
+        ],
+        [
+         0.62,
+         1.2
+        ],
+        [
+         0.84,
+         -0.8
+        ]
+       ],
+       "gotas": [
+        0.1,
+        0.18,
+        0.3,
+        0.4,
+        0.52,
+        0.62,
+        0.84
+       ],
+       "fala": [
+        "menino",
+        "Agora sobe e desce!"
+       ]
+      },
+      {
+       "de": 65.0,
+       "ate": 81.0,
+       "a": 4.2,
+       "b": 1.8,
+       "guia": [
+        [
+         0.14,
+         -0.8
+        ],
+        [
+         0.32,
+         1.0
+        ],
+        [
+         0.5,
+         -1.0
+        ],
+        [
+         0.68,
+         1.1
+        ],
+        [
+         0.86,
+         -0.5
+        ]
+       ],
+       "gotas": [
+        0.07,
+        0.14,
+        0.23,
+        0.32,
+        0.41,
+        0.5,
+        0.59,
+        0.68,
+        0.86
+       ],
+       "fala": [
+        "mapeiro",
+        "Essa eu conheço! É a música da minha... Não. Não conheço."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Agora está tocando sozinho."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "ir",
+     "x": 74.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Isto não é o vento, {heroi}.",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      60.6,
+      87.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        76.0,
+        0.3
+       ],
+       [
+        "respingo",
+        79.0,
+        -0.4
+       ],
+       [
+        "respingo",
+        63.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "imitador",
+        80.0,
+        0.2
+       ],
+       [
+        "olho",
+        84.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "mancha_viva",
+        66.0,
+        -0.3
+       ],
+       [
+        "imitador",
+        78.0,
+        0.3
+       ],
+       [
+        "respingo",
+        83.0,
+        0.5
+       ],
+       [
+        "olho",
+        85.0,
+        -0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Um daqueles tinha máscara. Ele deixou alguém tomando conta da estrada."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Então a estrada é esta."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba a ladeira"
+    },
+    {
+     "tipo": "ir",
+     "x": 88.6
+    },
+    {
+     "tipo": "som",
+     "nome": "golem",
+     "db": -3,
+     "tom": 0.55
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "A montanha está com fome."
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Ela só está se ajeitando na cadeira. Uma cadeira de pedra. Ai."
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 5.5
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 4.4
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Risque um telhado quando as pedras descerem"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "falling_rocks",
+     "pedras": [
+      {
+       "x": 91.0,
+       "n": 1,
+       "gotas": [
+        0.5
+       ]
+      },
+      {
+       "x": 95.0,
+       "n": 2,
+       "gotas": [
+        0.3,
+        0.6
+       ]
+      },
+      {
+       "x": 98.0,
+       "n": 1,
+       "gotas": [
+        0.35,
+        0.7
+       ]
+      },
+      {
+       "x": 101.0,
+       "n": 3,
+       "gotas": [
+        0.2,
+        0.45,
+        0.7
+       ]
+      }
+     ],
+     "antes": [
+      "tinta",
+      "Pedra! Risque um telhado, de trás de você até o chão da frente!"
+     ],
+     "bem": [
+      [
+       "heroi",
+       "Passou por cima!"
+      ],
+      [
+       "mapeiro",
+       "Duas! Alguém está jogando boliche com a gente!"
+      ],
+      [
+       "menino",
+       "De novo!"
+      ],
+      [
+       "heroi",
+       "Três! Essa eu ouvi passar."
+      ]
+     ],
+     "mal": [
+      "tinta",
+      "Raspou. Telhado primeiro, medo depois."
+     ],
+     "racha": {
+      "fala": [
+       "menino",
+       "Essa tem olho."
+      ],
+      "luta": {
+       "tipo": "luta",
+       "arena": [
+        92.0,
+        106.4
+       ],
+       "musica": "combate",
+       "depois": "exploracao",
+       "ondas": [
+        [
+         [
+          "caco",
+          102.0,
+          0.4
+         ],
+         [
+          "caco",
+          103.6,
+          -0.5
+         ],
+         [
+          "caco",
+          101.4,
+          -0.2
+         ]
+        ],
+        [
+         [
+          "caco",
+          92.0,
+          0.3
+         ],
+         [
+          "olho",
+          103.0,
+          -0.6
+         ],
+         [
+          "caco",
+          104.0,
+          0.4
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Nota para o próximo mapa: aqui as pedras olham para trás."
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 1.5
+    },
+    {
+     "tipo": "ir",
+     "x": 104.6
+    }
+   ]
+  },
+  {
+   "id": "a_agulha",
+   "titulo": "A agulha",
+   "inicio": {
+    "x": 103.0,
+    "lado": 1,
+    "gente": [
+     [
+      "mapeiro",
+      101.6,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      100.4,
+      0.6,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "mapeiro",
+      "a": 1.5
+     },
+     {
+      "quem": "menino",
+      "a": 2.6
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Agulha",
+     "linha": "uma pedra que ninguém convidou"
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      108.0,
+      3.4,
+      13.0
+     ],
+     "para": [
+      112.5,
+      1.0,
+      -1.0
+     ],
+     "seg": 1.5,
+     "fov": 42,
+     "para_ver": 0.5
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Dois buracos e uma pedra no meio."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "No mapa aqui tem um lago. Eu até desenhei um pato."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "E estes borrões?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Errei e risquei por cima. Era noite. Tinha vinho."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "A pena se lembra dos borrões. Ela não passa por eles."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Risque a ponte por entre os borrões"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "ponte_2"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Ficou torta."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Torta é mais bonita."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Chegue à agulha"
+    },
+    {
+     "tipo": "ir",
+     "x": 116.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Eles também gostam de vista.",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      114.4,
+      121.6
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        119.6,
+        0.4
+       ],
+       [
+        "respingo",
+        120.6,
+        -0.5
+       ]
+      ],
+      [
+       [
+        "mancha_viva",
+        119.6,
+        0.2
+       ],
+       [
+        "respingo",
+        115.6,
+        -0.5
+       ]
+      ],
+      [
+       [
+        "olho",
+        120.6,
+        -0.6
+       ],
+       [
+        "mancha_viva",
+        119.0,
+        0.4
+       ],
+       [
+        "respingo",
+        115.4,
+        0.5
+       ]
+      ],
+      [
+       [
+        "imitador",
+        120.0,
+        0.2
+       ],
+       [
+        "caco",
+        115.6,
+        -0.4
+       ],
+       [
+        "caco",
+        119.0,
+        0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 11.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "O senhor de pedra ali me piscou. O jizo. Foi sorte ou foi poeira?"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Risque a última ponte"
+    },
+    {
+     "tipo": "ir",
+     "x": 119.6
+    },
+    {
+     "tipo": "lacuna",
+     "id": "ponte_3",
+     "voz": [
+      "tinta",
+      "Mais borrão. Quanto vinho era?"
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Era aniversário."
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      122.0,
+      1.7,
+      6.2
+     ],
+     "para": [
+      121.4,
+      1.0,
+      -0.2
+     ],
+     "seg": 1.0,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Criança primeiro! E mapa depois da criança! E eu depois do mapa!"
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 134.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "vai": 135.8
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Ele não tem medo de altura. Tem medo de parar de falar."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Eu reparei."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Atravesse"
+    },
+    {
+     "tipo": "ir",
+     "x": 126.4
+    },
+    {
+     "tipo": "jogo",
+     "nome": "cut_bridge",
+     "id": "ponte_3",
+     "buraco": [
+      127.8,
+      131.4
+     ],
+     "falas": {
+      "corta": [
+       "heroi",
+       "O mapa. Tem alguém riscando o mapa."
+      ],
+      "remenda": [
+       [
+        "tinta",
+        "Não é a sua mão, {heroi}."
+       ],
+       [
+        "heroi",
+        "A pena está comigo. Quem está riscando?"
+       ],
+       [
+        "tinta",
+        "Pergunte depois. Remende!"
+       ]
+      ],
+      "corre": [
+       "tinta",
+       "Corra! Está apagando atrás de você!"
+      ],
+      "fim": [
+       "menino",
+       "Você correu no nada."
+      ]
+     }
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Quase nada. Tinha uma tábua."
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 0
+    },
+    {
+     "tipo": "ir",
+     "x": 134.0
+    }
+   ]
+  },
+  {
+   "id": "o_outro_desenhista",
+   "titulo": "O outro desenhista",
+   "inicio": {
+    "x": 134.4,
+    "lado": 1,
+    "atras": 131.9,
+    "caiu": [
+     "ponte_3"
+    ],
+    "gente": [
+     [
+      "mapeiro",
+      136.4,
+      -1.0,
+      -1
+     ],
+     [
+      "menino",
+      137.6,
+      0.5,
+      -1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "noite",
+     "k": 0.35,
+     "seg": 6.0
+    },
+    {
+     "tipo": "lugar",
+     "nome": "O Passo da Coruja",
+     "linha": "onde se fala baixo"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pergunte a {mapeiro}"
+    },
+    {
+     "tipo": "ir",
+     "x": 135.2,
+     "perto": true,
+     "raio": 0.8
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      136.2,
+      1.5,
+      5.0
+     ],
+     "para": [
+      136.2,
+      1.05,
+      -0.4
+     ],
+     "seg": 1.1,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Alguém riscou por cima do meu traço. No seu mapa."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Papel velho mancha sozinho."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Papel velho não corta ponte."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "A pena está aqui. Então existe outro mapa igual a este."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.9
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Eu faço cópias. Todo mundo faz cópias."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Quantas?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Que frio de repente, não? Aqui em cima esfria cedo. É a altura. A altura e o..."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Quem comprava?"
+    },
+    {
+     "tipo": "musica",
+     "nome": "",
+     "seg": 0.8
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      136.5,
+      1.45,
+      3.0
+     ],
+     "para": [
+      136.4,
+      1.25,
+      -0.9
+     ],
+     "seg": 1.2,
+     "fov": 34
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.0
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Ele parou de falar."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Eu nunca tinha visto."
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "vai": 141.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.2
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "A gente devia andar. Antes que escureça."
+    },
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Siga {mapeiro}"
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 140.4
+    },
+    {
+     "tipo": "ir",
+     "x": 139.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Ele sabe de alguma coisa."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Sabe. E está com vergonha. Dê tempo a ele."
+    },
+    {
+     "tipo": "ir",
+     "x": 142.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "O mapa está desenhando.",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "black_strokes",
+     "arena": [
+      133.4,
+      153.0
+     ],
+     "dist": 12.2,
+     "musica": "noite_luta",
+     "depois": "noite",
+     "ondas": [
+      [
+       [
+        "respingo",
+        148.0,
+        0.4
+       ],
+       [
+        "respingo",
+        138.0,
+        -0.4
+       ],
+       [
+        "mancha_viva",
+        150.0,
+        0.2
+       ]
+      ],
+      [
+       [
+        "mancha_viva",
+        137.0,
+        0.3
+       ],
+       [
+        "olho",
+        150.0,
+        -0.6
+       ],
+       [
+        "mancha_viva",
+        147.0,
+        -0.3
+       ]
+      ],
+      [
+       [
+        "imitador",
+        149.0,
+        0.2
+       ],
+       [
+        "olho",
+        136.0,
+        -0.6
+       ],
+       [
+        "imitador",
+        138.6,
+        -0.3
+       ],
+       [
+        "respingo",
+        151.0,
+        0.5
+       ]
+      ],
+      [
+       [
+        "uivo",
+        151.0,
+        -0.5
+       ],
+       [
+        "breu",
+        137.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        148.0,
+        0.4
+       ],
+       [
+        "caco",
+        139.0,
+        -0.4
+       ]
+      ]
+     ],
+     "falas": [
+      [
+       "tinta",
+       "Ela desenha monstros. E eles vêm."
+      ],
+      [
+       "heroi",
+       "De novo! Do outro lado também!"
+      ],
+      [
+       "tinta",
+       "Essa mão está com raiva. Ou com pressa."
+      ],
+      [
+       "heroi",
+       "Então ela erra. Mais uma!"
+      ]
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "No meu mapa! Monstros! Nem na edição de luxo eu punha monstros!"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Recupere o mapa"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Esse tem mãos! Ele levou o mapa! O mapa inteiro!",
+     "ja": true
+    },
+    {
+     "tipo": "perseguicao",
+     "arena": [
+      133.4,
+      153.0
+     ],
+     "x": 147.0,
+     "z": 0.2,
+     "rota": [
+      136.0,
+      151.6,
+      140.0,
+      150.0,
+      135.0,
+      148.0
+     ],
+     "toques": 4,
+     "musica": "noite_luta",
+     "depois": "noite"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Peguei. Está babado, mas está inteiro."
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "O litoral estava pior."
+    },
+    {
+     "tipo": "ir",
+     "x": 146.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "vai": 147.8
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 145.0
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.0
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      146.8,
+      1.5,
+      5.2
+     ],
+     "para": [
+      146.8,
+      1.05,
+      -0.4
+     ],
+     "seg": 1.1,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Quem tem a outra cópia sabe por onde eu vou. Antes de mim."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "{heroi}. Tem uma coisa que eu preciso contar."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Eu errei o mapa. Não o pato. Aqui. Eu nunca subi até este passo. Fazia frio. Desenhei de cabeça, lá embaixo, perto do fogo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "A estrada que está no papel não existe. Nunca existiu. E eu copiei o erro. Em todas."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Em todas."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Então quem segue a cópia..."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Vai para o lugar errado."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "{mapeiro}, esse é o melhor erro que eu já vi."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "É? Eu tenho outros!"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vá até a beira do mapa"
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 1.5
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.6
+    },
+    {
+     "tipo": "ir",
+     "x": 151.6
+    }
+   ]
+  },
+  {
+   "id": "fora_do_mapa",
+   "titulo": "Fora do mapa",
+   "inicio": {
+    "x": 150.4,
+    "lado": 1,
+    "noite": 0.35,
+    "atras": 131.9,
+    "caiu": [
+     "ponte_3"
+    ],
+    "gente": [
+     [
+      "mapeiro",
+      149.0,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      148.0,
+      0.6,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "mapeiro",
+      "a": 1.5
+     },
+     {
+      "quem": "menino",
+      "a": 2.6
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "noite",
+     "k": 0.35,
+     "seg": 0.0
+    },
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      155.0,
+      3.2,
+      12.5
+     ],
+     "para": [
+      159.5,
+      0.6,
+      -1.0
+     ],
+     "seg": 1.5,
+     "fov": 42,
+     "para_ver": 0.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "O papel acaba aqui. Dali para a frente eu nunca desenhei nada."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Não tem linha para seguir. Nem lugar para chegar."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Tem sim. Só não tem nome ainda."
+    },
+    {
+     "tipo": "noite",
+     "k": 0.0,
+     "seg": 14.0
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 3.0
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Invente a montanha"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "crista_1",
+     "voz": [
+      "heroi",
+      "Eu começo aqui. E ela vai comigo."
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Isso é chão! Você está fazendo chão! Quem cobra imposto disso?"
+    },
+    {
+     "tipo": "ir",
+     "x": 160.8
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Posso dar o nome?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Pode. Pense num bom."
+    },
+    {
+     "tipo": "lacuna",
+     "id": "crista_2",
+     "voz": [
+      "tinta",
+      "Mais alto ou mais baixo. Agora é você quem decide."
+     ]
+    },
+    {
+     "tipo": "ir",
+     "x": 166.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Ela percebeu. Está procurando você às cegas.",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      154.6,
+      171.4
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        169.0,
+        0.4
+       ],
+       [
+        "respingo",
+        157.0,
+        -0.4
+       ],
+       [
+        "mancha_viva",
+        170.0,
+        0.2
+       ]
+      ],
+      [
+       [
+        "olho",
+        170.0,
+        -0.6
+       ],
+       [
+        "imitador",
+        168.0,
+        0.2
+       ],
+       [
+        "olho",
+        156.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "mancha_viva",
+        157.6,
+        0.3
+       ],
+       [
+        "imitador",
+        168.6,
+        -0.2
+       ],
+       [
+        "mancha_viva",
+        170.0,
+        0.4
+       ],
+       [
+        "respingo",
+        156.0,
+        -0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.8
+    },
+    {
+     "tipo": "cena",
+     "nome": "wrong_way",
+     "de": 172.0,
+     "ate": 181.0,
+     "antes": [
+      [
+       "heroi",
+       "Ela copia tudo o que eu risco. Já reparou?"
+      ],
+      [
+       "tinta",
+       "Então risque uma mentira."
+      ],
+      [
+       "mapeiro",
+       "Mentira em mapa? Eu sou ótimo nisso! Quer dizer. Conheço gente que é."
+      ]
+     ],
+     "falas": [
+      [
+       "menino",
+       "Ela está indo atrás!"
+      ],
+      [
+       "heroi",
+       "Direto para o nada."
+      ],
+      [
+       "tinta",
+       "Bem feito. Agora risque a verdade, antes que ela volte."
+      ]
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Leve a crista até o alto"
+    },
+    {
+     "tipo": "ir",
+     "x": 169.6
+    },
+    {
+     "tipo": "lacuna",
+     "id": "crista_3",
+     "voz": [
+      "heroi",
+      "Só mais um pedaço. Até onde der para ver."
+     ]
+    },
+    {
+     "tipo": "ir",
+     "x": 176.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Já sei o nome."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Qual?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Costas da Onça."
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Vou escrever. Costas da Onça. Com letra bonita."
+    },
+    {
+     "tipo": "ir",
+     "x": 186.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Chão de verdade."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "E gente de mentira. Ela voltou, e está furiosa.",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "black_strokes",
+     "arena": [
+      182.6,
+      204.0
+     ],
+     "dist": 13.0,
+     "musica": "combate",
+     "depois": "exploracao",
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        194.0,
+        0.3
+       ],
+       [
+        "breu",
+        197.0,
+        -0.4
+       ],
+       [
+        "respingo",
+        199.0,
+        0.5
+       ]
+      ],
+      [
+       [
+        "imitador",
+        195.0,
+        0.2
+       ],
+       [
+        "uivo",
+        200.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        185.0,
+        -0.4
+       ],
+       [
+        "olho",
+        198.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "imitador",
+        185.0,
+        0.3
+       ],
+       [
+        "caco",
+        194.0,
+        -0.4
+       ],
+       [
+        "caco",
+        196.0,
+        0.4
+       ],
+       [
+        "mancha_viva",
+        200.0,
+        0.2
+       ],
+       [
+        "olho",
+        202.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "golem",
+        197.0,
+        0.0
+       ]
+      ]
+     ],
+     "falas": [
+      [
+       "heroi",
+       "Um rabisco em cada canto."
+      ],
+      [
+       "menino",
+       "Ela não sabe desenhar!"
+      ],
+      [
+       "tinta",
+       "Ela está gastando tudo o que tem. Aguente!"
+      ],
+      [
+       "mapeiro",
+       "Esse é grande. Esse é muito grande!"
+      ]
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "O papel parou. Acabou a tinta dela. Ou a paciência."
+    },
+    {
+     "tipo": "ir",
+     "x": 185.8
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "vai": 184.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 186.9
+    },
+    {
+     "tipo": "musica",
+     "nome": "",
+     "seg": 2.5
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      186.0,
+      1.6,
+      5.6
+     ],
+     "para": [
+      186.2,
+      1.15,
+      -0.6
+     ],
+     "seg": 1.4,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "{heroi}. Quando você devolver o rosto de todo mundo... as pessoas lembram de tudo?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "De tudo."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Do que fizeram também."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Também."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Então fique com a pena. Eu não preciso de tanta tinta para o que falta escrever."
+    },
+    {
+     "tipo": "ganha",
+     "que": "tinta",
+     "quanto": 15
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "{heroi}. Olhe para baixo."
+    },
+    {
+     "tipo": "som",
+     "nome": "vento",
+     "db": 0,
+     "tom": 0.7
+    },
+    {
+     "tipo": "cena",
+     "nome": "white_forest",
+     "falas": [
+      [
+       "heroi",
+       "A mata."
+      ],
+      [
+       "menino",
+       "Ficou toda branca."
+      ],
+      [
+       "tinta",
+       "De uma vez. Ela nunca tinha feito isso."
+      ],
+      [
+       "mapeiro",
+       "Eu tenho um mapa dessa mata. Tinha."
+      ],
+      [
+       "tinta",
+       "E está subindo, {heroi}. Andando, a gente não passa por ela."
+      ],
+      [
+       "heroi",
+       "Andando, não."
+      ]
+     ]
+    },
+    {
+     "tipo": "fim"
+    }
+   ]
+  }
+ ]
+}

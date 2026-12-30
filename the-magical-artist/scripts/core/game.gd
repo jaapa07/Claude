@@ -11,6 +11,7 @@ const NOVO := {
 	"tracos": [], "sorte": 0,                                                                 # os traços guardados e a semente das ofertas
 	"gotas": [], "quebrados": [], "quebras": 0, "douradas": 0, "lacunas": [],                # o que já apanhou, quebrou e pintou pelo caminho
 	"fechaduras": [], "vistas": [], "niveis": {}, "penas": 0, "encontros": [],                # o que abriu, o que viu fechado, o nível de cada página, penas guardadas e os monstros que já encontrou
+	"mapa": {},                                                                               # o que ele riscou no mapa da serra: id -> alturas, em centímetros
 	"livre": false,                                                                           # terminou o capítulo e está andando pelo que ficou para trás
 	"capitulo": 1, "tinteiros": [],                                                           # em que capítulo está (data/missoes) e as Primeiras Cores em que ele já sabe molhar o pincel
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair

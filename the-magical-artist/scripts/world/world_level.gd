@@ -15,6 +15,7 @@ var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar
 var lampadas := {}                    # id -> NightLamp: as lanternas grandes, do capítulo 2 em diante
 var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
+var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
 var sol: DirectionalLight3D
 var hora := 0.0                       # 0 = dia, 1 = noite
 var _tw_hora: Tween
@@ -52,13 +53,18 @@ func monta(nome: String) -> void:
 	_colisores()
 	_agua()
 	_longe()
-	for l: Dictionary in dados.get("lacunas", []): var g := PaintGap.new(l); lacunas[g.id] = g; add_child(g)
+	for l: Dictionary in dados.get("lacunas", []): var g: Node3D = MapWork.new(l) if l.que in MapWork.QUE else PaintGap.new(l); lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("lampadas", []): var q := NightLamp.new(l); lampadas[q.id] = q; add_child(q)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 	if dados.has("festa"): festa = FestLights.new(dados.festa); add_child(festa); noite(dados.festa.get("hora", 0.0))
 	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))
 
 func altura(x: float) -> float:
+	for i in range(feitos.size() - 1, -1, -1): if x >= feitos[i].de and x <= feitos[i].ate: return feitos[i].em(x)
+	return terreno(x)
+
+## O chão da fase, sem contar o que foi riscado no mapa.
+func terreno(x: float) -> float:
 	for i in range(1, _perfil.size()):
 		if x <= _perfil[i].x:
 			var a := _perfil[i - 1]; var b := _perfil[i]

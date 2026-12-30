@@ -39,7 +39,7 @@ func _init(dados: Dictionary) -> void:
 	d = dados; id = d.get("id", ""); que = d.get("que", "bau"); abre = d.get("abre", "pincel"); nivel = int(d.get("nivel", 1)); name = "fechadura_" + id
 
 func _ready() -> void:
-	position = Vector3(d.x, _chao(d.x) + float(d.get("y", 0.0)), d.get("z", -2.0)); rotation_degrees.y = d.get("yaw", 0.0); _corpo = StaticBody3D.new(); _corpo.collision_layer = 1; _corpo.collision_mask = 0; add_child(_corpo)
+	position = Vector3(d.x, _chao(d.x), d.get("z", -2.0)); rotation_degrees.y = d.get("yaw", 0.0); _corpo = StaticBody3D.new(); _corpo.collision_layer = 1; _corpo.collision_mask = 0; add_child(_corpo)
 	if que == "bau" or not d.get("premios", []).is_empty(): _bau = _peca("bau", self); _tampa = _peca("bau_tampa", _bau, TAMPA)
 	match abre:
 		"pincel": var m := MeshInstance3D.new(); m.mesh = _malha_selo(); var mt := WorldLevel.shader("selo"); mt.set_shader_parameter("selos", load("res://assets/environments/selos.png")); mt.set_shader_parameter("qual", ["selo_circulo", "selo_onda", "selo_raio", "selo_folha"].find(d.get("selo", "selo_circulo"))); m.material_override = mt; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _bau.add_child(m); _fecho.append(m)
@@ -58,7 +58,7 @@ func _ready() -> void:
 	if _bau and abre != "lanca": PaintGap._caixa(_corpo, _bau.position + Vector3(0, 0.42, 0), Vector3(1.2, 0.84, 0.78))
 	if abre != "pincel": _poe_marca()
 
-func _chao(x: float) -> float: return Game.nivel.altura(x) if Game.nivel else (get_parent() as WorldLevel).altura(x)
+func _chao(x: float) -> float: return (Game.nivel if Game.nivel else get_parent() as WorldLevel).altura(x) + float(d.get("y", 0.0))      # `y`: baú em cima de uma pedra
 func _peca(nome: String, pai: Node, p := Vector3.ZERO) -> MeshInstance3D: var m := WorldKit.peca(nome); pai.add_child(m); m.position = p; return m
 func _espera(seg: float) -> void: await get_tree().create_timer(seg, false).timeout
 func _poe(m: MeshInstance3D, n: String, v: Variant) -> void: InkMaterials.ajusta(m.material_override if m.material_override else m.get_surface_override_material(0), n, v)

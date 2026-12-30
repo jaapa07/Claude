@@ -56,6 +56,7 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 | `luta` | `arena: [x1, x2]`, `ondas: [[[monstro, x, z], ...], ...]`; `dist` da câmera, `musica`, `depois` (música seguinte), `volta_x` (onde recomeça) |
 | `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `objetivo` (texto durante a luta); `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
 | `perseguicao` | `arena`, `x`, `z`, `rota` (os x entre os quais ele corre), `toques` (3): um respingo foge com alguma coisa e devolve quando é alcançado |
+| `segue` | `quem`, `a`: quantos metros atrás do Sakray (0 = para) ou `vai`: x para onde anda sozinho. No `inicio` da missão, a lista `segue` faz o mesmo |
 | `lacuna` | `id`, `voz: [quem, texto]`: espera ele chegar à falha do mundo (lista `lacunas` da fase) e a pinta com o dedo |
 | `quebra` | `grupo` (peças de `data/brindes` com esse grupo), `dica`: só segue depois que ele quebrar tudo |
 | `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz; `toque` (texto no celular), `pagina` (com `acao: "pagina"`) |
@@ -64,6 +65,8 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 | `rastro` | `pontos: [[x, z], ...]`, `falas: {"2": [quem, texto]}`: marcas que só aparecem dentro da luz; `calma` é o tempo mínimo entre uma e outra, `cor` a cor delas. Dentro de uma sala o x é o da sala |
 
 Quem cai em luta volta com a vida cheia e repete a mesma luta.
+
+As lacunas de tipo `travessia`, `escada`, `crista` e `telhado` nascem do **mapa** (capítulo 5, `scripts/world/map_work.gd`): em vez do gesto de sempre, abre o papel e ele risca o caminho. Campos: `de`, `ate`, `guia: [[u, desvio]]` (um bom traço, para a ajuda e o robô), `gotas: [u]`, `borroes: [[u, desvio, raio]]`, `livre` (o fim fica na altura que ele quiser), `branco` (papel sem desenho), `depois_de` (só existe quando a outra estiver pronta), `sobe_a`/`sobe_b` (as pontas acima do chão), `historia: true` (não oferece "Pintar"; quem abre é o passo). A forma riscada fica salva em `dados.mapa`.
 
 As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de uma, a tela oferece "Pintar". As já pintadas ficam salvas em `lacunas`; o prêmio de cada uma está em `data/brindes`. Enquanto ele pinta, a história espera.
 
