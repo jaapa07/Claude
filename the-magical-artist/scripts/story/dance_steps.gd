@@ -37,7 +37,7 @@ func _mostra(c: FestivalBody, q: String, cor: Color) -> void:
 	hud.palavras.diz(PASSOS[q], c.global_position + Vector3(0, 2.15, 0.2), cor, 56, TEMPO); var y := c.rotation.y; var tw := c.create_tween()
 	match q:
 		"pular": var y0 := c.position.y; tw.tween_property(c, "position:y", y0 + 0.55, 0.18).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD); tw.tween_property(c, "position:y", y0, 0.18).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-		"atacar": c.toca("golpe_1", 0.05, 1.4)
+		"atacar": tw.kill(); c.toca("golpe_1", 0.05, 1.4)
 		"esquivar": c.toca("danca_b", 0.05); tw.tween_property(c, "rotation:y", y + TAU, 0.42).set_trans(Tween.TRANS_SINE)
 
 ## Os mesmos passos no corpo dele.
@@ -45,6 +45,6 @@ func _dele(q: String, i: int) -> void:
 	hud.palavras.diz(PASSOS[q], j.global_position + Vector3(0, 2.15, 0.2), Color("8fe6ff"), 56, 0.5); var tw := j.create_tween(); var o := j.global_position
 	match q:
 		"pular": tw.tween_property(j, "global_position:y", o.y + 0.7, 0.16).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD); tw.tween_property(j, "global_position:y", o.y, 0.16).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-		"atacar": j.corpo.base("pegar", 0.05); fx.respingo(j.corpo.ponta_da_pena(), Vector3(1, 0.6, 0.3), 4.6, 16, InkFx.AZUL, 0.08, 0.5); Sound.toca("pena", -3.0)
+		"atacar": tw.kill(); j.corpo.base("pegar", 0.05); fx.respingo(j.corpo.ponta_da_pena(), Vector3(1, 0.6, 0.3), 4.6, 16, InkFx.AZUL, 0.08, 0.5); Sound.toca("pena", -3.0)
 		"esquivar": j.olha_para = null; tw.tween_property(j.corpo, "rotation:y", j.corpo.rotation.y + TAU, 0.32).set_trans(Tween.TRANS_SINE); Sound.toca("vira", -5.0)
 	fx.clarao(o + Vector3(0, 0.9, 0.3), 1.2 + 0.1 * i, 0.25, 0.7, 1.0)

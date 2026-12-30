@@ -47,7 +47,7 @@ func conduz(livro: String, plano: Node3D, tracos: Array, leva: Callable, escala 
 				var lado := g.rumo.cross(b.normal).normalized(); f.ponto(g.ponta, 0.26 * escala * clampf(1.15 - v * 0.09, 0.5, 1.1) * (0.35 + 0.65 * smoothstep(0.0, 0.10, est.u)), clampf(1.1 - v * 0.12, 0.35, 1.0), lado); gota -= dt * (0.5 + v * 0.4); som -= dt; fio -= dt
 				if gota <= 0.0: gota = 0.07; Game.combate.fx.respingo(g.ponta + b.normal * 0.05, b.normal * 0.7 - g.rumo + Vector3.UP * 0.5, 1.6 + v * 0.35, 5, InkFx.AZUL, 0.055 * escala, 0.45, 0.6)
 				if som <= 0.0: som = 0.17; Sound.toca("pena", -7.0 + minf(v, 5.0) * 0.8, randf_range(0.92, 1.12) + v * 0.03)
-				if fio <= 0.0: fio = 0.10; Game.combate.fx.flui(c.ponta_da_pena(), func() -> Vector3: return b._p + b.normal * 0.15 if is_instance_valid(b) else c.ponta_da_pena(), 1, 0.30, "luz", 0.030, 0.22)
+				if fio <= 0.0: fio = 0.10; var rb: WeakRef = weakref(b); Game.combate.fx.flui(c.ponta_da_pena(), func() -> Vector3: var q: GreatBrush = rb.get_ref(); return q._p + q.normal * 0.15 if q else c.ponta_da_pena(), 1, 0.30, "luz", 0.030, 0.22)
 		b.toca = false; soma += float(est.nota); Sound.toca("nota", -1.0 if not calado else -14.0, NOTAS[i % NOTAS.size()] if not calado else 0.6); Game.combate.fx.clarao(g.ponta + b.normal * 0.1, 1.5 * escala, 0.28, 1.1, 1.2); Game.combate.fx.respingo(g.ponta, b.normal + Vector3.UP * 0.6, 3.6, 18, InkFx.AZUL, 0.09 * escala, 0.7); Game.cam.treme(0.16); c.livro.alvo_luz = 0.45 + 0.12 * (i + 1); _elogia(float(est.nota), g.ponta)
 	Game.aviso.emit("traco:"); _gesto = null; g.queue_free(); return soma / maxf(n, 1)
 
@@ -140,5 +140,5 @@ func _traca(k: int, leva: Callable, de: float, ate: float, alvo: Vector3) -> voi
 
 ## O traço do ar se solta e entra no papel.
 func _recolhe(f: InkTrail, alvo: Vector3) -> void:
-	var tw := create_tween(); tw.tween_interval(0.16); tw.tween_method(func(v: float) -> void: if is_instance_valid(f): f.atrai(alvo, v), 0.0, 0.32, 0.42).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD); tw.tween_callback(func() -> void: if is_instance_valid(f): f.queue_free())
+	var tw := f.create_tween(); tw.tween_interval(0.16); tw.tween_method(func(v: float) -> void: f.atrai(alvo, v), 0.0, 0.32, 0.42).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD); tw.tween_callback(f.queue_free)
 	f.some(0.75)

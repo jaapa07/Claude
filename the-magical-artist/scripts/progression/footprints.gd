@@ -104,7 +104,7 @@ func _fio(a: Vector3, b: Vector3, cor: Array, seg := 0.36) -> void:
 	for i in n + 1:
 		var u := float(i) / n; var p := a.lerp(b, u) + l * sin(u * TAU * 1.5) * 0.16 * sin(PI * u); p.y = Game.nivel.altura(p.x) + 0.10; f.ponto(p, 0.15, 1.0, Vector3(0.0, 0.25, 1.0).normalized())
 		if i % 3 == 2 and is_inside_tree(): await get_tree().create_timer(seg * 3.0 / n, false).timeout
-	Game.combate.fx.clarao(b + Vector3(0, 0.25, 0.1), 1.2, 0.25, 0.9, 1.0); get_tree().create_timer(0.4, false).timeout.connect(func() -> void: if is_instance_valid(f): f.set_process(false))      # parado, não gasta nada
+	Game.combate.fx.clarao(b + Vector3(0, 0.25, 0.1), 1.2, 0.25, 0.9, 1.0); f.create_tween().tween_callback(f.set_process.bind(false)).set_delay(0.4)      # parado, não gasta nada
 
 ## {que, pontos: [[x, z]], falas: {"2": [quem, texto]}}: segue o rastro até o fim.
 func pegadas(p: Dictionary) -> void: await _segue(p, null)

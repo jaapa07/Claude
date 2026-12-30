@@ -34,5 +34,5 @@ func _age(dt: float) -> void:
 	if _pulso <= 0.0:
 		_pulso = 1.5; var n := 0
 		for e: InkEnemy in Game.combate.inimigos.duplicate():
-			if e.vivo() and e.alvejavel and absf(e.centro().x - global_position.x) < RAIO * 0.8 + e.raio: Game.combate.acerta(e, ficha.dano, 0.7, e.centro(), global_position, true, pagina); Game.combate.fx.flui(global_position, func() -> Vector3: return e.centro() if is_instance_valid(e) else global_position, 2, 0.3, "luz", 0.06, 0.3); n += 1
+			if e.vivo() and e.alvejavel and absf(e.centro().x - global_position.x) < RAIO * 0.8 + e.raio: Game.combate.acerta(e, ficha.dano, 0.7, e.centro(), global_position, true, pagina); var re: WeakRef = weakref(e); var aqui := global_position; Game.combate.fx.flui(aqui, func() -> Vector3: var q: InkEnemy = re.get_ref(); return q.centro() if q else aqui, 2, 0.3, "luz", 0.06, 0.3); n += 1
 		if n > 0: Game.combate.fx.onda(Vector3(global_position.x, Game.nivel.altura(global_position.x) + 0.06, 0.3), RAIO * 0.8, Color("ffd58a"), 0.6, 0.08); Sound.toca("fio", -8.0, 1.2)

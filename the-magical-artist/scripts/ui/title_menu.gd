@@ -28,9 +28,9 @@ func abre() -> void:
 func _toca(id: String) -> void:
 	if id == "opcoes": _menu.visible = false; _op.visible = true; return
 	_menu.ativo = false
-	if id == "capitulos": _caps.abre(); return
+	if id == "capitulos": _menu.visible = false; _caps.abre(); return
 	escolheu.emit(id)
 
-func _fechou_caps() -> void: _menu.ativo = true
+func _fechou_caps() -> void: _menu.visible = true; _menu.ativo = true
 
 func fecha(seg := 0.4) -> void: var tw := create_tween(); tw.tween_property(self, "modulate:a", 0.0, seg); await tw.finished; visible = false
