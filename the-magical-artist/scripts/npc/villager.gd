@@ -5,7 +5,7 @@ extends Node3D
 
 const ASPECTO := [[1.0, 1.0], [0.45, 1.0], [0.0, 0.0]]      # sombra e sem_rosto de cada estado
 ## Centro da cabeça no modelo parado e o raio dela, para o anel de luz do cabelo.
-const CABECA := {"menina": Vector4(-0.039, 1.225, -0.045, 0.165), "guardiao": Vector4(-0.002, 1.37, -0.02, 0.17), "menino": Vector4(-0.056, 1.15, -0.06, 0.165), "mapeiro": Vector4(-0.033, 1.46, -0.07, 0.19)}
+const CABECA := {"menina": Vector4(-0.039, 1.225, -0.045, 0.165), "guardiao": Vector4(-0.002, 1.37, -0.02, 0.17), "menino": Vector4(-0.056, 1.175, -0.06, 0.165), "mapeiro": Vector4(-0.033, 1.51, -0.07, 0.19)}
 const TRACO := [1.6, 2.2]                      # contorno da pessoa inteira e o da sombra
 var papel := ""
 var estado := 0                                # 0 sombra, 1 voz, 2 rosto
@@ -51,6 +51,7 @@ func _ready() -> void:
 func _pinta(sombra: float, vazio: float) -> void:
 	_sombra = sombra; _vazio = vazio
 	for m in mats: InkMaterials.ajusta(m, "sombra", sombra); InkMaterials.ajusta(m, "sem_rosto", vazio); _acaba(m, sombra)
+	_anel()
 
 ## A sombra guarda o traço grosso e escuro dela; quem volta ganha contorno fino da cor da peça e o brilho do cabelo, como o Sakray.
 func _acaba(m: ShaderMaterial, sombra: float) -> void:
@@ -111,8 +112,8 @@ func _process(dt: float) -> void:
 	_yaw = lerp_angle(_yaw, quer, 1.0 - exp(-dt * 4.0)); rotation.y = _yaw
 	_anel()
 
-## O anel de luz do cabelo acompanha o osso da cabeça.
+## O anel de luz do cabelo acompanha o osso da cabeça e só cresce enquanto a sombra sai, para não aparecer de repente.
 func _anel() -> void:
-	if _h_c < 0 or _mapa == null: return
+	if _h_c < 0 or _mapa == null or not is_inside_tree(): return
 	var c := skel.global_transform * skel.get_bone_global_pose(_h_c) * Vector3(_centro.x, _centro.y, _centro.z)
-	for m in mats: m.set_shader_parameter("cabeca", Vector4(c.x, c.y, c.z, _centro.w * global_transform.basis.get_scale().x))
+	for m in mats: m.set_shader_parameter("cabeca", Vector4(c.x, c.y, c.z, maxf(0.001, _centro.w * global_transform.basis.get_scale().x * (1.0 - _sombra))))

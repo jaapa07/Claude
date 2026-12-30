@@ -23,7 +23,7 @@ class Folha:
 elipse = lambda x, y, a, b, g=0.: (lambda t: np.stack([x + a * np.cos(t) * np.cos(g) - b * np.sin(t) * np.sin(g), y + a * np.cos(t) * np.sin(g) + b * np.sin(t) * np.cos(g)], 1))(np.linspace(0, 2 * np.pi, 96))
 
 
-def olho(F, x, y, w, h, lado, iris, cilio=(46, 26, 34), olha=(0, 0), abre=1., pele_sombra=(222, 150, 128), cheio=1.):
+def olho(F, x, y, w, h, lado, iris, cilio=(46, 26, 34), olha=(0, 0), abre=1., pele_sombra=(222, 150, 128), cheio=1., pontas=True):
     """lado: +1 = o canto de fora fica à direita. iris: (escura em cima, cor, clara embaixo)."""
     X = lambda u: x + lado * u * w / 2; Y = lambda v: y + v * h / 2; cima = curva([(X(-.92), Y(.18)), (X(-.70), Y(-.52 * abre)), (X(-.05), Y(-.98 * abre)), (X(.66), Y(-.66 * abre)), (X(1.0), Y(.06))]); baixo = curva([(X(1.0), Y(.06)), (X(.72), Y(.72)), (X(.05), Y(.96)), (X(-.60), Y(.74)), (X(-.92), Y(.18))]); m = F.mascara(np.vstack([cima, baixo]))
     F.pinta(m, (252, 250, 250)); yy, xx = np.mgrid[0:F.h, 0:F.w]; F.pinta(m * ss(-.35, -1.05, (yy - y) / (h / 2)), (176, 170, 200), .85)                     # sombra da pálpebra no branco
@@ -33,7 +33,8 @@ def olho(F, x, y, w, h, lado, iris, cilio=(46, 26, 34), olha=(0, 0), abre=1., pe
     F.pinta(I * ss(-.30, -.75, v), a * .5, .75); F.pinta(F.mascara(elipse(ix, iy + ib * .56, ia * .52, ib * .20), 2.) * I, c, .55)
     F.pinta(F.mascara(elipse(ix - ia * .36, iy - ib * .40, ia * .33, ib * .27, -.3)) * m, (255, 255, 255)); F.pinta(F.mascara(elipse(ix + ia * .40, iy + ib * .44, ia * .15, ib * .12)) * m, (255, 255, 255), .92)
     F.traco([(X(-.98), Y(.20)), (X(-.70), Y(-.56 * abre)), (X(-.05), Y(-1.04 * abre)), (X(.68), Y(-.72 * abre)), (X(1.02), Y(.04)), (X(1.13), Y(.02))], [w * .022, w * .075 * cheio, w * .105 * cheio, w * .115 * cheio, w * .10 * cheio, w * .012], cilio)
-    F.traco([(X(.80), Y(-.52 * abre)), (X(1.02), Y(-.40)), (X(1.20), Y(-.44))], [w * .07, w * .05, w * .008], cilio); F.traco([(X(.98), Y(.16)), (X(.78), Y(.66)), (X(.35), Y(.95))], [w * .045, w * .028, w * .006], cilio, .9); F.traco([(X(-.45), Y(.86)), (X(0), Y(1.0)), (X(.35), Y(.95))], [w * .004, w * .014, w * .006], pele_sombra, .9)
+    if pontas: F.traco([(X(.80), Y(-.52 * abre)), (X(1.02), Y(-.40)), (X(1.20), Y(-.44))], [w * .07, w * .05, w * .008], cilio)
+    F.traco([(X(.98), Y(.16)), (X(.78), Y(.66)), (X(.35), Y(.95))], [w * .045, w * .028, w * .006], cilio, .9); F.traco([(X(-.45), Y(.86)), (X(0), Y(1.0)), (X(.35), Y(.95))], [w * .004, w * .014, w * .006], pele_sombra, .9)
     F.traco([(X(-.55), Y(-1.12 * abre)), (X(.05), Y(-1.34 * abre)), (X(.72), Y(-1.04 * abre))], [w * .006, w * .022, w * .006], (150, 84, 76), .8)
 
 def sobrancelha(F, x, y, w, lado, cor, sobe=0., grossa=.085): X = lambda u: x + lado * u * w / 2; F.traco([(X(-.85), y + w * .05 - sobe * w * .1), (X(0), y - w * .10), (X(1.0), y + w * .06 + sobe * w * .1)], [w * grossa * .75, w * grossa, w * .010], cor)
@@ -55,22 +56,25 @@ def menina(F, d, m=None):
     for l, x in ((-1, 497), (1, 742)): corado(F, x + l * 20, 462, 50, d, f=.46); olho(F, x, 352, 132, 144, l, I, c, cheio=1.35); sobrancelha(F, x + l * 4, 226, 116, l, (92, 44, 42), sobe=.75, grossa=.10)
     nariz(F, 612, 474, 1.35); F.pinta(F.mascara(elipse(612, 556, 26, 7), 3.) * d, (238, 150, 134), .55); boca(F, 612, 532, 92, .20)
 
-def menino(F, d):
+def menino(F, d, m=None):
+    if m is not None: pele(F, d, m, (252, 208, 178), 654, 285)
     I = ((14, 34, 66), (22, 100, 150), (112, 218, 230)); c = (34, 36, 62)
-    for l, x in ((-1, 530), (1, 772)): corado(F, x + l * 26, 482, 44, d, f=.30); olho(F, x, 388, 118, 116, l, I, c); sobrancelha(F, x + l * 2, 304 + (4 if l < 0 else 0), 112, l, c, sobe=-1.4, grossa=.13)
-    nariz(F, 652, 484, 1.35); boca(F, 660, 546, 82, .10, torta=5)
+    for l, x in ((-1, 530), (1, 772)): corado(F, x + l * 26, 482, 44, d, f=.30); olho(F, x, 390, 120, 116, l, I, c, abre=.90 if l < 0 else 1., cheio=1.25, pontas=False); sobrancelha(F, x + l * 2, 306 if l < 0 else 286, 118, l, c, sobe=-1.5 if l < 0 else -.7, grossa=.15)
+    nariz(F, 652, 484, 1.35); boca(F, 672, 540, 156, .11, torta=22)
 
 def oculos(F, xs, y, r, cor, larg=7., hastes=True):
     for x in xs: e = elipse(x, y, r, r * .97); F.pinta(F.mascara(e) * .10, (255, 255, 255)); F.traco(e, [larg, larg * .8, larg, larg * .8, larg], cor)
     a, b = xs; F.traco([(a + r, y - r * .18), ((a + b) / 2, y - r * .36), (b - r, y - r * .18)], [larg, larg * .8, larg], cor)
     for x, l in ((a, -1), (b, 1)) if hastes else (): F.traco([(x + l * r, y - r * .15), (x + l * r * 1.5, y - r * .26), (x + l * r * 2.1, y - r * .30)], [larg, larg * .8, larg * .5], cor)
 
-def mapeiro(F, d):
+def mapeiro(F, d, m=None):
+    if m is not None: pele(F, d, m, (253, 217, 194), 491, 232)
     I = ((26, 26, 88), (64, 74, 182), (156, 178, 248)); c = (46, 32, 44)
-    for l, x in ((-1, 390), (1, 594)): corado(F, x + l * 14, 474, 40, d, f=.30); olho(F, x, 380, 98, 98, l, I, c); sobrancelha(F, x + l * 2, 300, 96, l, c, sobe=.3, grossa=.10)
-    oculos(F, (390, 594), 384, 74, (70, 44, 44), 6., False); nariz(F, 490, 470, 1.15); boca(F, 491, 528, 58, .10)
+    for l, x in ((-1, 390), (1, 594)): corado(F, x + l * 14, 474, 40, d, f=.30); olho(F, x, 382, 102, 104, l, I, c, olha=(5, 3), cheio=1.3); sobrancelha(F, x + l * 2, 290 if l < 0 else 278, 98, l, (74, 42, 42), sobe=.9 if l < 0 else .3, grossa=.13)
+    oculos(F, (390, 594), 384, 74, (70, 44, 44), 6., False); nariz(F, 490, 470, 1.15); boca(F, 493, 524, 70, .14, torta=2)
 
-def guardiao(F, d):
+def guardiao(F, d, m=None):
+    if m is not None: pele(F, d, m, (238, 184, 150), 461, 330, (0, 12)); F.pinta(ss(176, 128, np.mgrid[0:F.h, 0:F.w][0]) * d, (196, 128, 112), .85)                      # sombra da aba do chapéu
     pele2 = (196, 128, 100); cinza = (222, 220, 230); I = ((22, 40, 84), (52, 104, 170), (150, 204, 240)); c = (70, 48, 50)
     for y, w in ((150, 210), (178, 240)): F.traco([(461 - w / 2, y + 6), (461 - w / 5, y - 3), (461 + w / 5, y - 3), (461 + w / 2, y + 6)], [1., 4., 3., 4., 1.], pele2, .75)
     for l, x in ((-1, 352), (1, 570)):
