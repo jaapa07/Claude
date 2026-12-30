@@ -19,6 +19,9 @@ var pegadas := Footprints.new()                # rastros na neblina: pegadas que
 var bichos := Troupe.new()                    # o lobo e as sombras de gente
 var quieto := false                            # agora o certo é ficar parado (o robô obedece)
 var sustos := 0                                # quantas vezes ele assustou o lobo
+var montado := false                           # vai em cima do lobo: só salta e morde
+var pede_salto := false                        # a hora certa, para o robô
+var pede_golpe := false
 var fareja := false                            # há alguém escondido por perto: vale chamar o Lobo
 var atual := -1
 var mundo: WorldLevel
@@ -132,7 +135,7 @@ func prepara(n: int) -> void:
 	for i in n:
 		for p: Dictionary in lista()[i].passos: _refaz(p)
 	for g: Array in ini.get("gente", []): _muda_gente(g)
-	quieto = false; fareja = false; bichos.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
+	quieto = false; fareja = false; montado = false; bichos.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
 	var j := Game.jogador; var x: float = ini.get("x", -11.0); j.arma.equipa(Game.dados.arma); j.vida = Game.dados.vida_max; j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = Game.dados.tinta_max * 0.8; j.aparece(Vector3(x, mundo.altura(x) + 0.05, ini.get("z", 0.0)), ini.get("lado", 1.0)); _limites(); Game.cam.salta(); Game.mudou.emit()
 
@@ -242,10 +245,13 @@ func _muda(p: Dictionary) -> void:
 	if cobre: await espera(p.get("escuro", 0.25)); await Game.hud.pincel.lava(p.get("seg", 0.5))
 
 # ---------------------------------------------------------------- entrar e sair de cena
+func recolhe() -> void:
+	if Game.combate.vivos() == 0: for s: SummonAI in Game.invocacoes.ativos.duplicate(): if casa_escura == null or s.pagina != "lanterna": s.some()                                  # sem luta, os desenhos voltam para o livro
+
 func entra_cena() -> void:
 	if _em_cena: return
 	_em_cena = true; Game.jogador.recolhe_especial(); Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.encurta()
-	if Game.combate.vivos() == 0: for s: SummonAI in Game.invocacoes.ativos.duplicate(): if casa_escura == null or s.pagina != "lanterna": s.some()                                  # sem luta, os desenhos voltam para o livro
+	recolhe()
 
 func sai_cena(seg := 1.0) -> void:
 	if not _em_cena: return
@@ -427,6 +433,7 @@ func lugar_de(x: float) -> String:
 
 ## Passou perto: fica anotada no diário até ser aberta. Na primeira de cada tipo, a Tinta explica.
 func _viu(f: Node3D, abre: bool) -> void:
+	if montado or quieto: return
 	if f.id not in Game.dados.vistas: Game.dados.vistas.append(f.id); if not abre: Sound.toca("pena", -6.0); Game.aviso.emit("Anotado no livro: " + nome_da_fechadura(f))
 	var k: String = ("bau" if f.que == "bau" else "") if abre else "lacre_" + f.que; if k != "" and Game.ajuste.ensina.has(k): Game.ensina(k)
 
@@ -588,6 +595,7 @@ func _interior(p: Dictionary) -> void:
 		for g: Villager in gente.values(): g.visible = true
 	else:
 		_volta_da_sala = {"onde": Vector3(j.global_position.x, mundo.altura(j.global_position.x) + 0.05, 0.4), "dist": Game.cam.dist, "altura": Game.cam.altura, "incl": Game.cam.incl, "fundo": RenderingServer.get_default_clear_color()}; sala = RoomLevel.new(); Game.combate.get_parent().add_child(sala); sala.sala(p.peca, Vector3(p.get("longe", 600.0), 0, 0), p.meio); mundo.visible = false; mundo.process_mode = Node.PROCESS_MODE_DISABLED; Game.nivel = sala; RenderingServer.set_default_clear_color(Color("0b0a16")); j.faixa = Vector2(p.get("z0", -1.6), p.get("z1", 1.6)); j.aparece(sala.origem + Vector3(p.x, 0.05, p.get("z", 0.6)), p.get("lado", 1.0)); Game.cam.dist = p.get("dist", 7.4); Game.cam.altura = p.get("altura", 1.45); Game.cam.incl = p.get("incl", 6.0); var w: float = p.get("cam", 1.6); Game.cam.limites = Vector2(sala.origem.x - w, sala.origem.x + w); _poe_cor(10000.0 if p.get("cor", false) else -100.0)
+		if p.has("luz"): sala.luz(p.luz, 0.0)
 		if p.get("escura", false): sala.escura(1.0, 0.0); casa_escura = DarkRoom.new(self); sala.add_child(casa_escura); casa_escura.poe_vizinho()
 		for g: Villager in gente.values(): g.visible = false
 	_limites(); Game.cam.volta(0.0); Game.cam.salta(); await espera(0.35); await Game.hud.pincel.lava(0.8)

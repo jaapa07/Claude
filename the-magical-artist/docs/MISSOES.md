@@ -93,6 +93,31 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 
 **Cenas próprias que já existem**: `chalk_sun` (ele termina o sol de giz de uma pessoa, e a cor corre dali; campos `quem`, `cor`, `aura`, `pede`, `depois`), `blue_house`, `entrance`, `friend`, `light_lesson`, `defender`, `first_blue`, `shadow_voice`.
 
+## Passos da mata (capítulo 3)
+O lobo, as sombras e as páginas de papel vivem em `scripts/story/troupe.gd` (`m.bichos`). Posições dentro de `interior` contam a partir do meio da sala.
+
+| Passo | Campos |
+|---|---|
+| `pegadas` | `que` (`lobo`, `gente`, `monstro`), `pontos: [[x, z]]`, `falas`; `vento: true` faz a pegada se apagar se ele demorar (e voltar logo depois), com `inteiro` e `voou` para a fala do fim |
+| `trilhas` | `certa` e `quais: [{que, pontos, falas, fim, emboscada, volta}]`: escolher entre rastros. Dois do mesmo dono? Dê um `nome` a cada um e ponha o nome em `certa` |
+| `amarra` | `x`, `z`, `raio`: um nó do fio vermelho, que abre a neblina para sempre |
+| `lobo` | `que`: `poe`, `vai`, `gesto`, `olha`, `carrega`, `some`, `aparece` |
+| `vulto`, `vultos` | uma sombra (`id`, `que`: `vai`, `pose`, `sorri`, `some`) ou a lista delas |
+| `clareia` | `x`, `z`, `raio`: um lugar que fica aberto na neblina |
+| `luta` | `lobo: true` luta ao lado dele; `guarda: x` diz qual porta ele cuida |
+| `interior` | `luz` (0 a 1): penumbra; as lanternas continuam sendo o ponto mais claro |
+
+`{"tipo": "jogo", "nome": ...}` abre uma cena de `scripts/story/` sem tirar o controle de quem joga:
+
+| `nome` | O que se faz | Campos |
+|---|---|---|
+| `small_cares` | um traço curto em cada lugar: `contorno` de quem dormia, `manta`, `cerca` de espinhos (fere três Uivos e cede) ou `lume` (lanterna de papel) | `itens: [{que, x, z, k, fala}]`; no `lume`, `sala` é a luz do cômodo depois |
+| `fog_eyes` | andar no escuro e parar quando os olhos acendem; quem se mexe chama um Uivo | `ate: [x...]`, `arena`, `falas`, `pego`, `quem` (sombras que vêm atrás) |
+| `buried` | o pincel bate mais depressa perto do que está enterrado; uma espiral abre a terra. Com `falsos`, uma sombra (`aponta`) mostra qual monte presta | `itens: [{x, z, peca, k, fala}]`, `falsos`, `aponta`, `erra` |
+| `wolf_hunt`, `wolf_approach`, `wolf_ride` | perseguir, chegar de mãos vazias e montar no lobo (`saltos`, `uivos`, `falas` por x) | ver o começo de cada arquivo |
+
+E `{"tipo": "cena", "nome": "wanted_poster"}` é o retrato falado: uma fala por traço, `que` `monstro` ou `amigo`.
+
 ## Passos rápidos
 
 | Passo | Campos |
@@ -156,6 +181,7 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--baus` | no fim escolhe "Continuar explorando", abre o que ficou para trás e sai pela porta do castelo |
 | `--livre` | começa já nessa parte, depois do fim |
 | `--premio=2` | o contorno que ele escolhe em todo baú (0, 1 ou 2); com `--dedos` ele varia sozinho |
+| `--traca` | escreve a cada segundo onde ele está e para onde quer ir (para achar onde trava) |
 | `--ritmo` | joga no passo de uma pessoa (lê, pinta com a mão) e mede quanto tempo as mãos ficam paradas |
 | `--parado` | junto de `--ritmo`: ninguém encosta nas folhas da história (elas precisam se pintar sozinhas) |
 | `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |

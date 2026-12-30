@@ -273,6 +273,7 @@ func _anda(x: float, z := 0.0) -> void:
 # ---------------------------------------------------------------- o que fazer
 func _physics_process(dt: float) -> void:
 	_t += dt; _t_passo += dt; var hud := Game.hud
+	if Game.cam and Game.cam.cam and not Game.cam.cam.global_transform.is_finite(): diz("DEFEITO: câmera sem lugar (NaN)"); _fecha(1); return
 	if Game.pedido("traca") and int(_t) != int(_t - dt) and Game.jogador: diz("traça: %s, vel %s, alvo %.1f, toques %s, cena %s" % [Game.jogador.global_position, Game.jogador.velocity, Game.missoes.alvo_x if Game.missoes else 0.0, _na_tela.keys(), Game.cena])
 	if Game.missoes and not Game.missoes.noite.passou.is_connected(_furou): Game.missoes.noite.passou.connect(_furou)
 	for a: String in _pausa: _pausa[a] = maxf(float(_pausa[a]) - dt, 0.0)
@@ -361,6 +362,10 @@ func _luz_perto(x: float) -> float:
 
 func _segue(dt: float) -> void:
 	if Game.missoes.quieto: _anda(0); return
+	if Game.missoes.montado:
+		_anda(0); if Game.missoes.pede_salto: _aperta("pular", 4)
+		if Game.missoes.pede_golpe: _aperta("atacar", 4)
+		return
 	if Game.missoes.fareja and Game.invocacoes.impede("lobo") == "" and Game.invocacoes.ativa("lobo") == null and "lobo" in Game.dados.atalhos: _aperta("pagina_%d" % (Game.dados.atalhos.find("lobo") + 1)); return
 	if _de_noite(Game.jogador.global_position, false): return
 	if _convite(): return

@@ -224,6 +224,15 @@ De noite, um monstro fora da luz é um vulto: o golpe passa por ele e o dele ace
 
 `tools/testes/noite.gd` confere tudo isto: `--robo --capitulo=2 --missao=1 --criterios=res://tools/testes/noite.gd`.
 
+## A mata (capítulo 3)
+Regra da casa: errar custa embalo, nunca o caminho. A pegada que o vento leva volta em um segundo; o tropeço em cima do lobo só o deixa mais lento; o monte vazio só rende uma bronca.
+- **Olhos na neblina** (`scripts/story/fog_eyes.gd`): do rosnado até valer são 0,7 s (`FOLGA`), e os olhos ficam abertos 2 s (`ABERTOS`).
+- **Pegada ao vento** (`footprints.gd`): o tempo é a distância dividida por 3,4 m/s, mais 0,9 s. Todas inteiras enchem 30 do brilho especial.
+- **Cerca de espinhos** (`ink_fence.gd`): 34 de dano, uma vez por Uivo, três vezes por cerca.
+- **Montado no lobo** (`wolf_ride.gd`): 8,2 m/s; o salto vale se ele estiver a mais de 0,45 m do chão quando a raiz chega.
+
+Conferir: `--criterios=res://tools/testes/lobo.gd` com `--capitulo=3 --missao=0`. E `tools/testes/cenas.gd`, do mesmo jeito, abre todos os scripts de cena.
+
 ## Explicações (`ensina`)
 
 A Tinta fala cada uma destas frases uma vez por jogo salvo, na primeira vez em que a novidade acontece.
