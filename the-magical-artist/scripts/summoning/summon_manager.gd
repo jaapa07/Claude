@@ -19,6 +19,26 @@ static func ficha(pagina: String) -> SummonData:
 	if not _fichas.has(pagina): var a := "res://data/summons/%s.tres" % pagina; _fichas[pagina] = load(a) if ResourceLoader.exists(a) else null
 	return _fichas[pagina]
 
+## Em que nível está a página: 1 Esboço, 2 Tinta Viva, 3 Obra-prima.
+func nivel(pagina: String) -> int: return clampi(int(Game.dados.get("niveis", {}).get(pagina, 1)), 1, 3)
+
+## A ficha já com a força do nível.
+func ficha_no_nivel(pagina: String) -> SummonData:
+	var f := ficha(pagina); var n := nivel(pagina)
+	if f == null or n == 1: return f
+	f = f.duplicate(); var q: Dictionary = _niveis().forca[n - 1]; for k: String in q: f.set(k, f.get(k) * float(q[k]))
+	return f
+
+## A cara do nível: veios mais acesos no 2, ouro no 3.
+func veste(pagina: String, mats: Array[ShaderMaterial]) -> void:
+	var cara: Dictionary = _niveis().cara[nivel(pagina) - 1]
+	for m in mats: for k: String in cara: InkMaterials.ajusta(m, k, Color(cara[k]) if cara[k] is String else cara[k])
+
+static var _tab := {}
+static func _niveis() -> Dictionary:
+	if _tab.is_empty(): _tab = JSON.parse_string(FileAccess.get_file_as_string("res://data/niveis.json"))
+	return _tab
+
 func atalho(i: int) -> String: var l: Array = Game.dados.atalhos; return l[i] if i < l.size() else ""
 func ativa(pagina: String) -> SummonAI:
 	for a in ativos:
@@ -41,7 +61,7 @@ func _espera(seg: float) -> void: await get_tree().create_timer(seg, false).time
 func invoca(pagina: String, onde: Variant = null) -> bool:
 	var m := impede(pagina)
 	if m != "": Game.aviso.emit(AVISOS.get(m, "")); Sound.toca("nega", -6.0); return false
-	var f := ficha(pagina); var j := Game.jogador; var c := j.corpo; _chamando[pagina] = true; descanso.comeca(pagina, f.descanso)
+	var f := ficha_no_nivel(pagina); var j := Game.jogador; var c := j.corpo; _chamando[pagina] = true; descanso.comeca(pagina, f.descanso)
 	if not livre_de_custo: j.tinta.gasta(f.custo)
 	if ativos.size() >= MAX: ativos[0].some()
 	c.alvo_livro = 1.0; c.livro.folheia(pagina, 3, 0.24); c.livro.alvo_luz = 1.0; c.gesto("invocar", 0.06, 1.4); Sound.toca("livro"); mudou.emit()
@@ -54,7 +74,7 @@ func invoca(pagina: String, onde: Variant = null) -> bool:
 	if AirPainting.sabe(pagina): var ar := AirPainting.new(); add_child(ar); d = await ar.pinta(pagina, meio, f.desenho, func() -> Vector3: return c.livro.centro(), 0.46, l < 0.0)      # o pincel grande desenha no ar, traço por traço
 	else: d = FlyingDrawing.new(pagina, f.desenho); add_child(d); await d.voa(c.livro.centro(), func() -> Vector3: return meio, 0.42, Vector3(0, 0.55, 0.25))
 	if not is_inside_tree(): return false
-	d.vira_volume(); _chamando.erase(pagina); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = f; s.position = p; add_child(s); ativos.append(s); s.acabou.connect(_saiu)
+	d.vira_volume(); _chamando.erase(pagina); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = f; s.position = p; add_child(s); veste(pagina, s.mats); ativos.append(s); s.acabou.connect(_saiu)
 	Game.combate.fx.clarao(p + Vector3(0, f.desenho * 0.5, 0.3), f.desenho * 1.7, 0.3, 1.1, 1.2); Game.combate.fx.respingo(p + Vector3(0, 0.4, 0), Vector3.UP, 5.0, 22, InkFx.AZUL, 0.16, 0.8); Game.combate.fx.onda(p, 1.4 + f.desenho * 0.6); Sound.toca("invoca"); invocou.emit(pagina); mudou.emit()
 	await _espera(0.2)
 	if is_inside_tree() and _chamando.is_empty() and not (j.especial and is_instance_valid(j.especial)) and not Game.cena: c.alvo_livro = 0.0; c.livro.alvo_luz = 0.0; if c.mix.cima.nome == "invocar": c.solta_gesto()

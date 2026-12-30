@@ -61,9 +61,9 @@ def rumo(S, i, coroa):
     t, b = S.t[i], S.b[i]; f = lambda x, y: np.einsum('ij,ijk,ik->i', x, todo, y); a = .5 * np.arctan2(2 * f(t, b), f(t, t) - f(b, b)); d = np.cos(a)[:, None] * t + np.sin(a)[:, None] * b
     o = np.zeros((S.m, 3), np.float32); o[i] = d * np.where((d * q).sum(1) < 0, -1, 1)[:, None]; return o
 
-def mechas(S, i, coroa, passos=16, h=.0065):
+def mechas(S, i, coroa, passos=26, h=.0085):
     """Ruído esticado ao longo de cada mecha: anda sobre a superfície a partir do texel, para um lado e para o outro. i = texels de cabelo."""
-    D = rumo(S, i, coroa); esc = ((.0030, .34, 1), (.0062, .42, 2), (.0120, .24, 3)); val = lambda q: sum(k * (ruido3(q / e, sem) - .5) for e, k, sem in esc); p = S.p[i]; ac = val(p) * 1.; tot = 1.
+    D = rumo(S, i, coroa); esc = ((.0042, .22, 1), (.0095, .46, 2), (.0200, .32, 3)); val = lambda q: sum(k * (ruido3(q / e, sem) - .5) for e, k, sem in esc); p = S.p[i]; ac = val(p) * 1.; tot = 1.
     for sinal in (1, -1):
         q = p.copy(); v = i.copy(); ant = D[i] * sinal
         for k in range(passos):
@@ -75,7 +75,7 @@ def mechas(S, i, coroa, passos=16, h=.0065):
 
 def realca(nome, P, N, UV, F, cor, luz, centros, classes, coroa=None, L=2048, forca=None):
     """cor: pintura (float RGB). classes: {cabelo, metal, pele} -> centros que são daquele material. Devolve a pintura e o mapa (metal, cabelo, mecha)."""
-    q = dict(linha=.60, dobra=.50, sombra=.55, rebate=.60, canto=.20, mecha=.13, pes=.10, nitida=.85); q.update(forca or {}); t0 = time.time(); K = cor.shape[0]; S = Pele(P, N, UV, F, L); c = cv2.resize(cor.astype(np.float32), (L, L), interpolation=cv2.INTER_AREA)[S.M] if K != L else cor.astype(np.float32)[S.M]
+    q = dict(linha=.60, dobra=.50, sombra=.55, rebate=.60, canto=.20, mecha=.10, pes=.10, nitida=.85); q.update(forca or {}); t0 = time.time(); K = cor.shape[0]; S = Pele(P, N, UV, F, L); c = cv2.resize(cor.astype(np.float32), (L, L), interpolation=cv2.INTER_AREA)[S.M] if K != L else cor.astype(np.float32)[S.M]
     fala = lambda t: print(f'  {t} {time.time() - t0:.0f} s', flush=True); c2, f, cl, salto = nitida(S, c, centros); c = c + (c2 - c) * q['nitida']; linha = S.media(ss(.62, .16, f) * ss(26, 60, salto), .0011); fala(f'{S.m} texels, cores')
     curv = np.zeros(S.m)
     for r, gi in ((.010, 0.), (.022, np.pi / 8)): curv += .5 * sum(np.einsum('ij,ij->i', S.p[i] - S.p, S.n) for i in S.anel(r, 8, gi)) / (8 * r)
@@ -83,8 +83,8 @@ def realca(nome, P, N, UV, F, cor, luz, centros, classes, coroa=None, L=2048, fo
     ce, re = (cv2.resize(luz[k].astype(np.float32), (L, L), interpolation=cv2.INTER_LINEAR)[S.M] for k in ('ceu', 'rebate')); ce, re = S.media(S.media(ce, .006), .012, 2), S.media(S.media(re, .008), .016, 2); a = np.clip(lum(ce) / np.percentile(lum(ce), 90), 0, 1); a = a * .7 + .3 * a * a
     e = lambda k: S.media(np.isin(cl, classes.get(k, [])).astype(np.float32), .0022, 2); metal, cab, pele = e('metal'), e('cabelo'), e('pele')[:, None]; fio = np.full(S.m, .5)
     if coroa is not None: i = np.where(cab > .02)[0]; z = mechas(S, i, coroa); z = S.media(z, .0011); i = cab > .5; z = np.where(cab > .02, (z - z[i].mean()) / max(z[i].std(), 1e-6), 0); fio = .5 + .5 * np.tanh(.85 * z); fala('mechas')
-    y = (S.p[:, 1] - P[:, 1].min()) / np.ptp(P[:, 1]); tom = np.array([.50, .52, .76]) * (1 - pele) + np.array([.90, .66, .62]) * pele; mul = np.ones((S.m, 3)); mul *= 1 - (1 - tom) * (q['sombra'] * (1 - a))[:, None]; mul *= 1 - (1 - tom * .60) * (q['dobra'] * dobra)[:, None]
-    mul *= 1 - (1 - np.array([.17, .14, .32])) * (q['linha'] * linha)[:, None]; mul *= (1 + q['canto'] * canto * (1 - linha) * (.6 + .8 * metal))[:, None]; mul *= (1 + ((fio - .5) * 2 * q['mecha'] - .20 * ss(.20, .06, fio) + .12 * ss(.82, .95, fio)) * cab)[:, None]; mul *= (1 - q['pes'] * ss(.45, .0, y) + q['pes'] * .5 * ss(.70, .95, y))[:, None]
+    y = (S.p[:, 1] - P[:, 1].min()) / np.ptp(P[:, 1]); tom = np.array([.50, .52, .76]) * (1 - pele) + np.array([.90, .66, .62]) * pele; mul = np.ones((S.m, 3)); mul *= 1 - (1 - tom) * (q['sombra'] * (1 - a))[:, None]; mul *= 1 - (1 - tom * .60) * (q['dobra'] * dobra * (1 - .35 * cab))[:, None]
+    mul *= 1 - (1 - np.array([.17, .14, .32])) * (q['linha'] * linha)[:, None]; mul *= (1 + q['canto'] * canto * (1 - linha) * (.6 + .8 * metal))[:, None]; mul *= (1 + ((fio - .5) * 2 * q['mecha'] - .07 * ss(.20, .06, fio) + .08 * ss(.82, .95, fio)) * cab)[:, None]; mul *= (1 - q['pes'] * ss(.45, .0, y) + q['pes'] * .5 * ss(.70, .95, y))[:, None]
     out = c * mul + c * re * q['rebate'] + c * (canto * (1 - linha) * q['canto'] * .25)[:, None]; fala(nome)
     return np.clip(S.grade(out, K), 0, 1), np.clip(S.grade(np.c_[metal, cab, fio], K // 2), 0, 1)
 

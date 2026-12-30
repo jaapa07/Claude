@@ -11,6 +11,7 @@ var limites := Vector2.ZERO
 var marcos := {}
 var pecas := {}                       # nome -> [nós]
 var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar no mundo
+var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
 var sol: DirectionalLight3D
 var zona := -1
 var _perfil := PackedVector2Array()
@@ -47,6 +48,7 @@ func monta(nome: String) -> void:
 	_agua()
 	_longe()
 	for l: Dictionary in dados.get("lacunas", []): var g := PaintGap.new(l); lacunas[g.id] = g; add_child(g)
+	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 
 func altura(x: float) -> float:
 	for i in range(1, _perfil.size()):

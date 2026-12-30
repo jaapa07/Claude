@@ -410,7 +410,7 @@ def dados_molas():
     for nome, el, rig, arr, gr, raio in (('hair_top', 1, 9., .30, .0, 0), ('lock_R', 1, 7., .32, .3, 0), ('lock_L', 1, 7., .32, .3, 0), ('hair_R', 3, 3.4, .26, .35, .05), ('hair_C', 3, 3.6, .26, .45, .05), ('hair_L', 3, 3.4, .26, .35, .05),
                                          ('cape_R', 3, 1.7, .20, 1.0, .05), ('cape_C', 3, 1.5, .20, 1.1, .05), ('cape_L', 3, 1.7, .20, 1.0, .05), ('tail_', 2, 1.4, .20, 1.0, .03)):
         os_ = [nome] if el == 1 else [f'{nome}{i + 1}' for i in range(el)]; L.append(dict(ossos=os_, pontas=[d(o, pos[os_[i + 1]] if i + 1 < len(os_) else PONTAS[o]) for i, o in enumerate(os_)], rigidez=rig, arrasto=arr, gravidade=gr, raio=raio))
-    corpo = [['chest', [0, .06, .0], .165], ['spine', [0, .03, .0], .165], ['hips', [0, -.03, .0], .175]] + [[f'{o}_{s}', q, r] for s in 'RL' for o, q, r in (('leg', [0, -.17, .0], .125), ('shin', [0, .0, .0], .115), ('shin', [0, -.20, .0], .095), ('foot', [0, -.02, .02], .10))]
+    corpo = [['chest', [0, .06, .0], .165], ['spine', [0, .03, .0], .165], ['hips', [0, -.03, .0], .175]] + [[f'{o}_{s}', [0, 0, 0], r] for s in 'RL' for o, r in (('fore', .062), ('hand', .070))] + [[f'{o}_{s}', q, r] for s in 'RL' for o, q, r in (('leg', [0, -.17, .0], .125), ('shin', [0, .0, .0], .115), ('shin', [0, -.20, .0], .095), ('foot', [0, -.02, .02], .10))]
     return dict(cadeias=L, corpo=corpo)
 
 if __name__ == '__main__':

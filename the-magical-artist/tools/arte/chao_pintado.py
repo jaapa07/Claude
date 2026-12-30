@@ -85,12 +85,26 @@ def foto(pasta):
 TOPO, ALTO = 112, 512                                                                                     # primeira linha só de chão e altura de cada faixa no arquivo
 def v_de(z, y): return ((z * np.sin(VISTA) - y * np.cos(VISTA)) * PX + H - Z1 * np.sin(VISTA) * PX - TOPO) / (H - TOPO)              # onde um ponto do terreno cai na faixa pintada (nivel.py usa)
 
+def petalas(o, faixas=(6, 7)):
+    """As pinceladas vermelhas do calçamento pareciam sangue: a pedra é refeita por baixo e no lugar caem pétalas de ipê-rosa."""
+    import cv2
+    a = np.asarray(o).copy(); g = np.random.default_rng(11)
+    for i in faixas:
+        f = a[i * ALTO:(i + 1) * ALTO]; h, s, v = cv2.split(cv2.cvtColor(f, cv2.COLOR_RGB2HSV)); m = (((h < 11) | (h > 171)) & (s > 105) & (v > 95)).astype('u1'); n, _, st, ce = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((3, 3), 'u1'))); f[:] = cv2.inpaint(f, cv2.dilate(m, np.ones((5, 5), 'u1')) * 255, 5, cv2.INPAINT_TELEA); q = cv2.resize(f, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
+        for k in range(1, n):
+            if st[k, 4] < 14: continue
+            for _ in range(1 + (st[k, 4] > 60) + (st[k, 4] > 130)):
+                c = (ce[k] + g.normal(0, 4.2, 2)) * 4; r, t = g.uniform(17, 25), g.uniform(0, 6.28); u = np.linspace(0, 2 * np.pi, 26); x = np.sin(u) * .58 * (1 + .22 * np.cos(u)); y = np.cos(u) - .30 * np.exp(-(np.minimum(u, 2 * np.pi - u) / .34)**2); w = np.stack([x * np.cos(t) - y * np.sin(t), (x * np.sin(t) + y * np.cos(t)) * .62], 1) * r
+                cor = np.array([[250, 196, 214], [244, 168, 196], [255, 222, 230]][g.integers(3)]) * g.uniform(.86, 1.); cv2.fillPoly(q, [np.round((c + w + [2.5, 4.5]) * 16).astype(int)], tuple(int(x) for x in q[int(np.clip(c[1], 0, q.shape[0] - 1)), int(np.clip(c[0], 0, q.shape[1] - 1))] * .62), cv2.LINE_AA, 4); cv2.fillPoly(q, [np.round((c + w) * 16).astype(int)], tuple(int(x) for x in cor), cv2.LINE_AA, 4)
+        f[:] = cv2.resize(q, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_AREA)
+    return Image.fromarray(a)
+
 def junta(pasta, usa):
     """Empilha as oito faixas pintadas em um arquivo só (lista de camadas do jogo)."""
     o = Image.new('RGB', (W, ALTO * len(FAIXAS)))
     for i, n in enumerate(FAIXAS):
         a = os.path.join(pasta, 'chao_' + usa.get(n, n + '_1') + '.png'); a = a if os.path.exists(a) else os.path.join(pasta, f'chao_{n[:-1]}a_1.png'); o.paste(Image.open(a).convert('RGB').crop((0, TOPO, W, H)).resize((W, ALTO), Image.LANCZOS), (0, i * ALTO)); print(n, os.path.basename(a))
-    o.save(os.path.join(RAIZ, 'assets/environments/faixas.webp'), quality=92, method=6)
+    petalas(o).save(os.path.join(RAIZ, 'assets/environments/faixas.webp'), quality=92, method=6)
 
 if __name__ == '__main__':
     if sys.argv[1] == 'foto': foto(sys.argv[2])

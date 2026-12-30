@@ -1,0 +1,14 @@
+{
+	"nomes": ["Esboço", "Tinta Viva", "Obra-prima"],
+	"penas": [0, 1, 2],
+	"forca": [
+		{"dano": 1.0, "duracao": 1.0, "escala": 1.0, "descanso": 1.0},
+		{"dano": 1.25, "duracao": 1.2, "escala": 1.08, "descanso": 0.9},
+		{"dano": 1.6, "duracao": 1.45, "escala": 1.16, "descanso": 0.8}
+	],
+	"cara": [
+		{},
+		{"energia": 2.0, "veio": "a6f4ff", "borda": "2f7bff"},
+		{"energia": 2.1, "veio": "ffd564", "borda": "f0a52a", "plano": "2a1c5c"}
+	]
+}

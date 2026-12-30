@@ -42,6 +42,7 @@ var _v_pincel := Vector3.ZERO
 var _pisca := 2.0
 var _rosto := "normal"
 var _sopro := Vector3.ZERO             # rajada que passa pelo cabelo e pela capa
+var _costas := 1.0
 var _livro_v := Vector3.ZERO
 var _livro_p := Vector3.INF
 var _tempo := 0.0
@@ -120,7 +121,8 @@ func _process(dt: float) -> void:
 	_tempo += dt; _olha(dt); _inclina(dt); mix.atualiza(dt); _pincela()
 	var mundo := skel.global_transform; var esc := PackedVector3Array(); var rs := PackedFloat32Array()
 	for c: Array in _corpo: esc.append(mundo * (skel.get_bone_global_pose(c[0]) * (c[1] as Vector3))); rs.append(float(c[2]) * global_transform.basis.get_scale().x)
-	_sopro = _sopro.lerp(Vector3.ZERO, 1.0 - exp(-dt * 2.6)); var v := _sopro + vento * (0.7 + 0.3 * sin(_tempo * 2.1) + 0.2 * sin(_tempo * 5.3)); var n := 2 if dt > 0.024 else 1
+	_costas = lerpf(_costas, 1.0 if global_transform.basis.z.x >= 0.0 else -1.0, 1.0 - exp(-dt * 6.0))                      # o vento sempre chega de frente: a capa voa para trás dele, nunca por cima do braço
+	_sopro = _sopro.lerp(Vector3.ZERO, 1.0 - exp(-dt * 2.6)); var v := _sopro + (vento + Vector3(1.1 * (1.0 - _costas), 0, 0)) * (0.7 + 0.3 * sin(_tempo * 2.1) + 0.2 * sin(_tempo * 5.3)); var n := 2 if dt > 0.024 else 1
 	for i in n:
 		for m in _molas: m.passo(dt / n, mundo, v, esc, rs)
 	_piscar(dt); _pena_e_livro(dt)
