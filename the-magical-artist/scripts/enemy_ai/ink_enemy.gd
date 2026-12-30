@@ -50,6 +50,7 @@ func param(nome: StringName, v: Variant) -> void:
 	for m in mats: InkMaterials.ajusta(m, nome, v)
 
 func vivo() -> bool: return not _morto and not rendido and is_inside_tree()
+func ocupa() -> bool: return firme == 0.0      # corpo grande: o Sakray não fica parado dentro dele
 func centro() -> Vector3: return global_position + Vector3(0, alto * 0.55, 0)
 func muda(e: String) -> void: estado = e; t = 0.0; _entra(e)
 func chao() -> float: return Game.nivel.altura(global_position.x)
@@ -94,6 +95,7 @@ func _process(dt: float) -> void:
 		if o == self or not o.vivo(): continue
 		var d := global_position - o.global_position; d.y = 0.0; var m := (raio + o.raio) * 0.9; var l := d.length()
 		if l < m and l > 0.001: global_position += d / l * (m - l) * minf(dt * 6.0, 1.0) * (1.0 if firme > 0.0 else 0.0)
+	if hostil and vivo() and ocupa(): Game.jogador.afasta(global_position, raio * 0.75 + 0.3, alto)
 	_pose(dt)
 
 func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:

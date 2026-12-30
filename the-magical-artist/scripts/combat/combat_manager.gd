@@ -57,21 +57,23 @@ func pontos_de_alvo(p: Vector3, alcance: float) -> Array:
 
 # ---------------------------------------------------------------- golpes do lado do Sakray
 ## Um trecho de lâmina passa pelos inimigos. `ja` guarda quem já levou este golpe.
-func arma_toca(a: Vector3, b: Vector3, r: float, dano: float, forca: float, ja: Dictionary, de: Vector3) -> int:
+func arma_toca(a: Vector3, b: Vector3, r: float, dano: float, forca: float, ja: Dictionary, de: Vector3, sozinho := false) -> int:
 	var n := 0
 	for e: InkEnemy in inimigos.duplicate():
 		if ja.has(e) or not e.vivo(): continue
 		var p := e.global_position; var q := Geometry3D.get_closest_points_between_segments(a, b, p + Vector3(0, e.raio, 0), p + Vector3(0, maxf(e.alto - e.raio, e.raio + 0.01), 0)); var d := q[0].distance_to(q[1])
 		if d > r + e.raio: continue
-		ja[e] = true; n += 1; acerta(e, dano, forca, q[0].lerp(q[1], 0.5), de)
+		ja[e] = true; n += 1; acerta(e, dano, forca, q[0].lerp(q[1], 0.5), de, sozinho)
 	for o: InkOrb in orbes.duplicate():
 		if o.hostil and Geometry3D.get_closest_point_to_segment(o.global_position, a, b).distance_to(o.global_position) < r + 0.45: o.rebate(de)
 	return n
 
-func acerta(e: InkEnemy, dano: float, forca: float, onde: Vector3, de: Vector3) -> void:
+## `sozinho`: o golpe é de uma invocação. Ela não para o tempo, senão o Sakray perderia quadros de resposta por golpes que não são dele.
+func acerta(e: InkEnemy, dano: float, forca: float, onde: Vector3, de: Vector3, sozinho := false) -> void:
 	var dir := e.centro() - de; dir.y = 0.0; dir = dir.normalized() if dir.length() > 0.01 else Vector3.RIGHT
 	onde.z += 0.35; e.recebe(dano, dir, forca); fx.clarao(onde, 1.1 + forca * 0.12, 0.15, 1.1, 1.3); fx.respingo(onde, dir + Vector3(0, 0.35, 0.2), 4.0 + forca * 0.6, 12 + int(forca), InkFx.SOMBRA if e.hostil else InkFx.AZUL, 0.12)
-	Game.congela(0.035 + 0.008 * forca); Game.cam.treme(0.12 + 0.045 * forca); Sound.toca("impacto", 0.0, randf_range(0.92, 1.1)); Game.jogador.tinta.soma(1.6); Game.jogador.soma_brilho(2.6 + forca * 0.3)
+	if not sozinho: Game.congela(0.035 + 0.008 * forca)
+	Game.cam.treme((0.12 + 0.045 * forca) * (0.45 if sozinho else 1.0)); Sound.toca("impacto", -5.0 if sozinho else 0.0, randf_range(0.92, 1.1)); Game.jogador.tinta.soma(1.6); Game.jogador.soma_brilho(2.6 + forca * 0.3)
 
 ## Dano em área (portais, golens, explosões do lado do Sakray).
 func explode(p: Vector3, r: float, dano: float, forca: float) -> void:

@@ -15,6 +15,8 @@ var _folego := 1.0
 func _corpo() -> void:
 	corpo = JaguarBody.new(escala); add_child(corpo); modelo = corpo.modelo; mats = corpo.mats; firme = 0.0; corpo.toca("parada")
 
+func ocupa() -> bool: return estado not in ["corre", "salto"]                             # correndo e no ar ela passa por ele
+
 func _entra(e: String) -> void:
 	_bateu = false
 	match e:

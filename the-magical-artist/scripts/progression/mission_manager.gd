@@ -142,7 +142,8 @@ func _passo(p: Dictionary) -> void:
 # ---------------------------------------------------------------- entrar e sair de cena
 func entra_cena() -> void:
 	if _em_cena: return
-	_em_cena = true; Game.jogador.entra_em_cena(); Game.hud.toque.solta(); Game.hud.tira_dica()
+	_em_cena = true; Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.limpa()
+	if Game.combate.vivos() == 0: Game.invocacoes.limpa()                                  # sem luta, os desenhos voltam para o livro
 
 func sai_cena(seg := 1.0) -> void:
 	if not _em_cena: return

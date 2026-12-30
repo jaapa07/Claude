@@ -132,7 +132,7 @@
 			{"quem": "mapeiro", "falas": [["mapeiro", "{mapeiro}! Eu sou o {mapeiro}! Hoje o mapa é de graça! ...Só hoje."]]}],
 		"depois": [["heroi", "Vai ficar marca?"], ["tinta", "As rachaduras ficam. É por elas que a luz entra."], ["tinta", "Cada fera da Sombra guarda alguém, {heroi}. Esta guardava dois."]]},
 	{"tipo": "memoria", "resumo": "A onça: foi a minha mãe quem a pintou, para cuidar de mim quando ela não estivesse olhando.", "paineis": [
-		{"pintura": "familia", "janela": [0.05, 0.0, 0.60, 0.82], "sepia": 0.75, "anda": [0.0, 0.0, 0.08], "desenho": "onca", "onde": [0.68, 0.30, 0.34], "falas": ["Uma mulher de cabelo azul molha o pincel.", "“Quando eu não estiver olhando, você olha por ele.”"]},
+		{"pintura": "familia", "janela": [0.0, 0.21, 0.55, 0.45], "sepia": 0.35, "anda": [0.0, 0.0, 0.05], "desenho": "onca", "onde": [0.43, 0.30, 0.38], "falas": ["Uma mulher de cabelo azul molha o pincel.", "“Quando eu não estiver olhando, você olha por ele.”"]},
 		{"pintura": "vila_lua", "sepia": 0.55, "anda": [0.05, 0.0, 0.08], "falas": ["A onça deitou na soleira da casa azul e esperou o menino voltar.", "Esperou sete anos."]}],
 		"depois": [["heroi", "Foi a minha mãe quem pintou você."]]},
 	{"tipo": "cena", "nome": "friend", "falas": [["heroi", "Desculpe a demora."], ["tinta", "Ela não é uma arma, {heroi}. É uma amiga que sabe morder."], ["heroi", "Então vamos os dois."]]},

@@ -34,11 +34,11 @@ func cores(c: Dictionary) -> void:
 
 func alvo(alcance := 9.0) -> InkEnemy: return Game.combate.alvo_de(global_position, lado, alcance)
 
-## Acerta quem estiver em volta de um ponto.
-func bate(p: Vector3, r: float, dano: float, forca: float) -> int:
+## Acerta quem estiver em volta de um ponto. `com_ele`: o golpe acompanha o do Sakray e tem o mesmo peso.
+func bate(p: Vector3, r: float, dano: float, forca: float, com_ele := false) -> int:
 	var n := 0
 	for e: InkEnemy in Game.combate.inimigos.duplicate():
-		if e.vivo() and e.alvejavel and e.centro().distance_to(p) < r + e.raio: Game.combate.acerta(e, dano, forca, e.centro().lerp(p, 0.4), global_position); n += 1
+		if e.vivo() and e.alvejavel and e.centro().distance_to(p) < r + e.raio: Game.combate.acerta(e, dano, forca, e.centro().lerp(p, 0.4), global_position, not com_ele); n += 1
 	for o: InkOrb in Game.combate.orbes.duplicate():
 		if o.hostil and o.global_position.distance_to(p) < r: o.rebate(p)
 	return n

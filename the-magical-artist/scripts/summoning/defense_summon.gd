@@ -44,7 +44,7 @@ func _age(dt: float) -> void:
 		if _t_golpe > c[0] and _t_golpe < c[1]:
 			var u := (_t_golpe - float(c[0])) / (float(c[1]) - float(c[0])); var a := lerpf(2.2, -0.6, u) if _golpe == "golpe" else lerpf(-0.4, 2.4, u); var r := Vector3(lado * cos(a), sin(a), 0.25 * sin(u * PI)); _rastro.ponto(j.global_position + Vector3(lado * 0.4, 1.7, 0.1) + r * 2.6 * ficha.escala, 1.3, 1.0, r)
 		if _t_golpe > lerpf(c[0], c[1], 0.45) and not _bateu:
-			_bateu = true; var p := j.global_position + Vector3(lado * 2.6, 1.1, 0); bate(p, 2.3, ficha.dano, 7.0); Game.cam.treme(0.7); Game.combate.fx.onda(Vector3(p.x, chao(), p.z), 2.6, Color("5fa8ff"), 0.5)
+			_bateu = true; var p := j.global_position + Vector3(lado * 2.6, 1.1, 0); bate(p, 2.3, ficha.dano, 7.0, true); Game.cam.treme(0.7); Game.combate.fx.onda(Vector3(p.x, chao(), p.z), 2.6, Color("5fa8ff"), 0.5)
 		return
 	ap.speed_scale = 1.0
 	if _nasce >= 1.0 and (atacou or (_pausa <= 0.0 and Game.combate.alvo_de(j.global_position, lado, 4.2))) and _pausa < 0.9: corta(); return

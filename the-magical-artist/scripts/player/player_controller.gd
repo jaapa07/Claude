@@ -39,6 +39,7 @@ var _vai_vel := 1.6
 var _yaw := 1.2
 var _pisca := 0.0
 var olha_para: Variant = null                  # ângulo fixo durante cenas
+var _sai := 0.0                                # quanto um corpo grande o empurra neste passo
 
 func _ready() -> void:
 	collision_layer = 2
@@ -76,6 +77,12 @@ func vai_para(p: Vector3, vel := 1.6) -> void:
 	while _vai != null and t < max_t: await get_tree().physics_frame; t += get_physics_process_delta_time()
 	_vai = null
 
+## Quem está dentro do corpo de um chefe é posto para fora aos poucos. A esquiva atravessa.
+func afasta(p: Vector3, r: float, alto: float) -> void:
+	var d := global_position.x - p.x
+	if estado == ESQUIVA or estado == CENA or absf(d) > r or absf(global_position.z - p.z) > r or global_position.y > p.y + alto * 0.7 or p.y > global_position.y + 0.8: return
+	_sai = (signf(d) if absf(d) > 0.05 else -lado) * minf((r - absf(d)) * 0.25 + 0.01, 0.12)
+
 func vira(p: Vector3) -> void:
 	var d := p - global_position; olha_para = atan2(d.x, d.z)
 	if absf(d.x) > 0.1: lado = signf(d.x)
@@ -112,6 +119,7 @@ func _physics_process(dt: float) -> void:
 		velocity.y = PULO; _coyote = 0.0; _fila_pulo = 0.0; corpo.base("pular", 0.05); Sound.toca("pulo"); Game.combate.fx.respingo(global_position, Vector3.UP, 2.2, 7, InkFx.BRANCO, 0.08, 0.35)
 	if not chao: _caindo = minf(_caindo, velocity.y)
 	move_and_slide()
+	if _sai != 0.0: move_and_collide(Vector3(_sai, 0, 0)); _sai = 0.0
 	var z := clampf(global_position.z, faixa.x, faixa.y); var x := clampf(global_position.x, limite.x, limite.y)
 	if z != global_position.z: velocity.z = 0.0
 	if x != global_position.x: velocity.x = 0.0

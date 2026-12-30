@@ -28,10 +28,12 @@ func _age(dt: float) -> void:
 			if t > 0.8: muda("segue")
 		"segue":
 			var ir: Vector3 = _al.global_position - Vector3(signf(_al.global_position.x - global_position.x) * 2.0, 0, -0.1) if _al else j.global_position + Vector3(-j.lado * 2.2, 0, -0.9); var d := ir - global_position; d.y = 0.0; var l := d.length()
-			if _al and absf(_al.global_position.x - global_position.x) < 2.6 + _al.raio: vira_para(_al.global_position, dt, 6.0); if t > 0.25: muda("esmaga"); return
+			if _al and absf(_al.global_position.x - global_position.x) < 2.6 + _al.raio and absf(_al.global_position.z - global_position.z) < 1.4 + _al.raio: vira_para(_al.global_position, dt, 6.0); if t > 0.25: muda("esmaga"); return
 			vel = vel.move_toward(d.normalized() * minf(l * 2.0, 3.6) if l > 0.5 else Vector3.ZERO, dt * 12.0); global_position += vel * dt
-			if vel.length() > 0.5: vira_para(global_position + vel, dt, 6.0); ap.speed_scale = vel.length() / (0.97 * ficha.escala) * 0.55; if ap.current_animation != "anda": ap.play("anda", 0.2)
-			else: ap.speed_scale = 1.0; if ap.current_animation != "parado": ap.play("parado", 0.25)
+			var anda := vel.length() > 0.5; var quer := "anda" if anda else "parado"
+			if anda: vira_para(global_position + vel, dt, 6.0)
+			ap.speed_scale = vel.length() / (0.97 * ficha.escala) * 0.55 if anda else 1.0
+			if ap.current_animation != quer: ap.play(quer, 0.22)
 		"esmaga":
 			if t > 0.66 and not _bateu:
 				_bateu = true; var p := Vector3(global_position.x + lado * 2.0, chao(), global_position.z + 0.2); bate(p + Vector3(0, 0.6, 0), 2.1, ficha.dano, 8.0); Game.cam.treme(0.8); Sound.toca("pancada", -3.0); Game.combate.fx.onda(p, 3.0, Color("5fa8ff"), 0.6); Game.combate.fx.respingo(p, Vector3.UP, 6.0, 24, InkFx.AZUL, 0.18, 0.8); Game.combate.fx.mancha(p, 2.8, InkFx.AZUL, 2.5)
