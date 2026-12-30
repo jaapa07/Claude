@@ -70,7 +70,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 ### Outras coisas que só um jogo de pincel tem
 - **Entrar no quadro.** Casas e castelos têm quadros incompletos. Pintar o que falta abre passagem para dentro: um lugar pequeno, no estilo daquela pintura, com um prêmio no fim.
 - **O chão é papel.** A luta deixa tinta no chão, azul de Sakray e roxa da Sombra. Em cima da sua ele corre mais e recupera tinta; na dela, fica pesado.
-- **A tinta da raiva (ideia do autor; ele escolheu Skarde, o Berserker Rubro (antes "Calígrafo Furioso", id `caligrafo`): único, guerreiro sem rosto com cabeça e mãos de pincel; o modelo 3D ainda espera aprovação).** O azul é de Sakray, o roxo é da Sombra e o vermelho é a raiva. Só poucos inimigos, mais fortes, soltam tinta vermelha, para ela assustar quando aparece.
+- **A tinta da raiva (ideia do autor; ele escolheu Skarde, o Berserker Rubro (antes "Calígrafo Furioso", id `caligrafo`): único, guerreiro sem rosto com cabeça e mãos de pincel; modelo 3D aprovado no tom vermelhão).** O azul é de Sakray, o roxo é da Sombra e o vermelho é a raiva. Só poucos inimigos, mais fortes, soltam tinta vermelha, para ela assustar quando aparece.
   - As poças vermelhas queimam quem pisa e não somem sozinhas: ele limpa com a Lanterna ou repinta de azul com o pincel, e a poça repintada passa a ajudar.
   - É tinta, nunca sangue: brilha como brasa, tem pigmento e respingo de pincel.
   - O primeiro aparece no cerco da muralha (capítulo 7), e a máscara da fúria do Mascareiro usa a mesma tinta (capítulo 9). No mundo 3, com o Vermelho Primeiro, Sakray descobre que a mesma cor também é coragem e passa a apagar as poças com um traço só.
