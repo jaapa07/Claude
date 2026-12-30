@@ -5,7 +5,8 @@ extends StoryScene
 const TINTAS := {"monstro": [Color("241a4a"), Color("8d2fe0")], "amigo": [Color("1f4fd0"), Color("d6f4ff")]}
 
 func _cena(p: Dictionary) -> void:
-	var o := j.global_position + Vector3(1.05, 1.45, 0.35); j.vira(o); cam.cena(o + Vector3(-0.35, 0.52, 4.9), o + Vector3(-0.35, 0.24, 0), 0.9, 36.0); await falas(p.get("antes", [])); hud.cala()
+	var o := j.global_position + Vector3(1.05, 1.45, 0.35); j.vira(o); cam.cena(o + Vector3(-0.35, 0.0, 4.9), o + Vector3(-0.35, -0.28, 0), 0.9, 36.0)      # enquanto falam, os rostos ficam acima da caixa
+	await falas(p.get("antes", [])); hud.cala(); cam.cena(o + Vector3(-0.35, 0.52, 4.9), o + Vector3(-0.35, 0.24, 0), 0.6, 36.0)
 	var f := Folha.new(p.que); Game.nivel.add_child(f); f.global_position = o + Vector3(0, -0.5, 0); f.scale = Vector3(0.05, 0.05, 1); Sound.toca("papel", -3.0); var tw := f.create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); tw.tween_property(f, "scale", Vector3.ONE, 0.45); tw.tween_property(f, "global_position", o, 0.45); await espera(0.5)
 	var diz_ := func(i: int) -> void: if i < (p.tracos as Array).size(): hud.voz.ja(p.tracos[i][0], p.tracos[i][1])
 	m.rito.sozinho = Game.auto; m.rito.cores = TINTAS[p.que]; m.rito.pincelada.connect(diz_); await m.rito.conduz("", f, f.tracos, f.leva, 0.62); m.rito.pincelada.disconnect(diz_); m.rito.guarda(); m.rito.cores = []; f.leva(1.0); Sound.toca("premio", -4.0); fx.clarao(o + Vector3(0, 0, 0.3), 2.0, 0.5, 0.8, 1.0); j.corpo.base("loco", 0.3); await espera(0.9)

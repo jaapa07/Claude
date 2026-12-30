@@ -3,7 +3,7 @@ extends StoryScene
 
 func _cena(p: Dictionary) -> void:
 	var l := m.bichos.lobo; hud.acaba_pressa(); var o := j.global_position + Vector3(1.0, 1.35, 0.4); if is_instance_valid(l): l.vira(j.global_position); l.gesto("fareja", 1.4)
-	cam.cena(o + Vector3(-0.45, 0.25, 5.2), o + Vector3(-0.45, -0.15, 0), 1.1, 36.0); j.vira(o); await falas(p.get("antes", [])); hud.cala()
+	cam.cena(o + Vector3(-0.45, 0.05, 5.2), o + Vector3(-0.45, -0.60, 0), 1.1, 36.0); j.vira(o); await falas(p.get("antes", [])); hud.cala(); cam.cena(o + Vector3(-0.45, 0.25, 5.2), o + Vector3(-0.45, -0.15, 0), 0.6, 36.0)
 	var pano := StoryScene.quadro(UiKit.painel("capa_bordada"), Vector2(1.7, 1.7)); Game.nivel.add_child(pano); pano.global_position = o + Vector3(0.6, -1.0, -0.3); pano.scale = Vector3.ONE * 0.3; Sound.toca("papel", -4.0, 0.8); var tw := pano.create_tween().set_parallel(); tw.tween_property(pano, "global_position", o, 0.9).set_trans(Tween.TRANS_SINE); tw.tween_property(pano, "scale", Vector3.ONE, 0.9); await espera(1.0); await falas(p.get("olha", [])); hud.cala()
 	var fio := Costura.new(); pano.add_child(fio); fio.position.z = 0.02; m.rito.sozinho = Game.auto; m.rito.calado = true; m.rito.cores = [Color("e8a21c"), Color("fff0b8")]; await m.rito.conduz("", pano, [Costura.lanterna()], fio.leva, 0.55); m.rito.guarda(); m.rito.cores = []; m.rito.calado = false; fio.leva(1.0)
 	Sound.musica("triste", 1.6); fx.clarao(o + Vector3(0, 0, 0.2), 2.2, 0.8, 0.8, 0.6); j.corpo.base("loco", 0.3); j.corpo.rosto("fechado"); await espera(1.6)
