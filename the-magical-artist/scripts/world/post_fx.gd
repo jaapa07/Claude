@@ -41,17 +41,28 @@ var _quadros := 0
 var _ruins := 0
 
 func _process(_dt: float) -> void:
-	if grau >= 2 or not OS.has_feature("template"): return
+	if grau >= 3 or not OS.has_feature("template"): return
 	var t := Time.get_ticks_msec()
-	if _desde == 0 or not DisplayServer.window_is_focused(): _desde = t + 5000; _quadros = 0; return      # espera a cena assentar
+	if _desde == 0 or not DisplayServer.window_is_focused(): _desde = t + 3000; _quadros = 0; return      # espera a cena assentar
 	if t < _desde: return
 	_quadros += 1
-	if t - _desde < 2500: return
-	var fps := _quadros * 1000.0 / (t - _desde); _desde = t; _quadros = 0; _ruins = _ruins + 1 if fps < 44.0 else 0
+	if t - _desde < 1800: return
+	var fps := _quadros * 1000.0 / (t - _desde); _desde = t; _quadros = 0; _ruins = _ruins + 1 if fps < 44.0 and absf(fps - 30.0) > 0.8 else 0      # 30 cravado é o aparelho economizando bateria
 	if _ruins < 2: return
 	_ruins = 0; grau += 1; print("qualidade: grau %d (%.0f quadros por segundo)" % [grau, fps])
-	if grau == 1: get_viewport().msaa_3d = Viewport.MSAA_DISABLED; RenderingServer.directional_shadow_atlas_set_size(2048, true)
-	else: nivel(1)
+	_aplica(); var c := ConfigFile.new(); c.set_value("tela", "grau", mini(grau, 2)); c.save("user://aparelho.cfg")      # na próxima vez já começa leve
+
+func _ready() -> void:
+	if not OS.has_feature("template"): return
+	if OS.has_feature("web") and DisplayServer.is_touchscreen_available(): get_viewport().msaa_3d = Viewport.MSAA_2X; RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW)      # tela pequena: a diferença quase não se vê
+	var c := ConfigFile.new()
+	if c.load("user://aparelho.cfg") == OK: grau = int(c.get_value("tela", "grau", 0)); _aplica()
+
+## 1 = sem alisar bordas e sombra menor; 2 = sem desfoque de lente; 3 = malhas mais simples ao longe
+func _aplica() -> void:
+	if grau >= 1: get_viewport().msaa_3d = Viewport.MSAA_DISABLED; RenderingServer.directional_shadow_atlas_set_size(1024, true)
+	if grau >= 2: nivel(1)
+	if grau >= 3: get_viewport().mesh_lod_threshold = 6.0
 
 ## Distância do que está nítido; perto e longe amolecem na mesma proporção, como numa lente.
 func foco(d: float) -> void:

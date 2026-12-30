@@ -39,7 +39,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   const CFG = /*CFG*/{};
   const $ = i => document.getElementById(i), tela = $('canvas'), capa = $('capa'), botao = $('jogar'), ajuda = $('ajuda');
   const toque = 'ontouchstart' in window && Math.min(screen.width, screen.height) < 1100;
-  const NIVEIS = toque ? [720, 600, 500, 420] : [1080, 900, 720, 600]; let nivel = 0, deitado = false, aberto = false;
+  const NIVEIS = toque ? [720, 600, 500, 420] : [1080, 900, 720, 600]; let nivel = 0; try { nivel = Math.min(+localStorage.getItem('tma_nivel') || 0, 2); } catch (e) {} let deitado = false, aberto = false;
 
   // A tela do jogo é sempre deitada: com o celular em pé, ela gira 90 graus e o toque acompanha.
   function mede() {
@@ -83,11 +83,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   // Se o aparelho não acompanha, diminui a resolução aos poucos em vez de travar.
   function vigia() {
-    let n = 0, t0 = performance.now() + 9000, ruins = 0;
+    let placar = null; if (location.hash === '#fps') { placar = document.createElement('div'); placar.style.cssText = 'position:fixed;left:50%;top:2px;transform:translateX(-50%);z-index:9;font:12px monospace;color:#fff;background:#000a;padding:2px 8px;border-radius:6px;pointer-events:none'; document.body.append(placar); }
+    let n = 0, t0 = performance.now() + 5000, ruins = 0;
     const passo = t => {
       requestAnimationFrame(passo); if (document.hidden || t < t0) { n = 0; if (document.hidden) t0 = t + 1500; return; }
       if (++n === 1) { t0 = t; passo.ini = t; } const d = t - passo.ini;
-      if (d > 3000) { const fps = n * 1000 / d; ruins = fps < (toque ? 40 : 45) ? ruins + 1 : 0; if (ruins > 1 && nivel < NIVEIS.length - 1) { nivel++; ruins = 0; mede(); } n = 0; }
+      if (d > 2000) {
+        const fps = n * 1000 / d, meta = toque ? 40 : 45; n = 0; if (placar) placar.textContent = Math.round(fps) + ' qps | ' + tela.width + 'x' + tela.height + ' | nível ' + nivel; ruins = fps < meta && Math.abs(fps - 30) > .8 ? ruins + 1 : 0;      // 30 cravado é o aparelho economizando bateria, não falta de força
+        if (ruins > 1 && nivel < NIVEIS.length - 1) { nivel = Math.min(nivel + (fps < meta * .6 ? 2 : 1), NIVEIS.length - 1); ruins = 0; t0 = t + 1200; mede(); try { localStorage.setItem('tma_nivel', nivel); } catch (e) {} }
+      }
     };
     requestAnimationFrame(passo);
   }
