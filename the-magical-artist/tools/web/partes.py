@@ -22,7 +22,7 @@ for d, _, fs in os.walk(J + '/assets'):
 elenco = json.load(open(J + '/data/elenco.json')); falam = ''.join(open(f'{J}/data/missoes/{f}').read() for f in os.listdir(J + '/data/missoes'))
 futuro = {v.get('retrato', k) for k, v in elenco.items() if isinstance(v, dict) and f'"{k}"' not in falam}
 capas = {json.load(open(f'{J}/data/missoes/{f}')).get('capa', 'vila') for f in os.listdir(J + '/data/missoes')}
-SEMPRE = re.compile(r'(creatures|weapons|vfx|parchment|ui)/')      # o que o jogador leva consigo de um capítulo para outro
+SEMPRE = re.compile(r'(?!creatures/caligrafo)(creatures|weapons|vfx|parchment|ui)/')      # o que o jogador leva consigo de um capítulo para outro
 for p in set(usa) | set(imp):
     if p.endswith('.oggvorbisstr'): continue          # os sons curtos são todos preparados na abertura
     u = ''.join(sorted(usa.get(p, ''))); s = imp.get(p, '')
