@@ -16,6 +16,8 @@ global uniform float noite;         // 0 = dia, 1 = noite
 global uniform mat4 luzes_a;        // até oito luzes acesas: cada coluna é xyz + raio (0 = nenhuma)
 global uniform mat4 luzes_b;
 
+global uniform vec4 luz_cor;        // a cor que as lanternas dão ao que iluminam (muda na festa do capítulo 4)
+
 // Quanto da luz das lanternas chega aqui: 0 = escuro, 1 = dentro do círculo. A beirada é de tinta, não de lâmpada.
 float luz_da_noite(vec3 wp) {
 	float n = (texture(ink_tex, wp.xz * 0.16 + wp.y * 0.11).r - 0.5) * 1.1, l = 0.0;
@@ -29,7 +31,7 @@ float luz_da_noite(vec3 wp) {
 vec3 noturno(vec3 c, vec3 wp, float ve) {
 	if (noite < 0.001) return c;
 	vec3 lua = mix(vec3(lum(c)), c, 0.55) * vec3(0.24, 0.38, 0.86) * ve + vec3(0.004, 0.009, 0.034);
-	return mix(c, mix(lua, c * vec3(1.12, 0.84, 0.50), luz_da_noite(wp)), noite);
+	return mix(c, mix(lua, c * luz_cor.rgb, luz_da_noite(wp)), noite);
 }
 
 // Sol que passa entre as folhas, descendo na direção da luz: 1 = sol, 0 = sombra de folha. No chão as manchas se alongam para ler bem na câmera baixa.

@@ -31,7 +31,7 @@ static func malha(nome: String) -> Mesh:
 		var mi: MeshInstance3D = n.find_children("*", "MeshInstance3D", true, false)[0]
 		var me: Mesh = mi.mesh
 		for i in me.get_surface_count():
-			me.surface_set_material(i, material(i == 1))
+			me.surface_set_material(i, material(i == 1) if "mascaras" not in me.surface_get_name(i) else mascaras())
 		_malhas[nome] = me
 		n.free()
 	return _malhas[nome]
@@ -43,6 +43,15 @@ static func existe(nome: String) -> bool:
 static func luzes(nome: String) -> Array:
 	if _luzes.is_empty(): _luzes = JSON.parse_string(FileAccess.get_file_as_string("res://data/luzes.json"))
 	return _luzes.get(nome, [])
+
+## As máscaras da festa do capítulo 4: o mesmo material dos quadros, com outro atlas.
+static func mascaras() -> ShaderMaterial:
+	if not _mats.has("mascaras"): var m: ShaderMaterial = material(true).duplicate(); m.set_shader_parameter("quadros", load("res://assets/environments/mascaras.webp")); m.set_shader_parameter("claro", 0.95); _mats["mascaras"] = m
+	return _mats["mascaras"]
+static func sem_traco(nome: String) -> ShaderMaterial:
+	var k := "longe_" + nome
+	if not _mats.has(k): var b := pintado(nome); var m: ShaderMaterial = (b if b else material()).duplicate(); m.next_pass = null; _mats[k] = m
+	return _mats[k]
 
 ## `variante` escolhe entre as pinturas da peça (a mesma casa com outra cara).
 static func peca(nome: String, variante := 0) -> MeshInstance3D:

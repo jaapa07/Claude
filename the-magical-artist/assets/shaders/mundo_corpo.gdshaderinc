@@ -9,6 +9,7 @@ uniform sampler2D quadros : source_color, filter_linear_mipmap_anisotropic;
 uniform bool e_quadro = false;
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float lume = 1.0;                      // lanternas que acendem e apagam (0 = papel sem chama)
+uniform float claro = 0.0;                     // quanto ignora a sombra projetada (as máscaras da festa leem até no fundo da barraca)
 uniform float sempre = 0.0;                    // 1 = tem cor mesmo onde o mundo ainda é papel
 // Pintura projetada (ver tools/arte/pincel.py): rgb = cor, a = profundidade do que era visível naquela vista.
 uniform bool tem_pintura = false;
@@ -106,7 +107,7 @@ void fragment() {
 
 void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
-		float at = clamp(ATTENUATION, 0.0, 1.0);
+		float at = max(clamp(ATTENUATION, 0.0, 1.0), claro);
 		float k = mix((dot(NORMAL, LIGHT) * 0.5 + 0.5) * mix(0.42, 1.0, at) - (1.0 - v_ao) * 0.34, 0.30 + 0.45 * at, v_pint);      // onde há pintura, só as sombras projetadas mandam: o volume já está pintado
 		float n = (texture(ink_tex, v_wp.xy * 0.28 + v_wp.z * 0.1).r - 0.5) * 0.10;
 		float sol = sol_filtrado(v_wp, v_no.y);
