@@ -154,7 +154,11 @@ def interior_toca():
     u, v = np.meshgrid(np.linspace(0, 1, 13), np.linspace(0, 1, 11)); P = np.stack([2.55 + (u - .5) * (.62 + .55 * v) + .03 * np.sin(v * 9), 2.05 - 1.35 * v - .10 * np.sin(u * np.pi) * v, -2.72 + .10 * np.sin(u * 13) * (.3 + v) + .06 * v], -1)
     for s in (1, -1): p.grade('papiro_azul', P + [0, 0, .012 * s], np.stack([u, v * 1.3], -1), orienta=(P - [0, 0, s]).reshape(-1, 3), liv=(v * .35).ravel())
     for L in (P[-1] + [0, .05, .03], P[:, 0] + [.03, 0, .03], P[:, -1] + [-.03, 0, .03]): p.tub('ouro', L, .016, 5, False, liv=.2)
-    for k in range(5): a = k * 1.257; p.bola('ouro', (2.55 + .13 * np.cos(a), 1.12 + .13 * np.sin(a), -2.52), (.055, .055, .02), 7, 5, liv=.2)
+    # o bordado da mãe: uma lanterna dourada, a mesma da cena da capa
+    cx, cy, cz = 2.55, 1.14, -2.50; a = np.linspace(0, 2 * np.pi, 25); p.tub('ouro', np.stack([cx + .15 * np.cos(a), cy + .19 * np.sin(a), 0 * a + cz], -1), .016, 5, False, liv=.2)
+    for f in (.36, -.36): p.tub('ouro', np.stack([cx + .15 * f * np.cos(a[6:19]) / -1. * 1., cy + .19 * np.sin(a[6:19]), 0 * a[6:19] + cz], -1), .009, 5, False, liv=.2)
+    for y, w in ((.20, .085), (-.20, .085)): p.tub('ouro', [(cx - w, cy + y, cz), (cx + w, cy + y, cz)], .020, 5, liv=.2)
+    p.tub('ouro', [(cx, cy + .20, cz), (cx, cy + .31, cz)], .011, 5, liv=.2); p.tub('ouro', [(cx, cy - .20, cz), (cx, cy - .36, cz)], [.018, .004], 5, liv=.2)
     p.tub('casca', [(1.95, 2.10, -2.75), (3.15, 2.02, -2.70)], .035, 6, frente=(0, 1, 0)); [p.bloco('tatame', (3.55 + .17 * k + .05 * (k // 2), .05, -1.95 + g.uniform(-.03, .03)), (.11, .045, .26), rot(0, g.uniform(-12, 12), 0), ch=.4) for k in range(8)]; p.tub('laca', [(.95, .04, -1.1), (.95, .10, -1.1), (.95, .20, -1.1)], [.12, .22, .26], 14, pontas=False, frente=(1, 0, 0)); p.tub('cera', [(.95, .15, -1.1), (.95, .155, -1.1)], .23, 12, frente=(1, 0, 0))
     [pedra_solta(p, 'rocha', c, r, 160 + i, 10) for i, (c, r) in enumerate((((-6.6, .2, -.6), (.6, .5, .5)), ((-5.9, .1, .9), (.35, .25, .3)), ((5.3, .2, -2.3), (.6, .5, .45)), ((7.0, .3, -.4), (.7, .6, .6)), ((.3, .1, -2.6), (.4, .35, .3)))) ]
     for x, z, s in ((-6.0, -1.6, 1.), (-5.75, -1.75, .7), (5.0, -1.7, 1.), (5.3, -1.6, .65), (.2, -2.3, .8), (6.3, -1.2, .8)): p.tub('papel', [(x, .0, z), (x + .02, .20 * s, z)], [.035 * s, .025 * s], 7); p.bola('papiro_azul', (x + .02, .23 * s, z), (.13 * s, .075 * s, .13 * s), 11, 6)
