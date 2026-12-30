@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Respingo"
+vida = 5.0
+dano = 5.0
+velocidade = 2.5
+raio = 0.24
+alto = 0.46
+escala = 0.46
+tinta = 2.0
+brilho = 1.5
+imagens = 0
+pagina = ""

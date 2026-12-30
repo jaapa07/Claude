@@ -19,7 +19,7 @@ func _init() -> void: UiKit.cheio(self)
 
 func arruma() -> void:
 	var b := Vector2(size.x - margem.z, size.y - margem.w); var d := Vector2(size.x - margem.z, margem.y)
-	_bot = {"atacar": {"c": b + Vector2(-100, -106), "r": 80.0, "icone": "espada"}, "pular": {"c": b + Vector2(-266, -78), "r": 61.0, "icone": "pulo"}, "esquivar": {"c": b + Vector2(-236, -218), "r": 57.0, "icone": "esquiva"}, "defender": {"c": b + Vector2(-86, -270), "r": 60.0, "icone": "escudo"}, "especial": {"c": b + Vector2(-398, -112), "r": 58.0, "icone": "sol"}, "pausa": {"c": d + Vector2(-40, 40), "r": 38.0, "icone": "pausa"}, "livro": {"c": d + Vector2(-40, 130), "r": 42.0, "icone": "livro"}}
+	_bot = {"atacar": {"c": b + Vector2(-100, -106), "r": 80.0, "icone": "espada"}, "pular": {"c": b + Vector2(-266, -78), "r": 61.0, "icone": "pulo"}, "esquivar": {"c": b + Vector2(-236, -218), "r": 57.0, "icone": "esquiva"}, "defender": {"c": b + Vector2(-86, -270), "r": 60.0, "icone": "escudo"}, "especial": {"c": b + Vector2(-398, -112), "r": 58.0, "icone": "sol"}, "usar": {"c": b + Vector2(-408, -262), "r": 64.0, "icone": "pincel"}, "pausa": {"c": d + Vector2(-40, 40), "r": 38.0, "icone": "pausa"}, "livro": {"c": d + Vector2(-40, 130), "r": 42.0, "icone": "livro"}}
 	for a: String in _bot: _bot[a]["p"] = 0.0
 	_base = Vector2(margem.x + 150, size.y - margem.w - 150); _ponta = _base
 
@@ -61,7 +61,7 @@ func _comeca(i: int, p: Vector2) -> bool:
 		if cartas[k].visible and cartas[k].get_global_rect().grow(6).has_point(p): _dedos[i] = {"tipo": "pagina", "i": k}; Input.action_press("pagina_%d" % (k + 1)); return true
 	var melhor := ""; var nota := 1e9
 	for a: String in _bot:
-		if a == "especial" and not _especial(): continue
+		if not _tem(a): continue
 		var d := (p - (_bot[a].c as Vector2)).length() / float(_bot[a].r)
 		if d < 1.35 and d < nota: nota = d; melhor = a
 	if melhor != "":
@@ -85,6 +85,14 @@ func _move(d: Dictionary, p: Vector2) -> void:
 	if v.length() < 0.20: v = Vector2.ZERO
 	elif absf(v.x) > 0.24: v.x = signf(v.x) * maxf(absf(v.x), 0.72)
 	Game.toque_dir = v.limit_length(1.0)
+
+## Um botão só existe quando ele já sabe fazer aquilo.
+func _tem(a: String) -> bool:
+	match a:
+		"especial": return _especial()
+		"usar": return Game.hud.oferta != ""
+		"defender": return Game.dados.arma != ""
+	return true
 
 func _especial() -> bool: return Game.dados.especial and Game.jogador != null and Game.jogador.brilho >= 100.0
 
@@ -111,10 +119,12 @@ func _draw() -> void:
 	draw_circle(_base, RAIO, Color(UiKit.TINTA, 0.16 + 0.10 * _anda)); draw_texture_rect(enso, Rect2(_base - Vector2.ONE * r, Vector2.ONE * r * 2), false, Color(0.96, 0.93, 0.85, al)); draw_texture_rect(bola, Rect2(_ponta - Vector2.ONE * 46, Vector2.ONE * 92), false, Color(0.96, 0.93, 0.85, al + 0.10)); draw_texture_rect(bola, Rect2(_ponta - Vector2.ONE * 38, Vector2.ONE * 76), false, Color(UiKit.NOITE, al + 0.10))
 	for a: String in _bot:
 		var b: Dictionary = _bot[a]; var c: Vector2 = b.c; var rr: float = float(b.r) * (1.0 - 0.08 * float(b.p)); var cor := UiKit.NOITE; var alfa := 0.62
+		if not _tem(a): continue
 		if a == "especial":
-			if not _especial(): continue
 			cor = Color("c98a1c"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
+		elif a == "usar":
+			cor = Color("1e6fd0"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
 		elif a == "atacar": cor = Color("16308c"); alfa = 0.78
 		elif a in ["pausa", "livro"]: alfa = 0.72
 		if a == destaque: draw_arc(c, rr + 10 + 7 * sin(_t * 6.0), 0, TAU, 48, Color("ffe08a"), 7.0, true)
-		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68); draw_texture_rect(UiKit.icone(b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))
+		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68); draw_texture_rect(UiKit.icone("pincel" if a == "atacar" and Game.dados.arma == "" else b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))

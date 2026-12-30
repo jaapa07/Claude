@@ -133,8 +133,10 @@ def icones():
     def som(d, im): d.polygon([(70, 196), (150, 196), (256, 100), (256, 412), (150, 316), (70, 316)], fill=255); linha(d, arco(262, 256, 92, -48, 48), 28, .3); linha(d, arco(262, 256, 162, -48, 48), 28, .3)
     def mao(d, im): linha(d, arco(256, 256, 178, 0, 360, 90), 26, .9); d.ellipse([196, 196, 316, 316], fill=255)
     def casa(d, im): d.polygon([(256, 80), (462, 262), (404, 262), (404, 430), (108, 430), (108, 262), (50, 262)], fill=255); d.rectangle([214, 300, 298, 432], fill=0)
+    def pincel(d, im):
+        linha(d, [(446, 62), (276, 236)], 40, .55); d.polygon([(300, 176), (338, 214), (258, 300), (212, 256)], fill=255); d.polygon([(200, 268), (246, 312), (196, 372), (84, 432), (132, 322)], fill=255); linha(d, [(196, 292), (150, 366)], 14, .3, 0); linha(d, [(196, 452), (300, 424), (404, 452)], 30, .25)
     def cadeado(d, im): linha(d, arco(256, 214, 92, 180, 360), 44, .9); d.rectangle([120, 220, 392, 430], fill=255); d.ellipse([226, 282, 286, 342], fill=0); d.rectangle([244, 320, 268, 384], fill=0)
-    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado).items()): icone(n, f, 7 + i * 5, .9)
+    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel).items()): icone(n, f, 7 + i * 5, .9)
 
 if __name__ == '__main__':
     barras(); fita_menu(); papeis(); enso('enso.png', 256, 6); enso('enso_fino.png', 256, 19, .075, .35); gota_cheia('botao.png', 224, 3); respingo('respingo.png', 512, 8); transicao(); icones()

@@ -10,6 +10,12 @@ var _est_v := 0.0
 var _bateu := false
 var _alvo := Vector3.ZERO
 var _espera := 0.4
+var _pulo := 3.6                               # impulso do pulinho e do bote
+var _salto := 4.4
+var _prepara := 0.50                           # segundos encolhida antes do bote
+var _folego := 0.75                            # segundos parada depois dele
+
+func _pode_atacar() -> bool: return true
 
 func _corpo() -> void:
 	tres_quartos = true
@@ -20,26 +26,26 @@ func _entra(e: String) -> void:
 		"espera": _espera = randf_range(0.15, 0.7)
 		"arma": Sound.toca("rosna", -8.0, 1.5)
 		"bote":
-			_bateu = false; var d := _alvo - global_position; d.y = 0.0; vel = d.normalized() * clampf(d.length() / 0.36, 3.5, 9.5); _vy = 4.4; _est_v = 9.0; Sound.toca("bote", -4.0)
+			_bateu = false; var d := _alvo - global_position; d.y = 0.0; vel = d.normalized() * clampf(d.length() / (_salto / 12.2), 3.0, 9.5); _vy = _salto; _est_v = 9.0; Sound.toca("bote", -4.0)
 
 func _ia(dt: float) -> void:
 	var d := ate_jogador(); d.y = 0.0; var l := d.length(); var no_chao := _y <= 0.001
 	match estado:
 		"espera":
 			vel = vel.move_toward(Vector3.ZERO, dt * 12.0)
-			if t > _espera: muda("pula" if l > 2.6 or randf() < 0.25 else "arma")
+			if t > _espera: muda("pula" if l > 2.6 or randf() < 0.25 or not _pode_atacar() else "arma")
 		"pula":
-			if no_chao and t < 0.05: _vy = 3.6; _est_v = 6.0; var a := randf_range(-0.5, 0.5); vel = d.normalized().rotated(Vector3.UP, a) * ficha.velocidade * (1.3 if pequena else 1.0) * (1.0 if l > 1.6 else -0.6)
+			if no_chao and t < 0.05: _vy = _pulo; _est_v = 6.0; var a := randf_range(-0.5, 0.5); vel = d.normalized().rotated(Vector3.UP, a) * ficha.velocidade * (1.3 if pequena else 1.0) * (1.0 if l > 1.6 else -0.6)
 			elif no_chao and t > 0.12: vel = Vector3.ZERO; _est_v = -7.0; muda("espera"); _espera = randf_range(0.10, 0.35)
 		"arma":
 			vel = vel.move_toward(Vector3.ZERO, dt * 14.0); _alvo = Game.jogador.global_position; param("energia", 1.0 + 3.0 * t); _est_v -= dt * 26.0
-			if t > 0.50: param("energia", 1.0); muda("bote")
+			if t > _prepara: param("energia", 1.0); muda("bote")
 		"bote":
 			if not _bateu and Game.combate.golpe_em(global_position + Vector3(0, 0.45, 0), raio + 0.12, ficha.dano * (0.6 if pequena else 1.0), global_position - vel) != "longe": _bateu = true; vel *= -0.35
 			if no_chao and t > 0.15: vel *= 0.2; _est_v = -9.0; muda("recupera")
 		"recupera":
 			vel = vel.move_toward(Vector3.ZERO, dt * 9.0)
-			if t > 0.75: muda("espera")
+			if t > _folego: muda("espera")
 		"tonta":
 			vel = vel.move_toward(Vector3.ZERO, dt * 7.0)
 			if t > 0.38: muda("espera")

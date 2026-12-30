@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## A interface inteira: o que aparece no jogo e as telas da história. As missões só falam com esta classe.
 
-const ICONES := {"mover": "mao", "atacar": "espada", "segurar": "espada", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol", "ir": "seta"}
+const ICONES := {"mover": "mao", "atacar": "espada", "segurar": "espada", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol", "ir": "seta", "usar": "pincel"}
 var area := Control.new()
 var jogo := Control.new()
 var heroi := HeroPanel.new()
@@ -36,6 +36,7 @@ var _dica_acao := ""
 var _dica_tw: Tween
 var _faixas: Array[ColorRect] = []
 var _rito := Control.new()
+var oferta := ""                               # o que o botão "usar" faz agora
 var _rito_n := Vector2i.ZERO
 var _rito_guia := false                        # o traço é conduzido com a mão (senão, um toque por pincelada)
 var _rito_a := 1.0
@@ -118,10 +119,19 @@ func aviso(s: String) -> void:
 func dica(acao: String, texto: String) -> void:
 	for c in _dica.get_children(): _dica.remove_child(c); c.queue_free()
 	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; var y := area.size.y - m.w - (92 if not _chefe.visible else 176)
-	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); _dica.add_child(UiKit.figura(UiKit.icone(ICONES.get(acao, "gota")), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
+	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); _dica.add_child(UiKit.figura(UiKit.icone(icone_de(acao)), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
 	if k != "": _dica.add_child(UiKit.figura(UiKit.tx("placa_b.png"), Rect2(x + 78, y + 17, w1 + 4, 42), UiKit.TINTA)); var a := UiKit.rotulo(k, 24, UiKit.PAPEL); a.position = Vector2(x + 96, y + 21); _dica.add_child(a)
 	var b := UiKit.rotulo(texto, 27, UiKit.TINTA); b.position = Vector2(x + 90 + w1, y + 19); _dica.add_child(b); _dica_acao = acao; toque.destaque = {"segurar": "atacar"}.get(acao, acao); if _dica_tw: _dica_tw.kill()
 	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25); _dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
+
+## Enquanto nenhuma arma existe, quem bate é o pincel.
+static func icone_de(acao: String) -> String: return "pincel" if acao in ["atacar", "segurar"] and Game.dados.arma == "" else ICONES.get(acao, "gota")
+
+## Um convite que só vale aqui, perto de uma coisa do mundo. Texto vazio tira.
+func oferece(texto: String) -> void:
+	if texto == oferta: return
+	oferta = texto; if texto != "": dica("usar", texto)
+	elif _dica_acao == "usar": tira_dica()
 
 func tira_dica() -> void:
 	if _dica_acao == "": return

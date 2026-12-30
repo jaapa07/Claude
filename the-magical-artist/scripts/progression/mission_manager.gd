@@ -8,7 +8,7 @@ signal missao_feita(id: String)
 signal acabou
 
 const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "vestigio", "cena"]
-const JOGO := ["ir", "luta", "chefe", "dica", "livre"]
+const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao"]
 const ARENA_FOLGA := 0.6
 var roteiro := {}
 var atual := -1
@@ -82,6 +82,7 @@ func prepara(n: int) -> void:
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
 		_poe_brindes()
 	Game.combate.coisas.refaz(); Game.combate.gotas.refaz()
+	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja()
 	for k: String in gente: (gente[k] as Villager).poe_estado(Game.rosto(k))
 	for k: String in folhas.keys(): if k in Game.dados.vestigios: (folhas[k] as Node).queue_free(); folhas.erase(k)
 	frente = -100.0; _poe_cor(-100.0); Game.jogador.aura = 3.2; _muro = INF
@@ -95,6 +96,8 @@ func _refaz(p: Dictionary) -> void:
 		"cor": frente = p.ate; _poe_cor(frente); if p.has("aura"): Game.jogador.aura = p.aura
 		"portao": _abre_portao(p.marco, true)
 		"muro": _muro = p.get("x", INF)
+		"papiro": if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", 3.8)
+		"lacuna": if _lacunas().has(p.id): _lacunas()[p.id].ja()
 
 func roda(n: int) -> void:
 	while n < lista().size():
@@ -121,14 +124,16 @@ func _passo(p: Dictionary) -> void:
 		"lugar": Game.hud.lugar(p.nome, p.get("linha", ""))
 		"ir": await _ir(p)
 		"fala": await diz(p.quem, p.texto, p.get("cara", ""))
-		"voz": Game.hud.voz.fala(p.quem, p.texto, p.get("seg", 0.0))
+		"voz": (Game.hud.voz.ja if p.get("ja", false) else Game.hud.voz.fala).call(p.quem, p.texto, p.get("seg", 0.0))
 		"dica": Game.hud.dica(p.acao, p.texto)
 		"camera": await _camera(p)
 		"espera": await espera(p.seg)
 		"gente": _poe_gente(p)
 		"pintar_pessoa": await _pintar_pessoa(p)
-		"papiro": await _papiro(p)
-		"portao": await _portao(p)
+		"papiro": Game.hud.acaba_pressa(); await _papiro(p)                                    # "Pular" passa as falas, nunca a pintura
+		"portao": Game.hud.acaba_pressa(); await _portao(p)
+		"lacuna": await _lacuna(p)
+		"perseguicao": await _perseguicao(p)
 		"luta": await _luta(p)
 		"chefe": await _chefe(p)
 		"interior": await _interior(p)
@@ -234,6 +239,29 @@ func _papiro(p: Dictionary) -> void:
 	rito.clareia(); get_tree().create_timer(1.4, false).timeout.connect(s.queue_free)
 	if p.has("pagina"): Game.ganha_pagina(p.pagina)
 
+# ---------------------------------------------------------------- lacunas: o que falta no mundo e ele pinta (scripts/world/paint_gap.gd)
+func _lacunas() -> Dictionary: var l: Variant = mundo.get("lacunas"); return l if l is Dictionary else {}
+
+## A que a história pede: ele chega na beira e pinta.
+func _lacuna(p: Dictionary) -> void:
+	var g: Node3D = _lacunas().get(p.id); if g == null or g.feita: return
+	var j := Game.jogador; var x := g.global_position.x; alvo_x = float(g.d.get("de", x)) - 0.8 if j.global_position.x < x else float(g.d.get("ate", x)) + 0.8
+	while is_inside_tree() and not (g.perto(j.global_position) and j.is_on_floor() and j.estado == PlayerController.LIVRE): await get_tree().physics_frame
+	alvo_x = INF; if p.has("voz"): Game.hud.voz.ja(p.voz[0], p.voz[1])
+	await _pinta_lacuna(g)
+
+func _pinta_lacuna(g: Node3D) -> void:
+	Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto; await g.pinta(rito); if g.id not in Game.dados.lacunas: Game.dados.lacunas.append(g.id)
+	await sai_cena(0.8)
+
+## As outras estão pelo caminho: de perto aparece o convite, e só pinta quem quiser.
+func _confere_lacunas() -> void:
+	var j := Game.jogador; if j == null or mundo == null: return
+	var g: Node3D = null
+	if not _em_cena and not em_luta and sala == null and j.livre() and j.is_on_floor():
+		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and q.perto(j.global_position): g = q; break
+	Game.hud.oferece("Pintar" if g else ""); if g and Input.is_action_just_pressed("usar"): _pinta_lacuna(g)
+
 func _poe_portao(marco: String, desenho: String) -> void:
 	var m: Vector3 = mundo.marcos[marco]; var s := PaintScroll.new(Vector2(4.7, 4.6), desenho); s.flutua = false; mundo.add_child(s); s.position = m + Vector3(0, 5.35, 0); s.rotation.y = deg_to_rad(-56.0); s._abre(1.0); var c := StaticBody3D.new(); c.collision_layer = 1; var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(6.4, 7.0, 0.35); cs.shape = b; c.add_child(cs); mundo.add_child(c); c.position = m + Vector3(0, 3.4, 0); c.rotation.y = deg_to_rad(-56.0); portoes[marco] = {"papiro": s, "corpo": c}
 
@@ -283,6 +311,13 @@ func _chefe(p: Dictionary) -> void:
 	if j.estado == PlayerController.VENCIDO: j.levanta()
 	Game.hud.chefe(null); em_luta = false; Game.cam.luta = {}; Sound.musica("", 1.6); Game.combate.limpa_orbes(); Game.invocacoes.limpa(); await espera(0.9); _limites()
 
+## Um respingo fugiu com alguma coisa: ele provoca, corre e cansa. Três toques e devolve.
+func _perseguicao(p: Dictionary) -> void:
+	var a := Vector2(p.arena[0], p.arena[1]); var x: float = p.x; _arena(a, p.get("dist", 11.4)); Sound.musica(p.get("musica", "combate"), 0.6)
+	var e := Game.combate.cria("ladrao", Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a, "rota": p.rota, "toques": int(p.get("toques", 3))})
+	while is_inside_tree() and is_instance_valid(e) and e.vivo(): await get_tree().physics_frame
+	await espera(0.9); Game.combate.limpa(); _fim_arena(p)
+
 ## Caiu: a tinta o refaz e a luta recomeça, com vida cheia.
 func _caiu(a: Vector2, p: Dictionary) -> void:
 	Game.folga = minf(Game.folga + 0.15, 0.45)                                             # quem cai volta um pouco mais resistente nessa luta, sem alarde
@@ -325,5 +360,5 @@ func _pedras_do_rio() -> void:
 	c.collision_layer = 1
 
 func _process(dt: float) -> void:
-	_t += dt; var j := Game.jogador
+	_t += dt; var j := Game.jogador; if atual >= 0: _confere_lacunas()
 	for i in _pedras.size(): var p := _pedras[i]; var em: bool = j != null and absf(j.global_position.x - p.position.x) < 1.3 and j.is_on_floor(); p.rotation.z = lerpf(p.rotation.z, 0.012 * sin(_t * 1.1 + i) + (0.02 * clampf(p.position.x - j.global_position.x, -1, 1) if em else 0.0), minf(dt * 5.0, 1.0))

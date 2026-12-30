@@ -52,6 +52,12 @@ O golpe do próprio pincel, enquanto não existe arma nenhuma: dois arcos curtos
 | `dano`, `alcance`, `dur` | dano por arco, metros até onde a tinta vai e segundos de cada arco |
 | `rastro` | segundos que a tinta fica no ar |
 
+## Respingos e o respingo ladrão
+
+O menor monstro do jogo (`data/enemies/respingo.tres`): um pingo de tinta que roubou uma cor. Cai com um golpe, vem em bando de 3 a 5 e só dois pulam de cada vez. Ao estourar, deixa a cor no chão e solta uma gota. Quem está perto do que estourou salta para trás. Serve para as mãos nunca ficarem paradas entre as lutas de verdade: três deles não chegam a tirar 10 de vida.
+
+O ladrão (`data/enemies/ladrao.tres`, passo `perseguicao`) foge com alguma coisa, deixa gotas pelo caminho, cansa e entrega depois de três toques. Ele corre mais devagar quando está longe e para de vez em quando: ninguém fica sem alcançar.
+
 ## Vasos, barris, potes e caixotes (`potes`)
 
 Um golpe quebra qualquer um, e o golpe de um monstro também. Eles se partem nos próprios pedaços (tábuas ou cacos, cortados da peça quando o jogo abre), soltam gotas de cor e às vezes uma dourada. O que quebrou continua quebrado no jogo salvo.

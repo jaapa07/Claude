@@ -16,6 +16,8 @@ func _init() -> void:
 	_nome = UiKit.rotulo("", 20, UiKit.CLARO, "titulo"); _no.add_child(_nome); _texto = UiKit.rotulo("", 26, UiKit.PAPEL, "historia"); _texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _texto.add_theme_constant_override("line_spacing", 0); _no.add_child(_texto)
 
 func fala(quem: String, texto: String, seg := 0.0) -> void: _fila.append([quem, Cast.texto(texto), seg]); _resta = minf(_resta, 1.8)     # a fala nova é sobre o lugar de agora: a anterior abrevia
+## O aviso é para agora (uma emboscada, uma coisa a fazer): toma o lugar do que estava sendo dito.
+func ja(quem: String, texto: String, seg := 0.0) -> void: _fila = [[quem, Cast.texto(texto), seg]]; _resta = minf(_resta, 0.05)
 ## Uma cena vai começar: fica só a última fala, por pouco tempo, sem disputar com o diálogo.
 func encurta() -> void:
 	if _fila.is_empty(): _resta = minf(_resta, 2.4)

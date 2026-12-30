@@ -3,7 +3,7 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "pincelada", "quebra", "gotas"]
+const ITENS := ["combo", "esquiva", "pincelada", "quebra", "gotas", "respingos"]
 var pasta := ""
 
 func _roda() -> void:
@@ -165,3 +165,26 @@ func _t_gotas() -> void:
 	for q: int in k._cel: if not k._cel[q].is_empty(): i = k._cel[q][0]; break
 	var o := k._onde[i]; var alto := k.corta(o + Vector3(-0.5, 2.2, 0), o + Vector3(0.5, 2.2, 0), 0.2); var baixo := k.corta(o + Vector3(-0.5, 0.4, 0), o + Vector3(0.5, 0.4, 0), 0.2); r.append("capim: %d tufos ao alcance; golpe por cima corta %d, rente corta %d" % [cheias, alto, baixo]); ok = ok and cheias > 200 and alto == 0 and baixo > 0
 	_nota(ok, "gotas e capim", "; ".join(r)); await _limpa()
+
+# ---------------------------------------------------------------- 6. respingos
+func _t_respingos() -> void:
+	var a := j.arma.arma; j.arma.arma = null; var r: Array[String] = []; var ok := true
+	for n: int in [3, 5]:                                                                       # quem nunca lutou, só com o pincel e sem se defender
+		await _limpa(); j.vida = Game.dados.vida_max; var juntos := 0; var s := 0.0; var golpes := j.pincel.golpes; var antes := c.gotas._est.count(ColorDrops.SOLTA)
+		for k in n: c.cria("respingo", Vector3(base.x + [3.0, -3.0, 4.0, -4.0, 5.0][k], base.y, [0.0, 0.8, -1.0, -0.6, 0.6][k]), {"arena": arena, "nasce_t": 0.2 * k})
+		while c.vivos() > 0 and s < 40.0:
+			await _quadro(); s += 1.0 / 60.0; var e := c.alvo_de(j.global_position, j.lado, 20.0); juntos = maxi(juntos, c.inimigos.filter(func(q: InkEnemy) -> bool: return q.estado in ["arma", "bote"]).size())
+			if e == null: continue
+			var d := e.global_position - j.global_position; for q in ["direita", "esquerda"]: Input.action_release(q)
+			if absf(d.x) > 1.5: Input.action_press("direita" if d.x > 0.0 else "esquerda")
+			elif int(s * 60.0) % 16 == 0: Input.action_press("atacar")
+			if int(s * 60.0) % 16 == 5: Input.action_release("atacar")
+		for q in ["direita", "esquerda", "atacar"]: Input.action_release(q)
+		var perdeu: float = Game.dados.vida_max - j.vida; r.append("%d deles: %.0f s, %d pinceladas, %.0f de vida perdida, no máximo %d no bote juntos" % [n, s, j.pincel.golpes - golpes, perdeu, juntos]); ok = ok and s < 25.0 and perdeu < 30.0 and juntos <= SplatEnemy.JUNTOS
+	j.arma.arma = a; _nota(ok, "respingos", "; ".join(r)); await _limpa()
+	if pasta != "":
+		j.arma.arma = null
+		for k in 5: c.cria("respingo", Vector3(base.x + [1.8, -1.6, 3.0, -2.8, 4.0][k], base.y, [0.0, 0.5, -1.0, -0.6, 0.6][k]), {"arena": arena})
+		await _seg(0.35); await _foto("respingos_0"); await _seg(0.8); await _foto("respingos_1"); await _seg(0.4); await _foto("respingos_2")
+		for k in 6: await _evento("atacar"); await _seg(0.12); await _foto("respingos_%d" % (3 + k)); await _seg(0.22)
+		j.arma.arma = a; await _limpa()

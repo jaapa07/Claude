@@ -41,19 +41,25 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 | `ir` | `x`; `raio` (0.5); `perto: true` se passar do ponto não vale |
 | `luta` | `arena: [x1, x2]`, `ondas: [[[monstro, x, z], ...], ...]`; `dist` da câmera, `musica`, `depois` (música seguinte), `volta_x` (onde recomeça) |
 | `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `objetivo` (texto durante a luta); `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
+| `perseguicao` | `arena`, `x`, `z`, `rota` (os x entre os quais ele corre), `toques` (3): um respingo foge com alguma coisa e devolve quando é alcançado |
+| `lacuna` | `id`, `voz: [quem, texto]`: espera ele chegar à falha do mundo (lista `lacunas` da fase) e a pinta com o dedo |
 | `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz |
 
 Quem cai em luta volta com a vida cheia e repete a mesma luta.
+
+As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de uma, a tela oferece "Pintar". As já pintadas ficam salvas em `lacunas`.
+
+**Ritmo.** Entre uma coisa e outra para as mãos fazerem (bater, quebrar, pular, pintar, pegar) não passe de 20 segundos. O robô mede: `--ritmo` joga no passo de uma pessoa e lista os maiores intervalos.
 
 ## Passos de cena
 
 | Passo | Campos |
 |---|---|
 | `fala` | `quem`, `texto`; `cara` (`grito`, `fechado`) |
-| `voz` | `quem`, `texto`: fala no alto da tela, sem parar o jogador |
+| `voz` | `quem`, `texto`: fala no alto da tela, sem parar o jogador; `ja: true` toma o lugar da que estava sendo dita (para avisos) |
 | `camera` | `de`, `para` (`[x, altura, z]`), `seg`, `fov`; `espera: false` segue sem esperar; `volta: true` devolve ao jogo |
 | `pintar_pessoa` | `quem`; `lado_dele` (-1 ou 1) |
-| `papiro` | `desenho`, `tam`, `pos`, `giro`, `dist`; `arma` ou `pagina` que sai dele |
+| `papiro` | `desenho`, `tam`, `pos`, `giro`, `dist`; `arma` ou `pagina` que sai dele; `cor` e `aura` (a cor corre pelo mundo quando a arma toca o chão), `titulo`, `linha` |
 | `portao` | `marco`: pinta o portão e o abre |
 | `captura` | `antes` (falas): desenha o chefe vencido no livro |
 | `rostos` | `pessoas: [{quem, falas}]`, `antes`, `depois`; `lado` (para onde a luz sai); `perto: true` acontece na frente do Sakray |
@@ -114,6 +120,7 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | `--cai` | perde a primeira luta de propósito e confere se ela recomeça com vida cheia |
 | `--pula` | aperta "Pular" em toda cena |
 | `--dedos` | joga só com toques na tela e acusa toque que vire outro comando |
+| `--ritmo` | joga no passo de uma pessoa (lê, pinta com a mão) e mede quanto tempo as mãos ficam paradas |
 | `--criterios --missao=8` | não joga a história: mede os critérios da seção 18 do GDD (página pelo livro e por atalho, duração de cada invocação, onça achando o alvo, escudo, resposta do Sakray com três invocações, peso da luta cheia). Com tela e `--fotos=pasta`, fotografa a página virando volume |
 
 Fotos de um momento exato (precisa de tela; em servidor, use `xvfb-run`):
