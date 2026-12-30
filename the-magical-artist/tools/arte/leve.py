@@ -1,0 +1,130 @@
+"""Malhas mais leves das peças grandes do cenário (casas, torres, castelo, grutas).
+
+python leve.py peca=triangulos [...]          (precisa do bpy: pip install bpy)
+
+Lê assets/environments/pecas/<peca>.glb e grava <peca>.glb no lugar com perto do número de triângulos pedido.
+Só a forma é simplificada, e as quinas arredondadas saem primeiro. Textura, camada, oclusão e vento de cada face nova
+vêm da face antiga que estava naquele lugar, por isso a pintura projetada continua encaixando.
+
+python leve.py --sombra characters/sakray/sakray=2600 [...]
+
+Grava <modelo>_sombra.glb: um corpo simples no mesmo esqueleto, que só serve para fazer a sombra (scripts/world/shadow_kit.gd).
+Quem refizer uma peça com cenario.py, mata.py, muralha.py ou castelo.py precisa passar de novo por aqui. Números usados:
+casa_a=5500 casa_b=9000 casa_c=5500 casa_d=5000 castelo=9000 pagode=8000 torre_canto=5500 portal_cerco=5000 monumento=6000
+cedro_a=5000 cedro_b=4000 toca=10000 cedro_oco=7000 onca_pedra=3500 poco=3500
+--sombra characters/sakray/sakray=2600 characters/moradores/{menina,menino,guardiao,mapeiro}=1800
+--de=pasta lê os originais de outro lugar.
+"""
+import json, struct, sys, os
+import numpy as np
+PASTA = os.path.join(os.path.dirname(__file__), '../../assets/environments/pecas/')
+TIPO = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; N = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+
+
+def le(f):
+    b = open(f, 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); B = b[28 + l:]
+
+    def ac(i):
+        a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; t = TIPO[a['componentType']]; n = N[a['type']]
+        o = v.get('byteOffset', 0) + a.get('byteOffset', 0); k = np.dtype(t).itemsize * n; st = v.get('byteStride') or k
+        return np.stack([np.frombuffer(B, t, n, o + st * q) for q in range(a['count'])]) if st != k else np.frombuffer(B, t, a['count'] * n, o).reshape(-1, n)
+    return j, B, [({k: ac(v) for k, v in p['attributes'].items()}, ac(p['indices']).reshape(-1, 3).astype(int), p) for p in j['meshes'][0]['primitives']]
+
+
+def simplifica(pos, tri, alvo):
+    """Decimate do Blender com os vértices repetidos já soldados."""
+    import bpy
+    u, inv = np.unique(np.round(pos, 4), axis=0, return_inverse=True); t = inv.ravel()[tri]; t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
+    bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new('m'); me.from_pydata(u.tolist(), [], t.tolist()); me.update()
+    o = bpy.data.objects.new('m', me); bpy.context.scene.collection.objects.link(o); d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1.0, alvo / len(t)); d.use_collapse_triangulate = True
+    m = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); m.calc_loop_triangles()
+    v = np.array([q.co[:] for q in m.vertices], np.float64); f = np.array([q.vertices[:] for q in m.loop_triangles], int); return v, f
+
+
+def normais(v, f, corte=0.62):
+    """Uma normal por canto: soma as faces vizinhas que dobram menos que o corte."""
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); a = np.linalg.norm(n, axis=1, keepdims=True); u = n / np.maximum(a, 1e-12)
+    viz = [[] for _ in v]
+    for i, t in enumerate(f):
+        for k in t: viz[k].append(i)
+    s = np.zeros((len(f), 3, 3))
+    for i, t in enumerate(f):
+        for k in range(3): l = np.array(viz[t[k]]); l = l[u[l] @ u[i] > corte]; s[i, k] = n[l].sum(0) if len(l) else u[i]
+    return s / np.maximum(np.linalg.norm(s, axis=2, keepdims=True), 1e-12), u
+
+
+def dono(cv, un, pos, tri):
+    """Para cada face nova, a face antiga mais perto que olha para o mesmo lado."""
+    from scipy.spatial import cKDTree
+    a, b, c = pos[tri[:, 0]].astype(float), pos[tri[:, 1]].astype(float), pos[tri[:, 2]].astype(float); n = np.cross(b - a, c - a); ar = np.linalg.norm(n, axis=1); u = n / np.maximum(ar, 1e-12)[:, None]
+    k = np.maximum(1, np.minimum(60, (ar / 0.004).astype(int))); quem = np.repeat(np.arange(len(tri)), k); rng = np.random.default_rng(3); r = np.sqrt(rng.random((len(quem), 1))); s = rng.random((len(quem), 1))      # pontos espalhados pelas faces antigas
+    pts = a[quem] * (1 - r) + b[quem] * r * (1 - s) + c[quem] * r * s; pts[np.r_[True, np.diff(quem) > 0]] = ((a + b + c) / 3)
+    d, i = cKDTree(pts).query(cv, k=min(48, len(pts))); q = quem[i]; pena = d + 0.35 * (1 - np.einsum('ijk,ik->ij', u[q], un)) + 0.02 * (ar[q] < 1e-6)
+    return q[np.arange(len(cv)), pena.argmin(1)]
+
+
+def leve(nome, alvo, de=PASTA):
+    j, B, P = le(os.path.join(de, nome + '.glb')); A, tri, p = P[0]; pos = A['POSITION']; v, f = simplifica(pos, tri, alvo); no, un = normais(v, f)
+    ok = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) > 1e-7; f, no, un = f[ok], no[ok], un[ok]
+    q = tri[dono(v[f].mean(1), un, pos, tri)]; a, b, c = (pos[q[:, k]].astype(float) for k in range(3)); e1, e2 = b - a, c - a; d11, d12, d22 = (e1 * e1).sum(1), (e1 * e2).sum(1), (e2 * e2).sum(1); de_ = np.maximum(d11 * d22 - d12 * d12, 1e-14)
+    from scipy.spatial import cKDTree
+    novo = {k: [] for k in A}; perto = cKDTree(np.concatenate([pos, A['NORMAL'] * 0.12], 1))
+    for k in range(3):
+        r = v[f[:, k]] - a; x, y = (r * e1).sum(1), (r * e2).sum(1); s, t = (d22 * x - d12 * y) / de_, (d11 * y - d12 * x) / de_; w = np.stack([1 - s - t, s, t], 1)      # a textura continua no plano da face antiga
+        for nm in A:
+            if nm == 'POSITION': z = v[f[:, k]]
+            elif nm == 'NORMAL': z = no[:, k]
+            elif nm == 'TEXCOORD_0': z = np.einsum('ij,ijk->ik', w, A[nm][q].astype(float))
+            else: z = A[nm][perto.query(np.concatenate([v[f[:, k]], no[:, k] * 0.12], 1))[1]].astype(float); z[:, 3] = A[nm][q[:, 0], 3]
+            novo[nm].append(z)
+    M = {k: np.stack(z, 1).reshape(-1, z[0].shape[1]) for k, z in novo.items()}
+    ch = np.concatenate([np.round(M[k] * {'POSITION': 2000, 'NORMAL': 12, 'TEXCOORD_0': 60}.get(k, 0.5)) for k in M], 1); _, pri, inv = np.unique(ch, axis=0, return_index=True, return_inverse=True); I = inv.ravel().reshape(-1, 3); M = {k: z[pri] for k, z in M.items()}
+    # grava no mesmo formato, com as outras superfícies intactas
+    buf = bytearray(); views, accs = [], []
+
+    def poe(z, tipo, alvo_, norm=False):
+        while len(buf) % 4: buf.append(0)
+        views.append({'buffer': 0, 'byteOffset': len(buf), 'byteLength': z.nbytes, 'target': alvo_}); buf.extend(z.tobytes()); ct = {np.dtype('u1'): 5121, np.dtype('u2'): 5123, np.dtype('u4'): 5125, np.dtype('f4'): 5126}[z.dtype]
+        x = {'bufferView': len(views) - 1, 'componentType': ct, 'count': len(z), 'type': tipo}
+        if norm: x['normalized'] = True
+        if tipo == 'VEC3': x['min'] = z.min(0).tolist(); x['max'] = z.max(0).tolist()
+        accs.append(x); return len(accs) - 1
+    for n, (At, tr, pr) in enumerate(P):
+        Q, T = (M, I) if n == 0 else (At, tr)
+        for k in list(pr['attributes']):
+            o = j['accessors'][pr['attributes'][k]]; z = Q[k]; z = z.astype(At[k].dtype) if At[k].dtype == np.float32 else np.clip(np.round(z), 0, np.iinfo(At[k].dtype).max).astype(At[k].dtype); pr['attributes'][k] = poe(np.ascontiguousarray(z), 'VEC%d' % z.shape[1], 34962, o.get('normalized', False))
+        T = T.reshape(-1, 1); pr['indices'] = poe(T.astype(np.uint16 if T.max() < 65535 else np.uint32), 'SCALAR', 34963)
+    j['bufferViews'], j['accessors'], j['buffers'] = views, accs, [{'byteLength': len(buf)}]
+    while len(buf) % 4: buf.append(0)
+    t = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode(); t += b' ' * (-len(t) % 4)
+    open(os.path.join(PASTA, nome + '.glb'), 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(nome, len(tri), '->', len(I), 'pontos', len(pos), '->', len(M['POSITION']))
+
+
+def sombra(arq, alvo):
+    """Corpo só de sombra: posição, normal e os ossos do ponto antigo mais perto."""
+    from scipy.spatial import cKDTree
+    raiz = os.path.join(PASTA, '../../'); j, B, P = le(os.path.join(raiz, arq + '.glb')); b = 0; pos, tri, jo, pe = [], [], [], []
+    for A, t, _ in P: pos.append(A['POSITION']); tri.append(t + b); jo.append(A['JOINTS_0']); pe.append(A['WEIGHTS_0']); b += len(A['POSITION'])
+    pos, tri, jo, pe = np.concatenate(pos), np.concatenate(tri), np.concatenate(jo), np.concatenate(pe); v, f = simplifica(pos, tri, alvo)
+    n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    for k in range(3): np.add.at(n, f[:, k], fn)
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); i = cKDTree(pos).query(v)[1]; buf = bytearray(); views, accs = [], []
+
+    def poe(z, tipo, ct, extra=None, a=None):
+        while len(buf) % 4: buf.append(0)
+        views.append({'buffer': 0, 'byteOffset': len(buf), 'byteLength': z.nbytes, **({'target': a} if a else {})}); buf.extend(z.tobytes()); accs.append({'bufferView': len(views) - 1, 'componentType': ct, 'count': len(z), 'type': tipo, **(extra or {})}); return len(accs) - 1
+    v = v.astype(np.float32); CT = {np.dtype('u1'): 5121, np.dtype('u2'): 5123, np.dtype('f4'): 5126}; j2 = np.ascontiguousarray(jo[i]); p2 = np.ascontiguousarray(pe[i])
+    at = {'POSITION': poe(v, 'VEC3', 5126, {'min': v.min(0).tolist(), 'max': v.max(0).tolist()}, 34962), 'NORMAL': poe(n.astype(np.float32), 'VEC3', 5126, None, 34962), 'JOINTS_0': poe(j2, 'VEC4', CT[j2.dtype], None, 34962), 'WEIGHTS_0': poe(p2, 'VEC4', CT[p2.dtype], {'normalized': True} if p2.dtype != np.float32 else None, 34962)}
+    ix = poe(f.reshape(-1, 1).astype(np.uint16), 'SCALAR', 5123, None, 34963); sk = j['skins'][0]; a = j['accessors'][sk['inverseBindMatrices']]; o = j['bufferViews'][a['bufferView']].get('byteOffset', 0) + a.get('byteOffset', 0)
+    sk['inverseBindMatrices'] = poe(np.frombuffer(B, np.float32, a['count'] * 16, o).reshape(-1, 16), 'MAT4', 5126)
+    for k in ('animations', 'textures', 'images', 'samplers', 'materials'): j.pop(k, None)
+    j['meshes'] = [{'name': 'Sombra', 'primitives': [{'attributes': at, 'indices': ix}]}]; j['bufferViews'], j['accessors'] = views, accs
+    while len(buf) % 4: buf.append(0)
+    j['buffers'] = [{'byteLength': len(buf)}]; t = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode(); t += b' ' * (-len(t) % 4)
+    open(os.path.join(raiz, arq + '_sombra.glb'), 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(arq, len(tri), '->', len(f), 'pontos', len(pos), '->', len(v), (28 + len(t) + len(buf)) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    de = next((x[5:] for x in sys.argv if x.startswith('--de=')), PASTA)
+    for x in sys.argv[1:]:
+        if not x.startswith('--'): sombra(x.split('=')[0], int(x.split('=')[1])) if '--sombra' in sys.argv else leve(x.split('=')[0], int(x.split('=')[1]), de)
