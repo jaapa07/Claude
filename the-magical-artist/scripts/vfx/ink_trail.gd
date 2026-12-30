@@ -24,9 +24,11 @@ func _init() -> void:
 
 func _ready() -> void: global_transform = Transform3D.IDENTITY
 
-## Estilos prontos: "tinta" (escura com borda azul), "luz" (branca, dos golpes), "raio" (arma em voo), "sombra" (inimigos)
+## Estilos prontos: "tinta" (escura com borda azul), "luz" (branca), "corte" (sai branca da lâmina e esfria até virar tinta), "raio" (arma em voo), "sombra" (inimigos)
 func estilo(nome: String) -> InkTrail:
+	afila = 0.12
 	match nome:
+		"corte": _cores(Color(0.95, 0.985, 1.0, 1.0), Color(0.16, 0.46, 1.0), Color(0.52, 0.88, 1.0), 1.05, 0.66); mat.set_shader_parameter("esfria", 1.0)
 		"luz": _cores(Color(0.93, 0.97, 1.0, 0.92), Color(0.55, 0.78, 1.0), Color(0.24, 0.50, 1.0), 1.0, 0.62)
 		"tinta": _cores(Color(0.035, 0.045, 0.16, 1.0), Color(0.10, 0.22, 0.95), Color(0.45, 0.85, 1.0), 1.1, 0.42)
 		"raio": _cores(Color(1.0, 1.0, 1.0, 1.0), Color(0.22, 0.52, 1.0), Color(0.60, 0.92, 1.0), 1.1, 0.40); afila = 0.9
@@ -34,7 +36,7 @@ func estilo(nome: String) -> InkTrail:
 	return self
 
 func _cores(n: Color, m: Color, b: Color, br: float, c: float) -> void:
-	mat.set_shader_parameter("nucleo", n); mat.set_shader_parameter("meio", m); mat.set_shader_parameter("borda", b); mat.set_shader_parameter("brilho", br); mat.set_shader_parameter("cerdas", c)
+	mat.set_shader_parameter("esfria", 0.0); mat.set_shader_parameter("nucleo", n); mat.set_shader_parameter("meio", m); mat.set_shader_parameter("borda", b); mat.set_shader_parameter("brilho", br); mat.set_shader_parameter("cerdas", c)
 
 func ponto(p: Vector3, largura: float, pressao := 1.0, lado := Vector3.ZERO) -> void:
 	var n := _p.size()

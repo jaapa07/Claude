@@ -7,6 +7,8 @@ extends RefCounted
 const FPS := 30.0
 const V_ANDAR := 1.25
 const V_CORRER := 5.0
+## Golpes que também existem espelhados (nome + "_e"): atacando para a esquerda, o peito dele continua virado para a câmera.
+const ESPELHAR := ["ataque_1", "ataque_2", "ataque_3", "gesto_1", "gesto_2", "gesto_3", "guiar", "escudo"]
 static var _guardados := {}
 
 class Canal:
@@ -81,7 +83,23 @@ func _extrai(ap: AnimationPlayer) -> Dictionary:
 			if out[nome].rot.has(b): l.append(out[nome].rot[b])
 			else: var q: Array[Quaternion] = []; q.resize(out[nome].n); q.fill(Quaternion.IDENTITY); l.append(q)
 		out[nome].rot = l; out[nome].ciclo = nome in ["parado", "andar", "correr", "cair", "guiar", "escudo", "comandar", "falar", "ajoelhado", "pinta_pronto"]
+	var par := PackedInt32Array()                                   # o mesmo osso do outro lado do corpo
+	for i in idx.size():
+		var n := skel.get_bone_name(idx[i]); var o := n.replace("_R", "_#").replace("_L", "_R").replace("_#", "_L")
+		if n.begins_with("flap_"): o = n.left(-1) + ("L" if n.ends_with("R") else "R")
+		var k := idx.find(skel.find_bone(o)); par.append(k if k >= 0 else i)
+	for nome: String in ESPELHAR:
+		if out.has(nome): out[nome + "_e"] = _espelha(out[nome], par)
 	return {"clips": out, "ossos": idx}
+
+func _espelha(c: Dictionary, par: PackedInt32Array) -> Dictionary:
+	var l: Array = []; var h: PackedVector3Array = c.h.duplicate()
+	for i in par.size():
+		var de: Array = c.rot[par[i]]; var q: Array[Quaternion] = []; q.resize(de.size())
+		for k in de.size(): var z: Quaternion = de[k]; q[k] = Quaternion(z.x, -z.y, -z.z, z.w)
+		l.append(q)
+	for k in h.size(): h[k].x = -h[k].x
+	return {"dur": c.dur, "n": c.n, "rot": l, "h": h, "ciclo": c.ciclo}
 
 func duracao(nome: String) -> float: return clips[nome].dur if clips.has(nome) else 0.0
 

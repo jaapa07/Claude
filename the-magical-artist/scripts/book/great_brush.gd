@@ -7,6 +7,7 @@ var normal := Vector3.BACK                     # para fora do papel
 var toca := false                              # encostado no papel
 var esc := 1.0
 var direto := false                            # sem mola: a ponta vai exatamente onde mandam (traços rápidos)
+var fica := false                              # ao ir embora só se esconde, para ser chamado de novo
 var _p := Vector3.INF
 var _v := Vector3.ZERO
 var _d := Vector3.UP
@@ -53,7 +54,10 @@ func vai_embora() -> void: _some = true; toca = false
 func _process(dt: float) -> void:
 	if not visible or not _p.is_finite(): return
 	dt = minf(dt, 0.04); _t += dt; _nasce = move_toward(_nasce, 0.0 if _some else 1.0, dt * (3.6 if _some else 2.4))
-	if _some and _nasce <= 0.0: queue_free(); return
+	if _some and _nasce <= 0.0:
+		if fica: visible = false
+		else: queue_free()
+		return
 	var quer := alvo + normal * ((0.004 if toca else 0.20 + 0.03 * sin(_t * 3.1)) * esc); var rig := 1500.0 if toca else 170.0; var am := 78.0 if toca else 24.0; var k := 2 if dt > 0.02 else 1
 	if direto: _v = _v.lerp((alvo - _p) / dt, 0.5); _p = alvo; k = 0
 	for i in k: _v += ((quer - _p) * rig - _v * am) * dt / k; _p += _v * dt / k

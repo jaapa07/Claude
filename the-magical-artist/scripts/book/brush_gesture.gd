@@ -128,7 +128,7 @@ func _process(dt: float) -> void:
 		_fila.clear()
 		if _dedo != -1 and not sozinho:                                                   # teclado e controle: apontar no sentido do traço, ou segurar um botão
 			var d := Game.direcao() * Vector2(1, -1); var k := 0.0
-			if d.length() > 0.3: var a := d.normalized().dot(_tan(_quer)); if a > 0.2: k = 0.45 + 0.55 * a
+			if d.length() > 0.3: var a := d.normalized().dot(_tan(_quer)); k = 0.45 + 0.55 * a if a > 0.2 else 0.0
 			elif not Game.toque and (Input.is_action_pressed("atacar") or Input.is_action_pressed("usar") or Input.is_action_pressed("pular")): k = 0.8
 			if k > 0.0: _quer = minf(_quer + dt * 2.7 * k * escala, _total); tocando = true
 	var antes := _feito; _feito = minf(_feito + minf((_quer - _feito) * (1.0 - exp(-dt * 22.0)) + 0.02 * dt * float(_quer > _feito), RAPIDO * escala * dt), _quer); if _quer - _feito < 0.003 * escala: _feito = _quer

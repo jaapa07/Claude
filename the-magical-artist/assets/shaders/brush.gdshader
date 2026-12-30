@@ -11,6 +11,8 @@ uniform float brilho = 1.0;
 uniform float forca : hint_range(0.0, 1.0) = 1.0;
 uniform float cerdas = 0.55;       // quanto o traço falha como pincel seco
 uniform float molhado = 1.0;       // 1 = tinta fresca, com borda acesa
+uniform float esfria : hint_range(0.0, 1.0) = 0.0;      // o traço nasce em brasa e esfria até virar tinta
+uniform vec4 frio : source_color = vec4(0.035, 0.06, 0.30, 1.0);
 
 void fragment() {
 	float v = UV.y * 2.0 - 1.0; float idade = COLOR.r; float press = COLOR.g; float ponta = COLOR.b;
@@ -27,6 +29,7 @@ void fragment() {
 	float aceso = molhado * (1.0 - idade);
 	c = mix(c, borda.rgb * brilho, clamp(veio * 0.9 + smoothstep(0.16, 0.03, beira) * step(0.0, v) * 0.85, 0.0, 1.0) * aceso);
 	c = mix(c, borda.rgb * brilho * 1.2, smoothstep(0.30, 0.0, ponta) * 0.55 * aceso);
+	c = mix(c, mix(meio.rgb, frio.rgb, smoothstep(0.26, 0.72, idade + (fino - 0.5) * 0.35)), smoothstep(0.03, 0.34, idade + (fio - 0.5) * 0.22) * esfria);
 	ALBEDO = c;
 	ALPHA = corpo * forca * nucleo.a;
 }

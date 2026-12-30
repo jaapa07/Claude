@@ -87,6 +87,7 @@ def foto_peca(m, vi, chao=True, x2=2):
     for q in np.unique(k):
         s = k == q
         if q < 0: hh, ww = Q.shape[:2]; c[s] = Q[np.clip((uv[s, 1] * hh).astype(int), 0, hh - 1), np.clip((uv[s, 0] * ww).astype(int), 0, ww - 1)]
+        elif q == 99: t = (uv[s] * .30) % 1 * 511.99; c[s] = np.array([.56, .59, .66]) * (.80 + .4 * T[1024 + t[:, 1].astype(int), 512 + t[:, 0].astype(int)].mean(-1, keepdims=True))                              # pedra lisa: quem dá o detalhe é o relevo
         else: t = (uv[s] * ESC.get(q, .5)) % 1 * 511.99; c[s] = T[(q // 6) * 512 + t[:, 1].astype(int), (q % 6) * 512 + t[:, 0].astype(int)]
     cru = c.copy(); acesa = np.isin(k, (16, 17)); l = np.clip((n @ SOL) * .5 + .5, 0, 1) - (1 - ao) * .45; luz = np.array([.62, .55, .78]) + (1 - np.array([.62, .55, .78])) * (lambda t: t * t * (3 - 2 * t))(np.clip((l - .22) / .42, 0, 1))[:, None]; c = np.where(acesa[:, None], c, c * luz * (.55 + .45 * ao[:, None]))
     cor = np.asarray(_ceu().resize((W, H), Image.LANCZOS)).astype(float) / 255; cor[M] = c; z = np.where(M, zb, 0.); nn = np.zeros((H, W, 3)); nn[M] = np.stack([n @ vi.r, n @ vi.c, n @ vi.d], 1); fora = ~M
@@ -105,16 +106,20 @@ def quadro_de(nomes, w=1024, h=1024):
     """Divide o quadro em células para pintar várias peças pequenas de uma vez."""
     n = len(nomes); q = int(np.ceil(np.sqrt(n))); l = int(np.ceil(n / q)); return [(i % q * w // q, i // q * h // l, w // q, h // l) for i in range(n)]
 
-def fotos(nomes, giro=0., sobe=6., tam=None):
-    """Fotografa uma peça (quadro inteiro) ou um grupo delas; devolve as camadas do quadro e a vista de cada uma."""
+def fotos(nomes, giro=0., sobe=6., tam=None, detalhe=False):
+    """Fotografa uma peça (quadro inteiro) ou um grupo delas; devolve as camadas do quadro e a vista de cada uma. detalhe: usa o volume original das esculturas, se ele estiver em VOLUMES."""
     ms = [malha_da_peca(n) for n in nomes]; w, h = tam or (balde(ms[0][0], Vista(ms[0][0], giro, sobe)) if len(nomes) == 1 else (1024, 1024)); cor = np.asarray(_ceu().resize((w, h), Image.LANCZOS)).astype(float) / 255; z = np.zeros((h, w)); nn = np.zeros((h, w, 3)); M = np.zeros((h, w)); ch = np.full((h, w), -9); bruto = np.zeros((h, w, 3)); vs = []
-    for m, (rx, ry, rw, rh) in zip(ms, quadro_de(nomes, w, h)):
-        vi = Vista(m[0], giro, sobe, rw, rh, .045 if len(nomes) == 1 else .07); f = foto_peca(m, vi); q = np.s_[ry:ry + rh, rx:rx + rw]; cor[q] = f[0]; z[q] = f[1]; nn[q] = f[2]; M[q] = f[3]; ch[q] = f[4]; bruto[q] = f[5]; A = vi.matriz(); B = np.eye(4); B[0, 0] = rw / w; B[0, 3] = rx / w; B[1, 1] = rh / h; B[1, 3] = ry / h; vs.append((vi, B @ A))
+    for n, m, (rx, ry, rw, rh) in zip(nomes, ms, quadro_de(nomes, w, h)):
+        vi = Vista(m[0], giro, sobe, rw, rh, .045 if len(nomes) == 1 else .07); f = foto_peca(_fino(n) or m if detalhe else m, vi); q = np.s_[ry:ry + rh, rx:rx + rw]; cor[q] = f[0]; z[q] = f[1]; nn[q] = f[2]; M[q] = f[3]; ch[q] = f[4]; bruto[q] = f[5]; A = vi.matriz(); B = np.eye(4); B[0, 0] = rw / w; B[0, 3] = rx / w; B[1, 1] = rh / h; B[1, 3] = ry / h; vs.append((vi, B @ A))
     return dict(cor=cor, z=z, nn=nn, M=M, ch=ch, bruto=bruto, vs=vs, w=w, h=h)
+
+def _fino(nome):
+    import esculturas as Es
+    return Es.fino(nome) if nome in Es.PECAS and os.path.exists(os.path.join(Es.VOL, nome + '.npz')) else None
 
 def prepara(nome, pasta, nomes=None, **k):
     """Escreve a foto (base, profundidade, traço) que o pintor vai usar."""
-    f = fotos(nomes or [nome], **k); guarda(pasta, nome, f['cor'], np.where(f['z'] > 0, .12 + .88 * f['z'], 0), traco(f['z'], f['nn'], f['M'] < .5, f['ch'])); print(nome, f['w'], f['h'], flush=True)
+    f = fotos(nomes or [nome], detalhe=True, **k); guarda(pasta, nome, f['cor'], np.where(f['z'] > 0, .12 + .88 * f['z'], 0), traco(f['z'], f['nn'], f['M'] < .5, f['ch'])); print(nome, f['w'], f['h'], flush=True)
 
 def aplica(nome, pasta, sementes, nomes=None, firme=.0, so=None, **k):
     """Leva as pinturas escolhidas para o jogo: cor + profundidade no alfa, matriz de projeção e o acerto de cor das faces que a vista não pega."""

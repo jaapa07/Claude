@@ -213,7 +213,7 @@ func _visa_coisa() -> void:
 	var c := Game.combate; if c.coisas == null or c.alvo_de(global_position, lado, 4.5): return
 	var d := c.coisas.perto(global_position, lado, 2.4); if d.is_empty(): return
 	var x: float = d.no.position.x - global_position.x; if absf(x) > 0.3: lado = signf(x)
-	var espera := 0.45 if arma.has_method("desfeita") and arma.call("desfeita") else 0.19
+	var espera := arma.demora()
 	get_tree().create_timer(espera, false).timeout.connect(func() -> void: if d.vivo and is_instance_valid(d.no) and global_position.distance_to(d.no.position) < 3.2: c.coisas.quebra(d, global_position))
 
 func _process(dt: float) -> void:

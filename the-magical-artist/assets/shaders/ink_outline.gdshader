@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode unshaded, cull_front, shadows_disabled;
 // Contorno de pincel: o modelo inflado e visto por dentro. A espessura varia como traço à mão.
-#include "res://assets/shaders/ink.gdshaderinc"
+#include "res://assets/shaders/mundo.gdshaderinc"
 #include "res://assets/shaders/quebra.gdshaderinc"
 
 uniform sampler2D tex : source_color, filter_linear_mipmap, hint_default_black;
@@ -19,6 +19,7 @@ varying float v_alt;
 
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(sombra > 0.001 || sem_rosto > 0.001 ? pedaco(VERTEX, COLOR.b, COLOR.a, UV2.y, TIME) : VERTEX, 1.0)).xyz;
+	if (do_mundo && COLOR.b > 0.001) w = balanca(w, COLOR.b);          // o contorno acompanha o pano que o vento leva
 	vec3 f = INV_VIEW_MATRIX[2].xyz;
 	w -= f * dot(w - pivo, f) * chato * 0.985;
 	v_wp = w; v_alt = w.y - MODEL_MATRIX[3].y;

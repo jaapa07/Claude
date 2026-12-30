@@ -315,6 +315,33 @@ def gesto_3(E):                                              # recolhe as duas m
                  [(0, COMANDO), (.16, GARRA), (.30, ABERTA), (.45, ABERTA), (.66, COMANDO)], [(0, 11, 3, -.045, -20), (.17, -26, -4, -.075, -36), (.30, 34, 13, -.095, -2), (.44, 31, 11, -.088, -4), (.66, 11, 3, -.045, -20)],
                  L=([(0, (.30, .965, .12)), (.16, (.12, 1.20, .26)), (.30, (.34, 1.00, -.02)), (.44, (.34, 1.00, .0)), (.66, (.30, .965, .12))], [(0, (-.05, -.6, .8)), (.16, (-.5, .6, .6)), (.30, (.1, -.6, .6)), (.66, (-.05, -.6, .8))], [(0, (-.75, -.5, .1)), (.16, (-.2, -.4, .9)), (.30, (-.8, -.4, 0)), (.66, (-.75, -.5, .1))], [(0, SOLTA), (.16, ABERTA), (.32, PUNHO), (.66, SOLTA)]))
 
+# ================================================================ ataque: cada golpe é uma invocação. A mão da pena risca a arma no ar e o corpo inteiro a lança.
+LF, LP, LD = (-.05, -.6, .8), (-.75, -.5, .1), (16, 26, 24, 34, 12, 8, 12)                   # braço esquerdo em descanso: dedos, palma e forma da mão
+L0 = (.300, .965, .120)
+def ataque(E, dur, corpo, R, F_, Pn, L, LF_, LP_, Ld, passo, avanca=.34, polo_r=(-.85, -1, -.35), atraso=.012):
+    """`corpo`: (tempo, giro do tronco, inclinação, altura do quadril, giro do quadril, quadril para a frente). `passo`: (sai do chão, pisa, volta, chega) do pé da frente."""
+    m = Mov(E, dur); g, i, y, hy, z = (m.k(*[(c[0], c[k]) for c in corpo]) for k in (1, 2, 3, 4, 5)); m.quadril(y=y, z=z, incl=1.5 + i * .35, giro=hy); m.tronco(incl=i, giro=g, atraso=1); m.olha(incl=1 + i * .10, giro=g * .10)
+    a, b, c, d = passo; zl = m.k((0, .235), (a, .225), (b, avanca), (c, avanca), (d, .235), (dur, .235)); al = m.k((0, 0), (a, .0), ((a + b) / 2, .055), (b, 0), (c, 0), ((c + d) / 2, .03), (d, 0), (dur, 0)); m.pe('L', .135, zl, giro=9, alt=al, calc=m.k((0, 0), (a, 6), (b, -4), (b + .05, 0), (dur, 0)))
+    m.pe('R', -.165, -.150, giro=m.k((0, -46), (a, -50), (b, -30), (c, -30), (dur, -46)), calc=m.k((0, 4), (a, 2), (b, 34), (c, 30), (dur, 4)))
+    m.braco('R', m.k(*R, atraso=atraso), m.k(*F_, atraso=atraso + .02), m.k(*Pn, atraso=atraso + .02), polo=polo_r); m.dedos('R', PENA)
+    m.braco('L', m.k(*L, atraso=atraso), m.k(*LF_, atraso=atraso + .02), m.k(*LP_, atraso=atraso + .02), polo=(.85, -1, -.35)); m.dedos('L', *Ld, atraso=atraso + .03); return m.fim()
+
+def ataque_1(E):                                             # o risco sobe do chão até acima da cabeça e a arma desce cortando
+    return ataque(E, .72, [(0, 11, 3, -.045, -20, 0), (.05, 24, 13, -.100, -8, .02), (.19, -36, -15, .0, -40, -.055), (.30, 15, 25, -.140, -10, .14), (.42, 12, 22, -.132, -11, .135), (.72, 11, 3, -.045, -20, 0)],
+                  [(0, G0), (.05, (.02, .98, .34)), (.12, (-.24, 1.40, .37)), (.19, (-.40, 1.78, -.16)), (.25, (-.30, 1.62, .30)), (.31, (-.14, 1.06, .46)), (.42, (-.10, .97, .41)), (.72, G0)],
+                  [(0, F0), (.05, (.55, -.35, 1)), (.12, (-.05, .7, .9)), (.19, (-.25, 1, -.35)), (.25, (-.05, .8, .8)), (.31, (.20, -.35, 1)), (.42, (.40, -.6, .8)), (.72, F0)], [(0, P0), (.05, (.5, -.8, -.2)), (.12, (.6, -.4, .6)), (.19, (.7, .1, .7)), (.25, (.6, -.5, .5)), (.31, (.5, -1, -.2)), (.42, (.5, -.8, -.5)), (.72, P0)],
+                  [(0, L0), (.05, (.20, 1.12, .28)), (.19, (.10, 1.30, .40)), (.31, (.38, 1.02, -.12)), (.42, (.38, 1.00, -.12)), (.72, L0)], [(0, LF), (.19, (.0, .55, 1)), (.31, (.3, -.6, .4)), (.42, (.3, -.6, .4)), (.72, LF)], [(0, LP), (.19, (-.05, -.5, 1)), (.31, (-.7, -.5, -.1)), (.72, LP)], [(0, LD), (.17, ABERTA), (.32, GARRA), (.72, LD)], (.20, .30, .50, .64))
+def ataque_2(E):                                             # o risco corre para trás na altura da cintura e a arma varre tudo à frente
+    return ataque(E, .68, [(0, 16, 6, -.060, -12, .02), (.04, 26, 8, -.085, -6, .03), (.16, -46, 6, -.110, -48, -.030), (.25, 2, 13, -.115, -16, .10), (.33, 20, 12, -.112, -6, .115), (.44, 17, 11, -.105, -8, .11), (.68, 11, 3, -.045, -20, 0)],
+                  [(0, (.02, 1.16, .33)), (.04, (.14, 1.14, .34)), (.10, (-.24, 1.16, .38)), (.16, (-.54, 1.18, -.04)), (.21, (-.42, 1.22, .30)), (.27, (-.06, 1.24, .47)), (.34, (.19, 1.27, .32)), (.44, (.22, 1.25, .28)), (.68, G0)],
+                  [(0, (.3, 0, 1)), (.04, (.7, .05, .9)), (.10, (-.2, .1, 1)), (.16, (-1, .10, -.25)), (.21, (-.6, .1, .9)), (.27, (.25, .1, 1)), (.34, (1, .05, .25)), (.44, (1, 0, .15)), (.68, F0)], [(0, (.2, -1, 0)), (.10, (.2, -1, .2)), (.16, (.05, -1, .15)), (.27, (.15, -1, -.05)), (.34, (.1, -1, -.2)), (.68, P0)],
+                  [(0, L0), (.05, (.30, 1.05, .10)), (.16, (.06, 1.20, .38)), (.27, (.34, 1.14, .10)), (.35, (.46, 1.16, -.16)), (.44, (.46, 1.14, -.15)), (.68, L0)], [(0, LF), (.16, (-.55, .2, 1)), (.35, (.9, -.1, -.3)), (.44, (.9, -.2, -.2)), (.68, LF)], [(0, LP), (.16, (.1, -.9, .5)), (.35, (-.1, -1, .1)), (.68, LP)], [(0, LD), (.16, COMANDO), (.34, ABERTA), (.68, LD)], (.15, .24, .48, .62), .33)
+def ataque_3(E):                                             # puxa o risco como quem estica um arco, da ponta até a orelha, e solta: a arma dispara
+    return ataque(E, .86, [(0, 20, 7, -.070, -8, .02), (.05, 14, 5, -.080, -14, .02), (.19, -44, -7, -.125, -46, -.075), (.24, -46, -8, -.130, -47, -.080), (.32, 16, 18, -.145, -8, .16), (.50, 13, 16, -.137, -9, .155), (.86, 11, 3, -.045, -20, 0)],
+                  [(0, (.02, 1.22, .36)), (.05, (.02, 1.34, .46)), (.12, (-.14, 1.36, .26)), (.19, (-.36, 1.37, -.06)), (.24, (-.38, 1.37, -.08)), (.28, (-.26, 1.32, .26)), (.33, (-.13, 1.31, .49)), (.50, (-.13, 1.29, .47)), (.86, G0)],
+                  [(0, F0), (.05, (.15, .2, 1)), (.19, (.25, .25, 1)), (.24, (.25, .25, 1)), (.33, (.02, .30, 1)), (.50, (.02, .25, 1)), (.86, F0)], [(0, P0), (.05, (.9, -.4, 0)), (.19, (.95, -.2, -.2)), (.24, (.95, -.2, -.2)), (.33, (.3, -1, .3)), (.86, P0)],
+                  [(0, L0), (.05, (.06, 1.28, .34)), (.15, (.05, 1.35, .47)), (.24, (.05, 1.36, .48)), (.33, (.40, 1.08, -.10)), (.50, (.40, 1.06, -.10)), (.86, L0)], [(0, LF), (.06, (-.1, .4, 1)), (.24, (-.05, .75, .7)), (.33, (.5, -.5, .1)), (.50, (.5, -.5, .1)), (.86, LF)], [(0, LP), (.06, (-.2, -.5, 1)), (.24, (-.1, -.6, .9)), (.33, (-.6, -.6, 0)), (.86, LP)], [(0, LD), (.12, ABERTA), (.24, ABERTA), (.34, GARRA), (.86, LD)], (.22, .31, .60, .78), .40, polo_r=(-1, -.35, -.35))
+
 def escudo(E):
     """As duas palmas seguram a arma girando à frente. Há esforço: o corpo treme de leve."""
     m = Mov(E, 1.2, True); o, tr = m.onda(1), m.onda(1, 0, 9) * .6 + m.onda(1, .3, 7) * .4; m.quadril(y=-.105 + .004 * o, z=.03, incl=5, giro=-10); m.tronco(incl=10 + .8 * o + .25 * tr, giro=8 + .3 * tr, atraso=1); m.olha(incl=2, giro=0); m.pe('R', -.185, -.215, giro=-44, calc=10); m.pe('L', .150, .255, giro=8)
@@ -378,7 +405,7 @@ def esqueleto(ossos, mao):
 
 LISTA = dict(parado=parado, andar=andar, correr=correr, pular=pular, cair=cair, pousar=pousar, esquivar=esquivar, dano=dano,
              pinta_pronto=pinta_pronto, pinta_1=pinta_1, pinta_2=pinta_2, pinta_3=pinta_3, pinta_4=pinta_4, pinta_5=pinta_5, invocar=invocar,
-             guiar=guiar, gesto_1=gesto_1, gesto_2=gesto_2, gesto_3=gesto_3, escudo=escudo, despertar=despertar, comandar=comandar, comandar_golpe=comandar_golpe,
+             guiar=guiar, gesto_1=gesto_1, gesto_2=gesto_2, gesto_3=gesto_3, ataque_1=ataque_1, ataque_2=ataque_2, ataque_3=ataque_3, escudo=escudo, despertar=despertar, comandar=comandar, comandar_golpe=comandar_golpe,
              falar=falar, ajoelhar=ajoelhar, ajoelhado=ajoelhado, levantar=levantar, cair_vencido=cair_vencido, pegar=pegar)
 def movimentos(ossos, mao, so=None):
     E = esqueleto(ossos, mao); return {n: f(E) for n, f in LISTA.items() if so is None or n in so}

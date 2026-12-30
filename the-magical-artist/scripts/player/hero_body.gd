@@ -23,7 +23,9 @@ var pincel_meio := Vector3.INF         # centro da pintura: o braço exagera o c
 var _molas: Array[SpringChain] = []
 var _corpo: Array = []
 var _mat_rosto: ShaderMaterial
+var canhoto := false                   # golpe espelhado: a pena passa para a outra mão
 var _enc_pena: Transform3D
+var _enc_pena_e: Transform3D
 var _palma_l := Vector3.ZERO
 var _palma_r := Vector3.ZERO
 var _h_r := -1
@@ -56,6 +58,7 @@ func _ready() -> void:
 	for c: Array in d.corpo: _corpo.append([skel.find_bone(c[0]), Vector3(c[1][0], c[1][1], c[1][2]), float(c[2])])
 	var e: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_encaixes.json"))
 	_enc_pena = Transform3D(Basis(Quaternion(e.pena.quat[0], e.pena.quat[1], e.pena.quat[2], e.pena.quat[3])), Vector3(e.pena.pos[0], e.pena.pos[1], e.pena.pos[2]))
+	_enc_pena_e = Transform3D(Basis(Quaternion(e.pena.quat[0], -e.pena.quat[1], -e.pena.quat[2], e.pena.quat[3])), Vector3(-e.pena.pos[0], e.pena.pos[1], e.pena.pos[2]))
 	_palma_l = Vector3(e.palma_L.pos[0], e.palma_L.pos[1], e.palma_L.pos[2]); _palma_r = Vector3(e.palma_R.pos[0], e.palma_R.pos[1], e.palma_R.pos[2])
 	_h_r = skel.find_bone("hand_R"); _h_l = skel.find_bone("hand_L"); _ossos_olhar = [skel.find_bone("neck"), skel.find_bone("head")]
 	_braco = [skel.find_bone("arm_R"), skel.find_bone("fore_R"), _h_r]; _tronco = [skel.find_bone("spine"), skel.find_bone("chest")]
@@ -69,15 +72,22 @@ func _objeto(arq: String, tx: Texture2D) -> Node3D:
 
 # ---------------------------------------------------------------- comandos
 func base(nome: String, fade := 0.15, vel := 1.0, ini := 0.0) -> void:
+	if nome.begins_with("pinta"): _troca_mao(false)
 	if mix.base.nome != nome or not (nome == "loco" or mix.base.clip.get("ciclo", false)): mix.tocar(mix.base, nome, fade, vel, ini)
 
-func gesto(nome: String, fade := 0.08, vel := 1.0) -> void:
+## `espelhado`: o mesmo gesto com os lados trocados (ataques para a esquerda).
+func gesto(nome: String, fade := 0.08, vel := 1.0, espelhado := false) -> void:
+	if espelhado and mix.clips.has(nome + "_e"): nome += "_e"
+	_troca_mao(nome.ends_with("_e"))
 	if mix.cima.nome != nome or mix.alvo_cima == 0.0 or not mix.cima.clip.get("ciclo", false):
 		if mix.peso_cima < 0.02: mix.cima.pose.assign(mix.base.pose); mix.cima.quadril = mix.base.quadril
 		mix.tocar(mix.cima, nome, fade, vel)
 	mix.alvo_cima = 1.0
 
 func solta_gesto() -> void: mix.alvo_cima = 0.0
+
+func _troca_mao(e: bool) -> void:
+	if e != canhoto: canhoto = e; pena_visivel = minf(pena_visivel, 0.2)
 
 func rosto(nome: String) -> void: _rosto = nome
 
@@ -87,7 +97,9 @@ func parametro(nome: StringName, v: Variant) -> void:
 func mao(lado := "R") -> Vector3:
 	return skel.global_transform * (skel.get_bone_global_pose(_h_r if lado == "R" else _h_l) * (_palma_r if lado == "R" else _palma_l))
 
-func ponta_da_pena() -> Vector3: return skel.global_transform * (skel.get_bone_global_pose(_h_r) * _enc_pena).origin
+func ponta_da_pena() -> Vector3: return (skel.global_transform * _mao_da_pena()).origin
+
+func _mao_da_pena() -> Transform3D: return skel.get_bone_global_pose(_h_l) * _enc_pena_e if canhoto else skel.get_bone_global_pose(_h_r) * _enc_pena
 
 func osso(nome: String) -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone(nome)).origin
 
@@ -154,7 +166,7 @@ func _piscar(dt: float) -> void:
 
 func _pena_e_livro(dt: float) -> void:
 	pena_visivel = move_toward(pena_visivel, alvo_pena, dt * 6.0); pena.visible = pena_visivel > 0.01
-	if pena.visible: pena.global_transform = skel.global_transform * skel.get_bone_global_pose(_h_r) * _enc_pena * Transform3D(Basis().scaled(Vector3.ONE * (0.05 + 0.95 * pena_visivel)))
+	if pena.visible: pena.global_transform = skel.global_transform * _mao_da_pena() * Transform3D(Basis().scaled(Vector3.ONE * (0.05 + 0.95 * pena_visivel)))
 	if livro.visivel < 0.01 and livro.alvo == 0.0: _livro_p = Vector3.INF; return
 	# o livro flutua sobre a palma (ou à frente dele, no golpe especial), com um pequeno atraso
 	var alvo := livro_solto if livro_solto.is_finite() else mao("L") + Vector3(0, 0.075, 0) + global_basis.z * 0.03
