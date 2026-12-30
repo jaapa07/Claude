@@ -111,8 +111,15 @@ def tudo(p=None):
     for k, r in (('rocha', 'rocha'), ('ruina', 'ruina'), ('muro', 'pedra')): T[k] = pintada(k) if pintada(k) is not None else T[r]                              # as pintadas por cima do relevo, quando existem
     return T
 
+def veios():
+    """Pele das peças de tinta viva do cenário (degraus e pedras do rio): cor quase preta, veios acesos no alfa (24 a 255)."""
+    h = hexa; nz = lambda c, k, o=4: np.asarray(ruido(N, N, c, k, o)); f = nz(210, 141, 3); s = np.abs(np.sin(f * 21)); v = suave(.955, .997, s) * suave(.34, .62, nz(130, 143)); halo = suave(.70, .99, s) * suave(.34, .62, nz(130, 143)) * .16; c = mix(h('05081f'), h('14246e'), suave(.25, .85, nz(90, 142))); c = mix(c, h('2f6bff'), np.clip(halo * 3 + v, 0, 1) * .8)
+    Image.fromarray((np.dstack([np.clip(c, 0, 1), (24 + 231 * np.clip(v + halo, 0, 1)) / 255]) * 255).round().astype('u1')).save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../assets/environments/veios.png'))
+
 if __name__ == '__main__':
     from cenario import CAMADAS
+    veios()
+    if sys.argv[1:] == ['veios']: sys.exit()
     T = tudo(sys.argv[1] if len(sys.argv) > 1 else None); o = np.zeros((4 * N, 6 * N, 3))
     for i, n in enumerate(CAMADAS): o[i // 6 * N:i // 6 * N + N, i % 6 * N:i % 6 * N + N] = T[n]
     Image.fromarray((o.clip(0, 1) * 255).astype('u1')).save(os.path.join(AQUI, '../../assets/environments/camadas.png')); print('camadas', o.shape)

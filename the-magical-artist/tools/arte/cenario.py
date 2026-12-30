@@ -343,8 +343,17 @@ def portico():                                                                  
     x = np.linspace(-4.25, 4.25, 15); q = np.stack([x, H + .42 + .34 * np.abs(x / 4.25)**2.6, 0 * x], -1); p.tub('laca', q, .25, 8, quina=5, frente=(0, 1, 0), rb=np.full(15, .22)); p.tub('papiro_azul', q + [0, .27, 0], .36, 8, quina=5, frente=(0, 1, 0), rb=np.full(15, .10)); p.bloco('madeira', (0, H - .20, 0), (6.9, .26, .22)); p.bloco('ouro', (0, H + .10, .13), (.92, .62, .10)); p.tub('tinta', curva(np.array([(-.22, H - .05, .2), (0, H + .30, .2), (.22, H - .02, .2)], float), 12), .035, 6)
     for s in (-1, 1): p.bola('ouro', (s * 4.32, H + .82, 0), .15, 9, 7)
     return p
-def pedra_tinta():                                                                                  # pedra de tinta flutuante: plataforma do rio
-    p = Peca(); p.bloco('cera', (0, -.26, 0), (2.7, .52, 1.9), ch=.22); [p.bloco('cera', c, t, ch=.3) for c, t in (((0, .04, .84), (2.6, .12, .16)), ((0, .04, -.84), (2.6, .12, .16)), ((1.22, .04, 0), (.16, .12, 1.7)), ((-1.22, .04, 0), (.16, .12, 1.7)))]; p.bloco('tinta', (.62, .012, 0), (.95, .03, 1.4), ch=.4, traco=0); p.bloco('ouro', (-.65, .012, 0), (.5, .03, .5), rot(0, 45, 0), ch=.3, traco=.5); return p
+def pedra_tinta():                                                                                  # uma pincelada que ficou no ar: plataforma do rio e dos degraus (topo em y = 0, 2.7 x 1.9)
+    p = Peca(); r = R_(11); U = np.linspace(-1.40, 1.02, 27); J = np.linspace(-1, 1, 15); larg = .92 * np.sqrt(np.clip(1 - np.clip((-.88 - U) / .53, 0, 1)**2, .02, 1)) * (1 - .10 * np.exp(-((U - .15) / .5)**2)); o = .05 * np.sin(U * 2.3 + .4)
+    for lado in (1, -1):                                                                             # em cima quase plano, embaixo uma barriga de tinta
+        a, b = np.meshgrid(U, J, indexing='ij'); w = larg[:, None]; borda = np.abs(b)**5; beira = 1 - np.clip((a - .55) / .47, 0, 1)**2 * .55; y = (.012 - .075 * borda) if lado > 0 else (-.075 - .30 * (1 - b * b) * beira * (w / .92)); P = np.stack([a, y, b * w + o[:, None]], -1)
+        p.grade('tinta', P, np.stack([a * .9 + 3 * lado, P[..., 2] * .9], -1), orienta=np.stack([0 * a, 0 * a + .2 * lado - (-.10), 0 * a], -1).reshape(-1, 3) * 0 + np.stack([a * .2, 0 * a - .06, P[..., 2] * .2], -1).reshape(-1, 3))
+    for k, z in enumerate(np.linspace(-.80, .80, 9)):                                                # a ponta seca: as cerdas se abrem
+        c = r.uniform(.22, .52) * (1 - .25 * abs(z)); t = np.linspace(0, 1, 6); q = np.stack([.80 + (c + .22) * t, -.055 - .03 * np.sin(t * 3 + k), z * (1 - .06 * t) + .05 * np.sin(k * 2.1) * t + .03], -1); p.tub('tinta', q, np.interp(t, [0, .6, 1], [.105, .085, .012]), 7, frente=(0, 1, 0), rb=np.interp(t, [0, .6, 1], [.060, .045, .010]))
+    for x, z, c, g in ((-1.02, .30, .42, .062), (-.66, -.46, .26, .050), (-.38, .52, .62, .070), (.02, -.20, .36, .056), (.34, .44, .24, .048), (.62, -.42, .48, .058), (-.86, -.12, .20, .044)):      # tinta que ainda pinga
+        y = np.array([-.18, -.26, -.26 - c * .5, -.26 - c]); p.tub('tinta', np.stack([0 * y + x, y, 0 * y + z], -1), [g * 2.1, g * 1.15, g * .62, g * .5], 8, frente=(1, 0, 0)); p.bola('tinta', (x, -.29 - c, z), (g * .95, g * 1.35, g * .95), 9, 7)
+    for x, y, z, g in ((-1.62, -.03, .28, .085), (1.58, -.06, -.34, .055), (1.70, -.04, .30, .035), (-1.55, -.10, -.42, .045)): p.bola('tinta', (x, y, z), (g * 1.25, g * .8, g), 9, 7)
+    return p
 def ponte():
     p = Peca(); n = 13; t = np.linspace(-1, 1, n); y = .55 * (1 - t * t)
     for i in range(n): p.bloco('madeira', (t[i] * 2.8, y[i], 0), (.42, .10, 2.7), rot(0, 0, np.degrees(np.arctan2(-1.1 * t[i], 2.8)) ))

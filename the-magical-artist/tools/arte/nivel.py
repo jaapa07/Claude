@@ -144,6 +144,11 @@ def mundo1():
     f.marcos['porta_castelo'] = [183, 6.2, -2.6, 0]
     # ---- lacunas (scripts/world/paint_gap.gd): o que ainda não existe e o Sakray pinta
     f.lacunas = [dict(id='ponte_vila', que='ponte', x=-14.5, esc=1.25, de=-17.6, ate=-11.4, cor=-8.4)]
+    D = lambda i, x, y, z=-1.9, e=1.0: f.lacunas.append(dict(id=i, que='degrau', x=x, y=y, z=z, esc=e)); L = lambda i, x, z, e=1.15: f.lacunas.append(dict(id=i, que='lanterna', x=x, z=z, esc=e))
+    D('degrau_vila_1', 30.0, 1.2); D('degrau_vila_2', 33.9, 2.6)                                     # opcional: gotas douradas no alto, antes da casa azul
+    L('lanterna_mata', 69.4, -2.5)                                                                # opcional: luz depois da clareira da onça
+    D('degrau_serra_1', 121.6, 1.25, -2.0); D('degrau_serra_2', 125.6, 2.2, -2.0); D('degrau_serra_3', 129.6, 1.4, -2.0)      # opcional: por cima do abismo, fora da ponte (quem erra, cai)
+    L('lanterna_patio_1', 176.2, -2.5); L('lanterna_patio_2', 189.8, -2.5)                           # opcional: antes do chefe do pátio
     # ---- horizontes pintados, do mais perto ao mais longe
     f.horizonte('h_vila', -72, 50, -21, 6.4, .8, .52); f.horizonte('h_vila', -27, -3, -20.4, 6.4, -1.5, .50); f.horizonte('h_mata', -84, 44, -34, 8.5, 1.2, .56); f.horizonte('h_mata', 44, 104, -21.5, 7.2, 2.2, .52); f.horizonte('h_mata', 40, 108, -35, 10, 2.6, .56); f.horizonte('h_serra', 96, 148, -34, 13, 6.5, .52); f.horizonte('h_serra', 138, 236, -56, 15, 6.6, .55)
 

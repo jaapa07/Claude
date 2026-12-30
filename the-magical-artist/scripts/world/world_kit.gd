@@ -49,9 +49,14 @@ static func peca(nome: String, variante := 0) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = nome
 	mi.mesh = malha(nome)
-	var m := pintado(nome, variante)
+	var m := pintado(nome, variante) if nome != "pedra_tinta" else tinta_viva()
 	if m: mi.set_surface_override_material(0, m)
 	return mi
+
+## O que o Sakray deixou pintado no ar (degraus, pedras do rio): a mesma tinta viva das armas.
+static func tinta_viva() -> ShaderMaterial:
+	if not _mats.has("viva"): var m := InkMaterials.vivo(load("res://assets/environments/veios.png"), 2.3, Color("3f86ff")); m.set_shader_parameter("energia", 1.5); m.set_shader_parameter("plano", Color("10207e")); _mats["viva"] = m
+	return _mats["viva"]
 
 ## Material com a pintura projetada de data/pintura.json (feita por tools/arte/pincel.py).
 static func pintado(nome: String, variante := 0) -> ShaderMaterial:

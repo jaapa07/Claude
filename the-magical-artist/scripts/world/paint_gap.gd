@@ -70,7 +70,10 @@ func pinta(rito: PaintRitual) -> float:
 			lugar = Vector3(o.x + s * 1.3 * esc, 0, clampf(o.z + 0.9, -2.2, 1.6)); plano.position = Vector3(0, y * esc, 0.45 * esc); Game.cam.cena(o + Vector3(s * 0.9, y + 0.55, 6.4), o + Vector3(s * 0.45, y - 0.15, 0), 0.8, 36.0)
 			var l := PackedVector2Array(); for i in 41: var a := -PI * 0.5 + TAU * 1.04 * i / 40.0 * -s; l.append(Vector2(cos(a), sin(a)) * 0.46 * esc)
 			tracos = [l]
-	lugar.y = _chao(lugar.x); await j.vai_para(lugar, 3.0); j.vira(o + Vector3(0, 0.6, 1.2)); var n := tracos.size(); _tabua = -1
+	lugar.y = _chao(lugar.x)
+	if j.global_position.y > _chao(j.global_position.x) + 0.6: j.velocity = Vector3.ZERO          # está em cima de outro degrau: pinta dali mesmo
+	else: await j.vai_para(lugar, 3.0)
+	j.vira(o + Vector3(0, 0.6, 1.2)); var n := tracos.size(); _tabua = -1
 	var leva := func(u: float) -> void:
 		var v := u * n; _alvo.x = clampf(v, 0.0, 1.0); if v >= 1.0: _solta.x = 1.0
 		if n > 1: _alvo.y = clampf(v - 1.0, -0.05, 1.0); if v >= 2.0: _solta.y = 1.0
@@ -102,7 +105,8 @@ func _festa() -> void:
 func _firma() -> void:
 	feita = true; if _muro: _muro.queue_free(); _muro = null
 	var base := WorldKit.pintado(PECAS[que]); if base == null: base = WorldKit.material()
-	var m: ShaderMaterial = base.duplicate(); m.set_shader_parameter("sempre", 1.0); _mi.set_surface_override_material(0, m); _mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	var m: ShaderMaterial = base.duplicate() if que != "degrau" else WorldKit.tinta_viva(); if que != "degrau": m.set_shader_parameter("sempre", 1.0)
+	_mi.set_surface_override_material(0, m); _mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var c := StaticBody3D.new(); c.collision_layer = 1; add_child(c)
 	match que:
 		"ponte":
@@ -113,7 +117,11 @@ func _firma() -> void:
 			for z: float in [-1.0, 1.0]:
 				_caixa(c, Vector3(0, 0.9, z * 1.36 * esc), Vector3(5.9 * esc, 2.6, 0.12))              # o corrimão segura
 				for x: float in [-1.0, 1.0]: _caixa(c, Vector3(x * (2.95 * esc + 0.62), 0.9, z * (1.36 * esc + 0.62)), Vector3(1.9, 2.6, 0.12), deg_to_rad(45.0) * x * z)   # e as pontas conduzem quem vem torto
-		"degrau": _caixa(c, Vector3(0, -0.26 * esc, 0), Vector3(2.7, 0.52, 1.9) * esc)
-		"lanterna": _caixa(c, Vector3(0, 0.5 * esc, 0), Vector3(0.6, 1.0, 0.5) * esc)
+		"degrau": _caixa(c, Vector3(0, -0.15 * esc, 0), Vector3(2.7, 0.30, 1.8) * esc)
+		"lanterna":
+			_caixa(c, Vector3(0, 0.5 * esc, 0), Vector3(0.6, 1.0, 0.5) * esc)
+			for l in WorldKit.luzes(PECAS[que]):                                                 # e a chama pega
+				var h := MeshInstance3D.new(); h.mesh = QuadMesh.new(); h.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mh := ShaderMaterial.new(); mh.shader = load("res://assets/shaders/halos.gdshader"); h.material_override = mh; add_child(h); h.position = Vector3(l[0], l[1], l[2]) * esc; h.scale = Vector3.ONE * float(l[3]) * esc * 3.0
+				create_tween().tween_method(func(v: float) -> void: mh.set_shader_parameter("sempre", v), 0.0, 1.35, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _piso(x: float) -> float: var t := clampf(x / (2.8 * esc), -1.0, 1.0); return (0.55 * (1.0 - t * t) + 0.05) * esc * smoothstep(2.8 * esc + 0.55, 2.8 * esc, absf(x))
