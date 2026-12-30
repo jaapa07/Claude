@@ -3,6 +3,8 @@
 uniform float sombra : hint_range(0.0, 1.0) = 0.0;        // 1 = só a sombra corrompida da pessoa, 0.45 = colada com tinta, 0 = inteira
 uniform float sem_rosto : hint_range(0.0, 1.0) = 0.0;     // 1 = os cacos do rosto foram levados
 
+uniform float fumaca : hint_range(0.0, 1.0) = 1.0;        // 1 = os pés da sombra se perdem em fumaça; 0 = quem está deitado ou sentado aparece inteiro
+
 const vec3 ROXO = vec3(0.34, 0.05, 1.0);
 const vec3 SANGUE = vec3(1.0, 0.03, 0.16);
 const vec3 AZUL = vec3(0.05, 0.36, 1.0);

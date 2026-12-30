@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Imitador"
+vida = 90.0
+dano = 8.0
+velocidade = 3.2
+raio = 0.42
+alto = 1.6
+escala = 1.0
+tinta = 16.0
+brilho = 14.0
+imagens = 0
+pagina = ""

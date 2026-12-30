@@ -1,11 +1,11 @@
 """Os níveis das páginas: os veios de luz da Tinta Viva e os traços de ouro da Obra-prima, tirados dos próprios desenhos.
 Saída: assets/ui/veios/<pagina>.png (R = veios, G = contorno de pincel, B = brilho em volta) para a tela da pena e
-assets/ui/niveis.webp (7 colunas x 2 linhas, na ordem do livro) para as cartas. Uso: python3 tools/ui/veios.py [pasta de prova]"""
+assets/ui/niveis.webp (uma coluna por página x 2 linhas, na ordem do livro) para as cartas. Uso: python3 tools/ui/veios.py [pasta de prova]"""
 import os, sys
 import numpy as np, cv2
 from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); UI = os.path.join(RAIZ, 'assets', 'ui')
-ORDEM = ['onca', 'espada', 'defensor', 'golem', 'mancha_viva', 'olho', 'lanterna', 'lobo']; W, H = 192, 264; M = 512
+ORDEM = ['onca', 'espada', 'defensor', 'golem', 'mancha_viva', 'olho', 'lanterna', 'lobo', 'mascara']; W, H = 192, 264; M = 512
 
 
 def ruido(h, w, passo, sem):
@@ -53,7 +53,7 @@ if __name__ == '__main__':
         print(n, r.shape[1], 'x', r.shape[0], '%.0f KB' % (os.path.getsize(os.path.join(UI, 'veios', n + '.png')) / 1024))
     Image.fromarray((np.clip(folha, 0, 1) * 255).round().astype('u1'), 'RGBA').save(os.path.join(UI, 'niveis.webp'), quality=88, method=6); print('niveis.webp %.0f KB' % (os.path.getsize(os.path.join(UI, 'niveis.webp')) / 1024))
     if len(sys.argv) > 1:                                                                      # prova: as cartas nos três níveis
-        pg = Image.open(os.path.join(RAIZ, 'assets', 'parchment', 'paginas.png')).convert('RGBA'); TODAS = ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "serpente", "golem", "mancha_viva", "olho"]; p = Image.new('RGBA', (W * 6 + 70, H * 3 + 40), (30, 28, 44, 255)); f = Image.fromarray((np.clip(folha, 0, 1) * 255).astype('u1'), 'RGBA')
+        pg = Image.open(os.path.join(RAIZ, 'assets', 'parchment', 'paginas.png')).convert('RGBA'); TODAS = ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho"]; p = Image.new('RGBA', (W * 6 + 70, H * 3 + 40), (30, 28, 44, 255)); f = Image.fromarray((np.clip(folha, 0, 1) * 255).astype('u1'), 'RGBA')
         for k, n in enumerate(ORDEM):
             i = TODAS.index(n); c = pg.crop(((i % 4) * 256, (i // 4) * 352, (i % 4) * 256 + 256, (i // 4) * 352 + 352)).resize((W, H), Image.LANCZOS)
             for l in range(3):

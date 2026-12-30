@@ -5,7 +5,7 @@ extends Node3D
 signal invocou(pagina: String)
 signal mudou
 const MAX := 3
-const IA := {"lobo": "res://scripts/summoning/wolf_summon.gd", "lanterna": "res://scripts/summoning/lantern_summon.gd", "onca": "res://scripts/summoning/jaguar_summon.gd", "arma": "res://scripts/summoning/weapon_summon.gd", "defensor": "res://scripts/summoning/defense_summon.gd", "golem": "res://scripts/summoning/golem_summon.gd", "mancha": "res://scripts/summoning/swarm_summon.gd", "olho": "res://scripts/summoning/swarm_summon.gd"}
+const IA := {"mascara": "res://scripts/summoning/mask_summon.gd", "lobo": "res://scripts/summoning/wolf_summon.gd", "lanterna": "res://scripts/summoning/lantern_summon.gd", "onca": "res://scripts/summoning/jaguar_summon.gd", "arma": "res://scripts/summoning/weapon_summon.gd", "defensor": "res://scripts/summoning/defense_summon.gd", "golem": "res://scripts/summoning/golem_summon.gd", "mancha": "res://scripts/summoning/swarm_summon.gd", "olho": "res://scripts/summoning/swarm_summon.gd"}
 const AVISOS := {"descanso": "A página ainda está secando", "tinta": "Falta tinta", "ativa": "Este desenho já está em cena"}
 var ativos: Array[SummonAI] = []
 var descanso := CooldownManager.new()

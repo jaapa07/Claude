@@ -60,9 +60,9 @@ func _ia(dt: float) -> void:
 	var j := Game.jogador; var d := ate_jogador(); d.y = 0.0; var l := d.length(); var forte := 1.25 if _em_bando() else 1.0
 	match estado:
 		"espera":
-			var la := j.global_position.x + _lado_dele * LONGE                  # sem lugar deste lado da arena, ronda do outro
-			if la < arena.x or la > arena.y: _lado_dele = 1.0 if arena.y - j.global_position.x > j.global_position.x - arena.x else -1.0
-			var v := Vector3(j.global_position.x + _lado_dele * LONGE, 0, j.global_position.z - 1.0 + 0.8 * sin(t * 1.3)) - global_position; v.y = 0.0; vel = vel.lerp(v.limit_length(4.5), 1.0 - exp(-dt * 3.0))
+			var la := alvo_pos().x + _lado_dele * LONGE                  # sem lugar deste lado da arena, ronda do outro
+			if la < arena.x or la > arena.y: _lado_dele = 1.0 if arena.y - alvo_pos().x > alvo_pos().x - arena.x else -1.0
+			var v := Vector3(alvo_pos().x + _lado_dele * LONGE, 0, alvo_pos().z - 1.0 + 0.8 * sin(t * 1.3)) - global_position; v.y = 0.0; vel = vel.lerp(v.limit_length(4.5), 1.0 - exp(-dt * 3.0))
 			if t > _espera and l > 3.0 and _pode_atacar(): _uivou_ou_avisa()
 		"uiva":
 			vel = vel.lerp(Vector3.ZERO, 1.0 - exp(-dt * 8.0))
@@ -71,7 +71,7 @@ func _ia(dt: float) -> void:
 			vel = vel.lerp(Vector3.ZERO, 1.0 - exp(-dt * 10.0)); param("energia", 1.0 + 4.0 * smoothstep(0.0, 0.5, t))
 			if t > 0.75: param("energia", 1.4); muda("corre")
 		"corre":
-			vel = vel.move_toward(d.normalized() * 8.5 * forte, dt * 40.0); _alvo = j.global_position
+			vel = vel.move_toward(d.normalized() * 8.5 * forte, dt * 40.0); _alvo = alvo_pos()
 			if l < 2.7: muda("bote")
 			elif t > 2.2: muda("foge")
 		"bote":
@@ -97,7 +97,7 @@ func _apanhou(_d: float) -> void: if vida > 0.0 and estado != "caido": derruba(0
 func _pose(dt: float) -> void:
 	_vy -= 14.0 * dt; _y = maxf(_y + _vy * dt, 0.0)
 	if _y <= 0.0: _vy = maxf(_vy, 0.0)
-	cheio = move_toward(cheio, _quer, dt * (2.6 if _quer > cheio else 1.6)); alvejavel = cheio > 0.3 or _morto; global_position.y = chao() + _y; vira_para(global_position + vel if estado == "foge" else Game.jogador.global_position, dt, 9.0); param("solto", 0.16)
+	cheio = move_toward(cheio, _quer, dt * (2.6 if _quer > cheio else 1.6)); alvejavel = cheio > 0.3 or _morto; global_position.y = chao() + _y; vira_para(global_position + vel if estado == "foge" else alvo_pos(), dt, 9.0); param("solto", 0.16)
 	if not _morto and estado != "nasce": param("some", 0.72 * (1.0 - cheio))
 	if estado == "espera": _anima("ronda" if vel.length() < 2.6 else "corre", 0.2, clampf(vel.length() / (0.85 if vel.length() < 2.6 else 6.0), 0.5, 1.7))
 	elif estado in ["corre", "foge"]: ap.speed_scale = clampf(vel.length() / 6.0, 0.8, 1.6)

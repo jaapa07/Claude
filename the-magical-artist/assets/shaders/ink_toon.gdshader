@@ -61,7 +61,7 @@ void fragment() {
 	if (sombra > 0.001 || sem_rosto > 0.001) {
 		float f1 = texture(ink_tex, v_wp.xy * 0.55 + vec2(TIME * 0.015, -TIME * 0.05)).r, f2 = texture(ink_tex, v_wp.xy * 1.4 + vec2(-TIME * 0.02, -TIME * 0.09)).a;
 		float fumo = f1 * 0.7 + f2 * 0.3;
-		if (sombra > 0.6 && fumo + v_alt * 3.4 < smoothstep(0.6, 1.0, sombra) * 0.60) discard;                  // os pés se perdem em fumaça
+		if (sombra > 0.6 && fumo + v_alt * 3.4 < smoothstep(0.6, 1.0, sombra) * 0.60 * fumaca) discard;                  // os pés se perdem em fumaça
 		vec3 s = mix(vec3(0.020, 0.020, 0.072), vec3(0.090, 0.090, 0.330), clamp(smoothstep(0.38, 0.72, fumo) * 0.45 + lum(c.rgb) * 0.70, 0.0, 1.0));
 		c.rgb = mix(c.rgb, s, smoothstep(0.0, 1.0, sombra) * 0.98);
 		float d = v_fenda.x * 0.04, l = 0.0016 + 0.0050 * f2 * f2, k = smoothstep(0.0, 0.22, max(sombra, sem_rosto * 0.25));

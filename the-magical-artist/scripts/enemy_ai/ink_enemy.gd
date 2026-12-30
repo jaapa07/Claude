@@ -58,7 +58,13 @@ func ocupa() -> bool: return firme == 0.0      # corpo grande: o Sakray não fic
 func centro() -> Vector3: return global_position + Vector3(0, alto * 0.55, 0)
 func muda(e: String) -> void: estado = e; t = 0.0; _entra(e)
 func chao() -> float: return Game.nivel.altura(global_position.x)
-func ate_jogador() -> Vector3: return Game.jogador.global_position - global_position
+## Quem ele persegue: o Sakray, ou a Máscara Risonha enquanto ela ri por perto. Chefes não caem nela.
+static var isca: Node3D
+const ISCA_ALCANCE := 9.0
+func isca_por_perto() -> bool: return hostil and firme > 0.0 and is_instance_valid(isca) and isca.is_inside_tree() and isca.global_position.distance_to(global_position) < ISCA_ALCANCE
+func alvo_pos() -> Vector3: return isca.global_position if isca_por_perto() else Game.jogador.global_position
+func alvo_centro() -> Vector3: return isca.centro() if isca_por_perto() else Game.jogador.centro()
+func ate_jogador() -> Vector3: return alvo_pos() - global_position
 
 func tinta() -> Array: return InkFx.SOMBRA if hostil else InkFx.AZUL                           # a cor do que espirra dele
 func _corpo() -> void: _carrega()

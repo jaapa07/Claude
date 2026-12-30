@@ -3,7 +3,7 @@ extends Node3D
 ## Tudo que acerta e é acertado: armas, golpes dos monstros, orbes, escolha de alvo e efeitos de impacto.
 
 signal venceu(e: InkEnemy)
-const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "breu": "res://scripts/enemy_ai/gloom_enemy.gd", "uivo": "res://scripts/enemy_ai/howl_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
+const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "breu": "res://scripts/enemy_ai/gloom_enemy.gd", "uivo": "res://scripts/enemy_ai/howl_enemy.gd", "imitador": "res://scripts/enemy_ai/mimic_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
 var inimigos: Array[InkEnemy] = []
 var fx := InkFx.new()
 var orbes: Array[InkOrb] = []
@@ -32,7 +32,7 @@ func tira(e: InkEnemy) -> void: inimigos.erase(e)
 
 func limpa() -> void:
 	for e: InkEnemy in inimigos.duplicate(): e.queue_free()
-	inimigos.clear(); limpa_orbes()
+	inimigos.clear(); limpa_orbes(); get_tree().call_group("libertos", "queue_free")
 
 func limpa_orbes() -> void:
 	for o: InkOrb in orbes.duplicate(): o.queue_free()
@@ -106,7 +106,9 @@ func rebate(p: Vector3, r: float, de: Vector3) -> void:
 func golpe_em(p: Vector3, r: float, dano: float, de: Vector3) -> String:
 	if coisas: coisas.estoura(p, r * 0.8)
 	var j := Game.jogador; var c := j.global_position; var q := Geometry3D.get_closest_point_to_segment(p, c + Vector3(0, 0.25, 0), c + Vector3(0, 1.35, 0))
-	if q.distance_to(p) > r + 0.25: return "longe"
+	if q.distance_to(p) > r + 0.25:
+		if is_instance_valid(InkEnemy.isca) and InkEnemy.isca.centro().distance_to(p) < r + 0.9: InkEnemy.isca.apanha(de)      # caiu na Máscara Risonha
+		return "longe"
 	return j.recebe(dano, de)
 
 func atira(de: Vector3, para: Vector3, dano: float, vel := 7.0, dono_: InkEnemy = null) -> InkOrb:

@@ -43,7 +43,7 @@ void fragment() {
 	vec3 c = mix(cor.rgb, texture(tex, UV).rgb * 0.35, cor_da_peca);
 	if (sombra > 0.001 || sem_rosto > 0.001) {
 		float f1 = texture(ink_tex, v_wp.xy * 0.55 + vec2(TIME * 0.015, -TIME * 0.05)).r, f2 = texture(ink_tex, v_wp.xy * 1.4 + vec2(-TIME * 0.02, -TIME * 0.09)).a;
-		if (sombra > 0.6 && f1 * 0.7 + f2 * 0.3 + v_alt * 3.4 < smoothstep(0.6, 1.0, sombra) * 0.60) discard;
+		if (sombra > 0.6 && f1 * 0.7 + f2 * 0.3 + v_alt * 3.4 < smoothstep(0.6, 1.0, sombra) * 0.60 * fumaca) discard;
 		float k = smoothstep(0.0, 0.4, max(sombra, sem_rosto)), dentro = smoothstep(0.20, 0.62, abs(dot(normalize(NORMAL), VIEW)));      // o que se vê pelos buracos é o oco da pessoa
 		vec3 luz = cor_da_fenda(f1, TIME);
 		vec3 oco = mix(vec3(0.010, 0.006, 0.030), mix(luz, ROXO, sem_rosto * 0.6) * 0.50, smoothstep(0.50, 0.86, f1 * 0.6 + f2 * 0.4));

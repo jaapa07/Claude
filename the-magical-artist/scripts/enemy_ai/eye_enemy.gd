@@ -23,10 +23,10 @@ func _entra(e: String) -> void:
 		"vai": _lado_dela = signf(global_position.x - lampada.global_position.x) if absf(global_position.x - lampada.global_position.x) > 0.3 else 1.0
 		"sopra": Sound.toca("puxa_ar", -2.0); _puxa = 0.0
 		"atira":
-			var p := centro() + (Game.jogador.centro() - centro()).normalized() * 0.7; Game.combate.atira(p, Game.jogador.centro(), ficha.dano, 7.0, self); Game.combate.fx.clarao(p, 1.8, 0.2, 1.2); Sound.toca("orbe"); vel -= (Game.jogador.centro() - centro()).normalized() * 3.5
+			var p := centro() + (alvo_centro() - centro()).normalized() * 0.7; Game.combate.atira(p, alvo_centro(), ficha.dano, 7.0, self); Game.combate.fx.clarao(p, 1.8, 0.2, 1.2); Sound.toca("orbe"); vel -= (alvo_centro() - centro()).normalized() * 3.5
 
 func _ia(dt: float) -> void:
-	var j := Game.jogador.global_position; var d := ate_jogador()
+	var j := alvo_pos(); var d := ate_jogador()
 	if estado == "espera" and _de_noite() and t > 0.5: lampada = Game.missoes.noite.para_soprar(self); if lampada: muda("vai")
 	if estado in ["vai", "sopra"] and (not is_instance_valid(lampada) or lampada.estado != "acesa"): lampada = null; _troca = 0.8; muda("espera")
 	match estado:
@@ -60,5 +60,5 @@ func derruba(seg := 1.1) -> void: if vivo() and estado != "nasce": lampada = nul
 func _pose(dt: float) -> void:
 	if estado != "tonto" and not _morto: _alto = lerpf(_alto, 1.55, 1.0 - exp(-dt * 2.0))
 	if _morto: _alto = maxf(_alto - dt * 1.6, 0.0)
-	global_position.y = chao() + _alto + 0.16 * sin(Time.get_ticks_msec() * 0.0022 + _fase); vira_para(lampada.global_position if is_instance_valid(lampada) else Game.jogador.centro(), dt, 7.0); param("solto", 0.10)
+	global_position.y = chao() + _alto + 0.16 * sin(Time.get_ticks_msec() * 0.0022 + _fase); vira_para(lampada.global_position if is_instance_valid(lampada) else alvo_centro(), dt, 7.0); param("solto", 0.10)
 	modelo.rotation.z = 0.10 * sin(Time.get_ticks_msec() * 0.0013 + _fase)

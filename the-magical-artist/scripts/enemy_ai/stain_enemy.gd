@@ -38,7 +38,7 @@ func _ia(dt: float) -> void:
 			if no_chao and t < 0.05: _vy = _pulo; _est_v = 6.0; var a := randf_range(-0.5, 0.5); vel = d.normalized().rotated(Vector3.UP, a) * ficha.velocidade * (1.3 if pequena else 1.0) * (1.0 if l > 1.6 else -0.6)
 			elif no_chao and t > 0.12: vel = Vector3.ZERO; _est_v = -7.0; muda("espera"); _espera = randf_range(0.10, 0.35)
 		"arma":
-			vel = vel.move_toward(Vector3.ZERO, dt * 14.0); _alvo = Game.jogador.global_position; param("energia", 1.0 + 3.0 * t); _est_v -= dt * 26.0
+			vel = vel.move_toward(Vector3.ZERO, dt * 14.0); _alvo = alvo_pos(); param("energia", 1.0 + 3.0 * t); _est_v -= dt * 26.0
 			if t > _prepara: param("energia", 1.0); muda("bote")
 		"bote":
 			if not _bateu and Game.combate.golpe_em(global_position + Vector3(0, 0.45, 0), raio + 0.12, ficha.dano * (0.6 if pequena else 1.0), global_position - vel) != "longe": _bateu = true; vel *= -0.35
@@ -66,5 +66,5 @@ func _vencido() -> void:
 func _pose(dt: float) -> void:
 	if estado != "nasce": _vy -= 15.0 * dt; _y = maxf(_y + _vy * dt, 0.0); if _y <= 0.0: _vy = maxf(_vy, 0.0)
 	_est_v += (-_est * 190.0 - _est_v * 11.0) * dt; _est = clampf(_est + _est_v * dt, -0.42, 0.5)
-	global_position.y = chao() + _y; vira_para(Game.jogador.global_position, dt, 6.0); var e := 1.0 + _est; modelo.scale = Vector3(escala / sqrt(e), escala * e, escala / sqrt(e))
+	global_position.y = chao() + _y; vira_para(alvo_pos(), dt, 6.0); var e := 1.0 + _est; modelo.scale = Vector3(escala / sqrt(e), escala * e, escala / sqrt(e))
 	param("solto", 0.09); var v := vel.rotated(Vector3.UP, -rotation.y); param("curva", Vector3(-v.x, 0, -v.z) * 0.035); param("altura", 1.0)
