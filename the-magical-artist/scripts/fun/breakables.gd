@@ -21,7 +21,7 @@ static var _moldes := {}
 func poe(itens: Array, nivel: WorldLevel) -> void:
 	for k in itens.size():
 		var q: Array = itens[k]; var no := WorldKit.peca(q[0], k); add_child(no); var y: float = q[5] if q.size() > 5 else 0.0
-		no.position = Vector3(q[1], nivel.altura(q[1]) + y, q[2]); no.rotation_degrees.y = q[3]; no.scale = Vector3.ONE * float(q[4]); no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON; no.visibility_range_end = 46.0; _guarda("b%d" % k, q[0], no, float(q[4]), true, q[6] if q.size() > 6 else "")
+		no.position = Vector3(q[1], nivel.altura(q[1]) + y, q[2]); no.rotation_degrees.y = q[3]; no.scale = Vector3.ONE * float(q[4]); no.visibility_range_end = 46.0; ShadowKit.peca(no); _guarda("b%d" % k, q[0], no, float(q[4]), true, q[6] if q.size() > 6 else "")
 	for tipo: String in TIPOS:                                                               # os que já enfeitam o caminho
 		for no: MeshInstance3D in nivel.pecas.get(tipo, []):
 			if no.position.z > -4.4 and no.position.z < 2.9: _guarda("c%s%d" % [tipo, roundi(no.position.x * 10.0)], tipo, no, no.scale.x, false)

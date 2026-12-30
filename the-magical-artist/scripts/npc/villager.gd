@@ -15,6 +15,7 @@ var modelo: Node3D
 var ap: AnimationPlayer
 var skel: Skeleton3D
 var mats: Array[ShaderMaterial] = []
+var corpo_sombra: MeshInstance3D                # faz a sombra dele depois que os cacos se juntam (ShadowKit)
 var _mapa: Texture2D
 var _h_c := -1
 var _centro := Vector4.ZERO                    # centro da cabeça visto do osso, e o raio
@@ -43,7 +44,7 @@ func _init(quem: String) -> void:
 	if skel and CABECA.has(Cast.modelo(quem)) and ResourceLoader.exists(base + "_mapa.png"):
 		_mapa = load(base + "_mapa.png"); _h_c = skel.find_bone("head"); var q: Vector4 = CABECA[Cast.modelo(quem)]
 		if _h_c >= 0: var l := skel.get_bone_global_rest(_h_c).affine_inverse() * Vector3(q.x, q.y, q.z); _centro = Vector4(l.x, l.y, l.z, q.w)
-	_pinta(1.0, 1.0)
+	corpo_sombra = ShadowKit.corpo(modelo, base); _pinta(1.0, 1.0)
 
 func _ready() -> void:
 	if estado == 0: _congela()
@@ -51,8 +52,14 @@ func _ready() -> void:
 
 func _pinta(sombra: float, vazio: float) -> void:
 	_sombra = sombra; _vazio = vazio
+	if corpo_sombra: poe_sombra(not na_garupa)
 	for m in mats: InkMaterials.ajusta(m, "sombra", sombra); InkMaterials.ajusta(m, "sem_rosto", vazio); _acaba(m, sombra)
 	_anel()
+
+## Em cacos, a sombra é a dos cacos; inteiro (e sempre no celular), a do corpo simples.
+func poe_sombra(sim: bool) -> void:
+	var inteiro := corpo_sombra != null and (_sombra < 0.3 or PostFx.celular()); if corpo_sombra: corpo_sombra.visible = sim and inteiro
+	for m in InkMaterials.malhas(modelo): if m != corpo_sombra: m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if sim and not inteiro else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 ## A sombra guarda o traço grosso e escuro dela; quem volta ganha contorno fino da cor da peça e o brilho do cabelo, como o Sakray.
 func _acaba(m: ShaderMaterial, sombra: float) -> void:

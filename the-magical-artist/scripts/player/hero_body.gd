@@ -57,6 +57,7 @@ func _ready() -> void:
 			var nome := m.mesh.surface_get_material(s).resource_name; var mt := InkMaterials.toon(cor if nome == "corpo" else ros, 1.6); m.set_surface_override_material(s, mt); mats.append(mt); (mt.next_pass as ShaderMaterial).set_shader_parameter("cor_da_peca", 0.5)
 			if nome == "corpo": _mat_corpo = mt; mt.set_shader_parameter("mapa", load("res://assets/characters/sakray/sakray_mapa.png"))
 			if nome == "rosto": _mat_rosto = mt
+	ShadowKit.corpo(o, "res://assets/characters/sakray/sakray")
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_molas.json"))
 	for c: Dictionary in d.cadeias: _molas.append(SpringChain.new(skel, c.ossos, c.pontas, c.rigidez, c.arrasto, c.gravidade, c.raio))
 	for c: Array in d.corpo: _corpo.append([skel.find_bone(c[0]), Vector3(c[1][0], c[1][1], c[1][2]), float(c[2])])

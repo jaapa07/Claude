@@ -10,7 +10,7 @@ var escuridao := 0.0
 var _claros: Array[OmniLight3D] = []
 
 func sala(peca: String, o: Vector3, meio: float, cor := Color("ffd9a0"), forca := 1.0) -> void:
-	origem = o; limites = Vector2(o.x - meio, o.x + meio); tem_fundo = false; var mi := WorldKit.peca(peca); mi.position = o; add_child(mi); pecas[peca] = [mi]; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	origem = o; limites = Vector2(o.x - meio, o.x + meio); tem_fundo = false; var mi := WorldKit.peca(peca); mi.position = o; add_child(mi); pecas[peca] = [mi]; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON; ShadowKit.peca(mi)
 	sol = DirectionalLight3D.new(); sol.rotation_degrees = Vector3(-38, 28, 0); sol.light_color = Color("e9d8ff"); sol.light_energy = 0.92; sol.shadow_enabled = true; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 34.0; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.0; add_child(sol)
 	var h: Array = []
 	for l in WorldKit.luzes(peca):

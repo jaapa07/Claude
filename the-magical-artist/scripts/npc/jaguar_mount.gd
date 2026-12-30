@@ -95,11 +95,11 @@ func sobe(j: PlayerController, com: Villager = null) -> void:
 	modo = ""; _segura_quem()
 
 func poe_menino(v: Villager) -> void:
-	menino = v; v.na_garupa = true; v.segue(0.0); v.visible = true; var ms := InkMaterials.malhas(v.modelo); _malha_dele = ms[0].mesh; ms[0].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ms[0].mesh = senta(ms[0]); v.modelo.position = Vector3.ZERO; v.modelo.rotation = Vector3.ZERO; _poe_clipes(v.ap, v.skel, dados().menino, ["garupa", "garupa_ri"]); v._clip = ""
+	menino = v; v.na_garupa = true; v.segue(0.0); v.visible = true; var ms := InkMaterials.malhas(v.modelo); _malha_dele = ms[0].mesh; v.poe_sombra(false); ms[0].mesh = senta(ms[0]); v.modelo.position = Vector3.ZERO; v.modelo.rotation = Vector3.ZERO; _poe_clipes(v.ap, v.skel, dados().menino, ["garupa", "garupa_ri"]); v._clip = ""
 
 func desce_menino(p: Vector3, l := -1.0) -> void:
 	if menino == null: return
-	var v := menino; menino = null; var mi := InkMaterials.malhas(v.modelo)[0]; mi.mesh = _malha_dele; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON; v.na_garupa = false; v.rotation = Vector3.ZERO; v._clip = ""; v.toca("parado", 0.0); v.poe(p, l)
+	var v := menino; menino = null; var mi := InkMaterials.malhas(v.modelo)[0]; mi.mesh = _malha_dele; v.na_garupa = false; v.poe_sombra(true); v.rotation = Vector3.ZERO; v._clip = ""; v.toca("parado", 0.0); v.poe(p, l)
 
 func desce(p: Vector3) -> void:
 	var j := heroi; heroi = null; if j == null: return
