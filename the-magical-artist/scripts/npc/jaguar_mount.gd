@@ -7,7 +7,7 @@ extends Node3D
 const TAM := 1.36
 const GALOPE := 9.0                             # m/s em que a pata não escorrega
 const PASSO := 1.55
-const LOMBO := {"heroi": [Vector3(0, 0.235, 0.035), 0.80], "menino": [Vector3(-0.055, 0.245, -0.33), 0.60]}      # onde se senta (a partir do osso da coluna) e a altura disso em quem senta
+const LOMBO := {"heroi": [Vector3(0, 0.235, 0.035), 0.80], "menino": [Vector3(-0.105, 0.265, -0.385), 0.60]}      # onde se senta (a partir do osso da coluna) e a altura disso em quem senta
 static var _dados := {}
 var corpo: JaguarBody
 var heroi: PlayerController

@@ -57,7 +57,20 @@ func _ready() -> void:
 	for p: Dictionary in get_meta("pistas"): _planta(p, mundo, d, info, usa)
 	for t: String in usa: _arv[t] = _lote_de_cartoes(t, info[t], int(usa[t]), mundo)
 	for k: String in PECAS: _pec[k] = _lote_de_pecas(PECAS[k], CABEM[k])
+	_segura()
 	_faz_tabuas(); _faz_pontos(); _faz_borroes(); montaria = JaguarMount.new(); add_child(montaria); montaria.corpo.cores(InkEnemy.AMIGO)
+
+## Correndo não se lê nada do disco: o céu de cada trecho, os rostos de quem fala, os desenhos dos botões e os sons ficam na mão.
+var _na_mao: Array[Resource] = []
+func _segura() -> void:
+	for f: String in ["bg_floresta", "bg_vila", "bg_serra"]: _na_mao.append(load("res://assets/environments/fundos/%s.webp" % f))
+	for n: String in ["heroi", "heroi_", "menino", "menino_", "tinta", "tinta_", "sombra", "sombra_", "mapeiro", "mapeiro_"]:
+		var c := "res://assets/ui/retratos/%s.webp" % n
+		if ResourceLoader.exists(c): _na_mao.append(load(c))
+	for n: String in ["icones/pulo.png", "icones/espada.png", "icones/esquiva.png", "papel_nota.webp"]:
+		var c := "res://assets/ui/" + n
+		if ResourceLoader.exists(c): _na_mao.append(load(c))
+	for n: String in ["bote", "completo", "em_cheio", "estoura", "galope", "nota", "riso", "rosna", "ruge", "vento", "sombra", "pouso", "ronrona", "pulo"]: Sound._som("sfx/" + n)
 
 func _planta(p: Dictionary, mundo: WorldLevel, d: Dictionary, info: Dictionary, usa: Dictionary) -> void:
 	var n: Array = p.ladrilhos; trechos[p.id] = [float(p.de), float(p.ate)]; if absf(float(p.de) + n.size() * LADO - float(p.ate)) > 0.1: push_error("pista %s: %d ladrilhos para %.1f m" % [p.id, n.size(), float(p.ate) - float(p.de)])
