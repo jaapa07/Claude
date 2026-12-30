@@ -1,7 +1,7 @@
 class_name CalligrapherEnemy
 extends InkEnemy
-## Calígrafo Furioso, o inimigo da tinta da raiva: guerreiro sem rosto, com pincéis no lugar da cabeça e das mãos. Raro e forte.
-## Nasce de uma pincelada, anda arrastando as cerdas, risca o chão de lado a lado ou de cima para baixo, e onde o pincel bate fica uma poça que arde (rage_pool.gd).
+## Skarde, o Berserker Rubro (id "caligrafo"): o guerreiro da tinta da raiva, sem rosto, com pincéis no lugar da cabeça e das mãos. Só existe um.
+## Nasce de uma pincelada, anda arrastando as cerdas, urra e investe de longe, risca o chão de lado a lado ou de cima para baixo, e onde o pincel bate fica uma poça que arde (rage_pool.gd).
 ## Vencido, cai de joelhos, o azul sobe por ele e sobra uma poça que ajuda.
 ## Para usar no capítulo 7: acrescentar "caligrafo" em CombatManager.TIPOS. A ficha é data/enemies/caligrafo.tres.
 
@@ -10,6 +10,8 @@ const TONS := {
 	"brasa": {"borda": Color("ff4a14"), "veio": Color("ff7a24"), "plano": Color("5a1a0a"), "cor": Color("f04a12")}}
 const RAIVA := [Color("4a0a0a"), Color("e4301a")]
 const PASSO := 1.05                            # m/s do movimento "anda": o pé no chão recua nesta velocidade
+const CORRE := 3.6                            # m/s do movimento "corre"
+const URRO := 1.05                             # segundos de aviso antes da investida
 const DE_LADO := 64.0                          # graus: vira quase de perfil, mas deixa ver a espiral do peito
 const RISCA := 0.78                            # segundos da pincelada que o desenha
 const PONTA := Vector3(0, -0.23, 0)            # do último osso das cerdas até a ponta
@@ -26,13 +28,14 @@ var _riscos: Array[InkTrail] = []              # o que as cerdas deixam no chão
 var _fita: InkTrail                            # o ar que o golpe pinta
 var _rasto: Array[Vector3] = []
 var _marcou := {}
+var _de_onde := Vector3.ZERO                    # de onde partiu a investida
 
 func _corpo() -> void:
 	modelo = (load("res://assets/creatures/caligrafo.glb") as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * escala; firme = 0.25; _some = 0.0
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 3.0; var mt := ShaderMaterial.new(); mt.shader = preload("res://assets/creatures/raiva/corpo.gdshader"); mt.set_shader_parameter("tex", load("res://assets/creatures/caligrafo_cor.png")); var o := ShaderMaterial.new(); o.shader = preload("res://assets/creatures/raiva/contorno.gdshader"); mt.next_pass = o; m.material_override = mt; mats.append(mt)
 	ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.2
-	for n in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["parado", "anda"] else Animation.LOOP_NONE
+	for n in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["parado", "anda", "corre"] else Animation.LOOP_NONE
 	for k in 2: _riscos.append(_tinta_no_chao())
 	_fita = InkTrail.new(); _cor_da_fita(_fita); _fita.vida = 0.34; _fita.max_pontos = 60; _fita.entra = 0.35; add_child(_fita); param("alto", 3.12 * escala); param("solto", 0.018); alvejavel = false
 
@@ -55,6 +58,7 @@ func _entra(e: String) -> void:
 		"nasce": toca("nasce", 0.0); ap.pause(); param("risca", 0.0); param("volume", 0.0)
 		"espera": toca("parado", 0.3); _folego = randf_range(0.45, 0.95); alvejavel = true; param("energia", 1.0)
 		"anda": toca("anda", 0.25, ficha.velocidade / PASSO)
+		"investida": toca("urra", 0.14); Sound.toca("ruge", -3.0, 0.62); vel = Vector3.ZERO
 		"golpe": toca("golpe", 0.14); Sound.toca("puxa_ar", -7.0, 0.7)
 		"cima": toca("cima", 0.14); Sound.toca("puxa_ar", -5.0, 0.55)
 		"dano": toca("dano", 0.05); param("energia", 0.6)
@@ -62,22 +66,32 @@ func _entra(e: String) -> void:
 
 func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:
 	var d := p - global_position; if absf(d.x) > 0.05: lado = signf(d.x)
-	var a := deg_to_rad(DE_LADO) * lado if estado != "anda" else atan2(d.x, d.z); yaw = lerp_angle(yaw, a, 1.0 - exp(-dt * rap)); rotation.y = yaw
+	var a := deg_to_rad(DE_LADO) * lado if not (estado in ["anda", "investida"]) or estado == "investida" and t < URRO - 0.3 else atan2(d.x, d.z); yaw = lerp_angle(yaw, a, 1.0 - exp(-dt * rap)); rotation.y = yaw
 
 func _ia(dt: float) -> void:
 	var d := ate_jogador(); var l := Vector2(d.x, d.z).length(); global_position.y = chao()
-	if not (estado in ["golpe", "cima", "dano", "tonto"]) or estado == "golpe" and t < 0.35 or estado == "cima" and t < 0.6:
+	if not (estado in ["golpe", "cima", "dano", "tonto", "investida"]) or estado == "investida" and t < URRO + 0.15 or estado == "golpe" and t < 0.35 or estado == "cima" and t < 0.6:
 		if not espera_cena or estado != "anda": vira_para(alvo_pos(), dt, 5.0 if estado != "anda" else 4.0)
 	match estado:
 		"espera":
 			vel = vel.move_toward(Vector3.ZERO, dt * 9.0)
 			if espera_cena or Game.cena: return
-			if t > _folego: _seq += 1; muda("anda" if l > 2.5 else "cima" if _seq % 3 == 0 else "golpe")
+			if t > _folego: _seq += 1; muda("investida" if l > 4.2 and _seq % 2 == 1 else "anda" if l > 2.1 else "cima" if _seq % 3 == 0 else "golpe")
 		"anda":                                                                                # vai para onde está virado, na velocidade do passo: o pé não escorrega
 			vel = frente() * ficha.velocidade * escala; _arrasta()
 			if espera_cena: return
 			if l < 2.0: muda("cima" if randf() < 0.35 else "golpe")
 			elif t > 5.0: muda("espera")
+		"investida":                                                                           # escolhe a direção e vai reto: quem pula ou esquiva o deixa passar
+			param("energia", 1.0 + 2.4 * smoothstep(0.1, 0.5, t))
+			if t < URRO: vel = Vector3.ZERO
+			else:
+				if not _marcou.has("corre"): _marcou.corre = true; _de_onde = global_position; toca("corre", 0.12); Sound.toca("sopro", -4.0, 0.7)
+				vel = frente() * CORRE * escala; _arrasta(); if fmod(t, 0.32) < dt: Game.cam.treme(0.12); Sound.toca("passo_golem", -10.0, 1.3)
+				if not _bateu:
+					var r := Game.combate.golpe_em(centro() + frente() * 0.55 * escala, 0.70 * escala, ficha.dano * 1.2, global_position); if r != "longe": _bateu = true; Game.cam.treme(0.5)
+					if r == "aparou": muda("tonto"); return
+				if global_position.distance_to(_de_onde) > 6.5 or _bateu and t > URRO + 0.5 or arena.x > -1e8 and (global_position.x < arena.x + raio + 0.1 or global_position.x > arena.y - raio - 0.1): vel *= 0.3; muda("espera")
 		"golpe":
 			vel = vel.move_toward(Vector3.ZERO, dt * 12.0); param("energia", 1.0 + 2.0 * smoothstep(0.15, 0.55, t) * (1.0 - smoothstep(0.80, 1.05, t)))
 			if t > 0.56 and t < 0.92: _pinta("R"); _fere("R", 0.60, 0.88, ficha.dano)
@@ -121,7 +135,7 @@ func _deixa_poca() -> void:
 	poca(m, Vector2(clampf(a.distance_to(b) + 0.9, 2.2, 3.4), 1.45), -atan2(b.z - a.z, b.x - a.x)); Game.combate.fx.respingo(Vector3(m.x, chao() + 0.1, m.z), Vector3.UP, 4.2, 18, RAIVA, 0.10, 0.7)
 
 func _apanhou(dano_: float) -> void:
-	_peso += dano_; if _peso > 38.0 and estado in ["espera", "anda", "dano"] or _peso > 70.0 and not (estado in ["nasce", "tonto"]): _peso = 0.0; muda("dano")
+	_peso += dano_; if _peso > 38.0 and estado in ["espera", "anda", "dano"] or _peso > 70.0 and not (estado in ["nasce", "tonto", "investida"]): _peso = 0.0; muda("dano")
 
 func _desfaz() -> void: toca("morre", 0.08); alvejavel = false; param("flash", 0.0); param("energia", 0.5); Sound.toca("desfaz", -2.0, 0.7); Game.combate.fx.respingo(centro(), Vector3.UP, 5.0, 20, RAIVA, 0.11, 0.7)
 

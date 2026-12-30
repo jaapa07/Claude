@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-nome = "Calígrafo Furioso"
+nome = "Skarde, o Berserker Rubro"
 vida = 190.0
 dano = 15.0
 velocidade = 1.35

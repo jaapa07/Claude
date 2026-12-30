@@ -1,4 +1,4 @@
-"""O Calígrafo Furioso em 3D, do desenho 3 de desenhos.py: guerreiro sem rosto, cabeça e mãos de pincel, manto de cerdas, espiral no peito.
+"""Skarde, o Berserker Rubro, em 3D (id "caligrafo"), do desenho 3 de desenhos.py: guerreiro sem rosto, cabeça e mãos de pincel, manto de cerdas, espiral no peito.
 Um material, uma textura de 1024 (alfa = brilho), esqueleto e movimentos (caligrafo_anim.py). O tom (vermelhão ou brasa) é do sombreador, não da textura.
 uso: PYTHONPATH=.. python3 caligrafo.py <pasta de saída> [--sem-anim]"""
 import os, sys
