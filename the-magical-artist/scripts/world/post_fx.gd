@@ -34,6 +34,25 @@ func nivel(n: int) -> void:
 	tela.visible = n > 0
 	tela.material.set_shader_parameter("brilho", 0.55 if n > 1 else 0.0)
 
+# ---- se o aparelho não acompanha, tira primeiro o que menos se nota (só no jogo exportado; na página, a resolução também baixa sozinha)
+var grau := 0
+var _desde := 0
+var _quadros := 0
+var _ruins := 0
+
+func _process(_dt: float) -> void:
+	if grau >= 2 or not OS.has_feature("template"): return
+	var t := Time.get_ticks_msec()
+	if _desde == 0 or not DisplayServer.window_is_focused(): _desde = t + 5000; _quadros = 0; return      # espera a cena assentar
+	if t < _desde: return
+	_quadros += 1
+	if t - _desde < 2500: return
+	var fps := _quadros * 1000.0 / (t - _desde); _desde = t; _quadros = 0; _ruins = _ruins + 1 if fps < 44.0 else 0
+	if _ruins < 2: return
+	_ruins = 0; grau += 1; print("qualidade: grau %d (%.0f quadros por segundo)" % [grau, fps])
+	if grau == 1: get_viewport().msaa_3d = Viewport.MSAA_DISABLED; RenderingServer.directional_shadow_atlas_set_size(2048, true)
+	else: nivel(1)
+
 ## Distância do que está nítido; perto e longe amolecem na mesma proporção, como numa lente.
 func foco(d: float) -> void:
 	var m: ShaderMaterial = fundo.material_override

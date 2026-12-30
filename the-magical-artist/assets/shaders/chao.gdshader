@@ -22,7 +22,9 @@ void fragment() {
 	vec3 g = texture(camadas, vec3(p * 0.30, 14.0)).rgb;
 	float lg = lum(g);
 	vec3 seca = mix(vec3(0.21, 0.13, 0.30), mix(vec3(0.46, 0.33, 0.52), vec3(0.86, 0.66, 0.55), smoothstep(0.18, 0.42, lg)), smoothstep(0.02, 0.24, lg));
-	g = mix(g * mix(vec3(0.92, 1.0, 0.96), vec3(1.35, 1.12, 0.72), smoothstep(0.35, 0.75, m)), seca, v_tom);
+	vec3 alp = mix(g * vec3(0.86, 0.98, 1.12), vec3(0.56, 0.47, 0.72) * (0.55 + 1.5 * lg), smoothstep(0.42, 0.78, m + (n2 - 0.5) * 0.35) * 0.62);      // capim da serra: verde frio com urze
+	g = mix(g * mix(vec3(0.92, 1.0, 0.96), vec3(1.35, 1.12, 0.72), smoothstep(0.35, 0.75, m)), alp, smoothstep(0.15, 0.65, v_tom));
+	g = mix(g, seca, smoothstep(0.80, 0.95, v_tom));
 	vec3 t = texture(camadas, vec3(p * 0.27, 13.0)).rgb * mix(vec3(1.0), vec3(0.80, 0.78, 0.98), v_tom);
 	vec3 s = texture(camadas, vec3(p * 0.40, 0.0)).rgb * 1.06;
 	vec2 lado = abs(no.x) > abs(no.z) ? v_wp.zy : v_wp.xy;
