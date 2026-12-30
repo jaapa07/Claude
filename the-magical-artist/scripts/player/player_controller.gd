@@ -129,7 +129,9 @@ func _physics_process(dt: float) -> void:
 	if _fila_pulo > 0.0 and _coyote > 0.0 and estado == LIVRE:
 		velocity.y = PULO; _coyote = 0.0; _fila_pulo = 0.0; corpo.base("pular", 0.05); Sound.toca("pulo"); Game.combate.fx.respingo(global_position, Vector3.UP, 2.2, 7, InkFx.BRANCO, 0.08, 0.35)
 	if not chao: _caindo = minf(_caindo, velocity.y)
+	if _desvio != INF: velocity.z = clampf((_desvio - global_position.z) / dt, -3.2, 3.2)
 	move_and_slide()
+	_contorna(dt, quer)
 	if _sai != 0.0: move_and_collide(Vector3(_sai, 0, 0)); _sai = 0.0
 	var z := clampf(global_position.z, faixa.x, faixa.y); var x := clampf(global_position.x, limite.x, limite.y)
 	if z != global_position.z: velocity.z = 0.0
@@ -146,6 +148,26 @@ func _pousa() -> void:
 		Game.combate.fx.respingo(global_position, Vector3.UP, 2.6, 9, InkFx.BRANCO, 0.09, 0.4); Sound.toca("pouso")
 		if estado == LIVRE and Game.direcao().length() < 0.2 and ag.parada(): corpo.base("pousar", 0.05); _pouso = 0.34
 	_caindo = 0.0
+
+## Andou contra um baú, um barril, um pilar: em vez de parar na quina, passa pelo lado mais curto. Parede sem lado livre continua parede.
+## Olha se ele saiu do lugar, e não is_on_wall(): numa quina o motor às vezes só conta o chão.
+var _encosto := 0.0
+var _encosto_x := 0.0
+var _desvio := INF                              # a profundidade por onde ele passa, enquanto contorna
+func _contorna(dt: float, quer: Vector2) -> void:
+	var s := signf(quer.x); var andou := (global_position.x - _encosto_x) * s; _encosto_x = global_position.x
+	if estado != LIVRE or absf(quer.x) < 0.3 or ag.avanco != Vector3.ZERO or not is_on_floor() or andou > 0.4 * dt: _encosto = 0.0; _desvio = INF; return
+	_encosto += dt
+	if _desvio != INF and _encosto < 0.8: return
+	_desvio = INF; if _encosto < 0.10: return                                                # só depois de encostar mesmo
+	var t := global_transform.translated(Vector3(0, 0.04, 0)); var frente := Vector3(s * 0.35, 0, 0)
+	if not test_move(t, frente): global_position.y += 0.04; return                            # só o chão segurava
+	var meio := signf(quer.y) if absf(quer.y) > 0.3 else 1.0 if global_position.z <= 0.0 else -1.0
+	for k in range(1, 13):
+		for l: float in [meio, -meio]:
+			var d := Vector3(0, 0, l * k * 0.15); if global_position.z + d.z < faixa.x or global_position.z + d.z > faixa.y: continue
+			if test_move(t, d) or test_move(t.translated(d), frente): continue
+			global_position.y += 0.02; _encosto = 0.10; _desvio = global_position.z + d.z; return
 
 ## Rede de segurança: quer andar e não sai do lugar há mais de um segundo. Larga o que o prende e o leva um passo para o meio do caminho.
 var _preso_t := 0.0

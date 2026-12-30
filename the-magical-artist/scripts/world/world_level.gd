@@ -325,13 +325,25 @@ func _colisores() -> void:
 			var cs := CollisionShape3D.new()
 			cs.shape = s
 			c.add_child(cs)
+	var degraus: Array = dados.colisores.filter(func(k: Array) -> bool: return dados.colisores.any(func(q: Array) -> bool: return q != k and _degrau(k, q)))      # pontes em arco: viram rampa, senão ele engancha nas quinas
+	degraus.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for i in range(1, degraus.size()):
+		var a: Array = degraus[i - 1]; var b: Array = degraus[i]; if not _degrau(a, b): continue
+		var xa: float = a[0]; var ya: float = a[1] + a[4] / 2.0; var xb: float = b[0]; var yb: float = b[1] + b[4] / 2.0; var sobe := (yb - ya) / (xb - xa)
+		if i == 1 or not _degrau(degraus[i - 2], a): xa -= a[3] / 2.0; ya -= sobe * a[3] / 2.0
+		if i == degraus.size() - 1 or not _degrau(b, degraus[i + 1]): xb += b[3] / 2.0; yb += sobe * b[3] / 2.0
+		var pts := PackedVector3Array(); for z: float in [a[2] - a[5] / 2.0, a[2] + a[5] / 2.0]: pts.append_array([Vector3(xa, ya, z), Vector3(xb, yb, z), Vector3(xa, minf(ya, yb) - 0.4, z), Vector3(xb, minf(ya, yb) - 0.4, z)])
+		var rampa := ConvexPolygonShape3D.new(); rampa.points = pts; var cr := CollisionShape3D.new(); cr.shape = rampa; c.add_child(cr)
 	for k in dados.colisores:
+		if k in degraus: continue
 		var cs := CollisionShape3D.new()
 		var s := BoxShape3D.new()
 		s.size = Vector3(k[3], k[4], k[5])
 		cs.shape = s
 		cs.position = Vector3(k[0], k[1], k[2])
 		c.add_child(cs)
+
+static func _degrau(a: Array, b: Array) -> bool: return absf(a[0] - b[0]) <= maxf(a[3], b[3]) + 0.05 and absf(a[1] + a[4] / 2.0 - b[1] - b[4] / 2.0) < 0.3 and a[2] == b[2] and a[5] == b[5]
 
 func _agua() -> void:
 	for b in _buracos:
