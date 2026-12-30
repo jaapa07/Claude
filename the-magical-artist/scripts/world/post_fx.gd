@@ -32,7 +32,7 @@ func _init(cam: Camera3D) -> void:
 func nivel(n: int) -> void:
 	fundo.visible = n > 1
 	tela.visible = n > 0
-	tela.material.set_shader_parameter("brilho", 0.55 if n > 1 else 0.0)
+	(tela.material as ShaderMaterial).shader = load("res://assets/shaders/pos_final.gdshader" if n > 1 else "res://assets/shaders/pos_leve.gdshader")
 
 # ---- se o aparelho não acompanha, tira primeiro o que menos se nota (só no jogo exportado; na página, a resolução também baixa sozinha)
 var grau := 0

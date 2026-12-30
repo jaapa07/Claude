@@ -6,7 +6,6 @@ from malha import Malha, grava_glb, faces_grade
 from chao_pintado import v_de
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(AQUI, '..', '..'); PECAS = os.path.join(RAIZ, 'assets/environments/pecas')
 suave = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
-COPAS = json.load(open(os.path.join(RAIZ, 'data/copas.json')))
 REC = json.load(open(os.path.join(RAIZ, 'data/recortes.json'))); PROP = {k: v['prop'] for k, v in REC.items()}
 VARIAS = {t: [k for k in PROP if k.rsplit('_', 1)[0] == t] for t in ('rosa', 'ouro', 'pinho', 'bambu', 'bordo', 'flor', 'mato', 'galho')}; VARIAS['mato'] = VARIAS['mato'] or VARIAS['flor']
 # pegada de cada peça no chão (largura, fundo) para a sombra de contato e para o capim não nascer dentro
@@ -35,7 +34,6 @@ class Fase:
         return y
     def poe(s, nome, x, z, yaw=0., esc=1., y=None, marca=None):
         y = float(s.alt(x, z)) if y is None else y; s.pecas.append([nome, round(x, 2), round(y, 3), round(z, 2), round(yaw, 1), round(esc, 3)])
-        if nome in COPAS: s.copa(nome, x, y, z, yaw, esc)
         if marca: s.marcos[marca] = [x, y, z, yaw]
     # ---- pinturas em cartão (árvores, moitas, horizontes): [nome, x, y, z, altura, espelho, tom, vento, modo]  modo 1 = horizonte, 2 = só sombra
     def cartao(s, nome, x, z, alt, esp=0, tom=.5, vento=.6, modo=0, y=None, afunda=None):
@@ -54,20 +52,6 @@ class Fase:
 
     # ---- folhagem: [x, y, z, largura, altura, giro, yaw, ficha, rampa, sorteio, nx, ny, nz, oclusão, vento]
     def folha(s, x, y, z, w, h, ficha, rampa, giro=0., yaw=0., n=(0, 1, 0), ao=1., vento=1.): s.folhas.append([x, y, z, w, h, giro, yaw, ficha, RAMPA[rampa], s.g.random(), *n, ao, vento])
-    def copa(s, nome, x, y, z, yaw, esc):
-        g = s.g; a = np.radians(yaw); R = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]]); T = [(R @ np.array(t[:3]) * esc + [x, y, z], t[3] * esc, t[4] if len(t) > 4 else 1.) for t in COPAS[nome]]; cen = np.mean([t[0] for t in T], 0)
-        cor = s.cor_ipe(x) if nome.startswith('ipe') else ('pinho' if nome.startswith('pin') else 'bambu'); rosa = cor == 'rosa'
-        for c, r, ach in T:
-            if nome == 'bambu':
-                for _ in range(3): d = g.normal(size=3) * [.5, .25, .3]; s.folha(*(c + d), .95 * g.uniform(.8, 1.2) * esc, .8 * esc, 5, cor, g.uniform(-2.6, -.6) if g.random() < .5 else g.uniform(.6, 2.6), 0, (d[0], .7, .5), g.uniform(.7, 1), 1.)
-                continue
-            ip = nome.startswith('ipe'); q = 7 if ip else 5                                          # tufos grandes, já pintados com luz e sombra: os de trás escuros, os da frente claros
-            for k in range(q):
-                th = np.arccos(1 - 1.8 * (k + .5) / q); ph = 2.39996 * k + g.uniform(-.4, .4); n = np.array([np.sin(th) * np.cos(ph), np.cos(th), np.sin(th) * np.sin(ph)]); p = c + n * r * np.array([.72, ach * .62, .66]) * g.uniform(.55, 1.); N = (p - cen) * [1, 1.25, 1]; N = N / (np.linalg.norm(N) + 1e-6) * .72 + n * .28; w = r * g.uniform(1.75, 2.25) * (1. if ip else 1.05)
-                s.folha(*p, w * (1 if g.random() < .5 else -1), w * (.98 if ip else .62), g.integers(0, 2) if ip and rosa else (2 if ip else 3), cor, g.uniform(-.55, .55) if ip else g.uniform(-.12, .12), g.uniform(-.30, .30), N, float(np.clip(.60 + .25 * n[1] + .22 * n[2], .35, 1.)), .5 if ip else .25)
-        if nome.startswith('ipe'):
-            for _ in range(int(9 * esc)): px, pz = x + g.normal(0, 2.2), z + g.normal(0, 1.8); s.folha(px, float(s.alt(px, pz)) + .03, pz, 1.7, 1.7, 10, cor, g.uniform(0, 6.28), -99, (0, 1, 0), .9, 0.)
-    def cor_ipe(s, x): return 'rosa'
 
     def livre(s, x, z, folga=.1):
         for n, px, _, pz, yaw, e in s.pecas:
@@ -92,7 +76,6 @@ class Fase:
         for n, px, py, pz, yaw, e in s.pecas:
             w, d = PE.get(n, (0, 0)); m = (np.abs(xx - px) < 9 * max(e, 1)) & (np.abs(zz - pz) < 9 * max(e, 1))
             if w: a = np.radians(yaw); dx, dz = xx - px, zz - pz; u = np.abs(np.cos(a) * dx - np.sin(a) * dz) - w * e / 2; v = np.abs(np.sin(a) * dx + np.cos(a) * dz) - d * e / 2; dist = np.hypot(np.maximum(u, 0), np.maximum(v, 0)); ao = np.where(m, ao * (1 - .55 * np.exp(-dist / .55)), ao)
-            if n in COPAS and s.troncos == []: r = 3.4 * e if n.startswith('ipe') else 1.9 * e; q = np.hypot(xx - px - .6, (zz - pz + .8) * 1.2); ao = np.where(m, ao * (1 - .34 * (1 - suave(r * .45, r, q)) * (.55 + .45 * np.sign(ruido2(xx, zz, .9, 5)))), ao)
         for tx, tz, h in s.troncos: q = np.hypot(xx - tx, (zz - tz) * 1.5); ao = ao * (1 - .50 * np.exp(-(q / (.085 * h))**2) - .20 * np.exp(-(q / (.30 * h))**2))
         terra, pedra, tom = s.mascaras(xx, zz); pv = v_de(zz, yy - s.cam(xx)); os.makedirs(PECAS, exist_ok=True); k = 0
         for a in np.arange(s.x0, s.x1, bloco):

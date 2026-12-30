@@ -383,42 +383,7 @@ def parede_ruina():
             if k < alt[i] and not (k == 2 and i == 3): p.bloco('ruina', (x + .4 + g.uniform(-.02, .02), .30 + .56 * k, g.uniform(-.05, .05)), (.78, .54, .62), rot(0, g.uniform(-3, 3), g.uniform(-1, 1)), ch=.14)
             x += .80
     pedra_solta(p, 'ruina', (2.7, .22, .8), (.4, .3, .36), 41, 9); pedra_solta(p, 'ruina', (1.6, .18, .95), (.32, .25, .3), 43, 9); return p
-def altar():
-    p = Peca(); [p.tub('ruina', [(0, a, 0), (0, b, 0)], r, 8, frente=(1, 0, 0)) for a, b, r in ((0, .32, 2.2), (.30, .62, 1.65), (.60, .92, 1.1))]; p.tub('laca', [(0, .9, 0), (0, 1.25, 0), (0, 1.55, 0)], [.42, .30, .52], 12, frente=(1, 0, 0)); p.tub('ouro', [(0, 1.53, 0), (0, 1.63, 0)], .56, 12, frente=(1, 0, 0)); a = np.linspace(0, 2 * np.pi, 9)[:-1]; [p.bloco('tinta', (1.93 * np.cos(k), .325, 1.93 * np.sin(k)), (.30, .02, .12), rot(0, -np.degrees(k), 0), traco=0) for k in a]; return p
 def laje(): p = Peca(); g = R_(4); [p.bloco('pedra', (x + g.uniform(-.03, .03), -.10 + g.uniform(-.03, .03), z), (1.42, .30, 1.30), rot(g.uniform(-1.5, 1.5), g.uniform(-3, 3), g.uniform(-1.5, 1.5)), ch=.12) for x in (-1.5, 0, 1.5) for z in (-1.4, 0, 1.4)]; return p
-
-
-# ================================================================ ipê: tronco com galhos; as copas (flores) são colocadas pelo jogo nas pontas
-COPAS = {}
-def ipe(nome, sem, alt, incl):
-    p = Peca(); g = R_(sem); pontas = []
-    def galho(a, d, comp, r, n):
-        m = 7; t = np.linspace(0, 1, m); lado = uni(np.cross(d, [g.normal(), .3, g.normal()])); c = a + d * comp * t[:, None] + lado * comp * .16 * np.sin(t * np.pi)[:, None] + np.array([0, 1, 0]) * comp * .10 * (t**2)[:, None]; p.tub('casca', c, r * (1 - .42 * t), 9 if n > 1 else 6, n < 1); fim = c[-1]; dd = uni(c[-1] - c[-2])
-        if n == 0: pontas.append([*fim, comp * g.uniform(.80, 1.05)]); return
-        k = 3 if n > 1 else 2
-        for i in range(k): an = 2 * np.pi * (i + g.uniform(-.2, .2)) / k + sem; e = uni(np.cross(dd, [.2, .1, 1.])); f = np.cross(dd, e); ab = g.uniform(.55, .85); galho(fim - dd * r * .3, uni(dd * np.cos(ab) + (e * np.cos(an) + f * np.sin(an) * .75) * np.sin(ab) + [0, .16, 0]), comp * g.uniform(.62, .76), r * .60, n - 1)
-        if n == 2: pontas.append([*(c[-2] + [0, .5, 0]), comp * .55])
-    t = np.linspace(0, 1, 6); galho(np.array([0, -.1, 0]), uni(np.array([incl, 1, .05])), alt * .42, .30 * alt / 6, 2)
-    for i in range(6): a = 2 * np.pi * i / 6 + sem; p.tub('casca', curva(np.array([(np.cos(a) * .12, .55, np.sin(a) * .12), (np.cos(a) * .34, .16, np.sin(a) * .34), (np.cos(a) * .85, -.06, np.sin(a) * .85)], float), 6), [.16, .15, .12, .09, .06, .02], 7, False)
-    COPAS[nome] = np.round(pontas, 3).tolist(); return p
-ipe_a = lambda: ipe('ipe_a', 3, 6.6, .10)
-ipe_b = lambda: ipe('ipe_b', 7, 5.4, -.16)
-ipe_c = lambda: ipe('ipe_c', 12, 7.6, .05)
-def pinheiro(nome, sem, alt, tomba):
-    """Pinheiro japonês: tronco torcido e copas achatadas como nuvens."""
-    p = Peca(); g = R_(sem); t = np.linspace(0, 1, 9); c = np.stack([tomba * alt * t**1.3 + .32 * np.sin(t * 6 + sem), alt * t - .1, .22 * np.sin(t * 5 + 1 + sem)], -1); c = curva(c, 26); r = .27 * alt / 5 * (1 - .72 * np.linspace(0, 1, 26)); p.tub('casca', c, r, 9); pads = [[*(c[-1] + [0, .15, 0]), alt * .25, .42]]
-    for k, u in enumerate(np.linspace(.36, .90, 5)):
-        i = int(u * 25); a = (0 if k % 2 else np.pi) + g.uniform(-.55, .55); L = alt * (.44 - .22 * u) * g.uniform(.85, 1.15); d = np.array([np.cos(a), .0, np.sin(a) * .7]); q = c[i] + np.array([[0, 0, 0], *(d * L * .5 + [0, -.05 * L, 0],), *(d * L + [0, .12 * L, 0],)]).reshape(-1, 3) if False else np.stack([c[i], c[i] + d * L * .5 - [0, .06 * L, 0], c[i] + d * L + [0, .10 * L, 0]]); q = curva(q, 7); p.tub('casca', q, np.linspace(r[i] * .6, .03, 7), 6); pads.append([*(q[-1] + [0, .10, 0]), L * .62, .38]); pads.append([*(q[4] + [0, .22, 0]), L * .40, .40])
-    for i in range(5): a = 2 * np.pi * i / 5 + sem; p.tub('casca', curva(np.array([(np.cos(a) * .10, .4, np.sin(a) * .10), (np.cos(a) * .30, .10, np.sin(a) * .30), (np.cos(a) * .66, -.06, np.sin(a) * .66)], float), 5), [.13, .12, .09, .05, .02], 6, False)
-    COPAS[nome] = np.round(pads, 3).tolist(); return p
-pinheiro_a = lambda: pinheiro('pinheiro_a', 2, 5.6, .16)
-pinheiro_b = lambda: pinheiro('pinheiro_b', 5, 4.4, -.28)
-def bambu():
-    p = Peca(); g = R_(17); fol = []
-    for k in range(9):
-        x, z = g.uniform(-1.1, 1.1), g.uniform(-.6, .6); h = g.uniform(4.8, 7.2); t = np.linspace(0, 1, 12); inc = g.uniform(-.10, .10); c = np.stack([x + inc * h * t**2, h * t, z + .05 * h * t**2 * g.uniform(-1, 1)], -1); p.tub('tatame', c, .075 * (1 - .55 * t), 7); [p.tub('ouro', [c[i] - [0, .018, 0], c[i] + [0, .018, 0]], .088 * (1 - .55 * t[i]), 7, traco=.3, frente=(1, 0, 0)) for i in range(1, 11)]
-        for i in (5, 7, 8, 9, 10, 11): fol.append([*np.round(c[i] + [g.uniform(-.3, .3), .05, g.uniform(-.2, .2)], 3), .55, 1.])
-    COPAS['bambu'] = [[float(v) for v in f] for f in fol]; return p
 
 
 # ================================================================ interiores: uma peça só, aberta para a câmera (+Z)
@@ -466,10 +431,8 @@ def interior_salao():
     [p.bloco('ruina', (9.6, .16 + .28 * k, -3.6), (3.6 - .8 * k, .30, 2.6 - .6 * k), ch=.12) for k in range(3)]; p.tub('laca', [(9.6, .85, -3.6), (9.6, 1.15, -3.6), (9.6, 1.45, -3.6)], [.36, .26, .46], 12, frente=(1, 0, 0)); p.tub('ouro', [(9.6, 1.43, -3.6), (9.6, 1.52, -3.6)], .50, 12, frente=(1, 0, 0)); [p.quadro(k, (x, 1.75, z + .60), 1.0, 1.4, liv=.2) for x, k in ((-7.8, 6), (7.8, 7))]; return p
 
 SOLTAS = ('pedra_tinta',)
-TODAS = ['castelo', 'torre_canto', 'muralha', 'pagode', 'casa_a', 'casa_b', 'casa_c', 'casa_d', 'torre', 'poste', 'varal', 'cerca', 'banca', 'pote', 'caixote', 'rolos', 'barril', 'vaso', 'lenha', 'lanterna_pedra', 'cerca_bambu', 'bandeira', 'poco', 'portico', 'pedra_tinta', 'ponte', 'rocha_a', 'rocha_b', 'rocha_c', 'coluna_a', 'coluna_b', 'arco', 'parede_ruina', 'altar', 'laje', 'ipe_a', 'ipe_b', 'ipe_c', 'pinheiro_a', 'pinheiro_b', 'bambu', 'interior_casa', 'interior_salao']
+TODAS = ['castelo', 'torre_canto', 'muralha', 'pagode', 'casa_a', 'casa_b', 'casa_c', 'casa_d', 'torre', 'poste', 'varal', 'cerca', 'banca', 'pote', 'caixote', 'rolos', 'barril', 'vaso', 'lenha', 'lanterna_pedra', 'cerca_bambu', 'bandeira', 'poco', 'portico', 'pedra_tinta', 'ponte', 'rocha_a', 'rocha_b', 'rocha_c', 'coluna_a', 'coluna_b', 'arco', 'parede_ruina', 'laje', 'interior_casa', 'interior_salao']
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or TODAS: t0 = time.time(); globals()[n]().grava(n, n not in SOLTAS)
     arq = os.path.join(RAIZ, 'data', 'luzes.json'); d = json.load(open(arq)) if os.path.exists(arq) else {}; d.update({k: v for k, v in LUZES.items() if v}); json.dump(d, open(arq, 'w'))
-    if COPAS:
-        arq = os.path.join(RAIZ, 'data', 'copas.json'); d = json.load(open(arq)) if os.path.exists(arq) else {}; d.update(COPAS); json.dump(d, open(arq, 'w'))
