@@ -52,6 +52,7 @@ class SummonSlot extends Control:
 	func _process(_dt: float) -> void: queue_redraw()
 	func _draw() -> void:
 		var c := size / 2.0; var ha := quem != null and is_instance_valid(quem); _a = lerpf(_a, 1.0 if ha else 0.0, 0.2)
+		if not ha and _a < 0.01: draw_texture_rect(UiKit.tx("vaga.png"), Rect2(Vector2.ZERO, size), false); return      # vazia: as três saem juntas
 		draw_circle(c, 25, Color(UiKit.TINTA, 0.42 + 0.4 * _a)); draw_arc(c, 24, 0, TAU, 40, Color(UiKit.PAPEL, 0.30 if not ha else 0.15), 2.0, true)
 		if not ha: return
 		var f := UiKit.folha(quem.pagina); draw_circle(c, 21, Color("efe2c4")); draw_texture_rect_region(f.atlas, Rect2(c - Vector2(20, 17), Vector2(40, 34)), Rect2(f.region.position + Vector2(20, 44), Vector2(216, 184))); draw_arc(c, 24, -PI / 2, -PI / 2 + TAU * clampf(quem.resta / maxf(quem.ficha.duracao, 0.1), 0, 1), 40, Color("5cc4ff"), 5.0, true)

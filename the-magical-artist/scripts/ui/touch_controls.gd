@@ -123,6 +123,7 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	var enso := UiKit.tx("enso_fino.png"); var bola := UiKit.tx("botao.png"); var al := 0.34 + 0.46 * _anda; var r := RAIO * 1.28
 	draw_circle(_base, RAIO, Color(UiKit.TINTA, 0.16 + 0.10 * _anda)); draw_texture_rect(enso, Rect2(_base - Vector2.ONE * r, Vector2.ONE * r * 2), false, Color(0.96, 0.93, 0.85, al)); draw_texture_rect(bola, Rect2(_ponta - Vector2.ONE * 46, Vector2.ONE * 92), false, Color(0.96, 0.93, 0.85, al + 0.10)); draw_texture_rect(bola, Rect2(_ponta - Vector2.ONE * 38, Vector2.ONE * 76), false, Color(UiKit.NOITE, al + 0.10))
+	var cima: Array = []                                                                      # os desenhos por último: as bolas, todas da mesma figura, saem juntas
 	for a: String in _bot:
 		var b: Dictionary = _bot[a]; var c: Vector2 = b.c; var rr: float = float(b.r) * (1.0 - 0.08 * float(b.p)); var cor := UiKit.NOITE; var alfa := 0.62
 		if not _tem(a): continue
@@ -139,5 +140,6 @@ func _draw() -> void:
 		if enche > 0.0: draw_arc(c, rr + 15, 0, TAU, 48, Color(UiKit.TINTA, 0.55), 15.0, true); draw_arc(c, rr + 15, -PI / 2, -PI / 2 + TAU * enche, 48, Color("8fe6ff"), 10.0, true)
 		if a == destaque: draw_arc(c, rr + 10 + 7 * sin(_t * 6.0), 0, TAU, 48, Color("ffe08a"), 7.0, true)
 		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68)
-		if a == "usar" and Game.hud.oferta_de != "": var t: Texture2D = load("res://assets/parchment/%s.png" % Game.hud.oferta_de); var k := rr * 1.52 / maxf(t.get_width(), t.get_height()); draw_texture_rect(t, Rect2(c - t.get_size() * k / 2.0, t.get_size() * k), false); continue
-		draw_texture_rect(UiKit.icone(Hud.icone_de(a) if a == "atacar" else b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))
+		if a == "usar" and Game.hud.oferta_de != "": var t: Texture2D = load("res://assets/parchment/%s.png" % Game.hud.oferta_de); var k := rr * 1.52 / maxf(t.get_width(), t.get_height()); cima.append([t, Rect2(c - t.get_size() * k / 2.0, t.get_size() * k), Color.WHITE]); continue
+		cima.append([UiKit.icone(Hud.icone_de(a) if a == "atacar" else b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), Color(UiKit.PAPEL, 0.95)])
+	for q: Array in cima: draw_texture_rect(q[0], q[1], false, q[2])
