@@ -430,7 +430,7 @@ func _confere_ofertas() -> void:
 		if g == null and l == null and not em_luta: for q: Node3D in fechaduras().values(): if not q.feita and q.perto(j.global_position): f = q; break
 	var abre: bool = f != null and f.pode(); var sai := explorando and not _em_cena and g == null and f == null and absf(j.global_position.x - float(roteiro.depois.porta)) < 2.4; if f: _viu(f, abre)
 	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "Montar" if passeio.pode() and not Game.auto else "", f.abre if abre and f.abre != "pincel" else "")
-	if not Input.is_action_just_pressed("usar"): return
+	if _pintando or not Input.is_action_just_pressed("usar"): return
 	if not r.is_empty(): pegadas.escolhe(r)
 	elif l: noite.pinta(l)
 	elif g: _pinta_lacuna(g)

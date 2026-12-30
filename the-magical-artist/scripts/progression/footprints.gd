@@ -85,7 +85,8 @@ static func _rumo(a: Array, b: Array) -> Vector3: return Vector3(float(b[0]) - f
 
 ## Completa a pegada `k`: brilha, deita outra vez e, se houver outra, o fio corre até ela.
 func _completa(k: Marca, prox: Variant) -> void:
-	var j := Game.jogador; var s := signf(k.global_position.x - j.global_position.x); if absf(k.global_position.x - j.global_position.x) < 0.3: s = j.lado
+	var j := Game.jogador; m._pintando = true; j.entra_em_cena()                          # já nesta hora: um baú aberto enquanto a pegada se levanta corria junto com a história e prendia a fala
+	var s := signf(k.global_position.x - j.global_position.x); if absf(k.global_position.x - j.global_position.x) < 0.3: s = j.lado
 	k.ao_lado = Vector3(j.global_position.x + s * 1.15 - k.global_position.x, 0, j.global_position.z + 0.15 - k.global_position.z); Game.invocacoes.limpa(); k.ergue(1.0, 0.22); await get_tree().create_timer(0.24, false).timeout; var cor: Array = CORES[k.que]; await risca(k.folha, traco(k.que), cor, func(u: float) -> void: k.param("feito", u * 1.1))
 	k.feita = true; pintadas += 1; k.param("feito", 1.3); Sound.toca("nota", -1.0, PaintGap.ESCALA[ordem % 7]); if ordem % 7 == 6: Sound.toca("nota_alta", -6.0)
 	ordem += 1; var fx := Game.combate.fx; fx.clarao(k.folha.global_position + Vector3(0, 0, 0.15), 1.7, 0.3, 1.0, 1.3); fx.respingo(k.folha.global_position, Vector3.UP, 3.2, 14, cor, 0.07, 0.6); fx.onda(k.global_position, 2.4, cor[0], 0.6); k.ergue(0.0, 0.3); k.anima("brilho", 1.6, 1.0, 0.8); clareia(k.global_position)
