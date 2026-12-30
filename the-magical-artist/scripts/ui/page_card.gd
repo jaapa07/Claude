@@ -3,7 +3,7 @@ extends Control
 ## Uma página do livro em miniatura: desenho, custo em tinta, descanso e tempo em cena.
 
 const TAM := Vector2(84, 115.5)
-const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]        # as colunas de assets/ui/niveis.webp
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna"]        # as colunas de assets/ui/niveis.webp
 var pagina := "": set = _troca
 var numero := 0                                # tecla de atalho
 var marcada := false

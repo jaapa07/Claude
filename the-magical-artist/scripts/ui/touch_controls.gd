@@ -20,7 +20,7 @@ func _init() -> void: UiKit.cheio(self)
 
 func arruma() -> void:
 	var b := Vector2(size.x - margem.z, size.y - margem.w); var d := Vector2(size.x - margem.z, margem.y)
-	_bot = {"atacar": {"c": b + Vector2(-100, -106), "r": 80.0, "icone": "espada"}, "pular": {"c": b + Vector2(-266, -78), "r": 61.0, "icone": "pulo"}, "esquivar": {"c": b + Vector2(-236, -218), "r": 57.0, "icone": "esquiva"}, "defender": {"c": b + Vector2(-86, -270), "r": 60.0, "icone": "escudo"}, "especial": {"c": b + Vector2(-398, -112), "r": 58.0, "icone": "sol"}, "usar": {"c": b + Vector2(-408, -262), "r": 64.0, "icone": "pincel"}, "pausa": {"c": d + Vector2(-40, 40), "r": 38.0, "icone": "pausa"}, "livro": {"c": d + Vector2(-40, 130), "r": 42.0, "icone": "livro"}}
+	_bot = {"atacar": {"c": b + Vector2(-100, -106), "r": 80.0, "icone": "espada"}, "pular": {"c": b + Vector2(-266, -78), "r": 61.0, "icone": "pulo"}, "esquivar": {"c": b + Vector2(-236, -218), "r": 57.0, "icone": "esquiva"}, "defender": {"c": b + Vector2(-86, -270), "r": 60.0, "icone": "escudo"}, "especial": {"c": b + Vector2(-398, -112), "r": 58.0, "icone": "sol"}, "usar": {"c": b + Vector2(-408, -262), "r": 64.0, "icone": "pincel"}, "pausa": {"c": d + Vector2(-40, 40), "r": 38.0, "icone": "pausa"}, "livro": {"c": d + Vector2(-40, 130), "r": 42.0, "icone": "livro"}, "tinteiro": {"c": d + Vector2(-44, 238), "r": 46.0, "icone": "gota"}}
 	for a: String in _bot: _bot[a]["p"] = 0.0
 	_base = Vector2(margem.x + 150, size.y - margem.w - 150); _ponta = _base
 
@@ -94,6 +94,7 @@ func _tem(a: String) -> bool:
 		"especial": return _especial()
 		"usar": return Game.hud.oferta != ""
 		"defender": return Game.dados.arma != ""
+		"tinteiro": return "azul" in Game.dados.tinteiros
 	return true
 
 func _especial() -> bool: return Game.dados.especial and Game.jogador != null and Game.jogador.brilho >= 100.0
@@ -122,6 +123,9 @@ func _draw() -> void:
 	for a: String in _bot:
 		var b: Dictionary = _bot[a]; var c: Vector2 = b.c; var rr: float = float(b.r) * (1.0 - 0.08 * float(b.p)); var cor := UiKit.NOITE; var alfa := 0.62
 		if not _tem(a): continue
+		if a == "tinteiro":
+			if a == destaque: draw_arc(c, rr + 10 + 7 * sin(_t * 6.0), 0, TAU, 48, Color("ffe08a"), 7.0, true)
+			Inkwell.gota(self, c, rr, _t); continue
 		if a == "especial":
 			cor = Color("c98a1c"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
 		elif a == "usar":

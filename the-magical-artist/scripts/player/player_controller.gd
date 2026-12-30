@@ -48,6 +48,7 @@ var _pisca := 0.0
 var olha_para: Variant = null                  # ângulo fixo durante cenas
 var _perfeita := false                         # esta esquiva já foi comemorada
 var vulto: InkGhost                            # a silhueta que fica para trás
+var _pinga := 0.0
 var _sai := 0.0                                # quanto um corpo grande o empurra neste passo
 
 func _ready() -> void:
@@ -171,6 +172,7 @@ func recebe(dano: float, de: Vector3) -> String:
 	if inv > 0.0:
 		if estado == ESQUIVA and not _perfeita and _t < float(Game.ajuste.esquiva.janela): _por_um_fio(de)
 		return "nada"
+	if Game.missoes: dano *= float(Game.missoes.roteiro.get("forca", {}).get("dano", 1.0))
 	if Game.invocacoes and Game.invocacoes.protege(dano, de): return "defendeu"
 	if especial and is_instance_valid(especial) and (especial.guarda > 0.0 or especial.t < 3.0): Game.combate.fx.clarao(centro() + Vector3(signf(de.x - global_position.x) * 0.9, 0.3, 0.3), 1.6); Sound.toca("bloqueio"); return "defendeu"
 	if arma.guardando():
@@ -206,6 +208,7 @@ func cura(v: float) -> void: vida = minf(vida + v, Game.dados.vida_max); Game.mu
 
 func soma_brilho(v: float) -> void:
 	if not Game.dados.get("especial", false): return
+	if Game.missoes: v *= float(Game.missoes.roteiro.get("forca", {}).get("brilho", 1.0))
 	var antes := brilho; brilho = clampf(brilho + v, 0.0, 100.0)
 	if antes < 100.0 and brilho >= 100.0: Sound.toca("cheio"); Game.aviso.emit("especial")
 
@@ -225,8 +228,10 @@ func _process(dt: float) -> void:
 		if ag == arma and Input.is_action_just_pressed("atacar"): _visa_coisa()
 		ag.comanda(Input.is_action_just_pressed("atacar"), Input.is_action_pressed("atacar"), Input.is_action_pressed("defender"))
 		if Input.is_action_just_pressed("especial"): usa_especial()
+		if Input.is_action_just_pressed("tinteiro"): molha()
 		for i in 4:
 			if Input.is_action_just_pressed("pagina_%d" % (i + 1)): Game.invocacoes.pede(i)
+	if Game.molhado > 0.0: _pinga -= dt; if _pinga <= 0.0: _pinga = 0.16; Game.combate.fx.respingo(corpo.mao("R"), Vector3.DOWN, 0.6, 2, InkFx.AZUL, 0.07, 0.5)
 	_pisca = maxf(_pisca - dt, 0.0); corpo.visible = _pisca <= 0.0 or fmod(_pisca, 0.14) > 0.05 or Game.cena
 
 ## Uma cena da história interrompe o especial, se ele ainda estiver aberto.
@@ -248,6 +253,13 @@ func usa_especial() -> void:
 	var tw := create_tween(); _tw_esp = tw; tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 0.0, 1.0, 0.4); tw.tween_interval(1.9); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 1.0, 0.0, 0.6)
 	await get_tree().create_timer(2.75, false).timeout
 	if estado == CENA and especial and not (Game.missoes and Game.missoes.em_cena()): sai_da_cena(); inv = 0.6
+
+## Molha o pincel no Azul: por alguns segundos ele refaz o que quebrou.
+func molha() -> void:
+	if "azul" not in Game.dados.tinteiros or not livre() or estado != LIVRE or Game.molhado > 0.0: return
+	var c := corpo; ag.solta(); c.alvo_livro = 1.0; c.livro.alvo_luz = 1.4; c.gesto("comandar", 0.08); Game.molhado = float(Game.ajuste.noite.molhado); Sound.toca("molha", -2.0); Game.mudou.emit(); Game.ensina("tinteiro"); var fx := Game.combate.fx; var p := c.mao("L") + Vector3(0, 0.15, 0.1)
+	fx.clarao(p, 2.2, 0.4, 1.1, 1.3); fx.respingo(p, Vector3.UP, 4.2, 24, InkFx.AZUL, 0.10, 0.8); fx.onda(global_position, 1.8, Color("4a90ff"), 0.6, 0.14); fx.flui(p, func() -> Vector3: return c.mao("R"), 6, 0.5, "tinta", 0.10, 0.5); await get_tree().create_timer(0.5, false).timeout
+	if not Game.cena and not Game.menu: c.alvo_livro = 0.0; c.livro.alvo_luz = 0.0; c.solta_gesto()
 
 func _anima(dt: float, quer: Vector2) -> void:
 	var v := Vector2(velocity.x, velocity.z).length(); var mx := corpo.mix; mx.vel_chao = v if is_on_floor() else mx.vel_chao

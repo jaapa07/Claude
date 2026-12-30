@@ -5,7 +5,7 @@ extends Control
 
 signal largou_a_pena                           # usou ou guardou
 
-const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna"]
 const FOLHA := Vector2(520, 560)
 const ABAS := [[0, "Páginas"], [3, "Traços"], [4, "Lacres"], [1, "Rostos"], [2, "Diário"]]
 const LARG_ABA := 91.0
@@ -122,11 +122,11 @@ func _vizinha(passo: int, volta := false) -> int:
 
 func _paginas(esc: Color) -> void:
 	for k in ORDEM.size():
-		var r := Rect2(66 + (k % 3) * 140, 108 + (k / 3) * 206, 118, 162); var p: String = ORDEM[k]
+		var r := Rect2(56 + (k % 4) * 105, 116 + (k / 4) * 186, 97, 133); var p: String = ORDEM[k]
 		if Game.tem(p):
 			var c := PageCard.new(r.size); c.pagina = p; c.position = r.position; c.marcada = k == _i; _esq.add_child(c); _cartas.append(c); if _pena and not Game.pode_subir(p): c.modulate = Color(0.62, 0.60, 0.66)
 		else:
-			_esq.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color(0.86, 0.82, 0.74, 0.9))); _vulto(_esq, p, Rect2(r.position + Vector2(10, 16), Vector2(98, 92)), 0.16); var falta := _imagens(p); _txt(_esq, falta if falta != "" else "?", r.position + Vector2(0, 114), 25, UiKit.CINZA, "interface", 118, true)
+			_esq.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), r, Color(0.86, 0.82, 0.74, 0.9))); _vulto(_esq, p, Rect2(r.position + Vector2(8, 12), Vector2(81, 76)), 0.16); var falta := _imagens(p); _txt(_esq, falta if falta != "" else "?", r.position + Vector2(0, 92), 24, UiKit.CINZA, "interface", 97, true)
 			if k == _i: var m := ReferenceRect.new(); m.border_color = UiKit.OURO; m.border_width = 4; m.editor_only = false; m.position = r.position - Vector2(4, 4); m.size = r.size + Vector2(8, 8); m.mouse_filter = Control.MOUSE_FILTER_IGNORE; _esq.add_child(m)
 		if not _pena or Game.tem(p): _areas.append([_esq, r, _escolhe.bind(k)])
 	_contador(esc); var pg := escolhida(); var fi := Game.invocacoes.ficha_no_nivel(pg)
@@ -198,7 +198,7 @@ func _linha_do_lacre(pai: Control, f: Node3D, p: Vector2, abre: bool) -> void:
 
 ## O que ele já juntou pelo caminho, no pé da página: gotas de cor, douradas e desenhos feitos no mundo.
 func _contador(esc: Color) -> void:
-	var d := Game.dados; var g := Game.combate.gotas; var l: Dictionary = Game.nivel.lacunas if Game.nivel else {}; var q: Array = [["gota", Color("e0357c"), "%d/%d" % [mini(d.gotas.size(), g.fixas), g.fixas] if g else str(d.gotas.size())], ["gota", Color("d99a12"), str(int(d.douradas))], ["pincel", Color("2450b8"), "%d/%d" % [d.lacunas.size(), l.size()]]]
+	var d := Game.dados; var g := Game.combate.gotas; var l: Dictionary = Game.nivel.lacunas if Game.nivel else {}; var q: Array = [["gota", Color("e0357c"), "%d/%d" % [mini(d.gotas.size(), g.fixas), g.fixas] if g and g.fixas > 0 else str(d.gotas.size())], ["gota", Color("d99a12"), str(int(d.douradas))], ["pincel", Color("2450b8"), "%d/%d" % [d.lacunas.size(), l.size()]]]
 	for k in 3: var x := 66.0 + k * 140.0; _esq.add_child(UiKit.figura(UiKit.icone(q[k][0]), Rect2(x, 496, 30, 30), q[k][1])); _txt(_esq, q[k][2], Vector2(x + 34, 492), 24, esc if k < 2 or l.size() > 0 else UiKit.CINZA, "interface")
 
 ## O desenho que ainda falta, só como marca no papel.
@@ -277,7 +277,7 @@ func _input(e: InputEvent) -> void:
 		elif e.is_action_pressed("esquerda"): _muda_aba(_vizinha(-1))
 	elif e.is_action_pressed("direita"): _escolhe((_i + 1) % ORDEM.size())
 	elif e.is_action_pressed("esquerda"): _escolhe((_i + ORDEM.size() - 1) % ORDEM.size())
-	elif e.is_action_pressed("frente") or e.is_action_pressed("fundo"): _escolhe((_i + 3) % ORDEM.size())
+	elif e.is_action_pressed("frente") or e.is_action_pressed("fundo"): _escolhe(clampi(_i + (4 if _i < 4 else -4), 0, ORDEM.size() - 1))
 	elif e.is_action_pressed("usar") or e.is_action_pressed("atacar") or e.is_action_pressed("pular"): _chama()
 	else:
 		for k in 4: if e.is_action_pressed("pagina_%d" % (k + 1)): _guarda(k)

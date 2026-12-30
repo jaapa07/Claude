@@ -31,11 +31,13 @@ var _some := 1.0
 var _morto := false
 var rendido := false                           # vencido, mas ainda em cena (chefes)
 var yaw := 0.0
+var clara := 1.0                               # de noite: 0 no escuro (só um vulto), 1 na luz de uma lanterna
 var tres_quartos := false                      # mostra a cara para a câmera
 
 func _ready() -> void:
 	ficha = load("res://data/enemies/%s.tres" % tipo); vida_max = ficha.vida * (escala if escala < 1.0 else 1.0); vida = vida_max; escala *= ficha.escala; raio = ficha.raio * escala / ficha.escala; alto = ficha.alto * escala / ficha.escala
-	_corpo(); cores(HOSTIL if hostil else AMIGO); param("some", 1.0); muda("nasce")
+	_corpo(); cores(HOSTIL if hostil else AMIGO); param("some", 1.0); if _de_noite(): param("da_noite", 1.0); clara = 0.0
+	muda("nasce")
 
 func _carrega(tex := true) -> void:
 	var qual := _molde(); modelo = (load("res://assets/creatures/%s.glb" % qual) as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * escala
@@ -48,6 +50,8 @@ func cores(c: Dictionary) -> void:
 
 func param(nome: StringName, v: Variant) -> void:
 	for m in mats: InkMaterials.ajusta(m, nome, v)
+
+func _de_noite() -> bool: return hostil and Game.missoes != null and Game.missoes.noite.ativa and Game.missoes.sala == null
 
 func vivo() -> bool: return not _morto and not rendido and is_inside_tree()
 func ocupa() -> bool: return firme == 0.0      # corpo grande: o Sakray não fica parado dentro dele
@@ -85,6 +89,9 @@ func _desfaz() -> void: Sound.toca("desfaz"); Game.combate.fx.respingo(centro(),
 func _brota() -> void: var c: Array = InkFx.SOMBRA if hostil else InkFx.AZUL; Game.combate.fx.mancha(Vector3(global_position.x, chao(), global_position.z), 2.2 * alto, c, 2.5); Game.combate.fx.respingo(global_position, Vector3.UP, 4.5, 18, c, 0.14, 0.7, 0.5); Sound.toca("nasce", -4.0)
 
 func _process(dt: float) -> void:
+	if _de_noite() and not _morto:                                                     # a luz prende: dentro dela tudo nele anda mais devagar
+		clara = move_toward(clara, Game.nivel.luz_em(centro()), dt * 6.0); if firme > 0.0: dt *= lerpf(1.0, float(Game.ajuste.noite.lento), clara)
+	else: clara = 1.0
 	t += dt; _flash = maxf(_flash - dt * 7.0, 0.0); param("flash", _flash * 0.85)
 	if _morto:
 		_some = minf(_some + dt * 1.9, 1.0); param("some", _some); vel = vel.move_toward(Vector3.ZERO, dt * 8.0); global_position += vel * dt; _pose(dt)
@@ -103,7 +110,7 @@ func _process(dt: float) -> void:
 		if o == self or not o.vivo(): continue
 		var d := global_position - o.global_position; d.y = 0.0; var m := (raio + o.raio) * 0.9; var l := d.length()
 		if l < m and l > 0.001: global_position += d / l * (m - l) * minf(dt * 6.0, 1.0) * (1.0 if firme > 0.0 else 0.0)
-	if hostil and vivo() and ocupa(): Game.jogador.afasta(global_position, raio * 0.75 + 0.3, alto)
+	if hostil and vivo() and ocupa() and (clara > 0.4 or tipo == "breu"): Game.jogador.afasta(global_position, raio * 0.75 + 0.3, alto)
 	_pose(dt)
 
 func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:

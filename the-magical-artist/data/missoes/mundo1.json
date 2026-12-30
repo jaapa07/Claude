@@ -10,6 +10,7 @@
 "folhas": [{"id": "rio", "x": 89.3, "z": -0.35, "alto": 1.25}],
 "quedas": ["Respira. Eu segurei o seu contorno.", "Ninguém acerta o traço de primeira. De novo.", "Enquanto eu tiver uma gota, você levanta.", "Errar também é desenhar. Outra vez."],
 "lugares": [[-40, "na estrada"], [-9, "na vila"], [27, "na casa azul"], [50, "na mata"], [66, "na clareira"], [79, "no rio"], [97, "na serra"], [141, "na muralha"], [162, "no pátio do castelo"]],
+"fim": {"frase": "Quatro cores ainda estão perdidas em outros mundos."},
 "depois": {
 	"x": 178.6, "lado": -1, "porta": 183.0, "objetivo": "Volte ao que ficou fechado (%d)", "acabou": "Entre no castelo para seguir", "sair": "Seguir viagem",
 	"voz": ["tinta", "Quatro cores esperam. Mas eu vi como você olhou para o que ficou fechado."],

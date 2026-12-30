@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""As quatro músicas da Parte 1. Um tema só (a quarta que sobe, A–D, e a descida até o lá) aparece em todas:
+"""As músicas do jogo. Um tema só (a quarta que sobe, A–D, e a descida até o lá) aparece em todas:
 calmo na exploração, quebrado no piano triste, rápido no combate e escurecido no chefe.
 
 python3 tools/audio/musica.py [exploracao triste combate chefe]
@@ -155,8 +155,35 @@ def chefe():
     x = p.toca(sala=0.62, eco=0.5, ganho=0.30); x = prateleira(prateleira(filtra(x, 'highpass', 32), 5000, 2.5), 100, 1.5, False); return p.laco(aperta(x / np.abs(x).max(), 0.38, 2.8)), -14.5
 
 
+def noite():
+    """O tema bem devagar, em caixinha e vidro, com a flauta longe: a noite que ninguém via há sete anos."""
+    p = Peca(66, 16, 21); p.canal('caixa', 'caixinha', 92, 60, 85); p.canal('harpa', 'harpa', 74, 84, 75); p.canal('pad', 'pad', 58, 64, 80); p.canal('cordas', 'cordas2', 56, 50, 80); p.canal('flauta', 'pan', 78, 76, 90); p.canal('cello', 'violoncelo', 66, 72, 70)
+    p.linha('caixa', 1, TEMA, 58, 1.05, 1)
+    for i in range(16): k = i % 8; dedilha(p, 'harpa', 1 + i, ACORDES[k] if k < 7 or i < 15 else FIM_A, '0.2.3.1.' if i < 8 else '02143.2.', 40); tapete(p, 'pad', 1 + i, k, 40, 1)
+    p.linha('flauta', 9, 'A5:3 -:1 | D5:2 F5:2 | C5:3 -:1 | G5:1.5 E5:.5 D5:2 | D5:3 -:1 | A5:2 G5:1 F5:1 | F5:2 D5:2 | E5:2 C#5:2', 62, 1.0)
+    for i in range(8, 16): tapete(p, 'cordas', 1 + i, i - 8, 44, 1)
+    p.linha('cello', 9, 'D3:4 | Bb2:4 | F3:4 | E3:4 | G2:4 | A2:4 | Bb2:4 | A2:4', 54, 1.0); p.onda('cordas', 11, [(32, 40), (46, 88), (63.8, 40)]); p.pedal('harpa', 1, 16)
+    x = p.toca(sala=0.88, eco=0.78); return p.laco(prateleira(filtra(x, 'highpass', 34), 6500, 1.0)), -21.5
+
+
+def noite_luta():
+    """A defesa das lanternas: tambor de guarda, koto que corre no escuro e o tema na trompa quando a luz segura."""
+    p = Peca(132, 24, 23); p.canal('taiko', 'taiko', 118, 64, 50); p.canal('baixo', 'contrabaixo', 98, 58, 25); p.canal('ost', 'cordas', 82, 48, 40); p.canal('koto', 'koto', 96, 84, 50); p.canal('trem', 'tremolo', 66, 44, 60); p.canal('trompa', 'trompa', 98, 74, 60); p.canal('coro', 'coro', 70, 64, 75); p.canal('viol', 'cordas2', 84, 40, 50)
+    R = ['D2', 'D2', 'Bb1', 'A1', 'D2', 'D2', 'Eb2', 'A1', 'D2', 'Bb1', 'F2', 'E2', 'G1', 'F2', 'Bb1', 'A1', 'G1', 'G1', 'Bb1', 'Bb1', 'C2', 'C2', 'Eb2', 'A1']
+    for c, r0 in enumerate(R):
+        r = nota(r0)
+        for i, d in enumerate([0, 7, 0, 10, 0, 7, 8, 7]): p.poe('ost', c * 4 + i * .5, .40, [r + d + 12], 66 + (12 if i in (0, 3, 6) else 0), .6)
+        p.poe('baixo', c * 4, 1.4, r, 84); p.poe('baixo', c * 4 + 2.5, 1.2, r, 70)
+    k1, k2, k3 = 'D5:.25 A4:.25 D5:.25 Eb5:.25 D5:.5 A4:.5 G4:.5 A4:.5 D4:1', 'G4:.25 A4:.25 Bb4:.25 D5:.25 Eb5:.5 D5:.5 Bb4:.5 A4:.5 G4:1', '-:2 A4:.25 Bb4:.25 A4:.25 G4:.25 E4:1'
+    p.linha('koto', 1, ' | '.join([k1, k3, k2, k3, k1, k3, k2, 'A4:.5 A4:.5 Bb4:.5 A4:.5 G4:.5 E4:.5 A4:1']), 86, .95, acento=10); p.grade('taiko', 1, 'X.....o.x.o.....' + 'X.....o.x.o.x.xx', TAIKO, 100, vezes=4)
+    p.linha('trompa', 9, TEMA, 92, .96, -1, acento=8); p.linha('viol', 9, TEMA, 78, .97); p.linha('koto', 9, ' | '.join([k3] * 8), 72, .95); p.grade('taiko', 9, 'X..o..X.o.X...oo' + 'X..o..X.X.o.Xoxo', TAIKO, 106, vezes=4)
+    for i, a in enumerate(['G3 Bb3 D4', 'G3 Bb3 D4', 'Bb3 D4 F4', 'Bb3 D4 F4', 'C4 E4 G4', 'C4 E4 G4', 'Bb3 Eb4 G4', 'A3 C#4 E4']): p.poe('coro', (16 + i) * 4, 4, a.split(), 56 + i * 2, .97); p.poe('trem', (16 + i) * 4, 4, [nota(q) + 12 for q in a.split()], 58 + i * 4, .98)
+    p.linha('koto', 17, ' | '.join([k2, k2, k1, k1, k2, k2, k1, k3]), 88, .95, acento=8); p.grade('taiko', 17, 'X..x..o.X...o.o.' * 6 + 'X..x..o.XoxoXoxo' + 'XxoxXxoxXXooXXXX', TAIKO, 108); p.onda('trem', 11, [(64, 40), (90, 116), (95.8, 90)])
+    x = p.toca(sala=0.62, eco=0.5, ganho=0.34); x = prateleira(prateleira(filtra(x, 'highpass', 34), 5200, 2.0), 110, 1.0, False); return p.laco(aperta(x / np.abs(x).max(), 0.42, 2.2)), -15.5
+
+
 if __name__ == '__main__':
-    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0)}; total = 0
+    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0)}; total = 0
     for n in sys.argv[1:] or todas:
         x, alvo = todas[n][0](); x = x * 10 ** ((alvo - volume(x)) / 20); pico = np.abs(x).max(); x = teto(x); passo = np.abs(np.diff(x[:400], axis=0)).max(); t = grava('musica/' + n, x, todas[n][1]); total += t
         print('%-11s %5.1f s  %4.0f KB  %5.1f LUFS  pico %.2f  emenda %.4f (passo normal ali: %.4f)' % (n, len(x) / TAXA, t / 1024, volume(x), pico, np.abs(x[0] - x[-1]).max(), passo), flush=True)

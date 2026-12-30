@@ -3,7 +3,7 @@ extends Node3D
 ## Tudo que acerta e é acertado: armas, golpes dos monstros, orbes, escolha de alvo e efeitos de impacto.
 
 signal venceu(e: InkEnemy)
-const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
+const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "breu": "res://scripts/enemy_ai/gloom_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
 var inimigos: Array[InkEnemy] = []
 var fx := InkFx.new()
 var orbes: Array[InkOrb] = []
@@ -24,7 +24,8 @@ func cria(tipo: String, p: Vector3, opcoes := {}) -> InkEnemy:
 	var e: InkEnemy = load(TIPOS[tipo]).new()
 	e.tipo = tipo
 	for k: String in opcoes: e.set(k, opcoes[k])
-	add_child(e); e.global_position = p; inimigos.append(e); if e.ficha.pagina != "" and e.ficha.pagina not in Game.dados.encontros: Game.dados.encontros.append(e.ficha.pagina)
+	add_child(e); e.global_position = p; inimigos.append(e); if Game.missoes and e.hostil: var f: float = Game.missoes.roteiro.get("forca", {}).get("vida", 1.0); e.vida_max *= f; e.vida *= f
+	if e.ficha.pagina != "" and e.ficha.pagina not in Game.dados.encontros: Game.dados.encontros.append(e.ficha.pagina)
 	return e
 
 func tira(e: InkEnemy) -> void: inimigos.erase(e)
@@ -48,6 +49,7 @@ func alvo_de(p: Vector3, lado: float, alcance: float) -> InkEnemy:
 		var d := e.centro() - p; d.y *= 0.5; var l := maxf(d.length() - e.raio, 0.0)
 		if l > alcance: continue
 		if d.x * lado < -0.2: l = l * 1.8 + 1.0
+		if e.clara < 0.5: l += 2.5                                                          # quem está no escuro só é alvo se não houver ninguém na luz
 		if l < nota: nota = l; melhor = e
 	return melhor
 
@@ -81,6 +83,7 @@ func arma_toca(a: Vector3, b: Vector3, r: float, dano: float, forca: float, ja: 
 ## `sozinho`: o golpe é de uma invocação. Ela não para o tempo, senão o Sakray perderia quadros de resposta por golpes que não são dele.
 func acerta(e: InkEnemy, dano: float, forca: float, onde: Vector3, de: Vector3, sozinho := false, golpe := "") -> void:
 	var dir := e.centro() - de; dir.y = 0.0; dir = dir.normalized() if dir.length() > 0.01 else Vector3.RIGHT
+	if Game.missoes and Game.missoes.noite.atravessa(e, golpe): Game.missoes.noite.fura(e, onde, dir, sozinho); return
 	var q := Weakness.quanto(e.tipo, golpe); onde.z += 0.35; dano = tracos.dano(e, dano * Weakness.vale(q), golpe); e.recebe(dano, dir, forca); tracos.acertou(e, golpe); fx.clarao(onde, (1.1 + forca * 0.12) * (0.6 if q < 0 else 1.0), 0.15, 1.1, 1.3); fx.respingo(onde, dir + Vector3(0, 0.35, 0.2), 4.0 + forca * 0.6, (12 + int(forca)) / (3 if q < 0 else 1), e.tinta(), 0.12)
 	if q != 0: fraquezas.marca(e, q, onde, dir, sozinho)
 	if not sozinho: Game.congela(0.035 + 0.008 * forca + (0.03 if q > 0 else 0.0))

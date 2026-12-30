@@ -49,8 +49,12 @@ try:
     fonte = ImageFont.truetype(glob.glob('assets/fonts/*istoria*.ttf')[0] if glob.glob('assets/fonts/*istoria*.ttf') else sorted(glob.glob('assets/fonts/*.ttf'))[0], 32)
 except Exception: fonte = None
 
-for p, s in missoes.items():
-    r = json.loads(s); livres = set(); vistos = set()
+ordem = ['data/missoes/mundo1.json'] + sorted(p for p in missoes if '/cap' in p); de_antes = set(); usados = {}
+LAMPADAS = {'apagada', 'acesa', 'quebrada', 'azul'}
+for p in ordem:
+    s = missoes[p]; r = json.loads(s); livres = set(de_antes); vistos = set(de_antes)      # quem ganhou o rosto num capítulo continua com ele nos outros
+    fase = json.load(open('data/fases/%s.json' % r.get('fase', r['mundo']))); lamps = {l['id'] for l in fase.get('lampadas', []) + r.get('lampadas', [])}; vaos_ = {l['id'] for l in fase.get('lacunas', []) + r.get('lacunas', [])}
+    if not r.get('fim', {}).get('frase'): ruins.append('%s: falta fim.frase (a tela de fim quando ainda não há o próximo capítulo)' % p)
     def confere(pedaco, onde):
         for quem, t in textos(pedaco):
             for papel in re.findall(r'\{(\w+)\}', t):
@@ -62,6 +66,10 @@ for p, s in missoes.items():
     for g in r.get('gente', []):
         if g['quem'] not in elenco: ruins.append('gente: "%s" não está no elenco' % g['quem'])
     for m in r['missoes']:
+        if m['id'] in usados: ruins.append('missão "%s" repetida em %s e %s' % (m['id'], usados[m['id']], p))
+        usados[m['id']] = p; ini = m.get('inicio', {})
+        for k, e in ini.get('lampadas', {}).items():
+            if k not in lamps or e not in LAMPADAS: ruins.append('%s: lanterna "%s" (%s) não existe' % (m['id'], k, e))
         for i, q in enumerate(m['passos']):
             onde = '%s %d (%s)' % (m['id'], i, q['tipo'])
             if q['tipo'] == 'pintar_pessoa': vistos.add(q['quem'])
@@ -77,8 +85,18 @@ for p, s in missoes.items():
             if q['tipo'] == 'pagina': existe('data/summons/%s.tres' % q['nome'], 'página')
             if q['tipo'] == 'cena': existe('scripts/story/%s.gd' % q['nome'], 'cena')
             if q['tipo'] == 'chefe': existe('data/enemies/%s.tres' % q['quem'], 'chefe')
+            if q['tipo'] == 'lampada':
+                for k in q.get('ids', [q.get('id')]):
+                    if k not in lamps: ruins.append('%s: lanterna "%s" não existe' % (onde, k))
+            if q['tipo'] == 'lacuna' and q['id'] not in vaos_: ruins.append('%s: lacuna "%s" não existe' % (onde, q['id']))
+            if q['tipo'] == 'defesa':
+                em = [o['em'] for o in q['ondas']]
+                if em != sorted(em) or em[-1] >= q['seg']: ruins.append('%s: as ondas vêm em ordem e antes do fim' % onde)
+                if set(q['postes']) - lamps: ruins.append('%s: poste que não existe' % onde)
+                for o in q['ondas']:
+                    if 'voz' in o and len(o['voz'][1]) > 90: ruins.append('%s: voz comprida: %s' % (onde, o['voz'][1]))
             for onda in q.get('ondas', []):
-                for e in onda: existe('data/enemies/%s.tres' % e[0], 'monstro')
+                for e in (onda['quem'] if isinstance(onda, dict) else onda): existe('data/enemies/%s.tres' % e[0], 'monstro')
             for lista in ('paineis', 'fim', 'lembranca'):
                 for v in (q.get(lista) or []) + [x for c in q.get('cenas', []) for x in c.get(lista, [])]:
                     if isinstance(v, dict) and 'pintura' in v: existe('assets/story/%s.webp' % v['pintura'], 'pintura')
@@ -91,6 +109,7 @@ for p, s in missoes.items():
                 if linhas > 3: avisos.append('%s: fala de %d linhas vira duas folhas' % (onde, linhas))
             if q['tipo'] == 'musica' and q['nome'] and os.path.isdir('audio/musica'): existe('audio/musica/%s.ogg' % q['nome'], 'música')
     faltam = [g['quem'] for g in r.get('gente', []) if g['quem'] not in livres]
+    de_antes |= livres
     if faltam: ruins.append('%s: terminam sem rosto: %s' % (p, ', '.join(faltam)))
 
 for k in elenco:

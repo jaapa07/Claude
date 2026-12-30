@@ -11,7 +11,8 @@ const NOVO := {
 	"tracos": [], "sorte": 0,                                                                 # os traços guardados e a semente das ofertas
 	"gotas": [], "quebrados": [], "quebras": 0, "douradas": 0, "lacunas": [],                # o que já apanhou, quebrou e pintou pelo caminho
 	"fechaduras": [], "vistas": [], "niveis": {}, "penas": 0, "encontros": [],                # o que abriu, o que viu fechado, o nível de cada página, penas guardadas e os monstros que já encontrou
-	"livre": false,                                                                           # terminou a Parte 1 e está andando pelo que ficou para trás
+	"livre": false,                                                                           # terminou o capítulo e está andando pelo que ficou para trás
+	"capitulo": 1, "tinteiros": [],                                                           # em que capítulo está (data/missoes) e as Primeiras Cores em que ele já sabe molhar o pincel
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair
 }
 const OPCOES := "user://opcoes.json"
@@ -33,7 +34,9 @@ var toque_dir := Vector2.ZERO                  # direcional na tela
 var tempo := 1.0                               # velocidade do mundo (o livro aberto quase para tudo)
 var auto := false                              # robô de teste: as falas avançam sozinhas
 var continuar := false                         # o menu pediu o jogo salvo
+var do_zero := false                           # o menu pediu um jogo novo em outro cenário: monta de novo e começa pelo prólogo
 var opcoes := {"musica": 0.8, "efeitos": 0.9}
+var molhado := 0.0                             # segundos que o pincel ainda fica molhado no Azul
 var folga := 0.0                               # parte do dano que não pega nele, depois de cair na mesma luta
 var _congela := 0.0
 var _fixo := false                             # toque escolhido por argumento: não troca sozinho
@@ -49,7 +52,8 @@ func _process(dt: float) -> void:
 	if _congela > 0.0:                         # parada curtinha no impacto dos golpes
 		_congela -= dt / maxf(Engine.time_scale, 0.001)
 		if _congela <= 0.0: Engine.time_scale = tempo
-	elif missoes and not get_tree().paused: dados.tempo = float(dados.tempo) + dt / maxf(Engine.time_scale, 0.001)
+	if molhado > 0.0 and not cena and not get_tree().paused: molhado = maxf(molhado - dt, 0.0); if molhado == 0.0: mudou.emit()
+	if _congela <= 0.0 and missoes and not get_tree().paused: dados.tempo = float(dados.tempo) + dt / maxf(Engine.time_scale, 0.001)
 
 ## Algo foi pedido na linha de comando (--nome), no ambiente ou no endereço da página (?nome).
 func pedido(nome: String) -> bool: return valor(nome) != ""
@@ -100,7 +104,7 @@ func novo_jogo() -> void: dados = NOVO.duplicate(true)
 
 ## A cena vai ser remontada: ninguém fica apontando para quem já saiu.
 func larga() -> void:
-	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; folga = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
+	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; folga = 0.0; molhado = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
 ## Tem a página. A lança não é página, é a arma dele: vale desde que nasceu.
 func tem(pagina: String) -> bool: return pagina in dados.paginas or pagina == "lanca" and dados.arma != ""
@@ -133,6 +137,7 @@ func ganha_pagina(nome: String) -> void:
 	if tem(nome): return
 	dados.paginas.append(nome)
 	if SummonManager.ficha(nome) and dados.atalhos.size() < 4 and nome not in dados.atalhos: dados.atalhos.append(nome)
+	elif nome == "lanterna": dados.atalhos[3] = nome                                     # de noite ela precisa estar à mão
 	pagina_ganha.emit(nome)
 	mudou.emit()
 
@@ -142,12 +147,12 @@ func _acoes() -> void:
 		"esquerda": [KEY_A, KEY_LEFT], "direita": [KEY_D, KEY_RIGHT], "fundo": [KEY_W, KEY_UP], "frente": [KEY_S, KEY_DOWN],
 		"pular": [KEY_SPACE], "esquivar": [KEY_SHIFT], "atacar": [KEY_J], "defender": [KEY_K], "especial": [KEY_R, KEY_L],
 		"livro": [KEY_Q, KEY_TAB], "pagina_1": [KEY_1], "pagina_2": [KEY_2], "pagina_3": [KEY_3], "pagina_4": [KEY_4],
-		"usar": [KEY_E, KEY_ENTER], "pausa": [KEY_ESCAPE, KEY_P],
+		"usar": [KEY_E, KEY_ENTER], "tinteiro": [KEY_F], "pausa": [KEY_ESCAPE, KEY_P],
 	}
 	var botoes := {
 		"pular": JOY_BUTTON_A, "esquivar": JOY_BUTTON_B, "atacar": JOY_BUTTON_X, "especial": JOY_BUTTON_Y, "defender": JOY_BUTTON_RIGHT_SHOULDER,
 		"livro": JOY_BUTTON_LEFT_SHOULDER, "pagina_1": JOY_BUTTON_DPAD_LEFT, "pagina_2": JOY_BUTTON_DPAD_UP, "pagina_3": JOY_BUTTON_DPAD_RIGHT, "pagina_4": JOY_BUTTON_DPAD_DOWN,
-		"usar": JOY_BUTTON_RIGHT_STICK, "pausa": JOY_BUTTON_START,
+		"usar": JOY_BUTTON_RIGHT_STICK, "tinteiro": JOY_BUTTON_LEFT_STICK, "pausa": JOY_BUTTON_START,
 	}
 	var eixos := {"esquerda": [JOY_AXIS_LEFT_X, -1.0], "direita": [JOY_AXIS_LEFT_X, 1.0], "fundo": [JOY_AXIS_LEFT_Y, -1.0], "frente": [JOY_AXIS_LEFT_Y, 1.0]}
 	for a: String in teclas:
@@ -166,5 +171,5 @@ func direcao() -> Vector2: return toque_dir if toque_dir != Vector2.ZERO else In
 
 ## Como se pede uma ação: a tecla no computador, o nome do botão na tela do celular.
 func tecla(acao: String) -> String:
-	const TECLAS := {"mover": "A / D", "pular": "Espaço", "esquivar": "Shift", "atacar": "clique ou J", "defender": "botão direito ou K", "especial": "R", "livro": "Q", "retocar": "segure Q", "pagina": "1 a 4", "usar": "E"}
+	const TECLAS := {"mover": "A / D", "pular": "Espaço", "esquivar": "Shift", "atacar": "clique ou J", "defender": "botão direito ou K", "especial": "R", "livro": "Q", "retocar": "segure Q", "pagina": "1 a 4", "usar": "E", "tinteiro": "F"}
 	return "" if toque else TECLAS.get(acao, "")

@@ -1,0 +1,27 @@
+class_name Chapters
+## Os capítulos da campanha. Cada um é um arquivo em data/missoes: o 1 é mundo1.json, os outros são cap02.json, cap03.json...
+## Um capítulo novo é só o arquivo novo (e, se quiser, os brindes dele em data/brindes, com o mesmo nome). O campo "fase" diz em que cenário ele acontece.
+
+static var _lidos := {}
+
+static func nome(n: int) -> String: return "mundo1" if n <= 1 else "cap%02d" % n
+static func existe(n: int) -> bool: return n >= 1 and FileAccess.file_exists("res://data/missoes/%s.json" % nome(n))
+
+static func le(n: int) -> Dictionary:
+	if not _lidos.has(n): _lidos[n] = JSON.parse_string(FileAccess.get_file_as_string("res://data/missoes/%s.json" % nome(n)))
+	return _lidos[n]
+
+static func fase(n: int) -> String: return le(n).get("fase", le(n).get("mundo", "mundo1"))
+static func titulo(n: int) -> String: return le(n).get("titulo", "")
+
+## Os que vieram antes no mesmo cenário: o que eles pintaram, abriram e devolveram continua lá.
+static func antes_no_lugar(n: int) -> Array: return range(1, n).filter(func(k: int) -> bool: return fase(k) == fase(n)).map(le)
+
+static func brindes(n: int) -> Dictionary:
+	var a := "res://data/brindes/%s.json" % nome(n); var b: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a)) if FileAccess.file_exists(a) else {}; var l := {}
+	for k: int in range(1, n): if fase(k) == fase(n): l.merge(brindes(k).get("lacunas", {}), true)
+	l.merge(b.get("lacunas", {}), true); b.lacunas = l; return b
+
+## Passa os dados do jogador para o capítulo seguinte. O que ele é atravessa (páginas, rostos, traços, níveis, o que pintou e abriu); o ponto da história recomeça.
+static func avanca(d: Dictionary) -> void:
+	d.capitulo = int(d.capitulo) + 1; d.missao = 0; d.passo = 0; d.livre = false; d.marcas = {}; d.gotas = []; d.quebrados = []

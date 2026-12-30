@@ -286,10 +286,28 @@ def pronto(x, alvo):
     x = no_celular(filtra(x, 'highpass', 34)); n = int(.05 * TAXA); e = np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same')); x = x * 10 ** ((alvo + 3.5) / 20) / max(e.max(), 1e-6); x = teto(x, .94); vivos = np.nonzero(np.abs(x) > 10 ** (-62 / 20))[0]; x = x[:min(vivos[-1] + int(.02 * TAXA), len(x))] if len(vivos) else x; f = min(int(.012 * TAXA), len(x) // 3); x[-f:] *= np.linspace(1, 0, f); return x
 
 
+# ---------------------------------------------------------------- a noite
+def puxa_ar(): s = 2.2; return soma(s, [(sopro(s, 260, 700, 1900, 1.8, .9, .8) * curva(s, [(0, 0), (1.9, 1), (s, 0)]), 0, 1.3), (garganta(s, curva(s, [(0, 70), (s, 150)]), 22, .5) * curva(s, [(0, 0), (.5, .5), (2.0, 1), (s, 0)]), 0, .35)]), -19
+def apagao(): return eco(soma(.95, [(sopro(.60, 1900, 900, 320, 1.3, .22, 1.2), 0, 1.4), (varre(branco(.5), desliza(.5, 3600, 500), 1.2) * cai(.5, .12, .02), .12, .8), (baque(130, 55, .20, .05), .10, .5)]), .6, .22), -17      # sopro.ogg: a chama que se apaga
+def vulto(): return eco(soma(.42, [(sopro(.34, 1500, 520, 260, 1.5, .30, 1.4), 0, 1.2), (modal(.30, [311, 466], [.09, .06], [1, .5]), .04, .20)]), .6, .35, 1800), -20
+def molha(): return eco(soma(.95, [(gota(300, .20, 2.4), 0, 1.0), (gotas(.6, 16, 420, 1500), .10, .6), (modal(.7, [587.3, 880, 1174.7], [.26, .20, .12], [1, .7, .4]), .16, .45)]), .8, .25), -16
+def grilo():
+    s = 1.3; x = np.zeros(int(s * TAXA))
+    for b in (0, .42, .84):
+        for k in range(3): i = int((b + k * .055) * TAXA); g = seno(4300 + 60 * k, .042) * curva(.042, [(0, 0), (.012, 1), (.042, 0)]); x[i:i + len(g)] += g
+    return x, -30
+def uivo():
+    s = 3.4; f = curva(s, [(0, 250), (.55, 470), (1.5, 520), (2.5, 470), (s, 300)]) * (1 + .008 * seno(5.2, s)); e = curva(s, [(0, 0), (.5, .8), (1.6, 1), (2.6, .6), (s, 0)])
+    return eco(soma(s, [((seno(f) + .35 * seno(f * 2) + .12 * seno(f * 3)) * e, 0, 1.0), (varre(branco(s), f * 2, 9) * e, 0, .35)]), 2.2, .60, 1500), -21
+def galo():
+    def canta(seg, p): f = curva(seg, p); return varre(seno(f) + .7 * seno(f * 2) + .5 * seno(f * 3) + .3 * branco(seg), 1700, .9) * curva(seg, [(0, 0), (.03, 1), (seg * .8, .8), (seg, 0)])
+    return eco(soma(2.2, [(canta(.20, [(0, 480), (.2, 640)]), 0, .7), (canta(.16, [(0, 640), (.16, 700)]), .27, .7), (canta(.34, [(0, 700), (.12, 940), (.34, 880)]), .50, 1.0), (canta(1.0, [(0, 860), (.25, 900), (1.0, 520)]), .92, 1.0)]), 1.6, .45, 2200), -20
+
+SAI = {'apagao': 'sopro'}                                                                      # "sopro" já é uma ferramenta deste arquivo
 NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'rasgo', 'pronto', 'no_celular', '_forte', '_svf')]
 
 if __name__ == '__main__':
     total = 0
     for n in sys.argv[1:] or NOMES:
-        R = np.random.default_rng(sum(map(ord, n)) * 7919); x, alvo = globals()[n](); x = pronto(x, alvo); t = grava('sfx/' + n, x, 2.0); total += t; print('%-12s %.2f s %5.1f KB pico %.2f' % (n, len(x) / TAXA, t / 1024, np.abs(x).max()), flush=True)
+        R = np.random.default_rng(sum(map(ord, n)) * 7919); x, alvo = globals()[n](); x = pronto(x, alvo); t = grava('sfx/' + SAI.get(n, n), x, 2.0); total += t; print('%-12s %.2f s %5.1f KB pico %.2f' % (n, len(x) / TAXA, t / 1024, np.abs(x).max()), flush=True)
     print('%d efeitos, %.2f MB' % (len(sys.argv[1:] or NOMES), total / 1048576))

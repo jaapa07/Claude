@@ -1,6 +1,6 @@
 class_name PlaytestBot
 extends Node
-## Robô de teste: joga a Parte 1 do menu ao fim usando só as ações do jogador e imprime cada passo.
+## Robô de teste: joga um capítulo (--capitulo=N, o padrão é o 1) do menu ao fim usando só as ações do jogador e imprime cada passo.
 ## godot --headless --path . --fixed-fps 60 -- --robo [--missao=N] [--ate=id] [--continua] [--cai] [--pula] [--dedos] [--ritmo] [--baus] [--premio=N]
 ## --cai: perde de propósito a primeira luta. --pula: aperta "Pular" em toda cena. --continua: escolhe "Continuar" no menu.
 ## Aceita todo convite de pintar ou abrir que aparece no caminho, menos com --pula. --premio=0, 1 ou 2: o contorno que ele escolhe em todo baú (com --dedos, um de cada vez).
@@ -53,6 +53,8 @@ var _agiram := {}                              # traço -> vezes em que fez algu
 var _acabou := false
 var _abertas: Array[String] = []               # "fechadura:prêmio"
 var _escolheu_em := -1.0
+var _acendeu := 0
+var _no_vazio := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -72,8 +74,15 @@ func _ready() -> void:
 func _abriu(id: String, p: String) -> void: _t_passo = 0.0; _abertas.append("%s:%s" % [id, p]); _mao("baú"); diz("  abriu %s: %s" % [id, p])
 
 func _fim_da_parte() -> void:
-	_acabou = true; diz("FIM DA PARTE 1"); if Game.pedido("baus") and not Game.missoes.para_abrir().is_empty(): _volta_aos_baus(); return
+	_acabou = true; diz("FIM DA PARTE 1" if Game.missoes.capitulo == 1 else "FIM DO CAPÍTULO %d" % Game.missoes.capitulo); print("noite: %d lanternas pintadas, %d golpes no vazio, %d recomeços sem luz" % [_acendeu, _no_vazio, Game.missoes.noite.sem_luz]); if Game.pedido("segue") and Chapters.existe(Game.missoes.capitulo + 1): _segue_viagem(); return
+	if Game.pedido("baus") and not Game.missoes.para_abrir().is_empty(): _volta_aos_baus(); return
 	await get_tree().create_timer(30.0 if "fim@" in Game.valor("passos") else 2.0, true, false, true).timeout; _fecha(0)
+
+## "Continuar" na tela de fim: o próximo capítulo é montado e outro robô assume.
+func _segue_viagem() -> void:
+	var h := Game.hud; while not h.fim.visible or h.fim._menu == null or not h.fim._menu.ativo: await get_tree().process_frame
+	await get_tree().create_timer(0.5, true, false, true).timeout; diz("segue para o capítulo seguinte")
+	for v in [true, false]: var e := InputEventAction.new(); e.action = "usar"; e.pressed = v; Input.parse_input_event(e)
 
 func _fim_da_volta() -> void:
 	_acabou = true; diz("EXPLORAÇÃO FEITA: %d de %d abertas" % [Game.dados.fechaduras.size(), Game.missoes.fechaduras().size()]); if not Game.missoes.para_abrir().is_empty(): diz("DEFEITO: sobrou fechadura que ele já sabia abrir")
@@ -163,7 +172,7 @@ func _segura(a: String, sim: bool) -> void:
 	elif not sim and ja: _solta(a)
 
 func _poe(a: String) -> void:
-	if _dedos: var n := 1 + ["atacar", "pular", "esquivar", "defender", "especial"].find(a) if not a.begins_with("pagina") else 6 + int(a.right(1)); n = 11 if a == "usar" else 14 if a == "livro" else n; _na_tela[a] = n; _dedo(n, _lugar_de(a), true)
+	if _dedos: var n := 1 + ["atacar", "pular", "esquivar", "defender", "especial"].find(a) if not a.begins_with("pagina") else 6 + int(a.right(1)); n = 11 if a == "usar" else 14 if a == "livro" else 15 if a == "tinteiro" else n; _na_tela[a] = n; _dedo(n, _lugar_de(a), true)
 	elif a == "livro": _tecla(true)                                                      # o livro escuta o aperto e o soltar, não o estado
 	else: Input.action_press(a)
 
@@ -218,11 +227,13 @@ func _no_bau() -> bool:
 	if f == null: return true
 	var l: Array = f._ops; var k := int(Game.valor("premio")) if Game.pedido("premio") else _abertas.size() % l.size(); _tapa(f.get_viewport().get_camera_3d().unproject_position(l[k].global_position)); _mao("contorno"); return true
 
-## O fim da Parte 1 com baús para trás: "Continuar explorando" é a primeira opção. A cena é montada de novo e outro robô assume.
+## O fim da Parte 1 com baús para trás: ele escolhe "Continuar explorando". A cena é montada de novo e outro robô assume.
 func _volta_aos_baus() -> void:
 	var h := Game.hud; while not h.fim.visible or h.fim._menu == null or not h.fim._menu.ativo: await get_tree().process_frame
 	await get_tree().create_timer(0.5, true, false, true).timeout; diz("vai explorar o que ficou para trás: %s" % [Game.missoes.para_abrir().map(func(f: Node3D) -> String: return f.id)])
-	if _dedos: _tapa(h.fim._menu.get_global_transform() * h.fim._menu._retangulo(0).get_center())
+	var i: int = h.fim._menu.itens.map(func(o: Dictionary) -> String: return o.texto).find("Continuar explorando"); if i < 0: diz("DEFEITO: o fim não oferece explorar"); _fecha(1); return
+	h.fim._menu._marca(i)
+	if _dedos: _tapa(h.fim._menu.get_global_transform() * h.fim._menu._retangulo(i).get_center())
 	else: for v in [true, false]: var e := InputEventAction.new(); e.action = "usar"; e.pressed = v; Input.parse_input_event(e)
 
 func _arrasta(i: int, p: Vector2) -> void: var e := InputEventScreenDrag.new(); e.index = i; e.position = get_tree().root.get_final_transform() * p; e.relative = Vector2(6, 0); Input.parse_input_event(e)
@@ -241,7 +252,7 @@ func _polegar(v: Vector2) -> void:
 		if _na_tela.has("dir"): _na_tela.erase("dir"); _dedo(0, b, false)
 	else:
 		if not _na_tela.has("dir"): _na_tela.dir = 0; _dedo(0, b, true)
-		var e := InputEventScreenDrag.new(); e.index = 0; e.position = get_tree().root.get_final_transform() * (b + v.limit_length(1.0) * 92.0); Input.parse_input_event(e)
+		var e := InputEventScreenDrag.new(); e.index = 0; e.position = get_tree().root.get_final_transform() * (b + v.limit_length(1.0) * 92.0); e.relative = v.limit_length(1.0) * 92.0; Input.parse_input_event(e)
 
 func _evento(a: String) -> void:
 	if _dedos: _toca_na_tela(); return
@@ -262,6 +273,7 @@ func _anda(x: float, z := 0.0) -> void:
 # ---------------------------------------------------------------- o que fazer
 func _physics_process(dt: float) -> void:
 	_t += dt; _t_passo += dt; var hud := Game.hud
+	if Game.missoes and not Game.missoes.noite.passou.is_connected(_furou): Game.missoes.noite.passou.connect(_furou)
 	for a: String in _pausa: _pausa[a] = maxf(float(_pausa[a]) - dt, 0.0)
 	for a: String in _toque.keys(): _toque[a] -= 1; if _toque[a] <= 0: _toque.erase(a); _solta(a)
 	if _dedos:
@@ -271,7 +283,7 @@ func _physics_process(dt: float) -> void:
 	if hud == null or Game.jogador == null: return
 	if _ritmo and _comecou < 0.0 and (hud.historia.visible or hud.em_jogo): _comecou = _t; _mao_t = _t
 	if _ritmo and _luta_t < 0.0 and Game.missoes.em_luta: _luta_t = _t - _comecou
-	if _pasta != "" or _pula or _dedos or _ritmo: if not _pincela(dt): _le_historia(dt)
+	if not _acabou and (_pasta != "" or _pula or _dedos or _ritmo): if not _pincela(dt): _le_historia(dt)
 	if _pula and hud.historia.visible and hud.historia.pode_pular: hud.historia.pula()
 	if _pula and hud.pular.visible and not hud.pressa: _cenas_puladas += 1; hud.pula_cena()
 	if _acabou:                                                                          # no fim ele não aperta mais nada: "Voltar ao menu" recomeçaria tudo
@@ -298,9 +310,9 @@ func _le_historia(dt: float) -> void:
 
 ## Um desenho opcional ao alcance: aperta "Pintar".
 func _convite() -> bool:
-	if _pula or Game.hud.oferta == "" or Game.pedido("telas"): return false
+	if _pula or Game.hud.oferta == "" or Game.pedido("telas") or Game.missoes.explorando and Game.hud.oferta == Game.missoes.roteiro.depois.sair and not Game.missoes.para_abrir().is_empty(): return false
 	var k := roundi(Game.jogador.global_position.x / 4.0); if int(_teima.get(k, 0)) > 3: return false
-	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + 1; if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
+	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + int(Game.missoes.noite.ao_alcance(Game.jogador.global_position) == null); if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
 	return true
 
 ## Ferido e com o monstro longe: segura o livro até ficar inteiro.
@@ -312,17 +324,61 @@ func _retoca(j: PlayerController, longe: bool) -> bool:
 	if _em_vao > 1.8: _em_vao = 0.0; _segura("livro", false); diz("DEFEITO: segurou o livro e o retoque não veio")
 	return quer
 
+func _furou(_e: InkEnemy) -> void: _no_vazio += 1
+
+## De noite: lanterna que pede alguma coisa vem antes de tudo; depois, lutar onde há luz. Devolve true quando já decidiu o que fazer neste quadro.
+var _lampada_t := 0.0
+var _quer_l: Node3D
+func _de_noite(p: Vector3, luta: bool) -> bool:
+	var n := Game.missoes.noite; if not n.ativa or Game.missoes.sala: return false
+	var l := n.ao_alcance(p); if l and l.estado == "quebrada" and Game.molhado <= 0.0 and "azul" not in Game.dados.tinteiros: l = null
+	_lampada_t -= get_physics_process_delta_time()
+	if l and (luta or absf(Game.missoes.alvo_x - l.global_position.x) < 0.1) and (l.estado != "acesa" or l.carga < 0.35):
+		_anda(0); _segura("defender", false); _segura("livro", false); if _lampada_t > 0.0: return true
+		_lampada_t = 0.5; if n.convite(l) != "": _aperta("usar", 4); _acendeu += 1
+		else: _aperta("tinteiro", 4)
+		return true
+	if not luta:
+		if n.procurando and Game.invocacoes.impede("lanterna") == "" and Game.nivel.luz_em(Vector3(Game.missoes.alvo_x, p.y + 0.3, p.z)) < 0.45: _aperta("pagina_%d" % (Game.dados.atalhos.find("lanterna") + 1))
+		return false
+	var quer: Node3D = null; var lim := Game.jogador.limite; var fixa: Node3D = _quer_l; _quer_l = null
+	for q: Node3D in (n.postes if n.defendendo else [] if Game.tem("lanterna") or _luz_perto(p.x) != INF else n.lampadas().values().filter(func(o: Node3D) -> bool: return o.global_position.x > lim.x + 0.5 and o.global_position.x < lim.y - 0.5)):
+		if (q.estado != "acesa" or not q.de_azul and q.carga < 0.30) and (quer == null or absf(q.global_position.x - p.x) < absf(quer.global_position.x - p.x)): quer = q
+	if is_instance_valid(fixa) and quer and fixa.estado != "acesa" and fixa.global_position.x > lim.x and fixa.global_position.x < lim.y: quer = fixa                    # no meio de duas ele não fica em dúvida
+	_quer_l = quer
+	if quer and not n.lampadas().values().any(func(o: Node3D) -> bool: return n.soprada(o)): _segura("defender", false); _anda(signf(quer.global_position.x - p.x)); _anda(signf(quer.global_position.x - p.x), 0.0); return true
+	return false
+
+## Onde esperar um monstro que está no escuro: no meio da luz mais perto dele.
+func _luz_perto(x: float) -> float:
+	var melhor := INF; for q: Node3D in Game.missoes.noite.lampadas().values(): if q.estado == "acesa" and absf(q.global_position.x - x) < absf(melhor - x) and q.global_position.x > Game.jogador.limite.x and q.global_position.x < Game.jogador.limite.y: melhor = q.global_position.x
+	return melhor
+
 func _segue(dt: float) -> void:
+	if _de_noite(Game.jogador.global_position, false): return
 	if _convite(): return
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
 	var x := Game.missoes.alvo_x; var p := j.global_position
 	if x == INF: _anda(0); return
 	if Game.missoes.explorando and absf(x - p.x) < 0.8 and x < float(Game.missoes.roteiro.depois.porta): _anda(0, -1.0); return      # a laje fica no fundo: chega perto dela
+	if Game.missoes.sobe > 0.0: _escala(j, p); return
 	var d := x - p.x; var s := signf(d); _anda(s if absf(d) > 0.25 else 0.0, -signf(p.z) if absf(p.z) > 0.35 else 0.0)
 	if not j.is_on_floor(): _parado = 0.0; return
 	if _quebra(j, p, s): return
 	_parado = _parado + dt if absf(j.velocity.x) < 0.6 and absf(d) > 0.4 else 0.0
 	if _parado > 0.12 or not _tem_chao(p + Vector3(s * 0.55, 0, 0)): _parado = -0.3; _pulos += 1; _aperta("pular", 26)
+
+## Sobe pelos degraus de tinta: do chão para o primeiro, e de um para o outro.
+var _degrau: Node3D                             # o degrau escolhido no chão: no ar ele não troca de ideia
+func _escala(j: PlayerController, p: Vector3) -> void:
+	var y := p.y - Game.nivel.altura(p.x); var l: Array = Game.nivel.lacunas.values().filter(func(g: Node3D) -> bool: return g.que == "degrau" and g.feita and g.visible and absf(g.position.x - Game.missoes.alvo_x) < 5.0 and float(g.d.y) > y + 0.5); l.sort_custom(func(a: Node3D, b: Node3D) -> bool: return float(a.d.y) < float(b.d.y))
+	if j.is_on_floor() or not is_instance_valid(_degrau): _degrau = null if l.is_empty() else l[0]
+	if _degrau == null: _anda(signf(Game.missoes.alvo_x - p.x) if absf(Game.missoes.alvo_x - p.x) > 0.3 else 0.0); return
+	var o: Vector3 = _degrau.position; var s := signf(o.x - p.x); var z := signf(o.z - p.z) if absf(o.z - p.z) > 0.25 else 0.0
+	if not j.is_on_floor(): _anda(s if absf(o.x - p.x) > 0.25 else 0.0, z); return
+	if y < 0.4 and absf(absf(o.x - p.x) - 2.3) > 0.35: _anda(signf(o.x - s * 2.3 - p.x), z); return                     # toma distância
+	if y < 0.4 and z != 0.0: _anda(0.0, z); return
+	_anda(s, z); if y < 0.4 or absf(o.x - p.x) < 2.6: _pulos += 1; _aperta("pular", 26)
 
 ## Vaso, barril ou caixote ao alcance da mão: quebra.
 func _quebra(j: PlayerController, p: Vector3, s: float) -> bool:
@@ -340,7 +396,10 @@ func _luta_(dt: float) -> void:
 	var j := Game.jogador; var c := Game.combate; var p := j.global_position; var e := c.alvo_de(p, j.lado, 60.0)
 	if Game.pedido("cai") and _quedas == 0 and not (e and e.tipo == "ladrao"):           # de propósito: apanha sem se defender (o ladrão não bate)
 		j.vida = minf(j.vida, 5.0); _anda(signf(e.global_position.x - p.x) if e and absf(e.global_position.x - p.x) > 1.0 else 0.0); return
+	if _de_noite(p, true): return
 	if e == null: _anda(0); return
+	var claro := e.clara > 0.5 or not Game.missoes.noite.ativa
+	for q: InkEnemy in c.inimigos: if q.vivo() and q.estado == "sopra": e = q; claro = true
 	var d := e.global_position - p; var l := absf(d.x) - e.raio; var perigo := e.estado in ["golpe", "salto", "avisa_corre", "corre", "esmaga", "varre", "arma", "bote", "mira"] and l < 4.2
 	for o in c.orbes: if o.hostil and o.global_position.distance_to(j.centro()) < 2.6: perigo = true
 	if perigo and not _em_perigo: _perigos += 1
@@ -354,7 +413,12 @@ func _luta_(dt: float) -> void:
 	for i in 4:                                                                          # entre as páginas prontas, a que o monstro mais teme
 		var pg := Game.invocacoes.atalho(i); if pg == "" or Game.invocacoes.impede(pg) != "" or _t_passo <= 1.5: continue
 		var v := Weakness.quanto(e.tipo, pg); if v > nota: nota = v; qual = i
+	if not claro and Game.tem("lanterna") and Game.invocacoes.ativa("lanterna") == null: qual = Game.dados.atalhos.find("lanterna"); if Game.invocacoes.impede("lanterna") != "": qual = -1
 	if qual >= 0: _aperta("pagina_%d" % (qual + 1))
+	if not claro:                                                                         # bater no escuro não adianta: espera na luz, ou leva a luz até ele
+		var fica := _luz_perto(e.global_position.x); if Game.invocacoes.ativa("lanterna") if Game.tem("lanterna") else false: fica = e.global_position.x
+		if fica == INF: fica = p.x - signf(d.x) * 2.0
+		_anda(signf(fica - p.x) if absf(fica - p.x) > 1.2 else 0.0, -signf(p.z) if absf(p.z) > 0.5 else 0.0); return
 	if l > 2.3: _anda(signf(d.x), signf(d.z) if absf(d.z) > 0.6 else 0.0)
 	else:
 		_anda(0.0 if signf(d.x) == j.lado else signf(d.x), signf(d.z) if absf(d.z) > 0.6 else 0.0)

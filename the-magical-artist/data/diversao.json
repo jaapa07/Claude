@@ -19,8 +19,8 @@
 			"devolve": {"nome": "devolver", "icone": "devolve", "vale": ["devolvido"]}
 		},
 		"monstros": {
-			"mancha_viva": {"jeito": "rápida", "teme": ["corte", "onca", "golem"], "aguenta": ["ponta", "espada", "olho"]},
-			"olho": {"jeito": "de longe", "teme": ["devolve", "onca", "mancha_viva"], "aguenta": ["defensor", "golem"]},
+			"mancha_viva": {"jeito": "rápida", "teme": ["corte", "onca", "golem", "lanterna"], "aguenta": ["ponta", "espada", "olho"]},
+			"olho": {"jeito": "de longe", "teme": ["devolve", "onca", "mancha_viva"], "aguenta": ["defensor", "golem", "lanterna"]},
 			"golem": {"jeito": "pesado", "teme": ["ponta", "espada", "defensor", "olho"], "aguenta": ["corte", "onca", "mancha_viva"]},
 			"caco": {"como": "golem"}
 		}
@@ -45,7 +45,15 @@
 		"lembra": "%s: agora você tem com o que abrir. Está no livro.",
 		"lembra_mais": "%s e mais %d: agora você tem com o que abrir. Está no livro."
 	},
+	"noite": {
+		"lento": 0.6, "dura": 62.0, "reaviva": 0.45, "sopro": 2.3, "folga": 6.0, "dispara": 9.0, "molhado": 16.0,
+		"segura_a": 2.1, "segura_dano": 7.0, "segura_seg": 4.5, "gotas_seg": 13.0, "estrela_seg": 11.0,
+		"passou": "passou direto", "segura": "Por aqui, não!", "acenda": "Acenda uma lanterna!", "perdeu": "Ficou tudo escuro. De novo, e perto da luz.",
+		"quebrada": "Quebrada", "seca": "Molhe o pincel no Azul", "dica": "Molhar o pincel no Azul", "dica_toque": "Toque no tinteiro para molhar o pincel", "chame": "Chamar a Lanterna"
+	},
 	"ensina": {
+		"sem_luz": "Sem luz eu não seguro ninguém. Acenda uma, qualquer uma!",
+		"tinteiro": "O Azul lembra como as coisas eram. Encoste em algo quebrado.",
 		"bau": "Baú de tinta está sempre vazio. Termine o traço, e o que você pintar lá dentro é seu.",
 		"lacre_bau": "Este lacre tem dono. Quando o desenho dele for seu, ele abre. Anotei no livro.",
 		"lacre_portao": "Fechado com tinta, abre com tinta. Falta conhecer o desenho. Anotei no livro.",

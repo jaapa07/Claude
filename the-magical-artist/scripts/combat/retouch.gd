@@ -42,6 +42,7 @@ func solta() -> bool:
 func _tenta() -> void:
 	if not dono.livre() or dono.estado != PlayerController.LIVRE or not dono.is_on_floor(): return      # no meio de um pulo ou de uma esquiva: espera
 	_negou = true
+	if Game.missoes and Game.missoes.noite.quer_azul(dono.global_position): dono.molha(); return      # perto de uma coisa quebrada, o livro aberto é o tinteiro
 	if not precisa():                                                                         # inteiro, não há o que retocar: quem segura também quer o livro
 		if _toque: Game.hud.livro.abre()
 	elif not pode(): Game.aviso.emit("Falta tinta"); Sound.toca("nega", -6.0)

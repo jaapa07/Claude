@@ -16,6 +16,20 @@ Quem executa: `scripts/progression/mission_manager.gd`. Cada missão é um ponto
 | `quedas` | o que a Tinta diz quando o Sakray cai em luta (uma por vez) |
 | `missoes` | lista de `{id, titulo, inicio: {x}, passos: [...]}` |
 
+## Um capítulo novo
+
+O capítulo 1 é `data/missoes/mundo1.json`; os outros são `cap02.json`, `cap03.json` e assim por diante. Basta criar o arquivo: quando o capítulo anterior termina, o jogo salva, oferece "Continuar" e abre o seguinte. Páginas, rostos, traços, tinteiros, fechaduras, níveis e o que foi pintado na vila atravessam. Quem escreve o arquivo pode somar estes campos:
+
+| Campo | O que é |
+|---|---|
+| `fase` | a fase de `data/fases/` onde ele acontece (o capítulo 2 usa `mundo1` de novo) |
+| `forca` | `vida` e `dano` dos monstros e `brilho` (quanto cada golpe enche a pintura especial), em vezes. Capítulo 1 = 1 |
+| `lacunas`, `lampadas` | as que só existem neste capítulo; a lacuna fica escondida até o passo dela |
+| `gente` | onde cada pessoa está quando o capítulo abre |
+| `fim` | `frase`: a linha pintada na tela do fim |
+
+O `inicio` de cada missão aceita, além de `x` e `lado`: `noite` (0 dia, 1 noite), `gente` (`[quem, x, z, lado, altura]`), `lampadas` (`{praca_1: "acesa"}`; também `apagada`, `quebrada` e `azul`) e `muro`. É o que deixa começar em qualquer missão com o mundo certo. O `id` da missão não se repete entre capítulos.
+
 `x` é a posição ao longo do caminho, em metros. `z` é a profundidade: negativo vai para o fundo. A altura do chão é calculada pelo jogo.
 
 ## Nomes
@@ -38,13 +52,16 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 
 | Passo | Campos |
 |---|---|
-| `ir` | `x`; `raio` (0.5); `perto: true` se passar do ponto não vale |
+| `ir` | `x`; `raio` (0.5); `perto: true` se passar do ponto não vale; `alto`: só vale a esta altura do chão (é para subir) |
 | `luta` | `arena: [x1, x2]`, `ondas: [[[monstro, x, z], ...], ...]`; `dist` da câmera, `musica`, `depois` (música seguinte), `volta_x` (onde recomeça) |
 | `chefe` | `quem`, `x`, `z`, `arena`, `volta_x`; `objetivo` (texto durante a luta); `entrada` (falas), `cenas: [{nome, vida, ...}]` (cena única quando a vida dele chega na fração `vida`) |
 | `perseguicao` | `arena`, `x`, `z`, `rota` (os x entre os quais ele corre), `toques` (3): um respingo foge com alguma coisa e devolve quando é alcançado |
 | `lacuna` | `id`, `voz: [quem, texto]`: espera ele chegar à falha do mundo (lista `lacunas` da fase) e a pinta com o dedo |
 | `quebra` | `grupo` (peças de `data/brindes` com esse grupo), `dica`: só segue depois que ele quebrar tudo |
-| `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz |
+| `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz; `toque` (texto no celular), `pagina` (com `acao: "pagina"`) |
+| `lampada` | `que`: `acende` ou `refaz` (o jogador pinta; `id`, ou `ids` para mais de uma), `apaga` ou `quebra` (acontece sozinho) |
+| `defesa` | `arena`, `postes` (lanternas a manter), `seg` até acabar, `dura` (segundos de cada chama), `ondas: [{em, quem, voz, sobra}]`, `ajudas: [{quem, que}]` (`segura`, `gotas`, `estrela`), `avisos: [{apagada, seg, quem, texto}]`, `amanhece: true` |
+| `rastro` | `pontos: [[x, z], ...]`, `falas: {"2": [quem, texto]}`: marcas que só aparecem dentro da luz |
 
 Quem cai em luta volta com a vida cheia e repete a mesma luta.
 
@@ -86,7 +103,10 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 | `musica` | `nome` (`exploracao`, `combate`, `chefe`, `triste` ou vazio), `seg` |
 | `interior` | `peca`, `meio`, `x`, `z`, `z0`, `z1`, `dist`, `cam`; `sai: true` volta para fora |
 | `pagina` | `nome`; `mostra: false` ganha sem o cartão |
-| `ganha` | `que` (`tinta`, `vida`, `especial`, `cura`), `quanto` |
+| `ganha` | `que` (`tinta`, `vida`, `especial`, `cura`), `quanto`; ou `que: "tinteiro"`, `cor` |
+| `noite` | `k` (0 a 1), `seg`, `espera` |
+| `muda` | troca o mundo atrás de uma pincelada: `x`, `lado`, `gente`, `noite`, `lampadas`, `seg`, `escuro`; `cobre: false` muda à vista |
+| `uivo` | um uivo ao longe |
 | `gente` | põe alguém no caminho no meio da missão |
 | `muro` | `x`: até onde o Sakray pode ir (sem `x`, livre) |
 | `espera`, `salvar`, `fim` | `seg`; os outros não têm campos |
@@ -121,6 +141,8 @@ godot --headless --path . --fixed-fps 60 -- --robo
 
 | Opção | O que faz |
 |---|---|
+| `--capitulo=2` | joga esse capítulo, com o que já teria ganho antes |
+| `--segue` | no fim do capítulo escolhe "Continuar" e joga o seguinte |
 | `--missao=5` | começa na missão 5 (a primeira é 0) |
 | `--ate=rio` | para quando a missão `rio` termina |
 | `--continua` | escolhe "Continuar" no menu (testa o jogo salvo) |
@@ -148,6 +170,7 @@ Valem na linha de comando (`-- --nome`) e no endereço da página (`?nome`).
 
 | Opção | O que faz |
 |---|---|
+| `capitulo=N` | abre esse capítulo |
 | `missao=N` | começa direto em uma missão, com o que já teria ganho |
 | `toque` | mostra os botões de toque no computador |
 | `area=e,t,d,b` | simula a área segura do celular (esquerda, topo, direita, base) |

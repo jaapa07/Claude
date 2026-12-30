@@ -198,6 +198,29 @@ Todo baú mostra três contornos; o jogador escolhe um e pinta. Quem pula a cena
 
 No fim da Parte 1, se ficou algo fechado, o menu oferece "Continuar explorando". Os textos dessa parte estão em `data/missoes/mundo1.json`, "depois"; os nomes dos lugares, em "lugares".
 
+## Noite e luz segura (`noite`)
+
+De noite, um monstro fora da luz é um vulto: o golpe passa por ele e o dele acerta. Dentro da luz ele fica lento e o golpe conta. Tiro devolvido e a pintura especial acertam em qualquer lugar.
+
+- **Lanterna:** acender é fechar um círculo com o dedo. A chama gasta; quando fraca, a tela oferece "Reavivar". A refeita com o Azul não gasta.
+- **Olho da Tinta:** de noite ele procura uma lanterna, para na luz, puxa o ar e sopra. Um golpe interrompe.
+- **Breu** (`data/enemies/breu.tres`): escuridão coalhada que fecha o caminho. Só quebra dentro da luz.
+- **Defesa:** se todas as lanternas ficam apagadas por `folga` segundos, a onda recomeça como estava, com a vida cheia. Onda vencida cedo adianta o relógio (`dispara` vezes mais depressa).
+- **Quem ajuda:** o `guardiao` segura um monstro, a `menina` joga gotas de tinta, o `menino` conta uma estrela e ela cai iluminando o chão por 5 segundos.
+- **Página Lanterna:** uma luz que anda com o Sakray e vai na frente quando ele guia a arma.
+- **Tinteiro Azul:** perto de algo quebrado, segurar o livro (ou tocar no tinteiro, ou F) molha o pincel por `molhado` segundos.
+
+| valor | o que faz |
+|---|---|
+| `lento` | velocidade do monstro dentro da luz |
+| `dura` | segundos de uma chama cheia durante a defesa |
+| `reaviva` | abaixo desta carga a tela oferece "Reavivar" |
+| `sopro` | segundos que o Olho leva para apagar |
+| `segura_a`, `segura_dano`, `segura_seg` | distância, dano e intervalo da ajuda do `guardiao` |
+| `gotas_seg`, `estrela_seg` | intervalo das outras duas ajudas |
+
+`tools/testes/noite.gd` confere tudo isto: `--robo --capitulo=2 --missao=1 --criterios=res://tools/testes/noite.gd`.
+
 ## Explicações (`ensina`)
 
 A Tinta fala cada uma destas frases uma vez por jogo salvo, na primeira vez em que a novidade acontece.
