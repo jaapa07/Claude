@@ -12,7 +12,8 @@ var _ponta := Vector2.ZERO
 var _anda := 0.0
 var destaque := ""                             # botão que a dica está ensinando
 var _t := 0.0
-signal pediu_livro
+signal apertou_livro
+signal soltou_livro(foi_o_dedo: bool)          # falso: uma cena ou outra janela tomou a tela
 signal pediu_pausa
 
 func _init() -> void: UiKit.cheio(self)
@@ -37,8 +38,9 @@ func _descansa() -> void:
 
 func _notification(o_que: int) -> void: if o_que == NOTIFICATION_APPLICATION_FOCUS_OUT or o_que == NOTIFICATION_WM_WINDOW_FOCUS_OUT: solta()
 
-func _larga(d: Dictionary) -> void:
-	if d.tipo == "botao" and d.acao not in ["livro", "pausa"]: Input.action_release(d.acao)
+func _larga(d: Dictionary, dedo := false) -> void:
+	if d.tipo == "botao" and d.acao == "livro": soltou_livro.emit(dedo)
+	elif d.tipo == "botao" and d.acao != "pausa": Input.action_release(d.acao)
 	elif d.tipo == "pagina": Input.action_release("pagina_%d" % (d.i + 1))
 	elif d.tipo == "dir": Game.toque_dir = Vector2.ZERO; _ponta = _base
 
@@ -48,7 +50,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
 		if e.pressed and vale and _comeca(e.index, e.position): get_viewport().set_input_as_handled()
 		elif not e.pressed and _dedos.has(e.index):
-			_larga(_dedos[e.index]); _dedos.erase(e.index)
+			_larga(_dedos[e.index], vale); _dedos.erase(e.index)
 			if vale: get_viewport().set_input_as_handled()
 	elif e is InputEventScreenDrag:
 		if not _dedos.has(e.index) and vale: _direcional(e.index, e.position - e.relative)                   # o dedo já estava na tela quando a cena acabou
@@ -66,7 +68,7 @@ func _comeca(i: int, p: Vector2) -> bool:
 		if d < 1.35 and d < nota: nota = d; melhor = a
 	if melhor != "":
 		_bot[melhor].p = 1.0; _dedos[i] = {"tipo": "botao", "acao": melhor}
-		if melhor == "livro": pediu_livro.emit()
+		if melhor == "livro": apertou_livro.emit()
 		elif melhor == "pausa": pediu_pausa.emit()
 		else: Input.action_press(melhor)
 		return true
@@ -126,5 +128,7 @@ func _draw() -> void:
 			cor = Color("1e6fd0"); alfa = 0.95; rr *= 1.0 + 0.05 * sin(_t * 6.0)
 		elif a == "atacar": cor = Color("16308c"); alfa = 0.78
 		elif a in ["pausa", "livro"]: alfa = 0.72
+		var enche: float = Game.jogador.retoque.fracao() if a == "livro" and Game.jogador else 0.0
+		if enche > 0.0: draw_arc(c, rr + 15, 0, TAU, 48, Color(UiKit.TINTA, 0.55), 15.0, true); draw_arc(c, rr + 15, -PI / 2, -PI / 2 + TAU * enche, 48, Color("8fe6ff"), 10.0, true)
 		if a == destaque: draw_arc(c, rr + 10 + 7 * sin(_t * 6.0), 0, TAU, 48, Color("ffe08a"), 7.0, true)
 		draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.24, Vector2.ONE * rr * 2.48), false, Color(0.96, 0.93, 0.85, 0.30 + 0.5 * float(b.p))); draw_texture_rect(bola, Rect2(c - Vector2.ONE * rr * 1.15, Vector2.ONE * rr * 2.3), false, Color(cor.lightened(0.25 * float(b.p)), alfa)); var i := rr * (0.62 if a != "atacar" else 0.68); draw_texture_rect(UiKit.icone(Hud.icone_de(a) if a == "atacar" else b.icone), Rect2(c - Vector2.ONE * i, Vector2.ONE * i * 2), false, Color(UiKit.PAPEL, 0.95))

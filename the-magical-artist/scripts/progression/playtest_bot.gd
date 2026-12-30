@@ -113,7 +113,7 @@ func _fecha(cod: int) -> void:
 	if _pula: print("cenas puladas: %d" % _cenas_puladas)
 	if _ritmo: _conta_ritmo()
 	print("pelo caminho: %d coisas quebradas, %d gotas de cor (%d douradas), %d tufos cortados, %d desenhos: %s" % [_quebrou, _gotas, d.douradas, Game.combate.capim.cortados if Game.combate and Game.combate.capim else 0, d.lacunas.size(), d.lacunas])
-	print("traço vivo: x%d no melhor momento | esquivas por um fio: %d" % [Game.combate.traco.melhor if Game.combate else 0, _por_um_fio]); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
+	print("traço vivo: x%d no melhor momento | esquivas por um fio: %d | retoques: %d" % [Game.combate.traco.melhor if Game.combate else 0, _por_um_fio, Game.jogador.retoque.vezes if Game.jogador else 0]); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
 
 # ---------------------------------------------------------------- ritmo: quanto tempo as mãos ficam paradas
 func _liga_brindes() -> void:
@@ -146,11 +146,15 @@ func _segura(a: String, sim: bool) -> void:
 	elif not sim and ja: _solta(a)
 
 func _poe(a: String) -> void:
-	if _dedos: var n := 1 + ["atacar", "pular", "esquivar", "defender", "especial"].find(a) if not a.begins_with("pagina") else 6 + int(a.right(1)); n = 11 if a == "usar" else n; _na_tela[a] = n; _dedo(n, _lugar_de(a), true)
+	if _dedos: var n := 1 + ["atacar", "pular", "esquivar", "defender", "especial"].find(a) if not a.begins_with("pagina") else 6 + int(a.right(1)); n = 11 if a == "usar" else 14 if a == "livro" else n; _na_tela[a] = n; _dedo(n, _lugar_de(a), true)
+	elif a == "livro": _tecla(a, true)                                                      # o livro escuta o aperto e o soltar, não o estado
 	else: Input.action_press(a)
 
+func _tecla(a: String, v: bool) -> void: var e := InputEventAction.new(); e.action = a; e.pressed = v; Input.parse_input_event(e)
+
 func _solta(a: String) -> void:
-	if not _dedos: Input.action_release(a)
+	if not _dedos and a == "livro": _tecla(a, false)
+	elif not _dedos: Input.action_release(a)
 	elif _na_tela.has(a): _dedo(_na_tela[a], _lugar_de(a), false); _na_tela.erase(a); _soltos[a] = true
 
 func _lugar_de(a: String) -> Vector2: var h := Game.hud; return h.cartas[int(a.right(1)) - 1].get_global_rect().get_center() if a.begins_with("pagina") else h.toque._bot[a].c
@@ -247,9 +251,16 @@ func _convite() -> bool:
 	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + 1; if _teima[k] == 4: diz("DEFEITO: apertou Pintar e nada aconteceu")
 	return true
 
+## Ferido e com o monstro longe: segura o livro até ficar inteiro.
+func _retoca(j: PlayerController, longe: bool) -> bool:
+	var r := j.retoque; var quer: bool = longe and j.is_on_floor() and r.pode() and j.vida < Game.dados.vida_max * (0.95 if r.fazendo else 0.55)
+	_segura("livro", quer); if quer: _anda(0); _mao("retoque")
+	return quer
+
 func _segue(dt: float) -> void:
 	if _convite(): return
-	_segura("defender", false); var j := Game.jogador; var x := Game.missoes.alvo_x; var p := j.global_position
+	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
+	var x := Game.missoes.alvo_x; var p := j.global_position
 	if x == INF: _anda(0); return
 	var d := x - p.x; var s := signf(d); _anda(s if absf(d) > 0.25 else 0.0, -signf(p.z) if absf(p.z) > 0.35 else 0.0)
 	if not j.is_on_floor(): _parado = 0.0; return
@@ -279,8 +290,8 @@ func _luta_(dt: float) -> void:
 	if perigo and not _em_perigo: _perigos += 1
 	_em_perigo = perigo
 	if perigo and _perigos % 4 == 0: _segura("defender", false); _aperta("esquivar"); return      # às vezes ele prefere esquivar
-	_segura("defender", perigo); if perigo: _anda(0); return
-	if _convite(): return
+	_segura("defender", perigo); if perigo: _segura("livro", false); _anda(0); return
+	if _convite() or _retoca(j, l > 3.6 and not perigo): return
 	if j.brilho >= 100.0 and l < 9.0 and j.is_on_floor(): if not _toque.has("especial") and float(_pausa.get("especial", 0.0)) <= 0.0: _especiais += 1; _aperta("especial")
 	if _toque.has("especial"): return
 	for i in 4:

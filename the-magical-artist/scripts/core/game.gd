@@ -147,5 +147,5 @@ func direcao() -> Vector2: return toque_dir if toque_dir != Vector2.ZERO else In
 
 ## Como se pede uma ação: a tecla no computador, o nome do botão na tela do celular.
 func tecla(acao: String) -> String:
-	const TECLAS := {"mover": "A / D", "pular": "Espaço", "esquivar": "Shift", "atacar": "clique ou J", "defender": "botão direito ou K", "especial": "R", "livro": "Q", "pagina": "1 a 4", "usar": "E"}
+	const TECLAS := {"mover": "A / D", "pular": "Espaço", "esquivar": "Shift", "atacar": "clique ou J", "defender": "botão direito ou K", "especial": "R", "livro": "Q", "retocar": "segure Q", "pagina": "1 a 4", "usar": "E"}
 	return "" if toque else TECLAS.get(acao, "")

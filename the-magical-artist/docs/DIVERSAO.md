@@ -55,6 +55,17 @@ Quem cai volta a jogar em cerca de um segundo e meio, com a vida cheia, sem menu
 | `resto` | segundos que o cartão ainda fica por cima do jogo que já recomeçou |
 | `surdo` | segundos, desde a queda, em que os botões não adiantam (quem ainda estava batendo não pula sem querer) |
 
+## Retoque (`retoque`)
+
+A mesma tinta que luta também cura. Segurar o livro (Q; no celular, o botão do livro, com um anel que enche): o Sakray vira desenho a lápis e o pincel grande dá voltas nele, enchendo o contorno de tinta dos pés à cabeça. Ele fica parado e pode ser ferido: um golpe, uma esquiva ou qualquer outro comando interrompe, e aí a tinta não se gasta. Continuando a segurar, começa outro. Toque curto abre o livro; com a vida cheia, segurar também abre. A Tinta ensina uma vez, quando a vida cai da metade.
+
+| valor | o que faz |
+|---|---|
+| `espera` | segundos até o aperto deixar de ser um toque |
+| `seg` | segundos de cada retoque |
+| `custo`, `cura` | tinta que gasta e vida que volta |
+| `ensina` | parte da vida abaixo da qual a dica aparece pela primeira vez |
+
 ## Pincelada (`pincelada`)
 
 O golpe do próprio pincel, enquanto não existe arma nenhuma: dois arcos curtos de tinta. Quebra o que está no caminho, corta capim e estoura respingos. Assim que a primeira arma nasce do papiro, "atacar" passa a ser ela.

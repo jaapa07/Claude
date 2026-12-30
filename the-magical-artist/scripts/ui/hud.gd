@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## A interface inteira: o que aparece no jogo e as telas da história. As missões só falam com esta classe.
 
-const ICONES := {"mover": "mao", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol", "ir": "seta", "usar": "pincel"}
+const ICONES := {"mover": "mao", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "retocar": "livro", "especial": "sol", "ir": "seta", "usar": "pincel"}
 var area := Control.new()
 var jogo := Control.new()
 var heroi := HeroPanel.new()
@@ -60,7 +60,7 @@ func _ready() -> void:
 	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
 	for c: Control in [voz, fala_, livro, conquista, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
 	pular.pediu.connect(pula_cena)
-	toque.cartas = cartas; toque.pediu_livro.connect(func() -> void: livro.abre()); toque.pediu_pausa.connect(pede_pausa); Game.aviso.connect(aviso); Game.mudou.connect(_cartas); get_viewport().size_changed.connect(_arruma); process_mode = Node.PROCESS_MODE_ALWAYS
+	toque.cartas = cartas; toque.apertou_livro.connect(func() -> void: Game.jogador.retoque.aperta()); toque.soltou_livro.connect(_solta_livro); toque.pediu_pausa.connect(pede_pausa); Game.aviso.connect(aviso); Game.mudou.connect(_cartas); get_viewport().size_changed.connect(_arruma); process_mode = Node.PROCESS_MODE_ALWAYS
 	for c: Node in [jogo, voz, fala_, toque, livro, conquista, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_arruma.call_deferred()
 
@@ -97,8 +97,12 @@ func _unhandled_input(e: InputEvent) -> void:
 	if fala_.aberta():
 		if e is InputEventMouseButton and e.device == InputEvent.DEVICE_ID_EMULATION: return
 		if (e is InputEventScreenTouch and e.pressed) or e.is_action_pressed("atacar") or e.is_action_pressed("usar") or e.is_action_pressed("pular"): get_viewport().set_input_as_handled(); fala_.avanca()
-	elif e.is_action_pressed("livro") and em_jogo and not Game.cena and not get_tree().paused: get_viewport().set_input_as_handled(); livro.abre()
+	elif e.is_action_pressed("livro") and em_jogo and not Game.cena and not get_tree().paused: get_viewport().set_input_as_handled(); Game.jogador.retoque.aperta()
+	if e.is_action_released("livro"): _solta_livro(true)
 	if e.is_action_pressed("pausa") and em_jogo and not pausa.visible: get_viewport().set_input_as_handled(); pede_pausa()
+
+## Toque curto abre o livro; segurar é o retoque, e aí soltar não abre nada.
+func _solta_livro(foi_o_dedo: bool) -> void: if Game.jogador and Game.jogador.retoque.solta() and foi_o_dedo and em_jogo and not Game.cena and not get_tree().paused: livro.abre()
 
 func pede_pausa() -> void: if em_jogo and not livro.aberto and not historia.visible and not conquista.visible and not pincel.coberta: toque.solta(); pausa.abre()
 
@@ -123,7 +127,7 @@ func dica(acao: String, texto: String) -> void:
 	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; var y := area.size.y - m.w - (92 if not _chefe.visible else 176)
 	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); _dica.add_child(UiKit.figura(UiKit.icone(icone_de(acao)), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
 	if k != "": _dica.add_child(UiKit.figura(UiKit.tx("placa_b.png"), Rect2(x + 78, y + 17, w1 + 4, 42), UiKit.TINTA)); var a := UiKit.rotulo(k, 24, UiKit.PAPEL); a.position = Vector2(x + 96, y + 21); _dica.add_child(a)
-	var b := UiKit.rotulo(texto, 27, UiKit.TINTA); b.position = Vector2(x + 90 + w1, y + 19); _dica.add_child(b); _dica_acao = acao; toque.destaque = {"segurar": "atacar"}.get(acao, acao); if _dica_tw: _dica_tw.kill()
+	var b := UiKit.rotulo(texto, 27, UiKit.TINTA); b.position = Vector2(x + 90 + w1, y + 19); _dica.add_child(b); _dica_acao = acao; toque.destaque = {"segurar": "atacar", "retocar": "livro"}.get(acao, acao); if _dica_tw: _dica_tw.kill()
 	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25); _dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
 
 ## Enquanto nenhuma arma existe, quem bate é o pincel.
@@ -150,6 +154,7 @@ func _confere_dica() -> void:
 		"segurar": fez = Game.jogador and Game.jogador.arma.estado == MindWeapon.GUIA
 		"pagina": fez = Game.invocacoes and not Game.invocacoes.ativos.is_empty()
 		"livro": fez = livro.aberto
+		"retocar": fez = Game.jogador and Game.jogador.retoque.fazendo
 		_: fez = InputMap.has_action(a) and Input.is_action_just_pressed(a)
 	if not fez: return
 	_dica_acao = "" ; toque.destaque = ""; if _dica_tw: _dica_tw.kill()

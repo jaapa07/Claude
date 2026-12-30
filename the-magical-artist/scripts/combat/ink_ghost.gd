@@ -21,9 +21,20 @@ func centro() -> Vector3: return global_position + Vector3(0, 0.95, 0)
 
 ## Copia a pose de agora. `fica`: segundos inteira; `dur`: segundos para se desfazer.
 func deixa(c: HeroBody, fica := 0.12, dur := 0.6, cor := Color("2a6cff"), borda := Color("6be1ff")) -> void:
-	global_transform = c.global_transform; _t = 0.0; _fica = fica; _dur = dur; visible = true; set_process(true)
+	_copia(c); _t = 0.0; _fica = fica; _dur = dur; visible = true; set_process(true)
+	for m in _mats: InkMaterials.ajusta(m, "portal", Vector4.ZERO); InkMaterials.ajusta(m, "some", 0.0); InkMaterials.ajusta(m, "cor", borda); m.set_shader_parameter("borda", borda); m.set_shader_parameter("plano", cor)
+
+func _copia(c: HeroBody) -> void:
+	global_transform = c.global_transform
 	for i in _skel.get_bone_count(): _skel.set_bone_pose_position(i, c.skel.get_bone_pose_position(i)); _skel.set_bone_pose_rotation(i, c.skel.get_bone_pose_rotation(i)); _skel.set_bone_pose_scale(i, c.skel.get_bone_pose_scale(i))
-	for m in _mats: InkMaterials.ajusta(m, "some", 0.0); InkMaterials.ajusta(m, "cor", borda); m.set_shader_parameter("borda", borda); m.set_shader_parameter("plano", cor)
+
+## A tinta o veste até a altura `h`, um dedo à frente dele e na mesma pose. Chame a cada quadro; `desfaz` termina.
+func veste(c: HeroBody, h: float) -> void:
+	_copia(c); var y := global_position.y + h; global_position.z += 0.05; visible = true; set_process(false)
+	for m in _mats: InkMaterials.ajusta(m, "some", 0.0); InkMaterials.ajusta(m, "portal", Vector4(0, -1, 0, -y)); InkMaterials.ajusta(m, "cor", Color("8fe6ff")); m.set_shader_parameter("borda", Color("6be1ff")); m.set_shader_parameter("plano", Color("1f56e0"))
+
+func desfaz(seg: float) -> void:
+	if visible: _t = 0.0; _fica = 0.0; _dur = seg; set_process(true)
 
 func _process(dt: float) -> void:
 	_t += dt; var u := clampf((_t - _fica) / maxf(_dur, 0.01), 0.0, 1.0)

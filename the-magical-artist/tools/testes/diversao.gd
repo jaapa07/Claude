@@ -3,7 +3,7 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "volta", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
+const ITENS := ["combo", "esquiva", "volta", "retoque", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
 var pasta := ""
 
 func _roda() -> void:
@@ -121,6 +121,31 @@ func _t_volta() -> void:
 		Game.dados.marcas = {}; var o := await _boneco("onca", 4.0); Game.hud.chefe(o, 0.55); await _seg(1.2); o.vida = o.vida_max * 0.47; await _seg(0.4); await _foto("volta_marca_0"); o.vida = o.vida_max * 0.42; await _seg(0.30); await _foto("volta_marca_1"); Game.hud.chefe(null); await _limpa()
 
 func _tecla(v: bool) -> InputEventKey: var t := InputEventKey.new(); t.keycode = KEY_H; t.physical_keycode = KEY_H; t.pressed = v; return t
+
+# ---------------------------------------------------------------- retoque: a mesma tinta que cura
+func _aperta_livro(v: bool) -> void: var a := InputEventAction.new(); a.action = "livro"; a.pressed = v; Input.parse_input_event(a)
+
+func _t_retoque() -> void:
+	var r := j.retoque; var liv := Game.hud.livro; var ok := true; var d: Array[String] = []; var ens: Array = Game.dados.ensinos.duplicate(); Game.dados.vida_max = 100.0; j.tinta.maximo = 100.0; Game.dados.ensinos.erase("retoque"); await _limpa(); await _seg(0.6)
+	j.vida = 60.0; j.tinta.valor = 90.0; _aperta_livro(true); await _seg(0.08); _aperta_livro(false); await _seg(0.1); var abriu := liv.aberto; liv.fecha(); await _seg(0.4); d.append("toque curto %s o livro" % ("abre" if abriu else "NÃO abre")); ok = ok and abriu and j.vida == 60.0
+	j.vida = 45.0; await _seg(0.2); var ensinou: bool = "retoque" in Game.dados.ensinos and Game.hud._dica_acao == "retocar"; j.vida = 60.0; j.tinta.valor = 90.0; var x0 := j.global_position.x; _aperta_livro(true); Input.action_press("direita"); var s := 0.0; var f_max := 0.0
+	while j.vida <= 60.0 and s < 3.0: await _quadro(); s += 1.0 / 60.0; f_max = maxf(f_max, r.fracao())
+	Input.action_release("direita"); var gastou := 90.0 - j.tinta.valor; _aperta_livro(false); await _seg(0.3); var andou := absf(j.global_position.x - x0)
+	d.append("ensina na metade: %s; segurar cura %.0f em %.2f s, gasta %.0f, anel até %.2f, andou %.2f m" % [ensinou, j.vida - 60.0, s, gastou, f_max, andou]); ok = ok and ensinou and is_equal_approx(j.vida, 88.0) and s > 0.8 and s < 1.1 and gastou > 24.0 and f_max > 0.9 and andou < 0.9 and not liv.aberto and not r.fazendo
+	j.vida = 30.0; j.tinta.valor = 95.0; _aperta_livro(true); await _seg(2.3); _aperta_livro(false); await _seg(0.3); d.append("segurando 2,3 s: vida 30 → %.0f" % j.vida); ok = ok and is_equal_approx(j.vida, 86.0)
+	j.vida = 60.0; j.tinta.valor = 90.0; j.inv = 0.0; _aperta_livro(true); await _seg(0.6); var fazia := r.fazendo; j.recebe(8.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.8); _aperta_livro(false); d.append("ferido no meio: vida %.0f, tinta %.0f" % [j.vida, j.tinta.valor]); ok = ok and fazia and is_equal_approx(j.vida, 52.0) and j.tinta.valor >= 89.0 and not r.fazendo; await _seg(0.9)
+	j.vida = 60.0; j.tinta.valor = 90.0; _aperta_livro(true); await _seg(0.5); fazia = r.fazendo; Input.action_press("esquivar"); await _seg(0.05); Input.action_release("esquivar"); var fugiu := j.estado == PlayerController.ESQUIVA and not r.fazendo; _aperta_livro(false); await _seg(0.7); d.append("a esquiva %s dele" % ("sai" if fugiu else "NÃO sai")); ok = ok and fazia and fugiu
+	j.vida = 60.0; j.tinta.valor = 12.0; _aperta_livro(true); await _seg(0.5); fazia = r.fazendo; _aperta_livro(false); await _seg(0.1); d.append("sem tinta: %s" % ("nada" if not fazia and not liv.aberto else "DEU ALGO")); ok = ok and not fazia and not liv.aberto and is_equal_approx(j.vida, 60.0)
+	j.vida = 100.0; j.tinta.valor = 90.0; _aperta_livro(true); await _seg(0.4); abriu = liv.aberto; _aperta_livro(false); await _seg(0.1); ok = ok and abriu and liv.aberto; liv.fecha(); d.append("inteiro, segurar %s o livro" % ("abre" if abriu else "NÃO abre")); await _seg(0.4)
+	_nota(ok, "retoque", "; ".join(d))
+	if pasta != "":
+		for l: float in [1.0, -1.0]:
+			j.aparece(base, l); j.vida = 40.0; j.tinta.valor = 90.0; await _seg(0.5); _aperta_livro(true); var k := 0; var antes := 0.0
+			for q: float in [0.32, 0.52, 0.72, 0.88, 1.02, 1.25]:
+				await _seg(q - antes); antes = q; if q > 1.0: _aperta_livro(false)
+				await _foto("retoque_%s_%d" % ["d" if l > 0 else "e", k]); k += 1
+			await _seg(0.6)
+	Game.dados.ensinos = ens; j.vida = Game.dados.vida_max; await _limpa()
 
 # ---------------------------------------------------------------- 3. a pincelada de antes da arma
 ## Vasos e caixotes de mentira em volta dele: [peça, x a partir da base, z, giro, escala, altura].

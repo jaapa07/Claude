@@ -21,7 +21,7 @@ func _escolheu(id: String) -> void: fecha(); if id != "continua": pediu.emit(id)
 
 func _comandos() -> void:
 	var w := 500.0; var x := size.x - margem.z - w - 40; var y := 120.0; add_child(UiKit.figura(UiKit.tx("papel_carta.webp"), Rect2(x - 30, y - 34, w + 60, 530))); var t := UiKit.rotulo("Comandos", 36, Color("8c2f22"), "titulo"); t.position = Vector2(x + 18, y - 4); add_child(t)
-	var l := [["mover", "Andar", "polegar esquerdo"], ["atacar", "Invocar a %s (segure: guiar)" % ("arma" if Game.dados.paginas.has("espada") else "lança"), "o botão maior"], ["defender", "Defender (na hora certa: aparar)", "escudo"], ["pular", "Pular", "seta para cima"], ["esquivar", "Esquivar", "setas de lado"], ["pagina", "Chamar uma página", "toque na carta"], ["livro", "Abrir o livro", "livro"], ["especial", "Portal das Luzes, com o círculo cheio", "sol"]]
+	var l := [["mover", "Andar", "polegar esquerdo"], ["atacar", "Invocar a %s (segure: guiar)" % ("arma" if Game.dados.paginas.has("espada") else "lança"), "o botão maior"], ["defender", "Defender (na hora certa: aparar)", "escudo"], ["pular", "Pular", "seta para cima"], ["esquivar", "Esquivar", "setas de lado"], ["pagina", "Chamar uma página", "toque na carta"], ["livro", "Abrir o livro (segure: se retocar)", "livro"], ["especial", "Portal das Luzes, com o círculo cheio", "sol"]]
 	var d := Game.dados; var tem := {"defender": d.arma != "", "pagina": not d.paginas.is_empty(), "especial": d.especial}; l = l.filter(func(q: Array) -> bool: return tem.get(q[0], true))      # só o que ele já sabe fazer
 	if d.arma == "": l[1] = ["atacar", "Bater com o pincel", "o botão maior"]
 	for i in l.size():

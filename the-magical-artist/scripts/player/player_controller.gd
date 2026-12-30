@@ -19,6 +19,7 @@ var arma := MindWeapon.new()
 var pincel := BrushStrike.new()                # o que ele tem antes da primeira arma
 var ag: Node3D:                                # com o que ele bate agora
 	get: return arma if arma.arma else pincel
+var retoque := Retouch.new()                   # segurar o livro: a tinta fecha as feridas
 var tinta: InkResource
 var estado := LIVRE
 var lado := 1.0
@@ -58,7 +59,7 @@ func _ready() -> void:
 	corpo.base("loco", 0.01)
 	arma.dono = self
 	add_child(arma); pincel.dono = self; add_child(pincel)
-	vulto = InkGhost.new(); add_child(vulto)
+	vulto = InkGhost.new(); add_child(vulto); retoque.dono = self; add_child(retoque)
 	tinta = InkResource.new(Game.dados.tinta_max)
 	vida = Game.dados.vida_max
 	Game.jogador = self
@@ -108,7 +109,7 @@ func _physics_process(dt: float) -> void:
 		quer = Game.direcao()
 		if Input.is_action_just_pressed("pular"): _fila_pulo = 0.13
 		if Input.is_action_just_pressed("esquivar") and _pausa_esq <= 0.0: _esquiva(quer)
-		vmax *= ag.freio()
+		vmax *= ag.freio() * retoque.freio()
 	match estado:
 		ESQUIVA:
 			var u := _t / 0.42; velocity.x = _esq.x * (1.0 - 0.55 * u * u); velocity.z = _esq.z * (1.0 - 0.55 * u * u)
