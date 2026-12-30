@@ -2,6 +2,7 @@ shader_type canvas_item;
 // Retrato de quem está preso do outro lado: uma alma quebrada, com as mesmas cores do corpo (quebra.gdshaderinc).
 // estado 0 = silhueta em cacos, fendas violeta e vermelhas; 1 = cacos presos por linhas azuis de tinta, roupa apagada e rosto oco; 2 = a pessoa inteira. De 1 a 2 as fendas fecham em ouro.
 uniform sampler2D ordem : filter_linear;
+varying vec4 v_cor;                         // quanto a caixa de fala está aparecendo: sem isto o rosto ficava solto na tela depois que ela sumia
 uniform float estado = 2.0;
 uniform float cacos = 6.5;
 uniform float semente = 0.0;               // cada pessoa quebra de um jeito
@@ -11,6 +12,8 @@ const vec3 AZUL = vec3(0.10, 0.46, 1.0);
 const vec3 OURO = vec3(1.0, 0.74, 0.28);
 
 vec2 dado(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+
+void vertex() { v_cor = COLOR; }
 
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
@@ -35,5 +38,5 @@ void fragment() {
 	}
 	float seco = texture(ordem, vec2(0.31, UV.y * 1.7)).r * 0.6 + texture(ordem, vec2(0.77, UV.y * 4.3)).r * 0.4;            // os lados cortados viram pincelada seca
 	c.a *= smoothstep(0.0, 0.07, min(UV.x, 1.0 - UV.x) - 0.075 * seco);
-	COLOR = c;
+	COLOR = c * v_cor;
 }

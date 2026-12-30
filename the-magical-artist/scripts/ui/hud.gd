@@ -97,6 +97,7 @@ func _process(dt: float) -> void:
 	pular.mostra(em_jogo and not pressa and not Game.auto and Game.missoes != null and Game.missoes.em_cena() and not pincel.coberta and not conquista.visible and not escolha.visible and not livro.aberto and not folha.visible and not _escolhendo)
 	jogo.modulate.a = move_toward(jogo.modulate.a, 1.0 if joga else 0.0, dt * 5.0); jogo.visible = jogo.modulate.a > 0.0; toque.visible = Game.toque and em_jogo
 	var alto := area.size.y * 0.062 if em_jogo and Game.cena and not riscando and not historia.visible else 0.0
+	if _lugar.modulate.a > 0.0: _lugar.position.y = lerpf(_lugar.position.y, _lugar_sobe if fala_.visible else 0.0, 1.0 - exp(-dt * 9.0))
 	for i in 2: _faixas[i].size.y = move_toward(_faixas[i].size.y, alto, dt * 170.0)
 	_faixas[1].position.y = area.size.y - _faixas[1].size.y
 	if _chefe.visible:
@@ -144,7 +145,9 @@ func _vao() -> Vector4:
 ## Onde cabe uma fala deste tamanho sem cobrir o painel, as cartas nem o objetivo.
 func lugar_da_voz(w: float) -> Vector2:
 	var v := _vao(); var meio := (area.size.x - w) / 2
-	if w <= v.y - v.z - 16.0: return Vector2(clampf(meio, v.z + 8.0, v.y - w - 8.0), m.y + 74)
+	if Game.cena and not (Game.missoes and Game.missoes.pegadas.riscando): return Vector2(meio, maxf(m.y, area.size.y * 0.062) + 14.0)      # numa cena o alto está livre, e o rosto de quem está em pé não some atrás da fala
+	var fim := minf(v.y, _obj.position.x) if _obj.visible and _obj_baixo else v.y            # o objetivo desceu para a mesma linha: a fala fica à esquerda dele
+	if w <= fim - v.z - 16.0: return Vector2(clampf(meio, v.z + 8.0, fim - w - 8.0), m.y + 74)
 	return Vector2(meio, m.y + EMBAIXO + (66.0 if _obj.visible and _obj_baixo else 34.0))
 
 func aviso(s: String) -> void:
@@ -229,11 +232,13 @@ func _pede_traco() -> String:
 	if Game.toque: return "Siga o traço com o dedo"
 	return "Siga o traço com o direcional" if Game.controle else "Segure o botão do mouse e siga o traço"
 
-## Nome do lugar, pintado no meio da tela.
+## Nome do lugar, pintado no meio da tela, sempre abaixo de onde alguém pode estar falando.
 func lugar(nome: String, linha := "") -> void:
 	for c in _lugar.get_children(): c.queue_free()
-	var s := area.size; var f := UiKit.fonte("titulo"); var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 84).x; var y := s.y * 0.30; var b := UiKit.figura(UiKit.tx("placa.png"), Rect2(s.x / 2 - w / 2 - 90, y - 26, w + 210, 190), Color(UiKit.TINTA, 0.80)); b.pivot_offset = Vector2(0, 90); b.scale.x = 0.0; _lugar.add_child(b); var a := UiKit.rotulo(nome, 84, UiKit.PAPEL, "titulo"); a.position = Vector2(s.x / 2 - w / 2, y - 6); a.modulate.a = 0.0; _lugar.add_child(a); var c := UiKit.rotulo(linha, 28, UiKit.CLARO, "historia"); c.size.x = s.x; c.position = Vector2(0, y + 104); c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.modulate.a = 0.0; _lugar.add_child(c); _lugar.modulate.a = 1.0
-	Sound.toca("pincelada"); var tw := create_tween().set_parallel(); tw.tween_property(b, "scale:x", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); tw.tween_property(a, "modulate:a", 1.0, 0.5).set_delay(0.30); tw.tween_property(c, "modulate:a", 1.0, 0.5).set_delay(0.65); tw.chain().tween_interval(1.9); tw.chain().tween_property(_lugar, "modulate:a", 0.0, 0.7)
+	var s := area.size; var f := UiKit.fonte("titulo"); var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 84).x; var y := maxf(s.y * 0.30, lugar_da_voz(850.0).y + 134.0 if voz.ocupada() or not Game.cena else 0.0); var b := UiKit.figura(UiKit.tx("placa.png"), Rect2(s.x / 2 - w / 2 - 90, y - 26, w + 210, 190), Color(UiKit.TINTA, 0.80)); b.pivot_offset = Vector2(0, 90); b.scale.x = 0.0; _lugar.add_child(b); var a := UiKit.rotulo(nome, 84, UiKit.PAPEL, "titulo"); a.position = Vector2(s.x / 2 - w / 2, y - 6); a.modulate.a = 0.0; _lugar.add_child(a); var c := UiKit.rotulo(linha, 28, UiKit.CLARO, "historia"); c.size.x = s.x; c.position = Vector2(0, y + 104); c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.modulate.a = 0.0; _lugar.add_child(c); _lugar.modulate.a = 1.0
+	_lugar.position.y = 0.0; _lugar_sobe = s.y * 0.30 - y; Sound.toca("pincelada"); var tw := create_tween().set_parallel(); tw.tween_property(b, "scale:x", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); tw.tween_property(a, "modulate:a", 1.0, 0.5).set_delay(0.30); tw.tween_property(c, "modulate:a", 1.0, 0.5).set_delay(0.65); tw.chain().tween_interval(1.9); tw.chain().tween_property(_lugar, "modulate:a", 0.0, 0.7)
+
+var _lugar_sobe := 0.0                         # se alguém começa a falar embaixo, o nome do lugar dá licença
 
 ## `melhor`: o quanto dele já caiu na melhor tentativa. Fica um risco na barra, e passar dele vira festa.
 func chefe(e: InkEnemy, melhor := 0.0) -> void:

@@ -52,7 +52,8 @@ static func carta(id: String) -> Control:
 	for q: String in n: larg += 32.0 + UiKit.fonte("interface").get_string_size(InkTraits.livro.etiquetas[q].nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 16.0
 	x -= (larg - 16.0) / 2
 	for q: String in n: var et: Dictionary = InkTraits.livro.etiquetas[q]; c.add_child(UiKit.figura(UiKit.icone(et.icone), Rect2(x, 254, 27, 27), Color(et.cor))); var l := UiKit.rotulo(et.nome, 21, Color(et.cor), "interface"); l.position = Vector2(x + 32, 253); c.add_child(l); x += 48.0 + UiKit.fonte("interface").get_string_size(et.nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
-	_linha(c, f.texto, 290, 25, UiKit.TINTA, "historia", 3); var g: Dictionary = f.liga; var ativa := InkTraits.tem_etiqueta(g.com, id); var com: Dictionary = InkTraits.livro.etiquetas[g.com]; var cor := Color("7a3f00") if ativa else UiKit.CINZA
+	var cheio := UiKit.fonte("historia").get_multiline_string_size(Cast.texto(f.texto), HORIZONTAL_ALIGNMENT_CENTER, CARTA.x - 64, 25).y > 104.0      # quatro linhas: letra um pouco menor, para não entrar no aviso de baixo
+	_linha(c, f.texto, 283 if cheio else 290, 22 if cheio else 25, UiKit.TINTA, "historia", 3); var g: Dictionary = f.liga; var ativa := InkTraits.tem_etiqueta(g.com, id); var com: Dictionary = InkTraits.livro.etiquetas[g.com]; var cor := Color("7a3f00") if ativa else UiKit.CINZA
 	if ativa: c.add_child(UiKit.figura(UiKit.tx("placa.png"), Rect2(20, 391, CARTA.x - 34, 60), Color("ffcf52", 0.62)))
 	_linha(c, "Com %s: %s" % [com.nome, g.texto], 393, 21, cor, "interface", 2); return c
 

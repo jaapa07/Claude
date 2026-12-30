@@ -25,7 +25,7 @@ func _comandos() -> void:
 	var d := Game.dados; var tem := {"defender": d.arma != "", "pagina": not d.paginas.is_empty(), "especial": d.especial}; l = l.filter(func(q: Array) -> bool: return tem.get(q[0], true))      # só o que ele já sabe fazer
 	if d.arma == "": l[1] = ["atacar", "Bater com o pincel", "o botão maior"]
 	for i in l.size():
-		var yy := y + 56 + i * 50; add_child(UiKit.figura(UiKit.icone(Hud.icone_de(l[i][0])), Rect2(x + 14, yy + 1, 34, 34), Color("2450b8"))); var a := UiKit.rotulo(l[i][1], 22, UiKit.TINTA, "interface"); a.position = Vector2(x + 62, yy - 2); add_child(a); var b := UiKit.rotulo(l[i][2] if Game.toque else Game.tecla(l[i][0]), 20, UiKit.CINZA, "interface"); b.position = Vector2(x + 62, yy + 21); add_child(b)
+		var yy := y + 56 + i * 50; add_child(UiKit.figura(UiKit.icone(Hud.icone_de(l[i][0])), Rect2(x + 14, yy + 1, 34, 34), Color("2450b8"))); var a := UiKit.rotulo(l[i][1], 22, UiKit.TINTA, "interface"); a.position = Vector2(x + 62, yy - 2); add_child(a); var b := UiKit.rotulo(l[i][2] if Game.toque else Game.tecla(l[i][0]), 22, UiKit.CINZA, "interface"); b.position = Vector2(x + 62, yy + 21); add_child(b)
 
 func _input(e: InputEvent) -> void:
 	if visible and e.is_action_pressed("pausa"): get_viewport().set_input_as_handled(); fecha()

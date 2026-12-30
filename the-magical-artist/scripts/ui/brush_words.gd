@@ -20,4 +20,4 @@ func _process(dt: float) -> void:
 	for i in range(_vivas.size() - 1, -1, -1):
 		var d: Dictionary = _vivas[i]; d.t += dt; var u: float = d.t / d.dur; var l: Label = d.no
 		if u >= 1.0 or cam == null: l.queue_free(); _vivas.remove_at(i); continue
-		var p := cam.unproject_position(d.onde); var e := 1.0 - pow(1.0 - minf(u * 5.0, 1.0), 3.0); l.scale = Vector2.ONE * (0.5 + 0.62 * e - 0.12 * smoothstep(0.2, 0.4, u)); l.modulate.a = minf(u * 12.0, 1.0) * (1.0 - smoothstep(0.65, 1.0, u)); l.position = (p - l.size / 2.0 - Vector2(0, 26.0 + 34.0 * u)).clamp(Vector2(-60, 4), size - Vector2(l.size.x - 60, l.size.y))
+		var p := cam.unproject_position(d.onde); var e := 1.0 - pow(1.0 - minf(u * 5.0, 1.0), 3.0); l.scale = Vector2.ONE * (0.5 + 0.62 * e - 0.12 * smoothstep(0.2, 0.4, u)); l.modulate.a = minf(u * 12.0, 1.0) * (1.0 - smoothstep(0.65, 1.0, u)); l.position = (p - l.size / 2.0 - Vector2(0, 26.0 + 34.0 * u)).clamp(Vector2(-60, 128 if p.x > size.x - 640.0 else 4), size - Vector2(l.size.x - 60, l.size.y))

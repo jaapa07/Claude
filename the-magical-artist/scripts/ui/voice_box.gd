@@ -14,7 +14,7 @@ var _larg := 0.0
 
 func _init() -> void:
 	UiKit.cheio(self); add_child(_no); _no.mouse_filter = Control.MOUSE_FILTER_IGNORE; _no.modulate.a = 0.0; _no.visible = false; _fundo = UiKit.figura(UiKit.tx("placa.png"), Rect2(0, 0, 700, 96), Color(UiKit.NOITE, 0.90)); _no.add_child(_fundo); _rosto = UiKit.figura(null, Rect2(-10, -16, 112, 112)); _rosto.material = UiKit.retrato_mat(); _no.add_child(_rosto)
-	_nome = UiKit.rotulo("", 20, UiKit.CLARO, "titulo"); _no.add_child(_nome); _texto = UiKit.rotulo("", 26, UiKit.PAPEL, "historia"); _texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _texto.add_theme_constant_override("line_spacing", 0); _no.add_child(_texto)
+	_nome = UiKit.rotulo("", 22, UiKit.CLARO, "titulo"); _no.add_child(_nome); _texto = UiKit.rotulo("", 26, UiKit.PAPEL, "historia"); _texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _texto.add_theme_constant_override("line_spacing", 0); _no.add_child(_texto)
 
 func fala(quem: String, texto: String, seg := 0.0) -> void: _fila.append([quem, Cast.texto(texto), seg]); _resta = minf(_resta, 1.8)     # a fala nova é sobre o lugar de agora: a anterior abrevia
 ## O aviso é para agora (uma emboscada, uma coisa a fazer): toma o lugar do que estava sendo dito.
