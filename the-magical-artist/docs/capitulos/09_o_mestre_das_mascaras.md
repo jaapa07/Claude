@@ -27,3 +27,8 @@ O gancho: areia dourada escorre do meio do livro e desenha um papiro em branco d
 No fim de cada uma, a rachadura é seguida com o pincel. Um golpe só nunca acaba com ele, e perder volta para a máscara da vez, não para o começo.
 
 **O corpo é provisório.** `scripts/enemy_ai/mask_master_stand_in.gd` faz o papel até o autor aprovar o modelo. Para trocar: a linha `const MODELO` em `scripts/enemy_ai/mask_master_enemy.gd`.
+
+**Na troca, falta também** (só depois da aprovação):
+- Missões 5 e 6: o homem sem máscara ("torv", hoje um corpo da festa) passa a ser o mesmo modelo. Receita: `MaskMasterBody.new("choro")`, escala 1,06, `veu = 0.0`, `gente(false)`, `param("gente", 1.0)`, `poe_mascara("")`; gestos `parado_choro` e `anda_choro` (0,42 m/s com vel 1.0).
+- `alivia(seg)` quando a lembrança volta. Para a despedida, um parado e um andar mais eretos, perto de 1,3 m/s.
+- Acertar os tempos dos golpes pelos gestos novos e ver se as cópias leves não entregam qual é o verdadeiro.
