@@ -239,7 +239,8 @@ func _recortes() -> void:
 	var grupos := {}
 	for c in lista:
 		if not info.has(c[0]): continue
-		var k := "%s|%d|%d" % [c[0], floori(c[1] / 40.0), int(c[8]) if c[8] == 2 else (3 if c[3] < -15.0 else 0)]
+		if c[8] == 2: continue                                                                # essa é só sombra
+		var k := "%s|%d" % [c[0], floori(c[1] / 60.0)]
 		if not grupos.has(k): grupos[k] = []
 		grupos[k].append(c)
 	var q := QuadMesh.new()
@@ -247,7 +248,6 @@ func _recortes() -> void:
 	q.subdivide_depth = 5; q.subdivide_width = 2
 	ShadowKit.arvores(self, lista, info, q)
 	for k: String in grupos:
-		if k.ends_with("|2"): continue
 		var l: Array = grupos[k]; var nome: String = l[0][0]; var d: Dictionary = info[nome]
 		if not _mat_recortes.has(nome):
 			var m := shader("recorte")
