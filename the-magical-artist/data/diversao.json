@@ -21,7 +21,8 @@
 		"monstros": {
 			"mancha_viva": {"jeito": "rápida", "teme": ["corte", "onca", "golem", "lanterna"], "aguenta": ["ponta", "espada", "olho"]},
 			"olho": {"jeito": "de longe", "teme": ["devolve", "onca", "mancha_viva"], "aguenta": ["defensor", "golem", "lanterna"]},
-			"golem": {"jeito": "pesado", "teme": ["ponta", "espada", "defensor", "olho"], "aguenta": ["corte", "onca", "mancha_viva"]},
+			"golem": {"jeito": "pesado", "teme": ["ponta", "espada", "defensor", "olho"], "aguenta": ["corte", "onca", "mancha_viva", "lobo"]},
+			"uivo": {"jeito": "some", "teme": ["corte", "lobo", "lanterna"], "aguenta": ["ponta", "olho"]},
 			"caco": {"como": "golem"}
 		}
 	},

@@ -5,7 +5,7 @@ extends Control
 
 signal largou_a_pena                           # usou ou guardou
 
-const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna"]
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo"]
 const FOLHA := Vector2(520, 560)
 const ABAS := [[0, "Páginas"], [3, "Traços"], [4, "Lacres"], [1, "Rostos"], [2, "Diário"]]
 const LARG_ABA := 91.0

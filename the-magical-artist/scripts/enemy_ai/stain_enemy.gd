@@ -54,6 +54,8 @@ func _apanhou(_d: float) -> void:
 	_est_v = -6.0; param("energia", 1.0)
 	if estado != "bote" and vida > 0.0: muda("tonta"); _vy = 2.0
 
+func derruba(seg := 1.1) -> void: if vivo() and estado != "nasce": muda("tonta"); t = 0.38 - seg; _est_v = -9.0
+
 func _vencido() -> void:
 	if not pequena:
 		for s: float in [-1.0, 1.0]:

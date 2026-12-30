@@ -5,7 +5,7 @@ import os, sys
 import numpy as np, cv2
 from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); UI = os.path.join(RAIZ, 'assets', 'ui')
-ORDEM = ['onca', 'espada', 'defensor', 'golem', 'mancha_viva', 'olho', 'lanterna']; W, H = 192, 264; M = 512
+ORDEM = ['onca', 'espada', 'defensor', 'golem', 'mancha_viva', 'olho', 'lanterna', 'lobo']; W, H = 192, 264; M = 512
 
 
 def ruido(h, w, passo, sem):

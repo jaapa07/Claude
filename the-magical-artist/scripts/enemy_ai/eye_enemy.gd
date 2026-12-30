@@ -55,6 +55,8 @@ func _apanhou(d: float) -> void:
 	param("energia", 1.0); modelo.scale = Vector3.ONE * escala; lampada = null
 	if vida > 0.0: muda("tonto" if d > 15.0 else ("espera" if estado != "tonto" else "tonto"))
 
+func derruba(seg := 1.1) -> void: if vivo() and estado != "nasce": lampada = null; muda("tonto"); t = 1.0 - seg
+
 func _pose(dt: float) -> void:
 	if estado != "tonto" and not _morto: _alto = lerpf(_alto, 1.55, 1.0 - exp(-dt * 2.0))
 	if _morto: _alto = maxf(_alto - dt * 1.6, 0.0)

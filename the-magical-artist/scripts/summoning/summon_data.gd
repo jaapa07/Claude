@@ -4,7 +4,7 @@ extends Resource
 
 @export var titulo := ""
 @export_multiline var descricao := ""
-@export var tipo := "arma"                     ## quem age: onca, arma, defensor, golem, mancha, olho
+@export var tipo := "arma"                     ## quem age: onca, arma, defensor, golem, mancha, olho, lanterna, lobo
 @export var custo := 25.0                      ## tinta
 @export var duracao := 10.0                    ## segundos em cena
 @export var descanso := 14.0                   ## segundos até poder chamar de novo

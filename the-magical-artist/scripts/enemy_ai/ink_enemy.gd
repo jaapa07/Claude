@@ -66,6 +66,8 @@ func _molde() -> String: return tipo           # de qual modelo ele é feito
 func _entra(_e: String) -> void: pass
 func _ia(_dt: float) -> void: pass
 func _apanhou(_dano: float) -> void: pass
+## Foi ao chão (o Lobo pulou nele). Chefes não caem.
+func derruba(_seg := 1.1) -> void: pass
 func _pose(_dt: float) -> void: pass
 
 func recebe(dano: float, dir: Vector3, forca: float) -> void:
