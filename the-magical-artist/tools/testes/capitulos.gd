@@ -55,6 +55,9 @@ func _lugares() -> void:
 func _livro() -> void:
 	j = Game.jogador; var h: Hud = Game.hud; j.vida = 30.0; j.inv = 9.0; j.tinta.valor = 100.0; h.livro.abre(); await _seg(0.5); var abriu: bool = h.livro.aberto; _q(true); await _seg(0.6); var fez: bool = j.retoque.fazendo; await _seg(0.8); _q(false); await _seg(0.3); var curou := j.vida > 30.0; var fechado: bool = not h.livro.aberto
 	j.inv = 0.0; _q(true); await _seg(0.05); j.recebe(2.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.05); _q(false); await _seg(0.3); var calmo: bool = not h.livro.aberto; await _seg(1.0); _q(true); await _seg(0.05); _q(false); await _seg(0.3); var toque: bool = h.livro.aberto; if toque: h.livro.fecha()
+	j.inv = 0.0; h.livro.abre(); await _seg(0.4); var na_luta: bool = h.livro.aberto; j.recebe(2.0, j.centro() + Vector3(1, 0, 0)); await _seg(0.8); na_luta = na_luta and not h.livro.aberto and not Game.menu
+	j.inv = 9.0; h.livro.abre(); await _seg(0.4); await Game.missoes._caiu(Vector2(j.global_position.x - 6.0, j.global_position.x + 6.0), {}); await _seg(0.6); var volta: bool = not h.livro.aberto and not Game.menu and Engine.time_scale > 0.9 and j.livre()
+	_nota(na_luta and volta, "O livro aberto na luta", "um golpe devolve o comando: %s; recomeçar também: %s" % [na_luta, volta])
 	await _seg(0.4); _nota(abriu and fez and curou and fechado and calmo and toque, "O livro e o retoque", "fechar segurando retoca: %s; apanhar com o dedo no botão não abre o livro: %s; o toque curto abre: %s" % [fez and curou, calmo, toque])
 
 func _q(v: bool) -> void: var e := InputEventKey.new(); e.keycode = KEY_Q; e.physical_keycode = KEY_Q; e.pressed = v; Input.parse_input_event(e)

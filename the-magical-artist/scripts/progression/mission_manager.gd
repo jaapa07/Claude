@@ -522,7 +522,7 @@ func _quebra(p: Dictionary) -> void:
 func _caiu(a: Vector2, p: Dictionary, desenho := "", feito := 0.0, conta := Vector2i.ZERO) -> void:
 	var v: Dictionary = Game.ajuste.volta; var h := Game.hud; var j := Game.jogador; var k := _chave_da_luta(); var antes: float = Game.dados.marcas.get(k, 0.0); Game.folga = minf(Game.folga + 0.15, 0.45)      # quem cai volta um pouco mais resistente nessa luta, sem alarde
 	Game.dados.quedas = int(Game.dados.quedas) + 1; if feito > antes: Game.dados.marcas[k] = feito
-	Sound.abafa(true); h.quase.comeca(); await _ou_botao(v.cai); h.voz.limpa(); await h.pincel.cobre(v.cobre); h.quase.mostra(desenho, feito, antes, conta)
+	h.livro.fecha(); Sound.abafa(true); h.quase.comeca(); await _ou_botao(v.cai); h.voz.limpa(); await h.pincel.cobre(v.cobre); h.quase.mostra(desenho, feito, antes, conta)
 	Game.combate.limpa(); Game.invocacoes.limpa(); Game.invocacoes.descanso.zera(); h.chefe(null); var x: float = clampf(p.get("volta_x", a.x + 1.6), a.x, a.y); j.levanta(); j.tinta.valor = maxf(j.tinta.valor, j.tinta.maximo * 0.7); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0)); Game.cam.salta()
 	await _ou_botao(v.mostra); h.quase.some(v.resto); Sound.abafa(false, 0.5); h.pincel.lava(v.lava); var l: Array = roteiro.get("quedas", ["De novo."]); h.voz.fala("tinta", l[(int(Game.dados.quedas) - 1) % l.size()])
 

@@ -394,10 +394,12 @@ func _quebra(j: PlayerController, p: Vector3, s: float) -> bool:
 func _tem_chao(p: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.6, 0), p + Vector3(0, -1.0, 0), 1); return not Game.jogador.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
+var _livros := 0                              # quantas vezes o livro se abriu no meio de uma luta
 func _luta_(dt: float) -> void:
 	var j := Game.jogador; var c := Game.combate; var p := j.global_position; var e := c.alvo_de(p, j.lado, 60.0)
 	if Game.pedido("cai") and _quedas == 0 and c.inimigos.any(func(q: InkEnemy) -> bool: return q.vivo() and q.tipo not in ["ladrao", "breu"]):           # de propósito: apanha sem se defender (o ladrão e o breu não batem: desses ele cuida)
 		j.vida = minf(j.vida, 5.0); _anda(signf(e.global_position.x - p.x) if e and absf(e.global_position.x - p.x) > 1.0 else 0.0); return
+	if Game.hud.livro.aberto and not Game.hud.livro._pena: _livros += 1; Game.hud.livro.fecha(); return        # um toque curto no livro abre a tela, e com ela aberta ele não se mexe
 	if _de_noite(p, true): return
 	if e == null: _anda(0); return
 	var claro := e.clara > 0.5 or not Game.missoes.noite.ativa
