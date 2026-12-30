@@ -15,6 +15,7 @@ var _some := 0.0
 var _some_quer := 0.0
 var _t := 0.0
 var _anda := false
+var _riso: MeshInstance3D
 
 func _init(quem := "adulto", pose_ := "de_pe", sorteio := 0) -> void:
 	idade = quem; _pose = pose_; _fase = fmod(sorteio * 1.7, TAU); name = "sombra_%s" % quem; modelo = (load("res://assets/characters/moradores/%s.glb" % CORPO.get(quem, "guardiao")) as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * float(ALTO.get(quem, 1.0)) * (0.95 + 0.05 * (sorteio % 3))
@@ -40,7 +41,13 @@ func vai_para(p: Vector3, vel := 0.9) -> void:
 
 func para() -> void: _anda = false; pose("de_pe")
 ## Um sorriso aceso no rosto vazio (a que ouve a música da festa).
-func sorri(_sim := true) -> void: pass
+func sorri(sim := true) -> void:
+	if _riso: _riso.visible = sim; return
+	if not sim: return
+	var sk := modelo.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D; var preso := BoneAttachment3D.new(); preso.bone_name = "head"; sk.add_child(preso); _riso = MeshInstance3D.new(); preso.add_child(_riso)
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	for i in 17: var u := i / 8.0 - 1.0; var g := 0.016 * (1.0 - u * u) + 0.002; var y := 0.045 * u * u; var z := -0.035 * u * u; st.add_vertex(Vector3(u * 0.085, y + g, z)); st.add_vertex(Vector3(u * 0.085, y - g, z))
+	_riso.mesh = st.commit(); _riso.position = Vector3(0, 0.07, 0.20); var mt := StandardMaterial3D.new(); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mt.cull_mode = BaseMaterial3D.CULL_DISABLED; mt.albedo_color = Color(1.6, 1.25, 0.7); _riso.material_override = mt; _riso.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 func centro() -> Vector3: return global_position + Vector3(0, 0.8, 0)
 func some(seg := 0.8) -> void: _some_quer = 1.0; await get_tree().create_timer(seg, false).timeout
 func aparece(seg := 0.8) -> void: visible = true; _some_quer = 0.0; await get_tree().create_timer(seg, false).timeout
