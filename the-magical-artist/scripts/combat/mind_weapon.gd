@@ -36,9 +36,12 @@ func equipa(nome: String) -> void:
 	tipo = nome
 	if nome == "": return
 	arma = InkWeapon.new(nome); add_child(arma); arma.rastro.max_pontos = 60; _some = 1.0; arma.visible = false; reinicia()
+	if not Game.combate.traco.mudou.is_connected(_claro): Game.combate.traco.mudou.connect(_claro)
 
 func reinicia() -> void: _p = Vector3.INF; if arma: arma.rastro.limpa()
 func parada() -> bool: return estado == SOLTA
+func nome_do_golpe() -> String: return "guiada" if estado == GUIA else "giro" if _giro_ar and _n < 2 else ["corte1", "corte2", "estocada"][_n]
+func _claro(_n1 := 0, _n2 := 0) -> void: if arma: arma.rastro.mat.set_shader_parameter("brilho", Game.combate.traco.vale("claro"))
 func guardando() -> bool: return estado == GUARDA
 func trava_lado() -> bool: return estado != SOLTA
 func freio() -> float: return [1.0, 0.30, 0.55, 0.42][estado] if dono.is_on_floor() or estado != GOLPE else 0.8
@@ -119,11 +122,11 @@ func _process(dt: float) -> void:
 	var p0 := _p; var q0 := _q; var w := 1.0 - exp(-dt * k); _p = _p.lerp(alvo, w); _q = q if (estado == GUIA or estado == GUARDA) and t > 0.12 else _q.slerp(q, w).normalized()
 	arma.global_position = _p; arma.quaternion = _q; global_position = _p
 	if estado == SOLTA or not arma.visible: return
-	var pt := float(InkWeapon.TIPOS[tipo].ponta); var bs := float(InkWeapon.TIPOS[tipo].base); var ns := clampi(int(q0.angle_to(_q) / 0.16) + int(p0.distance_to(_p) / 0.35) + 1, 1, 9); var reto := estado == GOLPE and _n == 2
+	var pt := float(InkWeapon.TIPOS[tipo].ponta); var bs := float(InkWeapon.TIPOS[tipo].base); var ns := clampi(int(q0.angle_to(_q) / 0.16) + int(p0.distance_to(_p) / 0.35) + 1, 1, 9); var reto := estado == GOLPE and _n == 2; var largo := Game.combate.traco.vale("rastro")
 	for j in ns:
 		var f := float(j + 1) / ns; var qq := q0.slerp(_q, f); var pp := p0.lerp(_p, f); var eixo := qq * Vector3.UP
-		arma.rastro.ponto(pp + eixo * pt * 0.82, 0.20 if reto else (0.46 if estado == GOLPE else 0.30), 0.9, Vector3.ZERO if reto else eixo)
-		if toca and (j % 2 == ns % 2 or ns < 3): Game.combate.arma_toca(pp + eixo * bs * 0.4, pp + eixo * pt, 0.24, dano, forca, _ja, c)
+		arma.rastro.ponto(pp + eixo * pt * 0.82, (0.20 if reto else (0.46 if estado == GOLPE else 0.30)) * largo, 0.9, Vector3.ZERO if reto else eixo)
+		if toca and (j % 2 == ns % 2 or ns < 3): Game.combate.arma_toca(pp + eixo * bs * 0.4, pp + eixo * pt, 0.24, dano, forca, _ja, c, false, nome_do_golpe())
 
 ## Para onde a arma voa: o cursor do mouse, ou o inimigo mais perto no controle e no toque.
 func _ponto_guiado() -> Vector3:

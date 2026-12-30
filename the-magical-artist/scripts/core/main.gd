@@ -18,7 +18,7 @@ func _ready() -> void:
 	await _abertura()
 
 func _monta() -> void:
-	mundo = WorldLevel.new(); add_child(mundo); mundo.monta("mundo1"); Game.nivel = mundo; var c := CombatManager.new(); add_child(c); c.sem_mouse = Game.auto; add_child(SummonManager.new()); heroi = PlayerController.new(); add_child(heroi); cam = CameraRig.new(); add_child(cam); cam.alvo = heroi; Game.cam = cam; missoes = MissionManager.new(); add_child(missoes); missoes.mundo = mundo; missoes.carrega("mundo1"); missoes.acabou.connect(_fim)
+	mundo = WorldLevel.new(); add_child(mundo); mundo.monta("mundo1"); Game.nivel = mundo; var c := CombatManager.new(); add_child(c); c.sem_mouse = Game.auto; hud.traco.liga(c.traco); add_child(SummonManager.new()); heroi = PlayerController.new(); add_child(heroi); cam = CameraRig.new(); add_child(cam); cam.alvo = heroi; Game.cam = cam; missoes = MissionManager.new(); add_child(missoes); missoes.mundo = mundo; missoes.carrega("mundo1"); missoes.acabou.connect(_fim)
 
 func _espera(seg: float) -> void: await get_tree().create_timer(seg * (0.1 if Game.auto else 1.0), true, false, true).timeout
 

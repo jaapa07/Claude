@@ -32,7 +32,7 @@ func _process(dt: float) -> void:
 		if Game.combate.golpe_em(global_position, 0.22, dano, global_position - vel) != "longe": _fim(); return
 	else:
 		var e := Game.combate.perto_de(global_position, 0.3)
-		if e: Game.combate.acerta(e, dano, 5.0, global_position, global_position - vel); _fim(); return
+		if e: Game.combate.acerta(e, dano, 5.0, global_position, global_position - vel, false, "devolvido"); _fim(); return
 	if _t > 4.0 or global_position.y < chao: _fim()
 
 func _fim() -> void:

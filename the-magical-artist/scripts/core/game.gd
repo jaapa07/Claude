@@ -7,12 +7,13 @@ signal aviso(texto: String)
 
 const NOVO := {
 	"parte": 1, "missao": 0, "passo": 0, "vida_max": 100.0, "tinta_max": 100.0,
-	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false,
+	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false, "ensinos": [],
 	"tempo": 0.0, "quedas": 0,
 }
 const OPCOES := "user://opcoes.json"
 
 var dados: Dictionary = NOVO.duplicate(true)
+var ajuste: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/diversao.json"))     # combo, esquiva, volta rápida, fraquezas...
 var jogador: PlayerController
 var nivel: WorldLevel
 var cam: CameraRig
@@ -95,6 +96,11 @@ func larga() -> void:
 	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; folga = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
 func tem(pagina: String) -> bool: return pagina in dados.paginas
+
+## A Tinta explica uma novidade na primeira vez em que ela acontece, sem parar o jogo.
+func ensina(o_que: String) -> void:
+	if o_que in dados.ensinos or cena or hud == null: return
+	dados.ensinos.append(o_que); hud.voz.fala("tinta", ajuste.ensina[o_que])
 
 ## Quanto de uma pessoa já voltou: 0 só a sombra, 1 a voz, 2 o rosto e o nome.
 func rosto(papel: String) -> int: return int(dados.rostos.get(papel, 0))

@@ -6,6 +6,7 @@ const ICONES := {"mover": "mao", "atacar": "espada", "segurar": "espada", "defen
 var area := Control.new()
 var jogo := Control.new()
 var heroi := HeroPanel.new()
+var traco := ComboStroke.new()
 var cartas: Array[PageCard] = []
 var voz := VoiceBox.new()
 var fala_ := DialogueBox.new()
@@ -46,7 +47,7 @@ var m := Vector4(20, 14, 20, 14)
 func _init() -> void: layer = 5
 
 func _ready() -> void:
-	Game.hud = self; add_child(UiKit.cheio(area)); area.add_child(UiKit.cheio(jogo)); jogo.modulate.a = 0.0; jogo.add_child(heroi)
+	Game.hud = self; add_child(UiKit.cheio(area)); area.add_child(UiKit.cheio(jogo)); jogo.modulate.a = 0.0; jogo.add_child(heroi); jogo.add_child(traco)
 	for i in 4: var c := PageCard.new(); c.numero = i + 1; jogo.add_child(c); cartas.append(c)
 	_obj_f = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.74)); _obj.add_child(_obj_f); _obj_tx = UiKit.rotulo("", 25, UiKit.PAPEL, "interface"); _obj.add_child(_obj_tx); _obj.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_obj); _obj.visible = false
 	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta)
@@ -62,7 +63,7 @@ func _ready() -> void:
 func _arruma() -> void:
 	var s := area.size; if s.x < 10.0: return
 	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, conquista, historia, pausa, menu, fim, pular]: c.set("margem", m)
-	heroi.position = Vector2(m.x, m.y); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
+	heroi.position = Vector2(m.x, m.y); traco.position = Vector2(m.x + 14, m.y + 172); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
 	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
 	voz.position.y = m.y; _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
 

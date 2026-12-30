@@ -1,0 +1,14 @@
+{
+	"nota": "Valores do que deixa a luta gostosa. Tempos em segundos. O significado de cada um está em docs/DIVERSAO.md; tools/testes/confere_dados.py confere.",
+	"combo": {
+		"tempo": 2.4, "tempo_toque": 3.0, "seca": 0.5, "sem_alvo": 0.35,
+		"memoria": 9, "repete": 3, "novo": 2.0, "igual": 1.0, "cansa": 0.22,
+		"niveis": [0, 5, 12, 22], "nomes": ["", "firme", "solto", "vivo"],
+		"tinta": [1.0, 2.0, 3.0, 4.0], "brilho": [1.0, 1.15, 1.3, 1.5],
+		"rastro": [1.0, 1.12, 1.26, 1.42], "claro": [1.0, 1.1, 1.22, 1.36],
+		"escala": [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24], "volume": [-19.0, -13.0, -10.0, -8.0]
+	},
+	"ensina": {
+		"combo": "Misture os golpes. Enquanto o traço estiver vivo, eu rendo mais."
+	}
+}

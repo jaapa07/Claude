@@ -89,7 +89,7 @@ func _fecha(cod: int) -> void:
 	for a: String in _toque: _solta(a)
 	var d := Game.dados; if _dedos: print("toques na tela: %d | toques que viraram outro comando: %d" % [_toques, _errados])
 	if _pula: print("cenas puladas: %d" % _cenas_puladas)
-	print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
+	print("traço vivo: x%d no melhor momento" % (Game.combate.traco.melhor if Game.combate else 0)); print("RESUMO tempo %.0f s | quedas %d | pulos %d | chamadas %s | especiais %d | páginas %s | rostos %s | artefatos %s | vestígios %s | memórias %d | imagens %s" % [_t, _quedas, _pulos, _chamou, _especiais, d.paginas, d.rostos, d.artefatos, d.vestigios, d.memorias.size(), d.imagens]); get_tree().quit(cod)
 
 # ---------------------------------------------------------------- dedos do robô
 func _aperta(a: String, quadros := 3) -> void:

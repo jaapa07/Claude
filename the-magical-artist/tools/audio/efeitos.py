@@ -155,6 +155,9 @@ def pincelada(): s = .80; return eco(soma(.9, [(cerdas(s, 700, 2600, 150, curva(
 def completo(): return gm([('harpa', i * .07, 1.4, n, 92) for i, n in enumerate(('D5', 'F5', 'A5', 'D6'))] + [('celesta', .24, 1.4, 'A6', 74), ('celesta', .32, 1.4, 'D7', 66), ('sino', .28, 1.2, 'D6', 40)], 1.9, .7, .6) * curva(1.9, [(0, 1), (1.3, 1), (1.9, 0)]), -17
 
 
+def nota(): return gm([('koto', 0, .55, 'D4', 100), ('harpa', 0, .6, 'D4', 62)], .75) * curva(.75, [(0, 1), (.4, .7), (.75, 0)]), -19                   # o golpe misturado: o jogo afina pela escala
+def nota_alta(): return gm([('koto', 0, .55, 'D5', 96), ('celesta', 0, .5, 'D5', 44)], .75) * curva(.75, [(0, 1), (.4, .7), (.75, 0)]), -19
+def sobe(): return soma(1.0, [(gm([('koto', i * .045, .9, n, 88) for i, n in enumerate(('D5', 'A5', 'D6'))] + [('taiko', 0, .5, 'D3', 70)], 1.0, .5, .35), 0, 1.0), (cerdas(.30, 1500, 4600, 210), 0, .55), (gotas(.4, 9, 900, 1700), .05, .20)]), -18
 def captura():
     c = gm([('vozes', 0, 1.2, n, 90) for n in ('D4', 'A4', 'D5')] + [('harpa', 0, 1.2, n, 90) for n in ('D4', 'A4', 'E5', 'A5')], 1.3)[::-1]                 # tudo volta para dentro da página
     f = gm([('celesta', 0, 1.2, n, 88) for n in ('D6', 'A6')] + [('harpa', 0, 1.3, n, 88) for n in ('D5', 'A5', 'D6')], 1.4); return soma(2.7, [(c, 0, 1.5), (sopro(1.35, 500, 5200, 6500, 1.8, .92, 1.2), 0, .9), (gotas(1.2, 34, 500, 2600, lambda u: u ** .7), .05, .22), (f, 1.27, 1.5), (baque(170, 60, .3, .08), 1.27, .45)]), -14

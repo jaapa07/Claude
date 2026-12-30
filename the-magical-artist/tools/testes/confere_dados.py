@@ -5,6 +5,7 @@
 2. Ninguém é chamado pelo nome antes de o rosto voltar.
 3. Todo papel, página, pintura, retrato, cena, monstro, som e música citados existem.
 4. Nenhuma fala passa de três linhas da caixa de diálogo.
+5. Os valores da luta (data/diversao.json) têm o formato que o código espera.
 """
 import glob, json, os, re, sys
 
@@ -105,6 +106,23 @@ if os.path.isdir('audio/sfx'):
         if n not in sons and not any('"%s"' % n in s for s in scripts.values()): avisos.append('som sem uso: ' + n)
     for n in sorted(musicas): existe('audio/musica/%s.ogg' % n, 'música')
 else: avisos.append('ainda não há áudio; o código pede: %s | músicas: %s' % (' '.join(sorted(sons)), ' '.join(sorted(musicas))))
+
+# 5. valores da luta
+d = json.load(open('data/diversao.json'))
+def pede(ok, oque):
+    if not ok: ruins.append('diversao.json: ' + oque)
+def sobe(l, estrito=True): return all(b > a if estrito else b >= a for a, b in zip(l, l[1:]))
+cb = d['combo']
+for k in ('niveis', 'nomes', 'tinta', 'brilho', 'rastro', 'claro', 'volume'): pede(len(cb[k]) == 4, 'combo.%s precisa de quatro valores, um por nível' % k)
+pede(cb['niveis'][0] == 0 and sobe(cb['niveis']), 'combo.niveis começa em 0 e sobe'); pede(sobe(cb['escala']), 'combo.escala sobe'); pede(all(x % 12 in (0, 3, 5, 7, 10) for x in cb['escala']), 'combo.escala sai da pentatônica de ré menor')
+pede(0.5 < cb['tempo'] <= cb['tempo_toque'] < 8, 'combo.tempo'); pede(sobe(cb['tinta'], False) and sobe(cb['brilho'], False), 'combo: nível maior não pode render menos')
+pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"', s)}
+for k in sorted(pedidos | set(d['ensina'])):
+    t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)
+    if t is None: continue
+    pede(len(t) <= 110, 'explicação "%s" comprida (%d letras)' % (k, len(t)))
+    for papel in re.findall(r'\{(\w+)\}', t): pede(papel in elenco and papel not in presos, 'explicação "%s" chama {%s}' % (k, papel))
+    for nome in nomes: pede(nome == 'Tinta' or not re.search(r'(?<!\w)%s(?!\w)' % re.escape(nome), t), 'explicação "%s" tem nome solto' % k)
 
 for a in avisos: print('aviso  ', a)
 for a in ruins: print('DEFEITO', a)

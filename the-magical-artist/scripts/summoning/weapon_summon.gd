@@ -36,4 +36,4 @@ func _age(dt: float) -> void:
 	var pt: float = InkWeapon.TIPOS[pagina].ponta * ficha.escala; var bs: float = InkWeapon.TIPOS[pagina].base * ficha.escala; var ns := clampi(int(q0.angle_to(_q) / 0.16) + int(p0.distance_to(_pos) / 0.35) + 1, 1, 9)
 	for i in ns:
 		var u := float(i + 1) / ns; var qq := q0.slerp(_q, u); var pp := p0.lerp(_pos, u); var eixo := qq * up; arma.rastro.ponto(pp + eixo * pt * 0.8, 0.85, 0.9, eixo)
-		if corta and (i % 2 == ns % 2 or ns < 3): Game.combate.arma_toca(pp + eixo * bs * 0.4, pp + eixo * pt, 0.4, ficha.dano, 4.0, _ja, Game.jogador.global_position, true)
+		if corta and (i % 2 == ns % 2 or ns < 3): Game.combate.arma_toca(pp + eixo * bs * 0.4, pp + eixo * pt, 0.4, ficha.dano, 4.0, _ja, Game.jogador.global_position, true, pagina)

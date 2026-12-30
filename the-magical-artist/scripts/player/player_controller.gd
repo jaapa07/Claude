@@ -167,14 +167,14 @@ func recebe(dano: float, de: Vector3) -> String:
 	if arma.guardando():
 		var pt := arma.global_position
 		if arma.t < 0.24:                      # aparou na hora certa
-			tinta.soma(12.0); soma_brilho(16.0); Game.congela(0.11); Game.cam.treme(0.35); Game.combate.fx.clarao(pt, 2.8, 0.3, 1.5, 1.6); Game.combate.fx.onda(global_position, 1.8); Sound.toca("aparada"); inv = 0.35
+			tinta.soma(12.0); soma_brilho(16.0); Game.congela(0.11); Game.cam.treme(0.35); Game.combate.fx.clarao(pt, 2.8, 0.3, 1.5, 1.6); Game.combate.fx.onda(global_position, 1.8); Sound.toca("aparada"); inv = 0.35; Game.combate.traco.conta("aparada")
 			return "aparou"
 		Game.combate.fx.clarao(pt, 1.5, 0.18); Sound.toca("bloqueio"); dano *= 0.22; tinta.soma(-6.0); velocity.x += signf(global_position.x - de.x) * 2.5
 		_perde(dano); return "defendeu"
 	estado = DANO; _t = 0.0; inv = 0.95; _pisca = 0.95; arma.solta(); corpo.base("dano", 0.05); corpo.solta_gesto(); corpo.rosto("grito")
 	var d := signf(global_position.x - de.x); if d == 0.0: d = -lado
 	velocity.x = d * 5.2; velocity.y = maxf(velocity.y, 2.6); lado = -d
-	Game.congela(0.08); Game.cam.treme(0.6); Game.combate.fx.respingo(centro(), Vector3(d, 0.6, 0.3), 5.0, 18, InkFx.SOMBRA, 0.13); Sound.toca("dano")
+	Game.combate.traco.quebra(); Game.congela(0.08); Game.cam.treme(0.6); Game.combate.fx.respingo(centro(), Vector3(d, 0.6, 0.3), 5.0, 18, InkFx.SOMBRA, 0.13); Sound.toca("dano")
 	_perde(dano)
 	return "feriu"
 
@@ -217,7 +217,7 @@ func usa_especial() -> void:
 	if alvo: lado = signf(alvo.global_position.x - global_position.x) if absf(alvo.global_position.x - global_position.x) > 0.1 else lado
 	olha_para = deg_to_rad(38.0) * lado
 	especial = LightArsenal.new(); get_parent().add_child(especial); Sound.toca("portal")
-	especial.acertou.connect(func(p: Vector3, _tipo: String) -> void: Game.combate.explode(p, 1.5, 22.0, 5.0); Sound.toca("impacto", -4.0))
+	especial.acertou.connect(func(p: Vector3, _tipo: String) -> void: Game.combate.explode(p, 1.5, 22.0, 5.0, "especial"); Sound.toca("impacto", -4.0))
 	especial.comeca(corpo, Vector3(lado, 0, 0), func() -> Array: return Game.combate.pontos_de_alvo(global_position, 15.0))
 	RenderingServer.global_shader_parameter_set("penumbra", 0.0)
 	var tw := create_tween(); _tw_esp = tw; tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 0.0, 1.0, 0.4); tw.tween_interval(1.9); tw.tween_method(func(v: float) -> void: RenderingServer.global_shader_parameter_set("penumbra", v), 1.0, 0.0, 0.6)
