@@ -6,7 +6,7 @@
 script = ExtResource("1")
 nome = "Uivo de Tinta"
 vida = 26.0
-dano = 9.0
+dano = 8.0
 velocidade = 8.5
 raio = 0.45
 alto = 1.1

@@ -16,9 +16,24 @@ var _y := 0.0
 var _vy := 0.0
 var _uivou := false
 var _cair := 1.1
+var ap: AnimationPlayer
+var _olhos: ShaderMaterial                    # acendem na neblina antes do corpo aparecer
 
-func _molde() -> String: return "uivo" if ResourceLoader.exists("res://assets/creatures/uivo.glb") else "mancha_viva"
-func _corpo() -> void: tres_quartos = true; _carrega()
+func _corpo() -> void:
+	tres_quartos = true; modelo = (load("res://assets/creatures/uivo.glb") as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * escala; ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]
+	for n: String in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["ronda", "corre", "caido"] else Animation.LOOP_NONE
+	for m in InkMaterials.malhas(modelo):
+		m.extra_cull_margin = 3.0
+		for s in m.mesh.get_surface_count():
+			var mb := m.mesh.surface_get_material(s)
+			if mb and mb.resource_name == "olhos": _olhos = ShaderMaterial.new(); _olhos.shader = preload("res://assets/shaders/lobo_traco.gdshader"); _olhos.set_shader_parameter("olho", 1.0); _olhos.set_shader_parameter("veio", Color("ff5a4a")); m.set_surface_override_material(s, _olhos)
+			else: var mt := InkMaterials.vivo(load("res://assets/creatures/uivo_cor.png"), 2.0); m.set_surface_override_material(s, mt); mats.append(mt)
+	_anima("ronda", 0.0)
+
+func _anima(n: String, fade := 0.14, vel_ := 1.0) -> void:
+	if ap.current_animation != n: ap.play(n, fade)
+	ap.speed_scale = vel_
+
 func bando() -> int: return Game.combate.inimigos.filter(func(e: InkEnemy) -> bool: return e is HowlEnemy and e.vivo()).size()
 func _em_bando() -> bool: return bando() >= BANDO
 
@@ -29,7 +44,11 @@ func _pode_atacar() -> bool:
 
 func _entra(e: String) -> void:
 	match e:
-		"espera": _quer = 0.0; _espera = randf_range(1.0, 2.2) * (0.7 if _em_bando() else 1.0); _lado_dele = 1.0 if randf() < 0.5 else -1.0
+		"nasce", "espera", "foge": _anima("ronda" if e != "foge" else "corre")
+		"caido": _anima("cai", 0.08, 2.4)
+		_: _anima(e, 0.08)
+	match e:
+		"espera": _quer = 0.0; _espera = randf_range(1.0, 2.2); _lado_dele = 1.0 if randf() < 0.5 else -1.0
 		"uiva": _quer = 0.75; Sound.toca("uivo", -4.0, 1.25)
 		"avisa": _quer = 0.55; Sound.toca("rosna", -5.0, 1.45)
 		"corre": _quer = 1.0; Sound.toca("galope", -10.0, 1.5)
@@ -80,3 +99,6 @@ func _pose(dt: float) -> void:
 	if _y <= 0.0: _vy = maxf(_vy, 0.0)
 	cheio = move_toward(cheio, _quer, dt * (2.6 if _quer > cheio else 1.6)); alvejavel = cheio > 0.3 or _morto; global_position.y = chao() + _y; vira_para(global_position + vel if estado == "foge" else Game.jogador.global_position, dt, 9.0); param("solto", 0.16)
 	if not _morto and estado != "nasce": param("some", 0.72 * (1.0 - cheio))
+	if estado == "espera": _anima("ronda" if vel.length() < 2.6 else "corre", 0.2, clampf(vel.length() / (0.85 if vel.length() < 2.6 else 6.0), 0.5, 1.7))
+	elif estado in ["corre", "foge"]: ap.speed_scale = clampf(vel.length() / 6.0, 0.8, 1.6)
+	var aceso := 1.0 if estado in ["avisa", "uiva", "corre", "bote"] else (0.0 if _morto else smoothstep(0.5, 0.9, cheio) + 0.35 * float(fmod(t, 1.7) < 0.35 and estado == "espera")); _olhos.set_shader_parameter("some", 1.0 - aceso); _olhos.set_shader_parameter("energia", 3.0 if estado == "avisa" else 1.0)

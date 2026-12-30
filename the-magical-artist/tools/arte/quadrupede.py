@@ -18,6 +18,7 @@ def casa(pos):
     return r
 
 class Quad(Mov):
+    torce = 0                                    # a cabeça do volume já nasceu virada: desconta em todo movimento
     """ossos: [(nome, pai, posição)]. `manca`: a pata direita da frente mal encosta no chão."""
     def __init__(s, E, dur, ciclo=False, manca=False):
         pos = {n: np.array(q, float) for n, _, q in E}; super().__init__((pos, {n: a for n, a, _ in E}, [n for n, _, _ in E], {}), dur, ciclo); s.manca = manca; s.u = (pos['arm_L'][1]) / 1.28; s.casa = casa(pos); s.f = np.linspace(0, 1, s.n); s.cau = [n for n in pos if n.startswith('tail_')]; s.gesto_orelha(0)
@@ -32,7 +33,7 @@ class Quad(Mov):
         u = s.u; s.quadril(x=val(px, s.n) * u, y=val(py, s.n) * u, z=val(pz, s.n) * u, incl=x, giro=y, tomba=z); s.gira('spine', sx, sy, sz); s.gira('chest', cx, cy, cz)
     def cabeca(s, x=0, y=0, z=0, pesc=0, pesc2=None, boca=0, py=None):
         """pesc: quanto o pescoço desce (graus, somado ao peito); x, y, z: direção da cabeça no mundo; boca: graus de abertura."""
-        G, _ = s.fk(); p2 = val(pesc if pesc2 is None else pesc2, s.n); gy = val(y, s.n) * .30 if py is None else val(py, s.n); s.r['neck'] = eul(val(pesc, s.n), gy, 0 * p2); s.r['neck2'] = eul(p2, gy, val(z, s.n) * .3); G2 = G['chest'] @ s.r['neck'] @ s.r['neck2']; s.r['head'] = T(G2) @ eul(val(x, s.n), val(y, s.n), val(z, s.n)); s.r['jaw'] = rx(val(boca, s.n))
+        G, _ = s.fk(); y = val(y, s.n) + s.torce; py = 0 if py is None and s.torce else py; p2 = val(pesc if pesc2 is None else pesc2, s.n); gy = val(y, s.n) * .30 if py is None else val(py, s.n); s.r['neck'] = eul(val(pesc, s.n), gy, 0 * p2); s.r['neck2'] = eul(p2, gy, val(z, s.n) * .3); G2 = G['chest'] @ s.r['neck'] @ s.r['neck2']; s.r['head'] = T(G2) @ eul(val(x, s.n), val(y, s.n), val(z, s.n)); s.r['jaw'] = rx(val(boca, s.n))
     def gesto_orelha(s, a, abre=0, vib=0):
         """a: 0 em pé, 1 coladas para trás (medo, dor), negativo para a frente (atenção)."""
         for L, l in LADOS: s.r['ear_' + L] = eul(-62 * val(a, s.n) + val(vib, s.n) * (1 if l > 0 else .6), l * -34 * np.maximum(val(a, s.n), 0), l * (-26 * np.maximum(val(a, s.n), 0) - val(abre, s.n)))
@@ -184,3 +185,17 @@ def todos(E, quais=None):
     q = {k: f(E) for k, f in LOBO.items() if quais is None or k in quais}
     if quais is None: q.update({k + '_manco': LOBO[k](E, True) for k in MANCOS})
     return q
+
+# ================================================================ o Uivo: o mesmo esqueleto, mais seco e mais torto
+def ronda(E, manca=False):
+    """Passo de espreita: corpo baixo, cabeça abaixo dos ombros, quase sem balanço."""
+    m = Quad(E, 1.25, True); f = m.f; c = lambda a, k=1: np.cos(2 * np.pi * k * (f - a)); m.tronco_(py=-.20 + .012 * c(.1, 2), x=2, y=4 * c(0), sx=4, sy=-5 * c(.03), cx=5, cy=-3 * c(.06)); m.cabeca(x=14 + 2 * c(.2, 2), pesc=30 + 2 * c(.1, 2), pesc2=8, boca=9 + 3 * c(.3)); m.gesto_orelha(.45); m.rabo(x=-22, curva=-7, onda=6)
+    for L, fa in (('L', 0.), ('R', .5)): d, p, q = passo(m, (f - fa) % 1, .64, .92, .15, z0=.02); m.tras(L, d, p, q)
+    for L, fa in (('L', .25), ('R', .75)): d, p, q = passo(m, (f - fa) % 1, .64, .90, .20, 62); m.frente(L, d, p, q)
+    return m.fim()
+def avisa(E, manca=False):
+    """Encolhe e treme antes de disparar; a boca abre devagar."""
+    m = Quad(E, .75); k = m.k((0, 0), (.30, .8), (.75, 1)); tr = np.sin(m.t * 90) * k; m.tronco_(py=-.10 - .26 * k, pz=-.16 * k, x=-3 * k + .5 * tr, sx=4 + 6 * k, cx=5 + 7 * k + .6 * tr); m.cabeca(x=10 - 6 * k + 1.2 * tr, z=9 * k, pesc=26 + 14 * k, pesc2=4 - 12 * k, boca=6 + 24 * k + 1.5 * tr); m.gesto_orelha(.2 + .75 * k); m.rabo(x=10 * k, curva=5 * k)
+    m.apoio(FR=((-.10, 0, .20), 0, 0), FL=((.10, 0, .10), 0, 0), TR=((-.05, 0, .02), 0, 0), TL=((.05, 0, .14), 0, 0)); return m.fim()
+def do_uivo(E, torce=0):
+    Quad.torce = torce; r = dict(ronda=ronda(E), avisa=avisa(E), corre=corre(E), bote=bote(E), uiva=uiva(E), cai=cai(E), caido=caido(E)); Quad.torce = 0; return r

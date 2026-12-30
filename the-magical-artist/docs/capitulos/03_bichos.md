@@ -1,6 +1,8 @@
 # Bichos do capítulo 3: como usar
 
-Os nomes e as funções daqui não mudam mais. O que muda são os corpos, que vão sendo trocados pelos definitivos sem mexer na API.
+Os nomes e as funções daqui não mudam mais. O lobo, o Uivo e a página já têm o corpo definitivo; as sombras de gente ainda usam os corpos dos moradores.
+
+Para refazer os corpos: `cd tools/arte && python3 feras.py lobo uivo` (`--so-anima` refaz só os movimentos, que moram em `quadrupede.py`).
 
 ## O lobo: `WolfActor` (`scripts/npc/wolf_actor.gd`)
 Nem inimigo nem amigo: não entra em `Game.combate.inimigos`, não leva golpe e não ataca o Sakray. Altura no ombro: 1,5 m.
@@ -23,7 +25,7 @@ await lobo.gesto("uiva")
 | `olha(alvo)` | a cabeça segue um `Vector3` ou `Node3D`; `null` solta |
 | `perna(k)` | 0 = a pata direita da frente é só rascunho e ele manca; 1 = terminada. A cor de tinta viva chega junto |
 | `traco_da_perna()` | `{plano, linhas}` prontos para `rito.conduz("", t.plano, t.linhas, lobo.perna)`; depois `t.plano.queue_free()` |
-| `carrega(sim, quem)` | leva uma sombra na boca (sem `quem`, nasce uma criança); `carrega(false)` pousa no chão e devolve o nó |
+| `carrega(sim, quem)` | leva uma sombra pendurada na boca pela gola (sem `quem`, nasce uma criança); `carrega(false)` pousa no chão e devolve o nó |
 | `luta_junto(sim, guarda)` | ataca os monstros por conta própria; com `guarda` (um ponto) não se afasta 5 m dele. Sinal `acertou(inimigo)` |
 | `some(seg)` / `aparece(seg)` | se desfaz e volta em tinta |
 | `centro()`, `cabeca()`, `boca()`, `pata()`, `ombro()` | pontos no mundo, para câmera, fala e efeitos |

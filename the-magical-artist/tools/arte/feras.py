@@ -24,6 +24,13 @@ LOBO = dict(vol='lobo_pe', esc=1.31, giro=90, tri=17000, tex=1024, cor='azul',
            tail=[(.02, 1.36, -.70), (.07, 1.12, -.84), (.12, .88, -.93), (.16, .69, -.99), (.19, .54, -1.07)]), ponta=dict(jaw=(0, 1.38, 1.07), head=(0, 1.50, 1.20), ear=(.22, 1.99, .85), toe=(.31, .04, .77), toe_R=(-.30, .04, .59), paw=(.31, .04, -.76), paw_R=(-.30, .04, -.52), tail=(.21, .47, -1.20)),
     boca=[(.84, 1.462), (.98, 1.474), (1.04, 1.445), (1.12, 1.405)], fecha=(.80, .97), olho=(.098, 1.655), oraio=(.042, .018, .016), corte=(.80, .52, .20))
 
+_U = .76
+def _k(d): return {n: [tuple(np.multiply(q, _U)) for q in v] if isinstance(v, list) else tuple(np.multiply(v, _U)) for n, v in d.items()}
+UIVO = dict(vol='uivo', esc=_U, giro=90, tri=9500, tex=768, cor='roxo', torce=-24,
+    j=_k(dict(hips=(0, 1.28, -.52), spine=(0, 1.32, -.25), chest=(0, 1.28, -.03), neck=(0, 1.32, .13), neck2=(0, 1.42, .34), head=(.04, 1.46, .54), jaw=(.07, 1.33, .64), ear=(.17, 1.58, .58), ear_R=(-.05, 1.55, .68), scap=(.12, 1.36, -.02), arm=(.17, 1.12, .08), fore=(.19, .86, .03), hand=(.205, .33, -.07), toe=(.25, .04, .07), fore_R=(-.19, .84, .08), hand_R=(-.20, .32, -.14), toe_R=(-.24, .04, -.04), leg=(.10, 1.22, -.55), shin=(.14, .88, -.52), foot=(.125, .60, -.68), paw=(.17, .05, -.67), shin_R=(-.11, .82, -.43), foot_R=(-.16, .62, -.75), paw_R=(-.22, .05, -.85),
+           tail=[(0, 1.24, -.70), (0, 1.30, -.85), (0, 1.47, -.94), (0, 1.64, -.92), (0, 1.78, -.84)])), ponta=_k(dict(jaw=(.15, 1.17, .82), head=(.20, 1.25, .92), ear=(.28, 1.74, .74), ear_R=(0, 1.72, .92), toe=(.28, .02, .15), toe_R=(-.28, .02, .02), paw=(.20, .02, -.55), paw_R=(-.25, .02, -.76), tail=(-.01, 1.75, -.70))),
+    boca=[tuple(np.multiply(q, _U)) for q in ((.58, 1.305), (.70, 1.275), (.80, 1.215), (.92, 1.195))], fecha=(.60 * _U, .70 * _U), olho=[(.205 * _U, 1.43 * _U), (.055 * _U, 1.435 * _U)], oraio=(.030, .024, .013))
+
 
 class Volume:
     """O volume denso posto em pé, em metros, e a grade cheia dele (por onde o peso dos ossos caminha)."""
@@ -99,7 +106,7 @@ def pinta(D, q, nq, borda, r):
     def fios(eixo_, comp, larg, sem_):
         e = uni(A(*eixo_)); u = q + .02 * np.stack([np.sin(q[:, 1] * 17 + q[:, 2] * 5), np.sin(q[:, 2] * 13), np.sin(q[:, 1] * 11 + 2)], 1); L_ = (u @ e)[:, None]; w = np.hstack([L_ / comp, (u - L_ * e) / larg]); g = np.random.default_rng(sem_); c = w[g.choice(N, min(9000, N), replace=False)]; T_ = cKDTree(c); k, i = T_.query(w, k=2); return g.random(len(c))[i[:, 0]], np.exp(-((k[:, 1] - k[:, 0]) / .22)**2)
     ta, ba = fios((0, -.42, -1), .16, .017, 3); tb, bb = fios((0, 1, 0), .13, .012, 5); tom = ta * (1 - per[:, 0]) + tb * per[:, 0]; liso = ss(1.0, .86, q[:, 2]) if az else 1.; tom = tom * liso + .4 * (1 - liso)
-    e0, e1, e2, vv = (A(.018, .024, .095), A(.058, .078, .34), A(.15, .33, 1.), A(.22, .62, 1.)) if az else (A(.020, .010, .045), A(.085, .030, .24), A(.42, .13, .98), A(.86, .45, 1.))
+    e0, e1, e2, vv = (A(.018, .024, .095), A(.058, .078, .34), A(.15, .33, 1.), A(.22, .62, 1.)) if az else (A(.022, .010, .050), A(.070, .026, .20), A(.42, .13, .98), A(.86, .45, 1.))
     alto = np.clip(nq[:, 1] * .5 + .5, 0, 1); C = e0 + (e1 - e0) * (1.25 * tom**2.0 * (.3 + .7 * alto))[:, None]; C = C + (e2 - C) * (.62 * ss(.84, .97, tom) * liso * (.35 + .65 * alto))[:, None]                            # facetas de tinta
     cr = ss(.12, 1.15, borda) * (1 - .8 * per[:, 0]) * (.35 + .65 * ss(.25, .8, nd_media(borda, q))); C = C + (e2 - C) * (.78 * cr**1.3 * (.45 + .55 * alto))[:, None]; C = C + (e1 - C) * (.55 * ss(.62, .95, alto))[:, None] * (1 - cr[:, None]); C *= (1 - .75 * ss(.12, 1.0, -borda))[:, None]; br = .16 * ss(.9, 1.5, borda) * alto
     perf = q[:, [2, 1]] + np.stack([np.sin(q[:, 1] * 38) + .7 * np.sin(q[:, 2] * 61), np.sin(q[:, 2] * 33 + 1) + .7 * np.sin(q[:, 1] * 57)], 1) * .004
@@ -205,7 +212,7 @@ def olhos(D, C):
     """Dois gomos de luz inclinados, pousados na pele da órbita."""
     P, F = [], []; n, m = 12, 7; a_, b_, c_ = D['oraio']
     for l in (1, -1):
-        c, nn = C.frente(D['olho'][0] * l, D['olho'][1]); ex = uni(np.cross(A(0, 1, 0), nn)); ey = np.cross(nn, ex); g = np.radians(16) * l; ex, ey = ex * np.cos(g) + ey * np.sin(g), ey * np.cos(g) - ex * np.sin(g); a, b = np.meshgrid(np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(0, np.pi, m)); x, y, z = np.sin(b) * np.cos(a), np.sin(b) * np.sin(a), np.cos(b); y = np.where(y > 0, y * .55, y) * (1 - .5 * x**4); q = c + (x * a_).reshape(-1, 1) * ex + (y * b_).reshape(-1, 1) * ey + (z * c_).reshape(-1, 1) * nn; base = sum(map(len, P)); P.append(q)
+        c, nn = C.frente(*(D['olho'][0 if l > 0 else 1] if isinstance(D['olho'], list) else (D['olho'][0] * l, D['olho'][1]))); ex = uni(np.cross(A(0, 1, 0), nn)); ey = np.cross(nn, ex); g = np.radians(16) * l; ex, ey = ex * np.cos(g) + ey * np.sin(g), ey * np.cos(g) - ex * np.sin(g); a, b = np.meshgrid(np.linspace(0, 2 * np.pi, n, endpoint=False), np.linspace(0, np.pi, m)); x, y, z = np.sin(b) * np.cos(a), np.sin(b) * np.sin(a), np.cos(b); y = np.where(y > 0, y * .55, y) * (1 - .5 * x**4); q = c + (x * a_).reshape(-1, 1) * ex + (y * b_).reshape(-1, 1) * ey + (z * c_).reshape(-1, 1) * nn; base = sum(map(len, P)); P.append(q)
         for i in range(m - 1):
             for k in range(n): x, y = base + i * n + k, base + i * n + (k + 1) % n; F += [(x, y + n, y), (x, x + n, y + n)]
     return np.vstack(P), np.array(F)
@@ -221,11 +228,11 @@ def grava(nome, r, anims):
     grava_glb(os.path.join(pasta, nome + '.glb'), sup, O, anims, nome=nome)
 
 
-FERAS = dict(lobo=LOBO)
+FERAS = dict(lobo=LOBO, uivo=UIVO)
 
 if __name__ == '__main__':
     for nome in [a for a in sys.argv[1:] if a in FERAS]:
         guarda = os.path.join(VOL, 'prontas', nome + '_fera.pkl')
         if '--so-anima' in sys.argv: r = pickle.load(open(guarda, 'rb')); r['D'] = FERAS[nome]
         else: r = esculpe(nome); r['olhos'] = olhos(r['D'], r.pop('C')); pickle.dump(r, open(guarda, 'wb'))
-        E = ossos(r['D']); grava(nome, r, Q.todos(E) if nome == 'lobo' else Q.do_uivo(E))
+        E = ossos(r['D']); grava(nome, r, Q.todos(E) if nome == 'lobo' else Q.do_uivo(E, r['D']['torce']))
