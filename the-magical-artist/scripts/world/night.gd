@@ -7,7 +7,7 @@ static var _l := {}                             # dono -> Vector4(x, y, z, raio)
 
 static func poe(dono: Object, p: Vector3, raio: float) -> void:
 	if raio > 0.05: _l[dono.get_instance_id()] = Vector4(p.x, p.y, p.z, raio)
-	else: _l.erase(dono.get_instance_id())
+	elif not _l.erase(dono.get_instance_id()): return                                        # já estava apagada: nada mudou
 	_manda()
 static func tira(dono: Object) -> void: if _l.erase(dono.get_instance_id()): _manda()
 static func limpa() -> void: _l.clear(); _manda()

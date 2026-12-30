@@ -57,6 +57,8 @@ func some(seg := 0.6) -> void: _some_vel = 1.0 / maxf(seg, 0.01)
 func atrai(alvo: Vector3, k: float) -> void:
 	for i in _p.size(): _p[i] = _p[i].lerp(alvo, k)
 
+static var PASSO := 0.13 if PostFx.celular() else 0.09      # de quanto em quanto a curva ganha um ponto
+
 func _process(dt: float) -> void:
 	_agora += dt; desvanece = minf(desvanece + _some_vel * dt, 1.0)
 	if vida > 0.0:
@@ -70,7 +72,7 @@ func _process(dt: float) -> void:
 	var olho := cam.global_position; var total := maxf(_comp[n - 1] - _comp[0], 0.001)
 	_im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	for i in n - 1:
-		var a := _p[maxi(i - 1, 0)]; var b := _p[i]; var c := _p[i + 1]; var d := _p[mini(i + 2, n - 1)]; var sub := clampi(int(b.distance_to(c) / 0.09), 1, 7)
+		var a := _p[maxi(i - 1, 0)]; var b := _p[i]; var c := _p[i + 1]; var d := _p[mini(i + 2, n - 1)]; var sub := clampi(int(b.distance_to(c) / PASSO), 1, 7)
 		for s in sub + (1 if i == n - 2 else 0):
 			var u := float(s) / sub; var p := b.cubic_interpolate(c, a, d, u); var dir := (b.cubic_interpolate(c, a, d, u + 0.02) - p)
 			if dir.length_squared() < 1e-10: dir = c - b

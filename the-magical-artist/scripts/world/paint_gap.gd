@@ -88,10 +88,11 @@ func pinta(rito: PaintRitual) -> float:
 
 func _process(dt: float) -> void:
 	if feita or que == "tronco": return
+	var antes := _frente
 	for i in 2:
 		if _solta[i] > 0.5: _frente[i] = minf(_frente[i] + dt * 2.3, 1.5)
 		else: _frente[i] = maxf(_frente[i], _alvo[i])
-	_poe("feito", _frente)
+	if _frente != antes: _poe("feito", _frente)
 	if que != "ponte" or _alvo.x < 0.0: return
 	var k := clampi(int(_frente.x * 12.0 + 0.5), 0, 12)
 	while _tabua < k:                                                                      # cada tábua que chega toca uma nota

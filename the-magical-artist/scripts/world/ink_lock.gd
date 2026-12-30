@@ -121,9 +121,11 @@ static func _quadro(nome: String, alto: float) -> MeshInstance3D:
 
 func _process(dt: float) -> void:
 	_t += dt
-	if _marca and Game.jogador:
+	if _marca and Game.jogador: _marca.visible = _em_cena or absf(Game.jogador.global_position.x - global_position.x) < 7.6      # longe ela é transparente: nem desenha
+	if _marca and _marca.visible and Game.jogador:
 		var l := absf(Game.jogador.global_position.x - global_position.x); var f := smoothstep(7.5, 4.0, l) if not _em_cena else 1.0; var sim := pode()
 		_poe(_marca, "linha", AZUL_LINHA if sim else CINZA_LINHA); _poe(_marca, "esboco", f * (0.95 if sim else 0.80)); _poe(_marca, "cheio", f * (0.30 if sim else 0.0)); _poe(_marca, "acende", f * (0.45 + 0.25 * sin(_t * 3.0)) if sim else 0.0); if abre != "golem": _marca.position.y += 0.0016 * sin(_t * 1.9)
+	if _cacos.is_empty() and _ops.is_empty(): return
 	for c in _cacos:
 		var n: Node3D = c.no; if not is_instance_valid(n): continue
 		c.v.y -= 14.0 * dt; n.global_position += c.v * dt; n.rotation += c.g * dt; var chao := global_position.y + 0.10
