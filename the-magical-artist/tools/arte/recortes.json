@@ -1,13 +1,52 @@
 {
- "rosa_a": {"de": "ar_rosa_1", "alt": 9},
- "ouro_a": {"de": "ar_ouro_1", "alt": 10, "afunda": 0.06},
- "pinho_a": {"de": "ar_pinho_1", "alt": 9, "branco": 0.88, "afunda": 0.085},
- "bambu_a": {"de": "ar_bambu_1", "alt": 8},
- "bordo_a": {"de": "ar_bordo_1", "alt": 10, "afunda": 0.045},
- "flor_a": {"de": "mt_flor_1", "alt": 1.2, "tipo": "moita", "lado": 640},
- "mato_a": {"de": "mt_mato_1", "alt": 1.1, "tipo": "moita", "lado": 768},
- "galho_a": {"de": "mt_galho_1", "alt": 2.2, "tipo": "galho", "lado": 900},
- "h_vila": {"de": "lg_vila_1", "alt": 6.4, "faixa": 0.25, "tipo": "horizonte", "lado": 1536},
- "h_mata": {"de": "lg_mata_1", "alt": 8.5, "faixa": 0.25, "tipo": "horizonte", "lado": 1536},
- "h_serra": {"de": "lg_serra_1", "alt": 13, "faixa": 0.25, "tipo": "horizonte", "lado": 1536}
+ "rosa_a": {
+  "de": "ar_rosa_1",
+  "alt": 9
+ },
+ "ouro_a": {
+  "de": "ar_ouro_1",
+  "alt": 10,
+  "afunda": 0.06
+ },
+ "pinho_a": {
+  "de": "ar_pinho_1",
+  "alt": 9,
+  "branco": 0.88,
+  "afunda": 0.085
+ },
+ "bambu_a": {
+  "de": "ar_bambu_1",
+  "alt": 8
+ },
+ "bordo_a": {
+  "de": "ar_bordo_1",
+  "alt": 10,
+  "afunda": 0.045
+ },
+ "flor_a": {
+  "de": "mt_flor_1",
+  "alt": 1.2,
+  "tipo": "moita",
+  "lado": 640
+ },
+ "mato_a": {
+  "de": "mt_tufo_2",
+  "alt": 1.3,
+  "tipo": "moita",
+  "lado": 768,
+  "afunda": 0.1
+ },
+ "mato_b": {
+  "de": "mt_tufo_3",
+  "alt": 1.3,
+  "tipo": "moita",
+  "lado": 768,
+  "afunda": 0.05
+ },
+ "flor_b": {
+  "de": "mt_azul_3",
+  "alt": 1.25,
+  "tipo": "moita",
+  "lado": 768
+ }
 }

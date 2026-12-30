@@ -9,11 +9,12 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#120c26;color:#fff6e2;overflow:hidden;font:17px/1.45 ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 canvas{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:block;outline:none;touch-action:none;background:#120c26}
-#capa{position:fixed;inset:0;background:#120c26 url(capa.jpg) 50% 40%/cover;display:grid;align-content:end;justify-items:center;gap:14px;padding:24px 20px max(28px,env(safe-area-inset-bottom));transition:opacity .6s}
-#capa::before{content:"";position:absolute;inset:0;background:linear-gradient(#120c2600 30%,#120c26d9 78%,#120c26)}
+#capa{position:fixed;inset:0;background:#120c26 url(capa.jpg) 74% 45%/cover;display:grid;grid-template-rows:auto 1fr auto auto auto;justify-items:start;gap:12px;padding:max(18px,env(safe-area-inset-top)) max(30px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(38px,env(safe-area-inset-left));transition:opacity .6s}
+#capa::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120c26e0,#120c2690 34%,#120c2600 62%)}
 #capa>*{position:relative}
-#capa img{width:min(620px,86vw);height:auto;filter:drop-shadow(0 4px 22px #0009)}
-#capa p{margin:0;text-align:center;max-width:34ch}
+#capa img{width:min(560px,42vw,82vh);height:auto}
+#capa p{margin:0;max-width:34ch}
+@media(orientation:portrait){#capa{background-image:url(capa-alta.jpg);background-position:46% 60%;justify-items:center;text-align:center;padding-inline:20px}#capa::before{background:linear-gradient(#120c2699,#120c2600 26%,#120c2600 58%,#120c26e6 84%)}#capa img{width:min(420px,84vw)}}
 button{font:600 20px/1 inherit;font-family:inherit;color:#fff;background:#2356e8;border:2px solid #8fc4ff;border-radius:999px;min-height:58px;padding:0 44px;cursor:pointer;box-shadow:0 0 34px #2f7bff99}
 button:disabled{background:#2a2150;border-color:#5b4f8c;color:#d8cff0;box-shadow:none;cursor:default}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -26,7 +27,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <body>
 <canvas id="canvas" tabindex="0"></canvas>
 <main id="capa">
-  <img src="titulo.webp" alt="The Magical Artist" width="1240" height="420">
+  <img src="titulo.webp" alt="The Magical Artist" width="1134" height="804">
+  <span></span>
   <p id="ajuda"></p>
   <div id="barra" role="progressbar" aria-label="Carregando"><i></i></div>
   <button id="jogar" disabled>Carregando</button>
@@ -65,7 +67,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     }
   }
   const pronto = (async () => {
-    const b = await Promise.all(CFG.arquivos.map(baixa)); const junta = t => new Blob(CFG.arquivos.flatMap((a, i) => a.de === t ? [b[i]] : []), { type: t === 'motor' ? 'application/wasm' : 'application/octet-stream' });
+    const b = await Promise.all(CFG.arquivos.map(baixa)), junta = t => new Blob(CFG.arquivos.flatMap((a, i) => a.de === t ? [b[i]] : []));
     return { motor: junta('motor'), dados: junta('dados') };
   })();
   pronto.then(() => { botao.disabled = false; botao.textContent = 'Jogar'; $('barra').style.visibility = 'hidden'; }, e => { botao.textContent = 'Não carregou'; ajuda.textContent = 'A conexão falhou no meio. Recarregue a página para tentar de novo.'; console.error(e); });
@@ -73,8 +75,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   botao.addEventListener('click', async () => {
     if (aberto) return; aberto = true; botao.disabled = true; botao.textContent = 'Abrindo o livro';
     const p = await pronto, F = window.fetch.bind(window);
-    window.fetch = async (u, o) => { const n = String(u.url || u); return n.endsWith('index.pck') ? new Response(p.dados) : n.endsWith('index.wasm') ? new Response(p.motor, { headers: { 'Content-Type': 'application/wasm' } }) : F(u, o); };
-    const jogo = new Engine({ args: [], canvas: tela, canvasResizePolicy: 0, ensureCrossOriginIsolationHeaders: false, executable: 'index', experimentalVK: false, fileSizes: { 'index.pck': p.dados.size, 'index.wasm': p.motor.size }, focusCanvas: true, gdextensionLibs: [], onPrint: (...t) => console.log(...t), onPrintError: (...t) => console.warn(...t) });
+    window.fetch = async (u, o) => { const n = String(u.url || u); return n.endsWith('index.pck') ? new Response(p.dados) : n.endsWith('index.wasm') ? new Response(p.motor.stream().pipeThrough(new DecompressionStream('deflate-raw')), { headers: { 'Content-Type': 'application/wasm' } }) : F(u, o); };
+    const jogo = new Engine({ args: [], canvas: tela, canvasResizePolicy: 0, ensureCrossOriginIsolationHeaders: false, executable: 'index', experimentalVK: false, fileSizes: { 'index.pck': CFG.dados, 'index.wasm': CFG.motor }, focusCanvas: true, gdextensionLibs: [], onPrint: (...t) => console.log(...t), onPrintError: (...t) => console.warn(...t) });
     try { await jogo.startGame({ onProgress() {} }); window.fetch = F; mede(); tela.focus(); capa.classList.add('some'); setTimeout(() => capa.remove(), 700); vigia(); }
     catch (e) { console.error(e); botao.textContent = 'Não abriu'; ajuda.textContent = 'Este navegador não conseguiu abrir o jogo em 3D (WebGL 2).'; }
   });

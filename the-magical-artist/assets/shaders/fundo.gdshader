@@ -15,6 +15,12 @@ void vertex() {
 	v_wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 vec2 dobra(vec2 u) { return vec2(abs(mod(u.x + 1.0, 2.0) - 1.0), clamp(u.y, 0.004, 0.996)); }
+// Acima da borda da pintura o céu continua: espelha as nuvens e vai virando a cor média do alto.
+vec3 ceu(sampler2D s, vec2 u) {
+	if (u.y > 0.06) return texture(s, dobra(u)).rgb;
+	vec3 m = vec3(0.0); for (int i = 0; i < 6; i++) m += texture(s, vec2(0.08 + 0.17 * float(i), 0.03 + 0.02 * float(i % 2))).rgb;
+	return mix(texture(s, dobra(vec2(u.x + min(u.y, 0.0) * 0.25, abs(u.y) * 0.8))).rgb, m / 6.0, smoothstep(0.06, -0.34, u.y) * 0.92);
+}
 
 void fragment() {
 	vec3 d = v_wp - CAMERA_POSITION_WORLD;
@@ -22,7 +28,7 @@ void fragment() {
 	float prof = dot(d.xz, f), giro = atan(f.x, -f.y);
 	vec2 p = vec2(dot(d.xz, vec2(-f.y, f.x)) / prof * 84.0, d.y / prof * 84.0 + CAMERA_POSITION_WORLD.y - desliza.y);
 	vec2 u = vec2((p.x + giro * 70.0 + desliza.x * 0.16) / (alto * 2.4) + 0.5, 1.0 - (p.y - base) / alto);
-	vec3 c = mix(texture(a, dobra(u)).rgb, texture(b, dobra(u)).rgb, smoothstep(0.0, 1.0, clamp(passa * 1.6 - 0.3 + (texture(ink_tex, u * 0.7).r - 0.5) * 0.6, 0.0, 1.0)));
+	vec3 c = mix(ceu(a, u), ceu(b, u), smoothstep(0.0, 1.0, clamp(passa * 1.6 - 0.3 + (texture(ink_tex, u * 0.7).r - 0.5) * 0.6, 0.0, 1.0)));
 	float xm = CAMERA_POSITION_WORLD.x + d.x / max(-d.z, 0.01) * 26.0;      // onde este ponto do céu cai no mapa
 	float bd, cor = cor_do_mundo(vec3(mix(xm, CAMERA_POSITION_WORLD.x, clamp(abs(giro) * 2.0, 0.0, 1.0)), p.y * 0.22, -12.0), bd);
 	if (cor < 0.999) {

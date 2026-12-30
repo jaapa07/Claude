@@ -349,13 +349,13 @@ func acompanha(cam: Camera3D, foco: Vector3, dt: float) -> void:
 	_mat_petalas.set_shader_parameter("centro", foco + Vector3(0, 3.4, -2.0))
 
 func _aplica_ar(z: Dictionary, k: float) -> void:
-	var alvo := {n = Vector4(z.nevoa[0], z.nevoa[1], z.nevoa[2], z.nevoa[3]), s = Vector4(z.sombra[0], z.sombra[1], z.sombra[2], 1), a = Vector4(z.alcance[0], z.alcance[1], z.bruma, z.get("copas", 0.0)), c = Color(z.sol[0], z.sol[1], z.sol[2])}
+	var alvo := {n = Vector4(z.nevoa[0], z.nevoa[1], z.nevoa[2], z.nevoa[3]), s = Vector4(z.sombra[0], z.sombra[1], z.sombra[2], 1), a = Vector4(z.alcance[0], z.alcance[1], z.bruma, z.get("copas", 0.0)), c = Color(z.sol[0], z.sol[1], z.sol[2]), v = Vector2(z.vale[0], z.vale[1]) if z.has("vale") else Vector2(-30.0, 1.0)}
 	if _ar.is_empty(): _ar = alvo
-	_ar.n = _ar.n.lerp(alvo.n, k); _ar.s = _ar.s.lerp(alvo.s, k); _ar.c = _ar.c.lerp(alvo.c, k); _ar.a = _ar.a.lerp(alvo.a, k)
+	_ar.n = _ar.n.lerp(alvo.n, k); _ar.s = _ar.s.lerp(alvo.s, k); _ar.c = _ar.c.lerp(alvo.c, k); _ar.a = _ar.a.lerp(alvo.a, k); _ar.v = alvo.v
 	var n := Color(_ar.n.x, _ar.n.y, _ar.n.z).srgb_to_linear(); var s := Color(_ar.s.x, _ar.s.y, _ar.s.z).srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("nevoa", Vector4(n.r, n.g, n.b, _ar.n.w))
 	RenderingServer.global_shader_parameter_set("sombra_cor", Vector4(s.r, s.g, s.b, 1))
-	RenderingServer.global_shader_parameter_set("nevoa_alc", Vector4(_ar.a.x, _ar.a.y, 0.0, 0.01))
+	RenderingServer.global_shader_parameter_set("nevoa_alc", Vector4(_ar.a.x, _ar.a.y, _ar.v.x, _ar.v.y))
 	RenderingServer.global_shader_parameter_set("rendilhado", _ar.a.w)
 	for i in 3: _bruma[i].material_override.set_shader_parameter("forca", [0.42, 0.55, 0.70][i] * _ar.a.z)
 	sol.light_color = _ar.c

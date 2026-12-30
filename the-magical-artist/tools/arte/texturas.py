@@ -4,6 +4,7 @@ import os, sys
 import numpy as np
 from numba import njit
 from PIL import Image, ImageFilter
+from scipy.ndimage import gaussian_filter
 from malha import ruido
 AQUI = os.path.dirname(os.path.abspath(__file__)); N = 512
 hexa = lambda s: np.array([int(s[i:i + 2], 16) for i in (0, 2, 4)], float) / 255
@@ -50,10 +51,15 @@ def pedras(n, sem, base, luz, escura, junta, achata=(1., 1.), musgo=None, rach=0
     if musgo is not None: t = suave(.52, .66, ruido(N, N, 130, sem + 31, 4) + .12 * (1 - suave(3, 16, b))); c = mix(c, musgo * (.8 + .5 * ruido(N, N, 14, sem + 8, 2))[..., None], t * .8)
     c = mix(c, junta, 1 - suave(1.6, 5.5, b)); an = np.arctan2(d[..., 1], d[..., 0]) + np.pi / 2; o = pintura(c, an, [(2600, 26, 7, .55), (4200, 13, 3.4, .62), (4200, 7, 1.9, .6)], sem); return mix(o, junta * .7, (1 - suave(.4, 2.6, b)) * .85)
 
-def rocha_lisa(sem, base, luz, escura, musgo, trinca=1.):
-    """Pedra inteira, sem emendas: planos pintados, trincas finas e musgo."""
-    a = ruido(N, N, 200, sem, 5); b = ruido(N, N, 70, sem + 1, 4); f = np.stack(np.gradient(ruido(N, N, 110, sem + 2, 3)), -1); l = np.clip(.5 + (f[..., 0] * .8 + f[..., 1] * .35) * 42, 0, 1); t = np.clip(l * .62 + b * .30 + a * .18 - .05, 0, 1); c = mix(mix(escura, base, suave(.05, .5, t)), luz, suave(.60, .95, t) * .85); c = c + (ruido(N, N, 120, sem + 6, 3)[..., None] - .5) * np.array([.10, .02, .06])
-    k = np.minimum(np.abs(ruido(N, N, 150, sem + 3, 5) - .5), np.abs(ruido(N, N, 120, sem + 4, 5) - .42) * 1.4); m = suave(.56, .70, ruido(N, N, 140, sem + 5, 4)); c = mix(c, musgo * (.75 + .6 * ruido(N, N, 16, sem + 7, 2))[..., None], m * .72); an = np.arctan2(f[..., 1], f[..., 0]) + np.pi / 2; o = pintura(c, an, [(1800, 34, 10, .5), (3200, 17, 4.2, .58), (3600, 8, 1.8, .55)], sem, .04); return mix(o, escura * .55, (1 - suave(.002, .011, k)) * .75 * trinca)
+def rocha(sem, base, luz, escura, musgo, n=13, achata=(1.45, 1.), verde=.62):
+    """Pedra talhada em planos: cada plano com o seu tom, aresta de cima acesa, fenda só em algumas emendas e musgo ralo."""
+    g = np.random.default_rng(sem); t = np.full((N, N), .47); ar = np.zeros((N, N)); fe = np.zeros((N, N)); an = np.zeros((N, N))
+    for q, (nn, f, larg) in enumerate(((n, 1., 7.), (n * 5, .42, 3.4))):
+        b, k, d = celulas(nn, sem + q * 7, achata); r = np.sqrt(N * N / nn); gy, gx = np.gradient(gaussian_filter(b, 1.6, mode='wrap')); cima = np.clip((gy * .85 + gx * .45) / (np.hypot(gy, gx) + 1e-6), -1, 1)
+        t = t + f * (g.uniform(-.27, .27, nn)[k] - (d[..., 1] * .9 + d[..., 0] * .35) / r * .30); viva = suave(.50, .62, ruido(N, N, 90, sem + 11 + q, 3)); ar = np.maximum(ar, (1 - suave(larg * .25, larg, b)) * np.clip(cima, 0, 1) * f * (.45 + .55 * viva)); fe = np.maximum(fe, (1 - suave(larg * .10, larg * .62, b)) * np.clip(.25 - cima, 0, 1) * viva * (.95 if q == 0 else .55)); an = np.where(q == 0, g.uniform(-.9, .9, nn)[k], an)
+    t = np.clip(t + (ruido(N, N, 150, sem + 3, 4) - .5) * .22, 0, 1); t = t * .45 + .55 * (np.floor(t * 5) + suave(.35, .65, t * 5 % 1)) / 5; c = mix(mix(escura, base, suave(.10, .50, t)), luz, suave(.56, .92, t) * .85) + (ruido(N, N, 120, sem + 6, 3)[..., None] - .5) * np.array([.09, .02, .07])
+    m = suave(.57, .68, ruido(N, N, 150, sem + 5, 4) + .10 * ar - .06 * fe); c = mix(c, musgo * (.72 + .6 * ruido(N, N, 18, sem + 7, 2))[..., None], m * verde); c = mix(c, luz * 1.10, ar * .62 * (1 - m * .7)); c = mix(c, escura * .62, fe * .85)
+    return pintura(c, an, [(1500, 26, 8, .42), (3400, 14, 3.4, .52), (4600, 7, 1.7, .55)], sem, .026)
 
 def riscos(cores, sem, vert=True, fibra=30, forca=.5, det=1., comp=46, larg=4.5):
     """Veios compridos (madeira, casca, tecido, papiro). cores: do escuro ao claro."""
@@ -82,7 +88,7 @@ def tudo(p=None):
             cx, cy = (i + .5 * (j % 2)) / 4, (j + 1) / 8; dd = np.hypot(x - cx, (y - cy)); v = (y <= cy); onda = np.where(v & (dd < .125), 0, onda)
             for k in (.030, .062, .096): onda = np.where(v & (np.abs(dd - k) < .0052 + .0035 * np.sin(8 * np.arctan2(y - cy, x - cx) + k * 60)), 1, onda)
     T['pano'] = pintura(mix(o, h('f1d9b0'), onda * .82), nz(200, 13) * 1.2 + .8, [(2600, 9, 2.4, .5), (4200, 5, 1.5, .5)], 13, .03)
-    T['rocha'] = rocha_lisa(21, h('75698a'), h('c0a7b4'), h('3d3562'), h('6f8a5c')); T['ruina'] = rocha_lisa(29, h('626a8c'), h('a6aac0'), h('2f3159'), h('4d8076'), 1.)
+    T['rocha'] = rocha(21, h('83769a'), h('cbb6c2'), h('463d6c'), h('7d9a5e')); T['ruina'] = rocha(29, h('6f7799'), h('b3b8cc'), h('383b64'), h('5b8f80'), 11, (1., 1.3), .5)
     T['casca'] = riscos([h('1f1530'), h('3b2742'), h('5b3d50'), h('7b5560'), h('a07a74')], 31, True, 18, .55, 1.6, 40, 5.)
     T['laca'] = riscos([h('5e1524'), h('97262c'), h('c23c34'), h('dc5d43')], 33, True, 60, .4, .5, 70, 7.)
     T['ouro'] = riscos([h('8a4f22'), h('c98a2c'), h('edbb4b'), h('ffe59a')], 35, False, 50, .45, .7, 40, 6.)
