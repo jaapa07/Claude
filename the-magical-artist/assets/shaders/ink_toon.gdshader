@@ -72,12 +72,14 @@ void fragment() {
 	v_quente = smoothstep(0.04, 0.22, c.r - c.b);
 	v_mapa = texture(mapa, UV + uv_off).rgb;
 	ALBEDO = mix(c.rgb, vec3(1.0), flash);
+	float claro = noite * (1.0 - luz_da_noite(v_wp));
+	ALBEDO = mix(mix(mix(ALBEDO, ALBEDO * vec3(0.52, 0.64, 1.0) + vec3(0.004, 0.012, 0.045), noite), ALBEDO * vec3(1.06, 0.98, 0.88), luz_da_noite(v_wp) * noite), ALBEDO, flash);
 	float fr = 1.0 - max(dot(NORMAL, VIEW), 0.0);
 	vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	vec3 costas = (VIEW_MATRIX * vec4(0.66, 0.46, -0.60, 0.0)).xyz;                          // a luz de recorte vem de trás, do mesmo lado do sol
 	float longe = smoothstep(5.0, 12.0, -VERTEX.z);                                                                           // de longe o recorte alarga, para continuar a ter corpo na tela
 	float beira = smoothstep(0.48 - 0.07 * longe, 0.60 - 0.07 * longe, fr + 0.10 * (v_mapa.b - 0.5)) * smoothstep(0.16, 0.48, dot(NORMAL, costas)) * (1.0 + 0.25 * longe) * (1.0 - 0.45 * v_mapa.g);
-	vec3 cor_beira = mix(recorte_cor, vec3(0.42, 0.72, 1.0), v_mapa.g);                                                       // no cabelo o recorte é azul-claro; no resto, quente
+	vec3 cor_beira = mix(mix(recorte_cor, vec3(0.42, 0.72, 1.0), v_mapa.g), vec3(0.40, 0.62, 1.0), claro);                                                       // no cabelo o recorte é azul-claro; no resto, quente
 	EMISSION = rim.rgb * rim.a * smoothstep(0.58, 0.74, fr) * smoothstep(-0.2, 0.6, dot(NORMAL, up)) * (1.0 - desenho) * mix(vec3(1.0), c.rgb, 0.5)
 		+ cor_beira * (0.10 + 0.90 * pow(c.rgb, vec3(0.6))) * beira * recorte * (1.0 - 0.65 * penumbra) * (1.0 - desenho) * (1.0 - sombra) * smoothstep(0.45, 0.85, v_ao)
 		+ brilho.rgb * brilho.a + vec3(flash)

@@ -40,5 +40,6 @@ void fragment() {
 	if (cor < 0.999) c = mix(mix(vec3(0.42, 0.39, 0.45), PAPEL * 0.99, smoothstep(0.14, 0.34, t.r - (1.0 - v_n.w) * 0.1)), c, cor);
 	float ne = ar(v_wp), es = escuro();
 	c = pow(pow(max(c, vec3(0.0)), vec3(1.0 / 2.2)) * (1.0 - ne) * es + pow(mix(PAPEL, nevoa.rgb, cor), vec3(1.0 / 2.2)) * ne * es, vec3(2.2));
+	c = noturno(c, v_wp, 0.80);
 	ALBEDO = c + vec3(0.10, 0.34, 1.0) * borda * 0.5;
 }

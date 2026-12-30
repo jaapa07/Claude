@@ -54,8 +54,9 @@ void fragment() {
 	if (cor < 0.999) c = mix(a_lapis(c, p * 0.30, (1.0 - v_c.r) * 0.8 + clamp(traco, 0.0, 1.0) * 0.8), c, cor);
 	v_cor = cor;
 	float ne = ar(v_wp), e = escuro();
+	c = noturno(c, v_wp, 1.0);
 	ALBEDO = c * pow((1.0 - ne) * e, 2.2);
-	EMISSION = mix(PAPEL, nevoa.rgb, cor) * pow(ne * e, 2.2) + vec3(0.10, 0.34, 1.0) * borda * 0.55;
+	EMISSION = noturno(mix(PAPEL, nevoa.rgb, cor), v_wp, 0.55) * pow(ne * e, 2.2) + vec3(0.10, 0.34, 1.0) * borda * 0.55;
 	ROUGHNESS = 1.0;
 }
 

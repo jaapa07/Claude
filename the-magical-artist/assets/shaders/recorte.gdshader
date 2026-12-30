@@ -36,5 +36,6 @@ void fragment() {
 	}
 	float ne = ar(v_wp), es = escuro();
 	c = pow(pow(max(c, vec3(0.0)), vec3(1.0 / 2.2)) * (1.0 - ne) * es + pow(mix(PAPEL, nevoa.rgb, cor), vec3(1.0 / 2.2)) * ne * es, vec3(2.2));
+	c = noturno(c * mix(1.0, smoothstep(0.45, 0.98, t.a), noite), v_wp, 0.80);
 	ALBEDO = c + vec3(0.10, 0.34, 1.0) * bd * 0.5;
 }

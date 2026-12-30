@@ -13,5 +13,6 @@ void fragment() {
 	float a = smoothstep(0.40, 0.68, n + (0.34 - abs(v_u.y - 0.62)) * 0.62);
 	float bd, cor = cor_do_mundo(v_wp, bd);
 	ALBEDO = mix(PAPEL, mix(nevoa.rgb, vec3(1.0, 0.92, 0.88), 0.35 * smoothstep(0.55, 0.8, n)), cor) * pow(escuro(), 2.2);
+	ALBEDO = noturno(ALBEDO, vec3(1e4), 0.6);
 	ALPHA = a * forca * smoothstep(0.0, 0.16, v_u.y) * smoothstep(1.0, 0.78, v_u.y);
 }

@@ -4,7 +4,7 @@ extends Node3D
 
 const MODELO := preload("res://assets/weapons/livro.glb")
 ## Ordem dos desenhos no atlas de páginas.
-const PAGINAS := ["onca", "espada", "escudo", "lanca", "defensor", "lobo", "dragao", "fenix", "serpente", "golem", "mancha_viva", "olho"]
+const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "serpente", "golem", "mancha_viva", "olho"]
 
 var visivel := 0.0                    # 0 fechado e sumido, 1 aberto
 var alvo := 0.0

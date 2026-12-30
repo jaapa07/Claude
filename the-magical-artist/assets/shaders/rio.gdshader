@@ -25,5 +25,5 @@ void fragment() {
 	c += nevoa.rgb * ceu * 0.20 + vec3(0.02, 0.05, 0.16) * smoothstep(-6.0, -26.0, v_wp.z);
 	float bd, cor = cor_do_mundo(v_wp, bd);
 	c = mix(mix(PAPEL * 0.92, vec3(0.40, 0.38, 0.46), veio * 0.7 + margem * 0.3), c, cor);
-	ALBEDO = mix(c, nevoa.rgb, ar(v_wp) * 0.55);
+	ALBEDO = mix(mix(c, c * vec3(0.55, 0.62, 0.85), noite), noturno(nevoa.rgb, v_wp, 0.5), ar(v_wp) * 0.55);
 }

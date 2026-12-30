@@ -19,6 +19,7 @@ uniform float chato : hint_range(0.0, 1.0) = 0.0;
 uniform float some : hint_range(0.0, 1.0) = 0.0;
 uniform float desenho : hint_range(0.0, 1.0) = 0.0;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
+uniform float da_noite : hint_range(0.0, 1.0) = 0.0;   // 1 = no escuro é só um vulto com a beirada acesa (monstros do capítulo 2)
 uniform vec3 pivo = vec3(0.0);
 uniform vec3 luz = vec3(-0.45, 0.72, 0.53);
 uniform vec4 portal = vec4(0.0);             // plano do portal (normal, distância): o que ainda está atrás dele não aparece
@@ -61,6 +62,7 @@ void fragment() {
 	vec3 c = mix(base, borda.rgb, r * 0.85);
 	float corre = 0.72 + 0.55 * texture(ink_tex, v_wp.xy * 0.22 + vec2(TIME * 0.05, -TIME * 0.09)).r;
 	c += veio.rgb * t.a * energia * corre * usa_tex;
+	if (da_noite * noite > 0.01) c = mix(c, vec3(0.004, 0.004, 0.020) + borda.rgb * r * 0.16 + veio.rgb * smoothstep(0.75, 1.0, t.a) * 0.9, da_noite * noite * (1.0 - smoothstep(0.15, 0.55, luz_da_noite(v_wp))));
 	c = mix(c, veio.rgb * 1.3, (1.0 - smoothstep(0.0, 0.10, corte)) * step(0.001, some));   // borda acesa ao se desfazer
 	c = mix(vec3(0.88, 0.98, 1.0), c, smoothstep(0.02, 0.22, sai + (texture(ink_tex, v_wp.xy * 1.3).r - 0.5) * 0.10));      // sai da luz ainda em brasa
 	if (desenho > 0.0) { vec3 p = mix(PAPEL, TINTA, clamp(smoothstep(0.35, 0.05, lum(t.rgb)) + r, 0.0, 1.0)); c = mix(c, p, desenho); }

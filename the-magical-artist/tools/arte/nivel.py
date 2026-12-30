@@ -22,7 +22,7 @@ def ruido2(x, z, esc=1., sem=0):
 
 class Fase:
     def __init__(s, nome, perfil, x0, x1):
-        s.nome, s.x0, s.x1 = nome, x0, x1; s.perfil = np.array(perfil, float); s.buracos, s.pecas, s.folhas, s.cartoes, s.colisores, s.luzes, s.marcos, s.zonas = [], [], [], [], [], [], {}, []; s.raios = []; s.lacunas = []; s.fechaduras = []; s.g = np.random.default_rng(7); s.relevo = lambda x, z: 0 * x; s.mascaras = None; s.troncos = []
+        s.nome, s.x0, s.x1 = nome, x0, x1; s.perfil = np.array(perfil, float); s.buracos, s.pecas, s.folhas, s.cartoes, s.colisores, s.luzes, s.marcos, s.zonas = [], [], [], [], [], [], {}, []; s.raios = []; s.lacunas = []; s.fechaduras = []; s.lampadas = []; s.g = np.random.default_rng(7); s.relevo = lambda x, z: 0 * x; s.mascaras = None; s.troncos = []
     def cam(s, x): return np.interp(x, s.perfil[:, 0] + np.arange(len(s.perfil)) * 1e-6, s.perfil[:, 1])                    # altura do caminho
     def cam_suave(s, x):
         """O mesmo caminho sem degraus: é o que vale longe da faixa por onde se anda."""
@@ -85,7 +85,7 @@ class Fase:
         s.n_chao = k
 
     def grava(s):
-        s.folhas.sort(key=lambda f: f[0]); F = [[int(round(v * 100)) for v in f] for f in s.folhas]; d = dict(nome=s.nome, lacunas=s.lacunas, fechaduras=s.fechaduras, limites=[s.x0, s.x1], perfil=[[round(float(a), 3), round(float(b), 3)] for a, b in s.perfil], buracos=[list(b) for b in s.buracos], chao=s.n_chao, pecas=s.pecas, colisores=s.colisores, marcos={k: [round(float(q), 3) for q in v] for k, v in s.marcos.items()}, zonas=s.zonas, cartoes=s.cartoes, raios=s.raios, folhas=F); os.makedirs(os.path.join(RAIZ, 'data/fases'), exist_ok=True); json.dump(d, open(os.path.join(RAIZ, f'data/fases/{s.nome}.json'), 'w'), separators=(',', ':')); print(s.nome, 'peças', len(s.pecas), 'cartões', len(s.cartoes), 'folhas', len(F), 'chão', s.n_chao)
+        s.folhas.sort(key=lambda f: f[0]); F = [[int(round(v * 100)) for v in f] for f in s.folhas]; d = dict(nome=s.nome, lacunas=s.lacunas, fechaduras=s.fechaduras, lampadas=s.lampadas, limites=[s.x0, s.x1], perfil=[[round(float(a), 3), round(float(b), 3)] for a, b in s.perfil], buracos=[list(b) for b in s.buracos], chao=s.n_chao, pecas=s.pecas, colisores=s.colisores, marcos={k: [round(float(q), 3) for q in v] for k, v in s.marcos.items()}, zonas=s.zonas, cartoes=s.cartoes, raios=s.raios, folhas=F); os.makedirs(os.path.join(RAIZ, 'data/fases'), exist_ok=True); json.dump(d, open(os.path.join(RAIZ, f'data/fases/{s.nome}.json'), 'w'), separators=(',', ':')); print(s.nome, 'peças', len(s.pecas), 'cartões', len(s.cartoes), 'folhas', len(F), 'chão', s.n_chao)
 
 
 # ================================================================ Mundo 1: vila, floresta, serra, muralha e castelo
@@ -132,6 +132,7 @@ def mundo1():
     L('lanterna_mata', 69.4, -2.5)                                                                # opcional: luz depois da clareira da onça
     D('degrau_serra_1', 121.6, 1.25, -2.0); D('degrau_serra_2', 125.6, 2.2, -2.0); D('degrau_serra_3', 129.6, 1.4, -2.0)      # opcional: por cima do abismo, fora da ponte (quem erra, cai)
     L('lanterna_patio_1', 176.2, -2.5); L('lanterna_patio_2', 189.8, -2.5)                           # opcional: antes do chefe do pátio
+    f.lampadas = [dict(id=i, x=x, z=z) for i, x, z in (('praca_1', 6.5, -2.5), ('praca_2', 14.5, -2.6), ('praca_3', 21.5, -2.5), ('rua', 28.5, -2.5), ('porta_azul', 34.8, -2.6))]      # lanternas grandes do capítulo 2 (scripts/world/night_lamp.gd)
     # ---- fechaduras (scripts/world/ink_lock.gd): baús que cada poder abre; três ficam para quando ele voltar mais forte
     T = lambda i, a, x, z=-2.1, yaw=0, **k: f.fechaduras.append(dict(id=i, que='bau', abre=a, x=x, z=z, yaw=yaw, premios=['gota', 'coracao', 'pena'], **k))
     T('selo_vila', 'pincel', -21.4, selo='selo_circulo'); T('cipo_azul', 'onca', 40.2, yaw=-6); T('alto_mata', 'lanca', 56.0); T('rabisco_mata', 'olho', 72.4); T('cipo_rio', 'onca', 80.2, yaw=6)

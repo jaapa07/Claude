@@ -9,7 +9,24 @@ uniform vec2 desliza = vec2(0.0);   // x da câmera, y do chão
 uniform float alto = 46.0;
 uniform float base = -13.0;
 uniform vec3 olho;
+uniform vec4 lua = vec4(0.62, 0.17, 0.060, 0.0);   // lugar no céu (uv), raio e quanto já foi pintada (0..1)
 varying vec3 v_wp;
+float sorte(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// O mesmo quadro de noite: azul fundo, estrelas de pincel e a lua que o Sakray pintou.
+vec3 de_noite(vec3 c, vec2 u, vec2 tela) {
+	float l = lum(c), quente = smoothstep(0.10, 0.45, c.r - c.b) * smoothstep(0.35, 0.8, l), alt = smoothstep(0.52, 0.02, u.y);
+	vec3 n = mix(vec3(l), c, 0.35) * vec3(0.085, 0.16, 0.50) * mix(0.75, 1.0, l); n = mix(n, mix(vec3(0.010, 0.022, 0.105), vec3(0.045, 0.100, 0.330), smoothstep(-0.2, 0.45, u.y)) + n * 0.45, alt * 0.75);
+	for (int k = 0; k < 2; k++) {
+		vec2 g = tela * (k == 0 ? 0.62 : 1.35), i = floor(g), f = fract(g) - 0.5; float s = sorte(i + float(k) * 31.0);
+		vec2 o = (vec2(sorte(i + 3.1), sorte(i + 7.7)) - 0.5) * 0.7; float t = 0.6 + 0.4 * sin(TIME * (1.0 + 2.0 * s) + s * 40.0), d = length(f - o) + 0.35 * min(abs(f.x - o.x), abs(f.y - o.y));
+		n += vec3(0.75, 0.86, 1.0) * step(k == 0 ? 0.70 : 0.62, s) * smoothstep(0.075 * s + 0.02, 0.0, d) * t * alt * (k == 0 ? 1.2 : 0.7);
+	}
+	vec2 q = (u - lua.xy) * vec2(2.4, 0.84) / lua.z; float r = length(q), m = texture(ink_tex, q * 0.16 + 0.3).r, giro = fract(atan(q.y, q.x) / 6.28318 + 0.25);
+	float volta = (r * 0.92 + giro * 0.30) / 1.30, pintou = smoothstep(volta - 0.03, volta + 0.03, lua.w * 1.12);
+	float disco = smoothstep(1.03, 0.97, r + (m - 0.5) * 0.10) * pintou;
+	n += vec3(0.16, 0.30, 0.70) * exp(-r * 0.62) * 0.55 * lua.w;
+	return mix(n, mix(vec3(0.62, 0.74, 0.95), vec3(1.0, 0.985, 0.90), smoothstep(0.30, 0.62, m + 0.16 * (1.0 - r))), disco);
+}
 
 void vertex() {
 	v_wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -37,5 +54,6 @@ void fragment() {
 		c = mix(mix(pp, vec3(0.42, 0.38, 0.44), smoothstep(0.62, 0.8, h) * smoothstep(0.22, 0.05, l) * 0.7), c, cor);
 	}
 	c += vec3(0.10, 0.34, 1.0) * bd * 0.35;
+	c = mix(c, de_noite(c, u, p), noite * smoothstep(0.0, 1.0, clamp(noite * 2.2 - u.y * 0.9 + (texture(ink_tex, u * 0.9).r - 0.5) * 0.5, 0.0, 1.0)));
 	ALBEDO = c * pow(1.0 - penumbra * 0.50, 2.2);
 }

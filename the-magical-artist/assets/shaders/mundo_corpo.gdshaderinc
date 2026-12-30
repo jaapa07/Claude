@@ -8,6 +8,7 @@ uniform sampler2DArray camadas : source_color, repeat_enable, filter_linear_mipm
 uniform sampler2D quadros : source_color, filter_linear_mipmap_anisotropic;
 uniform bool e_quadro = false;
 uniform vec3 tint : source_color = vec3(1.0);
+uniform float lume = 1.0;                      // lanternas que acendem e apagam (0 = papel sem chama)
 uniform float sempre = 0.0;                    // 1 = tem cor mesmo onde o mundo ainda é papel
 // Pintura projetada (ver tools/arte/pincel.py): rgb = cor, a = profundidade do que era visível naquela vista.
 uniform bool tem_pintura = false;
@@ -57,6 +58,7 @@ void fragment() {
 		c = texture(camadas, vec3(UV * esc, float(k))).rgb;
 		v_luz = k == 16 || k == 17 ? 1.0 : (k == 12 ? 0.35 : 0.0);
 		if (k == 16) { c *= 0.86 + 0.20 * texture(ink_tex, UV * 0.35).r; }
+		if (k == 16 || k == 17) { v_luz *= min(lume, 1.0); c = mix(mix(vec3(lum(c)), c, 0.45) * vec3(0.62, 0.60, 0.66), c, lume); }
 		if (tem_pintura) {
 			c *= ajuste[k];
 			float d = (textureLod(pintura, v_q.xy, 0.0).a * 255.0 - 24.0) / 231.0;
@@ -75,11 +77,12 @@ void fragment() {
 	v_cor = cor;
 	float f = ar(v_wp), e = escuro();
 	float acesa = v_luz * cor;
+	c = mix(noturno(c, v_wp, 0.9), c * mix(1.0, 1.25, noite), acesa);
 	ALBEDO = c * pow((1.0 - f) * e, 2.2) * (1.0 - acesa);
 	vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	float fr = 1.0 - max(dot(NORMAL, VIEW), 0.0);
 	vec3 fio = c * vec3(1.0, 0.72, 0.52) * smoothstep(0.62, 0.86, fr) * smoothstep(0.1, 0.8, dot(NORMAL, up)) * 0.22 * cor;
-	EMISSION = mix(PAPEL, nevoa.rgb, cor) * pow(f * e, 2.2) + (c * acesa * 1.02 + fio) * pow((1.0 - f) * mix(e, 1.0, acesa * 0.5), 2.2)
+	EMISSION = noturno(mix(PAPEL, nevoa.rgb, cor), v_wp, 0.55) * pow(f * e, 2.2) + (c * acesa * 1.02 + fio) * pow((1.0 - f) * mix(e, 1.0, acesa * 0.5), 2.2)
 		+ vec3(0.10, 0.34, 1.0) * borda * 0.6;
 	ROUGHNESS = 1.0;
 #ifdef LACUNA

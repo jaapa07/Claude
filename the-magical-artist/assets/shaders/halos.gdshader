@@ -3,6 +3,7 @@ render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, cull_disabl
 // Clarão morno em volta das lanternas e janelas, sempre virado para a câmera.
 #include "res://assets/shaders/mundo.gdshaderinc"
 uniform vec3 cor : source_color = vec3(1.0, 0.56, 0.24);
+uniform float forca = 1.0;
 uniform float sempre = 0.0;                    // luz que ele mesmo pintou: acende até onde o mundo é papel
 varying vec2 v_u;
 varying vec3 v_c;
@@ -15,5 +16,5 @@ void vertex() {
 void fragment() {
 	float d = length(v_u), a = pow(max(1.0 - d, 0.0), 2.2), bd;
 	float t = 0.86 + 0.14 * sin(TIME * 2.1 + v_c.x * 3.0) * sin(TIME * 3.7 + v_c.z);
-	ALBEDO = cor * a * t * 0.62 * max(cor_do_mundo(v_c, bd), sempre) * (1.0 - ar(v_c));
+	ALBEDO = forca * cor * a * t * 0.62 * max(cor_do_mundo(v_c, bd), sempre) * (1.0 - ar(v_c)) * mix(1.0, 1.7, noite);
 }

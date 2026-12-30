@@ -11,8 +11,11 @@ var limites := Vector2.ZERO
 var marcos := {}
 var pecas := {}                       # nome -> [nós]
 var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar no mundo
+var lampadas := {}                    # id -> NightLamp: as lanternas grandes, do capítulo 2 em diante
 var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
 var sol: DirectionalLight3D
+var hora := 0.0                       # 0 = dia, 1 = noite
+var _tw_hora: Tween
 var zona := -1
 var _perfil := PackedVector2Array()
 var _buracos: Array = []
@@ -48,6 +51,7 @@ func monta(nome: String) -> void:
 	_agua()
 	_longe()
 	for l: Dictionary in dados.get("lacunas", []): var g := PaintGap.new(l); lacunas[g.id] = g; add_child(g)
+	for l: Dictionary in dados.get("lampadas", []): var q := NightLamp.new(l); lampadas[q.id] = q; add_child(q)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 
 func altura(x: float) -> float:
@@ -56,6 +60,31 @@ func altura(x: float) -> float:
 			var a := _perfil[i - 1]; var b := _perfil[i]
 			return b.y if b.x - a.x < 0.001 else lerpf(a.y, b.y, clampf((x - a.x) / (b.x - a.x), 0, 1))
 	return _perfil[-1].y
+
+## Anoitece ou amanhece em `seg` segundos.
+func noite(k: float, seg := 0.0) -> void:
+	if _tw_hora: _tw_hora.kill()
+	if seg <= 0.0: _poe_hora(k); return
+	_tw_hora = create_tween(); _tw_hora.tween_method(_poe_hora, hora, k, seg).set_trans(Tween.TRANS_SINE)
+
+## As lanterninhas dos postes: de noite se apagam sozinhas, para só as grandes contarem como luz segura.
+func rua(k: float) -> void:
+	if _mat_rua: _mat_rua.set_shader_parameter("lume", k)
+	if _hal_rua: _hal_rua.set_shader_parameter("forca", k)
+var _mat_rua: ShaderMaterial
+var _hal_rua: ShaderMaterial
+
+func _poe_hora(k: float) -> void: hora = k; rua(1.0 - k); RenderingServer.global_shader_parameter_set("noite", k)
+## Quanto da lua já foi pintada (0..1).
+func lua(k: float) -> void: if _mat_fundo: var l: Vector4 = _lua; l.w = k; _mat_fundo.set_shader_parameter("lua", l)
+## Põe a lua no céu do quadro: vista de `olho`, atrás do ponto `p`, com `r` metros de raio ali.
+func poe_lua(olho: Vector3, p: Vector3, r: float) -> void:
+	var d := p - olho; var prof := Vector2(d.x, d.z).length(); var alto := float(_mat_fundo.get_shader_parameter("alto") if _mat_fundo.get_shader_parameter("alto") else 46.0); var y := d.y / prof * 84.0 + olho.y - altura(Game.jogador.global_position.x); var x := atan2(d.x, -d.z) * 70.0
+	var b := float(_mat_fundo.get_shader_parameter("base") if _mat_fundo.get_shader_parameter("base") else -13.0); _lua = Vector4((x + Game.jogador.global_position.x * 0.16) / (alto * 2.4) + 0.5, 1.0 - (y - b) / alto, r / prof * 84.0 / alto, 0.0); _mat_fundo.set_shader_parameter("lua", _lua)
+var _lua := Vector4(0.62, 0.17, 0.060, 0.0)
+## 0 = no escuro, 1 = dentro da luz de uma lanterna.
+func luz_em(p: Vector3) -> float: return NightLight.em(p)
+func _exit_tree() -> void: NightLight.limpa(); RenderingServer.global_shader_parameter_set("noite", 0.0)
 
 func buraco_em(x: float) -> Array:
 	for b in _buracos:
@@ -87,7 +116,7 @@ func _chao(nome: String) -> void:
 		n.free()
 
 func _pecas() -> void:
-	var halos: Array = []
+	var halos: Array = []; var halos_rua: Array = []
 	for p in dados.pecas:
 		if not WorldKit.existe(p[0]): continue
 		var mi := WorldKit.peca(p[0], pecas.get(p[0], []).size())
@@ -99,11 +128,15 @@ func _pecas() -> void:
 		if not pecas.has(p[0]): pecas[p[0]] = []
 		pecas[p[0]].append(mi)
 		for l in WorldKit.luzes(p[0]):
-			halos.append([mi.transform * Vector3(l[0], l[1], l[2]), float(l[3]) * p[5]])
-	_halos(halos)
+			(halos if p[0] != "poste" else halos_rua).append([mi.transform * Vector3(l[0], l[1], l[2]), float(l[3]) * p[5]])
+	_halos(halos); _hal_rua = _halos(halos_rua)
+	for mi: MeshInstance3D in pecas.get("poste", []):
+		var b: ShaderMaterial = mi.get_surface_override_material(0); if b == null: b = WorldKit.material()
+		if _mat_rua == null: _mat_rua = b.duplicate()
+		mi.set_surface_override_material(0, _mat_rua)
 
-func _halos(lista: Array) -> void:
-	if lista.is_empty(): return
+func _halos(lista: Array) -> ShaderMaterial:
+	if lista.is_empty(): return null
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = QuadMesh.new()
@@ -114,7 +147,7 @@ func _halos(lista: Array) -> void:
 	no.multimesh = mm
 	no.material_override = shader("halos")
 	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(no)
+	add_child(no); return no.material_override
 
 func _folhas() -> void:
 	_mat_folhas = shader("folhas")

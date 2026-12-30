@@ -44,6 +44,18 @@ environment/defaults/default_clear_color=Color(0.93, 0.88, 0.78, 1)
 
 [shader_globals]
 
+noite={
+"type": "float",
+"value": 0.0
+}
+luzes_a={
+"type": "mat4",
+"value": Projection(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+luzes_b={
+"type": "mat4",
+"value": Projection(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
 ink_tex={
 "type": "sampler2D",
 "value": "res://assets/environments/tinta.png"
