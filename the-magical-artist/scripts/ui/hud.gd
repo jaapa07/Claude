@@ -21,6 +21,7 @@ var menu := TitleMenu.new()
 var fim := EndScreen.new()
 var pular := SkipButton.new()
 var veu := InkWipe.new()                       # cortina de quem pula uma cena
+var quase := AlmostCard.new()                  # o quanto faltava, quando ele cai
 var pressa := false
 var _obj := Control.new()
 var _obj_tx: Label
@@ -57,7 +58,7 @@ func _ready() -> void:
 	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta)
 	for i in 2: var f := ColorRect.new(); f.color = UiKit.TINTA; f.mouse_filter = Control.MOUSE_FILTER_IGNORE; f.size.y = 0.0; area.add_child(f); _faixas.append(f)
 	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
-	for c: Control in [voz, fala_, livro, conquista, menu, historia, fim, pincel, pular, veu, pausa]: area.add_child(c)
+	for c: Control in [voz, fala_, livro, conquista, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
 	pular.pediu.connect(pula_cena)
 	toque.cartas = cartas; toque.pediu_livro.connect(func() -> void: livro.abre()); toque.pediu_pausa.connect(pede_pausa); Game.aviso.connect(aviso); Game.mudou.connect(_cartas); get_viewport().size_changed.connect(_arruma); process_mode = Node.PROCESS_MODE_ALWAYS
 	for c: Node in [jogo, voz, fala_, toque, livro, conquista, menu, _rito, _dica]: c.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -86,6 +87,7 @@ func _process(dt: float) -> void:
 	if _chefe.visible:
 		if is_instance_valid(_chefe_e): _chefe_vida.poe((_chefe_e.vida if not _chefe_e.rendido else 0.0) / maxf(_chefe_e.vida_max, 1.0))
 		else: _chefe.visible = false
+		if _chefe_vida.marca > 0.0 and is_instance_valid(_chefe_e) and _chefe_e.vida / maxf(_chefe_e.vida_max, 1.0) < _chefe_vida.marca - 0.004: _chefe_vida.marca = 0.0; Sound.toca("nota_alta", -6.0, 1.5); palavras.diz("Nova marca!", _chefe_e.centro() + Vector3(0, _chefe_e.alto * 0.6, 0.4), Color("ffd873"), 48)
 	var j := Game.jogador; _parado = _parado + dt if joga and j and j.velocity.length() < 0.4 and Game.missoes and Game.missoes.alvo_x != INF and Game.combate.vivos() == 0 else 0.0
 	_seta.modulate.a = move_toward(_seta.modulate.a, (0.55 + 0.45 * sin(_t * 5.0)) if _parado > 4.0 else 0.0, dt * 3.0); if j and Game.missoes and Game.missoes.alvo_x != INF: _seta.flip_h = Game.missoes.alvo_x < j.global_position.x
 	if _dica_acao != "": _confere_dica()
@@ -169,8 +171,9 @@ func lugar(nome: String, linha := "") -> void:
 	var s := area.size; var f := UiKit.fonte("titulo"); var w := f.get_string_size(nome, HORIZONTAL_ALIGNMENT_LEFT, -1, 84).x; var y := s.y * 0.30; var b := UiKit.figura(UiKit.tx("placa.png"), Rect2(s.x / 2 - w / 2 - 90, y - 26, w + 210, 190), Color(UiKit.TINTA, 0.80)); b.pivot_offset = Vector2(0, 90); b.scale.x = 0.0; _lugar.add_child(b); var a := UiKit.rotulo(nome, 84, UiKit.PAPEL, "titulo"); a.position = Vector2(s.x / 2 - w / 2, y - 6); a.modulate.a = 0.0; _lugar.add_child(a); var c := UiKit.rotulo(linha, 28, UiKit.CLARO, "historia"); c.size.x = s.x; c.position = Vector2(0, y + 104); c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.modulate.a = 0.0; _lugar.add_child(c); _lugar.modulate.a = 1.0
 	Sound.toca("pincelada"); var tw := create_tween().set_parallel(); tw.tween_property(b, "scale:x", 1.0, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT); tw.tween_property(a, "modulate:a", 1.0, 0.5).set_delay(0.30); tw.tween_property(c, "modulate:a", 1.0, 0.5).set_delay(0.65); tw.chain().tween_interval(1.9); tw.chain().tween_property(_lugar, "modulate:a", 0.0, 0.7)
 
-func chefe(e: InkEnemy) -> void:
-	_chefe_e = e; _chefe.visible = e != null
+## `melhor`: o quanto dele já caiu na melhor tentativa. Fica um risco na barra, e passar dele vira festa.
+func chefe(e: InkEnemy, melhor := 0.0) -> void:
+	_chefe_e = e; _chefe.visible = e != null; _chefe_vida.marca = 1.0 - melhor if melhor > 0.0 else 0.0
 	if e: _chefe_nome.text = e.ficha.nome; _chefe_vida.poe(0.0, true); _chefe_vida.poe(1.0)
 
 func salvou() -> void:

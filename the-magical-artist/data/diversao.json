@@ -9,6 +9,7 @@
 		"escala": [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24], "volume": [-19.0, -13.0, -10.0, -8.0]
 	},
 	"esquiva": {"janela": 0.26, "tinta": 16.0, "brilho": 14.0, "lento": 0.30, "ritmo": 0.20, "folego": 0.55, "palavra": "por um fio!"},
+	"volta": {"cai": 0.34, "cobre": 0.28, "mostra": 0.68, "lava": 0.30, "resto": 1.3, "surdo": 0.50},
 	"pincelada": {"dano": 6.0, "alcance": 1.35, "dur": 0.30, "rastro": 0.30},
 	"gotas": {"tinta": 2.0, "tinta_solta": 3.0, "tinta_grupo": 6.0, "seguida": 1.5, "dourada": 5.0, "escala": [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24]},
 	"potes": {"chance": 0.05, "garantido": 12, "capim": 0.10},

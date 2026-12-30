@@ -44,6 +44,17 @@ Esquivar bem na hora do golpe: o mundo quase para, uma silhueta de tinta leva o 
 | `folego` | segundos sem poder ser ferido depois |
 | `palavra` | o que aparece pintado sobre ele |
 
+## Quase lá e volta rápida (`volta`)
+
+Quem cai volta a jogar em cerca de um segundo e meio, com a vida cheia, sem menu. Enquanto a tinta cobre a tela, o desenho do monstro aparece pintado só até onde o Sakray chegou: "Faltava só 12%". O número é sempre o verdadeiro (enquanto sobra um fio de vida, falta pelo menos 1%); nas lutas em bando, conta quantos faltavam. A melhor marca de cada luta fica salva (`marcas`), vira um risco de ouro na barra do chefe e, quando é passada, "Nova marca!". Qualquer botão adianta. A música não para: fica longe e volta.
+
+| valor | o que faz |
+|---|---|
+| `cai` | segundos vendo ele cair |
+| `cobre`, `mostra`, `lava` | segundos cobrindo a tela, com o cartão à mostra e lavando a tinta |
+| `resto` | segundos que o cartão ainda fica por cima do jogo que já recomeçou |
+| `surdo` | segundos, desde a queda, em que os botões não adiantam (quem ainda estava batendo não pula sem querer) |
+
 ## Pincelada (`pincelada`)
 
 O golpe do próprio pincel, enquanto não existe arma nenhuma: dois arcos curtos de tinta. Quebra o que está no caminho, corta capim e estoura respingos. Assim que a primeira arma nasce do papiro, "atacar" passa a ser ela.

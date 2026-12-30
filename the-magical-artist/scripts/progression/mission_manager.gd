@@ -321,15 +321,17 @@ func _fim_arena(p: Dictionary) -> void:
 func _luta(p: Dictionary) -> void:
 	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; Game.folga = 0.0
 	while is_inside_tree():
-		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true
+		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true; var conta := Vector2i.ZERO; var quem := ""; for onda: Array in p.ondas: conta.y += onda.size()
 		for onda: Array in p.ondas:
 			var atraso := 0.0
 			for q: Array in onda: var x: float = clampf(float(q[1]), a.x + 1.0, a.y - 1.0); Game.combate.cria(q[0], Vector3(x, Game.nivel.altura(x), q[2] if q.size() > 2 else 0.0), {"arena": a, "nasce_t": atraso}); atraso += 0.28
 			while is_inside_tree() and Game.combate.vivos() > 0 and j.estado != PlayerController.VENCIDO: await get_tree().process_frame
-			if j.estado == PlayerController.VENCIDO: ok = false; break
+			if j.estado == PlayerController.VENCIDO: ok = false; conta.x += onda.size() - mini(Game.combate.vivos(), onda.size()); quem = onda[-1][0]; break
+			conta.x += onda.size()
 			await espera(0.5)
 		if ok: break
-		await _caiu(a, p)
+		await _caiu(a, p, quem, float(conta.x) / maxf(conta.y, 1.0), conta)
+	Game.dados.marcas.erase(_chave_da_luta())
 	if j.estado == PlayerController.VENCIDO: j.levanta()
 	Game.combate.limpa(); _fim_arena(p)
 
@@ -338,7 +340,7 @@ func _chefe(p: Dictionary) -> void:
 	while is_inside_tree():
 		_arena(a, p.get("dist", 13.0)); var x: float = p.x; var e := Game.combate.cria(p.quem, Vector3(x, Game.nivel.altura(x), p.get("z", 0.0)), {"arena": a}); chefe_e = e
 		if p.has("entrada") and not feitas.has("entrada"): feitas["entrada"] = true; await cena_unica("entrance", p); await sai_cena(0.8)
-		Sound.musica(p.get("musica", "chefe"), 0.6); Game.hud.chefe(e); if p.has("objetivo"): Game.hud.objetivo(p.objetivo)
+		Sound.musica(p.get("musica", "chefe"), 0.6); Game.hud.chefe(e, Game.dados.marcas.get(_chave_da_luta(), 0.0)); if p.has("objetivo"): Game.hud.objetivo(p.objetivo)
 		var t0 := _t
 		while is_inside_tree() and not e.rendido and j.estado != PlayerController.VENCIDO:
 			await get_tree().process_frame
@@ -347,7 +349,8 @@ func _chefe(p: Dictionary) -> void:
 				if not feitas.has(c.nome) and is_instance_valid(e) and not e.rendido and e.estado != "nasce" and e.vida <= e.vida_max * float(c.vida) and j.estado != PlayerController.VENCIDO: feitas[c.nome] = true; await cena_unica(c.nome, c); await sai_cena(0.7)
 		while _pintando and is_inside_tree(): await get_tree().process_frame
 		if e.rendido: break
-		await _caiu(a, p); _apaga_acesas()
+		await _caiu(a, p, e.ficha.pagina, 1.0 - e.vida / maxf(e.vida_max, 1.0)); _apaga_acesas()
+	Game.dados.marcas.erase(_chave_da_luta())
 	if j.estado == PlayerController.VENCIDO: j.levanta()
 	_acesas.clear(); Game.hud.chefe(null); em_luta = false; Game.cam.luta = {}; Sound.musica("", 1.6); Game.combate.limpa_orbes(); Game.invocacoes.limpa(); await espera(0.9); _limites()
 
@@ -368,10 +371,19 @@ func _quebra(p: Dictionary) -> void:
 	var s := 0.0; await espera(0.5)
 	while is_inside_tree() and Game.hud.voz.ocupada() and s < 3.6: await get_tree().process_frame; s += get_process_delta_time()     # deixa a fala dele terminar
 
-## Caiu: a tinta o refaz e a luta recomeça, com vida cheia.
-func _caiu(a: Vector2, p: Dictionary) -> void:
-	Game.folga = minf(Game.folga + 0.15, 0.45)                                             # quem cai volta um pouco mais resistente nessa luta, sem alarde
-	Game.dados.quedas = int(Game.dados.quedas) + 1; Sound.musica("", 0.8); await espera(1.3); Game.hud.voz.limpa(); await Game.hud.pincel.cobre(0.8); Game.combate.limpa(); Game.invocacoes.limpa(); Game.invocacoes.descanso.zera(); Game.hud.chefe(null); var j := Game.jogador; var x: float = clampf(p.get("volta_x", a.x + 1.6), a.x, a.y); j.levanta(); j.tinta.valor = maxf(j.tinta.valor, j.tinta.maximo * 0.7); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0)); Game.cam.salta(); await espera(0.3); await Game.hud.pincel.lava(0.8); var l: Array = roteiro.get("quedas", ["De novo."]); Game.hud.voz.fala("tinta", l[(int(Game.dados.quedas) - 1) % l.size()])
+## Caiu: a tinta o refaz e a luta recomeça, com vida cheia. Do golpe até jogar de novo passa um segundo e meio (diversao.json, "volta"), e qualquer botão adianta.
+func _caiu(a: Vector2, p: Dictionary, desenho := "", feito := 0.0, conta := Vector2i.ZERO) -> void:
+	var v: Dictionary = Game.ajuste.volta; var h := Game.hud; var j := Game.jogador; var k := _chave_da_luta(); var antes: float = Game.dados.marcas.get(k, 0.0); Game.folga = minf(Game.folga + 0.15, 0.45)      # quem cai volta um pouco mais resistente nessa luta, sem alarde
+	Game.dados.quedas = int(Game.dados.quedas) + 1; if feito > antes: Game.dados.marcas[k] = feito
+	Sound.abafa(true); h.quase.comeca(); await _ou_botao(v.cai); h.voz.limpa(); await h.pincel.cobre(v.cobre); h.quase.mostra(desenho, feito, antes, conta)
+	Game.combate.limpa(); Game.invocacoes.limpa(); Game.invocacoes.descanso.zera(); h.chefe(null); var x: float = clampf(p.get("volta_x", a.x + 1.6), a.x, a.y); j.levanta(); j.tinta.valor = maxf(j.tinta.valor, j.tinta.maximo * 0.7); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0)); Game.cam.salta()
+	await _ou_botao(v.mostra); h.quase.some(v.resto); Sound.abafa(false, 0.5); h.pincel.lava(v.lava); var l: Array = roteiro.get("quedas", ["De novo."]); h.voz.fala("tinta", l[(int(Game.dados.quedas) - 1) % l.size()])
+
+func _chave_da_luta() -> String: return "%s:%d" % [lista()[atual].id if atual >= 0 else "prologo", int(Game.dados.passo)]
+
+func _ou_botao(seg: float) -> void:
+	var s := 0.0
+	while is_inside_tree() and s < seg and not Game.hud.quase.pulou: await get_tree().process_frame; if not get_tree().paused: s += get_process_delta_time() / maxf(Engine.time_scale, 0.05)
 
 ## Monstros comuns: cada vitória é um traço do desenho deles no livro.
 func _conta_imagem(e: InkEnemy) -> void:

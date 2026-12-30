@@ -3,7 +3,7 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
+const ITENS := ["combo", "esquiva", "volta", "pincelada", "quebra", "gotas", "respingos", "lacunas"]
 var pasta := ""
 
 func _roda() -> void:
@@ -101,6 +101,26 @@ func _t_esquiva() -> void:
 		await _foto("esquiva_1"); for i in 12: await _quadro()
 		await _foto("esquiva_2"); for i in 14: await _quadro()
 		await _foto("esquiva_3"); await _limpa()
+
+# ---------------------------------------------------------------- quase lá: a volta rápida
+func _t_volta() -> void:
+	var m := Game.missoes; var q := Game.hud.quase; var ok := true; var r: Array[String] = []; Game.dados.marcas = {}; var p := {"volta_x": base.x}
+	for caso: Array in [["onca", 0.62, Vector2i.ZERO, false, "Faltavam 38%"], ["onca", 0.881, Vector2i.ZERO, false, "Faltava só 12%"], ["onca", 0.9996, Vector2i.ZERO, true, "Faltava só 1%"], ["golem", 0.55, Vector2i.ZERO, true, "Faltavam 45%"], ["mancha_viva", 5.0 / 7.0, Vector2i(5, 7), false, "Faltavam só 2"]]:
+		var e := await _boneco("mancha_viva", 3.0); j.inv = 0.0; j.recebe(9999.0, e.centro()); var s := 0.0; var viu := 0.0; var leu := ""; m._caiu(arena, p, caso[0], caso[1], caso[2]); await _quadro()
+		while (j.estado != PlayerController.LIVRE or Game.hud.pincel.coberta or Game.hud.pincel.visible) and s < 6.0:
+			if caso[3] and s > 0.1 and s < 0.12: Input.parse_input_event(_tecla(true))                    # quem ainda batia no botão quando caiu
+			if caso[3] and s > 0.70 and s < 0.72: Input.parse_input_event(_tecla(true))
+			await _quadro(); s += 1.0 / 60.0; if q.visible: viu += 1.0 / 60.0; leu = q._titulo.text
+		while q.visible and viu < 6.0: await _quadro(); viu += 1.0 / 60.0
+		var teto := 1.15 if caso[3] else 1.75; r.append("%s em %.1f s%s, à vista por %.1f s (%s)" % [leu, s, " com um toque" if caso[3] else "", viu, q._sub.text]); ok = ok and leu == caso[4] and s <= teto and s > 0.7 and viu > 1.0 and j.vida == Game.dados.vida_max and c.vivos() == 0
+		await _seg(0.4)
+	ok = ok and is_equal_approx(float(Game.dados.marcas.values()[0]), 0.9996); Game.dados.marcas = {}; Game.folga = 0.0; _nota(ok, "quase lá e volta rápida", "; ".join(r)); await _limpa()
+	if pasta != "":
+		for k: Array in [["onca", 0.88, 0.61, Vector2i.ZERO], ["golem", 0.47, 0.72, Vector2i.ZERO], ["mancha_viva", 5.0 / 7.0, 0.0, Vector2i(5, 7)]]:
+			Game.dados.marcas = {m._chave_da_luta(): k[2]}; await _boneco("mancha_viva", 2.0); j.inv = 0.0; j.recebe(9999.0, j.centro() + Vector3(1, 0, 0)); m._caiu(arena, p, k[0], k[1], k[3]); await _seg(0.40); await _foto("volta_%s_0" % k[0]); await _seg(0.55); await _foto("volta_%s_1" % k[0]); await _seg(0.62); await _foto("volta_%s_2" % k[0]); await _seg(0.45); await _foto("volta_%s_3" % k[0]); await _seg(1.4); await _limpa()
+		Game.dados.marcas = {}; var o := await _boneco("onca", 4.0); Game.hud.chefe(o, 0.55); await _seg(1.2); o.vida = o.vida_max * 0.47; await _seg(0.4); await _foto("volta_marca_0"); o.vida = o.vida_max * 0.42; await _seg(0.30); await _foto("volta_marca_1"); Game.hud.chefe(null); await _limpa()
+
+func _tecla(v: bool) -> InputEventKey: var t := InputEventKey.new(); t.keycode = KEY_H; t.physical_keycode = KEY_H; t.pressed = v; return t
 
 # ---------------------------------------------------------------- 3. a pincelada de antes da arma
 ## Vasos e caixotes de mentira em volta dele: [peça, x a partir da base, z, giro, escala, altura].

@@ -8,6 +8,7 @@ var _faixas := {}
 var _musica: Array[AudioStreamPlayer] = []
 var _m := 0
 var tocando := ""
+var _db := -7.0
 var mudo := false                              # uma cena está sendo pulada
 
 func _ready() -> void:
@@ -27,8 +28,12 @@ func toca(nome: String, db := 0.0, tom := 1.0) -> void:
 	if s == null: return
 	var p := _vozes[_i]; _i = (_i + 1) % _vozes.size(); p.stream = s; p.volume_db = db; p.pitch_scale = tom; p.play()
 
+## Quem caiu não perde a música: ela só fica longe até ele levantar.
+func abafa(sim: bool, seg := 0.25) -> void: create_tween().tween_property(_musica[_m], "volume_db", _db - (15.0 if sim else 0.0), seg)
+
 func musica(nome: String, seg := 1.6, db := -7.0) -> void:
 	if nome == tocando: return
+	_db = db
 	tocando = nome; var velha := _musica[_m]; _m = 1 - _m; var nova := _musica[_m]; var tw := create_tween().set_parallel()
 	tw.tween_property(velha, "volume_db", -60.0, seg); tw.chain().tween_callback(velha.stop)
 	var s := _som("musica/" + nome) if nome != "" else null

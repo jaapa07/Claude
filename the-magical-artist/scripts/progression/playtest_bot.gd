@@ -67,9 +67,10 @@ func _ready() -> void:
 
 ## Depois de uma queda ele precisa voltar inteiro, no mesmo passo da história.
 func _caiu() -> void:
-	_quedas += 1; var antes := Game.missoes.atual; diz("  caiu em luta (vida %d)" % Game.jogador.vida)
-	while Game.jogador and Game.jogador.estado != PlayerController.LIVRE: await get_tree().physics_frame
+	_quedas += 1; var antes := Game.missoes.atual; var t0 := _t; diz("  caiu em luta (vida %d)" % Game.jogador.vida)
+	while Game.jogador and (Game.jogador.estado == PlayerController.VENCIDO or Game.hud.pincel.coberta): await get_tree().physics_frame
 	if Game.jogador == null: return
+	diz("  %s | %s | de volta em %.1f s" % [Game.hud.quase._titulo.text, Game.hud.quase._sub.text, _t - t0]); if _t - t0 > 2.2: diz("DEFEITO: a volta demorou demais")
 	diz("  levantou com %d de %d de vida, na missão %d" % [Game.jogador.vida, Game.dados.vida_max, Game.missoes.atual])
 	if Game.jogador.vida < Game.dados.vida_max - 0.5 or Game.missoes.atual != antes: diz("DEFEITO: a luta não recomeçou com vida cheia"); _fecha(1)
 
@@ -270,7 +271,7 @@ func _tem_chao(p: Vector3) -> bool:
 
 func _luta_(dt: float) -> void:
 	var j := Game.jogador; var c := Game.combate; var p := j.global_position; var e := c.alvo_de(p, j.lado, 60.0)
-	if Game.pedido("cai") and _quedas == 0:                                              # de propósito: apanha sem se defender
+	if Game.pedido("cai") and _quedas == 0 and not (e and e.tipo == "ladrao"):           # de propósito: apanha sem se defender (o ladrão não bate)
 		j.vida = minf(j.vida, 5.0); _anda(signf(e.global_position.x - p.x) if e and absf(e.global_position.x - p.x) > 1.0 else 0.0); return
 	if e == null: _anda(0); return
 	var d := e.global_position - p; var l := absf(d.x) - e.raio; var perigo := e.estado in ["golpe", "salto", "avisa_corre", "corre", "esmaga", "varre", "arma", "bote", "mira"] and l < 4.2
