@@ -5,7 +5,9 @@ import json, os, re, subprocess, sys
 J, N, T = os.path.abspath(sys.argv[1]), int(sys.argv[2]), os.path.abspath(sys.argv[3]); os.makedirs(T, exist_ok=True); ps = []
 for c in range(1, N + 1):
     for modo in ('', 'baus'):                       # uma volta normal e uma abrindo tudo o que há pelo caminho
-        k = f'{c}{modo}'; e = dict(os.environ, XDG_DATA_HOME=f'{T}/d{k}'); ps.append(subprocess.Popen(['strace', '-f', '-qq', '-e', 'trace=openat', '-o', f'{T}/t{k}.txt', 'godot', '--headless', '--path', '.', '--fixed-fps', '60', '--', '--robo', f'--capitulo={c}', '--so'] + (['--baus'] if modo else []), cwd=J, env=e, stdout=open(f'{T}/r{k}.log', 'w'), stderr=subprocess.STDOUT))
+        k = f'{c}{modo}'
+        if os.path.exists(f'{T}/t{k}.txt') and 'FIM D' in open(f'{T}/r{k}.log').read(): continue      # já terminou da outra vez: só repete quem falhou
+        e = dict(os.environ, XDG_DATA_HOME=f'{T}/d{k}'); ps.append(subprocess.Popen(['strace', '-f', '-qq', '-e', 'trace=openat', '-o', f'{T}/t{k}.txt', 'godot', '--headless', '--path', '.', '--fixed-fps', '60', '--', '--robo', f'--capitulo={c}', '--so'] + (['--baus'] if modo else []), cwd=J, env=e, stdout=open(f'{T}/r{k}.log', 'w'), stderr=subprocess.STDOUT))
         if len(ps) == 4: [p.wait() for p in ps]; ps = []
 [p.wait() for p in ps]; usa = {}; caps = '123456789'[:N]
 for c in caps:

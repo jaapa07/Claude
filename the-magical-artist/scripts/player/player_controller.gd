@@ -136,6 +136,7 @@ func _physics_process(dt: float) -> void:
 	if x != global_position.x: velocity.x = 0.0
 	global_position = Vector3(x, global_position.y, z)
 	if is_on_floor() and not chao: _pousa()
+	_solta_preso(dt, quer)
 	_guarda_lugar(dt)
 	if estado != VENCIDO and Game.nivel and global_position.y < Game.nivel.altura(global_position.x) - 3.6: _resgata()
 	_anima(dt, quer)
@@ -145,6 +146,19 @@ func _pousa() -> void:
 		Game.combate.fx.respingo(global_position, Vector3.UP, 2.6, 9, InkFx.BRANCO, 0.09, 0.4); Sound.toca("pouso")
 		if estado == LIVRE and Game.direcao().length() < 0.2 and ag.parada(): corpo.base("pousar", 0.05); _pouso = 0.34
 	_caindo = 0.0
+
+## Rede de segurança: quer andar e não sai do lugar há mais de um segundo. Larga o que o prende e o leva um passo para o meio do caminho.
+var _preso_t := 0.0
+var _preso_em := Vector3.ZERO
+func _solta_preso(dt: float, quer: Vector2) -> void:
+	var fim := limite.x + 0.1 > global_position.x and quer.x < 0.0 or limite.y - 0.1 < global_position.x and quer.x > 0.0
+	if quer.length() < 0.5 or absf(quer.x) < 0.3 or estado != LIVRE or fim or retoque.fazendo or Vector2(global_position.x - _preso_em.x, global_position.z - _preso_em.z).length() > 0.25: _preso_t = 0.0; _preso_em = global_position; return
+	_preso_t += dt; if _preso_t < 1.1: return
+	_preso_t = 0.0; var c := []; for i in get_slide_collision_count(): c.append([get_slide_collision(i).get_collider().get_parent().name, get_slide_collision(i).get_normal()])
+	print("solto: em %s, vel %s, avanço %s, freio %.2f, vai %s, corpo livre %s, encosta em %s" % [global_position, velocity, ag.avanco, ag.freio(), _vai, not test_move(global_transform, Vector3(signf(quer.x) * 0.2, 0, 0)), c])
+	_vai = null; ag.solta(); var z := clampf(-global_position.z, -1.0, 1.0) if absf(global_position.z) > 0.3 else 0.6
+	for passo: Vector3 in [Vector3(0, 0.05, z), Vector3(0, 0.05, -z), Vector3(0, 0.9, z)]:
+		if not test_move(global_transform.translated(passo), Vector3.ZERO): global_position += passo; velocity = Vector3.ZERO; break
 
 func _guarda_lugar(dt: float) -> void:
 	_t_seguro -= dt
