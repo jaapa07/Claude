@@ -15,13 +15,14 @@ func _cena(p: Dictionary) -> void:
 			if l.is_empty() or l[-1] != q: l.append(q)
 		var certo := false
 		while not certo:
-			hud.objetivo("Olhe os passos"); await _pausa(0.5)
-			for q: String in l: _mostra(c, q, Color("ffd98a")); DrumBeat.bate(1.0); Sound.toca("tambor", -4.0); await _pausa(TEMPO)
-			c.toca("parado"); hud.objetivo("Agora você, na mesma ordem"); certo = true
+			hud.objetivo("Olhe os passos"); await _pausa(0.5 if erros == 0 else 0.8)
+			for q: String in l: _mostra(c, q, Color("ffd98a")); DrumBeat.bate(1.0); Sound.toca("tambor", -4.0); await _pausa(TEMPO if erros < 2 else TEMPO * 1.4)
+			c.toca("parado"); hud.objetivo("Agora você, na mesma ordem" if Game.toque else "Sua vez, na mesma ordem:  Espaço pula,  J risca,  Shift gira"); certo = true
 			for i in l.size():
-				var fez := ""; var t := 0.0
-				while fez == "" and t < 3.5:
+				var fez := ""; var t := 0.0; var sopra := 0.1 if erros > 1 else 2.5
+				while fez == "":                                         # sem pressa: quem demora recebe a resposta, não um erro
 					await passa(); t += dt(); if t > 0.3: _pede(l[i])
+					if t >= sopra: sopra = t + 3.0; hud.palavras.diz(_nome(l[i]), j.global_position + Vector3(0, 2.15, 0.2), Color("ffd98a"), 50, 1.8)
 					for q: String in PASSOS: if Input.is_action_just_pressed(q): fez = q
 				_pede(""); if fez != l[i]: certo = false; break
 				_dele(fez, i); DrumBeat.bate(1.0); Sound.toca("tambor", -2.0); Sound.toca("nota", -4.0, PaintGap.ESCALA[mini(i + 1, 6)]); await _pausa(0.34)
@@ -30,11 +31,15 @@ func _cena(p: Dictionary) -> void:
 		fx.clarao(meio + Vector3(0, 1.0, 0.3), 2.2, 0.4, 0.8, 1.0); await _pausa(0.7)
 	c.toca("danca_a"); Sound.toca("premio"); hud.voz.ja(p.fim[0], p.fim[1]); j.corpo.base("loco", 0.3); await acaba()
 
+## No computador, cada passo é uma tecla: elas ficam escritas na vez dele.
+const TECLAS := {"pular": "Espaço", "atacar": "J", "esquivar": "Shift"}
+func _nome(q: String) -> String: return PASSOS[q] if Game.toque else "%s  %s" % [PASSOS[q], TECLAS[q]]
+
 func _pausa(s: float) -> void: await m.get_tree().create_timer(s, false).timeout
 func _pede(q: String) -> void: m.pede_salto = q == "pular"; m.pede_golpe = q == "atacar"; m.pede_giro = q == "esquivar"
 
 func _mostra(c: FestivalBody, q: String, cor: Color) -> void:
-	hud.palavras.diz(PASSOS[q], c.global_position + Vector3(0, 2.15, 0.2), cor, 56, TEMPO); var y := c.rotation.y; var tw := c.create_tween()
+	hud.palavras.diz(_nome(q), c.global_position + Vector3(0, 2.15, 0.2), cor, 56, TEMPO); var y := c.rotation.y; var tw := c.create_tween()
 	match q:
 		"pular": var y0 := c.position.y; tw.tween_property(c, "position:y", y0 + 0.55, 0.18).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD); tw.tween_property(c, "position:y", y0, 0.18).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 		"atacar": tw.kill(); c.toca("golpe_1", 0.05, 1.4)
