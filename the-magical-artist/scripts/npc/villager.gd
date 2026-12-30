@@ -4,6 +4,9 @@ extends Node3D
 ## A tinta do Sakray segura os cacos e devolve a voz; o rosto e o nome só voltam quando cai o monstro que os guarda.
 
 const ASPECTO := [[1.0, 1.0], [0.45, 1.0], [0.0, 0.0]]      # sombra e sem_rosto de cada estado
+## Centro da cabeça no modelo parado e o raio dela, para o anel de luz do cabelo.
+const CABECA := {"menina": Vector4(-0.039, 1.225, -0.045, 0.165), "guardiao": Vector4(-0.002, 1.37, -0.02, 0.17), "menino": Vector4(-0.056, 1.15, -0.06, 0.165), "mapeiro": Vector4(-0.033, 1.46, -0.07, 0.19)}
+const TRACO := [1.6, 2.2]                      # contorno da pessoa inteira e o da sombra
 var papel := ""
 var estado := 0                                # 0 sombra, 1 voz, 2 rosto
 var alto := 1.2
@@ -12,6 +15,9 @@ var modelo: Node3D
 var ap: AnimationPlayer
 var skel: Skeleton3D
 var mats: Array[ShaderMaterial] = []
+var _mapa: Texture2D
+var _h_c := -1
+var _centro := Vector4.ZERO                    # centro da cabeça visto do osso, e o raio
 var _clip := ""
 var _olha: Variant = null
 var _yaw := 0.0
@@ -28,11 +34,14 @@ func _init(quem: String) -> void:
 		for s in m.mesh.get_surface_count():
 			var tx := cor
 			if tx == null: var o := m.mesh.surface_get_material(s); tx = (o as BaseMaterial3D).albedo_texture if o is BaseMaterial3D else null
-			var mt := InkMaterials.toon(tx, 2.2); m.set_surface_override_material(s, mt); mats.append(mt)
+			var mt := InkMaterials.toon(tx, TRACO[1]); m.set_surface_override_material(s, mt); mats.append(mt)
 	alto = maxf(caixa.end.y, 0.6); var aps := modelo.find_children("*", "AnimationPlayer", true, false); var sks := modelo.find_children("*", "Skeleton3D", true, false); if not sks.is_empty(): skel = sks[0]
 	if not aps.is_empty():
 		ap = aps[0]; ap.playback_default_blend_time = 0.25
 		for c in ap.get_animation_list(): ap.get_animation(c).loop_mode = Animation.LOOP_LINEAR if c in ["parado", "fala", "feliz"] else Animation.LOOP_NONE
+	if skel and CABECA.has(Cast.modelo(quem)) and ResourceLoader.exists(base + "_mapa.png"):
+		_mapa = load(base + "_mapa.png"); _h_c = skel.find_bone("head"); var q: Vector4 = CABECA[Cast.modelo(quem)]
+		if _h_c >= 0: var l := skel.get_bone_global_rest(_h_c).affine_inverse() * Vector3(q.x, q.y, q.z); _centro = Vector4(l.x, l.y, l.z, q.w)
 	_pinta(1.0, 1.0)
 
 func _ready() -> void:
@@ -41,7 +50,13 @@ func _ready() -> void:
 
 func _pinta(sombra: float, vazio: float) -> void:
 	_sombra = sombra; _vazio = vazio
-	for m in mats: InkMaterials.ajusta(m, "sombra", sombra); InkMaterials.ajusta(m, "sem_rosto", vazio)
+	for m in mats: InkMaterials.ajusta(m, "sombra", sombra); InkMaterials.ajusta(m, "sem_rosto", vazio); _acaba(m, sombra)
+
+## A sombra guarda o traço grosso e escuro dela; quem volta ganha contorno fino da cor da peça e o brilho do cabelo, como o Sakray.
+func _acaba(m: ShaderMaterial, sombra: float) -> void:
+	var o := m.next_pass as ShaderMaterial
+	if o: o.set_shader_parameter("largura", lerpf(TRACO[0], TRACO[1], sombra)); o.set_shader_parameter("cor_da_peca", 0.5 * (1.0 - sombra))
+	m.set_shader_parameter("mapa", _mapa if sombra < 0.99 else null)
 
 ## Enquanto o Sakray pinta: de 0 (sombra) a 1 (voz).
 func cor_de(v: float) -> void: _pinta(lerpf(1.0, ASPECTO[1][0], v), 1.0)
@@ -94,3 +109,10 @@ func _process(dt: float) -> void:
 	if _olha != null: var d: Vector3 = _olha - global_position; quer = clampf(atan2(d.x, d.z), -1.15, 1.15)
 	elif Game.jogador and absf(Game.jogador.global_position.x - global_position.x) < 6.0: quer = deg_to_rad(44.0) * signf(Game.jogador.global_position.x - global_position.x)
 	_yaw = lerp_angle(_yaw, quer, 1.0 - exp(-dt * 4.0)); rotation.y = _yaw
+	_anel()
+
+## O anel de luz do cabelo acompanha o osso da cabeça.
+func _anel() -> void:
+	if _h_c < 0 or _mapa == null: return
+	var c := skel.global_transform * skel.get_bone_global_pose(_h_c) * Vector3(_centro.x, _centro.y, _centro.z)
+	for m in mats: m.set_shader_parameter("cabeca", Vector4(c.x, c.y, c.z, _centro.w * global_transform.basis.get_scale().x))

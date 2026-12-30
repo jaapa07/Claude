@@ -23,7 +23,7 @@ class Folha:
 elipse = lambda x, y, a, b, g=0.: (lambda t: np.stack([x + a * np.cos(t) * np.cos(g) - b * np.sin(t) * np.sin(g), y + a * np.cos(t) * np.sin(g) + b * np.sin(t) * np.cos(g)], 1))(np.linspace(0, 2 * np.pi, 96))
 
 
-def olho(F, x, y, w, h, lado, iris, cilio=(46, 26, 34), olha=(0, 0), abre=1., pele_sombra=(222, 150, 128)):
+def olho(F, x, y, w, h, lado, iris, cilio=(46, 26, 34), olha=(0, 0), abre=1., pele_sombra=(222, 150, 128), cheio=1.):
     """lado: +1 = o canto de fora fica à direita. iris: (escura em cima, cor, clara embaixo)."""
     X = lambda u: x + lado * u * w / 2; Y = lambda v: y + v * h / 2; cima = curva([(X(-.92), Y(.18)), (X(-.70), Y(-.52 * abre)), (X(-.05), Y(-.98 * abre)), (X(.66), Y(-.66 * abre)), (X(1.0), Y(.06))]); baixo = curva([(X(1.0), Y(.06)), (X(.72), Y(.72)), (X(.05), Y(.96)), (X(-.60), Y(.74)), (X(-.92), Y(.18))]); m = F.mascara(np.vstack([cima, baixo]))
     F.pinta(m, (252, 250, 250)); yy, xx = np.mgrid[0:F.h, 0:F.w]; F.pinta(m * ss(-.35, -1.05, (yy - y) / (h / 2)), (176, 170, 200), .85)                     # sombra da pálpebra no branco
@@ -32,7 +32,7 @@ def olho(F, x, y, w, h, lado, iris, cilio=(46, 26, 34), olha=(0, 0), abre=1., pe
     F.pinta(I * ss(.80, .97, r), a * .62, .9); F.pinta(F.mascara(elipse(ix, iy - ib * .04, ia * .46, ib * .46)) * m, a * .42, .96)                               # beirada e pupila
     F.pinta(I * ss(-.30, -.75, v), a * .5, .75); F.pinta(F.mascara(elipse(ix, iy + ib * .56, ia * .52, ib * .20), 2.) * I, c, .55)
     F.pinta(F.mascara(elipse(ix - ia * .36, iy - ib * .40, ia * .33, ib * .27, -.3)) * m, (255, 255, 255)); F.pinta(F.mascara(elipse(ix + ia * .40, iy + ib * .44, ia * .15, ib * .12)) * m, (255, 255, 255), .92)
-    F.traco([(X(-.98), Y(.20)), (X(-.70), Y(-.56 * abre)), (X(-.05), Y(-1.04 * abre)), (X(.68), Y(-.72 * abre)), (X(1.02), Y(.04)), (X(1.13), Y(.02))], [w * .022, w * .075, w * .105, w * .115, w * .10, w * .012], cilio)
+    F.traco([(X(-.98), Y(.20)), (X(-.70), Y(-.56 * abre)), (X(-.05), Y(-1.04 * abre)), (X(.68), Y(-.72 * abre)), (X(1.02), Y(.04)), (X(1.13), Y(.02))], [w * .022, w * .075 * cheio, w * .105 * cheio, w * .115 * cheio, w * .10 * cheio, w * .012], cilio)
     F.traco([(X(.80), Y(-.52 * abre)), (X(1.02), Y(-.40)), (X(1.20), Y(-.44))], [w * .07, w * .05, w * .008], cilio); F.traco([(X(.98), Y(.16)), (X(.78), Y(.66)), (X(.35), Y(.95))], [w * .045, w * .028, w * .006], cilio, .9); F.traco([(X(-.45), Y(.86)), (X(0), Y(1.0)), (X(.35), Y(.95))], [w * .004, w * .014, w * .006], pele_sombra, .9)
     F.traco([(X(-.55), Y(-1.12 * abre)), (X(.05), Y(-1.34 * abre)), (X(.72), Y(-1.04 * abre))], [w * .006, w * .022, w * .006], (150, 84, 76), .8)
 
@@ -44,10 +44,16 @@ def corado(F, x, y, w, dentro, cor=(240, 128, 112), f=.42): F.pinta(F.mascara(el
 
 
 # ================================================================ o rosto de cada um, em pontos da foto de frente (1024 x 1024)
-def menina(F, d):
-    I = ((66, 26, 20), (152, 74, 32), (246, 170, 78))
-    for l, x in ((-1, 497), (1, 742)): corado(F, x + l * 24, 466, 50, d); olho(F, x, 352, 128, 142, l, I)
-    nariz(F, 612, 474, 1.25); boca(F, 612, 536, 66)
+def pele(F, p, m, cor, eixo, larg, queda=(-7, 20), sombra=(.90, .70, .68)):
+    """Pele com luz: p = onde há pele, m = franja (faz sombra na testa), eixo e larg = meio e meia largura do rosto."""
+    cor = np.array(cor, np.float32); F.pinta(p, cor); yy, xx = np.mgrid[0:F.h, 0:F.w].astype(np.float32); u = (xx - eixo) / larg; F.pinta(ss(.62, 1.02, u) * p, cor * np.array(sombra), .80); F.pinta(ss(-.86, -1.10, u) * p, cor * np.array(sombra), .55)
+    M = np.float32([[1, 0, queda[0]], [0, 1, queda[1]]]); s = cv2.GaussianBlur(cv2.warpAffine(m, M, (F.w, F.h)), (0, 0), 1.6); F.pinta(s * p, cor * np.array(sombra), .92); F.pinta(cv2.GaussianBlur(s, (0, 0), 9) * p, (236, 140, 120), .10)
+
+def menina(F, d, m=None):
+    I = ((58, 20, 18), (158, 72, 28), (255, 184, 84)); c = (44, 20, 30)
+    if m is not None: pele(F, d, m, (255, 221, 199), 618, 268)
+    for l, x in ((-1, 497), (1, 742)): corado(F, x + l * 20, 462, 50, d, f=.46); olho(F, x, 352, 132, 144, l, I, c, cheio=1.35); sobrancelha(F, x + l * 4, 226, 116, l, (92, 44, 42), sobe=.75, grossa=.10)
+    nariz(F, 612, 474, 1.35); F.pinta(F.mascara(elipse(612, 556, 26, 7), 3.) * d, (238, 150, 134), .55); boca(F, 612, 532, 92, .20)
 
 def menino(F, d):
     I = ((14, 34, 66), (22, 100, 150), (112, 218, 230)); c = (34, 36, 62)

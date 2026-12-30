@@ -221,10 +221,10 @@ def limpa_cores(nome, arq=None):
     np.savez(g, c=T.c.astype(np.float16), w=T.w.astype(np.float16)); np.save(g[:-8] + 'mat.npy', lab.astype('u1')); open(g[:-8] + 'mat.txt', 'w').write(' '.join(mats)); print(nome, mats, f'{w.mean():.2f} trocado', flush=True)
     if arq: fim(nome, arq)
 
-def carimba(nome, n, im, alfa, manda=None):
+def carimba(nome, n, im, alfa, manda=None, so=None):
     """Põe uma imagem da vista n na textura como está, onde alfa deixar."""
-    mod, T = tela(nome); j = vistas(nome)[n]; zb = mod.foto(j, 1)['z']; X, Y, Z = j.tela(T.p); xi, yi = np.clip(X.astype(int), 0, j.w - 1), np.clip(Y.astype(int), 0, j.h - 1); vis = (X > 1) & (Y > 1) & (X < j.w - 2) & (Y < j.h - 2) & (Z > nd.maximum_filter(np.where(zb < -1e8, -9, zb), 3)[yi, xi] - .008) & (T.n @ j.d > .12)
-    k = np.where(vis)[0]; pega = lambda A: np.concatenate([cv2.remap(A.astype(np.float32), X[q].astype(np.float32)[None] - .5, Y[q].astype(np.float32)[None] - .5, cv2.INTER_LINEAR).reshape(len(q), -1) for q in np.array_split(k, len(k) // 30000 + 1)]); a = pega(alfa); v = a if manda is None else pega(manda); T.c[k] = T.c[k] * (1 - a) + pega(im) * a; T.w[k] = np.maximum(T.w[k], v[:, 0] * 9); np.savez(T.guardado, c=T.c.astype(np.float16), w=T.w.astype(np.float16))
+    mod, T = tela(nome); j = vistas(nome)[n] if isinstance(n, str) else n; zb = mod.foto(j, 1)['z']; X, Y, Z = j.tela(T.p); xi, yi = np.clip(X.astype(int), 0, j.w - 1), np.clip(Y.astype(int), 0, j.h - 1); vis = (X > 1) & (Y > 1) & (X < j.w - 2) & (Y < j.h - 2) & (Z > nd.maximum_filter(np.where(zb < -1e8, -9, zb), 3)[yi, xi] - .008) & (T.n @ j.d > .12)
+    k = np.where(vis)[0]; pega = lambda A: np.concatenate([cv2.remap(A.astype(np.float32), X[q].astype(np.float32)[None] - .5, Y[q].astype(np.float32)[None] - .5, cv2.INTER_LINEAR).reshape(len(q), -1) for q in np.array_split(k, len(k) // 30000 + 1)]); a = pega(alfa); v = a if manda is None else pega(manda); a, v = (a, v) if so is None else (a * so[k][:, None], v * (so[k][:, None] > .5)); T.c[k] = T.c[k] * (1 - a) + pega(im) * a; T.w[k] = np.maximum(T.w[k], v[:, 0] * 9); np.savez(T.guardado, c=T.c.astype(np.float16), w=T.w.astype(np.float16))
 
 def rosto(nome, etapa='guia'):
     """guia: pele lisa, franja limpa e olhos desenhados, antes do pintor. pele: o mesmo, sem mexer na franja já pintada. final: só os traços do rosto, por cima do que o pintor fez."""
@@ -256,12 +256,69 @@ def acaba(nome):
         if m == '-': continue
         k = lab == i; b = m.rstrip('!'); alvo = lb(tinta(m) * luz[k, None]); troca = np.array([q.rstrip('!') != b and q != '-' for q in velho])[antes[k]]; d = np.where(troca, A[k, 0] - ref[k], A[k, 0] - alvo[:, 0]); f = FIRME.get(b, 13); N[k, 0] = alvo[:, 0] + f * np.tanh(d / f); N[k, 1:] = alvo[:, 1:] + (A[k, 1:] - alvo[:, 1:]) * .1 * ~troca[:, None]; peso[k] = 1 if m[-1] == '!' or b in ('cabelo', 'barba') else 1 - ve[k]
     c0 = T.w >= 8; q = np.where(~c0)[0]; di, ii = cKDTree(T.p[c0]).query(T.p[q], distance_upper_bound=.0035); g = np.isfinite(di); g[g] &= np.einsum('ij,ij->i', T.n[q[g]], T.n[c0][ii[g]]) > .7; c[q[g]] = c[c0][ii[g]]; T.w[q[g]] = 9                                    # a emenda no meio do rosto, que nenhuma vista alcançou
-    peso *= T.w < 8; peso = np.clip(S.media(peso[:, None], .002, 2)[:, 0] / np.maximum(S.media((T.w < 8).astype(np.float32)[:, None], .002, 2)[:, 0], .05), 0, 1) * (T.w < 8); peso = np.maximum(peso, S.media(manda[:, None], .001, 1)[:, 0] * manda); T.c = c * (1 - peso[:, None]) + np.clip(cv2.cvtColor(N[:, None], cv2.COLOR_LAB2RGB)[:, 0], 0, 1) * peso[:, None]; np.savez(T.guardado, c=T.c.astype(np.float16), w=T.w.astype(np.float16)); print(nome, 'acabado', round(float(peso.mean()), 2))
+    np.savez(os.path.join(M.CN, f'f_{nome}_lab.npz'), lab=lab, mats=np.array(mats)); peso *= T.w < 8; peso = np.clip(S.media(peso[:, None], .002, 2)[:, 0] / np.maximum(S.media((T.w < 8).astype(np.float32)[:, None], .002, 2)[:, 0], .05), 0, 1) * (T.w < 8); peso = np.maximum(peso, S.media(manda[:, None], .001, 1)[:, 0] * manda); T.c = c * (1 - peso[:, None]) + np.clip(cv2.cvtColor(N[:, None], cv2.COLOR_LAB2RGB)[:, 0], 0, 1) * peso[:, None]; np.savez(T.guardado, c=T.c.astype(np.float16), w=T.w.astype(np.float16)); print(nome, 'acabado', round(float(peso.mean()), 2))
+
+def adensa(nome, dens=2.6):
+    """Dá à franja tantos pontos de textura quanto ao rosto: reencaixa os pedaços na folha e leva junto a pintura e os rótulos guardados."""
+    import json, struct, xatlas; import cabelo_desenhado as C; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    mod, T = tela(nome); j = vistas(nome)['rosto']; F, uv = mod.F, mod.UV * L; q = C.RECUA[nome]; z = np.load(os.path.join(M.CN, f'f_{nome}_lab.npz')); lab, mats = z['lab'], z['mats']; X, Y, Z = j.tela(mod.P[F].mean(1)); fn = np.cross(mod.P[F[:, 1]] - mod.P[F[:, 0]], mod.P[F[:, 2]] - mod.P[F[:, 0]]); ar = np.linalg.norm(fn, axis=1); n = len(mod.P)
+    fr = (X > q[3]) & (X < q[6]) & (Y > q[0] + 60) & (Y < q[2] + 60) & (uni(fn) @ j.d > .1); fr &= Z > mod.foto(j, 1)['z'][np.clip(Y.astype(int), 0, 1023), np.clip(X.astype(int), 0, 1023)] - .02 if q[0] >= 0 else Z > np.quantile(Z[fr], .3); d = uv[F]; a, b = d[:, 1] - d[:, 0], d[:, 2] - d[:, 0]; au = np.abs(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0])
+    pc = connected_components(coo_matrix((np.ones(len(F) * 2), (np.r_[F[:, 0], F[:, 0]], np.r_[F[:, 1], F[:, 2]])), (n, n)), False)[1]; pt = pc[F[:, 0]]; m = pt.max() + 1; A, U, R = np.bincount(pt, ar, m), np.bincount(pt, au, m), np.bincount(pt, ar * fr, m); base = np.sqrt(np.median((U / np.maximum(A, 1e-12))[A > np.quantile(A, .8)])); k = np.sqrt(U / np.maximum(A, 1e-12)); alto = (R > .25 * A) & (R > 1e-5); esc = np.where(alto, np.maximum(dens * base / np.maximum(k, 1e-6), 1), 1); print(nome, int(alto.sum()), 'pedaços da franja, área', round(A[alto].sum() / A.sum(), 3))
+    x = uv * esc[pc][:, None]; a, b = .3, 1.3
+    for _ in range(8):
+        e = (a + b) / 2; at = xatlas.Atlas(); at.add_uv_mesh(x.astype(np.float32), F.astype(np.uint32)); o = xatlas.PackOptions(); o.resolution = L; o.padding = 4; o.bilinear = True; o.texels_per_unit = e; o.rotate_charts = True; o.rotate_charts_to_axis = False; o.max_chart_size = L - 12; at.generate(pack_options=o)
+        if at.atlas_count == 1 and max(at.width, at.height) <= L: a = e; g = at[0]; lado = (at.width, at.height)
+        else: b = e
+    vm, F2, w = g[0], g[1].astype(int), g[2] * np.array(lado) / L; novo = mod.UV.copy(); novo[vm] = w; dif = np.linalg.norm(novo[vm] - w, axis=1) * L; print('  escala', round(a, 3), 'folha', lado, 'pontos em conflito', int((dif > .5).sum()), 'triângulos na ordem', bool((vm[F2] == F).all()))
+    im, I = T.cheia(T.c), nd.distance_transform_edt(~T.M, return_distances=False, return_indices=True); W, B = np.zeros((L, L), np.float32), np.zeros((L, L), np.int32); W[T.M] = T.w; B[T.M] = lab; W, B = W[I[0], I[1]], B[I[0], I[1]]
+    from criaturas import raster_uv; from retrato import amostra
+    tri, ba = raster_uv(novo * L, F, L); K = tri >= 0; u = np.einsum('ij,ijk->ik', ba[K].astype(float), mod.UV[F[tri[K]]]); xi, yi = [np.clip((u[:, i] * L).astype(int), 0, L - 1) for i in (0, 1)]; arq = os.path.join(PASTA, nome + '.glb'); b = bytearray(open(arq, 'rb').read()); nj = struct.unpack('<I', b[12:16])[0]; J = json.loads(bytes(b[20:20 + nj])); Q = J['accessors'][J['meshes'][0]['primitives'][0]['attributes']['TEXCOORD_0']]; V = J['bufferViews'][Q['bufferView']]; assert Q['componentType'] == 5126 and not V.get('byteStride') and Q['count'] == n
+    o = 28 + nj + V.get('byteOffset', 0) + Q.get('byteOffset', 0); b[o:o + n * 8] = novo.astype('<f4').tobytes(); open(arq, 'wb').write(b); np.savez(T.guardado, c=amostra(im, u).astype(np.float16), w=W[yi, xi].astype(np.float16)); np.savez(os.path.join(M.CN, f'f_{nome}_lab.npz'), lab=B[yi, xi], mats=mats); cv2.imwrite(os.path.join(PASTA, nome + '_cor.png'), cv2.cvtColor((np.clip(cheia(*tela(nome)), 0, 1) * 255 + .5).astype('u1'), cv2.COLOR_RGB2BGR))
+
+def recua(nome):
+    """Encosta a franja do modelo na testa (uma vez só, antes de pintar a franja)."""
+    import cabelo_desenhado as C
+    mod = modelo(nome); j = vistas(nome)['rosto']; z = mod.foto(j, 1)['z']; q = C.RECUA[nome]; lin = q[2] + 25; xs = np.arange(q[4] - 60, q[5] + 61, 10); v = z[lin, xs]; ok = v > -1e8; k = np.polyfit(xs[ok], v[ok], 2); C.recua(nome, os.path.join(PASTA, nome + '.glb'), j, lambda X: np.polyval(k, np.clip(X, xs[0], xs[-1])))
+
+def penteia(nome):
+    """Depois do acaba: mechas pela cabeça toda, franja e rosto desenhados. Guarda também o mapa do shader (g = cabelo, b = mecha)."""
+    import cabelo_desenhado as C, rosto_desenhado as R; from realca import Pele, mechas
+    mod, T = tela(nome); J = vistas(nome); z = np.load(os.path.join(M.CN, f'f_{nome}_lab.npz')); lab, mats = z['lab'], list(z['mats']); S = Pele(mod.P, mod.N, mod.UV, mod.F, L); tipo = np.array([0 if m.startswith('cabelo') else 1 if m.startswith('pele') else 2 for m in mats])[lab]; antes = tipo.copy()
+    for n, (x0, y0, x1, y1) in C.E_CABELO.get(nome, []): X, Y, _ = J[n].tela(T.p); tipo[(tipo == 1) & (X > x0) & (X < x1) & (Y > y0) & (Y < y1)] = 0
+    for n, (x0, y0, x1, y1) in C.E_PELE.get(nome, []): X, Y, Zt = J[n].tela(T.p); tipo[(tipo == 0) & (X > x0) & (X < x1) & (Y > y0) & (Y < y1) & (Zt > .05)] = 1
+    v3 = np.stack([S.media((tipo == i).astype(np.float32), .0045, 3) for i in range(3)], 1); novo = v3.argmax(1); mexe = (novo != tipo) & (np.linalg.norm(T.p - J['cab_c'].o, axis=1) < .32)       # a divisa entre cabelo, pele e pano sem serrilha
+    for i in (1, 2):
+        q = np.where(mexe & (novo == i))[0]; r = np.where((tipo == i) & ~mexe)[0]
+        if len(q): T.c[q] = T.c[r][cKDTree(T.p[r]).query(T.p[q])[1]]
+    q = np.where((tipo == 1) & (antes == 0))[0]; r = np.where((tipo == 1) & (antes == 1))[0]
+    if len(q): T.c[q] = T.c[r][cKDTree(T.p[r]).query(T.p[q])[1]]                 # o pescoço que estava com cor de cabelo
+    tipo[mexe] = novo[mexe]; cab = tipo == 0; cent = J['cab_c'].o; arq = os.path.join(M.CN, f'f_{nome}_fio.npy')
+    if os.path.exists(arq): fio = np.load(arq)
+    else: fio = mechas(S, np.where(cab)[0], cent + np.array([0, .13, 0])); np.save(arq, fio.astype(np.float32))
+    fio = S.media(fio, .0011); k = np.where(cab)[0]; f = np.zeros(len(T.p), np.float32); f[k] = np.tanh((fio[k] - fio[k].mean()) / fio[k].std() * .8); curv = np.zeros(len(T.p))
+    for r in (.008, .018): curv += .5 * sum(np.einsum('ij,ij->i', S.p[i] - S.p, S.n) for i in S.anel(r)) / (8 * r)
+    dobra = S.media(ss(.08, .30, curv), .003, 2); v = T.p - cent; d = np.linalg.norm(v, axis=1); alto = v[:, 1] / np.maximum(d, 1e-6); perto = ss(.27, .19, d); lum = cv2.cvtColor(np.clip(T.c, 0, 1)[:, None].astype(np.float32), cv2.COLOR_RGB2LAB)[:, 0, 0]; det = np.clip((lum - S.media(lum, .012, 2)) / 12, -1, 1)
+    t = .47 + .20 * f + .12 * det + .10 * T.n[:, 1] - .30 * dobra - .28 * ss(-.55, -.90, f) - .16 * ss(.15, -.55, alto) * perto - .10 * ss(.90, .99, alto) + .22 * perto * ss(-.05, .55, f) * np.exp(-((alto - .46 - .10 * f) / .13)**2) + .20 * (1 - perto) * ss(.45, .9, f) * ss(-.2, .6, T.n[:, 1] + .5 * T.n[:, 2]); T.c[k] = C.tinge(nome, t[k]); pl = tipo == 1; lb = cv2.cvtColor(np.clip(T.c[pl], 0, 1)[:, None].astype(np.float32), cv2.COLOR_RGB2LAB)[:, 0]; alvo = cv2.cvtColor((np.array(C.PELE[nome], np.float32) / 255)[None, None], cv2.COLOR_RGB2LAB)[0, 0]; T.c[pl] = cv2.cvtColor((lb + (alvo - np.median(lb, 0)) * [.8, 1, 1]).astype(np.float32)[:, None], cv2.COLOR_LAB2RGB)[:, 0]; g = cab.astype(np.float32); b = np.where(cab, .26 + .08 * f, .5).astype(np.float32)
+    if nome in C.FRANJA:
+        SB = 320; j0 = J['rosto']; j = Janela(FINO[nome]['g'], 0, j0.o + j0.c * (SB / 2 / j0.k), (1024 + SB) / j0.k, 1024, 1024 + SB); T.w[:] = 0; T.w[k] = 1; np.savez(T.guardado, c=T.c.astype(np.float16), w=T.w.astype(np.float16))
+        for n in ('cab_e', 'cab_d'):                                         # os lados da cabeça, com o mesmo desenho de mechas da franja
+            jl = Janela(FINO[nome]['g'] + dict(cab_e=-55, cab_d=55)[n], 4, J[n].o, 1024 / J[n].k, 2048, 2048); im, al = C.lado(nome, n)
+            if im is None: continue
+            o, ao = C.orelha(nome, n)
+            if o is not None: carimba(nome, jl, o, ao, ao * 8 / 9, np.where(tipo == 1, 1., 0))
+            carimba(nome, jl, im, al, al * 8 / 9, np.where(tipo == 0, ss(.15, .40, S.n @ jl.d), 0)); X, Y, _ = jl.tela(T.p); lw = np.load(T.guardado)['w'] > 5; cl = im.mean(2); fl = np.clip(.5 + 3.2 * (cl - cv2.GaussianBlur(cl, (0, 0), 20)), 0, 1); lw &= S.n @ jl.d > .15; b[lw] = fl[np.clip(Y.astype(int), 0, 2047), np.clip(X.astype(int), 0, 2047)][lw]
+        mod, T = tela(nome); mod.tex[0] = cheia(mod, T); ft = mod.foto(j); P = np.array(FINO[nome]['pele'], float) * 1024 / 900 + [0, SB]; m = cv2.fillPoly(np.zeros((1024 + SB, 1024), np.uint8), [np.round(P).astype(np.int32)], 1).astype(np.float32); z = np.where(ft['z'] < -1e8, -9, ft['z']).astype(np.float32)
+        deg = cv2.morphologyEx(cv2.GaussianBlur(z, (0, 0), .8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > .0035; ok = (cv2.dilate(m, np.ones((17, 17), np.uint8)) > 0) & ~deg & (ft['M'] > .9); c, _ = nd.label(ok); q = np.bincount(c[c > 0]); p = cv2.GaussianBlur(cv2.dilate((c == q.argmax()).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .9)
+        F = R.Folha(ft['cor'].astype(np.float32)); a, h = C.franja(F, nome, getattr(R, nome), p, SB); cl = F.o.mean(2); fb = np.clip(.5 + 3.2 * (cl - cv2.GaussianBlur(cl, (0, 0), 16)), 0, 1); cv2.imwrite(os.path.join(M.CN, f'f_{nome}_franja.png'), cv2.cvtColor((np.clip(F.o, 0, 1) * 255).astype('u1'), cv2.COLOR_RGB2BGR))
+        antes = T.w.copy(); carimba(nome, j, F.o, a.astype(np.float32), a.astype(np.float32), so := np.where(tipo == 0, ss(.42, .66, S.n @ j.d), (tipo == 1) * 1.)); mod, T = tela(nome); X, Y, Z = j.tela(T.p); xi, yi = np.clip(X.astype(int), 0, 1023), np.clip(Y.astype(int), 0, j.h - 1); feito = T.w > 5; cara = a[yi, xi] > .5; zb = z[yi, xi]; falta = np.where(cara & ~feito & (so > .02) & (Z > zb - .022) & (X > 0) & (X < 1023) & (Y > 0) & (Y < j.h - 1))[0]; dir_ = falta[(so[falta] > .5) & (Z[falta] > zb[falta] - .004)]; T.c[dir_] = cv2.remap(F.o.astype(np.float32), (X[dir_] - .5).astype(np.float32)[None], (Y[dir_] - .5).astype(np.float32)[None], cv2.INTER_LINEAR)[0] if len(dir_) < 32000 else F.o[yi[dir_], xi[dir_]]; T.w[dir_] = 9; feito = T.w > 5; falta = falta[~feito[falta]]; di, ii = cKDTree(T.p[feito]).query(T.p[falta], distance_upper_bound=.012); o = np.isfinite(di); T.c[falta[o]] = T.c[feito][ii[o]]; T.w[falta[o]] = 9; sim = T.w > 5; g[sim] = h[yi, xi][sim]; sim &= h[yi, xi] > .5; b[sim] = fb[yi, xi][sim]                       # a barra da franja, que a câmera de frente não vê
+    np.savez(T.guardado, c=T.c.astype(np.float16), w=T.w.astype(np.float16)); np.savez(os.path.join(M.CN, f'f_{nome}_mapa.npz'), g=S.media(g, .001), b=b); print(nome, 'penteado')
 
 def fim(nome, saida):
     """A textura final e, na mesma pasta, o modelo com os triângulos soltos apontando para a cor de quem está ao lado deles."""
     import json, struct
-    mod, T = tela(nome); cv2.imwrite(saida, cv2.cvtColor((np.clip(cheia(mod, T), 0, 1) * 255 + .5).astype('u1'), cv2.COLOR_RGB2BGR)); fonte = os.path.join(PASTA, nome + '.glb'); alvo = os.path.join(os.path.dirname(os.path.abspath(saida)), nome + '.glb')
+    mod, T = tela(nome); mp = os.path.join(M.CN, f'f_{nome}_mapa.npz')
+    if os.path.exists(mp): z = np.load(mp); cv2.imwrite(saida.replace('_cor', '_mapa'), cv2.resize(cv2.cvtColor((np.clip(T.cheia(np.c_[z['g'] * 0, z['g'], z['b']]), 0, 1) * 255 + .5).astype('u1'), cv2.COLOR_RGB2BGR), (L // 2, L // 2), interpolation=cv2.INTER_AREA))
+    cv2.imwrite(saida, cv2.cvtColor((np.clip(cheia(mod, T), 0, 1) * 255 + .5).astype('u1'), cv2.COLOR_RGB2BGR)); fonte = os.path.join(PASTA, nome + '.glb'); alvo = os.path.join(os.path.dirname(os.path.abspath(saida)), nome + '.glb')
     if os.path.abspath(fonte) == alvo: return
     s, dono, magra = soltas(mod); bom = T.M & ~magra[np.maximum(dono, 0)]; k = bom[T.M]; y, x = np.where(bom); p, n = T.p[k], T.n[k]; t = np.where(s)[0]; c = mod.P[mod.F[t]].mean(1); nt = uni(mod.N[mod.F[t]].sum(1)); d, i = cKDTree(p).query(c, k=24); q = (d + .03 * (1 - np.einsum('ijk,ik->ij', n[i], nt))).argmin(1); i = i[np.arange(len(t)), q]; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; f = mod.F[t]; g = connected_components(coo_matrix((np.ones(len(t) * 2), (np.r_[f[:, 0], f[:, 0]], np.r_[f[:, 1], f[:, 2]])), (len(mod.P),) * 2), False)[1][f[:, 0]]; i = i[np.unique(g, return_index=True)[1][np.unique(g, return_inverse=True)[1]]]      # os que se tocam vão juntos para o mesmo ponto
     b = bytearray(open(fonte, 'rb').read()); nj = struct.unpack('<I', b[12:16])[0]; J = json.loads(bytes(b[20:20 + nj])); pr = J['meshes'][0]['primitives'][0]; at = lambda a: (lambda A, V: (28 + nj + V.get('byteOffset', 0) + A.get('byteOffset', 0), V.get('byteStride', 0), A))(J['accessors'][a], J['bufferViews'][J['accessors'][a]['bufferView']])
@@ -284,6 +341,9 @@ if __name__ == '__main__':
     if sys.argv[1] == 'foto': foto(sys.argv[2], sys.argv[3:])                                        # foto <nome> <vistas>
     if sys.argv[1] == 'soma': soma(*sys.argv[2:5], manter=float(sys.argv[5]) if len(sys.argv) > 5 else .85)      # soma <nome> <vista> <pintura.png> [quanto da cor antiga fica]
     if sys.argv[1] == 'acaba': acaba(sys.argv[2])
+    if sys.argv[1] == 'adensa': adensa(sys.argv[2])
+    if sys.argv[1] == 'recua': recua(sys.argv[2])
+    if sys.argv[1] == 'penteia': penteia(sys.argv[2])
     if sys.argv[1] == 'fim': fim(*sys.argv[2:4])
     if sys.argv[1] == 'cores': limpa_cores(*sys.argv[2:4])                                            # cores <nome> [saida.png]
     if sys.argv[1] == 'rosto': rosto(*sys.argv[2:4])                                                  # rosto <nome> [guia|final]

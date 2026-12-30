@@ -381,11 +381,13 @@ func _escala(j: PlayerController, p: Vector3) -> void:
 	_anda(s, z); if y < 0.4 or absf(o.x - p.x) < 2.6: _pulos += 1; _aperta("pular", 26)
 
 ## Vaso, barril ou caixote ao alcance da mão: quebra.
+var _preso := 0.0
 func _quebra(j: PlayerController, p: Vector3, s: float) -> bool:
 	var c := Game.combate.coisas; if c == null: return false
 	var d := c.perto(p, s, 1.6); if d.is_empty() or int(_teima.get(d.id, 0)) > 7: return false
 	var q: Vector3 = d.no.position - p; if absf(q.z) > 2.2 or d.no.position.z < -3.0: return false
 	_anda(s if absf(q.x) > 1.2 else 0.0, signf(q.z) if absf(q.z) > 1.0 else 0.0)
+	_preso = _preso + get_physics_process_delta_time() if absf(j.velocity.x) + absf(j.velocity.z) < 0.2 and absf(q.z) >= 1.3 else 0.0; if _preso > 1.0: _preso = 0.0; _teima[d.id] = 9; return false      # tem gente ou móvel na frente: desiste dele
 	if absf(q.z) < 1.3 and not _toque.has("atacar") and float(_pausa.get("atacar", 0.0)) <= 0.0: _aperta("atacar", 3); _pausa["atacar"] = 0.34; _teima[d.id] = int(_teima.get(d.id, 0)) + 1; if _teima[d.id] == 8: diz("  não conseguiu quebrar %s %s em %.1f, %.1f" % [d.tipo, d.id, d.p.x, d.p.z])
 	_parado = 0.0; return true
 
