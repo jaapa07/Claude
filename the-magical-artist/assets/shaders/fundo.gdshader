@@ -47,7 +47,7 @@ void fragment() {
 	vec2 u = vec2((p.x + giro * 70.0 + desliza.x * 0.16) / (alto * 2.4) + 0.5, 1.0 - (p.y - base) / alto);
 	vec3 c = mix(ceu(a, u), ceu(b, u), smoothstep(0.0, 1.0, clamp(passa * 1.6 - 0.3 + (texture(ink_tex, u * 0.7).r - 0.5) * 0.6, 0.0, 1.0)));
 	// embaixo a pintura acaba: antes da última linha o vale se fecha em névoa (visto dos telhados, no capítulo 8)
-	c = mix(c, nevoa.rgb * mix(0.62, 1.0, smoothstep(1.25, 0.80, u.y)), smoothstep(0.76, 0.93, u.y + (texture(ink_tex, vec2(u.x * 1.6 + TIME * 0.002, u.y * 0.7)).r - 0.5) * 0.10));
+	if (u.y > 0.70) c = mix(c, nevoa.rgb * mix(0.62, 1.0, smoothstep(1.25, 0.80, u.y)), smoothstep(0.76, 0.93, u.y + (texture(ink_tex, vec2(u.x * 1.6 + TIME * 0.002, u.y * 0.7)).r - 0.5) * 0.10));
 	float xm = CAMERA_POSITION_WORLD.x + d.x / max(-d.z, 0.01) * 26.0;      // onde este ponto do céu cai no mapa
 	float bd, cor = cor_do_mundo(vec3(mix(xm, CAMERA_POSITION_WORLD.x, clamp(abs(giro) * 2.0, 0.0, 1.0)), p.y * 0.22, -12.0), bd);
 	if (cor < 0.999) {
