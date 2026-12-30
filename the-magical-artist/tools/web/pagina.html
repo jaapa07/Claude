@@ -77,7 +77,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     const p = await pronto, F = window.fetch.bind(window);
     window.fetch = async (u, o) => { const n = String(u.url || u); return n.endsWith('index.pck') ? new Response(p.dados) : n.endsWith('index.wasm') ? new Response(p.motor.stream().pipeThrough(new DecompressionStream('deflate-raw')), { headers: { 'Content-Type': 'application/wasm' } }) : F(u, o); };
     const jogo = new Engine({ args: [], canvas: tela, canvasResizePolicy: 0, ensureCrossOriginIsolationHeaders: false, executable: 'index', experimentalVK: false, fileSizes: { 'index.pck': CFG.dados, 'index.wasm': CFG.motor }, focusCanvas: true, gdextensionLibs: [], onPrint: (...t) => console.log(...t), onPrintError: (...t) => console.warn(...t) });
-    try { await jogo.startGame({ onProgress() {} }); window.fetch = F; mede(); tela.focus(); capa.classList.add('some'); setTimeout(() => capa.remove(), 700); vigia(); }
+    let abriu, passo = performance.now(); const pronta = new Promise(r => { abriu = r; }); window.jogoPronto = u => { passo = performance.now(); if (u >= 1) return abriu(); botao.textContent = 'Preparando as tintas ' + Math.floor(u * 100) + '%'; };      // a capa só sai quando os efeitos já foram desenhados uma vez
+    try { await jogo.startGame({ onProgress() {} }); mede(); const parado = setInterval(() => { if (performance.now() - passo > 20000) abriu(); }, 1000); await pronta; clearInterval(parado); window.fetch = F; mede(); tela.focus(); capa.classList.add('some'); setTimeout(() => capa.remove(), 700); vigia(); }
     catch (e) { console.error(e); botao.textContent = 'Não abriu'; ajuda.textContent = 'Este navegador não conseguiu abrir o jogo em 3D (WebGL 2).'; }
   });
 

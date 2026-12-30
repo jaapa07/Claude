@@ -34,7 +34,7 @@ var tem_fundo := true
 
 static func shader(nome: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = load("res://assets/shaders/%s.gdshader" % nome)
+	m.shader = WarmUp.shader(nome)
 	return m
 
 func monta(nome: String) -> void:

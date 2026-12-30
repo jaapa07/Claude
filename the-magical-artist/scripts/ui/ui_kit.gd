@@ -20,7 +20,7 @@ static func _acha(a: String) -> Resource:
 	if not _tx.has(a): _tx[a] = load(a) if ResourceLoader.exists(a) else null
 	return _tx[a]
 
-static func shader(nome: String) -> ShaderMaterial: var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/%s.gdshader" % nome); return m
+static func shader(nome: String) -> ShaderMaterial: var m := ShaderMaterial.new(); m.shader = WarmUp.shader(nome); return m
 
 ## Material dos retratos: quem está preso aparece como sombra (parâmetro "estado").
 static func retrato_mat(estado := 2.0, quem := "") -> ShaderMaterial: var m := shader("ui_rosto"); m.set_shader_parameter("ordem", tx("transicao.png")); m.set_shader_parameter("estado", estado); m.set_shader_parameter("semente", semente(quem)); return m

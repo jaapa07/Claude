@@ -11,7 +11,7 @@ var cam: CameraRig
 func _ready() -> void:
 	Game.larga(); RenderingServer.global_shader_parameter_set("world_front", -100.0); RenderingServer.global_shader_parameter_set("penumbra", 0.0); RenderingServer.set_default_clear_color(Color("efe2c8")); var robo := Game.pedido("robo"); Game.auto = robo
 	if not Game.continuar and not Game.do_zero: SaveManager.usa_o_principal()                  # de volta ao menu: o jogo guardado é o principal
-	hud = Hud.new(); add_child(hud); hud.pincel.ja(true); hud.pausa.pediu.connect(_saiu); await get_tree().process_frame; await get_tree().process_frame; _monta()
+	hud = Hud.new(); add_child(hud); hud.pincel.ja(true); hud.pausa.pediu.connect(_saiu); await get_tree().process_frame; await get_tree().process_frame; _monta(); await WarmUp.new().aquece(cam.cam); WarmUp.pronto()
 	if robo: add_child(load("res://scripts/progression/playtest_bot.gd").new())
 	var pulo := Game.valor("missao") if Game.pedido("missao") else "0" if Game.pedido("capitulo") else ""                                                         # testes: começa direto em uma missão
 	if Game.do_zero: Game.do_zero = false; Game.novo_jogo(); await _prologo(); await _joga(); return
