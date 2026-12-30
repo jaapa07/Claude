@@ -3,6 +3,7 @@ Saída: data/fases/<fase>.json e assets/environments/pecas/chao_<fase>_NN.glb.  
 import json, os, sys
 import numpy as np
 from malha import Malha, grava_glb, faces_grade
+from chao_pintado import v_de
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(AQUI, '..', '..'); PECAS = os.path.join(RAIZ, 'assets/environments/pecas')
 suave = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 COPAS = json.load(open(os.path.join(RAIZ, 'data/copas.json')))
@@ -91,11 +92,11 @@ class Fase:
             if w: a = np.radians(yaw); dx, dz = xx - px, zz - pz; u = np.abs(np.cos(a) * dx - np.sin(a) * dz) - w * e / 2; v = np.abs(np.sin(a) * dx + np.cos(a) * dz) - d * e / 2; dist = np.hypot(np.maximum(u, 0), np.maximum(v, 0)); ao = np.where(m, ao * (1 - .55 * np.exp(-dist / .55)), ao)
             if n in COPAS and s.troncos == []: r = 3.4 * e if n.startswith('ipe') else 1.9 * e; q = np.hypot(xx - px - .6, (zz - pz + .8) * 1.2); ao = np.where(m, ao * (1 - .34 * (1 - suave(r * .45, r, q)) * (.55 + .45 * np.sign(ruido2(xx, zz, .9, 5)))), ao)
         for tx, tz, h in s.troncos: q = np.hypot(xx - tx, (zz - tz) * 1.5); ao = ao * (1 - .50 * np.exp(-(q / (.085 * h))**2) - .20 * np.exp(-(q / (.30 * h))**2))
-        terra, pedra, tom = s.mascaras(xx, zz); os.makedirs(PECAS, exist_ok=True); k = 0
+        terra, pedra, tom = s.mascaras(xx, zz); pv = v_de(zz, yy - s.cam(xx)); os.makedirs(PECAS, exist_ok=True); k = 0
         for a in np.arange(s.x0, s.x1, bloco):
             i = np.where((X >= a - 1e-6) & (X <= a + bloco + 1e-6))[0]
             if len(i) < 2: continue
-            c = np.s_[:, i[0]:i[-1] + 1]; P = np.stack([xx[c], yy[c], zz[c]], -1); N = np.stack([nx[c], np.ones_like(nx[c]), nz[c]], -1); N /= np.linalg.norm(N, axis=-1, keepdims=True); M = Malha(); M.soma(P.reshape(-1, 3), faces_grade(len(Z), len(i)), np.stack([tom[c], 0 * tom[c]], -1).reshape(-1, 2), ao=ao[c].ravel(), traco=terra[c].ravel(), livre=pedra[c].ravel(), N=N.reshape(-1, 3)); f = M.f[0]; t = P.reshape(-1, 3)[f]; f2 = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); M.f[0] = np.where((f2[:, 1] < 0)[:, None], f[:, ::-1], f); grava_glb(os.path.join(PECAS, f'chao_{s.nome}_{k:02d}.glb'), [('chao', M)], nome=f'chao{k}'); k += 1
+            c = np.s_[:, i[0]:i[-1] + 1]; P = np.stack([xx[c], yy[c], zz[c]], -1); N = np.stack([nx[c], np.ones_like(nx[c]), nz[c]], -1); N /= np.linalg.norm(N, axis=-1, keepdims=True); M = Malha(); M.soma(P.reshape(-1, 3), faces_grade(len(Z), len(i)), np.stack([tom[c], pv[c]], -1).reshape(-1, 2), ao=ao[c].ravel(), traco=terra[c].ravel(), livre=pedra[c].ravel(), N=N.reshape(-1, 3)); f = M.f[0]; t = P.reshape(-1, 3)[f]; f2 = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); M.f[0] = np.where((f2[:, 1] < 0)[:, None], f[:, ::-1], f); grava_glb(os.path.join(PECAS, f'chao_{s.nome}_{k:02d}.glb'), [('chao', M)], nome=f'chao{k}'); k += 1
         s.n_chao = k
 
     def grava(s):
@@ -142,14 +143,18 @@ def mundo1():
     # ---- horizontes pintados, do mais perto ao mais longe
     f.horizonte('h_vila', -52, 50, -21, 6.4, .8, .52); f.horizonte('h_mata', -60, 44, -34, 8.5, 1.2, .56); f.horizonte('h_mata', 44, 104, -21.5, 7.2, 2.2, .52); f.horizonte('h_mata', 40, 108, -35, 10, 2.6, .56); f.horizonte('h_serra', 96, 148, -34, 13, 6.5, .52); f.horizonte('h_serra', 138, 236, -56, 15, 6.6, .55)
 
-    def mascaras(x, z):
-        n = ruido2(x, z, 1.6, 9) * .5; meio = .45 * np.sin(x * .13) + .2 * np.sin(x * .31); t = 1 - suave(1.4, 2.9, np.abs(z - meio) + n * .5); dura = np.maximum(J(x, 139, 400, 1.6), 0); praca = 1 - suave(5.2, 6.4, np.hypot((x - 14.6) * .92, (z + .8) * 1.25)); casa = 0 * x
+    def terreno(x, z):
+        """Onde a terra e o calçamento mandam no chão: caminho (já vem pintado na faixa), entradas das casas, clareira e praça."""
+        n = ruido2(x, z, 1.6, 9) * .5; praca = 1 - suave(5.2, 6.4, np.hypot((x - 14.6) * .92, (z + .8) * 1.25)); casa = 0 * x
         for q, px, _, pz, yaw, e in f.pecas:
-            if q in ('casa_a', 'casa_b', 'casa_c', 'casa_d') and pz > -9: casa = np.maximum(casa, (1 - suave(.8, 1.5, np.abs(x - px))) * suave(pz, pz + 1.2, z) * (1 - suave(-2.2, -1., z)))
-        clare = 1 - suave(6.0, 8.6, np.hypot(x - 65, z * 1.7)); pedra = np.maximum(praca, dura * (1 - suave(8.5, 12, np.abs(z + 5) - 6 + n)) * (.66 + .26 * np.sign(n + .40))); terra = np.maximum.reduce([t, casa, clare * .9, dura * .8]); tom = np.clip(J(x, 101, 139, 5) * .75 + J(x, 139, 400, 5) * .95 + .10 * n, 0, 1); return np.clip(terra, 0, 1), np.clip(pedra, 0, 1), tom
+            if q in ('casa_a', 'casa_b', 'casa_c', 'casa_d') and pz > -9: casa = np.maximum(casa, (1 - suave(.8, 1.5, np.abs(x - px))) * suave(pz, pz + 1.2, z) * (1 - suave(-1.4, -.6, z)))
+        clare = 1 - suave(6.0, 8.6, np.hypot(x - 65, z * 1.7) + n); return 1 - suave(1.35, 1.95, np.abs(z)), np.maximum(casa, clare), praca
+    def mascaras(x, z):
+        """Para o chao.gdshader: g = terra forçada (.5 = o que a faixa pintada disser), b = calçamento, zona = 0 vila, 1 mata, 2 serra, 3 castelo."""
+        _, t, praca = terreno(x, z); return .5 + .5 * np.clip(t, 0, 1), np.clip(praca, 0, 1), suave(40, 50, x) + suave(96.5, 105.5, x) + suave(135, 141, x)
     f.mascaras = mascaras
     # ---- vegetação baixa
-    terra = lambda x, z: float(mascaras(np.array(x), np.array(z))[0]); fora = lambda x, z: np.hypot((x - 14.6) * .92, (z + .8) * 1.25) > 6.6 and terra(x, z) < .5
+    terra = lambda x, z: (lambda t: float(max(t[0], t[1], .8 * suave(137, 141, x))))(terreno(np.array(x), np.array(z))); fora = lambda x, z: np.hypot((x - 14.6) * .92, (z + .8) * 1.25) > 6.6 and terra(x, z) < .5
     def beira(x0, x1, passo, rampa, tam, fichas=(4, 5, 5, 6)):
         """Tufos bem na borda do caminho, dos dois lados: escondem a emenda entre a terra e a grama."""
         for x in np.arange(x0, x1, passo):

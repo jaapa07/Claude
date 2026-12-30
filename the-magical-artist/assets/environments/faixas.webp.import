@@ -1,0 +1,26 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+uid="uid://jfkphsnxisys"
+path="res://.godot/imported/faixas.webp-eed2e2f0e1fbf51ee7472a8cd1cfc740.ctexarray"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://assets/environments/faixas.webp"
+dest_files=["res://.godot/imported/faixas.webp-eed2e2f0e1fbf51ee7472a8cd1cfc740.ctexarray"]
+
+[params]
+
+compress/mode=1
+compress/high_quality=false
+compress/lossy_quality=0.86
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/horizontal=1
+slices/vertical=8

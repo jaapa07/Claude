@@ -1,39 +1,54 @@
 shader_type spatial;
 render_mode specular_disabled, ambient_light_disabled;
-// Terreno. COLOR: r = oclusão, g = caminho de terra, b = calçamento. UV.x = campo (0) a serra e castelo (1).
+// Terreno com faixas pintadas de 16 m que se repetem de lado (duas por região, misturadas para não se notar a repetição).
+// COLOR: r = oclusão, g = terra forçada (0.5 = vale o que a faixa pintada mostra), b = calçamento.
+// UV: x = região (0 vila, 1 mata, 2 serra, 3 castelo), y = altura dentro da faixa.
 #include "res://assets/shaders/mundo.gdshaderinc"
 uniform sampler2DArray camadas : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2DArray faixas : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 varying vec3 v_wp;
 varying vec3 v_no;
 varying vec4 v_c;
-varying float v_tom;
+varying vec2 v_f;
 varying float v_cor;
 
 void vertex() {
 	v_wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_no = NORMAL; v_c = COLOR; v_tom = UV.x;
+	v_no = NORMAL; v_c = COLOR; v_f = UV;
+}
+
+// vai e volta entre a e b, sem emenda
+float dobra(float v, float a, float b) { return a + (b - a) * (1.0 - abs(mod((v - a) / (b - a), 2.0) - 1.0)); }
+
+vec3 regiao(sampler2DArray s, vec2 u, float r, float ab, vec2 dx, vec2 dy) {
+	vec3 c = ab < 0.997 ? textureGrad(s, vec3(u, r * 2.0), dx, dy).rgb : vec3(0.0);
+	return ab > 0.003 ? mix(c, textureGrad(s, vec3(u.x + 0.37, u.y, r * 2.0 + 1.0), dx, dy).rgb, ab) : c;
 }
 
 void fragment() {
 	vec2 p = v_wp.xz;
 	vec3 no = normalize(v_no);
-	float n = texture(ink_tex, p * 0.085).r, n2 = texture(ink_tex, p * 0.37).a, m = texture(ink_tex, p * 0.021).r;
+	float n = texture(ink_tex, p * 0.085).r, n2 = texture(ink_tex, p * 0.37).a;
 	float f = (n - 0.5) * 0.75 + (n2 - 0.5) * 0.32;
-	vec3 g = texture(camadas, vec3(p * 0.30, 14.0)).rgb;
-	float lg = lum(g);
-	vec3 seca = mix(vec3(0.21, 0.13, 0.30), mix(vec3(0.46, 0.33, 0.52), vec3(0.86, 0.66, 0.55), smoothstep(0.18, 0.42, lg)), smoothstep(0.02, 0.24, lg));
-	vec3 alp = mix(g * vec3(0.86, 0.98, 1.12), vec3(0.56, 0.47, 0.72) * (0.55 + 1.5 * lg), smoothstep(0.42, 0.78, m + (n2 - 0.5) * 0.35) * 0.62);      // capim da serra: verde frio com urze
-	g = mix(g * mix(vec3(0.92, 1.0, 0.96), vec3(1.35, 1.12, 0.72), smoothstep(0.35, 0.75, m)), alp, smoothstep(0.15, 0.65, v_tom));
-	g = mix(g, seca, smoothstep(0.80, 0.95, v_tom));
-	vec3 t = texture(camadas, vec3(p * 0.27, 13.0)).rgb * mix(vec3(1.0), vec3(0.80, 0.78, 0.98), v_tom);
-	vec3 s = texture(camadas, vec3(p * 0.40, 0.0)).rgb * 1.06;
-	vec2 lado = abs(no.x) > abs(no.z) ? v_wp.zy : v_wp.xy;
-	vec3 r = texture(camadas, vec3(vec2(lado.x, -lado.y) * 0.26, 6.0)).rgb;
-	float a = v_c.g + f * 0.55, b = v_c.b + f * 0.45, k = no.y + (n - 0.5) * 0.24;
-	vec3 c = mix(g, t, smoothstep(0.44, 0.54, a));
-	c = mix(c, s, smoothstep(0.47, 0.55, b));
-	c = mix(r, c, smoothstep(0.64, 0.76, k));
-	float traco = max(1.0 - smoothstep(0.0, 0.035, abs(a - 0.49)), max((1.0 - smoothstep(0.0, 0.030, abs(b - 0.51))) * 1.4, 1.0 - smoothstep(0.0, 0.045, abs(k - 0.70))));
+	vec2 u = vec2(v_wp.x / 16.0, v_f.y), dx = dFdx(u), dy = dFdy(u);
+	float ab = smoothstep(0.44, 0.56, texture(ink_tex, vec2(v_wp.x * 0.017, v_wp.z * 0.011 + 0.3)).r);
+	float a = v_c.g + f * 0.22, b = v_c.b + f * 0.45, k = no.y + (n - 0.5) * 0.24;
+	float v = u.y < 0.015 ? dobra(u.y, 0.015, 0.30) : (u.y > 0.985 ? dobra(u.y, 0.74, 0.985) : u.y);
+	float terra = smoothstep(0.72, 0.77, a), pedra = smoothstep(0.47, 0.55, b), chao = smoothstep(0.64, 0.76, k);
+	float z = clamp(v_f.x, 0.0, 3.0), z0 = min(floor(z), 2.0), zf = smoothstep(0.42, 0.58, z - z0 + f * 0.5);
+	vec3 c = vec3(0.0);
+	if (chao > 0.0) {
+		vec2 q = vec2(u.x, terra > 0.5 ? dobra(u.y, 0.455, 0.585) : v);
+		c = zf < 0.997 ? regiao(faixas, q, z0, ab, dx, dy) : vec3(0.0);
+		if (zf > 0.003) c = mix(c, regiao(faixas, q, z0 + 1.0, ab, dx, dy), zf);
+		if (pedra > 0.0) c = mix(c, regiao(faixas, vec2(u.x, v), 3.0, ab, dx, dy), pedra);
+	}
+	if (chao < 1.0) {
+		vec2 lado = (abs(no.x) > abs(no.z) ? v_wp.zy : v_wp.xy) * vec2(0.26, -0.26);
+		vec3 r = textureGrad(camadas, vec3(lado, 6.0), dFdx(lado), dFdy(lado)).rgb;
+		c = mix(r, c, chao);
+	}
+	float traco = max(1.0 - smoothstep(0.0, 0.030, abs(a - 0.745)), max((1.0 - smoothstep(0.0, 0.030, abs(b - 0.51))) * 1.4, 1.0 - smoothstep(0.0, 0.045, abs(k - 0.70))));
 	c = mix(c, c * vec3(0.40, 0.32, 0.52), clamp(traco, 0.0, 1.0) * 0.55);
 	float borda, cor = cor_do_mundo(v_wp, borda);
 	if (cor < 0.999) c = mix(a_lapis(c, p * 0.30, (1.0 - v_c.r) * 0.8 + clamp(traco, 0.0, 1.0) * 0.8), c, cor);

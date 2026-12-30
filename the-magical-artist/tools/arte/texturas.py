@@ -61,6 +61,10 @@ def rocha(sem, base, luz, escura, musgo, n=13, achata=(1.45, 1.), verde=.62):
     m = suave(.57, .68, ruido(N, N, 150, sem + 5, 4) + .10 * ar - .06 * fe); c = mix(c, musgo * (.72 + .6 * ruido(N, N, 18, sem + 7, 2))[..., None], m * verde); c = mix(c, luz * 1.10, ar * .62 * (1 - m * .7)); c = mix(c, escura * .62, fe * .85)
     return pintura(c, an, [(1500, 26, 8, .42), (3400, 14, 3.4, .52), (4600, 7, 1.7, .55)], sem, .026)
 
+def pintada(nome):
+    """Textura pintada por cima de um relevo (paredes.py), já sem emenda; None se ainda não existe."""
+    a = os.path.join(AQUI, 'fontes', nome + '.webp'); return np.asarray(Image.open(a).convert('RGB').resize((N, N), Image.LANCZOS), float) / 255 if os.path.exists(a) else None
+
 def riscos(cores, sem, vert=True, fibra=30, forca=.5, det=1., comp=46, larg=4.5):
     """Veios compridos (madeira, casca, tecido, papiro). cores: do escuro ao claro."""
     yy = ruido(N, N, 160, sem, 3); a = ruido(N, N, 200, sem + 1, 4); x = np.linspace(0, 1, N, False); w = ruido(N, 8, fibra // 2 + 2, sem + 2, 3)[:, 0]; w2 = ruido(N, 8, 5, sem + 3, 2)[:, 0]; pos = (np.arange(N)[None, :] + (yy - .5) * 34) % N; t = np.interp(pos, np.arange(N + 1), np.r_[w, w[0]]) * .6 + np.interp(pos, np.arange(N + 1), np.r_[w2, w2[0]]) * .28 * det + a * .3; t = esc(t); C = np.array(cores); c = np.stack([np.interp(t, np.linspace(0, 1, len(C)), C[:, i]) for i in range(3)], -1); an = np.pi / 2 + (np.gradient(yy, axis=0) * 34 * -1); o = pintura(c, an, [(2200, comp, larg, forca), (3600, comp * .7, larg * .5, forca), (2600, comp * .4, larg * .3, forca)], sem, .03)
@@ -104,6 +108,7 @@ def tudo(p=None):
     x = (np.arange(N) + .5) / N; col = np.abs(((x * 8) % 1) - .5) * 2; lin = (x[:, None] * 5 + 0) % 1; canal = np.broadcast_to(col[None], (N, N)); t = suave(.05, .95, 1 - canal) * .72 + .28 * np.broadcast_to(lin, (N, N)); borda = 1 - suave(.0, .10, np.broadcast_to(lin, (N, N)) - .02 * (1 - canal)); c = mix(mix(h('141a3a'), h('2f4274'), suave(.05, .6, t)), h('7f9ac6'), suave(.72, 1., t) * .75); c = mix(c, h('0c1028'), borda * .8); c = mix(c, h('3f7f86'), suave(.6, .8, nz(120, 71)) * .30); T['telha'] = pintura(c, np.pi / 2, [(2600, 14, 4, .45), (5200, 8, 2, .55)], 71, .035)
     c = mix(h('dfd3c6'), h('fffaf0'), nz(150, 73)); c = mix(c, h('b9a9b4'), suave(.64, .84, nz(90, 74)) * .45); T['caiada'] = pintura(c, np.pi / 2 + (nz(160, 75) - .5), [(1500, 30, 8, .32), (2400, 13, 3, .35)], 73, .018)
     a = riscos([h('8a8446'), h('b5ab62'), h('d3c983'), h('ece3a8')], 81, False, 7, .5, 1.5, 34, 2.4); T['tatame'] = a * (.90 + .16 * (np.abs(((np.arange(N) + .5) / N * 40 % 1) - .5) * 2)[None, :, None])
+    for k in ('rocha', 'ruina', 'pedra'): T[k] = pintada(k) if pintada(k) is not None else T[k]                              # as pintadas por cima do relevo, quando existem
     return T
 
 if __name__ == '__main__':

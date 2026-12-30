@@ -82,5 +82,16 @@ def foto(pasta):
         f = Image.open(os.path.join(RAIZ, 'assets/environments/fundos', dict(vila='bg_vila', mata='bg_floresta', serra='bg_serra', laje='bg_castelo')[zona] + '.webp')).convert('RGB').resize((W, H)); vazio = im.sum(-1) == 0; alt = max(int(vazio.any(1).sum()), 1); fu = np.asarray(f.crop((0, int(H * .62), W, H)).resize((W, alt)), float) / 255; im[:alt] = np.where(vazio[:alt, :, None], fu, im[:alt])
         z = np.where(vazio, 0, .16 + .84 * np.clip((pr - (Z0 * cos)) / ((Z1 - Z0) * cos), 0, 1)); guarda(pasta, 'chao_' + nome, im, z, (bo[..., 0] > .3) & ~vazio); print('chao_' + nome, 'topo', round(topo, 1), 'fundo', alt, flush=True)
 
+TOPO, ALTO = 112, 512                                                                                     # primeira linha só de chão e altura de cada faixa no arquivo
+def v_de(z, y): return ((z * np.sin(VISTA) - y * np.cos(VISTA)) * PX + H - Z1 * np.sin(VISTA) * PX - TOPO) / (H - TOPO)              # onde um ponto do terreno cai na faixa pintada (nivel.py usa)
+
+def junta(pasta, usa):
+    """Empilha as oito faixas pintadas em um arquivo só (lista de camadas do jogo)."""
+    o = Image.new('RGB', (W, ALTO * len(FAIXAS)))
+    for i, n in enumerate(FAIXAS):
+        a = os.path.join(pasta, 'chao_' + usa.get(n, n + '_1') + '.png'); a = a if os.path.exists(a) else os.path.join(pasta, f'chao_{n[:-1]}a_1.png'); o.paste(Image.open(a).convert('RGB').crop((0, TOPO, W, H)).resize((W, ALTO), Image.LANCZOS), (0, i * ALTO)); print(n, os.path.basename(a))
+    o.save(os.path.join(RAIZ, 'assets/environments/faixas.webp'), quality=92, method=6)
+
 if __name__ == '__main__':
     if sys.argv[1] == 'foto': foto(sys.argv[2])
+    else: junta(sys.argv[2], dict(a.split('=') for a in sys.argv[3:]))

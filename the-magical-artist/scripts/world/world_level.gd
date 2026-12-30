@@ -71,6 +71,7 @@ func _luz() -> void:
 func _chao(nome: String) -> void:
 	var m := shader("chao")
 	m.set_shader_parameter("camadas", load("res://assets/environments/camadas.png"))
+	m.set_shader_parameter("faixas", load("res://assets/environments/faixas.webp"))
 	for i in int(dados.chao):
 		var n: Node = load("%schao_%s_%02d.glb" % [WorldKit.PASTA, nome, i]).instantiate()
 		var mi: MeshInstance3D = n.find_children("*", "MeshInstance3D", true, false)[0]
