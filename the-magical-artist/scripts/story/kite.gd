@@ -7,7 +7,7 @@ var _mt := StandardMaterial3D.new()
 
 static func riscos() -> Array:
 	var a := LADO; var l := a * 0.78
-	return [Footprints.liso([Vector2(0, a), Vector2(l, 0.08), Vector2(0, -a), Vector2(-l, 0.08), Vector2(0, a)]), Footprints.liso([Vector2(-l * 0.9, 0.08), Vector2(0, 0.18), Vector2(l * 0.9, 0.08)]), Footprints.liso([Vector2(0, -a), Vector2(0.16, -a - 0.20), Vector2(-0.10, -a - 0.38), Vector2(0.10, -a - 0.60)])]
+	return [_reto([Vector2(0, a), Vector2(l, 0.08), Vector2(0, -a), Vector2(-l, 0.08), Vector2(0, a)]), Footprints.liso([Vector2(-l * 0.9, 0.08), Vector2(0, 0.18), Vector2(l * 0.9, 0.08)]), Footprints.liso([Vector2(0, -a), Vector2(0.16, -a - 0.20), Vector2(-0.10, -a - 0.38), Vector2(0.10, -a - 0.60)])]
 
 func _cena(p: Dictionary) -> void:
 	var c := m.festa.quem(p.id); if c == null: return
@@ -34,3 +34,10 @@ func _papel() -> MeshInstance3D:
 		for q: Vector2 in [v[i], v[(i + 1) % 4], meio]: im.surface_set_color(cor[i]); im.surface_add_vertex(Vector3(q.x, q.y, 0))
 	im.surface_end(); _mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; _mt.vertex_color_use_as_albedo = true; _mt.vertex_color_is_srgb = true; _mt.cull_mode = BaseMaterial3D.CULL_DISABLED; _mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; _mt.albedo_color.a = 0.0
 	var n := MeshInstance3D.new(); n.mesh = im; n.material_override = _mt; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; return n
+
+## Um risco de lados retos: os cantos não arredondam.
+static func _reto(l: Array) -> PackedVector2Array:
+	var r := PackedVector2Array()
+	for i in l.size() - 1:
+		for k in 10: r.append((l[i] as Vector2).lerp(l[i + 1], k / 10.0))
+	r.append(l[-1]); return r

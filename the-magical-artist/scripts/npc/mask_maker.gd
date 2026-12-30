@@ -1,6 +1,6 @@
 class_name MaskMaker
 extends Node3D
-## O Mascareiro. Gentil, devagar, e nunca de rosto descoberto: quando troca de máscara, o chapéu desce sobre o que há embaixo, que é só sombra.
+## O dono da festa. Gentil, devagar, e nunca de rosto descoberto: quando troca de máscara, o chapéu desce sobre o que há embaixo, que é só sombra.
 ## Corpo e gestos vêm de tools/arte/mascareiro.py. As três máscaras são peças soltas, presas ao rosto ou à mão conforme o instante da troca.
 ## `toca` tem o mesmo jeito do FestivalBody, para a cena não precisar saber quem é quem.
 

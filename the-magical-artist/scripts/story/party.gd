@@ -42,6 +42,17 @@ func passo(p: Dictionary) -> void:
 		"poe": for q: Array in p.l: poe(q)
 		"tira": for k: String in p.ids: if quem(k): quem(k).queue_free(); gente.erase(k)
 		"toca": if c: c.toca(p.gesto)
+		"faz":                                                                    # os gestos de quem faz as máscaras
+			if not c is MaskMaker: return
+			match p.gesto:
+				"sentado": c.sentado_ja()
+				"troca": if p.get("espera", true): await c.troca(p.cara)
+				"troca_ja": c.cara_ja(p.cara)
+				"solta": c.recolhe()
+				_: if p.get("espera", true): await c.call(p.gesto)
+			if p.get("espera", true): return
+			if p.gesto == "troca": c.troca(p.cara)
+			elif c.has_method(p.gesto): c.call(p.gesto)
 		"olha": if c: _gira(c, atan2(Game.jogador.global_position.x - c.global_position.x, Game.jogador.global_position.z - c.global_position.z), 0.4)
 		"gira": if c: _gira(c, deg_to_rad(p.giro), s)
 		"vai":
@@ -93,3 +104,7 @@ func _confere_tempo() -> void:
 	var u := _t * por_seg; if minf(u, 1.0 - u) > FORA_DO_TEMPO: return
 	no_tempo += 1; var j := Game.jogador; j.brilho = minf(j.brilho + 2.0, 100.0); Sound.toca("nota", -8.0, PaintGap.ESCALA[no_tempo % 7])
 	if no_tempo % 3 == 1: Game.hud.palavras.diz("No tempo!", j.centro() + Vector3(0, 1.3, 0.2), Color("ffc46a"), 42, 0.6)
+
+## Quem faz as máscaras mexe as mãos enquanto fala.
+func fala(quem: String, sim: bool) -> void:
+	if quem == "mascareiro" and gente.get("dono") is MaskMaker and is_instance_valid(gente.dono): gente.dono.fala(sim)

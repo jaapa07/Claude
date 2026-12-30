@@ -5,7 +5,7 @@ extends HandGame
 const CORES := ["ff8a3c", "4fb8ff", "ffd23c", "e85a8a"]
 
 func _cena(p: Dictionary) -> void:
-	var t: Array = p.tanque; var c := m.bichos.ponto(t[0], t[2]) + Vector3(0, t[1], 0); await comeca(m.bichos.ponto(p.x, p.z), c); cam.cena(c + Vector3(0, 2.5, 2.9), c + Vector3(0, 0.05, 0.10), 1.0, 40.0); hud.dica("atacar", "Mergulhar o pincel")
+	var t: Array = p.tanque; var c := m.bichos.ponto(t[0], t[2]) + Vector3(0, t[1], 0); await comeca(m.bichos.ponto(p.x, p.z), c); cam.cena(c + Vector3(0, 1.75, 1.7), c + Vector3(0, 0.0, 0.32), 1.0, 52.0); hud.dica("atacar", "Mergulhar o pincel")
 	var anel := RingTime.new(0.26); Game.nivel.add_child(anel); anel.global_position = c + Vector3(0, 0.12, 0.28); anel.rotation.x = -PI / 2; anel.poe(-1.0); var erros := 0
 	for i in int(p.n):
 		var f := Peixe.new(Color(CORES[i % 4])); Game.nivel.add_child(f); var a := PI * 1.2; var vel := 1.35 + 0.35 * i; var fez := false; var espera_ := 0.0

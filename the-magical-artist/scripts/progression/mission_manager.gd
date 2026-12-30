@@ -269,7 +269,7 @@ func diz(quem: String, texto: String, cara := "") -> void:
 	var j := Game.jogador
 	if quem == "heroi": j.corpo.rosto({"grito": "grito", "fechado": "fechado"}.get(cara, "normal"))
 	if gente.has(quem) and (gente[quem] as Villager).estado > 0 and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
-	await Game.hud.fala(quem, texto, cara)
+	festa.fala(quem, true); await Game.hud.fala(quem, texto, cara); festa.fala(quem, false)
 	if gente.has(quem): (gente[quem] as Villager).fala(false)
 
 ## A Tinta oferece três papiros e o Sakray fica com um. O mundo quase para enquanto ele escolhe; o que aprendeu a fazer aparece como dica assim que ele puder andar.
