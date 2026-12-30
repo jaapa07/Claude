@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 titulo = "Espada de Tinta"
-descricao = "Uma lâmina gigante que luta sozinha enquanto você se move."
+descricao = "Uma lâmina gigante que luta sozinha. Os seus cortes também viram espada."
 tipo = "arma"
 custo = 28.0
 duracao = 12.0

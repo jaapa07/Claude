@@ -25,6 +25,7 @@ A pincelada embaixo da barra de tinta. Cada golpe tem um tipo: `corte1`, `corte2
 | `novo`, `igual` | pontos de um tipo que não estava na memória e de um que estava |
 | `cansa` | cada golpe repetido enche menos o tempo; quem só repete perde o traço |
 | `niveis` | pontos para x1, x2, x3 e x4 |
+| `variado` | quantos golpes diferentes precisam estar na memória para subir a cada nível (só cortar nunca passa de x3) |
 | `tinta`, `brilho` | quanto rende cada golpe em cada nível |
 | `rastro`, `claro` | largura e luz do rastro da arma |
 | `escala`, `volume` | a nota do impacto, em semitons a partir do ré, e a altura do som |

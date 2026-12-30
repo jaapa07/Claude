@@ -110,6 +110,9 @@ def arco(cx, cy, r, a0, a1, n=40, ry=None): t = np.radians(np.linspace(a0, a1, n
 def icones():
     def espada(d, im):
         d.polygon([(420, 60), (452, 92), (214, 356), (156, 300)], fill=255); d.polygon([(420, 60), (452, 92), (450, 58)], fill=255); linha(d, [(108, 262), (180, 322), (250, 404)], 34, .5); linha(d, [(176, 336), (92, 420)], 40, .7); d.ellipse([52, 398, 112, 458], fill=255); linha(d, [(408, 100), (202, 326)], 10, .3, 0)
+    def lanca(d, im):
+        linha(d, [(330, 182), (70, 442)], 30, .75); d.polygon([(462, 50), (420, 196), (352, 232), (280, 160), (316, 92)], fill=255); linha(d, [(436, 78), (322, 190)], 12, .3, 0); linha(d, [(266, 168), (344, 246)], 30, .5)
+        linha(d, arco(250, 290, 196, 25, 118), 26, .12); d.ellipse([92, 268, 126, 302], fill=255); d.ellipse([140, 226, 160, 246], fill=255)
     def pulo(d, im):
         linha(d, [(256, 400), (256, 120)], 52, .5); linha(d, [(132, 236), (256, 96), (380, 236)], 50, .4); linha(d, arco(256, 420, 130, 200, 340, ry=44), 26, .2)
     def esquiva(d, im):
@@ -137,7 +140,7 @@ def icones():
     def pincel(d, im):
         linha(d, [(446, 62), (276, 236)], 40, .55); d.polygon([(300, 176), (338, 214), (258, 300), (212, 256)], fill=255); d.polygon([(200, 268), (246, 312), (196, 372), (84, 432), (132, 322)], fill=255); linha(d, [(196, 292), (150, 366)], 14, .3, 0); linha(d, [(196, 452), (300, 424), (404, 452)], 30, .25)
     def cadeado(d, im): linha(d, arco(256, 214, 92, 180, 360), 44, .9); d.rectangle([120, 220, 392, 430], fill=255); d.ellipse([226, 282, 286, 342], fill=0); d.rectangle([244, 320, 268, 384], fill=0)
-    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel).items()): icone(n, f, 7 + i * 5, .9)
+    for i, (n, f) in enumerate(dict(espada=espada, pulo=pulo, esquiva=esquiva, escudo=escudo, livro=livro, pausa=pausa, sol=sol, gota=gota, coracao=coracao, avanca=avanca, seta=seta, musica=musica, som=som, mao=mao, casa=casa, cadeado=cadeado, pincel=pincel, lanca=lanca).items()): icone(n, f, 7 + i * 5, .9)
 
 def pincel_grande(tam=320, k=4):
     """O pincel que segue o dedo: cabo de laca, anel de ouro e a ponta molhada de tinta, no canto de baixo à esquerda."""

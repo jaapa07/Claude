@@ -62,8 +62,8 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 | `pintar_pessoa` | `quem`; `lado_dele` (-1 ou 1) |
 | `papiro` | `desenho`, `tam`, `pos`, `giro`, `dist`; `arma` ou `pagina` que sai dele; `cor` e `aura` (a cor corre pelo mundo quando a arma toca o chão), `titulo`, `linha` |
 | `portao` | `marco`: pinta o portão e o abre |
-| `captura` | `antes` (falas): desenha o chefe vencido no livro |
-| `rostos` | `pessoas: [{quem, falas}]`, `antes`, `depois`; `lado` (para onde a luz sai); `perto: true` acontece na frente do Sakray |
+| `captura` | `antes` (falas): o jogador fecha um círculo em volta do chefe vencido, a tinta dele troca o roxo pelo azul e escorre para o livro. O tamanho do círculo de cada chefe está em `LACO` (`scripts/story/capture.gd`) |
+| `rostos` | `pessoas: [{quem, falas}]`, `antes`, `depois`; `lado` (para onde a luz sai); `perto: true` acontece na frente do Sakray. Cada rosto volta com um traço em espiral feito pelo jogador |
 | `memoria` | `paineis`, `resumo` (vai para o diário), `depois` |
 | `painel` | `paineis`, `musica`: uma pintura no meio da missão que não é lembrança (o mapa do vendedor) |
 | `vestigio` | `id`, `titulo`, `texto`, `nota`, `depois` |

@@ -2,7 +2,7 @@ class_name Hud
 extends CanvasLayer
 ## A interface inteira: o que aparece no jogo e as telas da história. As missões só falam com esta classe.
 
-const ICONES := {"mover": "mao", "atacar": "espada", "segurar": "espada", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol", "ir": "seta", "usar": "pincel"}
+const ICONES := {"mover": "mao", "defender": "escudo", "pular": "pulo", "esquivar": "esquiva", "pagina": "gota", "livro": "livro", "especial": "sol", "ir": "seta", "usar": "pincel"}
 var area := Control.new()
 var jogo := Control.new()
 var heroi := HeroPanel.new()
@@ -125,7 +125,10 @@ func dica(acao: String, texto: String) -> void:
 	_dica_tw = create_tween(); _dica_tw.tween_property(_dica, "modulate:a", 1.0, 0.25); _dica_tw.tween_interval(9.0 if acao != "especial" else 6.0); _dica_tw.tween_callback(tira_dica)
 
 ## Enquanto nenhuma arma existe, quem bate é o pincel.
-static func icone_de(acao: String) -> String: return "pincel" if acao in ["atacar", "segurar"] and Game.dados.arma == "" else ICONES.get(acao, "gota")
+## O botão de golpe só mostra o que ele já sabe invocar: o pincel, depois a lança, depois a espada.
+static func icone_de(acao: String) -> String:
+	if acao in ["atacar", "segurar"]: return "pincel" if Game.dados.arma == "" else "espada" if Game.dados.paginas.has("espada") else "lanca"
+	return ICONES.get(acao, "gota")
 
 ## Um convite que só vale aqui, perto de uma coisa do mundo. Texto vazio tira.
 func oferece(texto: String) -> void:

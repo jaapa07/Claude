@@ -46,6 +46,9 @@ func _pinta(sombra: float, vazio: float) -> void:
 ## Enquanto o Sakray pinta: de 0 (sombra) a 1 (voz).
 func cor_de(v: float) -> void: _pinta(lerpf(1.0, ASPECTO[1][0], v), 1.0)
 
+## Enquanto o Sakray devolve o rosto: de 0 (só a voz) a 1 (a pessoa inteira).
+func rosto_de(v: float) -> void: _pinta(lerpf(ASPECTO[1][0], 0.0, v), 1.0 - smoothstep(0.10, 1.0, v))
+
 func _congela() -> void:
 	if ap and ap.has_animation("acorda"): ap.play("acorda", 0.0); ap.seek(0.0, true); ap.pause(); _clip = ""
 

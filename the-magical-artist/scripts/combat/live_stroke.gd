@@ -30,8 +30,9 @@ func conta(tipo: String) -> void:
 	_confere(); contou.emit(tipo, ganho > 0.0); _nota()
 
 func _confere() -> void:
-	var n := 1
-	for i in c.niveis.size(): if pontos >= float(c.niveis[i]): n = i + 1
+	var n := 1; var tipos := {}
+	for q in _ultimos: tipos[q] = true
+	for i in c.niveis.size(): if pontos >= float(c.niveis[i]) and (i < nivel or tipos.size() >= int(c.variado[i])): n = i + 1      # subir pede golpes diferentes; ficar, não
 	if n != nivel: var antes := nivel; nivel = n; melhor = maxi(melhor, n); mudou.emit(n, antes)
 
 ## A nota do impacto: sobe pela pentatônica de ré menor, o tom de todas as músicas da Parte 1.

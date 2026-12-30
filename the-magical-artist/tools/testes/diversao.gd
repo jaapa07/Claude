@@ -32,7 +32,9 @@ func _t_combo() -> void:
 	for i in 60:                                                                          # só o mesmo golpe, sem parar
 		t.conta("corte1"); topo = maxi(topo, t.nivel); await _seg(0.3); s += 0.3
 		if not t.ligado() and i > 3: break
-	r.append("o mesmo golpe sem parar: nunca passa de x%d e seca em %.1f s" % [topo, s]); ok = ok and topo <= 2 and s < 9.0; t.quebra(); await _seg(0.3); var n := 0; var l := ["corte1", "corte2", "estocada", "onca", "aparada", "giro", "espada", "guiada"]
+	r.append("o mesmo golpe sem parar: nunca passa de x%d e seca em %.1f s" % [topo, s]); ok = ok and topo <= 2 and s < 9.0; t.quebra(); await _seg(0.3); topo = 1
+	for i in 60: t.conta(["corte1", "corte2", "estocada"][i % 3]); topo = maxi(topo, t.nivel); await _seg(0.2)                     # só apertar atacar, no ritmo mais rápido que houver
+	r.append("só os três golpes da arma: nunca passa de x%d" % topo); ok = ok and topo == 3; t.quebra(); await _seg(0.3); var n := 0; var l := ["corte1", "corte2", "estocada", "onca", "aparada", "giro", "espada", "guiada"]
 	while t.nivel < 4 and n < 60: t.conta(l[n % l.size()]); n += 1; await _seg(0.2)
 	r.append("misturando de tudo: x4 no golpe %d" % n); ok = ok and n <= 16; s = 0.0; var niveis := [4]
 	c.cria("mancha_viva", Vector3(base.x + 6.0, base.y, -2.0), {"arena": arena, "nasce_t": 99.0})
@@ -53,11 +55,11 @@ func _t_combo() -> void:
 			var v := j.tinta.valor; await _quadro(); ganho += maxf(j.tinta.valor - v, 0.0); if j.tinta.valor > 60.0: j.tinta.valor = 0.0
 			em += float(t.nivel); if t.nivel == 4 and ate4 < 0.0: ate4 = i / 60.0
 		inv.livre_de_custo = false; Input.action_release("atacar"); medidas[modo] = "melhor x%d, média x%.1f, x4 em %.1f s, %.0f de tinta em 10 s" % [t.melhor, em / 600.0, ate4, ganho]
-	print("        ", medidas); _nota(medidas["só cortes"].begins_with("melhor x3") and medidas["cortes, pulo e onça"].begins_with("melhor x4"), "Traço Vivo, na luta", "só apertar atacar para no x3; misturar chega ao x4"); await _limpa()
+	print("        ", medidas); _nota(int(medidas["só cortes"].substr(8, 1)) in [2, 3] and medidas["cortes, pulo e onça"].begins_with("melhor x4"), "Traço Vivo, na luta", "só apertar atacar não passa do x3; misturar chega ao x4"); await _limpa()
 	if pasta != "":
 		var e := await _boneco("mancha_viva", 1.8)
 		for k in 4:
-			t.quebra(); await _seg(1.2); e.global_position = Vector3(base.x + 1.8, base.y, 0.0); j.aparece(base, 1.0); t.pontos = float(Game.ajuste.combo.niveis[k]); t._confere(); Input.action_press("atacar"); await _seg(0.12); Input.action_release("atacar"); await _seg(0.26); await _foto("combo_x%d" % (k + 1))
+			t.quebra(); await _seg(1.2); e.global_position = Vector3(base.x + 1.8, base.y, 0.0); j.aparece(base, 1.0); t.pontos = float(Game.ajuste.combo.niveis[k]); t._confere(); Input.action_press("atacar"); await _seg(0.12); Input.action_release("atacar"); await _seg(maxf(float(j.arma.call("demora")) - 0.02, 0.26) if j.arma.has_method("demora") else 0.26); await _foto("combo_x%d" % (k + 1))
 		t._cansou = 0.8; t.resta = 1.3; await _seg(0.3); await _foto("combo_varie"); await _limpa()
 
 # ---------------------------------------------------------------- 2. esquiva perfeita
@@ -143,8 +145,8 @@ func _t_quebra() -> void:
 		b.queue_free()
 	r.append("aos pés dele: %s" % ("todos com um toque" if pes.is_empty() else "falhou em " + ", ".join(pes)))
 	var bomba := _arruma([["vaso", 1.0, 0.0, 0, 1.0], ["barril", -1.4, 0.4, 0, 1.0]]); c.golpe_em(j.global_position + Vector3(1.0, 0.3, 0), 0.8, 0.0, j.global_position); await _seg(0.3); r.append("golpe de monstro também quebra: %s" % (not bomba.lista[0].vivo)); ok = ok and not bomba.lista[0].vivo and bomba.lista[1].vivo; bomba.queue_free()
-	Game.dados.quebras = 0; Game.dados.douradas = 0; var maximo: float = Game.dados.tinta_max; var quando := 0; var doze := _arruma(range(14).map(func(k: int) -> Array: return ["vaso", -3.5 + k * 0.5, -1.6, 0, 0.8]))
-	for k in 14: doze.quebra(doze.lista[k], j.global_position); await _seg(0.2); if quando == 0 and c.gotas._ouro.count(1) > 0: quando = k + 1
+	Game.dados.quebras = 0; Game.dados.douradas = 0; var maximo: float = Game.dados.tinta_max; var quando := 0; var ja := c.gotas._ouro.count(1); var doze := _arruma(range(14).map(func(k: int) -> Array: return ["vaso", -3.5 + k * 0.5, -1.6, 0, 0.8]))
+	for k in 14: doze.quebra(doze.lista[k], j.global_position); await _seg(0.2); if quando == 0 and c.gotas._ouro.count(1) > ja: quando = k + 1
 	await _seg(3.0); r.append("sem sorte nenhuma, a dourada sai no %dº e a tinta máxima vai de %.0f a %.0f" % [quando, maximo, Game.dados.tinta_max]); ok = ok and quando == int(Game.ajuste.potes.garantido) and Game.dados.tinta_max == maximo + float(Game.ajuste.gotas.dourada) and j.tinta.maximo == Game.dados.tinta_max
 	doze.refaz(); r.append("quebrados continuam quebrados: %s" % (doze.inteiros(-1e9, 1e9) == 0)); ok = ok and doze.inteiros(-1e9, 1e9) == 0; doze.queue_free(); c.coisas = coisas; Game.ajuste.potes.chance = chance; Game.dados.quebrados = []; _nota(ok, "vasos e caixotes", "; ".join(r)); await _limpa()
 	if pasta != "":

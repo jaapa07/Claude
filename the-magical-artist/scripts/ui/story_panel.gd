@@ -64,11 +64,12 @@ func _muda(m: ShaderMaterial, nome: String, de: float, ate: float, seg: float) -
 
 ## O jogador pinta a folha enquanto lê a primeira fala; quando ela se completa, as outras vêm sozinhas (ou com um toque).
 func _pela_mao(m: ShaderMaterial, falas: Array, opcoes: Dictionary) -> void:
-	Sound.toca("vira", -6.0); _muda(m, "folha", 0.0, 1.0, 0.45); _muda(m, "esboco", 0.0, 1.0, 0.8); if opcoes.has("desenho"): _poe_desenho(opcoes.desenho, opcoes.get("onde", [0.5, 0.42, 0.5]))
+	Sound.toca("vira", -6.0); _muda(m, "folha", 0.0, 1.0, 0.45); _muda(m, "esboco", 0.0, 1.0, 0.8); if _desenho.modulate.a > 0.0: _tween().tween_property(_desenho, "modulate:a", 0.0, 0.3)
 	dedo.margem = margem; dedo.comeca(opcoes.get("tintas", []), _pintadas == 0); _pintadas += 1; await _espera(0.35); if pulou: return
 	var t0 := _t; var f: Variant = falas[0]; _escreve_fala(f if f is String else f[1], "" if f is String else f[0]); if dedo.ativo: await dedo.pronto
 	if pulou: return
 	_muda(m, "pinta", 0.0, 1.0, 0.8); _muda(m, "brilho", 0.22, 0.0, 0.7); _muda(m, "esboco", 1.0, 0.0, 0.8)
+	if opcoes.has("desenho"): _poe_desenho(opcoes.desenho, opcoes.get("onde", [0.5, 0.42, 0.5]), 0.25)
 	if opcoes.has("some"): await _espera(0.7); Sound.toca("escorre", -2.0); _tween().tween_method(func(v: float) -> void: m.set_shader_parameter("some", v), 0.0, float(opcoes.some), 2.8)
 	_sozinha = maxf(_tempo(_texto.text) - (_t - t0), 0.9) if falas.size() > 1 else _tempo(_texto.text); if not pulou: await avancou          # quem pinta devagar já leu
 	for t: Variant in falas.slice(1):
@@ -82,8 +83,8 @@ func _enquadra(j: Vector4, tx: Texture2D) -> Vector4:
 	if a > b: var h := j.w * b / a; return Vector4(j.x, j.y + (j.w - h) * 0.42, j.z, h)
 	var w := j.z * a / b; return Vector4(j.x + (j.z - w) * 0.5, j.y, w, j.w)
 
-func _poe_desenho(pagina: String, onde: Array) -> void:
-	var t: Texture2D = load("res://assets/parchment/%s.png" % pagina); var h := size.y * float(onde[2]); var w := h * t.get_width() / float(t.get_height()); _desenho.texture = t; _desenho.size = Vector2(w, h); _desenho.position = Vector2(size.x * float(onde[0]) - w / 2, size.y * float(onde[1]) - h / 2); _desenho.modulate = Color(0.75, 0.9, 1.0, 0.0); var tw := _tween(); tw.tween_interval(1.0 if not Game.auto else 0.05); tw.tween_property(_desenho, "modulate", Color(1, 1, 1, 0.94), 1.4)
+func _poe_desenho(pagina: String, onde: Array, daqui := 1.0) -> void:
+	var t: Texture2D = load("res://assets/parchment/%s.png" % pagina); var h := size.y * float(onde[2]); var w := h * t.get_width() / float(t.get_height()); _desenho.texture = t; _desenho.size = Vector2(w, h); _desenho.position = Vector2(size.x * float(onde[0]) - w / 2, size.y * float(onde[1]) - h / 2); _desenho.modulate = Color(0.75, 0.9, 1.0, 0.0); var tw := _tween(); tw.tween_interval(daqui if not Game.auto else 0.05); tw.tween_property(_desenho, "modulate", Color(1, 1, 1, 0.94), 1.4)
 
 func _diz(s: String, quem: String) -> void: _sozinha = 0.0; _escreve_fala(s, quem); await avancou
 
