@@ -30,7 +30,8 @@ func _cena(passo: Dictionary) -> void:
 	Game.dados.marcas.erase(m._chave_da_luta()); Game.combate.limpa_orbes(); m._fim_arena({"depois": ""}); Sound.musica("", 1.4); Game.congela(0.14); Sound.toca("em_cheio", 0.0, 0.7); Game.cam.treme(0.8); await espera(0.7)
 
 func _poe() -> void:
-	var x: float = p.x; e = Game.combate.cria("mestre", Vector3(x, chao(x), 0), {"arena": arena, "humor": p.humor}); e.vida_max *= float(p.get("vida", 1.0)) * maxf(1.0 - 0.13 * falhas, 0.55); e.vida = e.vida_max; hud.chefe(e, Game.dados.marcas.get(m._chave_da_luta(), 0.0))
+	var x: float = p.x;
+	tira_atores(); e = Game.combate.cria("mestre", Vector3(x, chao(x), 0), {"arena": arena, "humor": p.humor}); e.vida_max *= float(p.get("vida", 1.0)) * maxf(1.0 - 0.13 * falhas, 0.55); e.vida = e.vida_max; hud.chefe(e, Game.dados.marcas.get(m._chave_da_luta(), 0.0))
 	if p.has("almofada"): e.almofada = Vector3(p.almofada[0], chao(p.almofada[0]), p.almofada[1])
 	for k in int(p.get("duplos", 0)): var d: MaskDouble = Game.combate.cria("mestre_duplo", Vector3(x, chao(x), -0.6), {"arena": arena}); d.dono = e; e.duplos.append(d)
 	e.dica = erros > 1; e.errou.connect(_errou); e.bateu_no_choro.connect(_no_choro); e.cansou.connect(_fala.bind("cansou")); if p.humor == "choro": e.faz_ondas()
@@ -127,8 +128,11 @@ func _protege(l: Array) -> bool:
 
 # ---------------------------------------------------------------- para as cenas
 ## O Mestre que ficou em cena depois da luta. Quem começa a missão no meio ganha um igual.
+## Quem ficou em cena de uma luta para a outra: só pode haver um Mestre.
+static func atores() -> Array: return Game.combate.get_children().filter(func(q: Node) -> bool: return q is MaskMasterEnemy or q is MaskDouble)
+static func tira_atores() -> void: for q: InkEnemy in atores(): Game.combate.tira(q); q.queue_free()
 static func ator(x: float, humor_: String) -> MaskMasterEnemy:
-	for q in Game.combate.inimigos: if q is MaskMasterEnemy: return q
+	for q in atores(): if q is MaskMasterEnemy and not q.is_queued_for_deletion(): return q
 	var n: MaskMasterEnemy = Game.combate.cria("mestre", Vector3(x, Game.nivel.altura(x), 0), {"humor": humor_}); n._some = 0.0; n.corpo.call("param", &"some", 0.0); n.rendido = true; n.alvejavel = false; n.estado = "vencido"; n.tres_quartos = false; return n
 
 static var _seguro: Array = []
@@ -137,7 +141,7 @@ static var _quente := false
 static func aquece(m_: MissionManager) -> void:
 	if _quente: return
 	_quente = true
-	for f: String in ["res://data/enemies/mestre.tres", "res://data/enemies/mestre_duplo.tres", "res://assets/environments/mascaras.webp", "res://assets/environments/portas.png", "res://assets/shaders/sombra.gdshader", "res://assets/shaders/chuva_tinta.gdshader", "res://assets/creatures/raiva/poca.gdshader", "res://assets/creatures/raiva/onda.gdshader", "res://audio/musica/mestre.ogg", "res://audio/musica/amanhecer.ogg"]: if ResourceLoader.exists(f): _seguro.append(load(f))
+	for f: String in ["res://data/enemies/mestre.tres", "res://data/enemies/mestre_duplo.tres", "res://assets/environments/mascaras.webp", "res://assets/environments/portas.png", "res://assets/shaders/sombra.gdshader", "res://assets/shaders/chuva_tinta.gdshader", "res://assets/creatures/raiva/poca.gdshader", "res://assets/creatures/raiva/onda.gdshader", "res://audio/musica/mestre.ogg", "res://audio/musica/amanhecer.ogg", "res://assets/ui/retratos/pai.webp", "res://assets/ui/retratos/filha.webp", "res://assets/ui/retratos/povo.webp", "res://assets/ui/retratos/sombra.webp", "res://assets/ui/retratos/mascareiro_furia.webp", "res://assets/ui/retratos/mascareiro_choro.webp", "res://assets/characters/festa/rostos.webp", "res://assets/characters/festa/mascaras.glb"]: if ResourceLoader.exists(f): _seguro.append(load(f))
 	for n: String in ["riso", "ruge", "racha_mascara", "tampa", "mira", "vira", "pancada", "escorre", "refeito", "puxa_ar"]: if ResourceLoader.exists("res://audio/sfx/%s.ogg" % n): _seguro.append(load("res://audio/sfx/%s.ogg" % n))
 	var q := Game.cam.cam; var o := q.global_position - q.global_basis.z * 3.0 - q.global_basis.y * 0.9; var l: Array[Node3D] = []
 	for h: String in ["riso", "furia", "choro"]: var c := MaskMasterEnemy.faz_corpo(h); Game.nivel.add_child(c); c.global_position = o; c.scale = Vector3.ONE * 0.02; _seguro.append(c.get("corpo")); l.append(c)

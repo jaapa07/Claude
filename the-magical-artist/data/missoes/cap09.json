@@ -1268,8 +1268,8 @@
       {
        "que": "manta",
        "x": 69.0,
-       "z": 0.06,
-       "k": 1.05,
+       "z": -0.1,
+       "k": 1.15,
        "fala": [
         "pai",
         "Isso é uma manta. Eu lembro de manta."
@@ -2839,13 +2839,13 @@
      "papiro": [
       [
        "heroi",
-       "Um papiro fechado. Do tamanho de uma porta."
+       "Um papiro em branco. Do tamanho de uma porta."
       ]
      ],
      "nega": [
       [
        "tinta",
-       "Não adianta. Alguém fechou por dentro."
+       "Ele não aceita azul. Alguém fechou por dentro."
       ]
      ],
      "fim": [

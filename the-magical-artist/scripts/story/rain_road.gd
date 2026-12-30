@@ -60,7 +60,7 @@ func _senta(p: Dictionary) -> void:
 
 ## A luta do telhado deixou o Mestre, a chuva e o guarda-chuva: a cena seguinte os troca por gente.
 func _tira_mestre(_p: Dictionary) -> void:
-	for e: InkEnemy in Game.combate.inimigos.duplicate(): if e is MaskMasterEnemy or e is MaskDouble: Game.combate.tira(e); e.queue_free()
+	(load("res://scripts/story/mask_fight.gd") as GDScript).call("tira_atores")
 	if is_instance_valid(m.guarda_chuva): m.guarda_chuva.queue_free()
 	if is_instance_valid(m.chuva): m.chuva.queue_free()
 	m.chuva = null; m.guarda_chuva = null

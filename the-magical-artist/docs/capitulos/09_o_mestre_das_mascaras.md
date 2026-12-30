@@ -13,7 +13,7 @@
 5. **A mascarazinha.** Sakray devolve a máscara pequena, e a lembrança volta **jogada**: a estrada, a menina pintada, as poças, três portas que não abrem, o banquinho, a manta. Os nomes voltam: {pai} e {filha}. Depois as mil máscaras saem voando, e Sakray pinta o vento que as leva para casa.
 6. **Rosto por rosto.** A praça de manhã. Uma por uma, as máscaras saem; um traço grande solta a praça inteira, e as sombras quebradas viram gente. {pai} parte para bater de novo nas portas da estrada, com o retrato da filha feito a giz.
 
-O gancho: areia dourada escorre do meio do livro e desenha um papiro fechado. Alguém o fechou por dentro. O mundo 2 não começa.
+O gancho: areia dourada escorre do meio do livro e desenha um papiro em branco do tamanho de uma porta. Ele não aceita azul: alguém o fechou por dentro. O mundo 2 não começa.
 
 **Tom.** O que houve com {filha} nunca é dito com essa palavra: ela tem febre, as portas não abrem, ela dorme na primeira fila. Quem jogar entende. **A Sombra** continua sem rosto e sem nome: só fala, e o que ela diz não é mentira.
 
