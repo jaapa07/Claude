@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, cull_back;
-// Tinta da raiva: crosta quase preta, veios e beirada de vermelhão. O tom (vermelhão ou brasa) vem dos parâmetros.
+// Tinta da raiva: crosta quase preta, veios e beirada de vermelhão.
 #include "res://assets/creatures/raiva/raiva.gdshaderinc"
 uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic, hint_default_black;      // rgb = cor pintada, a = brilho
 uniform vec4 plano : source_color = vec4(0.30, 0.03, 0.05, 1.0);

@@ -89,11 +89,13 @@ func _prepara(capitulo: int) -> void:
 	var v := SubViewport.new(); v.size = Vector2i(128, 128); v.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(v)      # uma telinha que ninguém vê, no mesmo mundo e sob o mesmo sol
 	var cam := Camera3D.new(); cam.cull_mask = CAMADA; v.add_child(cam); cam.global_position = position + Vector3(0, 0, 2.4)
 	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "escudo2", "defensor", "respingo", "ladrao", "coracao", "gota", "pena"]: usa[p] = true
+	var rubro := capitulo >= 7 and ResourceLoader.exists("res://assets/creatures/caligrafo.glb"); if rubro: usa["caligrafo"] = true      # Skarde e a tinta vermelha
 	var l := {}; var cl := CanvasLayer.new(); v.add_child(cl)                     # chave -> o que fazer
 	for a: String in _nomes(SOMBREADORES, ".gdshader"):
 		var n := a.get_file().get_basename()
 		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"]: continue
 		l[a] = _efeito.bind(cl, a)
+	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
 	var i := 0; _dos_arquivos()
 	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
 	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)

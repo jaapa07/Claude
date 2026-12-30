@@ -8,7 +8,7 @@ uniform float forca : hint_range(0.0, 1.0) = 1.0;
 uniform float cresce : hint_range(0.0, 1.0) = 1.0;            // quanto a pincelada já se espalhou
 uniform float larga = 1.0;                                    // comprimento / largura, para a mancha não esticar
 uniform vec4 morna : source_color = vec4(0.88, 0.10, 0.055, 1.0);     // as línguas e as rachaduras
-uniform vec4 quente : source_color = vec4(1.0, 0.36, 0.24, 1.0);      // a beirada: coral no vermelhão, laranja na brasa
+uniform vec4 quente : source_color = vec4(1.0, 0.36, 0.24, 1.0);      // a beirada
 
 void fragment() {
 	vec2 uv = vec2(UV.x * larga, UV.y), p = UV * 2.0 - 1.0, s = vec2(semente * 0.37, semente * 0.61); float r = length(p), n = texture(ink_tex, uv * 0.55 + s).r, n2 = texture(ink_tex, uv * 1.7 + s.yx).r;
