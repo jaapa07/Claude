@@ -50,6 +50,7 @@ try:
 except Exception: fonte = None
 
 ordem = ['data/missoes/mundo1.json'] + sorted(p for p in missoes if '/cap' in p); de_antes = set(); usados = {}
+FORMAS = set(re.findall(r'^\t\t\t"(\w+)": ', scripts['scripts/story/dark_room.gd'], re.M)); no_escuro = False; meio = 0
 LAMPADAS = {'apagada', 'acesa', 'quebrada', 'azul'}
 for p in ordem:
     s = missoes[p]; r = json.loads(s); livres = set(de_antes); vistos = set(de_antes)      # quem ganhou o rosto num capítulo continua com ele nos outros
@@ -88,6 +89,14 @@ for p in ordem:
             if q['tipo'] == 'lampada':
                 for k in q.get('ids', [q.get('id')]):
                     if k not in lamps: ruins.append('%s: lanterna "%s" não existe' % (onde, k))
+            if q['tipo'] == 'interior': no_escuro = bool(q.get('escura')); meio = q.get('meio', 0)
+            if q['tipo'] in ('achado', 'velas', 'breu_preso') and not no_escuro: ruins.append('%s: só existe numa sala às escuras' % onde)
+            if q['tipo'] == 'achado':
+                if abs(q['x']) > meio - .8: ruins.append('%s: fora da sala' % onde)
+                if set(q['tracos']) - FORMAS: ruins.append('%s: não sei desenhar %s' % (onde, set(q['tracos']) - FORMAS))
+            if q['tipo'] == 'apanha':
+                gr = {g['id']: g['n'] for g in json.load(open(p.replace('missoes', 'brindes')))['gotas']}
+                if gr.get(q['grupo'], 0) < q['n']: ruins.append('%s: o grupo %s não tem %d' % (onde, q['grupo'], q['n']))
             if q['tipo'] == 'lacuna' and q['id'] not in vaos_: ruins.append('%s: lacuna "%s" não existe' % (onde, q['id']))
             if q['tipo'] == 'defesa':
                 em = [o['em'] for o in q['ondas']]
@@ -185,6 +194,10 @@ for p in glob.glob('data/brindes/*.json'):
         if not 1 <= g['n'] < 100: ruins.append('%s: grupo %d com %d gotas' % (p, g['id'], g['n']))
         for q in (g['de'], g['ate']):
             if not (x0 < q[0] < x1 and 0.3 <= q[1] <= 4.5 and -2.7 <= q[2] <= 2.5): ruins.append('%s: gotas %d fora do alcance em %s' % (p, g['id'], q))
+    for q in b.get('segredos', []):
+        if not (x0 < q['x'] < x1 and -2.0 <= q['z'] <= 1.6 and 0 <= q['fig'] < 5): ruins.append('%s: segredo %s fora do alcance' % (p, q['id']))
+        if len(q.get('fala', ['', ''])[1]) > 90: ruins.append('%s: voz comprida em %s' % (p, q['id']))
+    if len({q['id'] for q in b.get('segredos', [])}) != len(b.get('segredos', [])): ruins.append('%s: segredo repetido' % p)
     lugares = set()
     for i, c in enumerate(b['coisas']):
         if c[0] not in pecas: ruins.append('%s: não sei quebrar "%s"' % (p, c[0]))

@@ -5,6 +5,7 @@ extends MultiMeshInstance3D
 
 signal pegou(seguidas: int, dourada: bool)
 const CORES := [Color("ff4f93"), Color("ffc21a"), Color("17c3b2"), Color("ff7a1f"), Color("86d61f"), Color("a05cff")]
+const LUME := Color("d8ff5a")                   # vaga-lume
 const OURO := Color("ffd45e")
 const SOLTAS := 40                              # quantas podem estar pelo ar ao mesmo tempo
 const TAM := 0.36
@@ -22,6 +23,7 @@ var _cor := PackedColorArray()
 var _chave := PackedInt32Array()                # grupo * 100 + lugar; -1 nas soltas
 var _ouro := PackedByteArray()
 var _raras := {}                                # lugar das douradas que ficam no caminho
+var _vaga := {}                                # lugar -> a missão em que ele aparece ("" = todas as noites): os vaga-lumes
 var _faltam := {}                               # grupo -> quantas ainda estão lá
 var _vizinhas := PackedInt32Array()
 var _ronda := 0.0
@@ -37,6 +39,7 @@ func poe(grupos: Array) -> void:
 		for k in int(g.n):
 			var u := float(k) / maxf(float(g.n) - 1.0, 1.0); var x := lerpf(g.de[0], g.ate[0], u); var y := lerpf(g.de[1], g.ate[1], u) + float(g.get("arco", 0.0)) * 4.0 * u * (1.0 - u); var z := lerpf(g.de[2], g.ate[2], u) + float(g.get("onda", 0.0)) * sin(u * TAU)
 			_casa.append(Vector3(x, Game.nivel.altura(x) + y, z)); _chave.append(int(g.id) * 100 + k); _cor.append(OURO if g.get("ouro", false) else CORES[(int(g.id) + k) % CORES.size()]); if g.get("ouro", false): _raras[_casa.size() - 1] = true
+			if g.get("vaga", false): _vaga[_casa.size() - 1] = String(g.get("so", "")); _cor[-1] = LUME
 	fixas = _casa.size()
 	for i in SOLTAS: _casa.append(Vector3.ZERO); _chave.append(-1); _cor.append(CORES[0])
 	var n := _casa.size(); _p = _casa.duplicate(); _v.resize(n); _est.resize(n); _t.resize(n); _ouro.resize(n); multimesh.instance_count = n; refaz()
@@ -48,10 +51,10 @@ func refaz() -> void:
 	for i in _est.size():
 		var tem := i < fixas and not ja.has(_chave[i]); _est[i] = PARADA if tem else FORA; _p[i] = _casa[i]; _ouro[i] = int(_raras.has(i))
 		if tem: _faltam[_chave[i] / 100] = int(_faltam.get(_chave[i] / 100, 0)) + 1
-		multimesh.set_instance_color(i, _cor[i]); multimesh.set_instance_custom_data(i, Color(randf(), 1.0 if tem else 0.0, float(_ouro[i]), 0.0)); _move(i)
+		multimesh.set_instance_color(i, _cor[i]); multimesh.set_instance_custom_data(i, Color(randf(), 1.0 if tem else 0.0, float(_ouro[i]), float(_vaga.has(i)))); _move(i)
 	_ronda = 0.0
 
-func _move(i: int, tam := 1.0) -> void: multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * (TAM * tam * (1.5 if _ouro[i] else 1.0) if _est[i] != FORA else 0.0)), _p[i]))
+func _move(i: int, tam := 1.0) -> void: multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * (TAM * tam * (1.5 if _ouro[i] else 1.0) if _est[i] != FORA and na_hora(i) else 0.0)), _p[i]))
 
 ## Gotas que saltam de algum lugar. Se já houver gente demais no ar, a tinta vai direto para ele.
 func solta(p: Vector3, n := 2, dourada := false, dir := Vector3.ZERO, cores: Array = CORES) -> void:
@@ -62,11 +65,25 @@ func solta(p: Vector3, n := 2, dourada := false, dir := Vector3.ZERO, cores: Arr
 		multimesh.set_instance_color(i, _cor[i]); multimesh.set_instance_custom_data(i, Color(randf(), 0.0, 1.0 if dourada else 0.0, 0.0)); _move(i)
 	if n > 0: Game.jogador.tinta.soma(float(v.tinta_solta) * n)
 
+## Vaga-lume só existe de noite, e os que a história guarda só na missão deles.
+func na_hora(i: int) -> bool:
+	if not _vaga.has(i): return true
+	var m := Game.missoes; return m != null and m.noite.ativa and (_vaga[i] == "" or m.atual >= 0 and _vaga[i] == m.lista()[mini(m.atual, m.lista().size() - 1)].id)
+
+## Quantas de um grupo ele já apanhou, e onde está a mais perto que falta.
+func apanhadas(grupo: int) -> int: return (Game.dados.gotas as Array).filter(func(q: Variant) -> bool: return int(q) / 100 == grupo).size()
+func proxima(grupo: int, x: float) -> float:
+	var r := INF
+	for i in fixas: if _chave[i] / 100 == grupo and _est[i] == PARADA and (r == INF or absf(_casa[i].x - x) < absf(r - x)): r = _casa[i].x
+	return r
+
 func tem_ouro() -> bool:
 	for i in range(fixas, _est.size()): if _ouro[i] and _est[i] != FORA: return true
 	return false
 
+var _qual := -9
 func _process(dt: float) -> void:
+	if not _vaga.is_empty() and Game.missoes: var q: int = Game.missoes.atual if Game.missoes.noite.ativa else -1; if q != _qual: _qual = q; for i: int in _vaga: _move(i)
 	_agora += dt; var j := Game.jogador; if j == null or dt <= 0.0: return
 	var c := j.centro(); var pode := j.estado != PlayerController.VENCIDO; _ronda -= dt
 	if _ronda <= 0.0:                          # só confere de perto as que estão por perto
@@ -89,7 +106,9 @@ func _anda(i: int, dt: float, c: Vector3, pode: bool) -> void:
 			if d.length() < 0.45 or _t[i] > 1.1: _pega(i)
 
 ## Sai do lugar dela com um pulinho para trás e corre até ele.
-func _chama(i: int, c: Vector3) -> void: _est[i] = VEM; _t[i] = 0.0; _v[i] = (_p[i] - c).normalized() * 2.4 + Vector3(0, 2.0, 0); multimesh.set_instance_custom_data(i, Color(randf(), 0.0, float(_ouro[i]), 0.0))
+func _chama(i: int, c: Vector3) -> void:
+	if not na_hora(i): return
+	_est[i] = VEM; _t[i] = 0.0; _v[i] = (_p[i] - c).normalized() * 2.4 + Vector3(0, 2.0, 0); multimesh.set_instance_custom_data(i, Color(randf(), 0.0, float(_ouro[i]), float(_vaga.has(i))))
 
 func _pega(i: int) -> void:
 	var j := Game.jogador; var cor := _cor[i]; var p := _p[i]; _est[i] = FORA; _move(i); seguidas = seguidas + 1 if _agora - _ultima < float(v.seguida) else 0; _ultima = _agora

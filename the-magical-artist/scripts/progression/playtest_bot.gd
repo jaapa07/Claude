@@ -330,7 +330,7 @@ func _furou(_e: InkEnemy) -> void: _no_vazio += 1
 var _lampada_t := 0.0
 var _quer_l: Node3D
 func _de_noite(p: Vector3, luta: bool) -> bool:
-	var n := Game.missoes.noite; if not n.ativa or Game.missoes.sala: return false
+	var n := Game.missoes.noite; if not n.ativa or not Game.missoes.no_escuro(): return false
 	var l := n.ao_alcance(p); if l and l.estado == "quebrada" and Game.molhado <= 0.0 and "azul" not in Game.dados.tinteiros: l = null
 	_lampada_t -= get_physics_process_delta_time()
 	if l and (luta or absf(Game.missoes.alvo_x - l.global_position.x) < 0.1) and (l.estado != "acesa" or l.carga < 0.35):

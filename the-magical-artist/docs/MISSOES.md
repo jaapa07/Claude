@@ -61,7 +61,7 @@ Na Parte 1 a Onça guarda a `menina` e o `mapeiro`; o Golem guarda o `guardiao` 
 | `dica` | `acao`, `texto`: ensina um comando e some quando o jogador faz; `toque` (texto no celular), `pagina` (com `acao: "pagina"`) |
 | `lampada` | `que`: `acende` ou `refaz` (o jogador pinta; `id`, ou `ids` para mais de uma), `apaga` ou `quebra` (acontece sozinho) |
 | `defesa` | `arena`, `postes` (lanternas a manter), `seg` até acabar, `dura` (segundos de cada chama), `ondas: [{em, quem, voz, sobra}]`, `ajudas: [{quem, que}]` (`segura`, `gotas`, `estrela`), `avisos: [{apagada, seg, quem, texto}]`, `amanhece: true` |
-| `rastro` | `pontos: [[x, z], ...]`, `falas: {"2": [quem, texto]}`: marcas que só aparecem dentro da luz |
+| `rastro` | `pontos: [[x, z], ...]`, `falas: {"2": [quem, texto]}`: marcas que só aparecem dentro da luz; `calma` é o tempo mínimo entre uma e outra, `cor` a cor delas. Dentro de uma sala o x é o da sala |
 
 Quem cai em luta volta com a vida cheia e repete a mesma luta.
 
@@ -101,7 +101,11 @@ As lacunas da fase que não aparecem em nenhum passo são opcionais: perto de um
 | `objetivo` | `texto` (vazio apaga) |
 | `lugar` | `nome`, `linha`: nome do lugar pintado na tela |
 | `musica` | `nome` (`exploracao`, `combate`, `chefe`, `triste` ou vazio), `seg` |
-| `interior` | `peca`, `meio`, `x`, `z`, `z0`, `z1`, `dist`, `cam`; `sai: true` volta para fora |
+| `interior` | `peca`, `meio`, `x`, `z`, `z0`, `z1`, `dist`, `cam`; `escura: true` deixa a sala só com a luz da Lanterna (que ali não gasta); `sai: true` volta para fora |
+| `achado` | só na sala às escuras: `id`, `x`, `z`, `alto`, `tracos` (formas de `scripts/story/dark_room.gd`), `vela: [x, y, z]`, `luz`, `chama`, `antes`, `falas`, `breu: [x, z]` (para onde ele foge), `fixa` (luz de lua, o breu não apaga), `cam`, `fov`, `pe`, `ao_lado`, `luz_x`. O `id` `teto` acende a sala inteira |
+| `velas` | só na sala às escuras: o breu apaga tudo e o passo acaba com todas acesas; `sopros`, `antes` |
+| `breu_preso` | tira o breu que foge; o de verdade vem no passo `luta` seguinte |
+| `apanha` | `grupo` (de `data/brindes`), `n`, `falas: {"3": [quem, texto]}`: apanhar gotas ou vaga-lumes |
 | `pagina` | `nome`; `mostra: false` ganha sem o cartão |
 | `ganha` | `que` (`tinta`, `vida`, `especial`, `cura`), `quanto`; ou `que: "tinteiro"`, `cor` |
 | `noite` | `k` (0 a 1), `seg`, `espera` |

@@ -51,7 +51,7 @@ func cores(c: Dictionary) -> void:
 func param(nome: StringName, v: Variant) -> void:
 	for m in mats: InkMaterials.ajusta(m, nome, v)
 
-func _de_noite() -> bool: return hostil and Game.missoes != null and Game.missoes.noite.ativa and Game.missoes.sala == null
+func _de_noite() -> bool: return hostil and Game.missoes != null and Game.missoes.noite.ativa and Game.missoes.no_escuro()
 
 func vivo() -> bool: return not _morto and not rendido and is_inside_tree()
 func ocupa() -> bool: return firme == 0.0      # corpo grande: o Sakray não fica parado dentro dele

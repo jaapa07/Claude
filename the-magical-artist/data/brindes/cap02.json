@@ -1,0 +1,38 @@
+{
+	"nota": "O que dá para apanhar, quebrar e achar no capítulo 2. `vaga` faz do grupo vaga-lumes: só aparecem de noite. Segredos: desenhos de giz que só a luz mostra. O significado está em docs/DIVERSAO.md.",
+	"gotas": [
+		{"id": 1, "n": 6, "de": [28.6, 0.9, 0.2], "ate": [25.0, 0.9, 0.2], "arco": 0.8},
+		{"id": 2, "n": 7, "de": [30.0, 1.1, 0.4], "ate": [33.2, 1.5, -0.3], "onda": 0.5, "vaga": true},
+		{"id": 3, "n": 6, "de": [37.0, 1.2, 0.3], "ate": [40.0, 1.4, -0.2], "onda": 0.5, "vaga": true},
+		{"id": 4, "n": 6, "de": [-1.6, 1.2, 0.3], "ate": [1.0, 1.5, 0.0], "onda": 0.5, "vaga": true},
+		{"id": 5, "n": 6, "de": [-6.4, 1.3, 0.2], "ate": [-4.0, 1.1, 0.2], "onda": 0.4, "vaga": true},
+		{"id": 6, "n": 5, "de": [24.0, 1.3, 0.3], "ate": [26.4, 1.5, 0.0], "onda": 0.5, "vaga": true},
+		{"id": 7, "n": 5, "de": [30.2, 2.1, -1.9], "ate": [33.6, 3.7, -1.9], "arco": 0.3},
+		{"id": 8, "n": 1, "de": [37.0, 3.9, -1.9], "ate": [37.0, 3.9, -1.9], "ouro": true},
+		{"id": 9, "n": 14, "de": [22.6, 1.3, 0.3], "ate": [42.6, 1.5, 0.2], "onda": 0.6, "vaga": true, "so": "casa"}
+	],
+	"coisas": [
+		["vaso", -5.7, -1.5, 0, 1.1],
+		["caixote", -1.0, -1.7, 8, 1.0],
+		["vaso", -0.2, -1.55, 40, 1.0],
+		["barril", 1.6, -1.9, 0, 0.95],
+		["caixote", 9.6, -2.0, 15, 0.95],
+		["vaso", 10.5, -1.75, 0, 1.1],
+		["vaso", 18.9, -2.05, 0, 1.1],
+		["barril", 24.9, 1.15, 0, 0.9],
+		["vaso", 25.7, -1.75, 20, 1.1],
+		["caixote", 26.6, -2.0, -8, 0.95],
+		["vaso", 31.6, 1.05, 0, 1.1],
+		["barril", 37.9, -1.7, 30, 0.95],
+		["vaso", 38.7, -1.95, 0, 1.0],
+		["vaso", 42.6, 1.1, 0, 1.1]
+	],
+	"segredos": [
+		{"id": "giz_1", "x": 25.2, "z": 0.6, "fig": 0, "fala": ["heroi", "Um gato de giz. Só aparece na luz."]},
+		{"id": "giz_2", "x": 37.6, "z": 0.8, "fig": 1, "fala": ["tinta", "Um peixe. Longe do rio, coitado."]},
+		{"id": "giz_3", "x": 1.4, "z": 0.7, "fig": 2, "fala": ["heroi", "Um barco. O {menino} desenhou a vila toda."]},
+		{"id": "giz_4", "x": -4.8, "z": 0.6, "fig": 3, "fala": ["heroi", "Uma casa com fumaça. Alguém cozinhando."]},
+		{"id": "giz_5", "x": 32.4, "z": 0.8, "fig": 4, "fala": ["heroi", "Dois de mãos dadas. Um é bem maior."]}
+	],
+	"lacunas": {}
+}

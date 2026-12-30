@@ -42,7 +42,7 @@ func _process(dt: float) -> void:
 	_grilo -= dt; if _grilo <= 0.0: _grilo = randf_range(2.5, 6.5); if not m.em_luta and m.sala == null: Sound.toca("grilo", randf_range(-12.0, -4.0), randf_range(0.92, 1.08))
 
 # ---------------------------------------------------------------- a regra da luz na luta
-func na_luz(p: Vector3) -> bool: return not ativa or m.sala != null or m.mundo.luz_em(p) > 0.5
+func na_luz(p: Vector3) -> bool: return not ativa or not m.no_escuro() or m.mundo.luz_em(p) > 0.5
 
 ## O golpe atravessa? Orbe devolvido e Portal das Luzes acertam em qualquer lugar: eles são luz.
 func atravessa(e: InkEnemy, golpe: String) -> bool: return ativa and e.hostil and golpe not in ["devolvido", "especial", "lanterna"] and not na_luz(e.centro())
@@ -166,16 +166,16 @@ func _ajuda(dt: float) -> void:
 # ---------------------------------------------------------------- rastro que só aparece na luz
 ## {pontos: [[x, z]], falas: {"2": [quem, texto]}, raio}. Cada marca acende quando a luz dele chega nela; a última termina o passo.
 func rastro(p: Dictionary) -> void:
-	var j := Game.jogador; var marcas: Array = []; var n := 0; var sem := 0.0; var pts: Array = p.pontos
+	var j := Game.jogador; var marcas: Array = []; var n := 0; var sem := 0.0; var calma := 0.0; var n0 := Game.nivel; var ox := m.sala.origem.x if m.sala else 0.0; var pts: Array = (p.pontos as Array).map(func(q: Array) -> Array: return [float(q[0]) + ox, q[1]])
 	for i in pts.size():
-		var x: float = pts[i][0]; var ant: Array = pts[maxi(i - 1, 0)]; var q := StoryScene.quadro(UiKit.painel(p.get("pintura", "pegada")), Vector2(0.62, 0.62), 1.0); m.mundo.add_child(q); q.position = Vector3(x, m.mundo.altura(x) + 0.04, pts[i][1]); q.rotation = Vector3(-PI / 2, 0.0, (-PI / 2 if x >= float(ant[0]) and i > 0 or i == 0 and float(pts[1][0]) > x else PI / 2)); (q.material_override as StandardMaterial3D).albedo_color.a = 0.0; marcas.append({"no": q, "a": 0.0})
+		var x: float = pts[i][0]; var ant: Array = pts[maxi(i - 1, 0)]; var q := StoryScene.quadro(UiKit.painel(p.get("pintura", "pegada")), Vector2(0.62, 0.62), 1.0); n0.add_child(q); q.position = Vector3(x, n0.altura(x) + 0.04, pts[i][1]); q.rotation = Vector3(-PI / 2, 0.0, (-PI / 2 if x >= float(ant[0]) and i > 0 or i == 0 and float(pts[1][0]) > x else PI / 2)); (q.material_override as StandardMaterial3D).albedo_color = Color(p.get("cor", "ffffff"), 0.0); marcas.append({"no": q, "a": 0.0})
 	procurando = true
 	while is_inside_tree() and n < pts.size():
 		m.alvo_x = pts[n][0]; var dt := get_physics_process_delta_time(); await get_tree().physics_frame
 		for k: Dictionary in marcas: var acha: float = 1.0 if marcas.find(k) < n else 0.75 * m.mundo.luz_em(k.no.global_position + Vector3(0, 0.3, 0)); k.a = move_toward(k.a, acha, dt * 2.6); (k.no.material_override as StandardMaterial3D).albedo_color.a = k.a
-		var o: Vector3 = marcas[n].no.global_position; var clara: bool = m.mundo.luz_em(o + Vector3(0, 0.3, 0)) > 0.4; sem = 0.0 if clara else sem + dt
+		var o: Vector3 = marcas[n].no.global_position; var clara: bool = m.mundo.luz_em(o + Vector3(0, 0.3, 0)) > 0.4; sem = 0.0 if clara else sem + dt; calma -= dt
 		if sem > 5.0 and Game.tem("lanterna") and Game.invocacoes.ativa("lanterna") == null: sem = -14.0; Game.hud.dica("pagina", v.chame, "lanterna")
-		if not clara or absf(o.x - j.global_position.x) > float(p.get("raio", 1.6)): continue
-		n += 1; Sound.toca("nota", -4.0, PaintGap.ESCALA[n % 7]); Game.combate.fx.clarao(o + Vector3(0, 0.2, 0.2), 1.2, 0.3, 0.9, 1.1); Game.combate.fx.respingo(o, Vector3.UP, 2.2, 8, InkFx.BRANCO, 0.05, 0.7)
+		if calma > 0.0 or not clara or absf(o.x - j.global_position.x) > float(p.get("raio", 1.6)): continue
+		n += 1; calma = p.get("calma", 0.0); Sound.toca("nota", -4.0, PaintGap.ESCALA[n % 7]); Game.combate.fx.clarao(o + Vector3(0, 0.2, 0.2), 1.2, 0.3, 0.9, 1.1); Game.combate.fx.respingo(o, Vector3.UP, 2.2, 8, InkFx.BRANCO, 0.05, 0.7)
 		var f: Array = p.get("falas", {}).get(str(n), []); if not f.is_empty(): Game.hud.voz.fala(f[0], f[1])
 	procurando = false; m.alvo_x = INF; get_tree().create_timer(6.0, false).timeout.connect(func() -> void: for k: Dictionary in marcas: if is_instance_valid(k.no): k.no.queue_free())

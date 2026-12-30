@@ -208,6 +208,9 @@ De noite, um monstro fora da luz é um vulto: o golpe passa por ele e o dele ace
 - **Defesa:** se todas as lanternas ficam apagadas por `folga` segundos, a onda recomeça como estava, com a vida cheia. Onda vencida cedo adianta o relógio (`dispara` vezes mais depressa).
 - **Quem ajuda:** o `guardiao` segura um monstro, a `menina` joga gotas de tinta, o `menino` conta uma estrela e ela cai iluminando o chão por 5 segundos.
 - **Página Lanterna:** uma luz que anda com o Sakray e vai na frente quando ele guia a arma.
+- **Casa às escuras:** só a Lanterna mostra o que há nela. Cada achado pede um traço diferente e deixa uma luzinha; o breu foge de canto em canto, apaga tudo no fim e a Lanterna o espanta.
+- **Vaga-lumes:** `vaga: true` num grupo de gotas. Só existem de noite; `so` prende o grupo a uma missão.
+- **Desenhos de giz** (`segredos` em `data/brindes`): só a luz mostra. Achar todos solta uma gota dourada.
 - **Tinteiro Azul:** perto de algo quebrado, segurar o livro (ou tocar no tinteiro, ou F) molha o pincel por `molhado` segundos.
 
 | valor | o que faz |

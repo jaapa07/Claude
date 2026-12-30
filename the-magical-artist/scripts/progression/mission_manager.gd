@@ -10,7 +10,7 @@ signal abriu(id: String, premio: String)       # uma fechadura de tinta (premio 
 signal explorou                                # depois do fim: ele quis encerrar a Parte 1
 
 const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena"]
-const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro"]
+const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha"]
 const ARENA_FOLGA := 0.6
 var roteiro := {}
 var capitulo := 1
@@ -18,6 +18,7 @@ var noite := NightWatch.new()                  # a luz segura: lanternas, defesa
 var atual := -1
 var mundo: WorldLevel
 var sala: RoomLevel
+var casa_escura: DarkRoom                      # a sala em que se está, quando só a luz dele mostra o que há nela
 var gente := {}                                # papel -> Villager
 var portoes := {}                              # marco -> {papiro, corpo}
 var chefe_e: InkEnemy                          # o último chefe vencido, à espera da captura
@@ -38,6 +39,7 @@ var sobe := 0.0                                 # o passo "ir" pede esta altura 
 var _acesas: Array[String] = []                 # lacunas pintadas no meio desta luta
 var _pintando := false                          # uma lacuna está sendo pintada: a história espera
 var brindes := {}                              # gotas, vasos e caixotes do caminho (data/brindes)
+var segredos: NightSigns                       # desenhos que só a luz mostra
 var _lembrete := ""                            # a página nova abre algo que ficou para trás: a Tinta conta quando ele puder andar
 var explorando := false
 
@@ -51,6 +53,7 @@ func carrega(n: int) -> void:
 
 func lista() -> Array: return roteiro.missoes
 func em_cena() -> bool: return _em_cena
+func no_escuro() -> bool: return sala == null or sala.escuridao > 0.5                 # vale a regra da luz? Um cômodo com a luz acesa é seguro.
 func espera(seg: float) -> void: await get_tree().create_timer(seg * (0.25 if Game.auto else 1.0), false).timeout
 
 # ---------------------------------------------------------------- começo e continuação
@@ -104,7 +107,7 @@ func prepara(n: int) -> void:
 		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
 		_poe_brindes()
-	Game.combate.coisas.refaz(); Game.combate.gotas.refaz()
+	Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
 	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja(); _lacunas()[k].visible = true
 	for k: String in Game.dados.fechaduras: if fechaduras().has(k): fechaduras()[k].ja()
 	for k: String in gente: (gente[k] as Villager).poe_estado(Game.rosto(k))
@@ -175,6 +178,10 @@ func _passo(p: Dictionary) -> void:
 		"lampada": await noite.lampada(p)
 		"noite": noite.anoitece(p.k, p.get("seg", 0.0)); if p.get("espera", false): await espera(p.seg)
 		"rastro": await noite.rastro(p)
+		"achado": await casa_escura.achado(p)
+		"velas": await casa_escura.velas(p)
+		"apanha": await _apanha(p)
+		"breu_preso": casa_escura.tira_breu()
 		"muda": await _muda(p)
 		"uivo": Sound.toca("uivo", -3.0)
 		"chefe": await _chefe(p)
@@ -207,7 +214,7 @@ func _muda(p: Dictionary) -> void:
 func entra_cena() -> void:
 	if _em_cena: return
 	_em_cena = true; Game.jogador.recolhe_especial(); Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.encurta()
-	if Game.combate.vivos() == 0: Game.invocacoes.limpa()                                  # sem luta, os desenhos voltam para o livro
+	if Game.combate.vivos() == 0: for s: SummonAI in Game.invocacoes.ativos.duplicate(): if casa_escura == null or s.pagina != "lanterna": s.some()                                  # sem luta, os desenhos voltam para o livro
 
 func sai_cena(seg := 1.0) -> void:
 	if not _em_cena: return
@@ -253,6 +260,14 @@ func _ir(p: Dictionary) -> void:
 		await get_tree().physics_frame
 	alvo_x = INF; sobe = 0.0
 
+## Apanhar `n` gotas (ou vaga-lumes) de um grupo de data/brindes.
+func _apanha(p: Dictionary) -> void:
+	var g := Game.combate.gotas; var disse := {}
+	while is_inside_tree() and g.apanhadas(int(p.grupo)) < int(p.n):
+		await get_tree().physics_frame; alvo_x = g.proxima(int(p.grupo), Game.jogador.global_position.x); var n := str(g.apanhadas(int(p.grupo))); if alvo_x == INF: break
+		if p.get("falas", {}).has(n) and not disse.has(n): disse[n] = true; Game.hud.voz.fala(p.falas[n][0], p.falas[n][1])
+	alvo_x = INF
+
 func pinta_mundo(ate: float, seg := 3.0, aura := 0.0) -> void:
 	if _tw_cor: _tw_cor.kill()
 	var de := frente if frente > -50.0 else Game.jogador.global_position.x - 8.0; if ate < de: de = frente
@@ -281,7 +296,7 @@ func _poe_gente(p: Dictionary) -> Villager:
 
 ## O que dá para apanhar, quebrar e cortar pelo caminho.
 func _poe_brindes() -> void:
-	var c := Game.combate; c.gotas = ColorDrops.new(); mundo.add_child(c.gotas); c.gotas.poe(brindes.get("gotas", [])); c.coisas = Breakables.new(); mundo.add_child(c.coisas); c.coisas.poe(brindes.get("coisas", []), mundo); c.capim = GrassCutter.new(); mundo.add_child(c.capim); c.capim.liga(mundo)
+	var c := Game.combate; c.gotas = ColorDrops.new(); mundo.add_child(c.gotas); c.gotas.poe(brindes.get("gotas", [])); c.coisas = Breakables.new(); mundo.add_child(c.coisas); c.coisas.poe(brindes.get("coisas", []), mundo); c.capim = GrassCutter.new(); mundo.add_child(c.capim); c.capim.liga(mundo); segredos = NightSigns.new(); mundo.add_child(segredos); segredos.poe(brindes.get("segredos", []), mundo)
 	for t: String in Breakables.TIPOS: Breakables.molde(t)                                  # corta os moldes agora, para o primeiro vaso não engasgar
 
 func _poe_folha(f: Dictionary) -> void:
@@ -535,10 +550,11 @@ func _interior(p: Dictionary) -> void:
 	var j := Game.jogador; Game.hud.cala(); if not _em_cena: entra_cena()
 	Sound.toca("porta"); await Game.hud.pincel.cobre(0.7)
 	if p.get("sai", false):
-		sala.get_parent().remove_child(sala); sala.queue_free(); sala = null; mundo.noite(mundo.hora); mundo.visible = true; mundo.process_mode = Node.PROCESS_MODE_INHERIT; Game.nivel = mundo; j.faixa = PlayerController.FAIXA; var v := _volta_da_sala; Game.cam.dist = v.dist; Game.cam.altura = v.altura; Game.cam.incl = v.incl; _poe_cor(frente); RenderingServer.set_default_clear_color(v.fundo); j.aparece(v.onde, -1.0 if p.get("vira", false) else 1.0)
+		sala.get_parent().remove_child(sala); sala.queue_free(); sala = null; casa_escura = null; Game.invocacoes.limpa(); mundo.noite(mundo.hora); mundo.visible = true; mundo.process_mode = Node.PROCESS_MODE_INHERIT; Game.nivel = mundo; j.faixa = PlayerController.FAIXA; var v := _volta_da_sala; Game.cam.dist = v.dist; Game.cam.altura = v.altura; Game.cam.incl = v.incl; _poe_cor(frente); RenderingServer.set_default_clear_color(v.fundo); j.aparece(v.onde, -1.0 if p.get("vira", false) else 1.0)
 		for g: Villager in gente.values(): g.visible = true
 	else:
 		_volta_da_sala = {"onde": Vector3(j.global_position.x, mundo.altura(j.global_position.x) + 0.05, 0.4), "dist": Game.cam.dist, "altura": Game.cam.altura, "incl": Game.cam.incl, "fundo": RenderingServer.get_default_clear_color()}; sala = RoomLevel.new(); Game.combate.get_parent().add_child(sala); sala.sala(p.peca, Vector3(p.get("longe", 600.0), 0, 0), p.meio); mundo.visible = false; mundo.process_mode = Node.PROCESS_MODE_DISABLED; Game.nivel = sala; RenderingServer.set_default_clear_color(Color("0b0a16")); j.faixa = Vector2(p.get("z0", -1.6), p.get("z1", 1.6)); j.aparece(sala.origem + Vector3(p.x, 0.05, p.get("z", 0.6)), p.get("lado", 1.0)); Game.cam.dist = p.get("dist", 7.4); Game.cam.altura = p.get("altura", 1.45); Game.cam.incl = p.get("incl", 6.0); var w: float = p.get("cam", 1.6); Game.cam.limites = Vector2(sala.origem.x - w, sala.origem.x + w); _poe_cor(10000.0 if p.get("cor", false) else -100.0)
+		if p.get("escura", false): sala.escura(1.0, 0.0); casa_escura = DarkRoom.new(self); sala.add_child(casa_escura); casa_escura.poe_vizinho()
 		for g: Villager in gente.values(): g.visible = false
 	_limites(); Game.cam.volta(0.0); Game.cam.salta(); await espera(0.35); await Game.hud.pincel.lava(0.8)
 
