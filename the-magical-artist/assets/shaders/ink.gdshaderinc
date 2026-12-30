@@ -1,7 +1,7 @@
 // Base do traço: papel, hachura, ruído de pincel e o mundo que perde e recupera a cor.
 // ink_tex: r = mancha suave, g = hachura, b = grão do papel, a = pincel seco
 global uniform sampler2D ink_tex : repeat_enable, filter_linear_mipmap;
-global uniform float world_front;   // até este x o mundo já tem cor
+global uniform float world_front;   // até este x o mundo já tem cor; 10000 + x = tem cor DEPOIS de x, e o branco vem atrás
 global uniform vec4 aura;           // xyz = centro, w = raio da cor em volta do Sakray
 
 global uniform sampler2D luz_folhas : repeat_enable, filter_linear_mipmap;
@@ -45,7 +45,7 @@ float sol_filtrado(vec3 wp, float deitado) {
 // 1 = com cor, 0 = apagado. A borda acompanha uma mancha de pincel.
 float cor_do_mundo(vec3 wp, out float borda) {
 	float n = texture(ink_tex, wp.xz * 0.045 + wp.y * 0.03).r + 0.16 * texture(ink_tex, wp.xy * vec2(0.13, 0.09)).a + 0.10 * texture(ink_tex, wp.xy * 0.31).r + 0.08;
-	float d = wp.x - world_front + wp.y * 0.34 - wp.z * 0.10 + (n - 0.7) * 6.5;                  // a cor sobe pelas paredes
+	float d = (world_front > 5000.0 ? world_front - 10000.0 - wp.x : wp.x - world_front) + wp.y * 0.34 - wp.z * 0.10 + (n - 0.7) * 6.5;                  // a cor sobe pelas paredes
 	float a = distance(wp, aura.xyz) - aura.w + (n - 0.7) * 2.2;
 	float k = min(d, aura.w > 0.01 ? a : 1000.0);
 	borda = (1.0 - smoothstep(0.0, 0.34, abs(k))) * step(k, 0.36);

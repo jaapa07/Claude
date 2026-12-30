@@ -16,6 +16,7 @@ var roteiro := {}
 var capitulo := 1
 var noite := NightWatch.new()                  # a luz segura: lanternas, defesa e o que muda na luta depois que escurece
 var pegadas := Footprints.new()                # rastros na neblina: pegadas que se pintam
+var passeio := JaguarStroll.new()               # montar na Onça fora das corridas (depois do capítulo 6)
 var bichos := Troupe.new()                    # o lobo e as sombras de gente
 var festa := Party.new()                       # quem está na festa das máscaras, e o tambor
 var quieto := false                            # agora o certo é ficar parado (o robô obedece)
@@ -54,12 +55,13 @@ var segredos: NightSigns                       # desenhos que só a luz mostra
 var _lembrete := ""                            # a página nova abre algo que ficou para trás: a Tinta conta quando ele puder andar
 var explorando := false
 
-func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); Game.pagina_ganha.connect(_tem_com_que)
+func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); add_child(festa); add_child(passeio); Game.pagina_ganha.connect(_tem_com_que)
 
 func carrega(n: int) -> void:
 	capitulo = n; roteiro = Chapters.le(n).duplicate(); brindes = Chapters.brindes(n); Game.combate.venceu.connect(_conta_imagem)
 	for a: Dictionary in Chapters.antes_no_lugar(n): for k: String in ["lugares", "quedas", "depois", "prologo"]: if not roteiro.has(k) and a.has(k): roteiro[k] = a[k]
 	for l: Dictionary in roteiro.get("lacunas", []): var g: Node3D = MapWork.new(l) if l.que in MapWork.QUE else PaintGap.new(l); mundo.lacunas[g.id] = g; mundo.add_child(g); g.visible = false      # as que só existem neste capítulo aparecem quando a história pede
+	if roteiro.has("pistas"): mundo.pista = ForestRun.new(roteiro.pistas); mundo.add_child(mundo.pista)
 	for l: Dictionary in roteiro.get("lampadas", []): var q := NightLamp.new(l); mundo.lampadas[q.id] = q; mundo.add_child(q)
 
 func lista() -> Array: return roteiro.missoes
@@ -124,7 +126,7 @@ func prepara(n: int) -> void:
 		for p: Array in roteiro.get("portoes", []): _poe_portao(p[0], p[1])
 		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
-		_poe_brindes()
+		_poe_brindes(); passeio.prepara(mundo)
 	Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
 	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja(); _lacunas()[k].visible = true
 	for k: String in Game.dados.fechaduras: if fechaduras().has(k): fechaduras()[k].ja()
@@ -260,6 +262,7 @@ func recolhe() -> void:
 	if Game.combate.vivos() == 0: for s: SummonAI in Game.invocacoes.ativos.duplicate(): if casa_escura == null or s.pagina != "lanterna": s.some()                                  # sem luta, os desenhos voltam para o livro
 
 func entra_cena() -> void:
+	passeio.desce()
 	if _em_cena: return
 	_em_cena = true; Game.jogador.recolhe_especial(); Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.encurta()
 	recolhe()
@@ -308,6 +311,7 @@ func _ir(p: Dictionary) -> void:
 	var j := Game.jogador; alvo_x = float(p.x) + (sala.origem.x if sala else 0.0); var r: float = p.get("raio", 0.5); var perto: bool = p.get("perto", false); sobe = p.get("alto", 0.0)
 	while is_inside_tree():
 		var falta := alvo_x - j.global_position.x                                     # passar do ponto também vale, a não ser que seja "perto"
+		if passeio.ativo and (absf(falta) if perto else falta) <= r: passeio.desce()                                                     # chegou montado: a história continua a pé
 		if (absf(falta) if perto else falta) <= r and j.is_on_floor() and j.estado == PlayerController.LIVRE and j.global_position.y >= Game.nivel.altura(j.global_position.x) + sobe - 0.2: break
 		await get_tree().physics_frame
 	alvo_x = INF; sobe = 0.0
@@ -322,6 +326,7 @@ func _apanha(p: Dictionary) -> void:
 
 func pinta_mundo(ate: float, seg := 3.0, aura := 0.0) -> void:
 	if _tw_cor: _tw_cor.kill()
+	if ate > 5000.0: frente = ate; _poe_cor(ate); return                                  # a cor está na frente e o branco vem atrás (capítulo 6)
 	var de := frente if frente > -50.0 else Game.jogador.global_position.x - 8.0; if ate < de: de = frente
 	frente = ate; _tw_cor = create_tween().set_parallel(); _tw_cor.tween_method(_poe_cor, de, minf(ate, 260.0), maxf(seg, 0.05)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT); _tw_cor.chain().tween_callback(_poe_cor.bind(ate))
 	if aura > 0.0: _tw_cor.tween_property(Game.jogador, "aura", aura, maxf(seg, 0.05))
@@ -417,19 +422,20 @@ func _apaga_acesas() -> void:
 
 ## As outras estão pelo caminho: de perto aparece o convite, e só pinta (ou abre) quem quiser.
 func _confere_ofertas() -> void:
-	var j := Game.jogador; if j == null or mundo == null: return
+	var j := Game.jogador; if j == null or mundo == null or passeio.ativo: return
 	var g: Node3D = null; var f: Node3D = null; var h := Game.hud; var l: Node3D = null; var r := pegadas.ao_alcance(j.global_position) if not _em_cena and not em_luta and j.livre() else {}
 	if not _em_cena and sala == null and j.livre() and j.is_on_floor() and not (em_luta and is_instance_valid(chefe_e) and chefe_e.rendido):
 		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and _alcanca(q, j.global_position) and (not em_luta or brindes.get("lacunas", {}).get(q.id, {}).get("na_luta", false)): g = q; break
 		l = noite.ao_alcance(j.global_position)
 		if g == null and l == null and not em_luta: for q: Node3D in fechaduras().values(): if not q.feita and q.perto(j.global_position): f = q; break
 	var abre: bool = f != null and f.pode(); var sai := explorando and not _em_cena and g == null and f == null and absf(j.global_position.x - float(roteiro.depois.porta)) < 2.4; if f: _viu(f, abre)
-	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "", f.abre if abre and f.abre != "pincel" else "")
+	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "Montar" if passeio.pode() and not Game.auto else "", f.abre if abre and f.abre != "pincel" else "")
 	if not Input.is_action_just_pressed("usar"): return
 	if not r.is_empty(): pegadas.escolhe(r)
 	elif l: noite.pinta(l)
 	elif g: _pinta_lacuna(g)
 	elif abre: _abre_fechadura(f)
+	elif not sai and passeio.pode() and not Game.auto: passeio.monta()
 	elif sai: explorando = false; h.oferece(""); h.objetivo(""); alvo_x = INF; entra_cena(); explorou.emit()
 
 # ---------------------------------------------------------------- fechaduras: o que foi fechado com tinta (scripts/world/ink_lock.gd)
@@ -602,6 +608,7 @@ func _ganha(p: Dictionary) -> void:
 		"tinta": Game.dados.tinta_max += float(p.quanto); j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = j.tinta.maximo; Game.aviso.emit("Tinta máxima +%d" % int(p.quanto)); Sound.toca("cheio")
 		"vida": Game.dados.vida_max += float(p.quanto); j.cura(999.0); Game.aviso.emit("Vida máxima +%d" % int(p.quanto)); Sound.toca("cheio")
 		"especial": Game.dados.especial = true; j.brilho = 100.0; Sound.toca("cheio"); Game.mudou.emit()
+		"montaria": Game.aviso.emit("A Onça agora leva você"); Sound.toca("cheio")
 		"cura": j.cura(999.0); j.tinta.valor = j.tinta.maximo
 		"tinteiro": if p.cor not in Game.dados.tinteiros: Game.dados.tinteiros.append(p.cor); Game.aviso.emit("Tinteiro novo: %s" % String(p.cor).capitalize()); Sound.toca("cheio")
 	Game.mudou.emit()

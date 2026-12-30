@@ -1,0 +1,2459 @@
+{
+ "mundo": "cap06",
+ "fase": "carreira",
+ "parte": 6,
+ "forca": {
+  "vida": 2.65,
+  "dano": 1.5,
+  "brilho": 0.45
+ },
+ "titulo": "Nas Costas da Onça",
+ "capa": "carreira",
+ "pistas": [
+  {
+   "id": "r1",
+   "de": 44,
+   "ate": 476,
+   "mata": "pinho",
+   "ladrilhos": [
+    "a",
+    "tronco",
+    "b",
+    "tronco",
+    "c",
+    "ponte",
+    "a",
+    "tronco2",
+    "a",
+    "valeta",
+    "b",
+    "ponte",
+    "tronco",
+    "c",
+    "valeta",
+    "arco",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "id": "r2",
+   "de": 536,
+   "ate": 1064,
+   "mata": "rosa",
+   "ladrilhos": [
+    "a",
+    "galho",
+    "tronco",
+    "b",
+    "galho",
+    "ponte",
+    "misto",
+    "a",
+    "arco",
+    "tronco2",
+    "c",
+    "parede",
+    "a",
+    "galho",
+    "valeta",
+    "onda",
+    "b",
+    "misto",
+    "arco",
+    "tronco",
+    "parede",
+    "a"
+   ]
+  },
+  {
+   "id": "r3",
+   "de": 1124,
+   "ate": 1652,
+   "mata": "cedro",
+   "ladrilhos": [
+    "a",
+    "bicho",
+    "b",
+    "tronco",
+    "bicho",
+    "galho",
+    "ponte",
+    "bicho2",
+    "a",
+    "briga",
+    "arco",
+    "misto",
+    "bicho2",
+    "valeta",
+    "parede",
+    "a",
+    "briga",
+    "onda",
+    "galho",
+    "bicho2",
+    "tronco2",
+    "a"
+   ]
+  },
+  {
+   "id": "r4",
+   "de": 1712,
+   "ate": 2048,
+   "mata": "brasa",
+   "ladrilhos": [
+    "a",
+    "briga",
+    "arco",
+    "beira",
+    "nada1",
+    "praia",
+    "galho",
+    "bicho2",
+    "onda",
+    "misto",
+    "beira",
+    "nada3",
+    "praia",
+    "a"
+   ]
+  },
+  {
+   "id": "r5",
+   "de": 2120,
+   "ate": 2840,
+   "mata": "pinho",
+   "ladrilhos": [
+    "a",
+    "tronco2",
+    "briga",
+    "arco",
+    "beira",
+    "nada3",
+    "nada2",
+    "praia",
+    "galho",
+    "parede",
+    "bicho2",
+    "onda",
+    "misto",
+    "a",
+    "beira",
+    "nada1",
+    "nada4",
+    "nada3",
+    "praia",
+    "valeta",
+    "briga",
+    "arco",
+    "galho",
+    "parede",
+    "beira",
+    "nada4",
+    "nada3",
+    "nada2",
+    "praia",
+    "a"
+   ]
+  }
+ ],
+ "gente": [
+  {
+   "quem": "mapeiro",
+   "x": -5.4,
+   "z": -1.1,
+   "lado": 1
+  },
+  {
+   "quem": "menino",
+   "x": -9.6,
+   "z": 0.6,
+   "lado": 1
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "lanterna_onca",
+   "que": "lanterna",
+   "x": 1098.6,
+   "z": -2.6,
+   "esc": 1.2
+  }
+ ],
+ "lugares": [
+  [
+   -40,
+   "na Beirada Verde"
+  ],
+  [
+   476,
+   "na casa de chá"
+  ],
+  [
+   1064,
+   "na clareira da onça de pedra"
+  ],
+  [
+   1652,
+   "na carroça largada"
+  ],
+  [
+   2048,
+   "onde o branco chegou primeiro"
+  ],
+  [
+   2840,
+   "na velha muralha"
+  ]
+ ],
+ "quedas": [
+  "Respira. Eu segurei o seu contorno.",
+  "Branco não é fim. É só papel. De novo.",
+  "Ela já está de pé. Falta você.",
+  "Mais uma vez. Agora sem olhar para trás."
+ ],
+ "fim": {
+  "frase": "Atrás deles, o branco parou. Como quem espera alguém abrir a porta."
+ },
+ "depois": {
+  "x": 2866.0,
+  "lado": 1,
+  "porta": 2877.0,
+  "gente": [
+   [
+    "mapeiro",
+    2872.0,
+    -1.2,
+    -1
+   ],
+   [
+    "menino",
+    2864.4,
+    0.6,
+    1
+   ]
+  ],
+  "objetivo": "Volte ao que ficou fechado (%d)",
+  "acabou": "Bata no portão da muralha",
+  "sair": "Seguir viagem",
+  "voz": [
+   "tinta",
+   "Tem um baú do lado do portão. E uma onça que não cansa."
+  ],
+  "voz_fim": [
+   "tinta",
+   "Não sobrou nada fechado por aqui."
+  ]
+ },
+ "missoes": [
+  {
+   "id": "mais_depressa",
+   "titulo": "Mais depressa que o branco",
+   "inicio": {
+    "x": -8.0,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 42.0,
+    "gente": [
+     [
+      "mapeiro",
+      -5.4,
+      -1.1,
+      1
+     ],
+     [
+      "menino",
+      -9.6,
+      0.6,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "mapeiro",
+      "a": 1.5
+     },
+     {
+      "quem": "menino",
+      "a": 2.6
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 9951.04,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Beirada Verde",
+     "linha": "o último pedaço de mata que ainda tem cor"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Desça até a trilha"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Eu conheço um atalho."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "O senhor conhece?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Não. Mas falei com confiança."
+    },
+    {
+     "tipo": "ir",
+     "x": 3.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Os bichos estão correndo."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Eles também não querem virar papel. Só que você está no caminho deles.",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      -4.0,
+      26.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        10.0,
+        0.4
+       ],
+       [
+        "respingo",
+        12.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        14.0,
+        0.2
+       ]
+      ],
+      [
+       [
+        "mancha_viva",
+        18.0,
+        0.3
+       ],
+       [
+        "olho",
+        21.0,
+        -0.6
+       ],
+       [
+        "respingo",
+        20.0,
+        0.5
+       ],
+       [
+        "respingo",
+        -2.0,
+        -0.4
+       ]
+      ],
+      [
+       [
+        "uivo",
+        22.0,
+        -0.4
+       ],
+       [
+        "mancha_viva",
+        19.0,
+        0.4
+       ],
+       [
+        "respingo",
+        -2.4,
+        0.4
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "A minha carroça está logo ali embaixo! Ela não tem freio, mas desce que é uma beleza!"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vá até a beira da descida"
+    },
+    {
+     "tipo": "ir",
+     "x": 23.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 0
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -2,
+     "tom": 0.6
+    },
+    {
+     "tipo": "cor",
+     "ate": 9973.04,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "",
+     "seg": 0.6
+    },
+    {
+     "tipo": "som",
+     "nome": "vento",
+     "db": 0,
+     "tom": 0.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.4
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      19.0,
+      2.4,
+      12.0
+     ],
+     "para": [
+      13.0,
+      1.6,
+      -1.0
+     ],
+     "seg": 1.0,
+     "fov": 42
+    },
+    {
+     "tipo": "cor",
+     "ate": 9989.04,
+     "seg": 0.05
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -1,
+     "tom": 0.8
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.7
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Ele correu, {heroi}. Eu nunca tinha visto o branco correr."
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      24.6,
+      1.6,
+      5.6
+     ],
+     "para": [
+      24.4,
+      1.05,
+      -0.2
+     ],
+     "seg": 0.8,
+     "fov": 38
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "vai": 46.0
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Vejo vocês lá embaixo! Se virem uma roda, é minha!"
+    },
+    {
+     "tipo": "som",
+     "nome": "galope",
+     "db": -8,
+     "tom": 0.7
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "A onça corre."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Então risque uma maior."
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "mapeiro",
+       -90.0,
+       -1.0,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte a Onça"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "jaguar_ride",
+     "pista": "r1",
+     "vel": 9.6,
+     "com": "menino",
+     "antes": [
+      [
+       "heroi",
+       "Cabe dois?"
+      ],
+      [
+       "menino",
+       "Cabe eu."
+      ]
+     ],
+     "montados": [
+      [
+       "tinta",
+       "Segurem no pelo. Ele não solta. Eu acho."
+      ]
+     ],
+     "falas": {
+      "54": [
+       "tinta",
+       "Raiz na frente. Ela salta quando você mandar."
+      ],
+      "140": [
+       "menino",
+       "Ela não tem banco."
+      ],
+      "154": [
+       "heroi",
+       "Acabou o chão!"
+      ],
+      "180": [
+       "tinta",
+       "Você riscou uma ponte a galope. Não conte a ninguém que eu gritei."
+      ],
+      "236": [
+       "heroi",
+       "{menino}? Você está aí?"
+      ],
+      "256": [
+       "menino",
+       "Estou de olho fechado."
+      ],
+      "332": [
+       "tinta",
+       "Ele está chegando perto. Não olhe. Bom, eu olhei."
+      ],
+      "408": [
+       "heroi",
+       "Este é grande. Por cima!"
+      ],
+      "452": [
+       "tinta",
+       "Ele ficou para trás! Está perdendo o fôlego!"
+      ]
+     },
+     "chega": 490.0,
+     "branco": 474.0,
+     "chegando": [
+      [
+       "menino",
+       "Já acabou?"
+      ],
+      [
+       "heroi",
+       "Por enquanto."
+      ]
+     ]
+    },
+    {
+     "tipo": "cor",
+     "ate": 10462.76,
+     "seg": 0.05
+    }
+   ]
+  },
+  {
+   "id": "a_garupa",
+   "titulo": "A garupa",
+   "inicio": {
+    "x": 490.8,
+    "lado": 1,
+    "atras": 483.0,
+    "muro": 534.0,
+    "gente": [
+     [
+      "menino",
+      489.4,
+      0.9,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "menino",
+      "a": 2.2
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 10462.76,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Casa de Chá",
+     "linha": "a chaleira ainda está morna"
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Recupere o fôlego"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "O branco parou para respirar. Temos alguns goles de tempo."
+    },
+    {
+     "tipo": "ir",
+     "x": 496.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Tem uma roda ali."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "É do {mapeiro}. Ele passou por aqui."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "A roda passou. Ele, eu espero."
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 3,
+     "n": 6,
+     "falas": {
+      "3": [
+       "menino",
+       "Achei uma azul."
+      ]
+     }
+    },
+    {
+     "tipo": "ir",
+     "x": 503.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Tem gente na casa.",
+     "ja": true
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Não é gente. Fique atrás de mim. Eu sou um livro, mas fique."
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      490.0,
+      531.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        512.0,
+        0.3
+       ],
+       [
+        "respingo",
+        514.0,
+        -0.5
+       ],
+       [
+        "respingo",
+        494.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "imitador",
+        515.0,
+        0.2
+       ],
+       [
+        "olho",
+        518.0,
+        -0.6
+       ],
+       [
+        "mancha_viva",
+        496.0,
+        -0.3
+       ]
+      ],
+      [
+       [
+        "imitador",
+        516.0,
+        0.3
+       ],
+       [
+        "caco",
+        493.0,
+        -0.4
+       ],
+       [
+        "caco",
+        518.0,
+        0.5
+       ],
+       [
+        "olho",
+        520.0,
+        -0.6
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.2
+    },
+    {
+     "tipo": "ir",
+     "x": 508.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 509.4
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      508.8,
+      1.4,
+      4.8
+     ],
+     "para": [
+      508.8,
+      0.95,
+      0.0
+     ],
+     "seg": 1.0,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Você não gritou nenhuma vez."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Gritei para dentro."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Pode gritar para fora. E pode rir."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Faz tempo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Ouçam. As folhas pararam de cair."
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -3,
+     "tom": 0.7
+    },
+    {
+     "tipo": "cor",
+     "ate": 10472.78,
+     "seg": 0.05
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Corra para a trilha"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Ele acordou! Para a trilha!",
+     "ja": true
+    },
+    {
+     "tipo": "ir",
+     "x": 521.0
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      505.0,
+      532.0
+     ],
+     "ondas": [
+      [
+       [
+        "uivo",
+        529.0,
+        0.2
+       ],
+       [
+        "respingo",
+        530.0,
+        -0.5
+       ],
+       [
+        "respingo",
+        527.0,
+        0.5
+       ],
+       [
+        "mancha_viva",
+        528.0,
+        -0.2
+       ]
+      ]
+     ],
+     "depois": "cacada",
+     "musica": "cacada"
+    },
+    {
+     "tipo": "cor",
+     "ate": 10487.78,
+     "seg": 0.05
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte a Onça"
+    },
+    {
+     "tipo": "ir",
+     "x": 526.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "jaguar_ride",
+     "pista": "r2",
+     "vel": 10.0,
+     "com": "menino",
+     "curto": true,
+     "montados": [
+      [
+       "heroi",
+       "Se tiver galho, abaixa."
+      ],
+      [
+       "menino",
+       "Eu já sou baixo."
+      ]
+     ],
+     "falas": {
+      "550": [
+       "tinta",
+       "Galho! Todo mundo no pescoço dela!"
+      ],
+      "614": [
+       "menino",
+       "Passou no meu cabelo."
+      ],
+      "674": [
+       "heroi",
+       "Olha para a frente, {menino}. É a parte boa."
+      ],
+      "716": [
+       "tinta",
+       "Vão grande! Risque alto!"
+      ],
+      "741": [
+       "menino",
+       "De novo! De novo!",
+       7.0
+      ],
+      "762": [
+       "tinta",
+       "O que foi esse barulho?"
+      ],
+      "780": [
+       "heroi",
+       "Ele riu."
+      ],
+      "796": [
+       "tinta",
+       "Então não pare. Risque outro!"
+      ],
+      "792": [
+       "heroi",
+       "Uma parede!"
+      ],
+      "816": [
+       "menino",
+       "Ela subiu na parede!",
+       3.0
+      ],
+      "890": [
+       "tinta",
+       "Este pede uma curva. Sobe e desce!"
+      ],
+      "910": [
+       "menino",
+       "Faz cócega na barriga!",
+       5.0
+      ],
+      "980": [
+       "menino",
+       "Mais alto!",
+       5.0
+      ],
+      "1040": [
+       "heroi",
+       "Eu não sabia que você ria assim."
+      ]
+     },
+     "chega": 1078.0,
+     "branco": 1062.0,
+     "chegando": [
+      [
+       "menino",
+       "Eu também não."
+      ]
+     ]
+    },
+    {
+     "tipo": "cor",
+     "ate": 11054.84,
+     "seg": 0.05
+    }
+   ]
+  },
+  {
+   "id": "a_onca_de_pedra",
+   "titulo": "A onça de pedra",
+   "inicio": {
+    "x": 1078.8,
+    "lado": 1,
+    "atras": 1071.0,
+    "muro": 1122.0,
+    "gente": [
+     [
+      "menino",
+      1077.4,
+      0.9,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "menino",
+      "a": 2.2
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 11054.84,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Onça de Pedra",
+     "linha": "quem a fez sabia o nome dela"
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Explore a clareira"
+    },
+    {
+     "tipo": "ir",
+     "x": 1084.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Tem uma onça ali."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "De pedra. Alguém pôs lanterna dos dois lados."
+    },
+    {
+     "tipo": "ir",
+     "x": 1091.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 1093.0
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.7
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      1092.6,
+      1.5,
+      5.0
+     ],
+     "para": [
+      1093.2,
+      1.0,
+      -1.6
+     ],
+     "seg": 1.0,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "É igual à minha."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "A de madeira? Quem fez para você?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Não lembro. Lembro da mão."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Mão é a última coisa que o branco apaga."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Falta uma lanterna dela."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Então vamos dar uma."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte a lanterna que falta"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "lanterna_onca"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Agora ela vê a gente indo."
+    },
+    {
+     "tipo": "som",
+     "nome": "golem",
+     "db": -6,
+     "tom": 0.7
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Ela vê mais do que isso. Atrás de você!",
+     "ja": true
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      1072.0,
+      1116.0
+     ],
+     "ondas": [
+      [
+       [
+        "caco",
+        1086.0,
+        0.4
+       ],
+       [
+        "caco",
+        1098.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        1101.0,
+        0.3
+       ]
+      ],
+      [
+       [
+        "breu",
+        1102.0,
+        0.2
+       ],
+       [
+        "olho",
+        1106.0,
+        -0.6
+       ],
+       [
+        "respingo",
+        1076.0,
+        0.5
+       ]
+      ],
+      [
+       [
+        "uivo",
+        1104.0,
+        -0.4
+       ],
+       [
+        "imitador",
+        1078.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        1106.0,
+        0.3
+       ],
+       [
+        "olho",
+        1074.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "golem",
+        1104.0,
+        0.0
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Aquele também estava fugindo?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Aquele, não. Aquele estava esperando."
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 5,
+     "n": 6,
+     "falas": {
+      "4": [
+       "menino",
+       "Eu seguro as verdes."
+      ]
+     }
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -3,
+     "tom": 0.7
+    },
+    {
+     "tipo": "cor",
+     "ate": 11072.86,
+     "seg": 0.05
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Ele chegou na clareira. Vamos!",
+     "ja": true
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte a Onça"
+    },
+    {
+     "tipo": "ir",
+     "x": 1112.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "jaguar_ride",
+     "pista": "r3",
+     "vel": 10.3,
+     "com": "menino",
+     "curto": true,
+     "montados": [
+      [
+       "tinta",
+       "Há borrões na trilha. Ela tem unhas. Use."
+      ]
+     ],
+     "falas": {
+      "1142": [
+       "heroi",
+       "Rasga!"
+      ],
+      "1166": [
+       "menino",
+       "Ela rasgou a mancha!",
+       3.0
+      ],
+      "1236": [
+       "tinta",
+       "Tinta velha. Rasga fácil, mancha tudo."
+      ],
+      "1258": [
+       "heroi",
+       "Vão!"
+      ],
+      "1316": [
+       "menino",
+       "O branco tem barulho."
+      ],
+      "1334": [
+       "heroi",
+       "Que barulho?"
+      ],
+      "1354": [
+       "menino",
+       "De ninguém."
+      ],
+      "1408": [
+       "tinta",
+       "Dois! Um e outro!"
+      ],
+      "1474": [
+       "menino",
+       "Parede de novo!",
+       4.0
+      ],
+      "1548": [
+       "heroi",
+       "Ela está ficando mais rápida ou sou eu?"
+      ],
+      "1582": [
+       "tinta",
+       "É você. Está riscando sem pensar. Continue sem pensar."
+      ],
+      "1628": [
+       "menino",
+       "Estou vendo a carroça!"
+      ]
+     },
+     "chega": 1666.0,
+     "branco": 1650.0,
+     "chegando": [
+      [
+       "heroi",
+       "Uma parte dela."
+      ]
+     ]
+    },
+    {
+     "tipo": "cor",
+     "ate": 11645.57,
+     "seg": 0.05
+    }
+   ]
+  },
+  {
+   "id": "a_carroca",
+   "titulo": "A carroça largada",
+   "inicio": {
+    "x": 1666.8,
+    "lado": 1,
+    "atras": 1659.0,
+    "muro": 1710.0,
+    "gente": [
+     [
+      "menino",
+      1665.4,
+      0.9,
+      1
+     ],
+     [
+      "mapeiro",
+      1683.0,
+      -1.2,
+      -1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "menino",
+      "a": 2.2
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 11645.57,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "mapeiro",
+       1683.0,
+       -1.2,
+       -1
+      ]
+     ]
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Carroça Largada",
+     "linha": "vende-se, com três rodas"
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Procure {mapeiro}"
+    },
+    {
+     "tipo": "ir",
+     "x": 1672.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Está tudo sob controle! Não sei de quem!",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      1662.0,
+      1700.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        1680.0,
+        0.4
+       ],
+       [
+        "respingo",
+        1686.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        1688.0,
+        0.3
+       ],
+       [
+        "respingo",
+        1664.0,
+        0.5
+       ]
+      ],
+      [
+       [
+        "imitador",
+        1689.0,
+        0.2
+       ],
+       [
+        "imitador",
+        1665.0,
+        -0.3
+       ],
+       [
+        "olho",
+        1692.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "breu",
+        1690.0,
+        0.2
+       ],
+       [
+        "uivo",
+        1693.0,
+        -0.4
+       ],
+       [
+        "caco",
+        1665.0,
+        0.4
+       ],
+       [
+        "caco",
+        1687.0,
+        -0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.4
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Fale com {mapeiro}"
+    },
+    {
+     "tipo": "ir",
+     "x": 1681.4,
+     "perto": true,
+     "raio": 0.8
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      1682.4,
+      1.5,
+      5.2
+     ],
+     "para": [
+      1682.4,
+      1.05,
+      -0.6
+     ],
+     "seg": 1.0,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Desci a serra inteira sem freio! A carroça desceu mais do que eu."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Eu ri."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Com som? E eu perdi!"
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Cabe três?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Não. Mas o Lobo está sem fazer nada."
+    },
+    {
+     "tipo": "muda",
+     "cobre": true,
+     "gente": [
+      [
+       "mapeiro",
+       -90.0,
+       -1.0,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "som",
+     "nome": "uivo",
+     "db": -4,
+     "tom": 1.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Ele tem freio? Ele não tem freio!",
+     "ja": true
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Tchau!"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pegue o que sobrou da carroça"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 7,
+     "n": 7,
+     "falas": {
+      "3": [
+       "tinta",
+       "Tinta do litoral. Ele guardou para você."
+      ]
+     }
+    },
+    {
+     "tipo": "cor",
+     "ate": 11667.58,
+     "seg": 0.05
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -3,
+     "tom": 0.7
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Acabou o descanso.",
+     "ja": true
+    },
+    {
+     "tipo": "ir",
+     "x": 1696.0
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      1684.0,
+      1709.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        1705.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        1706.0,
+        -0.4
+       ],
+       [
+        "uivo",
+        1707.0,
+        0.2
+       ]
+      ]
+     ],
+     "depois": "cacada",
+     "musica": "cacada"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte a Onça"
+    },
+    {
+     "tipo": "ir",
+     "x": 1701.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "jaguar_ride",
+     "pista": "r4",
+     "vel": 10.7,
+     "com": "menino",
+     "curto": true,
+     "fica": true,
+     "montados": [
+      [
+       "tinta",
+       "A mata lá na frente tem buracos. Buracos grandes."
+      ],
+      [
+       "heroi",
+       "Quanto chão tem?"
+      ],
+      [
+       "tinta",
+       "Nenhum. Você vai ter que levar."
+      ]
+     ],
+     "falas": {
+      "1780": [
+       "heroi",
+       "Então o chão sou eu."
+      ],
+      "1802": [
+       "tinta",
+       "Leve a linha! Por cima dos borrões!"
+      ],
+      "1840": [
+       "menino",
+       "A gente correu no nada!",
+       5.0
+      ],
+      "1904": [
+       "tinta",
+       "{heroi}. O branco sumiu de trás."
+      ],
+      "1932": [
+       "heroi",
+       "Ele desistiu?"
+      ],
+      "1946": [
+       "tinta",
+       "Ele nunca desiste."
+      ],
+      "2024": [
+       "menino",
+       "Ali na frente. Está tudo claro."
+      ]
+     },
+     "chega": 2062.0,
+     "branco": 2046.0,
+     "muro": 2118.0
+    },
+    {
+     "tipo": "cor",
+     "ate": 12043.61,
+     "seg": 0.05
+    }
+   ]
+  },
+  {
+   "id": "o_molde",
+   "titulo": "Eu sei de cor",
+   "inicio": {
+    "x": 2062.8,
+    "lado": 1,
+    "atras": 2055.0,
+    "muro": 2118.0,
+    "gente": [
+     [
+      "menino",
+      2061.4,
+      0.9,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cena",
+     "nome": "jaguar_lost",
+     "quem": "menino",
+     "longe": 2096.0,
+     "falas": {
+      "antes": [
+       [
+        "tinta",
+        "Ele deu a volta na mata inteira!"
+       ]
+      ],
+      "depois": [
+       [
+        "tinta",
+        "Ela jogou vocês para fora do branco. E ficou."
+       ]
+      ]
+     }
+    },
+    {
+     "tipo": "cor",
+     "ate": -100.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "triste",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "Onde Chegou Primeiro",
+     "linha": "aqui não sobrou nem o nome"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Encontre {menino}"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "{menino}! Onde você está?"
+    },
+    {
+     "tipo": "ir",
+     "x": 2068.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Aqui."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Aqui onde?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "No branco."
+    },
+    {
+     "tipo": "ir",
+     "x": 2074.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Só tem cor em volta de você. Ande devagar. Escute."
+    },
+    {
+     "tipo": "ir",
+     "x": 2078.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Mais para cá."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Isso não foi ele.",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      2060.0,
+      2092.0
+     ],
+     "ondas": [
+      [
+       [
+        "imitador",
+        2084.0,
+        0.2
+       ],
+       [
+        "imitador",
+        2086.0,
+        -0.4
+       ]
+      ],
+      [
+       [
+        "olho",
+        2088.0,
+        -0.6
+       ],
+       [
+        "mancha_viva",
+        2085.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        2063.0,
+        -0.3
+       ],
+       [
+        "caco",
+        2087.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "imitador",
+        2064.0,
+        0.3
+       ],
+       [
+        "breu",
+        2086.0,
+        -0.2
+       ],
+       [
+        "olho",
+        2089.0,
+        -0.6
+       ]
+      ]
+     ],
+     "depois": "triste",
+     "musica": "noite_luta"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "{heroi}! Aqui! Ela está comigo!"
+    },
+    {
+     "tipo": "ir",
+     "x": 2094.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      2095.4,
+      1.3,
+      4.6
+     ],
+     "para": [
+      2095.4,
+      0.85,
+      0.0
+     ],
+     "seg": 1.0,
+     "fov": 36
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "A de madeira. Você não soltou ela."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "{heroi}, a página dela voltou em branco. Eu não lembro o desenho."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Eu lembro. Eu durmo com ela."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Então põe ela aqui, no chão. Você conta e eu risco."
+    },
+    {
+     "tipo": "ganha",
+     "que": "cura"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "jaguar_back",
+     "quem": "menino",
+     "x": 2098.0,
+     "falas": [
+      [
+       "menino",
+       "Agora a orelha. Redonda."
+      ],
+      [
+       "menino",
+       "O rabo. Mais grosso."
+      ],
+      [
+       "menino",
+       "A pata sou eu que faço."
+      ]
+     ],
+     "fim": [
+      [
+       "heroi",
+       "Ficou torta."
+      ],
+      [
+       "menino",
+       "Ficou igual."
+      ],
+      [
+       "tinta",
+       "Nenhum papel no mundo tem essa pata. Ela nunca mais apaga."
+      ]
+     ]
+    },
+    {
+     "tipo": "cor",
+     "ate": 12077.62,
+     "seg": 0.05
+    },
+    {
+     "tipo": "ganha",
+     "que": "montaria"
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Ela não voltou para o livro."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Porque agora ela não é só minha. Nem só sua."
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -2,
+     "tom": 0.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "E ele percebeu.",
+     "ja": true
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Proteja {menino}"
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      2084.0,
+      2116.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        2106.0,
+        0.3
+       ],
+       [
+        "uivo",
+        2110.0,
+        -0.4
+       ],
+       [
+        "respingo",
+        2087.0,
+        0.4
+       ],
+       [
+        "respingo",
+        2108.0,
+        0.5
+       ]
+      ],
+      [
+       [
+        "golem",
+        2108.0,
+        0.0
+       ],
+       [
+        "olho",
+        2112.0,
+        -0.6
+       ]
+      ]
+     ],
+     "depois": "cacada",
+     "musica": "combate",
+     "dist": 12.4
+    }
+   ]
+  },
+  {
+   "id": "nas_costas_da_onca",
+   "titulo": "Nas costas da Onça",
+   "inicio": {
+    "x": 2100.0,
+    "lado": 1,
+    "atras": 2084.0,
+    "muro": 2118.0,
+    "gente": [
+     [
+      "menino",
+      2098.6,
+      0.8,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "menino",
+      "a": 2.2
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 12081.62,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "cacada",
+     "seg": 1.6
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Leve todo mundo até a velha muralha"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Quanto falta?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Uma mata inteira. E ela está toda atrás da gente."
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Então não olha para trás."
+    },
+    {
+     "tipo": "ir",
+     "x": 2108.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "jaguar_ride",
+     "pista": "r5",
+     "vel": 11.0,
+     "com": "menino",
+     "sem_pintar": true,
+     "montados": [
+      [
+       "menino",
+       "Vai!"
+      ]
+     ],
+     "falas": {
+      "2140": [
+       "tinta",
+       "Tudo o que você aprendeu. Agora, sem parar!"
+      ],
+      "2210": [
+       "heroi",
+       "Acabou o chão. Que bom."
+      ],
+      "2264": [
+       "menino",
+       "Eu não fechei o olho!",
+       5.0
+      ],
+      "2306": [
+       "sombra",
+       "Por que você corre?"
+      ],
+      "2332": [
+       "heroi",
+       "Porque tem gente na frente!"
+      ],
+      "2376": [
+       "sombra",
+       "Papel em branco não sente falta de ninguém."
+      ],
+      "2416": [
+       "menino",
+       "Eu sinto."
+      ],
+      "2452": [
+       "tinta",
+       "Não responda a ela. Risque!"
+      ],
+      "2532": [
+       "menino",
+       "Estou vendo um muro!"
+      ],
+      "2582": [
+       "heroi",
+       "É a velha muralha!"
+      ],
+      "2636": [
+       "menino",
+       "Mais alto!",
+       5.0
+      ],
+      "2686": [
+       "tinta",
+       "Ele está nos calcanhares! Só mais um!"
+      ],
+      "2714": [
+       "heroi",
+       "Segura firme, {menino}."
+      ],
+      "2772": [
+       "menino",
+       "Estou segurando você!",
+       4.0
+      ],
+      "2810": [
+       "tinta",
+       "Chão! Chão de verdade!"
+      ]
+     },
+     "chega": 2856.0,
+     "branco": 2838.0,
+     "fica": true,
+     "chegando": [
+      [
+       "menino",
+       "A gente ganhou dele."
+      ],
+      [
+       "heroi",
+       "Ganhou."
+      ]
+     ]
+    },
+    {
+     "tipo": "cor",
+     "ate": 12837.99,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Velha Muralha",
+     "linha": "fechada desde antes da vila"
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "mapeiro",
+       2872.0,
+       -1.2,
+       -1
+      ]
+     ]
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vá até o portão"
+    },
+    {
+     "tipo": "ir",
+     "x": 2862.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Vocês demoraram! Eu cheguei faz uma hora! Ele não tem freio!"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Ele gostou de você."
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Ele me lambeu. É diferente."
+    },
+    {
+     "tipo": "ir",
+     "x": 2866.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Os últimos que fugiam. Agora não têm para onde.",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      2848.0,
+      2878.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        2874.0,
+        0.4
+       ],
+       [
+        "respingo",
+        2850.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        2875.0,
+        0.2
+       ],
+       [
+        "uivo",
+        2851.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "imitador",
+        2874.0,
+        0.3
+       ],
+       [
+        "breu",
+        2850.6,
+        -0.2
+       ],
+       [
+        "olho",
+        2876.0,
+        -0.6
+       ],
+       [
+        "caco",
+        2852.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "golem",
+        2873.0,
+        0.0
+       ],
+       [
+        "mancha_viva",
+        2851.0,
+        0.3
+       ],
+       [
+        "uivo",
+        2875.0,
+        -0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.8
+    },
+    {
+     "tipo": "ir",
+     "x": 2870.4,
+     "perto": true,
+     "raio": 0.9
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 2869.0
+    },
+    {
+     "tipo": "musica",
+     "nome": "",
+     "seg": 2.0
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      2870.6,
+      1.6,
+      5.8
+     ],
+     "para": [
+      2870.8,
+      1.15,
+      -0.6
+     ],
+     "seg": 1.2,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "O branco parou. Olhem. Bem ali, na beira da trilha."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Ele não cansou."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Não. Ele está esperando alguém abrir a porta."
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "som",
+     "nome": "golem",
+     "db": -6,
+     "tom": 0.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Tem gente do outro lado."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "É o {guardiao}. Ele tosse assim."
+    },
+    {
+     "tipo": "fim"
+    }
+   ]
+  }
+ ]
+}

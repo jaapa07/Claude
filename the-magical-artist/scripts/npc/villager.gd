@@ -26,6 +26,7 @@ var _vazio := 1.0
 var _feliz := 0.0
 var _falando := false
 var _t := 0.0
+var na_garupa := false                          # vai montado: quem o leva é a Onça
 
 func _init(quem: String) -> void:
 	papel = quem; name = "morador_" + quem; var base := "res://assets/characters/moradores/%s" % Cast.modelo(quem); modelo = (load(base + ".glb") as PackedScene).instantiate(); add_child(modelo); var cor: Texture2D = load(base + "_cor.png") if ResourceLoader.exists(base + "_cor.png") else null; var caixa := AABB()
@@ -120,6 +121,7 @@ func poe(p: Vector3, l := -1.0) -> void: _vai_x = INF; global_position = p; lado
 func _process(dt: float) -> void:
 	_t += dt
 	if _feliz > 0.0: _feliz -= dt; if _feliz <= 0.0: _clip = ""; toca("fala" if _falando else "parado")
+	if na_garupa: _anel(); return
 	if estado == 0: return
 	if _atras > 0.0 or _vai_x != INF or _passo > 0.0: _anda(dt)
 	var quer := deg_to_rad(38.0 if _passo <= 0.0 else 68.0) * lado

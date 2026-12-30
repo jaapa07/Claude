@@ -195,7 +195,7 @@ func _pincela(dt: float) -> bool:
 		_s_folha = minf(_s_folha + dt * 0.30, 1.0); _arrasta(13, f.guia(_s_folha)); _mao("folha"); return true
 	if _s_folha >= 0.0: _dedo(13, f.guia(_s_folha), false); _s_folha = -1.0
 	if _na_pena(dt) or _no_bau(): return true
-	if _no_mapa(dt): return true
+	if _no_mapa(dt) or _na_corrida(): return true
 	var g: Node3D = Game.missoes.rito.get("_gesto")
 	if g == null or g.sozinho or not g._ativo:
 		if _s_traco >= 0.0: _dedo(13, _na_guia(g, g._total) if g != null else get_viewport().get_visible_rect().get_center(), false)
@@ -212,6 +212,15 @@ func _no_mapa(dt: float) -> bool:
 		return false
 	if _s_mapa < 0.0: _s_mapa = 0.0; _dedo(14, f.guia_tela(0.0), true); return true
 	_s_mapa = minf(_s_mapa + dt * 2.9 / maxf(f.w.ate - f.w.de, 1.0), 1.06); _arrasta(14, f.guia_tela(_s_mapa)); _mao("mapa"); return true
+
+## Cavalgando: quando a corrida pede um traço, o dedo vai um pouco à frente dele.
+var _s_corrida := false
+func _na_corrida() -> bool:
+	var f := RidePen.viva; var quer := is_instance_valid(f) and f.pede and f.guia != Vector3.INF
+	if quer: if not _s_corrida: _s_corrida = true; _dedo(15, f.guia_tela(), true)
+	if quer: _arrasta(15, f.guia_tela()); _mao("corrida"); return true
+	if _s_corrida: _s_corrida = false; _dedo(15, get_viewport().get_visible_rect().size * 0.5, false)
+	return false
 
 ## A folha que a pena termina: o dedo passa por cima do desenho.
 var _s_pena := -1.0

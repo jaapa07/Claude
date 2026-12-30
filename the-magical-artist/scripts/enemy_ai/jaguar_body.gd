@@ -9,7 +9,7 @@ var skel: Skeleton3D
 
 func _init(escala := 1.0) -> void:
 	modelo = (load("res://assets/creatures/onca.glb") as PackedScene).instantiate(); add_child(modelo); modelo.scale = Vector3.ONE * escala; ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]
-	for n in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["parada", "corre", "senta"] else Animation.LOOP_NONE
+	for n in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in ["parada", "corre", "senta", "galope", "passo"] else Animation.LOOP_NONE
 	ap.playback_default_blend_time = 0.14
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 3.0

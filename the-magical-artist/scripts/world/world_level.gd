@@ -15,6 +15,7 @@ var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar
 var lampadas := {}                    # id -> NightLamp: as lanternas grandes, do capítulo 2 em diante
 var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
+var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
 var sol: DirectionalLight3D
 var hora := 0.0                       # 0 = dia, 1 = noite
@@ -61,7 +62,7 @@ func monta(nome: String) -> void:
 
 func altura(x: float) -> float:
 	for i in range(feitos.size() - 1, -1, -1): if x >= feitos[i].de and x <= feitos[i].ate: return feitos[i].em(x)
-	return terreno(x)
+	return pista.em(x) if pista and pista.tem(x) else terreno(x)
 
 ## O chão da fase, sem contar o que foi riscado no mapa.
 func terreno(x: float) -> float:

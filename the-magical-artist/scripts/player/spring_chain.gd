@@ -14,6 +14,7 @@ var raio := 0.03
 var _p: PackedVector3Array
 var _a: PackedVector3Array
 var _pronto := false
+var _dt := 0.0                      # o passo anterior: quando o tempo afrouxa ou o quadro atrasa, a velocidade guardada é a mesma
 
 func _init(s: Skeleton3D, nomes: Array, pontas: Array, rig: float, arr: float, gr: float, r: float) -> void:
 	skel = s; rigidez = rig; arrasto = arr; gravidade = gr; raio = r
@@ -25,7 +26,7 @@ func reinicia() -> void: _pronto = false
 
 ## `mundo`: transformação global do esqueleto; `esferas`: [centro (Vector3), raio, ...] já no mundo.
 func passo(dt: float, mundo: Transform3D, vento: Vector3, esferas: PackedVector3Array, raios: PackedFloat32Array) -> void:
-	var pai := skel.get_bone_parent(ids[0]); var g := mundo * skel.get_bone_global_pose(pai); var esc := mundo.basis.get_scale().x; var k := dt * 60.0; var fica := pow(1.0 - arrasto, k)
+	var pai := skel.get_bone_parent(ids[0]); var g := mundo * skel.get_bone_global_pose(pai); var esc := mundo.basis.get_scale().x; var k := dt * 60.0; var fica := pow(1.0 - arrasto, k) * (minf(dt / _dt, 3.0) if _dt > 0.0 else 1.0); _dt = dt
 	for i in ids.size():
 		var base := g * rests[i]; var cab := base.origin; var e := base.basis * eixos[i]; var l := e.length(); var dr := e / l
 		if not _pronto or _p[i].distance_squared_to(cab) > 25.0 * l * l + 4.0: _p[i] = cab + e; _a[i] = _p[i]

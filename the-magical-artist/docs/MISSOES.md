@@ -118,6 +118,8 @@ O lobo, as sombras e as páginas de papel vivem em `scripts/story/troupe.gd` (`m
 | `fog_eyes` | andar no escuro e parar quando os olhos acendem; quem se mexe chama um Uivo | `ate: [x...]`, `arena`, `falas`, `pego`, `quem` (sombras que vêm atrás) |
 | `buried` | o pincel bate mais depressa perto do que está enterrado; uma espiral abre a terra. Com `falsos`, uma sombra (`aponta`) mostra qual monte presta | `itens: [{x, z, peca, k, fala}]`, `falsos`, `aponta`, `erra` |
 | `wolf_hunt`, `wolf_approach`, `wolf_ride` | perseguir, chegar de mãos vazias e montar no lobo (`saltos`, `uivos`, `falas` por x) | ver o começo de cada arquivo |
+| `jaguar_ride` | a cavalgada do capítulo 6: `pista`, `vel`, `folga` (metros até o branco), `com` (quem vai na garupa), `antes`, `montados`, `chegando`, `falas: {"x": [quem, texto, segundos de riso]}`, `chega`, `branco` (onde ele para), `muro`, `curto` (só dois traços), `sem_pintar`, `fica` | cada pista é uma lista de ladrilhos em `pistas`, no capítulo; os nomes estão em `tools/arte/nivel_carreira.py` |
+| `jaguar_lost`, `jaguar_back` | a Onça se apaga e volta pelo molde do menino | capítulo 6 |
 
 E `{"tipo": "cena", "nome": "wanted_poster"}` é o retrato falado: uma fala por traço, `que` `monstro` ou `amigo`.
 
@@ -214,3 +216,5 @@ No menu, "Capítulos" abre um livro (`scripts/ui/chapter_book.gd`) com uma folha
 - O jogo guardado não é tocado: cada capítulo dali tem o seu arquivo (`user://capitulo_N.json`), com "Continuar" e "Do começo". Sem nenhum jogo guardado, o que se começa ali passa a ser o principal.
 - Uma luta só de breus não derrota ninguém, porque o breu não ataca. Ponha ao menos um monstro que bate em cada onda; a única exceção de propósito é a despedida na casa sem janelas.
 - Teste: `--robo --criterios=res://tools/testes/capitulos.gd` (também confere se objetivo, fala, cartas e painel não se cobrem; use `--toque` e outros tamanhos de janela).
+
+**O branco que vem de trás (capítulo 6).** No passo `cor`, `ate` acima de 5000 inverte a frente: tem cor só depois de `ate - 10000`. O valor desconta a altura do chão: `10000 + x - 0,34 * y`.

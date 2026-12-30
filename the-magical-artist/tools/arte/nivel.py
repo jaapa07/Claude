@@ -67,7 +67,7 @@ class Fase:
                 t = s.g.uniform(*tam); y = float(s.alt(x, z)); f = int(s.g.choice(fichas)); s.folha(x, y - .03, z, t * 1.25, t, f, rampa if isinstance(rampa, str) else str(s.g.choice(rampa)), s.g.uniform(-.06, .06), s.g.uniform(-.5, .5), (s.g.uniform(-.3, .3), .9, .3), 1., 1.)
 
     # ---- chão
-    def chao(s, passo=.5, bloco=20.):
+    def chao(s, passo=.5, bloco=20., trechos=None):
         X = np.arange(s.x0, s.x1 + .01, passo); deg = [a for i, a in enumerate(s.perfil[:-1, 0]) if abs(s.perfil[i + 1, 0] - a) < 1e-6]; deg += [v for b in s.buracos for v in b[:2]]; X = np.unique(np.r_[np.round(X, 4), [v for d in deg for v in (d - .001, d, d + .001, d + .12, d - .12)]])
         Z = np.array([-46, -40, -34, -29, -25, -22, -19.5, -17, -15, -13, -11.5, -10, -9, -8, -7, -6.2, -5.4, -4.7, -4.1, -3.5, -2.9, -2.2, -1.5, -.8, 0, .8, 1.5, 2.2, 2.9, 3.4, 3.9, 4.5, 5.2, 6, 7, 8.2, 9.6, 11.5]); xx, zz = np.meshgrid(X, Z); x0 = xx.copy()
         for a, b, _, _ in s.buracos: w = 1.7 * suave(3.4, 9., np.abs(zz)); xx = xx + w * np.sin(.32 * zz + 1.) * (1 - suave(0, 4.5, np.abs(x0 - a))) + w * np.sin(.32 * zz + 2.2) * (1 - suave(0, 4.5, np.abs(x0 - b)))   # as colunas da malha acompanham a curva da margem
@@ -78,8 +78,8 @@ class Fase:
             if w: a = np.radians(yaw); dx, dz = xx - px, zz - pz; u = np.abs(np.cos(a) * dx - np.sin(a) * dz) - w * e / 2; v = np.abs(np.sin(a) * dx + np.cos(a) * dz) - d * e / 2; dist = np.hypot(np.maximum(u, 0), np.maximum(v, 0)); ao = np.where(m, ao * (1 - .55 * np.exp(-dist / .55)), ao)
         for tx, tz, h in s.troncos: q = np.hypot(xx - tx, (zz - tz) * 1.5); ao = ao * (1 - .50 * np.exp(-(q / (.085 * h))**2) - .20 * np.exp(-(q / (.30 * h))**2))
         terra, pedra, tom = s.mascaras(xx, zz); pv = v_de(zz, yy - s.cam(xx)); os.makedirs(PECAS, exist_ok=True); k = 0
-        for a in np.arange(s.x0, s.x1, bloco):
-            i = np.where((X >= a - 1e-6) & (X <= a + bloco + 1e-6))[0]
+        for a, fim in [(a, min(a + bloco, q)) for p, q in (trechos or [(s.x0, 1e9)]) for a in np.arange(p, min(q, s.x1), bloco)]:              # trechos: nas fases compridas, só os lugares onde se para
+            i = np.where((X >= a - 1e-6) & (X <= fim + 1e-6))[0]
             if len(i) < 2: continue
             c = np.s_[:, i[0]:i[-1] + 1]; P = np.stack([xx[c], yy[c], zz[c]], -1); N = np.stack([nx[c], np.ones_like(nx[c]), nz[c]], -1); N /= np.linalg.norm(N, axis=-1, keepdims=True); M = Malha(); M.soma(P.reshape(-1, 3), faces_grade(len(Z), len(i)), np.stack([tom[c], pv[c]], -1).reshape(-1, 2), ao=ao[c].ravel(), traco=terra[c].ravel(), livre=pedra[c].ravel(), N=N.reshape(-1, 3)); f = M.f[0]; t = P.reshape(-1, 3)[f]; f2 = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); M.f[0] = np.where((f2[:, 1] < 0)[:, None], f[:, ::-1], f); grava_glb(os.path.join(PECAS, f'chao_{s.nome}_{k:02d}.glb'), [('chao', M)], nome=f'chao{k}'); k += 1
         s.n_chao = k
