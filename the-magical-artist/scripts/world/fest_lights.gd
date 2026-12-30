@@ -57,11 +57,22 @@ func _ready() -> void:
 		_multi(t.size(), _vul, QuadMesh.new(), func(mm: MultiMesh, i: int) -> void: var q: Array = t[i]; mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, deg_to_rad(q[5])) * Basis.from_scale(Vector3(q[3], q[4], 1)), Vector3(q[0], q[1], q[2]))); mm.set_instance_custom_data(i, Color(fposmod(q[0] * 0.377, 1.0), q[6] / 8.0, float(q[3]) / q[4], 0)))
 	for q: Array in _d.get("luzes", []): var o := Node.new(); add_child(o); _chao.append([o, Vector3(q[0], q[1], q[2]), float(q[3])])
 	_hora()
-	_manda()
+	_casas(); _manda()
 
 func _exit_tree() -> void:
 	for q in _chao: NightLight.tira(q[0])
 	RenderingServer.global_shader_parameter_set("luz_cor", Vector4(1.12, 0.84, 0.50, 1.0))
+
+## Os olhos das casas acendem e apagam com as lanternas: as peças da festa dividem dois materiais só dela.
+func _casas() -> void:
+	var w := get_parent() as WorldLevel; if w == null: return
+	for n: String in w.pecas:
+		if not n.begins_with("casa_"): continue
+		for mi: MeshInstance3D in w.pecas[n]:
+			var de: Material = mi.get_surface_override_material(0); if de == null: de = mi.mesh.surface_get_material(0)
+			if not _mat_casas.has(de): _mat_casas[de] = de.duplicate()
+			mi.set_surface_override_material(0, _mat_casas[de])
+var _mat_casas := {}
 
 static func _trechos(l: Array, x: Callable) -> Array:
 	var g := {}
@@ -82,6 +93,7 @@ func _fios(p: PackedVector3Array) -> void:
 	var no := MeshInstance3D.new(); no.mesh = me; no.material_override = m; no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(no)
 
 func _process(dt: float) -> void:
+	if not is_visible_in_tree(): return                                    # ele está dentro da casa de chá
 	_passo = fposmod(_passo + dt * TAU * ritmo * 0.5, TAU)
 	if _pulso > 0.0: _pulso = maxf(_pulso - dt * (2.2 + 2.0 * _pulso), 0.0); _sujo = true
 	_espera -= dt
@@ -93,6 +105,7 @@ func _manda() -> void:
 	_sujo = false; var a := tom_a.srgb_to_linear(); var b := tom_b.srgb_to_linear(); var va := Vector3(a.r, a.g, a.b); var vb := Vector3(b.r, b.g, b.b); var f := brilho * (1.0 + 0.5 * _pulso)
 	for m: ShaderMaterial in [_lan, _vul]: m.set_shader_parameter("cor_a", va); m.set_shader_parameter("cor_b", vb); m.set_shader_parameter("forca", brilho); m.set_shader_parameter("pulso", _pulso); m.set_shader_parameter("sorri", rosto)
 	_vul.set_shader_parameter("danca", _danca)
+	for m: ShaderMaterial in _mat_casas.values(): m.set_shader_parameter("lume", clampf(brilho, 0.0, 1.0))
 	for i in 2: _hal[i].set_shader_parameter("cor", tom_b if i else tom_a); _hal[i].set_shader_parameter("forca", f * 0.62)
 	var claro := maxf(maxf(tom_a.r, tom_a.g), maxf(tom_a.b, 0.01)); var l := Vector3(tom_a.r, tom_a.g, tom_a.b) / claro; RenderingServer.global_shader_parameter_set("luz_cor", Vector4(lerpf(0.42, 1.14, l.x), lerpf(0.42, 1.10, l.y), lerpf(0.34, 1.16, l.z), 1.0) * (0.9 + 0.25 * _pulso))
 	_chao.sort_custom(func(p: Array, q: Array) -> bool: return absf(p[1].x - _x) < absf(q[1].x - _x))                       # as seis mais perto; as outras duas do jogo ficam livres

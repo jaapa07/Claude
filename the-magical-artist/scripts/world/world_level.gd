@@ -5,7 +5,7 @@ extends Node3D
 const RAMPAS := ["8e2f6b", "e0568f", "ffc3d9", "a85a1e", "f2b02c", "ffef9e", "2b5a5c", "5f9a55", "b4d272", "23485a", "3f7d62", "93c47a", "3a2f66", "7a63a8", "d0aedb",
 	"8a86b8", "e6dcef", "ffffff", "05060f", "12267a", "3d8cff", "7a4a32", "c98f45", "f5d98f", "123a46", "2f6f5c", "86b86a", "3f6a2e", "86ab42", "dfe486"]
 const BLOCO := 16.0
-const SEM_SOMBRA := ["palco", "barraca_peixe", "barraca_mascaras", "casa_cha", "roda"]      # abertos por dentro: o sol baixo apagaria o que se guarda neles
+const SEM_SOMBRA := ["palco", "barraca_peixe", "barraca_mascaras", "casa_cha", "roda", "tambor"]      # abertos por dentro: o sol baixo apagaria o que se guarda neles
 
 var dados := {}
 var limites := Vector2.ZERO

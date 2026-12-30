@@ -39,6 +39,7 @@ def festa():
     P('ponte', 41, 0, 0, .98, y=.86); t = np.linspace(-1, 1, 13); [f.caixa(41 + a * 2.75, .86 + .54 * (1 - a * a) - .13, 0, .50, .4, 3.0) for a in t]
     for x in (37.8, 44.4): T('mastro', x, -3.2, 0 if x < 41 else 180, 1.)
     cordao(topo(37.8), topo(44.4), .8, 1, 1.0); cordao(topo(44.4), topo(51.0, -4.4), .8, 2); cordao((33.6, 6.9, -2.9), topo(37.8), .5, 2)
+    lant.extend([x, .42, z, .20, 1] for x, z in ((40.0, 1.95), (42.0, 1.75), (42.3, -2.6), (40.2, -4.4), (41.5, -7.4), (40.0, -10.6)))                        # as que alguém soltou no canal
     # ---- 3. a praça: pescar peixe pintado, o palco do tambor com a roda na frente, a parede de máscaras e a mesa
     T('barraca_peixe', 54.2, -4.2, 6, 1.08, 'barraca_peixe'); T('palco', 68.0, -7.0, 0, 1.12, 'palco'); py = f.pecas[-1][2] + 1.05 * 1.12; P('tambor', 68.0, -6.75, 0, 1.0, y=py, marca='tambor'); f.marcos['baquetas'] = [68.0, py, -5.1, 0]
     P('roda', 68.0, 0, 0, 1.0, marca='roda'); [lant.append([68 + x, 1.5 + .42, z, .22, 1]) for x, z in ((-4.9, -2.3), (-3.3, -3.0), (3.3, -3.0), (4.9, -2.3))]
@@ -79,6 +80,6 @@ def festa():
     for x in np.r_[np.arange(-13, 30, 7.), np.arange(48, 118, 9.), np.arange(124, 148, 6.)]: C(str(g.choice(ms_ + fl)), x + g.uniform(0, 2), g.uniform(5.5, 6.2), g.uniform(.7, 1.05), 0, g.uniform(.28, .40), .8)
     Z = lambda nome, a, b, **k: dict(dict(nome=nome, x=[a, b], fundo='bg_festa', nevoa=[.80, .42, .46, .82], sombra=[.40, .34, .66], sol=[1., .80, .66], alcance=[-10, -40], bruma=.55, copas=0., cam=[11.0, 4.3, 2.05]), **k)
     f.zonas = [Z('Estrada das Bandeirinhas', -16, 30), Z('Portão da Festa', 30, 49, cam=[11.2, 4.2, 2.2]), Z('Praça da Festa', 49, 91, nevoa=[.70, .34, .48, .82], cam=[11.8, 4.6, 2.35]), Z('Rua das Janelas', 91, 109, nevoa=[.62, .32, .50, .82]), Z('Casa de Chá', 109, 122, nevoa=[.54, .32, .54, .82]), Z('Atrás da Casa', 122, 150, nevoa=[.40, .30, .56, .85], sol=[.80, .74, .92], sombra=[.32, .32, .64], cam=[10.6, 4.2, 1.95])]
-    f.festa = dict(hora=.10, horas=[[-6, .10], [28, .26], [50, .44], [92, .54], [124, .70], [140, .74]], lanternas=lant, vultos=vult, cordoes=cord, luzes=luz); f.chao(); f.grava(); print('lanternas', len(lant), 'janelas', len(vult), 'cordões', len(cord))
+    f.festa = dict(hora=.10, horas=[[-6, .10], [28, .26], [50, .44], [92, .54], [124, .60], [140, .62]], lanternas=lant, vultos=vult, cordoes=cord, luzes=luz); f.chao(1.); f.grava(); print('lanternas', len(lant), 'janelas', len(vult), 'cordões', len(cord))
 
 if __name__ == '__main__': festa()

@@ -3,7 +3,7 @@
 Quem escreve a missão usa estes x. O cenário pode ficar mais bonito, mas os x não mudam. Os nomes em `código` estão em `mundo.marcos`. Feito por `tools/arte/nivel_festa.py` (fase), `tools/arte/festa.py` (peças) e `tools/arte/mascaras_festa.py` (máscaras).
 
 - Dá para andar de x = -11 a 147. Alturas são do chão do caminho. Não há degrau nem buraco obrigatório: o canal tem ponte.
-- A noite cai sozinha conforme ele anda (0,10 na estrada, 0,74 no fim) e nunca volta. Para a missão mandar na hora: `mundo.festa.anoitece = false` e depois `mundo.noite(k, seg)`.
+- A noite cai sozinha conforme ele anda (0,10 na estrada, 0,62 no fim) e nunca volta. Para a missão mandar na hora: `mundo.festa.anoitece = false` e depois `mundo.noite(k, seg)`.
 
 | Marco | x | z | altura | O que há e o que cabe ali |
 |---|---|---|---|---|
@@ -43,4 +43,4 @@ Mudam todas juntas: lanternas, janelas e a luz que elas jogam no chão. Tudo vol
 
 ## Peças soltas para a cena (`WorldKit.peca`)
 - `baquetas`: o par, com o cabo na origem.
-- `interior_cha`: o cômodo, para `RoomLevel.sala("interior_cha", origem, 6.5)`. São 13 x 6 m, com x de -6,5 a 6,5. A entrada fica à esquerda (x = -5,5). A mesa do chá fica em (0; -0,9), com a máscara em branco sobre um pano em (-0,15; 0,47; -0,82). O lugar do Mascareiro é (0; -1,95), atrás da mesa, e o do Sakray é (-0,6; 0,15). A bancada em que ele faz as máscaras fica em (4,6; -2,65), e o armário fechado, em (5,7; 0,15).
+- `interior_cha`: o cômodo, para `RoomLevel.sala("interior_cha", origem, 6.5, Color("ffc27a"), 0.7)`. São 13 x 6 m, com x de -6,5 a 6,5. A entrada fica à esquerda (x = -5,5). A mesa do chá fica em (0; -0,9), com a máscara em branco sobre um pano em (-0,15; 0,47; -0,82). O lugar do Mascareiro é (0; -1,95), atrás da mesa, e o do Sakray é (-0,6; 0,15). A bancada em que ele faz as máscaras fica em (4,6; -2,65), e o armário fechado, em (5,7; 0,15).

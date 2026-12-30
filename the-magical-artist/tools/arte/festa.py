@@ -19,7 +19,10 @@ class Festa(Peca):
     def mascara(s, k, c, tam=.4, r=None, fundo=.16, liv=0.):
         """Máscara recortada pelo contorno da pintura, com um pouco de volume. `tam` = altura."""
         C = np.array(CONT.get(str(k)) or [[.5 + .42 * np.cos(a), .5 + .47 * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 20, endpoint=False)]); n = len(C); m = C.mean(0); U = np.vstack([[m], m + (C - m) * .55, C]); z = np.r_[fundo, np.full(n, fundo * .78), np.zeros(n)] * tam; P = np.stack([(U[:, 0] - .5) * tam, (.5 - U[:, 1]) * tam, z], -1); r = np.eye(3) if r is None else r
-        i = np.arange(n); j = (i + 1) % n; F = np.vstack([np.stack([0 * i, 1 + i, 1 + j], 1), np.stack([1 + i, 1 + n + i, 1 + n + j], 1), np.stack([1 + i, 1 + n + j, 1 + j], 1)]); a, b, d = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; F = np.where((np.cross(b - a, d - a)[:, 2] < 0)[:, None], F[:, ::-1], F)
+        i = np.arange(n); j = (i + 1) % n
+        if tam < .60: U, P = np.delete(U, i + 1, 0), np.delete(P, i + 1, 0); F = np.stack([0 * i, 1 + i, 1 + j], 1)                  # as pequenas: um leque só
+        else: F = np.vstack([np.stack([0 * i, 1 + i, 1 + j], 1), np.stack([1 + i, 1 + n + i, 1 + n + j], 1), np.stack([1 + i, 1 + n + j, 1 + j], 1)])
+        a, b, d = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; F = np.where((np.cross(b - a, d - a)[:, 2] < 0)[:, None], F[:, ::-1], F)
         s.Q.soma(P @ np.asarray(r).T + np.asarray(c, float), F, (U * .97 + .015 + [k % 4, k // 4]) / [4, 2], livre=liv, traco=.8)
     def grava(s, nome, chao=True, alc=.9):
         LANT[nome] = s.lant; VULTOS[nome] = s.vul; s.sombra(chao, alc); grava_glb(os.path.join(Ce.PASTA, nome + '.glb'), [('mundo', s.M)] + ([('mascaras', s.Q)] if s.Q.nv else []), nome=nome)
@@ -28,11 +31,11 @@ class Festa(Peca):
 # ================================================================ jeito das casas daqui: empena de frente, telha verde-azulada, madeira escura e laca
 def aguas(p, w, d, sobe, y0, cz=0., bico=.35, passo=.46, eixo='z', mat='cera', cume=True, cx=0.):
     """Telhado de duas águas em malha só, com as canas na própria superfície. eixo 'z' = empena para a frente; 'x' = beiral para a frente."""
-    n = max(4, int(round((d if eixo == 'z' else w) / passo))); L, meio = (d, w / 2) if eixo == 'z' else (w, d / 2); u = np.concatenate([[k / n, (k + .30) / n, (k + .5) / n, (k + .70) / n] for k in range(n)] + [[1.]]); alto = np.concatenate([[0, .015, .075, .015]] * n + [[0]]); t = np.linspace(0, 1, 6)
-    T, A = np.meshgrid(t, u, indexing='ij'); H = np.repeat(alto[None], 6, 0); l = (A - .5) * L; y = y0 + sobe * (1 - T)**1.45 + bico * np.abs(2 * A - 1)**3 * (.3 + .7 * T) + .12 * T**4 + H; M = lambda s, y, k=1.: np.stack([s * T * meio * k + cx, y, l + cz], -1) if eixo == 'z' else np.stack([l + cx, y, s * T * meio * k + cz], -1)
+    n = max(4, int(round((d if eixo == 'z' else w) / passo))); L, meio = (d, w / 2) if eixo == 'z' else (w, d / 2); u = np.concatenate([[k / n, (k + .5) / n] for k in range(n)] + [[1.]]); alto = np.concatenate([[0, .08]] * n + [[0]]); t = np.linspace(0, 1, 5)
+    T, A = np.meshgrid(t, u, indexing='ij'); H = np.repeat(alto[None], 5, 0); l = (A - .5) * L; y = y0 + sobe * (1 - T)**1.45 + bico * np.abs(2 * A - 1)**3 * (.3 + .7 * T) + .12 * T**4 + H; M = lambda s, y, k=1.: np.stack([s * T * meio * k + cx, y, l + cz], -1) if eixo == 'z' else np.stack([l + cx, y, s * T * meio * k + cz], -1)
     for s in (1, -1):
-        P = M(s, y); p.grade(mat, P, np.stack([A * L, T * np.hypot(meio, sobe)], -1), orienta=(P - [0, 1.5, 0]).reshape(-1, 3), ao=(.62 + .38 * T).ravel()); q = np.s_[:, ::4]; B = M(s, y - H - .13)[q]; p.grade('madeira', B, np.stack([A[q] * L, T[q] * 2], -1), orienta=(B + [0, .6, 0]).reshape(-1, 3), ao=.5); E = np.stack([P[-1, ::4], B[-1]]); p.grade('laca', E, np.stack([np.tile(u[::4] * L, (2, 1)), np.repeat([[0.], [.16]], len(u[::4]), 1)], -1), orienta=(E - (np.array([s, 0, 0]) if eixo == 'z' else np.array([0, 0, s]))).reshape(-1, 3))
-        for k in ((-1,) if eixo == 'z' else (0, -1)): c = (P[:, k] + B[:, k]) / 2; p.tub('laca', c, [.10] * 6, 6, quina=4, frente=(0, 0, 1) if eixo == 'z' else (1, 0, 0))
+        P = M(s, y); p.grade(mat, P, np.stack([A * L, T * np.hypot(meio, sobe)], -1), orienta=(P - [0, 1.5, 0]).reshape(-1, 3), ao=(.62 + .38 * T).ravel()); q = np.s_[:, ::2]; B = M(s, y - H - .13)[q]; p.grade('madeira', B, np.stack([A[q] * L, T[q] * 2], -1), orienta=(B + [0, .6, 0]).reshape(-1, 3), ao=.5); E = np.stack([P[-1, ::2], B[-1]]); p.grade('laca', E, np.stack([np.tile(u[::2] * L, (2, 1)), np.repeat([[0.], [.16]], len(u[::2]), 1)], -1), orienta=(E - (np.array([s, 0, 0]) if eixo == 'z' else np.array([0, 0, s]))).reshape(-1, 3))
+        for k in ((-1,) if eixo == 'z' else (0, -1)): c = (P[:, k] + B[:, k]) / 2; p.tub('laca', c, [.10] * 5, 6, quina=4, frente=(0, 0, 1) if eixo == 'z' else (1, 0, 0))
     if cume:
         x = np.linspace(-.5, .5, 7); q = np.stack([0 * x + cx, y0 + sobe + .14 + bico * np.abs(2 * x)**3 * .3, x * (L + .2) + cz], -1) if eixo == 'z' else np.stack([x * (L + .2) + cx, y0 + sobe + .14 + bico * np.abs(2 * x)**3 * .3, 0 * x + cz], -1); p.tub('tinta' if mat == 'tinta' else 'madeira', q, .15, 7, frente=(0, 1, 0)); [p.bola('ouro', e, .15, 8, 5) for e in (q[0], q[-1])]
 
@@ -117,14 +120,14 @@ def palco():
     [p.parede('madeira', (s * w / 2, 0, d / 2 if s > 0 else -d / 2), (0, 0, -d * s), (0, .95, 0), 2, 1) for s in (-1, 1)]; p.parede('ouro', (-3.1, 1.05, -1.5), (6.2, 0, 0), (0, 3.0, 0), 4, 3); [p.bloco('madeira', (0, y, -1.45), (6.5, .16, .14)) for y in (1.12, 4.1)]
     for x, z in ((-3.3, -1.4), (3.3, -1.4), (-3.3, 1.45), (3.3, 1.45)): p.tub('laca', [(x, 1.0, z), (x, 4.7, z)], .13, 8, frente=(1, 0, 0)); p.tub('ouro', [(x, 1.1, z), (x, 1.3, z)], .16, 8, False, frente=(1, 0, 0))
     [p.bloco('laca', (0, 4.55, z), (7.4, .22, .18)) for z in (-1.4, 1.45)]; aguas(p, 8.9, 5.0, 1.65, 4.62, eixo='x', bico=.7); empena = Festa(); empena_f(empena, 3.0, 1.15, 5.15, 1.95); aguas(empena, 3.9, 1.5, 1.35, 4.98, 1.55, cume=True); Ce.junta_peca(p, empena); p.mascara(RISONHA, (0, 5.62, 2.08), .92)
-    sorriso(p, 6.4, 4.42, 1.56, .46, 13, .22); p.mascara(RISONHA, (0, 2.85, -1.42), 2.3, fundo=.06); [p.mascara(k, (x, 2.75, -1.40), 1.15, fundo=.08) for k, x in ((OGRO, -2.05), (RAPOSA, 2.05))]
+    sorriso(p, 6.4, 4.42, 1.56, .46, 13, .22); [p.mascara(k, (x, 2.75, -1.40), 1.15, fundo=.08) for k, x in ((OGRO, -2.05), (RAPOSA, 2.05))]
     for x in np.linspace(-3.0, 3.0, 7): abs(x) > .6 and p.lan(x, 3.86, 1.62, .21)
     [p.bloco('pedra', (2.6, .17 + .33 * k, d / 2 + .75 - .32 * k), (1.3, .34, .36), ch=.15) for k in range(2)]; return p
 def tambor():
     """O tambor grande, deitado no cavalete, com o couro virado para a frente. Centro em (0; 1,42; 0), raio 1,12."""
     p = Festa(); c = np.array([0, 1.42, 0]); z = np.linspace(-.85, .85, 7); r = 1.10 + .20 * (1 - (z / .85)**2); p.tub('laca', np.stack([0 * z, 0 * z + c[1], z], -1), r, 20, False, frente=(0, 1, 0)); a = np.linspace(0, 2 * np.pi, 25)
     for s in (1, -1): D = np.stack([np.stack([k * 1.10 * np.cos(a), k * 1.10 * np.sin(a) + c[1], 0 * a + s * .87], -1) for k in (.001, 1)]); p.grade('papel', D, D[..., :2] * .5, orienta=(D - [0, 0, s]).reshape(-1, 3)); p.tub('madeira', D[1], .06, 5, False, frente=(0, 0, 1))
-    [p.bola('ouro', (1.12 * np.cos(b), c[1] + 1.12 * np.sin(b), .80), .055, 5, 3) for b in np.linspace(0, 2 * np.pi, 16, endpoint=False)]; p.mascara(RISONHA, (0, c[1], .885), 1.45, fundo=.004)
+    [p.bola('ouro', (1.12 * np.cos(b), c[1] + 1.12 * np.sin(b), .80), .055, 5, 3) for b in np.linspace(0, 2 * np.pi, 16, endpoint=False)]; p.mascara(RISONHA, (0, c[1], .935), 1.45, fundo=.004)
     for s in (-1, 1): p.bloco('madeira', (s * .95, .42, 0), (.20, 1.0, 1.5), rot(0, 0, s * 20)); p.bloco('madeira', (s * 1.12, .07, 0), (.42, .16, 1.9)); tubo_liso(p, 'ouro', np.stack([s * (1.33 + .13 * np.sin(a)), c[1] + .13 * np.cos(a), 0 * a], -1), .025, 4)
     p.bloco('madeira', (0, .10, 0), (2.2, .14, .20)); return p
 def roda():
@@ -142,7 +145,7 @@ def _barraca(p, w=3.4, d=1.9, h=2.65, listra=('pano', 'papel')):
 def barraca_peixe():
     """Pescar peixe pintado: tanque raso de 2,8 x 1,1 m com a água a 0,62 m (y) e z de 0,25 a 1,35."""
     p = Festa(); _barraca(p, 3.6, 2.0, 2.65, ('papiro_azul', 'papel')); p.bloco('laca', (0, .32, .8), (3.0, .62, 1.3), ch=.08); [p.bloco('madeira', (0, .66, z), (3.1, .10, .10)) for z in (.17, 1.43)]; [p.bloco('madeira', (s * 1.5, .66, .8), (.10, .10, 1.3)) for s in (-1, 1)]; P = np.stack(np.meshgrid(np.linspace(-1.45, 1.45, 5), [.64], np.linspace(.2, 1.4, 4)), -1)[0]; p.grade('cera', P, P[..., [0, 2]] * .6, orienta=(P - [0, 1, 0]).reshape(-1, 3), traco=0)
-    g = R_(3); [p.mascara(PEIXE, (g.uniform(-1.2, 1.2), .66, g.uniform(.38, 1.22)), g.uniform(.30, .46), rot(0, g.uniform(0, 360), 0) @ rot(-90, 0, 0), .05) for _ in range(9)]; p.mascara(PEIXE, (0, 2.22, -.80), 1.35, rot(0, 0, 8), .10); [p.mascara(k, (x, 2.2, -.86), .55) for k, x in ((OKAME, -1.3), (OGRO, 1.3))]
+    g = R_(3); [p.mascara(PEIXE, (g.uniform(-1.2, 1.2), .66, g.uniform(.38, 1.22)), g.uniform(.30, .46), rot(0, g.uniform(0, 360), 0) @ rot(-90, 0, 0), .05) for _ in range(9)]; p.mascara(PEIXE, (0, 4.12, -.62), 2.4, rot(0, 0, 8), .10); [p.bloco('madeira', (x, 3.55, -.72), (.07, 1.1, .05)) for x in (-.6, .6)]; [p.mascara(k, (x, 2.2, -.86), .55) for k, x in ((OKAME, -1.3), (OGRO, 1.3))]
     for i in range(4): x = -1.2 + .8 * i; a = np.linspace(0, 6.283, 11); tubo_liso(p, 'laca', np.stack([x + .11 * np.cos(a), 1.32 + .11 * np.sin(a), 0 * a - .82], -1), .014, 4); p.bloco('laca', (x, 1.10, -.82), (.025, .24, .025))
     [p.lan(x, 2.30, 1.55, .20) for x in (-1.9, 0, 1.9)]; return p
 def barraca_mascaras():
@@ -164,7 +167,7 @@ def mesa_mascara():
 def casa_cha():
     """Casa de chá do Mascareiro: baixa, larga, com a porta redonda no meio (vão de 1,9 m). A única que não sorri: a boca é a porta."""
     p = Festa(); w, d = 7.4, 3.8; z = d / 2; p.bloco('pedra', (0, .14, 0), (w + .7, .34, d + .9), ch=.2); corpo(p, w, d, .30, 2.7, frac=.34); aguas(p, w + 2.0, d + 3.0, 1.9, 2.85, .1, eixo='x', bico=.55); [empena_lado(p, s * w / 2, d, 1.7, 2.95) for s in (-1, 1)]
-    a = np.linspace(-.62, np.pi + .62, 25); q = np.stack([1.12 * np.cos(a), 1.32 + 1.12 * np.sin(a), 0 * a + z + .10], -1); D = np.stack([np.stack([0 * a, 0 * a + 1.32, 0 * a + z + .03], -1), q - [0, 0, .06]]); p.grade('janela', D, D[..., :2], orienta=(D - [0, 0, 1]).reshape(-1, 3), ao=.6); tubo_liso(p, 'madeira', q, .11, 7); [p.bloco('madeira', (x, 1.2, z + .06), (.05, 1.9, .04)) for x in (-.5, 0, .5)]
+    a = np.linspace(-.62, np.pi + .62, 25); q = np.stack([1.12 * np.cos(a), 1.32 + 1.12 * np.sin(a), 0 * a + z + .10], -1); D = np.vstack([q, q[:1]]); D = np.stack([0 * D + [0, 1.32, z + .04], D - [0, 0, .06]]); p.grade('janela', D, D[..., :2], orienta=(D - [0, 0, 1]).reshape(-1, 3), ao=.6); tubo_liso(p, 'madeira', q, .11, 7); [p.bloco('madeira', (x, 1.2, z + .06), (.05, 1.9, .04)) for x in (-.5, 0, .5)]
     for i in range(4): u, v = np.meshgrid(np.linspace(0, 1, 3), np.linspace(0, 1, 4)); X = -.95 + (i + .04 + .92 * u) * .475; P = np.stack([X, 2.28 - v * .72 * (1 + .0 * u) + 0 * X, z + .20 + .03 * np.sin(u * 5 + i) * v], -1); p.grade('papiro_azul', P, np.stack([X, v], -1), orienta=(P - [0, 0, 1]).reshape(-1, 3), liv=(v * .5).ravel())
     caixilho(p, -2.45, 1.75, z, 1.7, 1.35, 4, 3, 1); caixilho(p, 2.45, 1.75, z, 1.7, 1.35, 4, 3, 0); p.bloco('madeira', (0, .34, z + .70), (w, .12, 1.2)); [p.bloco('pedra', (0, .10, z + 1.5), (1.8, .22, .6), ch=.2)]; [p.tub('laca', [(x, .3, z + 1.15), (x, 2.75, z + 1.15)], .09, 7, frente=(1, 0, 0)) for x in (-3.5, -1.35, 1.35, 3.5)]; p.bloco('laca', (0, 2.72, z + 1.15), (7.4, .14, .14))
     p.bola('tinta', (0, 5.12, .1), (.46, .36, .40), 12, 7); p.tub('tinta', [(.38, 5.08, .1), (.62, 5.16, .1), (.72, 5.34, .1)], [.10, .07, .05], 6); b = np.linspace(0, np.pi, 9); tubo_liso(p, 'ouro', np.stack([.36 * np.cos(b), 5.33 + .36 * np.sin(b), 0 * b + .1], -1), .035, 5); p.bola('ouro', (0, 5.51, .1), .07, 6, 4)
@@ -184,11 +187,11 @@ def banquinho():
 
 def interior_cha():
     """A casa de chá por dentro. 13 x 6 m, x de -6,5 a 6,5, z de -3,4 a 2,6. Entrada à esquerda. Mesa do chá em (0; -0,9), máscaras em volta."""
-    p = Festa(); g = R_(11); z = -3.4; h = 3.2; Ce.piso_tatame(p, -4.5, 6.3, -3.4, 2.0); p.bloco('madeira', (0, -.10, 2.5), (13.6, .2, 1.0)); [p.bloco('madeira', (-5.5, -.05, zz), (2.0, .10, .52), ch=.08) for zz in np.arange(-3.1, 2.1, .56)]
+    p = Festa(); g = R_(11); z = -3.4; h = 3.2; Ce.piso_tatame(p, -4.5, 6.3, -3.4, 2.0); p.bloco('madeira', (0, -.10, -.7), (13.4, .06, 6.0)); p.bloco('madeira', (0, -1.0, 3.02), (22, 1.9, .10)); p.bloco('madeira', (0, -.10, 2.5), (13.6, .2, 1.0)); [p.bloco('madeira', (-5.5, -.05, zz), (2.0, .10, .52), ch=.08) for zz in np.arange(-3.1, 2.1, .56)]
     p.parede('laca', (-6.5, 0, z), (13, 0, 0), (0, h, 0), 13, 6); p.parede('laca', (-6.5, 0, 2.0), (0, 0, -5.4), (0, h, 0), 6, 5); p.parede('laca', (6.5, 0, z), (0, 0, 5.4), (0, h, 0), 6, 5); p.parede('madeira', (-6.5, h, z + .02), (13, 0, 0), (0, 3.4, 0), 8, 4); [p.parede('madeira', (x, h, 2.0 if x < 0 else z), (0, 0, -5.4 if x < 0 else 5.4), (0, 3.4, 0), 5, 4) for x in (-6.5, 6.5)]
     [p.bloco('madeira', (x, h / 2, z + .08), (.20, h, .20)) for x in (-6.4, -3.6, 3.6, 6.4)]; [p.bloco('madeira', (0, y, z + .09), (13, .18, .18)) for y in (.10, h - .05)]; [p.bloco('madeira', (x, h, -.7), (.18, .24, 5.6)) for x in (-6.4, -3.6, 0, 3.6, 6.4)]
     # a janela redonda no meio, com a noite da festa lá fora, e o cordão de máscaras que cobre a parede
-    a = np.linspace(0, 2 * np.pi, 33); D = np.stack([np.stack([k * 1.05 * np.cos(a), 1.75 + k * 1.05 * np.sin(a), 0 * a + z + .04], -1) for k in (.001, 1)]); p.grade('janela', D, D[..., :2], orienta=(D - [0, 0, 1]).reshape(-1, 3)); tubo_liso(p, 'madeira', np.stack([1.08 * np.cos(a), 1.75 + 1.08 * np.sin(a), 0 * a + z + .10], -1), .09, 7); [p.bloco('madeira', (x, 1.75, z + .08), (.045, 2 * np.sqrt(1.1 - x * x), .04)) for x in (-.62, -.2, .2, .62)]; p.bloco('madeira', (0, 1.75, z + .08), (2.05, .045, .04)); p.L.append([0, 1.75, z + .4, 1.9])
+    a = np.linspace(0, 2 * np.pi, 33); D = np.stack([np.stack([k * 1.05 * np.cos(a), 1.75 + k * 1.05 * np.sin(a), 0 * a + z + .04], -1) for k in (.001, 1)]); p.grade('janela', D, D[..., :2], orienta=(D - [0, 0, 1]).reshape(-1, 3)); tubo_liso(p, 'madeira', np.stack([1.08 * np.cos(a), 1.75 + 1.08 * np.sin(a), 0 * a + z + .10], -1), .09, 7); [p.bloco('madeira', (x, 1.75, z + .08), (.045, 2 * np.sqrt(1.1 - x * x), .04)) for x in (-.62, -.2, .2, .62)]; p.bloco('madeira', (0, 1.75, z + .08), (2.05, .045, .04))
     for x0 in (-5.7, 1.62):
         for i in range(9 if x0 > 0 else 8):
             for j in range(4):
@@ -198,12 +201,12 @@ def interior_cha():
     for x, zz in ((-.75, -.65), (.1, -1.25), (.42, -.62)): p.tub('cera', [(x, .43, zz), (x, .47, zz), (x, .55, zz)], [.05, .09, .10], 9, False, frente=(1, 0, 0)); p.tub('ouro', [(x, .515, zz), (x, .52, zz)], .088, 9, frente=(1, 0, 0))
     p.bloco('pano', (-.15, .435, -.82), (.62, .02, .50), rot(0, 6, 0), ch=.02); p.mascara(LISA, (-.15, .47, -.82), .42, rot(-90, 0, 4), .2); [p.bloco('papiro_azul', (x, .06, zz), (.72, .12, .68), ch=.35) for x, zz in ((-.6, .15), (.6, .15), (0, -1.95))]
     # estantes de potes, bancada em que ele faz as máscaras, armário fechado e o banquinho que falta
-    for x0 in (-5.55,): [p.bloco('madeira', (x0, .55 + .55 * k, -1.0), (.40, .05, 2.6)) for k in range(4)]; [p.tub(('cera', 'laca', 'papiro_azul', 'papel')[(i + k) % 4], [(x0, .58 + .55 * k, -2.0 + .42 * i), (x0, .72 + .55 * k, -2.0 + .42 * i), (x0, .86 + .55 * k, -2.0 + .42 * i)], [.10, .14, .08], 7, frente=(1, 0, 0)) for i in range(6) for k in range(4) if g.random() < .8]
+    for x0 in (-5.55,): [p.bloco('madeira', (x0, .55 + .55 * k, -1.0), (.40, .05, 2.6)) for k in range(4)]; [p.tub(('cera', 'laca', 'papiro_azul', 'papel')[(i + k) % 4], [(x0, .58 + .55 * k, -2.0 + .42 * i), (x0, .72 + .55 * k, -2.0 + .42 * i), (x0, .86 + .55 * k, -2.0 + .42 * i)], [.10, .14, .08], 9, frente=(1, 0, 0)) for i in range(6) for k in range(4) if g.random() < .8]
     p.bloco('madeira', (4.6, .82, -2.65), (2.6, .09, .85)); [p.bloco('madeira', (x, .40, zz), (.10, .80, .10)) for x in (3.45, 5.75) for zz in (-2.95, -2.35)]; [p.mascara(LISA, (3.8 + .55 * i, .95, -2.60), .40, rot(-58, 0, g.uniform(-12, 12))) for i in range(3)]; [p.tub('madeira', [(5.5 + .06 * k, .87, -2.6), (5.56 + .09 * k, 1.2, -2.7)], .014, 4) for k in range(4)]; p.tub('cera', [(5.58, .87, -2.62), (5.58, 1.02, -2.62)], [.08, .09], 8, frente=(1, 0, 0))
     p.bloco('madeira', (5.7, .70, .15), (.9, 1.4, .95)); p.bloco('laca', (5.23, .70, .15), (.03, 1.2, .80)); p.bloco('ouro', (5.20, .75, .15), (.03, .16, .10)); p.bloco('pano', (5.7, 1.46, .15), (.7, .12, .7), ch=.4)
-    for x, zz in ((-3.0, -2.75), (2.75, -2.75), (-4.8, .9)): p.bloco('madeira', (x, .04, zz), (.42, .08, .42)); p.bloco('lanterna', (x, .38, zz), (.30, .58, .30), ch=.05); [p.bloco('madeira', (x + q, .38, zz + r), (.035, .66, .035), traco=.4) for q in (-.16, .16) for r in (-.16, .16)]; p.L.append([x, .4, zz + .2, 1.1])
+    for x, zz in ((-3.0, -2.75), (2.75, -2.75), (-4.8, .9)): p.bloco('madeira', (x, .04, zz), (.42, .08, .42)); p.bloco('lanterna', (x, .38, zz), (.30, .58, .30), ch=.05); [p.bloco('madeira', (x + q, .38, zz + r), (.035, .66, .035), traco=.4) for q in (-.16, .16) for r in (-.16, .16)]; x > -4 and p.L.append([x, .4, zz + .2, 1.2])
     for x, y, zz, r in ((-1.9, 2.55, -1.6, .26), (1.9, 2.55, -1.6, .26)): p.lanterna((x, y, zz), r, .45)
-    return p
+    p.L = [l for l in p.L if l[1] < 1] + [[0, 2.3, -1.4, 1.6]]; return p                      # três luzes e só
 
 FASES = ['casa_riso', 'casa_vulto', 'casa_torta', 'portao_festa', 'mastro', 'boneco', 'palco', 'tambor', 'roda', 'baquetas', 'barraca_peixe', 'barraca_mascaras', 'mesa_mascara', 'casa_cha', 'carroca', 'banquinho', 'interior_cha']; SOLTAS = ('baquetas', 'roda')
 if __name__ == '__main__':

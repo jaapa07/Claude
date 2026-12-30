@@ -23,7 +23,7 @@ void fragment() {
 		float br = sin(t + 0.5) * m;
 		for (float l = -1.0; l < 2.0; l += 2.0) {
 			float alto = 0.5 + 0.5 * br * l; vec2 om = vec2(0.075 * l, 0.645), co = mix(vec2(0.135 * l, 0.47), om + vec2(0.125 * l, mix(-0.09, 0.06, alto)), m), ma = mix(vec2(0.05 * l, 0.40), co + vec2(mix(0.02, 0.05, alto) * l + 0.07 * br, mix(0.02, 0.17, alto)), m);
-			corpo = min(corpo, min(cap(p, om, co, 0.046), cap(p, co, ma, 0.026))); vec2 me = mix(co, ma, 0.35); corpo = min(corpo, cap(p, me, me - vec2(0.012 * l + 0.05 * cos(t) * m, 0.115), 0.040));
+			corpo = min(corpo, min(cap(p, om, co, 0.046), cap(p, co, ma, 0.020))); vec2 me = mix(co, ma, 0.45), q = p - me; float cai = 0.21; q.x += q.y * 0.18 * l - 0.05 * cos(t) * m * q.y / cai; corpo = min(corpo, min(length(p - ma - vec2(0.0, 0.015)) - 0.030, max(max(abs(q.x + 0.012 * l) - mix(0.030, 0.082, clamp(-q.y / cai, 0.0, 1.0)), q.y - 0.02), -q.y - cai)));
 		}
 		vec2 c = p - vec2(0.0, 0.87); corpo = min(corpo, min(length(c) - 0.105, length(c - vec2(s > 0.45 ? 0.0 : 0.09, 0.12)) - (s > 0.45 ? 0.050 : 0.036)));
 		d = min(d, corpo * h);

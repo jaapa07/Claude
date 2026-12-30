@@ -49,8 +49,8 @@ static func mascaras() -> ShaderMaterial:
 	if not _mats.has("mascaras"): var m: ShaderMaterial = material(true).duplicate(); m.set_shader_parameter("quadros", load("res://assets/environments/mascaras.webp")); m.set_shader_parameter("claro", 0.95); _mats["mascaras"] = m
 	return _mats["mascaras"]
 static func sem_traco(nome: String) -> ShaderMaterial:
-	var k := "longe_" + nome
-	if not _mats.has(k): var b := pintado(nome); var m: ShaderMaterial = (b if b else material()).duplicate(); m.next_pass = null; _mats[k] = m
+	var b := pintado(nome); var k := "longe_" + (nome if b else "")
+	if not _mats.has(k): var m: ShaderMaterial = (b if b else material()).duplicate(); m.next_pass = null; _mats[k] = m
 	return _mats[k]
 
 ## `variante` escolhe entre as pinturas da peça (a mesma casa com outra cara).
