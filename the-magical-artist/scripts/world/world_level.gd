@@ -161,7 +161,7 @@ func _pecas() -> void:
 		mi.position = Vector3(p[1], p[2], p[3])
 		mi.rotation_degrees.y = p[4]
 		mi.scale = Vector3.ONE * p[5]
-		if dados.has("festa") and p[3] < -11.5: mi.set_surface_override_material(0, WorldKit.sem_traco(p[0]))      # lá atrás o contorno não se vê, mas custa o dobro
+		if (dados.has("festa") or PostFx.celular()) and p[3] < -11.5: mi.set_surface_override_material(0, WorldKit.sem_traco(p[0]))      # lá atrás o contorno não se vê, mas custa o dobro
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if p[3] > -13.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if p[0] in SEM_SOMBRA: mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if not pecas.has(p[0]): pecas[p[0]] = []

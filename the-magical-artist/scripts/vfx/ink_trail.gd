@@ -63,7 +63,7 @@ func _process(dt: float) -> void:
 		var k := 0
 		while k < _t.size() and _agora - _t[k] > vida: k += 1
 		if k > 0: _tira(k)
-	_im.clear_surfaces(); var n := _p.size()
+	var n := _p.size(); if _im.get_surface_count() > 0: _im.clear_surfaces()
 	if n < 2 or desvanece >= 1.0: return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null: return
