@@ -29,7 +29,7 @@ var _aviso_q := 0.0
 
 ## `sombra_`: em vez de roupa, a silhueta quebrada das sombras de gente. `masc`: 0 a 4 (MASCARAS), ou -1 sem máscara.
 func _init(quem := "festeira", masc := -1, roupa := 0, pele := 0, sombra_ := false) -> void:
-	if not _cenas.has(quem): _cenas[quem] = load(PASTA + quem + ".glb")
+	if _cenas.get(quem) == null: _cenas[quem] = load(PASTA + quem + ".glb")
 	qual = quem; modelo = (_cenas[quem] as PackedScene).instantiate(); add_child(modelo); var mapa: Texture2D = null if sombra_ else load(PASTA + quem + "_mapa.png")
 	for m in InkMaterials.malhas(modelo):
 		m.extra_cull_margin = 1.5
