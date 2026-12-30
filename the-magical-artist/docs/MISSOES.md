@@ -124,6 +124,12 @@ O lobo, as sombras e as páginas de papel vivem em `scripts/story/troupe.gd` (`m
 | `gate_knock` | bater n vezes no portão ou no sino: `x`, `z`, `alvo`, `n`, `som`, `dica`, `falas: {"1": [...]}` |
 | `gate_open`, `gate_shut` | um portão se abre e o povo entra (`portao`, `ids`, `antes`, `meio`, `depois`, `fecha`); fecha à vista (`portao`, `golem`) |
 | `golem_gift`, `guard_room`, `red_debut`, `red_end` | cenas do capítulo 7 |
+| `door_fight` | luta com portas de correr (capítulo 8): `arena`, `portas: ["t1"]` (do bloco `portas` da fase; vazio = todos caem do teto), `levas: [{quem: [[tipo, porta ou "", dx]], ritmo, sobra, voz, volta (segundos até a porta pintada esperar de novo), repete, descanso}]`, `prontas` (já dá para pintar na primeira leva), `chefe: {x, vida, foge, fase}`, `guarda: {palco, id, x, y, z, levou}` (o desenho que o Contrarregra tenta tirar), `avisos: [{quem, texto, leva / feitas / porta / estado}]`. O que cada desenho faz está em `scripts/world/door_power.gd` |
+| `shadow_play` | uma peça no papel aceso: `palco` (nome; continua de pé entre passos), `onde: [x, altura, z]`, `tam`, `cena` (0 palco, 1 estrada, 2 janela), `redonda`, `lugar`, `cam` e `faz: [[verbo, ...]]`; os verbos são as funções `_v_...` do arquivo (`luz`, `poe`, `anda`, `pinta`, `plateia`, `fala`...). Os bonecos vêm de `data/palco.json` |
+| `false_doors` | o corredor que mente: `rodadas: [[certa, [três desenhos]]]`, `errou`, `certa`, `monstros` (quem sai da porta errada) |
+| `ink_rain` | atravessar a chuva pintando guarda-chuvas: `de`, `ate`, `pontos`, `dura`, `monstros: {"1": [[tipo, x, z]]}`, `falas` |
+| `roof_chase` | correr atrás do Contrarregra: `de`, `ate`, `frente`, `falas: [[x, quem, texto]]` |
+| `hang`, `grin_gate`, `snatch`, `stage_exit`, `last_bow` | cenas do capítulo 8 (`hang` pendura a máscara, o cartaz e as marionetes) |
 
 E `{"tipo": "cena", "nome": "wanted_poster"}` é o retrato falado: uma fala por traço, `que` `monstro` ou `amigo`.
 

@@ -294,8 +294,40 @@ def danca():
     x = p.toca(sala=0.55, eco=0.35); return p.laco(filtra(x, 'highpass', 34)), -16.0
 
 
+def castelo():
+    """O teatro vazio: a festa do Mascareiro tocada devagar, por uma caixinha e um koto, para ninguém. O shakuhachi responde do andar de cima."""
+    p = Peca(84, 24, 47); p.canal('koto', 'koto', 98, 44, 65); p.canal('harpa', 'harpa', 66, 88, 75); p.canal('shaku', 'shakuhachi', 84, 78, 88); p.canal('cor', 'cordas', 66, 60, 75); p.canal('baixo', 'pizz', 90, 60, 50); p.canal('sino', 'sino', 40, 84, 90); p.canal('sham', 'shamisen', 74, 36, 60); p.canal('taiko', 'taiko', 62, 64, 75)
+    m = FESTA
+    for a, b in (('E5', 'Eb5'), ('B5', 'Bb5')): m = m.replace(a, b)
+    R = ['G2', 'D2', 'Eb2', 'D2', 'G2', 'Bb1', 'C2', 'D2']; A = ['Bb3 D4 G4', 'A3 D4 F4', 'Bb3 Eb4 G4', 'A3 D4 G4', 'Bb3 D4 G4', 'Bb3 D4 F4', 'C4 Eb4 G4', 'A3 D4 F#4']
+    p.linha('koto', 1, m, 74, 1.2, acento=8); p.linha('shaku', 9, 'G5:3 Bb5:.5 A5:.5 | F5:2 D5:2 | Eb5:1.5 G5:.5 Bb5:2 | A5:4 | D6:3 C6:.5 Bb5:.5 | A5:1 G5:1 F5:1 D5:1 | Eb5:2 G5:1 Eb5:1 | D5:4', 84, 1.0); p.linha('koto', 17, m, 78, 1.2, acento=8); p.linha('harpa', 17, m, 52, 1.0, 1)
+    for c in range(24):
+        i = c % 8; r, a = R[i], A[i].split(); p.poe('baixo', c * 4, 1, r, 66); p.poe('baixo', c * 4 + 2, 1, nota(r) + 7, 50)
+        if c >= 4: p.poe('cor', c * 4, 4, a, 46 if c < 16 else 54, .98)
+        if c >= 8: [p.poe('harpa', c * 4 + k * .5, .8, nota(a[[0, 1, 2, 1, 0, 2, 1, 2][k]]) + 12, 44 + (8 if k == 0 else 0)) for k in range(8)]
+        if c >= 16: [p.poe('sham', c * 4 + b + .5, .3, nota(r) + 24, 54) for b in range(4)]
+    p.onda('shaku', 11, [(32, 50), (35, 108), (40, 74), (48, 112), (56, 84), (63.8, 30)]); p.grade('sino', 1, '............a...', {'a': ('D6', 1.4)}, 52, vezes=24); p.grade('taiko', 9, 'x.......x.o.....', TAIKO, 66, vezes=16)
+    return p.laco(filtra(p.toca(sala=0.86, eco=0.62), 'highpass', 40)), -20.5
+
+
+def palco():
+    """Luta no tatame: shamisen de kabuki, taiko e as varetas da plateia. A festa em tom menor aparece na flauta, correndo."""
+    p = Peca(138, 24, 53); p.canal('sham', 'shamisen', 108, 52, 35); p.canal('sham2', 'shamisen', 88, 84, 45); p.canal('flauta', 'shakuhachi', 98, 70, 60); p.canal('taiko', 'taiko', 120, 64, 45); p.canal('bat', 'bateria', 66, 72, 40); p.canal('ost', 'cordas', 90, 46, 40); p.canal('baixo', 'contrabaixo', 100, 60, 25); p.canal('koto', 'koto', 84, 34, 50)
+    m = FESTA
+    for a, b in (('E5', 'Eb5'), ('B5', 'Bb5')): m = m.replace(a, b)
+    G = ['G2', 'G2', 'Eb2', 'D2', 'G2', 'Bb2', 'C3', 'D2']; F = [0, 0, 7, 0, 12, 0, 7, 8, 0, 0, 7, 0, 12, 14, 12, 8]
+    for c in range(24):
+        r = nota(G[c % 8]); [p.poe('sham', c * 4 + k * .25, .2, r + 12 + F[k], 92 + (18 if k % 4 == 0 else 0)) for k in range(16) if k not in (1, 9)]
+        [p.poe('baixo', c * 4 + t, d, r, 88) for t, d in ((0, 1.4), (1.5, .45), (2, 1.4), (3.5, .45))]
+        if c >= 4: [p.poe('ost', c * 4 + k * .5, .4, [r + 12, r + 19], 70 + (14 if k % 4 == 0 else 0)) for k in range(8)]
+        if 8 <= c < 16: [p.poe('koto', c * 4 + k * .5, .5, r + [24, 27, 31, 36, 34, 31, 27, 31][k], 74) for k in range(8)]
+    p.linha('flauta', 5, 'D5:4 | Eb5:2 D5:2 | G5:3 F5:1 | D5:4', 96, 1.0); p.linha('sham2', 9, m, 104, .9, acento=8); p.linha('flauta', 17, m, 108, .98, acento=8); p.linha('sham2', 17, m, 84, .9, -1)
+    p.grade('taiko', 1, 'X..xX.x.X.xxX.xx' + 'X..xX.x.XxXxXXoo', TAIKO, 116, vezes=12); p.grade('bat', 1, '..s...s...s.s.ss', {'s': (76, .1)}, 82, vezes=24)
+    x = p.toca(sala=0.5, eco=0.34); return p.laco(aperta(filtra(x, 'highpass', 36) / np.abs(x).max(), 0.45, 1.8)), -15.8
+
+
 if __name__ == '__main__':
-    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0), 'mata': (mata, 2.6), 'cacada': (cacada, 3.0), 'toca': (toca, 2.6), 'matilha': (matilha, 3.0), 'cerco': (cerco, 3.0), 'festa_longe': (festa_longe, 1.6), 'festa': (festa, 2.2), 'danca': (danca, 2.4)}; total = 0
+    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0), 'mata': (mata, 2.6), 'cacada': (cacada, 3.0), 'toca': (toca, 2.6), 'matilha': (matilha, 3.0), 'cerco': (cerco, 3.0), 'festa_longe': (festa_longe, 1.6), 'festa': (festa, 2.2), 'danca': (danca, 2.4), 'castelo': (castelo, 2.6), 'palco': (palco, 3.0)}; total = 0
     for n in sys.argv[1:] or todas:
         x, alvo = todas[n][0](); x = x * 10 ** ((alvo - volume(x)) / 20); pico = np.abs(x).max(); x = teto(x); passo = np.abs(np.diff(x[:400], axis=0)).max(); t = grava('musica/' + n, x, todas[n][1]); total += t
         print('%-11s %5.1f s  %4.0f KB  %5.1f LUFS  pico %.2f  emenda %.4f (passo normal ali: %.4f)' % (n, len(x) / TAXA, t / 1024, volume(x), pico, np.abs(x[0] - x[-1]).max(), passo), flush=True)

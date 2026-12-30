@@ -15,6 +15,7 @@ var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar
 var lampadas := {}                    # id -> NightLamp: as lanternas grandes, do capítulo 2 em diante
 var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
 var portoes := {}                              # id -> WallGate (os portões da velha muralha)
+var portas := {}                                # id -> SlideDoor (as portas de correr do castelo do vale)
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
@@ -27,6 +28,7 @@ var _buracos: Array = []
 var _mat_folhas: ShaderMaterial
 var _mat_fundo: ShaderMaterial
 var _mat_petalas: ShaderMaterial
+var _petalas: Node3D
 var _mat_recortes := {}
 var _fundo: MeshInstance3D
 var _castelo: MeshInstance3D
@@ -58,6 +60,7 @@ func monta(nome: String) -> void:
 	for l: Dictionary in dados.get("lacunas", []): var g: Node3D = MapWork.new(l) if l.que in MapWork.QUE else PaintGap.new(l); lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("lampadas", []): var q := NightLamp.new(l); lampadas[q.id] = q; add_child(q)
 	for l: Dictionary in dados.get("portoes", []): _portao(WallGate.new(l))
+	for l: Dictionary in dados.get("portas", []): var g := SlideDoor.new(l); portas[g.id] = g; lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 	if dados.has("festa"): festa = FestLights.new(dados.festa); add_child(festa); noite(dados.festa.get("hora", 0.0))
 	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))
@@ -163,7 +166,7 @@ func _pecas() -> void:
 		mi.scale = Vector3.ONE * p[5]
 		if (dados.has("festa") or PostFx.celular()) and p[3] < -11.5: mi.set_surface_override_material(0, WorldKit.sem_traco(p[0]))      # lá atrás o contorno não se vê, mas custa o dobro
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if p[3] > -13.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if p[0] in SEM_SOMBRA: mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if p[0] in SEM_SOMBRA or p[0].begins_with("cs_"): mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if not pecas.has(p[0]): pecas[p[0]] = []
 		pecas[p[0]].append(mi)
 		for l in WorldKit.luzes(p[0]):
@@ -242,7 +245,9 @@ func _recortes() -> void:
 	var q := QuadMesh.new()
 	q.center_offset = Vector3(0, 0.5, 0)
 	q.subdivide_depth = 5; q.subdivide_width = 2
+	ShadowKit.arvores(self, lista, info, q)
 	for k: String in grupos:
+		if k.ends_with("|2"): continue
 		var l: Array = grupos[k]; var nome: String = l[0][0]; var d: Dictionary = info[nome]
 		if not _mat_recortes.has(nome):
 			var m := shader("recorte")
@@ -262,8 +267,7 @@ func _recortes() -> void:
 		no.multimesh = mm
 		no.material_override = _mat_recortes[nome]
 		no.extra_cull_margin = 9.0
-		var tipo := int(k.get_slice("|", 2))
-		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if tipo == 2 else (GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tipo == 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF                                   # a sombra delas sai junta: ShadowKit.arvores
 		add_child(no)
 
 ## Raios de sol: [x, y, z, largura, comprimento, força].
@@ -389,7 +393,7 @@ func _longe() -> void:
 	no.multimesh = mm
 	no.extra_cull_margin = 10000.0
 	no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_mat_petalas = shader("petalas")
+	_mat_petalas = shader("petalas"); _petalas = no
 	no.material_override = _mat_petalas
 	add_child(no)
 
@@ -413,7 +417,7 @@ func acompanha(cam: Camera3D, foco: Vector3, dt: float) -> void:
 			_mat_fundo.set_shader_parameter("a", _pintura(nova.fundo)); _mat_fundo.set_shader_parameter("b", _pintura(nova.fundo)); _passa = 1.0; _aplica_ar(nova, 1.0)
 		elif dados.zonas[zona].fundo != nova.fundo:
 			_mat_fundo.set_shader_parameter("a", _pintura(dados.zonas[zona].fundo)); _mat_fundo.set_shader_parameter("b", _pintura(nova.fundo)); _passa = 0.0
-		zona = z
+		zona = z; if _petalas: _petalas.visible = not nova.get("dentro", false)                  # dentro de casa não caem pétalas
 	_passa = minf(_passa + dt / 2.6, 1.0)
 	_mat_fundo.set_shader_parameter("passa", _passa)
 	_mat_fundo.set_shader_parameter("desliza", Vector2(foco.x, altura(foco.x)))

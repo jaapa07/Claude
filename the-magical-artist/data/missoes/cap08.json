@@ -1,0 +1,2952 @@
+{
+ "mundo": "cap08",
+ "fase": "castelo",
+ "parte": 8,
+ "forca": {
+  "vida": 2.8,
+  "dano": 1.55,
+  "brilho": 0.45
+ },
+ "titulo": "O Castelo do Vale",
+ "capa": "castelo",
+ "gente": [
+  {
+   "quem": "menina",
+   "x": -10.6,
+   "z": -0.7,
+   "lado": 1
+  },
+  {
+   "quem": "mapeiro",
+   "x": -11.8,
+   "z": 0.5,
+   "lado": 1
+  }
+ ],
+ "lacunas": [],
+ "lugares": [
+  [
+   -40,
+   "no pátio do castelo"
+  ],
+  [
+   31,
+   "no primeiro ato"
+  ],
+  [
+   92,
+   "nos corredores do castelo"
+  ],
+  [
+   126,
+   "nos telhados"
+  ],
+  [
+   186,
+   "no segundo ato"
+  ],
+  [
+   246,
+   "no terceiro ato"
+  ],
+  [
+   298,
+   "na última porta"
+  ]
+ ],
+ "quedas": [
+  "Respira. Ninguém aplaudiu.",
+  "Cair faz parte do espetáculo. Levantar também.",
+  "Devagar. Marionete se vence no chão.",
+  "De novo, desde a deixa."
+ ],
+ "fim": {
+  "frase": "Ele pediu para esquecer. Alguém precisa lembrar por ele."
+ },
+ "depois": {
+  "x": 299.0,
+  "lado": 1,
+  "porta": 303.0,
+  "gente": [
+   [
+    "menina",
+    301.6,
+    -0.8,
+    1
+   ],
+   [
+    "mapeiro",
+    -90.0,
+    -1,
+    1
+   ]
+  ],
+  "objetivo": "Volte ao que ficou fechado (%d)",
+  "acabou": "Entre na última porta",
+  "sair": "Entrar",
+  "voz": [
+   "tinta",
+   "Ele espera mais um pouco. Tem baú fechado do pátio até a oficina."
+  ],
+  "voz_fim": [
+   "tinta",
+   "Não sobrou nada fechado por aqui."
+  ]
+ },
+ "missoes": [
+  {
+   "id": "ingresso",
+   "titulo": "Ingresso: um sorriso",
+   "inicio": {
+    "x": -9.0,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 31.0,
+    "gente": [
+     [
+      "menina",
+      -10.6,
+      -0.7,
+      1
+     ],
+     [
+      "mapeiro",
+      -11.8,
+      0.5,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "menina",
+      "a": 1.4
+     },
+     {
+      "quem": "mapeiro",
+      "a": 2.6
+     }
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "cena",
+     "nome": "hang",
+     "mascara": {
+      "x": 17.0,
+      "y": 2.35,
+      "z": -6.5
+     },
+     "cartaz": {
+      "palco": "cartaz",
+      "onde": [
+       10.9,
+       2.25,
+       -4.7
+      ],
+      "tam": [
+       2.5,
+       2.7
+      ],
+      "cena": 0,
+      "luz": 0.8,
+      "poe": [
+       [
+        "a",
+        "riso",
+        -0.62,
+        1.45,
+        {}
+       ],
+       [
+        "b",
+        "menina",
+        0.12,
+        0.85,
+        {
+         "buraco": true
+        }
+       ],
+       [
+        "c",
+        "plateia",
+        0.0,
+        0.55,
+        {
+         "y": -0.2
+        }
+       ]
+      ]
+     }
+    },
+    {
+     "tipo": "musica",
+     "nome": "castelo",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "O Castelo do Vale",
+     "linha": "luz em todas as janelas"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Atravesse o pátio"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Alguém acendeu tudo isso. E varreu o pátio."
+    },
+    {
+     "tipo": "voz",
+     "quem": "menina",
+     "texto": "Quem varre para ninguém?"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 1,
+     "n": 5,
+     "falas": {
+      "3": [
+       "mapeiro",
+       "Castelo rico. Deixa cair cor na entrada."
+      ]
+     }
+    },
+    {
+     "tipo": "ir",
+     "x": -0.6
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      -8.0,
+      10.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        7.5,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        8.4,
+        -0.4
+       ],
+       [
+        "respingo",
+        -6.5,
+        0.5
+       ]
+      ],
+      [
+       [
+        "caco",
+        7.0,
+        0.3
+       ],
+       [
+        "olho",
+        8.4,
+        -0.6
+       ],
+       [
+        "mancha_viva",
+        -6.0,
+        -0.3
+       ]
+      ]
+     ],
+     "depois": "castelo",
+     "musica": "combate",
+     "dist": 12.0
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Olhe o cartaz"
+    },
+    {
+     "tipo": "ir",
+     "x": 9.6
+    },
+    {
+     "tipo": "cena",
+     "nome": "shadow_play",
+     "palco": "cartaz",
+     "onde": [
+      10.9,
+      2.25,
+      -4.7
+     ],
+     "tam": [
+      2.5,
+      2.7
+     ],
+     "lugar": [
+      -1.1,
+      -2.4
+     ],
+     "cam": [
+      [
+       0.4,
+       2.0,
+       2.2
+      ],
+      [
+       0.1,
+       1.75,
+       -4.7
+      ],
+      1.0,
+      38
+     ],
+     "faz": [
+      [
+       "fala",
+       "menina",
+       "É um cartaz de teatro. O moço faz a plateia rir."
+      ],
+      [
+       "fala",
+       "heroi",
+       "E esse buraco do lado dele?"
+      ],
+      [
+       "fala",
+       "menina",
+       "Recortaram. Com tesoura, bem devagar. Alguém tirou uma pessoa daí."
+      ],
+      [
+       "brilha",
+       "b"
+      ],
+      [
+       "fala",
+       "tinta",
+       "Quem rasga está com raiva. Quem recorta quer guardar o resto."
+      ]
+     ],
+     "cena": 0
+    },
+    {
+     "tipo": "cena",
+     "nome": "hang",
+     "marionetes": [
+      [
+       23.0,
+       -1.5
+      ],
+      [
+       25.6,
+       -0.4
+      ],
+      [
+       28.0,
+       -1.8
+      ]
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vá até a porta"
+    },
+    {
+     "tipo": "ir",
+     "x": 16.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 1.4
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      24.4,
+      2.4,
+      9.4
+     ],
+     "para": [
+      25.4,
+      1.5,
+      -1.0
+     ],
+     "seg": 1.0,
+     "fov": 42
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Armaduras penduradas para secar. Muito limpo, este lugar."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "{mapeiro}. A do meio está de pé."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Eu vi. Estava torcendo para ser só eu."
+    },
+    {
+     "tipo": "cena",
+     "nome": "hang",
+     "acorda": true,
+     "arena": [
+      13.0,
+      31.0
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "São marionetes. Alguém está puxando os fios!",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      13.0,
+      31.0
+     ],
+     "portas": [],
+     "levas": [
+      {
+       "quem": [
+        [
+         "respingo",
+         "",
+         -4.0
+        ]
+       ],
+       "ritmo": 1.5,
+       "sobra": 0
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "",
+         3.0
+        ],
+        [
+         "marionete",
+         "",
+         -3.0
+        ],
+        [
+         "caco",
+         "",
+         5.0
+        ]
+       ],
+       "ritmo": 1.0
+      }
+     ],
+     "depois": "castelo",
+     "musica": "combate",
+     "dist": 11.8,
+     "objetivo": "Bata nas marionetes caídas",
+     "avisos": [
+      {
+       "quem": "menina",
+       "texto": "Os fios estão puxando ela de volta! Bate enquanto está no chão!",
+       "estado": "caida"
+      }
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Entre no castelo"
+    },
+    {
+     "tipo": "ir",
+     "x": 17.0,
+     "perto": true,
+     "raio": 1.2
+    },
+    {
+     "tipo": "cena",
+     "nome": "grin_gate",
+     "x": 17.0,
+     "y": 2.35,
+     "z": -6.5,
+     "antes": [
+      [
+       "menina",
+       "A porta é um rosto. E está sem boca."
+      ],
+      [
+       "heroi",
+       "Por isso ela não diz nada."
+      ],
+      [
+       "menina",
+       "Então faz uma. Que ria."
+      ]
+     ],
+     "risco": [
+      "menina",
+      "Olha! Ela gostou!"
+     ],
+     "depois": [
+      [
+       "mapeiro",
+       "A entrada custa um sorriso. Isso não paga nem a vela."
+      ],
+      [
+       "menina",
+       "Paga sim. Ela estava esperando."
+      ]
+     ]
+    },
+    {
+     "tipo": "muda",
+     "cobre": true,
+     "gente": [
+      [
+       "menina",
+       33.0,
+       -0.7,
+       1
+      ],
+      [
+       "mapeiro",
+       37.4,
+       -2.9,
+       1
+      ]
+     ],
+     "x": 34.4,
+     "z": 0.3,
+     "lado": 1
+    },
+    {
+     "tipo": "muro",
+     "x": 80.0
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "o_homem_que_fazia_rir",
+   "titulo": "Primeiro ato: o homem que fazia rir",
+   "inicio": {
+    "x": 34.4,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 80.0,
+    "gente": [
+     [
+      "menina",
+      33.0,
+      -0.7,
+      1
+     ],
+     [
+      "mapeiro",
+      37.4,
+      -2.9,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "castelo",
+     "seg": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 1.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "lugar",
+     "nome": "Primeiro ato",
+     "linha": "o homem que fazia rir"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Um balcão de ingressos sem ninguém. Eu fico aqui. Por educação."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Vai vender ingresso para quem?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Isso é problema do departamento de vendas."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Procure o palco"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 2,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "ir",
+     "x": 45.4
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      46.0,
+      2.1,
+      6.4
+     ],
+     "para": [
+      46.4,
+      1.0,
+      -2.6
+     ],
+     "seg": 1.1,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "A plateia é toda de máscara. Olha as almofadas: poeira, poeira, poeira."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Aquela pequenininha não tem."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Alguém limpa só essa. E ninguém senta nela."
+    },
+    {
+     "tipo": "som",
+     "nome": "tambor",
+     "db": -2,
+     "tom": 0.8
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "As portas, {heroi}. Tem gente atrás delas!",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      47.0,
+      63.5
+     ],
+     "portas": [
+      "t1"
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "respingo",
+         "t1"
+        ],
+        [
+         "mancha_viva",
+         "t1"
+        ],
+        [
+         "marionete",
+         "",
+         3.0
+        ]
+       ],
+       "ritmo": 1.6
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "t1",
+         -0.6
+        ],
+        [
+         "caco",
+         "t1",
+         0.5
+        ],
+        [
+         "marionete",
+         "t1"
+        ],
+        [
+         "respingo",
+         "t1"
+        ]
+       ],
+       "ritmo": 2.6,
+       "voz": [
+        "menina",
+        "Tem um desenho na porta! Está apagado, mas é uma onda!"
+       ]
+      }
+     ],
+     "depois": "castelo",
+     "musica": "palco",
+     "dist": 11.6,
+     "objetivo": "Lute no tatame",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "Pinte a porta! O que você pinta nela sai por ela.",
+       "porta": 1,
+       "leva": 1
+      },
+      {
+       "quem": "menina",
+       "texto": "A onda levou todo mundo!",
+       "feitas": 1
+      }
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba até o palco"
+    },
+    {
+     "tipo": "ir",
+     "x": 63.6
+    },
+    {
+     "tipo": "cena",
+     "nome": "shadow_play",
+     "palco": "ato1",
+     "onde": [
+      65.0,
+      2.4,
+      -6.2
+     ],
+     "tam": [
+      6.6,
+      2.7
+     ],
+     "lugar": [
+      -2.9,
+      -2.0
+     ],
+     "cam": [
+      [
+       0.1,
+       2.3,
+       2.7
+      ],
+      [
+       -0.1,
+       2.05,
+       -6.2
+      ],
+      1.3,
+      36
+     ],
+     "faz": [
+      [
+       "som",
+       "tambor",
+       -2,
+       0.7
+      ],
+      [
+       "luz",
+       1.0,
+       1.0
+      ],
+      [
+       "poe",
+       "arv",
+       "arvore",
+       2.4,
+       2.3,
+       {
+        "some": true
+       }
+      ],
+      [
+       "poe",
+       "pub",
+       "plateia",
+       0.0,
+       0.6,
+       {
+        "y": -0.2,
+        "some": true
+       }
+      ],
+      [
+       "espera",
+       0.8
+      ],
+      [
+       "fala",
+       "menina",
+       "É teatro de sombra! Mas não tem ninguém no palco."
+      ],
+      [
+       "poe",
+       "r",
+       "riso",
+       -0.7,
+       2.0,
+       {
+        "buraco": true,
+        "some": true
+       }
+      ],
+      [
+       "plateia",
+       "cala"
+      ],
+      [
+       "fala",
+       "heroi",
+       "Tem um lugar vazio com a forma dele."
+      ],
+      [
+       "fala",
+       "tinta",
+       "A peça parou porque falta o ator. Você sabe o que fazer."
+      ],
+      [
+       "pinta",
+       "r",
+       [
+        [
+         "menina",
+         "É ele! O moço do cartaz!"
+        ],
+        [
+         "heroi",
+         "Ele abre os braços antes de falar."
+        ]
+       ]
+      ],
+      [
+       "plateia",
+       "palmas"
+      ],
+      [
+       "pula",
+       "r"
+      ],
+      [
+       "espera",
+       0.5
+      ],
+      [
+       "plateia",
+       "ri"
+      ],
+      [
+       "fala",
+       "menina",
+       "Ele tropeçou de propósito!"
+      ],
+      [
+       "anda",
+       "r",
+       -1.5,
+       1.0
+      ],
+      [
+       "espera",
+       0.8
+      ],
+      [
+       "vira",
+       "r",
+       -1.0
+      ],
+      [
+       "pula",
+       "r"
+      ],
+      [
+       "plateia",
+       "ri"
+      ],
+      [
+       "espera",
+       0.7
+      ],
+      [
+       "vira",
+       "r",
+       1.0
+      ],
+      [
+       "anda",
+       "r",
+       -0.7,
+       1.2
+      ],
+      [
+       "espera",
+       1.0
+      ],
+      [
+       "plateia",
+       "cala"
+      ],
+      [
+       "poe",
+       "v",
+       "menina",
+       0.72,
+       1.1,
+       {
+        "buraco": true,
+        "some": true
+       }
+      ],
+      [
+       "espera",
+       0.9
+      ],
+      [
+       "fala",
+       "menina",
+       "Agora ele olha para o lado. E espera."
+      ],
+      [
+       "fala",
+       "heroi",
+       "Falta mais alguém nessa cena."
+      ],
+      [
+       "fala",
+       "menina",
+       "Uma pessoa baixinha."
+      ],
+      [
+       "luz",
+       0.35,
+       0.8
+      ],
+      [
+       "som",
+       "sombra",
+       0,
+       0.6
+      ]
+     ],
+     "cena": 0
+    },
+    {
+     "tipo": "voz",
+     "quem": "sombra",
+     "texto": "Essa parte ninguém pediu para ver.",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      60.0,
+      79.4
+     ],
+     "portas": [
+      "t2"
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "respingo",
+         "t2"
+        ],
+        [
+         "marionete",
+         "",
+         -3.0
+        ],
+        [
+         "mancha_viva",
+         "t2"
+        ]
+       ],
+       "ritmo": 1.5
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "t2",
+         0.5
+        ],
+        [
+         "golem",
+         "t2"
+        ],
+        [
+         "olho",
+         "",
+         -4.0
+        ],
+        [
+         "respingo",
+         "t2"
+        ]
+       ],
+       "ritmo": 2.6,
+       "voz": [
+        "heroi",
+        "Essa porta tem um sol."
+       ]
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "t2",
+         -0.6
+        ],
+        [
+         "marionete",
+         "t2",
+         0.6
+        ],
+        [
+         "caco",
+         "",
+         -3.5
+        ],
+        [
+         "uivo",
+         "",
+         4.0
+        ]
+       ],
+       "ritmo": 2.2
+      }
+     ],
+     "depois": "castelo",
+     "musica": "palco",
+     "dist": 11.8,
+     "objetivo": "Vença a segunda leva de atores",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "O sol prende todos eles. Aproveite!",
+       "feitas": 1
+      }
+     ],
+     "fim": [
+      "menina",
+      "A plateia está batendo palma. Para você!"
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba a escada"
+    },
+    {
+     "tipo": "muro",
+     "x": 126.0
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 3,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "voz",
+     "quem": "menina",
+     "texto": "{heroi}, quem apagou a menina baixinha não estava com raiva dela."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Como você sabe?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menina",
+     "texto": "Porque a almofada está limpa."
+    },
+    {
+     "tipo": "ir",
+     "x": 93.0
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "as_portas_que_mentem",
+   "titulo": "As portas que mentem",
+   "inicio": {
+    "x": 93.4,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 126.0,
+    "gente": [
+     [
+      "menina",
+      92.0,
+      -0.7,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "castelo",
+     "seg": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 1.4
+    },
+    {
+     "tipo": "lugar",
+     "nome": "O camarim",
+     "linha": "roupas para gente que não veio"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Procure a próxima escada"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 4,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "ir",
+     "x": 96.4
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      97.0,
+      1.9,
+      6.2
+     ],
+     "para": [
+      97.2,
+      1.5,
+      -3.4
+     ],
+     "seg": 1.0,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Tem roupa dele, roupa de rei, roupa de monstro. E um cabide baixinho."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "O que tem nele?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Nada. Só o cabide."
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      93.5,
+      103.0
+     ],
+     "ondas": [
+      [
+       [
+        "imitador",
+        101.0,
+        0.2
+       ],
+       [
+        "respingo",
+        94.5,
+        -0.4
+       ]
+      ],
+      [
+       [
+        "breu",
+        101.5,
+        -0.3
+       ],
+       [
+        "olho",
+        95.0,
+        -0.6
+       ],
+       [
+        "caco",
+        101.0,
+        0.4
+       ]
+      ]
+     ],
+     "depois": "castelo",
+     "musica": "combate",
+     "dist": 11.0
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Siga pelo corredor"
+    },
+    {
+     "tipo": "ir",
+     "x": 103.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Três portas iguais. Uma é corredor. As outras são brincadeira de mau gosto."
+    },
+    {
+     "tipo": "jogo",
+     "nome": "false_doors",
+     "arena": [
+      101.0,
+      126.0
+     ],
+     "volta": 102.6,
+     "portas": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "pista": [
+      "menina",
+      "Ele termina tudo o que desenha. Procura a que ele não terminou."
+     ],
+     "rodadas": [
+      [
+       1,
+       [
+        "onda",
+        "vento",
+        "sol"
+       ]
+      ],
+      [
+       2,
+       [
+        "sol",
+        "onda",
+        "vento"
+       ]
+      ],
+      [
+       0,
+       [
+        "vento",
+        "sol",
+        "onda"
+       ]
+      ]
+     ],
+     "errou": [
+      [
+       "menina",
+       "Essa estava bonita demais! A certa está pela metade!"
+      ],
+      [
+       "tinta",
+       "Bonita, completa e falsa. Procure a inacabada."
+      ],
+      [
+       "heroi",
+       "Quantas vezes vou cair nisso?"
+      ]
+     ],
+     "certa": [
+      [
+       "menina",
+       "É essa! Termina ela que ela abre!"
+      ],
+      [
+       "heroi",
+       "De novo no começo. O corredor mudou de lugar."
+      ],
+      [
+       "menina",
+       "Ele largou estas no meio. Como quem ouviu alguém chamar."
+      ]
+     ],
+     "monstros": [
+      [
+       "respingo",
+       "mancha_viva"
+      ],
+      [
+       "marionete"
+      ],
+      [
+       "caco",
+       "respingo"
+      ]
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Alcance a janela"
+    },
+    {
+     "tipo": "ir",
+     "x": 118.0
+    },
+    {
+     "tipo": "cena",
+     "nome": "snatch",
+     "quem": "menina",
+     "x": 121.6,
+     "antes": [
+      [
+       "menina",
+       "{heroi}, quem apaga uma pessoa e guarda o lugar dela?"
+      ],
+      [
+       "heroi",
+       "Quem não queria apagar."
+      ]
+     ],
+     "meio": [
+      "heroi",
+      "{menina}, não olha para cima."
+     ],
+     "depois": [
+      [
+       "heroi",
+       "{menina}!"
+      ],
+      [
+       "tinta",
+       "Ele não apertou a mão. Reparou? Pegou ela como se pega um copo."
+      ]
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "sombra",
+     "texto": "O lugar dela é na plateia.",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      108.0,
+      126.6
+     ],
+     "portas": [
+      "c2",
+      "c3"
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "marionete",
+         "c3"
+        ],
+        [
+         "respingo",
+         "c2"
+        ],
+        [
+         "mancha_viva",
+         "c2",
+         0.6
+        ]
+       ],
+       "ritmo": 1.4
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "c2"
+        ],
+        [
+         "marionete",
+         "c3"
+        ],
+        [
+         "uivo",
+         "",
+         -5.0
+        ],
+        [
+         "respingo",
+         "c3"
+        ],
+        [
+         "olho",
+         "",
+         4.0
+        ]
+       ],
+       "ritmo": 1.9
+      }
+     ],
+     "depois": "castelo",
+     "prontas": true,
+     "musica": "palco",
+     "dist": 11.6,
+     "objetivo": "Abra caminho até a janela",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "O vento corta os fios! Pinte!",
+       "porta": 1
+      }
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Ele saiu pela janela. Eu também saio."
+    },
+    {
+     "tipo": "muro",
+     "x": 186.0
+    },
+    {
+     "tipo": "ir",
+     "x": 128.4
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "telhados",
+   "titulo": "Telhados",
+   "inicio": {
+    "x": 128.4,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 186.0,
+    "gente": [
+     [
+      "menina",
+      -90.0,
+      -0.7,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "cacada",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "Os telhados",
+     "linha": "de beiral em beiral"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Siga pelos telhados"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "{menina}! Consegue me ouvir?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "menina",
+     "texto": "Consigo! Aqui é alto! Dá para ver a vila!"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Ela está apreciando a vista. Você corre, ela aprecia."
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 5,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "ir",
+     "x": 136.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Pule. E não olhe quanto falta de chão."
+    },
+    {
+     "tipo": "ir",
+     "x": 144.4
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      143.4,
+      155.6
+     ],
+     "portas": [],
+     "levas": [
+      {
+       "quem": [
+        [
+         "marionete",
+         "",
+         3.0
+        ],
+        [
+         "olho",
+         "",
+         -4.0
+        ],
+        [
+         "marionete",
+         "",
+         4.6
+        ]
+       ],
+       "ritmo": 0.9
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "",
+         -3.4
+        ],
+        [
+         "uivo",
+         "",
+         4.0
+        ],
+        [
+         "marionete",
+         "",
+         2.6
+        ],
+        [
+         "respingo",
+         "",
+         -2.4
+        ]
+       ],
+       "ritmo": 1.1
+      }
+     ],
+     "depois": "cacada",
+     "musica": "combate",
+     "dist": 12.4,
+     "objetivo": "Limpe o telhado"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte a passagem"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "ponte_beiral",
+     "voz": [
+      "tinta",
+      "Ele pulou. Você pinta. Cada um com o seu talento."
+     ]
+    },
+    {
+     "tipo": "ir",
+     "x": 163.4
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      166.0,
+      2.6,
+      10.6
+     ],
+     "para": [
+      167.0,
+      2.2,
+      0
+     ],
+     "seg": 0.9,
+     "fov": 44
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "{heroi}! Ele não está me machucando! Ele está com pressa!"
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Pressa de quê?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Ele disse que a peça vai começar!"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Corra e desvie da mão"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "roof_chase",
+     "de": 163.6,
+     "ate": 183.6,
+     "frente": 5.4,
+     "falas": [
+      [
+       166.0,
+       "tinta",
+       "Olhe o chão! A sombra avisa onde a mão cai!"
+      ],
+      [
+       173.0,
+       "heroi",
+       "Devolve a minha amiga!"
+      ],
+      [
+       179.0,
+       "menina",
+       "Ele abaixou para eu não bater a cabeça na viga!"
+      ]
+     ],
+     "larga": [
+      "tinta",
+      "Entrou pelo palco de cima. Vamos!"
+     ]
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 6,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "ir",
+     "x": 185.6
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "a_estrada_na_chuva",
+   "titulo": "Segundo ato: a estrada na chuva",
+   "inicio": {
+    "x": 185.6,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 211.0,
+    "gente": [
+     [
+      "menina",
+      202.9,
+      -1.0,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "castelo",
+     "seg": 1.6
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "menina",
+       202.9,
+       -1.0,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 0
+    },
+    {
+     "tipo": "lugar",
+     "nome": "Segundo ato",
+     "linha": "a estrada na chuva"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Atravesse o palco"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "ink_rain",
+     "de": 188.0,
+     "ate": 201.4,
+     "pontos": [
+      189.6,
+      194.0,
+      198.4
+     ],
+     "dura": 11.0,
+     "aviso": [
+      "tinta",
+      "Está chovendo tinta! Ela apaga quem fica embaixo!"
+     ],
+     "monstros": {
+      "1": [
+       [
+        "respingo",
+        192.6,
+        0.4
+       ],
+       [
+        "mancha_viva",
+        187.6,
+        -0.3
+       ],
+       [
+        "marionete",
+        191.6,
+        0.6
+       ]
+      ],
+      "2": [
+       [
+        "caco",
+        196.6,
+        0.4
+       ],
+       [
+        "marionete",
+        191.6,
+        -0.3
+       ],
+       [
+        "olho",
+        197.0,
+        -0.6
+       ]
+      ]
+     },
+     "falas": {
+      "0": [
+       "heroi",
+       "Guarda-chuva de tinta contra chuva de tinta. Vai entender."
+      ],
+      "1": [
+       "menina",
+       "{heroi}! Aqui na frente! Guardei um lugar para você!"
+      ],
+      "2": [
+       "tinta",
+       "Segure ele com a cabeça. As mãos você vai precisar."
+      ]
+     }
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      202.4,
+      1.7,
+      5.2
+     ],
+     "para": [
+      202.6,
+      1.0,
+      -1.0
+     ],
+     "seg": 1.0,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Ele te machucou?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Não. Ele tirou o pó da almofada e me pôs sentada. Depois me cobriu com o pano."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Quem é ele?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "O moço de preto que arruma o palco. A gente combina de não ver."
+    },
+    {
+     "tipo": "cena",
+     "nome": "shadow_play",
+     "palco": "ato2",
+     "onde": [
+      204.6,
+      2.1,
+      -3.9
+     ],
+     "tam": [
+      6.2,
+      2.8
+     ],
+     "lugar": [
+      -2.9,
+      0.6
+     ],
+     "cam": [
+      [
+       0.0,
+       2.0,
+       5.4
+      ],
+      [
+       0.0,
+       2.05,
+       -3.9
+      ],
+      1.2,
+      38
+     ],
+     "faz": [
+      [
+       "luz",
+       1.0,
+       0.9
+      ],
+      [
+       "chuva",
+       1.0
+      ],
+      [
+       "som",
+       "tambor",
+       -3,
+       0.6
+      ],
+      [
+       "poe",
+       "c",
+       "carroca",
+       1.7,
+       1.25,
+       {
+        "some": true
+       }
+      ],
+      [
+       "poe",
+       "h",
+       "puxa",
+       0.25,
+       1.55,
+       {
+        "some": true
+       }
+      ],
+      [
+       "espera",
+       0.8
+      ],
+      [
+       "passeia",
+       "h",
+       true
+      ],
+      [
+       "estrada",
+       1.4,
+       3.0
+      ],
+      [
+       "fala",
+       "menina",
+       "Agora ele tem uma carroça. Viaja de vila em vila, e chove."
+      ],
+      [
+       "passeia",
+       "h",
+       false
+      ],
+      [
+       "some",
+       "h",
+       0.4
+      ],
+      [
+       "poe",
+       "g",
+       "chuva",
+       -0.9,
+       1.6,
+       {
+        "buraco": true,
+        "some": true
+       }
+      ],
+      [
+       "fala",
+       "heroi",
+       "Falta ele com o guarda-chuva."
+      ],
+      [
+       "pinta",
+       "g",
+       [
+        [
+         "menina",
+         "O guarda-chuva está torto."
+        ],
+        [
+         "heroi",
+         "Não. Está inclinado."
+        ]
+       ]
+      ],
+      [
+       "passeia",
+       "g",
+       true
+      ],
+      [
+       "estrada",
+       1.6,
+       3.4
+      ],
+      [
+       "espera",
+       0.6
+      ],
+      [
+       "fala",
+       "menina",
+       "Ele está se molhando todo. O guarda-chuva cobre o lado dele, não ele."
+      ],
+      [
+       "passeia",
+       "g",
+       false
+      ],
+      [
+       "poe",
+       "v",
+       "menina",
+       -0.05,
+       0.85,
+       {
+        "buraco": true,
+        "some": true
+       }
+      ],
+      [
+       "espera",
+       0.8
+      ],
+      [
+       "fala",
+       "heroi",
+       "Tem alguém aí embaixo."
+      ],
+      [
+       "fala",
+       "menina",
+       "A mesma pessoa baixinha."
+      ],
+      [
+       "som",
+       "racha_mascara",
+       0,
+       0.6
+      ],
+      [
+       "some",
+       "v",
+       0.5
+      ],
+      [
+       "some",
+       "g",
+       0.5
+      ],
+      [
+       "luz",
+       0.2,
+       0.6
+      ],
+      [
+       "voz",
+       "sombra",
+       "Ele não gosta desta parte. Tirem de cena."
+      ]
+     ],
+     "cena": 1
+    },
+    {
+     "tipo": "som",
+     "nome": "fio",
+     "db": 0,
+     "tom": 0.5
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "O moço de preto. Atrás de você!",
+     "ja": true
+    },
+    {
+     "tipo": "muro",
+     "x": 286.0
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "menina",
+       203.0,
+       -1.4,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Siga o Contrarregra"
+    },
+    {
+     "tipo": "ir",
+     "x": 213.4
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      211.4,
+      234.0
+     ],
+     "portas": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "respingo",
+         "r2"
+        ],
+        [
+         "marionete",
+         "r3"
+        ]
+       ],
+       "ritmo": 2.0,
+       "volta": 13.0,
+       "repete": [
+        [
+         "respingo",
+         "r1"
+        ],
+        [
+         "mancha_viva",
+         "r3"
+        ],
+        [
+         "respingo",
+         "r2"
+        ]
+       ],
+       "descanso": 8.0
+      }
+     ],
+     "depois": "castelo",
+     "prontas": true,
+     "chefe": {
+      "x": 222.5,
+      "vida": 0.95,
+      "foge": 0.42
+     },
+     "musica": "chefe",
+     "dist": 12.6,
+     "objetivo": "Derrube o Contrarregra",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "Lá em cima não dá! Espere a mão dele ficar presa no tatame!",
+       "estado": "bate"
+      },
+      {
+       "quem": "menina",
+       "texto": "Ele está pendurado! Pinta o vento!",
+       "porta": 1
+      },
+      {
+       "quem": "tinta",
+       "texto": "Caiu! Agora!",
+       "estado": "caido"
+      },
+      {
+       "quem": "tinta",
+       "texto": "O braço vem rente ao chão. Pule!",
+       "estado": "varre"
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "nome": "stage_exit",
+     "x": 222.5,
+     "falas": [
+      [
+       "heroi",
+       "Ele fugiu?"
+      ],
+      [
+       "tinta",
+       "Não. Olhou para cima, como quem ouviu chamarem."
+      ]
+     ]
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 1.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "menina",
+     "texto": "{heroi}, não bate nele com raiva. Acho que ele só trabalha aqui."
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 7,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba para a oficina"
+    },
+    {
+     "tipo": "ir",
+     "x": 247.0
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "a_carroca_vazia",
+   "titulo": "Terceiro ato: a carroça vazia",
+   "inicio": {
+    "x": 247.0,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 286.0,
+    "gente": [
+     [
+      "menina",
+      245.6,
+      -0.7,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "muro",
+     "x": 286.0
+    },
+    {
+     "tipo": "musica",
+     "nome": "castelo",
+     "seg": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 1.4
+    },
+    {
+     "tipo": "lugar",
+     "nome": "Terceiro ato",
+     "linha": "a carroça vazia"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Entre na oficina"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 8,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "ir",
+     "x": 251.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      252.0,
+      2.0,
+      6.8
+     ],
+     "para": [
+      252.6,
+      1.8,
+      -4.0
+     ],
+     "seg": 1.1,
+     "fov": 42
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "São todas dele. Rindo, bravo, chorando."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Conta os pregos. Tem um vazio, bem embaixo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Na minha altura."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Eu conheço esse jeito de apagar. Começa sempre com um favor."
+    },
+    {
+     "tipo": "som",
+     "nome": "tambor",
+     "db": -2,
+     "tom": 0.7
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      249.0,
+      268.0
+     ],
+     "portas": [
+      "q1"
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "imitador",
+         "",
+         4.0
+        ],
+        [
+         "respingo",
+         "q1"
+        ],
+        [
+         "marionete",
+         "q1"
+        ]
+       ],
+       "ritmo": 1.4
+      },
+      {
+       "quem": [
+        [
+         "marionete",
+         "q1",
+         0.5
+        ],
+        [
+         "marionete",
+         "q1",
+         -0.5
+        ],
+        [
+         "golem",
+         "",
+         -4.0
+        ],
+        [
+         "breu",
+         "",
+         4.0
+        ]
+       ],
+       "ritmo": 1.9
+      }
+     ],
+     "depois": "castelo",
+     "prontas": true,
+     "musica": "palco",
+     "dist": 11.8,
+     "objetivo": "Abra caminho pela oficina"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Veja a carroça"
+    },
+    {
+     "tipo": "ir",
+     "x": 270.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "vai": 274.2
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.0
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      272.2,
+      1.8,
+      6.2
+     ],
+     "para": [
+      272.6,
+      1.0,
+      -2.4
+     ],
+     "seg": 1.0,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "A carroça da peça. É de verdade."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Vazia. Só tem o banquinho. {heroi}, olha: ele é do meu tamanho."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Então você sabe quem falta."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Não sei o nome. Mas sei onde ela sentava."
+    },
+    {
+     "tipo": "cena",
+     "nome": "shadow_play",
+     "palco": "ato3",
+     "onde": [
+      272.5,
+      1.95,
+      -4.05
+     ],
+     "tam": [
+      2.9,
+      2.9
+     ],
+     "lugar": [
+      -2.4,
+      -1.2
+     ],
+     "cam": [
+      [
+       0.2,
+       2.0,
+       3.9
+      ],
+      [
+       0.05,
+       1.95,
+       -4.05
+      ],
+      1.2,
+      36
+     ],
+     "faz": [
+      [
+       "luz",
+       1.0,
+       1.2
+      ],
+      [
+       "poe",
+       "r",
+       "riso",
+       -0.62,
+       1.35,
+       {
+        "some": true
+       }
+      ],
+      [
+       "poe",
+       "b",
+       "banco",
+       0.42,
+       0.36,
+       {
+        "some": true
+       }
+      ],
+      [
+       "poe",
+       "v",
+       "menina",
+       0.42,
+       0.86,
+       {
+        "buraco": true,
+        "some": true,
+        "y": 0.26
+       }
+      ],
+      [
+       "espera",
+       0.7
+      ],
+      [
+       "fala",
+       "menina",
+       "Terceiro ato. Pinta ela. Com o cabelo despenteado."
+      ],
+      [
+       "pinta",
+       "v",
+       [
+        [
+         "menina",
+         "Oi."
+        ],
+        [
+         "heroi",
+         "Ela está rindo dele."
+        ],
+        [
+         "menina",
+         "Ela ri antes de todo mundo. Ela já sabe a piada."
+        ]
+       ]
+      ],
+      [
+       "pula",
+       "r"
+      ],
+      [
+       "espera",
+       0.5
+      ],
+      [
+       "pula",
+       "v"
+      ],
+      [
+       "som",
+       "riso",
+       -6,
+       1.5
+      ],
+      [
+       "espera",
+       0.9
+      ],
+      [
+       "fala",
+       "heroi",
+       "A peça inteira era para uma pessoa só."
+      ],
+      [
+       "luz",
+       0.55,
+       1.2
+      ],
+      [
+       "some",
+       "v",
+       1.4
+      ],
+      [
+       "chuva",
+       0.8
+      ],
+      [
+       "espera",
+       1.4
+      ],
+      [
+       "fala",
+       "menina",
+       "Ela foi embora da cena. Ninguém recortou. Só... não está mais."
+      ],
+      [
+       "some",
+       "r",
+       0.4
+      ],
+      [
+       "poe",
+       "p",
+       "pede",
+       -0.55,
+       1.1,
+       {
+        "some": true
+       }
+      ],
+      [
+       "poe",
+       "s",
+       "vulto",
+       0.68,
+       1.9,
+       {
+        "some": true,
+        "vira": true
+       }
+      ],
+      [
+       "espera",
+       1.0
+      ],
+      [
+       "fala",
+       "heroi",
+       "É a sombra. Ela veio roubar a lembrança dele."
+      ],
+      [
+       "fala",
+       "menina",
+       "Não. Olha a mão. É ele que está entregando."
+      ],
+      [
+       "anda",
+       "s",
+       0.42,
+       1.4
+      ],
+      [
+       "espera",
+       1.2
+      ],
+      [
+       "voz",
+       "sombra",
+       "A plateia foi embora. Eu fui o único que ficou até o fim."
+      ],
+      [
+       "espera",
+       3.4
+      ],
+      [
+       "fala",
+       "tinta",
+       "Ele não foi roubado, {heroi}. Ele pediu para esquecer."
+      ],
+      [
+       "fala",
+       "heroi",
+       "E o moço de preto..."
+      ],
+      [
+       "fala",
+       "menina",
+       "É o pedaço dele que tira do palco o que dói."
+      ],
+      [
+       "some",
+       "s",
+       0.6
+      ],
+      [
+       "some",
+       "p",
+       0.6
+      ],
+      [
+       "luz",
+       1.0,
+       0.8
+      ],
+      [
+       "chuva",
+       0.0
+      ],
+      [
+       "poe",
+       "v",
+       "menina",
+       0.0,
+       1.35,
+       {
+        "azul": true,
+        "some": true
+       }
+      ],
+      [
+       "espera",
+       0.8
+      ],
+      [
+       "som",
+       "fio",
+       0,
+       0.5
+      ],
+      [
+       "fala",
+       "menina",
+       "Ele vem buscar ela. {heroi}, não deixa tirar a menina de cena de novo!"
+      ]
+     ],
+     "cena": 2,
+     "redonda": true
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "menina",
+       283.8,
+       -1.6,
+       -1
+      ]
+     ]
+    },
+    {
+     "tipo": "jogo",
+     "nome": "door_fight",
+     "arena": [
+      260.0,
+      286.0
+     ],
+     "portas": [
+      "q1",
+      "q2"
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "marionete",
+         "q1"
+        ]
+       ],
+       "ritmo": 2.0,
+       "volta": 13.0,
+       "comeca": 5.0,
+       "repete": [
+        [
+         "respingo",
+         "q2"
+        ],
+        [
+         "marionete",
+         "q1"
+        ],
+        [
+         "mancha_viva",
+         "q2"
+        ]
+       ],
+       "descanso": 9.0
+      }
+     ],
+     "depois": "",
+     "prontas": true,
+     "chefe": {
+      "x": 275.0,
+      "vida": 1.15,
+      "fase": 1
+     },
+     "guarda": {
+      "palco": "ato3",
+      "id": "v",
+      "x": 272.5,
+      "y": 1.0,
+      "z": -2.6,
+      "levou": [
+       "menina",
+       "Ela está sumindo! Não deixa ele encostar!"
+      ]
+     },
+     "musica": "chefe",
+     "dist": 12.8,
+     "objetivo": "Proteja o desenho na janela",
+     "avisos": [
+      {
+       "quem": "menina",
+       "texto": "A mão está indo para a janela! Bate nela!",
+       "estado": "pega"
+      },
+      {
+       "quem": "tinta",
+       "texto": "O vento o derruba, o sol o cega. Use as portas!",
+       "porta": 1
+      }
+     ]
+    },
+    {
+     "tipo": "cena",
+     "nome": "last_bow",
+     "x": 276.6,
+     "veu": [
+      [
+       "heroi",
+       "Não tem rosto. Não tem ninguém aí."
+      ],
+      [
+       "menina",
+       "Tem sim. Só está em branco."
+      ]
+     ],
+     "entrega": [
+      [
+       "heroi",
+       "Uma máscara pequena."
+      ],
+      [
+       "menina",
+       "É a que faltava no prego."
+      ],
+      [
+       "tinta",
+       "Guarde bem. Isso não é um prêmio. É um recado."
+      ]
+     ],
+     "fim": [
+      [
+       "menina",
+       "Obrigada pelo lugar na frente."
+      ],
+      [
+       "heroi",
+       "Ele fez reverência para você."
+      ],
+      [
+       "menina",
+       "Para a plateia."
+      ]
+     ]
+    },
+    {
+     "tipo": "musica",
+     "nome": "castelo",
+     "seg": 1.6
+    },
+    {
+     "tipo": "muro",
+     "x": 312.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "a": 1.4
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba até a última porta"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 9,
+     "n": 6,
+     "falas": {}
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Último andar. Fale baixo."
+    },
+    {
+     "tipo": "ir",
+     "x": 300.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menina",
+     "vai": 301.6
+    },
+    {
+     "tipo": "som",
+     "nome": "tambor",
+     "db": -8,
+     "tom": 0.5
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.6
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      303.2,
+      2.0,
+      7.2
+     ],
+     "para": [
+      304.2,
+      1.9,
+      -4.2
+     ],
+     "seg": 1.8,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "mascareiro",
+     "texto": "Boa noite... Não. Boa noite, minha gente... Não. De novo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Ele está ensaiando."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Para ninguém."
+    },
+    {
+     "tipo": "fala",
+     "quem": "mascareiro",
+     "texto": "Tem alguém na primeira fila?"
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.2
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "{menina}, espera..."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Tem."
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.6
+    },
+    {
+     "tipo": "som",
+     "nome": "nota",
+     "db": -6,
+     "tom": 0.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "mascareiro",
+     "texto": "...Então pode começar."
+    },
+    {
+     "tipo": "fim"
+    }
+   ]
+  }
+ ]
+}

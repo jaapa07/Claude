@@ -3,6 +3,8 @@ extends Node3D
 ## A máscara em branco e o rosto que o jogador pinta nela. O desenho aparece conforme a mão passa; os traços ficam no plano da frente, em metros.
 
 const ALTO := 0.95                             # do queixo à testa
+var riscos: Array = []                          # vazio = o rosto de sempre
+var tintas: Array = TINTAS
 var _im := ImmediateMesh.new()
 var _t := 0.0
 var flutua := false
@@ -20,14 +22,14 @@ static func tracos() -> Array:
 const TINTAS := ["1f3f9c", "1f3f9c", "c2394a", "2f8fff"]
 
 func leva(u: float) -> void:
-	_im.clear_surfaces(); var l := tracos(); var n := l.size(); if u <= 0.004: return
+	_im.clear_surfaces(); var l := tracos() if riscos.is_empty() else riscos; var n := l.size(); if u <= 0.004: return
 	_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for t in n:
 		var p: PackedVector2Array = l[t]; var k := clampf(u * n - t, 0.0, 1.0) * (p.size() - 1)
 		for i in p.size() - 1:
 			if k <= i: break
 			var a := p[i]; var b := a.lerp(p[i + 1], minf(k - i, 1.0)); var w := 0.020 * (0.45 + 0.55 * sin(PI * (i + 0.5) / (p.size() - 1))); var e := (p[i + 1] - a).normalized(); var o := e.orthogonal() * w; e *= 0.008
-			for q: Vector2 in [a - e + o, b + e + o, b + e - o, a - e + o, b + e - o, a - e - o]: _im.surface_set_color(Color(TINTAS[t])); _im.surface_add_vertex(Vector3(q.x, q.y, 0))
+			for q: Vector2 in [a - e + o, b + e + o, b + e - o, a - e + o, b + e - o, a - e - o]: _im.surface_set_color(Color(tintas[t])); _im.surface_add_vertex(Vector3(q.x, q.y, 0))
 	_im.surface_end()
 
 func solta_no_ar() -> void: flutua = true; _y = position.y

@@ -21,6 +21,8 @@ var bichos := Troupe.new()                    # o lobo e as sombras de gente
 var festa := Party.new()                       # quem está na festa das máscaras, e o tambor
 var quieto := false                            # agora o certo é ficar parado (o robô obedece)
 var sustos := 0                                # quantas vezes ele assustou o lobo
+var portas: StoryScene                         # a luta das portas de correr em andamento (scripts/story/door_fight.gd), para o robô
+var convite_extra := ""                         # o que o botão "usar" oferece numa brincadeira (abrir uma porta)
 var cerco: StoryScene                          # o cerco em andamento (scripts/story/wall_siege.gd), para o robô
 var montado := false                           # vai em cima do lobo: só salta e morde
 var pede_salto := false                        # a hora certa, para o robô
@@ -144,6 +146,7 @@ func prepara(n: int) -> void:
 	for p: Dictionary in ini.get("segue", []): _segue(p)
 	for k: String in mundo.portoes: mundo.portoes[k].abertura = float(ini.get("portoes", {}).get(k, 0.0))
 	if mundo.portoes.size() > 0 and n > 0: load("res://scripts/story/wall_siege.gd").segura(); _aquece_rubro()
+	if mundo.portas.size() > 0 and n > 0: _aquece_portas()
 	if ini.has("golem"): Game.invocacoes.planta("golem", Vector3(ini.golem[0], 0, ini.golem[1]), mundo.portoes.get(ini.golem[2]))
 	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
@@ -187,6 +190,7 @@ func joga(nome: String, p: Dictionary) -> void:
 	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); c.prende(self); await c._cena(p); _vivas.erase(c)
 
 ## Depois que a câmera está no lugar, ainda com a tela coberta.
+func _aquece_portas() -> void: await get_tree().process_frame; load("res://scripts/story/door_fight.gd").aquece(self)
 func _aquece_rubro() -> void: await get_tree().process_frame; load("res://scripts/story/red_debut.gd").aquece(self)
 
 func _passo(p: Dictionary) -> void:
@@ -438,8 +442,8 @@ func _confere_ofertas() -> void:
 		l = noite.ao_alcance(j.global_position)
 		if g == null and l == null and not em_luta: for q: Node3D in fechaduras().values(): if not q.feita and q.perto(j.global_position): f = q; break
 	var abre: bool = f != null and f.pode(); var sai := explorando and not _em_cena and g == null and f == null and absf(j.global_position.x - float(roteiro.depois.porta)) < 2.4; if f: _viu(f, abre)
-	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "Montar" if passeio.pode() and not Game.auto else "", f.abre if abre and f.abre != "pincel" else "")
-	if _pintando or not Input.is_action_just_pressed("usar"): return
+	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(convite_extra if convite_extra != "" else noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "Montar" if passeio.pode() and not Game.auto else "", f.abre if abre and f.abre != "pincel" else "")
+	if _pintando or convite_extra != "" or not Input.is_action_just_pressed("usar"): return
 	if not r.is_empty(): pegadas.escolhe(r)
 	elif l: noite.pinta(l)
 	elif g: _pinta_lacuna(g)
