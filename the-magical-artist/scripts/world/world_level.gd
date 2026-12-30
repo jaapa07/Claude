@@ -245,9 +245,7 @@ func _recortes() -> void:
 	var q := QuadMesh.new()
 	q.center_offset = Vector3(0, 0.5, 0)
 	q.subdivide_depth = 5; q.subdivide_width = 2
-	ShadowKit.arvores(self, lista, info, q)
 	for k: String in grupos:
-		if k.ends_with("|2"): continue
 		var l: Array = grupos[k]; var nome: String = l[0][0]; var d: Dictionary = info[nome]
 		if not _mat_recortes.has(nome):
 			var m := shader("recorte")
@@ -267,7 +265,8 @@ func _recortes() -> void:
 		no.multimesh = mm
 		no.material_override = _mat_recortes[nome]
 		no.extra_cull_margin = 9.0
-		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF                                   # a sombra delas sai junta: ShadowKit.arvores
+		var tipo := int(k.get_slice("|", 2))
+		no.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if tipo == 2 else (GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if tipo == 3 else GeometryInstance3D.SHADOW_CASTING_SETTING_ON)
 		add_child(no)
 
 ## Raios de sol: [x, y, z, largura, comprimento, força].
