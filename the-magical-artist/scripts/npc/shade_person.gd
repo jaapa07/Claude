@@ -27,7 +27,7 @@ func _ready() -> void: pose(_pose, 0.0)
 ## "de_pe", "sentada", "dormindo", "andando" ou "na_boca".
 func pose(nome: String, _seg := 0.5) -> void:
 	_pose = nome; var ap := modelo.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer; ap.play("parado"); ap.get_animation("parado").loop_mode = Animation.LOOP_LINEAR
-	modelo.rotation = Vector3(0, 0, deg_to_rad(84.0)) if nome in ["dormindo", "na_boca"] else Vector3.ZERO; modelo.position = Vector3(0.6, 0.18, 0) if nome in ["dormindo", "na_boca"] else Vector3(0, -0.45, 0) if nome == "sentada" else Vector3.ZERO
+	modelo.rotation = Vector3(0, 0, deg_to_rad(84.0)) if nome == "dormindo" else Vector3.ZERO; modelo.position = Vector3(0.6, 0.18, 0) if nome == "dormindo" else Vector3(0, -0.45, 0) if nome == "sentada" else Vector3.ZERO
 
 ## Anda devagar até o ponto. Volta quando chega.
 func vai_para(p: Vector3, vel := 0.9) -> void:

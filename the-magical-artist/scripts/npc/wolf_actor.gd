@@ -38,13 +38,14 @@ var _carga: Node3D
 func _init(k := 1.0) -> void: escala = k; alto *= k; raio *= k; name = "Lobo"
 
 func _ready() -> void:
-	corpo = WolfBody.new(escala); add_child(corpo); corpo.cores(WolfBody.NEUTRO); corpo.perna(0.0); corpo.toca(descanso, 0.0); yaw = deg_to_rad(62.0) * lado; rotation.y = yaw
+	corpo = WolfBody.new(escala); add_child(corpo); if corpo.pose: corpo.pose.alvo = olhar
+	corpo.cores(WolfBody.NEUTRO); corpo.perna(0.0); corpo.toca(descanso, 0.0); yaw = deg_to_rad(62.0) * lado; rotation.y = yaw
 
 # ---------------------------------------------------------------- lugar
 func chao(x: float) -> float: return Game.nivel.altura(x) if Game.nivel else 0.0
 func centro() -> Vector3: return global_position + Vector3(0, alto * 0.55, 0)
 func cabeca() -> Vector3: return corpo.osso("head")
-func boca() -> Vector3: return corpo.osso("jaw")
+func boca() -> Vector3: return corpo.ponto("jaw", Vector3(0, -0.05, 0.17))
 func pata() -> Vector3: return corpo.osso("hand_R")
 func ombro() -> Vector3: return corpo.osso("arm_R")
 
@@ -85,7 +86,9 @@ func _som(nome: String) -> void:
 		"cai": Sound.toca("pancada", -5.0, 0.8)
 
 ## Para onde a cabeça olha: um ponto, um nó que se mexe, ou null.
-func olha(alvo: Variant) -> void: olhar = alvo
+func olha(alvo: Variant) -> void:
+	olhar = alvo
+	if corpo and corpo.pose: corpo.pose.alvo = alvo
 
 # ---------------------------------------------------------------- a pata
 ## 0 = só rascunho, 1 = terminada. Enquanto ela não está pronta ele manca. A cor de tinta viva chega junto.
@@ -111,12 +114,14 @@ func carrega(sim: bool, quem: Node3D = null) -> Node3D:
 		_solta(); _carga = quem if quem else ShadePerson.new("crianca", "na_boca")
 		if _carga.get_parent() == null: add_child(_carga)
 		if _carga is ShadePerson: (_carga as ShadePerson).pose("na_boca", 0.0)
-		corpo.param("boca", 1.0); return _carga
+		_boca(1.0); return _carga
 	return _solta()
+
+func _boca(v: float) -> void: if corpo.pose: corpo.pose.boca = v
 
 ## Pousa a sombra no chão, à frente dele. Devolve quem estava na boca.
 func _solta() -> Node3D:
-	var c := _carga; _carga = null
+	var c := _carga; _carga = null; _boca(0.0)
 	if is_instance_valid(c): var p := global_position + Vector3(lado * 1.2, 0, 0.2); c.global_position = Vector3(p.x, chao(p.x), p.z); c.global_rotation = Vector3(0, yaw, 0)
 	if c is ShadePerson: (c as ShadePerson).pose("dormindo", 0.4)
 	return c
@@ -150,7 +155,7 @@ func _espera(seg: float) -> void: await get_tree().create_timer(maxf(seg, 0.01),
 
 func _passo() -> void:
 	var v := vel.length()
-	if v > 0.35: vira(global_position + vel); corpo.toca("corre" if v > 3.0 else "anda", 0.18, clampf(v / (8.6 if v > 3.0 else 1.9), 0.5, 1.35))
+	if v > 0.35: vira(global_position + vel); corpo.passo(v)
 	else: corpo.toca(descanso, 0.25)
 
 func _process(dt: float) -> void:
@@ -162,4 +167,4 @@ func _process(dt: float) -> void:
 		if d.length() < 0.12 or (d.length() < 0.5 and _t > 0.3 and vel.dot(d) <= 0.0): vel = Vector3.ZERO; estado = "parado"; corpo.toca(descanso, 0.3)
 	if estado != "salta": global_position.y = lerpf(global_position.y, chao(global_position.x), 1.0 - exp(-dt * 16.0))
 	yaw = lerp_angle(yaw, deg_to_rad(62.0) * lado, 1.0 - exp(-dt * 6.0)); rotation.y = yaw
-	if is_instance_valid(_carga): _carga.global_position = boca() + Vector3(0, -0.12, 0); _carga.global_rotation = Vector3(0, yaw + PI * 0.5, 0)
+	if is_instance_valid(_carga): var b := boca(); _carga.global_position = b + Basis(Vector3.UP, yaw) * Vector3(0, 0, 0.13) - Vector3(0, 0.70, 0); _carga.global_rotation = Vector3(0.10 * sin(_t * 5.2), yaw - lado * 0.9, 0.07 * sin(_t * 2.6))      # pendurada pela gola, como filhote

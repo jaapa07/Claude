@@ -59,7 +59,7 @@ func _age(dt: float) -> void:
 	if estado != "bote": global_position.y = lerpf(global_position.y, c, 1.0 - exp(-dt * 18.0))
 
 func _anda(dt: float) -> void:
-	if vel.length() > 0.7: vira_para(global_position + vel, dt, 10.0); corpo.toca("corre" if vel.length() > 3.0 else "anda", 0.14, clampf(vel.length() / (8.6 if vel.length() > 3.0 else 1.9), 0.5, 1.3))
+	if vel.length() > 0.7: vira_para(global_position + vel, dt, 10.0); corpo.passo(vel.length())
 	else: corpo.toca("parado", 0.25); vira_para(global_position + Vector3(Game.jogador.lado, 0, 0.5), dt, 4.0)
 
 func _entra(e: String) -> void:
