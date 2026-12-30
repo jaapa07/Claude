@@ -63,6 +63,7 @@ func _input(e: InputEvent) -> void:
 func _comeca(i: int, p: Vector2) -> bool:
 	for k in cartas.size():
 		if cartas[k].visible and cartas[k].get_global_rect().grow(6).has_point(p): _dedos[i] = {"tipo": "pagina", "i": k}; Input.action_press("pagina_%d" % (k + 1)); return true
+	var g := Game.hud.cerco.em(p); if g >= 0: Game.hud.cerco.toca(g); _dedos[i] = {"tipo": "portao"}; return true
 	var melhor := ""; var nota := 1e9
 	for a: String in _bot:
 		if not _tem(a): continue

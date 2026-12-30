@@ -1,0 +1,3226 @@
+{
+ "mundo": "cap07",
+ "fase": "muralha",
+ "parte": 7,
+ "forca": {
+  "vida": 2.8,
+  "dano": 1.55,
+  "brilho": 0.45
+ },
+ "titulo": "O Cerco da Muralha",
+ "capa": "muralha",
+ "gente": [
+  {
+   "quem": "mapeiro",
+   "x": 5.4,
+   "z": -1.1,
+   "lado": 1
+  },
+  {
+   "quem": "menino",
+   "x": 1.4,
+   "z": 0.6,
+   "lado": 1
+  },
+  {
+   "quem": "guardiao",
+   "x": -90.0,
+   "z": -1,
+   "lado": 1
+  }
+ ],
+ "lacunas": [],
+ "lugares": [
+  [
+   -40,
+   "na Estrada da Muralha"
+  ],
+  [
+   30,
+   "na velha muralha"
+  ],
+  [
+   89,
+   "na ronda da muralha"
+  ]
+ ],
+ "quedas": [
+  "Respira. Eu segurei o seu contorno.",
+  "A muralha ainda está de pé. Falta você.",
+  "Portão a gente pinta de novo. Você também.",
+  "Devagar. Mande as páginas primeiro."
+ ],
+ "fim": {
+  "frase": "Ninguém ficou lá fora. Mas alguém acendeu as luzes do castelo do vale."
+ },
+ "depois": {
+  "x": 60.0,
+  "lado": 1,
+  "porta": 84.0,
+  "gente": [
+   [
+    "guardiao",
+    49.0,
+    -1.9,
+    1
+   ],
+   [
+    "mapeiro",
+    63.4,
+    -1.0,
+    -1
+   ],
+   [
+    "menino",
+    62.2,
+    0.6,
+    -1
+   ]
+  ],
+  "objetivo": "Volte ao que ficou fechado (%d)",
+  "acabou": "Siga para o castelo do vale",
+  "sair": "Seguir viagem",
+  "voz": [
+   "tinta",
+   "Na estrada e lá em cima da ronda ficaram baús. Sentinela também guarda segredo."
+  ],
+  "voz_fim": [
+   "tinta",
+   "Não sobrou nada fechado por aqui."
+  ]
+ },
+ "missoes": [
+  {
+   "id": "tres_batidas",
+   "titulo": "Três batidas",
+   "inicio": {
+    "x": 3.0,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 50.0,
+    "gente": [
+     [
+      "mapeiro",
+      5.4,
+      -1.1,
+      1
+     ],
+     [
+      "menino",
+      1.4,
+      0.6,
+      1
+     ],
+     [
+      "guardiao",
+      -90.0,
+      -1,
+      1
+     ]
+    ],
+    "segue": [
+     {
+      "quem": "mapeiro",
+      "a": 1.6
+     },
+     {
+      "quem": "menino",
+      "a": 2.6
+     }
+    ],
+    "vultos": [
+     [
+      "a",
+      "adulta",
+      "sentada",
+      13.0,
+      -2.0,
+      1
+     ],
+     [
+      "b",
+      "crianca",
+      "sentada",
+      13.9,
+      -1.6,
+      1
+     ],
+     [
+      "c",
+      "idoso",
+      "de_pe",
+      16.6,
+      -2.0,
+      1
+     ],
+     [
+      "d",
+      "adulto",
+      "de_pe",
+      18.4,
+      -1.8,
+      1
+     ],
+     [
+      "e",
+      "adulta",
+      "de_pe",
+      37.0,
+      -2.0,
+      1
+     ],
+     [
+      "f",
+      "crianca",
+      "de_pe",
+      38.0,
+      -1.7,
+      1
+     ],
+     [
+      "g",
+      "adulto",
+      "de_pe",
+      39.6,
+      -2.1,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 9986.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Velha Muralha",
+     "linha": "três portões, e ninguém atende"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Ache um portão em que dê para bater"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Tossiu e não abriu. Aquela porta ali atrás é só de carroça."
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "E as outras?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "As outras são de quem bate direito."
+    },
+    {
+     "tipo": "ir",
+     "x": 10.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "vai": 12.4
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      13.4,
+      1.9,
+      7.4
+     ],
+     "para": [
+      14.4,
+      1.0,
+      -1.6
+     ],
+     "seg": 1.1,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Vocês andaram até aqui a pé?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Ela disse que sim."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Ela não disse nada."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Disse com a mão."
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.4
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -3,
+     "tom": 0.8
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Atrás deles, {heroi}. Tinta seca, e com fome.",
+     "ja": true
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Proteja quem espera"
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      3.0,
+      29.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        22.0,
+        0.4
+       ],
+       [
+        "respingo",
+        24.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        25.0,
+        0.2
+       ]
+      ],
+      [
+       [
+        "caco",
+        5.0,
+        0.4
+       ],
+       [
+        "caco",
+        23.0,
+        -0.4
+       ],
+       [
+        "olho",
+        26.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "uivo",
+        25.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        5.0,
+        -0.3
+       ],
+       [
+        "respingo",
+        23.0,
+        0.5
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.2
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Leve todos até o primeiro portão"
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "que": "vai",
+     "x": 36.0,
+     "z": -1.8,
+     "vel": 2.2
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 1,
+     "n": 6,
+     "falas": {
+      "3": [
+       "mapeiro",
+       "Se cair moeda também, é minha."
+      ]
+     }
+    },
+    {
+     "tipo": "ir",
+     "x": 33.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Tem mais gente aqui."
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Tem fila! Eu adoro fila. Dá para vender coisa.",
+     "ja": true
+    },
+    {
+     "tipo": "ir",
+     "x": 39.4
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      31.0,
+      49.5
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        46.0,
+        0.3
+       ],
+       [
+        "olho",
+        47.5,
+        -0.6
+       ],
+       [
+        "respingo",
+        33.0,
+        0.4
+       ],
+       [
+        "respingo",
+        45.0,
+        0.5
+       ]
+      ],
+      [
+       [
+        "golem",
+        46.5,
+        0.2
+       ],
+       [
+        "caco",
+        33.0,
+        -0.3
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.6
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Bata no portão"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "gate_knock",
+     "x": 42.6,
+     "z": -2.5,
+     "alvo": [
+      44.0,
+      1.7,
+      -4.2
+     ],
+     "n": 3,
+     "som": [
+      "pancada",
+      0.8
+     ],
+     "dica": "Bata no portão",
+     "falas": {
+      "1": [
+       "guardiao",
+       "Quem bate?"
+      ],
+      "2": [
+       "guardiao",
+       "Três batidas é gente. Duas é vento."
+      ]
+     },
+     "entre": 0.9
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "{guardiao}, abre logo que a gente está atrasado!"
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "...Só uma pessoa me dizia isso. E chegava atrasada do mesmo jeito."
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "A tranca emperrou. Sete anos de ferrugem. Segurem aí fora!",
+     "ja": true
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Segure até {guardiao} abrir"
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      33.0,
+      55.0
+     ],
+     "ondas": [
+      [
+       [
+        "respingo",
+        52.0,
+        0.4
+       ],
+       [
+        "respingo",
+        53.0,
+        -0.5
+       ],
+       [
+        "mancha_viva",
+        35.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        51.0,
+        -0.2
+       ]
+      ],
+      [
+       [
+        "imitador",
+        52.0,
+        0.2
+       ],
+       [
+        "breu",
+        35.0,
+        -0.3
+       ],
+       [
+        "olho",
+        53.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "uivo",
+        35.0,
+        0.4
+       ],
+       [
+        "uivo",
+        53.0,
+        -0.3
+       ],
+       [
+        "caco",
+        36.0,
+        -0.5
+       ],
+       [
+        "caco",
+        51.0,
+        0.4
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.8
+    },
+    {
+     "tipo": "cena",
+     "nome": "gate_open",
+     "portao": 1,
+     "ids": [
+      "e",
+      "f",
+      "g",
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "antes": [
+      [
+       "guardiao",
+       "Afastem. Ele abre para fora e não gosta de mim."
+      ]
+     ],
+     "gente": [
+      [
+       "guardiao",
+       46.6,
+       -1.9,
+       -1
+      ]
+     ],
+     "meio": [
+      [
+       "guardiao",
+       "Entrem. Um de cada vez. Quem perdeu o nome entra do mesmo jeito."
+      ]
+     ],
+     "depois": [
+      [
+       "mapeiro",
+       "Tem desconto para comerciante?"
+      ],
+      [
+       "guardiao",
+       "Tem fila."
+      ]
+     ]
+    },
+    {
+     "tipo": "cena",
+     "nome": "golem_gift",
+     "portao": 1,
+     "falas": [
+      [
+       "heroi",
+       "Ele fica com você. É só mandar."
+      ],
+      [
+       "guardiao",
+       "Ele obedece?"
+      ],
+      [
+       "heroi",
+       "Obedece."
+      ],
+      [
+       "guardiao",
+       "Eu também obedecia. Vamos nos dar bem."
+      ]
+     ]
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "quem_ficou",
+   "titulo": "Quem ficou na estrada",
+   "inicio": {
+    "x": 42.0,
+    "lado": -1,
+    "noite": 0.0,
+    "muro": 50.0,
+    "portoes": {
+     "portao_1": 1.0
+    },
+    "golem": [
+     46.6,
+     -1.4,
+     "portao_1"
+    ],
+    "gente": [
+     [
+      "guardiao",
+      44.4,
+      -1.6,
+      -1
+     ],
+     [
+      "mapeiro",
+      47.8,
+      -1.0,
+      -1
+     ],
+     [
+      "menino",
+      45.6,
+      0.8,
+      -1
+     ]
+    ],
+    "vultos": [
+     [
+      "p",
+      "adulta",
+      "sentada",
+      24.0,
+      -1.7,
+      1
+     ],
+     [
+      "q",
+      "crianca",
+      "sentada",
+      24.9,
+      -1.4,
+      1
+     ],
+     [
+      "r",
+      "idoso",
+      "sentada",
+      13.0,
+      -1.9,
+      1
+     ],
+     [
+      "s",
+      "adulto",
+      "de_pe",
+      12.2,
+      -1.6,
+      1
+     ],
+     [
+      "t",
+      "crianca",
+      "sentada",
+      3.6,
+      -1.7,
+      1
+     ],
+     [
+      "u",
+      "adulta",
+      "ajoelhada",
+      2.8,
+      -1.9,
+      1
+     ],
+     [
+      "w",
+      "adulto",
+      "de_pe",
+      1.8,
+      -1.5,
+      1
+     ],
+     [
+      "x",
+      "adulto",
+      "de_pe",
+      0.6,
+      -1.8,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 9986.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 0
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      43.4,
+      1.8,
+      6.8
+     ],
+     "para": [
+      43.6,
+      1.2,
+      -1.0
+     ],
+     "seg": 0.9,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Contei quarenta e um. Saíram quarenta e oito das vilas de baixo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Faltam sete."
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Eu não fecho com sete lá fora."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Então cuida do portão. Eu busco."
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": -2,
+     "tom": 0.6
+    },
+    {
+     "tipo": "cor",
+     "ate": 9994.0,
+     "seg": 1.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "E o branco resolveu andar. Aqui também vem visita!",
+     "ja": true
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Eu ajudo de dentro!"
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "mapeiro",
+       -90.0,
+       -1.0,
+       -1
+      ],
+      [
+       "menino",
+       -90.0,
+       0.8,
+       -1
+      ]
+     ]
+    },
+    {
+     "tipo": "ganha",
+     "que": "ordens"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Ponha uma página de guarda no portão"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wall_siege",
+     "portoes": [
+      1
+     ],
+     "arena": [
+      33.0,
+      55.0
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "respingo",
+         1,
+         -1,
+         0.3
+        ],
+        [
+         "respingo",
+         1,
+         1,
+         -0.4
+        ],
+        [
+         "mancha_viva",
+         1,
+         -1,
+         0.2
+        ],
+        [
+         "caco",
+         1,
+         1,
+         0.5
+        ]
+       ],
+       "ritmo": 1.6,
+       "voz": [
+        "tinta",
+        "Ela segura a porta. Você bate em quem vier bater."
+       ]
+      },
+      {
+       "quem": [
+        [
+         "uivo",
+         0,
+         1,
+         0.3
+        ],
+        [
+         "mancha_viva",
+         1,
+         -1,
+         -0.3
+        ],
+        [
+         "respingo",
+         1,
+         1,
+         0.4
+        ],
+        [
+         "olho",
+         0,
+         -1,
+         -0.6
+        ]
+       ],
+       "ritmo": 1.6
+      }
+     ],
+     "ensina": "ordem",
+     "selo": false,
+     "dano": 0.5,
+     "vida": 100,
+     "dist": 12.8,
+     "golem": 1,
+     "objetivo": "Defenda o portão",
+     "avisos": [
+      {
+       "quem": "guardiao",
+       "texto": "Eles batem na madeira! Tire eles daí!",
+       "apanha": 0.8
+      }
+     ],
+     "intacta": [
+      "guardiao",
+      "Nem arranhou. Vá. Eu e ele ficamos."
+     ],
+     "caiu": [
+      "guardiao",
+      "Caiu, levantou. Portão é assim. Vá!"
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Busque quem ficou para trás"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Fique aí. Isso é uma ordem nova."
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Diga com carinho. Funciona melhor."
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 2,
+     "n": 6,
+     "falas": {
+      "3": [
+       "tinta",
+       "Eles deixaram cair a cor pelo caminho."
+      ]
+     }
+    },
+    {
+     "tipo": "ir",
+     "x": 26.4,
+     "perto": true,
+     "raio": 1.0
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "p",
+      "q"
+     ],
+     "que": "pose",
+     "pose": "de_pe"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Vão até a luz do portão. Tem um grandão de tinta. Ele é amigo."
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "p",
+      "q"
+     ],
+     "que": "vai",
+     "x": 43.0,
+     "z": -1.9,
+     "vel": 2.6
+    },
+    {
+     "tipo": "cor",
+     "ate": 10002.0,
+     "seg": 1.2
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      12.0,
+      34.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        15.0,
+        0.3
+       ],
+       [
+        "respingo",
+        14.0,
+        -0.5
+       ],
+       [
+        "uivo",
+        13.6,
+        0.3
+       ]
+      ],
+      [
+       [
+        "caco",
+        31.0,
+        0.4
+       ],
+       [
+        "olho",
+        14.0,
+        -0.6
+       ],
+       [
+        "mancha_viva",
+        15.0,
+        -0.2
+       ]
+      ]
+     ],
+     "depois": "cacada",
+     "musica": "cacada",
+     "dist": 12.0
+    },
+    {
+     "tipo": "ir",
+     "x": 14.4,
+     "perto": true,
+     "raio": 1.0
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "r",
+      "s"
+     ],
+     "que": "pose",
+     "pose": "de_pe"
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "O senhor consegue correr?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Ele balançou a cabeça. Mas está correndo."
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "r",
+      "s"
+     ],
+     "que": "vai",
+     "x": 42.6,
+     "z": -1.9,
+     "vel": 2.8
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 3,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "cor",
+     "ate": 9997.0,
+     "seg": 1.0
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      2.0,
+      24.0
+     ],
+     "ondas": [
+      [
+       [
+        "breu",
+        20.0,
+        -0.2
+       ],
+       [
+        "respingo",
+        4.4,
+        0.5
+       ],
+       [
+        "respingo",
+        21.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "imitador",
+        5.0,
+        0.3
+       ],
+       [
+        "uivo",
+        20.0,
+        -0.4
+       ]
+      ]
+     ],
+     "depois": "cacada",
+     "musica": "cacada",
+     "dist": 12.0
+    },
+    {
+     "tipo": "ir",
+     "x": 5.6,
+     "perto": true,
+     "raio": 1.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "São os últimos. Todo mundo de pé!"
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "t",
+      "u",
+      "w",
+      "x"
+     ],
+     "que": "pose",
+     "pose": "de_pe"
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.4
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "t",
+      "u",
+      "w",
+      "x"
+     ],
+     "que": "vai",
+     "x": 41.6,
+     "z": -1.8,
+     "vel": 3.0
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": 0,
+     "tom": 0.7
+    },
+    {
+     "tipo": "cor",
+     "ate": 10001.0,
+     "seg": 0.8
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Corra para o portão"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "O branco está vindo! Corra!",
+     "ja": true
+    },
+    {
+     "tipo": "ir",
+     "x": 16.0
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "mapeiro",
+       48.6,
+       -1.0,
+       -1
+      ],
+      [
+       "menino",
+       47.2,
+       0.8,
+       -1
+      ]
+     ]
+    },
+    {
+     "tipo": "cor",
+     "ate": 10009.0,
+     "seg": 1.6
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Não olhem para trás!"
+    },
+    {
+     "tipo": "ir",
+     "x": 27.0
+    },
+    {
+     "tipo": "cor",
+     "ate": 10018.0,
+     "seg": 1.6
+    },
+    {
+     "tipo": "ir",
+     "x": 39.0
+    },
+    {
+     "tipo": "cor",
+     "ate": 10020.0,
+     "seg": 1.0
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "guardiao",
+     "vai": 42.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.5
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      40.6,
+      1.8,
+      7.0
+     ],
+     "para": [
+      41.2,
+      1.1,
+      -1.2
+     ],
+     "seg": 0.9,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Cinco. Seis. Sete."
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Oito."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Eram sete."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Aquele ali não faz barulho no chão."
+    },
+    {
+     "tipo": "vulto",
+     "ids": [
+      "x"
+     ],
+     "que": "some"
+    },
+    {
+     "tipo": "som",
+     "nome": "racha_mascara",
+     "db": -2,
+     "tom": 0.8
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      31.0,
+      52.0
+     ],
+     "ondas": [
+      [
+       [
+        "imitador",
+        36.0,
+        0.2
+       ],
+       [
+        "respingo",
+        34.0,
+        -0.5
+       ]
+      ],
+      [
+       [
+        "imitador",
+        49.0,
+        0.3
+       ],
+       [
+        "mancha_viva",
+        34.0,
+        0.3
+       ],
+       [
+        "olho",
+        50.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "golem",
+        35.0,
+        0.2
+       ],
+       [
+        "caco",
+        49.0,
+        0.4
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.4
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Ele furou a fila! Eu vi!"
+    },
+    {
+     "tipo": "cena",
+     "nome": "gate_open",
+     "portao": 1,
+     "ids": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "u",
+      "w"
+     ],
+     "antes": [],
+     "meio": [
+      [
+       "guardiao",
+       "Agora sim. Quarenta e oito."
+      ],
+      [
+       "heroi",
+       "O senhor contou todo mundo?"
+      ],
+      [
+       "guardiao",
+       "Uma vez eu não contei."
+      ]
+     ],
+     "depois": [],
+     "fecha": true
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "casa_da_guarda",
+   "titulo": "A casa da guarda",
+   "inicio": {
+    "x": 42.0,
+    "lado": 1,
+    "noite": 0.0,
+    "muro": 150.0,
+    "portoes": {
+     "portao_1": 1.0
+    },
+    "golem": [
+     46.6,
+     -1.4,
+     "portao_1"
+    ],
+    "gente": [
+     [
+      "guardiao",
+      45.4,
+      -1.7,
+      -1
+     ],
+     [
+      "mapeiro",
+      48.6,
+      -1.0,
+      -1
+     ],
+     [
+      "menino",
+      47.4,
+      0.8,
+      -1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 10020.0,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "guardiao",
+     "a": 0
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "Venha. Quero lhe mostrar uma coisa antes que escureça."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Entre com {guardiao}"
+    },
+    {
+     "tipo": "ir",
+     "x": 44.0,
+     "perto": true,
+     "raio": 0.9
+    },
+    {
+     "tipo": "interior",
+     "peca": "interior_vizinho",
+     "meio": 8.0,
+     "x": -4.6,
+     "z": 0.6,
+     "z0": -0.6,
+     "z1": 1.7,
+     "dist": 7.0,
+     "altura": 1.5,
+     "cam": 3.2,
+     "longe": 700.0,
+     "cor": true
+    },
+    {
+     "tipo": "musica",
+     "nome": "triste",
+     "seg": 1.6
+    },
+    {
+     "tipo": "cena",
+     "nome": "guard_room",
+     "riscos": [
+      [
+       -3.28,
+       -1.3,
+       0.95,
+       2.45
+      ],
+      [
+       -0.1,
+       1.1,
+       1.98,
+       2.45
+      ]
+     ],
+     "gente": [
+      [
+       "guardiao",
+       -1.1,
+       -0.6,
+       -1
+      ]
+     ],
+     "cam": [
+      [
+       -2.4,
+       1.9,
+       4.6
+      ],
+      [
+       -2.3,
+       1.35,
+       -0.6
+      ]
+     ],
+     "falas": [
+      [
+       "guardiao",
+       "Um risco por dia. Dá para sete anos, se a parede for boa."
+      ],
+      [
+       "guardiao",
+       "O de hoje eu não pus. O braço não levanta mais até lá."
+      ]
+     ],
+     "risca": [
+      0.72,
+      1.42
+     ],
+     "depois": [
+      [
+       "heroi",
+       "O senhor ficou aqui sozinho?"
+      ],
+      [
+       "guardiao",
+       "Tinha o portão. Portão escuta muito."
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "x": 3.4
+    },
+    {
+     "tipo": "cena",
+     "nome": "guard_room",
+     "gente": [
+      [
+       "guardiao",
+       2.4,
+       -0.2,
+       -1
+      ]
+     ],
+     "cam": [
+      [
+       1.2,
+       1.6,
+       5.0
+      ],
+      [
+       1.4,
+       1.1,
+       -0.2
+      ]
+     ],
+     "falas": [
+      [
+       "heroi",
+       "E quem pintou os selos dele?"
+      ],
+      [
+       "guardiao",
+       "Um rapaz da guarda. A letra mais bonita do vale. Vinha gente de longe só para ver ele escrever um nome."
+      ],
+      [
+       "guardiao",
+       "Um dia riscaram o nome dele. Ele largou o pincel no meio da palavra e saiu."
+      ],
+      [
+       "heroi",
+       "Para onde?"
+      ],
+      [
+       "guardiao",
+       "Eu não perguntei. Os selos dele secaram. Você pinta?"
+      ]
+     ]
+    },
+    {
+     "tipo": "interior",
+     "sai": true
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "guardiao",
+       46.0,
+       -1.7,
+       1
+      ],
+      [
+       "mapeiro",
+       48.6,
+       -1.0,
+       1
+      ],
+      [
+       "menino",
+       40.6,
+       0.8,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "guardiao",
+     "a": 0
+    },
+    {
+     "tipo": "segue",
+     "quem": "mapeiro",
+     "a": 0
+    },
+    {
+     "tipo": "muro",
+     "x": 150.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "gate_shut",
+     "portao": 1,
+     "golem": 1
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte o selo do primeiro portão"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "portao_1",
+     "voz": [
+      "tinta",
+      "Um círculo só, sem tirar o pincel. Ele prende a madeira ao mundo."
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "Isso segura mais do que tranca."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte o selo do portão do meio"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 4,
+     "n": 6,
+     "falas": {}
+    },
+    {
+     "tipo": "voz",
+     "quem": "menino",
+     "texto": "Tem coisa no segundo."
+    },
+    {
+     "tipo": "ir",
+     "x": 55.0
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      47.0,
+      69.0
+     ],
+     "ondas": [
+      [
+       [
+        "caco",
+        63.0,
+        0.4
+       ],
+       [
+        "caco",
+        58.0,
+        -0.4
+       ],
+       [
+        "olho",
+        66.0,
+        -0.6
+       ],
+       [
+        "respingo",
+        49.0,
+        0.4
+       ]
+      ],
+      [
+       [
+        "breu",
+        64.0,
+        0.2
+       ],
+       [
+        "mancha_viva",
+        49.0,
+        0.3
+       ],
+       [
+        "uivo",
+        66.0,
+        -0.4
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.4
+    },
+    {
+     "tipo": "lacuna",
+     "id": "portao_2",
+     "voz": [
+      "tinta",
+      "Este foi o último que ele fez. Falta um traço no meio, e a tinta não me deixa pôr."
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Por quê?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Não é meu. Nem seu."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte o selo do terceiro portão"
+    },
+    {
+     "tipo": "ir",
+     "x": 69.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Do lado de cá tem goteira! Goteira de monstro!",
+     "ja": true
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      63.0,
+      86.0
+     ],
+     "ondas": [
+      [
+       [
+        "mancha_viva",
+        79.0,
+        0.3
+       ],
+       [
+        "respingo",
+        80.0,
+        -0.5
+       ],
+       [
+        "respingo",
+        82.0,
+        0.4
+       ],
+       [
+        "olho",
+        83.0,
+        -0.6
+       ]
+      ],
+      [
+       [
+        "golem",
+        82.0,
+        0.2
+       ],
+       [
+        "uivo",
+        65.0,
+        -0.3
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 12.4
+    },
+    {
+     "tipo": "lacuna",
+     "id": "portao_3",
+     "voz": [
+      "tinta",
+      "O último. A sua mão já sabe o caminho."
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "Três. Agora suba e toque o sino. Quem está lá dentro precisa saber que a casa tem dono."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Suba na muralha"
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 2.2
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 5,
+     "n": 6,
+     "falas": {
+      "4": [
+       "menino",
+       "Daqui de cima tudo é pequeno."
+      ]
+     }
+    },
+    {
+     "tipo": "ir",
+     "x": 104.0
+    },
+    {
+     "tipo": "lugar",
+     "nome": "A Ronda",
+     "linha": "daqui se vê a mata, e o que falta dela"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Não olhe para baixo. Olhe para longe. É mais bonito e assusta igual."
+    },
+    {
+     "tipo": "luta",
+     "arena": [
+      102.6,
+      122.0
+     ],
+     "ondas": [
+      [
+       [
+        "olho",
+        114.0,
+        -0.5
+       ],
+       [
+        "caco",
+        116.0,
+        0.4
+       ],
+       [
+        "respingo",
+        112.0,
+        0.3
+       ]
+      ],
+      [
+       [
+        "caco",
+        104.0,
+        0.4
+       ],
+       [
+        "olho",
+        119.0,
+        -0.5
+       ],
+       [
+        "imitador",
+        115.0,
+        0.2
+       ]
+      ]
+     ],
+     "depois": "exploracao",
+     "musica": "combate",
+     "dist": 11.8
+    },
+    {
+     "tipo": "ir",
+     "x": 112.0
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Toque o sino da guarda"
+    },
+    {
+     "tipo": "noite",
+     "k": 0.22,
+     "seg": 8.0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "gate_knock",
+     "x": 116.6,
+     "z": -1.3,
+     "alvo": [
+      118.0,
+      2.0,
+      -2.2
+     ],
+     "n": 3,
+     "som": [
+      "golem",
+      1.5
+     ],
+     "onda": 5.0,
+     "dica": "Toque o sino",
+     "entre": 0.9,
+     "falas": {
+      "1": [
+       "guardiao",
+       "Mais forte! Ele é surdo!"
+      ],
+      "2": [
+       "menino",
+       "Eu senti no dente."
+      ]
+     }
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      113.0,
+      9.8,
+      9.0
+     ],
+     "para": [
+      110.0,
+      7.8,
+      -0.6
+     ],
+     "seg": 1.6,
+     "fov": 46
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": 0,
+     "tom": 0.5
+    },
+    {
+     "tipo": "cor",
+     "ate": 10026.95,
+     "seg": 2.0
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "{heroi}. A mata parou."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Ela não parou. Ela está olhando."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "São muitos. E vêm pelos três caminhos de uma vez."
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "os_tres_caminhos",
+   "titulo": "Os três caminhos",
+   "inicio": {
+    "x": 58.0,
+    "lado": 1,
+    "noite": 0.3,
+    "muro": 88.0,
+    "golem": [
+     46.6,
+     -1.4,
+     "portao_1"
+    ],
+    "gente": [
+     [
+      "guardiao",
+      48.8,
+      -2.2,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      -90.0,
+      0.8,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 10026.95,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "muda",
+     "x": 58.0,
+     "lado": 1,
+     "noite": 0.3,
+     "gente": [
+      [
+       "guardiao",
+       48.8,
+       -2.2,
+       1
+      ],
+      [
+       "mapeiro",
+       -90.0,
+       -1.0,
+       1
+      ],
+      [
+       "menino",
+       -90.0,
+       0.8,
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "muro",
+     "x": 88.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "menino",
+     "a": 0
+    },
+    {
+     "tipo": "jogo",
+     "nome": "gate_shut",
+     "golem": 1
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "O povo está dentro. O {mapeiro} está contando mentira para as crianças. Dá certo."
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      54.2,
+      2.2,
+      8.4
+     ],
+     "para": [
+      53.4,
+      1.5,
+      -1.4
+     ],
+     "seg": 1.0,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "São três portões. Eu e o grandão seguramos este."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Sobram dois, e eu sou um."
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Você é um que tem um livro."
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Toque no portão para mandar uma página"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wall_siege",
+     "portoes": [
+      1,
+      2,
+      3
+     ],
+     "arena": [
+      36.0,
+      86.0
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "respingo",
+         2,
+         -1,
+         0.3
+        ],
+        [
+         "respingo",
+         2,
+         1,
+         -0.4
+        ],
+        [
+         "mancha_viva",
+         3,
+         1,
+         0.2
+        ],
+        [
+         "respingo",
+         3,
+         -1,
+         0.4
+        ]
+       ],
+       "ritmo": 2.0,
+       "voz": [
+        "tinta",
+        "Cada página num portão. Você vai onde doer mais."
+       ]
+      },
+      {
+       "quem": [
+        [
+         "mancha_viva",
+         3,
+         1,
+         0.3
+        ],
+        [
+         "caco",
+         2,
+         -1,
+         -0.3
+        ],
+        [
+         "uivo",
+         0,
+         1,
+         0.4
+        ],
+        [
+         "mancha_viva",
+         3,
+         -1,
+         -0.4
+        ],
+        [
+         "olho",
+         0,
+         1,
+         -0.6
+        ],
+        [
+         "respingo",
+         1,
+         -1,
+         0.3
+        ]
+       ],
+       "ritmo": 2.0
+      },
+      {
+       "quem": [
+        [
+         "golem",
+         2,
+         1,
+         0.2
+        ],
+        [
+         "respingo",
+         3,
+         1,
+         0.3
+        ],
+        [
+         "respingo",
+         3,
+         -1,
+         -0.4
+        ],
+        [
+         "caco",
+         1,
+         -1,
+         0.4
+        ],
+        [
+         "mancha_viva",
+         2,
+         -1,
+         -0.3
+        ]
+       ],
+       "ritmo": 2.0,
+       "voz": [
+        "guardiao",
+        "Vem um grande no do meio!"
+       ]
+      }
+     ],
+     "ensina": "portao",
+     "golem": 1,
+     "vida": 100,
+     "dano": 0.55,
+     "dist": 14.2,
+     "objetivo": "Não deixe os portões caírem",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "Olhe a faixa lá embaixo! O portão que pisca é o que está apanhando.",
+       "apanha": 0.85
+      },
+      {
+       "quem": "tinta",
+       "texto": "Portão no chão se pinta de novo. Um círculo e ele levanta!",
+       "caiu": 1
+      }
+     ],
+     "intacta": [
+      "guardiao",
+      "Três de três. Eu já vi exército fazer pior."
+     ],
+     "caiu": [
+      "guardiao",
+      "Está de pé. É o que se pede de um portão."
+     ]
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Recupere o fôlego"
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 6,
+     "n": 6,
+     "falas": {
+      "3": [
+       "guardiao",
+       "Ele dorme em pé, o grandão. Eu também."
+      ]
+     }
+    },
+    {
+     "tipo": "ir",
+     "x": 51.4,
+     "perto": true,
+     "raio": 1.0
+    },
+    {
+     "tipo": "segue",
+     "quem": "guardiao",
+     "vai": 50.4
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.4
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      51.0,
+      1.7,
+      5.4
+     ],
+     "para": [
+      50.9,
+      1.15,
+      -1.2
+     ],
+     "seg": 0.9,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Você para igual a uma aprendiz que eu conheci. Parado, mas já correndo."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "O senhor tem saudade?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Tenho serviço. É parecido."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "Depois eu ajudo a riscar a parede."
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Depois a gente pinta por cima."
+    },
+    {
+     "tipo": "ganha",
+     "que": "vida",
+     "quanto": 10
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "a_tinta_da_raiva",
+   "titulo": "A tinta da raiva",
+   "inicio": {
+    "x": 56.0,
+    "lado": 1,
+    "noite": 0.4,
+    "muro": 88.0,
+    "golem": [
+     46.6,
+     -1.4,
+     "portao_1"
+    ],
+    "gente": [
+     [
+      "guardiao",
+      48.8,
+      -2.2,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      -90.0,
+      0.8,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 10026.95,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vigie os portões"
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wall_siege",
+     "portoes": [
+      1,
+      2,
+      3
+     ],
+     "arena": [
+      36.0,
+      86.0
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "caco",
+         3,
+         1,
+         0.3
+        ],
+        [
+         "caco",
+         3,
+         -1,
+         -0.4
+        ],
+        [
+         "uivo",
+         0,
+         -1,
+         0.4
+        ],
+        [
+         "mancha_viva",
+         2,
+         1,
+         0.3
+        ],
+        [
+         "breu",
+         0,
+         1,
+         -0.3
+        ]
+       ],
+       "ritmo": 1.9,
+       "voz": [
+        "guardiao",
+        "Segunda leva! Portão da direita!"
+       ]
+      },
+      {
+       "quem": [
+        [
+         "imitador",
+         0,
+         1,
+         0.2
+        ],
+        [
+         "mancha_viva",
+         1,
+         -1,
+         0.3
+        ],
+        [
+         "mancha_viva",
+         3,
+         1,
+         -0.3
+        ],
+        [
+         "respingo",
+         2,
+         -1,
+         0.4
+        ],
+        [
+         "respingo",
+         2,
+         1,
+         -0.5
+        ],
+        [
+         "olho",
+         0,
+         -1,
+         -0.6
+        ]
+       ],
+       "ritmo": 1.9
+      }
+     ],
+     "golem": 1,
+     "vida": 100,
+     "dano": 0.55,
+     "dist": 14.2,
+     "objetivo": "Não deixe os portões caírem",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "Um círculo no portão caído, {heroi}! Rápido!",
+       "caiu": 1
+      }
+     ]
+    },
+    {
+     "tipo": "musica",
+     "nome": "",
+     "seg": 1.0
+    },
+    {
+     "tipo": "voz",
+     "quem": "heroi",
+     "texto": "Acabou?"
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "Não. Eles fugiram. Fugiram de quê?"
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Vá até o portão do meio"
+    },
+    {
+     "tipo": "ir",
+     "x": 56.4
+    },
+    {
+     "tipo": "som",
+     "nome": "coracao",
+     "db": -4,
+     "tom": 0.7
+    },
+    {
+     "tipo": "espera",
+     "seg": 1.0
+    },
+    {
+     "tipo": "cena",
+     "nome": "red_debut",
+     "x": 66.0,
+     "portao": 2,
+     "antes": [
+      [
+       "tinta",
+       "{heroi}, esse vermelho não é meu. Nem da sombra."
+      ]
+     ],
+     "depois": [
+      [
+       "heroi",
+       "Ele está com raiva de quê?"
+      ],
+      [
+       "tinta",
+       "Acho que ele nem lembra mais. Não pise no vermelho!"
+      ]
+     ]
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wall_siege",
+     "portoes": [
+      2,
+      3
+     ],
+     "arena": [
+      47.0,
+      86.0
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "rubro",
+         2,
+         1,
+         0.2,
+         2.2
+        ]
+       ],
+       "foge": 0.45,
+       "musica": "chefe",
+       "fugiu": [
+        [
+         "guardiao",
+         "O portão do meio! Ele foi direto nele!"
+        ],
+        [
+         "tinta",
+         "Ele sabia onde bater."
+        ]
+       ],
+       "remenda": 0
+      }
+     ],
+     "deixa": 2,
+     "vida": 120,
+     "dano": 0.5,
+     "dist": 12.8,
+     "folga": 40,
+     "objetivo": "Resista à tinta vermelha",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "A poça queima! Passe o pincel por cima que ela fica azul.",
+       "arde": 1
+      }
+     ]
+    },
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Pinte de novo o portão do meio"
+    },
+    {
+     "tipo": "lacuna",
+     "id": "portao_2",
+     "voz": [
+      "tinta",
+      "Está quente. Pinte mesmo assim."
+     ]
+    },
+    {
+     "tipo": "ir",
+     "x": 57.2,
+     "perto": true,
+     "raio": 1.2
+    },
+    {
+     "tipo": "segue",
+     "quem": "guardiao",
+     "vai": 59.0
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      58.6,
+      1.7,
+      5.6
+     ],
+     "para": [
+      58.4,
+      1.15,
+      -1.2
+     ],
+     "seg": 0.9,
+     "fov": 38
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Aquele golpe. De cima para baixo, com as duas mãos."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "O senhor já viu?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Já vi escreverem assim. Bonito, e não era em ninguém."
+    },
+    {
+     "tipo": "fala",
+     "quem": "tinta",
+     "texto": "Ele volta. Raiva não sabe ir embora."
+    },
+    {
+     "tipo": "ganha",
+     "que": "cura"
+    },
+    {
+     "tipo": "salvar"
+    }
+   ]
+  },
+  {
+   "id": "o_cerco",
+   "titulo": "O cerco da muralha",
+   "inicio": {
+    "x": 58.0,
+    "lado": 1,
+    "noite": 0.46,
+    "muro": 88.0,
+    "golem": [
+     46.6,
+     -1.4,
+     "portao_1"
+    ],
+    "gente": [
+     [
+      "guardiao",
+      48.8,
+      -2.2,
+      1
+     ],
+     [
+      "mapeiro",
+      -90.0,
+      -1.0,
+      1
+     ],
+     [
+      "menino",
+      -90.0,
+      0.8,
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "cor",
+     "ate": 10029.81,
+     "seg": 0.05
+    },
+    {
+     "tipo": "musica",
+     "nome": "noite",
+     "seg": 1.6
+    },
+    {
+     "tipo": "lugar",
+     "nome": "O Cerco da Muralha",
+     "linha": "até o sol voltar"
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "Se a gente aguentar até o sol, eles não aguentam."
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 7,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "som",
+     "nome": "sombra",
+     "db": 0,
+     "tom": 0.5
+    },
+    {
+     "tipo": "voz",
+     "quem": "sombra",
+     "texto": "Abra. Lá dentro só tem gente esquecida.",
+     "ja": true
+    },
+    {
+     "tipo": "voz",
+     "quem": "guardiao",
+     "texto": "Aqui dentro só tem gente contada."
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wall_siege",
+     "portoes": [
+      1,
+      2,
+      3
+     ],
+     "arena": [
+      36.0,
+      86.0
+     ],
+     "levas": [
+      {
+       "nome": "Primeira leva",
+       "linha": "pelos três caminhos",
+       "quem": [
+        [
+         "respingo",
+         1,
+         -1,
+         0.3
+        ],
+        [
+         "mancha_viva",
+         2,
+         1,
+         0.3
+        ],
+        [
+         "respingo",
+         3,
+         1,
+         -0.4
+        ],
+        [
+         "caco",
+         2,
+         -1,
+         0.4
+        ],
+        [
+         "mancha_viva",
+         3,
+         -1,
+         -0.3
+        ],
+        [
+         "respingo",
+         2,
+         1,
+         0.5
+        ]
+       ],
+       "ritmo": 1.7
+      },
+      {
+       "quem": [
+        [
+         "uivo",
+         0,
+         -1,
+         0.4
+        ],
+        [
+         "uivo",
+         0,
+         1,
+         -0.4
+        ],
+        [
+         "golem",
+         3,
+         1,
+         0.2
+        ],
+        [
+         "caco",
+         2,
+         -1,
+         0.4
+        ],
+        [
+         "olho",
+         0,
+         1,
+         -0.6
+        ],
+        [
+         "mancha_viva",
+         1,
+         -1,
+         0.3
+        ]
+       ],
+       "ritmo": 1.8,
+       "voz": [
+        "guardiao",
+        "O da direita! O da direita!"
+       ]
+      },
+      {
+       "nome": "Segunda leva",
+       "linha": "eles aprenderam",
+       "quem": [
+        [
+         "imitador",
+         0,
+         1,
+         0.2
+        ],
+        [
+         "breu",
+         0,
+         -1,
+         -0.3
+        ],
+        [
+         "mancha_viva",
+         3,
+         1,
+         0.3
+        ],
+        [
+         "mancha_viva",
+         2,
+         -1,
+         -0.4
+        ],
+        [
+         "golem",
+         2,
+         1,
+         0.2
+        ],
+        [
+         "respingo",
+         1,
+         -1,
+         0.4
+        ],
+        [
+         "respingo",
+         3,
+         -1,
+         0.5
+        ]
+       ],
+       "ritmo": 1.7,
+       "voz": [
+        "menino",
+        "Eu conto daqui de dentro! Faltam poucos!"
+       ]
+      }
+     ],
+     "golem": 1,
+     "vida": 100,
+     "dano": 0.6,
+     "dist": 14.2,
+     "objetivo": "Segure a muralha até o sol nascer",
+     "avisos": [
+      {
+       "quem": "tinta",
+       "texto": "Mude as páginas de lugar! Elas vão correndo.",
+       "apanha": 0.5
+      },
+      {
+       "quem": "tinta",
+       "texto": "Um círculo e ele levanta!",
+       "caiu": 1
+      }
+     ]
+    },
+    {
+     "tipo": "voz",
+     "quem": "mapeiro",
+     "texto": "Se alguém perguntar, eu ajudei!"
+    },
+    {
+     "tipo": "noite",
+     "k": 0.36,
+     "seg": 10.0
+    },
+    {
+     "tipo": "apanha",
+     "grupo": 8,
+     "n": 5,
+     "falas": {}
+    },
+    {
+     "tipo": "voz",
+     "quem": "tinta",
+     "texto": "O chão ficou vermelho de novo. {heroi}, é ele.",
+     "ja": true
+    },
+    {
+     "tipo": "jogo",
+     "nome": "wall_siege",
+     "portoes": [
+      1,
+      2,
+      3
+     ],
+     "arena": [
+      36.0,
+      86.0
+     ],
+     "levas": [
+      {
+       "quem": [
+        [
+         "rubro",
+         2,
+         1,
+         0.2,
+         3.0
+        ],
+        [
+         "respingo",
+         3,
+         1,
+         0.4
+        ],
+        [
+         "respingo",
+         1,
+         -1,
+         0.4
+        ]
+       ],
+       "ritmo": 6.0,
+       "musica": "chefe",
+       "noite": [
+        0.18,
+        40.0
+       ]
+      }
+     ],
+     "golem": 1,
+     "vida": 130,
+     "dano": 0.5,
+     "dist": 13.6,
+     "folga": 30,
+     "objetivo": "Vença o que veio por último",
+     "avisos": [
+      {
+       "quem": "guardiao",
+       "texto": "Ele só quer o do meio! Por que só o do meio?",
+       "apanha": 0.7
+      },
+      {
+       "quem": "tinta",
+       "texto": "Pinte o vermelho de azul! Ele perde o chão!",
+       "arde": 1
+      }
+     ]
+    },
+    {
+     "tipo": "noite",
+     "k": 0.0,
+     "seg": 5.0
+    },
+    {
+     "tipo": "cor",
+     "ate": 400.0,
+     "seg": 3.0
+    },
+    {
+     "tipo": "cena",
+     "nome": "red_end",
+     "portao": 2,
+     "falas": [
+      [
+       "guardiao",
+       "Esse traço faltava fazia anos."
+      ],
+      [
+       "heroi",
+       "Foi você, {tinta}?"
+      ],
+      [
+       "tinta",
+       "Não fui eu. Nem você."
+      ],
+      [
+       "guardiao",
+       "...Eu conheço essa letra."
+      ]
+     ]
+    },
+    {
+     "tipo": "som",
+     "nome": "galo",
+     "db": -4,
+     "tom": 1.0
+    },
+    {
+     "tipo": "musica",
+     "nome": "exploracao",
+     "seg": 1.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.8
+    },
+    {
+     "tipo": "objetivo",
+     "texto": "Fale com {guardiao}"
+    },
+    {
+     "tipo": "muda",
+     "cobre": false,
+     "gente": [
+      [
+       "mapeiro",
+       63.4,
+       -1.0,
+       -1
+      ],
+      [
+       "menino",
+       62.2,
+       0.6,
+       -1
+      ]
+     ]
+    },
+    {
+     "tipo": "ir",
+     "x": 61.0,
+     "raio": 1.4
+    },
+    {
+     "tipo": "segue",
+     "quem": "guardiao",
+     "vai": 59.6
+    },
+    {
+     "tipo": "espera",
+     "seg": 0.9
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      60.8,
+      1.8,
+      6.2
+     ],
+     "para": [
+      60.6,
+      1.15,
+      -0.8
+     ],
+     "seg": 1.0,
+     "fov": 40
+    },
+    {
+     "tipo": "fala",
+     "quem": "menino",
+     "texto": "Quarenta e oito. Eu contei."
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Quarenta e oito. Ninguém ficou lá fora."
+    },
+    {
+     "tipo": "fala",
+     "quem": "heroi",
+     "texto": "O senhor já pode descansar."
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Hoje eu durmo. Ele fica de guarda. Ele não ronca."
+    },
+    {
+     "tipo": "camera",
+     "de": [
+      57.0,
+      3.4,
+      10.6
+     ],
+     "para": [
+      60.0,
+      5.0,
+      -5.0
+     ],
+     "seg": 1.8,
+     "fov": 44
+    },
+    {
+     "tipo": "som",
+     "nome": "nota_alta",
+     "db": -6,
+     "tom": 0.6
+    },
+    {
+     "tipo": "fala",
+     "quem": "mapeiro",
+     "texto": "Pessoal? Aquele castelo sempre teve luz?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "guardiao",
+     "texto": "Aquele castelo não tem ninguém."
+    },
+    {
+     "tipo": "fim"
+    }
+   ]
+  }
+ ]
+}

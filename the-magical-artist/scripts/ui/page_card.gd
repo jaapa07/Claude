@@ -42,6 +42,7 @@ func _draw() -> void:
 		for i in range(8, -1, -1): pts.append(Vector2(w * i / 8.0, clampf(y + 3.0 * e * sin(i * 1.9 + _t * 2.2), 1.5, h)))
 		draw_colored_polygon(pts, Color(UiKit.TINTA, 0.76)); var s := str(ceili(inv.descanso.falta(pagina))); var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e)); draw_string_outline(f, Vector2((w - m.x) / 2, h * 0.50), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), int(8 * e), Color(UiKit.TINTA, 0.9)); draw_string(f, Vector2((w - m.x) / 2, h * 0.50), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(34 * e), UiKit.PAPEL)
 	elif sem and ativa == null: draw_rect(r, Color(UiKit.TINTA, 0.42))
+	if ativa and inv.ordens: _ordem(ativa, e, f)
 	if ativa:
 		var k := clampf(ativa.resta / maxf(ativa.ficha.duracao, 0.1), 0.0, 1.0); draw_rect(r.grow(1.5 * e), Color("4fb0ff"), false, 4.0 * e); draw_rect(Rect2(4 * e, h - 12 * e, w - 8 * e, 8 * e), Color(UiKit.TINTA, 0.85)); draw_rect(Rect2(5 * e, h - 11 * e, (w - 10 * e) * k, 6 * e), Color("6cc8ff"))
 	else:                                                                                            # custo
@@ -50,6 +51,11 @@ func _draw() -> void:
 	if _serve: _alvo(r, e)
 	if marcada: draw_rect(r.grow(4 * e), UiKit.OURO, false, 4 * e)
 	_numero(e, f)
+
+## O que esta página está fazendo agora: um toque nela troca.
+func _ordem(a: SummonAI, e: float, f: Font) -> void:
+	var s: String = "fica" if a.fica else {"comigo": "comigo", "guarda": "guarda", "caca": "caça"}[a.ordem]; var c: Color = {"comigo": Color("2f6fe4"), "guarda": Color("b8791a"), "caca": Color("b8322a")}[a.ordem]; var y := size.y - 46 * e
+	draw_rect(Rect2(-4 * e, y, size.x + 8 * e, 31 * e), UiKit.TINTA); draw_rect(Rect2(-2 * e, y + 2 * e, size.x + 4 * e, 27 * e), c); var m := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(23 * e)); draw_string(f, Vector2((size.x - m.x) / 2, y + 23 * e), s, HORIZONTAL_ALIGNMENT_LEFT, -1, int(23 * e), UiKit.PAPEL)
 
 ## Tinta Viva: veios de luz correm no desenho. Obra-prima: traços e moldura de ouro.
 func _nivel(r: Rect2) -> void:

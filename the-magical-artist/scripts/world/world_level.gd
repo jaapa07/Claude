@@ -5,7 +5,7 @@ extends Node3D
 const RAMPAS := ["8e2f6b", "e0568f", "ffc3d9", "a85a1e", "f2b02c", "ffef9e", "2b5a5c", "5f9a55", "b4d272", "23485a", "3f7d62", "93c47a", "3a2f66", "7a63a8", "d0aedb",
 	"8a86b8", "e6dcef", "ffffff", "05060f", "12267a", "3d8cff", "7a4a32", "c98f45", "f5d98f", "123a46", "2f6f5c", "86b86a", "3f6a2e", "86ab42", "dfe486"]
 const BLOCO := 16.0
-const SEM_SOMBRA := ["palco", "barraca_peixe", "barraca_mascaras", "casa_cha", "roda", "tambor"]      # abertos por dentro: o sol baixo apagaria o que se guarda neles
+const SEM_SOMBRA := ["palco", "barraca_peixe", "barraca_mascaras", "casa_cha", "roda", "tambor", "muro_alto", "parapeito"]      # abertos por dentro: o sol baixo apagaria o que se guarda neles
 
 var dados := {}
 var limites := Vector2.ZERO
@@ -14,6 +14,7 @@ var pecas := {}                       # nome -> [nós]
 var lacunas := {}                     # id -> PaintGap: o que ainda falta pintar no mundo
 var lampadas := {}                    # id -> NightLamp: as lanternas grandes, do capítulo 2 em diante
 var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
+var portoes := {}                              # id -> WallGate (os portões da velha muralha)
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
@@ -56,6 +57,7 @@ func monta(nome: String) -> void:
 	_longe()
 	for l: Dictionary in dados.get("lacunas", []): var g: Node3D = MapWork.new(l) if l.que in MapWork.QUE else PaintGap.new(l); lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("lampadas", []): var q := NightLamp.new(l); lampadas[q.id] = q; add_child(q)
+	for l: Dictionary in dados.get("portoes", []): _portao(WallGate.new(l))
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 	if dados.has("festa"): festa = FestLights.new(dados.festa); add_child(festa); noite(dados.festa.get("hora", 0.0))
 	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))
@@ -144,6 +146,10 @@ func _chao(nome: String) -> void:
 		novo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(novo)
 		n.free()
+
+func _portao(g: WallGate) -> void:
+	portoes[g.id] = g; lacunas[g.id] = g; add_child(g)
+	for k: String in pecas: if k.begins_with("casa_"): g.atras.append_array((pecas[k] as Array).filter(func(q: Node3D) -> bool: return absf(q.position.x - g.position.x) < 8.0))
 
 func _pecas() -> void:
 	var halos: Array = []; var halos_rua: Array = []

@@ -17,7 +17,7 @@ func _age(dt: float) -> void:
 		"nasce":
 			if t > 0.55: muda("segue")
 		"segue":
-			var ir := j.global_position + Vector3(-j.lado * 1.9, 0, -0.75)
+			var ir := casa() + (Vector3(-j.lado * 1.9, 0, -0.75) if ordem == "comigo" else Vector3.ZERO)
 			if _al: ir = _al.global_position - Vector3(lado * (1.35 + _al.raio), 0, -0.15)
 			var d := ir - global_position; d.y = 0.0; var l := d.length()
 			if _al and _cansa <= 0.0:

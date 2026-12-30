@@ -32,7 +32,7 @@ func _age(dt: float) -> void:
 		"nasce":
 			if t > 0.6: muda("segue")
 		"segue":
-			var ir := j.global_position + Vector3(-j.lado * 1.9, 0, -0.85)
+			var ir := casa() + (Vector3(-j.lado * 1.9, 0, -0.85) if ordem == "comigo" else Vector3.ZERO)
 			if _al: ir = _al.global_position - Vector3(lado * (1.6 + _al.raio), 0, 0.2)
 			var d := ir - global_position; d.y = 0.0; var l := d.length()
 			if _al and _cansa <= 0.0 and absf(_al.global_position.x - global_position.x) - _al.raio < 4.2 and absf(_al.global_position.z - global_position.z) < 1.4: vira_para(_al.global_position, dt, 20.0); muda("bote"); return

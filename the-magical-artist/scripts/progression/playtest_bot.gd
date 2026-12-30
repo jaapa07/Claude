@@ -383,7 +383,7 @@ func _luz_perto(x: float) -> float:
 func _segue(dt: float) -> void:
 	if Game.missoes.quieto: _anda(0); return
 	if Game.missoes.montado:
-		_anda(0); if Game.missoes.pede_salto: _aperta("pular", 4)
+		_anda(0); _segura("defender", false); if Game.missoes.pede_salto: _aperta("pular", 4)
 		if Game.missoes.pede_golpe: _aperta("atacar", 4)
 		if Game.missoes.pede_giro: _aperta("esquivar", 4)
 		return
@@ -428,12 +428,37 @@ func _tem_chao(p: Vector3) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 0.6, 0), p + Vector3(0, -1.0, 0), 1); return not Game.jogador.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 var _livros := 0                              # quantas vezes o livro se abriu no meio de uma luta
+## No cerco: aprende as ordens, pinta de novo o portão que caiu e manda uma página para o que está sozinho.
+var _mandou := 0.0
+func _no_cerco(j: PlayerController) -> bool:
+	var h := Game.hud; var inv := Game.invocacoes; _mandou -= get_physics_process_delta_time(); var g: WallGate = Game.missoes.cerco.call("no_chao")
+	if g:
+		var d := g.global_position.x - j.global_position.x; if absf(d) > 1.6: _anda(signf(d)); return true
+		_anda(0, -1.0 if j.global_position.z > 0.4 else 0.0); if h.oferta != "" and not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8
+		return true
+	if _mandou > 0.0: return false
+	var l := inv.ativos.filter(func(a: SummonAI) -> bool: return not a.fica); _mandou = 0.9
+	if Game.missoes.cerco.get("ensinando") and l.is_empty(): _aperta("pagina_1"); _mandou = 1.8; return false
+	if h._dica_acao == "ordem" and h.cerco.quer == null and not l.is_empty(): _aperta("pagina_%d" % (Game.dados.atalhos.find(l[-1].pagina) + 1)); _mandou = 1.6; return false
+	for i in h.cerco.portoes.size():
+		var q: WallGate = h.cerco.portoes[i]; if q.caido or h.cerco.quer != null and q != h.cerco.quer: continue
+		if not l.any(func(a: SummonAI) -> bool: return a.ordem == "comigo"): break
+		if h.cerco.quer == q or q.cerca < 2.0 and absf(q.global_position.x - j.global_position.x) > 7.0 and not inv.ativos.any(func(a: SummonAI) -> bool: return a.portao == q):
+			_ordens += 1; _mandou = 3.0; if _dedos: _tapa(h.cerco.global_position + SiegePanel.CELA * Vector2(i + 0.5, 0.45))
+			else: h.cerco.toca(i)
+			break
+	return false
+var _ordens := 0
+
 func _luta_(dt: float) -> void:
 	var j := Game.jogador; var c := Game.combate; var p := j.global_position; var e := c.alvo_de(p, j.lado, 60.0)
 	if Game.pedido("cai") and _quedas == 0 and c.inimigos.any(func(q: InkEnemy) -> bool: return q.vivo() and q.tipo not in ["ladrao", "breu"]):           # de propósito: apanha sem se defender (o ladrão e o breu não batem: desses ele cuida)
 		j.vida = minf(j.vida, 5.0); _anda(signf(e.global_position.x - p.x) if e and absf(e.global_position.x - p.x) > 1.0 else 0.0); return
 	if Game.hud.livro.aberto and not Game.hud.livro._pena: _livros += 1; Game.hud.livro.fecha(); return        # um toque curto no livro abre a tela, e com ela aberta ele não se mexe
 	if _de_noite(p, true): return
+	if Game.missoes.cerco:
+		if _no_cerco(j): return
+		var u: InkEnemy = Game.missoes.cerco.call("urgente"); if u: e = u
 	if e == null: _anda(0); return
 	var claro := e.clara > 0.5 or not Game.missoes.noite.ativa
 	for q: InkEnemy in c.inimigos: if q.vivo() and q.estado == "sopra": e = q; claro = true

@@ -30,6 +30,9 @@ func _corpo() -> void:
 	if not Game.nivel.buraco_em(x).is_empty(): x = global_position.x
 	_para = Vector3(x, 0, clampf(j.global_position.z - 0.2, -1.6, 1.4)); global_position = _de; Sound.toca("vira", -3.0, 1.3)
 
+## Mandada para um posto: ela pula para lá e continua rindo.
+func _ordenada() -> void: if ordem == "guarda": _de = global_position; _para = Vector3(posto.x, 0, 0.2); t = 0.0; _fim_t = -1.0
+
 func centro() -> Vector3: return global_position
 func rindo() -> bool: return t >= LANCE and not _fim
 

@@ -16,12 +16,16 @@ func _corpo() -> void:
 
 func centro() -> Vector3: return arma.global_position if arma else global_position
 
+func _aqui() -> Vector3:
+	var c := casa() if ordem != "caca" else Vector3(_pos.x, 0, 0)
+	c.y = Game.nivel.altura(c.x); return c
+
 func _age(dt: float) -> void:
 	var j := Game.jogador; var alvo_p: Vector3; var q: Quaternion; var k := 7.0; var corta := false; var up := Vector3.UP; var face := Vector3(0, 0, 1); _pausa -= dt
 	if estado == "segue":
-		alvo_p = j.global_position + Vector3(-j.lado * 1.15, 2.05 + 0.10 * sin(t * 2.0), -0.35); q = Quaternion(Vector3(0, 0, 1), deg_to_rad(-14.0 * j.lado + 4.0 * sin(t * 1.4))) * Quaternion(up, t * 0.6)
-		_al = Game.combate.alvo_de(j.global_position, j.lado, 7.5)
-		if _al and _pausa <= 0.0: _n = (_n + 1) % 3; _ja.clear(); lado = signf(_al.global_position.x - j.global_position.x); if lado == 0.0: lado = j.lado
+		alvo_p = _aqui() + Vector3(-j.lado * 1.15, 2.05 + 0.10 * sin(t * 2.0), -0.35); q = Quaternion(Vector3(0, 0, 1), deg_to_rad(-14.0 * j.lado + 4.0 * sin(t * 1.4))) * Quaternion(up, t * 0.6)
+		_al = Game.combate.alvo_de(j.global_position, j.lado, 7.5) if ordem == "comigo" else alvo()
+		if _al and _pausa <= 0.0: _n = (_n + 1) % 3; _ja.clear(); lado = signf(_al.global_position.x - _aqui().x); if lado == 0.0: lado = j.lado
 		if _al and _pausa <= 0.0: _dir = Vector3(lado, 0, 0); muda("corta"); Sound.toca("corte", -1.0, 0.75)
 	else:
 		var f := t / 0.46; var e := smoothstep(0.12, 0.78, f); k = 34.0; corta = f > 0.16 and f < 0.84

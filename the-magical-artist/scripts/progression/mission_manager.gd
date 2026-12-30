@@ -21,6 +21,7 @@ var bichos := Troupe.new()                    # o lobo e as sombras de gente
 var festa := Party.new()                       # quem está na festa das máscaras, e o tambor
 var quieto := false                            # agora o certo é ficar parado (o robô obedece)
 var sustos := 0                                # quantas vezes ele assustou o lobo
+var cerco: StoryScene                          # o cerco em andamento (scripts/story/wall_siege.gd), para o robô
 var montado := false                           # vai em cima do lobo: só salta e morde
 var pede_salto := false                        # a hora certa, para o robô
 var pede_golpe := false
@@ -127,7 +128,7 @@ func prepara(n: int) -> void:
 		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
 		_poe_brindes(); passeio.prepara(mundo)
-	Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
+	Game.invocacoes.ordens = capitulo > 7; Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
 	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja(); _lacunas()[k].visible = true
 	for k: String in Game.dados.fechaduras: if fechaduras().has(k): fechaduras()[k].ja()
 	for k: String in gente: (gente[k] as Villager).poe_estado(Game.rosto(k))
@@ -141,6 +142,9 @@ func prepara(n: int) -> void:
 	for g: Array in ini.get("gente", []): _muda_gente(g)
 	for k: String in gente: (gente[k] as Villager).segue(0.0)
 	for p: Dictionary in ini.get("segue", []): _segue(p)
+	for k: String in mundo.portoes: mundo.portoes[k].abertura = float(ini.get("portoes", {}).get(k, 0.0))
+	if mundo.portoes.size() > 0 and n > 0: load("res://scripts/story/wall_siege.gd").segura(); _aquece_rubro()
+	if ini.has("golem"): Game.invocacoes.planta("golem", Vector3(ini.golem[0], 0, ini.golem[1]), mundo.portoes.get(ini.golem[2]))
 	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
 	_atras = ini.get("atras", -INF); for k: String in ini.get("caiu", []): (mundo.lacunas[k] as MapWork).some()
@@ -155,11 +159,12 @@ func _refaz(p: Dictionary) -> void:
 		"papiro": if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", 3.8)
 		"lacuna": if _lacunas().has(p.id): _lacunas()[p.id].ja(); _lacunas()[p.id].visible = true
 		"quebra": Game.combate.coisas.tira(p.grupo)
+		"ganha": if p.que == "ordens": Game.invocacoes.ordens = true
 		"amarra": pegadas.amarrado(p)
 		"muda": for g: Array in p.get("gente", []): _muda_gente(g)
 		"cena":
 			if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", Game.jogador.aura)
-			if p.nome == "chalk_sun": load("res://scripts/story/chalk_sun.gd").ja(self, p)
+			if p.nome in ["chalk_sun", "red_end"]: load("res://scripts/story/%s.gd" % p.nome).ja(self, p)
 
 func roda(n: int) -> void:
 	while n < lista().size():
@@ -180,6 +185,9 @@ func cena_unica(nome: String, p: Dictionary) -> void:
 ## Um trecho jogado que só existe uma vez (scripts/story): como uma cena, mas com o comando na mão dele.
 func joga(nome: String, p: Dictionary) -> void:
 	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); c.prende(self); await c._cena(p); _vivas.erase(c)
+
+## Depois que a câmera está no lugar, ainda com a tela coberta.
+func _aquece_rubro() -> void: await get_tree().process_frame; load("res://scripts/story/red_debut.gd").aquece(self)
 
 func _passo(p: Dictionary) -> void:
 	while _pintando and is_inside_tree(): await get_tree().process_frame                  # ninguém interrompe um desenho no meio
@@ -259,7 +267,7 @@ func _muda(p: Dictionary) -> void:
 
 # ---------------------------------------------------------------- entrar e sair de cena
 func recolhe() -> void:
-	if Game.combate.vivos() == 0: for s: SummonAI in Game.invocacoes.ativos.duplicate(): if casa_escura == null or s.pagina != "lanterna": s.some()                                  # sem luta, os desenhos voltam para o livro
+	if Game.combate.vivos() == 0: for s: SummonAI in Game.invocacoes.ativos.duplicate(): if (casa_escura == null or s.pagina != "lanterna") and not s.fica: s.some()                                  # sem luta, os desenhos voltam para o livro
 
 func entra_cena() -> void:
 	passeio.desce()
@@ -422,7 +430,8 @@ func _apaga_acesas() -> void:
 
 ## As outras estão pelo caminho: de perto aparece o convite, e só pinta (ou abre) quem quiser.
 func _confere_ofertas() -> void:
-	var j := Game.jogador; if j == null or mundo == null or passeio.ativo: return
+	var j := Game.jogador; if passeio.ativo and alvo_x != INF and absf(j.global_position.x - alvo_x) < 0.9: passeio.desce()                       # a história o esperava aqui, a pé
+	if j == null or mundo == null or passeio.ativo: return
 	var g: Node3D = null; var f: Node3D = null; var h := Game.hud; var l: Node3D = null; var r := pegadas.ao_alcance(j.global_position) if not _em_cena and not em_luta and j.livre() else {}
 	if not _em_cena and sala == null and j.livre() and j.is_on_floor() and not (em_luta and is_instance_valid(chefe_e) and chefe_e.rendido):
 		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and _alcanca(q, j.global_position) and (not em_luta or brindes.get("lacunas", {}).get(q.id, {}).get("na_luta", false)): g = q; break
@@ -608,6 +617,7 @@ func _ganha(p: Dictionary) -> void:
 		"tinta": Game.dados.tinta_max += float(p.quanto); j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = j.tinta.maximo; Game.aviso.emit("Tinta máxima +%d" % int(p.quanto)); Sound.toca("cheio")
 		"vida": Game.dados.vida_max += float(p.quanto); j.cura(999.0); Game.aviso.emit("Vida máxima +%d" % int(p.quanto)); Sound.toca("cheio")
 		"especial": Game.dados.especial = true; j.brilho = 100.0; Sound.toca("cheio"); Game.mudou.emit()
+		"ordens": Game.invocacoes.ordens = true; Game.aviso.emit("As páginas agora obedecem ordens"); Sound.toca("cheio")
 		"montaria": Game.aviso.emit("A Onça agora leva você"); Sound.toca("cheio")
 		"cura": j.cura(999.0); j.tinta.valor = j.tinta.maximo
 		"tinteiro": if p.cor not in Game.dados.tinteiros: Game.dados.tinteiros.append(p.cor); Game.aviso.emit("Tinteiro novo: %s" % String(p.cor).capitalize()); Sound.toca("cheio")

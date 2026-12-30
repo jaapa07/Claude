@@ -26,11 +26,16 @@ func _corpo() -> void:
 func centro() -> Vector3: return global_position + Vector3(0, 2.2, 0)
 
 func _coloca(k: float) -> void:
-	var j := Game.jogador; lado = j.lado; global_position = global_position.lerp(j.global_position + Vector3(-lado * 0.25, 0, -0.85), k); yaw = lerp_angle(yaw, deg_to_rad(52.0) * lado, k); rotation.y = yaw
+	var j := Game.jogador; lado = j.lado if ordem != "guarda" or _al_perto() == null else signf(_al_perto().global_position.x - posto.x); global_position = global_position.lerp(casa() + Vector3(-lado * 0.25, 0, -0.85), k); yaw = lerp_angle(yaw, deg_to_rad(52.0) * lado, k); rotation.y = yaw
 
 ## Todo golpe bate na armadura: gasta o tempo dela, não a vida dele.
+func _al_perto() -> InkEnemy: return alvo()
 func absorve(dano: float, de: Vector3) -> bool:
-	resta -= dano * 0.045; _bloq = 0.7; _flash = 0.6; var s := signf(de.x - Game.jogador.global_position.x); var p := Game.jogador.centro() + Vector3(s * 1.1, 0.6, 0.4); Game.combate.fx.clarao(p, 2.4, 0.22, 1.2, 1.5); Game.combate.fx.respingo(p, Vector3(s, 0.6, 0.2), 4.0, 14, InkFx.AZUL, 0.12); Sound.toca("bloqueio", 0.0, 0.7); Game.cam.treme(0.35); Game.jogador.soma_brilho(5.0)
+	if ordem != "comigo": return false
+	return _segura(dano, de, Game.jogador.global_position + Vector3(0, 0.9, 0))
+
+func _segura(dano: float, de: Vector3, onde: Vector3) -> bool:
+	resta -= dano * 0.045; _bloq = 0.7; _flash = 0.6; var s := signf(de.x - onde.x); var p := onde + Vector3(s * 1.1, 0.6, 0.4); Game.combate.fx.clarao(p, 2.4, 0.22, 1.2, 1.5); Game.combate.fx.respingo(p, Vector3(s, 0.6, 0.2), 4.0, 14, InkFx.AZUL, 0.12); Sound.toca("bloqueio", 0.0, 0.7); Game.cam.treme(0.35); Game.jogador.soma_brilho(5.0)
 	return true
 
 func corta() -> void: _golpe = "golpe2" if _golpe == "golpe" else "golpe"; _t_golpe = 0.0; _bateu = false; ap.stop(true); ap.play(_golpe, 0.10); ap.speed_scale = 1.25; _rastro.limpa(); Sound.toca("corte", 1.0, 0.55); _pausa = 1.5
@@ -40,13 +45,13 @@ func _age(dt: float) -> void:
 	param("some", clampf(1.0 - resta / 0.6, 0.0, 1.0) * 0.5)
 	var j := Game.jogador; var atacou := j.arma.estado == MindWeapon.GOLPE and j.arma.t < 0.1
 	if _golpe != "" and _t_golpe < float(CORTE[_golpe][2]):
-		var c: Array = CORTE[_golpe]
+		var c: Array = CORTE[_golpe]; var o := casa(); o.y = chao()
 		if _t_golpe > c[0] and _t_golpe < c[1]:
-			var u := (_t_golpe - float(c[0])) / (float(c[1]) - float(c[0])); var a := lerpf(2.2, -0.6, u) if _golpe == "golpe" else lerpf(-0.4, 2.4, u); var r := Vector3(lado * cos(a), sin(a), 0.25 * sin(u * PI)); _rastro.ponto(j.global_position + Vector3(lado * 0.4, 1.7, 0.1) + r * 2.6 * ficha.escala, 1.3, 1.0, r)
+			var u := (_t_golpe - float(c[0])) / (float(c[1]) - float(c[0])); var a := lerpf(2.2, -0.6, u) if _golpe == "golpe" else lerpf(-0.4, 2.4, u); var r := Vector3(lado * cos(a), sin(a), 0.25 * sin(u * PI)); _rastro.ponto(o + Vector3(lado * 0.4, 1.7, 0.1) + r * 2.6 * ficha.escala, 1.3, 1.0, r)
 		if _t_golpe > lerpf(c[0], c[1], 0.45) and not _bateu:
-			_bateu = true; var p := j.global_position + Vector3(lado * 2.6, 1.1, 0); bate(p, 2.3, ficha.dano, 7.0, true); Game.cam.treme(0.7); Game.combate.fx.onda(Vector3(p.x, chao(), p.z), 2.6, Color("5fa8ff"), 0.5)
+			_bateu = true; var p := o + Vector3(lado * 2.6, 1.1, 0); bate(p, 2.3, ficha.dano, 7.0, true); Game.cam.treme(0.7); Game.combate.fx.onda(Vector3(p.x, chao(), p.z), 2.6, Color("5fa8ff"), 0.5)
 		return
 	ap.speed_scale = 1.0
-	if _nasce >= 1.0 and (atacou or (_pausa <= 0.0 and Game.combate.alvo_de(j.global_position, lado, 4.2))) and _pausa < 0.9: corta(); return
+	if _nasce >= 1.0 and (atacou and ordem == "comigo" or (_pausa <= 0.0 and (Game.combate.alvo_de(j.global_position, lado, 4.2) if ordem == "comigo" else _al_perto()))) and _pausa < 0.9: corta(); return
 	var quer := "bloqueia" if _bloq > 0.0 or j.arma.guardando() else "parado"
 	if ap.current_animation != quer and not (ap.current_animation == "surge" and _nasce < 1.0): ap.play(quer, 0.22)

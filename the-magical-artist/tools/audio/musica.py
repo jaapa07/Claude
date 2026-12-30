@@ -238,6 +238,27 @@ def matilha():
     x = p.toca(sala=0.58, eco=0.44, ganho=0.34); x = prateleira(prateleira(filtra(x, 'highpass', 34), 5200, 2.2), 110, 1.2, False); return p.laco(aperta(x / np.abs(x).max(), 0.40, 2.4)), -15.0
 
 
+def cerco():
+    """O cerco da muralha: passo de guarda pesado, o sino da torre no primeiro tempo e o tema nos metais quando os portões seguram."""
+    p = Peca(118, 24, 43); p.canal('taiko', 'taiko', 124, 64, 50); p.canal('timp', 'timpano', 96, 60, 55); p.canal('baixo', 'contrabaixo', 104, 58, 25); p.canal('ost', 'cordas', 86, 48, 40); p.canal('sino', 'sino', 62, 80, 85); p.canal('trompa', 'trompa', 106, 74, 60); p.canal('metal', 'trombone', 84, 54, 55); p.canal('coro', 'coro', 76, 64, 75); p.canal('viol', 'cordas2', 88, 40, 50); p.canal('sham', 'shamisen', 84, 86, 40)
+    R = ['D2', 'D2', 'Bb1', 'C2', 'D2', 'D2', 'G1', 'A1'] + [a[0] for a in ACORDES] + ['Bb1', 'C2', 'D2', 'F2', 'G1', 'Bb1', 'C2', 'A1']; B = ['D3 F3 A3', 'D3 F3 A3', 'D3 F3 Bb3', 'E3 G3 C4', 'D3 F3 A3', 'D3 F3 A3', 'D3 G3 Bb3', 'E3 A3 C#4']
+    A = ['D4 F4 A4', 'D4 F4 Bb4', 'C4 F4 A4', 'C4 E4 G4', 'D4 G4 Bb4', 'D4 F4 A4', 'D4 F4 Bb4', 'C#4 E4 A4', 'D4 F4 Bb4', 'E4 G4 C5', 'D4 F4 A4', 'C4 F4 A4', 'D4 G4 Bb4', 'D4 F4 Bb4', 'E4 G4 C5', 'C#4 E4 A4']
+    for c, r0 in enumerate(R):
+        r = nota(r0)
+        for i, d in enumerate([0, None, 0, 0, 7, None, 0, 5]):                                    # o passo: um, dois-e, três, quatro-e
+            if d is not None: p.poe('ost', c * 4 + i * .5, .42, [r + d + 12, r + d], 74 + (14 if i in (0, 4) else 0), .7)
+        for b in range(4): p.poe('baixo', c * 4 + b, .8, r, 92 if b % 2 == 0 else 76, .8)
+        p.poe('timp', c * 4, 1.0, r + 12 if r < 36 else r, 88)
+        if c % 2 == 0: p.poe('sino', c * 4, 3.5, 'D5' if r0 != 'Bb1' else 'F5', 66 if c < 8 else 54)
+        if c < 8: p.poe('metal', c * 4, 1.0, B[c].split(), 70 + c * 3, .8); p.poe('metal', c * 4 + 2.5, .5, B[c].split(), 62 + c * 3, .7)
+        else: p.poe('coro', c * 4, 4, A[c - 8].split(), 60 + (8 if c > 15 else 0), .97)
+    p.grade('taiko', 1, 'X...X.o.X...X.oo' + 'X...X.o.X.o.Xoxo', TAIKO, 108, vezes=8); p.grade('taiko', 17, 'X..oX.o.X..oX.oo' * 7 + 'X.o.X.o.XoXoXXXX', TAIKO, 114)
+    p.linha('sham', 1, '-:4 | D5:.5 F5:.5 D5:.5 A4:.5 G4:.5 A4:1.5 | -:4 | E5:.5 G5:.5 E5:.5 D5:.5 C5:2 | -:4 | D5:.5 F5:.5 G5:.5 F5:.5 D5:2 | Bb4:.5 D5:.5 G5:1 F5:1 D5:1 | E5:1 C#5:1 A4:2', 90, .92)
+    p.linha('trompa', 9, TEMA, 102, .96, -1, acento=8); p.linha('viol', 9, TEMA, 86, .97)
+    p.linha('trompa', 17, 'F4:3 D4:1 | G4:3 E4:1 | A4:2 F4:2 | C5:3 A4:1 | Bb4:2 G4:2 | A4:1 Bb4:1 F4:2 | G4:2 C5:2 | A4:2 C#5:2', 108, .97); p.linha('viol', 17, 'D5:4 | E5:4 | F5:2 A5:2 | F5:4 | G5:2 D5:2 | F5:4 | G5:2 E5:2 | E5:2 C#5:2', 94, .98)
+    x = p.toca(sala=0.64, eco=0.5, ganho=0.34); x = prateleira(prateleira(filtra(x, 'highpass', 34), 5200, 2.2), 110, 1.2, False); return p.laco(aperta(x / np.abs(x).max(), 0.40, 2.4)), -15.0
+
+
 def festa_longe():
     """Uma festa atrás dos morros: flauta e tamborzinho alegres demais, abafados pela distância."""
     p = Peca(112, 8, 39); p.canal('flauta', 'pan', 100, 60, 80); p.canal('sham', 'shamisen', 78, 74, 70); p.canal('taiko', 'taiko', 96, 56, 70); p.canal('sino', 'sino', 46, 80, 80)
@@ -274,7 +295,7 @@ def danca():
 
 
 if __name__ == '__main__':
-    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0), 'mata': (mata, 2.6), 'cacada': (cacada, 3.0), 'toca': (toca, 2.6), 'matilha': (matilha, 3.0), 'festa_longe': (festa_longe, 1.6), 'festa': (festa, 2.2), 'danca': (danca, 2.4)}; total = 0
+    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0), 'mata': (mata, 2.6), 'cacada': (cacada, 3.0), 'toca': (toca, 2.6), 'matilha': (matilha, 3.0), 'cerco': (cerco, 3.0), 'festa_longe': (festa_longe, 1.6), 'festa': (festa, 2.2), 'danca': (danca, 2.4)}; total = 0
     for n in sys.argv[1:] or todas:
         x, alvo = todas[n][0](); x = x * 10 ** ((alvo - volume(x)) / 20); pico = np.abs(x).max(); x = teto(x); passo = np.abs(np.diff(x[:400], axis=0)).max(); t = grava('musica/' + n, x, todas[n][1]); total += t
         print('%-11s %5.1f s  %4.0f KB  %5.1f LUFS  pico %.2f  emenda %.4f (passo normal ali: %.4f)' % (n, len(x) / TAXA, t / 1024, volume(x), pico, np.abs(x[0] - x[-1]).max(), passo), flush=True)

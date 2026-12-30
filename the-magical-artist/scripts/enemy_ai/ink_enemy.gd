@@ -62,8 +62,13 @@ func chao() -> float: return Game.nivel.altura(global_position.x)
 static var isca: Node3D
 const ISCA_ALCANCE := 9.0
 func isca_por_perto() -> bool: return hostil and firme > 0.0 and is_instance_valid(isca) and isca.is_inside_tree() and isca.global_position.distance_to(global_position) < ISCA_ALCANCE
-func alvo_pos() -> Vector3: return isca.global_position if isca_por_perto() else Game.jogador.global_position
-func alvo_centro() -> Vector3: return isca.centro() if isca_por_perto() else Game.jogador.centro()
+func alvo_pos() -> Vector3: return isca.global_position if isca_por_perto() else meta.frente(meta_dx) if quer_portao() else Game.jogador.global_position
+func alvo_centro() -> Vector3: return isca.centro() if isca_por_perto() else meta.centro() if quer_portao() else Game.jogador.centro()
+## No cerco: o portão que ele veio derrubar. Apanhou, ou o Sakray chegou bem perto: larga o portão e luta com ele por uns segundos.
+var meta: WallGate
+var meta_dx := 0.0
+var bravo := 0.0
+func quer_portao() -> bool: return meta != null and is_instance_valid(meta) and meta.de_pe() and bravo <= 0.0
 func ate_jogador() -> Vector3: return alvo_pos() - global_position
 
 func tinta() -> Array: return InkFx.SOMBRA if hostil else InkFx.AZUL                           # a cor do que espirra dele
@@ -78,7 +83,7 @@ func _pose(_dt: float) -> void: pass
 
 func recebe(dano: float, dir: Vector3, forca: float) -> void:
 	if _morto or rendido: return
-	vida -= dano; _flash = 1.0 if firme > 0.0 else 0.42; vel += dir * forca * firme; _apanhou(dano)
+	bravo = 2.6 if firme > 0.0 else 1.2; vida -= dano; _flash = 1.0 if firme > 0.0 else 0.42; vel += dir * forca * firme; _apanhou(dano)
 	if vida <= 0.0: _vencido()
 
 func _vencido() -> void: morre()
@@ -100,6 +105,7 @@ func _process(dt: float) -> void:
 	if _de_noite() and not _morto:                                                     # a luz prende: dentro dela tudo nele anda mais devagar
 		clara = move_toward(clara, Game.nivel.luz_em(centro()), dt * 6.0); if firme > 0.0: dt *= lerpf(1.0, float(Game.ajuste.noite.lento), clara)
 	else: clara = 1.0
+	bravo -= dt; if meta and bravo < 0.4 and firme > 0.0 and Game.jogador.global_position.distance_to(global_position) < 1.5: bravo = 0.9
 	t += dt; _flash = maxf(_flash - dt * 7.0, 0.0); param("flash", _flash * 0.85)
 	if _morto:
 		_some = minf(_some + dt * 1.9, 1.0); param("some", _some); vel = vel.move_toward(Vector3.ZERO, dt * 8.0); global_position += vel * dt; _pose(dt)

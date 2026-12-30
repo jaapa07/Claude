@@ -14,6 +14,12 @@ var vel := Vector3.ZERO
 var mats: Array[ShaderMaterial] = []
 var _some := 1.0
 var _fim := false
+## O que o Sakray mandou: "comigo" (luta ao lado dele), "guarda" (não sai do posto) ou "caca" (vai atrás de quem estiver mais perto, onde for).
+const ORDENS := ["comigo", "guarda", "caca"]
+var ordem := "comigo"
+var posto := Vector3.ZERO
+var portao: WallGate                           # o portão que ela guarda, se for um
+var fica := false                              # não se cansa (o Golem do {guardiao} no cerco)
 
 func _ready() -> void:
 	resta = ficha.duracao; lado = Game.jogador.lado; yaw = deg_to_rad(70.0) * lado; rotation.y = yaw; _corpo(); param("some", 1.0)
@@ -32,7 +38,19 @@ func param(nome: StringName, v: Variant) -> void:
 func cores(c: Dictionary) -> void:
 	for k: String in c: param(k, c[k])
 
-func alvo(alcance := 9.0) -> InkEnemy: return Game.combate.alvo_de(global_position, lado, alcance)
+func alvo(alcance := 9.0) -> InkEnemy:
+	if ordem == "comigo": return Game.combate.alvo_de(global_position, lado, alcance)
+	var de := posto if ordem == "guarda" else global_position; var longe := 7.5 if ordem == "guarda" else 60.0; var melhor: InkEnemy = null
+	for e in Game.combate.inimigos:
+		if not e.vivo() or not e.alvejavel: continue
+		var l := absf(e.global_position.x - de.x) - (3.0 if e.meta else 0.0)
+		if l < longe: longe = l; melhor = e
+	return melhor
+## De onde ela parte e para onde volta: o lado dele, o posto, ou onde estiver quando caça.
+func casa() -> Vector3: return Game.jogador.global_position if ordem == "comigo" else posto if ordem == "guarda" else Vector3(global_position.x, 0, 0.4)
+func ordena(o: String, p := Vector3.ZERO, g: WallGate = null) -> void:
+	ordem = o; posto = p; portao = g if o == "guarda" else null; set("_al", null); Game.combate.fx.onda(Vector3(centro().x, Game.nivel.altura(centro().x) + 0.06, centro().z), 1.7, Color("ffd873"), 0.5, 0.12); _ordenada()
+func _ordenada() -> void: pass
 
 ## Acerta quem estiver em volta de um ponto. `com_ele`: o golpe acompanha o do Sakray e tem o mesmo peso.
 func bate(p: Vector3, r: float, dano: float, forca: float, com_ele := false) -> int:
@@ -61,6 +79,7 @@ func _process(dt: float) -> void:
 		if _some >= 1.0: queue_free()
 		return
 	if _some > 0.0: _some = maxf(_some - dt * 3.2, 0.0); param("some", _some)
-	if not Game.cena: resta -= dt
+	if not Game.cena and not fica: resta -= dt * (0.6 if ordem == "guarda" else 1.0)
+	var al: Variant = get("_al"); if ordem == "guarda" and is_instance_valid(al) and absf((al as Node3D).global_position.x - posto.x) > 9.5: set("_al", null)
 	if resta <= 0.0: some(); return
 	_age(dt)

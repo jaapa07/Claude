@@ -28,7 +28,7 @@ O capítulo 1 é `data/missoes/mundo1.json`; os outros são `cap02.json`, `cap03
 | `gente` | onde cada pessoa está quando o capítulo abre |
 | `fim` | `frase`: a linha pintada na tela do fim |
 
-O `inicio` de cada missão aceita, além de `x` e `lado`: `noite` (0 dia, 1 noite), `gente` (`[quem, x, z, lado, altura]`), `lampadas` (`{praca_1: "acesa"}`; também `apagada`, `quebrada` e `azul`) e `muro`. É o que deixa começar em qualquer missão com o mundo certo. O `id` da missão não se repete entre capítulos.
+O `inicio` de cada missão aceita, além de `x` e `lado`: `noite` (0 dia, 1 noite), `gente` (`[quem, x, z, lado, altura]`), `lampadas` (`{praca_1: "acesa"}`; também `apagada`, `quebrada` e `azul`) `muro`, `portoes` (`{portao_1: 1}`: quanto está aberto) e `golem` (`[x, z, "portao_1"]`: onde ele fica de guarda). É o que deixa começar em qualquer missão com o mundo certo. O `id` da missão não se repete entre capítulos.
 
 `x` é a posição ao longo do caminho, em metros. `z` é a profundidade: negativo vai para o fundo. A altura do chão é calculada pelo jogo.
 
@@ -120,6 +120,10 @@ O lobo, as sombras e as páginas de papel vivem em `scripts/story/troupe.gd` (`m
 | `wolf_hunt`, `wolf_approach`, `wolf_ride` | perseguir, chegar de mãos vazias e montar no lobo (`saltos`, `uivos`, `falas` por x) | ver o começo de cada arquivo |
 | `jaguar_ride` | a cavalgada do capítulo 6: `pista`, `vel`, `folga` (metros até o branco), `com` (quem vai na garupa), `antes`, `montados`, `chegando`, `falas: {"x": [quem, texto, segundos de riso]}`, `chega`, `branco` (onde ele para), `muro`, `curto` (só dois traços), `sem_pintar`, `fica` | cada pista é uma lista de ladrilhos em `pistas`, no capítulo; os nomes estão em `tools/arte/nivel_carreira.py` |
 | `jaguar_lost`, `jaguar_back` | a Onça se apaga e volta pelo molde do menino | capítulo 6 |
+| `wall_siege` | defender portões (capítulo 7): `arena`, `portoes: [1, 2, 3]`, `levas: [{quem: [[tipo, portão ou 0, lado, z, vida em vezes]], ritmo, sobra, voz, remenda, noite, musica, foge, fugiu}]`, `max` vivos, `vida` e `dano` nos selos, `golem` (onde ele fica), `ensina` (`ordem` ou `portao`), `selo: false` (portão ainda sem pintura), `deixa` (portão que acaba caído), `avisos: [{quem, texto, caiu / leva / apanha / arde}]` (o resto está no começo do arquivo) |
+| `gate_knock` | bater n vezes no portão ou no sino: `x`, `z`, `alvo`, `n`, `som`, `dica`, `falas: {"1": [...]}` |
+| `gate_open`, `gate_shut` | um portão se abre e o povo entra (`portao`, `ids`, `antes`, `meio`, `depois`, `fecha`); fecha à vista (`portao`, `golem`) |
+| `golem_gift`, `guard_room`, `red_debut`, `red_end` | cenas do capítulo 7 |
 
 E `{"tipo": "cena", "nome": "wanted_poster"}` é o retrato falado: uma fala por traço, `que` `monstro` ou `amigo`.
 
@@ -137,7 +141,7 @@ E `{"tipo": "cena", "nome": "wanted_poster"}` é o retrato falado: uma fala por 
 | `breu_preso` | tira o breu que foge; o de verdade vem no passo `luta` seguinte |
 | `apanha` | `grupo` (de `data/brindes`), `n`, `falas: {"3": [quem, texto]}`: apanhar gotas ou vaga-lumes |
 | `pagina` | `nome`; `mostra: false` ganha sem o cartão |
-| `ganha` | `que` (`tinta`, `vida`, `especial`, `cura`), `quanto`; ou `que: "tinteiro"`, `cor` |
+| `ganha` | `que` (`tinta`, `vida`, `especial`, `cura`), `quanto`; ou `que: "tinteiro"`, `cor`; ou `que: "ordens"` (as páginas passam a aceitar portão) |
 | `noite` | `k` (0 a 1), `seg`, `espera` |
 | `muda` | troca o mundo atrás de uma pincelada: `x`, `lado`, `gente`, `noite`, `lampadas`, `seg`, `escuro`; `cobre: false` muda à vista |
 | `uivo` | um uivo ao longe |

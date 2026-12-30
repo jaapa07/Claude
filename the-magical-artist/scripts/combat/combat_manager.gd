@@ -3,7 +3,9 @@ extends Node3D
 ## Tudo que acerta e é acertado: armas, golpes dos monstros, orbes, escolha de alvo e efeitos de impacto.
 
 signal venceu(e: InkEnemy)
-const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "breu": "res://scripts/enemy_ai/gloom_enemy.gd", "uivo": "res://scripts/enemy_ai/howl_enemy.gd", "imitador": "res://scripts/enemy_ai/mimic_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd"}
+const TIPOS := {"respingo": "res://scripts/enemy_ai/splat_enemy.gd", "ladrao": "res://scripts/enemy_ai/thief_splat.gd", "mancha_viva": "res://scripts/enemy_ai/stain_enemy.gd", "olho": "res://scripts/enemy_ai/eye_enemy.gd", "caco": "res://scripts/enemy_ai/shard_enemy.gd", "breu": "res://scripts/enemy_ai/gloom_enemy.gd", "uivo": "res://scripts/enemy_ai/howl_enemy.gd", "imitador": "res://scripts/enemy_ai/mimic_enemy.gd", "golem": "res://scripts/enemy_ai/golem_boss.gd", "onca": "res://scripts/enemy_ai/jaguar_boss.gd", "caligrafo": "res://scripts/enemy_ai/calligrapher_enemy.gd"}
+var cerco: Array[WallGate] = []                # portões que apanham (scripts/story/wall_siege.gd)
+var cerco_dano := 0.5
 var inimigos: Array[InkEnemy] = []
 var fx := InkFx.new()
 var orbes: Array[InkOrb] = []
@@ -108,6 +110,7 @@ func golpe_em(p: Vector3, r: float, dano: float, de: Vector3) -> String:
 	var j := Game.jogador; var c := j.global_position; var q := Geometry3D.get_closest_point_to_segment(p, c + Vector3(0, 0.25, 0), c + Vector3(0, 1.35, 0))
 	if q.distance_to(p) > r + 0.25:
 		if is_instance_valid(InkEnemy.isca) and InkEnemy.isca.centro().distance_to(p) < r + 0.9: InkEnemy.isca.apanha(de)      # caiu na Máscara Risonha
+		for g in cerco: if g.toca(p, r): g.apanha(dano * cerco_dano * (Game.invocacoes.guarda(g, dano, de) if Game.invocacoes else 1.0), de); return "portao"
 		return "longe"
 	return j.recebe(dano, de)
 

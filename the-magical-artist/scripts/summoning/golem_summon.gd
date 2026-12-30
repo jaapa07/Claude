@@ -27,7 +27,7 @@ func _age(dt: float) -> void:
 		"nasce":
 			if t > 0.8: muda("segue")
 		"segue":
-			var ir: Vector3 = _al.global_position - Vector3(signf(_al.global_position.x - global_position.x) * 2.0, 0, -0.1) if _al else j.global_position + Vector3(-j.lado * 2.2, 0, -0.9); var d := ir - global_position; d.y = 0.0; var l := d.length()
+			var ir: Vector3 = _al.global_position - Vector3(signf(_al.global_position.x - global_position.x) * 2.0, 0, -0.1) if _al else casa() + (Vector3(-j.lado * 2.2, 0, -0.9) if ordem == "comigo" else Vector3.ZERO); var d := ir - global_position; d.y = 0.0; var l := d.length()
 			if _al and absf(_al.global_position.x - global_position.x) < 2.6 + _al.raio and absf(_al.global_position.z - global_position.z) < 1.4 + _al.raio: vira_para(_al.global_position, dt, 6.0); if t > 0.25: muda("esmaga"); return
 			vel = vel.move_toward(d.normalized() * minf(l * 2.0, 3.6) if l > 0.5 else Vector3.ZERO, dt * 12.0); global_position += vel * dt
 			var anda := vel.length() > 0.5; var quer := "anda" if anda else "parado"

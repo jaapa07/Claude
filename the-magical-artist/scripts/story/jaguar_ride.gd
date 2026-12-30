@@ -26,6 +26,8 @@ var _golpe := 0.0
 var _traco := {}                                # a fita em andamento: {de, ate, n, tot, guia, livre, erro, quieto, ajuda, fez}
 var _volta_em := 0.0
 var _quedas := 0
+var _suave := false                 # "Pincel: Suave" (Game.suave): mais tempo, mais folga e a linha puxada para a guia
+var _nesta := 0                     # quantas vezes nesta corrida: a cada uma o branco cansa um pouco
 var _bem := 0                                   # acertos seguidos
 var _cam: Node3D
 var _som := 0.0
@@ -35,7 +37,7 @@ var _falas := {}
 func _cena(p: Dictionary) -> void:
 	r = (Game.nivel as WorldLevel).pista; o = r.montaria; var t: Array = r.trechos[p.pista]; _ini = float(t[0]); vel = p.get("vel", 10.0); fim = float(t[1]) + 5.0; _falas = (p.get("falas", {}) as Dictionary).duplicate(); fila = r.coisas(t[0], t[1]); _junta_vazios(p.pista); r.refaz()
 	if not p.get("ja_montado", false): await _chama_a_onca(p)
-	x = o.global_position.x; branco = x - float(p.get("folga", 9.0)); _volta_em = x; j.set_physics_process(false); Game.cena = false; m.montado = true; j.velocity = Vector3.ZERO
+	_suave = Game.suave(); x = o.global_position.x; branco = x - float(p.get("folga", 9.0)); _volta_em = x; j.set_physics_process(false); Game.cena = false; m.montado = true; j.velocity = Vector3.ZERO
 	pen = RidePen.new(); hud.area.add_child(pen); _cam = Node3D.new(); m.add_child(_cam); _cam.global_position = Vector3(x + 1.0, chao(x), 0.0); cam.alvo = _cam; hud.objetivo(""); hud.voz.position.y = -0.075 * hud.area.size.y; Sound.musica(p.get("musica", "cacada"), 0.6); Sound.toca("ruge", -4.0, 1.1); await _corre()
 	m.montado = false; m.pede_salto = false; m.pede_golpe = false; m.pede_giro = false; hud.tira_dica(); pen.queue_free(); await _chega(p); hud.voz.position.y = 0.0
 
@@ -170,17 +172,17 @@ var _poeira: Array = [Color("cbb58d"), Color("a88d64")]
 
 # ---------------------------------------------------------------- o branco
 func _persegue(v: float, dt: float) -> void:
-	var folga := x - branco; var vb := vel * 0.965
-	if lento < 0.9: vb = maxf(vel * lento * 0.8, 1.1)
+	var folga := x - branco; var vb := vel * 0.975
+	if lento < 0.9: vb = maxf(vel * lento * 0.8, 0.6 if _suave else 1.1)
 	elif folga > 9.5: vb = v
-	elif folga < 3.0: vb = vel * 0.93                                                  # no aperto ele dá uma chance
-	branco = maxf(branco + vb * dt * maxf(1.0 - 0.05 * _quedas, 0.65), x - 10.5); _poe_branco(branco)
+	elif folga < 2.2: vb = vel * 0.95                                                  # no aperto ele dá uma chance
+	branco = maxf(branco + vb * dt * maxf(1.0 - 0.06 * _nesta, 0.65), x - 10.5); _poe_branco(branco)
 
 func _poe_branco(b: float) -> void: m.frente = 10000.0 + b - 0.34 * r.chao(b); m._poe_cor(m.frente)
 
 ## O branco chegou: a tela vira papel e a corrida volta para o último chão firme.
 func _alcancou() -> void:
-	_quedas += 1; Game.dados.quedas = int(Game.dados.quedas) + 1; j.vida = maxf(j.vida - 10.0, 15.0); Sound.toca("sombra", -2.0); Sound.toca("vento", -4.0, 0.6)
+	_quedas += 1; _nesta += 1; Game.dados.quedas = int(Game.dados.quedas) + 1; j.vida = maxf(j.vida - 10.0, 15.0); Sound.toca("sombra", -2.0); Sound.toca("vento", -4.0, 0.6)
 
 func _recomeca() -> void:
 	await hud.pincel.cobre(0.35); var q := x - 3.0; var i := r.lista.find(r.ladrilho(clampf(q, _ini, fim - 6.0))); var k := maxi(i - 2, 0)
@@ -211,8 +213,9 @@ func _pontos() -> void:
 
 ## Quanto o tempo dela anda enquanto o traço não fica pronto: devagar ao chegar perto, parada na beira.
 func _quanto_espera() -> float:
-	if _traco.livre: return 0.22 if float(_traco.f) <= 0.0 and x > float(_traco.de) - 7.0 else (0.42 if float(_traco.quieto) > 0.7 else 1.0)
+	if _traco.livre: return 0.22 if float(_traco.f) <= 0.0 and x > float(_traco.de) - (9.5 if _suave else 7.0) else (0.42 if float(_traco.quieto) > 0.7 else 1.0)
 	var falta := float(_traco.de) + float(_traco.n) * COL - x
+	if _suave: return 0.0 if falta < 1.4 else clampf(remap(falta, 1.4, 9.0, 0.08, 0.18), 0.08, 0.18) if int(_traco.n) < int(_traco.tot) * 0.7 else 0.36
 	return 0.0 if falta < 1.0 else clampf(remap(falta, 1.0, 6.0, 0.12, 0.26), 0.12, 0.26) if int(_traco.n) < int(_traco.tot) * 0.6 else 0.42
 
 ## Onde a mão quer que a linha vá, no mundo. INF = não há mão nenhuma na tela.
@@ -234,11 +237,15 @@ func _mao(dt: float) -> void:
 		for k in range(i + 1, ate + 1): var bx := float(_traco.de) + k * COL; var base := r.chao(bx); var y := alvo.y if mao else hs[k - 1]; y = clampf(y, base - 0.9, base + 3.2); y = clampf(y, hs[k - 1] - 0.40, hs[k - 1] + 0.40); hs[k] = clampf(y, base - (tot - k) * 0.30, base + (tot - k) * 0.30)
 		_traco.n = ate
 	else:
+		if not mao and _suave and i > tot * 0.85: mao = true; alvo = Vector3(px + 1.5, g[mini(i + 3, tot)], 0.0)                # faltava um dedinho
 		if not mao: _traco.f = 0.0; return
 		if alvo.x < px - 0.1 and float(_traco.f) <= 0.0: pass
 		_traco.f = minf(float(_traco.f) + dt * 17.0 / COL, 4.0); var k := mini(int(_traco.f), clampi(roundi((alvo.x - px) / COL), 0, tot - i)); if k <= 0: return
 		_traco.f = float(_traco.f) - k; var falta := maxi(roundi((alvo.x - px) / COL), 1)
-		for q in range(i + 1, i + k + 1): var y := lerpf(hs[q - 1], alvo.y, 1.0 / maxf(falta - (q - i - 1), 1.0)); y = clampf(y, g[q] - 1.0, g[q] + 1.0); hs[q] = clampf(y, g[tot] - (tot - q) * 0.45, g[tot] + (tot - q) * 0.45); _traco.erro = float(_traco.erro) + absf(hs[q] - g[q])
+		var perto := _suave and absf(alvo.y - g[mini(i + falta, tot)]) < 1.3
+		for q in range(i + 1, i + k + 1):
+			var y := lerpf(hs[q - 1], alvo.y, 1.0 / maxf(falta - (q - i - 1), 1.0)); y = lerpf(y, g[q], 0.75 if perto else 0.0)
+			y = clampf(y, g[q] - 1.0, g[q] + 1.0); hs[q] = clampf(y, g[tot] - (tot - q) * 0.45, g[tot] + (tot - q) * 0.45); _traco.erro = float(_traco.erro) + absf(hs[q] - g[q])
 		_traco.n = i + k
 	r.fita.hs = hs; r.mostra(_traco.n); _pontos(); var p := Vector3(float(_traco.de) + int(_traco.n) * COL, hs[_traco.n] + 0.1, 0.3)
 	if int(_traco.n) / 2 != i / 2: Sound.toca("nota", -9.0, PaintGap.ESCALA[(int(_traco.n) / 2) % 7]); fx.respingo(p, Vector3(0.4, 0.9, 0.3), 2.2, 4, InkFx.AZUL, 0.07, 0.45)
@@ -247,7 +254,7 @@ func _mao(dt: float) -> void:
 func _fecha_traco(p: Vector3) -> void:
 	_traco.fez = true; pen.pede = false; pen.ponto = Vector2.INF; r.pontilha([]); hud.tira_dica(); var c := j.corpo; c.pincel = Vector3.INF; c.alvo_pena = 0.0; Sound.toca("completo", -6.0, 1.1); fx.clarao(p, 1.8, 0.3, 1.0, 1.2)
 	if _traco.livre: return
-	var e := float(_traco.erro) / maxf(_traco.tot, 1); var bom := e < 0.30
+	var e := float(_traco.erro) / maxf(_traco.tot, 1); var bom := e < (0.45 if _suave else 0.30)
 	if float(_traco.quieto) > 3.2: return                                                  # quem terminou foi a tinta sozinha: chega, mas não ganha distância
 	_acertou(); emb = 1.14 if bom else 1.05; hud.palavras.diz("Traço perfeito!" if bom else "Traço firme", Vector3((float(_traco.de) + float(_traco.ate)) / 2.0, r.altura_da_fita((float(_traco.de) + float(_traco.ate)) / 2.0) + 1.6, 0.4), Color("8fe6ff") if bom else Color("dfeaff"), 46 if bom else 36)
 	if bom: Game.combate.gotas.solta(p + Vector3(0, 0.6, 0), 3)

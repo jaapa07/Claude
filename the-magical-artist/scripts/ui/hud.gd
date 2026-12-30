@@ -50,6 +50,7 @@ var _rito_guia := false                        # o traço é conduzido com a mã
 var _rito_a := 1.0
 var _seta: TextureRect
 var vigia := NightClock.new()                  # a lua até o amanhecer e as lanternas da defesa
+var cerco := SiegePanel.new()                  # os três portões da muralha e quem guarda cada um
 var tinteiro := Inkwell.new()
 var _parado := 0.0
 var _salvo: Control
@@ -64,7 +65,7 @@ func _ready() -> void:
 	Game.hud = self; add_child(UiKit.cheio(area)); area.add_child(UiKit.cheio(jogo)); jogo.modulate.a = 0.0; jogo.add_child(palavras); jogo.add_child(heroi); jogo.add_child(traco)
 	for i in 4: var c := PageCard.new(); c.numero = i + 1; jogo.add_child(c); cartas.append(c)
 	_obj_f = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.74)); _obj.add_child(_obj_f); _obj_tx = UiKit.rotulo("", 25, UiKit.PAPEL, "interface"); _obj.add_child(_obj_tx); _obj.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_obj); _obj.visible = false
-	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta); jogo.add_child(vigia); jogo.add_child(tinteiro)
+	_chefe_nome = UiKit.rotulo("", 34, UiKit.PAPEL, "titulo", 10); _chefe.add_child(_chefe_nome); _chefe_vida = BrushBar.new(Vector2(600, 32), Color("5a1596"), Color("d646ff")); _chefe.add_child(_chefe_vida); _chefe.visible = false; _chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE; jogo.add_child(_chefe); _seta = UiKit.figura(UiKit.icone("seta"), Rect2(0, 0, 84, 84), UiKit.PAPEL); _seta.modulate.a = 0.0; jogo.add_child(_seta); jogo.add_child(cerco); jogo.add_child(vigia); jogo.add_child(tinteiro)
 	for i in 2: var f := ColorRect.new(); f.color = UiKit.TINTA; f.mouse_filter = Control.MOUSE_FILTER_IGNORE; f.size.y = 0.0; area.add_child(f); _faixas.append(f)
 	_aviso = UiKit.rotulo("", 30, UiKit.PAPEL, "interface", 12); _aviso.modulate.a = 0.0; area.add_child(_aviso); area.add_child(_rito); _rito.mouse_filter = Control.MOUSE_FILTER_IGNORE; _rito.draw.connect(_pinta_rito); jogo.add_child(_falta); _falta.mouse_filter = Control.MOUSE_FILTER_IGNORE; _falta.modulate.a = 0.0; area.add_child(_dica); _dica.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dica.modulate.a = 0.0; area.add_child(toque); area.add_child(_lugar); UiKit.cheio(_lugar)
 	for c: Control in [voz, fala_, livro, folha, conquista, escolha, menu, historia, fim, pincel, quase, pular, veu, pausa]: area.add_child(c)
@@ -79,7 +80,10 @@ func _arruma() -> void:
 	m = UiKit.margens(s); for c: Control in [fala_, toque, livro, folha, conquista, escolha, historia, pausa, menu, fim, pular]: c.set("margem", m)
 	heroi.position = Vector2(m.x, m.y); traco.position = Vector2(m.x + 14, m.y + 172); toque.arruma(); var x := s.x - m.z - (92.0 if Game.toque else 0.0)
 	for i in 4: cartas[i].position = Vector2(x - (4 - i) * 94.0 + 10.0, m.y)
-	tinteiro.position = Vector2(m.x + 462, m.y + 26); vigia.position = Vector2(s.x / 2 - NightClock.TAM.x / 2, s.y - m.w - NightClock.TAM.y - 4); _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
+	tinteiro.position = Vector2(m.x + 462, m.y + 26); vigia.position = Vector2(s.x / 2 - NightClock.TAM.x / 2, s.y - m.w - NightClock.TAM.y - 4); poe_cerco(); _chefe.position = Vector2(s.x / 2 - 300, s.y - m.w - 76); _chefe_nome.position.y = -7; _chefe_nome.size = Vector2(600, 40); _chefe_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _chefe_vida.position = Vector2(0, 40); _faixas[0].position = Vector2.ZERO; _faixas[0].size.x = s.x; _faixas[1].size.x = s.x; _seta.position = Vector2(s.x - m.z - (560 if Game.toque else 120), s.y * 0.46); _objetivo_lugar(); _cartas()
+
+## A faixa dos portões fica no pé da tela, entre os dois polegares.
+func poe_cerco() -> void: cerco.position = Vector2(clampf(area.size.x / 2 - cerco.size.x / 2, m.x + 290.0 if Game.toque else 0.0, area.size.x - m.z - 480.0 - cerco.size.x if Game.toque else 9999.0), area.size.y - m.w - SiegePanel.CELA.y - (90 if _chefe.visible else 6))
 
 var _era_toque := false
 func _cartas() -> void:
@@ -97,7 +101,7 @@ func _process(dt: float) -> void:
 	_faixas[1].position.y = area.size.y - _faixas[1].size.y
 	if _chefe.visible:
 		if is_instance_valid(_chefe_e): _chefe_vida.poe((_chefe_e.vida if not _chefe_e.rendido else 0.0) / maxf(_chefe_e.vida_max, 1.0))
-		else: _chefe.visible = false
+		else: _chefe.visible = false; poe_cerco()
 		if _chefe_vida.marca > 0.0 and is_instance_valid(_chefe_e) and _chefe_e.vida / maxf(_chefe_e.vida_max, 1.0) < _chefe_vida.marca - 0.004: _chefe_vida.marca = 0.0; Sound.toca("nota_alta", -6.0, 1.5); palavras.diz("Nova marca!", _chefe_e.centro() + Vector3(0, _chefe_e.alto * 0.6, 0.4), Color("ffd873"), 48)
 	var j := Game.jogador; _parado = _parado + dt if joga and j and j.velocity.length() < 0.4 and Game.missoes and Game.missoes.alvo_x != INF and Game.combate.vivos() == 0 else 0.0
 	_seta.modulate.a = move_toward(_seta.modulate.a, (0.55 + 0.45 * sin(_t * 5.0)) if _parado > 4.0 else 0.0, dt * 3.0); if j and Game.missoes and Game.missoes.alvo_x != INF: _seta.flip_h = Game.missoes.alvo_x < j.global_position.x
@@ -134,7 +138,7 @@ var _obj_baixo := false
 ## O que sobra livre no alto: na linha do objetivo (x a y) e na linha das vagas de invocação (z a w é onde termina a direita).
 func _vao() -> Vector4:
 	var d := Game.dados; var dir_ := area.size.x - m.z - (92.0 if Game.toque else 0.0); var ate := dir_ - (376.0 if not d.atalhos.is_empty() else 20.0)
-	var esq: float = m.x + (322.0 if not d.paginas.is_empty() else 126.0) + 56.0 * d.tracos.size(); var gota: bool = "azul" in d.tinteiros and not Game.toque      # no computador o tinteiro mora ao lado da vida
+	var esq: float = m.x + maxf((322.0 if not d.paginas.is_empty() else 126.0) + 56.0 * d.tracos.size(), 404.0); var gota: bool = "azul" in d.tinteiros and not Game.toque      # no computador o tinteiro mora ao lado da vida
 	return Vector4(m.x + (530.0 if gota else 460.0), ate, maxf(esq, m.x + 530.0) if gota else esq, dir_)
 
 ## Onde cabe uma fala deste tamanho sem cobrir o painel, as cartas nem o objetivo.
@@ -148,13 +152,14 @@ func aviso(s: String) -> void:
 	if s.begins_with("premio:"): _escolhe_premio(s != "premio:"); return
 	if s == "especial": dica("especial", "O Portal das Luzes está pronto"); return
 	if s == "": return
-	_aviso.text = Cast.texto(s); _aviso.size = Vector2(area.size.x, 40); _aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _aviso.position = Vector2(0, area.size.y - m.w - (262 if vigia.aberta else 150)); if _aviso_tw: _aviso_tw.kill()
+	_aviso.text = Cast.texto(s); _aviso.size = Vector2(area.size.x, 40); _aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _aviso.position = Vector2(0, area.size.y - m.w - (262 if (vigia.aberta or cerco.aberta) or Game.toque and UiKit.fonte("interface").get_string_size(_aviso.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x > 440.0 else 150)); if _aviso_tw: _aviso_tw.kill()
 	_aviso_tw = create_tween(); _aviso_tw.tween_property(_aviso, "modulate:a", 1.0, 0.12); _aviso_tw.tween_interval(1.5); _aviso_tw.tween_property(_aviso, "modulate:a", 0.0, 0.5)
 
 ## Ensina um comando: ícone, tecla e uma frase. Some quando o jogador faz.
 func dica(acao: String, texto: String, pagina := "") -> void:
 	for c in _dica.get_children(): _dica.remove_child(c); c.queue_free()
-	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; var y := area.size.y - m.w - (176 if _chefe.visible else 204 if vigia.aberta else 92)
+	texto = Cast.texto(texto); var k := Game.tecla(acao if acao != "segurar" else "atacar"); var f := UiKit.fonte("interface"); var w1 := f.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 44 if k != "" else 0.0; var w := f.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 130 + w1; var x := (area.size.x - w) / 2; if Game.toque: x = maxf(minf(x, area.size.x - m.z - 474.0 - w), m.x + 250.0)      # sem entrar por baixo dos botões
+	var y := area.size.y - m.w - (176 if _chefe.visible else 204 if (vigia.aberta or cerco.aberta) else 92)
 	_dica.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76))); if pagina != "": _dica.add_child(desenho(pagina, Rect2(x + 18, y + 8, 62, 60)))
 	else: _dica.add_child(UiKit.figura(UiKit.icone(icone_de(acao)), Rect2(x + 24, y + 14, 48, 48), Color("2450b8")))
 	if k != "": _dica.add_child(UiKit.figura(UiKit.tx("placa_b.png"), Rect2(x + 78, y + 17, w1 + 4, 42), UiKit.TINTA)); var a := UiKit.rotulo(k, 24, UiKit.PAPEL); a.position = Vector2(x + 96, y + 21); _dica.add_child(a)
@@ -178,7 +183,7 @@ func falta(texto: String, pagina := "") -> void:
 	if texto == _falta_tx: return
 	_falta_tx = texto; if texto == "": return
 	for c in _falta.get_children(): _falta.remove_child(c); c.queue_free()
-	var w := UiKit.fonte("interface").get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 136.0; var x := (area.size.x - w) / 2.0; var y := area.size.y - m.w - (204.0 if vigia.aberta else 92.0); _falta.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76), Color(0.74, 0.72, 0.76, 0.92))); _falta.add_child(desenho(pagina, Rect2(x + 20, y + 8, 62, 60), Color(UiKit.TINTA, 0.62) if not Game.conhece(pagina) else Color(0.6, 0.6, 0.7, 0.85))); var l := UiKit.rotulo(texto, 27, Color(UiKit.TINTA, 0.78)); l.position = Vector2(x + 96, y + 19); _falta.add_child(l)
+	var w := UiKit.fonte("interface").get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 136.0; var x := (area.size.x - w) / 2.0; var y := area.size.y - m.w - (204.0 if (vigia.aberta or cerco.aberta) else 92.0); _falta.add_child(UiKit.figura(UiKit.tx("papel_nota.webp"), Rect2(x, y, w, 76), Color(0.74, 0.72, 0.76, 0.92))); _falta.add_child(desenho(pagina, Rect2(x + 20, y + 8, 62, 60), Color(UiKit.TINTA, 0.62) if not Game.conhece(pagina) else Color(0.6, 0.6, 0.7, 0.85))); var l := UiKit.rotulo(texto, 27, Color(UiKit.TINTA, 0.78)); l.position = Vector2(x + 96, y + 19); _falta.add_child(l)
 
 ## O desenho de uma página dentro de um retângulo. `cor` escura deixa só a silhueta.
 static func desenho(pagina: String, r: Rect2, cor := Color.WHITE) -> Control:
@@ -232,7 +237,7 @@ func lugar(nome: String, linha := "") -> void:
 
 ## `melhor`: o quanto dele já caiu na melhor tentativa. Fica um risco na barra, e passar dele vira festa.
 func chefe(e: InkEnemy, melhor := 0.0) -> void:
-	_chefe_e = e; _chefe.visible = e != null; _chefe_vida.marca = 1.0 - melhor if melhor > 0.0 else 0.0
+	_chefe_e = e; _chefe.visible = e != null; poe_cerco(); _chefe_vida.marca = 1.0 - melhor if melhor > 0.0 else 0.0
 	if e: _chefe_nome.text = e.ficha.nome; _chefe_vida.poe(0.0, true); _chefe_vida.poe(1.0)
 
 func salvou() -> void:
