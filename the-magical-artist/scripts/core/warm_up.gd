@@ -11,6 +11,8 @@ const CAMADA := 1 << 19                       # só o que está sendo esquentado
 const PINTURAS := ["res://assets/environments/veios.png", "res://assets/environments/folhas.png", "res://assets/weapons/objetos_cor.png", "res://assets/weapons/armas_cor.png", "res://assets/vfx/selo.png", "res://assets/vfx/letras.png"]
 static var _guarda := {}                       # caminho ou chave -> recurso: enquanto alguém segura, o motor não joga fora o que preparou
 static var _prontos := {}                      # o que já foi desenhado: quem muda de capítulo só prepara o que falta
+## Os passos de missão que têm um script só deles: sem isto ele é montado na hora em que o chefe entra.
+const PASSOS := {"memoria": "story/memory", "chefe": "story/entrance", "captura": "story/capture", "rostos": "story/faces", "vestigio": "story/vestige", "painel": "story/memory"}
 ## Efeitos que só existem de um capítulo em diante.
 const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2, "porta": 8, "sombra": 8, "tela_sombras": 8, "chuva_tinta": 8}
 
@@ -112,6 +114,7 @@ func _prepara(capitulo: int) -> void:
 	for k in 3: l["figura%d" % k] = _figura.bind(k)
 	for a: String in _gente(capitulo): l[a] = _traz.bind(cl, a)
 	for a: String in _nomes("res://scripts/story/", ".gd") + _nomes("res://scripts/story/", ".gdc"): if usa.has(a.get_file().get_basename()): l[a] = _segura.bind(a.replace(".gdc", ".gd"))
+	for k: String in PASSOS: if usa.has(k): l["passo " + k] = _segura.bind("res://scripts/%s.gd" % PASSOS[k])
 	var musicas := WarmMusic.quais(usa); for k: String in musicas: if ResourceLoader.exists("res://audio/musica/%s.ogg" % k): l["musica " + k] = _ouve.bind("musica/" + k)
 	for k: String in _prontos: l.erase(k)
 	var chaves := l.keys(); i = 0
