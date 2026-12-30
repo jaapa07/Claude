@@ -14,18 +14,44 @@ def tronco(p, r0, h, raizes=(), sem=1, c=(0, 0, 0), curvo=.25, furo=None, musgo=
     R = r0 * (1 - afina * Y / h) + r0 * .22 * np.exp(-Y / (r0 * 1.1)); w = np.zeros_like(R)
     for a, av, al, la in raizes: k = np.exp(-(volta(T - np.radians(a)) / la)**2); w = np.maximum(w, k * av * np.exp(-(Y / al)**1.25))
     R = R + w; R += r0 * sulco * (np.abs(np.sin(T * 7 + f[0] + .22 * Y + .5 * np.sin(Y * .7 + f[1]))) - .5 + .5 * np.sin(T * 17 + f[2] - .15 * Y)) * (1 + .4 * np.sin(Y * 1.3 + T * 2 + f[3])); ao = np.ones_like(R)
-    if furo: e = furo(T, Y); ao = 1 - .88 * ss(.12, .8, e / r0); R = np.maximum(R - e, r0 * .10)
+    if furo: e = furo(T, Y); ao = 1 - .92 * ss(.06, .34, e / r0); R = np.maximum(R - e, r0 * .10)
     X = R * np.sin(T); Z = R * np.cos(T); X[:, -1] = X[:, 0]; Z[:, -1] = Z[:, 0]; dx = curvo * r0 * (np.sin(Y / h * 2.6 + f[4]) - np.sin(f[4])); dz = -curvo * .6 * r0 * (Y / h)**1.5; P = np.stack([X + dx, Y, Z + dz], -1) + np.asarray(c, float); U = np.round(r0 * 6.283 / 2) * 2 * (T / 6.2832)
     p.soma(mat, P.reshape(-1, 3), faces_grade(nY, nA + 1), np.stack([U, -Y], -1).reshape(-1, 2), ao=ao.ravel(), orienta=np.stack([dx, Y, dz], -1).reshape(-1, 3) + np.asarray(c, float))
     if musgo:                                        # o musgo sobe pelo lado da sombra e por cima das raízes
-        n = .5 + .5 * np.sin(T * 5 + f[5] + 2 * np.sin(Y * 1.7)) * np.sin(Y * 2.3 + T * 3); q = n * (1.15 - Y / (r0 * 2.6)) + w * .35 + .25 * (np.sin(T + 2.2) > 0); m = (q > 1.12 - .55 * musgo) & (ao > .8); F = faces_grade(nY, nA + 1); F = F[m.ravel()[F].all(1)]
-        if len(F): Q = P + np.stack([np.sin(T), 0 * T + .25, np.cos(T)], -1) * .035; u, i = np.unique(F, return_inverse=True); p.soma('grama', Q.reshape(-1, 3)[u], i.reshape(-1, 3), np.stack([U, -Y], -1).reshape(-1, 2)[u], traco=.35, orienta=(np.stack([dx, Y, dz], -1) + np.asarray(c, float)).reshape(-1, 3)[u])
+        n = .5 + .5 * np.sin(T * 5 + f[5] + 2 * np.sin(Y * 1.7)) * np.sin(Y * 2.3 + T * 3); q = n * (1.15 - Y / (r0 * 2.6)) + w * .35 + .25 * (np.sin(T + 2.2) > 0); m = np.minimum(q - 1.12 + .55 * musgo, (ao - .8) * 4); Q = P + np.stack([np.sin(T), 0 * T + .25, np.cos(T)], -1) * .035; Q, V, F = recorta(Q, np.stack([U, -Y], -1), faces_grade(nY, nA + 1), m)
+        if len(F): eixo = np.stack([np.interp(Q[:, 1] - c[1], y, dx[:, 0]) + c[0], Q[:, 1], np.interp(Q[:, 1] - c[1], y, dz[:, 0]) + c[2]], -1); p.soma('grama', Q, F, V, traco=.35, orienta=eixo)
     return P
+
+
+def tubo_liso(p, mat, q, r, seg=12, liv=0., ao=1.):
+    """Tubo com a seção levada de anel em anel, sem virar do avesso onde a curva muda de lado."""
+    q = np.asarray(q, float); r = np.broadcast_to(np.asarray(r, float), len(q)); t = uni(np.gradient(q, axis=0)); e = np.eye(3)[np.argmin(np.abs(t[0]))]; L = [uni(np.cross(t[0], e)[None])[0]]
+    for i in range(1, len(q)): v = L[-1] - t[i] * np.dot(L[-1], t[i]); L.append(v / np.linalg.norm(v))
+    L = np.array(L); B = np.cross(t, L); a = np.linspace(0, 2 * np.pi, seg + 1); a[-1] = 0; comp = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+    P = q[:, None] + (L[:, None] * np.cos(a)[None, :, None] + B[:, None] * np.sin(a)[None, :, None]) * r[:, None, None]; uv = np.stack(np.broadcast_arrays(np.linspace(0, 1, seg + 1)[None] * 2 * np.pi * max(r.max(), .02), comp[:, None]), -1)
+    p.soma(mat, P.reshape(-1, 3), faces_grade(len(q), seg + 1), uv.reshape(-1, 2), ao=ao, liv=liv, orienta=np.repeat(q[:, None], seg + 1, 1).reshape(-1, 3))
+    for i, o in ((0, 1), (-1, -2)): X = np.vstack([q[i], P[i, :-1]]); p.soma(mat, X, [[0, b + 1, (b + 1) % seg + 1] for b in range(seg)], np.stack([X @ L[i], X @ B[i]], -1), ao=ao, liv=liv, orienta=q[o])
+
+
+def recorta(P, U, F, s):
+    """Só a parte da malha em que s >= 0, cortando os triângulos na linha: a borda sai lisa."""
+    P, U = P.reshape(-1, 3), U.reshape(-1, 2); s = s.ravel(); V, W, T, idx = [], [], [], {}
+    def ponto(a, b=None):
+        k = (a, a) if b is None else (min(a, b), max(a, b))
+        if k not in idx: h = 0. if b is None else s[k[0]] / (s[k[0]] - s[k[1]]); idx[k] = len(V); V.append(P[k[0]] * (1 - h) + P[k[1]] * h); W.append(U[k[0]] * (1 - h) + U[k[1]] * h)
+        return idx[k]
+    for f in F[(s[F] >= 0).any(1)]:
+        c = []
+        for a, b in zip(f, np.roll(f, -1)):
+            if s[a] >= 0: c.append(ponto(int(a)))
+            if (s[a] >= 0) != (s[b] >= 0): c.append(ponto(int(a), int(b)))
+        T += [[c[0], c[i], c[i + 1]] for i in range(1, len(c) - 1)]
+    return np.array(V), np.array(W), np.array(T, int)
 
 
 def raiz(p, pts, r, sem=1, seg=12, mat='casca', musgo=True, n=22, liv=0.):
     """Raiz em curva, que afina e tem nós. Uma capa de musgo por cima."""
-    g = R_(sem); q = curva(np.array(pts, float), n); t = np.linspace(0, 1, n); r = np.interp(t, np.linspace(0, 1, len(r)), r) * (1 + .09 * np.sin(t * 19 + g.uniform(0, 6)) + .05 * np.sin(t * 37)); d = uni(np.gradient(q, axis=0)); fr = np.array([0, 1., 0]) if np.abs(d[:, 1]).mean() < .7 else np.array([0, 0, 1.]); p.tub(mat, q, r, seg, frente=fr, liv=liv)
+    g = R_(sem); q = curva(np.array(pts, float), n); t = np.linspace(0, 1, n); r = np.interp(t, np.linspace(0, 1, len(r)), r) * (1 + .09 * np.sin(t * 19 + g.uniform(0, 6)) + .05 * np.sin(t * 37)); d = uni(np.gradient(q, axis=0)); fr = np.array([0, 1., 0]) if np.abs(d[:, 1]).mean() < .7 else np.array([0, 0, 1.]); tubo_liso(p, mat, q, r, seg, liv)
     if musgo and fr[1]:
         i = np.arange(int(n * .12), int(n * .9)); lado = uni(np.cross(d[i], [0, 1, 0])); a = np.linspace(-1, 1, 7); lg = .95 + .35 * np.sin(t[i] * 23 + sem) + .2 * np.sin(t[i] * 51); A = a[None] * lg[:, None]; P = q[i][:, None] + lado[:, None] * (np.sin(A) * (r[i] * 1.05)[:, None])[..., None] + np.array([0, 1., 0]) * (np.cos(A) * (r[i] * 1.05)[:, None] + .02)[..., None]; p.grade('grama', P, np.stack([A * .5, np.repeat(t[i][:, None] * 4, 7, 1)], -1), orienta=np.repeat(q[i][:, None], 7, 1).reshape(-1, 3), traco=.35)
     return q
@@ -75,11 +101,11 @@ def raiz_alta(): return _cruza(1.12, .36, 31, (-.3, -.1, .2, .1, -.15, .1, .4)) 
 def raizes_chao(): p = Peca(); [raiz(p, q, r, i + 40, 9) for i, (q, r) in enumerate((([(-1.8, -.12, -.6), (-.8, .14, -.2), (.4, .10, .2), (1.7, -.14, .1)], [.13, .16, .13, .07]), ([(-.9, -.1, .8), (0, .11, .5), (.9, .10, -.4), (1.6, -.12, -.9)], [.09, .13, .10, .06]), ([(-.3, .05, .3), (.1, .10, 1.1), (.7, -.12, 1.7)], [.10, .09, .05])))]; return p
 def tronco_ponte():
     """Cedro morto. Deitado: do pé (x = 0) à ponta (x = 9,4), centro em y = 0, raio de 0,68 a 0,52. De pé: girar 90 graus em z."""
-    p = Peca(); x = np.linspace(-.1, 9.4, 26); g = R_(6); a = np.linspace(-np.pi, np.pi, 41); r = np.interp(x, [-.1, .6, 9.4], [.98, .70, .52]); X, A = np.meshgrid(x, a, indexing='ij'); R = r[:, None] * (1 + .07 * np.abs(np.sin(A * 6 + .2 * X)) + .03 * np.sin(A * 13)); R[:, -1] = R[:, 0]; P = np.stack([X, R * np.cos(A), R * np.sin(A)], -1); p.grade('casca', P, np.stack([A / 6.283 * 4, X], -1), orienta=np.stack([X, 0 * X, 0 * X], -1).reshape(-1, 3))
+    p = Peca(); x = np.linspace(-.1, 9.4, 26); g = R_(6); a = np.linspace(-np.pi, np.pi, 41); r = np.interp(x, [-.1, .28, .75, 9.4], [1.16, .90, .70, .52]); X, A = np.meshgrid(x, a, indexing='ij'); R = r[:, None] * (1 + .07 * np.abs(np.sin(A * 6 + .2 * X)) + .03 * np.sin(A * 13)); R[:, -1] = R[:, 0]; P = np.stack([X, R * np.cos(A), R * np.sin(A)], -1); p.grade('casca', P, np.stack([A / 6.283 * 4, X], -1), orienta=np.stack([X, 0 * X, 0 * X], -1).reshape(-1, 3))
     for i, e in ((0, -1), (-1, 1)): q = P[i, :-1]; m = np.array([x[i] + e * -.08, 0, 0]); K = np.vstack([[m], m + (q - m) * .5, q]); n = len(q); F = [[0, 1 + j, 1 + (j + 1) % n] for j in range(n)] + [t for j in range(n) for t in ([1 + j, 1 + n + j, 1 + n + (j + 1) % n], [1 + j, 1 + n + (j + 1) % n, 1 + (j + 1) % n])]; p.soma('madeira', K, F, K[:, [2, 1]] * .8, orienta=m - [e, 0, 0])
-    m = (np.cos(A) > .35 + .3 * np.sin(X * 2.1) * np.sin(X * 5 + 1)) & (X > .3); F = faces_grade(26, 41); F = F[m.ravel()[F].all(1)]; u, i = np.unique(F, return_inverse=True); Q = P * [1, 1.045, 1.045]; p.soma('grama', Q.reshape(-1, 3)[u], i.reshape(-1, 3), np.stack([A, X], -1).reshape(-1, 2)[u] * .8, traco=.35, orienta=np.stack([X, 0 * X, 0 * X], -1).reshape(-1, 3)[u])
+    m = np.minimum(np.cos(A) - .35 - .3 * np.sin(X * 2.1) * np.sin(X * 5 + 1), (X - .3) * 2); Q, V, F = recorta(P * [1, 1.045, 1.045], np.stack([A, X], -1) * .8, faces_grade(26, 41), m); p.soma('grama', Q, F, V, traco=.35, orienta=Q * [1, 0, 0])
     for k, (b, L) in enumerate(((2.0, .5), (-1.5, .7), (.9, .42), (-2.6, .6), (2.5, .8))): c = np.array([1.6 + k * 1.6, 0, 0]); d = np.array([.35, np.cos(b), np.sin(b)]); p.tub('casca', [c + d * .35, c + d * (.62 + L * .6), c + d * (.70 + L)], [.13, .10, .06], 8, frente=(1, 0, 0))
-    for k in range(8): b = k * .785 + .3; d = np.array([0, np.cos(b), np.sin(b)]); p.tub('casca', curva(np.array([[.5, 0, 0] + d * .45, [.02, 0, 0] + d * .95, [-.35 - .1 * (k % 3), 0, 0] + d * (1.35 + .15 * (k % 2))]), 8), np.linspace(.22, .05, 8), 8, frente=(1, 0, 0))
+    for k in range(8): b = k * .785 + .3 + .16 * np.sin(k * 5.); d = np.array([0, np.cos(b), np.sin(b)]); z = np.array([0, -d[2], d[1]]) * .22 * np.sin(k * 3.); tubo_liso(p, 'casca', curva(np.array([[1.15, 0, 0] + d * .42, [.42, 0, 0] + d * .72, [.02, 0, 0] + d * 1.08 + z * .4, [-.30 - .08 * (k % 3), 0, 0] + d * (1.75 + .35 * (k % 2)) + z]), 14), np.interp(np.linspace(0, 1, 14), [0, .35, .7, 1], [.10, .30, .24, .05]), 10)
     return p
 def tronco_caido(): p = Peca(); q = curva(np.array([(-3.2, .42, .2), (-1, .46, 0), (1.2, .40, -.1), (3.3, .30, .1)], float), 18); raiz(p, q, [.46, .42, .38, .30], 51, 16, n=18); [p.tub('madeira', [q[i] - [e * .02, 0, 0], q[i] + [e * .05, 0, 0]], r, 14, frente=(0, 1, 0)) for i, e, r in ((0, -1, .40), (-1, 1, .26))]; p.tub('casca', [(.6, .7, 0), (.9, 1.15, .1), (1.3, 1.45, .1)], [.13, .09, .05], 7); [p.bola('papel', (x, y, z), (.13, .05, .13), 9, 5) for x, y, z in ((-1.6, .62, .40), (-1.35, .50, .46), (.2, .60, .36))]; pedra_solta(p, 'rocha', (-2.2, .1, .7), (.4, .28, .3), 12, 9); return p
 
@@ -112,13 +138,14 @@ def interior_toca():
     P = np.zeros((n2, n1, 3)); a = t * np.pi * .80
     for i, x in enumerate(X): h, z = max(teto(x), 1.5), fundo(x); P[:, i] = np.stack([0 * a + x, h * np.sin(np.minimum(a, np.pi / 2))**.62 * (1 - 0 * a) + .16 * on(a * 3 + x * .7, 7) * np.sin(a), z + (z * -1 + 1.0) * ((1 - np.cos(a)) / 1.81)**1.9], -1)
     ao = np.clip(.50 + .5 * np.exp(-((X[None] + 1.5) / 6.)**2), 0, 1) * (1 - .45 * ss(.55, 1., t)[:, None]); p.grade('terra', P, np.stack([np.repeat(X[None], n2, 0) * .8, np.repeat((t * 5)[:, None], n1, 1)], -1), orienta=(P + (P - np.array([0, 1.2, -.6])) * .5).reshape(-1, 3), ao=ao.ravel())
-    zz = np.linspace(-3.6, 3.1, 23); xx, zg = np.meshgrid(np.linspace(-8.4, 8.4, 57), zz); yy = .05 * on(xx + zg, 2) - .03 + .55 * ss(-2.3, -3.6, zg) + .5 * ss(6.2, 7.6, np.abs(xx)); p.grade('terra', np.stack([xx, yy, zg], -1), np.stack([xx, zg], -1) * .7, orienta=np.stack([xx, yy - 1, zg], -1).reshape(-1, 3), ao=np.where(zg > 2.3, .7, .95).ravel()); q = np.stack([np.stack([X, .0 * X - .02, 0 * X + 3.1], -1), np.stack([X, 0 * X - 1.6, 0 * X + 3.0], -1)]); p.grade('terra', q, np.stack([q[..., 0], q[..., 1]], -1), orienta=(q - [0, 0, 1]).reshape(-1, 3), ao=.45)
+    zz = np.linspace(-3.6, 4.6, 28); xx, zg = np.meshgrid(np.linspace(-8.4, 8.4, 57), zz); yy = .05 * on(xx + zg, 2) - .03 + .55 * ss(-2.3, -3.6, zg) + .5 * ss(6.2, 7.6, np.abs(xx)); p.grade('terra', np.stack([xx, yy, zg], -1), np.stack([xx, zg], -1) * .7, orienta=np.stack([xx, yy - 1, zg], -1).reshape(-1, 3), ao=np.clip(.80 - .16 * np.clip(np.abs(xx + 1) / 6, 0, 1) - .22 * ss(1.4, 3.2, zg), 0, 1).ravel()); q = np.stack([np.stack([X, .0 * X - .22, 0 * X + 3.1], -1), np.stack([X, 0 * X - 1.6, 0 * X + 3.0], -1)]); p.grade('terra', q, np.stack([q[..., 0], q[..., 1]], -1), orienta=(q - [0, 0, 1]).reshape(-1, 3), ao=.45)
+    borda = P[-1]; v = np.linspace(0, 1, 9)[:, None]; T = np.stack([np.repeat(X[None], 9, 0), borda[:, 1] * (1 - v) + (6.6 + 0 * X) * v + .12 * on(X * 1.3 + v * 5, 3) * np.sin(v * np.pi), borda[:, 2] + .55 * np.sin(np.minimum(v * 2.2, 1) * np.pi / 2) + 0 * X], -1); p.grade('terra', T, np.stack([T[..., 0], T[..., 1]], -1) * .7, orienta=(T - [0, 0, 1.]).reshape(-1, 3), ao=(.26 - .22 * v + 0 * X).ravel())      # a encosta por cima: a câmera nunca vê o céu
     # raízes que seguram o teto e descem pela parede
     for i, (x0, x1, x2, r, z) in enumerate(((-6.4, -5.7, -6.2, .42, .6), (-3.9, -4.3, -3.5, .30, .1), (-1.0, -.5, -1.1, .24, .0), (2.0, 1.5, 2.2, .34, .15), (4.4, 4.9, 4.3, .30, .3), (6.5, 6.0, 6.8, .46, .8))): raiz(p, [(x0, 3.7, -1.4 + z), (x0 * .7 + x1 * .3, 2.9, -2.7 + z), (x1, 1.5, -3.0 + z), (x2, .3, -2.75 + z), (x2 + .5 * np.sign(x2), -.1, -2.0 + z)], [r * .9, r, r * .8, r * 1.1, r * .5], 100 + i, 12, musgo=False)
     for i in range(12): x = g.uniform(-6, 6); z = g.uniform(-2.6, -.2); L = g.uniform(.3, 1.0); y = teto(x) - .02; raiz(p, [(x, y, z), (x + g.uniform(-.2, .2), y - L * .6, z + .05), (x + g.uniform(-.25, .25), y - L, z + .1)], [.07, .045, .012], 120 + i, 6, musgo=False, n=8, liv=.15)
     for i, q in enumerate(([(-8, 3.0, -.9), (-5, 3.42, -1.2), (-1.5, 3.30, -1.0), (2.2, 3.50, -1.3), (5.2, 3.2, -1.0), (8, 2.7, -1.0)], [(-7.6, 1.2, -2.3), (-4.6, 2.2, -3.0), (-1.6, 1.9, -3.1), (1, 2.35, -3.1)])): raiz(p, q, [.24, .28, .22, .26, .2] if i == 0 else [.2, .16, .12, .05], 140 + i, 10, musgo=False, n=34)
     # o ninho: palha em camadas, mantas e almofadas que ele foi buscar na vila
-    for k in range(3): a = np.linspace(0, 2 * np.pi, 49); R = 1 - .14 * k; p.tub('tatame', np.stack([-2.7 + 2.75 * R * np.cos(a), .10 + .13 * k + .03 * np.sin(a * 7 + k), -1.55 + 1.15 * R * np.sin(a)], -1), .20 - .02 * k, 8, False, frente=(0, 1, 0))
+    for k in range(3): a = np.linspace(0, 2 * np.pi, 49); R = 1 - .14 * k; tubo_liso(p, 'tatame', np.stack([-2.7 + 2.75 * R * np.cos(a), .10 + .13 * k + .03 * np.sin(a * 7 + k), -1.55 + 1.15 * R * np.sin(a)], -1), .20 - .02 * k, 9)
     pedra_solta(p, 'tatame', (-2.7, .03, -1.55), (2.6, .17, 1.05), 150, 14, 4)
     for i in range(70): a = g.uniform(0, 6.28); c = np.array([-2.7 + 2.75 * np.cos(a), .22 + g.uniform(0, .25), -1.55 + 1.15 * np.sin(a)]); d = uni(np.array([-np.sin(a) + g.uniform(-.7, .7), g.uniform(-.1, .6), .5 * np.cos(a) + g.uniform(-.5, .5)])) * g.uniform(.2, .42); p.tub('tatame', [c - d, c + d], [.018, .006], 4, False, traco=.5)
     for x, zc, w, d, m, k in ((-4.2, -1.5, 1.1, .9, 'pano', 1), (-2.9, -1.95, 1.3, .8, 'papiro_azul', 2), (-1.5, -1.6, 1.1, .9, 'papel', 3), (-3.0, -1.05, 1.0, .7, 'pano', 4)): u, v = np.meshgrid(np.linspace(-1, 1, 13), np.linspace(-1, 1, 9)); y = .24 + .13 * np.sqrt(np.clip(1 - .7 * u * u - .7 * v * v, 0, 1)) + .025 * np.sin(u * 5 + k) * np.cos(v * 4 + k); P = np.stack([x + (u * w + .12 * v * np.sin(k)) / 2, y, zc + (v * d + .10 * np.sin(u * 4 + k)) / 2], -1); p.grade(m, P, np.stack([u * w, v * d], -1) * .5, orienta=(P - [0, 1, 0]).reshape(-1, 3))
