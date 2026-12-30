@@ -40,7 +40,7 @@ var _inclina := 0.0
 
 func _corpo() -> void:
 	_sorte += 1; var m := mascara_ if mascara_ >= 0 else _sorte % 4; var r := roupa if roupa >= 0 else (_sorte * 3) % FestivalBody.ROUPAS.size(); corpo = FestivalBody.new("festeira" if m in [0, 1] else "festeiro", m, r, _sorte); add_child(corpo); modelo = corpo; mats = corpo.mats
-	_lugar = [0.0, 0.7, -0.7][_sorte % 3]; _qual_danca = "danca_a" if _sorte % 2 else "danca_b"; _risco = roxo(InkTrail.new()); _risco.vida = 0.5; _risco.max_pontos = 60; _risco.entra = 0.3; add_child(_risco); tres_quartos = true
+	_lugar = [0.0, 0.8, -0.8, PI][_sorte % 4]; _qual_danca = "danca_a" if _sorte % 2 else "danca_b"; _risco = roxo(InkTrail.new()); _risco.vida = 0.5; _risco.max_pontos = 60; _risco.entra = 0.3; add_child(_risco); tres_quartos = true
 
 ## O risco da cópia: o mesmo traço dele, em roxo aceso.
 static func roxo(r: InkTrail) -> InkTrail: r.afila = 0.12; r._cores(Color(0.10, 0.02, 0.20), Color(0.50, 0.14, 1.0), Color(0.93, 0.58, 1.0), 1.15, 0.50); return r

@@ -73,7 +73,22 @@ def corpo():
     grava_glb(os.path.join(RAIZ, 'assets', 'creatures', 'mascara.glb'), [('tinta', M)], O, nome='mascara')
 
 
+
+def imitador():
+    """O retrato dele no livro: a máscara risonha rachada, com a tinta roxa escorrendo por trás."""
+    m = Image.open(os.path.join(RAIZ, 'assets', 'environments', 'mascaras.webp')).convert('RGB').crop((770, 0, 1024, 256)); a = np.asarray(m).astype(float); lb, n = nd.label(a.max(2) > 95); k = nd.sum(a.max(2) > 95, lb, range(1, n + 1)).argmax() + 1; al = nd.binary_fill_holes(lb == k); f = Image.fromarray(np.dstack([a, nd.gaussian_filter(al * 255., .7)]).astype('u1'), 'RGBA').resize((580, 585), Image.LANCZOS)
+    W, H = 900, 940; t = Image.new('L', (W, H)); d = ImageDraw.Draw(t); d.ellipse((165, 90, 735, 700), fill=255)
+    for P, l in (([(200, 300), (90, 240), (40, 330), (20, 200)], 80), ([(210, 480), (90, 520), (70, 660), (20, 740)], 84), ([(700, 300), (810, 230), (850, 320), (885, 190)], 80), ([(690, 480), (810, 520), (820, 660), (880, 750)], 84), ([(330, 640), (300, 780), (330, 910)], 74), ([(450, 660), (460, 800), (440, 925)], 90), ([(570, 640), (610, 770), (580, 890)], 66), ([(300, 130), (260, 60), (290, 15)], 56), ([(600, 130), (650, 60), (620, 10)], 56)): fio(d, P, l)
+    b = nd.gaussian_filter(np.asarray(t) / 255., 4) + (ruido(H, W, 60, 3, 3) - .5) * .22 > .5; D = nd.distance_transform_edt(b); Q = np.ones((H, W, 3)) * A(26, 9, 52); L = np.clip(1 - np.abs(D - 9) / 7, 0, 1)[..., None]; Q = Q * (1 - L) + A(150, 60, 255) * L; o = Image.fromarray(np.dstack([Q, nd.gaussian_filter(b * 255., 1.4)]).astype('u1'), 'RGBA'); o.alpha_composite(f, (160, 90)); d = ImageDraw.Draw(o)
+    for P, l in (([(560, 90), (520, 190), (560, 260), (500, 350), (540, 430), (480, 520)], 20), ([(560, 260), (640, 300), (735, 290)], 13), ([(500, 350), (420, 370), (380, 440)], 12)):
+        for cor, e in (((178, 70, 255, 255), 1.9), ((22, 6, 44, 255), 1.)):
+            for i in range(len(P) - 1): d.line([P[i], P[i + 1]], fill=cor, width=int(l * e * (1 - .5 * i / len(P)))) if e > 1 else None
+        for i in range(len(P) - 1): d.line([P[i], P[i + 1]], fill=(22, 6, 44, 255), width=int(l * (1 - .5 * i / len(P))))
+    o = o.crop(o.getbbox()); o.thumbnail((400, 400), Image.LANCZOS); return o
+
+
 if __name__ == '__main__':
+    imitador().save(os.path.join(PG, 'imitador.png'), optimize=True)
     desenha().save(os.path.join(PG, 'mascara.png'), optimize=True)
     if 'mascara' in PAGINAS: k = PAGINAS.index('mascara'); at = Image.open(os.path.join(PG, 'paginas.png')).convert('RGB'); at.paste(pagina('mascara', k, PG), ((k % 4) * 256, (k // 4) * 352)); at.save(os.path.join(PG, 'paginas.png'), optimize=True)
     if '--so-desenho' not in sys.argv: corpo()
