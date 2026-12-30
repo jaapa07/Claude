@@ -137,6 +137,7 @@ func ganha_pagina(nome: String) -> void:
 	if tem(nome): return
 	dados.paginas.append(nome)
 	if SummonManager.ficha(nome) and dados.atalhos.size() < 4 and nome not in dados.atalhos: dados.atalhos.append(nome)
+	elif nome == "lobo" and nome not in dados.atalhos: dados.atalhos[1] = nome          # quem acabou de entrar quer correr: a espada já sai no golpe normal
 	elif nome == "lanterna": dados.atalhos[3] = nome                                     # de noite ela precisa estar à mão
 	pagina_ganha.emit(nome)
 	mudou.emit()

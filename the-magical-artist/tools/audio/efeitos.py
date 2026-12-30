@@ -303,6 +303,8 @@ def galo():
     def canta(seg, p): f = curva(seg, p); return varre(seno(f) + .7 * seno(f * 2) + .5 * seno(f * 3) + .3 * branco(seg), 1700, .9) * curva(seg, [(0, 0), (.03, 1), (seg * .8, .8), (seg, 0)])
     return eco(soma(2.2, [(canta(.20, [(0, 480), (.2, 640)]), 0, .7), (canta(.16, [(0, 640), (.16, 700)]), .27, .7), (canta(.34, [(0, 700), (.12, 940), (.34, 880)]), .50, 1.0), (canta(1.0, [(0, 860), (.25, 900), (1.0, 520)]), .92, 1.0)]), 1.6, .45, 2200), -20
 
+def folhas(): s = .55; g = np.interp(tempo(s), np.linspace(0, s, 70), R.uniform(0, 1, 70) ** 1.8); return soma(.62, [(varre(branco(s), 4200, .8) * g * curva(s, [(0, 0), (.06, 1), (.35, .7), (s, 0)]), 0, 1.3), (cerdas(.40, 2100, 4800, 330), .02, .7), (sopro(.45, 700, 1900, 800, 1.3, .35), 0, .5)]), -21      # folhas secas que alguém afasta com a mão
+
 SAI = {'apagao': 'sopro'}                                                                      # "sopro" já é uma ferramenta deste arquivo
 NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'rasgo', 'pronto', 'no_celular', '_forte', '_svf')]
 

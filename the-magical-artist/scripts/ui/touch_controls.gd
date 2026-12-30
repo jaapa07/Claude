@@ -16,6 +16,8 @@ signal apertou_livro
 signal soltou_livro(foi_o_dedo: bool)          # falso: uma cena ou outra janela tomou a tela
 signal pediu_pausa
 
+var _pintou := {}                             # dedos que estão pintando: não viram direcional enquanto não saírem da tela
+
 func _init() -> void: UiKit.cheio(self)
 
 func arruma() -> void:
@@ -46,14 +48,14 @@ func _larga(d: Dictionary, dedo := false) -> void:
 
 func _input(e: InputEvent) -> void:
 	if not Game.toque or not is_visible_in_tree(): return
-	var vale := _ativo()
+	var vale := _ativo(); if e is InputEventScreenTouch: _pintou.erase(e.index)
 	if e is InputEventScreenTouch:
 		if e.pressed and vale and _comeca(e.index, e.position): get_viewport().set_input_as_handled()
 		elif not e.pressed and _dedos.has(e.index):
 			_larga(_dedos[e.index], vale); _dedos.erase(e.index)
 			if vale: get_viewport().set_input_as_handled()
 	elif e is InputEventScreenDrag:
-		if not _dedos.has(e.index) and vale: _direcional(e.index, e.position - e.relative)                   # o dedo já estava na tela quando a cena acabou
+		if not _dedos.has(e.index) and vale and not _pintou.has(e.index): _direcional(e.index, e.position - e.relative)                   # o dedo já estava na tela quando a cena acabou
 		if _dedos.has(e.index):
 			_dedos[e.index].p = e.position
 			if vale: _move(_dedos[e.index], e.position); get_viewport().set_input_as_handled()
@@ -100,7 +102,7 @@ func _tem(a: String) -> bool:
 func _especial() -> bool: return Game.dados.especial and Game.jogador != null and Game.jogador.brilho >= 100.0
 
 func _process(dt: float) -> void:
-	visible = Game.toque
+	visible = Game.toque; var g := Game.missoes.rito._gesto if Game.missoes else null; if is_instance_valid(g) and g._dedo >= 0: _pintou[g._dedo] = true
 	if not _ativo(): _descansa()
 	else:
 		for k: int in _dedos:

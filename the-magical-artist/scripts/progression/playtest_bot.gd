@@ -197,7 +197,7 @@ func _pincela(dt: float) -> bool:
 	if _na_pena(dt) or _no_bau(): return true
 	var g: Node3D = Game.missoes.rito.get("_gesto")
 	if g == null or g.sozinho or not g._ativo:
-		if _s_traco >= 0.0 and g != null: _dedo(13, _na_guia(g, g._total), false)
+		if _s_traco >= 0.0: _dedo(13, _na_guia(g, g._total) if g != null else get_viewport().get_visible_rect().get_center(), false)
 		_s_traco = -1.0; return g != null
 	if _s_traco < 0.0: _s_traco = 0.0; _dedo(13, _na_guia(g, 0.0), true); return true
 	_s_traco = minf(_s_traco + dt * 2.6 * g.escala, g._total); _arrasta(13, _na_guia(g, _s_traco)); _mao("traço"); return true
@@ -273,6 +273,7 @@ func _anda(x: float, z := 0.0) -> void:
 # ---------------------------------------------------------------- o que fazer
 func _physics_process(dt: float) -> void:
 	_t += dt; _t_passo += dt; var hud := Game.hud
+	if Game.pedido("traca") and int(_t) != int(_t - dt) and Game.jogador: diz("traça: %s, vel %s, alvo %.1f, toques %s, cena %s" % [Game.jogador.global_position, Game.jogador.velocity, Game.missoes.alvo_x if Game.missoes else 0.0, _na_tela.keys(), Game.cena])
 	if Game.missoes and not Game.missoes.noite.passou.is_connected(_furou): Game.missoes.noite.passou.connect(_furou)
 	for a: String in _pausa: _pausa[a] = maxf(float(_pausa[a]) - dt, 0.0)
 	for a: String in _toque.keys(): _toque[a] -= 1; if _toque[a] <= 0: _toque.erase(a); _solta(a)
@@ -295,7 +296,11 @@ func _physics_process(dt: float) -> void:
 		if _descanso_ui <= 0.0: _descanso_ui = 1.0; if not Game.pedido("continua") and SaveManager.existe(): _evento("frente")
 		if _descanso_ui == 1.0: _evento("usar")
 		return
-	if _t_passo > _limite: diz("TRAVADO: vivos %d, alvo %.1f, cena %s, estado %d" % [Game.combate.vivos(), Game.missoes.alvo_x, Game.cena, Game.jogador.estado]); _fecha(1); return
+	if _t_passo > _limite:
+		diz("TRAVADO: vivos %d, alvo %.1f, cena %s, estado %d" % [Game.combate.vivos(), Game.missoes.alvo_x, Game.cena, Game.jogador.estado])
+		print("   livre: %s, menu: %s, limite: %s, no chão: %s, livro: %s, teclas: %s" % [Game.jogador.livre(), Game.menu, Game.jogador.limite, Game.jogador.is_on_floor(), Game.hud.livro.aberto, ["direita", "esquerda", "frente", "fundo", "defender"].filter(func(t: String) -> bool: return Input.is_action_pressed(t))])
+		for q: InkEnemy in Game.combate.inimigos: print("   %s %s há %.1f s em (%.1f, %.1f), dá para acertar: %s" % [q.tipo, q.estado, q.t, q.global_position.x, q.global_position.z, q.alvejavel])
+		_fecha(1); return
 	if Game.cena or not hud.em_jogo or Game.jogador.estado == PlayerController.VENCIDO: _anda(0); _segura("defender", false); _segura("atacar", false); _segura("livro", false); return
 	if Game.missoes.em_luta: _luta_(dt)
 	else: _segue(dt)
@@ -310,7 +315,7 @@ func _le_historia(dt: float) -> void:
 
 ## Um desenho opcional ao alcance: aperta "Pintar".
 func _convite() -> bool:
-	if _pula or Game.hud.oferta == "" or Game.pedido("telas") or Game.missoes.explorando and Game.hud.oferta == Game.missoes.roteiro.depois.sair and not Game.missoes.para_abrir().is_empty(): return false
+	if _pula and Game.missoes.pegadas._opcoes.is_empty() or Game.hud.oferta == "" or Game.pedido("telas") or Game.missoes.explorando and Game.hud.oferta == Game.missoes.roteiro.depois.sair and not Game.missoes.para_abrir().is_empty(): return false
 	var k := roundi(Game.jogador.global_position.x / 4.0); if int(_teima.get(k, 0)) > 3: return false
 	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + int(Game.missoes.noite.ao_alcance(Game.jogador.global_position) == null); if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
 	return true
@@ -355,6 +360,8 @@ func _luz_perto(x: float) -> float:
 	return melhor
 
 func _segue(dt: float) -> void:
+	if Game.missoes.quieto: _anda(0); return
+	if Game.missoes.fareja and Game.invocacoes.impede("lobo") == "" and Game.invocacoes.ativa("lobo") == null and "lobo" in Game.dados.atalhos: _aperta("pagina_%d" % (Game.dados.atalhos.find("lobo") + 1)); return
 	if _de_noite(Game.jogador.global_position, false): return
 	if _convite(): return
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
@@ -362,7 +369,7 @@ func _segue(dt: float) -> void:
 	if x == INF: _anda(0); return
 	if Game.missoes.explorando and absf(x - p.x) < 0.8 and x < float(Game.missoes.roteiro.depois.porta): _anda(0, -1.0); return      # a laje fica no fundo: chega perto dela
 	if Game.missoes.sobe > 0.0: _escala(j, p); return
-	var d := x - p.x; var s := signf(d); _anda(s if absf(d) > 0.25 else 0.0, -signf(p.z) if absf(p.z) > 0.35 else 0.0)
+	var d := x - p.x; var s := signf(d); var z0 := Game.missoes.alvo_z; _anda(s if absf(d) > 0.25 else 0.0, signf(z0 - p.z) if absf(z0 - p.z) > 0.35 else 0.0)
 	if not j.is_on_floor(): _parado = 0.0; return
 	if _quebra(j, p, s): return
 	_parado = _parado + dt if absf(j.velocity.x) < 0.6 and absf(d) > 0.4 else 0.0

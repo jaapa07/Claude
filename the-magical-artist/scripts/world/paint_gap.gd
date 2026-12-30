@@ -164,4 +164,4 @@ func _tronco_firme() -> void:
 	var a: float = d.de - d.x; var b: float = d.ate - d.x
 	for z: float in [-1.0, 1.0]:                                                                   # ninguém escorrega para os lados, e as pontas conduzem quem vem torto
 		var zz := 0.1 + z * 1.25; _caixa(c, Vector3((a + b) / 2.0, 1.2, zz), Vector3(b - a + 0.2, 3.0, 0.12))
-		_caixa(c, Vector3(a - 0.66, 1.2, zz + 0.62 * z), Vector3(1.9, 3.0, 0.12), deg_to_rad(45.0) * -z); _caixa(c, Vector3(b + 0.66, 1.2, zz + 0.62 * z), Vector3(1.9, 3.0, 0.12), deg_to_rad(45.0) * z)
+		_caixa(c, Vector3(a - 0.98, 1.2, zz + 0.96 * z), Vector3(2.8, 3.0, 0.12), deg_to_rad(45.0) * z); _caixa(c, Vector3(b + 0.98, 1.2, zz + 0.96 * z), Vector3(2.8, 3.0, 0.12), deg_to_rad(45.0) * -z)

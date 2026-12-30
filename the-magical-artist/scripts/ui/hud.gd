@@ -89,10 +89,10 @@ func _cartas() -> void:
 
 # ---------------------------------------------------------------- quadro a quadro
 func _process(dt: float) -> void:
-	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05); _t += dt; var joga := em_jogo and not Game.cena and not Game.menu
+	dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05); _t += dt; var riscando := Game.missoes != null and Game.missoes.pegadas.riscando; var joga := em_jogo and (not Game.cena or riscando) and not Game.menu
 	pular.mostra(em_jogo and not pressa and not Game.auto and Game.missoes != null and Game.missoes.em_cena() and not pincel.coberta and not conquista.visible and not escolha.visible and not livro.aberto and not folha.visible and not _escolhendo)
 	jogo.modulate.a = move_toward(jogo.modulate.a, 1.0 if joga else 0.0, dt * 5.0); jogo.visible = jogo.modulate.a > 0.0; toque.visible = Game.toque and em_jogo
-	var alto := area.size.y * 0.062 if em_jogo and Game.cena and not historia.visible else 0.0
+	var alto := area.size.y * 0.062 if em_jogo and Game.cena and not riscando and not historia.visible else 0.0
 	for i in 2: _faixas[i].size.y = move_toward(_faixas[i].size.y, alto, dt * 170.0)
 	_faixas[1].position.y = area.size.y - _faixas[1].size.y
 	if _chefe.visible:

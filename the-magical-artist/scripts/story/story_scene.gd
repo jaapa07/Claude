@@ -8,8 +8,8 @@ var fx: InkFx
 var cam: CameraRig
 var hud: Hud
 
-func roda(quem: MissionManager, p: Dictionary) -> void:
-	m = quem; j = Game.jogador; fx = Game.combate.fx; cam = Game.cam; hud = Game.hud; m.entra_cena(); await _cena(p)
+func roda(quem: MissionManager, p: Dictionary) -> void: prende(quem); m.entra_cena(); await _cena(p)
+func prende(quem: MissionManager) -> void: m = quem; j = Game.jogador; fx = Game.combate.fx; cam = Game.cam; hud = Game.hud
 
 func _cena(_p: Dictionary) -> void: pass
 func diz(quem: String, texto: String, cara := "") -> void: await m.diz(quem, texto, cara)

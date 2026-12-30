@@ -5,10 +5,12 @@ class_name Chapters
 static var _lidos := {}
 
 static func nome(n: int) -> String: return "mundo1" if n <= 1 else "cap%02d" % n
-static func existe(n: int) -> bool: return n >= 1 and FileAccess.file_exists("res://data/missoes/%s.json" % nome(n))
+## Testes: --rascunho=/pasta lê de lá os capítulos (e os brindes) que ainda não moram no jogo.
+static func _arq(pasta: String, n: int) -> String: var r := Game.valor("rascunho") + "/" + pasta + "/" + nome(n) + ".json"; return r if Game.pedido("rascunho") and FileAccess.file_exists(r) else "res://data/%s/%s.json" % [pasta, nome(n)]
+static func existe(n: int) -> bool: return n >= 1 and FileAccess.file_exists(_arq("missoes", n))
 
 static func le(n: int) -> Dictionary:
-	if not _lidos.has(n): _lidos[n] = JSON.parse_string(FileAccess.get_file_as_string("res://data/missoes/%s.json" % nome(n)))
+	if not _lidos.has(n): _lidos[n] = JSON.parse_string(FileAccess.get_file_as_string(_arq("missoes", n)))
 	return _lidos[n]
 
 static func fase(n: int) -> String: return le(n).get("fase", le(n).get("mundo", "mundo1"))
@@ -20,7 +22,7 @@ static func titulo(n: int) -> String: return le(n).get("titulo", "")
 static func antes_no_lugar(n: int) -> Array: return range(1, n).filter(func(k: int) -> bool: return fase(k) == fase(n)).map(le)
 
 static func brindes(n: int) -> Dictionary:
-	var a := "res://data/brindes/%s.json" % nome(n); var b: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a)) if FileAccess.file_exists(a) else {}; var l := {}
+	var a := _arq("brindes", n); var b: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(a)) if FileAccess.file_exists(a) else {}; var l := {}
 	for k: int in range(1, n): if fase(k) == fase(n): l.merge(brindes(k).get("lacunas", {}), true)
 	l.merge(b.get("lacunas", {}), true); b.lacunas = l; return b
 

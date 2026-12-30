@@ -188,12 +188,15 @@ for p, s in missoes.items():
 pecas = set(re.findall(r'^\t"(\w+)": \{"r"', scripts['scripts/fun/breakables.gd'], re.M))
 for p in glob.glob('data/brindes/*.json'):
     b = json.load(open(p)); ids = [g['id'] for g in b['gotas']]; fase = json.load(open(p.replace('brindes', 'fases'))) if os.path.exists(p.replace('brindes', 'fases')) else {}
+    mis = p.replace('brindes', 'missoes')
+    if not fase and os.path.exists(mis): fase = json.load(open('data/fases/%s.json' % json.load(open(mis)).get('fase', 'mundo1')))
+    perfil = fase.get('perfil', []); piso = lambda x: next((a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0]) for a, c in zip(perfil, perfil[1:]) if a[0] <= x < c[0]), 0.0)      # a altura das gotas conta do chão dali
     x0, x1 = (fase.get('limites') or [-1e9, 1e9])[:2]; buracos = fase.get('buracos', [])
     if len(set(ids)) != len(ids): ruins.append('%s: grupo de gotas com número repetido' % p)
     for g in b['gotas']:
         if not 1 <= g['n'] < 100: ruins.append('%s: grupo %d com %d gotas' % (p, g['id'], g['n']))
         for q in (g['de'], g['ate']):
-            if not (x0 < q[0] < x1 and 0.3 <= q[1] <= 4.5 and -2.7 <= q[2] <= 2.5): ruins.append('%s: gotas %d fora do alcance em %s' % (p, g['id'], q))
+            if not (x0 < q[0] < x1 and (0.3 <= q[1] <= 4.5 or 0.3 <= q[1] - piso(q[0]) <= 3.6) and -2.7 <= q[2] <= 2.5): ruins.append('%s: gotas %d fora do alcance em %s' % (p, g['id'], q))
     for q in b.get('segredos', []):
         if not (x0 < q['x'] < x1 and -2.0 <= q['z'] <= 1.6 and 0 <= q['fig'] < 5): ruins.append('%s: segredo %s fora do alcance' % (p, q['id']))
         if len(q.get('fala', ['', ''])[1]) > 90: ruins.append('%s: voz comprida em %s' % (p, q['id']))

@@ -10,11 +10,16 @@ signal abriu(id: String, premio: String)       # uma fechadura de tinta (premio 
 signal explorou                                # depois do fim: ele quis encerrar a Parte 1
 
 const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena"]
-const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha"]
+const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha", "pegadas", "trilhas", "amarra", "jogo"]
 const ARENA_FOLGA := 0.6
 var roteiro := {}
 var capitulo := 1
 var noite := NightWatch.new()                  # a luz segura: lanternas, defesa e o que muda na luta depois que escurece
+var pegadas := Footprints.new()                # rastros na neblina: pegadas que se pintam
+var bichos := Troupe.new()                    # o lobo e as sombras de gente
+var quieto := false                            # agora o certo é ficar parado (o robô obedece)
+var sustos := 0                                # quantas vezes ele assustou o lobo
+var fareja := false                            # há alguém escondido por perto: vale chamar o Lobo
 var atual := -1
 var mundo: WorldLevel
 var sala: RoomLevel
@@ -23,6 +28,7 @@ var gente := {}                                # papel -> Villager
 var portoes := {}                              # marco -> {papiro, corpo}
 var chefe_e: InkEnemy                          # o último chefe vencido, à espera da captura
 var alvo_x := INF                              # para onde a história quer que ele vá (seta e robô)
+var alvo_z := 0.0                              # e em que profundidade (só o robô usa)
 var frente := -100.0                           # até onde o mundo tem cor
 var em_luta := false
 var rito := PaintRitual.new()
@@ -43,7 +49,7 @@ var segredos: NightSigns                       # desenhos que só a luz mostra
 var _lembrete := ""                            # a página nova abre algo que ficou para trás: a Tinta conta quando ele puder andar
 var explorando := false
 
-func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); Game.pagina_ganha.connect(_tem_com_que)
+func _ready() -> void: Game.missoes = self; add_child(rito); add_child(noite); add_child(pegadas); add_child(bichos); Game.pagina_ganha.connect(_tem_com_que)
 
 func carrega(n: int) -> void:
 	capitulo = n; roteiro = Chapters.le(n).duplicate(); brindes = Chapters.brindes(n); Game.combate.venceu.connect(_conta_imagem)
@@ -87,11 +93,14 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.que == "vida": d.vida_max += float(p.quanto)
 					elif p.que == "tinteiro": d.tinteiros.append(p.cor)
 				"cena":
-					if p.nome == "light_lesson": d.especial = true
+					if p.nome == "wolf_page": d.paginas.append("lobo")
+					elif p.nome == "cape_scrap": d.memorias.append(p.resumo)
+					elif p.nome == "light_lesson": d.especial = true
 					elif p.nome == "blue_house": d.vida_max += 20.0
 					elif p.nome == "first_blue": d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
 	d.atalhos = (d.paginas as Array).slice(0, 4); if "lanterna" in d.paginas and "lanterna" not in d.atalhos: d.atalhos[3] = "lanterna"
+	if "lobo" in d.paginas and "lobo" not in d.atalhos: d.atalhos[1] = "lobo"
 	return d
 
 ## O texto de um vestígio guardado no diário.
@@ -123,6 +132,7 @@ func prepara(n: int) -> void:
 	for i in n:
 		for p: Dictionary in lista()[i].passos: _refaz(p)
 	for g: Array in ini.get("gente", []): _muda_gente(g)
+	quieto = false; fareja = false; bichos.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
 	var j := Game.jogador; var x: float = ini.get("x", -11.0); j.arma.equipa(Game.dados.arma); j.vida = Game.dados.vida_max; j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = Game.dados.tinta_max * 0.8; j.aparece(Vector3(x, mundo.altura(x) + 0.05, ini.get("z", 0.0)), ini.get("lado", 1.0)); _limites(); Game.cam.salta(); Game.mudou.emit()
 
@@ -135,6 +145,7 @@ func _refaz(p: Dictionary) -> void:
 		"papiro": if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", 3.8)
 		"lacuna": if _lacunas().has(p.id): _lacunas()[p.id].ja(); _lacunas()[p.id].visible = true
 		"quebra": Game.combate.coisas.tira(p.grupo)
+		"amarra": pegadas.amarrado(p)
 		"muda": for g: Array in p.get("gente", []): _muda_gente(g)
 		"cena":
 			if p.has("cor"): frente = p.cor; _poe_cor(frente); Game.jogador.aura = p.get("aura", Game.jogador.aura)
@@ -155,6 +166,10 @@ func roda(n: int) -> void:
 
 func cena_unica(nome: String, p: Dictionary) -> void:
 	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); await c.roda(self, p); _vivas.erase(c)
+
+## Um trecho jogado que só existe uma vez (scripts/story): como uma cena, mas com o comando na mão dele.
+func joga(nome: String, p: Dictionary) -> void:
+	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); c.prende(self); await c._cena(p); _vivas.erase(c)
 
 func _passo(p: Dictionary) -> void:
 	while _pintando and is_inside_tree(): await get_tree().process_frame                  # ninguém interrompe um desenho no meio
@@ -185,6 +200,16 @@ func _passo(p: Dictionary) -> void:
 		"achado": await casa_escura.achado(p)
 		"velas": await casa_escura.velas(p)
 		"apanha": await _apanha(p)
+		"pegadas": await pegadas.pegadas(p)
+		"trilhas": await pegadas.trilhas(p)
+		"amarra": await pegadas.amarra(p)
+		"lobo": await bichos.passo_lobo(p)
+		"vulto": await bichos.passo_vulto(p)
+		"vultos": bichos.poe_vultos(p.l)
+		"neblina": mundo.neblina(p.k, p.get("seg", 0.0)); if p.get("espera", false): await espera(p.seg)
+		"clareia": pegadas.clareia(bichos.ponto(p.x, p.get("z", 0.0)), p.get("raio", 5.0))
+		"som": Sound.toca(p.nome, p.get("db", 0.0), p.get("tom", 1.0))
+		"jogo": await joga(p.nome, p)
 		"breu_preso": casa_escura.tira_breu()
 		"muda": await _muda(p)
 		"uivo": Sound.toca("uivo", -3.0)
@@ -211,6 +236,8 @@ func _muda(p: Dictionary) -> void:
 	for g: Array in p.get("gente", []): _muda_gente(g)
 	if p.has("x"): j.aparece(Vector3(p.x, mundo.altura(p.x) + 0.05, p.get("z", 0.4)), p.get("lado", 1.0)); Game.cam.salta()
 	if p.has("noite"): noite.anoitece(p.noite)
+	if p.has("vultos"): bichos.prepara(p)
+	if p.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(p.aberto[0], p.aberto[1])
 	for k: String in p.get("lampadas", {}): noite.poe(k, p.lampadas[k])
 	if cobre: await espera(p.get("escuro", 0.25)); await Game.hud.pincel.lava(p.get("seg", 0.5))
 
@@ -370,15 +397,16 @@ func _apaga_acesas() -> void:
 ## As outras estão pelo caminho: de perto aparece o convite, e só pinta (ou abre) quem quiser.
 func _confere_ofertas() -> void:
 	var j := Game.jogador; if j == null or mundo == null: return
-	var g: Node3D = null; var f: Node3D = null; var h := Game.hud; var l: Node3D = null
+	var g: Node3D = null; var f: Node3D = null; var h := Game.hud; var l: Node3D = null; var r := pegadas.ao_alcance(j.global_position) if not _em_cena and not em_luta and j.livre() else {}
 	if not _em_cena and sala == null and j.livre() and j.is_on_floor() and not (em_luta and is_instance_valid(chefe_e) and chefe_e.rendido):
 		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and _alcanca(q, j.global_position) and (not em_luta or brindes.get("lacunas", {}).get(q.id, {}).get("na_luta", false)): g = q; break
 		l = noite.ao_alcance(j.global_position)
 		if g == null and l == null and not em_luta: for q: Node3D in fechaduras().values(): if not q.feita and q.perto(j.global_position): f = q; break
 	var abre: bool = f != null and f.pode(); var sai := explorando and not _em_cena and g == null and f == null and absf(j.global_position.x - float(roteiro.depois.porta)) < 2.4; if f: _viu(f, abre)
-	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(noite.convite(l) if l else "Pintar" if g else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "", f.abre if abre and f.abre != "pincel" else "")
+	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "", f.abre if abre and f.abre != "pincel" else "")
 	if not Input.is_action_just_pressed("usar"): return
-	if l: noite.pinta(l)
+	if not r.is_empty(): pegadas.escolhe(r)
+	elif l: noite.pinta(l)
 	elif g: _pinta_lacuna(g)
 	elif abre: _abre_fechadura(f)
 	elif sai: explorando = false; h.oferece(""); h.objetivo(""); alvo_x = INF; entra_cena(); explorou.emit()
@@ -468,6 +496,7 @@ func _fim_arena(p: Dictionary) -> void:
 func _luta(p: Dictionary) -> void:
 	var a := Vector2(p.arena[0], p.arena[1]); var j := Game.jogador; Game.folga = 0.0
 	while is_inside_tree():
+		var lb := bichos.lobo if p.get("lobo", false) and is_instance_valid(bichos.lobo) else null; if lb: lb.luta_junto(true, Vector3(p.guarda, 0, 0) if p.has("guarda") else null)
 		_arena(a, p.get("dist", 11.6)); Sound.musica(p.get("musica", "combate"), 0.8); var ok := true; var conta := Vector2i.ZERO; var quem := ""; for onda: Array in p.ondas: conta.y += onda.size()
 		for onda: Array in p.ondas:
 			var atraso := 0.0
@@ -480,6 +509,7 @@ func _luta(p: Dictionary) -> void:
 		await _caiu(a, p, quem, float(conta.x) / maxf(conta.y, 1.0), conta)
 	Game.dados.marcas.erase(_chave_da_luta())
 	if j.estado == PlayerController.VENCIDO: j.levanta()
+	if p.get("lobo", false) and is_instance_valid(bichos.lobo): bichos.lobo.luta_junto(false)
 	Game.combate.limpa(); _fim_arena(p)
 
 func _chefe(p: Dictionary) -> void:
