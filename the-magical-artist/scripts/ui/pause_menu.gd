@@ -8,6 +8,16 @@ var margem := Vector4(20, 14, 20, 14)
 
 func _init() -> void: UiKit.cheio(self); visible = false; process_mode = Node.PROCESS_MODE_ALWAYS
 
+## Ligação, mensagem ou troca de aba no meio da luta: o jogo pausa e se cala sozinho, e espera a volta.
+var _ouve: JavaScriptObject
+func _ready() -> void:
+	if not OS.has_feature("web"): return
+	_ouve = JavaScriptBridge.create_callback(_mudou_a_aba); JavaScriptBridge.get_interface("document").addEventListener("visibilitychange", _ouve)
+
+func _mudou_a_aba(_a: Array) -> void:
+	var sumiu := bool(JavaScriptBridge.eval("document.hidden")); AudioServer.set_bus_mute(0, sumiu)
+	if sumiu and not Game.auto: Game.hud.pede_pausa()
+
 func abre() -> void:
 	if visible: return
 	for c in get_children(): remove_child(c); c.queue_free()
