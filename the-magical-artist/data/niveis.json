@@ -1,6 +1,7 @@
 {
 	"nomes": ["Esboço", "Tinta Viva", "Obra-prima"],
 	"penas": [0, 1, 2],
+	"reforco": {"max": 5, "penas": 1, "dano": 0.08, "duracao": 0.04},
 	"forca": [
 		{"dano": 1.0, "duracao": 1.0, "escala": 1.0, "descanso": 1.0},
 		{"dano": 1.25, "duracao": 1.2, "escala": 1.08, "descanso": 0.9},

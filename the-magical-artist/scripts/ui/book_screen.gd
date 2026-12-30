@@ -64,18 +64,43 @@ func _guarda_a_pena() -> void:
 
 func _termina() -> void:
 	var p := escolhida(); if not _pena or not Game.pode_subir(p): Sound.toca("nega", -6.0); return
+	if Game.grau(p) >= 3: _reforca(p); return
 	var bau := _do_bau; _do_bau = false; var n := Game.grau(p) + 1; Game.dados.penas = int(Game.dados.penas) - Game.penas_para(n); Game.dados.niveis[p] = n; fecha(); Game.menu = true; Game.hud.voz.limpa(); await Game.hud.folha.pinta(p, n); Game.menu = false; Game.mudou.emit(); Game.aviso.emit("%s: %s" % [UiKit.titulo_da(p), Game.nome_do_grau(n)])
 	if bau: largou_a_pena.emit()
 	elif not Game.cena: abre(); _i = ORDEM.find(p); _monta()
 
+## A Obra-prima já está pronta: a pena passa por cima do ouro e o desenho fica mais forte.
+func _reforca(p: String) -> void:
+	Game.dados.penas = int(Game.dados.penas) - Game.custo_da_pena(p)
+	if not Game.dados.has("reforcos"): Game.dados.reforcos = {}
+	Game.dados.reforcos[p] = Game.reforco(p) + 1; Sound.toca("obra"); Sound.toca("carimbo", -5.0, 0.9); Game.mudou.emit(); Game.aviso.emit("%s: força %d" % [UiKit.titulo_da(p), _forca(p)]); var bau := _do_bau
+	if bau: fecha()
+	else: _pena = int(Game.dados.penas) > 0; _monta()
+
+## A força que aparece no livro: o dano de um golpe no nível dado.
+func _forca(p: String, n := 0, r := -1) -> int: var f := SummonManager.ficha_com(p, n if n > 0 else Game.grau(p), Game.reforco(p) if r < 0 else r); return roundi(f.dano)
+func _dura(p: String, n: int, r: int) -> int: return roundi(SummonManager.ficha_com(p, n, r).duracao)
+
+## Quanto ele tem agora e quanto passa a ter, com o ganho em destaque.
+func _compara(p: String, n: int, r: int, y: float) -> void:
+	var g := Game.grau(p); var a := Game.reforco(p); var l := [["corte", "Força", _forca(p), _forca(p, n, r), ""], ["sol", "Em cena", _dura(p, g, a), _dura(p, n, r), " s"]].filter(func(q: Array) -> bool: return q[2] > 0); var lar := 412.0 / l.size()
+	for k in l.size():
+		var q: Array = l[k]; var x := 46.0 + k * lar + (0.0 if l.size() > 1 else 100.0); _dir.add_child(UiKit.figura(UiKit.icone(q[0]), Rect2(x, y + 4, 34, 34), Color("2450b8"))); _txt(_dir, q[1], Vector2(x + 42, y + 26), 21, UiKit.CINZA, "interface")
+		var s := "%d%s" % [q[2], q[4]]; _txt(_dir, s, Vector2(x + 42, y - 4), 27, UiKit.TINTA, "interface"); var w := UiKit.fonte("interface").get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x; _dir.add_child(UiKit.figura(UiKit.icone("seta"), Rect2(x + 48 + w, y + 1, 24, 24), UiKit.CINZA)); _txt(_dir, "%d%s" % [q[3], q[4]], Vector2(x + 78 + w, y - 7), 31, Color("a86a08"), "interface")
+
 ## A folha da direita enquanto ele escolhe: o desenho como está, o que ele vira e o que isso muda.
 func _folha_da_pena(pg: String, esc: Color) -> void:
-	var g := Game.grau(pg); var c := PageCard.new(Vector2(156, 214)); c.pagina = pg; c.position = Vector2(172, 34); _dir.add_child(c); _txt(_dir, UiKit.titulo_da(pg), Vector2(36, 250), 38, esc, "titulo", 430, true)
-	if g >= 3: _txt(_dir, "Este desenho já é uma Obra-prima.", Vector2(46, 316), 25, UiKit.CINZA, "historia", 412, true)
+	var g := Game.grau(pg); var c := PageCard.new(Vector2(130, 178)); c.pagina = pg; c.position = Vector2(185, 30); _dir.add_child(c); _txt(_dir, UiKit.titulo_da(pg), Vector2(36, 210), 38, esc, "titulo", 430, true)
+	if g >= 3:
+		var tr: Dictionary = SummonManager._niveis().reforco; var r := Game.reforco(pg); var cheio := r >= int(tr.max); _selo_do_grau(_dir, 3, Rect2(165, 264, 170, 46))
+		for k in int(tr.max): _dir.add_child(UiKit.figura(UiKit.icone("pena"), Rect2(250 + (k - int(tr.max) / 2.0) * 36, 318, 34, 34), Color("d99a12") if k < r else Color(UiKit.CINZA, 0.35)))
+		if cheio: _txt(_dir, "Força no máximo: %d" % _forca(pg), Vector2(46, 370), 27, esc, "titulo", 412, true)
+		else: _compara(pg, 3, r + 1, 368.0)
+		if Game.pode_subir(pg): _botao(_dir, "Reforçar", Rect2(46, 438, 216, 78), Color("b8862a"), _termina)
 	else:
-		_selo_do_grau(_dir, g, Rect2(52, 306, 170, 46)); _dir.add_child(UiKit.figura(UiKit.icone("seta"), Rect2(231, 311, 36, 36), UiKit.TINTA)); _selo_do_grau(_dir, g + 1, Rect2(276, 306, 170, 46)); var t := _txt(_dir, _o_que_ganha(pg, g + 1), Vector2(46, 360), 24, esc, "historia", 412, true); t.add_theme_constant_override("line_spacing", -5)
+		_selo_do_grau(_dir, g, Rect2(52, 266, 170, 46)); _dir.add_child(UiKit.figura(UiKit.icone("seta"), Rect2(231, 271, 36, 36), UiKit.TINTA)); _selo_do_grau(_dir, g + 1, Rect2(276, 266, 170, 46)); var t := _txt(_dir, _o_que_ganha(pg, g + 1), Vector2(46, 316), 21, esc, "historia", 412, true); t.add_theme_constant_override("line_spacing", -6); _compara(pg, g + 1, 0, 376.0)
 		if Game.pode_subir(pg): _botao(_dir, "Terminar", Rect2(46, 438, 216, 78), Color("1d47b8"), _termina)
-		var n := Game.penas_para(g + 1); for k in n: _dir.add_child(UiKit.figura(UiKit.icone("pena"), Rect2(400 + (k - n) * 34 + 34, 254, 38, 38), Color("d99a12") if k < int(Game.dados.penas) else Color(UiKit.CINZA, 0.45)))
+		var n := Game.penas_para(g + 1); for k in n: _dir.add_child(UiKit.figura(UiKit.icone("pena"), Rect2(400 + (k - n) * 34 + 34, 214, 38, 38), Color("d99a12") if k < int(Game.dados.penas) else Color(UiKit.CINZA, 0.45)))
 		if not Game.pode_subir(pg): _txt(_dir, "Pede %d penas" % n, Vector2(46, 456), 28, UiKit.CINZA, "titulo", 216, true)
 	_botao(_dir, "Guardar", Rect2(274, 438, 186, 78), UiKit.CINZA, _guarda_a_pena)
 
@@ -103,7 +128,7 @@ func _botao(pai: Control, s: String, r: Rect2, cor: Color, acao: Callable) -> vo
 
 func _monta() -> void:
 	_limpa(_esq); _limpa(_dir); _cartas.clear(); _areas.clear(); var esc := UiKit.TINTA
-	if _pena: _esq.add_child(UiKit.figura(UiKit.icone("pena"), Rect2(62, 36, 50, 50), Color("d99a12"))); _txt(_esq, "Qual desenho ela termina?", Vector2(118, 40), 32, esc, "titulo"); _paginas(esc); return
+	if _pena: _esq.add_child(UiKit.figura(UiKit.icone("pena"), Rect2(62, 36, 50, 50), Color("d99a12"))); _txt(_esq, "Qual desenho ela fortalece?", Vector2(118, 40), 32, esc, "titulo"); _paginas(esc); return
 	for i in ABAS.size():
 		var k: int = ABAS[i][0]; var r := Rect2(34 + i * LARG_ABA, 32, LARG_ABA, 58); if _aba == k: _esq.add_child(UiKit.figura(UiKit.tx("placa_b.png"), r.grow_individual(4, 0, 4, 0), UiKit.VERMELHO))
 		var l := _txt(_esq, ABAS[i][1], r.position + Vector2(0, 9), 25, UiKit.PAPEL if _aba == k else UiKit.CINZA, "titulo"); l.size = Vector2(LARG_ABA - 3.0, 40); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _areas.append([_esq, r, _muda_aba.bind(k)])
@@ -139,12 +164,13 @@ func _paginas(esc: Color) -> void:
 	var t: Texture2D = load("res://assets/parchment/%s.png" % pg); var h := 126.0; var w := minf(h * t.get_width() / float(t.get_height()), 330.0 if Game.grau(pg) < 2 else 212.0); h = w * t.get_height() / float(t.get_width()); _dir.add_child(UiKit.figura(t, Rect2(250 - w / 2, 26 + (126 - h) / 2, w, h))); _txt(_dir, fi.titulo, Vector2(36, 148), 42, esc, "titulo", 430, true); var d := _txt(_dir, fi.descricao, Vector2(46, 204), 24, esc, "historia", 412, true); d.add_theme_constant_override("line_spacing", -5)
 	var x0 := _sinais("Vence", Weakness.vence(pg), Vector2(50, 306), Color("8c5a10")); _sinais("Teme", _uteis(Weakness.ficha(pg).get("teme", [])), Vector2(x0 + 14.0, 306), UiKit.VERMELHO)
 	var k0 := [["gota", str(int(fi.custo)), "tinta"], ["sol", "%d s" % int(fi.duracao), "em cena"], ["livro", "%d s" % int(fi.descanso), "descanso"]]
-	for k in 3: var x := 56 + k * 136; _dir.add_child(UiKit.figura(UiKit.icone(k0[k][0]), Rect2(x, 372, 34, 34), Color("2450b8"))); _txt(_dir, k0[k][1], Vector2(x + 38, 362), 27, esc, "interface"); _txt(_dir, k0[k][2], Vector2(x + 38, 390), 21, UiKit.CINZA, "interface")
+	if fi.dano > 0.0: k0.push_front(["corte", str(roundi(fi.dano)), "força"])
+	for k in k0.size(): var x := 56.0 + k * (408.0 / k0.size()); _dir.add_child(UiKit.figura(UiKit.icone(k0[k][0]), Rect2(x, 372, 34, 34), Color("2450b8"))); _txt(_dir, k0[k][1], Vector2(x + 38, 362), 27, esc, "interface"); _txt(_dir, k0[k][2], Vector2(x + 38, 390), 21, UiKit.CINZA, "interface")
 	_botao(_dir, "Chamar", Rect2(50, 428, 196, 72), Color("1d47b8"), _chama)
 	for k in 4: var ja: bool = Game.invocacoes.atalho(k) == pg; _botao(_dir, str(k + 1), Rect2(258 + k * 52, 436, 50, 56), Color("b8862a") if ja else UiKit.CINZA, _guarda.bind(k))
 	_txt(_dir, "guardar no atalho", Vector2(258, 494), 22, UiKit.CINZA, "interface", 208, true); if Game.grau(pg) > 1: _selo_do_grau(_dir, Game.grau(pg), Rect2(20, 22, 132, 40))
 	if Game.pode_subir(pg) and not (Game.missoes and Game.missoes.em_luta):                       # uma pena guardada: dá para usar agora
-		var r := Rect2(386, 22, 92, 92); _dir.add_child(UiKit.figura(UiKit.tx("botao.png"), r, Color("d99a12"))); _dir.add_child(UiKit.figura(UiKit.icone("pena"), r.grow(-20), UiKit.PAPEL)); if int(Game.dados.penas) > 1: _txt(_dir, "x%d" % int(Game.dados.penas), r.position + Vector2(56, 58), 25, UiKit.PAPEL, "titulo")
+		var r := Rect2(386, 22, 92, 92); _dir.add_child(UiKit.figura(UiKit.tx("botao.png"), r, Color("d99a12"))); _dir.add_child(UiKit.figura(UiKit.icone("pena"), r.grow(-20), UiKit.PAPEL)); if int(Game.dados.penas) > 1: _txt(_dir, "x%d" % int(Game.dados.penas), r.position + Vector2(30, 84), 25, Color("a86a08"), "titulo")
 		_areas.append([_dir, r, func() -> void: _pena = true; Sound.toca("pena", -4.0); _monta()])
 
 ## Uma linha de símbolos: quem esta página vence, o golpe que o monstro teme e o que ele aguenta. Devolve onde ela acaba.

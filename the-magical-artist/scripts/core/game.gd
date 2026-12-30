@@ -10,7 +10,7 @@ const NOVO := {
 	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false, "ensinos": [],
 	"tracos": [], "sorte": 0,                                                                 # os traços guardados e a semente das ofertas
 	"gotas": [], "quebrados": [], "quebras": 0, "douradas": 0, "lacunas": [],                # o que já apanhou, quebrou e pintou pelo caminho
-	"fechaduras": [], "vistas": [], "niveis": {}, "penas": 0, "encontros": [],                # o que abriu, o que viu fechado, o nível de cada página, penas guardadas e os monstros que já encontrou
+	"fechaduras": [], "vistas": [], "niveis": {}, "reforcos": {}, "penas": 0, "encontros": [],                # o que abriu, o que viu fechado, o nível de cada página, penas guardadas e os monstros que já encontrou
 	"mapa": {},                                                                               # o que ele riscou no mapa da serra: id -> alturas, em centímetros
 	"livre": false,                                                                           # terminou o capítulo e está andando pelo que ficou para trás
 	"capitulo": 1, "tinteiros": [],                                                           # em que capítulo está (data/missoes) e as Primeiras Cores em que ele já sabe molhar o pincel
@@ -121,7 +121,10 @@ func tem(pagina: String) -> bool: return pagina in dados.paginas or pagina == "l
 func grau(pagina: String) -> int: return clampi(int(dados.niveis.get(pagina, 1)), 1, 3)
 func nome_do_grau(n: int) -> String: return ajuste.niveis.nomes[clampi(n, 1, 3)]
 func podem_subir() -> Array: return (dados.paginas as Array).filter(func(p: String) -> bool: return SummonManager.ficha(p) != null and pode_subir(p))
-func pode_subir(p: String) -> bool: return tem(p) and grau(p) < 3 and int(dados.penas) >= penas_para(grau(p) + 1)
+func pode_subir(p: String) -> bool: return tem(p) and int(dados.penas) >= custo_da_pena(p) and (grau(p) < 3 or reforco(p) < int(SummonManager._niveis().reforco.max))
+## Uma Obra-prima ainda aceita penas: cada uma deixa o desenho mais forte (data/niveis.json, "reforco").
+func reforco(p: String) -> int: return int(dados.get("reforcos", {}).get(p, 0))
+func custo_da_pena(p: String) -> int: return penas_para(grau(p) + 1) if grau(p) < 3 else int(SummonManager._niveis().reforco.penas)
 
 ## Quantas penas custa chegar a um nível (data/niveis.json, "penas").
 var _penas: Array = []

@@ -26,10 +26,12 @@ static func ficha(pagina: String) -> SummonData:
 func nivel(pagina: String) -> int: return clampi(int(Game.dados.get("niveis", {}).get(pagina, 1)), 1, 3)
 
 ## A ficha já com a força do nível.
-func ficha_no_nivel(pagina: String) -> SummonData:
-	var f := ficha(pagina); var n := nivel(pagina)
+func ficha_no_nivel(pagina: String) -> SummonData: return ficha_com(pagina, nivel(pagina), Game.reforco(pagina))
+static func ficha_com(pagina: String, n: int, reforcos := 0) -> SummonData:
+	var f := ficha(pagina)
 	if f == null or n == 1: return f
 	f = f.duplicate(); var q: Dictionary = _niveis().forca[n - 1]; for k: String in q: f.set(k, f.get(k) * float(q[k]))
+	if n >= 3 and reforcos > 0: for k: String in ["dano", "duracao"]: f.set(k, f.get(k) * (1.0 + float(_niveis().reforco[k]) * reforcos))
 	return f
 
 ## A cara do nível: veios mais acesos no 2, ouro no 3.
