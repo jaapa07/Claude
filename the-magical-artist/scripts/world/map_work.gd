@@ -48,7 +48,7 @@ func _ready() -> void:
 		add_child(no)
 	_a.resize(_n); _b.resize(_n); _c.resize(_n); _quer_b.resize(_n); _c.fill(-1.0); _quer_b.fill(-1.0); _estacas.visible = que == "travessia"; set_process(false)
 	for i in _n: _poe(i)
-	_mostra_estacas(false)
+	_mostra_estacas(false); _tinta.visible = false; _peca.visible = false                  # o que ainda não existe não pesa
 	if que == "travessia" or que == "crista":                                              # ninguém cai antes de haver chão
 		_muro = StaticBody3D.new(); _muro.collision_layer = 1; add_child(_muro); PaintGap._caixa(_muro, Vector3(de + 0.35, ya + 3.5, 0), Vector3(0.3, 9.0, 16.0)); PaintGap._caixa(_muro, Vector3(ate - 0.35, yb + 3.5, 0), Vector3(0.3, 9.0, 16.0))
 	for n: String in ["tabua", "pedregulho"]: WorldKit.malha(n)                              # nada se carrega com a pedra já rolando
@@ -104,7 +104,7 @@ func _mostra_estacas(todas: bool) -> void:
 		var q: Vector2 = l[i]; var ponta := i < 2 or i >= l.size() - 2; var y := em(clampf(q.x, de, ate)); var torta := Basis(Vector3.BACK, 0.0 if todas else 0.22 * (1.0 if i % 2 == 0 else -0.7)); _estacas.multimesh.set_instance_transform(i, Transform3D(torta if todas or ponta else Basis.from_scale(Vector3.ONE * 0.0001), Vector3(q.x, y, q.y)))
 
 ## O papel chama a cada quadro: a tinta já chegou até `x`. O que ficou para trás dele volta a não existir.
-func nasce_ate(x: float) -> void: tem = x; set_process(true)
+func nasce_ate(x: float) -> void: tem = x; _tinta.visible = true; set_process(true)
 
 func _process(dt: float) -> void:
 	_t += dt; var mexe := false; var ligeiro := 0
@@ -122,7 +122,7 @@ func _process(dt: float) -> void:
 			b = minf(b + dt * 6.0, 1.0); a = maxf(1.0 - b * 1.6, 0.0)
 		elif _quer_b[i] >= 0.0: mexe = true
 		if a != _a[i] or b != _b[i] or not feita and a > 0.0: _a[i] = a; _b[i] = b; mexe = true; _tinta.multimesh.set_instance_transform(i, _lugar(i, _pulinho(a))); _peca.multimesh.set_instance_transform(i, _lugar(i, _pulinho(b)))
-	if not mexe and feita: set_process(false)
+	if not mexe and feita: set_process(false); _tinta.visible = _a.count(0.0) < _n and _c.count(-1.0) > 0
 
 static func _pulinho(v: float) -> float: return v if v <= 0.0 or v >= 1.0 else v * (1.0 + 0.45 * sin(v * PI))
 
@@ -147,7 +147,7 @@ func enquadra(seg := 1.1, folga := 1.34) -> void:
 
 ## Deixa de ser tinta: vira madeira e pedra, tábua por tábua, com chão para pisar.
 func firma(s: MapSheet = null) -> void:
-	feita = true; tem = ate + 1.0; _suaviza(); Game.dados.mapa[id] = Array(hs).map(func(v: float) -> int: return roundi(v * 100.0)); _chao_firme(); if de < ate: _poe_no_mundo()
+	feita = true; _peca.visible = true; tem = ate + 1.0; _suaviza(); Game.dados.mapa[id] = Array(hs).map(func(v: float) -> int: return roundi(v * 100.0)); _chao_firme(); if de < ate: _poe_no_mundo()
 	Sound.toca("completo"); Game.cam.treme(0.25); for i in _n: _a[i] = 1.0; _quer_b[i] = _t + 0.035 * i
 	set_process(true); if s: s.comemora()
 	_mostra_estacas(true); _faz_corda(); await _espera(0.035 * _n + 0.35); var fx := Game.combate.fx; for x: float in [de, ate]: fx.onda(Vector3(x, em(x) + 0.05, 0.4), 1.7, Color("9fe0ff"), 0.6, 0.12)
@@ -161,7 +161,7 @@ func ja() -> void:
 	if _sumiu: _sumiu = false; _c.fill(-1.0); _quer_b.fill(-1.0); if _corpo: _corpo.queue_free(); _trechos.clear()
 	var mundo := get_parent() as WorldLevel; _mede(mundo); var l: Array = Game.dados.mapa.get(id, []); if l.size() == hs.size(): for i in l.size(): hs[i] = float(l[i]) / 100.0
 	elif d.get("livre", false): yb = hs[hs.size() - 1]
-	feita = true; for i in _n: _a[i] = 0.0; _b[i] = 1.0; _poe(i)
+	feita = true; _peca.visible = true; for i in _n: _a[i] = 0.0; _b[i] = 1.0; _poe(i)
 	if self not in mundo.feitos: mundo.feitos.append(self)
 	_chao_firme(); _mostra_estacas(true); _faz_corda(); _chama_a_proxima()
 

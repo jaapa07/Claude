@@ -31,7 +31,7 @@ func _telhado(x: float, q: Dictionary, pedras: Array[MeshInstance3D], i: int) ->
 		for o in pedras: _rola(o, o.position.x - vel * dt, dt)
 		if pedras[0].position.x < x + 5.4: vel = 0.12                                           # chegou perto demais: a tinta segura um pouco
 		if pedras[0].position.x < x + 4.4 and not bateu: bateu = true; Game.jogador.vida = maxf(Game.jogador.vida - 8.0, 1.0); Game.mudou.emit(); Sound.toca("dano"); cam.treme(0.6)
-	w.feita = true; w.tem = w.ate + 1.0; s.comemora(); await s.fecha(); vel = 7.5; var h := pedras.map(func(_o: Node3D) -> float: return 0.0); var vy := h.duplicate(); var some := 0
+	w.feita = true; w.tem = w.ate + 1.0; s.comemora(); await s.fecha(); hud.voz.limpa(); vel = 7.5; var h := pedras.map(func(_o: Node3D) -> float: return 0.0); var vy := h.duplicate(); var some := 0
 	while some < pedras.size():
 		await _quadro(); var dt := m.get_physics_process_delta_time(); some = 0
 		for k in pedras.size():
