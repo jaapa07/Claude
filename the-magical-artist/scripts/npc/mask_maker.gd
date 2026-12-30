@@ -39,6 +39,7 @@ func _init(cara_ := "riso") -> void:
 	name = "mascareiro"; modelo = (load(PASTA + "mascareiro.glb") as PackedScene).instantiate(); add_child(modelo); mat = InkMaterials.toon(load(PASTA + "cor.webp"), 1.8); InkMaterials.ajusta(mat, "cor_da_peca", 0.35)
 	mat_masc = mat.duplicate(); mat_masc.next_pass = mat.next_pass; mat_masc.set_shader_parameter("shade", Color("d9d2ea")); mat_masc.set_shader_parameter("shade_quente", Color("eedfd8"))
 	for m in InkMaterials.malhas(modelo): m.extra_cull_margin = 1.0; m.set_surface_override_material(0, mat)
+	ShadowKit.bicho(modelo, PASTA + "mascareiro", mat)
 	ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.3
 	for n: String in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n.trim_suffix("_s") in CICLOS else Animation.LOOP_NONE
 	_rosto = _prende("rosto"); _mao = {"R": _prende("prop_R"), "L": _prende("prop_L")}; var l := _pecas("mascaras.glb")
