@@ -20,3 +20,6 @@ Todos sorriem o tempo inteiro. A música não para. Ninguém tira a máscara, e 
 
 ## O que a história revela
 Atrás da casa de chá há uma carroça vazia com um banquinho de criança. O Mascareiro não sabe de quem é, e mesmo assim limpa o pó todo dia.
+
+## O Mascareiro (aprovado pelo autor)
+O viajante: chapéu largo de palha, casaco roxo-escuro aberto com forro vermelho, calça azul, caixa de madeira nas costas com as máscaras penduradas, máscara de madeira clara com meio rosto na sombra da aba. Tira da caixa as três máscaras: sorriso, fúria e choro.
