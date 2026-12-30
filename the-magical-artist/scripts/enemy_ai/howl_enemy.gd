@@ -41,6 +41,8 @@ func _ia(dt: float) -> void:
 	var j := Game.jogador; var d := ate_jogador(); d.y = 0.0; var l := d.length(); var forte := 1.25 if _em_bando() else 1.0
 	match estado:
 		"espera":
+			var la := j.global_position.x + _lado_dele * LONGE                  # sem lugar deste lado da arena, ronda do outro
+			if la < arena.x or la > arena.y: _lado_dele = 1.0 if arena.y - j.global_position.x > j.global_position.x - arena.x else -1.0
 			var v := Vector3(j.global_position.x + _lado_dele * LONGE, 0, j.global_position.z - 1.0 + 0.8 * sin(t * 1.3)) - global_position; v.y = 0.0; vel = vel.lerp(v.limit_length(4.5), 1.0 - exp(-dt * 3.0))
 			if t > _espera and l > 3.0 and _pode_atacar(): _uivou_ou_avisa()
 		"uiva":
