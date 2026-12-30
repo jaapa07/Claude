@@ -16,6 +16,9 @@ const FAIXA := Vector2(-2.7, 2.5)              # profundidade por onde se anda
 
 var corpo := HeroBody.new()
 var arma := MindWeapon.new()
+var pincel := BrushStrike.new()                # o que ele tem antes da primeira arma
+var ag: Node3D:                                # com o que ele bate agora
+	get: return arma if arma.arma else pincel
 var tinta: InkResource
 var estado := LIVRE
 var lado := 1.0
@@ -54,7 +57,7 @@ func _ready() -> void:
 	add_child(corpo)
 	corpo.base("loco", 0.01)
 	arma.dono = self
-	add_child(arma)
+	add_child(arma); pincel.dono = self; add_child(pincel)
 	vulto = InkGhost.new(); add_child(vulto)
 	tinta = InkResource.new(Game.dados.tinta_max)
 	vida = Game.dados.vida_max
@@ -66,11 +69,11 @@ func livre() -> bool: return estado == LIVRE and not Game.cena and not Game.menu
 ## Põe o Sakray em um lugar, sem rastro do caminho.
 func aparece(p: Vector3, l := 1.0) -> void:
 	global_position = p; velocity = Vector3.ZERO; lado = l; _seguro = p; _yaw = deg_to_rad(64.0) * l; corpo.rotation.y = _yaw
-	reset_physics_interpolation(); corpo.reinicia_molas(); arma.reinicia()
+	reset_physics_interpolation(); corpo.reinicia_molas(); arma.reinicia(); pincel.reinicia()
 
 # ---------------------------------------------------------------- cenas
 func entra_em_cena() -> void:
-	estado = CENA; Game.cena = true; arma.solta(); corpo.solta_gesto(); corpo.mix.alvo_corpo = 0.0
+	estado = CENA; Game.cena = true; arma.solta(); pincel.solta(); corpo.solta_gesto(); corpo.mix.alvo_corpo = 0.0
 
 func sai_da_cena() -> void:
 	estado = LIVRE; Game.cena = false; _vai = null; olha_para = null; corpo.olhar = Vector3.INF; corpo.solta_gesto(); corpo.mix.alvo_corpo = 0.0; corpo.alvo_pena = 0.0; corpo.alvo_livro = 0.0; corpo.rosto("normal"); corpo.base("loco", 0.2)
@@ -105,7 +108,7 @@ func _physics_process(dt: float) -> void:
 		quer = Game.direcao()
 		if Input.is_action_just_pressed("pular"): _fila_pulo = 0.13
 		if Input.is_action_just_pressed("esquivar") and _pausa_esq <= 0.0: _esquiva(quer)
-		vmax *= arma.freio()
+		vmax *= ag.freio()
 	match estado:
 		ESQUIVA:
 			var u := _t / 0.42; velocity.x = _esq.x * (1.0 - 0.55 * u * u); velocity.z = _esq.z * (1.0 - 0.55 * u * u)
@@ -115,9 +118,9 @@ func _physics_process(dt: float) -> void:
 			if _t >= 0.34: estado = LIVRE; corpo.base("loco", 0.16); corpo.rosto("normal")
 		VENCIDO: velocity.x = move_toward(velocity.x, 0.0, dt * 9.0); velocity.z = 0.0
 		_:
-			var ac := (46.0 if chao else 24.0) * dt; var alvo := Vector3(quer.x * vmax, 0, quer.y * vmax * (FUNDO / CORRE if _vai == null else 1.0)) + arma.avanco
+			var ac := (46.0 if chao else 24.0) * dt; var alvo: Vector3 = Vector3(quer.x * vmax, 0, quer.y * vmax * (FUNDO / CORRE if _vai == null else 1.0)) + ag.avanco
 			velocity.x = move_toward(velocity.x, alvo.x, ac); velocity.z = move_toward(velocity.z, alvo.z, ac)
-			if absf(quer.x) > 0.2 and not arma.trava_lado(): lado = signf(quer.x)
+			if absf(quer.x) > 0.2 and not ag.trava_lado(): lado = signf(quer.x)
 	velocity.y -= (SOBE if velocity.y > 0.0 and (Input.is_action_pressed("pular") or estado != LIVRE) else DESCE) * dt
 	velocity.y = maxf(velocity.y, -19.0)
 	if _fila_pulo > 0.0 and _coyote > 0.0 and estado == LIVRE:
@@ -137,7 +140,7 @@ func _physics_process(dt: float) -> void:
 func _pousa() -> void:
 	if _caindo < -7.0:
 		Game.combate.fx.respingo(global_position, Vector3.UP, 2.6, 9, InkFx.BRANCO, 0.09, 0.4); Sound.toca("pouso")
-		if estado == LIVRE and Game.direcao().length() < 0.2 and arma.parada(): corpo.base("pousar", 0.05); _pouso = 0.34
+		if estado == LIVRE and Game.direcao().length() < 0.2 and ag.parada(): corpo.base("pousar", 0.05); _pouso = 0.34
 	_caindo = 0.0
 
 func _guarda_lugar(dt: float) -> void:
@@ -153,7 +156,7 @@ func _resgata() -> void:
 	Game.combate.fx.respingo(global_position + Vector3(0, 0.6, 0), Vector3.UP, 4.0, 20, InkFx.AZUL, 0.14)
 
 func _esquiva(quer: Vector2) -> void:
-	estado = ESQUIVA; _t = 0.0; _perfeita = false; _pausa_esq = 0.62; inv = maxf(inv, 0.30); arma.solta()
+	estado = ESQUIVA; _t = 0.0; _perfeita = false; _pausa_esq = 0.62; inv = maxf(inv, 0.30); ag.solta()
 	var d := Vector3(quer.x, 0, quer.y); if d.length() < 0.2: d = Vector3(lado, 0, 0)
 	_esq = d.normalized() * 8.2; if absf(d.x) > 0.1: lado = signf(d.x)
 	if velocity.y < 0.0: velocity.y = 0.0
@@ -175,7 +178,7 @@ func recebe(dano: float, de: Vector3) -> String:
 			return "aparou"
 		Game.combate.fx.clarao(pt, 1.5, 0.18); Sound.toca("bloqueio"); dano *= 0.22; tinta.soma(-6.0); velocity.x += signf(global_position.x - de.x) * 2.5
 		_perde(dano); return "defendeu"
-	estado = DANO; _t = 0.0; inv = 0.95; _pisca = 0.95; arma.solta(); corpo.base("dano", 0.05); corpo.solta_gesto(); corpo.rosto("grito")
+	estado = DANO; _t = 0.0; inv = 0.95; _pisca = 0.95; ag.solta(); corpo.base("dano", 0.05); corpo.solta_gesto(); corpo.rosto("grito")
 	var d := signf(global_position.x - de.x); if d == 0.0: d = -lado
 	velocity.x = d * 5.2; velocity.y = maxf(velocity.y, 2.6); lado = -d
 	Game.combate.traco.quebra(); Game.congela(0.08); Game.cam.treme(0.6); Game.combate.fx.respingo(centro(), Vector3(d, 0.6, 0.3), 5.0, 18, InkFx.SOMBRA, 0.13); Sound.toca("dano")
@@ -192,7 +195,7 @@ func _por_um_fio(de: Vector3) -> void:
 func _perde(d: float) -> void:
 	vida = maxf(vida - d * (1.0 - Game.folga), 0.0); feriu.emit(); Game.mudou.emit()
 	if vida <= 0.0 and estado != VENCIDO:
-		estado = VENCIDO; _t = 0.0; arma.solta(); corpo.base("cair_vencido", 0.1); corpo.rosto("fechado"); caiu.emit()
+		estado = VENCIDO; _t = 0.0; ag.solta(); corpo.base("cair_vencido", 0.1); corpo.rosto("fechado"); caiu.emit()
 
 func levanta() -> void:
 	estado = LIVRE; vida = Game.dados.vida_max; tinta.soma(40.0); inv = 1.5; corpo.rosto("normal"); corpo.base("loco", 0.2); Game.mudou.emit()
@@ -205,11 +208,20 @@ func soma_brilho(v: float) -> void:
 	if antes < 100.0 and brilho >= 100.0: Sound.toca("cheio"); Game.aviso.emit("especial")
 
 # ---------------------------------------------------------------- quadro a quadro
+## A arma voa longe dele e podia passar por cima do vaso que está aos pés: sem inimigo por perto, o golpe procura o que dá para quebrar.
+func _visa_coisa() -> void:
+	var c := Game.combate; if c.coisas == null or c.alvo_de(global_position, lado, 4.5): return
+	var d := c.coisas.perto(global_position, lado, 2.4); if d.is_empty(): return
+	var x: float = d.no.position.x - global_position.x; if absf(x) > 0.3: lado = signf(x)
+	var espera := 0.45 if arma.has_method("desfeita") and arma.call("desfeita") else 0.19
+	get_tree().create_timer(espera, false).timeout.connect(func() -> void: if d.vivo and is_instance_valid(d.no) and global_position.distance_to(d.no.position) < 3.2: c.coisas.quebra(d, global_position))
+
 func _process(dt: float) -> void:
 	tinta.passa(dt)
 	RenderingServer.global_shader_parameter_set("aura", Vector4(global_position.x, global_position.y + 0.9, global_position.z, aura))
 	if livre():
-		arma.comanda(Input.is_action_just_pressed("atacar"), Input.is_action_pressed("atacar"), Input.is_action_pressed("defender"))
+		if ag == arma and Input.is_action_just_pressed("atacar"): _visa_coisa()
+		ag.comanda(Input.is_action_just_pressed("atacar"), Input.is_action_pressed("atacar"), Input.is_action_pressed("defender"))
 		if Input.is_action_just_pressed("especial"): usa_especial()
 		for i in 4:
 			if Input.is_action_just_pressed("pagina_%d" % (i + 1)): Game.invocacoes.pede(i)
@@ -247,6 +259,6 @@ func _anima(dt: float, quer: Vector2) -> void:
 	elif v > 0.4 and estado != DANO and (absf(quer.x) + absf(quer.y) > 0.1 or estado == ESQUIVA):
 		yaw = atan2(velocity.x, velocity.z)
 		if absf(velocity.x) > 0.6: yaw = clampf(absf(yaw), deg_to_rad(52), deg_to_rad(116)) * signf(velocity.x)
-	if not arma.parada() and arma.mira_yaw != null and estado == LIVRE and v < 1.0: yaw = arma.mira_yaw
+	if not ag.parada() and ag.mira_yaw != null and estado == LIVRE and v < 1.0: yaw = ag.mira_yaw
 	_yaw = lerp_angle(_yaw, yaw, 1.0 - exp(-dt * (15.0 if estado != CENA else 7.0))); corpo.rotation.y = _yaw
 	corpo.vento = Vector3(-1.1 - velocity.x * 0.25, 0.25 * sin(Time.get_ticks_msec() * 0.0011), -velocity.z * 0.2)

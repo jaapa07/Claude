@@ -6,6 +6,7 @@
 3. Todo papel, página, pintura, retrato, cena, monstro, som e música citados existem.
 4. Nenhuma fala passa de três linhas da caixa de diálogo.
 5. Os valores da luta (data/diversao.json) têm o formato que o código espera.
+6. As gotas, os vasos e os caixotes (data/brindes) estão em lugares possíveis e não se repetem.
 """
 import glob, json, os, re, sys
 
@@ -117,6 +118,9 @@ for k in ('niveis', 'nomes', 'tinta', 'brilho', 'rastro', 'claro', 'volume'): pe
 pede(cb['niveis'][0] == 0 and sobe(cb['niveis']), 'combo.niveis começa em 0 e sobe'); pede(sobe(cb['escala']), 'combo.escala sobe'); pede(all(x % 12 in (0, 3, 5, 7, 10) for x in cb['escala']), 'combo.escala sai da pentatônica de ré menor')
 pede(0.5 < cb['tempo'] <= cb['tempo_toque'] < 8, 'combo.tempo'); pede(sobe(cb['tinta'], False) and sobe(cb['brilho'], False), 'combo: nível maior não pode render menos')
 eq = d['esquiva']; pede(0.1 <= eq['janela'] <= 0.42, 'esquiva.janela'); pede(0 < eq['ritmo'] < 1 and eq['lento'] < 1, 'esquiva: câmera lenta'); pede(len(eq['palavra']) <= 16, 'esquiva.palavra comprida')
+pi = d['pincelada']; pede(1.0 <= pi['alcance'] <= 1.6 and 0.2 <= pi['dur'] <= 0.5 and 0 < pi['dano'] < 9, 'pincelada: curta, rápida e mais fraca que a lança')
+go = d['gotas']; pede(sobe(go['escala']) and all(x % 12 in (0, 3, 5, 7, 10) and x <= 24 for x in go['escala']), 'gotas.escala sobe pela pentatônica'); pede(0 < go['tinta'] <= 5 and 0 < go['tinta_solta'] <= 6 and go['dourada'] > 0, 'gotas: tinta')
+po = d['potes']; pede(0 < po['chance'] <= 0.15 and 5 <= po['garantido'] <= 20 and 0 <= po['capim'] <= 0.3, 'potes')
 pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"', s)}
 for k in sorted(pedidos | set(d['ensina'])):
     t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)
@@ -125,6 +129,25 @@ for k in sorted(pedidos | set(d['ensina'])):
     for papel in re.findall(r'\{(\w+)\}', t): pede(papel in elenco and papel not in presos, 'explicação "%s" chama {%s}' % (k, papel))
     for nome in nomes: pede(nome == 'Tinta' or not re.search(r'(?<!\w)%s(?!\w)' % re.escape(nome), t), 'explicação "%s" tem nome solto' % k)
 
+# 6. o que dá para apanhar e quebrar
+pecas = set(re.findall(r'^\t"(\w+)": \{"r"', scripts['scripts/fun/breakables.gd'], re.M))
+for p in glob.glob('data/brindes/*.json'):
+    b = json.load(open(p)); ids = [g['id'] for g in b['gotas']]; fase = json.load(open(p.replace('brindes', 'fases'))) if os.path.exists(p.replace('brindes', 'fases')) else {}
+    x0, x1 = (fase.get('limites') or [-1e9, 1e9])[:2]; buracos = fase.get('buracos', [])
+    if len(set(ids)) != len(ids): ruins.append('%s: grupo de gotas com número repetido' % p)
+    for g in b['gotas']:
+        if not 1 <= g['n'] < 100: ruins.append('%s: grupo %d com %d gotas' % (p, g['id'], g['n']))
+        for q in (g['de'], g['ate']):
+            if not (x0 < q[0] < x1 and 0.3 <= q[1] <= 4.5 and -2.7 <= q[2] <= 2.5): ruins.append('%s: gotas %d fora do alcance em %s' % (p, g['id'], q))
+    lugares = set()
+    for i, c in enumerate(b['coisas']):
+        if c[0] not in pecas: ruins.append('%s: não sei quebrar "%s"' % (p, c[0]))
+        if not (x0 < c[1] < x1 and -2.7 <= c[2] <= 2.5): ruins.append('%s: %s %d fora do caminho' % (p, c[0], i))
+        for a in buracos:
+            if a[0] - 0.4 < c[1] < a[1] + 0.4: ruins.append('%s: %s %d em cima do buraco' % (p, c[0], i))
+        chave = (c[1], c[2], c[5] if len(c) > 5 else 0)
+        if chave in lugares: ruins.append('%s: duas coisas no mesmo lugar: %s' % (p, chave))
+        lugares.add(chave)
 for a in avisos: print('aviso  ', a)
 for a in ruins: print('DEFEITO', a)
 print('dados conferidos: %d defeito(s), %d aviso(s)' % (len(ruins), len(avisos)))

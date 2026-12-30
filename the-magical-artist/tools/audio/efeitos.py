@@ -159,6 +159,20 @@ def nota(): return gm([('koto', 0, .55, 'D4', 100), ('harpa', 0, .6, 'D4', 62)],
 def nota_alta(): return gm([('koto', 0, .55, 'D5', 96), ('celesta', 0, .5, 'D5', 44)], .75) * curva(.75, [(0, 1), (.4, .7), (.75, 0)]), -19
 def sobe(): return soma(1.0, [(gm([('koto', i * .045, .9, n, 88) for i, n in enumerate(('D5', 'A5', 'D6'))] + [('taiko', 0, .5, 'D3', 70)], 1.0, .5, .35), 0, 1.0), (cerdas(.30, 1500, 4600, 210), 0, .55), (gotas(.4, 9, 900, 1700), .05, .20)]), -18
 def perfeita(): return eco(soma(1.25, [(sopro(.55, 5200, 1500, 420, 2.4, .10, 1.2), 0, .9), (seno(desliza(.55, 330, 98, .6)) * cai(.55, .16), 0, .42), (gm([('celesta', .05, 1.0, 'A6', 74), ('celesta', .12, 1.0, 'D7', 62), ('koto', .05, .9, 'A5', 70), ('sino', .05, 1.0, 'D6', 30)], 1.2), 0, .85), (gotas(.55, 14, 700, 2300, lambda u: u ** .7), .06, .24)]), 1.0, .30), -16
+def pincel(): return soma(.36, [(sopro(.24, 520, 2500, 800, 1.5, .40, 1.7), 0, 1.0), (cerdas(.24, 1300, 3600, 240), 0, .9), (gotas(.26, 7, 900, 1700), .09, .22)]), -19
+def pingo(): return soma(.46, [(gm([('harpa', 0, .4, 'D5', 86), ('celesta', 0, .4, 'D5', 58)], .46) * curva(.46, [(0, 1), (.25, .7), (.46, 0)]), 0, 1.0), (gota(1174.7, .07, 1.5), 0, .05)]), -20
+def pingo_alto(): return soma(.40, [(gm([('harpa', 0, .35, 'D6', 84), ('celesta', 0, .35, 'D6', 60)], .40) * curva(.40, [(0, 1), (.2, .7), (.40, 0)]), 0, 1.0), (gota(1568, .06, 1.5), 0, .05)]), -21
+def quebra_vaso():
+    s = .70; y = np.zeros(int(s * TAXA) + 14000)
+    for k in np.sort(np.minimum(R.exponential(.075, 15), .5)): g = caco() * R.uniform(.35, 1) * np.exp(-k * 2.2); i = int(k * TAXA); y[i:i + len(g)] += g
+    return eco(soma(s, [(baque(330, 130, .12, .030, 2.4), 0, .8), (varre(branco(.07), 2700, .8) * cai(.07, .012, .0005), 0, 1.3), (modal(.20, [620, 1130, 1790, 2600], [.035, .026, .018, .012], [1, .7, .5, .3]), 0, .55), (y[:int(s * TAXA)], .006, .55), (gotas(.4, 9, 700, 1500), .06, .22)]), .35, .14), -15
+def quebra_madeira():
+    s = .62; y = np.zeros(int(s * TAXA) + 9000)
+    for k in np.sort(np.minimum(R.exponential(.09, 9), .45)): f = R.uniform(210, 620); g = modal(.09, [f, f * 1.73, f * 2.9], [.022, .013, .008], [1, .6, .35]) * R.uniform(.3, 1) * np.exp(-k * 2.0); i = int(k * TAXA); y[i:i + len(g)] += g
+    return eco(soma(s, [(baque(200, 78, .18, .045, 3), 0, .9), (varre(branco(.09), 1500, .7) * cai(.09, .014, .0005), 0, 1.5), (varre(branco(.05), 2600, 1.2) * cai(.05, .007, .0004), .028, 1.0), (y[:int(s * TAXA)], .02, .75), (gotas(.35, 7, 700, 1400), .07, .20)]), .35, .14), -15
+def capim(): return soma(.30, [(sopro(.20, 2200, 5200, 3000, 1.4, .30, 1.6), 0, 1.0), (cerdas(.20, 2600, 5200, 420), .01, .9)]), -23
+def estoura(): return soma(.42, [(gota(380, .12, 2.6), 0, .9), (baque(300, 95, .12, .030, 2.6), 0, .6), (varre(branco(.05), 1900, .9) * cai(.05, .010, .0005), 0, .8), (gotas(.36, 16, 800, 2600, lambda u: u ** 1.5), .015, .40)]), -16
+def guincho(): s = .26; return soma(.30, [(garganta(s, curva(s, [(0, 330), (.07, 620), (.17, 520), (s, 700)]), 46, .10, ((1150, 5, 1.0), (2300, 6, .7), (3300, 6, .4))) * curva(s, [(0, 0), (.03, 1), (.16, .8), (s, 0)]), 0, .8), (gota(700, .10, 1.8), .02, .35)]), -21
 def captura():
     c = gm([('vozes', 0, 1.2, n, 90) for n in ('D4', 'A4', 'D5')] + [('harpa', 0, 1.2, n, 90) for n in ('D4', 'A4', 'E5', 'A5')], 1.3)[::-1]                 # tudo volta para dentro da página
     f = gm([('celesta', 0, 1.2, n, 88) for n in ('D6', 'A6')] + [('harpa', 0, 1.3, n, 88) for n in ('D5', 'A5', 'D6')], 1.4); return soma(2.7, [(c, 0, 1.5), (sopro(1.35, 500, 5200, 6500, 1.8, .92, 1.2), 0, .9), (gotas(1.2, 34, 500, 2600, lambda u: u ** .7), .05, .22), (f, 1.27, 1.5), (baque(170, 60, .3, .08), 1.27, .45)]), -14

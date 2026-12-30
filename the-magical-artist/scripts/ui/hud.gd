@@ -37,6 +37,8 @@ var _dica_tw: Tween
 var _faixas: Array[ColorRect] = []
 var _rito := Control.new()
 var _rito_n := Vector2i.ZERO
+var _rito_guia := false                        # o traço é conduzido com a mão (senão, um toque por pincelada)
+var _rito_a := 1.0
 var _seta: TextureRect
 var _parado := 0.0
 var _salvo: Control
@@ -106,7 +108,7 @@ func objetivo(s: String) -> void:
 func _objetivo_lugar() -> void: var w := UiKit.fonte("interface").get_string_size(_obj_tx.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 25).x; var esq := m.x + 460.0; var dir_ := area.size.x - m.z - (92.0 if Game.toque else 0.0) - (400.0 if not Game.dados.atalhos.is_empty() else 20.0); _obj_f.size = Vector2(w + 96, 54); _obj_tx.position = Vector2(34, 10); _obj.position = Vector2(clampf(area.size.x / 2 - (w + 80) / 2, esq, maxf(dir_ - w - 80, esq)), m.y + 2)
 
 func aviso(s: String) -> void:
-	if s.begins_with("traco:"): var p := s.substr(6).split("/"); _rito_n = Vector2i(int(p[0]), int(p[1])) if p.size() == 2 else Vector2i.ZERO; _rito.queue_redraw(); return
+	if s.begins_with("traco:") or s.begins_with("toque:"): _rito_guia = s.begins_with("traco:"); var p := s.substr(6).split("/"); _rito_n = Vector2i(int(p[0]), int(p[1])) if p.size() == 2 else Vector2i.ZERO; _rito.queue_redraw(); return
 	if s == "especial": dica("especial", "O Portal das Luzes está pronto"); return
 	if s == "": return
 	_aviso.text = Cast.texto(s); _aviso.size = Vector2(area.size.x, 40); _aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _aviso.position = Vector2(0, area.size.y - m.w - 150); if _aviso_tw: _aviso_tw.kill()
@@ -140,8 +142,13 @@ func _confere_dica() -> void:
 
 func _pinta_rito() -> void:
 	if _rito_n.y <= 0: return
-	var s := area.size; var c := Vector2(s.x / 2, s.y - m.w - 58); var t := "Toque para pincelar" if Game.toque else "Clique para pincelar"; var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x; _rito.draw_texture_rect(UiKit.tx("placa.png"), Rect2(c.x - 270, c.y - 62, 560, 112), false, Color(UiKit.TINTA, 0.80)); _rito.draw_string(f, Vector2(c.x - w / 2, c.y - 12), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(UiKit.PAPEL, 0.75 + 0.25 * sin(_t * 5.0)))
+	var s := area.size; var c := Vector2(s.x / 2, s.y - m.w - 58); var t := _pede_traco(); var g: Node = Game.missoes.rito.get("_gesto") if Game.missoes else null; _rito_a = lerpf(_rito_a, 0.30 if g and g.get("tocando") else 1.0, 0.12); _rito.modulate.a = _rito_a; var f := UiKit.fonte("titulo"); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x; _rito.draw_texture_rect(UiKit.tx("placa.png"), Rect2(c.x - maxf(w / 2 + 90, 270), c.y - 62, maxf(w + 190, 560), 112), false, Color(UiKit.TINTA, 0.80)); _rito.draw_string(f, Vector2(c.x - w / 2, c.y - 12), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(UiKit.PAPEL, 0.75 + 0.25 * sin(_t * 5.0)))
 	for i in _rito_n.y: var p := Vector2(c.x + (i - (_rito_n.y - 1) / 2.0) * 44 - 15, c.y + 2); var ja := i < _rito_n.x - 1; _rito.draw_texture_rect(UiKit.icone("gota"), Rect2(p, Vector2(30, 30)).grow(3.0 + 3.0 * sin(_t * 6.0) if i == _rito_n.x - 1 else 0.0), false, Color("58b6ff") if ja else (UiKit.PAPEL if i == _rito_n.x - 1 else Color(UiKit.PAPEL, 0.35)))
+
+func _pede_traco() -> String:
+	if not _rito_guia: return "Toque para pincelar" if Game.toque else "Clique para pincelar"
+	if Game.toque: return "Siga o traço com o dedo"
+	return "Siga o traço com o direcional" if Game.controle else "Segure o botão do mouse e siga o traço"
 
 ## Nome do lugar, pintado no meio da tela.
 func lugar(nome: String, linha := "") -> void:
@@ -162,7 +169,7 @@ func salvou() -> void:
 func pula_cena() -> void:
 	if pressa or Game.auto: return
 	pressa = true; veu.cobre(0.25); await get_tree().create_timer(0.25, true, false, true).timeout
-	if pressa: Game.auto = true; Game.missoes.rito.sozinho = true; Sound.mudo = true; Game.muda_tempo(5.0)
+	if pressa: Game.auto = true; Game.missoes.rito.sozinho = true; Sound.mudo = true; Game.muda_tempo(5.0); var g: Node = Game.missoes.rito.get("_gesto"); if g: g.set("sozinho", true)
 
 func acaba_pressa() -> void:
 	if not pressa: return

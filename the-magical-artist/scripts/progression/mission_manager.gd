@@ -29,11 +29,12 @@ var _t := 0.0
 var _volta_da_sala := {}
 var _vivas: Array[StoryScene] = []             # cenas em andamento (sem isto a memória delas some no meio)
 var folhas := {}                               # vestígios espalhados: id -> nó
+var brindes := {}                              # gotas, vasos e caixotes do caminho (data/brindes)
 
 func _ready() -> void: Game.missoes = self; add_child(rito)
 
 func carrega(nome: String) -> void:
-	roteiro = JSON.parse_string(FileAccess.get_file_as_string("res://data/missoes/%s.json" % nome)); Game.combate.venceu.connect(_conta_imagem)
+	roteiro = JSON.parse_string(FileAccess.get_file_as_string("res://data/missoes/%s.json" % nome)); brindes = JSON.parse_string(FileAccess.get_file_as_string("res://data/brindes/%s.json" % nome)); Game.combate.venceu.connect(_conta_imagem)
 
 func lista() -> Array: return roteiro.missoes
 func em_cena() -> bool: return _em_cena
@@ -79,6 +80,8 @@ func prepara(n: int) -> void:
 		for p: Array in roteiro.get("portoes", []): _poe_portao(p[0], p[1])
 		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
+		_poe_brindes()
+	Game.combate.coisas.refaz(); Game.combate.gotas.refaz()
 	for k: String in gente: (gente[k] as Villager).poe_estado(Game.rosto(k))
 	for k: String in folhas.keys(): if k in Game.dados.vestigios: (folhas[k] as Node).queue_free(); folhas.erase(k)
 	frente = -100.0; _poe_cor(-100.0); Game.jogador.aura = 3.2; _muro = INF
@@ -204,6 +207,11 @@ func _poe_gente(p: Dictionary) -> Villager:
 	if p.get("giz", false):                                                               # o desenho que ela fazia no chão
 		var g := StoryScene.quadro(UiKit.painel("giz"), Vector2(1.7, 1.7), 0.96); mundo.add_child(g); g.position = Vector3(x - 0.95, mundo.altura(x) + 0.035, float(p.z) + 0.85); g.rotation = Vector3(-PI / 2, 0.22, 0)
 	v.poe_estado(Game.rosto(p.quem)); return v
+
+## O que dá para apanhar, quebrar e cortar pelo caminho.
+func _poe_brindes() -> void:
+	var c := Game.combate; c.gotas = ColorDrops.new(); mundo.add_child(c.gotas); c.gotas.poe(brindes.get("gotas", [])); c.coisas = Breakables.new(); mundo.add_child(c.coisas); c.coisas.poe(brindes.get("coisas", []), mundo); c.capim = GrassCutter.new(); mundo.add_child(c.capim); c.capim.liga(mundo)
+	for t: String in Breakables.TIPOS: Breakables.molde(t)                                  # corta os moldes agora, para o primeiro vaso não engasgar
 
 func _poe_folha(f: Dictionary) -> void:
 	var n := LooseSheet.new(); mundo.add_child(n); n.position = Vector3(f.x, mundo.altura(f.x) + float(f.alto), f.z); folhas[f.id] = n

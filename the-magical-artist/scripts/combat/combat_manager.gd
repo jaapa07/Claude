@@ -9,6 +9,9 @@ var fx := InkFx.new()
 var orbes: Array[InkOrb] = []
 var traco: LiveStroke                          # a sequência de golpes misturados
 var sem_mouse := false                         # testes automáticos
+var coisas: Breakables                         # vasos, barris e caixotes do caminho
+var capim: GrassCutter
+var gotas: ColorDrops
 
 func _ready() -> void:
 	add_child(fx)
@@ -68,6 +71,8 @@ func arma_toca(a: Vector3, b: Vector3, r: float, dano: float, forca: float, ja: 
 		ja[e] = true; n += 1; acerta(e, dano, forca, q[0].lerp(q[1], 0.5), de, sozinho, tipo_)
 	for o: InkOrb in orbes.duplicate():
 		if o.hostil and Geometry3D.get_closest_point_to_segment(o.global_position, a, b).distance_to(o.global_position) < r + 0.45: o.rebate(de)
+	if coisas: coisas.toca(a, b, r, de)
+	if capim: capim.corta(a, b, r)
 	return n
 
 ## `golpe`: que golpe foi (corte1, estocada, guiada, devolvido, especial, o nome da página...). O Traço Vivo conta por ele.
@@ -83,6 +88,7 @@ func explode(p: Vector3, r: float, dano: float, forca: float, golpe := "") -> vo
 	fx.respingo(p, Vector3.UP, 6.0, 20, InkFx.AZUL, 0.15); fx.clarao(p, r * 1.6, 0.22, 1.2); Game.cam.treme(0.3)
 	for e: InkEnemy in inimigos.duplicate():
 		if e.vivo() and e.centro().distance_to(p) < r + e.raio: acerta(e, dano, forca, e.centro().lerp(p, 0.4), p - Vector3(Game.jogador.lado, 0, 0), false, golpe)
+	if coisas: coisas.estoura(p, r)
 
 ## A arma girando devolve os orbes que tocarem o disco.
 func rebate(p: Vector3, r: float, de: Vector3) -> void:
@@ -92,6 +98,7 @@ func rebate(p: Vector3, r: float, de: Vector3) -> void:
 # ---------------------------------------------------------------- golpes dos monstros
 ## Golpe em arco: acerta se o Sakray estiver a menos de `r` do ponto. Devolve o resultado da defesa.
 func golpe_em(p: Vector3, r: float, dano: float, de: Vector3) -> String:
+	if coisas: coisas.estoura(p, r * 0.8)
 	var j := Game.jogador; var c := j.global_position; var q := Geometry3D.get_closest_point_to_segment(p, c + Vector3(0, 0.25, 0), c + Vector3(0, 1.35, 0))
 	if q.distance_to(p) > r + 0.25: return "longe"
 	return j.recebe(dano, de)

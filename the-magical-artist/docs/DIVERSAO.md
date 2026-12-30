@@ -43,6 +43,41 @@ Esquivar bem na hora do golpe: o mundo quase para, uma silhueta de tinta leva o 
 | `folego` | segundos sem poder ser ferido depois |
 | `palavra` | o que aparece pintado sobre ele |
 
+## Pincelada (`pincelada`)
+
+O golpe do próprio pincel, enquanto não existe arma nenhuma: dois arcos curtos de tinta. Quebra o que está no caminho, corta capim e estoura respingos. Assim que a primeira arma nasce do papiro, "atacar" passa a ser ela.
+
+| valor | o que faz |
+|---|---|
+| `dano`, `alcance`, `dur` | dano por arco, metros até onde a tinta vai e segundos de cada arco |
+| `rastro` | segundos que a tinta fica no ar |
+
+## Vasos, barris, potes e caixotes (`potes`)
+
+Um golpe quebra qualquer um, e o golpe de um monstro também. Eles se partem nos próprios pedaços (tábuas ou cacos, cortados da peça quando o jogo abre), soltam gotas de cor e às vezes uma dourada. O que quebrou continua quebrado no jogo salvo.
+
+| valor | o que faz |
+|---|---|
+| `chance` | chance de sair uma gota dourada (0.05 = uma em vinte) |
+| `garantido` | sem nenhuma dourada até aqui, a próxima quebra traz uma |
+| `capim` | chance de um tufo cortado soltar uma gota |
+
+## Gotas de cor (`gotas`)
+
+As do caminho vêm sozinhas quando ele passa perto; apanhadas em seguida, sobem a escala das músicas. Um grupo inteiro rende um prêmio. As que saltam de um vaso voam até ele.
+
+| valor | o que faz |
+|---|---|
+| `tinta`, `tinta_solta`, `tinta_grupo` | tinta de uma gota do caminho, de uma solta e do grupo completo |
+| `seguida` | segundos entre uma e outra para a nota continuar subindo |
+| `dourada` | quanto a tinta máxima cresce |
+| `escala` | a nota de cada gota seguida, em semitons a partir do ré |
+
+Os lugares ficam em `data/brindes/<mundo>.json`:
+
+- `gotas`: grupos `{"id", "n", "de": [x, y, z], "ate": [x, y, z], "arco", "onda"}`. O `y` é contado do chão; `arco` é a altura do meio; `onda` faz a fila serpentear. O `id` fica no jogo salvo: não troque o número de um grupo que já existe.
+- `coisas`: `[peça, x, z, giro, escala, altura]`. A altura serve para empilhar. Os vasos do cenário que estão perto do caminho também quebram, sem precisar entrar na lista.
+
 ## Explicações (`ensina`)
 
 A Tinta fala cada uma destas frases uma vez por jogo salvo, na primeira vez em que a novidade acontece.

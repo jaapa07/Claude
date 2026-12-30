@@ -3,7 +3,7 @@ extends "res://tools/testes/criterios.gd"
 ## godot --headless --path . --fixed-fps 60 -- --robo --criterios=res://tools/testes/diversao.gd --missao=8 [--so=combo,esquiva]
 ## Com tela e --fotos=pasta, fotografa cada um.
 
-const ITENS := ["combo", "esquiva"]
+const ITENS := ["combo", "esquiva", "pincelada", "quebra", "gotas"]
 var pasta := ""
 
 func _roda() -> void:
@@ -97,3 +97,71 @@ func _t_esquiva() -> void:
 		await _foto("esquiva_1"); for i in 12: await _quadro()
 		await _foto("esquiva_2"); for i in 14: await _quadro()
 		await _foto("esquiva_3"); await _limpa()
+
+# ---------------------------------------------------------------- 3. a pincelada de antes da arma
+## Vasos e caixotes de mentira em volta dele: [peça, x a partir da base, z, giro, escala, altura].
+func _arruma(itens: Array) -> Breakables:
+	var l := itens.map(func(q: Array) -> Array: var n: Array = q.duplicate(); n[1] = float(n[1]) + base.x; return n); Game.dados.quebrados = []; var b := Breakables.new(); Game.nivel.add_child(b); b.poe(l, Game.nivel); b.lista = b.lista.filter(func(d: Dictionary) -> bool: return str(d.id).begins_with("b")); c.coisas = b; return b
+
+func _t_pincelada() -> void:
+	var a := j.arma.arma; var coisas := c.coisas; j.arma.arma = null; var ok: bool = j.ag == j.pincel; var r: Array[String] = ["sem arma, bate com o pincel: %s" % ok]; var tempo := 0.0
+	var longe := 0.0
+	for x: float in [1.0, 1.5, 2.0, 2.4, 2.8, 3.4]:                                             # até onde a mão chega, contando o passo que ele dá
+		var b := _arruma([["vaso", x, 0.0, 0, 1.0]]); j.aparece(base, 1.0); await _seg(0.7); await _evento("atacar"); var s := 0.0
+		while b.lista[0].vivo and s < 0.6: await _quadro(); s += 1.0 / 60.0
+		if not b.lista[0].vivo: longe = x; tempo = maxf(tempo, s)
+		await _seg(0.5); b.queue_free()
+	r.append("quebra um vaso até a %.1f m, em até %.2f s" % [longe, tempo]); ok = ok and longe >= 2.0 and longe <= 3.0 and tempo < 0.45
+	var b2 := _arruma([["vaso", -1.3, 0.3, 0, 1.0]]); j.aparece(base, 1.0); await _seg(0.7); await _evento("atacar"); await _seg(0.6); r.append("vira para o vaso de trás: %s" % (not b2.lista[0].vivo)); ok = ok and not b2.lista[0].vivo; b2.queue_free(); c.coisas = null
+	var e := await _boneco("mancha_viva", 1.8); e.vel = Vector3.ZERO; var vida := e.vida; var n := j.pincel.golpes
+	for i in 120:
+		j.inv = 1.0; await _quadro(); if i % 10 == 0: Input.action_press("atacar")
+		elif i % 10 == 4: Input.action_release("atacar")
+	Input.action_release("atacar"); n = j.pincel.golpes - n; var fere := vida - e.vida; r.append("em 2 s, %d pinceladas tiram %.0f; o traço vivo não reclama: %s" % [n, fere, not c.traco.ligado()]); ok = ok and n >= 5 and n <= 9 and fere >= 18.0 and fere <= 60.0 and not c.traco.ligado()
+	c.coisas = coisas; j.arma.arma = a; ok = ok and j.ag == j.arma; r.append("com a lança, volta a ser a lança: %s" % (j.ag == j.arma)); _nota(ok, "pincelada", "; ".join(r)); await _limpa()
+	if pasta != "":
+		j.arma.arma = null; var b := _arruma([["vaso", 1.6, 0.0, 0, 1.0]]); await _seg(0.8); await _evento("atacar")
+		for i in 6: await _foto("pincelada_%d" % i); for k in 3: await _quadro()
+		await _seg(0.1); await _evento("atacar"); for i in 5: await _foto("pincelada_%d" % (6 + i)); for k in 3: await _quadro()
+		b.queue_free(); c.coisas = coisas; j.arma.arma = a; await _limpa()
+
+# ---------------------------------------------------------------- 4. vasos, barris e caixotes
+func _t_quebra() -> void:
+	var coisas := c.coisas; var r: Array[String] = []; var ok := true; var nos := 0; Game.dados.quebras = 0; Game.dados.douradas = 0; var chance: float = Game.ajuste.potes.chance; Game.ajuste.potes.chance = 0.0
+	for t: String in Breakables.TIPOS:
+		var b := _arruma([[t, 1.5, 0.0, 0, 1.0]]); j.aparece(base, 1.0); await _seg(0.8); var soltas := c.gotas._est.count(ColorDrops.SOLTA); await _evento("atacar"); var s := 0.0; var cacos := 0
+		while s < 0.8: await _quadro(); s += 1.0 / 60.0; cacos = maxi(cacos, b._voando.size())
+		var quebrou: bool = not b.lista[0].vivo; var limpo: bool = b.lista[0].cs == null or b.lista[0].cs.disabled; await _seg(1.4); nos = b.get_child_count(); r.append("%s: %d cacos" % [t, cacos]); ok = ok and quebrou and limpo and cacos >= 6 and b._voando.is_empty(); b.queue_free()
+	var pilha := _arruma([["caixote", 1.45, 0.0, 0, 1.0], ["caixote", 2.4, 0.0, 0, 1.0], ["caixote", 1.9, 0.0, 10, 0.92, 0.9]]); j.aparece(base, 1.0); await _seg(0.8)
+	while pilha.lista[1].vivo and nos < 400: await _evento("atacar"); await _seg(0.2); nos += 1
+	await _seg(1.0); r.append("o de cima da pilha cai e quebra: %s" % (not pilha.lista[2].vivo)); ok = ok and not pilha.lista[2].vivo; pilha.queue_free()
+	var pes: Array[String] = []
+	for q: Array in [[0.1, -1.7], [1.0, -1.3], [-1.1, 0.8], [2.0, 0.0], [0.7, 1.4], [-0.2, -1.0]]:          # com a lança na mão, um toque quebra o que está aos pés dele
+		var b := _arruma([["vaso", q[0], q[1], 0, 1.0]]); j.aparece(base, 1.0); await _seg(0.6); await _evento("atacar"); await _seg(0.7); if b.lista[0].vivo: pes.append(str(q)); ok = false
+		b.queue_free()
+	r.append("aos pés dele: %s" % ("todos com um toque" if pes.is_empty() else "falhou em " + ", ".join(pes)))
+	var bomba := _arruma([["vaso", 1.0, 0.0, 0, 1.0], ["barril", -1.4, 0.4, 0, 1.0]]); c.golpe_em(j.global_position + Vector3(1.0, 0.3, 0), 0.8, 0.0, j.global_position); await _seg(0.3); r.append("golpe de monstro também quebra: %s" % (not bomba.lista[0].vivo)); ok = ok and not bomba.lista[0].vivo and bomba.lista[1].vivo; bomba.queue_free()
+	Game.dados.quebras = 0; Game.dados.douradas = 0; var maximo: float = Game.dados.tinta_max; var quando := 0; var doze := _arruma(range(14).map(func(k: int) -> Array: return ["vaso", -3.5 + k * 0.5, -1.6, 0, 0.8]))
+	for k in 14: doze.quebra(doze.lista[k], j.global_position); await _seg(0.2); if quando == 0 and c.gotas._ouro.count(1) > 0: quando = k + 1
+	await _seg(3.0); r.append("sem sorte nenhuma, a dourada sai no %dº e a tinta máxima vai de %.0f a %.0f" % [quando, maximo, Game.dados.tinta_max]); ok = ok and quando == int(Game.ajuste.potes.garantido) and Game.dados.tinta_max == maximo + float(Game.ajuste.gotas.dourada) and j.tinta.maximo == Game.dados.tinta_max
+	doze.refaz(); r.append("quebrados continuam quebrados: %s" % (doze.inteiros(-1e9, 1e9) == 0)); ok = ok and doze.inteiros(-1e9, 1e9) == 0; doze.queue_free(); c.coisas = coisas; Game.ajuste.potes.chance = chance; Game.dados.quebrados = []; _nota(ok, "vasos e caixotes", "; ".join(r)); await _limpa()
+	if pasta != "":
+		for t: String in Breakables.TIPOS:
+			var b := _arruma([[t, 1.7, 0.0, 0, 1.0], ["vaso", 2.9, -0.6, 0, 1.1]]); j.aparece(base, 1.0); await _seg(0.8); await _foto("quebra_%s_0" % t); await _evento("atacar"); while b.lista[0].vivo: await _quadro()
+			for i in 6: await _foto("quebra_%s_%d" % [t, i + 1]); for k in 5: await _quadro()
+			await _seg(1.0); b.queue_free()
+		c.gotas.solta(j.centro() + Vector3(1.6, 0, 0), 1, true); c.gotas.solta(j.centro() + Vector3(1.6, 0, 0), 5); await _seg(0.35); await _foto("gotas_soltas"); await _seg(0.5); await _foto("gotas_vem"); await _seg(0.6); await _foto("gotas_ouro"); c.coisas = coisas; await _limpa()
+
+# ---------------------------------------------------------------- 5. gotas de cor e capim
+func _t_gotas() -> void:
+	var velhas := c.gotas; var g := ColorDrops.new(); Game.nivel.add_child(g); Game.dados.gotas = []; g.poe([{"id": 90, "n": 7, "de": [base.x + 1.6, 0.8, 0.0], "ate": [base.x + 5.2, 0.8, 0.0]}, {"id": 91, "n": 5, "de": [base.x - 3.0, 0.9, 0.0], "ate": [base.x - 1.4, 0.9, 0.0], "arco": 1.5}]); c.gotas = g
+	var notas: Array[int] = []; var ouve := func(n: int, _o: bool) -> void: notas.append(n)
+	g.pegou.connect(ouve); j.aparece(base, 1.0); await _seg(0.6); j.tinta.valor = 10.0; var antes := j.tinta.valor; Input.action_press("direita"); await _seg(0.95); Input.action_release("direita"); await _seg(0.8)
+	var ganho := j.tinta.valor - antes; var ok: bool = notas == [0, 1, 2, 3, 4, 5, 6] and ganho >= 7 * float(Game.ajuste.gotas.tinta) + float(Game.ajuste.gotas.tinta_grupo) - 0.5 and Game.dados.gotas.size() == 7; var r: Array[String] = ["fila de 7 andando: notas %s, +%.0f de tinta" % [notas, ganho]]
+	g.refaz(); r.append("as apanhadas não voltam: %d de 12 ainda lá" % g._est.count(ColorDrops.PARADA)); ok = ok and g._est.count(ColorDrops.PARADA) == 5
+	g.solta(base + Vector3(3, 0.5, 0), 60); r.append("no máximo %d soltas" % g._est.count(ColorDrops.SOLTA)); ok = ok and g._est.count(ColorDrops.SOLTA) == ColorDrops.SOLTAS; await _seg(18.5); r.append("esquecidas somem: %d no ar" % (g._est.count(ColorDrops.SOLTA) + g._est.count(ColorDrops.VEM))); ok = ok and g._est.count(ColorDrops.SOLTA) + g._est.count(ColorDrops.VEM) == 0
+	g.pegou.disconnect(ouve); g.queue_free(); c.gotas = velhas; Game.dados.gotas = []; var k := c.capim; var i := -1; var cheias := 0
+	for q: int in k._cel: cheias += k._cel[q].size()
+	for q: int in k._cel: if not k._cel[q].is_empty(): i = k._cel[q][0]; break
+	var o := k._onde[i]; var alto := k.corta(o + Vector3(-0.5, 2.2, 0), o + Vector3(0.5, 2.2, 0), 0.2); var baixo := k.corta(o + Vector3(-0.5, 0.4, 0), o + Vector3(0.5, 0.4, 0), 0.2); r.append("capim: %d tufos ao alcance; golpe por cima corta %d, rente corta %d" % [cheias, alto, baixo]); ok = ok and cheias > 200 and alto == 0 and baixo > 0
+	_nota(ok, "gotas e capim", "; ".join(r)); await _limpa()

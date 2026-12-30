@@ -8,6 +8,7 @@ signal aviso(texto: String)
 const NOVO := {
 	"parte": 1, "missao": 0, "passo": 0, "vida_max": 100.0, "tinta_max": 100.0,
 	"paginas": [], "imagens": {}, "artefatos": [], "rostos": {}, "vestigios": [], "memorias": [], "feitas": [], "arma": "", "atalhos": [], "especial": false, "ensinos": [],
+	"gotas": [], "quebrados": [], "quebras": 0, "douradas": 0, "lacunas": [],                # o que já apanhou, quebrou e pintou pelo caminho
 	"tempo": 0.0, "quedas": 0,
 }
 const OPCOES := "user://opcoes.json"
@@ -24,6 +25,7 @@ var hud: Hud
 var cena := false                              # a história está no comando: ninguém ataca
 var menu := false                              # o livro aberto está no comando
 var toque := false                             # celular ou tablet
+var controle := false                          # o último comando veio de um controle
 var toque_dir := Vector2.ZERO                  # direcional na tela
 var tempo := 1.0                               # velocidade do mundo (o livro aberto quase para tudo)
 var auto := false                              # robô de teste: as falas avançam sozinhas
@@ -61,6 +63,8 @@ func valor(nome: String) -> String:
 ## Quem toca na tela ganha os botões; quem mexe no mouse ou no teclado volta ao modo de mesa.
 func _input(e: InputEvent) -> void:
 	if _fixo: return
+	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.5): controle = true
+	elif e is InputEventKey or e is InputEventMouseButton: controle = false
 	if e is InputEventScreenTouch and not toque: toque = true; mudou.emit()
 	elif toque and (e is InputEventKey or (e is InputEventMouseButton and e.device != InputEvent.DEVICE_ID_EMULATION and not DisplayServer.is_touchscreen_available())): toque = false; toque_dir = Vector2.ZERO; mudou.emit()
 
