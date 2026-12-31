@@ -16,6 +16,10 @@ const PASSOS := {"memoria": "story/memory", "chefe": "story/entrance", "captura"
 ## Efeitos que só existem de um capítulo em diante.
 const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2, "porta": 8, "sombra": 8, "tela_sombras": 8, "chuva_tinta": 8, "pai_mascara": 9}
 
+const MUNDO_2 := 10
+## O que o Deserto dos Papiros (capítulo 10) usa fora das pastas de sempre.
+const DO_DESERTO := ["res://assets/environments/deserto/areia.webp", "res://assets/environments/deserto/mao.webp", "res://assets/creatures/sedento_cor.png", "res://assets/creatures/sedento_chapeu.glb", "res://scripts/world/desert.gd", "res://scripts/world/awning.gd", "res://scripts/story/sand_marks.gd"]
+
 static func shader(nome: String) -> Shader:
 	var a := SOMBREADORES + nome + ".gdshader"
 	if not _guarda.has(a): _guarda[a] = load(a)
@@ -51,7 +55,8 @@ static func _dos_arquivos() -> void:
 ## Os nomes escritos nos capítulos até o n: páginas, bichos e pinturas que este jogador pode encontrar. Os arquivos dos seguintes podem nem ter chegado.
 static func _nomes_do_capitulo(n: int) -> Dictionary:
 	var l := {}; var r := RegEx.create_from_string("[a-z_0-9]+")
-	for k in range(1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
+	if n >= MUNDO_2: for p: String in BookScreen.ORDEM: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
+	for k in range(MUNDO_2 if n >= MUNDO_2 else 1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
 	return l
 
 ## Quem mora neste capítulo (e nos anteriores do mesmo lugar) e os fundos pintados do cenário. As pinturas deles são as maiores do jogo.
@@ -91,13 +96,17 @@ func _prepara(capitulo: int) -> void:
 	var v := SubViewport.new(); v.size = Vector2i(128, 128); v.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(v)      # uma telinha que ninguém vê, no mesmo mundo e sob o mesmo sol
 	var cam := Camera3D.new(); cam.cull_mask = CAMADA; v.add_child(cam); cam.global_position = position + Vector3(0, 0, 2.4)
 	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "escudo2", "defensor", "respingo", "ladrao", "coracao", "gota", "pena"]: usa[p] = true
-	var rubro := capitulo >= 7 and ResourceLoader.exists("res://assets/creatures/caligrafo.glb"); if rubro: usa["caligrafo"] = true      # Skarde e a tinta vermelha
+	var rubro := capitulo >= 7 and ResourceLoader.exists("res://assets/creatures/caligrafo.glb"); if rubro and capitulo < MUNDO_2: usa["caligrafo"] = true      # Skarde e a tinta vermelha
 	var l := {}; var cl := CanvasLayer.new(); v.add_child(cl)                     # chave -> o que fazer
 	for a: String in _nomes(SOMBREADORES, ".gdshader"):
 		var n := a.get_file().get_basename()
 		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"]: continue
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
+	if Chapters.fase(capitulo) == "deserto":
+		l["res://assets/environments/deserto/areia.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/areia.gdshader")
+		for a: String in DO_DESERTO: l[a] = (_pintura.bind(cl, a) if a.ends_with("webp") or a.ends_with("png") else _segura.bind(a))
+		l["pegadas"] = _pegadas; l["sedento em cena"] = _sedento
 	if capitulo == 9:                              # o Mestre das Máscaras, na luta e depois dela
 		var casa := "res://assets/characters/mestre/"
 		for a: String in _nomes(casa, ".gdshader"): l[a] = _efeito.bind(cl, a)
@@ -205,6 +214,15 @@ func _modelo(a: String, cor: String) -> void:
 	for m in InkMaterials.malhas(o): m.material_override = InkMaterials.vivo(t); m.extra_cull_margin = 8.0; m.layers = CAMADA
 	_some(o)
 
+## As pegadas e a folha de sombra da areia: pintura com transparência, sozinha e em lote com cor.
+func _pegadas() -> void: var s: GDScript = load("res://scripts/story/sand_marks.gd"); for v in 2: _placa(s._mat(UiKit.painel("pegada_gente"), Color.WHITE, v == 1), v == 1)
+## O Sedento com o corpo e o contorno que ele usa de verdade (os da raiva, com a pintura dele).
+func _sedento() -> void:
+	var c := _segura("res://assets/creatures/sedento.glb") as PackedScene; if c == null: return
+	var o: Node3D = c.instantiate(); add_child(o); o.scale = Vector3.ONE * 0.02; var mt := ShaderMaterial.new(); mt.shader = load("res://assets/creatures/raiva/corpo.gdshader"); mt.set_shader_parameter("tex", _segura("res://assets/creatures/sedento_cor.png")); var k := ShaderMaterial.new(); k.shader = load("res://assets/creatures/raiva/contorno.gdshader"); mt.next_pass = k
+	for m in InkMaterials.malhas(o): m.material_override = mt; m.extra_cull_margin = 8.0; m.layers = CAMADA
+	_some(o)
+
 ## Ele mesmo, em cada humor, como vulto e sem as máscaras da luta: cada um mostra peças que os outros escondem.
 func _mestre(h: String) -> void:
 	var c: Node3D = load("res://scripts/npc/mask_father.gd").new() if h == "pai" else load("res://scripts/enemy_ai/mask_master_body.gd").new("riso" if h == "vulto" else h); add_child(c); if h == "vulto": c.call("vulto", true)
@@ -216,7 +234,7 @@ class WarmMusic extends Node:
 	var _fila: Array = []
 	var _folga := 0.6
 
-	static func quais(usa: Dictionary) -> Array: return [] if Sound._pagina else (["combate", "exploracao", "triste"] + ["chefe", "cacada", "danca", "festa", "festa_longe", "mata", "matilha", "noite", "noite_luta", "toca"].filter(func(k: String) -> bool: return usa.has(k))) if OS.has_feature("web") else []
+	static func quais(usa: Dictionary) -> Array: return [] if Sound._pagina else (["combate", "exploracao", "triste"] + ["chefe", "cacada", "danca", "deserto", "festa", "festa_longe", "mata", "matilha", "noite", "noite_luta", "toca"].filter(func(k: String) -> bool: return usa.has(k))) if OS.has_feature("web") else []
 	func _init(fila: Array) -> void: process_mode = Node.PROCESS_MODE_ALWAYS; _fila = fila
 
 	func _process(dt: float) -> void:

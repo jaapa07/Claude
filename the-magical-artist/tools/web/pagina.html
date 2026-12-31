@@ -64,7 +64,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   // Baixa primeiro o que o capítulo escolhido usa; o resto chega por trás, com o jogo aberto. O que já veio fica guardado no aparelho.
   const DE = {}; for (const a of CFG.arquivos) (DE[a.de] ||= []).push(a); for (const g in DE) { DE[g].bytes = DE[g].reduce((s, a) => s + a.bytes, 0); DE[g].lidos = 0; }
-  const doCap = n => Object.keys(DE).filter(g => /^c\d+$/.test(g) && g.slice(1).includes(String(n))), soma = (gs, k) => gs.reduce((s, g) => s + DE[g][k], 0);
+  const doCap = n => Object.keys(DE).filter(g => /^c[1-9a-j]+$/.test(g) && g.slice(1).includes('123456789abcdefghij'[n - 1])), soma = (gs, k) => gs.reduce((s, g) => s + DE[g][k], 0);
   let cap = 1; try { cap = Math.max(1, +localStorage.getItem('tma_cap') || 1); } catch (e) {}
   const abrir = ['motor', 'comum', ...doCap(cap)]; let fila = [...new Set([...abrir, ...doCap(cap + 1), 'resto', ...(toque ? [] : Object.keys(DE))])].filter(g => DE[g]), jogo = null, ativos = 0, falhou = false; const prontos = {}, noJogo = {}, espera = {};
   const traco = $('barra').firstElementChild, anda = () => { const p = Math.min(soma(abrir, 'lidos') / soma(abrir, 'bytes'), 1); traco.style.width = p * 100 + '%'; if (!aberto && !falhou && p < 1) botao.textContent = 'Carregando ' + Math.floor(p * 100) + '%'; };
