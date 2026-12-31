@@ -178,10 +178,12 @@ func _livre(dt: float) -> void:
 	t += dt; _flash = maxf(_flash - dt * 7.0, 0.0); param("flash", _flash * 0.85); _solta_restos(dt); corpo.tinta(1.0 - smoothstep(0.35, 1.9, t)); global_position.y = chao(); rotation.y = lerp_angle(rotation.y, deg_to_rad(38.0) * lado, 1.0 - exp(-dt * 3.0)); corpo.rotation.x = lerpf(corpo.rotation.x, 0.0, 1.0 - exp(-dt * 8.0))
 	if t < 1.6 and fmod(t, 0.12) < dt: Game.combate.fx.respingo(global_position + Vector3(randf_range(-0.25, 0.25), 1.3 - t * 0.7, 0.2), Vector3.DOWN, 1.6, 3, InkFx.SOMBRA, 0.10, 0.5)
 	if t > 1.75: corpo.toca("ajoelhada", 0.5)
+	if t > 1.2 and not _com_rosto: _com_rosto = true; corpo.ganha_rosto(1 if corpo.qual == "festeira" else 2)          # a máscara já sumiu: no lugar dela, o rosto da pessoa
 	if _vai: _some = minf(_some + dt * 1.2, 1.0); param("some", _some)
 	if _vai and _some >= 1.0: queue_free()
 	elif t > 6.0 and absf(Game.jogador.global_position.x - global_position.x) > 26.0: queue_free()
 var _vai := false
+var _com_rosto := false
 ## Os libertos saem de cena.
 func vai_embora() -> void: _vai = true; _some = 0.0
 static func libertos_vao() -> void: Game.get_tree().call_group("libertos", "vai_embora")
