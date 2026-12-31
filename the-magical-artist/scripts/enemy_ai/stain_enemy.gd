@@ -8,6 +8,7 @@ var _y := 0.0
 var _est := 0.0                                # estica (+) e achata (-)
 var _est_v := 0.0
 var _bateu := false
+var _pulou := false                            # já saiu do chão: com poucos quadros por segundo o tempo não serve para saber
 var _alvo := Vector3.ZERO
 var _espera := 0.4
 var _pulo := 3.6                               # impulso do pulinho e do bote
@@ -24,6 +25,7 @@ func _corpo() -> void:
 func _entra(e: String) -> void:
 	match e:
 		"espera": _espera = randf_range(0.15, 0.7)
+		"pula": _pulou = false
 		"arma": Sound.toca("rosna", -8.0, 1.5)
 		"bote":
 			_bateu = false; var d := _alvo - global_position; d.y = 0.0; vel = d.normalized() * clampf(d.length() / (_salto / 12.2), 3.0, 9.5); _vy = _salto; _est_v = 9.0; Sound.toca("bote", -4.0)
@@ -35,7 +37,7 @@ func _ia(dt: float) -> void:
 			vel = vel.move_toward(Vector3.ZERO, dt * 12.0)
 			if t > _espera: muda("pula" if l > 2.6 or randf() < 0.25 or not _pode_atacar() else "arma")
 		"pula":
-			if no_chao and t < 0.05: _vy = _pulo; _est_v = 6.0; var a := randf_range(-0.5, 0.5); vel = d.normalized().rotated(Vector3.UP, a) * ficha.velocidade * (1.3 if pequena else 1.0) * (1.0 if l > 1.6 else -0.6)
+			if no_chao and not _pulou: _pulou = true; t = minf(t, 0.05); _vy = _pulo; _est_v = 6.0; var a := randf_range(-0.5, 0.5); vel = d.normalized().rotated(Vector3.UP, a) * ficha.velocidade * (1.3 if pequena else 1.0) * (1.0 if l > 1.6 else -0.6)
 			elif no_chao and t > 0.12: vel = Vector3.ZERO; _est_v = -7.0; muda("espera"); _espera = randf_range(0.10, 0.35)
 		"arma":
 			vel = vel.move_toward(Vector3.ZERO, dt * 14.0); _alvo = alvo_pos(); param("energia", 1.0 + 3.0 * t); _est_v -= dt * 26.0
