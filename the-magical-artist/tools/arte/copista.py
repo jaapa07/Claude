@@ -19,15 +19,15 @@ L = A.L = E.L = 2048
 FICHA = dict(
     kellan=dict(alt=1.78, vistas=(395, 830, dict(cima=-390, baixo=-830)),
         diz=dict(cima='a young man with messy navy blue hair, long open indigo purple haori coat with thin gold trim, wide sleeves, large gold ink dragon emblem on the back', baixo='a young man from the waist down, long indigo purple haori coat tails, lilac hakama trousers, dark leather shoes'),
-        pecas=[dict(n='kellan2', z=2, o=(0, 0), tri=12500, fecha=(2.4, 2), sai=[(325, -9), (535, -9), (535, 160), (472, 163), (460, 172), (394, 172), (385, 163), (325, 160)],
+        pecas=[dict(n='kellan2', z=2, o=(0, 0), tri=12500, fecha=(2.4, 3, 830, 9), sai=[(325, -9), (535, -9), (535, 158), (480, 158), (462, 150), (396, 150), (384, 158), (325, 158)],
                     costas=[([(300, 165), (560, 165), (585, 860), (290, 860)], (290, 400)), ([(318, 860), (530, 860), (520, 1050), (325, 1050)], (365, 930))]),
-               dict(n='k2cab', z=4, o=(335, 0), tri=8000, fecha=(.9, 2), fica=[(335, 0), (525, 0), (525, 166), (474, 168), (462, 182), (392, 182), (384, 168), (335, 166)], costas=[([(388, 80), (476, 80), (476, 165), (388, 165)], (400, 60))],
+               dict(n='k2cab', z=4, o=(335, 0), tri=8000, fecha=(.9, 2), fica=[(335, 0), (525, 0), (525, 166), (476, 163), (459, 158), (455, 152), (441, 166), (427, 175), (413, 166), (402, 152), (399, 164), (386, 164), (335, 166)], costas=[([(388, 80), (476, 80), (476, 165), (388, 165)], (400, 60))],
                     rosto=[(396, 112), (412, 96), (446, 78), (464, 104), (463, 136), (446, 160), (429, 172), (412, 158), (398, 136)], cabelo=(400, 60))]),
     copiador=dict(alt=2.85, vistas=(418, 860, dict(cima=-410, baixo=-800)),
         diz=dict(cima='a dark sorcerer in a pointed purple hood with two bone horns, layered violet shoulder mantle embroidered with gold runes, wide navy sleeves, red sash', baixo='a dark sorcerer from the waist down, long flowing purple robe with deep folds, gold embroidered trim, tattered cape strips'),
-        pecas=[dict(n='copiador2', z=2, o=(0, 0), tri=15500, fecha=(2.4, 2), sai=[(290, -9), (550, -9), (550, 190), (486, 198), (484, 242), (354, 242), (350, 198), (290, 190)],
+        pecas=[dict(n='copiador2', z=2, o=(0, 0), tri=15500, fecha=(2.4, 3), sai=[(290, -9), (550, -9), (550, 190), (486, 198), (484, 242), (354, 242), (350, 198), (290, 190)],
                     costas=[([(290, 195), (550, 195), (560, 380), (280, 380)], (320, 290)), ([(325, 430), (510, 430), (510, 500), (325, 500)], (350, 470)), ([(300, 505), (530, 505), (600, 1160), (250, 1160)], (330, 720))]),
-               dict(n='c2cab', z=4, o=(300, 10), tri=8000, fecha=(1.1, 2), fica=[(290, -9), (550, -9), (550, 193), (490, 201), (489, 250), (349, 250), (346, 201), (290, 193)], costas=[([(360, 140), (476, 140), (476, 330), (360, 330)], (372, 150))], cabelo=(372, 150))]))
+               dict(n='c2cab', z=4, o=(300, 10), tri=8000, fecha=(1.1, 2), fica=[(290, -9), (550, -9), (550, 193), (490, 201), (489, 250), (349, 250), (346, 201), (290, 193)], costas=[([(360, 140), (476, 140), (476, 330), (360, 330)], (372, 150))], cabelo=(372, 150), chifre=([(458, 132), (478, 122), (491, 98), (489, 68), (474, 42), (455, 24)], [13, 13, 11, 8.5, 5.5, .8], 418, [(442, -9), (560, -9), (560, 138), (479, 138), (467, 118), (454, 92), (438, 62)]))]))
 
 
 def le(I, q):
@@ -48,11 +48,13 @@ def desenho(p):
 def frente(v, f, lado=1, e=2):
     return raster(v[:, 0] * e, -v[:, 1] * e, v[:, 2] * lado, f, 1240 * e, 840 * e)[0]
 
-def fecha(V, F, q, g, voltas=3):
+def fecha(V, F, q, g, voltas=3, desde=0, mais=0):
     """Pano fino sai do volume furado: refeito em quadradinhos com os furos fechados, sem perder o encaixe no desenho."""
     from skimage.measure import marching_cubes
     r = np.random.default_rng(1).random((len(F), 16, 2)); r = np.where(r.sum(-1, keepdims=True) > 1, 1 - r, r); T = V[F]; P = np.concatenate([V, (T[:, None, 0] + r[..., :1] * (T[:, None, 1] - T[:, None, 0]) + r[..., 1:] * (T[:, None, 2] - T[:, None, 0])).reshape(-1, 3)])
     lo = V.min(0) - 8 * g; n = np.ceil((V.max(0) + 8 * g - lo) / g).astype(int) + 1; S = np.zeros(n, bool); S[tuple(np.round((P - lo) / g).astype(int).T)] = True; S = nd.binary_fill_holes(nd.binary_closing(S, nd.generate_binary_structure(3, 1), iterations=voltas))
+    if mais: a = int((-desde - lo[1]) / g); B = np.pad(S[:, :a], 12); B = nd.binary_closing(B, nd.generate_binary_structure(3, 1), iterations=mais)[12:-12, 12:-12, 12:-12]; lx = np.arange(n[0]) * g + lo[0]; fora = (lx < 312) | (lx > 530); S[fora, :a] = B[fora]          # a cauda fina do casaco
+    for y in range(S.shape[1]): S[:, y] = nd.binary_fill_holes(S[:, y])                                  # roupa é casca: sem a parede de dentro, a frente e as costas não se misturam
     v, f, _, _ = marching_cubes(nd.gaussian_filter(S.astype(np.float32), .9), .42); v = v * g + lo; f = f[:, ::-1].astype(np.int64); f = f if np.einsum('ij,ij->', normais(v, f), v - v.mean(0)) > 0 else f[:, ::-1]
     d, i = cKDTree(V).query(v, k=8); w = 1 / (d + g); return v, f, np.c_[v[:, 0], -v[:, 1]] + ((q - np.c_[V[:, 0], -V[:, 1]])[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
 
@@ -70,10 +72,29 @@ def monta(nome):
             V = A.suave(V, F, 45, .5, 0, np.clip(r * 1.6 - .6, 0, 1)[:, None])
         if 'sai' in p: V, F, q = A.corta(V, F, q, ~E.cv2_dentro(p['sai'], q), .004)
         if 'fica' in p: V, F, q = A.corta(V, F, q, E.cv2_dentro(p['fica'], q))
+        if 'chifre' in p:                                      # o volume abre a ponta do chifre em dedos: ele é um tubo liso, no lugar do desenho
+            pts, larg, meio, fora = p['chifre']; esp = lambda P: [(2 * meio - x, y) for x, y in P]; zs = np.median(V[np.abs(q[:, 1] - 125) < 8, 2]); V, F, q = A.corta(V, F, q, ~(E.cv2_dentro(fora, q) | E.cv2_dentro(np.maximum(esp(fora), [[0, -9]]), q)))
+            for P in (pts, esp(pts)):
+                m = 26; t = np.linspace(0, 1, m); k = np.linspace(0, 1, len(P)); c = A.C.__dict__.get('curva') or __import__('malha').curva; e = c(np.array(P, float), m); w = np.interp(t, k, larg) * (1 + .05 * np.sin(t * 60)); d = uni(np.gradient(e, axis=0)); l_ = np.stack([-d[:, 1], d[:, 0]], 1); b = np.arange(10) * np.pi / 5
+                h = np.concatenate([np.c_[e[j, 0] + l_[j, 0] * w[j] * np.cos(b), -(e[j, 1] + l_[j, 1] * w[j] * np.cos(b)), zs + 6 + 26 * np.sin(t[j] * 2.6) + w[j] * np.sin(b)] for j in range(m)]); hf = np.array([x for j in range(m - 1) for a in range(10) for x in ([j * 10 + a, j * 10 + (a + 1) % 10, j * 10 + 10 + a], [j * 10 + (a + 1) % 10, j * 10 + 10 + (a + 1) % 10, j * 10 + 10 + a])])
+                hn = normais(h, hf); hf = hf if np.einsum('ij,ij->', hn, h - np.repeat(h.reshape(m, 10, 3).mean(1), 10, 0)) > 0 else hf[:, ::-1]
+                for l, a in zip(o, (h, hf + n, np.c_[h[:, 0], -h[:, 1]], normais(h, hf), np.full(len(h), i))): l.append(a)
+                n += len(h)
         v, f, q2, nn = A.enxuga(V, F, q, p['tri'], i)[:4]
         for l, a in zip(o, (v, f + n, q2, nn, np.full(len(v), i))): l.append(a)
         n += len(v)
     return [np.concatenate(a) for a in o]
+
+def enfeite(nome, q, n, c):
+    """Costas: o círculo de tinta dourado (igual nos dois; só o do Copiador tem o olho) e, nele, a faixa vermelha que dá a volta."""
+    cx, cy, R = dict(kellan=(432, 318, 62), copiador=(418, 318, 50))[nome]; X = np.zeros((1000, 1000), np.float32); k = 400
+    for t in np.linspace(0, 1, 900): a = -1.2 + t * 5.75; cv2.circle(X, (int(500 + k * np.cos(a)), int(500 + k * np.sin(a))), int(8 + 46 * np.sin(np.pi * min(1, t * 1.25 + .08)) ** 1.6), 1., -1, cv2.LINE_AA)
+    if nome == 'copiador': cv2.ellipse(X, (500, 500), (250, 118), 0, 0, 360, 1., 26, cv2.LINE_AA); cv2.circle(X, (500, 500), 72, 1., -1, cv2.LINE_AA)
+    else: cv2.polylines(X, [np.array([(500 + int(b * np.sin(b / 60)), 250 + int(j)) for j, b in zip(np.linspace(0, 500, 60), np.linspace(10, 120, 60))])], False, 1., 34, cv2.LINE_AA)
+    X = cv2.GaussianBlur(X, (0, 0), 2.); tras = ss(.15, .4, -n[:, 2]); g = nd.map_coordinates(X, [(q[:, 1] - cy) / R * k + 500, (q[:, 0] - cx) / R * k + 500], order=1) * tras; luz = np.clip(.75 + .4 * n[:, 1], .5, 1.1)
+    if nome == 'copiador':
+        y = q[:, 1] - 434 - 5 * np.sin((q[:, 0] - 330) / 175 * np.pi); f = ss(0, 2, y) * ss(78, 76, y) * ss(94, 90, np.abs(q[:, 0] - 418)) * tras; tira = .55 + .45 * np.abs(np.sin(y / 78 * np.pi * 4 + (q[:, 0] - 418) * .012)) ** .5; v = np.array([.44, .10, .14]) * (tira * luz * 1.1)[:, None]; c = c * (1 - f[:, None]) + v * f[:, None]
+    g = np.clip(g, 0, 1)[:, None] * .92; return c * (1 - g) + np.array([.83, .60, .24]) * luz[:, None] * g
 
 def pinta(nome, r, vm, fi, uv, nuvem, es, com=True):
     v, f, q, n, k = r; X = uv * L; vista = np.delete(fi, es, 0); tri, ba = raster_uv(X, vista, L); M = tri >= 0; F = vista[tri[M]]; b = ba[M].astype(np.float32); I = lambda a: np.einsum('ij,ij...->i...', b, a[vm[F]])
@@ -81,11 +102,18 @@ def pinta(nome, r, vm, fi, uv, nuvem, es, com=True):
     for j, pc in enumerate(FICHA[nome]['pecas']):
         a = kk == j; D, bo, co = desenho(pc); z = frente(v, f[k[f[:, 0]] == j]); x, y = np.clip((p[a, 0] * 2).astype(int), 0, z.shape[1] - 1), np.clip((-p[a, 1] * 2).astype(int), 0, z.shape[0] - 1); qz = (qd[a] - pc['o']) * pc['z']; pz = p[a, 2]
         wf = ss(.08, .30, nn[a, 2]) * (pz > z[y, x] - 4) * ss(1.5, 5, le(bo, qz)); longe = nd.maximum_filter(z, 9)[y, x] > pz + 18; wf = np.where(longe, 0, wf)                      # atrás da borda de outra peça o desenho é o da outra peça
+        if 'rosto' in pc: wf = np.where(E.cv2_dentro(pc['rosto'], qd[a]) & (nn[a, 2] > .02) & (pz > np.percentile(pz, 97) - 58), 1., wf)                                    # rosto: sempre o desenho
         certo = np.where((wf > .85) & ~longe)[0]; certo = certo[::max(1, len(certo) // 300000)]; dd, ii = cKDTree(p[a][certo]).query(p[a], k=12, workers=4); g = 1 / (dd + 1.)**2; perto = (le(D, qz[certo])[ii] * g[..., None]).sum(1) / g.sum(1)[:, None]
         costa = ss(.05, .30, -nn[a, 2]); at = perto * (1 - costa[:, None]) + le(co, qz) * costa[:, None]
-        if 'cabelo' in pc: zc = np.percentile(pz, 97); g = ss(zc - 40, zc - 62, pz)[:, None] * ss(178, 160, qd[a, 1:]); at = at * (1 - g) + ponto(D, pc, pc['cabelo']) * g
+        if 'cabelo' in pc: zc = np.percentile(pz, 97); g = ss(zc - 58, zc - 80, pz)[:, None] * ss(150, 132, qd[a, 1:]); at = at * (1 - g) + ponto(D, pc, pc['cabelo']) * g
+        if 'chifre' in pc:                                     # osso com anéis, escuro na raiz
+            pts, _, meio, fora = pc['chifre']; e = __import__('malha').curva(np.array(pts, float), 600); qe = qd[a].copy(); qe[:, 0] = np.where(qe[:, 0] < meio, 2 * meio - qe[:, 0], qe[:, 0]); ch = E.cv2_dentro(fora, qe); _, ie = cKDTree(e).query(qe); t = ie / 599
+            osso = np.array([.80, .73, .60]) * (.42 + .62 * ss(0, .5, t))[:, None] * (1 - .20 * ss(.55, 1, np.sin(t * 75)) * ss(.9, .5, t))[:, None]; at = np.where(ch[:, None], osso, at); wf = np.where(ch, 0, wf)
         tom = 1 + .14 * nn[a, 1] + .45 * np.tanh(cu[a] * 2.2) - .30 * ss(.10, .45, -cu[a]); at = np.clip(at * tom[:, None], 0, 1); c[a] = le(D, qz) * wf[:, None] + at * (1 - wf[:, None]); W[a] = wf
-    if com: fu = A.pintadas(p, nn, v, f, c); w = W * ss(.12, .36, nn[:, 2]); c = fu * (1 - w[:, None]) + c * w[:, None]
+    if com: fu = A.pintadas(p, nn, v, f, c); w = W * ss(.12, .36, nn[:, 2]); fixo = np.zeros(len(p), bool)
+    if com and nome == 'copiador': fixo = (qd[:, 1] < 138) & (np.abs(qd[:, 0] - 418) > 52)
+    if com: w = np.where(fixo, 1, w); c = fu * (1 - w[:, None]) + c * w[:, None]
+    c = enfeite(nome, qd, nn, c)
     o = np.zeros((L, L, 3), np.float32); o[M] = c; i = nd.distance_transform_edt(~M, return_distances=False, return_indices=True); return o[i[0], i[1]]
 
 def esconde(r, vm, fi, uv, lb):
