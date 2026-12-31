@@ -47,7 +47,7 @@ func _process(_dt: float) -> void:
 	if t < _desde: return
 	_quadros += 1
 	if t - _desde < 1800: return
-	var fps := _quadros * 1000.0 / (t - _desde); _desde = t; _quadros = 0; _ruins = _ruins + 1 if fps < 44.0 and absf(fps - 30.0) > 0.8 else 0      # 30 cravado é o aparelho economizando bateria
+	var fps := _quadros * 1000.0 / (t - _desde); _desde = t; _quadros = 0; _ruins = _ruins + 1 if fps < 44.0 and (fps < 26.0 or fps > 30.8) else 0      # perto de 30 é o teto que a página pôs ou o aparelho economizando bateria; ali um quadro perdido (29) não é queda
 	if _ruins < 2: return
 	_ruins = 0; grau += 1; print("qualidade: grau %d (%.0f quadros por segundo)" % [grau, fps])
 	_aplica(); var c := ConfigFile.new(); c.set_value("tela", "grau", mini(grau, 2)); c.save("user://aparelho.cfg")      # na próxima vez já começa leve
