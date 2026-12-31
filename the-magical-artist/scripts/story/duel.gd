@@ -45,7 +45,7 @@ func _sombra(k: float) -> void: _escuro = k; RenderingServer.global_shader_param
 
 func _posicao(c: Vector3) -> void:
 	var q := c - Vector3(LONGE, 0, 0); q.y = chao(q.x) + 0.05; j.global_position = q; j.vira(c); _poe_opo(c, 1.0); j.corpo.base("pinta_pronto", 0.2); j.corpo.alvo_pena = 1.0; _clip(["guarda", "parado"]); folha.visible = false
-	cam.cena(c + Vector3(0, 0.85, 7.4), c + Vector3(0, 1.15, 0), 0.7, 40.0); hud.objetivo("Corte quando a folha tocar o chão"); await _seg(0.9)
+	cam.cena(c + Vector3(0.75, 0.85, 8.0) if Game.toque else c + Vector3(0, 0.85, 7.4), c + Vector3(0.75 if Game.toque else 0.0, 1.15, 0), 0.7, 40.0); hud.objetivo("Corte quando a folha tocar o chão"); await _seg(0.9)
 
 func _folha_cai(c: Vector3, r: Dictionary, erros: int) -> String:
 	var y := 3.1; var alvo_y := 0.10; var t := 0.0; var ventos: Array = (r.get("ventos", []) as Array).duplicate(); var sobe := 0.0; var passou := 0.0; var jan := (0.62 if Game.toque else 0.5) + 0.14 * mini(erros, 4); folha.visible = true; Sound.musica("", 1.2); Sound.toca("vento", -10.0)
