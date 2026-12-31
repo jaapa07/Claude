@@ -114,6 +114,8 @@ def pinta(nome, r, vm, fi, uv, nuvem, es, com=True):
     if com and nome == 'copiador': fixo = (qd[:, 1] < 138) & (np.abs(qd[:, 0] - 418) > 52)
     if com: w = np.where(fixo, 1, w); c = fu * (1 - w[:, None]) + c * w[:, None]
     c = enfeite(nome, qd, nn, c)
+    if nome == 'kellan':                                       # ele usa máscara: a pele da testa e os pontos claros viram cabelo
+        g = (kk == 1) & ((qd[:, 1] < 114) | ((nn[:, 2] < .25) & (qd[:, 1] < 168))); g = (ss(.62, .80, c[:, 0] / np.maximum(c[:, 2], .02)) * g)[:, None]; c = c * (1 - g) + np.array([.075, .10, .25]) * (1 + .5 * nn[:, 1:2]) * g
     o = np.zeros((L, L, 3), np.float32); o[M] = c; i = nd.distance_transform_edt(~M, return_distances=False, return_indices=True); return o[i[0], i[1]]
 
 def esconde(r, vm, fi, uv, lb):

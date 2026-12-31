@@ -66,3 +66,7 @@ O mundo 2 não termina em festa. Termina com o último chefão avisando que est�
 - Diferente dos inimigos do capítulo 4, que só repetem o último golpe: ele aprende e guarda.
 - A Sombra continua sem rosto e sem nome.
 - "O Reflexo", do mundo 3, não pode ser outra cópia de Sakray. Rever quando chegar lá.
+
+## A máscara do Kellan (pedido do autor)
+O Kellan nunca mostra o rosto: usa uma máscara inteira, presa por um cordão vermelho, com o cabelo caindo por cima. É uma peça separada do modelo (`tools/arte/copista_pecas.py`), com três pinturas para o autor escolher: 1 porcelana com o círculo de tinta, 2 laca preta com ouro, 3 raposa.
+Ideia para o capítulo 18, ainda sem o sim do autor: na revelação a máscara racha pelas linhas de ouro e o que aparece por baixo é a caveira do Copiador.
