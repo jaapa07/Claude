@@ -28,8 +28,8 @@ func parte(de: Vector3, para: Vector3, forca_ := 1.0) -> void:
 	Sound.toca("flecha", -5.0 + 2.0 * minf(forca, 1.6), 1.25 - 0.18 * minf(forca, 1.6)); Game.combate.fx.clarao(de + _dir * 0.3, 1.1 + 0.6 * forca, 0.14, 1.0, 1.0)
 
 func _param(n: StringName, v: Variant) -> void: for m in _mats: InkMaterials.ajusta(m, n, v)
-const COPIA := {"borda": "e0a32e", "veio": "ffd873", "plano": "3a1068", "fundo": "14082c"}
-const AZUL := {"borda": "2154ff", "veio": "6be1ff", "plano": "0d166b", "fundo": "05071d"}
+const COPIA := {"cor": "e8a52c", "borda": "a85cff", "veio": "ffd873", "plano": "3a1068", "fundo": "14082c"}
+const AZUL := {"cor": "3f86ff", "borda": "2154ff", "veio": "6be1ff", "plano": "0d166b", "fundo": "05071d"}
 ## A flecha de uma cópia: roxa e dourada.
 func roxa() -> void: for k: String in COPIA: _param(k, Color(COPIA[k]))
 func voando() -> bool: return _voa

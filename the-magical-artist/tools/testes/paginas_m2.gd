@@ -78,7 +78,7 @@ func _muralha() -> void:
 	while is_instance_valid(o) and t < 2.0: await _quadro(); t += get_physics_process_delta_time()
 	_nota(j.vida == v and s.parados == 1, "muralha para o orbe", "vida %d de %d" % [j.vida, v]); j.inv = 0.0; var r := c.golpe_em(Vector3(x - 0.4, base.y + 0.8, 0), 1.3, 20.0, Vector3(x + 1.4, base.y + 0.8, 0)); _nota(r == "defendeu" and j.vida == v, "muralha para o golpe", r)
 	var e := _bicho("mancha_viva", x - base.x + 3.0, 0.0, 200.0); await _ate(func() -> bool: return e.preso(), 6.0); var colou := e.preso(); await _foto("muralha"); _nota(colou and e.global_position.x > x, "quem encosta fica preso", "a %.2f m da parede, do lado de fora" % (e.global_position.x - x)); c.limpa()
-	Input.action_press("direita"); await _seg(0.8); var parou := j.global_position.x < x; Input.action_press("pular"); await _ate(func() -> bool: return j.global_position.x > x - 0.1, 1.2); Input.action_release("direita"); Input.action_release("pular"); await _seg(0.6); await _foto("muralha_em_cima")
+	Input.action_press("direita"); await _seg(0.8); var parou := j.global_position.x < x; Input.action_press("pular"); await _ate(func() -> bool: return j.global_position.x > x - 0.2, 1.2); j.velocity.x = 0.0; Input.action_release("direita"); Input.action_release("pular"); await _seg(0.6); await _foto("muralha_em_cima")
 	_nota(parou and j.is_on_floor() and absf(j.global_position.y - base.y - s.alto) < 0.15, "dá para subir nela", "parou nela: %s; de pé a %.2f m do chão" % [parou, j.global_position.y - base.y]); await _some_bem("muralha", s)
 	await _limpa(); s = await _chama("muralha"); await _seg(0.6); for k in 9: if is_instance_valid(s) and not s._fim: s._gasta(20.0, s.centro())
 	_nota(s._fim, "muralha rasga", "aguenta uns %d de dano" % int(s.RESISTE))

@@ -27,8 +27,13 @@ func _corpo() -> void:
 	_corpo_ = StaticBody3D.new(); _corpo_.collision_layer = 1; _corpo_.collision_mask = 0; _corpo_.add_to_group("muralha"); add_child(_corpo_); var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(GROSSO, alto, LARGO + 1.6); cs.shape = b; cs.position.y = alto / 2.0; cs.disabled = true; _corpo_.add_child(cs)
 	Game.combate.muralhas.append(self); Sound.toca("muralha")
 
+## Um triângulo com o lado de fora virado para `fora`. Cada ponto: [lugar, normal, uv].
+static func _tri(s: SurfaceTool, l: Array, fora: Vector3) -> void:
+	if ((l[1][0] - l[0][0]) as Vector3).cross(l[2][0] - l[0][0]).dot(fora) > 0.0: l = [l[0], l[2], l[1]]
+	for v: Array in l: s.set_color(Color(1, 1, 0, 1)); s.set_normal(v[1]); s.set_uv(v[2]); s.add_vertex(v[0])
+
 ## A folha é uma onda em S, para a câmera ver o desenho; os rolos ficam nas pontas. Altura 1, comprimento LARGO.
-static func _x(u: float) -> float: return 0.42 * sin((u - 0.5) * PI) * -1.0 + 0.07 * sin(u * TAU * 2.0)
+static func _x(u: float) -> float: return 0.62 * sin((u - 0.5) * PI) * -1.0 + 0.07 * sin(u * TAU * 2.0)
 static func malha(nome: String) -> ArrayMesh:
 	if _malhas.has(nome): return _malhas[nome]
 	var s := SurfaceTool.new(); s.begin(Mesh.PRIMITIVE_TRIANGLES); var n := 28 if nome == "folha" else 22; var h := 0.17
@@ -37,12 +42,13 @@ static func malha(nome: String) -> ArrayMesh:
 			for i in n:
 				var u0 := float(i) / n; var u1 := float(i + 1) / n; var p0 := Vector3(_x(u0), 0, (u0 - 0.5) * LARGO); var p1 := Vector3(_x(u1), 0, (u1 - 0.5) * LARGO); var up := Vector3.UP; var l := Vector3(h, 0, 0)
 				var c: Array = [[p0 + l, p1 + l, p1 + l + up, p0 + l + up], [p1 - l, p0 - l, p0 - l + up, p1 - l + up], [p0 + l + up, p1 + l + up, p1 - l + up, p0 - l + up]][q]; var uv: Array = [[Vector2(1.0 - u0, 1), Vector2(1.0 - u1, 1), Vector2(1.0 - u1, 0), Vector2(1.0 - u0, 0)], [Vector2(u1, 1), Vector2(u0, 1), Vector2(u0, 0), Vector2(u1, 0)], [Vector2(u0, 0.02), Vector2(u1, 0.02), Vector2(u1, 0.05), Vector2(u0, 0.05)]][q]
-				var nn: Vector3 = (c[3] - c[0]).cross(c[1] - c[0]).normalized(); for v: int in [0, 2, 1, 0, 3, 2]: s.set_color(Color(1, 1, 0, 1)); s.set_normal(-nn if q < 2 else up); s.set_uv(uv[v]); s.add_vertex(c[v])
+				var nn: Vector3 = (c[3] - c[0]).cross(c[1] - c[0]).normalized(); nn = up if q == 2 else nn * signf(nn.x) * (1.0 if q == 0 else -1.0); for q3: Array in [[0, 1, 2], [0, 2, 3]]: _tri(s, q3.map(func(v: int) -> Array: return [c[v], nn, uv[v]]), nn)
 	else:
 		for i in n:                                                                         # um cilindro com espiral na boca de cima, um pouco mais alto que a folha
 			var a0 := TAU * i / n; var a1 := TAU * (i + 1) / n; var d0 := Vector3(cos(a0), 0, sin(a0)); var d1 := Vector3(cos(a1), 0, sin(a1)); var r := 0.24; var y1 := Vector3(0, 1.10, 0)
-			for v: Array in [[d0 * r, d0], [d1 * r + y1, d1], [d1 * r, d1], [d0 * r, d0], [d0 * r + y1, d0], [d1 * r + y1, d1]]: s.set_color(Color(1, 1, 0, 1)); s.set_normal(v[1]); s.set_uv(Vector2(0.02 + 0.05 * (0.5 + 0.5 * v[1].x), 0.95 - v[0].y * 0.8)); s.add_vertex(v[0])
-			for v: Vector3 in [y1, d1 * r + y1, d0 * r + y1]: s.set_color(Color(0.8, 1, 0, 1)); s.set_normal(Vector3.UP); s.set_uv(Vector2(0.97 + v.x * 0.09, 0.08 + v.z * 0.2)); s.add_vertex(v)
+			var uv := func(d: Vector3, y: float) -> Vector2: return Vector2(0.02 + 0.05 * (0.5 + 0.5 * d.x), 0.95 - y * 0.8)
+			var p := [[d0 * r, d0, uv.call(d0, 0.0)], [d1 * r, d1, uv.call(d1, 0.0)], [d1 * r + y1, d1, uv.call(d1, 1.0)], [d0 * r + y1, d0, uv.call(d0, 1.0)]]; _tri(s, [p[0], p[1], p[2]], d0); _tri(s, [p[0], p[2], p[3]], d0)
+			_tri(s, [y1, d1 * r + y1, d0 * r + y1].map(func(v: Vector3) -> Array: return [v, Vector3.UP, Vector2(0.93 + v.x * 0.2, 0.08 + v.z * 0.2)]), Vector3.UP)
 	s.index(); _malhas[nome] = s.commit(); return _malhas[nome]
 
 func centro() -> Vector3: return global_position + Vector3(0, alto * 0.6, 0.6)
@@ -68,7 +74,7 @@ func absorve(dano: float, de: Vector3) -> bool:
 func _age(dt: float) -> void:
 	_abre = minf(_abre + dt / 0.34, 1.0); var u := 1.0 - pow(1.0 - _abre, 2.6); _folha.scale.z = maxf(u, 0.05); for k in 2: var v := 0.5 + (0.5 if k else -0.5) * u; _rolos[k].position = Vector3(_x(0.5 + (0.5 if k else -0.5)) * u, 0, (v - 0.5) * LARGO); _rolos[k].rotation.y = (1.0 - u) * 9.0 * (1.0 if k else -1.0)
 	var cs: CollisionShape3D = _corpo_.get_child(0); if cs.disabled and _abre > 0.35: var j := Game.jogador; if absf(j.global_position.x - global_position.x) > GROSSO * 0.5 + 0.28 or j.global_position.y > topo(): cs.set_deferred("disabled", false)      # nunca nasce por cima dele
-	_flash = maxf(_flash - dt * 5.0, 0.0); param("flash", _flash * 0.45); _folha.rotation.z = 0.03 * _flash * sin(t * 50.0)
+	_flash = maxf(_flash - dt * 5.0, 0.0); param("flash", _flash * 0.22); _folha.rotation.z = 0.03 * _flash * sin(t * 50.0)
 	if not de_pe(): return
 	var x := global_position.x
 	for e: InkEnemy in Game.combate.inimigos:

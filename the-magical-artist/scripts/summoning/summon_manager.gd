@@ -142,10 +142,10 @@ func invoca(pagina: String, onde: Variant = null, custo := -1.0) -> bool:
 ## As cópias e a própria página Cópia não ocupam lugar.
 func _contam() -> Array: return ativos.filter(func(a: SummonAI) -> bool: return not a.duplo and a.pagina != "copia")
 
-const COPIA := {"borda": Color("e0a32e"), "veio": Color("ffd873"), "plano": Color("4a1a8c"), "fundo": Color("14082c")}
+const COPIA := {"cor": Color("e8a52c"), "borda": Color("a85cff"), "veio": Color("ffd873"), "plano": Color("4a1a8c"), "fundo": Color("14082c")}
 ## A página Cópia estava em cena: sai um segundo, roxo e dourado, com metade da força e do tempo.
 func _dobra(pagina: String, f: SummonData, p: Vector3, l: float) -> void:
-	ativa("copia").usa(p + Vector3(0, f.desenho * 0.5, 0)); var g: SummonData = f.duplicate(); g.dano *= 0.5; g.duracao *= 0.5; var j := Game.jogador; var q := p + Vector3(l * 1.1, 0, -0.9); if j.limite.x > -1e8: q.x = clampf(q.x, j.limite.x + 0.6, j.limite.y - 0.6)
+	ativa("copia").usa(p + Vector3(0, f.desenho * 0.5, 0)); var g: SummonData = f.duplicate(); g.dano *= 0.5; g.duracao *= 0.5; var j := Game.jogador; var q := p + Vector3(l * (0.6 + f.desenho * 0.45), 0, -0.9); if j.limite.x > -1e8: q.x = clampf(q.x, j.limite.x + 0.6, j.limite.y - 0.6)
 	if not Game.nivel.buraco_em(q.x).is_empty(): q.x = p.x
 	q.y = Game.nivel.altura(q.x); var s: SummonAI = load(IA[f.tipo]).new(); s.pagina = pagina; s.ficha = g; s.duplo = true; s.position = q; add_child(s); s.cores(COPIA); ativos.append(s); s.acabou.connect(_saiu)
 	Game.combate.fx.clarao(q + Vector3(0, f.desenho * 0.5, 0.3), f.desenho * 1.6, 0.35, 1.0, 1.2); Game.combate.fx.respingo(q + Vector3(0, 0.5, 0), Vector3.UP, 5.0, 20, [Color("4a1a8c"), Color("ffd873")], 0.15, 0.8); Sound.toca("copia", -2.0)
@@ -156,7 +156,7 @@ func _separa(dt: float) -> void:
 	for s in ativos:
 		if not s.duplo or s.ficha.tipo not in ANDAM: continue
 		var o := ativa(s.pagina); if o == null or o == s: continue
-		var d := s.global_position - o.global_position; d.y = 0.0; if d.length() < 1.1: s.global_position += (Vector3(-o.lado * 0.7, 0, -0.7) if d.length() < 0.05 else d.normalized()) * dt * 3.0
+		var d := s.global_position - o.global_position; d.y = 0.0; if d.length() < 0.5 + 0.45 * s.ficha.desenho: s.global_position += (Vector3(-o.lado * 0.7, 0, -0.7) if d.length() < 0.05 else d.normalized()) * dt * 3.0
 
 ## Põe em cena, sem gesto, quem já estava de guarda (a luta recomeçou, ou a história mudou de hora).
 func planta(pagina: String, p: Vector3, g: WallGate = null) -> SummonAI:

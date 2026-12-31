@@ -159,7 +159,7 @@ for k, v in mons.items():
     if 'como' in v: pede(v['como'] in mons, 'fraquezas: "%s" copia quem não existe' % k); continue
     pede(set(v['teme'] + v['aguenta']) <= set(golpes) | paginas, 'fraquezas: "%s" fala de golpe ou página que não existe' % k); pede(not set(v['teme']) & set(v['aguenta']), 'fraquezas: "%s" teme e aguenta a mesma coisa' % k); pede(len(v['teme']) >= 2 and v['aguenta'], 'fraquezas: "%s" precisa temer dois golpes e aguentar um' % k)
 certos = [v for v in mons.values() if 'como' not in v]
-for r in ['corte', 'ponta'] + sorted(paginas): pede(any(r in v['teme'] for v in certos) and any(r in v['aguenta'] for v in certos), 'fraquezas: "%s" precisa vencer um monstro e sofrer com outro' % r)
+for r in ['corte', 'ponta'] + sorted(set(paginas) - {'copia'}): pede(any(r in v['teme'] for v in certos) and any(r in v['aguenta'] for v in certos), 'fraquezas: "%s" precisa vencer um monstro e sofrer com outro' % r)
 pedidos = {x for s in scripts.values() for x in re.findall(r'Game\.ensina\("(\w+)"|ajuste\.ensina\.(?!has\b)(\w+)', s) for x in x if x} | {'bau', 'lacre_bau', 'lacre_portao', 'lacre_porta'}      # as últimas nascem de f.que
 for k in sorted(pedidos | set(d['ensina'])):
     t = d['ensina'].get(k); pede(t is not None, 'falta a explicação "%s"' % k); pede(k in pedidos, 'explicação sem uso: ' + k)
