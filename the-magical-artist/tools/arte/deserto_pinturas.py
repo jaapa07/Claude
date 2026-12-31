@@ -1,5 +1,5 @@
 """As duas pinturas do Mar de Areia: o fundo (dunas com a torre; o mar da pintura original vira duna ao longe, porque aqui ele sumiu) e a areia do chão, que se repete nos dois sentidos.
-uso: python3 deserto_pinturas.py <pintura de 1536 x 640>"""
+uso: python3 deserto_pinturas.py [pintura de 1536 x 640]      (sem a pintura, só a areia)"""
 import os, sys
 import cv2
 import numpy as np
@@ -16,9 +16,11 @@ def fundo(arq):
     b = nd.gaussian_filter(((x > 1090) & (y > 352 + .42 * np.abs(1536 - x) * .55)).astype(float), 9)[..., None]; liso = cv2.GaussianBlur(cv2.inpaint(np.clip(C, 0, 255).astype('u1'), nd.binary_dilation((C.mean(-1) < 118) & (x > 1060) & (y > 345), iterations=9).astype('u1') * 255, 9, cv2.INPAINT_TELEA), (0, 0), 7).astype(float); C = C * (1 - b) + liso * b
     a = nd.gaussian_filter(mar.astype(float), .8)[..., None]; C = C * (1 - a) + faixa * a; Image.fromarray(np.clip(C, 0, 255).astype('u1')).save(os.path.join(AQUI, 'fundos', 'bg_deserto.webp'), quality=90)
 def areia(n=1024):
-    """Marcas de vento: linhas de crista que ondulam, se juntam e somem, com grão por cima."""
-    r = np.random.default_rng(10); g = lambda s: (lambda q: (q - q.mean()) / q.std())(nd.gaussian_filter(r.standard_normal((n, n)), s, mode='wrap')); y = np.mgrid[0:n, 0:n][0] / n; a, b, c = g(110), g((22, 60)), g(70)
-    f = 2 * np.pi * (15 * y) + 1.5 * a + .75 * b; o = np.sin(f + .45 * np.sin(f)); forca = np.clip(.62 + .34 * c, .12, 1.); L = o * forca; L = nd.gaussian_filter(L, 1.6, mode='wrap'); ris = np.clip(np.sin(f * 1 + 1.9), 0, 1)**10 * forca
-    base = np.array([226, 194, 146.]); C = base + np.clip(L, -1, 1)[..., None] * np.array([13, 14, 15]) + ris[..., None] * np.array([12, 12, 12]) - (np.clip(np.sin(f - 1.2), 0, 1)**6 * forca)[..., None] * np.array([26, 30, 28]) + (g(46) * 5)[..., None] * np.array([1, .9, .7]) + (g(.9) * 3.2)[..., None]
-    C += ((g(1.1) > 3.1) * -40.)[..., None]; Image.fromarray(np.clip(C, 0, 255).astype('u1')).save(os.path.join(AQUI, 'deserto', 'areia.webp'), quality=90)
-if __name__ == '__main__': fundo(sys.argv[1]); areia()
+    """O que o sombreador da areia lê (não é cor): R = ondinhas do vento, curtas e quebradas, claras na crista; G = grão; B = ondulação larga. Repete nos dois sentidos."""
+    r = np.random.default_rng(10); y, x = np.mgrid[0:n, 0:n] / n; h = np.zeros((n, n)); norma = lambda q: (q - q.mean()) / q.std()
+    for _ in range(90):                                                                   # soma de muitas ondas de rumo parecido: as cristas nascem, se juntam em forquilha e somem, como na praia
+        k = r.normal(27, 3.4); a = r.normal(0, .30); kx, ky = round(k * np.sin(a)), round(k * np.cos(a)); h += np.sin(2 * np.pi * (kx * x + ky * y) + r.uniform(0, 6.28))
+    h = norma(h); d = norma(np.roll(h, 2, 0) - np.roll(h, -2, 0)); crista = np.clip(h - .75, 0, 1.4) / 1.4; R = .5 + .115 * np.clip(d, -2, 2) + .16 * crista
+    fino = norma(r.standard_normal((n, n))); medio = norma(nd.gaussian_filter(r.standard_normal((n, n)), 1.1, mode='wrap')); G = .5 + .10 * fino + .07 * medio; G = np.where(norma(nd.gaussian_filter(r.standard_normal((n, n)), .8, mode='wrap')) > 3.15, .16, G)
+    B = .5 + .17 * norma(nd.gaussian_filter(r.standard_normal((n, n)), (52, 90), mode='wrap')); Image.fromarray((np.clip(np.dstack([R, G, B]), 0, 1) * 255).astype('u1')).save(os.path.join(AQUI, 'deserto', 'areia.webp'), quality=80)
+if __name__ == '__main__': areia(); len(sys.argv) > 1 and fundo(sys.argv[1])

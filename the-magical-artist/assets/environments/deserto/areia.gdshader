@@ -1,11 +1,12 @@
 shader_type spatial;
 render_mode specular_disabled, ambient_light_disabled;
-// Areia do Deserto dos Papiros (capítulo 10). Uma pintura que se repete nos dois sentidos, em dois tamanhos, com a crista das dunas riscada e o vento correndo por cima.
-// COLOR: r = oclusão, b = tábuas e pedra (não usado ainda). A malha é a mesma das outras fases (tools/arte/nivel.py).
+// Areia do Deserto dos Papiros (capítulo 10): cor lisa e quente, grão fino, ondinhas curtas do vento em manchas (nunca no chão inteiro) e a duna mais clara na crista.
+// A textura não é cor: R = ondinhas, G = grão, B = ondulação larga (tools/arte/deserto_pinturas.py). COLOR.r = oclusão.
 #include "res://assets/shaders/mundo.gdshaderinc"
-uniform sampler2D areia : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
-uniform vec3 clara : source_color = vec3(1.0, 0.965, 0.89);
-uniform vec3 funda : source_color = vec3(0.96, 0.78, 0.62);
+uniform sampler2D areia : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec3 clara : source_color = vec3(0.960, 0.790, 0.530);
+uniform vec3 funda : source_color = vec3(0.850, 0.610, 0.370);
+uniform vec3 crista_cor : source_color = vec3(1.0, 0.890, 0.680);
 uniform float sopro = 1.0;                     // quanto se vê o vento levando areia
 varying vec3 v_wp;
 varying vec3 v_no;
@@ -16,13 +17,14 @@ void vertex() { v_wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; v_no = NORMAL; v_
 
 void fragment() {
 	vec2 p = v_wp.xz; vec3 no = normalize(v_no); float n = texture(ink_tex, p * 0.045).r;
-	vec2 q = vec2(p.x + p.y * 0.18, p.y - v_wp.y * 1.4);                      // na duna alta a pintura escorre junto com a encosta
-	vec3 a = texture(areia, q * vec2(0.11, 0.21)).rgb, b = texture(areia, q * vec2(0.021, 0.034) + 0.31).rgb;
-	float reta = smoothstep(0.70, 0.985, no.y); a = mix(vec3(0.78, 0.66, 0.50), a, reta * 0.58 + 0.10);        // na encosta em pé as marcas do vento somem: é areia lisa
-	vec3 c = a * mix(vec3(1.0), b * 1.35, 0.22 * reta); c *= mix(clara, funda, smoothstep(0.30, 0.75, n + (0.86 - no.y) * 1.6) * 0.42);
-	float crista = smoothstep(0.93, 0.80, no.y) * smoothstep(0.62, 0.74, no.y); c *= 1.0 - crista * 0.16;
-	float fio = texture(ink_tex, vec2(p.x * 0.035 - TIME * 0.085, p.y * 0.42 + v_wp.y * 0.3)).a * texture(ink_tex, vec2(p.x * 0.012 - TIME * 0.05, p.y * 0.07)).r;
-	c = mix(c, vec3(1.0, 0.97, 0.88), smoothstep(0.30, 0.46, fio) * 0.26 * sopro * (0.25 + 0.75 * reta));
+	vec2 q = vec2(p.x + p.y * 0.22, p.y - v_wp.y * 1.2);
+	float larga = texture(areia, q * vec2(0.021, 0.034) + 0.31).b - 0.5, grao = texture(areia, q * 0.41).g - 0.5, chato = smoothstep(0.80, 0.97, no.y);
+	float onda = texture(areia, (q + larga * vec2(2.4, 1.6)) * vec2(0.060, 0.098)).r - 0.5, onde = smoothstep(0.40, 0.66, texture(ink_tex, p * vec2(0.027, 0.041) + 0.17).r + larga * 0.5);
+	vec3 c = mix(funda, clara, clamp(0.66 + larga * 1.1 - (0.90 - no.y) * 0.9, 0.0, 1.0));
+	c *= 1.0 + onda * mix(0.12, 0.60, onde) * chato + grao * 0.15;                          // a ondinha só aparece em manchas; o resto é areia lisa
+	c = mix(c, crista_cor, smoothstep(1.4, 4.6, v_wp.y) * 0.42 * smoothstep(0.55, 0.85, no.y));
+	float fio = texture(ink_tex, vec2(p.x * 0.05 - TIME * 0.085, p.y * 0.16 + v_wp.y * 0.1)).r * texture(ink_tex, vec2(p.x * 0.012 - TIME * 0.05, p.y * 0.07)).r;
+	c = mix(c, vec3(1.0, 0.95, 0.84), smoothstep(0.34, 0.56, fio) * 0.22 * sopro);          // véus de areia fina correndo rente ao chão
 	float borda, cor = cor_do_mundo(v_wp, borda);
 	if (cor < 0.999) c = mix(a_lapis(c, p * 0.30, (1.0 - v_ao) * 0.8), c, cor);
 	v_cor = cor; float ne = ar(v_wp), e = escuro(), lz = luz_se_noite(v_wp); c = noturno_com(c, lz, 1.0);
@@ -32,7 +34,7 @@ void fragment() {
 
 void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
-		float n = texture(ink_tex, v_wp.xz * 0.21).a - 0.5, k = (dot(NORMAL, LIGHT) * 0.5 + 0.5) * mix(0.40, 1.0, clamp(ATTENUATION, 0.0, 1.0)) - (1.0 - v_ao) * 0.5 + n * 0.05;
+		float n = texture(ink_tex, v_wp.xz * 0.21).a - 0.5, k = (dot(NORMAL, LIGHT) * 0.5 + 0.5) * mix(0.40, 1.0, clamp(ATTENUATION, 0.0, 1.0)) - (1.0 - v_ao) * 0.5 + n * 0.10;
 		DIFFUSE_LIGHT += mix(mix(vec3(0.63, 0.60, 0.63), sombra_cor.rgb, v_cor) * mix(0.72, 1.0, smoothstep(0.10, 0.40, k)), vec3(1.0), smoothstep(0.585, 0.635, k)) * LIGHT_COLOR / PI;
 	} else DIFFUSE_LIGHT += ATTENUATION * LIGHT_COLOR / PI;
 }
