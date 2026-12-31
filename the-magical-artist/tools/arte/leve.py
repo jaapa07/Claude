@@ -152,6 +152,27 @@ def cena(nomes, alvo, sai, de=PASTA):
     open(sai, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(buf)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(buf), b'BIN\0') + buf); print(os.path.basename(sai), len(ms), 'peças', tot[0], '->', tot[1], (28 + len(t) + len(buf)) // 1024, 'KB')
 
 
+def longe(p, ix, r, cola=2e-3):
+    """Modelo em muitos retalhos não emagrece pelo caminho comum: aqui os pontos vizinhos se juntam, a forma emagrece inteira e cada triângulo volta para os pontos do retalho mais perto dele."""
+    import ctypes as C, meshoptimizer as mo
+    from meshoptimizer._loader import lib
+    from scipy.spatial import cKDTree
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    P, z = C.c_void_p, C.c_size_t; lib.meshopt_simplify.argtypes = [P, P, z, P, z, z, z, C.c_float, C.c_uint, P]; lib.meshopt_simplify.restype = z
+    F=ix.reshape(-1,3); nv=len(p); A=coo_matrix((np.ones(len(F)*2),(np.r_[F[:,0],F[:,1]],np.r_[F[:,1],F[:,2]])),(nv,nv)); _,ch=connected_components(A,False)
+    _,i=np.unique(np.round(p/cola).astype(np.int64),axis=0,return_inverse=True); i=i.ravel(); m=i.max()+1; W=np.stack([np.bincount(i,p[:,k])/np.bincount(i) for k in range(3)],1).astype(np.float32); W=np.ascontiguousarray(W); G=i[F]; G=G[(G[:,0]!=G[:,1])&(G[:,1]!=G[:,2])&(G[:,0]!=G[:,2])]; g=np.ascontiguousarray(G.ravel().astype(np.uint32))
+    x=np.zeros(len(g),np.uint32); e=np.zeros(1,np.float32); c=lib.meshopt_simplify(x.ctypes.data,g.ctypes.data,len(g),W.ctypes.data,m,12,int(len(ix)*r)//3*3,1.,0,e.ctypes.data); T=x[:c].reshape(-1,3); esc=mo.simplify_scale(W)
+    N=lambda a:(lambda k:k/np.maximum(np.linalg.norm(k,axis=1,keepdims=True),1e-9))(np.cross(a[:,1]-a[:,0],a[:,2]-a[:,0])); tp,fp=W[T],p[F]; q=np.concatenate([fp.mean(1),fp.reshape(-1,3)]); fi=np.r_[np.arange(len(F)),np.repeat(np.arange(len(F)),3)]; d,j=cKDTree(q).query(tp.mean(1),k=48); j=fi[j]; cu=d+.03*(1-np.einsum('ij,ikj->ik',N(tp),N(fp)[j])); ordem=np.argsort(cu,1); R=np.zeros((len(T),3),np.uint32); D=np.full(len(T),9.); arv={}
+    for a in range(48):
+        cc=ch[F[j[np.arange(len(T)),ordem[:,a]],0]]
+        for h in np.unique(cc[D>.005]):
+            if h not in arv: v=np.flatnonzero(ch==h); arv[h]=(v,cKDTree(p[v]))
+            s=np.flatnonzero((cc==h)&(D>.005)); v,t=arv[h]; dd,k=t.query(tp[s]); dm=dd.max(1); ok=dm<D[s]; R[s[ok]]=v[k[ok]]; D[s[ok]]=dm[ok]
+    b=(R[:,0]!=R[:,1])&(R[:,1]!=R[:,2])&(R[:,0]!=R[:,2]); R=R[b]; s=p[R]; k=cKDTree(np.concatenate([s.mean(1),s.reshape(-1,3),(s+s[:,[1,2,0]]).reshape(-1,3)/2])).query(fp.mean(1))[0]
+    return R.ravel(), 1.1 * max(float(e[0]) * esc, np.percentile(k, 99.5) * .9, np.percentile(D, 90))
+
+
 def lod(arq, de, partes=(0.55, 0.34, 0.2)):
     """O erro de cada versão (em metros) vai junto: o Godot só a usa quando ele é menor que um ponto da tela."""
     import ctypes as C, meshoptimizer as mo
@@ -171,8 +192,10 @@ def lod(arq, de, partes=(0.55, 0.34, 0.2)):
             nv, ni = i32(), i32(); p, n, uv, ix = vet('<f4', nv, 3), vet('<f4', nv, 3), vet('<f4', nv, 2), vet('<u4', ni, 1).ravel(); at = np.ascontiguousarray(np.concatenate([n, uv * 8], 1).astype(np.float32)); esc = mo.simplify_scale(p); L = []; tot[0] += ni // 3
             for q, r in enumerate(partes):
                 x = np.zeros(ni, np.uint32); e = np.zeros(1, np.float32); c = mo.simplify_with_attributes(x, ix, p, at, np.array([0.25, 0.25, 0.25, 0.25, 0.25], np.float32), target_index_count=int(ni * r) // 3 * 3, target_error=1.0, result_error=e); x = x[:c]
-                if e[0] * esc > 0.06: continue                                           # nunca seria usada
-                y = np.zeros(c, np.uint32); mo.optimize_vertex_cache(y, x, c, nv); e1 = np.zeros(1, np.float32); L.append((float(e[0]) * esc, y)); tot[q + 1] += c // 3
+                e[0] *= esc
+                if q == 1 and (e[0] > 0.06 or c > 1.2 * ni * r): x, e[0] = longe(p, ix, r); x = np.ascontiguousarray(x, np.uint32); c = len(x)
+                if e[0] > 0.06: continue                                                 # nunca seria usada
+                y = np.zeros(c, np.uint32); mo.optimize_vertex_cache(y, x, c, nv); e1 = np.zeros(1, np.float32); L.append((float(e[0]), y)); tot[q + 1] += c // 3
             out += struct.pack('<II', nv, len(L))
             for e, y in L: out += struct.pack('<fI', e, len(y)) + y.tobytes()
             print('  ', arq, ni // 3, [(len(y) // 3, round(e * 1000, 2)) for e, y in L], 'mm')
