@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Sedento"
+vida = 84.0
+dano = 11.0
+velocidade = 1.45
+raio = 0.48
+alto = 2.1
+escala = 1.12
+tinta = 14.0
+brilho = 10.0
+imagens = 0
+pagina = ""
