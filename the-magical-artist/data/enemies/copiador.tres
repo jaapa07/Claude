@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "O Copiador"
+vida = 1350.0
+dano = 18.0
+velocidade = 1.7
+raio = 1.0
+alto = 2.85
+escala = 1.05
+tinta = 60.0
+brilho = 60.0
+imagens = 0
+pagina = ""

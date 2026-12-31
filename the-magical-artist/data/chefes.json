@@ -20,5 +20,26 @@
 			"chama": {"clip": "lanterna", "que": "chama", "de": 0.8, "fim": 2.8, "ate": 1, "quem": [["papel", -4.0, 0.4], ["papel", 4.0, -0.6]]}
 		},
 		"fases": [{"golpes": ["ancora", "varre", "gancho"]}, {"ate": 0.66, "golpes": ["estaca", "gancho", "varre", "ancora", "chama"], "abre": "chama", "pressa": 1.06}, {"ate": 0.33, "golpes": ["gancho", "estaca", "varre", "chama", "ancora"], "abre": "estaca", "pressa": 1.16}]
+	},
+	"kellan": {
+		"modelo": "res://assets/characters/moradores/kellan", "cores": {"borda": "6a2ad8", "veio": "9a5cff", "plano": "2a1470", "cor": "1c0e4a"}, "lacos": ["parado", "anda", "corre", "le", "medo", "triste"], "passo": 1.12, "perto": 5.2, "yaw": 58, "fundo": -0.3, "tomba": 0.2, "tonto": 3.0, "aprende": 6, "entrada": "le", "voz": "copia",
+		"golpes": {
+			"lanca": {"clip": "aponta", "que": "chuva", "n": 4, "abre": 5.0, "de": 1.0, "cada": 0.22, "fim": 2.4, "som": "invoca"},
+			"onca": {"clip": "aponta", "que": "onda", "de": 0.95, "ponto": [1.2, 0.4], "fim": 2.2, "som": "rosna"},
+			"folhas": {"clip": "le", "que": "tiros", "de": 0.8, "n": 5, "cada": 0.12, "leque": 0.16, "vel": 7.2, "fim": 1.9, "dano": 0.6, "de_longe": 2.4, "som": "papel"},
+			"bote": {"clip": "corre", "que": "investida", "de": 0.6, "ate": 1.5, "vel": 8.0, "ponto": [0.5, 0.9], "raio": 0.8, "fim": 2.0, "som": "copia"}
+		},
+		"fases": [{"golpes": ["folhas", "lanca", "onca"]}, {"ate": 0.55, "golpes": ["lanca", "bote", "onca", "folhas"], "abre": "bote", "pressa": 1.12}]
+	},
+	"copiador": {
+		"cores": {"borda": "6a2ad8", "veio": "9a5cff", "plano": "2a1470", "cor": "1c0e4a"}, "lacos": ["parado", "anda", "tonto"], "passo": 1.4, "perto": 3.2, "yaw": 50, "fundo": -0.6, "tomba": 0.17, "tonto": 3.2, "aprende": 7, "entrada": "ergue", "voz": "sombra",
+		"golpes": {
+			"golpe": {"clip": "golpe", "que": "area", "de": 0.68, "ate": 0.92, "fim": 1.7, "ponto": [1.7, 1.0], "raio": 1.15, "passo": 2.2, "alcance": 4.0, "bate": "corte"},
+			"lanca": {"clip": "paginas", "que": "chuva", "n": 6, "abre": 7.0, "de": 1.15, "cada": 0.3, "fim": 3.4, "som": "papel"},
+			"onca": {"clip": "ergue", "que": "onda", "dois": true, "de": 1.15, "ponto": [0.6, 0.4], "fim": 2.5, "som": "rosna"},
+			"folhas": {"clip": "ergue", "que": "tiros", "de": 1.15, "n": 6, "cada": 0.12, "leque": 0.18, "vel": 7.8, "osso": "hand_R", "fim": 2.3, "dano": 0.6, "de_longe": 3.0},
+			"copias": {"clip": "paginas", "que": "chama", "quem": [["papel", -5.0, 0.3], ["papel", 5.0, -0.4]], "ate": 1, "de": 1.2, "fim": 3.2, "som": "copia"}
+		},
+		"fases": [{"golpes": ["golpe", "folhas", "onca"]}, {"ate": 0.7, "golpes": ["golpe", "lanca", "onca", "copias", "folhas"], "abre": "copias", "pressa": 1.08}, {"ate": 0.35, "golpes": ["golpe", "onca", "lanca", "folhas"], "abre": "lanca", "pressa": 1.2}]
 	}
 }
