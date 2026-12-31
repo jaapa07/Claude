@@ -15,6 +15,8 @@ var sombras: Array[Dictionary] = []            # {a, b, z0, z1, k (0 a 1: quanto
 var abrigo := 1.0                              # 0 no sol, 1 na sombra (macio: é o que a tela e o corpo dele mostram)
 var protegido := false                         # a história manda não secar (cenas, noite)
 var letras: Array[MeshInstance3D] = []         # as colunas do papiro gigante: só se leem na sombra (scripts/story/sundial.gd)
+var canais: Array[SandDive] = []               # braços do mar de baixo (scripts/world/sand_dive.gd)
+var _tarde: Array = []                         # de onde até onde o sol se põe: [x0, x1] ou [x0, x1, volta x0, volta x1]
 var _pinga := 0.0
 var _chia := 0.0
 var _sol0 := Vector3.ZERO                      # o sol do dia; na crista ele desce
@@ -31,6 +33,7 @@ func monta(w: WorldLevel, d: Dictionary) -> void:
 	for s: Array in d.get("sombras", []): poe_sombra(s[0], s[1], s[2], s[3])
 	if w.marcos.has("rolo"): for k in 4: _poe_letras(k)
 	_sol0 = w.sol.rotation_degrees
+	_tarde = d.get("tarde", [121.0, 131.0]); for c: Dictionary in d.get("canais", []): var q := SandDive.new(c); w.lacunas[q.id] = q; canais.append(q); add_child(q)
 	for t: Dictionary in d.get("toldos", []): var g: Node3D = load("res://scripts/world/awning.gd").new(t, self); w.lacunas[g.id] = g; add_child(g)
 
 func _poe_letras(k: int) -> void:
@@ -67,6 +70,10 @@ func leva(s: Dictionary, centro: float) -> void:
 	if not s.has("sem"): s.sem = float(s.a) * 31.0
 	var m: float = (s.b - s.a) * 0.5; if absf(centro - m - s.a) > 0.03: s.a = centro - m; s.b = centro + m; _recorta(s)
 
+## A boca aberta ao alcance dele.
+func canal_em(p: Vector3) -> SandDive:
+	for c in canais: if c.na_boca(p): return c
+	return null
 func na_sombra(p: Vector3) -> bool:
 	if nivel.hora > 0.6 or nivel.dados.zonas[nivel.zona_em(p.x)].get("dentro", false): return true
 	for s in sombras: if p.x > s.a and p.x < lerpf(s.a, s.b, s.k) and p.z > float(s.z0) - 0.3 and p.z < float(s.z1) + 0.3: return true
@@ -89,4 +96,5 @@ func _physics_process(dt: float) -> void:
 
 ## Na crista o sol está se pondo: as sombras se esticam. Lá não há mancha de jogo, que depende do rumo do sol.
 func _poe_do_sol(_dt: float, x: float) -> void:
-	var u := smoothstep(121.0, 131.0, x); var q := Vector3(lerpf(_sol0.x, -31.0, u), lerpf(_sol0.y, 50.0, u), 0.0); if nivel.sol.rotation_degrees.distance_squared_to(q) > 0.02: nivel.sol.rotation_degrees = q
+	var u := smoothstep(_tarde[0], _tarde[1], x); if _tarde.size() > 3: u *= 1.0 - smoothstep(_tarde[2], _tarde[3], x)
+	var q := Vector3(lerpf(_sol0.x, -31.0, u), lerpf(_sol0.y, 50.0, u), 0.0); if nivel.sol.rotation_degrees.distance_squared_to(q) > 0.02: nivel.sol.rotation_degrees = q

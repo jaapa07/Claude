@@ -10,7 +10,7 @@ signal abriu(id: String, premio: String)       # uma fechadura de tinta (premio 
 signal explorou                                # depois do fim: ele quis encerrar a Parte 1
 
 const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena"]
-const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha", "pegadas", "trilhas", "amarra", "jogo"]
+const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha", "pegadas", "trilhas", "amarra", "jogo", "mergulho"]
 const ARENA_FOLGA := 0.6
 const GESTOS_DA_FALA := preload("res://scripts/story/speech_acts.gd")
 var roteiro := {}
@@ -29,9 +29,11 @@ var guarda_chuva: InkUmbrella
 var convite_extra := ""                         # o que o botão "usar" oferece numa brincadeira (abrir uma porta)
 var cerco: StoryScene                          # o cerco em andamento (scripts/story/wall_siege.gd), para o robô
 var montado := false                           # vai em cima do lobo: só salta e morde
+var mergulho: SandDive                         # nada por baixo da areia (scripts/world/sand_dive.gd)
 var pede_salto := false                        # a hora certa, para o robô
 var pede_golpe := false
 var pede_giro := false
+var pede := ""                                 # qualquer outro botão que a brincadeira espera agora (para o robô)
 var fareja := false                            # há alguém escondido por perto: vale chamar o Lobo
 var atual := -1
 var mundo: WorldLevel
@@ -137,7 +139,7 @@ func prepara(n: int) -> void:
 	Game.invocacoes.ordens = capitulo > 7; Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
 	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja(); _lacunas()[k].visible = true
 	for k: String in Game.dados.fechaduras: if fechaduras().has(k): fechaduras()[k].ja()
-	for k: String in gente: (gente[k] as Villager).poe_estado(Game.rosto(k))
+	for k: String in gente: (gente[k] as Villager).poe_estado(Cast.estado(k))
 	for k: String in folhas.keys(): if k in Game.dados.vestigios: (folhas[k] as Node).queue_free(); folhas.erase(k)
 	frente = -100.0; _poe_cor(-100.0); Game.jogador.aura = 3.2; _muro = INF
 	var ini: Dictionary = lista()[n].get("inicio", {}) if n < lista().size() else roteiro.get("depois", {})
@@ -240,6 +242,7 @@ func _passo(p: Dictionary) -> void:
 		"clareia": pegadas.clareia(bichos.ponto(p.x, p.get("z", 0.0)), p.get("raio", 5.0))
 		"som": Sound.toca(p.nome, p.get("db", 0.0), p.get("tom", 1.0))
 		"jogo": await joga(p.nome, p)
+		"mergulho": await _mergulho(p)
 		"breu_preso": casa_escura.tira_breu()
 		"muda": await _muda(p)
 		"segue": _segue(p)
@@ -369,7 +372,7 @@ func _poe_gente(p: Dictionary) -> Villager:
 	var v := Villager.new(p.quem); Game.combate.get_parent().add_child(v); var x: float = p.x; v.poe(Vector3(x, mundo.altura(x), p.get("z", -0.9)), p.get("lado", -1.0)); gente[p.quem] = v
 	if p.get("giz", false):                                                               # o desenho que ela fazia no chão
 		var g := StoryScene.quadro(UiKit.painel("giz"), Vector2(1.7, 1.7), 0.96); mundo.add_child(g); g.position = Vector3(x - 0.95, mundo.altura(x) + 0.035, float(p.z) + 0.85); g.rotation = Vector3(-PI / 2, 0.22, 0)
-	v.poe_estado(Game.rosto(p.quem)); return v
+	v.poe_estado(Cast.estado(p.quem)); return v
 
 ## O que dá para apanhar, quebrar e cortar pelo caminho.
 func _poe_brindes() -> void:
@@ -409,6 +412,21 @@ func _lacuna(p: Dictionary) -> void:
 	alvo_x = INF; if p.has("voz"): Game.hud.voz.ja(p.voz[0], p.voz[1])
 	await _pinta_lacuna(g)
 
+## Atravessar um braço do mar de baixo. {id, itens (SandDive.enche), sai: 1 ou -1 (a boca que vale), conchas: quantas a história pede, falas: {"entra": .., "1": .., "falta": ..}}
+func _mergulho(p: Dictionary) -> void:
+	var c: SandDive = _lacunas()[p.id]; var j := Game.jogador; var lado: float = p.get("sai", 1.0); c.enche(p.get("itens", [])); c.quer_sair = lado; if lado > 0.0 and _muro < c.b + 5.0: _muro = c.b + 5.0; _limites()
+	var disse := {}; var falas: Dictionary = p.get("falas", {})
+	var conta := func(n: int) -> void: var k := str(n); if falas.has(k) and not disse.has(k): disse[k] = true; Game.hud.voz.ja(falas[k][0], falas[k][1])
+	c.pegou.connect(conta); var precisa: int = p.get("conchas", 0)
+	while is_inside_tree():
+		alvo_x = c.bocas()[0 if lado > 0.0 else 1]; while is_inside_tree() and not c.dentro: await get_tree().physics_frame
+		alvo_x = INF; if falas.has("entra") and not disse.has("entra"): disse.entra = true; Game.hud.voz.ja(falas.entra[0], falas.entra[1])
+		var s: float = await c.saiu; if s == lado and c.conchas >= precisa: break
+		if s == lado: if falas.has("falta"): Game.hud.voz.ja(falas.falta[0], falas.falta[1])
+		if s == lado: lado = -lado; c.quer_sair = lado; lado = -lado                       # volta por onde veio, para buscar o que falta
+	c.pegou.disconnect(conta); alvo_x = INF
+	for q: Array in p.get("leva", []): _muda_gente([q[0], j.global_position.x - lado * float(q[1]), q[2], lado])
+
 func _pinta_lacuna(g: Node3D) -> void:
 	var luta := em_luta; _pintando = true; Game.hud.oferece(""); entra_cena(); Game.hud.cala(); rito.sozinho = Game.auto
 	if luta: _para_tudo(true)                                                              # no meio da luta, o mundo espera a pincelada
@@ -443,16 +461,18 @@ func _apaga_acesas() -> void:
 ## As outras estão pelo caminho: de perto aparece o convite, e só pinta (ou abre) quem quiser.
 func _confere_ofertas() -> void:
 	var j := Game.jogador; if passeio.ativo and alvo_x != INF and absf(j.global_position.x - alvo_x) < 0.9: passeio.desce()                       # a história o esperava aqui, a pé
-	if j == null or mundo == null or passeio.ativo: return
+	if j == null or mundo == null or passeio.ativo or mergulho: return
 	var g: Node3D = null; var f: Node3D = null; var h := Game.hud; var l: Node3D = null; var r := pegadas.ao_alcance(j.global_position) if not _em_cena and not em_luta and j.livre() else {}
 	if not _em_cena and sala == null and j.livre() and j.is_on_floor() and not (em_luta and is_instance_valid(chefe_e) and chefe_e.rendido):
 		for q: Node3D in _lacunas().values(): if not q.feita and not q.d.get("historia", q.que == "ponte") and _alcanca(q, j.global_position) and (not em_luta or brindes.get("lacunas", {}).get(q.id, {}).get("na_luta", false)): g = q; break
 		l = noite.ao_alcance(j.global_position)
 		if g == null and l == null and not em_luta: for q: Node3D in fechaduras().values(): if not q.feita and q.perto(j.global_position): f = q; break
 	var abre: bool = f != null and f.pode(); var sai := explorando and not _em_cena and g == null and f == null and absf(j.global_position.x - float(roteiro.depois.porta)) < 2.4; if f: _viu(f, abre)
-	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); h.oferece(convite_extra if convite_extra != "" else noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "Montar" if passeio.pode() and not Game.auto else "", f.abre if abre and f.abre != "pincel" else "")
+	h.falta(noite.o_que_falta(l) if l else o_que_falta(f) if f and not abre else "", f.abre if f else ""); var mar: SandDive = mundo.deserto.canal_em(j.global_position) if mundo.deserto and not _em_cena and not em_luta and sala == null and j.livre() and j.is_on_floor() else null
+	h.oferece(convite_extra if convite_extra != "" else "Mergulhar" if mar else noite.convite(l) if l else "Pintar" if g or not r.is_empty() else String(Game.ajuste.fechaduras.abre) if abre else String(roteiro.depois.sair) if sai else "Montar" if passeio.pode() and not Game.auto else "", f.abre if abre and f.abre != "pincel" else "")
 	if _pintando or convite_extra != "" or not Input.is_action_just_pressed("usar"): return
-	if not r.is_empty(): pegadas.escolhe(r)
+	if mar: mar.mergulha()
+	elif not r.is_empty(): pegadas.escolhe(r)
 	elif l: noite.pinta(l)
 	elif g: _pinta_lacuna(g)
 	elif abre: _abre_fechadura(f)

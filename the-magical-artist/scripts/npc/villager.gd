@@ -29,13 +29,13 @@ var na_garupa := false                          # vai montado: quem o leva é a 
 ## ---- movimentos (tools/arte/movimentos.py). Os braços do desenho e os que gesticulam moram no mesmo modelo; o osso com tamanho zero esconde o par que não está em uso.
 const BRACOS_DO_DESENHO := ["parado", "ouve", "vira", "acorda", "garupa", "garupa_ri"]
 const DESENHO_TAMBEM := {"mapeiro": ["anda"]}      # o mapeiro anda lendo o mapa do desenho
-const VAIVEM := ["parado", "fala", "feliz", "comemora", "anda", "corre", "ouve", "medo", "triste", "sentado"]
+const VAIVEM := ["parado", "fala", "feliz", "comemora", "anda", "corre", "ouve", "medo", "triste", "sentado", "le"]
 const FALAS := ["fala1", "fala2", "fala3"]
-const OCIOSO := {"menino": ["parado2", "parado2", "pula", "soca"], "menina": ["parado2", "ajeita", "inclina", "pinta"], "mapeiro": ["parado2", "parado2", "oculos", "coca", "mochila"], "guardiao": ["parado2", "parado2", "bate"]}      # o jeito de cada um quando ninguém pede nada
+const OCIOSO := {"kellan": ["parado2", "le"], "menino": ["parado2", "parado2", "pula", "soca"], "menina": ["parado2", "ajeita", "inclina", "pinta"], "mapeiro": ["parado2", "parado2", "oculos", "coca", "mochila"], "guardiao": ["parado2", "parado2", "bate"]}      # o jeito de cada um quando ninguém pede nada
 const OUTRO_NOME := {"feliz": "comemora", "comemora": "feliz"}
 const CARAS := ["pisca", "ri", "fala_a", "fala_b", "triste"]
 const CARA_DO_GESTO := {"comemora": ["ri", "fala_b"], "pula": ["ri", ""], "triste": ["", "triste"], "medo": ["", "triste"], "susto": ["", "fala_a"], "soca": ["", "fala_a"], "garupa_ri": ["ri", "fala_b"], "ri": ["ri", "fala_b"], "vende": ["", ""], "coca": ["", "triste"], "bate": ["", ""]}
-const CORRE := {"guardiao": 2.0}                 # m/s em que o pé da corrida não escorrega; os outros, 2,94
+const CORRE := {"kellan": 3.15, "guardiao": 2.0}                 # m/s em que o pé da corrida não escorrega; os outros, 2,94
 const RECUO := 0.10                             # m/s dos passinhos de quem está com medo
 var _ossos := {}                                # "cruz", "solto" e as caras: nome -> osso
 var _cara := ["-", "-"]                         # olhos e boca à mostra
@@ -172,7 +172,7 @@ func centro() -> Vector3: return global_position + Vector3(0, alto * 0.6, 0)
 func cabeca() -> Vector3: return global_position + Vector3(0, alto * 0.86, 0)
 
 ## Quem tem o movimento de andar pisa de verdade; os outros ainda vão balançando o corpo.
-const PASSO := {"menino": 1.13, "menina": 1.13, "mapeiro": 1.04, "guardiao": 0.69}     # m/s em que o pé não escorrega (tools/arte/movimentos.py, passo)
+const PASSO := {"kellan": 1.12, "menino": 1.13, "menina": 1.13, "mapeiro": 1.04, "guardiao": 0.69}     # m/s em que o pé não escorrega (tools/arte/movimentos.py, passo)
 func _balanca(v: float) -> void:
 	if ap and ap.has_animation("anda"):
 		var qual := "corre" if v > _passada * (1.42 if _clip == "corre" else 1.70) and ap.has_animation("corre") else "anda"; _sentado = false; _gesto = ""
