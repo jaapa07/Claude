@@ -1,0 +1,9 @@
+extends StoryScene
+## No meio da luta, o amigo se joga na frente de um golpe. A ferida não sangra: solta uma folha. passo: {quem, falas}
+func _cena(p: Dictionary) -> void:
+	var v: Villager = m.gente[p.quem]; var e := m.chefe_e; e.segura = true; var l := signf(e.global_position.x - j.global_position.x); if l == 0.0: l = 1.0
+	var o := j.global_position; e.global_position.x = clampf(o.x + l * 4.6, e.arena.x + e.raio, e.arena.y - e.raio); v.segue(0.0); v.poe(Vector3(o.x - l * 2.4, chao(o.x), 0.2), l); j.vira(e.global_position); cam.cena(o + Vector3(l * 1.4, 1.5, 6.8), o + Vector3(l * 1.4, 1.35, 0), 0.6, 40.0)
+	if e is BigBoss: (e as BigBoss).toca((e as BigBoss).d.get("cena_golpe", "parado"), 0.15); Sound.toca("puxa_ar", 0.0, 0.7)
+	await espera(0.5); v.corre(o.x + l * 1.2); hud.voz.ja(p.quem, "Atrás de mim!"); await espera(0.65); v._para(); v.gesto("susto"); Game.congela(0.2, 0.08); Sound.toca("pancada"); cam.treme(1.0); fx.clarao(v.centro(), 3.4, 0.3, 1.4, 1.6)
+	for k in 9: var n := quadro(UiKit.tx("papel_nota.webp"), Vector2(0.14, 0.2)); Game.nivel.add_child(n); n.global_position = v.centro(); var tw := n.create_tween().set_parallel(); var q := v.centro() + Vector3(randf_range(-1.4, 1.4), randf_range(-0.6, 1.3), randf_range(0.2, 0.9)); tw.tween_property(n, "global_position", q, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD); tw.tween_property(n, "rotation:z", randf_range(-5, 5), 1.2); tw.chain().tween_property(n, "scale", Vector3.ONE * 0.02, 0.5); tw.chain().tween_callback(n.queue_free)
+	v.poe(Vector3(o.x + l * 0.7, chao(o.x), 0.1), l); v.gesto("medo", 90.0); await espera(0.8); cam.cena(v.global_position + Vector3(0.6 * l, 1.4, 3.6), v.global_position + Vector3(0, 1.1, 0), 0.9, 38.0); await falas(p.falas); hud.cala(); v._para(); v.corre(o.x - l * 5.0); e.segura = false; e.muda("espera")
