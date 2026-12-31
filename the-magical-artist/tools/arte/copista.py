@@ -89,6 +89,7 @@ def monta(nome):
             a = E.cv2_dentro(p['rosto'], q); r = (a & (V[:, 2] > np.percentile(V[a, 2], 55) - 14)).astype(float); m = A.vizinhos(F, len(V)); g = np.maximum(np.asarray(m.sum(1)).ravel(), 1)
             for _ in range(8): r = r * .5 + .5 * (m @ r) / g
             V = A.suave(V, F, 45, .5, 0, np.clip(r * 1.6 - .6, 0, 1)[:, None])
+        if 'molda' in p: V = p['molda'](V, q)                 # acerto de relevo próprio da peça
         if 'sai' in p: V, F, q = A.corta(V, F, q, ~E.cv2_dentro(p['sai'], q), .004)
         if 'fica' in p: V, F, q = A.corta(V, F, q, E.cv2_dentro(p['fica'], q))
         if 'chifre' in p:                                      # o volume abre a ponta do chifre em dedos: ele é um tubo liso, no lugar do desenho

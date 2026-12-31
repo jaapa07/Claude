@@ -9,6 +9,7 @@ Feitos por `tools/arte/mundo2*.py`. Quem escreve os capítulos lê aqui os nomes
 | Escorpião de Nanquim | `assets/creatures/escorpiao` | 2,95 m até a cauda | 11.392, 6.265 | pronto |
 | Capitão | `assets/creatures/capitao` | 2,40 m (3,0 m na escala 1,25) | 11.957, 6.575, 4.064 | pronto |
 | Guardião Rasgado | `assets/creatures/rasgado` | 4,60 m (6,4 m na escala 1,4) | 11.621, 6.390 | pronto |
+| Dylan | `assets/characters/moradores/dylan` | 1,45 m | 12.576, 6.912, 4.030 | pronto |
 
 ## Sakray na água
 O `.glb` dele não mudou. `nadar` e `boiar` estão em `data/sakray_gestos.json`, junto da corrida nova; use `corpo.base("nadar")` como qualquer outro. Os oito que já existiam ficaram idênticos.
@@ -96,3 +97,13 @@ Já ligado: ficha `rasgado`, `data/enemies/rasgado.tres` (vida 1700, escala 1,4,
 | `rasga`, `refaz` | 2,4 / 2,8 | as duas metades de `remenda`, soltas, para cena |
 | `soco` | 2,2 | reserva: soco direto, acerta de 1,05 a 1,18 |
 | `tonto` (laço), `dano`, `morre` | 2,8 / 0,7 / 3,6 | tonto é de joelhos; morre termina deitado, com as páginas no chão |
+
+## Dylan (morador)
+Para usar: em `data/elenco.json`, tire o `"modelo": "menino"` da linha dele (sem o campo, o jogo procura o arquivo com o nome do personagem). Tem cacos nos três estados e as cinco caras (`pisca`, `ri`, `fala_a`, `fala_b`, `triste`). Todos os movimentos de morador, e mais dois:
+
+| Movimento | s | O que é |
+|---|---|---|
+| `parado2` | 3,6 | leva a mão em concha ao ouvido esquerdo, de 0,7 a 2,9 |
+| `oculos` | 2,6 | leva a mão aos óculos da testa, de 0,6 a 1,9 (para a cena "Eu tenho óculos!") |
+
+Anda a 0,97 m/s e corre a 2,57 m/s. A concha fica pendurada no cinto e não sai de lá.

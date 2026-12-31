@@ -163,12 +163,17 @@ def gig():
     h = cv2.cvtColor(im.astype(np.float32), cv2.COLOR_RGB2HSV); luz = M2.aceso(im) * .8; luz[1024:] = 0; luz[1024:, 256:384] = .55; return pecs, im, O, V, M2.BICHOS, luz
 
 # ================================================================ Dylan
+def baixa_bracos(m, g):
+    """O desenho tem os braços abertos: em descanso eles caem mais perto do corpo. O braço que faz o gesto fica como está."""
+    so = dict(fala1='R', fala2='R', fala3='R', aponta='R', comemora='R', parado2='R', oculos='L', susto='', medo='', guarda='', saca='', embainha='', luta1='', luta2='').get(m.qual, 'RL')
+    for la in so: m.r['arm_' + la] = rz(np.full(m.n, -g if la == 'L' else g)) @ m.r['arm_' + la]
 def dyl():
     import mundo2_gente as MG
+    prende = lambda m, nome: baixa_bracos(m, 13)
     def extra(O, V):
-        m = Gente('dyl', 3.6); S = m.S; o = m.K(0, 1, 1, 1, 0, em=(0, .2, .5, .8, 1)); m.corpo(y=-.008 - .01 * o); m.tronco(x=3 * o, y=6 * o); m.olha(x=4 * o, y=14 * o, z=9 * o); m.repouso(.6); D = (.10, -.96, .10); m.mao('L', [(0, D), (.7, (-.10, .22, .42)), (2.9, (-.10, .23, .42)), (3.6, D)], polo=(1., -.5, 0), dedo=[(0, (0, -1, .1)), (.7, (-.3, .95, .1)), (2.9, (-.3, .95, .1)), (3.6, (0, -1, .1))]); m.pes(); O['parado2'] = m.fim()      # põe a concha no ouvido
-        m = Gente('dyl', 2.6); o = m.K(0, 1, 1, .2, 0); m.corpo(y=-.008); m.tronco(x=-3 * o); m.olha(x=-6 * o, y=m.K(0, 8, -8, 0)); m.repouso(.6); m.mao('R', [(0, D), (.6, (-.14, .52, .40)), (1.9, (-.14, .53, .40)), (2.6, D)], polo=(1., -.3, 0), dedo=[(0, (0, -1, .1)), (.6, (-.6, .8, .1)), (1.9, (-.6, .8, .1)), (2.6, (0, -1, .1))]); m.pes(); O['oculos'] = m.fim()
-    pecs, im, O, V = MG.morador('dyl', dict(calma=1.1, passada=.30, dur_anda=.88, dur_corre=.58, festa=1.1), extra); return pecs, im, O, V, M2.GENTE, None
+        m = Gente('dyl', 3.6); m.qual = 'parado2'; S = m.S; o = m.K(0, 1, 1, 1, 0, em=(0, .2, .5, .8, 1)); m.corpo(y=-.008 - .01 * o); m.tronco(x=3 * o, y=6 * o); m.olha(x=4 * o, y=14 * o, z=9 * o); m.repouso(.6); D = (.10, -.96, .10); m.mao('L', [(0, D), (.7, (.10, .34, .13)), (2.9, (.10, .35, .13)), (3.6, D)], polo=(1., -.5, 0), dedo=[(0, (0, -1, .1)), (.7, (-.45, .85, .1)), (2.9, (-.45, .85, .1)), (3.6, (0, -1, .1))]); m.pes(); prende(m, 0); O['parado2'] = m.fim()      # põe a concha no ouvido
+        m = Gente('dyl', 2.6); m.qual = 'oculos'; o = m.K(0, 1, 1, .2, 0); m.corpo(y=-.008); m.tronco(x=-3 * o); m.olha(x=-6 * o, y=m.K(0, 8, -8, 0)); m.repouso(.6); m.mao('R', [(0, D), (.6, (-.14, .52, .40)), (1.9, (-.14, .53, .40)), (2.6, D)], polo=(1., -.3, 0), dedo=[(0, (0, -1, .1)), (.6, (-.6, .8, .1)), (1.9, (-.6, .8, .1)), (2.6, (0, -1, .1))]); m.pes(); prende(m, 0); O['oculos'] = m.fim()
+    pecs, im, O, V = MG.morador('dyl', dict(calma=1.1, passada=.30, dur_anda=.88, dur_corre=.58, festa=1.1, prende=prende), extra); return pecs, im, O, V, M2.GENTE, None
 
 # ================================================================ Sigrid e a katana
 K0 = dict(cabo=A(.165, .975, .115), d=uni(A(.10, -.40, -.91)))    # na bainha: onde fica a guarda e para onde aponta a lâmina
@@ -176,11 +181,13 @@ def katana():
     d = K0['d']; g = K0['cabo']; lado = uni(np.cross(d, A(0, 1., 0))); fio_ = uni(np.cross(lado, d)); P0 = lambda t, h: g + d * t + fio_ * h; q = lambda P: np.stack([(P - g) @ d, (P - g) @ fio_, (P - g) @ lado], -1)
     def cx(a, b): L = np.stack([a, b]); return L.min(0) - .10, L.max(0) + .10
     arco = lambda t: .035 * (t / .70)**2
-    def lam(P): Q = q(P); t = Q[..., 0]; h = Q[..., 1] - arco(np.clip(t, 0, .7)); w = np.interp(t, [0, .62, .70], [.017, .015, .001]); return np.maximum(np.maximum(np.abs(h) - w, np.abs(Q[..., 2]) - .0045 * np.clip((h + w) / w * .7 + .25, .2, 1)), np.maximum(-t, t - .70))
     def cab(P): Q = q(P); t = Q[..., 0]; return np.minimum(np.maximum(np.hypot(Q[..., 1], Q[..., 2] * 1.35) - .0165 - .0025 * np.cos(t * 180), np.maximum(t, -t - .25)), np.maximum(np.hypot(Q[..., 1], Q[..., 2]) - .042, np.abs(t) - .006))
-    def bai(P): Q = q(P); t = Q[..., 0]; h = Q[..., 1] - arco(np.clip(t, 0, .7)); return np.maximum(np.hypot(h, Q[..., 2] * 1.5) - .024 - .003 * (np.abs(t - .05) < .02) - .003 * (np.abs(t - .16) < .02), np.maximum(.012 - t, t - .73))
-    lo, hi = cx(g - d * .26, g + d * .74); r = []
-    for n, f, tri in (('lamina', lam, 110), ('cabo', cab, 220), ('bainha', bai, 200)): s = esculpida(f, lo, hi, tri); Q = q(s['p']); s['uv'] = np.stack([np.clip(.5 + Q[:, 1] * 9, .03, .97), np.clip((Q[:, 0] + .26) / 1.0, .02, .98)], 1); r.append((n, s))
+    def tubo(ts, sec):
+        """Seções (altura, largura) ao longo da lâmina: liso, sem degrau de grade."""
+        a = np.stack([np.stack([g + d * t + fio_ * (arco(np.clip(t, 0, .7)) + h) + lado * w for h, w in c]) for t, c in zip(ts, sec)]); n, m = a.shape[:2]; f = [x for i in range(n - 1) for k in range(m) for x in ((i * m + k, i * m + (k + 1) % m, i * m + m + k), (i * m + (k + 1) % m, i * m + m + (k + 1) % m, i * m + m + k))] + [(0, k + 1, k) for k in range(1, m - 1)] + [((n - 1) * m, (n - 1) * m + k, (n - 1) * m + k + 1) for k in range(1, m - 1)]; v = a.reshape(-1, 3); f = np.array(f); N = normais(v, f); f = f if np.einsum('ij,ij->', N, v - np.repeat(a.mean(1), m, 0)) > 0 else f[:, ::-1]; return dict(p=v, f=f, n=normais(v, f))
+    tl = np.r_[np.linspace(-.004, .62, 11), .665, .70]; wl = np.interp(tl, [0, .62, .665, .70], [.0165, .0145, .011, .0012]); lamina = tubo(tl, [((-w, 0), (-w * .1, .0042 * w / .016), (w, .0022 * w / .016), (w, -.0022 * w / .016), (-w * .1, -.0042 * w / .016)) for w in wl])
+    c8 = [(np.cos(a), np.sin(a) * .66) for a in np.arange(8) * np.pi / 4]; tb = np.r_[.012, .03, .032, .06, .062, np.linspace(.15, .70, 8), .73]; rb = np.r_[.026, .026, .023, .023, .021, np.linspace(.021, .018, 8), .014]; bainha = tubo(tb, [[(h * w, l * w) for h, l in c8] for w in rb]); lo, hi = cx(g - d * .26, g + d * .01); r = []
+    for n, s in (('lamina', lamina), ('cabo', esculpida(cab, lo, hi, 260)), ('bainha', bainha)): Q = q(s['p']); s['uv'] = np.stack([np.clip(.5 + Q[:, 1] * 9 if n != 'lamina' else .5 + (Q[:, 1] - arco(np.clip(Q[:, 0], 0, .7))) * 24, .03, .97), np.clip((Q[:, 0] + .26) / 1.0, .02, .98)], 1); r.append((n, s))
     return r
 def poe_katana(m, s, X=None, D=None, F=None):
     """s: 0 na bainha, 1 na mão. X: lugar da guarda, D: rumo da lâmina, F: rumo do lado das costas da lâmina (tudo no mundo)."""
@@ -190,9 +197,24 @@ def poe_katana(m, s, X=None, D=None, F=None):
 def sig():
     import mundo2_gente as MG
     tinta_k = np.zeros((256, 64, 3), np.float32); tinta_k[:] = A(.80, .84, .94); tinta_k[:, :26] = A(.52, .56, .78); tinta_k[:64] = A(.20, .13, .34); tinta_k[4:62:14, 10:54] = A(.62, .52, .86); tinta_k[60:72] = A(.78, .62, .30); bai_ = np.zeros((256, 64, 3), np.float32); bai_[:] = A(.13, .09, .22); bai_[:, 38:46] = A(.36, .24, .62); bai_[70:84] = A(.70, .56, .28)
+    # rabo de cavalo: mechas em volta de um fio que sobe, dobra e cai pelas costas; três ossos que o vento leva
+    fio_k = [A(0, 1.660, -.070), A(-.015, 1.735, -.135), A(-.035, 1.690, -.225), A(-.055, 1.540, -.265), A(-.060, 1.360, -.262), A(-.045, 1.190, -.235), A(-.030, 1.060, -.215)]
+    def rabo(tr):
+        rg = np.random.default_rng(8); base_ = np.array(fio_k); gr = [.034, .050, .064, .068, .058, .034, .004]
+        def campo(P):
+            s = fio(P, fio_k, gr)
+            for i in range(9): an = i * 2.4; o_ = A(np.cos(an), .15 * np.sin(an), np.sin(an)); L_ = [c + o_ * g * .80 * (1 + .25 * np.sin(j * 1.7 + i)) for j, (c, g) in enumerate(zip(base_, gr))]; L_[-1] = base_[-1] + o_ * .030 + A(0, rg.uniform(-.05, .12), 0); s = smin(s, fio(P, L_, [.012, .017, .021, .022, .019, .011, .002]), .007)
+            return s
+        x = esculpida(campo, base_.min(0) - .11, base_.max(0) + .11, 900); L = 256; I = np.zeros((L, 128, 3), np.float32); u = np.linspace(0, 1, 128)[None]; y = np.linspace(0, 1, L)[:, None]; m = .5 + .5 * np.sin(u * 46 + 2.2 * np.sin(y * 5) + 1.4 * np.sin(u * 17)); I[:] = A(.105, .065, .20); I += m[..., None] ** 3 * A(.13, .08, .25) * .8; I += (np.exp(-((y - .27 - .02 * np.sin(u * 40)) / .05) ** 2) * m)[..., None] * A(.26, .20, .50); tr['rabo'] = np.clip(I, 0, 1)
+        d = np.stack([np.linalg.norm(x['p'] - c, axis=1) for c in base_], 1); t = np.argmin(d, 1); b_ = base_[np.minimum(t + 1, 6)] - base_[np.maximum(t - 1, 0)]; T = t + np.einsum('ij,ij->i', x['p'] - base_[t], b_) / np.maximum((b_ ** 2).sum(1), 1e-9) * 2; T = np.clip(T / 6, 0, 1); x['uv'] = np.stack([np.clip((np.arctan2(x['n'][:, 0], -x['n'][:, 2]) / np.pi * .5 + .5), .02, .98), .02 + .96 * T], 1)
+        w1, w2, w3 = ss(.0, .16, T), ss(.36, .56, T), ss(.66, .88, T); x['W'] = dict(head=1 - w1, rabo1=w1 - w2 * w1, rabo2=w1 * w2 * (1 - w3), rabo3=w1 * w2 * w3); x['traco'] = np.full(len(x['p']), .35); x['ao'] = np.clip(.55 + .6 * np.linalg.norm(x['p'] - base_[t], axis=1) / .07, .5, 1); return x
     def pecas(esc, base, tr):
-        osso('sig', 'katana', 'root', K0['cabo'], K0['cabo'] + K0['d'] * .6); tr['aco'] = tinta_k; tr['bainha'] = bai_; return [(('bainha' if n == 'bainha' else 'aco'), x, 'hips' if n == 'bainha' else 'katana') for n, x in katana()]
-    def prende(m, nome): poe_katana(m, 0.)
+        for b, pai, i in (('rabo1', 'head', 0), ('rabo2', 'rabo1', 2), ('rabo3', 'rabo2', 4)): osso('sig', b, pai, fio_k[i], fio_k[i + 2])
+        osso('sig', 'katana', 'root', K0['cabo'], K0['cabo'] + K0['d'] * .6); tr['aco'] = tinta_k; tr['bainha'] = bai_; return [('rabo', rabo(tr), dict())] + [(('bainha' if n == 'bainha' else 'aco'), x, 'hips' if n == 'bainha' else 'katana') for n, x in katana()]
+    def balanca(m):
+        k = max(1, round(m.dur / 2.2)); v = 1 + 6 * m.vento; f_ = 2 if m.qual in ('anda', 'corre') else k; d = np.gradient(m.d[:, 2]) * m.n / m.dur if not m.ciclo else np.zeros(m.n)
+        for i, b in enumerate(('rabo1', 'rabo2', 'rabo3')): m.gira(b, x=(3 + 2.2 * i) * (m.S(f_, -.10 * i) * .5 * v + (1.6 if m.qual == 'corre' else .35 if m.qual == 'anda' else 0)) + np.clip(d * 9, -14, 14), z=(2 + 1.6 * i) * m.S(k if f_ == k else 1, -.12 * i + .2) * v * .7)
+    def prende(m, nome): baixa_bracos(m, 14); balanca(m); poe_katana(m, 0.)
     def espada(m, X, D, F, s=1., esq=1.):
         """Duas mãos no cabo. X: guarda, no rumo do peito a partir do meio dele (metros)."""
         G, P = m.fk(); R = G['chest']; X = P['chest'] + ap(R, vec(X, m.n)); D = uni(ap(R, vec(D, m.n))); F = ap(R, vec(F, m.n)); G2, P2 = m.fk(); s = val(s, m.n); casa = P['hips'] + ap(G['hips'], K0['cabo'] - m.pos['hips']); kd = ss(0, 1, s)[:, None]; X_ = casa * (1 - kd) + X * kd; D_ = uni(ap(G['hips'], K0['d']) * (1 - kd) + D * kd)
@@ -202,7 +224,7 @@ def sig():
     BASE_R, BASE_L = (-.03, 0, -.14), (.02, 0, .15); GX, GD, GF = A(.0, -.20, .36), A(.05, .42, .90), A(0, .9, -.42)
     def extra(O, V):
         def novo(n, d, c=False): m = Gente('sig', d, c); m.qual = n; return m
-        def ok(m): O[m.qual] = m.fim()
+        def ok(m): balanca(m); O[m.qual] = m.fim()
         m = novo('guarda', 2.4, True); S = m.S; m.corpo(x=.008 * S(1, .2), y=-.075 + .006 * S(1), giro=-14, incl=1); m.tronco(x=5 + 1.2 * S(1, .1), y=2); m.olha(x=3, y=0); espada(m, GX + np.stack([.004 * S(1), .008 * S(1, .1), 0 * m.u], 1), GD, GF); m.pes(R=BASE_R, L=BASE_L); ok(m)
         # saca: mão no cabo, corpo baixo (aviso até 0,55), um corte só de baixo para cima e para o lado, 0,62 a 0,74
         m = novo('saca', 1.5); e = (0, .20, .37, .42, .49, .72, 1); k = lambda *a: m.K(*a, em=e); ch = lambda *a: m.k(*[(t * m.dur, A(*x)) for t, x in zip(e, a)]); m.corpo(y=k(-.01, -.13, -.15, -.12, -.11, -.09, -.075), z=k(0, -.03, -.05, .12, .16, .10, 0), giro=k(0, 22, 26, -22, -32, -22, -14), incl=k(0, 8, 9, 5, 3, 2, 1)); m.tronco(x=k(1, 13, 15, 5, 0, 3, 5), y=k(0, 18, 22, -20, -30, -10, 2)); m.olha(x=2); s = k(0, 0, 0, .75, 1, 1, 1).clip(0, 1); pre = ss(0, .16, m.u)

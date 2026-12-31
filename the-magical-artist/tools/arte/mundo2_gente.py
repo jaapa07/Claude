@@ -83,13 +83,14 @@ def caras(nome, corpo, img, esc, base):
     for t in ('pisca', 'ri', 'fala_a', 'fala_b', 'triste'):
         ossos.append('r_' + t); ob = [(x - w * 1.25, y - h * 1.35, x + w * 1.25, y + h * 1.35) for x, y, w, h in J['olhos']] if t in ('pisca', 'ri') else [(J['boca'][0] - J['boca'][2] * 1.6, J['boca'][1] - J['boca'][2] * .95, J['boca'][0] + J['boca'][2] * 1.6, J['boca'][1] + J['boca'][2] * .95)] if 'boca' in J else []
         if not ob: continue
-        cx = (min(o[0] for o in ob), min(o[1] for o in ob), max(o[2] for o in ob), max(o[3] for o in ob)); I = tira(cx, olho(t) if t in ('pisca', 'ri') else boca(t)); tiras[t] = I; c = q[f].mean(1); dentro = np.zeros(len(f), bool); fr = (corpo['k'][f[:, 0]] == 1) & (n[f].mean(1)[:, 2] > .15); pz = corpo['p'][f].mean(1)[:, 2]; fr &= pz > np.percentile(pz[fr & (np.abs(c[:, 0] - (cx[0] + cx[2]) / 2) < 30) & (c[:, 1] > cx[1]) & (c[:, 1] < cx[3])], 20)
-        for o in ob: dentro |= fr & (q[f][:, :, 0].max(1) > o[0]) & (q[f][:, :, 0].min(1) < o[2]) & (q[f][:, :, 1].max(1) > o[1]) & (q[f][:, :, 1].min(1) < o[3])
-        # recorta em quadradinhos para a borda do retalho cair exata
-        import itertools
-        from scipy.interpolate import LinearNDInterpolator
-        F = f[dentro]; u = np.unique(F); Zi = LinearNDInterpolator(q[u], corpo['p'][u]); Ni = LinearNDInterpolator(q[u], n[u]); PP, NN, UV, FF = [], [], [], []; base_ = 0
-        for o in ob: g = np.stack(np.meshgrid(np.linspace(o[0], o[2], 9), np.linspace(o[1], o[3], 6)), -1).reshape(-1, 2); p3, n3 = Zi(g), Ni(g); ok = np.isfinite(p3).all(1) & np.isfinite(n3).all(1); idx = np.arange(54).reshape(6, 9); qd = [(idx[a, b], idx[a + 1, b], idx[a, b + 1]) for a in range(5) for b in range(8)] + [(idx[a, b + 1], idx[a + 1, b], idx[a + 1, b + 1]) for a in range(5) for b in range(8)]; qd = np.array([x for x in qd if ok[list(x)].all()]).reshape(-1, 3); PP.append(np.nan_to_num(p3)); NN.append(uni(np.nan_to_num(n3) + A(0, 0, 1e-3))); UV.append(np.stack([(g[:, 0] - cx[0]) / (cx[2] - cx[0]), (g[:, 1] - cx[1]) / (cx[3] - cx[1])], 1)); FF.append(qd + base_); base_ += 54
+        cx = (min(o[0] for o in ob), min(o[1] for o in ob), max(o[2] for o in ob), max(o[3] for o in ob)); I = tira(cx, olho(t) if t in ('pisca', 'ri') else boca(t)); tiras[t] = I
+        # o retalho assenta sobre o que se vê de frente (rosto e franja), medido num mapa de profundidade: a borda cai exata
+        from pincel import raster
+        from scipy.ndimage import map_coordinates
+        PP, NN, UV, FF = [], [], [], []; base_ = 0; e_ = 4.
+        for o in ob:
+            X0, Y0 = o[0] - 3, o[1] - 3; lw, lh = int((o[2] - o[0] + 6) * e_), int((o[3] - o[1] + 6) * e_); zt, tt, _ = raster((q[:, 0] - X0) * e_, (q[:, 1] - Y0) * e_, corpo['p'][:, 2], f, lh, lw); cheio = tt >= 0; zt = np.where(cheio, zt, np.median(zt[cheio])).astype(np.float32); zt = cv2.GaussianBlur(cv2.medianBlur(zt, 5), (0, 0), 2.); M_ = np.linalg.lstsq(np.c_[q, np.ones(len(q))], corpo['p'][:, :2], rcond=None)[0]
+            nx, ny = 13, 8; g = np.stack(np.meshgrid(np.linspace(o[0], o[2], nx), np.linspace(o[1], o[3], ny)), -1).reshape(-1, 2); z_ = map_coordinates(zt, [(g[:, 1] - Y0) * e_, (g[:, 0] - X0) * e_], order=1); p3 = np.c_[np.c_[g, np.ones(len(g))] @ M_, z_]; idx = np.arange(nx * ny).reshape(ny, nx); qd = np.array([x for a in range(ny - 1) for b in range(nx - 1) for x in ((idx[a, b], idx[a + 1, b], idx[a, b + 1]), (idx[a, b + 1], idx[a + 1, b], idx[a + 1, b + 1]))]); n3 = normais(p3, qd); n3 = n3 * np.sign(n3[:, 2:]); PP.append(p3); NN.append(uni(n3 * .5 + A(0, 0, .6))); UV.append(np.stack([(g[:, 0] - cx[0]) / (cx[2] - cx[0]), (g[:, 1] - cx[1]) / (cx[3] - cx[1])], 1)); FF.append(qd + base_); base_ += nx * ny
         P, N = np.concatenate(PP), np.concatenate(NN); FF = np.concatenate(FF)
         if len(FF): FF = FF if normais(P, FF)[np.unique(FF)][:, 2].mean() > 0 else FF[:, ::-1]; us, i = np.unique(FF, return_inverse=True); l.append((t, dict(p=P[us] + N[us] * .0016 + A(0, 0, .0012), n=N[us], uv=np.concatenate(UV)[us], f=i.reshape(-1, 3), W={'r_' + t: np.ones(len(us))}, traco=np.zeros(len(us)), ao=np.ones(len(us)))))
     return l, tiras, ossos
@@ -110,7 +111,7 @@ def morador(nome, jeito, extra=None, pecas=None):
     tr = {t: cv2.resize(I, (128, 64), interpolation=cv2.INTER_AREA) for t, I in tiras.items()}; tr = {t: cv2.resize(I, (128, 256), interpolation=cv2.INTER_CUBIC) for t, I in tr.items()}; mais = pecas(esc, base, tr) if pecas else []
     img, conta = M2.folha_unica(img, tr) if tr else (cv2.resize(img, (1024, 1024), interpolation=cv2.INTER_AREA), {'corpo': lambda u: u}); corpo['uv'] = conta['corpo'](corpo['uv']); ro = None
     if 'cara' in J: ro = (corpo['k'] == 1) & E_.cv2_dentro(J['cara']['rosto'], corpo['q']) & (corpo['n'][:, 2] > .05)
-    todos = [corpo] + [dict(x, uv=conta[t](x['uv'])) for t, x in l] + [M2.rigida(x, o, conta[t], 1., A(0, 0, 0), .3) if isinstance(o, str) else x for t, x, o in mais]
+    todos = [corpo] + [dict(x, uv=conta[t](x['uv'])) for t, x in l] + [M2.rigida(x, o, conta[t], 1., A(0, 0, 0), .3) if isinstance(o, str) else dict(x, uv=conta[t](x['uv'])) for t, x, o in mais]
     ks = ('p', 'n', 'uv', 'f', 'W', 'ao', 'traco'); g = M2.cola(*[{k: x[k] for k in ks} for x in todos])
     if J.get('cacos'): n_ = len(g['p']); m = np.zeros(n_, bool); m[:len(corpo['p'])] = False if ro is None else ro; b0 = len(corpo['p']); m[b0:b0 + sum(len(x['p']) for _, x in l)] = True; g = estilhaca(g, nome, rosto=m)
     O, V = M2.pessoa(nome, jeito)
