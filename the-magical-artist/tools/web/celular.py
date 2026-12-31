@@ -5,7 +5,7 @@ import glob, os, re, sys
 from PIL import Image
 os.chdir(sys.argv[1]); antes = depois = 0
 FICA = re.compile(r'(characters/sakray/sakray_rosto|ui/|story/|parchment/)')
-MAIOR = {'characters/moradores/menino_cor.png': 896, 'characters/sakray/sakray_cor.png': 1024, 'characters/sakray/sakray_mapa.png': 1024, 'characters/mascareiro/cor.webp': 1024, 'environments/folhas.png': 1280, 'creatures/caligrafo_cor.png': 768, 'creatures/golem_cor.png': 640, 'creatures/defensor_cor.png': 768}
+MAIOR = {**{f'characters/moradores/{n}_cor.png': 896 for n in ('menino', 'menina')}, 'characters/sakray/sakray_cor.png': 1024, 'characters/sakray/sakray_mapa.png': 1024, 'characters/mascareiro/cor.webp': 1024, 'environments/folhas.png': 1280, 'creatures/caligrafo_cor.png': 768, 'creatures/golem_cor.png': 640, 'creatures/defensor_cor.png': 768}
 for f in glob.glob('assets/**/*.import', recursive=True):
     s = open(f).read(); b = f[:-7]; n = b[7:]
     if not os.path.exists(b): continue

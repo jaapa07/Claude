@@ -30,9 +30,10 @@ ESQ = dict(
 def denso(nome):
     K = PECAS[nome]; d = np.load(os.path.join(VOL, K.get('vol', nome) + '.npz')); V, F, _, _ = limpa(d['V'].astype(float), d['F'].astype(np.int64)); esc = K['alt'] / np.ptp(V[:, 1]); g = np.radians(K['giro']); G = np.array([[np.cos(g), 0, np.sin(g)], [0, 1, 0], [-np.sin(g), 0, np.cos(g)]]); return (V - [0, V[:, 1].min(), 0]) @ G.T * esc
 
+FORA = -1                                              # custo de andar fora do corpo (-1 = não passa); quem é feito de peças soltas põe um valor alto
 def pele(nome, p, f):
     E = ESQ[nome]; pos = {n: np.array(q, float) for n, _, q in E['j']}; pai = {n: a for n, a, _ in E['j']}; filhos = {n: [m for m in pos if pai[m] == n] for n in pos}; V = denso(nome); g = PECAS[nome]['alt'] / 96; lo = V.min(0) - 3 * g; n = np.ceil((V.max(0) + 3 * g - lo) / g).astype(int) + 1; S = np.zeros(n, bool); S[tuple(np.round((V - lo) / g).astype(int).T)] = True
-    S = nd.binary_fill_holes(nd.binary_closing(S, iterations=1)); custo = np.where(S, 1., -1); per = nd.distance_transform_edt(~S, return_distances=False, return_indices=True); vox = lambda q: np.clip(np.round((np.asarray(q) - lo) / g).astype(int), 0, np.array(n) - 1)
+    S = nd.binary_fill_holes(nd.binary_closing(S, iterations=1)); custo = np.where(S, 1., FORA); per = nd.distance_transform_edt(~S, return_distances=False, return_indices=True); vox = lambda q: np.clip(np.round((np.asarray(q) - lo) / g).astype(int), 0, np.array(n) - 1)
     nomes = [b for b in pos if b != 'root']; D = np.full((len(nomes), *n), np.inf)
     for i, b in enumerate(nomes):
         fs = [c for c in filhos[b] if not (b in ('hips', 'chest') and c[:3] in ('arm', 'leg', 'tai'))]; seg = [(pos[b], pos[c]) for c in fs] or [(pos[b], np.array(E['p'][b], float))]
