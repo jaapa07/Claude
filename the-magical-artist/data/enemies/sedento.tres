@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1")
 nome = "Sedento"
-vida = 84.0
-dano = 11.0
-velocidade = 1.45
+vida = 140.0
+dano = 18.0
+velocidade = 1.9
 raio = 0.48
 alto = 2.1
 escala = 1.12

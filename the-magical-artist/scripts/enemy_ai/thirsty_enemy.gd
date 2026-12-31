@@ -9,7 +9,7 @@ const PASSO := 1.15                            # m/s do movimento "anda"
 const DE_LADO := 58.0
 const FUNDO := 1.20                            # quanto ele fica enterrado antes de sair: só o chapéu aparece
 const BICO := 1.86
-const TOMBO := 26.0                            # quanto precisa apanhar para o chapéu voar
+const TOMBO := 0.30                            # quanto da vida ele precisa perder para o chapéu voar (em fração: a vida dele cresce com o capítulo)
 var espera_cena := false                       # a história (ou um teste) manda nele
 var ap: AnimationPlayer
 var skel: Skeleton3D
@@ -21,6 +21,7 @@ var _peso := 0.0
 var _bateu := false
 var _folego := 0.6
 var _seq := 0
+var _duro := 0.0                               # depois de cambalear, segundos em que ele aguenta firme: ninguém o prende batendo sem parar
 var _seca := 0.0                               # 0 molhado, 1 seco de rachar
 var _marcou := {}
 var _fita: InkTrail
@@ -52,7 +53,7 @@ func _entra(e: String) -> void:
 	_bateu = false; _marcou = {}
 	match e:
 		"nasce": toca("nasce", 0.0); ap.pause(); _lanca_a_vista(0.0001)
-		"espera": toca("parado", 0.28); _folego = randf_range(0.5, 1.0); alvejavel = true
+		"espera": toca("parado", 0.28); _folego = randf_range(0.25, 0.55); alvejavel = true
 		"anda": toca("anda", 0.22, ficha.velocidade / PASSO)
 		"estocada": toca("estocada", 0.12); Sound.toca("puxa_ar", -9.0, 0.9)
 		"varre": toca("varre", 0.12); Sound.toca("puxa_ar", -8.0, 0.75)
@@ -65,7 +66,7 @@ func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:
 	yaw = lerp_angle(yaw, atan2(d.x, d.z) if estado in ["anda", "seca"] else deg_to_rad(DE_LADO) * lado, 1.0 - exp(-dt * rap)); rotation.y = yaw
 
 func _ia(dt: float) -> void:
-	var d := ate_jogador(); var l := Vector2(d.x, d.z).length(); var bom := na_sombra(); global_position.y = chao()
+	_duro -= dt; var d := ate_jogador(); var l := Vector2(d.x, d.z).length(); var bom := na_sombra(); global_position.y = chao()
 	_seca = move_toward(_seca, 0.0 if bom else 1.0, dt * (1.4 if bom else 0.6)); param("energia", lerpf(1.0, 0.12, _seca)); param("plano", (CORPO.plano as Color).lerp(Color("8a7a5c"), _seca * 0.85)); param("borda", (CORPO.borda as Color).lerp(Color("b79c74"), _seca * 0.7))
 	if estado in ["espera", "anda"] or estado in ["estocada", "varre"] and t < 0.45: if not (espera_cena and estado == "anda"): vira_para(alvo_pos(), dt, 5.0)
 	if not bom and estado in ["espera", "anda", "dano"] and (estado != "dano" or t > 0.5): muda("seca"); return
@@ -75,12 +76,14 @@ func _ia(dt: float) -> void:
 			_seq += 1; muda("anda" if l > 2.5 else "bebe" if _seq % 4 == 0 else "varre" if l < 1.7 or _seq % 3 == 0 else "estocada")
 		"anda":
 			vel = frente() * ficha.velocidade * escala; if espera_cena: return
-			if l < 2.3: muda("varre" if randf() < 0.35 else "estocada")
+			if l < 2.6: muda("varre" if randf() < 0.35 else "estocada")
 			elif t > 5.0: muda("espera")
-		"estocada":
-			vel = vel.move_toward(Vector3.ZERO, dt * 12.0); _golpeia(0.60, 0.76, ficha.dano, [0.55, 0.8, 1.0], 0.34); if estado == "estocada" and t > 1.45: muda("espera")
+		"estocada":                                                                        # recua, mostra o bico e entra com um passo comprido
+			vel = vel.move_toward(frente() * 2.6 if t > 0.40 and t < 0.66 and l > 1.2 else Vector3.ZERO, dt * 22.0); _golpeia(0.60, 0.76, ficha.dano, [0.55, 0.8, 1.0], 0.34); if estado != "estocada": return
+			if t > 1.2 and not _bateu and _seq % 2 == 0 and l < 2.6: muda("varre")                # errou de perto: emenda a varrida, com o mesmo aviso comprido
+			elif t > 1.45: muda("espera")
 		"varre":
-			vel = vel.move_toward(Vector3.ZERO, dt * 12.0); _golpeia(0.66, 0.92, ficha.dano * 1.2, [0.5, 0.75, 0.95], 0.45); if estado == "varre" and t > 1.75: muda("espera")
+			vel = vel.move_toward(Vector3.ZERO, dt * 12.0); _golpeia(0.66, 0.92, ficha.dano * 1.1, [0.5, 0.75, 0.95], 0.45); if estado == "varre" and t > 1.75: muda("espera")
 		"bebe":                                                                            # bebe da sombra: a vida volta aos poucos, e ele fica parado
 			vel = vel.move_toward(Vector3.ZERO, dt * 12.0)
 			if t > 0.55 and not _marcou.has("crava"): _marcou.crava = true; Sound.toca("pancada", -8.0, 1.3); Game.cam.treme(0.18); var p := lanca(); Game.combate.golpe_em(Vector3(p.x, chao() + 0.5, p.z), 0.6, ficha.dano * 0.7, global_position); Game.combate.fx.mancha(Vector3(p.x, chao(), p.z), 1.7, InkFx.SOMBRA, 2.2)
@@ -110,10 +113,19 @@ func _golpeia(de: float, ate: float, dano_: float, pontos: Array, r_: float) -> 
 		if r != "longe": _bateu = true; return
 
 func _apanhou(dano_: float) -> void:
-	if not na_sombra(): vida -= dano_ * 0.6                                               # seco, ele racha
-	_peso += dano_; if _peso > TOMBO and chapeu and estado != "nasce": _peso = 0.0; derruba_chapeu(signf(global_position.x - Game.jogador.global_position.x)); muda("dano")
-	elif estado in ["espera", "anda", "bebe"] and dano_ > 7.0: muda("dano")
-func derruba(_seg := 1.1) -> void: if chapeu: derruba_chapeu(lado); muda("dano")
+	if not na_sombra(): vida -= dano_ * 0.35                                              # seco, ele racha
+	_peso += dano_
+	if _peso > TOMBO * vida_max and chapeu and estado != "nasce": _perde_chapeu(signf(global_position.x - Game.jogador.global_position.x))
+	elif estado in ["espera", "anda", "bebe"] and dano_ > vida_max * 0.09 and _duro <= 0.0: _duro = 3.2; muda("dano")      # só um golpe pesado o faz cambalear
+## O bote do Lobo vale muito, mas ele segura o chapéu no primeiro: só voa se já apanhou.
+func derruba(_seg := 1.1) -> void:
+	if not chapeu or estado == "nasce": return
+	_peso += vida_max * 0.18
+	if _peso > TOMBO * vida_max: _perde_chapeu(lado)
+	elif _duro <= 0.0 and estado not in ["estocada", "varre"]: _duro = 3.2; muda("dano")
+func _perde_chapeu(para: float) -> void:
+	_peso = 0.0; derruba_chapeu(para)
+	if estado not in ["estocada", "varre"]: muda("dano")                                   # o golpe já anunciado ele termina
 
 func _lanca_a_vista(k: float) -> void: skel.set_bone_pose_scale(skel.find_bone("arma"), Vector3.ONE * k)      # enterrado, só o chapéu aparece
 func _osso_chapeu(k: float) -> void: skel.set_bone_pose_scale(skel.find_bone("chapeu"), Vector3.ONE * k)
