@@ -16,7 +16,7 @@
 
 O gancho: {menina} põe a concha no ouvido e devolve depressa. "Tem alguém contando." O capítulo 11 começa nas pegadas.
 
-**Não se diz:** quem fechou a porta (é {dylan}, do capítulo 11), quem riscou os nomes (é o Copiador, do capítulo 17) e por que {mapeiro} fecha a cara ao ver a letra da lista: ele a conhece, e só diz que é "letra de gente cansada". **A Sombra** só aparece como mão, sem rosto, sem nome e sem voz.
+**Não se diz:** quem fechou a porta (é {dylan}, do capítulo 11), quem riscou os nomes (é o Copiador, revelado no capítulo 18) e por que {mapeiro} fecha a cara ao ver a letra da lista: ele a conhece, e só diz que é "letra de gente cansada". **A Sombra** só aparece como mão, sem rosto, sem nome e sem voz.
 
 **Amizade.** Até aqui a Tinta cuidou dele. Neste capítulo é ele quem cuida dela.
 

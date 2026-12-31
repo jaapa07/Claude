@@ -1,40 +1,49 @@
 # O Copiador, vilão do mundo 2
 
-**Em uma frase:** ele copia tudo o que existe, só não consegue copiar o que está nascendo.
+**Em uma frase:** o melhor amigo que Sakray faz no deserto é quem está apagando o deserto.
 
-Criado pelo autor. Toma o lugar do "Guardião Rasgado" no roteiro (capítulo 17) e aparece no mundo inteiro, não só no fim. É um servo da Sombra, como o Mascareiro foi no mundo 1.
+Ideia do autor. Ninguém sabe disso até o capítulo 18, o último do mundo. Até lá, todos procuram um monstro chamado Copiador, e Kellan procura junto.
 
-## Quem ele era
-O copista da biblioteca de areia. Copiava à mão os livros do mundo para que nada se perdesse, e anotava o nome de quem o mar levava. Um dia o nome que faltava escrever era o do filho. Ele não escreveu: pegou uma folha e **desenhou o filho**. Ficou igual, e não era ele. Desenhou outro. E outro. A Sombra só disse: "Está quase igual. Copie mais uma vez."
+## Kellan, o amigo
+Um copista viajante, jovem, de cabelo escuro bagunçado, casaco roxo e um livro sempre aberto. Gentil, cansado, engraçado sem querer. Copia à mão os livros que o deserto está perdendo. Anda com o grupo do capítulo 11 em diante, ajuda nas lutas, divide a água e é o primeiro a ficar acordado quando Sakray não dorme. A amizade é de verdade na tela: o jogador tem de gostar dele. *O nome vem do Livro de Kells, copiado à mão por monges celtas.*
 
-Hoje ele tem a biblioteca cheia de meninos de papel que não respondem, riscou os nomes de todos os livros para sobrar papel e não lembra mais do próprio rosto: no lugar dele há uma folha em branco, onde desenha o rosto de quem está à sua frente.
+## Quem ele é
+O copista da biblioteca de areia. Anotava o nome de quem o mar levava, até o dia em que o nome que faltava era o do filho. Ele não escreveu: **desenhou o filho**. Ficou igual, e não era ele. Desenhou outro, e outro. A Sombra só disse: "Está quase igual. Copie mais uma vez."
 
-**O que ele quer de Sakray:** o traço. Nas mãos de Sakray o desenho ganha vida, e é a única coisa que ele nunca conseguiu copiar.
+Kellan é o nome do filho, e **o rosto jovem é o desenho do filho, crescido**, do jeito que ele seria hoje. O velho de capuz é quem segura a pena por trás. Quer de Sakray a única coisa que nunca conseguiu copiar: o traço que dá vida.
 
-## Como ele cresce no mundo 2
-| Capítulo | O que se vê |
-|---|---|
-| 10 | Os Sedentos, enfaixados em páginas de nome riscado. Ninguém sabe quem riscou. |
-| 11 | O menino da concha encontra um desenho de si mesmo, perfeito, com a concha no ouvido errado. |
-| 12 | Um Sakray de papel cruza a duna ao longe. Depois do duelo, a espadachim diz: "Já lutei com você ontem. Você era pior." |
-| 13 | As páginas do livro se embaralham: alguém está lendo junto. |
-| 14 | O navio enterrado existe duas vezes. Num deles, os marinheiros repetem a mesma frase. |
-| 15 | A biblioteca. Ele aparece, educado e cansado, e pede: "Desenhe para eu ver." No fim, ele tem uma cópia do livro. |
-| 16 | O passado mostra o copista jovem, no ateliê, ao lado da mãe de Sakray. |
-| 17 | A luta. |
+## As três caras
+1. **Kellan:** o amigo.
+2. **A tinta que escorre:** o cabelo fica branco, os chifres de tinta nascem, as páginas giram em volta. Ainda é o rosto do amigo.
+3. **O Copiador:** o desenho rasga e aparece o mago de capuz, gola larga de pergaminho, cajado e livro.
 
-## A luta (capítulo 17)
-1. **A cópia.** O rosto dele vira o de Sakray, com o sorriso torto. Tudo o que o jogador invoca volta igual, em roxo: a Onça, a lança, a espada. Repetir a mesma coisa só o deixa mais forte. *Vence-se variando:* golpe que ele ainda não viu, ele não sabe defender.
-2. **A pilha.** Os quatro braços copiam ao mesmo tempo e o chão se enche de Sakrays de papel. Um só tem sombra. *Vence-se* achando o que tem sombra. Depois de dois erros, a Tinta sussurra e ele brilha de leve.
-3. **O original.** Ele abre a cópia do livro, com todas as páginas do jogador. Para ganhar, o jogador desenha **um traço livre, do jeito que quiser**. Qualquer desenho serve: não existia antes, então ele não tem o que copiar. A pena treme e a folha do rosto rasga.
+## As pistas (justas, e pequenas)
+Quem jogar de novo vai achar todas. Nenhuma personagem comenta mais de uma.
+| Capítulo | O que acontece | A pista |
+|---|---|---|
+| 10 | Os Sedentos, enfaixados em páginas de nome riscado | alguém riscou os nomes para sobrar papel |
+| 11 | Kellan aparece com água e um mapa que ele copiou. Entra no grupo | só anda na sombra: "o sol estraga as páginas" |
+| 12 | Um Sakray de papel cruza a duna. A espadachim: "Já lutei com você ontem. Você era pior" | Kellan tinha pedido para desenhar Sakray na véspera |
+| 13 | As páginas do livro se embaralham | ele passou a noite "consertando a capa" |
+| 14 | O navio existe duas vezes; Kellan se joga na frente de um golpe por Sakray | a ferida não sangra, e ele esconde a luva manchada |
+| 15 | A biblioteca. "Desenhe para eu ver" | sabe onde fica cada livro, e nunca disse que esteve ali |
+| 16 | No passado, a mãe de Sakray tem um colega de ateliê, de capuz | ele repete o fim das frases, como Kellan |
+| 17 | Vencem o "Copiador": o **Guardião Rasgado**, um gigante de papel. Festa no acampamento | o gigante não tem sombra, e Kellan não comemora |
+| 18 | O mar volta. No convés, Kellan pede o livro só um instante | a revelação |
 
-**O fim** não é um golpe. Sakray entrega a folha em branco e o copista, enfim, escreve o nome do filho. Os meninos de papel dobram sozinhos e viram barcos. O jogo costura a página com o pincel.
+## A luta (capítulo 18, no convés)
+1. **O amigo.** Kellan luta com as páginas do jogador, copiadas uma a uma durante a viagem: a Onça, a lança, a espada, tudo em roxo. Repetir a mesma coisa o deixa mais forte; golpe que ele ainda não viu, ele não sabe defender.
+2. **A pilha.** Cabelo branco. O convés se enche de Sakrays de papel, e só um tem sombra. Depois de dois erros, a Tinta sussurra e ele brilha de leve.
+3. **O original.** O rosto rasga e o Copiador se mostra. O jogador vence com **um traço livre, do jeito que quiser**: qualquer desenho serve, porque não existia antes e não há o que copiar.
 
-**Ganha-se:** a página **Cópia**, que faz a próxima invocação sair em dobro.
+**O fim** não é um golpe. Sakray entrega uma folha em branco, e o copista enfim escreve o nome: Kellan. Os papéis viram barcos e vão com o mar. "Copiei tudo de você. Menos gostar de vocês. Isso veio sozinho."
+
+**Ganha-se:** a página **Cópia**, que faz a próxima invocação sair em dobro, e o **Ouro Primeiro**.
 
 ## Regras
+- O segredo não aparece em nome de arquivo mostrado na tela, conquista, lista de capítulos nem retrato antes do 18.
+- Kellan nunca mente: ele desvia. Tudo o que ele diz continua verdade depois da revelação.
+- Nada na luta castiga quem é lento. O que ela castiga é repetir.
 - Diferente dos inimigos do capítulo 4, que só repetem o último golpe: ele aprende e guarda.
-- Nada nele castiga quem é lento. O que ele castiga é repetir.
-- Ele nunca grita. Fala baixo, com educação, e repete o fim das frases dos outros.
 - A Sombra continua sem rosto e sem nome.
 - "O Reflexo", do mundo 3, não pode ser outra cópia de Sakray. Rever quando chegar lá.
