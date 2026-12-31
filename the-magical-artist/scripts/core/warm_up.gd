@@ -17,6 +17,8 @@ const PASSOS := {"memoria": "story/memory", "chefe": "story/entrance", "captura"
 const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2, "porta": 8, "sombra": 8, "tela_sombras": 8, "chuva_tinta": 8, "pai_mascara": 9}
 
 const MUNDO_2 := 10
+## Em que capítulo ele ganha cada página do deserto.
+const PAGINAS_DO_DESERTO := {"escorpiao": 13, "arco": 14, "ancora": 14, "muralha": 15, "copia": 18}
 ## O que o Deserto dos Papiros (capítulo 10) usa fora das pastas de sempre.
 const DO_DESERTO := ["res://assets/environments/deserto/areia.webp", "res://assets/environments/deserto/mao.webp", "res://assets/creatures/sedento_cor.png", "res://assets/creatures/sedento_chapeu.glb", "res://scripts/world/desert.gd", "res://scripts/world/awning.gd", "res://scripts/story/sand_marks.gd"]
 
@@ -55,7 +57,7 @@ static func _dos_arquivos() -> void:
 ## Os nomes escritos nos capítulos até o n: páginas, bichos e pinturas que este jogador pode encontrar. Os arquivos dos seguintes podem nem ter chegado.
 static func _nomes_do_capitulo(n: int) -> Dictionary:
 	var l := {}; var r := RegEx.create_from_string("[a-z_0-9]+")
-	if n >= MUNDO_2: for p: String in BookScreen.ORDEM: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
+	if n >= MUNDO_2: for p: String in BookScreen.ORDEM: if n >= int(PAGINAS_DO_DESERTO.get(p, 1)) or p in Game.dados.paginas: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
 	for k in range(MUNDO_2 if n >= MUNDO_2 else 1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
 	return l
 
@@ -121,6 +123,10 @@ func _prepara(capitulo: int) -> void:
 	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
 	for a: String in _nomes("res://assets/creatures/", ".glb"): if usa.has(a.get_file().get_basename()): l[a] = _modelo.bind(a, a.replace(".glb", "_cor.png"))
 	for a: String in _nomes("res://assets/creatures/", "_sombra.glb"): if usa.has(a.get_file().trim_suffix("_sombra.glb")): l[a] = _segura.bind(a)
+	var novas: Array = PAGINAS_DO_DESERTO.keys().filter(func(p: String) -> bool: return usa.has(p) and (capitulo >= int(PAGINAS_DO_DESERTO[p]) or p in Game.dados.paginas))
+	if not novas.is_empty(): for a: String in [BookBody.ATLAS_2, PageCard.NIVEIS_2]: l[a] = _pintura.bind(cl, a)
+	for p: String in novas: l["pagina " + p] = _pagina_nova.bind(p)
+	if novas.has("muralha"): l["papel da muralha"] = _pintura.bind(cl, "res://assets/parchment/muralha_cor.png")
 	l["numeros"] = _numeros; if usa.has("lanterna"): for k: String in ["lanterna_mao", "lanterna_papel"]: l[k] = WorldKit.malha.bind(k)
 	for a: String in PINTURAS + _nomes("res://assets/ui/", ".png") + _nomes("res://assets/ui/", ".webp") + _nomes("res://assets/ui/icones/", ".png") + _nomes("res://assets/ui/tracos/", ".png"): l[a] = _pintura.bind(cl, a)
 	for a: String in _nomes("res://assets/ui/retratos/", ".webp") + _nomes("res://assets/ui/veios/", ".png"):
@@ -214,6 +220,15 @@ func _modelo(a: String, cor: String) -> void:
 	var o: Node3D = c.instantiate(); add_child(o); o.scale = Vector3.ONE * 0.02; var t := _segura(cor) as Texture2D
 	for m in InkMaterials.malhas(o): m.material_override = InkMaterials.vivo(t); m.extra_cull_margin = 8.0; m.layers = CAMADA
 	_some(o)
+
+## As peças das páginas do deserto (sólidos montados na hora) com a tinta que elas usam, e a flecha e as chamas prontas para voar.
+func _pagina_nova(p: String) -> void:
+	var f: GDScript = load("res://scripts/vfx/page_shapes.gd"); var mats: Array[ShaderMaterial] = []; var l: Array = {"arco": ["arco", "flecha"], "ancora": ["ancora", "corrente"], "copia": ["gema"], "escorpiao": [] if ResourceLoader.exists("res://assets/creatures/escorpiao.glb") else ["esc_corpo", "esc_pinca", "esc_gomo", "esc_ferrao", "esc_pernas"]}.get(p, [])
+	for n: String in l: var o: MeshInstance3D = f.peca(n, mats); add_child(o); o.scale = Vector3.ONE * 0.02; o.extra_cull_margin = 8.0; o.layers = CAMADA; _some(o)
+	if p == "muralha":
+		var s: GDScript = load("res://scripts/summoning/scroll_summon.gd")
+		for n: String in ["folha", "rolo"]: var o := MeshInstance3D.new(); o.mesh = s.malha(n); o.material_override = InkMaterials.toon(load("res://assets/parchment/muralha_cor.png"), 2.6); add_child(o); o.scale = Vector3.ONE * 0.02; o.extra_cull_margin = 8.0; o.layers = CAMADA; _some(o)
+	if p == "arco": for a: String in ["res://scripts/combat/ink_bow.gd", "res://scripts/combat/ink_arrow.gd", "res://scripts/combat/ink_glow.gd"]: _segura(a)
 
 ## As pegadas e a folha de sombra da areia: pintura com transparência, sozinha e em lote com cor.
 func _pegadas() -> void: var s: GDScript = load("res://scripts/story/sand_marks.gd"); for v in 2: _placa(s._mat(UiKit.painel("pegada_gente"), Color.WHITE, v == 1), v == 1)

@@ -4,6 +4,8 @@ extends Control
 
 const TAM := Vector2(84, 115.5)
 const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara"]        # as colunas de assets/ui/niveis.webp
+const ORDEM_2 := ["escorpiao", "arco", "ancora", "muralha", "copia"]                                               # as de assets/parchment/niveis2.webp
+const NIVEIS_2 := "res://assets/parchment/niveis2.webp"
 var pagina := "": set = _troca
 var numero := 0                                # tecla de atalho
 var marcada := false
@@ -17,6 +19,7 @@ var fileira: Control = null                    # quem pinta esta página junto c
 var _fi: SummonData
 var _ativa: SummonAI
 var _falta := 0.0
+var _borrao := false                           # a mão está embaralhada (SummonManager.embaralha): só se vê uma mancha
 var _sem := false                              # falta tinta para chamar
 const CAMADAS := 13
 const COR_DA_ORDEM := {"comigo": Color("2f6fe4"), "guarda": Color("b8791a"), "caca": Color("b8322a")}
@@ -51,20 +54,24 @@ func pinta(q: CanvasItem, c: int) -> void:
 	match c:
 		0: q.draw_rect(Rect2(3 * e, 4 * e, w, h), Color(0.03, 0.03, 0.08, 0.35))
 		1: q.draw_texture_rect_region(_folha.atlas, r, _folha.region)
-		2: _nivel(q, r)
+		2:
+			if _borrao: _mancha(q, e)
+			else: _nivel(q, r)
 		3:
 			UiKit.moldura(q, r, UiKit.TINTA, 2.4 * e)
 			if _fi and _ativa == null and _falta <= 0.0 and _sem: q.draw_rect(r, Color(UiKit.TINTA, 0.42))
 		4: if _fi and _ativa == null and _falta > 0.0: _cobre(q, e)                             # descanso: a tinta sobe com ondas
 		5: if _fi: _molduras(q, r, e)
-		6: if _fi and _ativa == null: var g := Rect2(w - 37 * e, h - 41 * e, 40 * e, 40 * e); q.draw_texture_rect(UiKit.junta(UiKit.icone("gota")), g.grow(3 * e), false, UiKit.TINTA); q.draw_texture_rect(UiKit.junta(UiKit.icone("gota")), g, false, Color("e0483c") if _sem else Color("2f8bff"))
+		6:
+			var g := Rect2(w - 37 * e, h - 41 * e, 40 * e, 40 * e); if _borrao and Game.invocacoes.proxima == pagina: g.position += Vector2(sin(_t * 31.0) * 1.9, cos(_t * 23.0) * 1.3) * e * (0.35 + 0.65 * maxf(sin(_t * 2.6), 0.0))
+			if _fi and _ativa == null: q.draw_texture_rect(UiKit.junta(UiKit.icone("gota")), g.grow(3 * e), false, UiKit.TINTA); q.draw_texture_rect(UiKit.junta(UiKit.icone("gota")), g, false, Color("e0483c") if _sem else Color("2f8bff"))
 		7, 8: if _fi and _ativa == null: _custo(q, e, c == 7)
 		9, 10: if _fi: _escritas(q, e, c == 9)
-		11: if _fi and _serve: _alvo(q, e)
+		11: if _fi and _serve and not _borrao: _alvo(q, e)
 		12: if _fi: _numero(q, e)
 
 func _prepara() -> void:
-	var inv := Game.invocacoes; _fi = SummonManager.ficha(pagina) if pagina != "" and inv else null
+	var inv := Game.invocacoes; _borrao = inv != null and inv.embaralhada and numero > 0; _fi = SummonManager.ficha(pagina) if pagina != "" and inv else null
 	if _fi == null: return
 	_falta = inv.descanso.fracao(pagina); _ativa = inv.ativa(pagina); _sem = not inv.livre_de_custo and Game.jogador != null and not Game.jogador.tinta.tem(_fi.custo)
 
@@ -81,11 +88,11 @@ func _molduras(q: CanvasItem, r: Rect2, e: float) -> void:
 		if Game.invocacoes.ordens: var y := h - 46 * e; q.draw_rect(Rect2(-4 * e, y, w + 8 * e, 31 * e), UiKit.TINTA); q.draw_rect(Rect2(-2 * e, y + 2 * e, w + 4 * e, 27 * e), COR_DA_ORDEM[_ativa.ordem])
 		var k := clampf(_ativa.resta / maxf(_ativa.ficha.duracao, 0.1), 0.0, 1.0); UiKit.moldura(q, r.grow(1.5 * e), Color("4fb0ff"), 4.0 * e); q.draw_rect(Rect2(4 * e, h - 12 * e, w - 8 * e, 8 * e), Color(UiKit.TINTA, 0.85)); q.draw_rect(Rect2(5 * e, h - 11 * e, (w - 10 * e) * k, 6 * e), Color("6cc8ff"))
 	if _pulso > 0.0: UiKit.moldura(q, r.grow(7.0 * e * (1.0 - _pulso)), Color(0.55, 0.85, 1.0, _pulso), 3.0 * e)
-	if _serve: var b := 0.5 + 0.5 * sin(_t * 5.0); UiKit.moldura(q, r.grow((3.0 + 2.0 * b) * e), UiKit.TINTA, 9.0 * e); UiKit.moldura(q, r.grow((3.0 + 2.0 * b) * e), Color(Weakness.CHEIO.lightened(0.25 * b), 1.0), 5.5 * e)        # moldura dourada de quem pega em cheio
+	if _serve and not _borrao: var b := 0.5 + 0.5 * sin(_t * 5.0); UiKit.moldura(q, r.grow((3.0 + 2.0 * b) * e), UiKit.TINTA, 9.0 * e); UiKit.moldura(q, r.grow((3.0 + 2.0 * b) * e), Color(Weakness.CHEIO.lightened(0.25 * b), 1.0), 5.5 * e)        # moldura dourada de quem pega em cheio
 	if marcada: UiKit.moldura(q, r.grow(4 * e), UiKit.OURO, 4 * e)
 
 func _custo(q: CanvasItem, e: float, contorno: bool) -> void:
-	var f := UiKit.fonte("interface"); var c := str(int(_fi.custo)); var m := f.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); var p := Vector2(size.x - 17 * e - m.x / 2, size.y - 11 * e)
+	var f := UiKit.fonte("interface"); var c := "?" if _borrao else str(int(_fi.custo)); var m := f.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e)); var p := Vector2(size.x - 17 * e - m.x / 2, size.y - 11 * e)
 	if contorno: q.draw_string_outline(f, p, c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), int(6 * e), UiKit.TINTA)
 	else: q.draw_string(f, p, c, HORIZONTAL_ALIGNMENT_LEFT, -1, int(19 * e), Color.WHITE)
 
@@ -102,8 +109,14 @@ func _escritas(q: CanvasItem, e: float, contorno: bool) -> void:
 
 ## Tinta Viva: veios de luz correm no desenho. Obra-prima: traços e moldura de ouro.
 func _nivel(q: CanvasItem, r: Rect2) -> void:
-	var n := Game.grau(pagina) if Game.tem(pagina) else 1; var i := ORDEM.find(pagina); if n < 2 or i < 0: return
-	var t := UiKit.tx("niveis.webp"); if t: q.draw_texture_rect_region(t, r, Rect2(i * 192, (n - 2) * 264, 192, 264), Color(1, 1, 1, 0.80 + 0.20 * sin(_t * 2.6 + i)))
+	var n := Game.grau(pagina) if Game.tem(pagina) else 1; var i := ORDEM.find(pagina); var dois := i < 0; if dois: i = ORDEM_2.find(pagina)
+	if n < 2 or i < 0: return
+	var t: Texture2D = UiKit._acha(NIVEIS_2) if dois else UiKit.tx("niveis.webp"); if t: q.draw_texture_rect_region(t, r, Rect2(i * 192, (n - 2) * 264, 192, 264), Color(1, 1, 1, 0.80 + 0.20 * sin(_t * 2.6 + i)))
+
+## A tinta escorreu por cima do desenho: não dá para saber que página é.
+func _mancha(q: CanvasItem, e: float) -> void:
+	var t := UiKit.tx("respingo.png"); var w := size.x
+	for k in 3: var s := w * (1.02 - 0.12 * k) * (1.0 + 0.03 * sin(_t * 1.7 + k * 2.0 + numero)); q.draw_texture_rect(t, Rect2(w * 0.5 - s * 0.5 + sin(k * 2.4 + numero) * 6.0 * e, size.y * 0.42 - s * 0.5 + (k - 1) * 9.0 * e, s, s), false, [UiKit.TINTA, Color("1a1f6a"), UiKit.TINTA][k])
 
 ## Esta página pega em cheio alguém que está ali: um alvo no canto.
 func _alvo(q: CanvasItem, e: float) -> void:

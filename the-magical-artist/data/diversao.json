@@ -19,14 +19,14 @@
 			"devolve": {"nome": "devolver", "icone": "devolve", "vale": ["devolvido"]}
 		},
 		"monstros": {
-			"mancha_viva": {"jeito": "rápida", "teme": ["corte", "onca", "golem", "lanterna"], "aguenta": ["ponta", "espada", "olho"]},
-			"olho": {"jeito": "de longe", "teme": ["devolve", "onca", "mancha_viva"], "aguenta": ["defensor", "golem", "lanterna", "mascara"]},
-			"golem": {"jeito": "pesado", "teme": ["ponta", "espada", "defensor", "olho"], "aguenta": ["corte", "onca", "mancha_viva", "lobo"]},
-			"uivo": {"jeito": "some", "teme": ["corte", "lobo", "lanterna", "mascara"], "aguenta": ["ponta", "olho"]},
-			"imitador": {"jeito": "copia", "teme": ["ponta", "mascara", "golem"], "aguenta": ["corte", "onca"]},
+			"mancha_viva": {"jeito": "rápida", "teme": ["corte", "onca", "golem", "lanterna", "ancora"], "aguenta": ["ponta", "espada", "olho", "arco"]},
+			"olho": {"jeito": "de longe", "teme": ["devolve", "onca", "mancha_viva", "arco"], "aguenta": ["defensor", "golem", "lanterna", "mascara", "ancora"]},
+			"golem": {"jeito": "pesado", "teme": ["ponta", "espada", "defensor", "olho", "escorpiao"], "aguenta": ["corte", "onca", "mancha_viva", "lobo", "arco"]},
+			"uivo": {"jeito": "some", "teme": ["corte", "lobo", "lanterna", "mascara", "arco"], "aguenta": ["ponta", "olho"]},
+			"imitador": {"jeito": "copia", "teme": ["ponta", "mascara", "golem", "escorpiao"], "aguenta": ["corte", "onca"]},
 			"caco": {"como": "golem"},
-			"caligrafo": {"jeito": "furioso", "teme": ["ponta", "defensor", "lanterna", "mascara"], "aguenta": ["corte", "onca", "lobo", "mancha_viva"]},
-			"sedento": {"jeito": "com sede", "teme": ["corte", "lobo", "golem"], "aguenta": ["ponta", "lanterna", "mancha_viva"]}
+			"caligrafo": {"jeito": "furioso", "teme": ["ponta", "defensor", "lanterna", "mascara", "ancora"], "aguenta": ["corte", "onca", "lobo", "mancha_viva", "escorpiao"]},
+			"sedento": {"jeito": "com sede", "teme": ["corte", "lobo", "golem", "ancora"], "aguenta": ["ponta", "lanterna", "mancha_viva", "escorpiao"]}
 		}
 	},
 	"pincelada": {"dano": 6.0, "alcance": 1.35, "dur": 0.30, "rastro": 0.30},

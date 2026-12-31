@@ -4,7 +4,9 @@ extends Node3D
 
 const MODELO := preload("res://assets/weapons/livro.glb")
 ## Ordem dos desenhos no atlas de páginas.
-const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho"]
+const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho", "escorpiao", "arco", "ancora", "muralha", "copia"]
+const NO_ATLAS := 12                          # as do mundo 2 moram num segundo atlas, que só é aberto quando uma delas aparece
+const ATLAS_2 := "res://assets/parchment/paginas2.png"
 
 var visivel := 0.0                    # 0 fechado e sumido, 1 aberto
 var alvo := 0.0
@@ -26,6 +28,7 @@ var _letras: MultiMeshInstance3D
 var _fitas: Array[InkTrail] = []
 var _tempo := 0.0
 var _vazia := 0.0
+var _dois := false
 
 func _ready() -> void:
 	var o: Node3D = MODELO.instantiate(); add_child(o); _skel = o.find_children("*", "Skeleton3D", true, false)[0]; var tx: Texture2D = load("res://assets/weapons/objetos_cor.png")
@@ -61,10 +64,12 @@ static func indice(nome: String) -> int: return PAGINAS.find(nome)
 
 ## Folheia até a página do desenho `nome`, virando `voltas` folhas.
 func folheia(nome: String, voltas := 3, seg := 0.5) -> void:
-	var fim := maxi(indice(nome), 0); _viradas.clear(); _vazia = 0.0
+	var fim := maxi(indice(nome), 0)
+	if fim >= NO_ATLAS and not _dois: _dois = true; var t2: Texture2D = load(ATLAS_2); for k: String in _m: _m[k].set_shader_parameter("paginas2", t2)
+	_viradas.clear(); _vazia = 0.0
 	for i in voltas:
-		var d := fim if i == voltas - 1 else randi() % PAGINAS.size(); _viradas.append([(d + 5 + i * 3) % PAGINAS.size() if i < voltas - 1 else (fim + 11) % PAGINAS.size(), d, seg / voltas])
-	if voltas == 0: dir = fim; esq = (fim + 11) % PAGINAS.size(); _pagina()
+		var d := fim if i == voltas - 1 else randi() % NO_ATLAS; _viradas.append([(d + 5 + i * 3) % NO_ATLAS if i < voltas - 1 else (fim + 11) % NO_ATLAS, d, seg / voltas])
+	if voltas == 0: dir = fim; esq = (fim + 11) % NO_ATLAS; _pagina()
 	_vt = 1.0; _proxima()
 
 func _proxima() -> void:

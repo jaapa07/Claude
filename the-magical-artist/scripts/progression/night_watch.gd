@@ -45,7 +45,7 @@ func _process(dt: float) -> void:
 func na_luz(p: Vector3) -> bool: return not ativa or not m.no_escuro() or m.mundo.luz_em(p) > 0.5
 
 ## O golpe atravessa? Orbe devolvido e Portal das Luzes acertam em qualquer lugar: eles são luz.
-func atravessa(e: InkEnemy, golpe: String) -> bool: return ativa and e.hostil and golpe not in ["devolvido", "especial", "lanterna"] and not na_luz(e.centro())
+func atravessa(e: InkEnemy, golpe: String) -> bool: return ativa and e.hostil and golpe not in ["devolvido", "especial", "lanterna", "arco"] and not na_luz(e.centro())
 
 func fura(e: InkEnemy, onde: Vector3, dir: Vector3, sozinho: bool) -> void:
 	furos += 1; passou.emit(e); var fx := Game.combate.fx; fx.respingo(onde, dir + Vector3(0, 0.2, 0), 3.0, 7, InkFx.SOMBRA, 0.09, 0.5); if sozinho: return

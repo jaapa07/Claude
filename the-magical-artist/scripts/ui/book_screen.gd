@@ -5,7 +5,9 @@ extends Control
 
 signal largou_a_pena                           # usou ou guardou
 
-const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara"]
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara", "escorpiao", "arco", "ancora", "muralha", "copia"]
+const DO_MUNDO_1 := 9                           # até ele chegar ao deserto, o livro só mostra o lugar destas
+static func quantas() -> int: return ORDEM.size() if int(Game.dados.get("capitulo", 1)) >= WarmUp.MUNDO_2 or ORDEM.slice(DO_MUNDO_1).any(func(p: String) -> bool: return p in Game.dados.paginas) else DO_MUNDO_1
 const COL := 5                                  # cartas por fileira
 const FOLHA := Vector2(520, 560)
 const ABAS := [[0, "Páginas"], [3, "Traços"], [4, "Lacres"], [1, "Rostos"], [2, "Diário"]]
@@ -147,8 +149,9 @@ func _vizinha(passo: int, volta := false) -> int:
 	var i := ABAS.find(ABAS.filter(func(a: Array) -> bool: return a[0] == _aba)[0]) + passo; return ABAS[posmod(i, ABAS.size()) if volta else clampi(i, 0, ABAS.size() - 1)][0]
 
 func _paginas(esc: Color) -> void:
-	for k in ORDEM.size():
-		var r := Rect2(54 + (k % COL) * 84, 116 + (k / COL) * 176, 78, 107); var p: String = ORDEM[k]
+	var n_ := quantas(); var linha := 176 if n_ <= COL * 2 else 122
+	for k in n_:
+		var r := Rect2(54 + (k % COL) * 84, 116 + (k / COL) * linha, 78, 107); var p: String = ORDEM[k]
 		if Game.tem(p):
 			var c := PageCard.new(r.size); c.pagina = p; c.position = r.position; c.marcada = k == _i; _esq.add_child(c); _cartas.append(c); if _pena and not Game.pode_subir(p): c.modulate = Color(0.62, 0.60, 0.66)
 		else:
@@ -303,9 +306,9 @@ func _input(e: InputEvent) -> void:
 	elif _aba != 0:
 		if e.is_action_pressed("direita"): _muda_aba(_vizinha(1))
 		elif e.is_action_pressed("esquerda"): _muda_aba(_vizinha(-1))
-	elif e.is_action_pressed("direita"): _escolhe((_i + 1) % ORDEM.size())
-	elif e.is_action_pressed("esquerda"): _escolhe((_i + ORDEM.size() - 1) % ORDEM.size())
-	elif e.is_action_pressed("frente") or e.is_action_pressed("fundo"): _escolhe(clampi(_i + (COL if _i < COL else -COL), 0, ORDEM.size() - 1))
+	elif e.is_action_pressed("direita"): _escolhe((_i + 1) % quantas())
+	elif e.is_action_pressed("esquerda"): _escolhe((_i + quantas() - 1) % quantas())
+	elif e.is_action_pressed("frente") or e.is_action_pressed("fundo"): _escolhe(clampi(_i + (COL if _i < COL else -COL), 0, quantas() - 1) if quantas() <= COL * 2 else mini(posmod(_i + (COL if e.is_action_pressed("frente") else -COL), COL * 3), quantas() - 1))
 	elif e.is_action_pressed("usar") or e.is_action_pressed("atacar") or e.is_action_pressed("pular"): _chama()
 	else:
 		for k in 4: if e.is_action_pressed("pagina_%d" % (k + 1)): _guarda(k)

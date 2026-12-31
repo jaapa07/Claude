@@ -61,7 +61,9 @@ static func cheio(c: Control) -> Control: c.set_anchors_preset(Control.PRESET_FU
 
 ## A folha do livro com o desenho da página, tirada do atlas.
 static func folha(pagina: String) -> AtlasTexture:
-	var i := BookBody.indice(pagina); var a := AtlasTexture.new(); a.atlas = preload("res://assets/parchment/paginas.png"); a.region = Rect2((i % 4) * 256, (i / 4) * 352, 256, 352) if i >= 0 else Rect2(0, 0, 1, 1); return a
+	var i := BookBody.indice(pagina); var a := AtlasTexture.new(); a.atlas = preload("res://assets/parchment/paginas.png")
+	if i >= BookBody.NO_ATLAS: a.atlas = load(BookBody.ATLAS_2); i -= BookBody.NO_ATLAS
+	a.region = Rect2((i % 4) * 256, (i / 4) * 352, 256, 352) if i >= 0 else Rect2(0, 0, 1, 1); return a
 
 static func titulo_da(pagina: String) -> String: var f := SummonManager.ficha(pagina); return f.titulo if f else "Lança de Tinta" if pagina == "lanca" else pagina.capitalize()
 

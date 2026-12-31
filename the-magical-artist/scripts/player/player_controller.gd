@@ -19,7 +19,8 @@ var corpo := HeroBody.new()
 var arma := MindWeapon.new()
 var pincel := BrushStrike.new()                # o que ele tem antes da primeira arma
 var ag: Node3D:                                # com o que ele bate agora
-	get: return arma if arma.arma else pincel
+	get: return arco if arco and arco.ativo and arma.parada() else arma if arma.arma else pincel
+var arco: Node3D                               # o da página Arco Ilustrado (scripts/combat/ink_bow.gd), feito na primeira vez
 var retoque := Retouch.new()                   # segurar o livro: a tinta fecha as feridas
 var tinta: InkResource
 var estado := LIVRE
@@ -69,16 +70,21 @@ func _ready() -> void:
 	vida = Game.dados.vida_max
 	Game.jogador = self
 
+func o_arco() -> Node3D:
+	if arco == null: arco = load("res://scripts/combat/ink_bow.gd").new(); arco.dono = self; add_child(arco)
+	return arco
+
 func centro() -> Vector3: return global_position + Vector3(0, 0.85, 0)
 func livre() -> bool: return estado == LIVRE and not Game.cena and not Game.menu
 
 ## Põe o Sakray em um lugar, sem rastro do caminho.
 func aparece(p: Vector3, l := 1.0) -> void:
 	global_position = p; velocity = Vector3.ZERO; lado = l; _seguro = p; _yaw = deg_to_rad(PARADO) * l; corpo.rotation.y = _yaw
-	reset_physics_interpolation(); corpo.reinicia_molas(); arma.reinicia(); pincel.reinicia()
+	reset_physics_interpolation(); corpo.reinicia_molas(); arma.reinicia(); pincel.reinicia(); if arco: arco.reinicia()
 
 # ---------------------------------------------------------------- cenas
 func entra_em_cena() -> void:
+	if arco: arco.solta()
 	estado = CENA; Game.cena = true; arma.solta(); pincel.solta(); corpo.solta_gesto(); corpo.mix.alvo_corpo = 0.0
 
 func sai_da_cena() -> void:

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SummonData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/summoning/summon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Escorpião de Nanquim"
+descricao = "Anda sozinho e ferroa. O veneno de tinta escorre e deixa o alvo lento, até os grandes."
+tipo = "escorpiao"
+custo = 30.0
+duracao = 14.0
+descanso = 18.0
+dano = 12.0
+escala = 1.0
+desenho = 1.6
+ordem = 9

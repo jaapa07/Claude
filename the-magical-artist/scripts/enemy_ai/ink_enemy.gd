@@ -102,7 +102,45 @@ func _desfaz() -> void: Sound.toca("desfaz"); Game.combate.fx.respingo(centro(),
 ## O que se vê quando ele brota do chão.
 func _brota() -> void: var c: Array = InkFx.SOMBRA if hostil else InkFx.AZUL; Game.combate.fx.mancha(Vector3(global_position.x, chao(), global_position.z), 2.2 * alto, c, 2.5); Game.combate.fx.respingo(global_position, Vector3.UP, 4.5, 18, c, 0.14, 0.7, 0.5); Sound.toca("nasce", -4.0)
 
+# ---------------------------------------------------------------- tinta no corpo: preso, lento, envenenado (páginas do deserto)
+var _preso := 0.0
+var _lerdo := 0.0
+var _lerdo_k := 1.0
+var _ven := 0.0
+var _ven_dps := 0.0
+var _ven_q := 0.0
+const CHEFE_LENTO := 0.62                      # um chefe nunca anda mais devagar do que isto
+const CHEFE_VENENO := 0.55
+func chefe() -> bool: return firme <= 0.0
+
+## Cola no lugar por `seg`. Chefes só ficam lentos.
+func prende(seg: float) -> void:
+	if chefe(): atrasa(0.0, seg)
+	else: _preso = maxf(_preso, seg)
+## O tempo dele passa a `k` do normal por `seg`.
+func atrasa(k: float, seg: float) -> void:
+	if chefe(): k = maxf(k, CHEFE_LENTO)
+	_lerdo_k = minf(k, _lerdo_k) if _lerdo > 0.0 else k; _lerdo = maxf(_lerdo, seg)
+## Tinta que escorre: `dps` de dano por segundo e metade da pressa. Outra dose renova, não soma.
+func envenena(dps: float, seg: float) -> void: _ven = maxf(_ven, seg); _ven_dps = maxf(dps, _ven_dps); atrasa(0.55, seg)
+func preso() -> bool: return _preso > 0.0
+func envenenado() -> bool: return _ven > 0.0
+func larga_tinta() -> void: _preso = 0.0; _lerdo = 0.0; _ven = 0.0; _ven_dps = 0.0
+
+func _tinta_no_corpo(dt: float) -> float:
+	var k := 0.04 if _preso > 0.0 else _lerdo_k if _lerdo > 0.0 else 1.0; _preso -= dt; _lerdo -= dt; _flash = maxf(_flash - dt * 7.0 * (1.0 - k), 0.0)
+	if _ven > 0.0 and not Game.cena:
+		_ven -= dt; _ven_q -= dt; if _ven <= 0.0: _ven_dps = 0.0
+		if _ven_q <= 0.0:
+			_ven_q = 0.4; var d := _ven_dps * 0.4 * (CHEFE_VENENO if chefe() else 1.0); Game.combate.fx.respingo(centro() + Vector3(randf_range(-0.6, 0.6) * raio, randf_range(-0.2, 0.3) * alto, raio * 0.7), Vector3.DOWN, 0.7, 3, VENENO, 0.10, 0.7, 0.4)
+			if alvejavel and d > 0.0 and not segura:
+				if chefe() or d >= vida: recebe(d, Vector3.ZERO, 0.0)
+				else: vida -= d; _flash = maxf(_flash, 0.4)                                    # goteja sem interromper o que ele faz
+	return k
+const VENENO := [Color("1a0a4a"), Color("8a5cff")]
+
 func _process(dt: float) -> void:
+	if (_preso > 0.0 or _lerdo > 0.0 or _ven > 0.0) and not _morto: dt *= _tinta_no_corpo(dt)
 	if _de_noite() and not _morto:                                                     # a luz prende: dentro dela tudo nele anda mais devagar
 		clara = move_toward(clara, Game.nivel.luz_em(centro()), dt * 6.0); if firme > 0.0: dt *= lerpf(1.0, float(Game.ajuste.noite.lento), clara)
 	else: clara = 1.0

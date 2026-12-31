@@ -19,6 +19,7 @@ const ORDENS := ["comigo", "guarda", "caca"]
 var ordem := "comigo"
 var posto := Vector3.ZERO
 var portao: WallGate                           # o portão que ela guarda, se for um
+var duplo := false                             # veio da página Cópia: metade da força e do tempo
 var fica := false                              # não se cansa (o Golem do {guardiao} no cerco)
 
 func _ready() -> void:
