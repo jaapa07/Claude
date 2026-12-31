@@ -73,6 +73,7 @@
 			{"tipo": "salvar"}
 		]},
 		{"id": "o_original", "titulo": "O original", "inicio": {"x": 156.0, "z": 0.4, "lado": 1, "noite": 0.0, "muro": 178.0, "gente": [["sigrid", 141.6, -1.2, 1], ["dylan", 140.4, -1.2, 1], ["menina", 139.4, -1.4, 1], ["mapeiro", 138.2, -1.6, 1], ["kellan", 170.0, -0.4, -1]]}, "passos": [
+			{"tipo": "muro", "x": 179.0},
 			{"tipo": "musica", "nome": "", "seg": 1.0},
 			{"tipo": "cor", "ate": 400.0, "seg": 0.1},
 			{"tipo": "jogo", "nome": "true_shadow", "x": 165.0, "rodadas": [3, 4, 5], "antes": [["kellan", "Você tem amigos porque sabe quem é você. E agora?"], ["menina", "Um monte de {heroi}!"], ["tinta", "Papel não faz sombra. Só um deles tem."]], "certo": [["kellan", "Ai. De novo."], ["dylan", "O pé! Olha o pé deles!"], ["kellan", "Como você sempre sabe?"]], "errou": ["tinta", "Esse era só papel. Olhe o chão, não o rosto."], "sussurro": ["tinta", "Psiu. O que está brilhando. Eu não falei nada."], "fim": [["heroi", "Chega, {kellan}."]]},

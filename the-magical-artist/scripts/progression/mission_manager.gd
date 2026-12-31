@@ -546,8 +546,8 @@ func explora() -> void:
 		await get_tree().physics_frame
 
 ## As que ainda estão fechadas e ele já sabe abrir.
-## O que falta abrir até onde este capítulo chega (a fase continua no seguinte).
-func para_abrir() -> Array: var ate: float = float((roteiro.get("depois", {}) as Dictionary).get("porta", INF)) + 4.0; return fechaduras().values().filter(func(f: Node3D) -> bool: return not f.feita and f.pode() and f.global_position.x < ate)
+## O que falta abrir e dá para alcançar: até a porta do fim (a fase continua no capítulo seguinte) e depois de "desde", quando não há caminho de volta.
+func para_abrir() -> Array: var dd: Dictionary = roteiro.get("depois", {}); var ate: float = float(dd.get("porta", INF)) + 4.0; var de := float(dd.get("desde", -INF)); return fechaduras().values().filter(func(f: Node3D) -> bool: return not f.feita and f.pode() and f.global_position.x < ate and f.global_position.x > de)
 
 func _guarda_aqui() -> void: if SaveManager.salva(Game.dados): Game.hud.salvou()
 

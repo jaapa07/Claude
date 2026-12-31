@@ -85,6 +85,7 @@ func manchas(e: InkEnemy) -> int: return (_marcas[e] as StainMark).n if _marcas.
 
 func mancha(e: InkEnemy, n := 1, golpe := "") -> void:
 	if not is_instance_valid(e): return
+	if not is_instance_valid(_marcas.get(e)): _marcas.erase(e)
 	var m: StainMark = _marcas.get(e)
 	if m == null or not is_instance_valid(m):
 		if not e.vivo(): return
