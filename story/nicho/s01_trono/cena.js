@@ -97,7 +97,7 @@ function cena(t) { const L = []; const c1 = cena1(t), c2 = cena2(t), c3 = cena3(
   if (jan1(t, S[9] - .1, E[9] - .9)) { rosto = 'lado'; ox = .8; p.cab = [.1, .45, 0]; p.a1 = p.a2 = .8; p.b1 = p.b2 = .5; }
   if (jan1(t, E[9] + .25, TV0)) { rosto = 'bravo'; }
   desenha(D.tv, TV0, TV); estouro(B, t, TV, ...LP, 1.2, 4); chega(tv, TV, [LP[0], LP[1] - .7, LP[2]], [-1.2, 0, 1.1], 1, .5); tv.rotation.y = lerp(0, .5, ss(TV + .3, TV + .7, t)) + (t > TOR ? .0 : 0); tv.position.x -= 1.0 * ss(TOR, TOR + .5, t); tv.visible &&= t < VOLTA; if (tv.visible) pintaTV(t);
-  if (jan1(t, TV, TELA + 1.3)) { rosto = 'feliz'; ox = -.4; p.cab = [.1, -.45, 0]; pal.corar(0); } if (jan1(t, TELA + 1.3, S[12] + .9)) { rosto = 'susto'; ox = -.5; p.cab = [0, -.5, 0]; p.a1 = p.a2 = 1.1; p.b1 = p.b2 = .7; p.e1 = p.e2 = 1.3; pal.corar(.35); }
+  if (jan1(t, TV, TELA + 1.3)) { rosto = 'feliz'; ox = -.4; p.cab = [.1, -.45, 0]; pal.corar(0); } if (jan1(t, TELA + 1.3, S[12] + .9)) { rosto = 'susto'; ox = -.5; p.cab = [.05 * sen(t * 7), -.5 + .1 * sen(t * 2.6), .035 * sen(t * 31)]; p.dx = .012 * sen(t * 37); for (let i = 0; i < 5; i++) { const u = (t * 1.3 + i / 5) % 1; B.poe((i % 2 ? 1 : -1) * (.42 + u * .4), 2.15 + u * .5 - u * u * .9, .4, .075 * (1 - u), '#8fe6ff', 0); } p.a1 = p.a2 = 1.1; p.b1 = p.b2 = .7; p.e1 = p.e2 = 1.3; pal.corar(.35); }
   // torcida
   tor.forEach((s, i) => { const t0 = TOR + i * .13, u = lin(t0, t0 + .3, t); s.g.visible = t > t0 && t < VOLTA; if (!s.g.visible) return; const pu = t < SOBE ? abs(sen(t * 7.5 + i * 1.3)) : 0; s.g.position.set(s.b[0], pu * .3, s.b[1]); s.g.scale.setScalar(volta(u) * .85); s.g.rotation.y = PI + Math.atan2(s.b[0], s.b[1]) * 1 + (i === 0 || i === 2 ? -.6 * Math.sign(s.b[0]) * -1 : 0) + (i === 4 ? 1.0 : 0); s.pl.rotation.z = .2 * sen(t * 9 + i); s.pl.rotation.y = PI; s.pl.visible = !(t > FOG0 - .1 && t < FOG + .1); s.olha(0, .6); estouro(B, t, t0, s.b[0], .7, s.b[1], .6, i + 20, 8); });
   if (jan1(t, E[12] + .2, FOG0)) { rosto = 'bravo'; pal.corar(.5); p.a1 = p.a2 = 1.3; p.b1 = p.b2 = .3; p.e1 = p.e2 = 1.2; tr.position.x = .012 * sen(t * 80); }
@@ -138,7 +138,7 @@ function camera(t) { let C = V(.15, 1.85, 6.3), A = V(.05, 1.62, 0), f = 42, r =
   else if (t < TV + .25) { C = V(.3, 1.85, 5.9); A = V(-.42, 1.7, 0); f = 43; }
   else if (t < TELA) { C = V(.1, 1.8, 7.4); A = V(-.05, 1.5, .4); f = 43; }
   else if (t < TELA + 1.45) { const k = u(TELA, TELA + 1.45); C = V(lerp(.45, .12, k), 1.1, lerp(3.9, 3.35, k)); A = V(-1.27, .98, 1.1); f = 36; }
-  else if (t < S[12] - .1) { C = V(0, 1.95, 3.7); A = V(0, 1.9, 0); }
+  else if (t < S[12] - .1) { C = V(0, 1.95, 4.1 - (t - TELA - 1.45) * .55); r = .02 * sen(t * 3); A = V(0, 1.9, 0); }
   else if (t < E[12] + .2) { const k = u(S[12], E[12]); C = V(lerp(-.8, .6, k), 2.4, 8.6); A = V(-.1, 1.55, .3); f = 43; }
   else if (t < FOG0) { C = V(.1, 1.95, 3.9); A = V(0, 1.85, 0); }
   else if (t < FOG + .1) { C = V(.3, 2.5, 5.4); A = V(-.4, 1.75, 0); f = 42; }
