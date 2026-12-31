@@ -1808,5 +1808,31 @@
   ["eu", "Ardeu! Ardeu!", ["ardeu"]],
   ["loc", "Moral da história: praia não é lugar de jeans.", ["moral", "jeans"]],
   ["loc", "E o seu buraco? Já ficou assado também?", ["buraco", "assado"]]
+ ],
+ "s05_banheiro": [
+  ["loc", "Por que a vida dele virou um banheiro público?", ["vida", "banheiro"]],
+  ["loc", "O Palito só tinha um problema. Uma goteira. Bem na cabeça.", ["goteira", "cabeça"]],
+  ["loc", "Então ele desenhou uma porta. E abriu a vida pros outros.", ["porta", "vida"]],
+  ["eu", "Pode entrar! Alguém me ajuda?", ["entrar", "ajuda"]],
+  ["loc", "Entrou todo mundo!", ["entrou"]],
+  ["tia", "E a namorada, hein? Cadê?", ["namorada"]],
+  ["loc", "Não resolveu nada. E ainda entupiu.", ["entupiu"]],
+  ["primo", "Me empresta cem reais?", ["empresta"]],
+  ["loc", "Não resolveu nada. E levou o papel.", ["papel"]],
+  ["radio", "Acredita, campeão! A goteira é mental!", ["acredita", "goteira"]],
+  ["loc", "Não resolveu nada. E cobrou a consulta.", ["consulta"]],
+  ["loc", "Aí, apareceu a ex.", ["ex"]],
+  ["mae", "Oi, sumido. Só vim dar uma olhadinha.", ["sumido", "olhadinha"]],
+  ["loc", "Olhou, bagunçou, e saiu sem dar descarga.", ["descarga"]],
+  ["loc", "Já tinha fila na porta. Já tinha gente escrevendo na parede.", ["fila", "parede"]],
+  ["eu", "Gente! Alguém aqui veio resolver alguma coisa?", ["resolver"]],
+  ["monstro", "Eu só vim usar.", ["usar"]],
+  ["loc", "E a goteira? Virou enchente.", ["goteira", "enchente"]],
+  ["loc", "Aí ele cansou. E desenhou uma descarga. Gigante!", ["cansou", "gigante"]],
+  ["eu", "Tchau, gente!", ["tchau"]],
+  ["loc", "Foi a tia, foi o primo, foi a ex. Tudo pelo cano!", ["tia", "cano"]],
+  ["loc", "Silêncio. Paz. Vida limpinha.", ["silêncio", "limpinha"]],
+  ["vo", "Moço, tem papel?", ["papel"]],
+  ["loc", "E na sua vida? Quem entrou, e não deu descarga?", ["vida", "descarga"]]
  ]
 }
