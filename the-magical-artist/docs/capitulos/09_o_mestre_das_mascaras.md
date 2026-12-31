@@ -31,3 +31,4 @@ No fim de cada uma, a rachadura é seguida com o pincel. Um golpe só nunca acab
 - **Fúria:** no alto do salto, chapéu e mãos ficam a 17% da borda de cima da tela.
 - **Choro:** entre um abrigo e outro ele se desfaz na água, e anéis no chão mostram para onde foi. Debaixo do guarda-chuva (1,65 vez o de gente) as máscaras das costas se fecham.
 - **Depois da luta:** `scripts/npc/mask_father.gd`. Na festa é o corpo `"pai"`, e o último número é o alívio (0 ou 1); `{"tipo": "festa", "que": "alivia", "id": "torv", "seg": 3}` o alivia à vista. Ele nunca aparece sem máscara, nem no retrato das falas (`pai_mascara.webp`, foto do próprio modelo).
+- **Preparo:** o modelo, as texturas, os sombreadores e os cinco jeitos dele (três humores, vulto e depois da luta) são desenhados uma vez com a tela coberta, só no capítulo 9 (`warm_up.gd` e `mask_fight.aquece`).

@@ -14,7 +14,7 @@ static var _prontos := {}                      # o que já foi desenhado: quem m
 ## Os passos de missão que têm um script só deles: sem isto ele é montado na hora em que o chefe entra.
 const PASSOS := {"memoria": "story/memory", "chefe": "story/entrance", "captura": "story/capture", "rostos": "story/faces", "vestigio": "story/vestige", "painel": "story/memory"}
 ## Efeitos que só existem de um capítulo em diante.
-const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2, "porta": 8, "sombra": 8, "tela_sombras": 8, "chuva_tinta": 8}
+const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "festeiro": 2, "povo_festa": 4, "povo_mascara": 4, "mascara": 4, "lobo_traco": 2, "porta": 8, "sombra": 8, "tela_sombras": 8, "chuva_tinta": 8, "pai_mascara": 9}
 
 static func shader(nome: String) -> Shader:
 	var a := SOMBREADORES + nome + ".gdshader"
@@ -98,11 +98,12 @@ func _prepara(capitulo: int) -> void:
 		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"]: continue
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
-	if capitulo == 9:                              # o Mestre das Máscaras e o Torvald
+	if capitulo == 9:                              # o Mestre das Máscaras, na luta e depois dela
 		var casa := "res://assets/characters/mestre/"
 		for a: String in _nomes(casa, ".gdshader"): l[a] = _efeito.bind(cl, a)
 		for a: String in _nomes(casa, ".glb") + _nomes(casa, ".png"): l[a] = _traz.bind(cl, a)
 		for a: String in ["enemy_ai/mask_master_body", "npc/mask_father"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
+		for h: String in ["riso", "furia", "choro", "vulto", "pai"]: l["mestre " + h] = _mestre.bind(h)
 	var i := 0; _dos_arquivos()
 	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
 	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
@@ -111,7 +112,8 @@ func _prepara(capitulo: int) -> void:
 	l["numeros"] = _numeros; if usa.has("lanterna"): for k: String in ["lanterna_mao", "lanterna_papel"]: l[k] = WorldKit.malha.bind(k)
 	for a: String in PINTURAS + _nomes("res://assets/ui/", ".png") + _nomes("res://assets/ui/", ".webp") + _nomes("res://assets/ui/icones/", ".png") + _nomes("res://assets/ui/tracos/", ".png"): l[a] = _pintura.bind(cl, a)
 	for a: String in _nomes("res://assets/ui/retratos/", ".webp") + _nomes("res://assets/ui/veios/", ".png"):
-		var n := a.get_file().get_basename(); if usa.has(n) or usa.has(n.get_slice("_", 0)) and capitulo > 1 or n.begins_with("heroi"): l[a] = _pintura.bind(cl, a)
+		var n := a.get_file().get_basename(); if int(DESDE.get(n, 1)) > capitulo: continue
+		if usa.has(n) or usa.has(n.get_slice("_", 0)) and capitulo > 1 or n.begins_with("heroi"): l[a] = _pintura.bind(cl, a)
 	for a: String in _nomes("res://assets/parchment/", ".png"): if usa.has(a.get_file().get_basename().trim_prefix("ordem_")): l[a] = _pintura.bind(cl, a)
 	for k: String in SummonManager.IA: if k == "arma" or k == "mancha" or usa.has(k): l[SummonManager.IA[k]] = _segura.bind(SummonManager.IA[k])
 	for k: String in CombatManager.TIPOS: if usa.has(k): l[CombatManager.TIPOS[k]] = _segura.bind(CombatManager.TIPOS[k])
@@ -199,6 +201,12 @@ func _modelo(a: String, cor: String) -> void:
 	var o: Node3D = c.instantiate(); add_child(o); o.scale = Vector3.ONE * 0.02; var t := _segura(cor) as Texture2D
 	for m in InkMaterials.malhas(o): m.material_override = InkMaterials.vivo(t); m.extra_cull_margin = 8.0; m.layers = CAMADA
 	_some(o)
+
+## Ele mesmo, em cada humor, como vulto e sem as máscaras da luta: cada um mostra peças que os outros escondem.
+func _mestre(h: String) -> void:
+	var c: Node3D = load("res://scripts/npc/mask_father.gd").new() if h == "pai" else load("res://scripts/enemy_ai/mask_master_body.gd").new("riso" if h == "vulto" else h); add_child(c); if h == "vulto": c.call("vulto", true)
+	c.scale = Vector3.ONE * 0.02; for g: GeometryInstance3D in c.find_children("*", "GeometryInstance3D", true, false): g.layers = CAMADA; g.extra_cull_margin = 8.0
+	_some(c, 4)
 
 ## As músicas chegam por último e decodificar uma leva uns 200 ms: cada uma é preparada com a tela coberta ou numa cena parada, antes de a luta pedir.
 class WarmMusic extends Node:

@@ -150,6 +150,7 @@ func prepara(n: int) -> void:
 	for k: String in mundo.portoes: mundo.portoes[k].abertura = float(ini.get("portoes", {}).get(k, 0.0))
 	if mundo.portoes.size() > 0 and n > 0: load("res://scripts/story/wall_siege.gd").segura(); _aquece_rubro()
 	if mundo.portas.size() > 0 and n > 0: _aquece_portas()
+	if JSON.stringify(roteiro).contains("mask_fight"): _aquece_mestre()
 	if ini.has("golem"): Game.invocacoes.planta("golem", Vector3(ini.golem[0], 0, ini.golem[1]), mundo.portoes.get(ini.golem[2]))
 	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
@@ -194,6 +195,7 @@ func joga(nome: String, p: Dictionary) -> void:
 
 ## Depois que a câmera está no lugar, ainda com a tela coberta.
 func _aquece_portas() -> void: await get_tree().process_frame; load("res://scripts/story/door_fight.gd").aquece(self)
+func _aquece_mestre() -> void: await get_tree().process_frame; load("res://scripts/story/mask_fight.gd").aquece(self)
 func _aquece_rubro() -> void: await get_tree().process_frame; load("res://scripts/story/red_debut.gd").aquece(self)
 
 func _passo(p: Dictionary) -> void:
