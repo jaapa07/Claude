@@ -213,6 +213,7 @@ func _passo(p: Dictionary) -> void:
 		"camera": await _camera(p)
 		"espera": await espera(p.seg)
 		"gente": _poe_gente(p)
+		"gesto": if gente.has(p.quem): var seg: float = (gente[p.quem] as Villager).gesto(p.gesto, p.get("seg", 0.0)); if p.get("espera", true): await espera(seg)      # um morador aponta, senta, se assusta... (Villager.gesto)
 		"pintar_pessoa": await _pintar_pessoa(p)
 		"papiro": Game.hud.acaba_pressa(); await _papiro(p)                                    # "Pular" passa as falas, nunca a pintura
 		"portao": Game.hud.acaba_pressa(); await _portao(p)
