@@ -23,7 +23,7 @@
 	"menino": {"nome": "Aidan", "titulo": "O menino da onça de madeira", "cor": "1f8f8a", "retrato": "menino", "modelo": "menino", "voz": 1.45, "preso": true},
 	"kellan": {"nome": "Kellan", "titulo": "Copista de máscara de raposa", "cor": "7a4bd0", "retrato": "kellan", "voz": 1.0},
 	"sigrid": {"nome": "Sigrid", "titulo": "A espada mascarada", "cor": "7a5cd6", "retrato": "sigrid", "modelo": "guardiao", "voz": 1.2, "preso": true, "mundo": 2, "volta_em": 14},
-	"dylan": {"nome": "Dylan", "titulo": "O garoto que ouve o mar", "cor": "3f9ad0", "retrato": "dylan", "modelo": "menino", "voz": 1.3, "preso": true, "mundo": 2, "volta_em": 13},
+	"dylan": {"nome": "Dylan", "titulo": "O garoto que ouve o mar", "cor": "3f9ad0", "retrato": "dylan", "voz": 1.3, "preso": true, "mundo": 2, "volta_em": 13},
 	"freya": {"nome": "Freya", "titulo": "A raposa do leque", "cor": "d9732f", "retrato": "freya", "voz": 1.3, "preso": true, "mundo": 3},
 	"bjorn": {"nome": "Bjorn", "titulo": "O monge das manoplas", "cor": "a8702c", "retrato": "bjorn", "voz": 0.7, "preso": true, "mundo": 3},
 	"morgana": {"nome": "Morgana", "titulo": "A bruxa do orbe", "cor": "7b3fb0", "retrato": "morgana", "voz": 1.1, "preso": true, "mundo": 4},

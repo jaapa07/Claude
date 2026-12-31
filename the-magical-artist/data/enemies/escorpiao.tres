@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 nome = "Escorpião de Nanquim"
-vida = 1250.0
+vida = 1080.0
 dano = 17.0
 velocidade = 1.9
 raio = 1.2
