@@ -5,17 +5,17 @@
 Ideia do autor. Ninguém sabe disso até o capítulo 18, o último do mundo. Até lá, todos procuram um monstro chamado Copiador, e Kellan procura junto.
 
 ## Kellan, o amigo
-Um copista viajante, jovem, de cabelo escuro bagunçado, casaco roxo e um livro sempre aberto. Gentil, cansado, engraçado sem querer. Copia à mão os livros que o deserto está perdendo. Anda com o grupo do capítulo 11 em diante, ajuda nas lutas, divide a água e é o primeiro a ficar acordado quando Sakray não dorme. A amizade é de verdade na tela: o jogador tem de gostar dele. *O nome vem do Livro de Kells, copiado à mão por monges celtas.*
+Um copista viajante, jovem, de cabelo azul-escuro bagunçado, casaco roxo, **máscara de raposa que ele nunca tira** e um livro sempre com ele. Gentil, cansado, engraçado sem querer. Copia à mão os livros que o deserto está perdendo. Anda com o grupo do capítulo 11 em diante, ajuda nas lutas, divide a água e é o primeiro a ficar acordado quando Sakray não dorme. A amizade é de verdade na tela: o jogador tem de gostar dele. *O nome vem do Livro de Kells, copiado à mão por monges celtas.*
 
 ## Quem ele é
 O copista da biblioteca de areia. Anotava o nome de quem o mar levava, até o dia em que o nome que faltava era o do filho. Ele não escreveu: **desenhou o filho**. Ficou igual, e não era ele. Desenhou outro, e outro. A Sombra só disse: "Está quase igual. Copie mais uma vez."
 
-Kellan é o nome do filho, e **o rosto jovem é o desenho do filho, crescido**, do jeito que ele seria hoje. O velho de capuz é quem segura a pena por trás. Quer de Sakray a única coisa que nunca conseguiu copiar: o traço que dá vida.
+Kellan é o nome do filho, e **o corpo jovem é o desenho do filho, crescido**, do jeito que ele seria hoje. Falta o rosto: o copista nunca conseguiu acertar, por isso a máscara. O rosto só existe no primeiro desenho, na última página do livro. O velho de capuz é quem segura a pena por trás. Quer de Sakray a única coisa que nunca conseguiu copiar: o traço que dá vida.
 
 ## As três caras
-1. **Kellan:** o amigo.
-2. **A tinta que escorre:** o cabelo fica branco, os chifres de tinta nascem, as páginas giram em volta. Ainda é o rosto do amigo.
-3. **O Copiador:** o desenho rasga e aparece o mago de capuz, gola larga de pergaminho, cajado e livro.
+1. **Kellan:** o amigo, de máscara de raposa.
+2. **A tinta que escorre:** o cabelo fica branco, os chifres de tinta nascem, as páginas giram em volta. A máscara começa a rachar.
+3. **O Copiador:** a máscara se parte, a caveira olha de volta, e aparece o mago de capuz, gola larga de pergaminho, cajado e livro.
 
 ## As pistas (justas, e pequenas)
 Quem jogar de novo vai achar todas. Nenhuma personagem comenta mais de uma.
@@ -34,7 +34,7 @@ Quem jogar de novo vai achar todas. Nenhuma personagem comenta mais de uma.
 ## A luta (capítulo 18, no convés)
 1. **O amigo.** Kellan luta com as páginas do jogador, copiadas uma a uma durante a viagem: a Onça, a lança, a espada, tudo em roxo. Repetir a mesma coisa o deixa mais forte; golpe que ele ainda não viu, ele não sabe defender.
 2. **A pilha.** Cabelo branco. O convés se enche de Sakrays de papel, e só um tem sombra. Depois de dois erros, a Tinta sussurra e ele brilha de leve.
-3. **O original.** O rosto rasga e o Copiador se mostra. O jogador vence com **um traço livre, do jeito que quiser**: qualquer desenho serve, porque não existia antes e não há o que copiar.
+3. **O original.** A máscara racha de ponta a ponta, a tinta escorre pelas rachaduras e, por baixo, está a caveira do Copiador. O jogador vence com **um traço livre, do jeito que quiser**: qualquer desenho serve, porque não existia antes e não há o que copiar.
 
 **O fim** não é um golpe. Sakray entrega uma folha em branco, e o copista enfim escreve o nome: Kellan. Os papéis viram barcos e vão com o mar. "Copiei tudo de você. Menos gostar de vocês. Isso veio sozinho."
 
@@ -68,5 +68,6 @@ O mundo 2 não termina em festa. Termina com o último chefão avisando que est�
 - "O Reflexo", do mundo 3, não pode ser outra cópia de Sakray. Rever quando chegar lá.
 
 ## A máscara do Kellan (pedido do autor)
-O Kellan nunca mostra o rosto: usa uma máscara inteira, presa por um cordão vermelho, com o cabelo caindo por cima. É uma peça separada do modelo (`tools/arte/copista_pecas.py`), com três pinturas para o autor escolher: 1 porcelana com o círculo de tinta, 2 laca preta com ouro, 3 raposa.
-Ideia para o capítulo 18, ainda sem o sim do autor: na revelação a máscara racha pelas linhas de ouro e o que aparece por baixo é a caveira do Copiador.
+Máscara de raposa, escolhida pelo autor entre três: porcelana branca, riscos vermelhos, borda de ouro, orelhas, presa por um cordão vermelho, com o cabelo caindo por cima. É uma peça separada do modelo (`tools/arte/copista_pecas.py`), para poder rachar.
+- **Capítulos 11 a 17:** ele nunca tira. Se perguntam, desvia sem mentir: "Se eu tirar, você vai querer desenhar." É a pista mais à vista de todas, e parece só jeito dele.
+- **Capítulo 18 (aprovado pelo autor):** ela racha na revelação e mostra a caveira do Copiador.

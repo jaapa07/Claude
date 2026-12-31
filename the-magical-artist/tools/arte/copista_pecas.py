@@ -78,16 +78,27 @@ def gola(v, f, eixo, larg, folga=4.):
         l += [(g[0], g[1], g[2] if fr else g[2][:, ::-1]), (g[0] - [0, 0, 1.4 * s], g[1], g[2][:, ::-1] if fr else g[2])]
     return junta(l)
 
-CX, TX, TY, TS = 429., 374., 76., 110.                                                # meio do rosto e a janela da tinta da máscara (quadro)
-def mascara():
+CX, TX, TY, TS = 429., 356., 40., 146.                                                # meio do rosto e a janela da tinta da máscara (quadro)
+def orelha(s, n=9, m=9):
+    """Os dois lados da orelha da raposa, da base à ponta."""
+    d = curva(np.array([(9, 95), (13, 74), (31, 47)], float), n); f = curva(np.array([(43, 104), (45, 76), (31, 47)], float), n); return d * [s, 1] + [CX, 0], f * [s, 1] + [CX, 0]
+
+def mascara(raposa=False):
     """Máscara inteira do Kellan: casca com nariz, sobrancelha e boca de leve, borda grossa. O cabelo cai por cima dela."""
     a = np.linspace(0, 2 * np.pi, 49); r = np.linspace(0, 1, 15); cy = 126.; ca, sa = np.cos(a), np.sin(a)
     bx = 43 * np.sign(ca) * np.abs(ca) ** .92 * np.where(sa > 0, 1 - .42 * np.clip(sa, 0, 1) ** 2.2, 1 - .10 * np.clip(-sa, 0, 1) ** 2); by = np.where(sa > 0, 55 * sa, 41 * np.sign(sa) * np.abs(sa) ** .85); X = CX + r[:, None] * bx; Y = cy + r[:, None] * by
     g = lambda x0, y0, sx, sy: np.exp(-((X - CX - x0) / sx) ** 2 - ((Y - y0) / sy) ** 2)
     Z = 150.5 - .0075 * np.clip(Y - 112, 0, None) ** 2 - .004 * np.clip(112 - Y, 0, None) ** 2 - 40 * (np.abs(X - CX) / 43) ** 2.3 + 8 * g(0, 139, 5.5, 9) + 4.5 * g(0, 127, 4, 14) + 2.2 * (g(-18, 112, 15, 4) + g(18, 112, 15, 4)) - 3.2 * (g(-18, 121, 10, 5) + g(18, 121, 10, 5)) + 2 * g(0, 156, 11, 2.6) + 1.6 * g(0, 162, 8, 2.4) + 2.5 * g(0, 173, 9, 6)
+    if raposa: Z = Z + 9 * g(0, 149, 15, 13) + 4 * g(0, 144, 6, 6)
     P = np.stack([X, -Y, Z], -1); uv = np.stack([(X - TX) / TS, (Y - TY) / TS], -1).reshape(-1, 2); p, _, f = grade(P, 0, 0, 1, 1); f = f if normais(p, f)[:, 2].mean() > 0 else f[:, ::-1]; n0 = len(p); i = np.arange(n0 - 49, n0 - 1); fr = P[-1]; tr = fr - [0, 0, 5.]
     b = np.concatenate([fr, tr]); m = 49; j = np.arange(m - 1); bf = np.concatenate([np.stack([j, j + 1, j + m], 1), np.stack([j + 1, j + m + 1, j + m], 1)]); nb = normais(b, bf); bf = bf if ((b[:, 0] - CX) * nb[:, 0]).mean() > 0 else bf[:, ::-1]; beira = np.full((len(b), 2), .012)
     l = [(p, uv, f), (b, beira, bf), (p - [0, 0, 5.], np.full((len(p), 2), .03), f[:, ::-1])]
+    if raposa:
+        for s in (-1, 1):
+            d, f = orelha(s); t = np.linspace(0, 1, len(d))[:, None]; u = np.linspace(0, 1, 9)[None]; xy = d[:, None] * (1 - u[..., None]) + f[:, None] * u[..., None]; z = 146 + 9 * t - 9 * np.sin(np.pi * u) * (1 - t) ** .6 - 5 * u; Q = np.stack([xy[..., 0], -xy[..., 1], z], -1)
+            uvo = np.stack([(xy[..., 0] - TX) / TS, (xy[..., 1] - TY) / TS], -1).reshape(-1, 2); p, _, g_ = grade(Q, 0, 0, 1, 1); g_ = g_ if normais(p, g_)[:, 2].mean() > 0 else g_[:, ::-1]; e = 4.5 * (1 - .6 * t[:, :1] * np.ones_like(u)).reshape(-1, 1) * [0, 0, 1.]; l += [(p, uvo, g_), (p - e, np.tile([.985, .985], (len(p), 1)), g_[:, ::-1])]
+            for lado_ in (0, -1):
+                h = np.concatenate([Q[:, lado_], Q[:, lado_] - e.reshape(Q.shape)[:, lado_]]); m = len(Q); j = np.arange(m - 1); hf = np.concatenate([np.stack([j, j + 1, j + m], 1), np.stack([j + 1, j + m + 1, j + m], 1)]); fora = Q[:, lado_].mean(0) - Q[:, 4].mean(0); hf = hf if normais(h, hf).mean(0) @ fora > 0 else hf[:, ::-1]; l.append((h, np.full((len(h), 2), .008), hf))
     return junta(l)
 
 def tinta_mascara(tipo, S=1024):
@@ -100,7 +111,10 @@ def tinta_mascara(tipo, S=1024):
         for (x, y), r in zip(e, w): cv2.circle(I, P(x, y), max(1, int(r * k)), cor, -1, cv2.LINE_AA)
     if tipo == 'raposa':
         for s in (-1, 1): traco([(s * 7, 108), (s * 18, 103), (s * 32, 106)], [.3, 2.2, .2], risco); traco([(s * 36, 134), (s * 26, 139), (s * 14, 141)], [.2, 1.5, .2], risco); traco([(s * 37, 141), (s * 28, 146), (s * 18, 148)], [.2, 1.3, .2], risco)
-        traco([(0, 90), (0, 98), (0, 106)], [.2, 2.4, .2], risco); traco([(-6, 145), (0, 148), (6, 145)], [.3, 2.2, .3], (.13, .10, .16))
+        traco([(0, 91), (0, 99), (0, 108)], [.2, 2.4, .2], risco); traco([(-5, 143.5), (0, 146), (5, 143.5)], [.6, 2.6, .6], (.13, .10, .16)); traco([(0, 148), (0, 155)], [.4, .3], (.30, .12, .20))
+        for s in (-1, 1): traco([(s * 6, 126), (s * 14, 116.5), (s * 24, 114.5), (s * 36, 110)], [.5, 1.5, 1.6, .1], risco); traco([(s * 3, 112), (s * 6, 104)], [.1, .9], ouro); traco([(s * 24, 168), (s * 16, 172), (s * 9, 171)], [.1, 1., .1], ouro)
+        for s in (-1, 1):
+            d, f = orelha(s, 40); e_ = np.concatenate([d, f[::-1]]) - [CX, 0]; c_ = e_.mean(0); cv2.polylines(I, [np.array([P(*x) for x in e_])], False, ouro, int(2.2 * k), cv2.LINE_AA); cv2.fillPoly(I, [np.array([P(*x) for x in (e_ - c_) * [.58, .66] + c_ + [0, 3]])], (.60, .10, .15), cv2.LINE_AA)
     else:
         a = np.linspace(-2.2, 3.35, 14); traco([(18 + 17.5 * np.cos(t), 122 + 17.5 * np.sin(t)) for t in a], [.3, 1.4, 2.5, 2.7, 1.8, .9, .25], risco)                     # o círculo de tinta em volta de um olho
         traco([(-18, 129), (-18.5, 140), (-17.5, 156)], [1.7, 1.1, .1], (.62, .11, .16)); traco([(-8, 108), (-19, 104), (-31, 109)], [.3, 1.4, .1], risco)
@@ -111,7 +125,7 @@ def tinta_mascara(tipo, S=1024):
         o = curva(np.array([(s * 8, 125.5), (s * 14, 119), (s * 22, 116.8), (s * 30, 117), (s * 24, 123.5), (s * 16, 126.2), (s * 8, 125.5)], float), 70); q = np.array([P(*x) for x in o]); m = np.zeros((N, N), np.float32); cv2.fillPoly(m, [q], 1., cv2.LINE_AA)
         d = np.hypot(xx - s * 18.5, yy - 121)[..., None]; ir = np.where(d < 1.3, (.10, .03, .16), np.array([.72, .42, 1.]) * (1.12 - .10 * d)); fu = np.where(d < 4.6, ir, (.05, .03, .09)); fu = np.where(np.hypot(xx - s * 18.5 + 1.4, yy - 119.6)[..., None] < 1., 1., fu); I = np.ascontiguousarray(I * (1 - m[..., None]) + fu * m[..., None]).astype(np.float32); G = np.maximum(G, m * (np.abs(d[..., 0] - 2.9) < 1.7)); cv2.polylines(I, [q], True, ouro if tipo == 'laca' else (.10, .07, .16), int(.9 * k), cv2.LINE_AA)
     t = np.linspace(0, 2 * np.pi, 200); ca, sa = np.cos(t), np.sin(t); bx = 43 * np.sign(ca) * np.abs(ca) ** .92 * np.where(sa > 0, 1 - .42 * np.clip(sa, 0, 1) ** 2.2, 1 - .10 * np.clip(-sa, 0, 1) ** 2); by = np.where(sa > 0, 55 * sa, 41 * np.sign(sa) * np.abs(sa) ** .85); cv2.polylines(I, [np.array([P(x * .985, 126 + y * .985) for x, y in zip(bx, by)])], True, ouro, int(2.1 * k), cv2.LINE_AA)
-    I = cv2.resize(I, (S, S), interpolation=cv2.INTER_AREA); G = cv2.resize(G, (S, S), interpolation=cv2.INTER_AREA); n = S // 50; I[:n * 2, :n] = ouro; I[n:n * 3, n:n * 3] = (.12, .10, .16); I[:S // 8, int(S * .92):] = risco; I[:n * 1, :n * 1] = ouro; return np.clip(I, 0, 1), G
+    I = cv2.resize(I, (S, S), interpolation=cv2.INTER_AREA); G = cv2.resize(G, (S, S), interpolation=cv2.INTER_AREA); n = S // 50; I[:n * 2, :n] = ouro; I[n:n * 3, n:n * 3] = (.12, .10, .16); I[:S // 8, int(S * .92):] = risco; I[:n * 1, :n * 1] = ouro; I[-n * 2:, -n * 2:] = base; return np.clip(I, 0, 1), G
 
 def cordao(v, k, y=121):
     """O cordão vermelho que segura a máscara: dá a volta por cima do cabelo e termina num laço atrás."""
@@ -124,7 +138,7 @@ def cordao(v, k, y=121):
     for s in (-1, 1): tubo(m + curva(np.array([(0, 0, 0), (s * 9, 7, -4), (s * 15, 1, -4), (s * 8, -4, -4), (0, 0, -1)], float), 16), 1.3); tubo(m + curva(np.array([(0, 0, 0), (s * 4, -14, -5), (s * 9, -34, -6), (s * 7, -58, -9)], float), 14), np.linspace(1.2, 1.9, 14))
     return junta(l)
 
-def pecas(nome, v, f, k=None, tipo='porcelana'):
+def pecas(nome, v, f, k=None, tipo='raposa'):
     m = lambda x, y, r=14: np.median(v[(np.abs(v[:, 0] - x) < r) & (np.abs(v[:, 1] + y) < r), 2])
-    if nome == 'kellan': return dict(livro=poe(fechado(70, 96, 11), [252, -708, m(278, 655) + 6], y=-16, z=-9), mascara=mascara(), cordao=cordao(v, k))
+    if nome == 'kellan': return dict(livro=poe(fechado(70, 96, 11), [252, -708, m(278, 655) + 6], y=-16, z=-9), mascara=mascara(tipo == 'raposa'), cordao=cordao(v, k))
     return dict(livro=poe(aberto(), [672, -505, m(672, 600) + 18], x=-24, y=-14, z=5), gola=gola(v, f, ([(338, 222), (352, 268), (385, 308), (418, 322), (451, 308), (484, 268), (498, 222)], [(338, 222), (370, 246), (418, 254), (466, 246), (498, 222)]), 30))

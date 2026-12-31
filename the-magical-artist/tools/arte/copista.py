@@ -119,16 +119,11 @@ def pinta(nome, r, vm, fi, uv, nuvem, es, com=True):
     o = np.zeros((L, L, 3), np.float32); o[M] = c; i = nd.distance_transform_edt(~M, return_distances=False, return_indices=True); return o[i[0], i[1]]
 
 def esconde(r, vm, fi, uv, lb):
-    """O triângulo meio tapado usa a pintura do lugar dele na vista para onde olha: a mecha solta e a dobra não viram caco de outra cor."""
-    v, f, _, _, k = r; a = np.where(uv[fi[:, 0], 0] < 0)[0]; F = f[a]; fn = np.cross(v[F[:, 1]] - v[F[:, 0]], v[F[:, 2]] - v[F[:, 0]]); G = np.radians([g for g, _ in E.VISTAS]); D = np.stack([np.sin(G), 0 * G, np.cos(G)], 1); vs = (uni(fn) @ D.T).argmax(1); kf = k[f[:, 0]]
-    n = len(vm); novo = np.zeros((F.size, 2)); xy = lambda P, d: np.c_[P @ uni(np.cross([0, 1., 0], d)), P[:, 1], np.ones(len(P))]
-    for kk in np.unique(kf):
-        for l in range(4):
-            s = np.where((kf == kk) & (lb == l))[0]; t = np.where((kf[a] == kk) & (vs == l))[0]; m = l
-            if not len(t): continue
-            if len(s) < 9: s = np.where((kf == kk) & (lb == 0))[0]; m = 0
-            u = np.unique(fi[s]); T = np.linalg.lstsq(xy(v[vm[u]], D[m]), uv[u], rcond=None)[0]; g = xy(v[F[t].ravel()], D[m]) @ T; novo[(t[:, None] * 3 + np.arange(3)).ravel()] = np.clip(g, uv[u].min(0), uv[u].max(0))
-    fi = fi.copy(); fi[a] = np.arange(F.size).reshape(-1, 3) + n; vm, uv = np.concatenate([vm, F.ravel()]), np.vstack([uv, novo]); usa = np.zeros(len(vm), bool); usa[fi] = True; return vm[usa], (np.cumsum(usa) - 1)[fi], uv[usa], a
+    """O triângulo tapado nas quatro vistas ganha um quadradinho só dele na beira da folha: é pintado pelo lugar que ocupa, e não vira caco de outra cor."""
+    k = .925; c = 10; a = np.where(uv[fi[:, 0], 0] < 0)[0]; F = r[1][a]; uv = np.where(uv < 0, uv, uv * k); m0 = int(L * k) + 3; n = L // c; m = (L - m0) // c
+    cel = [(m0 + i * c, j * c) for j in range(n) for i in range(m)] + [(j * c, m0 + i * c) for i in range(m) for j in range(m0 // c)]; assert len(cel) * 2 >= len(a), (len(cel) * 2, len(a))
+    o = np.array(cel, float)[np.arange(len(a)) // 2]; q = np.array([[(1, 1), (7.5, 1), (1, 7.5)], [(9, 9), (2.5, 9), (9, 2.5)]])[np.arange(len(a)) % 2]; novo = (o[:, None] + q) / L; b = len(vm); fi = fi.copy(); fi[a] = np.arange(F.size).reshape(-1, 3) + b
+    vm, uv = np.concatenate([vm, F.ravel()]), np.vstack([uv, novo.reshape(-1, 2)]); usa = np.zeros(len(vm), bool); usa[fi] = True; return vm[usa], (np.cumsum(usa) - 1)[fi], uv[usa], a[:0]
 
 def vistas(nome):
     x, al, ys = FICHA[nome]['vistas']; A.FOTOS = {f'{nome}2_{n}_{g}': Janela(g, 2, (x, y, 0), al) for g in (180, 90, -90) for n, y in ys.items()}; T = {f'{nome}2_{n}_{g}': ('Back' if g == 180 else 'Side') + ' view of ' + FICHA[nome]['diz'][n] for g in (180, 90, -90) for n in ys}
