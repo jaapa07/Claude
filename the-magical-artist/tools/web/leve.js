@@ -1,4 +1,4 @@
-// Memória: o Safari (e PCs fracos) derruba a página que passa do limite. Duas economias, ligadas ANTES de criar o Engine.
+// Memória: o Safari (e PCs fracos) derruba a página que passa do limite. Três economias, ligadas ANTES de criar o Engine.
 // 1) O motor prepara cada efeito em cinco versões, e quatro (as "de fábrica", com reflexo do céu) este jogo nunca desenha: viram um efeito vazio.
 {
   const P = WebGL2RenderingContext.prototype, fonte = P.shaderSource, tipo = new WeakMap(), cria = P.createShader;
@@ -28,5 +28,19 @@ window.tmaMusica = (() => {
     volume(v, seg) { if (ctx && som[i].nome) poe(som[i], v, seg); },
     geral(v) { geral = v; if (this.saida) this.saida.gain.value = v; },
     seg() { return som.length && som[i].nome ? som[i].a.currentTime : 0; }
+  };
+})();
+// 3) Os efeitos sonoros: o motor guarda para sempre um decodificador (120 KB) a cada som que toca, uns 60 MB por minuto de luta, e copia o som inteiro duas vezes.
+// Aqui quem toca é a página, com o som que o motor já decodificou (window.tmaMotor, exposto por monta.py) e no mesmo canal de volume. São 14 vozes: a mais velha dá lugar à nova.
+window.tmaSom = (() => {
+  const vozes = Array(14).fill(null); let i = 0;
+  return {
+    pode: () => !!(window.tmaMotor && tmaMotor.Sample && tmaMotor.Bus && tmaMotor.samples),
+    toca(id, vol, tom, canal) {
+      const s = tmaMotor.Sample.getSampleOrNull(id), b = tmaMotor.Bus.getBusOrNull(canal), ctx = tmaMotor.ctx; if (!s || !b) return;
+      const k = i; i = (i + 1) % vozes.length; if (vozes[k]) vozes[k].stop();
+      const f = ctx.createBufferSource(), g = ctx.createGain(); f.buffer = s._audioBuffer; f.playbackRate.value = tom; g.gain.value = vol; f.connect(g); g.connect(b.getInputNode()); vozes[k] = f;
+      f.onended = () => { f.disconnect(); g.disconnect(); if (vozes[k] === f) vozes[k] = null; }; f.start();
+    }
   };
 })();

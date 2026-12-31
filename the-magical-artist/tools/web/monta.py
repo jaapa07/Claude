@@ -49,7 +49,8 @@ for f in sorted(glob.glob(os.path.join(AQUI, '../../audio/musica/*.ogg'))):
 cel = None
 if len(sys.argv) > 4: d = open(os.path.join(sys.argv[4], 'index.pck'), 'rb').read(); l, t = pacotes(d); cel = dict(arquivos=l, dados=t['comum'])
 lista, tam = pacotes(le('index.pck'))
-js = le('index.js').decode(); a = js.index('computePosition:function(evt,rect){'); b = js.index('}', a) + 1; open(os.path.join(S, 'index.js'), 'w').write(js[:a] + 'computePosition:function(evt,rect){return window.posicaoNaTela(evt,rect)}' + js[b:])
+js = le('index.js').decode(); a = js.index('computePosition:function(evt,rect){'); b = js.index('}', a) + 1; js = js[:a] + 'computePosition:function(evt,rect){return window.posicaoNaTela(evt,rect)}' + js[b:]
+a = js.index('function _godot_audio_sample_register_stream('); assert 'var GodotAudio={' in js[:a]; open(os.path.join(S, 'index.js'), 'w').write(js[:a] + 'window.tmaMotor=GodotAudio;' + js[a:])      # os efeitos sonoros: leve.js
 shutil.copy(os.path.join(E, 'index.audio.worklet.js'), S)
 for n in ('capa.jpg', 'capa-alta.jpg', 'titulo.webp'): shutil.copy(os.path.join(sys.argv[3], n), S)
 for n in ('ritmo.js', 'leve.js'): shutil.copy(os.path.join(AQUI, n), S)

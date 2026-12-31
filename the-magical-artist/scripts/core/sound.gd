@@ -10,12 +10,14 @@ var _m := 0
 var tocando := ""
 var _db := -7.0
 var _pagina := false                           # no navegador, quem toca as músicas é a página (tools/web/leve.js): não ocupam memória
+var _som_na_pagina := false                    # e os efeitos também: cada um que o motor toca deixa 120 KB presos para sempre
 var mudo := false                              # uma cena está sendo pulada
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS; _pagina = OS.has_feature("web") and str(JavaScriptBridge.eval("typeof window.tmaMusicas")) == "object"
 	for b: String in ["Musica", "Efeitos"]:
 		if AudioServer.get_bus_index(b) < 0: AudioServer.add_bus(); AudioServer.set_bus_name(AudioServer.bus_count - 1, b)
+	_som_na_pagina = OS.has_feature("web") and bool(JavaScriptBridge.eval("!!(window.tmaSom && tmaSom.pode())"))
 	for i in 14: var p := AudioStreamPlayer.new(); p.bus = "Efeitos"; add_child(p); _vozes.append(p)
 	for i in 2: var p := AudioStreamPlayer.new(); p.bus = "Musica"; p.volume_db = -60.0; add_child(p); _musica.append(p)
 
@@ -36,6 +38,9 @@ func toca(nome: String, db := 0.0, tom := 1.0) -> void:
 	if mudo: return
 	var s := _som("sfx/" + nome)
 	if s == null: return
+	if _som_na_pagina:
+		if not AudioServer.is_stream_registered_as_sample(s): AudioServer.register_stream_as_sample(s)
+		JavaScriptBridge.eval("tmaSom.toca('%d',%f,%f,%d)" % [s.get_instance_id(), db_to_linear(db), tom, AudioServer.get_bus_index("Efeitos")]); return
 	var p := _vozes[_i]; _i = (_i + 1) % _vozes.size(); p.stream = s; p.volume_db = db; p.pitch_scale = tom; p.play()
 
 ## Quem caiu não perde a música: ela só fica longe até ele levantar.
