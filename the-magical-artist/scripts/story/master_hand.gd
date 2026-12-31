@@ -14,6 +14,6 @@ func _cena(p: Dictionary) -> void:
 	var sai := mao.create_tween().set_parallel(true); sai.tween_property(mao, "global_position:x", o.x + 3.6, 1.2).set_trans(Tween.TRANS_SINE); sai.tween_property(mao, "material_override:albedo_color:a", 0.0, 1.1); await espera(1.0); await falas(p.get("depois", [])); mao.queue_free(); folha.queue_free(); j.corpo.base("loco", 0.3)
 
 const LEARN := preload("res://scripts/story/learn_page.gd")
-## Onde fica a mão quando o traço está em `u`: a ponta do pincel dela (canto esquerdo de baixo) encosta no papel.
+## Onde fica a mão quando o traço está em `u`: a ponta do pincel dela (canto de baixo, à esquerda) encosta no papel.
 static func _junto(o: Vector3, l: Array, u: float) -> Vector3:
-	var k := clampf(u, 0.0, 0.999) * l.size(); var t: PackedVector2Array = l[int(k)]; var q := t[int(fmod(k, 1.0) * (t.size() - 1))]; return o + Vector3(q.x + 1.12, q.y + 0.42, 0.45)
+	var k := clampf(u, 0.0, 0.999) * l.size(); var t: PackedVector2Array = l[int(k)]; var q := t[int(fmod(k, 1.0) * (t.size() - 1))]; return o + Vector3(q.x + 1.23, q.y + 0.74, 0.45)
