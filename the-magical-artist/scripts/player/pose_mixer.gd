@@ -111,6 +111,8 @@ func ensina(d: Dictionary) -> void:
 			l.append(q)
 		for v: Array in c.h: h.append(Vector3(v[0], v[1], v[2]))
 		clips[n] = {"dur": float(c.dur), "n": k, "rot": l, "h": h, "ciclo": bool(c.ciclo)}
+		if n == "andar": _ritmo[0] = c.metros; _ritmo[1] = V_ANDAR / float(c.metros)
+		if n == "correr": _ritmo[2] = c.metros; _ritmo[3] = V_CORRER / float(c.metros)
 
 ## Dois ossos até um ponto (no espaço do esqueleto). A mão guarda a direção que tinha.
 static func alcanca(s: Skeleton3D, ossos: Array, alvo: Vector3, polo: Vector3, peso := 1.0) -> void:
@@ -123,6 +125,12 @@ static func alcanca(s: Skeleton3D, ossos: Array, alvo: Vector3, polo: Vector3, p
 
 static func _vira(s: Skeleton3D, o: int, de: Vector3, para: Vector3) -> void:
 	var q := Quaternion(de.normalized(), para.normalized()); var g := s.get_bone_global_pose(o).basis.get_rotation_quaternion(); var pai := s.get_bone_global_pose(s.get_bone_parent(o)).basis.get_rotation_quaternion(); s.set_bone_pose_rotation(o, (pai.inverse() * q * g).normalized())
+
+## Entre andar e correr: a mistura em que metros por passada vezes passadas por segundo dá exatamente a velocidade. O pé não escorrega.
+static var _ritmo := [1.209, 1.034, 3.0, 1.6667]                # metros e passadas por segundo: andando, correndo
+func _corre(v: float) -> float:
+	var ds: float = _ritmo[2] - _ritmo[0]; var dc: float = _ritmo[3] - _ritmo[1]; var a := ds * dc; var b: float = _ritmo[0] * dc + ds * _ritmo[1]; var e := maxf(v - V_ANDAR, 0.0)
+	return clampf(e / b if absf(a) < 0.001 else (-b + sqrt(maxf(b * b + 4.0 * a * e, 0.0))) / (2.0 * a), 0.0, 1.0)
 
 func duracao(nome: String) -> float: return clips[nome].dur if clips.has(nome) else 0.0
 
@@ -148,7 +156,7 @@ func _amostra(c: Canal, out: Array[Quaternion]) -> Vector3:
 	if v < 0.04: return _um(clips.parado, _t_parado, out)
 	var k: float; var a: String; var b: String
 	if v < V_ANDAR: k = v / V_ANDAR; a = "parado"; b = "andar"
-	else: k = clampf((-2.617 + sqrt(6.849 + 4.5348 * (v - V_ANDAR))) / 2.2674, 0.0, 1.0); a = "andar"; b = "correr"
+	else: k = _corre(v); a = "andar"; b = "correr"
 	var ha := _um(clips[a], _t_parado if a == "parado" else _fase * float(clips[a].dur), out)
 	if k > 0.995 and b == "correr": return _um(clips.correr, _fase * float(clips.correr.dur), out)
 	var hb := _um(clips[b], _fase * float(clips[b].dur), _tb)
@@ -158,8 +166,8 @@ func _amostra(c: Canal, out: Array[Quaternion]) -> Vector3:
 func _avanca(c: Canal, dt: float) -> void:
 	c.t += dt * c.vel; c.fade_t = minf(c.fade_t + dt / c.fade_d, 1.0)
 	if c.nome == "loco":
-		_t_parado += dt; var v := vel_chao; var cad := 1.034
-		if v > V_ANDAR: var k := clampf((-2.617 + sqrt(6.849 + 4.5348 * (v - V_ANDAR))) / 2.2674, 0.0, 1.0); cad = lerpf(1.034, 1.6667, k) * maxf(v / V_CORRER, 1.0)
+		_t_parado += dt; var v := vel_chao; var cad: float = _ritmo[1]
+		if v > V_ANDAR: cad = lerpf(_ritmo[1], _ritmo[3], _corre(v)) * maxf(v / V_CORRER, 1.0)
 		_fase = fposmod(_fase + cad * dt, 1.0)
 	elif not c.clip.is_empty() and not c.clip.ciclo and c.t >= float(c.clip.dur): c.acabou = true
 	c.quadril = _amostra(c, _ta)

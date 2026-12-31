@@ -5,7 +5,7 @@ import json, os
 import numpy as np
 import animar as A
 from animar import Mov, FPS, SOLTA, ABERTA, PUNHO, base_parada, bracos_soltos, ciclo, eul
-import sakray
+import sakray, captura
 from montaria import sai
 
 SR, SL = (-.262, .872, .085), (.262, .872, .062)                     # onde os punhos descansam
@@ -22,18 +22,9 @@ def parado(E):
     m.dedos('R', (0, SOLTA), (2.6, (26, 34, 36, 44, 14, 8, 14)), (4.4, (4, 8, 10, 16, 2, 0, 4)), (6.2, SOLTA)); m.dedos('L', (0, SOLTA), (1.8, (4, 8, 10, 16, 2, 0, 4)), (4.8, (26, 34, 36, 44, 14, 8, 14)), (6.6, SOLTA))
     base_parada(m); return m
 
-def correr(E):
-    """Mais alto e mais solto que o do modelo: o quadril não afunda, o tronco abre e os braços cruzam menos o corpo."""
-    F = dict(z=[(.12, -.055, 1), (.30, .015, 1), (.55, .37, 1), (.80, .045, 0), (.93, .030, 0)], alt=[(.06, .085), (.20, .27), (.38, .40), (.56, .34), (.78, .16), (.92, .045)], calc_ap=[(0, -8), (.22, 0), (.55, 12), (1, 58)], calc_ar=[(.10, 80), (.28, 94), (.48, 70), (.70, 20), (.88, -16)], larg=.066, ponta=4)
-    m, f, pes = ciclo(E, 18 / FPS, 5.0, .26, .335, F); w = 2 * np.pi; c = np.cos
-    # a onda sobe pelo corpo: o quadril puxa, a cintura torce, o peito responde ao contrário um instante depois e os ombros chegam por último
-    q = f - .90; m.quadril(x=.016 * c(w * (f - .13)), y=-.054 + .050 * c(2 * w * (f - .40)), z=.012, incl=11 + 3 * c(2 * w * (f - .02)), giro=-18 * c(w * q), tomba=-7 * c(w * (f - .13)))
-    m.r['spine'] = eul(6 + 5 * c(2 * w * (f - .10)), 26 * c(w * (q - .03)), 7 * c(w * (f - .15))); m.r['chest'] = eul(5 + 10 * c(2 * w * (f - .17)), 36 * c(w * (q - .075)), 10 * c(w * (f - .19)))
-    m.olha(incl=2 + 3.5 * c(2 * w * (f - .20)), giro=5 * c(w * (q - .06)), tomba=2.5 * c(w * (f - .22)))
-    for L, d in (('R', .5), ('L', 0.)):
-        l = 1 if L == 'L' else -1; a = w * (f - .97 - d); s = c(a); s2 = c(a - .75); s3 = c(a - 1.2)
-        m.r[f'clav_{L}'] = eul(0, -l * (13 * s + 2), l * (4 + 6 * c(2 * w * (f - .20)))); m.r[f'arm_{L}'] = eul(-(58 * s - 20), -l * (6 + 12 * s2), l * (17 - 8 * s)); m.r[f'fore_{L}'] = eul(-(80 + 26 * s2), -l * 8, 0); m.r[f'hand_{L}'] = eul(-4 - 18 * s3, l * 8, -l * 6); m.dedos(L, (28, 42, 34, 48, 20, 14, 18))
-    pes(); return m
+ACERVO = os.environ.get('CMU', '/home/user/una-dinosauria/cmu-mocap/data')
+def correr(E): return captura.transfere(E, ACERVO + '/104/104_04.bvh', 39, 138, largo=1.38, braco=1.2, tronco=1.2, incl=10, solto=1.06)      # uma pessoa correndo; a passada cresce porque o jogo anda a 5 m/s
+def andar(E): return captura.transfere(E, ACERVO + '/035/35_01.bvh', 213, 348, dedos=(14, 22, 20, 30, 9, 5, 9))      # e outra andando
 
 def frear(E):
     """Crava o pé da frente, o corpo ainda quer ir, os braços seguram; volta à postura de descanso."""
@@ -70,5 +61,5 @@ def mania_longe(E):
 
 if __name__ == '__main__':
     E = A.esqueleto(sakray.OSSOS, sakray.MAO); d = {}
-    for f in (parado, correr, frear, mania_capa, mania_mao, mania_longe): print(f.__name__); d[f.__name__] = sai(f(E))
+    for f in (parado, andar, correr, frear, mania_capa, mania_mao, mania_longe): print(f.__name__); m = f(E); d[f.__name__] = sai(m); d[f.__name__].update({'metros': m.metros} if hasattr(m, 'metros') else {})
     s = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'sakray_gestos.json'); json.dump(d, open(s, 'w'), separators=(',', ':')); print(os.path.getsize(s) // 1024, 'KB')

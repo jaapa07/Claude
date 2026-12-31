@@ -22,7 +22,7 @@ func _roda() -> void:
 			var s := f / 30.0; j.inv = 1.0; j.tinta.soma(1.0)
 			match q[0]:
 				"manias": if f % 105 == 0: j._quieto = 9.1
-				"andar": if f == 0: _anda(0.26)
+				"andar": if f == 0: _anda(0.42)
 				"correr": if f == 0: _anda(1.0)
 				"frear": if f == 0: _anda(1.0)
 				"virar": if f % 26 == 0: _anda(1.0 if (f / 26) % 2 == 1 else -1.0)
