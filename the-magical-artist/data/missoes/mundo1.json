@@ -75,7 +75,7 @@
 	{"tipo": "fala", "quem": "tinta", "texto": "Para pingos, o pincel basta. Para o que vem atrás deles, não."},
 	{"tipo": "fala", "quem": "heroi", "texto": "Eu desenho. Eu não luto."},
 	{"tipo": "fala", "quem": "tinta", "texto": "Então desenhe o que a sua mãe mandou: algo que proteja alguém."},
-	{"tipo": "papiro", "desenho": "lanca", "arma": "lanca", "tam": [1.5, 2.9], "pos": [14.6, 3.75, -2.6], "giro": -14, "dist": 1.7, "cor": 22.0, "aura": 3.8, "titulo": "Lança de Tinta", "linha": "Risque o ar, e ela nasce"},
+	{"tipo": "papiro", "desenho": "lanca", "arma": "lanca", "tam": [1.5, 2.9], "pos": [14.6, 3.75, -1.35], "giro": -14, "dist": 1.7, "cor": 22.0, "aura": 3.8, "titulo": "Lança de Tinta", "linha": "Risque o ar, e ela nasce"},
 	{"tipo": "voz", "quem": "menina", "texto": "O telhado voltou! A flor também! O gato... não, o gato já era branco."},
 	{"tipo": "dica", "acao": "atacar", "texto": "Invocar a lança"},
 	{"tipo": "luta", "arena": [8.6, 21.6], "depois": "", "ondas": [[["mancha_viva", 18.6, 0.2]]]},
