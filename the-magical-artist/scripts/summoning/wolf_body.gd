@@ -73,6 +73,26 @@ func perna(k: float) -> void: inteira = clampf(k, 0.0, 1.0); param("perna", inte
 func _pata() -> void:
 	for p: Array in _pedacos: InkMaterials.ajusta(p[0], "some", maxf(_some, 1.0 - smoothstep(0.0, 1.0, inteira * 3.0 - (int(p[1]) - 1))))
 
+## O lobo da página nunca é rascunho: sem os riscos e com os três pedaços da pata numa peça só, ele gasta metade das chamadas.
+static var _unido: ArrayMesh
+static func unido() -> ArrayMesh:
+	if _unido: return _unido
+	var o: Node = (load(ARQ) as PackedScene).instantiate(); var de: ArrayMesh = InkMaterials.malhas(o)[0].mesh; var guarda := []; var patas := SurfaceTool.new(); patas.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for s in de.get_surface_count():
+		var n := de.surface_get_material(s).resource_name
+		if n in ["tinta", "olhos"]: guarda.append(de.get("_surfaces")[s])
+		elif n.begins_with("pata"): patas.append_from(de, s, Transform3D.IDENTITY)
+	_unido = ArrayMesh.new(); _unido.set("_surfaces", guarda); patas.commit(_unido); o.free(); return _unido
+func une() -> void:
+	if not _lobo or _pedacos.is_empty(): return
+	var m := InkMaterials.malhas(modelo)[0]; var tinta: ShaderMaterial; var olhos: ShaderMaterial; var pata: ShaderMaterial = _pedacos[0][0]
+	for s in m.mesh.get_surface_count():
+		var n := m.mesh.surface_get_material(s).resource_name
+		if n == "tinta": tinta = m.get_surface_override_material(s)
+		elif n == "olhos": olhos = m.get_surface_override_material(s)
+	m.mesh = unido(); for s in m.mesh.get_surface_count(): var b := m.mesh.surface_get_material(s); m.set_surface_override_material(s, pata if b == null or b.resource_name.begins_with("pata") else olhos if b.resource_name == "olhos" else tinta)
+	mats.assign([tinta, olhos, pata]); _pedacos = [[pata, 1]]
+
 func osso(nome: String) -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone(nome)).origin
 ## Um ponto preso a um osso, em metros a partir dele.
 func ponto(nome: String, d: Vector3) -> Vector3: return skel.global_transform * (skel.get_bone_global_pose(skel.find_bone(nome)) * d)

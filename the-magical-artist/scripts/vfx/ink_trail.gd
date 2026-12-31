@@ -17,6 +17,9 @@ var mat := ShaderMaterial.new()
 var desvanece := 0.0                     # 0..1, some o traço inteiro (pinturas)
 var _some_vel := 0.0
 var afila := 0.12                        # metros até a ponta afinar
+var irmas: Array[InkTrail] = []         # fitas do mesmo estilo que saem na mesma chamada (InkFx.flui): esta pinta por todas
+var calada := false                      # outra fita pinta por ela
+var _abriu := false
 var entra := 0.10                        # metros até o começo ganhar largura (fitas largas pedem mais)
 
 func _init() -> void:
@@ -65,12 +68,18 @@ func _process(dt: float) -> void:
 		var k := 0
 		while k < _t.size() and _agora - _t[k] > vida: k += 1
 		if k > 0: _tira(k)
-	var n := _p.size(); if _im.get_surface_count() > 0: _im.clear_surfaces()
-	if n < 2 or desvanece >= 1.0: return
+	if calada: return
+	if _im.get_surface_count() > 0: _im.clear_surfaces()
+	_abriu = false; _traca(_im, self); for f in irmas: if is_instance_valid(f): f._traca(_im, self)
+	if _abriu: _im.surface_end()
+
+var _fim_v := Vector3.ZERO
+func _traca(_im_: ImmediateMesh, dona: InkTrail) -> void:
+	var n := _p.size(); if n < 2 or desvanece >= 1.0: return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null: return
 	var olho := cam.global_position; var total := maxf(_comp[n - 1] - _comp[0], 0.001)
-	_im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	var emenda := dona._abriu; if not emenda: _im_.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP); dona._abriu = true
 	for i in n - 1:
 		var a := _p[maxi(i - 1, 0)]; var b := _p[i]; var c := _p[i + 1]; var d := _p[mini(i + 2, n - 1)]; var sub := clampi(int(b.distance_to(c) / PASSO), 1, 7)
 		for s in sub + (1 if i == n - 2 else 0):
@@ -81,6 +90,6 @@ func _process(dt: float) -> void:
 			l = l.normalized(); var comp := lerpf(_comp[i], _comp[i + 1], u); var idade := clampf((_agora - lerpf(_t[i], _t[i + 1], u)) / vida, 0.0, 1.0) if vida > 0.0 else 0.0
 			var ate := (_comp[n - 1] - comp); var ini := comp - _comp[0]; var w := lerpf(_w[i], _w[i + 1], u) * 0.5 * smoothstep(0.0, entra, ini + 0.02) * (smoothstep(-0.02, afila, ate) * 0.85 + 0.15)
 			if vida > 0.0: w *= 1.0 - idade * idade * 0.85
-			_im.surface_set_color(Color(maxf(idade, desvanece), lerpf(_q[i], _q[i + 1], u), clampf(ate / minf(total, 0.8), 0.0, 1.0))); _im.surface_set_uv(Vector2(comp, 0.0)); _im.surface_add_vertex(p - l * w)
-			_im.surface_set_color(Color(maxf(idade, desvanece), lerpf(_q[i], _q[i + 1], u), clampf(ate / minf(total, 0.8), 0.0, 1.0))); _im.surface_set_uv(Vector2(comp, 1.0)); _im.surface_add_vertex(p + l * w)
-	_im.surface_end()
+			var va := p - l * w; if emenda: emenda = false; for k: Vector3 in [dona._fim_v, va]: _im_.surface_set_color(Color.BLACK); _im_.surface_set_uv(Vector2.ZERO); _im_.surface_add_vertex(k)      # um passo sem largura até a fita seguinte
+			_im_.surface_set_color(Color(maxf(idade, desvanece), lerpf(_q[i], _q[i + 1], u), clampf(ate / minf(total, 0.8), 0.0, 1.0))); _im_.surface_set_uv(Vector2(comp, 0.0)); _im_.surface_add_vertex(va)
+			_im_.surface_set_color(Color(maxf(idade, desvanece), lerpf(_q[i], _q[i + 1], u), clampf(ate / minf(total, 0.8), 0.0, 1.0))); _im_.surface_set_uv(Vector2(comp, 1.0)); _im_.surface_add_vertex(p + l * w); dona._fim_v = p + l * w

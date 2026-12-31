@@ -5,7 +5,7 @@ extends Node3D
 
 const SOMBREADORES := "res://assets/shaders/"
 const POR_QUADRO := 4                          # com a tela coberta; no menu é um só
-const LOTES := ["mundo", "ink_outline", "chao", "recorte"]      # os que o cenário desenha em lote, além dos que usam INSTANCE_CUSTOM
+const LOTES := ["mundo", "ink_outline", "chao", "recorte", "clarao_lote", "figura_lote"]      # os que o cenário desenha em lote, além dos que usam INSTANCE_CUSTOM
 const CAMADA := 1 << 19                       # só o que está sendo esquentado aparece, para cada quadro custar pouco
 ## Texturas que só entram em cena junto com um poder.
 const PINTURAS := ["res://assets/environments/veios.png", "res://assets/environments/folhas.png", "res://assets/weapons/objetos_cor.png", "res://assets/weapons/armas_cor.png", "res://assets/vfx/selo.png", "res://assets/vfx/letras.png"]
@@ -128,6 +128,7 @@ func _prepara(capitulo: int) -> void:
 		if usa.has(n) or usa.has(n.get_slice("_", 0)) and capitulo > 1 or n.begins_with("heroi"): l[a] = _pintura.bind(cl, a)
 	for a: String in _nomes("res://assets/parchment/", ".png"): if usa.has(a.get_file().get_basename().trim_prefix("ordem_")): l[a] = _pintura.bind(cl, a)
 	for k: String in SummonManager.IA: if k == "arma" or k == "mancha" or usa.has(k): l[SummonManager.IA[k]] = _segura.bind(SummonManager.IA[k])
+	if usa.has("lobo") and ResourceLoader.exists(WolfBody.ARQ): l["lobo unido"] = WolfBody.unido
 	for k: String in CombatManager.TIPOS: if usa.has(k): l[CombatManager.TIPOS[k]] = _segura.bind(CombatManager.TIPOS[k])
 	for a: String in _nomes("res://audio/sfx/", ".ogg"): l[a] = _ouve.bind("sfx/" + a.get_file().get_basename())
 	for k in 3: l["figura%d" % k] = _figura.bind(k)

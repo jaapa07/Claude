@@ -103,13 +103,13 @@ func _responde() -> void:
 
 ## 9. Muita coisa ao mesmo tempo, e tudo sai da memória depois.
 func _peso() -> void:
-	await _limpa(); await _seg(6.0); var nos := get_tree().get_node_count(); var antes := _censo(); var livres := c.fx._livres.size(); inv.livre_de_custo = true         # respingos guardados para usar de novo não contam como sobra
+	await _limpa(); await _seg(6.0); var nos := get_tree().get_node_count(); var antes := _censo(); inv.livre_de_custo = true
 	for p in ["onca", "golem", "olho"]: inv.invoca(p); await _seg(0.6)
 	for i in 10: c.cria("mancha_viva" if i % 3 else "olho", Vector3(base.x - 6.0 + i * 1.3, base.y, -2.0 + (i % 4)), {"arena": arena})
 	await _seg(0.5); j.brilho = 100.0; j.usa_especial(); var mais := 0; var t0 := Time.get_ticks_usec(); var l: Array[float] = []
 	for i in 480: await _quadro(); j.inv = 1.0; mais = maxi(mais, get_tree().get_node_count()); var t1 := Time.get_ticks_usec(); l.append((t1 - t0) / 1000.0); t0 = t1
 	var soma := 0.0; for v in l: soma += v
-	l.sort(); inv.livre_de_custo = false; await _limpa(); await _seg(8.0); var guardados := c.fx._livres.size() - livres; var depois := get_tree().get_node_count() - guardados; var agora := _censo()
+	l.sort(); inv.livre_de_custo = false; await _limpa(); await _seg(8.0); var depois := get_tree().get_node_count(); var agora := _censo()
 	_nota(soma / l.size() < 6.0 and depois - nos <= 12, "peso da luta cheia", "3 invocações, 10 monstros e o Portal das Luzes: %.1f ms por quadro sem o desenho (99%% abaixo de %.1f ms), %d nós no auge, %d antes, %d depois" % [soma / l.size(), l[int(l.size() * 0.99)], mais, nos, depois])
 	for k: String in agora: if int(agora[k]) > int(antes.get(k, 0)): print("        ficou: %s +%d" % [k, int(agora[k]) - int(antes.get(k, 0))])
 

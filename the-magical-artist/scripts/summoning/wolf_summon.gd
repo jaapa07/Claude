@@ -15,7 +15,7 @@ var _pista: Node3D
 var _achados := []
 var _fio := InkTrail.new().estilo("luz")
 
-func _corpo() -> void: corpo = WolfBody.new(ficha.escala); add_child(corpo); mats = corpo.mats; corpo.perna(1.0); cores(InkEnemy.AMIGO); _fio.vida = 1.6; add_child(_fio); corpo.toca("uiva", 0.05, 1.8); Sound.toca("uivo", -7.0, 1.0); muda("nasce")
+func _corpo() -> void: corpo = WolfBody.new(ficha.escala); add_child(corpo); corpo.une(); mats = corpo.mats; corpo.perna(1.0); cores(InkEnemy.AMIGO); _fio.vida = 1.6; add_child(_fio); corpo.toca("uiva", 0.05, 1.8); Sound.toca("uivo", -7.0, 1.0); muda("nasce")
 
 ## O que está escondido mais perto e ele ainda não mostrou.
 func _fareja() -> Node3D:

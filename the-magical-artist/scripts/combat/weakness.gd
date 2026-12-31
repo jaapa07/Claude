@@ -51,16 +51,23 @@ func marca(e: InkEnemy, q: int, onde: Vector3, dir: Vector3, sozinho: bool) -> v
 ## Uma pincelada reta, de frente para a câmera, que atravessa o ponto.
 func _risca(p: Vector3, comp: float, grosso: float, dir: Vector3, cor: Color, dur: float) -> void:
 	var cam := get_viewport().get_camera_3d(); if cam == null: return
-	var n := Node3D.new(); add_child(n); n.global_position = p; n.global_basis = cam.global_basis.orthonormalized(); n.rotate_object_local(Vector3.BACK, deg_to_rad(randf_range(18, 34)) * (-1.0 if dir.x >= 0.0 else 1.0) + (0.0 if dir.x >= 0.0 else PI)); var tx := UiKit.tx("risco.png")
-	for k in 2:                                                                               # a cor por fora e a luz por dentro
-		var s := Sprite3D.new(); s.texture = tx; s.shaded = false; s.no_depth_test = true; s.render_priority = 7 + k; s.pixel_size = 1.0 / tx.get_width(); s.modulate = cor if k == 0 else Color(1.0, 0.97, 0.86) if cor == CHEIO else Color("e8ebf2"); s.position.z = 0.02 * k; s.scale = Vector3(comp * (1.0 - 0.16 * k), grosso * tx.get_width() / tx.get_height() * (1.0 - 0.55 * k), 1.0); n.add_child(s)
-	_riscos.append({"no": n, "t": 0.0, "dur": dur, "x": comp})
-	if _riscos.size() > 10: _riscos[0].no.queue_free(); _riscos.remove_at(0)
+	var b := cam.global_basis.orthonormalized(); b = b * Basis(Vector3.BACK, deg_to_rad(randf_range(18, 34)) * (-1.0 if dir.x >= 0.0 else 1.0) + (0.0 if dir.x >= 0.0 else PI))
+	if _lote == null:
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = QuadMesh.new(); mm.instance_count = RISCOS * 2; mm.visible_instance_count = 0; var mt := WorldLevel.shader("figura_lote"); mt.set_shader_parameter("figura", UiKit.tx("risco.png")); mt.render_priority = 7
+		_lote = MultiMeshInstance3D.new(); _lote.multimesh = mm; _lote.material_override = mt; _lote.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _lote.custom_aabb = AABB(Vector3.ONE * -4000.0, Vector3.ONE * 8000.0); add_child(_lote); _lote.global_transform = Transform3D.IDENTITY
+	if _riscos.size() >= RISCOS: _riscos.remove_at(0)
+	_riscos.append({"b": b, "p": p, "t": 0.0, "dur": dur, "x": comp, "y": grosso, "fora": cor.srgb_to_linear(), "dentro": (Color(1.0, 0.97, 0.86) if cor == CHEIO else Color("e8ebf2")).srgb_to_linear()})
+
+const RISCOS := 10
+var _lote: MultiMeshInstance3D                 # todos os riscos numa chamada: a cor por fora primeiro, a luz por dentro depois
 
 func _process(dt: float) -> void:
 	_t += dt; dt = minf(dt / maxf(Engine.time_scale, 0.05), 0.05)                              # na parada do golpe o risco continua crescendo
-	for i in range(_riscos.size() - 1, -1, -1):
-		var d := _riscos[i]; d.t += dt; var u: float = d.t / d.dur; var no: Node3D = d.no
-		if u >= 1.0: no.queue_free(); _riscos.remove_at(i); continue
-		var abre := 1.0 - pow(1.0 - minf(u / 0.34, 1.0), 3.0); var fecha := smoothstep(0.45, 1.0, u); no.scale = Vector3(maxf(abre, 0.05), maxf(1.0 - fecha, 0.05), 1.0)
-		for s: Sprite3D in no.get_children(): s.modulate.a = 1.0 - fecha * fecha
+	if _riscos.is_empty(): return
+	for i in range(_riscos.size() - 1, -1, -1): _riscos[i].t += dt; if _riscos[i].t >= _riscos[i].dur: _riscos.remove_at(i)
+	var mm := _lote.multimesh; var n := _riscos.size(); mm.visible_instance_count = n * 2; _lote.visible = n > 0
+	for i in n:
+		var d := _riscos[i]; var u: float = d.t / d.dur; var abre := maxf(1.0 - pow(1.0 - minf(u / 0.34, 1.0), 3.0), 0.05); var fecha := smoothstep(0.45, 1.0, u); var b: Basis = d.b
+		for k in 2:
+			var c: Color = d.dentro if k else d.fora; c.a = 1.0 - fecha * fecha
+			mm.set_instance_transform(k * n + i, Transform3D(b * Basis.from_scale(Vector3(d.x * (1.0 - 0.16 * k) * abre, d.y * (1.0 - 0.55 * k) * maxf(1.0 - fecha, 0.05), 1.0)), (d.p as Vector3) + b.z * 0.02 * k)); mm.set_instance_color(k * n + i, c)

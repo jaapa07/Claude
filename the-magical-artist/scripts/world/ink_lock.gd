@@ -21,6 +21,7 @@ var _s := -1.0                                  # de que lado do baú ele está:
 var _bau: Node3D
 var _tampa: Node3D
 var _vao := 104.0                               # quanto a tampa abre, em graus
+var _inteira: MeshInstance3D                   # a laje enquanto ninguém mexe nela: as pedras numa malha só
 var _fecho: Array[Node3D] = []                  # o que mantém fechado
 var _marca: MeshInstance3D                      # o rabisco da página que abre
 var _corpo: StaticBody3D
@@ -53,6 +54,7 @@ func _ready() -> void:
 		"golem":
 			_peca("nicho", self); _vao = 78.0; if _bau: _bau.position.z = -0.50
 			for q: Array in JSON.parse_string(FileAccess.get_file_as_string("res://data/laje.json")): _fecho.append(_peca("laje_%d" % _fecho.size(), self, Vector3(q[0], q[1], 0.02)))
+			_junta_laje()
 			for s: float in [-1.0, 1.0]: PaintGap._caixa(_corpo, Vector3(1.17 * s, 1.1, -0.35), Vector3(0.5, 2.2, 1.2))
 			_muro = StaticBody3D.new(); _muro.collision_layer = 1; _muro.collision_mask = 0; add_child(_muro); PaintGap._caixa(_muro, Vector3(0, 1.0, 0.0), Vector3(1.9, 2.0, 0.32))
 	if _bau and abre != "lanca": PaintGap._caixa(_corpo, _bau.position + Vector3(0, 0.42, 0), Vector3(1.2, 0.84, 0.78))
@@ -93,7 +95,8 @@ func pode() -> bool: return abre == "pincel" or Game.tem(abre) and (Game.invocac
 ## Já estava aberta (jogo salvo).
 func ja() -> void:
 	if feita: return
-	feita = true; _some_marca(); for n in _fecho: n.queue_free()
+	feita = true; _some_marca(); if _inteira: _inteira.queue_free(); _inteira = null
+	for n in _fecho: n.queue_free()
 	_fecho.clear(); if _muro: _muro.queue_free(); _muro = null
 	if abre == "olho": _firma()
 	if abre == "lanca": _bau.position.y = 0.0; _solido_do_bau()
@@ -229,11 +232,24 @@ func _arranha(c: Vector3, dir: Vector3) -> void:
 func _punhos(rito: PaintRitual) -> void:
 	var o := global_position; var p := Vector3(o.x - _s * 2.05, 0, o.z + 1.25); p.y = _chao(p.x); var g := {"b": null}
 	await _chama("golem", p, 2.5, func() -> void: g.b = _bicho("golem", 0.70, p, o + Vector3(-_s * 0.2, 0, 0.1)); (g.b.ap as AnimationPlayer).play("parado"); Sound.toca("golem", -4.0, 1.2))
-	var ap: AnimationPlayer = g.b.ap; ap.play("esmaga", 0.25); ap.speed_scale = 0.0; var pl := _plano(Vector3(0, 0.0, 1.05)); var u0 := {"u": 0.0}
+	_solta_laje(); var ap: AnimationPlayer = g.b.ap; ap.play("esmaga", 0.25); ap.speed_scale = 0.0; var pl := _plano(Vector3(0, 0.0, 1.05)); var u0 := {"u": 0.0}
 	await rito.conduz("", pl, [_reta(Vector2(0.10 * _s, 0.35), Vector2(-0.10 * _s, 2.15), 0.10)], func(u: float) -> void: u0.u = lerpf(u0.u, u, 0.5); ap.seek(0.58 * u0.u, true); for c: Node3D in _fecho: c.position.z = 0.02 + 0.006 * u * sin(_t * 50.0 + c.position.x * 9.0), 0.80)
 	rito.larga_pincel(); pl.queue_free(); ap.speed_scale = 1.7; Sound.toca("golem", -6.0, 1.35); await _espera(0.22); _some_marca(); _quebra_laje(); await _espera(0.75); _volta(g.b, p + Vector3(0, 1.3, 0)); await _espera(0.15)
 
+## Onze pedras, cada uma com corpo, traço e sombra, são 33 chamadas. Paradas, viram uma peça; quando o Golem ergue os punhos, voltam a ser onze.
+static var _laje: ArrayMesh
+func _junta_laje() -> void:
+	if _laje == null:
+		var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for n: MeshInstance3D in _fecho: st.append_from(n.mesh, 0, n.transform)
+		_laje = st.commit(); _laje.surface_set_material(0, (_fecho[0] as MeshInstance3D).mesh.surface_get_material(0))
+	_inteira = MeshInstance3D.new(); _inteira.mesh = _laje; add_child(_inteira); for n in _fecho: n.visible = false
+func _solta_laje() -> void:
+	if _inteira: _inteira.queue_free(); _inteira = null
+	for n in _fecho: n.visible = true
+
 func _quebra_laje() -> void:
+	_solta_laje()
 	var c := global_position + Vector3(0, 0.9, 0.3); var fx := Game.combate.fx; Sound.toca("laje", 1.0); Sound.toca("impacto", -2.0); Game.congela(0.10); Game.cam.treme(1.0); fx.clarao(c, 4.2, 0.35, 1.2, 1.3); fx.onda(global_position + Vector3(0, 0.05, 0.6), 3.4, Color("5fa8ff"), 0.6); fx.respingo(c, Vector3(0, 0.6, 1.0), 6.2, 30, InkFx.AZUL, 0.15, 0.9); fx.respingo(c, Vector3(0, 0.8, 0.6), 4.0, 26, [Color("4a4258"), Color("a89fb4")], 0.11, 1.0)
 	for n: Node3D in _fecho: var q := n.position - Vector3(0, 0.9, 0); _cacos.append({"no": n, "v": Vector3(q.x * randf_range(2.2, 3.6), randf_range(2.0, 4.6) + q.y * 1.2, randf_range(1.6, 3.8)), "g": Vector3(randf_range(-5, 5), randf_range(-3, 3), randf_range(-5, 5)), "t": randf_range(1.0, 1.5)})
 	_fecho.clear()
