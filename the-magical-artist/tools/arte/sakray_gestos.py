@@ -23,8 +23,11 @@ def parado(E):
     base_parada(m); return m
 
 ACERVO = os.environ.get('CMU', '/home/user/una-dinosauria/cmu-mocap/data')
-def correr(E): return captura.transfere(E, ACERVO + '/104/104_04.bvh', 39, 138, largo=1.38, braco=1.2, tronco=1.2, incl=10, solto=1.06)      # uma pessoa correndo; a passada cresce porque o jogo anda a 5 m/s
-def andar(E): return captura.transfere(E, ACERVO + '/035/35_01.bvh', 213, 348, dedos=(14, 22, 20, 30, 9, 5, 9))      # e outra andando
+# O mesmo corredor em três tomadas: empresta ao trote e à corrida a variação que toda pessoa tem de uma passada para a outra.
+TOMADAS = [(ACERVO + '/009/09_%02d.bvh' % n, a, b, c) for n, a, b, c in ((1, 3, 91, 40), (3, 23, 115, 32), (6, 50, 138, 117))]
+def andar(E): return captura.transfere(E, ACERVO + '/035/35_01.bvh', 80, 348, voltas=2, largo=1.12, jogo=1.25, dedos=(14, 22, 20, 30, 9, 5, 9))      # duas passadas seguidas de uma pessoa andando
+def trotar(E): return captura.transfere(E, ACERVO + '/104/104_04.bvh', 82, 181, 138, largo=1.08, incl=4, jogo=2.9, vario=TOMADAS)
+def correr(E): return captura.transfere(E, ACERVO + '/104/104_48.bvh', 18, 101, 33, largo=1.15, incl=7, sobe=.03, solto=1.03, jogo=5.0, vario=TOMADAS)
 
 def frear(E):
     """Crava o pé da frente, o corpo ainda quer ir, os braços seguram; volta à postura de descanso."""
@@ -61,5 +64,5 @@ def mania_longe(E):
 
 if __name__ == '__main__':
     E = A.esqueleto(sakray.OSSOS, sakray.MAO); d = {}
-    for f in (parado, andar, correr, frear, mania_capa, mania_mao, mania_longe): print(f.__name__); m = f(E); d[f.__name__] = sai(m); d[f.__name__].update({'metros': m.metros} if hasattr(m, 'metros') else {})
+    for f in (parado, andar, trotar, correr, frear, mania_capa, mania_mao, mania_longe): print(f.__name__); m = f(E); d[f.__name__] = sai(m); d[f.__name__].update({'metros': m.metros, 'v': m.v, 'voltas': m.voltas} if hasattr(m, 'metros') else {})
     s = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'sakray_gestos.json'); json.dump(d, open(s, 'w'), separators=(',', ':')); print(os.path.getsize(s) // 1024, 'KB')

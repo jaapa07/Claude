@@ -1,7 +1,7 @@
 extends "res://tools/testes/diversao.gd"
 ## Grava o Sakray a pé: parado, andar, correr, frear, virar, pular, pousar, esquivar e golpear, com o nome de cada um no canto.
 ## --robo --missao=8 --quadros=pasta --criterios=res://tools/testes/video_a_pe.gd [--so=parado,correr] (com --fixed-fps 30)
-const PASSOS := [["parado", "Parado", 7.0], ["manias", "Esquecido parado", 11.0], ["andar", "Andar", 2.6], ["correr", "Correr", 1.7], ["frear", "Frear", 2.0], ["virar", "Virar correndo", 2.6], ["pular", "Pular e pousar", 2.4], ["pular_corre", "Pular correndo", 1.9], ["esquivar", "Esquivar", 1.6], ["golpes", "Golpes", 3.4]]
+const PASSOS := [["parado", "Parado", 7.0], ["manias", "Esquecido parado", 11.0], ["andar", "Andar", 2.6], ["trotar", "Trotar", 2.4], ["correr", "Correr", 1.7], ["frear", "Frear", 2.0], ["virar", "Virar correndo", 2.6], ["pular", "Pular e pousar", 2.4], ["pular_corre", "Pular correndo", 1.9], ["esquivar", "Esquivar", 1.6], ["golpes", "Golpes", 3.4]]
 var _dir := Vector2.ZERO
 var _i := 0
 var _i_cam := true
@@ -23,6 +23,7 @@ func _roda() -> void:
 			match q[0]:
 				"manias": if f % 105 == 0: j._quieto = 9.1
 				"andar": if f == 0: _anda(0.42)
+				"trotar": if f == 0: _anda(0.62)
 				"correr": if f == 0: _anda(1.0)
 				"frear": if f == 0: _anda(1.0)
 				"virar": if f % 26 == 0: _anda(1.0 if (f / 26) % 2 == 1 else -1.0)
