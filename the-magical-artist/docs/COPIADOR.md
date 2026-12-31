@@ -71,3 +71,4 @@ O mundo 2 não termina em festa. Termina com o último chefão avisando que est�
 Máscara de raposa, escolhida pelo autor entre três: porcelana branca, riscos vermelhos, borda de ouro, orelhas, presa por um cordão vermelho, com o cabelo caindo por cima. É uma peça separada do modelo (`tools/arte/copista_pecas.py`), para poder rachar.
 - **Capítulos 11 a 17:** ele nunca tira. Se perguntam, desvia sem mentir: "Se eu tirar, você vai querer desenhar." É a pista mais à vista de todas, e parece só jeito dele.
 - **Capítulo 18 (aprovado pelo autor):** ela racha na revelação e mostra a caveira do Copiador.
+- **A quebra, em prova (`tools/arte/copista_desenhos/racha.py`):** uma rachadura violeta nasce no olho e se espalha, tinta preta escorre dos olhos, um clarão, os cacos voam (as orelhas por último) e a caveira fica de olhos acesos sob o mesmo cabelo. No jogo entra com o capítulo 18, com menos triângulos.
