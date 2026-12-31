@@ -41,7 +41,9 @@ static func existe(nome: String) -> bool:
 
 ## Lanternas e janelas acesas da peça: [x, y, z, raio].
 static func luzes(nome: String) -> Array:
-	if _luzes.is_empty(): _luzes = JSON.parse_string(FileAccess.get_file_as_string("res://data/luzes.json"))
+	if _luzes.is_empty():
+		_luzes = JSON.parse_string(FileAccess.get_file_as_string("res://data/luzes.json"))
+		if FileAccess.file_exists("res://data/luzes_deserto.json"): _luzes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://data/luzes_deserto.json")))
 	return _luzes.get(nome, [])
 
 ## As máscaras da festa do capítulo 4: o mesmo material dos quadros, com outro atlas.

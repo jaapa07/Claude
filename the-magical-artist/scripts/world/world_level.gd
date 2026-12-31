@@ -19,6 +19,7 @@ var portas := {}                                # id -> SlideDoor (as portas de 
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
+var deserto: Node3D                    # sol que seca a tinta, sombras e toldos (só no Deserto dos Papiros: scripts/world/desert.gd)
 var sol: DirectionalLight3D
 var hora := 0.0                       # 0 = dia, 1 = noite
 var _tw_hora: Tween
@@ -65,6 +66,7 @@ func monta(nome: String) -> void:
 	if dados.has("festa"): festa = FestLights.new(dados.festa); add_child(festa); noite(dados.festa.get("hora", 0.0))
 	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))
 	ShadowKit.cenario(self)
+	if dados.has("deserto"): deserto = load("res://scripts/world/desert.gd").new(); add_child(deserto); deserto.monta(self, dados.deserto)
 
 func altura(x: float) -> float:
 	for i in range(feitos.size() - 1, -1, -1): if x >= feitos[i].de and x <= feitos[i].ate: return feitos[i].em(x)
@@ -138,9 +140,9 @@ func _luz() -> void:
 	add_child(sol)
 
 func _chao(nome: String) -> void:
-	var m := shader("chao")
-	m.set_shader_parameter("camadas", load("res://assets/environments/camadas.png"))
-	m.set_shader_parameter("faixas", load("res://assets/environments/faixas.webp"))
+	var m: ShaderMaterial
+	if dados.has("deserto"): m = load("res://scripts/world/desert.gd").areia()
+	else: m = shader("chao"); m.set_shader_parameter("camadas", load("res://assets/environments/camadas.png")); m.set_shader_parameter("faixas", load("res://assets/environments/faixas.webp"))
 	var l: Array = []; for i in int(dados.chao): l.append(["%schao_%s_%02d.glb" % [WorldKit.PASTA, nome, i], 0.0])
 	if dados.has("chao_de"): for i: float in dados.chao_de.ladrilhos: l.append(["%schao_%s_%02d.glb" % [WorldKit.PASTA, dados.chao_de.fase, int(i)], float(dados.chao_de.dx)])      # um pedaço de outra fase, trazido para cá (a praça da festa no capítulo 9)
 	for q: Array in l:
@@ -168,7 +170,7 @@ func _pecas() -> void:
 		mi.scale = Vector3.ONE * p[5]
 		if (dados.has("festa") or PostFx.celular()) and p[3] < -11.5: mi.set_surface_override_material(0, WorldKit.sem_traco(p[0]))      # lá atrás o contorno não se vê, mas custa o dobro
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if p[3] > -13.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if p[0] in SEM_SOMBRA or p[0].begins_with("cs_"): mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if p[0] in SEM_SOMBRA or p[0] in dados.get("sem_sombra", []) or p[0].begins_with("cs_"): mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if not pecas.has(p[0]): pecas[p[0]] = []
 		pecas[p[0]].append(mi)
 		for l in WorldKit.luzes(p[0]):
