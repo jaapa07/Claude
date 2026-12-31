@@ -6,6 +6,7 @@ Feitos por `tools/arte/mundo2*.py`. Quem escreve os capítulos lê aqui os nomes
 |---|---|---|---|---|
 | Kellan | `assets/characters/moradores/kellan` | 1,78 m | 10.395, 5.715, 3.375 | pronto |
 | Copiador | `assets/creatures/copiador` | 2,85 m | 13.721, 7.546, 4.446 | pronto |
+| Escorpião de Nanquim | `assets/creatures/escorpiao` | 2,95 m até a cauda | 11.392, 6.265 | pronto |
 
 ## Sakray na água
 O `.glb` dele não mudou. `nadar` e `boiar` estão em `data/sakray_gestos.json`, junto da corrida nova; use `corpo.base("nadar")` como qualquer outro. Os oito que já existiam ficaram idênticos.
@@ -47,3 +48,19 @@ Material: `assets/creatures/raiva/corpo.gdshader` com contorno, como o Sedento; 
 | `tonto` (laço) | 2,4 | curvado sobre o cajado, livro caído |
 | `dano` | 0,6 | |
 | `morre` | 3,0 | ergue-se até 1,0 s e desaba até 2,2 |
+
+## Escorpião de Nanquim (chefe)
+Mesmo material e mesmas cores do Copiador (`alto` 2.95). Corpo de 2,3 m da boca à raiz da cauda; com pinças e cauda ocupa de z = -2,4 a +2,8 m e 3,6 m de largura. Osso da ponta do ferrão: `fer`.
+
+| Movimento | s | Quando |
+|---|---|---|
+| `parado` (laço) | 3,2 | |
+| `anda` (laço) | 0,8 | 1,50 m/s |
+| `pinca` | 1,5 | pinça direita dele: aviso até 0,55 s; cruza a frente e fecha de 0,68 a 0,84 s, alcance de uns 3 m |
+| `ferrao` | 2,6 | aviso até 0,80 s; crava o chão 2,55 m à frente do centro em 0,96 s; preso até 1,45 s (janela para bater na cauda) |
+| `cospe` | 1,9 | aviso até 0,80 s; solte a tinta em 0,98 s a partir do osso `fer` |
+| `enterra` | 1,8 | mergulha; some de vez no fim. O chão tapa o corpo |
+| `sai` | 1,6 | rompe o chão entre 0,45 e 0,75 s; pousa em 1,1 |
+| `tonto` (laço) | 2,2 | barriga no chão |
+| `dano` | 0,6 | |
+| `morre` | 2,8 | desaba até 1,85 s |
