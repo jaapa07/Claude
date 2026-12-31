@@ -27,12 +27,16 @@ func _ready() -> void:
 	var nivel := get_parent() as WorldLevel; position = Vector3(_d.x, nivel.altura(_d.x) if nivel else 0.0, _d.get("z", -2.35)); rotation_degrees.y = _d.get("yaw", 0.0); alcance = _d.get("raio", RAIO)
 	_mi = MeshInstance3D.new(); add_child(_mi); _chama = NightFlame.new(0.42, 1.25); add_child(_chama); _chama.position = CENTRO + Vector3(0, -0.02, 0.10); _chama.so_clarao()
 	var c := StaticBody3D.new(); c.collision_layer = 1; add_child(c); for s: float in [-1.0, 1.0]: PaintGap._caixa(c, Vector3(s * 0.6, 1.2, 0), Vector3(0.3, 2.4, 0.36))
-	_veste(); _chama.forca = 0.0
+	_veste(); _sombra(); _chama.forca = 0.0
 
 func _exit_tree() -> void: NightLight.tira(self)
 
+## A peça e o contorno faziam a sombra juntos, duas chamadas por lanterna. O contorno sozinho dá a mesma sombra.
+func _sombra() -> void: ShadowKit.peca(_mi); var s: MeshInstance3D = _mi.get_node("SombraLeve"); s.material_override = WorldKit.material().next_pass; s.lod_bias = 1.0
+
 func _veste() -> void:
 	_mi.mesh = WorldKit.malha("lampada_rasgada" if estado == "quebrada" else "lampada"); _mat = WorldKit.material().duplicate(); _mat.set_shader_parameter("lume", _lume); _mat.set_shader_parameter("sempre", 1.0); _mi.set_surface_override_material(0, _mat)
+	if _mi.has_node("SombraLeve"): (_mi.get_node("SombraLeve") as MeshInstance3D).mesh = _mi.mesh
 	if de_azul: _chama.cor(Color("2f7bff"), Color("eafcff"), Color(1.0, 0.66, 0.36))
 
 func perto(p: Vector3) -> bool: return absf(p.x - global_position.x) < 2.2 and absf(p.z - global_position.z) < 4.6 and absf(p.y - global_position.y) < 2.0
