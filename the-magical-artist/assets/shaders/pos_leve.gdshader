@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
-// Acabamento leve (aparelhos lentos): cor de cinema, papel e vinheta, sem o brilho que escorre. Mesmos valores do pos_final.gdshader.
-uniform sampler2D tela : hint_screen_texture, repeat_disable, filter_linear;
+// Acabamento leve (aparelhos lentos): cor de cinema, papel e vinheta, sem o brilho que escorre. As bordas continuam lisas: aqui a tela tem poucos pontos e o degrau aparece mais. Mesmos valores do pos_final.gdshader.
+#include "res://assets/shaders/liso.gdshaderinc"
 uniform float vinheta = 0.20;
 uniform vec3 sombras : source_color = vec3(0.47, 0.46, 0.58);      // tom das sombras (0.5 = neutro)
 uniform vec3 luzes : source_color = vec3(0.54, 0.51, 0.46);
@@ -12,7 +12,7 @@ global uniform sampler2D ink_tex : repeat_enable, filter_linear_mipmap;
 
 void fragment() {
 	vec2 u = SCREEN_UV;
-	vec3 c = textureLod(tela, u, 0.0).rgb;
+	vec3 c = liso(u, SCREEN_PIXEL_SIZE);
 	float l = dot(c, vec3(0.30, 0.59, 0.11));
 	c += (sombras - 0.5) * (1.0 - smoothstep(0.0, 0.55, l)) * 0.5 + (luzes - 0.5) * smoothstep(0.45, 1.0, l) * 0.5;
 	c = mix(vec3(l), c, saturacao);

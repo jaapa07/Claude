@@ -4,8 +4,10 @@ extends Node3D
 ## A tinta do Sakray segura os cacos e devolve a voz; o rosto e o nome só voltam quando cai o monstro que os guarda.
 
 const ASPECTO := [[1.0, 1.0], [0.45, 1.0], [0.0, 0.0]]      # sombra e sem_rosto de cada estado
-## Centro da cabeça no modelo parado e o raio dela, para o anel de luz do cabelo.
-const CABECA := {"menina": Vector4(-0.039, 1.225, -0.045, 0.165), "guardiao": Vector4(-0.002, 1.37, -0.02, 0.17), "menino": Vector4(-0.056, 1.175, -0.06, 0.165), "mapeiro": Vector4(-0.033, 1.51, -0.07, 0.19)}
+## Centro da cabeça no modelo parado e o raio dela, para o anel de luz do cabelo. O do Aidan já vem pintado, como no retrato.
+const CABECA := {"menina": Vector4(-0.039, 1.225, -0.045, 0.165), "guardiao": Vector4(-0.002, 1.37, -0.02, 0.17), "mapeiro": Vector4(-0.033, 1.51, -0.07, 0.19)}
+const RECORTE := 0.30                          # o sol na beirada: com a força do Sakray, estourava em riscos brancos na pele clara e nos panos deles
+const BEIRA := Color(0.75, 0.85, 1.0, 0.22)
 const TRACO := [1.6, 2.2]                      # contorno da pessoa inteira e o da sombra
 var papel := ""
 var estado := 0                                # 0 sombra, 1 voz, 2 rosto
@@ -36,11 +38,11 @@ func _init(quem: String) -> void:
 		for s in m.mesh.get_surface_count():
 			var tx := cor
 			if tx == null: var o := m.mesh.surface_get_material(s); tx = (o as BaseMaterial3D).albedo_texture if o is BaseMaterial3D else null
-			var mt := InkMaterials.toon(tx, TRACO[1]); m.set_surface_override_material(s, mt); mats.append(mt)
+			var mt := InkMaterials.toon(tx, TRACO[1]); mt.set_shader_parameter("recorte", RECORTE); mt.set_shader_parameter("rim", BEIRA); m.set_surface_override_material(s, mt); mats.append(mt)
 	alto = maxf(caixa.end.y, 0.6); var aps := modelo.find_children("*", "AnimationPlayer", true, false); var sks := modelo.find_children("*", "Skeleton3D", true, false); if not sks.is_empty(): skel = sks[0]
 	if not aps.is_empty():
-		ap = aps[0]; ap.playback_default_blend_time = 0.25
-		for c in ap.get_animation_list(): ap.get_animation(c).loop_mode = Animation.LOOP_LINEAR if c in ["parado", "fala", "feliz"] else Animation.LOOP_NONE
+		ap = aps[0]; ap.playback_default_blend_time = 0.25; ap.deterministic = ap.has_animation("anda")      # quem tem pernas: o gesto que não mexe nelas as devolve ao lugar
+		for c in ap.get_animation_list(): ap.get_animation(c).loop_mode = Animation.LOOP_LINEAR if c in ["parado", "fala", "feliz", "anda"] else Animation.LOOP_NONE
 	if skel and CABECA.has(Cast.modelo(quem)) and ResourceLoader.exists(base + "_mapa.png"):
 		_mapa = load(base + "_mapa.png"); _h_c = skel.find_bone("head"); var q: Vector4 = CABECA[Cast.modelo(quem)]
 		if _h_c >= 0: var l := skel.get_bone_global_rest(_h_c).affine_inverse() * Vector3(q.x, q.y, q.z); _centro = Vector4(l.x, l.y, l.z, q.w)
@@ -78,7 +80,7 @@ func _congela() -> void:
 
 func toca(nome: String, fade := 0.25) -> void:
 	if ap == null or _clip == nome or not ap.has_animation(nome): return
-	_clip = nome; ap.play(nome, fade)
+	_clip = nome; ap.speed_scale = 1.0; ap.play(nome, fade)
 
 ## Jogo carregado: aparece do jeito que estava, sem cena.
 func poe_estado(n: int) -> void:
@@ -108,6 +110,15 @@ func olha(p: Vector3) -> void: _olha = p
 func centro() -> Vector3: return global_position + Vector3(0, alto * 0.6, 0)
 func cabeca() -> Vector3: return global_position + Vector3(0, alto * 0.86, 0)
 
+## Quem tem o movimento de andar pisa de verdade; os outros ainda vão balançando o corpo.
+const PASSO := 1.14                            # m/s em que o pé não escorrega (tools/arte/aidan.py, m_anda)
+func _balanca(v: float) -> void:
+	if ap and ap.has_animation("anda"): toca("anda", 0.16); ap.speed_scale = clampf(v / PASSO, 0.9, 2.7); return
+	modelo.rotation.z = 0.085 * sin(_passo); modelo.position.y = 0.07 * absf(sin(_passo))
+func _para() -> void:
+	_vai_x = INF; _passo = 0.0; modelo.rotation.z = lerpf(modelo.rotation.z, 0.0, 0.2); modelo.position.y = lerpf(modelo.position.y, 0.0, 0.2)
+	if _clip == "anda": toca("fala" if _falando else "parado", 0.2)
+
 ## Vai com o Sakray, `atras` metros atrás dele (0 = para de seguir). Nas lutas, fica onde está.
 var _atras := 0.0
 var _passo := 0.0
@@ -120,10 +131,10 @@ func _anda(dt: float) -> void:
 	var j := Game.jogador; if j == null or Game.missoes == null: return
 	var x := _vai_x if _vai_x != INF else j.global_position.x - _atras * j.lado if _atras > 0.0 and not Game.missoes.em_luta and not Game.cena else global_position.x
 	if _vai_x == INF: x = minf(x, maxf(j.global_position.x - 0.9, global_position.x))               # nunca passa na frente: é ele quem conhece o chão
-	var d := x - global_position.x; if absf(d) < (0.08 if _vai_x != INF or _passo > 0.0 else 1.0): _vai_x = INF; _passo = 0.0; modelo.rotation.z = lerpf(modelo.rotation.z, 0.0, 0.2); modelo.position.y = lerpf(modelo.position.y, 0.0, 0.2); return
-	var v := clampf(absf(d) * 1.6, 1.4, 5.6); _passo += dt * (5.0 + v * 1.7); global_position.x += signf(d) * minf(v * dt, absf(d)); global_position.y = lerpf(global_position.y, Game.nivel.altura(global_position.x), minf(dt * 14.0, 1.0)); lado = signf(d); _olha = null; modelo.rotation.z = 0.085 * sin(_passo); modelo.position.y = 0.07 * absf(sin(_passo))
+	var d := x - global_position.x; if absf(d) < (0.08 if _vai_x != INF or _passo > 0.0 else 1.0): _para(); return
+	var v := clampf(absf(d) * 1.6, 1.4, 5.6); _passo += dt * (5.0 + v * 1.7); global_position.x += signf(d) * minf(v * dt, absf(d)); global_position.y = lerpf(global_position.y, Game.nivel.altura(global_position.x), minf(dt * 14.0, 1.0)); lado = signf(d); _olha = null; _balanca(v)
 
-func poe(p: Vector3, l := -1.0) -> void: _vai_x = INF; global_position = p; lado = l; _yaw = deg_to_rad(38.0) * l; rotation.y = _yaw
+func poe(p: Vector3, l := -1.0) -> void: _para(); global_position = p; lado = l; _yaw = deg_to_rad(38.0) * l; rotation.y = _yaw
 
 func _process(dt: float) -> void:
 	_t += dt
