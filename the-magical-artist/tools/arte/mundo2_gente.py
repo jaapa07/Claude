@@ -47,7 +47,9 @@ def monta(nome):
     if (k == 1).any() and not J.get('uma_so'):
         c = k == 1
         for b in W: W[b] = np.where(c, float(b == 'head'), W[b])
-    s = sum(W.values()); W = {b: w / np.maximum(s, 1e-6) for b, w in W.items()}; ao = M2.oclui(p, n, f, .55); tr = np.full(len(vm), .35); return r, dict(p=p[vm], n=n[vm], uv=uv, f=fi, W={a: w[vm] for a, w in W.items()}, ao=ao[vm], traco=tr, q=q[vm], k=k[vm], vm=vm), img, esc, base
+    s = sum(W.values()); W = {b: w / np.maximum(s, 1e-6) for b, w in W.items()}
+    for a, b in J.get('descola', ()): x, y = sum(W[i] for i in a)[vm], sum(W[i] for i in b)[vm]; ruim = (x[fi].max(1) > .5) & (y[fi].max(1) > .5); fi = fi[~ruim]; print('  descolou', ruim.sum())      # o que o volume fundiu e o corpo separa
+    ao = M2.oclui(p, n, f, .55); tr = np.full(len(vm), .35); return r, dict(p=p[vm], n=n[vm], uv=uv, f=fi, W={a: w[vm] for a, w in W.items()}, ao=ao[vm], traco=tr, q=q[vm], k=k[vm], vm=vm), img, esc, base
 
 def passa(W, w, para, de=None):
     """Parte w do peso vai para um osso só."""

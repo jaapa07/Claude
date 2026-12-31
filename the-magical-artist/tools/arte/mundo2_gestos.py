@@ -82,12 +82,16 @@ def cap():
 
 # ================================================================ o Guardião Rasgado: 4,6 m de papel velho por cima de tinta; o braço esquerdo se solta
 def tinta_pagina(w=256, h=256, sem=3):
-    r = np.random.default_rng(sem); n = cv2.GaussianBlur(r.normal(size=(h, w)).astype(np.float32), (0, 0), 14); n = (n - n.min()) / np.ptp(n); C = A(214, 202, 184) * (.62 + .42 * n[..., None]); I = C.astype(np.float32)
-    for x in range(20, w - 14, 21):
-        y = 12
-        while y < h - r.integers(10, 60): cv2.line(I, (x + int(r.integers(-4, 5)), y), (x + int(r.integers(-5, 6)), y + int(r.integers(4, 13))), (54, 40, 70), 2, cv2.LINE_AA); cv2.line(I, (x - 5, y + 3), (x + int(r.integers(0, 7)), y + int(r.integers(1, 5))), (54, 40, 70), 1, cv2.LINE_AA); y += int(r.integers(12, 18))
-    for _ in range(4): cv2.circle(I, (int(r.integers(0, w)), int(r.integers(0, h))), int(r.integers(4, 13)), (74, 38, 120), -1, cv2.LINE_AA)
-    return np.clip(I / 255, 0, 1)
+    """Página velha: escrita apagada em colunas, manchas e a beirada comida."""
+    r = np.random.default_rng(sem); n = sum(cv2.GaussianBlur(r.normal(size=(h, w)).astype(np.float32), (0, 0), g) * g for g in (4, 14, 34)); n = (n - n.min()) / np.ptp(n); C = A(255, 236, 200) * (.66 + .46 * n[..., None]); I = np.zeros((h, w), np.float32)
+    for x in range(26, w - 18, 34):
+        y = 14; fim = h - r.integers(20, 110)
+        while y < fim:
+            for _ in range(3): a = x + r.integers(-8, 9); b = y + r.integers(0, 12); cv2.line(I, (int(a), int(b)), (int(a + r.integers(-8, 9)), int(b + r.integers(-3, 9))), float(r.uniform(.4, 1)), 2, cv2.LINE_AA)
+            y += 19
+    I = np.clip(I, 0, 1) * np.clip(1.4 - 1.5 * n, .1, .75); C = C * (1 - I[..., None]) + A(58, 40, 78) * I[..., None]; yy = np.linspace(0, 1, h)[:, None, None]; C = C * (1 - .55 * yy**2.5) + A(66, 40, 110) * .55 * yy**2.5
+    for _ in range(3): cv2.circle(C, (int(r.integers(0, w)), int(r.integers(0, h))), int(r.integers(5, 16)), (74, 42, 124), -1, cv2.LINE_AA)
+    return np.clip(C / 255, 0, 1).astype(np.float32)
 def lencol(c, u, v, larg, alto, sem):
     """Página rasgada de duas faces: centro c, u para o lado, v para baixo."""
     r = np.random.default_rng(sem); u, v = uni(A(*u)), uni(A(*v)); n = np.cross(v, u); P, U, F = [], [], []
@@ -136,11 +140,26 @@ def gig():
     m = novo(2.4); e = (0, .16, .34, .44, .62, 1); k = lambda *a: m.K(*a, em=e); fim = (-.10, 4, 24, 26); m.corpo(y=k(-.02, -.07, -.08, .0, -.11, -.10), z=k(0, 0, 0, -.06, -.02, 0), incl=k(0, 5, 6, -8, 4, 4), giro=k(0, 10, 12, -10, -6, -6), tomba=k(0, 0, 0, 4, 5, 4)); m.tronco(x=k(9, 24, 27, -14, 24, 24), y=k(0, 14, 18, -22, -10, -8)); m.olha(x=k(10, 22, 24, -24, 26, 26), z=k(0, 6, 8, -8, 6, 6)); m.mao('R', [(t * 2.4, x) for t, x in zip(e, (D, (-.52, -.30, .62), (-.58, -.42, .60), (.55, -.10, .55), (.22, -.70, .42), (.18, -.80, .34)))], polo=(.9, -.6, -.1)); m.gira('arm_L', x=k(-4, -26, -28, 10, 2, 0), z=k(5, 4, 4, 34, 14, 10)); m.gira('fore_L', x=k(-10, -40, -44, -10, 0, 0)); tb = ss(.40, .62, m.u)**1.4; braco_solto(m, tb); m.pes(); ok(m, 'rasga', lambda i: (m.u - .36 - .018 * i) / .40)
     # refaz: chama tudo de volta; braço encaixa em 1,45 s
     m = novo(2.8); k = lambda *a: m.K(*a, em=(0, .18, .46, .56, .72, 1)); m.corpo(y=k(-.10, -.12, -.06, -.03, .01, -.02), incl=k(4, 6, 0, -5, -5, 0), giro=k(-6, -4, 2, 4, 0, 0), tomba=k(4, 4, 0, 0, 0, 0)); m.tronco(x=k(24, 28, 6, -6, -12, 9), y=k(-8, -6, 6, 6, 0, 0)); m.olha(x=k(26, 28, 6, -6, -14, 10), z=k(6, 4, 0, 0, 0, 0)); m.mao('R', [(t * 2.8, x) for t, x in zip((0, .18, .46, .56, .72, 1), ((.18, -.80, .34), (.30, -.62, .55), (.62, -.05, .55), (.60, .05, .50), (.62, .20, .30), D))], polo=(.9, -.6, -.1)); m.gira('arm_L', x=k(0, 0, -20, -24, -10, -4), z=k(10, 14, 34, 36, 34, 5)); m.gira('fore_L', x=k(0, 0, -30, -36, -40, -10)); braco_solto(m, 1 - ss(.24, .52, m.u)); m.pes(); ok(m, 'refaz', lambda i: 1 - (m.u - .14 - .03 * i) / .40)
+    # remenda: rasga e refaz emendados num golpe só; fica exposto, sem o braço, de 1,5 a 3,6 s
+    def emenda(a, b, ate):
+        t, x = O[a]; n = int(np.argmin(abs(t - ate))) + 1; t2, y = O[b]; dt = t2[1] - t2[0]; O['remenda'] = (np.r_[t[:n], t[n - 1] + dt + t2], {k: (np.concatenate([x[k][0][:n], y[k][0]]), None if x[k][1] is None else np.concatenate([x[k][1][:n], y[k][1]])) for k in y})
+    emenda('rasga', 'refaz', 2.2)
+    # varre: o braço direito passa rente ao chão, de fora para dentro (aviso até 0,95; cruza a frente de 1,05 a 1,35)
+    m = novo(2.4); e = (0, .20, .39, .47, .56, .74, 1); k = lambda *a: m.K(*a, em=e); m.corpo(y=k(-.02, -.12, -.15, -.17, -.16, -.10, -.02), z=k(0, -.04, -.05, .08, .08, .04, 0), incl=k(0, 8, 10, 22, 20, 10, 0), giro=k(0, -22, -30, 6, 30, 16, 0)); m.tronco(x=k(9, 18, 22, 34, 32, 20, 9), y=k(0, -20, -28, 8, 32, 16, 0)); m.olha(x=k(10, 4, 0, -4, 0, 6, 10), y=k(0, 14, 18, 0, -16, -6, 0))
+    m.membro('arm_R', 'fore_R', 'hand_R', m.k(*[(t * 2.4, A(*x)) for t, x in zip(e, ((-.95, 1.75, .35), (-1.9, 1.35, -.1), (-2.1, 1.2, .1), (-.55, .75, 2.35), (1.35, .80, 1.95), (.5, 1.2, 1.5), (-.95, 1.75, .35)))]), polo=(-.6, .5, -.6), fim=m.k(*[(t * 2.4, A(*x)) for t, x in zip(e, ((0, -1, .2), (-.8, -.5, .1), (-.9, -.4, .3), (.3, -.3, 1), (1, -.2, .5), (.3, -.7, .6), (0, -1, .2)))])); m.gira('arm_L', x=k(-4, -10, -10, 22, 28, 10, -4), z=k(5, 12, 14, 18, 18, 10, 5)); m.gira('fore_L', x=k(-10, -26, -30, -20, -16, -12, -10)); m.vento = .15; m.pes(L=np.stack([k(.04, .04, .04, .04, .04, .04, .04) * 0, 0 * m.u, k(0, 0, .10, .14, .14, .06, 0)], 1)); ok(m, 'varre')
+    # chuva: abre os braços e urra para o alto; as páginas se levantam (solta tudo em 1,0 s)
+    m = novo(3.0); e = (0, .16, .32, .40, .74, 1); k = lambda *a: m.K(*a, em=e); w = k(0, 0, 0, 1, 1, 0); tr = np.sin(m.t * 38) * w; m.corpo(y=k(-.02, -.10, -.11, .01, .0, -.02), z=k(0, .02, .02, -.05, -.05, 0), incl=k(0, 8, 9, -7, -7, 0)); m.tronco(x=k(9, 26, 28, -15, -13, 9) + 1.2 * tr); m.olha(x=k(10, 20, 22, -26, -24, 10) + 2 * tr, y=1.5 * tr); [(m.gira('arm_' + la, x=k(-4, -30, -34, 6, 4, -4), z=l * k(5, 2, 0, 58, 54, 5)), m.gira('fore_' + la, x=k(-10, -56, -60, -26, -24, -10))) for la, l in (('R', -1), ('L', 1))]; m.pes()
+    for i, (b, _, _) in enumerate(PG): m.gira(b, x=(1 if i < 5 else -1) * (4 + (46 + 12 * np.sin(m.t * 16 + i)) * w), z=9 * w * np.sin(m.t * 13 + 2 * i))
+    O['chuva'] = m.fim()
     def ajoelha(m, a=1.):
         for la, l in (('R', -1), ('L', 1)): m.gira('leg_' + la, x=-22 * a, z=3 * l * a); m.gira('shin_' + la, x=108 * a); m.gira('foot_' + la, x=30 * a)
     m = novo(2.8, True); S = m.S; m.corpo(x=.02 * S(1), y=-.300 + .008 * S(2), incl=6, tomba=2.5 * S(1, .1)); m.tronco(x=26 + 3 * S(1, .1), y=4 * S(1, .2)); m.olha(x=34 + 5 * S(1, .15), y=9 * S(1, .3), z=7 * S(1, .4)); ajoelha(m); [(m.gira('arm_' + la, x=-34 + 3 * S(1, a), z=(-6 if la == 'R' else 6)), m.gira('fore_' + la, x=-8)) for la, a in (('R', 0), ('L', .3))]; ok(m, 'tonto')
     m = novo(.7); e = (0, .2, .5, 1); k = lambda *a: m.K(*a, em=e); m.corpo(y=k(-.02, -.03, -.04, -.02), z=k(0, -.07, -.04, 0), incl=k(0, -6, -2, 0), giro=k(0, 8, 3, 0)); m.tronco(x=k(9, -10, 2, 9), y=k(0, 12, 3, 0)); m.olha(x=k(10, -12, 6, 10), z=k(0, 9, 2, 0)); m.gira('arm_L', x=k(-4, -20, -8, -4), z=k(5, 22, 9, 5)); m.gira('arm_R', x=k(-4, -14, -6, -4), z=k(-5, -16, -8, -5)); m.gira('fore_L', x=-10); m.gira('fore_R', x=-10); m.pes(); ok(m, 'dano')
     m = novo(3.6); e = (0, .10, .28, .46, .64, .74, 1); k = lambda *a: m.K(*a, em=e); a = k(0, 0, .9, 1, .85, .7, .7); m.corpo(y=k(-.02, .0, -.27, -.30, -.52, -.60, -.60), z=k(0, -.05, 0, .02, .16, .22, .22), incl=k(0, -6, 4, 8, 58, 80, 80)); m.tronco(x=k(9, -14, 14, 26, 14, 4, 4), z=k(0, 4, -4, 3, 0, 0, 0)); m.gira('head', x=k(0, -16, 14, 24, 4, -8, -8), z=k(0, 6, -6, 6, 14, 18, 18)); ajoelha(m, a); [(m.gira('arm_' + la, x=k(-4, -18, -14, -22, -88, -112, -112), z=k(5, 26, 14, 8, 20, 26, 26) * (1 if la == 'L' else -1)), m.gira('fore_' + la, x=k(-10, -24, -16, -10, -34, -44, -44))) for la in 'RL']; braco_solto(m, ss(.30, .46, m.u)); ok(m, 'morre', lambda i: (m.u - .16 - .05 * i) / .30)
+    # fios que o volume deixou entre a mão e a coxa: esticam demais quando ele abre os braços
+    R_ = pecs[0][1]; F = R_['f']; le = lambda q: np.stack([np.linalg.norm(q[F[:, i]] - q[F[:, i - 1]], axis=1) for i in range(3)]).max(0); L0 = le(R_['p']); ruim = np.zeros(len(F), bool)
+    for mv, q in (('chuva', .6), ('varre', .39), ('palma', .38), ('refaz', .56)): t = O[mv][0]; ruim |= le(M2.dobra(R_, N_, O[mv], int(q * (len(t) - 1)))[0]) > 2.6 * L0 + .16
+    R_['f'] = F[~ruim]; print('  fios', ruim.sum())
     h = cv2.cvtColor(im.astype(np.float32), cv2.COLOR_RGB2HSV); luz = M2.aceso(im) * .8; luz[1024:] = 0; luz[1024:, 256:384] = .55; return pecs, im, O, V, M2.BICHOS, luz
 
 # ================================================================ Dylan

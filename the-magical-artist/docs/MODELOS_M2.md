@@ -8,6 +8,7 @@ Feitos por `tools/arte/mundo2*.py`. Quem escreve os capítulos lê aqui os nomes
 | Copiador | `assets/creatures/copiador` | 2,85 m | 13.721, 7.546, 4.446 | pronto |
 | Escorpião de Nanquim | `assets/creatures/escorpiao` | 2,95 m até a cauda | 11.392, 6.265 | pronto |
 | Capitão | `assets/creatures/capitao` | 2,40 m (3,0 m na escala 1,25) | 11.957, 6.575, 4.064 | pronto |
+| Guardião Rasgado | `assets/creatures/rasgado` | 4,60 m (6,4 m na escala 1,4) | 11.621, 6.390 | pronto |
 
 ## Sakray na água
 O `.glb` dele não mudou. `nadar` e `boiar` estão em `data/sakray_gestos.json`, junto da corrida nova; use `corpo.base("nadar")` como qualquer outro. Os oito que já existiam ficaram idênticos.
@@ -81,3 +82,17 @@ Já ligado: ficha `capitao` em `data/chefes.json`, `data/enemies/capitao.tres` (
 | `tonto` (laço), `dano`, `morre` | 2,4 / 0,6 / 3,0 | |
 
 Retratos prontos (420 x 420): `kellan` (com a máscara), `copiador`, `capitao`.
+
+## Guardião Rasgado (chefe)
+Já ligado: ficha `rasgado`, `data/enemies/rasgado.tres` (vida 1700, escala 1,4, sem página), `TIPOS` e fraquezas. `InkEnemy` prende todo inimigo em z = -2,7, então `fundo` é -2,7: as mãos caem em z perto de 0,3, no meio da faixa. Para pô-lo mais longe, é esse limite que muda.
+
+| Movimento | s | Quando |
+|---|---|---|
+| `parado` (laço), `anda` (laço) | 4,8 / 1,9 | anda a 0,99 m/s |
+| `palma` | 2,9 | duas mãos no chão; aviso até 1,15; bate em 1,30; presas até 2,2 |
+| `varre` | 2,4 | braço direito rente ao chão; aviso até 0,95; cruza de 1,05 a 1,35 |
+| `chuva` | 3,0 | abre os braços e urra; solta em 1,2 |
+| `remenda` | 5,0 | arranca o próprio braço (1,5), fica exposto, chama as páginas e o braço volta em 3,65. Sinal `fez("remenda")` em 3,6 |
+| `rasga`, `refaz` | 2,4 / 2,8 | as duas metades de `remenda`, soltas, para cena |
+| `soco` | 2,2 | reserva: soco direto, acerta de 1,05 a 1,18 |
+| `tonto` (laço), `dano`, `morre` | 2,8 / 0,7 / 3,6 | tonto é de joelhos; morre termina deitado, com as páginas no chão |
