@@ -16,6 +16,7 @@ var lampadas := {}                    # id -> NightLamp: as lanternas grandes, d
 var fechaduras := {}                  # id -> InkLock: baús e portões que só abrem com tinta
 var portoes := {}                              # id -> WallGate (os portões da velha muralha)
 var portas := {}                                # id -> SlideDoor (as portas de correr do castelo do vale)
+var rolos := {}                                 # id -> ScrollRoad: os caminhos de papel que se enrolam (capítulo 15)
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
@@ -62,6 +63,7 @@ func monta(nome: String) -> void:
 	for l: Dictionary in dados.get("lampadas", []): var q: NightLamp = HighLamp.new(l) if l.has("flecha") else NightLamp.new(l); lampadas[q.id] = q; add_child(q)
 	for l: Dictionary in dados.get("portoes", []): _portao(WallGate.new(l))
 	for l: Dictionary in dados.get("portas", []): var g := SlideDoor.new(l); portas[g.id] = g; lacunas[g.id] = g; add_child(g)
+	for l: Dictionary in dados.get("rolos", []): var r := ScrollRoad.new(l); rolos[r.id] = r; add_child(r)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 	if dados.has("festa"): festa = FestLights.new(dados.festa); add_child(festa); noite(dados.festa.get("hora", 0.0))
 	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))
@@ -128,6 +130,17 @@ func buraco_em(x: float) -> Array:
 	for b in _buracos:
 		if x > b[0] and x < b[1]: return b
 	return []
+
+func rolo_em(x: float) -> ScrollRoad:
+	for r: ScrollRoad in rolos.values(): if r.tem(x): return r
+	return null
+## O robô pode seguir? Falso na beira de um caminho fechado, e em cima da folha que ainda não chegou.
+func rolo_deixa(p: Vector3, s: float) -> bool:
+	for r: ScrollRoad in rolos.values():
+		var e := r.x0 if s > 0.0 else r.x1; var f := (e - p.x) * s
+		if f >= -0.15 and f < 1.3 and not r.pode(s): return false
+		if r.que == "sobe" and p.x > r.x0 + 0.3 and p.x < r.x1 - 0.3 and absf(p.x - (r.x0 + r.x1) * 0.5) < 0.6 and not r.pode_sair(s): return false
+	return true
 
 func _luz() -> void:
 	sol = DirectionalLight3D.new()

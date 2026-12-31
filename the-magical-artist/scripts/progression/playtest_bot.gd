@@ -400,6 +400,7 @@ func _segue(dt: float) -> void:
 	if Game.missoes.explorando and absf(x - p.x) < 0.8 and x < float(Game.missoes.roteiro.depois.porta): _anda(0, -1.0); return      # a laje fica no fundo: chega perto dela
 	if Game.missoes.sobe > 0.0: _escala(j, p); return
 	var d := x - p.x; var s := signf(d); var z0 := Game.missoes.alvo_z; _anda(s if absf(d) > 0.25 else 0.0, signf(z0 - p.z) if absf(z0 - p.z) > 0.35 else 0.0)
+	if not Game.nivel.rolos.is_empty() and absf(d) > 0.4 and not Game.nivel.rolo_deixa(p, s): _anda(0); _parado = 0.0; return
 	if not j.is_on_floor(): _parado = 0.0; return
 	if _quebra(j, p, s): return
 	_parado = _parado + dt if absf(j.velocity.x) < 0.6 and absf(d) > 0.4 else 0.0

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bvsjwsbplbn48"
-path="res://.godot/imported/chao_navio_06.glb-14a1a63af2249fe99d4792f127d78391.scn"
+uid="uid://dry0sd0tcfl3f"
+path="res://.godot/imported/bb_poco.glb-3b27dadd86f9c91947aa2e788568b792.scn"
 
 [deps]
 
-source_file="res://assets/environments/pecas/chao_navio_06.glb"
-dest_files=["res://.godot/imported/chao_navio_06.glb-14a1a63af2249fe99d4792f127d78391.scn"]
+source_file="res://assets/environments/pecas/bb_poco.glb"
+dest_files=["res://.godot/imported/bb_poco.glb-3b27dadd86f9c91947aa2e788568b792.scn"]
 
 [params]
 

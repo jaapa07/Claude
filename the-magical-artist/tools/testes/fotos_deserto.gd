@@ -5,7 +5,7 @@ func _roda() -> void:
 	while not is_instance_valid(Game.hud) or not Game.hud.em_jogo or not is_instance_valid(Game.missoes): await _quadro()
 	pasta = Game.valor("fotos"); DirAccess.make_dir_recursive_absolute(pasta); Game.auto = true; await _seg(1.5)
 	while Game.cena or Game.jogador == null or not Game.jogador.livre(): await _quadro()      # deixa a cena de abertura passar
-	Game.auto = false; var j := Game.jogador; if Game.missoes: Game.missoes._muro = 200.0; Game.missoes._atras = -100.0; Game.missoes._limites()
+	Game.auto = false; var j := Game.jogador; if Game.missoes: Game.missoes._muro = 900.0; Game.missoes._atras = -100.0; Game.missoes._limites()
 	if Game.pedido("toldos"): for k: String in Game.nivel.lacunas: Game.nivel.lacunas[k].ja()
 	if Game.pedido("lampadas"): for q: String in Game.nivel.lampadas: Game.nivel.lampadas[q].ja("acesa")
 	if Game.pedido("pinta"):                                                             # um toldo sendo pintado, e o mesmo toldo pronto

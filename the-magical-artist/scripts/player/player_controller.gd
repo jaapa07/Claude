@@ -201,7 +201,7 @@ func _guarda_lugar(dt: float) -> void:
 ## Caiu na tinta ou no abismo: volta ao último chão firme.
 func _resgata() -> void:
 	Sound.toca("mergulho"); Game.combate.fx.respingo(global_position + Vector3(0, 1.4, 0), Vector3.UP, 8.0, 26, InkFx.AZUL, 0.2, 0.9, 0.5)
-	vida = maxf(vida - 8.0, 1.0); inv = 1.6; _pisca = 1.2; velocity = Vector3.ZERO; global_position = _seguro + Vector3(0, 0.1, 0); corpo.reinicia_molas(); arma.reinicia(); feriu.emit(); Game.mudou.emit()
+	vida = maxf(vida - (0.0 if Game.nivel.rolo_em(global_position.x) else 8.0), 1.0); inv = 1.6; _pisca = 1.2; velocity = Vector3.ZERO; global_position = _seguro + Vector3(0, 0.1, 0); corpo.reinicia_molas(); arma.reinicia(); feriu.emit(); Game.mudou.emit()
 	Game.combate.fx.respingo(global_position + Vector3(0, 0.6, 0), Vector3.UP, 4.0, 20, InkFx.AZUL, 0.14)
 
 func _esquiva(quer: Vector2) -> void:
