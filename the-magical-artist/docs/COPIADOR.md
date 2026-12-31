@@ -40,6 +40,28 @@ Quem jogar de novo vai achar todas. Nenhuma personagem comenta mais de uma.
 
 **Ganha-se:** a página **Cópia**, que faz a próxima invocação sair em dobro, e o **Ouro Primeiro**.
 
+## Depois da vitória: "Estou de olho" (pedido do autor)
+O mundo 2 não termina em festa. Termina com a Sombra, o último chefão, olhando para o jogador.
+
+**O lugar.** O convés do navio, de noite, com o mar aceso de ouro pela tinta nova. Barcos de papel vão embora na água. O céu é uma folha.
+
+1. O **Ouro Primeiro** entra no livro. O mar acende, os amigos gritam, a música sobe.
+2. O som some. As estrelas se apagam uma por uma, como se alguém passasse a borracha.
+3. O céu **rasga como papel**, e do outro lado há um olho violeta do tamanho da lua. O jogador continua andando, e **o olho o segue** pelo convés. Se golpear, a tinta sobe, não alcança e cai como chuva dourada.
+4. A mão, que já se viu no capítulo 10, pousa no horizonte e pega um dos barquinhos.
+
+> **A Sombra:** "Que cor linda. Guarde bem para mim."
+> **Sakray:** "Vem buscar."
+> **A Sombra:** "Ainda não. Estou de olho em você, Sakray. Desde antes de você saber segurar um pincel."
+> **Sakray:** "O que você fez com ele?"
+> **A Sombra:** "Com o seu amigo? Nada. Eu só pedi que copiasse mais uma vez."
+
+5. O olho fecha, o rasgo se costura sozinho e o dia nasce. Na página do livro, uma letra conhecida escreve: *"Bom traço. Mais coragem na curva."* O barquinho que a mão pegou não voltou.
+
+**O que não se diz:** o rosto e o nome dele (o nome é do mundo 3) e por que ele entende tão bem o copista. Quem terminar o jogo vai lembrar: ele também tentou desenhar alguém de volta.
+
+**No jogo:** ninguém perde vida nem tinta aqui, e pular a conversa não pula o olho.
+
 ## Regras
 - O segredo não aparece em nome de arquivo mostrado na tela, conquista, lista de capítulos nem retrato antes do 18.
 - Kellan nunca mente: ele desvia. Tudo o que ele diz continua verdade depois da revelação.

@@ -148,7 +148,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 **17. O Guardião Rasgado.** Um gigante feito dos papiros da biblioteca. Todos acreditam que é o Copiador. *Novo:* chefe que se refaz com papel; a luta termina costurando a folha. Há festa no acampamento, e Kellan não comemora.
 
-**18. O mar volta.** O Ouro encontra o Azul e as dunas viram ondas. Os navios partem juntos, e no convés Kellan pede o livro só um instante. O rosto do amigo rasga, e atrás dele está o Copiador. *Novo:* chefe que aprende o que o jogador repete; o último golpe é um traço livre, que não existia para ser copiado. *Ganha:* Cópia e Ouro Primeiro.
+**18. O mar volta.** O Ouro encontra o Azul e as dunas viram ondas. Os navios partem juntos, e no convés Kellan pede o livro só um instante. O rosto do amigo rasga, e atrás dele está o Copiador. *Novo:* chefe que aprende o que o jogador repete; o último golpe é um traço livre, que não existia para ser copiado. *Ganha:* Cópia e Ouro Primeiro. Com a cor nova na mão, o céu rasga e um olho enorme segue Sakray pelo convés: "Estou de olho em você."
 
 > Naquela noite, com o livro aberto, uma letra conhecida escreve sozinha na página de Sakray:
 > *"Bom traço. Mais coragem na curva."*
