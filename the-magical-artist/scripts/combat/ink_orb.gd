@@ -6,6 +6,7 @@ var vel := Vector3.ZERO
 var dano := 8.0
 var hostil := true
 var autor: InkEnemy
+var ao_acertar := Callable()                    # o que mais acontece se pegar em cheio (o veneno que borra o livro)
 var _t := 0.0
 var _no := MeshInstance3D.new()
 var _luz := MeshInstance3D.new()
@@ -29,7 +30,10 @@ func rebate(de: Vector3) -> void:
 func _process(dt: float) -> void:
 	_t += dt; global_position += vel * dt; _fita.ponto(global_position, 0.26, 1.0); _no.scale = Vector3.ONE * (1.0 + 0.08 * sin(_t * 30.0)); var chao := Game.nivel.altura(global_position.x) + 0.1
 	if hostil:
-		if Game.combate.golpe_em(global_position, 0.22, dano, global_position - vel) != "longe": _fim(); return
+		var r := Game.combate.golpe_em(global_position, 0.22, dano, global_position - vel)
+		if r != "longe":
+			if r not in ["defendeu", "aparou", "portao"] and ao_acertar.is_valid(): ao_acertar.call()
+			_fim(); return
 	else:
 		var e := Game.combate.perto_de(global_position, 0.3)
 		if e: Game.combate.acerta(e, dano, 5.0, global_position, global_position - vel, false, "devolvido"); _fim(); return

@@ -155,6 +155,7 @@ func prepara(n: int) -> void:
 	if mundo.portas.size() > 0 and n > 0: _aquece_portas()
 	if JSON.stringify(roteiro).contains("mask_fight"): _aquece_mestre()
 	if ini.has("golem"): Game.invocacoes.planta("golem", Vector3(ini.golem[0], 0, ini.golem[1]), mundo.portoes.get(ini.golem[2]))
+	Game.invocacoes.embaralha(ini.get("embaralha", false))
 	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
 	_atras = ini.get("atras", -INF); for k: String in ini.get("caiu", []): (mundo.lacunas[k] as MapWork).some()

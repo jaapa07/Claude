@@ -1,0 +1,13 @@
+{
+	"nota": "Fichas dos chefes do mundo 2 (scripts/enemy_ai/big_boss.gd). Tempos em segundos a 1x; medidas em metros a escala 1. de/ate = quando acerta; preso = janela em que ele está exposto; fases: a partir de que fração da vida.",
+	"escorpiao": {
+		"cores": {"borda": "6a2ad8", "veio": "9a5cff", "plano": "2a1470", "cor": "1c0e4a"}, "lacos": ["parado", "anda", "tonto"], "passo": 1.5, "perto": 3.4, "yaw": 62, "fundo": -0.7, "pisa": 0.4, "tom_passo": 1.7, "tomba": 0.17, "tonto": 3.2, "nasce": "sai",
+		"golpes": {
+			"pinca": {"clip": "pinca", "que": "area", "de": 0.68, "ate": 0.86, "fim": 1.5, "ponto": [2.1, 0.8], "raio": 1.05, "passo": 2.0, "alcance": 4.2, "bate": "estocada"},
+			"ferrao": {"clip": "ferrao", "que": "area", "de": 0.95, "ate": 1.04, "fim": 2.6, "ponto": [2.55, 0.35], "raio": 0.85, "dano": 1.35, "marca": true, "chao": true, "preso": [1.0, 2.0], "alcance": 4.4, "apara": false, "bate": "ferrao"},
+			"cospe": {"clip": "cospe", "que": "tiros", "de": 0.98, "n": 3, "cada": 0.1, "leque": 0.2, "vel": 7.6, "osso": "fer", "fim": 1.9, "dano": 0.6, "de_longe": 3.0, "efeito": "borrou"},
+			"enterra": {"clip": "enterra", "que": "enterra", "de": 0.5, "fim": 1.8, "bate": "areia"}
+		},
+		"fases": [{"golpes": ["pinca", "ferrao", "cospe"]}, {"ate": 0.66, "golpes": ["pinca", "ferrao", "cospe", "enterra"], "abre": "enterra", "pressa": 1.08}, {"ate": 0.3, "golpes": ["ferrao", "pinca", "enterra", "cospe"], "abre": "cospe", "pressa": 1.18}]
+	}
+}
