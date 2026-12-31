@@ -56,3 +56,22 @@ De x −16 a 252. O capítulo 15 atravessa tudo; o 17 pode começar já no páti
 - **Baús:** `bau_rua` 20,6 (pincel), `bau_salao` 80,6 (arco), `bau_margens` 143,4 (escorpiao), `bau_varanda` 180,6 (ancora), `bau_patio` 240,6 (golem).
 - **Sombras do sol:** −15,4..−9,6, 6,4..17,6, 25..41, as duas varandas, 192,6..197,4, 245,6..251. No pátio não há sombra, mas o sol seca só 35% (`seca`).
 - **Lâmpadas:** nenhuma, é sempre dia. **Colisores altos:** nenhum.
+
+## atelie (capítulo 16)
+De x −16 a 138, tudo em y = 0. Fim de tarde, sem areia nem sol que seca (a fase não tem a chave `deserto`).
+
+| x | Lugar | Para que serve | Câmera |
+|---|---|---|---|
+| −16..14 | O Portão do Mestre | chegada; a casa no fundo (marco `fachada`) | 12,2 |
+| 14..32 | A Entrada | sandálias, aventais; porta em 28 | 11,0 |
+| 32..44 | A Sala das Aprendizes | quatro mesas de pintar (−4,7, −2,3, +2,3, +4,7 a partir de 38), marco `aula` | 11,4 |
+| 44..64 | O Varal | pinturas secando, biombo em 53,9; **arena [33, 56]** juntando a sala e o varal; porta em 60 | 11,0 |
+| 64..80 | O Jardim de Dentro | aberto atrás: cerejeira, bica, a outra ala no fundo (marco `jardim` 72); conversa | 12,0 |
+| 80..98 | O Corredor | papel aceso; porta em 94 | 11,0 |
+| 98..114 | A Sala do Mestre | **arena [99, 113]**; mesa em 104,5..108, biombo de ouro em 107,9..113,3 | 11,8 |
+| 114..138 | O Fim da Tarde | varanda, saída (marco `fim` 118) | 12,2 |
+
+- **A mão do mestre:** marco `mao` = (108, 0, −2,7), a ponta esquerda do biombo de ouro, ao lado da mesa. O corpo fica atrás do biombo (z −3,6), escondido até 2,15 m de altura.
+- **Portas de correr** (`Game.nivel.portas`): `porta_aula` 28 (onda), `porta_jardim` 60 (sol), `porta_mestre` 94 (vento). São de fundo, não fecham o caminho.
+- **Baús:** `bau_entrada` 22,4 (pincel), `bau_jardim` 78,4 (lobo), `bau_corredor` 88,6 (mascara). Se a mãe for quem joga, dá para esconder com o que a missão já usa.
+- **Vãos, lâmpadas e colisores altos:** nenhum. Teto a 4,4 m, beiral das varandas a 4,0 m.
