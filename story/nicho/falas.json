@@ -1782,5 +1782,31 @@
   ["radio", "Melhor rosca da minha vida!", ["vida"]],
   ["loc", "E o braço? Continua de palito.", ["braço", "palito"]],
   ["loc", "E você? Também daria a rosca?", ["você", "rosca"]]
+ ],
+ "s04_assado": [
+  ["loc", "Por que o buraco dele tá assado?", ["buraco", "assado"]],
+  ["loc", "Quarenta graus. Praia. E o Palito foi de calça jeans.", ["quarenta", "jeans"]],
+  ["loc", "Andou dez quilômetros. Na areia.", ["areia"]],
+  ["eu", "Ai! Meu buraco tá assado!", ["buraco", "assado"]],
+  ["loc", "Agora ele anda assim. Igual caubói.", ["assim"]],
+  ["tia", "Moço, você perdeu o cavalo?", ["cavalo"]],
+  ["loc", "Então ele desenhou um talco!", ["talco"]],
+  ["loc", "Só que veio talco demais. Nevou na praia!", ["demais", "praia"]],
+  ["primo", "Mãe! Olha! Papai Noel!", ["noel"]],
+  ["loc", "Talco com suor vira massa. E sol de quarenta graus assa a massa.", ["massa", "assa"]],
+  ["eu", "Tá crocante!", ["crocante"]],
+  ["loc", "Desesperado, ele desenhou um ventilador!", ["desesperado", "ventilador"]],
+  ["loc", "Do tamanho de um prédio.", ["prédio"]],
+  ["loc", "Voou guarda-sol, voou cadeira, voou a sogra de alguém.", ["voou", "sogra"]],
+  ["loc", "E ele caiu sentado. No carrinho do milho quente.", ["sentado", "milho"]],
+  ["eu", "Ai! Meu buraco!", ["buraco"]],
+  ["monstro", "É com manteiga, ou sem?", ["manteiga"]],
+  ["eu", "Manteiga! Passa tudo!", ["manteiga"]],
+  ["loc", "E deslizou! A orla inteira! Sentado!", ["deslizou", "inteira"]],
+  ["loc", "Até cair no mar. Água fria! Que paz!", ["mar", "paz"]],
+  ["loc", "Água salgada.", ["salgada"]],
+  ["eu", "Ardeu! Ardeu!", ["ardeu"]],
+  ["loc", "Moral da história: praia não é lugar de jeans.", ["moral", "jeans"]],
+  ["loc", "E o seu buraco? Já ficou assado também?", ["buraco", "assado"]]
  ]
 }
