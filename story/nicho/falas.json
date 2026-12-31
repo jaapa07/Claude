@@ -1703,5 +1703,32 @@
   ["loc", "Sai do papel!", ["papel"]],
   ["loc", "Pega ela!", ["pega"]],
   ["loc", "Olha ela! Virou uma borrachinha!", ["virou", "borrachinha"]]
+ ],
+ "s01_trono": [
+  ["loc", "Por que ele não consegue cagar?", ["consegue", "cagar"]],
+  ["loc", "Esse é o Palito. Tá no trono faz três horas. E nada.", ["três horas", "nada"]],
+  ["tia", "Tem gente aí?", ["gente"]],
+  ["loc", "Toda vez que vem, alguém atrapalha.", ["atrapalha"]],
+  ["loc", "Mas o Palito tem um lápis mágico. Desenhou, virou verdade!", ["mágico", "verdade"]],
+  ["loc", "Um cadeado! Pronto. Silêncio.", ["cadeado", "silêncio"]],
+  ["loc", "Lá vem! Lá vem! Uma mosca.", ["mosca"]],
+  ["loc", "Então ele desenhou um sapo!", ["sapo"]],
+  ["loc", "O sapo comeu a mosca. E agora o sapo tá olhando.", ["mosca", "olhando"]],
+  ["loc", "Ninguém consegue com um sapo olhando!", ["ninguém", "sapo"]],
+  ["loc", "Então ele desenhou uma televisão pro sapo.", ["televisão"]],
+  ["ancora", "Ao vivo: o homem que não consegue cagar!", ["ao vivo", "consegue"]],
+  ["loc", "É ele! E olha a torcida chegando!", ["torcida"]],
+  ["loc", "Chega! Ele desenhou um foguete!", ["foguete"]],
+  ["loc", "Adeus, sapo! Adeus, mundo!", ["sapo", "mundo"]],
+  ["loc", "No espaço, ninguém bate na porta.", ["espaço", "porta"]],
+  ["loc", "Lá vem! Agora vem!", ["agora"]],
+  ["monstro", "Tem gente aí?", ["gente"]],
+  ["loc", "Pronto! Era o susto que faltava!", ["susto"]],
+  ["primo", "Mãe, olha! Uma estrela cadente!", ["estrela"]],
+  ["loc", "Faz um pedido, menino.", ["pedido"]],
+  ["loc", "Ele voltou! Leve. Feliz. Em paz.", ["voltou", "paz"]],
+  ["loc", "E sem papel.", ["papel"]],
+  ["loc", "Calma! Ele desenha um papel!", ["calma", "papel"]],
+  ["loc", "Comenta aí: e agora?", ["comenta", "agora"]]
  ]
 }
