@@ -23,6 +23,7 @@ void vertex() {
 	v_wp = w; v_c = COLOR; v_n = normalize(mat3(MODEL_MATRIX) * NORMAL); v_dir = INV_VIEW_MATRIX[0].xyz; POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(w, 1.0);
 }
 void fragment() {
+	if (!FRONT_FACING && abs(v_c.g - 0.2) < 0.02) discard;              // o forro só se vê por dentro: por fora ele furava o casaco
 	float falta = 1.0; if (risca < 1.0) { falta = risca * 1.12 - ordem(v_wp, v_dir); if (falta < 0.0) discard; }
 	float man = texture(ink_tex, v_wp.xy * 0.42 + v_wp.z * 0.2).r, resta = 1.0; if (some > 0.0) { resta = man * 0.7 + 0.3 * v_h - some * 1.15 + 0.10; if (resta < 0.0) discard; }
 	vec4 t = texture(tex, UV); t.a = max(t.a - 0.094, 0.0) * 1.104; vec3 vis = normalize(INV_VIEW_MATRIX[3].xyz - v_wp), nn = normalize(v_n) * (FRONT_FACING ? 1.0 : -1.0); float fr = 1.0 - max(dot(nn, vis), 0.0), l = dot(nn, normalize(luz)) * 0.5 + 0.5 - (1.0 - v_c.r) * 0.38;

@@ -34,7 +34,7 @@ void fragment() {
 	vec4 t = texture(tex, uv);
 	vec3 c = t.rgb, vis = normalize(INV_VIEW_MATRIX[3].xyz - v_wp), n = normalize(v_n) * (FRONT_FACING ? 1.0 : -1.0); float fr = 1.0 - max(dot(n, vis), 0.0), olho = 0.0;
 	if (madeira) {
-		float d = (texture(tex, vec2(4.0 + (p.y - 96.0) / 114.0 * 640.0, 842.0 + (p.x + 46.0) / 92.0 * 176.0) / 1024.0).a - 0.5) * 8.0, ad = max(fwidth(d), 0.05), f = furo(vec2(ax - 17.4, p.y - 140.6)), af = max(fwidth(ax) + fwidth(p.y), 0.05) * 0.5;
+		float d = (texture(tex, vec2(4.0 + (p.y - 96.0) / 114.0 * 640.0, 842.0 + (p.x + 46.0) / 92.0 * 176.0) / 1024.0).a - 0.5) * 8.0, ad = max(fwidth(d), 0.05), f = furo(vec2(ax - 17.4, p.y - 140.6)), af = max(fwidth(ax) + fwidth(p.y), 0.05) * 0.5; d += 0.30 + clamp(ad * 0.55, 0.0, 1.5);              // o ouro engrossa um pouco, e mais de longe, para não sumir
 		c = mix(c, vec3(1.0, 0.62, 0.18), alivio * 0.60 * smoothstep(-3.0, 0.0, d)); c = mix(c, vec3(0.36, 0.17, 0.07), smoothstep(-0.55 - ad, -0.55 + ad, d) * 0.85); ouro = smoothstep(-ad, ad, d);
 		c = mix(c, mix(mix(vec3(0.74, 0.38, 0.05), vec3(1.0, 0.71, 0.24), smoothstep(0.30, 0.85, d + 0.35 * n.y)), vec3(1.0, 0.76, 0.22), alivio * (0.62 + 0.14 * sin(TIME * 1.7 + p.y * 0.12))), ouro);
 		c = mix(c, vec3(0.27, 0.15, 0.13), smoothstep(-0.75 - af, -0.75 + af, f)); ouro *= smoothstep(af, -af, f + 0.75);
