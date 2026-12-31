@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 nome = "O Copiador"
-vida = 1350.0
+vida = 1700.0
 dano = 18.0
 velocidade = 1.7
 raio = 1.0
