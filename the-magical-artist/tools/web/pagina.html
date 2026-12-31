@@ -14,6 +14,7 @@ canvas{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:bl
 #capa>*{position:relative}
 #capa img{width:min(560px,42vw,82vh);height:auto}
 #capa p{margin:0;max-width:34ch}
+@media(orientation:landscape) and (max-height:430px){#capa{gap:6px;padding-top:10px;padding-bottom:max(16px,env(safe-area-inset-bottom))}#capa img{width:min(38vw,70vh)}}
 @media(orientation:portrait){#capa{background-image:url(capa-alta.jpg);background-position:46% 60%;justify-items:center;text-align:center;padding-inline:20px}#capa::before{background:linear-gradient(#120c2699,#120c2600 26%,#120c2600 58%,#120c26e6 84%)}#capa img{width:min(420px,84vw)}}
 button{font:600 20px/1 inherit;font-family:inherit;color:#fff;background:#2356e8;border:2px solid #8fc4ff;border-radius:999px;min-height:58px;padding:0 44px;cursor:pointer;box-shadow:0 0 34px #2f7bff99}
 button:disabled{background:#2a2150;border-color:#5b4f8c;color:#d8cff0;box-shadow:none;cursor:default}
