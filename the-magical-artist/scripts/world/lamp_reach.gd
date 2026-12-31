@@ -11,14 +11,15 @@ static var _vez := 0
 static func liga(l: OmniLight3D) -> void:
 	l.light_cull_mask = CAMADA; var t := l.get_tree(); _acesas.append(l); l.tree_exiting.connect(_apagou.bind(l, t), CONNECT_ONE_SHOT); if _acesas.size() > 1: return
 	for g: GeometryInstance3D in t.root.find_children("*", "GeometryInstance3D", true, false): _ve(g)
-	t.node_added.connect(_chegou); RenderingServer.frame_post_draw.connect(_confere)
+	t.node_added.connect(_chegou); RenderingServer.frame_pre_draw.connect(_confere)
 
 static func _apagou(l: OmniLight3D, t: SceneTree) -> void:
-	_acesas.erase(l); if _acesas.is_empty(): t.node_added.disconnect(_chegou); RenderingServer.frame_post_draw.disconnect(_confere)
-## O motor só olha a camada quando é a luz que se mexe; a peça que acaba de chegar seria alcançada. Um décimo de milímetro por quadro, logo depois do desenho,
-## põe a luz na fila antes de qualquer peça nova, e ela é a última a ser conferida.
+	_acesas.erase(l); if _acesas.is_empty(): t.node_added.disconnect(_chegou); RenderingServer.frame_pre_draw.disconnect(_confere)
+## O motor só olha a camada quando é a luz que se mexe; a peça que acaba de chegar ou anda seria alcançada. Antes de cada desenho, a consulta faz o motor
+## assentar tudo o que mudou, e um décimo de milímetro na luz faz ele conferir de novo quem ela alcança.
 static func _confere() -> void:
-	_vez = 1 - _vez; for l in _acesas: RenderingServer.instance_set_transform(l.get_instance(), l.global_transform.translated(Vector3(0, 0.0001 * _vez, 0)))
+	RenderingServer.instances_cull_aabb(AABB(Vector3(0, -900, 0), Vector3.ONE * 0.01), _acesas[0].get_world_3d().scenario); _vez = 1 - _vez
+	for l in _acesas: RenderingServer.instance_set_transform(l.get_instance(), l.global_transform.translated(Vector3(0, 0.0001 * _vez, 0)))
 static func _chegou(n: Node) -> void: if n is GeometryInstance3D: _ve.call_deferred(n)      # o material costuma vir logo depois
 static func _ve(g: Variant) -> void: if is_instance_valid(g) and _clareia(g): g.layers |= CAMADA
 

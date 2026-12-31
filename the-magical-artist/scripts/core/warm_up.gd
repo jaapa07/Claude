@@ -105,8 +105,8 @@ func _prepara(capitulo: int) -> void:
 		for a: String in ["enemy_ai/mask_master_body", "npc/mask_father"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 		for h: String in ["riso", "furia", "choro", "vulto", "pai"]: l["mestre " + h] = _mestre.bind(h)
 	if usa.has("interior") or usa.has("lume"):     # quem recebe a luz de uma lanterna de dentro de casa usa outra versão do efeito
-		var lz := OmniLight3D.new(); lz.omni_range = 4.0; lz.position.z = 1.0; add_child(lz); LampReach.liga(lz)
-		for n: String in ["ink_toon", "ink_outline", "mundo"] + (["chao", "festeiro", "povo_festa"] if usa.has("lume") else []): l["claro " + n] = _efeito.bind(cl, SOMBREADORES + n + ".gdshader", LampReach.CAMADA)
+		var lz := OmniLight3D.new(); lz.omni_range = 4.0; lz.position.z = 1.0; lz.layers = CAMADA; add_child(lz); LampReach.liga(lz)
+		for n: String in ["ink_toon", "ink_outline", "mundo", "pagina", "ink_vivo", "ink_espirito", "respingo"] + (["chao", "festeiro", "povo_festa"] if usa.has("lume") else []): l["claro " + n] = _efeito.bind(cl, SOMBREADORES + n + ".gdshader", LampReach.CAMADA)
 	var i := 0; _dos_arquivos()
 	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
 	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
