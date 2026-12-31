@@ -85,10 +85,12 @@ func ganha_rosto(k: int) -> void:
 	if _cara == null: var pr := BoneAttachment3D.new(); pr.bone_name = "rosto"; skel.add_child(pr); _cara = MeshInstance3D.new(); pr.add_child(_cara)
 	if _mat_cara == null: _mat_cara = StandardMaterial3D.new(); _mat_cara.albedo_texture = load(PASTA + "rostos.webp"); _mat_cara.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; _mat_cara.roughness = 1.0; _mat_cara.specular_mode = BaseMaterial3D.SPECULAR_DISABLED; _mat_cara.render_priority = 1
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var o := Vector2(k % 2, k / 2) * 0.5
-	for i in 6: for n in 6: for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]: var u := (Vector2(i, n) + q) / 6.0; st.set_uv(o + u * 0.5); st.set_normal(Vector3((u.x - 0.5) * 0.9, 0.1, 1).normalized()); st.add_vertex(Vector3((u.x - 0.5) * CARA.x, (0.5 - u.y) * CARA.y, -2.6 * pow((u.x - 0.5) * CARA.x, 2.0) - 1200.0 * pow((u.x - 0.5) * CARA.x, 4.0) - 0.9 * pow((u.y - 0.5) * CARA.y, 2.0)))
+	for i in 8: for n in 8: for q: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]: var u := (Vector2(i, n) + q) / 8.0; st.set_uv(o + u * 0.5); st.set_normal(Vector3((u.x - 0.5) * 0.9, 0.1, 1).normalized()); st.add_vertex(Vector3((u.x - 0.5) * CARA.x, (0.5 - u.y) * CARA.y, FUNDO[(n + int(q.y)) * 9 + i + int(q.x)] * 0.001))
 	if k == 0: for mt in mats: mt.set_shader_parameter("cabelo", Color("3d3230"))
-	_cara.mesh = st.commit(); _cara.material_override = _mat_cara; _cara.position = Vector3(0.016 if qual == "festeiro" else 0.0, -0.004, 0.008); _cara.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _cara.extra_cull_margin = 1.0
-const CARA := Vector2(0.205, 0.205)
+	_cara.mesh = st.commit(); _cara.material_override = _mat_cara; _cara.position = Vector3(0.0, -0.004, 0.007); _cara.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _cara.extra_cull_margin = 1.0
+const CARA := Vector2(0.25, 0.25)
+## Quanto o rosto recua em cada ponto do decalque (9 x 9, em milímetros): a mesma casca de tools/arte/festeiros_novos.py.
+const FUNDO := [-65, -65, -65, -43, -38, -43, -65, -65, -65, -54, -54, -38, -23, -19, -23, -38, -54, -54, -49, -49, -27, -13, -10, -13, -27, -49, -49, -47, -47, -24, -11, -7, -11, -24, -47, -47, -47, -47, -25, -10, -6, -10, -25, -47, -47, -46, -46, -30, -10, -6, -10, -30, -46, -46, -47, -47, -47, -14, -7, -14, -47, -47, -47, -53, -53, -53, -34, -17, -34, -53, -53, -53, -56, -56, -56, -48, -23, -48, -56, -56, -56]
 func rosto() -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("rosto")).origin
 func mao(l := "R") -> Vector3: return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("hand_" + l)).origin
 

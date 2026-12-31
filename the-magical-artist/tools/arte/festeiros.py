@@ -3,6 +3,7 @@ Serve ao Imitador, ao povo da praça (um desenho só para todos) e às sombras d
 Saída em assets/characters/festa: festeira.glb, festeiro.glb, <nome>_mapa.png (r claro, g tom, b pele e cabelo) e mascaras.glb.
 uso: python3 festeiros.py mascaras | festeira festeiro [--so-anima]      (volumes em $VOLUMES/<nome>.npz e o quadro de onde vieram em $VOLUMES/../../arte/tripo)"""
 import json, os, pickle, sys
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -64,10 +65,10 @@ def mascaras():
 # ================================================================ corpos: juntas em metros sobre o volume na escala `esc`, de braços abertos e de frente (+Z)
 # z = None: no meio da peça, medido no volume. `_R` = medida do lado direito dele (-X); sem ela, o esquerdo espelhado.
 GENTE = dict(
-    festeira=dict(esc=.86, k=.93, cx=.022, tri=3900, tex=512, cab=(1.40, 1.30), rosto=(.022, 1.478), testa=1.515, manga=.535, pe=.27,
+    festeira=dict(esc=.86, k=.93, cx=.022, tri=3900, tex=512, cab=(1.40, 1.30), rosto=(0, 1.396, .108), solto=1.368, manga=.535, pe=.27,
         j=dict(hips=(.03, .93, 0), spine=(.03, 1.05, .02), chest=(.03, 1.18, .0), neck=(.022, 1.375, -.02), head=(.022, 1.43, -.01), arm_L=(.145, 1.285, -.02), fore_L=(.335, 1.185, None), hand_L=(.555, 1.205, None), arm_R=(-.110, 1.285, -.02), fore_R=(-.32, 1.15, None), hand_R=(-.585, 1.15, None), manga_L=(.43, 1.15, None), manga_R=(-.45, 1.10, None), leg_L=(.085, .86, .0), leg_R=(-.045, .86, .0), shin_L=(.055, .50, .03), shin_R=(-.075, .50, .04), foot_L=(.025, .115, None), foot_R=(-.105, .115, None), toe_L=(.075, .025, None), toe_R=(-.130, .025, None)),
         ponta=dict(head=(.022, 1.60, 0), hand_L=(.67, 1.20, None), hand_R=(-.68, 1.13, None), manga_L=(.46, .55, None), manga_R=(-.555, .50, None), toe_L=(.12, .02, None), toe_R=(-.16, .02, None))),
-    festeiro=dict(esc=.90, dz=.10, k=.955, cx=0., tri=3700, tex=512, cab=(1.505, 1.27), rosto=(0, 1.578), manga=.52, pe=.235, saia=False, gravado=True, sat=(.45, .68), faixa=(1.622, 1.662), liso=(1.505, 1.622), gola=1.43,
+    festeiro=dict(esc=.90, dz=.10, k=.955, cx=0., tri=3700, tex=512, cab=(1.505, 1.27), rosto=(0, 1.526, .142), manga=.52, pe=.235, saia=False, gravado=True, sat=(.45, .68), faixa=(1.622, 1.662), barra=.215, solto=1.50, gola=1.43,
         j=dict(hips=(0, .95, 0), spine=(0, 1.06, 0), chest=(0, 1.20, 0), neck=(0, 1.48, 0), head=(0, 1.53, .02), arm_L=(.135, 1.375, -.01), fore_L=(.335, 1.265, None), hand_L=(.525, 1.18, None), manga_L=(.41, 1.17, None), leg_L=(.11, .90, 0), shin_L=(.165, .50, .02), foot_L=(.225, .105, -.02), toe_L=(.235, .03, .10)),
         ponta=dict(head=(0, 1.70, .02), hand_L=(.62, 1.17, None), manga_L=(.36, .80, None), toe_L=(.25, .02, .16))),
 )
@@ -112,34 +113,44 @@ def pele_g(D, V, F, J, P, p, f, macio=.022):
         for a in ('leg', 'shin'): t = W[a + '_L'] + W[a + '_R']; k = ss(.24, .32, p[:, 1]); W[a + '_L'] = W[a + '_L'] * (1 - k) + t * lado * k; W[a + '_R'] = W[a + '_R'] * (1 - k) + t * (1 - lado) * k
     return W
 
-def pinta(nome, D, q, nq, J, W):
-    """Mapa: r = claro e escuro, g = qual dos dois tons, b = pele (1) ou cabelo (.5). A estampa vem do quadro, de frente, e dá a volta no corpo."""
-    im = Image.open(os.path.join(VOL, '..', '..', 'arte', 'tripo', nome + '.png')).convert('RGBA'); a = np.asarray(im).astype(float) / 255; H, L = a.shape[:2]; ys, xs = np.where(a[..., 3] > .5); lo, hi = D['caixa']; cx = D['cx']; fora = nd.distance_transform_edt(a[..., 3] < .92, return_distances=False, return_indices=True); rgb = a[fora[0], fora[1]][..., :3]
-    x, y, z = q.T; tronco = np.abs(x - cx) < .20 + .10 * (y < 1.0); tronco &= D.get('saia', True) | (y > .89); an = np.arctan2(x - cx, z + .02); tri = lambda u: np.abs((u + 1) % 4 - 2) - 1; xx = np.where(tronco, cx + .17 * tri(an / (np.pi / 2)), x); xx = np.where((y > D['cab'][0] - .04) & (np.abs(x - cx) < .16), x, xx); im_ = lambda u, v: np.stack([nd.map_coordinates(rgb[..., c], [ys.min() + (hi[1] - v) / (hi[1] - lo[1]) * (ys.max() - ys.min()), xs.min() + (u - lo[0]) / (hi[0] - lo[0]) * (xs.max() - xs.min())], order=1, mode='nearest') for c in range(3)], 1)
-    c = im_(xx, y); l = c @ A(.299, .587, .114); sat = (c.max(1) - c.min(1)) / np.maximum(c.max(1), .05); G = ss(D.get('sat', (.35, .62))[0], D.get('sat', (.35, .62))[1], sat); cla = np.clip(l / (.86 - .52 * G), .35, 1.12)
-    if D.get('gravado'): v = rgb @ A(.299, .587, .114); alto_ = v - nd.gaussian_filter(v, 9); m = nd.map_coordinates(alto_, [ys.min() + (hi[1] - y) / (hi[1] - lo[1]) * (ys.max() - ys.min()), xs.min() + (xx - lo[0]) / (hi[0] - lo[0]) * (xs.max() - xs.min())], order=1, mode='nearest'); G = np.maximum(G, .85 * ss(.012, .045, m)); cla = np.clip(l / .62, .55, 1.1) * (1 - G) + G * np.clip(cla, .7, 1.1)
-    B = np.zeros(len(q)); cab = (y > D['cab'][0] - .005) & (np.abs(x - cx) < .16); mao = W['hand_L'] + W['hand_R'] + 0; mao = (np.abs(x - cx) > D['manga']) & (y > J['hand_L'][1] - .09); pe = (y < D['pe']) & (np.minimum(*[np.hypot(x - J['foot_' + L][0], z - .02 - J['foot_' + L][2]) - .10 * (y < .11) for L in "LR"]) < .092); pesc = (y > D.get('gola', 1.355)) & (np.abs(x - cx) < .05) & ~cab
-    if nome == 'festeira': face = cab & (z > .012) & (y < D['testa'] + .02 * np.cos((x - cx) * 30)) & (np.abs(x - cx) < .062); laco = cab & (G > .6) & (y > 1.545) & (z > -.03); cabelo = cab & ~face & ~laco; G = np.where(cab & ~laco, 0, G)
-    else: face = cab & ((y < D['faixa'][0]) | (y > D['faixa'][1])); laco = cab & ~face; cabelo = np.zeros(len(q), bool); G = np.where(laco, 1., G)
-    pl = face | mao | pe | pesc; B[pl | cabelo] = 1.; G[pl] = 0; G[cabelo] = 1; cla = np.where(pl, .92 + .08 * np.clip(nq[:, 1], -1, 1), cla)
-    if cabelo.any(): cla = np.where(cabelo, np.clip(.25 + .5 * ss(-.2, .9, nq[:, 1]) + .25 * np.sin(np.arctan2(x - cx, z) * 26 + 5 * np.sin(y * 40))**4, 0, 1), cla)
-    if nome == 'festeira': cla = np.where(pe & (np.abs(y - .10) < .008), .45, cla)                           # a tira da sandália
-    else: cla = np.where(pe & (y < .10) & (np.sin(y * 150 + z * 60) > .2), .55, cla)
-    return np.clip(np.stack([cla * .92, G, B], 1), 0, 1)
+def ilhas(v, f, n, L):
+    """Desdobra sem um pedaço por cima do outro (xatlas corta, a arrumação é daqui), na parte de cima do mapa."""
+    import xatlas
+    from scipy.signal import fftconvolve
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from festeiros_novos import CORPO
+    a = xatlas.Atlas(); a.add_mesh(v.astype(np.float32), f.astype(np.uint32), n.astype(np.float32)); c = xatlas.ChartOptions(); c.max_cost = 9.; c.normal_deviation_weight = 1.; c.normal_seam_weight = 0.; o = xatlas.PackOptions(); o.texels_per_unit = 200.; a.generate(c, o); vm, fi, uv = a[0]; vm = vm.astype(np.int64); fi = fi.astype(np.int64); uv = uv * [a.width, a.height] / 200.
+    m, r = connected_components(coo_matrix((np.ones(2 * len(fi)), (fi[:, [0, 1]].ravel(), fi[:, [1, 2]].ravel())), (len(vm), len(vm))), directed=False); H = int(L * CORPO); G = [np.flatnonzero(r == i) for i in range(m)]; Fg = [fi[r[fi[:, 0]] == i] for i in range(m)]; ordem = sorted(range(m), key=lambda i: -np.ptp(uv[G[i]], axis=0).max())
+    def tenta(k):
+        oc = np.ones((H, L), np.float32); oc[2:-2, 2:-2] = 0; U = np.zeros_like(uv)
+        for i in ordem:
+            q0 = (uv[G[i]] - uv[G[i]].min(0)) * k; me = None
+            for gi in (0, 1):
+                q = q0[:, ::-1] * [1, -1] if gi else q0; q = q - q.min(0) + 2.5; w, h = np.ceil(q.max(0) + 2.5).astype(int)
+                if w > L or h > H: continue
+                M = np.zeros((h, w), np.uint8); W_ = np.zeros((len(vm), 2)); W_[G[i]] = q
+                for t in Fg[i]: cv2.fillConvexPoly(M, np.round(W_[t]).astype(np.int32), 1)
+                M = cv2.dilate(M, np.ones((3, 3), np.uint8)); y, x = np.where(fftconvolve(oc, M[::-1, ::-1].astype(np.float32), 'valid') < .5)
+                if len(y): j = np.argmin((y + h) * 3 + x + w); n_ = (y[j] + h) * 3 + x[j] + w; me = (n_, y[j], x[j], M, q) if me is None or n_ < me[0] else me
+            if me is None: return None
+            _, y, x, M, q = me; oc[y:y + M.shape[0], x:x + M.shape[1]] += M; U[G[i]] = q + [x, y]
+        return U
+    k = 290.
+    while (U := tenta(k)) is None: k *= .97
+    print(m, 'ilhas', round(k), 'px por metro', len(vm), 'vértices'); return vm, fi, U / L
 
 def esculpe(nome):
     from feras import desdobra
     D = GENTE[nome]; V, F = volume(nome, D); D['caixa'] = (V.min(0), V.max(0)); J, P = juntas(D, V); L = D['tex']; viz = vizinhos(F, len(V)); gr = np.maximum(np.asarray(viz.sum(1)), 1); Vs = V.copy()
     for w in (.5, -.52) * 5: Vs = Vs + w * (viz @ Vs / gr - Vs)
-    if D.get('liso'):                                                 # sem rosto: os traços da cabeça somem numa casca lisa
-        y0, y1 = D['liso']; m = (Vs[:, 1] > y0) & (Vs[:, 1] < y1) & (Vs[:, 2] > -.01) & (np.abs(Vs[:, 0] - D['cx']) < .10); k = m[:, None] * 1.; X = Vs.copy()
-        for _ in range(140): X = X + .5 * k * (viz @ X / gr - X)
-        Vs = X
-    v, f = fast_simplification.simplify(Vs.astype(np.float32), F.astype(np.int32), target_count=D['tri'], agg=D.get('agg', 5)); v = v.astype(float); f = f.astype(np.int64); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; N = normais(Vs, F); T = cKDTree(Vs); n = uni(N[T.query(v, k=6)[1]].mean(1)); W = pele_g(D, V, F, J, P, v, f); vm, fi, uv = desdobra(v, f, n, L)
-    tri, ba = raster_uv(uv * L, fi, L); M = tri >= 0; B = ba[M].astype(float); I = vm[fi[tri[M]]]; pt = lambda a: np.einsum('ij,ijk->ik', B, a[I]); q = pt(v); C = pinta(nome, D, q, uni(pt(n)), J, {b: np.einsum('ij,ij->i', B, w[I]) for b, w in W.items()}); img = np.zeros((L, L, 3)); img[M] = C; i = nd.distance_transform_edt(~M, return_distances=False, return_indices=True); img = (img[i[0], i[1]] * 255).round().astype('u1')
+    from festeiros_novos import CORPO, cabeca, pinta, tiras; hp, hn, hu, hf = cabeca(nome); F = F[~((Vs[F, 1].min(1) > D['cab'][0] + .018) & (np.abs(Vs[F, 0] - D['cx']).max(1) < .2)) & ~((Vs[F, 1].min(1) > D['solto']) & ((np.abs(Vs[F, 0] - D['cx']).min(1) > .047) | (Vs[F, 2].max(1) < -.075)) & (np.abs(Vs[F, 0] - D['cx']).max(1) < .2))]
+    v, f = fast_simplification.simplify(Vs.astype(np.float32), F.astype(np.int32), target_count=D['tri'] - len(hf), agg=D.get('agg', 5)); v = v.astype(float); f = f.astype(np.int64); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; N = normais(Vs, F); T = cKDTree(Vs); n = uni(N[T.query(v, k=6)[1]].mean(1)); W = pele_g(D, V, F, J, P, v, f); vm, fi, uv = ilhas(v, f, n, L)
+    tri, ba = raster_uv(uv * L, fi, L); M = tri >= 0; B = ba[M].astype(float); I = vm[fi[tri[M]]]; pt = lambda a: np.einsum('ij,ijk->ik', B, a[I]); q = pt(v); C = pinta(nome, D, q, uni(pt(n)), J, {b: np.einsum('ij,ij->i', B, w[I]) for b, w in W.items()}, (V, pele_g(D, V, F, J, P, V, F))); img = np.zeros((L, L, 3)); img[M] = C; i = nd.distance_transform_edt(~M, return_distances=False, return_indices=True); img = (tiras(img[i[0], i[1]], L) * 255).round().astype('u1')
     from sakray import oclusao
-    p = deforma(D, v); ao = oclusao(p, n, p[f], 48, .35); J2 = {k: deforma(D, a[None])[0] for k, a in J.items()}; P2 = {k: deforma(D, a[None])[0] for k, a in P.items()}; r = D['rosto']; m = (np.abs(v[:, 0] - r[0]) < .05) & (np.abs(v[:, 1] - r[1]) < .05); J2['rosto'] = deforma(D, A(r[0], r[1], v[m, 2].max() + .006)[None])[0]; print(nome, len(fi), 'triângulos', len(vm), 'vértices', 'altura', p[:, 1].max().round(3), 'rosto', J2['rosto'].round(3), flush=True)
-    return dict(p=p[vm], n=n[vm], uv=uv, f=fi, ao=np.clip(ao[vm] * 1.2, 0, 1), img=img, W={b: w[vm] for b, w in W.items()}, J=J2, P=P2)
+    p = deforma(D, v); ao = oclusao(p, n, p[f], 48, .35); J2 = {k: deforma(D, a[None])[0] for k, a in J.items()}; P2 = {k: deforma(D, a[None])[0] for k, a in P.items()}; J2['rosto'] = A(*D['rosto']); print(nome, len(fi), 'triângulos', len(vm), 'vértices', 'altura', p[:, 1].max().round(3), 'rosto', J2['rosto'].round(3), flush=True)
+    hp = hp + J2['rosto'] - A(0, 0, .006); no = len(vm); W = {b: np.r_[w[vm], np.full(len(hp), float(b == 'head'))] for b, w in W.items()}; P_, N_, F_ = np.vstack([p[vm], hp]), np.vstack([n[vm], hn]), np.vstack([fi, hf + no]); aoh = oclusao(P_, N_, P_[F_], 48, .30)[no:]
+    return dict(p=P_, n=N_, uv=np.vstack([uv, hu]), f=F_, ao=np.r_[np.clip(ao[vm] * 1.2, 0, 1), np.clip(aoh * 1.25, .35, 1)], img=img, W=W, J=J2, P=P2)
 
 
 # ================================================================ movimentos
