@@ -26,7 +26,7 @@
 			"imitador": {"jeito": "copia", "teme": ["ponta", "mascara", "golem", "escorpiao"], "aguenta": ["corte", "onca"]},
 			"caco": {"como": "golem"},
 			"caligrafo": {"jeito": "furioso", "teme": ["ponta", "defensor", "lanterna", "mascara", "ancora"], "aguenta": ["corte", "onca", "lobo", "mancha_viva", "escorpiao"]},
-			"escorpiao": {"jeito": "couraça", "teme": ["ponta", "golem", "espada", "ancora"], "aguenta": ["corte", "mancha_viva", "lobo", "escorpiao"]}, "papel": {"jeito": "copiado", "teme": ["ponta", "onca", "lanterna", "mancha_viva"], "aguenta": ["corte", "muralha", "arco"]}, "sedento": {"jeito": "com sede", "teme": ["corte", "lobo", "golem", "ancora"], "aguenta": ["ponta", "lanterna", "mancha_viva", "escorpiao"]}
+			"escorpiao": {"jeito": "couraça", "teme": ["ponta", "golem", "espada", "ancora"], "aguenta": ["corte", "mancha_viva", "lobo", "escorpiao"]}, "capitao": {"jeito": "teimoso", "teme": ["corte", "arco", "onca", "lanterna"], "aguenta": ["ponta", "ancora", "mancha_viva", "olho"]}, "papel": {"jeito": "copiado", "teme": ["ponta", "onca", "lanterna", "mancha_viva"], "aguenta": ["corte", "muralha", "arco"]}, "sedento": {"jeito": "com sede", "teme": ["corte", "lobo", "golem", "ancora"], "aguenta": ["ponta", "lanterna", "mancha_viva", "escorpiao"]}
 		}
 	},
 	"pincelada": {"dano": 6.0, "alcance": 1.35, "dur": 0.30, "rastro": 0.30},

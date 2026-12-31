@@ -7,6 +7,7 @@ Feitos por `tools/arte/mundo2*.py`. Quem escreve os capítulos lê aqui os nomes
 | Kellan | `assets/characters/moradores/kellan` | 1,78 m | 10.395, 5.715, 3.375 | pronto |
 | Copiador | `assets/creatures/copiador` | 2,85 m | 13.721, 7.546, 4.446 | pronto |
 | Escorpião de Nanquim | `assets/creatures/escorpiao` | 2,95 m até a cauda | 11.392, 6.265 | pronto |
+| Capitão | `assets/creatures/capitao` | 2,40 m (3,0 m na escala 1,25) | 11.957, 6.575, 4.064 | pronto |
 
 ## Sakray na água
 O `.glb` dele não mudou. `nadar` e `boiar` estão em `data/sakray_gestos.json`, junto da corrida nova; use `corpo.base("nadar")` como qualquer outro. Os oito que já existiam ficaram idênticos.
@@ -64,3 +65,19 @@ Mesmo material e mesmas cores do Copiador (`alto` 2.95). Corpo de 2,3 m da boca 
 | `tonto` (laço) | 2,2 | barriga no chão |
 | `dano` | 0,6 | |
 | `morre` | 2,8 | desaba até 1,85 s |
+
+## Capitão (chefe)
+Já ligado: ficha `capitao` em `data/chefes.json`, `data/enemies/capitao.tres` (vida 1500, escala 1,25, página `ancora`), `TIPOS` e fraquezas. Os ajudantes são dois `papel`; troque em `chama.quem` se o navio pedir outros. A âncora (osso `ancora`) e a corrente são peças dele.
+
+| Movimento | s | Quando |
+|---|---|---|
+| `senta` (laço), `levanta` | 5,0 / 1,8 | sentado, assento a 62 cm (78 cm na escala do jogo), lampião em pé ao lado; `levanta` parte dessa pose |
+| `parado` (laço), `anda` (laço) | 4,2 / 1,3 | anda a 0,92 m/s |
+| `golpe` | 2,0 | âncora por cima do ombro; aviso até 0,80; crava 2,05 m à frente em 0,96; presa até 1,4 |
+| `gancho` | 2,8 | roda a âncora ao lado, solta em 0,95, crava a 5 m em 1,25 e volta puxada até 2,24 |
+| `varre` | 2,1 | volta larga na altura do peito; aviso até 0,75; cruza a frente de 0,86 a 1,12, a 2,5 m |
+| `estaca` | 2,0 | ergue a vara do lampião e finca em 0,95: a onda no chão |
+| `lanterna` | 2,8 | luz no alto de 0,75 a 2,1 |
+| `tonto` (laço), `dano`, `morre` | 2,4 / 0,6 / 3,0 | |
+
+Retratos prontos (420 x 420): `kellan` (com a máscara), `copiador`, `capitao`.

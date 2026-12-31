@@ -116,7 +116,7 @@ def grava(nome, pasta, pecas, img, anims, brilho=None):
     arq = os.path.join(pasta, nome + '.glb'); grava_glb(arq, sup, ossos, anims, nome=nome)
     if len(sup) > 1: separa(arq)
 
-def acerta(r, minimo=.25):
+def acerta(r, minimo=.62):
     """Pano fino: a normal alisada às vezes aponta para o avesso, e a luz de beirada acendia a peça inteira. Esse canto ganha a normal do próprio triângulo."""
     p, f, n = r['p'], r['f'], r['n']; fn = uni(np.cross(p[f[:, 1]] - p[f[:, 0]], p[f[:, 2]] - p[f[:, 0]])); ruim = np.einsum('ijk,ik->ij', n[f], fn) < minimo; i, c = np.where(ruim); v = f[i, c]; m = uni(uni(n[v]) * .35 + fn[i] * 1.); novo = np.arange(len(v)) + len(p); f = f.copy(); f[i, c] = novo; g = lambda a: np.concatenate([a, a[v]]) if np.ndim(a) else a
     o = {k: ({b: g(np.asarray(w)) for b, w in x.items()} if k == 'W' else x if k == 'f' else None if x is None else g(np.asarray(x))) for k, x in r.items()}; o['f'] = f; o['n'] = np.concatenate([n, m]); usa = np.zeros(len(o['p']), bool); usa[f] = True; k_ = np.cumsum(usa) - 1; h = lambda a: a[usa] if np.ndim(a) else a
