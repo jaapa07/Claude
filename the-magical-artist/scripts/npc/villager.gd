@@ -5,7 +5,7 @@ extends Node3D
 
 const ASPECTO := [[1.0, 1.0], [0.45, 1.0], [0.0, 0.0]]      # sombra e sem_rosto de cada estado
 ## Centro da cabeça no modelo parado e o raio dela, para o anel de luz do cabelo. O do Aidan já vem pintado, como no retrato.
-const CABECA := {"guardiao": Vector4(-0.002, 1.37, -0.02, 0.17), "mapeiro": Vector4(-0.033, 1.51, -0.07, 0.19)}
+const CABECA := {"guardiao": Vector4(-0.002, 1.37, -0.02, 0.17)}
 const RECORTE := 0.30                          # o sol na beirada: com a força do Sakray, estourava em riscos brancos na pele clara e nos panos deles
 const BEIRA := Color(0.75, 0.85, 1.0, 0.22)
 const TRACO := [1.6, 2.2]                      # contorno da pessoa inteira e o da sombra

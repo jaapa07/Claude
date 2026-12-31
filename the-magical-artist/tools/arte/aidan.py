@@ -66,7 +66,11 @@ def topete():
 
 NUVEM = []
 def enxuga(V, F, q, n, k):
-    N = normais(V, F); NUVEM.append((V, curvatura(V, N, F, 2), np.full(len(V), k))); v, f = fast_simplification.simplify((V / 467).astype(np.float32), F.astype(np.int32), target_count=n, agg=3); v, f = v.astype(float) * 467, f.astype(np.int64); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; d, i = cKDTree(V).query(v, k=8); g = normais(v, f); ok = np.einsum('ijk,ik->ij', N[i], g) > .2; nn = (N[i] * ok[..., None]).sum(1); nn = np.where((np.linalg.norm(nn, axis=1) < .5)[:, None], g, uni(nn)); w = 1 / (d + .05); return v, f, (q[i] * w[..., None]).sum(1) / w.sum(1)[:, None], nn
+    N = normais(V, F); NUVEM.append((V, curvatura(V, N, F, 2), np.full(len(V), k)))
+    for agg in (3, 6, 9):                                         # pano rasgado em mil pedaços só enxuga com mais força
+        v, f = fast_simplification.simplify((V / 467).astype(np.float32), F.astype(np.int32), target_count=n, agg=agg)
+        if len(f) < n * 1.12: break
+    v, f = v.astype(float) * 467, f.astype(np.int64); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; d, i = cKDTree(V).query(v, k=8); g = normais(v, f); ok = np.einsum('ijk,ik->ij', N[i], g) > .2; nn = (N[i] * ok[..., None]).sum(1); nn = np.where((np.linalg.norm(nn, axis=1) < .5)[:, None], g, uni(nn)); w = 1 / (d + .05); return v, f, (q[i] * w[..., None]).sum(1) / w.sum(1)[:, None], nn
 
 
 def monta():

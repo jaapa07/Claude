@@ -23,13 +23,15 @@ FICHA = dict(
         tubos=dict(cab=[([(519, 238), (520, 265), (521, 275)], ([238, 275], [17, 18]), (520, 268), -27)], per=[([(523, 640), (519, 700), (502, 745), (488, 800)], ([640, 700, 750, 800], [30, 30, 27, 23]), (486, 815), 0), ([(598, 645), (595, 700), (587, 745), (580, 805)], ([645, 700, 750, 800], [26, 26, 23, 20]), (585, 825), 0)]),
         tira=dict(cab=[[(488, 262), (550, 264), (550, 330), (488, 330)]], per=[[(400, 600), (650, 600), (650, 781), (540, 781), (538, 774), (520, 779), (450, 772), (440, 770)]], tor=[[(700, 150), (775, 150), (775, 330), (738, 330), (722, 322), (706, 326), (684, 326), (684, 300)], [(672, 392), (690, 392), (660, 480), (648, 480), (630, 470)], [(430, 716), (700, 716), (700, 780), (430, 780)]]),
         diz=dict(cima='a girl with long flowing dark brown hair tied with a big red ribbon bow, white short sleeve kimono blouse with red band, blue vest, red obi belt', baixo='a girl from the waist down, blue flared skirt with paint splashes, dark navy petticoat, leather bag, bare knees, dark navy boots with red ribbon and white soles')),
-    mapeiro=dict(des='nilo', o=(255, 43), meio=512, tri=dict(cab=7600, tor=10400, per=5400), alisa=90,
+    mapeiro=dict(des='nilo', o=(255, 43), meio=512, fio=(58, 42, 46), queixo=(213, (236, 178, 154)), vira=dict(per=-28, cab=-30),
+        tubos=dict(cab=[([(522, 232), (523, 255), (524, 270)], ([232, 270], [16, 17]), (524, 258), -20)]), tira=dict(cab=[[(430, 258), (484, 258), (484, 300), (430, 300)], [(484, 254), (575, 254), (575, 330), (484, 330)]]), atras=dict(tor=[([(240, 505), (520, 505), (520, 700), (240, 700)], 5)]),
+        folha=dict(tor=([(545, 240), (790, 240), (790, 500), (505, 500), (505, 436), (548, 425)], 50, (216, 190, 154), (26, 70, 168))), tri=dict(cab=7600, tor=10400, per=5400), alisa=90,
         rosto=[(490, 228), (486, 192), (500, 165), (530, 143), (580, 168), (592, 200), (582, 222), (572, 236), (537, 250), (508, 237)],
         costas=dict(cab=[([(480, 235), (480, 150), (535, 120), (600, 150), (600, 240), (537, 250)], (58, 42, 46)), ([(450, 170), (486, 170), (486, 218), (450, 218)], (58, 42, 46))], tor=[([(500, 240), (560, 255), (555, 330), (500, 330)], (24, 66, 160))]),
         pernas=dict(leg_R=(462, 560), shin_R=(440, 742), foot_R=(396, 880), ponta_R=(392, 952), leg_L=(568, 560), shin_L=(575, 742), foot_L=(588, 880), ponta_L=(668, 940)),
         preso=[('tor', [(255, 495), (500, 495), (500, 680), (255, 680)], 'hips', 1.), ('tor', [(255, 180), (400, 180), (415, 300), (400, 500), (255, 500)], 'chest', 1.), ('tor', [(545, 250), (775, 250), (775, 495), (500, 495), (500, 440), (540, 420)], 'fore_L', 1.)], passo=.23, saia=.45,
         diz=dict(cima='a boy with short messy dark brown hair, royal blue hooded jacket, big leather backpack with rolled parchment scrolls and a dark bedroll', baixo='a boy from the waist down, long royal blue split coat with cream trim, dark navy baggy trousers, leather satchel, dark brown leather boots')),
-    guardiao=dict(des='bento', o=(295, 43), meio=512, tri=dict(cab=8200, tor=9200, per=5200), alisa=14,
+    guardiao=dict(des='bento', o=(295, 43), meio=512, vira=dict(cab=16, tor=12, per=22), tri=dict(cab=8200, tor=9200, per=5200), alisa=14,
         rosto=[(462, 215), (460, 185), (480, 165), (540, 175), (545, 215), (530, 232), (505, 225), (478, 226)],
         costas=dict(cab=[([(445, 268), (445, 160), (560, 165), (590, 200), (590, 285), (560, 300), (520, 372), (460, 372)], (206, 206, 218))], tor=[([(440, 295), (570, 285), (600, 380), (600, 480), (440, 480)], (28, 60, 140))], per=[([(425, 480), (520, 480), (680, 700), (735, 820), (580, 900), (425, 870)], (28, 62, 142))]),
         pernas=dict(leg_R=(480, 580), shin_R=(492, 745), foot_R=(505, 900), ponta_R=(405, 945), leg_L=(578, 580), shin_L=(604, 745), foot_L=(632, 895), ponta_L=(626, 958)),
@@ -62,16 +64,24 @@ def vira(npz, g):
     """O volume que saiu de lado volta a olhar como no desenho."""
     d = np.load(npz); V = d['V'].astype(float); c, s = np.cos(np.radians(g)), np.sin(np.radians(g)); o = arq('vol/_vira.npz'); np.savez(o, V=np.stack([V[:, 0] * c - V[:, 2] * s, V[:, 1], V[:, 0] * s + V[:, 2] * c], 1).astype('f4'), F=d['F']); return o
 
+def assenta(V, F, q, pol, rosto):
+    """O volume faz dos óculos dois buracos com beiral: nesse pedaço o rosto vira uma superfície só, lisa, e os óculos ficam por conta da pintura."""
+    z = faces(V, F); m = np.zeros((1024, 1024), np.uint8); cv2.fillPoly(m, [np.array(pol, np.int32)], 1); w = cv2.GaussianBlur(cv2.erode(m, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 2.5); a = dentro(pol, q) | (dentro(rosto, q) & (q[:, 1] > 200)); X = q[a]; Zf = z[np.clip((-V[a, 1] * 2).astype(int), 0, 2047), np.clip(((V[a, 0] - 240) * 2).astype(int), 0, 1099)]; f = V[a, 2] > Zf - 4; c = X.mean(0); B = lambda P: (lambda x, y: np.stack([x**0, x, y, x * x, x * y, y * y], 1))(*((P - c) / 40).T); p = np.ones(f.sum())
+    for _ in range(12): k = np.linalg.lstsq(B(X[f]) * p[:, None], V[a, 2][f] * p, rcond=None)[0]; r = V[a, 2][f] - B(X[f]) @ k; p = 1 / np.sqrt(1 + (r / 3)**2)
+    alvo = B(X) @ k; i = np.clip(X.round().astype(int), 0, 1023); g = w[i[:, 1], i[:, 0]] * (V[a, 2] > alvo - 34) * (V[a, 2] < alvo + 14); V = V.copy(); V[a, 2] = V[a, 2] * (1 - g) + alvo * g; print('  óculos assentados', a.sum(), np.percentile(np.abs(r), [50, 90]).round(1)); return V
+
 def monta(nome):
     K = FICHA[nome]; d = K['des']; vol = M.GENTE[nome]['vol']; P = A.parte(os.path.join(VOL, vol + '.npz'), os.path.join(VOL, vol + '_entrada.png'), os.path.join(VOL, '..', '..', 'folha', d + '_alfa.png'), 1, (0, 0)); meio, esc = MF.quadro(P[3], M.GENTE[nome]); metros = np.linalg.lstsq(np.c_[P[0], np.ones(len(P[0]))], (P[3] - meio) * esc, rcond=None)[0]; pecas = []; A.NUVEM.clear()
     for i, n in enumerate(P4):
         H = A.parte(vira(arq(f'vol/{d}_{n}.npz'), K.get('vira', {}).get(n, 0)), arq(f'vol/{d}_{n}_entrada.png'), arq(f'pc/{d}_{n}.png'), 4, K['o']) if n not in K.get('antigo', {}) else (*A.corta(*P[:3], dentro(K['antigo'][n], P[2]), .10), None); V, F, q, _ = H; V[:, 2] += (encosta(H, P) if n not in K.get('antigo', {}) else 0) + K.get('dz', {}).get(n, 0); V = A.suave(V, F, 6)
         for eixo, larg, (x, y), folga in K.get('tubos', {}).get(n, []): m = np.hypot(q[:, 0] - x, q[:, 1] - y) < 12; z = V[m, 2]; v, f = haste(eixo, larg, 12, 10); v[:, 2] += (z.min() + z.max()) / 2 + folga; pecas.append((v, f, np.c_[v[:, 0], -v[:, 1]], normais(v, f), i))
         for pol in K.get('tira', {}).get(n, []): V, F, q = A.corta(V, F, q, ~dentro(pol, q))
+        for pol, z in K.get('atras', {}).get(n, []): V, F, q = A.corta(V, F, q, ~(dentro(pol, q) & (V[:, 2] < z)))
         if n == 'cab':
             r = no_rosto(K, V, F, q).astype(float); m = vizinhos(F, len(V)); g = np.maximum(np.asarray(m.sum(1)).ravel(), 1)
             for _ in range(8): r = r * .5 + .5 * (m @ r) / g
             V = A.suave(V, F, K['alisa'], .5, 0, np.clip(r * 1.6 - .6, 0, 1)[:, None])
+            if K.get('oculos'): V = assenta(V, F, q, K['oculos'], K['rosto'])
         pecas.append(A.enxuga(V, F, q, K['tri'][n], i) + (i,)); T = (V, F, q) if n == 'tor' else T if i else None
     if nome in HASTE:                                          # passa por dentro do punho, na profundidade da mão
         x, y = HASTE[nome]['mao']; m = np.hypot(T[2][:, 0] - x, T[2][:, 1] - y) < 13; z = T[0][m][:, 2]; f1 = z.max(); z = z[z > f1 - 60]; z = f1 - min(24, np.ptp(z) * .5); v, f = haste(HASTE[nome]['eixo'], HASTE[nome]['larg'], HASTE[nome]['n']); v[:, 2] += z; pecas.append((v, f, np.c_[v[:, 0], -v[:, 1]], normais(v, f), 3))
@@ -119,7 +129,7 @@ def abre(v, f, k):
 # ================================================================ a pintura
 def recorte(K, n):
     """O recorte da peça sem o contorno de fora (o jogo desenha o dele), a distância até a borda, e a versão das costas: sem rosto, sem enfeite e sem traço."""
-    im = np.asarray(Image.open(arq(f'pc/{K["des"]}_{n}.png')).convert('RGBA')).astype(float) / 255; d, a = im[..., :3], im[..., 3] > .6; a &= ~((d.min(-1) > (.74 if K['des'] == 'lia' else .90)) & (nd.distance_transform_edt(a) < 22)) if n == 'cab' and K['des'] != 'bento' else True; a = nd.binary_opening(a, iterations=2); firme = nd.binary_erosion(a, iterations=11); i = nd.distance_transform_edt(~firme, return_distances=False, return_indices=True); d = d[i[0], i[1]]; c = (d * 255).astype(np.uint8).copy(); o = np.array(K['o'])
+    im = np.asarray(Image.open((lambda c: c if os.path.exists(c) else arq(f'pc/{K["des"]}_{n}.png'))(arq(f'pc/{K["des"]}_{n}_cor.png'))).convert('RGBA')).astype(float) / 255; d, a = im[..., :3], im[..., 3] > .6; a &= ~((d.min(-1) > (.74 if K['des'] == 'lia' else .90)) & (nd.distance_transform_edt(a) < 22)) if n == 'cab' and K['des'] != 'bento' else True; a = nd.binary_opening(a, iterations=2); firme = nd.binary_erosion(a, iterations=11); i = nd.distance_transform_edt(~firme, return_distances=False, return_indices=True); d = d[i[0], i[1]]; c = (d * 255).astype(np.uint8).copy(); o = np.array(K['o'])
     for pol, cor in K['costas'].get(n, []): cv2.fillPoly(c, [np.round((np.array(pol) - o) * 4).astype(np.int32)], cor)
     p = cv2.resize(c, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)
     for _ in range(3): p = cv2.medianBlur(p, 15)
@@ -141,12 +151,19 @@ def pinta(nome, r, vm, fi, uv, nuvem, com):
         if pn == 'caj': D = np.asarray(Image.open(arq(f'd4_{K["des"]}.png')).convert('RGB')).astype(float) / 255; bo = np.full(D.shape[:2], 9.); D = de_dentro(D, HASTE[nome], K['o']); co = cv_borra(D)
         else: D, bo, co = recorte(K, pn)
         fk = f[k[f[:, 0]] == i]; z = faces(v, fk, 1, 4); x, y = np.clip(((p[a, 0] - 240) * 4).astype(int), 0, z.shape[1] - 1), np.clip((-p[a, 1] * 4).astype(int), 0, z.shape[0] - 1); vis = (p[a, 2] > z[y, x] - 3.5).astype(float); c = le(D, qd[a], K['o']); w = ss(.12, .34, nn[a, 2]) * vis * ss(.5, 3., le(bo, qd[a], K['o'])); w = np.where(ro[a] & (vis > 0), np.maximum(w, ss(.02, .2, nn[a, 2])), w)
-        atras = le(co, qd[a], K['o']); w2 = ss(.10, .35, -nn[a, 2]); bom = (w > .85) | (w2 > .85); lisa = np.where((w > .85)[:, None], cv_liso(D, qd[a], K['o']), atras); t = cKDTree(p[a][bom][::5]); lb = lisa[bom][::5]; perto = lambda P: (lambda d, j: (lambda g: (lb[j] * g[..., None]).sum(1) / g.sum(1)[:, None])(1 / (d + .6)**2))(*t.query(P, k=12)); base[a] = atras * w2[:, None] + perto(p[a]) * (1 - w2[:, None]); cor[a] = c; wf[a] = w; s = KS == i
+        atras = le(co, qd[a], K['o'])
+        if pn in K.get('folha', {}):                          # o papel que ele segura está na frente do casaco: de costas, cada um com a sua cor
+            pol, fo, cp, cc = K['folha'][pn]; d_ = dentro(pol, qd[a]); fr = p[a, 2] > nd.minimum_filter(nd.maximum_filter(z, 9), 25)[y, x] - fo; atras = np.where((d_ & fr)[:, None], np.array(cp) / 255, np.where((d_ & ~fr)[:, None], np.array(cc) / 255, atras))
+        w2 = ss(.10, .35, -nn[a, 2]); bom = (w > .85) | (w2 > .85); lisa = np.where((w > .85)[:, None], cv_liso(D, qd[a], K['o']), atras); t = cKDTree(p[a][bom][::5]); lb = lisa[bom][::5]; perto = lambda P: (lambda d, j: (lambda g: (lb[j] * g[..., None]).sum(1) / g.sum(1)[:, None])(1 / (d + .6)**2))(*t.query(P, k=12)); base[a] = atras * w2[:, None] + perto(p[a]) * (1 - w2[:, None]); cor[a] = c; wf[a] = w; s = KS == i
         if s.any(): BS[s] = perto(PS[s])
     tom = lambda c, N, cu: np.clip(c * (1 + .12 * N[:, 1] + .42 * np.tanh(cu * 2.2) - .30 * ss(.10, .45, -cu))[:, None], 0, 1); fundo = tom(base, nn, cu)
     if com: fundo = np.where(ro[:, None], fundo, A.pintadas(p, nn, v, f, fundo)); wf = np.where(ro, wf, wf * ss(.20, .46, nn[:, 2]))
     if K.get('fio') and com:                                   # atrás e dos lados, longe do laço, cabelo é cabelo: nem vermelho nem azul escorrido
-        a = kk == 0; g = lambda c, j: c[:, 1] < c[:, 0] * .5; perto_ = np.full(len(p), 99.); la = a & (wf > .6) & g(cor, 0) & (cor[:, 0] > .4); perto_[a] = cKDTree(p[la][::3]).query(p[a])[0]; m = a * np.maximum(ss(.62, .50, fundo[:, 1] / np.maximum(fundo[:, 0], .02)) * ss(15., 26., perto_), ss(1.0, 1.15, fundo[:, 2] / np.maximum(fundo[:, 0], .02))); lz = fundo @ np.array([.4, .4, .2]); fundo = fundo * (1 - m[:, None]) + m[:, None] * np.array(K['fio']) / 255 * np.clip(.62 + 1.6 * lz, .6, 1.5)[:, None]
+        a = kk == 0; g = lambda c, j: c[:, 1] < c[:, 0] * .5; perto_ = np.full(len(p), 99.); la = a & (wf > .6) & g(cor, 0) & (cor[:, 0] > .4) & (nome == 'menina')
+        if la.any(): perto_[a] = cKDTree(p[la][::3]).query(p[a])[0]
+        m = a * np.maximum(ss(.62, .50, fundo[:, 1] / np.maximum(fundo[:, 0], .02)) * ss(15., 26., perto_), ss(1.0, 1.15, fundo[:, 2] / np.maximum(fundo[:, 0], .02))); lz = fundo @ np.array([.4, .4, .2]); sa = (fundo.max(1) - fundo.min(1)) / np.maximum(fundo.max(1), .02); m = np.maximum(m, a * ss(.17, .09, sa) * ss(.24, .36, lz)); lz = np.minimum(lz, .42); fundo = fundo * (1 - m[:, None]) + m[:, None] * np.array(K['fio']) / 255 * np.clip(.62 + 1.6 * lz, .6, 1.5)[:, None]
+        if K.get('queixo'):                                    # a lateral do queixo é pele, não costeleta
+            yq, cp = K['queixo']; zc = np.median(p[a, 2]) - 40; m = (a * (qd[:, 0] > 484) * ss(yq - 3, yq + 3, qd[:, 1]) * ss(zc, zc + 12, p[:, 2]))[:, None]; fundo = fundo * (1 - m) + m * np.array(cp) / 255 * (.94 + .10 * nn[:, 1:2])
     c = cor * wf[:, None] + fundo * (1 - wf[:, None]); o = np.zeros((L, L, 3)); o[Mk] = c
     # o que ninguém enxerga: um quadradinho de cor lisa por triângulo
     a = uv[fi[:, 0], 0] < 0; Fs = fi[a]; pos = np.full(len(vm), -1); pos[so] = np.arange(len(so)); cf = tom(BS, NS, curva(PS))[pos[Fs]].mean(1).astype(np.float32)

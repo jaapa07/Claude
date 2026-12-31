@@ -113,7 +113,9 @@ def sombra(arq, alvo, so=None):
     if not j.get('skins'): cena([arq], alvo, os.path.join(raiz, arq + '_sombra.glb'), raiz); return
     if so: P = [q for q in P if j['materials'][q[2]['material']]['name'] in so]
     for A, t, _ in P: pos.append(A['POSITION']); tri.append(t + b); jo.append(A['JOINTS_0']); pe.append(A['WEIGHTS_0']); b += len(A['POSITION'])
-    pos, tri, jo, pe = np.concatenate(pos), np.concatenate(tri), np.concatenate(jo), np.concatenate(pe); v, f = simplifica(pos, tri, alvo)
+    pos, tri, jo, pe = np.concatenate(pos), np.concatenate(tri), np.concatenate(jo), np.concatenate(pe); v, f = simplifica(pos, tri, alvo); g = (pos.max(0) - pos.min(0)).max() * .008
+    while len(f) > alvo * 1.15 and g < 1:                      # corpo de muitos retalhos: cola o que está perto antes de enxugar
+        _, a, i = np.unique(np.round(pos / g).astype(int), axis=0, return_index=True, return_inverse=True); t = i.ravel()[tri]; t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]; t = t[np.unique(np.sort(t, 1), axis=0, return_index=True)[1]]; v, f = simplifica(pos[a], t, alvo); g *= 1.35
     n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
     for k in range(3): np.add.at(n, f[:, k], fn)
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); i = cKDTree(pos).query(v)[1]; buf = bytearray(); views, accs = [], []
