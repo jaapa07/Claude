@@ -124,7 +124,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 ## Mundo 2: Deserto dos Papiros
 
 - **Lugares:** as dunas, o oásis, o navio enterrado, a biblioteca de areia, o ateliê antigo, o porto.
-- **Servo da Sombra:** o **Guardião Rasgado**, feito dos papiros da biblioteca que jurou proteger.
+- **Servo da Sombra:** **O Copiador** (criado pelo autor), o copista da biblioteca que tentou desenhar de volta o filho que o mar levou. Copia tudo o que existe, menos o que está nascendo. Ver `COPIADOR.md`.
 - **Rostos que voltam:** Dylan e Sigrid; no fim, o povo do porto.
 - **Primeira cor:** o **Ouro Primeiro**, da luz e dos nomes.
 - **O que a Sombra mostra:** a mão. A letra dela está nas margens do livro da mãe.
@@ -146,7 +146,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 **16. A aprendiz.** O jogador é a mãe de Sakray, jovem, no ateliê do mestre. Ele corrige o traço dela com carinho, e o jogo só mostra a mão dele. *Novo:* outra personagem, outro pincel, outro jeito de lutar.
 
-**17. O Guardião Rasgado.** Era a escriba que anotava o nome de quem o mar levava, até o dia em que precisou escrever o do filho. Rasgou a página, e depois todas as outras. *Novo:* chefe que se refaz com papel; a luta termina costurando a folha.
+**17. O Copiador.** Anotava o nome de quem o mar levava, até o dia em que precisou escrever o do filho. Em vez de escrever, desenhou o menino, e de novo, e de novo. Ele devolve tudo o que Sakray invoca. *Novo:* chefe que aprende o que o jogador repete; vence quem varia, e o último golpe é um traço livre, que não existia para ser copiado. *Ganha:* Cópia.
 
 **18. O mar volta.** O Ouro encontra o Azul e as dunas viram ondas. Os navios partem juntos enquanto a Sombra apaga a água atrás deles. *Novo:* batalha no convés, de navio em navio. *Ganha:* Ouro Primeiro.
 
@@ -298,7 +298,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 | Mundo | Do meio | Servo |
 |---|---|---|
 | 1 | Onça de Tinta (pronta), Golem de Tinta (pronto) | Mascareiro |
-| 2 | Escorpião de Nanquim, Capitão Enterrado | Guardião Rasgado |
+| 2 | Escorpião de Nanquim, Capitão Enterrado | O Copiador |
 | 3 | Fera Sem Rosto, o Reflexo | Escultor |
 | 4 | Serpente de Tinta, Polvo de Nanquim | Cantora do Fundo |
 | 5 | Ilha-tartaruga, Águia de Mil Cartas | Rei do Origami |
