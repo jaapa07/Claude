@@ -22,7 +22,7 @@ var _cor := Color("7f93bf")
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE; modulate.a = 0.0; add_child(_no); _no.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_mancha = UiKit.figura(UiKit.tx("respingo.png"), Rect2(-56, -70, 190, 190)); _mancha.pivot_offset = Vector2(95, 95); _no.add_child(_mancha); _fundo = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.62)); _no.add_child(_fundo); _traco = UiKit.figura(UiKit.tx("placa.png"), Rect2()); _traco.material = _mat; _no.add_child(_traco)
+	_mancha = UiKit.figura(UiKit.tx("respingo.png"), Rect2(-56, -70, 190, 190)); _mancha.pivot_offset = Vector2(95, 95); _no.add_child(_mancha); _fundo = UiKit.figura(UiKit.tx("placa.png"), Rect2(), Color(UiKit.TINTA, 0.62)); _no.add_child(_fundo); _traco = UiKit.figura(UiKit.tx("placa.png"), Rect2()); _traco.texture = UiKit.tx("placa.png"); _traco.material = _mat; _no.add_child(_traco)
 	_num = UiKit.rotulo("", 50, UiKit.PAPEL, "titulo", 14); _no.add_child(_num); _nome = UiKit.rotulo("", 30, UiKit.PAPEL, "titulo", 9); _no.add_child(_nome)
 
 func liga(t: LiveStroke) -> void:

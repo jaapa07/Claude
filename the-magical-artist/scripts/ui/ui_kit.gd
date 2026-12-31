@@ -20,6 +20,26 @@ static func _acha(a: String) -> Resource:
 	if not _tx.has(a): _tx[a] = load(a) if ResourceLoader.exists(a) else null
 	return _tx[a]
 
+## A mesma figura, tirada da folha da luta (tools/arte/atlas_ui.py): o que usa a mesma folha sai junto numa chamada só. Quem não está na folha volta como veio. Só para desenho em 2D sem sombreador próprio.
+static var _juntas := {}
+static func junta(t: Texture2D) -> Texture2D:
+	if _juntas.is_empty():
+		_juntas["-"] = null; var arq := "res://assets/ui/lote/luta.png"; var onde: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/atlas_ui.json")) if ResourceLoader.exists(arq) else null
+		if onde is Dictionary: for k: String in onde: var a := AtlasTexture.new(); a.atlas = tx("lote/luta.png"); a.region = Rect2(onde[k][0], onde[k][1], onde[k][2], onde[k][3]); _juntas[k] = a
+	return _juntas.get(t.resource_path, t) if t else null
+
+## Bola ou aro liso da mesma folha ("disco", "aro"; o aro tem 28% do raio de grossura).
+static func bola(q: CanvasItem, c: Vector2, r: float, cor: Color, qual := "disco") -> void:
+	if _juntas.is_empty(): junta(tx("botao.png"))
+	var t: Texture2D = _juntas.get("res://assets/ui/" + qual)
+	if t: q.draw_texture_rect(t, Rect2(c - Vector2.ONE * r, Vector2.ONE * r * 2.0), false, cor)
+	elif qual == "disco": q.draw_circle(c, r, cor)
+	else: q.draw_arc(c, r * 0.86, 0.0, TAU, 28, cor, r * 0.28, true)
+## Moldura feita de quatro faixas cheias: a do motor é um polígono, uma chamada para cada.
+static func moldura(q: CanvasItem, r: Rect2, cor: Color, l: float) -> void:
+	var p := r.position; var s := r.size; var m := l / 2.0
+	for f: Rect2 in [Rect2(p.x - m, p.y - m, s.x + l, l), Rect2(p.x - m, p.y + s.y - m, s.x + l, l), Rect2(p.x - m, p.y + m, l, s.y - l), Rect2(p.x + s.x - m, p.y + m, l, s.y - l)]: q.draw_rect(f, cor)
+
 static func shader(nome: String) -> ShaderMaterial: var m := ShaderMaterial.new(); m.shader = WarmUp.shader(nome); return m
 
 ## Material dos retratos: quem está preso aparece como sombra (parâmetro "estado").
@@ -34,7 +54,7 @@ static func rotulo(texto: String, tam := 26, cor := PAPEL, fonte_ := "interface"
 	return l
 
 static func figura(t: Texture2D, r: Rect2, cor := Color.WHITE) -> TextureRect:
-	var f := TextureRect.new(); f.texture = t; f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; f.stretch_mode = TextureRect.STRETCH_SCALE; f.position = r.position; f.size = r.size; f.modulate = cor; f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var f := TextureRect.new(); f.texture = junta(t); f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; f.stretch_mode = TextureRect.STRETCH_SCALE; f.position = r.position; f.size = r.size; f.modulate = cor; f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return f
 
 static func cheio(c: Control) -> Control: c.set_anchors_preset(Control.PRESET_FULL_RECT); c.mouse_filter = Control.MOUSE_FILTER_IGNORE; return c
