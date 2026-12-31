@@ -1834,5 +1834,31 @@
   ["loc", "Silêncio. Paz. Vida limpinha.", ["silêncio", "limpinha"]],
   ["vo", "Moço, tem papel?", ["papel"]],
   ["loc", "E na sua vida? Quem entrou, e não deu descarga?", ["vida", "descarga"]]
+ ],
+ "s06_linguica": [
+  ["loc", "Por que ele se machucou comendo linguiça?", ["machucou", "linguiça"]],
+  ["loc", "Domingo. Churrasco do vizinho. E o cheiro chegou primeiro.", ["domingo", "cheiro"]],
+  ["eu", "Opa! Tem linguiça aí?", ["linguiça"]],
+  ["monstro", "Tem. Mas essa é forte.", ["forte"]],
+  ["eu", "Eu aguento!", ["aguento"]],
+  ["loc", "Frase famosa. Últimas palavras.", ["famosa", "palavras"]],
+  ["loc", "Pra se exibir, ele ainda desenhou uma pimenta!", ["exibir", "pimenta"]],
+  ["loc", "Do tamanho dele.", ["tamanho"]],
+  ["loc", "Deu uma mordida. Um segundo. Dois segundos. Três segundos.", ["mordida", "três"]],
+  ["eu", "Tá ardendo! Tá ardendo!", ["ardendo"]],
+  ["loc", "Saiu fogo pela boca! E assou o bigode do vizinho.", ["fogo", "bigode"]],
+  ["tia", "Ai, o meu varal!", ["varal"]],
+  ["loc", "Ele correu e bebeu a piscina. Inteira!", ["piscina", "inteira"]],
+  ["loc", "Virou vapor.", ["vapor"]],
+  ["loc", "Então ele desenhou um extintor! E engoliu.", ["extintor", "engoliu"]],
+  ["eu", "Ufa! Passou!", ["passou"]],
+  ["loc", "Passou nada. Só mudou de lugar.", ["mudou", "lugar"]],
+  ["eu", "Ih! Tá descendo!", ["descendo"]],
+  ["loc", "A barriga fez barulho de trovão.", ["barriga", "trovão"]],
+  ["loc", "Três! Dois! Um!", ["três", "dois"]],
+  ["loc", "E ele decolou!", ["decolou"]],
+  ["radio", "Atenção, torre. Temos um palito em órbita.", ["torre", "órbita"]],
+  ["loc", "Machucou a língua, a barriga, e a saída de emergência.", ["língua", "emergência"]],
+  ["loc", "E você? Aguenta uma linguiça forte?", ["aguenta", "linguiça"]]
  ]
 }
