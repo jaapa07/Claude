@@ -14,7 +14,7 @@ func sala(peca: String, o: Vector3, meio: float, cor := Color("ffd9a0"), forca :
 	sol = DirectionalLight3D.new(); sol.rotation_degrees = Vector3(-38, 28, 0); sol.light_color = Color("e9d8ff"); sol.light_energy = 0.92; sol.shadow_enabled = true; sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; sol.directional_shadow_max_distance = 34.0; sol.shadow_bias = 0.05; sol.shadow_normal_bias = 1.0; add_child(sol)
 	var h: Array = []
 	for l in WorldKit.luzes(peca):
-		var p := o + Vector3(l[0], l[1], l[2]); h.append([p, float(l[3])]); var lz := OmniLight3D.new(); lz.position = p + Vector3(0, -0.2, 0.7); lz.light_color = cor; lz.light_energy = 0.55 * forca; lz.omni_range = 6.5; add_child(lz); _claros.append(lz)
+		var p := o + Vector3(l[0], l[1], l[2]); h.append([p, float(l[3])]); var lz := OmniLight3D.new(); lz.position = p + Vector3(0, -0.2, 0.7); lz.light_color = cor; lz.light_energy = 0.55 * forca; lz.omni_range = 6.5; add_child(lz); LampReach.liga(lz); _claros.append(lz)
 	_hal = _halos(h); var bm := mi.get_surface_override_material(0) as ShaderMaterial; _pele = (bm if bm else WorldKit.material()).duplicate(); mi.set_surface_override_material(0, _pele); var c := StaticBody3D.new(); c.collision_layer = 1; var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(meio * 2 + 8, 2, 16); cs.shape = b; cs.position = o + Vector3(0, -1, 0); c.add_child(cs); add_child(c)
 
 func altura(_x: float) -> float: return origem.y

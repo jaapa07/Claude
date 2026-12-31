@@ -104,6 +104,9 @@ func _prepara(capitulo: int) -> void:
 		for a: String in _nomes(casa, ".glb") + _nomes(casa, ".png"): l[a] = _traz.bind(cl, a)
 		for a: String in ["enemy_ai/mask_master_body", "npc/mask_father"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 		for h: String in ["riso", "furia", "choro", "vulto", "pai"]: l["mestre " + h] = _mestre.bind(h)
+	if usa.has("interior") or usa.has("lume"):     # quem recebe a luz de uma lanterna de dentro de casa usa outra versão do efeito
+		var lz := OmniLight3D.new(); lz.omni_range = 4.0; lz.position.z = 1.0; add_child(lz); LampReach.liga(lz)
+		for n: String in ["ink_toon", "ink_outline", "mundo"] + (["chao", "festeiro", "povo_festa"] if usa.has("lume") else []): l["claro " + n] = _efeito.bind(cl, SOMBREADORES + n + ".gdshader", LampReach.CAMADA)
 	var i := 0; _dos_arquivos()
 	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
 	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
@@ -148,10 +151,10 @@ func _traz(cl: CanvasLayer, a: String) -> void:
 	if a.ends_with(".glb"): _segura(a)
 	else: _pintura(cl, a)
 
-func _efeito(cl: CanvasLayer, a: String) -> void:
+func _efeito(cl: CanvasLayer, a: String, luz := 0) -> void:
 	var s := _segura(a) as Shader; var m := ShaderMaterial.new(); m.shader = s
 	if s.get_mode() == Shader.MODE_CANVAS_ITEM: _quadrinho(cl, m)
-	else: _placa(m, s.code.contains("INSTANCE_CUSTOM") or a.get_file().get_basename() in LOTES)
+	else: _placa(m, s.code.contains("INSTANCE_CUSTOM") or a.get_file().get_basename() in LOTES, luz)
 
 static func pronto() -> void: _js("window.jogoPronto&&window.jogoPronto(1)")
 
@@ -170,13 +173,13 @@ static func _quad() -> ArrayMesh:
 	return _malha
 
 ## Uma plaquinha com o efeito: sozinha e, se o efeito for usado assim, em lote.
-func _placa(m: Material, lote: bool) -> void:
+func _placa(m: Material, lote: bool, luz := 0) -> void:
 	var n := Node3D.new(); add_child(n); n.position = Vector3(randf_range(-0.4, 0.4), randf_range(-0.2, 0.2), 0); n.scale = Vector3.ONE * 0.03
-	var a := MeshInstance3D.new(); a.mesh = _quad(); a.material_override = m; a.extra_cull_margin = 8.0; a.layers = CAMADA; n.add_child(a); _some(n, 3)
+	var a := MeshInstance3D.new(); a.mesh = _quad(); a.material_override = m; a.extra_cull_margin = 8.0; a.layers = CAMADA | luz; n.add_child(a); _some(n, 3)
 	if not lote: return
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; mm.mesh = _quad(); mm.instance_count = 2
 	for i in 2: mm.set_instance_transform(i, Transform3D.IDENTITY); mm.set_instance_color(i, Color.WHITE); mm.set_instance_custom_data(i, Color(0, 0, 0, 0))
-	var b := MultiMeshInstance3D.new(); b.multimesh = mm; b.material_override = m; b.extra_cull_margin = 8.0; b.layers = CAMADA; n.add_child(b)
+	var b := MultiMeshInstance3D.new(); b.multimesh = mm; b.material_override = m; b.extra_cull_margin = 8.0; b.layers = CAMADA | luz; n.add_child(b)
 
 ## Os riscos do golpe, a gota da mancha e o letreiro das fechaduras: figuras soltas, sempre na frente de tudo.
 func _figura(k: int) -> void:

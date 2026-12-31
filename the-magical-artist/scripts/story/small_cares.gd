@@ -19,7 +19,7 @@ func _cena(p: Dictionary) -> void:
 ## Uma lanterna de papel no chão: acende e o cômodo clareia um pouco.
 func _acende(o: Vector3, k: float, claro: float) -> void:
 	var l := WorldKit.peca("lanterna_papel"); Game.nivel.add_child(l); l.global_position = o + Vector3(0, 0.40 * k, 0); l.scale = Vector3.ONE * 0.05; l.create_tween().tween_property(l, "scale", Vector3.ONE * 0.9 * k, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	var z := OmniLight3D.new(); Game.nivel.add_child(z); z.global_position = o + Vector3(0, 0.7, 0.5); z.light_color = Color("ffcf8a"); z.omni_range = 4.6; z.light_energy = 0.0; z.create_tween().tween_property(z, "light_energy", 0.8, 0.6); fx.clarao(o + Vector3(0, 0.5, 0.3), 2.4, 0.6, 0.9, 1.0); if m.sala: m.sala.luz(claro, 1.0)
+	var z := OmniLight3D.new(); Game.nivel.add_child(z); LampReach.liga(z); z.global_position = o + Vector3(0, 0.7, 0.5); z.light_color = Color("ffcf8a"); z.omni_range = 4.6; z.light_energy = 0.0; z.create_tween().tween_property(z, "light_energy", 0.8, 0.6); fx.clarao(o + Vector3(0, 0.5, 0.3), 2.4, 0.6, 0.9, 1.0); if m.sala: m.sala.luz(claro, 1.0)
 
 ## O que a mão deixa no chão: a silhueta de quem dormia, ou uma manta de retalhos por cima.
 class Desenho extends MeshInstance3D:
