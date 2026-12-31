@@ -17,6 +17,7 @@ var fechaduras := {}                  # id -> InkLock: baús e portões que só 
 var portoes := {}                              # id -> WallGate (os portões da velha muralha)
 var portas := {}                                # id -> SlideDoor (as portas de correr do castelo do vale)
 var rolos := {}                                 # id -> ScrollRoad: os caminhos de papel que se enrolam (capítulo 15)
+var mar: LivingSea                              # a água viva do capítulo 18
 var festa: FestLights                 # os cordões de lanternas do capítulo 4 (só na fase da festa)
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
@@ -64,6 +65,7 @@ func monta(nome: String) -> void:
 	for l: Dictionary in dados.get("portoes", []): _portao(WallGate.new(l))
 	for l: Dictionary in dados.get("portas", []): var g := SlideDoor.new(l); portas[g.id] = g; lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("rolos", []): var r := ScrollRoad.new(l); rolos[r.id] = r; add_child(r)
+	if dados.has("mar"): mar = LivingSea.new(dados.mar); add_child(mar)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
 	if dados.has("festa"): festa = FestLights.new(dados.festa); add_child(festa); noite(dados.festa.get("hora", 0.0))
 	if dados.has("neblina"): var q: Dictionary = dados.neblina; FogLight.limpa(); FogLight.lugar = Vector3(0, q.de, q.ate); vista = q.get("vista", 4.0); neblina(q.get("k", 1.0))

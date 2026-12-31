@@ -75,3 +75,23 @@ De x −16 a 138, tudo em y = 0. Fim de tarde, sem areia nem sol que seca (a fas
 - **Portas de correr** (`Game.nivel.portas`): `porta_aula` 28 (onda), `porta_jardim` 60 (sol), `porta_mestre` 94 (vento). São de fundo, não fecham o caminho.
 - **Baús:** `bau_entrada` 22,4 (pincel), `bau_jardim` 78,4 (lobo), `bau_corredor` 88,6 (mascara). Se a mãe for quem joga, dá para esconder com o que a missão já usa.
 - **Vãos, lâmpadas e colisores altos:** nenhum. Teto a 4,4 m, beiral das varandas a 4,0 m.
+
+## mar (capítulo 18)
+De x −16 a 222, pôr do sol. A água e os barcos são `scripts/world/living_sea.gd` (chave `mar` da fase, em `Game.nivel.mar`).
+
+| x | y | Lugar | Para que serve | Câmera |
+|---|---|---|---|---|
+| −16..28 | 1,3 → 0 | A Última Duna | o Ouro encontra o Azul; torii na água (marco `torii` 13, z −13) | 13,4 |
+| 28..58 | 0 | O Porto Cheio | cais de pedra, casas, banca de peixe; **arena [30, 57]** (marco `porto` 44) | 13,4 |
+| 58..106 | 0 | As Passarelas | vão 74..79,5 (lacuna `ponte_porto`), vão de pular 95,5..97,9 | 13,8 |
+| 106..138 | 0 | A Frota | convés com os amigos; conversa ou luta; arena [107, 135] (marco `frota` 120) | 13,4 |
+| 136..144 | sobe a 2 | A prancha de embarque | | |
+| 144..180 | 2 | O Grande Convés | **arena [145, 179]** para o Copiador (marcos `conves` 162, `amarra`); nada na frente de z = −3,9 | 15,8 |
+| 180..207 | 2 | A Proa | saída (marcos `proa` 200, `fim` 202). Depois de 207 não há mais convés: prenda o jogador antes | 14,6 |
+
+- **As dunas viram ondas:** começa com o mar cheio. No começo do capítulo chame `Game.nivel.mar.poe(0.0)`: tudo vira duna, com os barcos encalhados e o fundo do deserto. Na cena, `await Game.nivel.mar.volta(6.0)`: a água vem do horizonte até a beira, os barcos se levantam e o fundo troca. `agita` (1 = normal) aumenta as ondas, bom para a luta. Teste com fotos: `tools/testes/mar_volta.gd`.
+- **Casa com `GoldSea`:** mesmas tábuas escuras, amurada de laca, vela creme de junco e barquinhos de papel. GoldSea é noite e aqui é pôr do sol; corte para ela com a tela escura.
+- **Lacuna:** `ponte_porto` (ponte). Cair na água custa vida, como nas outras fases.
+- **Baús:** `bau_duna` 9,4 (pincel), `bau_porto` 50,4 (escorpiao), `bau_passarela` 88,4 (ancora), `bau_frota` 130,6 (arco), `bau_proa` 191,6 (golem).
+- **Sol:** seca só 30% na duna e nada depois do porto. Uma sombra em −11,4..−5,6.
+- **Lâmpadas:** nenhuma; a chave `"noite"` da zona ou o passo `noite` funcionam se quiser escurecer. **Colisores altos:** nenhum.
