@@ -4,7 +4,7 @@
 
 **Dura** 20 a 25 minutos. **Com Sakray:** {menina} e {mapeiro}. **Abre o mundo 2.**
 **Novo para as mãos:** atravessar de sombra em sombra, e pintar as sombras que faltam. **Estreia:** o Sedento.
-**Estado:** etapa 1 feita (cenário, sol e sombra, toldos, Sedento). As missões abaixo ainda são plano; o que roda é o rascunho em `docs/capitulos/rascunho10`.
+**Estado:** pronto e jogável do começo ao fim (`data/missoes/cap10.json`). Falta o autor jogar e aprovar.
 
 ## A história
 1. **A porta fechada por dentro.** O papiro em branco não aceita azul. {menina} acha óbvio: porta fechada se bate. Sakray pega o giz dela, desenha uma aldrava e bate. Silêncio. Depois, três batidas respondem do outro lado. A porta abre um dedo, e no chão há um recado escrito com pressa: *"Não abra. Ela vem pela sombra."*
@@ -23,8 +23,9 @@ O gancho: {menina} põe a concha no ouvido e devolve depressa. "Tem alguém cont
 ## Sol e sombra
 - **No sol** a tinta seca 6,5 por segundo. **Nunca a vida.** Sem tinta ele ainda bate, corre, pula e esquiva; só não abre o livro.
 - **Na sombra** ela volta 15 por segundo. Andar do começo ao fim sem parar já funciona: a sombra é para quem quer lutar com o livro cheio.
-- **Toldo:** entre dois pares de bambu, um traço só, de estaca a estaca. O pano nasce do pincel e **a sombra cresce no chão junto com o traço**. Aperte Pintar perto da corda (E no computador, botão do pincel no celular). Não há tempo para acabar. Depois de 2 erros o caminho do traço brilha (etapa 2). No celular a margem é maior; no computador, um pouco mais justa.
+- **Toldo:** entre dois pares de bambu, um traço só, de estaca a estaca. O pano nasce do pincel e **a sombra cresce no chão junto com o traço**. Aperte Pintar perto da corda (E no computador, botão do pincel no celular). Não há tempo para acabar. Depois de 2 tropeços o caminho do traço acende e a Tinta sussurra; no quarto, ela termina o traço sozinha. No celular a margem é maior; no computador, um pouco mais justa.
 - Quatro toldos no caminho: um aprende-se, um é livre, um serve ao relógio de sol, um decide a luta da rua.
+- O sol nunca seca abaixo de 4 de tinta, e na crista, com ele baixo, seca só um terço.
 - De noite não há sol: a regra descansa junto com o jogador.
 
 ## O Sedento
@@ -42,13 +43,18 @@ O resto da turma são monstros conhecidos (respingo, caco, olho), que o sol não
 |---|---|
 | Missões | 6, sendo 2 lutas grandes e 1 de estreia |
 | Fase | 160 m, seis lugares: a porta, os navios de pé, o porão da nau, o relógio de sol, a rua enterrada, a crista |
-| Força (rascunho) | vida 3,1; dano 1,65; brilho 0,45 |
+| Força | vida 3,1; dano 1,65; brilho 0,45 |
 | Sedento | vida 84, dano 11, anda a 1,45 m/s; perde o chapéu a cada 26 de dano |
+| Fraquezas do Sedento | teme corte, Lobo e Golem; aguenta ponta, Lanterna e Mancha viva |
+| Baús | 5: pincel (duna), Olho (porão, abre depois), Golem (laje do torii), Lanterna (telhado), Onça (crista) |
 | Peso do Sedento | 4,8 mil triângulos, 50 ossos, 9 movimentos, textura de 1024 |
 
 ## Por dentro
 - **Cenário:** `tools/arte/deserto.py` (peças), `tools/arte/nivel_deserto.py` (fase), `tools/arte/deserto_pinturas.py` (fundo e areia). A nau e o porão passam depois por `leve.py ds_nau_castelo=13000 cs_porao=12000`.
 - **Sol, sombra e toldos:** `scripts/world/desert.gd` e `awning.gd`. Só existem em fase com `"deserto"` no arquivo. A mancha do chão é uma folha invisível no rumo do sol: a sombra que se vê é sempre a que vale.
 - **Sedento:** `tools/arte/deserto_bichos/` (modelo e gestos) e `scripts/enemy_ai/thirsty_enemy.gd`. Os tempos dos golpes seguem os gestos.
-- **Rodar o rascunho:** `godot --path . -- --capitulo=10 --rascunho=<caminho inteiro>/docs/capitulos/rascunho10`. Enquanto `data/missoes/cap10.json` não existir, o capítulo não aparece no menu.
-- **Falta (etapa 2):** sussurro e brilho do caminho depois de 2 erros no toldo; as seis missões, brindes, sons próprios, preparo no `warm_up.gd`, `partes.py`, tabela de fraquezas do Sedento, gente nova e retratos.
+- **História:** `data/missoes/cap10.json` e `data/brindes/cap10.json`. Cenas e brincadeiras em `scripts/story/`: `paper_door`, `knock_echo`, `wind_tracks`, `book_shade`, `look_around`, `thirsty_debut`, `thirsty_lesson`, `sundial`, `hats`, `last_page`, `eraser_hand`, `shell_sound`, com `sand_marks` de ajuda para pegadas e sombras na areia.
+- **Som:** música `deserto` em `tools/audio/musica.py`; aldrava, responde, seca, toldo, areia, raspa, onda_longe e concha em `tools/audio/efeitos.py`.
+- **Conferir o sol, o Sedento e a ajuda do toldo:** `godot --headless --path . --fixed-fps 60 -- --robo --capitulo=10 --missao=1 --criterios=res://tools/testes/sedento_sol.gd`.
+- **Fotos e medidas:** `tools/testes/fotos_deserto.gd` (cenário) e `tools/testes/fotos_sedento.gd` (o Sedento de perto).
+- **Página:** cada capítulo é uma letra só em `partes.json`; o 10 é "a". O `partes.json` precisa ser refeito com `tools/web/partes.py <cópia> 10 <rascunho>` quando o capítulo entrar no link.
