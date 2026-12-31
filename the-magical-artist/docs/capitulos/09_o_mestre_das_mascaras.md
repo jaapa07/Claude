@@ -1,6 +1,6 @@
 # Capítulo 9: O Mestre das Máscaras
 
-**Em uma frase:** três máscaras, uma pessoa cansada embaixo, e a lembrança que ele pediu para esquecer.
+**Em uma frase:** três máscaras que caem, uma que fica, e a lembrança que ele pediu para esquecer.
 
 **Dura** 20 a 25 minutos. **Com Sakray:** {menina}; {guardiao}, {menino} e {mapeiro} chegam no fim. **Fecha o mundo 1.**
 **Novo para as mãos:** repintar poça vermelha de azul, pintar abrigo na chuva para quem chora, pegar a deixa no palco.
@@ -9,13 +9,13 @@
 1. **A primeira fila.** O último andar guarda os rostos do vale, com nome e casa embaixo de cada um. O Mascareiro dá um espetáculo para dois e Sakray é a graça: ele dá a deixa, a tela diz o que apertar. Uma piada para no meio, porque falta quem responda. {menina} responde, e a máscara do riso racha.
 2. **Quem ri por último.** O riso: máscaras que se rebatem, alçapões, três dele. O verdadeiro é o que olha para {menina}, sentada na primeira fila.
 3. **A máscara vermelha.** A fúria, no telhado: "Eu bati em todas as portas!"
-4. **Não se bate em quem chora.** Nenhum golpe acerta. Sakray atravessa a chuva e pinta um guarda-chuva sobre ele, três vezes. Embaixo não há monstro: uma pessoa comum, que sente falta de alguém e não sabe de quem.
+4. **Não se bate em quem chora.** Nenhum golpe acerta. Sakray atravessa a chuva e pinta um guarda-chuva sobre ele, três vezes. As três máscaras caem e sobra a dele, de madeira emendada a ouro: a única que ele não tirou de ninguém. Atrás dela, uma pessoa cansada, que sente falta de alguém e não sabe de quem.
 5. **A mascarazinha.** Sakray devolve a máscara pequena, e a lembrança volta **jogada**: a estrada, a menina pintada, as poças, três portas que não abrem, o banquinho, a manta. Os nomes voltam: {pai} e {filha}. Depois as mil máscaras saem voando, e Sakray pinta o vento que as leva para casa.
-6. **Rosto por rosto.** A praça de manhã. Uma por uma, as máscaras saem; um traço grande solta a praça inteira, e as sombras quebradas viram gente. {pai} parte para bater de novo nas portas da estrada, com o retrato da filha feito a giz.
+6. **Rosto por rosto.** A praça de manhã. Uma por uma, as máscaras saem; um traço grande solta a praça inteira, e as sombras quebradas viram gente. {pai} parte para bater de novo nas portas da estrada, com o retrato da filha feito a giz. O povo tirou as máscaras; ele fica com a sua: "A minha é {filha} quem tira. Eu espero."
 
 O gancho: areia dourada escorre do meio do livro e desenha um papiro em branco do tamanho de uma porta. Ele não aceita azul: alguém o fechou por dentro. O mundo 2 não começa.
 
-**Tom.** O que houve com {filha} nunca é dito com essa palavra: ela tem febre, as portas não abrem, ela dorme na primeira fila. Quem jogar entende. **A Sombra** continua sem rosto e sem nome: só fala, e o que ela diz não é mentira.
+**Tom.** O que houve com {filha} nunca é dito com essa palavra: ela tem febre, as portas não abrem, ela dorme na primeira fila. Quem jogar entende. Por isso {pai} não diz que vai encontrá-la: diz que é ela quem tira a máscara dele, e que espera. Ninguém corrige, ninguém promete. **A Sombra** continua sem rosto e sem nome: só fala, e o que ela diz não é mentira.
 
 ## A luta
 | Máscara | O que protege | Como se vence |

@@ -1215,11 +1215,11 @@
       ],
       [
        "mestre_choro",
-       "Embaixo não tem mais nenhuma."
+       "Embaixo só tem a minha."
       ],
       [
        "heroi",
-       "Eu sei."
+       "Então essa fica."
       ]
      ],
      "tracos": [
@@ -1240,11 +1240,11 @@
       ],
       [
        "menina",
-       "Ele tem rosto. É um rosto comum."
+       "Sobrou uma. Rachou, e alguém emendou."
       ],
       [
        "heroi",
-       "É um rosto cansado."
+       "É a dele. Não foi tirada de ninguém."
       ],
       [
        "pai",
@@ -1284,7 +1284,7 @@
     {
      "tipo": "voz",
      "quem": "sombra",
-     "texto": "Você tirou a máscara dele. Ele estava feliz.",
+     "texto": "Você tirou as máscaras dele. Ele estava feliz.",
      "ja": true
     },
     {
@@ -2735,6 +2735,16 @@
      "tipo": "fala",
      "quem": "pai",
      "texto": "Tem portas na estrada que eu preciso bater de novo. Desta vez para dizer boa noite."
+    },
+    {
+     "tipo": "fala",
+     "quem": "menina",
+     "texto": "Todo mundo tirou a máscara. E você?"
+    },
+    {
+     "tipo": "fala",
+     "quem": "pai",
+     "texto": "A minha é {filha} quem tira. Eu espero."
     },
     {
      "tipo": "fala",
