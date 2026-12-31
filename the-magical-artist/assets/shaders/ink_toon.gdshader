@@ -72,8 +72,8 @@ void fragment() {
 	v_quente = smoothstep(0.04, 0.22, c.r - c.b);
 	v_mapa = texture(mapa, UV + uv_off).rgb;
 	ALBEDO = mix(c.rgb, vec3(1.0), flash);
-	float claro = noite * (1.0 - luz_da_noite(v_wp));
-	ALBEDO = mix(mix(mix(ALBEDO, ALBEDO * vec3(0.52, 0.64, 1.0) + vec3(0.004, 0.012, 0.045), noite), ALBEDO * vec3(1.06, 0.98, 0.88), luz_da_noite(v_wp) * noite), ALBEDO, flash);
+	float lz = luz_se_noite(v_wp), claro = noite * (1.0 - lz);
+	ALBEDO = mix(mix(mix(ALBEDO, ALBEDO * vec3(0.52, 0.64, 1.0) + vec3(0.004, 0.012, 0.045), noite), ALBEDO * vec3(1.06, 0.98, 0.88), lz * noite), ALBEDO, flash);
 	float fr = 1.0 - max(dot(NORMAL, VIEW), 0.0);
 	vec3 up = (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
 	vec3 costas = (VIEW_MATRIX * vec4(0.66, 0.46, -0.60, 0.0)).xyz;                          // a luz de recorte vem de trás, do mesmo lado do sol

@@ -13,5 +13,5 @@ void fragment() {
 	if (some > 0.001 && texture(ink_tex, v_wp.xy * 0.35).r * 0.6 + texture(ink_tex, v_wp.xy * 0.9).a * 0.4 - some * 1.08 + 0.04 < 0.0) discard;
 	vec3 c = texture(quadros_mascara, UV).rgb; vec3 n = FRONT_FACING ? normalize(v_n) : -normalize(v_n); c *= mix(vec3(0.62, 0.58, 0.82), vec3(1.05), smoothstep(0.50, 0.58, dot(n, normalize(vec3(-0.45, 0.72, 0.62))) * 0.5 + 0.5));
 	if (!FRONT_FACING) c = vec3(0.035, 0.020, 0.075);
-	float claro = luz_da_noite(v_wp); ALBEDO = mix(c, mix(c * vec3(0.52, 0.60, 1.0) + vec3(0.01, 0.012, 0.05), c * luz_cor.rgb, claro), noite);
+	float claro = luz_se_noite(v_wp); ALBEDO = mix(c, mix(c * vec3(0.52, 0.60, 1.0) + vec3(0.01, 0.012, 0.05), c * luz_cor.rgb, claro), noite);
 }

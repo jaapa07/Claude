@@ -56,7 +56,7 @@ void fragment() {
 		c = mix(mix(pp, vec3(0.42, 0.38, 0.44), smoothstep(0.62, 0.8, h) * smoothstep(0.22, 0.05, l) * 0.7), c, cor);
 	}
 	c += vec3(0.10, 0.34, 1.0) * bd * 0.35;
-	c = mix(c, de_noite(c, u, p), noite * smoothstep(0.0, 1.0, clamp(noite * 2.2 - u.y * 0.9 + (texture(ink_tex, u * 0.9).r - 0.5) * 0.5, 0.0, 1.0)));
+	if (noite > 0.001) c = mix(c, de_noite(c, u, p), noite * smoothstep(0.0, 1.0, clamp(noite * 2.2 - u.y * 0.9 + (texture(ink_tex, u * 0.9).r - 0.5) * 0.5, 0.0, 1.0)));
 	if (neblina.x > 0.001) {
 		float nk = smoothstep(-6.0, 10.0, min(xm - neblina.y, neblina.z - xm)) * neblina.x;
 		if (nk > 0.001) c = mix(c, na_neblina(vec3(xm, p.y * 0.35, 0.0), 13.0, smoothstep(0.30, 0.02, lum(c)) * 0.9), nk);

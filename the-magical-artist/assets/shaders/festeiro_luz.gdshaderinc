@@ -10,7 +10,7 @@ void fragment() {
 #ifdef POVO
 	c = mix(c, vec3(0.020, 0.012, 0.060), smoothstep(0.66, 0.80, fr) * 0.85);              // o contorno, sem gastar outra passada
 #endif
-	float claro = luz_da_noite(v_wp);
+	float claro = luz_se_noite(v_wp);
 	c = mix(c, mix(c * vec3(0.50, 0.58, 1.0) + vec3(0.006, 0.008, 0.040), c * luz_cor.rgb, claro), noite);
 	ALBEDO = mix(c, vec3(1.0), flash); ROUGHNESS = 1.0;
 	vec3 costas = (VIEW_MATRIX * vec4(0.66, 0.46, -0.60, 0.0)).xyz;

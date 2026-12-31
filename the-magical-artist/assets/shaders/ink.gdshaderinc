@@ -19,11 +19,16 @@ global uniform mat4 luzes_b;
 global uniform vec4 luz_cor;        // a cor que as lanternas dão ao que iluminam (muda na festa do capítulo 4)
 
 // Quanto da luz das lanternas chega aqui: 0 = escuro, 1 = dentro do círculo. A beirada é de tinta, não de lâmpada.
+// As acesas vêm primeiro na lista. A mancha da beirada só é lida perto de alguma: quase toda a noite sai daqui sem ler textura.
 float luz_da_noite(vec3 wp) {
-	float n = (texture(ink_tex, wp.xz * 0.16 + wp.y * 0.11).r - 0.5) * 1.1, l = 0.0;
+	vec2 u = wp.xz * 0.16 + wp.y * 0.11; float n = 0.0, l = 0.0; bool leu = false;
 	for (int i = 0; i < 8; i++) {
 		vec4 q = i < 4 ? luzes_a[i] : luzes_b[i - 4];
-		if (q.w > 0.05) { float d = length((wp - q.xyz) * vec3(1.0, 0.72, 0.85)) + n; l = max(l, 0.62 * (1.0 - smoothstep(q.w - 0.12, q.w + 0.04, d)) + 0.38 * (1.0 - smoothstep(q.w * 0.25, q.w * 0.85, d))); }
+		if (q.w <= 0.05) break;
+		vec3 v = (wp - q.xyz) * vec3(1.0, 0.72, 0.85); float r = q.w + 0.60, dd = dot(v, v);
+		if (dd > r * r) continue;
+		if (!leu) { leu = true; n = (texture(ink_tex, u).r - 0.5) * 1.1; }
+		float d = sqrt(dd) + n; l = max(l, 0.62 * (1.0 - smoothstep(q.w - 0.12, q.w + 0.04, d)) + 0.38 * (1.0 - smoothstep(q.w * 0.25, q.w * 0.85, d)));
 	}
 	return l;
 }

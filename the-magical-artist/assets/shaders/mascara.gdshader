@@ -29,6 +29,6 @@ void fragment() {
 		c = mix(c, luz_tinta.rgb * 1.5 + vec3(0.25), escuro * aviso);
 		c = mix(c, vec3(0.05, 0.03, 0.09), COLOR.g * 0.75);
 	}
-	float claro = luz_da_noite(v_wp); c = mix(c, mix(c * vec3(0.52, 0.60, 1.0) + vec3(0.01, 0.012, 0.05), c * luz_cor.rgb, claro), noite * (1.0 - 0.7 * aviso));
+	float claro = luz_se_noite(v_wp); c = mix(c, mix(c * vec3(0.52, 0.60, 1.0) + vec3(0.01, 0.012, 0.05), c * luz_cor.rgb, claro), noite * (1.0 - 0.7 * aviso));
 	ALBEDO = mix(c, vec3(1.0), flash);
 }
