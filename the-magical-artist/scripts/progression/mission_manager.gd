@@ -12,6 +12,7 @@ signal explorou                                # depois do fim: ele quis encerra
 const CENA := ["fala", "camera", "pintar_pessoa", "papiro", "portao", "captura", "rostos", "memoria", "painel", "vestigio", "cena"]
 const JOGO := ["ir", "luta", "chefe", "dica", "livre", "lacuna", "perseguicao", "quebra", "defesa", "lampada", "rastro", "achado", "velas", "apanha", "pegadas", "trilhas", "amarra", "jogo"]
 const ARENA_FOLGA := 0.6
+const GESTOS_DA_FALA := preload("res://scripts/story/speech_acts.gd")
 var roteiro := {}
 var capitulo := 1
 var noite := NightWatch.new()                  # a luz segura: lanternas, defesa e o que muda na luta depois que escurece
@@ -208,7 +209,7 @@ func _passo(p: Dictionary) -> void:
 		"lugar": Game.hud.lugar(p.nome, p.get("linha", ""))
 		"ir": await _ir(p)
 		"fala": await diz(p.quem, p.texto, p.get("cara", ""))
-		"voz": (Game.hud.voz.ja if p.get("ja", false) else Game.hud.voz.fala).call(p.quem, p.texto, p.get("seg", 0.0))
+		"voz": GESTOS_DA_FALA.faz(self, p.texto); (Game.hud.voz.ja if p.get("ja", false) else Game.hud.voz.fala).call(p.quem, p.texto, p.get("seg", 0.0))
 		"dica": Game.hud.dica(p.acao, p.get("toque", p.texto) if Game.toque else p.texto, p.get("pagina", ""))
 		"camera": await _camera(p)
 		"espera": await espera(p.seg)
@@ -299,7 +300,7 @@ func diz(quem: String, texto: String, cara := "") -> void:
 	var j := Game.jogador
 	if quem == "heroi": j.corpo.rosto({"grito": "grito", "fechado": "fechado"}.get(cara, "normal"))
 	if gente.has(quem) and (gente[quem] as Villager).estado > 0 and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
-	festa.fala(quem, true); await Game.hud.fala(quem, texto, cara); festa.fala(quem, false)
+	festa.fala(quem, true); GESTOS_DA_FALA.faz(self, texto); await Game.hud.fala(quem, texto, cara); festa.fala(quem, false)
 	if gente.has(quem): (gente[quem] as Villager).fala(false)
 
 ## A Tinta oferece três papiros e o Sakray fica com um. O mundo quase para enquanto ele escolhe; o que aprendeu a fazer aparece como dica assim que ele puder andar.

@@ -8,7 +8,7 @@ signal trocou(cara: String)
 
 const PASTA := "res://assets/characters/mascareiro/"
 const CARAS := ["riso", "furia", "choro"]
-const CICLOS := ["parado", "anda", "fala", "oferecendo", "rosto_virado"]
+const CICLOS := ["parado", "anda", "fala", "fala2", "oferecendo", "rosto_virado"]
 const SEGUE := {"oferece": "oferecendo", "vira_rosto": "rosto_virado", "senta": "parado_s", "levanta": "parado"}      # o que fica depois de um gesto que não volta
 const VEL_ANDA := 0.62
 ## Instantes da troca, em segundos do gesto: pega a nova na caixa, tira a do rosto, põe a nova, guarda a velha.
@@ -74,7 +74,14 @@ func _acabou(n: StringName) -> void:
 
 ## Toca e espera acabar.
 func faz(nome: String, mistura := 0.3) -> void: toca(nome, mistura); await get_tree().create_timer(ap.get_animation(_clip).length, false).timeout
-func fala(v: bool) -> void: if _clip.trim_suffix("_s") in ["parado", "fala"]: toca("fala" if v else "parado")
+func fala(v: bool) -> void:
+	if not _clip.trim_suffix("_s") in ["parado", "fala", "fala2"]: return
+	if v: _dito = not _dito
+	toca(("fala" if _dito else "fala2") if v else "parado")
+var _dito := false
+## Ergue uma das máscaras na palma, para a luz, e a gira devagar.
+func mostra(qual := "") -> void:
+	_na_palma(qual if qual != "" else CARAS[(CARAS.find(cara) + 1) % 3]); await faz("mostra"); if _clip.trim_suffix("_s") in ["parado", "mostra"]: _na_palma("")
 func reverencia() -> void: await faz("reverencia")
 func ri() -> void: await faz("ri")
 ## Estende a mão com a máscara `qual` ("" = mão vazia, para a cena pôr outra coisa em `mao()`) e fica assim até `recolhe`.

@@ -4,7 +4,8 @@ extends Node3D
 ## `FestivalCrowd.new().roda(centro, 14)` ou `.fila([...])`. Todos seguem DrumBeat. Não lutam e não têm colisão.
 
 const QUADROS := 24
-const DANCAS := ["danca_a", "danca_b", "parado"]
+const DANCAS := ["danca_a", "danca_b", "parado", "palmas", "fala_a"]
+const DA_RUA := [0, 1, 4, 3, 3, 0]              # quem está em fila, de dois em dois: um par dança, um conversa, um bate palmas
 static var _moldes := {}                       # festeira/festeiro -> [malha, textura dos ossos]
 var danca := 1.0                               # 0 = parados
 var _quer := 1.0
@@ -18,7 +19,7 @@ var _andou := 0.0
 var _batida := 0.0
 var _nos: Array[Dictionary] = []
 
-## A malha com os ossos em atributos próprios (e as cinco máscaras leves), e a textura com as três danças.
+## A malha com os ossos em atributos próprios (e as cinco máscaras leves), e a textura com os movimentos.
 static func molde(qual: String) -> Array:
 	if _moldes.has(qual): return _moldes[qual]
 	var o := (load(FestivalBody.PASTA + qual + ".glb") as PackedScene).instantiate(); var mi: MeshInstance3D = InkMaterials.malhas(o)[0]; var sk: Skeleton3D = o.find_children("*", "Skeleton3D", true, false)[0]; var ap: AnimationPlayer = o.find_children("*", "AnimationPlayer", true, false)[0]; var de := mi.mesh.surface_get_arrays(0); var nb := mi.skin.get_bind_count()
@@ -51,9 +52,9 @@ static func _mascaras(onde: Vector3, cab: int) -> Array:
 		for i in (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(): v.append(onde + a[Mesh.ARRAY_VERTEX][i] * FestivalBody.TAM_MASC); n.append(a[Mesh.ARRAY_NORMAL][i]); var q: Vector2 = a[Mesh.ARRAY_TEX_UV][i]; u.append((q * 0.985 + Vector2(0.0075, 0.0075) + Vector2(k % 4, k / 4)) * Vector2(0.25, 0.5)); c.append(Color(1, 1, k / 5.0)); c0.append_array([float(cab), 0.0, 0.0, 0.0]); c1.append_array([1.0, 0.0, 0.0, 0.0])
 	o.free(); var r := []; r.resize(Mesh.ARRAY_MAX); r[Mesh.ARRAY_VERTEX] = v; r[Mesh.ARRAY_NORMAL] = n; r[Mesh.ARRAY_TEX_UV] = u; r[Mesh.ARRAY_COLOR] = c; r[Mesh.ARRAY_INDEX] = ix; r[Mesh.ARRAY_CUSTOM0] = c0; r[Mesh.ARRAY_CUSTOM1] = c1; return r
 
-## Uma pessoa num lugar. `giro` em graus; `masc` e `roupa` -1 = sorteio. `dan`: 0 e 1 dançam, 2 fica parada olhando.
+## Uma pessoa num lugar. `giro` em graus; `masc` e `roupa` -1 = sorteio. `dan`: 0 e 1 dançam, 2 fica parada olhando, 3 bate palmas, 4 conversa.
 func poe(p: Vector3, giro := 0.0, masc := -1, roupa := -1, dan := -1, tam := 1.0) -> FestivalCrowd:
-	var i := _gente.size(); var g := RandomNumberGenerator.new(); g.seed = 77 + i * 131; var m := masc if masc >= 0 else i % 4; _gente.append(["festeira" if m < 2 else "festeiro", Transform3D(Basis(Vector3.UP, deg_to_rad(giro)).scaled(Vector3.ONE * tam * g.randf_range(0.93, 1.05)), p), roupa if roupa >= 0 else (i * 3 + 1) % 8, g.randf_range(-0.03, 0.03), m, dan if dan >= 0 else i % 2]); if is_inside_tree(): _monta()
+	var i := _gente.size(); var g := RandomNumberGenerator.new(); g.seed = 77 + i * 131; var m := masc if masc >= 0 else i % 4; _gente.append(["festeira" if m < 2 else "festeiro", Transform3D(Basis(Vector3.UP, deg_to_rad(giro)).scaled(Vector3.ONE * tam * g.randf_range(0.93, 1.05)), p), roupa if roupa >= 0 else (i * 3 + 1) % 8, g.randf_range(-0.03, 0.03) + (0.25 * (i * 7 % 4) if dan < 0 or dan > 1 else 0.0), m, dan if dan >= 0 else i % 2]); if is_inside_tree(): _monta()
 	return self
 
 ## Uma roda de `n` pessoas viradas para dentro. `volta`: batidas que ela leva para dar uma volta inteira (0 = no lugar).
@@ -63,7 +64,7 @@ func roda(centro: Vector3, n := 12, raio_x := 4.6, raio_z := 2.4, volta := 0.0) 
 
 ## Gente parada ou dançando ao longo do fundo da praça: [[x, z, giro], ...] no mundo, no chão da fase.
 func fila(l: Array, dan := -1) -> FestivalCrowd:
-	for q: Array in l: poe(Vector3(q[0], Game.nivel.altura(q[0]) if Game.nivel else 0.0, q[1]), q[2] if q.size() > 2 else 0.0, -1, -1, dan)
+	for q: Array in l: poe(Vector3(q[0], Game.nivel.altura(q[0]) if Game.nivel else 0.0, q[1]), q[2] if q.size() > 2 else 0.0, -1, -1, dan if dan >= 0 else DA_RUA[_gente.size() % 6])
 	return self
 
 func _ready() -> void: _monta()
@@ -81,7 +82,10 @@ func _monta() -> void:
 			else: mt.set_shader_parameter("quadros_mascara", load("res://assets/environments/mascaras.webp"))
 		var me: ArrayMesh = (md[0] as ArrayMesh).duplicate(); me.surface_set_material(0, _mats[-2]); me.surface_set_material(1, _mats[-1]); mm.mesh = me; add_child(no); _nos.append({"no": no, "mm": mm, "l": l})
 
-func para(seg := 0.6) -> void: _quer = 0.0; _vel = 1.0 / maxf(seg, 0.05)
+## `vivo`: param de dançar mas continuam respirando, cada um no seu tempo. Sem isso, viram estátua.
+func para(seg := 0.6, vivo := false) -> void: _quer = 0.0; _vivo = vivo; _vel = 1.0 / maxf(seg, 0.05)
+var _vivo := false
+var _folego := 0.0
 func volta_a_dancar(seg := 0.6) -> void: _quer = 1.0; _vel = 1.0 / maxf(seg, 0.05)
 var _vel := 1.6
 func some(seg := 1.0) -> void: _some_quer = 1.0; await get_tree().create_timer(seg, false).timeout
@@ -93,8 +97,9 @@ func quantos() -> int: return _gente.size()
 
 func _process(dt: float) -> void:
 	DrumBeat.passa(dt); danca = move_toward(danca, _quer, dt * _vel); if _some != _some_quer: _some = move_toward(_some, _some_quer, dt); visible = _some < 0.999
+	if _quer > 0.0 or _vivo: _folego += dt
 	if _gira != 0.0: _anda_a_roda()
-	for m in _mats: m.set_shader_parameter("fase", DrumBeat.fase); m.set_shader_parameter("danca", danca); m.set_shader_parameter("some", _some)
+	for m in _mats: m.set_shader_parameter("fase", DrumBeat.fase); m.set_shader_parameter("danca", danca); m.set_shader_parameter("folego", _folego); m.set_shader_parameter("some", _some)
 	if _limpa > 0.0: for i in range(1, _mats.size(), 2): _mats[i].set_shader_parameter("some", maxf(_some, _limpa))
 	if _limpa > 0.0: for i in range(0, _mats.size(), 2): _mats[i].set_shader_parameter("tinta_povo", 1.0 - _limpa)
 

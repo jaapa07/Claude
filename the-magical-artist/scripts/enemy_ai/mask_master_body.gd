@@ -11,7 +11,7 @@ const CORES := {"riso": ["0b061c", "3b2479", "a06bff", "8a55f0"], "furia": ["120
 const TAM := 1.5                               # tamanho de chefe
 const GENTE := 1.06                            # e quando volta a ser só ele
 const LEQUE := [-98.0, -60.0, -21.0, 21.0, 60.0, 98.0]
-const CICLOS := ["parado_riso", "parado_furia", "parado_choro", "anda_riso", "anda_furia", "anda_choro", "chovendo", "gente", "parado_gente", "anda_gente"]
+const CICLOS := ["parado_riso", "parado_furia", "parado_choro", "anda_riso", "anda_furia", "anda_choro", "chovendo", "gente", "parado_gente", "anda_gente", "fala_gente", "treme_gente"]
 const JEITO := {"riso": {"abre": 1.0, "deita": 8.0, "curva": 4.0, "bate": 5.0, "ritmo": 2.6}, "furia": {"abre": 0.62, "deita": -14.0, "curva": 13.0, "bate": 2.2, "ritmo": 4.6}, "choro": {"abre": 1.12, "deita": -16.0, "curva": 15.0, "bate": 3.0, "ritmo": 1.1}}
 
 var humor := "riso"

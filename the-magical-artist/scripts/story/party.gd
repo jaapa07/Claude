@@ -65,7 +65,7 @@ func passo(p: Dictionary) -> void:
 		"roda":
 			_tira_povo(p.id); var r := FestivalCrowd.new().roda(m.bichos.ponto(p.x, p.get("z", 0.0)), int(p.n), p.get("rx", 4.4), p.get("rz", 2.3), p.get("volta", 32.0)); Game.nivel.add_child(r); povo[p.id] = r
 		"fila": _tira_povo(p.id); var r := FestivalCrowd.new().fila(p.l, p.get("danca", -1)); Game.nivel.add_child(r); povo[p.id] = r
-		"povo_para": for k: String in povo: if is_instance_valid(povo[k]): povo[k].para(s)
+		"povo_para": for k: String in povo: if is_instance_valid(povo[k]): povo[k].para(s, p.get("vivo", false))
 		"povo_danca": for k: String in povo: if is_instance_valid(povo[k]): povo[k].volta_a_dancar(s)
 		"povo_some": for k: String in p.get("ids", povo.keys()): if povo.has(k) and is_instance_valid(povo[k]): _leva(povo[k], s); povo.erase(k)
 		"cor": f.cor(Color(p.a), s, Color(p.b) if p.has("b") else Color(0, 0, 0, 0))
@@ -106,6 +106,20 @@ func _confere_tempo() -> void:
 	no_tempo += 1; var j := Game.jogador; j.brilho = minf(j.brilho + 2.0, 100.0); Sound.toca("nota", -8.0, PaintGap.ESCALA[no_tempo % 7])
 	if no_tempo % 3 == 1: Game.hud.palavras.diz("No tempo!", j.centro() + Vector3(0, 1.3, 0.2), Color("ffc46a"), 42, 0.6)
 
-## Quem faz as máscaras mexe as mãos enquanto fala.
-func fala(quem: String, sim: bool) -> void:
-	if quem == "mascareiro" and gente.get("dono") is MaskMaker and is_instance_valid(gente.dono): gente.dono.fala(sim)
+## Quem fala mexe as mãos. O nome na fala nem sempre é o do corpo em cena: sem um dono certo, é a pessoa da festa mais perto do Sakray.
+const CORPO := {"mascareiro": "dono", "pai": "torv", "mulher_livre": "mulher"}
+func corpo_de(nome: String) -> Node3D:
+	var c := quem(CORPO.get(nome, nome)); if c != null or not nome in ["mascarado", "liberto", "povo"]: return c
+	var d := 3.5; var x := Game.jogador.global_position
+	for k: String in gente: var g := quem(k); if g is FestivalBody and g.global_position.distance_to(x) < d: d = g.global_position.distance_to(x); c = g
+	return c
+func fala(nome: String, sim: bool) -> void:
+	var c := corpo_de(nome)
+	if c is MaskMaker: (c as MaskMaker).fala(sim)
+	elif c != null and c.has_method("conversa"): c.call("conversa", sim)
+## Um gesto pedido por uma fala: só para quem está de pé e à toa.
+func gesto(nome: String, qual: String) -> void:
+	var c := corpo_de(nome)
+	if c is MaskMaker: if (c as MaskMaker)._clip.trim_suffix("_s") in ["parado", "fala", "fala2"] and c.has_method(qual): c.call(qual)
+	elif c is MaskFather: if String(c.ap.current_animation) in ["parado_gente", "fala_gente"]: c.toca(qual, 0.35)
+	elif c is FestivalBody: if c.ap.current_animation in ["parado", "fala_a", "fala_b"]: c.toca(qual, 0.25)

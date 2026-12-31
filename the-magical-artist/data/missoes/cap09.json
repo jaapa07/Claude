@@ -2071,6 +2071,7 @@
      {
       "tipo": "festa",
       "que": "povo_para",
+      "vivo": true,
       "seg": 0.1
      },
      {
@@ -2238,6 +2239,7 @@
     {
      "tipo": "festa",
      "que": "povo_para",
+     "vivo": true,
      "seg": 0.1
     },
     {

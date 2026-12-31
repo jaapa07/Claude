@@ -17,7 +17,8 @@ func _cena(p: Dictionary) -> void:
 
 func _d(id: String) -> float: return absf(m.festa.quem(id).global_position.x - j.global_position.x) if m.festa.quem(id) else 0.0
 func _solta(c: FestivalBody) -> void:
-	c.quebra(3); c.parte(); Sound.toca("racha_mascara", -3.0, 1.2); fx.respingo(c.rosto(), Vector3(0, 0.4, 1), 4.2, 22, InkFx.SOMBRA, 0.08, 0.8); fx.clarao(c.rosto() + Vector3(0, 0, 0.3), 1.8, 0.4, 0.9, 1.1); c.ganha_rosto(1 if c.qual == "festeira" else 2); c.create_tween().tween_method(c.tinta, 1.0, 0.0, 1.0); c.toca("levanta", 0.2); await m.get_tree().create_timer(1.4, false).timeout; if is_instance_valid(c): c.toca("parado", 0.4)
+	c.quebra(3); c.parte(); Sound.toca("racha_mascara", -3.0, 1.2); fx.respingo(c.rosto(), Vector3(0, 0.4, 1), 4.2, 22, InkFx.SOMBRA, 0.08, 0.8); fx.clarao(c.rosto() + Vector3(0, 0, 0.3), 1.8, 0.4, 0.9, 1.1); c.ganha_rosto(1 if c.qual == "festeira" else 2); c.create_tween().tween_method(c.tinta, 1.0, 0.0, 1.0); if c.ap.current_animation in ["ajoelhada", "sentada"]: c.toca("levanta", 0.2); await m.get_tree().create_timer(1.4, false).timeout
+	if is_instance_valid(c): c.toca("alivio", 0.3)
 
 ## Um traço para todo mundo.
 func _grande(g: Dictionary, sombras: Array) -> void:

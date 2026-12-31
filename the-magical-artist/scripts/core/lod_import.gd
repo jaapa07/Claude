@@ -4,7 +4,7 @@ extends EditorScenePostImport
 ## Elas usam os mesmos pontos do modelo inteiro, então roupa, textura e ossos não mudam; o Godot troca sozinho quando a diferença fica menor que um ponto da tela.
 
 func _post_import(cena: Node) -> Object:
-	if "/moradores/" in get_source_file(): for ap: AnimationPlayer in cena.find_children("*", "AnimationPlayer", true, false): _enxuga(ap)
+	if "/moradores/" in get_source_file() or "/festa/" in get_source_file(): for ap: AnimationPlayer in cena.find_children("*", "AnimationPlayer", true, false): _enxuga(ap)
 	var arq := get_source_file().get_basename() + ".lod"; if not FileAccess.file_exists(arq): push_error("sem " + arq); return cena
 	var f := FileAccess.open(arq, FileAccess.READ)
 	for mi: MeshInstance3D in cena.find_children("*", "MeshInstance3D", true, false):

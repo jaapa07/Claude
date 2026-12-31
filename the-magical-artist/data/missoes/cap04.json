@@ -137,7 +137,7 @@
 	{"tipo": "objetivo", "texto": "Bata no tambor grande"},
 	{"tipo": "voz", "quem": "mascarado", "texto": "O tambor! O tambor! Quem acerta ganha palmas!", "ja": true},
 	{"tipo": "musica", "nome": "", "seg": 0.8},
-	{"tipo": "festa", "que": "povo_para"},
+	{"tipo": "festa", "que": "povo_para", "vivo": true},
 	{"tipo": "jogo", "nome": "drum_game", "x": 68.0, "z": -1.6, "tambor": [68.0, 2.62, -6.25], "n": 9, "por_seg": 1.15, "falas": {"3": ["heroi", "As baquetas vão sozinhas. É só pensar."], "6": ["tinta", "Mais rápido. Eles estão gostando."]}, "fora": [["tinta", "Quando o anel encostar no couro. Aí."], ["tinta", "Quase. O tambor perdoa."]], "bem": ["mascarado", "De novo! De novo! De novo!"], "mal": ["mascarado", "Lindo! Tudo é lindo! De novo!"]},
 	{"tipo": "musica", "nome": "festa", "seg": 0.8},
 	{"tipo": "festa", "que": "povo_danca"},

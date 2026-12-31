@@ -9,7 +9,8 @@ const ROUPAS := [["f1e6d4", "c81f2c"], ["2c4a86", "e8c65a"], ["efe2ee", "7a35a8"
 const PELES := ["efcdb2", "d9a67e", "b57b54", "f3d9c4"]
 const MASCARAS := ["okame", "raposa", "oni", "risonha", "branca"]
 const TAM_MASC := 0.80
-const CICLOS := ["parado", "danca_a", "danca_b", "anda", "ajoelhada", "sentada", "dormindo"]
+const CICLOS := ["parado", "danca_a", "danca_b", "anda", "ajoelhada", "sentada", "dormindo", "fala_a", "fala_b", "ri", "palmas", "medo"]
+const CALMOS := ["parado", "fala_a", "fala_b", "ri", "medo"]      # cada um no próprio tempo: dois vizinhos nunca respiram juntos
 static var _malhas_masc := {}
 var qual := "festeira"
 var modelo: Node3D
@@ -26,6 +27,7 @@ var _livre := 0.0
 var _tinta := 1.0
 var _aviso := 0.0
 var _aviso_q := 0.0
+var _jeito := randf_range(0.88, 1.12)
 
 ## `sombra_`: em vez de roupa, a silhueta quebrada das sombras de gente. `masc`: 0 a 4 (MASCARAS), ou -1 sem máscara.
 func _init(quem := "festeira", masc := -1, roupa := 0, pele := 0, sombra_ := false) -> void:
@@ -44,7 +46,8 @@ func _init(quem := "festeira", masc := -1, roupa := 0, pele := 0, sombra_ := fal
 	ap = modelo.find_children("*", "AnimationPlayer", true, false)[0]; skel = modelo.find_children("*", "Skeleton3D", true, false)[0]; ap.playback_default_blend_time = 0.2
 	for n: String in ap.get_animation_list(): ap.get_animation(n).loop_mode = Animation.LOOP_LINEAR if n in CICLOS else Animation.LOOP_NONE
 	if masc >= 0: _poe_mascara(masc)
-	ap.play("parado")
+	ap.animation_finished.connect(func(n: StringName) -> void: if n in [&"susto", &"alivio"]: toca("parado", 0.4))
+	toca("parado")
 
 static func malha_da_mascara(k: int) -> ArrayMesh:
 	if not _malhas_masc.has(k):
@@ -59,8 +62,14 @@ func _poe_mascara(k: int) -> void:
 	var p := BoneAttachment3D.new(); p.bone_name = "rosto"; skel.add_child(p); mascara = MeshInstance3D.new(); mascara.scale = Vector3.ONE * TAM_MASC; mascara.mesh = malha_da_mascara(k); mat_masc = material_da_mascara(k); mascara.material_override = mat_masc; mascara.extra_cull_margin = 3.0; mascara.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; p.add_child(mascara)
 
 func toca(nome: String, mistura := 0.2, vel := 1.0) -> void:
-	if ap.current_animation != nome: ap.play(nome, mistura)
-	ap.speed_scale = vel
+	if ap.current_animation != nome: ap.play(nome, mistura); if nome == "parado": ap.seek(randf() * ap.current_animation_length)
+	ap.speed_scale = vel * (_jeito if nome in CALMOS else 1.0)
+
+## Conversa: a cada fala um gesto, e depois volta a esperar. Quem está dançando, de joelhos ou sentado fica como está.
+func conversa(sim: bool) -> void:
+	if sim and ap.current_animation in ["parado", "fala_a", "fala_b", "ri"]: _dito = not _dito; toca("fala_a" if _dito else "fala_b", 0.25)
+	elif not sim and ap.current_animation in ["fala_a", "fala_b"]: toca("parado", 0.35)
+var _dito := false
 
 ## Põe a dança no compasso: `f` vai de 0 a 1 em quatro batidas.
 func na_batida(nome: String, f: float, mistura := 0.25) -> void:
