@@ -48,20 +48,39 @@ def desenho(p):
 def frente(v, f, lado=1, e=2):
     return raster(v[:, 0] * e, -v[:, 1] * e, v[:, 2] * lado, f, 1240 * e, 840 * e)[0]
 
-def fecha(V, F, q, g, voltas=3, desde=0, mais=0):
+PERNAS_K = dict(R=[(372, 545, 74, 62), (364, 800, 80, 52), (378, 1095, 40, 44)], L=[(468, 545, 80, 62), (470, 810, 90, 52), (468, 1120, 68, 44)])            # eixo e raio de cada perna do Kellan: x, y, z, r
+def na_perna(l, x, y, z):
+    """Distância ao eixo da perna em raios (1 = na calça). Na frente vale a largura inteira: lá só existe a calça."""
+    e = np.array(PERNAS_K[l], float); cx, cz, ra = [np.interp(y, e[:, 1], e[:, i]) for i in (0, 2, 3)]; dx, dz = (x - cx) / ra, (z - cz) / ra; return np.where(dz > .35, np.maximum(np.abs(dx) / 1.06, .35), np.hypot(dx, dz)), ra
+def manga(x, y, z):
+    """Do Kellan: positivo é manga ou mão, negativo é casaco. Lá embaixo a mão só tem o casaco atrás dela."""
+    m = np.maximum(np.interp(y, [330, 520, 660], [324, 316, 298]) - x, x - np.interp(y, [330, 440, 560, 650], [508, 516, 520, 556])); return np.where(y > 585, np.minimum(m, z - np.where(x < 425, -6, 8)), m)
+def cajado(x, y, z): return (np.abs(x - np.interp(y, [596, 1200], [142, 194])) < 25) & (z > 82) & (y > 598)
+def talha(nome, x, y, z, g):
+    """O que sai do volume para as partes se mexerem sozinhas: um vão fino entre manga e casaco, entre perna e casaco, e o cajado (refeito em copista_pecas)."""
+    if nome == 'copiador2': return cajado(x, y, z)
+    if nome != 'kellan2': return np.zeros(x.shape, bool)
+    o = (np.abs(manga(x, y, z)) < 1.1 * g) & (y > 345) & (y < 715)
+    for l in 'RL': d, ra = na_perna(l, x, y, z); o |= (d > 1) & (d < 1 + 2.3 * g / ra) & (y > 600) & (y < 1105)
+    o |= (np.minimum(na_perna('R', x, y, z)[0], na_perna('L', x, y, z)[0]) > 1) & (y > 868) & (y < 1092) & (x > 316) & (x < 532)      # retalhos presos atrás das calças
+    o |= (y > 585) & (y < 800) & (x < np.interp(y, [640, 800], [318, 262])) & (manga(x, y, z) < 0)                                   # a ponta da cauda que ficava solta no ar
+    return o
+
+def fecha(V, F, q, g, voltas=3, desde=0, mais=0, nome=''):
     """Pano fino sai do volume furado: refeito em quadradinhos com os furos fechados, sem perder o encaixe no desenho."""
     from skimage.measure import marching_cubes
     r = np.random.default_rng(1).random((len(F), 16, 2)); r = np.where(r.sum(-1, keepdims=True) > 1, 1 - r, r); T = V[F]; P = np.concatenate([V, (T[:, None, 0] + r[..., :1] * (T[:, None, 1] - T[:, None, 0]) + r[..., 1:] * (T[:, None, 2] - T[:, None, 0])).reshape(-1, 3)])
     lo = V.min(0) - 8 * g; n = np.ceil((V.max(0) + 8 * g - lo) / g).astype(int) + 1; S = np.zeros(n, bool); S[tuple(np.round((P - lo) / g).astype(int).T)] = True; S = nd.binary_fill_holes(nd.binary_closing(S, nd.generate_binary_structure(3, 1), iterations=voltas))
     if mais: a = int((-desde - lo[1]) / g); B = np.pad(S[:, :a], 12); B = nd.binary_closing(B, nd.generate_binary_structure(3, 1), iterations=mais)[12:-12, 12:-12, 12:-12]; lx = np.arange(n[0]) * g + lo[0]; fora = (lx < 312) | (lx > 530); S[fora, :a] = B[fora]          # a cauda fina do casaco
     for y in range(S.shape[1]): S[:, y] = nd.binary_fill_holes(S[:, y])                                  # roupa é casca: sem a parede de dentro, a frente e as costas não se misturam
-    v, f, _, _ = marching_cubes(nd.gaussian_filter(S.astype(np.float32), .9), .42); v = v * g + lo; f = f[:, ::-1].astype(np.int64); f = f if np.einsum('ij,ij->', normais(v, f), v - v.mean(0)) > 0 else f[:, ::-1]
+    X, Y, Z = np.meshgrid(*[np.arange(m) * g + l for m, l in zip(n, lo)], indexing='ij', sparse=True); S &= ~talha(nome, *np.broadcast_arrays(X, -Y, Z), g); lb, m = nd.label(S); t = np.bincount(lb.ravel()); t[0] = 0; S = (t > 900)[lb]              # migalhas do corte saem
+    v, f, _, _ = marching_cubes(nd.gaussian_filter(S.astype(np.float32), .75), .42); v = v * g + lo; f = f[:, ::-1].astype(np.int64); f = f if np.einsum('ij,ij->', normais(v, f), v - v.mean(0)) > 0 else f[:, ::-1]
     d, i = cKDTree(V).query(v, k=8); w = 1 / (d + g); return v, f, np.c_[v[:, 0], -v[:, 1]] + ((q - np.c_[V[:, 0], -V[:, 1]])[i] * w[..., None]).sum(1) / w.sum(1)[:, None]
 
 def monta(nome):
     o = [[], [], [], [], []]; n = 0; A.NUVEM.clear(); base = None
     for i, p in enumerate(FICHA[nome]['pecas']):
-        V, F, q, _ = A.parte(arq(f'vol/{p["n"]}.npz'), arq(f'vol/{p["n"]}_entrada.png'), arq(p['n'] + '_cor.png'), p['z'], (0, 0)); V, F, q = fecha(V, F, q, *p['fecha']); V = V + [p['o'][0], -p['o'][1], 0]; q = no_quadro(p, q)
+        V, F, q, _ = A.parte(arq(f'vol/{p["n"]}.npz'), arq(f'vol/{p["n"]}_entrada.png'), arq(p['n'] + '_cor.png'), p['z'], (0, 0)); V, F, q = fecha(V, F, q, **dict(zip(('g', 'voltas', 'desde', 'mais'), p['fecha'])), nome=p['n']); V = V + [p['o'][0], -p['o'][1], 0]; q = no_quadro(p, q)
         if i:                                                  # a cabeça de perto fica onde estava a do corpo inteiro
             za, zb = frente(V, F), frente(*base); m = (za > -1e8) & (zb > -1e8); m[int(2 * 170):] = False; dz = np.median((zb - za)[m]); V[:, 2] += dz; print('  profundidade', round(dz, 1))
         else: base = (V.copy(), F.copy())

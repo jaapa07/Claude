@@ -3,7 +3,7 @@ import numpy as np, cv2, copista as K, copista_pecas as Q
 from retrato import Modelo, Janela
 from PIL import Image
 n=sys.argv[1]; ang=[float(a) for a in sys.argv[2].split(',')]; esc=float(sys.argv[3]) if len(sys.argv)>3 else 1.; d=np.load(K.arq(f'malha_{n}.npz')); d=[d[f'arr_{i}'] for i in range(11)]; r,(vm,fi,uv)=d[:5],d[7:10]; img=np.asarray(Image.open(K.arq(f'pele_{n}.png')).convert('RGB')).astype(np.float32)/255
-v,N=r[0],r[3]; T,G=Q.folha(); tipo=sys.argv[4] if len(sys.argv)>4 else 'raposa'; zoom=len(sys.argv)>5; P=Q.pecas(n,v,r[1],r[4],tipo); TM,GM=Q.tinta_mascara(tipo); tx={k:(T,G) for k in P}; tx['mascara']=(TM,GM); tx['cordao']=(np.full((8,8,3),(.60,.10,.14),np.float32),np.zeros((8,8),np.float32)); hsv=cv2.cvtColor(img,cv2.COLOR_RGB2HSV); g=np.zeros(img.shape[:2],np.float32)
+v,N=r[0],r[3]; T,G=Q.folha(); tipo=sys.argv[4] if len(sys.argv)>4 else 'raposa'; zoom=len(sys.argv)>5; P=Q.pecas(n,v,r[1],r[4],tipo); TM,GM=Q.tinta_mascara(tipo); tx={k:(T,G) for k in P}; tx['mascara']=(TM,GM); tx['cajado']=(Q.tinta_cajado(),np.zeros((8,8),np.float32)); tx['cordao']=(np.full((8,8,3),(.60,.10,.14),np.float32),np.zeros((8,8),np.float32)); hsv=cv2.cvtColor(img,cv2.COLOR_RGB2HSV); g=np.zeros(img.shape[:2],np.float32)
 if n=='copiador': h,s,b=[hsv[...,i] for i in range(3)]; g=K.ss(262,274,h)*K.ss(312,298,h)*K.ss(.45,.62,s)*K.ss(.52,.72,b); g=np.maximum(g,K.ss(.80,.92,b)*(img[...,2]>img[...,0]+.02)*(img[...,2]>.92)*(h>250))
 b2=lambda t,g:[t,np.repeat(g[...,None],3,2)]
 partes=[('t',dict(p=v[vm],n=N[vm],uv=uv,c=np.ones((len(vm),4)),f=fi))]+[(k,dict(p=a['p'],n=a['n'],uv=a['uv'],c=np.ones((len(a['p']),4)),f=a['f'])) for k,a in P.items()]

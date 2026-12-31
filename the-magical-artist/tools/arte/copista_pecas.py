@@ -138,7 +138,16 @@ def cordao(v, k, y=121):
     for s in (-1, 1): tubo(m + curva(np.array([(0, 0, 0), (s * 9, 7, -4), (s * 15, 1, -4), (s * 8, -4, -4), (0, 0, -1)], float), 16), 1.3); tubo(m + curva(np.array([(0, 0, 0), (s * 4, -14, -5), (s * 9, -34, -6), (s * 7, -58, -9)], float), 14), np.linspace(1.2, 1.9, 14))
     return junta(l)
 
+def cajado():
+    """A haste do Copiador, de madeira torta com nós; o cristal é o do desenho."""
+    t = np.linspace(0, 1, 44); y = 470 + 725 * t; e = np.stack([np.interp(y, [470, 600, 1195], [133, 142, 194]) + 2.2 * np.sin(t * 19), -y, np.interp(y, [470, 600, 900, 1195], [108, 112, 104, 104]) + 2 * np.sin(t * 13 + 1)], 1); w = 6.2 + 1.2 * np.sin(t * 31) * np.sin(t * 7) + 3.4 * sum(np.exp(-((t - c) / .012) ** 2) for c in (.03, .30, .47, .71, .90)) - 2.5 * t ** 6
+    d = uni(np.gradient(e, axis=0)); u = uni(np.cross(d, [0, 0, 1.])); o = np.cross(d, u); b = np.linspace(0, 2 * np.pi, 9); p, uv, f = grade(e[:, None] + (u[:, None] * np.cos(b)[:, None] + o[:, None] * np.sin(b)[:, None]) * w[:, None, None], 0, 0, 1024, 1024); no = normais(p, f); f = f if (no * (p - np.repeat(e, 9, 0))).sum() > 0 else f[:, ::-1]; return junta([(p, uv, f)])
+def tinta_cajado():
+    n = np.random.default_rng(4).normal(size=(256, 64)).astype(np.float32); a = cv2.GaussianBlur(n, (0, 0), sigmaX=1.6, sigmaY=14); a = a / a.std(); y = np.linspace(0, 1, 256)[:, None]; T_ = np.array([.27, .21, .30]) * (1 + .22 * a)[..., None]
+    for c in (.03, .30, .47, .71, .90): T_ = T_ * (1 - .55 * np.exp(-((y - c - .014) / .008) ** 2))[..., None] + np.array([.62, .45, .20]) * (.5 * np.exp(-((y - c) / .007) ** 2))[..., None]
+    return np.clip(T_, 0, 1).astype(np.float32)
+
 def pecas(nome, v, f, k=None, tipo='raposa'):
     m = lambda x, y, r=14: np.median(v[(np.abs(v[:, 0] - x) < r) & (np.abs(v[:, 1] + y) < r), 2])
     if nome == 'kellan': return dict(livro=poe(fechado(70, 96, 11), [252, -708, m(278, 655) + 6], y=-16, z=-9), mascara=mascara(tipo == 'raposa'), cordao=cordao(v, k))
-    return dict(livro=poe(aberto(), [672, -505, m(672, 600) + 18], x=-24, y=-14, z=5), gola=gola(v, f, ([(338, 222), (352, 268), (385, 308), (418, 322), (451, 308), (484, 268), (498, 222)], [(338, 222), (370, 246), (418, 254), (466, 246), (498, 222)]), 30))
+    return dict(cajado=cajado(), livro=poe(aberto(), [672, -505, m(672, 600) + 18], x=-24, y=-14, z=5), gola=gola(v, f, ([(338, 222), (352, 268), (385, 308), (418, 322), (451, 308), (484, 268), (498, 222)], [(338, 222), (370, 246), (418, 254), (466, 246), (498, 222)]), 30))
