@@ -154,19 +154,31 @@ def torii_areia():
     [ofuda(p, (xx, 3.72 - .75 * (1 - (xx / 3.3)**2) - .1, .42), .95 - .08 * abs(xx), .22, None, i, .9) for i, xx in enumerate(np.linspace(-2.6, 2.6, 7))]
     return vira(p, rot(0, 0, 4) @ rot(3, 0, 0))
 
-def rolo_gigante():
+def rolo_gigante(coluna=None):
     """Um papiro do tamanho de uma casa, desenrolado duna abaixo. A letra foi raspada: só sobrou a primeira linha. Do alto (y = 5,6; z = -6,4) até o caminho (y = 0,05; z = 0)."""
     p = Peca(); w = 5.4; n, m = 25, 9; u, v = np.meshgrid(np.linspace(0, 1, m), np.linspace(0, 1, n)); z = -6.4 + 6.6 * v; y = 5.5 * (1 - v)**1.35 + .05 + .13 * np.sin(v * 15) * (1 - v) + .07 * np.sin(u * 7 + v * 5) * (1 - v * .7); P = np.stack([(u - .5) * w + .22 * np.sin(v * 3.2), y, z], -1); p.grade('papel', P, np.stack([u * w, v * 9], -1), orienta=(P - [0, 2, 1]).reshape(-1, 3)); q = P - [0, .05, 0]; p.grade('papiro', q, np.stack([u * w, v * 9], -1), orienta=(q + [0, 2, -1]).reshape(-1, 3), traco=.4)
     for a, b, mm in ((0, 1, 'papiro_azul'), (m - 2, m - 1, 'papiro_azul')): q = P[:, [a, b]] + [0, .02, .015]; q[:, 1 if a == 0 else 0] = q[:, 0] + (q[:, 1] - q[:, 0]) * .62 if a == 0 else q[:, 1] + (q[:, 0] - q[:, 1]) * .62; p.grade(mm, q, np.stack([np.tile([0, .5], (n, 1)), np.repeat(np.linspace(0, 9, n)[:, None], 2, 1)], -1), orienta=(q - [0, 2, 1]).reshape(-1, 3), traco=.3)
     q = curva(np.array([(-3.05, 5.75, -6.5), (0, 5.72, -6.5), (3.05, 5.75, -6.5)], float), 5); p.tub('papel', q, .52, 14, frente=(0, 1, 0)); [(p.tub('laca', [(s * 3.0, 5.75, -6.5), (s * 3.75, 5.75, -6.5)], [.17, .20], 9, frente=(0, 1, 0)), p.bola('ouro', (s * 3.86, 5.75, -6.5), .27, 10, 7), p.tub('ouro', [(s * 2.75, 5.75, -6.5), (s * 2.98, 5.75, -6.5)], .56, 14, frente=(0, 1, 0))) for s in (-1, 1)]
     at = lambda uu, vv: np.array([np.interp(vv, np.linspace(0, 1, n), [np.interp(uu, np.linspace(0, 1, m), P[i, :, k]) for i in range(n)]) for k in range(3)]) + [0, .05, .04]; g = R_(14)
+    if coluna is not None: p = Peca()                                                          # só as letras de uma coluna: elas aparecem quando a sombra passa (scripts/story/sundial.gd)
     for col in range(4):                                                                         # colunas de escrita, da direita para a esquerda: a primeira inteira, as outras raspadas
         for k in range(8):
             if g.random() < (0, .42, .62, .80)[col]:
-                if g.random() < .6: a = np.array([.725 - .19 * col, .16 + .098 * k]) + g.uniform(-.02, .02, 2); q = np.array([at(a[0] + .13 * e, a[1] + .045 + .012 * np.sin(e * 5 + k)) for e in np.linspace(0, 1, 6)]); p.tub('papiro', q, [.03, .16, .20, .17, .10, .02], 4, rb=.008, traco=.1, frente=(0, 1, 0))      # onde a lâmina raspou
+                a = np.array([.725 - .19 * col, .16 + .098 * k]) + g.uniform(-.02, .02, 2)
+                if g.random() < .6 and coluna is None: q = np.array([at(a[0] + .13 * e, a[1] + .045 + .012 * np.sin(e * 5 + k)) for e in np.linspace(0, 1, 6)]); p.tub('papiro', q, [.03, .16, .20, .17, .10, .02], 4, rb=.008, traco=.1, frente=(0, 1, 0))      # onde a lâmina raspou
                 continue
-            escreve(p, at, int(g.integers(0, 9)) if col else (3, 5, 0, 7, 2, 8, 1, 6)[k], .725 - .19 * col + g.uniform(-.008, .008), .15 + .098 * k, .145, .080, g=g, treme=.012)
+            letra = int(g.integers(0, 9)) if col else (3, 5, 0, 7, 2, 8, 1, 6)[k]
+            if coluna == col: escreve(p, at, letra, .725 - .19 * col + .006 * np.sin(k * 3.7 + col), .15 + .098 * k, .145, .080, g=R_(col * 10 + k), treme=.012)
     return p
+def letras_0(): return rolo_gigante(0)
+def letras_1(): return rolo_gigante(1)
+def letras_2(): return rolo_gigante(2)
+def letras_3(): return rolo_gigante(3)
+
+def concha():
+    """A concha da crista: um caracol comprido, de papel e ouro, do tamanho da mão."""
+    p = Peca(); t = np.linspace(0, 1, 64); a = t * 6.283 * 3.6; r = .010 + .150 * t**1.6; x = .46 * (1 - t)**1.15 - .06; q = np.stack([x, .20 + np.cos(a) * r, np.sin(a) * r], -1); p.tub('papel', q, .008 + .078 * t**1.5, 9, frente=(1, 0, 0), traco=.35); k = t > .1; p.tub('ouro', (q + np.stack([0 * t, np.cos(a), np.sin(a)], -1) * (.008 + .078 * t**1.5)[:, None] * .97)[k], (.004 + .014 * t)[k], 5, False, traco=.2)
+    b = np.linspace(-2.2, 1.6, 12); p.tub('laca', np.stack([0 * b - .075, .20 + r[-1] * np.cos(a[-1]) + .085 * np.sin(b), np.sin(a[-1]) * r[-1] + .085 * np.cos(b)], -1), .022, 6, traco=.3); return p
 
 def porta_papiro():
     """A porta por onde ele chegou: um papiro em branco, em pé, sem parede nenhuma atrás."""
@@ -199,7 +211,7 @@ def cs_porao():
     torre_de_bordo(p, 2.2, H + .44, 2, 5.4, 3.0, -3.0); mastro(p, -4.6, H + .3, 6.4, ((.9, 2.2),), .2, -.3); vela(p, -4.85, H + 1.9, H + 6.0, 4.0, .3, 13); return p
 
 
-PECAS = ['nau_castelo', 'nau_de_pe', 'proa', 'ancora', 'barco', 'mastro_vela', 'mastro_vela_b', 'mastro_vela_c', 'postes_toldo', 'torii_areia', 'rolo_gigante', 'porta_papiro', 'cs_porao']; SOLTAS = ('nau_castelo', 'nau_de_pe', 'proa', 'torii_areia', 'cs_porao', 'rolo_gigante')
+PECAS = ['nau_castelo', 'nau_de_pe', 'proa', 'ancora', 'barco', 'mastro_vela', 'mastro_vela_b', 'mastro_vela_c', 'postes_toldo', 'torii_areia', 'rolo_gigante', 'letras_0', 'letras_1', 'letras_2', 'letras_3', 'concha', 'porta_papiro', 'cs_porao']; SOLTAS = ('nau_castelo', 'nau_de_pe', 'proa', 'torii_areia', 'cs_porao', 'rolo_gigante', 'letras_0', 'letras_1', 'letras_2', 'letras_3')
 # as luzes daqui vão num arquivo só delas: data/luzes.json é de todos os capítulos
 if __name__ == '__main__':
     arq = os.path.join(Ce.RAIZ, 'data/luzes_deserto.json'); L = json.load(open(arq)) if os.path.exists(arq) else {}

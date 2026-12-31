@@ -38,9 +38,12 @@ def deserto():
     f.mascaras = lambda x, z: (0 * x + .5, 0 * x, 0 * x); fora = lambda x, z: abs(z) > 2.7 and not (PORAO - 10 < x < PORAO + 10)
     f.semeia(-18, FIM, [(-7.5, -2.8), (2.8, 5.)], .16, [5, 11, 11], ['seco', 'seco', 'moita'], (.35, .75), fora)
     Z = lambda nome, a, b, **k: dict(dict(nome=nome, x=[a, b], fundo='bg_deserto', nevoa=[.98, .88, .72, .74], sombra=[.40, .42, .80], sol=[1., .955, .86], alcance=[-15, -58], bruma=.42, copas=0., cam=[12.6, 5.4, 2.55], vale=[-4., 6.]), **k)
-    f.zonas = [Z('A Porta de Papiro', -18, 8), Z('Os Navios de Pé', 8, PORAO - 9), Z('O Porão da Nau', PORAO - 9, PORAO + 8.6, cam=[12.0, 4.2, 2.35], dentro=True, nevoa=[.62, .46, .40, .30], sombra=[.44, .38, .62], sol=[1., .90, .74], bruma=0.), Z('O Relógio de Sol', PORAO + 8.6, 89, cam=[13.6, 5.2, 2.9]), Z('A Rua Enterrada', 89, 116, cam=[12.9, 5.2, 2.65]), Z('A Crista', 116, FIM, cam=[13.4, 4.6, 2.8], nevoa=[.98, .80, .70, .78])]
+    f.zonas = [Z('A Porta de Papiro', -18, 8), Z('Os Navios de Pé', 8, PORAO - 9), Z('O Porão da Nau', PORAO - 9, PORAO + 8.6, cam=[12.0, 4.2, 2.35], dentro=True, nevoa=[.62, .46, .40, .30], sombra=[.44, .38, .62], sol=[1., .90, .74], bruma=0.), Z('O Relógio de Sol', PORAO + 8.6, 89, cam=[13.6, 5.2, 2.9]), Z('A Rua Enterrada', 89, 116, cam=[12.9, 5.2, 2.65]), Z('A Crista', 116, FIM, cam=[13.4, 4.6, 2.8], fundo='bg_deserto_tarde', nevoa=[.98, .62, .42, .74], sombra=[.56, .38, .66], sol=[1., .76, .52], seca=.35)]
     f.chao(1.); f.grava(); arq = os.path.join(N.AQUI, '../../data/fases/deserto.json'); d = json.load(open(arq))
     d['deserto'] = dict(sombras=[[1.0, 6.2, -2.6, 1.7], [10.4, 15.6, -2.6, 2.4], [25.8, 31.0, -2.6, 1.7], [PORAO - 8.4, PORAO + 8.4, -9., 3.6], [69.4, 74.6, -2.6, 1.7], [92.4, 97.6, -2.6, 1.7], [105.8, 111.0, -2.6, 1.7]], toldos=[dict(id='toldo_1', x=18.), dict(id='toldo_2', x=34.), dict(id='toldo_3', x=84.), dict(id='toldo_4', x=101.8)])
+    # baús: um no selo do pincel, os outros com páginas que ele já tem
+    B = lambda id, abre, x, yaw=0, **k: dict(dict(id=id, que='bau', abre=abre, x=x, z=-2.2, yaw=yaw, premios=['gota', 'coracao', 'pena']), **k)
+    d['fechaduras'] = [B('selo_duna', 'pincel', 9.4, 6, selo='selo_onda'), B('rabisco_porao', 'olho', 40.2, 4), B('laje_torii', 'golem', 63.2), B('selo_telhado', 'lanterna', 90.8, 5), B('cipo_crista', 'onca', 119.4, -5)]
     d['sem_sombra'] = ['ds_mastro_vela', 'ds_mastro_vela_b', 'ds_mastro_vela_c', 'ds_postes_toldo', 'ds_rolo_gigante']                      # a sombra deles é a do jogo, no caminho
     json.dump(d, open(arq, 'w'), ensure_ascii=False, separators=(',', ':'))
 
