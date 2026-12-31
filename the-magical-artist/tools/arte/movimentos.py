@@ -21,7 +21,7 @@ def le(arq):
     def ac(i): a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; t = {5126: '<f4', 5125: '<u4', 5123: '<u2', 5121: 'u1'}[a['componentType']]; k = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4, MAT4=16)[a['type']]; return np.frombuffer(D, t, a['count'] * k, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, k)
     P = g['meshes'][0]['primitives'][0]; A = {k: ac(i).copy() for k, i in P['attributes'].items()}; nm = [g['nodes'][i]['name'] for i in g['skins'][0]['joints']]; W = A['WEIGHTS_0'].astype(float); W /= W.sum(1, keepdims=True); Wd = np.zeros((len(W), len(nm))); [np.add.at(Wd, (np.arange(len(W)), A['JOINTS_0'][:, k]), W[:, k]) for k in range(4)]
     pai = {c: i for i, x in enumerate(g['nodes']) for c in x.get('children', [])}; pos = lambda i: np.array(g['nodes'][i].get('translation', (0, 0, 0)), float) + (pos(pai[i]) if i in pai else 0); J = {g['nodes'][i]['name']: pos(i) for i in g['skins'][0]['joints']}
-    return dict(p=A['POSITION'].astype(float), n=A['NORMAL'].astype(float), uv=A['TEXCOORD_0'].astype(float), c=A['COLOR_0'] / 255., uv2=A['TEXCOORD_1'].astype(float), f=ac(P['indices']).reshape(-1, 3).astype(int)), {n: Wd[:, i] for i, n in enumerate(nm)}, J
+    return dict(p=A['POSITION'].astype(float), n=A['NORMAL'].astype(float), uv=A['TEXCOORD_0'].astype(float), c=A['COLOR_0'] / 255., uv2=A.get('TEXCOORD_1', A['TEXCOORD_0']).astype(float), f=ac(P['indices']).reshape(-1, 3).astype(int)), {n: Wd[:, i] for i, n in enumerate(nm)}, J
 
 def pedacos(p, f):
     _, i = np.unique(np.round(p, 5), axis=0, return_inverse=True); i = i.ravel(); m = i.max() + 1; F = i[f]; n, c = connected_components(coo_matrix((np.ones(2 * len(F)), (np.r_[F[:, 0], F[:, 1]], np.r_[F[:, 1], F[:, 2]])), (m, m)), False); c = c[i]; t = np.bincount(c, minlength=n); o = np.empty(n, int); o[np.argsort(-t)] = np.arange(n); return o[c]
@@ -33,9 +33,9 @@ def alisa_pesos(W, p, f, vezes=3):
 
 
 # ================================================================ o rosto que pisca e fala: um pedacinho do próprio rosto, um fio de cabelo à frente dele, com a pintura trocada
-def pele_lisa(im, m, fora=None):
+def pele_lisa(im, m, fora=None, claro=.84, verde=.58):
     """Refaz de pele o que estava dentro da máscara, a partir da pele limpa em volta."""
-    f = im.astype(np.float32) / 255; r, g, b = f[..., 0], f[..., 1], f[..., 2]; boa = (r > .84) & (r - b > .10) & (r - b < .46) & (g > .58) & ~nd.binary_dilation(m, iterations=1)
+    f = im.astype(np.float32) / 255; r, g, b = f[..., 0], f[..., 1], f[..., 2]; boa = (r > claro) & (r - b > .10) & (r - b < .46) & (g > verde) & ~nd.binary_dilation(m, iterations=1)
     if fora is not None: boa &= ~fora
     S, T = np.zeros_like(f), np.zeros(r.shape, np.float32)
     for s in (3, 6, 12, 24): w = cv2.GaussianBlur(boa.astype(np.float32), (0, 0), s); k = np.maximum(0, 1 - T)[..., None] * np.minimum(w * 6, 1)[..., None]; S += k * cv2.GaussianBlur(f * boa[..., None].astype(np.float32), (0, 0), s) / np.maximum(w, 1e-4)[..., None]; T += k[..., 0]
@@ -68,15 +68,19 @@ ROSTO = dict(
         boca=[[(60, 103), (76, 102), (94, 94), (96, 101), (82, 112), (62, 111)]], centro=(78, 105), giro=-13, triste=[(67, 111), (74, 105.5), (83, 103.5), (91, 105)]),
     menina=dict(o=(270, 140, 460, 290), tinta=(34, 18, 20), olhos=[[(25, 46), (31, 28), (48, 19), (67, 18), (82, 31), (82, 48), (76, 64), (64, 73), (48, 73), (32, 62)], [(114, 72), (119, 47), (127, 37), (141, 36), (153, 47), (155, 58), (153, 71), (147, 81), (132, 86), (118, 81)]],
         pisca=[[(27, 48), (38, 60), (56, 64), (76, 54)], [(117, 70), (126, 77), (138, 75), (152, 62)]], ri=[[(28, 60), (40, 47), (58, 45), (76, 57)], [(118, 76), (126, 63), (139, 59), (152, 67)]],
-        boca=[[(74, 100), (90, 102), (104, 105), (103, 112), (88, 117), (74, 108)]], centro=(89, 107), giro=8, triste=[(80, 110), (87, 105.5), (95, 106), (101, 111)]))
+        boca=[[(74, 100), (90, 102), (104, 105), (103, 112), (88, 117), (74, 108)]], centro=(89, 107), giro=8, triste=[(80, 110), (87, 105.5), (95, 106), (101, 111)]),
+    mapeiro=dict(o=(90, 620, 250, 760), tinta=(22, 18, 34), olhos=[[(38, 43), (45, 32), (58, 30), (70, 36), (71, 45), (63, 60), (50, 66), (41, 60)], [(108, 61), (113, 48), (122, 38), (133, 36), (132, 50), (126, 70), (117, 79), (108, 78)]], pisca=[[(38, 50), (47, 58), (59, 58), (71, 48)], [(108, 66), (115, 72), (123, 70), (131, 58)]], ri=[[(38, 56), (47, 46), (59, 45), (71, 53)], [(108, 70), (115, 58), (123, 54), (131, 60)]],
+        boca=[[(63, 98), (80, 99), (95, 104), (94, 114), (80, 113), (64, 106)]], centro=(80, 106), giro=14, triste=[(71, 109), (78, 104.5), (85, 105), (92, 110)]),
+    guardiao=dict(o=(180, 160, 320, 300), pele=(.62, .36), tinta=(30, 22, 34), olhos=[[(27, 38), (34, 33), (44, 33), (49, 38), (50, 47), (44, 52), (33, 53), (27, 46)], [(84, 38), (90, 30), (100, 26), (110, 29), (114, 37), (110, 46), (98, 50), (87, 45)]], pisca=[[(28, 43), (35, 48), (42, 48), (49, 43)], [(85, 40), (94, 45), (104, 44), (113, 37)]], ri=[[(28, 47), (35, 39), (42, 39), (49, 46)], [(85, 44), (94, 34), (104, 33), (113, 41)]],
+        apaga=False, tam=.95, boca=[[(50, 100), (62, 97), (76, 100), (74, 116), (62, 120), (52, 114)]], centro=(62, 107), giro=0, triste=[(53, 111), (59, 106), (67, 106), (74, 111)]))
 CARAS = ('pisca', 'ri', 'fala_a', 'fala_b', 'triste')
 def caras(nome, img):
     """As cinco pinturas trocadas, do tamanho da janela do rosto."""
-    R = ROSTO[nome]; x0, y0, x1, y1 = R['o']; c = img[y0:y1, x0:x1].astype(np.float32); sh = c.shape[:2]; o = {}; s = pele_lisa(c, cheia(sh, R['olhos']))
+    R = ROSTO[nome]; x0, y0, x1, y1 = R['o']; c = img[y0:y1, x0:x1].astype(np.float32); sh = c.shape[:2]; o = {}; pl = lambda q: pele_lisa(c, cheia(sh, q), None, *R.get('pele', (.84, .58))); s = pl(R['olhos'])
     for k in ('pisca', 'ri'):
         o[k] = s.copy()
         for t in R[k]: o[k] = risca(o[k], t, [1.2, 3.4, 4.2, 3.6, 1.2], R['tinta'])
-    s = pele_lisa(c, cheia(sh, R['boca'])); o['fala_a'] = boca(s, R['centro'], 15, 7, R['giro']); o['fala_b'] = boca(s, R['centro'], 20, 13, R['giro']); o['triste'] = risca(s, R['triste'], [1., 1.9, 2.1, 1.8, 1.], (120, 48, 44)); return o
+    s = pl(R['boca']) if R.get('apaga', True) else c; o['fala_a'] = boca(s, R['centro'], 15 * R.get('tam', 1), 7 * R.get('tam', 1), R['giro']); o['fala_b'] = boca(s, R['centro'], 20 * R.get('tam', 1), 13 * R.get('tam', 1), R['giro']); o['triste'] = risca(s, R['triste'], [1., 1.9, 2.1, 1.8, 1.], (120, 48, 44)); return o
 
 class Folha:
     """Acha lugar livre na folha de cor para os pedaços novos."""
@@ -85,6 +89,13 @@ class Folha:
     def poe(s, im, borda=4):
         h, w = im.shape[:2]; h2, w2 = h + 2 * borda, w + 2 * borda; S = np.pad(s.oc.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0))); y, x = np.where(S[h2:, w2:] - S[:-h2, w2:] - S[h2:, :-w2] + S[:-h2, :-w2] == 0); assert len(y), f'não coube {w}x{h}'
         i = np.argmax(x * 3 + y); y, x = y[i], x[i]; s.oc[y:y + h2, x:x + w2] = True; s.img[y:y + h2, x:x + w2] = cv2.copyMakeBorder(im.clip(0, 255).round().astype(np.uint8), borda, borda, borda, borda, cv2.BORDER_REPLICATE); return np.array([x + borda, y + borda], float)
+
+def tinge(C, sel, uv):
+    """Dá uma cor só (um ponto da folha) a triângulos do corpo, com pontos só deles para não puxar os vizinhos."""
+    A = C.A; f = A['f'][:len(sel)]; u, i = np.unique(f[sel], return_inverse=True); k = len(u); A['f'] = np.vstack([f[~sel], A['f'][len(sel):], i.reshape(-1, 3) + len(A['p'])])
+    for a in ('p', 'n', 'c', 'uv2'): A[a] = np.vstack([A[a], A[a][u]])
+    A['uv'] = np.vstack([A['uv'], np.tile(uv, (k, 1))]); C.parte = np.r_[C.parte, C.parte[u]]
+    for b in C.W: C.W[b] = np.r_[C.W[b], C.W[b][u]]
 
 class Corpo:
     """O modelo que cresce: pontos, triângulos e pesos por nome de osso; `parte` diz a que grupo cada ponto pertence (0 corpo, 1 braços do desenho, 2 braços soltos, 3 rosto trocado)."""
@@ -115,11 +126,19 @@ def base3(y, z): y = uni(y); z = uni(z - np.sum(z * y, -1, keepdims=True) * y); 
 class Gente(Mov):
     """Ossos sem giro de repouso. Os membros são pedidos por alvo: a mão em relação ao ombro, no rumo do peito (x para fora, y para cima, z para a frente)."""
     def __init__(s, E, dur, ciclo=False):
-        super().__init__(({n: np.array(q, float) for n, _, q in E['j']}, {n: a for n, a, _ in E['j']}, [n for n, _, _ in E['j']], {}), dur, ciclo); s.E = E; s.u = s.t / dur
+        super().__init__(({n: np.array(q, float) for n, _, q in E['j']}, {n: a for n, a, _ in E['j']}, [n for n, _, _ in E['j']], {}), dur, ciclo); s.E = E; s.u = s.t / dur; s.db = {}; s.reto = False
+    def fk(s):
+        G, P = {}, {}
+        for b in s.ordem:
+            p = s.pai[b]; d = s.db.get(b, 0)
+            if p is None: G[b], P[b] = s.r[b], np.repeat(s.pos[b][None], s.n, 0); continue
+            G[b] = G[p] @ s.r[b]; P[b] = P[p] + ap(G[p], s.pos[b] - s.pos[p] + d) + (s.d if b == 'hips' else 0)
+        return G, P
     def S(s, k=1, a=0.): return np.sin(2 * np.pi * (k * s.u + a))
     def gira(s, b, x=0, y=0, z=0, atraso=0):
         a = [val(v, s.n) for v in (x, y, z)]
         if atraso: d = atraso; a = [np.roll(v[:-1], d)[np.r_[0:s.n - 1, 0]] if s.ciclo else np.r_[np.repeat(v[0], d), v[:s.n - d]] for v in a]
+        if s.reto: a[1] = a[1] + s.E.get('reto', {}).get(b, 0)
         s.r[b] = eul(*a)
     def quadro(s, la): B = s.E['braco'][la]; return B
     def braco(s, la, alvo, polo=None, torce=0, dobra=0, desvia=0, dedos=0, indica=None, ponta=None):
@@ -136,10 +155,11 @@ class Gente(Mov):
         a, b, c = f'leg_{la}', f'shin_{la}', f'foot_{la}'; G, P = s.fk(); pa = s.pai[a]; ra, rb = s.pos[b] - s.pos[a], s.pos[c] - s.pos[b]; la_, lb = np.linalg.norm(ra), np.linalg.norm(rb); D = vec(alvo, s.n) - P[a]; d = np.linalg.norm(D, axis=1); u = D / d[:, None]; s.estica['p' + la] = max(s.estica.get('p' + la, 0), round(float((d / (la_ + lb)).max()), 2)); d = np.clip(d, abs(la_ - lb) + .02, .998 * (la_ + lb)); po = vec(polo, s.n); q = uni(po - np.sum(po * u, 1, keepdims=True) * u); x = (la_**2 - lb**2 + d**2) / (2 * d); h = np.sqrt(np.maximum(la_**2 - x**2, 1e-8)); E = u * x[:, None] + q * h[:, None]; F = u * d[:, None] - E; z0 = s.E['joelho'][la]
         GA = base3(-E, q) @ base3(-ra, z0).T; GB = base3(-F, q) @ base3(-rb, z0).T; s.r[a] = T_(G[pa]) @ GA; s.r[b] = T_(GA) @ GB; s.r[c] = T_(GB) @ (np.broadcast_to(np.eye(3), (s.n, 3, 3)) if pe is None else pe)
     def fim(s):
-        tr = {b: (s.r[b].copy(), s.d if b == 'hips' else None) for b in s.ordem if b not in s.E['fixos']}
+        tr = {b: (s.r[b].copy(), s.d if b == 'hips' else s.db.get(b)) for b in s.ordem if b not in s.E['fixos']}
         if s.ciclo:
             for b, (R, _) in tr.items(): R[-1] = R[0]
             s.d[-1] = s.d[0]
+            for v in s.db.values(): v[-1] = v[0]
         return s.t, tr
 
 
@@ -191,19 +211,21 @@ def separa(A, W, sel):
     A['f'] = g; m = np.r_[m, np.ones(len(dos_dois), bool)]; m[dos_dois] = False; return m
 
 def pintura_camisa():
-    """Peito do Aidan sem os braços na frente: camisa verde-água aberta, colete marinho com cadarço (só metade; a outra é espelho)."""
-    h, w = 112, 96; y = np.arange(h)[:, None] / h; u = np.arange(w)[None] / w; c = sorri(np.array([46, 176, 178.]), np.array([24, 128, 142.]), (.65 * y + .55 * ss(.25, .8, u))[..., None].clip(0, 1)); mar = sorri(np.array([24, 58, 104.]), np.array([14, 34, 72.]), y[..., None] * np.ones((1, w, 1))); lim = 15 + 5 * (1 - y); X = np.arange(w)[None]; c = np.where((X < lim)[..., None], mar, c).astype(np.float32)
-    c = risca(c, [(20.5, -2), (18, 40), (15.5, 80), (15, 114)], [3.4] * 4, (226, 178, 92), 4); c = risca(c, [(23.5, -2), (21, 40), (18.5, 80), (18, 114)], [1.8] * 4, (10, 40, 62), 4)
-    for yy in (10, 26, 42, 58): c = risca(c, [(-1, yy), (6, yy + 5), (13, yy + 7)], [2.2] * 3, (92, 160, 206), 4); c = risca(c, [(-1, yy + 12), (6, yy + 7), (13, yy + 5)], [1.8] * 3, (60, 118, 172), 4)
-    c = c * sorri(.62, 1., ss(0, .16, y))[..., None]
-    for q, cor in (([(34, 4), (30, 30), (32, 62)], (18, 100, 116)), ([(48, 30), (40, 62), (36, 104)], (16, 94, 112)), ([(66, 12), (60, 44), (62, 90)], (14, 84, 104)), ([(38, 8), (35, 34), (37, 60)], (112, 214, 204)), ([(52, 36), (45, 66), (41, 100)], (96, 200, 194))): c = vinc(c, q, cor)
-    return c
+    """Peito do Aidan sem os braços na frente, com as cores do desenho: gola clara em V, camisa azul-petróleo de sombras duras, tira escura com ferragem dourada e a beirada verde-água."""
+    h, w = 112, 96; y = np.arange(h)[:, None] / h; u = np.arange(w)[None] / w; X = np.arange(w)[None]; c = sorri(np.array([18, 112, 172.]), np.array([14, 66, 112.]), (.6 * y + .4 * ss(.1, .5, u))[..., None].clip(0, 1)); c = np.where((X > 34 + 6 * y)[..., None], sorri(np.array([66, 178, 178.]), np.array([20, 98, 118.]), (.75 * ss(.4, .85, u) + .35 * y)[..., None].clip(0, 1)), c).astype(np.float32)
+    for q, cor in (([(3, 0), (10, 26), (8, 62), (3, 90), (5, 50)], (9, 44, 84)), ([(16, 8), (20, 40), (14, 84), (12, 50)], (8, 38, 76)), ([(9, 4), (14, 24), (12, 46), (10, 24)], (36, 156, 212)), ([(48, 10), (44, 44), (50, 92), (56, 52)], (16, 84, 104)), ([(66, 6), (60, 40), (66, 86), (72, 44)], (12, 66, 88)), ([(82, 20), (78, 60), (84, 100), (90, 56)], (10, 54, 76)), ([(56, 4), (53, 24), (57, 44), (60, 22)], (112, 214, 204))): c = mancha(c, q, cor, 4)
+    c = risca(c, [(9, -2), (6, 10), (1, 24)], [3.2] * 3, (246, 214, 176), 4); c = risca(c, [(12.5, -2), (9, 12), (2, 29)], [1.6] * 3, (12, 26, 48), 4)
+    c = risca(c, [(30, -2), (32, 40), (30, 80), (31, 114)], [6.5] * 4, (18, 26, 52), 4); c = risca(c, [(28.4, -2), (30.2, 40), (28.4, 80), (29.4, 114)], [1.4] * 4, (52, 110, 170), 4)
+    for yy in (18, 62): c = mancha(c, [(26, yy), (36, yy), (36, yy + 9), (26, yy + 9)], (230, 178, 88), 4); c = mancha(c, [(29, yy + 2.5), (34, yy + 2.5), (34, yy + 6.5), (29, yy + 6.5)], (24, 26, 44), 4)
+    return (c * sorri(.6, 1., ss(0, .16, y))[..., None]).astype(np.float32)
 def pintura_manga():
-    h, w = 72, 64; y = np.arange(h)[:, None] / h; u = np.arange(w)[None] / w; c = sorri(np.array([78, 204, 196.]), np.array([26, 136, 148.]), (.85 * ss(.30, .85, u) + .25 * y)[..., None].clip(0, 1)).astype(np.float32)
-    for q, cor in (([(12, 10), (16, 28), (13, 44)], (20, 112, 126)), ([(34, 6), (31, 26), (36, 44)], (18, 104, 120)), ([(50, 12), (52, 30), (49, 44)], (14, 88, 106)), ([(20, 12), (22, 26), (19, 40)], (140, 232, 220))): c = vinc(c, q, cor)
-    c[50:] = sorri(np.array([40, 128, 208.]), np.array([18, 66, 136.]), ss(.3, .9, u)[..., None]); c[50:52] = (12, 40, 70); c[52:55] = (232, 186, 98); c[67:70] = (232, 186, 98); c[70:] = (12, 40, 70)
-    for x in (8, 26, 44, 60): c = mancha(c, [(x, 57), (x + 4, 61), (x, 65), (x - 4, 61)], (96, 206, 232), 4)
-    return c.astype(np.float32)
+    """Verde-água por cima, friso alaranjado e a barra azul larga com marcas claras, como as mangas dobradas do desenho."""
+    h, w = 72, 64; y = np.arange(h)[:, None] / h; u = np.arange(w)[None] / w; c = sorri(np.array([104, 206, 200.]), np.array([24, 116, 128.]), (.95 * ss(.28, .80, u) + .2 * y)[..., None].clip(0, 1)).astype(np.float32)
+    for q, cor in (([(10, 4), (16, 16), (14, 34), (9, 20)], (40, 142, 150)), ([(30, 2), (27, 16), (34, 34), (36, 16)], (22, 96, 112)), ([(47, 6), (52, 20), (48, 35), (43, 20)], (12, 66, 84)), ([(20, 6), (23, 18), (20, 32), (18, 18)], (156, 236, 224))): c = mancha(c, q, cor, 4)
+    m = sorri(np.array([34, 116, 200.]), np.array([12, 44, 104.]), ss(.25, .85, u)[..., None]); c[36:] = m; c[35:37] = (12, 34, 62); c[37:41] = sorri(np.array([222, 146, 96.]), np.array([130, 74, 66.]), ss(.25, .85, u)[..., None]); c[41:43] = (12, 34, 62)
+    for q, cor in (([(8, 43), (13, 54), (9, 68), (6, 54)], (14, 60, 132)), ([(28, 43), (33, 55), (29, 68), (25, 54)], (12, 48, 112)), ([(50, 43), (54, 56), (50, 68), (46, 54)], (8, 32, 78))): c = mancha(c, q, cor, 4)
+    for x, yy in ((3, 50), (19, 57), (22, 48), (40, 52), (37, 61), (58, 55)): c = mancha(c, [(x - 2.6, yy), (x, yy - 2), (x + 3, yy + .5), (x, yy + 2.2)], (238, 220, 150), 4)
+    c[66:70] = sorri(np.array([70, 166, 236.]), np.array([22, 74, 148.]), ss(.25, .85, u)[..., None]); c[70:] = (12, 34, 62); return c.astype(np.float32)
 
 def monta_menino():
     A, W0, J = le(os.path.join(PASTA, 'base', 'menino.glb')); img = cv2.imread(os.path.join(PASTA, 'base', 'menino_cor.png'))[..., :3][..., ::-1]; k0 = pedacos(A['p'], A['f']); tr = k0 == 1; m = separa(A, W0, cruzados(A['p'], A['f'], tr)); n = len(A['p']); k = np.r_[k0, np.ones(n - len(k0), int)]; p = A['p']; y = p[:, 1]; Z = lambda: np.zeros(n); W = {b: Z() for b in W0}
@@ -262,6 +284,7 @@ def monta_menina():
     ks = list(W); X = alisa_pesos(np.stack([W[b] for b in ks], 1), np.where(m[:, None], p + 9, np.where((bol > 0)[:, None], p - 9, p)), A['f'], 2); X /= X.sum(1, keepdims=True); C = Corpo(A, {b: X[:, i] for i, b in enumerate(ks)}); C.parte[m | (k == 4)] = 1; fo = Folha(img, A['uv'], A['f'])
     # tronco por dentro e braços soltos
     cam = forro_azul(); oc = fo.poe(cam); yy = np.array([.765, .80, .84, .88, .92, .96, .995]); rr = list(zip((.076, .084, .083, .085, .088, .082, .062), (.068, .068, .068, .072, .078, .073, .055))); ce = list(zip((.055,) * 7, (.068, .068, .066, .060, .050, .042, .040))); V, F, U = lados(0, yy[::-1], rr[::-1], ce[::-1], m=26); a, b = ss(.76, .835, V[:, 1]), ss(.84, .915, V[:, 1]); h, w = cam.shape[:2]; C.soma(V, F, normais(V, F), (U * [w - 1, h - 1] + .5 + oc) / L, dict(solto=a * b, hips=1 - a, spine=a * (1 - b)), 2, .85, .3)
+    t = A['f']; g_ = p[t].mean(1); co = c[t].mean(1); an = np.degrees(np.arctan2(g_[:, 0] - .06, g_[:, 2] - .05)); sujo = (C.parte[t[:, 0]] == 0) & (k[t[:, 0]] == 0) & (g_[:, 1] > .865) & (g_[:, 1] < .975) & (an < -28) & (an > -120) & (g_[:, 0] < .035) & (co.min(1) > 62) & (np.ptp(co, axis=1) < 105); tinge(C, sujo, (oc + [30, 20]) / L); print('  retalhos claros', sujo.sum())   # sobras da manga que só apareciam sem o braço
     B = K.Braco(.130, .130, .86, .88); om = dict(R=np.array([-.040, .982, .022]), L=np.array([.142, .982, -.018])); bracos_soltos(C, fo, B, om, manga_branca(), dict(comp=.118, r0=.047, r1=.071, prega=.0045))
     # o pincel dela de novo, agora na mão solta
     u, i = np.unique(f[pinc], return_inverse=True); q = p[u]; ce = q.mean(0); ex = np.array([.2919355, .95643753, 0.]); peg = ce + ex * ((np.array([.24, .94, .16]) - ce) @ ex); lado = np.array([ex[1], -ex[0], 0.]); M = np.stack([lado, np.cross(ex, lado), ex]); D = np.stack([-(q - peg) @ M[0], (q - peg) @ M[1], (q - peg) @ ex], 1); D[:, 0] *= -1; Nn = A['n'][u] @ M.T; g0 = om['L'] + (B.pun + np.array([.0195, -.054, -.004]) * B.m) * [-1, 1, 1]; C.soma(D * [1, 1, 1] + g0, i.reshape(-1, 3), Nn, A['uv'][u], dict(mao_L=1.), 2, 1., .6)
@@ -280,7 +303,22 @@ DESC, QUADRIL_, CRUZ_R, CRUZ_L = (.090, -.205, .045), (.072, -.150, .030), (-.15
 class Cena(Gente):
     """Gente com atalhos: braços por chaves, pés plantados, tronco que respira e panos que seguem sozinhos."""
     def mao(s, la, ch, polo=None, torce=0, dobra=0, desvia=0, dedos=.22, indica=None, ponta=None):
-        f = lambda v: s.k(*v) if isinstance(v, list) else v; s.braco(la, f(ch), None if polo is None else f(polo), f(torce), f(dobra), f(desvia), np.clip(f(dedos), 0, 1), None if indica is None else np.clip(f(indica), 0, 1), None if ponta is None else f(ponta))
+        f = lambda v: s.k(*v) if isinstance(v, list) else v; s.braco(la, vec(f(ch), s.n) * s.E['braco'][la].get('esc', 1.), None if polo is None else f(polo), f(torce), f(dobra), f(desvia), np.clip(f(dedos), 0, 1), None if indica is None else np.clip(f(indica), 0, 1), None if ponta is None else f(ponta))
+    def solta(s):
+        """Braços soltos num corpo que o desenho torceu para segurar alguma coisa: o tronco volta a olhar para onde os pés olham."""
+        s.reto = True; [s.gira(b) for b in ('spine', 'chest', 'head')]; return s
+    def lugar(s, la, X):
+        """Um ponto do mundo na conta que `braco` usa."""
+        B = s.E['braco'][la]; G, P = s.fk(); a = B['ossos'][0]; Q = G[s.pai[a]] @ ry(np.full(s.n, B['rumo'])); return ap(T_(Q), X - P[a]) * np.array([1 if la == 'L' else -1, 1, 1.])
+    def rumo(s, la, d): B = s.E['braco'][la]; G, _ = s.fk(); Q = G[s.pai[B['ossos'][0]]] @ ry(np.full(s.n, B['rumo'])); return ap(T_(Q), vec(d, s.n)) * np.array([1 if la == 'L' else -1, 1, 1.])
+    def agarra(s, la, X, d, polo=None, dedos=.82, q=None, livre=None, vezes=9):
+        """Põe a mão em volta de um ponto X (mundo) de uma vara de direção d. q (0 a 1) mistura com a posição solta `livre`."""
+        B = s.E['braco'][la]; l = 1 if la == 'L' else -1; g = np.array([-l * .0195, -.054, -.004]) * B['m']; X = vec(X, s.n); W = X.copy(); dd = s.rumo(la, d); po = None if polo is None else (s.k(*polo) if isinstance(polo, list) else polo)
+        for _ in range(vezes):
+            s.braco(la, s.lugar(la, W), po, dedos=dedos, ponta=dd); G, P = s.fk(); m = B['ossos'][2]; W = W + (X - (P[m] + ap(G[m], g))) * .7
+        s.erro = np.linalg.norm(X - P[m] - ap(G[m], g), axis=1); i = int(s.erro.argmax())
+        if s.erro[i] > .015: print(f'  mão {la} não alcança: {s.erro[i] * 100:.1f} cm em {s.t[i]:.2f} de {s.dur:.2f} s')
+        s.pegou = P[m] + ap(G[m], g); return s.lugar(la, W), dd
     def dobrados(s): s.mao('R', CRUZ_R, polo=(.8, -.5, .1), torce=60, dedos=.35); s.mao('L', CRUZ_L, polo=(.8, -.5, .1), torce=60, dedos=.35)
     def pes(s, R=None, L=None, giro=(0, 0), ponta=(0, 0)):
         """Pés no lugar do desenho; R e L: deslocamento (x, y, z) do tornozelo no tempo; giro e ponta em graus."""
@@ -303,9 +341,9 @@ class Cena(Gente):
         for b, o in (('F', (0, 0, 1.)), ('L', (1., 0, 0)), ('B', (0, 0, -1.)), ('R', (-1., 0, 0))):
             o = np.array(o); pv = s.pos['saia_' + b] - s.pos['hips']; alto = ap(H, pv) + P['hips']; f = np.full(s.n, -60.)
             for la in 'RL':
-                for a_, c_, t, raio in (('leg', 'shin', 1., .062), ('shin', 'foot', .45, .050)):
-                    q = P[f'{a_}_{la}'] * (1 - t) + P[f'{c_}_{la}'] * t; q = ap(Hi, q - P['hips']) - pv; ab = q @ o + raio; ba = -q[:, 1]; f = np.maximum(f, np.where(ba > .02, np.degrees(np.arctan2(ab, np.maximum(ba, .02))), 80.) * (np.hypot(ab, ba) < .46))
-            rep = 19.; l = .375; chao = np.degrees(np.arccos(np.clip((alto[:, 1] - .012) / l, 0, 1))) - 8; f = np.maximum(np.maximum(f, chao) - rep, 0); f = np.clip(f, 0, 72); per[b] = f
+                for a_, c_, t, raio in (('leg', 'shin', 1., .062 * s.E.get('saia_g', 1)), ('shin', 'foot', .45, .050 * s.E.get('saia_g', 1))):
+                    q = P[f'{a_}_{la}'] * (1 - t) + P[f'{c_}_{la}'] * t; q = ap(Hi, q - P['hips']) - pv; ab = q @ o + raio; ba = -q[:, 1]; f = np.maximum(f, np.where(ba > .02, np.degrees(np.arctan2(ab, np.maximum(ba, .02))), 80.) * (np.hypot(ab, ba) < .46 * s.E.get('saia_l', .375) / .375))
+            rep = 19.; l = s.E.get('saia_l', .375); chao = np.degrees(np.arccos(np.clip((alto[:, 1] - .012) / l, 0, 1))) - 8; f = np.maximum(np.maximum(f, chao) - rep, 0); f = np.clip(f, 0, 72); per[b] = f
         v = s.d[:, 1]; w = s.S if s.ciclo else None
         for b, e in (('F', (1., 0, 0)), ('L', (0, 0, 1.)), ('B', (1., 0, 0)), ('R', (0, 0, 1.))):
             f = per[b]; k = np.array([.2, .6, .2]); f = np.convolve(np.r_[f[-2], f, f[1]] if s.ciclo else np.r_[f[0], f, f[-1]], k, 'valid'); sg = -1 if b in 'FR' else 1; s.r['saia_' + b] = eixo(np.array(e), sg * f + (vento * .8 if b in 'FB' else 0) * (b == 'B' or f.max() < 5))
@@ -320,18 +358,19 @@ def passo(m, meia, apoio, alto, altura_pe, x=.055, fora=8, calc=14, sola=30):
         t = (m.u + fase) % 1; no = t < apoio; k = np.clip((t - apoio) / (1 - apoio), 0, 1); z = np.where(no, meia - 2 * meia * t / apoio, -meia + 2 * meia * (k + (-np.sin(2 * np.pi * k) / (2 * np.pi)) * .85)); rola = ss(.62, 1., t / apoio); y = np.where(no, altura_pe * rola, altura_pe * (1 - ss(0, .6, k)) + alto * np.sin(np.pi * k)**1.3); a = np.where(no, -calc * (1 - ss(0, .22, t / apoio)) + sola * rola, sola * (1 - ss(.05, .55, k)) - calc * ss(.55, 1., k)); l = 1 if la == 'L' else -1; yq = m.E['pe'][la]; q = m.pos['foot_' + la]; g = np.radians(fora * l); m.perna(la, np.stack([np.full(m.n, x * l + m.E.get('eixo', 0.)), q[1] + y, .0 + z], 1), ry(np.full(m.n, fora * l * 1.)) @ rx(a) @ ry(np.full(m.n, -yq)), (np.sin(g) * .8, .15, 1.))
 
 def anda(E, jeito):
-    m = Cena(E, .70 if jeito == 'menino' else .74, True); S, f = m.S, E['frente']; m.quadril(x=.012 * S(1, .02), y=-.022 + .014 * S(2, .12), incl=3, giro=f + 7 * S(1, .25), tomba=2.2 * S(1, 0)); m.gira('spine', x=1.5 + S(2, .1), y=-6 * S(1, .24), z=-2 * S(1, 0)); m.gira('chest', x=1.5 + S(2, .02), y=-8 * S(1, .22), z=-1.2 * S(1, -.03)); m.gira('head', x=-3 - 1.6 * S(2, .02), y=6 * S(1, .22), z=1 * S(1, .06)); passo(m, .20, .58, .070, .030)
+    m = E.get('antes_anda', lambda m: m)(Cena(E, E.get('dura', .76), True)); S, f = m.S, E['frente']; m.quadril(x=.012 * S(1, .02), y=(-.022 + .014 * S(2, .12)) * E.get('meia', .25) / .2, incl=3, giro=f + 7 * S(1, .25), tomba=2.2 * S(1, 0)); m.gira('spine', x=1.5 + S(2, .1), y=-6 * S(1, .24), z=-2 * S(1, 0)); m.gira('chest', x=1.5 + S(2, .02), y=-8 * S(1, .22), z=-1.2 * S(1, -.03)); m.gira('head', x=-3 - 1.6 * S(2, .02), y=6 * S(1, .22), z=1 * S(1, .06)); passo(m, E.get('meia', .25), .58, .078, E.get('ergue', .036), x=E.get('abre', .055))
     if jeito == 'menino':
         for la, a in (('R', .25), ('L', .75)): w = S(1, a); w2 = S(1, a - .06); m.mao(la, np.stack([.090 + .012 * abs(w), -.205 + .030 * abs(w) + .022 * np.maximum(w2, 0), .040 + .110 * w], 1), polo=(.55, -.3, -1), torce=10, dedos=.45, dobra=8 * w2)
     else: E['bracos_de_andar'](m, S, 1.)
     return m.fim(9)
 
 def corre(E, jeito):
-    m = Cena(E, .48, True); S, f = m.S, E['frente']; m.quadril(x=.008 * S(1, .02), y=-.040 + .030 * S(2, .36), incl=9, giro=f + 9 * S(1, .25), tomba=2 * S(1, 0)); m.gira('spine', x=4 + 1.5 * S(2, .1), y=-9 * S(1, .24)); m.gira('chest', x=4, y=-11 * S(1, .23)); m.gira('head', x=-12 - 2 * S(2, .05), y=10 * S(1, .23)); passo(m, .24, .34, .165, .045, calc=6, sola=44)
+    m = E.get('antes_corre', lambda m: m)(Cena(E, E.get('dura_c', .48), True)); S, f = m.S, E['frente']; m.quadril(x=.008 * S(1, .02), y=-.040 + .030 * S(2, .36), incl=9, giro=f + 9 * S(1, .25), tomba=2 * S(1, 0)); m.gira('spine', x=4 + 1.5 * S(2, .1), y=-9 * S(1, .24)); m.gira('chest', x=4, y=-11 * S(1, .23)); m.gira('head', x=-12 - 2 * S(2, .05), y=10 * S(1, .23)); passo(m, E.get('meia_c', .24), .34, E.get('alto_c', .165), .045, calc=6, sola=44, x=E.get('abre', .055))
     for la, a in (('R', .25), ('L', .75)):
-        w = S(1, a); w2 = S(1, a - .05); so = la == 'R' or jeito == 'menino'
+        w = S(1, a); w2 = S(1, a - .05); so = la == 'R' and 'direita_correndo' not in E or jeito == 'menino'
         if so: m.mao(la, np.stack([.085 - .045 * np.maximum(w, 0), -.105 + .055 * w2, .085 + .115 * w], 1), polo=(.55, -.35, -1), torce=12, dedos=.95)
-        else: E['pincel_correndo'](m, S)
+        elif la == 'L': E['pincel_correndo'](m, S)
+        else: E['direita_correndo'](m, S)
     return m.fim(22)
 
 def parado(E, jeito):
@@ -366,7 +405,7 @@ def m_menino(E):
     for la in 'RL': m.mao(la, [(0, DESC), (.12, (.06, -.13, .14)), (.30, (.115, .035, .165)), (.6, (.095, .000, .165)), (1.5, (.085, -.020, .16))], torce=[(0, 0), (.3, 80), (1.5, 75)], dobra=[(0, 0), (.3, -45), (1.5, -40)], dedos=[(0, .25), (.12, .5), (.26, 0), (1.5, .08)])
     pz = k((0, 0), (.16, 0), (.38, -.05), (1.5, -.05)); py = np.maximum(k((0, 0), (.15, 0), (.26, .06), (.38, 0), (1.5, 0)), 0); v = np.stack([0 * pz, py, pz], 1); m.pes(v, v); O['susto'] = m.fim()
     # medo: recua a passos curtos, encolhido, mãos na frente
-    m = Cena(E, 1.6, True); k = m.k; m.quadril(x=.010 * m.S(1), y=-.045 + .006 * m.S(2, .1), incl=-3, giro=E['frente'] * .6); tre = .5 * m.S(12); m.gira('spine', x=7, y=2 * m.S(1)); m.gira('chest', x=8 + tre, y=-3 * m.S(1)); m.gira('head', x=-4 + tre, y=k((0, 0), (.5, 13), (1.1, -13), (1.6, 0)), z=tre)
+    m = Cena(E, 1.6, True); k = m.k; m.quadril(x=.010 * m.S(1), y=-.026 + .005 * m.S(2, .1), incl=-3, giro=E['frente'] * .6); tre = .5 * m.S(12); m.gira('spine', x=7, y=2 * m.S(1)); m.gira('chest', x=8 + tre, y=-3 * m.S(1)); m.gira('head', x=-4 + tre, y=k((0, 0), (.5, 13), (1.1, -13), (1.6, 0)), z=tre)
     for la, a in (('R', 0), ('L', .3)): m.mao(la, np.stack([.035 + .008 * m.S(1, a), -.055 + .010 * m.S(2, a), .150 + .006 * m.S(12, a)], 1), polo=(.35, -1, -.3), torce=60, dobra=-28, dedos=.25)
     m.t_passo = True; recua(m); O['medo'] = m.fim(-3)
     # triste: ombros caídos, chuta o chão de leve
@@ -393,22 +432,23 @@ def recua(m):
 
 def comuns(E, O, senta):
     """Virar com um passo, sair andando, frear, sentar, ficar sentado e levantar."""
+    Cena = lambda E, d, c=False: E.get('antes', lambda m: m)(globals()['Cena'](E, d, c))
     solta = lambda m, d=.3: [m.mao(la, DESC, dedos=d) for la in 'RL'] if 'segura' not in E else E['segura'](m)
-    m = Cena(E, .55); k = m.k; m.quadril(y=k((0, -.008), (.2, -.030), (.36, -.006), (.55, -.008)), x=k((0, 0), (.2, .012), (.55, 0)), giro=k((0, 0), (.18, 9), (.55, 0))); m.gira('chest', y=k((0, 0), (.16, 8), (.55, 0))); m.gira('head', y=k((0, 0), (.14, 16), (.55, 0)), x=k((0, 0), (.2, 4), (.55, 0))); solta(m) if 'segura' in E else m.dobrados(); a = np.maximum(k((0, 0), (.05, 0), (.17, .040), (.30, 0), (.55, 0)), 0); b = np.maximum(k((0, 0), (.24, 0), (.37, .036), (.50, 0), (.55, 0)), 0); m.pes(R=np.stack([0 * a, a, 0 * a], 1), L=np.stack([0 * b, b, 0 * b], 1), giro=(k((0, 0), (.05, 0), (.30, 0), (.55, 0)), 0)); O['vira'] = m.fim()
+    m = globals()['Cena'](E, .55); k = m.k; m.quadril(y=k((0, -.008), (.2, -.030), (.36, -.006), (.55, -.008)), x=k((0, 0), (.2, .012), (.55, 0)), giro=k((0, 0), (.18, 9), (.55, 0))); m.gira('chest', y=k((0, 0), (.16, 8), (.55, 0))); m.gira('head', y=k((0, 0), (.14, 16), (.55, 0)), x=k((0, 0), (.2, 4), (.55, 0))); solta(m) if 'segura' in E else m.dobrados(); a = np.maximum(k((0, 0), (.05, 0), (.17, .040), (.30, 0), (.55, 0)), 0); b = np.maximum(k((0, 0), (.24, 0), (.37, .036), (.50, 0), (.55, 0)), 0); m.pes(R=np.stack([0 * a, a, 0 * a], 1), L=np.stack([0 * b, b, 0 * b], 1), giro=(k((0, 0), (.05, 0), (.30, 0), (.55, 0)), 0)); O['vira'] = m.fim()
     m = Cena(E, .6); k = m.k; m.quadril(z=k((0, .035), (.18, .050), (.6, 0)), y=k((0, -.030), (.16, -.050), (.36, -.004), (.6, -.008)), incl=k((0, 4), (.14, -5), (.35, 2), (.6, 0))); m.gira('spine', x=k((0, 3), (.16, 7), (.4, -2), (.6, 0))); m.gira('chest', x=k((0, 2), (.18, 7), (.42, -2), (.6, 0))); m.gira('head', x=k((0, -4), (.18, 4), (.42, -2), (.6, 0))); a = np.maximum(k((0, .03), (.16, .035), (.32, 0), (.6, 0)), 0); solta(m); m.pes(L=np.stack([0 * a, a, -2.2 * a], 1)); O['freia'] = m.fim()
     # sentar no chão, joelhos para cima
     base = E.get("chao", -.468); f = E['frente']; pose = dict(y=base, z=-.05, incl=-12, giro=f)
     def perna_s(m, q):
         for la, l in (('R', -1), ('L', 1)):
-            p0 = m.pos['foot_' + la]; p1 = np.array([.085 * l + E.get('eixo', 0.), p0[1] - .004, .245 + .02 * l]); a = q[:, None]; y = E['pe'][la]; al = p0 * (1 - a) + p1 * a; al[:, 1] += .02 * np.sin(np.pi * q); m.perna(la, al, ry((14. * l) * q + y * (1 - q)) @ ry(np.full(m.n, -y)), m.E['joelho'][la] * (1 - a) + np.array([.28 * l, .9, .55]) * a)
+            p0 = m.pos['foot_' + la]; p1 = np.array([.085 * l * E.get('pe_z', .245) / .245 + E.get('eixo', 0.), p0[1] - .004, E.get('pe_z', .245) + .02 * l]); a = q[:, None]; y = E['pe'][la]; al = p0 * (1 - a) + p1 * a; al[:, 1] += .02 * np.sin(np.pi * q); m.perna(la, al, ry((14. * l) * q + y * (1 - q)) @ ry(np.full(m.n, -y)), m.E['joelho'][la] * (1 - a) + np.array([.28 * l, .9, .55]) * a)
     if E.get('saia'):
-        pose = dict(y=-.385, z=.0, incl=4, giro=f)
+        pose = dict(y=E.get('chao', -.385), z=.0, incl=4, giro=f)
         def perna_s(m, q):
             for la, l in (('R', -1), ('L', 1)):
-                p0 = m.pos['foot_' + la]; p1 = np.array([.048 * l + E['eixo'], .075, -.085]); a = q[:, None]; y = E['pe'][la]; al = p0 * (1 - a) + p1 * a; al[:, 1] += .05 * np.sin(np.pi * q); m.perna(la, al, ry(-6. * l * q + y * (1 - q)) @ rx(158 * ss(.25, 1, q)) @ ry(np.full(m.n, -y)), m.E['joelho'][la] * (1 - a) + np.array([.05 * l, -.3, 1.]) * a)
+                p0 = m.pos['foot_' + la]; p1 = np.array([E.get('joelhos', .048) * l + E['eixo'], E.get('sola', .075), E.get('pe_z', -.085)]); a = q[:, None]; y = E['pe'][la]; al = p0 * (1 - a) + p1 * a; al[:, 1] += .05 * np.sin(np.pi * q); m.perna(la, al, ry(-6. * l * q + y * (1 - q)) @ rx(158 * ss(.25, 1, q)) @ ry(np.full(m.n, -y)), m.E['joelho'][la] * (1 - a) + np.array([.05 * l, -.3, 1.]) * a)
     def tronco(m, q, extra=0.): m.quadril(y=-.008 + (pose['y'] + .008) * q, z=pose['z'] * q - .10 * np.sin(np.pi * q), incl=pose['incl'] * q + 26 * np.sin(np.pi * q), giro=f * q); m.gira('spine', x=9 * q + 6 * np.sin(np.pi * q)); m.gira('chest', x=6 * q); m.gira('head', x=-4 * q - 8 * np.sin(np.pi * q) + extra)
     apoio = lambda m, q: [m.mao(la, sorri(DESC, senta[la], q[:, None]), torce=55 * q, dedos=.3, polo=(.8, -.25, -.7)) for la in 'RL'] if 'segura' not in E else E['segura_sentada'](m, q)
-    m = Cena(E, 1.0); q = ss(.05, .88, m.u); tronco(m, q); apoio(m, q); perna_s(m, q); O['senta'] = m.fim(); m = Cena(E, 1.0); q = 1 - ss(.10, .95, m.u); tronco(m, q); apoio(m, q); perna_s(m, q); O['levanta'] = m.fim()
+    ds = E.get('dura_s', 1.); m = Cena(E, ds); q = ss(.05, .88, m.u) if ds == 1 else m.k(*[(x * ds, v) for x, v in ((0, 0), (.08, 0), (.30, .28), (.42, .30), (.70, .82), (.76, .82), (.88, 1), (1, 1))]); tronco(m, q); apoio(m, q); perna_s(m, q); O['senta'] = m.fim(); m = Cena(E, ds); q = 1 - (ss(.10, .95, m.u) if ds == 1 else m.k(*[(x * ds, v) for x, v in ((0, 0), (.12, .06), (.20, .0), (.45, .45), (.58, .48), (.88, 1), (1, 1))])); tronco(m, q); apoio(m, q); perna_s(m, q); O['levanta'] = m.fim()
     m = Cena(E, 4.8, True); q = np.ones(m.n); k = m.k; tronco(m, q); m.gira('head', x=-4 + k((0, 0), (1.2, -5), (2.6, 3), (3.8, -2), (4.8, 0)), y=k((0, 0), (1.2, 16), (2.2, 14), (3.4, -13), (4.2, -8), (4.8, 0)), z=k((0, 0), (1.6, 4), (3.6, -4), (4.8, 0))); m.gira('chest', x=6, z=1.5 * m.S(1)); apoio(m, q); perna_s(m, q); m.vivo(); O['sentado'] = m.fim()
 
 PINC = (.070, -.100, .150); UP = (.29, .95, .12); BOLSA = (.085, -.205, .035); PB = (.8, -.2, -.9)
@@ -473,7 +513,7 @@ def visiveis(C, cruz, cara=()):
 def clipe_antigo(arq, nome):
     """Trilhas de um movimento que já existia: {osso: (rotações, deslocamento)} no ritmo em que foram gravadas."""
     b = open(arq, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + n]); D = b[28 + n:]
-    def ac(i): a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; k = dict(SCALAR=1, VEC3=3, VEC4=4)[a['type']]; return np.frombuffer(D, '<f4', a['count'] * k, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, k).astype(float)
+    def ac(i): a = g['accessors'][i]; v = g['bufferViews'][a['bufferView']]; k = dict(SCALAR=1, VEC3=3, VEC4=4)[a['type']]; curto = a['componentType'] == 5122; return np.frombuffer(D, '<i2' if curto else '<f4', a['count'] * k, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, k).astype(float) / (32767. if curto else 1.)
     from scipy.spatial.transform import Rotation
     an = next(a for a in g['animations'] if a['name'] == nome); R, t = {}, None
     for c in an['channels']:
@@ -501,8 +541,8 @@ def esconde(arq, ossos):
         if q['name'] in ossos: q['scale'] = [1e-4] * 3
     js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); open(arq, 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(js) + len(b) - 20 - n) + struct.pack('<II', len(js), 0x4E4F534A) + js + b[20 + n:])
 
-if __name__ == '__main__':
-    nome = sys.argv[1]; C, img, E = globals()['monta_' + nome](); O = globals()['m_' + nome](E); O.pop('feliz'); t, tr = clipe_antigo(os.path.join(PASTA, 'base', nome + '.glb'), 'acorda'); fica = ('hips', 'spine', 'chest', 'head') + (('arm_R', 'fore_R', 'arm_L', 'fore_L') if nome == 'menino' else ()); O['acorda'] = (t, {b: v for b, v in tr.items() if b in fica}); an = {}
+def grava_tudo(nome, monta, faz, bracos_no_acorda=()):
+    C, img, E = monta(); O = faz(E); O.pop('feliz'); t, tr = clipe_antigo(os.path.join(PASTA, 'base', nome + '.glb'), 'acorda'); fica = ('hips', 'spine', 'chest', 'head') + bracos_no_acorda; O['acorda'] = (t, {b: v for b, v in tr.items() if b in fica}); an = {}
     for c, (t, tr) in O.items():                                 # trilha que não sai do repouso não é gravada
         q = {}
         for b, (R, D) in tr.items():
@@ -510,3 +550,5 @@ if __name__ == '__main__':
             if R is not None or D is not None: q[b] = (R if R is not None else np.repeat(np.eye(3)[None], len(t), 0), D)
         an[c] = (t, q)
     os_ = [(b, a, tuple(map(float, q))) for b, a, q in E['j']]; C.grava(nome, os_, an, img); esconde(os.path.join(SAI, nome + '.glb'), ['solto'] + ['r_' + c for c in CARAS]); sombra_leve(C, nome, os_); print(nome, {c: round(float(t[-1]), 2) for c, (t, _) in an.items()})
+
+if __name__ == '__main__': nome = sys.argv[1]; grava_tudo(nome, globals()['monta_' + nome], globals()['m_' + nome], ('arm_R', 'fore_R', 'arm_L', 'fore_L') if nome == 'menino' else ())

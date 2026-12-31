@@ -33,7 +33,7 @@ class Braco:
         for b, n, p in zip(s.base, s.no2, s.pt): d = junta(d, np.minimum(capsula(P, np.array(b) + [0, .012 * m, 0], n, .0082 * m, .0076 * m), capsula(P, n, p, .0076 * m, .0066 * m)), .0028 * m)
         return junta(d, np.minimum(capsula(P, s.pol[0], s.pol[1], .0115 * m, .0098 * m), capsula(P, s.pol[1], s.pol[2], .0098 * m, .0078 * m)), .006 * m)
     def pele(s, n_mao=420, n_braco=150):
-        corte = s.pun[1] + .012; c0 = s.pun[1] - .004 * s.m; lo = np.array([-.045, s.pun[1] - .105 * s.m, -.050]); mao = malha_de(lambda P: np.maximum(s.sdf(P), P[:, 1] - c0), lo, np.array([.05, c0 + .004, .06]), .0016, n_mao); v, f, n = mao; f = f[v[f][:, :, 1].min(1) < c0 - .0012]
+        corte = s.pun[1] + .012; c0 = s.pun[1] - .004 * s.m; e = max(1., s.m); lo = np.array([-.045 * e, s.pun[1] - .105 * s.m, -.050 * e]); mao = malha_de(lambda P: np.maximum(s.sdf(P), P[:, 1] - c0), lo, np.array([.05 * e, c0 + .004, .06 * e]), .0016 * e, n_mao); v, f, n = mao; f = f[v[f][:, :, 1].min(1) < c0 - .0012]
         y = np.r_[.022, np.linspace(-.02, s.cot[1] + .03, 3), s.cot[1] + [.012, 0, -.012], np.linspace(s.cot[1] - .035, s.pun[1] + .03, 3), s.pun[1] + [.012, -.006 * s.m]]; m = 11; a = np.arange(m) * 2 * np.pi / m; V = []
         for h in y:                                              # raio em cada direção: onde a fórmula cruza zero
             d = np.stack([np.cos(a), 0 * a, np.sin(a)], 1); lo_, hi_ = np.zeros(m), np.full(m, .06)

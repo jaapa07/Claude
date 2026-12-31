@@ -28,13 +28,14 @@ var na_garupa := false                          # vai montado: quem o leva é a 
 
 ## ---- movimentos (tools/arte/movimentos.py). Os braços do desenho e os que gesticulam moram no mesmo modelo; o osso com tamanho zero esconde o par que não está em uso.
 const BRACOS_DO_DESENHO := ["parado", "ouve", "vira", "acorda", "garupa", "garupa_ri"]
+const DESENHO_TAMBEM := {"mapeiro": ["anda"]}      # o Leif anda lendo o mapa do desenho
 const VAIVEM := ["parado", "fala", "feliz", "comemora", "anda", "corre", "ouve", "medo", "triste", "sentado"]
 const FALAS := ["fala1", "fala2", "fala3"]
-const OCIOSO := {"menino": ["parado2", "parado2", "pula", "soca"], "menina": ["parado2", "ajeita", "inclina", "pinta"]}      # o jeito de cada um quando ninguém pede nada
+const OCIOSO := {"menino": ["parado2", "parado2", "pula", "soca"], "menina": ["parado2", "ajeita", "inclina", "pinta"], "mapeiro": ["parado2", "parado2", "oculos", "coca", "mochila"], "guardiao": ["parado2", "parado2", "bate"]}      # o jeito de cada um quando ninguém pede nada
 const OUTRO_NOME := {"feliz": "comemora", "comemora": "feliz"}
 const CARAS := ["pisca", "ri", "fala_a", "fala_b", "triste"]
-const CARA_DO_GESTO := {"comemora": ["ri", "fala_b"], "pula": ["ri", ""], "triste": ["", "triste"], "medo": ["", "triste"], "susto": ["", "fala_a"], "soca": ["", "fala_a"], "garupa_ri": ["ri", "fala_b"]}
-const CORRE := 2.94                             # m/s em que o pé da corrida não escorrega
+const CARA_DO_GESTO := {"comemora": ["ri", "fala_b"], "pula": ["ri", ""], "triste": ["", "triste"], "medo": ["", "triste"], "susto": ["", "fala_a"], "soca": ["", "fala_a"], "garupa_ri": ["ri", "fala_b"], "ri": ["ri", "fala_b"], "vende": ["", ""], "coca": ["", "triste"], "bate": ["", ""]}
+const CORRE := {"guardiao": 2.0}                 # m/s em que o pé da corrida não escorrega; os outros, 2,94
 const RECUO := 0.10                             # m/s dos passinhos de quem está com medo
 var _ossos := {}                                # "cruz", "solto" e as caras: nome -> osso
 var _cara := ["-", "-"]                         # olhos e boca à mostra
@@ -98,7 +99,7 @@ func _congela() -> void:
 func toca(nome: String, fade := 0.25) -> void:
 	if ap == null or _clip == nome or not ap.has_animation(nome): return
 	_clip = nome; ap.speed_scale = 1.0; ap.play(nome, fade)
-	if not nome in BRACOS_DO_DESENHO: _troca = -1.0; _poe_bracos(false)
+	if not nome in BRACOS_DO_DESENHO and not nome in DESENHO_TAMBEM.get(Cast.modelo(papel), []): _troca = -1.0; _poe_bracos(false)
 	elif fade <= 0.0 or nome == "acorda" or na_garupa: _troca = -1.0; _poe_bracos(true)
 	elif _soltos: _troca = fade                                                                 # os soltos primeiro chegam à pose do desenho
 
@@ -171,12 +172,12 @@ func centro() -> Vector3: return global_position + Vector3(0, alto * 0.6, 0)
 func cabeca() -> Vector3: return global_position + Vector3(0, alto * 0.86, 0)
 
 ## Quem tem o movimento de andar pisa de verdade; os outros ainda vão balançando o corpo.
-const PASSO := {"menino": 0.985, "menina": 0.932, "mapeiro": 1.03, "guardiao": 0.62}     # m/s em que o pé não escorrega (tools/arte/movimentos.py, passo; elenco.py, m_anda)
+const PASSO := {"menino": 1.13, "menina": 1.13, "mapeiro": 1.04, "guardiao": 0.69}     # m/s em que o pé não escorrega (tools/arte/movimentos.py, passo)
 func _balanca(v: float) -> void:
 	if ap and ap.has_animation("anda"):
-		var qual := "corre" if v > (1.9 if _clip == "corre" else 2.2) and ap.has_animation("corre") else "anda"; _sentado = false; _gesto = ""
+		var qual := "corre" if v > _passada * (1.42 if _clip == "corre" else 1.70) and ap.has_animation("corre") else "anda"; _sentado = false; _gesto = ""
 		if _clip != qual: var u := fposmod(ap.current_animation_position / maxf(ap.current_animation_length, 0.01), 1.0) if _clip in ["anda", "corre"] else 0.0; toca(qual, 0.16); ap.seek(u * ap.get_animation(qual).length)      # troca de passo com o mesmo pé no chão
-		ap.speed_scale = clampf(v / CORRE, 0.7, 2.0) if qual == "corre" else clampf(v / _passada, 0.9, 2.7); return
+		ap.speed_scale = clampf(v / CORRE.get(Cast.modelo(papel), 2.94), 0.6, 2.0) if qual == "corre" else clampf(v / _passada, 0.9, 2.7); return
 	modelo.rotation.z = 0.085 * sin(_passo); modelo.position.y = 0.07 * absf(sin(_passo))
 func _para() -> void:
 	_vai_x = INF; _pressa = false; _passo = 0.0; modelo.rotation.z = lerpf(modelo.rotation.z, 0.0, 0.2); modelo.position.y = lerpf(modelo.position.y, 0.0, 0.2)
