@@ -10,6 +10,7 @@ Feitos por `tools/arte/mundo2*.py`. Quem escreve os capítulos lê aqui os nomes
 | Capitão | `assets/creatures/capitao` | 2,40 m (3,0 m na escala 1,25) | 11.957, 6.575, 4.064 | pronto |
 | Guardião Rasgado | `assets/creatures/rasgado` | 4,60 m (6,4 m na escala 1,4) | 11.621, 6.390 | pronto |
 | Dylan | `assets/characters/moradores/dylan` | 1,45 m | 12.576, 6.912, 4.030 | pronto |
+| Sigrid | `assets/characters/moradores/sigrid` | 1,72 m | 14.676, 8.071, 4.723 | pronto |
 
 ## Sakray na água
 O `.glb` dele não mudou. `nadar` e `boiar` estão em `data/sakray_gestos.json`, junto da corrida nova; use `corpo.base("nadar")` como qualquer outro. Os oito que já existiam ficaram idênticos.
@@ -107,3 +108,14 @@ Para usar: em `data/elenco.json`, tire o `"modelo": "menino"` da linha dele (sem
 | `oculos` | 2,6 | leva a mão aos óculos da testa, de 0,6 a 1,9 (para a cena "Eu tenho óculos!") |
 
 Anda a 0,97 m/s e corre a 2,57 m/s. A concha fica pendurada no cinto e não sai de lá.
+
+## Sigrid (morador, com espada)
+Para usar: em `data/elenco.json`, tire o `"modelo": "guardiao"` da linha dela. Tem cacos nos três estados e as caras dos olhos (`pisca`, `ri`); a boca fica atrás da máscara, então `fala_a`, `fala_b` e `triste` existem mas não mostram nada. A katana (osso `katana`) fica na bainha em todo movimento de morador. Anda a 1,05 m/s e corre a 3,05 m/s.
+
+| Movimento | s | Quando |
+|---|---|---|
+| `guarda` (laço) | 2,4 | espada na mão, de frente para quem vem |
+| `saca` | 1,5 | mão no cabo e corpo baixo (aviso até 0,55); corta de 0,62 a 0,74; termina na `guarda` |
+| `luta1` | 1,1 | do alto, em diagonal: aviso até 0,42, corta de 0,47 a 0,58; começa e termina na `guarda` |
+| `luta2` | 1,2 | de lado, na altura do peito: aviso até 0,46, corta de 0,52 a 0,66; começa e termina na `guarda` |
+| `embainha` | 1,7 | da `guarda` para a bainha |
