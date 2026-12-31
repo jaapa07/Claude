@@ -1,6 +1,6 @@
 class_name CopyBoss
 extends BigBoss
-## O Copiador, com as duas caras (capítulo 18): "kellan", o amigo que luta com as páginas do jogador, e "copiador", o velho que segura a pena.
+## O vilão do mundo 2, com as duas caras (capítulo 18): "kellan", o amigo que luta com as páginas do jogador, e "copiador", o velho que segura a pena.
 ## Os dois aprendem: o mesmo tipo de golpe repetido passa a mal ferir, e ele o devolve em roxo. Golpe que ele não viu pega em cheio. Nunca pune quem é lento, só quem repete.
 
 const TROCA := {"tonto": "medo", "morre": "triste", "dano": "susto"}

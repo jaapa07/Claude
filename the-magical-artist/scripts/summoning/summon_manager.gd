@@ -23,7 +23,7 @@ static func ficha(pagina: String) -> SummonData:
 	if not _fichas.has(pagina): var a := "res://data/summons/%s.tres" % pagina; _fichas[pagina] = load(a) if ResourceLoader.exists(a) else null
 	return _fichas[pagina]
 
-## A que a Eira acabou de pintar, muito antes de ela cuidar do Sakray: pequena, torta e com medo.
+## A que a mãe do Sakray acabou de pintar, muito antes de ela cuidar do Sakray: pequena, torta e com medo.
 static func _primeira_onca() -> SummonData:
 	if not _fichas.has("primeira"):
 		var f: SummonData = (load("res://data/summons/onca.tres") as SummonData).duplicate(); f.titulo = "A primeira Onça"; f.descricao = "Saiu torta e treme de medo. Mesmo assim, fica na sua frente."; f.escala = 0.74; f.dano = 7.0; f.custo = 24.0; f.duracao = 14.0; f.descanso = 10.0; f.desenho = 1.1; _fichas.primeira = f

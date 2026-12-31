@@ -295,7 +295,8 @@ func recolhe() -> void:
 func entra_cena() -> void:
 	passeio.desce()
 	if _em_cena: return
-	_em_cena = true; Game.jogador.recolhe_especial(); Game.jogador.entra_em_cena(); Game.hud.tira_dica(); Game.hud.voz.encurta()
+	_em_cena = true; Game.jogador.recolhe_especial(); Game.jogador.entra_em_cena(); if Game.jogador.corpo.livro_solto.is_finite(): Game.jogador.corpo.livro_solto = Vector3.INF
+	Game.jogador.corpo.alvo_livro = 0.0; Game.jogador.corpo.livro.alvo_luz = 0.0; Game.hud.tira_dica(); Game.hud.voz.encurta()
 	recolhe()
 
 func sai_cena(seg := 1.0) -> void:
@@ -545,7 +546,8 @@ func explora() -> void:
 		await get_tree().physics_frame
 
 ## As que ainda estão fechadas e ele já sabe abrir.
-func para_abrir() -> Array: return fechaduras().values().filter(func(f: Node3D) -> bool: return not f.feita and f.pode())
+## O que falta abrir até onde este capítulo chega (a fase continua no seguinte).
+func para_abrir() -> Array: var ate: float = float((roteiro.get("depois", {}) as Dictionary).get("porta", INF)) + 4.0; return fechaduras().values().filter(func(f: Node3D) -> bool: return not f.feita and f.pode() and f.global_position.x < ate)
 
 func _guarda_aqui() -> void: if SaveManager.salva(Game.dados): Game.hud.salvou()
 

@@ -8,7 +8,7 @@ var _de := Vector3.ZERO
 var _al: InkEnemy
 var _cansa := 0.0
 
-var _treme := false                            # a primeira que a Eira pintou: pequena e com medo
+var _treme := false                            # a primeira que a mãe do Sakray pintou: pequena e com medo
 
 func _corpo() -> void: _treme = Game.quem == "mae"; corpo = JaguarBody.new(ficha.escala); add_child(corpo); mats = corpo.mats; cores(InkEnemy.AMIGO); corpo.toca("ruge", 0.05, 1.7); Sound.toca("ruge", -8.0, 1.9 if _treme else 1.35); muda("nasce")
 

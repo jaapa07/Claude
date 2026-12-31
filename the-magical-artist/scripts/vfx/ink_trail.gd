@@ -29,7 +29,7 @@ func _ready() -> void: global_transform = Transform3D.IDENTITY
 
 ## Estilos prontos: "tinta" (escura com borda azul), "luz" (branca), "corte" (sai branca da lâmina e esfria até virar tinta), "raio" (arma em voo), "sombra" (inimigos)
 func estilo(nome: String) -> InkTrail:
-	afila = 0.12; if Game.quem == "mae" and nome in ["tinta", "corte"]: nome = "claro_" + nome                     # a tinta da Eira é mais clara
+	afila = 0.12; if Game.quem == "mae" and nome in ["tinta", "corte"]: nome = "claro_" + nome                     # a tinta da mãe do Sakray é mais clara
 	match nome:
 		"corte": _cores(Color(0.95, 0.985, 1.0, 1.0), Color(0.16, 0.46, 1.0), Color(0.52, 0.88, 1.0), 1.05, 0.66); mat.set_shader_parameter("esfria", 1.0)
 		"luz": _cores(Color(0.93, 0.97, 1.0, 0.92), Color(0.55, 0.78, 1.0), Color(0.24, 0.50, 1.0), 1.0, 0.62)

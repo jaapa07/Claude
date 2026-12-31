@@ -138,7 +138,7 @@
 			{"tipo": "camera", "de": [210.0, 4.6, 17.0], "para": [218.0, 3.4, -8.0], "seg": 2.2, "fov": 48},
 			{"tipo": "fala", "quem": "menina", "texto": "Isso é uma montanha de papel."},
 			{"tipo": "fala", "quem": "dylan", "texto": "Montanha não respira."},
-			{"tipo": "fala", "quem": "sigrid", "texto": "É ele. O Copiador."},
+			{"tipo": "fala", "quem": "sigrid", "texto": "É ele. {copiador}."},
 			{"tipo": "fala", "quem": "kellan", "texto": "É grande o bastante para ser."},
 			{"tipo": "fala", "quem": "mapeiro", "texto": "Voto por voltar amanhã."},
 			{"tipo": "fala", "quem": "heroi", "texto": "Tem um livro caído na mão dele."},

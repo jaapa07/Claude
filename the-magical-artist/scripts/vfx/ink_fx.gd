@@ -3,7 +3,7 @@ extends Node3D
 ## Respingos, clarões, ondas no chão e tinta que volta para o livro. Tudo em lotes pequenos, reaproveitados.
 
 const AZUL := [Color("0a0f2e"), Color("3f8cff")]
-const CLARO := [Color("2f86c8"), Color("a5e6ff")]        # a tinta da Eira: a mesma água com menos azul
+const CLARO := [Color("2f86c8"), Color("a5e6ff")]        # a tinta da mãe do Sakray: a mesma água com menos azul
 const SOMBRA := [Color("14071f"), Color("b43cff")]
 const BRANCO := [Color("dfeaff"), Color("8fc4ff")]
 ## Numa luta são dezenas de respingos, clarões e ondas ao mesmo tempo. Cada tipo é um lote só, com o relógio no sombreador: uma chamada de desenho por tipo.

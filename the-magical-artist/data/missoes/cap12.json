@@ -53,7 +53,7 @@
 			{"tipo": "fala", "quem": "kellan", "texto": "O nariz está certo."},
 			{"tipo": "fala", "quem": "tinta", "texto": "Seis golpes seus, na mesma ordem. Quem viu você lutar?"},
 			{"tipo": "fala", "quem": "heroi", "texto": "Todo mundo que está aqui."},
-			{"tipo": "fala", "quem": "kellan", "texto": "O Copiador trabalha de noite. É o que dizem."},
+			{"tipo": "fala", "quem": "kellan", "texto": "{copiador} trabalha de noite. É o que dizem."},
 			{"tipo": "fala", "quem": "dylan", "texto": "Ele bate três vezes e dobra. Nunca espera."},
 			{"tipo": "voz", "quem": "menina", "texto": "Eu ia dizer isso!"},
 			{"tipo": "espera", "seg": 1.4},

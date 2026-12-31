@@ -38,13 +38,13 @@
 			{"tipo": "salvar"}
 		]},
 		{"id": "a_mao_do_mestre", "titulo": "A mão do mestre", "inicio": {"x": 42.0, "z": 0.4, "lado": 1, "noite": 0.0, "muro": 60.0}, "passos": [
+			{"tipo": "muro", "x": 79.0},
 			{"tipo": "musica", "nome": "triste", "seg": 1.4},
 			{"tipo": "objetivo", "texto": "Vá até o varal"},
 			{"tipo": "ir", "x": 48.0},
 			{"tipo": "cena", "nome": "shoji_voice", "x": 51.6, "z": -3.5, "falas": [["colega", "Você apagou de novo."], ["mae", "Estava feio."], ["colega", "Estava feio."], ["mae", "Você sempre repete o que eu digo?"], ["colega", "O que você diz. Sim. Ajuda a guardar."], ["mae", "E o seu, ficou bom?"], ["colega", "Ficou igual. O mestre diz que igual ainda não é bom."]]},
 			{"tipo": "objetivo", "texto": "Atravesse o varal"},
 			{"tipo": "apanha", "grupo": 2, "n": 4, "falas": {}},
-			{"tipo": "muro", "x": 79.0},
 			{"tipo": "ir", "x": 66.0},
 			{"tipo": "musica", "nome": "", "seg": 1.2},
 			{"tipo": "lugar", "nome": "O Jardim de Dentro", "linha": "onde ele corrige as folhas"},
@@ -54,6 +54,7 @@
 			{"tipo": "fala", "quem": "mestre", "texto": "Mostre."},
 			{"tipo": "objetivo", "texto": "Desenhe a curva"},
 			{"tipo": "cena", "nome": "master_hand", "x": 74.0, "y": 1.7, "desenho": "onca", "tracos": [[[-0.5, 0.12], [-0.3, 0.46], [0.08, 0.52], [0.4, 0.28], [0.42, -0.1], [0.14, -0.38], [-0.22, -0.46]]], "antes": [["mae", "Devagar. Não erra. Não erra."]], "meio": [["mae", "Parei no meio. Eu sempre paro no meio."], ["mestre", "Eu sei. É aí que ela vira bicho ou vira rabisco."], ["mestre", "De novo. Desta vez eu vou com você."]], "depois": [["mae", "É uma onça!"], ["mestre", "É a sua onça. Está torta. Não conserte."], ["mae", "Por quê?"], ["mestre", "Porque uma folha perfeita não precisa de ninguém."]]},
+			{"tipo": "pagina", "nome": "onca"},
 			{"tipo": "fala", "quem": "mestre", "texto": "Eu tive uma aluna mais nova que você. Ela desenhava o sol verde. Eu corrigi."},
 			{"tipo": "fala", "quem": "mae", "texto": "E ela?"},
 			{"tipo": "fala", "quem": "mestre", "texto": "Parou de desenhar o sol."},
@@ -63,12 +64,12 @@
 			{"tipo": "salvar"}
 		]},
 		{"id": "a_primeira_onca", "titulo": "A primeira Onça", "inicio": {"x": 76.0, "z": 0.4, "lado": 1, "noite": 0.0, "muro": 95.0}, "passos": [
+			{"tipo": "muro", "x": 113.6},
 			{"tipo": "musica", "nome": "triste", "seg": 1.4},
 			{"tipo": "objetivo", "texto": "Siga pelo corredor"},
 			{"tipo": "apanha", "grupo": 3, "n": 4, "falas": {}},
 			{"tipo": "ir", "x": 86.0},
 			{"tipo": "cena", "nome": "shoji_voice", "x": 90.0, "z": -3.4, "falas": [["colega", "Eu copiei a sua onça."], ["mae", "Ficou melhor do que a minha."], ["colega", "Do que a sua. Mas ela não olha para mim."], ["mae", "Você ficou com medo na curva?"], ["colega", "Eu não fiquei com nada. Acho que é isso."], ["mae", "Vem com a gente ver as lanternas."], ["colega", "As lanternas. Outro dia. O meu menino está me esperando."]]},
-			{"tipo": "muro", "x": 113.6},
 			{"tipo": "ir", "x": 99.6},
 			{"tipo": "lugar", "nome": "A Sala do Mestre", "linha": "a mesa está sempre posta para dois"},
 			{"tipo": "camera", "de": [104.0, 2.4, 9.0], "para": [107.0, 1.6, -2.0], "seg": 1.4, "fov": 42},
