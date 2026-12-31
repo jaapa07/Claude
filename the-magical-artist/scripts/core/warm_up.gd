@@ -98,6 +98,11 @@ func _prepara(capitulo: int) -> void:
 		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"]: continue
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
+	if capitulo == 9:                              # o Mestre das Máscaras e o Torvald
+		var casa := "res://assets/characters/mestre/"
+		for a: String in _nomes(casa, ".gdshader"): l[a] = _efeito.bind(cl, a)
+		for a: String in _nomes(casa, ".glb") + _nomes(casa, ".png"): l[a] = _traz.bind(cl, a)
+		for a: String in ["enemy_ai/mask_master_body", "npc/mask_father"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 	var i := 0; _dos_arquivos()
 	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
 	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
