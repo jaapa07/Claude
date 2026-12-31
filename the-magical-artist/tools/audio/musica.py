@@ -351,8 +351,24 @@ def amanhecer():
     return p.laco(filtra(p.toca(sala=0.8, eco=0.5), 'highpass', 40)), -19.5
 
 
+def deserto():
+    """O mar de areia: o tema devagar e aberto, na escala do vento (ré, mi bemol, sol, lá, si bemol). O koto pinga como gota que não chega ao chão, o shakuhachi chama de longe e, na segunda volta, as cordas são a maré que falta."""
+    p = Peca(72, 24, 71); p.canal('koto', 'koto', 96, 44, 70); p.canal('shaku', 'shakuhachi', 90, 80, 90); p.canal('cello', 'violoncelo', 84, 60, 75); p.canal('cor', 'cordas', 68, 64, 82); p.canal('harpa', 'harpa', 70, 88, 78); p.canal('baixo', 'pizz', 92, 60, 45); p.canal('taiko', 'taiko', 64, 64, 65)
+    R = ['D2', 'D2', 'Bb1', 'C2', 'D2', 'G2', 'Eb2', 'D2']; A = ['A3 D4 G4', 'A3 Eb4 G4', 'Bb3 D4 F4', 'G3 C4 Eb4', 'A3 D4 F4', 'Bb3 D4 G4', 'G3 Bb3 Eb4', 'A3 D4 A4']; k1 = 'D4:.5 A4:.5 D5:1 Eb5:.5 D5:1.5'; k2 = 'D4:.5 G4:.5 A4:1 Bb4:.5 A4:.5 G4:1'; k3 = 'Bb3:.5 F4:.5 Bb4:1 D5:.5 Bb4:1.5'; k4 = 'C4:.5 G4:.5 Eb5:1 D5:.5 C5:1.5'
+    p.linha('koto', 1, ' | '.join([k1, k2, k3, k4] * 6), 68, 1.4, acento=9)
+    p.linha('shaku', 5, 'A5:3 Bb5:.5 A5:.5 | G5:2.5 Eb5:1.5 | D5:4 | -:4 | A4:1.5 D5:.5 G5:2 | A5:3 G5:1 | Eb5:1.5 F5:.5 Eb5:2 | D5:4', 82, 1.0); p.linha('shaku', 17, 'D6:3 C6:.5 Bb5:.5 | A5:2 G5:2 | Bb5:3 A5:1 | G5:4 | A5:1.5 D5:.5 F5:2 | G5:2 Eb5:2 | D5:4 | -:4', 88, 1.0)
+    p.linha('cello', 13, 'D3:4 | Eb3:3 D3:1 | Bb2:4 | C3:3 D3:1 | A3:3 G3:1 | F3:2 Eb3:2 | D3:3 F3:1 | Eb3:4 | D3:4 | G3:3 F3:1 | Eb3:4 | D3:4', 78, 1.0)
+    for c in range(24):
+        i = c % 8; a = A[i].split(); p.poe('baixo', c * 4, 1.4, R[i], 70)
+        if c % 2: p.poe('baixo', c * 4 + 2.5, .8, nota(R[i]) + 7, 52)
+        if c >= 4: p.poe('cor', c * 4, 4, a, 40 if c < 12 else 54, .99)
+        if c >= 12: [p.poe('harpa', c * 4 + k * .5, .9, nota(a[[0, 1, 2, 1, 2, 1, 0, 2][k]]) + 12, 40 + (8 if k == 0 else 0)) for k in range(8)]
+    p.onda('cor', 11, [(16, 36), (32, 74), (47, 52), (56, 98), (72, 84), (80, 104), (95.6, 40)]); p.onda('shaku', 11, [(16, 40), (19, 104), (28, 60), (36, 108), (47, 40), (64, 70), (68, 116), (76, 84), (90, 60), (95, 26)]); p.grade('taiko', 9, 'x.........o.....', TAIKO, 54, vezes=16)
+    return p.laco(filtra(p.toca(sala=0.9, eco=0.64), 'highpass', 38)), -20.0
+
+
 if __name__ == '__main__':
-    todas = {'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0), 'mata': (mata, 2.6), 'cacada': (cacada, 3.0), 'toca': (toca, 2.6), 'matilha': (matilha, 3.0), 'cerco': (cerco, 3.0), 'festa_longe': (festa_longe, 1.6), 'festa': (festa, 2.2), 'danca': (danca, 2.4), 'castelo': (castelo, 2.6), 'mestre': (mestre, 3.0), 'amanhecer': (amanhecer, 2.6), 'palco': (palco, 3.0)}; total = 0
+    todas = {'deserto': (deserto, 2.6), 'exploracao': (exploracao, 3.2), 'triste': (triste, 2.6), 'combate': (combate, 3.0), 'chefe': (chefe, 3.0), 'noite': (noite, 2.6), 'noite_luta': (noite_luta, 3.0), 'mata': (mata, 2.6), 'cacada': (cacada, 3.0), 'toca': (toca, 2.6), 'matilha': (matilha, 3.0), 'cerco': (cerco, 3.0), 'festa_longe': (festa_longe, 1.6), 'festa': (festa, 2.2), 'danca': (danca, 2.4), 'castelo': (castelo, 2.6), 'mestre': (mestre, 3.0), 'amanhecer': (amanhecer, 2.6), 'palco': (palco, 3.0)}; total = 0
     for n in sys.argv[1:] or todas:
         x, alvo = todas[n][0](); x = x * 10 ** ((alvo - volume(x)) / 20); pico = np.abs(x).max(); x = teto(x); passo = np.abs(np.diff(x[:400], axis=0)).max(); t = grava('musica/' + n, x, todas[n][1]); total += t
         print('%-11s %5.1f s  %4.0f KB  %5.1f LUFS  pico %.2f  emenda %.4f (passo normal ali: %.4f)' % (n, len(x) / TAXA, t / 1024, volume(x), pico, np.abs(x[0] - x[-1]).max(), passo), flush=True)

@@ -315,6 +315,17 @@ def folhas(): s = .55; g = np.interp(tempo(s), np.linspace(0, s, 70), R.uniform(
 
 def tambor(): return eco(soma(.95, [(baque(128, 58, .80, .20, 3.0), 0, 1), (modal(.5, [92, 147, 211], [.22, .12, .07], [1, .5, .3]), 0, .7), (varre(branco(.09), 1500, .9) * cai(.09, .02), 0, .5)]), .9, .25, 2000), -13      # o tambor da festa
 
+# ---------------------------------------------------------------- o deserto (capítulo 10)
+def aldrava(): return eco(soma(.7, [(modal(.55, [293.7, 587.3, 1108.7, 1661.2], [.20, .13, .07, .04], [1, .6, .35, .2]), 0, .8), (baque(170, 92, .16, .04), 0, .9), (varre(branco(.05), 2400, 1.0) * cai(.05, .012), 0, .5)]), .7, .22, 2600), -15      # a argola batendo no papiro grosso
+def responde(): return eco(soma(.6, [(baque(140, 74, .20, .05), 0, 1.0), (modal(.35, [196, 293.7], [.10, .06], [1, .4]), 0, .4), (cerdas(.18, 500, 1400, 160), .02, .25)]), 1.1, .45, 1100), -18      # do outro lado da porta: abafado
+def seca(): s = .9; g = np.interp(tempo(s), np.linspace(0, s, 90), R.uniform(0, 1, 90) ** 2.2); return soma(s, [(varre(branco(s), desliza(s, 2600, 6200), 1.4) * g * curva(s, [(0, 0), (.08, 1), (.5, .5), (s, 0)]), 0, 1.2), (gotas(.6, 9, 900, 2400), .05, .30)]), -25      # a tinta que o sol bebe
+def toldo(): return eco(soma(1.0, [(sopro(.42, 420, 1500, 700, 1.2, .5, 1.1), 0, 1.0), (baque(150, 70, .16, .05), .30, .9), (cerdas(.45, 900, 3200, 260), .04, .45), (varre(branco(.10), 1500, .9) * cai(.10, .03), .31, .7), (modal(.5, [440, 587.3], [.14, .10], [.7, .5]), .34, .25)]), .6, .20), -15      # o pano enche de vento e estala
+def areia(): s = .75; g = np.interp(tempo(s), np.linspace(0, s, 130), R.uniform(.3, 1, 130)); return soma(s, [(varre(branco(s), desliza(s, 3400, 1300), .8) * g * curva(s, [(0, 0), (.07, 1), (.30, .6), (s, 0)]), 0, 1.3), (varre(branco(s), 5200, 1.0) * g * cai(s, .16, .02), 0, .4)]), -19      # cavar, ou alguém saindo de baixo dela
+def raspa(): s = .95; g = np.interp(tempo(s), np.linspace(0, s, 46), R.uniform(.25, 1, 46)); return eco(soma(s, [(varre(branco(s), desliza(s, 700, 1700), 2.4) * g * curva(s, [(0, 0), (.15, 1), (.7, .8), (s, 0)]), 0, 1.2), (garganta(s, desliza(s, 62, 48), 18, .5) * curva(s, [(0, 0), (.3, 1), (s, 0)]), 0, .35)]), .9, .30, 1600), -20      # uma mão enorme passando na duna
+def onda_longe():
+    s = 4.6; vai = curva(s, [(0, 0), (1.3, .55), (1.9, 1), (2.6, .55), (s, 0)], 1.2); return eco(soma(s, [(varre(marrom(s) * 3 + branco(s) * .35, curva(s, [(0, 260), (1.9, 900), (s, 300)]), .8) * vai, 0, 1.1), (varre(branco(s), curva(s, [(0, 1800), (2.0, 3600), (s, 1500)]), .7) * curva(s, [(0, 0), (1.7, 0), (2.1, 1), (3.4, .25), (s, 0)]), 0, .22)]), 1.2, .35, 1500), -21      # onda quebrando debaixo da areia
+def concha(): return eco(soma(1.6, [(modal(1.5, [587.3, 880, 1318.5, 1760], [.50, .38, .24, .14], [1, .55, .3, .15]), 0, .7), (varre(branco(1.4), desliza(1.4, 900, 1500), 6.0) * curva(1.4, [(0, 0), (.4, 1), (1.4, 0)]), .05, .5)]), 1.2, .35), -19
+
 SAI = {'apagao': 'sopro'}                                                                      # "sopro" já é uma ferramenta deste arquivo
 NOMES = [k for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('tempo', 'branco', 'marrom', 'curva', 'cai', 'varre', 'seno', 'desliza', 'soma', 'eco', 'modal', 'gota', 'gotas', 'caco', 'pedras', 'sopro', 'baque', 'cerdas', 'garganta', 'folheada', 'rasgo', 'pronto', 'no_celular', '_forte', '_svf')]
 
