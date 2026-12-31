@@ -66,7 +66,7 @@ def _segura(m, L, x=.105, y=.905, z=.405, dy=0, dz=0):
 def montado(E):
     """Jóquei: o quadril boia, os joelhos comem o tranco, a cabeça viaja quase reta. O corpo dele chega um instante depois do dela."""
     m = Mov(E, GAL, True); f = m.t / m.dur; c = lambda a, k=1: np.cos(PI2 * k * (f - a))
-    m.quadril(y=.045 + .020 * c(.02) + .010 * c(.52, 2), z=-.055 + .022 * c(.55), x=.006 * c(.1), incl=20 + 4.5 * c(.62), giro=1.5 * c(.05), tomba=-1.8 * c(.05)); m.tronco(incl=24 + 5 * c(.72), giro=-2.5 * c(.05), tomba=2 * c(.1), atraso=2); m.olha(incl=5 + 2.0 * c(.80), giro=0, tomba=.8 * c(.1)); _assenta(m, atras=-.07 + .010 * c(.6), sobe=.03, pt=4 * c(.7))
+    m.quadril(y=.028 + .020 * c(.02) + .010 * c(.52, 2), z=-.030 + .022 * c(.55), x=.006 * c(.1), incl=16 + 4.0 * c(.62), giro=1.5 * c(.05), tomba=-1.8 * c(.05)); m.tronco(incl=27 + 5 * c(.72), giro=-2.5 * c(.05), tomba=2 * c(.1), atraso=2); m.olha(incl=5 + 2.0 * c(.80), giro=0, tomba=.8 * c(.1)); _assenta(m, atras=-.07 + .010 * c(.6), sobe=.03, pt=4 * c(.7))
     for L in 'RL': _segura(m, L, dy=.012 * c(.75), dz=.014 * c(.66))
     return m
 
@@ -104,7 +104,10 @@ def _menino():
         for q in x.get('children', []): pai[q] = i
     nome = {i: x['name'] for i, x in enumerate(j['nodes'])}; os_ = [i for i in nome if nome[i] in ('root', 'hips', 'spine', 'chest', 'head', 'arm_R', 'fore_R', 'arm_L', 'fore_L')]
     def g(i): t = np.array(j['nodes'][i].get('translation', (0, 0, 0)), float); return t + (g(pai[i]) if i in pai else 0)
-    ordem = sorted(os_, key=lambda i: ('root', 'hips', 'spine', 'chest', 'head', 'arm_R', 'fore_R', 'arm_L', 'fore_L').index(nome[i])); return ({nome[i]: g(i) for i in ordem}, {nome[i]: nome[pai[i]] if nome[i] != 'root' else None for i in ordem}, [nome[i] for i in ordem], {})
+    def acima(i):                                                                                 # os ossos que só trocam de braço ("cruz") ficam de fora
+        while pai[i] not in os_: i = pai[i]
+        return nome[pai[i]]
+    ordem = sorted(os_, key=lambda i: ('root', 'hips', 'spine', 'chest', 'head', 'arm_R', 'fore_R', 'arm_L', 'fore_L').index(nome[i])); return ({nome[i]: g(i) for i in ordem}, {nome[i]: acima(i) if nome[i] != 'root' else None for i in ordem}, [nome[i] for i in ordem], {})
 
 def garupa(E, ri=0.):
     m = Mov(E, GAL * (3 if ri else 1), True); v = 3 if ri else 1; f = m.t / m.dur * v; c = lambda a, k=1: np.cos(PI2 * k * (f - a)); g = np.cos(PI2 * 8 / v * f)

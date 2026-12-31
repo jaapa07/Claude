@@ -17,6 +17,7 @@ var alvo_pena := 0.0
 var alvo_livro := 0.0:
 	set(v): alvo_livro = v; if livro: livro.alvo = v
 var livro_solto := Vector3.INF           # posição livre do livro (golpe especial); INF = sobre a palma
+var segura := Callable()                       # montado: quem carrega o Sakray põe as mãos dele no lugar (JaguarMount)
 var olhar := Vector3.INF               # ponto do mundo para onde a cabeça se vira
 var pincel := Vector3.INF              # ponto do mundo que a mão direita persegue enquanto ele pinta
 var pincel_meio := Vector3.INF         # centro da pintura: o braço exagera o caminho em volta dele, como um maestro
@@ -119,7 +120,7 @@ func reinicia_molas() -> void:
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.05)
 	if dt <= 0.0: return
-	_tempo += dt; _olha(dt); _inclina(dt); mix.atualiza(dt); _pincela()
+	_tempo += dt; _olha(dt); _inclina(dt); mix.atualiza(dt); _pincela(); if segura.is_valid(): segura.call()
 	var mundo := skel.global_transform; var esc := PackedVector3Array(); var rs := PackedFloat32Array()
 	for c: Array in _corpo: esc.append(mundo * (skel.get_bone_global_pose(c[0]) * (c[1] as Vector3))); rs.append(float(c[2]) * global_transform.basis.get_scale().x)
 	_costas = lerpf(_costas, 1.0 if global_transform.basis.z.x >= 0.0 else -1.0, 1.0 - exp(-dt * 6.0))                      # o vento sempre chega de frente: a capa voa para trás dele, nunca por cima do braço

@@ -7,7 +7,8 @@ extends Node3D
 const TAM := 1.36
 const GALOPE := 9.0                             # m/s em que a pata não escorrega
 const PASSO := 1.55
-const LOMBO := {"heroi": [Vector3(0, 0.235, 0.035), 0.80], "menino": [Vector3(-0.105, 0.265, -0.385), 0.60]}      # onde se senta (a partir do osso da coluna) e a altura disso em quem senta
+const LOMBO := {"heroi": [Vector3(0, 0.175, 0.075), 0.80], "menino": [Vector3(-0.075, 0.225, -0.030), 0.60]}      # onde se senta (o Sakray a partir do osso da coluna, o menino a partir do quadril dela) e a altura disso em quem senta
+const PELO := {"longe": Vector3(0.085, 0.235, 0.17), "perto": Vector3(0.075, 0.25, 0.02)}      # onde a mão agarra, a partir do osso do peito: no galope lá na frente, no passo perto do corpo
 static var _dados := {}
 var corpo: JaguarBody
 var heroi: PlayerController
@@ -22,6 +23,8 @@ var pinta := false                              # a mão direita solta o pelo e 
 var some := 0.0
 var _incl := 0.0
 var _dobra := 0.0
+var _maos := {}                                 # "L" e "R": onde cada punho dele segura, no espaço dele
+var _w := {"L": 1.0, "R": 1.0}
 var _t := 0.0
 var _voo := 0.0
 var _voo_d := 1.0
@@ -81,29 +84,53 @@ static func ensina(mix: PoseMixer) -> void:
 static func senta(m: MeshInstance3D) -> Mesh:
 	if _sentado: return _sentado
 	var a := (m.mesh as ArrayMesh).surface_get_arrays(0); var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]; var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var fora := _dos_bracos(m, a)
 	for i in v.size():
-		var p := v[i]; if p.y > 0.70 or absf(p.x) > 0.20 and p.y > 0.46: continue
+		var p := v[i]; if fora[i] == 1 or p.y > 0.70 or absf(p.x) > 0.20 and p.y > 0.46: continue
 		var l := signf(p.x) if p.x != 0.0 else 1.0; var w := smoothstep(0.70, 0.56, p.y); var meio := smoothstep(0.0, 0.05, absf(p.x)); var q := Vector3(l * 0.075, 0.62, -0.02); var j := Vector3(l * 0.10, 0.34, -0.01)
 		var coxa := Basis.from_euler(Vector3(-1.02, l * 0.62, l * 0.30), EULER_ORDER_YXZ); var canela := Basis.from_euler(Vector3(0.36, l * 0.30, l * 0.10), EULER_ORDER_YXZ); var u := smoothstep(0.40, 0.29, p.y)
 		var na_coxa := q + Basis.IDENTITY.slerp(coxa, w * lerpf(0.75, 1.0, meio)) * (p - q); var na_canela := q + coxa * (j - q) + canela * (p - j); v[i] = na_coxa.lerp(na_canela, u); n[i] = (Basis.IDENTITY.slerp(coxa, w) * n[i]).lerp(canela * n[i], u).normalized()
 	a[Mesh.ARRAY_VERTEX] = v; a[Mesh.ARRAY_NORMAL] = n; var r := ArrayMesh.new(); r.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); r.surface_set_material(0, m.mesh.surface_get_material(0)); _sentado = r; return r
 
+## Os braços soltos do menino pendem na altura das coxas: não podem dobrar junto com elas.
+static func _dos_bracos(m: MeshInstance3D, a: Array) -> PackedByteArray:
+	var r := PackedByteArray(); var nv := (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size(); r.resize(nv); var s := m.get_node(m.skeleton) as Skeleton3D; var o: PackedInt32Array = a[Mesh.ARRAY_BONES]; var w: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]; var k := o.size() / nv; var sao := {}
+	for i in m.skin.get_bind_count():
+		var b := s.find_bone(m.skin.get_bind_name(i)) if m.skin.get_bind_name(i) != &"" else m.skin.get_bind_bone(i)
+		while b >= 0:
+			if s.get_bone_name(b) in ["solto", "cruz"]: sao[i] = true
+			b = s.get_bone_parent(b)
+	for i in nv: for q in k: if w[i * k + q] > 0.5 and sao.has(o[i * k + q]): r[i] = 1
+	return r
+
+## Dois ossos até um ponto (no espaço do esqueleto). A mão guarda a direção que tinha.
+static func alcanca(s: Skeleton3D, ossos: Array, alvo: Vector3, polo: Vector3, peso := 1.0) -> void:
+	if peso <= 0.001: return
+	var a := s.get_bone_global_pose(ossos[0]).origin; var b := s.get_bone_global_pose(ossos[1]).origin; var h := s.get_bone_global_pose(ossos[2]); var c := h.origin; var l1 := a.distance_to(b); var l2 := b.distance_to(c)
+	var m := c.lerp(alvo, peso); var d := clampf(a.distance_to(m), absf(l1 - l2) + 0.01, (l1 + l2) * 0.985); var u := (m - a).normalized(); m = a + u * d; var k := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
+	var p := (b - a).normalized().lerp(polo.normalized(), 0.6 * peso); p = (p - u * p.dot(u)).normalized(); var cot := a + u * l1 * k + p * l1 * sqrt(1.0 - k * k)
+	_vira(s, ossos[0], b - a, cot - a); b = s.get_bone_global_pose(ossos[1]).origin; c = s.get_bone_global_pose(ossos[2]).origin; _vira(s, ossos[1], c - b, m - b)
+	s.set_bone_pose_rotation(ossos[2], (s.get_bone_global_pose(ossos[1]).basis.get_rotation_quaternion().inverse() * h.basis.get_rotation_quaternion()).normalized())
+
+static func _vira(s: Skeleton3D, o: int, de: Vector3, para: Vector3) -> void:
+	var q := Quaternion(de.normalized(), para.normalized()); var g := s.get_bone_global_pose(o).basis.get_rotation_quaternion(); var pai := s.get_bone_global_pose(s.get_bone_parent(o)).basis.get_rotation_quaternion(); s.set_bone_pose_rotation(o, (pai.inverse() * q * g).normalized())
+
 # ---------------------------------------------------------------- quem sobe e quem desce
 func sobe(j: PlayerController, com: Villager = null) -> void:
 	heroi = j; ensina(j.corpo.mix); j.set_physics_process(false); j.velocity = Vector3.ZERO; if j.estado != PlayerController.CENA: j.entra_em_cena()
 	j.corpo.solta_gesto(); j.corpo.mix.alvo_corpo = 0.0; if com: poe_menino(com)
-	modo = ""; _segura_quem()
+	modo = ""; j.corpo.segura = _agarra; _segura_quem()
 
 func poe_menino(v: Villager) -> void:
-	menino = v; v.na_garupa = true; v.segue(0.0); v.visible = true; var ms := InkMaterials.malhas(v.modelo); _malha_dele = ms[0].mesh; v.poe_sombra(false); ms[0].mesh = senta(ms[0]); v.modelo.position = Vector3.ZERO; v.modelo.rotation = Vector3.ZERO; _poe_clipes(v.ap, v.skel, dados().menino, ["garupa", "garupa_ri"]); v._clip = ""
+	menino = v; v.na_garupa = true; v.segue(0.0); v.visible = true; var ms := InkMaterials.malhas(v.modelo); _malha_dele = ms[0].mesh; v.poe_sombra(false); ms[0].mesh = senta(ms[0]); v.modelo.position = Vector3.ZERO; v.modelo.rotation = Vector3.ZERO; _poe_clipes(v.ap, v.skel, dados().menino, ["garupa", "garupa_ri"]); v._clip = ""; v.ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 
 func desce_menino(p: Vector3, l := -1.0) -> void:
 	if menino == null: return
-	var v := menino; menino = null; var mi := InkMaterials.malhas(v.modelo)[0]; mi.mesh = _malha_dele; v.na_garupa = false; v.poe_sombra(true); v.rotation = Vector3.ZERO; v._clip = ""; v.toca("parado", 0.0); v.poe(p, l)
+	var v := menino; menino = null; var mi := InkMaterials.malhas(v.modelo)[0]; mi.mesh = _malha_dele; v.ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE; v.na_garupa = false; v.poe_sombra(true); v.rotation = Vector3.ZERO; v._clip = ""; v.toca("parado", 0.0); v.poe(p, l)
 
 func desce(p: Vector3) -> void:
 	var j := heroi; heroi = null; if j == null: return
-	j.corpo.rotation = Vector3(0, j.corpo.rotation.y, 0); j.corpo.position = Vector3.ZERO; j.set_physics_process(true); j.aparece(p, lado); j.corpo.base("pousar", 0.12)
+	j.corpo.segura = Callable(); j.corpo.olhar = Vector3.INF; j.corpo.rotation = Vector3(0, j.corpo.rotation.y, 0); j.corpo.position = Vector3.ZERO; j.set_physics_process(true); j.aparece(p, lado); j.corpo.base("pousar", 0.12)
 
 # ---------------------------------------------------------------- o que ela faz
 ## v em m/s. Abaixo de 3 ela anda; acima, galopa.
@@ -157,6 +184,20 @@ func _senta(_dt: float) -> void:
 	var s := corpo.skel; var gt := s.global_transform; var col := gt * s.get_bone_global_pose(_i_col); var a := gt * s.get_bone_global_pose(_i_quad).origin; var b := gt * s.get_bone_global_pose(_i_peito).origin; var d := (b - a).normalized(); var pit := -asin(clampf(d.y, -1.0, 1.0)) + 0.05
 	var nivel := Basis(Vector3.UP, yaw)
 	if heroi:
-		_posto(heroi.corpo.mix, modo); var onde: Array = LOMBO.heroi; var base := nivel * Basis(Vector3.RIGHT, pit * 0.55); var p := col * (onde[0] as Vector3) - base * Vector3(0, onde[1], 0); heroi.global_position = p; heroi.corpo.global_basis = base; heroi.lado = lado; heroi._yaw = yaw
+		_posto(heroi.corpo.mix, modo); var onde: Array = LOMBO.heroi; var base := nivel * Basis(Vector3.RIGHT, pit * 0.55); var p := col * (onde[0] as Vector3) - base * Vector3(0, onde[1], 0); heroi.global_position = p; heroi.corpo.global_basis = base; heroi.lado = lado; heroi._yaw = yaw; var pe := gt * s.get_bone_global_pose(_i_peito); var inv := heroi.corpo.skel.global_transform.affine_inverse()
+		var corre := modo in ["galope", "voo", "freia"]; var pelo: Vector3 = PELO.longe if corre else PELO.perto
+		for q: String in ["L", "R"]: var x := 1.0 if q == "L" else -1.0; _w[q] = move_toward(_w[q], 0.0 if q == "R" and (pinta or not corre) else 1.0, _dt * 5.0); var al: Vector3 = inv * (pe * (pelo * Vector3(x, 1, 1))); _maos[q] = al if not _maos.has(q) else (_maos[q] as Vector3).lerp(al, 1.0 - exp(-_dt * 22.0))
+		if heroi.corpo.pincel == Vector3.INF: heroi.corpo.olhar = heroi.global_position + Vector3(lado * 5.0, 1.75, 4.2)      # olha para onde vai, um pouco para a câmera
 	if menino:
-		var onde: Array = LOMBO.menino; _dobra = lerpf(_dobra, 0.55 if baixa else 0.0, 1.0 - exp(-_dt * 14.0)); var base := nivel * Basis(Vector3.BACK, 0.13 * lado) * Basis(Vector3.RIGHT, pit * 0.7 + _dobra); menino.global_transform = Transform3D(base, col * ((onde[0] as Vector3) * Vector3(lado, 1, 1)) - base * Vector3(0, onde[1], 0)); menino.toca("garupa_ri" if ri > 0.0 else "garupa", 0.25)
+		var onde: Array = LOMBO.menino; _dobra = lerpf(_dobra, 0.55 if baixa else 0.0, 1.0 - exp(-_dt * 14.0)); var base := nivel * Basis(Vector3.BACK, 0.13 * lado) * Basis(Vector3.RIGHT, pit * 0.7 + _dobra); menino.global_transform = Transform3D(base, gt * s.get_bone_global_pose(_i_quad) * ((onde[0] as Vector3) * Vector3(lado, 1, 1)) - base * Vector3(0, onde[1], 0)); menino.toca("garupa_ri" if ri > 0.0 else "garupa", 0.25); menino.ap.advance(_dt); _abraca()
+
+## As mãos dele no pelo dela, depois que o corpo dele já tem a pose do quadro (chamado por HeroBody).
+func _agarra() -> void:
+	if heroi == null or _maos.is_empty(): return
+	var s := heroi.corpo.skel; for q: String in ["L", "R"]: alcanca(s, [s.find_bone("arm_" + q), s.find_bone("fore_" + q), s.find_bone("hand_" + q)], _maos[q], Vector3(0.9 if q == "L" else -0.9, -0.5, -0.5), _w[q])
+
+## O menino vai agarrado na cintura do Sakray; rindo, ele solta uma das mãos.
+func _abraca() -> void:
+	var s := menino.skel; var i := s.find_bone("ombro_R"); if i < 0 or heroi == null: return
+	menino._poe_bracos(false); var h := heroi.corpo.skel; var cint := h.global_transform * h.get_bone_global_pose(h.find_bone("spine")); var inv := s.global_transform.affine_inverse()
+	for q: String in ["L", "R"]: var x := 1.0 if q == "L" else -1.0; alcanca(s, [s.find_bone("ombro_" + q), s.find_bone("ante_" + q), s.find_bone("mao_" + q)], inv * (cint * Vector3(x * 0.15, 0.03, -0.03)), Vector3(x, -0.6, -0.2), 1.0)
