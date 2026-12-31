@@ -101,6 +101,29 @@ func _espelha(c: Dictionary, par: PackedInt32Array) -> Dictionary:
 	for k in h.size(): h[k].x = -h[k].x
 	return {"dur": c.dur, "n": c.n, "rot": l, "h": h, "ciclo": c.ciclo}
 
+## Movimentos que vêm de um arquivo de dados, e não do modelo. Os de mesmo nome tomam o lugar dos antigos. Uma vez por jogo.
+func ensina(d: Dictionary) -> void:
+	for n: String in d:
+		var c: Dictionary = d[n]; var k: int = c.n; var l: Array = []; var h := PackedVector3Array()
+		for b in ossos:
+			var q: Array[Quaternion] = []; q.resize(k); q.fill(Quaternion.IDENTITY); var r: Array = c.rot.get(skel.get_bone_name(b), [])
+			if not r.is_empty(): for i in k: q[i] = Quaternion(r[i * 4], r[i * 4 + 1], r[i * 4 + 2], r[i * 4 + 3]).normalized()
+			l.append(q)
+		for v: Array in c.h: h.append(Vector3(v[0], v[1], v[2]))
+		clips[n] = {"dur": float(c.dur), "n": k, "rot": l, "h": h, "ciclo": bool(c.ciclo)}
+
+## Dois ossos até um ponto (no espaço do esqueleto). A mão guarda a direção que tinha.
+static func alcanca(s: Skeleton3D, ossos: Array, alvo: Vector3, polo: Vector3, peso := 1.0) -> void:
+	if peso <= 0.001: return
+	var a := s.get_bone_global_pose(ossos[0]).origin; var b := s.get_bone_global_pose(ossos[1]).origin; var h := s.get_bone_global_pose(ossos[2]); var c := h.origin; var l1 := a.distance_to(b); var l2 := b.distance_to(c)
+	var m := c.lerp(alvo, peso); var d := clampf(a.distance_to(m), absf(l1 - l2) + 0.01, (l1 + l2) * 0.985); var u := (m - a).normalized(); m = a + u * d; var k := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
+	var p := (b - a).normalized().lerp(polo.normalized(), 0.6 * peso); p = (p - u * p.dot(u)).normalized(); var cot := a + u * l1 * k + p * l1 * sqrt(1.0 - k * k)
+	_vira(s, ossos[0], b - a, cot - a); b = s.get_bone_global_pose(ossos[1]).origin; c = s.get_bone_global_pose(ossos[2]).origin; _vira(s, ossos[1], c - b, m - b)
+	s.set_bone_pose_rotation(ossos[2], (s.get_bone_global_pose(ossos[1]).basis.get_rotation_quaternion().inverse() * h.basis.get_rotation_quaternion()).normalized())
+
+static func _vira(s: Skeleton3D, o: int, de: Vector3, para: Vector3) -> void:
+	var q := Quaternion(de.normalized(), para.normalized()); var g := s.get_bone_global_pose(o).basis.get_rotation_quaternion(); var pai := s.get_bone_global_pose(s.get_bone_parent(o)).basis.get_rotation_quaternion(); s.set_bone_pose_rotation(o, (pai.inverse() * q * g).normalized())
+
 func duracao(nome: String) -> float: return clips[nome].dur if clips.has(nome) else 0.0
 
 ## Troca o movimento de um canal.

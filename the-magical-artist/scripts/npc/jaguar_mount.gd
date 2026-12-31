@@ -71,14 +71,7 @@ static func _caminho(de: Node, ate: Node) -> String:
 ## O Sakray aprende a montar: os movimentos entram junto dos dele, uma vez por jogo.
 static func ensina(mix: PoseMixer) -> void:
 	if mix.clips.has("montado"): return
-	for n: String in dados().heroi:
-		var c: Dictionary = dados().heroi[n]; var k: int = c.n; var l: Array = []; var h := PackedVector3Array()
-		for b in mix.ossos:
-			var q: Array[Quaternion] = []; q.resize(k); q.fill(Quaternion.IDENTITY); var r: Array = c.rot.get(mix.skel.get_bone_name(b), [])
-			if not r.is_empty(): for i in k: q[i] = Quaternion(r[i * 4], r[i * 4 + 1], r[i * 4 + 2], r[i * 4 + 3]).normalized()
-			l.append(q)
-		for v: Array in c.h: h.append(Vector3(v[0], v[1], v[2]))
-		mix.clips[n] = {"dur": float(c.dur), "n": k, "rot": l, "h": h, "ciclo": bool(c.ciclo)}
+	mix.ensina(dados().heroi)
 
 ## O corpo do menino sentado: a mesma malha, com as pernas abertas sobre o lombo. Feita uma vez, no carregamento.
 static func senta(m: MeshInstance3D) -> Mesh:
@@ -102,18 +95,6 @@ static func _dos_bracos(m: MeshInstance3D, a: Array) -> PackedByteArray:
 			b = s.get_bone_parent(b)
 	for i in nv: for q in k: if w[i * k + q] > 0.5 and sao.has(o[i * k + q]): r[i] = 1
 	return r
-
-## Dois ossos até um ponto (no espaço do esqueleto). A mão guarda a direção que tinha.
-static func alcanca(s: Skeleton3D, ossos: Array, alvo: Vector3, polo: Vector3, peso := 1.0) -> void:
-	if peso <= 0.001: return
-	var a := s.get_bone_global_pose(ossos[0]).origin; var b := s.get_bone_global_pose(ossos[1]).origin; var h := s.get_bone_global_pose(ossos[2]); var c := h.origin; var l1 := a.distance_to(b); var l2 := b.distance_to(c)
-	var m := c.lerp(alvo, peso); var d := clampf(a.distance_to(m), absf(l1 - l2) + 0.01, (l1 + l2) * 0.985); var u := (m - a).normalized(); m = a + u * d; var k := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
-	var p := (b - a).normalized().lerp(polo.normalized(), 0.6 * peso); p = (p - u * p.dot(u)).normalized(); var cot := a + u * l1 * k + p * l1 * sqrt(1.0 - k * k)
-	_vira(s, ossos[0], b - a, cot - a); b = s.get_bone_global_pose(ossos[1]).origin; c = s.get_bone_global_pose(ossos[2]).origin; _vira(s, ossos[1], c - b, m - b)
-	s.set_bone_pose_rotation(ossos[2], (s.get_bone_global_pose(ossos[1]).basis.get_rotation_quaternion().inverse() * h.basis.get_rotation_quaternion()).normalized())
-
-static func _vira(s: Skeleton3D, o: int, de: Vector3, para: Vector3) -> void:
-	var q := Quaternion(de.normalized(), para.normalized()); var g := s.get_bone_global_pose(o).basis.get_rotation_quaternion(); var pai := s.get_bone_global_pose(s.get_bone_parent(o)).basis.get_rotation_quaternion(); s.set_bone_pose_rotation(o, (pai.inverse() * q * g).normalized())
 
 # ---------------------------------------------------------------- quem sobe e quem desce
 func sobe(j: PlayerController, com: Villager = null) -> void:
@@ -194,10 +175,10 @@ func _senta(_dt: float) -> void:
 ## As mãos dele no pelo dela, depois que o corpo dele já tem a pose do quadro (chamado por HeroBody).
 func _agarra() -> void:
 	if heroi == null or _maos.is_empty(): return
-	var s := heroi.corpo.skel; for q: String in ["L", "R"]: alcanca(s, [s.find_bone("arm_" + q), s.find_bone("fore_" + q), s.find_bone("hand_" + q)], _maos[q], Vector3(0.9 if q == "L" else -0.9, -0.5, -0.5), _w[q])
+	var s := heroi.corpo.skel; for q: String in ["L", "R"]: PoseMixer.alcanca(s, [s.find_bone("arm_" + q), s.find_bone("fore_" + q), s.find_bone("hand_" + q)], _maos[q], Vector3(0.9 if q == "L" else -0.9, -0.5, -0.5), _w[q])
 
 ## O menino vai agarrado na cintura do Sakray; rindo, ele solta uma das mãos.
 func _abraca() -> void:
 	var s := menino.skel; var i := s.find_bone("ombro_R"); if i < 0 or heroi == null: return
 	menino._poe_bracos(false); var h := heroi.corpo.skel; var cint := h.global_transform * h.get_bone_global_pose(h.find_bone("spine")); var inv := s.global_transform.affine_inverse()
-	for q: String in ["L", "R"]: var x := 1.0 if q == "L" else -1.0; alcanca(s, [s.find_bone("ombro_" + q), s.find_bone("ante_" + q), s.find_bone("mao_" + q)], inv * (cint * Vector3(x * 0.15, 0.03, -0.03)), Vector3(x, -0.6, -0.2), 1.0)
+	for q: String in ["L", "R"]: var x := 1.0 if q == "L" else -1.0; PoseMixer.alcanca(s, [s.find_bone("ombro_" + q), s.find_bone("ante_" + q), s.find_bone("mao_" + q)], inv * (cint * Vector3(x * 0.15, 0.03, -0.03)), Vector3(x, -0.6, -0.2), 1.0)

@@ -17,6 +17,7 @@ var alvo_pena := 0.0
 var alvo_livro := 0.0:
 	set(v): alvo_livro = v; if livro: livro.alvo = v
 var livro_solto := Vector3.INF           # posição livre do livro (golpe especial); INF = sobre a palma
+var peso: RefCounted = preload("res://scripts/player/body_weight.gd").new()      # inclinação, pouso e fôlego
 var segura := Callable()                       # montado: quem carrega o Sakray põe as mãos dele no lugar (JaguarMount)
 var olhar := Vector3.INF               # ponto do mundo para onde a cabeça se vira
 var pincel := Vector3.INF              # ponto do mundo que a mão direita persegue enquanto ele pinta
@@ -50,7 +51,8 @@ var _tempo := 0.0
 
 func _ready() -> void:
 	var o: Node3D = MODELO.instantiate(); add_child(o); skel = o.find_children("*", "Skeleton3D", true, false)[0]; var ap: AnimationPlayer = o.find_children("*", "AnimationPlayer", true, false)[0]
-	mix = PoseMixer.new(skel, ap, "sakray"); ap.queue_free(); mix.tocar(mix.base, "loco", 0.001)
+	mix = PoseMixer.new(skel, ap, "sakray"); ap.queue_free(); if not mix.clips.has("frear"): mix.ensina(JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_gestos.json")))
+	mix.tocar(mix.base, "loco", 0.001)
 	var cor: Texture2D = load("res://assets/characters/sakray/sakray_cor.png"); var ros: Texture2D = load("res://assets/characters/sakray/sakray_rosto.png"); _h_c = skel.find_bone("head")
 	for m in InkMaterials.malhas(o):
 		m.extra_cull_margin = 2.0
@@ -114,13 +116,14 @@ func sopra(v: Vector3) -> void: _sopro = v
 
 func reinicia_molas() -> void:
 	for m in _molas: m.reinicia()
+	peso.reinicia()
 	_livro_p = Vector3.INF
 
 # ---------------------------------------------------------------- quadro a quadro
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.05)
 	if dt <= 0.0: return
-	_tempo += dt; _olha(dt); _inclina(dt); mix.atualiza(dt); _pincela(); if segura.is_valid(): segura.call()
+	_tempo += dt; _olha(dt); _inclina(dt); mix.atualiza(dt); peso.passa(dt, self, skel, not segura.is_valid() and _w_pincel <= 0.0); _pincela(); if segura.is_valid(): segura.call()
 	var mundo := skel.global_transform; var esc := PackedVector3Array(); var rs := PackedFloat32Array()
 	for c: Array in _corpo: esc.append(mundo * (skel.get_bone_global_pose(c[0]) * (c[1] as Vector3))); rs.append(float(c[2]) * global_transform.basis.get_scale().x)
 	_costas = lerpf(_costas, 1.0 if global_transform.basis.z.x >= 0.0 else -1.0, 1.0 - exp(-dt * 6.0))                      # o vento sempre chega de frente: a capa voa para trás dele, nunca por cima do braço

@@ -39,6 +39,9 @@ var _esq := Vector3.ZERO
 var _pausa_esq := 0.0
 var _caindo := 0.0
 var _pouso := 0.0
+var _correu := 0.0                               # há quanto tempo corre de verdade
+var _quieto := 0.0                               # há quanto tempo está parado, sem nada para fazer
+var _mania := 0
 var _seguro := Vector3.ZERO
 var _t_seguro := 0.0
 var _vai: Variant = null                       # destino de uma cena
@@ -144,6 +147,7 @@ func _physics_process(dt: float) -> void:
 	_anima(dt, quer)
 
 func _pousa() -> void:
+	if _caindo < -4.0: corpo.peso.pousa(-_caindo)
 	if _caindo < -7.0:
 		Game.combate.fx.respingo(global_position, Vector3.UP, 2.6, 9, InkFx.BRANCO, 0.09, 0.4); Sound.toca("pouso")
 		if estado == LIVRE and Game.direcao().length() < 0.2 and ag.parada(): corpo.base("pousar", 0.05); _pouso = 0.34
@@ -298,11 +302,24 @@ func molha() -> void:
 	fx.clarao(p, 2.2, 0.4, 1.1, 1.3); fx.respingo(p, Vector3.UP, 4.2, 24, InkFx.AZUL, 0.10, 0.8); fx.onda(global_position, 1.8, Color("4a90ff"), 0.6, 0.14); fx.flui(p, func() -> Vector3: return c.mao("R"), 6, 0.5, "tinta", 0.10, 0.5); await get_tree().create_timer(0.5, false).timeout
 	if not Game.cena and not Game.menu: c.alvo_livro = 0.0; c.livro.alvo_luz = 0.0; c.solta_gesto()
 
+const MANIAS := ["mania_capa", "mania_longe", "mania_mao"]
+## Em terra: anda e corre; larga o direcional em plena corrida e ele freia; esquecido parado, arruma o lenço, procura o horizonte, olha a mão que pinta.
+func _de_pe(dt: float, v: float, quer: Vector2) -> void:
+	var b := corpo.mix.base; var quer_ir := quer.length() > 0.1; _correu = _correu + dt if v > 4.2 and quer_ir else _correu if v > 0.5 and not quer_ir else 0.0
+	var solto: bool = estado == LIVRE and not Game.cena and ag.parada() and corpo.mix.alvo_cima < 0.5 and corpo.alvo_livro < 0.5 and not quer_ir
+	if not solto or v > 0.3 or Game.combate.vivos() > 0: _quieto = 0.0
+	else: _quieto += dt
+	if solto and _correu > 0.35 and v < 4.0: _correu = 0.0; corpo.base("frear", 0.09); return
+	if b.nome == "frear" and solto and not b.acabou: return
+	if b.nome in MANIAS and solto and not b.acabou and _quieto > 0.0: return
+	if _quieto > 9.0: _quieto = 0.01; corpo.base(MANIAS[_mania % MANIAS.size()], 0.35); _mania += 1; return
+	corpo.base("loco", 0.30 if b.nome in MANIAS and solto else 0.10)
+
 func _anima(dt: float, quer: Vector2) -> void:
 	var v := Vector2(velocity.x, velocity.z).length(); var mx := corpo.mix; mx.vel_chao = v if is_on_floor() else mx.vel_chao
 	if estado == LIVRE or (estado == CENA and mx.base.nome in ["loco", "pular", "cair", "pousar"]):
 		if is_on_floor():
-			if _pouso <= 0.0 or v > 0.8: corpo.base("loco", 0.10)
+			if _pouso <= 0.0 or v > 0.8: _de_pe(dt, v, quer)
 		elif velocity.y < -1.0 and _coyote <= 0.0: corpo.base("cair", 0.18)
 	if estado == LIVRE: mx.alvo_corpo = 1.0 if v < 0.4 and is_on_floor() and mx.alvo_cima > 0.5 else 0.0
 	var yaw := deg_to_rad(PARADO) * lado
