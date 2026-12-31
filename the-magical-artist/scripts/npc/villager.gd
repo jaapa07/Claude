@@ -28,7 +28,7 @@ var na_garupa := false                          # vai montado: quem o leva é a 
 
 ## ---- movimentos (tools/arte/movimentos.py). Os braços do desenho e os que gesticulam moram no mesmo modelo; o osso com tamanho zero esconde o par que não está em uso.
 const BRACOS_DO_DESENHO := ["parado", "ouve", "vira", "acorda", "garupa", "garupa_ri"]
-const DESENHO_TAMBEM := {"mapeiro": ["anda"]}      # o Leif anda lendo o mapa do desenho
+const DESENHO_TAMBEM := {"mapeiro": ["anda"]}      # o mapeiro anda lendo o mapa do desenho
 const VAIVEM := ["parado", "fala", "feliz", "comemora", "anda", "corre", "ouve", "medo", "triste", "sentado"]
 const FALAS := ["fala1", "fala2", "fala3"]
 const OCIOSO := {"menino": ["parado2", "parado2", "pula", "soca"], "menina": ["parado2", "ajeita", "inclina", "pinta"], "mapeiro": ["parado2", "parado2", "oculos", "coca", "mochila"], "guardiao": ["parado2", "parado2", "bate"]}      # o jeito de cada um quando ninguém pede nada
