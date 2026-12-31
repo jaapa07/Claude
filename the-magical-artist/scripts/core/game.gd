@@ -14,6 +14,7 @@ const NOVO := {
 	"mapa": {},                                                                               # o que ele riscou no mapa da serra: id -> alturas, em centímetros
 	"livre": false,                                                                           # terminou o capítulo e está andando pelo que ficou para trás
 	"capitulo": 1, "tinteiros": [],                                                           # em que capítulo está (data/missoes) e as Primeiras Cores em que ele já sabe molhar o pincel
+	"emprestado": {},                                                                         # o que é só de quem jogou no lugar dele (a Eira, no capítulo 16): páginas, arma, vida e tinta dela
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair
 }
 const OPCOES := "user://opcoes.json"
@@ -37,6 +38,8 @@ var auto := false                              # robô de teste: as falas avanç
 var continuar := false                         # o menu pediu o jogo salvo
 var do_zero := false                           # o menu pediu um jogo novo em outro cenário: monta de novo e começa pelo prólogo
 var opcoes := {"musica": 0.8, "efeitos": 0.9, "visual": 0.0, "pincel": -1.0}      # visual: 0 automático, 1 leve, 2 equilibrado, 3 bonito; pincel: 1 suave, 0 firme, -1 conforme o aparelho
+var quem := "heroi"                            # quem o jogador comanda: o papel em data/elenco.json (chave "quem_joga" do capítulo)
+var _dele := {}                                # o que é do Sakray, guardado enquanto outra pessoa joga
 var molhado := 0.0                             # segundos que o pincel ainda fica molhado no Azul
 var folga := 0.0                               # parte do dano que não pega nele, depois de cair na mesma luta
 var _congela := 0.0
@@ -110,18 +113,46 @@ func congela(seg: float, escala := 0.06) -> void:
 
 func novo_jogo() -> void: dados = NOVO.duplicate(true)
 
+# ---------------------------------------------------------------- outra pessoa no comando
+## O que é de quem joga. O resto (onde a história está, o que se pintou, abriu e viveu) continua sendo do jogo.
+const DE_QUEM_JOGA := ["vida_max", "tinta_max", "paginas", "imagens", "artefatos", "arma", "atalhos", "especial", "tracos", "tinteiros", "niveis", "reforcos", "penas"]
+
+static func _copia(v: Variant) -> Variant: return v.duplicate(true) if v is Array or v is Dictionary else v
+static func pele(d: Dictionary) -> Dictionary:
+	var p := {}; for k: String in DE_QUEM_JOGA: p[k] = _copia(d[k])
+	return p
+
+## O que ela traz no começo do capítulo ("leva", no cabeçalho dele, muda qualquer um destes).
+static func pele_nova(cap: int) -> Dictionary:
+	var p := pele(NOVO); p.arma = "pincel"; p.merge(Chapters.le(cap).get("leva", {}), true); return p
+
+## Antes de o capítulo andar: se ele pede outra pessoa, os dados passam a ser os dela e os do Sakray esperam em `_dele`, intactos.
+func assume() -> void:
+	_dele = {}; quem = Chapters.le(int(dados.capitulo)).get("quem_joga", "heroi"); if quem == "heroi": return
+	_dele = pele(dados); var e: Dictionary = dados.emprestado; dados.merge(pele_nova(int(dados.capitulo)), true)
+	if int(e.get("capitulo", 0)) == int(dados.capitulo): for k: String in DE_QUEM_JOGA: if e.has(k): dados[k] = type_convert(_copia(e[k]), typeof(NOVO[k]))
+
+## O que vai para o arquivo: o Sakray como ele estava, e o dela à parte.
+func para_guardar() -> Dictionary:
+	if _dele.is_empty(): return dados
+	var d := dados.duplicate(true); d.emprestado = pele(dados); d.emprestado.capitulo = d.capitulo; for k: String in _dele: d[k] = _copia(_dele[k])
+	return d
+
+## O capítulo dela acabou: tudo volta a ser do Sakray.
+func devolve() -> void: dados = para_guardar(); dados.emprestado = {}; _dele = {}
+
 ## A cena vai ser remontada: ninguém fica apontando para quem já saiu.
 func larga() -> void:
-	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; cena = false; menu = false; folga = 0.0; molhado = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
+	jogador = null; nivel = null; cam = null; combate = null; invocacoes = null; missoes = null; hud = null; quem = "heroi"; _dele = {}; cena = false; menu = false; folga = 0.0; molhado = 0.0; toque_dir = Vector2.ZERO; _congela = 0.0; tempo = 1.0; Engine.time_scale = 1.0; get_tree().paused = false
 
 ## Tem a página. A lança não é página, é a arma dele: vale desde que nasceu.
-func tem(pagina: String) -> bool: return pagina in dados.paginas or pagina == "lanca" and dados.arma != ""
+func tem(pagina: String) -> bool: return pagina in dados.paginas or pagina == "lanca" and dados.arma not in ["", "pincel"]
 
 ## O nível de uma página: 1 Esboço, 2 Tinta Viva, 3 Obra-prima.
 func grau(pagina: String) -> int: return clampi(int(dados.niveis.get(pagina, 1)), 1, 3)
 func nome_do_grau(n: int) -> String: return ajuste.niveis.nomes[clampi(n, 1, 3)]
 func podem_subir() -> Array: return (dados.paginas as Array).filter(func(p: String) -> bool: return SummonManager.ficha(p) != null and pode_subir(p))
-func pode_subir(p: String) -> bool: return tem(p) and int(dados.penas) >= custo_da_pena(p) and (grau(p) < 3 or reforco(p) < int(SummonManager._niveis().reforco.max))
+func pode_subir(p: String) -> bool: return quem == "heroi" and tem(p) and int(dados.penas) >= custo_da_pena(p) and (grau(p) < 3 or reforco(p) < int(SummonManager._niveis().reforco.max))
 ## Uma Obra-prima ainda aceita penas: cada uma deixa o desenho mais forte (data/niveis.json, "reforco").
 func reforco(p: String) -> int: return int(dados.get("reforcos", {}).get(p, 0))
 func custo_da_pena(p: String) -> int: return penas_para(grau(p) + 1) if grau(p) < 3 else int(SummonManager._niveis().reforco.penas)

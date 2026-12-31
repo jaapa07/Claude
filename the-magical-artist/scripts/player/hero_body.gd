@@ -1,9 +1,11 @@
 class_name HeroBody
 extends Node3D
-## Corpo do Sakray: modelo, movimentos, cabelo e capa com inércia, expressão do rosto, pena e livro.
+## Corpo de quem o jogador comanda (o Sakray; no capítulo 16, a mãe dele, sobre o mesmo esqueleto e com os mesmos movimentos): modelo, movimentos, cabelo e capa com inércia, expressão do rosto, pena e livro.
 ## Quem manda nele é o PlayerController (ou uma cena da história).
 
-const MODELO := preload("res://assets/characters/sakray/sakray.glb")
+const SAKRAY := "res://assets/characters/sakray/sakray.glb"
+## Quem mais pode vestir este corpo. "molas": as cadeias de osso que ela tem. "tam": altura em relação à dele. "recorte": a luz da beirada (o avental é claro demais para a de sempre).
+const OUTROS := {"mae": {"base": "res://assets/characters/mae/mae", "molas": ["hair_top", "lock_R", "lock_L", "hair_C1", "tail_1"], "tam": 0.93, "recorte": 0.35}}
 const ROSTOS := {"normal": Vector2.ZERO, "fechado": Vector2(0.25, 0), "grito": Vector2(0.5, 0)}
 
 var skel: Skeleton3D
@@ -49,20 +51,30 @@ var _livro_v := Vector3.ZERO
 var _livro_p := Vector3.INF
 var _tempo := 0.0
 
+static func modelo() -> Node3D:
+	var f: Dictionary = OUTROS.get(Game.quem, {}); var o: Node3D = (load(f.base + ".glb" if f.has("base") else SAKRAY) as PackedScene).instantiate(); o.scale = Vector3.ONE * float(f.get("tam", 1.0)); return o
+
+## Os movimentos são sempre os do Sakray: quem não os traz no arquivo toma emprestado (os ossos têm os mesmos nomes e a mesma ordem).
+func _movimentos(o: Node3D) -> void:
+	var de := o; if not PoseMixer._guardados.has("sakray") and Game.quem != "heroi": de = (load(SAKRAY) as PackedScene).instantiate()
+	var l := de.find_children("*", "AnimationPlayer", true, false); mix = PoseMixer.new(skel, l[0] if not l.is_empty() else null, "sakray"); if de != o: de.free()
+	for a in o.find_children("*", "AnimationPlayer", true, false): a.queue_free()
+
 func _ready() -> void:
-	var o: Node3D = MODELO.instantiate(); add_child(o); skel = o.find_children("*", "Skeleton3D", true, false)[0]; var ap: AnimationPlayer = o.find_children("*", "AnimationPlayer", true, false)[0]
-	mix = PoseMixer.new(skel, ap, "sakray"); ap.queue_free(); if not mix.clips.has("frear"): mix.ensina(JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_gestos.json")))
+	var ele := Game.quem == "heroi"; var pasta: String = "res://assets/characters/sakray/sakray" if ele else OUTROS[Game.quem].base; var o := modelo(); add_child(o); skel = o.find_children("*", "Skeleton3D", true, false)[0]
+	_movimentos(o); if not mix.clips.has("frear"): mix.ensina(JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_gestos.json")))
 	mix.tocar(mix.base, "loco", 0.001)
-	var cor: Texture2D = load("res://assets/characters/sakray/sakray_cor.png"); var ros: Texture2D = load("res://assets/characters/sakray/sakray_rosto.png"); _h_c = skel.find_bone("head")
+	var cor: Texture2D = load(pasta + "_cor.png"); var ros: Texture2D = load(pasta + "_rosto.png"); _h_c = skel.find_bone("head")
 	for m in InkMaterials.malhas(o):
 		m.extra_cull_margin = 2.0
 		for s in m.mesh.get_surface_count():
 			var nome := m.mesh.surface_get_material(s).resource_name; var mt := InkMaterials.toon(cor if nome == "corpo" else ros, 1.6); m.set_surface_override_material(s, mt); mats.append(mt); (mt.next_pass as ShaderMaterial).set_shader_parameter("cor_da_peca", 0.5)
-			if nome == "corpo": _mat_corpo = mt; mt.set_shader_parameter("mapa", load("res://assets/characters/sakray/sakray_mapa.png"))
+			if not ele: mt.set_shader_parameter("recorte", OUTROS[Game.quem].recorte); mt.set_shader_parameter("rim", Color(0.75, 0.85, 1.0, 0.14))
+			if nome == "corpo": _mat_corpo = mt; mt.set_shader_parameter("mapa", load(pasta + "_mapa.png"))
 			if nome == "rosto": _mat_rosto = mt
-	ShadowKit.corpo(o, "res://assets/characters/sakray/sakray")
+	ShadowKit.corpo(o, pasta)
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_molas.json"))
-	for c: Dictionary in d.cadeias: _molas.append(SpringChain.new(skel, c.ossos, c.pontas, c.rigidez, c.arrasto, c.gravidade, c.raio))
+	for c: Dictionary in d.cadeias: if ele or c.ossos[0] in OUTROS[Game.quem].molas: _molas.append(SpringChain.new(skel, c.ossos, c.pontas, c.rigidez, c.arrasto, c.gravidade, c.raio))
 	for c: Array in d.corpo: _corpo.append([skel.find_bone(c[0]), Vector3(c[1][0], c[1][1], c[1][2]), float(c[2])])
 	var e: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/sakray_encaixes.json"))
 	_enc_pena = Transform3D(Basis(Quaternion(e.pena.quat[0], e.pena.quat[1], e.pena.quat[2], e.pena.quat[3])), Vector3(e.pena.pos[0], e.pena.pos[1], e.pena.pos[2]))

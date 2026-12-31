@@ -5,6 +5,7 @@ extends Node3D
 const TIPOS := {
 	"lanca": {"glb": "res://assets/weapons/lanca.glb", "tex": "res://assets/weapons/lanca_cor.png", "ponta": 1.375, "base": -1.40, "largura": 0.42},
 	"espada": {"glb": "res://assets/weapons/espada.glb", "tex": "res://assets/weapons/espada_cor.png", "ponta": 1.12, "base": -1.12, "largura": 0.62},
+	"pincel": {"glb": "res://assets/weapons/pincel.glb", "tex": "res://assets/weapons/pincel_cor.png", "ponta": 1.375, "base": -1.40, "largura": 0.42},      # o da Eira (capítulo 16)
 	"escudo": {"glb": "res://assets/weapons/escudo.glb", "tex": "res://assets/weapons/escudo_cor.png", "ponta": 0.75, "base": -0.75, "largura": 0.5},
 	"escudo2": {"glb": "res://assets/weapons/escudo2.glb", "tex": "res://assets/weapons/escudo2_cor.png", "ponta": 0.75, "base": -0.75, "largura": 0.5},
 }

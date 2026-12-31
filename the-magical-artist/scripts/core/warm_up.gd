@@ -121,7 +121,7 @@ func _prepara(capitulo: int) -> void:
 		for n: String in ["ink_toon", "ink_outline", "mundo", "pagina", "ink_vivo", "ink_espirito", "respingo"] + (["chao", "festeiro", "povo_festa"] if usa.has("lume") else []): l["claro " + n] = _efeito.bind(cl, SOMBREADORES + n + ".gdshader", LampReach.CAMADA)
 	var i := 0; _dos_arquivos()
 	for m: Material in _simples(): l["simples%d" % i] = _simples_um.bind(m); i += 1
-	for k: String in InkWeapon.TIPOS: l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
+	for k: String in InkWeapon.TIPOS: if k != "pincel" or Game.quem != "heroi": l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
 	for a: String in _nomes("res://assets/creatures/", ".glb"): if usa.has(a.get_file().get_basename()): l[a] = _modelo.bind(a, a.replace(".glb", "_cor.png"))
 	for a: String in _nomes("res://assets/creatures/", "_sombra.glb"): if usa.has(a.get_file().trim_suffix("_sombra.glb")): l[a] = _segura.bind(a)
 	var novas: Array = PAGINAS_DO_DESERTO.keys().filter(func(p: String) -> bool: return usa.has(p) and (capitulo >= int(PAGINAS_DO_DESERTO[p]) or p in Game.dados.paginas))
@@ -132,7 +132,7 @@ func _prepara(capitulo: int) -> void:
 	for a: String in PINTURAS + _nomes("res://assets/ui/", ".png") + _nomes("res://assets/ui/", ".webp") + _nomes("res://assets/ui/icones/", ".png") + _nomes("res://assets/ui/tracos/", ".png"): l[a] = _pintura.bind(cl, a)
 	for a: String in _nomes("res://assets/ui/retratos/", ".webp") + _nomes("res://assets/ui/veios/", ".png"):
 		var n := a.get_file().get_basename(); if int(DESDE.get(n, 1)) > capitulo: continue
-		if usa.has(n) or usa.has(n.get_slice("_", 0)) and capitulo > 1 or n.begins_with("heroi"): l[a] = _pintura.bind(cl, a)
+		if usa.has(n) or usa.has(n.get_slice("_", 0)) and capitulo > 1 or n.begins_with("heroi") or n.get_slice("_", 0) == Game.quem: l[a] = _pintura.bind(cl, a)
 	for a: String in _nomes("res://assets/parchment/", ".png"): if usa.has(a.get_file().get_basename().trim_prefix("ordem_")): l[a] = _pintura.bind(cl, a)
 	for k: String in SummonManager.IA: if k == "arma" or k == "mancha" or usa.has(k): l[SummonManager.IA[k]] = _segura.bind(SummonManager.IA[k])
 	if usa.has("lobo") and ResourceLoader.exists(WolfBody.ARQ): l["lobo unido"] = WolfBody.unido

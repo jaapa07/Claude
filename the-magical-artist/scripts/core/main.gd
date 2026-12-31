@@ -22,7 +22,7 @@ func _ready() -> void:
 	await _abertura()
 
 func _monta() -> void:
-	mundo = WorldLevel.new(); add_child(mundo); mundo.monta(Chapters.fase(_capitulo())); Game.nivel = mundo; var c := CombatManager.new(); add_child(c); c.sem_mouse = Game.auto; hud.traco.liga(c.traco); add_child(SummonManager.new()); heroi = PlayerController.new(); add_child(heroi); cam = CameraRig.new(); add_child(cam); cam.alvo = heroi; Game.cam = cam; missoes = MissionManager.new(); add_child(missoes); missoes.mundo = mundo; missoes.carrega(_capitulo()); missoes.acabou.connect(_fim); missoes.explorou.connect(_fim)
+	Game.quem = Chapters.le(_capitulo()).get("quem_joga", "heroi"); mundo = WorldLevel.new(); add_child(mundo); mundo.monta(Chapters.fase(_capitulo())); Game.nivel = mundo; var c := CombatManager.new(); add_child(c); c.sem_mouse = Game.auto; hud.traco.liga(c.traco); add_child(SummonManager.new()); heroi = PlayerController.new(); add_child(heroi); cam = CameraRig.new(); add_child(cam); cam.alvo = heroi; Game.cam = cam; missoes = MissionManager.new(); add_child(missoes); missoes.mundo = mundo; missoes.carrega(_capitulo()); missoes.acabou.connect(_fim); missoes.explorou.connect(_fim)
 
 ## Em que capítulo montar o mundo: o que o teste pediu, o do jogo salvo ou o primeiro.
 func _capitulo() -> int:
@@ -62,11 +62,11 @@ func _prologo() -> void:
 func _joga() -> void:
 	if not hud.pincel.coberta: await hud.pincel.cobre(0.6)
 	await WarmUp.termina(func(u: float) -> void: hud.pincel.diz("Preparando as tintas… %d%%" % int(u * 100.0)))
-	hud.menu.visible = false; heroi.sai_da_cena(); cam.volta(0.0); hud.em_jogo = true; hud._arruma(); Sound.musica("exploracao", 2.5); (missoes.explora if Game.dados.livre else missoes.comeca.bind(int(Game.dados.missao))).call(); await _espera(0.4); hud.pincel.lava(1.1)
+	Game.assume(); hud.menu.visible = false; heroi.sai_da_cena(); cam.volta(0.0); hud.em_jogo = true; hud._arruma(); Sound.musica("exploracao", 2.5); (missoes.explora if Game.dados.livre else missoes.comeca.bind(int(Game.dados.missao))).call(); await _espera(0.4); hud.pincel.lava(1.1)
 
 func _fim() -> void:
 	hud.em_jogo = false; Game.dados.passo = 0; Game.dados.livre = true; SaveManager.salva(Game.dados); hud.historia.cala(); hud.cala(); var id: String = await hud.fim.mostra(); await hud.pincel.cobre(0.8)
-	if id == "segue": Chapters.avanca(Game.dados); SaveManager.salva(Game.dados)
+	if id == "segue": Game.devolve(); Chapters.avanca(Game.dados); SaveManager.salva(Game.dados)
 	_remonta(id != "volta")                                                               # segue para o próximo capítulo ou volta ao que ficou fechado neste
 
 func _saiu(o_que: String) -> void: await hud.pincel.cobre(0.6); _remonta(o_que == "ponto" and SaveManager.existe())

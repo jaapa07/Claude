@@ -10,7 +10,7 @@ var _dur := 0.0
 var _fica := 0.0
 
 func _ready() -> void:
-	top_level = true; visible = false; set_process(false); var o: Node3D = HeroBody.MODELO.instantiate(); add_child(o); _skel = o.find_children("*", "Skeleton3D", true, false)[0]
+	top_level = true; visible = false; set_process(false); var o: Node3D = HeroBody.modelo(); add_child(o); _skel = o.find_children("*", "Skeleton3D", true, false)[0]
 	for a in o.find_children("*", "AnimationPlayer", true, false): a.free()
 	for m in InkMaterials.malhas(o):
 		m.extra_cull_margin = 2.0; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

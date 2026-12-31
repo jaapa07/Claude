@@ -86,9 +86,13 @@ func espera(seg: float) -> void:
 func simula(n: int, cap := capitulo) -> Dictionary:
 	var d: Dictionary = Game.NOVO.duplicate(true); var chefe := ""; var feitas: Array = []
 	var deste: Array = Chapters.le(cap).missoes
+	var dela := {}; var real := {}                                                         # missões jogadas por outra pessoa: o que se ganha nelas não é do Sakray
 	for k in range(1, cap): feitas.append_array(Chapters.le(k).missoes)
+	for k in range(1, cap + 1): if Chapters.le(k).has("quem_joga"): for mi: Dictionary in Chapters.le(k).missoes: dela[mi.id] = k
 	d.capitulo = cap; d.missao = mini(n, deste.size() - 1); d.livre = n >= deste.size(); feitas.append_array(deste.slice(0, n))
 	for mi: Dictionary in feitas:
+		if dela.has(mi.id) and real.is_empty(): real = Game.pele(d); d.merge(Game.pele_nova(dela[mi.id]), true)
+		elif not dela.has(mi.id) and not real.is_empty(): d.merge(real, true); real = {}
 		d.feitas.append(mi.id)
 		for p: Dictionary in mi.passos:
 			match p.tipo:
@@ -115,6 +119,9 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome == "blue_house": d.vida_max += 20.0
 					elif p.nome == "first_blue": d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
+	if not real.is_empty():
+		if dela.get(feitas[-1].id) == cap: d.atalhos = (d.paginas as Array).slice(0, 4); d.emprestado = Game.pele(d); d.emprestado.capitulo = cap
+		d.merge(real, true)
 	d.atalhos = (d.paginas as Array).slice(0, 4); if "lanterna" in d.paginas and "lanterna" not in d.atalhos: d.atalhos[3] = "lanterna"
 	if "lobo" in d.paginas and "lobo" not in d.atalhos: d.atalhos[1] = "lobo"
 	return d
@@ -302,7 +309,7 @@ func sai_cena(seg := 1.0) -> void:
 func diz(quem: String, texto: String, cara := "") -> void:
 	for k: String in gente: (gente[k] as Villager).fala(k == quem)
 	var j := Game.jogador
-	if quem == "heroi": j.corpo.rosto({"grito": "grito", "fechado": "fechado"}.get(cara, "normal"))
+	if quem in ["heroi", Game.quem]: j.corpo.rosto({"grito": "grito", "fechado": "fechado"}.get(cara, "normal"))
 	if gente.has(quem) and (gente[quem] as Villager).estado > 0 and absf((gente[quem] as Villager).global_position.x - j.global_position.x) < 7.0: j.corpo.olhar = (gente[quem] as Villager).cabeca()
 	festa.fala(quem, true); GESTOS_DA_FALA.faz(self, texto); await Game.hud.fala(quem, texto, cara); festa.fala(quem, false)
 	if gente.has(quem): (gente[quem] as Villager).fala(false)

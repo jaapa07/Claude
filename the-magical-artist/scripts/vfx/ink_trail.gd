@@ -29,12 +29,14 @@ func _ready() -> void: global_transform = Transform3D.IDENTITY
 
 ## Estilos prontos: "tinta" (escura com borda azul), "luz" (branca), "corte" (sai branca da lâmina e esfria até virar tinta), "raio" (arma em voo), "sombra" (inimigos)
 func estilo(nome: String) -> InkTrail:
-	afila = 0.12
+	afila = 0.12; if Game.quem == "mae" and nome in ["tinta", "corte"]: nome = "claro_" + nome                     # a tinta da Eira é mais clara
 	match nome:
 		"corte": _cores(Color(0.95, 0.985, 1.0, 1.0), Color(0.16, 0.46, 1.0), Color(0.52, 0.88, 1.0), 1.05, 0.66); mat.set_shader_parameter("esfria", 1.0)
 		"luz": _cores(Color(0.93, 0.97, 1.0, 0.92), Color(0.55, 0.78, 1.0), Color(0.24, 0.50, 1.0), 1.0, 0.62)
 		"tinta": _cores(Color(0.035, 0.045, 0.16, 1.0), Color(0.10, 0.22, 0.95), Color(0.45, 0.85, 1.0), 1.1, 0.42)
 		"raio": _cores(Color(1.0, 1.0, 1.0, 1.0), Color(0.22, 0.52, 1.0), Color(0.60, 0.92, 1.0), 1.1, 0.40); afila = 0.9
+		"claro_tinta": _cores(Color(0.14, 0.42, 0.72, 1.0), Color(0.34, 0.72, 0.98), Color(0.80, 0.97, 1.0), 1.1, 0.36)
+		"claro_corte": _cores(Color(1.0, 1.0, 1.0, 1.0), Color(0.36, 0.76, 1.0), Color(0.80, 0.98, 1.0), 1.05, 0.60); mat.set_shader_parameter("esfria", 1.0)
 		"sombra": _cores(Color(0.05, 0.03, 0.12, 1.0), Color(0.24, 0.10, 0.62), Color(0.62, 0.45, 1.0), 1.0, 0.55)
 	return self
 

@@ -20,6 +20,7 @@ static func existe() -> bool: return FileAccess.file_exists(_qual)
 static func salva(d: Dictionary) -> bool:
 	var f := FileAccess.open(_qual, FileAccess.WRITE)
 	if f == null: return false
+	if is_same(d, Game.dados): d = Game.para_guardar()                                        # com outra pessoa no comando, o que é do Sakray vai como estava
 	f.store_string(JSON.stringify({"versao": VERSAO, "dados": d}))
 	f.close()
 	return true

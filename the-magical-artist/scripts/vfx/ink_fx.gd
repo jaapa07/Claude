@@ -3,6 +3,7 @@ extends Node3D
 ## Respingos, clarões, ondas no chão e tinta que volta para o livro. Tudo em lotes pequenos, reaproveitados.
 
 const AZUL := [Color("0a0f2e"), Color("3f8cff")]
+const CLARO := [Color("2f86c8"), Color("a5e6ff")]        # a tinta da Eira: a mesma água com menos azul
 const SOMBRA := [Color("14071f"), Color("b43cff")]
 const BRANCO := [Color("dfeaff"), Color("8fc4ff")]
 ## Numa luta são dezenas de respingos, clarões e ondas ao mesmo tempo. Cada tipo é um lote só, com o relógio no sombreador: uma chamada de desenho por tipo.
@@ -27,6 +28,7 @@ func _lote(nome: String, malha: Mesh, n: int, cores := false) -> MultiMeshInstan
 static func _linear(c: Color) -> Vector3: var l := c.srgb_to_linear(); return Vector3(l.r, l.g, l.b)
 
 func respingo(p: Vector3, dir := Vector3.UP, forca := 5.0, n := 16, cores: Array = AZUL, tam := 0.10, dur := 0.6, abre := 0.75) -> void:
+	if Game.quem == "mae" and cores == AZUL: cores = CLARO
 	if _gotas == null: _gotas = _lote("respingo", QuadMesh.new(), GOTAS)
 	var mm := _gotas.multimesh; n = clampi(n, 1, 26); dir = dir.normalized(); if _vez + n > GOTAS: _vez = 0
 	var miolo: Color = (cores[0] as Color).srgb_to_linear(); var beira := _linear(cores[1])

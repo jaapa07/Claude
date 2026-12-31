@@ -31,4 +31,4 @@ static func brindes(n: int) -> Dictionary:
 
 ## Passa os dados do jogador para o capítulo seguinte. O que ele é atravessa (páginas, rostos, traços, níveis, o que pintou e abriu); o ponto da história recomeça.
 static func avanca(d: Dictionary) -> void:
-	d.capitulo = int(d.capitulo) + 1; d.missao = 0; d.passo = 0; d.livre = false; d.marcas = {}; d.gotas = []; d.quebrados = []
+	d.capitulo = int(d.capitulo) + 1; d.missao = 0; d.passo = 0; d.livre = false; d.emprestado = {}; d.marcas = {}; d.gotas = []; d.quebrados = []
