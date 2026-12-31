@@ -38,7 +38,8 @@ func _abre_leque() -> void:
 func _process(dt: float) -> void:
 	var a := t; t += dt
 	if corpo == null: return
-	corpo.livro_solto = _lugar_livro(); var fc := clampf((t - 0.15) / 0.5, 0, 1) * (1.0 - clampf((t - 2.1) / 0.6, 0, 1)); _coluna.visible = fc > 0.01; _coluna.material_override.set_shader_parameter("forca", fc * 0.38); _coluna.material_override.set_shader_parameter("sobe", fc * 1.15)
+	if t <= 3.6: corpo.livro_solto = _lugar_livro()
+	var fc := clampf((t - 0.15) / 0.5, 0, 1) * (1.0 - clampf((t - 2.1) / 0.6, 0, 1)); _coluna.visible = fc > 0.01; _coluna.material_override.set_shader_parameter("forca", fc * 0.38); _coluna.material_override.set_shader_parameter("sobe", fc * 1.15)
 	if a < 0.30 and t >= 0.30: _seloz = LightPortal.new(2.3); add_child(_seloz); _seloz.position = Vector3(0, 2.25, -1.35); _seloz.aponta(Vector3(0, 0, 1)); _seloz.abre(0.5); _abre_leque()
 	if portais.is_empty(): return
 	for d: Dictionary in armas: _arma(d, dt)
@@ -46,7 +47,7 @@ func _process(dt: float) -> void:
 	if a < 1.62 and t >= 1.62: corpo.gesto("comandar_golpe", 0.10); corpo.mix.alvo_corpo = 1.0
 	if a < 1.80 and t >= 1.80: _lancou = true; _mira()
 	if not _fechou and t >= 3.0: _fechou = true; _seloz.fecha(0.45); corpo.livro.alvo_luz = 0.0; corpo.alvo_livro = 0.0; corpo.solta_gesto(); corpo.mix.alvo_corpo = 0.0
-	if t > 3.6 and corpo.livro.tamanho > 1.0: corpo.livro.tamanho = 1.0; corpo.livro.alto = 1.0; corpo.livro_solto = Vector3.INF
+	if t > 3.6 and corpo.livro_solto.is_finite(): corpo.livro.tamanho = 1.0; corpo.livro.alto = 1.0; corpo.livro_solto = Vector3.INF
 	if t > 3.7 and guarda <= 0.0 and armas.all(func(d: Dictionary) -> bool: return d.fim): acabou.emit(); queue_free()
 
 ## Uma cena da história começou no meio: os portais se fecham já e o livro volta ao tamanho dele.

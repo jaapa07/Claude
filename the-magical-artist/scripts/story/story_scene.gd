@@ -26,3 +26,6 @@ func chao(x: float) -> float: return Game.nivel.altura(x)
 ## Pano de papel ou pintura solto no mundo, sempre aceso.
 static func quadro(tx: Texture2D, tam: Vector2, luz := 1.0) -> MeshInstance3D:
 	var q := QuadMesh.new(); q.size = tam; var o := MeshInstance3D.new(); o.mesh = q; var mt := StandardMaterial3D.new(); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mt.albedo_texture = tx; mt.albedo_color = Color(luz, luz, luz, 1); mt.cull_mode = BaseMaterial3D.CULL_DISABLED; o.material_override = mt; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; return o
+
+## Quanto o quadro aparece, 0 a 1. É pela cor do material: a "transparency" do nó não existe no modo gráfico do celular.
+static func visto(o: MeshInstance3D, a: float) -> void: (o.material_override as StandardMaterial3D).albedo_color.a = a

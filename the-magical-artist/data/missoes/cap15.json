@@ -131,6 +131,7 @@
 			{"tipo": "ir", "x": 180.0},
 			{"tipo": "voz", "quem": "mapeiro", "texto": "Desceram a gente num cesto! Num cesto, {heroi}!"},
 			{"tipo": "ir", "x": 194.8},
+			{"tipo": "cena", "nome": "giant_sleeps", "x": 218.0},
 			{"tipo": "muda", "x": 199.4, "z": 0.4, "lado": 1, "gente": [["sigrid", 197.9, -0.6, 1], ["kellan", 197.0, -1.4, 1], ["menina", 196.20000000000002, -1.0, 1], ["dylan", 195.4, -0.8, 1], ["mapeiro", 194.4, -1.7, 1]], "seg": 0.6},
 			{"tipo": "musica", "nome": "", "seg": 1.4},
 			{"tipo": "lugar", "nome": "O Pátio", "linha": "alguém muito grande está dormindo"},

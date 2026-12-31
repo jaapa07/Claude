@@ -50,7 +50,7 @@ func _folhas(s: String) -> PackedStringArray:
 	l.append(atual); return l
 
 func _monta(quem: String, cara: String) -> void:
-	var esq := quem == "heroi"; var t := Cast.retrato(quem, cara); _rosto.texture = t; _rosto.position = Vector2(-26 if esq else TAM.x - 268, TAM.y - 304); var mt := _rosto.material as ShaderMaterial; mt.set_shader_parameter("estado", float(Cast.estado(quem))); mt.set_shader_parameter("semente", UiKit.semente(quem)); _nome.text = Cast.nome(quem); var w := maxf(UiKit.fonte("titulo").get_string_size(_nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 92, 190); _placa.size = Vector2(w, 62); _placa.modulate = Color.WHITE; _placa.self_modulate = Cast.cor(quem); _placa.position = Vector2(262 if esq else 40, -31); _nome.position = Vector2(30, 4)
+	var esq := quem in ["heroi", Game.quem]; var t := Cast.retrato(quem, cara); _rosto.texture = t; _rosto.position = Vector2(-26 if esq else TAM.x - 268, TAM.y - 304); var mt := _rosto.material as ShaderMaterial; mt.set_shader_parameter("estado", float(Cast.estado(quem))); mt.set_shader_parameter("semente", UiKit.semente(quem)); _nome.text = Cast.nome(quem); var w := maxf(UiKit.fonte("titulo").get_string_size(_nome.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 92, 190); _placa.size = Vector2(w, 62); _placa.modulate = Color.WHITE; _placa.self_modulate = Cast.cor(quem); _placa.position = Vector2(262 if esq else 40, -31); _nome.position = Vector2(30, 4)
 	_texto.position = Vector2(282 if esq else 56, 30); _texto.size = Vector2(TAM.x - 282 - 66, TAM.y - 52); _gota.position.x = TAM.x - 74 if esq else TAM.x - 322
 
 func _abre() -> void:

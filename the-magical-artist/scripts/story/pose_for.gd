@@ -12,13 +12,13 @@ func _cena(p: Dictionary) -> void:
 		while true:
 			await passa(); m.pede = q[0]; if Input.is_action_just_pressed(q[0]): break
 			for k: String in FAZ: if k != q[0] and Input.is_action_just_pressed(k): erros += 1; Sound.toca("nega", -10.0)
-		m.pede = ""; hud.tira_dica(); await _pose(q[0]); n += 1; des.create_tween().tween_property(des, "transparency", 1.0 - float(n) / p.poses.size(), 0.8); Sound.toca("pena", -2.0, 0.9 + 0.06 * n); fx.respingo(folha.global_position + Vector3(0, 0, 0.1), Vector3(0, 0.5, 1), 1.8, 10, InkFx.AZUL, 0.05, 0.6)
+		m.pede = ""; hud.tira_dica(); await _pose(q[0]); n += 1; des.create_tween().tween_property(des, "material_override:albedo_color:a", 1.0 - (1.0 - float(n) / p.poses.size()), 0.8); Sound.toca("pena", -2.0, 0.9 + 0.06 * n); fx.respingo(folha.global_position + Vector3(0, 0, 0.1), Vector3(0, 0.5, 1), 1.8, 10, InkFx.AZUL, 0.05, 0.6)
 		if n <= p.feito.size(): hud.voz.ja(p.feito[n - 1][0], p.feito[n - 1][1])
 		await m.get_tree().create_timer(1.6, false).timeout
 	v.gesto("parado"); v._olha = null; cam.cena(folha.global_position + Vector3(0.1, 0.0, 3.2), folha.global_position, 1.0, 34.0); await m.get_tree().create_timer(1.0, false).timeout; await acaba(); m.entra_cena(); await falas(p.get("fim", [])); hud.cala()
 	var tw := folha.create_tween().set_parallel(); tw.tween_property(folha, "global_position", v.centro(), 0.6).set_trans(Tween.TRANS_SINE); tw.tween_property(folha, "scale", Vector3.ONE * 0.05, 0.6); tw.chain().tween_callback(folha.queue_free); Sound.toca("livro", -4.0); await espera(0.6)
 
-func _sakray() -> MeshInstance3D: var d := quadro(UiKit.tx("retratos/heroi.webp"), Vector2(0.78, 0.78)); (d.material_override as StandardMaterial3D).albedo_color = Color(0.62, 0.68, 0.95); d.transparency = 1.0; folha.add_child(d); d.position = Vector3(0, 0.05, 0.02); return d
+func _sakray() -> MeshInstance3D: var d := quadro(UiKit.tx("retratos/heroi.webp"), Vector2(0.78, 0.78)); (d.material_override as StandardMaterial3D).albedo_color = Color(0.62, 0.68, 0.95); visto(d, 0.0); folha.add_child(d); d.position = Vector3(0, 0.05, 0.02); return d
 
 func _pose(q: String) -> void:
 	var o := j.global_position; var tw := j.create_tween()

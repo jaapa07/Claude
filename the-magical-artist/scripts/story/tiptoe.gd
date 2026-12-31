@@ -9,6 +9,7 @@ func _cena(p: Dictionary) -> void:
 		if t > (seg if puxa else seg * 0.72):
 			t = 0.0; puxa = not puxa; Sound.toca("puxa_ar" if puxa else "vento", -3.0, 0.5); hud.objetivo("Ande" if puxa else "Pare!"); guarda = x
 			if not puxa: cam.treme(0.2)
+		(load("res://scripts/story/giant_sleeps.gd") as GDScript).call("respira", smoothstep(0.0, seg, t) if puxa else 1.0 - smoothstep(0.0, seg * 0.72, t))
 		if fmod(t, 0.12) < dt:                                                             # o ar mostra a hora: o papel corre para ele, e depois volta
 			var o := Vector3(randf_range(x - 4.0, gx), chao(x) + randf_range(0.3, 2.4), randf_range(-1.0, 0.8)); fx.respingo(o, Vector3(1.0 if puxa else -1.0, 0.1, 0), 5.0 if puxa else 8.0, 2, [Color("f4ead0"), Color("d8c79c")], 0.08, 0.5, 0.2)
 		m.quieto = not puxa or t > seg - 0.35 if puxa else true; m.alvo_x = x1 + 0.4

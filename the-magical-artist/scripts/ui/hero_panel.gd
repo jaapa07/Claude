@@ -30,7 +30,7 @@ func _process(dt: float) -> void:
 	if j == null: return
 	vida.poe(j.vida / maxf(Game.dados.vida_max, 1.0)); tinta.poe(j.tinta.valor / maxf(j.tinta.maximo, 1.0)); anel.valor = j.brilho / 100.0 if Game.dados.especial else 0.0; _cheio = move_toward(_cheio, float(j.brilho >= 100.0), dt * 3.0); anel.pulsa(_cheio); anel.pinta(Color("6fd0ff").lerp(Color("ffe9a8"), _cheio)); vida.size.x = 330.0
 	var c := "grito" if j.estado == PlayerController.DANO else ("fechado" if j.estado == PlayerController.VENCIDO else "")
-	if c != _cara or _rosto.texture == null: _cara = c; _rosto.texture = Cast.retrato("heroi", c)
+	if c != _cara or _rosto.texture == null: _cara = c; _rosto.texture = Cast.retrato(Game.quem, c)
 	var at: Array = Game.invocacoes.ativos if Game.invocacoes else []
 	for v: SummonSlot in _vagas: v.visible = not Game.dados.paginas.is_empty()
 	_poe_selos()

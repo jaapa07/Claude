@@ -1,6 +1,6 @@
 class_name PaperSakray
 extends Node3D
-## O Sakray de papel: o mesmo corpo, recortado em folha, sem cor e com o traço torto. Aparece de longe no 11, de perto no 12 e em pilha no 18.
+## O Sakray de papel: o mesmo corpo, recortado em folha, sem cor e com o traço torto. Aparece de longe no 11, de perto no 12. A pilha do 18 são folhas recortadas dele (scripts/story/true_shadow.gd).
 var ap: AnimationPlayer
 var skel: Skeleton3D
 var mats: Array[ShaderMaterial] = []

@@ -67,7 +67,8 @@
 			{"tipo": "salvar"}
 		]},
 		{"id": "uma_festa_e_meia", "titulo": "Uma festa e meia", "inicio": {"x": 222.0, "z": 0.4, "lado": 1, "noite": 1.0, "muro": 240.0, "gente": [["menina", 229.0, -1.1, -1], ["dylan", 230.2, -0.9, -1], ["sigrid", 233.4, -0.6, -1], ["mapeiro", 226.0, -1.6, 1], ["kellan", 237.6, -1.5, 1]]}, "passos": [
-			{"tipo": "noite", "k": 0.85, "seg": 0.2},
+			{"tipo": "noite", "k": 0.72, "seg": 0.2},
+			{"tipo": "cena", "nome": "party_lights", "de": 221.0, "ate": 237.0, "y": 4.0, "n": 12},
 			{"tipo": "musica", "nome": "festa", "seg": 1.4},
 			{"tipo": "lugar", "nome": "O Pátio", "linha": "de noite, com fogo no meio"},
 			{"tipo": "camera", "de": [228.0, 3.0, 11.0], "para": [229.6, 1.4, -2.0], "seg": 1.6, "fov": 44},

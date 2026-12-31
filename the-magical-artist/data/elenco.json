@@ -1,6 +1,10 @@
 {
 	"heroi": {"nome": "Sakray", "titulo": "O desenhista", "cor": "2f6fe4", "retrato": "heroi", "voz": 1.0},
 	"tinta": {"nome": "Tinta", "titulo": "A voz do livro", "cor": "1e8fe0", "retrato": "tinta", "voz": 1.35},
+	"mae": {"nome": "Eira", "titulo": "Aprendiz", "cor": "2492ab", "retrato": "mae", "voz": 1.3},
+	"mestre": {"nome": "Mestre do ateliê", "titulo": "", "cor": "7a5230", "retrato": "mestre_mao", "voz": 0.62},
+	"colega": {"nome": "Colega de capuz", "titulo": "", "cor": "4a4a70", "retrato": "colega", "voz": 0.82},
+	"copiador": {"nome": "O Copiador", "titulo": "", "cor": "4a1f9a", "retrato": "copiador", "voz": 0.55},
 	"sombra": {"nome": "???", "titulo": "", "cor": "8f1420", "retrato": "sombra", "voz": 0.5},
 	"mestre_furia": {"nome": "Mascareiro", "titulo": "Com a máscara vermelha", "cor": "c0342c", "retrato": "mascareiro_furia", "voz": 0.7},
 	"mestre_choro": {"nome": "Mascareiro", "titulo": "Com a máscara do choro", "cor": "4a6fb0", "retrato": "mascareiro_choro", "voz": 0.8},

@@ -37,7 +37,7 @@ func comprimento() -> float:
 func _solta() -> void: _quem = -2; if comprimento() >= MINIMO: _fim = true; pronto.emit()
 func _process(dt: float) -> void:
 	_som -= dt; if _fim: return
-	if Game.auto:
+	if Game.auto or Game.pedido("robo"):
 		_auto += dt; var u := _auto / 1.2; if _quem == -2: _comeca(-3, size * Vector2(0.3, 0.55))
 		_vai(size * Vector2(0.3 + 0.36 * u, 0.55 - 0.22 * sin(u * 7.0) * (1.0 - 0.3 * u))); if u >= 1.0: _solta()
 		return
