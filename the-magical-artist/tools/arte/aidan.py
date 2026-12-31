@@ -155,6 +155,12 @@ def fotografa(img, uv, r, vm, fi):
     for nome, j in FOTOS.items(): base_do_pintor(mod.foto(j), CN, 'ai_' + nome); l.append(dict(nome='ai_' + nome, texto=TEXTO + DIZ[nome.replace('-90', '90')] + ', grey background', passos=7, forca=.62, kp=.5, kt=.42, fim=.8, semente=3))
     json.dump(l, open(arq('pintor.json'), 'w'), indent=0)
 
+def cata(o):
+    """Tira os pontos soltos que sobram onde o cabelo encosta na pele: um ou dois pontos muito diferentes de tudo em volta."""
+    a = (np.clip(o, 0, 1) * 255).astype(np.uint8)
+    for _ in range(3): m = cv2.medianBlur(a, 3); d = (np.abs(a.astype(int) - m).max(-1) > 34) & ~((a.min(-1) > 190) & (np.ptp(a.astype(int), -1) < 40)); _, lb, st, _ = cv2.connectedComponentsWithStats(d.astype(np.uint8), connectivity=8); a = np.where((d & (st[lb, 4] <= 5))[..., None], m, a)
+    return a / 255.
+
 def pintadas(p, nn, v, f, fundo):
     """Soma as vistas pintadas: o traço e a luz vêm do pintor; a cor larga continua a do material."""
     S, T = fundo * .02, np.full(len(p), .02)
@@ -167,7 +173,7 @@ def pintadas(p, nn, v, f, fundo):
 
 def pinta(r, vm, fi, uv, nuvem, com=True):
     v, f, q, n, k, metros = r; X = uv * L; vista = fi[(X[fi] >= 0).all((1, 2))]; tri, ba = raster_uv(X, vista, L); Mk = tri >= 0; F = vista[tri[Mk]]; b = ba[Mk].astype(float); I = lambda a: np.einsum('ij,ij...->i...', b, a[vm[F]]); p, nn, qd, kk = I(v), uni(I(n)), I(q), np.rint(I(k.astype(float))).astype(int); D, borda = desenho()
-    zf = faces(v, f, 1, 4); x, y = np.clip(((p[:, 0] - 300) * 4).astype(int), 0, zf.shape[1] - 1), np.clip((-p[:, 1] * 4).astype(int), 0, zf.shape[0] - 1); vis = (p[:, 2] > nd.maximum_filter(zf, 5)[y, x] - 3.5).astype(float); cor = le(D, qd); no = le(borda, qd)
+    zf = faces(v, f, 1, 4); x, y = np.clip(((p[:, 0] - 300) * 4).astype(int), 0, zf.shape[1] - 1), np.clip((-p[:, 1] * 4).astype(int), 0, zf.shape[0] - 1); vis = (p[:, 2] > zf[y, x] - 3.5).astype(float); cor = le(D, qd); no = le(borda, qd)
     NV, NC = nuvem; d, i = cKDTree(NV).query(p, k=6); w = 1 / (d + .3); cu = (NC[i] * w).sum(1) / w.sum(1)
     ro = no_rosto(p, f, qd, 0, 1e9) & (nn[:, 2] > 0) & (kk == 0); wf = ss(.12, .34, nn[:, 2]) * vis * ss(.5, 3., no); wf = np.where(ro & (vis > 0), np.maximum(wf, ss(.02, .2, nn[:, 2])), wf)
     s = (kk == 0) & (wf > .6); quente = cor[:, 0] - cor[:, 2]; ref = (p[s][::3], ((quente[s] > .12) | (ro[s] & (p[s][:, 1] < -190)))[::3]); mat = material(p, nn, kk, metros, ref)
@@ -176,14 +182,15 @@ def pinta(r, vm, fi, uv, nuvem, com=True):
     tom = tons(p, nn, cu, mat, kk) - .22 * ((mat == 'pele') & (vis < .5) & (nn[:, 2] > 0) & (kk == 0)); fundo = np.zeros((len(p), 3))
     for m in set(mat): a = mat == m; fundo[a] = tinge(m, tom[a])
     if com: fundo = np.where(((kk == 0) & (mat == 'pele'))[:, None], fundo, pintadas(p, nn, v, f, fundo))        # rosto e pescoço: só o desenho do autor e a cor da pele dele
+    cara = np.zeros((1024, 1024), np.uint8); cv2.fillPoly(cara, [np.round(ROSTO).astype(np.int32)], 1); cara = (cv2.erode(cara, np.ones((3, 3)))[np.clip(vy.round().astype(int), 0, 1023), np.clip(vx.round().astype(int), 0, 1023)] > 0) & (kk == 0) & (nn[:, 2] > .12) & (vis > 0); cara &= ~((le(cv2.erode(lum(D).astype(np.float32), np.ones((11, 11))), qd) < .50) & (vy > np.where(vx < 451, 240, np.where(vx < 482, 256, 238))) & ~((vx > 466) & (vx < 520) & (vy > 250) & (vy < 287))); wf = np.where(cara, 1., wf)                   # dentro do rosto vale o desenho, sem remendo
     if com: wf = np.where(ro | (kk == 0) & (mat == 'pele'), wf, wf * ss(.22, .50, nn[:, 2]))
-    c = cor * wf[:, None] + fundo * (1 - wf[:, None]); a = (mat == 'cabelo') & ((c[:, 0] > c[:, 2] - .035) & (lum(c) > .16) | (lum(c) > .60)); c[a] = tinge('cabelo', tom[a])
-    a = np.where((kk == 0) & (mat == 'pele') & (vy > 228) & ~((vx > 445) & (vx < 542) & (vy < 284)) & ~((vx > 556) & (vy < 256)))[0]; t = cKDTree(p[a]); j = t.query(p[a], k=160)[1][:, ::4]; c[a] = np.median(c[a][j], 1); c[a] = c[a][j].mean(1)                   # o queixo e o pescoço de lado: sem as riscas do desenho esticado
+    c = cor * wf[:, None] + fundo * (1 - wf[:, None]); a = (mat == 'cabelo') & ~cara & ((c[:, 0] > c[:, 2] - .035) & (lum(c) > .16) | (lum(c) > .60)); c[a] = tinge('cabelo', tom[a])
+    a = np.where((kk == 0) & (mat == 'pele') & (vy > 228) & ~((vx > 445) & (vx < 542) & (vy < 284)) & ~((vx > 556) & (vy < 256)) & ~cara)[0]; t = cKDTree(p[a]); j = t.query(p[a], k=160)[1][:, ::4]; c[a] = np.median(c[a][j], 1); c[a] = c[a][j].mean(1)                   # o queixo e o pescoço de lado: sem as riscas do desenho esticado
     o = np.zeros((L, L, 3)); o[Mk] = c; a = uv[fi[:, 0], 0] < 0; Fs = fi[a]; so = np.unique(Fs)
     ms = np.full(len(vm), '', dtype=object); ms[so] = material(v[vm[so]], n[vm[so]], np.rint(k[vm[so]]).astype(int), metros, ref); mi = ms[Fs]; fm = np.where(mi[:, 1] == mi[:, 2], mi[:, 1], mi[:, 0]); fm = np.where((mi == 'cabelo').any(1) & (v[vm[Fs[:, 0]], 1] > -215), 'cabelo', fm); nm = list(TINTAS); par, i = np.unique(np.c_[Fs.ravel(), np.repeat([nm.index(x) for x in fm], 3)], axis=0, return_inverse=True); nv = len(vm); fi = fi.copy(); fi[a] = i.reshape(-1, 3) + nv; vm = np.concatenate([vm, vm[par[:, 0]]]); uv = np.vstack([uv, np.zeros((len(par), 2))]); so = np.arange(nv, len(vm)); usa = np.zeros(len(vm), bool); usa[fi] = True      # um material por triângulo: sem isso a cor corre de um para o outro
     P2, N2, K2 = v[vm[so]], n[vm[so]], np.rint(k[vm[so]]).astype(int); d, j = cKDTree(NV).query(P2, k=6); w = 1 / (d + .3); m2 = np.array(nm, dtype=object)[par[:, 1]]; t2 = np.clip(tons(P2, N2, (NC[j] * w).sum(1) / w.sum(1), m2, K2) - .06, .02, .98); x0, y0, la, al = PALETA; bl, bh = la // 4, al // 2; novo = np.cumsum(usa) - 1
     for i, m in enumerate(nm): bx, by = x0 + i % 4 * bl, y0 + i // 4 * bh; o[by:by + bh, bx:bx + bl] = tinge(m, (np.arange(bl) - bl / 2 + .5) / 48 + .5)[None]; Mk[by:by + bh, bx:bx + bl] = True; a = m2 == m; uv[so[a]] = np.c_[bx + bl / 2 + (t2[a] - .5) * 48, np.full(a.sum(), by + bh / 2)] / L      # blocos largos e degradê curto: nos níveis reduzidos da textura um material não sangra no outro
-    i = nd.distance_transform_edt(~Mk, return_distances=False, return_indices=True); return np.clip(o[i[0], i[1]], 0, 1), uv[usa], vm[usa], novo[fi]
+    i = nd.distance_transform_edt(~Mk, return_distances=False, return_indices=True); return cata(o[i[0], i[1]]), uv[usa], vm[usa], novo[fi]
 
 
 # ================================================================ ossos, pele, cacos e movimentos
@@ -215,7 +222,8 @@ def m_anda(N):
 def grava(r, img, vm, fi, uv, lb):
     from sakray import oclusao
     v, f, q, n, k, metros = r; p = (np.c_[v, np.ones(len(v))] @ metros)[vm]; nn = uni(n @ metros[:3])[vm]; u = v / 467.; ao = np.clip(oclusao(u, n, u[f], 40, .30)[vm] * 1.2, 0, 1); ro = no_rosto(v, f, q, 2)[vm] & (n[vm][:, 2] > 0); cab = k[vm] == 0; ce = np.array([(v[k == 0][:, i].min() + v[k == 0][:, i].max()) / 2 for i in range(3)]); fora = uni((v[vm] - ce) @ metros[:3]); n2 = n[vm] @ metros[:3]; n2 = uni(n2); g = np.where(ro, .72, np.where(cab, .45, 0))[:, None]; nn = uni(n2 * (1 - g) + g * np.where(ro[:, None], uni(np.array([[-.10, .22, 1.]])), fora)); nl = nn; ao = np.where(ro, np.maximum(ao, .9), ao * .5 + .5); nn = nl; ossos_de(v, metros); H = materiais(v[vm], k[vm], metros); mat = np.array(H[0], dtype=object)[H[1].argmax(1)]; mat[k[vm] == 0] = ''
-    W = pesos(p, fi, mat); d = dict(p=p, n=nn, uv=uv, f=fi, ao=ao, img=np.dstack([(img * 255).round().astype('u1'), np.full(img.shape[:2], 255, 'u1')]), vm=vm, traco=np.where(ro | (n[vm][:, 2] > .30) & (le(desenho()[1], q[vm]) > 9), 0, MF.TRACO))              # o traço de dentro já está no desenho; o do jogo, ali, virava uma linha de pontinhos; oss = [(b, a, tuple(np.array(c, float))) for b, a, c in B.ESQ[NOME]['j']]; d, W = MF.cacos(NOME, d, W); exporta(NOME, d, SAI, oss, W, {**{k_: fn(NOME) for k_, fn in M.MOVS.items()}, 'anda': m_anda(NOME)}); print(NOME, 'gravado', flush=True)
+    # o traço de dentro já está no desenho; o do jogo, ali, virava uma linha de pontinhos
+    W = pesos(p, fi, mat); d = dict(p=p, n=nn, uv=uv, f=fi, ao=ao, img=np.dstack([(img * 255).round().astype('u1'), np.full(img.shape[:2], 255, 'u1')]), vm=vm, traco=np.where(ro | (n[vm][:, 2] > -.05) & (le(desenho()[1], q[vm]) > 9), 0, MF.TRACO)); oss = [(b, a, tuple(np.array(c, float))) for b, a, c in B.ESQ[NOME]['j']]; d, W = MF.cacos(NOME, d, W); exporta(NOME, d, SAI, oss, W, {**{k_: fn(NOME) for k_, fn in M.MOVS.items()}, 'anda': m_anda(NOME)}); print(NOME, 'gravado', flush=True)
 
 
 if __name__ == '__main__':
