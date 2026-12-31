@@ -53,7 +53,7 @@ var _ult := ""
 func _init(quem: String) -> void:
 	papel = quem; name = "morador_" + quem; var base := "res://assets/characters/moradores/%s" % Cast.modelo(quem); modelo = (load(base + ".glb") as PackedScene).instantiate(); add_child(modelo); var cor: Texture2D = load(base + "_cor.png") if ResourceLoader.exists(base + "_cor.png") else null; var caixa := AABB()
 	for m in InkMaterials.malhas(modelo):
-		m.extra_cull_margin = 1.0; caixa = m.get_aabb() if caixa.size == Vector3.ZERO else caixa.merge(m.get_aabb())
+		m.extra_cull_margin = 1.0; m.lod_bias = 0.6 if PostFx.celular() else 1.0; caixa = m.get_aabb() if caixa.size == Vector3.ZERO else caixa.merge(m.get_aabb())
 		for s in m.mesh.get_surface_count():
 			var tx := cor
 			if tx == null: var o := m.mesh.surface_get_material(s); tx = (o as BaseMaterial3D).albedo_texture if o is BaseMaterial3D else null
