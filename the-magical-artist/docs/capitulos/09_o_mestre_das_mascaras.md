@@ -26,9 +26,8 @@ O gancho: areia dourada escorre do meio do livro e desenha um papiro em branco d
 
 No fim de cada uma, a rachadura é seguida com o pincel. Um golpe só nunca acaba com ele, e perder volta para a máscara da vez, não para o começo.
 
-**O corpo é provisório.** `scripts/enemy_ai/mask_master_stand_in.gd` faz o papel até o autor aprovar o modelo. Para trocar: a linha `const MODELO` em `scripts/enemy_ai/mask_master_enemy.gd`.
-
-**Na troca, falta também** (só depois da aprovação):
-- Missões 5 e 6: o homem sem máscara ("torv", hoje um corpo da festa) passa a ser o mesmo modelo. Receita: `MaskMasterBody.new("choro")`, escala 1,06, `veu = 0.0`, `gente(false)`, `param("gente", 1.0)`, `poe_mascara("")`; gestos `parado_choro` e `anda_choro` (0,42 m/s com vel 1.0).
-- `alivia(seg)` quando a lembrança volta. Para a despedida, um parado e um andar mais eretos, perto de 1,3 m/s.
-- Acertar os tempos dos golpes pelos gestos novos e ver se as cópias leves não entregam qual é o verdadeiro.
+**O corpo.** `scripts/enemy_ai/mask_master_body.gd` (modelo e gestos em `tools/arte/mestre*.py`). Os tempos dos golpes em `mask_master_enemy.gd` seguem os gestos; se um gesto mudar, muda-se lá também.
+- **Riso:** quando ele se multiplica, vira o mesmo vulto das cópias (`vulto(true)`), e os três surgem juntos. A única pista é o que não ri e olha para a primeira fila; depois de dois erros ele brilha um pouco.
+- **Fúria:** no alto do salto, chapéu e mãos ficam a 17% da borda de cima da tela.
+- **Choro:** entre um abrigo e outro ele se desfaz na água, e anéis no chão mostram para onde foi. Debaixo do guarda-chuva (1,65 vez o de gente) as máscaras das costas se fecham.
+- **Depois da luta:** `scripts/npc/mask_father.gd`. Na festa é o corpo `"pai"`, e o último número é o alívio (0 ou 1); `{"tipo": "festa", "que": "alivia", "id": "torv", "seg": 3}` o alivia à vista. Ele nunca aparece sem máscara, nem no retrato das falas (`pai_mascara.webp`, foto do próprio modelo).

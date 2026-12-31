@@ -239,4 +239,5 @@ No menu, "Capítulos" abre um livro (`scripts/ui/chapter_book.gd`) com uma folha
 - Na festa, o nono valor de cada pessoa é o rosto (0 pai, 1 mulher, 2 homem, 3 menina; -1 = ainda tomada pela tinta).
 - Na fase, `chao_de: {fase, ladrilhos, dx}` reaproveita o chão pintado de outra fase, deslocado.
 - No fim, `acima` e `grande` trocam o "Continua no Capítulo N" da última tela.
+- Na festa, o corpo `"pai"` é o Mestre depois da luta (o nono valor é o alívio, 0 ou 1), e `que: "alivia"` o alivia à vista.
 - `m.guia` diz ao robô para onde ir no meio de uma luta (poça, abrigo).

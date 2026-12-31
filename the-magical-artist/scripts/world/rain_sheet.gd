@@ -23,5 +23,5 @@ func para(seg := 1.5) -> void: chove(0.0, seg); _tw.tween_callback(queue_free)
 func _poe() -> void:
 	var j := Game.jogador; var x := j.global_position.x; if Game.cam and Game.cam.cam: x = Game.cam.cam.global_position.x
 	var y := Game.nivel.altura(x); global_position = Vector3(x, y, 0); var c := x - TAM.x / 2.0; var a := abrigo if is_instance_valid(abrigo) else null
-	for m in _m: m.set_shader_parameter("desl", c); m.set_shader_parameter("forca", forca); m.set_shader_parameter("abrigo", Vector4(a.global_position.x, a.global_position.y + 2.35 - y, InkUmbrella.RAIO, 1.0) if a else Vector4.ZERO)
+	for m in _m: m.set_shader_parameter("desl", c); m.set_shader_parameter("forca", forca); m.set_shader_parameter("abrigo", Vector4(a.global_position.x, a.global_position.y + 2.35 * a.scale.x - y, InkUmbrella.RAIO * a.scale.x, 1.0) if a else Vector4.ZERO)
 func _process(_dt: float) -> void: _poe()

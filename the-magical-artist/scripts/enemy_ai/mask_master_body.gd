@@ -96,6 +96,10 @@ func rachadura(v: float) -> void: racha = v; (mascara[humor].material_override a
 func parte(h: String) -> void:
 	if _cai.has(h): return
 	var m: MeshInstance3D = mascara[h]; m.visible = true; var g := m.global_transform; face.remove_child(m); add_child(m); m.top_level = true; m.global_transform = g; _cai[h] = 0.0; var y := Game.nivel.altura(g.origin.x) if Game.nivel else 0.0; (m.material_override as ShaderMaterial).set_shader_parameter("chao", y)
+## Vira cópia do riso, ou deixa de ser: só o vulto e a máscara, igual para ele e para as cópias.
+func vulto(sim: bool) -> void:
+	eco = sim; param(&"vulto", 0.85 if sim else 0.0); param_rosto(&"vulto", 0.5 if sim else 0.0); if not sim: for k: String in ["corpo", "sombra", "chapeu"]: peca[k].visible = true
+	_mostra()
 func _mostra() -> void:
 	if eco: for k: String in peca: peca[k].visible = k == "vulto"
 	if eco: return

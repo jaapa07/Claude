@@ -28,10 +28,10 @@ func prepara(ini: Dictionary) -> void:
 	var f := m.mundo.festa; f.cor(FestLights.LARANJA, 0.0, Color("ff6a4a")); f.forca(1.0, 0.0); f.sorri(0.0, 0.0); f.danca(1.0, 0.0)
 	for p: Dictionary in ini.get("festa", []): passo(p)
 
-## [nome, corpo, máscara, roupa, gesto, x, z, giro, rosto (0 a 3: ver FestivalBody.ganha_rosto; -1: tomado pela tinta)]. O corpo "dono" é quem faz as máscaras (scripts/npc/mask_maker.gd).
+## [nome, corpo, máscara, roupa, gesto, x, z, giro, rosto (0 a 3: ver FestivalBody.ganha_rosto; -1: tomado pela tinta)]. O corpo "dono" é quem faz as máscaras (scripts/npc/mask_maker.gd); "pai" é ele depois da luta (scripts/npc/mask_father.gd), e o último número é o alívio (0 ou 1).
 func poe(q: Array) -> Node3D:
 	if quem(q[0]): gente[q[0]].queue_free()
-	var c: Node3D = load("res://scripts/npc/mask_maker.gd").new() if q[1] == "dono" and ResourceLoader.exists("res://scripts/npc/mask_maker.gd") else FestivalBody.new("festeiro" if q[1] == "dono" else q[1], 3 if q[1] == "dono" else int(q[2]), int(q[3]), int(q[3]))
+	var c: Node3D = MaskFather.new(float(q[8])) if q[1] == "pai" else load("res://scripts/npc/mask_maker.gd").new() if q[1] == "dono" and ResourceLoader.exists("res://scripts/npc/mask_maker.gd") else FestivalBody.new("festeiro" if q[1] == "dono" else q[1], 3 if q[1] == "dono" else int(q[2]), int(q[3]), int(q[3]))
 	Game.nivel.add_child(c); c.global_position = m.bichos.ponto(q[5], q[6]); c.rotation.y = deg_to_rad(q[7] if q.size() > 7 else 0.0); gente[q[0]] = c
 	if c is FestivalBody: c.tinta(1.0 if q.size() > 8 and int(q[8]) == -1 else 0.0); if q.size() > 8 and int(q[8]) >= 0: c.ganha_rosto(int(q[8]))
 	c.toca(q[4]); return c
@@ -61,6 +61,7 @@ func passo(p: Dictionary) -> void:
 			if p.get("espera", true): while _andam.has(p.id) and is_inside_tree(): await get_tree().process_frame
 		"some": if c: _some(p.id, s); if p.get("espera", false): await m.espera(s)
 		"tinta": if c is FestivalBody: c.tinta(p.v)
+		"alivia": if c is MaskFather: c.alivia(s)
 		"roda":
 			_tira_povo(p.id); var r := FestivalCrowd.new().roda(m.bichos.ponto(p.x, p.get("z", 0.0)), int(p.n), p.get("rx", 4.4), p.get("rz", 2.3), p.get("volta", 32.0)); Game.nivel.add_child(r); povo[p.id] = r
 		"fila": _tira_povo(p.id); var r := FestivalCrowd.new().fila(p.l, p.get("danca", -1)); Game.nivel.add_child(r); povo[p.id] = r
