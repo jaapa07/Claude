@@ -54,7 +54,7 @@ FORMAS = set(re.findall(r'^\t\t\t"(\w+)": ', scripts['scripts/story/dark_room.gd
 LAMPADAS = {'apagada', 'acesa', 'quebrada', 'azul'}
 for p in ordem:
     s = missoes[p]; r = json.loads(s); livres = set(de_antes); vistos = set(de_antes)      # quem ganhou o rosto num capítulo continua com ele nos outros
-    fase = json.load(open('data/fases/%s.json' % r.get('fase', r['mundo']))); lamps = {l['id'] for l in fase.get('lampadas', []) + r.get('lampadas', [])}; vaos_ = {l['id'] for l in fase.get('lacunas', []) + r.get('lacunas', []) + fase.get('portoes', [])}
+    fase = json.load(open('data/fases/%s.json' % r.get('fase', r['mundo']))); lamps = {l['id'] for l in fase.get('lampadas', []) + r.get('lampadas', [])}; vaos_ = {l['id'] for l in fase.get('lacunas', []) + r.get('lacunas', []) + fase.get('portoes', []) + fase.get('deserto', {}).get('toldos', [])}
     if not r.get('fim', {}).get('frase'): ruins.append('%s: falta fim.frase (a tela de fim quando ainda não há o próximo capítulo)' % p)
     def confere(pedaco, onde):
         for quem, t in textos(pedaco):
@@ -210,7 +210,7 @@ for p in glob.glob('data/brindes/*.json'):
         chave = (c[1], c[2], c[5] if len(c) > 5 else 0)
         if chave in lugares: ruins.append('%s: duas coisas no mesmo lugar: %s' % (p, chave))
         lugares.add(chave)
-    vaos = {l['id']: l for l in fase.get('lacunas', []) + fase.get('portoes', []) + fase.get('portas', [])}
+    vaos = {l['id']: l for l in fase.get('lacunas', []) + fase.get('portoes', []) + fase.get('portas', []) + fase.get('deserto', {}).get('toldos', [])}
     for i, c in enumerate(b['coisas']):
         for l in vaos.values():
             if l.get('que') == 'degrau' and l['y'] < 2.3 and abs(c[1] - l['x']) < 1.6 and abs(c[2] - l['z']) < 1.2 or l.get('que') == 'lanterna' and abs(c[1] - l['x']) < 0.7 and abs(c[2] - l['z']) < 0.8: ruins.append('%s: %s %d dentro de "%s"' % (p, c[0], i, l['id']))

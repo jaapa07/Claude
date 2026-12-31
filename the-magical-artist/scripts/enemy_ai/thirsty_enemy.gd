@@ -51,7 +51,7 @@ func na_sombra() -> bool: var d := _deserto(); return chapeu or d == null or d.n
 func _entra(e: String) -> void:
 	_bateu = false; _marcou = {}
 	match e:
-		"nasce": toca("nasce", 0.0); ap.pause()
+		"nasce": toca("nasce", 0.0); ap.pause(); _lanca_a_vista(0.0001)
 		"espera": toca("parado", 0.28); _folego = randf_range(0.5, 1.0); alvejavel = true
 		"anda": toca("anda", 0.22, ficha.velocidade / PASSO)
 		"estocada": toca("estocada", 0.12); Sound.toca("puxa_ar", -9.0, 0.9)
@@ -115,6 +115,7 @@ func _apanhou(dano_: float) -> void:
 	elif estado in ["espera", "anda", "bebe"] and dano_ > 7.0: muda("dano")
 func derruba(_seg := 1.1) -> void: if chapeu: derruba_chapeu(lado); muda("dano")
 
+func _lanca_a_vista(k: float) -> void: skel.set_bone_pose_scale(skel.find_bone("arma"), Vector3.ONE * k)      # enterrado, só o chapéu aparece
 func _osso_chapeu(k: float) -> void: skel.set_bone_pose_scale(skel.find_bone("chapeu"), Vector3.ONE * k)
 func derruba_chapeu(para := 1.0) -> void:
 	if not chapeu: return
@@ -134,6 +135,7 @@ func _process(dt: float) -> void:
 	param("pivo", Vector3(global_position.x, chao(), global_position.z)); if _morto: _acaba(dt); return
 	if estado != "nasce": super._process(dt); return
 	t += dt; lado = signf(alvo_pos().x - global_position.x) if Game.jogador and not espera_cena else lado; yaw = deg_to_rad(DE_LADO) * lado; rotation.y = yaw; var q := t - nasce_t; global_position.y = chao() - FUNDO * escala * (1.0 - smoothstep(0.55, 0.98, q)); if q < 0.0: return
+	if not _marcou.has("lanca") and q > 0.45: _marcou.lanca = true; _lanca_a_vista(1.0)
 	if not ap.is_playing(): ap.play()
 	if q > 0.05 and q < 0.55: modelo.position.x = 0.03 * sin(q * 60.0) * q                # o chapéu treme na areia: é o aviso
 	if q > 0.55 and not _marcou.has("sai"): _marcou.sai = true; modelo.position.x = 0.0; Sound.toca("escorre", -2.0, 0.8); Game.cam.treme(0.25); for k in 3: Game.combate.fx.respingo(Vector3(global_position.x + 0.4 * (k - 1), chao(), global_position.z), Vector3.UP, 4.5, 12, [Color("c99a5e"), Color("f0d6a4")], 0.13, 0.8, 0.5)

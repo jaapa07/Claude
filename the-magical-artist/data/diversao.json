@@ -25,7 +25,8 @@
 			"uivo": {"jeito": "some", "teme": ["corte", "lobo", "lanterna", "mascara"], "aguenta": ["ponta", "olho"]},
 			"imitador": {"jeito": "copia", "teme": ["ponta", "mascara", "golem"], "aguenta": ["corte", "onca"]},
 			"caco": {"como": "golem"},
-			"caligrafo": {"jeito": "furioso", "teme": ["ponta", "defensor", "lanterna", "mascara"], "aguenta": ["corte", "onca", "lobo", "mancha_viva"]}
+			"caligrafo": {"jeito": "furioso", "teme": ["ponta", "defensor", "lanterna", "mascara"], "aguenta": ["corte", "onca", "lobo", "mancha_viva"]},
+			"sedento": {"jeito": "com sede", "teme": ["corte", "lobo", "golem"], "aguenta": ["ponta", "lanterna", "mancha_viva"]}
 		}
 	},
 	"pincelada": {"dano": 6.0, "alcance": 1.35, "dur": 0.30, "rastro": 0.30},
