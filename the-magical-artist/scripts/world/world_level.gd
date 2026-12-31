@@ -59,7 +59,7 @@ func monta(nome: String) -> void:
 	_agua()
 	_longe()
 	for l: Dictionary in dados.get("lacunas", []): var g: Node3D = MapWork.new(l) if l.que in MapWork.QUE else PaintGap.new(l); lacunas[g.id] = g; add_child(g)
-	for l: Dictionary in dados.get("lampadas", []): var q := NightLamp.new(l); lampadas[q.id] = q; add_child(q)
+	for l: Dictionary in dados.get("lampadas", []): var q: NightLamp = HighLamp.new(l) if l.has("flecha") else NightLamp.new(l); lampadas[q.id] = q; add_child(q)
 	for l: Dictionary in dados.get("portoes", []): _portao(WallGate.new(l))
 	for l: Dictionary in dados.get("portas", []): var g := SlideDoor.new(l); portas[g.id] = g; lacunas[g.id] = g; add_child(g)
 	for l: Dictionary in dados.get("fechaduras", []): var g := InkLock.new(l); fechaduras[g.id] = g; add_child(g)
@@ -433,6 +433,7 @@ func acompanha(cam: Camera3D, foco: Vector3, dt: float) -> void:
 			_mat_fundo.set_shader_parameter("a", _pintura(nova.fundo)); _mat_fundo.set_shader_parameter("b", _pintura(nova.fundo)); _passa = 1.0; _aplica_ar(nova, 1.0)
 		elif dados.zonas[zona].fundo != nova.fundo:
 			_mat_fundo.set_shader_parameter("a", _pintura(dados.zonas[zona].fundo)); _mat_fundo.set_shader_parameter("b", _pintura(nova.fundo)); _passa = 0.0
+		if nova.has("noite"): noite(nova.noite, 0.0 if zona < 0 else 1.4)                       # um porão escuro no meio do dia: a hora é do lugar
 		zona = z; if _petalas: _petalas.visible = not nova.get("dentro", false)                  # dentro de casa não caem pétalas
 	_passa = minf(_passa + dt / 2.6, 1.0)
 	_mat_fundo.set_shader_parameter("passa", _passa)

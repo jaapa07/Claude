@@ -1,12 +1,13 @@
 extends "res://tools/testes/diversao.gd"
 ## Fotografa o Mar de Areia (capítulo 10) e mede chamadas e triângulos em cada ponto.
-## Com tela: --robo --capitulo=10 --missao=4 --fotos=pasta --pontos=4,18,46:-1 [--toldos] [--limpa] --criterios=res://tools/testes/fotos_deserto.gd
+## Com tela: --robo --capitulo=10 --missao=4 --fotos=pasta --pontos=4,18,46:-1 [--toldos] [--lampadas] [--limpa] --criterios=res://tools/testes/fotos_deserto.gd
 func _roda() -> void:
 	while not is_instance_valid(Game.hud) or not Game.hud.em_jogo or not is_instance_valid(Game.missoes): await _quadro()
 	pasta = Game.valor("fotos"); DirAccess.make_dir_recursive_absolute(pasta); Game.auto = true; await _seg(1.5)
 	while Game.cena or Game.jogador == null or not Game.jogador.livre(): await _quadro()      # deixa a cena de abertura passar
 	Game.auto = false; var j := Game.jogador; if Game.missoes: Game.missoes._muro = 200.0; Game.missoes._atras = -100.0; Game.missoes._limites()
 	if Game.pedido("toldos"): for k: String in Game.nivel.lacunas: Game.nivel.lacunas[k].ja()
+	if Game.pedido("lampadas"): for q: String in Game.nivel.lampadas: Game.nivel.lampadas[q].ja("acesa")
 	if Game.pedido("pinta"):                                                             # um toldo sendo pintado, e o mesmo toldo pronto
 		await _seg(4.5); Game.auto = true; var g: Node3D = Game.nivel.lacunas[Game.valor("pinta")]; j.aparece(Vector3(g.d.x - 2.0, Game.nivel.altura(g.d.x - 2.0) + 0.05, 0.2), 1.0); await _seg(0.5); Game.cam.salta(); await _quadro(); await _quadro()
 		if not Game.missoes._pintando: Game.missoes._pinta_lacuna(g)                      # a própria missão pode já ter pedido

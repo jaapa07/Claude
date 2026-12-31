@@ -105,7 +105,7 @@ func _prepara(capitulo: int) -> void:
 		if int(DESDE.get(n, 1)) > capitulo or n in ["pos_final", "pos_fundo"]: continue
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
-	if Chapters.fase(capitulo) in ["deserto", "dunas"]:
+	if Chapters.fase(capitulo) in ["deserto", "dunas", "navio", "biblioteca", "mar"]:
 		if Chapters.fase(capitulo) == "dunas": for a: String in ["areia_corte", "mar_de_baixo", "boca", "corrente"]: l["res://assets/environments/deserto/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/deserto/%s.gdshader" % a)
 		l["res://assets/environments/deserto/areia.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/areia.gdshader")
 		for a: String in DO_DESERTO: l[a] = (_pintura.bind(cl, a) if a.ends_with("webp") or a.ends_with("png") else _segura.bind(a))
