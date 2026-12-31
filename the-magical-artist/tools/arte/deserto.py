@@ -176,9 +176,13 @@ def letras_2(): return rolo_gigante(2)
 def letras_3(): return rolo_gigante(3)
 
 def concha():
-    """A concha da crista: um caracol comprido, de papel e ouro, do tamanho da mão."""
-    p = Peca(); t = np.linspace(0, 1, 64); a = t * 6.283 * 3.6; r = .010 + .150 * t**1.6; x = .46 * (1 - t)**1.15 - .06; q = np.stack([x, .20 + np.cos(a) * r, np.sin(a) * r], -1); p.tub('papel', q, .008 + .078 * t**1.5, 9, frente=(1, 0, 0), traco=.35); k = t > .1; p.tub('ouro', (q + np.stack([0 * t, np.cos(a), np.sin(a)], -1) * (.008 + .078 * t**1.5)[:, None] * .97)[k], (.004 + .014 * t)[k], 5, False, traco=.2)
-    b = np.linspace(-2.2, 1.6, 12); p.tub('laca', np.stack([0 * b - .075, .20 + r[-1] * np.cos(a[-1]) + .085 * np.sin(b), np.sin(a[-1]) * r[-1] + .085 * np.cos(b)], -1), .022, 6, traco=.3); return p
+    """A concha da crista: um búzio de papel, com voltas que crescem, espinhos de ouro no ombro e a boca aberta."""
+    p = Peca(); t = np.linspace(0, 1, 150); a = t * 6.283 * 4.6 + .4; g = np.exp(2.7 * (t - 1)); boca = 1 + .30 * np.clip((t - .93) / .07, 0, 1)**2; x = .50 * (1 - g) - .10; R = .098 * g; r = .112 * g * boca
+    q = np.stack([x, .20 + np.cos(a) * R, np.sin(a) * R], -1); fora = np.stack([0 * t, np.cos(a), np.sin(a)], -1); p.tub('papel', q, r, 11, frente=(1, 0, 0), traco=.45)
+    k = t > .30; p.tub('ouro', (q + fora * r[:, None] * .99)[k], (.012 * g + .002)[k], 5, False, traco=.2)
+    for u in np.linspace(.66, .965, 8):                # espinhos curtos, maiores perto da boca
+        i = int(u * 149); d = fora[i] * .9 + np.array([.35, 0, 0]); d /= np.linalg.norm(d); b = q[i] + d * r[i] * .86; p.tub('papel', np.stack([b, b + d * .042 * g[i], b + d * .085 * g[i]]), np.array([.026, .015, .003]) * g[i], 5, traco=.3)
+    c = q[-1]; n = q[-1] - q[-3]; n /= np.linalg.norm(n); p.tub('laca', np.stack([c - n * .03, c + n * .012]), np.array([r[-1] * .86, r[-1] * .74]), 12, frente=(1, 0, 0), traco=.2); return p
 
 def porta_papiro():
     """A porta por onde ele chegou: um papiro em branco, em pé, sem parede nenhuma atrás."""
