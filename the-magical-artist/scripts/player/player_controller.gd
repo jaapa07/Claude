@@ -326,7 +326,7 @@ func _anima(dt: float, quer: Vector2) -> void:
 	if olha_para != null: yaw = olha_para
 	elif v > 0.4 and estado != DANO and (absf(quer.x) + absf(quer.y) > 0.1 or estado == ESQUIVA):
 		yaw = atan2(velocity.x, velocity.z)
-		if absf(velocity.x) > 0.6: yaw = clampf(absf(yaw), deg_to_rad(52), deg_to_rad(116)) * signf(velocity.x)
+		if absf(velocity.x) > 0.6: yaw = clampf(absf(yaw) - 0.24, deg_to_rad(52), deg_to_rad(108)) * signf(velocity.x)      # um pouco virado para a câmera: de perfil puro não se vê o peito trabalhar
 	if not ag.parada() and ag.mira_yaw != null and estado == LIVRE and v < 1.0: yaw = ag.mira_yaw
 	_yaw = lerp_angle(_yaw, yaw, 1.0 - exp(-dt * (15.0 if estado != CENA else 7.0))); corpo.rotation.y = _yaw
 	corpo.vento = Vector3(-1.1 - velocity.x * 0.25, 0.25 * sin(Time.get_ticks_msec() * 0.0011), -velocity.z * 0.2)
