@@ -2,9 +2,11 @@
 
 Pedido do autor: no mundo 5, o chefe principal é "O Coordenador", que traz de volta à vida os quatro chefes principais dos mundos 1, 2, 3 e 4.
 
-**Quem ele traz:** o Mestre das Máscaras (1), O Copiador (2), O Escultor (3) e a Cantora do Fundo (4). Onde e como luta: `ROTEIRO.md`, capítulo 44.
+**Quem ele traz:** o Mestre das Máscaras (1), O Copiador (2), O Escultor (3) e a Cantora do Fundo (4). Onde e como luta: `ROTEIRO.md`, capítulos 44 e 45.
 
-**Regra do autor:** ele traz **um por vez** para o jogador derrotar, e todos voltam **controlados por ele**. Derrotado, cada um **passa para o lado de Sakray e dá um poder extra**. **A dificuldade do mundo é vencer os quatro**; com os quatro poderes, o Coordenador fica mais fácil.
+**Regra do autor:** ele traz **um por vez** para o jogador derrotar, e todos voltam **controlados por ele**. Derrotado, cada um **passa para o lado de Sakray e dá um poder extra**. 
+
+**Capítulo 44:** vencer os quatro. **Capítulo 45:** vencer o Coordenador, que é o **penúltimo chefe do jogo e bem forte**; os poderes tornam a luta possível, não fácil (o autor mudou a ideia anterior de ele ser fraco).
 
 | Chefe | Poder que dá (proposta) |
 |---|---|
@@ -27,3 +29,8 @@ Os poderes são **só do mundo 5**. No mundo 6 os quatro voltam para ajudar **ap
 |---|---|---|
 | De que lado está | trabalha para o Apagador | usa o Apagador, e é pior do que ele |
 | Como é | uma pessoa calma e elegante, com fios saindo dos dedos | um maestro sem rosto, só luvas e batuta |
+
+## Medida da dificuldade
+- Duração da luta no robô bom: mais que a do Copiador (146 s), perto de 200 s, em três partes salvas.
+- O robô bom vence, mas só usando os poderes; sem usar nenhum, perde na maioria das vezes.
+- O Apagador (53) tem de ser mais difícil que ele. No celular, avisos um pouco mais longos que no PC.
