@@ -58,6 +58,17 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 ## Peso e reaproveitamento
 Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshader`): nenhuma textura nova. Peças novas: ondas paradas, barcos presos, gente no gelo, farol. Chão próprio (`gelo/neve.gdshader`). Alvo por capítulo: até 220 MB de textura.
 
+## Modelos prontos
+| Quem | Arquivo | Triângulos | Movimentos | Gerador |
+|---|---|---|---|---|
+| Freya | `assets/characters/moradores/freya.glb` | 11.876 | 18 | `tools/arte/mundo3.py` |
+| Sincelo | `assets/creatures/sincelo.glb` (a casca de gelo é uma peça à parte) | 10.630 | 11 | `tools/arte/mundo3.py` |
+| Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 12.307 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
+
+A Fera só tem corpo e movimentos: a luta dela é do capítulo 22. Falta polir: quando ela abaixa muito o pescoço (corrida e investida), a juba abre uma fresta escura na nuca.
+
+**Situação:** o capítulo 19 está inteiro e escondido do link (`"rascunho": true`). Os capítulos 20 a 27 ainda não começaram. Bjorn e o Escultor esperam a aprovação do desenho.
+
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
 
@@ -69,4 +80,8 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Fim do 19 | a raposa leva o livro | ela leva só a chama do farol, e o livro some no começo do 20 |
 | **Freya** | **APROVADA pelo autor: opção 1** (branco, faixa vermelha, saia azul, muitas caudas) | desenhos 2 e 3 guardados |
 | **Fera Sem Rosto** | **APROVADA pelo autor: opção 1** (lobo branco, pelo branco e roxo, cabeça lisa de papel com borda serrilhada) | urso sem rosto |
+| Sincelo, desenho | guerreiro de chapéu largo (opção 1), com capa de palha no modelo 3D em vez da armadura do desenho | duende de pingentes, menor e mais engraçado |
+| Bjorn | falta escolher; recomendado o de cabelo comprido preso e barba curta, com o colar e as manoplas por cima | monge careca com o colar de contas; rapaz magro de camisa branca |
+| O Escultor | falta escolher; recomendado o homem de prata, calmo e triste | metade gelo, de preto |
+| Fundo do 19 | montanhas, sol baixo e castelo longe | mais frio e sem sol; montanha refletida |
 | O frio | gasta a vida até 25% e para | nunca gasta a vida, só deixa lento |
