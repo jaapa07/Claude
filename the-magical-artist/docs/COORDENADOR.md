@@ -4,12 +4,19 @@ Pedido do autor: no mundo 5, o chefe principal é "O Coordenador", que traz de v
 
 **Quem ele traz:** o Mestre das Máscaras (1), O Copiador (2), O Escultor (3) e a Cantora do Fundo (4). Onde e como luta: `ROTEIRO.md`, capítulo 44.
 
-**Regra do autor:** ele traz **um por vez** para o jogador derrotar, e todos voltam **controlados por ele**.
+**Regra do autor:** ele traz **um por vez** para o jogador derrotar, e todos voltam **controlados por ele**. Derrotado, cada um **passa para o lado de Sakray e dá um poder extra**. **A dificuldade do mundo é vencer os quatro**; com os quatro poderes, o Coordenador fica mais fácil.
+
+| Chefe | Poder que dá (proposta) |
+|---|---|
+| Mestre das Máscaras | máscara da fúria: golpes mais fortes |
+| O Copiador | um segundo Sakray repete os golpes |
+| O Escultor | o tempo para por um instante |
+| Cantora do Fundo | o canto devolve vida e tinta |
 
 ## O que construir os mundos 3 e 4 já precisa prever
 - O Escultor e a Cantora do Fundo precisam de uma versão curta da luta (um golpe forte, um fraco, uma queda) que funcione fora da sala deles, no palco do 44.
 - Cada um dos quatro precisa de uma lembrança do fim da própria história para dizer quando os fios são cortados.
-- No celular, só um chefe na memória por vez, mais o Coordenador ao fundo.
+- No celular, só um chefe na memória por vez, mais o Coordenador ao fundo. Na luta final, os aliados entram um de cada vez para dar o golpe; só no golpe do fim aparecem juntos, em versão leve.
 - Pistas pequenas dele antes do 44: um fio solto na cena em que cada servo cai (1, 2, 3 e 4).
 
 ## Para o autor decidir
