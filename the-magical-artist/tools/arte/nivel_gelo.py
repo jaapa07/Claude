@@ -28,7 +28,7 @@ def gelo():
     # ---- 3. a onda parada: degraus de gelo, a crista por trás, o mirante
     P('ge_onda_mestra', 84.6, -9.6, 0, .92, y=-.6, marca='onda'); P('ge_onda_c', 97.5, -10.5, 168, .9, y=-.4); P('ge_onda_a', 70.0, -8.6, 176, .9, y=-.3)
     for x, e in ((71.4, .55), (74.0, .7), (79.0, .75), (84.2, .6), (91.8, .8)): P('ge_cristais', x, -3.1, 30 * x, e, y=X(x))
-    P('castelo', 100., -60., -8, .66, y=5., marca='castelo_longe')
+    P('castelo', 101., -60., -8, .92, y=-3.2, marca='castelo_longe')
     # ---- 4. a rua das redes
     for n, x, z, yw, e in (('casa_b', 111.6, -9.2, 5, 1.1), ('casa_d', 119.8, -8.6, -6, 1.12), ('casa_a', 128.6, -9.2, 4, 1.1), ('casa_c', 136.4, -9.6, -8, 1.05)): P(n, x, z, yw, e, y=X(x) - .1)
     P('ge_rede', 108.0, -4.2, -3, 1.); P('ge_rede', 123.6, -4.1, 4, 1.); P('ge_rede', 133.2, -4.3, -2, .95); P('ge_barco', 115.6, -4.9, -18, .9); P('ge_pingentes', 128.6, -5.7, 4, 1.05, y=3.55)
