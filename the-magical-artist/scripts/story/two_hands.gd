@@ -1,0 +1,27 @@
+extends "res://scripts/story/drawn_pair.gd"
+## O portão que só abre com duas mãos (capítulo 24). Sozinho, falta um braço. Desta vez é ele quem escolhe quem desenhar.
+## passo: {id, antes, tenta, escolhe, quem, diz: falas para o desenho, abre, fogos, livro: [linha, assina], le, fim}
+func _cena(p: Dictionary) -> void:
+	w = PairWork.todos[p.id]; w.ja(0.0); hud.cala(); var x := w.x; var y := chao(x); var a := w.a; var b := w.b; Sound.musica("", 1.5)
+	cam.cena(Vector3(x - 0.4, y + 2.6, 12.4), Vector3(x - 0.2, y + 2.3, -4.0), 1.2, 44.0); await j.vai_para(Vector3(x - 2.9, 0, -0.6), 3.4); await espera(0.7); j.vira(Vector3(x, y, -0.2)); cam.cena(Vector3(x - 1.2, y + 1.9, 6.4), Vector3(x - 1.2, y + 0.75, -2.0), 1.1, 42.0); await falas(p.antes); hud.cala()
+	# com uma mão só: abre um dedo e fecha
+	await j.vai_para(Vector3(a - 0.25, 0, -3.3), 2.6); j.vira(Vector3(a, y, -4.3)); cam.cena(Vector3(x + 0.5, y + 1.8, 2.4), Vector3(x - 0.1, y + 0.72, -4.0), 1.0, 44.0); j.corpo.base("gesto_2", 0.2); await espera(0.5); Sound.toca("raspa", -2.0, 0.6); fx.clarao(w.mao(0) + Vector3(0, 0, 0.3), 1.6, 0.6, 0.9, 1.0); w.puxa(0.10); await espera(0.9); j.corpo.base("loco", 0.2); w.puxa(0.0); j.vira(Vector3(b + 1.0, y, j.global_position.z + 0.9)); await espera(0.5); await falas(p.tenta); hud.cala()
+	# ele escolhe
+	await falas(p.escolhe); hud.cala(); var f := DrawnFriend.new(p.quem); Game.nivel.add_child(f); var o := Vector3(b + 0.55, y, -3.2); f.poe(o, -1.0); f.traca(0.0); var h := f.alto; cam.cena(o + Vector3(-1.0, h * 0.78, 5.2), o + Vector3(-0.85, h * 0.45, 0), 0.9, 38.0); j.vira(o); await espera(0.7)
+	var plano := Node3D.new(); Game.nivel.add_child(plano); plano.global_position = o + Vector3(0, 0, 0.5); m.rito.sozinho = Game.auto; m.rito.calado = true; await m.rito.conduz("", plano, traco(h), func(u: float) -> void: f.traca(u * 0.95), 0.62); m.rito.calado = false; m.rito.guarda(); plano.queue_free(); f.traca(1.0); Sound.toca("fio", -2.0); fx.clarao(f.centro() + Vector3(0, 0, 0.5), 2.4, 0.5, 1.0, 1.1); j.corpo.base("loco", 0.3); Sound.musica("triste", 1.5); f.olha(j.global_position); await espera(0.8)
+	for k in (p.diz as Array).size(): f.gesto(["triste", "ouve", "oculos", "parado2"][k % 4], 2.5); await falas([p.diz[k]])
+	hud.cala(); cam.cena(Vector3(x - 0.1, y + 2.0, 4.4), Vector3(x + 0.0, y + 1.5, -4.2), 1.1, 44.0); j.vira(Vector3(a, y, -4.3)); f.olha(Vector3(b, y, -4.6)); j.corpo.base("gesto_2", 0.2); f.gesto("aponta"); await espera(0.5); for q in 2: fx.clarao(w.mao(q) + Vector3(0, 0, 0.3), 2.2, 0.7, 1.0, 1.1)
+	Sound.toca("porta", 0.0, 0.7); cam.treme(0.4); w.puxa(1.0); await espera(1.4); j.corpo.base("loco", 0.3); f.olha(j.global_position); f.gesto("comemora", 1.2); await espera(0.9); await f.desfaz(1.1); await falas(p.abre); hud.cala()
+	# lá atrás, na estrada
+	var fogos: Array = []; for q: Array in [[-22.4, -8.6, 1.0, 1.0], [-24.6, -8.0, 0.9, 0.86], [-20.2, -8.0, 0.85, 0.96], [-32.5, -11.0, 1.1, 1.45]]: var c := NightFlame.new(1.45 * q[2], 0.55); Game.nivel.add_child(c); c.global_position = Vector3(x + q[0], chao(x + q[0]) + q[3], q[1]); c.cor(Color("ff8a2a"), Color("ffe2a0"), Color("ffb04a")); c.forca = 0.0; fogos.append(c)
+	cam.cena(Vector3(x - 8.6, y + 2.3, 6.4), Vector3(x - 15.6, y + 0.9, -4.6), 2.2, 44.0); await j.vai_para(Vector3(x - 11.0, 0, -0.6), 4.6); j.vira(Vector3(x - 20.0, y, -3.0)); await espera(0.6)
+	for k in 3: anima(func(u: float) -> void: fogos[k].forca = u, 0.0, 1.0, 0.8); Sound.toca("lanterna", -14.0, 1.0 + 0.1 * k); await espera(0.45)
+	await falas(p.fogos.slice(0, 2)); hud.cala(); anima(func(u: float) -> void: fogos[3].forca = u, 0.0, 1.0, 1.4); await espera(1.2); await falas(p.fogos.slice(2)); hud.cala()
+	# a letra escreve sozinha no livro dele
+	j.vira(j.global_position + Vector3(0.9, 0, 1.2)); m.conversa(j.centro(), j.centro() + Vector3(0.5, 0.2, 0), 1.4, 3.6, 0.15, 0.7); j.corpo.alvo_livro = 1.0; j.corpo.livro.alvo_luz = 0.5; Sound.toca("livro", -4.0); await espera(1.1)
+	var rec := preload("res://scripts/story/the_receipt.gd"); var oo := j.global_position + Vector3(0.5, 1.75, 1.6); var no := Node3D.new(); Game.nivel.add_child(no); no.global_position = oo; no.add_child(quadro(UiKit.tx("papel_nota.webp"), Vector2(1.9, 1.16))); var tx := rec._letra("", 52, Color("2a2450"), Vector3(0, 0.12, 0.02)); var sig := rec._letra("", 74, Color("5a2aa8"), Vector3(0.1, -0.36, 0.02)); no.add_child(tx); no.add_child(sig); no.scale = Vector3.ONE * 0.1; no.create_tween().tween_property(no, "scale", Vector3.ONE, 0.5); cam.cena(oo + Vector3(0.05, -0.34, 3.2), oo + Vector3(0.05, -0.34, 0), 0.8, 38.0); await espera(0.7)
+	for q: Array in [[tx, p.livro[0]], [sig, p.livro[1]]]:
+		for k in (q[1] as String).length(): q[0].text = (q[1] as String).left(k + 1); if k % 2 == 0: Sound.toca("raspa", -14.0, randf_range(1.5, 1.9)); await espera(0.05)
+		await espera(0.4)
+	await falas(p.le.slice(0, 1)); hud.cala(); Sound.toca("livro", 0.0, 0.8); no.queue_free(); j.corpo.alvo_livro = 0.0; m.conversa(j.centro(), j.centro() + Vector3(0.4, 0.2, 0), 0.6, 4.2, 0.2, 0.4); await falas(p.le.slice(1)); hud.cala()
+	cam.cena(Vector3(x + 0.1, y + 2.2, 5.6), Vector3(x, y + 0.9, -4.4), 2.0, 46.0); await j.vai_para(Vector3(x - 0.9, 0, -3.0), 4.6); j.vira(Vector3(x + 1.0, y, j.global_position.z + 0.9)); var ln := rec.fio(); Game.nivel.add_child(ln); ln.global_position = Vector3(x + 0.75, y + 0.35, -3.2); ln.rotation.z = 0.08; ln.scale = Vector3(0.0, 2.4, 1); Sound.toca("fio", -6.0, 0.6); ln.create_tween().tween_property(ln, "scale", Vector3(1.0, 2.4, 1), 1.0); await falas(p.fim); hud.cala()

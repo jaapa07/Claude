@@ -78,6 +78,7 @@ func monta(nome: String) -> void:
 	if dados.has("deserto"): deserto = load("res://scripts/world/desert.gd").new(); add_child(deserto); deserto.monta(self, dados.deserto)
 	if dados.has("gelo"): gelo = Cold.new(); add_child(gelo); gelo.monta(self, dados.gelo)
 	if dados.has("papel"): papel = PaperFloor.new(); add_child(papel); papel.monta(self, dados.papel)
+	if dados.has("pares"): load("res://scripts/world/pair_work.gd").monta_todos(self, dados.pares)
 
 func altura(x: float) -> float:
 	for i in range(feitos.size() - 1, -1, -1): if x >= feitos[i].de and x <= feitos[i].ate: return feitos[i].em(x)

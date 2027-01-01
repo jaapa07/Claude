@@ -132,6 +132,10 @@ func _prepara(capitulo: int) -> void:
 		for a: String in ["neve", "mundo_neve", "casca", "som", "tela"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
 		for a: String in ["world/cold", "world/bonfire", "world/sound_ring", "npc/frozen_person", "story/moment_stage", "enemy_ai/icicle_enemy", "enemy_ai/frame_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
+	if Chapters.fase(capitulo) == "estrada":       # a estrada da neve (capítulo 24): o mesmo inverno, a ponte que não se vê, os monges, as molduras e os amigos de papel
+		for a: String in ["neve", "mundo_neve", "casca", "neve_papel", "vazio", "tela", "amigo"]: if ResourceLoader.exists("res://assets/environments/gelo/%s.gdshader" % a): l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
+		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
+		for a: String in ["world/cold", "world/bonfire", "world/paper_floor", "world/pair_work", "npc/frozen_person", "npc/drawn_friend", "story/drawn_pair", "story/pair_blow", "enemy_ai/icicle_enemy", "enemy_ai/monk_enemy", "enemy_ai/frame_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 	if Chapters.fase(capitulo) == "mosteiro":      # o mosteiro (capítulo 21): o mesmo inverno, o círculo do som, as paredes de gelo e os monges
 		for a: String in ["neve", "mundo_neve", "casca", "som"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
