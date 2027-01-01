@@ -54,7 +54,7 @@ func fura(e: InkEnemy, onde: Vector3, dir: Vector3, sozinho: bool) -> void:
 # ---------------------------------------------------------------- pintar uma lanterna
 ## A que está ao alcance e pede alguma coisa dele.
 func ao_alcance(p: Vector3) -> Node3D:
-	if not ativa: return null
+	if not ativa and m.mundo and m.mundo.gelo == null: return null                                     # no reino do gelo, fogueira se acende a qualquer hora
 	for l: Node3D in lampadas().values(): if l.perto(p) and (l.estado != "acesa" or defendendo and l in postes and not l.de_azul and float(l.carga) < float(v.reaviva)): return l
 	return null
 func convite(l: Node3D) -> String: return "Acender" if l.estado == "apagada" else "Reavivar" if l.estado == "acesa" else "Refazer" if Game.molhado > 0.0 else ""

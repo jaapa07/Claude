@@ -4,6 +4,9 @@
 #include "res://assets/shaders/lacuna.gdshaderinc"
 varying float v_d;
 #endif
+#ifdef NEVE
+#include "res://assets/environments/gelo/gelo.gdshaderinc"
+#endif
 uniform sampler2DArray camadas : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D quadros : source_color, filter_linear_mipmap_anisotropic;
 uniform bool e_quadro = false;
@@ -68,6 +71,12 @@ void fragment() {
 		}
 	}
 	c *= tint;
+#ifdef NEVE
+	float fg = 1.0 - max(dot(NORMAL, VIEW), 0.0), nv = texture(ink_tex, v_wp.xz * 0.19 + v_wp.y * 0.07).r - 0.5;
+	if (!e_quadro && int(v_camada * 255.0 / 12.0) == 14) { c = cor_do_gelo(v_wp, v_no, fg); v_pint = 0.0; }
+	nv = smoothstep(0.34, 0.50, v_no.y + nv * 0.55) * smoothstep(0.10, 0.45, v_ao) * (1.0 - min(v_luz * 2.0, 1.0));
+	c = mix(c, vec3(0.930, 0.955, 0.985), nv); v_pint *= 1.0 - nv;
+#endif
 	float borda;
 	float cor = cor_do_mundo(v_wp, borda);
 	cor = max(cor, sempre); borda *= 1.0 - sempre;

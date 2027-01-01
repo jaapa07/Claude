@@ -55,6 +55,12 @@ static func sem_traco(nome: String) -> ShaderMaterial:
 	if not _mats.has(k): var m: ShaderMaterial = (b if b else material()).duplicate(); m.next_pass = null; _mats[k] = m
 	return _mats[k]
 
+## No reino do gelo: a mesma peça com neve no que olha para cima, e a camada "grama" virada em gelo.
+static func nevado(nome: String, variante := 0, sem := false) -> ShaderMaterial:
+	var b := pintado(nome, variante); var k := "neve_%s_%s" % [nome if b else "", b.get_instance_id() if b else 0] + ("_longe" if sem else "")
+	if not _mats.has(k): var m: ShaderMaterial = (b if b else material()).duplicate(); m.shader = load("res://assets/environments/gelo/mundo_neve.gdshader"); m.next_pass = null if sem else m.next_pass; _mats[k] = m
+	return _mats[k]
+
 ## `variante` escolhe entre as pinturas da peça (a mesma casa com outra cara).
 static func peca(nome: String, variante := 0) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()

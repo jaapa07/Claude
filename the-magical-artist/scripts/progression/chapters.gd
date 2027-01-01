@@ -7,7 +7,8 @@ static var _lidos := {}
 static func nome(n: int) -> String: return "mundo1" if n <= 1 else "cap%02d" % n
 ## Testes: --rascunho=/pasta lê de lá os capítulos (e os brindes) que ainda não moram no jogo.
 static func _arq(pasta: String, n: int) -> String: var r := Game.valor("rascunho") + "/" + pasta + "/" + nome(n) + ".json"; return r if Game.pedido("rascunho") and FileAccess.file_exists(r) else "res://data/%s/%s.json" % [pasta, nome(n)]
-static func existe(n: int) -> bool: return n >= 1 and FileAccess.file_exists(_arq("missoes", n))
+## Um capítulo com "rascunho": true ainda não foi aprovado pelo autor: para quem joga, ele não existe (menu, tela de fim, continuar). Só aparece quando o teste pede por ele: --capitulo=19 (ou --rascunhos).
+static func existe(n: int) -> bool: return n >= 1 and FileAccess.file_exists(_arq("missoes", n)) and (not le(n).get("rascunho", false) or Game.pedido("rascunhos") or int(Game.valor("capitulo")) == n)
 
 static func le(n: int) -> Dictionary:
 	if not _lidos.has(n): _lidos[n] = JSON.parse_string(FileAccess.get_file_as_string(_arq("missoes", n)))
