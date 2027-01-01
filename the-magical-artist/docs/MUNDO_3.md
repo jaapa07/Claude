@@ -41,6 +41,12 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Monge de Gelo** (21): pesado, só cai com golpe carregado ou com som.
 - **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
 
+## O que o 26 deixou pronto
+- **Instante parado** (`scripts/world/still_time.gd`): `StillTime.para(segundos)` congela inimigos, orbes, páginas, amigos e a neve; os golpes dados nesse tempo acontecem de uma vez na volta. Serve a qualquer luta, e é o poder do Escultor no mundo 5.
+- **O Escultor** (`scripts/enemy_ai/sculptor_boss.gd`): a luta, sem depender da sala nem dos amigos, e ator nas cenas: `SculptorBoss.atriz(...)`. O palco do capítulo está em `scripts/story/sculptor_fight.gd`.
+- **Página da Armadura** (`data/summons/armadura.tres`, `scripts/summoning/armor_summon.gd`).
+- **Oficina** (`tools/arte/oficina.py` e `nivel_oficina.py`): arco, pedestal, bloco por talhar, estante de potes, bancada, rosto gigante, parede com janela que abre, cadeira de balanço, blocos que caem, globo de neve.
+
 ## O que o 24 deixou pronto
 - **Coisas que só abrem a dois** (`scripts/world/pair_work.gd`): qualquer fase liga com `"pares"` no arquivo. Grade, ponte levadiça e portão. Nascem abertas; a história fecha.
 - **Amigo desenhado** (`scripts/npc/drawn_friend.gd`): papel claro com traço azul, no corpo de qualquer personagem. Anda, segura, bate, não fala, e se desfaz.
@@ -86,7 +92,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Monge de Gelo | `assets/creatures/monge.glb`, 2,35 m (a casca é peça à parte) | 10.223 | 9: parado, anda, palma, pisa, dano, quebra, levanta, nasce, morre | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
-**Situação:** os capítulos 19 a 22 estão abertos para quem joga. O 23 está inteiro e escondido (`"rascunho": true`). O 24 também está inteiro; os capítulos 25 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
+**Situação:** os capítulos 19 a 24 estão abertos para quem joga. O 26 está inteiro e escondido (`"rascunho": true`); o 25 também (`docs/capitulos/25_o_castelo_de_espelhos.md`), e o 27 ainda não começou. O modelo do Escultor já está no jogo.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
@@ -129,3 +135,11 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | O círculo na casa azul (24) | é o dedo do jogador que marca, na lembrança do Leif | a cena só é vista |
 | O fio roxo (24) | amarra o recibo, foge contra o vento e reaparece no portão, sem explicação | não aparece antes do mundo 5 |
 | O livro escreve sozinho (24) | "Viu? Sozinho, o seu traço fica mais firme." assinado | a letra só volta no 25 |
+| Por que ela ria (26) | havia pó de gelo no nariz dele, e ele lavou o rosto | uma piada que só os dois conheciam |
+| O motivo do riso (26) | ele entregou o motivo ao Apagador em troca do martelo que para o tempo | o martelo sempre foi dele |
+| O fim da esposa (26) | {signe} pede a janela aberta, vê a neve e vira neve encostada nele | ela acorda e fica, doente |
+| O nome do Escultor (26) | {edvin}, dito uma vez só, por ela | ninguém diz o nome dele |
+| O globo de neve (26) | ele oferece os pais de Sakray num instante parado, e Sakray recusa porque ele não sabe do que eles riem | nenhum pedido, a luta começa direto |
+| O fio roxo (26) | escorrega do pulso dele e vai embora; ele nunca o tinha visto | Sakray guarda o fio |
+| O Escultor depois da luta (26) | fica e segura a escada enquanto o gelo derrete | desce com o grupo para a praça |
+| O bigode do {dylan} (26) | fica até o fim da escada | some assim que o tempo volta |

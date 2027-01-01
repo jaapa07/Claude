@@ -4,7 +4,7 @@ extends Control
 
 const TAM := Vector2(84, 115.5)
 const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara"]        # as colunas de assets/ui/niveis.webp
-const ORDEM_2 := ["escorpiao", "arco", "ancora", "muralha", "copia", "raposa", "sino"]                                         # as de assets/parchment/niveis2.webp
+const ORDEM_2 := ["escorpiao", "arco", "ancora", "muralha", "copia", "raposa", "sino", "espadas", "armadura"]                                         # as de assets/parchment/niveis2.webp
 const NIVEIS_2 := "res://assets/parchment/niveis2.webp"
 var pagina := "": set = _troca
 var numero := 0                                # tecla de atalho

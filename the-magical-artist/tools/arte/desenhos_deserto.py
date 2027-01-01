@@ -10,7 +10,7 @@ from malha import curva, ruido, uni
 from paginas import PG, RAIZ, letra, pagina, traco
 import tracos as T
 sys.path.insert(0, os.path.join(RAIZ, 'tools', 'ui')); import veios as V
-NOVAS = ['escorpiao', 'arco', 'ancora', 'muralha', 'copia', 'raposa', 'sino']                 # a raposa e o sino são do mundo 3 (capítulos 20 e 21)
+NOVAS = ['escorpiao', 'arco', 'ancora', 'muralha', 'copia', 'raposa', 'sino', 'espadas', 'armadura']                 # da raposa em diante são do mundo 3 (capítulos 20, 21, 25 e 26)
 A = lambda *v: np.array(v, float)
 AZUL = dict(fundo=(7, 6, 36), tom=(30, 30, 128), aresta=(24, 66, 196), beira=(44, 156, 255), luz=(150, 246, 255)); ROXO = dict(fundo=(20, 6, 44), tom=(84, 30, 140), aresta=(130, 70, 220), beira=(170, 100, 255), luz=(232, 206, 255)); OURO = dict(fundo=(52, 26, 6), tom=(120, 70, 14), aresta=(220, 150, 40), beira=(255, 196, 70), luz=(255, 244, 196))
 PAPIRO = dict(fundo=(196, 156, 92), tom=(46, 48, 44), aresta=(150, 108, 54), beira=(255, 236, 184), luz=(255, 250, 226))
@@ -163,6 +163,41 @@ def sino():
     pingos(s, [(70, 420, 13), (1330, 300, 12), (1290, 1180, 14), (120, 1180, 12), (1060, 1280, 11), (420, 1260, 12)]); return s.fim(440)
 
 
+def espadas():
+    """As Espadas Flutuantes: três lâminas de gelo de pé no ar, em leque, e o traço do espelho que as liga."""
+    s = Tela(1400, 1400); m = s.mascara
+    def lamina(x, y, g, k, cor=AZUL):
+        a = np.radians(g); R = lambda u, v: (x + k * (u * np.cos(a) - v * np.sin(a)), y + k * (u * np.sin(a) + v * np.cos(a))); P = lambda *l: pol([R(*q) for q in l]); c = lambda *l: pol(curva(A(*[R(*q) for q in l]), 90))
+        s.peca(m(c((-44, 250), (-50, -40), (-40, -320), (4, -520), (40, -330), (50, -40), (44, 250), (0, 262), (-44, 250))), cor, passo=62, veio=.55, treme=.07); s.aceso(m(pol(gomo([R(10, 220), R(14, -60), R(8, -420)], 15 * k, ini=.8, fim=.2))), cor, 12, .9)
+        s.peca(m(P((-118, 250), (118, 250), (126, 296), (-126, 296))), OURO, passo=34, veio=.3, treme=.06); s.peca(m(P((-32, 296), (32, 296), (27, 500), (-27, 500))), ROXO, passo=36, veio=.45, treme=.05)
+        for v in (338, 390, 442): s.aceso(m(pol(gomo([R(-28, v - 16), R(0, v), R(28, v - 16)], 9 * k, ini=.8, fim=.8))), OURO, 7, .7)
+        s.peca(m(eli(*R(0, 516), 36 * k)), OURO, passo=26, veio=.2)
+    b = np.radians(np.linspace(18, 162, 70)); s.aceso(m(pol(gomo([(700 + 590 * np.cos(v), 640 + 560 * np.sin(v)) for v in b], 13, ini=.3, fim=.3))), AZUL, 12, .7)
+    lamina(316, 690, -24, .88); lamina(1084, 690, 24, .88); lamina(700, 640, 0, 1.06)
+    for x, y, r_ in ((520, 180, 24), (900, 210, 20), (700, 1290, 26)): s.aceso(m(pol([(x, y - r_ * 1.6), (x + r_ * .42, y - r_ * .42), (x + r_ * 1.6, y), (x + r_ * .42, y + r_ * .42), (x, y + r_ * 1.6), (x - r_ * .42, y + r_ * .42), (x - r_ * 1.6, y), (x - r_ * .42, y - r_ * .42)])), OURO, 10)
+    pingos(s, [(150, 1130, 13), (1260, 1140, 12), (110, 420, 11), (1300, 400, 12)]); return s.fim(440)
+
+
+def armadura():
+    """A armadura que o Escultor fez para a esposa: um peitoral de lâminas de gelo, ombreiras, e cinco placas soltas em volta."""
+    s = Tela(1400, 1400); m = s.mascara; cx = 700; f = lambda *P: pol(curva(A(*P), 140))
+    def placa(x, y, r_, g, cor=AZUL): a = np.radians(g + np.arange(6) * 60); P = [(x + r_ * .78 * np.cos(v), y + r_ * np.sin(v)) for v in a]; s.peca(m(pol(P)), cor, passo=46, veio=.35, treme=.05); Q = [(x + r_ * .46 * np.cos(v), y + r_ * .60 * np.sin(v)) for v in a]; M = m(pol(Q)); s.aceso(np.clip(M - nd.binary_erosion(M > .5, iterations=7), 0, 1), cor, 9, .9)
+    a = np.radians(np.linspace(200, 340, 60)); s.aceso(m(pol(gomo([(cx + 590 * np.cos(v), 820 + 560 * np.sin(v)) for v in a], 12, ini=.4, fim=.4))), AZUL, 12, .7)            # o arco por onde as placas giram
+    for x, y, g in ((150, 660, 20), (360, 330, 8), (1040, 330, -8), (1250, 660, -20)): placa(x, y, 104, 30 + g)
+    for l in (-1, 1): s.peca(m(f((cx + l * 150, 1000), (cx + l * 260, 1010), (cx + l * 300, 1120), (cx + l * 330, 1270), (cx + l * 200, 1300), (cx + l * 120, 1280), (cx + l * 120, 1100), (cx + l * 150, 1000))), passo=56, veio=.4)      # as abas de baixo
+    s.peca(m(f((cx - 90, 1000), (cx + 90, 1000), (cx + 108, 1160), (cx + 96, 1310), (cx, 1330), (cx - 96, 1310), (cx - 108, 1160), (cx - 90, 1000))), passo=52, veio=.4)
+    s.peca(m(f((cx - 120, 420), (cx - 60, 500), (cx, 520), (cx + 60, 500), (cx + 120, 420), (cx + 220, 440), (cx + 250, 600), (cx + 272, 800), (cx + 236, 1010), (cx, 1050), (cx - 236, 1010), (cx - 272, 800), (cx - 250, 600), (cx - 220, 440), (cx - 120, 420))), passo=70, veio=.55)
+    for k, y in enumerate((640, 740, 840, 940)): w = (246, 262, 262, 240)[k]; s.aceso(m(pol(gomo([(cx - w, y - 12), (cx, y + 22), (cx + w, y - 12)], 13, ini=.7, fim=.7))), AZUL if k % 2 else OURO, 9, .8)
+    for l in (-1, 1):
+        for k in range(3): y = 470 + 104 * k; x = cx + l * (312 + 26 * k); s.peca(m(f((x - l * 96, y - 46), (x + l * 40, y - 30), (x + l * 104, y + 34), (x + l * 110, y + 92), (x - l * 20, y + 84), (x - l * 104, y + 70), (x - l * 96, y - 46))), passo=48, veio=.35)
+        s.aceso(m(pol(gomo([(cx + l * 150, 430), (cx + l * 130, 500), (cx + l * 60, 560)], 18))), OURO, 9, .9)
+    s.peca(m(f((cx, 560), (cx + 52, 610), (cx, 668), (cx - 52, 610), (cx, 560))), OURO, passo=30, veio=.3); s.aceso(m(eli(cx, 612, 17)), AZUL, 12)                              # o nó do peito
+    for l in (-1, 1): s.peca(m(pol(gomo([(cx + l * 24, 300), (cx + l * 130, 250), (cx + l * 190, 130), (cx + l * 176, 40)], 52, ini=.9))), OURO, passo=44, veio=.3)                # a lua do elmo
+    s.peca(m(f((cx - 150, 380), (cx - 140, 270), (cx, 200), (cx + 140, 270), (cx + 150, 380), (cx + 70, 350), (cx, 344), (cx - 70, 350), (cx - 150, 380))), passo=50, veio=.4); s.aceso(m(eli(cx, 282, 22)), halo=14)
+    for x, y, r_ in ((1290, 960, 30), (110, 980, 24), (700, 90, 22)): s.aceso(m(pol([(x, y - r_ * 1.6), (x + r_ * .42, y - r_ * .42), (x + r_ * 1.6, y), (x + r_ * .42, y + r_ * .42), (x, y + r_ * 1.6), (x - r_ * .42, y + r_ * .42), (x - r_ * 1.6, y), (x - r_ * .42, y - r_ * .42)])), OURO, 10)
+    pingos(s, [(210, 1160, 13), (1180, 1180, 13), (90, 420, 11), (1320, 430, 12)]); return s.fim(440)
+
+
 circ = T.circ
 TRACOS = dict(
     escorpiao=[[(.44, .70), (.27, .58), (.19, .40), (.23, .21), (.36, .11), (.48, .10), (.58, .20), (.59, .40)], [(.36, .64), (.50, .69), (.66, .69), (.76, .74), (.82, .66), (.90, .58), (.98, .62)], [(.38, .72), (.28, .75), (.21, .72), (.17, .84), (.14, .97)], [(.60, .74), (.70, .72), (.77, .80), (.80, .97)]],
@@ -172,6 +207,8 @@ TRACOS = dict(
     copia=[[(.36, .18), (.27, .38), (.19, .58), (.24, .74), (.38, .80), (.50, .72), (.53, .58), (.45, .38), (.37, .20)], [(.64, .13), (.58, .30), (.56, .40), (.60, .68), (.70, .72), (.82, .62), (.82, .46), (.72, .28), (.65, .14)]],
     raposa=[[(.61, .955), (.47, .95), (.42, .84), (.44, .68), (.545, .54), (.555, .36), (.59, .14), (.66, .27), (.75, .36), (.85, .45), (.72, .53), (.70, .72), (.70, .955)], [(.43, .78), (.25, .75), (.045, .82)], [(.42, .70), (.27, .52), (.09, .39)], [(.47, .60), (.455, .42), (.405, .245)]],
     sino=[[(.50, .20), (.40, .22), (.365, .30), (.345, .50), (.325, .68), (.27, .83), (.255, .885), (.38, .905), (.54, .91), (.70, .905), (.82, .885), (.80, .83), (.75, .68), (.73, .50), (.71, .30), (.675, .22), (.58, .20)], [(.01, .735), (.14, .73), (.28, .725)], [(.955, .31), (.99, .52), (.92, .78)], [(.155, .29), (.09, .48), (.155, .78)]],
+    espadas=[[(.485, .02), (.485, .25), (.485, .50), (.485, .70), (.485, .89)], [(.025, .155), (.10, .33), (.18, .50), (.26, .67), (.325, .81)], [(.94, .155), (.865, .33), (.785, .50), (.705, .67), (.64, .81)], [(.03, .59), (.22, .82), (.48, .895), (.74, .82), (.93, .59)]],
+    armadura=[[(.41, .29), (.50, .36), (.59, .29), (.66, .31), (.69, .44), (.69, .58), (.66, .72), (.50, .75), (.34, .72), (.31, .58), (.31, .44), (.34, .31), (.41, .29)], [(.33, .33), (.22, .34), (.20, .42), (.18, .56)], [(.67, .33), (.78, .34), (.80, .42), (.82, .56)], [(.37, .02), (.38, .12), (.50, .19), (.62, .12), (.63, .02)]],
 )
 
 def folha_da_muralha(S=(512, 256)):
@@ -187,7 +224,7 @@ def folha_da_muralha(S=(512, 256)):
 if __name__ == '__main__':
     so = [a for a in sys.argv[2:]] or NOVAS; prova = sys.argv[1] if len(sys.argv) > 1 else ''
     for n in so: globals()[n]().save(os.path.join(PG, n + '.png'), optimize=True); print(n, flush=True)
-    at = Image.new('RGB', (1024, 704), (236, 222, 190)); [at.paste(pagina(n, 12 + k, PG), ((k % 4) * 256, (k // 4) * 352)) for k, n in enumerate(NOVAS)]; at.save(os.path.join(PG, 'paginas2.png'), optimize=True); folha_da_muralha()
+    at = Image.new('RGB', (1024, 352 * ((len(NOVAS) + 3) // 4)), (236, 222, 190)); [at.paste(pagina(n, 12 + k, PG), ((k % 4) * 256, (k // 4) * 352)) for k, n in enumerate(NOVAS)]; at.save(os.path.join(PG, 'paginas2.png'), optimize=True); folha_da_muralha()
     arq = os.path.join(RAIZ, 'data', 'pinceladas.json'); J = json.load(open(arq))
     for n in NOVAS: w, h = Image.open(os.path.join(PG, n + '.png')).size; L = [T.linha(t, h / w) for t in TRACOS[n]]; J[n] = [[[round(float(x), 4), round(float(y), 4)] for x, y in t] for t in L]; T.ordem(n, L).save(os.path.join(PG, 'ordem_' + n + '.png'))
     json.dump(J, open(arq, 'w'), separators=(',', ':')); W, H = V.W, V.H; folha = np.zeros((H * 2, W * len(NOVAS), 4), 'f4')

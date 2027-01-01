@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Escultor"
+vida = 1200.0
+dano = 21.0
+velocidade = 1.7
+raio = 0.75
+alto = 2.25
+escala = 1.0
+tinta = 50.0
+brilho = 40.0
+imagens = 0
+pagina = ""

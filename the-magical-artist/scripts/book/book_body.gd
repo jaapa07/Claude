@@ -4,7 +4,7 @@ extends Node3D
 
 const MODELO := preload("res://assets/weapons/livro.glb")
 ## Ordem dos desenhos no atlas de páginas.
-const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho", "escorpiao", "arco", "ancora", "muralha", "copia", "raposa", "sino"]
+const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho", "escorpiao", "arco", "ancora", "muralha", "copia", "raposa", "sino", "espadas", "armadura"]
 const NO_ATLAS := 12                          # as do mundo 2 moram num segundo atlas, que só é aberto quando uma delas aparece
 const ATLAS_2 := "res://assets/parchment/paginas2.png"
 

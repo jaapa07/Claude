@@ -504,7 +504,7 @@ func _luta_(dt: float) -> void:
 	var claro := e.clara > 0.5 or not Game.missoes.noite.ativa
 	for q: InkEnemy in c.inimigos: if q.vivo() and q.estado == "sopra": e = q; claro = true
 	var d := e.global_position - p; var l := absf(d.x) - e.raio; var perigo := e.estado in ["golpe", "salto", "avisa_corre", "corre", "esmaga", "varre", "arma", "bote", "mira"] and l < 4.2
-	for o in c.orbes: if o.hostil and o.global_position.distance_to(j.centro()) < 2.6: perigo = true
+	for o in c.orbes: if StillTime.agora == null and o.hostil and o.global_position.distance_to(j.centro()) < 2.6: perigo = true
 	if perigo and not _em_perigo: _perigos += 1
 	_em_perigo = perigo
 	if perigo and _perigos % 4 == 0: _segura("defender", false); _aperta("esquivar"); return      # às vezes ele prefere esquivar
