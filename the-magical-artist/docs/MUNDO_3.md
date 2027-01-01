@@ -41,6 +41,12 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Monge de Gelo** (21): pesado, só cai com golpe carregado ou com som.
 - **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
 
+## O que o 24 deixou pronto
+- **Coisas que só abrem a dois** (`scripts/world/pair_work.gd`): qualquer fase liga com `"pares"` no arquivo. Grade, ponte levadiça e portão. Nascem abertas; a história fecha.
+- **Amigo desenhado** (`scripts/npc/drawn_friend.gd`): papel claro com traço azul, no corpo de qualquer personagem. Anda, segura, bate, não fala, e se desfaz.
+- **Golpe em dupla** (`scripts/story/pair_blow.gd`): com o amigo ao lado, sem ninguém, ou com o desenho.
+- **Estrada** (`tools/arte/estrada.py` e `nivel_estrada.py`): casa do correio, sarilho, grade, ponte, moldura de feira, placa, portão de duas mãos.
+
 ## O que o 22 deixou pronto
 - **Chão de papel** (`scripts/world/paper_floor.gd`): qualquer fase liga com `"papel"` no arquivo. O chão some folha por folha e o jogador redesenha.
 - **A Fera** (`scripts/enemy_ai/beast_boss.gd`): a luta, e também como atriz em cenas: `BeastBoss.atriz(...)`. Com rosto desenhado, pode voltar como amiga.
@@ -80,7 +86,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Monge de Gelo | `assets/creatures/monge.glb`, 2,35 m (a casca é peça à parte) | 10.223 | 9: parado, anda, palma, pisa, dano, quebra, levanta, nasce, morre | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
-**Situação:** os capítulos 19 a 23 estão inteiros e escondidos do link (`"rascunho": true`). O 24 está em andamento; os capítulos 25 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
+**Situação:** os capítulos 19 a 22 estão abertos para quem joga. O 23 está inteiro e escondido (`"rascunho": true`). O 24 também está inteiro; os capítulos 25 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
@@ -117,3 +123,9 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | O que Sakray muda na cena da avó (23) | nada nos dois: pinta uma lanterna ao lado | não muda nada e vai embora |
 | A dança (23) | dá uma volta inteira e para com três batidas de cinzel | a roda acorda de vez, e a cidade para só no 27 |
 | Quem entrega o recibo (23) | a menina da bola de neve, a pedido da avó | o papel está preso no pé de uma estátua |
+| A briga (24) | Leif admite tudo, sem se defender, e é Sakray quem vai embora | Leif foge antes de contar |
+| A ponte do mapa (24) | está debaixo do branco e não se vê: é preciso confiar e andar | ela aparece quando a Tinta a pinta |
+| Quem ele desenha no portão (24) | {mapeiro}, por escolha, sem perdoar ainda | Sigrid, e o Leif só no 27 |
+| O círculo na casa azul (24) | é o dedo do jogador que marca, na lembrança do Leif | a cena só é vista |
+| O fio roxo (24) | amarra o recibo, foge contra o vento e reaparece no portão, sem explicação | não aparece antes do mundo 5 |
+| O livro escreve sozinho (24) | "Viu? Sozinho, o seu traço fica mais firme." assinado | a letra só volta no 25 |

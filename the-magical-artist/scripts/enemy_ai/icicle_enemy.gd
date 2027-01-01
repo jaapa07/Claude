@@ -162,7 +162,7 @@ func _process(dt: float) -> void:
 	t += dt; lado = signf(alvo_pos().x - global_position.x) if Game.jogador and not espera_cena else lado; yaw = deg_to_rad(DE_LADO) * lado; rotation.y = yaw; var q := t - nasce_t; global_position.y = chao() - FUNDO * escala * (1.0 - smoothstep(0.35, 0.85, q)); if q < 0.0: return
 	if not ap.is_playing(): ap.play()
 	if q > 0.05 and not _marcou.has("avisa"): _marcou.avisa = true; Sound.toca("racha_mascara", -9.0, 1.9); Game.combate.fx.onda(Vector3(global_position.x, chao(), global_position.z), 1.1, Color("bfe6ff"), 0.5, 0.10)      # o gelo estala antes de ele sair
-	if q > 0.35 and not _marcou.has("sai"): _marcou.sai = true; Sound.toca("pancada", -6.0, 1.3); Game.cam.treme(0.25); for k in 3: Game.combate.fx.respingo(Vector3(global_position.x + 0.4 * (k - 1), chao(), global_position.z), Vector3.UP, 4.2, 11, GELO, 0.13, 0.8, 0.5)
+	if q > 0.35 and not _marcou.has("sai"): _marcou.sai = true; param("some", 0.0); Sound.toca("pancada", -6.0, 1.3); Game.cam.treme(0.25); for k in 3: Game.combate.fx.respingo(Vector3(global_position.x + 0.4 * (k - 1), chao(), global_position.z), Vector3.UP, 4.2, 11, GELO, 0.13, 0.8, 0.5)
 	if q > 1.35: muda("espera")
 
 func _desfaz() -> void: toca("morre", 0.08); alvejavel = false; param("flash", 0.0); casca.visible = false; Sound.toca("desfaz", -2.0, 1.1); Game.combate.fx.respingo(centro(), Vector3.UP, 4.5, 16, GELO, 0.12, 0.7)

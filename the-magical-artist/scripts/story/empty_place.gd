@@ -34,7 +34,7 @@ func _cena(p: Dictionary) -> void:
 	MomentStage.cenas.roda.acordada = false; q.fecha(0.3); var ma: StandardMaterial3D = anel.material_override; var ta := anel.create_tween(); ta.tween_property(ma, "albedo_color", Color(0.75, 0.90, 1.0, 0.0), 1.2); ta.tween_callback(anel.queue_free); fx.onda(o, 6.0, Color("bfe6ff"), 0.9, 0.2); Sound.toca("seca", -4.0, 1.0); v._gesto = ""; v.toca("parado", 0.5); var x0 := v.global_position; await _tween(v, func(w: float) -> void: v.global_position = x0.lerp(Vector3(x0.x + 0.5, chao(x0.x + 0.5), 0.1), w), 0.9); v._yaw = deg_to_rad(-30.0); v.lado = -1.0; await espera(1.1); Sound.musica("triste", 2.0)
 	cam.cena(Vector3(v.global_position.x - 0.1, chao(p.x) + 1.8, 6.4), Vector3(v.global_position.x - 0.1, chao(p.x) + 0.72, -1.0), 1.4, 42.0); await falas(p.depois); hud.cala()
 	# ---- de onde veio a batida
-	cam.cena(Vector3(98.4, chao(98.0) + 3.4, 7.0), Vector3(98.9, chao(98.0) + 4.5, -60.0), 2.4, 26.0)                 # o castelo, entre as casas; await espera(1.8); Sound.toca("cinzel", -5.0, 0.84); await espera(1.0); await falas(p.castelo); hud.cala()
+	cam.cena(Vector3(98.4, chao(98.0) + 3.4, 7.0), Vector3(98.9, chao(98.0) + 4.5, -60.0), 2.4, 26.0); await espera(1.8); Sound.toca("cinzel", -5.0, 0.84); await espera(1.0); await falas(p.castelo); hud.cala()
 func _quando(d: Vector3) -> float: return fposmod(atan2(-d.z / R.y, d.x / R.x) + PI * 0.5, TAU) / TAU
 func _tween(v: Node, f: Callable, seg: float) -> void: var tw := v.create_tween(); tw.tween_method(f, 0.0, 1.0, seg).set_trans(Tween.TRANS_SINE); await tw.finished
 ## A roda que ele pintou fica acesa no chão enquanto a dança dura: uma pincelada que engrossa e afina.

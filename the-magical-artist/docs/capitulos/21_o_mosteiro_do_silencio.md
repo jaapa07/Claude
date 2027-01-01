@@ -4,7 +4,7 @@
 
 **Com Sakray:** {dylan}, {sigrid} e {mapeiro}. A raposa ficou embaixo: "Montanha tem ouvido."
 **Novo para as mãos:** o golpe pesado (segurar e soltar) e pintar o som. **Ganha:** a página do **Sino de Bronze**.
-**Estado:** rascunho jogável, escondido de quem joga (`"rascunho": true` em `data/missoes/cap21.json`).
+**Estado:** aberto para quem joga.
 
 ## A história
 1. **Mil degraus.** {mapeiro} conta os degraus e se perde. Lá em cima alguém bate num sino e nada se ouve. No portão, um Monge de Gelo: cortar não adianta. Um vulto chega andando devagar e o desmancha com uma palma. {dylan} vai gritar "obrigado"; ele aponta a neve do alto e pede silêncio.

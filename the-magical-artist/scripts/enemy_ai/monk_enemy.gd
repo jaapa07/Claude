@@ -141,7 +141,7 @@ func _process(dt: float) -> void:
 	t += dt; lado = signf(alvo_pos().x - global_position.x) if Game.jogador and not espera_cena else lado; yaw = deg_to_rad(58.0) * lado; rotation.y = yaw; var q := t - nasce_t; global_position.y = chao() - 2.5 * escala * (1.0 - smoothstep(0.35, 1.0, q)); if q < 0.0: return
 	if not ap.is_playing(): ap.play()
 	if q > 0.05 and not _marcou.has("avisa"): _marcou.avisa = true; Sound.toca("racha_mascara", -7.0, 1.3); Game.combate.fx.onda(Vector3(global_position.x, chao(), global_position.z), 1.6, Color("bfe6ff"), 0.6, 0.12)
-	if q > 0.35 and not _marcou.has("sai"): _marcou.sai = true; Sound.toca("passo_golem", -2.0, 0.85); Game.cam.treme(0.4); for k in 3: Game.combate.fx.respingo(Vector3(global_position.x + 0.5 * (k - 1), chao(), global_position.z), Vector3.UP, 4.6, 12, GELO, 0.16, 0.9, 0.5)
+	if q > 0.35 and not _marcou.has("sai"): _marcou.sai = true; param("some", 0.0); Sound.toca("passo_golem", -2.0, 0.85); Game.cam.treme(0.4); for k in 3: Game.combate.fx.respingo(Vector3(global_position.x + 0.5 * (k - 1), chao(), global_position.z), Vector3.UP, 4.6, 12, GELO, 0.16, 0.9, 0.5)
 	if q > 1.5: muda("espera")
 
 func _desfaz() -> void:
