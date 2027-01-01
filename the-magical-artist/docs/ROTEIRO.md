@@ -250,11 +250,11 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 **43. O Rei do Origami.** O castelo dele se dobra: salas viram paredes, escadas, garras. No centro está quem dobrou 999 grous por alguém que estava doente. Faltou um. *Novo:* dobrar o cenário com o pincel, contra um chefe que faz do próprio corpo uma arma; o último golpe é dobrar o milésimo grou. Quando ele cai, aparece um fio preso nas costas dele, e o fio sobe até as nuvens. *Ganha:* Mil Grous.
 
 **44. O Coordenador.** No topo do mundo espera quem organizou tudo: escolheu cada servo, deu a cada um o seu mundo e nunca sujou a mão de tinta. Ele não desenha: move os outros por fios. Com um gesto, traz de volta o Mestre das Máscaras, O Copiador, O Escultor e a Cantora do Fundo. *Novo:* uma luta em cinco partes.
-  - **Um por vez.** Cada chefe volta com o golpe que o jogador já conhece, mais curto, e com fios nas costas. Vence quem corta os fios com o pincel, não quem bate mais.
-  - **Em dupla.** O Coordenador junta dois, e um cobre o ponto fraco do outro (o riso da máscara com a cópia, o tempo parado com o canto).
-  - **Soltos.** Sakray já ajudou aqueles quatro uma vez. Quem tem os fios cortados lembra, e vira para o lado dele: cada um dá um golpe a favor do jogador.
+  - **Um por vez (regra do autor).** Os quatro voltam um de cada vez, na ordem dos mundos, controlados por ele: Mestre das Máscaras, O Copiador, O Escultor, Cantora do Fundo. O jogador derrota um, e só então vem o próximo. Nunca dois juntos.
+  - **Controlados.** Há fios nas costas de cada um, que sobem até os dedos do Coordenador, lá no alto. Eles não querem lutar. Os golpes são os que o jogador já conhece, e o Coordenador puxa um golpe novo de cada um. Derrotado o chefe, o pincel corta os fios, ele diz uma última frase e se vai em paz.
+  - **Entre uma luta e outra:** um respiro curto, com vida e tinta de volta e o ponto de retorno salvo. Quem cai recomeça no chefe em que estava.
   - **Ele sozinho.** Sem ninguém para mandar, prende os fios nos amigos e, por fim, no próprio Sakray: o controle fica pesado e puxa para o lado, e o jogador pinta por cima do fio.
-  - **O fim.** Os quatro se despedem de vez. No papel ainda sem traço aparece o **rosto do Apagador**, e uma mulher pintando uma criança; o jogador refaz essa lembrança com a mão e dá o último traço de Sakray. *Ganha:* Branco Primeiro.
+  - **O fim.** No papel ainda sem traço aparece o **rosto do Apagador**, e uma mulher pintando uma criança; o jogador refaz essa lembrança com a mão e dá o último traço de Sakray. *Ganha:* Branco Primeiro.
 
 **45. A porta.** O Apagador vem buscar as cores. Um por um, os amigos ficam na porta para dar tempo a Sakray, como os pais ficaram. Ele não corre, e perde assim mesmo. *Novo:* uma luta que não se vence, em que cada segundo de pé salva mais gente.
 
