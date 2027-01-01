@@ -32,6 +32,7 @@ var _morto := false
 var rendido := false                           # vencido, mas ainda em cena (chefes)
 var yaw := 0.0
 var clara := 1.0                               # de noite: 0 no escuro (só um vulto), 1 na luz de uma lanterna
+var com_que := ""                              # o golpe que está chegando agora (o Monge só cai com o pesado ou com som)
 var tres_quartos := false                      # mostra a cara para a câmera
 
 func _ready() -> void:

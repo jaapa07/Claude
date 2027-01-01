@@ -52,5 +52,15 @@
 			"remenda": {"clip": "remenda", "que": "historia", "de": 3.6, "fim": 5.0, "preso": [1.5, 3.6], "som": "rosna", "bate": "papel"}
 		},
 		"fases": [{"golpes": ["palma", "varre", "folha", "chuva"]}, {"ate": 0.66, "golpes": ["varre", "folha", "palma", "chuva", "remenda"], "abre": "remenda", "pressa": 1.06}, {"ate": 0.33, "golpes": ["palma", "folha", "chuva", "varre", "remenda"], "abre": "chuva", "pressa": 1.14}]
+	},
+	"fera": {
+		"cores": {"borda": "6a3ad0", "veio": "b88cff", "plano": "6a4ac0", "cor": "2a1470"}, "lacos": ["parado", "anda", "corre", "hesita", "caido"], "passo": 1.55, "perto": 2.6, "yaw": 62, "fundo": -0.7, "pisa": 0.76, "tom_passo": 1.25, "tomba": 0.24, "tonto": 2.6, "entrada": "uiva", "voz": "uivo", "hesita": 2.8,
+		"golpes": {
+			"patada": {"clip": "patada", "ritmo": 0.42, "que": "area", "de": 0.98, "ate": 1.12, "fim": 2.1, "ponto": [1.9, 0.35], "raio": 1.25, "dano": 1.15, "marca": true, "chao": true, "preso": [1.15, 1.9], "alcance": 4.2, "apara": false, "bate": "pancada", "tom_bate": 1.2, "apaga": 0.7, "aviso": 1.25},
+			"bote": {"clip": "bote", "ritmo": 0.34, "que": "bote", "de": 1.08, "ate": 1.2, "fim": 2.2, "ponto": [0.6, 0.35], "raio": 1.55, "dano": 1.25, "preso": [1.3, 2.1], "de_longe": 2.4, "alcance": 11.0, "bate": "pancada", "apaga": 1.6, "aviso": 1.2},
+			"corrida": {"clip": "avisa", "ritmo": 1.5, "que": "corrida", "de": 1.15, "fim": 3.4, "vel": 11.5, "ponto": [0.9, 0.5], "raio": 1.25, "dano": 1.2, "tonto": 2.3, "de_longe": 2.0, "aviso": 1.0, "avisa": ["sigrid", "Ela vai correr a arena toda! Esquive através dela!"]},
+			"uivo": {"clip": "uiva", "que": "uivo", "de": 1.1, "fim": 3.3, "preso": [1.2, 3.2], "som": "uivo", "tom": 0.7, "aviso": 1.7, "avisa": ["dylan", "O chão está piscando! Vá para onde ainda é neve!"]}
+		},
+		"fases": [{"golpes": ["patada", "bote", "patada"]}, {"ate": 0.66, "golpes": ["corrida", "patada", "bote", "uivo"], "abre": "uivo", "pressa": 1.06}, {"ate": 0.33, "golpes": ["bote", "corrida", "uivo", "patada"], "abre": "uivo", "pressa": 1.14}]
 	}
 }

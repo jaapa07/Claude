@@ -396,6 +396,16 @@ func _luz_perto(x: float) -> float:
 	var melhor := INF; for q: Node3D in Game.missoes.noite.lampadas().values(): if q.estado == "acesa" and absf(q.global_position.x - x) < absf(melhor - x) and q.global_position.x > Game.jogador.limite.x and q.global_position.x < Game.jogador.limite.y: melhor = q.global_position.x
 	return melhor
 
+## Segura atacar até a arma encher e solta na hora: contra o Monge de casca inteira, as paredes de gelo e quando a história pede.
+func _pesa(e: InkEnemy = null) -> bool:
+	var j := Game.jogador; var a := j.arma; var mm := Game.missoes; if a.estado == MindWeapon.PESADO: _segura("atacar", false); _anda(0); return true
+	var quer: bool = Game.dados.get("pesado", false) and j.livre() and j.is_on_floor() and (mm.pede_pesado and a._gelo_perto() != null or e != null and e.tipo == "monge" and e.get("inteira") == true and e.alvejavel and absf(e.global_position.x - j.global_position.x) < 4.2)
+	if a.estado != MindWeapon.GUIA and j.tinta.valor < 14.0: quer = false
+	if not quer: if _carrega: _carrega = false; _segura("atacar", false)
+	if not quer: return false
+	_segura("defender", false); _carrega = true; var w := a._gelo_perto(); var d: float = (w.global_position.x if w else e.global_position.x) - j.global_position.x; _anda(signf(d) if signf(d) != j.lado else 0.0); _segura("atacar", not (a.carga >= 1.0 and mm.hora_pesado)); return true
+var _carrega := false
+
 func _segue(dt: float) -> void:
 	if Game.missoes.quieto: _anda(0); return
 	if Game.missoes.mergulho: var r := Game.missoes.mergulho.rumo(); _anda(r.x if absf(r.x) > 0.25 else 0.0, r.y if absf(r.y) > 0.25 else 0.0); if Game.missoes.mergulho.pede_arrancada(): _aperta("esquivar", 4)
@@ -410,6 +420,7 @@ func _segue(dt: float) -> void:
 	if Game.missoes.fareja and Game.invocacoes.impede("lobo") == "" and Game.invocacoes.ativa("lobo") == null and "lobo" in Game.dados.atalhos: _aperta("pagina_%d" % (Game.dados.atalhos.find("lobo") + 1)); return
 	if _de_noite(Game.jogador.global_position, false): return
 	if _convite(): return
+	if _pesa(): return
 	_segura("defender", false); var j := Game.jogador; if _retoca(j, true): return
 	if Game.missoes.pede_salto and j.is_on_floor(): _anda(0); _aperta("pular", 4); return
 	var x := Game.missoes.alvo_x; var p := j.global_position
@@ -497,7 +508,9 @@ func _luta_(dt: float) -> void:
 	if perigo and not _em_perigo: _perigos += 1
 	_em_perigo = perigo
 	if perigo and _perigos % 4 == 0: _segura("defender", false); _aperta("esquivar"); return      # às vezes ele prefere esquivar
+	if perigo and _carrega: _carrega = false; _segura("atacar", false)
 	_segura("defender", perigo); if perigo: _segura("livro", false); _anda(0); return
+	if _pesa(e): return
 	if _convite() or _retoca(j, l > 3.6 and not perigo): return
 	if Game.missoes.pede_salto: _aperta("pular", 20)
 	if Game.missoes.guia != Vector3.INF:                                                 # a poça para repintar, ou quem está na chuva

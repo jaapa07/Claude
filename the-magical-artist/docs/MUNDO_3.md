@@ -41,6 +41,11 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Monge de Gelo** (21): pesado, só cai com golpe carregado ou com som.
 - **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
 
+## O que o 22 deixou pronto
+- **Chão de papel** (`scripts/world/paper_floor.gd`): qualquer fase liga com `"papel"` no arquivo. O chão some folha por folha e o jogador redesenha.
+- **A Fera** (`scripts/enemy_ai/beast_boss.gd`): a luta, e também como atriz em cenas: `BeastBoss.atriz(...)`. Com rosto desenhado, pode voltar como amiga.
+- **Planície** (`tools/arte/planicie.py` e `nivel_planicie.py`): trenó, casinha, quadro de retratos, boneco de cara lisa.
+
 ## O que o 20 deixou pronto
 - **`sem_livro`**: qualquer missão pode tirar o livro. **`disguise_hunt`**: procurar o que não é coisa, com pistas de neve, pegada, rabo, tremor e frio.
 - **Página da Raposa** (`data/summons/raposa.tres`, `scripts/summoning/fox_summon.gd`).
@@ -73,9 +78,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Sincelo | `assets/creatures/sincelo.glb` (a casca de gelo é uma peça à parte) | 10.630 | 11 | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
-A Fera só tem corpo e movimentos: a luta dela é do capítulo 22.
-
-**Situação:** os capítulos 19 e 20 estão inteiros e escondidos do link (`"rascunho": true`). Os capítulos 21 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
+**Situação:** os capítulos 19, 20 e 22 estão inteiros e escondidos do link (`"rascunho": true`). O 21 está em construção. Os capítulos 23 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
@@ -95,3 +98,9 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Nome da Freya no 20 | continua "???" até o rosto voltar, no 22 | ela diz o nome na toca |
 | Fundo do 19 | montanhas, sol baixo e castelo longe | mais frio e sem sol; montanha refletida |
 | O frio | gasta a vida até 25% e para | nunca gasta a vida, só deixa lento |
+| Fim da luta com a Fera (22) | sem último golpe: ele desenha um rosto nela, e ela fica com ele | ela some quando o rosto da Freya sai |
+| Nome da loba (22) | Floco, dado pelas crianças ("Ela era pequena") | continua sem nome |
+| A Fera dá página? (22) | não: dá o rosto da Freya e uma amiga | vira página do livro |
+| Perder para a Fera (22) | recomeça na fase da luta em que estava | recomeça do começo |
+| Atravessar o branco (22) | o sino abre o ar, o vento empurra de volta, e ninguém perde | o vento tira vida |
+| Onde a Freya reencontra o grupo (22) | esperando na beira da planície | já sai do mosteiro com eles |

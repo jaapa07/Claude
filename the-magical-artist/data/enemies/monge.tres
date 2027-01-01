@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy_ai/enemy_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+nome = "Monge de Gelo"
+vida = 68.0
+dano = 22.0
+velocidade = 1.05
+raio = 0.66
+alto = 2.35
+escala = 1.0
+tinta = 22.0
+brilho = 16.0
+imagens = 0
+pagina = ""

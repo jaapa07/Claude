@@ -1,7 +1,7 @@
 class_name FriendFighter
 extends Node
 ## Um amigo que luta junto: escolhe o monstro mais perto e ataca do jeito dele. Não apanha e nunca dá o último golpe num chefe.
-## jeito "paginas": atira folhas que cortam. jeito "corte": corre até o monstro, dá um golpe e volta para perto do Sakray.
+## jeito "paginas": atira folhas que cortam. jeito "corte": corre até o monstro, dá um golpe e volta para perto do Sakray. jeito "palma": o {bjorn}, devagar e forte.
 
 var v: Villager
 var jeito := "paginas"
@@ -20,6 +20,7 @@ func _process(dt: float) -> void:
 	var e := Game.combate.alvo_de(v.centro(), signf(j.global_position.x - v.global_position.x), 11.0); if e == null: _t = 0.4; return
 	_t = pausa * randf_range(0.85, 1.2); _ocupado = true
 	if jeito == "corte": await _corta(e)
+	elif jeito == "palma": await _palma(e)
 	else: await _folhas(e)
 	_ocupado = false
 
@@ -44,3 +45,14 @@ func _corta(e: InkEnemy) -> void:
 	v._para(); v.olha(e.global_position); v.gesto("luta1" if randf() < 0.5 else "luta2"); await get_tree().create_timer(0.28, false).timeout
 	if _pode(e): var c := e.centro(); Sound.toca("corte", -3.0, 1.2); Game.combate.fx.clarao(c, 2.4, 0.18, 1.2, 1.4); Game.combate.acerta(e, _forca(e), 3.0, c, v.centro(), true, "corte_amigo")
 	await get_tree().create_timer(0.5, false).timeout; if is_instance_valid(v): v._olha = null
+
+## As mãos do {bjorn}: chega perto, fecha as duas e solta. Racha a casca do Monge de Gelo.
+func _palma(e: InkEnemy) -> void:
+	var s := signf(v.global_position.x - e.global_position.x); if s == 0.0: s = 1.0
+	v.corre(e.global_position.x + s * (e.raio + 1.2)); var t := 0.0
+	while _pode(e) and absf(v.global_position.x - e.global_position.x) > e.raio + 1.8 and t < 2.4: await get_tree().process_frame; t += get_process_delta_time()
+	if not _pode(e): return
+	v._para(); v.olha(e.global_position); v.gesto("segura" if v.ap and v.ap.has_animation("segura") else "aponta"); var fx := Game.combate.fx; var p := v.centro(); fx.onda(Vector3(p.x, Game.nivel.altura(p.x) + 0.04, p.z), 1.4, Color("ffc46a"), 0.6, 0.14); Sound.toca("puxa_ar", -6.0, 0.7); await get_tree().create_timer(0.6, false).timeout
+	if _pode(e): if v.ap and v.ap.has_animation("solta"): v.gesto("solta")
+	if _pode(e): var c := e.centro(); Sound.toca("pesado", -5.0, 1.15); Game.cam.treme(0.4); fx.clarao(c, 3.4, 0.25, 1.3, 1.5); fx.onda(Vector3(c.x, Game.nivel.altura(c.x) + 0.04, c.z), 2.0, Color("ffc46a"), 0.45, 0.2); Game.combate.acerta(e, _forca(e), 5.0, c, v.centro(), true, "palma")
+	await get_tree().create_timer(0.6, false).timeout; if is_instance_valid(v): v._olha = null

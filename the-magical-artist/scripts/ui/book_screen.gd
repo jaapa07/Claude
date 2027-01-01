@@ -5,7 +5,7 @@ extends Control
 
 signal largou_a_pena                           # usou ou guardou
 
-const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara", "escorpiao", "arco", "ancora", "muralha", "copia", "raposa"]
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara", "escorpiao", "arco", "ancora", "muralha", "copia", "raposa", "sino"]
 const DO_MUNDO_1 := 9                           # até ele chegar ao deserto, o livro só mostra o lugar destas
 const DO_MUNDO_2 := 14                          # e só no reino do gelo aparece o lugar das seguintes
 static func quantas() -> int: return ORDEM.size() if int(Game.dados.get("capitulo", 1)) >= WarmUp.MUNDO_3 or "raposa" in Game.dados.paginas else DO_MUNDO_2 if int(Game.dados.get("capitulo", 1)) >= WarmUp.MUNDO_2 or ORDEM.slice(DO_MUNDO_1).any(func(p: String) -> bool: return p in Game.dados.paginas) else DO_MUNDO_1

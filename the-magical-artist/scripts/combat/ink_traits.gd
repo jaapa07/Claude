@@ -8,7 +8,7 @@ signal agiu(id: String)                        # o traço fez alguma coisa: o se
 const PAGINAS := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho"]
 const REFAZ := 0.20                            # segundos em que a tinta do golpe volta e refaz a lança
 const ECOS := ["volta", "mancha", "espelho", "rascunho"]                                    # o que os traços fazem sozinhos: não conta como golpe misturado
-const DA_ARMA := ["corte1", "corte2", "estocada", "giro", "guiada", "pincelada"]
+const DA_ARMA := ["corte1", "corte2", "estocada", "giro", "guiada", "pincelada", "pesado"]
 static var livro: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/tracos.json"))
 var t := 0.0
 var estouros := 0

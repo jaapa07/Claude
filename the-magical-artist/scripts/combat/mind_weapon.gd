@@ -2,9 +2,10 @@ class_name MindWeapon
 extends Node3D
 ## A arma que Sakray gera com tinta e move com a mente. Ela nunca fica pronta ao lado dele: cada ataque é uma invocação.
 ## Ele risca o ar com o pincel, a arma nasce do risco já golpeando e, no fim do golpe, se desfaz em tinta.
-## Toque: três invocações em sequência. Segurar: a arma que nasceu voa guiada. Defender: um círculo de tinta e a arma girando.
+## Toque: três invocações em sequência. Segurar: a arma que nasceu voa guiada; depois da lição das mãos (dados.pesado) ela também se enche, e ao soltar cai de uma vez (o golpe pesado). Defender: um círculo de tinta e a arma girando.
 
-enum {SOLTA, GOLPE, GUIA, GUARDA, TRACA}
+signal pesou(onde: Vector3)                    # um golpe pesado chegou ao chão
+enum {SOLTA, GOLPE, GUIA, GUARDA, TRACA, PESADO}
 ## `risca`: segundos do risco no ar. `solta`: em que ponto do movimento do corpo a arma parte. `ini`/`fim`: trecho do golpe que fere.
 const GOLPES := [
 	{"clip": "ataque_1", "nome": "corte1", "risca": 0.17, "solta": 0.195, "dur": 0.32, "ini": 0.02, "fim": 0.74, "dano": 10.0, "forca": 2.6, "som": "corte"},
@@ -12,6 +13,8 @@ const GOLPES := [
 	{"clip": "ataque_3", "nome": "estocada", "risca": 0.20, "solta": 0.245, "dur": 0.36, "ini": 0.0, "fim": 0.66, "dano": 20.0, "forca": 6.5, "som": "estocada"},
 ]
 const T_GUARDA := 0.14                         # segundos do círculo que chama a defesa
+const CARGA := 0.60                            # segundos segurando até a arma ficar cheia
+const PESO := {"sobe": 0.20, "cai": 0.11, "fica": 0.20, "raio": 1.7, "dano": 46.0, "forca": 9.0, "tinta": 6.0, "alto": 3.3, "esc": 1.75}
 const DESFAZ := 0.34                           # segundos até a arma usada virar tinta
 var dono: PlayerController
 var arma: InkWeapon                            # a do golpe de agora (ou a próxima, ainda invisível); null = ele ainda não tem arma
@@ -46,6 +49,11 @@ var _riscos: Array[InkTrail] = []
 var _i_risco := 0
 var _pincel: GreatBrush
 var _espada := false
+var carga := 0.0                               # 1 = cheia: soltar agora é o golpe pesado
+var _cai_em := Vector3.ZERO
+var _subiu_de := Vector3.ZERO
+var _caiu := false
+var _vem := Vector3.UP                        # de onde a arma pesada vem: do alto, ou de lado no sino grande
 
 func _ready() -> void:
 	top_level = true
@@ -57,7 +65,7 @@ func _nova(qual: String) -> InkWeapon:
 
 func _pega(qual: String) -> InkWeapon:
 	var l: Array = _livres.get_or_add(qual, []); var a: InkWeapon = l.pop_back() if not l.is_empty() else _nova(qual)
-	a.parametro("some", 0.0); a.parametro("portal", Vector4.ZERO); a.parametro("flash", 0.0); a.rastro.limpa(); return a
+	a.parametro("some", 0.0); a.parametro("portal", Vector4.ZERO); a.parametro("flash", 0.0); a.scale = Vector3.ONE; a.rastro.limpa(); return a
 
 func _devolve(a: InkWeapon) -> void: a.visible = false; (_livres.get_or_add(a.tipo, []) as Array).append(a)
 
@@ -90,13 +98,13 @@ func desfeita() -> bool: return arma != null and not arma.visible
 ## Segundos entre apertar atacar e a arma chegar ao que está perto.
 func demora() -> float: return float(GOLPES[0].risca) + 0.09
 func trava_lado() -> bool: return estado != SOLTA
-func freio() -> float: return [1.0, 0.30, 0.55, 0.42, 0.42][estado] if dono.is_on_floor() or estado not in [GOLPE, TRACA] else 0.85
+func freio() -> float: return [1.0, 0.30, 0.55, 0.42, 0.42, 0.12][estado] if dono.is_on_floor() or estado not in [GOLPE, TRACA] else 0.85
 
 ## Larga tudo: esquivou, levou um golpe ou começou uma cena. O que estava no ar vira tinta.
 func solta() -> void:
 	if arma and arma.visible: _larga()
 	if is_instance_valid(_pincel): _pincel.vai_embora()
-	estado = SOLTA; avanco = Vector3.ZERO; mira_yaw = null; _fila = false; _seg = 0.0; _mostra = 0.0; dono.corpo.solta_gesto()
+	estado = SOLTA; avanco = Vector3.ZERO; mira_yaw = null; _fila = false; _seg = 0.0; _mostra = 0.0; carga = 0.0; dono.corpo.solta_gesto()
 
 ## A arma usada se solta da mente dele: segue o embalo, racha em veios de luz e a tinta volta para a pena.
 func _larga(v := Vector3.ZERO, giro := 0.0) -> void:
@@ -114,7 +122,7 @@ func _some_restos(dt: float) -> void:
 
 # ---------------------------------------------------------------- os botões
 func comanda(apertou: bool, segura: bool, guarda: bool) -> void:
-	if arma == null: return
+	if arma == null or estado == PESADO: return                                               # depois de solta, ela cai até o fim
 	if estado == TRACA:                                                                       # o risco corre até o fim; o que o jogador pedir no meio vale depois dele
 		if guarda and _depois != GUARDA: _comeca_guarda()
 		elif apertou: _fila = _fila or t > 0.07
@@ -130,7 +138,9 @@ func comanda(apertou: bool, segura: bool, guarda: bool) -> void:
 	elif segura: _seg += get_process_delta_time()
 	else:
 		_seg = 0.0
-		if estado == GUIA: solta(); _ocioso = 0.0; _n = 2
+		if estado == GUIA:
+			if carga >= 1.0: _comeca_pesado()
+			else: solta(); _ocioso = 0.0; _n = 2
 
 func _mira(alcance := 6.5) -> void:
 	var a := Game.combate.alvo_de(dono.global_position, dono.lado, alcance); _dir = Vector3(dono.lado, 0, 0); _dir3 = _dir
@@ -219,7 +229,37 @@ func _circulo(f: float) -> void:
 	arma.visible = f > 0.15; arma.parametro("some", 1.0 - f); _gira -= get_process_delta_time() * 26.0; arma.global_position = c; arma.quaternion = Quaternion(Vector3.UP, deg_to_rad(38.0) * dono.lado) * Quaternion(Vector3(0, 0, 1), _gira); _p = c; _q = arma.quaternion; global_position = c
 
 func _comeca_guia() -> void:
-	estado = GUIA; t = 0.0; _tique = 0.0; _ja.clear(); avanco = Vector3.ZERO; dono.corpo.gesto("guiar", 0.12, 1.0, dono.lado < 0.0); _ocioso = 0.0; _gira = 0.0; _guia = _p if _p.is_finite() else dono.centro(); arma.rastro.estilo("luz"); arma.rastro.vida = 0.30; _claro(); Sound.toca("guia")
+	estado = GUIA; t = 0.0; _tique = 0.0; carga = 0.0; _ja.clear(); avanco = Vector3.ZERO; dono.corpo.gesto("guiar", 0.12, 1.0, dono.lado < 0.0); _ocioso = 0.0; _gira = 0.0; _guia = _p if _p.is_finite() else dono.centro(); arma.rastro.estilo("luz"); arma.rastro.vida = 0.30; _claro(); Sound.toca("guia")
+
+# ---------------------------------------------------------------- o golpe pesado (capítulo 21)
+## Enquanto a arma voa guiada ela se enche: cresce, clareia e, cheia, avisa com um estalo de luz. Aí é só soltar.
+func _enche(dt: float) -> void:
+	if not Game.dados.get("pesado", false) or carga >= 1.0: return
+	var antes := carga; carga = minf(carga + dt / CARGA, 1.0); arma.scale = Vector3.ONE * lerpf(1.0, 1.30, carga); arma.parametro("energia", 1.6 + 3.0 * carga); var fx := Game.combate.fx
+	if int(antes * 3.0) != int(carga * 3.0): fx.onda(Vector3(dono.global_position.x, Game.nivel.altura(dono.global_position.x) + 0.04, dono.global_position.z), 0.9 + 0.7 * carga, Color("5fa8ff"), 0.35, 0.12); Sound.toca("nasce", -12.0, 1.0 + 0.35 * carga)
+	if carga >= 1.0: Sound.toca("cheio", -7.0, 1.35); fx.clarao(_p, 3.2, 0.28, 1.3, 1.4); fx.respingo(_p, Vector3.UP, 3.6, 14, InkFx.AZUL, 0.12, 0.5); arma.parametro("flash", 1.0); _brasa = 1.0
+
+func _comeca_pesado() -> void:
+	var a := _ponto_guiado(); estado = PESADO; t = 0.0; _caiu = false; carga = 0.0; avanco = Vector3.ZERO; _ja.clear(); _subiu_de = _p; var w := _gelo_perto(); _vem = w.de_onde() if w and w.has_method("de_onde") else Vector3.UP; _cai_em = a if _vem != Vector3.UP else Vector3(a.x, Game.nivel.altura(a.x), a.z); dono.tinta.valor = maxf(dono.tinta.valor - float(PESO.tinta), 0.0)
+	dono.corpo.gesto("ataque_1", 0.05, 0.72, dono.lado < 0.0); arma.rastro.limpa(); arma.rastro.estilo("corte"); arma.rastro.vida = 0.42; _claro(); Sound.toca("puxa_ar", -3.0, 0.8)
+	if _vem == Vector3.UP: Game.combate.fx.onda(_cai_em, float(PESO.raio), Color("8fd0ff"), float(PESO.sobe) + float(PESO.cai), 0.10)
+
+## Sobe por cima do alvo, vira a ponta para baixo e cai.
+func _pesa() -> void:
+	var pt := float(InkWeapon.TIPOS[arma.tipo].ponta); var sobe: float = PESO.sobe; var cai: float = PESO.cai; var esc: float = PESO.esc; var alto := _cai_em + _vem * float(PESO.alto); var baixo := _cai_em + _vem * pt * esc * 0.82; var de := Quaternion(Vector3(0, 0, 1), PI + 0.16 * dono.lado) if _vem == Vector3.UP else _ori(-_vem, Vector3(0, 0, 1))
+	if t < sobe: var u := 1.0 - pow(1.0 - t / sobe, 2.6); _p = _subiu_de.lerp(alto, u); _q = _q.slerp(de, 0.35).normalized(); arma.scale = Vector3.ONE * lerpf(1.3, esc, u)
+	else: var u := clampf((t - sobe) / cai, 0.0, 1.0); _p = alto.lerp(baixo, u * u); _q = de; arma.scale = Vector3.ONE * esc; if u < 1.0: arma.rastro.ponto(_p + _vem * pt, 0.9, 1.0, _vem.cross(Vector3(0, 0, 1)))
+	arma.global_position = _p; arma.quaternion = _q; arma.scale = Vector3.ONE * (esc if t >= sobe else lerpf(1.3, esc, t / sobe)); arma.visible = true; global_position = _p
+	if t >= sobe + cai and not _caiu: _caiu = true; _chega()
+	if t >= sobe + cai + float(PESO.fica): _larga(); estado = SOLTA; mira_yaw = null; dono.corpo.solta_gesto(); _ocioso = 0.0; _n = 2
+
+func _chega() -> void:
+	var fx := Game.combate.fx; var r: float = PESO.raio; var p := _cai_em; Sound.toca("pesado", 0.0, randf_range(0.94, 1.04)); Game.cam.treme(0.75); arma.parametro("flash", 1.0)
+	if _vem != Vector3.UP: fx.clarao(p, 4.2, 0.3, 1.3, 1.5); pesou.emit(p); var s := _gelo_perto(); if s: s.apanha("pesado", p)
+	if _vem != Vector3.UP: return
+	fx.onda(p, r * 1.5, Color("8fd0ff"), 0.5, 0.26); fx.onda(p, r * 0.8, Color("ffffff"), 0.3, 0.3); fx.mancha(p, r * 1.5, InkFx.AZUL, 3.0); for k in 3: fx.respingo(p + Vector3((k - 1) * 0.5, 0.15, 0.1), Vector3((k - 1) * 0.5, 1, 0.1), 6.5, 14, InkFx.AZUL, 0.17, 0.7)
+	Game.combate.explode(p + Vector3(0, 0.7, 0), r, PESO.dano, PESO.forca, "pesado"); pesou.emit(p)
+	for w: Node in get_tree().get_nodes_in_group("gelo_duro"): if w.de_pe() and absf(w.global_position.x - p.x) < r + w.largo: w.apanha("pesado", p)
 
 # ---------------------------------------------------------------- quadro a quadro
 func _process(dt: float) -> void:
@@ -230,6 +270,7 @@ func _process(dt: float) -> void:
 	elif estado == TRACA and _depois == GOLPE and _no_ar < 3: dono.velocity.y = maxf(dono.velocity.y, -0.4)
 	if _pena and estado == SOLTA and _mostra <= 0.0 and (_ocioso > 1.1 or Game.cena): _pena = false; if not Game.cena: dono.corpo.alvo_pena = 0.0
 	if estado == TRACA: _passa_risco(); return
+	if estado == PESADO: _pesa(); return
 	if estado == SOLTA:
 		if _mostra > 0.0: _flutua(dt)
 		return
@@ -238,6 +279,7 @@ func _process(dt: float) -> void:
 	var alvo: Vector3; var q: Quaternion; var k := 7.5; var c := dono.global_position
 	if estado == GUIA:
 		dono.tinta.valor = maxf(dono.tinta.valor - 5.5 * dt, 0.0); if dono.tinta.valor <= 0.0: solta(); return
+		_enche(dt)
 		_guia = _ponto_guiado(); var d := _guia - c; if d.length() > 8.0: _guia = c + d.normalized() * 8.0
 		_gira -= dt * 17.0; alvo = _guia; q = Quaternion(Vector3.UP, 0.35 * dono.lado) * Quaternion(Vector3(0, 0, 1), _gira); _tique += dt
 		if _tique > 0.27: _tique = 0.0; _ja.clear()
@@ -286,8 +328,15 @@ func _flutua(dt: float) -> void:
 
 ## Para onde a arma voa: o cursor do mouse, ou o inimigo mais perto no controle e no toque.
 func _ponto_guiado() -> Vector3:
+	var w := _gelo_perto(); if w: return w.centro()
 	if not Game.toque and Input.get_connected_joypads().is_empty() and not Game.combate.sem_mouse:
 		var p := Game.cam.aponta(get_viewport().get_mouse_position(), dono.global_position.z); var e := Game.combate.perto_de(p, 1.6); p.y = maxf(p.y, Game.nivel.altura(p.x) + 0.5); return p.lerp(e.centro(), 0.7) if e else p
 	var a := Game.combate.alvo_de(dono.global_position, dono.lado, 8.0)
 	if a: return a.centro()
 	var d := Game.direcao(); return dono.centro() + Vector3((d.x if absf(d.x) > 0.2 else dono.lado) * 4.0, 0.4, d.y * 1.5)
+
+## Uma parede de gelo mais perto que qualquer inimigo também é alvo.
+func _gelo_perto() -> Node3D:
+	var melhor: Node3D = null; var nota := 4.8; var x := dono.global_position.x; var a := Game.combate.alvo_de(dono.global_position, dono.lado, 8.0); if a: nota = minf(nota, absf(a.global_position.x - x) - a.raio)
+	for w: Node3D in get_tree().get_nodes_in_group("gelo_duro"): var l: float = absf(w.global_position.x - x) - float(w.largo); if w.de_pe() and l < nota: nota = l; melhor = w
+	return melhor

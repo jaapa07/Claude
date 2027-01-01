@@ -15,6 +15,7 @@ const NOVO := {
 	"livre": false,                                                                           # terminou o capítulo e está andando pelo que ficou para trás
 	"capitulo": 1, "tinteiros": [],                                                           # em que capítulo está (data/missoes) e as Primeiras Cores em que ele já sabe molhar o pincel
 	"emprestado": {},                                                                         # o que é só de quem jogou no lugar dele (a mãe do Sakray, no capítulo 16): páginas, arma, vida e tinta dela
+	"pesado": false,                                                                          # o golpe pesado, que o {bjorn} ensina no capítulo 21: segurar e soltar
 	"tempo": 0.0, "quedas": 0, "marcas": {},                                                  # o quanto de cada luta ele já venceu antes de cair
 }
 const OPCOES := "user://opcoes.json"

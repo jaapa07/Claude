@@ -22,6 +22,7 @@ var festa: FestLights                 # os cordões de lanternas do capítulo 4 
 var pista: ForestRun                   # a corrida do capítulo 6: chão entre um lugar e outro
 var feitos: Array[MapWork] = []        # o que nasceu do mapa (capítulo 5): também é chão
 var gelo: Cold                         # o frio, a neve e a gente parada (mundo 3: scripts/world/cold.gd)
+var papel: PaperFloor                          # o chão que vira papel e some (capítulo 22: scripts/world/paper_floor.gd)
 var deserto: Node3D                    # sol que seca a tinta, sombras e toldos (só no Deserto dos Papiros: scripts/world/desert.gd)
 var sol: DirectionalLight3D
 var hora := 0.0                       # 0 = dia, 1 = noite
@@ -76,6 +77,7 @@ func monta(nome: String) -> void:
 	ShadowKit.cenario(self)
 	if dados.has("deserto"): deserto = load("res://scripts/world/desert.gd").new(); add_child(deserto); deserto.monta(self, dados.deserto)
 	if dados.has("gelo"): gelo = Cold.new(); add_child(gelo); gelo.monta(self, dados.gelo)
+	if dados.has("papel"): papel = PaperFloor.new(); add_child(papel); papel.monta(self, dados.papel)
 
 func altura(x: float) -> float:
 	for i in range(feitos.size() - 1, -1, -1): if x >= feitos[i].de and x <= feitos[i].ate: return feitos[i].em(x)

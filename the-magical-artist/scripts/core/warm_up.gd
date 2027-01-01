@@ -118,7 +118,11 @@ func _prepara(capitulo: int) -> void:
 		l["res://assets/environments/deserto/areia.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/areia.gdshader")
 		for a: String in DO_DESERTO: l[a] = (_pintura.bind(cl, a) if a.ends_with("webp") or a.ends_with("png") else _segura.bind(a))
 		l["pegadas"] = _pegadas; l["sedento em cena"] = _sedento
-	if Chapters.fase(capitulo) == "gelo":          # o reino do gelo (capítulo 19): neve, peças nevadas, fogueira, gente parada e a borda de geada
+	if Chapters.fase(capitulo) == "planicie":      # a planície (capítulo 22): o chão que vira papel, e quem o apaga
+		for a: String in ["neve_papel", "vazio"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
+		for a: String in ["world/paper_floor", "enemy_ai/beast_boss"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
+		usa["fera"] = true
+	if Chapters.fase(capitulo) in ["gelo", "telhados", "planicie"]:          # o reino do gelo (capítulo 19): neve, peças nevadas, fogueira, gente parada e a borda de geada
 		for a: String in ["neve", "mundo_neve", "casca"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
 		for a: String in ["world/cold", "world/bonfire", "npc/frozen_person", "npc/white_fox", "story/sand_marks", "enemy_ai/icicle_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)

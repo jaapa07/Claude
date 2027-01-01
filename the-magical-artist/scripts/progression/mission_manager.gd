@@ -33,6 +33,8 @@ var mergulho: SandDive                         # nada por baixo da areia (script
 var pede_salto := false                        # a hora certa, para o robô
 var pede_golpe := false
 var pede_giro := false
+var pede_pesado := false                       # o golpe pesado: segurar até encher...
+var hora_pesado := true                        # ...e soltar só quando a hora chegar
 var pede := ""                                 # qualquer outro botão que a brincadeira espera agora (para o robô)
 var fareja := false                            # há alguém escondido por perto: vale chamar o Lobo
 var atual := -1
@@ -112,6 +114,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					if p.que == "tinta": d.tinta_max += float(p.quanto)
 					elif p.que == "vida": d.vida_max += float(p.quanto)
 					elif p.que == "tinteiro": d.tinteiros.append(p.cor)
+					elif p.que == "pesado": d.pesado = true
 				"cena":
 					if p.nome == "wolf_page": d.paginas.append("lobo")
 					elif p.nome == "cape_scrap": d.memorias.append(p.resumo)
@@ -167,7 +170,7 @@ func prepara(n: int) -> void:
 	if JSON.stringify(roteiro).contains("mask_fight"): _aquece_mestre()
 	if ini.has("golem"): Game.invocacoes.planta("golem", Vector3(ini.golem[0], 0, ini.golem[1]), mundo.portoes.get(ini.golem[2]))
 	Game.invocacoes.embaralha(ini.get("embaralha", false))
-	quieto = false; fareja = false; montado = false; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
+	quieto = false; fareja = false; montado = false; pede_pesado = false; hora_pesado = true; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
 	noite.prepara(ini.get("noite", 0.0), ini.get("lampadas", {})); if ini.has("muro"): _muro = ini.muro
 	_atras = ini.get("atras", -INF); for k: String in ini.get("caiu", []): (mundo.lacunas[k] as MapWork).some()
 	var j := Game.jogador; var x: float = ini.get("x", -11.0); j.arma.equipa(Game.dados.arma); j.vida = Game.dados.vida_max; j.tinta.maximo = Game.dados.tinta_max; j.tinta.valor = Game.dados.tinta_max * 0.8; j.aparece(Vector3(x, mundo.altura(x) + 0.05, ini.get("z", 0.0)), ini.get("lado", 1.0)); _limites(); Game.cam.salta(); Game.mudou.emit()
@@ -552,7 +555,7 @@ func _tem_com_que(p: String) -> void:
 # ---------------------------------------------------------------- depois do fim: voltar ao que ficou para trás
 ## O mundo inteiro com cor e sem luta. A seta aponta para a fechadura mais perto que ele já sabe abrir; a porta do castelo encerra a Parte 1.
 func explora() -> void:
-	prepara(lista().size()); atual = lista().size() - 1; explorando = true; _muro = INF; _limites(); var d: Dictionary = roteiro.depois; var disse := false; Sound.musica("exploracao", 1.6)
+	prepara(lista().size()); atual = lista().size() - 1; explorando = true; _muro = INF; _limites(); var d: Dictionary = roteiro.depois; var disse := false; Sound.musica("exploracao", 1.6); if d.has("monta"): joga(d.monta.nome, d.monta)
 	await espera(1.4); Game.hud.voz.fala(d.voz[0], d.voz[1])
 	while is_inside_tree() and explorando:
 		var j := Game.jogador; var l := para_abrir(); l.sort_custom(func(a: Node3D, b: Node3D) -> bool: return absf(a.global_position.x - j.global_position.x) < absf(b.global_position.x - j.global_position.x))
@@ -678,6 +681,7 @@ func _ganha(p: Dictionary) -> void:
 		"especial": Game.dados.especial = true; j.brilho = 100.0; Sound.toca("cheio"); Game.mudou.emit()
 		"ordens": Game.invocacoes.ordens = true; Game.aviso.emit("As páginas agora obedecem ordens"); Sound.toca("cheio")
 		"montaria": Game.aviso.emit("A Onça agora leva você"); Sound.toca("cheio")
+		"pesado": Game.dados.pesado = true; Game.aviso.emit("Golpe pesado: segure e solte"); Sound.toca("cheio")
 		"cura": j.cura(999.0); j.tinta.valor = j.tinta.maximo
 		"tinteiro": if p.cor not in Game.dados.tinteiros: Game.dados.tinteiros.append(p.cor); Game.aviso.emit("Tinteiro novo: %s" % String(p.cor).capitalize()); Sound.toca("cheio")
 	Game.mudou.emit()
