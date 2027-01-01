@@ -1,0 +1,9 @@
+extends "res://tools/testes/diversao.gd"
+## Fotografa a Moldura de perto: vazia, com cada golpe preso, rasgada e mordendo. --robo --capitulo=23 --missao=2 --fotos=pasta --criterios=res://tools/testes/fotos_moldura.gd
+func _roda() -> void:
+	while not is_instance_valid(Game.hud) or not Game.hud.em_jogo or not is_instance_valid(Game.missoes) or Game.cena: await _quadro()
+	j = Game.jogador; c = Game.combate; pasta = Game.valor("fotos"); DirAccess.make_dir_recursive_absolute(pasta); Game.hud.visible = false; var x := j.global_position.x + 1.5; var y: float = Game.nivel.altura(x); FrameEnemy.ensinou = true
+	for g: Villager in Game.missoes.gente.values(): g.segue(0.0); g.visible = false
+	var e: FrameEnemy = c.cria("moldura", Vector3(x + 1.0, y, 0), {"arena": [x - 9.0, x + 9.0]}); e.espera_cena = true; Game.cam.cena(Vector3(x, y + 1.6, 6.4), Vector3(x + 0.2, y + 0.95, 0), 0.1, 40.0); await _seg(1.6); await _foto("0_vazia")
+	for k: String in ["corte1", "estocada", "giro", "pesado", "onca"]: e._limpa(); e._surdo = 0.0; e.muda("espera"); c.acerta(e, 4.0, 0.0, e.centro(), j.global_position, true, k); await _seg(1.1); await _foto("1_" + k)
+	e.muda("cospe"); await _seg(0.7); await _foto("2_cospe"); await _seg(1.5); e.vida = 999.0; e._surdo = 0.0; c.acerta(e, 2.0, 0.0, e.centro(), j.global_position, true, "corte1"); await _seg(0.6); c.acerta(e, 2.0, 0.0, e.centro(), j.global_position, true, "estocada"); await _seg(0.5); await _foto("3_rasgada"); await _seg(2.8); e.muda("morde"); await _seg(0.55); await _foto("4_morde_a"); await _seg(0.2); await _foto("4_morde_b"); e.vida = 1.0; await _seg(1.5); e._surdo = 0.0; c.acerta(e, 2.0, 0.0, e.centro(), j.global_position, true, "giro"); await _seg(0.3); c.acerta(e, 50.0, 0.0, e.centro(), j.global_position, true, "corte1"); await _seg(0.4); await _foto("5_morre"); get_tree().quit()

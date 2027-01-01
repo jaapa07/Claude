@@ -80,7 +80,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Monge de Gelo | `assets/creatures/monge.glb`, 2,35 m (a casca é peça à parte) | 10.223 | 9: parado, anda, palma, pisa, dano, quebra, levanta, nasce, morre | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
-**Situação:** os capítulos 19 a 22 estão inteiros e escondidos do link (`"rascunho": true`). Os capítulos 23 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
+**Situação:** os capítulos 19 a 23 estão inteiros e escondidos do link (`"rascunho": true`). O 24 está em andamento; os capítulos 25 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
@@ -112,3 +112,8 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Perder para a Fera (22) | recomeça na fase da luta em que estava | recomeça do começo |
 | Atravessar o branco (22) | o sino abre o ar, o vento empurra de volta, e ninguém perde | o vento tira vida |
 | Onde a Freya reencontra o grupo (22) | esperando na beira da planície | já sai do mosteiro com eles |
+| Quem acorda no 23 | três, na ordem que o jogador quiser; quem acorda antes ajuda antes nas lutas | só uma pessoa acorda, e as outras ficam para o 27 |
+| O neto da avó (23) | é uma estátua de gelo feita pelo Escultor; ela sempre soube | ela não sabe, e descobre só no 27 |
+| O que Sakray muda na cena da avó (23) | nada nos dois: pinta uma lanterna ao lado | não muda nada e vai embora |
+| A dança (23) | dá uma volta inteira e para com três batidas de cinzel | a roda acorda de vez, e a cidade para só no 27 |
+| Quem entrega o recibo (23) | a menina da bola de neve, a pedido da avó | o papel está preso no pé de uma estátua |

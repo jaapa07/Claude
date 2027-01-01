@@ -51,7 +51,8 @@ func no_calor(p: Vector3) -> bool:
 
 func _physics_process(dt: float) -> void:
 	var j := Game.jogador; if j == null or Game.missoes == null: return
-	for p in gente: p.visible = absf(p.position.x - j.global_position.x) < 26.0
+	var olho := get_viewport().get_camera_3d(); var ox := olho.global_position.x if olho else j.global_position.x
+	for p in gente: p.visible = minf(absf(p.position.x - j.global_position.x), absf(p.position.x - ox)) < 26.0
 	if j.estado == PlayerController.VENCIDO: valor = 0.0
 	if no_calor(j.global_position):
 		valor = maxf(valor - ESQUENTA * dt, 0.0); if valor < 30.0: _disse.clear()

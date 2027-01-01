@@ -29,6 +29,10 @@
 	"bjorn": {"nome": "Bjorn", "titulo": "O monge das manoplas", "cor": "a8702c", "retrato": "bjorn", "voz": 0.7, "preso": true, "mundo": 3},
 	"morgana": {"nome": "Morgana", "titulo": "A bruxa do orbe", "cor": "7b3fb0", "retrato": "morgana", "voz": 1.1, "preso": true, "mundo": 4},
 	"loba": {"nome": "Floco", "titulo": "Puxava o trenó das crianças", "cor": "8a6ad0", "retrato": "loba", "voz": 0.6},
+	"padeiro": {"nome": "Halvard", "titulo": "Padeiro, deve dois pães", "cor": "b8803a", "retrato": "padeiro", "voz": 0.8},
+	"tocador": {"nome": "Torvald", "titulo": "Bate o tambor da praça", "cor": "c0442f", "retrato": "tocador", "voz": 0.95},
+	"menina_bola": {"nome": "Liv", "titulo": "Mira boa, consciência pesada", "cor": "2f8f8a", "retrato": "menina_bola", "voz": 1.65},
+	"avo": {"nome": "Ragna", "titulo": "Pediu para ser a última", "cor": "7f6aa8", "retrato": "avo", "voz": 1.05},
 	"gunnar": {"nome": "Gunnar", "titulo": "O garoto lobo", "cor": "6a7486", "retrato": "gunnar", "voz": 1.1, "preso": true, "mundo": 4},
 	"astrid": {"nome": "Astrid", "titulo": "A feiticeira dos chifres", "cor": "2f9e8a", "retrato": "astrid", "voz": 1.15, "preso": true, "mundo": 5},
 	"brigid": {"nome": "Brigid", "titulo": "A garota do canhão de tinta", "cor": "cf4a6a", "retrato": "brigid", "voz": 1.4, "preso": true, "mundo": 5}

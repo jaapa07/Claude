@@ -115,6 +115,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.que == "vida": d.vida_max += float(p.quanto)
 					elif p.que == "tinteiro": d.tinteiros.append(p.cor)
 					elif p.que == "pesado": d.pesado = true
+				"jogo": for q: String in p.get("simula", []): if q not in d.acordados: d.acordados.append(q)
 				"cena":
 					if p.nome == "wolf_page": d.paginas.append("lobo")
 					elif p.nome == "cape_scrap": d.memorias.append(p.resumo)

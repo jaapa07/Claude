@@ -1,7 +1,7 @@
 class_name FrozenPerson
 extends Node3D
 ## Uma pessoa parada no instante mais feliz dela (capítulo 19): o corpo da festa, com rosto, preso em um quadro do movimento. A geada clareia a roupa e o gelo sobe pelos pés.
-## dados: [x, z, giro, corpo, roupa, pele, movimento, instante (0 a 1), rosto, tamanho, quanto a mão já subiu (1 se faltar)]. `acorda(seg)` termina o aceno; `para()` congela de novo.
+## dados: [x, z, giro, corpo, roupa, pele, movimento, instante (0 a 1), rosto, tamanho, quanto a mão já subiu (1 se faltar), quanto sai do chão, pose inteira (sem misturar com a de pé)]. `acorda(seg)` termina o aceno; `para()` congela de novo.
 
 var corpo: FestivalBody
 var mov := ""
@@ -11,7 +11,7 @@ var _cores := []
 func _init(g: Array) -> void:
 	corpo = FestivalBody.new(g[3], -1, int(g[4]), int(g[5])); add_child(corpo); rotation_degrees.y = float(g[2]); scale = Vector3.ONE * float(g[9]); mov = g[6]; corpo.tinta(0.0); corpo.ganha_rosto(int(g[8]))
 	var r: Array = FestivalBody.ROUPAS[int(g[4]) % FestivalBody.ROUPAS.size()]; _cores = [Color(r[0]), Color(r[1]), Color(FestivalBody.PELES[int(g[5]) % FestivalBody.PELES.size()]), corpo.mats[0].get_shader_parameter("cabelo")]; if _cores[3] == null: _cores[3] = Color(0.35, 0.32, 0.38)
-	corpo.ap.play(mov); corpo.ap.seek(corpo.ap.current_animation_length * float(g[7]), true); corpo.ap.pause(); corpo.ap.playback_active = false; _lado = "L" if int(g[4]) % 3 == 1 else "R"; _base = [corpo.skel.get_bone_pose_rotation(_osso("arm_")), corpo.skel.get_bone_pose_rotation(_osso("fore_"))]; aceno(float(g[10]) if g.size() > 10 else 1.0)
+	corpo.ap.play(mov, 0.0 if g.size() > 12 and g[12] else -1.0); corpo.ap.seek(corpo.ap.current_animation_length * float(g[7]), true); corpo.ap.pause(); corpo.ap.playback_active = false; _lado = "L" if int(g[4]) % 3 == 1 else "R"; _base = [corpo.skel.get_bone_pose_rotation(_osso("arm_")), corpo.skel.get_bone_pose_rotation(_osso("fore_"))]; aceno(float(g[10]) if g.size() > 10 else 1.0)
 	var c := WorldKit.peca("ge_casca_pe"); c.set_surface_override_material(0, WorldKit.nevado("ge_casca_pe")); add_child(c); c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; geada(1.0)
 
 ## 1 = coberta de geada, 0 = com a cor dela.

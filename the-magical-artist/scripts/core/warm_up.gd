@@ -65,13 +65,14 @@ static func _nomes_do_capitulo(n: int) -> Dictionary:
 	if n >= MUNDO_3: for p: String in Game.dados.get("atalhos", []): l[p] = true
 	elif n >= MUNDO_2: for p: String in BookScreen.ORDEM: if n >= int(PAGINAS_DO_DESERTO.get(p, 1)) or p in Game.dados.paginas: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
 	for k in range(MUNDO_3 if n >= MUNDO_3 else MUNDO_2 if n >= MUNDO_2 else 1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
+	for q: String in Chapters.le(n).get("nao_vem", []): l.erase(q)                              # palavras das falas ("a menina da bola") e bichos de outro capítulo que têm nome de pintura
 	return l
 
 ## Quem mora neste capítulo (e nos anteriores do mesmo lugar) e os fundos pintados do cenário. As pinturas deles são as maiores do jogo.
 static func _gente(n: int) -> Array:
 	var t := JSON.stringify(Chapters.le(n)) + JSON.stringify(Chapters.antes_no_lugar(n)) + JSON.stringify(Chapters.brindes(n)) + FileAccess.get_file_as_string("res://data/fases/%s.json" % Chapters.fase(n)); var usa := {}; var l: Array = []
 	for m in RegEx.create_from_string("[a-z_0-9]+").search_all(t): usa[m.get_string()] = true; usa[Cast.modelo(m.get_string())] = true
-	for q: String in Chapters.le(n).get("so_voz", []): usa.erase(q); usa.erase(Cast.modelo(q))      # quem só fala de longe: basta o retrato
+	for q: String in Chapters.le(n).get("so_voz", []) + Chapters.le(n).get("nao_vem", []): usa.erase(q); usa.erase(Cast.modelo(q))      # quem só fala de longe: basta o retrato
 	if not usa.has("mascareiro"): usa.erase("cor")                                          # "cor" é passo de missão; a pintura do mascareiro tem o mesmo nome e pesa 9 MB
 	for p: String in ["moradores", "mascareiro", "festa"]:
 		for a: String in _nomes("res://assets/characters/%s/" % p, ".glb") + _nomes("res://assets/characters/%s/" % p, ".png") + _nomes("res://assets/characters/%s/" % p, ".webp"):
@@ -127,6 +128,10 @@ func _prepara(capitulo: int) -> void:
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
 		for a: String in ["world/cold", "world/bonfire", "npc/frozen_person", "npc/white_fox", "story/sand_marks", "enemy_ai/icicle_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 		usa["lobo"] = true; l["pegadas"] = _pegadas
+	if Chapters.fase(capitulo) == "cidade":        # a cidade dos momentos (capítulo 23): o inverno, a tela da Moldura, o som e a gente parada
+		for a: String in ["neve", "mundo_neve", "casca", "som", "tela"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
+		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
+		for a: String in ["world/cold", "world/bonfire", "world/sound_ring", "npc/frozen_person", "story/moment_stage", "enemy_ai/icicle_enemy", "enemy_ai/frame_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 	if Chapters.fase(capitulo) == "mosteiro":      # o mosteiro (capítulo 21): o mesmo inverno, o círculo do som, as paredes de gelo e os monges
 		for a: String in ["neve", "mundo_neve", "casca", "som"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
