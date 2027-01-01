@@ -1,5 +1,5 @@
-"""Gente e monstros do mundo 3, pela receita do mundo 2 (mundo2_gente.py): Freya (fre), Bjorn (bjo) e o Sincelo (sin). Do desenho ao modelo do jogo.
-uso: PASTA=<rascunho> python3 mundo3.py fre|bjo|sin [malha] [foto] [pinta] [grava]
+"""Gente e monstros do mundo 3, pela receita do mundo 2 (mundo2_gente.py): Freya (fre), Bjorn (bjo), o Sincelo (sin) e o Monge de Gelo (mon). Do desenho ao modelo do jogo.
+uso: PASTA=<rascunho> python3 mundo3.py fre|bjo|sin|mon [malha] [foto] [pinta] [grava]
 precisa em PASTA: <peça>_cor.png (desenho recortado), vol/<peça>.npz e vol/<peça>_entrada.png (TripoSG). O desenho nasce do manequim pintado (as juntas saem dele)."""
 import sys, time, os, json
 import cv2
@@ -269,18 +269,79 @@ def bjo():
         if g > .01: cv2.fillConvexPoly(M_, np.round(uv[f_]).astype(np.int32), float(g))
     im = im * (1 - cv2.GaussianBlur(cv2.dilate(M_, np.ones((3, 3))), (0, 0), 1.2))[..., None]; return pecs, im, O, V, M2.GENTE, None
 
-VISTAS = dict(fre=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('aquece', .4, 30)], bjo=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('espera', .4, 20), ('segurando', .4, 40), ('solta', .2, 90), ('sino', .28, 50), ('martela', .25, 30), ('martela', .45, 30), ('nao_falo', .4, 15)])
+# ================================================================ Monge de Gelo: o rascunho que a neve fez de quem ensinava no mosteiro. Tinta roxa por dentro, punhos e ombros de gelo por fora
+def _pele_mon(W, p, q, k, v):
+    W = _axila((300, 400, 480, 620), (150, 165, 175, 195), 380, 480)(W, p, q, k, v); x, y = q.T; d = np.abs(x - 416); br = [b for b in W if b[:3] in ('arm', 'for', 'han')]; dentro = (y > 470) & (d < 190)
+    t = sum(W[b] for b in br) * dentro
+    for b in br: W[b] = W[b] * ~dentro
+    W['hips'] = W['hips'] + t; faixa = (np.abs(x - 408) < 70) & (y > 500) & (y < 1062) & (v[:, 2] > np.percentile(v[:, 2], 55)); faixa = np.maximum(faixa * (ss(74, 60, np.abs(x - 408))), (np.abs(x - 408) < 66) & (y > 880)); a = ss(505, 560, y); b_ = ss(700, 840, y)
+    for b in W: W[b] = W[b] * (1 - faixa)
+    W['hips'] = W['hips'] + faixa * (1 - a); W['faixa1'] = W.get('faixa1', 0 * x) + faixa * a * (1 - b_); W['faixa2'] = W.get('faixa2', 0 * x) + faixa * a * b_; return W
+FICHA['mon'] = dict(alt=2.35, vistas=(416, 830, dict(cima=-415, baixo=-800)), diz=dict(cima='a huge hooded monk, white grey hood and robe, purple shoulder plates, purple sash belt, purple arms', baixo='a huge monk from the waist down, baggy light grey trousers, purple rope, purple gaiters and bare purple feet'),
+    pecas=[dict(n='m3mon', z=2, o=(0, 0), tri=8600, fecha=(2.4, 2), costas=[([(345, 30), (490, 30), (520, 205), (320, 205)], (372, 80)), ([(300, 205), (532, 205), (560, 410), (276, 410)], (340, 370)), ([(270, 408), (562, 408), (566, 490), (266, 490)], (300, 455)), ([(262, 490), (570, 490), (670, 960), (150, 960)], (260, 650))])])
+JUNTAS['mon'] = dict(_gente(2.35, (.345, 1.765), (.523, 1.578), (.650, 1.345), (.650, 1.150), (.165, 1.235), (.322, .735), (.400, .200), (.530, .035), 1.68, 2.00, 2.34, 1.47), alt=2.35, uma_so=True, pele=_pele_mon, pano=[('faixa', 'hips', (408, 505), (408, 1045), .30, None)])
+def pedra(c, r, seed, n=22):
+    """Um bloco de gelo de faces lisas."""
+    from scipy.spatial import ConvexHull
+    rg = np.random.default_rng(seed); x = uni(rg.normal(size=(n * 3, 3))); s = [x[0]]
+    while len(s) < n: s.append(x[np.argmax(np.min([((x - a)**2).sum(1) for a in s], 0))])
+    P = np.array(s) * rg.uniform(.84, 1.10, (n, 1)) * A(*r) + A(*c); h = ConvexHull(P); T = P[h.simplices]; N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); v = (N * (T.mean(1) - A(*c))).sum(1) < 0; T[v] = T[v][:, ::-1]; N[v] = -N[v]; p = T.reshape(-1, 3); return dict(p=p, n=np.repeat(uni(N), 3, 0), f=np.arange(len(p)).reshape(-1, 3), uv=np.full((len(p), 2), .5))
+def mon():
+    N_ = 'mon'; r, corpo, im, esc, base = MG.monta(N_); ks = ('p', 'n', 'uv', 'f', 'W', 'ao', 'traco'); J = lambda b: junta_de(N_, b); im = cv2.resize(im, (1024, 1024), interpolation=cv2.INTER_AREA); pecs = [('corpo', {k: corpo[k] for k in ks})]; rg = np.random.default_rng(21); l = []; sup, nor = corpo['p'], corpo['n']
+    def crava(b, c, raio, n, h, r_, sobe=.5, filtro=None):
+        i = np.where((np.linalg.norm(sup - A(*c), axis=1) < raio) & (filtro(sup, nor) if filtro else True))[0]
+        if len(i) == 0: print('  sem pele em', b, c); return
+        es = [rg.choice(i)]
+        for _ in range(n - 1): es.append(i[np.argmax(np.min([np.linalg.norm(sup[i] - sup[e], axis=1) for e in es], 0) + rg.uniform(0, .03, len(i)))])
+        for e in es: k = rg.uniform(.65, 1.2); l.append((prisma(sup[e] - nor[e] * .04, nor[e] + A(rg.uniform(-.3, .3), sobe, rg.uniform(-.2, .2)), h * k, r_ * (.8 + .4 * k)), b))
+    for s, L in ((1, 'L'), (-1, 'R')):
+        D, d = J('hand_' + L), uni(J('hand_' + L) - J('fore_' + L)); m = D + d * .155 + A(-.01 * s, 0, .02); e_ = J('fore_' + L) * .35 + D * .65
+        for c, r_, sd in ((m, (.165, .180, .170), 3), (m + A(.05 * s, .07, .05), (.095, .10, .09), 4), (m + A(-.02 * s, -.07, .07), (.10, .085, .09), 5)): l.append((pedra(c, r_, sd + (s > 0) * 9), 'hand_' + L))
+        l.append((pedra(e_, (.120, .125, .125), 8 + s), 'fore_' + L))
+        for a_, h_ in ((A(.9 * s, .9, -.2), .26), (A(.5 * s, 1., .1), .20), (A(1. * s, .35, -.5), .19)): l.append((prisma(D + d * .04 + uni(a_) * .09, a_, h_, .046), 'hand_' + L))
+        o = J('arm_' + L) + A(.07 * s, .07, -.01); l.append((pedra(o, (.19, .125, .17), 14 + s), 'arm_' + L))
+        for a_, h_ in ((A(.55 * s, 1., -.15), .40), (A(.95 * s, .8, .15), .30), (A(.10 * s, 1., .12), .27), (A(.6 * s, .8, -.7), .33)): l.append((prisma(o + uni(a_) * .07, a_, h_, .062), 'arm_' + L))
+        crava('shin_' + L, J('shin_' + L) + A(0, -.02, .10), .22, 4, .20, .055, .5, lambda p, n: n[:, 2] > .2); crava('foot_' + L, J('foot_' + L) + A(.03 * s, -.06, .05), .20, 4, .14, .045, .9)
+    crava('chest', J('chest') + A(0, .10, -.20), .34, 10, .34, .068, .9, lambda p, n: n[:, 2] < -.3); crava('hips', J('hips') + A(0, .10, -.15), .24, 4, .18, .055, .2, lambda p, n: n[:, 2] < -.2); crava('head', A(0, sup[:, 1].max() - .05, sup[sup[:, 1] > sup[:, 1].max() - .08][:, 2].mean()), .17, 5, .20, .042, 1.4, lambda p, n: n[:, 1] > .2)
+    gelo = M2.cola(*[dict(x, W={b: np.ones(len(x['p']))}, ao=np.ones(len(x['p'])), traco=np.full(len(x['p']), .3)) for x, b in l]); print('  casca', len(gelo['f']), 'triângulos'); pecs.append(('casca', gelo)); O, V = {}, {}
+    def novo(d, c=False): return Gente(N_, d, c)
+    def chaves(m, e): return (lambda *a: m.K(*a, em=e)), (lambda *a: [(t * m.dur, x) for t, x in zip(e, a)])
+    def maos(m, R, L, dR, dL, pR=(1., -.5, -.3), pL=(1., -.5, -.3)): m.mao('R', R, polo=pR, dedo=dR); m.mao('L', L, polo=pL, dedo=dL)
+    def ok(m, n): O[n] = m.fim()
+    BR, BL = (-.02, 0, -.08), (.02, 0, .10); gR, gL, fr = (.16, -.62, .50), (.14, -.56, .58), (-.15, -.1, 1)                      # em repouso: braços pendentes para a frente, como quem carrega o peso do gelo
+    def onda(m, X, a=.02, f=0.): return np.array(X) + a * np.stack([0 * m.u, m.S(1, f), .4 * m.S(1, f + .2)], 1)
+    m = novo(4.0, True); S = m.S; m.corpo(x=.010 * S(1), y=-.050 + .006 * S(2), incl=3, tomba=.8 * S(1)); m.tronco(x=8 + 2 * S(1, .1)); m.olha(x=-6 + 1.5 * S(1, .2), y=m.K(0, 4, -4, 0)); maos(m, onda(m, gR), onda(m, gL, .02, .12), (.0, -.5, .8), (.0, -.5, .8)); m.pes(R=BR, L=BL); ok(m, 'parado')
+    m = novo(1.5, True); S = m.S; m.corpo(x=.040 * S(1, .02), y=-.060 + .020 * S(2, .12), incl=5, giro=7 * S(1, .25), tomba=3.5 * S(1)); m.tronco(x=9 + 2 * S(2, .05), y=-9 * S(1, .23), z=-4 * S(1)); m.olha(x=-6 + S(2)); V['anda'] = m.passo(.23, .64, .070, .030, x=.16); maos(m, np.array(gR) + np.stack([0 * m.u, .03 * S(2, .1), -.16 * S(1, .27)], 1), np.array(gL) + np.stack([0 * m.u, .03 * S(2, .1), .16 * S(1, .27)], 1), (.0, -.5, .8), (.0, -.5, .8)); m.vento = .08; ok(m, 'anda')
+    # palma: ergue a mão bem atrás (aviso até 0,58) e empurra o ar; contato 0,66 a 0,78
+    m = novo(1.6); k, c = chaves(m, (0, .18, .34, .42, .49, .70, 1)); m.corpo(y=k(-.05, -.08, -.09, -.13, -.13, -.09, -.05), z=k(0, -.10, -.13, .18, .20, .10, 0), giro=k(0, -26, -32, 14, 16, 8, 0), incl=k(3, 0, -1, 8, 9, 6, 3)); m.tronco(x=k(8, 2, 0, 12, 13, 10, 8), y=k(0, -20, -26, 16, 18, 8, 0)); m.olha(x=-6)
+    maos(m, c(gR, (.52, .30, -.20), (.54, .36, -.30), (-.06, .10, .98), (-.08, .10, 1.0), (.06, -.2, .8), gR), c(gL, (.0, -.30, .72), (-.02, -.26, .74), (.34, -.50, .10), (.36, -.52, .06), (.26, -.55, .3), gL), c((0, -.5, .8), (.1, .9, .3), (.1, .9, .2), (0, .75, .65), (0, .75, .65), (0, .2, 1), (0, -.5, .8)), c((0, -.5, .8), (0, .3, 1), (0, .3, 1), (0, -.3, 1), (0, -.3, 1), (0, -.4, .9), (0, -.5, .8))); m.pes(R=np.array(BR) * 1.4, L=np.stack([.02 + 0 * m.u, k(0, .05, .07, 0, 0, 0, 0).clip(0), k(.10, .06, .06, .34, .34, .24, .10)], 1)); ok(m, 'palma')
+    # pisa: ergue os dois punhos e o pé direito (aviso até 0,48), tudo desce junto em 0,57
+    m = novo(2.0); k, c = chaves(m, (0, .14, .235, .285, .38, .68, 1)); m.corpo(x=k(0, .06, .07, .0, 0, 0, 0), y=k(-.05, .0, .01, -.24, -.26, -.18, -.05), z=k(0, -.04, -.05, .04, .04, .03, 0), incl=k(3, -5, -8, 14, 15, 10, 3), tomba=k(0, -4, -5, 0, 0, 0, 0)); m.tronco(x=k(8, -6, -10, 22, 24, 17, 8)); m.olha(x=k(-6, -12, -14, 2, 4, 0, -6))
+    al = c((0, -.5, .8), (0, 1, -.1), (0, 1, -.3), (0, -.9, .5), (0, -.9, .5), (0, -.7, .7), (0, -.5, .8)); ca = c(gR, (.10, .62, .30), (.08, .74, .12), (.02, -.56, .74), (.02, -.60, .72), (.10, -.60, .62), gR); maos(m, ca, ca, al, al, (1, -.2, .1), (1, -.2, .1)); m.pes(R=np.stack([-.02 + 0 * m.u, k(0, .22, .30, 0, 0, 0, 0).clip(0), k(-.08, .06, .10, .08, .08, .0, -.08)], 1), L=BL, aR=k(0, -14, -18, 0, 0, 0, 0)); ok(m, 'pisa')
+    m = novo(.7); k, c = chaves(m, (0, .20, .55, 1)); m.corpo(y=k(-.05, -.08, -.07, -.05), z=k(0, -.10, -.05, 0), incl=k(3, -7, -1, 3), giro=k(0, 9, 3, 0)); m.tronco(x=k(8, -10, 2, 8), y=k(0, 10, 4, 0)); m.olha(x=k(-6, -16, -4, -6), z=k(0, 8, 3, 0)); maos(m, c(gR, (.42, -.42, .30), (.24, -.56, .42), gR), c(gL, (.44, -.36, .30), (.24, -.5, .46), gL), (0, -.5, .8), (0, -.5, .8)); m.pes(R=BR, L=BL); ok(m, 'dano')
+    # quebra: a casca estoura, ele perde o peso dos punhos, cai num joelho e fica
+    J_R, J_L = (.10, -.72, .46), (.02, -.50, .62)
+    m = novo(1.5); k, c = chaves(m, (0, .10, .34, .46, 1)); m.corpo(y=k(-.05, .02, -.42, -.46, -.45), z=k(0, -.10, -.02, 0, 0), incl=k(3, -9, 9, 11, 10)); m.tronco(x=k(8, -16, 26, 30, 28)); m.olha(x=k(-6, -18, 18, 22, 20)); maos(m, c(gR, (.62, .10, .20), (.14, -.66, .50), J_R, J_R), c(gL, (.62, .16, .20), (.10, -.46, .60), J_L, J_L), c((0, -.5, .8), (.5, .5, .5), (0, -.9, .4), (0, -1, .3), (0, -1, .3)), c((0, -.5, .8), (.5, .5, .5), (-.3, -.5, .7), (-.4, -.5, .7), (-.4, -.5, .7)))
+    f = k(0, 0, 1, 1, 1).clip(0, 1); m.vento = -20 * f[:, None]; m.pes(R=np.stack([.12 * f, .05 * f, -.08 - .46 * f], 1), L=np.stack([.02 + 0 * f, 0 * f, .10 + .22 * f], 1), aR=62 * f); ok(m, 'quebra')
+    m = novo(1.2); k, c = chaves(m, (0, .40, .72, .86, 1)); f = k(1, .8, 0, 0, 0).clip(0, 1); m.corpo(y=k(-.45, -.36, -.08, .0, -.05), incl=k(10, 9, 4, 0, 3)); m.tronco(x=k(28, 30, 12, -6, 8)); m.olha(x=k(20, 16, 2, -12, -6)); maos(m, c(J_R, (.06, -.60, .56), (.20, -.50, .40), (.36, -.34, .24), gR), c(J_L, (.06, -.56, .58), (.20, -.46, .40), (.36, -.30, .24), gL), c((0, -1, .3), (0, -.9, .4), (0, -.3, .9), (0, .2, .9), (0, -.5, .8)), c((-.4, -.5, .7), (0, -.9, .4), (0, -.3, .9), (0, .2, .9), (0, -.5, .8))); m.vento = -20 * f[:, None]; m.pes(R=np.stack([.12 * f, .05 * f, -.08 - .46 * f], 1), L=np.stack([.02 + 0 * f, 0 * f, .10 + .22 * f], 1), aR=62 * f); ok(m, 'levanta')
+    # nasce: sentado em oração dentro da neve, abre os olhos e se ergue
+    m = novo(2.0); k, c = chaves(m, (0, .30, .62, .80, 1)); f = k(1, 1, .3, 0, 0).clip(0, 1); X0 = (-.16, -.34, .60); m.corpo(y=k(-.52, -.50, -.14, .0, -.05), incl=k(8, 6, 6, 0, 3)); m.tronco(x=k(22, 16, 12, -6, 8)); m.olha(x=k(26, -6, -4, -12, -6)); maos(m, c(X0, X0, (.10, -.40, .50), (.44, -.24, .22), gR), c(X0, X0, (.10, -.40, .50), (.44, -.24, .22), gL), c((-.6, .7, .3), (-.6, .7, .3), (0, 0, 1), (.2, .3, .9), (0, -.5, .8)), c((-.6, .7, .3), (-.6, .7, .3), (0, 0, 1), (.2, .3, .9), (0, -.5, .8))); m.vento = -20 * f[:, None]; m.pes(R=np.stack([.17 * f, .05 * f, -.08 - .50 * f], 1), L=np.stack([-.17 * f, .05 * f, .10 - .68 * f], 1), aR=62 * f, aL=62 * f); ok(m, 'nasce')
+    # morre: junta as mãos, inclina a cabeça e se desfaz de joelhos
+    m = novo(2.2); k, c = chaves(m, (0, .12, .40, .70, 1)); f = k(0, 0, 1, 1, 1).clip(0, 1); m.corpo(y=k(-.05, .0, -.50, -.54, -.58), z=k(0, -.08, -.02, 0, .02), incl=k(3, -8, 6, 10, 16)); m.tronco(x=k(8, -14, 18, 26, 34)); m.olha(x=k(-6, -16, 22, 34, 42)); maos(m, c(gR, (.60, .05, .20), (-.14, -.36, .60), (-.16, -.36, .60), (-.16, -.40, .58)), c(gL, (.60, .10, .20), (-.14, -.36, .60), (-.16, -.36, .60), (-.16, -.40, .58)), c((0, -.5, .8), (.5, .5, .5), (-.6, .7, .3), (-.6, .7, .3), (-.6, .7, .3)), c((0, -.5, .8), (.5, .5, .5), (-.6, .7, .3), (-.6, .7, .3), (-.6, .7, .3))); m.vento = -20 * f[:, None]; m.pes(R=np.stack([.17 * f, .05 * f, -.08 - .50 * f], 1), L=np.stack([-.17 * f, .05 * f, .10 - .68 * f], 1), aR=62 * f, aL=62 * f); ok(m, 'morre')
+    luz = M2.aceso(im).astype(np.float32); return pecs, im, O, V, M2.BICHOS, luz
+
+VISTAS = dict(fre=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('aquece', .4, 30)], bjo=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('espera', .4, 20), ('segurando', .4, 40), ('solta', .2, 90), ('sino', .28, 50), ('martela', .25, 30), ('martela', .45, 30), ('nao_falo', .4, 15)], mon=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, 90), ('parado', .3, 180), ('anda', .2, 60), ('palma', .30, 60), ('palma', .44, 60), ('pisa', .22, 30), ('pisa', .32, 30), ('quebra', .9, 30), ('nasce', .1, 20), ('morre', .8, 20)])
 K.FICHA.update(FICHA)
 if __name__ == '__main__':
     t0 = time.time(); nome = sys.argv[1]; E_.ESC.update({('cab', 0): .75, ('tor', 0): FICHA[nome].get('folga', 1.7)}); K.E.ESC.update(E_.ESC)
     if 'malha' in sys.argv: MG.malha(nome); print('malha', round(time.time() - t0), 's', flush=True)
     if 'foto' in sys.argv: MG.pintura(nome, False); print('fotos para o pintor', round(time.time() - t0), 's'); sys.exit()
     if 'pinta' in sys.argv: MG.pintura(nome, True); print('pintado', round(time.time() - t0), 's', flush=True)
-    pecas, img, O, V, onde, brilho = dict(fre=fre, sin=sin, bjo=bjo)[nome](); print({k: round(v, 2) if not isinstance(v, str) else v for k, v in V.items()}, 'triângulos', [len(r['f']) for _, r in pecas], round(time.time() - t0), 's', flush=True); sai = dict(fre='freya', sin='sincelo', bjo='bjorn')[nome]; M2.B.ESQ[sai] = M2.B.ESQ[nome]
+    pecas, img, O, V, onde, brilho = dict(fre=fre, sin=sin, bjo=bjo, mon=mon)[nome](); print({k: round(v, 2) if not isinstance(v, str) else v for k, v in V.items()}, 'triângulos', [len(r['f']) for _, r in pecas], round(time.time() - t0), 's', flush=True); sai = dict(fre='freya', sin='sincelo', bjo='bjorn', mon='monge')[nome]; M2.B.ESQ[sai] = M2.B.ESQ[nome]
     if 'grava' in sys.argv: M2.grava(sai, onde, pecas, img, O, brilho)
     if 'vistas' in sys.argv:                                     # folha grande, sem os retalhos de pálpebra e boca que o jogo liga e desliga
         limpas = []
         for no, r_ in pecas:
             m = sum((w for b, w in r_['W'].items() if b[:2] == 'r_'), np.zeros(len(r_['p']))) > .5; limpas.append((no, dict(r_, f=r_['f'][~m[r_['f']].any(1)])))
         M2.folha(nome, limpas, img, O, VISTAS.get(nome, [(None, 0, g) for g in (0, 35, 90, 180, -90, -35)]), K.arq(f'vistas_{nome}.jpg'), W=760, H=800, alt=JUNTAS[nome]['alt'] * 1.18, cols=3); sys.exit()
-    quais = [(None, 0, 25), (None, 0, 90), (None, 0, 180), (None, 0, -60)] + [(n, u) for n in O if n != 'fala' for u in ((.12, .37, .62, .87) if n in ('anda', 'corre', 'morre', 'estocada', 'varre', 'crava', 'quebra', 'refaz', 'nasce') else (.45,))]; M2.folha(nome, pecas, img, O, quais, K.arq(f'folha_{nome}.jpg'), W=250, H=360, alt=JUNTAS[nome]['alt'] * 1.25)
+    quais = [(None, 0, 25), (None, 0, 90), (None, 0, 180), (None, 0, -60)] + [(n, u) for n in O if n != 'fala' for u in ((.12, .37, .62, .87) if n in ('anda', 'corre', 'morre', 'estocada', 'varre', 'crava', 'palma', 'pisa', 'levanta', 'quebra', 'refaz', 'nasce') else (.45,))]; M2.folha(nome, pecas, img, O, quais, K.arq(f'folha_{nome}.jpg'), W=250, H=360, alt=JUNTAS[nome]['alt'] * 1.25)

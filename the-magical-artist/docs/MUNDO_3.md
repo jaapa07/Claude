@@ -76,6 +76,8 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 |---|---|---|---|---|
 | Freya | `assets/characters/moradores/freya.glb` | 11.876 | 18 | `tools/arte/mundo3.py` |
 | Sincelo | `assets/creatures/sincelo.glb` (a casca de gelo é uma peça à parte) | 10.630 | 11 | `tools/arte/mundo3.py` |
+| Bjorn | `assets/characters/moradores/bjorn.glb`, 2 m | 14.610 | 25: os de morador, espera, reverencia, nao_falo, segura, segurando, solta, sino, martela, varre | `tools/arte/mundo3.py` |
+| Monge de Gelo | `assets/creatures/monge.glb`, 2,35 m (a casca é peça à parte) | 10.223 | 9: parado, anda, palma, pisa, dano, quebra, levanta, nasce, morre | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
 **Situação:** os capítulos 19 a 22 estão inteiros e escondidos do link (`"rascunho": true`). Os capítulos 23 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
@@ -92,7 +94,8 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | **Freya** | **APROVADA pelo autor: opção 1** (branco, faixa vermelha, saia azul, muitas caudas) | desenhos 2 e 3 guardados |
 | **Fera Sem Rosto** | **APROVADA pelo autor: opção 1** (lobo branco, pelo branco e roxo, cabeça lisa de papel com borda serrilhada) | urso sem rosto |
 | Sincelo, desenho | guerreiro de chapéu largo (opção 1), com capa de palha no modelo 3D em vez da armadura do desenho | duende de pingentes, menor e mais engraçado |
-| Bjorn | falta escolher; recomendado o de cabelo comprido preso e barba curta, com o colar e as manoplas por cima | monge careca com o colar de contas; rapaz magro de camisa branca |
+| Bjorn | opção 1: cabelo comprido preso e barba curta, com o colar de contas e as manoplas por cima | monge careca com o colar de contas; rapaz magro de camisa branca |
+| Monge de Gelo, desenho | capuz sem rosto, robe claro, punhos e ombros de gelo | barba de gelo; armadura cinza |
 | O Escultor | falta escolher; recomendado o homem de prata, calmo e triste | metade gelo, de preto |
 | Fim do 20 | ela devolve o livro e deixa meia página, que Sakray termina | ela só devolve o livro, e a página vem do rosto, no 22 |
 | Nome da Freya no 20 | continua "???" até o rosto voltar, no 22 | ela diz o nome na toca |
