@@ -30,7 +30,7 @@
 	"morgana": {"nome": "Morgana", "titulo": "A bruxa do orbe", "cor": "7b3fb0", "retrato": "morgana", "voz": 1.1, "preso": true, "mundo": 4},
 	"loba": {"nome": "Floco", "titulo": "Puxava o trenó das crianças", "cor": "8a6ad0", "retrato": "loba", "voz": 0.6},
 	"padeiro": {"nome": "Halvard", "titulo": "Padeiro, deve dois pães", "cor": "b8803a", "retrato": "padeiro", "voz": 0.8},
-	"tocador": {"nome": "Ivar", "titulo": "Bate o tambor da praça", "cor": "c0442f", "retrato": "tocador", "voz": 0.95},
+	"tocador": {"nome": "Eskil", "titulo": "Bate o tambor da praça", "cor": "c0442f", "retrato": "tocador", "voz": 0.95},
 	"menina_bola": {"nome": "Ylva", "titulo": "Mira boa, consciência pesada", "cor": "2f8f8a", "retrato": "menina_bola", "voz": 1.65},
 	"avo": {"nome": "Ragna", "titulo": "Pediu para ser a última", "cor": "7f6aa8", "retrato": "avo", "voz": 1.05},
 	"escultor": {"nome": "O Escultor", "titulo": "Nunca acertou o sorriso", "cor": "6f93d8", "retrato": "escultor", "voz": 0.78},
