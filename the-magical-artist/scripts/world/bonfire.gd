@@ -34,7 +34,7 @@ func _veste() -> void: _mi.mesh = WorldKit.malha("ge_fogueira"); _mat = WorldKit
 func _cores() -> void:
 	var k := cinza; for f: NightFlame in [_chama] + _linguas: f.cor(Color("ff7a1e").lerp(Color("8c97a8"), k), Color("fff2b4").lerp(Color("e8eef6"), k), Color(1.0, 0.60, 0.26).lerp(Color(0.55, 0.62, 0.72), k))
 	if _alta: _alta.cor(Color("ff8a2a"), Color("fff6cc"), Color(1.0, 0.72, 0.36))
-func perto(p: Vector3) -> bool: return absf(p.x - global_position.x) < 2.6 and absf(p.y - global_position.y) < 1.6
+func perto(p: Vector3) -> bool: return not falso and absf(p.x - global_position.x) < 2.6 and absf(p.y - global_position.y) < 1.6
 func foco() -> Vector3: return to_global(PE + Vector3(0, 0.45 * _tam, 0))
 func quente(p: Vector3) -> bool: return not falso and (estado == "acesa" or cinza > 0.5) and absf(p.x - global_position.x) < alcance * (0.55 if cinza > 0.5 else 1.0) and absf(p.y - global_position.y) < 3.4
 

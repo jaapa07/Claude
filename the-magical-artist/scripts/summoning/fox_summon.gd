@@ -13,7 +13,7 @@ var _ri := 0.8
 var _fio := InkTrail.new().estilo("luz")
 
 func _corpo() -> void:
-	corpo = WhiteFox.new(0.56 * ficha.escala); add_child(corpo); corpo.corpo.une(); mats = corpo.corpo.mats; for k: String in WhiteFox.COR: param(k, WhiteFox.COR[k])
+	corpo = WhiteFox.new(0.56 * ficha.escala); add_child(corpo); mats = corpo.corpo.mats
 	rotation = Vector3.ZERO; _fio.vida = 0.7; add_child(_fio); _escolhe_lugar(); Sound.toca("bote", -6.0, 1.5); muda("vai")
 
 func centro() -> Vector3: return global_position + Vector3(0, 0.5, 0)

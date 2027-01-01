@@ -520,7 +520,7 @@ func lugar_de(x: float) -> String:
 ## Passou perto: fica anotada no diário até ser aberta. Na primeira de cada tipo, a Tinta explica.
 func _viu(f: Node3D, abre: bool) -> void:
 	if montado or quieto: return
-	if f.id not in Game.dados.vistas: Game.dados.vistas.append(f.id); if not abre: Sound.toca("pena", -6.0); Game.aviso.emit("Anotado no livro: " + nome_da_fechadura(f))
+	if f.id not in Game.dados.vistas: Game.dados.vistas.append(f.id); if not abre and not Game.sem_livro: Sound.toca("pena", -6.0); Game.aviso.emit("Anotado no livro: " + nome_da_fechadura(f))
 	var k: String = ("bau" if f.que == "bau" else "") if abre else "lacre_" + f.que; if k != "" and Game.ajuste.ensina.has(k): Game.ensina(k)
 
 func _abre_fechadura(f: Node3D) -> void:

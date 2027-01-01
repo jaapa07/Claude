@@ -1,12 +1,17 @@
 class_name WhiteFox
 extends Node3D
-## A raposa branca: a forma de quem roubou o laranja. Usa o corpo de quatro patas do Lobo de Tinta, pequeno, leve e branco.
+## A raposa branca: a forma de quem roubou o laranja. Usa o esqueleto do Lobo de Tinta, pequeno e leve, com pelo branco pintado (tools/arte/raposa_branca.py), orelhas maiores, focinho fino e cauda gorda.
 
-const COR := {"cor": Color("e9f1fb"), "borda": Color("8fb4e6"), "veio": Color("ff9a4a"), "plano": Color("a9c2e2"), "fundo": Color("46597c")}
+const PELO := "res://assets/creatures/raposa_cor.webp"
+## Osso -> tamanho: é o que faz o lobo virar raposa.
+const JEITO := {"ear_R": Vector3(1.30, 1.55, 1.2), "ear_L": Vector3(1.30, 1.55, 1.2), "jaw": Vector3(0.72, 0.95, 0.8), "neck": Vector3(0.84, 1.0, 0.84), "tail_1": Vector3(1.45, 1.06, 1.45), "tail_2": Vector3(1.35, 1.06, 1.35)}
 var corpo: WolfBody
 
 func _init(tam := 0.46) -> void:
-	corpo = WolfBody.new(tam); add_child(corpo); for m in corpo.mats: for k: String in COR: InkMaterials.ajusta(m, k, COR[k])
+	corpo = WolfBody.new(tam); add_child(corpo); corpo.une(); var mt := InkMaterials.toon(load(PELO), 1.8); mt.set_shader_parameter("recorte", 0.30); var m := InkMaterials.malhas(corpo.modelo)[0]
+	for s in m.mesh.get_surface_count(): if m.get_surface_override_material(s) != corpo.mats[1]: m.set_surface_override_material(s, mt)
+	for v in corpo.mats: if v.has_meta(&"sombra"): mt.set_meta(&"sombra", v.get_meta(&"sombra"))
+	corpo.mats.assign([mt, corpo.mats[1]]); for n: String in JEITO: var o := corpo.skel.find_bone(n); if o >= 0: corpo.skel.set_bone_pose_scale(o, JEITO[n])
 	corpo.toca("sentado", 0.0)
 
 func olha_para(p: Vector3) -> void: var d := p - global_position; rotation.y = atan2(d.x, d.z)

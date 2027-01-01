@@ -170,7 +170,7 @@ func conhece(pagina: String) -> bool: return tem(pagina) or pagina in dados.enco
 
 ## A Tinta explica uma novidade na primeira vez em que ela acontece, sem parar o jogo.
 func ensina(o_que: String) -> void:
-	if o_que in dados.ensinos or cena or hud == null: return
+	if o_que in dados.ensinos or cena or hud == null or sem_livro: return                    # quem ensina é a Tinta, e ela mora no livro
 	dados.ensinos.append(o_que); hud.voz.fala("tinta", ajuste.ensina[o_que])
 
 ## Quanto de uma pessoa já voltou: 0 só a sombra, 1 a voz, 2 o rosto e o nome.
