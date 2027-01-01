@@ -11,6 +11,7 @@
 	"pai": {"nome": "Torvald", "titulo": "Fazia rir de vila em vila", "cor": "7a5a3a", "retrato": "pai_mascara", "voz": 0.85},
 	"filha": {"nome": "Runa", "titulo": "Primeira fila", "cor": "d2683a", "retrato": "filha", "voz": 1.7},
 	"povo": {"nome": "Gente da vila", "titulo": "Com rosto outra vez", "cor": "5a7f8a", "retrato": "povo", "voz": 1.05},
+	"pescador": {"nome": "Gente da vila", "titulo": "Com rosto outra vez", "cor": "5a7f8a", "retrato": "pescador", "voz": 0.85},
 	"mulher": {"nome": "A mulher que sorri", "titulo": "Veio atrás de uma música", "cor": "c81f2c", "retrato": "mulher", "voz": 1.25},
 	"mulher_livre": {"nome": "A mulher da pipa", "titulo": "Lembrou do irmão", "cor": "4f7fd8", "retrato": "mulher_livre", "voz": 1.15},
 	"liberto": {"nome": "Quem tirou a máscara", "titulo": "Gente da festa", "cor": "5a7f8a", "retrato": "liberto", "voz": 1.05},
