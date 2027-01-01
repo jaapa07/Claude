@@ -23,7 +23,13 @@ static func poe_ela(x: float, z: float) -> FrozenPerson:
 	ela = FrozenPerson.new([x, z, -46.0, "festeira", 1, 3, "ri", 0.42, 1, 1.12]); Game.nivel.add_child(ela); ela.position = Vector3(x, Game.nivel.altura(x), z); ela._cores = [Color("a9cfee"), Color("f4f9ff"), Color("f3d9c4"), Color("6a4428")]; ela.geada(1.0)
 	var at := BoneAttachment3D.new(); at.bone_name = "rosto"; ela.corpo.skel.add_child(at); var c := CylinderMesh.new(); c.top_radius = 0.008; c.bottom_radius = 0.014; c.height = 0.42; var mi := MeshInstance3D.new(); mi.mesh = c; var mt := StandardMaterial3D.new(); mt.albedo_color = Color("d9a23a"); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mi.material_override = mt; at.add_child(mi); mi.position = Vector3(0.0, 0.20, -0.16); mi.rotation = Vector3(0.1, 0, 1.15); return ela
 
-func nariz(e: SculptorBoss) -> Vector3: var h := e.osso("head") + Vector3(0, 0.108, 0) + cam.cam.global_basis.x * 0.108; return h + (cam.cam.global_position - h).normalized() * 0.2
+const NARIZ := Vector3(-0.0107, 0.1469, 0.1489)          # a ponta do nariz dele, a partir do osso da cabeça (sai de tools/arte/mundo3.py)
+func nariz(e: SculptorBoss) -> Vector3: return e.skel.global_transform * (e.skel.get_bone_global_pose(e.skel.find_bone("head")) * NARIZ)
+## O pó de gelo: uns grãos pousados só na ponta do nariz, presos à cabeça. Nasce invisível; `scale` de 0 a 1 faz aparecer.
+func po_no_nariz(e: SculptorBoss) -> Node3D:
+	var at := BoneAttachment3D.new(); at.bone_name = "head"; e.skel.add_child(at); var o: Node3D = (load("res://assets/creatures/escultor_po.glb") as PackedScene).instantiate(); at.add_child(o); o.position = NARIZ; o.scale = Vector3.ONE * 0.001
+	var mt := StandardMaterial3D.new(); mt.albedo_color = Color("f6fbff"); mt.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; for g in InkMaterials.malhas(o): g.material_override = mt; g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return o
 
 func _cena(p: Dictionary) -> void: hud.cala(); await call("_" + String(p.parte), p); hud.cala()
 func plano(de: Vector3, para: Vector3, seg := 1.0, fov := 40.0) -> void: cam.cena(de, para, seg, fov)
@@ -74,9 +80,8 @@ func _po(p: Dictionary) -> void:
 	plano(Vector3(x - 0.9, y + 2.05, 2.6), Vector3(x - 0.75, y + 1.75, -2.2), 1.2, 36.0); await espera(1.2); await falas(p.antes); hud.cala()
 	# de perto: é dele que ela ri
 	var h := e.osso("head") + Vector3(0, 0.10, 0); plano(h + Vector3(0.55, 0.05, 1.75), h + Vector3(0.12, -0.05, 0), 0.9, 30.0); await espera(1.0); var n := nariz(e); var l := PackedVector2Array(); for i in 25: var u := i / 24.0; l.append(Vector2(0.07 * cos(u * 7.0) * (1.0 - u * 0.6), 0.05 * sin(u * 7.0) * (1.0 - u * 0.6)))
-	var pl := Node3D.new(); Game.nivel.add_child(pl); pl.global_position = n; pl.look_at(pl.global_position * 2.0 - cam.cam.global_position); var po := Node3D.new(); pl.add_child(po); var r := RandomNumberGenerator.new(); r.seed = 5
-	for i in 14: var q := StoryScene.quadro(UiKit.tx("papel_nota.webp"), Vector2.ONE * r.randf_range(0.012, 0.022)); (q.material_override as StandardMaterial3D).albedo_color = Color(1.5, 1.5, 1.5); po.add_child(q); q.position = Vector3(r.randf_range(-0.02, 0.02), r.randf_range(-0.024, 0.016), 0.02); q.rotation.z = r.randf() * 3.0; q.visible = false
-	m.rito.sozinho = Game.auto; await m.rito.conduz("", pl, [l], func(u: float) -> void: for i in 14: (po.get_child(i) as Node3D).visible = u > i / 14.0, 0.12); m.rito.guarda(); j.corpo.base("loco", 0.3); po.reparent(e); pl.queue_free(); await espera(1.1); plano(Vector3(x - 0.9, y + 2.05, 2.6), Vector3(x - 0.75, y + 1.75, -2.2), 0.9, 36.0); await espera(0.7)
+	var pl := Node3D.new(); Game.nivel.add_child(pl); pl.global_position = n; pl.look_at(pl.global_position * 2.0 - cam.cam.global_position); var po := po_no_nariz(e)
+	m.rito.sozinho = Game.auto; await m.rito.conduz("", pl, [l], func(u: float) -> void: po.scale = Vector3.ONE * maxf(u, 0.001), 0.12); m.rito.guarda(); j.corpo.base("loco", 0.3); pl.queue_free(); await espera(1.1); plano(Vector3(x - 0.9, y + 2.05, 2.6), Vector3(x - 0.75, y + 1.75, -2.2), 0.9, 36.0); await espera(0.7)
 	# o tempo volta só aqui
 	Sound.toca("perfeita", -3.0, 1.1); st.acaba(); await st.voltou; Sound.musica("amanhecer", 1.2); ela.corpo.ap.active = true; ela.corpo.ap.play("ri", 0.2); ela.create_tween().tween_method(ela.geada, 1.0, 0.0, 1.0); for c: Node in ela.get_children(): if c is MeshInstance3D: c.visible = false
 	fx.respingo(ela.cabeca(), Vector3.UP, 2.4, 26, SculptorBoss.GELO, 0.10, 1.0); plano(Vector3(x - 0.5, y + 1.95, 3.4), Vector3(x - 0.5, y + 1.5, -2.2), 0.8, 38.0); Sound.toca("riso", -6.0, 1.15); await espera(1.1); await falas(p.volta); hud.cala(); ela.corpo.toca("fala_a", 0.3); plano(Vector3(x - 0.2, y + 2.0, 4.6), Vector3(x - 0.2, y + 1.5, -2.4), 1.2, 42.0); await falas(p.fala); hud.cala()
