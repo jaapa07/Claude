@@ -22,9 +22,9 @@
 			{"tipo": "fala", "quem": "heroi", "texto": "Eu fui a minha mãe. Uma tarde inteira."},
 			{"tipo": "fala", "quem": "kellan", "texto": "E ela era boa?"},
 			{"tipo": "fala", "quem": "heroi", "texto": "Errava muito."},
-			{"tipo": "fala", "quem": "kellan", "texto": "Errava muito. É. Os bons erram."},
-			{"tipo": "fala", "quem": "heroi", "texto": "Tinha um colega lá, de capuz. Ele falava como você."},
-			{"tipo": "fala", "quem": "kellan", "texto": "Todo copista fala como alguém."},
+			{"tipo": "fala", "quem": "kellan", "texto": "Os bons erram."},
+			{"tipo": "fala", "quem": "heroi", "texto": "Tinha um colega lá, de capuz. Não vi o rosto."},
+			{"tipo": "fala", "quem": "kellan", "texto": "Um dia você me conta essa tarde inteira."},
 			{"tipo": "fala", "quem": "sigrid", "texto": "Depois vocês conversam. Escutem."},
 			{"tipo": "musica", "nome": "", "seg": 0.8},
 			{"tipo": "fala", "quem": "mapeiro", "texto": "Ele acordou também. O grande."},
@@ -60,9 +60,9 @@
 			{"tipo": "camera", "de": [212.0, 4.2, 17.0], "para": [219.0, 4.0, -7.0], "seg": 2.0, "fov": 48},
 			{"tipo": "fala", "quem": "sigrid", "texto": "Copiador! Acabou o papel!"},
 			{"tipo": "fala", "quem": "tinta", "texto": "Ele não respondeu."},
-			{"tipo": "fala", "quem": "kellan", "texto": "Ele não sabe falar. Só guardar."},
+			{"tipo": "fala", "quem": "kellan", "texto": "Se ele não fala, cuidado com as mãos."},
 			{"tipo": "fala", "quem": "heroi", "texto": "Então eu falo com o pincel."},
-			{"tipo": "chefe", "quem": "rasgado", "objetivo": "Vença o gigante de papel", "x": 220.0, "z": -5.6, "arena": [200.0, 235.0], "volta_x": 204.0, "musica": "mestre", "dist": 16.4, "entrada": [["dylan", "Ele bate no chão com a palma, e a mão fica presa um pouco."], ["sigrid", "Então é a mão que a gente corta."]], "avisos": [{"seg": 10.0, "quem": "sigrid", "texto": "A mão ficou presa! Bata agora!"}, {"seg": 26.0, "quem": "menina", "texto": "Ele se remenda com folha! Não deixa!"}, {"seg": 44.0, "quem": "kellan", "texto": "Papel não gosta de fogo. Nem de saudade."}], "cenas": []},
+			{"tipo": "chefe", "quem": "rasgado", "objetivo": "Vença o gigante de papel", "x": 220.0, "z": -5.6, "arena": [200.0, 235.0], "volta_x": 204.0, "musica": "mestre", "dist": 16.4, "entrada": [["dylan", "Ele bate no chão com a palma, e a mão fica presa um pouco."], ["sigrid", "Então é a mão que a gente corta."]], "avisos": [{"seg": 10.0, "quem": "sigrid", "texto": "A mão ficou presa! Bata agora!"}, {"seg": 26.0, "quem": "menina", "texto": "Ele se remenda com folha! Não deixa!"}, {"seg": 44.0, "quem": "kellan", "texto": "Ele está se abrindo! Mais um pouco!"}], "cenas": []},
 			{"tipo": "cena", "nome": "sew_giant", "x": 218.0, "antes": [["heroi", "Tem um rasgo no peito dele. De cima a baixo."], ["menina", "Ele não estava com raiva. Estava doendo!"], ["mapeiro", "Linha eu tenho. Agulha desse tamanho, não."], ["heroi", "Eu tenho um pincel."]], "meio": [["menina", "Um ponto!"], ["dylan", "Ele parou de tremer."]], "depois": [["tinta", "Costurado. Ele está devolvendo as páginas, olha."], ["sigrid", "Então era isso. {copiador} acabou."], ["mapeiro", "ACABOU! Eu vou vender isso como história!"]]},
 			{"tipo": "salvar"}
 		]},
@@ -80,7 +80,7 @@
 			{"tipo": "fala", "quem": "tinta", "texto": "{kellan} saiu de perto do fogo."},
 			{"tipo": "objetivo", "texto": "Vá até o amigo"},
 			{"tipo": "ir", "x": 235.0},
-			{"tipo": "cena", "nome": "first_drop", "quem": "kellan", "x": 238.4, "falas": [["heroi", "Você não vai dançar?"], ["kellan", "Eu nunca sei a hora de parar."], ["heroi", "A gente venceu."], ["kellan", "Vocês venceram. Foi bonito de ver."], ["heroi", "Você fala como quem está indo embora."], ["kellan", "{heroi}, se alguém desenhasse uma pessoa que se foi, e ficasse igual, igualzinho. Você contaria para o desenho?"], ["heroi", "Contaria. E ficava com ele."], ["kellan", "..."], ["kellan", "Sua mãe teria dito a mesma coisa."]], "fim": [["dylan", "Ei! Ei, todo mundo! Venham ver!"], ["dylan", "Está molhado. Está molhado e não seca!"]]},
+			{"tipo": "cena", "nome": "first_drop", "quem": "kellan", "x": 238.4, "falas": [["heroi", "Você não vai dançar?"], ["kellan", "Eu nunca sei a hora de parar."], ["heroi", "A gente venceu."], ["kellan", "Vocês venceram. Foi bonito de ver."], ["heroi", "Você fala como quem está indo embora."], ["kellan", "É só o cansaço da viagem, {heroi}. Daqui dá para ver todo mundo junto. Eu gosto de olhar a festa de longe."], ["heroi", "Então eu olho daqui com você."], ["kellan", "..."], ["kellan", "Obrigado. Só até o fogo baixar."]], "fim": [["dylan", "Ei! Ei, todo mundo! Venham ver!"], ["dylan", "Está molhado. Está molhado e não seca!"]]},
 			{"tipo": "salvar"},
 			{"tipo": "fim"}
 		]}

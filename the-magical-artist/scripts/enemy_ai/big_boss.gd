@@ -2,7 +2,7 @@ class_name BigBoss
 extends InkEnemy
 ## Os chefes do Deserto dos Papiros, todos com o mesmo corpo de regras: cada um é uma ficha em data/chefes.json (golpes, hora de cada um, fases, cansaço).
 ## Todo golpe avisa pelo menos meio segundo antes, e todo chefe tem uma janela em que fica exposto. Vencido, ele se rende: quem fecha a história é a missão.
-## Tipos de golpe: "area" (onde o corpo bate), "tiros", "chuva" (cai em marcas no chão), "onda" (corre pelo chão: pule), "investida", "enterra", "chama" (ajudantes) e "historia" (só avisa pelo sinal `fez`).
+## Tipos de golpe: "area" (onde o corpo bate), "tiros", "chuva" (cai em marcas no chão), "onda" (corre pelo chão: pule), "investida", "enterra", "folha" (o chão avisa de ponta a ponta e uma folha corre: esquive), "chama" (ajudantes) e "historia" (só avisa pelo sinal `fez`).
 
 signal fez(golpe: String)                      # soltou o golpe (a história escuta: o Copiador, o Guardião)
 signal cansou                                  # ficou tonto
@@ -20,6 +20,7 @@ var _feito := 0
 var _marcou := {}
 var _folego := 1.0
 var _seq := 0
+var _disse_g := {}
 var _peso := 0.0                               # quanto apanhou desde o último tombo
 var _firme_t := 0.0
 var _marcas: Array[Vector3] = []
@@ -60,7 +61,7 @@ func _entra(e: String) -> void:
 		"nasce": toca(d.get("nasce", "parado"), 0.0)
 		"espera": toca("parado", 0.3); _folego = randf_range(0.45, 0.95) / _pr() * float(d.get("folego", 1.0)); param("energia", 1.0); golpe = ""; alvejavel = true
 		"anda": toca("anda", 0.25, _k(ficha.velocidade) * _pr() / float(d.passo))
-		"golpe": toca(_g.clip, 0.14, _pr()); Sound.toca(_g.get("som", "puxa_ar"), -4.0, _g.get("tom", 0.8)); _mira()
+		"golpe": toca(_g.clip, 0.14, _pr()); Sound.toca(_g.get("som", "puxa_ar"), -4.0, _g.get("tom", 0.8)); _mira(); if _g.has("avisa") and not _disse_g.has(golpe): _disse_g[golpe] = true; Game.hud.voz.ja(_g.avisa[0], _g.avisa[1])      # a primeira vez, alguém conta como se escapa
 		"tonto": toca("tonto", 0.2); param("energia", 0.45); _peso = 0.0; golpe = ""; _apaga(); _ondas.clear(); alvejavel = true; Sound.toca("impacto", -2.0, 0.6); cansou.emit()
 		"sob": _dir = signf(alvo_pos().x - global_position.x); alvejavel = false; modelo.visible = false; param("some", 0.0)
 		"sai": modelo.visible = true; toca("sai", 0.0, _pr()); Sound.toca("escorre", 0.0, 0.7)
@@ -113,6 +114,7 @@ func _mira() -> void:
 	_marcas.clear(); _dir = lado; var a := alvo_pos(); var fx := Game.combate.fx; var av := float(_g.get("de", 0.8)) / _pr()
 	match _g.que:
 		"area": if _g.get("marca", false): var p := _onde(); fx.onda(p, _k(float(_g.raio)) * 1.15, Color("ff4a7a"), av, 0.12)
+		"folha": var f: Node3D = load("res://scripts/enemy_ai/paper_sweep.gd").new(); f.dono = self; f.aviso = av; f.dano = ficha.dano * float(_g.get("dano", 1.0)); f.position = Vector3(global_position.x, chao(), 0.0); Game.combate.add_child(f)
 		"chuva":
 			var n: int = _g.n; var abre: float = _g.get("abre", 7.0)
 			for i in n: var x := a.x if i == 0 else clampf(a.x + randf_range(-abre, abre), arena.x + 0.8, arena.y - 0.8); _marcas.append(Vector3(x, Game.nivel.altura(x), clampf(a.z + (0.0 if i == 0 else randf_range(-1.0, 1.0)), -1.6, 1.6)))
@@ -153,6 +155,7 @@ func _golpeia(dt: float) -> void:
 			else: vel = vel.move_toward(Vector3.ZERO, dt * 20.0)
 		"enterra": if u >= float(_g.fim) - 0.02: muda("sob"); return
 		"chama": if u >= de and _feito == 0: _feito = 1; for q: Array in _g.quem: var x := clampf(global_position.x + float(q[1]), arena.x + 1.2, arena.y - 1.2); Game.combate.cria(q[0], Vector3(x, Game.nivel.altura(x), q[2]), {"arena": arena})
+		"folha": if u >= de and _feito == 0: _feito = 1; Game.congela(0.04)
 		"historia": pass
 	if u >= float(_g.fim): muda("espera")
 

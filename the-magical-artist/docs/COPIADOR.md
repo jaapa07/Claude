@@ -25,7 +25,7 @@ Quem jogar de novo vai achar todas. Nenhuma personagem comenta mais de uma.
 | 11 | Kellan aparece com água e um mapa que ele copiou. Entra no grupo | só anda na sombra: "o sol estraga as páginas" |
 | 12 | Um Sakray de papel cruza a duna. A espadachim: "Já lutei com você ontem. Você era pior" | Kellan tinha pedido para desenhar Sakray na véspera |
 | 13 | As páginas do livro se embaralham | ele passou a noite "consertando a capa" |
-| 14 | O navio existe duas vezes; Kellan se joga na frente de um golpe por Sakray | a ferida não sangra, e ele esconde a luva manchada |
+| 14 | O navio existe duas vezes; Kellan se joga na frente de um golpe por Sakray | a ferida não sangra, e só a Tinta repara |
 | 15 | A biblioteca. "Desenhe para eu ver" | sabe onde fica cada livro, e nunca disse que esteve ali |
 | 16 | No passado, a mãe de Sakray tem um colega de ateliê, de capuz | ele repete o fim das frases, como Kellan |
 | 17 | Vencem o "Copiador": o **Guardião Rasgado**, um gigante de papel. Festa no acampamento | o gigante não tem sombra, e Kellan não comemora |

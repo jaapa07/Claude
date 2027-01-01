@@ -48,8 +48,9 @@
 			"palma": {"clip": "palma", "que": "area", "de": 1.28, "ate": 1.42, "fim": 2.9, "ponto": [0.65, 0.3], "raio": 1.75, "dano": 1.3, "marca": true, "chao": true, "preso": [1.4, 2.2], "alcance": 2.6, "apara": false, "bate": "pancada", "tom_bate": 0.75},
 			"varre": {"clip": "varre", "que": "area", "de": 1.05, "ate": 1.38, "fim": 2.4, "osso": "hand_R", "ponto": [0.5, 0.5], "raio": 1.15, "alcance": 2.6, "bate": "estocada", "tom_bate": 0.6},
 			"chuva": {"clip": "chuva", "que": "chuva", "n": 6, "abre": 7.0, "de": 1.2, "cada": 0.28, "fim": 3.0, "dano": 0.7, "som": "papel"},
+			"folha": {"clip": "chuva", "que": "folha", "de": 1.28, "fim": 2.7, "dano": 0.75, "som": "rosna", "tom": 1.1, "bate": "pancada", "tom_bate": 1.1, "avisa": ["dylan", "O chão todo ficou vermelho! Esquive da folha!"]},
 			"remenda": {"clip": "remenda", "que": "historia", "de": 3.6, "fim": 5.0, "preso": [1.5, 3.6], "som": "rosna", "bate": "papel"}
 		},
-		"fases": [{"golpes": ["palma", "varre", "chuva"]}, {"ate": 0.66, "golpes": ["varre", "palma", "chuva", "remenda"], "abre": "remenda", "pressa": 1.06}, {"ate": 0.33, "golpes": ["palma", "chuva", "varre", "remenda"], "abre": "chuva", "pressa": 1.14}]
+		"fases": [{"golpes": ["palma", "varre", "folha", "chuva"]}, {"ate": 0.66, "golpes": ["varre", "folha", "palma", "chuva", "remenda"], "abre": "remenda", "pressa": 1.06}, {"ate": 0.33, "golpes": ["palma", "folha", "chuva", "varre", "remenda"], "abre": "chuva", "pressa": 1.14}]
 	}
 }
