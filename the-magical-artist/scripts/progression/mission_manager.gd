@@ -86,7 +86,7 @@ func espera(seg: float) -> void:
 func simula(n: int, cap := capitulo) -> Dictionary:
 	var d: Dictionary = Game.NOVO.duplicate(true); var chefe := ""; var feitas: Array = []
 	var deste: Array = Chapters.le(cap).missoes
-	var dela := {}; var real := {}                                                         # missões jogadas por outra pessoa: o que se ganha nelas não é do Sakray
+	var na_mao := {}; var dela := {}; var real := {}                                                         # missões jogadas por outra pessoa: o que se ganha nelas não é do Sakray
 	for k in range(1, cap): feitas.append_array(Chapters.le(k).missoes)
 	for k in range(1, cap + 1): if Chapters.le(k).has("quem_joga"): for mi: Dictionary in Chapters.le(k).missoes: dela[mi.id] = k
 	d.capitulo = cap; d.missao = mini(n, deste.size() - 1); d.livre = n >= deste.size(); feitas.append_array(deste.slice(0, n))
@@ -119,12 +119,13 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome == "blue_house": d.vida_max += 20.0
 					elif p.nome == "first_blue": d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
-					elif p.nome == "learn_page": d.paginas.append(p.pagina)
+					elif p.nome == "learn_page": d.paginas.append(p.pagina); if p.has("na_mao"): na_mao[int(p.na_mao)] = p.pagina
 					elif p.nome == "first_gold": d.artefatos.append(p.nome_dele); d.paginas.append("copia")
 	if not real.is_empty():
 		if dela.get(feitas[-1].id) == cap: d.atalhos = (d.paginas as Array).slice(0, 4); d.emprestado = Game.pele(d); d.emprestado.capitulo = cap
 		d.merge(real, true)
 	d.atalhos = (d.paginas as Array).slice(0, 4); if "lanterna" in d.paginas and "lanterna" not in d.atalhos: d.atalhos[3] = "lanterna"
+	for k: int in na_mao: if d.atalhos.size() > k and na_mao[k] not in d.atalhos: d.atalhos[k] = na_mao[k]
 	if "lobo" in d.paginas and "lobo" not in d.atalhos: d.atalhos[1] = "lobo"
 	return d
 

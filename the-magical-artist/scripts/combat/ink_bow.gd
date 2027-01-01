@@ -60,7 +60,7 @@ func _acha() -> Node3D:
 	var e := Game.combate.alvo_de(dono.global_position, dono.lado, ALCANCE); if e: return e
 	var melhor: Node3D = null; var nota := ALCANCE + 2.0
 	for n: Node3D in get_tree().get_nodes_in_group(GRUPO):
-		if not n.is_visible_in_tree(): continue
+		if not n.is_visible_in_tree() or n is NightLamp and (n as NightLamp).estado == "acesa": continue      # lampião aceso não puxa mais a mira: o de trás roubava a flecha do próximo
 		var d := n.global_position - dono.centro(); var l := d.length() * (1.0 if d.x * dono.lado > -0.2 else 1.8); if l < nota: nota = l; melhor = n
 	return melhor
 

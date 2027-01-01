@@ -2,7 +2,7 @@ extends StoryScene
 ## A mão do mestre (capítulo 16): ela faz a curva com medo, e a mão dele, só a mão e a manga, vai junto na segunda vez.
 ## passo: {x, y, desenho (página), tracos, antes, meio, depois}
 func _cena(p: Dictionary) -> void:
-	var o := Vector3(p.x, chao(p.x) + float(p.get("y", 1.7)), -0.7); var folha := quadro(UiKit.tx("papel_nota.webp"), Vector2(1.7, 2.1)); Game.nivel.add_child(folha); folha.global_position = o; await j.vai_para(Vector3(p.x - 1.7, 0, 0.5), 2.6); j.vira(o); cam.cena(o + Vector3(-0.3, 0.05, 4.7), o + Vector3(-0.2, -0.1, 0), 1.0, 38.0); await falas(p.get("antes", [])); hud.cala()
+	var o := Vector3(p.x, chao(p.x) + float(p.get("y", 1.7)), -0.7); var folha := quadro(UiKit.tx("papel_nota.webp"), Vector2(1.7, 2.1)); Game.nivel.add_child(folha); folha.global_position = o; await j.vai_para(Vector3(p.x - 1.7, 0, 0.5), 2.6); j.vira(o); cam.cena(o + Vector3(-1.0, 0.0, 5.0), o + Vector3(-0.95, -0.3, 0), 1.0, 38.0); await falas(p.get("antes", [])); hud.cala()
 	var plano := Node3D.new(); Game.nivel.add_child(plano); plano.global_position = o + Vector3(0, 0, 0.12); var l: Array = []
 	for t: Array in p.tracos: l.append(LEARN._macio(PackedVector2Array(t.map(func(a: Array) -> Vector2: return Vector2(a[0], a[1])))))
 	var medo: Array = [l[0].slice(0, int(l[0].size() * 0.55))]; m.rito.sozinho = Game.auto; await m.rito.conduz("", plano, medo, func(_u: float) -> void: pass, 0.7); Sound.toca("desfaz", -4.0, 0.8); await espera(0.3); m.rito.guarda(); await falas(p.get("meio", [])); hud.cala()
