@@ -78,7 +78,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 | Sincelo | `assets/creatures/sincelo.glb` (a casca de gelo é uma peça à parte) | 10.630 | 11 | `tools/arte/mundo3.py` |
 | Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
-**Situação:** os capítulos 19, 20 e 22 estão inteiros e escondidos do link (`"rascunho": true`). O 21 está em construção. Os capítulos 23 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
+**Situação:** os capítulos 19 a 22 estão inteiros e escondidos do link (`"rascunho": true`). Os capítulos 23 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.

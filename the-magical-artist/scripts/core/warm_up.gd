@@ -19,7 +19,7 @@ const DESDE := {"festa_bandeira": 4, "festa_lanterna": 4, "festa_vulto": 4, "fes
 const MUNDO_2 := 10
 const MUNDO_3 := 19                            # daqui em diante só vem quem mora no reino do gelo e as páginas que estão na mão
 ## Em que capítulo ele ganha cada página do deserto.
-const PAGINAS_DO_DESERTO := {"escorpiao": 13, "arco": 14, "ancora": 14, "muralha": 15, "copia": 18, "raposa": 20}
+const PAGINAS_DO_DESERTO := {"escorpiao": 13, "arco": 14, "ancora": 14, "muralha": 15, "copia": 18, "raposa": 20, "sino": 21}
 ## O que o Deserto dos Papiros (capítulo 10) usa fora das pastas de sempre.
 const DO_DESERTO := ["res://assets/environments/deserto/areia.webp", "res://assets/environments/deserto/mao.webp", "res://assets/creatures/sedento_cor.png", "res://assets/creatures/sedento_chapeu.glb", "res://scripts/world/desert.gd", "res://scripts/world/awning.gd", "res://scripts/story/sand_marks.gd"]
 
@@ -127,6 +127,10 @@ func _prepara(capitulo: int) -> void:
 		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
 		for a: String in ["world/cold", "world/bonfire", "npc/frozen_person", "npc/white_fox", "story/sand_marks", "enemy_ai/icicle_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 		usa["lobo"] = true; l["pegadas"] = _pegadas
+	if Chapters.fase(capitulo) == "mosteiro":      # o mosteiro (capítulo 21): o mesmo inverno, o círculo do som, as paredes de gelo e os monges
+		for a: String in ["neve", "mundo_neve", "casca", "som"]: l["res://assets/environments/gelo/%s.gdshader" % a] = _efeito.bind(cl, "res://assets/environments/gelo/%s.gdshader" % a)
+		for a: String in ["res://assets/environments/gelo/borda.webp", "res://assets/environments/deserto/areia.webp"]: l[a] = _pintura.bind(cl, a)
+		for a: String in ["world/cold", "world/bonfire", "world/sound_ring", "world/ice_wall", "world/small_bell", "world/big_bell", "npc/frozen_person", "enemy_ai/icicle_enemy", "enemy_ai/monk_enemy"]: l[a] = _segura.bind("res://scripts/%s.gd" % a)
 	if capitulo == 9:                              # o Mestre das Máscaras, na luta e depois dela
 		var casa := "res://assets/characters/mestre/"
 		for a: String in _nomes(casa, ".gdshader"): l[a] = _efeito.bind(cl, a)
