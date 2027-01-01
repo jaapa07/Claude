@@ -98,6 +98,11 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Nome da Freya no 20 | continua "???" até o rosto voltar, no 22 | ela diz o nome na toca |
 | Fundo do 19 | montanhas, sol baixo e castelo longe | mais frio e sem sol; montanha refletida |
 | O frio | gasta a vida até 25% e para | nunca gasta a vida, só deixa lento |
+| A última palavra do Bjorn (21) | "Cheguei!", gritada de alegria na volta de uma viagem | um grito de aviso, que chegou tarde |
+| Bjorn fala? (21) | não fala; o sino é a voz dele, e ele fica no mosteiro | ele diz uma palavra só no fim do capítulo |
+| Os outros monges (21) | onze, parados sorrindo atrás do gelo, para acordar depois | a avalanche levou todos, e sobraram as tigelas |
+| Segurar o ataque (21 em diante) | o voo guiado continua, e cheio vira golpe pesado ao soltar | o golpe pesado toma o lugar do voo guiado |
+| Errar a hora na avalanche (21) | Bjorn segura a neve com as mãos e a luta segue | perde vida e repete a onda |
 | Fim da luta com a Fera (22) | sem último golpe: ele desenha um rosto nela, e ela fica com ele | ela some quando o rosto da Freya sai |
 | Nome da loba (22) | Floco, dado pelas crianças ("Ela era pequena") | continua sem nome |
 | A Fera dá página? (22) | não: dá o rosto da Freya e uma amiga | vira página do livro |
