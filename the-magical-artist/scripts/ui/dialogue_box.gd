@@ -12,6 +12,7 @@ var _nome: Label
 var _texto: Label
 var _gota: TextureRect
 var _aberta := false
+var vez := 0                                    # quantas falas já passaram pela caixa
 var _escreve := false
 var _n := 0.0
 var _pausa := 0.0
@@ -33,6 +34,7 @@ func aberta() -> bool: return _aberta
 
 ## Mostra uma fala e espera o jogador avançar.
 func fala(quem: String, texto: String, cara := "") -> void:
+	vez += 1
 	var novo := quem != _quem or not _aberta; _quem = quem; _monta(quem, cara); _tom = Cast.ficha(quem).get("voz", 1.0)
 	for s in _folhas(Cast.texto(texto)):
 		_texto.text = s; _texto.visible_characters = 0; _n = 0.0; _pausa = 0.0; _escreve = true

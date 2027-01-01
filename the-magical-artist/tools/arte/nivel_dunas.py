@@ -26,13 +26,13 @@ def dunas():
     for n, x, z, yw, e, afunda in (('casa_b', 62.0, -8.2, 6, 1.1, 2.0), ('casa_a', 69.4, -7.6, -7, 1.12, 1.6), ('torre_canto', 77.0, -10.0, 10, 1.05, 2.8), ('casa_d', 82.4, -7.6, -4, 1.1, 1.8)): P(n, x, z, yw, e, y=X(x) - afunda)
     P('ds_sino', 73.4, -3.6, 0, 1., marca='sino'); P('ds_postes_toldo', 66.0, 0, 0, 1., y=X(66.)); P('ds_mastro_vela', 78.6, -2.75, -4, 1.)
     # ---- 4. o segundo braço: a muralha do porto caiu em cima do caminho
-    P('muro_alto', 96.0, -.2, 86, 1.1, y=X(96.) - 1.2, marca='parede_2'); P('muro_alto', 99.6, -.6, 94, 1.15, y=X(99.6) - 1.0); P('rocha_b', 92.6, -1.2, 60, 1.6, y=X(92.6) - .4); P('torre_canto', 101.0, -11., -8, 1.2, y=Y(101., -11.) - 1.5); P('ds_nau_de_pe', 88.0, -13.0, -18, 1.2)
+    P('muro_alto', 95.4, -.6, 14, 1.1, y=X(96.) - 1.2, marca='parede_2'); P('muro_alto', 100.4, -1.6, -20, 1.15, y=X(99.6) - 1.3); P('rocha_b', 92.6, -1.2, 60, 1.6, y=X(92.6) - .4); P('torre_canto', 101.0, -11., -8, 1.2, y=Y(101., -11.) - 1.5); P('ds_nau_de_pe', 88.0, -13.0, -18, 1.2)
     # ---- 5. o acampamento
     P('ds_tenda', 124.6, -4.4, 8, 1.05, marca='tenda'); P('ds_tenda_b', 134.4, -4.6, -10, 1.05); P('ds_fogueira', 129.6, -1.7, 0, 1.15, marca='fogueira'); P('ds_nau_castelo', 140.0, -14.0, -16, 1.1, y=Y(140., -14.) - 1.8); P('ds_mastro_vela_b', 119.0, -2.75, 0, 1.); P('ds_mastro_vela_c', 139.4, -2.75, 0, 1.)
     # ---- 6. a duna do duelo: alta, lisa e vazia
     P('ds_torii_areia', 167.0, -7.4, 0, 1.35, y=Y(167., -7.4) - .6, marca='torii'); P('lanterna_pedra', 156.4, -3.5, 0, 1.15); P('lanterna_pedra', 177.4, -3.5, 0, 1.15); P('ds_nau_de_pe', 152.0, -15.0, 24, 1.1)
     # ---- 7. o terceiro braço e o cemitério dos ferrões
-    P('rocha_b', 192.6, -.5, 30, 1.7, y=X(192.6) - .3, marca='parede_3'); P('muro_alto', 194.6, -.6, 88, 1.1, y=X(194.6) - 1.3); P('ds_ossada', 214.0, -9.0, -12, 1.25, y=Y(214., -9.) - .8)
+    P('rocha_b', 192.6, -.5, 30, 1.7, y=X(192.6) - .3, marca='parede_3'); P('muro_alto', 194.8, -1., 10, .9, y=X(194.6) - 1.3); P('ds_ossada', 214.0, -9.0, -12, 1.25, y=Y(214., -9.) - .8)
     for x, z, yw, e in ((203.4, -4.0, 0, 1.), (207.0, -5.4, 40, 1.25), (211.4, -4.2, 200, .9), (218.6, -4.4, 160, 1.15), (222.6, -5.2, 20, 1.3), (180.6, -4.0, 30, .8)): P('ds_ferrao', x, z, yw, e)
     for n, x, z, yw, e in (('rocha_a', -13., -4.6, 20, .9), ('rocha_c', 12.2, -4.6, 0, 1.1), ('vaso', 21.8, -3.4, 0, 1.1), ('rolos', 57.4, -3.4, 10, 1.), ('barril', 59.6, -3.6, 0, 1.), ('caixote', 64.0, -3.7, 14, 1.), ('vaso', 80.6, -3.5, 0, 1.2), ('lanterna_pedra', 115.0, -3.4, 0, 1.15), ('barril', 131.8, -3.7, 0, 1.), ('caixote', 127.4, -4.0, 18, .95), ('rolos', 137.0, -3.6, -8, 1.), ('rocha_a', 146.4, -4.6, 60, .9), ('rocha_c', 184.0, -3.8, 30, 1.2), ('rocha_a', 224.0, -5.6, 0, 1.1)): P(n, x, z, yw, e)
     for k, x in (('inicio', -6.), ('dylan', 18.6), ('vila', 72.), ('duelo', 167.), ('ferroes', 212.)): f.marcos[k] = [x, X(x), 0, 0]
@@ -46,7 +46,7 @@ def dunas():
     f.chao(1.); f.grava(); arq = os.path.join(N.AQUI, '../../data/fases/dunas.json'); d = json.load(open(arq))
     d['deserto'] = dict(sombras=[[9.0, 25.0, -2.6, 2.0], [23., 28.2, -2.6, 1.7], [50.4, 55.6, -2.6, 1.7], [76.0, 81.2, -2.6, 1.7], [116.4, 121.6, -2.6, 1.7], [122.0, 142.0, -2.6, 2.2]], toldos=[dict(id='toldo_5', x=66.)], canais=CANAIS, tarde=[112, 122, 179, 188])
     B = lambda id, abre, x, yaw=0, **k: dict(dict(id=id, que='bau', abre=abre, x=x, z=-2.2, yaw=yaw, premios=['gota', 'coracao', 'pena']), **k)
-    d['fechaduras'] = [B('bau_ossada', 'pincel', 12.6, 6, selo='selo_onda'), B('bau_vila', 'lobo', 60.6, 4), B('bau_acampamento', 'olho', 143.6, -5), B('bau_ferroes', 'golem', 203.0, 4)]
+    d['fechaduras'] = [B('bau_ossada', 'pincel', 15.9, 6, selo='selo_onda'), B('bau_vila', 'lobo', 60.6, 4), B('bau_acampamento', 'olho', 143.6, -5), B('bau_ferroes', 'golem', 203.0, 4)]
     d['sem_sombra'] = ['ds_mastro_vela', 'ds_mastro_vela_b', 'ds_mastro_vela_c', 'ds_postes_toldo', 'ds_ossada']
     json.dump(d, open(arq, 'w'), ensure_ascii=False, separators=(',', ':'))
 

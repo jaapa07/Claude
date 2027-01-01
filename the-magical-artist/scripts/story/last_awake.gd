@@ -1,7 +1,7 @@
 extends StoryScene
 ## A última imagem do capítulo 11: o fogo, todos dormindo, o copista escrevendo; e, na crista da duna, alguém com a silhueta do Sakray. passo: {quem, x, longe: [x, y], falas, fim}
 func _cena(p: Dictionary) -> void:
-	await hud.pincel.cobre(0.7); var y := chao(p.x); load("res://scripts/story/camp_night.gd").acende(p.x, -1.7); var v: Villager = m.gente[p.quem]
+	await hud.pincel.cobre(0.7); hud.cala(); var y := chao(p.x); load("res://scripts/story/camp_night.gd").acende(p.x, -1.7); var v: Villager = m.gente[p.quem]
 	var lugar := [-3.8, -5.2, 4.6, 6.0, 7.4]; var i := 0
 	for k: String in m.gente:
 		if k == p.quem: continue

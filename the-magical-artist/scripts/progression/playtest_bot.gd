@@ -352,7 +352,7 @@ func _le_historia(dt: float) -> void:
 
 ## Um desenho opcional ao alcance: aperta "Pintar".
 func _convite() -> bool:
-	if _pula and Game.missoes.pegadas._opcoes.is_empty() or Game.hud.oferta == "" or Game.pedido("telas") or Game.missoes.explorando and Game.hud.oferta == Game.missoes.roteiro.depois.sair and not Game.missoes.para_abrir().is_empty(): return false
+	if _pula and Game.missoes.pegadas._opcoes.is_empty() and Game.missoes.convite_extra == "" and Game.hud.oferta != "Mergulhar" or Game.hud.oferta == "" or Game.pedido("telas") or Game.missoes.explorando and Game.hud.oferta == Game.missoes.roteiro.depois.sair and not Game.missoes.para_abrir().is_empty(): return false
 	var k := roundi(Game.jogador.global_position.x / 4.0); if int(_teima.get(k, 0)) > 3: return false
 	_anda(0); _segura("defender", false); if not _toque.has("usar") and float(_pausa.get("usar", 0.0)) <= 0.0: _aperta("usar", 4); _pausa["usar"] = 0.8; _teima[k] = int(_teima.get(k, 0)) + int(Game.missoes.noite.ao_alcance(Game.jogador.global_position) == null and Game.missoes.convite_extra == "" and Game.missoes.portas == null); if _teima[k] == 4: diz("DEFEITO: apertou %s e nada aconteceu" % Game.hud.oferta)
 	return true

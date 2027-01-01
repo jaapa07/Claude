@@ -105,7 +105,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 				"chefe":
 					chefe = p.quem; d.encontros.append(chefe)
 					for c: Dictionary in p.get("cenas", []): if c.nome == "defender": d.paginas.append("defensor")
-				"captura": d.paginas.append(chefe)
+				"captura": d.paginas.append(load("res://data/enemies/%s.tres" % chefe).pagina)          # a página que ele dá, que nem sempre tem o nome dele (o capitão dá a âncora)
 				"memoria": if p.has("resumo"): d.memorias.append(p.resumo)
 				"vestigio": d.vestigios.append(p.id)
 				"ganha":
@@ -119,6 +119,8 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome == "blue_house": d.vida_max += 20.0
 					elif p.nome == "first_blue": d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
+					elif p.nome == "learn_page": d.paginas.append(p.pagina)
+					elif p.nome == "first_gold": d.artefatos.append(p.nome_dele); d.paginas.append("copia")
 	if not real.is_empty():
 		if dela.get(feitas[-1].id) == cap: d.atalhos = (d.paginas as Array).slice(0, 4); d.emprestado = Game.pele(d); d.emprestado.capitulo = cap
 		d.merge(real, true)
@@ -198,7 +200,11 @@ func roda(n: int) -> void:
 	Game.hud.acaba_pressa(); acabou.emit()
 
 func cena_unica(nome: String, p: Dictionary) -> void:
-	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); await c.roda(self, p); _vivas.erase(c)
+	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); _larga_a_fala(Game.hud.fala_.vez); await c.roda(self, p); _vivas.erase(c)
+
+## Uma cena que começa sem ninguém falando não fica com a última fala parada na caixa.
+func _larga_a_fala(vez: int) -> void:
+	await get_tree().create_timer(0.35).timeout; if Game.hud and Game.hud.fala_.aberta() and Game.hud.fala_.vez == vez: Game.hud.cala()
 
 ## Um trecho jogado que só existe uma vez (scripts/story): como uma cena, mas com o comando na mão dele.
 func joga(nome: String, p: Dictionary) -> void:
@@ -218,7 +224,7 @@ func _passo(p: Dictionary) -> void:
 		"objetivo": Game.hud.objetivo(p.texto)
 		"lugar": Game.hud.lugar(p.nome, p.get("linha", ""))
 		"ir": await _ir(p)
-		"fala": await diz(p.quem, p.texto, p.get("cara", ""))
+		"fala": _quadro_da_fala(); await diz(p.quem, p.texto, p.get("cara", ""))
 		"voz": GESTOS_DA_FALA.faz(self, p.texto); (Game.hud.voz.ja if p.get("ja", false) else Game.hud.voz.fala).call(p.quem, p.texto, p.get("seg", 0.0))
 		"dica": Game.hud.dica(p.acao, p.get("toque", p.texto) if Game.toque else p.texto, p.get("pagina", ""))
 		"camera": await _camera(p)
@@ -278,7 +284,7 @@ func _muda_gente(g: Array) -> void:
 	var v: Villager = gente[g[0]]; v._olha = null; v.poe(Vector3(g[1], mundo.altura(g[1]) + (float(g[4]) if g.size() > 4 else 0.0), g[2]), g[3] if g.size() > 3 else -1.0)
 
 func _muda(p: Dictionary) -> void:
-	var cobre: bool = p.get("cobre", true); var j := Game.jogador; if cobre: await Game.hud.pincel.cobre(p.get("seg", 0.5))
+	var cobre: bool = p.get("cobre", true); var j := Game.jogador; if cobre: await Game.hud.pincel.cobre(p.get("seg", 0.5)); Game.hud.cala()                    # a última fala não volta com a cortina
 	for g: Array in p.get("gente", []): _muda_gente(g)
 	if p.has("muro"): _muro = p.muro; _atras = p.get("atras", -INF); _limites()                     # os muros andam junto, com a tela coberta
 	if p.has("x"): j.aparece(Vector3(p.x, mundo.altura(p.x) + 0.05, p.get("z", 0.4)), p.get("lado", 1.0)); Game.cam.salta()
@@ -374,6 +380,13 @@ func _camera(p: Dictionary) -> void:
 ## Enquadra duas pessoas conversando. `lado_cam` inclina a câmera para um dos lados.
 func conversa(a: Vector3, b: Vector3, seg := 1.2, perto := 4.4, sobe := 0.35, lado_cam := 0.0) -> void:
 	var m := (a + b) / 2.0; var d := maxf(perto, a.distance_to(b) * 1.15 + 2.6); var k := maxf(1.0, 1.5 / (Game.hud.area.size.x / maxf(Game.hud.area.size.y, 1.0))); m.y -= 0.24; Game.cam.cena(m + Vector3(lado_cam, sobe, d * k), m + Vector3(0, 0, 0), seg, 34.0)
+
+## Uma fala que a missão não enquadrou: a câmera do jogo deixa todos atrás da caixa de fala. Aqui ela sobe e mostra o Sakray com quem está perto (do capítulo 10 em diante).
+func _quadro_da_fala() -> void:
+	if capitulo < 10 or Game.cam.quer_cena or sala: return
+	var x := Game.jogador.global_position.x; var a := x; var b := x
+	for v: Villager in gente.values(): if v.visible and absf(v.global_position.x - x) < 6.0: a = minf(a, v.global_position.x); b = maxf(b, v.global_position.x)
+	var m := (a + b) * 0.5; var y := mundo.altura(x); Game.cam.cena(Vector3(m, y + 1.85, maxf(6.4, (b - a) * 0.75 + 4.4)), Vector3(m, y + 1.05, -0.5), 0.8, 40.0)
 
 # ---------------------------------------------------------------- gente
 func _poe_gente(p: Dictionary) -> Villager:

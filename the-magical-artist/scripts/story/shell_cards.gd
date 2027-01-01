@@ -1,6 +1,6 @@
 extends HandGame
 ## Siga a carta (capítulo 13): quatro páginas viradas trocam de lugar em cima de um pano, e o jogador diz onde está a pedida. Ensina a achar a página certa com o livro borrado.
-## Sem relógio. Errou, a carta certa pisca e a mesma rodada volta mais devagar.
+## Sem relógio. Errou, a carta certa pisca e a mesma rodada volta mais devagar. Depois de dois erros, ela treme na hora de escolher.
 ## passo: {quem, x, paginas: [4 nomes], rodadas: [{acha: nome, trocas, seg}], certo: [[quem, texto]...], errou: [quem, texto], sussurro: [quem, texto], fim: falas}
 
 const VAO := 0.98
@@ -16,16 +16,17 @@ func _cena(p: Dictionary) -> void:
 	while n < p.rodadas.size():
 		var r: Dictionary = p.rodadas[n]; var erros := 0
 		while true:
-			await _vira(true); hud.objetivo("Siga a %s" % SummonManager.ficha(r.acha).titulo); await _seg(1.5 + 0.4 * erros); var brilha: Node3D = cartas[nomes.find(r.acha)]; await _pulsa(brilha); await _vira(false); await _seg(0.4); var alvo := brilha
+			await _vira(true); hud.objetivo("Siga %s %s" % ["a" if r.acha in ["onca", "espada", "lanterna", "mascara", "muralha", "ancora", "copia"] else "o", SummonManager.ficha(r.acha).titulo]); await _seg(1.5 + 0.4 * erros); var brilha: Node3D = cartas[nomes.find(r.acha)]; await _pulsa(brilha); await _vira(false); await _seg(0.4); var alvo := brilha
 			for k in int(r.trocas): await _troca(k + n * 5 + erros, float(r.seg) * (1.0 + 0.45 * erros))
 			hud.dica("atacar", "Direção escolhe, ataque vira a carta"); sel = 1; var foi := false; _mostra_sel()
 			while not foi:
 				await passa(); var l := _na_ordem(); var quer := l.find(alvo); m.pede = ""
-				if Game.auto: sel = quer; _mostra_sel(); m.pede = "atacar"
+				if Game.auto or Game.pedido("robo") and not Game.pedido("maluco"): sel = quer; _mostra_sel(); m.pede = "atacar"
+				if erros >= 2: alvo.rotation.z = 0.07 * sin(Time.get_ticks_msec() * 0.018)                # depois de dois erros a carta certa treme, como a gota do livro
 				var dx := Game.direcao().x; var vai := int(signf(dx)) if absf(dx) > 0.5 and _solto else 0; _solto = absf(dx) < 0.3 or _solto and vai == 0
 				if vai != 0: _solto = false; sel = clampi(sel + vai, 0, l.size() - 1); Sound.toca("vira", -8.0, 1.25); _mostra_sel()
 				foi = Input.is_action_just_pressed("atacar")
-			m.pede = ""; hud.tira_dica(); var ok: bool = _na_ordem()[sel] == alvo; await _vira(true); for c in cartas: c.scale = Vector3.ONE
+			alvo.rotation.z = 0.0; m.pede = ""; hud.tira_dica(); var ok: bool = _na_ordem()[sel] == alvo; await _vira(true); for c in cartas: c.scale = Vector3.ONE
 			if ok: Sound.toca("completo", -3.0); fx.clarao(alvo.global_position + Vector3(0, 0, 0.2), 2.4, 0.4, 1.1, 1.2); var f: Array = p.certo[mini(n, p.certo.size() - 1)]; hud.voz.ja(f[0], f[1]); await _seg(1.8); break
 			erros += 1; Sound.toca("nega"); var f2: Array = p.errou if erros < 2 else p.sussurro; hud.voz.ja(f2[0], f2[1]); await _pulsa(alvo); await _seg(1.2)
 		n += 1

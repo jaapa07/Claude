@@ -21,6 +21,7 @@ var _olha_x := 0.0
 var _treme := 0.0
 var _t := 0.0
 var _cena := 0.0                               # 0 = jogo, 1 = cena
+var quer_cena := false                         # alguém pediu um enquadramento e ainda não o devolveu
 var _cena_t := Transform3D.IDENTITY
 var _cena_fov := FOV
 var _cena_foco := 8.0                          # distância do assunto da cena
@@ -54,7 +55,7 @@ func _onde(p: Vector3) -> Vector3: return Vector3(clampf(p.x, limites.x, limites
 
 ## Leva a câmera para um enquadramento de cena.
 func cena(de: Vector3, para: Vector3, seg := 1.2, fov := FOV) -> void:
-	var novo := Transform3D(Basis.looking_at(para - de), de)
+	quer_cena = true; var novo := Transform3D(Basis.looking_at(para - de), de)
 	_cena_foco = de.distance_to(para)
 	if seg <= 0.0: _foco_d = _cena_foco
 	if _tw: _tw.kill()
@@ -70,6 +71,7 @@ func cena(de: Vector3, para: Vector3, seg := 1.2, fov := FOV) -> void:
 	await _tw.finished
 
 func volta(seg := 1.0) -> void:
+	quer_cena = false
 	if _tw: _tw.kill()
 	if seg <= 0.0: _cena = 0.0; return
 	_tw = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

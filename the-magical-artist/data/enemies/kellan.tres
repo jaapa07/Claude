@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 nome = "Kellan"
-vida = 700.0
+vida = 1250.0
 dano = 15.0
 velocidade = 2.2
 raio = 0.6
