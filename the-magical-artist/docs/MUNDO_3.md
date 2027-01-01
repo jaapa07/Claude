@@ -63,9 +63,9 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 |---|---|---|---|---|
 | Freya | `assets/characters/moradores/freya.glb` | 11.876 | 18 | `tools/arte/mundo3.py` |
 | Sincelo | `assets/creatures/sincelo.glb` (a casca de gelo é uma peça à parte) | 10.630 | 11 | `tools/arte/mundo3.py` |
-| Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 12.307 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
+| Fera Sem Rosto | `assets/creatures/fera.glb`, 3 m de altura | 16.715 | 12: parado, anda, corre, investida, patada, bote, avisa, uiva, hesita, dano, cai, caido | `tools/arte/mundo3_fera.py` |
 
-A Fera só tem corpo e movimentos: a luta dela é do capítulo 22. Falta polir: quando ela abaixa muito o pescoço (corrida e investida), a juba abre uma fresta escura na nuca.
+A Fera só tem corpo e movimentos: a luta dela é do capítulo 22.
 
 **Situação:** o capítulo 19 está inteiro e escondido do link (`"rascunho": true`). Os capítulos 20 a 27 ainda não começaram. Bjorn e o Escultor esperam a aprovação do desenho.
 
