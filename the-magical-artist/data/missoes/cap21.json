@@ -239,7 +239,7 @@
 			{"tipo": "fala", "quem": "sigrid", "texto": "A tora está gasta. Ele bate nisso todo dia."},
 			{"tipo": "fala", "quem": "mapeiro", "texto": "E nunca saiu som?"},
 			{"tipo": "fala", "quem": "heroi", "texto": "O sino está preso no gelo. Igual a ele."},
-			{"tipo": "cena", "nome": "snow_word", "quem": "bjorn", "x": 219.4, "palavra": "Cheguei!", "antes": [["heroi", "Qual foi a última coisa que você disse?"]], "depois": [["dylan", "Cheguei?"], ["sigrid", "Ele mostrou o portão. Estava voltando de viagem. Gritou de alegria."], ["mapeiro", "E a montanha ouviu."], ["tinta", "A neve desceu inteira, {heroi}. Ele nunca mais disse uma palavra."]]},
+			{"tipo": "cena", "nome": "snow_word", "quem": "bjorn", "x": 218.2, "palavra": "Cheguei!", "antes": [["heroi", "Qual foi a última coisa que você disse?"]], "depois": [["dylan", "Cheguei?"], ["sigrid", "Ele mostrou o portão. Estava voltando de viagem. Gritou de alegria."], ["mapeiro", "E a montanha ouviu."], ["tinta", "A neve desceu inteira, {heroi}. Ele nunca mais disse uma palavra."]]},
 			{"tipo": "fala", "quem": "heroi", "texto": "Nove anos achando que foi a sua voz."},
 			{"tipo": "cena", "nome": "hands_say", "quem": "bjorn", "gesto": "triste", "seg": 1.4, "falas": [["dylan", "Ele tem medo de fazer barulho."], ["heroi", "Então desta vez a gente faz junto."]]},
 			{"tipo": "objetivo", "texto": "Solte o sino com golpes pesados"},
