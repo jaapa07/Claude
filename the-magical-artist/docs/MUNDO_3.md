@@ -1,0 +1,70 @@
+# Mundo 3: Reino das Ilustrações Congeladas
+
+Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se faz com as mãos em cada um, e as duas trocas pedidas: o Reflexo e as nove cópias da Freya. Os capítulos continuam fechados para quem joga o link até o autor aprovar (campo `"rascunho": true` no arquivo da missão).
+
+**Em uma frase:** alguém parou este reino no instante mais feliz de cada pessoa, e Sakray precisa devolver o tempo sem roubar a felicidade.
+
+**O frio.** Regra do mundo inteiro: fora do calor, o frio sobe devagar e avisa quatro vezes (a respiração vira fumaça, a borda da tela cria gelo, a Tinta fala, o coração bate). Só depois ele gasta a vida, e para em 25%: **o frio sozinho nunca derruba**. Fogo se pinta: um traço, e a fogueira nasce do pincel.
+
+**A Tinta muda de jeito.** No deserto ela ficava rouca; aqui ela engrossa e fala devagar, e Sakray a esquenta dentro da capa.
+
+## Os capítulos
+
+| | Lugar | O que se faz de novo | O pincel | Inimigos | Ganha |
+|---|---|---|---|---|---|
+| 19 **O porto de gelo** | porto preso no gelo, ondas paradas no ar | vencer o frio de fogueira em fogueira; escalar ondas | pinta fogueiras e degraus na onda | Sincelo (estreia), respingo, olho | nada no livro: perde |
+| 20 **A raposa que rouba cores** | vila dos telhados de neve | achar a Freya disfarçada de coisa; correr nos telhados sem livro | só o pincel: jogar tinta para revelar quem é coisa e quem é raposa | Sincelo, ladrões | **Raposa** |
+| 21 **O mosteiro do silêncio** | mil degraus, o sino | golpe pesado: segurar e soltar; som que quebra gelo | pinta o som: um círculo que cresce no ar e racha o que toca | Monge de Gelo | **Sino de Bronze** |
+| 22 **A Fera Sem Rosto** | planície branca | o chão some no meio da luta | redesenha o chão embaixo dos pés | chefe: a Fera | rosto da Freya |
+| 23 **A cidade dos momentos** | praça parada no melhor dia | entrar em uma cena parada e mudar um detalhe | retoca a cena como um quadro | Sincelo, Moldura (nova) | uma pena |
+| 24 **O recibo** | a estrada da neve, sozinho | tudo o que pedia dupla falha | pinta sozinho o que antes era a dois | Monge de Gelo, Moldura | o nome: *o Apagador* |
+| 25 **O castelo de espelhos** | castelo de gelo | ver no espelho o que não se vê na sala | o traço sai invertido do outro lado | chefe: o Reflexo | **Espadas Flutuantes**, rosto do Bjorn |
+| 26 **O Escultor** | a oficina no alto do castelo | lutar entre um instante e outro | pinta no tempo parado; tudo acontece quando ele volta | chefe: o Escultor | **Armadura** |
+| 27 **Degelo** | tudo de novo, ao contrário | fugir do gelo que se parte, com os quatro amigos | pontes de um traço, em corrida | o próprio gelo | **Vermelho Primeiro** |
+
+**Quem vai junto:** Dylan, Sigrid e Leif no barco; Solveig vigia o leme. Freya entra no 22, Bjorn no 25. No 24 Sakray anda sozinho, e Leif só volta no 27.
+**Rostos que voltam:** Freya (22), Bjorn (25), a cidade inteira (27).
+
+## O que cada capítulo conta
+- **19.** A água endurece atrás do barco. O porto inteiro acena para o mar, sorrindo, e ninguém pisca. No pé de cada pessoa há a mesma marca de cinzel. Alguém anda roubando o laranja das fogueiras. No fim, é o livro que some. *(detalhe em `docs/capitulos/19_o_porto_de_gelo.md`)*
+- **20.** A ladra está em cacos e com frio: as cores roubadas são para se aquecer. Ela não lembra do próprio rosto, então vira qualquer coisa.
+- **21.** Bjorn não fala há nove anos porque a última palavra dele acordou a avalanche que levou o mosteiro. Ensina com as mãos. O sino é a primeira voz dele.
+- **22.** A Fera não quer matar: ela apaga o que dói olhar. Dentro dela está o rosto da Freya.
+- **23.** A avó abraça o neto que já se foi lá fora. O jogador escolhe quem acorda primeiro; ela pede para ser a última.
+- **24.** Leif reconhece a letra do recibo. Um senhor educado comprou dele o mapa da vila, sete anos atrás. Sakray vai embora sem ele.
+- **25.** O castelo mostra o que cada um não quer ver.
+- **26.** O Escultor talhou o último sorriso da esposa e parou o mundo ali. O fim da luta é devolver o instante seguinte a ela.
+- **27.** A cidade termina o aceno. A avó se despede direito. No porto, Leif espera. Quem responde por trás do gelo é um **vulto, sem rosto e sem olhos**, e agora com nome: o Apagador.
+
+## Inimigos novos
+- **Sincelo** (19): guerreiro de tinta fino, de capa de palha e chapéu largo, dentro de uma casca de gelo. Com a casca, mal se arranha. **Perto do fogo ela derrete** e ele fica lento e mole. A lança é um sincelo comprido, e quebra quando é aparada.
+- **Monge de Gelo** (21): pesado, só cai com golpe carregado ou com som.
+- **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
+
+## Chefes
+- **Fera Sem Rosto** (22): bicho branco enorme, cabeça lisa de porcelana. Onde passa a pata, o cenário vira papel. O jogador redesenha o chão; ela hesita toda vez que vê alguém desenhando.
+- **O Reflexo** (25): ver abaixo.
+- **O Escultor** (26): conta três batidas de martelo, e na terceira o tempo para. No instante parado só o jogador se mexe, e o que ele pintar acontece de uma vez quando o tempo volta.
+
+## As duas trocas
+**O Reflexo** não copia golpe nem tem a cara do Sakray: isso o Copiador já fez.
+- **A, escolhida: só existe do outro lado.** Um cavaleiro de gelo que se vê no chão e nas paredes de espelho, mas não na sala. O jogador luta olhando o reflexo: bate no ar vazio, no lugar em que o outro está do lado de lá. O pincel atravessa o vidro, e o traço sai invertido. Não pune hábito, pede olhar.
+- **B: o que ele teria sido.** No espelho está o menino de dez anos que não correu da porta. Não se luta com ele: acompanha-se, passo a passo, até a porta se fechar. Mais triste, menos chefe.
+
+**As nove cópias da Freya** não são pessoas iguais: isso a pilha do 18 já fez.
+- **A, escolhida: nove disfarces.** Ela vira coisa: uma lanterna, um boneco de neve, um barril, uma estátua da rua. O que a entrega é a neve (pegada que acaba no nada, neve derretida em volta) e a cauda que sobrou do lado de fora. Jogar tinta no lugar certo desfaz o disfarce.
+- **B: nove cores.** Cada cauda guarda uma cor roubada. Ela solta uma por vez para atrapalhar, e o jogador devolve cada cor ao telhado de onde saiu. Mais bonito, menos divertido de procurar.
+
+## Peso e reaproveitamento
+Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshader`): nenhuma textura nova. Peças novas: ondas paradas, barcos presos, gente no gelo, farol. Chão próprio (`gelo/neve.gdshader`). Alvo por capítulo: até 220 MB de textura.
+
+## Para o autor rever
+Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
+
+| O quê | Ficou | A outra opção |
+|---|---|---|
+| O Reflexo (25) | só existe no espelho | o menino que não correu |
+| As nove da Freya (20) | nove disfarces de coisa | nove cores soltas |
+| Nome do inimigo do gelo | Sincelo (o gelo que pende do beiral) | Geada |
+| Fim do 19 | a raposa leva o livro | ela leva só a chama do farol, e o livro some no começo do 20 |
+| O frio | gasta a vida até 25% e para | nunca gasta a vida, só deixa lento |
