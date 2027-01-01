@@ -41,6 +41,11 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Monge de Gelo** (21): pesado, só cai com golpe carregado ou com som.
 - **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
 
+## O que o 20 deixou pronto
+- **`sem_livro`**: qualquer missão pode tirar o livro. **`disguise_hunt`**: procurar o que não é coisa, com pistas de neve, pegada, rabo, tremor e frio.
+- **Página da Raposa** (`data/summons/raposa.tres`, `scripts/summoning/fox_summon.gd`).
+- **Telhados** (`tools/arte/telhados.py` e `nivel_telhados.py`), chaminé, boneco de neve, toca de pano.
+
 ## Chefes
 - **Fera Sem Rosto** (22): lobo branco enorme, pelo branco e roxo, cabeça lisa de papel com a borda serrilhada (aprovado). Onde passa a pata, o cenário vira papel. O jogador redesenha o chão; ela hesita toda vez que vê alguém desenhando.
 - **O Reflexo** (25): ver abaixo.
@@ -70,7 +75,7 @@ Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshade
 
 A Fera só tem corpo e movimentos: a luta dela é do capítulo 22.
 
-**Situação:** o capítulo 19 está inteiro e escondido do link (`"rascunho": true`). Os capítulos 20 a 27 ainda não começaram. Bjorn e o Escultor esperam a aprovação do desenho.
+**Situação:** os capítulos 19 e 20 estão inteiros e escondidos do link (`"rascunho": true`). Os capítulos 21 a 27 ainda não começaram. O Escultor espera a aprovação do desenho.
 
 ## Para o autor rever
 Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/elenco.json`, falas no gerador do capítulo, desenhos guardados.
@@ -86,5 +91,7 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | Sincelo, desenho | guerreiro de chapéu largo (opção 1), com capa de palha no modelo 3D em vez da armadura do desenho | duende de pingentes, menor e mais engraçado |
 | Bjorn | falta escolher; recomendado o de cabelo comprido preso e barba curta, com o colar e as manoplas por cima | monge careca com o colar de contas; rapaz magro de camisa branca |
 | O Escultor | falta escolher; recomendado o homem de prata, calmo e triste | metade gelo, de preto |
+| Fim do 20 | ela devolve o livro e deixa meia página, que Sakray termina | ela só devolve o livro, e a página vem do rosto, no 22 |
+| Nome da Freya no 20 | continua "???" até o rosto voltar, no 22 | ela diz o nome na toca |
 | Fundo do 19 | montanhas, sol baixo e castelo longe | mais frio e sem sol; montanha refletida |
 | O frio | gasta a vida até 25% e para | nunca gasta a vida, só deixa lento |

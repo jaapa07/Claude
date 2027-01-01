@@ -30,7 +30,7 @@
 			{"tipo": "segue", "quem": "dylan", "a": 1.5},
 			{"tipo": "segue", "quem": "sigrid", "a": 2.5},
 			{"tipo": "segue", "quem": "mapeiro", "a": 3.6},
-			{"tipo": "dica", "acao": "mover", "texto": "Sem o livro não há páginas nem retoque. Cada fogueira e cada descanso curam."},
+			{"tipo": "dica", "acao": "mover", "texto": "Sem o livro não há retoque. Fogueira cura."},
 			{"tipo": "objetivo", "texto": "Siga o rastro laranja"},
 			{"tipo": "lampada", "que": "acende", "id": "fogo_saida", "voz": ["dylan", "Esquenta primeiro. Depois a gente corre."]},
 			{"tipo": "muro", "x": 16.4},
