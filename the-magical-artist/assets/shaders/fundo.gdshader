@@ -31,7 +31,7 @@ vec3 de_noite(vec3 c, vec2 u, vec2 tela) {
 void vertex() {
 	v_wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
-vec2 dobra(vec2 u) { return vec2(abs(mod(u.x + 1.0, 2.0) - 1.0), clamp(u.y, 0.004, 0.996)); }
+vec2 dobra(vec2 u) { return vec2(clamp(abs(mod(u.x + 1.0, 2.0) - 1.0), 0.0005, 0.9995), clamp(u.y, 0.004, 0.996)); }
 // Acima da borda da pintura o céu continua: espelha as nuvens e vai virando a cor média do alto.
 vec3 ceu(sampler2D s, vec2 u) {
 	if (u.y > 0.06) return texture(s, dobra(u)).rgb;

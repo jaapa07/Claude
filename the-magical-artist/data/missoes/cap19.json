@@ -42,7 +42,7 @@
 			{"tipo": "lampada", "que": "acende", "id": "fogo_mar", "voz": ["tinta", "Uma chama... de um traço só. De baixo para cima. Depressa."]},
 			{"tipo": "fala", "quem": "tinta", "texto": "Ah. Ah! Que delícia. Voltei. Eu estava pensando uma palavra por minuto."},
 			{"tipo": "fala", "quem": "sigrid", "texto": "Então é assim. De fogo em fogo."},
-			{"tipo": "dica", "acao": "mover", "texto": "Longe do fogo o frio sobe. Perto dele, passa. O gelo na borda da tela avisa antes."},
+			{"tipo": "dica", "acao": "mover", "texto": "Longe do fogo o frio sobe. Perto dele, passa."},
 			{"tipo": "muro", "x": 23.0},
 			{"tipo": "objetivo", "texto": "Siga até o porto"},
 			{"tipo": "apanha", "grupo": 1, "n": 4, "falas": {}},

@@ -27,6 +27,15 @@ func monta(w: WorldLevel, d: Dictionary) -> void:
 	var claro := PackedColorArray(); for c: Color in w._mat_folhas.get_shader_parameter("rampas"): claro.append(Color("5b7590").lerp(Color("f2f7fc"), smoothstep(0.02, 0.7, c.get_luminance())))
 	w._mat_folhas.set_shader_parameter("rampas", claro); for g: Array in d.get("gente", []): var p := FrozenPerson.new(g); add_child(p); p.position = Vector3(g[0], w.altura(g[0]), g[1]); gente.append(p)
 	var c := CanvasLayer.new(); c.layer = 4; add_child(c); c.add_child(_borda); _escuta()
+	for p: Array in w.dados.pecas: if p[0] == "castelo" and p[3] < -40.0: _janelas(p)
+
+## O castelo ao longe com todas as luzes acesas: pontos de tinta quente nas janelas de cada andar.
+func _janelas(p: Array) -> void:
+	var q := QuadMesh.new(); var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.disable_fog = true; m.albedo_color = Color("ffd588"); q.material = m; q.size = Vector2(0.62, 0.95)
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = q; var onde: Array[Vector3] = []
+	for a: Array in [[4.3, 6.2, 5, 1.75], [7.9, 5.2, 5, 1.5], [11.2, 4.4, 4, 1.35], [14.3, 3.3, 3, 1.2]]: for k: int in a[2]: onde.append(Vector3((k - (a[2] - 1) * 0.5) * a[3], a[0], a[1]))
+	mm.instance_count = onde.size(); for k in onde.size(): mm.set_instance_transform(k, Transform3D(Basis(), onde[k]))
+	var mi := MultiMeshInstance3D.new(); mi.multimesh = mm; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(mi); mi.position = Vector3(p[1], p[2], p[3]); mi.rotation_degrees.y = p[4]; mi.scale = Vector3.ONE * p[5]
 
 func _escuta() -> void:
 	while Game.combate == null:
