@@ -13,6 +13,9 @@ Pedido do autor: no mundo 5, o chefe principal é "O Coordenador", que traz de v
 | O Escultor | o tempo para por um instante |
 | Cantora do Fundo | o canto devolve vida e tinta |
 
+## Depois do mundo 5 (regra do autor)
+Os poderes são **só do mundo 5**. No mundo 6 os quatro voltam para ajudar **apenas em momentos marcados**, e o poder dura só aquele momento: Mestre das Máscaras no 48, O Copiador no 50, O Escultor no 51, a Cantora do Fundo no 53, e os quatro juntos no último golpe contra o Apagador. Quem chama é a história, nunca um botão que o jogador possa usar quando quiser.
+
 ## O que construir os mundos 3 e 4 já precisa prever
 - O Escultor e a Cantora do Fundo precisam de uma versão curta da luta (um golpe forte, um fraco, uma queda) que funcione fora da sala deles, no palco do 44.
 - Cada um dos quatro precisa de uma lembrança do fim da própria história para dizer quando os fios são cortados.
