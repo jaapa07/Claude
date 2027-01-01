@@ -78,4 +78,5 @@ if __name__ == '__main__':
     M2.B.ESQ[N] = dict(desl=(0, 0, 0), j=J, p=dict(root=(0, .05, 0), hips=(0, .1, 0), base=(0, .5, 0), alto=(0, 1.9, 0), pe_R=(-.62, .02, .15), pe_L=(.62, .02, .15)), extra={}); M2.SOLO[N] = dict(esc=1., base=A(0, 0, 0), pano=[], alt=1.95); M2.C.PECAS[N] = dict(alt=1.95, giro=0, vol=N)
     P, img = pecas(); O = movimentos(); print({n: len(r['f']) for n, r in P}, round(time.time() - t0), 's')
     if 'grava' in sys.argv: M2.grava(N, M2.BICHOS, P, img, O, brilho(img))
-    if 'vistas' in sys.argv: cv2.imwrite(K.arq('moldura_cor.jpg'), img[..., ::-1] * 255); M2.folha(N, P, img, O, [(None, 0, 0), (None, 0, 40), (None, 0, 90), (None, 0, 180), ('morde', .43, 50), ('morde', .55, 50)], K.arq('vistas_moldura.jpg'), W=760, H=800, alt=2.3, cols=3)
+    if 'vistas' in sys.argv: P[1][1]['uv'] = np.full_like(P[1][1]['uv'], 0) + [(190 + 145) / W_, 380 / H_];          # na folha a tela fica escura: a cara é do jogo
+    M2.folha(N, P, img, O, [(None, 0, 0), (None, 0, 40), (None, 0, 90), (None, 0, 180), ('morde', .43, 50), ('morde', .55, 50)], K.arq('vistas_moldura.jpg'), W=760, H=800, alt=2.3, cols=3)
