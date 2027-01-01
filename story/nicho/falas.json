@@ -1849,7 +1849,7 @@
   ["loc", "Saiu fogo pela boca! E assou o bigode do vizinho.", ["fogo", "bigode"]],
   ["tia", "Ai, o meu varal!", ["varal"]],
   ["loc", "Ele correu e bebeu a piscina. Inteira!", ["piscina", "inteira"]],
-  ["loc", "Virou vapor.", ["vapor"]],
+  ["loc", "E a água toda virou vapor!", ["água", "vapor"]],
   ["loc", "Então ele desenhou um extintor! E engoliu.", ["extintor", "engoliu"]],
   ["eu", "Ufa! Passou!", ["passou"]],
   ["loc", "Passou nada. Só mudou de lugar.", ["mudou", "lugar"]],
