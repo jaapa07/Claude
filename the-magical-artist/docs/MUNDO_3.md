@@ -42,7 +42,7 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 - **Moldura** (23): um quadro que anda e prende o último golpe do jogador numa pintura; quebrar a pintura devolve o golpe.
 
 ## Chefes
-- **Fera Sem Rosto** (22): bicho branco enorme, cabeça lisa de porcelana. Onde passa a pata, o cenário vira papel. O jogador redesenha o chão; ela hesita toda vez que vê alguém desenhando.
+- **Fera Sem Rosto** (22): lobo branco enorme, pelo branco e roxo, cabeça lisa de papel com a borda serrilhada (aprovado). Onde passa a pata, o cenário vira papel. O jogador redesenha o chão; ela hesita toda vez que vê alguém desenhando.
 - **O Reflexo** (25): ver abaixo.
 - **O Escultor** (26): conta três batidas de martelo, e na terceira o tempo para. No instante parado só o jogador se mexe, e o que ele pintar acontece de uma vez quando o tempo volta.
 
@@ -67,4 +67,6 @@ Escolhas feitas para não parar. Todas são fáceis de trocar: nomes em `data/el
 | As nove da Freya (20) | nove disfarces de coisa | nove cores soltas |
 | Nome do inimigo do gelo | Sincelo (o gelo que pende do beiral) | Geada |
 | Fim do 19 | a raposa leva o livro | ela leva só a chama do farol, e o livro some no começo do 20 |
+| **Freya** | **APROVADA pelo autor: opção 1** (branco, faixa vermelha, saia azul, muitas caudas) | desenhos 2 e 3 guardados |
+| **Fera Sem Rosto** | **APROVADA pelo autor: opção 1** (lobo branco, pelo branco e roxo, cabeça lisa de papel com borda serrilhada) | urso sem rosto |
 | O frio | gasta a vida até 25% e para | nunca gasta a vida, só deixa lento |
