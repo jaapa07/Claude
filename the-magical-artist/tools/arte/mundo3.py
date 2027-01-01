@@ -1,5 +1,5 @@
-"""Gente e monstros do mundo 3, pela receita do mundo 2 (mundo2_gente.py): Freya (fre) e o Sincelo (sin). Do desenho ao modelo do jogo.
-uso: PASTA=<rascunho> python3 mundo3.py fre|sin [malha] [foto] [pinta] [grava]
+"""Gente e monstros do mundo 3, pela receita do mundo 2 (mundo2_gente.py): Freya (fre), Bjorn (bjo) e o Sincelo (sin). Do desenho ao modelo do jogo.
+uso: PASTA=<rascunho> python3 mundo3.py fre|bjo|sin [malha] [foto] [pinta] [grava]
 precisa em PASTA: <peça>_cor.png (desenho recortado), vol/<peça>.npz e vol/<peça>_entrada.png (TripoSG). O desenho nasce do manequim pintado (as juntas saem dele)."""
 import sys, time, os, json
 import cv2
@@ -160,14 +160,123 @@ def sin():
     m = novo(2.2); k, ch = chaves(m, (0, .12, .36, .58, .78, 1)); m.corpo(y=k(-.06, -.04, -.42, -.44, -.60, -.66), z=k(0, -.08, -.04, 0, .12, .16), incl=k(2, -10, 6, 10, 34, 42), giro=k(-16, 0, -6, -6, -8, -8)); m.tronco(x=k(7, -18, 20, 26, 34, 38), y=4); m.gira('head', x=k(0, -14, 18, 26, 20, 16)); lanca(m, ch(GX, (-.34, .05, .12), (-.20, -.05, .34), (-.20, -.02, .34), (-.24, -.02, .30), (-.24, -.02, .28)), ch(GD, (-.3, .9, .2), (0, .86, .50), (0, .82, .56), (-.2, .45, .85), (-.3, .2, .9)), 0.); m.gira('leg_R', x=k(0, 0, -40, -44, -30, -20)); m.gira('shin_R', x=k(0, 0, 100, 108, 92, 84)); m.gira('leg_L', x=k(0, 0, -66, -70, -44, -30)); m.gira('shin_L', x=k(0, 0, 84, 90, 80, 74)); ok(m, 'morre')
     luz = np.zeros(im.shape[:2], np.float32); luz[:1024] = M2.aceso(im[:1024]); return pecs, im, O, V, M2.BICHOS, luz
 
-VISTAS = dict(fre=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('aquece', .4, 30)])
+# ================================================================ Bjorn: o monge do colar de contas e das manoplas. Não fala: ensina com as mãos
+def _pele_bjo(W, p, q, k, v):
+    W = _axila((330, 400, 470, 560), (104, 104, 106, 112), 420, 520)(W, p, q, k, v); x, y = q.T; d = np.abs(x - 416); br = [b for b in W if b[:3] in ('arm', 'for', 'han')]; calca = (y > 485) & (d < 158); braco = (y > 430) & (y < 700) & (d >= 158)      # a mão passa rente à calça: nenhuma leva a outra
+    t = sum(W[b] for b in br) * calca
+    for b in br: W[b] = W[b] * ~calca
+    W['hips'] = W['hips'] + t; t = sum(W[b] for b in W if b not in br) * braco
+    for b in W:
+        if b not in br: W[b] = W[b] * ~braco
+    for l, s in (('L', 1), ('R', -1)): W['fore_' + l] = W['fore_' + l] + t * (x * s > 416 * s)
+    return W
+FICHA['bjo'] = dict(alt=2.0, sem_verde=True, vistas=(416, 830, dict(cima=-415, baixo=-800)), diz=dict(cima='a muscular shirtless warrior monk, tanned skin, blue tattoos on the shoulders and arms, long dark blue hair in a topknot falling down the back, wide bronze belt', baixo='a man from the waist down, baggy royal blue trousers gathered below the knee, wide bronze belt, brown leather boots with straps'),
+    pecas=[dict(n='m3bjo', z=2, o=(0, 0), tri=6900, fecha=(2.4, 2), sai=[(300, -9), (532, -9), (532, 196), (486, 214), (452, 236), (416, 248), (380, 236), (346, 214), (300, 196)], costas=[([(300, 225), (532, 225), (512, 440), (320, 440)], (372, 300)), ([(312, 436), (530, 436), (532, 506), (310, 506)], (340, 470)), ([(290, 506), (560, 506), (610, 940), (240, 940)], (335, 720))]),
+           dict(n='m3bjocab', z=4, o=(300, 16), tri=4000, fecha=(1.4, 2), fica=[(290, 10), (542, 10), (542, 206), (490, 224), (456, 246), (416, 258), (376, 246), (342, 224), (290, 206)], costas=[([(350, 30), (482, 30), (482, 215), (350, 215)], (400, 92))], cabelo=(400, 92), rosto=[(376, 128), (456, 128), (458, 178), (444, 204), (416, 226), (388, 204), (374, 178)])])
+JUNTAS['bjo'] = dict(_gente(2.0, (.218, 1.580), (.317, 1.336), (.398, 1.062), (.392, .945), (.100, 1.085), (.170, .675), (.198, .130), (.280, .015), 1.40, 1.655, 2.0, 1.235), alt=2.0, cacos=True, pele=_pele_bjo, cara=dict(pele=(414, 140), olhos=[(395, 161.2, 9.4, 5.4), (435.5, 161.2, 9.4, 5.4)], boca=(415.5, 199, 12), rosto=[(374, 130), (458, 130), (459, 178), (444, 206), (416, 228), (388, 206), (373, 178)]))
+def bjo():
+    N = 'bjo'; guarda_ = {}; AZ, AZ2, OURO = A(.30, .44, .66), A(.14, .21, .38), A(.86, .64, .30)
+    def rente(p, o, d, a, b, t, n=16):
+        """Raio da pele em volta do eixo, por ângulo, na altura t (em metros a partir de o)."""
+        q = p - o; h = q @ d; m = np.abs(h - t) < .022; x, y = q[m] @ a, q[m] @ b; r = np.hypot(x, y); g = np.arctan2(y, x); m2 = r < .115; r, g = r[m2], g[m2]; s = np.zeros(n)
+        for i in range(n): w = np.abs((g - 2 * np.pi * i / n + np.pi) % (2 * np.pi) - np.pi) < .40; s[i] = np.percentile(r[w], 92) if w.sum() > 2 else (np.percentile(r, 60) if len(r) else .05)
+        f = np.fft.rfft(s); f[4:] = 0; return np.fft.irfft(f, n)
+    def manopla(p, l):
+        """Peça única em volta do antebraço, com as duas bordas viradas, e a placa das costas da mão."""
+        E, D, M = (junta_de(N, b + l) for b in ('fore_', 'hand_', 'hand_')); d = uni(D - E); L = np.linalg.norm(D - E); a = uni(np.cross(d, A(0, 0, 1.))); b = np.cross(a, d); n = 16
+        perfil = [(.20, .002, .02), (.17, .016, .06), (.21, .024, .12), (.26, .016, .17), (.29, .006, .20), (.48, .008, .36), (.51, .015, .41), (.55, .008, .46), (.78, .006, .66), (.88, .010, .74), (.91, .019, .80), (.97, .019, .87), (1.0, .012, .92), (1.02, -.012, .98)]; V_, U_, F_ = [], [], []
+        for t, fo, v in perfil:
+            r = rente(p, E, d, a, b, np.clip(t, .2, .92) * L) + fo
+            for j in range(n + 1): g = 2 * np.pi * j / n; V_.append(E + d * (t * L) + (a * np.cos(g) + b * np.sin(g)) * r[j % n]); U_.append((.02 + .96 * j / n, .02 + .60 * v))
+        for i in range(len(perfil) - 1):
+            for j in range(n): q = [i * (n + 1) + j, i * (n + 1) + j + 1, (i + 1) * (n + 1) + j + 1, (i + 1) * (n + 1) + j]; F_ += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+        V_, F_ = np.array(V_), np.array(F_); N_ = normais(V_, F_); m = len(V_) // 2
+        if (N_[m] * (V_[m] - E - d * ((V_[m] - E) @ d))).sum() < 0: F_ = F_[:, ::-1]; N_ = normais(V_, F_)
+        for i in range(len(perfil)): u = N_[i * (n + 1)] + N_[i * (n + 1) + n]; N_[i * (n + 1)] = N_[i * (n + 1) + n] = uni(u)
+        cano = dict(p=V_, n=N_, uv=np.array(U_), f=F_, ao=np.ones(len(V_)), traco=np.full(len(V_), .45))
+        # a mão é nova: punho fechado, polegar por fora e a placa nas costas. Eixos: d ao longo, w para a frente (polegar), c para fora
+        s = 1 if l == 'L' else -1; c = uni(A(s, 0, 0) - d * (d @ A(s, 0, 0))); w = np.cross(c, d); w = w if w[2] > 0 else -w; H_ = D - d * .012; loc = lambda P: np.stack([(P - H_) @ d, (P - H_) @ w, (P - H_) @ c], -1) / 1.24; z_ = [(.034, .010), (.012, .016), (-.011, .014), (-.033, .006)]
+        dedos = [[(.060, a, .016), (.096 + e, a * 1.06, .010), (.104 + e, a * 1.06, -.020), (.070, a, -.036), (.050, a, -.022)] for a, e in z_]
+        def punho(P):
+            Q = loc(P); o = smin(casca(Q, (-.030, 0, 0), (.080, 0, 0), [(0, .030, .026, .026), (.35, .040, .026, .028), (1, .046, .024, .026)], up=(0, 0, 1)), fio(Q, [(.010, .030, -.006), (.044, .052, -.014), (.078, .046, -.034), (.090, .022, -.046)], [.019, .018, .0165, .014]), .008)
+            for f_ in dedos: o = smin(o, fio(Q, f_, [.0155, .0165, .0155, .0145, .012]), .0035)
+            return o
+        x = esculpida(punho, D - .20, D + .20, 620); Q = loc(x['p']); v = Q[:, 1]; u = np.min([np.abs(v - b * 1.04) for b in (.023, .0005, -.022)], 0); x['ao'] = np.ones(len(v)); risco = ss(.0065, .001, u) * (Q[:, 0] > .052) * (Q[:, 2] > -.045); x['uv'] = np.stack([np.full(len(v), .5), np.clip(np.maximum(risco, .55 * ss(.012, -.040, Q[:, 2])), .03, .97)], 1)
+        def placa(P):
+            Q = loc(P); R = casca(Q, (-.036, 0, .002), (.088, 0, .004), [(0, .040, .042, .03), (.4, .058, .046, .03), (1, .064, .041, .03)], up=(0, 0, 1)); return np.maximum(np.maximum(R, -(R + .013)), .010 - Q[..., 2])
+        y = esculpida(placa, D - .20, D + .20, 260); Q = loc(y['p']); y['uv'] = np.stack([np.clip(.5 + Q[:, 1] * 6, .05, .95), .66 + .32 * np.clip((Q[:, 0] + .036) / .13, 0, 1)], 1); x = (x, y)
+        return cano, x
+    def pecas(esc, base, tr):
+        p = guarda_['p']; r_ = []; u = np.linspace(0, 1, 128)[None]; y = np.linspace(0, 1, 256)[:, None]; I = np.zeros((256, 128, 3), np.float32); k = .62 + .5 * np.exp(-((u - .25) / .10)**2) + .38 * np.exp(-((u - .72) / .07)**2); I[:] = (AZ2 + (AZ - AZ2) * (1 - y[..., None] * .5)) * k[..., None]
+        v = y / .60; ouro = np.clip(ss(.17, .15, v) + ss(.35, .37, v) * ss(.47, .45, v) + ss(.73, .75, v) * (y < .63), 0, 1); I = I * (1 - ouro[..., None]) + (OURO * (k[..., None] * .95)) * ouro[..., None]; z = (np.abs(v - .58 - .05 * (np.abs(((u * 8) % 1) - .5) * 4 - 1)) < .016) & (y < .6); I[z] = A(.62, .78, .95)     # montanhas gravadas
+        e = (np.abs(y - .665) < .018) | (np.abs(y - .955) < .022); I[np.broadcast_to(e, z.shape)] = OURO; tr['manopla'] = np.clip(I, 0, 1).astype(np.float32); I = np.zeros((256, 32, 3), np.float32); g = np.exp(-((y - .27) / .07)**2); I[:] = A(.055, .075, .19) + A(.05, .07, .13) * ss(.8, .2, y)[..., None] + g[..., None] * A(.42, .52, .66); tr['conta'] = np.clip(I, 0, 1); I = np.zeros((256, 16, 3), np.float32); I[:] = A(.865, .690, .535) + (A(.30, .17, .16) - A(.865, .690, .535)) * y[..., None]; tr['mao'] = I; I = np.zeros((256, 32, 3), np.float32); I[:] = OURO * (.55 + .5 * ss(.9, .2, y))[..., None] + g[..., None] * A(.25, .25, .22); tr['ouro'] = np.clip(I, 0, 1)
+        for l in 'RL': c, h = manopla(p, l); r_ += [('manopla', c, 'fore_' + l), ('mao', dict(h[0], W={'hand_' + l: np.ones(len(h[0]['p']))}, traco=np.full(len(h[0]['p']), .35)), dict()), ('manopla', h[1], 'hand_' + l)]
+        # o colar: contas grandes, da nuca ao meio do peito, encostadas na pele
+        from scipy.spatial import cKDTree
+        tor = p[(p[:, 1] > 1.28) & (p[:, 1] < 1.76) & (np.abs(p[:, 0]) < .24)]; n = 18; C_ = []
+        for i in range(n):
+            g = 2 * np.pi * i / n; fr = (1 + np.cos(g)) / 2; x = .158 * np.sin(g) * (1 - .10 * fr); y_ = 1.655 - .235 * fr**1.15 + .02 * np.sin(g)**2; m = (np.abs(tor[:, 0] - x) < .030) & (np.abs(tor[:, 1] - y_) < .030); zf = np.percentile(tor[m][:, 2], 96 if fr > .42 else 4) if m.sum() > 3 else np.nan; C_.append([x, y_, zf, fr])
+        C_ = np.array(C_); ok_ = ~np.isnan(C_[:, 2]); i_ = np.arange(n); C_[:, 2] = np.interp(i_, i_[ok_], C_[ok_, 2], period=n); zz = np.r_[C_[:, 2]] + np.where(C_[:, 3] > .42, .026, -.020); zz = (np.roll(zz, 1) + 2 * zz + np.roll(zz, -1)) / 4; C_[:, 2] = np.where(C_[:, 3] > .42, np.maximum(zz, C_[:, 2] + .018), np.minimum(zz, C_[:, 2] - .012))
+        def bola(c, r, a=7, b=5):
+            th, ph = np.linspace(0, np.pi, b), np.linspace(0, 2 * np.pi, a + 1); N_ = np.stack([np.outer(np.sin(th), np.sin(ph)), np.outer(np.cos(th), np.ones(a + 1)), np.outer(np.sin(th), np.cos(ph))], -1).reshape(-1, 3); F_ = []
+            for i in range(b - 1):
+                for j in range(a): q = [i * (a + 1) + j, (i + 1) * (a + 1) + j, (i + 1) * (a + 1) + j + 1, i * (a + 1) + j + 1]; F_ += ([(q[0], q[1], q[2])] if i < b - 2 else []) + ([(q[0], q[2], q[3])] if i else []) if 0 < i < b - 2 else ([(q[0], q[1], q[2])] if i == 0 else [(q[0], q[1], q[3])])
+            F_ = np.array(F_); P_ = N_ * r + c; fn = np.cross(P_[F_[:, 1]] - P_[F_[:, 0]], P_[F_[:, 2]] - P_[F_[:, 0]]); v_ = (fn * (P_[F_].mean(1) - c)).sum(1) < 0; F_[v_] = F_[v_][:, ::-1]; return dict(p=P_, n=N_, f=F_, uv=np.stack([.2 + .6 * np.tile(np.linspace(0, 1, a + 1), b), np.repeat(np.linspace(.04, .96, b), a + 1)], 1))
+        for i, c in enumerate(C_): r_.append(('ouro' if i == 0 else 'conta', bola(A(*c[:3]), .040 if i == 0 else .0345, *((9, 6) if i == 0 else (7, 5))), 'chest'))
+        c = A(*C_[0][:3]); r_.append(('conta', bola(c - A(0, .062, -.002), .022), 'chest')); return r_
+    def prende(m, nome): baixa_bracos(m, 7)
+    def extra(O, V):
+        def novo(q, d, c=False): m = Gente(N, d, c); m.qual = q; return m
+        def ok(m): O[m.qual] = m.fim()
+        D = (.16, -.95, .12); pu = (0, -1, .15); BR, BL = (-.04, 0, -.10), (.04, 0, .12)
+        # parado de mestre: punho na palma, na frente do peito
+        m = novo('espera', 4.0, True); S = m.S; m.corpo(y=-.012 + .004 * S(2)); m.tronco(x=1 + 1.2 * S(1)); m.olha(x=6 + 1.5 * S(1, .2), y=m.K(0, 3, -3, 0))
+        m.mao('R', np.stack([np.full(m.n, -.24), -.40 + .008 * S(1), np.full(m.n, .62)], 1), polo=(1, -.7, -.1), dedo=(-.9, .15, .35)); m.mao('L', np.stack([np.full(m.n, -.20), -.47 + .008 * S(1), np.full(m.n, .62)], 1), polo=(1, -.7, -.1), dedo=(-.9, .25, .3)); m.pes(); ok(m)
+        # reverência: leva o punho à palma e se curva
+        m = novo('reverencia', 2.6); k = lambda *a, e=(0, .22, .42, .70, 1): m.K(*a, em=e); m.corpo(y=k(-.008, -.01, -.02, -.02, -.008), z=k(0, 0, -.04, -.04, 0), incl=k(0, 0, 12, 12, 0)); m.tronco(x=k(0, 1, 20, 20, 0)); m.olha(x=k(0, 6, 30, 30, 0))
+        for la, y_ in (('R', -.40), ('L', -.47)): m.mao(la, [(0, D), (.57, (-.22, y_, .62)), (1.9, (-.22, y_, .62)), (2.6, D)], polo=(1, -.7, -.1), dedo=[(0, pu), (.57, (-.9, .2, .3)), (1.9, (-.9, .2, .3)), (2.6, pu)])
+        m.pes(); ok(m)
+        # "não falo": a mão vai à garganta, ele nega devagar e abre a palma
+        m = novo('nao_falo', 3.0); k = lambda *a, e=(0, .20, .34, .48, .62, .80, 1): m.K(*a, em=e); m.corpo(y=-.008); m.tronco(x=k(0, 2, 3, 3, 3, 1, 0)); m.olha(x=k(0, 8, 9, 9, 8, 2, 0), y=k(0, 0, 13, -13, 8, 0, 0))
+        m.mao('R', [(0, D), (.6, (-.30, -.08, .46)), (1.8, (-.30, -.08, .46)), (2.35, (.06, -.32, .66)), (3.0, D)], polo=(.9, -1, 0), dedo=[(0, pu), (.6, (-.6, .75, -.25)), (1.8, (-.6, .75, -.25)), (2.35, (.15, .1, 1)), (3, pu)]); m.gira('arm_L', z=-7); m.pes(); ok(m)
+        # segura: carrega o golpe de um punho só, parado e fundo na base (ciclo)
+        CR, CL = (.34, -.20, -.34), (-.05, -.16, .70)
+        m = novo('segura', .8); e = (0, .45, .85, 1); k = lambda *a: m.K(*a, em=e); c = lambda *a: [(t * m.dur, x) for t, x in zip(e, a)]; m.corpo(y=k(-.008, -.10, -.14, -.14), giro=k(0, -24, -34, -34), incl=k(0, 1, 2, 2), z=k(0, -.02, -.04, -.04)); m.tronco(x=k(0, 4, 5, 5), y=k(0, -14, -20, -20)); m.olha(x=k(0, 3, 4, 4), y=k(0, 3, 4, 4))
+        m.mao('R', c(D, (.30, -.40, .0), CR, CR), polo=(1, -.3, -.8), dedo=c(pu, (.1, -.3, 1), (-.1, .1, 1), (-.1, .1, 1))); m.mao('L', c(D, (-.02, -.40, .5), CL, CL), polo=(1, -.9, 0), dedo=c(pu, (0, .1, 1), (0, .6, .8), (0, .6, .8))); f = k(0, .7, 1, 1).clip(0, 1)[:, None]; m.pes(R=np.array((-.10, 0, -.22)) * f, L=np.array((.06, 0, .22)) * f); ok(m)
+        m = novo('segurando', 1.6, True); S = m.S; tr = .5 * S(13); m.corpo(y=-.14 + .004 * S(2), giro=-34, incl=2, z=-.04); m.tronco(x=5 + tr, y=-20 + tr); m.olha(x=4, y=4); m.mao('R', np.array(CR) + .006 * np.stack([S(13), S(11, .2), S(9)], 1), polo=(1, -.3, -.8), dedo=(-.1, .1, 1)); m.mao('L', np.array(CL) + 0 * m.u[:, None], polo=(1, -.9, 0), dedo=(0, .6, .8)); m.pes(R=(-.10, 0, -.22), L=(.06, 0, .22)); ok(m)
+        # varre o pátio: as duas mãos num cabo, em meia-lua (a vassoura é peça do cenário presa à mão direita)
+        m = novo('varre', 2.4, True); S = m.S; m.corpo(y=-.03 + .006 * S(2), giro=10 * S(1), x=.015 * S(1)); m.tronco(x=12 + 2 * S(2), y=12 * S(1, -.04)); m.olha(x=20, y=8 * S(1, -.08)); m.mao('R', np.stack([-.18 + .20 * S(1, -.05), -.34 + .02 * S(2), .62 + .05 * S(1, .2)], 1), polo=(1, -.6, -.2), dedo=(-.5, -.5, .7)); m.mao('L', np.stack([-.10 - .22 * S(1, -.05), -.68 + .02 * S(2), .50 + .05 * S(1, .2)], 1), polo=(1, -.5, -.3), dedo=(-.5, -.5, .7)); m.pes(R=BR, L=BL); ok(m)
+        # solta: o punho atravessa, o corpo inteiro vai junto, e ele fica (contato em 0,16 s)
+        m = novo('solta', 1.3); e = (0, .07, .125, .20, .55, 1); k = lambda *a: m.K(*a, em=e); c = lambda *a: [(t * m.dur, x) for t, x in zip(e, a)]; m.corpo(y=k(-.14, -.16, -.17, -.17, -.15, -.008), giro=k(-34, -6, 20, 24, 20, 0), incl=k(2, 6, 9, 9, 7, 0), z=k(-.04, .06, .16, .17, .14, 0)); m.tronco(x=k(5, 9, 11, 11, 9, 0), y=k(-20, 2, 22, 26, 20, 0)); m.olha(x=k(4, 3, 2, 2, 3, 0))
+        m.mao('R', c(CR, (.16, -.10, .30), (-.16, .02, 1.0), (-.18, .02, 1.0), (-.14, .0, .96), D), polo=(1, -.5, -.3), dedo=c((-.1, .1, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1), pu)); m.mao('L', c(CL, (.10, -.3, .3), (.20, -.36, -.10), (.20, -.36, -.12), (.18, -.40, -.06), D), polo=(1, -.4, -.8), dedo=c((0, .6, .8), (0, .2, 1), (0, .2, 1), (0, .2, 1), (0, .1, 1), pu)); f = k(1, 1, 1, 1, 1, 0).clip(0, 1)[:, None]; m.pes(R=np.array((-.10, 0, -.22)) * f, L=np.array((.06, 0, .22)) * f); ok(m)
+        # toca o sino: braço para trás, palma cheia à altura do rosto, e a mão fica sentindo o bronze tremer (contato em 0,8 s)
+        m = novo('sino', 3.2); e = (0, .14, .215, .25, .30, .72, 1); k = lambda *a: m.K(*a, em=e); c = lambda *a: [(t * m.dur, x) for t, x in zip(e, a)]; m.corpo(y=k(-.008, -.05, -.06, -.07, -.06, -.05, -.008), giro=k(0, -24, -28, 10, 12, 8, 0), z=k(0, -.05, -.06, .08, .09, .07, 0)); m.tronco(x=k(0, -4, -6, 7, 7, 5, 0), y=k(0, -18, -22, 14, 16, 10, 0)); m.olha(x=k(0, -8, -8, 0, 12, 20, 0), y=k(0, 8, 10, 0, 0, 0, 0))
+        m.mao('R', c(D, (.42, .06, -.16), (.44, .10, -.24), (-.10, .20, .92), (-.10, .20, .90), (-.10, .18, .86), D), polo=(1, -.6, -.4), dedo=c(pu, (.2, .8, .4), (.2, .8, .3), (0, .85, .5), (0, .85, .5), (0, .85, .5), pu)); m.gira('arm_L', x=k(0, -14, -16, 10, 10, 6, 0), z=-5); f = k(0, 1, 1, 1, 1, 1, 0).clip(0, 1)[:, None]; m.pes(R=np.array(BR) * f, L=np.array(BL) * 1.5 * f); ok(m)
+        # racha o chão: os dois punhos sobem juntos e descem (contato em 0,74 s)
+        m = novo('martela', 2.0); e = (0, .18, .30, .37, .46, .72, 1); k = lambda *a: m.K(*a, em=e); c = lambda l_, *a: [(t * m.dur, x) for t, x in zip(e, a)]; m.corpo(y=k(-.008, .0, .01, -.30, -.32, -.26, -.008), z=k(0, -.04, -.05, .06, .06, .04, 0), incl=k(0, -5, -8, 16, 17, 13, 0)); m.tronco(x=k(0, -10, -16, 26, 28, 22, 0)); m.olha(x=k(0, -14, -18, 12, 14, 14, 0))
+        for la in 'RL': m.mao(la, c(la, D, (-.16, .62, .30), (-.16, .78, .06), (-.24, -.44, .82), (-.24, -.50, .78), (-.20, -.50, .70), D), polo=(1, -.2, .1), dedo=c(la, pu, (-.1, .9, -.3), (-.1, .7, -.7), (0, -.8, .6), (0, -.8, .6), (0, -.8, .6), pu))
+        f = k(0, 1, 1, 1, 1, 1, 0).clip(0, 1)[:, None]; m.pes(R=np.array((-.08, 0, -.06)) * f, L=np.array((.08, 0, .10)) * f); ok(m)
+    monta_ = MG.monta
+    def monta(n_):
+        x = monta_(n_); c = x[1]; q, f, p = c['q'], c['f'], c['p']; b_ = (c['k'] == 0) & (q[:, 1] > 215) & (q[:, 1] < 350); k_ = ss(215, 240, q[:, 1]) * ss(350, 325, q[:, 1]); z0 = np.percentile(p[(c['k'] == 0) & (q[:, 1] > 350) & (q[:, 1] < 375) & (np.abs(q[:, 0] - 416) < 70), 2], 3); m = b_ & (p[:, 2] < z0); p[m, 2] = p[m, 2] * (1 - k_[m]) + (z0 + (p[m, 2] - z0) * .2) * k_[m]; guarda_['p'] = p; guarda_['c'] = c; guarda_['zc'] = np.percentile(p[c['k'] == 1, 2], 45); m = q[f].mean(1); corte = np.zeros(len(f), bool)
+        for l in 'RL': E, D = junta_de(N, 'fore_' + l), junta_de(N, 'hand_' + l); d = uni(D - E); corte |= ((p[f].mean(1) - D) @ d > -.60 * np.linalg.norm(D - E)) & (np.abs(m[:, 0] - 416) > 140) & (m[:, 1] > 440) & (m[:, 1] < 760) & ((m[:, 0] > 416) == (l == 'L'))
+        from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+        _, sol = np.unique(np.round(p, 4), axis=0, return_inverse=True); sol = sol.ravel(); g = sol[f[~corte]]; n = sol.max() + 1; _, r_ = connected_components(coo_matrix((np.ones(len(g) * 2), (g[:, :2].ravel(), g[:, 1:].ravel())), (n, n)), directed=False); r_ = r_[g[:, 0]]; ct = np.bincount(r_); print('  soltos', sorted(ct[ct > 0])[::-1][:12]); c['f'] = f[~corte][ct[r_] > 60]; return x
+    MG.monta = monta; pecs, im, O, V = MG.morador(N, dict(calma=.8, passada=.33, dur_anda=1.10, dur_corre=.66, festa=.4, prende=prende), extra, pecas); c = guarda_['c']; H_ = im.shape[1] / im.shape[0]; uv = c['uv'] * [im.shape[1], im.shape[0]]; M_ = np.zeros(im.shape[:2], np.float32)
+    for f_ in c['f']:                                          # as costas pintadas saíram mais claras que a frente: cabelo e calça descem ao mesmo tom
+        nz = c['n'][f_, 2].mean(); y, cab_ = c['q'][f_, 1].mean(), c['k'][f_[0]] == 1; z = c['p'][f_, 2].mean()
+        g = (.50 if z < guarda_['zc'] else 0.) if cab_ else ss(.1, -.3, nz) * (.34 if y > 500 else .12)
+        if g > .01: cv2.fillConvexPoly(M_, np.round(uv[f_]).astype(np.int32), float(g))
+    im = im * (1 - cv2.GaussianBlur(cv2.dilate(M_, np.ones((3, 3))), (0, 0), 1.2))[..., None]; return pecs, im, O, V, M2.GENTE, None
+
+VISTAS = dict(fre=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('aquece', .4, 30)], bjo=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('espera', .4, 20), ('segurando', .4, 40), ('solta', .2, 90), ('sino', .28, 50), ('martela', .25, 30), ('martela', .45, 30), ('nao_falo', .4, 15)])
 K.FICHA.update(FICHA)
 if __name__ == '__main__':
     t0 = time.time(); nome = sys.argv[1]; E_.ESC.update({('cab', 0): .75, ('tor', 0): FICHA[nome].get('folga', 1.7)}); K.E.ESC.update(E_.ESC)
     if 'malha' in sys.argv: MG.malha(nome); print('malha', round(time.time() - t0), 's', flush=True)
     if 'foto' in sys.argv: MG.pintura(nome, False); print('fotos para o pintor', round(time.time() - t0), 's'); sys.exit()
     if 'pinta' in sys.argv: MG.pintura(nome, True); print('pintado', round(time.time() - t0), 's', flush=True)
-    pecas, img, O, V, onde, brilho = dict(fre=fre, sin=sin)[nome](); print({k: round(v, 2) if not isinstance(v, str) else v for k, v in V.items()}, 'triângulos', [len(r['f']) for _, r in pecas], round(time.time() - t0), 's', flush=True); sai = dict(fre='freya', sin='sincelo')[nome]; M2.B.ESQ[sai] = M2.B.ESQ[nome]
+    pecas, img, O, V, onde, brilho = dict(fre=fre, sin=sin, bjo=bjo)[nome](); print({k: round(v, 2) if not isinstance(v, str) else v for k, v in V.items()}, 'triângulos', [len(r['f']) for _, r in pecas], round(time.time() - t0), 's', flush=True); sai = dict(fre='freya', sin='sincelo', bjo='bjorn')[nome]; M2.B.ESQ[sai] = M2.B.ESQ[nome]
     if 'grava' in sys.argv: M2.grava(sai, onde, pecas, img, O, brilho)
     if 'vistas' in sys.argv:                                     # folha grande, sem os retalhos de pálpebra e boca que o jogo liga e desliga
         limpas = []
