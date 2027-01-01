@@ -41,6 +41,9 @@ var _ar := {}
 var _passa := 1.0
 var tem_fundo := true
 
+## Mato, moitas e respingos de tinta. No reino do gelo não há mato: vem a mesma folha com metade do lado (5 MB em vez de 21).
+static var _sem_mato := false                  # "sem_mato" no arquivo da fase
+static func folhas() -> String: return "res://assets/environments/folhas_gelo.png" if _sem_mato else "res://assets/environments/folhas.png"
 static func shader(nome: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = WarmUp.shader(nome)
@@ -48,7 +51,7 @@ static func shader(nome: String) -> ShaderMaterial:
 
 func monta(nome: String) -> void:
 	dados = JSON.parse_string(FileAccess.get_file_as_string("res://data/fases/%s.json" % nome))
-	limites = Vector2(dados.limites[0], dados.limites[1])
+	limites = Vector2(dados.limites[0], dados.limites[1]); _sem_mato = dados.get("sem_mato", false)
 	for p in dados.perfil: _perfil.append(Vector2(p[0], p[1]))
 	_buracos = dados.buracos
 	for k in dados.marcos: marcos[k] = Vector3(dados.marcos[k][0], dados.marcos[k][1], dados.marcos[k][2])
@@ -216,7 +219,7 @@ func _halos(lista: Array) -> ShaderMaterial:
 
 func _folhas() -> void:
 	_mat_folhas = shader("folhas")
-	_mat_folhas.set_shader_parameter("folhas", load("res://assets/environments/folhas.png"))
+	_mat_folhas.set_shader_parameter("folhas", load(folhas()))
 	var r := PackedColorArray()
 	for h in RAMPAS: r.append(Color(h))
 	_mat_folhas.set_shader_parameter("rampas", r)

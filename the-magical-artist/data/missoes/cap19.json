@@ -3,6 +3,7 @@
 	"fase": "gelo",
 	"parte": 19,
 	"rascunho": true,
+	"so_voz": ["menina"],
 	"forca": {"vida": 4.8, "dano": 2.1, "brilho": 0.5},
 	"titulo": "O porto de gelo",
 	"capa": "gelo",
@@ -208,7 +209,7 @@
 			{"tipo": "lampada", "que": "acende", "id": "fogo_farol", "voz": ["tinta", "O maior fogo que você já fez. Com capricho!"]},
 			{"tipo": "voz", "quem": "sigrid", "texto": "A luz chamou todos eles. Cerquem o fogo!", "ja": true},
 			{"tipo": "defesa", "arena": [176.0, 200.0], "dist": 13.2, "postes": ["fogo_farol"], "seg": 62, "dura": 74, "musica": "combate", "depois": "triste", "objetivo": "Defenda o fogo do farol", "ondas": [{"em": 0.8, "quem": [["sincelo", 197.0, 0.2], ["respingo", 178.0, -0.3]], "sobra": 1}, {"em": 18, "quem": [["sincelo", 178.4, 0.3], ["olho", 198.0, -0.6]], "sobra": 2, "voz": ["dylan", "Do lado do mar! Mais dois!"]}, {"em": 36, "quem": [["sincelo", 198.0, 0.3], ["sincelo", 178.0, -0.3], ["respingo", 197.0, -0.5]], "sobra": 2, "voz": ["mapeiro", "Eu conto cinco! Ou três, com medo!"]}], "avisos": [{"seg": 8, "quem": "sigrid", "texto": "O fogo da torre é dos grandes. Lute dentro do calor dele!"}, {"seg": 26, "quem": "tinta", "texto": "A chama está baixando. Reavive quando der!"}]},
-			{"tipo": "cena", "nome": "last_wave", "quem": 12, "x": 185.6, "antes": [["dylan", "{heroi}! A geada dele está caindo!"]], "fala": [["pescador", "...chegaram."]], "depois": [["dylan", "Ele falou. Ele terminou o aceno!"], ["sigrid", "E parou de novo."], ["heroi", "Mas terminou. Dá para terminar."], ["tinta", "Isso vai para o livro. Abre uma página, {heroi}. Essa eu quero com letra bonita."]]},
+			{"tipo": "cena", "nome": "last_wave", "quem": 12, "x": 185.6, "antes": [["dylan", "{heroi}! A geada dele está caindo!"]], "fala": [["pescador", "Chegaram... Vocês chegaram."]], "depois": [["dylan", "Ele falou. Ele terminou o aceno!"], ["sigrid", "E parou de novo."], ["heroi", "Mas terminou. Dá para terminar."], ["tinta", "Isso vai para o livro. Abre uma página, {heroi}. Essa eu quero com letra bonita."]]},
 			{"tipo": "cena", "nome": "book_gone", "x": 188.4, "antes": [["heroi", "O livro."], ["dylan", "O que tem o livro?"], ["heroi", "Estava aqui. Na minha mão."]], "longe": [["tinta", "{heroi}? Está escuro aqui."], ["tinta", "E cheira a raposa."]]},
 			{"tipo": "salvar"},
 			{"tipo": "fim"}

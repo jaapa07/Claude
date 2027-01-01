@@ -279,6 +279,7 @@ func _guarda(k: int) -> void:
 	var a: Array = Game.dados.atalhos
 	while a.size() <= k: a.append("")
 	var velho := a.find(p); var troca: String = a[k]; a[k] = p; if velho >= 0 and velho != k: a[velho] = troca
+	WarmUp.pagina(p)
 	Sound.toca("pena", -4.0); Game.mudou.emit(); _monta()
 
 func _toca(p: Vector2) -> void:

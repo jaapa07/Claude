@@ -61,7 +61,7 @@ var _chao: MultiMeshInstance3D
 func mancha(p: Vector3, tam := 1.4, cores: Array = AZUL, dur := 4.0) -> void:
 	if _chao == null:
 		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; var q := PlaneMesh.new(); q.size = Vector2.ONE; mm.mesh = q; mm.instance_count = MANCHAS; mm.visible_instance_count = 0
-		_chao = MultiMeshInstance3D.new(); _chao.multimesh = mm; var s := WorldLevel.shader("mancha_chao"); s.set_shader_parameter("folhas", load("res://assets/environments/folhas.png")); _chao.material_override = s; _chao.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _chao.top_level = true; add_child(_chao)
+		_chao = MultiMeshInstance3D.new(); _chao.multimesh = mm; var s := WorldLevel.shader("mancha_chao"); s.set_shader_parameter("folhas", load(WorldLevel.folhas())); _chao.material_override = s; _chao.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _chao.top_level = true; add_child(_chao)
 	var mm := _chao.multimesh; if _manchas.size() >= MANCHAS: _tira_mancha(0)
 	var i := _manchas.size(); var n: Color = cores[0]; var b: Color = cores[1]; _manchas.append({"t": 0.0, "dur": dur, "cor": b})
 	mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, randf() * TAU).scaled(Vector3(tam, 1, tam)), p + Vector3(0, 0.03, 0))); mm.set_instance_custom_data(i, Color(n.r, n.g, n.b, [12, 13, 15].pick_random())); mm.set_instance_color(i, Color(b.r, b.g, b.b, 0.0)); mm.visible_instance_count = i + 1

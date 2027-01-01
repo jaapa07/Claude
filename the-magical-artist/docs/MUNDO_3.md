@@ -58,6 +58,9 @@ Plano dos capítulos 19 a 27. A base é `docs/ROTEIRO.md`; aqui está o que se f
 ## Peso e reaproveitamento
 Kits da vila, do navio e do mar com **neve por sombreador** (`mundo_neve.gdshader`): nenhuma textura nova. Peças novas: ondas paradas, barcos presos, gente no gelo, farol. Chão próprio (`gelo/neve.gdshader`). Alvo por capítulo: até 220 MB de textura.
 
+**Medido** (`tools/testes/texturas.gd`, `--toque`, na missão 4 do capítulo 19): de 393 para 263 MB na placa, e de 323 para 202 MB em arquivos. No mesmo aparelho de teste o capítulo 16 dá 365 e o 4 dá 348. Saiu o que só era carregado por engano ou por costume: inimigos e chefes do mundo 2, páginas fora da mão, a pintura do Mascareiro (o passo "cor" tem o nome do arquivo dela), o mato (`folhas_gelo.png`, metade do lado), fundos de outros capítulos, logotipos do menu. As maiores que ficaram: Sakray 24 MB, casas e peças pintadas 37, moradores 18, luta (`ui/lote`) 7,6, Sincelo 6,7, selo 5,3, armas 5,3, mato 5,3, lobo e onça 5,3 cada.
+- Fase sem mato: `"sem_mato": true`. Quem só fala de longe: `"so_voz": [...]` no arquivo da missão.
+
 ## Modelos prontos
 | Quem | Arquivo | Triângulos | Movimentos | Gerador |
 |---|---|---|---|---|
