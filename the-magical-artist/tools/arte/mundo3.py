@@ -19,9 +19,9 @@ def _pele_fre(W, p, q, k, v):
     W['hips'] = W['hips'] + s * q_
     for l, d in (('L', L), ('R', 1 - L)): W['leg_' + l] = W['leg_' + l] + s * (1 - q_) * d * (1 - .8 * j); W['shin_' + l] = W['shin_' + l] + s * (1 - q_) * d * .8 * j
     return W
-FICHA['fre'] = dict(alt=1.85, vistas=(416, 830, dict(cima=-415, baixo=-800)), diz=dict(cima='a fox woman with very long straight white hair down the back, white fox ears, white kimono with wide sleeves and red trim, wide red sash', baixo='a woman from the waist down, long royal blue skirt with red hem, black shoes'),
-    pecas=[dict(n='m3fre', z=2, o=(0, 0), tri=6000, fecha=(2.4, 2), sai=[(300, -9), (532, -9), (532, 250), (470, 268), (452, 296), (416, 304), (380, 296), (362, 268), (300, 250)], costas=[([(320, 300), (512, 300), (520, 470), (312, 470)], (372, 180)), ([(325, 470), (507, 470), (512, 560), (320, 560)], (400, 520)), ([(310, 560), (522, 560), (570, 1060), (262, 1060)], (330, 800))]),
-           dict(n='m3frecab', z=4, o=(300, 50), tri=4300, fecha=(1.2, 2), fica=[(290, 40), (542, 40), (542, 262), (474, 276), (456, 304), (416, 314), (376, 304), (358, 276), (290, 262)], costas=[([(350, 150), (482, 150), (482, 290), (350, 290)], (372, 180))], cabelo=(372, 180), rosto=[(376, 214), (456, 214), (460, 262), (440, 288), (416, 298), (392, 288), (372, 262)])])
+FICHA['fre'] = dict(alt=1.85, vistas=(416, 830, dict(cima=-415, baixo=-800)), diz=dict(cima='a fox woman with very long straight white hair down the back, white fox ears, white kimono with wide sleeves and red trim, wide red sash', baixo='a woman from the waist down, long royal blue pleated skirt with white seigaiha wave pattern near the hem, red hem, black shoes'),
+    pecas=[dict(n='m3fre', z=2, o=(0, 0), tri=4700, fecha=(2.4, 2), sai=[(300, -9), (532, -9), (532, 250), (470, 268), (452, 296), (416, 304), (380, 296), (362, 268), (300, 250)], costas=[([(320, 250), (512, 250), (520, 470), (312, 470)], (372, 180)), ([(325, 470), (507, 470), (512, 560), (320, 560)], (400, 520)), ([(310, 560), (522, 560), (570, 1060), (262, 1060)], (330, 800)), ([(386, 540), (446, 540), (446, 628), (386, 628)], (400, 520)), ([(250, 1050), (582, 1050), (585, 1086), (247, 1086)], (330, 800)), ([(240, 1086), (592, 1086), (592, 1122), (240, 1122)], (330, 1102))]),
+           dict(n='m3frecab', z=4, o=(300, 50), tri=3700, fecha=(1.2, 2), fica=[(290, 40), (542, 40), (542, 262), (474, 276), (456, 304), (416, 314), (376, 304), (358, 276), (290, 262)], costas=[([(350, 150), (482, 150), (482, 290), (350, 290)], (372, 180))], cabelo=(372, 180), rosto=[(376, 214), (456, 214), (460, 262), (440, 288), (416, 298), (392, 288), (372, 262)])])
 JUNTAS['fre'] = dict(_gente(1.90, (.136, 1.377), (.245, 1.157), (.333, .935), (.345, .82), (.085, .90), (.095, .50), (.082, .085), (.092, .02), 1.22, 1.47, 1.86, 1.05), alt=1.85, cacos=True, pele=_pele_fre, cara=dict(pele=(416, 270), olhos=[(393, 243, 12, 9.6), (439, 243, 12, 9.6)], boca=(416, 276, 10.5), rosto=[(374, 214), (458, 214), (460, 262), (440, 290), (416, 300), (392, 290), (372, 262)]))
 # ================================================================ Sincelo: o guerreiro de tinta na casca de gelo
 FICHA['sin'] = dict(alt=1.93, vistas=(416, 830, dict(cima=-415, baixo=-800)), diz=dict(cima='a faceless ink samurai with a wide conical straw hat covered with snow, straw rain cape covered with frost', baixo='a samurai from the waist down, dark navy tattered hakama trousers, feet covered with pale blue ice crystals'),
@@ -30,23 +30,58 @@ JUNTAS['sin'] = dict(_gente(2.02, (.170, 1.34), (.300, 1.11), (.385, .90), (.402
 
 # ================================================================ Freya: cauda, leque e gestos
 def fre():
-    rabo_ = [A(0, .97, -.10), A(.07, .84, -.24), A(.22, .76, -.36), A(.38, .83, -.42), A(.47, 1.02, -.42), A(.46, 1.24, -.38), A(.38, 1.40, -.34)]
-    def cauda(tr):
-        gr = [.030, .060, .098, .125, .118, .078, .004]; rg = np.random.default_rng(4); b_ = np.array(rabo_)
+    # as caudas brancas do desenho: uma no alto e duas de cada lado, cada uma com dois ossos
+    CAUDAS = [('a', [(0, .97, -.12), (.03, 1.00, -.34), (.10, 1.22, -.47), (.17, 1.46, -.45), (.12, 1.68, -.38)], .105), ('b', [(.03, .97, -.12), (.24, .90, -.33), (.47, .98, -.42), (.62, 1.20, -.41), (.57, 1.44, -.36)], .105), ('c', [(-.03, .97, -.12), (-.23, .92, -.34), (-.45, 1.04, -.44), (-.56, 1.28, -.43), (-.49, 1.50, -.38)], .100),
+        ('d', [(.03, .93, -.11), (.20, .70, -.30), (.46, .50, -.38), (.72, .54, -.38), (.84, .76, -.34)], .110), ('e', [(-.03, .93, -.11), (-.21, .68, -.29), (-.48, .46, -.37), (-.76, .48, -.37), (-.90, .68, -.33)], .110)]
+    def cauda(nome_, pts, gordo):
+        b_ = np.array(pts, float); t_ = np.linspace(0, 1, 9); i_ = t_ * 4; k_ = np.minimum(i_.astype(int), 3); u_ = (i_ - k_)[:, None]; q_ = lambda j: b_[np.clip(k_ + j, 0, 4)]; C = .5 * (2 * q_(0) + (q_(1) - q_(-1)) * u_ + (2 * q_(-1) - 5 * q_(0) + 4 * q_(1) - q_(2)) * u_**2 + (3 * q_(0) - q_(-1) - 3 * q_(1) + q_(2)) * u_**3); gr = np.interp(t_, [0, .2, .5, .72, .86, 1], [.26, .55, 1., .88, .46, .01]) * gordo
+        x = esculpida(lambda P: fio(P, [A(*c) for c in C], list(gr)), C.min(0) - gordo * 1.3, C.max(0) + gordo * 1.3, 330); p = x['p']; T = np.clip(np.stack([np.linalg.norm(p - c, axis=1) for c in C], 1), 1e-4, 9); w = T**-6; T = (w * t_).sum(1) / w.sum(1); c_ = np.stack([np.interp(T, t_, C[:, k]) for k in range(3)], 1); d = p - c_
+        x['uv'] = np.stack([np.clip(np.arctan2(np.linalg.norm(d[:, :2], axis=1), d[:, 2]) / np.pi, .02, .98), .02 + .96 * T], 1); w1, w2 = ss(.0, .16, T), ss(.36, .66, T); x['W'] = {'hips': 1 - w1, 'cauda_' + nome_: w1 * (1 - w2), 'caudb_' + nome_: w1 * w2}; x['traco'] = np.full(len(p), .40); x['ao'] = .62 + .38 * ss(.05, .30, T); return x
+    def pelo(tr, n, base, claro, pontas=0.):
+        u = np.linspace(0, 1, 128)[None]; y = np.linspace(0, 1, 256)[:, None]; rg = np.random.default_rng(5); I = np.zeros((256, 128, 3), np.float32); I[:] = base; f = cv2.GaussianBlur(rg.normal(size=(256, 128)).astype(np.float32), (0, 0), sigmaX=1.3, sigmaY=34); f /= f.std(); g = cv2.GaussianBlur(rg.normal(size=(256, 128)).astype(np.float32), (0, 0), sigmaX=5, sigmaY=40); g /= g.std()
+        I += claro * (ss(-.6, .9, g)[..., None] - .35); I -= (ss(1.0, 1.7, f) * .8)[..., None] * A(.22, .17, .08); tr[n] = np.clip(I - ss(.55, 1, y)[..., None] * pontas, 0, 1).astype(np.float32)      # mechas largas de tinta e poucos fios escuros
+    def tubo(E, D, fora, n=14, grosso=.93, lado=A(0, 0, 1.)):
+        # manga aberta: parede de fora, parede de dentro e a borda. fora: [(caminho 0..1, raio de lado, raio de frente)]
+        d = uni(D - E); a = uni(np.cross(d, lado)); b = np.cross(a, d); V_, U_, F_ = [], [], []; m = len(fora)
+        for s_, (r_, v0) in enumerate(((1., .0), (grosso, .5))):
+            for i, (t, ra, rb) in enumerate(fora):
+                for j in range(n + 1): g = 2 * np.pi * j / n; V_.append(E + (D - E) * t + d * (.022 * np.cos(g) * t) + (a * np.cos(g) * ra + b * np.sin(g) * rb) * r_ * (1 + .035 * np.sin(5 * g) * t)); U_.append((.02 + .96 * j / n, v0 + .02 + .46 * i / (m - 1)))
+        ix = lambda s_, i, j: s_ * m * (n + 1) + i * (n + 1) + j
+        for s_ in (0, 1):
+            for i in range(m - 1):
+                for j in range(n): q_ = [ix(s_, i, j), ix(s_, i, j + 1), ix(s_, i + 1, j + 1), ix(s_, i + 1, j)]; q_ = q_ if s_ else q_[::-1]; F_ += [(q_[0], q_[1], q_[2]), (q_[0], q_[2], q_[3])]
+        for j in range(n): q_ = [ix(0, m - 1, j), ix(0, m - 1, j + 1), ix(1, m - 1, j + 1), ix(1, m - 1, j)][::-1]; F_ += [(q_[0], q_[1], q_[2]), (q_[0], q_[2], q_[3])]
+        V_, F_ = np.array(V_), np.array(F_); N = normais(V_, F_)
+        if (N[:n + 1] * (V_[:n + 1] - E)).sum() < 0: F_ = F_[:, ::-1]; N = normais(V_, F_)
+        return dict(p=V_, n=N, uv=np.array(U_), f=F_, ao=np.r_[np.ones(m * (n + 1)), np.full(m * (n + 1), .72)], traco=np.r_[np.full(m * (n + 1), .4), np.zeros(m * (n + 1))])
+    def juba(tr):
+        # cabelo comprido das costas: cobre a emenda da cabeça e desce até a faixa
+        rg = np.random.default_rng(9); L_ = []
+        for x in np.linspace(-1, 1, 9): c = 1 - .35 * x * x; d = rg.uniform(-.02, .02); L_.append([A(.055 * x, 1.705, -.045 * c - .01), A(.100 * x, 1.63, -.118 * c - .01), A(.120 * x, 1.50, -.160 * c - .01), A(.135 * x, 1.36, -.190 * c), A(.140 * x + d, 1.20, -.200 * c), A(.120 * x + d, 1.07 + .05 * abs(x), -.195 * c), A(.085 * x + 2 * d, .985 + .09 * abs(x) + d, -.185 * c)])
         def campo(P):
-            s = fio(P, rabo_, gr)
-            for i in range(10): an = i * 2.4; o_ = A(np.cos(an), .2 * np.sin(an), np.sin(an)); L_ = [c + o_ * g * .72 * (1 + .25 * np.sin(j * 1.7 + i)) for j, (c, g) in enumerate(zip(b_, gr))]; L_[-1] = b_[-1] + o_ * .055 - A(0, rg.uniform(0, .10), 0); s = smin(s, fio(P, L_, [.012, .026, .036, .042, .038, .026, .002]), .010)
+            s = None
+            for l in L_: q_ = fio(P * A(1, 1, 1.25), np.array(l) * A(1, 1, 1.25), [.018, .032, .037, .038, .034, .024, .002]); s = q_ if s is None else smin(s, q_, .010)
             return s
-        x = esculpida(campo, b_.min(0) - .17, b_.max(0) + .17, 900); u = np.linspace(0, 1, 128)[None]; y = np.linspace(0, 1, 256)[:, None]; m = .5 + .5 * np.sin(u * 46 + 2.2 * np.sin(y * 5) + 1.4 * np.sin(u * 17)); I = np.zeros((256, 128, 3), np.float32); I[:] = A(.74, .79, .92); I += m[..., None]**2 * A(.22, .18, .07); k = ss(.80, .96, y + .05 * np.sin(u * 40))[..., None]; tr['cauda'] = np.clip(I * (1 - k) + A(.78, .22, .28) * (.8 + .3 * m[..., None]) * k, 0, 1)
-        d = np.stack([np.linalg.norm(x['p'] - c, axis=1) for c in b_], 1); t = np.argmin(d, 1); g_ = b_[np.minimum(t + 1, 6)] - b_[np.maximum(t - 1, 0)]; T = np.clip((t + np.einsum('ij,ij->i', x['p'] - b_[t], g_) / np.maximum((g_**2).sum(1), 1e-9) * 2) / 6, 0, 1); x['uv'] = np.stack([np.clip(np.arctan2(np.abs(x['p'][:, 0] - b_[t][:, 0]), (x['p'] - b_[t]) @ A(0, .3, -1.)) / np.pi, .02, .98), .02 + .96 * T], 1)
-        w1, w2, w3 = ss(.0, .14, T), ss(.34, .54, T), ss(.64, .86, T); x['W'] = dict(hips=1 - w1, cauda1=w1 - w2 * w1, cauda2=w1 * w2 * (1 - w3), cauda3=w1 * w2 * w3); x['traco'] = np.full(len(x['p']), .35); x['ao'] = np.clip(.55 + .6 * np.linalg.norm(x['p'] - b_[t], axis=1) / .11, .5, 1); return x
+        x = esculpida(campo, A(-.21, .93, -.28), A(.21, 1.76, .03), 600); pelo(tr, 'juba', A(.945, .96, .99), A(.09, .07, .02), A(.10, .07, .02)); tr['juba'] = tr['juba'][:, ::2]
+        h = x['p'][:, 1]; a, b = ss(1.54, 1.40, h), ss(1.30, 1.12, h); x['W'] = dict(head=1 - a, juba1=a * (1 - b), juba2=a * b); x['traco'] = np.full(len(h), .35); x['ao'] = np.ones(len(h)); return x
+    def mecha(l):
+        q_ = [A(l * .074, 1.685, .045), A(l * .103, 1.58, .066), A(l * .104, 1.47, .088), A(l * .106, 1.36, .135), A(l * .104, 1.24, .150), A(l * .096, 1.12, .145)]; g_ = [.014, .027, .030, .028, .022, .002]; k = A(1, 1, 1.5)
+        x = esculpida(lambda P: smin(fio(P * k, np.array(q_) * k, g_), fio(P * k, (np.array(q_) + A(l * .030, .03, -.035)) * k, [v * .8 for v in g_]), .010), A(-.20, 1.08, -.02) if l < 0 else A(.05, 1.08, -.02), A(-.05, 1.72, .21) if l < 0 else A(.20, 1.72, .21), 200); h = x['p'][:, 1]; a = ss(1.52, 1.40, h); x['W'] = dict(head=1 - a, chest=a); x['traco'] = np.full(len(h), .35); x['ao'] = np.ones(len(h)); return x
     def pecas(esc, base, tr):
-        for b, pai, i in (('cauda1', 'hips', 0), ('cauda2', 'cauda1', 2), ('cauda3', 'cauda2', 4)): osso('fre', b, pai, rabo_[i], rabo_[i + 2])
+        osso('fre', 'juba1', 'head', A(0, 1.54, -.14), A(0, 1.28, -.19)); osso('fre', 'juba2', 'juba1', A(0, 1.28, -.19), A(0, 1.0, -.19))
+        r_ = []; u = np.linspace(0, 1, 128)[None]; y = np.linspace(0, 1, 256)[:, None]; I = np.zeros((256, 128, 3), np.float32); I[:] = A(.985, .985, 1.); I -= (.30 * ss(.55, 1., u) * ss(0, .1, y) + .42 * ss(.16, 0, y) + .10 * ss(.35, 0, u))[..., None] * A(.34, .27, .10); tr['cauda'] = np.clip(I, 0, 1).astype(np.float32)      # branco liso, com a sombra fria do lado de trás e na raiz
+        for n_, pts, g_ in CAUDAS: osso('fre', 'cauda_' + n_, 'hips', A(*pts[0]), A(*pts[2])); osso('fre', 'caudb_' + n_, 'cauda_' + n_, A(*pts[2]), A(*pts[4])); r_.append(('cauda', cauda(n_, pts, g_), dict()))
+        I = np.zeros((256, 128, 3), np.float32); y = np.linspace(0, 1, 256)[:, None]; u = np.linspace(0, 1, 128)[None]; I[:] = A(.95, .96, 1.); I -= (ss(.45, .9, .5 + .5 * np.sin(u * 2 * np.pi * 5 + 3 * y)) * ss(.05, .35, y))[..., None] * A(.17, .11, .05); I[92:128] = A(.80, .14, .18); I[88:92] = A(.96, .82, .55); I[128:] = A(.66, .11, .16); I[128:] *= (1.05 - .5 * np.linspace(1, 0, 128))[:, None, None]; tr['manga'] = I; tr['pulso'] = np.full((256, 32, 3), 1., np.float32) * A(.96, .83, .76)
+        for l in 'RL':
+            E, D, H = (junta_de('fre', b + l) for b in ('fore_', 'hand_', 'hand_')); d = D - E; x = tubo(E + d * .30, E + d * 1.16, [(0, .082, .078), (.14, .094, .088), (.40, .106, .092), (.70, .122, .098), (1, .148, .108)]); r_.append(('manga', x, 'fore_' + l)); r_.append(('pulso', tubo(E + d * .55, E + d * 1.16, [(0, .030, .026), (1, .027, .022)], n=7), 'fore_' + l))
+        for l in (-1, 1): r_.append(('juba', mecha(l), dict()))
         a, b = A(-.135, 1.02, .085), A(-.060, 1.30, .125); d = uni(b - a); l_ = uni(np.cross(d, A(0, 0, 1.)))           # o leque azul, fechado, enfiado na faixa
-        leque = esculpida(lambda P: (lambda t, x, z: np.maximum(np.maximum(np.abs(x) - .012 - .020 * np.clip(t / .30, 0, 1) - .002 * np.cos(x * 900), np.abs(z) - .010), np.abs(t - .15) - .15))((P - a) @ d, (P - a) @ l_, (P - a) @ np.cross(d, l_)), np.minimum(a, b) - .05, np.maximum(a, b) + .05, 130); I = np.zeros((256, 32, 3), np.float32); I[:] = A(.16, .36, .78); I[:60] = A(.92, .94, 1.); I[:, ::5] *= .7; I[200:] = A(.16, .12, .20); tr['leque'] = I; return [('cauda', cauda(tr), dict()), ('leque', leque, 'hips')]
+        leque = esculpida(lambda P: (lambda t, x, z: np.maximum(np.maximum(np.abs(x) - .012 - .020 * np.clip(t / .30, 0, 1) - .002 * np.cos(x * 900), np.abs(z) - .010), np.abs(t - .15) - .15))((P - a) @ d, (P - a) @ l_, (P - a) @ np.cross(d, l_)), np.minimum(a, b) - .05, np.maximum(a, b) + .05, 130); I = np.zeros((256, 32, 3), np.float32); I[:] = A(.16, .36, .78); I[:60] = A(.92, .94, 1.); I[:, ::5] *= .7; I[200:] = A(.16, .12, .20); tr['leque'] = I; return r_ + [('juba', juba(tr), dict()), ('leque', leque, 'hips')]
     def balanca(m):
         k = max(1, round(m.dur / 2.6)); v = 1 + 4 * m.vento
-        for i, b in enumerate(('cauda1', 'cauda2', 'cauda3')): m.gira(b, x=(2 + 2 * i) * m.S(k, -.12 * i) * v, y=(4 + 4 * i) * m.S(k, -.12 * i + .25) * v)
+        for i, b in enumerate(('juba1', 'juba2')): m.gira(b, x=(1.5 + i) * m.S(k, -.1 * i) * v - 4 * m.vento, z=(1.5 + i) * m.S(k, .25 - .1 * i) * v)
+        for i, (n_, pts, _) in enumerate(CAUDAS):
+            f_ = .17 * i; l_ = np.sign(pts[3][0]); m.gira('cauda_' + n_, x=2.5 * m.S(k, f_) * v, y=3.5 * m.S(k, f_ + .25) * v, z=2 * m.S(k, f_ + .1) * v); m.gira('caudb_' + n_, x=4 * m.S(k, f_ - .14) * v, y=6 * m.S(k, f_ + .11) * v, z=3 * m.S(k, f_ - .04) * v)
     def prende(m, nome): baixa_bracos(m, 9); balanca(m)
     def extra(O, V):
         m = Gente('fre', 3.0, True); m.qual = 'aquece'; S = m.S; tr = .5 * S(17) * (.5 + .5 * S(1)); m.corpo(x=.006 * S(1), y=-.085 + .004 * S(2), incl=3); m.tronco(x=15 + tr + 1.2 * S(1)); m.olha(x=14 + 2 * S(1, .2) + tr, y=m.K(0, 3, -3, 0), z=3)       # encolhida, as duas mãos em volta de uma cor pequena
@@ -55,6 +90,14 @@ def fre():
         m = Gente('fre', 1.4); m.qual = 'repara'; o = m.K(0, 1, .8, 1, em=(0, .18, .4, 1)); m.corpo(y=-.085 + .03 * o, incl=3 - 3 * o); m.tronco(x=15 - 12 * o, y=-8 * o); m.olha(x=14 - 16 * o, y=-14 * o, z=3)                                       # percebe alguém: levanta o rosto de repente
         for la in 'RL': m.mao(la, [(0, (-.18, -.34, .58)), (.3, (-.10, -.20, .48)), (1.4, (-.12, -.24, .48))], polo=(.8, -1, -.1), dedo=(-.35, .5, .75))
         m.pes(); balanca(m); O['repara'] = m.fim()
+    monta_ = MG.monta
+    def monta(n_):
+        r, c, *resto = monta_(n_); q, f = c['q'], c['f']; m = q[f].mean(1); fora = (np.abs(m[:, 0] - 416) > 112) & (m[:, 1] > 530) & (m[:, 1] < 652); c['f'] = f[~fora]; esc = resto[1]; esc = abs(esc if np.isscalar(esc) else np.ravel(esc)[0])    # a bola do punho sai: entra a manga aberta
+        k = (c['k'] == 1) & (q[:, 1] < 132); h = 132 - q[k, 1]; l = np.sign(q[k, 0] - 416); eixo = 416 + l * np.interp(h, [0, 70], [34, 50]); t = ss(0, 14, h); alvo = eixo + l * .10 * h * t; p = c['p']; p[k, 0] += ((q[k, 0] - eixo) * .42 * t + (alvo - eixo)) * esc; p[k, 1] -= h * .30 * t * esc      # orelha de raposa: larga, aberta e mais baixa
+        s_ = (np.abs(q[:, 0] - 416) > 42) & (np.abs(q[:, 0] - 416) < 84) & (q[:, 1] > 250) & (q[:, 1] < 318) & (p[:, 2] > .03); w = ss(250, 262, q[s_, 1]) * ss(318, 296, q[s_, 1]); p[s_, 0] -= np.sign(q[s_, 0] - 416) * (np.abs(q[s_, 0] - 416) - 42) * .55 * w * esc; p[s_, 2] -= .035 * w       # a ponta cortada da mecha do corpo entra para debaixo da mecha nova
+        laco = (q[:, 0] > 380) & (q[:, 0] < 452) & (q[:, 1] > 516) & (q[:, 1] < 645) & (p[:, 2] < -.118); f_ = np.where((np.abs(q[:, 0] - 416) < 70) & (p[:, 2] > .05) & (np.abs(q[:, 1] - 500) < 9))[0]; a_ = f_[np.argmin(np.abs(q[f_, 0] - 380))]; c['uv'] = c['uv'].copy(); c['uv'][laco] = c['uv'][a_]       # o laço das costas é todo da cor da faixa
+        return (r, c, *resto)
+    MG.monta = monta
     pecs, im, O, V = MG.morador('fre', dict(calma=.9, passada=.27, dur_anda=1.04, dur_corre=.60, festa=.5, prende=prende), extra, pecas); return pecs, im, O, V, M2.GENTE, None
 
 # ================================================================ Sincelo
@@ -116,6 +159,8 @@ def sin():
     m = novo(2.2); k, ch = chaves(m, (0, .12, .36, .58, .78, 1)); m.corpo(y=k(-.06, -.04, -.42, -.44, -.60, -.66), z=k(0, -.08, -.04, 0, .12, .16), incl=k(2, -10, 6, 10, 34, 42), giro=k(-16, 0, -6, -6, -8, -8)); m.tronco(x=k(7, -18, 20, 26, 34, 38), y=4); m.gira('head', x=k(0, -14, 18, 26, 20, 16)); lanca(m, ch(GX, (-.34, .05, .12), (-.20, -.05, .34), (-.20, -.02, .34), (-.24, -.02, .30), (-.24, -.02, .28)), ch(GD, (-.3, .9, .2), (0, .86, .50), (0, .82, .56), (-.2, .45, .85), (-.3, .2, .9)), 0.); m.gira('leg_R', x=k(0, 0, -40, -44, -30, -20)); m.gira('shin_R', x=k(0, 0, 100, 108, 92, 84)); m.gira('leg_L', x=k(0, 0, -66, -70, -44, -30)); m.gira('shin_L', x=k(0, 0, 84, 90, 80, 74)); ok(m, 'morre')
     luz = np.zeros(im.shape[:2], np.float32); luz[:1024] = M2.aceso(im[:1024]); return pecs, im, O, V, M2.BICHOS, luz
 
+VISTAS = dict(fre=[('parado', .3, 0), ('parado', .3, 35), ('parado', .3, -40), ('parado', .3, 90), ('parado', .3, 180), ('aquece', .4, 30)])
+K.FICHA.update(FICHA)
 if __name__ == '__main__':
     t0 = time.time(); nome = sys.argv[1]; E_.ESC.update({('cab', 0): .75, ('tor', 0): FICHA[nome].get('folga', 1.7)}); K.E.ESC.update(E_.ESC)
     if 'malha' in sys.argv: MG.malha(nome); print('malha', round(time.time() - t0), 's', flush=True)
@@ -123,4 +168,9 @@ if __name__ == '__main__':
     if 'pinta' in sys.argv: MG.pintura(nome, True); print('pintado', round(time.time() - t0), 's', flush=True)
     pecas, img, O, V, onde, brilho = dict(fre=fre, sin=sin)[nome](); print({k: round(v, 2) if not isinstance(v, str) else v for k, v in V.items()}, 'triângulos', [len(r['f']) for _, r in pecas], round(time.time() - t0), 's', flush=True); sai = dict(fre='freya', sin='sincelo')[nome]; M2.B.ESQ[sai] = M2.B.ESQ[nome]
     if 'grava' in sys.argv: M2.grava(sai, onde, pecas, img, O, brilho)
+    if 'vistas' in sys.argv:                                     # folha grande, sem os retalhos de pálpebra e boca que o jogo liga e desliga
+        limpas = []
+        for no, r_ in pecas:
+            m = sum((w for b, w in r_['W'].items() if b[:2] == 'r_'), np.zeros(len(r_['p']))) > .5; limpas.append((no, dict(r_, f=r_['f'][~m[r_['f']].any(1)])))
+        M2.folha(nome, limpas, img, O, VISTAS.get(nome, [(None, 0, g) for g in (0, 35, 90, 180, -90, -35)]), K.arq(f'vistas_{nome}.jpg'), W=760, H=800, alt=JUNTAS[nome]['alt'] * 1.18, cols=3); sys.exit()
     quais = [(None, 0, 25), (None, 0, 90), (None, 0, 180), (None, 0, -60)] + [(n, u) for n in O if n != 'fala' for u in ((.12, .37, .62, .87) if n in ('anda', 'corre', 'morre', 'estocada', 'varre', 'crava', 'quebra', 'refaz', 'nasce') else (.45,))]; M2.folha(nome, pecas, img, O, quais, K.arq(f'folha_{nome}.jpg'), W=250, H=360, alt=JUNTAS[nome]['alt'] * 1.25)

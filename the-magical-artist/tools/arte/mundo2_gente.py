@@ -25,7 +25,7 @@ def pintura(nome, com):
     if not com: A_.fotografa(img, uv, (*r, None), vm, fi); os.replace(K.arq('pintor.json'), K.arq(f'pintor_{nome}.json'))
     if FICHA[nome].get('sem_verde'):                              # o pintor às vezes solta uma mancha verde que não é de ninguém
         b = np.ascontiguousarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); l = cv2.cvtColor(b, cv2.COLOR_RGB2LAB).astype(int); m = cv2.dilate(((l[..., 1] < 121) & (l[..., 0] > 60)).astype(np.uint8), np.ones((13, 13))); print('  verde', round(m.mean(), 5)); img = cv2.inpaint(b, m, 9, cv2.INPAINT_TELEA).astype(np.float32) / 255
-    Image.fromarray((img * 255).astype('u1')).save(K.arq(f'pele_{nome}.png')); K.foto(nome, r, vm, fi, uv, img); return r, vm, fi, uv, img
+    img = np.clip(img, 0, 1); Image.fromarray((img * 255).astype('u1')).save(K.arq(f'pele_{nome}.png')); K.foto(nome, r, vm, fi, uv, img); return r, vm, fi, uv, img
 
 def monta(nome):
     """Malha em metros, com pele nos ossos."""
