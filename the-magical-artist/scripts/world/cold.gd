@@ -44,7 +44,8 @@ func _physics_process(dt: float) -> void:
 	var j := Game.jogador; if j == null or Game.missoes == null: return
 	for p in gente: p.visible = absf(p.position.x - j.global_position.x) < 26.0
 	if j.estado == PlayerController.VENCIDO: valor = 0.0
-	if no_calor(j.global_position): valor = maxf(valor - ESQUENTA * dt, 0.0); if valor < 30.0: _disse.clear()
+	if no_calor(j.global_position):
+		valor = maxf(valor - ESQUENTA * dt, 0.0); if valor < 30.0: _disse.clear()
 	elif not Game.cena and not Game.menu and not protegido and j.estado != PlayerController.VENCIDO:
 		var k: float = nivel.dados.zonas[nivel.zona_em(j.global_position.x)].get("frio", 1.0); var teto := NA_LUTA if Game.missoes.em_luta else 100.0; if valor < teto: valor = minf(valor + 100.0 / ENCHE * k * dt, teto)
 		_avisa(dt, j)
