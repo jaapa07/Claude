@@ -69,6 +69,7 @@ func _entra(e: String) -> void:
 func _escolhe() -> String:
 	if quer != "" and d.golpes.has(quer): var q := quer; quer = ""; return q
 	var l: float = absf(alvo_pos().x - global_position.x); var pode: Array = []
+	if d.has("colado") and l < _k(float(d.colado[0])) and _seq % 2 == 0 and d.colado[1] not in mudo: return d.colado[1]      # encostado nele ninguém fica a salvo: [distância, golpe]
 	for n: String in _f().golpes:
 		var g: Dictionary = d.golpes[n]; if n in mudo or n == golpe and _f().golpes.size() > 2: continue
 		if l < float(g.get("de_longe", 0.0)) or l > _k(float(g.get("alcance", 99.0))): continue
@@ -142,7 +143,8 @@ func _golpeia(dt: float) -> void:
 			while _feito < _marcas.size() and u >= de + float(_g.get("cada", 0.2)) * _feito:
 				var p := _marcas[_feito]; _feito += 1; fx.onda(p, 1.05, Color("ff4a7a"), 0.85, 0.12); var o := Game.combate.atira(p + Vector3(-lado * 1.4, 7.6, 0), p, dano, 8.8, self); if _g.has("efeito"): o.ao_acertar = fez.emit.bind(_g.efeito)
 		"onda":
-			if u >= de and _feito == 0: _feito = 1; Game.cam.treme(0.9); Sound.toca("pancada"); var c := _onde(); c.y = chao(); fx.onda(c, _k(2.6), Color("b04bff"), 0.5, 0.2); for s: float in [1.0, -1.0] if _g.get("dois", false) else [lado]: _ondas.append({"x": c.x, "s": s, "n": 0, "t": 0.0, "ate": 24})
+			if u >= de and _feito == 0: _feito = 1; Game.cam.treme(0.9); Sound.toca("pancada"); var c := _onde(); c.y = chao(); fx.onda(c, _k(2.6), Color("b04bff"), 0.5, 0.2); if _g.has("raio"): Game.combate.golpe_em(c, _k(float(_g.raio)), dano, global_position)                    # quem está colado leva a pancada: a onda nasce depois dele
+			if _feito == 1 and not _marcou.has("onda"): _marcou.onda = true; var c := _onde(); for s: float in [1.0, -1.0] if _g.get("dois", false) else [lado]: _ondas.append({"x": c.x, "s": s, "n": 0, "t": 0.0, "ate": 24})
 		"investida":
 			if u >= de and u < ate:
 				vel = Vector3(_dir * float(_g.vel) * _pr(), 0, 0); if fmod(t, 0.1) < dt: fx.respingo(Vector3(global_position.x, chao(), 0.2), Vector3(-_dir, 0.7, 0), 3.4, 5, InkFx.SOMBRA, 0.13, 0.6)

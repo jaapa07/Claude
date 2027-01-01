@@ -11,7 +11,7 @@
 		"fases": [{"golpes": ["pinca", "ferrao", "cospe"]}, {"ate": 0.66, "golpes": ["pinca", "ferrao", "cospe", "enterra"], "abre": "enterra", "pressa": 1.08}, {"ate": 0.3, "golpes": ["ferrao", "pinca", "enterra", "cospe"], "abre": "cospe", "pressa": 1.18}]
 	},
 	"capitao": {
-		"cores": {"borda": "5a2ad0", "veio": "ffc46a", "plano": "2a1470", "cor": "140a38"}, "lacos": ["parado", "anda", "tonto", "senta"], "passo": 0.92, "perto": 3.0, "yaw": 56, "fundo": -0.6, "pisa": 0.65, "tom_passo": 1.0, "tomba": 0.17, "tonto": 3.2, "nasce": "levanta",
+		"cores": {"borda": "5a2ad0", "veio": "ffc46a", "plano": "2a1470", "cor": "140a38"}, "lacos": ["parado", "anda", "tonto", "senta"], "passo": 0.92, "perto": 3.0, "yaw": 56, "fundo": -0.6, "pisa": 0.65, "tom_passo": 1.0, "tomba": 0.17, "tonto": 3.2, "nasce": "levanta", "colado": [1.2, "estaca"],
 		"golpes": {
 			"ancora": {"clip": "golpe", "que": "area", "de": 0.92, "ate": 1.04, "fim": 2.0, "ponto": [2.05, 0.35], "raio": 0.85, "dano": 1.3, "marca": true, "chao": true, "preso": [1.02, 1.6], "alcance": 3.4, "apara": false, "bate": "pancada"},
 			"gancho": {"clip": "gancho", "que": "area", "de": 1.22, "ate": 1.34, "fim": 2.8, "ponto": [5.0, 0.35], "raio": 0.95, "dano": 1.1, "marca": true, "chao": true, "preso": [1.3, 2.25], "de_longe": 3.2, "alcance": 6.4, "apara": false, "bate": "pancada"},

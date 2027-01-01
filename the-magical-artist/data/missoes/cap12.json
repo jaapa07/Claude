@@ -90,6 +90,10 @@
 			{"tipo": "voz", "quem": "tinta", "texto": "Trouxeram com quem treinar. Mais papel subindo a duna!", "ja": true},
 			{"tipo": "objetivo", "texto": "Aprenda a esperar"},
 			{"tipo": "jogo", "nome": "duel", "contra": "papel", "x": 158.6, "rodadas": [{"ventos": [], "venceu": ["dylan", "Isso. Você ouviu a folha."]}, {"ventos": [1.2], "diz": [["dylan", "Agora com vento. O vento mente."]], "venceu": ["menina", "Partiu no meio! Igual melancia!"]}, {"ventos": [1.5, 0.6], "venceu": ["dylan", "O de papel não espera. Ele corta quando tem medo."]}], "cedo": ["dylan", "Cedo. Ela ainda está no ar."], "tarde": ["dylan", "Tarde. Ela já tinha chegado."], "sussurro": ["tinta", "Olhe só para a folha. Encostou na areia, corta."]},
+			{"tipo": "segue", "quem": "kellan", "a": 0},
+			{"tipo": "segue", "quem": "dylan", "a": 0},
+			{"tipo": "segue", "quem": "menina", "a": 0},
+			{"tipo": "segue", "quem": "mapeiro", "a": 0},
 			{"tipo": "muda", "x": 157.4, "z": 0.3, "lado": 1, "gente": [["kellan", 159.7, -0.6, -1], ["dylan", 155.9, -0.9, 1], ["menina", 154.8, -1.2, 1], ["mapeiro", 153.4, -1.7, 1]], "seg": 0.5},
 			{"tipo": "camera", "de": [157.6, 1.9, 6.8], "para": [157.6, 1.1, -0.5], "seg": 1.0, "fov": 40},
 			{"tipo": "fala", "quem": "kellan", "texto": "Quatro anos esperando. E ninguém nunca voltou?"},
@@ -97,6 +101,10 @@
 			{"tipo": "fala", "quem": "kellan", "texto": "Eu não teria conseguido. Eu teria desenhado o mar."},
 			{"tipo": "fala", "quem": "dylan", "texto": "Desenhado não molha."},
 			{"tipo": "espera", "seg": 1.0},
+			{"tipo": "segue", "quem": "menina", "a": 1.5},
+			{"tipo": "segue", "quem": "dylan", "a": 2.5},
+			{"tipo": "segue", "quem": "kellan", "a": 3.5},
+			{"tipo": "segue", "quem": "mapeiro", "a": 4.6},
 			{"tipo": "salvar"}
 		]},
 		{"id": "um_golpe_so", "titulo": "Um golpe só", "inicio": {"x": 160.0, "z": 0.4, "lado": 1, "noite": 0.0, "muro": 172.0, "gente": [["dylan", 155.4, -0.9, 1], ["menina", 154.4, -1.2, 1], ["kellan", 153.2, -1.5, 1], ["mapeiro", 152.0, -1.8, 1]]}, "passos": [

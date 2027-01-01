@@ -49,6 +49,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	toque = DisplayServer.is_touchscreen_available() and (OS.has_feature("mobile") or OS.has_feature("web_ios") or OS.has_feature("web_android") or not OS.has_feature("web"))
 	if pedido("toque"): toque = true; _fixo = true
+	if pedido("teclado"): toque = false; _fixo = true                                         # testes: as fotos do robô mostram a tela do computador
 	_acoes()
 	_le_opcoes()
 

@@ -191,6 +191,7 @@ godot --headless --path . --fixed-fps 60 -- --robo
 | Opção | O que faz |
 |---|---|
 | `--capitulo=2` | joga esse capítulo, com o que já teria ganho antes |
+| `--teclado` | fica na tela de computador (o toque do robô não traz os botões do celular) |
 | `--segue` | no fim do capítulo escolhe "Continuar" e joga o seguinte |
 | `--missao=5` | começa na missão 5 (a primeira é 0) |
 | `--ate=rio` | para quando a missão `rio` termina |
