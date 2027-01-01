@@ -3,6 +3,7 @@ O corpo nasce como nos outros do mundo 3 (copista.py); as juntas e os passos sã
 uso: PASTA=<rascunho> python3 mundo3_fera.py [malha] [foto] [pinta] [grava] [vistas]
 precisa em PASTA: m3fer_cor.png, vol/m3fer.npz e vol/m3fer_entrada.png, fera_quadro.json (do quadro do desenho para o do lobo)."""
 import json, os, sys, time
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -26,12 +27,23 @@ def monta():
         for b in np.linspace(0, 1 - a, max(1, int(round(9 * (1 - a))))): S[tuple(np.round((T[:, 0] * (1 - a - b) + T[:, 1] * a + T[:, 2] * b - lo) / g).astype(int).T)] = True
     C = type('C', (), {})(); C.S = nd.binary_fill_holes(nd.binary_closing(S, iterations=2)); C.g, C.lo = g, lo; cam = K.arq(f'pesos_{N}.npz')
     if 'malha' in sys.argv or 'pesos' in sys.argv or not os.path.exists(cam): W = feras.pele(D, C, p, f, .020); np.savez(cam, **W)
-    W = dict(np.load(cam)); cab = ss(.62, .78, p[:, 2]) * ss(1.30, 1.42, p[:, 1]); ore = W['ear_L'] + W['ear_R']                 # a cabeça lisa não pode dobrar
+    W = dict(np.load(cam)); cab = ss(.22, .56, p[:, 2]) * ss(1.04, 1.30, p[:, 1]); ore = W['ear_L'] + W['ear_R']                 # a cabeça lisa não pode dobrar
     for b in W:
         if b != 'head' and b[:3] != 'ear': W[b] = W[b] * (1 - cab)
     W['head'] = np.maximum(W['head'], cab * (1 - ore)); s = sum(W.values()); W = {b: w / np.maximum(s, 1e-6) for b, w in W.items()}
+    lim = .775 + (1.51 - p[:, 1]) * .2; rab = ss(-.03, .05, -p[:, 2] - lim) * ss(.22, .30, p[:, 1]) * ss(1.62, 1.54, p[:, 1]); baixo = ss(1.46, 1.36, p[:, 1]); rab = rab * (1 - baixo) + (rab > .5) * baixo; cau = [b for b in W if b[:4] == 'tail']; tc = sum(W[b] for b in cau); per = {b: np.exp(-((p[:, 1] - h) / .16) ** 2) for b, h in zip(sorted(cau), np.linspace(1.45, .45, len(cau)))}; sp = sum(per.values())      # a cauda desce colada na perna: quem é cauda é só cauda, quem é perna é só perna
+    for b in W: W[b] = W[b] * (1 - rab) / np.maximum(1 - tc, .05) if b not in cau else per[b] / sp * rab
+    s = sum(W.values()); W = {b: w / np.maximum(s, 1e-6) for b, w in W.items()}; tc = sum(W[b] for b in cau); tt = tc[f]; solta = (np.ptp(tt, axis=1) > .45) & (p[f][:, :, 1].mean(1) < 1.36); print('pontes entre cauda e perna:', int(solta.sum())); tv = tc[vm][fi].mean(1); pv = p[vm][fi].mean(1)
+    M = np.zeros(img.shape[:2], np.uint8); H_, W_ = M.shape; coxa = (tv < .5) & (pv[:, 2] < -.35) & (pv[:, 1] > .45); uu = uv[fi] * (W_, H_)
+    for t in uu[coxa]: cv2.fillConvexPoly(M, np.round(t).astype(np.int32), 255, cv2.LINE_8)
+    O_ = np.zeros_like(M)
+    for t in uu[~coxa]: cv2.fillConvexPoly(O_, np.round(t).astype(np.int32), 255, cv2.LINE_8)
+    M = cv2.dilate(M, np.ones((5, 5))) * (O_ == 0) | M; sat = img.max(2) - img.min(2); r_ = nd.gaussian_filter(((M > 0) & (sat > .17)).astype(float), 1.2)[..., None] * (M > 0)[..., None]; lu = img.mean(2, keepdims=True); img = (img * (1 - r_) + np.clip(.62 + lu * .55, 0, 1) * np.array((.94, .92, .985)) * r_).astype(np.float32)
+    T_ = np.zeros_like(M)
+    for t in uu[(tv > .5) & (pv[:, 1] < 1.36)]: cv2.fillConvexPoly(T_, np.round(t).astype(np.int32), 255, cv2.LINE_8)
+    sat = img.max(2) - img.min(2); r_ = nd.gaussian_filter(((T_ > 0) & (sat < .25)).astype(float), 1.5)[..., None]; r_ = np.clip(r_ * 1.4, 0, 1) * (cv2.dilate(T_, np.ones((3, 3))) > 0)[..., None]; img = (img * (1 - r_) + np.array((.42, .16, .66)) * (.55 + .5 * img.mean(2, keepdims=True)) * r_).astype(np.float32)      # o roxo é da cauda, não da coxa
     juba = ss(.05, .35, p[:, 2]) * ss(.95, 1.15, p[:, 1]) * (1 - cab); p = p.copy(); p[:, 0] *= 1 + .16 * juba; cor = ss(-.75, -.3, p[:, 2]) * ss(.80, 1.0, p[:, 1]); p[:, 0] *= 1 + .08 * cor                                   # mais largo de peito que o lobo
-    p = p * GRANDE; ao = M2.oclui(p / GRANDE, n, f, .55); solto = np.clip(W['tail_4'] * .7 + W['tail_5'], 0, 1); return dict(p=p[vm], n=n[vm], uv=uv, f=fi, W={b: w[vm] for b, w in W.items()}, ao=ao[vm], traco=np.full(len(vm), .5), solto=solto[vm]), img
+    p = p * GRANDE; ao = M2.oclui(p / GRANDE, n, f, .55); solto = np.clip(W['tail_4'] * .7 + W['tail_5'], 0, 1); return dict(p=p[vm], n=n[vm], uv=uv, f=fi[~solta], W={b: w[vm] for b, w in W.items()}, ao=ao[vm], traco=np.full(len(vm), .5), solto=solto[vm]), img
 
 # ================================================================ movimentos da Fera: os do lobo com mais peso, e os dela
 def estica(a, k): return a[0] * k, a[1]
@@ -44,7 +56,7 @@ def patada(E):
 def investida(E):
     """Raspa o chão duas vezes, abaixa a cabeça lisa e fica pronta; quem corre é o galope."""
     m = Q.Quad(E, 1.3); K_ = m.k; m.tronco_(py=K_((0, -.05), (.35, -.16), (1.05, -.26), (1.3, -.20)), pz=K_((0, 0), (.4, -.08), (1.05, -.20), (1.3, -.06)), x=K_((0, 0), (1.05, 4), (1.3, 2)), sx=K_((0, 1), (1.05, 9), (1.3, 5)), cx=K_((0, 0), (1.05, 8), (1.3, 4)))
-    m.cabeca(x=K_((0, 7), (.35, 30), (1.3, 40)), pesc=K_((0, 2), (.35, 26), (1.05, 36), (1.3, 32)), z=3 * np.sin(m.t * 9)); m.gesto_orelha(K_((0, .1), (.35, .85), (1.3, .95))); m.rabo(x=K_((0, 0), (.5, 24), (1.3, 30)), curva=3, onda=3)
+    m.cabeca(x=K_((0, 7), (.35, 20), (1.3, 27)), pesc=K_((0, 2), (.35, 20), (1.05, 27), (1.3, 24)), z=3 * np.sin(m.t * 9)); m.gesto_orelha(K_((0, .1), (.35, .85), (1.3, .95))); m.rabo(x=K_((0, 0), (.5, 16), (1.3, 20)), curva=3, onda=3)
     ras = lambda t0: [(t0, (0, 0, .20)), (t0 + .12, (0, .20, .30)), (t0 + .22, (0, .01, .34)), (t0 + .36, (0, 0, -.10))]; m.frente('R', K_((0, (0, 0, .04)), *ras(.14), *ras(.58), (1.14, (0, 0, .08)), (1.3, (0, 0, .08))), pit=K_((0, 0), (.24, 34), (.38, 0), (.68, 34), (.82, 0), (1.3, 0))); m.frente('L', (.03, 0, .06)); m.tras('R', (-.05, 0, -.10), 5); m.tras('L', (.05, 0, .10)); return m.fim()
 def dano(E):
     m = Q.Quad(E, .55); k = m.k((0, 0), (.08, 1), (.24, .55), (.55, 0)); m.tronco_(py=-.05 - .07 * k, pz=-.14 * k, x=-5 * k, z=5 * k, cx=-6 * k, cy=8 * k); m.cabeca(x=7 - 18 * k, y=22 * k, z=14 * k, pesc=2 - 8 * k); m.gesto_orelha(.1 + .8 * k); m.rabo(x=-16 * k, onda=3); m.apoio(FR=((0, 0, .04), 0, 0), TR=((0, 0, -.08), 4, 0)); return m.fim()
@@ -65,6 +77,6 @@ if __name__ == '__main__':
     r, img = monta(); O = movimentos(); J_ = ossos(); pont = {b: tuple(A(*p) * GRANDE) for b, p in feras.pontas(D).items() if b != 'jaw'}
     for n_ in (N, 'fera'): M2.B.ESQ[n_] = dict(desl=(0, 0, 0), j=J_, p=pont, extra={}); M2.SOLO[n_] = dict(esc=1., base=A(0, 0, 0), pano=[], alt=3.0)
     print('triângulos', len(r['f']), 'ossos', len(J_), round(time.time() - t0), 's', flush=True); img, _ = M2.folha_unica(img, {})
-    if 'grava' in sys.argv: M2.grava('fera', M2.BICHOS, [('corpo', r)], img, O)
-    V = [('parado', .2, 40), ('parado', .2, 90), ('parado', .2, -90), ('parado', .2, 0), ('parado', .2, 180), ('hesita', .5, 55), ('anda', .12, 80), ('anda', .62, 80), ('investida', .8, 70), ('corre', .30, 80), ('patada', .28, 50), ('patada', .44, 50), ('bote', .32, 70), ('dano', .2, 60), ('cai', .5, 60), ('caido', .3, 60)]
+    if 'grava' in sys.argv: M2.grava('fera', M2.BICHOS, [('corpo', r)], img, O, np.zeros(img.shape[:2]))
+    V = [('parado', .2, 40), ('parado', .2, 90), ('parado', .2, -90), ('parado', .2, 0), ('parado', .2, 180), ('hesita', .5, 55), ('anda', .12, 80), ('anda', .62, 80), ('investida', .8, 70), ('corre', .30, 80), ('patada', .28, 70), ('patada', .44, 70), ('bote', .32, 70), ('dano', .2, 60), ('cai', .6, -70), ('caido', .3, -70)]
     M2.folha('fera', [('corpo', r)], img, O, V, K.arq('vistas_fera.jpg'), W=640, H=560, alt=3.9, cols=4, meio=(0, 1.45, 0)); print(round(time.time() - t0), 's')
