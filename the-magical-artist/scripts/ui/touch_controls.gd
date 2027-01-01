@@ -94,7 +94,8 @@ func _move(d: Dictionary, p: Vector2) -> void:
 ## Um botão só existe quando ele já sabe fazer aquilo.
 func _tem(a: String) -> bool:
 	match a:
-		"especial": return _especial()
+		"especial": return _especial() and not Game.sem_livro
+		"livro": return not Game.sem_livro
 		"usar": return Game.hud.oferta != ""
 		"defender": return Game.dados.arma != ""
 		"tinteiro": return "azul" in Game.dados.tinteiros

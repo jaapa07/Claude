@@ -254,7 +254,7 @@ func levanta() -> void:
 func cura(v: float) -> void: vida = minf(vida + v, Game.dados.vida_max); Game.mudou.emit()
 
 func soma_brilho(v: float) -> void:
-	if not Game.dados.get("especial", false): return
+	if not Game.dados.get("especial", false) or Game.sem_livro: return
 	if Game.missoes: v *= float(Game.missoes.roteiro.get("forca", {}).get("brilho", 1.0))
 	var antes := brilho; brilho = clampf(brilho + v, 0.0, 100.0)
 	if antes < 100.0 and brilho >= 100.0: Sound.toca("cheio"); Game.aviso.emit("especial")
@@ -288,7 +288,7 @@ func recolhe_especial() -> void:
 	if _tw_esp and _tw_esp.is_valid(): _tw_esp.kill(); RenderingServer.global_shader_parameter_set("penumbra", 0.0)
 
 func usa_especial() -> void:
-	if brilho < 100.0 or not is_on_floor() or (especial and is_instance_valid(especial)): return
+	if Game.sem_livro or brilho < 100.0 or not is_on_floor() or (especial and is_instance_valid(especial)): return
 	brilho = 0.0; Game.mudou.emit(); entra_em_cena(); inv = 3.4; velocity = Vector3.ZERO
 	var alvo := Game.combate.alvo_de(global_position, lado, 14.0)
 	if alvo: lado = signf(alvo.global_position.x - global_position.x) if absf(alvo.global_position.x - global_position.x) > 0.1 else lado

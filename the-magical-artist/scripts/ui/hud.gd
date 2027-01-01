@@ -92,7 +92,7 @@ var _era_toque := false
 func _cartas() -> void:
 	if _era_toque != Game.toque: _era_toque = Game.toque; _arruma()                          # do teclado para os dedos: as cartas dão lugar aos botões
 	for i in 4: var p := Game.invocacoes.atalho(i) if Game.invocacoes else ""; if cartas[i].pagina != p: cartas[i].pagina = p
-	for c in cartas: c.visible = not Game.dados.atalhos.is_empty()
+	for c in cartas: c.visible = not Game.dados.atalhos.is_empty() and not Game.sem_livro
 
 # ---------------------------------------------------------------- quadro a quadro
 func _process(dt: float) -> void:

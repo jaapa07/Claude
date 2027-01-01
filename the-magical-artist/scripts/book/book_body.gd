@@ -4,7 +4,7 @@ extends Node3D
 
 const MODELO := preload("res://assets/weapons/livro.glb")
 ## Ordem dos desenhos no atlas de páginas.
-const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho", "escorpiao", "arco", "ancora", "muralha", "copia"]
+const PAGINAS := ["onca", "espada", "lanterna", "lanca", "defensor", "lobo", "dragao", "fenix", "mascara", "golem", "mancha_viva", "olho", "escorpiao", "arco", "ancora", "muralha", "copia", "raposa"]
 const NO_ATLAS := 12                          # as do mundo 2 moram num segundo atlas, que só é aberto quando uma delas aparece
 const ATLAS_2 := "res://assets/parchment/paginas2.png"
 
@@ -83,7 +83,7 @@ func esvazia(v: float) -> void: _vazia = v
 func centro() -> Vector3: return global_position + Vector3(0, 0.05, 0)
 
 func _process(dt: float) -> void:
-	_tempo += dt; visivel = move_toward(visivel, alvo, dt * 5.0); luz = move_toward(luz, alvo_luz, dt * 4.5); visible = visivel > 0.01
+	_tempo += dt; visivel = move_toward(visivel, 0.0 if Game.sem_livro else alvo, dt * 5.0); luz = move_toward(luz, alvo_luz, dt * 4.5); visible = visivel > 0.01
 	if _vt < 1.0:
 		_vt = minf(_vt + dt / _vd, 1.0)
 		if _vt >= 1.0: esq = _de[0]; _m.pag_e.set_shader_parameter("qual", esq); _proxima()

@@ -119,6 +119,7 @@ func simula(n: int, cap := capitulo) -> Dictionary:
 					elif p.nome == "blue_house": d.vida_max += 20.0
 					elif p.nome == "first_blue": d.artefatos.append(p.nome_dele)
 					elif p.nome == "first_lantern": d.paginas.append("lanterna")
+					elif p.nome == "fox_caught": d.rostos[p.quem] = maxi(int(d.rostos.get(p.quem, 0)), 1)
 					elif p.nome == "learn_page": d.paginas.append(p.pagina); if p.has("na_mao"): na_mao[int(p.na_mao)] = p.pagina
 					elif p.nome == "first_gold": d.artefatos.append(p.nome_dele); d.paginas.append("copia")
 	if not real.is_empty():
@@ -146,7 +147,7 @@ func prepara(n: int) -> void:
 		for g: Dictionary in roteiro.get("gente", []): _poe_gente(g)
 		for f: Dictionary in roteiro.get("folhas", []): _poe_folha(f)
 		_poe_brindes(); passeio.prepara(mundo)
-	Game.invocacoes.ordens = capitulo > 7; Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
+	Game.sem_livro = (lista()[n].get("inicio", {}) if n < lista().size() else {}).get("sem_livro", false); Game.jogador.corpo.livro.visible = false; Game.invocacoes.ordens = capitulo > 7; Game.combate.coisas.refaz(); Game.combate.gotas.refaz(); segredos.refaz()
 	for k: String in Game.dados.lacunas: if _lacunas().has(k): _lacunas()[k].ja(); _lacunas()[k].visible = true
 	for k: String in Game.dados.fechaduras: if fechaduras().has(k): fechaduras()[k].ja()
 	for k: String in gente: (gente[k] as Villager).poe_estado(Cast.estado(k))
@@ -654,7 +655,7 @@ func _caiu(a: Vector2, p: Dictionary, desenho := "", feito := 0.0, conta := Vect
 	Game.dados.quedas = int(Game.dados.quedas) + 1; if feito > antes: Game.dados.marcas[k] = feito
 	h.livro.fecha(); Sound.abafa(true); h.quase.comeca(); await _ou_botao(v.cai); h.voz.limpa(); await h.pincel.cobre(v.cobre); h.quase.mostra(desenho, feito, antes, conta)
 	Game.combate.limpa(); Game.invocacoes.limpa(); Game.invocacoes.descanso.zera(); h.chefe(null); var x: float = clampf(p.get("volta_x", a.x + 1.6), a.x, a.y); j.levanta(); j.tinta.valor = maxf(j.tinta.valor, j.tinta.maximo * 0.7); j.aparece(Vector3(x, Game.nivel.altura(x) + 0.05, 0)); Game.cam.salta()
-	await _ou_botao(v.mostra); h.quase.some(v.resto); Sound.abafa(false, 0.5); h.pincel.lava(v.lava); var l: Array = roteiro.get("quedas", ["De novo."]); h.voz.fala("tinta", l[(int(Game.dados.quedas) - 1) % l.size()])
+	await _ou_botao(v.mostra); h.quase.some(v.resto); Sound.abafa(false, 0.5); h.pincel.lava(v.lava); var l: Array = roteiro.get("quedas", ["De novo."]); h.voz.fala(roteiro.get("quedas_de", "tinta"), l[(int(Game.dados.quedas) - 1) % l.size()])
 
 func _chave_da_luta() -> String: return "%s:%d" % [lista()[atual].id if atual >= 0 else "prologo", int(Game.dados.passo)]
 

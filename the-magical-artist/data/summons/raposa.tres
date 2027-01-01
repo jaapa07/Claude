@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SummonData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/summoning/summon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titulo = "Raposa"
+descricao = "Ela provoca e os monstros vão atrás. Quem bate nela acerta um boneco, e leva a mordida nas costas."
+tipo = "raposa"
+custo = 24.0
+duracao = 9.0
+descanso = 16.0
+dano = 20.0
+escala = 1.0
+desenho = 1.3
+ordem = 14

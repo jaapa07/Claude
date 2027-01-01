@@ -7,6 +7,7 @@ signal roubada
 const CALOR := 4.6                              # metros em que o frio vai embora
 const PE := Vector3(0, 0.34, 0)
 var cinza := 0.0                                # 1 = alguém levou a cor: ainda esquenta, mas é um fogo sem laranja
+var falso := false                              # {"falso": true}: arde, mas não esquenta (o nono disfarce do capítulo 20)
 var _tam := 1.0
 var _chao: MeshInstance3D
 var _alta: NightFlame
@@ -16,7 +17,7 @@ static var _clarao: GradientTexture2D
 func _init(d: Dictionary) -> void: super(d)
 
 func _ready() -> void:
-	var nivel := get_parent() as WorldLevel; position = Vector3(_d.x, nivel.altura(_d.x) if nivel else 0.0, _d.get("z", -2.2)); alcance = _d.get("raio", CALOR); _tam = _d.get("grande", 1.0)
+	var nivel := get_parent() as WorldLevel; position = Vector3(_d.x, nivel.altura(_d.x) if nivel else 0.0, _d.get("z", -2.2)); alcance = _d.get("raio", CALOR); _tam = _d.get("grande", 1.0); falso = _d.get("falso", false)
 	_mi = MeshInstance3D.new(); add_child(_mi); _mi.scale = Vector3.ONE * _tam; _chama = NightFlame.new(1.55 * _tam, 0.58); add_child(_chama); _chama.position = PE + Vector3(0, 0.56 * _tam, 0.14)
 	for q: Array in [[-0.24, 0.92, 0.20], [0.25, 0.78, 0.24]]: var f := NightFlame.new(float(q[1]) * _tam, 0.0); f._halo.visible = false; f._halo.scale = Vector3.ONE * 0.001; add_child(f); f.position = PE + Vector3(float(q[0]) * _tam, 0.34 * float(q[1]) * _tam, float(q[2])); _linguas.append(f)
 	var c := StaticBody3D.new(); c.collision_layer = 1; add_child(c); PaintGap._caixa(c, Vector3(0, 0.5, -0.1), Vector3(0.9, 1.0, 0.7) * _tam)
@@ -35,15 +36,17 @@ func _cores() -> void:
 	if _alta: _alta.cor(Color("ff8a2a"), Color("fff6cc"), Color(1.0, 0.72, 0.36))
 func perto(p: Vector3) -> bool: return absf(p.x - global_position.x) < 2.6 and absf(p.y - global_position.y) < 1.6
 func foco() -> Vector3: return to_global(PE + Vector3(0, 0.45 * _tam, 0))
-func quente(p: Vector3) -> bool: return (estado == "acesa" or cinza > 0.5) and absf(p.x - global_position.x) < alcance * (0.55 if cinza > 0.5 else 1.0) and absf(p.y - global_position.y) < 3.4
+func quente(p: Vector3) -> bool: return not falso and (estado == "acesa" or cinza > 0.5) and absf(p.x - global_position.x) < alcance * (0.55 if cinza > 0.5 else 1.0) and absf(p.y - global_position.y) < 3.4
 
-func ja(e: String) -> void: cinza = 1.0 if e == "cinza" else 0.0; super("apagada" if e == "cinza" else e); _cores(); _chama.visible = estado == "acesa"; if _alta: _alta.visible = estado == "acesa"
+func ja(e: String) -> void:
+	if falso: visible = e != "apagada"
+	cinza = 1.0 if e == "cinza" else 0.0; super("apagada" if e == "cinza" else e); _cores(); _chama.visible = estado == "acesa"; if _alta: _alta.visible = estado == "acesa"
 
 func _process(dt: float) -> void:
 	_t += dt; _lume = lerpf(_lume, 1.0 if estado == "acesa" or cinza > 0.5 else _rascunho, 1.0 - exp(-dt * 6.0)); var s := _lume * (1.0 + 0.05 * sin(_t * 9.0) + 0.03 * sin(_t * 23.0))
 	_chama.visible = s > 0.03; _chama.forca = minf(s, 1.0); for i in 2: _linguas[i].visible = _chama.visible; _linguas[i].forca = clampf(s * (0.92 + 0.10 * sin(_t * (7.0 + 3.0 * i) + i * 2.0)), 0.0, 1.0)
 	if _alta: _alta.visible = estado == "acesa" and _lume > 0.5; _alta.forca = smoothstep(0.5, 1.0, _lume) * 1.3
-	var m: StandardMaterial3D = _chao.material_override; m.albedo_color = Color(1.0, 0.46, 0.16).lerp(Color(0.40, 0.48, 0.60), cinza) * (0.42 * s); _chao.visible = s > 0.03
+	var m: StandardMaterial3D = _chao.material_override; m.albedo_color = Color(1.0, 0.46, 0.16).lerp(Color(0.40, 0.48, 0.60), cinza) * (0.42 * s); _chao.visible = s > 0.03 and not falso
 	NightLight.poe(self, global_position + Vector3(0, 1.1, 1.2), alcance * minf(_lume, 1.0) if _lume > 0.3 else 0.0)
 var _rascunho := 0.0
 

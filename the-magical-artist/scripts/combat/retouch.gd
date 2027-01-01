@@ -28,12 +28,14 @@ func _ready() -> void:
 
 func custo() -> float: return float(c.custo) * barato
 func precisa() -> bool: return dono.vida < Game.dados.vida_max - 0.5 and dono.estado != PlayerController.VENCIDO
-func pode() -> bool: return precisa() and dono.tinta.tem(custo())
+func pode() -> bool: return not Game.sem_livro and precisa() and dono.tinta.tem(custo())
 func freio() -> float: return anda if fazendo else 1.0
 ## 0 a 1: do aperto até ficar pronto. É o anel que enche no botão.
 func fracao() -> float: return clampf((minf(_segura, float(c.espera)) + _t) / (float(c.espera) + float(c.seg)), 0.0, 1.0) if _segura >= 0.0 and not _negou and pode() or fazendo else 0.0
 
-func aperta() -> void: _segura = 0.0; _negou = false; _toque = true; _folga = 0.0
+func aperta() -> void:
+	if Game.sem_livro: _segura = -1.0; Game.aviso.emit("O livro não está com você"); Sound.toca("nega", -8.0); return
+	_segura = 0.0; _negou = false; _toque = true; _folga = 0.0
 ## O aperto que fechou o livro: soltar não abre de novo, e continuar segurando é pedir o retoque.
 func fechou_o_livro() -> void: aperta(); _toque = false
 ## Soltou o botão. Verdadeiro se foi só um toque: aí é o livro que abre.

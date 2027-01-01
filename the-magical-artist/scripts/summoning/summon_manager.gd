@@ -8,7 +8,7 @@ signal mandou(a: SummonAI)
 const MAX := 3
 var maximo := MAX                              # no cerco cabe mais uma: o Golem que fica com o guardião não conta
 var ordens := false                            # um toque na página de quem já está em cena muda a ordem dela (capítulo 7)
-const IA := {"mascara": "res://scripts/summoning/mask_summon.gd", "lobo": "res://scripts/summoning/wolf_summon.gd", "lanterna": "res://scripts/summoning/lantern_summon.gd", "onca": "res://scripts/summoning/jaguar_summon.gd", "arma": "res://scripts/summoning/weapon_summon.gd", "defensor": "res://scripts/summoning/defense_summon.gd", "golem": "res://scripts/summoning/golem_summon.gd", "mancha": "res://scripts/summoning/swarm_summon.gd", "olho": "res://scripts/summoning/swarm_summon.gd", "escorpiao": "res://scripts/summoning/scorpion_summon.gd", "arco": "res://scripts/summoning/bow_summon.gd", "ancora": "res://scripts/summoning/anchor_summon.gd", "muralha": "res://scripts/summoning/scroll_summon.gd", "copia": "res://scripts/summoning/copy_summon.gd"}
+const IA := {"raposa": "res://scripts/summoning/fox_summon.gd", "mascara": "res://scripts/summoning/mask_summon.gd", "lobo": "res://scripts/summoning/wolf_summon.gd", "lanterna": "res://scripts/summoning/lantern_summon.gd", "onca": "res://scripts/summoning/jaguar_summon.gd", "arma": "res://scripts/summoning/weapon_summon.gd", "defensor": "res://scripts/summoning/defense_summon.gd", "golem": "res://scripts/summoning/golem_summon.gd", "mancha": "res://scripts/summoning/swarm_summon.gd", "olho": "res://scripts/summoning/swarm_summon.gd", "escorpiao": "res://scripts/summoning/scorpion_summon.gd", "arco": "res://scripts/summoning/bow_summon.gd", "ancora": "res://scripts/summoning/anchor_summon.gd", "muralha": "res://scripts/summoning/scroll_summon.gd", "copia": "res://scripts/summoning/copy_summon.gd"}
 const AVISOS := {"descanso": "A página ainda está secando", "tinta": "Falta tinta", "ativa": "Este desenho já está em cena"}
 var ativos: Array[SummonAI] = []
 var descanso := CooldownManager.new()
@@ -51,7 +51,7 @@ static func _niveis() -> Dictionary:
 	if _tab.is_empty(): _tab = JSON.parse_string(FileAccess.get_file_as_string("res://data/niveis.json"))
 	return _tab
 
-func atalho(i: int) -> String: var l: Array = _mao if embaralhada else Game.dados.atalhos; return l[i] if i < l.size() else ""
+func atalho(i: int) -> String: var l: Array = _mao if embaralhada else Game.dados.atalhos; return l[i] if i < l.size() and not Game.sem_livro else ""
 func ativa(pagina: String) -> SummonAI:
 	for a in ativos:
 		if a.pagina == pagina: return a

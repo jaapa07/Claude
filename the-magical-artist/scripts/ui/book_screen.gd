@@ -5,9 +5,10 @@ extends Control
 
 signal largou_a_pena                           # usou ou guardou
 
-const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara", "escorpiao", "arco", "ancora", "muralha", "copia"]
+const ORDEM := ["onca", "espada", "defensor", "golem", "mancha_viva", "olho", "lanterna", "lobo", "mascara", "escorpiao", "arco", "ancora", "muralha", "copia", "raposa"]
 const DO_MUNDO_1 := 9                           # até ele chegar ao deserto, o livro só mostra o lugar destas
-static func quantas() -> int: return ORDEM.size() if int(Game.dados.get("capitulo", 1)) >= WarmUp.MUNDO_2 or ORDEM.slice(DO_MUNDO_1).any(func(p: String) -> bool: return p in Game.dados.paginas) else DO_MUNDO_1
+const DO_MUNDO_2 := 14                          # e só no reino do gelo aparece o lugar das seguintes
+static func quantas() -> int: return ORDEM.size() if int(Game.dados.get("capitulo", 1)) >= WarmUp.MUNDO_3 or "raposa" in Game.dados.paginas else DO_MUNDO_2 if int(Game.dados.get("capitulo", 1)) >= WarmUp.MUNDO_2 or ORDEM.slice(DO_MUNDO_1).any(func(p: String) -> bool: return p in Game.dados.paginas) else DO_MUNDO_1
 const COL := 5                                  # cartas por fileira
 const FOLHA := Vector2(520, 560)
 const ABAS := [[0, "Páginas"], [3, "Traços"], [4, "Lacres"], [1, "Rostos"], [2, "Diário"]]
@@ -34,6 +35,7 @@ func _init() -> void:
 	var s := ColorRect.new(); s.color = Color(0.25, 0.13, 0.07, 0.55); s.position = Vector2(FOLHA.x + 6, 14); s.size = Vector2(9, FOLHA.y - 28); s.mouse_filter = Control.MOUSE_FILTER_IGNORE; _livro.add_child(s); _livro.add_child(_esq); _livro.add_child(_dir); _dir.position.x = FOLHA.x + 24; _esq.mouse_filter = Control.MOUSE_FILTER_IGNORE; _dir.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func abre(com_pena := false) -> void:
+	if Game.sem_livro: Game.aviso.emit("O livro não está com você"); Sound.toca("nega", -8.0); return
 	if aberto or Game.cena and not com_pena or Game.dados.paginas.is_empty() and Game.dados.rostos.is_empty() and Game.dados.vistas.is_empty(): return
 	_pena = com_pena; aberto = true; Game.menu = true; Game.muda_tempo(0.08); visible = true; _aba = 0; Sound.toca("livro"); var j := Game.jogador.corpo; j.alvo_livro = 1.0; j.livro.alvo_luz = 0.8
 	_i = maxi(ORDEM.find(Game.dados.atalhos[0]) if not Game.dados.atalhos.is_empty() else 0, 0); if com_pena: _i = ORDEM.find(_por_ordem(Game.podem_subir())[0])
