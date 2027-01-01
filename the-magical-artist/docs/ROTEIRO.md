@@ -227,7 +227,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 ## Mundo 5: Arquipélago dos Mundos Flutuantes
 
 - **Lugares:** as ilhas das carpas de pano, a ilha-oficina, a ilha do festival, a ilha-tartaruga, o ninho, o céu de tempestade, o castelo que se dobra, o topo do mundo.
-- **Servo da Sombra:** o **Rei do Origami**, que dobrou o próprio corpo.
+- **Servo da Sombra:** **O Coordenador** (ideia do autor), que traz de volta à vida os quatro chefes principais dos mundos 1 a 4. O **Rei do Origami**, que dobrou o próprio corpo, passa a ser o chefe do capítulo 43 e a última peça dele.
 - **Rostos que voltam:** Astrid e Brigid; no fim, o povo das ilhas.
 - **Primeira cor:** o **Branco Primeiro**, o papel antes do primeiro traço.
 - **O que a Sombra mostra:** o rosto.
@@ -247,9 +247,14 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 
 **42. A Águia de Mil Cartas.** Um pássaro feito das cartas que as pessoas escreveram para quem já se foi. Guarda o rosto de Brigid. Uma das cartas é do Sakray de dez anos. *Novo:* vencer o chefe soltando e lendo carta por carta. *Ganha:* Águia Espectral.
 
-**43. O Rei do Origami.** O castelo dele se dobra: salas viram paredes, escadas, garras. No centro está quem dobrou 999 grous por alguém que estava doente. Faltou um. *Novo:* dobrar o cenário com o pincel, contra um chefe que faz do próprio corpo uma arma; o último golpe é dobrar o milésimo grou. *Ganha:* Mil Grous.
+**43. O Rei do Origami.** O castelo dele se dobra: salas viram paredes, escadas, garras. No centro está quem dobrou 999 grous por alguém que estava doente. Faltou um. *Novo:* dobrar o cenário com o pincel, contra um chefe que faz do próprio corpo uma arma; o último golpe é dobrar o milésimo grou. Quando ele cai, aparece um fio preso nas costas dele, e o fio sobe até as nuvens. *Ganha:* Mil Grous.
 
-**44. O Branco Primeiro.** No papel ainda sem traço aparece o rosto do Apagador, e aparece uma mulher pintando uma criança. *Novo:* o jogador refaz essa lembrança com a mão e dá o último traço de Sakray. *Ganha:* Branco Primeiro.
+**44. O Coordenador.** No topo do mundo espera quem organizou tudo: escolheu cada servo, deu a cada um o seu mundo e nunca sujou a mão de tinta. Ele não desenha: move os outros por fios. Com um gesto, traz de volta o Mestre das Máscaras, O Copiador, O Escultor e a Cantora do Fundo. *Novo:* uma luta em cinco partes.
+  - **Um por vez.** Cada chefe volta com o golpe que o jogador já conhece, mais curto, e com fios nas costas. Vence quem corta os fios com o pincel, não quem bate mais.
+  - **Em dupla.** O Coordenador junta dois, e um cobre o ponto fraco do outro (o riso da máscara com a cópia, o tempo parado com o canto).
+  - **Soltos.** Sakray já ajudou aqueles quatro uma vez. Quem tem os fios cortados lembra, e vira para o lado dele: cada um dá um golpe a favor do jogador.
+  - **Ele sozinho.** Sem ninguém para mandar, prende os fios nos amigos e, por fim, no próprio Sakray: o controle fica pesado e puxa para o lado, e o jogador pinta por cima do fio.
+  - **O fim.** Os quatro se despedem de vez. No papel ainda sem traço aparece o **rosto do Apagador**, e uma mulher pintando uma criança; o jogador refaz essa lembrança com a mão e dá o último traço de Sakray. *Ganha:* Branco Primeiro.
 
 **45. A porta.** O Apagador vem buscar as cores. Um por um, os amigos ficam na porta para dar tempo a Sakray, como os pais ficaram. Ele não corre, e perde assim mesmo. *Novo:* uma luta que não se vence, em que cada segundo de pé salva mais gente.
 
@@ -301,7 +306,7 @@ Cada Primeira Cor é um tinteiro. Molhar o pincel nela antes de chamar uma pági
 | 2 | Escorpião de Nanquim, Capitão Enterrado | O Copiador |
 | 3 | Fera Sem Rosto, o Reflexo | Escultor |
 | 4 | Serpente de Tinta, Polvo de Nanquim | Cantora do Fundo |
-| 5 | Ilha-tartaruga, Águia de Mil Cartas | Rei do Origami |
+| 5 | Ilha-tartaruga, Águia de Mil Cartas, Rei do Origami | O Coordenador, com os servos dos mundos 1 a 4 |
 | 6 | Os Rascunhos, a Mão Branca | o Apagador |
 
 ## As missões extras
