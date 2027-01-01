@@ -24,6 +24,7 @@ func _roda() -> void:
 		else:
 			var base := "res://assets/creatures/" + p[0]; n = (load(base + ".glb") as PackedScene).instantiate(); add_child(n); ap = n.find_children("*", "AnimationPlayer", true, false)[0]
 			for m in InkMaterials.malhas(n):
+				if m.name == "casca": m.material_override = load("res://scripts/enemy_ai/icicle_enemy.gd").gelo(); m.visible = p[1] not in ["nu", "quebra", "morre"]; continue      # a casca do Sincelo
 				var mt := ShaderMaterial.new(); mt.shader = load("res://assets/creatures/raiva/corpo.gdshader"); mt.set_shader_parameter("tex", load(base + "_cor.png")); var o := ShaderMaterial.new(); o.shader = load("res://assets/creatures/raiva/contorno.gdshader"); mt.next_pass = o; m.material_override = mt; m.extra_cull_margin = 3.0; for k: String in CORPO: InkMaterials.ajusta(mt, k, CORPO[k])
 				InkMaterials.ajusta(mt, "alto", m.get_aabb().size.y)
 		n.global_position = c; n.rotation.y = deg_to_rad(float(p[3]) if p.size() > 3 else 25.0); if not ap.has_animation(p[1]): print("sem movimento ", q, " ", ap.get_animation_list()); n.free(); continue
