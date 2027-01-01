@@ -47,10 +47,18 @@ func _ia(dt: float) -> void:
 	_susto -= dt; var antes := fase
 	if estado == "hesita":
 		vel = Vector3.ZERO; if papel and papel.pintando: t = 0.0
-		vira_para(alvo_pos(), dt, 3.0); _peso = 0.0; if t > _hes: muda("espera"); _folego = 0.35
+		vira_para(alvo_pos(), dt, 3.0); _peso = 0.0; _abre_a_vista(dt); if t > _hes: muda("espera"); _folego = 0.35
 		return
 	if estado == "corre": _corre(dt); return
 	super(dt); if fase != antes: _lembra()
+	_abre_a_vista(dt)
+
+## Ela é maior que ele. Quando os dois se encostam, ela recua para o fundo e fica de perfil, e ele aparece sempre na frente.
+func _encostado() -> bool: return Game.jogador != null and absf(Game.jogador.global_position.x - global_position.x) < 2.9
+func _abre_a_vista(dt: float) -> void: global_position.z = move_toward(global_position.z, -1.75 if _encostado() else -0.8, dt * 3.2)
+func vira_para(p: Vector3, dt: float, rap := 8.0) -> void:
+	super(p, dt, rap); if _encostado(): yaw = lerp_angle(yaw, deg_to_rad(86.0) * lado, 1.0 - exp(-dt * rap * 2.0)); rotation.y = yaw
+func _onde() -> Vector3: var p := super(); p.z = 0.35; return p
 
 ## Atravessa a arena de ponta a ponta. Onde ela pisa, uma folha em cada duas vira papel.
 func _corre(dt: float) -> void:
