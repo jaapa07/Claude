@@ -7,6 +7,7 @@ extends Node
 ## --baus: no fim escolhe "Continuar explorando", abre o que ficou para trás e sai pela porta do castelo. --livre: começa já nessa parte.
 ## --dedos: joga só com toques na tela (direcional, botões, cartas, falas e pinceladas) e acusa toque que vire outro comando.
 ## --ritmo: joga no passo de uma pessoa (lê as falas, pinta com a mão) e conta quanto tempo fica sem fazer nada com as mãos.
+## --maluco: além de jogar, aperta qualquer coisa a toda hora, anda para o lado errado e toca em "Pular" no meio das cenas. --nada=N: fica N segundos sem fazer nada no começo de cada passo.
 ## Fotos (com tela): --fotos=pasta --passos=menina:7@1.5+3,onca:6@2  (missão:passo@segundos depois do começo do passo; "menu" e "fim" também valem)
 ## Telas (com tela): --fotos=pasta --missao=11 --telas=livro0,livro1,livro2,pausa,jogo
 
@@ -29,6 +30,10 @@ var _espera_ui := 0.0
 var _pula := false
 var _cenas_puladas := 0
 var _dedos := false
+var _maluco := false
+var _nada := 0.0
+var _teimoso := 0.0                            # segundos que o maluco ainda anda para onde não devia
+var _rumo := 0.0
 var _na_tela := {}                             # comando -> dedo que o segura
 var _soltos := {}                              # acabou de soltar: o jogo só fica sabendo no próximo quadro
 var _toques := 0
@@ -62,7 +67,7 @@ func _ready() -> void:
 	var m := Game.missoes; m.passo.connect(_passo); m.missao_feita.connect(func(id: String) -> void: diz("missão feita: " + id); if Game.valor("ate") == id: _fecha(0)); m.abriu.connect(_abriu); m.explorou.connect(_fim_da_volta); m.acabou.connect(_fim_da_parte)
 	Game.combate.tracos.ganhou.connect(func(id: String) -> void: _mao("escolha"); diz("  traço: %s" % InkTraits.ficha(id).nome)); Game.combate.tracos.agiu.connect(func(id: String) -> void: _agiram[id] = int(_agiram.get(id, 0)) + 1); Game.pagina_ganha.connect(func(p: String) -> void: diz("  página: " + p)); Game.aviso.connect(func(s: String) -> void: if s != "" and not s.begins_with("traco") and not s.begins_with("toque") and not s.begins_with("premio") and s != "Falta tinta": diz("  aviso: " + s)); Game.invocacoes.invocou.connect(func(p: String) -> void: _chamou[p] = int(_chamou.get(p, 0)) + 1); Game.jogador.caiu.connect(_caiu); Game.jogador.por_um_fio.connect(func(_de: Vector3) -> void: _por_um_fio += 1); Game.combate.venceu.connect(func(e: InkEnemy) -> void: diz("  venceu %s em %.1f" % [e.tipo, e.global_position.x]))
 	if Game.pedido("limite"): _limite = float(Game.valor("limite"))
-	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); _ritmo = Game.pedido("ritmo"); if _pula or _dedos or _ritmo: Game.auto = false
+	_pula = Game.pedido("pula"); _dedos = Game.pedido("dedos"); _ritmo = Game.pedido("ritmo"); _maluco = Game.pedido("maluco"); _nada = float(Game.valor("nada")) if Game.pedido("nada") else 0.0; if _pula or _dedos or _ritmo or _maluco or _nada > 0.0: Game.auto = false
 	m.rito.pincelada.connect(func(_n: int) -> void: _mao("pincelada"))
 	_pasta = Game.valor("fotos")
 	if _pasta != "":
@@ -305,7 +310,9 @@ func _physics_process(dt: float) -> void:
 	if hud == null or Game.jogador == null: return
 	if _ritmo and _comecou < 0.0 and (hud.historia.visible or hud.em_jogo): _comecou = _t; _mao_t = _t
 	if _ritmo and _luta_t < 0.0 and Game.missoes.em_luta: _luta_t = _t - _comecou
-	if not _acabou and (_pasta != "" or _pula or _dedos or _ritmo): if not _pincela(dt): _le_historia(dt)
+	if _nada > 0.0 and not _acabou and hud.em_jogo and _t_passo < _nada: _anda(0); _segura("defender", false); _segura("livro", false); return
+	if _maluco and not _acabou and hud.em_jogo and not hud.escolha.visible: if _bagunca(dt): return
+	if not _acabou and (_pasta != "" or _pula or _dedos or _ritmo or _maluco or _nada > 0.0): if not _pincela(dt): _le_historia(dt)
 	if _pula and hud.historia.visible and hud.historia.pode_pular: hud.historia.pula()
 	if _pula and hud.pular.visible and not hud.pressa: _cenas_puladas += 1; hud.pula_cena()
 	if _acabou:                                                                          # no fim ele não aperta mais nada: "Voltar ao menu" recomeçaria tudo
@@ -325,6 +332,15 @@ func _physics_process(dt: float) -> void:
 	if Game.cena or not hud.em_jogo or Game.jogador.estado == PlayerController.VENCIDO: _anda(0); _segura("defender", false); _segura("atacar", false); _segura("livro", false); return
 	if Game.missoes.em_luta: _luta_(dt)
 	else: _segue(dt)
+
+## Um jogador impaciente: aperta o que não foi pedido. Devolve true quando ele teima em andar para o lado errado.
+func _bagunca(dt: float) -> bool:
+	if hud_pula() and randf() < 0.004: _cenas_puladas += 1; Game.hud.pula_cena()
+	if randf() < 0.10: _aperta(["atacar", "atacar", "usar", "pular", "esquivar", "defender", "especial", "tinteiro", "pagina_1", "pagina_2", "pagina_3", "pagina_4"].pick_random(), randi_range(2, 9))
+	_teimoso -= dt; if _teimoso <= 0.0 and randf() < 0.003: _teimoso = randf_range(0.4, 2.0); _rumo = [-1.0, -1.0, 1.0, 0.0].pick_random()
+	if _teimoso > 0.0 and not Game.cena: _anda(_rumo, randf_range(-1.0, 1.0)); return true
+	return false
+func hud_pula() -> bool: return Game.hud.pular.visible and not Game.hud.pressa
 
 ## No modo de fotos as falas correm no tempo de quem lê.
 func _le_historia(dt: float) -> void:

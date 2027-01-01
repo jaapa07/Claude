@@ -1,7 +1,7 @@
 class_name Duel
 extends HandGame
 ## O duelo de um golpe só. Uma folha cai entre os dois. Quem corta antes de ela tocar o chão erra; quem espera, vence. O vento a levanta de novo: é a isca.
-## Não há tempo para acabar e ninguém perde vida: errou, os dois voltam ao lugar.
+## Não há tempo para acabar e ninguém perde vida: errou, os dois voltam ao lugar. No quarto erro o golpe adiantado deixa de contar, para quem aperta sem parar também passar.
 ## passo: {contra: "papel" | papel de alguém, x, rodadas: [{ventos: [alturas em que o vento a ergue], diz: [[quem, texto]...], venceu: [quem, texto], freia: true}], cedo: [quem, texto], tarde: [quem, texto], sussurro: [quem, texto], fim: falas}
 
 const LONGE := 2.7
@@ -60,7 +60,9 @@ func _folha_cai(c: Vector3, r: Dictionary, erros: int) -> String:
 			folha.global_position = c + Vector3(0.34 * sin(t * 1.9) * clampf(y, 0.0, 1.0), y, 0.5); folha.rotation = Vector3(-0.5 + 0.5 * sin(t * 2.6), 0.3 * sin(t * 1.7), 0.7 * sin(t * 1.9 + 1.2)) if y > alvo_y else Vector3(-1.35, 0, 0.3); _sombra(clampf((1.6 - y) * 0.30, 0.0, 0.42)); if y <= alvo_y: m.pede_golpe = true
 		else:
 			passou += dt(); m.pede_golpe = true; if passou > jan: m.pede_golpe = false; return "tarde"
-		if Input.is_action_just_pressed("atacar"): m.pede_golpe = false; return "certo" if y <= alvo_y else "cedo"
+		if Input.is_action_just_pressed("atacar"):
+			if y > alvo_y and erros >= 4: Sound.toca("nega", -14.0); continue                    # depois de quatro erros a Tinta segura a mão dele: apertar cedo não conta mais
+			m.pede_golpe = false; return "certo" if y <= alvo_y else "cedo"
 	return "tarde"
 
 ## Os dois se cruzam num piscar; o silêncio vem antes do resultado.
