@@ -84,7 +84,8 @@ class Borda extends Control:
 	func _init() -> void: set_anchors_preset(Control.PRESET_FULL_RECT); mouse_filter = Control.MOUSE_FILTER_IGNORE; visible = false
 	func _poe(v: float) -> void: if absf(v - k) > 0.004 or v == 0.0 and k != 0.0: k = v; visible = k > 0.01; queue_redraw()
 	func _draw() -> void:
-		if _tx == null: _tx = load(PASTA + "borda.webp")
+		if _tx == null and ResourceLoader.exists(PASTA + "borda.webp"): _tx = load(PASTA + "borda.webp")
+		if _tx == null: return          # a pintura ainda não chegou pela internet: fica sem a borda, mas o jogo continua
 		var s := size; var a := s.y * lerpf(0.05, 0.24, k); var c := Color(1, 1, 1, minf(k * 1.5, 0.95)); var u := Rect2(0, 0, _tx.get_width(), _tx.get_height())
 		draw_texture_rect_region(_tx, Rect2(0, 0, s.x, a), u, c); draw_set_transform(Vector2(s.x, s.y), PI); draw_texture_rect_region(_tx, Rect2(0, 0, s.x, a), u, c)
 		draw_set_transform(Vector2(0, s.y), -PI / 2); draw_texture_rect_region(_tx, Rect2(0, 0, s.y, a), u, c); draw_set_transform(Vector2(s.x, 0), PI / 2); draw_texture_rect_region(_tx, Rect2(0, 0, s.y, a), u, c); draw_set_transform(Vector2.ZERO)

@@ -18,6 +18,10 @@ for n, c in enumerate(caps, 1):
             m = re.search(r'"([^"]*\.godot/imported/[^"]+)"', l)
             if m and 'ENOENT' not in l: usa.setdefault('.godot/imported/' + m[1].split('.godot/imported/')[1], set()).add(c)
 r = {}; imp = {}
+SO_COM_GENTE = {'borda.webp-': '19 20 21 22 23 24 25 26 27'}      # o que só abre conforme o jogador age (a geada do frio): o robô anda depressa e nem sempre vê
+for p in list(usa):
+    for nome, cs in SO_COM_GENTE.items():
+        if '/' + nome in p: usa[p] |= {caps[int(c) - 1] for c in cs.split() if int(c) <= N}
 for d, _, fs in os.walk(J + '/assets'):
     for f in fs:
         if f.endswith('.import'):
