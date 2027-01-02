@@ -24,7 +24,7 @@ void vertex() {
 	vec3 b = normalize(vec3(u.x, -u.y, r.z + 0.001)) * (0.20 + 0.05 * r.x); p = mix(p, b, smoothstep(0.45, 1.0, a)); VERTEX = p * tam; v_l = VERTEX; v_w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 void fragment() {
-	vec2 q = (UV + vec2(mod(v_q.x, 4.0), floor(v_q.x / 4.0))) / vec2(4.0, 2.0); vec4 t = texture(folha, q); vec3 n = normalize(cross(dFdx(v_l), dFdy(v_l))); float luz = 0.84 + 0.20 * clamp(dot(n, normalize(vec3(0.5, 0.8, 0.6))) * sign(n.z + 0.0001), -0.6, 1.0);
+	float cl = floor(v_q.x + 0.5); vec2 q = (UV + vec2(mod(cl, 4.0), floor(cl / 4.0))) / vec2(4.0, 2.0); vec4 t = texture(folha, q); vec3 n = normalize(cross(dFdx(v_l), dFdy(v_l))); float luz = 0.84 + 0.20 * clamp(dot(n, normalize(vec3(0.5, 0.8, 0.6))) * sign(n.z + 0.0001), -0.6, 1.0);
 	vec3 papel = vec3(0.965, 0.915, 0.80); float borda = max(abs(UV.x - 0.5), abs(UV.y - 0.5)); papel *= 1.0 - 0.22 * smoothstep(0.465, 0.5, borda); vec3 c = papel;
 	vec3 tom = v_q.w > 0.0 ? TOM[int(v_q.x + 0.5)] : cor; float mancha = texture(ink_tex, UV * 0.9 + v_q.x * 0.13).r; float corpo = smoothstep(0.62, 0.88, t.g); float novo = smoothstep(0.30, 0.48, t.g) * (1.0 - corpo);
 	float entra = smoothstep(0.0, 0.25, v_q.z * 1.3 - mancha * 0.3 - (1.0 - UV.y) * 0.2); c = mix(c, tom * (0.82 + 0.34 * mancha), max(corpo, novo * step(0.99, v_q.y)) * entra * 0.90);
