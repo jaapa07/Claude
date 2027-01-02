@@ -131,6 +131,7 @@ func _fitas(c: Dictionary) -> Node3D:
 # ---------------------------------------------------------------- o mergulho
 func mergulha() -> void:
 	if dentro: return
+	if Game.missoes.explorando: quer_sair = 1.0 if _perto_de(Game.jogador.global_position.x) < (a + b) * 0.5 else -1.0      # passeando, a saída é sempre a do outro lado
 	if grande(): _mergulha_no_mar(); return
 	var j := Game.jogador; var m := Game.missoes; dentro = true; _saindo = false; _tonto = 0.0; _arranca = 0.0; ar = float(BOLHAS); m.mergulho = self; m.passeio.desce(); m.recolhe(); j.arma.solta(); j.pincel.solta(); j.recolhe_especial(); j.estado = PlayerController.CENA; Game.hud.oferece("")
 	_boca = a + 1.6 if absf(j.global_position.x - a) < absf(j.global_position.x - b) else b - 1.6; j.set_physics_process(false); j.velocity = Vector3.ZERO; _corta(true); _mostra(true)
