@@ -6,13 +6,13 @@ import nivel as N
 from nivel import Fase, suave
 import nivel_dunas
 YC, FIM = 2., 222.
-SALAS = [('cs_mr_cais', 33., 0), ('cs_mr_cais_b', 43., 0), ('cs_mr_cais', 53., 0), ('cs_mr_passarela', 62., 0), ('cs_mr_passarela_b', 70., 0), ('cs_mr_passarela', 83.5, 0), ('cs_mr_passarela_b', 91.5, 0), ('cs_mr_passarela', 101.9, 0), ('cs_nv_conves', 113.4, 0), ('cs_nv_conves_b', 128.4, 0), ('cs_mr_rampa', 135.9, 0), ('cs_mr_conves', 152.9, YC), ('cs_mr_conves_b', 170.9, YC), ('cs_nv_conves', 187.4, YC), ('cs_mr_proa', 200.9, YC)]
+SALAS = [('cs_mr_cais', 33., 0), ('cs_mr_cais_b', 43., 0), ('cs_mr_cais', 53., 0), ('cs_mr_passarela', 62., 0), ('cs_mr_passarela_b', 70., 0), ('cs_mr_passarela', 83.5, 0), ('cs_mr_passarela_b', 91.5, 0), ('cs_mr_passarela', 101.9, 0), ('cs_nv_conves', 112.65, -.015), ('cs_nv_conves_b', 129.15, -.015), ('cs_mr_rampa', 135.9, 0), ('cs_mr_conves', 152.9, YC), ('cs_mr_conves_b', 170.9, YC), ('cs_nv_conves', 187.4, YC), ('cs_mr_proa', 200.9, YC)]
 BARCOS = [('ds_barco', 24.6, -9.4, 16, 1.1, -.45), ('mr_nau', 40., -16., 8, 1., .3), ('ds_barco', 50.6, -7.8, -14, 1.1, -.45), ('mr_nau_b', 60., -26., -10, 1.2, .4), ('mr_boia', 64.6, -5.4, 10, 1.1, .05), ('ds_barco', 73.6, -7.4, 24, 1., -.45), ('mr_boia', 77.6, -6.6, 40, 1.1, .05), ('mr_nau', 84., -19., 12, 1.1, .3), ('mr_boia', 87.4, -5.6, 0, 1.1, .05), ('mr_boia', 98.2, -6.8, 24, 1.1, .05), ('mr_nau_b', 106., -24., -6, 1.2, .4),
           ('mr_nau', 122., -17., -8, 1.15, .3), ('mr_nau_b', 139., -30., 10, 1.3, .4), ('mr_nau', 157., -34., -12, 1.4, .4), ('mr_nau_b', 176., -31., 8, 1.3, .4), ('mr_nau', 193., -20., -10, 1.1, .3), ('mr_nau_b', 209., -28., 6, 1.3, .4)] + [('mr_barquinho', x, z, y, e, .05) for x, z, y, e in ((57.6, -6.6, 20, .8), (68.0, -8.6, -30, .9), (80., -5.2, 10, .8), (94.6, -7.6, 34, .9), (105.6, -7.0, -16, .8), (145., -9., 20, .9), (163., -11., -20, 1.), (181.6, -9.4, 12, .9), (204.4, -8., -26, .9), (211., -10.6, 10, 1.))]
 
 def mar():
     f = Fase('mar', [(-16, 1.2), (-6, 1.3), (12, .6), (28, 0), (135.9, 0), (143.9, YC), (FIM, YC)], -16, FIM); P = f.poe
-    f.buracos = [[74., 79.5, 14., 'abismo'], [95.5, 97.9, 14., 'abismo']]
+    f.buracos = [[74., 79.5, 14., 'abismo'], [95.5, 97.9, 14., 'abismo'], [120.15, 121.65, 14., 'abismo']]
     def relevo(x, z):                                                                       # a duna acaba na água, atrás e à direita
         def duna(per, alt, fase, vai): u = np.mod((x + vai * z + 1.5 * np.sin(z * .23 + fase)) / per + fase, 1.); return alt * np.where(u < .72, suave(0, .72, u), 1 - suave(.72, 1., u))
         beira = -13. + 7. * suave(-8, 24, x); return (1 - suave(-9, -4., z)) * suave(beira - 3, beira + 1, z) * duna(23., .9, .3, .5) - 5.5 * (1 - suave(beira - 6., beira + 2., z)) - 6. * suave(26.5, 31., x + .25 * np.abs(z)) * suave(3.2, 3.9, np.abs(z + .4)) - 3. * suave(28.4, 30., x) - 3.4 * suave(3.6, 9., z) * suave(0, 24, x)
