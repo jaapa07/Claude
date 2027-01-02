@@ -25,22 +25,11 @@ func _cena(p: Dictionary) -> void:
 func falas_de_voz(l: Array) -> void: for f: Array in l: hud.voz.fala(f[0], f[1])
 func _leva(x: float) -> void: _cx = x; Game.nivel.deserto.leva(_s, x); _no.rotation_degrees.y = lerpf(40.0, -46.0, inverse_lerp(float(_p.vai[0]), 79.2, x))
 
-## O que fica longe da briga perde o contorno enquanto a luta dura (é a mesma peça desenhada duas vezes). Guarda [malha, superfície, como estava].
+## O que fica longe da briga perde o contorno enquanto a luta dura.
 func _sem_contorno() -> Array:
-	var l := []; var nos: Array = []
-	for k: String in ["cs_porao", "ds_nau_castelo"]: nos.append_array(Game.nivel.pecas.get(k, []))
+	var nos: Array = []; for k: String in ["cs_porao", "ds_nau_castelo"]: nos.append_array(Game.nivel.pecas.get(k, []))
 	for c: Node in Game.nivel.get_children(): if String(c.name).begins_with("TresDePapel") or String(c.name).begins_with("fechadura_"): nos.append(c)
-	for n: Node in nos:
-		var malhas: Array = n.find_children("*", "MeshInstance3D", true, false); if n is MeshInstance3D: malhas.append(n)
-		for g: MeshInstance3D in malhas:
-			if g.mesh == null: continue
-			if g.material_override:
-				if g.material_override.next_pass: l.append([g, -1, g.material_override]); g.material_override = g.material_override.duplicate(); g.material_override.next_pass = null
-				continue
-			for s in g.mesh.get_surface_count():
-				var mt := g.get_active_material(s); if mt == null or mt.next_pass == null: continue
-				l.append([g, s, g.get_surface_override_material(s)]); var so := mt.duplicate(); so.next_pass = null; g.set_surface_override_material(s, so)
-	return l
+	return BookShelf.sem_contorno(nos)
 
 ## Os amigos e o contorno voltam quando as invocações se desfazem.
 func _voltam(nos: Array, longe: Array) -> void:
@@ -48,11 +37,7 @@ func _voltam(nos: Array, longe: Array) -> void:
 		await m.get_tree().create_timer(0.15, false).timeout
 		if not is_instance_valid(Game.invocacoes) or Game.invocacoes.get_child_count() == 0: break
 	for g: Variant in nos: if is_instance_valid(g): BookShelf.simples(g, 0.3); g.visible = true
-	for q: Array in longe: _repoe(q)
-func _repoe(q: Array) -> void:
-	if not is_instance_valid(q[0]): return
-	if int(q[1]) < 0: q[0].material_override = q[2]
-	else: q[0].set_surface_override_material(q[1], q[2])
+	BookShelf.com_contorno(longe)
 
 func _vigia() -> void:
 	var t := 1.6; var meu := false; var gota := 0.0

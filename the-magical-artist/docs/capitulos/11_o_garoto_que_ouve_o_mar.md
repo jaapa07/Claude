@@ -18,5 +18,8 @@
 - Direcional nada, **esquivar** dá a arrancada, que quebra areia dura e medusa.
 - As conchas guardam sons. Quem deixou alguma para trás ouve o garoto avisar.
 
+## O que a casa guardou
+Pedido de {dylan} na vila do porto. Três casas têm uma coisa batendo embaixo da areia. Sakray encosta o ouvido: os anéis vêm do lado do som e a palavra diz longe, perto ou aqui. Ele cava e pinta em Azul o pedaço que falta: a asa da xícara, as pás do catavento, o cabo da sombrinha. {dylan} diz de quem era cada uma, **sem dizer nome nenhum**. As três ficam à porta das casas até o fim do capítulo. Prêmio: uma pena. Por dentro: `house_keep` e `house_things` em `scripts/story/`.
+
 ## Pistas de Kellan
 Só pisa na sombra. "Eu sou quase todo página." Aprende os golpes de Sakray desenhando. Conta seis respirando onde há cinco esteiras.

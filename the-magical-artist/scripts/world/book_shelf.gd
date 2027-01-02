@@ -52,6 +52,26 @@ static func alivia_fundo() -> void:
 	for no: Node in Game.nivel.get_children(): if no is MultiMeshInstance3D and no.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY and no.multimesh.mesh is ArrayMesh: no.lod_bias = minf(no.lod_bias, 0.12)
 	for q: String in Game.missoes.gente: simples(Game.missoes.gente[q], 0.3)
 	for n: Node in Game.nivel.get_children(): if String(n.name).begins_with("fechadura_") or String(n.name).begins_with("rolo_"): simples(n, 0.15)
+## Peça longe da ação perde o contorno por um tempo (é a mesma malha desenhada duas vezes). Devolve [malha, superfície, como estava] para `com_contorno`.
+static func sem_contorno(nos: Array) -> Array:
+	var l := []
+	for n: Node in nos:
+		var malhas: Array = n.find_children("*", "MeshInstance3D", true, false); if n is MeshInstance3D: malhas.append(n)
+		for g: MeshInstance3D in malhas:
+			if g.mesh == null: continue
+			if g.material_override:
+				if g.material_override.next_pass: l.append([g, -1, g.material_override]); g.material_override = g.material_override.duplicate(); g.material_override.next_pass = null
+				continue
+			for s in g.mesh.get_surface_count():
+				var mt := g.get_active_material(s); if mt == null or mt.next_pass == null: continue
+				l.append([g, s, g.get_surface_override_material(s)]); var so := mt.duplicate(); so.next_pass = null; g.set_surface_override_material(s, so)
+	return l
+static func com_contorno(l: Array) -> void:
+	for q: Array in l:
+		if not is_instance_valid(q[0]): continue
+		if int(q[1]) < 0: q[0].material_override = q[2]
+		else: q[0].set_surface_override_material(q[1], q[2])
+
 static func simples(n: Node, k: float) -> void: for g: Node in n.find_children("*", "MeshInstance3D", true, false): g.lod_bias = minf(g.lod_bias, k)
 static func _de_longe(mi: MeshInstance3D, nome: String) -> void:
 	if mi.has_meta("longe"): return

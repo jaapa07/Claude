@@ -28,6 +28,11 @@ O gancho: {menina} põe a concha no ouvido e devolve depressa. "Tem alguém cont
 - O sol nunca seca abaixo de 4 de tinta, e na crista, com ele baixo, seca só um terço.
 - De noite não há sol: a regra descansa junto com o jogador.
 
+## O ponteiro e Sombra para três
+- **O ponteiro** (missão 4, depois do papiro): a vela do relógio de sol continua presa ao mastro. Pintar o vento empurra a sombra 6,4 m para o lado em que ele olha e leva embora os chapéus. Sedento no sol e sem chapéu seca sozinho, 7,5% da vida por segundo. O vento volta a cada 5 segundos.
+- **Sombra para três** (pedido, perto do torii): três Sedentos que já viraram papel esperam no sol. Ele escolhe quem recebe sombra primeiro e desenha o toldo **do formato que quiser**, com o dedo, o mouse ou a direção. A sombra no chão sai igual ao desenho. Ninguém erra: se falta cobrir, continua de onde parou; na terceira vez a Tinta fecha a beirada. Prêmio: tinta máxima +10.
+- Por dentro: `sun_hand`, `three_shades`, `paper_three` e `free_awning` em `scripts/story/`. Os toldos ficam em `marcas.toldos` do jogo salvo até o capítulo acabar.
+
 ## O Sedento
 Guerreiro de tinta magro e alto, corpo azul-marinho quase preto com veios roxos, sem rosto: só um corte aceso debaixo do chapéu. Está enfaixado em páginas arrancadas de um livro, todas com o nome riscado. O chapéu de palha é tão largo que **carrega a própria sombra**. A lança é um cálamo, a caneta de caniço dos escribas.
 - **Nasce** enterrado: um chapéu na areia que treme antes de levantar.
