@@ -122,7 +122,8 @@ func _prepara(capitulo: int) -> void:
 		l[a] = _efeito.bind(cl, a)
 	if rubro: for a: String in _nomes("res://assets/creatures/raiva/", ".gdshader"): l[a] = _efeito.bind(cl, a)
 	if Chapters.fase(capitulo) in ["deserto", "dunas", "navio", "biblioteca", "mar"]:
-		if Chapters.fase(capitulo) == "dunas": l["res://assets/environments/deserto/boca.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/boca.gdshader"); l["o mar"] = _mar.bind(cl)
+		if Chapters.fase(capitulo) == "dunas": l["res://assets/environments/deserto/boca.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/boca.gdshader")
+		if '"mergulho"' in JSON.stringify(Chapters.le(capitulo)): l["o mar"] = _mar.bind(cl)          # o 12 usa as mesmas dunas e não mergulha: não leva as peças do mar
 		l["res://assets/environments/deserto/areia.gdshader"] = _efeito.bind(cl, "res://assets/environments/deserto/areia.gdshader")
 		for a: String in DO_DESERTO: l[a] = (_pintura.bind(cl, a) if a.ends_with("webp") or a.ends_with("png") else _segura.bind(a))
 		l["pegadas"] = _pegadas; l["sedento em cena"] = _sedento
