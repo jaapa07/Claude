@@ -152,7 +152,7 @@ corvo|Atacar, _majestades_! Agora!
 torvald|Pela minha *filha*!
 brana|Pelo meu _filho_!
 narradora|O chão tremeu. O machado subiu. A corda do arco *esticou*.|.6
-leif|Parem! Parem a *guerra*!
+leif|Chega! Chega de *guerra*!
 narradora|Ninguém parou. Era barulho _demais_.
 narradora|O rei levantou o machado. Mas quem estava na frente dele era a *Nia*.
 nia|O senhor ensinou o Leif a *nadar*. Quem ia ensinar a _mim_?|.9
@@ -161,12 +161,12 @@ torvald|Astrid? É *você*?
 nia|Não. Eu sou a *neta* que o senhor não conheceu.|.8
 narradora|Só que a flecha da rainha já tinha _saído_. E ia direto no *Leif*.|1.2
 narradora|O rei era velho. Pesado. Lento. Mas, naquele dia, ele foi mais *rápido* do que uma flecha.|1.0
-leif|Vô! Não! *Vô*!
+leif|Vovô! Não! *Vovô*!
 torvald|Eu virei de costas uma vez, menino. Duas, *não*.|.8
 narradora|O arco caiu da mão da _rainha_.
 brana|O que foi que eu *fiz*?
 torvald|O mesmo que eu. Doze anos. Pelo motivo _errado_.
-leif|O pai e a mãe estão *vivos*, vô. No gelo. De mãos dadas.
+leif|O pai e a mãe estão *vivos*. No gelo. De mãos dadas.
 narradora|Caiu um machado. Depois, uma flecha. Depois, *duas mil*.|.9
 olaf|Então, não foi por causa da _ovelha_?
 finn|E nem por causa do *queijo*.

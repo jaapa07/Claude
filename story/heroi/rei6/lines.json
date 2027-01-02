@@ -111,16 +111,16 @@
   },
   {
    "voice": "leif",
-   "text": "Parem! Parem a guerra!",
+   "text": "Chega! Chega de guerra!",
    "key": {
     "guerra": "yellow"
    },
    "must": [
-    "parem",
-    "parem",
+    "chega",
+    "chega",
     "guerra"
    ],
-   "say": "Parem! Parem a guerra!"
+   "say": "Chega! Chega de guerra!"
   },
   {
    "voice": "narradora",
@@ -226,12 +226,15 @@
   },
   {
    "voice": "leif",
-   "text": "Vô! Não! Vô!",
+   "text": "Vovô! Não! Vovô!",
    "key": {
-    "Vô": "yellow"
+    "Vovô": "yellow"
    },
-   "must": [],
-   "say": "Vô! Não! Vô!"
+   "must": [
+    "vovô",
+    "vovô"
+   ],
+   "say": "Vovô! Não! Vovô!"
   },
   {
    "voice": "torvald",
@@ -281,7 +284,7 @@
   },
   {
    "voice": "leif",
-   "text": "O pai e a mãe estão vivos, vô. No gelo. De mãos dadas.",
+   "text": "O pai e a mãe estão vivos. No gelo. De mãos dadas.",
    "key": {
     "vivos": "yellow"
    },
@@ -289,7 +292,7 @@
     "vivos",
     "dadas"
    ],
-   "say": "O pai e a mãe estão vivos, vô. No gelo. De mãos dadas."
+   "say": "O pai e a mãe estão vivos. No gelo. De mãos dadas."
   },
   {
    "voice": "narradora",
