@@ -174,8 +174,9 @@ func prepara(n: int) -> void:
 	for p: Dictionary in ini.get("segue", []): _segue(p)
 	for k: String in mundo.portoes: mundo.portoes[k].abertura = float(ini.get("portoes", {}).get(k, 0.0))
 	if mundo.portoes.size() > 0 and n > 0: load("res://scripts/story/wall_siege.gd").segura(); _aquece_rubro()
-	if mundo.portas.size() > 0 and n > 0: _aquece_portas()
-	if JSON.stringify(roteiro).contains("mask_fight"): _aquece_mestre()
+	var texto := JSON.stringify(roteiro); if mundo.portas.size() > 0 and n > 0 and "door_fight" in texto: _aquece_portas()
+	if "mask_fight" in texto: _aquece_mestre()
+	if mundo.portoes.is_empty(): for q: String in ["wall_siege", "door_fight", "mask_fight"]: if q not in texto: _esfria("res://scripts/story/%s.gd" % q)
 	if ini.has("golem"): Game.invocacoes.planta("golem", Vector3(ini.golem[0], 0, ini.golem[1]), mundo.portoes.get(ini.golem[2]))
 	Game.invocacoes.embaralha(ini.get("embaralha", false))
 	quieto = false; fareja = false; montado = false; pede_pesado = false; hora_pesado = true; bichos.prepara(ini); festa.prepara(ini); if ini.has("aberto"): FogLight.esquece_caminho(); FogLight.caminho(ini.aberto[0], ini.aberto[1])
@@ -224,6 +225,8 @@ func joga(nome: String, p: Dictionary) -> void:
 	var c: StoryScene = load("res://scripts/story/%s.gd" % nome).new(); _vivas.append(c); c.prende(self); await c._cena(p); _vivas.erase(c)
 
 ## Depois que a câmera está no lugar, ainda com a tela coberta.
+## As lutas grandes dos capítulos 7, 8 e 9 seguram tudo o que usam. Passada a hora delas, isso sai da memória (eram uns 70 MB para o resto do jogo).
+func _esfria(a: String) -> void: if ResourceLoader.has_cached(a): var g: GDScript = load(a); g.get("_seguro").clear(); if g.get("_quente") != null: g.set("_quente", false)
 func _aquece_portas() -> void: await get_tree().process_frame; load("res://scripts/story/door_fight.gd").aquece(self)
 func _aquece_mestre() -> void: await get_tree().process_frame; load("res://scripts/story/mask_fight.gd").aquece(self)
 func _aquece_rubro() -> void: await get_tree().process_frame; load("res://scripts/story/red_debut.gd").aquece(self)

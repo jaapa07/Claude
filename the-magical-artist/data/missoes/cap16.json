@@ -7,6 +7,7 @@
 	"titulo": "A aprendiz",
 	"capa": "serra",
 	"gente": [],
+	"nao_vem": ["festa", "serra", "menino", "raposa"],
 	"lacunas": [],
 	"lugares": [[-20, "no portão do mestre"], [14, "na entrada"], [32, "na sala das aprendizes"], [44, "no varal"], [64, "no jardim de dentro"], [80, "no corredor"], [98, "na sala do mestre"], [114, "na varanda"]],
 	"quedas": ["Folha amassada também serve. Pegue outra.", "Ela apagava muito. Mas voltava sempre.", "Respire. O pincel espera.", "Medo de errar é tinta que não sai."],

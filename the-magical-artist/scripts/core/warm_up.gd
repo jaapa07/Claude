@@ -70,8 +70,8 @@ static func _dos_arquivos() -> void:
 static func _nomes_do_capitulo(n: int) -> Dictionary:
 	var l := {}; var r := RegEx.create_from_string("[a-z_0-9]+")
 	if n >= MUNDO_3: for p: String in Game.dados.get("atalhos", []): l[p] = true
-	elif n >= MUNDO_2: for p: String in BookScreen.ORDEM: if n >= int(PAGINAS_DO_DESERTO.get(p, 1)) or p in Game.dados.paginas: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
-	for k in range(MUNDO_3 if n >= MUNDO_3 else MUNDO_2 if n >= MUNDO_2 else 1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
+	elif n >= MUNDO_2 and Game.quem == "heroi": for p: String in BookScreen.ORDEM: if n >= int(PAGINAS_DO_DESERTO.get(p, 1)) or p in Game.dados.paginas: l[p] = true                          # do mundo 1 ele só traz as páginas do livro: os bichos e a gente de lá não vêm junto
+	for k in range(n if Game.quem != "heroi" else MUNDO_3 if n >= MUNDO_3 else MUNDO_2 if n >= MUNDO_2 else 1, n + 1): for m in r.search_all(JSON.stringify(Chapters.le(k)) + JSON.stringify(Chapters.brindes(k))): l[m.get_string()] = true
 	for q: String in Chapters.le(n).get("nao_vem", []): l.erase(q)                              # palavras das falas ("a menina da bola") e bichos de outro capítulo que têm nome de pintura
 	return l
 
@@ -113,7 +113,7 @@ func _prepara(capitulo: int) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS; position = Vector3(0, -600, 0); var t0 := Time.get_ticks_msec()
 	var v := SubViewport.new(); v.size = Vector2i(128, 128); v.render_target_update_mode = SubViewport.UPDATE_ALWAYS; add_child(v)      # uma telinha que ninguém vê, no mesmo mundo e sob o mesmo sol
 	var cam := Camera3D.new(); cam.cull_mask = CAMADA; v.add_child(cam); cam.global_position = position + Vector3(0, 0, 2.4)
-	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "respingo", "ladrao", "coracao", "gota", "pena"] + ([] if capitulo >= MUNDO_3 else ["escudo2", "defensor"]): usa[p] = true
+	var usa := _nomes_do_capitulo(capitulo); for p: String in ["lanca", "espada", "escudo", "respingo", "ladrao", "coracao", "gota", "pena"] + ([] if capitulo >= MUNDO_3 or Game.quem != "heroi" else ["escudo2", "defensor"]): usa[p] = true
 	var rubro := capitulo >= 7 and ResourceLoader.exists("res://assets/creatures/caligrafo.glb"); if rubro and capitulo < MUNDO_2: usa["caligrafo"] = true      # Skarde e a tinta vermelha
 	var l := {}; var cl := CanvasLayer.new(); v.add_child(cl)                     # chave -> o que fazer
 	for a: String in _nomes(SOMBREADORES, ".gdshader"):
@@ -180,9 +180,10 @@ func _prepara(capitulo: int) -> void:
 		for n: String in ["ink_toon", "ink_outline", "mundo", "pagina", "ink_vivo", "ink_espirito", "respingo"] + (["chao", "festeiro", "povo_festa"] if usa.has("lume") else []): l["claro " + n] = _efeito.bind(cl, SOMBREADORES + n + ".gdshader", LampReach.CAMADA)
 	var i := 0; _dos_arquivos(); var simples := _simples(capitulo)
 	for k: String in simples: l["simples " + k] = _simples_um.bind(simples[k], k == "ct")
-	for k: String in InkWeapon.TIPOS: if (k != "pincel" or Game.quem != "heroi") and (k != "escudo2" or capitulo < MUNDO_3 or usa.has("defensor")): l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
+	for k: String in InkWeapon.TIPOS: if (k == "pincel") == (Game.quem != "heroi") and (k != "escudo2" or capitulo < MUNDO_3 or usa.has("defensor")): l["arma " + k] = _modelo.bind(InkWeapon.TIPOS[k].glb, InkWeapon.TIPOS[k].tex)
 	for a: String in _nomes("res://assets/creatures/", ".glb"): if usa.has(a.get_file().get_basename()): l[a] = _modelo.bind(a, a.replace(".glb", "_cor.png"))
 	for a: String in _nomes("res://assets/creatures/", "_sombra.glb"): if usa.has(a.get_file().trim_suffix("_sombra.glb")): l[a] = _segura.bind(a)
+	if usa.has("marionete"): l["res://assets/creatures/palco_cor.png"] = _pintura.bind(cl, "res://assets/creatures/palco_cor.png")
 	var novas: Array = PAGINAS_DO_DESERTO.keys().filter(func(p: String) -> bool: return usa.has(p) and (capitulo >= int(PAGINAS_DO_DESERTO[p]) or p in Game.dados.paginas))
 	if not novas.is_empty(): for a: String in [BookBody.ATLAS_2, PageCard.NIVEIS_2]: l[a] = _pintura.bind(cl, a)
 	for p: String in novas: l["pagina " + p] = _pagina_nova.bind(p)
@@ -202,7 +203,7 @@ func _prepara(capitulo: int) -> void:
 	for a: String in _nomes("res://scripts/story/", ".gd") + _nomes("res://scripts/story/", ".gdc"): if usa.has(a.get_file().get_basename()): l[a] = _segura.bind(a.replace(".gdc", ".gd"))
 	for k: String in PASSOS: if usa.has(k): l["passo " + k] = _segura.bind("res://scripts/%s.gd" % PASSOS[k])
 	var musicas := WarmMusic.quais(usa); for k: String in musicas: if ResourceLoader.exists("res://audio/musica/%s.ogg" % k): l["musica " + k] = _ouve.bind("musica/" + k)
-	for k: String in _prontos: l.erase(k)
+	_larga_o_velho(l); for k: String in _prontos: l.erase(k)
 	var chaves := l.keys(); i = 0
 	while i < chaves.size():
 		for q in mini(POR_QUADRO if _pressa.is_valid() else 1, chaves.size() - i): l[chaves[i]].call(); _prontos[chaves[i]] = true; i += 1
@@ -212,6 +213,13 @@ func _prepara(capitulo: int) -> void:
 	for k in 6: await _quadro()
 	if not is_inside_tree(): return
 	print("efeitos prontos: %d em %d ms" % [chaves.size(), Time.get_ticks_msec() - t0]); get_tree().current_scene.add_child(WarmMusic.new(musicas.filter(func(k: String) -> bool: return not _prontos.has("musica " + k)))); _js("window.jogoAquecido=true"); queue_free()
+
+## Quem joga vários capítulos seguidos não carrega as pinturas de todos: o que este não usa sai da memória. Os efeitos ficam, porque prepará-los é que demora.
+static func _larga_o_velho(l: Dictionary) -> void:
+	var usa := {}; for k: String in l: usa[k] = true; for a: Variant in (l[k] as Callable).get_bound_arguments(): if a is String: usa[a] = true
+	for k: Variant in _guarda.keys(): if k is String and k not in usa and (_guarda[k] is Texture2D or _guarda[k] is PackedScene): _guarda.erase(k); _prontos.erase(k)
+	for k: String in UiKit._tx.keys(): if k not in usa and ("/retratos/" in k or "/veios/" in k or "/story/" in k): UiKit._tx.erase(k); _prontos.erase(k)
+	for k: String in _prontos.keys(): if not l.has(k) and (k.begins_with("arma ") or k.begins_with("pagina ") or k.ends_with(".glb") or k.begins_with("mestre ") or k in ["sedento em cena", "papel da muralha", "lobo unido"]): _prontos.erase(k)
 
 ## As fichas dos bichos e das páginas são pequenas, mas no meio da luta cada arquivo aberto é um engasgo.
 func _numeros() -> void:
