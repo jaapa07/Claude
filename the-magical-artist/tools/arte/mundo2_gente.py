@@ -81,11 +81,21 @@ def caras(nome, corpo, img, esc, base):
             else: ab = dict(fala_a=(.62, .34), fala_b=(.44, .56))[tipo]; cv2.ellipse(I, T(cx, cy), (int(w * ab[0] * s * 8), int(w * ab[1] * s * 8)), 0, 0, 360, (.36, .12, .16), -1, cv2.LINE_AA, 3); cv2.ellipse(I, T(cx, cy + w * ab[1] * .5), (int(w * ab[0] * .6 * s * 8), int(w * ab[1] * .42 * s * 8)), 0, 0, 360, (.80, .42, .42), -1, cv2.LINE_AA, 3); cv2.ellipse(I, T(cx, cy), (int(w * ab[0] * s * 8), int(w * ab[1] * s * 8)), 0, 0, 360, tuple(trac), max(1, int(.10 * w * s)), cv2.LINE_AA, 3)
             return cv2.GaussianBlur(I, (0, 0), .5)
         return f
-    q, n, f = corpo['q'], corpo['n'], corpo['f']; ossos = []
+    q, n, f = corpo['q'], corpo['n'], corpo['f']; ossos = []; fu = J.get('funde')
+    def funde(I, cx, tipo):
+        """Olho fechado feito do próprio rosto já pintado: apaga o olho, preenche com a pele em volta e risca por cima. Sem emenda."""
+        from pincel import raster
+        x0, y0, x1, y1 = cx; s = 4 * 128 / (x1 - x0); lw, lh = 512, int((y1 - y0) * s); _, tt, w = raster((q[:, 0] - x0) * s, (q[:, 1] - y0) * s, corpo['p'][:, 2], f, lh, lw); ok = tt >= 0; uv = (corpo['uv'][f[np.maximum(tt, 0)]] * w[..., None]).sum(2); h_, w_ = img.shape[:2]; F = cv2.remap(img.astype(np.float32), (uv[..., 0] * w_ - .5).astype(np.float32), (uv[..., 1] * h_ - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); F = F[..., :3].clip(0, 1); m = np.zeros((lh, lw), np.uint8)
+        for (a, b, c, d) in J['olhos']: cv2.ellipse(m, (int((a - x0) * s), int((b - y0) * s)), (int(c * fu[0] * s), int(d * fu[1] * s)), 0, 0, 360, 255, -1)
+        g = cv2.inpaint((F * 255).astype(np.uint8), (~ok).astype(np.uint8) * 255, 5, cv2.INPAINT_TELEA).astype(np.float32) / 255; yy = np.mgrid[0:lh, 0:lw][0]; baixo = np.zeros((lh, lw), bool)
+        for (a, b, c, d) in J['olhos']: baixo |= (np.abs(np.arange(lw)[None] / s + x0 - a) < c * .8) & (np.abs(yy / s + y0 - b - d * 1.5) < d * .25)
+        cor = np.median(g[baixo & ok], 0); k = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 4)[..., None]; G = np.ascontiguousarray(g * (1 - k) + cor.astype(np.float32) * k)      # a pele é a de baixo do olho: a sobrancelha não escorre para dentro
+        for (a, b, c, d) in J['olhos']: u = np.linspace(-1, 1, 25); y = b + d * .45 - d * .45 * u**2 * (tipo == 'pisca') - (tipo == 'ri') * d * .75 * (1 - u**2); cv2.polylines(G, [np.stack([((a + u * c * 1.02) - x0) * s * 8, (y - y0) * s * 8], 1).astype(np.int32)], False, tuple(map(float, trac)), max(2, int(d * .30 * s)), cv2.LINE_AA, 3)
+        return cv2.resize(G, (I.shape[1], I.shape[0]), interpolation=cv2.INTER_AREA)
     for t in ('pisca', 'ri', 'fala_a', 'fala_b', 'triste'):
-        ossos.append('r_' + t); ob = [(x - w * 1.25, y - h * 1.35, x + w * 1.25, y + h * 1.35) for x, y, w, h in J['olhos']] if t in ('pisca', 'ri') else [(J['boca'][0] - J['boca'][2] * 1.6, J['boca'][1] - J['boca'][2] * .95, J['boca'][0] + J['boca'][2] * 1.6, J['boca'][1] + J['boca'][2] * .95)] if 'boca' in J else []
+        ossos.append('r_' + t); ex, ey = (1.28, 1.60) if fu else (1.25, 1.35); ob = [(x - w * ex, y - h * ey, x + w * ex, y + h * ey) for x, y, w, h in J['olhos']] if t in ('pisca', 'ri') else [(J['boca'][0] - J['boca'][2] * 1.6, J['boca'][1] - J['boca'][2] * .95, J['boca'][0] + J['boca'][2] * 1.6, J['boca'][1] + J['boca'][2] * .95)] if 'boca' in J else []
         if not ob: continue
-        cx = (min(o[0] for o in ob), min(o[1] for o in ob), max(o[2] for o in ob), max(o[3] for o in ob)); I = tira(cx, olho(t) if t in ('pisca', 'ri') else boca(t)); tiras[t] = I
+        cx = (min(o[0] for o in ob), min(o[1] for o in ob), max(o[2] for o in ob), max(o[3] for o in ob)); I = tira(cx, olho(t) if t in ('pisca', 'ri') else boca(t)); I = funde(I, cx, t) if fu and t in ('pisca', 'ri') else I; tiras[t] = I
         # o retalho assenta sobre o que se vê de frente (rosto e franja), medido num mapa de profundidade: a borda cai exata
         from pincel import raster
         from scipy.ndimage import map_coordinates

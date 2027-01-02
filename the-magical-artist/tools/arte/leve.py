@@ -196,6 +196,7 @@ def lod(arq, de, partes=(0.55, 0.34, 0.2)):
                 if q == 1 and (e[0] > 0.06 or c > 1.2 * ni * r): x, e[0] = longe(p, ix, r); x = np.ascontiguousarray(x, np.uint32); c = len(x)
                 if e[0] > 0.06: continue                                                 # nunca seria usada
                 y = np.zeros(c, np.uint32); mo.optimize_vertex_cache(y, x, c, nv); e1 = np.zeros(1, np.float32); L.append((float(e[0]), y)); tot[q + 1] += c // 3
+            L = [x for i, x in enumerate(L) if all(x[0] < y[0] for y in L[i + 1:])]            # versão mais pesada e mais errada que a seguinte: o Godot se confunde e a usa de perto
             out += struct.pack('<II', nv, len(L))
             for e, y in L: out += struct.pack('<fI', e, len(y)) + y.tobytes()
             print('  ', arq, ni // 3, [(len(y) // 3, round(e * 1000, 2)) for e, y in L], 'mm')
