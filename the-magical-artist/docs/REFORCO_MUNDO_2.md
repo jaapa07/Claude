@@ -104,6 +104,8 @@ Cada bloco é jogável e pode ser publicado sozinho.
 | **7** | Capítulo **18**: De barco em barco, O Ouro copia | |
 | **8** | O lugar das extras no menu e *Três duelos ao pôr do sol* | |
 
+**Situação (2 de janeiro de 2027):** 14, 15 e 18 entregues; com eles, os blocos 6 e 7 estão fechados. O bloco 8 (as extras) fica guardado a pedido do autor. "O Ouro copia" foi para o grande convés, e o porto com gente aparece no fim dele.
+
 Os blocos 1 a 4 trazem mais da metade do ganho, nos capítulos que mais precisam. Dá para parar depois de qualquer um.
 
 ## 7. Decisões do autor
